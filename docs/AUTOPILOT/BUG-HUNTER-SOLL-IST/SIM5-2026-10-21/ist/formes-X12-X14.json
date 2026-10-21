@@ -1,13 +1,22 @@
 {
  "schema": "sim5-ist-crosscut-v1",
  "ligne": "S5",
- "crosscuts": ["X12-PERSIST", "X14-ACCOUNT"],
+ "crosscuts": [
+  "X12-PERSIST",
+  "X14-ACCOUNT"
+ ],
  "mesure_le": "2026-10-21T15:20:00+02:00",
  "niveau_preuve": "BROWSER_STAGING",
  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
- "comptes": ["p-rolle-unterkunft", "p-rolle-fahrgemeinschaft"],
- "preuves": ["evidence/s5-transversaux/brut.json", "evidence/s5-transversaux/x14.json"],
-
+ "comptes": [
+  "p-rolle-unterkunft",
+  "p-rolle-fahrgemeinschaft"
+ ],
+ "preuves": [
+  "evidence/s5-transversaux/brut.json",
+  "evidence/s5-transversaux/x14.json",
+  "evidence/s5-transversaux/x12-stabilite.json"
+ ],
  "X12-PERSIST": {
   "titre": "Persistance",
   "soll": "Relire après rechargement/nouvelle session et via le consommateur concerné ; aucune valeur seulement locale.",
@@ -22,11 +31,27 @@
     "impact": "le choix de langue d'un profil de bureau ne le suit pas d'un appareil à l'autre ni d'un navigateur à l'autre. Pour un salarié, la maison dit le contraire en toutes lettres : « Deine Sprache dagegen gehört zu deinem Dossier — sie folgt dir auf jedes Gerät » (écran du profil Mitarbeiter). Pour le bureau, rien ne le dit, et le fait est l'inverse.",
     "bloquant": false,
     "mesure": {
-     "avant": {"htmlLang": "de-DE", "selecteur": "Deutsch"},
-     "apres_choix_ro": {"htmlLang": "ro-RO", "selecteur": "Română"},
-     "apres_rechargement": {"htmlLang": "ro-RO", "selecteur": "Română"},
-     "clefs_locales_retirees": ["josan:anzeige", "spiegel:app:ui", "spiegelstand:app:ui"],
-     "apres_retrait_et_rechargement": {"htmlLang": "de-DE", "selecteur": "Deutsch"}
+     "avant": {
+      "htmlLang": "de-DE",
+      "selecteur": "Deutsch"
+     },
+     "apres_choix_ro": {
+      "htmlLang": "ro-RO",
+      "selecteur": "Română"
+     },
+     "apres_rechargement": {
+      "htmlLang": "ro-RO",
+      "selecteur": "Română"
+     },
+     "clefs_locales_retirees": [
+      "josan:anzeige",
+      "spiegel:app:ui",
+      "spiegelstand:app:ui"
+     ],
+     "apres_retrait_et_rechargement": {
+      "htmlLang": "de-DE",
+      "selecteur": "Deutsch"
+     }
     },
     "repro": "1. Ouvrir p-rolle-unterkunft sur le staging. 2. Barre du haut : ouvrir le sélecteur de langue (div.jw.mbt-lang > button.jw-knopf) et choisir « Română ». 3. Attendre que document.documentElement.lang vaille ro-RO. 4. Recharger la page : la langue tient. 5. Dans la console de la page, retirer les clefs josan:anzeige, spiegel:app:ui et spiegelstand:app:ui du localStorage, puis recharger. 6. Relire document.documentElement.lang.",
     "niveau_preuve": "BROWSER_STAGING",
@@ -43,16 +68,22 @@
     "id": "X12-PERSIST/meme-fait-deux-consommateurs/fahrgemeinschaft",
     "constat": "l'écran /fahrgemeinschaft rend exactement la même chose aux deux profils de S5 : même nombre de lignes (18) et même signature de texte. Le fait ne dépend pas de qui le regarde.",
     "niveau_preuve": "BROWSER_STAGING"
+   },
+   {
+    "id": "X12-PERSIST/unterkunft-apres-rechargement",
+    "constat": "FERME le blanc BL-X12-01, et il se ferme en MA defaveur : les 350 lignes puis 9 du premier releve etaient mon impatience, pas un defaut. Mesure refaite en attendant la stabilite (trois releves consecutifs au meme nombre de lignes, a une seconde d'intervalle) : /unterkunft rend 348 lignes avant rechargement et 348 apres, et le chemin de remplissage est visible — 5 lignes, puis 333, 350, 350, 346, 348, 348, 348. L'ecran part d'un squelette de 5 lignes et se remplit en quelques secondes ; lire a la premiere seconde lisait le squelette.",
+    "signature_de_texte_identique": "exacte pour p-rolle-fahrgemeinschaft (74 textes de la maison avant et apres). Pour p-rolle-unterkunft, une seule ligne differe — « Unterkunft prüfen » — et elle se deplace dans les DEUX sens d'un ecran a l'autre : c'est le bandeau de notifications qui passe, pas le contenu de l'ecran.",
+    "niveau_preuve": "BROWSER_STAGING",
+    "preuve": "evidence/s5-transversaux/x12-stabilite.json"
+   },
+   {
+    "id": "X12-PERSIST/meme-fait-deux-consommateurs/unterkunft",
+    "constat": "l'ecran /unterkunft rend le meme fait aux DEUX profils de S5 : 348 lignes chez p-rolle-unterkunft, 347 chez p-rolle-fahrgemeinschaft, et la meme signature de texte de la maison (74 contre 74). Le fait ne depend pas de qui le regarde. Ce constat remplace celui du premier releve, qui comparait un ecran rempli a un ecran encore en train de se remplir.",
+    "niveau_preuve": "BROWSER_STAGING",
+    "preuve": "evidence/s5-transversaux/x12-stabilite.json"
    }
   ],
   "blancs": [
-   {
-    "id": "BL-X12-01",
-    "instance": "X12-PERSIST/unterkunft-apres-rechargement",
-    "quoi": "savoir si l'écran /unterkunft rend bien le même fait après un rechargement : le premier relevé en a lu 350 lignes, et le relevé d'après rechargement 9.",
-    "cause": "mesure non concluante, et elle n'est PAS rendue comme un écart : la mesure d'après rechargement a été prise sans attendre que l'écran se stabilise, et 9 lignes est exactement la taille d'un squelette encore en train de se remplir. Conclure ici serait rendre un défaut qui pourrait n'être que ma propre impatience.",
-    "ferme_quand": "une mesure dédiée relit /unterkunft après rechargement en attendant que le nombre de lignes se stabilise (deux relevés identiques à une seconde d'intervalle), puis compare."
-   },
    {
     "id": "BL-X12-02",
     "instance": "X12-PERSIST/nouvelle-session-vraie",
@@ -67,9 +98,9 @@
     "cause": "objet pas encore créé : les chapitres 12-13 (S058 à S067), qui créent ces objets, appartiennent à S1 et ne sont pas encore joués. Écrire un de ces objets hors de son chapitre polluerait le monde de jeu que S1 bâtit.",
     "ferme_quand": "S1 a joué les chapitres 12-13 ; S5 relit alors les objets créés"
    }
-  ]
+  ],
+  "note_de_mesure": "Une mesure a ete REFUSEE par moi-meme avant d'etre rendue : le premier releve donnait /unterkunft a 350 lignes puis 9 apres rechargement, ce qui aurait fait un bel ecart de persistance. Elle est rendue en blanc nomme, puis refaite en attendant la stabilite : il n'y avait pas d'ecart. Un ecran qui se remplit en plusieurs secondes se lit apres, pas pendant."
  },
-
  "X14-ACCOUNT": {
   "titre": "Changement de compte",
   "soll": "Déconnexion/reconnexion M01→M02 : caches, pièces et commandes restent au bon propriétaire.",
@@ -86,12 +117,35 @@
     "bloquant": false,
     "mesure": {
      "clefs_du_premier_compte": 184,
-     "clefs_effacees_a_la_sortie": ["josan:anmelde-welt", "josan_profil_offline", "sb-sbiwnyrmfroabvnbjslj-auth-token"],
+     "clefs_effacees_a_la_sortie": [
+      "josan:anmelde-welt",
+      "josan_profil_offline",
+      "sb-sbiwnyrmfroabvnbjslj-auth-token"
+     ],
      "clefs_survivantes": 181,
-     "familles_survivantes": {"spiegelstand": 97, "spiegel": 81, "josan": 2, "ausstand": 1},
-     "survivantes_notables": ["spiegel:app:stammdaten", "spiegel:plan:week:19.10-25.10.26", "spiegel:state:abschluss", "spiegel:state:antraege", "josan:anzeige", "josan:navigation"],
+     "familles_survivantes": {
+      "spiegelstand": 97,
+      "spiegel": 81,
+      "josan": 2,
+      "ausstand": 1
+     },
+     "survivantes_notables": [
+      "spiegel:app:stammdaten",
+      "spiegel:plan:week:19.10-25.10.26",
+      "spiegel:state:abschluss",
+      "spiegel:state:antraege",
+      "josan:anzeige",
+      "josan:navigation"
+     ],
      "jeton_supabase_efface_a_la_sortie": true,
-     "preuve_d_identite_du_second_compte": {"vues_que_le_premier_n_a_pas": ["fzliste", "fzzuord"], "nb_vues_premier": 17, "nb_vues_second": 19}
+     "preuve_d_identite_du_second_compte": {
+      "vues_que_le_premier_n_a_pas": [
+       "fzliste",
+       "fzzuord"
+      ],
+      "nb_vues_premier": 17,
+      "nb_vues_second": 19
+     }
     },
     "repro": "1. Ouvrir p-rolle-unterkunft sur le staging, aller sur /unterkunft. 2. Relever les clefs de localStorage (noms seulement). 3. Cliquer « Abmelden » (button.side-out) et ATTENDRE que form input[type=password] revienne (il revient en ~1 s). 4. Relever à nouveau les clefs. 5. Se connecter avec p-rolle-fahrgemeinschaft dans le MÊME contexte. 6. Vérifier d'abord l'identité : le menu doit porter fzliste et fzzuord, que le premier compte n'a pas. 7. Relever les clefs : comparer avec celles du premier compte.",
     "niveau_preuve": "BROWSER_STAGING",

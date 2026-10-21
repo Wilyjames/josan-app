@@ -63,25 +63,25 @@ langue et pour les deux profils réunis (emplacements distincts) :
 
 | Langue | le dictionnaire a la traduction, l'écran montre l'allemand | aucune entrée au dictionnaire | phrases à nombre restées allemandes |
 |---|---|---|---|
-| `fr` | 6 | 9 | 8 |
-| `en` | 6 | 20 | 8 |
-| `tr` | 6 | 23 | 8 |
-| `pl` | 6 | 23 | 8 |
-| `ro` | 6 | 23 | 8 |
+| `fr` | 5 | 12 | 8 |
+| `en` | 5 | 18 | 9 |
+| `tr` | 5 | 22 | 9 |
+| `pl` | 4 | 22 | 9 |
+| `ro` | 5 | 22 | 9 |
 
 Les trois colonnes ne disent pas la même chose, et c'est voulu :
 
-- **Le dictionnaire a la traduction et l'écran montre l'allemand.** Six
+- **Le dictionnaire a la traduction et l'écran montre l'allemand.** Cinq
   libellés, les mêmes dans les cinq langues : `Lohnbuchhaltung`,
   `Einsatzleitung`, `LN-Management` (écran `datencenter`, à 375 px),
-  `Allgemein`, `Problem` (écran `msgs`), `Budget gesamt: offen` (écran
-  `unterkunft`). Le travail de traduction est fait ; il n'arrive pas à l'écran.
-- **Aucune entrée au dictionnaire.** Par exemple `Entfernung unbekannt`,
+  `Allgemein` et `Problem` (écran `msgs`). Le travail de traduction est fait ;
+  il n'arrive pas à l'écran.
+- **Aucune entrée au dictionnaire.** `Entfernung unbekannt`,
   `Preis pro Nacht unbekannt`, `Fahrt oder Unterkunft unbekannt`,
-  `Unterkunft bereits vorhanden` (écran `unterkunft`), `keine Panne` (écran
-  `fzliste`), `Anhang Anfrage` (`datencenter`), et toute la phrase d'intention
-  de l'écran `dokumentation`. `Showroom` est le seul cas de clé connue ailleurs
-  et absente pour cette langue-ci.
+  `Unterkunft bereits vorhanden`, `Budget gesamt: offen` (écran `unterkunft`),
+  `keine Panne` (écran `fzliste`), `Anhang Anfrage` (`datencenter`),
+  `Showroom`, `JOSAN`, `BÜP`, `HELFER`, et toute la phrase d'intention de
+  l'écran `dokumentation`.
 - **Phrases à nombre.** Une phrase qui porte un nombre **n'est pas une clé de
   traduction** : elle est comptée à part. Elle reste pourtant de l'allemand sur
   une page qui ne l'est pas — `# Tage − # = # Nächte`,
@@ -98,7 +98,7 @@ Emplacements distincts, tous écrans et toutes langues confondus :
 
 | | 1440 px | 375 px |
 |---|---|---|
-| le texte **sort de son cadre** | 7 par profil | 16 (`unterkunft`), 13 (`fahrgemeinschaft`) |
+| le texte **sort de son cadre** | 7 par profil | 17 (`unterkunft`), 16 (`fahrgemeinschaft`) |
 | le texte est **coupé** (`ellipsis` + `overflow` caché) | 7 par profil | 3 par profil |
 | la **page entière** déborde horizontalement | aucun écran | aucun écran |
 
@@ -124,13 +124,18 @@ Non, pas partout. Comparé **au même écran et dans la même langue**, à 1440 
 
 | Profil | actions distinctes qui ne sont plus visibles à 375 px | dont doublons que la maison masque exprès (`m-dup`) | écrans touchés |
 |---|---|---|---|
-| `p-rolle-unterkunft` | **17** | 34 relevés, écartés du compte | 17 |
-| `p-rolle-fahrgemeinschaft` | **15** | 38 relevés, écartés du compte | 19 |
+| `p-rolle-unterkunft` | **16** | 34 relevés, écartés du compte | 17 |
+| `p-rolle-fahrgemeinschaft` | **13** | 38 relevés, écartés du compte | 19 |
 
 La classe `m-dup` marque les outils que la maison retire **volontairement** de
 la barre sur petit écran parce qu'ils sont aussi dans le tiroir ☰ : ils sont
-comptés à part et ne pèsent pas sur ce total. Les 17 et 15 restants sont des
-actions que l'écran offrait et qu'il n'offre plus.
+comptés à part et ne pèsent pas sur ce total. Les 16 et 13 restants sont des
+actions que l'écran offrait et qu'il n'offre plus, et elles portent leur nom
+d'ancre : `nav.faden-gruppe` (sur les 17 écrans), `nav.faden-schirm`
+(`bilanz`, `msgs`, `plan`), et les quatre onglets du Planungsassistent de
+`/plan` — `planung.reiter-zutun`, `planung.reiter-vorschlag`,
+`planung.reiter-vergleich`, `planung.reiter-einstellungen` — dans les six
+langues.
 
 **Réserve de mesure, et elle est entière** : « ne plus être visible sur cet
 écran à cette largeur » n'est pas « introuvable dans l'app ». Une action peut
@@ -173,9 +178,19 @@ Aucun texte de donnée n'entre donc dans une preuve. Un texte n'est recopié que
 s'il est **une clé exacte du dictionnaire de la maison**, ou **un littéral de
 `src/` dont chaque mot de trois lettres ou plus est un mot allemand que la
 maison emploie déjà** ; et tout nombre y est masqué par `#`.
-**845 chaînes ont été refusées par ce portillon** dans le seul rendu X16 : elles
-sont comptées, elles ne sont pas écrites. Le détail du filtre et des deux trous
-qu'il a fallu boucher est dans `HARNAIS-NOTES-S5.md`, point 4.
+Le relevé complet a été **rejoué une seconde fois** une fois ce portillon
+durci, pour naître propre plutôt que d'être nettoyé après coup ; 358 chaînes
+y ont été refusées au rendu. Le détail du filtre et des deux trous qu'il a
+fallu boucher est dans `HARNAIS-NOTES-S5.md`, point 4.
+
+**Et la règle a dû être appliquée contre le travail d'une session jumelle de
+la même ligne** : ses 60 captures d'Unterkunft étaient des captures de page
+entière, dont deux onglets montrent des personnes réelles — nom, numéro de
+lit, dates, adresse. Elles sont retirées de la tête de branche, et
+`evidence/unterkunft-CAPTURES-RETIREES.md` dit ce que chacune devait prouver
+et comment la refaire en visant l'élément. ⚠ Ce retrait **n'efface pas les
+images de l'historique git** : seule la coordination peut en décider, et
+cela doit être tranché avant que cette branche entre dans l'intégration.
 
 ## Les deux colonnes
 
@@ -189,3 +204,33 @@ chaque blanc avec sa cause exacte. Les quatre qui ne dépendent pas d'une mesure
 | `BL-X16-02` | **droit manquant** — le motif d'un refus à 375 px dans la langue d'un salarié, même cause. |
 | `BL-X16-03` | **décision non prise** — le contrat dit « l'anglais du bureau **s'il est configuré** » ; aucun écran de bureau ne dit s'il l'est. Mesuré quand même : le sélecteur offre `en` et l'écran le rend. |
 | `BL-X16-04` | **mesure non faite** — le tiroir ☰ à 375 px, pour les raisons dites plus haut. |
+
+## Les preuves en image : 57 éléments, jamais une page
+
+`evidence/X16-LANG/` — **57 captures, 16 refus écrits**, journal dans
+`evidence/X16-LANG/journal-des-captures.json`.
+
+Aucune n'est une page ni une liste : chacune porte **un élément**, et n'a été
+prise que si **tout son texte** est un texte de la maison dans la langue
+affichée. Les 57 fichiers ont été relus un par un et mesurés : la plus grande
+fait 375 × 282 px (la feuille des six langues).
+
+| Élément visé | Combien | Ce qu'il prouve |
+|---|---|---|
+| le sélecteur de langue | 12 | la langue prend sur les libellés : « Deutsch / Français / English / Türkçe / Polski / Română » |
+| la feuille des six langues à 375 px | 1 | les six choix tiennent dans l'écran du téléphone |
+| le motif d'un refus (`/diagnose` demandé) | 12 | le motif reste lisible dans les six langues **et** à 375 px |
+| le résumé d'un volet replié (`/datencenter`) | 12 | relevé comme coupé aux deux largeurs |
+| l'en-tête de semaine (`/quartal`) | 12 | relevé comme coupé aux deux largeurs |
+| le filtre « à vérifier » (`/todos`) à 375 px | 6 | relevé comme coupé : l'action doit rester lisible |
+| le choix de semaine de la barre haute, en allemand | 2 | relevé comme débordant à 375 px dans les cinq langues traduites |
+
+**Deux cibles restent refusées, et c'est dit plutôt que contourné** : le menu de
+gauche (26 lignes de la maison sur 52 en allemand, 17 sur 52 en roumain) et le
+choix de semaine de la barre haute dans les cinq langues traduites (0 sur 2).
+Leur texte n'est pas entièrement reconnu comme un texte de la maison, donc le
+garde ne les laisse pas partir en image. Ce qu'elles montreraient est déjà
+mesuré ci-dessus, sans image.
+
+Le plan de semaine (`[wochenplan.*]`) est **exclu par construction** : ses
+éléments débordants sont des noms de personnes.

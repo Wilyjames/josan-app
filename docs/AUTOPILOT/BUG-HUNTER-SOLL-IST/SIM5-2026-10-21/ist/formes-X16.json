@@ -3,9 +3,46 @@
  "ligne": "S5",
  "crosscut": "X16-LANG",
  "titre": null,
- "mesure_le": "2026-10-21T10:45:52.327Z",
+ "mesure_le": "2026-10-21T13:45:54.352Z",
  "niveau_preuve": "BROWSER_STAGING",
  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "captures": {
+  "ou": "evidence/X16-LANG/",
+  "journal": "evidence/X16-LANG/journal-des-captures.json",
+  "regle_appliquee": "CONSIGNES §7 — une capture ne porte qu'UN element, et seulement si tout son texte est un texte de la maison dans la langue affichee. Aucune liste, aucune page entiere. Les 57 fichiers ont ete relus un par un et mesures : le plus grand fait 375x282 px (la feuille des six langues).",
+  "nb_faites": 57,
+  "nb_refusees": 16,
+  "par_element": {
+   "selecteur-langue-<langue>-1440px": 6,
+   "barre-choix-semaine-<langue>-1440px": 1,
+   "volet-explication-<langue>-1440px": 6,
+   "entete-semaines-<langue>-1440px": 6,
+   "motif-<langue>-refus-de-1440px": 1,
+   "motif-<langue>-refus-fr-1440px": 1,
+   "motif-<langue>-refus-en-1440px": 1,
+   "motif-<langue>-refus-tr-1440px": 1,
+   "motif-<langue>-refus-pl-1440px": 1,
+   "motif-<langue>-refus-ro-1440px": 1,
+   "selecteur-langue-<langue>-375px": 6,
+   "barre-choix-semaine-<langue>-375px": 1,
+   "filtre-a-verifier-<langue>-375px": 6,
+   "volet-explication-<langue>-375px": 6,
+   "entete-semaines-<langue>-375px": 6,
+   "motif-<langue>-refus-de-375px": 1,
+   "motif-<langue>-refus-fr-375px": 1,
+   "motif-<langue>-refus-en-375px": 1,
+   "motif-<langue>-refus-tr-375px": 1,
+   "motif-<langue>-refus-pl-375px": 1,
+   "motif-<langue>-refus-ro-375px": 1,
+   "feuille-des-six-langues-375px": 1
+  },
+  "ce_qu_elles_prouvent": [
+   "la langue prend sur les libelles : le selecteur porte « Deutsch / Français / English / Türkçe / Polski / Română », et la feuille les montre toutes les six a 375 px ;",
+   "le motif d'un refus reste lisible dans les six langues ET a 375 px : « System-Health — Diese Ansicht ist für dein Profil nicht freigegeben (Unterkunft) » et sa traduction, pris seuls ;",
+   "les elements releves comme coupes ou debordants sont montres SEULS, a la largeur ou ils le sont."
+  ],
+  "refus_restants": "le menu de gauche (26/52 lignes de la maison en allemand, 17/52 en roumain) et le choix de semaine de la barre haute dans les cinq langues traduites (0/2) : ces elements portent du texte que le garde ne reconnait pas comme un texte de la maison. Ils ne sont pas captures, et le journal le dit ligne a ligne."
+ },
  "statut": "FAILED",
  "portee_mesuree": {
   "comptes": [
@@ -73,12 +110,12 @@
      "visible": true,
      "titre": null,
      "options": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "fr",
+      "en",
+      "tr",
+      "pl",
+      "ro"
      ],
      "grund": null
     },
@@ -87,12 +124,12 @@
      "visible": true,
      "titre": "Sprache / Language",
      "options": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "fr",
+      "en",
+      "tr",
+      "pl",
+      "ro"
      ],
      "grund": null
     }
@@ -103,12 +140,12 @@
      "visible": true,
      "titre": null,
      "options": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "fr",
+      "en",
+      "tr",
+      "pl",
+      "ro"
      ],
      "grund": null
     },
@@ -117,12 +154,12 @@
      "visible": true,
      "titre": "Sprache / Language",
      "options": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "fr",
+      "en",
+      "tr",
+      "pl",
+      "ro"
      ],
      "grund": null
     }
@@ -140,7 +177,7 @@
    "instance": "X16-LANG/fr",
    "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
    "soll": "en « fr », un libelle de la maison dont le dictionnaire porte la traduction s'affiche traduit",
-   "ist": "6 libelle(s) restent EN ALLEMAND a l'ecran alors que le dictionnaire de la maison en porte la traduction",
+   "ist": "5 libelle(s) restent EN ALLEMAND a l'ecran alors que le dictionnaire de la maison en porte la traduction",
    "impact": "l'ecran n'est pas dans la langue demandee la ou la traduction existe deja : le travail de traduction est fait, mais il n'arrive pas a l'ecran",
    "bloquant": false,
    "exemples": [
@@ -151,7 +188,7 @@
       "datencenter"
      ],
      "largeurs": [
-      null
+      "375"
      ]
     },
     {
@@ -161,7 +198,7 @@
       "datencenter"
      ],
      "largeurs": [
-      null
+      "375"
      ]
     },
     {
@@ -171,7 +208,7 @@
       "datencenter"
      ],
      "largeurs": [
-      null
+      "375"
      ]
     },
     {
@@ -181,8 +218,8 @@
       "msgs"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -192,22 +229,12 @@
       "msgs"
      ],
      "largeurs": [
-      null,
-      null
-     ]
-    },
-    {
-     "vu": "Budget gesamt: offen",
-     "attendu_par_le_dictionnaire": null,
-     "ecrans": [
-      "unterkunft"
-     ],
-     "largeurs": [
-      null
+      "1440",
+      "375"
      ]
     }
    ],
-   "nb_total": 6,
+   "nb_total": 5,
    "repro": "1. Ouvrir p-rolle-unterkunft sur https://josan-app-staging.josan-cockpit.workers.dev. 2. Dans la barre du haut, ouvrir le selecteur de langue (div.jw.mbt-lang > button.jw-knopf) et choisir « fr ». 3. Attendre que document.documentElement.lang vaille la locale de cette langue. 4. Aller sur l'un des ecrans cites. 5. Relever innerText de <main> et comparer chaque ligne au meme relevé en allemand : les lignes identiques citees ci-dessus sont restees allemandes.",
    "niveau_preuve": "BROWSER_STAGING",
    "preuve": "evidence/s5-formes-base-brut.json"
@@ -217,110 +244,142 @@
    "instance": "X16-LANG/fr",
    "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
    "soll": "en « fr », tout libelle de la maison affiche a l'ecran est traduit",
-   "ist": "9 libelle(s) de la maison restent EN ALLEMAND et n'ont AUCUNE entree dans le dictionnaire de cette langue",
+   "ist": "12 libelle(s) de la maison restent EN ALLEMAND et n'ont AUCUNE entree dans le dictionnaire de cette langue",
    "impact": "ces mots-la ne sont pas traduisibles en l'etat : il manque l'entree, pas seulement son application",
    "bloquant": false,
    "exemples": [
     {
+     "vu": "JOSAN",
+     "cause": "litteral_de_src_absent_du_dictionnaire",
+     "ecrans": [
+      "assistent"
+     ],
+     "largeurs": [
+      "1440",
+      "375"
+     ]
+    },
+    {
      "vu": "BÜP",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "plan"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
+     ]
+    },
+    {
+     "vu": "HELFER",
+     "cause": "litteral_de_src_absent_du_dictionnaire",
+     "ecrans": [
+      "plan"
+     ],
+     "largeurs": [
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "Anhang Anfrage",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "datencenter"
      ],
      "largeurs": [
-      null
+      "375"
      ]
     },
     {
      "vu": "Entfernung unbekannt",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "Preis pro Nacht unbekannt",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "Fahrt oder Unterkunft unbekannt",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "Unterkunft bereits vorhanden",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "Alles, was in diesem Zeitraum getan wurde: das Buch der Abteilung — geplant und geschehen, Abweichungen mit Grund, offene Posten, Belege.",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
-      null
+      "dokumentation"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "Showroom",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "showroom"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
+     ]
+    },
+    {
+     "vu": "Budget gesamt: offen",
+     "cause": "litteral_de_src_absent_du_dictionnaire",
+     "ecrans": [
+      "unterkunft"
+     ],
+     "largeurs": [
+      "1440"
      ]
     },
     {
      "vu": "keine Panne",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "fzliste"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     }
    ],
-   "nb_total": 9,
+   "nb_total": 12,
    "repro": "Meme recette que ci-dessus en langue « fr » ; les lignes citees sont presentes a l'identique dans le relevé allemand et dans le relevé « fr ».",
    "niveau_preuve": "BROWSER_STAGING",
    "preuve": "evidence/s5-formes-base-brut.json"
@@ -338,12 +397,12 @@
     {
      "vu": "# HELFER",
      "ecrans": [
-      null,
+      "assistent",
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -352,8 +411,8 @@
       "monat"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -362,8 +421,8 @@
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -372,8 +431,8 @@
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -382,8 +441,8 @@
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -392,8 +451,8 @@
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -402,8 +461,8 @@
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -412,8 +471,8 @@
       "fzliste"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     }
    ],
@@ -427,7 +486,7 @@
    "instance": "X16-LANG/en",
    "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
    "soll": "en « en », un libelle de la maison dont le dictionnaire porte la traduction s'affiche traduit",
-   "ist": "6 libelle(s) restent EN ALLEMAND a l'ecran alors que le dictionnaire de la maison en porte la traduction",
+   "ist": "5 libelle(s) restent EN ALLEMAND a l'ecran alors que le dictionnaire de la maison en porte la traduction",
    "impact": "l'ecran n'est pas dans la langue demandee la ou la traduction existe deja : le travail de traduction est fait, mais il n'arrive pas a l'ecran",
    "bloquant": false,
    "exemples": [
@@ -438,7 +497,7 @@
       "datencenter"
      ],
      "largeurs": [
-      null
+      "375"
      ]
     },
     {
@@ -448,7 +507,7 @@
       "datencenter"
      ],
      "largeurs": [
-      null
+      "375"
      ]
     },
     {
@@ -458,7 +517,7 @@
       "datencenter"
      ],
      "largeurs": [
-      null
+      "375"
      ]
     },
     {
@@ -468,8 +527,8 @@
       "msgs"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -479,22 +538,12 @@
       "msgs"
      ],
      "largeurs": [
-      null,
-      null
-     ]
-    },
-    {
-     "vu": "Budget gesamt: offen",
-     "attendu_par_le_dictionnaire": null,
-     "ecrans": [
-      "unterkunft"
-     ],
-     "largeurs": [
-      null
+      "1440",
+      "375"
      ]
     }
    ],
-   "nb_total": 6,
+   "nb_total": 5,
    "repro": "1. Ouvrir p-rolle-unterkunft sur https://josan-app-staging.josan-cockpit.workers.dev. 2. Dans la barre du haut, ouvrir le selecteur de langue (div.jw.mbt-lang > button.jw-knopf) et choisir « en ». 3. Attendre que document.documentElement.lang vaille la locale de cette langue. 4. Aller sur l'un des ecrans cites. 5. Relever innerText de <main> et comparer chaque ligne au meme relevé en allemand : les lignes identiques citees ci-dessus sont restees allemandes.",
    "niveau_preuve": "BROWSER_STAGING",
    "preuve": "evidence/s5-formes-base-brut.json"
@@ -504,177 +553,177 @@
    "instance": "X16-LANG/en",
    "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
    "soll": "en « en », tout libelle de la maison affiche a l'ecran est traduit",
-   "ist": "15 libelle(s) de la maison restent EN ALLEMAND et n'ont AUCUNE entree dans le dictionnaire de cette langue",
+   "ist": "18 libelle(s) de la maison restent EN ALLEMAND et n'ont AUCUNE entree dans le dictionnaire de cette langue",
    "impact": "ces mots-la ne sont pas traduisibles en l'etat : il manque l'entree, pas seulement son application",
    "bloquant": false,
    "exemples": [
     {
+     "vu": "JOSAN",
+     "cause": "litteral_de_src_absent_du_dictionnaire",
+     "ecrans": [
+      "assistent"
+     ],
+     "largeurs": [
+      "1440",
+      "375"
+     ]
+    },
+    {
      "vu": "STATUS",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "monat"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "BÜP",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "plan"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
+     ]
+    },
+    {
+     "vu": "HELFER",
+     "cause": "litteral_de_src_absent_du_dictionnaire",
+     "ecrans": [
+      "plan"
+     ],
+     "largeurs": [
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "LEISTUNGSNACHWEISE & RECHNUNG",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "postfach"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "KRAFTSTOFF & TANKBELEGE",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "postfach"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "postfach"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "postfach"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "Anhang Anfrage",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "datencenter"
      ],
      "largeurs": [
-      null
+      "375"
      ]
     },
     {
      "vu": "Entfernung unbekannt",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "Preis pro Nacht unbekannt",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "Fahrt oder Unterkunft unbekannt",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "Unterkunft bereits vorhanden",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "Alles, was in diesem Zeitraum getan wurde: das Buch der Abteilung — geplant und geschehen, Abweichungen mit Grund, offene Posten, Belege.",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
-      null
+      "dokumentation"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "TEAM",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "konto",
       "showroom"
      ],
      "largeurs": [
-      null,
-      null
-     ]
-    },
-    {
-     "vu": "Showroom",
-     "cause": null,
-     "ecrans": [
-      "showroom"
-     ],
-     "largeurs": [
-      null,
-      null
-     ]
-    },
-    {
-     "vu": "keine Panne",
-     "cause": null,
-     "ecrans": [
-      "fzliste"
-     ],
-     "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     }
    ],
-   "nb_total": 15,
+   "nb_total": 18,
    "repro": "Meme recette que ci-dessus en langue « en » ; les lignes citees sont presentes a l'identique dans le relevé allemand et dans le relevé « en ».",
    "niveau_preuve": "BROWSER_STAGING",
    "preuve": "evidence/s5-formes-base-brut.json"
@@ -692,12 +741,12 @@
     {
      "vu": "# HELFER",
      "ecrans": [
-      null,
+      "assistent",
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -706,8 +755,8 @@
       "monat"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -716,8 +765,8 @@
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -726,8 +775,8 @@
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -736,8 +785,8 @@
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -746,8 +795,8 @@
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -756,8 +805,8 @@
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -766,8 +815,8 @@
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -776,8 +825,8 @@
       "fzliste"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     }
    ],
@@ -791,7 +840,7 @@
    "instance": "X16-LANG/tr",
    "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
    "soll": "en « tr », un libelle de la maison dont le dictionnaire porte la traduction s'affiche traduit",
-   "ist": "6 libelle(s) restent EN ALLEMAND a l'ecran alors que le dictionnaire de la maison en porte la traduction",
+   "ist": "5 libelle(s) restent EN ALLEMAND a l'ecran alors que le dictionnaire de la maison en porte la traduction",
    "impact": "l'ecran n'est pas dans la langue demandee la ou la traduction existe deja : le travail de traduction est fait, mais il n'arrive pas a l'ecran",
    "bloquant": false,
    "exemples": [
@@ -802,7 +851,7 @@
       "datencenter"
      ],
      "largeurs": [
-      null
+      "375"
      ]
     },
     {
@@ -812,7 +861,7 @@
       "datencenter"
      ],
      "largeurs": [
-      null
+      "375"
      ]
     },
     {
@@ -822,7 +871,7 @@
       "datencenter"
      ],
      "largeurs": [
-      null
+      "375"
      ]
     },
     {
@@ -832,8 +881,8 @@
       "msgs"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -843,22 +892,12 @@
       "msgs"
      ],
      "largeurs": [
-      null,
-      null
-     ]
-    },
-    {
-     "vu": "Budget gesamt: offen",
-     "attendu_par_le_dictionnaire": null,
-     "ecrans": [
-      "unterkunft"
-     ],
-     "largeurs": [
-      null
+      "1440",
+      "375"
      ]
     }
    ],
-   "nb_total": 6,
+   "nb_total": 5,
    "repro": "1. Ouvrir p-rolle-unterkunft sur https://josan-app-staging.josan-cockpit.workers.dev. 2. Dans la barre du haut, ouvrir le selecteur de langue (div.jw.mbt-lang > button.jw-knopf) et choisir « tr ». 3. Attendre que document.documentElement.lang vaille la locale de cette langue. 4. Aller sur l'un des ecrans cites. 5. Relever innerText de <main> et comparer chaque ligne au meme relevé en allemand : les lignes identiques citees ci-dessus sont restees allemandes.",
    "niveau_preuve": "BROWSER_STAGING",
    "preuve": "evidence/s5-formes-base-brut.json"
@@ -868,176 +907,176 @@
    "instance": "X16-LANG/tr",
    "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
    "soll": "en « tr », tout libelle de la maison affiche a l'ecran est traduit",
-   "ist": "18 libelle(s) de la maison restent EN ALLEMAND et n'ont AUCUNE entree dans le dictionnaire de cette langue",
+   "ist": "22 libelle(s) de la maison restent EN ALLEMAND et n'ont AUCUNE entree dans le dictionnaire de cette langue",
    "impact": "ces mots-la ne sont pas traduisibles en l'etat : il manque l'entree, pas seulement son application",
    "bloquant": false,
    "exemples": [
     {
+     "vu": "JOSAN",
+     "cause": "litteral_de_src_absent_du_dictionnaire",
+     "ecrans": [
+      "assistent"
+     ],
+     "largeurs": [
+      "1440",
+      "375"
+     ]
+    },
+    {
      "vu": "FUNKTIONEN",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "monat"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "STATUS",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "monat"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "BÜP",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "plan"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
+     ]
+    },
+    {
+     "vu": "HELFER",
+     "cause": "litteral_de_src_absent_du_dictionnaire",
+     "ecrans": [
+      "plan"
+     ],
+     "largeurs": [
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "STUNDEN PRO FUNKTION",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "MITARBEITER DER WOCHE (ABGERECHNET ALS)",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "DOPPELSCHICHTEN (GEMELDET ALS)",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "LEISTUNGSNACHWEISE & RECHNUNG",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "postfach"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "KRAFTSTOFF & TANKBELEGE",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "postfach"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "postfach"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "postfach"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "Anhang Anfrage",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "datencenter"
      ],
      "largeurs": [
-      null
+      "375"
      ]
     },
     {
      "vu": "Entfernung unbekannt",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
-     ]
-    },
-    {
-     "vu": "Preis pro Nacht unbekannt",
-     "cause": null,
-     "ecrans": [
-      "unterkunft"
-     ],
-     "largeurs": [
-      null,
-      null
-     ]
-    },
-    {
-     "vu": "Fahrt oder Unterkunft unbekannt",
-     "cause": null,
-     "ecrans": [
-      "unterkunft"
-     ],
-     "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     }
    ],
-   "nb_total": 18,
+   "nb_total": 22,
    "repro": "Meme recette que ci-dessus en langue « tr » ; les lignes citees sont presentes a l'identique dans le relevé allemand et dans le relevé « tr ».",
    "niveau_preuve": "BROWSER_STAGING",
    "preuve": "evidence/s5-formes-base-brut.json"
@@ -1055,12 +1094,12 @@
     {
      "vu": "# HELFER",
      "ecrans": [
-      null,
+      "assistent",
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1069,8 +1108,8 @@
       "monat"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1079,8 +1118,8 @@
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1089,8 +1128,8 @@
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1099,8 +1138,8 @@
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1109,8 +1148,8 @@
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1119,8 +1158,8 @@
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1129,8 +1168,8 @@
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1139,8 +1178,8 @@
       "fzliste"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     }
    ],
@@ -1154,7 +1193,7 @@
    "instance": "X16-LANG/pl",
    "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
    "soll": "en « pl », un libelle de la maison dont le dictionnaire porte la traduction s'affiche traduit",
-   "ist": "5 libelle(s) restent EN ALLEMAND a l'ecran alors que le dictionnaire de la maison en porte la traduction",
+   "ist": "4 libelle(s) restent EN ALLEMAND a l'ecran alors que le dictionnaire de la maison en porte la traduction",
    "impact": "l'ecran n'est pas dans la langue demandee la ou la traduction existe deja : le travail de traduction est fait, mais il n'arrive pas a l'ecran",
    "bloquant": false,
    "exemples": [
@@ -1165,7 +1204,7 @@
       "datencenter"
      ],
      "largeurs": [
-      null
+      "375"
      ]
     },
     {
@@ -1175,7 +1214,7 @@
       "datencenter"
      ],
      "largeurs": [
-      null
+      "375"
      ]
     },
     {
@@ -1185,7 +1224,7 @@
       "datencenter"
      ],
      "largeurs": [
-      null
+      "375"
      ]
     },
     {
@@ -1195,22 +1234,12 @@
       "msgs"
      ],
      "largeurs": [
-      null,
-      null
-     ]
-    },
-    {
-     "vu": "Budget gesamt: offen",
-     "attendu_par_le_dictionnaire": null,
-     "ecrans": [
-      "unterkunft"
-     ],
-     "largeurs": [
-      null
+      "1440",
+      "375"
      ]
     }
    ],
-   "nb_total": 5,
+   "nb_total": 4,
    "repro": "1. Ouvrir p-rolle-unterkunft sur https://josan-app-staging.josan-cockpit.workers.dev. 2. Dans la barre du haut, ouvrir le selecteur de langue (div.jw.mbt-lang > button.jw-knopf) et choisir « pl ». 3. Attendre que document.documentElement.lang vaille la locale de cette langue. 4. Aller sur l'un des ecrans cites. 5. Relever innerText de <main> et comparer chaque ligne au meme relevé en allemand : les lignes identiques citees ci-dessus sont restees allemandes.",
    "niveau_preuve": "BROWSER_STAGING",
    "preuve": "evidence/s5-formes-base-brut.json"
@@ -1220,176 +1249,176 @@
    "instance": "X16-LANG/pl",
    "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
    "soll": "en « pl », tout libelle de la maison affiche a l'ecran est traduit",
-   "ist": "18 libelle(s) de la maison restent EN ALLEMAND et n'ont AUCUNE entree dans le dictionnaire de cette langue",
+   "ist": "22 libelle(s) de la maison restent EN ALLEMAND et n'ont AUCUNE entree dans le dictionnaire de cette langue",
    "impact": "ces mots-la ne sont pas traduisibles en l'etat : il manque l'entree, pas seulement son application",
    "bloquant": false,
    "exemples": [
     {
+     "vu": "JOSAN",
+     "cause": "litteral_de_src_absent_du_dictionnaire",
+     "ecrans": [
+      "assistent"
+     ],
+     "largeurs": [
+      "1440",
+      "375"
+     ]
+    },
+    {
      "vu": "FUNKTIONEN",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "monat"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "STATUS",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "monat"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "BÜP",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "plan"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
+     ]
+    },
+    {
+     "vu": "HELFER",
+     "cause": "litteral_de_src_absent_du_dictionnaire",
+     "ecrans": [
+      "plan"
+     ],
+     "largeurs": [
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "STUNDEN PRO FUNKTION",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "MITARBEITER DER WOCHE (ABGERECHNET ALS)",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "DOPPELSCHICHTEN (GEMELDET ALS)",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "LEISTUNGSNACHWEISE & RECHNUNG",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "postfach"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "KRAFTSTOFF & TANKBELEGE",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "postfach"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "postfach"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "postfach"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "Anhang Anfrage",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "datencenter"
      ],
      "largeurs": [
-      null
+      "375"
      ]
     },
     {
      "vu": "Entfernung unbekannt",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
-     ]
-    },
-    {
-     "vu": "Preis pro Nacht unbekannt",
-     "cause": null,
-     "ecrans": [
-      "unterkunft"
-     ],
-     "largeurs": [
-      null,
-      null
-     ]
-    },
-    {
-     "vu": "Fahrt oder Unterkunft unbekannt",
-     "cause": null,
-     "ecrans": [
-      "unterkunft"
-     ],
-     "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     }
    ],
-   "nb_total": 18,
+   "nb_total": 22,
    "repro": "Meme recette que ci-dessus en langue « pl » ; les lignes citees sont presentes a l'identique dans le relevé allemand et dans le relevé « pl ».",
    "niveau_preuve": "BROWSER_STAGING",
    "preuve": "evidence/s5-formes-base-brut.json"
@@ -1407,12 +1436,12 @@
     {
      "vu": "# HELFER",
      "ecrans": [
-      null,
+      "assistent",
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1421,8 +1450,8 @@
       "monat"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1431,8 +1460,8 @@
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1441,8 +1470,8 @@
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1451,8 +1480,8 @@
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1461,8 +1490,8 @@
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1471,8 +1500,8 @@
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1481,8 +1510,8 @@
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1491,8 +1520,8 @@
       "fzliste"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     }
    ],
@@ -1506,7 +1535,7 @@
    "instance": "X16-LANG/ro",
    "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
    "soll": "en « ro », un libelle de la maison dont le dictionnaire porte la traduction s'affiche traduit",
-   "ist": "6 libelle(s) restent EN ALLEMAND a l'ecran alors que le dictionnaire de la maison en porte la traduction",
+   "ist": "5 libelle(s) restent EN ALLEMAND a l'ecran alors que le dictionnaire de la maison en porte la traduction",
    "impact": "l'ecran n'est pas dans la langue demandee la ou la traduction existe deja : le travail de traduction est fait, mais il n'arrive pas a l'ecran",
    "bloquant": false,
    "exemples": [
@@ -1517,7 +1546,7 @@
       "datencenter"
      ],
      "largeurs": [
-      null
+      "375"
      ]
     },
     {
@@ -1527,7 +1556,7 @@
       "datencenter"
      ],
      "largeurs": [
-      null
+      "375"
      ]
     },
     {
@@ -1537,7 +1566,7 @@
       "datencenter"
      ],
      "largeurs": [
-      null
+      "375"
      ]
     },
     {
@@ -1547,8 +1576,8 @@
       "msgs"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1558,22 +1587,12 @@
       "msgs"
      ],
      "largeurs": [
-      null,
-      null
-     ]
-    },
-    {
-     "vu": "Budget gesamt: offen",
-     "attendu_par_le_dictionnaire": null,
-     "ecrans": [
-      "unterkunft"
-     ],
-     "largeurs": [
-      null
+      "1440",
+      "375"
      ]
     }
    ],
-   "nb_total": 6,
+   "nb_total": 5,
    "repro": "1. Ouvrir p-rolle-unterkunft sur https://josan-app-staging.josan-cockpit.workers.dev. 2. Dans la barre du haut, ouvrir le selecteur de langue (div.jw.mbt-lang > button.jw-knopf) et choisir « ro ». 3. Attendre que document.documentElement.lang vaille la locale de cette langue. 4. Aller sur l'un des ecrans cites. 5. Relever innerText de <main> et comparer chaque ligne au meme relevé en allemand : les lignes identiques citees ci-dessus sont restees allemandes.",
    "niveau_preuve": "BROWSER_STAGING",
    "preuve": "evidence/s5-formes-base-brut.json"
@@ -1583,176 +1602,176 @@
    "instance": "X16-LANG/ro",
    "assertion": "les libelles de l'ecran sont rendus dans la langue choisie",
    "soll": "en « ro », tout libelle de la maison affiche a l'ecran est traduit",
-   "ist": "18 libelle(s) de la maison restent EN ALLEMAND et n'ont AUCUNE entree dans le dictionnaire de cette langue",
+   "ist": "22 libelle(s) de la maison restent EN ALLEMAND et n'ont AUCUNE entree dans le dictionnaire de cette langue",
    "impact": "ces mots-la ne sont pas traduisibles en l'etat : il manque l'entree, pas seulement son application",
    "bloquant": false,
    "exemples": [
     {
+     "vu": "JOSAN",
+     "cause": "litteral_de_src_absent_du_dictionnaire",
+     "ecrans": [
+      "assistent"
+     ],
+     "largeurs": [
+      "1440",
+      "375"
+     ]
+    },
+    {
      "vu": "FUNKTIONEN",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "monat"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "STATUS",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "monat"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "BÜP",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "plan"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
+     ]
+    },
+    {
+     "vu": "HELFER",
+     "cause": "litteral_de_src_absent_du_dictionnaire",
+     "ecrans": [
+      "plan"
+     ],
+     "largeurs": [
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "STUNDEN PRO FUNKTION",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "MITARBEITER DER WOCHE (ABGERECHNET ALS)",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "DOPPELSCHICHTEN (GEMELDET ALS)",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "LEISTUNGSNACHWEISE & RECHNUNG",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "postfach"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "KRAFTSTOFF & TANKBELEGE",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "postfach"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "postfach"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "postfach"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
      "vu": "Anhang Anfrage",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "datencenter"
      ],
      "largeurs": [
-      null
+      "375"
      ]
     },
     {
      "vu": "Entfernung unbekannt",
-     "cause": null,
+     "cause": "litteral_de_src_absent_du_dictionnaire",
      "ecrans": [
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
-     ]
-    },
-    {
-     "vu": "Preis pro Nacht unbekannt",
-     "cause": null,
-     "ecrans": [
-      "unterkunft"
-     ],
-     "largeurs": [
-      null,
-      null
-     ]
-    },
-    {
-     "vu": "Fahrt oder Unterkunft unbekannt",
-     "cause": null,
-     "ecrans": [
-      "unterkunft"
-     ],
-     "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     }
    ],
-   "nb_total": 18,
+   "nb_total": 22,
    "repro": "Meme recette que ci-dessus en langue « ro » ; les lignes citees sont presentes a l'identique dans le relevé allemand et dans le relevé « ro ».",
    "niveau_preuve": "BROWSER_STAGING",
    "preuve": "evidence/s5-formes-base-brut.json"
@@ -1770,12 +1789,12 @@
     {
      "vu": "# HELFER",
      "ecrans": [
-      null,
+      "assistent",
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1784,8 +1803,8 @@
       "monat"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1794,8 +1813,8 @@
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1804,8 +1823,8 @@
       "bilanz"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1814,8 +1833,8 @@
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1824,8 +1843,8 @@
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1834,8 +1853,8 @@
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1844,8 +1863,8 @@
       "unterkunft"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     },
     {
@@ -1854,8 +1873,8 @@
       "fzliste"
      ],
      "largeurs": [
-      null,
-      null
+      "1440",
+      "375"
      ]
     }
    ],
@@ -1869,25 +1888,25 @@
    "instance": "X16-LANG/375px/p-rolle-unterkunft",
    "assertion": "l'action reste complete a 375 px",
    "soll": "a 375 px, toute action offerte a 1440 px sur le MEME ecran et dans la MEME langue reste atteignable",
-   "ist": "17 action(s) distinctes offertes a 1440 px ne sont plus VISIBLES a 375 px, hors les doublons que la maison masque expres (classe « m-dup », 34 sur les ecrans allemands) ; 17 ecran(s) touches",
+   "ist": "16 action(s) distinctes offertes a 1440 px ne sont plus VISIBLES a 375 px, hors les doublons que la maison masque expres (classe « m-dup », 34 sur les ecrans allemands) ; 17 ecran(s) touches",
    "impact": "sur telephone, une action du bureau n'est plus offerte sur l'ecran ou elle l'etait : le metier doit revenir a un grand ecran pour l'accomplir",
    "bloquant": false,
    "reserve_de_mesure": "une action peut rester atteignable AILLEURS (tiroir ☰, menu replie) sans etre visible sur l'ecran mesure. Ce releve dit « plus visible sur cet ecran a cette largeur », pas « introuvable dans l'app ». La verification du tiroir est un blanc nomme ci-dessous.",
    "exemples": [
     {
-     "source": null,
+     "source": "data-anker",
      "cle": null,
-     "chemin": null,
+     "chemin": "[nav.faden-gruppe]",
      "ecrans": [
-      null,
+      "abweichungen",
       "abwesenheiten",
-      null,
+      "assistent",
       "bilanz",
       "datencenter",
-      null,
+      "dokumentation",
       "fahrgemeinschaft",
       "konto",
-      null,
+      "lage",
       "monat",
       "msgs",
       "plan",
@@ -1898,266 +1917,250 @@
       "unterkunft"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "data-anker",
      "cle": null,
-     "chemin": null,
+     "chemin": "[nav.faden-schirm]",
      "ecrans": [
       "bilanz",
       "msgs",
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "data-anker",
      "cle": null,
-     "chemin": null,
+     "chemin": "[planung.reiter-zutun]",
      "ecrans": [
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "data-anker",
      "cle": null,
-     "chemin": null,
+     "chemin": "[planung.reiter-vorschlag]",
      "ecrans": [
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "data-anker",
      "cle": null,
-     "chemin": null,
+     "chemin": "[planung.reiter-vergleich]",
      "ecrans": [
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "data-anker",
      "cle": null,
-     "chemin": null,
+     "chemin": "[planung.reiter-einstellungen]",
      "ecrans": [
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "texte",
      "cle": null,
-     "chemin": null,
+     "chemin": "[planung.zutun-filter]>button.pa2-chip.pa2-chip-an",
      "ecrans": [
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "texte",
      "cle": null,
-     "chemin": null,
+     "chemin": "[planung.zutun-filter]>button.pa2-chip",
      "ecrans": [
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "texte",
      "cle": null,
-     "chemin": null,
+     "chemin": "[planung.zutun-tag]>button.pa2-tag-kopf",
      "ecrans": [
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "texte",
      "cle": null,
-     "chemin": null,
+     "chemin": "[datencenter]>section.sec>div.sec-b>div.kf-lt-akt.dz-leiste>button.btn-ghost.sm",
+     "ecrans": [
+      "datencenter"
+     ],
+     "langues": [
+      "de"
+     ]
+    },
+    {
+     "source": "texte",
+     "cle": null,
+     "chemin": "div.msg-thread>div.chat-input.big>div.chat-send-row>div.jw.inp>button.jw-knopf",
      "ecrans": [
       "msgs"
      ],
      "langues": [
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "balise",
      "cle": null,
-     "chemin": null,
+     "chemin": "div.msgs-layout.m-list>div.msg-thread>div.chat-input.big>div.chat-send-row>button.btn-prim.sendbtn",
      "ecrans": [
       "msgs"
      ],
      "langues": [
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "texte",
      "cle": null,
-     "chemin": null,
+     "chemin": "[schale-glocke-ruf]>button.nbell-ruf-b",
      "ecrans": [
-      "msgs"
+      "abweichungen",
+      "abwesenheiten",
+      "dokumentation",
+      "fahrgemeinschaft",
+      "konto",
+      "lage",
+      "msgs",
+      "todos",
+      "unterkunft"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "pl",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "aria-label",
      "cle": null,
-     "chemin": null,
+     "chemin": "[schale-glocke-ruf]>button.nbell-ruf-x",
      "ecrans": [
-      "msgs"
+      "abweichungen",
+      "abwesenheiten",
+      "dokumentation",
+      "fahrgemeinschaft",
+      "konto",
+      "msgs",
+      "todos",
+      "unterkunft"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "pl",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "texte",
      "cle": null,
-     "chemin": null,
+     "chemin": "table.tbl>tbody>tr>td>button.btn-ghost.sm",
+     "ecrans": [
+      "dokumentation"
+     ],
+     "langues": [
+      "pl"
+     ]
+    },
+    {
+     "source": "data-anker",
+     "cle": null,
+     "chemin": "[push.aktivieren]",
      "ecrans": [
       "konto"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    {
-     "source": null,
-     "cle": null,
-     "chemin": null,
-     "ecrans": [
-      null,
-      "abwesenheiten",
-      "datencenter",
-      null,
-      "fahrgemeinschaft",
-      "msgs",
-      "postfach",
-      "unterkunft"
-     ],
-     "langues": [
-      null,
-      null
-     ]
-    },
-    {
-     "source": null,
-     "cle": null,
-     "chemin": null,
-     "ecrans": [
-      null,
-      "abwesenheiten",
-      "datencenter",
-      null,
-      "fahrgemeinschaft",
-      "msgs",
-      "postfach",
-      "unterkunft"
-     ],
-     "langues": [
-      null,
-      null
-     ]
-    },
-    {
-     "source": null,
-     "cle": null,
-     "chemin": null,
-     "ecrans": [
-      null
-     ],
-     "langues": [
-      null,
-      null,
-      null
+      "pl"
      ]
     }
    ],
-   "nb_total": 17,
+   "nb_total": 16,
    "repro": "1. Ouvrir p-rolle-unterkunft sur https://josan-app-staging.josan-cockpit.workers.dev en 1440x900. 2. Aller sur l'ecran cite. 3. Relever les boutons/liens/roles=button VISIBLES de <main> avec leur data-anker. 4. page.setViewportSize({width:375,height:812}) et ATTENDRE deux trames ; relire innerWidth DANS la page (matchMedia ne suit pas un redimensionnement deja fait). 5. Relever a nouveau : les cles citees ne sont plus visibles.",
    "niveau_preuve": "BROWSER_STAGING",
    "preuve": "evidence/s5-formes-base-brut.json"
@@ -2167,27 +2170,27 @@
    "instance": "X16-LANG/375px/p-rolle-fahrgemeinschaft",
    "assertion": "l'action reste complete a 375 px",
    "soll": "a 375 px, toute action offerte a 1440 px sur le MEME ecran et dans la MEME langue reste atteignable",
-   "ist": "15 action(s) distinctes offertes a 1440 px ne sont plus VISIBLES a 375 px, hors les doublons que la maison masque expres (classe « m-dup », 38 sur les ecrans allemands) ; 19 ecran(s) touches",
+   "ist": "13 action(s) distinctes offertes a 1440 px ne sont plus VISIBLES a 375 px, hors les doublons que la maison masque expres (classe « m-dup », 38 sur les ecrans allemands) ; 19 ecran(s) touches",
    "impact": "sur telephone, une action du bureau n'est plus offerte sur l'ecran ou elle l'etait : le metier doit revenir a un grand ecran pour l'accomplir",
    "bloquant": false,
    "reserve_de_mesure": "une action peut rester atteignable AILLEURS (tiroir ☰, menu replie) sans etre visible sur l'ecran mesure. Ce releve dit « plus visible sur cet ecran a cette largeur », pas « introuvable dans l'app ». La verification du tiroir est un blanc nomme ci-dessous.",
    "exemples": [
     {
-     "source": null,
+     "source": "data-anker",
      "cle": null,
-     "chemin": null,
+     "chemin": "[nav.faden-gruppe]",
      "ecrans": [
-      null,
+      "abweichungen",
       "abwesenheiten",
-      null,
+      "assistent",
       "bilanz",
       "datencenter",
-      null,
+      "dokumentation",
       "fahrgemeinschaft",
       "fzliste",
       "fzzuord",
       "konto",
-      null,
+      "lage",
       "monat",
       "msgs",
       "plan",
@@ -2198,225 +2201,205 @@
       "unterkunft"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "data-anker",
      "cle": null,
-     "chemin": null,
+     "chemin": "[nav.faden-schirm]",
      "ecrans": [
       "bilanz",
       "msgs",
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "data-anker",
      "cle": null,
-     "chemin": null,
+     "chemin": "[planung.reiter-zutun]",
      "ecrans": [
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "data-anker",
      "cle": null,
-     "chemin": null,
+     "chemin": "[planung.reiter-vorschlag]",
      "ecrans": [
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "data-anker",
      "cle": null,
-     "chemin": null,
+     "chemin": "[planung.reiter-vergleich]",
      "ecrans": [
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "data-anker",
      "cle": null,
-     "chemin": null,
+     "chemin": "[planung.reiter-einstellungen]",
      "ecrans": [
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "texte",
      "cle": null,
-     "chemin": null,
+     "chemin": "[planung.zutun-filter]>button.pa2-chip.pa2-chip-an",
      "ecrans": [
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "texte",
      "cle": null,
-     "chemin": null,
+     "chemin": "[planung.zutun-filter]>button.pa2-chip",
      "ecrans": [
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "texte",
      "cle": null,
-     "chemin": null,
+     "chemin": "[planung.zutun-tag]>button.pa2-tag-kopf",
      "ecrans": [
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "texte",
      "cle": null,
-     "chemin": null,
-     "ecrans": [
-      "datencenter"
-     ],
-     "langues": [
-      null
-     ]
-    },
-    {
-     "source": null,
-     "cle": null,
-     "chemin": null,
-     "ecrans": [
-      "datencenter"
-     ],
-     "langues": [
-      null
-     ]
-    },
-    {
-     "source": null,
-     "cle": null,
-     "chemin": null,
+     "chemin": "div.msg-thread>div.chat-input.big>div.chat-send-row>div.jw.inp>button.jw-knopf",
      "ecrans": [
       "msgs"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "balise",
      "cle": null,
-     "chemin": null,
+     "chemin": "div.msgs-layout.m-list>div.msg-thread>div.chat-input.big>div.chat-send-row>button.btn-prim.sendbtn",
      "ecrans": [
       "msgs"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "texte",
      "cle": null,
-     "chemin": null,
+     "chemin": "table.tbl>tbody>tr>td>button.btn-ghost.sm",
      "ecrans": [
-      null
+      "dokumentation"
      ],
      "langues": [
-      null,
-      null,
-      null
+      "de",
+      "ro",
+      "tr"
      ]
     },
     {
-     "source": null,
+     "source": "data-anker",
      "cle": null,
-     "chemin": null,
+     "chemin": "[push.aktivieren]",
      "ecrans": [
       "konto"
      ],
      "langues": [
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "tr"
      ]
     }
    ],
-   "nb_total": 15,
+   "nb_total": 13,
    "repro": "1. Ouvrir p-rolle-fahrgemeinschaft sur https://josan-app-staging.josan-cockpit.workers.dev en 1440x900. 2. Aller sur l'ecran cite. 3. Relever les boutons/liens/roles=button VISIBLES de <main> avec leur data-anker. 4. page.setViewportSize({width:375,height:812}) et ATTENDRE deux trames ; relire innerWidth DANS la page (matchMedia ne suit pas un redimensionnement deja fait). 5. Relever a nouveau : les cles citees ne sont plus visibles.",
    "niveau_preuve": "BROWSER_STAGING",
    "preuve": "evidence/s5-formes-base-brut.json"
@@ -2426,13 +2409,13 @@
    "instance": "X16-LANG/375px/p-rolle-unterkunft",
    "assertion": "le libelle reste lisible",
    "soll": "a 375 px, un texte tient dans son cadre",
-   "ist": "16 emplacement(s) distincts ou un texte SORT de son cadre (element dans le flux ; les elements hors du flux — absolute/fixed, badges et pastilles — ne sont pas comptes)",
+   "ist": "17 emplacement(s) distincts ou un texte SORT de son cadre (element dans le flux ; les elements hors du flux — absolute/fixed, badges et pastilles — ne sont pas comptes)",
    "impact": "le texte deborde et se superpose a son voisin ou sort de l'ecran",
    "bloquant": false,
    "exemples": [
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[wochenplan.raster]>div.wm-kopfzeile>div.wm-dh.wm-kopf>span.wm-d",
+     "balise": "span",
      "texte_si_de_la_maison": "Do",
      "depasse_px_max": 955,
      "sort_de_l_ecran": true,
@@ -2440,17 +2423,17 @@
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[wochenplan.raster]>div.wm-kopfzeile>div.wm-dh.wm-kopf>span.wm-n",
+     "balise": "span",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 919,
      "sort_de_l_ecran": true,
@@ -2458,17 +2441,17 @@
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "table.matrix>thead>tr>th.kwcol>small",
+     "balise": "small",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 573,
      "sort_de_l_ecran": true,
@@ -2476,17 +2459,30 @@
       "quartal"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "table.tbl>tbody>tr>td>button.btn-ghost.sm",
+     "balise": "button",
+     "texte_si_de_la_maison": null,
+     "depasse_px_max": 486,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "dokumentation"
+     ],
+     "langues": [
+      "tr"
+     ]
+    },
+    {
+     "chemin": "section.wm-linie.wm-linie-neu>div.wm-woche>div.wm-zelle.wm-leer>button.wm-slot>span.wm-slot-ic",
+     "balise": "span",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 440,
      "sort_de_l_ecran": true,
@@ -2494,17 +2490,17 @@
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[aufgabe-panel-filter-verantwortlich]>span.lbl",
+     "balise": "span",
      "texte_si_de_la_maison": "Verantwortlich",
      "depasse_px_max": 416,
      "sort_de_l_ecran": true,
@@ -2512,45 +2508,51 @@
       "todos"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "div.tbl-wrap>table.tbl>thead>tr>th",
+     "balise": "th",
      "texte_si_de_la_maison": "Fassung",
-     "depasse_px_max": 362,
+     "depasse_px_max": 407,
      "sort_de_l_ecran": true,
      "ecrans": [
-      null
+      "dokumentation"
      ],
      "langues": [
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "div.tbl-wrap>table.tbl>tbody>tr>td.fns",
+     "balise": "td",
      "texte_si_de_la_maison": "Version #",
-     "depasse_px_max": 362,
+     "depasse_px_max": 407,
      "sort_de_l_ecran": true,
      "ecrans": [
-      null
+      "dokumentation"
      ],
      "langues": [
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "div.table-scroll.ts-karten>table.tbl.tbl-karten>thead>tr>th.r",
+     "balise": "th",
      "texte_si_de_la_maison": "Einsätze",
      "depasse_px_max": 347,
      "sort_de_l_ecran": false,
@@ -2558,31 +2560,34 @@
       "bilanz"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "div.tbl-wrap>table.tbl>tbody>tr>td",
+     "balise": "td",
      "texte_si_de_la_maison": "—",
-     "depasse_px_max": 292,
+     "depasse_px_max": 325,
      "sort_de_l_ecran": true,
      "ecrans": [
-      null
+      "dokumentation"
      ],
      "langues": [
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[aufgabe-panel-filter-baustelle]>span.lbl",
+     "balise": "span",
      "texte_si_de_la_maison": "Baustelle",
      "depasse_px_max": 203,
      "sort_de_l_ecran": true,
@@ -2590,17 +2595,17 @@
       "todos"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "div.table-scroll.ts-karten>table.tbl.tbl-karten>thead>tr>th",
+     "balise": "th",
      "texte_si_de_la_maison": "Mitarbeiter",
      "depasse_px_max": 184,
      "sort_de_l_ecran": false,
@@ -2608,17 +2613,17 @@
       "bilanz"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "section.wm-linie.wm-linie-neu>div.wm-woche>div.wm-zelle.wm-leer>button.wm-slot>span.wm-slot-t",
+     "balise": "span",
      "texte_si_de_la_maison": "Baustelle",
      "depasse_px_max": 145,
      "sort_de_l_ecran": true,
@@ -2626,17 +2631,17 @@
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[aufgabe-panel-filter-zu_pruefen]>span.aufg-f-z",
+     "balise": "span",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 134,
      "sort_de_l_ecran": true,
@@ -2644,17 +2649,17 @@
       "todos"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[aufgabe-panel-filter-zu_pruefen]>span",
+     "balise": "span",
      "texte_si_de_la_maison": "Zu prüfen",
      "depasse_px_max": 105,
      "sort_de_l_ecran": true,
@@ -2662,29 +2667,16 @@
       "todos"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    {
-     "chemin": null,
-     "balise": null,
-     "texte_si_de_la_maison": null,
-     "depasse_px_max": 16,
-     "sort_de_l_ecran": true,
-     "ecrans": [
-      "datencenter"
-     ],
-     "langues": [
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     }
    ],
-   "nb_total": 16,
+   "nb_total": 17,
    "nb_ecrans_ou_la_page_entiere_deborde": 0,
    "repro": "1. Ouvrir p-rolle-unterkunft, largeur 375. 2. Aller sur l'ecran cite, langue citee. 3. Pour l'element du chemin cite : lire getBoundingClientRect() et celui de son parent, et getComputedStyle. 4. L'element est dans le flux (position ni absolute ni fixed) et son bord droit depasse celui de son parent, ou bien scrollWidth > clientWidth sans overflow cache.",
    "niveau_preuve": "BROWSER_STAGING",
@@ -2701,40 +2693,40 @@
    "note_de_mesure": "un element DEJA COMPRIME ne dit pas la largeur qu'il lui faudrait : on ne la mesure donc pas, on constate la coupe.",
    "exemples": [
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "div.plan-toolbar.feld-reihe>label.lbl.grow>div.jw.inp>button.jw-knopf>span.jw-wert",
+     "balise": "span",
      "texte_si_de_la_maison": null,
      "ecrans": [
       "postfach"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[aufgabe-panel-zeile]>span.aufg-z-kopf>span.aufg-z-titel",
+     "balise": "span",
      "texte_si_de_la_maison": null,
      "ecrans": [
       "todos"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "header.mainbar.no-print>div.wp>div.jw>button.jw-knopf>span.jw-wert",
+     "balise": "span",
      "texte_si_de_la_maison": null,
      "ecrans": [
       "bilanz",
@@ -2742,11 +2734,11 @@
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     }
    ],
@@ -2765,8 +2757,8 @@
    "bloquant": false,
    "exemples": [
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "div.matrix-scroll>table.matrix>thead>tr>th.kwcol",
+     "balise": "th",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 526,
      "sort_de_l_ecran": true,
@@ -2774,17 +2766,17 @@
       "quartal"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "table.matrix>thead>tr>th.kwcol>small",
+     "balise": "small",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 462,
      "sort_de_l_ecran": true,
@@ -2792,17 +2784,17 @@
       "quartal"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[datencenter.dokument.dokumentation:DOK-2026-EL-0002-v2]>td.no-print>div.kf-lt-akt>button.linkbtn",
+     "balise": "button",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 18,
      "sort_de_l_ecran": true,
@@ -2810,13 +2802,12 @@
       "datencenter"
      ],
      "langues": [
-      null,
-      null
+      "pl"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[datencenter.fiche.oeffnen]",
+     "balise": "button",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 18,
      "sort_de_l_ecran": true,
@@ -2824,13 +2815,12 @@
       "datencenter"
      ],
      "langues": [
-      null,
-      null
+      "pl"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[datencenter.dokument.dokumentation:DOK-2026-EL-0002-v2]>td.no-print>div.kf-lt-akt>button.linkbtn.del",
+     "balise": "button",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 18,
      "sort_de_l_ecran": true,
@@ -2838,13 +2828,12 @@
       "datencenter"
      ],
      "langues": [
-      null,
-      null
+      "pl"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[datencenter.dokument.dokumentation:DOK-2026-BE-0002-v2]>td.no-print>div.kf-lt-akt>button.linkbtn",
+     "balise": "button",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 18,
      "sort_de_l_ecran": true,
@@ -2852,13 +2841,12 @@
       "datencenter"
      ],
      "langues": [
-      null,
-      null
+      "pl"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[datencenter]>section.sec>div.sec-b>details.dz-erkl>summary",
+     "balise": "summary",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 0,
      "sort_de_l_ecran": false,
@@ -2866,12 +2854,12 @@
       "datencenter"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     }
    ],
@@ -2892,105 +2880,105 @@
    "note_de_mesure": "un element DEJA COMPRIME ne dit pas la largeur qu'il lui faudrait : on ne la mesure donc pas, on constate la coupe.",
    "exemples": [
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[wochenplan.besetzung]>div.wm-crow>em.wm-fn",
+     "balise": "em",
      "texte_si_de_la_maison": null,
      "ecrans": [
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[wochenplan.besetzung]>div.wm-crow>b.bst-nm-rot",
+     "balise": "b",
      "texte_si_de_la_maison": null,
      "ecrans": [
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[wochenplan.karte]>div.wm-mat",
+     "balise": "div",
      "texte_si_de_la_maison": null,
      "ecrans": [
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "div.msgs-layout.m-list>div.msgs-list>button.msgs-item>span.mi-body>em",
+     "balise": "em",
      "texte_si_de_la_maison": null,
      "ecrans": [
       "msgs"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[aufgabe-panel-zeile]>span.aufg-z-kopf>span.aufg-z-titel",
+     "balise": "span",
      "texte_si_de_la_maison": null,
      "ecrans": [
       "todos"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[unterkunft-entscheidung.kandidat-neu]>div.uke-angebot>label.uke-feld>span.datum-feld.inp>span.datum-anzeige",
+     "balise": "span",
      "texte_si_de_la_maison": null,
      "ecrans": [
       "unterkunft"
      ],
      "langues": [
-      null
+      "fr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[unterkunft-entscheidung.fall.angebot.geprueft]>span.datum-feld.inp>span.datum-anzeige",
+     "balise": "span",
      "texte_si_de_la_maison": null,
      "ecrans": [
       "unterkunft"
      ],
      "langues": [
-      null
+      "fr"
      ]
     }
    ],
@@ -3004,13 +2992,13 @@
    "instance": "X16-LANG/375px/p-rolle-fahrgemeinschaft",
    "assertion": "le libelle reste lisible",
    "soll": "a 375 px, un texte tient dans son cadre",
-   "ist": "13 emplacement(s) distincts ou un texte SORT de son cadre (element dans le flux ; les elements hors du flux — absolute/fixed, badges et pastilles — ne sont pas comptes)",
+   "ist": "16 emplacement(s) distincts ou un texte SORT de son cadre (element dans le flux ; les elements hors du flux — absolute/fixed, badges et pastilles — ne sont pas comptes)",
    "impact": "le texte deborde et se superpose a son voisin ou sort de l'ecran",
    "bloquant": false,
    "exemples": [
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[wochenplan.raster]>div.wm-kopfzeile>div.wm-dh.wm-kopf>span.wm-d",
+     "balise": "span",
      "texte_si_de_la_maison": "Do",
      "depasse_px_max": 955,
      "sort_de_l_ecran": true,
@@ -3018,17 +3006,17 @@
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[wochenplan.raster]>div.wm-kopfzeile>div.wm-dh.wm-kopf>span.wm-n",
+     "balise": "span",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 919,
      "sort_de_l_ecran": true,
@@ -3036,17 +3024,17 @@
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "table.matrix>thead>tr>th.kwcol>small",
+     "balise": "small",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 573,
      "sort_de_l_ecran": true,
@@ -3054,17 +3042,17 @@
       "quartal"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "section.wm-linie.wm-linie-neu>div.wm-woche>div.wm-zelle.wm-leer>button.wm-slot>span.wm-slot-ic",
+     "balise": "span",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 440,
      "sort_de_l_ecran": true,
@@ -3072,17 +3060,17 @@
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[aufgabe-panel-filter-verantwortlich]>span.lbl",
+     "balise": "span",
      "texte_si_de_la_maison": "Verantwortlich",
      "depasse_px_max": 416,
      "sort_de_l_ecran": true,
@@ -3090,17 +3078,47 @@
       "todos"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "div.tbl-wrap>table.tbl>thead>tr>th",
+     "balise": "th",
+     "texte_si_de_la_maison": "Fassung",
+     "depasse_px_max": 404,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "dokumentation"
+     ],
+     "langues": [
+      "en",
+      "fr",
+      "pl"
+     ]
+    },
+    {
+     "chemin": "div.tbl-wrap>table.tbl>tbody>tr>td.fns",
+     "balise": "td",
+     "texte_si_de_la_maison": "Version #",
+     "depasse_px_max": 404,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "dokumentation"
+     ],
+     "langues": [
+      "en",
+      "fr",
+      "pl"
+     ]
+    },
+    {
+     "chemin": "div.table-scroll.ts-karten>table.tbl.tbl-karten>thead>tr>th.r",
+     "balise": "th",
      "texte_si_de_la_maison": "Einsätze",
      "depasse_px_max": 347,
      "sort_de_l_ecran": false,
@@ -3108,17 +3126,32 @@
       "bilanz"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "div.tbl-wrap>table.tbl>tbody>tr>td",
+     "balise": "td",
+     "texte_si_de_la_maison": "—",
+     "depasse_px_max": 331,
+     "sort_de_l_ecran": true,
+     "ecrans": [
+      "dokumentation"
+     ],
+     "langues": [
+      "en",
+      "fr",
+      "pl"
+     ]
+    },
+    {
+     "chemin": "[aufgabe-panel-filter-baustelle]>span.lbl",
+     "balise": "span",
      "texte_si_de_la_maison": "Baustelle",
      "depasse_px_max": 203,
      "sort_de_l_ecran": true,
@@ -3126,17 +3159,17 @@
       "todos"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "div.table-scroll.ts-karten>table.tbl.tbl-karten>thead>tr>th",
+     "balise": "th",
      "texte_si_de_la_maison": "Mitarbeiter",
      "depasse_px_max": 184,
      "sort_de_l_ecran": false,
@@ -3144,17 +3177,17 @@
       "bilanz"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "section.wm-linie.wm-linie-neu>div.wm-woche>div.wm-zelle.wm-leer>button.wm-slot>span.wm-slot-t",
+     "balise": "span",
      "texte_si_de_la_maison": "Baustelle",
      "depasse_px_max": 145,
      "sort_de_l_ecran": true,
@@ -3162,17 +3195,17 @@
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[aufgabe-panel-filter-zu_pruefen]>span.aufg-f-z",
+     "balise": "span",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 134,
      "sort_de_l_ecran": true,
@@ -3180,17 +3213,17 @@
       "todos"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[aufgabe-panel-filter-zu_pruefen]>span",
+     "balise": "span",
      "texte_si_de_la_maison": "Zu prüfen",
      "depasse_px_max": 105,
      "sort_de_l_ecran": true,
@@ -3198,17 +3231,17 @@
       "todos"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[datencenter.blick.situationen]>span.dc-zahl",
+     "balise": "span",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 16,
      "sort_de_l_ecran": true,
@@ -3216,29 +3249,11 @@
       "datencenter"
      ],
      "langues": [
-      null
-     ]
-    },
-    {
-     "chemin": null,
-     "balise": null,
-     "texte_si_de_la_maison": null,
-     "depasse_px_max": 0,
-     "sort_de_l_ecran": false,
-     "ecrans": [
-      "datencenter"
-     ],
-     "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "pl"
      ]
     }
    ],
-   "nb_total": 13,
+   "nb_total": 16,
    "nb_ecrans_ou_la_page_entiere_deborde": 0,
    "repro": "1. Ouvrir p-rolle-fahrgemeinschaft, largeur 375. 2. Aller sur l'ecran cite, langue citee. 3. Pour l'element du chemin cite : lire getBoundingClientRect() et celui de son parent, et getComputedStyle. 4. L'element est dans le flux (position ni absolute ni fixed) et son bord droit depasse celui de son parent, ou bien scrollWidth > clientWidth sans overflow cache.",
    "niveau_preuve": "BROWSER_STAGING",
@@ -3255,40 +3270,40 @@
    "note_de_mesure": "un element DEJA COMPRIME ne dit pas la largeur qu'il lui faudrait : on ne la mesure donc pas, on constate la coupe.",
    "exemples": [
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "div.plan-toolbar.feld-reihe>label.lbl.grow>div.jw.inp>button.jw-knopf>span.jw-wert",
+     "balise": "span",
      "texte_si_de_la_maison": null,
      "ecrans": [
       "postfach"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[aufgabe-panel-zeile]>span.aufg-z-kopf>span.aufg-z-titel",
+     "balise": "span",
      "texte_si_de_la_maison": null,
      "ecrans": [
       "todos"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "header.mainbar.no-print>div.wp>div.jw>button.jw-knopf>span.jw-wert",
+     "balise": "span",
      "texte_si_de_la_maison": null,
      "ecrans": [
       "bilanz",
@@ -3296,11 +3311,11 @@
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     }
    ],
@@ -3319,8 +3334,8 @@
    "bloquant": false,
    "exemples": [
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "div.matrix-scroll>table.matrix>thead>tr>th.kwcol",
+     "balise": "th",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 526,
      "sort_de_l_ecran": true,
@@ -3328,17 +3343,17 @@
       "quartal"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "table.matrix>thead>tr>th.kwcol>small",
+     "balise": "small",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 462,
      "sort_de_l_ecran": true,
@@ -3346,17 +3361,17 @@
       "quartal"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[datencenter.dokument.dokumentation:DOK-2026-EL-0002-v2]>td.no-print>div.kf-lt-akt>button.linkbtn",
+     "balise": "button",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 18,
      "sort_de_l_ecran": true,
@@ -3364,12 +3379,13 @@
       "datencenter"
      ],
      "langues": [
-      null
+      "de",
+      "pl"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[datencenter.fiche.oeffnen]",
+     "balise": "button",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 18,
      "sort_de_l_ecran": true,
@@ -3377,12 +3393,13 @@
       "datencenter"
      ],
      "langues": [
-      null
+      "de",
+      "pl"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[datencenter.dokument.dokumentation:DOK-2026-EL-0002-v2]>td.no-print>div.kf-lt-akt>button.linkbtn.del",
+     "balise": "button",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 18,
      "sort_de_l_ecran": true,
@@ -3390,12 +3407,13 @@
       "datencenter"
      ],
      "langues": [
-      null
+      "de",
+      "pl"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[datencenter.dokument.dokumentation:DOK-2026-BE-0002-v2]>td.no-print>div.kf-lt-akt>button.linkbtn",
+     "balise": "button",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 18,
      "sort_de_l_ecran": true,
@@ -3403,12 +3421,13 @@
       "datencenter"
      ],
      "langues": [
-      null
+      "de",
+      "pl"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[datencenter]>section.sec>div.sec-b>details.dz-erkl>summary",
+     "balise": "summary",
      "texte_si_de_la_maison": null,
      "depasse_px_max": 0,
      "sort_de_l_ecran": false,
@@ -3416,12 +3435,12 @@
       "datencenter"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     }
    ],
@@ -3442,105 +3461,105 @@
    "note_de_mesure": "un element DEJA COMPRIME ne dit pas la largeur qu'il lui faudrait : on ne la mesure donc pas, on constate la coupe.",
    "exemples": [
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[wochenplan.besetzung]>div.wm-crow>em.wm-fn",
+     "balise": "em",
      "texte_si_de_la_maison": null,
      "ecrans": [
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[wochenplan.besetzung]>div.wm-crow>b.bst-nm-rot",
+     "balise": "b",
      "texte_si_de_la_maison": null,
      "ecrans": [
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[wochenplan.karte]>div.wm-mat",
+     "balise": "div",
      "texte_si_de_la_maison": null,
      "ecrans": [
       "plan"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "div.msgs-layout.m-list>div.msgs-list>button.msgs-item>span.mi-body>em",
+     "balise": "em",
      "texte_si_de_la_maison": null,
      "ecrans": [
       "msgs"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[aufgabe-panel-zeile]>span.aufg-z-kopf>span.aufg-z-titel",
+     "balise": "span",
      "texte_si_de_la_maison": null,
      "ecrans": [
       "todos"
      ],
      "langues": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "de",
+      "en",
+      "fr",
+      "pl",
+      "ro",
+      "tr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[unterkunft-entscheidung.kandidat-neu]>div.uke-angebot>label.uke-feld>span.datum-feld.inp>span.datum-anzeige",
+     "balise": "span",
      "texte_si_de_la_maison": null,
      "ecrans": [
       "unterkunft"
      ],
      "langues": [
-      null
+      "fr"
      ]
     },
     {
-     "chemin": null,
-     "balise": null,
+     "chemin": "[unterkunft-entscheidung.fall.angebot.geprueft]>span.datum-feld.inp>span.datum-anzeige",
+     "balise": "span",
      "texte_si_de_la_maison": null,
      "ecrans": [
       "unterkunft"
      ],
      "langues": [
-      null
+      "fr"
      ]
     }
    ],
@@ -3595,6 +3614,6 @@
   }
  ],
  "note_de_confidentialite": "Relevé ÉPURÉ (scripts/sim5/s5-epurer.mjs). Toute chaîne venue de l'écran a repassé le portillon durci de s5-dico.mjs#recopiable : elle n'est écrite que si elle est une CLÉ EXACTE du dictionnaire de la maison, ou un LITTÉRAL de src/ dont chaque mot de trois lettres ou plus est un mot allemand que la maison emploie déjà. Ce qui n'a pas passé vaut null et n'est que compté. Tout nombre est masqué par « # ». Le staging porte des fiches réelles importées (CONSIGNES-SIM5.md §7).",
- "refuses_par_le_portillon_de_confidentialite": 845,
- "epure_le": "2026-10-21T10:52:36.172Z"
+ "refuses_par_le_portillon_de_confidentialite": 23,
+ "epure_le": "2026-10-21T13:46:06.453Z"
 }

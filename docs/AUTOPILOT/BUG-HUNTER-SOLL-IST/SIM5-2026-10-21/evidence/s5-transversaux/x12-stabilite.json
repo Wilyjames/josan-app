@@ -1,0 +1,268 @@
+{
+ "schema": "sim5-s5-x12-stable-v1",
+ "ligne": "S5",
+ "crosscut": "X12-PERSIST",
+ "ferme": "BL-X12-01",
+ "mesure_le": "2026-10-21T13:46:19.470Z",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "niveau_preuve": "BROWSER_STAGING",
+ "methode": "trois relevés consecutifs au meme nombre de lignes, a une seconde d'intervalle, AVANT et APRES le rechargement. Un ecran qui ne se stabilise pas en 60 s le dit.",
+ "ecrans": {
+  "p-rolle-unterkunft /unterkunft": {
+   "avant_rechargement": {
+    "stable": true,
+    "lignes": 348,
+    "chemin": [
+     {
+      "t": 0.2,
+      "lignes": 347
+     },
+     {
+      "t": 1.3,
+      "lignes": 349
+     },
+     {
+      "t": 2.4,
+      "lignes": 348
+     },
+     {
+      "t": 3.6,
+      "lignes": 348
+     },
+     {
+      "t": 4.7,
+      "lignes": 348
+     }
+    ]
+   },
+   "apres_rechargement": {
+    "stable": true,
+    "lignes": 348,
+    "chemin": [
+     {
+      "t": 0,
+      "lignes": 5
+     },
+     {
+      "t": 1.3,
+      "lignes": 333
+     },
+     {
+      "t": 2.5,
+      "lignes": 350
+     },
+     {
+      "t": 3.6,
+      "lignes": 350
+     },
+     {
+      "t": 4.7,
+      "lignes": 346
+     },
+     {
+      "t": 5.8,
+      "lignes": 348
+     },
+     {
+      "t": 7,
+      "lignes": 348
+     },
+     {
+      "t": 8.1,
+      "lignes": 348
+     }
+    ]
+   },
+   "memes_lignes": true,
+   "meme_texte_de_la_maison": false,
+   "nb_textes_de_la_maison": {
+    "avant": 74,
+    "apres": 75
+   },
+   "seulement_avant": [],
+   "seulement_apres": [
+    "Unterkunft prüfen"
+   ]
+  },
+  "p-rolle-unterkunft /fahrgemeinschaft": {
+   "avant_rechargement": {
+    "stable": true,
+    "lignes": 20,
+    "chemin": [
+     {
+      "t": 0,
+      "lignes": 20
+     },
+     {
+      "t": 1,
+      "lignes": 20
+     },
+     {
+      "t": 2.1,
+      "lignes": 20
+     }
+    ]
+   },
+   "apres_rechargement": {
+    "stable": true,
+    "lignes": 18,
+    "chemin": [
+     {
+      "t": 0,
+      "lignes": 5
+     },
+     {
+      "t": 1,
+      "lignes": 18
+     },
+     {
+      "t": 2,
+      "lignes": 18
+     },
+     {
+      "t": 3.1,
+      "lignes": 18
+     }
+    ]
+   },
+   "memes_lignes": false,
+   "meme_texte_de_la_maison": false,
+   "nb_textes_de_la_maison": {
+    "avant": 6,
+    "apres": 5
+   },
+   "seulement_avant": [
+    "Unterkunft prüfen"
+   ],
+   "seulement_apres": []
+  },
+  "p-rolle-fahrgemeinschaft /unterkunft": {
+   "avant_rechargement": {
+    "stable": true,
+    "lignes": 347,
+    "chemin": [
+     {
+      "t": 0.2,
+      "lignes": 348
+     },
+     {
+      "t": 1.3,
+      "lignes": 348
+     },
+     {
+      "t": 2.4,
+      "lignes": 347
+     },
+     {
+      "t": 3.5,
+      "lignes": 347
+     },
+     {
+      "t": 4.6,
+      "lignes": 347
+     }
+    ]
+   },
+   "apres_rechargement": {
+    "stable": true,
+    "lignes": 347,
+    "chemin": [
+     {
+      "t": 0,
+      "lignes": 5
+     },
+     {
+      "t": 1.3,
+      "lignes": 333
+     },
+     {
+      "t": 2.4,
+      "lignes": 351
+     },
+     {
+      "t": 3.6,
+      "lignes": 350
+     },
+     {
+      "t": 4.7,
+      "lignes": 350
+     },
+     {
+      "t": 5.8,
+      "lignes": 347
+     },
+     {
+      "t": 6.9,
+      "lignes": 347
+     },
+     {
+      "t": 8,
+      "lignes": 347
+     }
+    ]
+   },
+   "memes_lignes": true,
+   "meme_texte_de_la_maison": true,
+   "nb_textes_de_la_maison": {
+    "avant": 74,
+    "apres": 74
+   },
+   "seulement_avant": [],
+   "seulement_apres": []
+  },
+  "p-rolle-fahrgemeinschaft /fahrgemeinschaft": {
+   "avant_rechargement": {
+    "stable": true,
+    "lignes": 19,
+    "chemin": [
+     {
+      "t": 0,
+      "lignes": 19
+     },
+     {
+      "t": 1,
+      "lignes": 19
+     },
+     {
+      "t": 2,
+      "lignes": 19
+     }
+    ]
+   },
+   "apres_rechargement": {
+    "stable": true,
+    "lignes": 19,
+    "chemin": [
+     {
+      "t": 0,
+      "lignes": 18
+     },
+     {
+      "t": 1.1,
+      "lignes": 18
+     },
+     {
+      "t": 2.1,
+      "lignes": 19
+     },
+     {
+      "t": 3.1,
+      "lignes": 19
+     },
+     {
+      "t": 4.1,
+      "lignes": 19
+     }
+    ]
+   },
+   "memes_lignes": true,
+   "meme_texte_de_la_maison": true,
+   "nb_textes_de_la_maison": {
+    "avant": 5,
+    "apres": 5
+   },
+   "seulement_avant": [],
+   "seulement_apres": []
+  }
+ }
+}

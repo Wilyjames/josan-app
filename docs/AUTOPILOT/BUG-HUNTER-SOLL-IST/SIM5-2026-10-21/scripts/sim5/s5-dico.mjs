@@ -191,3 +191,112 @@ export function recopiable(s) {
   if (CLES_AUTO.has(s)) return true;
   return estLitteralDuCode(s) && motsTousConnus(s);
 }
+
+// ------------------------------------------------------------
+//  LE TROISIEME SIGNAL : LA VALEUR TRADUITE, POUR UN ECRAN QUI N'EST PAS
+//  EN ALLEMAND.
+//
+//  Mesure du 21.10 (S5) : le premier jeu de captures a rendu 0 preuve sur
+//  19 tentatives. La cause n'etait pas la confidentialite : `recopiable()`
+//  ne connait que des chaines ALLEMANDES (les cles du dictionnaire et les
+//  litteraux de src/). Sur un ecran turc, le menu de gauche porte les
+//  VALEURS turques du dictionnaire — 1 ligne « de la maison » sur 52, alors
+//  que les 52 sont des libelles de la maison. Le garde refusait donc tout
+//  ecran traduit par construction.
+//
+//  Ce qu'on ajoute n'ouvre rien : une valeur de `src/i18n.auto.js` est une
+//  chaine LIVREE DANS LE DEPOT, ecrite par la maison, pas une donnee de
+//  fiche — verifie le 21.10 : aucune des 65 900 valeurs ne porte un des noms
+//  vus a l'ecran de staging. Et on ne l'accepte que si SA CLE allemande
+//  passe deja le garde-fou `motsTousConnus` : la traduction d'un libelle sur
+//  lequel on se serait refuse reste refusee.
+// ------------------------------------------------------------
+const VALEURS = new Map();          // lang -> Set de valeurs recopiables
+const VALEURS_MASQUEES = new Map(); // lang -> Set des memes, nombres masques
+
+function valeursDe(lang) {
+  if (VALEURS.has(lang)) return VALEURS.get(lang);
+  const brut = new Set(), masq = new Set();
+  const table = auto[lang] || {};
+  for (const [k, v] of Object.entries(table)) {
+    if (typeof v !== "string" || !v) continue;
+    if (!motsTousConnus(k)) continue;   // la cle allemande doit deja passer le garde-fou
+    brut.add(v);
+    const m = masquerNombres(v);
+    if (m.length >= 3) masq.add(m);
+  }
+  VALEURS.set(lang, brut); VALEURS_MASQUEES.set(lang, masq);
+  return brut;
+}
+
+/** Recopiable SUR UN ECRAN DONNE : chaine de la maison en allemand, ou
+ *  valeur livree du dictionnaire pour la langue affichee. */
+export function recopiableEn(s, lang) {
+  if (!s) return false;
+  if (recopiable(s)) return true;
+  if (NOMS_DE_LANGUE.has(s)) return true;
+  if (!lang || lang === "de" || !LANGUES_TRADUITES.includes(lang)) return false;
+  valeursDe(lang);
+  if (VALEURS.get(lang).has(s)) return true;
+  const m = masquerNombres(s);
+  return m.length >= 3 && VALEURS_MASQUEES.get(lang).has(m);
+}
+
+/** Une ligne qui ne porte aucune lettre (un compteur, une puce, « ▾ ») ne
+ *  peut designer personne : elle ne bloque pas une capture. */
+const sansLettre = (s) => !/\p{L}/u.test(String(s || ""));
+
+/** Aucun mot de trois lettres ou plus : « KW43 », « Mo », « Σ h », « … +12 ».
+ *  Un nom de famille importe en porte toujours un — c'est exactement ce que
+ *  le garde-fou `motsTousConnus` cherche. Un morceau qui n'en porte aucun ne
+ *  peut donc designer personne. */
+const sansMotNommable = (s) => !/\p{L}{3,}/u.test(String(s || ""));
+
+/** Les ornements de bord : l'icone « ⓘ », la fleche « ▾ », la puce. On les
+ *  retire avant de comparer, jamais au milieu : « ⓘ Info » est le libelle
+ *  « Info » de la maison, pas une donnee. */
+const sansOrnement = (s) => String(s || "").replace(/^[^\p{L}\p{N}]+/u, "").replace(/[^\p{L}\p{N}%)]+$/u, "").trim();
+
+/** Les separateurs que la maison met entre un libelle et son compte :
+ *  « Archiv (3) », « KW 43 · 19.10. », « Lohn — offen ». */
+const MORCEAUX = /[()·•|/,;]|\s[—–]\s|:\s/;
+
+/** UNE LIGNE PEUT-ELLE PARTIR EN PREUVE ?
+ *  Soit elle est, entiere, un texte de la maison dans la langue affichee ;
+ *  soit CHACUN de ses morceaux l'est, ou ne nomme personne. Un nom de
+ *  personne ne porte pas de separateur : il reste un seul morceau, et ce
+ *  morceau est refuse. Le decoupage ne peut donc pas ouvrir la porte — il ne
+ *  fait que rendre lisibles les libelles que la maison assemble elle-meme. */
+export function ligneSansDonnee(l, lang) {
+  const t = sansOrnement(l);
+  if (!t || sansLettre(t) || sansMotNommable(t)) return true;
+  if (recopiableEn(t, lang)) return true;
+  const morceaux = t.split(MORCEAUX).map((x) => sansOrnement(x)).filter(Boolean);
+  if (morceaux.length < 2) return false;
+  return morceaux.every((m) => sansLettre(m) || sansMotNommable(m) || recopiableEn(m, lang));
+}
+
+/** Le texte d'un element peut-il partir en preuve, SUR UN ECRAN DONNE ?
+ *  Oui seulement si CHACUNE de ses lignes passe `ligneSansDonnee`. */
+export function texteSansDonneeEn(texte, lang) {
+  const lignes = String(texte || "").split("\n").map((s) => s.trim()).filter(Boolean);
+  if (!lignes.length) return false;
+  return lignes.every((l) => ligneSansDonnee(l, lang));
+}
+
+// ------------------------------------------------------------
+//  LES SIX NOMS DE LANGUE.
+//
+//  « Türkçe » et « Română » ne sont ni des cles allemandes ni des mots que
+//  la maison emploie en allemand : le garde-fou les refusait, et avec eux le
+//  selecteur de langue — l'element qui porte justement la preuve de X16.
+//  Ils ne sont pas devines : ils sont LUS dans le tableau `LANGS` de
+//  `src/i18n.js`. Six chaines fixes du depot, qui ne designent personne.
+// ------------------------------------------------------------
+const NOMS_DE_LANGUE = new Set();
+try {
+  const src = readFileSync(join(ICI, "..", "..", "..", "..", "..", "..", "src", "i18n.js"), "utf8");
+  const ligne = src.match(/const\s+LANGS\s*=\s*\[(.+?)\]\s*;/s);
+  for (const m of (ligne?.[1] || "").matchAll(/\[\s*"([a-z]{2})"\s*,\s*"([^"]+)"\s*\]/g)) NOMS_DE_LANGUE.add(m[2]);
+} catch { /* laisse le jeu vide : le garde reste ferme, jamais ouvert par defaut */ }
+export { NOMS_DE_LANGUE };

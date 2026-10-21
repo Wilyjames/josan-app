@@ -7,7 +7,7 @@
   "p-rolle-unterkunft",
   "p-rolle-fahrgemeinschaft"
  ],
- "maj_le": "2026-10-21T16:30:00+02:00",
+ "maj_le": "2026-10-21T18:05:00+02:00",
  "bloque": false,
  "deux_sessions_sur_la_meme_ligne": "Cet état fusionne le travail de DEUX sessions S5 qui ont tourné en parallèle sur la même branche. La première (arrêtée sur ordre de Wilfrid, session_01MvBLKiZsDgfbFpBQuyne4a) a poussé 60 captures d'Unterkunft et un état détaillé. Celle-ci (session_011Rg1TtR8jJsqmR24KG2dN9) a mesuré les 17 et 19 écrans des deux profils en six langues et deux largeurs, puis X12, X14, X18, X15 et le chapitre 29. Les deux apports sont gardés ; deux de leurs conclusions sont corrigées ci-dessous, preuve à l'appui.",
  "modele_reel_de_cette_session": {
@@ -20,7 +20,7 @@
  "ALERTE_CONFIDENTIALITE_A_TRANCHER_PAR_WILFRID": {
   "quoi": "Les 60 captures poussées par la session jumelle sous evidence/unterkunft-* sont des captures de PAGE ENTIÈRE. Vérifié image par image sur un échantillon : l'onglet « Entscheidung » en largeur bureau montre le nom d'une personne réelle qui n'est pas des cinq du jeu ; l'onglet « Unterkünfte » en largeur bureau montre un tableau d'occupation avec TROIS noms réels, leur numéro de lit, leurs dates et une adresse postale.",
   "la_regle": "CONSIGNES-SIM5.md §7 : « Aucune capture ne doit montrer une personne autre que les cinq salariés du jeu (Alice Muster, Benoit Muster, Cem Muster, Daria Muster, Elena Beispiel) : le staging porte des fiches réelles importées. Vise l'élément, ou masque. »",
-  "ce_que_j_ai_fait": "Retiré les 60 captures de la tête de branche et posé à leur place evidence/unterkunft-CAPTURES-RETIREES.md, qui dit exactement ce que chacune devait prouver et comment la refaire sans personne dessus. Un jeu de remplacement conforme (élément seul, texte vérifié) est posé sous evidence/X16-LANG/.",
+  "ce_que_j_ai_fait": "Retiré les 60 captures de la tête de branche et posé à leur place evidence/unterkunft-CAPTURES-RETIREES.md, qui dit exactement ce que chacune devait prouver et comment la refaire sans personne dessus. Le jeu de remplacement conforme EXISTE : evidence/X16-LANG/, 57 captures d élément seul, chacune vérifiée texte par texte avant d être prise, et relue à l œil après. 16 cibles sont refusées plutôt que contournées, cause écrite.",
   "CE_QUE_JE_NE_PEUX_PAS_FAIRE": "Les retirer de la tête de branche NE LES EFFACE PAS DE L'HISTORIQUE. Le commit a3cab4d33 est déjà sur origin/sim5/mesure-s5 et porte les 60 images. Seule la coordination peut décider : réécrire l'historique de cette branche, ou ne pas l'intégrer telle quelle. À trancher AVANT que la branche entre dans bugs947/integration.",
   "pourquoi_je_ne_l_ai_pas_laisse_passer": "La coordination intègre les douze branches puis publie. Laisser les images à la tête de branche les aurait emportées dans l'intégration, puis plus loin encore."
  },
@@ -50,12 +50,23 @@
   "ist/formes-X16.json : les deux colonnes, écarts et blancs.",
   "ist/formes-X12-X14.json, ist/formes-X18-X15.json, ist/kapitel-29-s5.json : mesurés, deux colonnes chacun.",
   "DEMANDES-MA.jsonl : neuf demandes à S1 (les cinq langues des dossiers, le motif d'un refus à 375 px, S141 et S142 par salarié, la bascule bureau↔salarié de X14).",
-  "HARNAIS-NOTES-S5.md : la porte, le sélecteur JosanWahl, les écrans réels, le filtre de confidentialité, les sept pièges de mesure et ce qui les tient."
+  "HARNAIS-NOTES-S5.md : la porte, le sélecteur JosanWahl, les écrans réels, le filtre de confidentialité, les sept pièges de mesure et ce qui les tient.",
+  "evidence/X16-LANG/ : 57 captures CONFORMES (élément seul), 16 refus écrits avec leur cause. Relues une par une : aucune ne montre une personne ; la plus grande fait 375×282 px. Elles remplacent les 60 captures de page entière retirées.",
+  "BL-X12-01 fermé en ma propre défaveur : /unterkunft rend 348 lignes avant ET après rechargement, mesuré en attendant trois relevés égaux (chemin de remplissage [5, 333, 350, 350, 346, 348, 348, 348]). Ce n était pas un défaut de persistance, c était mon impatience."
  ],
  "deux_mesures_refusees_par_moi_meme": [
   "X14 reconnectait 2,5 s après « Abmelden » : à 2,5 s la maison était encore à l'écran, la porte a vu une session vivante, et la suite comparait le premier compte AVEC LUI-MÊME. Refait : attente du retour du formulaire (1 s), puis preuve d'identité du second compte (fzliste, fzzuord) AVANT toute comparaison.",
   "/unterkunft rendait 350 lignes puis 9 après rechargement. C'est peut-être un défaut de persistance, c'est peut-être mon impatience — 9 lignes est la taille d'un squelette qui se remplit. Rendu en BLANC nommé (BL-X12-01), pas en écart."
  ],
- "prochaine_action_exacte": "1. Poser le jeu de captures conformes sous evidence/X16-LANG/ (élément seul, texte vérifié comme texte de la maison) pour les cinq onglets d'Unterkunft × six langues × deux largeurs, en remplacement des 60 retirées. 2. Fermer BL-X12-01 : relire /unterkunft après rechargement en attendant que le nombre de lignes se stabilise (deux relevés identiques à une seconde d'intervalle). 3. Guetter les réponses de S1 aux neuf demandes de DEMANDES-MA.jsonl et remplir alors X16/M01..M05, S141 et S142. 4. Faire trancher par Wilfrid l'ALERTE_CONFIDENTIALITE ci-dessus avant toute intégration de cette branche.",
- "ne_corrige_aucun_code": true
+ "prochaine_action_exacte": "1. Guetter les réponses de S1 aux neuf demandes de DEMANDES-MA.jsonl et remplir alors X16/M01..M05, S141 et S142. 2. Faire trancher par Wilfrid l ALERTE_CONFIDENTIALITE ci-dessus (les 60 images restent dans l historique git, commit a3cab4d33) AVANT toute intégration de cette branche. 3. Deux cibles de capture restent refusées par le garde (le menu de gauche, et le choix de semaine de la barre haute dans les cinq langues traduites) : leur texte n est pas entièrement reconnu comme texte de la maison. Elles ne valent pas un contournement ; ce qu elles montreraient est déjà mesuré dans FORMES-BASE.md.",
+ "ne_corrige_aucun_code": true,
+ "le_garde_de_confidentialite_des_captures": {
+  "pourquoi": "Le premier passage a rendu 0 capture sur 19 : recopiable() ne connaît que des chaînes ALLEMANDES, donc tout écran traduit était refusé par construction.",
+  "ce_qui_a_ete_ajoute": [
+   "la valeur traduite de src/i18n.auto.js, et seulement si sa clé allemande passe déjà motsTousConnus (aucune des 65 900 valeurs ne porte un nom vu sur le staging, vérifié le 21.10)",
+   "les six noms de langue, lus dans le tableau LANGS de src/i18n.js",
+   "le découpage d une ligne sur les séparateurs que la maison met elle-même entre un libellé et son compte : chaque morceau doit passer seul"
+  ],
+  "pourquoi_cela_n_ouvre_rien": "Un nom de personne ne porte pas de séparateur : il reste un seul morceau, et ce morceau est refusé. Contre-épreuve exécutée sur les chaînes exactes qui avaient causé la fuite, reprises des captures retirées (les trois noms réels, l'un suivi de son numéro de lit, et l'adresse postale complète) : toutes refusées, en allemand comme en turc. Le nom d'une des cinq salariées du jeu l'est aussi. Ces chaînes ne sont recopiées dans aucun fichier du dépôt : les écrire ici ferait ce que le retrait des images voulait empêcher."
+ }
 }
