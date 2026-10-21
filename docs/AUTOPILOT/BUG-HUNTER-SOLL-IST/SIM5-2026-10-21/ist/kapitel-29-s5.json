@@ -1,0 +1,64 @@
+{
+  "schema": "sim5-ist-s5-v1",
+  "chapitre": 29,
+  "titre": "navigation, recherche, favoris, liens, notifications, reprises de connexion, fonctions système, résultat d'entreprise",
+  "ligne": "S5",
+  "comptes": ["p-rolle-unterkunft", "p-rolle-fahrgemeinschaft"],
+  "generated_le": "2026-10-21T11:24:00+02:00",
+  "note_perimetre": "Le contrat (02-SOLL-144-ETAPES.json) n'instancie S141 et S142 que pour M01-M05 (scope PAR_MA, comptes de S1) ; p-rolle-unterkunft et p-rolle-fahrgemeinschaft n'y ont pas d'instance nommée. Ma tâche porte sur « sa part visible avec mes profils » : les mêmes vérifications de forme (navigation, langue, 375px — rejoignant X16), appliquées à mes deux comptes de bureau. S143 est hors de mon périmètre de comptes (Administrator seul). S144 : ma part est ce que montrent mes deux métiers.",
+  "blocage": {
+    "statut": "BLOCKED_ENV",
+    "grund": "Aucun compte ouvrable dans cette session cloud : JOSAN_V10_KAMPAGNE_PASSWORT absente de l'environnement, coffre DPAPI Windows inapplicable sous Linux (kampagneCoffreVorhanden() -> da:false), aucun état de session Playwright préexistant pour p-rolle-unterkunft ni p-rolle-fahrgemeinschaft. Voir RUN/FORMES-BASE.md."
+  },
+
+  "S141_navigation_langue": {
+    "soll": "Reprendre un chantier et une personne par le menu, la recherche et un lien déjà copié. Changer de période, recharger puis utiliser Retour. Essayer la langue de ses collègues sur les libellés et notifications ; le texte libre reste celui de son auteur.",
+    "instances": [
+      {
+        "id": "S141-S5-U", "profil": "p-rolle-unterkunft",
+        "status": "BLOCKED_ENV", "ist": null, "evidence": [], "grund": "compte non ouvrable (voir blocage)"
+      },
+      {
+        "id": "S141-S5-F", "profil": "p-rolle-fahrgemeinschaft",
+        "status": "BLOCKED_ENV", "ist": null, "evidence": [], "grund": "compte non ouvrable (voir blocage)"
+      }
+    ]
+  },
+
+  "S142_notifications_reprises": {
+    "soll": "Ouvrir l'avis, rejoindre l'objet et comparer son état réel. Essayer le push seulement sur un appareil où l'autorisation a été donnée. Si une saisie a été retenue par une coupure ou une session expirée, relire le message et attendre sa confirmation effective avant de poursuivre.",
+    "instances": [
+      {
+        "id": "S142-S5-U", "profil": "p-rolle-unterkunft",
+        "status": "BLOCKED_ENV", "ist": null, "evidence": [], "grund": "compte non ouvrable (voir blocage)"
+      },
+      {
+        "id": "S142-S5-F", "profil": "p-rolle-fahrgemeinschaft",
+        "status": "BLOCKED_ENV", "ist": null, "evidence": [], "grund": "compte non ouvrable (voir blocage)"
+      }
+    ]
+  },
+
+  "S143_fonctions_systeme": {
+    "soll": "L'Administrator relit System-Health, Speicher, les comptes et l'historique.",
+    "hors_perimetre_de_compte": true,
+    "note": "Nécessite le compte Administrator, qui n'appartient à aucune de mes deux lignes (PERIMETRES-SIM5.md : Administrator appartient à S1). Rien à mesurer ici avec p-rolle-unterkunft ou p-rolle-fahrgemeinschaft.",
+    "status": "NOT_RUN", "ist": null, "evidence": []
+  },
+
+  "S144_resultat_entreprise": {
+    "soll": "Chaque responsable montre les moyens, les décisions et les pièces de son métier, autour des chantiers A/B/C.",
+    "ma_part": "Ce que p-rolle-unterkunft et p-rolle-fahrgemeinschaft peuvent montrer : les moyens de logement et de covoiturage engagés sur A/B/C, les décisions prises (UnterkunftEntscheidung, FgSzenarien) et les pièces afférentes (contrats, trajets).",
+    "instances": [
+      {
+        "id": "S144-S5-U", "profil": "p-rolle-unterkunft",
+        "status": "BLOCKED_ENV", "ist": null, "evidence": [], "grund": "compte non ouvrable (voir blocage)"
+      },
+      {
+        "id": "S144-S5-F", "profil": "p-rolle-fahrgemeinschaft",
+        "status": "BLOCKED_ENV", "ist": null, "evidence": [], "grund": "compte non ouvrable (voir blocage)"
+      }
+    ],
+    "note_recit": "Au-delà du blocage d'environnement, cette étape suppose le récit avancé jusqu'aux chapitres 12-13 (Unterkunft/Fahrgemeinschaft ont quelque chose à montrer) : second blocage, de récit cette fois, à vérifier séparément une fois le premier levé."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "sim5-etat-ligne-v1",
+  "ligne": "S5",
+  "role": "les formes — X16 langues/375px, X12 persistance, X14 changement de compte, X18 périodes/DST, X15 inconnu/vide/zéro, chapitre 29 (sa part visible)",
+  "branche": "sim5/mesure-s5",
+  "comptes": ["p-rolle-unterkunft", "p-rolle-fahrgemeinschaft"],
+  "maj_le": "2026-10-21T11:24:00+02:00",
+  "fait": [
+    "Branche sim5/mesure-s5 posée depuis origin/sim5/kampagne, npm ci exécuté.",
+    "Lu en entier CONSIGNES-SIM5.md, PERIMETRES-SIM5.md, RUN.md.",
+    "Inventaire (depuis le code source, présumé — pas encore visité à l'écran) des écrans de bureau des deux modules : 8 composants src/modules/unterkunft/components/*, 6 composants src/modules/fahrgemeinschaft/components/*.",
+    "Relevé les six codes de langue de la maison dans src/i18n.js : de, fr, en, tr, pl, ro.",
+    "Lu les étapes du contrat S058-S067 (chapitres 12-13, hors de ma tâche actuelle — pas demandées maintenant) et S141-S144 (chapitre 29) pour situer la part visible avec mes deux profils.",
+    "Écrit RUN/FORMES-BASE.md, RUN/ist/formes-X16.json, RUN/ist/formes-X12-X14.json, RUN/ist/formes-X18-X15.json, RUN/ist/kapitel-29-s5.json : tous BLOCKED_ENV, aucune mesure d'écran n'a eu lieu."
+  ],
+  "bloque": true,
+  "pourquoi": "Aucun compte ne peut être ouvert dans cette session cloud. Vérifié par le code même de la maison, en lecture seule, sans rien tenter de contourner : scripts/v10/oeil/vt2609-anmeldung.mjs#kampagneCoffreVorhanden() rend { da: false, grund: \"coffre des comptes de campagne absent (/root/JosanV10/rollen-konten.credential.xml, et JOSAN_V10_KAMPAGNE_PASSWORT non posee)\" } — le coffre DPAPI est un objet Windows (ce conteneur est Linux) et la variable d'environnement JOSAN_V10_KAMPAGNE_PASSWORT est absente ici. Aucun état de session Playwright préexistant non plus pour mes deux comptes (scripts/v10/lauf4/ecran/konten.mjs#statePfad : absent pour p-rolle-unterkunft et p-rolle-fahrgemeinschaft, quel que soit le dossier résolu dans ce conteneur). Conforme à CONSIGNES-SIM5.md §4 : « S'il est absent : arrête-toi et dis-le, ne contourne pas. »",
+  "prochaine_action_exacte": "Dès que JOSAN_V10_KAMPAGNE_PASSWORT est posé dans l'environnement de cette session (réglages de l'environnement cloud, variable réseau/secret — jamais collé dans le chat), OU qu'un état de session Playwright valide pour p-rolle-unterkunft et p-rolle-fahrgemeinschaft est déposé hors dépôt dans le dossier d'état résolu par scripts/v10/lauf4/ecran/konten.mjs#stateDir : reprendre la première tâche (RUN/FORMES-BASE.md, six langues + 375px sur les écrans déjà listés dans ce fichier), puis les quatre transversaux et le chapitre 29, chacun déjà squeletté dans RUN/ist/. Rien à corriger entre-temps : S5 ne corrige pas de code.",
+  "pas_de_demande_ma_pour_l_instant": "Aucune ligne écrite dans RUN/DEMANDES-MA.jsonl : je n'ai pas encore pu observer mes propres écrans de bureau, donc je ne connais pas encore le besoin précis d'un écran vu par un Mitarbeiter. Pressenti pour plus tard : la part Unterkunft/Fahrgemeinschaft visible depuis une session Mitarbeiter (logement affecté, trajet affecté, signalement d'un problème de séjour — S059/S061/S063/S066), dans les cinq langues des salariés, pour compléter X16. À écrire une fois le blocage levé et le besoin confirmé à l'écran."
+}

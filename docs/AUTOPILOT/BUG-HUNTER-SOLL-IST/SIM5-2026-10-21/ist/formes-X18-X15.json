@@ -1,0 +1,65 @@
+{
+  "schema": "sim5-ist-s5-v1",
+  "crosscuts": ["X18-DST", "X15-EMPTY"],
+  "ligne": "S5",
+  "comptes": ["p-rolle-unterkunft", "p-rolle-fahrgemeinschaft"],
+  "generated_le": "2026-10-21T11:24:00+02:00",
+  "blocage": {
+    "statut": "BLOCKED_ENV",
+    "grund": "Aucun compte ouvrable dans cette session cloud : JOSAN_V10_KAMPAGNE_PASSWORT absente de l'environnement, coffre DPAPI Windows inapplicable sous Linux (kampagneCoffreVorhanden() -> da:false), aucun état de session Playwright préexistant pour p-rolle-unterkunft ni p-rolle-fahrgemeinschaft. Voir RUN/FORMES-BASE.md."
+  },
+  "garde_horloge": "Ni page.clock ni Date falsifiée (CONSIGNES-SIM5.md §6) : toute mesure X18 se fera sur des périodes réelles qui portent le cas (semaine FIN 02-06.11.2026, absences B 10-11.11, clôture dès 30.11, passage à l'heure d'hiver le 25.10.2026 en Europe), ou au moteur en le disant.",
+
+  "X18_periodes_et_dst": {
+    "regle": "Début et fin, minuit, bord de mois et d'année, passage à l'heure d'hiver. La règle d'heures civiles ou écoulées doit être explicite ; aucune tolérance inventée.",
+    "parcours_prevus": [
+      {
+        "id": "X18-U-VERTRAG-DATES",
+        "description": "Dates de début/fin d'un contrat de logement (UnterkunftVertraege) : bord de mois, minuit, et le week-end du 24-25.10.2026 (passage à l'heure d'hiver en Europe/Berlin) si une période de contrat ou de facturation le traverse pendant la fenêtre de jeu.",
+        "status": "BLOCKED_ENV", "ist": null, "evidence": [], "grund": "compte non ouvrable (voir blocage)"
+      },
+      {
+        "id": "X18-U-CONTRAT-HEURES-CIVILES",
+        "description": "Si le module affiche une durée (nuitées, occupation) : vérifier si la règle est en heures civiles (calendaire) ou en heures écoulées, et que c'est dit explicitement à l'écran ou dans la source — jamais une tolérance supposée.",
+        "status": "NOT_RUN", "ist": null, "evidence": []
+      },
+      {
+        "id": "X18-F-TRAJET-DATES",
+        "description": "Dates/heures d'un trajet Fahrgemeinschaft (FgVorschlaege/FgSzenarien) : bord de journée, minuit, et le passage à l'heure d'hiver du 25.10.2026 si un trajet planifié le traverse.",
+        "status": "BLOCKED_ENV", "ist": null, "evidence": [], "grund": "compte non ouvrable (voir blocage)"
+      },
+      {
+        "id": "X18-CLOTURE-MOIS",
+        "description": "Clôture du mois dès le 30.11.2026 (CONSIGNES-SIM5.md §6) : toute action que ces deux modules réservent à une date déjà passée doit rester BLOCKED_CALENDAR avec preuve du refus, jamais déduite.",
+        "status": "NOT_RUN", "ist": null, "evidence": []
+      }
+    ]
+  },
+
+  "X15_inconnu_vide_zero": {
+    "regle": "Une source non lue ou indisponible reste non évaluée, distincte d'une collection vide et d'un montant nul. Trois choses, trois affichages.",
+    "note_methode": "C'est le transversal le plus indépendant du récit : l'état « vide » (aucune maison, aucun contrat, aucune proposition de trajet créée) est précisément ce qui existe AVANT que S1 ait joué les chapitres 12-13 — donc mesurable dès l'ouverture du compte, sans attendre le récit.",
+    "parcours_prevus": [
+      {
+        "id": "X15-U-UEBERSICHT-VIDE",
+        "description": "Vue d'ensemble Unterkunft avant toute donnée créée : la collection de maisons/affectations doit s'afficher comme VIDE (ex. « aucune maison » ou équivalent dans la langue), jamais comme un montant à zéro ni comme un état de chargement figé.",
+        "status": "BLOCKED_ENV", "ist": null, "evidence": [], "grund": "compte non ouvrable (voir blocage)"
+      },
+      {
+        "id": "X15-U-MONTANT-ZERO-VS-NON-LU",
+        "description": "Un montant (coût de logement, part par tête) qui vaut réellement zéro doit s'afficher différemment d'un montant que l'écran n'a pas pu lire (source indisponible/erreur réseau sous la garde du jeu réel) : les trois affichages (non évalué / collection vide / zéro) doivent être distincts à l'écran.",
+        "status": "BLOCKED_ENV", "ist": null, "evidence": [], "grund": "compte non ouvrable (voir blocage)"
+      },
+      {
+        "id": "X15-F-VORSCHLAEGE-VIDE",
+        "description": "Propositions Fahrgemeinschaft avant toute proposition créée : collection vide distincte d'un chargement en cours (« Wird geladen » n'est pas un écran vide, CONSIGNES-SIM5.md §5) et d'une erreur de lecture.",
+        "status": "BLOCKED_ENV", "ist": null, "evidence": [], "grund": "compte non ouvrable (voir blocage)"
+      },
+      {
+        "id": "X15-F-STATISTIK-ZERO-VS-NON-LU",
+        "description": "FgStatistik : un indicateur à zéro (ex. aucun trajet optimisé) distinct d'un indicateur dont la source n'a pas pu être lue.",
+        "status": "BLOCKED_ENV", "ist": null, "evidence": [], "grund": "compte non ouvrable (voir blocage)"
+      }
+    ]
+  }
+}

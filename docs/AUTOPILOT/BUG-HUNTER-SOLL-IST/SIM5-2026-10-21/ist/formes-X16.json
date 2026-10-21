@@ -1,0 +1,126 @@
+{
+  "schema": "sim5-ist-s5-v1",
+  "crosscut": "X16-LANG",
+  "titre": "Langues et mobile",
+  "ligne": "S5",
+  "comptes": ["p-rolle-unterkunft", "p-rolle-fahrgemeinschaft"],
+  "generated_le": "2026-10-21T11:24:00+02:00",
+  "blocage": {
+    "statut": "BLOCKED_ENV",
+    "grund": "Aucun compte ouvrable dans cette session cloud : JOSAN_V10_KAMPAGNE_PASSWORT absente de l'environnement, coffre DPAPI Windows inapplicable sous Linux (kampagneCoffreVorhanden() -> da:false), aucun état de session Playwright préexistant pour p-rolle-unterkunft ni p-rolle-fahrgemeinschaft. Voir RUN/FORMES-BASE.md."
+  },
+  "langues_de_la_maison": ["de", "fr", "en", "tr", "pl", "ro"],
+  "largeurs": ["bureau (>=1280px)", "375px"],
+  "pieges_de_mesure_retenus": [
+    "matchMedia ne suit pas un redimensionnement : remesurer après le changement de largeur, pas pendant.",
+    "un défilement animé fausse la mesure : attendre son arrêt avant de lire.",
+    "innerText sous un <details> fermé ne rend rien : l'ouvrir d'abord, ou mesurer l'élément visible.",
+    "ne pas mesurer le besoin d'un élément déjà comprimé par un style qui masque le débordement.",
+    "trois largeurs ne trouvent pas un intervalle : mesurer exactement 375px, pas une valeur voisine.",
+    "une phrase qui porte un nombre n'est pas une clé de traduction manquante."
+  ],
+  "ecrans": [
+    {
+      "id": "X16-U-BEREICH", "module": "unterkunft", "profil": "p-rolle-unterkunft",
+      "fichier_source": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+      "statut_inventaire": "présumé depuis le code, écran non encore visité",
+      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
+      "grund": "compte non ouvrable (voir blocage)"
+    },
+    {
+      "id": "X16-U-UEBERSICHT", "module": "unterkunft", "profil": "p-rolle-unterkunft",
+      "fichier_source": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+      "statut_inventaire": "présumé depuis le code, écran non encore visité",
+      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
+      "grund": "compte non ouvrable (voir blocage)"
+    },
+    {
+      "id": "X16-U-HAEUSER", "module": "unterkunft", "profil": "p-rolle-unterkunft",
+      "fichier_source": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+      "statut_inventaire": "présumé depuis le code, écran non encore visité",
+      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
+      "grund": "compte non ouvrable (voir blocage)"
+    },
+    {
+      "id": "X16-U-VERTRAEGE", "module": "unterkunft", "profil": "p-rolle-unterkunft",
+      "fichier_source": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+      "statut_inventaire": "présumé depuis le code, écran non encore visité",
+      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
+      "grund": "compte non ouvrable (voir blocage)"
+    },
+    {
+      "id": "X16-U-ZUORDNUNGEN", "module": "unterkunft", "profil": "p-rolle-unterkunft",
+      "fichier_source": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx",
+      "statut_inventaire": "présumé depuis le code, écran non encore visité",
+      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
+      "grund": "compte non ouvrable (voir blocage)"
+    },
+    {
+      "id": "X16-U-ENTSCHEIDUNG", "module": "unterkunft", "profil": "p-rolle-unterkunft",
+      "fichier_source": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+      "statut_inventaire": "présumé depuis le code, écran non encore visité",
+      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
+      "grund": "compte non ouvrable (voir blocage)"
+    },
+    {
+      "id": "X16-U-PARAMETER", "module": "unterkunft", "profil": "p-rolle-unterkunft",
+      "fichier_source": "src/modules/unterkunft/components/UnterkunftParameterEditor.jsx",
+      "statut_inventaire": "présumé depuis le code, écran non encore visité",
+      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
+      "grund": "compte non ouvrable (voir blocage)"
+    },
+    {
+      "id": "X16-U-WAECHTER", "module": "unterkunft", "profil": "p-rolle-unterkunft",
+      "fichier_source": "src/modules/unterkunft/components/UnterkunftWaechter.jsx",
+      "statut_inventaire": "présumé depuis le code, écran non encore visité",
+      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
+      "grund": "compte non ouvrable (voir blocage)"
+    },
+    {
+      "id": "X16-F-BEREICH", "module": "fahrgemeinschaft", "profil": "p-rolle-fahrgemeinschaft",
+      "fichier_source": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+      "statut_inventaire": "présumé depuis le code, écran non encore visité",
+      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
+      "grund": "compte non ouvrable (voir blocage)"
+    },
+    {
+      "id": "X16-F-VORSCHLAEGE", "module": "fahrgemeinschaft", "profil": "p-rolle-fahrgemeinschaft",
+      "fichier_source": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+      "statut_inventaire": "présumé depuis le code, écran non encore visité",
+      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
+      "grund": "compte non ouvrable (voir blocage)"
+    },
+    {
+      "id": "X16-F-SZENARIEN", "module": "fahrgemeinschaft", "profil": "p-rolle-fahrgemeinschaft",
+      "fichier_source": "src/modules/fahrgemeinschaft/components/FgSzenarien.jsx",
+      "statut_inventaire": "présumé depuis le code, écran non encore visité",
+      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
+      "grund": "compte non ouvrable (voir blocage)"
+    },
+    {
+      "id": "X16-F-PROBLEME", "module": "fahrgemeinschaft", "profil": "p-rolle-fahrgemeinschaft",
+      "fichier_source": "src/modules/fahrgemeinschaft/components/FgProbleme.jsx",
+      "statut_inventaire": "présumé depuis le code, écran non encore visité",
+      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
+      "grund": "compte non ouvrable (voir blocage)"
+    },
+    {
+      "id": "X16-F-STATISTIK", "module": "fahrgemeinschaft", "profil": "p-rolle-fahrgemeinschaft",
+      "fichier_source": "src/modules/fahrgemeinschaft/components/FgStatistik.jsx",
+      "statut_inventaire": "présumé depuis le code, écran non encore visité",
+      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
+      "grund": "compte non ouvrable (voir blocage)"
+    },
+    {
+      "id": "X16-F-NICHT-OPTIMIERT", "module": "fahrgemeinschaft", "profil": "p-rolle-fahrgemeinschaft",
+      "fichier_source": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx",
+      "statut_inventaire": "présumé depuis le code, écran non encore visité",
+      "status": "BLOCKED_ENV", "ist": null, "evidence": [],
+      "grund": "compte non ouvrable (voir blocage)"
+    }
+  ],
+  "ma_langues_sur_mes_modules": {
+    "note": "Si un écran Mitarbeiter touchant Unterkunft/Fahrgemeinschaft s'avère nécessaire (logement affecté, trajet affecté, signalement — S059/S061/S063/S066), la demande ira dans RUN/DEMANDES-MA.jsonl une fois le besoin confirmé à l'écran avec mes propres comptes. Aucune demande écrite pour l'instant : pas encore d'écran vu, donc pas de besoin précis.",
+    "status": "NOT_RUN"
+  }
+}
