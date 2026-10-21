@@ -5,9 +5,9 @@
   "modele": "claude-opus-5",
   "branche": "sim5/korrektur-o3",
   "base": "origin/sim5/kampagne",
-  "base_sha_vu": "eec3621ad (fondu dans sim5/korrektur-o3 par merge, 21.10 12h31 CEST)",
+  "base_sha_vu": "84ce74416 (fondu par merge)",
   "tz": "Europe/Berlin",
-  "statut": "POSEE ET EN ATTENTE — veille du 21.10 12h30 : la campagne est debloquee, mais zero ecart confirme. Rien a corriger.",
+  "statut": "POSEE ET EN ATTENTE — veille n°2 du 21.10 16h40 : 30 ecarts declares par S5, AUCUN n est encore contre-verifie, et le seul qui touche mes fichiers est couvert par la reserve de mesure de S5. Rien a corriger.",
   "perimetre_fichiers": [
     "src/modules/einsatzsteuerung/",
     "src/modules/bestaetigung/",
@@ -81,7 +81,7 @@
   },
   "garde_lignes": "LAUF-4 cite des numeros de ligne dans einsatzsteuerung, bestaetigung, durchfuehrung, zeitbefund, antraege, abschluss, phasec et planung.js (ANCRES-TRACEUR-K12.json, ANKER-LECTEUR-*, DECKUNG-PLAN-LAUF-4.json). Toute correction REMPLACERA sans inserer, ou recalera les citations dans le meme geste.",
   "prochaine_action": "Ne rien faire d autre que surveiller. git fetch origin ; relire CONSIGNES-SIM5.md s il a bouge (il prime sur le brief) ; lire ist/*.json sur kampagne et sim5/mesure-s2..s5, et ist/contre-*.json de S2. Des qu un ecart CONFIRME (BROWSER_STAGING, contre-verifie par un agent distinct) a sa cause dans mes fichiers : d abord lire son build_servi (point 0 ter) et le rejeter comme non mesurable s il enjambe une bascule ; sinon merger origin/sim5/kampagne, puis suivre le point 9 sans sauter d etape — reproduire moi-meme, trouver la cause, ecrire D ABORD le test rouge (RUN/evidence/<abw>/fix/rouge.txt), corriger au plus petit, rejouer ce test (vert.txt) + les voisins + le Gate Sweep des portes touchees, ecrire RUN/fix/<abw>.md, et fermer le blanc qui accompagne l ecart. Cause hors perimetre → RUN/ROUTAGE.jsonl. Push sur sim5/korrektur-o3 uniquement, par merge, jamais en force.",
-  "mis_a_jour": "2026-10-21T12:31+02:00",
+  "mis_a_jour": "2026-10-21T16:45+02:00",
   "veilles": [
     {
       "le": "2026-10-21T12:30+02:00",
@@ -89,6 +89,31 @@
       "constat": "Le mot de passe de campagne est arrive : S1 a quatre captures de fumee reussies (master, chefin, teamleiter, verwaltung). Mais AUCUN ecart n est declare nulle part : tout est BLOCKED_ENV ou NOT_RUN, et les 56 oracles de S4 sont concordants au niveau ENGINE.",
       "contre_epreuve_s2": "ist/contre-blocage-mot-de-passe.json — le blocage est CONFIRME quant au fait, REQUALIFIE quant a la cause (variable absente, puis collision de jeton entre lignes, puis quota d authentification sous rafale). S2 ecrit en toutes lettres : « Aucune des trois causes ne met en cause le code de Josan […] aucun ABW n en sort, aucun correcteur Opus n a a bouger. » Je ne bouge donc pas.",
       "fait": "git merge origin/sim5/kampagne (la nouvelle loi prescrit le merge, plus le rebase), puis rejeu du vert du perimetre."
+    },
+    {
+      "le": "2026-10-21T16:40+02:00",
+      "lu": "CONSIGNES-SIM5.md (+111 lignes), PERIMETRES-SIM5.md (+32), ARBITRAGE-DEUX-S1.md, et les 20 fichiers ist/ de S2, S3, S4, S5",
+      "nouveau_dans_la_loi": [
+        "Point 0 quater + ARBITRAGE-DEUX-S1.md : deux sessions par ligne de MESURE, l origine garde la ligne, la « (reprise) » se retire (exception S2). Ne concerne pas O3 : les lignes de correction n ont ni compte ni navigateur, et sim5/korrektur-o3 n a jamais porte que mes propres commits (verifie).",
+        "La bascule annoncee a 12h40 a ete REPORTEE puis FAITE a 13h06min56s : le build servi est desormais index-CpZ1VDes.js (ac3d9d4ba, clause 554), octets identiques sur les deux mondes. La loi dit : ne crois pas une heure annoncee, crois le build_servi lu sur la page.",
+        "Clause 555 « Lager et unites » annoncee mais PAS posee : touche le chapitre 14 et les oracles materiel — pas mes chapitres.",
+        "Le quota de securite est ECARTE comme cause des refus de connexion : c etait le goto manquant puis la fenetre trop pressee du harnais. Aucun defaut de Josan."
+      ],
+      "triage_des_30_ecarts_de_S5": {
+        "etat": "AUCUN n est contre-verifie par S2 a cette heure (ses 5 fichiers ist/ ne les couvrent pas). CONSIGNES §8 : pas de defaut demontre sans reproduction executee ET contre-verification par un agent distinct. Je ne corrige donc rien.",
+        "dans_mes_fichiers": [
+          "ABW-X16-LANG-16 et -17 (actions non visibles a 375 px), pour les seules ancres planung.reiter-zutun / -vorschlag / -vergleich / -einstellungen, planung.zutun-filter et planung.zutun-tag — toutes dans src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:355 et voisines."
+        ],
+        "ce_que_mon_code_en_dit": "S5 pose elle-meme la reserve : « une action peut rester atteignable AILLEURS (tiroir, menu replie) sans etre visible sur l ecran mesure », et nomme la verification du tiroir comme un blanc. Or au telephone (telefon=true, PlanungsPanel.jsx:278-288) le panneau se replie en UNE ligne qui ouvre un tiroir (planung.tiroir-oeffnen), et les onglets vivent dans pa2-koerper, montre seulement quand tiroir est ouvert (pa2-auf, l.303). Les actions sont donc tres probablement ATTEIGNABLES a 375 px, derriere le tiroir. C est une lecture de mon code, pas une mesure : elle ne ferme pas le blanc de S5, elle lui dit ou regarder.",
+        "hors_de_mes_fichiers": [
+          "ABW-X12-PERSIST-01, ABW-X14-ACCOUNT-01/02 (stockage local, bascule de compte) — lib/storage.js (O2) et AuthGate.jsx (O1).",
+          "ABW-X16-LANG-01 a -15 (libelles non traduits) — le catalogue i18n, lib/*.js (O2).",
+          "Les autres ancres de -16 a -25 : wochenplan.raster / .besetzung / .karte et plan-toolbar vivent dans src/legacy/App.jsx (O1) ; nav.faden-*, schale-glocke-ruf, mainbar (O1) ; aufgabe-panel-*, msgs, chat-* (O7) ; datencenter.* (O4) ; unterkunft-entscheidung.* (O6)."
+        ],
+        "ABW_X18_DST_01": "Nomme /plan parmi trois ecrans, donc frole mon perimetre. Mais ce n est pas une porte qui se trompe : c est une REGLE ABSENTE (aucun ecran ne dit si les heures d une nuit de changement d heure se comptent en heures civiles ou ecoulees). Deux raisons de ne pas y toucher : CONSIGNES §9 — « une fonctionnalite acceptee mais absente se classe NON-IMPLEMENTATION : ne transforme pas l audit en conception d un module sans contrat » ; et c est une regle de PAIE, que Wilfrid tranche lui-meme. A rendre en SOLL_TO_DECIDE par la ligne qui mesure, pas a concevoir par moi."
+      },
+      "mes_fichiers_modifies_par_la_fenetre_voisine": "La bascule 554 a touche DEUX fichiers de mon perimetre : bestaetigung/components/UnbestaetigtBoard.jsx (l.231, parametre wochen passe a planErinnerung) et durchfuehrung/differenz.js (l.16, 166, 249 — la fonction se compare par code via funktionsSchluessel, ARB = HELFER). Les deux respectent REMPLACER SANS INSERER. Je ne les defais pas : si je corrige un jour dans ces fichiers, je pars de cet etat.",
+      "conclusion": "Rien a corriger. Je reste a l arret."
     }
   ],
   "loi_nouvelle_qui_me_lie": {
