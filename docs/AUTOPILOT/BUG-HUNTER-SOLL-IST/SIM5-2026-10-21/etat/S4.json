@@ -1,0 +1,36 @@
+{
+  "schema": "sim5-etat-ligne-v1",
+  "ligne": "S4",
+  "nom": "les chiffres",
+  "modele": "claude-sonnet-5",
+  "branche": "sim5/mesure-s4",
+  "comptes": ["p-rolle-fuhrpark", "p-rolle-material"],
+  "maj_le": "2026-10-21T11:40:00+02:00",
+
+  "fait": [
+    {
+      "quoi": "Les 56 oracles numériques, mesurés au MOTEUR réel de Josan (pas relus au code).",
+      "comment": "Entrées de 03-FIXTURE-5-MA.json passées dans lib/lohn.js (lohnVoll/rateFor/zusatzFuer/kategorienLohn/netMinutes), lib/vertrag.js (azkMonat/azkKette), modules/lohn/konditionen.js (sdAm — taux daté), modules/kraftstoff/logic.js (betragVorschlag/belegDifferenz), modules/material/logic.js (artikelStand), modules/antraege/timeline.js (vorschussRest), modules/verwaltung/logic.js (psaBestellungenSumme) et modules/statistik/logic.js (rentabilitaetJeBaustelle, BASE et BASE+Nachtrag C). L'ATTENTE vient uniquement de RUN/SOLL-RECALCUL.json (jamais du moteur) : l'attente est dérivée de la fixture par un script tiers indépendant, pas par ce que le code teste.",
+      "resultat": "56/56 concordants, 0 écart. 55 oracles au niveau ENGINE, 1 (PSA-STOCK-DELIVERED) au niveau STATIC assumé (addition triviale lue directement dans modules/verwaltung/repository.js#psaBestellungLiefern, fonction stateful sGet/sSet non exécutée).",
+      "un_ecart_trouve_et_corrige_dans_mon_propre_banc": "Un contrôle croisé (RATE-AFTER, avant la date d'effet d'une Kondition datée) a d'abord semé un faux écart : ma date de test (2026-11-01) tombait un DIMANCHE et prenait donc le Sonntagszuschlag — défaut de mon banc, pas du moteur. Corrigé en testant au jour réel du FIN-A-M01 (2026-11-02, lundi). Après correction : aucune régression, une Kondition future ne change rien avant sa date d'effet.",
+      "preuve": "RUN/ist/oracles-moteur.json (sortie complète, 56 lignes soll/moteur/delta/ok/niveau/chemin/fonctions) ; RUN/evidence/oracles-moteur/mesure-moteur.mjs (script rejouable) et sortie.txt (sortie console)."
+    }
+  ],
+
+  "bloque": [
+    {
+      "quoi": "La RELECTURE À L'ÉCRAN (BROWSER_STAGING) des mêmes 56 oracles — seule mesure qui ferme réellement l'étape, l'ENGINE ne suffit pas (CONSIGNES-SIM5.md §5).",
+      "pourquoi": "RUN/WELT-SIM5.json n'existe pas encore sur origin/sim5/kampagne : S1 n'a pas fini de bâtir le monde (chapitres 1-29). Rien à relire tant que le monde n'est pas joué.",
+      "surveillance": "RUN/WELT-SIM5.json sur origin/sim5/kampagne, absent au 2026-10-21T11:40 (git fetch)."
+    },
+    {
+      "quoi": "Lohn-Monat par salarié, Rentabilität je Baustelle, Wirtschaft (vue entreprise), Nachtrag C facturé — tous hors de mes deux comptes (p-rolle-fuhrpark, p-rolle-material).",
+      "pourquoi": "Ces écrans appartiennent à d'autres profils (p-rolle-lohn/S2 ; chefin, statistiker, projektmanager/S1,S3). Je n'ouvre jamais un compte qui n'est pas le mien.",
+      "action": "Demande écrite dans RUN/DEMANDES-MA.jsonl (3 lignes, 2026-10-21T11:35). J'attends soit une relecture déjà postée par la ligne propriétaire (RUN/ist/kapitel-XX.json), soit sa réponse."
+    }
+  ],
+
+  "prochaine_action_exacte": "1) git fetch origin sim5/kampagne régulièrement ; dès que RUN/WELT-SIM5.json existe : se connecter avec p-rolle-fuhrpark et p-rolle-material (jamais un autre compte) pour jouer mes trois transversaux (X17 export réel Fuhrpark/Material — télécharger ET ouvrir l'export, pas juste le téléchargement ; X19 origine économique — une facture comptée une seule fois entre forfait/proposition/coût réel/affectation ; X04 CLOSED MONTH — sur le mois 2026-11 une fois clôturable à partir du 30.11, l'acte interdit est refusé, ne pas confondre avec la variante fixture HIST-CLOSE sur un mois déjà terminé). 2) Lire les RUN/ist/kapitel-XX.json déjà postés par S1/S2/S3 pour vérifier si les 56 valeurs y apparaissent déjà à l'écran (Lohn-Monat, Rentabilität, Wirtschaft, Nachtrag C) avant de redemander une capture. 3) Écrire RUN/ist/oracles-ecran.json avec les mêmes 56 identifiants, niveau BROWSER_STAGING, en distinguant bien les checkpoints DAY0/BASE/C-EXTENSION/VARIANTS (ne jamais les additionner).",
+
+  "note_methode": "Le périmètre de correction de fichiers ne s'applique pas ici : aucun fichier source n'a été modifié, seulement lu et exécuté via un script Node (ESM, aucune dépendance navigateur) pour mesurer. Le script et ses imports ont été vérifiés un par un (lib/lohn.js, vertrag.js, konditionen.js, kraftstoff/material/antraege/verwaltung/statistik logic.js) : tous s'importent sans effet de bord navigateur."
+}
