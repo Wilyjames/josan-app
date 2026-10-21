@@ -21,6 +21,7 @@
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { join } from "node:path";
 import { readFileSync, existsSync } from "node:fs";
+import { homedir } from "node:os";
 import { resoudreCheminChromium } from "../../../../../../scripts/v10/lauf4/ecran/chromium-resoudre.mjs";
 import { kampagneCoffreVorhanden } from "../../../../../../scripts/v10/oeil/vt2609-anmeldung.mjs";
 import {
@@ -43,7 +44,18 @@ async function porteSim5(page, { karte, sekunden } = {}) {
   return connecter(page, { konto: karte.kurz, mail: karte.konto, welt: mondeDuCompte(karte.kurz), sekunden });
 }
 
-export const SIM5_STATE_DIR = stateDir({ stateDir: "C:\\Users\\wilfr\\JosanV10\\sim5-state" });
+// Cloud K9 (mesure du 21.10, lot 0) : le chemin Windows litteral de Wilfrid,
+// resolu par `path.resolve` sur un POSIX, n'est PAS refuse par la garde de
+// `stateDir` (son nom commence par « C: », qui passe le test `/^[A-Za-z]:/`
+// prevu pour un DISQUE Windows) — il atterrit comme un dossier au nom
+// litteral « C:\Users\... » A L'INTERIEUR du depot (sous la racine du
+// paquet), exactement ce que la doctrine interdit (« un etat de session
+// porte un jeton et ne vit jamais dans le depot »). Sur un poste non-Windows,
+// on pose donc le dossier d'etat sous le HOME reel de la machine, jamais
+// sous le chemin Windows tel quel.
+export const SIM5_STATE_DIR = stateDir({
+  stateDir: process.platform === "win32" ? "C:\\Users\\wilfr\\JosanV10\\sim5-state" : join(homedir(), "JosanV10", "sim5-state"),
+});
 export const STAGING = STAGING_ORIGIN;
 
 /** Les 15 comptes de bureau (p-rolle-<drole>), tels que rollen-konten.mjs
@@ -125,7 +137,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       process.exit(0);
     }
     const { chromium } = await import("@playwright/test");
-    const browser = await chromium.launch({ headless: !flag("visible"), channel: "chrome" });
+    // Cloud K9 : la révision Chromium attendue par Playwright 1.64 n'est pas
+    // celle préinstallée sous PLAYWRIGHT_BROWSERS_PATH, et `channel: "chrome"`
+    // suppose un Google Chrome système absent de ce conteneur (mesure du
+    // 21.10, lot 0 cloud : « Chromium distribution 'chrome' is not found »).
+    // `resoudreCheminChromium()` trouve le binaire déjà là ; `undefined` sur
+    // un poste qui a bien son Chrome (ex. machine de Wilfrid) laisse Playwright
+    // choisir seul, comme avant.
+    const executablePath = resoudreCheminChromium();
+    const browser = await chromium.launch(executablePath ? { headless: !flag("visible"), executablePath } : { headless: !flag("visible"), channel: "chrome" });
     let erreurs = 0;
     try {
       for (const k of konten) {
