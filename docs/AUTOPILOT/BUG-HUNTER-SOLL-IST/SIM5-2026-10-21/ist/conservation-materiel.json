@@ -1,16 +1,18 @@
 {
   "schema": "sim5-s4-conservation-stock-v1",
-  "genere_le": "2026-10-21T13:45:43.901Z",
+  "genere_le": "2026-10-21T15:43:45.526Z",
   "niveau": "ENGINE",
   "raison": "État de référence AVANT la bascule du lot « Lager et unités » (clause 555), qui touche le chapitre 14 et les oracles de matériel. Les consignes nomment la conservation du stock parmi ce qui NE DOIT PAS bouger, et préviennent qu'un mauvais rattachement d'article la casserait « sans que rien ne le dise ». Un défaut muet ne se voit qu'en comparant à un état mesuré avant.",
   "avertissement": "ENGINE ne ferme aucune étape d'écran. L'attente vient de 03-FIXTURE-5-MA.json, jamais du moteur.",
   "code_mesure": {
-    "head": "a418cd0a28da5a0b713924a019a9853792b0f349",
+    "head": "9c98bce5ff95fb8224863e2a66d1dc3c59ffa88a",
     "src_modifie": []
   },
   "build_servi": {
     "staging": "index-CpZ1VDes.js",
-    "lu_le": "2026-10-21T15:44:48+02:00"
+    "lu_le": "2026-10-21T15:43:55.000Z",
+    "comment_lu": "GET anonyme sur la racine du staging (aucun compte ouvert), grep sur assets/index-*.js. Clause 554, inchangé depuis 13h06 — la bascule 555 « Lager et unités » annoncée vers 18h05 n'a pas encore eu lieu à cette lecture.",
+    "reconfirmation": "16/16 reconfirmé sur ce HEAD après fusion de origin/sim5/kampagne (19155411b) — aucune valeur n'a changé depuis la mesure précédente sur index-C4T0R-zg.js puis index-CpZ1VDes.js."
   },
   "controles_total": 16,
   "concordants": 16,

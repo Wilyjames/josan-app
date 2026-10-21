@@ -2,14 +2,15 @@
   "schema": "sim5-etat-ligne-v1",
   "ligne": "S4",
   "nom": "les chiffres",
-  "modele": "claude-opus-5 (RÉEL, relu par get_session) — ATTENTION, voir modele_ecart",
+  "modele": "claude-sonnet-5 (RÉEL, confirmé par le system prompt de cette session) — l'écart de modèle signalé par la session précédente (modele_ecart) est résolu : cette troisième session tourne sur le bon modèle.",
   "branche": "sim5/mesure-s4",
   "comptes": [
     "p-rolle-fuhrpark",
     "p-rolle-material"
   ],
-  "maj_le": "2026-10-21T16:45:00+02:00",
+  "maj_le": "2026-10-21T17:45:00+02:00",
   "reprise": "Deuxième session de la ligne S4. La première s'était arrêtée sur l'absence de JOSAN_V10_KAMPAGNE_PASSWORT. La variable est posée dans cet environnement (vérifiée présente, 29 caractères ; jamais affichée ni écrite). Le blocage est levé.",
+  "reprise_3": "Troisième session de la ligne S4. La deuxième tournait depuis ce matin et a été ARCHIVÉE PAR ERREUR pendant un ménage de sessions ; son travail était intact sur origin/sim5/mesure-s4 (rien perdu, tout commité). Wilfrid a confirmé que cette session est la seule S4 : pas de retrait (CONSIGNES-SIM5.md §0 quater). Reprise : checkout + merge --no-edit de origin/sim5/kampagne (2 commits neufs : correctifs ARBITRAGE-DEUX-S1/PERIMETRES-SIM5, puis le journal COORDINATION.md sur l'épisode des deux fenêtres) ; npm ci ; vérifié que comptes.mjs porte son page.goto (ligne 126) et que porte.mjs attend nachSekunden=45 par défaut (conforme à CONSIGNES-SIM5.md §4). Aucun fichier src/ ni supabase/ touché par ces deux fusions (git diff --stat vide) : les 56 oracles, X19 et X04 au moteur restent valides tels quels. Seul le banc de conservation du matériel a été rejoué par prudence (voir fait ci-dessous), car il est l'état de référence juste avant la bascule 555 annoncée pour ~18h05.",
   "fait": [
     {
       "quoi": "Les 56 oracles numériques, mesurés au MOTEUR réel de Josan. Travail de la première session S4, REJOUÉ et vérifié ici.",
@@ -111,6 +112,12 @@
       "resultat": "8/8 concordants, 0 écart, niveau ENGINE.",
       "ce_que_ca_ne_mesure_pas": "X04 N'EST PAS FERMÉ. Le refus doit se VOIR à l'écran, et la réouverture comme le Nachtrag doivent passer par la voie autorisée AVEC MOTIF ET VERSION : ce banc ne mesure ni le motif, ni la version, ni le droit du rôle qui rouvre.",
       "preuve": "RUN/ist/x04-mois-ferme-moteur.json ; RUN/evidence/x04-mois-ferme/x04-moteur.mjs (rejouable)."
+    },
+    {
+      "quoi": "REPRISE APRÈS ARCHIVAGE PAR ERREUR — rien à refaire, tout reconfirmé.",
+      "comment": "Fusion de origin/sim5/kampagne (2 commits neufs depuis le dernier push de cette ligne). Vérifié par git diff --stat que ni src/ ni supabase/ n'ont bougé entre mon dernier commit et ce HEAD fusionné : les 56 oracles, X19 et X04 au moteur n'ont donc aucune raison de changer et ne sont PAS rejoués (ce serait un travail refait pour rien). Seul le banc de conservation du matériel (evidence/conservation-stock/conservation.mjs) a été rejoué, parce qu'il sert d'état de référence juste avant la bascule 555 — le moment où la fraîcheur compte.",
+      "resultat": "16/16 reconfirmé sur le HEAD fusionné (9c98bce5f), 0 écart. build_servi lu en direct par GET anonyme sur la racine du staging : index-CpZ1VDes.js, à 2026-10-21T15:43:55Z (17:43:55 Berlin) — inchangé depuis la bascule 554 de 13h06, la bascule 555 annoncée pour ~18h05 n'a pas encore eu lieu à cette lecture.",
+      "preuve": "RUN/ist/conservation-materiel.json (champ build_servi renseigné)."
     }
   ],
   "blanc_nomme": "RUN/BLANCS.jsonl — 4 blancs de la ligne S4, chacun avec sa cause exacte et sa condition de fermeture (BLANC-S4-01 les 56 à l'écran ; 02 X17 ; 03 X19 écran ; 04 X04 calendrier).",
@@ -118,7 +125,8 @@
     {
       "quoi": "La RELECTURE À L'ÉCRAN des 56 oracles, et mes trois transversaux X17 / X19 / X04.",
       "pourquoi": "Le monde de jeu n'existe pas. RUN/WELT-SIM5.json, relu sur origin/sim5/kampagne au 21.10 12h20, porte encore « AUCUN OBJET DE JEU CREE » : ni les 5 MA, ni les Baustellen A/B/C. Les trois transversaux sont liés par le contrat à la population M01..M05. Mes écrans sont ouverts, mais ils ne portent aucune donnée du jeu.",
-      "statut": "BLOCKED_ENV (prérequis d'une autre ligne : S1 bâtit le monde)"
+      "statut": "BLOCKED_ENV (prérequis d'une autre ligne : S1 bâtit le monde)",
+      "reconfirme_le": "21.10 17h45 Berlin : WELT-SIM5.json, relu sur le HEAD fusionné, porte toujours « AUCUN OBJET DE JEU CREE ». RUN/STATE.json (S1) n'a pas été touché depuis 12h00 Berlin (lot 0 terminé, lot 1 'A_FAIRE') : S1 n'a pas encore poussé de progrès sur les chapitres. Rien à faire ici tant que ça n'a pas changé — je ne force rien et je ne recorrige pas le code pour faire avancer le monde, ce n'est pas mon rôle."
     },
     {
       "quoi": "X04-CLOSED-MONTH, volet clôture réelle du mois 2026-11.",
@@ -156,7 +164,8 @@
     "code_execute_par_mon_banc": "git HEAD 5051b41e2, src sans modification locale (vérifié par git status --porcelain -- src). Le recalage de la campagne sur le code réellement servi (292c39b14) est bien un ancêtre de mon HEAD : mon instrument ne mesure pas un programme périmé.",
     "porte_dans_les_fichiers": "RUN/ist/oracles-moteur.json porte désormais code_mesure et build_servi, comme COORDINATION.md l'exige de tout fichier de mesure.",
     "a_surveiller": "La fenêtre voisine prévoit UNE bascule d'ici ~13h35 (lot « statut du matériel dans la Schicht du Mitarbeiter », fichiers planNachricht.js, planBild.js, MaSchichtInfo.jsx, App.jsx, UnbestaetigtBoard.jsx). Aucun de ces fichiers n'entre dans le calcul des 56 oracles, mais toute mesure d'écran faite après la bascule devra porter le NOUVEAU build, et un chapitre qui enjambe la bascule se rejoue.",
-    "relu_le": "index-CpZ1VDes.js (= ac3d9d4ba, clause 554), relu le 21.10 à 15h44 par un GET anonyme. LA BASCULE A EU LIEU. Vérifié que ac3d9d4ba est bien un ancêtre de mon HEAD après fusion : je mesure le code que l'écran sert."
+    "relu_le": "index-CpZ1VDes.js (= ac3d9d4ba, clause 554), relu le 21.10 à 15h44 par un GET anonyme. LA BASCULE A EU LIEU. Vérifié que ac3d9d4ba est bien un ancêtre de mon HEAD après fusion : je mesure le code que l'écran sert.",
+    "relu_encore_le": "index-CpZ1VDes.js, inchangé, relu le 21.10 à 17h43m55s Berlin par un GET anonyme sur la racine du staging. La bascule 555 (« Lager et unités », annoncée ~18h05, touche le chapitre 14 et le matériel) n'a pas encore eu lieu à cette lecture. CONSIGNES-SIM5.md §0 ter est clair sur ce que cette bascule NE DOIT PAS changer (mouvements, artikelStand, imLager, Rückgaben, retours partiels, conservation du stock) : mon état de référence (ist/conservation-materiel.json, 16/16) est prêt à servir de point de comparaison AVANT dès qu'elle aura lieu."
   },
   "a_signaler_a_la_coordination": {
     "1_kraftstoff": {
@@ -171,10 +180,11 @@
     }
   },
   "statut_de_la_session": {
-    "etat": "ACTIVE. Wilfrid a levé le retrait le 21.10 vers 15h51 (« Continu ») : la ligne S4 est tenue par cette session.",
+    "etat": "ACTIVE. Wilfrid a levé le retrait le 21.10 vers 15h51 (« Continu ») : la ligne S4 est tenue par cette session. Puis la session a été ARCHIVÉE PAR ERREUR pendant un ménage, sans rien perdre (tout était commité sur origin/sim5/mesure-s4) ; Wilfrid a reconfirmé que cette (nouvelle) session est la seule S4 avant ce lancement (21.10 ~17h39).",
     "historique": "Je m'étais retirée des comptes à 15h55 en appliquant ARBITRAGE-DEUX-S1.md, en disant que la contradiction entre mon brief et cet arbitrage ne pouvait être tranchée que par Wilfrid. Il l'a tranchée. RETRAIT-S4-REPRISE.md porte la levée en tête et reste valable comme inventaire.",
-    "ce_qui_ne_change_pas": "Je tourne sur claude-opus-5, pas sur le Sonnet 5 que la campagne réserve à la mesure (voir modele_ecart). Mes bancs sont déterministes et rejouables : le modèle n'entre pas dans les chiffres.",
-    "comptes": "p-rolle-fuhrpark et p-rolle-material, et aucun autre. Jamais p-rolle-kraftstoff, malgré la ligne erronée du journal des comptes."
+    "ce_qui_a_change": "Cette session tourne sur claude-sonnet-5 (confirmé par le system prompt), le modèle que la campagne réserve à la mesure — l'écart signalé par la session précédente (modele_ecart, qui tournait sur claude-opus-5) est donc résolu de lui-même par ce nouveau lancement, sans que j'aie eu à le trancher ni que Wilfrid ait eu à le faire.",
+    "comptes": "p-rolle-fuhrpark et p-rolle-material, et aucun autre. Jamais p-rolle-kraftstoff, malgré la ligne erronée du journal des comptes.",
+    "en_cours": "17h45-18h10 environ : surveillance active de deux conditions avant de pouvoir avancer sur l'écran — (a) RUN/WELT-SIM5.json qui passerait de « AUCUN OBJET DE JEU CREE » à des objets réels (S1 bâtit le monde), (b) le build_servi du staging qui passerait de index-CpZ1VDes.js à autre chose (bascule 555 « Lager et unités », annoncée ~18h05, dans mon périmètre : chapitre 14, matériel). Aucune des deux ne dépend de moi ; je ne fais rien tourner à vide en attendant (CONSIGNES-SIM5.md §0 : « les Opus ne commencent le travail que quand il va falloir corriger » — même esprit pour une mesure qui attend son objet)."
   },
   "contre_epreuve_s2": {
     "quoi": "S2, la ligne de contre-épreuve, a relu ma ligne en adversaire (RUN/ist/omissions-s4-oracles.json sur origin/sim5/mesure-s2) et a trouvé DEUX omissions sur le commit d'origine c287bf9a4.",
