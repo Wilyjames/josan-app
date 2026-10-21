@@ -1,0 +1,1988 @@
+{
+ "schema": "sim5-s3-mesure-droits-v1",
+ "ligne": "S3",
+ "role": "projektmanager",
+ "konto": "p-rolle-projektmanager",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "etat_du_releve": "EN_COURS",
+ "t0_berlin": "2026-10-21T10:43:53.208Z",
+ "lundi_de_mesure": "2026-10-19",
+ "connexion": {
+  "deja": true,
+  "grund": "état de session encore vivant"
+ },
+ "arrivee": {
+  "ok": true,
+  "grund": "maison posée",
+  "maison": true,
+  "chemin": "/lage",
+  "vues": [
+   "lage",
+   "assistent",
+   "monat",
+   "rentab",
+   "plan",
+   "quartal",
+   "bilanz",
+   "postfach",
+   "datencenter",
+   "msgs",
+   "todos",
+   "projekte",
+   "abweichungen",
+   "dokumentation",
+   "konto",
+   "showroom"
+  ]
+ },
+ "menu_soll_ist": {
+  "attendu": [
+   "abweichungen",
+   "assistent",
+   "bilanz",
+   "datencenter",
+   "dokumentation",
+   "konto",
+   "lage",
+   "monat",
+   "msgs",
+   "plan",
+   "postfach",
+   "projekte",
+   "quartal",
+   "rentab",
+   "showroom",
+   "todos"
+  ],
+  "observe": [
+   "abweichungen",
+   "assistent",
+   "bilanz",
+   "datencenter",
+   "dokumentation",
+   "konto",
+   "lage",
+   "monat",
+   "msgs",
+   "plan",
+   "postfach",
+   "projekte",
+   "quartal",
+   "rentab",
+   "showroom",
+   "todos"
+  ],
+  "manquantes": [],
+  "en_trop": []
+ },
+ "mes_ecrans": [
+  {
+   "vue": "projekte",
+   "pfad_demande": "/projekte",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin_obtenu": "/projekte",
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "refus_lu": null,
+   "ecran_texte": "Projekte & Nachträge 24 🔎 🌙 Deutsch ▾ 🔑 PROJEKTMANAGEMENT › Projekte & Nachträge ☆ 🔗 Link kopieren 📁 PROJEKTE & NACHTRÄGE (13) ➕ «personne masquée» (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet. 📁 VT2609-B01 Frankfurt DB InfraGO · RB Mitte 0 % Budget 0,00 € 39 Schichten · 340,6 h BUDGET 45000,00 € SOLL 5,0 h IST 340,6 h ABWEICHUNG +335,6 h 0 % · Rest: 45000,00 € 📁 VT2609-B02 Mannheim DB InfraGO · RB Südwest 0 % Budget 0,00 € 37 Schichten · 331,6 h BUDGET 38000,00 € SOLL 222,0 h IST 331,6 h ABWEICHUNG +109,6 h 0 % · Rest: 38000,00 € 📁 VT2609-B03 Karlsruhe AVG Karlsruhe 0 % Budget 0,00 € 35 Schichten · 305,2 h BUDGET 32000,00 € SOLL — IST 305,2 h ABWEICHUNG — 0 % · Rest: 32000,00 € 📁 VT2609-B04 «personne masquée» 0 % Budget 0,00 € 36 Schichten · 356,1 h BUDGET 29000,00 € SOLL 5,0 h IST 356,1 h ABWEICHUNG +351,1 h 0 % · Rest: 29000,00 € 📁 VT2609-B05 Darmstadt HEAG mobilo 0 % Budget 0,00 € 26 Schichten · 227,2 h BUDGET 26000,00 € SOLL — IST 227,2 h ABWEICHUNG — 0 % · Rest: 26000,00 € 📁 VT2609-B06 Nürnberg DB InfraGO · RB Süd 0 % Budget 0,00 € 35 Schichten · 307,6 h BUDGET 41000,00 € SOLL — IST 307,6 h ABWEICHUNG — 0 % · Rest: 41000,00 € 📁 VT2609-B07 Kaiserslautern DB InfraGO · RB Südwest 0 % Budget 0,00 € 23 Schichten · 195,2 h BUDGET 19000,00 € SOLL — IST 195,2 h ABWEICHUNG — 0 % · Rest: 19000,00 € 📁 BE-PM Massnahme 0917070430 BE-PM Kunde 0917070430 📋 BE-PM-0917070430 7,8 % Budget ✎ (von Hand korrigiert) ✓ 1500,00 € genehmigt 2000,00 € 0 Schichten · 40,0 h BUDGET 25500,00 € SOLL 10,0 h IST 40,0 h ABWEICHUNG +30,0 h 8 % · Rest: 23500,00 € Rahmen: 25500,00 € (24000,00 € + 1500,00 € genehmigte Nachträge) 📁 BE-PM Massnahme 0917070430 BE-PM Kunde 0917070430 📋 BE-PM-0917070430 10 % Budget ✎ (von Hand korrigiert) 2000,00 € 0 Schichten · 40,0 h BUDGET 20000,00 € SOLL — IST 40,0 h ABWEICHUNG — 10 % · Rest: 18000,00 € 📁 BE-PM Massnahme 0917091532 BE-PM Kunde 0917091532 📋 BE-PM-0917091532 7,8 % Budget ✎ (von Hand ",
+   "ecran_longueur": 3761,
+   "lectures": [
+    {
+     "cle": "app:demoglobal",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:index",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "read_from",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:14.09-20.09.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:28.09-04.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:12.10-18.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:23.11-29.11.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:05.10-11.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:19.10-25.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:07.09-13.09.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:30.11-06.12.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:21.09-27.09.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:antraege",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:anwesen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:abschluss",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ist",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:zeitbefunde",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:brettack",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:rechnreg",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ln",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:msgs",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:durchfuehrung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuelwk",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dispomsgs",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:showroom",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dispoprofiles",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brett",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "read_from",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:verf",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:psaq",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:wa",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:qualis",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:hinweise",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:verwaltung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brett",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brettack",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:ui",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "foto:d:p-rolle-projektmanager@josan-test.invalid",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:kaskade_journal",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:material",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_vertraege",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuhrpark",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_regeln",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_entscheidung_regeln",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:koordination",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fahrgemeinschaft_vorschlaege",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:distanzmatrix",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lnklaerung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:koordination",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_entscheidungen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_zuordnungen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:warueck",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:verwaltung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifstatus",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:hinweise",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:erinner",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuelreq",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lehren",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:dossiers",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:planungsfaelle",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dokumentregister_zeiger",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuhrpark",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:nichtkonformitaeten",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:woerterbuch",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:ln_postfach",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fahrgemeinschaften",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ketten",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:projekte",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:projekte",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifv2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dokumente",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:nachtraege",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:kundenkataloge",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:hinweise",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "like.state:eventlog_tag_%",
+     "statut": 200,
+     "lignes": 5
+    },
+    {
+     "cle": "state:notifv2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifstatus",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifstatus",
+     "statut": 200,
+     "lignes": 1
+    }
+   ],
+   "ecritures": [
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+     "statut": 200
+    },
+    {
+     "methode": "PATCH",
+     "cle": "state:notifv2",
+     "chemin": "/rest/v1/app_state",
+     "statut": 200
+    }
+   ]
+  },
+  {
+   "vue": "rentab",
+   "pfad_demande": "/rentab",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin_obtenu": "/rentab",
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "refus_lu": null,
+   "ecran_texte": "Rentabilität je Baustelle 🔎 🌙 Deutsch ▾ 🔑 STATISTIK › Rentabilität je Baustelle ☆ 🔗 Link kopieren",
+   "ecran_longueur": 101,
+   "lectures": [
+    {
+     "cle": "app:demoglobal",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "read_from",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:index",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:28.09-04.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:14.09-20.09.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:07.09-13.09.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:05.10-11.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:30.11-06.12.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:21.09-27.09.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:19.10-25.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:12.10-18.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:23.11-29.11.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuelwk",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:showroom",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:durchfuehrung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brett",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brettack",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:hinweise",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dispomsgs",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dispoprofiles",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:abschluss",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:wa",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:conf2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:msgs",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:verf",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:qualis",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:psaq",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:antraege",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ist",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:anwesen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:zeitbefunde",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:rechnreg",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "read_from",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ln",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:verwaltung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brett",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brettack",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:ui",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:hinweise",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifstatus",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dossiers",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:distanzmatrix",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:woerterbuch",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:statistik",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_regeln",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ln_postfach",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:planungsfaelle",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_entscheidung_regeln",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:conf",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lnklaerung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:tankbelegzuordnung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fahrgemeinschaften",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuhrpark",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_zuordnungen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:kaskade_journal",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_zahlungen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuelreq",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuhrpark",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:material",
+     "statut": 200,
+     "lignes": 1
+    }
+   ],
+   "ecritures": [
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    }
+   ]
+  },
+  {
+   "vue": "monat",
+   "pfad_demande": "/monat",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin_obtenu": "/monat",
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "refus_lu": null,
+   "ecran_texte": "Monat & Statistik 24 🔎 🌙 Deutsch ▾ 🔑 STEUERUNG › Monat & Statistik ☆ 🔗 Link kopieren «personne masquée» ‹ Oktober 2026 › 0 EINSÄTZE 0:00 NETTO-STUNDEN 0,00 € LOHNSUMME (BRUTTO, GESCHÄTZT) 0 AKTIVE MITARBEITER 0 ERFOLGREICH 0 KRITISCH 0 AUTO-EINSÄTZE 0 DOPPEL (GEMELDET) MA MITARBEITER (0) — STUNDEN & VERDIENST MITARBEITER EINSÄTZE NETTO H VERDIENST € Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten) + Zuschläge. Brutto-Schätzung ohne Abzüge. FN FUNKTIONEN «personne masquée». BST TOP BAUSTELLEN «personne masquée». ST STATUS «personne masquée» gesetzt. 🔒 MONATSABSCHLUSS — Oktober 2026 ✓ GESCHLOSSEN · LOHNBUCHHALTUNG 🔒 Monat geschlossen: September 2026 MITARBEITER 16 NETTO-STUNDEN 0:00 BRUTTO 9897,60 € AUSZAHLUNG € 8430,60 € ⚠ «personne masquée» waren noch 254 Punkte offen. 5 Einträge im Verlauf · zuletzt geöffnet: „BE2609 · bloc BE · lot lohn-4 · 2026-10-07 — Nachweis der Funktion an der Oberfläche (VT2609) — Monat 2026-10 wieder geöffnet“ 🏭 Werksreset ausgeführt: Monat geschlossen → offen · Vorher wird ein vollständiges Backup angelegt — der Reset ist darüber umkehrbar.",
+   "ecran_longueur": 1076,
+   "lectures": [
+    {
+     "cle": "app:demoglobal",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "read_from",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:index",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:23.11-29.11.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:19.10-25.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:30.11-06.12.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:14.09-20.09.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:28.09-04.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:21.09-27.09.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:05.10-11.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:12.10-18.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:07.09-13.09.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:antraege",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:durchfuehrung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:zeitbefunde",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:dispomsgs",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brettack",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:hinweise",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:conf2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:msgs",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:showroom",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dispoprofiles",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuelwk",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brett",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:verf",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:rechnreg",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ist",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ln",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:wa",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:qualis",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:abschluss",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:anwesen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "read_from",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:psaq",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:verwaltung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brett",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brettack",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:ui",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:hinweise",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifstatus",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "foto:d:p-rolle-projektmanager@josan-test.invalid",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:kaskade_journal",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:distanzmatrix",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_zuordnungen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ln_postfach",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:koordination",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:nichtkonformitaeten",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:woerterbuch",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:fahrgemeinschaften",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dokumentregister_zeiger",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_entscheidungen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:monatsabschluss",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:monatsabschluss",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:projekte",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:material",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:verwaltung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_entscheidung_regeln",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuhrpark",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ketten",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lnklaerung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lehren",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:conf2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dossiers",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:unterkunft_regeln",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:warueck",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fahrgemeinschaft_vorschlaege",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuhrpark",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_vertraege",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:planungsfaelle",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:erinner",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:koordination",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuelreq",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:notifv2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dokumente",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifv2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifstatus",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifstatus",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:hinweise",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifv2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "like.state:eventlog_tag_%",
+     "statut": 200,
+     "lignes": 5
+    }
+   ],
+   "ecritures": [
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+     "statut": 200
+    },
+    {
+     "methode": "PATCH",
+     "cle": "state:notifv2",
+     "chemin": "/rest/v1/app_state",
+     "statut": 200
+    },
+    {
+     "methode": "PATCH",
+     "cle": "state:eventlog",
+     "chemin": "/rest/v1/app_state",
+     "statut": 200
+    }
+   ]
+  }
+ ],
+ "ecrans_interdits": []
+}

@@ -41,8 +41,16 @@ import { masquerTout } from "./masquer.mjs";
  *  les trois comptes de S3, identique partout. Tout ce qui n'est PAS là est
  *  une écriture à nommer. */
 export const MENAGE_DE_L_APP = Object.freeze([
-  "state:sentinelle", "state:notifv2", "state:eventlog", "state:eventlog_stand", "state:dokumente",
+  "state:sentinelle", "state:notifv2", "state:dokumente",
 ]);
+/** Le JOURNAL et son archivage. Un refus de navigation ECRIT au Verlauf, et
+ *  c'est VOULU (`go()`, src/legacy/App.jsx : « le refus est tracé au Verlauf »,
+ *  S83 du 04.09.2026) : la trace d'un refus n'est pas une mutation métier, et
+ *  la compter comme telle ferait échouer X02 pour la raison exacte qui le fait
+ *  réussir. Mesuré le 21.10 sous statistiker : `state:eventlog`,
+ *  `state:eventlog_stand`, `state:eventlog_archiv_tag_<jour>`,
+ *  `state:eventlog_archiv_stand`. */
+const MENAGE_MOTIF = /^state:eventlog(_|$)/;
 const RPC_MENAGE = Object.freeze(["glocke_senden", "glocke_zurueckziehen", "plan_woche_lesen"]);
 
 /** Les écrans de chaque profil : ceux qu'il DOIT ouvrir, ceux qu'il NE DOIT
@@ -130,7 +138,7 @@ try {
   const ecrituresDe = (tranche) => tranche.filter((r) => r.methode !== "GET")
     .map((r) => ({ methode: r.methode, cle: r.cle, chemin: r.chemin, statut: r.statut }));
   const mutationsMetier = (ecr) => ecr.filter((e) => {
-    if (e.cle && MENAGE_DE_L_APP.includes(e.cle)) return false;
+    if (e.cle && (MENAGE_DE_L_APP.includes(e.cle) || MENAGE_MOTIF.test(e.cle))) return false;
     if (e.chemin.startsWith("/rest/v1/rpc/")) return !RPC_MENAGE.includes(e.chemin.split("/").pop());
     return true;
   });

@@ -50,6 +50,23 @@ const CAUSE_MONDE = "aucun objet de jeu n'existe encore sur le staging : RUN/WEL
  *  il se lit « mesure en cours », pas « écart ». (Leçon du 21.10 : deux
  *  adresses lues avant que la maison soit posée se présentaient comme
  *  « servies ».) */
+/** Le ménage que l'app pose d'elle-même, et la TRACE VOULUE d'un refus.
+ *  `go()` écrit au Verlauf chaque navigation refusée (S83, 04.09.2026) : cette
+ *  écriture-là est la preuve que le refus a eu lieu, pas une mutation métier.
+ *  Recalculé ici pour que tous les relevés soient jugés de la même règle,
+ *  quelle que soit la version de l'instrument qui les a produits. */
+const MENAGE = ["state:sentinelle", "state:notifv2", "state:dokumente"];
+const MENAGE_MOTIF = /^state:eventlog(_|$)/;
+const RPC_MENAGE = ["glocke_senden", "glocke_zurueckziehen", "plan_woche_lesen"];
+function mutationsMetierDe(m) {
+  const ecr = (m && m.ecritures_du_run) || [];
+  return ecr.filter((e) => {
+    if (e.cle && (MENAGE.includes(e.cle) || MENAGE_MOTIF.test(e.cle))) return false;
+    if (String(e.chemin || "").startsWith("/rest/v1/rpc/")) return !RPC_MENAGE.includes(String(e.chemin).split("/").pop());
+    return true;
+  });
+}
+
 function mesureDe(role) {
   const p = `evidence/S3-profils/${role}.json`;
   if (!existsSync(join(RUN, p))) return null;
@@ -86,7 +103,8 @@ function resumeMesure(role, mes) {
       : indecis.length > 0
         ? `PASS PARTIEL — ${rabattus.length}/${inter.length} adresses interdites RABATTUES, aucune servie, aucune mutation métier ; ${indecis.length} indécise(s) (la maison ne s'est pas posée à temps, donc aucun verdict n'est tiré) : ${indecis.map((x) => x.vue).join(", ")}`
         : `PASS — ${rabattus.length}/${inter.length} adresses interdites demandées par l'URL ont été RABATTUES par l'app, aucune n'a été servie, et aucune mutation métier n'a été observée pendant ces tentatives`,
-    mutations_metier_du_run: (m.mutations_metier_du_run || []).length,
+    mutations_metier_du_run: mutationsMetierDe(m).length,
+    mutations_metier_detail: mutationsMetierDe(m),
   };
 }
 
@@ -189,7 +207,7 @@ for (const c of X) {
     const m = mes && mes.m;
     const inter = (m && m.ecrans_interdits) || [];
     const servis = inter.filter((x) => x.verdict === "SERVI");
-    const mut = (m && m.mutations_metier_du_run) || [];
+    const mut = m ? mutationsMetierDe(m) : [];
     let statut = "BLOCKED_ENV"; let ist = ""; const preuves = mes ? [mes.chemin] : [];
 
     if (c.id.startsWith("X01")) {

@@ -2,7 +2,7 @@
  "schema": "sim5-s3-transversal-ist-v2",
  "ligne": "S3",
  "soll_ref": "DROITS-ATTENDUS.md § 5",
- "maj_le": "2026-10-21T10:42:55.269Z",
+ "maj_le": "2026-10-21T10:45:09.275Z",
  "niveau_preuve": "BROWSER_STAGING (ce qui est mesuré) / BLOCKED_ENV (le reste, nommé)",
  "ecarts": [
   {
@@ -49,8 +49,10 @@
     "M05"
    ],
    "status": "BLOCKED_ENV",
-   "ist": "BLOCKED_ENV — « le bon acteur réalise l'acte prévu et son identité est conservée » suppose UN ACTE sur un objet du jeu. Mesuré à ce jour, et seulement cela : le bon acteur ARRIVE bien chez lui (?), son menu est exactement celui de son profil, et ses 0 écrans propres s'ouvrent sous son nom. L'ACTE lui-même, et donc la conservation de l'identité dans le Verlauf/la signature, reste à jouer : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "ist": "BLOCKED_ENV — « le bon acteur réalise l'acte prévu et son identité est conservée » suppose UN ACTE sur un objet du jeu. Mesuré à ce jour, et seulement cela : le bon acteur ARRIVE bien chez lui (/lage), son menu est exactement celui de son profil, et ses 3 écrans propres s'ouvrent sous son nom. L'ACTE lui-même, et donc la conservation de l'identité dans le Verlauf/la signature, reste à jouer : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "evidence": [
+    "evidence/S3-profils/projektmanager.json"
+   ]
   },
   {
    "id": "X01-GOOD-ACTOR-statistiker",
@@ -108,7 +110,9 @@
    ],
    "status": "PASS_PARTIEL",
    "ist": "PASS PARTIEL, niveau BROWSER_STAGING — moitié « écran » mesurée : 0 adresses interdites à « projektmanager » demandées par l'URL, 0 RABATTUES par l'app, 0 servie ; et aucune mutation métier observée sur le réseau pendant ces tentatives (0 mutation(s) métier sur tout le run, le ménage de l'app mis à part). Moitié « acte d'écriture refusé avant écriture sur un objet réel » : BLOCKED_ENV, aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "evidence": [
+    "evidence/S3-profils/projektmanager.json"
+   ]
   },
   {
    "id": "X02-WRONG-ACTOR-statistiker",
@@ -125,7 +129,7 @@
     "M05"
    ],
    "status": "PASS_PARTIEL",
-   "ist": "PASS PARTIEL, niveau BROWSER_STAGING — moitié « écran » mesurée : 14 adresses interdites à « statistiker » demandées par l'URL, 14 RABATTUES par l'app, 0 servie ; et aucune mutation métier observée sur le réseau pendant ces tentatives (0 mutation(s) métier sur tout le run, le ménage de l'app mis à part). Moitié « acte d'écriture refusé avant écriture sur un objet réel » : BLOCKED_ENV, aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "ist": "PASS PARTIEL, niveau BROWSER_STAGING — moitié « écran » mesurée : 17 adresses interdites à « statistiker » demandées par l'URL, 17 RABATTUES par l'app, 0 servie ; et aucune mutation métier observée sur le réseau pendant ces tentatives (0 mutation(s) métier sur tout le run, le ménage de l'app mis à part). Moitié « acte d'écriture refusé avant écriture sur un objet réel » : BLOCKED_ENV, aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
    "evidence": [
     "evidence/S3-profils/statistiker.json"
    ]
@@ -166,7 +170,9 @@
    ],
    "status": "BLOCKED_ENV",
    "ist": "BLOCKED_ENV — retirer un droit PENDANT qu'une session de « projektmanager » est ouverte exige l'écran Stammdaten → Schreibrechte, que seuls master / chefin / teamleiter ouvrent (DARF_RECHTE_AENDERN, src/lib/roles.js:1754) : ces trois comptes appartiennent à la ligne S1 et S3 ne les ouvre jamais. Mesuré en revanche, et c'est le socle de X03 : la surcharge « schreibrechte » de app:stammdaten est AUJOURD'HUI VIDE sur le staging (relevé en lecture passive, evidence/S3-sonde/), donc tous les domaines sont aux listes standard de SCHREIB_BEREICHE — un retrait ultérieur partira bien d'un état connu.",
-   "evidence": []
+   "evidence": [
+    "evidence/S3-profils/projektmanager.json"
+   ]
   },
   {
    "id": "X03-LIVE-RIGHT-statistiker",
