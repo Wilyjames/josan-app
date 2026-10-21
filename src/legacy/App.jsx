@@ -12874,7 +12874,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   const copy=async(msg)=>{try{await navigator.clipboard.writeText(msg);}catch{
     const ta=document.createElement("textarea");ta.value=msg;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
     toast(tt("Kopiert"));};
-  const allText=planNachrichtenAlle(week,eins,wi,hinweise,data.stammdaten);
+  const allText=planNachrichtenAlle(week,eins,wi,hinweise,data.stammdaten,data.weeks);
   const sendAll=async()=>{
     if(!names.length)return;
     // Un envoi ne se reprend pas : la boîte NOMME les destinataires.
@@ -12885,7 +12885,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
     names.forEach(n=>{const m=maByName(data.stammdaten,n);if(!m){ohneStamm.push(n);return;}
       add.push({id:uid(),maId:m.id,name:n,from:"dispo",topic:"allgemein",
         // Le plan part dans la langue de la FICHE, comme la relance du board.
-        text:planNachricht(n,week,eins,wi,hinweise,data.stammdaten,{sprache:m.sprache||""}),
+        text:planNachricht(n,week,eins,wi,hinweise,data.stammdaten,{sprache:m.sprache||"",wochen:data.weeks}),
         ts:now,rd:true,rm:false});});
     if(!add.length){toast(`${tt("Niemand angesprochen")} · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}`,"err");return;}
     setMsgs(p=>[...(p||[]),...add]);
@@ -12904,7 +12904,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   const cur=names.includes(selName)?selName:(names[0]||"");
   // La bulle montre CE QUI PART, donc dans la langue de la fiche : c'est le
   // même texte que le lien wa.me emporte, pas une traduction d'écran.
-  const curMsg=cur?planNachricht(cur,week,eins,wi,hinweise,data.stammdaten,{sprache:spracheVon(data.stammdaten,cur)}):"";
+  const curMsg=cur?planNachricht(cur,week,eins,wi,hinweise,data.stammdaten,{sprache:spracheVon(data.stammdaten,cur),wochen:data.weeks}):"";
   const curTel=telOf(cur);const curKey=wKey(week.tag,cur); // n°345 : le fabricant unique
   const curSent=!!waState[curKey];
   // n°270 : le compteur de l ecran doit dire le MEME nombre que l apercu du
@@ -13035,7 +13035,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   // et que le board (`best.statusMap`) : l'image n'affirme jamais un vert
   // que le tri-état ne porte pas.
   const curStatus=(e)=>(best.statusMap.get(e.id)||{st:"offen"}).st;
-  const curModell=cur?planModell(cur,week,eins,wi,hinweise,data.stammdaten,{statusVon:curStatus}):null;
+  const curModell=cur?planModell(cur,week,eins,wi,hinweise,data.stammdaten,{statusVon:curStatus,wochen:data.weeks}):null;
   const curBegleit=cur?planBildBegleittext(cur,week,eins,wi,hinweise,data.stammdaten,{sprache:curSprache}):"";
   // le texte complet et l'état des réponses disent tout ce que l'image
   // dessine : si l'un change, l'image aussi
@@ -20956,7 +20956,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
             // comparait aussi à l'octet près — mesuré à l'écran le 21.08,
             // l'homme figurait dans ses propres collègues. Wortlaut 552 : équipe,
             // voiture et matériel viennent de `schichtModell`, par `gleicherName`.
-            const sm=schichtModell(e,{week,eins:all,name,sd:data.stammdaten,wi,hinweise});
+            const sm=schichtModell(e,{week,eins:all,name,sd:data.stammdaten,wi,hinweise,wochen:data.weeks});
             const sak=sakraOf(week,e.block,d,data.stammdaten,all);
             const bst=best.statusVon(e);
             return(<div key={e.id} id={`mcard-${e.block}-${e.tag}`} className={"mcard"+(!e.wirk.zaehlt&&!e.unbestaetigt?" storno":"")+ /* 14.10.2026, Wilfrid : « nicht bestätigt » ist nicht « storniert » — kein durchgestrichener Titel */(e.wirk.zaehlt&&bst.st==="geaendert"?" bst-geaendert":e.wirk.zaehlt&&bst.st==="abgelehnt"?" bst-abgelehnt":"")}>

@@ -88,16 +88,23 @@ distingue une mesure valide d'une mesure prise à cheval sur deux codes.
 | 21.10, 05 h 51 | `index-BvEHn-A8.js` | `185da26c5` | clause 552 : Material dans la Schicht du Mitarbeiter, « 200 ARB » devient « 200 HELFER » |
 | 21.10, 11 h 24 | `index-C4T0R-zg.js` | `263e32aa0` | clause 553 : l'empreinte de la fonction se compare par code, les confirmations Helfer ne se relisent plus « geändert » |
 | 21.10, ~12 h 40 | — | — | **ANNONCÉE PUIS REPORTÉE**, rien n'est parti : la suite du lot 554 rendait EXIT=1 |
-| 21.10, **~13 h 15 annoncée** | `index-CpZ1VDes.js` | `ac3d9d4ba` | clause 554, six rouges instruits, voir ci-dessous |
+| 21.10, **13 h 06 min 56 s — FAITE** | `index-CpZ1VDes.js` | `ac3d9d4ba` | clause 554, voir ci-dessous |
 
-**Tant qu'elle n'est pas partie, le build servi reste `index-C4T0R-zg.js`
-(`263e32aa0`)** — c'est la coordination qui confirmera la bascule dans ce
-tableau, après l'avoir lue elle-même sur les deux mondes. **Ne crois pas une
-heure annoncée : crois le `build_servi` que tu lis sur ta page.** La première
-annonce de 12 h 40 n'a pas eu lieu.
+**Le build servi est maintenant `index-CpZ1VDes.js` (`ac3d9d4ba`)**, et la
+campagne est recalée dessus. Confirmé par deux mesures indépendantes : la mienne
+(lecture des deux mondes toutes les vingt secondes — staging à 13 h 06 min 36 s,
+production à 13 h 06 min 56 s) et celle de la fenêtre qui a publié (témoin de
+staging à 13 h 06 min 21 s, wrangler rendu à 13 h 06 min 47 s, trois lectures
+concordantes par monde). **Les octets de `/assets/index-CpZ1VDes.js` servis par
+les deux mondes sont identiques** — vérifié par empreinte de mon côté, par
+comparaison au `dist` local du sien. Deux mondes peuvent servir le même *nom* de
+paquet sans servir le même *code* : c'est la vérification qui sépare les deux.
 
-**⚠ Quand la bascule du lot 554 partira, elle touchera trois choses que nous
-mesurons :**
+**Ne crois pas une heure annoncée : crois le `build_servi` que tu lis sur ta
+page.** L'annonce de 12 h 40 n'a pas eu lieu, celle de 13 h 15 est partie à
+13 h 06.
+
+**⚠ Ce que la bascule du lot 554 a changé, et qui n'est donc pas un défaut :**
 
 1. **La ligne Material change de forme** dans la Schicht du Mitarbeiter et dans
    le texte WhatsApp : désormais « Warnkegel 3 Stück, Vorhaltung (LKW 7) », les
