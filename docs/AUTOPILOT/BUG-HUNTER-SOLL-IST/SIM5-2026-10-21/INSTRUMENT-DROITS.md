@@ -115,3 +115,92 @@ passage de son générateur.
 Si un contrôle ne peut pas se jouer, **nommez la cause exacte** et laissez-le
 en `BLOCKED_ENV` : un blanc qu'on laisse derrière soi se lit plus tard comme
 un vert.
+
+---
+
+## Le second instrument : la couche 4, table par table (`table-lecture.mjs`)
+
+Ajouté le 21.10 au soir, après que les 57 adresses interdites se sont toutes
+fait rabattre. Un écran peut refuser parfaitement **pendant que la table reste
+ouverte au réseau** : l'observation passive ne montre que les tables que les
+écrans du profil lisent **déjà**, jamais ce qui arriverait s'il demandait
+celle d'un autre métier. C'est la moitié « **ni fuite** » de X02, et elle ne
+dépend pas du monde — elle est jouable tout de suite.
+
+```
+node docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/s3/table-lecture.mjs <p-rolle-xxx> --ligne <Sx>
+node … /table-lecture.mjs <p-rolle-xxx> --plan-seulement     (ce qui sera demandé, sans navigateur)
+node … /table-lecture.mjs --juger --ligne <Sx>               (l'arbitrage, sans navigateur)
+```
+
+Vingt-cinq tables dédiées, **en lecture seule** : un
+`HEAD … Prefer: count=exact` (aucune ligne ne revient, seulement le compte que
+la RLS laisse voir à ce profil) puis un `GET …?select=*&limit=1` (pour séparer
+« zéro visible » d'un échec et lire le code de PostgREST). **Aucun INSERT,
+aucun PATCH, aucun DELETE** : un `INSERT` que la garde manquerait laisserait
+une ligne de rebut dans le monde que S1 va bâtir. La sonde d'écriture est
+**décrite** en fin de `DROITS-ATTENDUS.md § 6.7` et attend le feu vert de la
+coordination.
+
+Le relevé part dans `RUN/evidence/<Sx>-fuite/<role>.json`, écrit au fil de la
+mesure, et ne porte `etat_du_releve: "COMPLET"` qu'à la fin ; `--juger` ignore
+tout relevé qui ne le porte pas. **Le jeton ne sort pas de la page** : les
+en-têtes authentifiés sont capturés et réemployés **dans** la page, seuls
+`{ statut, compte, nombre de lignes }` reviennent (consigne § 7).
+
+### Le Soll n'est pas recopié, il est CALCULÉ
+
+L'outil lit `role_permissions` **sur le staging** — la table que tout compte
+peut lire, par ouverture délibérée et commentée
+(`20260717000005_rls.sql:269-273`) — et en déduit ce que ce profil doit
+pouvoir lire. Il confronte ensuite cette matrice vivante à celle des
+migrations et **nomme toute divergence** (`matrice_des_droits.en_trop_sur_le_staging`,
+`…manquantes_sur_le_staging`). Mesuré le 21.10 sur les trois profils de S3 :
+**identiques**, retrait du 09.10 compris.
+
+### Ce que l'outil répond, et ce qu'il refuse de répondre
+
+| verdict | ce qu'il veut dire |
+|---|---|
+| `LU` | le profil lit des lignes, et le Soll le veut |
+| `REFUS_DUR` / `MUET_CONFORME` | `401` / `403` / `42501` — aucun `GRANT` : **personne** n'atteint la table, ce n'est pas un refus de droit mais une **source non lue** |
+| `FUITE` | le profil lit des lignes que le Soll lui refuse — **l'écart** |
+| `REFUS_INATTENDU` | le profil se voit refuser ce que le Soll lui accorde — l'écart dans l'autre sens |
+| `REFUS_OU_TABLE_VIDE` | `200` + zéro ligne : **la réponse ne tranche pas**, et l'outil ne tranche pas non plus |
+| `TABLE_VIDE_SUR_CE_MONDE` | un profil **autorisé** n'y voit rien : la table est vide |
+| `SA_LIGNE_SEULEMENT` | une seule ligne, et c'est la sienne (vérifié en page : `id` = `sub` du jeton) |
+
+**Le piège du zéro, une couche plus bas.** `200` + zéro ligne veut dire deux
+choses que rien ne distingue dans la réponse : « la RLS t'a tout masqué » et
+« la table est vide ». On en sort par **comparaison** — la même table lue par
+un profil qui, lui, porte la permission. C'est tout le travail de `--juger`,
+et c'est pourquoi **vos relevés valent pour les miens** : chaque table qu'un
+de vos profils lit avec des lignes transforme un de mes zéros ambigus en
+**refus démontré**.
+
+### Ce que S3 vous demande ici, précisément
+
+Huit tables restent en blanc faute de témoin : aucun des trois comptes de S3
+ne porte la permission qu'exige leur policy. **Trois comptes les ferment :**
+
+| compte | ligne | ce qu'il débloque |
+|---|---|---|
+| `p-rolle-lohn` | S2 | `lohn_stundensaetze`, `lohn_funktionszusaetze` (`lohnsatz.select`), `lohn_abrechnungen`, `lohn_konfig`, `lohn_exporte` (`lohn.select`) |
+| `p-rolle-qm` | S2 | les mêmes, en lecture seule (`20261001120200_qm1_lohn_lesen_qualitaetsmanagement.sql`) |
+| `p-rolle-verwaltung` | S1 | `personalakte_dokumente`, `medizinisch_zugriffe` (`personal.select`) |
+
+`lohn_stundensaetze` est **la frontière Q15 elle-même** : c'est le refus qui
+compte le plus de tous. Une commande, deux minutes, et il est démontré au lieu
+d'être supposé.
+
+### Un piège déjà payé ici aussi
+
+**Le nom du rôle côté base n'est pas celui du profil côté app.** `master` est
+`administrator`, `chefin` `geschaeftsfuehrung`, `material`
+`materialwirtschaft`, `lnb` `ln_manager`, `qm` `qualitaetsmanagement` — cinq
+des seize. Interroger `role_permissions` avec le nom de l'app rend **zéro**
+pour ces cinq-là, donc un Soll « ce profil n'a aucun droit », donc **vingt
+fausses fuites par compte de Direction**. L'outil lit la correspondance dans
+la migration qui l'écrit (`rolle_aus_drole`) et refuse de deviner si elle rend
+moins de quinze entrées. Si vous écrivez un outil à côté : ne recopiez pas
+cette table, lisez-la.

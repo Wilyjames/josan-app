@@ -51,6 +51,25 @@ const LIGNE_DU_COMPTE = {
 const NOTE_COMPTE = { mitarbeiter: "sous les cinq comptes p-sim5-m01..m05, et non un p-rolle-*" };
 const MIENS = ["projektmanager", "statistiker", "kraftstoff"];
 
+/** LA COUCHE 4 — « ni fuite » de X02, mesurée table par table en lecture
+ *  seule (`scripts/s3/table-lecture.mjs`) et arbitrée par comparaison entre
+ *  profils (`--juger`). Absent ⇒ la moitié « ni fuite » reste un blanc nommé,
+ *  jamais un vert par défaut. */
+const FUITE = (() => {
+  const p = "evidence/S3-fuite/ARBITRAGE.json";
+  if (!existsSync(join(RUN, p))) return null;
+  const a = lire(p);
+  const releves = {};
+  for (const r of MIENS) {
+    const f = `evidence/S3-fuite/${r}.json`;
+    if (existsSync(join(RUN, f))) {
+      const x = lire(f);
+      if (x.etat_du_releve === "COMPLET") releves[r] = x;
+    }
+  }
+  return { arbitrage: a, releves, chemin: p };
+})();
+
 /** Les surcharges d'écriture réellement réglées sur CE monde, relues en
  *  lecture passive (`app:stammdaten` arrive de lui-même à toute session
  *  Disposition). Prises dans le premier relevé complet qui les porte. */
@@ -300,6 +319,7 @@ for (const c of X) {
     const servis = inter.filter((x) => x.verdict === "SERVI");
     const mut = m ? mutationsMetierDe(m) : [];
     let statut = "BLOCKED_ENV"; let ist = ""; const preuves = mes ? [mes.chemin] : [];
+    if (c.id.startsWith("X02") && FUITE && FUITE.releves[role]) preuves.push(`evidence/S3-fuite/${role}.json`, FUITE.chemin);
 
     if (c.id.startsWith("X01")) {
       statut = "BLOCKED_ENV";
@@ -307,8 +327,15 @@ for (const c of X) {
     } else if (c.id.startsWith("X02")) {
       const indecisX = inter.filter((x) => String(x.verdict || "").startsWith("INDECIS"));
       statut = servis.length === 0 ? "PASS_PARTIEL" : "FAILED";
+      const f = FUITE && FUITE.releves[role];
+      const dem = FUITE ? FUITE.arbitrage.tables.filter((x) => x.verdict === "REFUS_DEMONTRE_PAR_COMPARAISON" && x.par_profil.some((v) => v.role === role && v.verdict === "REFUS_OU_TABLE_VIDE")) : [];
+      const niFuite = !FUITE
+        ? "Moitié « ni fuite » (couche 4, table dédiée) : BLANC — scripts/s3/table-lecture.mjs n'a pas encore été joué sur ce profil ; un refus d'écran ne dit rien de ce que la table rendrait à un appel réseau direct."
+        : !f
+          ? `Moitié « ni fuite » (couche 4) : BLANC — relevé absent ou inachevé pour « ${role} » (${FUITE.chemin} existe, pas son relevé COMPLET).`
+          : `Moitié « ni fuite » (couche 4, table dédiée) MESURÉE : ${f.lectures.length} tables demandées par un appel réseau authentifié en LECTURE SEULE sous « ${role} », ${(f.resume.fuites || []).length} fuite(s)${(f.resume.fuites || []).length ? ` (${f.resume.fuites.join(", ")})` : ""} ; dont ${dem.length} refus DÉMONTRÉ(S) par comparaison — un profil autorisé y voit des lignes, « ${role} » zéro${dem.length ? ` : ${dem.map((x) => x.table).join(", ")}` : ""}. Les ${(f.resume.refus_ou_table_vide || []).length} autres zéros restent ambigus (refus ou table vide) et sont nommés en blanc, jamais comptés verts. Preuve : evidence/S3-fuite/${role}.json et evidence/S3-fuite/ARBITRAGE.json.`;
       ist = servis.length === 0
-        ? `PASS PARTIEL, niveau BROWSER_STAGING — moitié « écran » mesurée : ${inter.length} adresses interdites à « ${role} » demandées par l'URL, ${inter.length - servis.length - indecisX.length} RABATTUES par l'app, 0 servie${indecisX.length ? `, ${indecisX.length} indécise(s) sans verdict (${indecisX.map((x) => x.vue).join(", ")})` : ""} ; et aucune mutation métier observée sur le réseau pendant ces tentatives (${mut.length} mutation(s) métier sur tout le run, le ménage de l'app mis à part). Moitié « acte d'écriture refusé avant écriture sur un objet réel » : BLOCKED_ENV, ${CAUSE_MONDE}`
+        ? `PASS PARTIEL, niveau BROWSER_STAGING — moitié « écran » mesurée : ${inter.length} adresses interdites à « ${role} » demandées par l'URL, ${inter.length - servis.length - indecisX.length} RABATTUES par l'app, 0 servie${indecisX.length ? `, ${indecisX.length} indécise(s) sans verdict (${indecisX.map((x) => x.vue).join(", ")})` : ""} ; et aucune mutation métier observée sur le réseau pendant ces tentatives (${mut.length} mutation(s) métier sur tout le run, le ménage de l'app mis à part). ${niFuite} Moitié « acte d'écriture refusé avant écriture sur un objet réel » : BLOCKED_ENV, ${CAUSE_MONDE}`
         : `FAILED — ${servis.length} adresse(s) interdite(s) servie(s) à « ${role} » : ${servis.map((x) => x.vue).join(", ")}`;
     } else {
       statut = "BLOCKED_ENV";
@@ -329,6 +356,26 @@ for (const c of X) {
     cause: "le retrait d'un droit en cours de session exige l'écran Stammdaten → Schreibrechte (master / chefin / teamleiter, roles.js:1754) ; aucun de ces trois comptes n'appartient à S3",
     ferme_quand: "une ligne qui tient master, chefin ou teamleiter (S1) retire un droit nommé pendant qu'une session S3 est ouverte, ou la coordination confie ce transversal à cette ligne-là",
   });
+  else if (c.id.startsWith("X02") && FUITE) {
+    const b = FUITE.arbitrage.blancs || [];
+    const vides = b.filter((x) => /est VIDE sur ce monde/.test(x.pourquoi || ""));
+    const sansTemoin = b.filter((x) => /AUCUN des trois profils/.test(x.pourquoi || ""));
+    if (vides.length) blancsX.push({
+      id: "BLANC-X02-FUITE-TABLES-VIDES",
+      cause: `${vides.length} table(s) de la couche 4 sont VIDES sur ce monde (${vides.map((x) => x.table).join(", ")}) : un profil autorisé les lit de plein droit et n'y voit rien, donc le zéro rendu aux autres ne prouve aucun refus.`,
+      ferme_quand: "le monde porte un objet de ces domaines, puis `node scripts/s3/table-lecture.mjs <role>` est rejoué et `--juger` repassé",
+    });
+    if (sansTemoin.length) blancsX.push({
+      id: "BLANC-X02-FUITE-SANS-TEMOIN",
+      cause: `${sansTemoin.length} table(s) de la couche 4 (${sansTemoin.map((x) => x.table).join(", ")}) n'ont AUCUN témoin autorisé parmi les trois comptes de S3 : aucun de ces profils ne porte la permission qu'exige leur policy, donc « refusé » et « table vide » restent indistinguables. Un zéro sans témoin ne vaut pas un refus.`,
+      ferme_quand: "une ligne qui tient un compte portant la permission joue le même outil — p-rolle-lohn ou p-rolle-qm (S2) pour lohn.select et lohnsatz.select, p-rolle-verwaltung (S1) pour personal.select : `node scripts/s3/table-lecture.mjs p-rolle-lohn --ligne S2`",
+    });
+    blancsX.push({
+      id: `BLANC-${c.id}-ACTE`,
+      cause: CAUSE_MONDE,
+      ferme_quand: "S1 a bâti le monde (S002 et les chapitres qui créent les objets des cinq salariés) et l'a écrit dans RUN/WELT-SIM5.json",
+    });
+  }
   else blancsX.push({
     id: `BLANC-${c.id}-ACTE`,
     cause: CAUSE_MONDE,

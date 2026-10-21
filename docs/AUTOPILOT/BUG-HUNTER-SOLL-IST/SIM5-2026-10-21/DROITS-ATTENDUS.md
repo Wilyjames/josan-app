@@ -575,7 +575,13 @@ ici) :
   comptes, je tente l'acte INTERDIT nommé en § 3 « NE DOIT PAS », et je
   vérifie (a) refus avant écriture, (b) AUCUNE mutation (je relis l'objet
   après coup, je ne me fie pas au seul message d'erreur), (c) AUCUNE fuite de
-  donnée (le réseau ne renvoie pas le contenu refusé) — avec la réserve du
+  donnée (le réseau ne renvoie pas le contenu refusé). **État au 21.10 :**
+  (b) est mesuré et vert à l'écran (§ 6.3, 57 refus, zéro mutation métier) ;
+  (c) est mesuré et vert au niveau de la table (§ 6.7, neuf refus démontrés
+  par comparaison, zéro fuite sur 75 lectures) ; (a) attend un objet réel —
+  sa sonde d'écriture est décrite en fin de § 6.7 et attend le feu vert de la
+  coordination, parce qu'un `INSERT` que la garde manquerait laisserait une
+  ligne de rebut dans le monde que S1 va bâtir — avec la réserve du
   § 1.1/1.3 pour les clés qui retombent sur `else true` : j'y constate l'état
   réel (fuite possible par le réseau, déjà nommée) sans la rapporter comme un
   écart neuf, et je vérifie SURTOUT que l'ÉCRAN, lui, ne l'exploite pas.
@@ -740,9 +746,12 @@ coût déposé. Preuves : `evidence/S3-rentab/statistiker.json` et
 plutôt qu'à taire : il n'ouvre pas `rentab`, il n'y a donc pas de colonne
 « Lohn » à lui montrer.
 
-### 6.6 Ce qui reste blanc, et pourquoi — trois blancs nommés
+### 6.6 Ce qui reste blanc, et pourquoi — chaque blanc nommé
 
-Tout est dans `RUN/BLANCS.jsonl`, avec sa condition de fermeture.
+Tout est dans `RUN/BLANCS.jsonl`, avec sa condition de fermeture. Les blancs
+de la couche 4 (onze tables, en deux causes distinctes) sont au § 6.7 : ce
+sont des blancs de MESURE, pas de monde, et huit d'entre eux se ferment en
+une commande par une autre ligne.
 
 1. **Le monde n'est pas bâti.** `RUN/WELT-SIM5.json` dit encore « AUCUN OBJET
    DE JEU CREE » : les cinq salariés M01..M05 n'existent pas. La moitié
@@ -768,6 +777,174 @@ Tout est dans `RUN/BLANCS.jsonl`, avec sa condition de fermeture.
    le refus y est un vrai refus serveur, pas un repli `else true`), puis
    `kosten` pour `statistiker`, puis `kraftstoff` ou `tankbeleg_zuordnung`
    pour `kraftstoff`.
+
+---
+
+### 6.7 La couche 4 éprouvée table par table — « ni fuite », la moitié de X02 qui ne dépend pas du monde
+
+Les trois premiers quarts de X02 sont mesurés à l'écran (§ 6.3 : 57 adresses
+interdites demandées par l'URL, 57 rabattues, zéro mutation métier). Le
+dernier — **« ni fuite »** — ne pouvait pas l'être : l'observation passive ne
+montre que les tables que les écrans du profil lisent **déjà**, jamais ce qui
+arriverait s'il demandait celle d'un autre métier. **Un écran peut refuser
+parfaitement pendant que la table reste ouverte au réseau.**
+
+`scripts/s3/table-lecture.mjs` pose donc la question directement : **25 tables
+dédiées, sous chacun des trois comptes, en LECTURE SEULE** — un
+`HEAD … Prefer: count=exact` (aucune ligne ne revient, seulement le compte que
+la RLS laisse voir) suivi d'un `GET …?select=*&limit=1` (pour séparer « zéro
+visible » d'un échec et lire le code de PostgREST). **Aucun INSERT, aucun
+PATCH, aucun DELETE** : voir la fin de ce paragraphe. Le jeton ne quitte pas
+la page — les en-têtes sont capturés et réemployés **dans** la page, seuls
+`{ statut, compte, nombre de lignes }` reviennent (consigne § 7).
+
+**Le piège du zéro, une couche plus bas.** `200` + zéro ligne veut dire DEUX
+choses que la réponse ne distingue pas : « la RLS t'a tout masqué » et « la
+table est vide sur ce monde ». C'est le piège du point 4 reposé sur la couche
+4. On en sort par **comparaison** : la même table lue par un profil qui, lui,
+porte la permission. C'est ce que fait `--juger`.
+
+**Ce qui est DÉMONTRÉ — neuf refus, par comparaison :**
+
+| table | permission exigée (policy) | l'autorisé y voit | le non-autorisé |
+|---|---|---|---|
+| `projekte` | `projekte.select` | statistiker **2**, projektmanager **2** | kraftstoff **0** |
+| `nachtraege` | `projekte.select` | statistiker **3**, projektmanager **3** | kraftstoff **0** |
+| `nachtrag_verlauf` | `projekte.select` | statistiker **5**, projektmanager **5** | kraftstoff **0** |
+| `kunden_katalog_preise` | `projekte.select` | statistiker **20**, projektmanager **20** | kraftstoff **0** |
+| `statistik_eigene_kosten` | `statistik.select` | statistiker **12** | projektmanager **0**, kraftstoff **0** |
+| `statistik_entscheidungen` | `statistik.select` | statistiker **3** | projektmanager **0**, kraftstoff **0** |
+| `kraftstoff_transaktionen` | `kraftstoff.select` | kraftstoff **2**, statistiker **2** | projektmanager **0** |
+| `tankbelege` | `kraftstoff.select` | kraftstoff **2**, statistiker **2** | projektmanager **0** |
+| `ma_konten` | `kraftstoff.select` | kraftstoff **1**, statistiker **1** | projektmanager **0** |
+
+Le zéro rendu au non-autorisé n'est donc pas celui d'une table vide : la table
+porte des lignes, et le profil ne les voit pas. **La couche 4 tient, et le
+refus est silencieux par construction** (RLS filtre, elle ne crie pas) — ce
+qui est le bon comportement côté serveur, mais ce qui rend l'écran seul
+incapable de distinguer un refus d'un vide. C'est exactement pourquoi § 1.2
+exige qu'un écran DISE qu'il ne sait pas.
+
+**Deux ouvertures VOULUES, confirmées inchangées :**
+
+- `role_permissions` — `for select to authenticated using (true)`,
+  `supabase/migrations/20260717000005_rls.sql:272`, commentée à la ligne 269 :
+  « Matrices de droits : lisibles par tous (le client affiche ses capacités) ».
+  Les trois y lisent les **532** lignes. Ce n'est pas une fuite : ce sont des
+  droits, pas des faits. (Et c'est ce qui permet à l'instrument de CALCULER
+  le Soll de n'importe quel profil au lieu de le recopier.)
+- `statistik_wirtschaftsregeln` — `using (true)`,
+  `20260912220000_projekte_statistik_doku_tabellen.sql:1308`, commentée ligne
+  1305 : « les seuils Grün/Orange/Rot : tout le monde les LIT ». **6** lignes
+  aux trois. Des seuils, pas des faits.
+
+**Deux tables qu'AUCUN client n'atteint — la quatrième valeur du point 4.**
+`mitarbeiter` et `akten` rendent `403` / `42501 permission denied for table`
+aux trois profils. **Ce n'est pas un refus de droit, c'est une source non
+lue** : la policy `*_select` existe, elle cite une permission
+(`mitarbeiter.select`, `projekte.select`), et aucun client authentifié ne
+parvient jusqu'à elle, faute de `GRANT`.
+
+- `mitarbeiter` : `revoke select on public.mitarbeiter from authenticated`,
+  `20260718400000_p5_dokumente_kosten_notation_todos.sql:661`. Les 120 fiches
+  réelles du staging sont derrière cette porte close ; le client lit le
+  magasin `app_state`, pas la table. **Un 403 ici est le bon résultat.**
+- `akten` : policy posée le 29.09
+  (`20260929002000_akten_tabelle_und_klasse.sql:51`), **aucun `grant` dans ce
+  fichier** ; depuis le 12.09 les privilèges par défaut n'ouvrent plus rien à
+  `authenticated`.
+
+J'insiste parce que la confusion est facile et coûteuse : **un 403 de GRANT
+absent et un refus de RLS se ressemblent, et ils ne disent pas la même
+chose.** Le premier dit « personne ne passe, la règle écrite au-dessus dort » ;
+le second dit « la règle a jugé ce compte ». Une policy qui cite
+`projekte.select` sur une table qu'aucun client n'atteint n'a encore jamais
+été éprouvée par rien.
+
+**`profiles` : une ligne, et c'est la sienne.** Les trois profils y lisent
+exactement **1** ligne, et la vérification faite **en page** (l'`id` rendu
+comparé au `sub` du jeton — seul un booléen est ressorti) dit que c'est leur
+propre ligne. **Ce n'est donc pas une fuite.** Mais la policy qui l'autorise
+**n'est pas dans le dépôt** : la seule policy de `select` des migrations est
+`to supabase_auth_admin`, pour le hook de GoTrue
+(`20260724150000_p9f_auth_hook_rls_zugriff.sql:35`), et il n'y en a aucune
+autre sur cette table dans les ~300 migrations. Elle est posée sur le staging.
+C'est un **blanc de source**, nommé dans `BLANCS.jsonl`, pas un écart : le
+comportement observé est le bon, c'est sa règle écrite qui manque au dépôt.
+
+**La matrice vivante confrontée au dépôt.** `role_permissions` lu sur le
+staging rend **26 / 10 / 14** permissions pour statistiker / projektmanager /
+kraftstoff — **identiques aux migrations, retrait du 09.10 compris** :
+`lohn.select` n'est plus ni au statistiker ni au projektmanager, sur le
+staging comme dans le dépôt. Le resserrement Q15 ne tient donc pas seulement à
+l'écran (§ 6.5) : il tient aussi dans la table qui fait loi pour `authorize()`.
+Aucune permission en trop, aucune manquante, sur aucun des trois.
+
+**Onze blancs, en deux causes qu'il ne faut pas mélanger :**
+
+1. **La table est vide sur ce monde** (3) — `statistik_kostenmodell`,
+   `zeitbefunde`, `kraftstoff_wochen` : un profil autorisé les lit de plein
+   droit et n'y voit rien. Tant qu'elles ne portent aucune ligne, le zéro
+   rendu aux autres ne prouve aucun refus. Se ferme quand le monde portera un
+   objet de ce domaine.
+2. **Aucun témoin autorisé parmi mes trois comptes** (8) — les cinq `lohn_*`
+   (`lohn_stundensaetze`, `lohn_funktionszusaetze`, `lohn_abrechnungen`,
+   `lohn_konfig`, `lohn_exporte`), les deux `personal.select`
+   (`personalakte_dokumente`, `medizinisch_zugriffe`) et `bareme`. Aucun de
+   mes trois profils ne porte `lohnsatz.select`, `lohn.select`,
+   `personal.select` ni `einsatzsteuerung.select` : il n'y a personne, de ce
+   côté-ci de la règle des comptes, pour dire si ces tables portent des
+   lignes. **Un zéro sans témoin ne vaut pas un refus.**
+
+   Ces huit-là se ferment **en une commande, par la ligne qui tient le bon
+   compte** — et c'est une mesure précise à demander, pas un vœu :
+   `p-rolle-lohn` (S2) porte `lohn.select` et `lohnsatz.select`,
+   `p-rolle-qm` (S2) les porte aussi en lecture seule
+   (`20261001120200_qm1_lohn_lesen_qualitaetsmanagement.sql`), et
+   `p-rolle-verwaltung` (S1) porte `personal.select`. Il suffit que l'une
+   d'elles joue `node scripts/s3/table-lecture.mjs p-rolle-lohn --ligne S2` :
+   si elle y voit des lignes là où mes trois voient zéro, **le refus de
+   `lohn_stundensaetze` — la frontière Q15 au niveau de la table — est
+   démontré**, et c'est le refus qui compte le plus de tous ceux de ce
+   paragraphe.
+
+**Zéro fuite, zéro écart** sur les 75 lectures (25 tables × 3 profils).
+Preuves : `RUN/evidence/S3-fuite/{statistiker,projektmanager,kraftstoff}.json`
+et `RUN/evidence/S3-fuite/ARBITRAGE.json`.
+
+**Un piège attrapé avant de livrer l'instrument aux autres lignes.** Le nom du
+rôle **côté base** n'est pas celui du profil côté app : `master` est
+`administrator`, `chefin` `geschaeftsfuehrung`, `material`
+`materialwirtschaft`, `lnb` `ln_manager`, `qm` `qualitaetsmanagement` — cinq
+des seize (`rolle_aus_drole`,
+`20261001120100_qm1_rolle_aus_drole_qualitaetsmanagement.sql:38-61`).
+Interroger `role_permissions` avec le nom de l'app rendait **zéro** pour ces
+cinq-là, donc un Soll « ce profil n'a aucun droit », donc **vingt fausses
+fuites par compte de Direction**. Le même zéro de question mal posée, pour la
+troisième fois. La correspondance est donc **lue dans la migration qui
+l'écrit**, et l'outil refuse de deviner si elle rend moins de quinze entrées.
+
+**Ce que cette sonde NE fait PAS, et la sonde d'écriture qui reste à jouer.**
+X02 demande un refus **avant écriture**. Le prouver au niveau du réseau
+exigerait un `POST` / `PATCH` authentifié sur une table interdite — et un
+`INSERT` que la garde manquerait laisserait **une ligne de rebut dans le monde
+que S1 s'apprête à bâtir**. Je ne l'ai donc pas joué de ma seule initiative.
+Sa forme, pour quand la coordination donnera le feu vert :
+
+1. une seule table, à **table dédiée et RLS nommée** — `nachtraege` est la plus
+   propre : `nachtraege_insert` exige `nachtrag.write`
+   (`20260912220000_projekte_statistik_doku_tabellen.sql:1243`), que
+   `projektmanager` porte et que `statistiker` et `kraftstoff` ne portent pas ;
+2. l'acteur non autorisé (`statistiker`) tente un `POST` d'une ligne
+   **reconnaissable** (`titel: "SIM5-X02-SONDE-<horodatage>"`), et l'on attend
+   `401` / `403` / `42501` ;
+3. **relire la table ensuite, sous le compte autorisé**, et compter : zéro
+   ligne portant cette marque. « Refusé » ne vaut que « refusé **sans
+   mutation** », et c'est la relecture qui le dit, pas le code de retour ;
+4. si — et seulement si — une ligne est passée, elle est **nommée dans
+   `BLANCS.jsonl` et signalée à la coordination pour retrait**, jamais effacée
+   par moi : la ligne des droits ne corrige pas de code, et encore moins de
+   données.
 
 ---
 

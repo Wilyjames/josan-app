@@ -161,3 +161,56 @@ laissés de côté, et en retire `fzkosten`). Quand le monde sera bâti et que j
 rejouerai mes quinze contrôles, ce sera avec la règle.
 
 Mode d'emploi pour les quatre autres lignes : `RUN/INSTRUMENT-DROITS.md`.
+
+## 21.10.2026 — la couche 4 se mesure sans rien écrire, et le zéro s'y cache une troisième fois
+
+**Comment interroger une table sans en sortir une donnée.** `HEAD` sur
+PostgREST avec `Prefer: count=exact` rend **le compte dans `Content-Range` et
+aucun corps** : on apprend combien de lignes la RLS laisse voir à ce compte
+sans qu'une seule cellule traverse. Un `GET …?select=*&limit=1` complète, non
+pour les données (seul le NOMBRE de lignes est retenu) mais pour le code
+d'erreur : `42501 permission denied for table` dit « pas de `GRANT` », ce
+qu'un `HEAD` sans corps ne dit pas. `Content-Range` passe le CORS de Supabase,
+c'est vérifié. **Aucun `INSERT`** : la sonde d'écriture attend le feu vert,
+parce qu'une ligne de rebut dans le monde que S1 va bâtir coûte plus cher que
+la mesure ne vaut.
+
+**Le jeton n'a pas à sortir de la page.** `page.addInitScript` enveloppe
+`window.fetch` avant le démarrage de l'app et garde les en-têtes de la
+première requête REST authentifiée **dans** la page ; les sondes tournent là,
+et seuls `{ statut, compte, lignes }` reviennent à Node. Rien à masquer, rien
+à oublier de ne pas journaliser : la valeur n'existe jamais de ce côté-ci.
+(Même procédé pour la seule question « est-ce MA ligne ? » sur `profiles` :
+le `sub` est décodé du jeton en page, comparé à l'`id` en page, et **un
+booléen** revient.)
+
+**Le zéro, pour la troisième fois.** À l'écran c'était `rateFor` qui rendait 0
+au lieu de dire qu'il ne savait pas. Au réseau c'était `app_state_lesen` qui
+rend `200` + zéro ligne au lieu d'une erreur. À la table, c'est pire : `200` +
+zéro ligne veut dire « la RLS t'a tout masqué » **et** « la table est vide »,
+sans rien pour les distinguer. Il n'y a pas de réglage d'instrument qui
+réponde à ça — il faut **un témoin** : la même table lue par un profil qui,
+lui, porte la permission. D'où `--juger`, et d'où les huit blancs que je ne
+peux pas fermer seule (aucun de mes trois comptes ne porte `lohn.select`,
+`lohnsatz.select`, `personal.select` ni `einsatzsteuerung.select`).
+
+**Et une quatrième fois, dans ma propre question.** Le nom du rôle côté base
+n'est pas celui du profil côté app : `master` est `administrator`, `chefin`
+`geschaeftsfuehrung`, `material` `materialwirtschaft`, `lnb` `ln_manager`,
+`qm` `qualitaetsmanagement`. En interrogeant `role_permissions` avec le nom de
+l'app, j'obtenais **zéro permission** pour ces cinq profils — c'est-à-dire un
+Soll « ce profil n'a aucun droit », c'est-à-dire **vingt fausses fuites par
+compte de Direction**, servies aux quatre autres lignes avec l'instrument.
+Attrapé parce que `master` et `chefin` apparaissaient avec 5 lectures
+attendues sur 25, ce qui ne ressemblait à rien. La table de correspondance est
+maintenant **lue** dans `rolle_aus_drole`
+(`20261001120100_qm1_rolle_aus_drole_qualitaetsmanagement.sql:38-61`), pas
+recopiée, et l'outil refuse de deviner si elle rend moins de quinze entrées.
+**Un zéro de question mal posée se lit exactement comme un zéro de refus.**
+
+**Deux tables qu'aucun client n'atteint.** `mitarbeiter` (`revoke select …
+from authenticated`, `20260718400000…:661`) et `akten` (policy du 29.09, aucun
+`grant`) rendent `42501` aux trois profils. Ce n'est pas un refus de droit :
+la policy existe, elle cite une permission, et **personne** ne parvient
+jusqu'à elle. Une règle de droits qu'aucun appel n'a jamais éprouvée. À ne
+pas compter comme un refus réussi — c'est la « source non lue » du point 4.
