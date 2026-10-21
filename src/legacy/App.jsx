@@ -522,7 +522,7 @@ import GeoLauf from "../modules/einsatzsteuerung/components/GeoLauf.jsx";
 // de la Dispo apres elle, replies en une rangee de depliants.
 import { DispoFalte, DispoFalten } from "../modules/einsatzsteuerung/components/DispoFalten.jsx";
 import { useTelefonHoch } from "../modules/einsatzsteuerung/useTelefonHoch.js";
-import { blockReihenfolge, bandInDerReihe } from "../lib/planung/dispoReihenfolge.js";
+import { blockReihenfolge, bandInDerReihe } from "../lib/planung/dispoReihenfolge.js"; import ZeitumstellungHinweis from "../modules/schale/components/ZeitumstellungHinweis.jsx"; // SIM5 X18 : la piece de la coque, posee sur la meme ligne — ce fichier est cite par ligne par le LAUF 4, il ne gagne aucune ligne.
 import BaremEditor from "../modules/einsatzsteuerung/components/BaremEditor.jsx";
 import AdressenErfassen from "../modules/einsatzsteuerung/components/AdressenErfassen.jsx";
 import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
@@ -11182,10 +11182,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     </div>
     </>),
     hinweis:(<>
+    <ZeitumstellungHinweis montag={week.monday}/>{/* SIM5 ABW-X18-DST-01 (Wilfrid, 21.10) : la semaine qui porte la bascule enonce sa regle — heures ECOULEES, pour le repos et la paie. La piece vit dans la coque, ce fichier ne gagne aucune ligne. */}
     {nurLesen&&<div className="hint no-print" style={{margin:"0 0 10px"}}>🔒 {kannAuto
       ?tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Deine Spalte: „mit Auto“ 🚗 (im Kasten-Detail änderbar).")
-      :tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor.")}</div>}
-    </>),
+      :tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor.")}</div>}</>),
     dispo:(<DispoFalten telefon={telefon}>
     {/* Wortlaut 474 : au telephone, la bande « Josan denkt mit » descend de la
         coque dans la rangee ; au bureau la coque la garde en tete d ecran. */}
