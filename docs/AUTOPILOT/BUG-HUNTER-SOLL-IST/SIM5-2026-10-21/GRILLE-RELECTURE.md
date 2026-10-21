@@ -118,6 +118,93 @@ temps »*. Deux conséquences directes pour la relecture adverse de S2 :
 
 ---
 
+## 3. Pièges appris sur les premiers vrais fichiers de mesure (21.10, 12 h)
+
+Les sections 0 à 2 ont été écrites en lisant le contrat. Celle-ci est écrite en
+relisant S3, S4 et S5 pour de bon — elle ne vaut que parce que chaque ligne
+ci-dessous a réellement été trouvée dans un fichier poussé, et chacune est
+renvoyée à son constat.
+
+**a) Le blanc fondu dans un total de verts.** Un fichier peut nommer
+honnêtement un blanc dans l'enregistrement concerné *et* le compter quand même
+dans son en-tête. Lire l'arithmétique de l'en-tête contre les niveaux de preuve
+ligne à ligne, jamais le résumé : « 56/56 concordants » peut valoir 55 mesures
+et une lecture à l'oeil. *(OMI-S4-01 : `PSA-STOCK-DELIVERED`, niveau STATIC,
+`moteur` = la formule lue dans la source, compté dans `oracles_mesures: 56`.)*
+
+**b) L'attendu recopié dans l'observé se cache sous un champ bien nommé.** Un
+champ qui s'appelle `moteur`, `ist` ou `observe` n'est pas une mesure parce
+qu'il s'appelle ainsi. Chercher le niveau de preuve de CETTE ligne, et le
+chemin : « fonction non exécutée » dans un champ `chemin` vaut aveu. *(même
+constat.)*
+
+**c) Le `build_servi` absent.** Un fichier de mesure sans build ni commit de
+base ne peut pas être rejoué ni daté contre une bascule. Vérifier
+`git merge-base --is-ancestor <commit du build servi> <branche de la ligne>` :
+une mesure prise sur un `src` antérieur au build que l'écran sert mesure un
+autre programme. Et le dire *après* avoir rejoué soi-même, pas avant : le
+risque peut très bien ne pas s'être matérialisé. *(OMI-S4-02 : S4 mesurait sur
+`e05ff9a90`, l'écran servait `263e32aa0` ; rejoué sur l'arbre recalé,
+0 divergence sur les 56.)*
+
+**d) La cause exacte vieillit en quelques minutes.** Une cause vraie à 11 h 24
+est fausse à 11 h 33. Dater les commits (`git log --format=%cd`) avant de juger
+une cause fausse : ce qui compte est l'état du monde au moment où la ligne a
+écrit, pas au moment où je lis. Et quand une ligne corrige sa cause dans son
+état mais pas dans ses instances, c'est l'instance que le correcteur lira.
+*(OMI-S3-01 : 24 instances disent `WELT-SIM5.json` absent, poussé 9 minutes
+plus tôt ; corrigé dans `etat/S3.json`, pas dans les instances.)*
+
+**e) La dimension du contrat qu'on laisse tomber en découpant.** Un découpage
+légitime (par profil, par module, par domaine) peut faire disparaître une
+dimension que le contrat nomme. Relire les champs du cas dans le contrat, pas
+seulement son `expected` : `employee_population` est aussi du contrat. Une
+instance qui ne dit pas sur quel salarié elle a été jouée fera un PASS qui ne
+prouve rien sur les quatre autres. *(OMI-S3-02 : `employee_population`
+[M01..M05] absent des 9 instances X01/X02/X03.)*
+
+**f) Le `NOT_RUN` sans cause, et le `NOT_RUN` qui devrait être
+`BLOCKED_CALENDAR`.** Compter les statuts par fichier et ouvrir chaque blanc :
+une partie des `NOT_RUN` porte sa cause et une autre non, dans le même fichier.
+Et quand la description de l'instance réclame elle-même `BLOCKED_CALENDAR`, le
+statut doit le dire : un blanc de calendrier se rouvre à une date, un blanc
+d'environnement à un geste — les confondre fait perdre la date de réouverture.
+*(OMI-S5-01 et OMI-S5-02 : 3 `NOT_RUN` sur 6 sans aucune cause ;
+`X18-CLOTURE-MOIS` en `NOT_RUN` quand sa propre description cite
+`BLOCKED_CALENDAR` et le 30.11.)*
+
+**g) Le cas joué sur les bons écrans mais les mauvais acteurs.** Vérifier que
+les acteurs de l'instance sont ceux que le contrat nomme. Un transversal de
+changement de compte joué entre deux comptes de rôle ne ferme pas un transversal
+que le contrat écrit `M01->M02`. Et quand les comptes exigés appartiennent à une
+autre ligne, la seconde cause (propriété des comptes) doit être nommée à côté de
+la première, avec la ligne correspondante dans `RUN/DEMANDES-MA.jsonl`.
+*(OMI-S5-03 : `X14-U-TO-F` / `X14-F-TO-U` entre `p-rolle-unterkunft` et
+`p-rolle-fahrgemeinschaft`, aucun `DEMANDES-MA.jsonl` sur la branche ; à
+comparer avec S4, qui a écrit ses trois demandes.)*
+
+**h) La note d'hygiène enregistrée comme une instance.** Un rappel de consigne
+qui reçoit un identifiant et un `status` gonfle le décompte du transversal et
+laisse croire à un cas de plus à jouer. Les 20 transversaux du contrat sont
+nommés : tout identifiant qui n'est pas l'un d'eux est à sortir des instances.
+*(OMI-S5-04 : `X14-REFRESH-TOKEN-NOTE`.)*
+
+**i) Une cause d'environnement est de portée SESSION, pas de portée campagne.**
+Quatre lignes ont déclaré, chacune de bonne foi et avec sa vérification propre,
+que le mot de passe de campagne était introuvable. Les quatre avaient raison
+pour leur session et tort pour la campagne : une variable posée après le
+démarrage n'est jamais relue par la session en cours. Avant de recopier une
+cause d'environnement d'une autre ligne, la rejouer chez soi — c'est
+littéralement le travail de la contre-épreuve. *(Verdict REQUALIFIÉ,
+`RUN/ist/contre-blocage-mot-de-passe.json` : 3/3 de mes comptes ouverts.)*
+
+**j) Ce qui tient se dit aussi.** Une relecture adverse qui ne rend que des
+manques est une relecture qu'on cesse de lire. S3 a repris le texte du contrat
+mot pour mot sur ses 24 instances ; S4 a avoué un faux écart de son propre banc
+et a écrit ses demandes au lieu d'ouvrir le compte d'une autre ; S5 a refusé de
+jouer S143 parce que l'Administrator ne lui appartient pas. Ces trois gestes
+valent d'être nommés : ce sont eux qui rendent les manques crédibles.
+
 ## Chapitre 1 — Nous répartissons les métiers et ouvrons les accès
 
 Étapes : S001, S002, S003, S004, S005

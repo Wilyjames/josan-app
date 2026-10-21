@@ -1,0 +1,50 @@
+{
+  "schema": "sim5-s2-contre-v1",
+  "ligne": "S2",
+  "role": "contre-épreuve",
+  "genere_le": "2026-10-21T12:12:00+02:00",
+  "objet": "Reproduction indépendante de la SEULE affirmation actuellement reproductible : le blocage d'environnement déclaré par S1, S3, S5 et par la session S2 précédente — « JOSAN_V10_KAMPAGNE_PASSWORT est absente, aucune connexion au staging n'est possible ».",
+  "pourquoi_c_est_le_seul_objet": "Au 21.10.2026 12:12 (Europe/Berlin), aucune ligne de mesure n'a déclaré un seul écart (champ repro) ni un seul PASS : S3 = 24 instances BLOCKED_ENV, S5 = 30 instances BLOCKED_ENV/NOT_RUN et 0 PASS, S4 = 56 oracles au niveau ENGINE (qui ne ferme aucune étape d'écran), S1 = aucun RUN/ist/kapitel-NN.json. Il n'y a donc rien d'autre à rejouer. Cette affirmation-ci, en revanche, est celle qui tient toute la campagne à l'arrêt : elle méritait d'être éprouvée plutôt que recopiée.",
+
+  "verdicts": [
+    {
+      "id": "CONTRE-BLOCAGE-PASSWORT",
+      "affirmation_relue": "JOSAN_V10_KAMPAGNE_PASSWORT est absente de l'environnement ; la porte scripts/v10/oeil/vt2609-anmeldung.mjs retombe sur un coffre DPAPI Windows absent d'un conteneur Linux ; aucune connexion au staging n'est possible.",
+      "declaree_par": [
+        "S1 — RUN/etat/S1.json, RUN/HARNAIS-NOTES.md (commit 948d0347c, 11:24)",
+        "S3 — RUN/etat/S3.json (ab658858e, 11:38) et 24 instances de RUN/ist/ (5a80c83fa, 11:33)",
+        "S5 — 4 fichiers RUN/ist/ (44e9b1f34, 11:26)",
+        "S2 (session précédente, ma jumelle) — RUN/etat/S2.json (48bbb1245, 11:30)"
+      ],
+      "verdict": "REQUALIFIÉ",
+      "ce_que_j_ai_fait": "Rejoué depuis la seule affirmation et le contrat, sans reprendre le raisonnement de celui qui l'a trouvé : lu la variable dans MA session, lu le build réellement servi sur la page, puis joué l'essai de fumée sur mes trois comptes et aucun autre.",
+      "ce_que_j_ai_vu": "La variable est PRÉSENTE dans cette session (longueur 29 ; valeur jamais affichée ni écrite nulle part). node scripts/sim5/fumee.mjs --konten lohn,lnb,qm ouvre 3 profils sur 3 : p-rolle-lohn, p-rolle-lnb, p-rolle-qm, maison posée pour chacun, refus_lu null, abandons_garde vide. Build servi lu sur la page : index-C4T0R-zg.js = 263e32aa0 (clause 553), identique à mon arbre src après fusion de sim5/kampagne.",
+      "pourquoi_requalifie_et_non_refute": "L'affirmation était VRAIE et correctement établie dans chacune des quatre sessions qui l'ont écrite — aucune ne s'est trompée, aucune n'a fabriqué sa cause, et S1 l'avait même poussée jusqu'au mur exact (geheimnisLesen lève avant tout clic). Ce qui est faux, c'est sa portée implicite : ce n'est pas un blocage de la CAMPAGNE, c'est un blocage de SESSION. Une variable d'environnement cloud n'est pas relue par une session déjà démarrée. S3 l'avait écrit noir sur blanc (« une nouvelle session, pas un simple nouveau tour ») : cette exécution le prouve.",
+      "niveau_de_preuve": "BROWSER_STAGING",
+      "preuve": [
+        "RUN/evidence/blocage-mot-de-passe/contre/releve-s2.txt",
+        "RUN/evidence/blocage-mot-de-passe/contre/fumee-s2-3-comptes.json",
+        "RUN/evidence/fumee-p-rolle-lohn/en-tete.png",
+        "RUN/evidence/fumee-p-rolle-lnb/en-tete.png",
+        "RUN/evidence/fumee-p-rolle-qm/en-tete.png"
+      ],
+      "ce_n_est_pas_un_ecart_de_josan": "Rien ici ne met en cause le code de Josan : aucun ABW n'en sort, aucun correcteur Opus n'a à bouger. C'est un fait d'environnement de campagne, et il se range au compte des BLANCS, pas des écarts.",
+      "consequence_pour_la_campagne": "Les lignes S1, S3, S5 (et les correcteurs qui ont déclaré le même manque, O3 notamment) ne sont pas bloquées par Josan ni par un harnais défaillant : elles sont bloquées parce que leur session a démarré avant que Wilfrid ne pose la variable. Le remède est de les relancer, pas de les attendre. Constat remis à la coordination, qui seule peut ouvrir des sessions."
+    }
+  ],
+
+  "blancs_de_cette_contre_epreuve": [
+    {
+      "id": "BLANC-S2-REPRO-VIDE",
+      "quoi": "Aucune reproduction d'écart métier n'a pu être jouée.",
+      "cause_exacte": "Aucune autre ligne n'a encore déclaré un seul écart : il n'existe au 21.10.2026 12:12 aucun objet portant un champ repro dans RUN/ist/ ni RUN/ecarts/ sur les cinq branches de mesure. Ce n'est pas un refus d'écran ni un manque de droit : c'est que le monde n'est pas bâti (RUN/WELT-SIM5.json : AUCUN OBJET DE JEU CREE).",
+      "ferme_quand": "S1 pousse son premier RUN/ist/kapitel-NN.json portant un PASS ou un écart, ou toute autre ligne déclare un écart avec son champ repro."
+    },
+    {
+      "id": "BLANC-S2-ECRAN-SALARIE",
+      "quoi": "Aucun écran de salarié (p-sim5-m01..m05) n'a été ouvert, ni demandé.",
+      "cause_exacte": "Ces cinq comptes appartiennent à S1 seule (PERIMETRES-SIM5.md). Aucune de mes vérifications d'aujourd'hui n'a eu besoin d'un écran salarié, donc aucune ligne n'a été écrite dans RUN/DEMANDES-MA.jsonl : une demande sans besoin établi serait du bruit.",
+      "ferme_quand": "Une reproduction que je dois jouer exige l'écran d'un salarié ; j'écris alors la demande et je passe à la suivante."
+    }
+  ]
+}

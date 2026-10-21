@@ -1,0 +1,52 @@
+{
+  "schema": "sim5-s2-omissions-v1",
+  "ligne_relue": "S4",
+  "fichier_relu": "RUN/ist/oracles-moteur.json",
+  "commit_relu": "c287bf9a4 (sim5/mesure-s4, 21.10.2026 11:36)",
+  "relu_par": "S2 — contre-épreuve",
+  "relu_le": "2026-10-21T12:13:00+02:00",
+  "methode": "Ouvert le fichier de preuve lui-même, jamais le résumé de l'état. Comparé les 56 identifiants, les 56 valeurs attendues et les 56 checkpoints au contrat RUN/paket/02-SOLL-144-ETAPES.json. Puis REJOUÉ le script de mesure de S4 (RUN/evidence/oracles-moteur/mesure-moteur.mjs) dans mon propre arbre, sorties redirigées hors du dépôt pour ne pas toucher au fichier de S4, et comparé les 56 valeurs moteur une par une.",
+
+  "ce_qui_tient": [
+    "Les 56 identifiants d'oracle sont exactement ceux du contrat : 0 en trop, 0 manquant.",
+    "Les 56 valeurs attendues (soll_recalcule) sont identiques au champ expected du contrat : 0 divergence. L'attente vient bien de RUN/SOLL-RECALCUL.json et non du moteur, comme S4 l'affirme.",
+    "Les 56 checkpoints (DAY0 / BASE / C-EXTENSION / VARIANTS) sont ceux du contrat : 0 divergence.",
+    "REJOUÉ INDÉPENDAMMENT : mon exécution du même script rend les 56 mêmes valeurs moteur, 0 divergence avec le fichier de S4. Les 55 valeurs de niveau ENGINE sont donc de vraies mesures, pas l'attendu recopié dans l'observé.",
+    "S4 nomme elle-même, en toutes lettres et dans son état et dans son fichier, que le niveau ENGINE ne ferme aucune étape d'écran (CONSIGNES §5), et classe la relecture BROWSER_STAGING en bloquée. C'est la lecture juste de la règle.",
+    "S4 a écrit 3 lignes dans RUN/DEMANDES-MA.jsonl pour ce qui tombe hors de ses deux comptes, au lieu d'ouvrir le compte d'une autre ligne. C'est exactement le geste prévu par CONSIGNES §4.",
+    "S4 déclare spontanément un faux écart qu'elle s'était semé à elle-même (RATE-AFTER testé un dimanche, donc Sonntagszuschlag) et sa correction. Un banc qui avoue son propre défaut est un banc qu'on peut lire."
+  ],
+
+  "omissions": [
+    {
+      "id": "OMI-S4-01",
+      "gravite": "mineure",
+      "type": "blanc compté dans un total de verts",
+      "constat": "PSA-STOCK-DELIVERED est compté parmi les « 56/56 concordants » et dans oracles_mesures: 56, alors qu'il n'a PAS été mesuré. Son champ niveau dit STATIC et son champ chemin dit « lecture directe de la ligne, fonction stateful non exécutée » : la valeur moteur: 15 n'est pas une sortie du moteur, c'est la formule 10 + 5 lue à l'oeil dans modules/verwaltung/repository.js#psaBestellungLiefern — c'est-à-dire l'attendu réécrit dans l'observé.",
+      "regle_du_contrat_ou_de_la_consigne": "CONSIGNES-SIM5.md §0 : « une sous-action du texte source sans preuve […] tout cela est du blanc », et « un blanc qu'on laisse derrière soi se lit plus tard comme un vert ». CONSIGNES-SIM5.md §5 : « Ne recopie jamais l'attendu dans l'observé » ; STATIC ne ferme jamais à lui seul.",
+      "a_la_decharge_de_s4": "S4 ne cache rien : le niveau STATIC est écrit dans l'enregistrement, dans niveau_global, et dans RUN/etat/S4.json. C'est l'arithmétique de l'en-tête qui fond le blanc dans le total, pas une affirmation fausse.",
+      "ce_qu_il_faudrait": "Lire 55 mesurés / 1 blanc nommé, et porter PSA-STOCK-DELIVERED en blanc avec sa cause exacte (fonction stateful sGet/sSet non exécutable hors navigateur), à fermer à l'écran au chapitre 20-22 comme les 55 autres.",
+      "impact_sur_la_suite": "Nul tant que personne ne lit « 56/56 » comme 56 mesures. Réel si un correcteur ou la coordination s'appuie sur ce total pour considérer le domaine PSA couvert."
+    },
+    {
+      "id": "OMI-S4-02",
+      "gravite": "mineure (vérifiée sans conséquence par moi)",
+      "type": "traçabilité — build_servi absent",
+      "constat": "Le fichier ne porte aucun champ build_servi, aucun commit de base, aucune mention du build servi par l'écran. Or la base src de la branche sim5/mesure-s4 est e05ff9a90 : elle ne contient PAS le recalage 263e32aa0 (clause 553), qui touche src/lib/funktionen.js et src/lib/woche.js. S4 a donc mesuré sur un programme antérieur à celui que les deux mondes servent (index-C4T0R-zg.js).",
+      "regle_du_contrat_ou_de_la_consigne": "COORDINATION.md : « Un instrument en retard mesure un autre programme » et « chaque fichier de mesure porte son build_servi, lu sur la page ; un chapitre qui enjambe une bascule se rejoue ».",
+      "a_la_decharge_de_s4": "La bascule de 11h24 et le recalage de la campagne vers 12h15 sont POSTÉRIEURS à la mesure de S4 (11h36) ; la règle du build_servi a été écrite dans COORDINATION.md au même moment. S4 ne pouvait pas lire une consigne qui n'existait pas encore.",
+      "ce_que_j_ai_verifie_moi_meme": "J'ai rejoué le script de S4 sur l'arbre RECALÉ (263e32aa0, identique au build servi) : les 56 valeurs moteur sont rigoureusement les mêmes. Le risque ne s'est donc PAS matérialisé pour ces 56 oracles — c'est établi, pas supposé.",
+      "ce_qu_il_faudrait": "Ajouter le champ build_servi au fichier, avec la valeur lue sur la page au moment de la mesure. Le rejeu n'est pas nécessaire : je l'ai fait.",
+      "impact_sur_la_suite": "Aucun sur ces 56 valeurs. La règle reste à appliquer aux fichiers suivants, et d'abord à la relecture à l'écran que S4 annonce."
+    }
+  ],
+
+  "ecarts_declares_par_s4_a_reproduire": [],
+  "note_sur_l_absence_de_reproduction": "S4 ne déclare aucun écart : 56 concordants, 0 écart. Il n'y a donc rien à rejouer au titre de la reproduction. Le faux écart RATE-AFTER qu'elle mentionne a été reconnu par elle comme un défaut de son propre banc et corrigé avant publication : il n'entre pas au compte des écarts, et je confirme qu'il n'apparaît pas dans le fichier publié.",
+
+  "demande_adressee_a_moi": {
+    "quoi": "La 1re des 3 lignes de RUN/DEMANDES-MA.jsonl écrites par S4 vise p-rolle-lohn — un de MES trois comptes : « Lohn-Monat par salarié (M01..M05, mois 2026-11, checkpoints BASE et C-EXTENSION) ».",
+    "reponse": "Prise en compte, non servie aujourd'hui. Cause exacte : il n'existe aucun Lohn-Monat à lire — RUN/WELT-SIM5.json dit AUCUN OBJET DE JEU CREE, les cinq salariés ne sont pas créés (S002) et le mois 2026-11 n'est pas joué. Ouvrir p-rolle-lohn maintenant ne montrerait qu'un écran vide, ce qui ne serait pas une preuve mais un blanc de plus.",
+    "ferme_quand": "S1 a joué les chapitres 26-28 (paie) ; je lis alors Lohn-Monat sous p-rolle-lohn, qui est mon compte, et je dépose la preuve."
+  }
+}

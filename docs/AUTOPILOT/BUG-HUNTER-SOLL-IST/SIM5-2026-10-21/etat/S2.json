@@ -1,20 +1,73 @@
 {
   "schema": "sim5-etat-ligne-v1",
   "ligne": "S2",
-  "role": "la contre-épreuve — relecture adverse des PASS des autres lignes, reproduction indépendante de chaque écart (CONFIRMÉ/RÉFUTÉ/NON_REPRODUIT/REQUALIFIÉ) ; ne corrige aucun code, ne bâtit pas le monde",
+  "nom": "la contre-épreuve",
+  "modele": "claude-opus-5",
+  "modele_releve_dans_la_session": {
+    "constat": "La session porte le titre « SONNET 5 · S2 contre-épreuve (reprise) », mais son modèle réel est claude-opus-5 : configured_model, session_context.model et external_metadata.last_served_model valent tous les trois claude-opus-5 (relevé par l'outil de session, comme RUN.md le demande : « Le modèle réel de chaque agent est relu dans son transcript après lancement »).",
+    "au_regard_du_plan": "RUN.md attribue claude-sonnet-5 aux cinq lignes de MESURE et claude-opus-5 aux sept lignes de CORRECTION. Cette ligne de mesure tourne donc sur le modèle des correcteurs. La clause dure — « jamais 5.5 » (clause 548) — est respectée.",
+    "ce_que_j_en_fais": "Je le dis au lieu de signer le modèle prévu : mes commits portent Claude Opus 5, qui est vrai. À la coordination de décider si cette ligne doit être relancée sur Sonnet 5 ; je ne relance pas une session, je n'en ai pas le moyen.",
+    "sans_effet_sur_mes_verdicts": "Rien de ce que j'ai rendu ne dépend du modèle : les 56 valeurs de S4 ont été rejouées par exécution, les identifiants et assertions comparés par script, et l'essai de fumée joué à l'écran."
+  },
+  "role": "relecture adverse des mesures des autres lignes, et reproduction indépendante de chaque écart déclaré (CONFIRMÉ / RÉFUTÉ / NON_REPRODUIT / REQUALIFIÉ). Ne corrige aucun code, ne bâtit pas le monde.",
   "branche": "sim5/mesure-s2",
-  "comptes": ["p-rolle-lohn", "p-rolle-lnb", "p-rolle-qm"],
-  "maj_le": "2026-10-21T11:29:00+02:00",
-  "fait": [
-    "Branche sim5/mesure-s2 posée depuis origin/sim5/kampagne (e05ff9a90, puis fast-forward sur 8430e14ac après fusion), npm ci exécuté.",
-    "Lu en entier CONSIGNES-SIM5.md (y compris les trois ajouts du 21.10 : §0 l'ordre du jour — preuve à l'écran avant correction, le blanc est un résultat, les Opus attendent ; les instructions retirées à O1-O4), PERIMETRES-SIM5.md, RUN.md.",
-    "Lu intégralement RUN/paket/02-SOLL-144-ETAPES.json (144 étapes, 29 chapitres, 436 instances, 783 assertions) phrase à phrase, pas seulement les résumés.",
-    "Écrit et poussé RUN/GRILLE-RELECTURE.md : pour chacun des 29 chapitres, les sous-actions réelles décomposées de source.action_exact et source.distinction_exact (texte source, non reformulé), les instances DENY/assertions negative_guard/contraintes calendaires nommées, et les pièges de lecture propres au chapitre. Plus une section 0 (pièges génériques issus de pass_rule/evidence_level_rule/restore_rule/assertion_coverage_rule/transverse_requirements, identiques sur les 144 étapes), une section 1 (sept pièges transversaux récurrents repérés à la lecture complète : décision≠exécution en aval, collisions de vocabulaire dont « clôture » surchargé x4, preuve documentaire≠fait vérifié, double-comptage de coût, horloge jamais falsifiée, export/notification≠effet externe, pas de profil autonome inexistant pour Sakra/client/Kontrolleur), et une section 2 ajoutée après coup pour intégrer la doctrine du blanc du 21.10.",
-    "Revu le premier push de mesure d'une autre ligne (S5, branche sim5/mesure-s5, commit 44e9b1f34) : RUN/FORMES-BASE.md, RUN/ist/formes-X16.json, RUN/ist/formes-X12-X14.json, RUN/ist/formes-X18-X15.json, RUN/ist/kapitel-29-s5.json. Aucun PASS déclaré, aucun écart déclaré, tout en BLOCKED_ENV — rien à reproduire. Contre-vérifié indépendamment la cause invoquée : dans MA PROPRE session, JOSAN_V10_KAMPAGNE_PASSWORT est également absente (confirmé par `env | grep -i josan`, rien), et la lecture de scripts/v10/oeil/vt2609-anmeldung.mjs#kampagneCoffreVorhanden() confirme le même verdict côté code (coffre DPAPI Windows inapplicable sous Linux, variable d'environnement non posée). Le blocage BLOCKED_ENV de S5 est donc authentique et non fabriqué, pas un écart à signaler.",
-    "Note annexe hors contrat (pas un écart Soll/Ist, pas inscrite dans un fichier de mesure) : scripts/sim5/comptes.mjs fixe SIM5_STATE_DIR via un chemin littéral Windows (« C:\\\\Users\\\\wilfr\\\\JosanV10\\\\sim5-state ») passé à stateDir() de scripts/v10/lauf4/ecran/konten.mjs. Sous Linux, node:path resolve() ne reconnaît pas ce chemin comme absolu et le préfixe du cwd ; la garde anti-dépôt de stateDir() ne lève pourtant pas d'erreur car son test de motif « lettre-de-lecteur-Windows » (/^[A-Za-z]:/) matche quand même sur le résidu « C:\\Users\\... » du chemin relatif obtenu — la garde censée empêcher un état de session de vivre dans le dépôt est donc contournée par accident sur un conteneur Linux. N'a pas pu se manifester ici puisque le blocage du mot de passe arrive avant. Hors périmètre de toute ligne de correction (scripts/sim5/ est du harnais de campagne, pas du code Josan sous src/) : signalé pour information à la coordination, pas traité comme un écart du contrat."
+  "comptes": [
+    "p-rolle-lohn",
+    "p-rolle-lnb",
+    "p-rolle-qm"
   ],
-  "bloque": true,
-  "pourquoi": "Aucun de mes trois comptes (p-rolle-lohn, p-rolle-lnb, p-rolle-qm) ne peut être ouvert dans cette session cloud : JOSAN_V10_KAMPAGNE_PASSWORT est absente de l'environnement (vérifié, jamais affichée), et aucun état de session Playwright préexistant n'existe pour ces trois comptes. C'est le même blocage, indépendamment constaté, que celui déclaré par S5. Ceci ne bloque que la MOITIÉ reproduction de mon travail (rejouer à l'écran un écart déclaré) ; la relecture adverse documentaire (ouvrir les preuves déjà poussées par une autre ligne, les comparer phrase à phrase au contrat via RUN/GRILLE-RELECTURE.md) reste possible sans compte, et S1 n'a de toute façon pas encore poussé de RUN/ist/kapitel-NN.json pour les 144 étapes principales.",
-  "prochaine_action_exacte": "Surveiller par git fetch régulier origin/sim5/kampagne (déjà à jour : 8430e14ac) et les branches sim5/mesure-s3, sim5/mesure-s4 (n'existent pas encore), sim5/mesure-s5 (dernier commit 44e9b1f34, encore BLOCKED_ENV). Dès que RUN/ist/kapitel-01.json (ou tout autre fichier de mesure avec un PASS/écart réellement déclaré) apparaît sur sim5/kampagne ou une branche de mesure, le relire phrase à phrase contre le contrat à l'aide de RUN/GRILLE-RELECTURE.md, écrire RUN/ist/omissions-kapitel-NN.json pour les manques trouvés, et rejouer moi-même chaque écart déclaré dès que JOSAN_V10_KAMPAGNE_PASSWORT sera disponible pour produire RUN/ist/contre-kapitel-NN.json. Si le mot de passe reste absent au moment d'un écart à reproduire, le dire explicitement dans contre-kapitel-NN.json comme BLOCKED_ENV plutôt que de rendre un verdict sans preuve d'écran.",
-  "pas_de_demande_ma_pour_l_instant": "Aucune ligne écrite dans RUN/DEMANDES-MA.jsonl : aucun écart à reproduire n'a encore été déclaré par une autre ligne, donc aucun besoin d'écran salarié identifié pour l'instant."
+  "maj_le": "2026-10-21T12:20:00+02:00",
+  "session": "reprise — la session S2 du matin s'était arrêtée sur l'absence du mot de passe de campagne",
+  "le_blocage_du_matin_est_leve": {
+    "constat": "JOSAN_V10_KAMPAGNE_PASSWORT est PRÉSENTE dans cette session (longueur 29 ; valeur jamais affichée, jamais écrite dans un fichier, jamais passée en argument ni dans un page.evaluate).",
+    "preuve_a_l_ecran": "node scripts/sim5/fumee.mjs --konten lohn,lnb,qm -> 3 profils sur 3 ouverts, maison posée, refus_lu null, abandons_garde vide.",
+    "portee": "C'était un blocage de SESSION, pas de campagne : une session déjà démarrée ne relit pas une variable posée après son démarrage. S1, S3, S5 et ma jumelle l'avaient toutes établi de bonne foi ; S3 avait même nommé le remède exact. Verdict formel : RUN/ist/contre-blocage-mot-de-passe.json."
+  },
+  "fait_cette_session": [
+    "Reprise de la branche sim5/mesure-s2 SANS écraser le travail de ma jumelle (le brief disait de repartir de sim5/kampagne, mais RUN/GRILLE-RELECTURE.md et RUN/etat/S2.json existaient déjà sur origin/sim5/mesure-s2 : fusionné kampagne dans la branche au lieu de la recréer).",
+    "Relu CONSIGNES-SIM5.md en entier (son §0 porte l'ordre du jour), PERIMETRES-SIM5.md avec sa correction de coordination de 12 h 30, RUN.md, HARNAIS-NOTES.md et le COORDINATION.md nouvellement poussé.",
+    "Recalé mon arbre sur le code que l'écran sert vraiment : build lu sur la page = index-C4T0R-zg.js = 263e32aa0 (clause 553), identique à mon src après fusion. Mon instrument et l'écran lisent le même programme.",
+    "npm ci réussi intégralement, xlsx compris.",
+    "Essai de fumée de MA ligne sur MES trois comptes et aucun autre, conformément à la décision de coordination du 21.10 12 h 30 (l'essai de fumée se joue par ligne) : 3/3.",
+    "Relecture adverse de S4 (RUN/ist/oracles-moteur.json) : 56 identifiants, 56 valeurs attendues et 56 checkpoints comparés un par un au contrat, puis script de mesure de S4 REJOUÉ dans mon arbre recalé, sorties redirigées hors du dépôt pour ne pas toucher à son fichier -> les 56 valeurs moteur sont identiques. 2 omissions. RUN/ist/omissions-s4-oracles.json.",
+    "Relecture adverse de S3 (3 fichiers profile-*.json + transversal-X01-X02-X03.json) : 15 identifiants DEP-* et 15 assertions, puis 3 assertions de transversaux, comparés au contrat après repli des accents -> conformes. 2 omissions. RUN/ist/omissions-s3-droits.json.",
+    "Seconde relecture de S5 (4 fichiers, commit inchangé depuis la revue de ma jumelle), plus serrée que la première : 0 PASS confirmé sur 30 instances, mais 4 omissions que la première revue n'avait pas vues. RUN/ist/omissions-s5-formes.json.",
+    "Ajouté la section 3 à RUN/GRILLE-RELECTURE.md : dix pièges appris sur les premiers VRAIS fichiers de mesure (et non plus sur la seule lecture du contrat), chacun renvoyé au constat qui l'a produit."
+  ],
+  "verdicts_rendus": {
+    "ecarts_metier_reproduits": 0,
+    "pourquoi_zero": "Aucune ligne n'a encore déclaré un seul écart : il n'existe au 21.10 12 h 20 aucun objet portant un champ repro sur les cinq branches de mesure. S3 = 24 blancs, S5 = 30 blancs, S4 = 56 oracles au niveau ENGINE (qui ne ferme aucune étape d'écran), S1 = aucun RUN/ist/kapitel-NN.json. La porte que je tiens n'a encore rien à laisser passer.",
+    "affirmations_requalifiees": 1,
+    "omissions_relevees": 8
+  },
+  "blancs_de_ma_ligne": [
+    {
+      "id": "BLANC-S2-REPRO-VIDE",
+      "cause_exacte": "Aucun écart déclaré par aucune ligne : rien à rejouer. Le monde n'est pas bâti (RUN/WELT-SIM5.json : AUCUN OBJET DE JEU CREE).",
+      "ferme_quand": "Une ligne pousse un écart avec son champ repro, ou S1 pousse son premier kapitel-NN.json portant un PASS."
+    },
+    {
+      "id": "BLANC-S2-ECRAN-SALARIE",
+      "cause_exacte": "Aucun écran de salarié ouvert ni demandé : les cinq p-sim5-m0* appartiennent à S1, et aucune de mes vérifications n'en a eu besoin aujourd'hui. Une demande sans besoin établi serait du bruit.",
+      "ferme_quand": "Une reproduction que je dois jouer exige l'écran d'un salarié ; j'écris alors la demande dans RUN/DEMANDES-MA.jsonl et je passe à la suivante."
+    },
+    {
+      "id": "BLANC-S2-DEMANDE-S4",
+      "cause_exacte": "La 1re demande de S4 (RUN/DEMANDES-MA.jsonl) vise p-rolle-lohn, qui est MON compte : Lohn-Monat par salarié, mois 2026-11. Non servie : il n'existe aucun Lohn-Monat à lire — les cinq salariés ne sont pas créés (S002) et le mois n'est pas joué. L'ouvrir maintenant ne montrerait qu'un écran vide, soit un blanc de plus au lieu d'une preuve.",
+      "ferme_quand": "S1 a joué les chapitres 26-28 ; je lis alors Lohn-Monat sous p-rolle-lohn et je dépose la preuve."
+    }
+  ],
+  "bloque": false,
+  "pourquoi_pas_bloque": "Mes trois comptes s'ouvrent et ma moitié relecture tourne. Je ne suis pas bloquée, j'attends de la matière : c'est l'état normal de la contre-épreuve tant que le monde n'est pas bâti.",
+  "a_remonter_a_la_coordination": [
+    "S1, S3, S5 et les correcteurs qui ont déclaré le même manque (O3 nommément) ne sont pas bloqués par Josan ni par un harnais défaillant : leurs sessions ont démarré avant que la variable ne soit posée. Le remède est de les RELANCER, pas de les attendre. Prouvé ici par 3 connexions sur 3. Seule la coordination peut ouvrir des sessions.",
+    "Les 56 oracles de S4, bien que mesurés sur un src antérieur au build servi, donnent exactement les mêmes valeurs sur l'arbre recalé : je l'ai rejoué. Pas de rejeu à demander à S4 de ce fait."
+  ],
+  "prochaine_action_exacte": "1) git fetch origin 'refs/heads/sim5/*' toutes les quelques minutes et comparer les têtes des cinq branches de mesure à celles notées ici (kampagne d295bf471, s3 ab658858e, s4 c287bf9a4, s5 44e9b1f34). 2) Dès qu'un RUN/ist/kapitel-NN.json ou tout fichier de mesure portant un PASS apparaît : l'ouvrir lui-même (jamais le résumé de l'état), le passer à la section 0-3 de RUN/GRILLE-RELECTURE.md puis à sa section de chapitre, ouvrir chaque fichier de preuve cité pour vérifier qu'il existe, n'est pas vide, est bien du niveau BROWSER_STAGING, a été pris sous le profil du chemin source et relu après rechargement — et écrire RUN/ist/omissions-kapitel-NN.json. 3) Dès qu'un écart portant un champ repro apparaît : le rejouer à l'écran du staging À PARTIR DU SEUL champ repro, de l'affirmation et du contrat, sans lire le raisonnement de celui qui l'a trouvé, sous celui de mes trois comptes que le chemin source désigne ; preuve sous RUN/evidence/<abw>/contre/ ; verdict dans RUN/ist/contre-kapitel-NN.json. Si l'écran exigé n'est pas sous un de mes trois comptes : ligne dans RUN/DEMANDES-MA.jsonl, pousser, passer au suivant. 4) Relire le build servi (curl sur le staging, grep index-*.js) avant chaque campagne de relecture : la fenêtre voisine a annoncé une bascule d'ici ~13 h 30 ; un fichier de mesure qui enjambe une bascule se rejoue.",
+  "ce_que_je_ne_fais_jamais": [
+    "ouvrir un compte qui n'est pas p-rolle-lohn, p-rolle-lnb ou p-rolle-qm — y compris un p-sim5-m0*, y compris une seconde, y compris pour vérifier",
+    "corriger du code, ou écrire sur une autre branche que sim5/mesure-s2",
+    "confirmer un écart sans l'avoir rejoué moi-même à l'écran",
+    "afficher, écrire ou transmettre le mot de passe de campagne — seule sa longueur peut être dite"
+  ]
 }

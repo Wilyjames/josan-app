@@ -1,0 +1,71 @@
+{
+  "schema": "sim5-s2-omissions-v1",
+  "ligne_relue": "S5",
+  "fichiers_relus": [
+    "RUN/ist/formes-X16.json",
+    "RUN/ist/formes-X12-X14.json",
+    "RUN/ist/formes-X18-X15.json",
+    "RUN/ist/kapitel-29-s5.json"
+  ],
+  "commit_relu": "44e9b1f34 (sim5/mesure-s5, 21.10.2026 11:26) — inchangé depuis la première revue de la session S2 précédente",
+  "relu_par": "S2 — contre-épreuve",
+  "relu_le": "2026-10-21T12:15:00+02:00",
+  "methode": "Seconde relecture, plus serrée que la première : la session S2 précédente avait constaté « tout BLOCKED_ENV, rien à reproduire » et s'était arrêtée là. J'ai rouvert les quatre fichiers instance par instance, compté les statuts, et comparé les identifiants et assertions de transversaux au contrat.",
+
+  "ce_qui_tient": [
+    "Confirmé : 0 PASS sur les 30 instances des quatre fichiers. Aucun écart déclaré. Rien à reproduire — le constat de ma jumelle tient.",
+    "Les 24 instances BLOCKED_ENV portent une cause nommée et vraie au moment où elle a été écrite.",
+    "S5 distingue proprement ce qui dépend du récit de ce qui n'en dépend pas (champ pourquoi_independant_du_recit) : c'est la bonne lecture, et cela permettra de reprendre vite.",
+    "kapitel-29-s5.json refuse explicitement de mesurer S143 (System-Health, Speicher, comptes, historique) parce que l'Administrator appartient à S1, et le dit au lieu de le jouer. C'est la règle des comptes respectée là où il aurait été facile de tricher."
+  ],
+
+  "omissions": [
+    {
+      "id": "OMI-S5-01",
+      "gravite": "mineure",
+      "type": "blanc sans cause",
+      "constat": "Sur les 6 instances en NOT_RUN, 3 ne portent AUCUNE cause : X14-REFRESH-TOKEN-NOTE (formes-X12-X14.json), X18-U-CONTRAT-HEURES-CIVILES et X18-CLOTURE-MOIS (formes-X18-X15.json). Ni champ grund, ni note, ni ist : seulement status NOT_RUN, ist null, evidence []. Les 3 autres NOT_RUN (X12-U-DONNEE-CREEE, la note de langues de formes-X16, S143 de kapitel-29) portent bien la leur.",
+      "regle_du_contrat_ou_de_la_consigne": "CONSIGNES-SIM5.md §0 : « une instance NOT_RUN […] tout cela est du blanc », et une mesure « nomme chaque blanc avec sa cause exacte ».",
+      "ce_qu_il_faudrait": "Donner à ces trois-là leur cause, comme S5 l'a fait pour les trois autres.",
+      "impact_sur_la_suite": "Trois cases qui, relues dans un mois, ne diront pas pourquoi elles sont vides — exactement ce que l'ordre du jour du 21.10 cherche à éviter."
+    },
+    {
+      "id": "OMI-S5-02",
+      "gravite": "mineure",
+      "type": "statut qui n'est pas celui que la campagne prévoit",
+      "constat": "X18-CLOTURE-MOIS est en NOT_RUN alors que sa propre description dit : « Clôture du mois dès le 30.11.2026 (CONSIGNES §6) : toute action que ces deux modules réservent à une date déjà passée doit rester BLOCKED_CALENDAR avec preuve du refus ». La campagne a un statut pour cette cause-là, et c'est celui que la description réclame.",
+      "regle_du_contrat_ou_de_la_consigne": "CONSIGNES-SIM5.md §5 (liste des statuts) et §6 : la date pas encore atteinte donne BLOCKED_CALENDAR, avec la preuve du refus.",
+      "nuance_honnete": "Tant que le compte ne s'ouvre pas, aucune preuve de refus ne peut être produite, donc BLOCKED_ENV serait aussi défendable aujourd'hui. Ce qui ne l'est pas, c'est NOT_RUN sans cause : le calendrier (T0 = 21.10, clôture le 30.11) est une cause connue et nommable dès maintenant.",
+      "ce_qu_il_faudrait": "BLOCKED_CALENDAR avec la date d'ouverture (30.11.2026), ou BLOCKED_ENV avec la cause environnement — mais une cause dans les deux cas.",
+      "impact_sur_la_suite": "Un blanc de calendrier et un blanc d'environnement ne se ferment pas au même moment ni par la même main. Les confondre fait perdre la date de réouverture."
+    },
+    {
+      "id": "OMI-S5-03",
+      "gravite": "à traiter avant de jouer",
+      "type": "assertion qui n'est pas celle du contrat, et seconde cause non nommée",
+      "constat": "Le contrat dit de X14-ACCOUNT : « Déconnexion/reconnexion M01->M02 : caches, pièces et commandes restent au bon propriétaire. » S5 l'instancie en X14-U-TO-F et X14-F-TO-U, soit p-rolle-unterkunft <-> p-rolle-fahrgemeinschaft : deux comptes de RÔLE, pas les deux comptes de SALARIÉ que le contrat nomme. S5 écrit même « Générique, testable dès que les deux comptes s'ouvrent » — or jouer X14 entre deux rôles ne fermera pas le X14 du contrat.",
+      "regle_du_contrat_ou_de_la_consigne": "RUN/paket/02-SOLL-144-ETAPES.json, crosscuts X14-ACCOUNT (expected et employee_population M01..M05). CONSIGNES-SIM5.md §4 : un écran de salarié passe par RUN/DEMANDES-MA.jsonl.",
+      "seconde_cause_non_nommee": "M01 et M02 appartiennent à S1 seule. S5 est donc bloquée sur X14 par DEUX causes indépendantes — l'environnement ET la propriété des comptes — et ne nomme que la première. Aucun fichier RUN/DEMANDES-MA.jsonl n'existe sur la branche sim5/mesure-s5. À comparer avec S4, qui a écrit ses trois demandes pour exactement ce motif.",
+      "ce_qu_il_faudrait": "Garder X14-U-TO-F / X14-F-TO-U comme contrôle supplémentaire si S5 le juge utile, mais les sortir du compte de X14-ACCOUNT, et écrire la demande M01->M02 dans RUN/DEMANDES-MA.jsonl.",
+      "impact_sur_la_suite": "Deux PASS sur des comptes de rôle se reliraient comme X14 couvert, alors que le changement de compte entre deux salariés — le seul que le contrat demande — n'aurait jamais été joué."
+    },
+    {
+      "id": "OMI-S5-04",
+      "gravite": "mineure",
+      "type": "instance qui n'est pas un cas du contrat",
+      "constat": "X14-REFRESH-TOKEN-NOTE est une note d'hygiène de campagne (rappel de CONSIGNES §4 sur la rotation du refresh token et l'absence de collision entre les comptes de S5), pas un cas du contrat. Elle est pourtant enregistrée comme une instance, avec un identifiant en X14- et un status NOT_RUN.",
+      "regle_du_contrat_ou_de_la_consigne": "Le contrat compte 20 crosscut_cases nommés ; une note n'en est pas un.",
+      "ce_qu_il_faudrait": "La sortir des instances et la mettre en champ de commentaire du fichier.",
+      "impact_sur_la_suite": "Elle gonfle d'un cran le décompte de X14 et laisse croire à une troisième instance à jouer."
+    }
+  ],
+
+  "ecarts_declares_par_s5_a_reproduire": [],
+  "note_sur_l_absence_de_reproduction": "Confirmé pour la seconde fois : aucun PASS, aucun écart, aucune preuve présentée. Rien à rejouer.",
+
+  "sur_la_cause_premiere_de_s5": {
+    "affirmation": "JOSAN_V10_KAMPAGNE_PASSWORT absente — aucun des deux comptes de S5 ne peut être ouvert.",
+    "verdict": "REQUALIFIÉ — voir RUN/ist/contre-blocage-mot-de-passe.json",
+    "en_deux_mots": "Authentique pour sa session, levée pour une session neuve. À noter pour S5 en particulier : PERIMETRES-SIM5.md signale que p-rolle-unterkunft a pu subir une collision de jeton vers 11h45-11h54 UTC. Si ce compte refuse la connexion à la première tentative de la session suivante, ce n'est pas forcément un défaut de Josan : reconnecter par la porte de la maison et le noter."
+  }
+}

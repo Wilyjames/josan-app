@@ -1,0 +1,47 @@
+CONTRE-ÉPREUVE S2 — le blocage « mot de passe de campagne absent »
+=================================================================
+Session cloud S2 (reprise), 21.10.2026, TZ=Europe/Berlin.
+
+1. VARIABLE D'ENVIRONNEMENT
+   Commande  : test -n "$JOSAN_V10_KAMPAGNE_PASSWORT"
+   Résultat  : PRÉSENTE. Longueur 29 caractères.
+   La valeur n'a jamais été affichée, ni écrite dans un fichier, ni passée
+   en argument de commande, ni lue dans un page.evaluate (CONSIGNES §4).
+
+2. BUILD RÉELLEMENT SERVI PAR LE STAGING (lu sur la page, pas supposé)
+   curl https://josan-app-staging.josan-cockpit.workers.dev/ | grep index-*.js
+   -> index-C4T0R-zg.js
+   = 263e32aa0 (clause 553), conforme à COORDINATION.md.
+   Mon arbre src est recalé sur ce commit (fusion de sim5/kampagne) :
+   l'instrument et l'écran lisent le même programme.
+
+3. ESSAI DE FUMÉE SUR MES TROIS COMPTES, ET AUCUN AUTRE
+   node scripts/sim5/fumee.mjs --konten lohn,lnb,qm
+   -> 3/3 profils ouverts, maison posée.
+      p-rolle-lohn : ok, maison posée, 10 écritures au chargement
+      p-rolle-lnb  : ok, maison posée, 11 écritures au chargement
+      p-rolle-qm   : ok, maison posée,  6 écritures au chargement
+   refus_lu (.jg-err / [role=alert]) : null sur les trois.
+   abandons_garde : [] sur les trois — la garde réseau n'a rien eu à
+   abandonner pendant le geste réel (aucune requête vers la production).
+   Rapport complet : fumee-s2-3-comptes.json (ce dossier).
+   Captures : RUN/evidence/fumee-p-rolle-{lohn,lnb,qm}/en-tete.png
+   (375x160, logo et navigation seulement — aucune personne visible,
+   CONSIGNES §7 respecté : relues une par une avant de committer).
+
+4. LECTURE DU MESSAGE CONSOLE « N écriture(s) spontanée(s) arrêtée(s) »
+   Ce compteur (92, 92, 105) est celui de la garde du JEU À BLANC posée
+   pendant la phase de connexion, pas un refus de l'application ni un
+   blocage de la garde du jeu réel : le champ abandons_garde du rapport
+   est vide pour les trois comptes, et les écritures de chargement
+   relevées ensuite répondent toutes 200. À ne pas relire comme un écart.
+
+CONCLUSION
+   Le blocage déclaré par S1 (etat/S1.json, HARNAIS-NOTES.md), S3
+   (etat/S3.json + 24 instances), S5 (4 fichiers) et par ma propre jumelle
+   était RÉEL et correctement diagnostiqué au moment où il a été écrit.
+   Il est de portée SESSION : une session déjà démarrée ne relit pas une
+   variable posée après son démarrage. Le remède que S3 avait nommé —
+   « une nouvelle session, pas un simple nouveau tour » — est ici PROUVÉ
+   par l'exécution : cette session, démarrée après le geste de Wilfrid,
+   se connecte.

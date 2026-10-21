@@ -1,0 +1,55 @@
+{
+  "schema": "sim5-s2-omissions-v1",
+  "ligne_relue": "S3",
+  "fichiers_relus": [
+    "RUN/ist/profile-kraftstoff.json",
+    "RUN/ist/profile-projektmanager.json",
+    "RUN/ist/profile-statistiker.json",
+    "RUN/ist/transversal-X01-X02-X03.json",
+    "RUN/etat/S3.json"
+  ],
+  "commits_relus": ["5a80c83fa (21.10.2026 11:33)", "ab658858e (21.10.2026 11:38)"],
+  "relu_par": "S2 — contre-épreuve",
+  "relu_le": "2026-10-21T12:14:00+02:00",
+  "methode": "Ouvert les quatre fichiers de mesure eux-mêmes. Comparé, après repli des accents, les 15 identifiants DEP-<role>-M0x et leurs 15 assertions, puis les 3 titres et 3 assertions de transversaux, au contrat RUN/paket/02-SOLL-144-ETAPES.json (champs departments[].employee_checks et crosscuts). Daté les commits pour juger chaque cause au moment où elle a été écrite.",
+
+  "ce_qui_tient": [
+    "Les 15 identifiants DEP-kraftstoff/projektmanager/statistiker-M01..M05 sont exactement ceux du contrat, et les 15 assertions expected sont le texte du contrat, non reformulé : 0 divergence.",
+    "Les 3 assertions de transversaux (X01 GOOD ACTOR, X02 WRONG ACTOR, X03 LIVE RIGHT REMOVED) sont mot pour mot celles du contrat, titres compris : 0 divergence.",
+    "Les 3 rôles relevés appartiennent bien à S3 (PERIMETRES-SIM5.md) et aux 16 profils du contrat.",
+    "Aucun PASS n'est déclaré, aucune preuve vide n'est présentée comme une preuve : les 24 instances sont en BLOCKED_ENV avec evidence: []. Une case vide y est bien traitée comme un résultat et non comme une absence de résultat.",
+    "S3 nomme deux pièges de non-régression (PUBLIC/else-true, zéro muet rateFor/state:lohnkosten) et dit explicitement de ne pas re-déclarer comme écart neuf une fuite déjà nommée dans RAPPORT-L15.md. C'est la bonne discipline : elle évite à la campagne de recompter d'anciens constats."
+  ],
+
+  "omissions": [
+    {
+      "id": "OMI-S3-01",
+      "gravite": "mineure",
+      "type": "blanc déclaré avec une cause inexacte",
+      "constat": "Les 24 instances (15 DEP-* + 9 X01/X02/X03) portent toutes, en seconde cause, la phrase : « RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) ». Ce fait est faux au moment du commit : WELT-SIM5.json a été poussé sur sim5/kampagne à 11:24:00 (commit 948d0347c), et les fichiers de S3 sont datés 11:33:04 — neuf minutes plus tard.",
+      "regle_du_contrat_ou_de_la_consigne": "CONSIGNES-SIM5.md §0 : une mesure « nomme chaque blanc avec sa cause exacte (objet pas encore créé, date pas encore atteinte, droit manquant, écran introuvable, fonction non livrée) ». « Absent du dépôt » et « présent mais vide » ne sont pas la même cause et n'appellent pas la même suite.",
+      "a_la_decharge_de_s3": "S3 a vu l'erreur elle-même et l'a corrigée cinq minutes plus tard dans RUN/etat/S3.json (11:38), où elle écrit la version juste : « desormais present […] mais dit lui-meme : AUCUN OBJET DE JEU CREE ». Ce sont les 24 instances qui n'ont pas été repassées. Et le fond ne change pas : aucun objet de jeu n'existe, donc rien à retrouver.",
+      "ce_qu_il_faudrait": "Repasser la seconde cause des 24 instances sur le texte déjà écrit, et juste, de l'état : WELT-SIM5.json est présent et déclare AUCUN OBJET DE JEU CREE.",
+      "impact_sur_la_suite": "Un correcteur ou la coordination qui lit le fichier de mesure sans lire l'état part d'un fait faux. Le verdict BLOCKED_ENV, lui, reste bon."
+    },
+    {
+      "id": "OMI-S3-02",
+      "gravite": "à traiter avant de jouer, pas après",
+      "type": "dimension du contrat non portée",
+      "constat": "Le contrat donne à X01, X02 et X03 un champ employee_population: [M01, M02, M03, M04, M05] : chaque transversal se joue sur les cinq salariés. S3 les instancie par PROFIL (X01 x 3 profils = 3 instances, 9 au total) et ne reporte le champ employee_population dans aucune des 9 instances. Le champ application du contrat (« chaque porte ou parcours concerné ; sans objet seulement avec justification enregistrée, jamais pour masquer un contrôle applicable ») est remplacé par « portes de ce profil traversees par S3 ».",
+      "regle_du_contrat_ou_de_la_consigne": "RUN/paket/02-SOLL-144-ETAPES.json, crosscuts[].employee_population, et son champ application qui interdit de déclarer « sans objet » sans justification enregistrée.",
+      "a_la_decharge_de_s3": "Le découpage par profil est légitime et même nécessaire : S3 ne mesure que trois profils, et le contrat ne lui demande pas de couvrir les seize. Le resserrement du champ application est de la même nature. Il n'y a ici aucune affirmation fausse : rien n'est encore mesuré, tout est squelette.",
+      "ce_qu_il_faudrait": "Porter employee_population dans les 9 instances, ou éclater chaque transversal en profil x salarié, pour que la preuve dise sur QUEL salarié le contrôle a été joué. Sans cela, neuf PASS futurs ne diront pas si les cinq salariés ont été traversés ou un seul — et la case non traversée se relira comme un vert.",
+      "impact_sur_la_suite": "Nul aujourd'hui (tout est BLOCKED_ENV). Structurant dès la première instance réellement jouée : c'est pourquoi je le dis maintenant et non après."
+    }
+  ],
+
+  "ecarts_declares_par_s3_a_reproduire": [],
+  "note_sur_l_absence_de_reproduction": "S3 ne déclare aucun écart et aucun PASS : les 24 instances sont des blancs. Rien à rejouer au titre de la reproduction.",
+
+  "sur_la_cause_premiere_de_s3": {
+    "affirmation": "JOSAN_V10_KAMPAGNE_PASSWORT absente de l'environnement de cette session cloud.",
+    "verdict": "REQUALIFIÉ — voir RUN/ist/contre-blocage-mot-de-passe.json",
+    "en_deux_mots": "Vraie pour la session de S3, fausse pour la campagne : la variable est présente dans la mienne et mes trois comptes s'ouvrent. S3 avait elle-même nommé le remède (« une nouvelle session, pas un simple nouveau tour ») ; il est maintenant prouvé. S3 n'est pas bloquée par Josan, elle est bloquée par l'âge de sa session."
+  }
+}
