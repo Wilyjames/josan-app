@@ -50,8 +50,29 @@ Modules non attribués (`demo`, `diagnose`, `gemeinsam`, `pwa`, `tutorial`,
 Un écart n'arrive qu'une fois le monde bâti. En attendant, personne ne tourne à
 vide :
 
-- **S1** finit la connexion du harnais, joue l'essai de fumée des quinze profils,
-  gèle les paramètres (`RUN/PARAMETRES-GELES.json`), puis enchaîne les chapitres.
+- **S1** finit la connexion du harnais, gèle les paramètres
+  (`RUN/PARAMETRES-GELES.json`), puis enchaîne les chapitres.
+
+> **⚠ Correction de la coordination, 21.10 vers 12 h 30 — l'essai de fumée se
+> joue PAR LIGNE, sur ses propres comptes.** Ce paragraphe demandait à S1
+> l'essai de fumée des *quinze* profils, alors que le tableau ci-dessus ne lui
+> en attribue que cinq : les deux ne pouvaient pas être vrais en même temps, et
+> c'est la règle des comptes qui gagne. S1 l'a vu après avoir touché dix
+> comptes, dont cinq hors de sa liste, et s'est arrêtée — c'était le bon geste,
+> et la faute est dans ce fichier, pas chez elle.
+>
+> **Chaque ligne joue son propre essai de fumée, sur ses seuls comptes, au
+> moment où elle démarre**, et nomme dans son état ceux qui refusent la
+> connexion avec la cause lue à l'écran. Personne ne vérifie les comptes d'une
+> autre ligne, ni « vite fait », ni « juste pour voir ».
+>
+> **Deux comptes ont pu subir une collision de jeton** vers 11 h 45 - 11 h 54
+> UTC (`p-rolle-kraftstoff` à S3, `p-rolle-unterkunft` à S5) : si l'un des deux
+> refuse la connexion à ta première tentative, ce n'est pas forcément un défaut
+> de Josan — reconnecte par la porte de la maison et note-le. **Et
+> `p-rolle-einsatzleiter` (compte de S1) refuse la connexion de façon
+> reproductible**, cause non distinguée par le bandeau : constat ouvert, à
+> reprendre au chapitre 3, il ne bloque pas les chapitres 1 et 2.
 - **S2** relit le contrat et prépare sa grille de relecture adverse ; dès que
   `RUN/ist/kapitel-01.json` est poussé, elle commence.
 - **S3** lit la matrice des droits dans le code (`src/lib/roles.js`, droits
