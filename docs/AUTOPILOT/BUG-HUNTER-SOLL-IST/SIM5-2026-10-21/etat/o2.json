@@ -29,11 +29,11 @@
   "verdict": "base SAINE : Gate Sweep rot:0 inchangé, et le banc des citations LAUF-4 (src/__tests__/lauf4/heritage.test.js) rend 12/12 vert.",
   "observation_non_corrigee": "HERITAGE-LAUF-4.json:4279 (entrée S200:024, methode 'code+fonction', score 0.161) cite src/lib/funktionen.js:432 pour « le Zusatz global d'un code se lit dans la table » ; funktionsZusatz est aujourd'hui en l.812 et la l.432 porte autre chose. Dérive ANTÉRIEURE à la clause 553 (funktionsZusatz était déjà en l.780 avant le recalage), le banc ne l'assertit pas et reste vert : ce n'est PAS un rouge, je ne corrige rien, et les artefacts LAUF-4 ne sont pas mon périmètre. Noté pour la coordination, sans en faire un candidat."
  },
- "etat": "DEUX GESTES RENDUS, pousses sur sim5/korrektur. Plus rien en main : pas de veille.",
+ "etat": "TROIS GESTES RENDUS, pousses sur sim5/korrektur. Plus rien en main : pas de veille.",
  "fait": "rien d'autre — aucune relecture adverse, aucun candidat statique, aucun correctif d'avance, conformément à l'ordre du jour.",
  "contexte_mesure": "Deux sessions S1 ont vécu en même temps sur les mêmes dix comptes ; la seconde s'est retirée sans bâtir le monde en double (BLANC-S1bis-001, INCIDENT-DEUX-S1.md). La coordination doit dire laquelle tient les comptes. Chapitre 1 non joué à ce jour. Aucun RUN/ist/kapitel-NN.json, aucun ROUTAGE.jsonl.",
- "prochaine_action_exacte": "AUCUNE — la ligne O2 a rendu ses deux gestes et s arrete, pas de veille (CONSIGNES §0 : aucun Opus ouvert sans ecart en main). Elle rouvre quand la coordination lui pousse un ecart prouve a l ecran dont la cause tombe dans src/lib/*.js a la racine.",
- "mis_a_jour": "2026-10-21T21:20:00+02:00",
+ "prochaine_action_exacte": "AUCUNE — la ligne O2 a rendu ses trois gestes et s arrete, pas de veille (CONSIGNES section 0 : aucun Opus ouvert sans ecart en main). Elle rouvre quand la coordination lui pousse un ecart prouve a l ecran dont la cause tombe dans src/lib/*.js a la racine.",
+ "mis_a_jour": "2026-10-21T23:05:00+02:00",
  "methode_de_branche": {
   "regle_lue": "CONSIGNES-SIM5.md §10 (4978778f9) : « Ta branche existe peut-être déjà, écrite par ta jumelle de ce matin. Si ton push est refusé en non-fast-forward, ne force jamais » — merge, résous, pousse.",
   "ce_que_j_ai_change": "je passe du REBASE au MERGE pour suivre sim5/kampagne. Le rebase réécrivait mes commits et imposait un push forcé à chaque avancée ; le merge garde les pushs en fast-forward.",
@@ -118,6 +118,33 @@
    "rouge": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/ABW-X14-ACCOUNT-01/fix/rouge-o2.txt (spiegelVergessen is not a function, 6 echoues)",
    "vert": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/ABW-X14-ACCOUNT-01/fix/vert-o2.txt (6/6)",
    "ce_qui_manque_et_a_qui": "L APPEL dans src/AuthGate.jsx est a O1, juste APRES supabase.auth.signOut (l.939) et jamais avant. Ma moitie est INERTE tant que personne ne l appelle : elle n enleve rien, mais elle ne ferme pas l ecart non plus. LA COORDINATION DOIT FAIRE ATTERRIR LES DEUX PARTS ENSEMBLE."
+  },
+  {
+   "geste": "C — les MAJORATIONS de la nuit du changement d heure se comptent en minutes VECUES",
+   "ferme": "BLANC-O2-X18-ZUSCHLAG-01 (ouvert par moi-meme a 21 h 15, ferme a 23 h 00)",
+   "verdict": "VERT",
+   "commit": "4b8399086",
+   "decision": "Wilfrid, 21.10.2026 ~22h20, delegue (« decide tt selon tn vorschlag ») ; tranchee selon la recommandation posee : la boucle du Wortlaut 455 se reecrit pour des majorations EXACTES, et l attribution du JOUR ne change pas. Les DEUX moities sont tenues : la regle du 455 est intacte, mot pour mot, a sa place.",
+   "cause": "zuschlaegeFuer posait ses majorations sur des creneaux d HORLOGE (brut = b0 - a = 480 min) avec ratio = min(1, net/brut) PLAFONNE a 1. Les 495 min payees de la nuit du 24 au 25.10.2026 ne rentraient pas dans 480. Agrandir brut n aurait pas suffi : les 540 min ecoulees ne se projettent pas sur 22:00->07:00 par une somme, puisque l heure vecue DEUX FOIS est 02:00-03:00.",
+   "fichiers": [
+    "src/lib/lohn.js:633, 638, 656-657, 661-664 — quatre remplacements 1:1 dans le corps de zuschlaegeFuer, la boucle parcourt gel[] au lieu de brut",
+    "src/lib/lohn.js:1184-1231 — AJOUT de gelebteMinuten(base,a,b0,brut) en FIN de fichier ; passe par minutenSeitBasis (lib/dates.js), la porte du geste A ; sans date lisible, rend exactement la suite d avant",
+    "src/lib/__tests__/sim5-x18-zuschlag-gelebte-minuten.test.js — NOUVEAU, 15 controles en 5 sections"
+   ],
+   "loi_remplacer_jamais_inserer": "RESPECTEE. lohn.js 1183 -> 1231 lignes, +48 TOUTES en fin de fichier. git diff -U0 : @@ -633 +633 @@, @@ -638 +638 @@, @@ -656,2 +656,2 @@, @@ -661,4 +661,4 @@, puis le seul ajout @@ -1183,0 +1184,48 @@. zuschlaegeFuer debute toujours l.612, netMinutes l.926, heritage.test.js 12/12. Aucune citation ne glisse.",
+   "pourquoi_pas_zeitumstellungIn": "O1 nommait un utilitaire zeitumstellungIn(von,bis) comme manquant dans dates.js. Je ne l ai pas ecrit : il aurait fait une SECONDE loi du meme fait a cote de minutenSeitBasis. gelebteMinuten passe par la porte existante — le plus petit changement coherent.",
+   "rouge": "evidence/BLANC-O2-X18-ZUSCHLAG/fix/rouge.txt (5 echoues sur 15, pour la bonne raison : 8,000 au lieu de 8,250) — rejoue et verifie avant de corriger, pas refait",
+   "vert": "evidence/BLANC-O2-X18-ZUSCHLAG/fix/vert.txt (15/15, puis les trois lots de voisins et le Gate Sweep)",
+   "chiffres_des_deux_saisons": {
+    "taux": "20 EUR/h, regles par defaut (ZUSCHLAG_DEF), vacation 22:00-06:00",
+    "octobre_nuit_de_25h": "24->25.10.2026 : Nachtzuschlag 8,000 -> 8,250 h (40,00 -> 41,25 EUR) ; Sonntagszuschlag 6,000 -> 6,417 h (60,00 -> 64,17 EUR) ; somme 100,00 -> 105,42 EUR. Les 420 min vecues du dimanche comprennent DEUX FOIS 02:00-03:00.",
+    "mars_nuit_de_23h": "28->29.03.2026 : Sonntagszuschlag 4,875 -> 4,643 h (48,75 -> 46,43 EUR) ; Nachtzuschlag INCHANGE a 6,500 h, et c est normal (toute la vacation est dans la fenetre de nuit, son compte vaut deja net) ; somme 81,25 -> 78,93 EUR. La maison payait l heure SAUTEE.",
+    "temoin_semaine_ordinaire": "17->18.10.2026 : 7,500 h et 5,625 h, 93,75 EUR avant comme apres. Pas un centime."
+   },
+   "voisins": "20 fichiers, 322 verts, 0 rouge — lohn.test, wortlaut-479, sim5-x18 (les 9 du geste A), g2-arbzg (les 41), agenten-zeit-monatsgrenze ; les SIX bancs lohn du domaine qui appellent zuschlaegeFuer + e2b-1 ; BUGS-947 l03 (L16-A2, S073-3, S073-5/7) ; szenario.12, szenario.27b, szenario200.05 ; lauf4/heritage.",
+   "gate_sweep": "673 portes, 4206 verts, rot: 0 — IDENTIQUE au compte d avant. Aucune porte du registre ne nomme zuschlaegeFuer ni gelebteMinuten, le compte global est donc la mesure.",
+   "gardes_avant_apres": "evidence/BLANC-O2-X18-ZUSCHLAG/gardes-avant.txt et gardes-apres.txt IDENTIQUES fichier pour fichier, le clamp S073-5/7 compris (22:00-02:00 net 600 -> 4 h de nuit, pas 10).",
+   "pas_touche": "src/lib/storage.js, les jumelles deja alignees du geste A (arbzg.js, planungsAssistent.js, woche.js, dates.js), src/diagnose. Aucun plafond n a bouge, aucun rouge n a ete masque."
   }
  ],
  "controles_rejoues_21_10_soir": {
@@ -134,6 +161,15 @@
   "O3 — src/modules/durchfuehrung/differenz.js:44-50 (spanneMinuten, arithmetique d horloge sans date)",
   "O3 — src/modules/zeitbefund/abrechnung.js:278 (MINUTEN_MAX = 1440 plafonne un jour de 25 h) et ses deux appels a netMinutes l.338 et l.640"
  ],
- "blanc_ouvert_nomme": "BLANC-O2-X18-ZUSCHLAG-01 — les majorations de la nuit de 25 h couvrent 8 h sur 8:15 h nettes. Le lot AMELIORE le chiffre (93,75 vers 100,00 EUR au taux de 20 EUR/h) sans le fermer. Le fermer demanderait de reecrire la boucle du Wortlaut 455 : une parole de Wilfrid, pas un geste de correcteur. Preuve : evidence/SOLL-X18-ALIGNEMENT/zuschlag-residu.txt",
- "pour_la_coordination": "Le recalcul du Soll (S4) se rejoue apres le geste A : un oracle qui porte une vacation enjambant la nuit du 24 au 25.10.2026 BOUGE, et ce n est pas un ecart, c est la decision qui s applique."
+ "blanc_ouvert_nomme": "FERME le 21.10 a 23 h 00 par le geste C (commit 4b8399086). BLANC-O2-X18-ZUSCHLAG-01-FERME est ecrit dans BLANCS.jsonl et cite la decision. Il ne reste aucun blanc ouvert sur la ligne O2.",
+ "pour_la_coordination": "Le recalcul du Soll (S4) se rejoue apres le geste A : un oracle qui porte une vacation enjambant la nuit du 24 au 25.10.2026 BOUGE, et ce n est pas un ecart, c est la decision qui s applique.",
+ "controles_rejoues_21_10_nuit": {
+  "sim5-x18-zuschlag-gelebte-minuten": "15/15",
+  "lot 1 (lib)": "6 fichiers, 130/130 — lohn, wortlaut-479, sim5-x18, sim5-x18-zuschlag, g2-arbzg (41), agenten-zeit-monatsgrenze",
+  "lot 2 (modules lohn + BUGS-947 l03)": "10 fichiers, 91/91",
+  "lot 3 (scenarios de mois + citations LAUF 4)": "4 fichiers, 101/101, dont heritage.test.js 12/12",
+  "gate_sweep_moteur": "673 portes, 4206 verts, 0 rouge — inchange",
+  "src_diagnose": "NON touche"
+ },
+ "fait_de_machine_21_10_nuit": "RAM mesuree avant chaque lot lourd (Get-CimInstance Win32_OperatingSystem). Machine a 7,4 Go au total. Depart 585 Mo libres, puis 553 Mo avant le lot des voisins : sous le seuil de 600 Mo, attente de 90 s, remontee a 2 270 Mo (une autre fenetre a rendu la main). LE MEME BANC, LE MEME ARBRE, A QUATRE MINUTES D ECART : 10,73 s a 553 Mo libres, 3,97 s a 2 270 Mo. La lenteur des mesures de ce soir est une contention memoire de la machine, PAS un cout du code ni un defaut Josan."
 }
