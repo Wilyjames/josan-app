@@ -1,0 +1,52 @@
+{
+  "schema": "sim5-etat-train-v1",
+  "train": "Unterkunft",
+  "chapitres_assignes": [12],
+  "modele": "claude-sonnet-5",
+  "branche": "sim5/kap-12-unterkunft",
+  "arbre": "C:/Users/wilfr/AppData/Local/Temp/josan-sim5-k12",
+  "comptes_pretes": ["p-rolle-unterkunft@josan-test.invalid"],
+  "maj_le": "2026-10-21T23:12:00+02:00",
+  "etat": "Chapitre 12 joue jusqu'au bout de ce qui etait accessible : 0 PASS, 13 BLOCKED_ENV, 5 DELEGUE_MA, 0 FAILED sur 18 instances. Cause unique, prouvee deux fois a l'ecran (BROWSER_STAGING) : les Baustellen A/B/C (chapitre 6, step 27, hors de ce train) ne sont pas encore actives dans le planning reel, et aucun logement H-A/H-B/H-C de la fixture n'existe encore sur le staging. Toute la chaine S058->S059->S060->S061->S062 en depend transitivement ; S063 (x5) depend en plus des comptes salaries p-sim5-m0x, proprietes exclusives de S1 (delegue dans DEMANDES-MA.jsonl).",
+  "fait": [
+    {
+      "quoi": "Lecture complete des consignes : CONSIGNES-SIM5.md (en entier), COORDINATION.md (entree 22h50, l'ordre des trains), PERIMETRES-SIM5.md, PLAN-DE-JEU.json filtre chapitre 12 (18 instances confirmees), ATTENDUS-PAR-INSTANCE.json/.md (S058.P01 seul chiffrable : logements H-A/H-B/H-C), paket/02-SOLL-144-ETAPES.json (texte source complet des 6 etapes S058-S063, assertions exactes), paket/03-FIXTURE-5-MA.json (housing[], sites[]).",
+      "resultat": "Dependances exactes etablies : S058<-27 ; S059<-27,28,58 ; S060<-58,59 ; S061<-40,42,47,59,60 ; S062<-58,59,60 ; S063<-59 (+ compte salarie)."
+    },
+    {
+      "quoi": "docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M4.jsonl lu en entier (6 constats) avant toute mesure, comme demande.",
+      "resultat": "1 constat touche src/modules/unterkunft (unterkunftRepository.freigeben, repository.js:529, Auszug sur mois CLOS non refuse). Non recoupe cette passe (aucune instance n'a atteint le geste Auszug/freigeben) : reste tel quel pour la prochaine passe de S061."
+    },
+    {
+      "quoi": "git fetch origin && git merge --no-edit origin/sim5/kampagne : fast-forward propre (1 commit, COORDINATION.md).",
+      "resultat": "Arbre a jour sur sim5/kampagne au depart de ce train."
+    },
+    {
+      "quoi": "Essai de connexion sur le SEUL compte prete (p-rolle-unterkunft) : etat de session deja vivant (jeton valide, verifie par comptes.mjs --pruefen), aucune reconnexion par mot de passe necessaire (JOSAN_V10_KAMPAGNE_PASSWORT non pose dans cet environnement, mais inutile ici).",
+      "resultat": "3 ouvertures reussies (reconnaissance, 2 verifications cibles), build_servi index-DDW1eYaE.js (clause 555, a jour avec COORDINATION.md) a chaque fois, 0 abandon de la garde reseau, aucune requete hors staging."
+    },
+    {
+      "quoi": "Reconnaissance initiale de l'ecran Unterkunft (5 onglets, 11 logements existants hors fixture, Entscheidung 31 cas, Uebersicht 2/58).",
+      "resultat": "INCIDENT DE CAPTURE AUTO-CORRIGE : la premiere passe a capture/relu par erreur des cartes de logement ENTIERES (donc des noms d'occupants reels du staging partage, pas les 5 salaries du jeu). 2 captures PNG + 1 JSON detruits AVANT tout commit/push, rien expose. Les deux verifications retenues dans l'evidence finale sont volontairement restreintes (noms de chantier seuls ; b.uk-name seul, jamais la carte)."
+    },
+    {
+      "quoi": "Verification BROWSER_STAGING n°1 : Baustellen actives (#ukz-baustellen, table BEDARF JE BAUSTELLE).",
+      "resultat": "VIDES toutes les deux. Preuve : evidence/S058-COMMUN/baustellen-actives-verification-2026-10-21T21-07-39-988Z.json"
+    },
+    {
+      "quoi": "Verification BROWSER_STAGING n°2 : logements H-A/H-B/H-C (noms seuls, b.uk-name).",
+      "resultat": "ABSENTS les trois, parmi 12 noms de logement reels (restes VT2609/bloc BE). Preuve : evidence/S058-COMMUN/logements-h-a-b-c-verification-2026-10-21T21-08-29-119Z.json"
+    },
+    {
+      "quoi": "Verdict ecrit : ist/kapitel-12.json (schema sim5-kapitel-v1, comme kapitel-01/02).",
+      "resultat": "0 PASS, 13 BLOCKED_ENV, 5 DELEGUE_MA, 0 FAILED, 0 NOT_RUN sur 18 instances."
+    },
+    {
+      "quoi": "3 entrees ajoutees a BLANCS.jsonl (BLANC-TRAIN-UNTERKUNFT-chap12-001/002/003) et 5 entrees ajoutees a DEMANDES-MA.jsonl (S063-M01..M05, schema train/instance/compte/ecran/geste/a_relever).",
+      "resultat": "Les deux colonnes (ecarts, blancs) rendues ensemble, aucun blanc laisse pour « plus tard »."
+    }
+  ],
+  "ecarts_trouves": "AUCUN. Aucune porte applicative n'a ete franchie et refusee a tort : la chaine entiere est bloquee par un ordre de jeu non encore atteint (chapitre 6, hors de ce train), pas par un defaut de Josan.",
+  "ram_verifiee": "1938248 Ko libres au depart, 1664420 Ko a la fin — toujours tres au-dessus du seuil de 600 Mo (614400 Ko).",
+  "prochaine_action_exacte": "Des que S1 a joue le chapitre 6 (S027) et que les Baustellen A/B/C sont actives (relire #ukz-baustellen non vide) : rouvrir ce train sur sim5/kap-12-unterkunft, rejouer chap12-check-baustellen.mjs pour confirmer, puis creer les logements H-A/H-B/H-C (Anlegen, onglet Unterkuenfte) avec capacite/dates/tarif EXACTEMENT ceux de 03-FIXTURE-5-MA.json:housing[] (H-A: capacite 2, 2026-11-02->03, 3000 cts/pers/nuit ; H-B: capacite 2, 2026-11-03->05, 2000 cts/pers/nuit ; H-C: capacite 1, 2026-11-04->05, 4000 cts/pers/nuit), relier a la Baustelle correspondante (onglet Baustellen, Neue Zuordnung), puis Einquartieren M01+M02 dans H-A, M03+M04 dans H-B, M05 dans H-C (S059), puis S060 (Vertraege & Zahlungen), S061 (verifier d'abord le statut de S040/S042/S047), S062 (Entscheidung), puis relancer S063-M01..M05 via DEMANDES-MA.jsonl."
+}

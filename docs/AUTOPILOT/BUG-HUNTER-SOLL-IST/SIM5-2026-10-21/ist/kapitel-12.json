@@ -1,0 +1,130 @@
+{
+  "schema": "sim5-kapitel-v1",
+  "run_id": "SIM5-2026-10-21",
+  "chapitre": 12,
+  "chapitre_title": "Unterkunft organise les séjours",
+  "ligne": "Train Unterkunft (vague 1, 22h50, sim5/kap-12-unterkunft) — compte prêté p-rolle-unterkunft seul",
+  "mesure_le": "2026-10-21T23:09:00+02:00",
+  "build_servi": "index-DDW1eYaE.js",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "befunde_m4_lus": "docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M4.jsonl lu en entier avant toute mesure : 1 des 6 constats tenus ouverts touche src/modules/unterkunft (unterkunftRepository.freigeben, repository.js:529 — un Auszug sur un mois CLOS n'est pas refusé, le Gate Sweep CLOSED MONTH est vert sur la définition de monatSperrePruefen, pas sur un appel). Aucune instance de ce chapitre n'a atteint le geste Auszug/freigeben (chaîne bloquée en amont, voir resume) : ce constat ne s'est donc pas recoupé avec une mesure de cette passe, et reste tel quel pour la prochaine passe qui jouera S061 (reprise d'un départ, fin de Zuordnung).",
+  "divergence_comptage_contrat": "Aucune : PLAN-DE-JEU.json donne exactement 18 instances pour le chapitre 12 (S058 COMMUN x1, S059 PAR_MA x5, S060 COMMUN x1, S061 PAR_MA x5, S062 COMMUN x1, S063 PAR_MA x5), vérifié directement contre paket/02-SOLL-144-ETAPES.json (mêmes 6 étapes, mêmes required_assertion_ids).",
+  "resume": "0 PASS, 13 BLOCKED_ENV (S058, S059-M01..M05, S060, S061-M01..M05, S062), 5 DELEGUE_MA (S063-M01..M05), 0 FAILED, 0 NOT_RUN sur 18 instances. CAUSE UNIQUE DE TOUTE LA CHAÎNE, PROUVÉE DEUX FOIS À L'ÉCRAN (BROWSER_STAGING, compte p-rolle-unterkunft, build index-DDW1eYaE.js) : les chantiers A/B/C de la fixture (03-FIXTURE-5-MA.json: sites[], ref SIM-A/SIM-B/SIM-C, client KUNDE-MUSTER) ne sont PAS encore des « Baustellen actives » au sens où le module Unterkunft les lit — App.jsx:6061 passe baustellen={aktiveBaustellenNamen(data.weeks)}, qui dérive du planning RÉEL (le Wochenplan), pas d'une liste de chantiers créés. (1) Le datalist #ukz-baustellen (onglet Baustellen) et la table BEDARF JE BAUSTELLE sont TOUS DEUX VIDES — aucun chantier actif, quel qu'il soit, pas seulement les nôtres. (2) Les logements H-A/H-B/H-C de la fixture (housing[], capacités 2/2/1, M01+M02/M03+M04/M05) N'EXISTENT PAS encore parmi les Unterkünfte du staging (12 noms relevés par le seul sélecteur de nom b.uk-name, aucun n'est « H-A », « H-B » ou « H-C » — les 11 existantes sont des restes VT2609/bloc BE sans rapport avec notre fixture). CONCLUSION : S058 dépend explicitement du step 27 (chapitre 6, « Nous construisons A B et C dans le planning »), qui n'a pas encore été joué par S1 (dernier état connu, RUN/STATE.json : lots chapitre 3 à 13 tous « A_FAIRE », prochaine_action = chapitre 3) ni par aucun autre train de cette vague (aucun train de la vague 1 ne porte le chapitre 6, réservé à S1 dans la colonne séquentielle). Toute la chaîne S059/S060/S061/S062 dépend transitivement de S058/S027 (dependances citées dans PLAN-DE-JEU.json et le contrat), donc BLOCKED_ENV en cascade — conformément à CONSIGNES-SIM5.md §5 (« un prérequis manquant à cause d'une autre session donne BLOCKED_ENV avec la cause ») et à la règle de vague (COORDINATION.md, 22h50 : chapitre 6 reste dans la colonne séquentielle de S1, aucun train de vague 1 ne le porte). CE N'EST PAS UN ÉCART D'APPLICATION : aucune action n'a été tentée contre une porte qui l'aurait refusée à tort, la cause est un ordre de jeu non encore atteint. Semeur : je ne crée PAS les logements H-A/H-B/H-C par anticipation — les rattacher à une Baustelle qui n'existe pas encore dans le planning réel inventerait un lien que le geste de chapitre 6 doit produire lui-même (RÈGLE : ne jamais inventer une valeur / un objet hors de son domaine ; la planification A/B/C n'est pas du domaine Unterkunft). Les 5 instances S063 (Mitarbeiter → Profil → Meine Unterkunft → Problem melden) portent sur les comptes p-sim5-m01..m05, propriété exclusive de S1 (PERIMETRES-SIM5.md, règle la plus dure de la campagne) : marquées DELEGUE_MA et écrites dans DEMANDES-MA.jsonl de cette branche, elles dépendent de toute façon de S059 (donc également bloquées en amont pour l'instant). AUCUN COMPTE HORS PÉRIMÈTRE N'A ÉTÉ OUVERT : seul p-rolle-unterkunft (le compte prêté à ce train) a été utilisé, essai de connexion réussi (jeton de session déjà vivant, pas de reconnexion par mot de passe nécessaire). AUCUNE CAPTURE ni relevé ne montre une personne hors des cinq salariés du jeu : une première reconnaissance a lu par erreur des cartes de logement entières (donc des noms d'occupants réels du staging partagé) — ces fichiers (2 captures PNG, 1 JSON) ont été détruits avant tout commit, et les deux vérifications retenues ici se limitent strictement à des noms de chantier (donnée projet) et à b.uk-name (nom de logement seul, jamais la carte entière avec ses occupants).",
+  "instances": [
+    {
+      "id": "S058", "chapitre": 12, "scope": "COMMUN", "subject": "COMMUN", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S058.P01", "S058.P02", "S058.P03", "S058.N01"],
+      "ist": {},
+      "blanc": { "id": "BLANC-TRAIN-UNTERKUNFT-chap12-001", "cause": "Dépendance explicite step 27 (chapitre 6, Baustellen A/B/C dans le planning) non satisfaite : vérifié à l'écran (BROWSER_STAGING, p-rolle-unterkunft) que #ukz-baustellen et la table BEDARF JE BAUSTELLE sont vides (aktiveBaustellenNamen(data.weeks) ne dérive d'aucun plan réel) et qu'aucun logement H-A/H-B/H-C n'existe. S058.P02 exige explicitement de relire « les kilomètres vers les chantiers » : sans chantier actif, cette sous-action n'a pas d'objet.", "ferme_quand": "chapitre 6 (S027) joué par S1 : Baustellen A/B/C actives dans le planning réel" }
+    },
+    {
+      "id": "S059-M01", "chapitre": 12, "scope": "PAR_MA", "subject": "M01", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S059.P01", "S059.P02", "S059.P03", "S059.P04", "S059.N01", "S059.N02"],
+      "ist": {},
+      "blanc": { "id": "BLANC-TRAIN-UNTERKUNFT-chap12-002", "cause": "Dépend de S027/S028/S058 (tous non joués) : sans logement créé (S058) et sans Baustelle active, Einquartieren M01 dans H-A n'a pas d'objet réel à affecter sans inventer une valeur hors du domaine Unterkunft.", "ferme_quand": "S058 PASS, lui-même conditionné par le chapitre 6" }
+    },
+    {
+      "id": "S059-M02", "chapitre": 12, "scope": "PAR_MA", "subject": "M02", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S059.P01", "S059.P02", "S059.P03", "S059.P04", "S059.N01", "S059.N02"],
+      "ist": {},
+      "blanc": { "id": "BLANC-TRAIN-UNTERKUNFT-chap12-003", "cause": "Même cause que S059-M01 (logement H-A inexistant, M02 partage H-A avec M01 dans la fixture).", "ferme_quand": "S058 PASS" }
+    },
+    {
+      "id": "S059-M03", "chapitre": 12, "scope": "PAR_MA", "subject": "M03", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S059.P01", "S059.P02", "S059.P03", "S059.P04", "S059.N01", "S059.N02"],
+      "ist": {},
+      "blanc": { "id": "BLANC-TRAIN-UNTERKUNFT-chap12-004", "cause": "Même cause (logement H-B inexistant, M03 partage H-B avec M04 dans la fixture).", "ferme_quand": "S058 PASS" }
+    },
+    {
+      "id": "S059-M04", "chapitre": 12, "scope": "PAR_MA", "subject": "M04", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S059.P01", "S059.P02", "S059.P03", "S059.P04", "S059.N01", "S059.N02"],
+      "ist": {},
+      "blanc": { "id": "BLANC-TRAIN-UNTERKUNFT-chap12-005", "cause": "Même cause (logement H-B inexistant).", "ferme_quand": "S058 PASS" }
+    },
+    {
+      "id": "S059-M05", "chapitre": 12, "scope": "PAR_MA", "subject": "M05", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S059.P01", "S059.P02", "S059.P03", "S059.P04", "S059.N01", "S059.N02"],
+      "ist": {},
+      "blanc": { "id": "BLANC-TRAIN-UNTERKUNFT-chap12-006", "cause": "Même cause (logement H-C inexistant).", "ferme_quand": "S058 PASS" }
+    },
+    {
+      "id": "S060", "chapitre": 12, "scope": "COMMUN", "subject": "COMMUN", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S060.P01", "S060.P02", "S060.P03", "S060.P04", "S060.P05", "S060.N01", "S060.N02"],
+      "ist": {},
+      "blanc": { "id": "BLANC-TRAIN-UNTERKUNFT-chap12-007", "cause": "Dépend de S058 et S059 (tous deux bloqués) : Verträge & Zahlungen se prépare sur un logement réel, qui n'existe pas encore.", "ferme_quand": "S058 et S059 PASS" }
+    },
+    {
+      "id": "S061-M01", "chapitre": 12, "scope": "PAR_MA", "subject": "M01", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S061.P01", "S061.P02", "S061.P03", "S061.P04", "S061.N01", "S061.N02"],
+      "ist": {},
+      "blanc": { "id": "BLANC-TRAIN-UNTERKUNFT-chap12-008", "cause": "Dépend de S059 et S060 (bloqués) ainsi que de S040/S042/S047 (chapitres de l'absence/maladie de B, hors de ce train, statut non vérifié ici) : l'absence de B ne peut changer un besoin de logement qui n'existe pas encore.", "ferme_quand": "S059 et S060 PASS ; S040/S042/S047 vérifiés" }
+    },
+    {
+      "id": "S061-M02", "chapitre": 12, "scope": "PAR_MA", "subject": "M02", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S061.P01", "S061.P02", "S061.P03", "S061.P04", "S061.N01", "S061.N02"],
+      "ist": {},
+      "blanc": { "id": "BLANC-TRAIN-UNTERKUNFT-chap12-009", "cause": "Même cause que S061-M01.", "ferme_quand": "S059 et S060 PASS ; S040/S042/S047 vérifiés" }
+    },
+    {
+      "id": "S061-M03", "chapitre": 12, "scope": "PAR_MA", "subject": "M03", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S061.P01", "S061.P02", "S061.P03", "S061.P04", "S061.N01", "S061.N02"],
+      "ist": {},
+      "blanc": { "id": "BLANC-TRAIN-UNTERKUNFT-chap12-010", "cause": "Même cause que S061-M01.", "ferme_quand": "S059 et S060 PASS ; S040/S042/S047 vérifiés" }
+    },
+    {
+      "id": "S061-M04", "chapitre": 12, "scope": "PAR_MA", "subject": "M04", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S061.P01", "S061.P02", "S061.P03", "S061.P04", "S061.N01", "S061.N02"],
+      "ist": {},
+      "blanc": { "id": "BLANC-TRAIN-UNTERKUNFT-chap12-011", "cause": "Même cause que S061-M01.", "ferme_quand": "S059 et S060 PASS ; S040/S042/S047 vérifiés" }
+    },
+    {
+      "id": "S061-M05", "chapitre": 12, "scope": "PAR_MA", "subject": "M05", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S061.P01", "S061.P02", "S061.P03", "S061.P04", "S061.N01", "S061.N02"],
+      "ist": {},
+      "blanc": { "id": "BLANC-TRAIN-UNTERKUNFT-chap12-012", "cause": "Même cause que S061-M01.", "ferme_quand": "S059 et S060 PASS ; S040/S042/S047 vérifiés" }
+    },
+    {
+      "id": "S062", "chapitre": 12, "scope": "COMMUN", "subject": "COMMUN", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S062.P01", "S062.P02", "S062.P03", "S062.P04", "S062.P05", "S062.N01", "S062.N02"],
+      "ist": {},
+      "blanc": { "id": "BLANC-TRAIN-UNTERKUNFT-chap12-013", "cause": "Dépend de S058/S059/S060 (bloqués) : l'onglet Entscheidung a été observé ACCESSIBLE pour ce profil (31 cas déjà présents, non liés à notre fixture — données partagées du staging), mais un « cas calculable » de la fixture (distances/nuits/carburant/logement A/B/C) ne peut être ouvert tant que les chantiers et logements de ce chapitre n'existent pas.", "ferme_quand": "S058, S059, S060 PASS" }
+    },
+    {
+      "id": "S063-M01", "chapitre": 12, "scope": "PAR_MA", "subject": "M01", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S063.P01", "S063.P02", "S063.P03", "S063.P04", "S063.N01", "S063.N02"],
+      "ist": {},
+      "delegue_ma": { "compte": "p-sim5-m01@josan-test.invalid", "raison": "Compte salarié, propriété exclusive de S1 (PERIMETRES-SIM5.md, la règle la plus dure de la campagne) : jamais ouvert par ce train.", "ecrit_dans": "DEMANDES-MA.jsonl de cette branche (sim5/kap-12-unterkunft)" },
+      "blanc": { "id": "BLANC-TRAIN-UNTERKUNFT-chap12-014", "cause": "Dépend en plus de S059 (bloqué) : même sans la restriction de compte, le séjour à signaler (Meine Unterkunft) n'existe pas encore.", "ferme_quand": "S059 PASS, puis S1 joue l'instance sous p-sim5-m01" }
+    },
+    {
+      "id": "S063-M02", "chapitre": 12, "scope": "PAR_MA", "subject": "M02", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S063.P01", "S063.P02", "S063.P03", "S063.P04", "S063.N01", "S063.N02"],
+      "ist": {},
+      "delegue_ma": { "compte": "p-sim5-m02@josan-test.invalid", "raison": "Compte salarié, propriété exclusive de S1.", "ecrit_dans": "DEMANDES-MA.jsonl de cette branche" },
+      "blanc": { "id": "BLANC-TRAIN-UNTERKUNFT-chap12-015", "cause": "Même cause que S063-M01.", "ferme_quand": "S059 PASS, puis S1 joue l'instance sous p-sim5-m02" }
+    },
+    {
+      "id": "S063-M03", "chapitre": 12, "scope": "PAR_MA", "subject": "M03", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S063.P01", "S063.P02", "S063.P03", "S063.P04", "S063.N01", "S063.N02"],
+      "ist": {},
+      "delegue_ma": { "compte": "p-sim5-m03@josan-test.invalid", "raison": "Compte salarié, propriété exclusive de S1.", "ecrit_dans": "DEMANDES-MA.jsonl de cette branche" },
+      "blanc": { "id": "BLANC-TRAIN-UNTERKUNFT-chap12-016", "cause": "Même cause que S063-M01.", "ferme_quand": "S059 PASS, puis S1 joue l'instance sous p-sim5-m03" }
+    },
+    {
+      "id": "S063-M04", "chapitre": 12, "scope": "PAR_MA", "subject": "M04", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S063.P01", "S063.P02", "S063.P03", "S063.P04", "S063.N01", "S063.N02"],
+      "ist": {},
+      "delegue_ma": { "compte": "p-sim5-m04@josan-test.invalid", "raison": "Compte salarié, propriété exclusive de S1.", "ecrit_dans": "DEMANDES-MA.jsonl de cette branche" },
+      "blanc": { "id": "BLANC-TRAIN-UNTERKUNFT-chap12-017", "cause": "Même cause que S063-M01.", "ferme_quand": "S059 PASS, puis S1 joue l'instance sous p-sim5-m04" }
+    },
+    {
+      "id": "S063-M05", "chapitre": 12, "scope": "PAR_MA", "subject": "M05", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S063.P01", "S063.P02", "S063.P03", "S063.P04", "S063.N01", "S063.N02"],
+      "ist": {},
+      "delegue_ma": { "compte": "p-sim5-m05@josan-test.invalid", "raison": "Compte salarié, propriété exclusive de S1.", "ecrit_dans": "DEMANDES-MA.jsonl de cette branche" },
+      "blanc": { "id": "BLANC-TRAIN-UNTERKUNFT-chap12-018", "cause": "Même cause que S063-M01.", "ferme_quand": "S059 PASS, puis S1 joue l'instance sous p-sim5-m05" }
+    }
+  ],
+  "compteurs": { "instances": 18, "PASS": 0, "FAILED": 0, "BLOCKED_ENV": 13, "DELEGUE_MA": 5, "NOT_RUN": 0, "BLOCKED_CALENDAR": 0, "SOLL_TO_DECIDE": 0 },
+  "prochaine_action": "Dès que chapitre 6 (S027) est joué par S1 et que les Baustellen A/B/C deviennent actives (aktiveBaustellenNamen non vide) : reprendre S058 en premier (créer les 3 logements H-A/H-B/H-C au gabarit réel — capacité, adresse et conditions du formulaire — SANS inventer les champs non fixés par la fixture, cf. 03-FIXTURE-5-MA.json:housing[] pour capacité/dates/tarifs), puis S059 (Einquartieren M01..M05 par logement), S060 (Verträge & Zahlungen), S061 (dépend en plus de S040/S042/S047 — vérifier leur statut), S062 (Entscheidung), et relancer S063-M01..M05 via DEMANDES-MA.jsonl une fois S059 PASS."
+}
