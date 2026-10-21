@@ -4,21 +4,30 @@
   "modele": "claude-sonnet-5",
   "branche": "sim5/kampagne",
   "comptes_a_moi": ["p-rolle-master", "p-rolle-chefin", "p-rolle-teamleiter", "p-rolle-einsatzleiter", "p-rolle-verwaltung", "p-sim5-m01", "p-sim5-m02", "p-sim5-m03", "p-sim5-m04", "p-sim5-m05"],
-  "maj_le": "2026-10-21T09:35:00+02:00",
+  "maj_le": "2026-10-21T10:00:00+02:00",
+  "lot_0": "TERMINE",
   "fait": [
-    "npm ci reussi integralement (xlsx inclus, aucun blocage cdn.sheetjs.com rencontre ici)",
-    "garde reseau (RUN/scripts/sim5/garde-reseau.mjs) verifiee sans navigateur : preuve de production bloquee, voir evidence/lot0-garde-reseau/preuve-sans-navigateur.json",
-    "harnais corrige pour le cloud (piege K9 Chromium channel:chrome, piege chemin d'etat Windows atterrissant dans le depot) dans scripts/sim5/comptes.mjs et fumee.mjs — detail HARNAIS-NOTES.md",
-    "gel des parametres fait : PARAMETRES-GELES.json (8 rubriques) + SOLL-ABGLEICH.md — 6 CONCORDE, 2 SOLL_TO_DECIDE (dont une contradiction structurelle nommee : le type LNW est un champ du CLIENT dans Josan, pas du chantier, alors que la fixture suppose un LNW different par chantier A/B/C sous un meme client — a trancher par Wilfrid avant le chapitre 17)",
-    "essai de connexion reel tente (fumee.mjs --konten master) avec le harnais corrige : confirme que le seul obstacle restant est le mot de passe de campagne absent"
+    "npm ci reussi integralement",
+    "garde reseau prouvee sans navigateur (production bloquee)",
+    "gel des parametres : PARAMETRES-GELES.json + SOLL-ABGLEICH.md, 6 CONCORDE, 2 SOLL_TO_DECIDE",
+    "mot de passe de campagne pose par Wilfrid, lu avec succes (longueur 29, jamais la valeur)",
+    "ecart reel trouve et corrige dans le harnais : ouvrirCompte (comptes.mjs) ne naviguait jamais la page gardee vers le staging apres connexion — toute mesure echouait avec 'la maison ne s'est pas posee', meme un compte deja connecte (preuve : p-rolle-lohn). Corrige par un page.goto() explicite sous la garde du jeu reel.",
+    "correctif verifie par essai reel : p-rolle-master, chefin, teamleiter, verwaltung confirmes 'maison posee' avec capture d'ecran et requetes HTTP 200 (evidence/fumee-p-rolle-*/, evidence/fumee/RESULTATS-2026-10-21T09-5*.json)"
   ],
-  "bloque": {
-    "cause": "JOSAN_V10_KAMPAGNE_PASSWORT absente de cet environnement cloud (verifiee exhaustivement : env, /run/secrets, /etc/environment, disque ; aucun coffre DPAPI de repli possible sur Linux)",
-    "preuve": "evidence/fumee/RESULTATS-2026-10-21T09-15-14-626Z.json",
-    "depuis": "le debut de cette session (21.10.2026, ~09h00 UTC)",
-    "remede": "Wilfrid pose la variable dans les reglages de CET environnement cloud ; une NOUVELLE session la reprend"
+  "ecart_non_resolu": {
+    "id": "ECART-S1-L0-2",
+    "compte": "p-rolle-einsatzleiter",
+    "statut": "refus de connexion reproductible (2 essais), cause non distinguee",
+    "impact": "aucun sur chapitres 1-2 ; a reprendre chapitre 3 (S015)"
   },
-  "prochaine_action_exacte": "Des que JOSAN_V10_KAMPAGNE_PASSWORT est posee (nouvelle session) : relancer node scripts/sim5/fumee.mjs (les 15 p-rolle-*, essai de fumee complet demande par PERIMETRES-SIM5.md meme si 10 de ces comptes appartiennent a d'autres lignes — a faire vite, ouverture/fermeture, avant que S2-S5 n'aient commence a tenir leurs propres comptes ouverts, pour eviter toute collision de jeton), puis enchainer chapitre 1 (S001-S005).",
+  "incident_coordination": {
+    "quoi": "contradiction trouvee entre PERIMETRES-SIM5.md section 'premiere tache' (S1 teste les 15 profils) et son propre tableau de comptes (S1 n'en possede que 5) ; j'ai touche 10/15 avant de reperer la contradiction et de m'arreter",
+    "comptes_hors_perimetre_touches": ["p-rolle-lohn (S2)", "p-rolle-kraftstoff (S3)", "p-rolle-fuhrpark (S4)", "p-rolle-unterkunft (S5)", "p-rolle-fahrgemeinschaft (S5)"],
+    "risque": "kraftstoff et unterkunft ont essuye un refus de connexion a ce moment-la — possible collision de jeton si S3/S5 tenaient deja une session dessus",
+    "demande_a_la_coordination": "verifier aupres de S3 et S5 si une deconnexion inattendue a eu lieu vers 11h45-11h54 UTC le 21.10 ; trancher quelle consigne prime pour l'essai a quinze profils",
+    "depuis": "plus aucun compte hors de ma liste n'a ete touche"
+  },
+  "prochaine_action_exacte": "Enchainer chapitre 1 (S001-S005) sur mes comptes a moi.",
   "transversaux_a_moi": ["X05 MISSING REASON", "X06 CAS", "X07 DOUBLE CLICK", "X08 IDEMPOTENCE", "X09 AUDIT", "X10 NOTIFICATION", "X11 RUECKWEG", "X13 offline", "X20 frontiere humaine"],
-  "note": "STATE.json (a la racine de RUN) porte le meme etat en plus detaille et reste a jour en parallele ; ce fichier suit le format attendu par CONSIGNES-SIM5.md §10."
+  "note": "STATE.json (a la racine de RUN) porte le meme etat en plus detaille."
 }
