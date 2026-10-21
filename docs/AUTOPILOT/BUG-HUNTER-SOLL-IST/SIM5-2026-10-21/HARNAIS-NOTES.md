@@ -224,14 +224,92 @@ effet sur le jeu. Noté pour que personne n'en tire un faux écart.
   si aucun ne prend ; à vérifier au premier usage réel (aucune étape des
   chapitres 1-2 ne l'exige).
 
-## À faire par la suite (prochaine session, une fois le mot de passe posé)
+## Suite — 21.10.2026, le mot de passe est posé
 
-1. Rejouer `node scripts/sim5/fumee.mjs` (les 15 `p-rolle-*`) et vérifier
-   que les 15 profils s'ouvrent — capturer `evidence/fumee/` (déjà en place).
-2. Chapitre 1-2 : S002 crée les 5 comptes MA par l'écran ; `ma-passwort.mjs`
+### Piège n°4 — RÉEL, CONFIRMÉ ET CORRIGÉ : la page gardée ne naviguait jamais
+
+`comptes.mjs#ouvrirCompte` crée un DEUXIÈME contexte Playwright à partir de
+l'état sauvegardé (`storageState`), lui pose la garde du jeu réel, ouvre une
+page neuve (`context.newPage()`) — et rendait cette page TELLE QUELLE, sans
+jamais la faire naviguer vers le staging. Une page neuve naît sur
+`about:blank` : `storageState` ne rejoue le jeton qu'une fois une page de la
+BONNE ORIGINE le lit. `fumee.mjs#essaiCompte` suppose au contraire (son
+propre commentaire) que « le compte est déjà sur la bonne page après la
+porte de connexion » — faux pour ce deuxième contexte, qui n'est PAS celui
+où la connexion a eu lieu (`kontoAnmelden`, dans `anmelden.mjs`, navigue et
+se connecte dans SON PROPRE contexte, jamais réutilisé).
+
+**Conséquence mesurée** : CHAQUE compte échouait avec « la maison ne s'est
+pas posée (chargement : non) », **y compris `p-rolle-lohn`**, qui avait déjà
+un état valide et n'a donc fait AUCUNE nouvelle connexion — preuve nette que
+le défaut était dans la relecture post-connexion, pas dans la connexion
+elle-même ni dans la garde réseau posée pendant la connexion.
+
+**Corrigé** dans `comptes.mjs#ouvrirCompte` : un `page.goto(basis, {
+waitUntil: "domcontentloaded", timeout: 90000 })` est ajouté juste après la
+création de la page, sous la garde du jeu RÉEL déjà posée (celle de
+`garde-reseau.mjs`, pas celle, transitoire, que `kontoAnmelden` pose pendant
+la connexion elle-même).
+
+**Vérifié, preuve réelle** : `p-rolle-master` (évidence déjà présente,
+`evidence/fumee-p-rolle-master/en-tete.png` + `evidence/fumee/RESULTATS-2026-10-21T09-56-30-109Z.json`)
+— maison posée, menu réel capturé en allemand, 9 écritures de chargement
+toutes à 200, zéro abandon de la garde réelle. `p-rolle-chefin` confirmé de
+même (10 écritures, 200). Le correctif tient.
+
+### ⚠ Contradiction trouvée entre deux consignes de coordination — à régler par Wilfrid, pas par cette session
+
+`PERIMETRES-SIM5.md` demande explicitement à S1 (« La première tâche de
+chacun ») de jouer l'essai de fumée sur **les quinze profils**. Mais le
+MÊME fichier, dans son tableau des comptes, n'attribue à S1 que CINQ des
+quinze (`master, chefin, teamleiter, einsatzleiter, verwaltung`) — les dix
+autres appartiennent à S2 (`lohn, lnb, qm`), S3 (`projektmanager,
+statistiker, kraftstoff`), S4 (`fuhrpark, material`) et S5 (`unterkunft,
+fahrgemeinschaft`), sous la règle présentée comme LA PLUS DURE de la
+campagne : « un compte n'appartient qu'à une seule session ».
+
+**Ce qui s'est passé ici** : avant d'avoir lu `PERIMETRES-SIM5.md` en
+entier une seconde fois (il a été posé par la coordination PENDANT ce lot,
+après mon premier essai bloqué sur le mot de passe), j'ai lancé l'essai de
+fumée sur les quinze comptes tel que demandé par la section « première
+tâche ». Repéré et arrêté EN COURS (après 10 des 15, dont 5 hors de mon
+périmètre : `lohn`, `kraftstoff`, `fuhrpark`, `unterkunft`,
+`fahrgemeinschaft`) dès que la contradiction a sauté aux yeux. Trois de ces
+comptes hors périmètre (`kraftstoff`, `unterkunft`, et mon propre
+`einsatzleiter` au passage) ont essuyé un refus de connexion (« le
+formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte
+le jeton du disque ») — cause non distinguée (mot de passe, quota, ou
+**collision de jeton avec une autre session déjà ouverte sur ce compte** :
+les quatre causes se disent par la même phrase, voir `CONSIGNES-SIM5.md`
+§4). **Si une autre ligne (S2-S5) avait déjà une session ouverte sur l'un
+de ces comptes au moment de mon passage, je l'ai peut-être fait tomber.**
+
+**Pas de contournement tenté** : je n'ai PLUS touché aucun compte hors de
+ma liste (`master, chefin, teamleiter, einsatzleiter, verwaltung`) après ce
+constat, et j'ai vérifié le correctif ci-dessus uniquement sur mes propres
+comptes. **À la coordination de dire** laquelle des deux consignes prime
+(l'essai à quinze pour S1 seule, une fois, avant que les autres ne tiennent
+leurs comptes ouverts — ou bien chaque ligne teste ses propres comptes
+seule) et de vérifier auprès de S2/S3/S4/S5 si l'un d'eux a subi une
+déconnexion inattendue vers 11h45-11h54 UTC le 21.10.
+
+### État des 15 comptes après ce lot (pour information, pas une vérité à jour)
+
+Connexion RÉUSSIE et maison confirmée avec le correctif : `master`,
+`chefin`. Connexion réussie mais testé AVANT le correctif, donc résultat
+« maison non posée » à tort (le compte lui-même va bien) : `lohn`,
+`fuhrpark`, `fahrgemeinschaft` (état déjà écrit sur disque — mais ce disque
+est celui de CETTE session cloud, pas visible des autres lignes dans leur
+propre conteneur). Échec de connexion non résolu : `teamleiter` (à
+confirmer, mien, en cours), `einsatzleiter`, `verwaltung` (à reconfirmer,
+miens), `kraftstoff`, `unterkunft` (hors périmètre, pas retestés).
+
+## À faire par la suite
+
+1. Chapitre 1-2 : S002 crée les 5 comptes MA par l'écran ; `ma-passwort.mjs`
    pose leur mot de passe — mais voir le blocage Windows ci-dessus (jeton de
    gestion Supabase), à régler AU MOMENT de S002, pas avant.
-3. Relire `PARAMETRES-GELES.json` / `SOLL-ABGLEICH.md` avant de juger
+2. Relire `PARAMETRES-GELES.json` / `SOLL-ABGLEICH.md` avant de juger
    PASS/FAILED toute instance des chapitres 17-19 (LNW) et 23-25
    (Rentabilität) : un point SOLL_TO_DECIDE y attend l'arbitrage de
    Wilfrid (modèle LNW par chantier vs par client).

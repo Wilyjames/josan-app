@@ -62,6 +62,69 @@ l'ordre du jour écarte.
 > porté par la ligne de mesure S1, qui le joue à l'écran : il n'appartient à
 > aucun correcteur.
 
+## 0 ter. Le journal des bascules — à relire avant de clore un chapitre
+
+Une autre fenêtre déploie l'application pendant que nous mesurons. **Chaque
+fichier de mesure porte son `build_servi`, lu sur la page** : c'est ce qui
+distingue une mesure valide d'une mesure prise à cheval sur deux codes.
+
+| Heure (Berlin) | Build servi | Commit | Ce qui change |
+|---|---|---|---|
+| 21.10, 05 h 51 | `index-BvEHn-A8.js` | `185da26c5` | clause 552 : Material dans la Schicht du Mitarbeiter, « 200 ARB » devient « 200 HELFER » |
+| 21.10, 11 h 24 | `index-C4T0R-zg.js` | `263e32aa0` | clause 553 : l'empreinte de la fonction se compare par code, les confirmations Helfer ne se relisent plus « geändert » |
+| 21.10, **~12 h 40 annoncée** | `index-CpZ1VDes.js` | `95034b32a` | clause 554, voir ci-dessous |
+
+**⚠ La bascule de ~12 h 40 touche trois choses que nous mesurons :**
+
+1. **La ligne Material change de forme** dans la Schicht du Mitarbeiter et dans
+   le texte WhatsApp : désormais « Warnkegel 3 Stück, Vorhaltung (LKW 7) », les
+   lignes séparées par « ; ». Concerne le chapitre 14 et tout écran de Schicht
+   vu par un salarié. Une forme relevée avant 12 h 40 n'est plus la forme
+   attendue après.
+2. **Une Sollbesetzung enregistrée sous un ancien sigle ne peint plus la Schicht
+   incomplète.** Concerne le chapitre 6. Nos cinq salariés jouent `150 SA`,
+   `100 SI`, `250 BE`, `300 SAS` et `400 ATWS B` — pas `200` — donc l'effet
+   devrait nous épargner ; vérifie-le plutôt que de le supposer.
+3. **Le Gewinn par Baustelle peut baisser** si une Pauschale du Kostenmodell
+   porte un ancien sigle : elle s'applique de nouveau. Concerne le chapitre 25
+   et les oracles de rentabilité. **Si un montant de rentabilité change entre
+   deux lectures sans qu'aucun geste ne l'explique, regarde d'abord le
+   `build_servi` avant d'écrire un écart.**
+
+**Que faire d'un chapitre qui enjambe une bascule :** il se rejoue. Ne le ferme
+pas, note le blanc avec sa cause (`bascule <heure>, build <ancien> → <nouveau>`)
+et reprends-le sur le build stable. Après chaque bascule, la coordination fond
+la nouvelle tête dans `sim5/kampagne` : `git fetch origin && git merge
+origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
+
+## 0 bis. Les décisions de Wilfrid, déjà tranchées
+
+Elles priment sur toute lecture du contrat qui dirait autre chose, et elles sont
+réversibles d'un mot de lui. Une contradiction nouvelle ne s'arbitre pas ici :
+elle se rend en `SOLL_TO_DECIDE`, avec les deux textes cités.
+
+**Le modèle LNW — tranché le 21.10 vers 12 h 40, lecture (b).** Le scénario veut
+trois comportements par chantier — A en LNW numérique, B en scan papier signé,
+C contesté puis corrigé — alors que les trois sont chez **un même client** et
+que, dans Josan, le type de LNW est un champ **du client**
+(`lnwTypFuerKunde`, `src/lib/kunden.js`), pas du chantier.
+
+Mot de Wilfrid : « un seul client, un seul type de LNW, et le scan papier de B
+comme choix manuel à l'envoi ».
+
+Donc : **une seule fiche client `KUNDE-MUSTER`, un seul `lnwTyp`**, et aucune
+fiche client supplémentaire créée pour arranger le scénario. Le chantier A joue
+le gabarit numérique proposé. Le chantier B joue **le refus du gabarit à
+l'envoi** et le dépôt d'un scan signé : c'est un geste humain, indépendant du
+champ `lnwTyp`, et c'est lui qu'on éprouve. Le chantier C joue le gabarit
+numérique, sa contestation et sa version corrigée.
+
+La ligne qui mesure le chapitre 17 ne compte donc **pas** comme un écart le fait
+que le type ne diverge pas par chantier : c'est la décision. En revanche, si
+l'envoi n'offre **aucun** moyen de refuser le gabarit et de déposer un scan à la
+place, c'est un vrai écart — et c'est exactement ce que cette décision met à
+l'épreuve.
+
 ## 1. Se poser
 
 ```
@@ -262,6 +325,26 @@ Une session cloud **ne peut pas écrire à la fenêtre de Wilfrid**. Git est le 
 canal : commite et pousse **après chaque chapitre ou chaque correction**, sur **ta
 branche à toi** (`PERIMETRES-SIM5.md`), jamais sur celle d'une autre, jamais sur
 `bugs947/integration`.
+
+> **⚠ Deux pièges de branche, mesurés le 21.10 — lis-les avant ton premier push.**
+>
+> **Le correctif du harnais ne vit que sur `sim5/kampagne`.** S1 a trouvé que
+> `ouvrirCompte` (`RUN/scripts/sim5/comptes.mjs`) ouvrait un second contexte
+> Playwright et rendait sa page **sans jamais la faire naviguer vers le
+> staging** : une page neuve naît vide, et le jeton de `storageState` ne rejoue
+> qu'une fois qu'une page de la bonne origine l'a lu. Conséquence : **tous** les
+> comptes échouaient en « la maison ne s'est pas posée », y compris un compte
+> déjà connecté. Corrigé par un `page.goto(basis)` explicite, sous la garde déjà
+> posée. **Si tu mesures 0 compte ouvert sur 3, c'est probablement cela, pas un
+> quota ni la garde réseau** : `git fetch origin && git merge origin/sim5/kampagne`,
+> et vérifie que `comptes.mjs` contient bien ce `goto`.
+>
+> **Ta branche existe peut-être déjà, écrite par ta jumelle de ce matin.** Si ton
+> push est refusé en *non-fast-forward*, **ne force jamais** : son état porte des
+> mesures et des constats que personne d'autre n'a.
+> `git fetch origin && git merge --no-edit origin/<ta branche>`, résous, pousse.
+> Et en cas de conflit sur un fichier qui n'est pas à toi — `STATE.json`
+> appartient à S1 seule — prends sa version et mets ta note ailleurs.
 
 Tiens à jour `RUN/etat/<ta ligne>.json` : ce qui est fait, ce qui est bloqué et
 pourquoi, **la prochaine action exacte**. Une reprise part de là ; elle ne
