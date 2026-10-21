@@ -10,13 +10,13 @@
     "sans_effet_sur_mes_verdicts": "Rien de ce que j'ai rendu ne dépend du modèle : les 56 valeurs de S4 ont été rejouées par exécution, les identifiants et assertions comparés par script, et l'essai de fumée joué à l'écran."
   },
   "role": "relecture adverse des mesures des autres lignes, et reproduction indépendante de chaque écart déclaré (CONFIRMÉ / RÉFUTÉ / NON_REPRODUIT / REQUALIFIÉ). Ne corrige aucun code, ne bâtit pas le monde.",
-  "branche": "sim5/mesure-s2",
+  "branche": "sim5/mesure-s2 (matin) ; sim5-s2-reprise-21-10 (reprise du soir, repartie de sim5/mesure-s2, fusionnée avec origin/sim5/korrektur-o6)",
   "comptes": [
     "p-rolle-lohn",
     "p-rolle-lnb",
     "p-rolle-qm"
   ],
-  "maj_le": "2026-10-21T12:35:00+02:00",
+  "maj_le": "2026-10-21T22:05:00+02:00",
   "deux_sessions_S2_fusionnees": {
     "quoi": "Cette ligne a eu deux sessions qui ont travaillé en parallèle sans le savoir : celle du matin (« la jumelle », arrêtée sur ordre de Wilfrid, commit 9352fad0f) et celle-ci (la reprise, commits df5bc7b70 et suivants). Les deux ont poussé sur sim5/mesure-s2.",
     "ce_que_j_ai_fait_du_sien": "Tout conservé, rien écrasé : sa GRILLE-RELECTURE.md (que je n'ai qu'augmentée d'une section 3), sa revue de S5, sa vérification du SOLL_TO_DECIDE lnwTyp contre src/lib/kunden.js, son BLANCS.jsonl et son rapport d'échec 0/3. Son rapport d'échec est même devenu une pièce centrale de mon verdict.",
@@ -40,12 +40,32 @@
     "Vérifié que mes trois sessions ont survécu au passage de S1-bis sur mes comptes : comptes.mjs --pruefen rend « jeton encore valide » pour les trois. Aucun dégât."
   ],
   "verdicts_rendus": {
-    "ecarts_metier_reproduits": 0,
-    "pourquoi_zero": "Aucune ligne n'a encore déclaré un seul écart : il n'existe au 21.10 12 h 32 aucun objet portant un champ repro sur les cinq branches de mesure. S3 = 24 blancs, S5 = 30 blancs, S4 = 56 oracles au niveau ENGINE (qui ne ferme aucune étape d'écran), S1 = aucun RUN/ist/kapitel-NN.json. La porte que je tiens n'a encore rien à laisser passer.",
-    "affirmations_contre_verifiees": 1,
-    "omissions_relevees": 11,
-    "blancs_fermes": 1,
-    "omissions_fermees_par_la_ligne_relue": 2
+    "etat_du_matin_12h35": {
+      "ecarts_metier_reproduits": 0,
+      "affirmations_contre_verifiees": 1,
+      "omissions_relevees": 11,
+      "blancs_fermes": 1,
+      "omissions_fermees_par_la_ligne_relue": 2
+    },
+    "reprise_du_soir_22h05": {
+      "kapitel-01_S1": {
+        "instances_relues": 17,
+        "BESTATIGT": 15,
+        "NICHT_GESTUTZT": 2,
+        "detail": "S002-M01 et S002-M05, marqués PASS par S1, ne tiennent pas le pass_rule écrit dans le contrat pour l'étape S002 elle-même (toutes les assertions requises prouvées au niveau déclaré ; NON TESTÉ n'est jamais PASS) : S002.N01 (negative_guard, required) vaut null sur les 5 instances M01..M05 du chapitre — jamais fermé — et S002.N02 (negative_guard, required) vaut true sans aucune preuve pour M01/M05. P01 et P02 restent, eux, confirmés indépendamment (image + journal rouverts). Détail : RUN/ist/gegenprobe-kapitel-01.json.",
+        "chiffre_17_instances_verifie": "recompté directement dans paket/02-SOLL-144-ETAPES.json (S001..S005, scope COMMUN×2 + PAR_MA×3×5 = 17), pas recopié de la note de S1."
+      },
+      "correcteurs": {
+        "O6": "TIENT — commit 9e2603f18 fusionné réellement dans mon arbre (pas lu seul) ; rouge rejoué moi-même sur les sources d'avant (21 failed/1 passed, même erreur), vert rejoué après (22/22), 3 bancs i18n maison + voisins unterkunft (80/1092) et fuhrpark (51/595) rejoués identiques aux chiffres cités. Gate Sweep complet non rejoué (budget) : BLANC-S2-korrektur-001.",
+        "O1": "TIENT pour X12-PERSIST-01/X14-ACCOUNT-02 (App.jsx:3089 relu mot pour mot, test copié et rejoué : 6/6) et pour le routage X14-ACCOUNT-01 vers O2 (storage.js seul écrivain spiegel:/spiegelstand:, confirmé par grep ; AuthGate.jsx n'y touche pas). UNPRÜFBAR pour le détail du rouge X14-01 lui-même : fichier de test introuvable dans tout le dépôt, seule sa sortie capturée existe — BLANC-S2-korrektur-003.",
+        "O3": "TIENT — deux-lectures.mjs (niveau ENGINE, TZ réelle) copié hors dépôt et rejoué : sortie identique octet pour octet au mesure.txt commité. Remarque annexe sur le banc G2 non localisée : BLANC-S2-korrektur-002.",
+        "traductions_douteuses_d_O6": "relayées telles quelles pour Wilfrid dans RUN/ist/gegenprobe-korrekturen.json (turc, polonais, 'Budget gesamt: offen') — non jugées, langues que je ne parle pas.",
+        "detail": "RUN/ist/gegenprobe-korrekturen.json"
+      },
+      "essai_de_fumee": "non rejoué cette nuit : toute la contre-épreuve de ce soir s'est faite sur pièces (fichiers, images, journaux) et au moteur (merge réel + vitest, script deux-lectures.mjs), sans qu'aucune vérification à l'écran de mes propres portes (lohn/lnb/qm) ne soit nécessaire pour trancher — donc pas d'ouverture de compte cette nuit, conformément à 'si et seulement si'.",
+      "blancs_ajoutes_cette_nuit": ["BLANC-S2-chap1-001", "BLANC-S2-korrektur-001", "BLANC-S2-korrektur-002", "BLANC-S2-korrektur-003"],
+      "commits": ["409e6074a (gegenprobe-kapitel-01.json)", "6d704f02c (gegenprobe-korrekturen.json + BLANCS.jsonl)", "4f89391b9 (merge korrektur-o6, poussé avec le premier commit de verdict)"]
+    }
   },
   "bloque": false,
   "pourquoi_pas_bloque": "Mes trois comptes s'ouvrent et ma moitié relecture tourne. Je ne suis pas bloquée, j'attends de la matière : c'est l'état normal de la contre-épreuve tant que le monde n'est pas bâti.",
@@ -60,9 +80,13 @@
     "AUCUNE ligne ne doit lancer fumee.mjs sans --konten : son en-tête d'usage dit encore « node fumee.mjs (les 15 p-rolle-*) », ce qui contredit la décision du 21.10 12 h 30. C'est ce parcours des quinze qui a, selon toute vraisemblance, volé le jeton de p-rolle-lohn à la jumelle. Le défaut est dans l'en-tête du script, pas chez S1 qui l'a suivi.",
     "La mise en garde de collision de COORDINATION.md est incomplète : elle nomme kraftstoff (6) et unterkunft (8) et omet lohn (3, à moi), fuhrpark (7, S4), fahrgemeinschaft (9, S5) et projektmanager (10, S3), tous dans le même préfixe de dix.",
     "Cette ligne de mesure tourne sur claude-opus-5 alors que RUN.md lui assigne claude-sonnet-5 (la clause dure « jamais 5.5 » est respectée).",
-    "Deux sessions S2 ont poussé sur la même branche dans la même heure. Rien n'est perdu — j'ai tout fusionné — mais la coordination voudra s'assurer que les quatre autres lignes n'ont pas, elles aussi, une session fantôme encore vivante."
+    "Deux sessions S2 ont poussé sur la même branche dans la même heure. Rien n'est perdu — j'ai tout fusionné — mais la coordination voudra s'assurer que les quatre autres lignes n'ont pas, elles aussi, une session fantôme encore vivante.",
+    "REPRISE DU SOIR (22 h 05) — Les 2 PASS de kapitel-01.json (S002-M01, S002-M05) ne tiennent pas le pass_rule écrit par le contrat pour l'étape S002 elle-même : une garde négative requise (S002.N01) n'est fermée sur AUCUNE des 5 instances M01..M05 du chapitre, et une seconde (S002.N02) n'a aucune preuve au niveau requis. Ce n'est pas un défaut de Josan, c'est un classement de campagne à corriger (requalifier hors PASS, ou faire trancher formellement l'inapplicabilité par la coordination). Détail et ce qui tient réellement (P01/P02) : RUN/ist/gegenprobe-kapitel-01.json.",
+    "Les blancs embarqués dans les instances de kapitel-01.json (S001.P02/N01, S003 entier, S004-M01 onboarding, S005×5) n'avaient jamais été promus dans RUN/BLANCS.jsonl comme la doctrine du 21.10 (GRILLE-RELECTURE.md §2) le demande — fait cette nuit (BLANC-S2-chap1-001).",
+    "O6, O1 et O3 ont chacune été vérifiées par rejeu réel (pas lecture de commit) et TIENNENT. Un seul rejeu est resté impossible : le test propre à ABW-X14-ACCOUNT-01 (cité par O1) n'existe dans aucune branche du dépôt, seule sa sortie capturée l'est — à charge de S5 (qui l'a écrit) ou d'une session O1 future de le recommitter.",
+    "Traductions marquées douteuses par O6 (turc, polonais, 'Budget gesamt: offen') à faire trancher par quelqu'un qui parle ces langues — relayées sans jugement dans RUN/ist/gegenprobe-korrekturen.json."
   ],
-  "prochaine_action_exacte": "1) git fetch origin 'refs/heads/sim5/*' toutes les quelques minutes et comparer les têtes aux dernières connues (kampagne d295bf471, s3 ab658858e, s4 c287bf9a4, s5 44e9b1f34). 2) Dès qu'un RUN/ist/kapitel-NN.json ou tout fichier de mesure portant un PASS apparaît : l'ouvrir lui-même (jamais le résumé de l'état), le passer aux sections 0-3 de RUN/GRILLE-RELECTURE.md puis à sa section de chapitre, ouvrir chaque fichier de preuve cité pour vérifier qu'il existe, n'est pas vide, est bien du niveau BROWSER_STAGING, a été pris sous le profil du chemin source et relu après rechargement — et écrire RUN/ist/omissions-kapitel-NN.json. 3) Dès qu'un écart portant un champ repro apparaît : le rejouer à l'écran du staging À PARTIR DU SEUL champ repro, de l'affirmation et du contrat, sans lire le raisonnement de celui qui l'a trouvé, sous celui de mes trois comptes que le chemin source désigne ; preuve sous RUN/evidence/<abw>/contre/ ; verdict dans RUN/ist/contre-kapitel-NN.json. Si l'écran exigé n'est pas sous un de mes trois comptes : ligne dans RUN/DEMANDES-MA.jsonl, pousser, passer au suivant. 4) Avant toute connexion, vérifier qu'aucune autre ligne n'est en train de se connecter, et espacer : c'est la leçon du 0/3 de la jumelle. 5) Relire le build servi (curl sur le staging, grep index-*.js) avant chaque campagne de relecture : la fenêtre voisine a annoncé une bascule d'ici ~13 h 30 ; un fichier de mesure qui enjambe une bascule se rejoue.",
+  "prochaine_action_exacte": "TERMINÉ pour cette session (pas de veille, sur instruction). Pour la ligne S2 qui reprendra : 1) lire RUN/ist/gegenprobe-kapitel-01.json et RUN/ist/gegenprobe-korrekturen.json avant toute nouvelle relecture, pour ne pas rejouer ce qui l'est déjà. 2) Dès qu'un nouveau RUN/ist/kapitel-NN.json apparaît (chapitre 2 et suivants) : même méthode — ouvrir chaque preuve, vérifier le pass_rule et evidence_level_rule DU STEP LUI-MÊME dans paket/02-SOLL-144-ETAPES.json avant de valider un PASS, jamais seulement le résumé. 3) Fermer les 4 blancs ajoutés cette nuit dès que leur condition de fermeture est remplie (BLANC-S2-chap1-001 : S1 joue S002.N01 ; BLANC-S2-korrektur-001/002/003 : rejeux restants). 4) Continuer à fusionner kampagne avant chaque reprise (leçon du matin, toujours valable).",
   "ce_que_je_ne_fais_jamais": [
     "ouvrir un compte qui n'est pas p-rolle-lohn, p-rolle-lnb ou p-rolle-qm — y compris un p-sim5-m0*, y compris une seconde, y compris pour vérifier",
     "lancer fumee.mjs sans --konten",
