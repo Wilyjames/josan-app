@@ -7,22 +7,42 @@
   "modeles": { "mesure": "claude-sonnet-5", "correction": "claude-opus-5" },
   "soll_recalcul": { "oracles": 56, "concordants": 56, "fautes_fixture": 0 },
   "lots": {
-    "0": "BLOQUE", "1": "A_FAIRE", "2": "A_FAIRE", "3": "A_FAIRE", "4": "A_FAIRE", "5": "A_FAIRE", "6": "A_FAIRE",
+    "0": "FAIT", "1": "PARTIEL (chapitre 1 : 2 PASS/6 BLOCKED_ENV/9 NOT_RUN sur 17 ; chapitre 2 : 0 PASS/5 BLOCKED_ENV/7 NOT_RUN sur 12 — voir ist/kapitel-01.json, ist/kapitel-02.json)", "2": "A_FAIRE", "3": "A_FAIRE", "4": "A_FAIRE", "5": "A_FAIRE", "6": "A_FAIRE",
     "7": "A_FAIRE", "8": "A_FAIRE", "9": "A_FAIRE", "10": "A_FAIRE", "11": "A_FAIRE", "12": "A_FAIRE", "13": "A_FAIRE"
   },
   "lot0_detail": {
     "npm_ci": "FAIT — reussi integralement, xlsx inclus (le blocage cdn.sheetjs.com annonce ne s'est pas produit dans cet environnement)",
     "garde_reseau": "FAIT ET PROUVEE — evidence/lot0-garde-reseau/preuve-sans-navigateur.json : 163 passees, 46 bloquees sur 209, requete volontaire vers la production BLOQUEE",
-    "harnais_corrige": "FAIT — scripts/sim5/comptes.mjs et fumee.mjs : chromium.launch bascule sur executablePath (resoudreCheminChromium) au lieu de channel:'chrome' (piege K9 cloud, confirme ici) ; SIM5_STATE_DIR bascule sur homedir()/JosanV10/sim5-state hors win32 (le chemin Windows litteral atterrissait DANS le depot sur un POSIX). Detail : HARNAIS-NOTES.md",
+    "harnais_corrige": "FAIT, DEUX CORRECTIFS REELS — (1) chromium.launch bascule sur executablePath (resoudreCheminChromium) au lieu de channel:'chrome', piege K9 cloud ; (2) SIM5_STATE_DIR bascule sur homedir()/JosanV10/sim5-state hors win32 (le chemin Windows litteral atterrissait DANS le depot sur un POSIX) ; (3) ouvrirCompte navigue desormais la page gardee vers le staging (page.goto) avant de chercher la maison — SANS cela, CHAQUE compte echouait avec « la maison ne s'est pas posee », meme un compte deja connecte (preuve nette : p-rolle-lohn, deja connecte, echouait pareil). Les trois corrections sont verifiees par un essai reel : p-rolle-master, chefin, teamleiter, verwaltung confirmes « maison posee » avec capture d'ecran et requetes 200. Detail complet : HARNAIS-NOTES.md",
     "gel_parametres": "FAIT — PARAMETRES-GELES.json (8 rubriques) et SOLL-ABGLEICH.md : 6 CONCORDE, 2 SOLL_TO_DECIDE (Rentabilitaet/LNW lies, et le modele LNW par chantier vs par client — contradiction structurelle nommee, a trancher par Wilfrid avant le chapitre 17)",
-    "essai_fumee": "BLOQUE_ENV — une tentative reelle (node scripts/sim5/fumee.mjs --konten master) a confirme, jusqu'au bout du harnais corrige, que le seul obstacle restant est l'absence de JOSAN_V10_KAMPAGNE_PASSWORT sur ce poste (aucun coffre DPAPI non plus, Linux). Preuve : evidence/fumee/RESULTATS-2026-10-21T09-15-14-626Z.json. Conforme a l'instruction de la mission : arret ici, rien contourne."
+    "essai_fumee": "PARTIEL, SUR MES SEULS COMPTES (S1) — 4/5 reussis (master, chefin, teamleiter, verwaltung : maison posee, preuve BROWSER_STAGING). 1/5 echoue de facon reproductible (einsatzleiter, voir ecarts). Les 10 autres p-rolle-* (hors de mon perimetre S1 par PERIMETRES-SIM5.md) n'ont PAS ete retestes apres le correctif : voir le blocage ci-dessous sur la contradiction de consigne."
   },
-  "blocage_actuel": {
-    "code": "JOSAN_V10_KAMPAGNE_PASSWORT_ABSENTE",
-    "description": "La variable d'environnement JOSAN_V10_KAMPAGNE_PASSWORT (mot de passe des 15 comptes de role et, apres S002, des 5 comptes MA) n'est pas posee dans cet environnement cloud. Verifie exhaustivement (env, /run/secrets, /etc/environment, recherche disque) : absente, pas une erreur de lecture. Aucun coffre DPAPI de repli n'existe sur un poste Linux. Conformement a l'instruction de la mission, la session s'arrete ici plutot que de contourner.",
-    "remede": "Wilfrid pose JOSAN_V10_KAMPAGNE_PASSWORT dans les reglages de CET environnement cloud (menu de l'environnement, variable d'environnement ou secrets reseau). Une NOUVELLE session cloud la reprendra (une session deja demarree ne la relit pas en cours de route).",
-    "non_bloque": "Tout ce qui ne depend pas de la connexion a l'ecran a ete fait au lot 0 (voir lot0_detail) : npm ci, garde reseau prouvee, harnais corrige pour Linux, gel des parametres complet."
+  "ecarts_lot0": [
+    {
+      "id": "ECART-S1-L0-1",
+      "titre": "ouvrirCompte ne naviguait jamais la page gardee vers le staging",
+      "statut": "CORRIGE_DANS_LE_HARNAIS",
+      "fichier": "RUN/scripts/sim5/comptes.mjs (hors perimetre applicatif, harnais de mesure seulement — pas une correction d'app)",
+      "impact": "bloquait TOUT essai de connexion au jeu reel, independamment du mot de passe ou de la garde",
+      "preuve": "evidence/fumee/RESULTATS-2026-10-21T09-56-30-109Z.json + evidence/fumee-p-rolle-master/en-tete.png"
+    },
+    {
+      "id": "ECART-S1-L0-2",
+      "titre": "p-rolle-einsatzleiter refuse la connexion de facon reproductible",
+      "statut": "NOMME_NON_RESOLU",
+      "cause_distinguee": false,
+      "detail": "Deux essais independants (avant et apres le correctif ci-dessus), meme refus exact : « le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque », un seul POST /auth/v1/token bloque par la garde de connexion (comportement normal, pas distinctif). Les 4 autres comptes de role de S1 reussissent avec le MEME mot de passe : pas une cause de mot de passe generale. Les quatre causes possibles (mot de passe refuse pour CE compte precis, adresse inconnue/compte non cree sur le staging, quota de securite, fenetre trop pressee) ne sont pas distinguees par le bandeau d'erreur, qui n'a affiche aucun texte nouveau capte.",
+      "impact": "Aucun impact sur les chapitres 1-2 (S001-S009) : aucune de leurs actions ne requiert specifiquement Einsatzleitung. Impact a partir du chapitre 3 (S015 notamment).",
+      "repro": "node scripts/sim5/fumee.mjs --konten einsatzleiter, deux fois de suite, sur le staging en ligne, compte jamais connecte au depart.",
+      "a_faire": "Ne pas re-essayer a repetition (risque de quota de securite auto-realisateur). A reprendre au chapitre 3 avec plus de marge (capture de pleine page si echec, lecture du bandeau .jg-err meme vide)."
+    }
+  ],
+  "coordination": {
+    "contradiction_trouvee": "PERIMETRES-SIM5.md demande a S1, dans « La premiere tache de chacun », l'essai de fumee sur les QUINZE profils — mais le MEME fichier n'attribue a S1 que CINQ comptes (master, chefin, teamleiter, einsatzleiter, verwaltung) dans son tableau, les dix autres appartenant a S2/S3/S4/S5 sous la regle presentee comme la plus dure de la campagne (« un compte n'appartient qu'a une seule session »). Avant de reperer la contradiction, l'essai de fumee a touche 10/15 comptes, dont 5 hors de mon perimetre (lohn, kraftstoff, fuhrpark, unterkunft, fahrgemeinschaft). Arrete des que vu. Trois comptes (kraftstoff, unterkunft, et mon propre einsatzleiter) ont essuye un refus de connexion dont la cause n'est pas distinguee — POSSIBLE collision de jeton si une autre ligne tenait deja une session sur kraftstoff ou unterkunft au meme moment (vers 11h45-11h54 UTC le 21.10). Detail complet : HARNAIS-NOTES.md.",
+    "a_verifier_par_la_coordination": "Demander a S3 (kraftstoff) et S5 (unterkunft) s'ils ont subi une deconnexion inattendue vers 11h45-11h54 UTC le 21.10 ; trancher laquelle des deux consignes prime pour l'essai de fumee a quinze profils.",
+    "non_recidive": "Apres ce constat, plus aucun compte hors de ma liste (master, chefin, teamleiter, einsatzleiter, verwaltung + les 5 p-sim5-m0X) n'a ete touche."
   },
   "deploiements": [],
-  "prochaine_action": "BLOQUE sur JOSAN_V10_KAMPAGNE_PASSWORT. Des que posee par Wilfrid, dans une NOUVELLE session : verifier la variable (longueur seule, jamais la valeur), relancer node scripts/sim5/fumee.mjs (les 15 p-rolle-*) pour l'essai de fumee complet, puis enchainer lot 1 (chapitres 1-2, S001-S009)."
+  "chapitre_2_resume": "Joue le 21.10 soir sous build index-DDW1eYaE.js (clause 555, inchange). 0 PASS, 5 BLOCKED_ENV (S008, compte p-rolle-lohn hors perimetre S1), 7 NOT_RUN (S006 x5 + S007 + S009, chacun avec 2-3 assertions sur 4 prouvees a l'ecran), 0 FAILED sur 12 instances. Semeur : le client KUNDE-MUSTER (chantiers A/B/C, chapitre 5+) N'EXISTAIT PAS sur le staging — CREE (type FWD, persistance verifiee). Combinaison 302 (double-metier de C) confirmee active. Erreur de resolution de PLAN-DE-JEU.md trouvee (S007/S009 doivent se jouer sous master, pas verwaltung : Kombinationen est gardee par DARF_RECHTE_AENDERN). Detail : ist/kapitel-02.json, BLANCS.jsonl (6 nouvelles entrees), WELT-SIM5.json (kunden, combinaisons).",
+  "prochaine_action": "Chapitre 3 (S010-S022, lot 2 : documents/Nachweise/formations/PSA) sur mes comptes a moi. p-rolle-einsatzleiter et la connexion reelle de M02/M03/M04 restent a reprendre (voir etat/S1.json)."
 }

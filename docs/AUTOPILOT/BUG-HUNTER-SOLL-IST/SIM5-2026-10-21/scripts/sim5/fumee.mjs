@@ -74,8 +74,20 @@ async function main(argv) {
   const arg = (n, d = null) => { const i = argv.indexOf(`--${n}`); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[i + 1] : d; };
   const flag = (n) => argv.includes(`--${n}`);
   const spec = arg("konten");
+  // GARDE DE LIGNE (coordination du 21.10 ~12 h 30, PERIMETRES-SIM5.md) :
+  // « l'essai de fumee se joue PAR LIGNE, sur ses seuls comptes ; personne ne
+  // verifie les comptes d'une autre ligne, ni vite fait, ni juste pour voir. »
+  // Ce script ouvrait les QUINZE profils quand on l'appelait sans argument, et
+  // deux sessions s'y sont fait prendre le meme jour : le defaut par defaut
+  // etait de sortir de son perimetre. Il faut desormais nommer ses comptes.
+  // `--alle-quinze` reste possible, mais il faut l'ecrire exprès.
+  if (!spec && !flag("alle-quinze")) {
+    console.error("fumee.mjs : nomme tes comptes — « --konten master,chefin,… » (PERIMETRES-SIM5.md : ta ligne, tes comptes, et aucun autre).");
+    console.error("            Les quinze profils d'un coup ne sont plus le defaut : « --alle-quinze » si la coordination te le demande nommement.");
+    return 2;
+  }
   const konten = spec
-    ? spec.split(",").map((s) => s.trim()).filter(Boolean).map((s) => (s.startsWith("p-rolle-") ? s : `p-rolle-${s}`))
+    ? spec.split(",").map((s) => s.trim()).filter(Boolean).map((s) => (s.startsWith("p-rolle-") || s.startsWith("p-sim5-") ? s : `p-rolle-${s}`))
     : [...COMPTES_ROLLE];
   const hotes = supabaseHosts();
   console.log(`essai de fumée · ${konten.length} compte(s) · staging ${STAGING} · Supabase staging ${hotes.staging.slice(0, 6)}…`);

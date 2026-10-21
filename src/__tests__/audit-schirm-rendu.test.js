@@ -251,7 +251,7 @@ const HOTES = {
   "kraftstoff/LeitstandRueckzahlungen": ["lt", () => useLeitstand({ bearbeiter: "Wilfrid", rolle: "kraftstoff" })],
   "kraftstoff/LeitstandZuordnung": ["lt", () => useLeitstand({ bearbeiter: "Wilfrid", rolle: "kraftstoff" })],
   "material/MaterialVerfolgung": ["mat", () => useMaterial()],
-  "material/MaterialVorschlaege": ["mat", () => useMaterial()],
+  "material/MaterialVorschlaege": ["mat", () => useMaterial()], "material/LagerAbgleich": ["mat", () => useMaterial()],
   "statistik/KostenInventar": ["st", () => useStatistik()],
 };
 

@@ -1,24 +1,36 @@
 {
   "ligne": "S1",
-  "role": "le fil — les 144 etapes dans l'ordre des 29 chapitres, elle batit le monde",
+  "role": "le fil / le semeur — les 144 etapes dans l'ordre des 29 chapitres, elle batit le monde",
   "modele": "claude-sonnet-5",
   "branche": "sim5/kampagne",
   "comptes_a_moi": ["p-rolle-master", "p-rolle-chefin", "p-rolle-teamleiter", "p-rolle-einsatzleiter", "p-rolle-verwaltung", "p-sim5-m01", "p-sim5-m02", "p-sim5-m03", "p-sim5-m04", "p-sim5-m05"],
-  "maj_le": "2026-10-21T09:35:00+02:00",
-  "fait": [
-    "npm ci reussi integralement (xlsx inclus, aucun blocage cdn.sheetjs.com rencontre ici)",
-    "garde reseau (RUN/scripts/sim5/garde-reseau.mjs) verifiee sans navigateur : preuve de production bloquee, voir evidence/lot0-garde-reseau/preuve-sans-navigateur.json",
-    "harnais corrige pour le cloud (piege K9 Chromium channel:chrome, piege chemin d'etat Windows atterrissant dans le depot) dans scripts/sim5/comptes.mjs et fumee.mjs — detail HARNAIS-NOTES.md",
-    "gel des parametres fait : PARAMETRES-GELES.json (8 rubriques) + SOLL-ABGLEICH.md — 6 CONCORDE, 2 SOLL_TO_DECIDE (dont une contradiction structurelle nommee : le type LNW est un champ du CLIENT dans Josan, pas du chantier, alors que la fixture suppose un LNW different par chantier A/B/C sous un meme client — a trancher par Wilfrid avant le chapitre 17)",
-    "essai de connexion reel tente (fumee.mjs --konten master) avec le harnais corrige : confirme que le seul obstacle restant est le mot de passe de campagne absent"
-  ],
-  "bloque": {
-    "cause": "JOSAN_V10_KAMPAGNE_PASSWORT absente de cet environnement cloud (verifiee exhaustivement : env, /run/secrets, /etc/environment, disque ; aucun coffre DPAPI de repli possible sur Linux)",
-    "preuve": "evidence/fumee/RESULTATS-2026-10-21T09-15-14-626Z.json",
-    "depuis": "le debut de cette session (21.10.2026, ~09h00 UTC)",
-    "remede": "Wilfrid pose la variable dans les reglages de CET environnement cloud ; une NOUVELLE session la reprend"
+  "maj_le": "2026-10-21T21:20:00+02:00",
+  "build_servi_a_la_derniere_mesure": "index-DDW1eYaE.js (clause 555, inchange depuis le debut de cette passe — pas de bascule traversee)",
+  "chapitre_1": {
+    "statut": "PARTIEL (2 PASS, 6 BLOCKED_ENV, 9 NOT_RUN, 0 FAILED sur 17 instances) — voir ist/kapitel-01.json, inchange cette passe",
+    "a_reprendre": "connexion reelle de M02, M03, M04 (BLOCKED_ENV, machine partagee) ; p-rolle-einsatzleiter (constat ouvert kein_netz, a reprendre au chapitre 3) ; S001.P02/N01, S005 (non joues)"
   },
-  "prochaine_action_exacte": "Des que JOSAN_V10_KAMPAGNE_PASSWORT est posee (nouvelle session) : relancer node scripts/sim5/fumee.mjs (les 15 p-rolle-*, essai de fumee complet demande par PERIMETRES-SIM5.md meme si 10 de ces comptes appartiennent a d'autres lignes — a faire vite, ouverture/fermeture, avant que S2-S5 n'aient commence a tenir leurs propres comptes ouverts, pour eviter toute collision de jeton), puis enchainer chapitre 1 (S001-S005).",
+  "chapitre_2": {
+    "statut": "JOUE CETTE PASSE — 0 PASS, 5 BLOCKED_ENV, 7 NOT_RUN, 0 FAILED sur 12 instances (voir ist/kapitel-02.json)",
+    "acquis_reel": [
+      "Cinq fiches Mitarbeiter reconfirmees stables PAR RECHERCHE FILTREE (jamais par lecture brute de la table Mitarbeiter du staging, qui porte ~120 fiches reelles a cote des cinq du jeu — piege de vie privee evite, deux captures montrant des personnes reelles supprimees avant tout commit)",
+      "Test complet de renommage ID-preservant sur M02 (parcours prevu : edition du champ Name, pas une creation), verifie apres DEUX rechargements complets, puis restaure a l'identique",
+      "Combinaison 302 (SAS/BAE, double-metier de C) confirmee active a l'ecran sous master",
+      "OBJET CREE (semeur) : le client KUNDE-MUSTER n'existait PAS sur le staging — cree sous p-rolle-master, type LNW=FWD (choix assume, nomme), periodicite=regle standard de la maison (choix explicitement non-presumant), persistance verifiee apres rechargement complet. Correspondances 150 SA->C et 100 SI->A resolues automatiquement du gabarit reel, sans valeur inventee.",
+      "Erreur de resolution de PLAN-DE-JEU.md trouvee a l'ecran (pas un defaut Josan) : Stammdaten->Kombinationen est gardee par DARF_RECHTE_AENDERN=[master,chefin,teamleiter], verwaltung ne la voit pas — S007/S009 joues sous master a la place"
+    ],
+    "non_joue_cette_passe": "S008 (Lohnbuchhaltung x5, compte p-rolle-lohn appartient a S2) ; S006.N01 x5 (depend du tarif client chapitre 5 + dossier Lohn S2) ; S007.N01/N02 (test de collision differe) ; S009.P01 volet LNW-Vorbereitung (compte p-rolle-lnb, S2)"
+  },
+  "ecart_non_resolu": {
+    "id": "ECART-S1-L0-2",
+    "compte": "p-rolle-einsatzleiter",
+    "statut": "refus de connexion reproductible, cause distinguee par S1-bis (zustand kein_netz, POST /auth/v1/token a 200, sans bandeau) — voir BLANC-S1bis-002",
+    "impact": "aucun sur chapitres 1-2 ; a reprendre chapitre 3 (S015)"
+  },
+  "blancs_nommes_cette_passe": ["BLANC-S1-chap2-001 (ferme : KUNDE-MUSTER cree)", "BLANC-S1-chap2-002 (S009.P01 partiel, attend S2/lnb)", "BLANC-S1-chap2-003 (S008, attend S2/lohn)", "BLANC-S1-chap2-004 (S006.N01, attend chapitre 5 + S2)", "BLANC-S1-chap2-005 (S007.N01/N02, collision differee)", "BLANC-S1-chap2-006 (correction de resolution PLAN-DE-JEU.md)"],
+  "note_harnais": "schreibungenAbwarten()/window.__josanInFlight rend systematiquement {ok:false, inFlight:null} dans ce build pour les ecritures StammTextFeld/KundenStammdaten observees cette passe — l'ecriture reussit neanmoins et persiste (verifie par rechargement complet a chaque fois). Pas un defaut d'app ; a signaler si le harnais doit un jour s'appuyer sur ce signal pour ces ecrans.",
+  "prochaine_action_exacte": "CHAPITRE 3 (S010-S022, documents/Nachweise/formations/PSA, lot 2 selon RUN.md) sur mes comptes a moi. En parallele/des que possible : reprendre la connexion reelle de M02/M03/M04 (3 tentatives echouees sur machine chargee, chapitre 1) et de p-rolle-einsatzleiter (chapitre 3 nomme). Scripts modeles pour la prochaine session : scripts/sim5/chap2-s006-s007-s009.mjs et chap2-s009-creer-kunde-muster.mjs (structure a reprendre : navigieren + wiederholtPruefen pour attendre la pose, waehlen() pour toute JosanWahl — jamais selectOption, recherche filtree stammdaten.mitarbeiter-suche avant toute capture ou lecture de la table Mitarbeiter).",
   "transversaux_a_moi": ["X05 MISSING REASON", "X06 CAS", "X07 DOUBLE CLICK", "X08 IDEMPOTENCE", "X09 AUDIT", "X10 NOTIFICATION", "X11 RUECKWEG", "X13 offline", "X20 frontiere humaine"],
-  "note": "STATE.json (a la racine de RUN) porte le meme etat en plus detaille et reste a jour en parallele ; ce fichier suit le format attendu par CONSIGNES-SIM5.md §10."
+  "demande_ma_en_attente": "DEMANDES-MA.jsonl porte une demande de S4 pour S1 (p-rolle-verwaltung, oracle PSA-STOCK-DELIVERED, chapitre 20/S020) — pas encore jouee, hors de priorite tant que le monde (chapitres 1-14) n'est pas seme ; a reprendre quand ce chapitre viendra ou plus tot si le temps le permet.",
+  "note": "STATE.json (a la racine de RUN) porte le meme etat en plus detaille."
 }

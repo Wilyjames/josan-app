@@ -1,0 +1,120 @@
+{
+  "schema": "sim5-kapitel-v1",
+  "run_id": "SIM5-2026-10-21",
+  "chapitre": 2,
+  "chapitre_title": "Nous préparons les personnes et les règles",
+  "ligne": "S1",
+  "mesure_le": "2026-10-21T19:10:00+02:00",
+  "build_servi": "index-DDW1eYaE.js",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "divergence_comptage_contrat": "Aucune : le contrat (paket/02-SOLL-144-ETAPES.json) definit exactement 12 instances pour S006-S009 (S006 PAR_MA x5, S007 COMMUN x1, S008 PAR_MA x5, S009 COMMUN x1), verifie directement dans le fichier.",
+  "correction_de_planification_trouvee_a_l_ecran": "PLAN-DE-JEU.md resolvait S007 et S009 (acteur generique « Profil habilite ») en p-rolle-verwaltung. VERIFIE EN DIRECT (BROWSER_STAGING) : p-rolle-verwaltung NE VOIT PAS la section Stammdaten->Kombinationen (kombinationen_visible_verwaltung=false), parce que cette section est gardee par DARF_RECHTE_AENDERN = [\"master\",\"chefin\",\"teamleiter\"] (src/legacy/App.jsx:18363, src/lib/roles.js:1754) — verwaltung n'y figure pas. Ce n'est pas un defaut de Josan (la garde est deliberee et documentee dans le code) : c'est une erreur de resolution du plan de jeu, corrigee ici en jouant S007/S009 sous p-rolle-master (compte de S1, meme perimetre). La section Kunden, elle, reste visible a verwaltung (kunden_visible_verwaltung=true) car son Sec n'est pas conditionne par ce droit — seule l'ecriture interne l'est (darfSchreiben).",
+  "resume": "0 PASS, 5 BLOCKED_ENV (S008, compte p-rolle-lohn hors perimetre S1), 7 NOT_RUN (S006 x5, S007, S009 — chacun avec une preuve d'ecran reelle et substantielle sur 2 a 3 assertions requises sur 4, la derniere restant non jouee ou hors de portee du compte), 0 FAILED sur 12 instances. Aucun ecart (ABW) d'application trouve ce chapitre : le travail du semeur a porte sur la CREATION d'un objet de jeu manquant. Acquis reel : (1) les cinq fiches Mitarbeiter confirmees stables et RETROUVEES PAR RECHERCHE FILTREE (jamais par lecture brute de la table Mitarbeiter du staging, qui porte une centaine de fiches reelles a cote des cinq du jeu) ; (2) un test complet de renommage ID-preservant sur M02 (Benoit Muster -> Benoit J. Muster -> Benoit Muster), verifie apres DEUX rechargements complets, aucune seconde fiche creee ; (3) la combinaison 302 (SAS/BAE) confirmee active et « dans le menu » pour le double-metier de C ; (4) LE CLIENT « KUNDE-MUSTER » N'EXISTAIT PAS ENCORE sur le staging (blanc nomme, objet pas encore cree) — CREE dans cette passe sous p-rolle-master, type LNW regle a FWD (choix assume et nomme, seul type du catalogue reel portant un gabarit coherent avec « LNW digital » de A et C dans la fixture), periodicite laissee a la regle standard de la maison (valeur explicitement non-presumee par le code lui-meme), persistance verifiee apres rechargement complet. Les correspondances de code 150 SA->C et 100 SI->A (les deux seules fonctions reellement utilisees par nos cinq salaries) sont resolues AUTOMATIQUEMENT depuis le gabarit reel, sans qu'aucune valeur ait ete inventee par cette session — preuve d'ecran directe de S009.N02 (les codes non resolus portent chacun un motif explicite, jamais une case rendue arbitrairement complete).",
+  "instances": [
+    {
+      "id": "S006-M01", "chapitre": 2, "scope": "PAR_MA", "subject": "M01", "status": "NOT_RUN",
+      "required_assertion_ids": ["S006.P01", "S006.P02", "S006.N01", "S006.N02"],
+      "ist": {
+        "S006.P01": { "actual": true, "pourquoi": "Fiche « Alice Muster » retrouvee par recherche filtree (terme « Muster », stammdaten.mitarbeiter-suche), stable, email p-sim5-m01@josan-test.invalid inchange a travers toute la passe (avant/pendant/apres le test de renommage sur M02).", "evidence": ["evidence/S006-M0x/table-filtre-muster.png"] },
+        "S006.P02": { "actual": null, "pourquoi": "Le texte source nomme specifiquement M02 pour le test de renommage (« Renommer M02 via le parcours prevu ») : non teste pour CE sujet precis. Observe en revanche que la fiche de M01 est restee totalement inchangee pendant tout le test de renommage mene sur M02 (meme recherche filtree, memes 4 lignes avant/pendant/apres) — compatibilite d'etat au sens de l'instance_policy, mais pas une preuve directe de P02 pour M01 lui-meme.", "evidence": ["evidence/S006-M0x/table-filtre-muster.png", "evidence/S006-M0x/table-apres-rename-filtre.png", "evidence/S006-M0x/table-apres-restauration-filtre.png"] },
+        "S006.N01": { "actual": null, "pourquoi": "Non joue : verifier que la fonction exercee (Stammdaten), la fonction facturee au client (tarif chantier, chapitre 5) et la remuneration (Lohn, S008, compte p-rolle-lohn hors de mon perimetre) restent trois reglages distincts exige un dossier qui n'existe pas encore (le tarif client n'est pose qu'au chapitre 5) et un compte qui n'est pas le mien.", "evidence": [] },
+        "S006.N02": { "actual": true, "pourquoi": "Observe indirectement : le parcours de renommage utilise par cette session (edition du champ Name existant, upd(m.id, \"name\", v)) ne cree jamais de seconde fiche — verifie sur M02, et M01 n'a subi aucune creation parallele pendant ce temps.", "evidence": ["evidence/S006-M0x/table-apres-rename-filtre.png"] }
+      },
+      "blanc": { "cause": "S006.N01 non joue (depend du tarif client, chapitre 5, et du dossier Lohn, compte S2) ; S006.P02 non joue specifiquement pour ce sujet (le texte source designe M02)", "ferme_quand": "chapitre 5 pose le tarif client ; S2 relit le dossier Lohn de M01" }
+    },
+    {
+      "id": "S006-M02", "chapitre": 2, "scope": "PAR_MA", "subject": "M02", "status": "NOT_RUN",
+      "required_assertion_ids": ["S006.P01", "S006.P02", "S006.N01", "S006.N02"],
+      "ist": {
+        "S006.P01": { "actual": true, "pourquoi": "Fiche « Benoit Muster » retrouvee par recherche filtree, stable avant le test ; email p-sim5-m02@josan-test.invalid.", "evidence": ["evidence/S006-M0x/table-filtre-muster.png"] },
+        "S006.P02": { "actual": true, "pourquoi": "TEST DIRECT ET COMPLET : champ Name de la fiche M02 edite « Benoit Muster » -> « Benoit J. Muster » par le parcours prevu (StammTextFeld, onBlur, upd(m.id,\"name\",v)) ; PATCH reel confirme par le journal d'ecritures, persistance verifiee apres un RECHARGEMENT COMPLET de la page (pas une confiance dans le DOM courant) ; la fiche reste UNIQUE (4 fiches « *Muster » avant, 4 apres, jamais 5 — « Benoit Muster » disparait, « Benoit J. Muster » apparait a sa place, meme email p-sim5-m02@josan-test.invalid) : l'ID est donc conserve, aucune seconde personne creee. Restaure ensuite a « Benoit Muster » par le MEME parcours, persistance de la restauration elle aussi verifiee apres un second rechargement complet (regle de capture : aucun nom hors des cinq salaries du jeu ne doit rester affichable dans la suite de la campagne).", "evidence": ["evidence/S006-M0x/table-filtre-muster.png", "evidence/S006-M0x/table-apres-rename-filtre.png", "evidence/S006-M0x/table-apres-restauration-filtre.png"] },
+        "S006.N01": { "actual": null, "pourquoi": "Non joue : meme motif que M01 (tarif client chapitre 5, Lohn compte S2).", "evidence": [] },
+        "S006.N02": { "actual": true, "pourquoi": "Le renommage a utilise le champ Name de la fiche EXISTANTE (ID conserve), jamais une creation par nom seul : aucune seconde fiche « Benoit J. Muster » distincte n'a coexiste avec « Benoit Muster » a aucun moment observe.", "evidence": ["evidence/S006-M0x/table-apres-rename-filtre.png"] }
+      },
+      "blanc": { "cause": "S006.N01 non joue (depend du tarif client chapitre 5 et du dossier Lohn, compte S2)", "ferme_quand": "chapitre 5 pose le tarif client ; S2 relit le dossier Lohn de M02" }
+    },
+    {
+      "id": "S006-M03", "chapitre": 2, "scope": "PAR_MA", "subject": "M03", "status": "NOT_RUN",
+      "required_assertion_ids": ["S006.P01", "S006.P02", "S006.N01", "S006.N02"],
+      "ist": {
+        "S006.P01": { "actual": true, "pourquoi": "Fiche « Cem Muster » retrouvee par recherche filtree, stable a travers toute la passe (email p-sim5-m03@josan-test.invalid inchange).", "evidence": ["evidence/S006-M0x/table-filtre-muster.png"] },
+        "S006.P02": { "actual": null, "pourquoi": "Non teste pour ce sujet precis (le texte source designe M02) ; fiche restee inchangee pendant tout le test mene sur M02.", "evidence": ["evidence/S006-M0x/table-filtre-muster.png"] },
+        "S006.N01": { "actual": null, "pourquoi": "Non joue : meme motif que M01.", "evidence": [] },
+        "S006.N02": { "actual": true, "pourquoi": "Aucune creation parallele observee pendant le test de renommage de M02.", "evidence": ["evidence/S006-M0x/table-apres-rename-filtre.png"] }
+      },
+      "blanc": { "cause": "S006.N01 non joue ; S006.P02 non joue specifiquement pour ce sujet", "ferme_quand": "chapitre 5 pose le tarif client ; S2 relit le dossier Lohn de M03" }
+    },
+    {
+      "id": "S006-M04", "chapitre": 2, "scope": "PAR_MA", "subject": "M04", "status": "NOT_RUN",
+      "required_assertion_ids": ["S006.P01", "S006.P02", "S006.N01", "S006.N02"],
+      "ist": {
+        "S006.P01": { "actual": true, "pourquoi": "Fiche « Daria Muster » retrouvee par recherche filtree, stable a travers toute la passe (email p-sim5-m04@josan-test.invalid inchange).", "evidence": ["evidence/S006-M0x/table-filtre-muster.png"] },
+        "S006.P02": { "actual": null, "pourquoi": "Non teste pour ce sujet precis (le texte source designe M02) ; fiche restee inchangee pendant tout le test mene sur M02.", "evidence": ["evidence/S006-M0x/table-filtre-muster.png"] },
+        "S006.N01": { "actual": null, "pourquoi": "Non joue : meme motif que M01.", "evidence": [] },
+        "S006.N02": { "actual": true, "pourquoi": "Aucune creation parallele observee pendant le test de renommage de M02.", "evidence": ["evidence/S006-M0x/table-apres-rename-filtre.png"] }
+      },
+      "blanc": { "cause": "S006.N01 non joue ; S006.P02 non joue specifiquement pour ce sujet", "ferme_quand": "chapitre 5 pose le tarif client ; S2 relit le dossier Lohn de M04" }
+    },
+    {
+      "id": "S006-M05", "chapitre": 2, "scope": "PAR_MA", "subject": "M05", "status": "NOT_RUN",
+      "required_assertion_ids": ["S006.P01", "S006.P02", "S006.N01", "S006.N02"],
+      "ist": {
+        "S006.P01": { "actual": true, "pourquoi": "Fiche « Elena Beispiel » retrouvee par recherche filtree (terme « Beispiel », seul nom a ne pas porter le patronyme Muster), stable a travers toute la passe.", "evidence": ["evidence/S006-M0x/table-filtre-beispiel.png"] },
+        "S006.P02": { "actual": null, "pourquoi": "Non teste pour ce sujet precis (le texte source designe M02).", "evidence": [] },
+        "S006.N01": { "actual": null, "pourquoi": "Non joue : meme motif que M01.", "evidence": [] },
+        "S006.N02": { "actual": true, "pourquoi": "Aucune creation parallele observee pendant le test de renommage de M02 (filtre distinct, sans intersection avec « Beispiel »).", "evidence": [] }
+      },
+      "blanc": { "cause": "S006.N01 non joue ; S006.P02 non joue specifiquement pour ce sujet", "ferme_quand": "chapitre 5 pose le tarif client ; S2 relit le dossier Lohn de M05" }
+    },
+    {
+      "id": "S007", "chapitre": 2, "scope": "COMMUN", "subject": "COMMUN", "status": "NOT_RUN",
+      "required_assertion_ids": ["S007.P01", "S007.P02", "S007.N01", "S007.N02"],
+      "note_resolution": "Acteur « Profil habilite » : joue sous p-rolle-master (PAS p-rolle-verwaltung comme le resolvait PLAN-DE-JEU.md — verifie faux a l'ecran, voir « correction_de_planification_trouvee_a_l_ecran » ci-dessus).",
+      "ist": {
+        "S007.P01": { "actual": true, "pourquoi": "Les codes 150 SA et 100 SI du catalogue reel sont confirmes a l'ecran via la table Rollencodes de KUNDE-MUSTER (meme FUNKTIONS_KATALOG que Stammdaten->Kombinationen) : lignes « 100 SI Sicherungsposten » et « 150 SA Sakra » presentes et resolues.", "evidence": ["evidence/S009-COMMUN/fiche-apres-type-fwd.png", "evidence/chap2-journal/S009-REGLAGE-TYPE-FWD-2026-10-21T19-07.json"] },
+        "S007.P02": { "actual": true, "pourquoi": "La combinaison prereglee 302 (kuerzel SAS/BE, erste=300 SAS, zweite=250 BAE) est ACTIVE et porte le verdict « 302 SAS/BAE » (= dans le menu du plan) a l'ecran Stammdaten->Kombinationen sous master. Elle correspond aux fonctions « 300 SAS » et « 250 BE » que M05 porte dans la fixture pour le double-metier de C.", "evidence": ["evidence/S007-COMMUN/kombinationen.png"] },
+        "S007.N01": { "actual": null, "pourquoi": "Non joue : tenter d'ajouter une fonction/combinaison sans code ou en collision (ex. un second code « 302 ») n'a pas ete tente dans cette passe — differe par prudence (toute ligne ajoutee a Kombinationen semble s'ecrire immediatement, pas de brouillon separe observe).", "evidence": [] },
+        "S007.N02": { "actual": null, "pourquoi": "Non joue : non verifie qu'une etiquette libre ne s'assimile pas a une fonction codee ou qu'une combinaison ne cumule pas deux salaires (ce dernier point est documente dans le code lui-meme — STATIC seulement, src/lib/funktionen.js:480-498 — mais pas encore prouve a l'ecran par un geste).", "evidence": [] }
+      },
+      "blanc": { "cause": "N01/N02 non joues (test de collision/etiquette differe)", "ferme_quand": "une prochaine passe tente une combinaison en collision et une etiquette libre, sous master ou teamleiter" }
+    },
+    {
+      "id": "S008-M01", "chapitre": 2, "scope": "PAR_MA", "subject": "M01", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S008.P01", "S008.P02", "S008.P03", "S008.N01", "S008.N02"],
+      "ist": {}, "blanc": { "cause": "Le compte p-rolle-lohn (Lohnbuchhaltung) appartient a S2 (PERIMETRES-SIM5.md : « un compte n'appartient qu'a une seule session »), hors du perimetre de S1. Non joue par cette ligne, par construction.", "ferme_quand": "S2 ouvre sa ligne et joue S008 sous son propre compte p-rolle-lohn" }
+    },
+    {
+      "id": "S008-M02", "chapitre": 2, "scope": "PAR_MA", "subject": "M02", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S008.P01", "S008.P02", "S008.P03", "S008.N01", "S008.N02"],
+      "ist": {}, "blanc": { "cause": "Compte p-rolle-lohn hors perimetre S1 (appartient a S2).", "ferme_quand": "S2 ouvre sa ligne" }
+    },
+    {
+      "id": "S008-M03", "chapitre": 2, "scope": "PAR_MA", "subject": "M03", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S008.P01", "S008.P02", "S008.P03", "S008.N01", "S008.N02"],
+      "ist": {}, "blanc": { "cause": "Compte p-rolle-lohn hors perimetre S1 (appartient a S2).", "ferme_quand": "S2 ouvre sa ligne" }
+    },
+    {
+      "id": "S008-M04", "chapitre": 2, "scope": "PAR_MA", "subject": "M04", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S008.P01", "S008.P02", "S008.P03", "S008.N01", "S008.N02"],
+      "ist": {}, "blanc": { "cause": "Compte p-rolle-lohn hors perimetre S1 (appartient a S2).", "ferme_quand": "S2 ouvre sa ligne" }
+    },
+    {
+      "id": "S008-M05", "chapitre": 2, "scope": "PAR_MA", "subject": "M05", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S008.P01", "S008.P02", "S008.P03", "S008.N01", "S008.N02"],
+      "ist": {}, "blanc": { "cause": "Compte p-rolle-lohn hors perimetre S1 (appartient a S2).", "ferme_quand": "S2 ouvre sa ligne" }
+    },
+    {
+      "id": "S009", "chapitre": 2, "scope": "COMMUN", "subject": "COMMUN", "status": "NOT_RUN",
+      "required_assertion_ids": ["S009.P01", "S009.P02", "S009.N01", "S009.N02"],
+      "note_resolution": "Acteur « Profil habilite » : joue sous p-rolle-master, meme correction que S007.",
+      "ist": {
+        "S009.P01": { "actual": null, "pourquoi": "PARTIEL. Volet Stammdaten PROUVE : le client KUNDE-MUSTER N'EXISTAIT PAS ENCORE sur le staging (releve AVANT geste : 15 clients listes, aucun KUNDE-MUSTER — objet pas encore cree, blanc nomme) ; CREE dans cette passe (bouton kunden.neu-anlegen sous master), retrouve ensuite dans Stammdaten par son propre nom, type LNW regle a FWD (« FWD — Tagesnachweis/-Protokoll Personal »), persistance verifiee apres un rechargement complet (lnw_typ_persiste = FWD). Mais l'assertion exige AUSSI que la LN-Management (compte p-rolle-lnb, proprietaire S2) retrouve ce client et son modele dans LNW-Vorbereitung — NON JOUE : ce compte n'est pas le mien.", "evidence": ["evidence/S009-COMMUN/fiche-diag.png", "evidence/S009-COMMUN/fiche-apres-type-fwd.png", "evidence/chap2-journal/S009-CREATION-KUNDE-MUSTER-2026-10-21T19-03-12-349Z.json", "evidence/chap2-journal/S009-REGLAGE-TYPE-FWD-2026-10-21T19-07.json"] },
+        "S009.P02": { "actual": true, "pourquoi": "Les DEUX fonctions reellement utilisees par les missions A/B/C de nos cinq salaries (150 SA, 100 SI) possedent une correspondance de code resolue AUTOMATIQUEMENT depuis le gabarit FWD reel (150 SA -> C, 100 SI -> A), sans aucune saisie manuelle de cette session : « aus dem Muster » lu a l'ecran pour les deux lignes.", "evidence": ["evidence/S009-COMMUN/fiche-apres-type-fwd.png"] },
+        "S009.N01": { "actual": true, "pourquoi": "Observe directement a la creation : le nom seul « KUNDE-MUSTER » (sans aucun reglage) rendait le LNW-Typ « zu ergänzen » et la Periodizitaet deja a la regle standard (jamais devinee a partir du nom) — un nom de client seul n'a etabli ni modele ni correspondances tant que le reglage explicite n'a pas eu lieu.", "evidence": ["evidence/S009-COMMUN/fiche-diag.png"] },
+        "S009.N02": { "actual": true, "pourquoi": "Sur les 13 fonctions du catalogue, 6 restent « zu ergänzen » dans le gabarit FWD — et CHACUNE porte un motif explicite et distinct (ex. « Keine Weichen-Variante auf dem FWD-Vordruck », « FWD kennt nur „W“ — das ist kein Lokführer », « zwei Kandidaten »  pour 375 HIB) : aucune case n'a ete rendue arbitrairement complete, le prerequis manquant est nomme pour chacune.", "evidence": ["evidence/S009-COMMUN/fiche-apres-type-fwd.png"] }
+      },
+      "blanc": { "cause": "S009.P01 incomplet : le volet LNW-Vorbereitung sous p-rolle-lnb (compte S2) n'a pas ete joue, hors de mon perimetre.", "ferme_quand": "S2 ouvre sa ligne et verifie, sous p-rolle-lnb, que LNW-Vorbereitung retrouve KUNDE-MUSTER et son modele FWD (desormais cree)" }
+    }
+  ],
+  "compteurs": { "instances": 12, "PASS": 0, "FAILED": 0, "BLOCKED_ENV": 5, "NOT_RUN": 7, "BLOCKED_CALENDAR": 0, "SOLL_TO_DECIDE": 0 }
+}

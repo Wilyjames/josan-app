@@ -1,14 +1,97 @@
 {
   "schema": "sim5-welt-v1",
   "run_id": "SIM5-2026-10-21",
-  "maj_le": "2026-10-21T09:30:00+02:00",
-  "etat": "AUCUN OBJET DE JEU CREE — bloque avant le premier geste a l'ecran (voir STATE.json, blocage JOSAN_V10_KAMPAGNE_PASSWORT).",
+  "maj_le": "2026-10-21T21:15:00+02:00",
+  "etat": "Chapitre 2 joue (S1), chapitre 1 toujours partiel : les cinq fiches Mitarbeiter existent (stable, revérifié par recherche filtrée) ; deux connexions reelles abouties (M01, M05), trois en attente (M02-M04, BLOCKED_ENV, machine chargee, a reprendre). Chapitre 2 : le client KUNDE-MUSTER N'EXISTAIT PAS ENCORE sur le staging — CREE dans cette passe (type LNW = FWD, periodicite = regle standard de la maison), persistance verifiee. Combinaison 302 (SAS/BAE, pour le double-metier de C) confirmee active. S008 (Lohnbuchhaltung) non joue : compte p-rolle-lohn appartient a S2.",
   "comptes": {
-    "bureau_p_rolle": [],
-    "mitarbeiter_p_sim5_m0x": [],
-    "note": "Les 15 p-rolle-* existent deja cote Supabase staging (poses par une campagne anterieure, rollen-konten.mjs) ; aucune session n'a encore ete OUVERTE par cette campagne SIM5 (etat hors depot, jamais ecrit faute de connexion reussie)."
+    "bureau_p_rolle": [
+      { "compte": "p-rolle-master", "etat": "ouvert et verifie (session S1)" },
+      { "compte": "p-rolle-verwaltung", "etat": "ouvert et verifie (session S1)" },
+      { "compte": "p-rolle-chefin", "etat": "ouvert et verifie (preuve du 21.10 matin, meme campagne)" },
+      { "compte": "p-rolle-teamleiter", "etat": "ouvert et verifie (preuve du 21.10 matin, meme campagne)" },
+      { "compte": "p-rolle-einsatzleiter", "etat": "instable : connexion reussie une fois sur quatre essais relevés ce jour, cause distinguée « Keine Verbindung zum Server » — constat ouvert, non bloquant pour les chapitres 1-2 (COORDINATION.md)" }
+    ],
+    "mitarbeiter_p_sim5_m0x": [
+      { "compte": "p-sim5-m01@josan-test.invalid", "etat": "invite, mot de passe pose, email confirme, CONNEXION REELLE ABOUTIE", "fiche": "Alice Muster" },
+      { "compte": "p-sim5-m02@josan-test.invalid", "etat": "invite, mot de passe pose, email confirme ; connexion reelle non aboutie dans le budget de cette passe (BLOCKED_ENV, machine chargee, deux tentatives)", "fiche": "Benoit Muster" },
+      { "compte": "p-sim5-m03@josan-test.invalid", "etat": "invite, mot de passe pose, email confirme ; connexion reelle non aboutie dans le budget de cette passe (BLOCKED_ENV, machine chargee, deux tentatives)", "fiche": "Cem Muster" },
+      { "compte": "p-sim5-m04@josan-test.invalid", "etat": "invite, mot de passe pose, email confirme ; connexion reelle non aboutie dans le budget de cette passe (BLOCKED_ENV, machine chargee, deux tentatives)", "fiche": "Daria Muster" },
+      { "compte": "p-sim5-m05@josan-test.invalid", "etat": "invite, mot de passe pose, email confirme, CONNEXION REELLE ABOUTIE", "fiche": "Elena Beispiel" }
+    ],
+    "note": "Les 15 p-rolle-* existent deja cote Supabase staging (poses par une campagne anterieure, rollen-konten.mjs). Les 5 p-sim5-m0x sont NES dans cette passe (S002, chapitre 1), par invitation depuis leur fiche (Stammdaten), jamais crees directement par un script."
   },
   "baustellen": { "A": null, "B": null, "C": null, "note": "Non creees : chapitre 5-6 (S023-S031) pas encore joue." },
-  "objets": [],
-  "note_generale": "Ce fichier sera rempli au fil des chapitres, des que le mot de passe de campagne permettra le premier geste a l'ecran. Chaque objet cree (Baustelle, Schicht, document, Lohnsatz...) y portera son id, son nom, ses dates et le compte qui l'a cree."
+  "kunden": [
+    {
+      "nom": "KUNDE-MUSTER",
+      "etat": "N'EXISTAIT PAS avant cette passe (releve : 15 clients listes au staging, aucun KUNDE-MUSTER) — CREE le 21.10 (soir) sous p-rolle-master.",
+      "lnwTyp": "FWD",
+      "lnwTyp_choix_assume": "Seul type du catalogue reel coherent avec « LNW digital » de A et C (fixture) ; voir ist/kapitel-02.json#divergence pour le detail du raisonnement.",
+      "periodizitaet": "non posee (regle standard de la maison : 1-7 jours puis ISO-semaine) — choix explicitement non-presumant",
+      "rollencodes_resolus_du_gabarit": { "150 SA": "C", "100 SI": "A" },
+      "rollencodes_a_completer": ["175 SA W", "225 ARB W", "275 MO LF", "350 HBUP", "375 HIB", "425 WS HFE"],
+      "persistance_verifiee": "apres rechargement complet de la page (lnwTyp relu = FWD)",
+      "preuve": ["evidence/S009-COMMUN/fiche-diag.png (avant reglage)", "evidence/S009-COMMUN/fiche-apres-type-fwd.png (apres)"]
+    }
+  ],
+  "combinaisons": [
+    { "code": "302", "kuerzel": "SAS/BAE", "erste": "300 (SAS)", "zweite": "250 (BAE)", "aktiv": true, "verdikt": "302 SAS/BAE (dans le menu)", "note": "Prereglee par defaut (KOMBINATIONEN_STANDARD), confirmee active a l'ecran sous master — correspond au double-metier de C (M05 porte 300 SAS et 250 BE dans la fixture). Aucune nouvelle combinaison creee." }
+  ],
+  "objets": [
+    {
+      "type": "mitarbeiter_fiche",
+      "id": "M01",
+      "nom": "Alice Muster",
+      "cree_le": "2026-10-21 (soir)",
+      "compte_createur": "p-rolle-verwaltung",
+      "champs_poses": { "email": "p-sim5-m01@josan-test.invalid" },
+      "note": "Sprache non posee sur la fiche (laissee au defaut « de » — pas d'ancre etablie pour ce selecteur dans la version mesuree de la maison, voir aides.mjs#langueChoisir) ; la fixture prevoit « de » pour M01, deja conforme."
+    },
+    {
+      "type": "mitarbeiter_fiche",
+      "id": "M02",
+      "nom": "Benoit Muster",
+      "cree_le": "2026-10-21 (soir)",
+      "compte_createur": "p-rolle-verwaltung",
+      "champs_poses": { "email": "p-sim5-m02@josan-test.invalid" },
+      "note": "Sprache non posee (defaut « de ») ; la fixture prevoit « fr » pour M02 — a regler par le salarie lui-meme au premier demarrage (S004), non encore joue."
+    },
+    {
+      "type": "mitarbeiter_fiche",
+      "id": "M03",
+      "nom": "Cem Muster",
+      "cree_le": "2026-10-21 (soir)",
+      "compte_createur": "p-rolle-verwaltung",
+      "champs_poses": { "email": "p-sim5-m03@josan-test.invalid" },
+      "note": "Sprache non posee (defaut « de ») ; la fixture prevoit « tr » pour M03 — a regler au premier demarrage (S004), non encore joue."
+    },
+    {
+      "type": "mitarbeiter_fiche",
+      "id": "M04",
+      "nom": "Daria Muster",
+      "cree_le": "2026-10-21 (soir)",
+      "compte_createur": "p-rolle-verwaltung",
+      "champs_poses": { "email": "p-sim5-m04@josan-test.invalid" },
+      "note": "Sprache non posee (defaut « de ») ; la fixture prevoit « pl » pour M04 — a regler au premier demarrage (S004), non encore joue."
+    },
+    {
+      "type": "mitarbeiter_fiche",
+      "id": "M05",
+      "nom": "Elena Beispiel",
+      "cree_le": "2026-10-21 (soir)",
+      "compte_createur": "p-rolle-verwaltung",
+      "champs_poses": { "email": "p-sim5-m05@josan-test.invalid" },
+      "note": "Sprache non posee (defaut « de », confirme a l'ecran lors de sa connexion reelle) ; la fixture prevoit « ro » pour M05 — a regler au premier demarrage (S004), non encore joue."
+    },
+    {
+      "type": "kunde",
+      "id": "KUNDE-MUSTER",
+      "nom": "KUNDE-MUSTER",
+      "cree_le": "2026-10-21 (soir, chapitre 2)",
+      "compte_createur": "p-rolle-master",
+      "champs_poses": { "lnwTyp": "FWD" },
+      "note": "Objet absent du staging avant cette passe (semeur) ; voir « kunden » ci-dessus pour le detail des champs et le choix assume du type."
+    }
+  ],
+  "note_generale": "Ce fichier sera rempli au fil des chapitres. Chaque objet cree (Baustelle, Schicht, document, Lohnsatz...) y portera son id, son nom, ses dates et le compte qui l'a cree. Trois autres lignes (S2 contre-epreuve notamment) attendent ce fichier et RUN/ist/kapitel-01.json pour savoir ce qui existe deja."
 }
