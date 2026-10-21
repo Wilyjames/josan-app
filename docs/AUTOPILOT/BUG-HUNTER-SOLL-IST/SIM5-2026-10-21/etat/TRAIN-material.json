@@ -1,0 +1,24 @@
+{
+  "schema": "sim5-etat-train-v1",
+  "train": "material",
+  "nom": "Materialwirtschaft équipe les chantiers et récupère le matériel",
+  "vague": 1,
+  "branche": "sim5/kap-14-material",
+  "arbre": "C:/Users/wilfr/AppData/Local/Temp/josan-sim5-k14",
+  "comptes": ["p-rolle-material@josan-test.invalid"],
+  "chapitres_assignes": [14],
+  "modele": "claude-sonnet-5",
+  "maj_le": "2026-10-21T23:20:00+02:00",
+  "build_servi_au_moment_de_la_mesure": "index-DDW1eYaE.js (f7c4044bd, lot 555 « Lager en unités », EN LIGNE depuis le 21.10 18h52 — CONSIGNES-SIM5.md §0 ter lu intégralement avant toute mesure)",
+  "chapitre_14": {
+    "statut": "JOUÉ — 7/17 instances mesurées à l'écran sous mon compte (5 PASS, 2 NOT_RUN avec preuve substantielle), 10/17 DELEGUE_MA (comptes salariés, hors de mon périmètre)",
+    "fichier_ist": "ist/kapitel-14.json",
+    "resume": "Article durable « MAT-DUR-01 » créé (gabarit réel, bestand=10 Stück, persistant après rechargement). Les cinq sorties de la fixture (03-FIXTURE-5-MA.json#material.issues : M01=3, M02=1, M03=1, M04=1, M05=1) rejouées À L'IDENTIQUE via « Ausgabe verbindlich buchen » (S069-M01..M05, toutes PASS) : conservation du stock exacte à chaque pas (Verfügbar 10→7→6→5→4→3, Draußen 0→3→4→5→6→7), cumul 7 = after_all_issues.outside de la fixture. S068 (catalogue, unité suivie individuellement via un second article-sonde « MAT-DUR-01-EINHEIT-PROBE », QR/lien profond testé) et S072 (complément C +2 à M05, lecture de l'onglet Verbrauch, refus motivé d'une proposition réelle du Rückgabe-Radar, Journal confirmant les trois Baustellen de substitution) largement joués, chacun avec un blanc nommé précis (volet salarié pour S068.P03 ; retours et coûts du chapitre 25 pour S072.P04/N02). Aucun écart (ABW) trouvé.",
+    "correction_de_planification": "Les Baustellen A/B/C de la fixture n'existent pas encore dans l'Einsatzplanung du staging (vérifié à l'écran) — substitution assumée et nommée sur trois Baustellen réelles de la semaine courante (VT2609-B04 Saarbrücken / VT2609-B05 Darmstadt / VT2609-B06 Nürnberg), détaillée dans kapitel-14.json#correction_de_planification_trouvee_a_l_ecran.",
+    "demandes_ma_posees": 11,
+    "incident_vie_privee_corrige": "DEUX incidents, tous deux corrigés sans attendre une relecture externe : (1) une exploration précoce a ouvert par erreur la liste complète des destinataires (Wer nimmt es mit ?, ~120 fiches réelles du staging), deux captures prises avant de s'en apercevoir ; (2) cinq captures ultérieures de l'onglet Vorschläge/Übersicht de QR-Verfolgung montraient le nom d'un employé réel (propositions du radar et mouvements préexistants sans rapport avec ce chapitre). Les SEPT captures ont été SUPPRIMÉES DÈS DÉTECTION, aucune n'a servi de preuve dans kapitel-14.json. Toute la suite de la mesure a sélectionné les cinq destinataires directement par leur nom exact et n'a plus rouvert ni capturé d'écran listant des personnes."
+  },
+  "bloque": [],
+  "prochaine_action_exacte": "Chapitre 14 terminé pour ce train. Rien d'autre ne m'est assigné (seul le chapitre 14 figure dans la table des trains de la vague 1, COORDINATION.md 22h50). Commit + push sur sim5/kap-14-material, puis fin de session — pas de veille, conformément à l'ordre du jour (CONSIGNES-SIM5.md §0 : aucune session ouverte sans travail en main).",
+  "suite_pour_la_coordination": "Dès que S1 aura joué S070-M01..M05 et S071-M01..M05 (DEMANDES-MA.jsonl), une courte passe de contrôle depuis ce train (ou une reprise de cette branche) pourra : (1) confirmer S070 à l'écran Materialwirtschaft (le manque retrouvé, la reprise de livraison/quantité) ; (2) confirmer la réception du retour partiel de M01 (S071) et fermer S072.P04 (volet retours) une fois TOUS les retours joués (stock revenu à 10, Draußen à 0, conformément à 03-FIXTURE-5-MA.json#material.after_all_returns)."
+}
