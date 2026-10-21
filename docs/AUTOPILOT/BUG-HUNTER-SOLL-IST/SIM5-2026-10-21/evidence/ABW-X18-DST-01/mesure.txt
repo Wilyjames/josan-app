@@ -1,0 +1,24 @@
+TZ lue par node        : Europe/Berlin
+Semaine mesuree        : 19.10-25.10.2026 (porte le passage a l'heure d'hiver)
+Decalage sa 24.10 12:00: GMT+0200 (Mitte
+Decalage di 25.10 12:00: GMT+0100 (Mitte
+
+== CAS A · une vacation 22:00-06:00 dans la nuit du 24 au 25.10 ==
+  brut HORLOGE     · 22:00 -> 06:00 a l'horloge        = 480 min
+  brut ECOULE      · instants Berlin 24.10 22:00 -> 25.10 06:00 = 540 min (9 h)
+  net  HORLOGE     · netMinutes('22:00','06:00')       = 450 min nettes (pause de la maison deduite)
+  net  ECOULE      · meme regle de pause sur 540 brut  = 495 min nettes
+  net  HORLOGE     · arbzgMessung.jeTag[samedi]        = 450 min (la meme lecture, par l'autre porte)
+  ECART DE PAIE    = 45 min nettes, soit 0:45 h pour cette seule nuit
+
+== CAS B · repos entre sa 24.10 (fin 22:00) et di 25.10 (debut 08:30) ==
+  lecture HORLOGE  · arbzgMessung.ruheLuecken[dimanche] = 630 min = 10:30 h  -> CONSTAT (<11 h)
+  lecture HORLOGE  · arbzgMap -> {"p-x18-ma muster|6":["<11h Ruhe"],"p-x18-ma muster|5":["<11h Ruhe"]}
+  lecture ECOULEE  · ruheVerstoesse -> AUCUN constat (le repos reellement ecoule atteint onze heures)
+  lecture ECOULEE  · instants Berlin = 11.5 h reellement reposees
+
+== CE QUE CELA DIT ==
+  Les deux lois du repos que /plan fait tourner ne repondent PAS la meme
+  chose sur cette nuit-la : l'une compte a l'horloge, l'autre en temps
+  ecoule, et l'ecart vaut exactement une heure. Aucune des deux n'est
+  designee par un texte de la maison comme la bonne.

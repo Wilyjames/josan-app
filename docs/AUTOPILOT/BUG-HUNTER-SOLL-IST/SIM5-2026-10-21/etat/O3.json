@@ -5,9 +5,9 @@
   "modele": "claude-opus-5",
   "branche": "sim5/korrektur-o3",
   "base": "origin/sim5/kampagne",
-  "base_sha_vu": "84ce74416 (fondu par merge)",
+  "base_sha_vu": "c530f7b07 (apres git merge --no-edit origin/sim5/kampagne, 21.10 au soir ; porte f7c4044bd, lot 555)",
   "tz": "Europe/Berlin",
-  "statut": "POSEE ET EN ATTENTE — veille n°2 du 21.10 16h40 : 30 ecarts declares par S5, AUCUN n est encore contre-verifie, et le seul qui touche mes fichiers est couvert par la reserve de mesure de S5. Rien a corriger.",
+  "statut": "LOT TRAITE — un seul ecart confie (ABW-X18-DST-01). Verdict SOLL_TO_DECIDE : le moteur n'a pas UNE lecture de la nuit du changement d'heure, il en a DEUX, vivantes toutes les deux sur /plan, qui donnent des verdicts opposes. Aucun correctif ecrit, aucun fichier source touche. La decision appartient a Wilfrid.",
   "perimetre_fichiers": [
     "src/modules/einsatzsteuerung/",
     "src/modules/bestaetigung/",
@@ -83,8 +83,8 @@
     "corroboration_o3": "verifie dans MON conteneur le 21.10 : la variable y est absente elle aussi, et aucune cle apparentee n est visible. Le manque n est donc pas propre au conteneur de S1 — il est dans la configuration de l environnement cloud. La valeur n a pas ete lue, pas affichee, pas ecrite : seule sa PRESENCE a ete testee. Remede inchange, et il appartient a Wilfrid : poser la variable dans les reglages de l environnement, puis relancer une session de mesure."
   },
   "garde_lignes": "LAUF-4 cite des numeros de ligne dans einsatzsteuerung, bestaetigung, durchfuehrung, zeitbefund, antraege, abschluss, phasec et planung.js (ANCRES-TRACEUR-K12.json, ANKER-LECTEUR-*, DECKUNG-PLAN-LAUF-4.json). Toute correction REMPLACERA sans inserer, ou recalera les citations dans le meme geste.",
-  "prochaine_action": "Ne rien faire d autre que surveiller. git fetch origin ; relire CONSIGNES-SIM5.md s il a bouge (il prime sur le brief) ; lire ist/*.json sur kampagne et sim5/mesure-s2..s5, et ist/contre-*.json de S2. Des qu un ecart CONFIRME (BROWSER_STAGING, contre-verifie par un agent distinct) a sa cause dans mes fichiers : d abord lire son build_servi (point 0 ter) et le rejeter comme non mesurable s il enjambe une bascule ; sinon merger origin/sim5/kampagne, puis suivre le point 9 sans sauter d etape — reproduire moi-meme, trouver la cause, ecrire D ABORD le test rouge (RUN/evidence/<abw>/fix/rouge.txt), corriger au plus petit, rejouer ce test (vert.txt) + les voisins + le Gate Sweep des portes touchees, ecrire RUN/fix/<abw>.md, et fermer le blanc qui accompagne l ecart. Cause hors perimetre → RUN/ROUTAGE.jsonl. Push sur sim5/korrektur-o3 uniquement, par merge, jamais en force.",
-  "mis_a_jour": "2026-10-21T16:50+02:00",
+  "prochaine_action": "Rien. Le lot est traite, la session se ferme (regle de Wilfrid : pas d'agent ouvert sans travail).",
+  "mis_a_jour": "2026-10-21T20:25+02:00",
   "veilles": [
     {
       "le": "2026-10-21T12:30+02:00",
@@ -138,5 +138,23 @@
       "src/components/MaSchichtInfo.jsx",
       "src/legacy/App.jsx"
     ]
-  }
+  },
+  "resultats": {
+    "ABW-X18-DST-01": {
+      "verdict": "SOLL_TO_DECIDE",
+      "perime_par_555": "NON — verifie sur la tete c530f7b07, qui contient f7c4044bd : zero occurrence de Zeitumstellung / Sommerzeit / Winterzeit dans src/ hors tests. L'ecart tient.",
+      "ce_que_j_ai_mesure": "evidence/ABW-X18-DST-01/deux-lectures.mjs -> mesure.txt, lance TZ=Europe/Berlin sur la semaine REELLE 19-25.10.2026, sans toucher une horloge. Cas A (paie) : 450 min nettes a l'horloge contre 495 min nettes en temps ecoule, 45 min d'ecart pour une nuit. Cas B (repos) : 10:30 h a l'horloge -> arbzgMessung ET arbzgMap sortent « <11h Ruhe » ; 11:30 h en temps ecoule -> ruheVerstoesse ne sort rien.",
+      "les_deux_chemins": [
+        "HORLOGE : lohn.js:926-929, arbzg.js:310-313 et :334, planungsAssistent.js (arbzgMap), durchfuehrung/differenz.js:44-50, zeitbefund/abrechnung.js:278",
+        "ECOULE : woche.js:1112-1114 et :1139, commentaire :1101-1111 qui nomme le 25.10.2026, appelee par App.jsx:7849"
+      ],
+      "pourquoi_pas_de_correctif": "La garde qui prime tout : une regle de paie ou de droit qu'aucun texte ne tranche ne s'invente jamais. Afficher « les heures se comptent a l'horloge » sur /plan donnerait a l'une des deux lectures l'autorite d'une regle choisie, alors que rien dans la maison ne l'a choisie — et que l'autre lecture tourne a cote, sur le meme ecran.",
+      "precedent_suivi": "arbzg.js:64-66 — une regle que la loi laisse a l'employeur et que personne n'a choisie rend « nicht_bewertet », jamais un defaut.",
+      "ou_c_est_ecrit": "BLANCS.jsonl, entree SOLL-TO-DECIDE-X18-DST-01, avec les deux lectures chiffrees et les trois gestes a faire une fois tranche.",
+      "angle_mort_trouve_en_chemin": "Le banc G2, qui existe pour empecher que deux lois du meme nom divergent, croise arbzgMap contre arbzgMessung — les deux jumelles qui comptent deja pareil. Il ne cite jamais ruheVerstoesse (0 occurrence). 32 tests verts, et la divergence passe dessous."
+    }
+  },
+  "fichiers_source_touches": "AUCUN. Seuls des artefacts de campagne sont ecrits (BLANCS.jsonl, evidence/ABW-X18-DST-01/, ce fichier).",
+  "routage": "Aucun. La divergence vit dans src/lib (perimetre O2) et l'affichage dans src/legacy/App.jsx (O1), mais router maintenant inviterait a aligner les jumelles en code — c'est-a-dire a trancher la paie. Les trois gestes sont nommes dans BLANCS.jsonl et attendent la decision.",
+  "bancs_rejoues": "npx vitest run src/lib/__tests__/g2-arbzg-mesure-et-juge.test.js --maxWorkers=1 -> 1 fichier, 32 tests, 0 rouge (4,9 s), 21.10 20h17. Aucun ancien vert perdu : aucun fichier source n'a bouge."
 }
