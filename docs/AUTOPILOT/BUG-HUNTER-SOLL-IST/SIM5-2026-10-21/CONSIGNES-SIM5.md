@@ -115,9 +115,27 @@ page.** L'annonce de 12 h 40 n'a pas eu lieu, celle de 13 h 15 est partie à
    vu par un salarié. Une forme relevée avant 12 h 40 n'est plus la forme
    attendue après.
 2. **Une Sollbesetzung enregistrée sous un ancien sigle ne peint plus la Schicht
-   incomplète.** Concerne le chapitre 6. Nos cinq salariés jouent `150 SA`,
-   `100 SI`, `250 BE`, `300 SAS` et `400 ATWS B` — pas `200` — donc l'effet
-   devrait nous épargner ; vérifie-le plutôt que de le supposer.
+   incomplète.** Concerne le chapitre 6.
+
+   > **⚠ Correction du 21.10 à 19 h 25 : ce paragraphe disait une chose fausse,
+   > et c'est S4 qui l'a mesurée au lieu de la croire.** J'avais écrit que nos
+   > cinq salariés ne jouent pas `200`, donc que la fixture était épargnée. La
+   > conclusion tient, mais **la raison était fausse** : deux de nos cinq codes
+   > sont eux aussi renommés par `normFunktion` — `250 BE` devient `250 BAE` et
+   > `400 ATWS B` devient `400 ATWS BED`. Trois salariés portent un sigle
+   > renommé dans leurs qualifications : M01 et M03 (`250 BE`), M05 (`250 BE` et
+   > `400 ATWS B`). Leur **fonction active** reste `150 SA`, inchangée.
+   >
+   > Ce qui nous épargne vraiment, c'est autre chose : **la fixture ne porte
+   > aucun Kostenmodell ni aucune Pauschale**, donc il n'y a rien à
+   > ré-appliquer. Une bonne conclusion tirée d'une mauvaise raison tombe dès
+   > que le décor change — si une Pauschale entrait un jour dans le monde du
+   > jeu, l'ancienne phrase aurait menti.
+   >
+   > **Ce qui reste à voir à l'écran**, car cette mesure est au moteur et ne dit
+   > rien de l'affichage : la Sollbesetzung au chapitre 6 et le Gewinn je
+   > Baustelle au chapitre 25. `src/lib/sollBesetzung.js` a changé dans cette
+   > bascule.
 3. **Le Gewinn par Baustelle peut baisser** si une Pauschale du Kostenmodell
    porte un ancien sigle : elle s'applique de nouveau. Concerne le chapitre 25
    et les oracles de rentabilité. **Si un montant de rentabilité change entre
