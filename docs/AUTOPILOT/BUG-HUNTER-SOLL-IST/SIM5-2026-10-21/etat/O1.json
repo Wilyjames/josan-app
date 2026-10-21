@@ -3,9 +3,9 @@
   "titre": "la coque",
   "modele": "claude-opus-5",
   "branche": "sim5/korrektur-o1",
-  "base": "origin/sim5/kampagne = 7c88f473f",
-  "maj_le": "2026-10-21T11:44:29+02:00",
-  "etat": "POSEE ET EN ATTENTE — conforme a l'ordre de Wilfrid du 21.10 : « les Opus ne commencent le travail que quand il va falloir corriger »",
+  "base": "origin/sim5/kampagne fondue ce jour ; tete courante porte le lot 555 = f7c4044bd (index-DDW1eYaE.js), verifie par git merge-base --is-ancestor",
+  "maj_le": "2026-10-21T20:55:00+02:00",
+  "etat": "LOT TRAITE ET POUSSE — trois ecarts recus, trois verdicts rendus, toutes les pieces verifiees une a une apres une coupure en plein vol. La session se ferme : pas d'Opus ouvert sans ecart en main (ordre de Wilfrid du 21.10 au soir).",
   "perimetre": [
     "src/legacy/App.jsx (SEUL integrateur de toute la campagne)",
     "src/modules/schale/",
@@ -13,68 +13,135 @@
     "src/AuthGate.jsx"
   ],
   "comptes_a_moi": [],
-  "pose": {
-    "checkout": "git checkout -B sim5/korrektur-o1 origin/sim5/kampagne, puis rebase sur 7c88f473f — fait",
-    "npm_ci": "reussi integralement, lockfile suivi, aucune dependance touchee ; aucun blocage cdn.sheetjs.com rencontre",
-    "tz": "TZ=Europe/Berlin pose dans chaque commande qui date quelque chose"
+  "lot_recu_le": "2026-10-21 au soir — trois ecarts de la ligne S5, origin/sim5/mesure-s5:docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/ist/formes-X12-X14.json",
+
+  "reprise_apres_coupure": {
+    "quoi": "Une premiere session O1 a ete coupee en plein vol (arret du processus). Son travail etait dans l'arbre, NON COMMITE. Cette passe l'a inventorie et VERIFIE piece par piece au lieu de le refaire, puis l'a complete et pousse.",
+    "ce_qui_etait_juste_et_a_ete_confirme": [
+      "Le controle de bascule : `git diff --stat ac3d9d4ba HEAD` sur les cinq fichiers qui portent ces faits rend VIDE. Rejoue moi-meme. Aucun des trois ecarts n'est perime par la bascule 555.",
+      "La cause de X12 : src/legacy/App.jsx:3089 — relue dans le fichier, l'aiguillage est mot pour mot celui que la note decrit.",
+      "La cause de X14-02 : src/AuthGate.jsx:857-941 — relue ; signOut efface le push, josan_profil_offline (l.877), josan:anmelde-welt (l.878), la Mappe (l.883), les clefs sessionStorage, puis la session. Ni spiegel:* ni josan:anzeige n'y figurent. Cela correspond EXACTEMENT aux trois clefs que S5 a vues partir.",
+      "La cause de X14-01 : les prefixes spiegel:/spiegelstand: ne sont ecrits que dans src/lib/storage.js (l.161-162, l.202) — verifie par grep sur tout src/. Les deux seuls autres endroits qui les nomment sont un commentaire (geraete-schluessel.js:105) et la liste de la diagnose (modules/diagnose/sammler.js:55,62).",
+      "Les quatre citations load-bearing, relues a la source mot pour mot : Wortlaut 208 (docs/ANFORDERUNGEN-WORTLAUT.md:4712-4734), le commentaire de ui-schrift.js:161-171, la regle des trois autorites de geraete-schluessel.js:8-23, et MERK_KEY = josan:navigation (navigation/merkliste.js:20). Aucune n'est inventee ni deplacee.",
+      "Le Soll de X12 : la phrase « aucune valeur seulement locale » existe bien dans paket/02-SOLL-144-ETAPES.json.",
+      "Le banc X12 : 6 clauses, REJOUE VERT le 21.10 a 20:44.",
+      "Le rouge X14-01 : REJOUE le 21.10 a 20:44 — 2 rouges sur 5, identiques a rouge.txt. Et il echoue pour la BONNE raison : ses clauses ③④⑤ passent, ce qui prouve que le vrai signOut du vrai AuthGate s'execute bien (⑤ verifie que les trois clefs qui partent deja partent toujours).",
+      "Les bancs voisins du domaine : REJOUES le 21.10 a 20:45 — 3 fichiers, 28 tests VERTS."
+    ],
+    "ce_qui_etait_FAUX_dans_l_etat_laisse_par_la_session_coupee": [
+      "Elle affirmait avoir ecrit RUN/ROUTAGE.jsonl : le fichier N'EXISTAIT PAS. Il est ecrit par cette passe. Sans lui, le routage de X14-01 vers O2 n'existait nulle part ou la coordination le lit, et le guetteur git ne pouvait pas ouvrir O2.",
+      "Elle affirmait avoir ecrit BLANC-O1-01 dans RUN/BLANCS.jsonl : aucune ligne O1 ne s'y trouvait. Trois blancs O1 y sont ajoutes par cette passe.",
+      "Elle se disait « poussee » : RIEN n'etait commite. Tout l'etait seulement sur le disque, a un arret de processus pres de disparaitre.",
+      "Elle oubliait que CONSIGNES §0 range une decision de Wilfrid parmi les blancs a nommer dans BLANCS.jsonl — les deux SOLL_TO_DECIDE y sont donc portes (BLANC-O1-01)."
+    ],
+    "sondes_temporaires": "cherchees (zz-probe-tmp et semblables) : aucune. La seule copie temporaire de cette passe — le banc X14 recopie dans src/__tests__/ pour rejouer le rouge — a ete retiree aussitot apres la mesure."
   },
-  "verification_demandee_par_les_consignes": {
-    "test_cible": {
-      "commande": "npx vitest run src/__tests__/p3.coque.test.js src/__tests__/bugs947/l02 --maxWorkers=1",
-      "resultat": "18 fichiers, 359 tests, VERTS",
-      "quand": "2026-10-21T11:31:56+02:00",
-      "pourquoi_ceux-la": "ce sont les bancs du perimetre de la coque ; ils donnent la ligne de depart a laquelle toute correction future devra se comparer"
+
+  "controle_de_bascule": {
+    "pourquoi": "les trois ecarts ont ete mesures entre 13 h 45 et 15 h 35 sur le lot 554 ; l'ecran sert le lot 555 depuis 18 h 52. Un ecart qui n'existe plus se ferme PERIME.",
+    "commande": "git diff --stat ac3d9d4ba HEAD -- src/AuthGate.jsx src/lib/storage.js src/lib/ui-schrift.js src/lib/navigation/merkliste.js src/lib/geraete-schluessel.js",
+    "resultat": "VIDE — les cinq fichiers qui portent ces trois faits sont identiques entre le build mesure et le build servi.",
+    "conclusion": "aucun des trois n'est perime. Verdicts rendus sur le fond."
+  },
+
+  "verdicts": [
+    {
+      "id": "ABW-X12-PERSIST-01",
+      "verdict": "SOLL_TO_DECIDE",
+      "reproduit": true,
+      "banc": "src/__tests__/sim5-x12-die-sprache-eines-bueroprofils-wohnt-am-geraet.test.js (6 clauses, VERT en prouvant le fait)",
+      "preuve": "evidence/ABW-X12-PERSIST-01/fix/reproduction.txt",
+      "note": "fix/ABW-X12-PERSIST-01.md",
+      "blanc": "BLANC-O1-01 dans BLANCS.jsonl",
+      "cause": "src/legacy/App.jsx:3089-3093 — l'ecran du salarie lit stammdaten.sprache, tout autre profil lit ui.lang, c'est-a-dire josan:anzeige, l'appareil. Un profil de bureau n'a pas de dossier ou ranger sa langue.",
+      "pourquoi_pas_corrige": "le Soll de X12 (« aucune valeur seulement locale ») contredit une decision de Wilfrid encore debout — Wortlaut 208, 12.09.2026 : « la langue se change aussi localement ». CONSIGNES §2 : une contradiction entre le contrat et une regle documentee se rend en SOLL_TO_DECIDE avec les deux textes cites. Trois reponses possibles sont ecrites dans la note, avec ce que chacune coute.",
+      "ce_que_le_code_fait_est_ce_que_208_a_PROGRAMME": "verifie : `lang` est dans UI_LOKALE_FELDER (ui-schrift.js:182), donc `ohneAnzeige` le retire de l'ecriture partagee, et il vit dans josan:anzeige. C'est le texte de 208, ligne pour ligne. Le fait mesure n'est pas un oubli, c'est la regle."
     },
-    "gate_sweep_dune_porte": {
-      "commande": "node scripts/v10/gardes/gate-sweep.mjs --tor bestaetigungRepository.antwort",
-      "resultat": "porte lue a src/modules/bestaetigung/repository.js:336 — 10 controles gruen (avec leur ligne de preuve), 1 ohne (CLOSED MONTH, motif nomme) ; corpus resolu affiche",
-      "quand": "2026-10-21T11:38:00+02:00",
-      "precaution_prise": "en-tete et imports du script lus AVANT de l'appeler (CONSIGNES §3 : jamais un script de scripts/v10 « pour voir s'il demarre »). Verifie : lecture seule, aucun fetch, aucun supabase, aucun writeFileSync, aucun process.env — il ne lit que src/ sur le disque. Aucune cible par defaut vers un monde en ligne.",
-      "porte_choisie_pourquoi": "mon perimetre ne contient AUCUNE porte de repository — le balayage mesure les methodes des objets xxxRepository, et App.jsx / schale / navigation / AuthGate n'en exportent pas. J'ai donc pris une porte voisine, celle que la coque appelle depuis l'ecran du Mitarbeiter (App.jsx l.19945), pour prouver que je sais interroger l'instrument."
+    {
+      "id": "ABW-X14-ACCOUNT-02",
+      "verdict": "SOLL_TO_DECIDE",
+      "reproduit": true,
+      "banc": "meme banc que X12, plus la clause ④ du banc d'AuthGate (josan:anzeige survit au depart, et c'est voulu aujourd'hui)",
+      "preuve": "evidence/ABW-X14-ACCOUNT-02/fix/reproduction.txt",
+      "note": "fix/ABW-X14-ACCOUNT-02.md",
+      "blanc": "BLANC-O1-01 dans BLANCS.jsonl — le MEME, une seule decision ferme les deux",
+      "cause": "src/AuthGate.jsx:857-941 — signOut n'efface pas josan:anzeige, delibere : lib/geraete-schluessel.js:8-13, « les effacer, c'est perdre le choix de quelqu'un ».",
+      "pourquoi_pas_corrige": "S5 le dit elle-meme : c'est le meme fait que X12 vu de l'autre cote. UNE seule decision de Wilfrid ferme les deux. Effacer la clef au depart fermerait cet ecart et en ouvrirait un plus large : la personne qui se reconnecte sur SON poste perdrait theme, taille, police et langue a chaque depart. Ce n'est pas le plus petit changement coherent, c'est un echange de defaut.",
+      "verse_au_meme_dossier": "josan:navigation (recents et favoris, src/lib/navigation/merkliste.js:20) survit aussi et pose exactement la meme question — nomme dans la note pour que Wilfrid tranche une fois, pas deux."
     },
-    "banc_du_gate_sweep": {
-      "commande": "npx vitest run src/__tests__/gate-sweep --maxWorkers=1",
-      "resultat": "3 fichiers, 55 tests, VERTS",
-      "quand": "2026-10-21T11:39:26+02:00"
+    {
+      "id": "ABW-X14-ACCOUNT-01",
+      "verdict": "ROUTE vers O2",
+      "reproduit": true,
+      "routage": "ROUTAGE.jsonl — ECRIT ET POUSSE par cette passe (il manquait)",
+      "banc": "evidence/ABW-X14-ACCOUNT-01/fix/sim5-x14-der-spiegel-wechselt-nicht-den-besitzer.test.js.txt — monte le VRAI AuthGate, joue App.onSignOut(), relit les clefs. 2 rouges sur 5, et ce sont les deux bons.",
+      "preuve": "evidence/ABW-X14-ACCOUNT-01/fix/rouge.txt",
+      "note": "fix/ABW-X14-ACCOUNT-01.md",
+      "blanc": "BLANC-O1-02 dans BLANCS.jsonl",
+      "cause": "src/lib/storage.js:160-217 — les prefixes spiegel: et spiegelstand: ne sont nommes que la, et storage.js n'exporte aucune fonction d'oubli. Le site d'appel manquant est chez moi (src/AuthGate.jsx, juste apres supabase.auth.signOut l.939).",
+      "pourquoi_route": "balayer spiegel: depuis AuthGate ferait de lui la TROISIEME autorite sur ce prefixe — exactement le defaut dont lib/geraete-schluessel.js:18-23 est ne (« le 13.09 en a montre le prix »). L'effaceur appartient a l'ecrivain. Mon brief le prevoyait en toutes lettres : « si la cause tombe dans src/lib/storage.js, ROUTAGE vers O2 ».",
+      "banc_rouge_non_pose_dans_src": "volontaire, et dit ici, dans la note ET dans ROUTAGE.jsonl. Le banc vit sous evidence/ et non dans src/__tests__/ : je ne peux pas fermer ce rouge sur ma branche, et un rouge connu pose sur une branche que la coordination integre rendrait la suite de la campagne rouge pour un defaut qu'aucune ligne ne peut clore seule. Rien n'est masque — le rouge est reproduit, rejoue, garde mot pour mot et nomme a trois endroits.",
+      "aucun_de_nous_deux_seul": "O2 pose l'export dans storage.js, O1 pose l'import et l'appel dans AuthGate.jsx. La coordination doit les faire atterrir ensemble."
     }
-  },
-  "lu_avant_tout_geste": [
-    "CONSIGNES-SIM5.md en entier, dans sa version a jour (7c88f473f) — dont le point 0 et le point 9",
-    "PERIMETRES-SIM5.md a jour",
-    "RUN.md",
-    "docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M4.jsonl — six constats, a relire porte par porte le jour ou un ecart tombera chez moi : certains rouges du Pruefstand sont tenus ouverts expres"
   ],
-  "brief_de_depart_retracte": {
-    "quoi": "Mon brief demandait une relecture adverse du perimetre et un fichier STATIC-CANDIDATES-O1.md. La version a jour de CONSIGNES-SIM5.md retire cette instruction en toutes lettres (« Ces instructions sont retirees. Ne fais pas cette relecture, n'ecris pas ce fichier ») et PERIMETRES-SIM5.md la remplace par « O1 a O7 attendent, et c'est leur travail ».",
-    "ce_que_jai_fait": "La relecture avait ete faite et poussee AVANT que cette version des consignes n'arrive sur origin/sim5/kampagne (ma base etait 775f1d707). Des la lecture de la nouvelle loi, les trois fichiers qu'elle retire — STATIC-CANDIDATES-O1.md, DEMANDES-ECRAN.jsonl, BLANCS.jsonl — ont ete retires de l'arbre suivi : la campagne ne porte plus de suspicions que personne n'a vues. Ils restent dans l'historique de cette branche (commit « O1 la coque : la relecture adverse du perimetre ») si la coordination les veut un jour.",
-    "la_seule_chose_que_je_garde_en_memoire": "rien a corriger d'avance. Le jour ou un ecart confirme tombera chez moi, je repartirai du contrat et des preuves d'ecran, pas de cette relecture."
+
+  "ce_qui_doit_partir_et_ce_qui_reste_a_la_deconnexion": {
+    "pourquoi_ce_tableau": "le brief demandait un menage CIBLE, pas un balayage : un effacement trop large casserait le mode hors ligne. Chaque famille a ete regardee chez SES lecteurs, pas seulement chez son ecrivain (regle de la maison : une forme de stockage qu'on change cherche TOUS ses lecteurs).",
+    "part": {
+      "spiegel:*": "COPIE du serveur faite par CE compte ; lue par spiegelLesen (storage.js:164) seulement quand la lecture serveur tombe",
+      "spiegelstand:*": "la date du miroir ci-dessus ; lue par spiegelStandLesen a la mise EN FILE d'une ecriture, JAMAIS au rejeu — l'effacer n'affaiblit donc aucune garde deja posee"
+    },
+    "reste": {
+      "ausstand:*": "doctrine B — des signatures que le serveur n'a pas vues ; et kontoAngleichen GARE deja ce qui est a un autre compte, sans l'envoyer ni le jeter",
+      "josan:anzeige": "DECISION de l'appareil, Wortlaut 207 et 208 — question rendue en SOLL_TO_DECIDE, pas tranchee ici",
+      "josan:navigation": "meme nature, meme question, meme SOLL_TO_DECIDE",
+      "josan_login_lang": "la langue de la porte, avant qu'un compte existe"
+    },
+    "le_hors_ligne_n_est_pas_casse": "le demarrage sans reseau (AuthGate.jsx, profilNotausgang) exige une session vivante ET josan_profil_offline — or ce dernier est deja efface par ce meme depart (l.877), et le jeton sb-* aussi. Apres un depart VOULU le demarrage hors ligne est DEJA impossible : le miroir ne sert plus personne. Un simple rechargement ne passe pas par signOut : session, profil hors ligne et miroir y restent tous les trois."
   },
-  "ecarts_pris": [],
-  "routages": [],
-  "corrections": [],
-  "bloque": {
-    "cause": "JOSAN_V10_KAMPAGNE_PASSWORT absente des environnements cloud. Les quatre lignes de mesure qui ont pousse quelque chose le disent toutes : S1, S3 et S5 en BLOCKED_ENV faute de compte ouvrable ; S4 n'a pu travailler qu'au moteur (ENGINE), niveau qui ne ferme aucune etape d'ecran.",
-    "consequence_pour_O1": "aucun ecart prouve a l'ecran n'existe, donc aucun ne peut tomber dans mon perimetre. Je n'ai rien a corriger, et le point 0 m'interdit de corriger sur autre chose qu'un ecran.",
-    "ce_que_je_ne_fais_pas": "je ne cherche pas de defauts dans le code en attendant (ordre de Wilfrid du 21.10), je n'ouvre aucun compte (aucun ne m'est attribue), et je ne contourne pas le mot de passe absent.",
-    "remede": "Wilfrid pose la variable dans les reglages de l'environnement cloud ; une NOUVELLE session la reprend."
-  },
+
+  "bancs_joues": [
+    {
+      "commande": "npx vitest run src/__tests__/sim5-x12-die-sprache-eines-bueroprofils-wohnt-am-geraet.test.js --maxWorkers=1",
+      "resultat": "6 tests VERTS",
+      "quand": "2026-10-21T20:44:09+02:00 (rejoue par la passe de reprise)"
+    },
+    {
+      "commande": "npx vitest run src/__tests__/sim5-x14-der-spiegel-wechselt-nicht-den-besitzer.test.js --maxWorkers=1 (copie temporaire depuis evidence/, retiree aussitot)",
+      "resultat": "2 ROUGES sur 5, identiques a rouge.txt — le rouge est reel et reproductible",
+      "quand": "2026-10-21T20:44:56+02:00 (rejoue par la passe de reprise)"
+    },
+    {
+      "commande": "npx vitest run src/__tests__/abmelden-nur-dieses-geraet.test.js src/__tests__/v10.die-sprache-des-messplatzes-steht-fest.test.js src/lib/__tests__/ein-cache-loescht-kopien-keine-entscheidungen.test.js --maxWorkers=1",
+      "resultat": "3 fichiers, 28 tests VERTS — les bancs voisins du domaine, aucun ancien vert perdu",
+      "quand": "2026-10-21T20:45:44+02:00 (rejoue par la passe de reprise)"
+    }
+  ],
+  "ram": "verifiee avant chaque banc (Get-CimInstance Win32_OperatingSystem, FreePhysicalMemory) : 1785 Mo puis 1985 Mo — toujours au-dessus du seuil de 800 Mo, aucune attente necessaire. vitest cible, --maxWorkers=1, un banc a la fois, jamais la suite entiere.",
+  "gate_sweep": "non joue, et c'est juste : aucune porte de repository n'a ete touchee. Aucun fichier source de mon perimetre n'a ete modifie d'une ligne.",
+  "aucune_ligne_de_source_modifiee": "exact, et c'est le point le plus important de ce lot. Il n'a produit AUCUN correctif : deux SOLL_TO_DECIDE et un ROUTAGE. Seuls un banc (src/__tests__/sim5-x12-...), trois notes, les preuves, ROUTAGE.jsonl, trois lignes de BLANCS.jsonl et cet etat ont ete ecrits. Aucune insertion dans App.jsx, aucune citation de ligne du LAUF 4 decalee.",
+
+  "fragilite_connue_du_banc_que_je_pose": "src/__tests__/sim5-x12-... lit la SOURCE de App.jsx et de ui-schrift.js (clauses ⑤ et ⑥), comme le LAUF 4 le fait pour ses constats. Il cherche par litteral (indexOf), pas par numero de ligne : il survit donc a un decalage de lignes. Mais la clause ⑥ s'appuie sur une PHRASE DE COMMENTAIRE de ui-schrift.js (« la langue d'un SALARIE reste celle de son dossier ») : si O2 reformule ce commentaire, ce banc rougit pour une raison qui n'est pas un defaut. Dit ici pour que la coordination le sache avant de s'en etonner.",
+
+  "verifications_faites_avant_de_corriger": [
+    "docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M4.jsonl relu : ses constats portent sur unterkunft, ln, antraege et zeitbefund. AUCUN ne touche la deconnexion, le miroir local ni la langue. Rien a menager de ce cote.",
+    "aucune migration SQL ecrite.",
+    "aucune connexion navigateur, aucun compte ouvert — O1 n'en a aucun, et n'en a jamais ouvert.",
+    "aucun script de scripts/v10 appele.",
+    "aucun src/diagnose/*.json touche, aucun KRITERIEN ni exemption du Gate Sweep touches, aucun plafond hausse."
+  ],
+  "blancs_que_je_ne_peux_pas_fermer": [
+    "BLANC-O1-01 — la decision de Wilfrid sur X12-01 et X14-02 (les deux SOLL_TO_DECIDE).",
+    "BLANC-O1-02 — la relecture a l'ecran apres le correctif de X14-01, qui n'existera qu'une fois O2 et O1 poses ensemble.",
+    "BLANC-O1-03 — BL-X12-02 et BL-X14-02, les deux blancs de S5 qui restent a elle (second appareil reel ; deux comptes aux droits franchement disjoints)."
+  ],
   "lois_que_je_tiens": [
-    "App.jsx : REMPLACER, JAMAIS INSERER. Reecrire des lignes existantes a nombre de lignes egal, ou recaler dans le meme geste les citations du LAUF 4 qui pointent ce fichier. Aucun commentaire ajoute dans App.jsx. Le 21.10 au matin, dix lignes ajoutees dans un autre fichier ont decale les citations et fait cinq rouges.",
-    "AuthGate.jsx : la symetrie apparente est un mauvais guide. Trois endroits oublient le monde choisi (l.467 SIGNED_OUT, l.494 beiSitzungTot, l.878 signOut) ; le quatrieme — l'effet de relecture du profil, l.564-586 — ne doit PAS, parce que la porte vient d'y ranger le choix de l'arrivant. L'oublier faisait passer un compte sans droit Disposition de REFUSE a admis en silence dans l'autre monde.",
-    "Jamais masquer un rouge : aucune assertion affaiblie ou supprimee, aucun skip/todo/it.fails, aucun timeout hausse, aucune valeur de repli qui cache, aucun oracle/fixture/snapshot/registre regenere, aucun KRITERIEN ni exemption du Gate Sweep touches, aucun src/diagnose/*.json edite a la main. Les plafonds de cette maison ne montent jamais.",
-    "Une cause hors de mon perimetre ne se corrige pas : elle part dans ROUTAGE.jsonl vers la ligne qui la porte.",
-    "Je ne pousse que sur sim5/korrektur-o1, jamais sur une autre branche, jamais sur bugs947/integration.",
-    "Je n'ouvre aucun compte : aucun ne m'est attribue, et je ne mesure pas a l'ecran."
+    "App.jsx : REMPLACER, JAMAIS INSERER. Ce lot n'y a pas touche.",
+    "Jamais masquer un rouge : aucune assertion affaiblie, aucun skip/todo/it.fails, aucun timeout hausse, aucun oracle/fixture/snapshot/registre regenere.",
+    "Une cause hors de mon perimetre ne se corrige pas : ROUTAGE.jsonl.",
+    "Je ne pousse que sur sim5/korrektur-o1.",
+    "Je n'ouvre aucun compte et je ne mesure pas a l'ecran : la fermeture d'une etape appartient a la ligne de mesure.",
+    "Rien de verifie ne se perd, rien de non verifie ne se garde sur parole : c'est ce qui a fait reecrire cet etat."
   ],
-  "prochaine_action_exacte": "ATTENDRE. A chaque reveil : git fetch origin ; si origin/sim5/kampagne a avance, rebaser sim5/korrektur-o1 dessus ; relire ist/*.json (les ecarts pousses par les mesures) et ist/contre-*.json (la contre-verification de S2). Ne rien faire d'autre tant qu'aucun ecart CONFIRME — prouve a l'ecran au niveau BROWSER_STAGING et contre-verifie par un agent distinct — n'a sa cause dans src/legacy/App.jsx, src/modules/schale/, src/modules/navigation/ ou src/AuthGate.jsx. Quand un tel ecart arrive, les bloquants d'abord, et dans cet ordre sans en sauter un : (1) le reproduire moi-meme depuis l'affirmation et le contrat, sans chercher le raisonnement du decouvreur — non reproduit = non corrige ; (2) trouver la cause en lisant les preuves d'ecran ; (3) ecrire D'ABORD un test vitest ordinaire et minimal qui echoue sur le code actuel pour la bonne raison, sortie gardee en evidence/<abw>/fix/rouge.txt ; (4) corriger la cause par le plus petit changement coherent, en REMPLACANT et jamais en inserant dans App.jsx ; (5) rejouer le meme test (vert.txt), les tests voisins du domaine, et le Gate Sweep des portes touchees — aucun ancien vert ne se perd ; (6) ecrire fix/<abw>.md ; (7) fermer dans le MEME geste le blanc qui accompagne l'ecart, et nommer dans BLANCS.jsonl celui qui ne peut pas se fermer tout de suite.",
-  "releve_des_mesures": {
-    "fait_le": "2026-10-21T11:44:29+02:00",
-    "methode": "git fetch origin, puis lecture de ist/ sur les cinq branches de mesure — sans ouvrir un seul compte (aucun ne m'est attribue)",
-    "sim5/kampagne (S1)": "ist/ vide ; etat/S1.json : bloquee sur JOSAN_V10_KAMPAGNE_PASSWORT absente de son environnement cloud",
-    "sim5/mesure-s2 (contre-epreuve)": "ist/ vide — aucune contre-verification n'existe encore, donc aucun ecart ne peut etre CONFIRME au sens du point 8",
-    "sim5/mesure-s3 (droits)": "4 fichiers ; transversal-X01-X02-X03.json : 9 BLOCKED_ENV, 0 FAILED, 0 PASS — aucun compte ouvrable",
-    "sim5/mesure-s4 (chiffres)": "oracles-moteur.json : 56 oracles mesures, 56 attendus, 0 manquant, 56 concordants, 0 ecart. Niveau ENGINE, et le fichier le dit lui-meme : ENGINE ne ferme pas une etape d'ecran",
-    "sim5/mesure-s5 (formes)": "4 fichiers, tous BLOCKED_ENV sur la meme cause ; kapitel-29-s5.json porte S141 et S142 — les deux etapes du chapitre 29 qui touchent ma coque — en BLOCKED_ENV, instances nulles",
-    "conclusion": "ZERO ecart prouve a l'ecran dans toute la campagne, donc zero ecart confirme, donc rien a corriger pour O1. Le blocage est le meme partout : le mot de passe de campagne n'est pas pose dans les environnements cloud, donc aucun ecran n'a encore ete joue."
-  }
+  "prochaine_action_exacte": "AUCUNE DE MA PART — la session se ferme, le lot est traite et pousse. Pour qui reprend O1 : (1) si Wilfrid a tranche BLANC-O1-01, appliquer celle des trois voies qu'il choisit — la voie (c), cloisonner josan:anzeige et josan:navigation par compte sur l'appareil, est la seule qui tombe entierement dans AuthGate.jsx et ne contredit pas Wortlaut 208 ; (2) si O2 a pose spiegelVergessen() dans src/lib/storage.js, recopier evidence/ABW-X14-ACCOUNT-01/fix/sim5-x14-der-spiegel-wechselt-nicht-den-besitzer.test.js.txt dans src/__tests__/, verifier le rouge, poser l'import et l'appel dans AuthGate.jsx APRES supabase.auth.signOut (l.939) et JAMAIS avant — la fenetre en caracteres du banc abmelden-nur-dieses-geraet se mesure autour de l'armement du drapeau n°338 : 683 sur 700, 17 de marge — rejouer ce banc-la dans le meme geste, puis ecrire vert.txt."
 }
