@@ -7,7 +7,7 @@
   "modeles": { "mesure": "claude-sonnet-5", "correction": "claude-opus-5" },
   "soll_recalcul": { "oracles": 56, "concordants": 56, "fautes_fixture": 0 },
   "lots": {
-    "0": "FAIT", "1": "A_FAIRE", "2": "A_FAIRE", "3": "A_FAIRE", "4": "A_FAIRE", "5": "A_FAIRE", "6": "A_FAIRE",
+    "0": "FAIT", "1": "PARTIEL (chapitre 1 : 2 PASS/6 BLOCKED_ENV/9 NOT_RUN sur 17 ; chapitre 2 : 0 PASS/5 BLOCKED_ENV/7 NOT_RUN sur 12 — voir ist/kapitel-01.json, ist/kapitel-02.json)", "2": "A_FAIRE", "3": "A_FAIRE", "4": "A_FAIRE", "5": "A_FAIRE", "6": "A_FAIRE",
     "7": "A_FAIRE", "8": "A_FAIRE", "9": "A_FAIRE", "10": "A_FAIRE", "11": "A_FAIRE", "12": "A_FAIRE", "13": "A_FAIRE"
   },
   "lot0_detail": {
@@ -43,5 +43,6 @@
     "non_recidive": "Apres ce constat, plus aucun compte hors de ma liste (master, chefin, teamleiter, einsatzleiter, verwaltung + les 5 p-sim5-m0X) n'a ete touche."
   },
   "deploiements": [],
-  "prochaine_action": "Lot 0 termine. Enchainer lot 1 (chapitres 1-2, S001-S009) sur mes seuls comptes (S1). p-rolle-einsatzleiter reste a reprendre au chapitre 3 si le besoin se confirme."
+  "chapitre_2_resume": "Joue le 21.10 soir sous build index-DDW1eYaE.js (clause 555, inchange). 0 PASS, 5 BLOCKED_ENV (S008, compte p-rolle-lohn hors perimetre S1), 7 NOT_RUN (S006 x5 + S007 + S009, chacun avec 2-3 assertions sur 4 prouvees a l'ecran), 0 FAILED sur 12 instances. Semeur : le client KUNDE-MUSTER (chantiers A/B/C, chapitre 5+) N'EXISTAIT PAS sur le staging — CREE (type FWD, persistance verifiee). Combinaison 302 (double-metier de C) confirmee active. Erreur de resolution de PLAN-DE-JEU.md trouvee (S007/S009 doivent se jouer sous master, pas verwaltung : Kombinationen est gardee par DARF_RECHTE_AENDERN). Detail : ist/kapitel-02.json, BLANCS.jsonl (6 nouvelles entrees), WELT-SIM5.json (kunden, combinaisons).",
+  "prochaine_action": "Chapitre 3 (S010-S022, lot 2 : documents/Nachweise/formations/PSA) sur mes comptes a moi. p-rolle-einsatzleiter et la connexion reelle de M02/M03/M04 restent a reprendre (voir etat/S1.json)."
 }
