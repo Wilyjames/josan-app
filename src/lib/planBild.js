@@ -38,7 +38,7 @@
 //  du dictionnaire (aucune clé neuve) ou ceux du texte WhatsApp.
 // ============================================================
 import { DAYS_S, MONATE } from "./dates.js";
-import { PLAN_BITTE, teamText, kontaktText, einweisungText } from "./planNachricht.js";
+import { PLAN_BITTE, teamText, kontaktText, einweisungText, materialText } from "./planNachricht.js";
 
 /** La largeur d'une colonne de jour, à densité 1. Elle est large parce qu'on
  *  doit « très bien lire ce qui se passe » : une valeur tient sur une ligne,
@@ -99,7 +99,9 @@ const mitTel = (p) => (p.tel ? `${p.name} (+${p.tel})` : p.name);
 // La phrase du texte WhatsApp, mot pour mot (planNachricht.js) : le texte ne
 // la traduit pas, l'image non plus — les deux disent la même chose.
 const KRITISCH = "KRITISCHER EINSATZ — besondere Vorsicht!";
-const materialText = (mm) => `${mm.name}${mm.menge ? ` ×${mm.menge}` : ""}${mm.standort ? ` (${mm.standort})` : ""}`;
+// 21.10.2026 : la ligne de matériel (unité, Box d'un ATWS, statut du jour)
+// s'écrit avec la fonction du texte, `materialText` de planNachricht.js : une
+// seconde copie avait déjà divergé d'un champ dès le premier ajout.
 
 /** Les rubriques d'UNE Schicht, dans l'ordre du texte, sans rubrique vide.
  *  Chaque ligne est un couple { label, wert } — le libellé porte le sens, la
@@ -145,7 +147,7 @@ export function kartenRubriken(e, T, wer = "Du") {
     ? paar(T("Fahrer"), `${wer} · ${T("Fahrgemeinschaft")}${fz.mit.length ? ` · ${T("mit Auto")}: ${fz.mit.map(mitTel).join(", ")}` : ""}`)
     : fz.mit.length ? paar(T("Fahrgemeinschaft"), fz.mit.map(mitTel).join(", "))
       : paar(T("Fahrzeug"), T("Ohne Fahrzeug"))]);
-  rubrik(T("Material"), (e.material || []).map((mm, i) => paar(i ? "" : T("Material"), materialText(mm))));
+  rubrik(T("Material"), (e.material || []).map((mm, i) => paar(i ? "" : T("Material"), materialText(mm, T))));
   rubrik(T("Sicherheit"), [
     paar(T("Einweisung"), e.einweisung ? einweisungText(e.einweisung) : ""),
     paar("Betra", e.betra),
