@@ -5,6 +5,28 @@ Aucune ligne de mesure ni de correction n'y écrit : chacune tient son
 `RUN/etat/<ligne>.json`, et S1 seule tient `RUN/STATE.json`. Un fichier, un
 écrivain — c'est la règle qui nous évite les conflits.
 
+## Qui coordonne, et la leçon des deux fenêtres
+
+**Une seule fenêtre coordonne SIM5 : la session `[338caa]`**, sur le poste de
+Wilfrid. Il y en a eu deux pendant une heure, portant le même titre, et la
+fenêtre qui déploie ne savait pas à laquelle écrire. La seconde s'est retirée en
+rendant des comptes — elle n'écrit plus sous ce dossier, ne pousse plus sur
+`sim5/kampagne`, ne lance ni n'arrête aucune ligne — puis Wilfrid l'a fermée.
+
+⚠ **Les deux fenêtres se souvenaient sincèrement d'avoir fait les mêmes gestes.**
+La seconde était très probablement un fork de la première : un fork hérite du
+transcript entier, donc il se rappelle avoir posé le worktree et écrit les
+consignes. Aucune des deux ne mentait.
+
+**La règle qui en sort : le dépôt tranche, pas la mémoire d'une session.** Si
+une fenêtre affirme « j'ai déjà fait X », on le vérifie par `git log` avant de
+le croire — le sien comme le nôtre.
+
+Et la seconde a nommé le vrai danger mieux que moi : **le risque n'est pas que
+l'une garde la ligne, c'est que les deux la lâchent.** C'est exactement ce qui
+est arrivé aux lignes S1 et S5 cet après-midi, chacune se retirant poliment
+devant l'autre jusqu'à ce que plus personne ne bâtisse le monde.
+
 ## La cible, et le code que l'écran sert vraiment
 
 | | |
