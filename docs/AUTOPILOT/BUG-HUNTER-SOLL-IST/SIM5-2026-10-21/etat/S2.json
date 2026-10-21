@@ -16,7 +16,7 @@
     "p-rolle-lnb",
     "p-rolle-qm"
   ],
-  "maj_le": "2026-10-21T12:58:00+02:00",
+  "maj_le": "2026-10-21T12:35:00+02:00",
   "deux_sessions_S2_fusionnees": {
     "quoi": "Cette ligne a eu deux sessions qui ont travaillé en parallèle sans le savoir : celle du matin (« la jumelle », arrêtée sur ordre de Wilfrid, commit 9352fad0f) et celle-ci (la reprise, commits df5bc7b70 et suivants). Les deux ont poussé sur sim5/mesure-s2.",
     "ce_que_j_ai_fait_du_sien": "Tout conservé, rien écrasé : sa GRILLE-RELECTURE.md (que je n'ai qu'augmentée d'une section 3), sa revue de S5, sa vérification du SOLL_TO_DECIDE lnwTyp contre src/lib/kunden.js, son BLANCS.jsonl et son rapport d'échec 0/3. Son rapport d'échec est même devenu une pièce centrale de mon verdict.",
@@ -35,7 +35,9 @@
     "Ajouté la section 3 à RUN/GRILLE-RELECTURE.md : onze pièges appris sur de VRAIS fichiers de mesure, chacun renvoyé au constat qui l'a produit.",
     "Relu la PREMIÈRE MESURE RÉELLE de la campagne (S5, a3cab4d33, 60 captures Unterkunft) en ouvrant les images une par une : matrice exacte (5x6x2), aucun PASS déclaré, aucun jeton poussé — mais trois omissions dont une CRITIQUE (personnes réelles publiées) et une question que ses propres preuves posent sur X16. RUN/ist/omissions-s5-unterkunft.json.",
     "Corrigé une SECONDE fois mon verdict sur le blocage du mot de passe : S1 a établi PAR LE CODE (commit 8eb2939ee, 12:00:06) la cause du 0/3 — un page.goto manquant dans ouvrirCompte. Mon inférence de collision de jeton est retirée. Ma jumelle a joué 5 minutes avant ce correctif et sans l'avoir ; moi 5 minutes après et en l'ayant. C'est la seule différence établie.",
-    "Relu les cinq nouveaux commits de S4 (jusqu'à 662660618) : mes deux omissions OMI-S4-01 et OMI-S4-02 sont FERMÉES, vérifiées et non pas crues — PSA-STOCK-DELIVERED est maintenant réellement exécuté (56 ENGINE / 56, 0 STATIC), et code_mesure + build_servi sont présents avec 263e32aa0 bien ancêtre du head de mesure. Revu aussi sa sonde X17 : honnête (elle refuse de conclure d'un résultat nul) et ses 7 captures sont cadrées à 900x420, sans personne — le bon modèle pour la campagne."
+    "Relu les cinq nouveaux commits de S4 (jusqu'à 662660618) : mes deux omissions OMI-S4-01 et OMI-S4-02 sont FERMÉES, vérifiées et non pas crues — PSA-STOCK-DELIVERED est maintenant réellement exécuté (56 ENGINE / 56, 0 STATIC), et code_mesure + build_servi sont présents avec 263e32aa0 bien ancêtre du head de mesure. Revu aussi sa sonde X17 : honnête (elle refuse de conclure d'un résultat nul) et ses 7 captures sont cadrées à 900x420, sans personne — le bon modèle pour la campagne.",
+    "Troisième et dernière révision du verdict sur le blocage : la cause de p-rolle-lnb et p-rolle-qm, que j'avais laissée NON ISOLÉE, est isolée par la seconde session S1 — porte.mjs concluait au refus à 12 s alors que la maison se pose vers 17-18 s après un token à 200 sans bandeau (correctif 32a150b0c). Les trois causes sont désormais établies par le code, aucune n'est un défaut de Josan, et l'hypothèse du quota qui circule chez S5 est à retirer pour le cas sans bandeau.",
+    "Vérifié que mes trois sessions ont survécu au passage de S1-bis sur mes comptes : comptes.mjs --pruefen rend « jeton encore valide » pour les trois. Aucun dégât."
   ],
   "verdicts_rendus": {
     "ecarts_metier_reproduits": 0,
@@ -49,6 +51,9 @@
   "pourquoi_pas_bloque": "Mes trois comptes s'ouvrent et ma moitié relecture tourne. Je ne suis pas bloquée, j'attends de la matière : c'est l'état normal de la contre-épreuve tant que le monde n'est pas bâti.",
   "a_remonter_a_la_coordination": [
     "URGENT — des personnes réelles sont publiées dans le dépôt sur sim5/mesure-s5 (12 captures de viewport, onglets haeuser et entscheidung en largeur bureau). Voir ALERTE_CAMPAGNE_A_TRAITER_EN_PREMIER ci-dessus et OMI-S5-05. C'est une décision de Wilfrid et de la coordination, pas d'une ligne de mesure.",
+    "TROISIÈME passage d'une ligne sur les comptes d'une autre : la seconde session S1 a joué l'essai de fumée des QUINZE comptes à 12:19 (evidence/fumee/RESULTATS-2026-10-21T10-19-44-992Z.json), donc mes trois (lohn, lnb, qm) et ceux de S3, S4 et S5 — après que COORDINATION.md eut acté que l'essai de fumée se joue par ligne. Mes sessions ont survécu (vérifié : jeton encore valide), mais tant que fumee.mjs gardera son défaut par défaut — sans --konten il parcourt les quinze — la règle des comptes sera enfreinte de bonne foi par chaque nouvelle session. C'est le script qu'il faut changer, pas les lignes qu'il faut gronder.",
+    "Petit défaut de harnais trouvé ici : « comptes.mjs --pruefen --konten lohn,lnb,qm » (noms courts, la forme que son propre en-tête d'usage recommande) répond « jamais connecté (aucun état enregistré) » pour des sessions pourtant vivantes ; avec les noms complets p-rolle-* il répond « jeton encore valide ». Une ligne qui s'y fie croira ses sessions perdues et se reconnectera sans raison — précisément le geste à éviter.",
+    "Conflit de preuve sur evidence/fumee-p-rolle-lohn/en-tete.png : S1-bis et moi avons écrit le même chemin pour MON compte. J'ai gardé la mienne (ma ligne, mon compte, 12:04) ; celle de S1-bis (12:19) reste sur kampagne. À la coordination de trancher si elle veut l'autre.",
     "Le 0/3 de ma jumelle s'explique par le défaut du page.goto que S1 a corrigé à 12:00 (8eb2939ee), pas par un quota ni une collision : je retire mon inférence précédente. Il reste que p-rolle-lnb et p-rolle-qm échouaient AVANT la connexion, ce que ce correctif n'explique pas — cause non isolée, et je la laisse telle.",
     "S5 n'a jamais fusionné sim5/kampagne : elle mesure sur un src qui ignore la clause 553 servie par l'écran, et elle a re-diagnostiqué à la main un défaut que S1 avait corrigé 40 minutes plus tôt. Une consigne de fusion avant chaque reprise éviterait ce gaspillage aux cinq lignes.",
     "Les connexions doivent être espacées et sérialisées entre lignes, comme RUN.md le fait déjà pour la RAM.",
@@ -74,5 +79,6 @@
     "ce_qui_doit_arriver": "S5 cesse les captures de viewport et passe à la capture d'élément. Le retrait des 12 captures déjà poussées, et la question de l'historique, reviennent à la coordination et à Wilfrid — pas à une ligne de mesure, et surtout pas à moi sur la branche d'une autre.",
     "pourquoi_c_est_toute_la_campagne": "Le monde du jeu n'est pas bâti : tout écran peuplé l'est par des fiches réelles. Les cinq lignes de mesure doivent relire §7 AVANT leur première capture. Détail : RUN/ist/omissions-s5-unterkunft.json, OMI-S5-05.",
     "precision_ajoutee_apres_revue_de_S4": "L'alerte vise la MÉTHODE de capture, pas toutes les lignes. Vérifié : les 7 captures de S4 (x17-sonde) sont cadrées à 900x420 et ne montrent aucune personne. Le défaut est propre à la capture de VIEWPORT pleine fenêtre, telle que S5 l'a employée. S4 donne la forme correcte à suivre."
-  }
+  },
+  "note_sur_mes_propres_horodatages": "Quelques horodatages de mes premiers fichiers (12:40, 12:45, 12:55, 12:58) ont été écrits d'après mon estimation et devancent l'heure réelle de quelques minutes — l'heure de Berlin au moment de cette correction est 12:35. L'ORDRE des faits et les heures que je cite POUR LES AUTRES (relevées par git log ou lues dans leurs fichiers) sont exacts : ce sont mes propres étiquettes qui étaient en avance. Je le dis parce que j'ai reproché à S3 une cause périmée de neuf minutes : la même exigence vaut contre moi."
 }
