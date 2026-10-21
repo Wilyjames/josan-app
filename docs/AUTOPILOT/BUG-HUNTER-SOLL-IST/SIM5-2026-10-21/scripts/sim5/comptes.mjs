@@ -92,7 +92,7 @@ export function etatCompte(konto, { dir = SIM5_STATE_DIR, origin = STAGING } = {
  * la garde du jeu réel déjà posée. `browser` : instance Chromium/Chrome déjà
  * lancée (une seule à la fois — mémoire RAM). Rend { context, page, konto }.
  */
-export async function ouvrirCompte(browser, konto, { dir = SIM5_STATE_DIR, basis = STAGING, log = console.log, viewport = { width: 1440, height: 900 } } = {}) {
+export async function ouvrirCompte(browser, konto, { dir = SIM5_STATE_DIR, basis = STAGING, log = console.log, viewport = { width: 1440, height: 900 }, pfad = "/" } = {}) {
   const k = kontoPruefen(konto);
   basisPruefen(basis); // refuse tout ce qui n'est pas le staging — jamais la production
   const hotes = supabaseHosts();
@@ -111,6 +111,19 @@ export async function ouvrirCompte(browser, konto, { dir = SIM5_STATE_DIR, basis
   const garde = await gardeJeuPoser(context, { hotes, compte: k, melde, geste: () => gesteCourant });
   if (!garde) { await context.close().catch(() => {}); throw new Error(`la garde réseau n'a pas pu être posée sur le contexte de ${k} : connexion refusée`); }
   const page = await context.newPage();
+  // Mesure du 21.10 (lot 0 cloud, essai de fumée reel) : CE contexte est
+  // NEUF (storageState rejoue le jeton, mais la page elle-meme nait sur
+  // about:blank) — sans navigation explicite ici, un appelant qui relit la
+  // maison tout de suite (fumee.mjs#essaiCompte) la cherche sur une page
+  // vide et echoue systematiquement, meme quand la connexion elle-meme a
+  // reussi (« etat ecrit »). La porte de connexion (kontoAnmelden) navigue
+  // dans SON PROPRE contexte, jamais celui-ci. On charge donc l'app ici,
+  // sous la garde du jeu REEL deja posee (gardeJeuPoser ci-dessus, pas la
+  // garde du jeu a blanc de kontoAnmelden) : c'est elle qui doit juger
+  // chaque requete de ce premier chargement.
+  // `pfad` (defaut « / ») permet d'arriver directement sur un ecran nomme :
+  // les chapitres en ont besoin, l'essai de fumee s'en passe.
+  await page.goto(new URL(pfad || "/", basis).toString(), { waitUntil: "domcontentloaded", timeout: 90000 });
   return { context, page, konto: k };
 }
 

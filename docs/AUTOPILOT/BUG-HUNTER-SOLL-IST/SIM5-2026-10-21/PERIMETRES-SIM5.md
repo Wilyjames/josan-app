@@ -22,6 +22,38 @@ BUGS-947 : périmètres disjoints, zéro conflit).
 **Seule S1 ouvre un compte salarié.** Les autres passent par
 `RUN/DEMANDES-MA.jsonl` et continuent autre chose en attendant.
 
+### Les 80 contrôles profil × salarié : chacun mesure SES profils
+
+> **⚠ Correction de la coordination, 21.10 vers 13 h — seconde contradiction de
+> mon découpage, trouvée par S3.** Le tableau donnait à S3 « les 80 contrôles »
+> alors qu'elle ne détient que trois profils : **65 des 80 exigeaient un compte
+> d'une autre ligne**, c'est-à-dire exactement ce que la règle des comptes
+> interdit. La faute est dans ce fichier.
+
+Les 80 contrôles `DEP-<role>-M0x` se répartissent donc **par propriétaire du
+compte**, et ils tombent juste :
+
+| Ligne | Ses profils | Ses contrôles |
+|---|---|---|
+| S1 | master, chefin, teamleiter, einsatzleiter, verwaltung, **mitarbeiter** | 30 |
+| S2 | lohn, lnb, qm | 15 |
+| S3 | projektmanager, statistiker, kraftstoff | 15 |
+| S4 | fuhrpark, material | 10 |
+| S5 | unterkunft, fahrgemeinschaft | 10 |
+| | **16 profils** | **80** |
+
+**S3 reste la ligne des droits** : c'est elle qui écrit le Soll
+(`RUN/DROITS-ATTENDUS.md` — ce que chaque profil doit pouvoir et ne pas
+pouvoir, avec `fichier:ligne`), elle qui fournit l'instrument
+(`mesure-droits.mjs`), et elle qui **consolide** les cinq relevés dans
+`RUN/ist/profils-80.json` à la fin. Les quatre autres lignes jouent leurs
+contrôles **avec son Soll et son instrument**, chacune sous ses propres
+comptes, et écrivent `RUN/ist/profile-<role>.json`.
+
+Les transversaux d'acteur **X01 GOOD ACTOR, X02 WRONG ACTOR et X03 LIVE RIGHT
+REMOVED** restent à S3 sur ses propres portes ; chaque autre ligne les mesure
+aussi sur les portes qu'elle traverse, et S3 les rassemble.
+
 Les transversaux restants se jouent là où ils tombent : X05 MISSING REASON, X06
 CAS, X07 DOUBLE CLICK, X08 IDEMPOTENCE, X09 AUDIT, X10 NOTIFICATION, X11
 RÜCKWEG, X13 offline et X20 frontière humaine appartiennent à **S1**, qui les
@@ -50,8 +82,29 @@ Modules non attribués (`demo`, `diagnose`, `gemeinsam`, `pwa`, `tutorial`,
 Un écart n'arrive qu'une fois le monde bâti. En attendant, personne ne tourne à
 vide :
 
-- **S1** finit la connexion du harnais, joue l'essai de fumée des quinze profils,
-  gèle les paramètres (`RUN/PARAMETRES-GELES.json`), puis enchaîne les chapitres.
+- **S1** finit la connexion du harnais, gèle les paramètres
+  (`RUN/PARAMETRES-GELES.json`), puis enchaîne les chapitres.
+
+> **⚠ Correction de la coordination, 21.10 vers 12 h 30 — l'essai de fumée se
+> joue PAR LIGNE, sur ses propres comptes.** Ce paragraphe demandait à S1
+> l'essai de fumée des *quinze* profils, alors que le tableau ci-dessus ne lui
+> en attribue que cinq : les deux ne pouvaient pas être vrais en même temps, et
+> c'est la règle des comptes qui gagne. S1 l'a vu après avoir touché dix
+> comptes, dont cinq hors de sa liste, et s'est arrêtée — c'était le bon geste,
+> et la faute est dans ce fichier, pas chez elle.
+>
+> **Chaque ligne joue son propre essai de fumée, sur ses seuls comptes, au
+> moment où elle démarre**, et nomme dans son état ceux qui refusent la
+> connexion avec la cause lue à l'écran. Personne ne vérifie les comptes d'une
+> autre ligne, ni « vite fait », ni « juste pour voir ».
+>
+> **Deux comptes ont pu subir une collision de jeton** vers 11 h 45 - 11 h 54
+> UTC (`p-rolle-kraftstoff` à S3, `p-rolle-unterkunft` à S5) : si l'un des deux
+> refuse la connexion à ta première tentative, ce n'est pas forcément un défaut
+> de Josan — reconnecte par la porte de la maison et note-le. **Et
+> `p-rolle-einsatzleiter` (compte de S1) refuse la connexion de façon
+> reproductible**, cause non distinguée par le bandeau : constat ouvert, à
+> reprendre au chapitre 3, il ne bloque pas les chapitres 1 et 2.
 - **S2** relit le contrat et prépare sa grille de relecture adverse ; dès que
   `RUN/ist/kapitel-01.json` est poussé, elle commence.
 - **S3** lit la matrice des droits dans le code (`src/lib/roles.js`, droits

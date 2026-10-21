@@ -8,12 +8,12 @@ import { allEinsaetze, weekEinsaetze } from "./woche.js";
 import { distanceKm } from "./geo.js";
 // R08 (02.09.2026, agents) : la SEULE porte autorisée vers une adresse de
 // chantier — elle rend "" quand l'adresse manque, jamais le nom du chantier.
-import { baustellenAdresse } from "./baustellen-adresse.js";
+import { baustellenAdresse } from "./baustellen-adresse.js"; import { normFunktion } from "./funktionen.js";
 
 export const AUSGABE_TYPEN=["Schulung/Fortbildung","Kraftstoff","Verpflegung","Ausrüstung/PSA","Unterkunft","Lohn/Gehalt","Versicherung","Sonstiges"];
-export const FIN_DEF={rechnungen:[],ausgaben:[],margeZiel:20,matpreise:{},kostenmodell:[],reglinks:{},regZeit:{}};
-export const normFin=(f)=>({...FIN_DEF,...(f||{}),rechnungen:(f&&f.rechnungen)||[],ausgaben:(f&&f.ausgaben)||[],
-  matpreise:(f&&f.matpreise)||{},kostenmodell:(f&&f.kostenmodell)||[],reglinks:(f&&f.reglinks)||{},regZeit:(f&&f.regZeit)||{}});
+export const FIN_DEF={rechnungen:[],ausgaben:[],margeZiel:20,matpreise:{},kostenmodell:[],reglinks:{},regZeit:{}};const fnLesen=(x)=>(x&&x.funktion?{...x,funktion:normFunktion(x.funktion)||x.funktion}:x); // 21.10.2026 (Wortlaut 553) : une Pauschale ou une Ausgabe « 200 ARB » vise le 200 HELFER des Schichten
+export const normFin=(f)=>({...FIN_DEF,...(f||{}),rechnungen:(f&&f.rechnungen)||[],ausgaben:((f&&f.ausgaben)||[]).map(fnLesen),
+  matpreise:(f&&f.matpreise)||{},kostenmodell:((f&&f.kostenmodell)||[]).map(fnLesen),reglinks:(f&&f.reglinks)||{},regZeit:(f&&f.regZeit)||{}});
 export const KM_EINHEIT={h:"€/Stunde",tag:"€/Einsatztag",monat_ma:"€/Monat je MA",jahr_ma:"€/Jahr je MA",auto_tag:"€/Auto-Einsatztag"};
 export const KM_KAT=["Ausbildung/Fortbildung","PSA/Kleidung","Schuhe","Sicherheitsausrüstung","Verpflegung","Fahrzeug (Leasing/Vers./Steuer)","Handy/Funk","Sonstiges"];
 // ---------- Geld-Motor (V12): Register (eingegangenes Netto) + A-Nummer + Rechnungs-Nr am Kasten ----------
