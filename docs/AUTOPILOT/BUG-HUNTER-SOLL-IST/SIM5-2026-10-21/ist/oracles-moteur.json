@@ -1,16 +1,16 @@
 {
   "schema": "sim5-s4-oracles-moteur-v1",
-  "genere_le": "2026-10-21T10:17:21.892Z",
+  "genere_le": "2026-10-21T13:45:43.631Z",
   "methode": "chaque valeur ATTENDUE vient de SOLL-RECALCUL.json (dérivé indépendamment de la fixture, jamais du moteur) ; chaque valeur MESURÉE vient d'un appel réel aux fonctions du moteur Josan listées en 'fonctions', avec les entrées de 03-FIXTURE-5-MA.json.",
   "niveau_global": "ENGINE — les 56 sous-points sont mesurés par un appel réel au moteur (plus aucun STATIC depuis le 21.10 : PSA-STOCK-DELIVERED est désormais exécuté).",
   "avertissement": "ENGINE ne ferme pas une étape d'écran (CONSIGNES-SIM5.md §5) : les mêmes 56 valeurs devront être relues à l'écran (BROWSER_STAGING) par S1/S4 quand le monde existera.",
   "code_mesure": {
-    "head": "5051b41e267e5282f6006d6253615c2ae78a174f",
+    "head": "a418cd0a28da5a0b713924a019a9853792b0f349",
     "src_modifie": []
   },
   "build_servi": {
-    "staging": "index-C4T0R-zg.js",
-    "lu_le": "2026-10-21T12:52:00+02:00",
+    "staging": "index-CpZ1VDes.js",
+    "lu_le": "2026-10-21T15:44:48+02:00",
     "note": "Mesure ENGINE : aucune page n'est ouverte, donc aucun build n'est « servi » à cette mesure. Le champ porte le build que le staging servait au moment de la mesure, pour que la coordination puisse voir si le code exécuté et le code déployé concordaient. La relecture à l'écran (oracles-ecran.json) portera, elle, le build réellement lu sur la page."
   },
   "oracles_mesures": 56,

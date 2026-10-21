@@ -1,0 +1,104 @@
+{
+  "schema": "sim5-s4-bascule554-sigles-v1",
+  "genere_le": "2026-10-21T13:47:29.966Z",
+  "niveau": "ENGINE",
+  "question": "Les consignes §0 ter point 2 affirment que la fixture est épargnée par la clause 553/554 « parce que nos salariés ne jouent pas 200 », et demandent de le vérifier.",
+  "reponse_courte": "La RAISON donnée est fausse : deux de nos cinq codes sont eux aussi renommés par normFunktion. La CONCLUSION tient tout de même pour les oracles de rentabilité, mais pour une autre raison : la fixture ne porte aucun Kostenmodell ni aucune Pauschale, donc il n'y a rien à ré-appliquer.",
+  "code_mesure": {
+    "head": "a418cd0a28da5a0b713924a019a9853792b0f349",
+    "src_modifie": []
+  },
+  "build_servi": {
+    "staging": "index-CpZ1VDes.js",
+    "lu_le": "2026-10-21T15:44:48+02:00"
+  },
+  "sigles_de_la_fixture": [
+    {
+      "code": "150 SA",
+      "normalise": "150 SA",
+      "change": false
+    },
+    {
+      "code": "100 SI",
+      "normalise": "100 SI",
+      "change": false
+    },
+    {
+      "code": "250 BE",
+      "normalise": "250 BAE",
+      "change": true
+    },
+    {
+      "code": "300 SAS",
+      "normalise": "300 SAS",
+      "change": false
+    },
+    {
+      "code": "400 ATWS B",
+      "normalise": "400 ATWS BED",
+      "change": true
+    }
+  ],
+  "sigles_renommes": [
+    "250 BE → 250 BAE",
+    "400 ATWS B → 400 ATWS BED"
+  ],
+  "temoins_du_sigle_200": [
+    {
+      "code": "200 ARB",
+      "normalise": "200 HELFER"
+    },
+    {
+      "code": "200",
+      "normalise": "200 HELFER"
+    },
+    {
+      "code": "200 HELFER",
+      "normalise": "200 HELFER"
+    }
+  ],
+  "kostenmodell_portant_nos_codes_change": true,
+  "kostenmodell_avant": [
+    "150 SA",
+    "100 SI",
+    "250 BE",
+    "300 SAS",
+    "400 ATWS B"
+  ],
+  "kostenmodell_apres": [
+    "150 SA",
+    "100 SI",
+    "250 BAE",
+    "300 SAS",
+    "400 ATWS BED"
+  ],
+  "fixture_porte_un_kostenmodell": false,
+  "salaries_portant_un_sigle_renomme": [
+    {
+      "id": "M01",
+      "nom": "Alice Muster",
+      "fonction_active": "150 SA",
+      "qualifications_renommees": [
+        "250 BE"
+      ]
+    },
+    {
+      "id": "M03",
+      "nom": "Cem Muster",
+      "fonction_active": "150 SA",
+      "qualifications_renommees": [
+        "250 BE"
+      ]
+    },
+    {
+      "id": "M05",
+      "nom": "Elena Beispiel",
+      "fonction_active": "150 SA",
+      "qualifications_renommees": [
+        "250 BE",
+        "400 ATWS B"
+      ]
+    }
+  ],
+  "portee": "Mesure ENGINE sur normFunktion et normFin. Elle ne dit PAS ce que l'écran affiche : la Sollbesetzung (chapitre 6) et le Gewinn je Baustelle (chapitre 25) se relisent à l'écran, et src/lib/sollBesetzung.js a lui aussi changé dans cette bascule."
+}

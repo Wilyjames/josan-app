@@ -8,7 +8,7 @@
     "p-rolle-fuhrpark",
     "p-rolle-material"
   ],
-  "maj_le": "2026-10-21T13:00:00+02:00",
+  "maj_le": "2026-10-21T15:50:00+02:00",
   "reprise": "Deuxième session de la ligne S4. La première s'était arrêtée sur l'absence de JOSAN_V10_KAMPAGNE_PASSWORT. La variable est posée dans cet environnement (vérifiée présente, 29 caractères ; jamais affichée ni écrite). Le blocage est levé.",
   "fait": [
     {
@@ -77,6 +77,22 @@
       "detail": "DEP-fuhrpark-M01..M05 et DEP-material-M01..M05. La coordination a corrigé une seconde contradiction de son découpage : S3 détenait « les 80 contrôles » alors que 65 d'entre eux exigeaient le compte d'une autre ligne. Désormais chaque ligne mesure ses propres profils, avec le Soll de S3 (DROITS-ATTENDUS.md) et son instrument (scripts/s3/mesure-droits.mjs), et S3 consolide.",
       "etat": "BLOCKED_ENV, pas encore jouable : chaque contrôle demande « l'objet de M0x retrouvé avec identité et période justes », et les cinq MA n'existent pas. Nommé dans BLANCS.jsonl (BLANC-S4-05).",
       "a_noter": "S3 s'est comportée correctement : elle n'a PAS ouvert mes comptes. Ses fichiers ist/profile-fuhrpark.json et profile-material.json sont des blancs explicites (mesurable_par_S3: false, niveau_preuve « AUCUN (compte hors ligne) ») qui attendent la ligne propriétaire. Je ne les écrase pas tant que je ne peux pas réellement mesurer : un placeholder de plus n'apporterait rien et créerait un conflit."
+    },
+    {
+      "quoi": "CONTRE-ÉPREUVE APRÈS LA BASCULE DU LOT 554 — l'état de référence a servi.",
+      "comment": "La bascule annoncée a eu lieu entre 13h et 15h44 (index-C4T0R-zg.js → index-CpZ1VDes.js). Fusion de la nouvelle tête, puis les DEUX bancs rejoués sur le code que l'écran sert, et comparaison valeur par valeur avec l'état d'avant.",
+      "resultat": "56 oracles : 56/56 concordants, et ZÉRO valeur moteur changée entre les deux builds. 16 contrôles de conservation : 16/16, zéro valeur changée. La bascule n'a rien déplacé de ce que je mesure.",
+      "portee_honnete": "Ce « zéro » est borné et je le borne moi-même : mon banc n'appelle JAMAIS geld.js#normFin, qui est précisément la fonction que la clause 554 a changée (vérifié : statistik/logic.js ne l'importe pas, mon banc non plus — rentabilitaetJeBaustelle reçoit kostenPositionen déjà construites). Mon « rien n'a bougé » couvre donc les 56 oracles et les 16 contrôles, PAS le risque de Pauschale que les consignes signalent, qui vit dans normFin et se verra à l'écran.",
+      "preuve": "RUN/ist/oracles-moteur.json et RUN/ist/conservation-materiel.json, tous deux portant code_mesure et build_servi."
+    },
+    {
+      "quoi": "VÉRIFICATION DEMANDÉE PAR LES CONSIGNES — et la raison qu'elles donnent est fausse.",
+      "consigne": "§0 ter point 2 : « Nos cinq salariés jouent 150 SA, 100 SI, 250 BE, 300 SAS et 400 ATWS B — pas 200 — donc l'effet devrait nous épargner ; vérifie-le plutôt que de le supposer. »",
+      "mesure": "normFunktion appliqué à nos cinq codes, sur le code servi : 150 SA, 100 SI et 300 SAS sont inchangés, mais 250 BE → 250 BAE et 400 ATWS B → 400 ATWS BED. Le renommage n'est donc PAS limité au sigle 200 : deux de nos cinq codes sont eux aussi réécrits. Témoins : 200 ARB → 200 HELFER, 200 → 200 HELFER.",
+      "mais": "La CONCLUSION tient tout de même pour les oracles de rentabilité, pour une autre raison que celle écrite : la fixture ne porte AUCUN Kostenmodell ni aucune Pauschale (grep sur kostenmodell/pauschale/forfait : rien). Il n'y a donc rien à ré-appliquer, et c'est pour cela que le Gewinn ne bouge pas — pas parce que nos sigles seraient épargnés.",
+      "ce_qui_reste_a_surveiller": "250 BE et 400 ATWS B sont portés comme qualifications par M01, M03 et M05 (leur fonction ACTIVE est 150 SA pour tous les trois, donc inchangée). Partout où l'app compare un sigle enregistré à la fonction d'une Schicht — la Sollbesetzung du chapitre 6, dont src/lib/sollBesetzung.js a AUSSI changé dans cette bascule — ces trois salariés sont dans le périmètre. Ce n'est pas ma ligne : je le signale à S1 (chapitre 6) plutôt que de le poursuivre.",
+      "pas_un_defaut_de_josan": "Le renommage des sigles est le comportement voulu par la clause 553. Ce que je corrige ici est la NOTE DE RISQUE des consignes, pas Josan.",
+      "preuve": "RUN/ist/bascule-554-sigles.json ; RUN/evidence/bascule-554/sigles-fixture.mjs (rejouable)."
     }
   ],
   "blanc_nomme": "RUN/BLANCS.jsonl — 4 blancs de la ligne S4, chacun avec sa cause exacte et sa condition de fermeture (BLANC-S4-01 les 56 à l'écran ; 02 X17 ; 03 X19 écran ; 04 X04 calendrier).",
@@ -122,11 +138,18 @@
     "code_execute_par_mon_banc": "git HEAD 5051b41e2, src sans modification locale (vérifié par git status --porcelain -- src). Le recalage de la campagne sur le code réellement servi (292c39b14) est bien un ancêtre de mon HEAD : mon instrument ne mesure pas un programme périmé.",
     "porte_dans_les_fichiers": "RUN/ist/oracles-moteur.json porte désormais code_mesure et build_servi, comme COORDINATION.md l'exige de tout fichier de mesure.",
     "a_surveiller": "La fenêtre voisine prévoit UNE bascule d'ici ~13h35 (lot « statut du matériel dans la Schicht du Mitarbeiter », fichiers planNachricht.js, planBild.js, MaSchichtInfo.jsx, App.jsx, UnbestaetigtBoard.jsx). Aucun de ces fichiers n'entre dans le calcul des 56 oracles, mais toute mesure d'écran faite après la bascule devra porter le NOUVEAU build, et un chapitre qui enjambe la bascule se rejoue.",
-    "relu_le": "index-C4T0R-zg.js, relu à 12h59 le 21.10 (GET anonyme). La bascule du lot 554 annoncée vers 13h15 n'était pas partie à cette heure. Une heure annoncée ne vaut pas une lecture."
+    "relu_le": "index-CpZ1VDes.js (= ac3d9d4ba, clause 554), relu le 21.10 à 15h44 par un GET anonyme. LA BASCULE A EU LIEU. Vérifié que ac3d9d4ba est bien un ancêtre de mon HEAD après fusion : je mesure le code que l'écran sert."
   },
   "a_signaler_a_la_coordination": {
-    "quoi": "Une ligne du journal des comptes de CONSIGNES-SIM5.md attribue `p-rolle-kraftstoff` à S4.",
-    "pourquoi_c_est_faux": "Le tableau des comptes de PERIMETRES-SIM5.md — et sa nouvelle table des 80 contrôles, écrite le même jour — donnent kraftstoff à S3, et à S4 seulement fuhrpark et material. Confirmé à l'écran : `kraftstoff` n'est pas une vue de p-rolle-fuhrpark.",
-    "ce_que_j_ai_fait": "Rien. Je n'ai pas ouvert p-rolle-kraftstoff et je ne l'ouvrirai pas. Je signale la ligne pour qu'elle soit corrigée avant qu'une autre session la lise comme une autorisation."
+    "1_kraftstoff": {
+      "quoi": "Une ligne du journal des comptes de CONSIGNES-SIM5.md attribue `p-rolle-kraftstoff` à S4.",
+      "pourquoi_c_est_faux": "Le tableau des comptes de PERIMETRES-SIM5.md — et sa nouvelle table des 80 contrôles, écrite le même jour — donnent kraftstoff à S3, et à S4 seulement fuhrpark et material. Confirmé à l'écran : `kraftstoff` n'est pas une vue de p-rolle-fuhrpark.",
+      "ce_que_j_ai_fait": "Rien. Je n'ai pas ouvert p-rolle-kraftstoff et je ne l'ouvrirai pas. Je signale la ligne pour qu'elle soit corrigée avant qu'une autre session la lise comme une autorisation."
+    },
+    "2_sigles_554": {
+      "quoi": "La note de risque §0 ter point 2 dit que la fixture est épargnée « parce que nos salariés ne jouent pas 200 ». Mesuré : faux. 250 BE → 250 BAE et 400 ATWS B → 400 ATWS BED sont renommés eux aussi.",
+      "pourquoi_ca_compte": "Une ligne qui lit « l'effet devrait nous épargner » pourrait ne pas re-mesurer après la bascule. Les oracles de rentabilité ne bougent effectivement pas, mais pour une autre raison (la fixture n'a aucune Pauschale). Pour la Sollbesetzung du chapitre 6, la question reste ouverte et appartient à S1.",
+      "preuve": "RUN/ist/bascule-554-sigles.json"
+    }
   }
 }
