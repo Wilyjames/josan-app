@@ -317,7 +317,8 @@ describe("Szenario 1B — Mitarbeiter × Einsatzleitung, WhatsApp compris", () =
     expect(msgAnna, "l'itinéraire").toContain("google.com/maps/dir");
     expect(msgAnna, "le total d'heures").toMatch(/h netto/);
     expect(msgAnna, "elle est Sakra du lundi").toContain("Du bist Sakra");
-    expect(msgAnna, "son coéquipier avec sa fonction et son numéro").toContain("Bernd Klein (200 ARB · +4915199999)");
+    // 21.10.2026, Wortlaut 552 : le 200 s'appelle HELFER ; Anna, Sakra, lit le numéro.
+    expect(msgAnna, "son coéquipier avec sa fonction et son numéro").toContain("Bernd Klein (200 HELFER · +4915199999)");
     expect(msgAnna, "le matériel du jour").toContain("ATWS-Signalgeber");
     expect(msgAnna, "et son véhicule").toContain("Du fährst");
 
@@ -325,6 +326,11 @@ describe("Szenario 1B — Mitarbeiter × Einsatzleitung, WhatsApp compris", () =
     const msgBernd = planNachricht(BERND.name, week, E, 0, {}, sd);
     expect(msgBernd).toContain(BERND.name);
     expect(msgBernd, "Bernd ne voit pas les jours d'Anna").not.toContain("Dienstag");
+    // Wortlaut 552 : le Helfer lit sa fonction, l'équipe, la Sakra, le Treffpunkt
+    // et le matériel ; l'Ansprechpartner et les numéros restent au Sakra.
+    expect(msgBernd, "l'Ansprechpartner reste au Sakra").not.toContain("Herr Klein");
+    expect(msgBernd, "la Sakra est nommée, marquée").toContain("Anna");
+    expect(msgBernd, "le matériel aussi").toContain("ATWS-Signalgeber");
     expect(msgAnna).not.toBe(msgBernd);
 
     // la liste des destinataires = ceux qui ont un Schicht

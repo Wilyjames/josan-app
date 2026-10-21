@@ -32,7 +32,7 @@ import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 // 11.09.2026 — le catalogue des fonctions est la SOURCE des Prüfungsscheine :
 // ajouter une fonction au Nachweis ajoutera son Schein (sauf si la table des
 // fusions la fait couvrir par le Schein d'une autre, comme SA W par SA).
-import { FUNKTIONS_KATALOG, FRUEHERE_KUERZEL, funktionsKuerzel, funktionsLabel } from "../../lib/funktionen.js";
+import { FUNKTIONS_KATALOG, FRUEHERE_KUERZEL, FRUEHERE_NAMEN, funktionsKuerzel, funktionsLabel } from "../../lib/funktionen.js";
 // n°473 : la MEME garde du catalogue que `funktionenBestaetigen` et que
 // l ecran de la Zuordnung — une fonction ecrite ici part au miroir SQL,
 // qui ne connait pas les anciennes graphies (voir le banc n°473).
@@ -414,24 +414,34 @@ export const pruefungsscheinNameVon = (code) => {
 //  S'il existe DÉJÀ un type vivant au nouveau nom, on ne renomme pas : deux
 //  types du même nom feraient deux papiers indiscernables. Idempotent : après
 //  le passage, plus aucun nom ancien ne correspond. Pur — l'appelant écrit.
+//
+//  21.10.2026 (Wortlaut 552) : « la fonction 200 Arb tu la remplace par 200
+//  Helfer ». Cette fois le NOM complet change avec le sigle (Arbeiter →
+//  Helfer) : l'ancien nom du papier est donc chaque combinaison d'un sigle et
+//  d'un nom d'avant (`FRUEHERE_KUERZEL` × `FRUEHERE_NAMEN`), sauf celle
+//  d'aujourd'hui. « Prüfungsschein 200 ARB Arbeiter » devient
+//  « Prüfungsschein 200 HELFER Helfer », par la même porte que BE → BAE.
 // ============================================================
 export function scheinSiglenNachziehen(dokumentTypen) {
   const liste = Array.isArray(dokumentTypen) ? dokumentTypen : [];
   const lebendeNamen = new Set(liste.filter((t) => t && !t.deletedAt).map((t) => clean(t.name)));
   const umbenannt = [];
+  const codes = [...new Set([...Object.keys(FRUEHERE_KUERZEL), ...Object.keys(FRUEHERE_NAMEN)])];
   const out = liste.map((t) => {
     if (!t || t.deletedAt || t.kategorie !== "pruefung") return t;
-    for (const [code, alte] of Object.entries(FRUEHERE_KUERZEL)) {
+    for (const code of codes) {
       const f = FUNKTIONS_KATALOG.find((x) => x.code === code);
       if (!f) continue;
-      for (const k of alte) {
-        const altName = pruefungsscheinName({ ...f, kuerzel: k });
-        if (clean(t.name) !== altName) continue;
-        const neuName = pruefungsscheinName(f);
-        if (lebendeNamen.has(neuName)) return t;
-        lebendeNamen.add(neuName);
-        umbenannt.push({ id: t.id, vorher: altName, nachher: neuName });
-        return { ...t, name: neuName };
+      const neuName = pruefungsscheinName(f);
+      for (const k of [f.kuerzel, ...(FRUEHERE_KUERZEL[code] || [])]) {
+        for (const n of [f.name, ...(FRUEHERE_NAMEN[code] || [])]) {
+          const altName = pruefungsscheinName({ ...f, kuerzel: k, name: n });
+          if (altName === neuName || clean(t.name) !== altName) continue;
+          if (lebendeNamen.has(neuName)) return t;
+          lebendeNamen.add(neuName);
+          umbenannt.push({ id: t.id, vorher: altName, nachher: neuName });
+          return { ...t, name: neuName };
+        }
       }
     }
     return t;
@@ -1382,7 +1392,7 @@ const kv = {
       await spure({ aktion: "dokumenttypen_sigle_nachgezogen", akteur: "Systemmigration",
         vorher: siglen.umbenannt.map((u) => u.vorher).join(" · "),
         nachher: siglen.umbenannt.map((u) => u.nachher).join(" · "),
-        grund: "Funktionskürzel umbenannt (BE → BAE, ATWS B → ATWS BED)",
+        grund: "Funktionskürzel umbenannt (BE → BAE, ATWS B → ATWS BED, ARB → HELFER)",
         details: { umbenannt: siglen.umbenannt } });
     }
     // La forme du retour reste celle d'avant (`{ angelegt }`) ; `umbenannt`

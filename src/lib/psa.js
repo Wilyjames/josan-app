@@ -4,7 +4,7 @@ export const PSA_BASE=["Warnkleidung EN ISO 20471 Kl. 3","S3-Sicherheitsschuhe",
 export const PSA={"100 SI":[...PSA_BASE,"Schutzhelm","Rottenwarnhorn / Signalmittel","Funkgerät (geladen, geprüft)","Warnflaggen"],
 "150 SA":[...PSA_BASE,"Schutzhelm","Funkgerät","Sicherungsplan (aktuell)","Dokumentationsunterlagen"],
 "175 SA W":[...PSA_BASE,"Schutzhelm","Funkgerät","Sicherungsplan (aktuell)","Wetterschutz"],
-"200 ARB":[...PSA_BASE,"Schutzhelm","Schutzhandschuhe","Gehörschutz"],
+"200 HELFER":[...PSA_BASE,"Schutzhelm","Schutzhandschuhe","Gehörschutz"],
 "250 BAE":[...PSA_BASE,"Schutzhelm","Funkgerät"],
 "300 SAS":[...PSA_BASE,"Schutzhelm","Funkgerät","Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)","Telefon / Funk für die Zentralschaltstelle (geladen, Nummer geprüft)"],   // 14.10.2026, Wilfrid : SAS = Schaltantragsteller
 "325 BÜP":[...PSA_BASE,"Signalflagge / Warnhorn","Handlampe (Dämmerung/Nacht)","Warnweste zusätzlich sichtbar"],
@@ -13,7 +13,7 @@ export const SAFE_BASE=["Sicherheit geht vor Pünktlichkeit — im Zweifel Arbei
 export const SAFE={"100 SI":["Gleisbereich nur mit Freigabe betreten","Ständiger Sichtkontakt zur Rotte","Warnsignal rechtzeitig, deutlich, wiederholt",...SAFE_BASE],
 "150 SA":["Sicherungsplan vor Schichtbeginn prüfen","Einweisung aller Kräfte dokumentieren","Kommunikationskette testen",...SAFE_BASE],
 "175 SA W":["Sicherungsplan prüfen","Wetterlage laufend beobachten",...SAFE_BASE],
-"200 ARB":["Nur im gesicherten Bereich arbeiten","Werkzeuge sichern",...SAFE_BASE],
+"200 HELFER":["Nur im gesicherten Bereich arbeiten","Werkzeuge sichern",...SAFE_BASE],
 "300 SAS":["Schaltantrag nur bei der zuständigen Zentralschaltstelle stellen","Erst nach Rückmeldung „ausgeschaltet und geerdet“ die Arbeit freigeben","Bahnerdung nur durch den Bahnerder, Sichtkontrolle beider Erdungen","Vor dem Wiedereinschalten: alle Erdungen entfernt, alle Kräfte außerhalb der Gefahrenzone","Abstand zur Oberleitung mindestens 1,5 m, bis die Erdung bestätigt ist",...SAFE_BASE],   // 14.10.2026, Wilfrid : SAS = Schaltantragsteller
 "325 BÜP":["BÜ erst nach Bestätigung sichern","Straßenverkehr durchgehend im Blick","Technikausfall sofort melden",...SAFE_BASE],
 "375 HIB":["Anweisungen der Aufsicht strikt folgen",...SAFE_BASE]};

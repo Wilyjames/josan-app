@@ -131,11 +131,11 @@ describe("U3 · les intervalles de dates se compressent, et ne se recollent pas"
 describe("U3 · FUNKTION & ANZAHL (MAX.) est un maximum d'un jour", () => {
   it("compte le maximum d'un même jour, pas le total de la période", () => {
     const r = funktionAnzahlMax(bund());
-    const arb = r.zeilen.find((z) => z.funktion === "200 ARB");
+    const arb = r.zeilen.find((z) => z.funktion === "200 HELFER");
     // Deux ARB travaillent ensemble sur dix jours. Le total de personnes-jours
     // vaut vingt ; le gabarit écrit « (MAX.) », donc deux.
     expect(arb.max, "deux ARB le même jour").toBe(2);
-    expect(r.text).toContain("200 ARB (2)");
+    expect(r.text).toContain("200 HELFER (2)");
   });
 
   it("une personne à deux fonctions compte UNE fois, sous la première", () => {
@@ -271,7 +271,7 @@ describe("U3 · l'annexe Personal", () => {
 
   it("la Zweitfunktion se VOIT dans l'annexe, même si elle ne compte pas", () => {
     const bodo = personalAnlage(bund()).find((z) => z.mitarbeiter === "Bodo Muster");
-    expect(bodo.funktion).toBe("200 ARB / 250 BAE");
+    expect(bodo.funktion).toBe("200 HELFER / 250 BAE");
   });
 
   it("une ligne planifiée et non confirmée est MARQUÉE comme telle", () => {

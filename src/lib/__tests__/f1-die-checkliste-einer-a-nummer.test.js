@@ -253,7 +253,7 @@ describe("UNITÉ · ⑤ le nom est celui de la colonne « abgerechnet als » (Wo
 
   it("le personnel planifié est MIS EN AVANT en A.2.1", () => {
     const z = entwurf(A10).tabellen.a2.find((r) => r.nr === "A.2.1");
-    expect(z.angabe).toBe("150 SA (1), 200 ARB (1) · Personal-Anlage");
+    expect(z.angabe).toBe("150 SA (1), 200 HELFER (1) · Personal-Anlage");
     expect(z.hervorheben).toEqual(["angabe"]);
   });
 });

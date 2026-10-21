@@ -126,12 +126,18 @@ describe("S077-3 — un nom est une clef, pas une chaine brute", () => {
     // La premiere graphie vue garde la main, et sa fonction est celle de SA
     // cellule : le nom affiche reste celui du Kasten.
     expect(e.team[0].funktion).toBe("150 SA");
-    expect(e.team[0].tel).toBe("49222");
+    // 21.10.2026, Wortlaut 552 : Hans tient le 100 SI, il lit des NOMS (« juste
+    // les noms des collegues »). Le numéro trouvé par la clef reste celui que
+    // lit un Sakra, un SAS ou un BÜP : le même Kasten vu par Ida (150 SA).
+    expect(e.team[0].tel).toBe("");
+    const vuDIda = modell("P-Ida Jung", w).tage[0].einsaetze[0];
+    expect(vuDIda.team.map((p) => [p.name, p.tel])).toEqual([["P-Hans Mueller", "49111"]]);
   });
 
   it("le destinataire n est jamais son propre passager", () => {
-    // Hans conduit : la branche `du` prend la main.
-    expect(e.fahrzeug).toEqual({ du: true, mit: [] });
+    // Hans conduit : la branche `du` prend la main. (Wortlaut 552 : la ligne
+    // du véhicule est toujours là, `keins` dit quand personne n'a de voiture.)
+    expect(e.fahrzeug).toEqual({ du: true, mit: [], keins: false });
     // LE CAS QUI COMPTE : la cellule LUE d Ida ne porte PAS l auto, c est sa
     // SECONDE graphie qui le porte. La branche `du` ne prend donc pas la main
     // et `drivers` est consulte — avec Ida dedans, sous l autre graphie.
@@ -140,7 +146,11 @@ describe("S077-3 — un nom est une clef, pas une chaine brute", () => {
       pers("200 ARB", " p-ida jung ", "X"),
     ]);
     const vuDIda = modell("P-Ida Jung", w2).tage[0].einsaetze[0];
-    expect(vuDIda.fahrzeug && vuDIda.fahrzeug.du).not.toBe(true);
+    // 21.10.2026, Wortlaut 552 : deux lignes du même homme sur la même Schicht
+    // sont UNE présence (clause 311) ; la voiture de la seconde est donc la
+    // sienne, et elle le lit : « Du fährst ». Ce qui reste interdit est le
+    // défaut S077-3 lui-même, ci-dessous : se lire comme son propre passager.
+    expect(vuDIda.fahrzeug.du).toBe(true);
     // AVANT : drivers n etait JAMAIS filtre du destinataire, et sa seconde
     // graphie revenait dans « Fahrgemeinschaft: mit … ». Ida lisait son
     // propre nom dans la liste de ceux qui la transportent.

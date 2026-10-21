@@ -137,10 +137,14 @@ export function kartenRubriken(e, T, wer = "Du") {
     ...(e.kontakte || []).map((k) => paar(T(k.art), kontaktText(k))),
     paar(T("Sakra"), e.sakra ? (e.sakra.du ? `${wer} (${e.sakra.funktion})`
       : `${e.sakra.name}${e.sakra.tel ? ` (+${e.sakra.tel})` : ""}`) : "")]);
-  rubrik(T("Team"), (e.team || []).map((p, i) => paar(i ? "" : T("Team"), teamText(p))));
-  rubrik(T("Fahrzeug"), [e.fahrzeug ? (e.fahrzeug.du
-    ? paar(T("Fahrer"), `${wer} · ${T("Fahrgemeinschaft")}`)
-    : paar(T("Fahrgemeinschaft"), e.fahrzeug.mit.map(mitTel).join(", "))) : null]);
+  rubrik(T("Team"), (e.team || []).map((p, i) => paar(i ? "" : T("Team"), teamText(p, { marken: false }))));
+  // 21.10.2026 (Wortlaut 552) : « chaque schicht doit tjrs souligner qui a la
+  // voiture ». La rubrique est donc toujours là : lui, les autres, ou personne.
+  const fz = e.fahrzeug || { du: false, mit: [], keins: true };
+  rubrik(T("Fahrzeug"), [fz.du
+    ? paar(T("Fahrer"), `${wer} · ${T("Fahrgemeinschaft")}${fz.mit.length ? ` · ${T("mit Auto")}: ${fz.mit.map(mitTel).join(", ")}` : ""}`)
+    : fz.mit.length ? paar(T("Fahrgemeinschaft"), fz.mit.map(mitTel).join(", "))
+      : paar(T("Fahrzeug"), T("Ohne Fahrzeug"))]);
   rubrik(T("Material"), (e.material || []).map((mm, i) => paar(i ? "" : T("Material"), materialText(mm))));
   rubrik(T("Sicherheit"), [
     paar(T("Einweisung"), e.einweisung ? einweisungText(e.einweisung) : ""),

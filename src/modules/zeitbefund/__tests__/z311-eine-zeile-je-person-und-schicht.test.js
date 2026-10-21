@@ -28,7 +28,7 @@ describe("clause 311 — la Zeiterfassung compte une présence par personne et p
     expect(new Set(ids).size, "aucune clé double").toBe(ids.length);
     expect(zs).toHaveLength(2);
     const a = zs.find((z) => /person a/.test(z.id));
-    expect(a.weitereFunktionen, "la seconde fonction reste nommée").toEqual(["200 ARB"]);
+    expect(a.weitereFunktionen, "la seconde fonction reste nommée").toEqual(["200 HELFER"]);
   });
 
   it("TÉMOIN NÉGATIF — deux personnes différentes gardent chacune leur ligne, sans fonction en plus", () => {
@@ -44,7 +44,7 @@ describe("clause 311 — la ligne d'écran garde la fonction fondue", () => {
     const zs = zeitbefundAus({ week: woche([["300 SAS", "Person A"], ["200 ARB", "Person A"]]) });
     const zeilen = zeilenAus({ zeitbefunde: zs, klaerungen: [], sicht: "buero", heute: "2026-10-01" });
     const liste = Array.isArray(zeilen) ? zeilen : (zeilen && zeilen.zeilen) || [];
-    expect(liste.some((z) => Array.isArray(z.weitereFunktionen) && z.weitereFunktionen.includes("200 ARB"))).toBe(true);
+    expect(liste.some((z) => Array.isArray(z.weitereFunktionen) && z.weitereFunktionen.includes("200 HELFER"))).toBe(true);
   });
 });
 

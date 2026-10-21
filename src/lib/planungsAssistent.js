@@ -210,8 +210,12 @@ export const FUNKTION_SCHEIN = {
   "100": ["SIPO", "SICHERUNGSPOSTEN"],
   "150": ["SAKRA", "SA-"],
   "175": ["SAKRA", "SA-"],
-  "200": ["ARB", "ARBEITER"],
-  "225": ["ARB", "ARBEITER"],
+  // 21.10.2026 (Wortlaut 552) : le 200 s'appelle HELFER, et son Prüfungsschein
+  // « Prüfungsschein 200 HELFER Helfer » ; le 225 partage ce papier depuis le
+  // 11.09 (PRUEFUNGSSCHEIN_FUSIONEN). Sans « HELFER », le Schein renommé ne
+  // couvrirait plus ni l'un ni l'autre.
+  "200": ["ARB", "ARBEITER", "HELFER"],
+  "225": ["ARB", "ARBEITER", "HELFER"],
   "250": ["BAHNERDER", "BEDIENER"],
   "275": ["MO", "LF", "LOKFÜHRER", "LOKFUEHRER", "MONTEUR"],
   "300": ["SAS", "SELBSTSICHERUNG", "SCHALTANTRAGSTELLER"],

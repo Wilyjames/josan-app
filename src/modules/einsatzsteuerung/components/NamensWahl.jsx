@@ -32,7 +32,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { uebernehmen } from "../../../lib/feldEcho.js";
 import {
-  WAHL_LEER, WIRKUNG, lageArt, listenLage, sichtbareVorschlaege, wahlSchritt,
+  WAHL_LEER, WIRKUNG, lageArt, listenLage, sichtbareVorschlaege, wahlSchritt, eintragDerZelle,
 } from "../namenKern.js";
 
 const LISTEN_HOEHE = 280;
@@ -184,6 +184,16 @@ export default function NamensWahl({
     ? `⛔ ${z.text} ${tt("kann nicht eingeplant werden")} — ${tt("Kein Mitarbeiter mit diesem Namen")}`
     : (z.refus === WIRKUNG.VERWEIGERT ? z.refusGrund : "");
 
+  // Wortlaut 552 (21.10.2026) : le nom ENREGISTRÉ dans la cellule, planifié
+  // dans une fonction qui ne lui est pas zugeordnet, se peint en violet. On
+  // juge la valeur du magasin, pas la frappe : pendant qu'on écrit, le texte
+  // n'est encore le nom de personne. Le motif se lit au survol, avec les
+  // phrases que la liste emploie déjà.
+  const gewaehlt = useMemo(() => eintragDerZelle(eintraege, extern), [eintraege, extern]);
+  const fremd = !!gewaehlt && gewaehlt.passt === false && z.text === extern;
+  const fremdTitel = fremd && gewaehlt.hinweis
+    ? `${tt(gewaehlt.hinweis)}${gewaehlt.hinweisFunktion ? ` · ${gewaehlt.hinweisFunktion}` : ""}` : "";
+
   // LA LISTE EXISTE DÈS QU'ELLE EST OUVERTE, ET NE SE PEINT QU'UNE FOIS
   // MESURÉE (classe `gemessen`). Sa pose d'attente est celle de son ancre
   // — `left:0`, `width:100%` — donc elle ne déborde jamais de la page, même
@@ -200,11 +210,12 @@ export default function NamensWahl({
 
   return (
     <span className={`nwahl${offen ? " offen" : ""}${refusText ? " abgelehnt" : ""}`}
-      data-anker={anker} {...(kennung || {})}>
+      data-anker={anker} {...(kennung || {})}
+      data-fremd={fremd ? (gewaehlt.hinweisGrund || "andere_funktion") : undefined}>
       <span className="nwahl-feld">
         <input
           ref={feldRef}
-          className={`nwahl-in ${className}`.trim()}
+          className={`nwahl-in ${className}${fremd ? " nwahl-in-fremd" : ""}`.trim()}
           data-anker={`${anker}-feld`}
           type="text"
           role="combobox"
@@ -218,7 +229,7 @@ export default function NamensWahl({
           spellCheck={false}
           value={z.text}
           placeholder={platzhalter}
-          title={refusText || title}
+          title={refusText || [fremdTitel, title].filter(Boolean).join(" · ")}
           disabled={disabled}
           readOnly={readOnly}
           onFocus={(e) => { hatFokus.current = true; anwenden({ art: "oeffnen" }); if (onFokus) onFokus(e); }}

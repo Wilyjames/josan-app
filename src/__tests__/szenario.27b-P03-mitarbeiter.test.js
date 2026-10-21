@@ -171,7 +171,7 @@ describe("B · le message de plan — heures oui, argent jamais", () => {
     expect(msg).toContain("Bahnhofstr. 1, Speyer");
     expect(msg).toContain("Parkplatz Süd");
     expect(msg).toContain("Du bist Sakra");
-    expect(msg).toContain("Bernd Klein (200 ARB · +4915199999)");
+    expect(msg).toContain("Bernd Klein (200 HELFER · +4915199999)"); // Wortlaut 552 : 200 HELFER
     expect(msg).toContain("ATWS-Signalgeber");
     expect(msg).toContain("Du fährst");
     expect(msg).toMatch(/h netto/);

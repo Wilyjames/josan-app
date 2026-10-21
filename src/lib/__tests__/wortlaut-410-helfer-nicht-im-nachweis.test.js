@@ -24,7 +24,8 @@ const einsatz = (funktion, extra = {}) => ({
 
 describe("Wortlaut 410 ④ · Arbeiter et Helfer hors du Leistungsnachweis", () => {
   it("les codes exclus sont ceux du catalogue pour Arbeiter et Arbeiter Weiche", () => {
-    const arb = FUNKTIONS_KATALOG.filter((f) => /^ARB/.test(f.kuerzel)).map((f) => f.code);
+    // 21.10.2026, Wortlaut 552 : le sigle du 200 est devenu HELFER, le code reste.
+    const arb = FUNKTIONS_KATALOG.filter((f) => /^(ARB|HELFER)/.test(f.kuerzel)).map((f) => f.code);
     expect([...HELFER_CODES].sort()).toEqual(arb.sort());
     expect(HELFER_MARKE).not.toMatch(/\d/);
   });

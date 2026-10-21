@@ -168,7 +168,7 @@ describe("W4 · chaine — six semaines, puis la septieme", () => {
     // Et la fonction habituelle de chacun est posee avec lui.
     const fn = r.week.blocks[0].pers.map((p) => p.perDay[1])
       .filter((x) => x.gemeldet).map((x) => `${x.gemeldet}=${x.funktion}`).sort();
-    expect(fn).toEqual(["Anna Weber=150 SA", "Bernd Klein=100 SI", "Dora Lang=200 ARB"]);
+    expect(fn).toEqual(["Anna Weber=150 SA", "Bernd Klein=100 SI", "Dora Lang=200 HELFER"]);
   });
 
   it("③ un nom que la porte REFUSE ne se pose pas, et son motif remonte", () => {

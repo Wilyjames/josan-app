@@ -196,7 +196,7 @@ export { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES,
   eigeneFunktionPruefen, eigeneFunktionen, setEigeneFunktionen,
   funktionAnzeige, funktionenTeilen, funktionKurz, funktionsLabel, funktionsCode, funktionsKuerzel,
   DOPPELFUNKTIONEN_STANDARD, doppelfunktionenVon, doppelfunktionOptionen, normDoppelfunktionen } from "./funktionen.js";
-import { normFunktion } from "./funktionen.js";
+import { normFunktion, volleSchichtInfo } from "./funktionen.js";
 export const STATUS=["","Erfolgreich","Ausfallschicht bezahlt","Ausfallschicht unbezahlt","Storniert","Problem"];
 // ------------------------------------------------------------
 //  Libellé court d'un statut, pour les pastilles du Wochenplan.
@@ -1311,8 +1311,13 @@ export function buildICS(name,data,hinweise){
       const grund=(e.wirk&&e.wirk.label)||e.status||"Ausfall";
       ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${i}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(s)}\r\nDTEND:${icsStamp(en)}\r\nSTATUS:CANCELLED\r\nSUMMARY:ENTFÄLLT: ${e.baustelle}\r\nDESCRIPTION:${grund} — bitte nicht anreisen.\r\nEND:VEVENT\r\n`;
       return;}
-    const desc=[`Funktion: ${e.funktion}`,e.tp?`Treffpunkt: ${e.tp}`:"",e.ap?`Ansprechpartner: ${e.ap}`:"",
-      `Kunde: ${e.kunde||"-"}${e.anr?` · A-Nr. ${e.anr}`:""}`,hw?`HINWEIS: ${hw}`:"","",
+    // 21.10.2026, Wortlaut 552 : le calendrier est le troisième document que
+    // le salarié reçoit de son app. Ansprechpartner, client et Hinweis de la
+    // Dispo n'y entrent que pour Sakra, SAS et BÜP (`volleSchichtInfo`) ; la
+    // fonction, le Treffpunkt, la PSA et les consignes restent chez tous.
+    const voll=volleSchichtInfo(e.funktion,e.zweitfunktion);
+    const desc=[`Funktion: ${e.funktion}`,e.tp?`Treffpunkt: ${e.tp}`:"",voll&&e.ap?`Ansprechpartner: ${e.ap}`:"",
+      voll?`Kunde: ${e.kunde||"-"}${e.anr?` · A-Nr. ${e.anr}`:""}`:"",voll&&hw?`HINWEIS: ${hw}`:"","",
       "PSA:",...psaFor(data.stammdaten,e.funktion).map(x=>"• "+x),"","SICHERHEIT:",...safeFor(data.stammdaten,e.funktion).slice(0,4).map(x=>"• "+x)]
       .filter(Boolean).join("\\n");
     ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${i}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(s)}\r\nDTEND:${icsStamp(en)}\r\nSUMMARY:Schicht ${e.baustelle} (${e.funktion})\r\nLOCATION:${(e.tp||e.baustelle).replace(/[,;]/g," ")}\r\nDESCRIPTION:${desc}\r\n`;

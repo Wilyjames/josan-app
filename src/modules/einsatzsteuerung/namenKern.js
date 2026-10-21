@@ -268,6 +268,38 @@ export function aufloesenAus(eintraege, text) {
   return { niemand: true, text: roh };
 }
 
+// ------------------------------------------------------------
+//  21.10.2026 · WORTLAUT 552 — LE NOM POSÉ HORS DE SA FONCTION SE VOIT.
+//
+//  Wilfrid, mot pour mot : « lorsqu on veut planifier et qu on choisi un nom
+//  qui n est pas zugeordnet a la fonction la couleur du nom doit etre
+//  Violet..pour montrer qu il sagit d un nom qui est planifier dans une
+//  fonction qui ne lui es pas zugeordnet ».
+//
+//  La liste le savait déjà (`passt: false`, posé par `fuerFunktionMarkieren`
+//  sur la fonction de la ligne) ; la cellule, une fois le nom choisi,
+//  l'oubliait. On relit donc l'entrée que la cellule PORTE, par la même
+//  règle que `aufloesenAus` (a) : la valeur exacte, pliée, et une seule. Deux
+//  entrées de même valeur ne se départagent pas ici : la marque se tait
+//  plutôt que d'accuser la mauvaise personne.
+// ------------------------------------------------------------
+/** L'entrée que la cellule porte déjà, ou `null`. */
+export function eintragDerZelle(eintraege, wert) {
+  const t = falten(wert);
+  if (!t) return null;
+  const liste = (Array.isArray(eintraege) ? eintraege : []).filter((e) => e && falten(e.wert) === t);
+  return liste.length === 1 ? liste[0] : null;
+}
+
+/** Le nom posé dans la cellule est-il planifié dans une fonction qui ne lui
+ *  est pas zugeordnet ? Les deux silences comptent (« d'autres fonctions » et
+ *  « pas encore classé ») : dans les deux cas, la fonction ne lui est pas
+ *  zugeordnet. Sans fonction demandée, `passt` n'existe pas et rien ne marque. */
+export function fremdEingeplant(eintraege, wert) {
+  const e = eintragDerZelle(eintraege, wert);
+  return !!e && e.passt === false;
+}
+
 // ============================================================
 //  ④ LE GESTE — UNE MACHINE PURE, POUR QUE CHAQUE TOUCHE SE MESURE.
 //

@@ -106,7 +106,11 @@ describe("n°462 · la population de l'écran d'envoi", () => {
       expect(msg, "…avec son numéro").toContain("4917687654321");
       expect(msg, "et le Sakra de la Schicht est nommé").toMatch(/⭐ Sakra: Bea Bauer/);
       expect(msg, "le Treffpunkt").toContain("Bf Offenbach Main, Gleis 3");
-      expect(msg, "l'Ansprechpartner").toContain("Herr Meier");
+      // 21.10.2026, Wortlaut 552 : Ali tient le 100 SI. L'Ansprechpartner va au
+      // Sakra, au SAS et au BÜP ; le message de Bea, Sakra, le porte, entier.
+      expect(msg, "l'Ansprechpartner reste au Sakra").not.toContain("Herr Meier");
+      const msgBea = planNachricht("Bea Bauer", w, geplant, 0, {}, SD);
+      expect(msgBea, "l'Ansprechpartner").toContain("Herr Meier");
       // 07.10 — le jour DIT qu'il attend encore une réponse.
       expect(msg, "…et le jour nomme ce qu'on attend de lui").toContain("Noch nicht bestätigt");
     } finally { setBestaetigungsTor(null); }
@@ -137,10 +141,16 @@ describe("n°462 · la relance porte le plan, pas son index", () => {
       expect(txt, "il nomme le jour attendu").toMatch(/• Montag, 06\.10\./);
       // …et tout ce que l'ancienne relance taisait :
       expect(txt, "le Treffpunkt").toContain("Bf Offenbach Main, Gleis 3");
-      expect(txt, "l'Ansprechpartner").toContain("Herr Meier");
       expect(txt, "le Sakra").toContain("Bea Bauer");
-      expect(txt, "l'adresse du chantier").toContain("Kaiserstraße 1");
-      expect(txt, "le client et son A-Nr.").toContain("A-Nr. A-4711");
+      // 21.10.2026, Wortlaut 552 : Ali tient le 100 SI. L'Ansprechpartner,
+      // l'adresse et le client vont au Sakra, au SAS et au BÜP : la relance de
+      // Bea, Sakra, est le MÊME corps et les porte tous.
+      for (const weg of ["Herr Meier", "Kaiserstraße 1", "A-Nr. A-4711"]) expect(txt, weg).not.toContain(weg);
+      const txtBea = planErinnerung({ name: "Bea Bauer", week: w, eins: geplant, wi: 0, hinweise: {}, sd: SD,
+        wartend: geplant.filter((e) => e.name === "Bea Bauer"), stufe: 2 });
+      expect(txtBea, "l'Ansprechpartner").toContain("Herr Meier");
+      expect(txtBea, "l'adresse du chantier").toContain("Kaiserstraße 1");
+      expect(txtBea, "le client et son A-Nr.").toContain("A-Nr. A-4711");
     } finally { setBestaetigungsTor(null); }
   });
 

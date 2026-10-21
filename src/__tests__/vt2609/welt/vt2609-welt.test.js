@@ -22,7 +22,7 @@ import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { sGet } from "../../../lib/storage.js";
 import { isoDay } from "../../../lib/dates.js";
-import { FUNKTIONS_KATALOG, funktionsCode } from "../../../lib/funktionen.js";
+import { FUNKTIONS_KATALOG, funktionsCode, normFunktion } from "../../../lib/funktionen.js";
 import { kategorienAusDaten, nachweisReihe } from "../../../modules/lohn/nachweis.js";
 import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js";
 import { sonstigeAntraegeRepository } from "../../../modules/antraege/repository.js";
@@ -163,7 +163,8 @@ describe("§1 A · le sol : 15 hommes, 14 profils et le Sakra, 7 chantiers, 8 vo
     for (const m of DATENSATZ.mitarbeiter) {
       const ma = W.sd.mitarbeiter.find((x) => x.id === m.id);
       expect(ma.funktionen, `${m.testRolle} · cinq fonctions`).toHaveLength(5);
-      expect(ma.funktionen).toEqual(m.funktionen);
+      // 21.10.2026, Wortlaut 552 : le jeu de données garde l écriture de son jour (« 200 ARB ») ; le monde lit l écriture officielle (« 200 HELFER »).
+      expect(ma.funktionen).toEqual(m.funktionen.map(normFunktion));
     }
     expect(maVon("M12").vertrag, "M12 : Vertragsgrenze — un Teilzeit").toBe("teilzeit_100");
     expect(maVon("M15").austritt, "M15 : Austritt le 05.10").toBe("2026-12-07");

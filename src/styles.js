@@ -823,7 +823,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .btn-notif{background:#fff;border:1.5px solid ${C.line};color:${C.ink}}
 .btn-notif.on{border-color:${C.green};color:${C.green}}
 .btn-ics small,.btn-notif small{display:block;font-weight:600;font-size:var(--fs-xxs);opacity:.75;margin-top:3px}
-.autochip{background:${C.lilacSoft};color:${C.lilac};padding:10px 14px;border-radius:12px;font-size:var(--fs-sm);font-weight:700;margin-bottom:10px}
+:root{--lila:${C.lilac};--lila-fl:${C.lilacSoft}}.autochip{background:var(--lila-fl);color:var(--lila);padding:10px 14px;border-radius:12px;font-size:var(--fs-sm);font-weight:700;margin-bottom:10px}
 .mdays{}
 .mday{margin-bottom:12px}.mday.off{opacity:.5}
 .mday-h{display:flex;align-items:center;gap:10px;padding:4px 2px 7px}
@@ -839,6 +839,9 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .mc-t b{font-size:var(--fs-lg)}.mc-time{font-size:var(--fs-md);font-weight:900;color:${C.prim};white-space:nowrap;font-variant-numeric:tabular-nums}
 .mc-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mc-k{font-size:var(--fs-sm);color:var(--tx-muted)}
 .mc-kollegen{margin-top:8px;font-size:var(--fs-xs);color:var(--tx-muted);font-weight:600}
+/* 21.10.2026, Wortlaut 552 : la ligne du vehicule de la carte de Schicht prend
+   le jeton de la voiture (.autochip), resserre a la taille d une ligne. */
+.mc-fahrzeug{margin:8px 0 0;padding:6px 10px;border-radius:9px}
 .mc-hinweis{margin-top:8px;background:${C.primPale};color:var(--tx-gold);border-radius:10px;padding:8px 10px;font-size:var(--fs-sm);font-weight:700}
 .ma-warn{margin-top:8px;background:${C.redSoft};color:${C.red};border-radius:10px;padding:8px 10px;font-size:var(--fs-sm);font-weight:800}
 .mc-acc{margin-top:9px;border-top:1px dashed ${C.line};padding-top:8px}
@@ -2431,7 +2434,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .acc{background:#161C26;color:#C4CEDA}
 [data-theme=dark] .mc-hinweis{background:#221D12;color:#E4C98D}
 [data-theme=dark] .ma-warn{background:#241719;color:#D97C77}
-[data-theme=dark] .autochip{background:#1F1A2B;color:#C3B2DE}
+[data-theme=dark]{--lila:#C3B2DE;--lila-fl:#1F1A2B}
 [data-theme=dark] .btn-problem{background:#241719;border-color:#41262A;color:#D97C77}
 [data-theme=dark] .btn-problem:hover{background:#2E1D1B}
 
@@ -14661,10 +14664,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
 /* LA MARQUE DE LA CELLULE DU PLAN (Wortlaut 372 et 259). Celui qui ne
    tient pas la fonction de la ligne descend en bas de la liste et porte
    ce mot — il n en est JAMAIS retire, et il reste cliquable. La marque
-   est donc SOURDE : encre eteinte, jamais un rouge de danger, parce que
-   ce n est pas une faute mais un renseignement. Elle vit dans le bloc W7
-   et non dans celui de W3 : c est W7 qui l a posee. */
-.nwahl-zeile.nwahl-fremd .nwahl-nam{color:var(--tx-muted);font-weight:var(--fw-text)}
+   n est jamais un rouge de danger, parce que ce n est pas une faute mais
+   un renseignement. Elle vit dans le bloc W7 et non dans celui de W3 :
+   c est W7 qui l a posee. 21.10.2026, Wortlaut 552 : le NOM passe de
+   l encre eteinte au violet, la couleur que la cellule prend une fois le
+   nom choisi ; la liste annonce donc ce que la cellule montrera. */
+.nwahl-zeile.nwahl-fremd .nwahl-nam{color:var(--lila);font-weight:var(--fw-text)}
 .nwahl-marke{flex:0 0 auto;font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.4px;
  font-weight:var(--fw-stark);color:var(--tx-muted);background:var(--flaeche-tief);
  padding:2px var(--sp-1);border-radius:var(--r-voll);white-space:nowrap}
@@ -19881,6 +19886,14 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 [data-theme=dark] .k2-team input.k2-in.bst-nm-gruen{color:var(--st-ok)}
 [data-theme=dark] .k2-team input.k2-in.bst-nm-orange{color:var(--st-warn)}
 [data-theme=dark] .k2-team input.k2-in.bst-nm-rot{color:var(--st-gefahr)}
+/* 21.10.2026, Wortlaut 552 : le nom planifie dans une fonction qui ne lui est
+   pas zugeordnet se peint en VIOLET. C est un etat, pose ICI, apres les trois
+   couleurs de la reponse et leur reprise sombre (premiere pose 16 000 lignes
+   plus haut : mesuree battue a l ecran par ces trois regles). Il les bat dans
+   les deux themes, parce que l ordre de Wilfrid nomme la couleur du NOM ; la
+   reponse du Mitarbeiter reste lisible au survol (title) et sur le
+   Wochenplan. Le jeton lilas porte les deux themes. */
+.k2-team input.k2-in.nwahl-in-fremd,[data-theme=dark] .k2-team input.k2-in.nwahl-in-fremd{color:var(--lila);font-weight:var(--fw-stark)}
 .k2-subh{font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.1em;color:var(--tx-muted)}
 
 /* 5 · LES MARQUES ET LES RESUMES. L alerte des Schichten incompletes est
