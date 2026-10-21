@@ -1,0 +1,12 @@
+{
+  "quand": "2026-10-21T09:15:14.626Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "resultats": [
+    {
+      "konto": "p-rolle-master",
+      "ok": false,
+      "cause": "connexion",
+      "grund": "coffre de campagne absent : coffre des comptes de campagne absent (/root/JosanV10/rollen-konten.credential.xml, et JOSAN_V10_KAMPAGNE_PASSWORT non posee)"
+    }
+  ]
+}
