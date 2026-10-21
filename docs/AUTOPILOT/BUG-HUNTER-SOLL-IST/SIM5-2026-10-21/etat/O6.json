@@ -1,0 +1,111 @@
+{
+  "schema": "sim5-etat-ligne-v1",
+  "ligne": "O6",
+  "role": "correction (Opus 5) — les moyens",
+  "branche": "sim5/korrektur-o6",
+  "base": "origin/sim5/kampagne",
+  "tete_au_depart": "a4e90f89b",
+  "commit_de_la_correction": "9e2603f18",
+  "ecrit_le": "2026-10-21T21:10:00+02:00",
+  "statut": "LOT X16-LANG TRAITE — part O6 corrigee et poussee, le reste route",
+
+  "perimetre_fichiers": [
+    "src/modules/material/", "src/modules/kraftstoff/", "src/modules/fuhrpark/",
+    "src/modules/unterkunft/", "src/modules/fahrgemeinschaft/",
+    "src/i18n.js (prete pour ce lot)", "src/i18n.auto.js (prete, NON touche)",
+    "src/components/ (prete pour ce lot, non touche)"
+  ],
+  "interdits_respectes": [
+    "src/legacy/App.jsx : jamais ouvert en ecriture",
+    "src/diagnose/*.json : jamais edite",
+    "KRITERIEN, exemptions du Gate Sweep, plafonds : jamais touches",
+    "aucun skip / todo / it.fails, aucune assertion existante affaiblie",
+    "aucune migration SQL ecrite",
+    "aucune connexion navigateur au staging, aucun deploiement"
+  ],
+
+  "reprise_apres_coupure": {
+    "ce_qui_etait_dans_l_arbre": "src/i18n.auto.js modifie (45 lignes inserees, 9 clefs x 5 langues), cinq copies identiques d un rouge partiel sous evidence/ABW-X16-LANG-{02,05,08,11,14}/fix/rouge.txt, un banc src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js, une sonde src/__tests__/zz-probe-tmp.test.js. Aucun fix/*.md.",
+    "ce_qui_a_ete_verifie": "le rouge a ete REJOUE sur le dictionnaire committe : 13 echecs sur 13, il etait reel. Le banc du dictionnaire a ete relu et GARDE tel quel : il dit vrai.",
+    "ce_qui_a_ete_defait_et_pourquoi": [
+      "src/i18n.auto.js a ete remis a HEAD. L insertion de 45 lignes decalait des lignes de ce fichier que HERITAGE-LAUF-4.json cite par numero (:11503, :35367, :62455) — exactement la faute du 21.10 au matin dans verwaltung/repository.js. Les memes clefs vivent desormais dans src/i18n.js, ou aucune ligne citee ne bouge.",
+      "src/__tests__/zz-probe-tmp.test.js supprime : sonde temporaire."
+    ],
+    "ce_qui_manquait_et_a_ete_ajoute": "le banc du dictionnaire aurait verdi SANS QUE L ECRAN CHANGE : pour la moitie des libelles, la cause n est pas la clef manquante mais l appel au traducteur qui manque. Un second banc, qui REND l ecran en francais, a ete ecrit ; il echouait pour cette raison sur le code committe."
+  },
+
+  "ce_qui_a_ete_corrige": {
+    "cause_unique_sur_mes_ecrans": "la decision Unterkunft et l efficacite Fuhrpark composent leur texte en allemand dans la logique, et le composant le peignait tel quel a dix endroits ; et pour les phrases a nombre, la clef entiere n existe pas par nature.",
+    "fichiers": [
+      "src/i18n.js — ttSatz/ttSatzFor (gabarit nu, nombres masques puis remis) + 11 libelles purs, 16 gabarits a marques, et les 4 intitules du Baustellen-Postfach en en/tr/pl/ro. Tout est AJOUTE apres la ligne 2983 : aucune ligne citee par le LAUF 4 (2233, 2461, 2831, 2833, 2863, 2869) ne bouge.",
+      "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx — 9 remplacements, 1411 lignes avant comme apres",
+      "src/modules/fuhrpark/components/FuhrparkBereich.jsx — 2 remplacements, 2318 lignes avant comme apres"
+    ],
+    "bancs": [
+      "src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js (garde de la premiere session, 13 mesures)",
+      "src/modules/unterkunft/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx (neuf, 9 mesures, rend l ecran en francais)"
+    ],
+    "rouge": "21 echecs sur 22, sources remises a HEAD — evidence/ABW-X16-LANG-*/fix/rouge.txt",
+    "vert": "22 sur 22 — evidence/ABW-X16-LANG-*/fix/vert.txt",
+    "aucun_vert_perdu": {
+      "i18n.coverage + i18n.doublons + i18n.logik": "3 fichiers, 22 verts",
+      "voisins unterkunft": "80 fichiers, 1092 verts",
+      "voisins fuhrpark": "51 fichiers, 595 verts",
+      "LAUF 4 (code-anker-register, heritage, ecran-ankren-code)": "3 fichiers, 33 verts",
+      "Gate Sweep, moteur": "673 portes, 4206 gruen, 0 rot, 3197 ohne, 69 ohneTor — le niveau du depart",
+      "portes touchees": "aucune : le correctif ne sort d aucun composant"
+    }
+  },
+
+  "verdicts": {
+    "ABW-X16-LANG-01": "ROUTE vers O4 (datencenter) et O7 (msgs) — aucun des cinq libelles n est sur un ecran a moi",
+    "ABW-X16-LANG-04": "ROUTE vers O4 et O7 — idem, en anglais",
+    "ABW-X16-LANG-07": "ROUTE vers O4 et O7 — idem, en turc",
+    "ABW-X16-LANG-10": "ROUTE vers O4 et O7 — idem, en polonais",
+    "ABW-X16-LANG-13": "ROUTE vers O4 et O7 — idem, en roumain",
+    "ABW-X16-LANG-02": "CORRIGE (part O6 : 6 libelles unterkunft/fzliste) + ROUTE (JOSAN, BUP, HELFER, Anhang Anfrage, dokumentation, Showroom) — commit 9e2603f18",
+    "ABW-X16-LANG-05": "CORRIGE (part O6 : 6 libelles + les 4 intitules du Postfach, clefs en anglais) + ROUTE — commit 9e2603f18",
+    "ABW-X16-LANG-08": "CORRIGE (part O6, clefs en turc) + ROUTE — commit 9e2603f18",
+    "ABW-X16-LANG-11": "CORRIGE (part O6, clefs en polonais) + ROUTE — commit 9e2603f18",
+    "ABW-X16-LANG-14": "CORRIGE (part O6, clefs en roumain) + ROUTE — commit 9e2603f18",
+    "ABW-X16-LANG-03": "CORRIGE (part O6 : 5 phrases a nombre unterkunft/fzliste) + ROUTE (assistent, monat, bilanz vers O1) — commit 9e2603f18",
+    "ABW-X16-LANG-06": "CORRIGE (part O6) + ROUTE — commit 9e2603f18",
+    "ABW-X16-LANG-09": "CORRIGE (part O6) + ROUTE — commit 9e2603f18",
+    "ABW-X16-LANG-12": "CORRIGE (part O6) + ROUTE — commit 9e2603f18",
+    "ABW-X16-LANG-15": "CORRIGE (part O6) + ROUTE — commit 9e2603f18",
+    "ABW-X16-LANG-16": "ROUTE vers O1, O3, O4, O7 — les 16 actions invisibles a 375 px sont toutes hors de mon perimetre",
+    "ABW-X16-LANG-17": "ROUTE vers O1, O3, O4, O7 — idem, 13 actions",
+    "ABW-X16-LANG-18": "ROUTE vers O1, O4, O5, O7 — les 17 depassements sont sur plan, quartal, dokumentation, todos, bilanz",
+    "ABW-X16-LANG-19": "ROUTE vers O4 (postfach), O7 (todos), O1 (mainbar)",
+    "ABW-X16-LANG-20": "ROUTE vers O4 — quartal et datencenter",
+    "ABW-X16-LANG-21": "ROUTE vers O1 — dont DEUX emplacements sur MON ecran (unterkunft) dont la cause est src/styles.js:5058, fichier qu aucune ligne ne detient",
+    "ABW-X16-LANG-22": "ROUTE vers O1, O4, O5, O7 — idem -18, sous fahrgemeinschaft",
+    "ABW-X16-LANG-23": "ROUTE vers O4, O7, O1 — idem -19",
+    "ABW-X16-LANG-24": "ROUTE vers O4 — idem -20",
+    "ABW-X16-LANG-25": "ROUTE vers O1, O7 — idem -21"
+  },
+
+  "bascule_555": "Les 25 ecarts ont ete mesures sur le build du lot 554 entre 13 h 45 et 15 h 35 ; l ecran sert le lot 555 depuis 18 h 52. Les dix ecarts de ma part ont ete REPRODUITS sur la tete courante : aucun n est perime. Les quinze autres n ont pas ete reproduits par moi — leur cause est hors de mon perimetre, et c est a la ligne qui les recoit de dire s ils tiennent encore.",
+
+  "ce_qui_reste_nomme": [
+    {
+      "quoi": "les gabarits a nombre que l ecran n a PAS montres (tankgeld.js:362 « als Mitfahrer », verbund.js:216, et les variantes de fahrtKosten portant un montant)",
+      "etat": "la porte ttSatz est posee sur leur chemin ; sans gabarit au dictionnaire ils ressortent TELS QUELS, en allemand, jamais casses ni a moitie traduits",
+      "pourquoi_pas_ferme": "aucun ecran ne les a montres. Les traduire d avance remplirait la campagne de suspicions que personne n a vues (CONSIGNES §0). Ils se paient le jour ou une mesure les leve."
+    },
+    {
+      "quoi": "les traductions turque, polonaise et roumaine des gabarits, et le mot « offen » du budget",
+      "etat": "posees dans le ton du dictionnaire, NOMMEES comme douteuses dans fix/ABW-X16-LANG-02.md",
+      "pourquoi_pas_ferme": "je ne parle aucune des trois. Le polonais decline le pluriel selon le nombre : une marque unique ne peut pas le rendre, et « Misja trwa od {0} dni » est bancal pour 1."
+    },
+    {
+      "quoi": "src/styles.js n est attribue a AUCUNE ligne par PERIMETRES-SIM5.md",
+      "etat": "ABW-X16-LANG-21 et -25 touchent mon ecran (unterkunft) mais leur cause est src/styles.js:5058",
+      "pourquoi_pas_ferme": "recouvrir cette regle depuis mon module serait contourner une garde, pas la corriger. Route vers O1 par defaut, en le disant ; la coordination tranche a qui appartient ce fichier."
+    }
+  ],
+
+  "prochaine_action": "Aucune de mon cote : mon lot est traite, et une session ouverte sans travail trouve du travail. Ce qui attend quelqu un d autre : (1) la ligne de mesure S5 relit l ecran du staging apres la pose de la coordination — elle seule ferme l etape ; (2) les lignes nommees dans ROUTAGE.jsonl prennent leur part des memes identifiants ; (3) la coordination dit a qui appartient src/styles.js. Si la coordination rouvre une ligne O6, le reste a traiter est nomme ci-dessus, par id.",
+
+  "ou_je_pousse": "sim5/korrektur-o6 uniquement"
+}
