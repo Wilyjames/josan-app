@@ -19,8 +19,14 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
-import { volleSchichtInfo, VOLLE_SCHICHT_CODES, funktionsLabel, normFunktion, funktionKurz, FRUEHERE_KUERZEL } from "../funktionen.js";
-import { schichtModell, planModell, planNachricht, fahrzeugText, teamText } from "../planNachricht.js";
+import { volleSchichtInfo, VOLLE_SCHICHT_CODES, funktionsLabel, normFunktion, funktionKurz, FRUEHERE_KUERZEL, funktionsCode, abrechnungsCode } from "../funktionen.js";
+import { schichtModell, planModell, planNachricht, fahrzeugText, teamText, materialText } from "../planNachricht.js";
+import { planStatusSetzen } from "../nachweis.js";
+import { rateFor } from "../lohn.js";
+import { HELFER_CODES } from "../lnw.js";
+import { normFin, kostenmodellRechnen } from "../geld.js";
+import { sollAbgleich, sollNormalisieren } from "../sollBesetzung.js";
+import { schichtDifferenz } from "../../modules/durchfuehrung/differenz.js";
 import { kartenRubriken } from "../planBild.js";
 import { psaFor, safeFor } from "../psa.js";
 import { emptyBlock, weekEinsaetze, buildICS, gleicherFingerprint, schnappschuss, fingerprint, setBestaetigungsTor } from "../woche.js";
@@ -95,7 +101,7 @@ describe("Wortlaut 552 ③ · la Schicht courte : fonction, équipe par nom et f
     expect(m.treffpunkt).toBe("Parkplatz Nord");
     expect(m.route, "la route mène au Treffpunkt").toBeTruthy();
     expect(m.sakra).toMatchObject({ du: false, name: "Sam Sakra" });
-    expect(m.material).toEqual([{ name: "Warnkegel", menge: 3, standort: "LKW 7" }]);
+    expect(m.material).toEqual([{ name: "Warnkegel", menge: 3, einheit: "", tagesStatus: "", standort: "LKW 7" }]);
   });
   it("l'équipe : des noms et des fonctions, le Sakra et le conducteur marqués, aucun numéro de collègue", () => {
     expect(m.team.map((p) => [p.name, p.funktion, p.sakra, p.auto])).toEqual([
@@ -188,7 +194,7 @@ describe("Wortlaut 552 ① · le matériel planifié entre dans la carte de l'ap
   const APP = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
   const KARTE = fs.readFileSync(new URL("../../components/MaSchichtInfo.jsx", import.meta.url), "utf8");
   it("la carte de l'onglet Plan lit le MÊME modèle que le texte et l'image", () => {
-    expect(APP).toMatch(/const sm=schichtModell\(e,\{week,eins:all,name,sd:data\.stammdaten,wi,hinweise\}\);/);
+    expect(APP).toContain("const sm=schichtModell(e,{week,eins:all,name,sd:data.stammdaten,wi,hinweise,wochen:data.weeks});");
     expect(APP).toContain("<MaSchichtInfo m={sm} tt={tt}/>");
     expect(APP, "l'Ansprechpartner de la carte vient du modèle").toContain("{sm.ap&&<div className=\"mc-line\">");
     expect(APP, "le Hinweis de la Dispo : Sakra, SAS, BÜP").toContain("{sm.voll&&hw&&<div className=\"mc-hinweis\">");
@@ -247,6 +253,104 @@ describe("Wortlaut 552 ⑤ · la fonction 200 s'appelle HELFER", () => {
   it("le papier renommé couvre toujours le 200 et le 225 qu'il absorbe", () => {
     const papier = "PRÜFUNGSSCHEIN 200 HELFER HELFER";
     for (const code of ["200", "225"]) expect(FUNKTION_SCHEIN[code].some((w) => papier.includes(w)), code).toBe(true);
+  });
+});
+
+describe("21.10 · « le statut du materiel ... si c est vorhalten usw ... et aussi le einheit »", () => {
+  const DI = 1, MI = 2;
+  // Une semaine où le Warnkegel reste du lundi au mercredi, en Stück, et où
+  // un ATWS de 4 Box ne vient que le mardi.
+  function wocheMitMaterial({ status = null } = {}) {
+    const w = woche();
+    const b = w.blocks[0];
+    for (const d of [DI, MI]) {
+      b.titles[d] = "P-552";
+      b.days[d] = { ...b.days[d], uhrzeit: "07:00-15:00", tp: "Parkplatz Nord" };
+      b.pers[0].perDay[d] = { funktion: "100 SI", gemeldet: "Ida Sipo", abgerechnet: "", auto: "" };
+    }
+    b.mat = [MO, DI, MI].map((d) => ({ tag: d, name: "Warnkegel", menge: 3, einheit: "Stück", standort: "LKW 7" }))
+      .concat([{ tag: DI, name: "ATWS", menge: 1, boxen: 4, standort: "BÜ km 4,2" }]);
+    if (status) b.nachweis = planStatusSetzen(null, "warnkegel", "2026-10-27", status);
+    return w;
+  }
+  const amTag = (w, tag, wochen) => {
+    const eins = weekEinsaetze(w);
+    const e = eins.find((x) => x.name === "Ida Sipo" && x.tag === tag);
+    return schichtModell(e, { week: w, eins, name: "Ida Sipo", sd: SD, wi: 0, hinweise: {}, wochen }).material;
+  };
+  it("le statut se déduit sur les semaines du chantier, comme au Schicht-Detail : Aufbau, Vorhaltung, Abbau", () => {
+    const w = wocheMitMaterial();
+    expect(amTag(w, MO, [w])[0].tagesStatus).toBe("Aufbau");
+    expect(amTag(w, DI, [w])[0].tagesStatus).toBe("Vorhaltung");
+    expect(amTag(w, MI, [w])[0].tagesStatus).toBe("Abbau");
+    expect(amTag(w, DI, [w])[1].tagesStatus, "un seul jour : posé et repris").toBe("Aufbau und Abbau");
+  });
+  it("le statut POSÉ par l'Einsatzleitung pour le jour prime sur la déduction", () => {
+    const w = wocheMitMaterial({ status: "Abbau" });
+    expect(amTag(w, DI, [w])[0].tagesStatus).toBe("Abbau");
+  });
+  it("sans les semaines du chantier, seul le statut posé se dit : jamais un Aufbau inventé", () => {
+    expect(amTag(wocheMitMaterial(), MO, null)[0].tagesStatus).toBe("");
+    expect(amTag(wocheMitMaterial({ status: "Vorhaltung" }), DI, null)[0].tagesStatus).toBe("Vorhaltung");
+  });
+  it("la ligne dit l'unité, les Box de l'ATWS et le statut, au texte, à l'image et dans l'app", () => {
+    const w = wocheMitMaterial();
+    const [kegel, atws] = amTag(w, DI, [w]);
+    expect(materialText(kegel)).toBe("Warnkegel 3 Stück, Vorhaltung (LKW 7)");
+    expect(materialText(atws)).toBe("ATWS ×1 · 4 Box, Aufbau und Abbau (BÜ km 4,2)");
+    const text = planNachricht("Ida Sipo", w, weekEinsaetze(w), 0, {}, SD, { wochen: [w] });
+    expect(text).toContain("🧰 Material: Warnkegel 3 Stück, Vorhaltung (LKW 7); ATWS ×1 · 4 Box, Aufbau und Abbau (BÜ km 4,2)");
+    const P = planModell("Ida Sipo", w, weekEinsaetze(w), 0, {}, SD, { wochen: [w] });
+    const bild = kartenRubriken(P.tage.find((t) => t.tag === DI).einsaetze[0], (s) => s)
+      .find((r) => r.titel === "Material").zeilen.map((z) => z.text);
+    expect(bild).toEqual(["Material: Warnkegel 3 Stück, Vorhaltung (LKW 7)", "ATWS ×1 · 4 Box, Aufbau und Abbau (BÜ km 4,2)"]);
+    const KARTE = fs.readFileSync(new URL("../../components/MaSchichtInfo.jsx", import.meta.url), "utf8");
+    expect(KARTE).toContain("materialText(mm, tt)");
+  });
+  it("la carte de l'app, le texte et la relance reçoivent les semaines du chantier", () => {
+    const APP = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    expect(APP).toContain("schichtModell(e,{week,eins:all,name,sd:data.stammdaten,wi,hinweise,wochen:data.weeks})");
+    expect(APP).toContain("planNachrichtenAlle(week,eins,wi,hinweise,data.stammdaten,data.weeks)");
+    expect((APP.match(/wochen:data\.weeks/g) || []).length).toBe(4);
+    const BOARD = fs.readFileSync(new URL("../../modules/bestaetigung/components/UnbestaetigtBoard.jsx", import.meta.url), "utf8");
+    expect(BOARD).toContain("wochen: (data && data.weeks) || null");
+  });
+});
+
+describe("21.10 · « regarde la répercussion de tout ces changement dans tout l app » : Lohn, Finanzen, Soll, Durchführung", () => {
+  it("Lohn : le Helfer est payé — barème encore clé « 200 ARB », code 200 au Nachweis", () => {
+    const sd = { loehne: { m1: { "200 ARB": 18 } } };
+    expect(rateFor(sd, "m1", "200 HELFER")).toBe(18);
+    expect(abrechnungsCode("200 HELFER")).toBe("200");
+  });
+  it("Leistungsnachweis : le Helfer n'y entre toujours pas (déjà pauschal dans la Bestellung)", () => {
+    expect(HELFER_CODES).toContain(funktionsCode("200 HELFER"));
+    expect(HELFER_CODES).toContain(funktionsCode("200 ARB"));
+  });
+  it("Finanzen : une Pauschale enregistrée « 200 ARB » s'applique aux Schichten « 200 HELFER »", () => {
+    const F = normFin({ kostenmodell: [{ id: "k1", kat: "PSA/Kleidung", funktion: "200 ARB", betrag: 10, einheit: "tag" }],
+      ausgaben: [{ id: "a1", typ: "Ausrüstung/PSA", funktion: "250 BE", betrag: 5 }] });
+    expect(F.kostenmodell[0].funktion).toBe("200 HELFER");
+    expect(F.ausgaben[0].funktion, "le renommage du 07.10 aussi").toBe("250 BAE");
+    const pe = [{ id: "e1", name: "Hugo", funktion: "200 HELFER", net: 480, auto: false, wirk: { fuel: false } }];
+    expect(kostenmodellRechnen(F, pe, "monat").zeilen.map((z) => z.soll)).toEqual([10]);
+    expect(normFin({ kostenmodell: [{ id: "k2", funktion: "Eigenes Ding" }] }).kostenmodell[0].funktion,
+      "une écriture inconnue garde son texte").toBe("Eigenes Ding");
+  });
+  it("Sollbesetzung : « 1 × 200 ARB » est rempli par un 200 HELFER, la Schicht n'est pas incomplète", () => {
+    const zelle = (funktion) => ({ perDay: [{ funktion, gemeldet: "Hugo", abgerechnet: "" }] });
+    expect(sollAbgleich({ soll: [{ funktion: "200 ARB", anzahl: 1 }], pers: [zelle("200 HELFER")] }, 0)).toEqual([]);
+    expect(sollAbgleich({ soll: [{ funktion: "250 BE", anzahl: 1 }], pers: [zelle("250 BAE")] }, 0)).toEqual([]);
+    expect(sollAbgleich({ soll: [{ funktion: "200 ARB", anzahl: 2 }], pers: [zelle("200 HELFER")] }, 0)
+      .map((x) => [x.funktion, x.fehlt]), "un vrai manque reste nommé").toEqual([["200 HELFER", 1]]);
+    expect(sollNormalisieren([{ funktion: "200 ARB", anzahl: 1 }, { funktion: "200 HELFER", anzahl: 1 }]))
+      .toEqual([{ funktion: "200 HELFER", anzahl: 2 }]);
+  });
+  it("Durchführung : un réel saisi « 200 ARB » n'est pas un changement de fonction face au plan « 200 HELFER »", () => {
+    const plan = { personen: [{ name: "Hugo", funktion: "200 HELFER" }] };
+    const arten = (ist) => schichtDifferenz({ plan, ist: { personen: [{ name: "Hugo", ...ist }] } }).unterschiede.map((u) => u.art);
+    expect(arten({ funktion: "200 ARB" })).not.toContain("funktion");
+    expect(arten({ funktion: "325 BÜP" }), "un vrai changement reste dit").toContain("funktion");
   });
 });
 

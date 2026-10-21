@@ -22,6 +22,61 @@ BUGS-947 : périmètres disjoints, zéro conflit).
 **Seule S1 ouvre un compte salarié.** Les autres passent par
 `RUN/DEMANDES-MA.jsonl` et continuent autre chose en attendant.
 
+### Les 80 contrôles profil × salarié : chacun mesure SES profils
+
+> **⚠ Correction de la coordination, 21.10 vers 13 h — seconde contradiction de
+> mon découpage, trouvée par S3.** Le tableau donnait à S3 « les 80 contrôles »
+> alors qu'elle ne détient que trois profils : **65 des 80 exigeaient un compte
+> d'une autre ligne**, c'est-à-dire exactement ce que la règle des comptes
+> interdit. La faute est dans ce fichier.
+
+Les 80 contrôles `DEP-<role>-M0x` se répartissent donc **par propriétaire du
+compte**, et ils tombent juste :
+
+| Ligne | Ses profils | Ses contrôles |
+|---|---|---|
+| S1 | master, chefin, teamleiter, einsatzleiter, verwaltung, **mitarbeiter** | 30 |
+| S2 | lohn, lnb, qm | 15 |
+| S3 | projektmanager, statistiker, kraftstoff | 15 |
+| S4 | fuhrpark, material | 10 |
+| S5 | unterkunft, fahrgemeinschaft | 10 |
+| | **16 profils** | **80** |
+
+**S3 reste la ligne des droits** : c'est elle qui écrit le Soll
+(`RUN/DROITS-ATTENDUS.md` — ce que chaque profil doit pouvoir et ne pas
+pouvoir, avec `fichier:ligne`), elle qui fournit l'instrument
+(`mesure-droits.mjs`), et elle qui **consolide** les cinq relevés dans
+`RUN/ist/profils-80.json` à la fin. Les quatre autres lignes jouent leurs
+contrôles **avec son Soll et son instrument**, chacune sous ses propres
+comptes, et écrivent `RUN/ist/profile-<role>.json`.
+
+Les transversaux d'acteur **X01 GOOD ACTOR, X02 WRONG ACTOR et X03 LIVE RIGHT
+REMOVED** restent à S3 sur ses propres portes ; chaque autre ligne les mesure
+aussi sur les portes qu'elle traverse, et S3 les rassemble.
+
+### ⚠ Quatre transversaux exigent un compte qu'une seule ligne détient
+
+Relevé le 21.10 en écrivant `RECETTES-TRANSVERSAUX.md`, donc **avant** de s'y
+casser les dents à l'écran. Ces quatre-là ne se jouent pas sous les comptes de
+la ligne qui les porte :
+
+| Contrôle | Ce qu'il exige | Qui l'a |
+|---|---|---|
+| **X03** droit retiré en direct | un compte habilité à changer les droits (master, chefin, teamleiter) | **S1** |
+| **X04** mois fermé | un compte capable de fermer un mois, et un mois réellement fermé | **S1** |
+| **X14** changement de compte, volet salarié | les comptes `p-sim5-m0*` | **S1** |
+| **X16** langues, volet salarié | les cinq salariés, chacun dans sa langue | **S1** |
+
+**Aucune ligne ne prend le compte d'une autre pour autant.** La ligne qui porte
+le contrôle écrit sa demande dans `RUN/DEMANDES-MA.jsonl` — en nommant l'écran,
+le geste et ce qu'il faut relever — et **S1 le joue et dépose la preuve**. La
+ligne demandeuse garde la responsabilité du verdict : c'est elle qui lit la
+preuve et conclut.
+
+Et cela ajoute une dépendance que S1 doit connaître : **X04 attend qu'un mois
+soit vraiment fermé au chapitre 28**. Avant cela, c'est un blanc nommé, pas un
+échec.
+
 Les transversaux restants se jouent là où ils tombent : X05 MISSING REASON, X06
 CAS, X07 DOUBLE CLICK, X08 IDEMPOTENCE, X09 AUDIT, X10 NOTIFICATION, X11
 RÜCKWEG, X13 offline et X20 frontière humaine appartiennent à **S1**, qui les
@@ -52,6 +107,12 @@ vide :
 
 - **S1** finit la connexion du harnais, gèle les paramètres
   (`RUN/PARAMETRES-GELES.json`), puis enchaîne les chapitres.
+  **S1 est le semeur du monde** (mot de Wilfrid du 21.10 au soir : « il doit
+  avoir un agent qui seme le monde qui nexiste pas encore ») : priorité absolue
+  aux gestes qui créent les objets de jeu, les transversaux fins passent après,
+  et un push après chaque chapitre pour que les quatre autres lignes se
+  débloquent. Un second semeur sur les mêmes comptes déconnecterait le premier
+  (la règle des jetons) : le semeur est S1, et il n'y en a qu'un.
 
 > **⚠ Correction de la coordination, 21.10 vers 12 h 30 — l'essai de fumée se
 > joue PAR LIGNE, sur ses propres comptes.** Ce paragraphe demandait à S1
@@ -85,10 +146,24 @@ vide :
   valeurs seront ensuite relues à l'écran, qui seul ferme l'étape.
 - **S5** relève les six langues et le 375 px sur les écrans de bureau déjà
   accessibles, et écrit `RUN/FORMES-BASE.md`.
-- **O1 à O7 attendent, et c'est leur travail.** Ordre de Wilfrid du 21.10 : « les
-  Opus ne commencent le travail que quand il va falloir corriger ». Chaque ligne
-  de correction se pose (`checkout`, `npm ci`), vérifie qu'elle sait lancer un
-  test ciblé et le Gate Sweep d'une porte, écrit cette vérification dans
-  `RUN/etat/<ligne>.json`, **puis s'arrête**. Pas de relecture de code, pas de
-  liste de candidats, pas de correctif d'avance. Elle ne repart que quand un
-  écart **prouvé à l'écran et contre-vérifié** tombe dans son périmètre.
+- **O1 à O7 : les sept sessions de correction sont FERMÉES, et seront rouvertes
+  à la demande.** Ordre de Wilfrid du 21.10 : « les Opus ne commencent le travail
+  que quand il va falloir corriger », puis « ferme tout ce qui n'est pas utile ».
+  Attendre ne coûtait rien en théorie ; en pratique plusieurs lignes se sont
+  occupées d'elles-mêmes — l'une a rejoué 269 fichiers de tests sans qu'aucun
+  écart l'ait demandé. Une session ouverte sans travail trouve du travail.
+
+  Le périmètre de chacune reste écrit dans le tableau ci-dessus : il ne change
+  pas, et il reste la règle du jour où la ligne rouvre. **La coordination ouvre
+  la ligne de correction dont le périmètre reçoit un écart prouvé à l'écran et
+  contre-vérifié**, avec cet écart dans son brief — pas avant. Leur travail déjà
+  poussé (`RUN/etat/O*.json`, leurs branches `sim5/korrektur*`) reste acquis et
+  sert de point de reprise.
+
+  **21.10 au soir — ordre donné puis repris : elles restent fermées, mais
+  l'ouverture devient immédiate.** « lance deja les opus qui corrige les fehler
+  en temps reel », puis « non ce n est pas une bonne idee les opus en veille il
+  vont consommer le nutzung pour rien ». Un guetteur git gratuit surveille les
+  écarts poussés ; les sept arbres `josan-sim5-o1..o7` sont posés d'avance ; au
+  premier écart prouvé, la ligne concernée s'ouvre dans la minute, l'écart dans
+  son brief — et pas avant.

@@ -28,7 +28,7 @@ function useFormularSichtbar(offen) {
   }, [offen]);
   return ref;
 }
-import { tt } from "../../../i18n.js";
+import { tt, ttSatz } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -177,7 +177,7 @@ export function FahrzeugEffizienz({ e }) {
       <div className="kf-item-z">
         <span className={"kf-chip " + (EFFIZIENZ_FARBE[e.stufe] || "grau")}>{tt("Effizienz")}: {tt(e.wort)}</span>
         <span className="fns mono">{e.summe} {tt("Punkte")}</span>
-        {(e.punkte || []).map((pk, i) => <span key={i} className="fns">{pk.grund}</span>)}
+        {(e.punkte || []).map((pk, i) => <span key={i} className="fns">{ttSatz(pk.grund)}</span>)}
       </div>
       {e.luecken.length > 0 &&
         <div className="fns" data-anker="fp.effizienz-luecken">
