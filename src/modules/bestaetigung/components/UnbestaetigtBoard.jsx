@@ -228,10 +228,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   const erinnerText = (z) => planErinnerung({
     name: z.name, week, eins: planEins, wi, hinweise, sd,
     wartend: [...z.offen, ...z.pendeln, ...z.geaendert],
-    stufe: z.stufe, sprache: spracheVon(sd, z.name),
-    // 21.10.2026 : le statut du matériel du jour se déduit sur TOUTES les
-    // semaines du chantier, comme au Schicht-Detail (`materialStatusDesTages`).
-    wochen: (data && data.weeks) || null,
+    stufe: z.stufe, sprache: spracheVon(sd, z.name), wochen: (data && data.weeks) || null,
   });
   // On ne relance QUE ceux dont on attend encore une réponse. Envoyer
   // « bestätige deinen Wochenplan (0 offen) » à quelqu'un qui vient de refuser
