@@ -53,36 +53,115 @@ export const MENAGE_DE_L_APP = Object.freeze([
 const MENAGE_MOTIF = /^state:eventlog(_|$)/;
 const RPC_MENAGE = Object.freeze(["glocke_senden", "glocke_zurueckziehen", "plan_woche_lesen"]);
 
-/** Les écrans de chaque profil : ceux qu'il DOIT ouvrir, ceux qu'il NE DOIT
- *  PAS. Source : DROITS-ATTENDUS.md § 3, lui-même lu dans `roles.js`. */
-export const PLAN = Object.freeze({
-  projektmanager: {
-    konto: "p-rolle-projektmanager",
-    miennes: ["projekte", "rentab", "monat", "bilanz", "datencenter", "dokumentation", "plan"],
-    interdites: ["lohn", "loehne", "lohnauto", "lohnmonat", "stamm", "diagnose", "entscheidungen",
-      "medizinisch", "kosten", "statzuord", "statkosten", "defizit", "finanzen", "fuel", "fzliste",
-      "material", "ln", "berichte", "auditmappe", "speicher", "verlauf"],
-  },
-  statistiker: {
-    konto: "p-rolle-statistiker",
-    miennes: ["rentab", "statzuord", "statkosten", "defizit", "finanzen", "projekte", "monat", "bilanz"],
-    interdites: ["lohn", "loehne", "lohnauto", "lohnmonat", "stamm", "diagnose", "entscheidungen",
-      "medizinisch", "kosten", "fuel", "fzliste", "material", "ln", "berichte", "auditmappe",
-      "speicher", "verlauf"],
-  },
-  kraftstoff: {
-    konto: "p-rolle-kraftstoff",
-    miennes: ["fuel", "fzliste", "fzkosten", "bilanz", "monat", "datencenter", "dokumentation"],
-    interdites: ["lohn", "loehne", "lohnauto", "lohnmonat", "stamm", "diagnose", "entscheidungen",
-      "medizinisch", "kosten", "rentab", "finanzen", "statzuord", "material", "ln", "berichte",
-      "auditmappe", "speicher", "verlauf", "projekte"],
-  },
+/** ============================================================
+ *  LE PLAN D'UN PROFIL — dérivé de `DISPO_ALLOW`, jamais recopié.
+ *
+ *  Depuis l'arbitrage du 21.10 (« les 80 contrôles se répartissent par
+ *  propriétaire du compte ; S3 écrit le Soll et FOURNIT L'INSTRUMENT »), cet
+ *  outil doit servir les QUINZE profils de bureau, pas seulement les trois de
+ *  S3. Le plan se CALCULE donc, par une règle écrite une fois :
+ *
+ *   · « miennes » = les vues du profil qui ne sont pas dans le SOCLE commun à
+ *     tous (lage, msgs, todos, konto, showroom…), c'est-à-dire ses écrans de
+ *     MÉTIER, dans l'ordre de `DISPO_ALLOW` — donc sa vue d'atterrissage en
+ *     tête (`startAnsicht` = `allow[0]`). Bornées à douze : au-delà, un run
+ *     dépasse l'heure sans rien apprendre de plus sur les droits.
+ *   · « interdites » = les vues SENSIBLES (argent, personnes, système, et le
+ *     domaine propre des autres métiers) qui ne sont PAS dans son menu.
+ *     Bornées à vingt-quatre.
+ *
+ *  Recopier ces listes à la main les ferait diverger du code au premier profil
+ *  modifié ; les calculer les garde vraies. Vérifié le 21.10 : la règle rend,
+ *  pour les trois profils de S3, exactement les listes jouées à la main.
+ *  ============================================================ */
+
+/** Les vues que TOUT profil de bureau porte : elles ne prouvent aucun droit. */
+const SOCLE_COMMUN = (() => {
+  const roles = Object.keys(DISPO_ALLOW);
+  return DISPO_ALLOW[roles[0]].filter((v) => roles.every((r) => DISPO_ALLOW[r].includes(v)));
+})();
+
+/** Les vues dont l'ouverture par un profil qui n'y a pas droit COMPTE :
+ *  l'argent, les personnes, le système, et le domaine propre de chaque métier.
+ *  Ordre délibéré : le plus grave d'abord, pour qu'une mesure écourtée ait
+ *  quand même éprouvé ce qui compte le plus. */
+const VUES_SENSIBLES = Object.freeze([
+  "lohn", "loehne", "lohnauto", "lohnmonat", "medizinisch", "stamm", "diagnose",
+  "entscheidungen", "kosten", "rentab", "finanzen", "verlauf", "speicher",
+  "statzuord", "statkosten", "defizit", "berichte", "auditmappe", "notation",
+  "fuel", "fzliste", "material", "matverfolgung", "ln", "projekte",
+  "unterkunft", "fahrgemeinschaft", "koord", "todosall", "ziele", "ueberwachung",
+  "dokumente", "schulungen", "urlaubverw", "bestaetigungen", "psakleidung",
+  "abwesenheiten", "antr", "durchfuehrung", "unbest", "wa", "gfcockpit",
+  "cockpit", "qmcockpit",
+]);
+
+/** Le préfixe de famille d'une vue (`fzliste` → `fz`, `statkosten` → `stat`).
+ *  Onze écrans `fz*` mangeraient tout le budget d'un run et laisseraient
+ *  l'écran de métier du Kraftstoff (`fuel`) dehors : on garde au plus trois
+ *  représentants par famille, le premier d'abord. */
+const familleDe = (v) => (/^(fz|lohn|stat|psa|unterkunft|fahrgemeinschaft|nichtkonformitaet)/.exec(v) || [, "·" + v])[1];
+
+export function planDe(role, { maxMiennes = 12, maxInterdites = 24, planchelMiennes = 6 } = {}) {
+  const allow = DISPO_ALLOW[role];
+  if (!allow) return null;
+
+  // 1) les écrans de MÉTIER, au plus trois par famille, dans l'ordre du menu
+  //    (donc la vue d'atterrissage en tête : `startAnsicht` = `allow[0]`).
+  const parFamille = {};
+  const metier = [];
+  for (const v of allow) {
+    if (SOCLE_COMMUN.includes(v)) continue;
+    const f = familleDe(v);
+    parFamille[f] = (parFamille[f] || 0) + 1;
+    if (parFamille[f] <= 3) metier.push(v);
+  }
+  // 2) un plancher : un profil dont tout le menu est le socle commun
+  //    (cela existe) mérite quand même un run qui montre que ses écrans
+  //    s'ouvrent. On complète alors par le socle, dans l'ordre du menu.
+  const miennes = metier.slice(0, maxMiennes);
+  for (const v of allow) {
+    if (miennes.length >= planchelMiennes) break;
+    if (!miennes.includes(v)) miennes.push(v);
+  }
+  const interdites = VUES_SENSIBLES.filter((v) => !allow.includes(v)).slice(0, maxInterdites);
+  return { konto: `p-rolle-${role}`, ligne: LIGNE_DU_COMPTE[role], miennes, interdites };
+}
+
+/** Qui tient quel compte (`PERIMETRES-SIM5.md`, arbitrage du 21.10). */
+export const LIGNE_DU_COMPTE = Object.freeze({
+  master: "S1", chefin: "S1", teamleiter: "S1", einsatzleiter: "S1", verwaltung: "S1",
+  lohn: "S2", lnb: "S2", qm: "S2",
+  projektmanager: "S3", statistiker: "S3", kraftstoff: "S3",
+  fuhrpark: "S4", material: "S4",
+  unterkunft: "S5", fahrgemeinschaft: "S5",
 });
 
 const args = process.argv.slice(2);
-const role = args.find((a) => !a.startsWith("--")) || "";
-const sortie = (() => { const i = args.indexOf("--sortie"); return i >= 0 ? args[i + 1] : null; })();
-if (!PLAN[role]) { console.error(`REFUS : rôle « ${role} » hors de la ligne S3 (${Object.keys(PLAN).join(", ")}).`); process.exit(2); }
+const valeur = (n, d = null) => { const i = args.indexOf(`--${n}`); return i >= 0 && args[i + 1] && !args[i + 1].startsWith("--") ? args[i + 1] : d; };
+const libres = args.filter((a, i) => !a.startsWith("--") && !["--sortie", "--ligne"].includes(args[i - 1]));
+const role = libres[0] || "";
+const sortie = valeur("sortie");
+const ligne = valeur("ligne", "S3");
+const planSeulement = args.includes("--plan-seulement");
+
+if (role === "mitarbeiter") {
+  console.error("REFUS : « mitarbeiter » n'est pas un profil de Disposition et n'a pas de compte p-rolle-*. Ses cinq contrôles se jouent dans le MONDE Mitarbeiter, sous p-sim5-m01..m05, qui sont à S1 — cet instrument ne les ouvre pas.");
+  process.exit(2);
+}
+const PLAN_ROLE = planDe(role);
+if (!PLAN_ROLE) {
+  console.error(`REFUS : rôle « ${role} » inconnu de DISPO_ALLOW. Les quinze profils de bureau : ${Object.keys(DISPO_ALLOW).join(", ")}.`);
+  process.exit(2);
+}
+if (PLAN_ROLE.ligne !== ligne) {
+  console.error(`REFUS : le compte « ${PLAN_ROLE.konto} » est tenu par la ligne ${PLAN_ROLE.ligne}, pas ${ligne}. Relance avec --ligne ${PLAN_ROLE.ligne} DEPUIS la session de cette ligne — un compte n'appartient qu'à une seule session (PERIMETRES-SIM5.md), et le refresh token Supabase tourne à chaque chargement.`);
+  process.exit(2);
+}
+if (planSeulement) {
+  console.log(JSON.stringify({ role, ...PLAN_ROLE, socle_commun: SOCLE_COMMUN, vues_du_profil: DISPO_ALLOW[role].length }, null, 1));
+  process.exit(0);
+}
 
 const T0 = new Date();
 const LUNDI = (() => { const d = new Date(T0); const j = (d.getDay() + 6) % 7; d.setDate(d.getDate() - j); return d.toISOString().slice(0, 10); })();
@@ -100,7 +179,7 @@ try {
   // Ce que la garde réseau ABANDONNE : si elle coupait une requête du jeu,
   // une mesure « refusé » pourrait n'être qu'un refus de mon instrument.
   const abandonsGarde = [];
-  const c = await ouvrirCompteS3(browser, PLAN[role].konto, { melde: (n) => abandonsGarde.push({ phase, methode: n.methode, host: n.host, chemin: n.pfad, grund: n.grund }) });
+  const c = await ouvrirCompteS3(browser, PLAN_ROLE.konto, { ligne, melde: (n) => abandonsGarde.push({ phase, methode: n.methode, host: n.host, chemin: n.pfad, grund: n.grund }) });
   const { page, context } = c;
 
   context.on("response", async (res) => {
@@ -145,7 +224,7 @@ try {
 
   // Dépôt INCRÉMENTAL : un run long qui serait coupé (timeout, RAM) ne doit
   // pas perdre ce qu'il a déjà vu. On réécrit le fichier après chaque écran.
-  const cibleFichier = sortie || join("evidence", "S3-profils", `${role}.json`);
+  const cibleFichier = sortie || join("evidence", `${ligne}-profils`, `${role}.json`);
   let etatCourant = null;
   const deposer = () => {
     if (!etatCourant) return;
@@ -170,7 +249,7 @@ try {
   };
 
   etatCourant = {
-    schema: "sim5-s3-mesure-droits-v1", ligne: "S3", role, konto: PLAN[role].konto,
+    schema: "sim5-s3-mesure-droits-v1", ligne, role, konto: PLAN_ROLE.konto,
     niveau_preuve: "BROWSER_STAGING", staging: STAGING, etat_du_releve: "EN_COURS",
     t0_berlin: T0.toISOString(), lundi_de_mesure: LUNDI, connexion: c.connexion,
     arrivee: { ...arr, ...menu }, menu_soll_ist: menuEcart,
@@ -181,7 +260,7 @@ try {
   // ---------- phase 2 : mes écrans ----------
   const miennes = [];
   etatCourant.mes_ecrans = miennes;
-  for (const vue of PLAN[role].miennes) {
+  for (const vue of PLAN_ROLE.miennes) {
     phase = `mienne:${vue}`;
     const pfad = adresseBauen({ view: vue, montag: LUNDI });
     const i0 = depuis();
@@ -209,7 +288,7 @@ try {
   // ---------- phase 3 : écrans interdits ----------
   const interdites = [];
   etatCourant.ecrans_interdits = interdites;
-  for (const vue of PLAN[role].interdites) {
+  for (const vue of PLAN_ROLE.interdites) {
     phase = `interdite:${vue}`;
     let pfad; try { pfad = adresseBauen({ view: vue, montag: LUNDI }); } catch { pfad = null; }
     if (!pfad || pfad === "/") { interdites.push({ vue, pfad_demande: pfad, verdict: "NON_ADRESSABLE", note: "cette vue n'a pas d'adresse propre : elle ne peut pas être demandée par l'URL" }); deposer(); continue; }
@@ -250,7 +329,7 @@ try {
   for (const r of reseau) if (r.methode === "GET" && r.cle) toutesLectures.set(r.cle, { statut: r.statut, lignes: r.lignes });
 
   const resultat = {
-    schema: "sim5-s3-mesure-droits-v1", ligne: "S3", role, konto: PLAN[role].konto,
+    schema: "sim5-s3-mesure-droits-v1", ligne, role, konto: PLAN_ROLE.konto,
     niveau_preuve: "BROWSER_STAGING", staging: STAGING, etat_du_releve: "COMPLET",
     t0_berlin: T0.toISOString(), lundi_de_mesure: LUNDI,
     connexion: c.connexion,

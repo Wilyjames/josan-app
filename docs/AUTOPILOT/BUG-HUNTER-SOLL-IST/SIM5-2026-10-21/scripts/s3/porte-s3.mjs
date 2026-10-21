@@ -36,12 +36,32 @@ import { gardeJeuPoser, supabaseHosts } from "../sim5/garde-reseau.mjs";
 import { connecter } from "../sim5/porte.mjs";
 import { SIM5_STATE_DIR, STAGING, mondeDuCompte, etatCompte } from "../sim5/comptes.mjs";
 
-/** Les trois comptes de la ligne S3. Aucun autre ne s'ouvre d'ici. */
-export const COMPTES_S3 = Object.freeze(["p-rolle-projektmanager", "p-rolle-statistiker", "p-rolle-kraftstoff"]);
+/** QUI TIENT QUOI — `PERIMETRES-SIM5.md`, et la règle de non-collision est
+ *  portée PAR L'OUTIL, pas par la bonne volonté de qui l'appelle : depuis
+ *  l'arbitrage du 21.10 (« chacun mesure SES profils »), les quatre autres
+ *  lignes jouent leurs contrôles avec cet instrument, et il doit refuser de
+ *  lui-même un compte qui n'est pas celui de la ligne déclarée. */
+export const COMPTES_PAR_LIGNE = Object.freeze({
+  S1: ["p-rolle-master", "p-rolle-chefin", "p-rolle-teamleiter", "p-rolle-einsatzleiter", "p-rolle-verwaltung"],
+  S2: ["p-rolle-lohn", "p-rolle-lnb", "p-rolle-qm"],
+  S3: ["p-rolle-projektmanager", "p-rolle-statistiker", "p-rolle-kraftstoff"],
+  S4: ["p-rolle-fuhrpark", "p-rolle-material"],
+  S5: ["p-rolle-unterkunft", "p-rolle-fahrgemeinschaft"],
+});
+/** Les trois comptes de la ligne S3 — le défaut de cet outil. */
+export const COMPTES_S3 = COMPTES_PAR_LIGNE.S3;
 
-export function comptePruefenS3(konto) {
+/** Refuse tout compte qui n'est pas celui de la ligne DÉCLARÉE. Le défaut
+ *  reste S3 : une invocation nue dans la session S3 ne peut toucher que ses
+ *  trois comptes. */
+export function comptePruefenS3(konto, ligne = "S3") {
   const k = kontoPruefen(konto);
-  if (!COMPTES_S3.includes(k)) throw new Error(`REFUS : ${k} n'appartient pas à la ligne S3 (${COMPTES_S3.join(", ")}) — règle des comptes, PERIMETRES-SIM5.md`);
+  const liste = COMPTES_PAR_LIGNE[ligne];
+  if (!liste) throw new Error(`REFUS : ligne « ${ligne} » inconnue (${Object.keys(COMPTES_PAR_LIGNE).join(", ")})`);
+  if (!liste.includes(k)) {
+    const vraie = Object.entries(COMPTES_PAR_LIGNE).find(([, l]) => l.includes(k));
+    throw new Error(`REFUS : ${k} n'appartient pas à la ligne ${ligne}${vraie ? ` — il est tenu par ${vraie[0]}` : ""}. Le refresh token Supabase tourne à chaque chargement : deux sessions sur un compte se déconnectent mutuellement (règle des comptes, PERIMETRES-SIM5.md).`);
+  }
   return k;
 }
 
@@ -73,8 +93,8 @@ async function portePatiente(page, { karte, sekunden } = {}) {
  * Ouvre UN compte de S3 sur le staging, avec la garde du jeu réel posée.
  * Rend { context, page, konto, connexion }.
  */
-export async function ouvrirCompteS3(browser, konto, { dir = SIM5_STATE_DIR, basis = STAGING, log = console.log, viewport = { width: 1440, height: 900 }, essais = 2, melde = () => {} } = {}) {
-  const k = comptePruefenS3(konto);
+export async function ouvrirCompteS3(browser, konto, { dir = SIM5_STATE_DIR, basis = STAGING, log = console.log, viewport = { width: 1440, height: 900 }, essais = 2, melde = () => {}, ligne = "S3" } = {}) {
+  const k = comptePruefenS3(konto, ligne);
   basisPruefen(basis);
   const hotes = supabaseHosts();
   let connexion = { deja: true, grund: "état de session encore vivant" };

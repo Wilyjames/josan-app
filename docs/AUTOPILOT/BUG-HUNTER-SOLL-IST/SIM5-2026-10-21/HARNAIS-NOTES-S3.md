@@ -133,3 +133,31 @@ Le staging porte des fiches réelles : un `innerText` d'écran en sort des noms.
 du jeu, et il est branché **à l'écriture** des preuves de S3. Le masque est
 volontairement large : il masque aussi des groupes nominaux allemands
 (« Mein Bereich »), ce qui coûte un peu de lisibilité et ne coûte aucun nom.
+
+## 21.10.2026 — l'instrument sert les quinze profils, et la règle des comptes est portée par l'outil
+
+L'arbitrage de 13 h confie à S3 de **fournir l'instrument** aux quatre autres
+lignes. `mesure-droits.mjs` ne connaissait que les trois profils de S3, avec
+leurs listes d'écrans écrites à la main. Il les **calcule** désormais depuis
+`DISPO_ALLOW`, par une règle écrite une seule fois (écrans de métier hors
+socle commun aux quinze, au plus trois par famille, douze au maximum ;
+adresses sensibles absentes du menu, vingt-quatre au maximum, les plus graves
+d'abord). Recopier ces listes les ferait diverger du code au premier profil
+modifié ; les calculer les garde vraies. `--plan-seulement` affiche le plan
+d'un profil sans rien ouvrir, et les quinze ont été vérifiés ainsi.
+
+**La règle de non-collision est maintenant portée par l'outil** :
+`--ligne <Sx>` est une déclaration, l'outil refuse un compte que cette ligne
+ne tient pas et nomme celle qui le tient. Le défaut est `S3`, donc une
+invocation nue depuis cette session ne peut toucher que ses trois comptes.
+`mitarbeiter` est refusé : pas de compte `p-rolle-*`, ses cinq contrôles sont
+dans le monde Mitarbeiter (S1).
+
+**À savoir pour relire mes trois relevés du 21.10** : ils ont été joués avec
+les listes d'écrans écrites à la main, pas avec la règle calculée — chaque
+fichier dit lesquels il a ouverts. Les deux se recoupent largement sans être
+identiques (la règle ajoute à `kraftstoff` quatre écrans `fz*` qu'elle avait
+laissés de côté, et en retire `fzkosten`). Quand le monde sera bâti et que je
+rejouerai mes quinze contrôles, ce sera avec la règle.
+
+Mode d'emploi pour les quatre autres lignes : `RUN/INSTRUMENT-DROITS.md`.

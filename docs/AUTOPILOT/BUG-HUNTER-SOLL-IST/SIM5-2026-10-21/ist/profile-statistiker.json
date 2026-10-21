@@ -9,7 +9,7 @@
  "mesurable_par_S3": true,
  "soll_ref": "DROITS-ATTENDUS.md",
  "niveau_preuve": "BROWSER_STAGING",
- "maj_le": "2026-10-21T11:04:19.290Z",
+ "maj_le": "2026-10-21T13:50:12.015Z",
  "resume_mesure": {
   "menu": "PASS — le menu servi au profil « statistiker » est exactement DISPO_ALLOW.statistiker (20 vues), relu à l'écran du staging",
   "ecrans_propres": "8/8 écrans du profil ouverts à l'écran (rentab:ouvert, statzuord:ouvert, statkosten:ouvert, defizit:ouvert, finanzen:ouvert, projekte:ouvert, monat:ouvert, bilanz:ouvert)",

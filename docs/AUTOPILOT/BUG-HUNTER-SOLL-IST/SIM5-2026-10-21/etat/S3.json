@@ -9,7 +9,7 @@
     "p-rolle-kraftstoff"
   ],
   "modele_reel_de_la_session": "claude-opus-5 (get_session : session_context.model ET external_metadata.last_served_model). Le titre de la session et RUN.md disent « Sonnet 5 » pour une ligne de mesure : contradiction ouverte dans BLANCS.jsonl (BLANC-S3-MODELE-DE-LA-LIGNE). Je signe mes commits du modele reel plutot que de celui qu on attendait.",
-  "maj": "2026-10-21T15:35:00+02:00",
+  "maj": "2026-10-21T16:10:00+02:00",
   "fait": [
     "Mot de passe de campagne VERIFIE PRESENT (longueur seule relevee, jamais la valeur) : kampagneCoffreVorhanden() rend { da: true, art: 'umgebung' }. Le blocage de la premiere session S3 est leve.",
     ".env minimal repose (les deux hotes Supabase, AUCUNE cle), gitignore.",
@@ -25,7 +25,9 @@
     "BLANCS.jsonl : quatre blancs nommes, chacun avec sa condition de fermeture.",
     "Toutes les preuves sont masquees a l ecriture (scripts/s3/masquer.mjs) : le staging porte 120 fiches reelles, aucun nom autre que les cinq du jeu n entre dans le depot.",
     "ARBITRAGE RECU ET APPLIQUE (coordination, 21.10 ~13 h, commit f2c33d09a) : les 80 controles se repartissent par proprietaire du compte (S1 30, S2 15, S3 15, S4 10, S5 10). S3 reste la ligne des droits : elle ecrit le Soll, fournit l'instrument, et CONSOLIDE. Les treize ist/profile-<role>.json que j'avais poses en attendant sont retires (ils appartiennent aux lignes qui tiennent ces comptes) ; RUN/ist/profils-80.json porte desormais les 80, chacun avec sa ligne, 15 mesures a moi et 65 EN_ATTENTE_DE_LA_LIGNE.",
-    "CORRECTION D'UNE DE MES AFFIRMATIONS : j'avais ecrit que p-rolle-einsatzleiter presentait « exactement la meme signature » que p-rolle-projektmanager. La mesure de S1 (evidence/diag-porte/) la precise : son etat est kein_netz (« Keine Verbindung zum Server ») a 22-26 s, pas anmeldeformular. Ce qui tient : la porte conclut avant que l'app soit posee, et le meme einsatzleiter s'ouvre a 56,8 s quand on attend. scripts/s3/porte-s3.mjs redemande donc au juge patient sur LES DEUX etats, avec 75 s au lieu de 45."
+    "CORRECTION D'UNE DE MES AFFIRMATIONS : j'avais ecrit que p-rolle-einsatzleiter presentait « exactement la meme signature » que p-rolle-projektmanager. La mesure de S1 (evidence/diag-porte/) la precise : son etat est kein_netz (« Keine Verbindung zum Server ») a 22-26 s, pas anmeldeformular. Ce qui tient : la porte conclut avant que l'app soit posee, et le meme einsatzleiter s'ouvre a 56,8 s quand on attend. scripts/s3/porte-s3.mjs redemande donc au juge patient sur LES DEUX etats, avec 75 s au lieu de 45.",
+    "INSTRUMENT RENDU UTILISABLE PAR LES QUATRE AUTRES LIGNES (ce que l'arbitrage demande a S3) : mesure-droits.mjs sert les QUINZE profils de bureau, ses listes d'ecrans sont CALCULEES depuis DISPO_ALLOW au lieu d'etre recopiees (ecrans de metier hors socle commun, trois par famille au plus, douze au maximum ; adresses sensibles absentes du menu, vingt-quatre au maximum, les plus graves d'abord), et la regle des comptes est portee PAR L'OUTIL : --ligne <Sx> est une declaration, l'outil refuse un compte que cette ligne ne tient pas et nomme celle qui le tient ; le defaut est S3. --plan-seulement montre le plan d'un profil sans rien ouvrir : les quinze ont ete verifies ainsi. mitarbeiter est refuse (pas de compte p-rolle-*). Mode d'emploi : RUN/INSTRUMENT-DROITS.md.",
+    "A SAVOIR POUR RELIRE MES TROIS RELEVES DU 21.10 : ils ont ete joues avec les listes d'ecrans ecrites a la main, pas avec la regle calculee — chaque fichier dit lesquels il a ouverts. Les deux se recoupent largement sans etre identiques. Le rejeu sur le monde bati se fera avec la regle."
   ],
   "ecarts_demontres": 0,
   "note_sur_zero_ecart": "Zero ecart ne veut pas dire zero blanc : la moitie « droits » des 15 controles de S3 est verte, la moitie « objet du salarie » n a pas pu etre jouee. Les deux colonnes sont dans chaque ist/profile-<role>.json.",

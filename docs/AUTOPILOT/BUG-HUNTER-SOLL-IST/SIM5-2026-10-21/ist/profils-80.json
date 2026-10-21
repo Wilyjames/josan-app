@@ -1,7 +1,7 @@
 {
  "schema": "sim5-s3-profils-80-v1",
  "consolide_par": "S3 (ligne des droits)",
- "maj_le": "2026-10-21T11:04:19.290Z",
+ "maj_le": "2026-10-21T13:50:12.015Z",
  "repartition_arbitree": "coordination du 21.10 vers 13 h : les 80 contrôles se répartissent par propriétaire du compte (S1 30, S2 15, S3 15, S4 10, S5 10). S3 écrit le Soll (DROITS-ATTENDUS.md), fournit l'instrument (scripts/s3/mesure-droits.mjs) et consolide ici.",
  "soll_ref": "DROITS-ATTENDUS.md",
  "instrument": "node docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/s3/mesure-droits.mjs <role>",

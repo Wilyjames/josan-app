@@ -23,11 +23,12 @@ import { masquerTout } from "./masquer.mjs";
 
 const args = process.argv.slice(2);
 const sortie = (() => { const i = args.indexOf("--sortie"); return i >= 0 ? args[i + 1] : null; })();
-const libres = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--sortie" && args[i - 1] !== "--secondes");
+const libres = args.filter((a, i) => !a.startsWith("--") && !["--sortie", "--secondes", "--ligne"].includes(args[i - 1]));
 const konto = libres[0];
 const chemins = libres.slice(1);
 const secondes = Number((() => { const i = args.indexOf("--secondes"); return i >= 0 ? args[i + 1] : 16; })());
-if (!konto || !chemins.length) { console.error("usage : node scripts/s3/ecran-interdit.mjs <p-rolle-xxx> <chemin> [...]"); process.exit(2); }
+const ligne = (() => { const i = args.indexOf("--ligne"); return i >= 0 ? args[i + 1] : "S3"; })();
+if (!konto || !chemins.length) { console.error("usage : node scripts/s3/ecran-interdit.mjs <p-rolle-xxx> <chemin> [...] [--ligne S1..S5] [--secondes 50]"); process.exit(2); }
 
 const cleDe = (u) => { const v = u.searchParams.get("key"); return v ? (v.startsWith("eq.") ? v.slice(3) : v) : null; };
 const executablePath = resoudreCheminChromium();
@@ -37,7 +38,7 @@ const journalPage = [];
 let marque = 0;
 
 try {
-  const c = await ouvrirCompteS3(browser, konto);
+  const c = await ouvrirCompteS3(browser, konto, { ligne });
   const { page, context } = c;
   page.on("pageerror", (e) => journalPage.push({ marque, art: "pageerror", texte: String(e && e.message || e).slice(0, 400) }));
   page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") journalPage.push({ marque, art: m.type(), texte: String(m.text()).slice(0, 400) }); });
