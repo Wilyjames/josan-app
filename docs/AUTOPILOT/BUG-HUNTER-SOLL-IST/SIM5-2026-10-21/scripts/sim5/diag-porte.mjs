@@ -49,6 +49,8 @@ function bandeauxInDerSeite() {
 async function diagUnCompte(browser, konto, hotes) {
   const mail = kontoMail(konto);
   const reponsesAuth = [];
+  const mauvaises = [];
+  const echouees = [];
   const context = await browser.newContext({ locale: "de-DE", timezoneId: "Europe/Berlin", viewport: { width: 1440, height: 900 } });
   const abandons = [];
   const garde = await gardeJeuPoser(context, { hotes, compte: konto, melde: (n) => abandons.push(n), geste: () => ({ id: `diag:${konto}` }) });
@@ -59,7 +61,22 @@ async function diagUnCompte(browser, konto, hotes) {
     try {
       const u = new URL(r.url());
       if (u.pathname.startsWith("/auth/v1/")) reponsesAuth.push({ chemin: u.pathname, methode: r.request().method(), statut: r.status() });
+      // Toute reponse NON-2xx du staging : c'est elle qui explique un ecran
+      // « Keine Verbindung zum Server » apres une authentification a 200.
+      if ((u.host === hotes.staging || `${u.protocol}//${u.host}` === STAGING) && (r.status() < 200 || r.status() >= 300)) {
+        mauvaises.push({ chemin: u.pathname, methode: r.request().method(), statut: r.status() });
+      }
     } catch { /* adresse illisible : rien plutôt qu'une ligne fausse */ }
+  });
+  // Une requete qui n'aboutit a AUCUNE reponse (coupee, refusee, expiree) ne
+  // passe pas par `response` : sans ceci, la cause resterait invisible.
+  page.on("requestfailed", (req) => {
+    try {
+      const u = new URL(req.url());
+      if (u.host === hotes.staging || `${u.protocol}//${u.host}` === STAGING) {
+        echouees.push({ chemin: u.pathname, methode: req.method(), echec: (req.failure() || {}).errorText || "inconnu" });
+      }
+    } catch { /* adresse illisible */ }
   });
   try {
     await page.goto(STAGING, { waitUntil: "domcontentloaded", timeout: 90000 });
@@ -81,7 +98,8 @@ async function diagUnCompte(browser, konto, hotes) {
       capture = join(dir, `${konto}-formulaire.png`);
       await page.locator("form").first().screenshot({ path: capture });
     } catch { capture = null; }
-    return { konto, ok: r.lebt, verdict_porte: r, bandeaux, onglets_monde: monde.onglets, reponses_auth: reponsesAuth, abandons_garde: abandons, capture };
+    return { konto, ok: r.lebt, verdict_porte: r, bandeaux, onglets_monde: monde.onglets, reponses_auth: reponsesAuth,
+      reponses_non_2xx: mauvaises, requetes_sans_reponse: echouees, abandons_garde: abandons, capture };
   } finally {
     await context.close().catch(() => {});
   }
@@ -105,6 +123,10 @@ async function main(argv) {
       console.log(`  ${r.ok ? "ok   " : "ÉCHEC"} ${k}`);
       console.log(`        auth    : ${a}`);
       console.log(`        bandeau : ${b}`);
+      const nm = [...new Set((r.reponses_non_2xx || []).map((x) => `${x.methode} ${x.chemin} -> ${x.statut}`))];
+      const ne = [...new Set((r.requetes_sans_reponse || []).map((x) => `${x.methode} ${x.chemin} X ${x.echec}`))];
+      console.log(`        non-2xx : ${nm.length ? nm.join(", ") : "(aucune)"}`);
+      console.log(`        sans rep: ${ne.length ? ne.join(", ") : "(aucune)"}`);
     }
   } finally { await browser.close().catch(() => {}); }
   const dir = join(RUN_DIR, "evidence", "diag-porte");

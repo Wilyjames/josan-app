@@ -204,6 +204,45 @@ sont donc en quasi-totalité des requêtes **passées**. Rien à corriger ici :
 c'est du code de la maison, hors périmètre d'une ligne de mesure, et sans
 effet sur le jeu. Noté pour que personne n'en tire un faux écart.
 
+### Un état de session CHAUD masque un problème de connexion — leçon de méthode
+
+Piège payé ici : `ouvrirCompte` ne repasse par la porte que si l'état de
+session est **mort ou absent**. Tant qu'un `p-rolle-*.json` valide traîne dans
+le dossier d'état, l'essai de fumée **ne teste pas la connexion** — il relit une
+session déjà ouverte. J'ai cru un moment que `p-rolle-einsatzleiter` se
+connectait très bien : il réutilisait son état.
+
+**Pour juger une connexion, efface l'état d'abord** (`rm` du
+`<compte>.json` sous le dossier d'état, hors dépôt), sinon le verdict ne porte
+pas sur ce qu'on croit.
+
+### `p-rolle-einsatzleiter` : la cause est nommée, et ce n'est pas la porte
+
+Quatre connexions **à froid** (état effacé avant chacune) :
+
+| Essai | Verdict | `auth/v1/token` | Bandeau | Non-2xx du staging | Cause lue |
+|---|---|---|---|---|---|
+| 1 | ÉCHEC | 200 | aucun | aucune | `kein_netz` — « Keine Verbindung zum Server », 21,9 s |
+| 2 | **ok** | 200 | — | — | maison posée |
+| 3 | ÉCHEC | 200 | aucun | aucune | idem essai 1 |
+| 4 | ÉCHEC | 200 | aucun | aucune | idem essai 1 |
+
+L'authentification **réussit** ; c'est l'app qui, ensuite, affiche
+« Keine Verbindung zum Server ». Aucune requête n'a été abandonnée par la garde
+du jeu réel, et aucune réponse du staging n'est non-2xx. `GET /rail-bg.mp4
+ERR_ABORTED` apparaît dans les relevés : c'est l'abandon normal d'une vidéo de
+fond au démontage de la page, **pas** la cause.
+
+Cela précise le constat de `COORDINATION.md` sur ses deux points : **pas tout à
+fait reproductible** (3/4, pas 4/4) et **cause distinguée** (ce n'est ni un
+refus d'identifiants, ni la garde). Ce reste un fait de **connexion**, pas une
+étape jouée à l'écran : pas un écart au sens du §8 tant qu'une ligne distincte
+ne l'a pas contre-vérifié. Preuves : `evidence/diag-porte/DIAG-2026-10-21T10-2*.json`.
+
+`diag-porte.mjs` relève désormais, en plus du bandeau et des statuts
+`/auth/v1/`, **toute réponse non-2xx du staging** et **toute requête restée sans
+réponse** — statut et chemin seuls, jamais un en-tête ni un corps.
+
 ### Chemins d'écran et sélecteurs déjà connus (hérités de la maison)
 
 - Connexion : `form input[type=email]`, `form input[type=password]`,
