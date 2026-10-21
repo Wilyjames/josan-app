@@ -126,11 +126,32 @@ page.** L'annonce de 12 h 40 n'a pas eu lieu, celle de 13 h 15 est partie à
    > renommé dans leurs qualifications : M01 et M03 (`250 BE`), M05 (`250 BE` et
    > `400 ATWS B`). Leur **fonction active** reste `150 SA`, inchangée.
    >
-   > Ce qui nous épargne vraiment, c'est autre chose : **la fixture ne porte
-   > aucun Kostenmodell ni aucune Pauschale**, donc il n'y a rien à
-   > ré-appliquer. Une bonne conclusion tirée d'une mauvaise raison tombe dès
-   > que le décor change — si une Pauschale entrait un jour dans le monde du
-   > jeu, l'ancienne phrase aurait menti.
+   > Ce qui nous épargne **aujourd'hui**, c'est autre chose : la fixture ne
+   > porte aucun Kostenmodell ni aucune Pauschale, donc il n'y a rien à
+   > ré-appliquer.
+   >
+   > **⚠⚠ ET CETTE EXEMPTION A UNE DATE DE PÉREMPTION, fixée par Wilfrid le
+   > 21.10 : « dans le jeu il doit avoir les coûts, tout doit être simulé ».**
+   > Le monde du jeu ne reste pas sans coûts : **le chapitre 25 les crée.**
+   > S121 fait saisir une dépense manuelle par la Verwaltung, S122 fait entrer
+   > au Statistiker ses propres coûts dans le Kostenmodell, S123 les affecte,
+   > S124 relit l'inventaire, S125 rend la Rentabilität je Baustelle puis le
+   > Wirtschaft. Les coûts de la fixture — matériel, carburant, logement,
+   > véhicule, formation, PSA, coûts manuels, chantier par chantier —
+   > **doivent être SAISIS DANS L'APPLICATION**, pas seulement exister dans un
+   > fichier. C'est une simulation d'entreprise, pas une feuille de calcul.
+   >
+   > **Donc, dès que le chapitre 25 est joué, « il n'y a rien à ré-appliquer »
+   > devient faux.** Une Pauschale portant un ancien sigle s'appliquerait de
+   > nouveau, et le Gewinn je Baustelle baisserait sans qu'aucun geste ne
+   > l'explique. La ligne qui joue le chapitre 25 relit donc cette mise en garde
+   > **avant de saisir le premier coût**, et celle qui mesure la rentabilité
+   > regarde le `build_servi` avant de conclure à un écart.
+   >
+   > C'est la forme d'erreur la plus coûteuse de cette campagne : **un fait
+   > d'absence se périme plus vite qu'un fait de présence.** « Il n'y a aucun
+   > coût dans le monde » était vrai à 19 h 25 et cessera de l'être au
+   > chapitre 25.
    >
    > **Ce qui reste à voir à l'écran**, car cette mesure est au moteur et ne dit
    > rien de l'affichage : la Sollbesetzung au chapitre 6 et le Gewinn je
@@ -224,6 +245,20 @@ la nouvelle tête dans `sim5/kampagne` : `git fetch origin && git merge
 origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
 
 ## 0 bis. Les décisions de Wilfrid, déjà tranchées
+
+**Tout doit être simulé, les coûts compris — 21.10 au soir.** Son mot : « dans
+le jeu il doit avoir les coûts, tout doit être simulé ». Les montants de la
+fixture ne sont pas un tableau de référence à comparer de loin : ils se
+**saisissent dans l'application**, par le profil qui en a le droit, au chapitre
+où le scénario le prévoit. Les coûts de chaque chantier (matériel, carburant,
+logement, véhicule, formation, PSA, coûts manuels), les recettes, le modèle de
+coûts du Statistiker et ses affectations entrent dans Josan comme le ferait
+l'entreprise. Une rentabilité calculée sur des coûts jamais saisis ne mesure
+rien.
+
+Conséquence pratique : aucune ligne ne note « BLOCKED » un coût au motif que la
+fixture le donne déjà. Le chiffre de la fixture est l'**attendu** ;
+l'application doit le produire après qu'on l'y a mis.
 
 Elles priment sur toute lecture du contrat qui dirait autre chose, et elles sont
 réversibles d'un mot de lui. Une contradiction nouvelle ne s'arbitre pas ici :
