@@ -1,0 +1,112 @@
+{
+  "schema": "sim5-kapitel-v1",
+  "run_id": "SIM5-2026-10-21",
+  "chapitre": 22,
+  "chapitre_title": "Le QM traite un écart et sa mesure",
+  "ligne": "QM (train de chapitre, vague 1, branche sim5/kap-21-qm — comptes prêtés : p-rolle-qm seul)",
+  "mesure_le": "2026-10-21T23:15:00+02:00",
+  "build_servi": "index-DDW1eYaE.js",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "divergence_comptage_contrat": "Aucune : paket/02-SOLL-144-ETAPES.json définit exactement 12 instances pour le chapitre 22 (S108-M01..M05 PAR_MA, S109-M01..M05 PAR_MA, S110 COMMUN, S111 COMMUN), vérifié directement dans le fichier et dans PLAN-DE-JEU.json.",
+  "correction_de_planification_trouvee_a_l_ecran": "Aucune pour ce chapitre : les écrans résolus par PLAN-DE-JEU.json (ma/heute pour S108, abweichungen pour S109/S110, auditmappe pour S111) correspondent exactement aux ancres réelles trouvées dans le code (src/modules/audit/components/MaAbweichungMelden.jsx, NkRegister.jsx, AuditMappe.jsx) et à la navigation vue dans le menu (QUALITÄT : qmcockpit, abweichungen, auditmappe — src/legacy/App.jsx:3518).",
+  "resume": "0 PASS, 5 DELEGUE_MA (S108-M01..M05 — compte p-sim5-m0x, appartient à S1 seule), 7 BLOCKED_ENV (S109-M01..M05, S110, S111 — compte p-rolle-qm, aucun dossier Abweichung n'existe encore), 0 FAILED, 0 NOT_RUN sur 12 instances. AUCUN écart (ABW) trouvé : chapitre entièrement bloqué par deux causes d'environnement en cascade, PROUVÉES À L'ÉCRAN. (1) Les Baustellen A/B/C n'existent pas (même cause racine que le chapitre 21, BLOCKED_ENV décrit dans ist/kapitel-21.json) : aucune mission réelle sur laquelle un salarié puisse constater un manque matériel (B) ou une réclamation (C). (2) Le registre Abweichungen & Massnahmen (/abweichungen, ancre abweichungen.tor), sous p-rolle-qm, a été lu réellement le 21.10 à 23h12 : les CINQ filtres (Offen, Wirksamkeit offen, Nicht wirksam, Geschlossen, Alle) affichent tous 0, message « Das Register wurde gelesen: zu diesem Filter steht nichts offen. » (evidence/S109-S111-BLOCKED/abweichungen-registre-vide-filtres.png, abweichungen-registre-vide-message.png) — vide pour TOUT client, pas seulement pour notre fixture. S109 dépend directement de S108 (le signalement crée le dossier que S109 évalue), S110 dépend de S109 (la mesure se pose sur le dossier évalué), S111 dépend de S110 (la réouverture porte sur le dossier clos). Les cinq instances S108 sont écrites dans DEMANDES-MA.jsonl (comptes p-sim5-m0x, hors périmètre du train QM) avec leur propre dépendance nommée à la Baustelle correspondante (B pour le manque matériel, C pour la réclamation).",
+  "instances": [
+    {
+      "id": "S108-M01", "chapitre": 22, "scope": "PAR_MA", "subject": "M01", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S108.P01", "S108.P02", "S108.P03", "S108.N01", "S108.N02"],
+      "compte_requis": "p-sim5-m01@josan-test.invalid (compte de S1 seule, PERIMETRES-SIM5.md)",
+      "ist": {},
+      "blanc": { "cause": "Compte p-sim5-m01 hors périmètre du train QM. Délégué dans DEMANDES-MA.jsonl. Dépend en plus d'une mission réelle (Baustelle B ou C non créées).", "ferme_quand": "S1 joue S108-M01 sous p-sim5-m01, après avoir semé la mission concernée." }
+    },
+    {
+      "id": "S108-M02", "chapitre": 22, "scope": "PAR_MA", "subject": "M02", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S108.P01", "S108.P02", "S108.P03", "S108.N01", "S108.N02"],
+      "compte_requis": "p-sim5-m02@josan-test.invalid (compte de S1 seule, PERIMETRES-SIM5.md)",
+      "ist": {},
+      "blanc": { "cause": "Compte p-sim5-m02 hors périmètre du train QM. Délégué dans DEMANDES-MA.jsonl. Même dépendance que M01.", "ferme_quand": "S1 joue S108-M02 sous p-sim5-m02, après avoir semé la mission concernée." }
+    },
+    {
+      "id": "S108-M03", "chapitre": 22, "scope": "PAR_MA", "subject": "M03", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S108.P01", "S108.P02", "S108.P03", "S108.N01", "S108.N02"],
+      "compte_requis": "p-sim5-m03@josan-test.invalid (compte de S1 seule, PERIMETRES-SIM5.md)",
+      "ist": {},
+      "blanc": { "cause": "Compte p-sim5-m03 hors périmètre du train QM. Délégué dans DEMANDES-MA.jsonl. Même dépendance que M01.", "ferme_quand": "S1 joue S108-M03 sous p-sim5-m03, après avoir semé la mission concernée." }
+    },
+    {
+      "id": "S108-M04", "chapitre": 22, "scope": "PAR_MA", "subject": "M04", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S108.P01", "S108.P02", "S108.P03", "S108.N01", "S108.N02"],
+      "compte_requis": "p-sim5-m04@josan-test.invalid (compte de S1 seule, PERIMETRES-SIM5.md)",
+      "ist": {},
+      "blanc": { "cause": "Compte p-sim5-m04 hors périmètre du train QM. Délégué dans DEMANDES-MA.jsonl. Même dépendance que M01.", "ferme_quand": "S1 joue S108-M04 sous p-sim5-m04, après avoir semé la mission concernée." }
+    },
+    {
+      "id": "S108-M05", "chapitre": 22, "scope": "PAR_MA", "subject": "M05", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S108.P01", "S108.P02", "S108.P03", "S108.N01", "S108.N02"],
+      "compte_requis": "p-sim5-m05@josan-test.invalid (compte de S1 seule, PERIMETRES-SIM5.md)",
+      "ist": {},
+      "blanc": { "cause": "Compte p-sim5-m05 hors périmètre du train QM. Délégué dans DEMANDES-MA.jsonl, avec en plus S108.P03 (un collègue de bureau signale aussi un écart depuis Abweichungen & Maßnahmen) à jouer par un profil bureau quelconque.", "ferme_quand": "S1 joue S108-M05 sous p-sim5-m05, après avoir semé la mission concernée." }
+    },
+    {
+      "id": "S109-M01", "chapitre": 22, "scope": "PAR_MA", "subject": "M01", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S109.P01", "S109.P02", "S109.P03", "S109.N01", "S109.N02"],
+      "ist": {
+        "S109.P01": { "actual": null, "pourquoi": "Non observable : aucun dossier Abweichung n'existe pour M01 (registre entièrement vide, voir resume). Les ancres du geste (Bewerten, Sofortmaßnahme, Ursachen festhalten) sont dans NkRegister.jsx mais n'ont pas d'objet à ouvrir.", "evidence": ["evidence/S109-S111-BLOCKED/abweichungen-registre-vide-filtres.png"] },
+        "S109.P02": { "actual": null, "pourquoi": "Non observable : même cause — aucune « Erklärung anfordern » possible sans dossier.", "evidence": [] },
+        "S109.P03": { "actual": null, "pourquoi": "Non observable : même cause.", "evidence": [] },
+        "S109.N01": { "actual": null, "pourquoi": "Non observable : même cause.", "evidence": [] },
+        "S109.N02": { "actual": null, "pourquoi": "Non observable : même cause.", "evidence": [] }
+      },
+      "blanc": { "cause": "Dépend de S108-M01 (DELEGUE_MA, lui-même bloqué par l'absence de Baustelle). Registre Abweichungen vérifié vide le 21.10 23h12 sous p-rolle-qm.", "ferme_quand": "S108-M01 est joué (après semis de la mission par S1) et crée un dossier ; la ligne QM l'évalue alors sous p-rolle-qm." }
+    },
+    {
+      "id": "S109-M02", "chapitre": 22, "scope": "PAR_MA", "subject": "M02", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S109.P01", "S109.P02", "S109.P03", "S109.N01", "S109.N02"],
+      "ist": {},
+      "blanc": { "cause": "Même cause que S109-M01 (dépend de S108-M02).", "ferme_quand": "S108-M02 est joué." }
+    },
+    {
+      "id": "S109-M03", "chapitre": 22, "scope": "PAR_MA", "subject": "M03", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S109.P01", "S109.P02", "S109.P03", "S109.N01", "S109.N02"],
+      "ist": {},
+      "blanc": { "cause": "Même cause que S109-M01 (dépend de S108-M03).", "ferme_quand": "S108-M03 est joué." }
+    },
+    {
+      "id": "S109-M04", "chapitre": 22, "scope": "PAR_MA", "subject": "M04", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S109.P01", "S109.P02", "S109.P03", "S109.N01", "S109.N02"],
+      "ist": {},
+      "blanc": { "cause": "Même cause que S109-M01 (dépend de S108-M04).", "ferme_quand": "S108-M04 est joué." }
+    },
+    {
+      "id": "S109-M05", "chapitre": 22, "scope": "PAR_MA", "subject": "M05", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S109.P01", "S109.P02", "S109.P03", "S109.N01", "S109.N02"],
+      "ist": {},
+      "blanc": { "cause": "Même cause que S109-M01 (dépend de S108-M05).", "ferme_quand": "S108-M05 est joué." }
+    },
+    {
+      "id": "S110", "chapitre": 22, "scope": "COMMUN", "subject": "COMMUN", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S110.P01", "S110.P02", "S110.P03", "S110.P04", "S110.N01", "S110.N02"],
+      "ist": {
+        "S110.P01": { "actual": null, "pourquoi": "Non observable : dépend d'un dossier évalué à l'étape S109, lui-même bloqué (aucun dossier n'existe). Ancres Maßnahme hinzufügen / Korrektur melden / Wirksamkeit prüfen lues dans NkRegister.jsx (nk.massnahme*) mais sans objet.", "evidence": [] },
+        "S110.P02": { "actual": null, "pourquoi": "Non observable : même cause.", "evidence": [] },
+        "S110.P03": { "actual": null, "pourquoi": "Non observable : même cause.", "evidence": [] },
+        "S110.P04": { "actual": null, "pourquoi": "Non observable : même cause.", "evidence": [] },
+        "S110.N01": { "actual": null, "pourquoi": "Non observable : même cause.", "evidence": [] },
+        "S110.N02": { "actual": null, "pourquoi": "Non observable : même cause.", "evidence": [] }
+      },
+      "blanc": { "cause": "Dépend de S109 (lui-même bloqué, voir ci-dessus) — aucun dossier Abweichung évalué sur lequel poser une mesure.", "ferme_quand": "Au moins une instance S109-M0x est fermée (PASS ou FAILED réel)." }
+    },
+    {
+      "id": "S111", "chapitre": 22, "scope": "COMMUN", "subject": "COMMUN", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S111.P01", "S111.P02", "S111.P03", "S111.N01", "S111.N02"],
+      "ist": {
+        "S111.P01": { "actual": null, "pourquoi": "Non observable : dépend d'un dossier clos à l'étape S110 (Dossier schließen), lui-même bloqué. Ancre abweichungen.tor confirmée accessible (registre vide lu avec succès) ; auditmappe.tor (AuditMappe.jsx) non encore ouverte faute d'objet de preuve des trois chantiers.", "evidence": [] },
+        "S111.P02": { "actual": null, "pourquoi": "Non observable : même cause — l'Audit-Mappe doit couvrir les preuves des trois chantiers A/B/C, aucun n'existe.", "evidence": [] },
+        "S111.P03": { "actual": null, "pourquoi": "Non observable : même cause.", "evidence": [] },
+        "S111.N01": { "actual": null, "pourquoi": "Non observable : même cause.", "evidence": [] },
+        "S111.N02": { "actual": null, "pourquoi": "Non observable : même cause.", "evidence": [] }
+      },
+      "blanc": { "cause": "Dépend de S110 (lui-même bloqué) et des Baustellen A/B/C (aucune n'existe, même cause racine que le chapitre 21).", "ferme_quand": "S110 est fermé ET les trois Baustellen existent (pour le périmètre complet de l'Audit-Mappe)." }
+    }
+  ],
+  "compteurs": { "instances": 12, "PASS": 0, "FAILED": 0, "BLOCKED_ENV": 7, "DELEGUE_MA": 5, "NOT_RUN": 0, "BLOCKED_CALENDAR": 0, "SOLL_TO_DECIDE": 0 }
+}

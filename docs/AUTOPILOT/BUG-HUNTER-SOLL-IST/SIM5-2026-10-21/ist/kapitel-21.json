@@ -1,0 +1,69 @@
+{
+  "schema": "sim5-kapitel-v1",
+  "run_id": "SIM5-2026-10-21",
+  "chapitre": 21,
+  "chapitre_title": "Nous préparons la checklist et le contrôle chantier",
+  "ligne": "QM (train de chapitre, vague 1, branche sim5/kap-21-qm — comptes prêtés : p-rolle-qm seul)",
+  "mesure_le": "2026-10-21T23:15:00+02:00",
+  "build_servi": "index-DDW1eYaE.js",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "divergence_comptage_contrat": "Aucune : paket/02-SOLL-144-ETAPES.json définit exactement 5 instances pour le chapitre 21 (S103 COMMUN, S104 COMMUN, S105 COMMUN, S106 COMMUN, S107 COMMUN), vérifié directement dans le fichier et dans PLAN-DE-JEU.json.",
+  "correction_de_planification_trouvee_a_l_ecran": "PLAN-DE-JEU.json résout l'écran de S105/S106/S107 à « qmcockpit » (QM-Übersicht, src/modules/audit/components/QmUebersicht.jsx) seul. VÉRIFIÉ FAUX À L'ÉCRAN et dans le code : QmUebersicht.jsx (249 lignes, grep intégral des data-anker) ne porte AUCUNE des fonctions du texte source (Kontrolle vorbereiten, QM-Freigabe, Kontrollbogen vorbereiten, Umfang der Kontrolle). Le vrai chemin, retrouvé par grep puis vérifié en direct (BROWSER_STAGING, hausInDerSeite + lecture des data-anker) : écran « postfach » (Baustellen-Postfach, déjà listé correctement pour S103/S104) → bouton « Kontrolle vorbereiten » (data-anker=bau-postfach.kontrolle, src/modules/dateien/components/BaustellenPostfach.jsx:1244, nécessite kasten.key) → écran phasec KONTROLLE (data-anker=kontrolle.schirm, src/modules/projekte/components/KontrolleVorbereiten.jsx). Ce n'est pas un défaut de Josan : c'est une seconde erreur de résolution du plan de jeu, de la même famille que celle trouvée par S1 au chapitre 2 pour S007/S009 (acteur générique mal rattaché à un écran). Les ancres réelles de kontrolle.* ont été lues en code et sont prêtes pour la prochaine passe : kontrolle.konflikt (Vorlagenstand + QM-Freigabe, S105.P01/N01), kontrolle.freigabe / kontrolle.freigeben / kontrolle.freigabe-zurueckziehen (S105.P02/P03), kontrolle.umfang / kontrolle.umfang-waehlen / kontrolle.tage / kontrolle.tag-waehlen (S106.P01), kontrolle.manko (S106.P02, « Noch zu ergänzen »), kontrolle.vorbereiten / kontrolle.dokument (S106.P03), DokumentAnsicht (Rückgabe/signature, S107).",
+  "resume": "0 PASS, 2 DELEGUE_MA (S103, S104 — compte p-rolle-einsatzleiter, appartient à S1 seule), 3 BLOCKED_ENV (S105, S106, S107 — aucune Baustelle du jeu A/B/C n'existe encore), 0 FAILED, 0 NOT_RUN sur 5 instances. AUCUN écart (ABW) trouvé : la totalité du chapitre est bloquée par une cause d'environnement commune, PROUVÉE À L'ÉCRAN (niveau BROWSER_STAGING), pas supposée depuis le code. Preuve : recherche « KUNDE-MUSTER » dans Baustellen-Postfach (/postfach) sous p-rolle-qm → 0 résultat sur 206 Baustellen réelles du staging (evidence/S105-S107-BLOCKED/postfach-kunde-muster-keine-treffer.png) ; confirmé par WELT-SIM5.json#baustellen (A/B/C = null, « chapitre 5-6 (S023-S031) pas encore joué ») tenu par S1 (le fil/semeur), et par le blanc indépendant BLANC-S4-01 déjà écrit par S4 le même jour. Aucune Baustelle n'a été créée par cette ligne : les chantiers A/B/C ne sont PAS dans le domaine QM (ils naissent de l'Einsatzsteuerung/Wochenplan, chapitres 3-6, comptes de S1) — en créer un sous mon propre compte aurait été usurper le domaine d'une autre ligne, ce que la doctrine du semeur interdit explicitement. Les deux portes à compte restreint (S103/S104, p-rolle-einsatzleiter) sont écrites dans DEMANDES-MA.jsonl (7 lignes au total pour les chapitres 21+22, marquées « train »:« QM »), avec la même dépendance nommée pour que S1 ne les rejoue pas avant d'avoir semé A et B.",
+  "instances": [
+    {
+      "id": "S103", "chapitre": 21, "scope": "COMMUN", "subject": "COMMUN", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S103.P01", "S103.P02", "S103.P03", "S103.N01", "S103.N02"],
+      "compte_requis": "p-rolle-einsatzleiter@josan-test.invalid (compte de S1 seule, PERIMETRES-SIM5.md)",
+      "ist": {},
+      "blanc": { "cause": "Compte p-rolle-einsatzleiter hors périmètre du train QM (comptes prêtés : p-rolle-qm seul). Délégué dans DEMANDES-MA.jsonl. Dépend en plus de la Baustelle A (non créée, voir note générale du chapitre).", "ferme_quand": "S1 joue S103 sous p-rolle-einsatzleiter, après avoir semé la Baustelle A (chapitres 3-6)." }
+    },
+    {
+      "id": "S104", "chapitre": 21, "scope": "COMMUN", "subject": "COMMUN", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S104.P01", "S104.P02", "S104.P03", "S104.N01", "S104.N02"],
+      "compte_requis": "p-rolle-einsatzleiter@josan-test.invalid (compte de S1 seule, PERIMETRES-SIM5.md)",
+      "ist": {},
+      "blanc": { "cause": "Compte p-rolle-einsatzleiter hors périmètre du train QM. Délégué dans DEMANDES-MA.jsonl. Dépend en plus de la Baustelle B et d'une modification contrôlée de son plan (ni l'une ni l'autre n'existent).", "ferme_quand": "S1 joue S104 sous p-rolle-einsatzleiter, après avoir semé et modifié le plan de B (chapitres 3-6)." }
+    },
+    {
+      "id": "S105", "chapitre": 21, "scope": "COMMUN", "subject": "COMMUN", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S105.P01", "S105.P02", "S105.P03", "S105.N01"],
+      "note_resolution": "Écran réel : postfach → bau-postfach.kontrolle → kontrolle.* (voir correction_de_planification_trouvee_a_l_ecran). Compte : p-rolle-qm, conforme à PLAN-DE-JEU.json et PERIMETRES-SIM5.md (qm_freigabe standard inclut « qm », src/lib/roles.js:1608).",
+      "ist": {
+        "S105.P01": { "actual": null, "pourquoi": "Non observable : la Baustelle C (dont S105 prépare le contrôle) n'existe pas sur le staging, donc kasten.key est absent et l'écran kontrolle.* ne peut s'ouvrir sur un objet du jeu.", "evidence": ["evidence/S105-S107-BLOCKED/postfach-kunde-muster-keine-treffer.png"] },
+        "S105.P02": { "actual": null, "pourquoi": "Non observable : même cause. Le chemin du geste (kontrolle.freigabe, kontrolle.freigeben, kontrolle.freigabe-zurueckziehen) est lu en code et le droit qm_freigabe standard inclut « qm » (src/lib/roles.js:1608), mais aucun test réel de clic n'a eu lieu faute d'objet.", "evidence": [] },
+        "S105.P03": { "actual": null, "pourquoi": "Non observable : même cause.", "evidence": [] },
+        "S105.N01": { "actual": null, "pourquoi": "Non observable : même cause — aucune Freigabe n'a pu être donnée ni retirée pour vérifier qu'elle ne prouve aucune inspection.", "evidence": [] }
+      },
+      "blanc": { "cause": "Aucune Baustelle C (KUNDE-MUSTER) n'existe sur le staging — WELT-SIM5.json#baustellen.C=null. Vérifié à l'écran le 21.10 23h10 sous p-rolle-qm (0/206 Baustellen pour KUNDE-MUSTER).", "ferme_quand": "S1 sème la Baustelle C (chapitres 3-6, S023-S031) ; la ligne QM rejoue alors S105 sur le chemin postfach→kontrolle.* déjà vérifié." }
+    },
+    {
+      "id": "S106", "chapitre": 21, "scope": "COMMUN", "subject": "COMMUN", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S106.P01", "S106.P02", "S106.P03", "S106.N01", "S106.N02"],
+      "note_resolution": "Écran réel : postfach → bau-postfach.kontrolle → kontrolle.* (même correction que S105).",
+      "ist": {
+        "S106.P01": { "actual": null, "pourquoi": "Non observable : même cause que S105 (aucune Baustelle C). Les ancres kontrolle.umfang / kontrolle.umfang-waehlen / kontrolle.tage / kontrolle.tag-waehlen sont lues en code (KontrolleVorbereiten.jsx) et prêtes.", "evidence": [] },
+        "S106.P02": { "actual": null, "pourquoi": "Non observable : même cause. L'ancre kontrolle.manko (« Noch zu ergänzen ») est lue en code.", "evidence": [] },
+        "S106.P03": { "actual": null, "pourquoi": "Non observable : même cause. Les ancres kontrolle.vorbereiten et kontrolle.dokument sont lues en code.", "evidence": [] },
+        "S106.N01": { "actual": null, "pourquoi": "Non observable : même cause.", "evidence": [] },
+        "S106.N02": { "actual": null, "pourquoi": "Non observable : même cause.", "evidence": [] }
+      },
+      "blanc": { "cause": "Même cause que S105 (aucune Baustelle C).", "ferme_quand": "Même condition que S105." }
+    },
+    {
+      "id": "S107", "chapitre": 21, "scope": "COMMUN", "subject": "COMMUN", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S107.P01", "S107.P02", "S107.P03", "S107.N01", "S107.N02", "S107.N03"],
+      "note_resolution": "Écran réel : suite de S106 (document kontrolle.dokument → DokumentAnsicht, Rückgabe/signature) puis abweichungen.tor si un constat justifie un écart.",
+      "ist": {
+        "S107.P01": { "actual": null, "pourquoi": "Non observable : dépend d'un Kontrollbogen préparé (S106), lui-même bloqué, et d'une visite jouée (hors de portée sans objet).", "evidence": [] },
+        "S107.P02": { "actual": null, "pourquoi": "Non observable : même cause.", "evidence": [] },
+        "S107.P03": { "actual": null, "pourquoi": "Non observable : même cause.", "evidence": [] },
+        "S107.N01": { "actual": null, "pourquoi": "Non observable : même cause.", "evidence": [] },
+        "S107.N02": { "actual": null, "pourquoi": "Non observable : même cause.", "evidence": [] },
+        "S107.N03": { "actual": null, "pourquoi": "Non observable : même cause.", "evidence": [] }
+      },
+      "blanc": { "cause": "Même cause que S105/S106 (aucune Baustelle C, donc aucun Kontrollbogen à retourner signé) ; dépend en plus de S106.", "ferme_quand": "S105 et S106 fermés en premier, sur la Baustelle C une fois créée." }
+    }
+  ],
+  "compteurs": { "instances": 5, "PASS": 0, "FAILED": 0, "BLOCKED_ENV": 3, "DELEGUE_MA": 2, "NOT_RUN": 0, "BLOCKED_CALENDAR": 0, "SOLL_TO_DECIDE": 0 }
+}

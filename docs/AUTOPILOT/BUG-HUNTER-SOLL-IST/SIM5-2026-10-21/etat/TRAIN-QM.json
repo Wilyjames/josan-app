@@ -1,0 +1,32 @@
+{
+  "train": "QM",
+  "role": "chapitres 21 et 22 — vague 1, un agent Sonnet par chapitre en parallèle (COORDINATION.md, 21.10 22h50)",
+  "modele": "claude-sonnet-5",
+  "arbre": "C:/Users/wilfr/AppData/Local/Temp/josan-sim5-k21",
+  "branche": "sim5/kap-21-qm",
+  "compte_prete": "p-rolle-qm@josan-test.invalid (et aucun autre)",
+  "maj_le": "2026-10-21T23:25:00+02:00",
+  "build_servi_a_la_derniere_mesure": "index-DDW1eYaE.js (clause 555, inchangé pendant toute cette passe — pas de bascule traversée)",
+  "chapitre_21": {
+    "statut": "JOUÉ CETTE PASSE — 0 PASS, 3 BLOCKED_ENV (S105, S106, S107), 2 DELEGUE_MA (S103, S104) sur 5 instances. Voir ist/kapitel-21.json.",
+    "constat_principal": "Erreur de résolution de PLAN-DE-JEU.json trouvée ET corrigée dans ma mesure (pas dans le fichier source, que je n'ai pas le droit de toucher) : S105-S107 ne se jouent PAS sur qmcockpit (QM-Übersicht) mais sur postfach → bau-postfach.kontrolle → l'écran phasec KONTROLLE (KontrolleVorbereiten.jsx). Chemin vérifié par lecture de code (BaustellenPostfach.jsx:1244, KontrolleVorbereiten.jsx) ET par navigation réelle (BROWSER_STAGING, hausInDerSeite, lecture des ancres bau-postfach.*). Les ancres réelles du futur geste sont toutes identifiées : kontrolle.konflikt/freigabe/freigeben/freigabe-zurueckziehen (S105), kontrolle.umfang/umfang-waehlen/tage/tag-waehlen/manko/vorbereiten/dokument (S106), DokumentAnsicht pour Rückgabe/signature (S107).",
+    "blocage": "Aucune Baustelle A/B/C (client KUNDE-MUSTER) n'existe sur le staging. Vérifié trois fois indépendamment : (1) ma propre recherche BROWSER_STAGING le 21.10 23h10 sous p-rolle-qm — 0 résultat sur 206 Baustellen réelles pour « KUNDE-MUSTER » (evidence/S105-S107-BLOCKED/) ; (2) WELT-SIM5.json#baustellen tenu par S1 (A/B/C=null, chapitre 5-6 pas encore joué) ; (3) BLANC-S4-01 écrit indépendamment par S4 le même jour. Les Baustellen ne sont pas dans le domaine du train QM (Einsatzsteuerung/Wochenplan, comptes de S1) : je ne les ai PAS créées moi-même, ce qui aurait usurpé le domaine d'une autre ligne (doctrine du semeur, PERIMETRES-SIM5.md)."
+  },
+  "chapitre_22": {
+    "statut": "JOUÉ CETTE PASSE — 0 PASS, 7 BLOCKED_ENV (S109-M01..M05, S110, S111), 5 DELEGUE_MA (S108-M01..M05) sur 12 instances. Voir ist/kapitel-22.json.",
+    "blocage": "Même cause racine que le chapitre 21 (aucune Baustelle), PLUS vérification directe et spécifique à ce chapitre : le registre Abweichungen & Maßnahmen (/abweichungen, abweichungen.tor) est entièrement vide sous p-rolle-qm (21.10 23h12) — les cinq filtres (Offen, Wirksamkeit offen, Nicht wirksam, Geschlossen, Alle) affichent tous 0, pour TOUT client (pas seulement notre fixture). evidence/S109-S111-BLOCKED/. S109 dépend de S108 (délégué), S110 de S109, S111 de S110 : chaîne de dépendance entière bloquée au premier maillon."
+  },
+  "ecrans_verifies_prets": {
+    "postfach": "Baustellen-Postfach, ancre postfach, menu PLANUNG — visible et accessible sous p-rolle-qm (confirmé à l'écran).",
+    "abweichungen": "Abweichungen & Maßnahmen (NkRegister.jsx), ancre abweichungen.tor — visible, accessible, lu réellement (registre vide).",
+    "kontrolle.*": "KontrolleVorbereiten.jsx (phasec), accessible depuis postfach → bau-postfach.kontrolle quand une Baustelle existe — ancres lues en code, pas encore ouvertes faute d'objet.",
+    "qmcockpit": "QM-Übersicht — visible (fumée initiale), non pertinent pour S105-S111 (ne porte pas les fonctions du texte source, voir kapitel-21.json#correction_de_planification_trouvee_a_l_ecran).",
+    "auditmappe": "Audit-Mappe (AuditMappe.jsx), ancre auditmappe.tor — pas encore ouverte, dépend de S110/S111."
+  },
+  "essai_de_fumee": "p-rolle-qm : OK (profil ouvert, maison posée, 0 écriture abandonnée par la garde réseau, aucun refus à l'écran). Rapport : evidence/fumee/RESULTATS-2026-10-21T20-59-35-797Z.json.",
+  "demandes_ma_posees": "7 lignes ajoutées à DEMANDES-MA.jsonl, train:QM — S103, S104 (compte p-rolle-einsatzleiter), S108-M01..M05 (comptes p-sim5-m0x). Chacune nomme sa dépendance supplémentaire à la Baustelle correspondante, pour que S1 sache ce qui doit être semé avant de les rejouer.",
+  "blancs_nommes": "BLANC-QM-chap21-01 (S105-S107), BLANC-QM-chap22-01 (S109-S111, S110, S111) ajoutés à BLANCS.jsonl.",
+  "dette_hors_perimetre": "Aucune écriture dans le monde du jeu n'a été tentée pour contourner ce blocage (ni Baustelle, ni Abweichung, ni autre objet) : ce n'est pas le domaine QM, et PERIMETRES-SIM5.md réserve la création de ces objets au semeur (S1) sur ses propres comptes.",
+  "prochaine_action_exacte": "Attendre que S1 (ou une autre ligne sur un compte habilité) sème les Baustellen A/B/C — chapitres 3 à 20, en particulier 5-6 (S023-S031, Einsatzsteuerung/Wochenplan) — et joue les 7 instances déléguées (DEMANDES-MA.jsonl). Dès qu'une Baustelle existe (vérifiable par la même recherche « KUNDE-MUSTER » dans /postfach, ou par git fetch + lecture de WELT-SIM5.json#baustellen), rouvrir une session sur cette branche (sim5/kap-21-qm), fetch+merge origin/sim5/kampagne, et rejouer S105-S107 puis S109-S111 sur le chemin d'écran déjà identifié (postfach→kontrolle.*, abweichungen→nk.*).",
+  "note": "Rien à corriger ici : aucun écart (ABW) n'a été trouvé, parce qu'aucun objet du jeu n'a encore pu être essayé. Conforme à l'ordre du jour de CONSIGNES-SIM5.md §0 (la preuve d'écran vient avant la correction) : le blanc a été nommé et fermé dans le même geste que sa cause, pas laissé ouvert sans raison."
+}
