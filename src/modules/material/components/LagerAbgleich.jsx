@@ -33,12 +33,16 @@ import { namenVereinheitlichen } from "../materialName.js";
 
 const datumKurz = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.` : "");
 
-export default function LagerAbgleich({ mat, weeks = [], updateWeek, kannSchreiben = false, now = new Date(), toast }) {
-  const verteilt = useMemo(() => materialEngpass(mat.inventar, mat.bewegungen, weeks, { now, alle: true }),
-    [mat.inventar, mat.bewegungen, weeks, now]);
-  const sicht = useMemo(() => lagerUebersicht(verteilt, { stand: (a) => artikelStand(a, mat.bewegungen) }),
-    [verteilt, mat.bewegungen]);
-  const namen = useMemo(() => namenVereinheitlichen(weeks, mat.inventar), [weeks, mat.inventar]);
+export default function LagerAbgleich({ mat = null, weeks = [], updateWeek, kannSchreiben = false, now = null, toast }) {
+  // Un magasin pas encore lu se peint vide, il ne fait pas tomber l'onglet.
+  const inventar = (mat && Array.isArray(mat.inventar)) ? mat.inventar : [];
+  const bewegungen = (mat && Array.isArray(mat.bewegungen)) ? mat.bewegungen : [];
+  const jetzt = now instanceof Date && !Number.isNaN(now.getTime()) ? now : null;
+  const verteilt = useMemo(() => materialEngpass(inventar, bewegungen, weeks || [], { now: jetzt || new Date(), alle: true }),
+    [inventar, bewegungen, weeks, jetzt]);
+  const sicht = useMemo(() => lagerUebersicht(verteilt, { stand: (a) => artikelStand(a, bewegungen) }),
+    [verteilt, bewegungen]);
+  const namen = useMemo(() => namenVereinheitlichen(weeks || [], inventar), [weeks, inventar]);
   const [busy, setBusy] = useState("");
 
   const vereinheitlichen = async (g) => {
@@ -61,7 +65,7 @@ export default function LagerAbgleich({ mat, weeks = [], updateWeek, kannSchreib
       for (const m of monate) {
         try { zu[m] = !!(await abschlussRepository.istGeschlossen(m)); } catch { zu[m] = true; }
       }
-      const artikel = (mat.inventar || []).find((a) => a && a.id === g.artikelId) || null;
+      const artikel = inventar.find((a) => a && a.id === g.artikelId) || null;
       const jeWoche = new Map();
       let gesperrt = 0;
       for (const z of g.zeilen) {
