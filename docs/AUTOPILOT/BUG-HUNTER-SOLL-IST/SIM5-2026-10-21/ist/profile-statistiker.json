@@ -9,13 +9,14 @@
  "mesurable_par_S3": true,
  "soll_ref": "DROITS-ATTENDUS.md",
  "niveau_preuve": "BROWSER_STAGING",
- "maj_le": "2026-10-21T10:50:34.212Z",
+ "maj_le": "2026-10-21T10:57:20.826Z",
  "resume_mesure": {
   "menu": "PASS — le menu servi au profil « statistiker » est exactement DISPO_ALLOW.statistiker (20 vues), relu à l'écran du staging",
   "ecrans_propres": "8/8 écrans du profil ouverts à l'écran (rentab:ouvert, statzuord:ouvert, statkosten:ouvert, defizit:ouvert, finanzen:ouvert, projekte:ouvert, monat:ouvert, bilanz:ouvert)",
   "acces_interdit": "PASS — 17/17 adresses interdites demandées par l'URL ont été RABATTUES par l'app, aucune n'a été servie, et aucune mutation métier n'a été observée pendant ces tentatives",
   "mutations_metier_du_run": 0,
-  "mutations_metier_detail": []
+  "mutations_metier_detail": [],
+  "zero_muet": "PASS_AGREGAT — les coûts du travail viennent du dépôt d'un profil habilité, l'écran le dit et date sa photo — colonne « Lohn » de la ligne Summe : 1590,60 € ; bandeau : ℹ Lohnkosten aus der hinterlegten Summe je Baustelle (10.10.2026, 11:01) (preuve evidence/S3-rentab/statistiker.json)"
  },
  "ecarts": [],
  "blancs": [

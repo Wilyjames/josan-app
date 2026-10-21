@@ -42,6 +42,20 @@ const LIGNE_DU_COMPTE = {
 };
 const MIENS = ["projektmanager", "statistiker", "kraftstoff"];
 
+/** Les surcharges d'écriture réellement réglées sur CE monde, relues en
+ *  lecture passive (`app:stammdaten` arrive de lui-même à toute session
+ *  Disposition). Prises dans le premier relevé complet qui les porte. */
+const SURCHARGES_MESUREES = (() => {
+  for (const r of MIENS) {
+    const p = `evidence/S3-profils/${r}.json`;
+    if (!existsSync(join(RUN, p))) continue;
+    const m = lire(p);
+    const s = m && m.stammdaten_surcharges && m.stammdaten_surcharges.schreibrechte;
+    if (s && typeof s === "object") return s;
+  }
+  return null;
+})();
+
 const CAUSE_MONDE = "aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.";
 
 /** Une mesure ne compte que si son relevé est COMPLET. Un relevé partiel
@@ -65,6 +79,14 @@ function mutationsMetierDe(m) {
     if (String(e.chemin || "").startsWith("/rest/v1/rpc/")) return !RPC_MENAGE.includes(String(e.chemin).split("/").pop());
     return true;
   });
+}
+
+/** Le contrôle du zéro muet, mesuré séparément sur « Rentabilität je
+ *  Baustelle » (DROITS-ATTENDUS § 1.2). Absent pour un profil qui n'ouvre
+ *  pas cet écran — ce n'est alors pas un blanc, c'est hors sujet. */
+function rentabDe(role) {
+  const p = `evidence/S3-rentab/${role}.json`;
+  return existsSync(join(RUN, p)) ? { chemin: p, r: lire(p) } : null;
 }
 
 function mesureDe(role) {
@@ -105,6 +127,11 @@ function resumeMesure(role, mes) {
         : `PASS — ${rabattus.length}/${inter.length} adresses interdites demandées par l'URL ont été RABATTUES par l'app, aucune n'a été servie, et aucune mutation métier n'a été observée pendant ces tentatives`,
     mutations_metier_du_run: mutationsMetierDe(m).length,
     mutations_metier_detail: mutationsMetierDe(m),
+    zero_muet: (() => {
+      const x = rentabDe(role);
+      if (!x) return `sans objet — « ${role} » n'ouvre pas « Rentabilität je Baustelle » (rentab absent de DISPO_ALLOW.${role}) : il n'y a pas de colonne « Lohn » à lui montrer, donc pas de zéro muet possible sur cet écran`;
+      return `${x.r.verdict} — colonne « Lohn » de la ligne Summe : ${x.r.lohn_summe_affiche || "(non lue)"} ; bandeau : ${x.r.ecran && (x.r.ecran.bandeau_aus_agregat || x.r.ecran.bandeau_ohne_lohn) || "(aucun)"} (preuve ${x.chemin})`;
+    })(),
   };
 }
 
@@ -125,6 +152,15 @@ for (const dep of contrat.departments) {
       id: `ABW-DEP-${role}-MENU-1`, instance: `DEP-${role}-*`, assertion: "le menu servi au profil est exactement DISPO_ALLOW[<profil>]",
       soll: `DISPO_ALLOW.${role} (src/lib/roles.js:198)`, ist: resume.menu, impact: "un écran de trop ou de moins change ce que ce métier peut voir",
       bloquant: false, repro: `ouvrir ${LIGNE_DU_COMPTE[role] === "S3" ? `p-rolle-${role}` : "le compte du profil"} sur le staging, lire les data-view de la barre latérale, comparer à DISPO_ALLOW du code`,
+    });
+    const rz = rentabDe(role);
+    if (rz && String(rz.r.verdict).startsWith("FAILED")) ecarts.push({
+      id: `ABW-DEP-${role}-ZEROMUET-1`, instance: `DEP-${role}-*`,
+      assertion: "sur « Rentabilität je Baustelle », un profil sans les barèmes lit un coût du travail VRAI (déposé par un profil habilité) ou l'écran dit qu'il ne sait pas — jamais 0,00 € en silence",
+      soll: "src/modules/statistik/lohnkosten.js + StatistikBereich.jsx:1273,1326 (« ? » et bandeau), DROITS-ATTENDUS.md § 1.2",
+      ist: rz.r.verdict, impact: "la marge affichée à ce profil est fausse du montant de la main d'oeuvre — c'est le chiffre sur lequel une direction ouvre ou ferme un chantier",
+      bloquant: false,
+      repro: `ouvrir p-rolle-${role} sur le staging, aller à /rentab, lire la colonne « Lohn » de la ligne « Summe » et chercher les deux bandeaux data-testid=renta-aus-agregat et data-testid=renta-ohne-lohn`,
     });
     if (resume.acces_interdit.startsWith("ECART")) ecarts.push({
       id: `ABW-DEP-${role}-INTERDIT-1`, instance: `DEP-${role}-*`, assertion: "une adresse d'écran interdite au profil est refusée (rabattue), sans mutation",
@@ -221,7 +257,11 @@ for (const c of X) {
         : `FAILED — ${servis.length} adresse(s) interdite(s) servie(s) à « ${role} » : ${servis.map((x) => x.vue).join(", ")}`;
     } else {
       statut = "BLOCKED_ENV";
-      ist = `BLOCKED_ENV — retirer un droit PENDANT qu'une session de « ${role} » est ouverte exige l'écran Stammdaten → Schreibrechte, que seuls master / chefin / teamleiter ouvrent (DARF_RECHTE_AENDERN, src/lib/roles.js:1754) : ces trois comptes appartiennent à la ligne S1 et S3 ne les ouvre jamais. Mesuré en revanche, et c'est le socle de X03 : la surcharge « schreibrechte » de app:stammdaten est AUJOURD'HUI VIDE sur le staging (relevé en lecture passive, evidence/S3-sonde/), donc tous les domaines sont aux listes standard de SCHREIB_BEREICHE — un retrait ultérieur partira bien d'un état connu.`;
+      const sur = SURCHARGES_MESUREES;
+      const surTexte = sur
+        ? `les surcharges « schreibrechte » réellement réglées sur ce monde portent ${Object.keys(sur).length} domaine(s) — ${Object.entries(sur).map(([d, l]) => `${d}: ${l.join("/")}`).join(" · ")} — toutes ADDITIVES (aucun rôle retiré nulle part), et aucune ne touche un domaine de « ${role} »`
+        : "les surcharges « schreibrechte » n'ont pas pu être relues sur ce passage";
+      ist = `BLOCKED_ENV — retirer un droit PENDANT qu'une session de « ${role} » est ouverte exige l'écran Stammdaten → Schreibrechte, que seuls master / chefin / teamleiter ouvrent (DARF_RECHTE_AENDERN, src/lib/roles.js:1754) : ces trois comptes appartiennent à la ligne S1 et S3 ne les ouvre jamais. Mesuré en revanche, et c'est le socle de X03 : ${surTexte} ; et aucun des trois profils de S3 n'est « indécochable » dans aucun domaine où il figure (unentziehbar() ne nomme que master/chefin/teamleiter), donc le terrain est prêt — il ne manque que la main qui retire. Preuve de l'état de départ : evidence/S3-profils/projektmanager.json, champ stammdaten_surcharges.`;
     }
     croise.push({
       id: `${c.id}-${role}`, title: c.title, expected: c.expected, profil: role, konto: `p-rolle-${role}`,

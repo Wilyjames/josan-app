@@ -2,7 +2,7 @@
  "schema": "sim5-s3-transversal-ist-v2",
  "ligne": "S3",
  "soll_ref": "DROITS-ATTENDUS.md § 5",
- "maj_le": "2026-10-21T10:50:34.212Z",
+ "maj_le": "2026-10-21T10:57:20.826Z",
  "niveau_preuve": "BROWSER_STAGING (ce qui est mesuré) / BLOCKED_ENV (le reste, nommé)",
  "ecarts": [],
  "blancs": [
@@ -78,7 +78,7 @@
     "M05"
    ],
    "status": "BLOCKED_ENV",
-   "ist": "BLOCKED_ENV — « le bon acteur réalise l'acte prévu et son identité est conservée » suppose UN ACTE sur un objet du jeu. Mesuré à ce jour, et seulement cela : le bon acteur ARRIVE bien chez lui (/lage), son menu est exactement celui de son profil, et ses 5 écrans propres s'ouvrent sous son nom. L'ACTE lui-même, et donc la conservation de l'identité dans le Verlauf/la signature, reste à jouer : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "ist": "BLOCKED_ENV — « le bon acteur réalise l'acte prévu et son identité est conservée » suppose UN ACTE sur un objet du jeu. Mesuré à ce jour, et seulement cela : le bon acteur ARRIVE bien chez lui (/lage), son menu est exactement celui de son profil, et ses 7 écrans propres s'ouvrent sous son nom. L'ACTE lui-même, et donc la conservation de l'identité dans le Verlauf/la signature, reste à jouer : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
    "evidence": [
     "evidence/S3-profils/kraftstoff.json"
    ]
@@ -138,7 +138,7 @@
     "M05"
    ],
    "status": "PASS_PARTIEL",
-   "ist": "PASS PARTIEL, niveau BROWSER_STAGING — moitié « écran » mesurée : 0 adresses interdites à « kraftstoff » demandées par l'URL, 0 RABATTUES par l'app, 0 servie ; et aucune mutation métier observée sur le réseau pendant ces tentatives (0 mutation(s) métier sur tout le run, le ménage de l'app mis à part). Moitié « acte d'écriture refusé avant écriture sur un objet réel » : BLOCKED_ENV, aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "ist": "PASS PARTIEL, niveau BROWSER_STAGING — moitié « écran » mesurée : 19 adresses interdites à « kraftstoff » demandées par l'URL, 19 RABATTUES par l'app, 0 servie ; et aucune mutation métier observée sur le réseau pendant ces tentatives (0 mutation(s) métier sur tout le run, le ménage de l'app mis à part). Moitié « acte d'écriture refusé avant écriture sur un objet réel » : BLOCKED_ENV, aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
    "evidence": [
     "evidence/S3-profils/kraftstoff.json"
    ]
@@ -158,7 +158,7 @@
     "M05"
    ],
    "status": "BLOCKED_ENV",
-   "ist": "BLOCKED_ENV — retirer un droit PENDANT qu'une session de « projektmanager » est ouverte exige l'écran Stammdaten → Schreibrechte, que seuls master / chefin / teamleiter ouvrent (DARF_RECHTE_AENDERN, src/lib/roles.js:1754) : ces trois comptes appartiennent à la ligne S1 et S3 ne les ouvre jamais. Mesuré en revanche, et c'est le socle de X03 : la surcharge « schreibrechte » de app:stammdaten est AUJOURD'HUI VIDE sur le staging (relevé en lecture passive, evidence/S3-sonde/), donc tous les domaines sont aux listes standard de SCHREIB_BEREICHE — un retrait ultérieur partira bien d'un état connu.",
+   "ist": "BLOCKED_ENV — retirer un droit PENDANT qu'une session de « projektmanager » est ouverte exige l'écran Stammdaten → Schreibrechte, que seuls master / chefin / teamleiter ouvrent (DARF_RECHTE_AENDERN, src/lib/roles.js:1754) : ces trois comptes appartiennent à la ligne S1 et S3 ne les ouvre jamais. Mesuré en revanche, et c'est le socle de X03 : les surcharges « schreibrechte » réellement réglées sur ce monde portent 5 domaine(s) — kosten: master/chefin/statistiker/lnb · material: master/chefin/teamleiter/einsatzleiter/material · bestaetigung: master/chefin/einsatzleiter/teamleiter · lohn_abzuege: master/chefin/lohn · kraftstoff: master/chefin/kraftstoff — toutes ADDITIVES (aucun rôle retiré nulle part), et aucune ne touche un domaine de « projektmanager » ; et aucun des trois profils de S3 n'est « indécochable » dans aucun domaine où il figure (unentziehbar() ne nomme que master/chefin/teamleiter), donc le terrain est prêt — il ne manque que la main qui retire. Preuve de l'état de départ : evidence/S3-profils/projektmanager.json, champ stammdaten_surcharges.",
    "evidence": [
     "evidence/S3-profils/projektmanager.json"
    ]
@@ -178,7 +178,7 @@
     "M05"
    ],
    "status": "BLOCKED_ENV",
-   "ist": "BLOCKED_ENV — retirer un droit PENDANT qu'une session de « statistiker » est ouverte exige l'écran Stammdaten → Schreibrechte, que seuls master / chefin / teamleiter ouvrent (DARF_RECHTE_AENDERN, src/lib/roles.js:1754) : ces trois comptes appartiennent à la ligne S1 et S3 ne les ouvre jamais. Mesuré en revanche, et c'est le socle de X03 : la surcharge « schreibrechte » de app:stammdaten est AUJOURD'HUI VIDE sur le staging (relevé en lecture passive, evidence/S3-sonde/), donc tous les domaines sont aux listes standard de SCHREIB_BEREICHE — un retrait ultérieur partira bien d'un état connu.",
+   "ist": "BLOCKED_ENV — retirer un droit PENDANT qu'une session de « statistiker » est ouverte exige l'écran Stammdaten → Schreibrechte, que seuls master / chefin / teamleiter ouvrent (DARF_RECHTE_AENDERN, src/lib/roles.js:1754) : ces trois comptes appartiennent à la ligne S1 et S3 ne les ouvre jamais. Mesuré en revanche, et c'est le socle de X03 : les surcharges « schreibrechte » réellement réglées sur ce monde portent 5 domaine(s) — kosten: master/chefin/statistiker/lnb · material: master/chefin/teamleiter/einsatzleiter/material · bestaetigung: master/chefin/einsatzleiter/teamleiter · lohn_abzuege: master/chefin/lohn · kraftstoff: master/chefin/kraftstoff — toutes ADDITIVES (aucun rôle retiré nulle part), et aucune ne touche un domaine de « statistiker » ; et aucun des trois profils de S3 n'est « indécochable » dans aucun domaine où il figure (unentziehbar() ne nomme que master/chefin/teamleiter), donc le terrain est prêt — il ne manque que la main qui retire. Preuve de l'état de départ : evidence/S3-profils/projektmanager.json, champ stammdaten_surcharges.",
    "evidence": [
     "evidence/S3-profils/statistiker.json"
    ]
@@ -198,7 +198,7 @@
     "M05"
    ],
    "status": "BLOCKED_ENV",
-   "ist": "BLOCKED_ENV — retirer un droit PENDANT qu'une session de « kraftstoff » est ouverte exige l'écran Stammdaten → Schreibrechte, que seuls master / chefin / teamleiter ouvrent (DARF_RECHTE_AENDERN, src/lib/roles.js:1754) : ces trois comptes appartiennent à la ligne S1 et S3 ne les ouvre jamais. Mesuré en revanche, et c'est le socle de X03 : la surcharge « schreibrechte » de app:stammdaten est AUJOURD'HUI VIDE sur le staging (relevé en lecture passive, evidence/S3-sonde/), donc tous les domaines sont aux listes standard de SCHREIB_BEREICHE — un retrait ultérieur partira bien d'un état connu.",
+   "ist": "BLOCKED_ENV — retirer un droit PENDANT qu'une session de « kraftstoff » est ouverte exige l'écran Stammdaten → Schreibrechte, que seuls master / chefin / teamleiter ouvrent (DARF_RECHTE_AENDERN, src/lib/roles.js:1754) : ces trois comptes appartiennent à la ligne S1 et S3 ne les ouvre jamais. Mesuré en revanche, et c'est le socle de X03 : les surcharges « schreibrechte » réellement réglées sur ce monde portent 5 domaine(s) — kosten: master/chefin/statistiker/lnb · material: master/chefin/teamleiter/einsatzleiter/material · bestaetigung: master/chefin/einsatzleiter/teamleiter · lohn_abzuege: master/chefin/lohn · kraftstoff: master/chefin/kraftstoff — toutes ADDITIVES (aucun rôle retiré nulle part), et aucune ne touche un domaine de « kraftstoff » ; et aucun des trois profils de S3 n'est « indécochable » dans aucun domaine où il figure (unentziehbar() ne nomme que master/chefin/teamleiter), donc le terrain est prêt — il ne manque que la main qui retire. Preuve de l'état de départ : evidence/S3-profils/projektmanager.json, champ stammdaten_surcharges.",
    "evidence": [
     "evidence/S3-profils/kraftstoff.json"
    ]

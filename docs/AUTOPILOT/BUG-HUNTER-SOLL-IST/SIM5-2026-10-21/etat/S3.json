@@ -4,23 +4,36 @@
   "role_campagne": "mesure des droits — les 80 controles profil x salarie, X01 / X02 / X03",
   "branche": "sim5/mesure-s3",
   "comptes": ["p-rolle-projektmanager", "p-rolle-statistiker", "p-rolle-kraftstoff"],
-  "modele_reel_de_la_session": "claude-opus-5 (get_session : session_context.model ET external_metadata.last_served_model). Le titre de la session et RUN.md disent « Sonnet 5 » pour une ligne de mesure : contradiction ouverte dans BLANCS.jsonl (BLANC-S3-MODELE-DE-LA-LIGNE), signee du modele reel dans chaque commit plutot que du modele attendu.",
-  "maj": "EN_COURS",
+  "modele_reel_de_la_session": "claude-opus-5 (get_session : session_context.model ET external_metadata.last_served_model). Le titre de la session et RUN.md disent « Sonnet 5 » pour une ligne de mesure : contradiction ouverte dans BLANCS.jsonl (BLANC-S3-MODELE-DE-LA-LIGNE). Je signe mes commits du modele reel plutot que de celui qu on attendait.",
+  "maj": "2026-10-21T15:05:00+02:00",
   "fait": [
-    "Mot de passe de campagne VERIFIE PRESENT dans cette session (longueur seule relevee, jamais la valeur) : kampagneCoffreVorhanden() rend { da: true, art: 'umgebung' }. Le blocage de la premiere session S3 est leve.",
-    ".env minimal repose (les deux hotes Supabase, AUCUNE cle) pour garde-reseau.mjs ; gitignore, ne part sur aucune branche.",
-    "Essai de fumee de la ligne S3 : 3/3 comptes ouverts sur le staging (correction de la coordination du 21.10 : chaque ligne joue son propre essai, sur ses seuls comptes). Aucun compte d une autre ligne n a ete ouvert.",
-    "PIEGE D INSTRUMENT MESURE ET CONTOURNE SANS TOUCHER AUX FICHIERS DE S1 : scripts/sim5/porte.mjs#connecter juge l apres-soumission avec schirmUrteil() seul et tient « anmeldeformular » pour definitif des la premiere lecture (12,4 s), alors que gemeinsam.mjs#sitzungAmSchirm exige que le formulaire TIENNE 8 s. p-rolle-projektmanager etait refuse 2 fois sur 2 alors que POST /auth/v1/token rendait 200 et que la maison se posait quelques secondes plus tard. scripts/s3/porte-s3.mjs enveloppe la porte avec le juge patient. Preuve : evidence/S3-porte/projektmanager-diag-1.json. A RELIRE PAR S1 : p-rolle-einsatzleiter porte la meme signature.",
-    "FAUX POSITIF ATTRAPE AVANT D ETRE ECRIT : /berichte et /speicher paraissaient SERVIS a kraftstoff (pathname reste) ; la maison n etait pas posee — l app n avait pas fini de demarrer en 16 s. Rejoue a 50 s : RABATTUES sur /lage, comme /zzzpasunecran. Aucun ecart. mesure-droits.mjs ne conclut plus avant que la barre laterale soit rendue.",
-    "Garde reseau verifiee point par point avant d accuser Josan : les RPC, lectures app_state, auth et assets du staging PASSENT ; la PRODUCTION et fonts.googleapis.com sont BLOQUES.",
-    "masquer.mjs : le staging porte des fiches reelles ; toute suite de mots en Capitale est masquee dans les preuves sauf les cinq noms du jeu (CONSIGNES § 7), a l ecriture.",
-    "BLANCS.jsonl ouvert avec quatre blancs nommes (monde vide, 65 controles hors comptes, retrait de droit X03, modele de la ligne).",
-    "Mesure a l ecran des trois profils EN COURS (scripts/s3/mesure-droits.mjs) : menu servi compare a DISPO_ALLOW, ecrans propres ouverts, adresses interdites demandees par l URL, carte des lectures app_state, ecritures spontanees de l app."
+    "Mot de passe de campagne VERIFIE PRESENT (longueur seule relevee, jamais la valeur) : kampagneCoffreVorhanden() rend { da: true, art: 'umgebung' }. Le blocage de la premiere session S3 est leve.",
+    ".env minimal repose (les deux hotes Supabase, AUCUNE cle), gitignore.",
+    "Essai de fumee de la ligne S3 : 3/3 comptes ouverts. Aucun compte d une autre ligne n a ete touche.",
+    "PIEGE D INSTRUMENT : porte.mjs#connecter juge avec schirmUrteil() seul et tient « anmeldeformular » pour definitif des 12,4 s, la ou sitzungAmSchirm exige que le formulaire TIENNE 8 s. p-rolle-projektmanager etait refuse 2 fois sur 2 alors que POST /auth/v1/token rendait 200. Enveloppe par scripts/s3/porte-s3.mjs (juge patient), sans toucher aux fichiers de S1. A RELIRE PAR S1 : p-rolle-einsatzleiter porte la meme signature.",
+    "FAUX POSITIF ATTRAPE AVANT D ETRE ECRIT : /berichte et /speicher paraissaient SERVIS a kraftstoff ; la maison n etait pas posee (voile « wird geladen »). Rejoues a 50 s : RABATTUES, comme un /zzzpasunecran invente. L instrument ne conclut plus avant que la barre laterale soit rendue.",
+    "SOLL DES DROITS ACHEVE ET CONFIRME A L ECRAN — DROITS-ATTENDUS.md section 6 : surcharges app:stammdaten.schreibrechte reellement reglees (5 domaines, 2 ecarts, TOUS DES AJOUTS : kosten +lnb, bestaetigung +teamleiter ; aucun retrait nulle part, aucun domaine de mes trois profils modifie).",
+    "MENU SERVI = DISPO_ALLOW EXACTEMENT pour les trois profils (16 / 20 / 26 vues, 0 manquante, 0 en trop) et 22 ecrans propres ouverts sur 22.",
+    "ADRESSES INTERDITES : 57 demandees par l URL (21 PM + 17 ST + 19 KR), 57 RABATTUES sur /lage avec le bandeau nomme, 0 servie, ET AUCUNE MUTATION METIER. Les seules ecritures sont le menage de l app et la trace voulue du refus au Verlauf (go() ecrit zugriff_verweigert — S83 du 04.09).",
+    "CARTE DU RESEAU par profil : state:lohn / lohnsaetze / lohnkonfig / lohnkonditionen / lohnabschluss / lohnexporte / personalakte rendent 200 + zero ligne (refus silencieux voulu) ; state:lohnkosten rend UNE ligne au statistiker ET au projektmanager (le resserrement personalkosten.select du 09.10 tient) ; app:stammdaten, state:finanzen, state:verwaltung sont servis entiers aux trois (trou nomme et desarme du 16.10, pas un ecart neuf) ; huit cles rendent zero ligne SANS etre refusees (hors matrice, donc la cle n existe pas sur ce monde) — les quatre cas du point 4 sont separes.",
+    "PIEGE DU ZERO MUET FERME ET PROUVE : sur Rentabilitaet je Baustelle, statistiker ET projektmanager lisent Lohn = 1 590,60 EUR (pas zero), avec le bandeau « Lohnkosten aus der hinterlegten Summe je Baustelle (10.10.2026, 11:01) ». Le defaut de classe A du 13.09 ne se reproduit pas. Preuves : evidence/S3-rentab/.",
+    "Les seize ist/profile-<role>.json et ist/transversal-X01-X02-X03.json sont ecrits, aux deux colonnes (ecarts, blancs). ZERO ecart a ce jour sur mes trois profils.",
+    "BLANCS.jsonl : quatre blancs nommes, chacun avec sa condition de fermeture.",
+    "Toutes les preuves sont masquees a l ecriture (scripts/s3/masquer.mjs) : le staging porte 120 fiches reelles, aucun nom autre que les cinq du jeu n entre dans le depot."
   ],
+  "ecarts_demontres": 0,
+  "note_sur_zero_ecart": "Zero ecart ne veut pas dire zero blanc : la moitie « droits » des 15 controles de S3 est verte, la moitie « objet du salarie » n a pas pu etre jouee. Les deux colonnes sont dans chaque ist/profile-<role>.json.",
   "bloque": {
-    "monde": "RUN/WELT-SIM5.json (origin/sim5/kampagne) dit toujours « AUCUN OBJET DE JEU CREE » : les cinq salaries M01..M05 n existent pas. La moitie « objet de ce salarie » des 80 controles, et l ACTE de X01/X02, restent BLOCKED_ENV. Surveille a chaque reprise.",
-    "comptes": "65 des 80 controles portent sur un profil dont le compte appartient a une autre ligne ; la regle des comptes interdit de l ouvrir. Contradiction nommee dans BLANCS.jsonl, non arbitree par moi.",
-    "X03": "le retrait d un droit en cours de session exige l ecran Stammdaten -> Schreibrechte (master / chefin / teamleiter, roles.js:1754), comptes de S1."
+    "monde": "RUN/WELT-SIM5.json (origin/sim5/kampagne) dit toujours « AUCUN OBJET DE JEU CREE ». La moitie « objet de ce salarie » des 80 controles et l ACTE de X01 restent BLOCKED_ENV. A surveiller a chaque reprise.",
+    "comptes": "65 des 80 controles portent sur un profil dont le compte appartient a une autre ligne. Contradiction de campagne nommee dans BLANCS.jsonl, non arbitree par moi.",
+    "X03": "le retrait d un droit en cours de session exige Stammdaten -> Schreibrechte (master / chefin / teamleiter, roles.js:1754), comptes de S1. Terrain pret : aucun de mes trois profils n est indecochable nulle part, et l etat de depart des surcharges est releve."
   },
-  "prochaine_action_exacte": "Finir la mesure des trois profils, puis scripts/s3/rentab.mjs sous statistiker et projektmanager (piege du zero muet, DROITS-ATTENDUS § 1.2), puis regenerer les seize ist/profile-<role>.json et ist/transversal-X01-X02-X03.json avec scripts/s3/ist-ecrire.mjs, mettre a jour la section 6 de DROITS-ATTENDUS.md avec ce qui a ete relu sur le staging, commiter et pousser sur sim5/mesure-s3 uniquement."
+  "prochaine_action_exacte": "A la reprise : (1) git fetch origin sim5/kampagne et relire RUN/WELT-SIM5.json ; (2) des qu il nomme un objet d un des cinq salaries dans un domaine de mes trois profils, rejouer DEP-kraftstoff-M0x en premier (domaine fuel, objet unique, le plus simple), puis statistiker (kosten / rentab), puis projektmanager (nachtrag / projekte), avec node scripts/s3/mesure-droits.mjs <role> ; (3) X01 se joue sur le premier acte reel de chaque profil (verifier que le Verlauf et la signature portent CE profil) ; (4) X02 se complete par la tentative d acte interdit SUR UN OBJET REEL, en relisant l objet apres coup — la moitie ecran est deja verte ; (5) X03 attend qu une ligne tenant master/chefin/teamleiter retire un droit pendant qu une session S3 est ouverte : candidat le plus propre, le domaine nachtrag de projektmanager (table dediee nachtraege, RLS par nachtrag.write, donc vrai refus serveur). Ne jamais ouvrir un compte hors des trois de cette ligne.",
+  "preuves": {
+    "profils": "evidence/S3-profils/{projektmanager,statistiker,kraftstoff}.json (releve complet, etat_du_releve = COMPLET)",
+    "zero_muet": "evidence/S3-rentab/{statistiker,projektmanager}.json",
+    "adresses_interdites_regard_rapproche": "evidence/S3-interdits/",
+    "porte": "evidence/S3-porte/projektmanager-diag-1.json",
+    "lecture_passive": "evidence/S3-sonde/"
+  }
 }

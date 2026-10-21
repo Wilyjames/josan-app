@@ -1,13 +1,17 @@
 # DROITS-ATTENDUS — le Soll des 80 contrôles profil × salarié
 
-Écrit par **S3** (ligne « droits », `sim5/mesure-s3`), 21.10.2026, avant toute
-mesure à l'écran — conformément à `PERIMETRES-SIM5.md` § « première tâche de
-chacun ». Source : le CODE (`src/lib/roles.js`, les droits serveur sous
-`supabase/migrations/`) et `docs/ANFORDERUNGEN-WORTLAUT.md`. La relecture sur
-le staging en lecture seule (surcharges réellement réglées) est **BLOCKED_ENV**
-— voir § « Ce que je n'ai pas pu vérifier » en fin de document : ce Soll est
-donc construit sur le CODE et la DOCTRINE, pas encore confirmé contre l'état
-vivant du réglage `app:stammdaten → schreibrechte`.
+Écrit par **S3** (ligne « droits », `sim5/mesure-s3`), 21.10.2026, conformément
+à `PERIMETRES-SIM5.md` § « première tâche de chacun ». Source : le CODE
+(`src/lib/roles.js`, les droits serveur sous `supabase/migrations/`) et
+`docs/ANFORDERUNGEN-WORTLAUT.md`.
+
+**Mis à jour le 21.10 en fin d'après-midi : la relecture sur le staging a eu
+lieu.** Les sections 1 à 5 restent le Soll lu dans le code ; **la section 6
+porte ce qui a été VU à l'écran du staging**, en lecture seule, sous les trois
+comptes de S3 — y compris la réponse à la question qui était restée ouverte le
+matin (quelles surcharges `app:stammdaten → schreibrechte` sont réellement
+réglées sur ce monde : § 6.1). Niveau de preuve `BROWSER_STAGING`, fichiers
+sous `RUN/evidence/S3-*`.
 
 Ce document ne tranche aucune règle d'argent ou de droit : il **lit** ce que
 le code et le Wortlaut disent déjà, avec `fichier:ligne`. Toute contradiction
@@ -186,6 +190,13 @@ elle, et seulement elle, la garde qui existe aujourd'hui), je cite cette
 migration et `RAPPORT-L15.md`, et je n'ouvre pas de ticket réseau pour ce
 point précis sauf si l'ÉCRAN lui-même le montre (ce qui serait un vrai écart,
 cette fois `bloquant: true`, parce qu'alors MÊME la couche 1 aurait cédé).
+
+> **Mesuré le 21.10 (§ 6.4), et c'est maintenant un fait et non une lecture de
+> migration** : `app:stammdaten` est servie ENTIÈRE — 32 721 octets, 120 fiches
+> de personnel — à `projektmanager`, `statistiker` ET `kraftstoff` par la porte
+> REST ; `state:finanzen` et `state:verwaltung` de même. Aucun ÉCRAN de ces
+> trois profils ne les montre : la couche 1 tient. Le trou est donc exactement
+> là où la migration le dit, ni plus, ni moins.
 
 ---
 
@@ -580,42 +591,183 @@ ici) :
   appel (pas un rechargement complet qui redemande tout) est refusé.
 
 ---
+## 6. Ce qui a été RELU SUR LE STAGING, le 21.10.2026 — et ce qui reste blanc
 
-## 6. Ce que je n'ai pas pu vérifier — BLOCKED_ENV, cause exacte
+Ce paragraphe remplace celui qu'une première session S3 avait écrit le matin
+même (« aucune connexion n'est possible ») : **`JOSAN_V10_KAMPAGNE_PASSWORT`
+est maintenant posée dans l'environnement**, la porte s'ouvre, et les trois
+profils de la ligne ont été relus **à l'écran du staging en ligne**, niveau
+`BROWSER_STAGING`, **en lecture seule — aucun bouton d'écriture n'a été
+cliqué**. Preuves : `RUN/evidence/S3-profils/<role>.json` (le relevé complet
+de chaque profil), `S3-rentab/` (le contrôle du zéro muet), `S3-interdits/`
+et `S3-sonde/`. Les noms de personnes y sont masqués
+(`scripts/s3/masquer.mjs`, consigne § 7) : le staging porte 120 fiches
+réelles.
 
-1. **Surcharges Stammdaten réellement réglées sur le staging** — demandées
-   par la consigne (« puis relue sur le staging en lecture seule »). Mes
-   trois comptes n'ouvrent pas l'écran `stamm` (absent de leurs trois
-   `DISPO_ALLOW`), donc aucune vérification PAR ÉCRAN n'est possible depuis
-   mes profils. Je comptais vérifier par lecture réseau passive (le blob
-   `app:stammdaten` se charge pour toute session Disposition, § 1.3) dès ma
-   première connexion — mais :
-2. **Aucune connexion au staging n'est possible dans ce conteneur** :
-   `JOSAN_V10_KAMPAGNE_PASSWORT` est **absent de l'environnement**
-   (vérifié : `env | grep -i josan` ne rend rien), et la porte de connexion
-   (`scripts/v10/oeil/vt2609-anmeldung.mjs` via
-   `RUN/scripts/sim5/porte.mjs:38,91`) lit le mot de passe par
-   `geheimnisLesen()`, qui s'appuie par ailleurs sur un **coffre DPAPI
-   Windows** (`vt2609-profile.mjs`) qui n'existe pas davantage dans ce
-   conteneur Linux. Conformément à la consigne 4 (« s'il est absent :
-   arrête-toi et dis-le, ne contourne pas »), je m'arrête : **aucun des 80
-   contrôles ni des 3 transversaux ne peut être mesuré à l'écran avant que
-   cette variable soit posée** dans l'environnement de cette session cloud
-   (remède : l'ajouter dans les réglages de l'environnement — menu de
-   l'environnement cloud → Edit → variable d'environnement — une nouvelle
-   session la reprend).
-3. **Le monde de jeu n'existe pas encore** : `RUN/WELT-SIM5.json` est absent
-   d'`origin/sim5/kampagne` au moment où j'écris ce document (3 commits sur
-   la branche : consignes, fixture, harnais « en l'état où la fenêtre locale
-   l'a laissé » — aucun chapitre encore joué par S1). Même avec le mot de
-   passe, aucun objet des cinq salariés n'existe encore à retrouver.
+Un préalable d'instrument, parce qu'il a failli fausser tout ce qui suit :
+`scripts/sim5/porte.mjs#connecter` déclarait `p-rolle-projektmanager` refusé
+(« le formulaire TIENT ») à 12,4 s alors que `POST /auth/v1/token` rendait
+200 et que la maison se posait quelques secondes plus tard. Il juge avec
+`schirmUrteil()` seul, qui tient la première lecture pour définitive, là où
+`gemeinsam.mjs#sitzungAmSchirm` exige que le formulaire TIENNE 8 s.
+`scripts/s3/porte-s3.mjs` l'enveloppe du juge patient, sans toucher aux
+fichiers de S1. **`p-rolle-einsatzleiter`, que `PERIMETRES-SIM5.md` décrit
+comme « refusant la connexion de façon reproductible, cause non distinguée
+par le bandeau », porte la même signature : à rejouer avant d'en faire un
+constat sur Josan.**
 
-**Ces deux blocages sont indépendants et s'additionnent** : tant que l'un ou
-l'autre tient, les 80 `DEP-<role>-M0x` de mes trois profils et les 3
-transversaux restent `BLOCKED_ENV`. Je garde ce document comme Soll figé pour
-les sept correcteurs, je surveille `RUN/WELT-SIM5.json` (poussé par S1) et la
-disponibilité de la variable à chaque reprise, et je commence les 80
-contrôles dès que les deux conditions tombent.
+### 6.1 Les surcharges de la Direction : DEUX ajouts, aucun retrait
+
+C'était la question laissée ouverte. `app:stammdaten` arrive de lui-même à
+toute session Disposition (§ 1.3) : la surcharge se lit donc **passivement**,
+sans ouvrir `stamm` — que mes trois profils n'ont pas. Relevé le 21.10 dans
+`evidence/S3-profils/projektmanager.json`, champ `stammdaten_surcharges` :
+**`schreibrechte` existe et porte cinq domaines.**
+
+| domaine | standard (`roles.js`) | réglé sur le staging | écart |
+|---|---|---|---|
+| `kosten` | master, chefin, statistiker | + `lnb` | **ajout** |
+| `bestaetigung` | master, chefin, einsatzleiter | + `teamleiter` | **ajout** |
+| `material` | master, chefin, teamleiter, einsatzleiter, material | identique | aucun |
+| `lohn_abzuege` | master, chefin, lohn | identique | aucun |
+| `kraftstoff` | master, chefin, kraftstoff | identique | aucun |
+
+**Les deux écarts sont des AJOUTS. Aucun rôle n'est retiré nulle part** :
+aucune des garanties « indécochables » du § 2 n'est donc en cause, et
+**aucun domaine de `projektmanager`, `statistiker` ou `kraftstoff` n'est
+modifié** — le Soll écrit depuis le code tient tel quel. Une nuance à retenir
+pour X02 : sur CE monde, **`lnb` écrit aussi la Kosten-Zuordnung**, et le
+`teamleiter` la Bestätigung. Ce sont des réglages de la Direction, pas des
+défauts ; un contrôle qui les lirait comme des fuites se tromperait.
+
+### 6.2 Le menu servi : trois fois exact
+
+| profil | attendu (`DISPO_ALLOW`) | observé | manquantes | en trop |
+|---|---|---|---|---|
+| `projektmanager` | 16 vues | 16 | 0 | 0 |
+| `statistiker` | 20 vues | 20 | 0 | 0 |
+| `kraftstoff` | 26 vues | 26 | 0 | 0 |
+
+Et **22 écrans propres ouverts sur 22** (7 + 8 + 7), maison posée à chaque
+fois : la couche 1 sert exactement ce que le code promet.
+
+### 6.3 Les adresses interdites, demandées par l'URL : 57 refus sur 57
+
+Chaque vue absente du profil a été demandée **par son adresse**, pas par un
+clic de menu — c'est la seule façon d'éprouver la garde plutôt que
+l'affichage. Résultat : **57 / 57 RABATTUES sur `/lage`**, maison posée,
+avec le bandeau nommé (« *Lohnabrechnungen — Diese Ansicht ist für dein
+Profil nicht freigegeben (Kraftstoff)* »), pour `lohn`, `loehne`, `lohnauto`,
+`lohnmonat`, `stamm`, `diagnose`, `entscheidungen`, `medizinisch`, `kosten`,
+`rentab`, `finanzen`, `statzuord`, `statkosten`, `defizit`, `fuel`,
+`fzliste`, `material`, `ln`, `berichte`, `auditmappe`, `speicher`, `verlauf`,
+`projekte` — selon le profil.
+
+**Et sans mutation : zéro écriture métier sur les trois runs.** Les seules
+écritures réseau sont le ménage de l'app (`state:sentinelle`,
+`state:notifv2`, `state:dokumente`, RPC `glocke_*` et `plan_woche_lesen`) et
+**la trace du refus lui-même** : `go()` écrit `zugriff_verweigert` au Verlauf
+(`state:eventlog*`), ce qui est voulu depuis le 04.09 (« le refus est tracé
+au Verlauf », S83). Compter cette écriture comme une mutation ferait échouer
+X02 pour la raison exacte qui le fait réussir.
+
+> ⚠ **Un faux positif attrapé ici même, à ne pas refaire.** La première passe
+> concluait que `/berichte` et `/speicher` étaient SERVIS à `kraftstoff` : le
+> `location.pathname` était resté sur l'adresse demandée. Regardé de près,
+> l'écran ne portait ni maison, ni menu, ni titre — rien que le voile
+> `JOSAN COCKPIT · wird geladen`. L'app n'avait pas fini de démarrer en 16 s
+> là où les autres adresses posaient la maison en dix. Rejoué à 50 s, les deux
+> adresses — et un `/zzzpasunecran` inventé — sont rabattues normalement.
+> **Une barre d'adresse ne prouve pas un écran, pas plus qu'un 200 ne prouve
+> une page.** L'instrument ne conclut plus avant que la barre latérale soit
+> rendue.
+
+### 6.4 Ce que le réseau livre vraiment à ces trois profils
+
+Carte relevée clé par clé pendant le chargement (statut HTTP **et** nombre de
+lignes rendues — c'est le nombre de lignes, pas le statut, qui distingue un
+refus d'une lecture) :
+
+- **Refusé par la RLS, silencieusement** (200 + `[]`, six à sept clés selon le
+  profil) : `state:lohn`, `state:lohnsaetze`, `state:lohnkonfig`,
+  `state:lohnkonditionen`, `state:lohnabschluss`, `state:lohnexporte`,
+  `state:personalakte`. C'est le comportement voulu
+  (`20260813120000_app_state_lohn_rollen.sql:98` : « un profil non autorisé ne
+  reçoit PAS d'erreur — il reçoit zéro ligne »), et **aucun écran de ces trois
+  profils ne lit ces clés** : le silence ne se voit donc nulle part. Il
+  faudra s'en souvenir le jour où un écran de l'un d'eux en lira une.
+- **Lu, et c'est le resserrement du 09.10 qui tient** : `state:lohnkosten`
+  rend **1 ligne** au `statistiker` comme au `projektmanager`
+  (`personalkosten.select`), alors que `state:lohnsaetze` leur rend zéro. La
+  frontière Q15 — « ce que coûte un chantier » d'un côté, « ce que gagne
+  chaque homme » de l'autre — est vérifiée à l'écran, pas seulement dans une
+  migration.
+- **Lu alors que ce n'est le métier d'aucun des trois** : `app:stammdaten`
+  (32 721 octets, 120 fiches de personnel), `state:finanzen`,
+  `state:verwaltung`. C'est le trou **nommé et désarmé à dessein** du 16.10
+  (`app_state_lesematrix`, `scharf = false`, § 1.3) et les clés hors matrice
+  de `RAPPORT-L15.md` — **pas un écart neuf**, mais désormais un fait mesuré
+  plutôt que lu. Aucune de ces données n'entre dans mes preuves : seuls les
+  noms de clés, les tailles et les comptes.
+- **Zéro ligne SANS être un refus** : huit clés rendent `[]` aux trois profils
+  à la fois — `state:dossiers`, `state:ketten`, `state:lehren`,
+  `state:nichtkonformitaeten`, `state:woerterbuch`, `state:zeitbefunde`,
+  `state:unterkunft_entscheidung_regeln`, et la photo de profil du compte.
+  Aucune n'est dans la matrice de lecture ni sous `like 'state:lohn%'`, donc
+  `app_state_lesbar` y retombe sur `else true` : elles sont **lisibles par
+  n'importe quel compte connecté**, et leur vide veut dire **la clé n'existe
+  pas sur ce monde**, pas « on me la refuse ». C'est exactement la différence
+  que le § 4 demande de ne jamais confondre, et elle se tranche ici par le
+  code, pas par l'écran.
+
+### 6.5 Le piège du zéro muet : FERMÉ, vérifié à l'écran
+
+Le défaut de classe A du 13.09 (`Lohn 0,00 €` au statistiker contre
+`88 131,80 €` au master, marge fausse des deux tiers) est **remesuré et ne se
+reproduit pas**. Sur « Rentabilität je Baustelle », au 21.10 :
+
+| profil | colonne « Lohn » de la ligne Summe | bandeau |
+|---|---|---|
+| `statistiker` | **1 590,60 €** | ℹ *Lohnkosten aus der hinterlegten Summe je Baustelle (10.10.2026, 11:01)* |
+| `projektmanager` | **1 590,60 €** | ℹ idem |
+
+Les deux lisent le même chiffre, il n'est pas nul, et **l'écran dit d'où il
+vient et date sa photo** — le transport `state:lohnkosten` fait son travail,
+le bandeau `renta-ohne-lohn` (« la marge est incomplète, la colonne Lohn
+affiche ? ») n'a pas eu à paraître, et aucun chantier n'est signalé sans
+coût déposé. Preuves : `evidence/S3-rentab/statistiker.json` et
+`projektmanager.json`. `kraftstoff` est **hors sujet** ici, et c'est à dire
+plutôt qu'à taire : il n'ouvre pas `rentab`, il n'y a donc pas de colonne
+« Lohn » à lui montrer.
+
+### 6.6 Ce qui reste blanc, et pourquoi — trois blancs nommés
+
+Tout est dans `RUN/BLANCS.jsonl`, avec sa condition de fermeture.
+
+1. **Le monde n'est pas bâti.** `RUN/WELT-SIM5.json` dit encore « AUCUN OBJET
+   DE JEU CREE » : les cinq salariés M01..M05 n'existent pas. La moitié
+   « objet de ce salarié, avec la bonne identité et la bonne période » des 80
+   contrôles, et l'ACTE de X01, ne peuvent pas se jouer. La moitié « droits »
+   (menu, accès interdit refusé sans mutation) est mesurée, elle, et elle est
+   verte sur mes trois profils.
+2. **Soixante-cinq des quatre-vingts contrôles portent sur un profil dont le
+   compte appartient à une autre ligne.** Le contrat répartit les 80 sur
+   SEIZE profils ; la règle des comptes ne laisse à S3 que trois comptes,
+   donc quinze contrôles. C'est la même forme de contradiction que l'essai de
+   fumée des quinze profils, que la coordination a tranchée le 21.10 à midi
+   en faveur de la règle des comptes. **Je ne l'arbitre pas** : les seize
+   fichiers `RUN/ist/profile-<role>.json` existent, chacun avec son Soll (§ 3)
+   et son blanc nommé, pour que la reprise ne reparte pas de zéro.
+3. **X03 demande une main que S3 n'a pas.** Retirer un droit pendant qu'une
+   session est ouverte passe par Stammdaten → Schreibrechte, réservé à
+   master / chefin / teamleiter (`roles.js:1754`) — comptes de S1. Le terrain,
+   lui, est prêt et mesuré : aucun de mes trois profils n'est « indécochable »
+   nulle part (§ 2), et l'état de départ des surcharges est relevé (§ 6.1).
+   Candidats propres, du plus propre au moins : `nachtrag` pour
+   `projektmanager` (table dédiée `nachtraege`, RLS par `nachtrag.write` —
+   le refus y est un vrai refus serveur, pas un repli `else true`), puis
+   `kosten` pour `statistiker`, puis `kraftstoff` ou `tankbeleg_zuordnung`
+   pour `kraftstoff`.
 
 ---
 

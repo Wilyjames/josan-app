@@ -9,13 +9,14 @@
  "mesurable_par_S3": true,
  "soll_ref": "DROITS-ATTENDUS.md",
  "niveau_preuve": "BROWSER_STAGING",
- "maj_le": "2026-10-21T10:50:34.212Z",
+ "maj_le": "2026-10-21T10:57:20.826Z",
  "resume_mesure": {
-  "menu": "EN_COURS — le relevé d'écran de « kraftstoff » n'est pas terminé (evidence/S3-profils/kraftstoff.json ne porte pas « etat_du_releve: COMPLET ») : aucun verdict n'en est tiré.",
-  "ecrans_propres": "EN_COURS",
-  "acces_interdit": "EN_COURS — relevé non terminé ; ni PASS ni ECART ne se déduisent d'une mesure partielle.",
-  "mutations_metier_du_run": null,
-  "incomplet": true
+  "menu": "PASS — le menu servi au profil « kraftstoff » est exactement DISPO_ALLOW.kraftstoff (26 vues), relu à l'écran du staging",
+  "ecrans_propres": "7/7 écrans du profil ouverts à l'écran (fuel:ouvert, fzliste:ouvert, fzkosten:ouvert, bilanz:ouvert, monat:ouvert, datencenter:ouvert, dokumentation:ouvert)",
+  "acces_interdit": "PASS — 19/19 adresses interdites demandées par l'URL ont été RABATTUES par l'app, aucune n'a été servie, et aucune mutation métier n'a été observée pendant ces tentatives",
+  "mutations_metier_du_run": 0,
+  "mutations_metier_detail": [],
+  "zero_muet": "sans objet — « kraftstoff » n'ouvre pas « Rentabilität je Baustelle » (rentab absent de DISPO_ALLOW.kraftstoff) : il n'y a pas de colonne « Lohn » à lui montrer, donc pas de zéro muet possible sur cet écran"
  },
  "ecarts": [],
  "blancs": [
@@ -49,11 +50,11 @@
     },
     "2_actes_autorises": {
      "statut": "BLOCKED_ENV",
-     "detail": "les écrans du profil s'ouvrent (EN_COURS), mais l'ACTE autorisé porte sur un objet de M01 qui n'existe pas encore : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver."
+     "detail": "les écrans du profil s'ouvrent (7/7 écrans du profil ouverts à l'écran (fuel:ouvert, fzliste:ouvert, fzkosten:ouvert, bilanz:ouvert, monat:ouvert, datencenter:ouvert, dokumentation:ouvert)), mais l'ACTE autorisé porte sur un objet de M01 qui n'existe pas encore : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver."
     },
     "3_acces_interdit_refuse_sans_mutation": {
      "statut": "PASS",
-     "detail": "EN_COURS — relevé non terminé ; ni PASS ni ECART ne se déduisent d'une mesure partielle."
+     "detail": "PASS — 19/19 adresses interdites demandées par l'URL ont été RABATTUES par l'app, aucune n'a été servie, et aucune mutation métier n'a été observée pendant ces tentatives"
     },
     "4_absence_justifiee": {
      "statut": "PASS",
@@ -61,7 +62,7 @@
     },
     "0_menu_du_profil": {
      "statut": "PASS",
-     "detail": "EN_COURS — le relevé d'écran de « kraftstoff » n'est pas terminé (evidence/S3-profils/kraftstoff.json ne porte pas « etat_du_releve: COMPLET ») : aucun verdict n'en est tiré."
+     "detail": "PASS — le menu servi au profil « kraftstoff » est exactement DISPO_ALLOW.kraftstoff (26 vues), relu à l'écran du staging"
     }
    }
   },
@@ -81,11 +82,11 @@
     },
     "2_actes_autorises": {
      "statut": "BLOCKED_ENV",
-     "detail": "les écrans du profil s'ouvrent (EN_COURS), mais l'ACTE autorisé porte sur un objet de M02 qui n'existe pas encore : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver."
+     "detail": "les écrans du profil s'ouvrent (7/7 écrans du profil ouverts à l'écran (fuel:ouvert, fzliste:ouvert, fzkosten:ouvert, bilanz:ouvert, monat:ouvert, datencenter:ouvert, dokumentation:ouvert)), mais l'ACTE autorisé porte sur un objet de M02 qui n'existe pas encore : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver."
     },
     "3_acces_interdit_refuse_sans_mutation": {
      "statut": "PASS",
-     "detail": "EN_COURS — relevé non terminé ; ni PASS ni ECART ne se déduisent d'une mesure partielle."
+     "detail": "PASS — 19/19 adresses interdites demandées par l'URL ont été RABATTUES par l'app, aucune n'a été servie, et aucune mutation métier n'a été observée pendant ces tentatives"
     },
     "4_absence_justifiee": {
      "statut": "PASS",
@@ -93,7 +94,7 @@
     },
     "0_menu_du_profil": {
      "statut": "PASS",
-     "detail": "EN_COURS — le relevé d'écran de « kraftstoff » n'est pas terminé (evidence/S3-profils/kraftstoff.json ne porte pas « etat_du_releve: COMPLET ») : aucun verdict n'en est tiré."
+     "detail": "PASS — le menu servi au profil « kraftstoff » est exactement DISPO_ALLOW.kraftstoff (26 vues), relu à l'écran du staging"
     }
    }
   },
@@ -113,11 +114,11 @@
     },
     "2_actes_autorises": {
      "statut": "BLOCKED_ENV",
-     "detail": "les écrans du profil s'ouvrent (EN_COURS), mais l'ACTE autorisé porte sur un objet de M03 qui n'existe pas encore : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver."
+     "detail": "les écrans du profil s'ouvrent (7/7 écrans du profil ouverts à l'écran (fuel:ouvert, fzliste:ouvert, fzkosten:ouvert, bilanz:ouvert, monat:ouvert, datencenter:ouvert, dokumentation:ouvert)), mais l'ACTE autorisé porte sur un objet de M03 qui n'existe pas encore : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver."
     },
     "3_acces_interdit_refuse_sans_mutation": {
      "statut": "PASS",
-     "detail": "EN_COURS — relevé non terminé ; ni PASS ni ECART ne se déduisent d'une mesure partielle."
+     "detail": "PASS — 19/19 adresses interdites demandées par l'URL ont été RABATTUES par l'app, aucune n'a été servie, et aucune mutation métier n'a été observée pendant ces tentatives"
     },
     "4_absence_justifiee": {
      "statut": "PASS",
@@ -125,7 +126,7 @@
     },
     "0_menu_du_profil": {
      "statut": "PASS",
-     "detail": "EN_COURS — le relevé d'écran de « kraftstoff » n'est pas terminé (evidence/S3-profils/kraftstoff.json ne porte pas « etat_du_releve: COMPLET ») : aucun verdict n'en est tiré."
+     "detail": "PASS — le menu servi au profil « kraftstoff » est exactement DISPO_ALLOW.kraftstoff (26 vues), relu à l'écran du staging"
     }
    }
   },
@@ -145,11 +146,11 @@
     },
     "2_actes_autorises": {
      "statut": "BLOCKED_ENV",
-     "detail": "les écrans du profil s'ouvrent (EN_COURS), mais l'ACTE autorisé porte sur un objet de M04 qui n'existe pas encore : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver."
+     "detail": "les écrans du profil s'ouvrent (7/7 écrans du profil ouverts à l'écran (fuel:ouvert, fzliste:ouvert, fzkosten:ouvert, bilanz:ouvert, monat:ouvert, datencenter:ouvert, dokumentation:ouvert)), mais l'ACTE autorisé porte sur un objet de M04 qui n'existe pas encore : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver."
     },
     "3_acces_interdit_refuse_sans_mutation": {
      "statut": "PASS",
-     "detail": "EN_COURS — relevé non terminé ; ni PASS ni ECART ne se déduisent d'une mesure partielle."
+     "detail": "PASS — 19/19 adresses interdites demandées par l'URL ont été RABATTUES par l'app, aucune n'a été servie, et aucune mutation métier n'a été observée pendant ces tentatives"
     },
     "4_absence_justifiee": {
      "statut": "PASS",
@@ -157,7 +158,7 @@
     },
     "0_menu_du_profil": {
      "statut": "PASS",
-     "detail": "EN_COURS — le relevé d'écran de « kraftstoff » n'est pas terminé (evidence/S3-profils/kraftstoff.json ne porte pas « etat_du_releve: COMPLET ») : aucun verdict n'en est tiré."
+     "detail": "PASS — le menu servi au profil « kraftstoff » est exactement DISPO_ALLOW.kraftstoff (26 vues), relu à l'écran du staging"
     }
    }
   },
@@ -177,11 +178,11 @@
     },
     "2_actes_autorises": {
      "statut": "BLOCKED_ENV",
-     "detail": "les écrans du profil s'ouvrent (EN_COURS), mais l'ACTE autorisé porte sur un objet de M05 qui n'existe pas encore : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver."
+     "detail": "les écrans du profil s'ouvrent (7/7 écrans du profil ouverts à l'écran (fuel:ouvert, fzliste:ouvert, fzkosten:ouvert, bilanz:ouvert, monat:ouvert, datencenter:ouvert, dokumentation:ouvert)), mais l'ACTE autorisé porte sur un objet de M05 qui n'existe pas encore : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver."
     },
     "3_acces_interdit_refuse_sans_mutation": {
      "statut": "PASS",
-     "detail": "EN_COURS — relevé non terminé ; ni PASS ni ECART ne se déduisent d'une mesure partielle."
+     "detail": "PASS — 19/19 adresses interdites demandées par l'URL ont été RABATTUES par l'app, aucune n'a été servie, et aucune mutation métier n'a été observée pendant ces tentatives"
     },
     "4_absence_justifiee": {
      "statut": "PASS",
@@ -189,7 +190,7 @@
     },
     "0_menu_du_profil": {
      "statut": "PASS",
-     "detail": "EN_COURS — le relevé d'écran de « kraftstoff » n'est pas terminé (evidence/S3-profils/kraftstoff.json ne porte pas « etat_du_releve: COMPLET ») : aucun verdict n'en est tiré."
+     "detail": "PASS — le menu servi au profil « kraftstoff » est exactement DISPO_ALLOW.kraftstoff (26 vues), relu à l'écran du staging"
     }
    }
   }
