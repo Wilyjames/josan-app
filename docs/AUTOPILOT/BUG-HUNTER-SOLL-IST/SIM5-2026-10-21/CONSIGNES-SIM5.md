@@ -62,20 +62,23 @@ l'ordre du jour écarte.
 > porté par la ligne de mesure S1, qui le joue à l'écran : il n'appartient à
 > aucun correcteur.
 
-## 0 quater. ⚠ Deux sessions par ligne — lis `ARBITRAGE-DEUX-S1.md` MAINTENANT
+## 0 quater. L'épisode des sessions en double est CLOS — ne te retire pas
 
-Les cinq lignes de mesure ont été relancées en sessions neuves à tort : le mot
-de passe de campagne rejoint bien une session déjà ouverte, ce que la mesure a
-réfuté après coup. Il existe donc **deux sessions par ligne**, sur les **mêmes
-comptes**.
+Il a existé ce matin deux sessions par ligne, et `ARBITRAGE-DEUX-S1.md`
+demandait aux reprises de se retirer. **Elles l'ont fait, et c'est allé trop
+loin** : Wilfrid avait entre-temps fermé les sessions d'origine, si bien que
+plus personne ne bâtissait le monde. La campagne est restée deux heures à
+l'arrêt, aucun chapitre joué.
 
-**La session d'origine garde la ligne ; la session intitulée « (reprise) » se
-retire** — sauf pour S2, dont l'origine a été arrêtée par Wilfrid et dont la
-reprise tient la ligne. Le détail et les raisons sont dans
-`ARBITRAGE-DEUX-S1.md`, qui fait autorité sur ton brief de départ.
+**Tu es la seule session de ta ligne. Ne te retire pas, ne cède ta ligne à
+personne, va travailler.** Wilfrid l'a confirmé avant chaque lancement.
 
-Si tu es une « (reprise) » : ferme tout navigateur, n'ouvre plus aucun compte,
-ne joue aucun chapitre. Écris ce que tu as appris, et arrête-toi.
+La règle de fond tient toujours : **un compte n'appartient qu'à une seule
+ligne**, et tu n'ouvres jamais celui d'une autre. Mais ne t'arrête que sur une
+**preuve** qu'une autre session agit sur TES comptes — un jeton volé, une
+écriture que tu n'as pas faite, un objet du scénario en double. Un soupçon ne
+suffit pas, et l'existence de `ARBITRAGE-DEUX-S1.md` n'est pas une preuve : il
+raconte un épisode terminé.
 
 ## 0 ter. Le journal des bascules — à relire avant de clore un chapitre
 
