@@ -5,6 +5,31 @@ Aucune ligne de mesure ni de correction n'y écrit : chacune tient son
 `RUN/etat/<ligne>.json`, et S1 seule tient `RUN/STATE.json`. Un fichier, un
 écrivain — c'est la règle qui nous évite les conflits.
 
+## 21.10 au soir — la campagne quitte le cloud et se joue ici
+
+**Toutes les sessions cloud sont fermées**, sur l'ordre de Wilfrid. Les douze
+lignes avaient consommé la journée sans jouer **un seul des 29 chapitres** : à
+chaque reprise elles se posaient, corrigeaient le harnais, écrivaient leur état,
+et n'arrivaient jamais au premier geste de scénario. Le monde est resté vide.
+
+**Ce que la journée a quand même produit, et qui est acquis :**
+
+- le référentiel figé octet pour octet, et le Soll recalculé depuis la seule
+  fixture — 56 oracles sur 56 concordants ;
+- **les 56 oracles concordent aussi au moteur de Josan**, zéro écart (S4) ;
+- le Soll des droits et son instrument de mesure (S3), plus un fait que rien
+  d'autre n'aurait donné : le retrait d'un droit a **trois mécanismes et trois
+  latences, dont une fenêtre de quatre heures** ;
+- le harnais de jeu d'écran, corrigé **quatre fois** et vérifié : quatre comptes
+  se connectent pour de bon, menu allemand capturé, zéro requête vers la
+  production ;
+- 60 captures réelles d'Unterkunft (S5), et le piège du sélecteur de langue ;
+- deux faux positifs attrapés avant d'être écrits, et une fausse hypothèse
+  éteinte avant qu'elle ne contamine la campagne.
+
+**La suite se joue sur cette machine**, où vivent le coffre des mots de passe,
+Chrome, Playwright et le harnais. Plus d'orchestration : on joue.
+
 ## Qui coordonne, et la leçon des deux fenêtres
 
 **Une seule fenêtre coordonne SIM5 : la session `[338caa]`**, sur le poste de
@@ -91,6 +116,28 @@ dans `CONSIGNES-SIM5.md`, et O2 l'a lu et s'y est conformée.
   atteindre d'ici.
 
 ## Ce que Wilfrid a déjà tranché
+
+**Les modèles, 21.10 au soir.** La mesure tourne en **Sonnet 5**, la correction
+en **Opus 5**, et tout se joue **en local** sur le poste de Wilfrid. Son mot :
+« pour corriger tu lance les agent opus 5 ..tjrs ici en local ». Le modèle de
+chaque agent est écrit explicitement dans le Workflow et relu dans son
+transcript après lancement ; jamais d'héritage implicite.
+
+**Un rouge qui ne décrit pas l'application, 21.10 vers 18 h.** La fenêtre qui
+déploie avait un unique rouge dans sa suite : un banc qui suppose qu'une adresse
+de test ne se résout pas, alors que le DNS du réseau du jour lui répond. Pas une
+ligne de code n'avait bougé entre son vert de la veille et ce rouge. Wilfrid a
+délégué la décision (« repond elon ton vorschlag »), et la coordination a
+répondu **oui, déployer**, sous trois conditions qui font partie du oui : que ce
+rouge soit **le seul**, que le banc **ne soit pas touché** (le réparer pour
+obtenir un vert serait masquer un rouge), et que ce soit **écrit dans le rapport
+de bascule** — sans quoi « on a déployé sur un rouge » se lira plus tard comme un
+précédent, sans la raison qui allait avec.
+
+Le principe : un rouge qui ne parle pas du produit n'est pas une alerte sur le
+produit. Mais la dette reste ouverte et nommée — **un banc dont le verdict dépend
+du DNS ambiant mesure le réseau, pas l'application**, et il devra un jour cesser
+d'en dépendre.
 
 **Le modèle LNW — 21.10 vers 12 h 40, lecture (b).** « Un seul client, un seul
 type de LNW, et le scan papier de B comme choix manuel à l'envoi. » Écrit au
