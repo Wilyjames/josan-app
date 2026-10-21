@@ -8,7 +8,7 @@
     "p-rolle-fuhrpark",
     "p-rolle-material"
   ],
-  "maj_le": "2026-10-21T16:10:00+02:00",
+  "maj_le": "2026-10-21T16:45:00+02:00",
   "reprise": "Deuxième session de la ligne S4. La première s'était arrêtée sur l'absence de JOSAN_V10_KAMPAGNE_PASSWORT. La variable est posée dans cet environnement (vérifiée présente, 29 caractères ; jamais affichée ni écrite). Le blocage est levé.",
   "fait": [
     {
@@ -175,5 +175,17 @@
     "historique": "Je m'étais retirée des comptes à 15h55 en appliquant ARBITRAGE-DEUX-S1.md, en disant que la contradiction entre mon brief et cet arbitrage ne pouvait être tranchée que par Wilfrid. Il l'a tranchée. RETRAIT-S4-REPRISE.md porte la levée en tête et reste valable comme inventaire.",
     "ce_qui_ne_change_pas": "Je tourne sur claude-opus-5, pas sur le Sonnet 5 que la campagne réserve à la mesure (voir modele_ecart). Mes bancs sont déterministes et rejouables : le modèle n'entre pas dans les chiffres.",
     "comptes": "p-rolle-fuhrpark et p-rolle-material, et aucun autre. Jamais p-rolle-kraftstoff, malgré la ligne erronée du journal des comptes."
+  },
+  "contre_epreuve_s2": {
+    "quoi": "S2, la ligne de contre-épreuve, a relu ma ligne en adversaire (RUN/ist/omissions-s4-oracles.json sur origin/sim5/mesure-s2) et a trouvé DEUX omissions sur le commit d'origine c287bf9a4.",
+    "lesquelles": "OMI-S4-01 — PSA-STOCK-DELIVERED compté parmi les « 56/56 » alors qu'il était STATIC, c'est-à-dire l'attendu réécrit dans l'observé. OMI-S4-02 — aucun build_servi ni commit de base dans le fichier de mesure.",
+    "statut": "LES DEUX SONT FERMÉES, et S2 l'a vérifié elle-même en relisant mes commits a01f74f00 à 662660618. Elle note que la première a été fermée « par S4 elle-même, sans attendre ma relecture ».",
+    "ce_que_j_en_retiens": "Deux instruments indépendants ont trouvé le même défaut, chacun de son côté : c'est la meilleure confirmation que la correction portait sur un vrai problème et pas sur une impression. S2 a aussi rejoué mon banc dans son propre arbre et obtenu les 56 mêmes valeurs — mes mesures sont reproductibles hors de ce conteneur.",
+    "rien_ne_reste_ouvert": "S2 ne déclare aucun écart à reproduire pour ma ligne (je n'en ai déclaré aucun) et aucune omission ouverte."
+  },
+  "mes_10_controles_de_profil": {
+    "consolidation_s3": "RUN/ist/profils-80.json (origin/sim5/mesure-s3, maj 14h31) attribue bien 10 contrôles à S4, profils fuhrpark et material, et les marque EN_ATTENTE_DE_LA_LIGNE.",
+    "precision_que_je_dois_apporter": "« EN_ATTENTE_DE_LA_LIGNE » se lirait comme « S4 ne s'est pas présentée ». Ce n'est pas le cas : la ligne S4 est active, ses deux comptes sont ouverts et prouvés (essai de fumée 2/2), et elle a pris ces 10 contrôles dès l'arbitrage de 13h. Ils sont BLOCKED_ENV, exactement comme les 15 de S3 : chaque contrôle DEP-<role>-M0x exige « l'objet de M0x retrouvé avec identité et période justes », et les cinq salariés n'existent pas. Rien n'attend S4 ; tout attend le monde.",
+    "ce_que_je_ferai_des_qu_il_existe": "Jouer les 10 sous mes deux comptes avec le Soll (DROITS-ATTENDUS.md) et l'instrument (scripts/s3/mesure-droits.mjs) de S3, puis écrire ist/profile-fuhrpark.json et ist/profile-material.json pour que S3 les consolide."
   }
 }
