@@ -8,7 +8,7 @@
     "p-rolle-fuhrpark",
     "p-rolle-material"
   ],
-  "maj_le": "2026-10-21T15:58:00+02:00",
+  "maj_le": "2026-10-21T16:00:00+02:00",
   "reprise": "Deuxième session de la ligne S4. La première s'était arrêtée sur l'absence de JOSAN_V10_KAMPAGNE_PASSWORT. La variable est posée dans cet environnement (vérifiée présente, 29 caractères ; jamais affichée ni écrite). Le blocage est levé.",
   "fait": [
     {
@@ -93,6 +93,14 @@
       "ce_qui_reste_a_surveiller": "250 BE et 400 ATWS B sont portés comme qualifications par M01, M03 et M05 (leur fonction ACTIVE est 150 SA pour tous les trois, donc inchangée). Partout où l'app compare un sigle enregistré à la fonction d'une Schicht — la Sollbesetzung du chapitre 6, dont src/lib/sollBesetzung.js a AUSSI changé dans cette bascule — ces trois salariés sont dans le périmètre. Ce n'est pas ma ligne : je le signale à S1 (chapitre 6) plutôt que de le poursuivre.",
       "pas_un_defaut_de_josan": "Le renommage des sigles est le comportement voulu par la clause 553. Ce que je corrige ici est la NOTE DE RISQUE des consignes, pas Josan.",
       "preuve": "RUN/ist/bascule-554-sigles.json ; RUN/evidence/bascule-554/sigles-fixture.mjs (rejouable)."
+    },
+    {
+      "quoi": "X19 ORIGINE ÉCONOMIQUE, volet moteur complété — le carburant s'ajoute au PSA.",
+      "pourquoi": "Le contrat demande que forfait, proposition, coût réel et affectation soient distingués, et mon brief signalait de ne pas confondre « estimation de carburant » et « montant libéré ». Autant établir au moteur QUOI comparer à QUOI, avant de le relire à l'écran.",
+      "mesure": "Les quatre grandeurs de V-FUEL sont trois montants réellement différents : proposition 2800 ct (calculée par betragVorschlag depuis km × consommation × prix), libéré 3000 ct (décision de l'entreprise, posée par la fixture, non déduite de l'estimation), réel 2700 ct (le justificatif), et le solde −300 ct calculé par belegDifferenz sur la paire (réel − libéré). Le paiement coïncide avec le libéré (3000 ct) parce que la fixture le veut.",
+      "contre_epreuve": "Si l'on soldait sur l'ESTIMATION au lieu du LIBÉRÉ, le moteur rendrait −100 ct au lieu de −300. La confusion que mon brief signale n'est donc pas inoffensive : elle change le résultat, donc elle sera visible à l'écran. Et une seule dépense d'origine est portée pour cette source (3000 ct) — un système qui compterait aussi la proposition porterait 5800 ct.",
+      "resultat": "8/8 concordants, 0 écart, niveau ENGINE. X19 N'EST PAS FERMÉ : c'est un transversal d'écran.",
+      "preuve": "RUN/ist/x19-origine-moteur.json ; RUN/evidence/x19-origine/x19-moteur.mjs (rejouable)."
     }
   ],
   "blanc_nomme": "RUN/BLANCS.jsonl — 4 blancs de la ligne S4, chacun avec sa cause exacte et sa condition de fermeture (BLANC-S4-01 les 56 à l'écran ; 02 X17 ; 03 X19 écran ; 04 X04 calendrier).",
@@ -153,10 +161,9 @@
     }
   },
   "statut_de_la_session": {
-    "etat": "RETIRÉE DES COMPTES, sur ordre de ARBITRAGE-DEUX-S1.md (coordination, 21.10 ~13h10), lu ici à 15h50.",
-    "pourquoi": "Ce document dit qu'une session « (reprise) » se retire, et ses trois raisons me visent : je tourne sur claude-opus-5 (constaté et signalé par moi dès mon premier commit, avant de l'avoir lu), la session S4 d'origine avait son lot 0 fini, et le mot de passe a rejoint les sessions vivantes en cours de route. Il précise faire autorité sur tout brief de départ.",
-    "ce_que_j_ai_arrete": "Je n'ouvre plus aucun compte. Aucun navigateur n'est resté ouvert. Aucun réveil planifié n'est en attente (mes deux check-ins ont tiré et se sont désactivés ; je n'en reprogramme pas).",
-    "reserve_non_tranchee_par_moi": "Mon brief de départ affirmait que la première session S4 « s'est arrêtée ce matin » ; l'arbitrage affirme le contraire. Les deux ne peuvent pas être vrais et je ne peux pas trancher depuis ce conteneur (etatCompte() ne décrit que mon propre conteneur). J'ai pris le parti prudent parce que l'erreur n'est pas symétrique : si l'origine est vivante, continuer lui vole ses jetons ; si elle est morte, m'arrêter ne coûte qu'un délai. À Wilfrid de dire si la ligne S4 a encore quelqu'un.",
-    "tout_est_pousse": "Oui, sur sim5/mesure-s4, avec preuves rejouables. Rien n'est perdu. Récit complet dans RUN/RETRAIT-S4-REPRISE.md."
+    "etat": "ACTIVE. Wilfrid a levé le retrait le 21.10 vers 15h51 (« Continu ») : la ligne S4 est tenue par cette session.",
+    "historique": "Je m'étais retirée des comptes à 15h55 en appliquant ARBITRAGE-DEUX-S1.md, en disant que la contradiction entre mon brief et cet arbitrage ne pouvait être tranchée que par Wilfrid. Il l'a tranchée. RETRAIT-S4-REPRISE.md porte la levée en tête et reste valable comme inventaire.",
+    "ce_qui_ne_change_pas": "Je tourne sur claude-opus-5, pas sur le Sonnet 5 que la campagne réserve à la mesure (voir modele_ecart). Mes bancs sont déterministes et rejouables : le modèle n'entre pas dans les chiffres.",
+    "comptes": "p-rolle-fuhrpark et p-rolle-material, et aucun autre. Jamais p-rolle-kraftstoff, malgré la ligne erronée du journal des comptes."
   }
 }
