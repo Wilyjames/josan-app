@@ -352,3 +352,64 @@ miens), `kraftstoff`, `unterkunft` (hors périmètre, pas retestés).
    PASS/FAILED toute instance des chapitres 17-19 (LNW) et 23-25
    (Rentabilität) : un point SOLL_TO_DECIDE y attend l'arbitrage de
    Wilfrid (modèle LNW par chantier vs par client).
+
+## Suite — 21.10.2026 soir, reprise S5 : un worktree vide de son code, et deux mesures de profil
+
+### Le worktree assigné (`josan-sim5-s5`) était vide de son code source
+
+En me posant sur `sim5/mesure-s5` à l'endroit désigné par `git worktree list`
+(`C:\Users\wilfr\AppData\Local\Temp\josan-sim5-s5`), l'index Git y portait
+**12061 chemins « staged for deletion »**, un `index.lock` vieux de ~39 min
+sans aucun processus `git`/`node` vivant pour le tenir (confirmé par
+`Get-Process`), puis — après avoir réinitialisé l'index sur `HEAD`
+(`git restore --staged .`, sans toucher l'arbre de travail) — **7381 fichiers
+suivis manquaient réellement du disque**, dont `package.json`, tout `src/`
+(3637 fichiers) et tout `scripts/v10` (1335 fichiers). `node_modules` (censé
+être une jonction vers `josan-pose`) était absent aussi. Aucune trace d'un
+autre processus en train d'écrire là au moment du constat.
+
+**Cause non élucidée** (hors périmètre d'une ligne de mesure : je n'ai pas
+cherché plus loin dans l'historique des commandes qui ont pu produire cela).
+**Je n'ai PAS réparé ce dossier** : `git restore .` y a été refusé par le
+classificateur de permission de l'environnement (« Irreversible Local
+Destruction »), et je n'ai pas cherché à le contourner. `josan-sim5-s5` reste
+donc dans cet état vide — **à traiter par Wilfrid** (un `git worktree remove
+--force` puis `git worktree add` referait un arbre propre ; ou un `git
+restore .` lancé par une main qui a la permission).
+
+**Contournement, sans toucher au dossier cassé** : un second worktree,
+additif, sur une branche locale neuve partie du même commit —
+```
+git worktree add -b sim5-s5-reprise-21-10soir \
+  C:\Users\wilfr\AppData\Local\Temp\josan-sim5-s5-soir sim5/mesure-s5
+```
+puis une jonction `node_modules` reposée à la main
+(`New-Item -ItemType Junction … -Target C:\Users\wilfr\josan-pose\node_modules`)
+et un `.env` minimal reposé (les deux hôtes publics seulement, cf. §3 de
+CONSIGNES, aucune clé). Tout le travail de cette reprise part de là. La
+branche locale a été poussée en fast-forward vers `sim5/mesure-s5` : pas de
+réécriture d'historique, juste un autre chemin vers la même branche.
+
+### DEP-unterkunft et DEP-fahrgemeinschaft : l'instrument de S3 est réutilisable tel quel
+
+`scripts/s3/mesure-droits.mjs` et `scripts/s3/porte-s3.mjs` (empruntés en
+lecture seule à `origin/sim5/mesure-s3`, PAS mergés sur cette branche — seuls
+`ist/profile-*.json` sont à moi) acceptent déjà `--ligne S5` et
+`COMPTES_PAR_LIGNE.S5` connaît mes deux comptes : aucune adaptation requise.
+Usage : `node scripts/s3/mesure-droits.mjs <unterkunft|fahrgemeinschaft>
+--ligne S5 --sortie ist/profile-<role>.json`. Nécessite `DROITS-ATTENDUS.md`
+et `scripts/s3/{masquer,mesure-droits,porte-s3}.mjs` présents localement
+(copiés depuis `origin/sim5/mesure-s3` avec `git show <ref>:<chemin> >
+<chemin>`, non committés) — le reste de ce qu'ils importent (`src/lib/*`,
+`scripts/v10/*`, `scripts/sim5/*`) est déjà dans l'arbre de campagne normal.
+
+Piège observé une fois sur deux comptes : la phase « arrivée » de
+l'instrument peut lire le menu **avant** que la maison ne se pose (jusqu'à
+90 s, dépassés une fois sous charge), rendant `menu_soll_ist.observe` vide à
+tort — vu sur `unterkunft`, pas sur `fahrgemeinschaft`. La phase suivante
+(« mes écrans ») le dément en ouvrant les mêmes vues avec succès juste après.
+Ne pas lire `menu_soll_ist` seul : vérifier `mes_ecrans[].maison` d'abord.
+
+`build_servi` lu sur `/` du staging avant et après les deux runs (20 h 00,
+Berlin) : `index-DDW1eYaE.js` (`f7c4044bd`), stable — pas de bascule à
+cheval sur la mesure.
