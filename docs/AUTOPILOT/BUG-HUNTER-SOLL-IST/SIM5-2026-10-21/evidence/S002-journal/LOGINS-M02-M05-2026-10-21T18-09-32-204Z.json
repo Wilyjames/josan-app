@@ -1,0 +1,18 @@
+[
+  {
+    "konto": "p-sim5-m02",
+    "erreur": "connexion refusée pour p-sim5-m02 : l'ecran est reste sur « unentschieden » 45 s apres la soumission (aucun bandeau de refus a l'ecran)"
+  },
+  {
+    "konto": "p-sim5-m03",
+    "erreur": "connexion refusée pour p-sim5-m03 : l'ecran est reste sur « unentschieden » 45 s apres la soumission (aucun bandeau de refus a l'ecran)"
+  },
+  {
+    "konto": "p-sim5-m04",
+    "erreur": "connexion refusée pour p-sim5-m04 : l'ecran est reste sur « unentschieden » 45 s apres la soumission (aucun bandeau de refus a l'ecran)"
+  },
+  {
+    "konto": "p-sim5-m05",
+    "erreur": "connexion refusée pour p-sim5-m05 : l'ecran est reste sur « unentschieden » 45 s apres la soumission (aucun bandeau de refus a l'ecran)"
+  }
+]

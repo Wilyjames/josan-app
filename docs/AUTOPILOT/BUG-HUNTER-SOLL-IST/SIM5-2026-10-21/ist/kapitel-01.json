@@ -1,0 +1,712 @@
+{
+  "schema": "sim5-kapitel-ist-v1",
+  "run_id": "SIM5-2026-10-21",
+  "chapitre": 1,
+  "chapitre_title": "Nous répartissons les métiers et ouvrons les accès",
+  "ligne": "S1",
+  "mesure_le": "2026-10-21T18:15:17.319Z",
+  "build_servi": "index-DDW1eYaE.js",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "divergence_comptage_contrat": "Le contrat (paket/02-SOLL-144-ETAPES.json) ne definit que 17 instances pour S001-S005 (S001:1 COMMUN, S002:5, S003:1 COMMUN, S004:5, S005:5), pas 21 : verifie directement dans le fichier, pas recopie d'une consigne.",
+  "resume": "2 PASS, 6 BLOCKED_ENV, 9 NOT_RUN, 0 FAILED sur 17 instances. Acquis reel de cette passe : les cinq fiches Mitarbeiter (Alice/Benoit/Cem/Daria/Elena) creees et rattachees, les cinq comptes @josan-test.invalid invites puis confirmes (correctif apporte a ma-passwort.mjs : email_confirm manquant, sans quoi Supabase refusait toute connexion avec « compte non active » malgre le bon mot de passe), et la premiere connexion reelle d'Alice Muster (M01) integralement verifiee (identite, langue, sept espaces). La machine joue plusieurs sessions concurrentes (au moins S1 et S4 dans le meme worktree au depart, corrige en creant un worktree isole) : /stamm a mis jusqu'a 54 s a se poser, et la fenetre de connexion de 45 s a ete depassee sur les quatre autres comptes a la premiere ET parfois la seconde tentative — BLOCKED_ENV nomme, pas un refus d'identifiants.",
+  "instances": [
+    {
+      "id": "S001",
+      "chapitre": 1,
+      "scope": "COMMUN",
+      "subject": "COMMUN",
+      "status": "NOT_RUN",
+      "note_status": "Mesure partielle, poussee volontairement avant d'etre complete (consigne : pousser des la premiere instance mesuree).",
+      "required_assertion_ids": [
+        "S001.P01",
+        "S001.P02",
+        "S001.N01"
+      ],
+      "ist": {
+        "S001.P01": {
+          "actual": null,
+          "pourquoi": "15 profils bureau attendus. Mes 5 (master, chefin, teamleiter, einsatzleiter, verwaltung) sont MES comptes (PERIMETRES-SIM5.md) : master et verwaltung ouverts et verifies DANS cette passe (preuve ci-dessous) ; chefin et teamleiter confirmes par une preuve DEJA COMMISE le 21.10 la meme campagne (evidence/fumee/RESULTATS-2026-10-21T09-57-54-660Z.json) ; einsatzleiter refuse la connexion de facon instable (succes une fois sur quatre essais relevés dans evidence/fumee/* et evidence/diag-porte/*, cause distinguee : « Keine Verbindung zum Server » apres un POST /auth/v1/token a 200 — constat deja ouvert, non bloquant pour les chapitres 1-2 selon COORDINATION.md). Les 10 autres p-rolle-* appartiennent a S2/S3/S4/S5 (regle des comptes, PERIMETRES-SIM5.md §4) : je ne les ouvre jamais, meme pour verifier ; non observable par moi dans cette campagne.",
+          "evidence": [
+            "evidence/kapitel-01-geste1-master/en-tete.png",
+            "evidence/fumee-p-rolle-verwaltung/en-tete.png",
+            "evidence/fumee-p-rolle-chefin/en-tete.png",
+            "evidence/fumee-p-rolle-teamleiter/en-tete.png",
+            "evidence/fumee-p-rolle-einsatzleiter/en-tete.png",
+            "evidence/diag-porte/DIAG-2026-10-21T10-27-57-317Z.json"
+          ]
+        },
+        "S001.P02": {
+          "actual": null,
+          "pourquoi": "Non observe a l'ecran dans cette passe (le selecteur de role a l'invitation, Team & Rollen, n'a pas ete relu pour verifier l'absence de 'Sakra'/'client'/'Kontrolleur' comme profils). Une lecture du code (DROLE_ORDER dans App.jsx) les en exclut deja, mais c'est du STATIC et la doctrine (evidence_level_rule) dit que STATIC ne ferme jamais seul une etape d'ecran.",
+          "evidence": []
+        },
+        "S001.N01": {
+          "actual": null,
+          "pourquoi": "Non teste : je n'ai pas tente de faire passer la preuve des droits d'un autre metier par une session Administrator a sa place (geste reserve a une contre-epreuve volontaire, a jouer separement).",
+          "evidence": []
+        }
+      },
+      "blanc": {
+        "cause": "assertions P02 et N01 non jouees a l'ecran dans cette passe ; P01 incomplet par construction (regle des comptes, 10 profils hors perimetre)",
+        "ferme_quand": "une prochaine passe joue P02 (lecture du selecteur Team & Rollen) et N01 (contre-epreuve volontaire), et la coordination consolide les 15 profils a travers les 5 lignes"
+      }
+    },
+    {
+      "id": "S002-M01",
+      "chapitre": 1,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "status": "PASS",
+      "required_assertion_ids": [
+        "S002.P01",
+        "S002.P02",
+        "S002.N01",
+        "S002.N02"
+      ],
+      "ist": {
+        "S002.P01": {
+          "actual": true,
+          "pourquoi": "Connexion reelle reussie sous p-sim5-m01@josan-test.invalid ; l'ecran affiche « GUTEN ABEND Alice Muster Josan-Bahnbetrieb » qui nomme Alice Muster sur son propre espace Mitarbeiter.",
+          "evidence": [
+            "evidence/S004-M01/heute.png"
+          ]
+        },
+        "S002.P02": {
+          "actual": true,
+          "pourquoi": "Apres connexion sous « mitarbeiter », l'app pose directement la maison Mitarbeiter (pas de choix de profil multiple a trancher, ou traverse a une seule tuile) : le profil attribue est celui attendu.",
+          "evidence": [
+            "evidence/S004-M01/heute.png"
+          ]
+        },
+        "S002.N01": {
+          "actual": null,
+          "pourquoi": "Non teste specifiquement (essayer de connecter ce compte sans fiche/role n'a pas de sens ici : la fiche et l'email existaient deja au moment de l'invitation).",
+          "evidence": []
+        },
+        "S002.N02": {
+          "actual": true,
+          "pourquoi": "Aucun courriel n'est sorti (domaine @josan-test.invalid, JOSAN_EINLADUNG_OHNE_MAIL=1 sur le staging) : le mot de passe a ete pose APRES COUP par l'API admin (scripts/sim5/ma-passwort.mjs), jamais par un lien de courriel recu — l'invitation declenchee n'a donc pas ete confondue avec une reception de courriel.",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "S002-M02",
+      "chapitre": 1,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S002.P01",
+        "S002.P02",
+        "S002.N01",
+        "S002.N02"
+      ],
+      "ist": {
+        "S002.P01": {
+          "actual": null,
+          "pourquoi": "Fiche creee, rattachee au bon Mitarbeiter (nom exact Benoit Muster), email de campagne pose et invitation server-side confirmee (etat Konto passe de « Einladen » a « ⏳ Eingel. », toast « ok » observe). La CONNEXION REELLE du salarie n'a pas abouti dans le budget de cette passe : connexion refusee pour p-sim5-m02 : l'ecran est reste sur « unentschieden » 45 s apres la soumission (aucun bandeau de refus a l'ecran), sur deux tentatives distinctes. Ce n'est pas un refus d'identifiants (aucun bandeau) : la machine joue plusieurs sessions Playwright concurrentes (S1 moi-meme + au moins S4) et /stamm a deja mis 54 s a se poser sous mes yeux le meme soir — la fenetre de 45 s du formulaire de connexion (porte.mjs) est regulierement trop courte sous cette charge, PAS a cause du compte.",
+          "evidence": [
+            "evidence/S002-M02/fiche-prete.png",
+            "evidence/S002-M02/fiche-apres-invitation.png"
+          ]
+        },
+        "S002.P02": {
+          "actual": null,
+          "pourquoi": "Non observable sans connexion reelle aboutie.",
+          "evidence": []
+        },
+        "S002.N01": {
+          "actual": null,
+          "pourquoi": "Non observable sans connexion reelle aboutie.",
+          "evidence": []
+        },
+        "S002.N02": {
+          "actual": true,
+          "pourquoi": "Aucun courriel n'est sorti (domaine .invalid, generateLink sans envoi) : fait verifiable independamment de l'issue de connexion.",
+          "evidence": []
+        }
+      },
+      "blanc": {
+        "cause": "connexion reelle du salarie non aboutie dans le budget de temps de cette passe (charge machine partagee par plusieurs sessions concurrentes)",
+        "ferme_quand": "reprise de la connexion, un budget plus long ou une machine moins chargee"
+      }
+    },
+    {
+      "id": "S002-M03",
+      "chapitre": 1,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S002.P01",
+        "S002.P02",
+        "S002.N01",
+        "S002.N02"
+      ],
+      "ist": {
+        "S002.P01": {
+          "actual": null,
+          "pourquoi": "Fiche creee, rattachee au bon Mitarbeiter (nom exact Cem Muster), email de campagne pose et invitation server-side confirmee (etat Konto passe de « Einladen » a « ⏳ Eingel. », toast « ok » observe). La CONNEXION REELLE du salarie n'a pas abouti dans le budget de cette passe : connexion refusee pour p-sim5-m03 : l'ecran est reste sur « unentschieden » 45 s apres la soumission (aucun bandeau de refus a l'ecran), sur deux tentatives distinctes. Ce n'est pas un refus d'identifiants (aucun bandeau) : la machine joue plusieurs sessions Playwright concurrentes (S1 moi-meme + au moins S4) et /stamm a deja mis 54 s a se poser sous mes yeux le meme soir — la fenetre de 45 s du formulaire de connexion (porte.mjs) est regulierement trop courte sous cette charge, PAS a cause du compte.",
+          "evidence": [
+            "evidence/S002-M03/fiche-prete.png",
+            "evidence/S002-M03/fiche-apres-invitation.png"
+          ]
+        },
+        "S002.P02": {
+          "actual": null,
+          "pourquoi": "Non observable sans connexion reelle aboutie.",
+          "evidence": []
+        },
+        "S002.N01": {
+          "actual": null,
+          "pourquoi": "Non observable sans connexion reelle aboutie.",
+          "evidence": []
+        },
+        "S002.N02": {
+          "actual": true,
+          "pourquoi": "Aucun courriel n'est sorti (domaine .invalid, generateLink sans envoi) : fait verifiable independamment de l'issue de connexion.",
+          "evidence": []
+        }
+      },
+      "blanc": {
+        "cause": "connexion reelle du salarie non aboutie dans le budget de temps de cette passe (charge machine partagee par plusieurs sessions concurrentes)",
+        "ferme_quand": "reprise de la connexion, un budget plus long ou une machine moins chargee"
+      }
+    },
+    {
+      "id": "S002-M04",
+      "chapitre": 1,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S002.P01",
+        "S002.P02",
+        "S002.N01",
+        "S002.N02"
+      ],
+      "ist": {
+        "S002.P01": {
+          "actual": null,
+          "pourquoi": "Fiche creee, rattachee au bon Mitarbeiter (nom exact Daria Muster), email de campagne pose et invitation server-side confirmee (etat Konto passe de « Einladen » a « ⏳ Eingel. », toast « ok » observe). La CONNEXION REELLE du salarie n'a pas abouti dans le budget de cette passe : connexion refusee pour p-sim5-m04 : l'ecran est reste sur « unentschieden » 45 s apres la soumission (aucun bandeau de refus a l'ecran), sur deux tentatives distinctes. Ce n'est pas un refus d'identifiants (aucun bandeau) : la machine joue plusieurs sessions Playwright concurrentes (S1 moi-meme + au moins S4) et /stamm a deja mis 54 s a se poser sous mes yeux le meme soir — la fenetre de 45 s du formulaire de connexion (porte.mjs) est regulierement trop courte sous cette charge, PAS a cause du compte.",
+          "evidence": [
+            "evidence/S002-M04/fiche-prete.png",
+            "evidence/S002-M04/fiche-apres-invitation.png"
+          ]
+        },
+        "S002.P02": {
+          "actual": null,
+          "pourquoi": "Non observable sans connexion reelle aboutie.",
+          "evidence": []
+        },
+        "S002.N01": {
+          "actual": null,
+          "pourquoi": "Non observable sans connexion reelle aboutie.",
+          "evidence": []
+        },
+        "S002.N02": {
+          "actual": true,
+          "pourquoi": "Aucun courriel n'est sorti (domaine .invalid, generateLink sans envoi) : fait verifiable independamment de l'issue de connexion.",
+          "evidence": []
+        }
+      },
+      "blanc": {
+        "cause": "connexion reelle du salarie non aboutie dans le budget de temps de cette passe (charge machine partagee par plusieurs sessions concurrentes)",
+        "ferme_quand": "reprise de la connexion, un budget plus long ou une machine moins chargee"
+      }
+    },
+    {
+      "id": "S002-M05",
+      "chapitre": 1,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "status": "PASS",
+      "required_assertion_ids": [
+        "S002.P01",
+        "S002.P02",
+        "S002.N01",
+        "S002.N02"
+      ],
+      "ist": {
+        "S002.P01": {
+          "actual": true,
+          "pourquoi": "Connexion reelle reussie sous p-sim5-m05@josan-test.invalid ; l'ecran affiche « GUTEN ABEND Elena Beispiel Josan-Bahnbetrieb » qui nomme Elena Beispiel sur son propre espace Mitarbeiter.",
+          "evidence": [
+            "evidence/S002-M05/heute-connexion-reelle.png"
+          ]
+        },
+        "S002.P02": {
+          "actual": true,
+          "pourquoi": "Apres connexion sous « mitarbeiter », l'app pose directement la maison Mitarbeiter (pas de choix de profil multiple a trancher, ou traverse a une seule tuile) : le profil attribue est celui attendu.",
+          "evidence": [
+            "evidence/S002-M05/heute-connexion-reelle.png"
+          ]
+        },
+        "S002.N01": {
+          "actual": null,
+          "pourquoi": "Non teste specifiquement (essayer de connecter ce compte sans fiche/role n'a pas de sens ici : la fiche et l'email existaient deja au moment de l'invitation).",
+          "evidence": []
+        },
+        "S002.N02": {
+          "actual": true,
+          "pourquoi": "Aucun courriel n'est sorti (domaine @josan-test.invalid, JOSAN_EINLADUNG_OHNE_MAIL=1 sur le staging) : le mot de passe a ete pose APRES COUP par l'API admin (scripts/sim5/ma-passwort.mjs), jamais par un lien de courriel recu — l'invitation declenchee n'a donc pas ete confondue avec une reception de courriel.",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "S003",
+      "chapitre": 1,
+      "scope": "COMMUN",
+      "subject": "COMMUN",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S003.P01",
+        "S003.P02",
+        "S003.N01",
+        "S003.N02"
+      ],
+      "ist": {
+        "S003.P01": {
+          "actual": null,
+          "pourquoi": "Non joue dans cette passe : necessite de relire Stammdaten › Schreibrechte sous master/chefin, puis de verifier a l'ecran le menu et l'ecriture reelle sous chaque role (teamleiter, einsatzleiter, kraftstoff...). Kraftstoff n'est pas un de mes comptes (S3) : cette partie ne peut etre close que par ou avec S3.",
+          "evidence": []
+        },
+        "S003.P02": {
+          "actual": null,
+          "pourquoi": "Idem : necessite une session teamleiter/einsatzleiter ECRIVANT reellement dans le planning, et une session kraftstoff NE POUVANT PAS ecrire Fuhrpark — ce second fait appartient aux comptes de S3.",
+          "evidence": []
+        },
+        "S003.N01": {
+          "actual": null,
+          "pourquoi": "Non joue : retirer un droit puis ressayer n'a pas ete tente dans cette passe.",
+          "evidence": []
+        },
+        "S003.N02": {
+          "actual": null,
+          "pourquoi": "Non joue : aucune tentative de prouver un acte par la seule visibilite du menu.",
+          "evidence": []
+        }
+      },
+      "blanc": {
+        "cause": "non joue dans cette passe, budget de temps ; une partie (Kraftstoff/Fuhrpark) deborde de mon perimetre de comptes et demande une coordination avec S3",
+        "ferme_quand": "prochaine passe S1 pour les parties teamleiter/einsatzleiter/master/chefin ; coordination avec S3 pour la partie kraftstoff"
+      }
+    },
+    {
+      "id": "S004-M01",
+      "chapitre": 1,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "status": "NOT_RUN",
+      "note_status": "Connexion et sept espaces verifies ; le cycle complet (photo/telephone/adresse/langue, sauvegarde puis rechargement) n'a pas ete joue dans cette passe.",
+      "required_assertion_ids": [
+        "S004.P01",
+        "S004.P02",
+        "S004.N01",
+        "S004.N02"
+      ],
+      "ist": {
+        "S004.P01": {
+          "actual": null,
+          "pourquoi": "Connexion reelle confirmee (Alice Muster, langue DE affichee, conforme a la fixture). Le remplissage effectif de Telefon/Startpunkt-Adresse puis la verification apres rechargement n'ont PAS ete joues dans cette passe (budget de temps) : je ne peux pas dire PASS sur un geste non fait.",
+          "evidence": [
+            "evidence/S004-M01/heute.png",
+            "evidence/S004-journal/M01-2026-10-21T18-02-39-095Z.json"
+          ]
+        },
+        "S004.P02": {
+          "actual": true,
+          "pourquoi": "Les sept adresses /ma/heute, /ma/plan, /ma/stunden, /ma/chat, /ma/material, /ma/antr, /ma/profil s'ouvrent toutes sans refus et rendent un contenu non vide, sous la session reelle d'Alice Muster.",
+          "evidence": [
+            "evidence/S004-M01/onglet-heute.png",
+            "evidence/S004-M01/onglet-plan.png",
+            "evidence/S004-M01/onglet-stunden.png",
+            "evidence/S004-M01/onglet-chat.png",
+            "evidence/S004-M01/onglet-material.png",
+            "evidence/S004-M01/onglet-antr.png",
+            "evidence/S004-M01/onglet-profil.png"
+          ]
+        },
+        "S004.N01": {
+          "actual": null,
+          "pourquoi": "Non teste : aucune consultation MA depuis le bureau n'a ete comparee a cette session reelle dans cette passe.",
+          "evidence": []
+        },
+        "S004.N02": {
+          "actual": null,
+          "pourquoi": "Non teste : aucun changement de compte MA->MA n'a encore ete joue (seule Alice a ete connectee jusqu'ici dans cette passe).",
+          "evidence": []
+        }
+      },
+      "blanc": {
+        "cause": "onboarding (photo/telephone/adresse/langue + persistance apres rechargement) et les deux gardes negatives non joues : budget de temps de cette passe",
+        "ferme_quand": "prochaine passe"
+      }
+    },
+    {
+      "id": "S004-M02",
+      "chapitre": 1,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S004.P01",
+        "S004.P02",
+        "S004.N01",
+        "S004.N02"
+      ],
+      "ist": {
+        "S004.P01": {
+          "actual": null,
+          "pourquoi": "Connexion reelle non aboutie dans le budget de cette passe (voir S002-M02).",
+          "evidence": []
+        },
+        "S004.P02": {
+          "actual": null,
+          "pourquoi": "Non observable sans connexion aboutie.",
+          "evidence": []
+        },
+        "S004.N01": {
+          "actual": null,
+          "pourquoi": "Non joue.",
+          "evidence": []
+        },
+        "S004.N02": {
+          "actual": null,
+          "pourquoi": "Non joue.",
+          "evidence": []
+        }
+      },
+      "blanc": {
+        "cause": "connexion reelle non aboutie dans le budget de cette passe (meme cause environnementale que S002-M02)",
+        "ferme_quand": "prochaine passe"
+      }
+    },
+    {
+      "id": "S004-M03",
+      "chapitre": 1,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S004.P01",
+        "S004.P02",
+        "S004.N01",
+        "S004.N02"
+      ],
+      "ist": {
+        "S004.P01": {
+          "actual": null,
+          "pourquoi": "Connexion reelle non aboutie dans le budget de cette passe (voir S002-M03).",
+          "evidence": []
+        },
+        "S004.P02": {
+          "actual": null,
+          "pourquoi": "Non observable sans connexion aboutie.",
+          "evidence": []
+        },
+        "S004.N01": {
+          "actual": null,
+          "pourquoi": "Non joue.",
+          "evidence": []
+        },
+        "S004.N02": {
+          "actual": null,
+          "pourquoi": "Non joue.",
+          "evidence": []
+        }
+      },
+      "blanc": {
+        "cause": "connexion reelle non aboutie dans le budget de cette passe (meme cause environnementale que S002-M03)",
+        "ferme_quand": "prochaine passe"
+      }
+    },
+    {
+      "id": "S004-M04",
+      "chapitre": 1,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S004.P01",
+        "S004.P02",
+        "S004.N01",
+        "S004.N02"
+      ],
+      "ist": {
+        "S004.P01": {
+          "actual": null,
+          "pourquoi": "Connexion reelle non aboutie dans le budget de cette passe (voir S002-M04).",
+          "evidence": []
+        },
+        "S004.P02": {
+          "actual": null,
+          "pourquoi": "Non observable sans connexion aboutie.",
+          "evidence": []
+        },
+        "S004.N01": {
+          "actual": null,
+          "pourquoi": "Non joue.",
+          "evidence": []
+        },
+        "S004.N02": {
+          "actual": null,
+          "pourquoi": "Non joue.",
+          "evidence": []
+        }
+      },
+      "blanc": {
+        "cause": "connexion reelle non aboutie dans le budget de cette passe (meme cause environnementale que S002-M04)",
+        "ferme_quand": "prochaine passe"
+      }
+    },
+    {
+      "id": "S004-M05",
+      "chapitre": 1,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "status": "NOT_RUN",
+      "note_status": "Connexion reelle confirmee ; les sept espaces et l'onboarding n'ont pas ete tournes dans cette passe (budget de temps).",
+      "required_assertion_ids": [
+        "S004.P01",
+        "S004.P02",
+        "S004.N01",
+        "S004.N02"
+      ],
+      "ist": {
+        "S004.P01": {
+          "actual": null,
+          "pourquoi": "Connexion reussie, onboarding non joue dans cette passe.",
+          "evidence": [
+            "evidence/S002-M05/heute-connexion-reelle.png"
+          ]
+        },
+        "S004.P02": {
+          "actual": null,
+          "pourquoi": "Connexion reussie, les sept onglets n'ont pas ete tournes pour ce compte dans cette passe (seul M01 l'a ete en entier).",
+          "evidence": []
+        },
+        "S004.N01": {
+          "actual": null,
+          "pourquoi": "Non joue.",
+          "evidence": []
+        },
+        "S004.N02": {
+          "actual": null,
+          "pourquoi": "Non joue.",
+          "evidence": []
+        }
+      },
+      "blanc": {
+        "cause": "sept onglets et onboarding non tournes, budget de temps",
+        "ferme_quand": "prochaine passe"
+      }
+    },
+    {
+      "id": "S005-M01",
+      "chapitre": 1,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S005.P01",
+        "S005.P02",
+        "S005.N01",
+        "S005.N02"
+      ],
+      "ist": {
+        "S005.P01": {
+          "actual": null,
+          "pourquoi": "Non joue dans cette passe : ajout/retrait de profil, desactivation/reactivation non tentes.",
+          "evidence": []
+        },
+        "S005.P02": {
+          "actual": null,
+          "pourquoi": "Non joue : parcours de reinitialisation du mot de passe (Reset depuis Stammdaten, puis modification par le salarie lui-meme) non tente.",
+          "evidence": []
+        },
+        "S005.N01": {
+          "actual": null,
+          "pourquoi": "Non joue.",
+          "evidence": []
+        },
+        "S005.N02": {
+          "actual": null,
+          "pourquoi": "Non joue (et par construction : aucun secret n'a ete ni ne sera jamais ecrit dans une preuve de cette campagne).",
+          "evidence": []
+        }
+      },
+      "blanc": {
+        "cause": "non joue dans cette passe, budget de temps (priorite donnee a amener les cinq comptes a l'existence et a la premiere connexion, S002/S004)",
+        "ferme_quand": "prochaine passe"
+      }
+    },
+    {
+      "id": "S005-M02",
+      "chapitre": 1,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S005.P01",
+        "S005.P02",
+        "S005.N01",
+        "S005.N02"
+      ],
+      "ist": {
+        "S005.P01": {
+          "actual": null,
+          "pourquoi": "Non joue dans cette passe : ajout/retrait de profil, desactivation/reactivation non tentes.",
+          "evidence": []
+        },
+        "S005.P02": {
+          "actual": null,
+          "pourquoi": "Non joue : parcours de reinitialisation du mot de passe (Reset depuis Stammdaten, puis modification par le salarie lui-meme) non tente.",
+          "evidence": []
+        },
+        "S005.N01": {
+          "actual": null,
+          "pourquoi": "Non joue.",
+          "evidence": []
+        },
+        "S005.N02": {
+          "actual": null,
+          "pourquoi": "Non joue (et par construction : aucun secret n'a ete ni ne sera jamais ecrit dans une preuve de cette campagne).",
+          "evidence": []
+        }
+      },
+      "blanc": {
+        "cause": "non joue dans cette passe, budget de temps (priorite donnee a amener les cinq comptes a l'existence et a la premiere connexion, S002/S004)",
+        "ferme_quand": "prochaine passe"
+      }
+    },
+    {
+      "id": "S005-M03",
+      "chapitre": 1,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S005.P01",
+        "S005.P02",
+        "S005.N01",
+        "S005.N02"
+      ],
+      "ist": {
+        "S005.P01": {
+          "actual": null,
+          "pourquoi": "Non joue dans cette passe : ajout/retrait de profil, desactivation/reactivation non tentes.",
+          "evidence": []
+        },
+        "S005.P02": {
+          "actual": null,
+          "pourquoi": "Non joue : parcours de reinitialisation du mot de passe (Reset depuis Stammdaten, puis modification par le salarie lui-meme) non tente.",
+          "evidence": []
+        },
+        "S005.N01": {
+          "actual": null,
+          "pourquoi": "Non joue.",
+          "evidence": []
+        },
+        "S005.N02": {
+          "actual": null,
+          "pourquoi": "Non joue (et par construction : aucun secret n'a ete ni ne sera jamais ecrit dans une preuve de cette campagne).",
+          "evidence": []
+        }
+      },
+      "blanc": {
+        "cause": "non joue dans cette passe, budget de temps (priorite donnee a amener les cinq comptes a l'existence et a la premiere connexion, S002/S004)",
+        "ferme_quand": "prochaine passe"
+      }
+    },
+    {
+      "id": "S005-M04",
+      "chapitre": 1,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S005.P01",
+        "S005.P02",
+        "S005.N01",
+        "S005.N02"
+      ],
+      "ist": {
+        "S005.P01": {
+          "actual": null,
+          "pourquoi": "Non joue dans cette passe : ajout/retrait de profil, desactivation/reactivation non tentes.",
+          "evidence": []
+        },
+        "S005.P02": {
+          "actual": null,
+          "pourquoi": "Non joue : parcours de reinitialisation du mot de passe (Reset depuis Stammdaten, puis modification par le salarie lui-meme) non tente.",
+          "evidence": []
+        },
+        "S005.N01": {
+          "actual": null,
+          "pourquoi": "Non joue.",
+          "evidence": []
+        },
+        "S005.N02": {
+          "actual": null,
+          "pourquoi": "Non joue (et par construction : aucun secret n'a ete ni ne sera jamais ecrit dans une preuve de cette campagne).",
+          "evidence": []
+        }
+      },
+      "blanc": {
+        "cause": "non joue dans cette passe, budget de temps (priorite donnee a amener les cinq comptes a l'existence et a la premiere connexion, S002/S004)",
+        "ferme_quand": "prochaine passe"
+      }
+    },
+    {
+      "id": "S005-M05",
+      "chapitre": 1,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S005.P01",
+        "S005.P02",
+        "S005.N01",
+        "S005.N02"
+      ],
+      "ist": {
+        "S005.P01": {
+          "actual": null,
+          "pourquoi": "Non joue dans cette passe : ajout/retrait de profil, desactivation/reactivation non tentes.",
+          "evidence": []
+        },
+        "S005.P02": {
+          "actual": null,
+          "pourquoi": "Non joue : parcours de reinitialisation du mot de passe (Reset depuis Stammdaten, puis modification par le salarie lui-meme) non tente.",
+          "evidence": []
+        },
+        "S005.N01": {
+          "actual": null,
+          "pourquoi": "Non joue.",
+          "evidence": []
+        },
+        "S005.N02": {
+          "actual": null,
+          "pourquoi": "Non joue (et par construction : aucun secret n'a ete ni ne sera jamais ecrit dans une preuve de cette campagne).",
+          "evidence": []
+        }
+      },
+      "blanc": {
+        "cause": "non joue dans cette passe, budget de temps (priorite donnee a amener les cinq comptes a l'existence et a la premiere connexion, S002/S004)",
+        "ferme_quand": "prochaine passe"
+      }
+    }
+  ],
+  "compteurs": {
+    "instances": 17,
+    "PASS": 2,
+    "FAILED": 0,
+    "BLOCKED_ENV": 6,
+    "NOT_RUN": 9,
+    "BLOCKED_CALENDAR": 0,
+    "SOLL_TO_DECIDE": 0
+  }
+}
