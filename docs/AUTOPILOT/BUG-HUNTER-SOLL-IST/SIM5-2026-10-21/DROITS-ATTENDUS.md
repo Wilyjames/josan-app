@@ -1,0 +1,645 @@
+# DROITS-ATTENDUS — le Soll des 80 contrôles profil × salarié
+
+Écrit par **S3** (ligne « droits », `sim5/mesure-s3`), 21.10.2026, avant toute
+mesure à l'écran — conformément à `PERIMETRES-SIM5.md` § « première tâche de
+chacun ». Source : le CODE (`src/lib/roles.js`, les droits serveur sous
+`supabase/migrations/`) et `docs/ANFORDERUNGEN-WORTLAUT.md`. La relecture sur
+le staging en lecture seule (surcharges réellement réglées) est **BLOCKED_ENV**
+— voir § « Ce que je n'ai pas pu vérifier » en fin de document : ce Soll est
+donc construit sur le CODE et la DOCTRINE, pas encore confirmé contre l'état
+vivant du réglage `app:stammdaten → schreibrechte`.
+
+Ce document ne tranche aucune règle d'argent ou de droit : il **lit** ce que
+le code et le Wortlaut disent déjà, avec `fichier:ligne`. Toute contradiction
+que j'ai trouvée est rendue en `SOLL_TO_DECIDE`, jamais résolue de mon propre
+chef.
+
+---
+
+## 0. Comment lire ce document
+
+Josan empile **quatre couches** de droits, et les 80 contrôles vivent à cheval
+sur les quatre. Un contrôle qui ne regarde que l'écran (couche 1) peut
+« PASSER » alors que la couche 3 (réseau) laisse passer une écriture ou une
+lecture que personne n'a demandée à l'écran — et réciproquement, la couche 3
+peut refuser plus FINEMENT que l'écran ne le montre. Je les nomme ainsi tout
+au long du document :
+
+1. **MENU (écran, lecture)** — `DISPO_ALLOW` (`src/lib/roles.js:198-551`) :
+   quels écrans (`view`) un profil peut OUVRIR. `istProfil`/`ansichtenVon`
+   (`roles.js:564,570`) et `go()` (légcy `App.jsx`) filtrent dessus. **Ce n'est
+   pas une frontière** — c'est un inventaire d'écran, démontré faux comme
+   garde par le TEST 2 du 13.08 (cf. couche 3).
+2. **PORTE (écran, écriture)** — `SCHREIB_BEREICHE` (`roles.js:1095-1752`),
+   jugée par `darfSchreiben(bereich, drole, overrides)` (`roles.js:1847`) via
+   `torwache.js` devant chaque magasin. **Client-side**, réglable par la
+   Direction (Stammdaten → Schreibrechte), mais **inopérante par un autre
+   chemin que l'écran** (réseau direct, rejeu) — sauf là où la couche 3 la
+   recopie.
+3. **RÉSEAU (serveur, RLS)** — deux mécanismes distincts, et c'est le piège
+   le plus payé de cette maison :
+   - des **permissions nommées** (`role_permissions` + `authorize()`,
+     `supabase/migrations/20260717000002_tables_kern.sql:28-66`), posées une
+     à une, domaine par domaine, à mesure qu'un défaut était trouvé ;
+   - une **matrice générale d'écriture** (`app_state_schreibmatrix` +
+     `app_state_bereich_standard`, posée par
+     `20261016090000_bugs947_001_app_state_rechte_serverseitig.sql`) qui
+     recopie `SCHREIB_BEREICHE` au niveau de la base, mais **seulement pour
+     33 domaines et 65 clés** du KV `app_state` — pas pour tout.
+   - Pour tout le reste — toute clé que ni l'une ni l'autre ne nomme — le
+     prédicat retombe sur `else true` : **lisible et/ou écrivable par
+     N'IMPORTE QUEL COMPTE CONNECTÉ**, quel que soit son profil. C'est la
+     clause « PUBLIC » du § 1 ci-dessous.
+4. **TABLE DÉDIÉE (serveur, RLS par table)** — les domaines sortis du blob KV
+   vers leur propre table (`projekte`, `nachtraege`, `statistik_*`,
+   `dokumentationen`, `berichte`, `ziele`, `monatsabschluesse`, `bareme`,
+   `zeitbefunde`, …) : RLS normale, par `authorize('<permission>')`, posée
+   table par table dans les migrations de septembre (`2026091*`). **C'est la
+   couche la plus sûre** : elle ne connaît ni « else true » ni la clé brute,
+   elle juge la ligne avec sa propre permission.
+
+**Conséquence pour les 80 contrôles** : « l'accès interdit est refusé sans
+mutation » (consigne CONSIGNES-SIM5 § générique) doit se lire À LA COUCHE QUI
+COMPTE pour l'acte testé. Pour un acte sur une table dédiée (couche 4) ou sur
+une clé armée de permission nommée (couche 3a), un refus réseau est
+observable et attendu. Pour un acte sur une clé qui ne retombe que sur la
+matrice générale (couche 3b) ou, pire, sur le « else true » (aucune couche 3),
+**le seul refus observable aujourd'hui est celui de l'ÉCRAN** — et je dois le
+dire ainsi dans `ist`, jamais prétendre une garde réseau qui n'existe pas.
+
+---
+
+## 1. Les deux pièges déjà payés (nommés par RUN.md/CONSIGNES), vérifiés dans le code d'aujourd'hui
+
+### 1.1 Le piège « PUBLIC » — retirer un rôle nommé ne ferme rien venu d'ailleurs
+
+`app_state_lesbar` et `app_state_schreibbar` (fonctions SQL, dernière
+définition `20261016091000_...sql:111-131` pour la lecture et
+`20261016090000_...sql:665-684` pour l'écriture) sont des **CASE** : chaque
+branche nommée (paie, personnel, taux, coûts de personnel, clés sensibles
+armées) est testée en premier, et **seule la dernière branche, `else`, ferme
+la liste**. Cette branche vaut aujourd'hui :
+
+- en lecture : `true` — tout compte **authentifié** (pas forcément le bon
+  profil) lit la clé ;
+- en écriture : `app_state_lesbar(p_key)` d'abord (si la clé est hors de la
+  matrice `app_state_schreibmatrix`), donc potentiellement le même `true`.
+
+**Ce que cela veut dire pour un correcteur (Opus) qui « retire un droit »** :
+retirer `'kraftstoff'` de `role_permissions` pour une permission, ou retirer
+`kraftstoff` de la liste standard d'un domaine `SCHREIB_BEREICHE`, ne ferme
+**que ce que cette permission ou ce domaine gouvernait**. Si la clé réelle que
+l'écran lit ou écrit n'est couverte NI par une permission nommée NI par
+`app_state_schreibmatrix`, le retrait ne change RIEN au réseau — seul l'écran
+cesse de proposer le bouton. Un test qui vérifierait uniquement « le bouton a
+disparu » **ne prouve pas X02/X03** : il faut taper la porte réseau
+directement (ou observer qu'aucune autre voie n'écrit la clé) pour conclure.
+
+**État mesuré, au 21.10.2026, des clés déjà nommées contre le `else true`** —
+cf. `20261009150000_lohnkosten_ohne_die_ganze_paie.sql` (lecture) et
+`20261016090000_...sql` (écriture, 33 domaines / 65 clés) :
+- fermées (permission nommée) : `state:lohn*` (sauf les deux ci-dessous),
+  `state:lohnsaetze` (`lohnsatz.select`), `state:lohnkosten` (`lohn.select`
+  OU `personalkosten.select`), `state:personalakte` (`personal.select`,
+  **désarmé**, voir § 1.3).
+- fermées (matrice générale, 33 domaines) : voir le tableau
+  `app_state_bereich_standard` (`20261016090000_...sql:221-392`) — couvre
+  entre autres `plan`, `kraftstoff`, `kosten`, `projekte`, `dateien`,
+  `dokumentation`, `tankbeleg_zuordnung`, `unterkunft`, `fahrgemeinschaft`.
+- **restent sur `else true`, nommément** (`20261016090000_...sql:34-39,
+  100-115`) : les 7 clés historiques de `src/legacy/App.jsx`
+  (`state:anwesen`, `state:brett`, `state:brettack`, `state:wa`,
+  `state:conf`, `state:conf2`, `state:hinweise`, plus `state:durchfuehrung`
+  qui N'EST gardée QUE pour la clé de paie `durchfuehrung`-lohn, pas pour le
+  domaine lu ici) et 15 clés nommées (dont `state:dokumente`,
+  `state:fuhrpark`, `state:material`, `state:unterkunft` pour certains
+  gestes, `state:notation`, `state:chatindex`, `state:koordination`…) — déjà
+  **inventoriées** dans `docs/AUTOPILOT/BUGS-947/RAPPORT-L15.md`. **Ce ne
+  sont PAS des écarts à redécouvrir** : un contrôle qui tombe sur l'une de
+  ces clés et constate une écriture réseau non gardée doit citer ce rapport,
+  pas ouvrir un nouvel `ABW`.
+
+### 1.2 Le piège du zéro muet — `rateFor` et la marge fausse (CORRIGÉ, à surveiller en non-régression)
+
+Historique exact, lu dans `supabase/migrations/20260913160000_...sql` : le
+13.09.2026, le même jour, le même monde, l'écran « Rentabilität je Baustelle »
+rendait `Lohn 88 131,80 €` au master et `Lohn 0,00 €` au statistiker, parce que
+`rateFor` (`src/lib/lohn.js:994`) ouvre sur
+`const l=sd.loehne?.[maId]; if(!l) return 0;` — **sans distinguer** « ce
+salarié n'a pas de barème » de « je n'ai pas reçu `loehne` parce que mon
+profil n'a pas le droit de la lire ». Le `?.` avale l'absence sans un mot : un
+**zéro calculé** remplaçait un **refus de lire**, et la marge affichée au
+statistiker était fausse des deux tiers (30,89 % de marge réelle contre 77 %
+lus).
+
+**Correction posée, en deux temps** : `lohn.select` donné au statistiker et au
+projektmanager le 13.09, puis **resserré** le 09.10
+(`20261009150000_lohnkosten_ohne_die_ganze_paie.sql`) en `personalkosten.select`
+— une permission étroite qui n'ouvre QUE `state:lohnkosten` (des sommes par
+chantier et par période, « jamais un nom, jamais un taux, jamais une heure,
+jamais un homme »), parce que `lohn.select` ouvrait aussi les bulletins et le
+Büro par la même porte (« ce que l'écran cache, le réseau le cache aussi »,
+doctrine Q15). **État actuel (confirmé par le code)** : `statistiker` et
+`projektmanager` lisent `state:lohnkosten` (coût du travail PAR CHANTIER,
+agrégé) et ne lisent NI `state:lohn` NI `state:lohnsaetze` (les barèmes, qui
+restent à `administrator`, `geschaeftsfuehrung`, `lohn`).
+
+**Ce que je dois mesurer, précisément, aux contrôles `DEP-statistiker-M0x` et
+`DEP-projektmanager-M0x` qui touchent Rentabilität/Kosten-Zuordnung** :
+1. que la marge affichée à ces deux profils soit la VRAIE marge (coût du
+   travail ≠ 0) — la régression du 13.09, si elle revenait, se verrait là ;
+2. qu'aucun des deux ne puisse, par aucun écran, faire apparaître un taux
+   horaire individuel ou un nom relié à un montant de paie — si un écran y
+   parvient, c'est un écart `bloquant: true` (fuite d'une donnée protégée) ;
+3. que l'ABSENCE de `lohn`/`lohnauto`/`lohnsaetze` dans leur menu
+   (`DISPO_ALLOW`, § 3) soit lue comme **absence voulue**, jamais comme un
+   refus à documenter : ces deux profils n'ont **jamais eu** ces vues, ce
+   n'est pas un retrait à contre-épreuve.
+
+### 1.3 Les clés sensibles encore désarmées — `app:stammdaten` et `state:finanzen`
+
+**Fait central pour TOUS les 16 profils**, posé par
+`20261016091000_bugs947_t2_app_state_lesen_sensible_schluessel.sql`, et
+**vrai au 21.10.2026** (vérifié dans le SQL : `scharf` vaut `false` pour les
+deux lignes de `app_state_lesematrix`, lignes 76-82) :
+
+- `app:stammdaten` — qui porte À LA FOIS la fiche personnelle de chaque
+  salarié (`pin`, `tel`, `notfall*`) ET la configuration de la maison
+  (`funktionen`, `schreibrechte`, `kunden`, `preis`) — est lisible
+  **intégralement, par tout compte connecté, par la porte REST**, quel que
+  soit son profil. La migration le dit : « la RLS juge la LIGNE, pas le
+  champ » ; fermer la clé casserait `schreibrechte` pour tout le monde en même
+  temps que `pin`. La correction réelle (scinder la clé) est **hors de mon
+  périmètre** (routée à la coordination, `RAPPORT-L15.md`).
+- `state:finanzen` (recettes saisies à la main) est dans le même état,
+  « désarmée en attendant la mesure des quatre écrans qui la lisent ».
+
+**Conséquence directe pour les 80 contrôles et pour X02** : un contrôle qui
+vérifierait « mon profil (p. ex. kraftstoff) ne peut PAS lire le PIN ou le
+téléphone d'Alice Muster par le réseau » **échouera aujourd'hui pour les 16
+profils sans exception**, y compris master. **Ce n'est pas un écart neuf** —
+c'est l'état exprès, documenté, « désarmé par mesure de prudence », en
+attente de la scission de la clé. Je ne dois ni le déclarer `FAILED` comme
+une découverte, ni le taire : je le constate à l'écran UNIQUEMENT (couche 1 —
+est-ce que l'ÉCRAN du mauvais profil montre le PIN/tel d'un salarié ? — c'est
+elle, et seulement elle, la garde qui existe aujourd'hui), je cite cette
+migration et `RAPPORT-L15.md`, et je n'ouvre pas de ticket réseau pour ce
+point précis sauf si l'ÉCRAN lui-même le montre (ce qui serait un vrai écart,
+cette fois `bloquant: true`, parce qu'alors MÊME la couche 1 aurait cédé).
+
+---
+
+## 2. Qui peut changer un droit, et ce qui reste indécochable (nuance pour X03)
+
+`DARF_RECHTE_AENDERN = ["master","chefin","teamleiter"]` (`roles.js:1754`),
+via l'écran Stammdaten → Schreibrechte. Deux garde-fous, et un **seul** est
+une garantie dure :
+
+- **`master` ne peut JAMAIS être retiré de la liste effective d'un domaine** :
+  `schreibRollen` (`roles.js:1798-1844`) le réinjecte à la fin, ligne 1843,
+  **quelle que soit la surcharge stockée**. C'est une garantie de CALCUL, pas
+  seulement de saisie.
+- **`chefin`/`teamleiter` (là où le standard les porte déjà) ne peuvent pas
+  être retirés PAR L'ÉCRAN DE SAISIE** (`schreibRechteFehler`,
+  `roles.js:1888-1897`, via `unentziehbar`, `roles.js:1882-1886`) — **mais
+  cette garantie est SEULEMENT à l'entrée**. Si une surcharge qui les exclut
+  existe déjà dans le magasin (héritée, ou écrite hors de l'écran validé),
+  `schreibRollen` l'applique **telle quelle** : le commentaire du code
+  (`roles.js:1815-1843`, « BUGS-947 · S078-6 ») l'assume explicitement comme
+  un choix à deux étages, pas un oubli.
+
+**Pour X03 (LIVE RIGHT REMOVED) sur mes trois profils** : aucun des trois
+(`projektmanager`, `statistiker`, `kraftstoff`) n'appartient à
+`DARF_RECHTE_AENDERN`, donc AUCUN domaine où l'un des trois figure n'est
+« indécochable » pour lui — un retrait à l'écran Stammdaten doit toujours
+fonctionner pour eux, et c'est le terrain correct pour X03. Candidats déjà
+identifiés dans `SCHREIB_BEREICHE` (`roles.js`) :
+- `kraftstoff` → domaine `kraftstoff` (`roles.js:1255`, écran Kraftstoff) ou
+  `tankbeleg_zuordnung` (`roles.js:1304`) ;
+- `statistiker` → domaine `kosten` (`roles.js:1374`, Kosten-Zuordnung) ou
+  `entscheidung_vorschlag` (`roles.js:1403`) ;
+- `projektmanager` → domaine `nachtrag` (`roles.js:1139`, table dédiée
+  `nachtraege`, RLS par `nachtrag.write` —
+  `20260912220000_...sql:1117-1120,1240-1259` — **couche 4**, le terrain le
+  plus propre pour X03 puisque le refus y est un vrai refus PostgREST, pas un
+  simple repli `else true`).
+
+---
+
+## 3. Les seize profils — ce qu'ils doivent pouvoir, ce qu'ils ne doivent pas
+
+Pour chaque profil : les VUES (couche 1, `DISPO_ALLOW`), les DOMAINES
+D'ÉCRITURE où il figure (couche 2, `SCHREIB_BEREICHE`), ce que le réseau
+confirme ou pas (couches 3/4), et les exclusions nommément décidées (pour ne
+jamais les confondre avec un refus à corriger).
+
+### 3.1 — 3.3 Mes trois profils (mesurés à l'écran par S3)
+
+#### `projektmanager` — Projektmanager 📐 (mes comptes : `p-rolle-projektmanager`)
+
+- **Vue d'atterrissage** : `projekte` (`roles.js:359`, en tête de liste —
+  `allow[0]`, cf. `startAnsicht`, `roles.js:650`).
+- **Menu complet** (`DISPO_ALLOW.projektmanager`, `roles.js:359`) :
+  `projekte`, puis `STATS_BASE` (`plan` LECTURE SEULE, `quartal`, `bilanz`,
+  `monat`, `postfach`, `datencenter`, `dokumentation`, `abweichungen`,
+  `assistent`), `rentab`, `msgs`, `todos`, `konto`, `showroom`.
+  **DOIT POUVOIR** : voir les projets (Kunde/Projekt-Nr/A-Nummer), le budget
+  et le Soll/Ist par KW/mois/année, Soll clause `[→ (108)]`
+  (`docs/ANFORDERUNGEN-WORTLAUT.md:1552-1572`) ; détecter et déposer un
+  Nachtrag ; voir la Rentabilität (coût du travail agrégé par chantier
+  seulement, § 1.2).
+  **NE DOIT PAS** : voir un barème individuel ni une fiche de paie
+  (`lohn`, `lohnauto`, `lohnmonat`, `loehne`, `lohnsaetze` — absents de sa
+  vue et de ses permissions serveur) ; voir `stamm`, `diagnose` (réservés) ;
+  **trancher** un Nachtrag (`nachtrag_entscheiden`, `roles.js:1140`, master +
+  chefin seuls) — il **dépose**, il ne décide pas (`nachtrag.write` sans
+  `nachtrag.entscheiden`, migration citée § 2) ; écrire la Kosten-Zuordnung
+  (`kosten`, `roles.js:1374`, absent) ; écrire sur le plan au-delà de la
+  colonne qui lui serait propre (il n'en a pas — `plan` est lecture seule pour
+  lui, `DISPO_PLAN_SCHREIBT`, `roles.js:922`, ne le nomme pas) ; écrire à un
+  salarié en privé (`CHAT_ABTEILUNGEN`, `src/modules/chat/logic.js:543-554`,
+  l'EXCLUT nommément — clause 203, `docs/ANFORDERUNGEN-WORTLAUT.md:4584-4597` :
+  « statistiker, teamleiter, projektmanager n'ont pas de lien direct avec les
+  Mitarbeiter ») — seul le fil « Abteilung » générique (`msgs`) lui reste.
+- **Bilanz** : socle seul, SANS le bloc 04 (argent) —
+  `BILANZ_SECS.projektmanager = [...BILANZ_SOCKEL]` (`roles.js:990`, sans
+  `"04"`).
+- **Permissions serveur confirmées** (`role_permissions`, consolidées) :
+  `plan.select`, `mitarbeiter.select`, `rentabilitaet.select`
+  (`20260903090000_q13...sql:109-113`), `projekte.select`, `projekte.write`,
+  `nachtrag.write`, `katalog.write`, `dokumentation.write`,
+  `dokumentation.select` (`20260912220000_...sql:1113-1143`),
+  `personalkosten.select` (`20261009150000_...sql:40-41` — PAS `lohn.select`,
+  retiré le même jour). **Absence confirmée** : `lohnsatz.select`,
+  `personal.select`, `lohn.select`.
+- **Écriture (couche 2/4)** : `nachtrag` (`roles.js:1139`), `anschlaege`
+  (`roles.js:1372-1373`, Schwarzes Brett — S92, Lena publie un Anschlag),
+  `dokumentation` (`roles.js:1504-1507`), `akte`, `dokument-senden`,
+  `nichtkonformitaet_melden`, `nachrichten`, `koordination`, `meldungen`,
+  `lesequittung` (ces six, `ALLE_PROFILE`).
+
+#### `statistiker` — Statistiker 📊 (mes comptes : `p-rolle-statistiker`)
+
+- **Menu** (`DISPO_ALLOW.statistiker`, `roles.js:298`) : `STATS_BASE`,
+  `rentab`, `statzuord`, `statkosten`, `defizit`, `projekte`, `finanzen`,
+  `msgs`, `todos`, `konto`, `showroom`.
+  **DOIT POUVOIR** : consolider TOUS les coûts qui remontent
+  (Lohn/Kraftstoff/Material/kosten_positionen) avec proposition de
+  Zuordnung ; calculer la rentabilité par chantier (y compris le coût du
+  travail, § 1.2) ; analyser les chantiers déficitaires ; lire la Rechnung et
+  en accepter/modifier le Leistungszeitraum vorschlagé
+  (`docs/ANFORDERUNGEN-WORTLAUT.md:173`) ; **proposer** une Entscheidung,
+  **corriger sa propre proposition** tant qu'elle est au statut
+  « Vorgeschlagen » (`entscheidung_vorschlag`, `roles.js:1403-1404`).
+  **NE DOIT PAS** : **trancher** une Entscheidung (`statusSetzen`,
+  `wirkungErfassen`, la commande `entscheidungUmsetzen` restent sous
+  `entscheidung`, `roles.js:1375`, dont il est absent) ; voir un barème ou une
+  fiche de paie individuelle (mêmes exclusions que `projektmanager`,
+  § 1.2) ; écrire à un salarié en privé (clause 203, même exclusion que
+  `projektmanager`, `src/modules/chat/logic.js:538`).
+- **Bilanz** : **les NEUF blocs, bloc 04 (argent) COMPRIS** —
+  `BILANZ_SECS.statistiker = ["01".."09"]` (`roles.js:970`) — seul profil
+  hors master/chefin/teamleiter à voir ce bloc à la Bilanz, cohérent avec son
+  métier de consolidation des coûts.
+- **Permissions serveur confirmées** : `plan.select`, `mitarbeiter.select`,
+  `material.select`, `kraftstoff.select`, `fuhrpark.select`, `ln.select`,
+  `schulungen.select`, `kosten.select`, `kosten.write`, `kosten.zuordnen`,
+  `rentabilitaet.select`, `chat.archiv.select`
+  (`20260718990000_seed_config.sql`), `unterkunft.select`,
+  `fahrgemeinschaft.select` (`20260912190000_...sql`),
+  `durchfuehrung.select` (`20260912150000_...sql`), `psa.select`
+  (`20260912210000_...sql`), `projekte.select`, `statistik.select`,
+  `statistik.write`, `dokumentation.write`, `dokumentation.select`,
+  `abschluss.select` (`20260912220000_...sql`), `zeitbefund.select`
+  (`20260929011000_...sql`), `personalkosten.select`
+  (`20261009150000_...sql`). **Absence confirmée** : `lohnsatz.select`,
+  `personal.select`, `lohn.select` (retiré le 09.10).
+- **Écriture (couche 2/4)** : `kosten` (`roles.js:1374`, Kosten-Zuordnung —
+  SEUL profil métier avec master/chefin), `entscheidung_vorschlag`
+  (`roles.js:1403-1404`), `projekte` (`roles.js:1574-1575`), `dokumentation`,
+  `akte`, `dokument-senden`, `nichtkonformitaet_melden`, `nachrichten`,
+  `koordination`, `meldungen`, `lesequittung`.
+
+#### `kraftstoff` — Kraftstoff ⛽ (mes comptes : `p-rolle-kraftstoff`)
+
+- **Menu** (`DISPO_ALLOW.kraftstoff`, `roles.js:321`) : les onze écrans `fz*`
+  **EN LECTURE SEULE** (`fzliste`, `fzzuord`, `fzprotokoll`, `fzpostfach`,
+  `fzfuehrerschein`, `fzadac`, `fzwartung`, `fzereignis`, `fzfahrten`,
+  `fzversicherung`, `fzkosten` — Wortlaut, décision ② citée `roles.js:304-320`
+  : « le kraftstoff manager doit avoir COMPLÈTEMENT ACCÈS au Fuhrpark EN MODE
+  LESEN UNIQUEMENT »), `STATS_BASE`, `fuel` (SON domaine, en écriture),
+  `msgs`, `todos`, `konto`, `showroom`.
+  **DOIT POUVOIR** : gérer les demandes de carburant, les paiements
+  consignés, les reçus, les soldes et affectations par personne (contrat du
+  profil, `02-SOLL-144-ETAPES.json`) ; **poser** une Zuordnung de Tankbeleg à
+  un chantier (`tankbeleg_zuordnung`, `roles.js:1255-1304`, décision du
+  24.09 : « ouvrir la porte, pas retirer les boutons ») ; écrire à un
+  salarié en DIRECT (seul profil de mes trois à l'avoir —
+  `CHAT_ABTEILUNGEN`, `src/modules/chat/logic.js:546`, fil
+  `a_kraftstoff_<nom>`).
+  **NE DOIT PAS** : écrire sur le Fuhrpark (véhicules, TÜV, affectation —
+  `fuhrpark`, `roles.js:1071`, master/chefin/fuhrpark seuls ; voir ≠
+  modifier) ; écrire sur Material (`MATERIAL_SCHREIBT`, `roles.js:930`,
+  absent) ; traiter TOUTE la famille LN (accepter, refuser, reprendre un
+  Nachweis — `ln`, `roles.js:1159`, absent) — **seulement** poser/défaire une
+  Zuordnung Tankbeleg↔chantier, pas le reste ; écrire au Schwarzes Brett
+  (`anschlaege`, `roles.js:1372-1373`, absent de la liste) — décision
+  nommée, « la Geschäftsführung peut l'ajouter d'un clic », pas un oubli à
+  corriger.
+- **Bilanz** : socle + bloc 04 (argent) — `BILANZ_SECS.kraftstoff =
+  [...BILANZ_SOCKEL,"04"]` (`roles.js:985`) — cohérent, c'est SON métier.
+- **Permissions serveur confirmées** : `material.select`,
+  `kraftstoff.select`, `kraftstoff.bearbeiten`, `fuhrpark.select`,
+  `dateien.select`, `mitarbeiter.select`, `plan.select`, `plan.write`
+  (`20260718990000_seed_config.sql:42` — **à vérifier à l'écran** : la vue
+  `plan` de Kraftstoff n'affiche QUE la colonne « mit Auto », donc ce
+  `plan.write` serveur doit rester borné par la couche 1 ; si un autre champ
+  du plan s'avère écrivable par ce chemin pour kraftstoff, c'est un écart),
+  `dateien.write` (`20260912200000_...sql`), `mitteilungen.select/write`,
+  `interne_post.write` (`20260912200000_...sql`), `dokumentation.write`,
+  `dokumentation.select` (`20260912220000_...sql`). **Absence confirmée** :
+  `lohn.select`, `lohnsatz.select`, `personal.select`, `rentabilitaet.select`,
+  `kosten.*`.
+  **Point à vérifier, pas déjà tranché (`SOLL_TO_DECIDE` potentiel, faible
+  gravité)** : `material.select` est accordé côté serveur
+  (`20260718990000_seed_config.sql:135`) alors que `material` n'apparaît pas
+  dans `DISPO_ALLOW.kraftstoff` (pas d'écran Material pour ce profil). Soit
+  cette permission sert ailleurs (ex. croisement dans l'écran Kraftstoff pour
+  nommer un article), soit c'est un résidu. Je le note, je ne le corrige pas
+  (hors périmètre S3), je le mesure si un contrôle le traverse.
+- **Écriture (couche 2/4)** : `kraftstoff` (`roles.js:1255`, master/chefin/
+  kraftstoff), `tankbeleg_zuordnung` (`roles.js:1304`, master/chefin/lnb/
+  kraftstoff), `dateien` (`roles.js:1338-1339`), `dokumentation`, `akte`,
+  `dokument-senden`, `nichtkonformitaet_melden`, `nachrichten`,
+  `koordination`, `meldungen`, `lesequittung`.
+
+### 3.4 Les treize autres profils (lecture code, pour que les sept correcteurs s'en servent)
+
+#### `master` — Administrator 👑
+Tous les droits de MENU (`DISPO_ALLOW.master`, `roles.js:222`, la liste la
+plus longue, `entscheidungen` et `diagnose` **exclusifs** à lui avec `chefin`
+pour le premier). `istAdmin("master")===true` (`roles.js:832-833`). Seul
+profil jamais retirable d'un domaine d'écriture (§ 2). **NE DOIT PAS** se
+substituer aux preuves des autres métiers (contrat du profil,
+`02-SOLL...json`, champ `contract`) — une mesure faite « en Administrator »
+pour un acte propre à un autre métier n'est pas une preuve valable pour ce
+métier.
+
+#### `chefin` — Geschäftsführung 💼
+Même ensemble que master moins `diagnose` (`DISPO_ALLOW.chefin`,
+`roles.js:223`). `istAdmin("chefin")===true`. Dans
+`DARF_RECHTE_AENDERN` (règle les droits d'écriture) et dans
+`CHAT_ALLES_LESER` (lit tout courrier adressé à une Abteilung,
+`src/modules/chat/logic.js:559`).
+
+#### `teamleiter` — Teamleiter 🎯
+`DISPO_ALLOW.teamleiter`, `roles.js:269` : coordination, tâches, objectifs,
+`stamm` (règle les droits — depuis le 04.09, ronde 7), `rentab` +
+`entscheidung` (umsetzen — « il peut trancher »). **NE DOIT PAS** : changer
+les règles d'écriture au-delà de `stamm`/`DARF_RECHTE_AENDERN` à sa manière
+propre (il est dans la liste, pas seul) ; décider une Kosten-Zuordnung
+(`kosten`, absent). Dans `DARF_RECHTE_AENDERN` ET dans `unentziehbar()` pour
+une dizaine de domaines (`ln_anforderung`, `dateien`, `verlauf`, `berichte_lesen`,
+`dokumentation`, …) : retirer son droit sur CES domaines par l'écran de
+saisie est **refusé** (§ 2) — un contrôle `DEP-teamleiter-Mxx` qui prétendrait
+le lui retirer doit donc utiliser un domaine où il n'est pas protégé.
+
+#### `einsatzleiter` — Einsatzleitung 🧭
+`DISPO_ALLOW.einsatzleiter`, `roles.js:279` : planning (écriture,
+`DISPO_PLAN_SCHREIBT`, `roles.js:922`), Material (écriture,
+`MATERIAL_SCHREIBT`, `roles.js:930`), Fuhrpark (lecture), Unterkunft +
+Fahrgemeinschaft (satellites, décision du 08.08), `lohnauto` en **lecture
+seule** (suivi Büro/Baustelle, PAS les barèmes — `lohnsatz.select` absent,
+Q15 § 1.2). **NE DOIT PAS** : voir les taux horaires (`lohnsaetze`) ; écrire
+Kosten-Zuordnung ; traiter le LN au-delà de la réclamation
+(`ln_anforderung`, pas `ln`).
+
+#### `verwaltung` — Verwaltung 🪪
+`DISPO_ALLOW.verwaltung`, `roles.js:339` : Personalakte (Dokumente,
+Schulungen, Urlaub-Verwaltung, PSA, médical — domaine `verwaltung`,
+`roles.js:1746`, master/chefin/verwaltung seuls), Kosten (remonte au
+Statistiker), régime documentaire (`DOKUMENTREGEL_ROLLEN`, `roles.js:1783`,
+avec master/chefin/teamleiter). `darfMitarbeiterEinladen` : OUI, elle est
+détentrice standard du domaine `verwaltung` (`einladeRollen`,
+`roles.js:873-874`) — mais **seulement pour inviter un Mitarbeiter**, jamais
+pour distribuer un rôle de Disposition (Wortlaut 390, `roles.js:835-864`).
+**NE DOIT PAS** : écrire la paie elle-même (`lohn`, `roles.js:1436`, absent).
+
+#### `lohn` — Lohnbuchhaltung 💶
+`DISPO_ALLOW.lohn`, `roles.js:354` : la paie entière (`lohn`, `lohn_abzuege`,
+`lohn_export`, `buero`, `abschluss`), + vue (pas écriture générale) sur
+`durchfuehrung`, `unbest`, `fuel`, `plan`. Seul profil métier, avec
+master/chefin/geschaeftsfuehrung, à porter `lohnsatz.select` ET
+`lohn.select` au sens plein (`20260903091000_...sql`,
+`20260813120000_...sql`). **NE DOIT PAS** : décider une Einsatz-Freigabe,
+écrire le plan au-delà de ses propres domaines paie.
+
+#### `lnb` — LN-Management ✅
+`DISPO_ALLOW.lnb`, `roles.js:356` : `ln` (décider : accepter/refuser/
+reprendre — master/chefin/lnb, `roles.js:1159`), `ln_anforderung`,
+`tankbeleg_zuordnung` (avec kraftstoff), `speicher`. **NE DOIT PAS** : écrire
+la paie, voir les barèmes.
+
+#### `qm` — Qualitätsmanagement 🔍
+`DISPO_ALLOW.qm`, `roles.js:540-551` — le profil le plus récemment créé
+(01.10.2026, Wortlaut 286/287) et le plus densément commenté : « il propose,
+il n'ordonne pas ». **DOIT POUVOIR** : `qm_freigabe` (libérer un modèle, avec
+master/chefin/teamleiter), `nichtkonformitaet` (évaluer, PAS clore — clore
+reste à master/chefin/teamleiter), `nichtkonformitaet_massnahme` (traiter),
+`audit_mappe` ; lire `lohnauto`/`loehne` (la RÈGLE de taux, pas le montant
+d'un homme — pour signaler une règle non appliquée, Wortlaut 286 corrigé).
+**NE DOIT PAS** : voir `medizinisch` (masque médical, réponse 9), `diagnose`,
+`stamm`, `lohn`/`lohnmonat`/les montants de paie, `koord`/`todosall`/`ziele`/
+`ueberwachung` (vues du Teamleiter), trancher une non-conformité
+(`nichtkonformitaet_abschluss`, absent), donner un ordre opérationnel
+général (contrat du profil : « aucune décision opérationnelle générale »).
+
+#### `material` — Materialwirtschaft 📦
+`DISPO_ALLOW.material`, `roles.js:355` : `material`, `matverfolgung` (son
+seul domaine d'écriture nommé, `MATERIAL_SCHREIBT`), + `anschlaege`
+(Schwarzes Brett — S72, nommé). **NE DOIT PAS** : écrire Fuhrpark, Kraftstoff,
+voir la paie.
+
+#### `fuhrpark` — Fuhrpark 🚐
+`DISPO_ALLOW.fuhrpark`, `roles.js:329` : les onze écrans `fz*` **en
+écriture** (`FUHRPARK_SCHREIBT`, `roles.js:1071`, master/chefin/fuhrpark
+seuls), `fahrgemeinschaft` en lecture. **NE DOIT PAS** : écrire Kraftstoff
+(demandes/paiements, domaine séparé), voir la paie.
+
+#### `unterkunft` — Unterkunft 🏠
+`DISPO_ALLOW.unterkunft`, `roles.js:289` : `unterkunft` (son domaine,
+écriture avec master/chefin/einsatzleiter/verwaltung), `fahrgemeinschaft` en
+lecture, `abwesenheiten`. Serveur : `plan.select`, `mitarbeiter.select`,
+`presence.select` (`20260903090000_q13...sql`, LECTURE seule — `darfEntscheiden`
+reste à einsatzleiter/master/chefin). **NE DOIT PAS** : décider une
+Einsatz-Freigabe (il lit `presence`, il ne la décide pas).
+
+#### `fahrgemeinschaft` — Fahrgemeinschaft 🚗
+`DISPO_ALLOW.fahrgemeinschaft`, `roles.js:294` : son domaine (écriture avec
+master/chefin/einsatzleiter/fuhrpark), `unterkunft` + `fzliste`/`fzzuord` en
+lecture. Serveur : `plan.select`, `mitarbeiter.select`, `presence.select`,
+`fuhrpark.select` (`20260903090000_q13...sql`). **NE DOIT PAS** : écrire sur
+le Fuhrpark, décider une Einsatz-Freigabe.
+
+#### `mitarbeiter` — le salarié (seuls comptes `p-sim5-m01..m05`, **S1 exclusivement** — je ne les ouvre jamais)
+Pas un `drole` de `DISPO_ALLOW` : un `role` de session distinct
+(`src/lib/roles.js`, `droleListe`/`istProfil` ne le reconnaissent pas).
+**DOIT POUVOIR** : voir et agir uniquement sur SA PROPRE session et sur son
+périmètre d'équipe autorisé (contrat du profil). **NE DOIT PAS** : voir le
+dossier, la paie ou les actes d'un autre salarié. **Cas particulier — la vue
+empruntée** (`viewAs`, master/chefin/Verwaltung « Mitarbeiter-Ansicht ») :
+elle est **lecture seule par construction** —
+`maAnsichtSchreibrecht(viewAs=true)` rend `{darfSchreiben:false,
+grund:"fremde_ansicht"}` (`roles.js:780-783`) et
+`maAnsichtLesequittung(viewAs=true)` **n'écrit aucun accusé de lecture au nom
+du salarié** (`roles.js:742-745`, règle n°302/303, Wortlaut 162 : « la vue
+empruntée est une vue de LECTURE »). C'est directement **X01 GOOD ACTOR en
+négatif** : un acte posé « au nom du salarié » depuis une vue empruntée
+**DOIT échouer ou rester inerte**, jamais s'exécuter sous son nom. Tout
+contrôle qui verrait une écriture business ou un accusé de lecture apparaître
+après un passage en vue empruntée est un écart `bloquant: true`.
+
+---
+
+## 4. Application aux 80 contrôles `DEP-<role>-M0x`
+
+Chaque contrôle attend quatre choses (texte du contrat,
+`02-SOLL-144-ETAPES.json`, champ `employee_checks[].expected`) — je les
+instrumente ainsi :
+
+1. **« Objet de ce salarié retrouvé avec la bonne identité et la bonne
+   période dans le périmètre autorisé »** → je rejoue l'écran du § 3 (MENU)
+   pour l'objet du domaine du profil (p. ex. une Rechnung pour
+   `projektmanager`, une demande de Kraftstoff pour `kraftstoff`, une
+   Kosten-Zuordnung pour `statistiker`) sur l'un des cinq salariés que S1
+   fait exister, et je vérifie nom + période affichés contre la fixture
+   (`03-FIXTURE-5-MA.json`).
+2. **« Les actes autorisés passent »** → je rejoue l'acte nommé en § 3
+   « DOIT POUVOIR », couche 2 (le bouton existe et l'écriture aboutit,
+   relue après rechargement).
+3. **« L'accès interdit est refusé SANS MUTATION »** → pour chaque acte listé
+   en § 3 « NE DOIT PAS », je vérifie (a) qu'aucun bouton ne le propose
+   (couche 1), ET (b), **quand la couche 3/4 existe pour ce domaine** (§ 0,
+   tableau), qu'un appel réseau direct échoue aussi — sinon je le note
+   explicitement comme « refusé à l'écran seulement, couche réseau absente
+   ou `else true` », avec la clé exacte, sans le classer `FAILED` si c'est un
+   trou déjà nommé (§ 1.1/1.3).
+4. **« Une absence d'objet pour ce salarié dans ce domaine doit être
+   justifiée, jamais confondue avec un refus »** → si M0x n'a par construction
+   aucun objet dans le domaine du profil testé (p. ex. pas de Nachtrag déposé
+   pour lui), le statut est `BLOCKED_ENV` avec la cause EXACTE (« aucun
+   Nachtrag créé pour M0x dans le monde SIM5 au <date> »), jamais `FAILED` ni
+   un `true` de complaisance.
+
+**Les quatre valeurs à ne jamais confondre** (rappel de la consigne, précisé
+ici) :
+- **zéro** = une valeur CALCULÉE qui vaut 0 (ex. coût du travail à 0 € parce
+  qu'aucune heure n'est encore saisie) — légitime, à distinguer du cas
+  suivant ;
+- **liste/objet vide** = la lecture a réussi, le domaine n'a rien à montrer
+  pour ce salarié (ex. aucune Zuordnung Tankbeleg encore faite) — légitime,
+  statut `BLOCKED_ENV`/absence justifiée, pas un refus ;
+- **source non lue** = l'écran n'a même pas interrogé la donnée (ex. la vue
+  n'existe pas dans `DISPO_ALLOW`, § 3 « NE DOIT PAS ») — c'est le refus
+  attendu pour un accès interdit, PASS si c'est bien ce qui est observé ;
+- **inconnu** = la donnée existe mais le profil n'a pas le droit de la lire,
+  et le code le DIT (un `null` explicite, un message de refus) plutôt que de
+  rendre un zéro ou une liste vide qui se ferait passer pour l'un des deux
+  cas ci-dessus — c'est l'exigence posée par le défaut `rateFor` (§ 1.2) : un
+  écran qui rend 0 € de coût du travail SANS DIRE qu'il n'a pas le droit de
+  lire la source est un écart, même si le chiffre final (après agrégation
+  correcte par `state:lohnkosten`) serait juste par ailleurs pour un autre
+  motif.
+
+---
+
+## 5. Application aux trois transversaux d'acteur
+
+- **X01 GOOD ACTOR** : je rejoue l'acte nommé en § 3 sous le BON profil
+  (mes trois), et je vérifie que le journal/Verlauf et toute signature
+  affichée portent bien ce profil — jamais « Administrator » quand le geste
+  est d'un métier (§ 3, note sur `master`), jamais le nom du salarié quand
+  l'acte vient d'une vue empruntée (§ 3, note `mitarbeiter`).
+- **X02 WRONG ACTOR** : pour chaque porte que je traverse avec mes trois
+  comptes, je tente l'acte INTERDIT nommé en § 3 « NE DOIT PAS », et je
+  vérifie (a) refus avant écriture, (b) AUCUNE mutation (je relis l'objet
+  après coup, je ne me fie pas au seul message d'erreur), (c) AUCUNE fuite de
+  donnée (le réseau ne renvoie pas le contenu refusé) — avec la réserve du
+  § 1.1/1.3 pour les clés qui retombent sur `else true` : j'y constate l'état
+  réel (fuite possible par le réseau, déjà nommée) sans la rapporter comme un
+  écart neuf, et je vérifie SURTOUT que l'ÉCRAN, lui, ne l'exploite pas.
+- **X03 LIVE RIGHT REMOVED** : j'utilise les domaines du § 2 (ceux où mes
+  trois profils ne sont PAS protégés par `unentziehbar`), je fais retirer le
+  droit pendant qu'une session de ce profil reste ouverte (par un compte
+  habilité — **jamais le mien pour faire le retrait si cela exigerait
+  d'ouvrir un compte hors de ma liste** : je consigne la demande dans
+  `RUN/DEMANDES-MA.jsonl` si le retrait doit être posé par un profil que je
+  n'ai pas, ou je le fais moi-même si le domaine est réglable depuis un écran
+  que `teamleiter`/`chefin`/`master` ouvrent — **hors de ma liste de
+  comptes**, donc dans tous les cas une demande), et je vérifie que le PROCHAIN
+  appel (pas un rechargement complet qui redemande tout) est refusé.
+
+---
+
+## 6. Ce que je n'ai pas pu vérifier — BLOCKED_ENV, cause exacte
+
+1. **Surcharges Stammdaten réellement réglées sur le staging** — demandées
+   par la consigne (« puis relue sur le staging en lecture seule »). Mes
+   trois comptes n'ouvrent pas l'écran `stamm` (absent de leurs trois
+   `DISPO_ALLOW`), donc aucune vérification PAR ÉCRAN n'est possible depuis
+   mes profils. Je comptais vérifier par lecture réseau passive (le blob
+   `app:stammdaten` se charge pour toute session Disposition, § 1.3) dès ma
+   première connexion — mais :
+2. **Aucune connexion au staging n'est possible dans ce conteneur** :
+   `JOSAN_V10_KAMPAGNE_PASSWORT` est **absent de l'environnement**
+   (vérifié : `env | grep -i josan` ne rend rien), et la porte de connexion
+   (`scripts/v10/oeil/vt2609-anmeldung.mjs` via
+   `RUN/scripts/sim5/porte.mjs:38,91`) lit le mot de passe par
+   `geheimnisLesen()`, qui s'appuie par ailleurs sur un **coffre DPAPI
+   Windows** (`vt2609-profile.mjs`) qui n'existe pas davantage dans ce
+   conteneur Linux. Conformément à la consigne 4 (« s'il est absent :
+   arrête-toi et dis-le, ne contourne pas »), je m'arrête : **aucun des 80
+   contrôles ni des 3 transversaux ne peut être mesuré à l'écran avant que
+   cette variable soit posée** dans l'environnement de cette session cloud
+   (remède : l'ajouter dans les réglages de l'environnement — menu de
+   l'environnement cloud → Edit → variable d'environnement — une nouvelle
+   session la reprend).
+3. **Le monde de jeu n'existe pas encore** : `RUN/WELT-SIM5.json` est absent
+   d'`origin/sim5/kampagne` au moment où j'écris ce document (3 commits sur
+   la branche : consignes, fixture, harnais « en l'état où la fenêtre locale
+   l'a laissé » — aucun chapitre encore joué par S1). Même avec le mot de
+   passe, aucun objet des cinq salariés n'existe encore à retrouver.
+
+**Ces deux blocages sont indépendants et s'additionnent** : tant que l'un ou
+l'autre tient, les 80 `DEP-<role>-M0x` de mes trois profils et les 3
+transversaux restent `BLOCKED_ENV`. Je garde ce document comme Soll figé pour
+les sept correcteurs, je surveille `RUN/WELT-SIM5.json` (poussé par S1) et la
+disponibilité de la variable à chaque reprise, et je commence les 80
+contrôles dès que les deux conditions tombent.
+
+---
+
+## 7. Sources
+
+- Code : `src/lib/roles.js` (DISPO_ALLOW, SCHREIB_BEREICHE, darfSchreiben,
+  schreibRollen, unentziehbar, bilanzAbschnitte, maAnsicht*, istAdmin,
+  darfMitarbeiterEinladen), `src/lib/lohn.js:994` (rateFor),
+  `src/modules/chat/logic.js` (CHAT_ABTEILUNGEN, clause 203).
+- Droits serveur : `supabase/migrations/20260717000002_tables_kern.sql`
+  (role_permissions, authorize), `20260724160000_p9g_jwt_multi_rollen.sql`
+  (multi-rôles), `20260807000000_app_state_rls.sql`,
+  `20260813120000_app_state_lohn_rollen.sql`,
+  `20260828070000_n370_lohnsaetze_geburt.sql`,
+  `20260903090000_q13_drei_profile_rechte.sql`,
+  `20260903091000_q15_lohnsatz_select.sql`,
+  `20260913160000_statistiker_projektmanager_lohn_select.sql`,
+  `20260912220000_projekte_statistik_doku_tabellen.sql` (table `nachtraege`),
+  `20261009150000_lohnkosten_ohne_die_ganze_paie.sql`,
+  `20261016090000_bugs947_001_app_state_rechte_serverseitig.sql`,
+  `20261016091000_bugs947_t2_app_state_lesen_sensible_schluessel.sql`.
+- Doctrine : `docs/ANFORDERUNGEN-WORTLAUT.md` clauses 108-113 (Projektmanager),
+  203 (lien direct Mitarbeiter), 286-287 (Qualitätsmanagement), 390
+  (invitation Mitarbeiter) ; `docs/AUTOPILOT/BUGS-947/RAPPORT-L15.md` (trous
+  nommés, à ne pas rouvrir en écart neuf).
+- Contrat de mesure : `RUN/paket/02-SOLL-144-ETAPES.json` (departments,
+  crosscuts X01-X03).

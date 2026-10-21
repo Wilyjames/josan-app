@@ -1,0 +1,48 @@
+{
+  "schema": "sim5-s3-profile-ist-v1",
+  "ligne": "S3",
+  "role": "kraftstoff",
+  "soll_ref": "DROITS-ATTENDUS.md",
+  "employee_checks": [
+    {
+      "id": "DEP-kraftstoff-M01",
+      "employee": "M01",
+      "expected": "Objet de M01 retrouve avec identite/periode justes dans le perimetre autorise ; actes autorises effectues, acces interdit refuse sans mutation ; absence justifiee si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
+      "evidence": []
+    },
+    {
+      "id": "DEP-kraftstoff-M02",
+      "employee": "M02",
+      "expected": "Objet de M02 retrouve avec identite/periode justes dans le perimetre autorise ; actes autorises effectues, acces interdit refuse sans mutation ; absence justifiee si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
+      "evidence": []
+    },
+    {
+      "id": "DEP-kraftstoff-M03",
+      "employee": "M03",
+      "expected": "Objet de M03 retrouve avec identite/periode justes dans le perimetre autorise ; actes autorises effectues, acces interdit refuse sans mutation ; absence justifiee si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
+      "evidence": []
+    },
+    {
+      "id": "DEP-kraftstoff-M04",
+      "employee": "M04",
+      "expected": "Objet de M04 retrouve avec identite/periode justes dans le perimetre autorise ; actes autorises effectues, acces interdit refuse sans mutation ; absence justifiee si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
+      "evidence": []
+    },
+    {
+      "id": "DEP-kraftstoff-M05",
+      "employee": "M05",
+      "expected": "Objet de M05 retrouve avec identite/periode justes dans le perimetre autorise ; actes autorises effectues, acces interdit refuse sans mutation ; absence justifiee si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
+      "evidence": []
+    }
+  ]
+}

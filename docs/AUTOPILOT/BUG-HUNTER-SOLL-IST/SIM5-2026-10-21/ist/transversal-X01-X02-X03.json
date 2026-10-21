@@ -1,0 +1,97 @@
+{
+  "schema": "sim5-s3-transversal-ist-v1",
+  "ligne": "S3",
+  "soll_ref": "DROITS-ATTENDUS.md section 5",
+  "crosscuts": [
+    {
+      "id": "X01-GOOD-ACTOR-projektmanager",
+      "title": "GOOD ACTOR",
+      "expected": "Le bon acteur realise l'acte prevu et son identite est conservee.",
+      "profil": "projektmanager",
+      "application": "portes de ce profil traversees par S3 (DROITS-ATTENDUS.md section 3)",
+      "status": "BLOCKED_ENV",
+      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
+      "evidence": []
+    },
+    {
+      "id": "X01-GOOD-ACTOR-statistiker",
+      "title": "GOOD ACTOR",
+      "expected": "Le bon acteur realise l'acte prevu et son identite est conservee.",
+      "profil": "statistiker",
+      "application": "portes de ce profil traversees par S3 (DROITS-ATTENDUS.md section 3)",
+      "status": "BLOCKED_ENV",
+      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
+      "evidence": []
+    },
+    {
+      "id": "X01-GOOD-ACTOR-kraftstoff",
+      "title": "GOOD ACTOR",
+      "expected": "Le bon acteur realise l'acte prevu et son identite est conservee.",
+      "profil": "kraftstoff",
+      "application": "portes de ce profil traversees par S3 (DROITS-ATTENDUS.md section 3)",
+      "status": "BLOCKED_ENV",
+      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
+      "evidence": []
+    },
+    {
+      "id": "X02-WRONG-ACTOR-projektmanager",
+      "title": "WRONG ACTOR",
+      "expected": "Un acteur non autorise est refuse avant ecriture ; aucun effet metier ni fuite.",
+      "profil": "projektmanager",
+      "application": "portes de ce profil traversees par S3 (DROITS-ATTENDUS.md section 3)",
+      "status": "BLOCKED_ENV",
+      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
+      "evidence": []
+    },
+    {
+      "id": "X02-WRONG-ACTOR-statistiker",
+      "title": "WRONG ACTOR",
+      "expected": "Un acteur non autorise est refuse avant ecriture ; aucun effet metier ni fuite.",
+      "profil": "statistiker",
+      "application": "portes de ce profil traversees par S3 (DROITS-ATTENDUS.md section 3)",
+      "status": "BLOCKED_ENV",
+      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
+      "evidence": []
+    },
+    {
+      "id": "X02-WRONG-ACTOR-kraftstoff",
+      "title": "WRONG ACTOR",
+      "expected": "Un acteur non autorise est refuse avant ecriture ; aucun effet metier ni fuite.",
+      "profil": "kraftstoff",
+      "application": "portes de ce profil traversees par S3 (DROITS-ATTENDUS.md section 3)",
+      "status": "BLOCKED_ENV",
+      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
+      "evidence": []
+    },
+    {
+      "id": "X03-LIVE-RIGHT-projektmanager",
+      "title": "LIVE RIGHT REMOVED",
+      "expected": "Droit retire apres ouverture : un nouvel appel est refuse sans recharger pour contourner.",
+      "profil": "projektmanager",
+      "application": "portes de ce profil traversees par S3 (DROITS-ATTENDUS.md section 3)",
+      "status": "BLOCKED_ENV",
+      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
+      "evidence": []
+    },
+    {
+      "id": "X03-LIVE-RIGHT-statistiker",
+      "title": "LIVE RIGHT REMOVED",
+      "expected": "Droit retire apres ouverture : un nouvel appel est refuse sans recharger pour contourner.",
+      "profil": "statistiker",
+      "application": "portes de ce profil traversees par S3 (DROITS-ATTENDUS.md section 3)",
+      "status": "BLOCKED_ENV",
+      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
+      "evidence": []
+    },
+    {
+      "id": "X03-LIVE-RIGHT-kraftstoff",
+      "title": "LIVE RIGHT REMOVED",
+      "expected": "Droit retire apres ouverture : un nouvel appel est refuse sans recharger pour contourner.",
+      "profil": "kraftstoff",
+      "application": "portes de ce profil traversees par S3 (DROITS-ATTENDUS.md section 3)",
+      "status": "BLOCKED_ENV",
+      "ist": "BLOCKED_ENV, double cause independante : (1) JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie : env | grep -i josan ne rend rien), et la porte scripts/v10/oeil/vt2609-anmeldung.mjs s'appuie en repli sur un coffre DPAPI Windows absent d'un conteneur Linux — aucune connexion au staging n'est possible ; (2) RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (S1 n'a pas encore bati le monde) : meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver. Voir DROITS-ATTENDUS.md section 6.",
+      "evidence": []
+    }
+  ]
+}

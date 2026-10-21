@@ -1,0 +1,21 @@
+{
+  "schema": "sim5-etat-ligne-v1",
+  "ligne": "S3",
+  "role_campagne": "mesure des droits (Sonnet 5)",
+  "branche": "sim5/mesure-s3",
+  "comptes": ["p-rolle-projektmanager", "p-rolle-statistiker", "p-rolle-kraftstoff"],
+  "maj": "2026-10-21T00:00:00+02:00",
+  "fait": [
+    "Lu en entier : CONSIGNES-SIM5.md, PERIMETRES-SIM5.md, RUN.md.",
+    "Ecrit et pousse RUN/DROITS-ATTENDUS.md : le Soll des 16 profils (vues DISPO_ALLOW, domaines SCHREIB_BEREICHE, droits serveur role_permissions/authorize/app_state_schreibmatrix/tables dediees), avec fichier:ligne, pour les sept correcteurs.",
+    "Documente dans DROITS-ATTENDUS.md les deux pieges nommes par la consigne : le piege PUBLIC/else-true (retirer un role nomme ne ferme rien si la cle retombe sur le repli general), et le piege du zero muet (rateFor/state:lohnkosten, corrige le 13.09 puis resserre le 09.10 en personalkosten.select) — a surveiller en non-regression plutot qu'a redecouvrir.",
+    "Releve l'etat actuel (21.10.2026) des cles sensibles encore DESARMEES cote lecture (app:stammdaten, state:finanzen, migration bugs947-t2 du 16.10) : fuite reseau deja connue et nommee dans RAPPORT-L15.md, a ne jamais re-declarer comme ecart neuf tant que seule la couche ecran est en cause.",
+    "Pose les squelettes RUN/ist/profile-projektmanager.json, profile-statistiker.json, profile-kraftstoff.json (5 instances DEP-<role>-M0x chacun) et RUN/ist/transversal-X01-X02-X03.json (3 x 3 profils), tous en BLOCKED_ENV faute de pouvoir jouer un seul ecran."
+  ],
+  "bloque": {
+    "cause_1": "JOSAN_V10_KAMPAGNE_PASSWORT absent de l'environnement de cette session cloud (verifie par env | grep -i josan, aucun resultat). La porte de connexion (scripts/v10/oeil/vt2609-anmeldung.mjs, enveloppee par RUN/scripts/sim5/porte.mjs:38,91) lit le mot de passe par geheimnisLesen(), qui retombe sur un coffre DPAPI Windows (vt2609-profile.mjs) absent d'un conteneur Linux. Remede : poser la variable dans les reglages de l'environnement cloud (menu environnement -> Edit -> variable d'environnement) ; une nouvelle session la reprend.",
+    "cause_2": "RUN/WELT-SIM5.json est absent d'origin/sim5/kampagne au 21.10.2026 (verifie par git show) : S1 n'a pas encore bati le monde (3 commits seulement sur la branche : consignes, fixture, harnais). Meme avec le mot de passe, aucun objet des cinq salaries n'existerait encore a retrouver pour mes 80 controles.",
+    "consequence": "Aucun des 80 controles (mes 15 DEP-*-M0x) ni des 3 transversaux (mes 9 instances X01/X02/X03) ne peut etre mesure a l'ecran tant que l'une des deux causes tient. Les deux sont independantes de ma ligne : je ne les leve pas moi-meme."
+  },
+  "prochaine_action_exacte": "Surveiller a chaque reprise (a) l'apparition de JOSAN_V10_KAMPAGNE_PASSWORT dans l'environnement et (b) la presence de RUN/WELT-SIM5.json sur origin/sim5/kampagne (git fetch origin sim5/kampagne). Des que les deux sont vraies : ouvrir un contexte navigateur sur UN SEUL de mes trois comptes a la fois, poser la garde reseau (RUN/scripts/sim5/garde-reseau.mjs), et commencer DEP-kraftstoff-M01 (le domaine le plus simple a objet unique, fuel) en premier, puis les quatre autres M0x du meme profil, puis statistiker, puis projektmanager ; jouer X01/X02/X03 sur chaque porte traversee au fil de l'eau plutot qu'en bloc separe. Si seule la cause 1 tombe avant la cause 2 (mot de passe pose, monde pas encore bati), relire DROITS-ATTENDUS.md section 1.3 et verifier par lecture reseau passive (mon propre compte, sans mutation) l'etat reel des surcharges Stammdaten, pour completer la reserve du document."
+}
