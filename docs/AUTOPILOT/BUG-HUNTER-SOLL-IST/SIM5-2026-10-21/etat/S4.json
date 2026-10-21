@@ -8,7 +8,7 @@
     "p-rolle-fuhrpark",
     "p-rolle-material"
   ],
-  "maj_le": "2026-10-21T16:00:00+02:00",
+  "maj_le": "2026-10-21T16:10:00+02:00",
   "reprise": "Deuxième session de la ligne S4. La première s'était arrêtée sur l'absence de JOSAN_V10_KAMPAGNE_PASSWORT. La variable est posée dans cet environnement (vérifiée présente, 29 caractères ; jamais affichée ni écrite). Le blocage est levé.",
   "fait": [
     {
@@ -101,6 +101,16 @@
       "contre_epreuve": "Si l'on soldait sur l'ESTIMATION au lieu du LIBÉRÉ, le moteur rendrait −100 ct au lieu de −300. La confusion que mon brief signale n'est donc pas inoffensive : elle change le résultat, donc elle sera visible à l'écran. Et une seule dépense d'origine est portée pour cette source (3000 ct) — un système qui compterait aussi la proposition porterait 5800 ct.",
       "resultat": "8/8 concordants, 0 écart, niveau ENGINE. X19 N'EST PAS FERMÉ : c'est un transversal d'écran.",
       "preuve": "RUN/ist/x19-origine-moteur.json ; RUN/evidence/x19-origine/x19-moteur.mjs (rejouable)."
+    },
+    {
+      "quoi": "X04 CLOSED MONTH, volet moteur — la garde de mois suit réellement l'état du mois.",
+      "sur_quel_mois": "2026-09, le mois que la fixture désigne comme historical_closure_variant_month, donc un mois DÉJÀ TERMINÉ. Jamais 2026-11, qui n'est clôturable qu'à partir du 30.11 et ne se confond pas avec la semaine FIN (02-06.11).",
+      "aucune_horloge_falsifiee": "La date n'est jamais changée. L'état du mois est posé dans le magasin (state:monatsabschluss), ce qui est exactement ce qu'une clôture fait.",
+      "mesure": "Huit contrôles sur monatsWache devant psaBestellungLiefern : (1) mois ouvert, l'acte passe — témoin indispensable, sans lui un refus ne prouverait rien ; (2) mois clôturé, l'acte est refusé ; (3) le refus se nomme ; (4,5,6) le refus ne laisse AUCUN effet de bord — ni stock, ni Kostenposition, ni commande passée à moitié ; (7) après réouverture l'acte redevient possible, la garde ne mémorise pas un refus ; (8) un autre mois clôturé (2026-08) ne bloque pas un acte daté de 2026-09 — la garde ne refuse pas trop large.",
+      "libelle_exact_du_refus": "« Monat 2026-09 ist abgeschlossen — erst den Monat wieder öffnen ». À noter pour la relecture à l'écran et pour la contre-épreuve de S2 : le mot est « abgeschlossen », pas « geschlossen » — le module verwaltung a son propre libellé, différent de celui de fuhrpark/repository.js (« ist geschlossen … nicht mehr moeglich »). Qui cherchera le texte exact doit le savoir.",
+      "resultat": "8/8 concordants, 0 écart, niveau ENGINE.",
+      "ce_que_ca_ne_mesure_pas": "X04 N'EST PAS FERMÉ. Le refus doit se VOIR à l'écran, et la réouverture comme le Nachtrag doivent passer par la voie autorisée AVEC MOTIF ET VERSION : ce banc ne mesure ni le motif, ni la version, ni le droit du rôle qui rouvre.",
+      "preuve": "RUN/ist/x04-mois-ferme-moteur.json ; RUN/evidence/x04-mois-ferme/x04-moteur.mjs (rejouable)."
     }
   ],
   "blanc_nomme": "RUN/BLANCS.jsonl — 4 blancs de la ligne S4, chacun avec sa cause exacte et sa condition de fermeture (BLANC-S4-01 les 56 à l'écran ; 02 X17 ; 03 X19 écran ; 04 X04 calendrier).",
@@ -127,7 +137,7 @@
     "statut": "OBSERVATION, pas un écart : aucune assertion du contrat dans mon périmètre ne la couvre, et je n'ai pas de Soll pour le nombre d'appels de cloche au chargement.",
     "pour_qui": "domaine notifications → O7 si une ligne de mesure en fait un écart prouvé. Je ne le route pas moi-même : rien ne l'a encore montré comme un défaut."
   },
-  "prochaine_action_exacte": "1) Surveiller RUN/WELT-SIM5.json sur origin/sim5/kampagne. 2) À CHAQUE reprise, relire le build servi AVANT toute mesure d'écran (curl la racine du staging) : la bascule du lot 554 (index-CpZ1VDes.js, ac3d9d4ba) est annoncée vers 13h15, et un chapitre qui l'enjambe se rejoue. 3) Dès que le monde existe : mes 3 oracles MATERIAL-STOCK-* à l'écran sous p-rolle-material (attendre la disparition de « Wird geladen », ouvrir TOUS les onglets, viser [data-view]) ; X17 pour de vrai (télécharger PUIS ouvrir le fichier, priorité à fzliste qui porte 9 véhicules) ; X19 et X04 (HIST-CLOSE sur 2026-09). 4) Mes 10 contrôles DEP-fuhrpark/material-M0x avec le Soll et l'instrument de S3, puis écrire ist/profile-fuhrpark.json et profile-material.json. 5) Quand le lot 555 « Lager et unités » sera déployé : rejouer evidence/conservation-stock/conservation.mjs et comparer à l'état de référence — c'est la seule façon d'attraper une conservation cassée en silence. 6) Rassembler les 53 oracles des autres lignes depuis leurs ist/, sans jamais ouvrir leurs comptes.",
+  "prochaine_action_exacte": "Le volet MOTEUR de mes trois transversaux est désormais fait autant qu'il peut l'être sans monde : X19 (PSA + carburant, 8/8), X04 (mois fermé, 8/8), et X17 ne peut PAS se mesurer au moteur — il exige un vrai fichier téléchargé depuis un écran. Reste donc, dès que WELT-SIM5.json portera des objets : 1) relire à l'écran mes 3 oracles MATERIAL-STOCK-* sous p-rolle-material (attendre la disparition de « Wird geladen », ouvrir TOUS les onglets, viser [data-view]) ; 2) X17 pour de vrai — télécharger PUIS ouvrir et analyser le fichier, priorité à fzliste qui porte 9 véhicules ; 3) rejouer X19 et X04 à l'écran, en sachant maintenant exactement quoi y comparer et quel libellé de refus y chercher ; 4) mes 10 contrôles DEP-fuhrpark/material-M0x avec le Soll et l'instrument de S3 ; 5) écrire ist/oracles-ecran.json. Et à chaque reprise : relire le build servi AVANT toute mesure d'écran.",
   "note_methode": "Aucun fichier de src/ ni de supabase/ n'a été modifié par cette ligne (vérifié par git status) : seuls mon banc de mesure, mes fichiers de résultat et mon état le sont. La ligne S4 ne corrige aucun code.",
   "modele_ecart": {
     "quoi": "Cette session S4 tourne sur claude-opus-5, alors que la campagne réserve la MESURE à Sonnet 5 (RUN.md : « Mesure : claude-sonnet-5. Correction : claude-opus-5 »).",
