@@ -1,0 +1,10 @@
+# EXPERIENCE — au commit coupable d643574d4, on ne defait QUE la ligne du depot
+#   (ausstandMerken/ausstandErwartungMerken, l.711). verlauf.js (+202 l., ohneWarten)
+#   et les 19 fichiers spure du MEME commit restent INTACTS.
+# ohneWarten present dans verlauf.js :
+2
+
+      Tests  1 passed | 6 skipped (7)
+
+# => VERT. Le temoin redevient rouge-de-sonde des que le depot disparait :
+#    la cause est LE DEPOT, pas le decouplage du Verlauf du meme commit.

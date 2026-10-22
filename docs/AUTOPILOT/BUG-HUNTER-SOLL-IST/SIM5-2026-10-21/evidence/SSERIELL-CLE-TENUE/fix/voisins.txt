@@ -1,0 +1,74 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/__tests__/lauf4/liens.test.js (11 tests | 1 failed) 104890ms
+     × ⑧ la table de jeu ne nomme que des liens du registre et des gestes qui existent 222ms
+ ❯ src/data/__tests__/agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js (7 tests | 1 failed) 852ms
+     × LE DÉFAUT — file d'avant (sans notaire) : après le rechargement, la cellule est VIDE (`present=false`) 267ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/data/__tests__/agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js > S10-KONF2 · la cellule du Kasten après un rechargement immédiat (chaîne complète) > LE DÉFAUT — file d'avant (sans notaire) : après le rechargement, la cellule est VIDE (`present=false`)
+AssertionError: c'est le ROUGE de la sonde : le nom n'est nulle part: expected 'P-R01-VOLLZEIT' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ P-R01-VOLLZEIT
+
+ ❯ src/data/__tests__/agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js:178:63
+    176|     const p2 = await seiteOeffnen(ls, lebt);
+    177|     expect(zelleGelesen(await p2.P.planungRepository.readWeek(TAG)),
+    178|       "c'est le ROUGE de la sonde : le nom n'est nulle part").toBe("");
+       |                                                               ^
+    179|     expect(p2.S.ausstehendeSchreibungen(), "et rien n'attend : la frap…
+    180|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/__tests__/lauf4/liens.test.js > LAUF 4 · liens entre modules (Wortlaut 543) > ⑧ la table de jeu ne nomme que des liens du registre et des gestes qui existent
+AssertionError: expected [ …(20) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "2026-11-26|einsatzleiter|ohne-r2|planungRepository.writeWeekZusammengefuehrt#kontrolle : lien inconnu lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
++   "2026-11-26|einsatzleiter|ohne-r2|planungRepository.writeWeekZusammengefuehrt#kontrolle : lien inconnu lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
++   "2026-11-26|einsatzleiter|ohne-r2|planungRepository.writeWeekZusammengefuehrt#kontrolle : lien inconnu lien:planungRepository.writeWeekZusammengefuehrt>tabelle:plan_bloecke",
++   "2026-11-26|einsatzleiter|ohne-r2|planungRepository.writeWeekZusammengefuehrt#kontrolle : lien inconnu lien:planungRepository.writeWeekZusammengefuehrt>tabelle:plan_wochen",
++   "2026-11-26|einsatzleiter|ohne-r2|planungRepository.writeWeekZusammengefuehrt#kontrolle : lien inconnu lien:planungRepository.writeWeekZusammengefuehrt>tabelle:schicht_zeilen",
++   "2026-11-26|einsatzleiter|ohne-r2|planungRepository.writeWeekZusammengefuehrt#kontrolle : lien inconnu lien:planungRepository.writeWeekZusammengefuehrt>tabelle:schichten",
++   "2026-11-26|einsatzleiter|ohne-r2|planungRepository.writeWeekZusammengefuehrt#kontrolle : lien inconnu lien:planungRepository.writeWeekZusammengefuehrt>tabelle:tankbelege",
++   "2026-11-26|einsatzleiter|ohne-r2|planungRepository.writeWeekZusammengefuehrt#kontrolle : lien inconnu lien:planungRepository.writeWeekZusammengefuehrt>tabelle:zuweisungen",
++   "2026-11-26|einsatzleiter|ohne-s3|planungRepository.planKonfliktWahlSetzen#kontrolle : lien inconnu lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
++   "2026-11-26|einsatzleiter|ohne-s3|planungRepository.planKonfliktWahlSetzen#kontrolle : lien inconnu lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
++   "2026-11-26|einsatzleiter|ohne-s3|planungRepository.planKonfliktWahlSetzen#kontrolle : lien inconnu lien:planungRepository.writeWeekZusammengefuehrt>tabelle:plan_bloecke",
++   "2026-11-26|einsatzleiter|ohne-s3|planungRepository.planKonfliktWahlSetzen#kontrolle : lien inconnu lien:planungRepository.writeWeekZusammengefuehrt>tabelle:plan_wochen",
++   "2026-11-26|einsatzleiter|ohne-s3|planungRepository.planKonfliktWahlSetzen#kontrolle : lien inconnu lien:planungRepository.writeWeekZusammengefuehrt>tabelle:schicht_zeilen",
++   "2026-11-26|einsatzleiter|ohne-s3|planungRepository.planKonfliktWahlSetzen#kontrolle : lien inconnu lien:planungRepository.writeWeekZusammengefuehrt>tabelle:schichten",
++   "2026-11-26|einsatzleiter|ohne-s3|planungRepository.planKonfliktWahlSetzen#kontrolle : lien inconnu lien:planungRepository.writeWeekZusammengefuehrt>tabelle:tankbelege",
++   "2026-11-26|einsatzleiter|ohne-s3|planungRepository.planKonfliktWahlSetzen#kontrolle : lien inconnu lien:planungRepository.writeWeekZusammengefuehrt>tabelle:zuweisungen",
++   "2026-11-26|einsatzleiter|passage|planungRepository.writeWeekZusammengefuehrt#kontrolle : lien inconnu lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
++   "2026-11-26|einsatzleiter|passage|planungRepository.writeWeekZusammengefuehrt#kontrolle : lien inconnu lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
++   "2026-11-26|einsatzleiter|passage|planungRepository.writeWeekZusammengefuehrt#kontrolle : lien inconnu lien:planungRepository.writeWeekZusammengefuehrt>tabelle:plan_bloecke",
++   "2026-11-26|einsatzleiter|passage|planungRepository.writeWeekZusammengefuehrt#kontrolle : lien inconnu lien:planungRepository.writeWeekZusammengefuehrt>tabelle:plan_wochen",
++ ]
+
+ ❯ src/__tests__/lauf4/liens.test.js:252:33
+    250|     expect(plan.summe.liensOuverts + plan.summe.liensSansGeste).toBe(r…
+    251|     for (const p of plan.sansGeste) if (!erste.portes[p.porte]) fehler…
+    252|     expect(fehler.slice(0, 20)).toEqual([]);
+       |                                 ^
+    253|   });
+    254|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 520 passed (522)
+      Tests  2 failed | 6556 passed | 2 skipped (6560)
+   Start at  18:42:15
+   Duration  1024.40s (transform 44.11s, setup 180.54s, import 122.62s, tests 638.97s, environment 51ms)
+
