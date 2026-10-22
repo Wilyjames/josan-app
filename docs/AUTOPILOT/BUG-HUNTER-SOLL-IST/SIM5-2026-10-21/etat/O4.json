@@ -4,7 +4,7 @@
   "role": "correction — paie et administration (Opus 5, CLOUD)",
   "branche": "sim5/korrektur-o4",
   "base": "origin/sim5/kampagne, fondue au depart de ce tour (merge 'ort', sans conflit)",
-  "maj": "2026-10-22 — apres le routage de la famille BESTAETIGUNG-REFRESH a O3",
+  "maj": "2026-10-22 — apres le lot « famille du retour muet »",
   "tz": "Europe/Berlin",
   "statut": "X05-MISSING-REASON rendu en TROIS passes, toutes vertes et poussees. (1) matin : verdict PAS D ECART sur le chemin du refus, prouve par banc sur cinq portes, plus la regle d ecran sur les quatre sections des gestes mesures. (2) apres-midi : les trois sections sœurs — le domaine verwaltung est couvert en entier, ses SEPT portes demandent la garde. (3) apres-midi : les domaines lohn et dateien, ou le verdict a CHANGE le lot — trois ecrans etaient DEJA CONFORMES et n ont pas ete touches, et trois trous reels ont ete corriges. abwesenheit est a O3 : ROUTE avec la recette, pas touche. 3140 tests verts sur les trois modules, Gate Sweep 0 rouge et compte identique aux trois releves precedents. Aucun droit modifie.",
   "lots_rendus": [
@@ -37,6 +37,51 @@
       "lot": "X05-MISSING-REASON passe 3 — les domaines lohn et dateien (22.10 apres-midi, cloud)",
       "statut": "RENDU — VERT",
       "resume": "LE VERDICT A CHANGE LE LOT, et c est le fait principal : la maison avait DEJA appris cette lecon dans lohn, mieux ecrite que chez moi (BueroTab:102 lit darfSchreiben AVEC la surcharge — n°392, R05/A1, bloc BE l ont corrige trois fois dans ce fichier ; LohnBereich:719 de meme ; rechte.js porte deja le refus en toutes lettres, decision S19). TROIS ECRANS DEJA CONFORMES, NON TOUCHES : poser mon hook par-dessus aurait ajoute un second verrou sur la meme matiere, le defaut exact que ces decisions ont retire. TROIS TROUS REELS corriges : ① KonditionenGueltigAb:80, le droit de VOIR tenant lieu du droit d ECRIRE (qm voit les Loehne, n ecrit pas lohn, la porte le refusait) ; ② BaustellenPostfach:682, darfSchreiben sans son TROISIEME argument donc la matrice figee contre la surcharge vivante de la porte — versant ECRAN du defaut qu une autre ligne a corrige cote PORTES a 14 h (07aad1246), complement et non doublon ; ③ KlaerungTab, aucun verrou sur ses propres ecritures, latent sous la matrice standard et dit comme tel. Rouge 4/12 puis 12/12. Deux voisins R21 rougis, corriges dans leur loi, desserrage prouve mordant sur CINQ mutations dont le defaut d origine ; BEFUNDE-M4.jsonl relu avant. Un SOLL pose, non tranche par moi. Detail : fix/X05-LOHN-DATEIEN.md."
+    },
+    {
+      "lot": "X05 FAMILLE DU RETOUR MUET — la seconde moitie de « un refus ne se tait jamais »",
+      "demande_par": "une session coordinatrice cloud (session_01CDZeM7WKAVjr3981bFWJjz), PAS par Wilfrid — mais ENTIEREMENT dans mon perimetre et dans ma famille X05, donc pris. Le lot precedent qu elle m avait demande (bestaetigung) etait hors perimetre et a ete route a O3.",
+      "defaut": "Pas un refus perdu en route : un NON-EFFET SILENCIEUX. Une porte qui ne leve pas mais REND le faux (null, un objet sans la piece attendue, une liste de rejets), et un ecran qui ne lit que le cas heureux.",
+      "methode": "Deux balayages structurels sur les six modules + stammdatenTabellen.js : (1) un await qui ASSIGNE puis un `if` qui teste la variable dans les 8 lignes — 44 chemins ; (2) un toast de succes apres une ecriture conditionnelle au meme niveau d indentation — 5 chemins.",
+      "ecarts_reels": [
+        "B · verwaltung/components/VerwaltungBereich.jsx:2500-2504 — medizinischOeffnen ecrit toujours (journal DSGVO, ligne de Verlauf) et rend {dateiId, fname}. Le toast connaissait DEUX cas sur trois : le troisieme, « le dossier revendique une piece mais le binaire a disparu », tombait dans le cas heureux — la personne cliquait pour LIRE, ne recevait rien, et lisait « 🔒 Zugriff protokolliert (DSGVO) ». ATTEIGNABLE, prouve par clause : getFile = sGet(\"file:\"+id, null) (lib/files.js:130) et le depot EFFACE le binaire des qu un dateiId n est plus revendique par aucune piece (repository.js:998, garde nochBeansprucht :996-997).",
+        "C · datencenter/components/DatencenterSituationen.jsx:75-76 — zeigerSetzen REND son refus au lieu de le lever ; le moteur les compte dans abgelehnt (vorschlagLauf.js:75) et les range meme dans les details du Verlauf (:82) ; l ecran etait le seul a ne pas les dire. Pire cas, le plus muet : douze portes disent non et le compte-rendu affichait « Neue Vorschläge: 0 » sur le ton d une INFO. Un zero par refus n est pas un zero par calme. ATTEIGNABLE, prouve par clause (une racine inconnue rend {refus} ; motifs ordinaires registerRepository.js:494-499)."
+      ],
+      "non_ecarts_nommes": [
+        "FunktionsListe.jsx:206 — `if (ok) setWahl()` RESSEMBLE au defaut, mais `rufen` (:136-160) parle sur TOUS ses chemins. Le `if` ne decide que si la main se vide (S201-1, delibere).",
+        "le helper porte() de DatencenterSituationen.jsx:34-44 — sain PAR LA CONVENTION de ses deux portes, qui rendent toujours un objet. Couplage documente, pas ecart. NON durci : ce serait du code contre un cas imaginaire.",
+        "DokumentAnsicht.jsx:682/702/842 — `if (melde(r)) return;` (melde :661) traite le refus AVANT. Bonne forme, deja la.",
+        "18 chemins lohn (repository.js, klaerung.js, buero.js) — `if (x) throw new Error(x)` : le refus LEVE, donc il parle.",
+        "7 chemins `const ja = await frage()` — un « non » de la personne n est pas un refus de la maison.",
+        "VerwaltungBereich.jsx:1796 et BaustellenPostfach.jsx:839 — ils DISENT deja le fichier absent ; ils ont servi de modele a B."
+      ],
+      "forme_du_banc": "La maison n a ni jsdom ni testing-library et aucune dependance n est permise ; ses bancs de handler lisent donc la SOURCE (agenten-bauD-frage-vor-dem-geld.test.jsx:104 cherche la graphie d un onClick) — un rouge d intention. L idiome maison pour ce qu on DIT a la personne existe deja et s eprouve pour de vrai : des fonctions pures exportees (lohnSperrGrundText, lohnKlaerungFallText, vmaRechtText, fallNummerText). Le correctif sort la decision « qu est-ce qu on lui dit » du corps du handler et la nomme.",
+      "rouge_honnete": "Les deux fonctions ont d abord ete posees AU COMPORTEMENT D AUJOURD HUI, mot pour mot : les 4 clauses « LE DEFAUT » sont tombees, les 6 autres sont passees — dont les deux faits d atteignabilite. Le rouge parle donc de la LOI, pas d un module absent.",
+      "fichiers": {
+        "neufs": [
+          "src/modules/verwaltung/meldungen.js",
+          "src/modules/datencenter/meldungen.js",
+          "src/modules/verwaltung/__tests__/sim5-x05-famille-res-muet.test.jsx"
+        ],
+        "modifies_ligne_pour_ligne": [
+          "src/modules/verwaltung/components/VerwaltungBereich.jsx — 6 pour 6, 3114 -> 3114, chaque hunk @@ -N +N @@ (fichier CITE PAR LIGNE par le LAUF 4 ; l import est replie sur la ligne 22 existante, jamais insere)",
+          "src/modules/datencenter/components/DatencenterSituationen.jsx — 3 pour 3, 185 -> 185"
+        ]
+      },
+      "phrases": "Deja traduites, aucune clef neuve : tt(\"Datei nicht gefunden\") (5 tables) et tt(\"abgelehnt\") (i18n.js:283).",
+      "vert": {
+        "banc": "10 / 10",
+        "voisins_verwaltung": "79 fichiers / 1004 clauses",
+        "voisins_datencenter": "32 fichiers / 360 clauses",
+        "eslint": "propre sur les 5 fichiers touches",
+        "gate_sweep": "673 / 4206 verts / 0 rouge / 3197 sans / 69 sans tor — identique a toutes les lectures de la campagne",
+        "befunde_m4": "relu : aucun rouge tenu ouvert chez moi (sa seule entree voisine vise antraege, a O3)",
+        "sondes_pruefstand": "les deux sondes qui mentionnent la phrase restent satisfaites : verwaltung-3.mjs:2578 n en parle qu en COMMENTAIRE, r07-a10-medizinisch-loeschen-probe.mjs:274 cherche /protokolliert/ que les TROIS cas gardent."
+      },
+      "bruit_rendu": "docs/AUTOPILOT/REPRISE-2026-10-01/mesures/k3-datencenter-messung.json a ete reecrit par le passage des bancs (win32 -> linux, des millisecondes). Hors perimetre : RENDU tel qu il etait, non livre.",
+      "aucun_droit_touche": true,
+      "fix": "fix/X05-FAMILLE-RES-MUET.md",
+      "evidence": "evidence/X05-FAMILLE-RES-MUET/fix/{rouge,vert}.txt"
     }
   ],
   "x05_missing_reason": {
@@ -141,7 +186,8 @@
       "quoi": "src/modules/dateien/repository.js porte deux erreurs de lint (verlaufAkteur et istProfil importes sans usage), arrivees avec 07aad1246.",
       "pourquoi_pas_ferme": "Fichier de MON perimetre, mais travail d une AUTRE ligne en cours : ces imports peuvent etre destines a sa suite. Je ne touche pas, je nomme.",
       "ferme_quand": "la ligne qui a pose 07aad1246 termine son lot, ou la coordination me dit de le nettoyer."
-    }
+    },
+    "BLANC-O4-X05-03 — la convention « une porte du register rend toujours un objet, jamais null » n est ecrite nulle part, et le helper porte() de DatencenterSituationen en depend (fix/X05-FAMILLE-RES-MUET.md §4-b). Une clause qui l exige des portes fermerait le couplage. C est chez moi, mais c est une LOI NEUVE, pas un ecart : je la propose au lieu de la poser."
   ],
   "interdits_respectes": [
     "aucun rouge masque : pas de skip / todo / it.fails, aucun timeout hausse, aucun plafond remonte ; la seule graphie de banc desserree est prouvee mordante sur les trois facons de casser sa loi",
@@ -156,7 +202,7 @@
     "jamais la suite complete : bancs cibles, --maxWorkers=1, un lancement a la fois",
     "commit et push apres chaque geste utile : le rouge a ete pousse AVANT que le correctif existe"
   ],
-  "prochaine_action_exacte": "RIEN n est en cours. Les trois lots demandes par Wilfrid sont rendus, verts et pousses (dernier commit de code 6c7a10065). La famille BESTAETIGUNG-REFRESH relayee le 22.10 est routee a O3 (ROUTAGE.jsonl l.53) et n est PAS a moi. Si Wilfrid m autorise nommement a franchir le perimetre pour ce lot, le premier geste est le rouge des trois `if (res)` muets (UnbestaetigtBoard.jsx:392, :434, :502) : monter l ecran et exiger que le non-effet se NOMME, au gabarit de sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx.",
+  "prochaine_action_exacte": "RIEN n est en cours. Quatre lots rendus, verts et pousses. Pour aller plus loin dans cette famille, le geste suivant est BLANC-O4-X05-03 : une clause qui exige des portes du register qu elles rendent toujours un objet, ce qui fermerait le seul couplage non garde que l inventaire a trouve.",
   "blancs_fermes_par_ce_lot": [
     {
       "id": "BLANC-O4-X05-01",

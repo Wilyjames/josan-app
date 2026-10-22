@@ -19,7 +19,7 @@ import { clean, euro, prozent } from "../../../lib/format.js";
 import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
 import { sGet, ausstehendeSchreibungen } from "../../../lib/storage.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
-import { useVerwaltung } from "../hooks.js";
+import { useVerwaltung } from "../hooks.js"; import { medizinischZugriffMeldung } from "../meldungen.js";
 // 04.09.2026, ronde 7 — le bouton de retour (motif obligatoire) et la liste
 // des rôles qui l'obtiennent, LUE à côté de la porte qu'elle garde plutôt que
 // recopiée ici (modèle `EINSATZ_FREIGABE_ROLLEN` de la ronde 6).
@@ -2497,11 +2497,11 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
   const oeffnen = async (d) => {
     try {
       const r = await vw.medizinischOeffnen({ dokumentId: d.id, akteur });
-      if (r.dateiId) {
-        const f = await getFile(r.dateiId);
-        if (f && f.data) { downloadDataUrl(r.fname || f.name || "dokument", f.data); }
-      }
-      toast && toast("🔒 " + tt("Zugriff protokolliert (DSGVO)") + (r.dateiId ? "" : " · " + tt("keine Datei hinterlegt")));
+      let dateiDa = false;
+      if (r.dateiId) { const f = await getFile(r.dateiId); dateiDa = !!(f && f.data);
+        if (dateiDa) downloadDataUrl(r.fname || f.name || "dokument", f.data); }
+      const m = medizinischZugriffMeldung({ dateiId: r.dateiId, dateiDa });
+      toast && toast(m.text, m.ton);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
