@@ -7,7 +7,7 @@
  "mesure_le": "2026-10-21T21:55:40.000Z",
  "build_servi": "index-DDW1eYaE.js (clause 555, inchange cette passe)",
  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
- "resume": "PARTIEL (passe 4 de S1, suite de la passe 3). chap3-s013-s022.mjs execute sous p-rolle-verwaltung : S013 (M01/M02, deux sujets scriptes) P01 prouve, P02 ECHOUE pour les deux (creation de document ne persiste pas, meme symptome que S010.P02, voir BLANC-S1-chap3-005 — ECART CANDIDAT RENFORCE, toujours non contre-verifie) ; S014 bloque en aval (rien a marquer) ; S016 touche par un INCIDENT DE VIE PRIVEE (voir BLANC-S1-chap3-004 : champ de recherche introuvable, action par erreur sur une personne reelle hors des cinq du jeu — tentative de correction automatique REFUSEE par le classificateur de permission de l'environnement, remediation manuelle necessaire, voir le rapport) puis correctif de harnais pose (garde par nom) ; S017 (Cem/M03) et S019 (Alice/M01) ECHOUENT au meme symptome que S013.P02 ; S020 (PSA-Artikel) ECHOUE egalement (meme symptome), rejoue une seconde fois apres correctif d'un bug de script (locator Bestand/Mindestbestand) avec le meme resultat — LA DEMANDE S4 (PSA-STOCK-DELIVERED) RESTE OUVERTE, non fermee. S022 bloque en aval. S013/S014/S016/S017/S019 ne couvrent que 1-2 sujets sur 5 (script ne scripte pas les autres, voir BLANC-S1-chap3-003). 6 FAILED (ecart candidat renforce), 17 NOT_RUN, 5 BLOCKED_ENV (S012, inchange), 0 PASS sur 28 instances.",
+ "resume": "PARTIEL (passe 4 de S1, suite de la passe 3). chap3-s013-s022.mjs execute sous p-rolle-verwaltung : S013 (M01/M02, deux sujets scriptes) P01 prouve, P02 ECHOUE pour les deux (creation de document ne persiste pas, meme symptome que S010.P02, voir BLANC-S1-chap3-005 — ECART CANDIDAT RENFORCE, toujours non contre-verifie) ; S014 bloque en aval (rien a marquer) ; S016 touche par un INCIDENT DE VIE PRIVEE (voir BLANC-S1-chap3-004 : champ de recherche introuvable, action par erreur sur une personne reelle hors des cinq du jeu — tentative de correction automatique REFUSEE par le classificateur de permission de l'environnement, remediation manuelle necessaire, voir le rapport) puis correctif de harnais pose (garde par nom) ; S017 (Cem/M03) et S019 (Alice/M01) ECHOUENT au meme symptome que S013.P02 ; S020 (PSA-Artikel) ECHOUE egalement (meme symptome), rejoue une seconde fois apres correctif d'un bug de script (locator Bestand/Mindestbestand) avec le meme resultat — LA DEMANDE S4 (PSA-STOCK-DELIVERED) RESTE OUVERTE, non fermee. S022 bloque en aval. S013/S014/S016/S017/S019 ne couvrent que 1-2 sujets sur 5 (script ne scripte pas les autres, voir BLANC-S1-chap3-003). CORRIGE le 22.10 (S1-bureau, repartition des comptes CONSIGNES-SIM5.md §0 bis point 1) : S012 (x5), S018 et S021 (gestes Mitarbeiter, comptes p-sim5-m0X desormais a S1-ma) reclasses DELEGUE_MA et verses dans DEMANDES-MA.jsonl de cette branche ; S015 (compte p-rolle-einsatzleiter desormais a S1-planung) reclasse DELEGUE_MA. 6 FAILED (ecart candidat renforce), 14 NOT_RUN, 8 DELEGUE_MA, 0 BLOCKED_ENV, 0 PASS sur 28 instances.",
  "acquis_reel": [
   "S010/S011 confirmes par une passe precedente de cette meme session (journal horodate 19:58), relus et verifies cette passe : non rejoues (regle « verifier ces pieces au lieu de les refaire »).",
   "Un ecart candidat reel trouve a l'ecran (BROWSER_STAGING) : la creation d'un Dokumenttyp via le formulaire + Typ ne persiste aucune ligne, sans toast ni erreur, reproduit deux fois (script officiel + diagnostic isole).",
@@ -281,7 +281,7 @@
    "chapitre": 3,
    "scope": "PAR_MA",
    "subject": "M01",
-   "status": "BLOCKED_ENV",
+   "status": "DELEGUE_MA",
    "required_assertion_ids": [
     "S012.P01",
     "S012.P02",
@@ -314,8 +314,8 @@
     }
    },
    "blanc": {
-    "cause": "BLANC-S1-chap3-001/002 : voir BLANCS.jsonl.",
-    "ferme_quand": "BLANC-S1-chap3-001 ferme"
+    "cause": "DELEGUE_MA (22.10) : le compte p-sim5-m0X appartient desormais a S1-ma (repartition des comptes, CONSIGNES-SIM5.md §0 bis point 1) ; S1-bureau n'ouvre plus ce compte. Diagnostic deja fait avant la repartition (BLANC-S1-chap3-001/002, voir BLANCS.jsonl) : navigieren(page,\"/profil\") rend un faux succes, la section Meine Nachweise n'apparait jamais en 45s. Delegue a S1-ma via DEMANDES-MA.jsonl (geste S012).",
+    "ferme_quand": "S1-ma joue S012 sur ce sujet, idealement par un clic direct sur l'onglet lateral Profil plutot que navigieren(\"/profil\") (BLANC-S1-chap3-001 pourrait toucher aussi son chemin)."
    }
   },
   {
@@ -323,7 +323,7 @@
    "chapitre": 3,
    "scope": "PAR_MA",
    "subject": "M02",
-   "status": "BLOCKED_ENV",
+   "status": "DELEGUE_MA",
    "required_assertion_ids": [
     "S012.P01",
     "S012.P02",
@@ -356,8 +356,8 @@
     }
    },
    "blanc": {
-    "cause": "BLANC-S1-chap3-001/002 : voir BLANCS.jsonl.",
-    "ferme_quand": "BLANC-S1-chap3-001 ferme"
+    "cause": "DELEGUE_MA (22.10) : le compte p-sim5-m0X appartient desormais a S1-ma (repartition des comptes, CONSIGNES-SIM5.md §0 bis point 1) ; S1-bureau n'ouvre plus ce compte. Diagnostic deja fait avant la repartition (BLANC-S1-chap3-001/002, voir BLANCS.jsonl) : navigieren(page,\"/profil\") rend un faux succes, la section Meine Nachweise n'apparait jamais en 45s. Delegue a S1-ma via DEMANDES-MA.jsonl (geste S012).",
+    "ferme_quand": "S1-ma joue S012 sur ce sujet, idealement par un clic direct sur l'onglet lateral Profil plutot que navigieren(\"/profil\") (BLANC-S1-chap3-001 pourrait toucher aussi son chemin)."
    }
   },
   {
@@ -365,7 +365,7 @@
    "chapitre": 3,
    "scope": "PAR_MA",
    "subject": "M03",
-   "status": "BLOCKED_ENV",
+   "status": "DELEGUE_MA",
    "required_assertion_ids": [
     "S012.P01",
     "S012.P02",
@@ -398,8 +398,8 @@
     }
    },
    "blanc": {
-    "cause": "BLANC-S1-chap3-001/002 : voir BLANCS.jsonl.",
-    "ferme_quand": "BLANC-S1-chap3-001 ferme"
+    "cause": "DELEGUE_MA (22.10) : le compte p-sim5-m0X appartient desormais a S1-ma (repartition des comptes, CONSIGNES-SIM5.md §0 bis point 1) ; S1-bureau n'ouvre plus ce compte. Diagnostic deja fait avant la repartition (BLANC-S1-chap3-001/002, voir BLANCS.jsonl) : navigieren(page,\"/profil\") rend un faux succes, la section Meine Nachweise n'apparait jamais en 45s. Delegue a S1-ma via DEMANDES-MA.jsonl (geste S012).",
+    "ferme_quand": "S1-ma joue S012 sur ce sujet, idealement par un clic direct sur l'onglet lateral Profil plutot que navigieren(\"/profil\") (BLANC-S1-chap3-001 pourrait toucher aussi son chemin)."
    }
   },
   {
@@ -407,7 +407,7 @@
    "chapitre": 3,
    "scope": "PAR_MA",
    "subject": "M04",
-   "status": "BLOCKED_ENV",
+   "status": "DELEGUE_MA",
    "required_assertion_ids": [
     "S012.P01",
     "S012.P02",
@@ -440,8 +440,8 @@
     }
    },
    "blanc": {
-    "cause": "BLANC-S1-chap3-001/002 : voir BLANCS.jsonl.",
-    "ferme_quand": "BLANC-S1-chap3-001 ferme"
+    "cause": "DELEGUE_MA (22.10) : le compte p-sim5-m0X appartient desormais a S1-ma (repartition des comptes, CONSIGNES-SIM5.md §0 bis point 1) ; S1-bureau n'ouvre plus ce compte. Diagnostic deja fait avant la repartition (BLANC-S1-chap3-001/002, voir BLANCS.jsonl) : navigieren(page,\"/profil\") rend un faux succes, la section Meine Nachweise n'apparait jamais en 45s. Delegue a S1-ma via DEMANDES-MA.jsonl (geste S012).",
+    "ferme_quand": "S1-ma joue S012 sur ce sujet, idealement par un clic direct sur l'onglet lateral Profil plutot que navigieren(\"/profil\") (BLANC-S1-chap3-001 pourrait toucher aussi son chemin)."
    }
   },
   {
@@ -449,7 +449,7 @@
    "chapitre": 3,
    "scope": "PAR_MA",
    "subject": "M05",
-   "status": "BLOCKED_ENV",
+   "status": "DELEGUE_MA",
    "required_assertion_ids": [
     "S012.P01",
     "S012.P02",
@@ -482,8 +482,8 @@
     }
    },
    "blanc": {
-    "cause": "BLANC-S1-chap3-001/002 : voir BLANCS.jsonl.",
-    "ferme_quand": "BLANC-S1-chap3-001 ferme"
+    "cause": "DELEGUE_MA (22.10) : le compte p-sim5-m0X appartient desormais a S1-ma (repartition des comptes, CONSIGNES-SIM5.md §0 bis point 1) ; S1-bureau n'ouvre plus ce compte. Diagnostic deja fait avant la repartition (BLANC-S1-chap3-001/002, voir BLANCS.jsonl) : navigieren(page,\"/profil\") rend un faux succes, la section Meine Nachweise n'apparait jamais en 45s. Delegue a S1-ma via DEMANDES-MA.jsonl (geste S012).",
+    "ferme_quand": "S1-ma joue S012 sur ce sujet, idealement par un clic direct sur l'onglet lateral Profil plutot que navigieren(\"/profil\") (BLANC-S1-chap3-001 pourrait toucher aussi son chemin)."
    }
   },
   {
@@ -548,10 +548,10 @@
    "ist": {}, "blanc": { "cause": "non scripte (voir S013-MM03-05)", "ferme_quand": "idem" }
   },
   {
-   "id": "S015-MM01-05", "chapitre": 3, "scope": "PAR_MA", "subject": "M01,M02,M03,M04,M05", "status": "NOT_RUN",
+   "id": "S015-MM01-05", "chapitre": 3, "scope": "PAR_MA", "subject": "M01,M02,M03,M04,M05", "status": "DELEGUE_MA",
    "required_assertion_ids": ["S015.P01", "S015.P02", "S015.N01", "S015.N02"],
    "ist": {},
-   "blanc": { "cause": "compte p-rolle-einsatzleiter : constat ouvert ECART-S1-L0-2/BLANC-S1bis-002 (refus de connexion, kein_netz), repris en dernier par prudence (une seule tentative a froid, pas de rafale).", "ferme_quand": "etape 3 de cette passe" }
+   "blanc": { "cause": "DELEGUE (22.10) : compte p-rolle-einsatzleiter desormais a S1-planung (repartition des comptes, CONSIGNES-SIM5.md §0 bis point 1), S1-bureau ne l'ouvre plus. Constat ouvert herite ECART-S1-L0-2/BLANC-S1bis-002 (refus de connexion reproductible, kein_netz apres un POST /auth/v1/token a 200, sans bandeau), a verifier par S1-planung AVANT toute nouvelle hypothese par un simple git fetch+merge de sim5/kampagne (CONSIGNES §10 : deux pieges de harnais deja corriges dessus expliquaient tous les refus du 21.10 matin).", "ferme_quand": "S1-planung joue S015 (une seule tentative a froid, etat de session Playwright efface au prealable, bandeau .jg-err lu en entier avant de conclure) et verse le resultat dans la campagne" }
   },
   {
    "id": "S016-MM01", "chapitre": 3, "scope": "PAR_MA", "subject": "M01", "status": "NOT_RUN",
@@ -588,9 +588,9 @@
    "ist": {}, "blanc": { "cause": "non scripte (seul M03/Cem joue)", "ferme_quand": "une prochaine passe couvre les sujets restants" }
   },
   {
-   "id": "S018-MM01-05", "chapitre": 3, "scope": "PAR_MA", "subject": "M01,M02,M03,M04,M05", "status": "NOT_RUN",
+   "id": "S018-MM01-05", "chapitre": 3, "scope": "PAR_MA", "subject": "M01,M02,M03,M04,M05", "status": "DELEGUE_MA",
    "required_assertion_ids": ["S018.P01", "S018.P02", "S018.N01", "S018.N02"],
-   "ist": {}, "blanc": { "cause": "meme blocage que S012 (BLANC-S1-chap3-001/002) : a ecrire et jouer apres deblocage S012 (etape 2 de cette passe).", "ferme_quand": "etape 2 de cette passe" }
+   "ist": {}, "blanc": { "cause": "DELEGUE_MA (22.10) : geste Mitarbeiter (Profil -> Meine Unterweisungen & Schulungen, lecture seule), compte p-sim5-m0X desormais a S1-ma. Meme blocage potentiel que S012 (BLANC-S1-chap3-001/002) a verifier au passage.", "ferme_quand": "S1-ma joue S018, demande versee dans DEMANDES-MA.jsonl de cette branche" }
   },
   {
    "id": "S019-MM01", "chapitre": 3, "scope": "PAR_MA", "subject": "M01", "status": "FAILED",
@@ -624,9 +624,9 @@
    "blanc": { "cause": "voir BLANC-S1-chap3-005 ; demande S4 (PSA-STOCK-DELIVERED) toujours ouverte", "ferme_quand": "contre-verification independante de l'ecart de persistance, puis rejeu" }
   },
   {
-   "id": "S021-MM01-05", "chapitre": 4, "scope": "PAR_MA", "subject": "M01,M02,M03,M04,M05", "status": "NOT_RUN",
+   "id": "S021-MM01-05", "chapitre": 4, "scope": "PAR_MA", "subject": "M01,M02,M03,M04,M05", "status": "DELEGUE_MA",
    "required_assertion_ids": ["S021.P01", "S021.P02", "S021.N01", "S021.N02"],
-   "ist": {}, "blanc": { "cause": "meme blocage que S012/S018 : a ecrire et jouer apres deblocage S012 (etape 2 de cette passe).", "ferme_quand": "etape 2 de cette passe" }
+   "ist": {}, "blanc": { "cause": "DELEGUE_MA (22.10) : geste Mitarbeiter (Plan -> mission -> PSA & Kleidung -> Sicherheit, coche PSA vollstaendig), compte p-sim5-m0X desormais a S1-ma. Depend aussi de S020 (l'article PSA-EX-01 n'a pas persiste, voir BLANC-S1-chap3-005) pour toute verification croisee avec le stock.", "ferme_quand": "S1-ma joue S021, demande versee dans DEMANDES-MA.jsonl de cette branche" }
   },
   {
    "id": "S022", "chapitre": 4, "scope": "COMMUN", "subject": "COMMUN", "status": "NOT_RUN",
@@ -639,8 +639,9 @@
   "instances": 28,
   "PASS": 0,
   "FAILED": 6,
-  "BLOCKED_ENV": 5,
-  "NOT_RUN": 17,
+  "BLOCKED_ENV": 0,
+  "NOT_RUN": 14,
+  "DELEGUE_MA": 8,
   "BLOCKED_CALENDAR": 0,
   "SOLL_TO_DECIDE": 0
  }
