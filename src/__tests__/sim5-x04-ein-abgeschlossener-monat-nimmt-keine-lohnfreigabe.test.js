@@ -106,7 +106,10 @@ describe("SIM5 · X04 — la clôture centrale du mois entre dans Lohn-Monat", (
     });
     it("Lohn-Monat refuse par LA MÊME autorité de mot, sans recopier la phrase", () => {
       expect(LOHNMONAT).toContain("zentralesMonatsUrteil(mk,lohnMonatZu)");
-      expect(corps("zentralesMonatsUrteil")).toContain(`tt("${WOCHENPLAN_SATZ}")`);
+      // Le MOT n'a qu'une maison : `monatsSperrSatz`. `zentralesMonatsUrteil`
+      // juge, il ne parle pas — il lui demande la phrase.
+      expect(corps("zentralesMonatsUrteil")).toContain("monatsSperrSatz(mk)");
+      expect(corps("monatsSperrSatz")).toContain(`tt("${WOCHENPLAN_SATZ}")`);
     });
     it("et Lohn-Monat ne recopie PAS la phrase : il la demande", () => {
       expect(LOHNMONAT).not.toContain(WOCHENPLAN_SATZ);

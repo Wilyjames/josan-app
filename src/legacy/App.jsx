@@ -8662,7 +8662,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const zeileBis=nurZeile?((zeilenBilden(week).find(L=>L.kaesten.some(k=>k.bi===bi))||{kaesten:[{bi}]}).kaesten.map(k=>k.bi)):[];
     const plan=nurZeile
       ?baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,bis:zeileBis})
-      :baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});
+      :baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});const zuMonat=await ersterGesperrterMonat([...new Set(plan.refs.flatMap(r=>{const w0=data.weeks.find(x=>x.tag===r.weekTag);return w0?wochenMonate(w0.monday):[];}))],(k)=>abschlussRepository.istGeschlossen(k));if(zuMonat){toast(monatsSperrSatz(zuMonat),"err");return;}
     // Cascade sur toute l'application, réparable seulement par un backup.
     if(nurZeile){
       if(!await frage({titel:tt("Diese Zeile wirklich löschen?"),text:`${titel} · ${weekLabel(week)}`,
@@ -22219,9 +22219,17 @@ function useZentraleMonatssperre(monate){
   return zu;
 }
 
-/** Le refus qui NOMME le mois, au MOT du Wochenplan (`monatSperrt`,
- *  l.7634) : une seule autorite de mot pour un seul fait. Rend "" quand
- *  rien ne s'y oppose — et "" se lit « pas de motif », jamais « clos ». */
+/** LE MOT du refus, et il n'y en a qu'un : celui du Wochenplan
+ *  (`monatSperrt`, l.7634). Il NOMME le mois en toutes lettres — jamais sa
+ *  cle brute. Tout geste de la coque qui refuse un mois clos passe par
+ *  ici : une seule autorite de mot pour un seul fait (n'326). */
+function monatsSperrSatz(mk){
+  return`${monthLabel(mk)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`;
+}
+
+/** Le jugement d'un jour ou d'un mois affiche, pour un geste qui tient la
+ *  carte rendue par `useZentraleMonatssperre`. Rend "" quand rien ne s'y
+ *  oppose — et "" se lit « pas de motif », jamais « clos ». */
 function zentralesMonatsUrteil(mk,zu){
-  return(mk&&zu&&zu[mk])?`${monthLabel(mk)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`:"";
+  return(mk&&zu&&zu[mk])?monatsSperrSatz(mk):"";
 }

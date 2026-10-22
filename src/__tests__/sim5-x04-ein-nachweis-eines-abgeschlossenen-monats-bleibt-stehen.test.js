@@ -113,7 +113,9 @@ describe("SIM5 · X04/LNView — un Nachweis d'un mois clos ne bouge plus", () =
     });
     it("il ne recopie pas la phrase du refus : il la demande", () => {
       expect(LN).not.toContain(WOCHENPLAN_SATZ);
-      expect(corps("zentralesMonatsUrteil")).toContain(`tt("${WOCHENPLAN_SATZ}")`);
+      // Le MOT n'a qu'une maison : `monatsSperrSatz`, à qui le jugement le demande.
+      expect(corps("zentralesMonatsUrteil")).toContain("monatsSperrSatz(mk)");
+      expect(corps("monatsSperrSatz")).toContain(`tt("${WOCHENPLAN_SATZ}")`);
     });
   });
 

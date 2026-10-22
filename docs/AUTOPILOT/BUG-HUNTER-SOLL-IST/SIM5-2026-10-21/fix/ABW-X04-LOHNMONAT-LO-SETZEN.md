@@ -190,7 +190,7 @@ l'écran à ce jour :
 | ligne | geste | ce qu'il écrit |
 |---|---|---|
 | ~~`14426, 14569, 14575, 14583, 14611, 14662`~~ | ~~`LNView`~~ | **FERMÉ, geste B ci-dessous** |
-| `8650→8723` | `delB` (× / Zeile) | **supprime des blocs dans TOUTES les semaines** — alors que `delSchicht` (l.8457) est gardé l.8451 ; le motif ⑫ de la maison, « le retour mieux gardé que l'aller », ici **inversé** |
+| ~~`8650→8723`~~ | ~~`delB`~~ | **FERMÉ, geste C ci-dessous** |
 | `8261→8309` | `dupAusfuehren`, volet « semaine SUIVANTE » | jour 0 d'une **autre** semaine (`nw.wi2`) : l.8261 ne filtre `!monatSperrt(d)` que pour `d<7`, et `monatZu` ne connaît que les mois de la semaine **affichée** |
 | `12201` | `PlanKonflikte.onWahl` | `Object.assign(w, r.woche)` |
 | `12254` | `ErsatzKette.onWoche` | remplace **tous** les blocs de la semaine |
@@ -283,6 +283,87 @@ abgeschlossen: keine Änderung mehr möglich. » Les deux lisent la même autori
 de **donnée** ; c'est le **mot** qui diverge, et l'une montre la clé du mois au
 lieu de son nom. Antérieur à SIM5, non bloquant, et une question de mot
 n'appartient pas à la coque.
+
+## Geste C — `delB` : une Baustelle supprimée n'emporte pas un mois clos
+
+Le plus **grave** des restants — le seul qui détruit. Banc :
+`src/__tests__/sim5-x04-eine-baustelle-nimmt-einen-abgeschlossenen-monat-nicht-mit.test.js`,
+14 clauses, preuves dans `evidence/.../fix-delb/`.
+
+**Le motif ⑫ de la maison, ici à l'envers.** `delSchicht` (`App.jsx:8457`), qui
+retire **une** Schicht d'**un** jour, demande le mois clos (l.8451,
+`monatSperrt(d)`) et refuse en le nommant. `delB` (l.8650), qui supprime une
+Baustelle **entière** — « Cascade sur toute l'application, réparable seulement
+par un backup », dit son propre commentaire — ne le demandait **jamais**. Le
+petit geste était gardé, le grand ne l'était pas.
+
+**Et il ne touche pas que la semaine affichée.** `baustellenLoeschplan` parcourt
+`data.weeks` et rend des `refs` dans **toutes** les semaines ; la l.8723 boucle
+dessus et filtre les blocs de chacune. Une Baustelle qui court sur octobre clos
+et novembre ouvert perdait donc **aussi** ses jours d'octobre — des jours dont
+la paie est partie, effacés sans un mot. C'est aussi pourquoi le `monatZu` du
+Wochenplan ne pouvait pas servir ici : **il ne connaît que les mois de la
+semaine affichée.** La garde demande donc les mois de **chaque semaine que le
+plan nomme**, par l'autorité unique — et `delB` est déjà `async`, donc elle se
+lit par un `await` franc, sans état React.
+
+**Le mur se dit avant qu'on tape « LÖSCHEN ».** `delB` fait taper le mot avant
+d'agir ; refuser après l'aurait fait découvrir trop tard. La maison a déjà
+tranché l'inverse (§0 bis, 22.10 07 h : « une porte qu'on ne peut pas
+satisfaire est un mur : l'écran doit le dire **avant** le clic, pas après »). Le
+refus se pose donc **après le plan** — il faut savoir quelles semaines sont
+touchées — et **avant la question**, donc avant `baustelleSidecarsLoeschen` et
+avant tout `updateWeek`. Le bloc ④ du banc épingle cet ordre.
+
+**Ce qu'on ne fait PAS, et c'est une décision.** On ne supprime pas « la part
+ouverte » en laissant la part close : découper une cascade que personne n'a
+demandé de découper serait un comportement **neuf**, et un demi-effacement
+silencieux. La cascade est refusée **entière**, avec le nom du mois qui
+l'arrête ; le mois rouvert, le geste repasse. **Témoin** (bloc ⑤) : une
+Baustelle dont toutes les semaines tombent dans des mois **ouverts** se
+supprime exactement comme avant — la lecture seule, le mot tapé et le verrou de
+cascade restent tous les trois en place.
+
+### Et le MOT a désormais une seule maison
+
+Ce geste a fait apparaître le besoin : `delB` connaît déjà la clé du mois clos
+(l'autorité la lui rend), il n'a pas de carte à consulter. Plutôt que de
+recopier la phrase une troisième fois, elle a été sortie dans
+**`monatsSperrSatz(mk)`** (fin de fichier), et `zentralesMonatsUrteil` la lui
+**demande** : le jugement juge, il ne parle pas. Tout geste de la coque qui
+refuse un mois clos passe par là — c'est la règle que la maison écrit
+elle-même à côté de `monatSperrt` (« une seule autorité de mot pour un seul
+fait », n°326). Les bancs des gestes A et B ont été recalés sur cette maison
+dans le **même** geste : ils exigent maintenant que `zentralesMonatsUrteil`
+**délègue** et que `monatsSperrSatz` porte la phrase. Aucune assertion n'a été
+retirée ni affaiblie — elles suivent le mot là où il vit.
+
+| @@ | ligne | ce qui change |
+|---|---|---|
+| `-8665 +8665` | `App.jsx:8665` | la garde des mois de toutes les semaines du plan, et son refus |
+| `-22222,3 +22222,11` | fin de fichier | `monatsSperrSatz`, la maison unique du mot |
+| `-22226 +22234` | fin de fichier | `zentralesMonatsUrteil` lui demande la phrase |
+
+**Un seul remplacement 1:1 dans le corps (l.8665)** ; tout le reste est dans le
+bloc de fin de fichier, après l'ancienne dernière ligne : 22 227 → 22 235.
+Aucune citation ne glisse.
+
+- **Rouge** (`evidence/.../fix-delb/rouge.txt`), banc final joué contre le code
+  d'avant (`App.jsx` remis par `git stash`, puis rendu identique — vérifié) :
+  **4 rouges / 10 verts**, les quatre sur le branchement et l'ordre du refus.
+- **Vert** (`evidence/.../fix-delb/vert.txt`) : **44/44**, les **trois** bancs
+  X04 ensemble.
+- **Voisins du Wochenplan et des cascades**
+  (`evidence/.../fix-delb/voisins.txt`) : **12 fichiers, 96 verts, 0 rouge** —
+  S77 la cascade qui travaillait encore, la cascade du storno, S58, S01 le
+  Kasten du dimanche soir, S53, S63, le jumeau du Wochenplan, le refus de la
+  Rechnungs-Nr, R13, X18 la Schicht et son jour, S20 Monatsgrenze, le verrou de
+  mois du Material.
+- **Registres d'ancres, bancs du Gate Sweep, `bugs947/l01` + `l16`, couloir
+  responsive** (`evidence/.../fix-delb/gardes-apres.txt`) : **57 fichiers,
+  561 verts, 0 rouge**.
+- **Gate Sweep, le moteur** : **4206 verts · rot: 0 · ohne: 3197 · ohneTor:
+  68** — inchangé chiffre pour chiffre, pour la troisième fois.
 
 ## L'effet de bord de la mesure — ce n'est PAS à O1
 
