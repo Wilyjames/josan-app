@@ -3796,3 +3796,29 @@ sans BLOCKED_ENV, stabilisation réussie dès le premier essai.
 Preuve complète : `ist/A17-A18-remontee-couts.json`,
 `evidence/CHAP25-REMONTEE-COUTS/` (captures des 4 écrans), branche
 `sim5/kap-ln`, commit `f9a7b9a0b`. Créneau rendu avec cette preuve.
+
+## 22.10, 21 h 52 UTC (réel) — Material : créneau rendu (interrompu par la pose à 21 h 51)
+
+Créneau ouvert à 21 h 49:46 UTC, après « LN+Statistik : créneau rendu à
+21 h 45 ». `build_servi` lu en premier : `index-Bm9QYjqY.js` — CONFORME,
+aux deux tentatives. Mandat : rejouer le Soll du chapitre 14 sur le build
+servi ; 525 reste BLANC (reconfirmé, mêmes deux boutons sur la carte
+Artikel, aucune action de location).
+
+**M03 (Cem Muster, Musterstadt B) : PASS.** Verfügbar 3→2, delta=1,
+conforme, aucun refus.
+**M04 (Daria Muster, Musterstadt B) : PASS.** Verfügbar 2→1, delta=1,
+conforme, aucun refus.
+
+S069 est maintenant couvert PASS pour M01 (vague 1), M02/M03/M04 (ce
+soir) — seul M05 (Elena Beispiel, Musterstadt C) reste à rejouer pour une
+couverture complète des 5 instances de la fixture.
+
+**Arrêt sur ordre** (message direct du coordinateur, ~21 h 51 UTC : pose
+du staging dans les 5 minutes). Mon dernier geste (M04) était déjà
+terminé et le navigateur déjà fermé à 21 h 50:59 UTC, AVANT ce message —
+confirmé `ps aux` à 21 h 51:43 UTC, zéro processus Chromium résiduel. M05
+NON TENTÉ, aucune 3e écriture lancée après l'ordre.
+
+Preuve complète : `evidence/chap14-creneau6/` (RESULTATS horodatés M03 et
+M04), branche `sim5/kap-14-material`. Créneau rendu.
