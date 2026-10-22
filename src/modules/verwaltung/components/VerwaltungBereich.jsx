@@ -1739,7 +1739,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
 //     disait 31.03 ; `uebertragGueltig` a toujours tranché au 30.03)
 // ============================================================
 export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = false }) {
-  const now = new Date();
+  const now = new Date(); const wacheFehler = useSchreibWache("verwaltung", "urlaubSpeichern");
   const [edit, setEdit] = useState(null); // maId | null
   const [entwurf, setEntwurf] = useState({});
   // n°73 : le DOSSIER par Mitarbeiter d'abord — son Anfrage, son
@@ -1911,7 +1911,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
     <section className="sec">
       <div className="sec-h"><span className="sec-n">🏖</span>
         <span className="sec-t">{tt("URLAUB-VERWALTUNG")}</span></div>
-      <div className="sec-b">
+      <div className="sec-b">{wacheFehler && <div className="hint orange" role="status" data-testid="verwaltung-urlaub-schreibwache-refus">🔒 {wacheFehler}</div>}
         {/* Bloc 10 : la Vorlage officielle — téléverser / consulter.
             24.09.2026 — et RETIRER (RueckwegKnopf, motif obligatoire). La
             ligne porte `data-rueckweg` quand le profil a ce retour : un
@@ -2007,12 +2007,12 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                   style={{ marginTop: 4, display: "block" }}>
                   ⚠ {tt("Jahreswechsel nicht übernommen: die Zahlen unten sind die von")} {k.jahr}
                   {". "}
-                  <button className="linkbtn" data-anker="verwaltung-urlaub-jahreswechsel-wieder"
+                  {!wacheFehler && <button className="linkbtn" data-anker="verwaltung-urlaub-jahreswechsel-wieder"
                     onClick={() => {
                       setUebernahmeFehler((st) => { const n = { ...st }; delete n[m.id]; return n; });
                       uebernehmen(m.id, { nochmal: true });
                     }}>
-                    ↻ {tt("erneut übernehmen")}</button>
+                    ↻ {tt("erneut übernehmen")}</button>}
                 </div>}
               {!meine.length && <div className="hint" style={{ marginTop: 6 }}>{tt("Noch kein Urlaubsantrag dieses Mitarbeiters.")}</div>}
               {meine.map((a) => (
@@ -2100,7 +2100,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                       <td className="r" data-lbl={tt("Übertrag")}><input className="inp cell w-menge" type="number" min="0" value={entwurf.uebertrag} onChange={(e) => setEntwurf({ ...entwurf, uebertrag: e.target.value })} /></td>
                       <td className="r" data-lbl={tt("Rest")}>—</td>
                       <td data-lbl={tt("Übertrag verfällt")}><input className="inp cell w-menge" type="number" value={entwurf.jahr} onChange={(e) => setEntwurf({ ...entwurf, jahr: e.target.value })} /></td>
-                      <td className="no-print"><button className="linkbtn" onClick={() => speichern(m.id)}>✓ {tt("Speichern")}</button> <button className="linkbtn" onClick={() => setEdit(null)}>✕</button></td>
+                      <td className="no-print">{!wacheFehler && <button className="linkbtn" onClick={() => speichern(m.id)}>✓ {tt("Speichern")}</button>} <button className="linkbtn" onClick={() => setEdit(null)}>✕</button></td>
                     </> : <>
                       <td className="r" data-lbl={tt("Anspruch")} title={anspr.ausVertrag ? tt("aus Vertrag") : ""}>{anspr.wert == null ? "—" : anspr.wert}</td>
                       {/* n°235 : le nombre RÉSERVÉ reste visible — c'est le
@@ -2124,8 +2124,8 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                         className={"r b " + (!restA.unbekannt && restA.wert < 0 ? "rot" : "")}>
                         {restA.unbekannt ? "—" : restA.wert}</td>
                       <td className="kos-datum" data-lbl={tt("Übertrag verfällt")}>{uebertragVerfaelltAm(k.jahr || now.getFullYear()).split("-").reverse().join(".")}</td>
-                      <td className="no-print"><button className="linkbtn" data-anker="verwaltung-urlaubskonto-bearbeiten"
-                        onClick={() => start(m)}>✎ {tt("bearbeiten")}</button></td>
+                      <td className="no-print">{!wacheFehler && <button className="linkbtn" data-anker="verwaltung-urlaubskonto-bearbeiten"
+                        onClick={() => start(m)}>✎ {tt("bearbeiten")}</button>}</td>
                     </>}
                   </tr>
                 );
@@ -2178,7 +2178,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
 //  4) KOSTEN — remontent au Statistiker (P7)
 // ============================================================
 export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = "", darfRueckweg = false }) {
-  const fp = useFuhrpark();
+  const fp = useFuhrpark(); const wacheFehler = useSchreibWache("verwaltung", "kostenSpeichern");
   const [form, setForm] = useState(null);
   const [vpf, setVpf] = useState({}); // Verpflegung je Baustelle : { baustelle: betrag }
   // Verpflegung déjà saisie par chantier (kategorie verpflegung, direkt).
@@ -2261,14 +2261,14 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rol
       <div className="sec-h"><span className="sec-n">💶</span>
         <span className="sec-t">{tt("KOSTEN")} ({vw.kostenPositionen.length})</span>
         <span className="grow" />
-        {!form && <button className="btn-ghost sm no-print kos-akt"
+        {!form && !wacheFehler && <button className="btn-ghost sm no-print kos-akt"
           onClick={() => setForm({ kategorie: "steuern", kategorieFrei: "", bezeichnung: "", betrag: "", datum: "", baustelle: "", fahrzeugId: "", mitarbeiterId: "", verteilungsregel: "pro_kopf_tag" })}>＋ {tt("Kostenposition")}</button>}
       </div>
       {/* 04.09.2026, ronde du formatage — le corps de KOSTEN empilait ses blocs
           à coups de `style={{margin:…}}` en px. Il coule maintenant dans un
           `.kf-liste` (colonne + gouttière de la maison) : aucune mesure en dur
           dans le JSX, un seul rythme vertical pour les quatre blocs. */}
-      <div className="sec-b">
+      <div className="sec-b">{wacheFehler && <div className="hint orange" role="status" data-testid="verwaltung-kosten-schreibwache-refus">🔒 {wacheFehler}</div>}
        <div className="kf-liste">
         <div className="hint">{tt("Diese Kosten fließen automatisch in die Statistik (Statistiker) — pro Baustelle oder pauschal verteilt. Leasing-Fahrzeuge kommen aus dem Fuhrpark.")}</div>
 
@@ -2307,7 +2307,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rol
                   <input className="inp w-betrag" type="number" step="0.01" min="0" inputMode="decimal"
                     aria-label={tt("Betrag (€)")} title={tt("Betrag (€)")}
                     value={vpf[b] || ""} placeholder="€" onChange={(e) => setVpf((x) => ({ ...x, [b]: e.target.value }))} />
-                  <button className="btn-ghost sm" title={tt("Speichern")} onClick={() => vpfSpeichern(b)}>＋</button>
+                  {!wacheFehler && <button className="btn-ghost sm" title={tt("Speichern")} onClick={() => vpfSpeichern(b)}>＋</button>}
                 </div>
               ))}
             </div>
@@ -2367,7 +2367,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rol
                 </JosanWahl></label>
             </div>
             <div className="kf-lt-akt">
-              <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>
+              {!wacheFehler && <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>}
               <button className="btn-ghost sm" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
             </div>
           </div>
@@ -2693,7 +2693,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
 // ============================================================
 export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false }) {
   const [artForm, setArtForm] = useState(null); const wacheFehler = useSchreibWache("verwaltung", "psaArtikelSpeichern");
-  const [bestForm, setBestForm] = useState(null); // Bestellung
+  const [bestForm, setBestForm] = useState(null); const wacheBestellung = useSchreibWache("verwaltung", "psaBestellungSpeichern");
   const artikel = useMemo(() => vw.psaArtikel || [], [vw.psaArtikel]);
   const bestellungen = vw.psaBestellungen || [];
   const unterMindest = useMemo(() => psaUnterMindest(artikel), [artikel]);
@@ -2852,10 +2852,10 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
               article qui vient de l'ordre du catalogue n'est pas un article
               choisi. Ouvert à vide, la porte refuse en nommant ce qui manque
               (« Artikel wählen oder benennen »). */}
-          {!bestForm && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} data-anker="verwaltung-psa-bestellung-anlegen"
+          {!bestForm && !wacheBestellung && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} data-anker="verwaltung-psa-bestellung-anlegen"
             onClick={() => setBestForm({ artikelId: "", menge: "", lieferant: "", betrag: "", datum: "", status: "offen", notiz: "" })}>＋ {tt("Bestellung")}</button>}
         </div>
-        <div className="sec-b">
+        <div className="sec-b">{wacheBestellung && <div className="hint orange" role="status" data-testid="verwaltung-psa-bestellung-schreibwache-refus">🔒 {wacheBestellung}</div>}
           {/* 05.09.2026, premium — les deux tuiles de montants prennent la
               MEME forme que le recap des Kosten (`kos-summen`) : etiquette en
               petites capitales larges, chiffre serre a chasse fixe. Les deux
@@ -2889,7 +2889,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
                   </JosanWahl></label>
               </div>
               <div className="kf-lt-akt" style={{ marginTop: 8 }}>
-                <button className="btn-prim fp-einst-btn" onClick={bestSpeichern}>{tt("Speichern")}</button>
+                {!wacheBestellung && <button className="btn-prim fp-einst-btn" onClick={bestSpeichern}>{tt("Speichern")}</button>}
                 <button className="btn-ghost sm" onClick={() => setBestForm(null)}>{tt("Abbrechen")}</button>
               </div>
             </div>
@@ -2913,7 +2913,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
                       <td className="r b tnum" data-lbl={tt("Betrag")}>{euro(b.betrag)}</td>
                       <td data-lbl={tt("Status")}><span className={"kf-chip " + st.farbe}>{tt(st.label)}</span></td>
                       <td className="no-print">
-                        {b.status !== "geliefert" && <button className="btn-ghost sm" onClick={() => bestLiefern(b)} data-anker="verwaltung.verwaltung.psa-bestellung-liefern">📦 {tt("geliefert")}</button>}
+                        {b.status !== "geliefert" && !wacheBestellung && <button className="btn-ghost sm" onClick={() => bestLiefern(b)} data-anker="verwaltung.verwaltung.psa-bestellung-liefern">📦 {tt("geliefert")}</button>}
                         {b.status !== "geliefert" && <button className="linkbtn" onClick={() => setBestForm({ ...b, betrag: b.betrag })}>✎</button>}
                         {/* 04.09.2026, ronde 7 — « geliefert » n'était plus qu'un
                             texte : le seul recours contre une case cochée par

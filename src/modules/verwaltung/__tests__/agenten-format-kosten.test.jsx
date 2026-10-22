@@ -168,7 +168,16 @@ describe("(c) les classes de la maison — aucune invention là où une famille 
     expect(KOSTEN_CODE).toContain('<label className="lbl">{tt("Betrag (€)")} *');
     expect(KOSTEN_CODE).toContain('className="inp w-betrag kos-betrag"');
     expect(KOSTEN_CODE).toContain('<DatumFeld className="inp"');
-    expect(KOSTEN_CODE).toMatch(/<div className="kf-lt-akt">\s*\n\s*<button className="btn-prim/);
+    // 22.10 (SIM5, X05-MISSING-REASON, sections sœurs) : le « Speichern » de ce
+    // formulaire porte une garde depuis que la section demande à `torWache`
+    // avant d'offrir le geste — `{!wacheFehler && <button className="btn-prim…`.
+    // La loi de cette clause ne bouge pas d'un mot : la rangée d'actions
+    // COMMENCE par le bouton primaire. Seule la ponctuation cède, juste assez
+    // pour une garde de plus et pas plus — `[^<\n]` interdit d'enjamber une
+    // balise ET de changer de ligne, donc une rangée qui mettrait un
+    // `btn-ghost` en tête, ou qui n'aurait plus de `btn-prim` du tout, rougit
+    // encore ici. Même desserrage que la clause ⑩ du rezept P6, même raison.
+    expect(KOSTEN_CODE).toMatch(/<div className="kf-lt-akt">\s*\n\s*[^<\n]{0,40}<button className="btn-prim/);
   });
 
   it("les textes d'aide sont en `.hint` — trois dans la section", () => {

@@ -254,14 +254,10 @@ n'est jamais désactivé sur un champ.
   staging. Ce qui est acquis est plus étroit et plus sûr : ce que les cinq
   sections OFFRENT et ce que les cinq portes ACCEPTENT sont désormais la même
   chose, lue au même endroit.
-* **Trois sections sœurs du même domaine ne portent pas encore la règle** —
-  `UrlaubTab`, `KostenTab` et la section « Bestellungen » de `PsaKleidungTab`
-  (porte `psaBestellungSpeichern`). Elles ne sont dans aucune des cinq instances
-  mesurées, et les y étendre serait élargir le lot de moi-même. Blanc nommé, à
-  trancher par la coordination : la règle vaut-elle pour tout le domaine
-  `verwaltung` ou seulement pour les gestes mesurés ? Leur chemin de refus, lui,
-  est déjà **sonore** — la famille (A) du banc vaut pour la porte, pas pour la
-  section.
+* ~~**Trois sections sœurs du même domaine ne portent pas encore la règle.**~~
+  **TRANCHÉ ET FERMÉ** le 22.10 après-midi par Wilfrid — « étends la règle aux
+  trois sections sœurs » : la règle vaut pour **tout le domaine `verwaltung`**,
+  pas seulement pour les gestes mesurés. Voir §9. `BLANC-O4-X05-01` est clos.
 
 ## 8. Les interdits, tenus
 
@@ -285,3 +281,134 @@ n'est jamais désactivé sur un champ.
   complète ;
 * commit et push après chaque geste utile — le rouge a été poussé avant que le
   correctif existe.
+
+---
+
+# 9. La règle étendue aux TROIS SECTIONS SŒURS — décision de Wilfrid, 22.10 après-midi
+
+**Son mot : « étends la règle aux trois sections sœurs (UrlaubTab, KostenTab,
+Bestellungen) ».** Cela tranche `BLANC-O4-X05-01`, que j'avais laissé ouvert
+nommé : **la règle d'écran vaut pour tout le domaine `verwaltung`**, pas
+seulement pour les cinq gestes que le contrat mesure. Les trois sœurs ne portent
+aucune instance SIM5 — elles portent le **même domaine**, donc le **même mur**.
+
+## 9.1 Les trois chemins, et ce qui les distingue
+
+| Section | Porte | Ancre du refus |
+|---|---|---|
+| `UrlaubTab:1741` | `urlaubSpeichern` | `verwaltung-urlaub-schreibwache-refus` |
+| `KostenTab:2180` | `kostenSpeichern` | `verwaltung-kosten-schreibwache-refus` |
+| « Bestellungen » (dans `PsaKleidungTab`) | `psaBestellungSpeichern` | `verwaltung-psa-bestellung-schreibwache-refus` |
+
+**Le cas qui méritait d'être vu : `PsaKleidungTab` pousse DEUX portes.** Le
+composant rend le stock (`psaArtikelSpeichern`) **et** les commandes
+(`psaBestellungSpeichern`). Une garde unique aurait menti sur l'une des deux : le
+composant porte donc **deux hooks nommés** (`wacheFehler`, `wacheBestellung`) et
+**deux refus distincts**, un par section. C'est la règle « une porte, une garde,
+au même endroit » tenue jusqu'au bout.
+
+## 9.2 Tous les gestes d'écriture de chaque section, pas seulement son « ＋ »
+
+Ces trois sections n'ont pas la forme « un ＋ et un Speichern » des cinq
+premières : leurs écritures sont dispersées en boutons de ligne. Tous sont
+désormais derrière la garde, sinon l'écran resterait un mur à l'endroit qu'on
+n'aurait pas regardé :
+
+* **`UrlaubTab`** — le ✎ `bearbeiten` d'une ligne (`:2127`), le ✓ `Speichern` de
+  la ligne en édition (`:2103`), et le ↻ `erneut übernehmen` du Jahreswechsel en
+  panne (`:2010`), qui écrit par `urlaubJahrUebernehmen`.
+* **`KostenTab`** — le ＋ `Kostenposition` (`:2264`), le `Speichern` du
+  formulaire (`:2370`), et le ＋ de saisie rapide de la Verpflegung par chantier
+  (`:2310`), qui écrit par `kostenSpeichern`.
+* **« Bestellungen »** — le ＋ `Bestellung` (`:2855`), son `Speichern`
+  (`:2892`), et le 📦 `geliefert` (`:2916`), qui écrit par
+  `psaBestellungLiefern` : une livraison crédite le stock ET crée sa
+  Kostenposition, c'est l'écriture la plus lourde de la section.
+
+Les `RueckwegKnopf` ne sont pas touchés : ils portent **leur propre droit**
+(`darf={darfRueckweg}`) et leur propre chemin de refus, déjà sonore.
+
+## 9.3 Rouge d'abord, puis vert
+
+* **Rouge** (`evidence/X05-MISSING-REASON/fix/rouge-soeurs.txt`) : le banc passe
+  de cinq chemins à **sept**. **5 rouges sur 36.** La famille (A) reste verte —
+  les sept portes refusent déjà à voix haute, les trois sœurs comprises : **rien
+  à corriger de ce côté non plus**. La famille (B) rougit sur les trois sœurs et
+  reste verte sur les cinq déjà gardées : le témoin prouve que le banc mord là où
+  il doit. Et **la clause ③ passe sur les trois** — sous le profil qui écrit,
+  leur geste d'entrée est bien offert, donc le rouge porte sur le refus manquant,
+  pas sur un sélecteur raté.
+* **Vert** (`fix/vert-soeurs.txt`) : **36/36**.
+
+**L'écran monte désormais dans SON contexte** (`QueryClientProvider`) :
+`KostenTab` appelle `useFuhrpark()` (`modules/fuhrpark/hooks.js:16`), qui exige le
+QueryClient de la maison. Sans lui, le montage levait « No QueryClient set » et
+le rouge aurait parlé de l'atelier au lieu de parler de l'écran.
+
+## 9.4 Voisins
+
+| Banc | Résultat |
+|---|---|
+| `src/modules/verwaltung` (tout le module) | **78 fichiers, 994 tests, verts** |
+| `n466`, `n467` (les deux qui citent les ancres d'Urlaub) | **verts** — ils lisent la **SOURCE**, où les ancres restent (enveloppées, pas retirées) |
+| 13 bancs `src/__tests__` lisant cet écran | **172 verts** |
+| `lauf4/*` + `gate-sweep` | **171 verts, 1 skip préexistant** |
+| 12 bancs de modules + tout `src/modules/fuhrpark` | **785 verts** |
+
+### Le second rouge voisin, nommé et corrigé dans sa loi
+
+`agenten-format-kosten`, clause « le formulaire garde ses étiquettes `.lbl`
+VISIBLES et ses champs `.inp` » : **même famille que la clause ⑩ du rezept P6 ce
+matin.** La loi est juste — la rangée d'actions du formulaire **commence par le
+bouton primaire** — mais elle la citait par sa graphie. **La loi ne bouge pas
+d'un mot ; seule la ponctuation cède**, de `<button className="btn-prim` à
+`[^<\n]{0,40}<button className="btn-prim` : `[^<\n]` interdit d'enjamber une
+balise **et** de changer de ligne.
+
+**CE N'EST PAS UN ROUGE MASQUÉ, ET C'EST PROUVÉ.** Les **quatre** façons de
+casser sa loi rougissent toujours (sonde jetable, hors dépôt) :
+
+| Cas | Verdict |
+|---|---|
+| source réelle | MATCH |
+| (a) plus de `btn-prim` du tout | NO MATCH → rougit |
+| (b) un `btn-ghost` mis **en tête** de la rangée | NO MATCH → rougit |
+| (c) une balise enjambée avant le primaire | NO MATCH → rougit |
+| (d) la rangée n'est plus `kf-lt-akt` | NO MATCH → rougit |
+
+Rouge et vert : `fix/rouge-voisin-format-kosten.txt`,
+`fix/vert-voisin-format-kosten.txt` (1/27 puis 994/994 sur tout le module).
+
+## 9.5 Gate Sweep
+
+**Aucune porte modifiée** — le correctif reste entièrement à l'écran. Balayage
+complet rejoué : **portes 673, gruen 4206, rot 0, ohne 3197, ohneTor 69** —
+identique aux deux relevés précédents. Les **trois nouvelles portes** lues une à
+une : `GOOD ACTOR`, `WRONG ACTOR` et `LIVE RIGHT REMOVED` **gruen sur les
+trois**, tous prouvés par la **même ligne `repository.js:3561`** que les sections
+interrogent désormais. Banc du Gate Sweep : vert.
+
+## 9.6 Remplacer, jamais insérer — deuxième passe
+
+* `git diff --numstat` = **17 insertions / 17 suppressions** ;
+* fichier à **3113 lignes avant comme après** ;
+* **les seize hunks sont tous sans dérive** — quinze en `@@ -N +N @@` et un en
+  `@@ -2127,2 +2127,2 @@` (même début, même compte) ;
+* lignes remplacées : 1742, 1914, 2010, 2015, 2103, 2127-2128 (Urlaub) · 2181,
+  2264, 2271, 2310, 2370 (Kosten) · 2696, 2855, 2858, 2892, 2916 (Bestellungen).
+  `UrlaubTab` et `KostenTab` passent `export` **sur leur propre ligne** ;
+* **aucun fichier de source ajouté** : le hook `schreibWache.js` sert les sept
+  chemins.
+
+## 9.7 Ce qui reste nommé après cette passe
+
+Le domaine `verwaltung` est désormais **couvert en entier à l'écran** : les sept
+portes que ses sections poussent demandent la garde avant le clic. Il reste
+`BLANC-O4-X05-02` — **ce lot n'a pas été rejoué à l'écran**, et aucun correcteur
+n'ouvre un compte staging.
+
+Et une remarque qui n'est pas de mon périmètre mais qui se voit d'ici : la même
+famille existe partout où un écran offre un geste que `torWache` refusera. Ce lot
+ne traite que `verwaltung`. Les autres domaines (`lohn`, `dateien`, `abwesenheit`,
+`meldungen`…) n'ont pas été regardés — **ce n'est ni un verdict ni une absence de
+défaut, c'est hors lot.**
