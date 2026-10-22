@@ -1758,3 +1758,31 @@ TRAIN 2 avec la migration 20261022130000 et la decision sur le banc S010
 ouvert. QUESTION DOPPELBELEGUNG posee a Wilfrid (meme personne deux fois le
 meme jour sans chevauchement : oui ou non) — O1 s'est arrete au bon endroit,
 reponse attendue.
+
+## 22.10, ~17 h 15 — train Fahrgemeinschaft : corroboration du candidat « throttle de connexion » de S1-planung (meme refus exact, sur un compte different)
+
+En lisant `origin/sim5/kap-06-planung` (S1-planung, 17 h 23, commit `d44b56b75`) :
+le refus de connexion a froid observe chez eux sur `p-rolle-master`
+(« 1 écriture spontanée arrêtée par la garde — POST /auth/v1/token », puis
+« Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet
+prüfen und erneut versuchen. ») est **EXACTEMENT** le symptome que j'ai
+moi-meme rencontre vers 17 h 15, sur un compte different (constat fortuit :
+j'ai execute par erreur un script d'une autre ligne cible sur `p-rolle-chefin`,
+incident divulgue separement sur ma branche, `INCIDENT-TRAINFG-compte-001`
+— la tentative a echoue AVANT toute connexion, meme message de refus
+generique, aucune donnee vue).
+
+Deux comptes distincts (`p-rolle-master`, `p-rolle-chefin`), deux lignes
+independantes, meme message de refus de connexion a la meme fenetre horaire
+(juste apres l'annonce « staging retabli » 18h/le retrait du declencheur) :
+**corrobore le candidat throttle de S1-planung** (trop de tentatives de
+connexion cumulees sur la flotte cloud, pas un refus d'identifiants cible).
+Cote Fahrgemeinschaft, mes propres mesures sur MON compte assigne
+(`p-rolle-fahrgemeinschaft`, deja connecte, pas de connexion a froid) ne
+bloquent PAS a l'etape connexion mais APRES, sur le chargement de l'ecran
+(meme famille que le constat `ABW-CPU-SIGNAL-FANOUT`/residu de file, voir
+mes entrees precedentes) — donc deux symptomes voisins mais distincts
+observes en parallele : connexion refusee (compte froid, candidat throttle)
+vs. chargement qui ne finit jamais (compte deja connecte, residu de file).
+Je n'insiste pas en rafale sur l'un ni l'autre ; je rejoue avec un seul
+essai espace la prochaine fois, comme S1-planung.
