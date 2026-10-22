@@ -652,3 +652,20 @@ la même clé — ET une écriture ne doit pas attendre le journal pour partir. 
 - **Fuhrpark** : ABW-FUHRPARK-02 prouvé ; le reste attend S028.
 **Le verrou de la campagne est maintenant S028** (les équipes), puis la
 correction des champs perdus.
+
+**12 h 20 — LA CAUSE DU BLOCAGE SILENCIEUX EST PROUVÉE** (« Problème CPU »,
+essai à deux navigateurs, 10:13 UTC, reproduit puis lu au source) : un geste
+métier attend sa ligne de Verlauf À L'INTÉRIEUR de la chaîne de sa clé
+(`todoSpeichern` : `sSet` puis `await spure(...)` = `logEreignis` →
+`sSeriell('state:eventlog')`, puis `await melde(...)`). Journal lent (4 à 20 s
+au staging) → la chaîne métier attend → le geste SUIVANT n'atteint jamais son
+`sSet` ni `ausstand` : il n'existe que dans l'onglet, fermer l'onglet = saisie
+perdue. Très probablement la cause de S010/S013, et peut-être des champs
+perdus du Wochenplan. **O2 arrêté et relancé** sur cette cause (correctif au
+point commun, `src/lib` : la ligne de Verlauf part sans être attendue, bornée,
+dans une file durable ; un geste retenu entre dans `ausstand` avant
+d'attendre). Le staging a été saturé vers 10:10 UTC (auth 12,7 s, lectures
+16-20 s) — coïncide avec le démarrage simultané de plusieurs navigateurs de
+mesure ; mesuré revenu à 0,1 s à 10:18 UTC. **Règle** : plus de vague de
+navigateurs lancée d'un coup ; les lignes démarrent leurs navigateurs l'une
+après l'autre.
