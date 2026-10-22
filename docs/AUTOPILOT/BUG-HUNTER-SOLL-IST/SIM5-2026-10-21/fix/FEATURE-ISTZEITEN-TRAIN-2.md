@@ -146,6 +146,9 @@ Le coordinateur a matérialisé la fusion lui-même :
    rend 3 200 gestes, `kontrollen-motif` ④⑤, `invariant-refus-motif-plein`
    et `kontrollen` ⑦ reviennent verts.
 
+**Pour la refonte du coordinateur : les corrections sont au commit
+`1fb8e5c04` (tête de `origin/sim5/feature-istzeiten-zentral`).**
+
 **Restent rouges sur ma branche, PAR CONSTRUCTION, pour la chaîne du lot C
 sur le train composé (consigne du coordinateur : pas moi, pas le registre)** :
 `kontrollen` ①③ (fichiers de jour sur disque ≠ générateur, mes fiches ont
