@@ -2067,3 +2067,35 @@ consigne reçue.
 
 Preuve complète : `ist/paie-uez-clause143-creneau-lohn.json`. Créneau rendu
 avec cette preuve, sans insister. **LN+Statistik : votre créneau est ouvert.**
+
+## 22.10, 20 h 45 (heure RÉELLE, Berlin — `date`) — RÉPARTITION COMPLÈTE du coordinateur cloud : 20 sessions, 20 pas suivants
+
+Ordre de Wilfrid (relayé 20 h 45) : chaque session a ici UN pas suivant, le fichier attendu, un délai ;
+une session sans travail se FERME (TERMINÉ). Délais en heure réelle de Berlin. Table des écrans
+manquants : `ECRANS-MANQUANTS.md` (14 manques à construire, A1–A14 ; les 24 trous du Wortlaut jugés).
+Compte Gate Sweep (`summe` rot/gruen/ohne) obligatoire dans chaque manifeste et à chaque fusion ; cible : rot = 0 partout.
+
+| # | Session | Pas suivant (une phrase) | Fichier attendu | Délai |
+|---|---|---|---|---|
+| 1 | Coordination principale | Poser la serrure réseau dans son environnement dès que le lot A en donne le sha vert, puis la suite complète sur `sim5/train-2` final | journal (pose, suite) | au sha du lot A |
+| 2 | Coordinateur cloud | Fondre la refonte Istzeiten (1fb8e5c04) et les X16 d'O1 ; finir le train 2 (planung.js repris, bancs en cours) ; tenir cette table | `sim5/train-2`, `sim5/integration`, ce journal | 21 h 30 |
+| 3 | O1 | Finir la famille X16-LANG « responsive » dans styles.js (f2c58d466, 89082d1af poussés), puis A4 SAP/Share APRÈS la preuve S1-ma, puis A12 champ « Fahrer » | `sim5/korrektur-o1`, `etat/O1.json` | X16 : 22 h 00 |
+| 4 | O4 | PAIE 3 — pourcentages à une décimale tronquée, une fonction, tous les lecteurs, rouge d'abord ; puis l'écran ÜZ après la preuve Lohn | `sim5/korrektur-o4`, `fix/ABW-LOHN-PROZENT-1DEZ-01.md` | 22 h 00 |
+| 5 | O6 | Lot des trois DROITS (QM ; EL Stammdaten + Unterkunft) en un banc de matrice ; puis les quatre règles Kraftstoff après la preuve du train Kraftstoff | `sim5/korrektur-o6`, `fix/DROITS-QM-EL.md` | droits : 21 h 45 |
+| 6 | Istzeiten | Lire d'abord `NachweisTab.jsx:137-177` (une correction AZK Vormonat existe déjà sur l'intégration) et dire si PAIE 1 est fait, partiel ou à construire ; puis le construire ; puis le calcul ÜZ après la preuve Lohn | `sim5/feature-istzeiten-zentral`, manifeste | verdict AZK : 21 h 15 |
+| 7 | Intégration lot A | Prouver la serrure réseau sur toute la suite par morceaux dans le conteneur, liste des bancs qui sortaient, push du sha vert | `sim5/korrektur-r26`, `evidence/R26-INSTABLE/` | 21 h 30 |
+| 8 | Intégration lot B | ABW-PROD-BAUSTELLE-LOESCHEN-FK-01 (défaut de PRODUCTION, 5 suppressions échouées) : rouge en PGlite « supprimer une Baustelle avec Schichten → la cascade passe sans violer la FK », puis le correctif de migration ÉCRIT NON APPLIQUÉ (§9 : O7 et O3 inactives) | `sim5/korrektur-baustelle-fk`, `fix/ABW-PROD-BAUSTELLE-LOESCHEN-FK-01.md` | rouge : 21 h 30 |
+| 9 | Intégration lot C | `liens.mjs --plan` SEUL sur `sim5/train-2` (après planung.js repris) pour ⑨, sur sa branche ; puis arbitrer les clauses 192/193/200/203/217 ; puis A14 (Checkliste à cocher) au titre de §9 | `sim5/train-2-lauf4`, `PLAN-LAUF4-LOT-C.md` | ⑨ : 21 h 15 |
+| 10 | S1-planung | Relais n°1 : chapitre 6 + SAP-Nr./Share-ID posés sur une Schicht KW45, puis « créneau rendu » | `kap-06-planung` ist | 21 h 25 |
+| 11 | S1-ma | Relais n°2 : étapes MA, DEMANDES-MA, relevé SAP/Share (A4), 554 ① (A11) | `kap-ma` ist | à l'ouverture + 40 min |
+| 12 | Lohn | Relais n°3 : Soll + 143 + PREUVE ÜZ (ABW-LOHN-UEZ-01) | `kap-lohn` ist | ouverture + 40 min |
+| 13 | LN+Statistik | Relais n°4 : Soll LN (règle « garder ») + 26/27 | `kap-ln` ist | ouverture + 40 min |
+| 14 | Material | Relais n°5 : Soll + 525 (A9 location) | `kap-14-material` ist | ouverture + 40 min |
+| 15 | Fuhrpark | Relais n°6 : Soll + A12 (dépôt papier pour un autre conducteur) | `kap-11-fuhrpark` ist | ouverture + 40 min |
+| 16 | Fahrgemeinschaft | Relais n°7 : Soll | `kap-13-fahrgemeinschaft` ist | ouverture + 40 min |
+| 17 | Kraftstoff | Relais n°8 : Soll + 523 + les QUATRE règles (Zweitbeleg, Freigabe, Treffpunkt, Doppelbeleg). Son passage de 18 h 35 était hors tour (BLOCKED_ENV, corrigé par elle-même) | `kap-15-kraftstoff` ist | ouverture + 40 min |
+| 18 | Unterkunft | Relais n°9 : Soll | `kap-12-unterkunft` ist | ouverture + 40 min |
+| 19 | QM+Checkliste | Relais n°10 : Soll + 244 ; A14 noté comme écran à construire, pas NOT_APPLICABLE | `kap-21-qm` ist | ouverture + 40 min |
+| 20 | S1-bureau | BLOQUÉE sur une question à Wilfrid (portée par la principale) ; dès libérée : relais n°11, chefin S028 puis S034, puis verwaltung | `kampagne` ist S1 | à sa libération |
+
+Aucune session n'est sans travail : aucune n'est fermée à cette passe.
