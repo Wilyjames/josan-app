@@ -3256,6 +3256,137 @@ Object.assign(I18N.pl,{
 Object.assign(I18N.ro,{
   "Anhang Anfrage":"Atașament la cerere",
   [O4_DOK_SUB]:"Tot ce s-a făcut în această perioadă: registrul departamentului — planificat și realizat, abateri cu motiv, poziții deschise, documente justificative."});
+// ============================================================
+//  SIM5 · ABW-X16-LANG-01/04/07/10/13 (O1, 22.10.2026) — LES TROIS
+//  PHRASES DU FIL QUI PORTENT UN THEME.
+//
+//  Mesure a l ecran du staging le 21.10 : « Allgemein » et « Problem »
+//  restaient allemands sur l ecran `msgs`, dans les cinq langues et aux
+//  deux largeurs. Le correctif passe les peintures de `TOPICS` par `tt` ;
+//  trois de ces endroits sont des PHRASES ENTIERES dans lesquelles le
+//  theme est glisse — les deux invites de saisie et le message de
+//  confirmation du salarie — et ce sont leurs clefs qui vivent ici.
+//
+//  LES CLEFS NAISSENT DANS `modules/schale/mitteilung-themen.js`, un .js,
+//  et arrivent a l ecran par une variable : ce ne sont pas des litteraux
+//  `tt("…")` d un .jsx, donc `i18n.coverage` ne les demande pas dans
+//  `i18n.auto.js`, dont les lignes sont citees par les artefacts du
+//  LAUF 4. Meme raison que le bloc X16 ci-dessus.
+//
+//  LE MARQUEUR `{thema}` RESTE DANS LA CLEF : six themes feraient dix-huit
+//  phrases pour trois. Le theme, lui-meme traduit, se pose APRES la
+//  traduction de la phrase (`themenSatz`).
+//
+//  A RELIRE PAR QUI TIENT LA LANGUE : les tournures turque, polonaise et
+//  roumaine sont posees sans locuteur. Le doute est ecrit, pas cache.
+// ============================================================
+Object.assign(I18N.fr,{
+  "Mitteilung ({thema}) an den Mitarbeiter …":"Message ({thema}) au collaborateur …",
+  "Mitteilung ({thema}) an die Disposition …":"Message ({thema}) à l'exploitation …",
+  "Gesendet ({thema}) — die zuständige Stelle sieht es sofort":"Envoyé ({thema}) — le service concerné le voit immédiatement"});
+Object.assign(I18N.en,{
+  "Mitteilung ({thema}) an den Mitarbeiter …":"Message ({thema}) to the employee …",
+  "Mitteilung ({thema}) an die Disposition …":"Message ({thema}) to dispatch …",
+  "Gesendet ({thema}) — die zuständige Stelle sieht es sofort":"Sent ({thema}) — the team in charge sees it right away"});
+Object.assign(I18N.tr,{
+  "Mitteilung ({thema}) an den Mitarbeiter …":"Çalışana mesaj ({thema}) …",
+  "Mitteilung ({thema}) an die Disposition …":"Sevkiyata mesaj ({thema}) …",
+  "Gesendet ({thema}) — die zuständige Stelle sieht es sofort":"Gönderildi ({thema}) — ilgili birim bunu hemen görüyor"});
+Object.assign(I18N.pl,{
+  "Mitteilung ({thema}) an den Mitarbeiter …":"Wiadomość ({thema}) do pracownika …",
+  "Mitteilung ({thema}) an die Disposition …":"Wiadomość ({thema}) do dyspozycji …",
+  "Gesendet ({thema}) — die zuständige Stelle sieht es sofort":"Wysłano ({thema}) — właściwy dział widzi to natychmiast"});
+Object.assign(I18N.ro,{
+  "Mitteilung ({thema}) an den Mitarbeiter …":"Mesaj ({thema}) către angajat …",
+  "Mitteilung ({thema}) an die Disposition …":"Mesaj ({thema}) către dispecerat …",
+  "Gesendet ({thema}) — die zuständige Stelle sieht es sofort":"Trimis ({thema}) — departamentul responsabil îl vede imediat"});
+// ============================================================
+//  SIM5 · ABW-X16-LANG-02/05/08/11/14 et -03/06/09/12/15, part O1
+//  (22.10.2026) — LES TITRES DE LA BILANZ ET DU MOIS.
+//
+//  Mesure a l ecran du staging le 21.10 : sur `bilanz` et `monat`, les
+//  titres de section restaient ALLEMANDS en turc, en polonais et en
+//  roumain. Le francais et l anglais les avaient. La cause n est PAS dans
+//  le code de l ecran — `Sec` (legacy/App.jsx) passe deja son titre et son
+//  sous-titre au traducteur : ce sont les ENTREES qui manquaient, et une
+//  clef absente se rend telle quelle.
+//
+//  ⚠ LA LISTE DE LA MESURE EST UN MINORANT. L ecart turc compte
+//  `nb_total: 22` et n en montre que quinze. Les huit titres de la bilanz
+//  sont donc poses ENSEMBLE, comme la famille qu ils sont, et non un par
+//  un au gre de ce que la troncature a laisse voir.
+//
+//  LES DEUX GABARITS A MARQUE ne portent pas leur nombre dans la clef :
+//  « MITARBEITER (5) … » et « MITARBEITER (12) … » sont la MEME phrase.
+//  `ttSatz` masque le nombre, cherche le gabarit nu, et le remet apres la
+//  traduction — meme loi que le bloc X16 ci-dessus.
+//
+//  ⚠ CE QUI N EST PAS ICI, ET POURQUOI : « BUEP » et « HELFER » sont des
+//  CODES de fonction (lib/funktionen.js : « 200 HELFER », « 325 BUEP »),
+//  pas des libelles ; le masque du releve a transforme leur code en « # »
+//  et les a fait passer pour des phrases a nombre. Les traduire casserait
+//  l empreinte des fonctions, ce que cette maison a deja paye (clause 553).
+//  Et « TEAM » en anglais, « Showroom » en francais et en anglais, « STATUS »
+//  en anglais n ont pas d entree parce qu ils n en ont pas besoin : le mot
+//  allemand EST le mot de la langue.
+//
+//  A RELIRE PAR QUI TIENT LA LANGUE : turc, polonais et roumain poses sans
+//  locuteur. Le doute est ecrit, pas cache.
+// ============================================================
+Object.assign(I18N.fr,{
+  "MITARBEITER ({0}) — STUNDEN & VERDIENST":"COLLABORATEURS ({0}) — HEURES & GAIN",
+  "Name = Spalte \"Abgerechnet als\" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle ({0}) läuft über \"Gemeldet als\".":"Nom = colonne « Facturé comme » — vide signifie : comme déclaré. Seul le tableau des doubles vacations ({0}) suit « Déclaré comme »."});
+Object.assign(I18N.en,{
+  "MITARBEITER ({0}) — STUNDEN & VERDIENST":"EMPLOYEES ({0}) — HOURS & EARNINGS",
+  "Name = Spalte \"Abgerechnet als\" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle ({0}) läuft über \"Gemeldet als\".":"Name = “Billed as” column — empty means: as reported. Only the double-shift table ({0}) follows “Reported as”."});
+Object.assign(I18N.tr,{
+  "WOCHENÜBERSICHT":"HAFTAYA BAKIŞ",
+  "STUNDEN PRO FUNKTION":"FONKSİYON BAŞINA SAAT",
+  "MITARBEITER DER WOCHE (ABGERECHNET ALS)":"HAFTANIN ÇALIŞANLARI (FATURALANDIĞI GİBİ)",
+  "ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)":"GÜN BAŞINA TÜM GÖREVLER (FATURALANDIĞI GİBİ)",
+  "MATERIAL IM EINSATZ":"KULLANIMDAKİ MALZEME",
+  "OHNE LEISTUNGSNACHWEIS (LN)":"HİZMET BELGESİ OLMADAN (LN)",
+  "OHNE RECHNUNGSFREIGABE (RE)":"FATURA ONAYI OLMADAN (RE)",
+  "DOPPELSCHICHTEN (GEMELDET ALS)":"ÇİFT VARDİYALAR (BİLDİRİLDİĞİ GİBİ)",
+  "Baustellen-Tage":"Şantiye günleri",
+  "Doppel (Gemeldet)":"Çift (bildirilen)",
+  "FUNKTIONEN":"FONKSİYONLAR",
+  "TOP BAUSTELLEN":"ÖNE ÇIKAN ŞANTİYELER",
+  "STATUS":"DURUM",
+  "MITARBEITER ({0}) — STUNDEN & VERDIENST":"ÇALIŞANLAR ({0}) — SAATLER VE KAZANÇ",
+  "Name = Spalte \"Abgerechnet als\" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle ({0}) läuft über \"Gemeldet als\".":"Ad = „Faturalandığı gibi“ sütunu — boş olması: bildirildiği gibi demektir. Yalnızca çift vardiya tablosu ({0}) „Bildirildiği gibi“ üzerinden işler."});
+Object.assign(I18N.pl,{
+  "WOCHENÜBERSICHT":"PRZEGLĄD TYGODNIA",
+  "STUNDEN PRO FUNKTION":"GODZINY WEDŁUG FUNKCJI",
+  "MITARBEITER DER WOCHE (ABGERECHNET ALS)":"PRACOWNICY TYGODNIA (ROZLICZENI JAKO)",
+  "ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)":"WSZYSTKIE ZLECENIA NA DZIEŃ (ROZLICZONE JAKO)",
+  "MATERIAL IM EINSATZ":"SPRZĘT W UŻYCIU",
+  "OHNE LEISTUNGSNACHWEIS (LN)":"BEZ POTWIERDZENIA PRACY (LN)",
+  "OHNE RECHNUNGSFREIGABE (RE)":"BEZ ZATWIERDZENIA FAKTURY (RE)",
+  "DOPPELSCHICHTEN (GEMELDET ALS)":"PODWÓJNE ZMIANY (ZGŁOSZONE JAKO)",
+  "Baustellen-Tage":"Dni na budowie",
+  "Doppel (Gemeldet)":"Podwójne (zgłoszone)",
+  "FUNKTIONEN":"FUNKCJE",
+  "TOP BAUSTELLEN":"NAJWAŻNIEJSZE BUDOWY",
+  "STATUS":"STAN",
+  "MITARBEITER ({0}) — STUNDEN & VERDIENST":"PRACOWNICY ({0}) — GODZINY I ZAROBEK",
+  "Name = Spalte \"Abgerechnet als\" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle ({0}) läuft über \"Gemeldet als\".":"Nazwisko = kolumna „Rozliczony jako“ — puste oznacza: tak jak zgłoszono. Tylko tabela podwójnych zmian ({0}) korzysta z „Zgłoszony jako“."});
+Object.assign(I18N.ro,{
+  "WOCHENÜBERSICHT":"PRIVIRE DE ANSAMBLU PE SĂPTĂMÂNĂ",
+  "STUNDEN PRO FUNKTION":"ORE PE FUNCȚIE",
+  "MITARBEITER DER WOCHE (ABGERECHNET ALS)":"ANGAJAȚII SĂPTĂMÂNII (DECONTAȚI CA)",
+  "ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)":"TOATE MISIUNILE PE ZI (DECONTATE CA)",
+  "MATERIAL IM EINSATZ":"MATERIALE ÎN UTILIZARE",
+  "OHNE LEISTUNGSNACHWEIS (LN)":"FĂRĂ FOAIE DE LUCRU (LN)",
+  "OHNE RECHNUNGSFREIGABE (RE)":"FĂRĂ APROBARE DE FACTURĂ (RE)",
+  "DOPPELSCHICHTEN (GEMELDET ALS)":"SCHIMBURI DUBLE (RAPORTATE CA)",
+  "Baustellen-Tage":"Zile pe șantier",
+  "Doppel (Gemeldet)":"Duble (raportate)",
+  "FUNKTIONEN":"FUNCȚII",
+  "TOP BAUSTELLEN":"PRINCIPALELE ȘANTIERE",
+  "STATUS":"STARE",
+  "MITARBEITER ({0}) — STUNDEN & VERDIENST":"ANGAJAȚI ({0}) — ORE ȘI CÂȘTIG",
+  "Name = Spalte \"Abgerechnet als\" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle ({0}) läuft über \"Gemeldet als\".":"Nume = coloana „Decontat ca“ — gol înseamnă: așa cum a fost raportat. Doar tabelul schimburilor duble ({0}) folosește „Raportat ca“."});
 }
 
 // Les corrections curées s'appliquent TOUT DE SUITE : un poste allemand ne

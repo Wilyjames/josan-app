@@ -1,0 +1,739 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o1
+
+ ❯ src/__tests__/sim5-x16-die-themen-der-mitteilungen-sprechen-sechs-sprachen.test.js (10 tests | 3 failed) 140ms
+     × ① côté Disposition : aucun thème n'est peint sans son traducteur 103ms
+     × ② côté Mitarbeiter : aucun thème n'est peint sans son traducteur 3ms
+     × ⑤ App.jsx ne compose plus ces phrases lui-même : il appelle la coque 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/sim5-x16-die-themen-der-mitteilungen-sprechen-sechs-sprachen.test.js > X16-LANG · les six thèmes du fil passent par le dictionnaire > ① côté Disposition : aucun thème n'est peint sans son traducteur
+AssertionError: un thème peint sans `tt(` s'affiche en allemand quelle que soit la langue choisie: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "{TOPICS[t]}{u>0&&<b className=\"tchip-n\">",
++   "{TOPICS[msgTopic(m)]}</i>{new Date(m.ts)",
++   "${TOPICS[topic]}) an den Mitarbeiter …`}",
++   "{TOPICS[t]}</option>)}</JosanWahl>}
++     ",
++ ]
+
+ ❯ src/__tests__/sim5-x16-die-themen-der-mitteilungen-sprechen-sechs-sprachen.test.js:126:92
+    124|     const nus = peintures(COTE_DISPO).filter((p) => !/tt\($/.test(p.av…
+    125|     expect(nus.map((p) => p.extrait),
+    126|       "un thème peint sans `tt(` s'affiche en allemand quelle que soit…
+       |                                                                                            ^
+    127|   });
+    128|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/__tests__/sim5-x16-die-themen-der-mitteilungen-sprechen-sechs-sprachen.test.js > X16-LANG · les six thèmes du fil passent par le dictionnaire > ② côté Mitarbeiter : aucun thème n'est peint sans son traducteur
+AssertionError: le salarié lit en turc, en polonais ou en roumain : la pastille de son propre message aussi: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "${TOPICS[dtopic]}) — die zuständige Stel",
++   "{TOPICS[msgTopic(m)]}</i>{new Date(m.ts)",
++   "${TOPICS[dtopic]}) an die Disposition …`",
++   "{TOPICS[t]}</option>)}</JosanWahl>
++      ",
++ ]
+
+ ❯ src/__tests__/sim5-x16-die-themen-der-mitteilungen-sprechen-sechs-sprachen.test.js:132:102
+    130|     const nus = peintures(COTE_MA).filter((p) => !/tt\($/.test(p.avant…
+    131|     expect(nus.map((p) => p.extrait),
+    132|       "le salarié lit en turc, en polonais ou en roumain : la pastille…
+       |                                                                                                      ^
+    133|   });
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/__tests__/sim5-x16-die-themen-der-mitteilungen-sprechen-sechs-sprachen.test.js > X16-LANG · les trois phrases qui portent un thème se disent en entier > ⑤ App.jsx ne compose plus ces phrases lui-même : il appelle la coque
+AssertionError: l'invite du champ côté Disposition passe par `themenSatz`: expected 'function MsgsView({data,msgs,setMsgs,…' to contain 'themenSatz(INVITE_AN_MITARBEITER,TOPI…'
+
+- Expected
++ Received
+
+- themenSatz(INVITE_AN_MITARBEITER,TOPICS[topic])
++ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
++   const[editId,setEditId]=useState(null);const[editTxt,setEditTxt]=useState("");
++   // Test final 10.08 · S-127 — DÉFAUT n°51 : UNE LISTE VIDE VOULAIT DIRE
++   // « TOUT ». `ROLE_TOPICS.statistiker` vaut `[]` — le cahier dit qu'il ne
++   // reçoit AUCUN sujet de Mitarbeiter. Le repli lisait cette liste vide comme
++   // « pas de restriction » et lui ouvrait les six sujets : mesuré à l'écran, le
++   // Statistiker lisait le fil privé de FINALTEST-MA-01, arrêt maladie compris.
++   //
++   // `undefined` (rôle inconnu du catalogue) et `[]` (rôle qui n'a droit à rien)
++   // ne sont PAS la même chose. Seul le premier mérite un repli — et il l'a
++   // déjà, à l'endroit qui construit `topics` (`ROLE_TOPICS[drole] || tous`).
++   const allowed=Array.isArray(topics)?topics:Object.keys(TOPICS);
++   const ohneThemen=allowed.length===0;
++   const vis=(m)=>allowed.includes(msgTopic(m));
++   const mas=data.stammdaten.mitarbeiter;
++   const[sel,setSel]=useState(mas[0]?.id||"");
++   const[txt,setTxt]=useState("");
++   const[topic,setTopic]=useState(allowed[0]||"allgemein");
++   const[q,setQ]=useState("");
++   const[fTopic,setFTopic]=useState("");
++   const[mobV,setMobV]=useState("list");
++   const endRef=useRef();
++   const visF=(m)=>vis(m)&&(!fTopic||msgTopic(m)===fTopic);
++   const unreadOf=(id)=>msgs.filter(m=>m.maId===id&&m.from==="ma"&&!m.rd&&visF(m)).length;
++   const unreadTopic=(t)=>msgs.filter(m=>m.from==="ma"&&!m.rd&&msgTopic(m)===t).length;
++   const lastOf=(id)=>msgs.filter(x=>x.maId===id&&visF(x)).reduce((a,b)=>(!a||String(b.ts)>String(a.ts))?b:a,undefined);
++   const list=mas
++     .filter(m=>!q||m.name.toLowerCase().includes(q.toLowerCase()))
++     .map(m=>({m,u:unreadOf(m.id),last:lastOf(m.id)}))
++     .filter(x=>!fTopic||x.last)
++     .sort((a,b)=>(b.u-a.u)||String(b.last?.ts||"").localeCompare(String(a.last?.ts||""))||a.m.name.localeCompare(b.m.name));
++   const thread=msgs.filter(m=>m.maId===sel&&vis(m)).sort((a,b)=>a.ts.localeCompare(b.ts));
++   const selMa=mas.find(m=>m.id===sel);
++   useEffect(()=>{if(!sel)return;
++     if(msgs.some(m=>m.maId===sel&&m.from==="ma"&&!m.rd&&vis(m)))
++       setMsgs(p=>(p||[]).map(m=>m.maId===sel&&m.from==="ma"&&vis(m)?{...m,rd:true}:m));
++   },[sel,msgs]);
++   useEffect(()=>{endRef.current?.scrollIntoView?.({block:"end"});},[thread.length,sel]);
++   // 04.09.2026 (20 h 05) — WILFRID : « les profils ne reçoivent pas de
++   // notifications centrales quand ils reçoivent les messages ». Le même tort
++   // vivait ici, dans l'autre sens : une Mitteilung écrite au Mitarbeiter
++   // n'allumait AUCUNE cloche chez lui — il ne l'apprenait qu'en ouvrant
++   // l'onglet. Le payload vient de `mitteilungNotif` (id déterministe par
++   // message × personne : un renvoi ne sonne pas deux fois), et l'émission est
++   // best-effort — un message écrit ne se dé-écrit pas parce qu'une cloche est
++   // tombée.
++   const laeute=(liste)=>{const n=(liste||[]).filter(Boolean);
++     if(n.length)notificationsRepository.sendeAlle(n).catch(e=>console.warn("[msgs] notification",e));};
++   const send=()=>{const t=clean(txt);if(!t||!sel)return;
++     const ma=mas.find(m=>m.id===sel);
++     const mid=uid();
++     setMsgs([...msgs,{id:mid,maId:sel,name:ma?.name||"",from:"dispo",von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",topic,text:t,ts:new Date().toISOString(),rd:true,rm:false}]);
++     laeute([mitteilungNotif(sel,{msgId:mid,text:t,von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",thema:TOPICS[topic]||""})]);
++     setTxt("");};
++   const broadcast=async()=>{const t=clean(txt);
++     if(!t)return toast(tt("Erst unten den Text eingeben — er geht an ALLE Mitarbeiter"),"warn");
++     // Écrire à TOUTE la maison ne se reprend pas : la boîte relit le message
++     // et exige le mot. C'est l'acte que le journal a nommé en premier.
++     if(!await frage({titel:tt("An ALLE Mitarbeiter senden?"),
++       text:`${mas.length} ${tt("Mitarbeiter erhalten diese Mitteilung")} (${tt(TOPICS[topic])}).`,
++       details:`„${t}"\n\n${tt("Eine gesendete Mitteilung kann nicht zurückgenommen werden.")}`,
++       wort:tt("SENDEN"),okLabel:tt("Senden")}))return;
++     const now=new Date().toISOString();
++     const neue=mas.map(m=>({id:uid(),maId:m.id,name:m.name,from:"dispo",von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",topic,text:t,ts:now,rd:true,rm:false}));
++     setMsgs([...msgs,...neue]);
++     // Une diffusion à TOUTE la maison sans cloche n'atteignait activement
++     // personne : chacun devait ouvrir l'onglet pour la découvrir.
++     laeute(neue.map(m=>mitteilungNotif(m.maId,{msgId:m.id,text:t,von:m.von,thema:TOPICS[topic]||""})));
++     setTxt("");toast(`Broadcast an ${mas.length} Mitarbeiter gesendet`);};
++   const allTopics=allowed.length===Object.keys(TOPICS).length;
++   // ============================================================
++   //  05.09.2026, scénario terrain S72 — LE BRETT NE SE DÉCIDE PLUS PAR
++   //  `allTopics`. Mesuré à l'écran : sous Einsatzleitung, la section SCHWARZES
++   //  BRETT se monte, et ni le champ « Titel » ni le bouton « Veröffentlichen »
++   //  n'y paraissent — parce que `darfVerwalten` valait `allTopics`, c'est-à-dire
++   //  « ce profil lit-il les SIX fils de messagerie, dont celui de la PAIE ? ».
++   //  Deux questions sans rapport, une seule réponse. Le droit de publier au
++   //  Brett est désormais un domaine de la matrice (`SCHREIB_BEREICHE.anschlaege`,
++   //  roles.js) : lisible dans le tableau des Schreibrechte, réglable par la
++   //  Geschäftsführung, et relu à l'identique par la porte du module.
++   //  `allTopics` garde sa seule vraie charge : le bandeau des sujets et le
++   //  bouton « 📢 An ALLE » (une diffusion dans les fils, pas un Aushang).
++   // ============================================================
++   const brettRechte=(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null;
++   const dayKey=(ts)=>new Date(ts).toLocaleDateString(activeLocale(),{weekday:"long",day:"2-digit",month:"2-digit"});
++   let lastDay="";
++   return(<div>
++     {!allTopics&&<div className="hint" style={{marginBottom:10}}>
++       {tt("Sichtbare Themen für deine Rolle:")} {allowed.map(t=>TOPICS[t]).join(" · ")}.</div>}
++     <div className="msg-toolbar no-print">
++       <button className={"tchip"+(fTopic===""?" on":"")} onClick={()=>setFTopic("")}>{tt("Alle")}</button>
++       {allowed.map(t=>{const u=unreadTopic(t);
++         return(<button key={t} className={"tchip"+(fTopic===t?" on":"")} style={{"--tc":TOPIC_C[t]}} onClick={()=>setFTopic(fTopic===t?"":t)}>
++           <i style={{"--tc":TOPIC_C[t]}}/>{TOPICS[t]}{u>0&&<b className="tchip-n">{u}</b>}</button>);})}
++       <span className="grow"/>
++       {allTopics&&<button className="btn-ghost sm" onClick={broadcast}>{tt("📢 An ALLE")}</button>}
++     </div>
++     {/* P6 : Schwarzes Brett refondé (Anschläge ciblés + Lesebestätigung).
++         La direction (allTopics = Master/GF/Teamleiter) veröffentlicht & löscht. */}
++     {/* Test final 11.08 · DÉFAUT n°54 — LA LECTURE ÉTAIT ENREGISTRÉE PAR RÔLE.
++         L'identifiant du lecteur valait `drole:einsatzleiter` : le MÊME pour
++         toute personne portant ce profil. Un avis lu par un seul Einsatzleiter
++         s'affichait donc « gelesen ✓ » chez TOUS les autres — l'observation de
++         Wilfrid : un avis marqué lu sans que personne (de ces personnes-là)
++         n'ait cliqué. Côté Mitarbeiter l'identité était déjà la bonne (`me.id`),
++         d'où l'asymétrie qui a masqué le défaut si longtemps.
++         `dpAvatarId(email)` est la clé PAR PERSONNE déjà employée ailleurs dans
++         l'app. Les anciennes lectures `drole:*` ne correspondent plus : un
++         Dispo qui « avait lu » reverra l'avis comme non lu. C'est le bon sens du
++         risque — on redemande une lecture au lieu d'en inventer une. */}
++     {/* `account` n'existe PAS dans ce composant — ma première version l'a
++         utilisé et a blanchi l'écran en production (ReferenceError). L'acteur
++         de session, lui, est global et déjà la source d'identité du Verlauf :
++         c'est LUI qui nomme chaque acte, donc c'est lui qui doit nommer une
++         lecture. Repli sur le rôle uniquement hors session. */}
++     <SchwarzesBrett leser={(()=>{const a=verlaufAkteur();const n=(a&&a.name)||"";
++       return {istDispo:true,drole,id:n?("d:"+slug(n)):("drole:"+drole),
++         name:n||DROLE_LABEL[drole]||"Disposition",
++         // S72 : les surcharges voyagent avec le lecteur — la porte du module
++         // pose la MÊME question que cette ligne, avec les mêmes réglages.
++         schreibRechte:brettRechte};})()}
++       darfVerwalten={darfSchreiben("anschlaege",drole,brettRechte)} gesamtMitarbeiter={data.stammdaten.mitarbeiter.length} toast={toast}
++       empfaengerQuellen={{mitarbeiter:data.stammdaten.mitarbeiter,
++         droles:["master",...DROLE_ORDER],istSakra:(m)=>isSakraFn(m&&m.funktion),
++         // S62 : l'annuaire des accès Disposition — il ne CHOISIT personne (la
++         // Zielgruppe reste seule à dire qui est visé), il apprend seulement
++         // sous quelle clé chaque bureau signe. Sans lui, « Erinnern »
++         // relancerait un profil qui vient de confirmer sa lecture.
++         dispoProfile:dispoProfiles}}/>
++     {/* n°51 : un profil sans aucun sujet ne reçoit pas une liste vide en
++         silence — on lui DIT pourquoi. Le Schwarzes Brett au-dessus et le
++         Showroom restent ses canaux ; les fils des Mitarbeiter ne le sont pas. */}
++     {ohneThemen
++       ? <div className="sec"><div className="sec-b"><div className="hint">
++           {tt("Für dieses Profil sind keine Mitarbeiter-Themen freigegeben — die Mitteilungen der Mitarbeiter laufen über die zuständigen Profile. Aushänge am Schwarzen Brett und der Showroom stehen dir offen.")}
++         </div></div></div>
++       : <>
++     <div className={"msgs-layout m-"+mobV}>
++     <div className="msgs-list">
++       <input className="inp msearch" placeholder={tt("🔎 Mitarbeiter suchen …")} value={q} onChange={e=>setQ(e.target.value)}/>
++       {list.map(({m,u,last})=>(
++         <button key={m.id} className={"msgs-item"+(sel===m.id?" on":"")} onClick={()=>{setSel(m.id);setMobV("thread");}}>
++           <Avatar id={m.id} name={m.name} size={36}/>
++           <span className="mi-body"><b>{m.name}{u>0?" •":""}</b>
++             <em title={last?last.text:undefined}>{last?(last.from==="dispo"?"Du: ":"")+last.text.slice(0,34):tt("— noch keine Nachrichten —")}</em></span>
++           <span className="mi-meta">
++             {last&&<time>{new Date(last.ts).toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit"})}</time>}
++             {last&&<i className="mi-dot" style={{"--tc":TOPIC_C[msgTopic(last)]}}/>}
++             {u>0&&<i className="badge">{u}</i>}</span>
++         </button>))}
++       {!list.length&&<div className="hint" style={{padding:10}}>{tt("Keine Treffer.")}</div>}
++     </div>
++     <div className="msg-thread">
++       <div className="thread-head">
++         <button className="msg-back" onClick={()=>setMobV("list")} aria-label={tt("Zurück zur Liste")}>‹</button>
++         {selMa&&<><Avatar id={selMa.id} name={selMa.name} size={36}/>
++           <div className="th-info">
++             <b className="th-name">{selMa.name}</b>
++             <span className="th-meta">{selMa.tel?formatTel(selMa.tel):tt("kein Telefon")} · {thread.length} {tt("Nachrichten")}</span>
++           </div></>}
++       </div>
++       <div className="bubbles">
++         {thread.length?thread.map(m=>{const mine=m.from==="dispo";
++           const frisch=mine&&(new Date()-new Date(m.ts))<30*60000;
++           const dk=dayKey(m.ts);const showDay=dk!==lastDay;lastDay=dk;
++           return(<React.Fragment key={m.id}>
++           {showDay&&<div className="day-sep"><span>{dk}</span></div>}
++           <div className={"bub"+(mine?" me":"")}>
++           <div className="bub-who">{mine?(m.von||tt("Disposition")):m.name}</div>
++           {editId===m.id
++             ?<span className="ist-form ed"><textarea className="inp cell chat-ta-ed" rows={2} value={editTxt} onChange={e=>setEditTxt(e.target.value)}/>
++               <button className="linkbtn" onClick={()=>{const t=clean(editTxt);if(!t)return;setMsgs(p=>(p||[]).map(x=>x.id===m.id?{...x,text:t,edit:new Date().toISOString()}:x));setEditId(null);}}>OK</button>
++               <button className="linkbtn" onClick={()=>setEditId(null)}>✕</button></span>
++             :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:"var(--fs-3xs)"}}> ({tt("bearbeitet")})</i>}</div>}
++           <div className="bub-m"><i className="topic-chip" style={{"--tc":TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"})}
++             {frisch&&editId!==m.id&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:"var(--fs-xxs)"}} onClick={()=>{setEditId(m.id);setEditTxt(m.text);}}>✎ {tt("bearbeiten")}</button>
++               <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={async()=>{if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)}))setMsgs(p=>(p||[]).filter(x=>x.id!==m.id));}}>🗑 {tt("löschen")}</button></span>}</div>
++           </div></React.Fragment>);}):<Empty>{tt("Noch keine Nachrichten — schreib die erste.")}</Empty>}
++         <div ref={endRef}/>
++       </div>
++       <div className="chat-input big no-print">
++         <textarea className="inp chat-ta" rows={3} placeholder={`Mitteilung (${TOPICS[topic]}) an den Mitarbeiter …`} value={txt}
++           onChange={e=>setTxt(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}}}/>
++         <div className="chat-send-row">
++           {allowed.length>1&&<JosanWahl className="inp tsel" value={topic} onChange={e=>setTopic(e.target.value)}>
++             {allowed.map(t=><option key={t} value={t}>{TOPICS[t]}</option>)}</JosanWahl>}
++           <span className="grow"/>
++           <button className="btn-prim sendbtn" onClick={send}>{I.send}</button>
++         </div>
++       </div>
++       <div className="chat-note">✎ {tt("Eigene Nachrichten kannst du 30 Minuten lang bearbeiten oder löschen.")}</div>
++     </div>
++     </div>
++     </>}
++   </div>);
++ }
++
++ // ---------- LOHNABRECHNUNGEN (Dispo lädt hoch, MA lädt herunter) ----------
++ function LohnView({data,lohn,setLohn,toast}){
++   const mas=data.stammdaten.mitarbeiter;
++   const[sel,setSel]=useState(mas[0]?.id||"");
++   const[monat,setMonat]=useState(monthKey(new Date()));
++   const fRef=useRef();
++   const[fname,setFname]=useState("");
++   const up=async()=>{const f=fRef.current?.files?.[0];
++     if(!f)return toast(tt("Bitte Datei wählen (PDF oder Foto)"),"warn");
++     if(!sel||!wahlIstSichtbar(mas,q,sel))return toast(tt("Kein Mitarbeiter gefunden"),"warn");
++     try{const pf=await prepFile(f,1600);
++       const fid=uid();await saveFile(fid,pf);
++       const ma=mas.find(m=>m.id===sel);
++       setLohn([...lohn,{id:uid(),maId:sel,name:ma?.name||"",monat,fileId:fid,fname:pf.name,ts:new Date().toISOString()}]);
++       fRef.current.value="";setFname("");
++       // CORRECTION 25.07 : le toast disait « für X sichtbar » — mais X n'en
++       // savait rien. Sa fiche de paie l'attendait sans que personne le lui
++       // dise ; il devait penser à aller regarder. Une paie, ça se signale.
++       notificationsRepository.sende({an:"ma:"+sel,typ:"lohn_abrechnung",prioritaet:"wichtig",
++         id:"lohn:"+sel+":"+monat+":"+fid,
++         titel:tt("Deine Lohnabrechnung ist da"),
++         text:`${monthLabel(monat)} — ${pf.name}`,
++         ziel:{tab:"profil"}}).catch(e=>console.warn("[lohn] Notif",e));
++       toast("Lohnabrechnung hochgeladen — "+(ma?.name||"")+" wurde benachrichtigt");}
++     catch(err){toast(err.message,"err");}};
++   const down=async(l)=>{const f=await getFile(l.fileId);
++     if(!f)return toast(tt("Datei nicht gefunden"),"err");
++     downloadDataUrl(f.name||`Lohn_${l.monat}.pdf`,f.data);};
++   const del=async(l)=>{if(!await frage({titel:tt("Diese Lohnabrechnung löschen?"),
++     text:[l&&l.name,l&&l.monat].filter(Boolean).join(" · ")||undefined,
++     // 04.09.2026, règle (1) : un bulletin de paie stocké part pour de bon.
++     details:tt("Die Datei wird endgültig gelöscht und kann nur über ein Backup zurückgeholt werden.")}))return;
++     setLohn(lohn.filter(x=>x.id!==l.id));await sSet("file:"+l.fileId,null);};
++   const grouped={};lohn.forEach(l=>{const k=l.maId||l.name;(grouped[k]=grouped[k]||[]).push(l);});
++   // Bloc 11 (mission 48) : recherche globale par Mitarbeiter — aussi ici.
++   const[q,setQ]=useState("");
++   const passt=(n)=>!q||String(n||"").toLowerCase().includes(q.toLowerCase());
++   return(<div>
++     {/* UPDATE 10 : ce que cette entrée fait seule — « Lohnzettel » et « Zugang
++         für Mitarbeiter ». Elle ne CALCULE rien : c'est « Lohn (automatisch) »
++         qui calcule, et le dire ici est tout l'objet de la bande. */}
++     <LohnZustaendig view="lohn"/>
++     {/* 04.09 (ronde responsive) : `.inp.search` borne deja la largeur (280 px)
++         et retombe a 100 % sous 390 px — le maxWidth en px doublait la regle
++         et empechait le champ de prendre la ligne sur telephone. */}
++     <div className="plan-toolbar no-print"><input className="inp search" value={q}
++       placeholder={tt("Mitarbeiter suchen …")} onChange={e=>{setQ(e.target.value);setSel(s=>sichtbareWahl(mas,e.target.value,s));}}/></div>
++     <Sec n="⇧" t="LOHNABRECHNUNG HOCHLADEN" sub="PDF oder Foto (max. ~2,5 MB). Der Mitarbeiter sieht sie sofort in seinem Profil.">
++       {/* 04.09.2026 (17 h 20), Wilfrid : « LOHNABRECHNUNG HOCHLADEN : la date
++           n'entre pas dans le cadre. » Le champ Monat vivait dans une colonne de
++           grille de 150 px, SANS étiquette : « MM.JJJJ » plus l'icône native du
++           calendrier n'y tenaient pas, et le cinquième enfant (le ✕ qui apparaît
++           quand un fichier est choisi) débordait d'une grille à quatre colonnes.
++           La rangée passe en flex qui replie ; chaque champ porte son `.lbl` et
++           sa largeur nommée (`.w-kurz`, `.w-monat` = 12ch + la place de l'icône) ;
++           le couple d'actions vit dans `.kf-lt-akt`. Sur 390 px tout se met en
++           colonne sans déborder. Aucune logique touchée. */}
++       <div className="lohn-form">
++         <div className="lohn-feld">
++           <span className="lbl">{tt("Mitarbeiter")}</span>
++           <JosanWahl className="inp w-kurz" value={sel} onChange={e=>setSel(e.target.value)}>
++             {mas.filter(m=>passt(m.name)).map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</JosanWahl>
++         </div>
++         <div className="lohn-feld">
++           <span className="lbl">{tt("Monat")}</span>
++           <input className="inp w-monat" type="month" value={monat} onChange={e=>setMonat(e.target.value)}/>
++         </div>
++         <div className="lohn-feld lohn-feld-datei">
++           <span className="lbl">{tt("Datei")}</span>
++           <label className="btn-ghost filebtn">{I.doc}<span>{fname||tt("Datei wählen")}</span>
++             <input ref={fRef} type="file" accept="application/pdf,image/*" style={{display:"none"}}
++               onChange={e=>setFname(e.target.files?.[0]?.name||"")}/></label>
++         </div>
++         <div className="kf-lt-akt lohn-akt">
++           {fname&&<button type="button" className="linkbtn del" onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>✕ {tt("Entfernen")}</button>}
++           <button className="btn-prim lohn-up" onClick={up}>{tt("Hochladen")}</button>
++         </div>
++       </div></Sec>
++     <Sec n="≡" t={`ABGELEGTE ABRECHNUNGEN (${lohn.length})`}>
++       {Object.keys(grouped).length?Object.entries(grouped).filter(([name])=>passt(name)).sort().map(([name,list])=>(
++         <div key={name} className="dayblk"><div className="dayname">{name}</div>
++           {list.sort((a,b)=>b.monat.localeCompare(a.monat)).map(l=>(
++             <div key={l.id} className="drow"><span className="b w150">{monthLabel(l.monat)}</span>
++               <span className="grow fns">{l.fname}</span>
++               <button className="linkbtn" onClick={()=>down(l)}>{tt("Herunterladen")}</button>
++               <button className="edp-del" onClick={()=>del(l)}>{tt("×")}</button></div>))}
++         </div>)):<Empty>{tt("Noch keine Lohnabrechnungen hochgeladen.")}</Empty>}
++     </Sec>
++   </div>);
++ }
++
++ // ---------- STUNDENLÖHNE (Stammdaten & eigene Ansicht für Rolle Lohnbüro) ----------
++ /** Un montant à l'allemande, sans zéros inutiles : 15 → « 15 », 16.5 → « 16,5 ».
++  *  Sert aux placeholders du n°133, où la place tient dans une cellule. */
++ const eurKurz=(n)=>{const v=Math.round((Number(n)||0)*100)/100;
++   return (v%1===0?String(v):v.toFixed(2).replace(/0$/,"")).replace(".",",");};
++ function LohnSaetze({data,setStammdaten,satzZiel}){
++   const sd=data.stammdaten;
++   // Bloc 11 (mission 48) : recherche globale par Mitarbeiter + barème
++   // INDIVIDUEL des Zusätze (l'exemple de Lili : Grundlohn 15 €, SA +1,
++   // ATWS B +2 … PAR Mitarbeiter — jamais imposé à tous).
++   const[q,setQ]=useState("");
++   // S08 (05.09, KONF2) : la ligne « Kein Stundensatz hinterlegt » du
++   // Prüfassistent amène ICI l'homme qu'elle nomme. On réutilise la recherche
++   // du Bloc 11 — pas un second filtre qui divergerait — et on la rejoue à
++   // chaque clic (`t`), y compris sur le même nom.
++   useEffect(()=>{if(satzZiel&&satzZiel.name)setQ(satzZiel.name);
++   },[satzZiel&&satzZiel.t]);
++   const[zOffen,setZOffen]=useState(null); // maId de l'éditeur ouvert
++   // DÉCISION 08.08.2026 (Wilfrid) : « ceci est dependant du mitarbeiter..il
++   // ya pas de cas general ». Le Zusatz par Mitarbeiter existait, mais il
++   // vivait derrière un « ± » que personne ne trouvait, sous un tableau
++   // global présenté comme LA règle. Il s'ouvre désormais pour tout le monde
++   // d'un geste, et le tableau global n'est plus qu'un point de départ.
++   const[alleZ,setAlleZ]=useState(false);
++   // ============================================================
++   //  14.08 · DÉFAUT n°134 — LA PAIE CHANGEAIT SANS LAISSER DE TRACE.
++   //
++   //  Mesuré au TEST 26 : Steuerklasse de T14-MA-C passée à 3 à 03:32 ; à 03:34
++   //  la dernière entrée du Verlauf datait de 03:02, et le mot « Steuerklasse »
++   //  n'y figurait nulle part. L'écran du journal promet pourtant, en toutes
++   //  lettres : « Jede Entscheidung der App steht hier: wer, wann, was ».
++   //
++   //  Ce n'est pas la StKl seule. TOUT ce qui passe par `setStammdaten` échappait
++   //  au journal — le GRUNDLOHN lui-même, les Zusätze, la Vertragsart, la règle
++   //  ÜZ, les volumes. C'est-à-dire exactement ce qui décide de ce que chacun
++   //  touche. Un Grundlohn pouvait passer de 15 à 25 €/h sans une ligne.
++   //
++   //  Deuxième forme du « déclencheur manquant » (n°128) : le journal existe, il
++   //  est bon, il archive et se filtre par domaine — mais rien ne l'appelait
++   //  quand la paie bougeait.
++   //
++   //  Un champ nombre appelle son onChange à CHAQUE frappe : journaliser là
++   //  écrirait « 1 » puis « 15 ». La trace se prend donc au focus et se compare
++   //  au blur — une entrée par changement réel, jamais une par caractère.
++   // ============================================================
++   //  Le nom du Mitarbeiter part dans `ref`, PAS dans `details` : c'est `ref`
++   //  que l'afficheur rend en « clé: valeur » (`refText`, VerlaufView:326).
++   //  Rangé dans `details`, il aurait été stocké et jamais montré — la faute
++   //  exacte du n°129, une semaine plus tôt, sur la suppression de Baustelle.
++   // 03.09.2026 (14 h) — TOUS les codes émis ici passent au SOULIGNÉ ASCII
++   // (`feiertag_entfernt`, `zuschlag_regel_geaendert`, `steuerklasse_geaendert`…).
++   // Ils étaient les seuls du dépôt à porter un ESPACE : un code de journal est
++   // une CLÉ, et `aktionRepli` (repli append-only de K-1676) déplie déjà `_` en
++   // espace — les deux formes désignaient le même acte. Le libellé lisible est
++   // dans AKTION_LABEL ; l'ancienne clé y reste, marquée « historique ».
++   const vorherRef=React.useRef({});const sdRef=React.useRef(null);React.useEffect(()=>{sdRef.current=sd;},[sd]);
++   const journal=(aktion,ref,vorher,nachher)=>{
++     const a=vorher==null||vorher===""?"—":String(vorher);
++     const b=nachher==null||nachher===""?"—":String(nachher);
++     if(a===b)return;
++     logEreignis({domaene:"lohn",aktion,ref,vorher:a,nachher:b}).catch(e=>console.warn("[lohn] journal",e));};
++   const spur=(k,aktion,ref)=>({
++     onFocus:e=>{vorherRef.current[k]=e.target.value;},
++     onBlur:e=>{const v0=vorherRef.current[k];
++       if(v0!==undefined)journal(aktion,ref,v0,e.target.value);
++       delete vorherRef.current[k];}});
++   const setLohnSatz=(id,key,v)=>{const L={...(sd.loehne||{})};
++     L[id]={...(L[id]||{}),[key]:v===""?"":+v};
++     setStammdaten({...sd,loehne:L});};
++   const setMaZusatz=(id,code,v)=>{const L={...(sd.loehne||{})};
++     const l={...(L[id]||{})};const z={...(l.zusaetze||{})};
++     if(v==="")delete z[code];else z[code]=+v;
++     l.zusaetze=z;L[id]=l;setStammdaten({...sd,loehne:L});};
++   // Cahier §6 + Wortlaut 37 : le Zusatz se règle PAR CODE, dans l'app.
++   const setZusatz=(code,v)=>{const Z={...(sd.funktionsZusaetze||{})};
++     if(v==="")delete Z[code];else Z[code]=+v;
++     setStammdaten({...sd,funktionsZusaetze:Z});};
++   // Bloc 2.2/2.5 : Vertragsart et Lohnsteuerklasse — par Mitarbeiter, dans l'app.
++   const setMa=(id,patch)=>setStammdaten({...sd,
++     mitarbeiter:sd.mitarbeiter.map(x=>x.id===id?{...x,...patch}:x)});
++   // Bloc 12 : « Tous les volumes doivent rester configurables » — les
++   // Monatsstunden je Vertragsart sind nur DEFAULTS ; leer = Katalogwert,
++   // das AZK-Soll folgt sofort der Einstellung.
++   const setVolumen=(id,v)=>{const V={...(sd.vertragStunden||{})};
++     if(v==="")delete V[id];else V[id]=+v;
++     setStammdaten({...sd,vertragStunden:V});};
++   const volumenVon=(v)=>{const e=+((sd.vertragStunden||{})[v.id]);
++     return Number.isFinite(e)&&e>0?e:null;};
++   // ============================================================
++   //  03.09.2026, agents — R22 · A10 : LE SALAIRE ORPHELIN QUE PERSONNE
++   //  NE REGARDAIT.
++   //
++   //  Second volet du n°168. La règle disait déjà tout — `verwaisteLohnsaetze`
++   //  (lib/stammdaten.js:80) nomme les entrées de `loehne` qui n'appartiennent
++   //  plus à aucun Mitarbeiter, et son commentaire annonce servir « au retrait,
++   //  ET À DIRE ce qu'un magasin traîne déjà ». Elle n'avait pourtant AUCUN
++   //  appelant hors de son banc : le magasin de production portait `{std: 18}`
++   //  sous un id sans porteur, la table du dessous se dessine en parcourant
++   //  `sd.mitarbeiter` — donc rien ne le montrait, rien ne pouvait l'effacer,
++   //  et il repartait dans chaque export et chaque sauvegarde.
++   //
++   //  La section n'existe QUE s'il y a quelque chose à montrer : un magasin
++   //  propre ne gagne pas un bloc vide.
++   // ============================================================
++   const waisen=verwaisteLohnsaetze(sd);
++   const waiseZeile=(id)=>{const L=(sd.loehne||{})[id]||{};
++     return{L,satz:L.std!=null&&L.std!==""?`${eurKurz(L.std)} €/h`:"—",
++       feste:Object.keys(L).filter(k=>k!=="std"&&k!=="zusaetze"&&L[k]!==""&&L[k]!=null).length,
++       zus:Object.keys(L.zusaetze||{}).length};};
++   // Ce qui part est de l'ARGENT : le geste passe par la boîte à MOT, comme le
++   // retrait d'un Mitarbeiter (n°168), et laisse sa ligne au Verlauf avec le
++   // taux qui s'en va — n°158, « dix actes joués, cinq entrées au journal ».
++   // `journal` se tait quand vorher===nachher ; un orphelin vide (`{}`, mesuré
++   // dans le magasin du 16.08) doit malgré tout laisser sa trace, d'où l'appel
++   // direct à `logEreignis`.
++   const waiseEntfernen=async(id)=>{const{L,satz,feste,zus}=waiseZeile(id);
++     if(!await frage({titel:tt("Wirklich löschen?"),text:id,
++       // 04.09.2026, règle (1) : le mot exigé rendait le geste volontaire, mais
++       // la boîte ne DISAIT pas que le taux ne revient pas. Elle le dit.
++       details:`${satz}${feste?` · ${feste}× €/h`:""}${zus?` · ±${zus}`:""}\n${tt("Dieser Schritt ist unwiderruflich.")}`,
++       wort:tt("LÖSCHEN")}))return;
++     const sdF=sdRef.current||sd;const Lo={...(sdF.loehne||{})};delete Lo[id];
++     setStammdaten({...sdF,loehne:Lo});
++     // 03.09.2026 (14 h) — le code passe au SOULIGNÉ. Il portait des ESPACES
++     // (« verwaister stundenlohn entfernt »), seul de son espèce parmi les 296
++     // autres codes du dépôt : un code de journal est une CLÉ (filtre d'écran,
++     // export, `aktionRepli` qui déplie `_` en espace), pas une phrase. Le
++     // libellé lisible vit désormais dans AKTION_LABEL (verlauf/aktionen.js),
++     // l'ancienne clé y reste marquée « historique » pour les lignes déjà
++     // écrites en production.
++     logEreignis({domaene:"lohn",aktion:"verwaister_stundenlohn_entfernt",ref:{id},
++       vorher:satz,nachher:null,
++       details:{id,std:L.std??null,feste,zusaetze:zus}}).catch(()=>{});};
++   return(<>
++     <Sec n="+€" t="FUNKTIONSZUSATZ (€/H) — AUSGANGSWERT, KEIN ALLGEMEINER FALL"
++       sub="Der Zusatz hängt am MITARBEITER, nicht an der Funktion allein: er wird für jeden einzeln eingestellt (unten, Spalte ± je Mitarbeiter). Was hier steht, ist nur der AUSGANGSWERT für die, bei denen nichts Eigenes hinterlegt ist. UP, Krank, Urlaub und Feiertag erhalten NIE einen Zusatz — nackter Grundlohn.">
++       <div className="table-scroll"><table className="tbl loehne">
++         <thead><tr>{FUNKTIONEN.map(f=><th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}</tr></thead>
++         <tbody><tr>{FUNKTIONEN.map(f=>{const code=f.split(" ")[0];
++           // 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`.
++           return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
++             value={(sd.funktionsZusaetze||{})[code]??""} placeholder="0"
++             {...spur(`gz|${code}`,"funktions_zusatz_ausgangswert_geaendert",{funktion:f,einheit:"EUR/h"})}
++             onChange={e=>setZusatz(code,e.target.value)}/></td>);})}</tr>
++         {/* Combien de Mitarbeiter ont leur PROPRE valeur pour ce code : le
++             chiffre dit tout de suite si la ligne du dessus décide encore de
++             quelque chose, ou si elle n'est plus qu'un vestige. */}
++         <tr className="lm-det">{FUNKTIONEN.map(f=>{const code=f.split(" ")[0];
++           const n=Object.values(sd.loehne||{}).filter(l=>l&&l.zusaetze
++             &&l.zusaetze[code]!=null&&l.zusaetze[code]!=="").length;
++           return(<td key={f} className="r fns">{n?`${n}× eigen`:"—"}</td>);})}</tr></tbody>
++       </table></div></Sec>
++     <Sec n="h/M" t="VERTRAGSVOLUMEN (STD./MONAT) — JE VERTRAGSART"
++       sub="Bloc 12: Geringfügig 36 h (SAKRA) / 40 h · Teilzeit 80/100 h (mit oder ohne Zuschläge) · Werkstudent 80 h · Vollzeit 168 h sind die Ausgangswerte — alle Volumen bleiben einstellbar. Leeres Feld = Katalogwert; das AZK-Soll aller Nachweise folgt sofort.">
++       <div className="table-scroll"><table className="tbl loehne">
++         <thead><tr>{VERTRAGSARTEN.map(v=><th key={v.id} className="r" title={v.label}>{v.label.split(" ")[0]}<small>{v.label.split(" ").slice(1).join(" ")}</small></th>)}</tr></thead>
++         {/* 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`. */}
++         <tbody><tr>{VERTRAGSARTEN.map(v=>(<td key={v.id} className="r"><input className="inp cell lohn" type="number" step="1" min="1"
++           value={(sd.vertragStunden||{})[v.id]??""} placeholder={String(v.stunden)}
++           {...spur(`vol|${v.id}`,"vertragsvolumen_geaendert",{vertragsart:v.label,einheit:"h/Monat"})}
++           onChange={e=>setVolumen(v.id,e.target.value)}/></td>))}</tr></tbody>
++       </table></div></Sec>
++     <Sec n="€/h" t="STUNDENLÖHNE (BRUTTO €/H) — JE MITARBEITER & FUNKTION"
++       sub="Std. = individueller GRUNDLOHN. Leere Funktions-Felder: Grundlohn + Zusatz DIESES Mitarbeiters (± je Zeile) — nur wenn dort nichts steht, greift der Ausgangswert oben. Ein ausgefülltes Feld übersteuert alles — es IST der Endsatz.">
++       <div className="kf-lt-akt no-print" style={{marginBottom:8}}>
++         <input className="inp search" value={q}
++           placeholder={tt("Mitarbeiter suchen …")} onChange={e=>setQ(e.target.value)}/>
++         {/* Le réglage par Mitarbeiter s'ouvre pour TOUT LE MONDE d'un geste :
++             « il ya pas de cas general » (08.08.2026). */}
++         <button className="btn-ghost sm" onClick={()=>{setAlleZ(x=>!x);setZOffen(null);}}>
++           ± {alleZ?tt("Zusätze einklappen"):tt("Zusätze aller Mitarbeiter einstellen")}</button>
++       </div>
++       <div className="table-scroll"><table className="tbl loehne">
++         <thead><tr><th>{tt("Mitarbeiter")}</th>
++           <th title={tt("Vertragsart — Monatsstunden; Überschuss/Fehl geht in das AZK")}>{tt("Vertrag")}</th>
++           <th className="r" title={tt("Lohnsteuerklasse 1–6")}>{tt("StKl.")}</th>
++           <th className="r">{tt("Std.")}</th>
++           {FUNKTIONEN.map(f=><th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}
++         </tr></thead>
++         <tbody>{sd.mitarbeiter.filter(m=>!q||m.name.toLowerCase().includes(q.toLowerCase())).map(m=>{const L=(sd.loehne||{})[m.id]||{};
++           return(<React.Fragment key={m.id}><tr><td className="b">{m.name}
++             {/* Le barème de CE Mitarbeiter — nommé, plus caché derrière un signe. */}
++             <button className="linkbtn no-print" title={tt("Funktions-Zusätze dieses Mitarbeiters einstellen")}
++               onClick={()=>setZOffen(zOffen===m.id?null:m.id)}>± {tt("Zusätze")}</button>
++             {L.zusaetze&&Object.keys(L.zusaetze).length>0&&<span className="wchip blue" title={tt("hat eigene Zusätze")}>±{Object.keys(L.zusaetze).length}</span>}
++           </td>
++             <td><JosanWahl className="inp cell w-vertrag" value={m.vertrag||""}
++               onChange={e=>{journal("vertragsart_geaendert",{mitarbeiter:m.name},m.vertrag,e.target.value);
++                 setMa(m.id,{vertrag:e.target.value||undefined});}}>
++               <option value="">{tt("— kein Vertrag —")}</option>
++               {VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>{v.label}{volumenVon(v)?` → ${volumenVon(v)} h`:""}</option>)}</JosanWahl></td>
++             {/* n°102 : les six classes portent leur libellé légal (§38b EStG) —
++                 la largeur est BORNÉE (classe stkl), le libellé complet vit
++                 dans le title et le menu déroulant. */}
++             <td className="r"><JosanWahl className="inp cell stkl" title={steuerklasseLabel(m.steuerklasse)||tt("Lohnsteuerklasse 1–6 (§38b EStG)")} value={m.steuerklasse||""}
++               onChange={e=>{journal("steuerklasse_geaendert",{mitarbeiter:m.name},
++                 m.steuerklasse,e.target.value);
++                 setMa(m.id,{steuerklasse:e.target.value?+e.target.value:undefined});}}>
++               <option value="">{tt("—")}</option>
++               {STEUERKLASSEN.map(k=><option key={k} value={k}>{steuerklasseLabel(k)}</option>)}</JosanWahl></td>
++             {/* n282 : la colonne UZ est retiree — il n y a plus qu un regime,
++                 et il ne se regle plus (Wortlaut 154). */}
++             {/* 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`. */}
++             <td className="r"><input className="inp cell lohn" type="number" step="0.5" value={L.std??""}
++               placeholder="—" {...spur(`std|${m.id}`,"grundlohn_geaendert",{mitarbeiter:m.name,einheit:"EUR/h"})}
++               onChange={e=>setLohnSatz(m.id,"std",e.target.value)}/></td>
++             {/* n°133 : un champ vide HÉRITE (Grundlohn + Funktions-Zusatz) — et
++                 jusqu'ici il ne disait pas de quoi. `rateFor` calcule déjà, pour
++                 ce Mitarbeiter et cette fonction, le taux que la paie versera :
++                 on l'affiche là où il se règle, au lieu d'un point muet. Le
++                 title porte l'addition, en chiffres — donc sans phrase à
++                 traduire. Sans Grundlohn il n'y a rien à hériter : le point
++                 reste, car afficher « 0 » ferait croire à un taux de zéro. */}
++             {FUNKTIONEN.map(f=>{const gesetzt=L[f]!=null&&L[f]!=="";
++               const erbt=(!gesetzt&&Number(L.std||0))?rateFor(sd,m.id,f):null;
++               // ============================================================
++               //  05.09.2026 · S08 (CONFIRMATION KONF2) — UNE SEULE AUTORITÉ,
++               //  ET LA MÊME PHRASE QUE L'AUTRE ÉCRAN.
++               //
++               //  Le title recomposait le taux À LA MAIN (`rateFor` pour le
++               //  total, `zusatzFuer` pour une moitié, `L.std` pour l'autre) et
++               //  n'empruntait à `satzHerkunft` que le MOT : trois lectures du
++               //  même barème pour une seule addition — exactement ce que le
++               //  correctif de ce scénario disait avoir supprimé (« une seule
++               //  autorité pour le nombre et pour sa provenance »).
++               //
++               //  Deux cellules ne se lisaient donc pas :
++               //   · un taux EXPLICITE (`gesetzt`) retombait sur le libellé
++               //     BRUT de la fonction — la case qui porte un chiffre FIXE ne
++               //     disait pas qu'il est fixe. C'est ce que la confirmation a
++               //     lu, et c'est son rouge n°2 : les quatorze `title` valaient
++               //     « 100 SI », « 150 SA », … « 325 BÜP », … « 425 WS HFE ».
++               //   · un Zusatz NUL s'écrivait « + 0,00 € Ausgangswert », qui
++               //     nomme un barème là où il n'y en a aucun. C'est la cellule
++               //     « Ali/Elena inchangés, et c'est la preuve » du tableau
++               //     d'impact : elle doit distinguer « pas de Zusatz » d'« un
++               //     Zusatz qui vaut zéro ».
++               //
++               //  La phrase est désormais mot pour mot celle du détail du
++               //  Lohn-Monat (LohnBereich.jsx, l.890) — aucune chaîne neuve.
++               // ============================================================
++               const h=satzHerkunft(sd,m.id,f);
++               const titel=h.art==="kein_satz"?f
++                 :h.art==="fest"?`${eurKurz(h.satz)} €/h · ${tt("fest")}`
++                   :`${eurKurz(h.satz)} €/h · ${eurKurz(h.grund)} € ${tt("geerbt")}`
++                     +(h.zusatz?` ${h.zusatz<0?"−":"+"} ${eurKurz(Math.abs(h.zusatz))} € ${tt(h.zusatzQuelle==="eigen"?"eigen":"Ausgangswert")}`:"");
++               // 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`.
++               return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
++                 value={L[f]??""} placeholder={erbt!=null?eurKurz(erbt):"·"}
++                 title={titel}
++                 {...spur(`fn|${m.id}|${f}`,"fester_stundensatz_geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"})}
++                 onChange={e=>setLohnSatz(m.id,f,e.target.value)}/></td>);})}
++           </tr>
++           {(alleZ||zOffen===m.id)&&<tr className="lm-det"><td colSpan={5} className="fns" style={{textAlign:"right"}}>
++               ± {tt("Zusätze dieses Mitarbeiters (€/h) — leer = Ausgangswert oben")}:</td>
++             {FUNKTIONEN.map(f=>{const code=f.split(" ")[0];
++               // 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`.
++               return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
++                 value={(L.zusaetze||{})[code]??""} placeholder={String((sd.funktionsZusaetze||{})[code]??"·")}
++                 {...spur(`zu|${m.id}|${code}`,"funktions_zusatz_geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"})}
++                 onChange={e=>setMaZusatz(m.id,code,e.target.value)}/></td>);})}
++           </tr>}
++           </React.Fragment>);})}</tbody></table></div></Sec>
++     {/* R22 · A10 (03.09.2026) — la table du dessus se dessine en parcourant
++         `sd.mitarbeiter` : ce qui n'a plus de porteur n'y a JAMAIS de ligne.
++         Voici les lignes qu'elle ne peut pas montrer, et le bouton qui manquait. */}
++     {/* Le compte va dans le badge `n`, pas dans le titre : un titre bâti par
++         interpolation ne se retrouve jamais dans le dictionnaire (I6). */}
++     {waisen.length>0&&<Sec n={String(waisen.length)} t="STUNDENLÖHNE OHNE MITARBEITER"
++       sub="Diese Stundensätze gehören zu keinem Eintrag der Stammdaten mehr — ein früherer Abgang hat sie zurückgelassen. Sie stehen in keiner Zeile oben und wirken auf keine Berechnung, gehen aber in jeden Export und jede Sicherung mit. Das Entfernen wird im Verlauf festgehalten.">
++       <div className="table-scroll"><table className="tbl loehne">
++         <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Std.")}</th>
++           <th className="r">{tt("Funktionen")}</th><th className="r">{tt("Zusätze")}</th>
++           <th className="r no-print" /></tr></thead>
++         <tbody>{waisen.map(id=>{const{satz,feste,zus}=waiseZeile(id);
++           return(<tr key={id}><td className="b">{tt("Unbekannt")}<span className="wchip red" title={id}>{id}</span></td>
++             <td className="r fns">{satz}</td>
++             <td className="r fns">{feste?`${feste}× €/h`:"—"}</td>
++             <td className="r fns">{zus?`±${zus}`:"—"}</td>
++             <td className="r no-print"><button className="edp-del" onClick={()=>waiseEntfernen(id)}>{tt("Entfernen")}</button></td></tr>);})}
++         </tbody></table></div></Sec>}</>);}
++ // ============================================================
++ //  01.10.2026 · I1 (update 10, Wortlaut 219) — CE QUE CETTE ENTRÉE FAIT, ET
++ //  QU'AUCUNE AUTRE NE FAIT.
++ //
++ //  Le concept, mot pour mot : « Les quatre entrées restent (n°60) avec des
++ //  responsabilités exclusives AFFICHÉES. » Elles étaient tenues
++ //  (`LOHN_EINGAENGE`) et prouvées uniques par le banc
++ //  (`doppelteZustaendigkeiten` rend zéro doublon) — mais nulle part écrites à
++ //  l'écran. Quatre entrées de menu qui se ressemblent et ne disent pas ce qui
++ //  les sépare, c'est la raison pour laquelle la maison en a ouvert deux pour
++ //  le même mois et a fini avec deux chiffres.
++ //
++ //  UNE SEULE SOURCE POUR LA PHRASE comme pour le calcul : la table du module.
++ //  Un libellé recopié ici aurait divergé au premier changement de périmètre,
++ //  et le banc n'aurait rien vu — il juge la table, pas le texte peint.
++ //
++ //  `null` SI LA VUE N'EST PAS DANS LA TABLE. Pas de bande vide, pas de titre
++ //  seul : une entrée inconnue ne reçoit rien, et le banc de la table
++ //  l'attraperait avant l'écran.
++ // ============================================================
++ function LohnZustaendig({view}){
++   const e=LOHN_EINGAENGE.find((x)=>x.view===view);
++   if(!e)return null;
++   return(<div className="hint" data-anker={`lohn-zustaendig-${view}`}>
++     <b>{tt(e.titel)}</b>{` — ${tt("Zuständig hier")}: `}
++     {e.zustaendig.map((z)=>tt(z)).join(" · ")}</div>);}
++
++ function LohnSaetzeView(props){return(<div>
++   <LohnZustaendig view="loehne"/>
++   {/* S08 (05.09, KONF2) : le deep-link du Prüfassistent traverse — la vue ne
++       choisit pas l'homme, elle le transmet. */}
++   <LohnSaetze data={props.data} setStammdaten={props.setStammdaten} satzZiel={props.satzZiel}/>
++   <div className="hint">{tt("Änderungen wirken sofort auf alle Verdienst-Schätzungen (Monat & Statistik). Der Mitarbeiter sieht nur seine Netto-Arbeitsstunden — nie Geldbeträge.")}</div>
++   {/* ============================================================
++       01.10.2026 · I1 (update 10, Wortlaut 219) — « KONDITIONEN MIT GÜLTIG-AB »
++       ENTRE SOUS LES STUNDENLÖHNE, ET NE RETIRE RIEN.
++
++       LE DÉFAUT QU'IL FERME. L'onglet au-dessus écrit `sd.loehne` par
++       `setStammdaten`, SANS PORTE et SANS DATE D'EFFET : un Grundlohn porté de
++       15,00 à 16,50 € le 3 octobre changeait aussi SEPTEMBRE pour tout lecteur
++       qui rejouait le mois — alors que les règles de Zuschlag ont une date
++       d'effet depuis le 05.09, et le régime VMA aussi. L'écran neuf donne au
++       taux la même mémoire, avec sa porte, son droit, sa trace et son motif de
++       reprise.
++
++       IL S'AJOUTE, IL NE REMPLACE PAS. Tant que personne n'a posé de version
++       datée, `loehneAm` rend `sd.loehne` LUI-MÊME — prouvé par identité de
++       référence au banc e2-konditionen-mit-gueltig-ab : pas un centime ne bouge
++       pour une maison qui n'ouvre jamais cet écran. C'est ce qui permet de le
++       monter sans migration et sans bascule.
++
++       POURQUOI ICI ET PAS À LA LIGNE DE LA VUE. Cette fonction EST la vue
++       « loehne » ; poser l'écran dans son corps plutôt que d'ouvrir un fragment
++       au point de montage (l. 4751) laisse cette ligne-là intacte — I2 travaille
++       dans le même fichier, et une ligne de routage non touchée est une ligne
++       qui ne peut pas entrer en conflit.
++       ============================================================ */}
++   <KonditionenGueltigAb sd={props.data.stammdaten} drole={props.drole} toast={props.toast}/></div>);}
++
++ // ---------- LEISTUNGSNACHWEISE (Sakra lädt hoch · LN-Management prüft) ----------
++ // 30.09.2026 · E3 (update 11) — LA SECONDE ÉCRITURE DE `lnKey` EST PARTIE.
++ // `const lnKey=(tag,bi,d)=>`${tag}|${bi}|${d}`;` vivait ici, à côté de celle
++ // que `ln/logic.js` l.29 exporte et que quatorze lecteurs de ce même fichier
++ // utilisent déjà. Deux écritures d'une clé finissent par diverger au premier
++ // séparateur changé ; le concept le dit en toutes lettres (« lnKey écrit une
++ // seule fois »). L'import est en tête de fichier (l.262).
++ function lnName(baustelle,dd,fname){
++   const ext=(fname&&/\.(pdf|jpe?g|png)$/i.exec(fname))?/\.(pdf|jpe?g|png)$/i.exec(fname)[0]:".pdf";
++   return`LN_${slug(baustelle)||"baustelle"}_${dd?dateLabel(dd).replace(/\D+/g,"-"):"datum"}${ext}`;}
++ // ============================================================
++ //  30.09.2026 · E3 (update 11, clause 219) — KLASSISCH DEVIENT UNE VUE DE
++ //  LECTURE. Décision 15 du concept : on décide dans le LN-Dossier, et nulle
++ //  part ailleurs. Deux vues qui écrivent le MÊME `state:ln` donnent deux
++ //  vérités le jour où l'une pose `st` sans passer par la porte de l'autre.
++ //
++ //  ON NE RETIRE AUCUN BOUTON. Un geste absent n'explique rien : les sept
++ //  commandes restent VISIBLES, grisées, et chacune porte son motif dans son
++ //  `title` (S38, et la règle du 09.08 que le banc `audit-knopf-ohne-grund`
++ //  mesure). Le motif n'est pas écrit ici : il vient de `klassischNurLesen`,
++ //  l'unique autorité de cette phrase — un second texte divergerait au premier
++ //  mot changé.
++ //
++ //  `nurLesen` vaut `false` par défaut : un appelant qui ne le passe pas
++ //  retrouve EXACTEMENT l'écran d'hier. Le montage de la vue `ln` le passe.
++ // ============================================================
++
+
+ ❯ src/__tests__/sim5-x16-die-themen-der-mitteilungen-sprechen-sechs-sprachen.test.js:177:8
+    175|   it("⑤ App.jsx ne compose plus ces phrases lui-même : il appelle la c…
+    176|     expect(COTE_DISPO, "l'invite du champ côté Disposition passe par `…
+    177|       .toContain("themenSatz(INVITE_AN_MITARBEITER,TOPICS[topic])");
+       |        ^
+    178|     expect(COTE_MA, "l'invite du champ côté Mitarbeiter passe par `the…
+    179|       .toContain("themenSatz(INVITE_AN_DISPOSITION,TOPICS[dtopic])");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 7 passed (10)
+   Start at  05:58:14
+   Duration  16.84s (transform 11.77s, setup 13.39s, import 1.64s, tests 140ms, environment 0ms)
+

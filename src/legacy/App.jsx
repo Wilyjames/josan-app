@@ -32,7 +32,7 @@ import { LOGO } from "../lib/logo.js";
 // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
 // point de passage autorise vers le carnet — il rend "" au lieu de deviner.
 import { baustellenAdresse } from "../lib/baustellen-adresse.js";
-import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale, uebersetzungenLaden } from "../i18n.js";
+import { LANG, tt, ttSatz, ttFor, LANGS, setActiveLang, activeLocale, uebersetzungenLaden } from "../i18n.js";
 import { supabase } from "../supabase.js";
 import { eigeneUnterweisungen } from "../lib/eigene-unterweisungen.js";
 import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff } from "../lib/dates.js";
@@ -247,7 +247,7 @@ import NavFaden from "../modules/navigation/NavFaden.jsx";
 // Clause 407, lot N5 : le jeu court de raccourcis et sa feuille.
 import { tasteDeuten } from "../lib/navigation/tasten.js";
 import Tastenblatt from "../modules/navigation/Tastenblatt.jsx";
-import { merkLesen, merkSchreiben, zuletztMerken, favoritUmschalten, favoritHoch, istFavorit } from "../lib/navigation/merkliste.js";
+import { merkLesen, merkSchreiben, zuletztMerken, favoritUmschalten, favoritHoch, istFavorit } from "../lib/navigation/merkliste.js";import { merkSpeicher } from "../lib/geraete-konto.js";
 import { phaseCOeffnen, phaseCSchliessen, phaseCStand } from "../lib/phasec.js";
 import DossierSchirm from "../modules/smart/components/DossierSchirm.jsx";
 import { DIMENSIONEN } from "../lib/smart/dimensionen.js";
@@ -522,7 +522,7 @@ import GeoLauf from "../modules/einsatzsteuerung/components/GeoLauf.jsx";
 // de la Dispo apres elle, replies en une rangee de depliants.
 import { DispoFalte, DispoFalten } from "../modules/einsatzsteuerung/components/DispoFalten.jsx";
 import { useTelefonHoch } from "../modules/einsatzsteuerung/useTelefonHoch.js";
-import { blockReihenfolge, bandInDerReihe } from "../lib/planung/dispoReihenfolge.js";
+import { blockReihenfolge, bandInDerReihe } from "../lib/planung/dispoReihenfolge.js"; import ZeitumstellungHinweis from "../modules/schale/components/ZeitumstellungHinweis.jsx"; import { themenSatz, INVITE_AN_MITARBEITER, INVITE_AN_DISPOSITION, GESENDET_AN_STELLE } from "../modules/schale/mitteilung-themen.js"; // SIM5 X18 puis X16 : les pieces de la coque, posees sur la meme ligne — ce fichier est cite par ligne par le LAUF 4, il ne gagne aucune ligne.
 import BaremEditor from "../modules/einsatzsteuerung/components/BaremEditor.jsx";
 import AdressenErfassen from "../modules/einsatzsteuerung/components/AdressenErfassen.jsx";
 import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
@@ -880,9 +880,9 @@ function Spark({values,color=C.prim,h=44,fmt}){const roh=Array.isArray(values)?v
 // ceux du module ln sont montés dans une `Sec`. L'attribut est facultatif :
 // une section qui n'en passe pas rend exactement ce qu'elle rendait.
 function Sec({n,t,sub,children,actions,anker}){return(<section className="sec" data-anker={anker||undefined}>
-  <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{tt(t)}</span>
+  <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{ttSatz(t)}</span>
     {actions&&<span className="sec-act">{actions}</span>}</div>
-  {sub&&<div className="sec-sub">{tt(sub)}</div>}<div className="sec-b">{children}</div></section>);}
+  {sub&&<div className="sec-sub">{ttSatz(sub)}</div>}<div className="sec-b">{children}</div></section>);}   /* X16 : `ttSatz` et non `tt` — un titre de section porte parfois un nombre (« MITARBEITER (5) — … »), et une phrase qui porte un nombre n'est pas une clef ; sans gabarit, `ttSatz` retombe exactement sur `tt`. */
 /** Champ texte qui garde la frappe locale et sauvegarde automatiquement à la
  * sortie. La liste peut ainsi se reclasser sans déplacer la suite de la frappe
  * vers un autre Mitarbeiter. */
@@ -5020,11 +5020,11 @@ function Dispo(props){
   //  quand l'adresse est ARRIVÉE (pas pendant une relecture) ; ouvrir un
   //  récent ou un favori relit son adresse, donc passe par `go`.
   // ============================================================
-  const[merk,setMerk]=useState(()=>merkLesen());
-  const merkSetzen=(n)=>{setMerk(n);merkSchreiben(n);};
+  const[merk,setMerk]=useState(()=>merkLesen(merkSpeicher()));
+  const merkSetzen=(n)=>{setMerk(n);merkSchreiben(n,merkSpeicher());};
   const ortTitel=navFaden.filter(t=>t.art!=="gruppe").map(t=>t.art==="schirm"?tt(t.text):t.text).join(" · ");
   const zuletztNotieren=(pfad,titel)=>{if(!pfad||pfad==="/"||!titel)return;
-    setMerk(m=>{const n=zuletztMerken(m,pfad,titel);merkSchreiben(n);return n;});};
+    setMerk(m=>{const n=zuletztMerken(m,pfad,titel);merkSchreiben(n,merkSpeicher());return n;});};
   useEffect(()=>{if(!ortZiel.current)zuletztNotieren(ortPfad,ortTitel);},[ortPfad]);
   const ortOeffnen=(pfad)=>{const a=adresseLesen(pfad);if(!a){props.toast&&props.toast(tt("Nicht mehr vorhanden"),"warn");return;}
     ortAnwenden(a);};
@@ -11182,10 +11182,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     </div>
     </>),
     hinweis:(<>
+    <ZeitumstellungHinweis montag={week.monday}/>{/* SIM5 ABW-X18-DST-01 (Wilfrid, 21.10) : la semaine qui porte la bascule enonce sa regle — heures ECOULEES, pour le repos et la paie. La piece vit dans la coque, ce fichier ne gagne aucune ligne. */}
     {nurLesen&&<div className="hint no-print" style={{margin:"0 0 10px"}}>🔒 {kannAuto
       ?tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Deine Spalte: „mit Auto“ 🚗 (im Kasten-Detail änderbar).")
-      :tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor.")}</div>}
-    </>),
+      :tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor.")}</div>}</>),
     dispo:(<DispoFalten telefon={telefon}>
     {/* Wortlaut 474 : au telephone, la bande « Josan denkt mit » descend de la
         coque dans la rangee ; au bureau la coque la garde en tete d ecran. */}
@@ -13770,12 +13770,12 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
   let lastDay="";
   return(<div>
     {!allTopics&&<div className="hint" style={{marginBottom:10}}>
-      {tt("Sichtbare Themen für deine Rolle:")} {allowed.map(t=>TOPICS[t]).join(" · ")}.</div>}
+      {tt("Sichtbare Themen für deine Rolle:")} {allowed.map(t=>tt(TOPICS[t])).join(" · ")}.</div>}
     <div className="msg-toolbar no-print">
       <button className={"tchip"+(fTopic===""?" on":"")} onClick={()=>setFTopic("")}>{tt("Alle")}</button>
       {allowed.map(t=>{const u=unreadTopic(t);
         return(<button key={t} className={"tchip"+(fTopic===t?" on":"")} style={{"--tc":TOPIC_C[t]}} onClick={()=>setFTopic(fTopic===t?"":t)}>
-          <i style={{"--tc":TOPIC_C[t]}}/>{TOPICS[t]}{u>0&&<b className="tchip-n">{u}</b>}</button>);})}
+          <i style={{"--tc":TOPIC_C[t]}}/>{tt(TOPICS[t])}{u>0&&<b className="tchip-n">{u}</b>}</button>);})}
       <span className="grow"/>
       {allTopics&&<button className="btn-ghost sm" onClick={broadcast}>{tt("📢 An ALLE")}</button>}
     </div>
@@ -13856,18 +13856,18 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
               <button className="linkbtn" onClick={()=>{const t=clean(editTxt);if(!t)return;setMsgs(p=>(p||[]).map(x=>x.id===m.id?{...x,text:t,edit:new Date().toISOString()}:x));setEditId(null);}}>OK</button>
               <button className="linkbtn" onClick={()=>setEditId(null)}>✕</button></span>
             :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:"var(--fs-3xs)"}}> ({tt("bearbeitet")})</i>}</div>}
-          <div className="bub-m"><i className="topic-chip" style={{"--tc":TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"})}
+          <div className="bub-m"><i className="topic-chip" style={{"--tc":TOPIC_C[msgTopic(m)]}}>{tt(TOPICS[msgTopic(m)])}</i>{new Date(m.ts).toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"})}
             {frisch&&editId!==m.id&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:"var(--fs-xxs)"}} onClick={()=>{setEditId(m.id);setEditTxt(m.text);}}>✎ {tt("bearbeiten")}</button>
               <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={async()=>{if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)}))setMsgs(p=>(p||[]).filter(x=>x.id!==m.id));}}>🗑 {tt("löschen")}</button></span>}</div>
           </div></React.Fragment>);}):<Empty>{tt("Noch keine Nachrichten — schreib die erste.")}</Empty>}
         <div ref={endRef}/>
       </div>
       <div className="chat-input big no-print">
-        <textarea className="inp chat-ta" rows={3} placeholder={`Mitteilung (${TOPICS[topic]}) an den Mitarbeiter …`} value={txt}
+        <textarea className="inp chat-ta" rows={3} placeholder={themenSatz(INVITE_AN_MITARBEITER,TOPICS[topic])} value={txt}
           onChange={e=>setTxt(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}}}/>
         <div className="chat-send-row">
           {allowed.length>1&&<JosanWahl className="inp tsel" value={topic} onChange={e=>setTopic(e.target.value)}>
-            {allowed.map(t=><option key={t} value={t}>{TOPICS[t]}</option>)}</JosanWahl>}
+            {allowed.map(t=><option key={t} value={t}>{tt(TOPICS[t])}</option>)}</JosanWahl>}
           <span className="grow"/>
           <button className="btn-prim sendbtn" onClick={send}>{I.send}</button>
         </div>
@@ -20670,7 +20670,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
       return;
     }
     // S04 — la porte pure décide (bloc au-dessus de `saveIst`), l'écran applique.
-    const meldung=istMeldung({vorher:ist[e.id],plan:{von:e.von,bis:e.bis},ist:{von,bis}});
+    const meldung=istMeldung({vorher:ist[e.id],plan:{von:e.von,bis:e.bis},ist:{von,bis},datum:dd||e.date||null});   // X18 : le jour de la Schicht, sinon la nuit du changement d heure se compte au tour d horloge
     if(meldung.neu){
       setIst(p=>({...(p||{}),[e.id]:{von,bis,st,ts:new Date().toISOString(),plan:e.net}}));
       logEreignis({domaene:"durchfuehrung",aktion:"ist_gemeldet",akteur:name,
@@ -21150,7 +21150,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                 // tête son plan (13:00–23:00) pour savoir ce qu'il déclare.
                 // C'est ce chiffre-là qui part au Lohn — il se lit, il ne se
                 // calcule pas.
-                const abwIst=rec?istAbweichung({plan:{von:e.von,bis:e.bis},ist:{von:rec.von,bis:rec.bis}}):null;
+                const abwIst=rec?istAbweichung({plan:{von:e.von,bis:e.bis},ist:{von:rec.von,bis:rec.bis},datum:dd||null}):null;   // X18 : le meme jour que la cellule, deja gardé par `dd&&dd<=new Date()` au-dessus
                 return(<div className="mc-ln no-print" data-testid="mc-ln-ist">
                   <span className="fns" style={{fontWeight:800}}>{tt("🕒 Ist:")}</span>
                   {rec?<span className="fns">{rec.von}–{rec.bis} · {rec.st==="ok"?<span style={{color:C.green,fontWeight:800}}>{tt("bestätigt")}</span>:rec.st==="abgelehnt"?<span style={{color:C.red}}>{tt("abgelehnt")}</span>:tt("wird geprüft")}</span>
@@ -21478,7 +21478,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,viewAs,nurLesen=false}){
     // moment : la passer par tt() rendait le garde des six langues rouge cinq
     // fois pour une phrase qui serait restee allemande de toute facon. La
     // dette est nommee ici plutot que deguisee en correctif.
-    setTxt("");toast(`Gesendet (${TOPICS[dtopic]}) — die zuständige Stelle sieht es sofort`);};
+    setTxt("");toast(themenSatz(GESENDET_AN_STELLE,TOPICS[dtopic]));};
   const thread=msgs.filter(m=>m.maId===me?.id).sort((a,b)=>a.ts.localeCompare(b.ts));
   return(<div className="chatwrap">
     <div className="seg2 wide">
@@ -21502,21 +21502,21 @@ function MaChat({data,name,me,msgs,setMsgs,toast,viewAs,nurLesen=false}){
               <button className="linkbtn" onClick={()=>{const t=clean(edT);if(!t)return;if(nurLesen)return sperrHinweis();if(new Date()-new Date(m.ts)>=30*60000)return toast(tt("Älter als 30 Minuten — diese Nachricht lässt sich nicht mehr ändern. Dein Text bleibt stehen."),"warn");setMsgs(p=>(p||[]).map(x=>x.id===m.id?{...x,text:t,edit:new Date().toISOString()}:x));setEdD(null);}}>OK</button>
               <button className="linkbtn" onClick={()=>setEdD(null)}>✕</button></span>
             :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:"var(--fs-3xs)"}}> ({tt("bearbeitet")})</i>}</div>}
-          <div className="bub-m">{m.from==="dispo"?tt("Disposition ·"):""}<i className="topic-chip" style={{"--tc":TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleString(activeLocale(),{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
+          <div className="bub-m">{m.from==="dispo"?tt("Disposition ·"):""}<i className="topic-chip" style={{"--tc":TOPIC_C[msgTopic(m)]}}>{tt(TOPICS[msgTopic(m)])}</i>{new Date(m.ts).toLocaleString(activeLocale(),{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
             {frisch&&edD!==m.id&&!nurLesen&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:"var(--fs-xxs)"}} onClick={()=>{setEdD(m.id);setEdT(m.text);}}>✎</button>
               <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={async()=>{if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)}))setMsgs(p=>(p||[]).filter(x=>x.id!==m.id));}}>🗑</button></span>}</div>
         </div>);}):<Empty>{tt("Noch keine Mitteilungen mit der Disposition.")}</Empty>}
         <div ref={endRef}/></div>
       <div className="chat-input big">
         <textarea className="inp chat-ta" rows={3} readOnly={nurLesen} disabled={nurLesen}
-          placeholder={nurLesen?tt(MA_ANSICHT_SPERRWORT):`Mitteilung (${TOPICS[dtopic]}) an die Disposition …`} value={txt}
+          placeholder={nurLesen?tt(MA_ANSICHT_SPERRWORT):themenSatz(INVITE_AN_DISPOSITION,TOPICS[dtopic])} value={txt}
           onChange={e=>setTxt(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendDispo();}}}/>
         <div className="chat-send-row">
           {/* n°310 : le seul contrôle inerte de ce bloc sans son mot — le
               textarea le porte en placeholder, le bouton d'envoi par
               `gesperrt`, ce sélecteur par rien. */}
           <JosanWahl className="inp tsel" value={dtopic} disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onChange={e=>setDtopic(e.target.value)}>
-            {Object.keys(TOPICS).map(t=><option key={t} value={t}>{TOPICS[t]}</option>)}</JosanWahl>
+            {Object.keys(TOPICS).map(t=><option key={t} value={t}>{tt(TOPICS[t])}</option>)}</JosanWahl>
           <span className="grow"/>
           <button className="btn-prim sendbtn" {...gesperrt} onClick={sendDispo}>{I.send}</button></div></div>
       <div className="chat-note">✎ {tt("Eigene Nachrichten kannst du 30 Minuten lang bearbeiten oder löschen.")}</div>
