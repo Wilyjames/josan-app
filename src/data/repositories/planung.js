@@ -482,17 +482,17 @@ async function tabellenSchreiben(tag, week) {
  *  la MÊME semaine, sans rien fusionner. Un second échec ne défait pas la
  *  saisie, enregistrée au serveur : il est dit au journal de réconciliation. */
 async function kvKopie(tag, week) {
-  // 22.10.2026 · ABW-PLAN-CHAMPS-PERDUS-01 — `sSet` NE LÈVE PAS quand l'écriture
-  // n'est pas partie : elle entre dans la file hors-ligne et le miroir et rend la
-  // main comme si le serveur avait pris. La copie n'est faite que si la clé
-  const quittung = () => { let wartet;
-    try { wartet = ausstehendeSchreibungen().some((x) => x.key === "plan:week:" + tag); } catch { /* file illisible : on ne fabrique pas un doute */ }
-    if (wartet) { _kvOffen.add(tag); return false; } _kvOffen.delete(tag); return true; };
+  const quittung = () => { let wartet; try { wartet = ausstehendeSchreibungen().some((x) => x.key === "plan:week:" + tag); } catch { /* file illisible : on ne fabrique pas un doute */ } if (wartet) { _kvOffen.add(tag); return false; } _kvOffen.delete(tag); return true; };   // 22.10.2026 · ABW-PLAN-CHAMPS-PERDUS-01 (O3) — `sSet` NE LÈVE PAS quand l'écriture n'est pas partie : elle entre dans la file hors-ligne et le miroir et rend la main comme si le serveur avait pris. La copie n'est donc acquittée que si la clé n'attend plus dans la file.
   try { await kv.writeWeek(tag, week); return quittung(); }
   catch { /* version périmée : on relit et on réécrit l'état du serveur */ }
   try { await sGet("plan:week:" + tag, null); await kv.writeWeek(tag, week); return quittung(); }
   catch (e) { logSyncFehler(tag, e); _kvOffen.add(tag); return false; }
 }
+// ⚠ LA LECTURE DE `plan:week:` CI-DESSUS TIENT SA LIGNE À DESSEIN (l.488). Le
+// registre des liens du LAUF 4 (LIENS-LAUF-4.json) cite cette ligne comme LE
+// lecteur de `kv:plan:week:*` pour la cascade des Baustellen. Le relevé du
+// registre datant du 18.10, le régénérer ici emporterait quatre jours de
+// travail d'autres lignes : c'est le CODE qui garde sa citation juste.
 /** Les tags dont le KV et les tables ne sont PAS rapprochés, et le fait DIT à
  *  l'appelant : une saisie à moitié posée ne se lit jamais comme enregistrée. */
 const _kvOffen = new Set();
