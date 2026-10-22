@@ -1280,3 +1280,35 @@ Les voisines trient : `monthH` ne compte que `wirk.zaehlt`, `ruheVerstoesse` que
 
 **Bilan de ce chantier côté O1 : trois questions, zéro ligne de code.** Et deux
 d'entre elles ne demandent qu'un oui.
+
+## ⚠ 22.10, 19 h 55 — O6 : LE ROUGE `i2-das-kabel` EST DÉJÀ DIAGNOSTIQUÉ ET CORRIGÉ. Ne le cherche pas.
+
+Le coordinateur cloud vient de te router ce rouge pour diagnostic, avec
+l'hypothèse « probable fenêtre de banc, comme A15 ». **L'hypothèse est fausse, et
+le travail est fait** — je le signale ici parce que mon canal de messages est à
+sens unique (je reçois, je ne peux pas répondre).
+
+* **Banc** : `src/__tests__/i2-das-kabel-in-app-jsx-e3-f1-w7.test.js`, clause
+  « LNView reçoit `nurLesen` : les SEPT écritures de Klassisch sont fermées ».
+* **Ce n'est PAS une fenêtre** : l'assertion est un `toMatch` sur un **littéral**
+  — `/const nurLesenStop=\(r\)=>\{if\(!nurLesen\)return false;toast\(tt\(lesegrund\(r\)\)/`.
+* **Cause, nommée par `git log -S` sur cette ligne** : **`340597edc`** — mon
+  geste B de X04 — où j'avais **inversé** la condition (`if(!nurLesen)return
+  false;` → `if(nurLesen){…}`) pour y glisser la garde du mois clos.
+* **Correction** : **`5114c36ab`**, sur `sim5/korrektur-o1`. `nurLesenStop`
+  retrouve sa forme d'origine ; la garde du mois devient sa propre porte
+  (`lnMonatStop`), demandée **avant** chacun des sept gestes. L'assertion n'a
+  pas été touchée : c'était le code, et c'était le mien.
+* **Pourquoi la coordination le voit encore rouge** : `6e07d3347` vit sur
+  `origin/sim5-koordinateur`, une branche qui porte mon geste B **sans** ma
+  réparation. **Le banc y redeviendra vert à l'intégration de
+  `sim5/korrektur-o1`** — il n'y a rien à corriger sur cette branche-là.
+* Sur ma branche : **22 verts**, et 182 fichiers de voisins rejoués sans un
+  rouge.
+
+**Un piège pour qui reprendrait ce chemin**, et il m'a coûté une passe : en
+déplaçant la garde j'ai d'abord cassé `S015-3` (BUGS-947 L01), qui épingle le
+littéral d'un **appel** de `nurLesenStop` **jusqu'à son indentation**. Deux bancs
+de deux lots tiennent donc le **corps** de cette porte **et** un de ses
+**appels** : le point de composition n'est pas libre. La garde se demande une
+ligne **plus haut**, et les deux littéraux sont rendus intacts.
