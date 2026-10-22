@@ -6,7 +6,7 @@
  "base": "origin/sim5/integration 5f45ba445 (fondue en fast-forward ; ABW-FUHRPARK-03 y etait deja integre)",
  "tete_au_depart": "a4e90f89b",
  "commit_de_la_correction": "0c0729ded (ABW-FUHRPARK-02)",
- "ecrit_le": "2026-10-22T21:40:00+02:00",
+ "ecrit_le": "2026-10-22T22:20:00+02:00",
  "statut": "LOT X16-LANG TRAITE ; geste ③ DST TRAITE ; ABW-FUHRPARK-01 CORRIGE (536eb7bf8) ; ABW-FUHRPARK-02 CORRIGE (0c0729ded) ; LA FAMILLE DATENCENTER + DATEIEN CORRIGEE sur ordre explicite de Wilfrid, ce qui leve le point 7 des decisions du coordinateur de 14 h 45 pour ces cinq fonds seulement ; ABW-FUHRPARK-03 CORRIGE DANS MON PERIMETRE (la regle + la porte du depot papier) — la lecture d'ecran App.jsx:20415 est a O1, UNE ligne, routee : SANS ELLE L'ECART RESTE ENTIER. ROUGE PREEXISTANT R08/A15 CORRIGE dans le perimetre d'O3 (autorisation de la coordination au titre de §9, O3 inactive depuis 5 h) : l'instrument, pas la regle. TERMINE, pas de veille.",
  "perimetre_fichiers": [
   "src/modules/material/",
@@ -106,7 +106,7 @@
    "pourquoi_pas_ferme": "recouvrir cette regle depuis mon module serait contourner une garde, pas la corriger. Route vers O1 par defaut, en le disant ; la coordination tranche a qui appartient ce fichier."
   }
  ],
- "prochaine_action": "A O2 : les deux remedes conf2 sont decrits, non appliques (versionVergessen doit vider les deux cartes ; et le parc ne devrait pas accepter un jalon dont v == null, ou le dire). A O1 : src/legacy/App.jsx:20415, une ligne, sans laquelle ABW-FUHRPARK-03 reste entier. A O3 ou qui reprend einsatzsteuerung : les deux fenetres de 900 (S34:283, waisenzeile:203) restent NON MESUREES.",
+ "prochaine_action": "Nommer les quatre autres fichiers rouges de src/__tests__ (suite relancee avec journal conserve) et dire pour chacun s'il m'est imputable. A O2 : la fragilite `parken` (case globale) est decrite, non corrigee. A O1 : src/legacy/App.jsx:20415, une ligne, sans laquelle ABW-FUHRPARK-03 reste entier ; et l'integration de 5114c36ab rendra i2-das-kabel vert.",
  "ou_je_pousse": "sim5/korrektur-o6 uniquement",
  "geste_3_dst": {
   "abw": "ABW-X18-DST-01",
@@ -375,5 +375,20 @@
   "propres": "Mode demo et cles demo: (sSet rend la main avant le reseau l.692 ; les trois cartes sont toutes indexees par echteKey, aucun melange). Demarrage a froid (aucun parc, aucune attente : l'auteur le documente, « une clef jamais lue avec succes sur cet appareil n'a rien a opposer »).",
   "livrables": "fix/CONF2-REVUE-O6.md ; evidence/CONF2-REVUE-O6/zz-o6-revue-conf2.test.js ; evidence/CONF2-REVUE-O6/rouge.txt",
   "pourquoi_le_banc_n_est_PAS_sous_src": "Sur MA branche (qui n'a pas le correctif) il serait rouge pour la MAUVAISE raison : ① tomberait au titre de l'ABW d'origine et ② passerait. Le mettre dans la suite de ma branche aurait fabrique un faux rouge. Il se joue sur sim5/conf2-version, ou ① est le temoin vert ; la marche a suivre est dans le fix."
+ },
+ "lot_conf2_seconde_lecture": {
+  "objet": "88c226350 — relecture demandee par la coordination sur deux points nommes : l'ordre parken -> delete (l.433) et le versionen.delete de mitWiederholung entre deux essais",
+  "leur_correctif_tient_MESURE": "Mon propre banc rejoue sur 88c226350 : ① temoin vert ; ② MAINTENANT VERT (etait rouge) — mon ② est reellement corrige ; ③ reste rouge PAR CONSTRUCTION (sans colonne version aucune condition n'existe), limite desormais ecrite en tete de leur banc. Le dispositif (un Map sous-classe dont delete ne parque que si un drapeau `parken` designe la cle, et oublie le parc sinon) est plus net que le remede que j'avais propose.",
+  "mitWiederholung_AUCUN_DEFAUT": "J'ai cru tenir un trou et LA MESURE L'A ECARTE. Essai differentiel joue sur les DEUX commits (6b994012a et 88c226350) : traces identiques, les deux verts. MA PREMISSE ETAIT FAUSSE, et c'est le fruit utile de cette lecture : seriellSchreiben (l.674), la file qu'emploient sSet ET le rejeu ausstandSenden (l.1366), est une file SANS AUCUN REESSAI ; mitWiederholung n'est atteint que par sSeriell (l.1551). Deux files aux noms voisins, deux comportements — je les avais confondues. Et sur le chemin de sSeriell, jeter le parc ne coute rien : le catch de sSet a DEJA pose nachKollision avant de relancer, donc le reessai est REFUSE par la garde de l.689/717 et jamais envoye en aveugle ; et pour la forme habituelle (relire, modifier, reecrire) le reessai REFAIT LA LECTURE. Les appelants qui ne relisent pas (baustelleCascade.js:512, App.jsx:8627, App.jsx:9510) tombent dans le premier cas.",
+  "parken_delete_FRAGILITE_PAS_DEFAUT": "Correct aujourd'hui, pour trois raisons qu'il vaut mieux ecrire : les deux instructions sont adjacentes et synchrones (aucun await entre elles) ; le drapeau est A UN COUP, remis a null dans delete lui-meme ; l.433 est le SEUL endroit qui le pose. MAIS `parken` est une case GLOBALE sur l'instance, pas une case par cle : la justesse tient a l'adjacence de deux instructions, sans rien qui la garantisse. Qu'une retouche glisse entre elles un await, un return hatif ou une exception, et le prochain versionen.delete(K) QUELLE QU'EN SOIT LA CAUSE parquerait au lieu d'oublier — mon ② reviendrait sous un autre visage, sans qu'aucun banc ne le dise. Un try/finally, ou le passage de l'intention en ARGUMENT plutot qu'en drapeau d'instance, y rendrait insensible. CE N'EST PAS UN DEFAUT et je ne le presente pas comme tel ; le choix reste a O2.",
+  "hygiene": "Aucune ecriture dans storage.js. Les arbres de travail detaches (6b994012a, 88c226350) supprimes apres mesure ; git worktree list ne montre plus que le principal."
+ },
+ "rejeu_src_tests_RESULTAT": {
+  "resultat": "PAS VERTE : 6 fichiers / 11 tests en echec sur 1109 fichiers et 14269 tests (14248 verts, 10 skipped), 2200 s. Le code de sortie 0 etait TROMPEUR et le fichier de sortie n'a garde que la queue : je n'ai donc PAS la liste des six.",
+  "ce_qui_est_etabli": [
+   "src/__tests__/lauf4/liens.test.js ⑦ « le registre ecrit est complet » : ROUGE, et NI le banc NI App.jsx ne different de origin/sim5/integration — CE ROUGE N'EST PAS DE MOI, il est arrive avec l'integration (la coordination y a fusionne sim5/korrektur-liens).",
+   "src/__tests__/i2-das-kabel-in-app-jsx-e3-f1-w7.test.js : ROUGE dans ma branche, ATTENDU et VOULU — mon revert a restitue le banc dans sa forme gardee, et le correctif est dans le CODE sur sim5/korrektur-o1 (5114c36ab). Il redeviendra vert a l'integration d'O1, pas par moi."
+  ],
+  "ce_qui_reste_a_nommer": "Les quatre autres fichiers en echec. Je relance la suite avec un journal que je garde pour les nommer, et je dirai pour chacun s'il est anterieur a moi ou non. Je ne declare rien vert en attendant."
  }
 }
