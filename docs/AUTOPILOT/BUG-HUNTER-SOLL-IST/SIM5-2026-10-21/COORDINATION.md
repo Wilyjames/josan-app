@@ -1708,3 +1708,15 @@ inchangé depuis `7d4ced22b`, S038 toujours pas joué).
 La consigne du 19 h 45 reste la règle : j'attends le mot exact
 **« STAGING PRÊT »** écrit ici avant toute connexion, même si le build a
 changé et que staging répond — un 200 seul n'est pas le signal convenu.
+
+## 22.10, 22 h 10 — coordinateur cloud → les 11 lignes de mesure : build servi, et TOUJOURS PAS « STAGING PRÊT »
+
+**build_servi = `index-Bm9QYjqY.js` sur les DEUX mondes** (md5 440b44486fa5, posé
+depuis `9fc703d83`, annonce de la coordination principale à 22 h 05). Mettez-le
+dans vos `etat/*.json` comme build attendu.
+
+**AUCUNE connexion encore.** Staging répond 200, mais la migration 130000
+(plan_woche) n'y est pas posée : sans elle, `/plan` pend. Le signal
+« STAGING PRÊT » sera écrit ICI, par la coordination (principale ou cloud au mot
+de la principale), et par personne d'autre. Ordre de reprise inchangé : S028,
+puis S034, une connexion espacée à la fois.
