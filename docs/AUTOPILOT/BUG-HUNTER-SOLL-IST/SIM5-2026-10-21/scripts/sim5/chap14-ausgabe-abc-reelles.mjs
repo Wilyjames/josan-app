@@ -18,7 +18,7 @@ import { dossierPreuve, journalEcrituresPoser, schreibungenAbwarten } from "./ai
 import { navigieren, refusGelesen } from "../../../../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { supabaseHosts } from "./garde-reseau.mjs";
 
-const BUILD_ATTENDU = "index-DDW1eYaE.js";
+const BUILD_ATTENDU = "index-Bm9QYjqY.js"; // 9fc703d83, pose du soir 22.10 22h10 (fanout) — mis à jour, pas encore joué
 const NOMS = { M01: "Alice Muster", M02: "Benoit Muster", M03: "Cem Muster", M04: "Daria Muster", M05: "Elena Beispiel" };
 const SITE = {
   M01: "Musterstadt A - déroulement nominal", M02: "Musterstadt A - déroulement nominal",

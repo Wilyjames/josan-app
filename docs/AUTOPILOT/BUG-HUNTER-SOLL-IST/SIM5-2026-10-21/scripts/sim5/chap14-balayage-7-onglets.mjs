@@ -18,7 +18,7 @@ import { dossierPreuve, journalEcrituresPoser, schreibungenAbwarten } from "./ai
 import { navigieren, refusGelesen } from "../../../../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { supabaseHosts } from "./garde-reseau.mjs";
 
-const BUILD_ATTENDU = "index-BOLsSWdi.js";
+const BUILD_ATTENDU = "index-Bm9QYjqY.js"; // 9fc703d83, pose du soir 22.10 22h10 (fanout) — mis à jour, pas encore joué
 
 function lireBuild(page) {
   return page.evaluate(() => {
