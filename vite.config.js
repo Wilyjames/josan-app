@@ -116,7 +116,13 @@ export default defineConfig({
     // `uebersetzungenLaden(langue)` ; ici elles sont posées d'avance, par la
     // MÊME fonction et dans le MÊME ordre, pour que les quarante-huit bancs qui
     // appellent `ttFor("fr", …)` mesurent ce que l'écran affiche vraiment.
-    setupFiles: ["./src/__tests__/setup-uebersetzungen.mjs", "./src/__tests__/setup-vorlagen.mjs"],
+    // 22.10.2026 — LA SERRURE DU RESEAU, posée AVANT chaque fichier de banc.
+    // Règle de Wilfrid (journal 9015f749d, 22 h 33) : « aucune suite sans
+    // serrure, cloud compris ». Sans elle, un banc qui bouchonne `window.storage`
+    // intercepte le KV mais PAS l'étage des tables, que les repositories
+    // appellent par `sb()` — un vrai socket vers l'hôte que `src/supabase.js`
+    // l.40 nomme PRODUKTION. Sa sentinelle : src/__tests__/netzsperre.test.js.
+    setupFiles: ["./src/__tests__/setup-uebersetzungen.mjs", "./src/__tests__/setup-vorlagen.mjs", "./src/__tests__/setup-netzsperre.mjs"],
     // 10.09.2026 (VT10F) : les COPIES de dépôt posées à la racine
     // (_staging-prod-mirror-*, .codex_*) portent leurs propres bancs, sur du
     // code périmé — la suite les rejouait (12 rouges fantômes, temps doublé).

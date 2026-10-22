@@ -536,7 +536,8 @@
         "⑤ CANDIDAT CONFIRME VIVANT — repository.js:516 ecrit durablement (sSet CONF2_KEY) et rend 0 SANS spure ; la trace n est appelee qu a :518, sur l autre branche. Defaut exact de la decision n°158. Le choix de garder la clef pour un decalage a vide est bon ; ce qui manque est SA TRACE.",
         "⑥ refresh() non attendu (hooks.js:89, :103) sur LES DEUX branches. Je maintiens ma ponderation, et je precise le mecanisme que je n avais pas nomme : ub.refresh() (:401, :440, :508) n est pas attendu ET le finally { setBusy(false) } suit — le bouton se rouvre AVANT que la donnee soit fraiche. L await se justifie non pour le repeint, qui vient seul, mais pour que setBusy(false) ne mente pas."
       ]
-    }
+    },
+    "22.10 ~21:41 et ~21:44 UTC — COORDINATEUR CLOUD, deux messages sur la serrure du reseau. PRIS, et a juste titre : la regle est ECRITE par Wilfrid (9015f749d) et je l ai verifiee a la source avant d agir ; elle REDUIT le risque et ne detruit rien. Le premier dit « c est mon 6e message la-dessus : si tu ne les recois pas, ecris-le » — JE NE RECOIS QUE CES DEUX-LA dans cette session ; les quatre premiers ne m ont pas atteint, et je l ecris ici comme demande."
   ],
   "routages_vers_O4": {
     "releve_le": "2026-10-22, sur ma branche ET sur origin/sim5/kampagne — les deux portent les MEMES six entrees, aucune de plus.",
@@ -607,5 +608,18 @@
       "indice_rendu_a_O1": "la correction en ligne EXISTE DEJA a un fichier de la — DokumentWaehler.jsx:73, `<div className=\"kf-lt-akt\" style={{ flexWrap: \"wrap\", gap: 6 }}>`. Une barre `.kf-lt-akt` a donc recu son flex-wrap A LA MAIN tandis que `.dz-leiste` ne l a pas : ca dit ce que la regle devrait faire (envelopper plutot que deborder), et ca signale un recouvrement a retirer une fois la regle corrigee a sa source.",
       "ce_que_je_n_ai_pas_fait": "je n ai PAS reproduit la mesure a 375 px — aucun navigateur, aucun staging (interdits de campagne). Je rends la LOCALISATION, pas une seconde mesure ; la mesure reste celle d O6."
     }
+  },
+  "serrure_du_reseau": {
+    "etat": "POSEE le 22.10 a 21 h 47 UTC. vite.config.js porte ./src/__tests__/setup-netzsperre.mjs ; sentinelle src/__tests__/netzsperre.test.js 5/5.",
+    "regle": "Journal de Wilfrid, commit 9015f749d (22.10 22:33:36 +0200) : « regle : aucune suite sans serrure, cloud compris ». VERIFIEE A LA SOURCE avant d agir : le commit existe, son titre porte la regle, et vite.config.js de ma branche ne la portait pas.",
+    "source_des_fichiers": "git checkout c018d8e19 -- src/__tests__/setup-netzsperre.mjs src/__tests__/netzsperre.test.js (branche sim5/korrektur-r26, commit « la serrure du reseau mesuree et eprouvee sur toute la suite : aucun rouge gagne », 22.10 22:23:48 +0200). LUS EN ENTIER avant installation : ils interceptent fetch et net.Socket.prototype.connect, laissent passer localhost/127.0.0.1/::1/0.0.0.0 et les sockets de fichier, et rendent la forme exacte d un refus de pare-feu. Rien d exfiltrant, rien d ecrivant.",
+    "ligne_1_pour_1": "la ligne setupFiles est REMPLACEE une pour une ; six lignes de commentaire sont ajoutees AU-DESSUS. Verifie que cela ne decale AUCUNE citation par ligne : le seul renvoi du depot est vite.config.js:110 (testTimeout, cite par TABLEAU/K12.md et TABLEAU/M4.md), qui est AU-DESSUS de l insertion et reste a la ligne 110 — relu avant et apres.",
+    "aveu_ce_que_j_ai_joue_SANS_la_serrure": [
+      "UNE suite large : `npx vitest run src/modules/notifications --maxWorkers=1` (37 fichiers, 439 tests), jouee entre 21:27 et 21:40 UTC le 22.10 (bornee par mes commits 6dc7f5466 a 21:27:49 et 2f15f3d84 a 21:40:12).",
+      "Tout le reste etait des bancs CIBLES, un fichier a la fois (--maxWorkers=1), comme mes interdits l exigent : les 17 bancs PGlite (base en memoire, aucune sortie reseau) entre 20:50 et 21:40 UTC, et mes trois bancs neufs.",
+      "Et deux gate-sweep (node scripts/v10/gardes/gate-sweep.mjs), qui ne sont pas des bancs vitest."
+    ],
+    "ce_que_la_serrure_a_change_MESURE": "RIEN. La meme suite src/modules/notifications rejouee AVEC la serrure armee (22.10, 21:42:48 -> 21:43:26 UTC) rend 37 fichiers / 439 tests, tous verts, en 38 s. AUCUN ROUGE GAGNE : rien dans ces bancs ne dependait du reseau reel. Ce n est pas une excuse pour l avoir joue sans — c est la mesure que la regle demande.",
+    "production": "le coordinateur rapporte la production verifiee pour ma fenetre 21:00-21:41 UTC : rien d ecrit. Je ne peux pas le relire moi-meme (aucun acces staging ni production), et je le porte donc comme un RELAYE, non verifiable a la source par moi."
   }
 }
