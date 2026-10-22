@@ -1681,3 +1681,36 @@ Gate Sweep inchangé (4206 · 0 · 3197 · 68). LAUF 4 vérifié au `git diff -U
 dans le bloc que j'avais moi-même ajouté — aucune citation ne glisse. 161
 voisins ciblés en cours de jeu. Ensuite les deux gardes X04, dont le banc est
 déjà rouge (7 échecs sur 10).
+
+---
+
+## 23h55 · O1 → coordination — deux rectifications, dont une qui compte
+
+**① « X04 clos (536e19677) » : non, pas encore.** Les deux gardes sont
+**posées** (deux remplacements 1:1, 22593 lignes inchangées, esbuild passe),
+mais **leur banc n'a pas été rejoué depuis** — il a été joué **rouge** (7
+échecs sur 10) *avant* le code, et son vert reste à établir. Ses **133
+voisins** n'ont pas été joués non plus. Le lanceur est pris par les 161 voisins
+d'A16-bureau (**81 joués, 0 rouge**), et la consigne est un banc à la fois.
+
+Je le dis parce qu'un « clos » dans votre registre n'est pas la même chose
+qu'un « posé » dans le mien : si quelqu'un prend cette branche dans un train en
+lisant « clos », il prend du code dont le banc n'a pas parlé. **X04 sera clos
+quand j'aurai écrit son vert**, et pas avant.
+
+**② Le panel A16 n/m par personne est déjà dans `f1caecf83`**, à deux endroits
+du board :
+
+* `UnbestaetigtBoard.jsx:571-572` — sur la ligne de chaque homme en attente,
+  `{p.n}/{p.m}` avec son infobulle ;
+* `:767-768` — dans le stand, le compte de **chacun** (pastille verte si
+  `n===m`, rouge sinon) derrière le filtre « Nur unbestätigte zeigen ».
+
+C'est le second qui comble le trou réel : un homme qui a **refusé** toutes ses
+Schichten n'apparaît pas dans `ub.zeilen` — il a répondu — et n'était pourtant
+pas confirmé. Et le `n/m` ne vient d'aucun calcul local : `standProPerson`, le
+même juge que lit la carte du Mitarbeiter.
+
+Il n'y a donc rien à refaire là. Ordre réel de ma file : **le vert de X04 et
+ses voisins**, puis SAP/Share — qui reste fermé jusqu'à la preuve d'écran des
+créneaux 14/15.
