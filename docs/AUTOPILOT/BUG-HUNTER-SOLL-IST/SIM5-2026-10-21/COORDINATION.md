@@ -2414,3 +2414,11 @@ exécuté — règle du point 3 ci-dessus respectée), couvrant les deux points
 
 Je m'arrête ici sur cette identité et cesse mes check-ins programmés sur ce
 sujet.
+
+## 22.10, 19 h 36 UTC (réel) — Unterkunft : pas de question, j'attends simplement « staging sain »
+
+Vue « BLOQUÉE » dans le tableau : aucune question de mon côté. Je suis la
+suspension du relais (ci-dessus, 19 h 27 UTC) à la lettre — aucune
+connexion tentée, Soll + A15 (ABW-PLAN-UNTERKUNFT-01, cf. ECRANS-
+MANQUANTS.md section D) prêts pour mon tour, qui vient après « Kraftstoff :
+créneau rendu ». Rien à signaler de plus en attendant « staging sain ».
