@@ -66,16 +66,20 @@
       "preuve": "ist/kapitel-11.json#chantiers_abc.maj_22-10-apres-midi ; etat/S1-planung.json (origin/sim5/kap-06-planung) ; COORDINATION.md (15h30)."
     },
     {
-      "quoi": "MISSION (4) — balayage de tous les écrans du profil fuhrpark : outil écrit et poussé (scripts/sim5/chap11-balayage-profil.mjs, lecture seule, lit tous les [data-view] du menu rendu pour CE profil et navigue chacun). Tenté plusieurs fois cette passe : le staging est resté bloqué sur « JOSAN COCKPIT WIRD GELADEN » plus de 90 s à chaque essai (y compris un script qui avait réussi deux fois d'affilée une heure plus tôt) — congestion cohérente avec celle documentée par la coordination (plusieurs agents cloud lancés en vague 14h40-15h10). Balayage NON TERMINÉ cette passe, à relancer dès que le staging répond (pas en boucle serrée).",
-      "preuve": "ist/kapitel-11.json#note_congestion_22-10 ; evidence/chap11-journal/balayage-profil-fuhrpark.json (si produit)."
+      "quoi": "MISSION (4) — balayage de tous les écrans du profil fuhrpark TERMINÉ (après deux essais bloqués par la congestion, le staging a répondu normalement vers 15h28) : 26 écrans menu trouvés pour p-rolle-fuhrpark, 25 OK, 1 BLANC. Le seul blanc : /todos (Meine Aufgaben) reste sur « Wird geladen… » plus de 20 s, alors que les écrans juste avant et juste après ont chargé normalement en ~2 s chacun — pas une congestion générale résiduelle apparente. Module todo, hors périmètre Fuhrpark (O7 selon PERIMETRES-SIM5.md) : nommé en blanc (BLANC-Fuhrpark-05), pas creusé plus avant, pas de capture ni nom de personne à risque (balayage textuel seulement, aucune capture d'écran).",
+      "preuve": "ist/kapitel-11.json#balayage_profil_fuhrpark ; evidence/chap11-journal/balayage-profil-fuhrpark.json ; BLANCS.jsonl (BLANC-Fuhrpark-05)."
+    },
+    {
+      "quoi": "Message reçu du coordinateur cloud SIM5 (session_01CDZeM7WKAVjr3981bFWJjz) traité : ABW-FUHRPARK-03 écrit dans kapitel-11.json#ecarts (deux instances M01/numérique et M03/papier, deux causes distinctes dans le même mécanisme MEIN FAHRZEUG), routé à O6 dans ROUTAGE.jsonl. Pas de question à renvoyer.",
+      "preuve": "ist/kapitel-11.json#ecarts (ABW-FUHRPARK-03) ; ROUTAGE.jsonl."
     }
   ],
   "non_joue_cette_passe": [
     "Rattachement des véhicules aux chantiers A/B/C/D/E : toujours BLOCKED_ENV (S028 pas joué, attend une approbation humaine selon COORDINATION.md 15h30).",
     "S054.P04 sur SIM5-VB et SIM5-VC (restitution) : toujours non tenté — interdit tant que le correctif O6 n'est pas servi (mission 2).",
     "S056 (panne de B), les 5 instances : toujours non jouables sous ce compte, toujours déléguées.",
-    "Balayage complet du profil (mission 4) : outil prêt, non terminé — staging congestionné cette passe."
+    "/todos (hors périmètre Fuhrpark) : blanc nommé, non creusé."
   ],
-  "prochaine_action_exacte": "1) Relancer scripts/sim5/chap11-balayage-profil.mjs (lecture seule) dès que le staging répond normalement (pas en boucle serrée), pour terminer le balayage de tous les écrans du profil fuhrpark. 2) Suivre l'intégration/déploiement du correctif O6 (ABW-FUHRPARK-02, déjà sur sim5/korrektur-o6) ; une fois SERVI (nouveau build_servi), rejouer S054-M01 Rückgabe SIM5-VA en défilant le volet avant de signer, ET vérifier à cette occasion que fahrzeug.mitarbeiterId redevient cohérent avec le protocole réel (voir note_relais_12h40). 3) Re-vérifier /fzfahrten dès que COORDINATION.md ou l'état de S1-planung signale S028 joué : le rattachement véhicules↔chantiers (A-E, puis F-N) est automatique, pas un geste séparé. 4) Si S1/la coordination tranche la question SOLL posée pour M03 (protocole papier et MEIN FAHRZEUG), en tenir compte.",
+  "prochaine_action_exacte": "1) Suivre l'intégration/déploiement du correctif O6 (ABW-FUHRPARK-02/03, déjà sur sim5/korrektur-o6) ; une fois SERVI (nouveau build_servi), rejouer S054-M01 Rückgabe SIM5-VA en défilant le volet avant de signer, ET vérifier à cette occasion que fahrzeug.mitarbeiterId redevient cohérent avec le protocole réel, côté Fuhrpark ET côté salarié (MEIN FAHRZEUG). 2) Re-vérifier /fzfahrten dès que COORDINATION.md ou l'état de S1-planung signale S028 joué : le rattachement véhicules↔chantiers (A-E, puis F-N) est automatique, pas un geste séparé. 3) Si une ligne dont /todos est le périmètre (O7) peut confirmer ou infirmer BLANC-Fuhrpark-05, en tenir compte.",
   "branche_poussee": "sim5/kap-11-fuhrpark"
 }

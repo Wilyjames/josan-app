@@ -252,5 +252,13 @@
   }
  ],
  "compteurs": { "instances": 18, "PASS": 8, "FAILED": 1, "BLOCKED_ENV": 0, "NOT_RUN": 9, "BLOCKED_CALENDAR": 0, "SOLL_TO_DECIDE": 0 },
- "note_congestion_22-10": "REPRISE 22.10 après-midi (~13h-14h) : le staging est resté bloqué sur « JOSAN COCKPIT WIRD GELADEN » pendant plus de 4 minutes sur PLUSIEURS tentatives indépendantes (après une connexion réussie, auth 200, aucun bandeau), y compris pour un script qui avait réussi deux fois d'affilée quelques minutes plus tôt. Cohérent avec la congestion documentée par la coordination (COORDINATION.md, 11h-12h : staging saturé par plusieurs agents simultanés) plutôt qu'un défaut applicatif. Le balayage demandé par la mission (tous les écrans accessibles au profil p-rolle-fuhrpark, deux colonnes écarts/blancs) N'A PAS PU être terminé dans cette fenêtre : outil prêt et poussé (scripts/sim5/chap11-balayage-profil.mjs, lecture seule, navigue tous les [data-view] du menu rendu et juge vide/bloqué/OK), à relancer dès que le staging répond — ne pas le relancer en boucle serrée (mémoire de la campagne : une vague de navigateurs aggrave la congestion)."
+ "note_congestion_22-10": "REPRISE 22.10 après-midi (~13h-15h30) : le staging est d'abord resté bloqué sur « JOSAN COCKPIT WIRD GELADEN » pendant plus de 4 minutes sur PLUSIEURS tentatives indépendantes de balayage (après connexion réussie, auth 200, aucun bandeau), cohérent avec la congestion documentée par la coordination (COORDINATION.md, 11h-12h : staging saturé par plusieurs agents simultanés). Le staging a fini par répondre normalement (~15h28) : voir balayage_profil_fuhrpark ci-dessous.",
+ "balayage_profil_fuhrpark": {
+  "mesure_le": "2026-10-22T13:28:04.185Z",
+  "outil": "scripts/sim5/chap11-balayage-profil.mjs (lecture seule)",
+  "methode": "Tous les [data-view] trouvés dans le menu rendu pour p-rolle-fuhrpark (26 entrées), navigués un par un, jugés OK (contenu affiché, pas de « Wird geladen » après 20s) ou BLANC (vide ou bloqué).",
+  "resume": "25/26 écrans OK. 1 BLANC : /todos (Meine Aufgaben) reste sur « Wird geladen… » plus de 20s — module « todo », hors du périmètre Fuhrpark (PERIMETRES-SIM5.md attribue src/modules/todo à O7). Les écrans avant et après /todos dans le balayage ont chargé normalement en ~2s chacun : le symptôme semble propre à cet écran, pas une congestion générale résiduelle, mais n'a été observé qu'une fois (pas de contre-épreuve cette passe).",
+  "preuve": "evidence/chap11-journal/balayage-profil-fuhrpark.json",
+  "ferme_quand": "une ligne qui a /todos dans son périmètre (ou une relecture Fuhrpark ultérieure) reproduit ou infirme le blocage."
+ }
 }
