@@ -1,0 +1,40 @@
+{
+  "quand": "2026-10-22T15:20:53.967Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "resultats": [
+    {
+      "konto": "p-rolle-kraftstoff",
+      "ok": false,
+      "verdict_porte": {
+        "lebt": false,
+        "zustand": "anmeldeformular",
+        "geste": "nichts",
+        "sekunden": 43.1,
+        "bandeaux": [],
+        "grund": "le formulaire a repondu : « Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen. » (identifiants refuses, mauvais monde, compte non active, ou trop d'essais)"
+      },
+      "bandeaux": [],
+      "onglets_monde": [
+        {
+          "welt": "mitarbeiter",
+          "actif": false
+        },
+        {
+          "welt": "disposition",
+          "actif": true
+        }
+      ],
+      "reponses_auth": [],
+      "reponses_non_2xx": [],
+      "requetes_sans_reponse": [
+        {
+          "chemin": "/rail-bg.mp4",
+          "methode": "GET",
+          "echec": "net::ERR_ABORTED"
+        }
+      ],
+      "abandons_garde": [],
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/diag-porte/p-rolle-kraftstoff-formulaire.png"
+    }
+  ]
+}
