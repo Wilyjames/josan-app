@@ -63,8 +63,8 @@ const fpMelden = (n) => notificationsRepository.sende(n)
 /** Trace best-effort : un journal muet ne fait jamais échouer l'action. */
 async function spure(e) {
   try {
-    const { logEreignis } = await import("../../lib/verlauf.js");
-    await logEreignis({ domaene: "fuhrpark", ...e });
+    const { logEreignis, ohneWarten } = await import("../../lib/verlauf.js");
+    await ohneWarten(logEreignis({ domaene: "fuhrpark", ...e }));
   } catch (err) { console.warn("[fuhrpark] Verlauf", err); }
 }
 

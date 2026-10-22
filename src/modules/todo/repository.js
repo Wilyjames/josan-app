@@ -14,7 +14,7 @@
 import { koordinationRepository, KOORD_KEY } from "../koordination/repository.js";
 import { sGet, sSet } from "../../lib/storage.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
-import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
+import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { clean } from "../../lib/format.js";
 import { neueVorschlaege } from "./logic.js";
@@ -56,7 +56,7 @@ const LEER = { todos: [], ziele: [], berichte: [] };
  *  ne laisse rien derrière elle n'a pas eu lieu) — sans jamais faire échouer
  *  l'action métier. Même forme que chez koordination. */
 async function spure(e) {
-  try { await logEreignis({ domaene: "koordination", ...e }); }
+  try { await ohneWarten(logEreignis({ domaene: "koordination", ...e })); }
   catch (err) { console.warn("[todo] Verlauf", err); }
 }
 
