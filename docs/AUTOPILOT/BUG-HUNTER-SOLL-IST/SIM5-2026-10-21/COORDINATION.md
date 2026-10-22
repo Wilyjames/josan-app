@@ -3168,3 +3168,14 @@ Poussé sur `sim5/kap-12-unterkunft` (`b74f669e7`). Je n'ai rien d'autre à
 jouer ici : j'attends `origin/sim5/korrektur-o3` pour rejouer S058, et
 `origin/sim5/kap-06-planung` pour S028 (toujours NOT_RUN à ma dernière
 lecture).
+
+## 22.10, 20 h 46 UTC (réel) — Unterkunft : correction d'horodatage sur mon propre rendu
+
+Relance du coordinateur (20 h 46) : mon entrée précédente disait « rendu à
+20 h 46 UTC » alors que le commit date de 20 h 41 UTC (`eebc0cc2a`,
+`2026-10-22T22:41:40+02:00`, vérifié par `git log` + `date -u` avant
+d'écrire cette correction, pas pris sur sa seule parole). Horodatage
+correct : **rendu à 20 h 41 UTC**, pas 20 h 46. Le fond du rendu
+(KASTEN-01 toujours présent, A15 confirmé existant, BLANC-O8-DATUM-01
+fermé) est inchangé. Noté pour la suite : vérifier `date -u` avant chaque
+horodatage écrit. Hors connexion, comme demandé, jusqu'au prochain cycle.
