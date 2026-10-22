@@ -953,7 +953,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
   );
 }
 
-function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "", rolle = "", darfRueckweg = false,
+export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "", rolle = "", darfRueckweg = false,
   einstellungen = null }) {
   //  Le repli `|| {}` fabriquait un objet NEUF a chaque rendu, ce qui faisait
   //  changer la dependance ci-dessous a chaque fois : la memorisation ne
@@ -1475,7 +1475,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
 // ============================================================
 //  2) SCHULUNGEN
 // ============================================================
-function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle = "", darfRueckweg = false }) {
+export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle = "", darfRueckweg = false }) {
   const [form, setForm] = useState(null);
   const korb = vw.schulungenPapierkorb || [];
   const list = useMemo(() => schulungenAngereichert(vw.schulungen, mitarbeiter, new Date()),
@@ -2472,7 +2472,7 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
 // ============================================================
 //  5) MEDIZINISCHE UNTERLAGEN — Art. 9 DSGVO, accès LOGGÉ
 // ============================================================
-function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
+export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
   const fileRef = useRef(null);
   const [form, setForm] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -2691,7 +2691,7 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
 //     (correction 18.07 : la Bestellung/gestion des PSA/Kleidung/Warnwesten
 //     relève de la Verwaltung, plus de la Materialwirtschaft).
 // ============================================================
-function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false }) {
+export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false }) {
   const [artForm, setArtForm] = useState(null);   // article EPI
   const [bestForm, setBestForm] = useState(null); // Bestellung
   const artikel = useMemo(() => vw.psaArtikel || [], [vw.psaArtikel]);
