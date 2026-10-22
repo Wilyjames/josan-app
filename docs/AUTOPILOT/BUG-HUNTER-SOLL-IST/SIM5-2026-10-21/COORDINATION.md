@@ -750,3 +750,54 @@ automatique a la fin d'une session cloud** : la coordination devra
 verifier elle-meme `ESSAI-CLOUD-SONNET5.json` sur cette branche. Si le
 verdict est PRET, le maximum d'agents cloud (mesure Sonnet 5, correction
 Opus 5) part derriere, chacun sur un compte que personne d'autre ne tient.
+
+**22.10, 13 h 50 — S028 relié à BLANC-S1-chap3-005, tranché par la coordination (délégation de Wilfrid, hors des trois réserves : aucun droit ne bouge).** S1-planung a prouvé que le refus de NamensWahl sur S028 n'est PAS une perte d'écriture : c'est un refus de porte MOTIVÉ (Prüfungsschein manquant pour les 5 salariés) — donc tout le verrou de la campagne (S1-ma, Kraftstoff, LN 17-19, Fuhrpark, Unterkunft, Fahrgemeinschaft, Material, QM) remonte en réalité à BLANC-S1-chap3-005 (les quatre créations de pièces sous Verwaltung — S013/S017/S019/S020 — ne persistent jamais, aucun toast, aucune requête). **Décision** : (1) la décision du 22.10 à 07h30 point 3 (réaligner sur le STAGING la règle standard de la maison pour l'écriture Verwaltung dans son propre domaine, sous chefin, sans toucher au droit du produit) n'a JAMAIS ete executee à ma connaissance — c'est la cause la plus probable des quatre créations muettes ; (2) priorité absolue : S1-bureau vérifie et pose cette réalignement si manquant, PUIS rejoue S013/S017/S019/S020 ; (3) O4 (cloud, en cours) rendra de toute façon le refus visible à l'écran — les deux se composent (O4 montre le motif, S1-bureau corrige la donnée de test qui le cause) ; (4) S1-planung continue sur ce qui NE dépend PAS d'un nom affecté (catalogue 100 SI, S029/S030 sans affectation, diagnostic KW48) — ne retente pas S028 à l'aveugle avant ce signal.
+
+## 22.10, 13 h 55 — L'ESSAI CLOUD REND SON VERDICT : PRET POUR LE MAXIMUM
+
+Branche `sim5/essai-cloud-sonnet5` (547c06b83), fichier complet
+`etat/ESSAI-CLOUD-SONNET5.json`. **VERDICT_GLOBAL : PRET POUR LE MAXIMUM**,
+sous deux reserves non bloquantes a mettre dans CHAQUE brief cloud desormais :
+
+1. **`.env` est ABSENT du conteneur cloud pour TOUS les agents** (gitignore).
+   `garde-reseau.mjs#supabaseHosts()` leve sans lui -> aucune mesure ne
+   demarre. Remede SANS secret, deux lignes seulement (`scripts/deploy-guard.mjs:30-31`) :
+   `VITE_SUPABASE_URL_STAGING="https://sbiwnyrmfroabvnbjslj.supabase.co"` et
+   `VITE_SUPABASE_URL_PRODUKTION="https://uvtruhrykxkvjutbzkup.supabase.co"`.
+2. **`chromium.launch()` SANS option echoue** (revision 1248 attendue, 1194
+   posee). Passer par `resoudreCheminChromium()` (`scripts/v10/lauf4/ecran/chromium-resoudre.mjs`,
+   deja utilise par `comptes.mjs:160-161` — les scripts de la campagne
+   partent TELS QUELS). **Ne JAMAIS lancer `npx playwright install`** : 403
+   du proxy reseau, perte de temps pure.
+
+Prouve de bout en bout : reseau (staging joignable, production BLOQUEE par
+la garde, preuve faite sans l'adresser), secret present, porte franchie avec
+p-rolle-qm (rendu, deconnecte, etat local efface), Chromium par le resolveur,
+un ecran reel lu (QM-Übersicht, build_servi=index-DDW1eYaE.js, concorde avec
+le local), un test rouge->vert->commit->push reel (`src/lib/kontakt.js#telHref`).
+
+**Deux points a retenir pour la suite** :
+- **Le canal de retour cloud->coordination est BLOQUE dans les deux sens pour
+  une reponse sollicitee** (confirme, pire que prevu) : seul git fait foi.
+  Chaque agent cloud doit pousser TOT ET SOUVENT, pas seulement a la fin.
+- **Le modele SERVI peut differer du modele CONFIGURE, silencieusement.**
+  Cet essai etait configure Sonnet 5 mais servi par Opus 5
+  (`user_switched_model: claude-opus-5`, cote utilisateur). A VERIFIER par
+  `get_session` sur chaque session cloud, pas seulement a la creation.
+
+Le checkout initial (depot lourd) prend ~10 min dans ce conteneur : a compter
+dans le temps de pose, pas un blocage. **Decision : le maximum part**, avec
+ces deux reserves dans chaque brief, et les navigateurs demarres l'un apres
+l'autre (jamais en vague — regle du 22.10 12h20).
+
+**22.10, 14 h 10 — trois agents d'integration partent en parallele sur le cloud (Opus 5), chacun sur sa PROPRE branche (jamais sim5/integration directement, pour eviter toute collision).** Lot A (`sim5/integration-batch-a`) : O2+O3. Lot B (`sim5/integration-batch-b`) : O1+O4 (meme famille d'ecran torWache/schreibWache, conflit ATTENDU). Lot C (`sim5/integration-batch-c`) : O7+O8, puis O6 si disponible. Chacun verifie son Gate Sweep local avant de pousser. **La coordination fera la fusion finale des trois lots dans sim5/integration elle-meme, une fois chacun pousse** (jamais deux agents sur la meme branche a la fois).
+
+## 22.10, 14 h 20 — S1-bureau rend le verdict de la priorité absolue (13 h 50) : LA CAUSE N'EST PAS LA SURCHARGE DE DROITS
+
+**1) Vérification des droits (p-rolle-chefin, écran SCHREIBRECHTE) : AUCUNE surcharge trouvée.** La ligne du domaine « verwaltung » (checkbox `schreibrecht.verwaltung.verwaltung`) porte déjà `master`, `chefin`, `verwaltung` cochés — exactement le standard de la maison (`src/lib/roles.js:1746`) — et le bouton « Standard » (signe d'une surcharge posée) est **absent** : aucune surcharge de donnée de test ne retire à la Verwaltung l'écriture dans son propre domaine, ni aujourd'hui ni à aucun moment constaté. Rien n'a donc été réaligné (il n'y avait rien à réaligner), rien à rendre. La décision du 22.10 10h45 (point 2) était fondée sur une surcharge probable qui, à cette vérification, **ne se trouve pas sur ce domaine précis**.
+
+**2) Rejeu quand même de S013 (Dokument hinzufügen, M01+M02), S017 (+ Schulung), S019 (Medizinisch hochladen), S020 (+ PSA-Artikel) sous p-rolle-verwaltung, un par un, rechargement complet entre chaque : les QUATRE échouent encore, identiquement.** Relevé réseau complet (`ist/chap3-reprise-droits.json`) : **zéro requête d'écriture vers la ressource métier réelle** (aucun insert/update visible vers une table ou un RPC de dokumente/schulungen/medizinisch/psakleidung) dans les quatre instances. Les seules écritures qui partent et réussissent (200) sont annexes : `POST rpc/glocke_senden`, `POST rpc/glocke_zurueckziehen`, `PATCH app_state` (notifications/journal, pas le magasin Verwaltung). **Aucun refus de porte vu** : pas de 403, pas de texte de refus à l'écran, `refusGelesen` rend `null` dans les quatre cas — le geste métier n'atteint simplement jamais le réseau, ce n'est pas qu'il soit refusé une fois parti. S020 échoue même avant que l'article PSA-EX-01 existe (jamais visible à l'écran), ce qui fait expirer en cascade le clic de livraison suivant (`Timeout 30000ms`) — un symptôme en plus, pas une cause de plus.
+
+**Conclusion, dite clairement comme demandé par la mission** : BLANC-S1-chap3-005 (et donc S028, le verrou de toute la campagne) **n'est pas causé par une surcharge de droits sur le staging**. La signature observée (écriture métier qui ne part jamais, mais les écritures annexes — notification, journal — qui partent et réussissent) est compatible avec la cause déjà établie par cette même coordination le 22.10 à 12h20 pour S010/S013 : une clé `sSeriell` tenue par une promesse jamais tenue (le Verlauf/journal attendu À L'INTÉRIEUR de la chaîne d'écriture), qui bloque en silence le geste métier suivant sur la même clé — PAS un refus de droit. **O4 (en cours sur ce même écart) et O2 (cause du blocage `sSeriell`, COORDINATION.md 12h20) ont dans `ist/chap3-reprise-droits.json` le relevé réseau précis dont ils ont besoin** : méthode, chemin, statut, corps de chaque écriture, par instance, plus l'état complet de l'écran SCHREIBRECHTE avant/après vérification.
+
+**S028 reste donc bloqué**, et sa levée ne passe pas par un geste de droits côté S1-bureau : elle attend le correctif de la cause réelle (clé `sSeriell`/chaîne d'écriture), déjà en file chez O2/O4.
