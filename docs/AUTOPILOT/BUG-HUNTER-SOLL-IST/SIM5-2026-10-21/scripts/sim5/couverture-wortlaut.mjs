@@ -47,7 +47,7 @@ import { eintragMarken, REGISTRE_AB } from "../../../../../../scripts/wortlaut-r
 //  jamais recopie ici : « deux lecteurs, une seule verite » (la regle que le
 //  Gate Sweep applique a son moteur). Le module est sur garde d'entree
 //  (istEinstieg par chemin resolu), donc l'importer n'execute pas sa mesure.
-import { zitateInDossiers, zitateImCode } from "../../../../../../scripts/v10/loi/wortlaut-abdeckung.mjs";
+import { zitateInDossiers, zitateImCode, kompiliere } from "../../../../../../scripts/v10/loi/wortlaut-abdeckung.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RUN = join(ICI, "..", "..");
@@ -271,11 +271,32 @@ function autresSources() {
   //  Source ③ — les dossiers de Reviere, par le lecteur de la maison.
   let dossiers = new Map();
   try { dossiers = zitateInDossiers(); } catch { dossiers = new Map(); }
+  //  LA COUVERTURE COMPILEE DE LA MAISON, telle qu'elle la calcule elle-meme.
+  //  `schreiben: false` est EXPLICITE et ne doit jamais etre omis : le defaut de
+  //  `kompiliere` est `true` (wortlaut-abdeckung.mjs l.138), et il reecrirait
+  //  alors docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md — un document qui n'est pas
+  //  a cet audit. Un audit LIT la maison, il ne la reecrit pas.
+  //
+  //  POURQUOI ELLE EST ICI. Ses deux nombres etaient ecrits EN DUR dans le
+  //  recit des fautes ci-dessous (« 3 sans aucune preuve, 133 par Revier »).
+  //  Un nombre fige accuse le code d'une derive qui est dans la regle, et la
+  //  maison le paie deux fois : une fois pour le lire, une fois pour le
+  //  recalibrer (sentinelle de scripts/v10/lauf4/liens.mjs, 13.10.2026). Donc
+  //  la concordance se MESURE a chaque passage, et ne s'affirme plus.
+  let maison = null;
+  try { maison = kompiliere({ schreiben: false }); } catch { maison = null; }
+  const nombre = (x) => (Array.isArray(x) ? x.length : Number.isFinite(Number(x)) ? Number(x) : null);
   return {
     revier: (n) => Boolean(revier[String(n)]) || Boolean(revier[n]),
     dossiers: (n) => [...(dossiers.get(n) || [])],
     compte_revier: Object.keys(revier).length,
     compte_dossiers: dossiers.size,
+    maison: maison && {
+      eintraege: nombre(maison.eintraege),
+      sans_preuve: nombre(maison.ohneBeweis),
+      par_revier_seule: nombre(maison.nurRevier),
+      modules_sans_loi: nombre(maison.moduleOhneGesetz),
+    },
   };
 }
 
@@ -386,6 +407,27 @@ function main() {
       candidates_mesurees: compte("CANDIDATES_MESUREES"),
       candidates_non_mesurees: compte("CANDIDATES_NON_MESUREES"),
     },
+    //  LA CONCORDANCE, MESUREE A CHAQUE PASSAGE ET NON AFFIRMEE. `kompiliere`
+    //  est la couverture que la maison calcule elle-meme ; si l'un de ces
+    //  accords tombe a `false`, c'est ce programme qui a recommence a se
+    //  fabriquer ses propres yeux, et il faut le lire avant de lire le depot.
+    concordance_avec_la_maison: src.maison
+      ? {
+        lecteur: "kompiliere({ schreiben: false }) de scripts/v10/loi/wortlaut-abdeckung.mjs",
+        maison_sans_preuve: src.maison.sans_preuve,
+        ici_aucune_preuve_du_tout: compte("AUCUNE_PREUVE_DU_TOUT"),
+        accord_sans_preuve: src.maison.sans_preuve === compte("AUCUNE_PREUVE_DU_TOUT"),
+        maison_par_revier_seule: src.maison.par_revier_seule,
+        ici_preuve_hors_du_code: compte("PREUVE_HORS_DU_CODE"),
+        accord_par_revier: src.maison.par_revier_seule === compte("PREUVE_HORS_DU_CODE"),
+        //  L'ecart d'entrees n'est PAS un desaccord : ce programme ecarte les
+        //  sous-points sous le seuil REGISTRE_AB, la maison les compte tous.
+        ecart_entrees_explique_par_le_seuil: REGISTRE_AB,
+        maison_entrees: src.maison.eintraege,
+        ici_clauses_du_registre: sortie.length,
+        maison_modules_sans_loi: src.maison.modules_sans_loi,
+      }
+      : { lecteur: "indisponible", note: "kompiliere n'a pas rendu : la concordance n'est PAS prouvee ce passage-ci, et aucun nombre d'ici ne doit etre presente comme concordant" },
     les_trois_sources_lues_en_premiere_main:
       `① citations au code : git grep sur src, vocabulaire « Wortlaut n » et « clause n ». ② revendication de Revier : docs/AUTOPILOT/V10/ZUTEILUNG.json#wortlaut, ${src.compte_revier} entrees — lue a la SOURCE, pas dans un markdown genere qui peut etre en retard sur elle. ③ dossiers de Reviere : docs/AUTOPILOT/V10/DOSSIERS/*.md, ${src.compte_dossiers} numeros cites, par zitateInDossiers() du lecteur de la maison (jamais recopie : deux lecteurs, une seule verite).`,
     les_trois_fautes_de_ce_programme: [
@@ -406,7 +448,7 @@ function main() {
         quand: "au troisieme passage, en repondant a la question (1) du coordinateur",
         quoi: "ONZE clauses du bloc 192-217 declarees sans AUCUNE preuve (14 au lieu de 3). Elles sont citees.",
         pourquoi_c_etait_faux: "ce programme avait son PROPRE git grep, faux deux fois en sens contraires : sensible a la CASSE, donc aveugle a « WORTLAUT 517 » en capitales — la forme la plus repandue du depot — et acceptant le TIRET, donc comptant « wortlaut-474 », un nom de fichier de banc, comme une preuve. C'est mot pour mot la lecon H5 du 08.10.2026, ecrite DEUX PARAGRAPHES AU-DESSUS du code que je n'avais pas reutilise.",
-        etat: "CORRIGE — plus aucun lecteur a moi : zitateImCode et zitateInDossiers sont ceux de la maison, ZUTEILUNG.json est lu a sa source. Les deux nombres de reference concordent desormais EXACTEMENT avec la couverture calculee de la maison : 3 sans aucune preuve, 133 par revendication de Revier.",
+        etat: "CORRIGE — plus aucun lecteur a moi : zitateImCode et zitateInDossiers sont ceux de la maison, ZUTEILUNG.json est lu a sa source. Les deux nombres de reference concordaient alors exactement avec la couverture calculee de la maison (3 sans aucune preuve, 133 par revendication de Revier) — mais ce constat etait ECRIT EN DUR ici, donc perissable. Il est remplace par une mesure : voir `concordance_avec_la_maison` ci-dessus, que kompiliere({ schreiben: false }) recalcule a chaque passage. Un nombre fige se perime ; une mesure, non.",
         consequence_a_relayer: "la liste des trous passe de 24 a 26 clauses : les faux positifs du tiret disparus, deux clauses de plus se revelent sans citation reelle. 3 sans aucune preuve + 23 module hors train.",
         la_lecon: "les trois fautes sont la MEME faute : avoir re-derive ce que la maison avait deja, au lieu d'importer son lecteur. Un audit qui se fabrique ses propres yeux mesure ses yeux.",
       },
