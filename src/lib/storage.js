@@ -250,7 +250,7 @@ const echteKey=(key)=>inDemoWelt(key)?GLOBAL_DEMO_PREFIX+key:key;
 // Ce que CETTE page a lu pour chaque clé : { da, v }. L'écriture le renvoie au
 // serveur, qui refuse si la version a bougé — c'est ainsi qu'on détecte qu'un
 // AUTRE navigateur est passé entre notre lecture et notre écriture.
-const versionen=new Map(),zuletztBekannt=new Map();   // SIM5 conf2 : la derniere version LUE survit a une lecture tombee, a part (versionen dit toujours « frais ou non »)
+const zuletztBekannt=new Map(),versionen=new (class extends Map{delete(k){if(this.parken===k){this.parken=null;const v=super.get(k);if(v&&v.da&&v.v!=null)zuletztBekannt.set(k,v);}else zuletztBekannt.delete(k);return super.delete(k);}})();   // SIM5 conf2 : la derniere version LUE survit a une lecture tombee, a part ; tout AUTRE oubli (versionVergessen, collision) l'oublie aussi ; une version null n'est jamais gardee (base sans colonne version : aucune condition possible)
 export function versionVergessen(key){versionen.delete(key);}
 /**
  *  01.10.2026 · concept LN digital §6.3 — LA RÉVISION QU'UNE PAGE A LUE.
@@ -430,7 +430,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
       // repartait sans avoir été lu : l'app servait alors son MIROIR périmé
       // avec l'aplomb d'une donnée fraîche, et la personne décidait dessus.
       if(istSitzungTot(e))sitzungTotMelden();
-      if(versionen.has(key))zuletztBekannt.set(key,versionen.get(key));versionen.delete(key);   // version inconnue → pas de CAS au prochain write
+      versionen.parken=key;versionen.delete(key);   // version inconnue → pas de CAS au prochain write
       // S085-5 — LE REPLI HORS LIGNE RENDAIT LE MAGASIN LUI-MEME. Tous les
       // autres chemins de `sGet` rendent une valeur FRAICHE (`JSON.parse`,
       // `repliKopie`) ; celui-ci rendait `MEM[key]` par reference. Un appelant

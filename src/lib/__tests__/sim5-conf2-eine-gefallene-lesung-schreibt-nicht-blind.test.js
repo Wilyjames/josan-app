@@ -30,6 +30,11 @@
 //  JAMAIS un upsert aveugle — elle oppose la dernière version connue, et une
 //  collision la refuse (comme le n°428). Le témoin : sans écriture de
 //  l'autre, la lecture tombée ne bloque rien.
+//
+//  LA LIMITE, ÉCRITE (revue O6) : sur une base SANS colonne `version`
+//  (supabase.js, `versionSpalteDa === false`), aucune écriture n'a de
+//  condition — ce correctif n'y garantit rien, et ne garde jamais une version
+//  `null` pour faire croire le contraire.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
@@ -147,6 +152,19 @@ describe("SIM5 conf2 — une lecture tombée ne fait pas une écriture aveugle",
     const fin = w.lies(CONF2_KEY);
     expect(fin[EL], "la confirmation de l'Einsatzleitung tient").toBeTruthy();
     expect(fin[MA], "celle du Mitarbeiter aussi").toBeTruthy();
+  });
+
+  it("④ (revue O6, dc817ab7a) `versionVergessen` reste ce qu'il dit : après lui, l'écriture repart sans attente", async () => {
+    w.saeen(CONF2_KEY, {});
+    const EINSATZLEITUNG = await onglet(), MITARBEITER = await onglet();
+    await EINSATZLEITUNG.sGet(CONF2_KEY, {});
+    await MITARBEITER.sGet(CONF2_KEY, {});
+    await EINSATZLEITUNG.sSet(CONF2_KEY, { [EL]: eintrag("bestaetigt") });
+    w.zustand.ausfall = 1;
+    await MITARBEITER.sGet(CONF2_KEY, {});
+    MITARBEITER.versionVergessen(CONF2_KEY);          // le geste DIT : repars sans attente
+    await MITARBEITER.sSet(CONF2_KEY, { [MA]: eintrag("bestaetigt") });
+    expect(w.lies(CONF2_KEY)[MA], "l'oubli explicite laisse passer l'écriture").toBeTruthy();
   });
 
   it("③ TÉMOIN — personne n'a écrit entre-temps : la lecture tombée ne bloque rien", async () => {
