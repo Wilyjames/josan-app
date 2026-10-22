@@ -86,6 +86,7 @@
 
   "blancs_ouverts": [],
   "points_nommes_non_bloquants": [
+    "src/diagnose/seiten-abdeckung.json s est reecrit tout seul quand j ai rejoue son banc, et je l ai REMIS COMME LA BRANCHE L AVAIT. Ce n est pas mon geste : le diff ne touche ni le total (quote 90,5, pass 694, fail 7) ni aucune ancre, il recompte le corpus de preuves du LAUF 4 fondu depuis sim5/kampagne (banc 6774 → 6771 lignes lues, pass 250 → 255, fail 318 → 313, quoteLauf4 28,8 → 29,4) et redate l oracle. Les deux lignes machbarkeit du diff sont identiques mot pour mot hors cette date. Le banc est VERT dans les deux etats. Je ne porte pas sur ma branche la mesure d une autre ligne ; a la coordination de dire qui la repose.",
     "L input de l Anzahl, voisin immediat dans le meme <label> de MachbarkeitPanel.jsx:146-147, n a pas d ancre non plus. Il ne bloque pas S025 : il nait rempli a « 1 », et l etape se joue sans y toucher. S il faut un jour saisir une autre quantite par ancre, le nom qui suit la meme grammaire est machbarkeit.anzahl-${i}. Non pose, parce qu une ancre qu aucune mesure ne reclame est une ancre que personne ne relit."
   ],
 
