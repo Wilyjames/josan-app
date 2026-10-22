@@ -269,6 +269,26 @@ origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
 
 ## 0 bis. Les décisions de Wilfrid, déjà tranchées
 
+**22.10, 12 h 40 — une écriture confirmée qui ne persiste pas est un ÉCART
+candidat, jamais un « fait d'environnement ».** S1-planung a mesuré au
+Wochenplan KW45 des champs (Uhrzeit, Projekt-Nr., Kunde, Adresse — les
+`GeduldigesFeld`) restés VIDES après écriture et relecture par rechargement,
+sans erreur, sans refus, sans toast, même un champ par cycle ; et le retrait
+des jours KW48 « confirmé sans erreur » n'a pas persisté. Elle l'a classé « pas
+un défaut Josan » en supposant des trains concurrents sur la même semaine — or
+aucune autre ligne n'écrit la KW45 : la supposition ne tient pas. Une saisie
+perdue en silence viole la doctrine B, que l'écrivain soit seul ou non.
+**Tranché** : `ABW-PLAN-CHAMPS-PERDUS-01`, porté à la correction (O3, le
+planning ; la coque et `src/lib` par routage). Trois causes à départager, pas
+à supposer : (a) les écritures successives d'UN même utilisateur sur une même
+semaine qui se marchent dessus (version, fusion, débounce du `GeduldigesFeld`) ;
+(b) un dépassement de délai serveur sur l'écriture de la semaine (le staging en
+a montré) qui ne remonte pas à l'écran ; (c) une file tenue (`sSeriell`, O2 en
+cours). **Pour toute ligne qui écrit le Wochenplan** : après CHAQUE écriture,
+relire par rechargement, et noter pour chaque champ perdu l'heure, le champ, et
+la réponse réseau de l'écriture (statut, corps, durée) et les erreurs de
+console — c'est la matière de la correction.
+
 **22.10, 12 h 10 — CORRECTION de la décision S010 de 10 h 45 : sa cause n'est
 pas prouvée.** La contre-épreuve de S2 (`ist/gegenprobe-22-10.json` sur
 `sim5-s2-reprise-21-10`) l'a cassée : `dokumentTypSpeichern` est gardé par
