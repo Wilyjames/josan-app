@@ -203,6 +203,32 @@ const DOMAINE_DE_MODULE = {
 //  trous, c'est faire semer des ecrans deja couverts.
 const TRONC_COMMUN = new Set(["legacy", "lib", "components", "data", "bancs", "src"]);
 
+//  DOMAINE -> CHAPITRES DU SOLL, et pourquoi cette table existe.
+//  DEFAUT CORRIGE LE 22.10 APRES UNE PREMIERE PUBLICATION, ET DEJA DISTRIBUE :
+//  la premiere version rattachait les etapes aux domaines par le NUMERO lu
+//  dans le nom de la branche de train (`sim5/kap-14-material` -> 14). Trois
+//  branches n'en portent pas — `kap-ln`, `kap-lohn`, `kap-ma` — donc AUCUNE
+//  etape ne s'est rattachee aux domaines ln, lohn et ma, et toute clause dont
+//  c'etait le seul domaine est tombee a tort en AUCUNE_INSTANCE. La clause 161
+//  (« la Geschaftsfuhrung a vraiment voller Zugriff ») l'a montree : classee
+//  sans instance alors que HUIT fichiers la citent, dont un banc qui porte son
+//  nom (n304-die-geschaeftsfuehrung-hatte-keinen-vollen-zugriff.test.js).
+//  Le rattachement se lit desormais dans les TITRES DE CHAPITRE du Soll, qui
+//  nomment le domaine en clair. C'est une lecture, elle est donc ecrite ici
+//  pour pouvoir etre relue et corrigee — pas cachee dans une expression.
+const CHAPITRES_DU_DOMAINE = {
+  planung: [6],            // « Nous construisons A B et C dans le planning »
+  ma: [7, 8, 9, 10],       // reponses aux missions, conge, maladie, demandes et Check-in
+  fuhrpark: [11],          // « Fuhrpark prepare puis reprend les vehicules »
+  unterkunft: [12],        // « Unterkunft organise les sejours »
+  fahrgemeinschaft: [13],  // « Fahrgemeinschaft organise puis adapte les trajets »
+  material: [14],          // « Materialwirtschaft equipe les chantiers »
+  kraftstoff: [15],        // « Kraftstoff traite une demande jusqu'au justificatif »
+  lohn: [16, 26, 28],      // heures saisies, la paie, la cloture de semaine et de mois
+  ln: [17, 18, 19],        // le LN signe, le papier et la correction, les factures
+  qm: [21, 22],            // checklist et controle chantier, l'ecart QM et sa mesure
+};
+
 // ------------------------------------------------------------
 //  ⑦ LES DEUX AUTRES SOURCES DE PREUVE, lues dans la couverture DEJA CALCULEE
 //  (docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md, produite par
@@ -241,11 +267,16 @@ function main() {
   const lesMesures = mesures(lesTrains);
   const abd = abdeckungExistante();
 
+  //  Le rattachement se fait par CHAPITRES_DU_DOMAINE (titres du Soll), jamais
+  //  par le numero du nom de branche : trois trains n'en ont pas (defaut du 22.10).
   const etapesParDomaine = new Map();
-  for (const t of lesTrains) etapesParDomaine.set(t.domaine, []);
-  for (const e of lesEtapes) {
-    const t = lesTrains.find((x) => x.chapitre === e.chapitre);
-    if (t) etapesParDomaine.get(t.domaine).push(e);
+  for (const d of Object.keys(CHAPITRES_DU_DOMAINE)) {
+    const chs = CHAPITRES_DU_DOMAINE[d];
+    etapesParDomaine.set(d, lesEtapes.filter((e) => chs.includes(e.chapitre)));
+  }
+  const domainesSansEtape = [...etapesParDomaine.entries()].filter(([, v]) => !v.length).map(([k]) => k);
+  if (domainesSansEtape.length) {
+    process.stderr.write(`ATTENTION domaine(s) sans aucune etape au Soll : ${domainesSansEtape.join(", ")}\n`);
   }
 
   const sortie = lesClauses.map((c) => {
@@ -333,8 +364,21 @@ function main() {
     couverture_calculee_croisee: abd.absente
       ? "ABSENTE de cette branche — le croisement des trois sources n'a pas pu etre fait"
       : `docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md, compilee le ${abd.compile} : ${abd.sansPreuve.size} clause(s) sans AUCUNE preuve, ${abd.revierSeul.size} prouvees seulement par une revendication de Revier`,
-    la_faute_attrapee_avant_publication:
-      "la premiere version de ce programme classait 215 clauses « domaine non rattache » avec la phrase « l'ecran SIM5 ne l'exerce par aucun chapitre », et 173 « sans citation au code » comme un trou. Les deux etaient faux de sens : le tronc commun (legacy/lib/components) est exercee par BEAUCOUP de chapitres, et la maison ne compte que 3 clauses sans aucune preuve sur ses trois sources. Corrige avant toute publication — un faux trou envoie un train semer un ecran deja couvert.",
+    les_deux_fautes_de_ce_programme: [
+      {
+        quand: "avant la premiere publication — attrapee a temps",
+        quoi: "215 clauses classees « domaine non rattache » avec la phrase « l'ecran SIM5 ne l'exerce par aucun chapitre », et 173 « sans citation au code » presentees comme un trou.",
+        pourquoi_c_etait_faux: "le tronc commun (legacy/lib/components) est exerce par BEAUCOUP de chapitres, pas par aucun ; et la maison compte TROIS sources de preuve la ou ce grep n'en lisait qu'une — elle ne trouve que 3 clauses sans aucune preuve.",
+        etat: "CORRIGE avant publication",
+      },
+      {
+        quand: "APRES la premiere publication, et APRES distribution a sept trains",
+        quoi: "43 clauses classees AUCUNE_INSTANCE. Il n'en reste ZERO apres correction : les 43 etaient un defaut de ce programme, pas des trous.",
+        pourquoi_c_etait_faux: "le rattachement etape -> domaine lisait le NUMERO dans le nom de la branche de train (sim5/kap-14-material -> 14). Trois branches n'en portent pas — kap-ln, kap-lohn, kap-ma — donc aucune etape ne s'est rattachee aux domaines ln, lohn et ma. La clause 161 l'a revelee : classee sans instance alors que HUIT fichiers la citent, dont un banc qui porte son nom.",
+        etat: "CORRIGE — le rattachement se lit desormais dans les TITRES DE CHAPITRE du Soll (table CHAPITRES_DU_DOMAINE, ecrite en clair dans la source)",
+        consequence_a_relayer: "la liste des trous passe de 67 a 24 clauses (3 sans aucune preuve + 21 module hors train). Les 43 distribuees aux sept trains sont a RAPPELER : les envoyer semerait des ecrans deja couverts.",
+      },
+    ],
     trains_lus: lesTrains.map((t) => t.branche),
     modules_rattaches_a_un_domaine: DOMAINE_DE_MODULE,
   };
@@ -383,8 +427,12 @@ function markdown(resume, sortie) {
   l.push("");
   l.push("Trains de mesure lus : " + resume.trains_lus.join(", ") + ".");
   l.push("");
-  l.push("> **⚠ Une faute attrapee avant publication, ecrite ici pour qu'elle ne revienne pas.**");
-  l.push("> " + resume.la_faute_attrapee_avant_publication);
+  l.push("> **⚠ LES DEUX FAUTES DE CE PROGRAMME, ecrites ici pour qu'elles ne reviennent pas.**");
+  for (const f of resume.les_deux_fautes_de_ce_programme) {
+    l.push(">");
+    l.push(`> **${f.quand}.** ${f.quoi} *Pourquoi c'etait faux :* ${f.pourquoi_c_etait_faux} **${f.etat}.**`);
+    if (f.consequence_a_relayer) l.push(`> **A RELAYER :** ${f.consequence_a_relayer}`);
+  }
   l.push("");
   l.push("## Les clauses qu'AUCUN ecran SIM5 n'atteint — la sortie qui compte");
   l.push("");
