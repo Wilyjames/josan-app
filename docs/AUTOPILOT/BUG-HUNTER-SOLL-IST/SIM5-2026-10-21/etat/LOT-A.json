@@ -1,0 +1,33 @@
+{
+ "ligne": "LOT A (cloud, Opus 5) — R26 ⒣ instable sous charge",
+ "branche": "sim5/korrektur-r26",
+ "base": "origin/sim5/train-2-base = b51cdca9c",
+ "le_22_10": "20 h, conteneur cloud",
+ "⚠_a_fusionner_en_UNION": "Ce fichier existe AUSSI sur `sim5/korrektur-s010` (la ligne S010 + le temoin S10). Les deux sont des etats de lignes distinctes du meme lot : a fusionner par UNION des clefs, jamais en choisissant un cote.",
+ "verdict": "RENDU — et la cause n'est pas celle qui etait supposee. Ce n'est NI une horloge non feinte, NI la logique du banc : DES BANCS SORTENT SUR LE RESEAU.",
+ "ce_qui_a_ete_mesure": {
+  "1_les_requetes": "Sonde sur `fetch` et `setTimeout`, banc NON modifie : une passe du seul banc r26 emettait SEIZE requetes HTTP REELLES vers l'hote que `src/supabase.js` l.40 nomme PRODUKTION — 10 x `rpc/sicherung_ablegen` (la photo-filet de `backupWiederherstellen`), 4 x `rpc/divergenz_setzen`, 2 x `app_config?key=eq.read_from` (`backendFlag.js` l.57, qui repart ensuite toutes les 5 min par `setInterval`).",
+  "2_le_mecanisme": "Le magasin de papier du banc intercepte `window.storage`, donc le KV — mais PAS l'etage des tables, que `backup.js` appelle par `sb()`, c'est-a-dire par un `import()` du client Supabase et un vrai socket.",
+  "3_la_chaine_latence_duree": "Banc non touche, seule la latence varie : echec immediat -> corps des tests 0,62 s ; 300 ms/requete -> 2,69 s ; 800 ms/requete -> 6,15 s. Dependance lineaire.",
+  "4_le_symptome_reproduit": "Une requete qui PEND (hote joignable mais muet : un pare-feu de sortie qui jette les paquets au lieu de refuser la connexion) rend EXACTEMENT ce qui etait rapporte : « Test timed out in 20000ms », LES CINQ tests morts a 20 00x ms, fichier a 104,96 s. « A 20 s pile » et « victime tiree au sort » sont la signature d'une attente NON BORNEE, pas d'une lenteur.",
+  "5_pourquoi_cela_paraissait_sain": "Dans mon conteneur, la sortie vers cet hote est REFUSEE : chaque requete echoue en 6 a 37 ms et le banc tient en 8 s, premier test ~600 ms, les autres 20-30 ms — les chiffres memes de la coordination. LA STABILITE VENAIT DU PARE-FEU, PAS DU BANC.",
+  "6_les_horloges_disculpees": "Les 13 vrais minuteurs armes sont : 1 x 499 ms (undici — donc la pile reseau elle-meme), 1 x 1000 ms (`backendFlag.js` l.58) et 10 x 60 000 ms (`verlauf.js` l.993, `verlaufBeobachten`, que RIEN n'attend). Et `mitWiederholung` avec son recul reel n'est JAMAIS atteint ici : la restauration ecrit par `await sSet` direct — `backup.js` l.1856 le dit lui-meme. Feindre des horloges n'aurait rien reglé."
+ },
+ "le_remede_et_sa_retenue": "La sortie reseau est coupee DANS le banc, en reproduisant MOT POUR MOT l'echec que la machine de mesure produisait deja (`TypeError: fetch failed`). Les memes branches de rattrapage de `backup.js` sont parcourues, les memes assertions tiennent. AUCUN delai releve, AUCUN cas saute, AUCUNE assertion affaiblie — un cas AJOUTE. 208 -> 304 lignes. Aucun code de production touche.",
+ "la_sentinelle_et_sa_chute": "Le cas ajoute exige que l'etage des tables soit bien TENTE et bien INTERCEPTE : si quelqu'un retire `netzAus()`, le compte retombe a zero et le cas ROUGIT au lieu de laisser seize requetes repartir en silence. Prouve dans une worktree jetable : « expected 0 to be greater than 0 ». Et prouve SANS envoyer une seule requete a l'hote — `fetch` echoue depuis la CONFIGURATION, hors du banc.",
+ "avant_apres": "La MEME experience (requete qui pend) qui tuait les cinq tests a 20 s pile rend desormais 6/6 en 5,13 s. Corps des tests : 758 ms -> 466 ms.",
+ "voisins": "src/__tests__ + src/lib/__tests__ + src/data/__tests__, --maxWorkers=1 : 1366 fichiers, 17 984 tests — 2 rouges SEULEMENT, tous deux preexistants sur cette base : (a) `lauf4/liens.test.js` ⑧, nomme par la coordination ; (b) le temoin `agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js`, dont l'INVERSION tranchee par §0 bis vit sur `sim5/korrektur-s010` et n'est pas encore fusionnee dans `train-2-base`. Piece : evidence/R26-INSTABLE/voisins.txt",
+ "etendue_nommee_non_traitee": "Des 30 fichiers de bancs qui appellent `backupWiederherstellen`/`sammleBackup`, joues en une passe avec une sonde qui compte par fichier, DEUX sortent encore, pour 25 requetes reelles : `src/lib/__tests__/agenten-szenario-94-wiederherstellung-glocke-und-abbruch.test.js` (20) et `src/__tests__/agenten-nachspiel-sain-speicher-und-spur.test.js` (5). Le premier est l'un des bancs voisins rejoues a chaque train. Meme defaut, meme exposition, meme remede de six lignes deja ecrit et prouve. JE NE LES AI PAS TOUCHES : ils ne sont pas sur ma ligne. Portes au ROUTAGE — un mot suffit pour que je pose le meme bouchon.",
+ "interdit_de_campagne_a_signaler": "« Jamais la production » est un interdit de la campagne, et la suite envoyait des `rpc/sicherung_ablegen` et `rpc/divergenz_setzen` a l'URL de PRODUKTION a chaque passe. Non authentifiees, donc vraisemblablement refusees — mais elles PARTAIENT. Aucune de mes experiences n'en a envoye une seule.",
+ "interdits_tenus": "Aucun rouge masque (les deux rouges sont nommes et attribues). Aucun timeout releve — c'est l'interdit explicite de la ligne, et le remede ne touche pas `testTimeout`. Aucun cas saute, aucune assertion affaiblie. Aucun compte staging, aucun navigateur, aucun deploiement, jamais la production (verifie : mes experiences coupent `fetch` hors du banc), jamais le coffre. Aucune dependance ajoutee. Jamais `scripts/v10/*` avec `--help`. `npx playwright install` jamais lance. Les sondes et configurations de mesure vivent dans le scratchpad, hors du depot ; les worktrees jetables sont retirees.",
+ "pieces": [
+  "evidence/R26-INSTABLE/charge.txt",
+  "evidence/R26-INSTABLE/experience-reseau-lent.txt",
+  "evidence/R26-INSTABLE/experience-reseau-pend.txt",
+  "evidence/R26-INSTABLE/apres-remede-reseau-pend.txt",
+  "evidence/R26-INSTABLE/epreuve-sentinelle.txt",
+  "evidence/R26-INSTABLE/etendue-fuite-reseau.txt",
+  "evidence/R26-INSTABLE/voisins.txt"
+ ],
+ "prochaine_action_exacte": "A la coordination : fusionner `sim5/korrektur-r26` dans le train 2 (en UNION avec `etat/LOT-A.json` de `sim5/korrektur-s010`), et dire si je pose le meme bouchon sur les deux bancs qui fuient encore — ou si une autre ligne s'en charge."
+}

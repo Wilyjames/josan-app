@@ -1,0 +1,15 @@
+# APRES LE REMEDE — la MEME experience qui tuait les cinq tests a 20 s pile.
+/bin/bash: line 13: fetch: command not found
+#  pend toujours (hote joignable mais muet) ; le banc, lui, ne sort plus.
+
+la coupure a `state:fileindex` : le blob est DEJA au magasin, l'index n'y est pas 425ms
+la coupure a `state:chatindex` : meme mesure sur l'autre couple index/blob 18ms
+la coupure APRES l'index (`plan:index`, rang 4) ne laisse pas non plus d'index orphelin 20ms
+SANS coupure, la restauration complete ne laisse evidemment aucun orphelin 20ms
+LA RAISON, mesuree : l'ordre REEL des ecritures met le blob loin devant son index 11ms
+LA SENTINELLE — l'etage des tables est bien TENTE, et il est INTERCEPTE : aucun socket ne sort 13ms
+      Tests  6 passed (6)
+   Duration  5.13s (transform 4.22s, setup 3.40s, import 1.07s, tests 509ms, environment 0ms)
+
+# AVANT le remede, la meme commande rendait :
+#   Tests  5 failed (5) — « Test timed out in 20000ms » x5 — Duration 104.96s
