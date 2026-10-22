@@ -3,7 +3,7 @@
   "titre": "la coque",
   "modele": "claude-opus-5",
   "branche": "sim5/korrektur-o1",
-  "maj_le": "2026-10-22, 21 h 50 — i18n.coverage reparee (10 entrees, cinq langues) ; le mot est celui de la maison",
+  "maj_le": "2026-10-22, 22 h 05 — i18n reparee (4348f8c18), reponse a O4 sur les trois ecarts 375 px : rien a faire dans App.jsx, la cause est la feuille et la feuille est a O8",
   "etat": "LOT X04 RENDU, POUSSE EN CINQ GESTES. L'ecart X04 prouve a l'ecran (ABW-X04-LOHNMONAT-LO-SETZEN) est corrige A LA CAUSE, et pas seulement au bouton que la mesure a clique : la cloture CENTRALE du mois entre dans la coque par l'autorite DEJA unique de la maison (ersterGesperrterMonat, src/lib/bugs947/monatsgarde.js), avec le mot du Wochenplan et le bouton qui le dit avant le clic. Le recensement demande par la coordination (10 h 40, « pas ce seul bouton ») est fait sur tout App.jsx : neuf chemins de la meme famille, CINQ fermes (le plus prouve, le plus large, le plus grave, le mieux justifie, et les trois qui visent une AUTRE semaine), QUATRE restent nommes avec leur ligne et leur recette, QUATRE sont routes hors perimetre. src/lib n'est pas touche. Rien n'est deploye, rien n'est relu a l'ecran : les deux appartiennent a d'autres.",
   "base": {
     "fondu": [
@@ -526,7 +526,8 @@
     ],
     "ce_que_le_balayage_apprend": "Sur 23 entrees : 8 deja CORRIGEES avec leur sha, 9 HORS PERIMETRE dont SEPT par la meme cause (src/styles.js, passe a O8 au matin — la famille X16-LANG responsive est un seul lot, et il n'est pas a moi), 6 OUVERTES dont 2 n'ont qu'un volet chez moi. Une seule des six porte une preuve d'ecran : L46.",
     "ordre_de_prise": "L46 (preuve d'ecran, cause deja fermee en face) ; puis L47+L48-Tastenblatt (App.jsx deja ouvert, meme geste) ; puis L30 volet App.jsx ; puis L45 ; L14 et L34 attendent la mesure de S1-bureau.",
-    "ce_que_je_ne_touche_pas": "La puce Doppel sur une Schicht annulee : indecise, Wilfrid. Dit par le coordinateur, et deja dans chantier_doppelbelegung_22_10."
+    "ce_que_je_ne_touche_pas": "La puce Doppel sur une Schicht annulee : indecise, Wilfrid. Dit par le coordinateur, et deja dans chantier_doppelbelegung_22_10.",
+    "mise_a_jour_21h55": "L34 reclasse HORS PERIMETRE au vu de la lecture de source faite pour repondre a L55 d'O4 (le gabarit de la matrice porte deja matrix-scroll, le mecanisme juste pour une grille a deux dimensions). Il ne reste que quatre OUVERTES : L14, L30 (volet App.jsx), L45, L47 (+ le volet Tastenblatt.jsx de L48)."
   },
   "plan_champs_perdus_22_10": {
     "abw": "ABW-PLAN-CHAMPS-PERDUS-01 (volet App.jsx)",
@@ -563,5 +564,15 @@
     "la_reparation": "src/i18n.auto.js, deux clefs AJOUTEES EN FIN DE CHAQUE BLOC de langue (fr, en, tr, pl, ro), une par ligne, traduites — exactement la forme de f7c4044bd. 13205 -> 13207 clefs par langue. Registre respecte : fr « Merci de… », en « Please… », tr « Lütfen… », pl et ro a l'imperatif, comme les phrases « Bitte… » voisines.",
     "vert": "i18n.coverage 10/10 · i18n.doublons 5/5 · i18n.logik 7/7 · i18n.material-antraege 10/10 · i18n-tardif 6/6 · mon banc 16/16 · le banc X18 13/13",
     "la_leçon_de_process": "ADOPTEE ET ECRITE ICI POUR DE BON : quand une phrase NEUVE passe par tt(), i18n.coverage et i18n.doublons sont des VOISINS, au meme titre que les bancs qui lisent App.jsx. C'est la deuxieme fois en une soiree que ma liste de voisins etait trop courte (la premiere : src/modules/ absent du balayage, qui cachait le rouge du banc X18). Un balayage ne vaut que sa liste."
+  },
+  "reponse_au_routage_O4_L55_375px": {
+    "entree": "ROUTAGE L55 (commit 88d639788, branche origin/sim5/korrektur-o4, PAS encore sur kampagne) : « ABW-X16-LANG-16/17, 18/20/22/24, 19/23 — mise en page a 375 px », adressee « O1 (src/styles.js, et src/legacy/App.jsx pour un des selecteurs) ».",
+    "verdict": "HORS PERIMETRE POUR LES TROIS, ET RIEN A FAIRE DANS App.jsx. Je n'y touche pas, et voici pourquoi en entier.",
+    "le_travail_d_O4_est_bon": "Il a verifie quatre fois avant de router (les huit classes ont leurs regles dans la feuille ; aucun style en ligne de largeur/flex/whiteSpace dans ses composants ; la table de dokumentation porte deja le motif responsive de la maison ; un selecteur n'est pas dans ses modules). Il n'a pas recouvert une regle par un style en ligne alors que c'eut ete le geste le plus court. Rien de son diagnostic n'est a reprendre.",
+    "la_seule_chose_qui_cloche": "SON ADRESSE. Il route sur PERIMETRES-SIM5.md:103 (« src/styles.js : a O1, 21.10 a 21h20 ») — et c'est precisement la ligne PERIMEE que mon balayage de ce soir a identifiee : src/styles.js est passe a O8 le 22.10 au matin (CONSIGNES-SIM5 §0 bis n°6). Sa cause principale, styles.js:19399 (.jw-wert), est LA MEME LIGNE que L23 et L33, deja classees hors perimetre pour cette raison. Les trois ecarts de L55 recoupent donc L23/L24/L29/L33/L34/L35 : c'est un seul lot, et il est a O8.",
+    "le_volet_App_jsx_verifie_au_source_et_il_n_y_a_RIEN": "O4 ecrit que th.kwcol est « DOUBLEMENT a O1, le gabarit comme la feuille » (App.jsx:12754/12757/12760). VERIFIE, ET LE GABARIT NE MANQUE DE RIEN. La matrice du trimestre est rendue dans <div className=\"matrix-scroll\"><table className=\"matrix\">, et la feuille lui donne overflow:auto (styles.js:749), puis overflow-x:auto + -webkit-overflow-scrolling:touch + max-width:100% a l'etroit (:1790, :2038), et .kwcol voit son min-width passer de 64 a 52 px sous 620 px (:5295). LE MECANISME RESPONSIVE EST DONC DEJA LA, ET C'EST LE BON POUR CET OBJET : une matrice KW x salarie est une grille a DEUX dimensions ; le motif « tbl-wrap ts-karten + data-lbl » qu'O4 cite pour dokumentation la DETRUIRAIT en la pliant en cartes. Un conteneur qui defile est la reponse juste pour une matrice, et App.jsx la porte. Ce qui deborderait encore a 375 px est donc une VALEUR de regle, pas une balise absente — src/styles.js, O8.",
+    "ce_que_ca_change_a_mon_classement": "L34 passe de « OUVERT (volet App.jsx seul) » a HORS PERIMETRE, motif etabli au source : le gabarit porte deja le mecanisme (matrix-scroll), la cause est la regle. Et il n'attend plus la mesure de S1-bureau : la lecture suffisait. Il reste quatre entrees OUVERTES (L14, L30 volet App.jsx, L45, L47+L48-Tastenblatt).",
+    "l_indice_d_O4_a_transmettre_a_O8": "datencenter/components/DokumentWaehler.jsx:73 porte DEJA un style en ligne flexWrap:\"wrap\" sur une barre .kf-lt-akt, tandis que .dz-leiste ne l'a pas. Cela dit ce que la regle devrait faire (envelopper plutot que deborder) ET qu'il y aura un recouvrement a RETIRER une fois la regle corrigee a sa source. C'est du travail mache pour O8 : je le relaie au lieu de m'en servir pour agir hors de chez moi.",
+    "ce_que_je_n_ai_pas_fait": "Aucune mesure a 375 px (aucun navigateur, aucun compte staging — interdits de campagne) : la mesure est celle d'O6, la localisation celle d'O4, et moi je ne rends qu'une LECTURE DE SOURCE sur mon fichier."
   }
 }
