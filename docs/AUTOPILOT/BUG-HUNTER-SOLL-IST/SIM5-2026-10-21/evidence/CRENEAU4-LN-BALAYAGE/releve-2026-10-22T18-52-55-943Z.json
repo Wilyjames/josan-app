@@ -1,0 +1,45 @@
+{
+  "konto": "p-rolle-lnb",
+  "creneau": "relais n4 (LN+Statistik)",
+  "ouverture_reelle_utc": "2026-10-22T18:52:07.624Z",
+  "maison": {
+    "haus": false,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": true,
+    "laedt": false,
+    "pfad": "/"
+  },
+  "build_servi": "index-Bm9QYjqY.js",
+  "liens_disponibles": [],
+  "ecrans": {
+    "Leistungsnachweise": {
+      "present": 0
+    },
+    "Wochen-Übersicht": {
+      "present": 0
+    },
+    "Wochenbilanz": {
+      "present": 0
+    },
+    "Baustellen-Postfach": {
+      "present": 0
+    },
+    "Datencenter": {
+      "present": 0
+    },
+    "Mitteilungen": {
+      "present": 0
+    },
+    "Meine Aufgaben": {
+      "present": 0
+    },
+    "Speicher": {
+      "present": 0
+    },
+    "Abweichungen & Maßnahmen": {
+      "present": 0
+    }
+  },
+  "fermeture_reelle_utc": "2026-10-22T18:52:55.943Z"
+}

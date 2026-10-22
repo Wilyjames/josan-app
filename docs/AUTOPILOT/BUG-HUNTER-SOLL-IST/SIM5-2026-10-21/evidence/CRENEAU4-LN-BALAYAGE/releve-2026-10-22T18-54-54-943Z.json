@@ -1,0 +1,8 @@
+{
+  "konto": "p-rolle-lnb",
+  "creneau": "relais n4 (LN+Statistik)",
+  "ouverture_reelle_utc": "2026-10-22T18:54:16.513Z",
+  "erreur": "connexion refusée pour p-rolle-lnb : « Keine Verbindung zum Server » : l'ecran de travail est hors d'atteinte, la session n'y est pour rien",
+  "stack": "Error: connexion refusée pour p-rolle-lnb : « Keine Verbindung zum Server » : l'ecran de travail est hors d'atteinte, la session n'y est pour rien\n    at ouvrirCompte (file:///home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/sim5/comptes.mjs:107:24)\n    at async main (file:///home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/sim5/creneau4-ln-balayage-hochladen.mjs:74:9)",
+  "fermeture_reelle_utc": "2026-10-22T18:54:54.943Z"
+}
