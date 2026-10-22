@@ -412,3 +412,112 @@ L'ÉCRAN D'ABORD par le train Kraftstoff** […] **puis O6 (module kraftstoff),
 rouge d'abord** ». La preuve à l'écran m'est interdite (aucun compte staging,
 aucun navigateur). J'ai fait ma part des quatre : trois construites, et pour ②
 la mesure qui dit qu'il n'y a rien à construire.
+
+---
+
+## Règle ② FREIGABE — O6 : file vide
+
+Tu as relancé cinq fois sur FREIGABE, « rouge d'abord ». **Je ne fabriquerai pas
+un rouge sur un défaut qui n'existe pas** — ce serait te mentir, et j'ai déjà
+annoncé un défaut imaginaire sur cette règle. Mais j'avais été pris deux fois
+pour avoir mesuré la moitié d'un chemin, alors j'ai tourné la dernière pierre, et
+il y avait quelque chose à faire, qui n'est pas ce qu'on cherchait.
+
+**L'audit est complet, cette fois, sur tout le dépôt.** Deux écrivains de
+`betragFreigegeben` seulement : `annehmen` (écrit l'état **et** le montant dans
+le même objet, et exige le montant) et `freigabeKorrigieren` (gardée dur, ne
+tourne que sur une demande accordée, la laisse accordée). Tout le reste est une
+lecture — les trois occurrences d'`App.jsx` comprises — ou une graine de démo. Le
+seul autre `status: "angenommen"` du dépôt parle des variantes de faisabilité
+d'un Auftrag, pas d'une Tankanfrage. **Les deux directions tiennent.**
+
+**Ce qui manquait n'était pas le garde, c'était son gardien.** Le garde de
+l'absence existe parce qu'un montant manquant devenait — son propre commentaire
+le dit — « une Freigabe de 0,00 €, transaction à 0 €, Tankbeleg *fehlt* et ses
+Mahnungen 3/7/14 pour un plein jamais payé, et une cloche au Mitarbeiter ».
+**Aucune clause de comportement ne le gardait** : le seul banc proche épingle le
+texte source du fichier, ce qui tient la ligne et ne prouve rien de son effet.
+
+Banc de 12 clauses, **vert à sa naissance — et je te le dis**. La preuve qu'il
+mord est faite par **sonde**, en retirant les gardes : c'est la seule forme
+honnête de « rouge d'abord » devant un code sain. Les clauses qui valent le plus
+sont ⑥ et ⑦ : après un refus, aucune transaction à 0 €, aucun Beleg qui lancera
+ses Mahnungen, aucune cloche qui annonce au salarié une somme qui n'existe pas.
+
+**Et l'assertion d'applicabilité a servi une quatrième fois** : ma sonde du garde
+négatif s'est déclarée inapplicable parce que `if (!(betrag >= 0))` existe **deux
+fois** (l.1175 et l.1583). Je n'avais donc rien prouvé, et mon banc ne gardait
+qu'un des deux exemplaires. Clause ajoutée pour la correction négative, puis
+sonde par numéro de ligne. Les cinq mordent.
+
+Voisinage 335 fichiers / 4686 clauses / 0 rouge. Gate Sweep 677 portes / 0 rot.
+
+**O6 : file vide.** Les quatre règles sont closes de ma part — ④ et ③ construites,
+① corrigée au résumé, ② mesurée sans défaut et désormais gardée.
+
+Ce qui reste n'est pas dans ma file :
+- **La preuve à l'écran**, que la source primaire place **avant** ma part
+  (`CONSIGNES-SIM5.md` l.318) : elle m'est interdite, aucun compte staging, aucun
+  navigateur. Elle est au train Kraftstoff.
+- **`AUDIT-SCHIRM-ZEITUMSTELLUNG-01`** — routé, hors de mes cinq modules.
+- **La chaîne LAUF-4** (liens ④⑧⑩, kontrollen ①) — au poseur, train 3.
+- **`App.jsx:15020`**, **`darfEntscheiden`**, **`ABW-PLAN-UNTERKUNFT-KASTEN-01`** — chez O1.
+- **`tagSetzen` qui ne consulte pas `monatSperrePruefen`** — ouvert, **à moi**,
+  mesuré et non construit. C'est ce que je prends ensuite si rien ne me redirige.
+- **Réserve permanente** : tr/pl/ro méritent un œil natif, pas le mien.
+
+---
+
+## Le verrou de mois de `tagSetzen` — construit. **O6 : file vide.**
+
+C'était le dernier point ouvert qui **m'appartenait**, et tu avais raison de le
+mettre au pas suivant.
+
+**Le fait.** `tagSetzen` (`unterkunft/repository.js:522`) est la porte
+jour-par-jour du plan : elle borne à la veille le séjour d'une **autre** maison
+(l'homme a déménagé), ou le supprime s'il ne durait qu'un jour. Elle déplace donc
+des **nuits**, et une nuit est un loyer. **Vingt** appels de `monatSperrePruefen`
+gardent chaque autre porte du module — `belegen`, `freigeben`,
+`auszugZuruecknehmen`, six portes de paiement, la Zuordnung, le Vertrag, quatre
+portes d'Entscheidung. `tagSetzen` : **aucun**.
+
+**Le dégât, chiffrable.** Un séjour 10.09 → 30.09 dans un septembre **clos** ; un
+clic sur le 15 le borne au 14 : **quinze nuits de loyer disparaissent d'un mois
+arrêté**, sans un mot. Et dans l'autre sens, poser une journée dans un mois clos y
+fait **apparaître** un loyer.
+
+**La règle appliquée est celle de la maison**, pas une autre : `belegungPatchen`
+l'énonce depuis le train 4 — « les mois **changés** se demandent au verrou,
+l'ancienne borne comme la nouvelle ». Des bornes, pas des étendues.
+
+**Construit** : `monatsTore.js` (95 l., neuf, **pur**, et il ne refuse rien — il
+rend les mois changés ; le refus reste dans `monatSperrePruefen`, seule autorité).
+Autorités empruntées : `deckt`, `tagVorher`, `gleicherName`, `berlinTagPlus`.
+Deux retouches **strictement neutres** : l'import en bout de la l.43, le verrou en
+bout de la l.525 — et **la l.526 est citée**, elle n'a pas bougé d'un cran.
+2271 → 2271 lignes, **373 citations relues, 0 écart**.
+
+**Rouge d'abord 7/10**, puis 10/10. La clause décisive est ④ : séjour
+25.09 → 10.10, **septembre ouvert et octobre clos**, un clic sur le 28.09 ferait
+disparaître **tout octobre**. Un verrou qui ne lirait que le mois du jour cliqué
+laisserait passer — c'est le demi-correctif, et la sonde le prouve : remplacer
+l'appel par `[datum.slice(0,7)]` allume **④ et elle seule**. La clause symétrique
+⑩ garde l'autre bord : un verrou qui refuse **trop** rend la colonne inutilisable.
+
+Voisinage sous la serrure, **tous** les bancs de `tagSetzen` compris : **353
+fichiers / 5191 clauses / 0 rouge** — un verrou trop zélé aurait allumé les
+scénarios. Gate Sweep 677 portes / 0 rot.
+
+**Deux choses routées, et la première est une question pour Wilfrid, pas un
+défaut.** `MONATSSPERRE-BORNES-OU-ETENDUES-01` : un séjour 25.09 → 10.12
+raccourci au 27.09 fait aussi changer **octobre et novembre**, que la convention
+des bornes ne regarde pas. C'est vrai de `belegungPatchen` depuis le train 4.
+Rendre **ma** porte plus stricte que sa voisine créerait deux vocabulaires pour un
+seul fait — ce que la maison se reproche elle-même. La question porte sur une
+vingtaine d'appels : je ne la tranche pas seul, et je peux l'écrire sur un mot.
+Puis `ABW-PLAN-VERROU-MOIS-ECRAN-01` : `App.jsx:10920` gagnerait à **prévenir
+avant** le clic plutôt qu'à rendre une erreur après — le dépôt le refuse
+désormais, donc l'argent est gardé, mais `App.jsx` m'est interdit.
+
+**O6 : file vide.** Plus aucun point ouvert ne m'appartient. Ce qui reste est chez
+d'autres, ou attend un mot de Wilfrid.

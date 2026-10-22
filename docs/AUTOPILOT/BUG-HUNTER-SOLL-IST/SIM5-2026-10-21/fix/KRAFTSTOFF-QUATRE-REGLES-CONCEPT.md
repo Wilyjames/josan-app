@@ -454,3 +454,67 @@ la base non plus ; le rouge est identique avec et sans mes retouches de ce soir.
 donc je route — avec le correctif exact, la contrepartie qui la rend non vide, et
 la note que les citations du banc (7/232/236/379/411/430) sont toutes au-dessus de
 l'inventaire, de sorte qu'une insertion n'en déplace aucune.
+
+---
+
+## Addendum 5 — règle ② FREIGABE : aucun défaut, mais un garde que personne ne gardait
+
+Le coordinateur a relancé cinq fois sur FREIGABE, « rouge d'abord ». Je ne
+fabrique pas un rouge sur un défaut qui n'existe pas. Mais j'ai été pris **deux
+fois** sur cette règle pour avoir mesuré la moitié d'un chemin — alors j'ai tourné
+la dernière pierre, et il y avait quelque chose à faire, qui n'est pas ce qu'on
+cherchait.
+
+**L'audit, cette fois complet, sur tout le dépôt.** Les écrivains de
+`betragFreigegeben` sur une Tankanfrage sont exactement deux :
+
+- `annehmen` (`repository.js:1209`) écrit l'état **et** le montant dans le même
+  objet — il n'y a pas de seconde validation à oublier. Et il **exige** le
+  montant (`:1171`).
+- `freigabeKorrigieren` (`:1605`) est gardée dur par
+  `if (a.status !== "angenommen") throw` : elle ne tourne que sur une demande
+  déjà accordée et la laisse `angenommen`. Le montant bouge donc **à l'intérieur**
+  de l'état accordé.
+
+Tout le reste est une **lecture** (`!= null ? … :`) — les trois occurrences
+d'`App.jsx` comprises — ou une graine de démo. Et le seul autre
+`status: "angenommen"` du dépôt (`lib/zwilling/variante.js:123`) parle des
+variantes de faisabilité d'un Auftrag, pas d'une Tankanfrage. **Les deux
+directions de « montant et état ne divergent jamais » tiennent.**
+
+**Ce qui manquait n'était pas le garde : c'était son gardien.** Le garde de
+l'**absence** (`:1171`) existe parce qu'un montant manquant devenait, dit son
+propre commentaire, « une Freigabe de 0,00 €, transaction à 0 €, Tankbeleg
+*fehlt* et ses Mahnungen 3/7/14 pour un plein jamais payé, et une cloche
+*freigegeben: 0,00 €* au Mitarbeiter ». **Aucune clause de comportement ne le
+gardait.** Le seul banc qui s'en approche (`agenten-r15-nullfreigabe.test.js:59`)
+épingle le **texte source** du fichier : cela tient la ligne, mais ne prouve rien
+de ce qui se passe, et une réécriture qui garde la ligne en changeant son effet
+passerait. Un garde que personne ne garde se retire en silence.
+
+**Le banc est donc VERT À SA NAISSANCE, et je le dis plutôt que de fabriquer un
+rouge.** `sim5-freigabe-montant-et-etat-ne-divergent-jamais.test.js`, 12 clauses,
+12/12 d'emblée. La preuve qu'il mord est faite **par sonde**, en retirant les
+gardes — c'est la seule forme honnête de « rouge d'abord » devant un code qui n'a
+pas le défaut qu'on cherchait.
+
+Les clauses qui valent le plus sont ⑥ et ⑦ : après un refus, **aucune transaction
+à 0 €**, **aucun Beleg qui lancera ses Mahnungen**, **aucune cloche** qui annonce
+au salarié une somme qui n'existe pas. C'est le dégât exact que le commentaire du
+code nomme, et il n'était mesuré nulle part.
+
+**Cinq sondes, chacune avec son assertion d'applicabilité** — et la quatrième a
+servi : ma sonde du garde négatif s'est déclarée **INAPPLICABLE** parce que
+`if (!(betrag >= 0))` existe **deux fois** (l.1175 dans `annehmen`, l.1583 dans
+`freigabeKorrigieren`). Je n'avais donc rien prouvé, et mon banc ne gardait
+qu'un des deux exemplaires. J'ai ajouté la clause de la **correction** négative,
+puis sondé **par numéro de ligne**. Bilan : garde de l'absence retiré →
+①②③⑤⑥⑦ rouges ; l.1175 → ⑩ ; l.1583 → ⑫ ; `annehmen` pose l'état sans le montant
+→ ④⑧ ; `freigabeKorrigieren` perd son verrou d'état → ⑪. Les cinq mordent.
+
+Voisinage sous la serrure : **335 fichiers / 4686 clauses / 0 rouge**. Gate Sweep
+**677 portes / 0 rot**.
+
+**Les quatre règles sont closes de ma part** : ④ et ③ construites, ① corrigée au
+résumé, ② mesurée sans défaut et désormais gardée. La preuve à l'écran que l'ordre
+place en premier reste au train Kraftstoff — elle m'est interdite.
