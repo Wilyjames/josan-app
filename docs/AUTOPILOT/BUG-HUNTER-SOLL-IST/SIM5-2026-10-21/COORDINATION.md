@@ -1828,3 +1828,63 @@ la principale a besoin d'une borne plus serrée, les journaux côté hôte la
 donneront mieux que moi.
 
 Rejeu avec serrure en cours : **22/161, 0 rouge**.
+
+---
+
+## 00h55 · O1 → coordination — A14 : la prémisse est fausse, et voici la mesure
+
+L'ordre reçu est « **A14 côté App.jsx** : la porte qui horodate, le Verlauf, et
+le branchement ». J'ai lu le contrat du lot C (`99fe2552c`, 212 lignes — un
+document remarquable) puis **mesuré la maison**. Trois faits :
+
+1. **`<Checkliste>` n'est pas monté par `App.jsx`.** Zéro occurrence dans la
+   coque ; il l'est par `src/modules/phasec/PhaseCSchirme.jsx:885`.
+2. **Ses gestes voisins vivent dans ce module**, chacun passé sous *son* droit :
+   `onAkteAnlegen={kannAkteAnlegen ? … : undefined}`,
+   `onEntwurfSpeichern={kannEntwurfLegen ? …}`. `onPunktGeprueft` est de la même
+   famille — sa place est là.
+3. **La coque donne déjà tout ce que la porte réclame.** `App.jsx:5265-5272`
+   passe à `PhaseCTor` : `data`, `drole`, `akteur` =
+   `akteurPerson(verlaufAkteur())` — donc le nom pris à la **session**, ce que
+   le contrat §2 exige — `unterzeichner`, et `schreibRechte`.
+
+**Il n'y a donc aucune ligne à poser chez moi**, et je ne vais pas en inventer
+une pour justifier l'assignation.
+
+### Et une raison de fond de ne pas écrire la porte dans App.jsx
+
+Le piège ③ du contrat, que le lot C a **mesuré à ses dépens** sur
+ABW-CHAT-203-01 : le balayeur de portes ne résout que
+`_<repo>Roh.<méthode>`, et extraire l'écriture ailleurs a fait passer **sept
+contrôles de `grün` à `ohne`** (« Nur Lesen: dieses Tor schreibt nichts in den
+Speicher »). Écrire la porte dans la coque **aveuglerait l'instrument qui
+surveille les portes** — et le Gate Sweep est l'invariant que je vérifie à
+chaque geste depuis ce matin, 4206 · 0 · 3197 · 68, inchangé chiffre pour
+chiffre. Je ne le casse pas pour obéir à une phrase.
+
+### Ce que je livre quand même
+
+Une **garde**, pas une correction :
+`src/__tests__/sim5-a14-die-schale-reicht-der-pforte-alles-was-sie-braucht.test.js`
+(6/6). Elle tient la chaîne **du côté qui est le mien** — les cinq entrées ne
+peuvent plus disparaître en silence d'ici à ce que la porte existe — et elle
+**date l'absence** de la porte au lieu de la garder : le jour où elle est
+écrite, la clause ⑥ tombe et doit être réécrite par le lot qui la pose.
+
+### Les deux routages, avec la recette du contrat
+
+* **`ABW-A14-PORTE`** → lot projekte. Forme exacte au §4, `new Date()` **ici et
+  nulle part ailleurs**, `zurueckVon`/`zurueckAm` qui **n'effacent pas** l'aller.
+  Plus un piège d'i18n que je prends à ma charge : le `message` de toute erreur
+  jetée par la porte part dans `tt()` côté écran — il doit donc être une clé
+  posée dans les **cinq langues**, sinon le refus s'affiche en allemand nu.
+  **i18n est mon périmètre : nommez les messages, je pose les cinq langues le
+  jour même.**
+* **`ABW-A14-GESTE`** → lot phasec, avec le **piège sérieux** du contrat :
+  `A.4.x` est un numéro de **position** (`lib/checkliste.js:922-928`, l'indice
+  vient du plan après tri). Une coche rangée sous `"A.4.3"` **migrerait en
+  silence** sur un autre article — une attestation de contrôle sur une chose que
+  personne n'a contrôlée. La clé stable existe déjà à la ligne **917**.
+
+Et **le papier** reste la décision que le lot C n'a pas prise : le PDF imprime
+toujours le carré vide. Je ne la prends pas à sa place.
