@@ -1822,3 +1822,19 @@ Ordre PAIE n°2 de Wilfrid (§0 bis 23 h 20) : la ligne Lohn prouve À L'ÉCRAN 
 traitement d'une journée > 8 h (paie affichée, saisie du ÜZ, taux). Si son
 créneau de 23 h 10 est déjà rendu, elle reprend au **créneau 13, 00 h 40**,
 une connexion, puis rend la main.
+
+## 22.10, 23 h 50 — coordinateur cloud : RÉPARTITION mise à jour (ordres de 23 h à 23 h 45)
+
+| Ordre de Wilfrid (§0 bis) | Preuve à l'écran d'abord | Puis correction | Écart |
+|---|---|---|---|
+| PAIE 1 — AZK réglé à la main | — (fonction à construire) | Istzeiten | ABW-LOHN-AZK-MANUELL-01 |
+| PAIE 2 — ÜZ non reconnu | Lohn (créneau 4, ou 13 à 00 h 40) | Istzeiten (calcul) + O4 (écran) | ABW-LOHN-UEZ-01 |
+| PAIE 3 — % à une décimale tronquée | — (règle de calcul) | O4 de bout en bout | ABW-LOHN-PROZENT-1DEZ-01 |
+| DROITS — QM : Tank + Urlaub ; EL : Stammdaten + Unterkunft | QM, S1-planung, Unterkunft après la pose | O6 (un lot roles.js) | — |
+| KRAFTSTOFF 1 — un 2ᵉ Tankbeleg n'en cache aucun | **Kraftstoff, créneau 9 (00 h 00)** | O6 | ABW-KRAFTSTOFF-ZWEITBELEG-01 |
+| KRAFTSTOFF 2 — actualiser le montant pose la Freigabe dans le même geste | **Kraftstoff, créneau 9** | O6 | ABW-KRAFTSTOFF-FREIGABE-01 |
+| KRAFTSTOFF 3 — Treffpunkt du chantier PROPOSÉ (« Treffpunkt übernehmen »), modifiable | **Kraftstoff, créneau 9** | O6 | ABW-KRAFTSTOFF-TREFFPUNKT-01 |
+
+Une fonction absente à l'écran = BLANC à construire (ordre de 14 h 15), pas un
+PASS. Si le Tankgeld bouge, la ligne Lohn relit à son tour suivant. O6 : les
+droits d'abord, puis Kraftstoff APRÈS la preuve du créneau 9.
