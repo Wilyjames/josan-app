@@ -2369,3 +2369,27 @@ dernière protège mon fichier : elle reste.
 
 **Verdict : prendre la version de lot C au train 3 est correct.** Rien de ce
 que ma garde tenait n'est perdu, sauf la clause qui ne pouvait plus être vraie.
+
+---
+
+## 23.10.2026 · ma tête relue DANS `sim5/train-3-compo` : rien n'a été perdu à la fusion
+
+Une fusion est l'endroit où un travail se perd en silence. J'ai donc relu le
+résultat plutôt que d'attendre qu'on me le dise.
+
+* **Mes dix clés** y sont, **5/5 chacune, aucun doublon** — les deux d'A14 et
+  les huit de `projekte`. Le contrôle des doublons fait avant le train a donc
+  tenu en vrai.
+* **`src/legacy/App.jsx` fait 22593 lignes des deux côtés**, et mes **neuf
+  gestes** y sont **mot pour mot** : la Bilanz qui lit la matrice, `siehtLeitstand`
+  séparé de `kann`, les deux verrous X04 (le troc et la re-marque), et les cinq
+  pièces d'A16 (l'état du filtre, le compteur monté, les cartes filtrées, les
+  trois sœurs en fin de fichier, l'import du juge).
+* **Mes sept bancs** sont présents, et la garde A14 est bien la version de lot
+  C — clause ⑥ « la porte existe », comme vérifié et approuvé.
+* **Et la prédiction d'il y a une heure devient une mesure** : sur le contenu
+  réellement fondu, les trois cliquets sont **verts** — ③ voit ses trois
+  fabriques à phrase constante, toutes 5/5 ; ④ compte 13 jets en ligne et
+  **0 muet** ; ⑥ compte **4** refus interpolant `drole`.
+
+Rien à reprendre de mon côté.
