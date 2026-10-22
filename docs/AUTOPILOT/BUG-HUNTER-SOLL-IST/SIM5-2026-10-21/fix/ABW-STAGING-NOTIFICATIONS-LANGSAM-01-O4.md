@@ -122,9 +122,15 @@ create policy notifications_select_an on public.notifications
   using (an is not null and an in (select unnest(public.eigene_meldungs_kanaele())));
 ```
 
-Les huit autres policies du §5 se corrigent de la même façon, mais **une à
-une** : celles en `EXISTS` demandent de sortir l'appel de la sous-requête, ce
-qui n'est pas une substitution mécanique. Je ne les livre pas en bloc.
+Les autres policies du §5 se corrigent de la même façon, mais **une à une** :
+celles en `EXISTS` demandent de sortir l'appel de la sous-requête, ce qui
+n'est pas une substitution mécanique. Je ne les livre pas en bloc.
+
+> ⚠ **Cette phrase disait « les HUIT autres », et c'était faux** — voir le §7,
+> qui remesure avec le vrai critère : **six** autres portent un appel nu, car
+> deux des neuf sont déjà entièrement enveloppées. Je corrige la phrase ici
+> même plutôt que de laisser le §7 contredire le §6 : un lecteur pressé lit
+> le premier chiffre qu'il croise, et celui-là était le mien.
 
 ## 7. Ce que ce lot prouve — et ce qu'il NE prouve pas
 
