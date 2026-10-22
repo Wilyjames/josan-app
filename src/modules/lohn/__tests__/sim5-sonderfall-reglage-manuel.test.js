@@ -48,6 +48,17 @@ describe("le réglage manuel des Sonderfaelle (ordre du 22.10, 15 h 05)", () => 
     expect(await sonderfallRepository.alle()).toEqual({});
   });
 
+  it("①bis la LEVÉE sans grund est refusée pareil — lever un Sonderfall change la paie du jour autant que le poser", async () => {
+    setVerlaufAkteur({ person: "Lora Lohn", drole: "lohn" });
+    await sonderfallRepository.setzen({ name: NAME, datum: TAG,
+      grund: "Kurzeinsatz vereinbart", akteur: "Lora Lohn" });
+    await expect(sonderfallRepository.aufheben({ name: NAME, datum: TAG }))
+      .rejects.toThrow(SONDERFALL_GRUND_FEHLT);
+    // rien n'est levé : la journée reste Sonderfall
+    const karte = await sonderfallRepository.alle();
+    expect(Object.keys(karte).length).toBe(1);
+  });
+
   it("② la garde du Bereich lohn : le Lohnbüro écrit, le Fuhrpark est refusé", async () => {
     setVerlaufAkteur({ person: "Lora Lohn", drole: "lohn" });
     const r = await sonderfallRepository.setzen({ name: NAME, datum: TAG,
