@@ -1,0 +1,15 @@
+{
+ "ligne": "LOT A (cloud, Opus 5) — A17, rapprochement des couts cote statistiker",
+ "branche": "sim5/korrektur-kosten",
+ "base": "sim5/feature-istzeiten-zentral = a1c75a4b3 (la tete que la coordination a nommee)",
+ "verdict": "ROUGE D'ABORD RENDU — le rapprochement ne ferme pas, et le trou est chiffre : 15 600 ct.",
+ "la_paie_est_LUE_jamais_refaite": "`lohnkostenJeBaustelle` (lohn/logic.js), expose par l'exigence (2). Aucun second calcul de paie dans ce banc.",
+ "les_frais_sont_a_moi_et_lus_dans_la_fixture": "Les cinq rubriques `other_costs_cents` de chaque site (materiel, Tankgeld, hebergement, vehicule, manuel), passees a l'ecran PAR SA PROPRE PORTE (`kostenPositionen`). Σ = OTHER-COSTS = 60 000 ct, et chaque site tombe sur COST−WAGES.",
+ "le_trou_AVANT_APRES": "AVANT 48 400 ct presentes au transport — APRES 32 800 ct arrives. 15 600 ct perdus : UP-M03 (7 600) + BUERO-M05 (8 000, `allocation: CENTRAL` dans la fixture). Cause : `agregatVon` (statistik/lohnkosten.js) jette toute ligne sans chantier.",
+ "quatre_clauses_vertes": "⓿ les oracles ferment d'eux-memes (Σ WAGES + OTHER-COSTS = PROJECT-COST ; COMPANY − PROJECT = BUERO-M05 = GROSS-ALL − Σ WAGES). ① la paie lue tombe sur les oracles, seaux nommes, Σ = GROSS-ALL. ② sans transport le statistiker lit ZERO de paie (le defaut du 13.09, toujours reproductible) ; avec, Σ couts = PROJECT-COST. ④ l'identite d'entreprise ferme des que les seaux sont comptes.",
+ "deux_erreurs_DE_MON_INSTRUMENT_corrigees_avant_d_accuser_la_maison": "(1) j'avais ecrit le kuerzel « BU » : le Kuerzel de la maison est « Büro » (lib/funktionen.js, ZEIT_KATEGORIEN, `bezahlt: true`). Un kuerzel inconnu ne paie RIEN et la journee disparait sans un mot — mesure, puis corrigee sur l'instrument. (2) j'avais suppose `lohnBy` indexe par chantier : il est indexe par EINSATZ (`lohnBy[e.id]` = `lohnVoll(...).total`), et le statistiker ne passe pas par la — il lit l'agregat par `mitLohnkosten`, comme StatistikBereich.jsx l.329/346. Les deux suppositions ont rougi, et je les ai corrigees chez moi, pas chez la maison.",
+ "non_fait_et_dit_comme_tel": "Le correctif n'est pas pose : la coordination a demande le banc ROUGE D'ABORD, et la forme du transport des seaux est un arbitrage (clef reservee dans l'agregat, ou ligne « (ohne Baustelle) » visible a l'ecran). Ce qu'il ne faut PAS faire est epingle : repartir les seaux au prorata, que le volet 4 et la decision 29 interdisent.",
+ "voisins": "src/modules/statistik + src/modules/lohn, --maxWorkers=1 : 221 fichiers, 2523 tests — le seul rouge est le mien.",
+ "interdits_tenus": "Aucun rouge masque. Aucun timeout releve. Aucune assertion affaiblie. Aucun second calcul de paie. Aucun chiffre reel de client : la fixture de campagne et ses oracles seulement. Aucun code de production touche — ce lot n'ajoute qu'un banc. Jamais la production, jamais le coffre, aucune dependance.",
+ "prochaine_action_exacte": "A la coordination : trancher la forme du transport des seaux (a ou b), et dire si je pose le correctif. Le banc est pret a passer au vert des que les seaux voyagent."
+}
