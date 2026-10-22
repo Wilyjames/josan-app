@@ -14,6 +14,8 @@
 // ============================================================
 import { clean } from "../format.js";
 import { PLAN_AKTEUR } from "./planTuer.js";
+import { dayDate, monthKey, monthLabel } from "../dates.js";
+import { ersterGesperrterMonat } from "../bugs947/monatsgarde.js";
 
 const R = (code, text) => Object.freeze({ code, text });
 const nein = (refus, extra = {}) => ({ ok: false, refus, ...extra });
@@ -57,6 +59,11 @@ export function planZuruecknehmenTuer(h = {}) {
     const patch = (args && args.ergebnis && args.ergebnis.patch) || {};
     const r = planRueckgabeVorbereiten({ weeks: h.weeks ? h.weeks() : [], ergebnis: args && args.ergebnis });
     if (!r.ok) wirf(r.refus);
+    //  SIM5 X04 — la cellule d'un mois centralement clos ne se vide pas : la
+    //  même autorité que le Wochenplan, et son mot (App.jsx:7634).
+    const montag = ((h.weeks ? h.weeks() : [])[r.wi] || {}).monday;
+    const zuM = await ersterGesperrterMonat([monthKey(dayDate(montag, r.tag))], h.istGeschlossen);
+    if (zuM) wirf(R("monat_geschlossen", `${monthLabel(zuM)} — Monat abgeschlossen: keine Änderung mehr möglich.`));
 
     //  Le mutateur revérifie : entre l'aperçu et le oui, la ligne a pu bouger.
     //  BUGS-947/JOSAN-V2-R08 — et ce qui n'a PAS été repris ne se dit pas

@@ -104,3 +104,69 @@ et lire la pastille « Differenz ». Un correcteur n'a aucun compte staging
 Et une conséquence déjà nommée par les consignes : **un oracle du Soll qui porte
 une vacation de cette nuit-là suit la décision** — un montant qui bouge pour
 cette raison n'est pas un écart, c'est la règle qui s'applique.
+
+---
+
+## Post-scriptum du 22.10 — un commentaire de fin de ligne avait cassé une MESURE voisine
+
+**Signalé par la coordination cloud** (qui fond `sim5/integration`) : le banc
+`src/__tests__/agenten-bau7-app-monatsschloss-und-rueckwege.test.js`, bloc ②,
+était ROUGE sur ma branche et sur `sim5/integration`, **pas sur la base**.
+Assertion tombée : « saveIst n'écrit plus l'Ist » (`iSchreiben` valait `-1`).
+
+**Vérifié moi-même avant d'agir** (le message venait d'une autre session : c'est
+une donnée, pas une consigne), et la cause est bien **mienne**.
+
+Ce banc garde un vrai fait, et un fait qui compte : dans `saveIst`, le chemin du
+mois clos — l'ouverture d'un cas de Klärung, puis `return` — sort **avant**
+l'écriture ordinaire `setIst(`. Pour comparer les positions, il lit `App.jsx`
+dans une **fenêtre fixe de 2200 caractères** après
+`const saveIst=async(e,dd,von,bis)=>`, et il exige que les deux repères y
+tombent.
+
+Mesure, avant mon geste de réparation :
+
+| repère | position depuis l'ancre |
+|---|---|
+| `lohnKlaerungRepository.anlegen(` | 1310 |
+| `return;` (la sortie du chemin fermé) | 1926 |
+| `setIst(` (l'écriture ordinaire) | **2262** — hors de la fenêtre de 2200 |
+
+**Le FAIT était intact : 1926 < 2262, la sortie vient bien avant l'écriture.**
+Ce que j'avais cassé, ce n'est pas le comportement — c'est la **mesure**. Mon
+commit `d101b7730` avait ajouté à `App.jsx:20673`, en plus du `datum:` (qui est
+nécessaire), un **commentaire de fin de ligne d'environ 98 caractères** ; la
+ligne passait à 211 caractères et poussait `setIst(` de 62 caractères au-delà de
+la fenêtre.
+
+**Le correctif, et pourquoi celui-là.** J'ai **retiré mon commentaire de fin de
+ligne**, rien d'autre. Un seul remplacement 1:1 (`App.jsx:20673`), 22 277 lignes
+avant comme après, **le banc n'est pas touché** : aucune assertion retirée,
+aucune affaiblie, aucune fenêtre haussée, aucune citation décalée. C'est moi qui
+avais pris la place, c'est à moi de la rendre. L'information du commentaire
+n'est pas perdue : elle vit dans ce fix et dans le banc X18 dédié
+(`sim5-x18-die-schicht-kennt-ihren-tag-im-wochenplan.test.js`), et aucune
+assertion ne citait ce texte — vérifié.
+
+`setIst(` revient à **2164**. Vert : le banc signalé + le banc X18 + tout
+`src/modules/durchfuehrung` = **37 fichiers, 480 verts, 0 rouge**
+(`evidence/SOLL-X18-DST-O1/fix/vert-fenetre-2200.txt`) ; les cinq bancs X04, les
+trois registres d'ancres du LAUF 4 et les bancs du Gate Sweep = **11 fichiers,
+189 verts** (`.../gardes-apres-fenetre.txt`).
+
+> ### ⚠ Et je ne maquille pas ce qui reste : la marge est de 36 caractères.
+>
+> `setIst(` est à 2164 pour une fenêtre de 2200. **Le prochain geste de qui que
+> ce soit dans `saveIst`, avant cette ligne, refera déborder ce banc** — et le
+> banc porte DÉJÀ, dans son propre commentaire, la trace d'un recalage du
+> 16.10.2026 pour une dérive du même genre (« CETTE MESURE CITAIT DEUX FORMES,
+> ET LES DEUX ONT DÉRIVÉ »). C'est le troisième avertissement de cet
+> instrument.
+>
+> **Ce que je recommande, et que je ne fais PAS moi-même** : borner le bloc à la
+> **fin de la fonction `saveIst`** au lieu d'une fenêtre fixe de 2200. Ce serait
+> un **renforcement** — l'ordre serait vérifié sur tout le corps, pas sur ses
+> 2200 premiers caractères — et il rendrait la mesure insensible à la longueur.
+> Mais ce banc n'est pas le mien, et un banc partagé ne se réécrit pas depuis une
+> ligne de correction : la décision est à la coordination. Elle est saisie, avec
+> cette mesure.

@@ -68,7 +68,7 @@ import { zeitWaechter, schichtAenderungsPlan } from "../modules/verlauf/schichtZ
 import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMitWoche,
   wocheNeuVerankern } from "../lib/ladeplan.js";
 import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
-import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheDesTages } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from "../lib/bugs947/periode.js";import { seedStammdaten } from "../lib/bugs947/seedAusgabe.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";import { wochenEinnahmen } from "../lib/bugs947/wochenGeld.js";import { umbenennenPlan, wocheUmbenennen } from "../lib/bugs947/umbenennen.js";
+import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { ersterGesperrterMonat, gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheDesTages } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from "../lib/bugs947/periode.js";import { seedStammdaten } from "../lib/bugs947/seedAusgabe.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";import { wochenEinnahmen } from "../lib/bugs947/wochenGeld.js";import { umbenennenPlan, wocheUmbenennen } from "../lib/bugs947/umbenennen.js";
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
 import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext, schichtModell } from "../lib/planNachricht.js"; import MaSchichtInfo from "../components/MaSchichtInfo.jsx";
@@ -6009,12 +6009,12 @@ function Dispo(props){
             // le Verlauf recoit `schicht_zugewiesen` signe Josan avec celui qui a dit oui. Un refus
             // leve, avec son motif : rien n est ecrit.
             planSchreiben:planSchreibenTuer({weeks:()=>data.weeks,anzeige:()=>wi,stammdaten:()=>data.stammdaten,
-              darf:planTuerDarf,updateWeek:props.updateWeek,logEreignis,sende:(n)=>notificationsRepository.sende(n)}),
+              darf:planTuerDarf,updateWeek:props.updateWeek,logEreignis,istGeschlossen:mk=>abschlussRepository.istGeschlossen(mk),sende:(n)=>notificationsRepository.sende(n)}),
             // Wortlaut 456 ④ (08.10.2026) : le retour d'un ordre de plan, avec son
             // propre oui ; la cellule redevient ce qu'elle était, la personne
             // reçoit le second message (réponse 10 de Wilfrid).
             planZuruecknehmen:planZuruecknehmenTuer({weeks:()=>data.weeks,updateWeek:props.updateWeek,logEreignis,
-              sende:(n)=>notificationsRepository.sende(n)}),
+              istGeschlossen:mk=>abschlussRepository.istGeschlossen(mk),sende:(n)=>notificationsRepository.sende(n)}),
             veilleSetzen:({text,art,ziel}={})=>{const w=wacheNeu({text,art,ziel,sprache:LANG});if(!w)return {ok:false,refus:"ohne_art"};const l=wacheMerken(smartSpeicher(),w);return l?{ok:true,wache:w.id}:{ok:false,refus:"speicher_stumm"};},
             ketteStarten:({kette,person}={})=>{if(String(kette||"")!=="abwesenheit")return {ok:false,refus:"unbekannte_kette"};oeffneZiel({view:"abwesenheiten"});return {ok:true,geoeffnet:"abwesenheiten",person:person||null};},
             unterkunftEntscheiden:({ort,person}={})=>{oeffneZiel({view:"unterkunft",anker:"unterkunft-entscheidung"});return {ok:true,geoeffnet:"unterkunft",ort:ort||null,person:person||null};}}}/></div>}
@@ -6193,9 +6193,9 @@ function Dispo(props){
             tueren={{sende:(n)=>notificationsRepository.sende(n),logEreignis,
               gehZu:(z)=>{setJosanTiroir(false);oeffneZiel(z);},
               planSchreiben:planSchreibenTuer({weeks:()=>data.weeks,anzeige:()=>wi,stammdaten:()=>data.stammdaten,
-                darf:planTuerDarf,updateWeek:props.updateWeek,logEreignis,sende:(n)=>notificationsRepository.sende(n)}),
+                darf:planTuerDarf,updateWeek:props.updateWeek,logEreignis,istGeschlossen:mk=>abschlussRepository.istGeschlossen(mk),sende:(n)=>notificationsRepository.sende(n)}),
               planZuruecknehmen:planZuruecknehmenTuer({weeks:()=>data.weeks,updateWeek:props.updateWeek,logEreignis,
-                sende:(n)=>notificationsRepository.sende(n)})}}/>
+                istGeschlossen:mk=>abschlussRepository.istGeschlossen(mk),sende:(n)=>notificationsRepository.sende(n)})}}/>
         </JosanTiroir>
       </div>;})()}
     {/* ============================================================
@@ -8662,7 +8662,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const zeileBis=nurZeile?((zeilenBilden(week).find(L=>L.kaesten.some(k=>k.bi===bi))||{kaesten:[{bi}]}).kaesten.map(k=>k.bi)):[];
     const plan=nurZeile
       ?baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,bis:zeileBis})
-      :baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});
+      :baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});const zuMonat=await ersterGesperrterMonat([...new Set(plan.refs.flatMap(r=>{const w0=data.weeks.find(x=>x.tag===r.weekTag);return w0?wochenMonate(w0.monday):[];}))],(k)=>abschlussRepository.istGeschlossen(k));if(zuMonat){toast(monatsSperrSatz(zuMonat),"err");return;}
     // Cascade sur toute l'application, réparable seulement par un backup.
     if(nurZeile){
       if(!await frage({titel:tt("Diese Zeile wirklich löschen?"),text:`${titel} · ${weekLabel(week)}`,
@@ -14338,13 +14338,13 @@ function lnName(baustelle,dd,fname){
 // ============================================================
 function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drole,nurLesen=false,onDossier=null}){
   const[seg,setSeg]=useState("woche");
-  const[seen,setSeen]=useState(new Set());
+  const[seen,setSeen]=useState(new Set());const lnMonatZu=useZentraleMonatssperre(wochenMonate(week&&week.monday));const lnMonatVonTag=(d)=>{const dd=(week&&week.monday&&d!=null)?dayDate(week.monday,d):null;return dd?monthKey(dd):"";};
   // Le motif de la lecture seule, pour CETTE ligne. `ungelesen` n'est pas
   // deviné ici : la phrase courte suffit tant que la pièce n'a pas été
   // comptée, et le dossier, lui, compte pour de bon.
   const lesegrund=(r)=>klassischNurLesen({weekTag:week&&week.tag,bi:r&&r.bi,d:r&&r.d,ungelesen:0}).grund;
   // Le refus qui parle, posé en tête de chacune des sept écritures.
-  const nurLesenStop=(r)=>{if(!nurLesen)return false;toast(tt(lesegrund(r)),"warn");return true;};
+  const nurLesenStop=(r)=>{if(nurLesen){toast(tt(lesegrund(r)),"warn");return true;}const motiv=zentralesMonatsUrteil(lnMonatVonTag(r&&r.d),lnMonatZu);if(motiv){toast(motiv,"err");return true;}return false;};
   // Le lien vers le dossier : `klassischNurLesen().ziel` porte la vue, la
   // semaine, le Kasten, le jour ET `unteransicht:"dossier"` — c'est ce
   // dernier champ qui ouvre l'onglet, pas seulement l'écran.
@@ -15441,7 +15441,7 @@ function MatVerfolgungStandalone({data,toast,account,dispoProfiles,drole,matDeep
   return <MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter}
     wer={werName} toast={toast} openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={onMatDeepConsumed} admin={istAdmin(drole)}
     drole={drole} darfStorno={darfSchreiben("material",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null)}
-    onPlanMengeAendern={(v,menge)=>{if(!updateWeek||v?.wi==null)return;updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>;
+    onPlanMengeAendern={async(v,menge)=>{if(!updateWeek||v?.wi==null)return;const motiv=await zentralerMonatsStopp(matMonatVonRef(data.weeks,v.wi,v.bi,v.mi));if(motiv){toast(motiv,"err");return;}updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>;
 }
 function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoProfiles,drole,matDeepId,matDeepUnit,onMatDeepConsumed}){
   const[seg,setSeg]=useState(matDeepId?"verfolgung":"woche");
@@ -15619,7 +15619,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     try{const f=await getFile(v.fotoId);if(!f||!f.data)return toast(tt("Datei nicht gefunden"),"err");
       setMatVorschau({...f,name:f.name||v.fotoName||"Material-Rueckgabe"});}
     catch{toast(tt("Datei konnte nicht geöffnet werden"),"err");}};
-  const mut=(fn)=>updateWeek(wi,fn);
+  const matMonatZu=useZentraleMonatssperre(wochenMonate(week&&week.monday));const matTagVon=(bi,mi)=>{const z=week&&week.blocks&&week.blocks[bi]&&week.blocks[bi].mat&&week.blocks[bi].mat[mi];return z?(z.tag??0):null;};const matMonatUrteil=(tage)=>{for(const t of (Array.isArray(tage)?tage:[tage])){const dd=(week&&week.monday&&t!=null)?dayDate(week.monday,t):null;const u=dd?zentralesMonatsUrteil(monthKey(dd),matMonatZu):"";if(u)return u;}return"";};const mut=(fn,...tage)=>{const motiv=matMonatUrteil(tage);if(motiv){toast(motiv,"err");return;}updateWeek(wi,fn);};
   const setPlanMaterial=(bi,mi,f,v)=>mut(w=>{const m=w.blocks[bi].mat[mi];m[f]=v;
     if(f==="name"){const a=mat.inventar.find(x=>clean(x.name).toLowerCase()===clean(v).toLowerCase());m.artikelId=a?a.id:"";}
     // ============================================================
@@ -15633,7 +15633,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     //  CHAQUE frappe, pas seulement sur le champ Box, parce que c'est le champ
     //  `name` qui décide ce qu'est la ligne.
     // ============================================================
-    w.blocks[bi].mat[mi]=matNormalisieren(m);});
+    w.blocks[bi].mat[mi]=matNormalisieren(m);},matTagVon(bi,mi));
   const total=week?week.blocks.reduce((s,b)=>s+b.mat.length,0):0;
   const planBloecke=useMemo(()=>!week?[]:week.blocks.map((b,bi)=>{
     const tage=[];(b.days||[]).forEach((d,i)=>{if(d&&(tagGeplant(d))||(b.titles||[])[i])tage.push(i);});
@@ -15691,7 +15691,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
               reste vide hors ATWS. Même choix qu'au Wochenplan. */}
           <thead><tr><th>{tt("Tag · Datum")}</th><th>{tt("Material")}</th><th>{tt("Menge")}</th><th>{tt("Box")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th/></tr></thead>
           <tbody>{b.mat.map((m,mi)=>{const auto=materialPlanStatus(m,title,mat.inventar,mat.bewegungen,mat.rueckgaben);return(<tr key={mi} data-anker="mat.position">
-            <td style={{whiteSpace:"nowrap"}}><JosanWahl className="inp cell" disabled={!kannMaterial} value={m.tag??0} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].tag=+e.target.value;})}>
+            <td style={{whiteSpace:"nowrap"}}><JosanWahl className="inp cell" disabled={!kannMaterial} value={m.tag??0} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].tag=+e.target.value;},m.tag??0,+e.target.value)}>
               {DAYS_S.map((d,i)=><option key={i} value={i}>{d}</option>)}</JosanWahl>
               <span className="fns" style={{marginLeft:6,fontSize:"var(--fs-xs)"}}>{(()=>{const dd=dayDate(week.monday,m.tag??0);return dd?dateLabel(dd):"";})()}</span></td>
             <td><StabilesFeld className="inp cell" readOnly={!kannMaterial} list={`material-stammdaten-${bi}`} value={m.name||""} placeholder={tt("Material")} onChange={e=>setPlanMaterial(bi,mi,"name",e.target.value)}/></td>
@@ -15727,10 +15727,10 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
                 text:[clean(m.name)||tt("(ohne Namen)"),m.menge?`${m.menge} ${m.einheit||""}`.trim():""].filter(Boolean).join(" · "),
                 details:tt("Die Zeile verschwindet aus der Planung dieses Tages."),
                 gefahr:true,okLabel:tt("Ja, löschen")}))return;
-              mut(w=>{const z=w.blocks[bi]&&w.blocks[bi].mat&&w.blocks[bi].mat[mi];if(!z||clean(z.name)!==clean(m.name)){toast(tt("Der Plan hat sich geändert — bitte erneut versuchen."),"warn");return;}w.blocks[bi].mat.splice(mi,1);});}}>{tt("×")}</button>}</td>
+              mut(w=>{const z=w.blocks[bi]&&w.blocks[bi].mat&&w.blocks[bi].mat[mi];if(!z||clean(z.name)!==clean(m.name)){toast(tt("Der Plan hat sich geändert — bitte erneut versuchen."),"warn");return;}w.blocks[bi].mat.splice(mi,1);},m.tag??0);}}>{tt("×")}</button>}</td>
           </tr>);})}</tbody></table><datalist id={`material-stammdaten-${bi}`}>{mat.inventar.map(a=><option key={a.id} value={a.name}>{a.gruppe||matKategorieLabel(a.kategorie)}</option>)}</datalist></div>:<Empty>{tt("Kein Material erfasst.")}</Empty>}
         <div className="kf-lt-akt no-print" style={{marginTop:10}}>
-          {kannMaterial&&<button className="btn-addp" data-anker="mat.position-neu" onClick={()=>mut(w=>{w.blocks[bi].mat.push({tag:0,artikelId:"",name:"",menge:"",status:"",standort:""});})}>{tt("+ Material")}</button>}
+          {kannMaterial&&<button className="btn-addp" data-anker="mat.position-neu" onClick={()=>mut(w=>{w.blocks[bi].mat.push({tag:0,artikelId:"",name:"",menge:"",status:"",standort:""});},0)}>{tt("+ Material")}</button>}
           {/* §6.1 — ce que les fois précédentes sur CETTE Baustelle disent
               du besoin d'aujourd'hui. Proposition, jamais imposition. */}
           <button className="btn-ghost sm" onClick={()=>setBedarfBi(bedarfBi===bi?null:bi)}>
@@ -15747,7 +15747,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
                   Une porte à moitié fermée ne garde rien. */}
               {kannMaterial&&neu.length>0&&<button className="btn-ghost sm" onClick={()=>{
                 mut(w=>{neu.forEach(v=>w.blocks[bi].mat.push({tag:0,artikelId:v.artikelId||"",
-                  name:v.name,menge:String(v.menge),status:"",standort:""}));});
+                  name:v.name,menge:String(v.menge),status:"",standort:""}));},0);
                 setBedarfBi(null);}}>{tt("alle übernehmen")}</button>}
             </div>
             {!vs.length&&<div className="hint">{tt("Diese Baustelle wurde noch nie mit Material geplant — es gibt nichts, woraus sich etwas ableiten ließe.")}</div>}
@@ -15759,7 +15759,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
                 <span className="grow" />
                 {kannMaterial&&<button className="linkbtn no-print" onClick={()=>mut(w=>{
                   w.blocks[bi].mat.push({tag:0,artikelId:v.artikelId||"",name:v.name,
-                    menge:String(v.menge),status:"",standort:""});})}>+ {tt("übernehmen")}</button>}
+                    menge:String(v.menge),status:"",standort:""});},0)}>+ {tt("übernehmen")}</button>}
               </div>))}
           </div>);})()}
         <MatTeamMsg week={week} bi={bi} title={title} data={data} msgs={msgs} setMsgs={setMsgs} toast={toast}/>
@@ -15793,7 +15793,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     {seg==="verfolgung"&&<MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} wer={werName} toast={toast}
       openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={onMatDeepConsumed} admin={istAdmin(drole)}
       drole={drole} darfStorno={darfSchreiben("material",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null)}
-      onPlanMengeAendern={(v,menge)=>{if(v?.wi==null)return;updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>}
+      onPlanMengeAendern={async(v,menge)=>{if(v?.wi==null)return;const motiv=await zentralerMonatsStopp(matMonatVonRef(data.weeks,v.wi,v.bi,v.mi));if(motiv){toast(motiv,"err");return;}updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>}
     {/* §6 — les positions qui sont DEHORS (Verlauf) + le stock du Lager.
         Le prix et l'ancienneté viennent de l'inventaire : sans eux,
         l'analyse rendrait des quantités sans valeur. */}
@@ -15976,7 +15976,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
                 dehors se reprend là où les mouvements se bookent. */}
             {v.neueLage==="verfuegbar"
               ?<button className="linkbtn no-print" title={tt("Diese Planposition entfernen — der Bedarf besteht nicht mehr")}
-                 onClick={async()=>{if(!await frage({titel:tt("Position entfernen?"),text:`${v.name} · ${v.baustelle}`}))return;
+                 onClick={async()=>{const motiv=await zentralerMonatsStopp(matMonatVonRef(data.weeks,v.wi,v.bi,v.mi));if(motiv){toast(motiv,"err");return;}if(!await frage({titel:tt("Position entfernen?"),text:`${v.name} · ${v.baustelle}`}))return;
                    updateWeek(v.wi,w=>{const z=w.blocks[v.bi]&&w.blocks[v.bi].mat&&w.blocks[v.bi].mat[v.mi];if(!z||clean(z.name)!==clean(v.name)){toast(tt("Der Plan hat sich geändert — bitte erneut versuchen."),"warn");return;}w.blocks[v.bi].mat.splice(v.mi,1);});}}>
                  {tt("Position entfernen")}</button>
               :<button className="linkbtn no-print" title={tt("Rückgabe dort erfassen, wo die Bewegungen gebucht werden")}
@@ -16323,7 +16323,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const lohnMonateMitDaten=useMemo(()=>[...new Set(monatsQuelle.map(e=>monthKey(e.date)))].sort(),[monatsQuelle]);
   const months=useMemo(()=>monatsLeiste(lohnMonateMitDaten,new Date()),[lohnMonateMitDaten]);
   const[mk,setMk]=useState(()=>{const c=monthKey(new Date());return lohnMonateMitDaten.includes(c)?c:(lohnMonateMitDaten[lohnMonateMitDaten.length-1]||c);});
-  useEffect(()=>{if(months.length&&!months.includes(mk))setMk(months[months.length-1]);},[months.join("|")]);
+  useEffect(()=>{if(months.length&&!months.includes(mk))setMk(months[months.length-1]);},[months.join("|")]);const lohnMonatZu=useZentraleMonatssperre(mk);const lohnMonatSperrMotiv=zentralesMonatsUrteil(mk,lohnMonatZu);const lohnMonatZentralZu=!!lohnMonatSperrMotiv;
   // ============================================================
   //  29.09.2026 · Z4 — LES SEMAINES QUI TOUCHENT LE MOIS AFFICHÉ.
   //
@@ -16888,7 +16888,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
           <div key={i} className="drow"><span className="mono">{tt(DAYS_S[r.b.tag])} {dateLabel(r.dd)}</span>
             <span className="b w150">{r.b.name}</span><span className="grow fns">{r.b.kunde}</span>
             <span className="fns">{r.w.tag}</span>
-            <button className="linkbtn" disabled={!!(lohnAb[mk]||{}).zu} title={(lohnAb[mk]||{}).zu?tt("Monat abgeschlossen — keine Änderung möglich"):""} onClick={()=>{if((lohnAb[mk]||{}).zu)return;updateWeek(r.wi,w=>{w.blocks[r.b.block].days[r.b.tag].lo="X";});}}>{tt("LO setzen ✓")}</button></div>))
+            <button className="linkbtn" disabled={!!(lohnAb[mk]||{}).zu||lohnMonatZentralZu} title={(lohnAb[mk]||{}).zu?tt("Monat abgeschlossen — keine Änderung möglich"):lohnMonatSperrMotiv} onClick={()=>{if((lohnAb[mk]||{}).zu)return;if(lohnMonatZentralZu){toast(lohnMonatSperrMotiv,"err");return;}updateWeek(r.wi,w=>{w.blocks[r.b.block].days[r.b.tag].lo="X";});}}>{tt("LO setzen ✓")}</button></div>))
           :<div className="okrow">{I.check}<span>{tt("Alle Tage des Monats sind LO-freigegeben.")}</span></div>;})()}
     </Sec>
     <div className="hint">{tt("Häkchen „abgerechnet“ = Monats-Abschluss je Mitarbeiter (gespeichert). Fehlende Stundenlöhne unter „Stundenlöhne“ ergänzen.")}</div></>}
@@ -18639,8 +18639,8 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     //  purger autre chose que le futur, il n'aura pas à réinventer la règle.
     // ============================================================
     const stichtag=heuteIso();
-    const planFolgen=austrittSchichten((data&&data.weeks)||[],
-      {name:m&&m.name,maId:m&&m.id,stichtag});
+    const austrittMonate=await austrittMonatsKarte((data&&data.weeks)||[],m,stichtag);const planFolgen=austrittSchichten((data&&data.weeks)||[],
+      {name:m&&m.name,maId:m&&m.id,stichtag,gesperrt:(d)=>austrittMonatGesperrt(austrittMonate,d)});
     // S34 — ET CE QUI RESTE SANS PROMESSE. Une Schicht gardée mais jamais
     // confirmée ne compte pas (Stichtag du 04.08) ; le retrait de la fiche
     // ôte à l'homme le moyen de la confirmer, donc ces heures deviennent
@@ -18704,7 +18704,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
           details:{woche:e.weekTag,block:e.block,tag:e.tag,datum:e.datum,
             baustelle:e.baustelle,funktion:e.funktion,maId:(m&&m.id)||null}}).catch(()=>{});
       }
-      if(planFolgen.entfernen.length)
+      austrittGesperrteMelden(planFolgen.gesperrt,m,toast);if(planFolgen.entfernen.length)
         toast(`${planFolgen.entfernen.length} ${tt("geplante Schicht(en) betroffen")}`,"warn");
       // S34 — le compte des promesses manquantes survit à la boîte : elle
       // disparaît au clic, l'argent qu'elle annonce, non.
@@ -20670,7 +20670,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
       return;
     }
     // S04 — la porte pure décide (bloc au-dessus de `saveIst`), l'écran applique.
-    const meldung=istMeldung({vorher:ist[e.id],plan:{von:e.von,bis:e.bis},ist:{von,bis},datum:dd||e.date||null});   // X18 : le jour de la Schicht, sinon la nuit du changement d heure se compte au tour d horloge
+    const meldung=istMeldung({vorher:ist[e.id],plan:{von:e.von,bis:e.bis},ist:{von,bis},datum:dd||e.date||null});
     if(meldung.neu){
       setIst(p=>({...(p||{}),[e.id]:{von,bis,st,ts:new Date().toISOString(),plan:e.net}}));
       logEreignis({domaene:"durchfuehrung",aktion:"ist_gemeldet",akteur:name,
@@ -22159,3 +22159,204 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
 
 
 // --- Montage assure par src/main.jsx (App deja exporte plus haut) ---
+
+// ============================================================
+//  SIM5 · 22.10.2026 — ABW-X04-LOHNMONAT-LO-SETZEN · LA CLOTURE CENTRALE
+//  DU MOIS, POUR LES ECRANS QUI ECRIVENT UN JOUR SANS PASSER PAR LE
+//  WOCHENPLAN.
+//
+//  POURQUOI CE BLOC EST EN FIN DE FICHIER. Les registres du LAUF 4
+//  portent des milliers de citations `App.jsx:<n>` : une seule ligne
+//  inseree au milieu du monolithe en deplace des milliers. Tout ce qui
+//  s'ajoute vient donc APRES la derniere ligne du fichier, et les
+//  retouches du corps sont des remplacements ligne pour ligne.
+//
+//  CE QUI ETAIT FAUX, mesure a l'ecran par S1-bureau le 22.10 a 08 h 29
+//  (RUN/ist/x04-mois-clos-ecran.json, build index-DDW1eYaE.js, compte
+//  p-rolle-chefin) : sur l'ecran Lohn-Monat ouvert sur « Oktober 2026 »,
+//  un mois que le staging porte CLOS, les boutons « LO setzen ✓ » sont
+//  actifs, sans title ni marque, et un clic reel ECRIT (plan_woche_
+//  schreiben 200) sans aucun toast. Au source, l.16891 ne consultait que
+//  le verrou de la PAIE (`lohnAb[mk].zu`) et jamais la cloture CENTRALE
+//  du mois — celle que le Wochenplan consulte par `monatSperrt` (l.7632)
+//  et que treize autres portes de la maison posent. Les deux partagent le
+//  mot « mois clos » sans etre la meme donnee. C'est la famille « une
+//  garde qui surveille un nom se contourne ».
+//
+//  UNE SEULE GARDE, JAMAIS UNE SECONDE LISTE. L'autorite vit deja dans
+//  `src/lib/bugs947/monatsgarde.js` (`ersterGesperrterMonat`), lue par le
+//  Wochenplan et par WhatsAppExport (l.12836). Ce hook n'en est que la
+//  lecture React : il ne decide rien, il ne tient aucune seconde liste de
+//  mois clos.
+//
+//  POURQUOI UN ETAT ET PAS UN `await` DANS LE GESTE — la raison du
+//  Wochenplan, mot pour mot : le geste doit pouvoir DIRE son refus avant
+//  le clic (bouton desactive, title qui porte le motif), ce qu'une lecture
+//  asynchrone posee dans le `onClick` ne permet pas. La question est donc
+//  posee une fois par mois affiche, et le refus se lit synchroniquement au
+//  moment du geste.
+//
+//  ET ON NE REFUSE JAMAIS SUR UNE IGNORANCE : tant que la reponse n'est
+//  pas revenue, la carte est vide et rien n'est bloque — `ersterGesperrter
+//  Monat` avale deja la lecture qui jette. Le verrou de la paie reste
+//  derriere, intact : la Lohnbuchhaltung qui libere un mois OUVERT doit
+//  continuer a pouvoir, c'est la « Kernaufgabe » que la section nomme.
+// ============================================================
+function useZentraleMonatssperre(monate){
+  const schluessel=[...new Set((Array.isArray(monate)?monate:[monate]).filter(Boolean).map(String))].sort().join("|");
+  const[zu,setZu]=useState({});
+  useEffect(()=>{let abgebrochen=false;
+    (async()=>{
+      const stand={};
+      for(const m of (schluessel?schluessel.split("|"):[])){
+        const geschlossen=await ersterGesperrterMonat([m],(k)=>abschlussRepository.istGeschlossen(k));
+        stand[m]=(geschlossen===m);
+      }
+      if(!abgebrochen)setZu(stand);
+    })();
+    return()=>{abgebrochen=true;};
+  },[schluessel]);
+  return zu;
+}
+
+/** LE MOT du refus, et il n'y en a qu'un : celui du Wochenplan
+ *  (`monatSperrt`, l.7634). Il NOMME le mois en toutes lettres — jamais sa
+ *  cle brute. Tout geste de la coque qui refuse un mois clos passe par
+ *  ici : une seule autorite de mot pour un seul fait (n'326). */
+function monatsSperrSatz(mk){
+  return`${monthLabel(mk)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`;
+}
+
+/** Le jugement d'un jour ou d'un mois affiche, pour un geste qui tient la
+ *  carte rendue par `useZentraleMonatssperre`. Rend "" quand rien ne s'y
+ *  oppose — et "" se lit « pas de motif », jamais « clos ». */
+function zentralesMonatsUrteil(mk,zu){
+  return(mk&&zu&&zu[mk])?monatsSperrSatz(mk):"";
+}
+
+// ============================================================
+//  SIM5 · 22.10.2026 — X04, VOLET « UNE AUTRE SEMAINE EST AUSSI UN MOIS ».
+//
+//  La carte de `useZentraleMonatssperre` ne porte que les mois d'UNE
+//  semaine : celle qu'un ecran affiche. Trois ecritures du domaine
+//  materiel visent `v.wi`, c'est-a-dire N'IMPORTE QUELLE semaine
+//  (App.jsx:15444, 15796 et la suppression de position de la bande des
+//  stornos). Pour elles, la cloture se lit par un `await` franc, comme
+//  `delB` le fait au geste C — et ces trois sites le permettent : l'une
+//  est deja `async`, les deux autres sont des rappels dont personne ne lit
+//  le retour.
+//
+//  LE MOIS SE LIT DANS LE PLAN, PAS DANS L'OBJET TRANSMIS. L'objet `v`
+//  arrive de deux sources (MaterialVerfolgung.jsx:1661 : un
+//  `vorschlagAktion.aktion` ou un `geplanteAusgabe`), et seule la seconde
+//  porte a coup sur un `dateIso`. Se fier a un champ qui peut manquer,
+//  c'est se fier a une garde qui s'evapore. On part donc de la semaine de
+//  la reference, puis du `tag` de la position elle-meme — et c'est aussi
+//  plus juste, puisque la position a pu bouger entre l'affichage et le
+//  clic (ce que ces portes verifient deja par le nom).
+// ============================================================
+/** Le mois de la position de materiel que designe une reference (wi,bi,mi),
+ *  lu dans LE PLAN. Rend "" sur toute reference illisible : on ne refuse
+ *  jamais un geste ordinaire sur une ignorance. */
+function matMonatVonRef(weeks,wi,bi,mi){
+  const w=Array.isArray(weeks)?weeks[wi]:null;
+  const b=w&&Array.isArray(w.blocks)?w.blocks[bi]:null;
+  const z=b&&Array.isArray(b.mat)?b.mat[mi]:null;
+  const dd=(w&&w.monday&&z)?dayDate(w.monday,z.tag??0):null;
+  return dd?monthKey(dd):"";
+}
+
+/** La porte d'un geste qui touche une semaine QUELCONQUE : elle demande la
+ *  cloture centrale a l'autorite unique de la maison et rend le MOTIF du
+ *  refus, "" quand rien ne s'y oppose. Une lecture qui jette ne ferme rien
+ *  (`ersterGesperrterMonat` l'avale deja). */
+async function zentralerMonatsStopp(mk){
+  if(!mk)return"";
+  const zu=await ersterGesperrterMonat([mk],(k)=>abschlussRepository.istGeschlossen(k));
+  return zu===mk?monatsSperrSatz(mk):"";
+}
+
+// ============================================================
+//  SIM5 · 22.10.2026 — X04, VOLET AUSTRITT : UN DEPART S'ENREGISTRE
+//  TOUJOURS, MAIS IL NE VIDE PLUS LES CASES D'UN MOIS CLOS.
+//
+//  LA RAISON ECRITE ETAIT UNE DEDUCTION, PAS UN FAIT. Le fichier portait
+//  sa propre justification a l.18636 : « LE MOIS CLOS N'A PAS BESOIN DE
+//  GARDE ICI, et c'est une raison, pas un oubli : seules les cases
+//  STRICTEMENT APRES le jour du depart sont videes, et un Monatsabschluss
+//  ne ferme que des mois passes. » Le raisonnement se tient sur le
+//  calendrier ; la cloture, elle, est une DONNEE que quelqu'un pose. Dans
+//  le monde de SIM5, T0 est le 22.10.2026 et OCTOBRE 2026 est CLOS : les
+//  cases du 23 au 31 octobre sont a la fois strictement apres le jour du
+//  depart ET dans un mois clos. Un candidat deduit n'est pas un fait —
+//  lecon deja payee par ce lot une fois (retractation LagerAbgleich).
+//
+//  CE QUI EST REFUSE, ET CE QUI NE L'EST PAS (CONSIGNES-SIM5 §0 bis,
+//  22.10 14 h 45, point 6) : le depart RESTE enregistrable, c'est un fait
+//  de personne et pas une retouche de plan. Ce qui est refuse, c'est le
+//  VIDAGE des cellules d'un mois clos : elles restent telles quelles, les
+//  cellules des mois ouverts se vident, et l'ecran DIT lesquelles il a
+//  gardees et pourquoi. Rien du retrait de la fiche n'est touche ici.
+//
+//  LA PORTE ETAIT DEJA PRETE, ET C'EST LA MOITIE DE L'HISTOIRE.
+//  `austrittSchichten` (einsatzsteuerung/logic.js) accepte un juge
+//  `gesperrt = () => false` et range les cases jugees closes dans une
+//  TROISIEME liste. Meme motif qu'au geste F : une garde juste que
+//  personne n'alimente ne garde rien. Le defaut inerte faisait que la
+//  porte se comportait exactement comme avant tant que l'hote se taisait.
+//
+//  LE JUGE EST SYNCHRONE, DONC LA CARTE SE LIT AVANT — ET AVANT LA BOITE.
+//  La boite annonce `planFolgen.entfernen.length` avant le clic : une
+//  boite qui promet cinq cases pour n'en vider que trois serait un
+//  mensonge signe d'un mot tape a la main. La carte est donc demandee
+//  avant, et le compte de la boite redevient vrai tout seul.
+//
+//  AUCUN MOT NEUF. `src/i18n.auto.js` est hors du perimetre d'O1, et une
+//  phrase allemande sans ses cinq traductions est un demi-ecran. Le
+//  rapport ne compose donc QUE des unites deja traduites — le compte par
+//  « geplante Schicht(en) betroffen », le motif par `monatsSperrSatz`.
+//  Une phrase dediee (« ... behalten ») serait plus claire : elle est
+//  routee, pas improvisee.
+// ============================================================
+/** La carte des mois clos que touche un depart. On demande d'abord a la
+ *  porte PURE, sans juge, quelles cases elle VIDERAIT ; on ne lit la
+ *  cloture que pour les mois de celles-la. Deux passes sur le plan, et
+ *  c'est voulu : la porte reste pure, et la boite ne promet que ce qui
+ *  partira vraiment. */
+async function austrittMonatsKarte(weeks,m,stichtag){
+  const kandidaten=austrittSchichten(weeks||[],{name:m&&m.name,maId:m&&m.id,stichtag}).entfernen;
+  const karte={};
+  for(const mk of[...new Set(kandidaten.map(e=>String((e&&e.datum)||"").slice(0,7)).filter(Boolean))]){
+    const zu=await ersterGesperrterMonat([mk],(k)=>abschlussRepository.istGeschlossen(k));
+    if(zu===mk)karte[mk]=true;
+  }
+  return karte;
+}
+
+/** Le juge que l'ecran passe a la porte : ce jour tombe-t-il dans un mois
+ *  clos ? Le mois se lit dans le `datum` que LA PORTE a calcule — jamais
+ *  recalcule ici, sinon ce serait une seconde verite de calendrier (la
+ *  faute que le geste E a ecartee pour le materiel). Carte vide = rien de
+ *  clos : on ne refuse pas un depart sur une ignorance. */
+function austrittMonatGesperrt(karte,isoTag){
+  const mk=String(isoTag||"").slice(0,7);
+  return!!(mk&&karte&&karte[mk]);
+}
+
+/** CE QUE LE DEPART N'A PAS EMPORTE, DIT A L'ECRAN ET AU VERLAUF. L'ecran
+ *  nomme combien de cases sont restees et POURQUOI, en toutes lettres et
+ *  par la maison unique du mot ; le Verlauf porte UNE LIGNE PAR CASE
+ *  gardee — le motif S33 (« une case, une ligne de Verlauf »), applique a
+ *  l'inverse du vidage. Rien a dire ne dit rien : un rapport a zero
+ *  serait du bruit, comme les deux toasts voisins le posent deja. */
+function austrittGesperrteMelden(gesperrt,m,toast){
+  const liste=Array.isArray(gesperrt)?gesperrt:[];
+  if(!liste.length)return;
+  const monate=[...new Set(liste.map(e=>String((e&&e.datum)||"").slice(0,7)).filter(Boolean))].sort();
+  if(toast)toast(`${liste.length} ${tt("geplante Schicht(en) betroffen")} — ${monate.map(monatsSperrSatz).join(" · ")}`,"warn");
+  for(const e of liste)
+    logEreignis({domaene:"plan",aktion:"aus_schicht_behalten",ref:e.weekTag,
+      vorher:e.name,nachher:e.name,grund:monatsSperrSatz(String((e&&e.datum)||"").slice(0,7)),
+      details:{woche:e.weekTag,block:e.block,tag:e.tag,datum:e.datum,
+        baustelle:e.baustelle,funktion:e.funktion,maId:(m&&m.id)||null}}).catch(()=>{});
+}
