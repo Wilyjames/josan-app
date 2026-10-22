@@ -342,3 +342,18 @@ octets vérifiés sur les deux mondes ; puis seulement `20261022000500`. Rien
 ne bouge avant son mot. **Leçon : un ordre de déploiement relayé se relit
 contre l'état de la base cible, pas contre l'état du monde où le correctif a
 été essayé.**
+
+**22.10, 06 h 05 — Wilfrid a approuvé l'ordre corrigé directement chez « CPU
+prod », et m'a dit « teste toi-même ».** Ses mots chez elle : « Oui : pose
+20261021234500 puis 20261021235000 en production, puis enchaîne le worktree,
+la suite, le build, deploy:beide, la preuve des octets servis, et enfin
+20261022000500 aux deux mondes. » Sha : 7879a7eff. **La relecture de la
+coordination** (le test demandé) : le client change une seule ligne
+(`app_state` → `app_state_signal` dans le canal), 000500 refuse de partir si le
+signal n'est pas publié, 235000 vérifie qu'il ne reste qu'une policy. **Un
+point pouvait murer la production** : le déclencheur lit `new.version` — si
+`app_state` de production n'avait pas cette colonne, chaque écriture
+d'`app_state` serait annulée. Demandé avant la pose : deux lectures de schéma
+(colonnes `key`/`version`, fonction `app_state_lesbar(text)`) ; après la pose,
+la preuve sans écriture de test : des lignes récentes dans `app_state_signal`
+une minute plus tard, sinon retrait immédiat du déclencheur.
