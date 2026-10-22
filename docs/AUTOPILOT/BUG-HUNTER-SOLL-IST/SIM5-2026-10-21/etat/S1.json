@@ -13,7 +13,7 @@
     "p-rolle-einsatzleiter": "S1-planung (sim5/kap-06-planung)",
     "p-sim5-m01..m05": "S1-ma (sim5/kap-ma)"
   },
-  "maj_le": "2026-10-22T19:45:00+02:00",
+  "maj_le": "2026-10-22T18:04:46.837757+00:00",
   "passe_22-10-14h35_semis_urlaub_krankmeldung_pour_lohn": {
     "recue_comme": "Nouvelle priorite relayee (ordre de Wilfrid, 22.10 14h30) : 'insister dans les tests sur les Urlaub, absences et leur impact dans le Lohn -- cree des semis qui testent cela'. Deux semis demandes : conge de M03 (10.11.2026, fixture INC-B-LEAVE) et Krankmeldung de M04 (11.11.2026, fixture INC-B-SICK), gestes chefin/teamleiter/verwaltung selon ce que l'ecran offre, la part salarie en DELEGUE_MA.",
     "chemin_choisi": "Chapitre 9 (S043-equivalent) : Verwaltung -> /antr -> Telefonisch gemeldet -> Abwesenheit erfassen, PUIS decision chefin (Genehmigen/Bestaetigen) -- ENTIEREMENT dans mes trois comptes, aucun compte p-sim5-m0X requis pour ce chemin. La part auto-service (S038, M03 depose SA PROPRE demande par son compte) reste DELEGUEE a S1-ma en parallele (DEMANDES-MA.jsonl + amendement notant le risque de doublon/garde-fou n36, pas un echec si ca arrive) : chemin d'entree DISTINCT, teste un autre Soll.",
@@ -206,5 +206,7 @@
       "script_pret": "scripts/sim5/couverture-wortlaut-bureau.mjs (toutes les fonctions deja ecrites et verifiees syntaxiquement ; ligne unbestaetigtBoardTest commentee, a decommenter seulement apres confirmation du train 2)."
     },
     "3_unbestaetigtboard_ajoute_a_la_reprise": "Fonction unbestaetigtBoardTest() ecrite dans couverture-wortlaut-bureau.mjs (route/ankers a confirmer a l'ecran, pas devines a l'avance) : erfassen -> validieren, PUIS un second validieren sur le MEME retour doit maintenant dire 'nicht mehr offen' au lieu de se taire (correctif du train 2). Appel laisse COMMENTE dans le script tant que le train 2 n'est pas confirme servi dans COORDINATION.md — a decommenter alors, pas avant (sinon le test sort FAILED a tort sur un correctif pas encore pose)."
-  }
+  },
+  "build_attendu_apres_signal": "index-Bm9QYjqY.js",
+  "note_22-10-22h10": "coordinateur cloud confirme build_servi attendu sur les deux mondes (index-Bm9QYjqY.js, 9fc703d83 pose) ; staging 200 mais migration 130000 pas posee -> /plan pend encore ; STAGING PRET sera ecrit par la coordination seule ; aucune connexion de ma part, ordre S028 puis S034 inchange"
 }

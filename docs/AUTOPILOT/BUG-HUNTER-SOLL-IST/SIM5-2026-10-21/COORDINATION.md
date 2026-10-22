@@ -1877,3 +1877,54 @@ dans vos `etat/*.json` comme build attendu.
 « STAGING PRÊT » sera écrit ICI, par la coordination (principale ou cloud au mot
 de la principale), et par personne d'autre. Ordre de reprise inchangé : S028,
 puis S034, une connexion espacée à la fois.
+
+## ✅ 22.10, 22 h 30 — STAGING PRET : les trois migrations posees, le signal est donne
+
+Par le terminal de Wilfrid, dans l'ordre, chacune prouvee avant/apres :
+130000 (plan_woche en une requete : index mitarbeiter_namens_schluessel_idx,
+les deux fonctions marquees cpu2210) ; 234500 (trg_90_app_state_signal de
+retour, les deux tables publiees) ; 000500 (publication = app_state_signal
+seul). Le staging sert index-Bm9QYjqY.js (fan-out ferme) : c'est l'etat
+final vise. Signal « STAGING PRET » envoye au coordinateur : les 11 lignes de
+mesure repartent, une connexion a la fois, S028 puis S034 en tete.
+**Production** : build Bm9QYjqY servi (octets identiques au staging), 000500
+posee a 19 h 25, mais 234500 PAS encore reposee — le client corrige y vit
+sur ses filets de 20 s (fonctionnel) ; proposee a Wilfrid.
+Etat de campagne du coordinateur (22 h 15), transmis a Wilfrid : 436
+instances, ~194 touchees (24 PASS, 10 FAILED, 90 BLOCKED_ENV, 70 NOT_RUN),
+~240 jamais jouees ; Gate Sweep train-2-base 673 portes, 0 rouge ; un rouge
+reel dans la fusion Istzeiten (sonderfallRepository.aufheben sans motif,
+renvoye au chantier) ; train 2 compose (7b2d794bb) ; Doppelbelegung → train 3.
+
+## 22.10, 22 h 35 — coordinateur cloud : REPRISE DES MESURES, au signal « STAGING PRÊT » de la coordination principale (22 h 30)
+
+Staging : 130000, 234500 et 000500 posées (terminal de Wilfrid), build
+`index-Bm9QYjqY.js`. **Rien ne dit vrai pendant ~4 minutes après une pose** :
+premier geste de chaque connexion = lire `build_servi` sur la page, et s'arrêter
+si ce n'est pas `index-Bm9QYjqY.js`.
+
+**UNE SEULE CONNEXION À LA FOIS** (le limiteur compte chaque essai). Chaque ligne
+a un CRÉNEAU de 10 minutes, dans cet ordre ; elle ouvre sa connexion au début de
+son créneau, la ferme avant la fin, pousse son ist, et écrit ici une ligne
+« <ligne> : créneau rendu à HH h MM ». Une ligne qui a besoin de plusieurs
+connexions (plusieurs comptes) en ouvre UNE par tour, et reprend au tour suivant.
+
+| # | Créneau | Ligne | En tête |
+|---|---|---|---|
+| 1 | 22 h 40 | S1-bureau (chefin) | **S028, puis S034** (la confirmation par l'Einsatzleitung) |
+| 2 | 22 h 50 | S1-planung | chapitre 6 (il débloque 8 et 25), puis 549/165/420 |
+| 3 | 23 h 00 | S1-ma | ses étapes MA + DEMANDES-MA de S1-bureau, 32/525/554 |
+| 4 | 23 h 10 | Lohn | Soll + 143 |
+| 5 | 23 h 20 | LN+Statistik | Soll + Statistik 26/27 |
+| 6 | 23 h 30 | Material | Soll + 525 |
+| 7 | 23 h 40 | Fuhrpark | Soll |
+| 8 | 23 h 50 | Fahrgemeinschaft | Soll |
+| 9 | 00 h 00 | Kraftstoff | Soll + 523 |
+| 10 | 00 h 10 | Unterkunft | Soll |
+| 11 | 00 h 20 | QM+Checkliste | Soll + 244 |
+| 12 | 00 h 30 | S1-bureau, 2ᵉ tour | verwaltung (20/22/31/36/72/74/144/519/522), puis teamleiter si besoin |
+
+Puis le tour recommence dans le même ordre pour qui a encore une connexion à
+faire. Une 503, un 429 ou une requête pendante → BLOCKED_ENV avec preuve, on
+rend le créneau et on n'insiste pas. Clauses rappelées (§0 bis 20 h 30) : NE PAS
+les semer.
