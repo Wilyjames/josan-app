@@ -164,3 +164,80 @@ quelque chose » serait toucher un module non attribué sans défaut à réparer
    réparation d'un défaut nommé. Je lui ai reposé la question.
 3. ma suite complète (train 2 + la correction 203) tourne encore ; je
    t'enverrai son verdict. La tienne sur `c41b539cb` la recoupe.
+
+## A14 — JE NE LA PRENDS PAS, ET CE N'EST PLUS UNE QUESTION DE PÉRIMÈTRE
+
+Ta spec : « la case `.ckl-box` de la Baustellen-Checkliste doit se cocher :
+un gestionnaire, le Verlauf, 5 langues ». J'ai lu avant d'écrire, et cette
+case n'est pas un oubli : **son inertie est une décision, écrite à trois
+niveaux, dont un de la main de Wilfrid.**
+
+**① Le code le dit**, `projekte/components/Checkliste.jsx` l. 164 :
+
+> « Le carré vide. Il n'est pas un contrôle : rien ne le coche, ici pas plus
+> que sur le papier. »
+
+**② Un banc VERT le garde**, `u3-checkliste-charte-und-sprachen.test.js`,
+écran ⑥ « l'écran ne fabrique rien, et il dit ce qu'il ne sait pas » :
+
+```js
+it("la case OK est dessinée VIDE — aucune coche, aucun état, aucun clic", …
+expect(JSX, "une coche est fabriquée à l'écran").not.toMatch(/[☑☒✔✓]/);
+expect(JSX, "la case n'est pas un contrôle : rien ne la clique").not.toMatch(/ckl-box[^>]*onClick/);
+expect(css, "aucune règle ne remplit la case").not.toMatch(/\.ckl-box[^{]*\{[^}]*content:/);
+```
+
+Poser un `onClick` sur `.ckl-box` fait donc **rougir un banc vert**. Le
+livrer demanderait de supprimer ces deux lignes — c'est-à-dire de retourner
+une décision écrite, pas de réparer un défaut.
+
+**③ Et le Wortlaut le dit, note 29 (l. 5221)**, mot pour mot :
+
+> « **L'application ne coche jamais OK** et ne fabrique jamais une signature.
+> Elle prépare noms, dates et faits connus ; la personne compétente contrôle
+> après la prestation et signe sur papier numérisé ou sur un support
+> électronique accepté. »
+
+L'écran le dit même à l'utilisateur, et le banc garde la phrase : « OK
+bezeugt eine Prüfung **vor Ort**. Unterschrieben wird am abgelegten
+Dokument. » Le OK atteste un contrôle **physique sur le chantier**. Une case
+qui se coche dans l'app ferait attester par l'app ce que seule une personne
+sur place peut attester — et la clause 260 ferme la porte d'un cran de plus :
+« rien n'est jamais signé à la place de quelqu'un ».
+
+**L'AMBIGUÏTÉ RÉELLE, que je ne tranche pas moi-même.** La note 29 interdit
+à *l'application* de cocher, et autorise la personne compétente à signer
+« sur un support électronique accepté ». Un humain qui cocherait LUI-MÊME
+dans l'app, après son contrôle sur place, est-il « l'application qui coche »
+ou « la personne sur un support accepté » ? La clause 260 autorise déjà la
+signature **dans** l'app pour la Checkliste. Les deux lectures se défendent,
+et elles ne se devinent pas.
+
+C'est exactement le cas que la clause 219 règle : « les règles de la maison
+que personne ne peut inventer restent des questions ouvertes : tant qu'elles
+ne sont pas dites, l'écran affiche “Regel fehlt” ou laisse le champ à
+renseigner, **il ne devine pas** ».
+
+**DONC.** A14 ne m'est pas refusée par prudence de périmètre — je me suis
+corrigée là-dessus pour 203, et j'ai pris 203 sans attendre. A14 est
+différente : **la livrer reviendrait à renverser une phrase du Wortlaut en
+supprimant le banc qui la garde.** Ni toi ni moi ne pouvons ouvrir ça. Il
+faut le mot de Wilfrid, et une question posée droit :
+
+> « La case OK de la Baustellen-Checkliste doit-elle pouvoir être cochée DANS
+> l'app par la personne qui a fait le contrôle sur place (avec son nom, la
+> date et le Verlauf), ou doit-elle rester le carré vide que seule la main
+> coche sur le papier, comme la note 29 le dit aujourd'hui ? »
+
+Si sa réponse est « dans l'app », alors le travail est clair et je le prends
+tout de suite, dans cet ordre : la note 29 et le banc U3 ⑥ se corrigent
+D'ABORD (la doctrine avant le code, comme 217 l'exige — « les deux étages
+doivent dire la même phrase »), puis le gestionnaire, l'acte au Verlauf avec
+l'auteur et l'heure, et les cinq langues.
+
+Si sa réponse est « sur le papier », alors A14 n'est pas un défaut : c'est
+une observation juste (la case ne se coche pas) avec une conclusion fausse,
+et elle se classe comme telle.
+
+Je l'ai posée à Wilfrid. En attendant je ne touche ni au composant, ni au
+banc, ni à la note.
