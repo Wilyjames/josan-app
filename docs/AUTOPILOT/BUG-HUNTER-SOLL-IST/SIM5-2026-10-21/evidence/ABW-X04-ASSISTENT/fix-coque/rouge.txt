@@ -1,0 +1,63 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/__tests__/sim5-x04-die-tueren-des-assistenten-bekommen-ihren-monat.test.js (9 tests | 2 failed) 18ms
+       × chaque montage de `planSchreiben` donne la lecture du mois 3ms
+       × chaque montage de `planZuruecknehmen` la donne aussi 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/sim5-x04-die-tueren-des-assistenten-bekommen-ihren-monat.test.js > SIM5 · X04/assistant — les deux portes du plan reçoivent leur mois > ③ LES QUATRE montages passent la clef — pas trois > chaque montage de `planSchreiben` donne la lecture du mois
+AssertionError: expected 'weeks:()=>data.weeks,anzeige:()=>wi,s…' to match /istGeschlossen:\s*mk=>abschlussReposi…/
+
+- Expected:
+/istGeschlossen:\s*mk=>abschlussRepository\.istGeschlossen\(mk\)/
+
++ Received:
+"weeks:()=>data.weeks,anzeige:()=>wi,stammdaten:()=>data.stammdaten,
+              darf:planTuerDarf,updateWeek:props.updateWeek,logEreignis,sende:(n)=>notificationsRepository.sende(n)}),
+
+
+
+            planZuruecknehmen:planZuruecknehmenTuer({weeks:()=>data.weeks,updateWeek:props.updateWeek,logEreignis,
+              sende:(n)=>notificationsRepository.sende(n)}),
+            veilleSetzen:({text,ar"
+
+ ❯ src/__tests__/sim5-x04-die-tueren-des-assistenten-bekommen-ihren-monat.test.js:101:26
+     99|     it("chaque montage de `planSchreiben` donne la lecture du mois", (…
+    100|       for (const m of MONTAGES_SCHREIBEN) {
+    101|         expect(objet(m)).toMatch(/istGeschlossen:\s*mk=>abschlussRepos…
+       |                          ^
+    102|       }
+    103|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/__tests__/sim5-x04-die-tueren-des-assistenten-bekommen-ihren-monat.test.js > SIM5 · X04/assistant — les deux portes du plan reçoivent leur mois > ③ LES QUATRE montages passent la clef — pas trois > chaque montage de `planZuruecknehmen` la donne aussi
+AssertionError: expected 'weeks:()=>data.weeks,updateWeek:props…' to match /istGeschlossen:\s*mk=>abschlussReposi…/
+
+- Expected:
+/istGeschlossen:\s*mk=>abschlussRepository\.istGeschlossen\(mk\)/
+
++ Received:
+"weeks:()=>data.weeks,updateWeek:props.updateWeek,logEreignis,
+              sende:(n)=>notificationsRepository.sende(n)}),
+            veilleSetzen:({text,art,ziel}={})=>{const w=wacheNeu({text,art,ziel,sprache:LANG});if(!w)return {ok:false,refus:\"ohne_art\"};const l=wacheMerken(smartSpeicher(),w);return l?{ok:true,wache:w.id}:{ok:false,refus:\"speicher_stumm\"};},
+            ketteStarten:({kette,pe"
+
+ ❯ src/__tests__/sim5-x04-die-tueren-des-assistenten-bekommen-ihren-monat.test.js:106:26
+    104|     it("chaque montage de `planZuruecknehmen` la donne aussi", () => {
+    105|       for (const m of MONTAGES_ZURUECK) {
+    106|         expect(objet(m)).toMatch(/istGeschlossen:\s*mk=>abschlussRepos…
+       |                          ^
+    107|       }
+    108|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 passed (9)
+   Start at  15:42:06
+   Duration  9.38s (transform 6.95s, setup 8.61s, import 305ms, tests 18ms, environment 0ms)
+

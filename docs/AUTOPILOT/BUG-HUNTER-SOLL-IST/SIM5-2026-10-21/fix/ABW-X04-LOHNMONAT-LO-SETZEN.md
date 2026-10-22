@@ -546,3 +546,81 @@ blanc.
 ## Commit
 
 Branche `sim5/korrektur-o1`.
+
+---
+
+## Geste F — les deux portes de l'assistant reçoivent leur mois (et une rétractation)
+
+### La moitié qui manquait à la moitié de la coordination
+
+Mon recensement avait routé à O2 les deux portes du plan de Josan —
+`planSchreibenTuer` écrit une personne sur une Schicht, `planZuruecknehmenTuer`
+vide la cellule — montées dans `App.jsx` mais vivant dans `src/lib`, donc hors
+de mon périmètre. **La coordination cloud l'a pris et corrigé** (`aefc7ae4d`,
+`fix/ABW-X04-ASSISTENT.md`) : les deux refusent désormais un mois clos, par la
+**même** autorité que la coque (`ersterGesperrterMonat`) et avec le **même** mot
+que `App.jsx:7634`. Convergence complète, sans nous être parlé.
+
+**Mais sa moitié ne gardait rien sans la mienne.** Les deux portes lisent
+`h.istGeschlossen` — ce que l'**hôte** leur passe au montage. Or
+`ersterGesperrterMonat` commence par
+`if (typeof istGeschlossen !== "function") return ""`. Sans cette clef dans
+l'objet de montage, **la garde neuve rend toujours « rien ne s'y oppose », et la
+porte écrit dans un mois clos comme avant.** C'est le pendant exact du blanc
+`BLANC-O1-01` (« une autorité juste que personne n'appelle ne cloisonne rien »),
+dans l'autre sens : une garde juste que personne n'**alimente** ne garde rien.
+
+Le bloc ① du banc **joue cette nécessité pour de vrai** sur le vrai
+`ersterGesperrterMonat` : avec une fonction, le mois clos est trouvé ; avec
+`undefined` ou `null`, il ne l'est pas. Ce n'est pas une question de style, c'est
+la raison d'être de la ligne.
+
+**QUATRE montages, pas deux.** L'assistant est monté **deux fois** dans
+`App.jsx` — une fois dans le corps, une fois dans le tiroir Josan — donc deux
+portes × deux montages = **quatre** objets d'hôte, et il suffit d'en oublier un
+pour que le chemin par l'autre reste ouvert. Le bloc ③ les compte et les exige
+tous les quatre.
+
+**J'ai fondu `origin/sim5-koordinateur`** (merge propre, sans conflit, il
+n'apporte que ce lot) pour que le couple hôte + porte soit vrai **ensemble** dans
+mon arbre : sans cela, mon banc n'aurait mesuré qu'une forme, et mon vert aurait
+été un vert de façade.
+
+| @@ | ligne | ce qui change |
+|---|---|---|
+| `-6012 +6012` | `App.jsx:6012` | montage 1, `planSchreiben` reçoit la lecture du mois |
+| `-6017 +6017` | `App.jsx:6017` | montage 1, `planZuruecknehmen` |
+| `-6196 +6196` | `App.jsx:6196` | montage 2 (tiroir Josan), `planSchreiben` |
+| `-6198 +6198` | `App.jsx:6198` | montage 2, `planZuruecknehmen` |
+
+**Quatre remplacements 1:1, zéro ligne ajoutée** : 22 277 avant comme après.
+
+- **Rouge** (`evidence/ABW-X04-ASSISTENT/fix-coque/rouge.txt`) : **2 rouges /
+  7 verts** — les deux sur les montages ; les sept verts sont la nécessité jouée
+  pour de vrai et la présence de la moitié `src/lib`.
+- **Vert** (`.../fix-coque/vert.txt`) : **483 verts / 25 fichiers** — mon banc
+  **et tous ceux de `src/lib/assistent/__tests__`**, dont celui de la
+  coordination : les deux moitiés sont vertes ensemble.
+- **Voisins, registres d'ancres, Gate Sweep, et le banc bau7**
+  (`.../fix-coque/voisins-et-gardes.txt`) : **13 fichiers, 225 verts, 0 rouge**.
+- **Gate Sweep, le moteur** : **4206 verts · rot: 0** — inchangé, sixième fois.
+
+### Et une rétractation : mon routage `LagerAbgleich` était FAUX
+
+La coordination m'a aussi écrit que `LagerAbgleich` n'était **pas** un écart.
+**J'ai lu la source, et c'est elle qui a raison.**
+`src/modules/material/components/LagerAbgleich.jsx:60-72` lit
+`abschlussRepository.istGeschlossen` pour **chaque** mois touché, écarte les
+lignes d'un mois clos **une par une** (`gesperrt += 1; continue;`), et son repli
+quand la lecture jette est `zu[m] = true` — **un état de clôture illisible compte
+comme clos.** C'est plus prudent que la coque, qui ne refuse jamais sur une
+ignorance. Le fichier le dit même en clair dans son commentaire.
+
+**Mon recensement l'avait classé « ne consulte aucune clôture » en le DÉDUISANT
+de son montage** (`App.jsx:15675` lui passe `updateWeek` et `data.weeks`) —
+**sans ouvrir le fichier.** C'est exactement ce que l'ordre du jour de la
+campagne combat : un candidat déduit n'est pas un écart. La faute est à moi, pas
+à l'instrument. Le routage est **retiré** de la file d'O6 et remplacé par une
+rétractation nommée dans `ROUTAGE.jsonl`, pour que personne ne travaille sur un
+faux. Les trois autres routages du même recensement (O2, `MaterialMaBereich:473`,
+O5) ont été vérifiés à la source, eux.
