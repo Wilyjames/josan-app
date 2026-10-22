@@ -43,6 +43,11 @@
     ],
     "conclusion": "ZERO candidat d'ecart reel dans cette liste -- chaque echec navigateur se classe BLOCKED_ENV avec une cause environnementale nommee et, pour la plupart, deja confirmee independamment par la coordination et/ou une autre ligne (S1-bureau, S1-ma). La seule entree qui n'est PAS environnementale (dokumentRegel, refus de permission) n'est pas non plus un ecart produit : c'est un refus du harnais d'automatisation lui-meme, categorie distincte, deja traite separement (dokumentRegel_S028_TOUJOURS_BLOQUE)."
   },
+  "CRENEAU_14_00h50_SAP-Nr_Share-ID_PREPARATION": {
+    "recu": "Coordinateur cloud, creneau 14 ajoute a 00h50 (COORDINATION.md 00h00) : poser SAP-Nr. et Share-ID (colonnes 11-12 du jour) sur une Schicht KW45 ou un MA de S1-ma (p-sim5-m0X) est PLANIFIE (nom pose, pas juste une fonction), relever apres rechargement, noter Baustelle/jour/MA + les deux valeurs pour S1-ma (creneau 15).",
+    "risque_identifie_avant_le_creneau": "Verifie par lecture (DEMANDES-MA.jsonl, etat/S1-MA.json sur sim5/kap-ma, COORDINATION.md) : AUCUNE preuve qu'un p-sim5-m0X soit actuellement NOMME (gemeldet) sur une Schicht quelconque -- la porte qualification (dokumentRegel=auch_fehlend) a refuse tous les noms tentes jusqu'ici (mes propres essais A/B, et S028 reste non pose meme sous chefin/S1-bureau d'apres COORDINATION.md 19h52 : 'acces chefin a ce screen pas encore verifie'). Si dokumentRegel n'est TOUJOURS PAS pose au moment du creneau 14, aucune Schicht nommee n'existera -- le geste demande sera IMPOSSIBLE tel quel.",
+    "plan_pour_le_creneau": "1) Verifier d'abord (lecture Wochenplan, sans ecriture) si une Schicht KW45 porte desormais un nom p-sim5-m0X (dokumentRegel a pu etre pose entretemps par un autre tour). 2) Si OUI : poser SAP-Nr.+Share-ID sur cette Schicht precise, relever apres rechargement, noter Baustelle/jour/MA/valeurs. 3) Si NON : NE PAS inventer une Schicht nommee -- documenter le blocage exact (dependance a dokumentRegel toujours non posee) et rendre le creneau avec cette preuve, comme la regle campagne l'exige (jamais de valeur inventee, loi du 15.10)."
+  },
   "ORDRE_DE_REPRISE_APRES_S028": {
     "demande": "Coordinateur cloud 19h45 : ecrire l'ordre de reprise du chapitre apres S028.",
     "ordre": [
