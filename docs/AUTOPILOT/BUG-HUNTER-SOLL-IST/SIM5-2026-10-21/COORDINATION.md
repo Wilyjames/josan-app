@@ -1680,3 +1680,18 @@ aucun chemin d'import vers le fan-out). `sim5/integration` = `d7367e253`.
 | Istzeiten | fusion refusée par ses permissions → faite par le coordinateur (`a1bd0df5d` = train-2-base + feature-istzeiten-zentral, propre) ; bancs en cours ; départ au seul mot de Wilfrid | sim5/train-2-istzeiten |
 | Coordinateur cloud | voisins élargis sur 9fc703d83 ; conf2 v3 voisins ; bancs Istzeiten ; composition du train 2 | sim5-koordinateur, sim5/integration |
 | 11 lignes de mesure | toujours AUCUNE connexion avant « STAGING PRÊT » ; 36 clauses rappelées (§0 bis 20 h 30) ; seuls les 24 trous réels restent à semer | leurs kap-* |
+
+## 22.10, 20 h 45 — CORRECTION de 20 h 20 : le fan-out est INNOCENT, r26 est instable dans l'environnement de la coordination
+
+Second A/B, en alternance dans le meme worktree : cb164e08d -> r26 2/5
+ROUGES ; 9fc703d83 -> 5/5 VERTS (38 s). Le premier A/B disait l'inverse. Le
+coordinateur a mesure chez lui 13/13 verts sur 6 runs, ~8-9 s par run,
+durees par test identiques sur les deux tetes (~700 ms au total) ; chez moi
+30-90 s par fichier. Son graphe d'imports (43 fichiers) ne contient ni
+echtzeitAbgleich.js ni App.jsx. **Verdict : un banc instable dans CET
+environnement (cache de transformation froid, machine qui sort de 55 min de
+suite), pas un couplage ; aucun correctif d'intention, le delai n'est pas
+releve.** 9fc703d83 est POSABLE au sens de la maison : 36 073 verts, les
+seuls depassements rejouent verts. Lecon notee : un A/B se fait en
+ALTERNANCE et PLUSIEURS fois avant d'accuser un commit. POSE EN COURS :
+staging d'abord (garde de permissions sur la production, main de Wilfrid).
