@@ -17,6 +17,16 @@ migrations et toute requête vers la production restent à la fenêtre locale.
   éventail : `ABW-CPU-SIGNAL-FANOUT`.
 - ~16 h 20 : retour arrière, les deux mondes resservent `index-DDW1eYaE.js`
   (f7c4044bd). La migration `20261022000500` n'a pas été posée.
+- ~17 h 30 : **Wilfrid retire lui-même le déclencheur `trg_90_app_state_signal`
+  en production** (preuve avant/après au journal, entrée 17 h 35) : le chemin
+  du signal tombe à +40 par 20 s. Le résidu (+3 368 par 20 s) est le relevé de
+  20 s des onglets périmés encore sur `index-BOLsSWdi.js`, rechargés par
+  l'équipe. Le staging garde son déclencheur tant que Wilfrid ne dit pas
+  autrement (il est sous son gel).
+- 17 h 15 : « la Bestätigung par l'Einsatzleiter ne fonctionne pas » en
+  production, diagnostiqué pendant l'incident (candidats au journal) : la re-pose
+  de nuit peut emporter les correctifs dont le rouge le justifie (voir
+  « Ce que le train de nuit emporte »).
 
 ## Préalables — tous verts avant la fenêtre
 
@@ -49,9 +59,29 @@ migrations et toute requête vers la production restent à la fenêtre locale.
 6. **Les personnes** : l'équipe de Wilfrid hors de l'app pendant la fenêtre, ou
    prévenue.
 
-## La pose, dans l'ordre
+## Ce que le train de nuit emporte (une tête de pose, chaque morceau vert)
 
-1. `deploy:beide` du build vérifié.
+- le correctif `cpu/signal-fanout` (obligatoire : c'est lui qui rend le signal
+  supportable) ;
+- O2 `5b0bbe54a` (aucune porte métier n'attend sa ligne de Verlauf dans la file
+  de sa clé) — déjà dans `sim5/integration` ;
+- les `await` de relecture façon O6 sur `bestaetigung` (O4, banc
+  `BESTAETIGUNG-REFRESH`) SI son rouge est poussé et son vert prouvé ;
+- au mot de Wilfrid seulement : la règle Uhrzeit sans nouvelle Bestätigung
+  (`sim5/feature-istzeiten-zentral` `6772dc9c9`), re-vérifiée dans le même train ;
+- l'écart `ABW-BESTAETIGUNG-CONF2-UPSERT-NACH-TIMEOUT-01` (routé à O2) n'entre
+  que si la coordination principale donne son feu sur le correctif.
+
+## La pose, dans l'ordre (ordre fixé par la coordination principale, 17 h 35)
+
+0. **Rejouer `20261021234500`** (table `app_state_signal` + déclencheur
+   `trg_90_app_state_signal`), retiré à la main par Wilfrid vers 17 h 30 : le
+   client corrigé s'abonne au signal, il doit exister AVANT lui. Preuve :
+   `pg_trigger` porte le déclencheur, `pg_publication_tables` porte
+   `app_state_signal`. Tant que l'ancien client est servi, ce déclencheur ne
+   sert à rien et coûte un changement de WAL par écriture : la fenêtre entre
+   l'étape 0 et l'étape 1 est la plus courte possible.
+1. `deploy:beide` du build vérifié (le client corrigé).
 2. Preuve des octets servis sur les deux mondes (nom ET empreinte).
 3. **`20261022000500` en fast-follow immédiat**, pré-approuvée par Wilfrid
    (elle sort `app_state` de la publication : tant qu'elle n'est pas posée, les
@@ -60,6 +90,8 @@ migrations et toute requête vers la production restent à la fenêtre locale.
    perdrait son temps réel en silence).
 4. Service worker : rien ne dit vrai pendant environ 4 minutes ; les onglets
    déjà ouverts gardent l'ancien client jusqu'à leur rechargement.
+5. Si Wilfrid l'a voulu : re-vérifier la règle Uhrzeit (changer l'heure d'une
+   Schicht ne redemande pas la Bestätigung) sur un poste, dans le même train.
 
 ## La fenêtre d'observation (30 min, compteurs sous les yeux)
 
@@ -78,12 +110,15 @@ Un relevé toutes les 60 s, comparé au témoin de l'étape 4 :
 ## Le retour arrière
 
 1. La commande de l'étape 5, puis la preuve des octets.
-2. Si `000500` a été posée : la ré-inscription d'`app_state` dans la
+2. Retirer de nouveau `trg_90_app_state_signal` (le geste de Wilfrid de 17 h 30,
+   recopié ici par la fenêtre locale : `<À RECOPIER PAR LA COORDINATION
+   PRINCIPALE>`) : l'ancien client n'en a pas besoin.
+3. Si `000500` a été posée : la ré-inscription d'`app_state` dans la
    publication AVANT ou EN MÊME TEMPS que le retour du client (sinon l'ancien
    client n'a plus de temps réel). Le SQL exact, à préparer par la fenêtre
    locale avant la fenêtre : `<À ÉCRIRE ET RELIRE AVANT LA FENÊTRE>`.
-3. Relevé des compteurs jusqu'au retour au témoin.
-4. Ligne au journal de la campagne : heure, build servi, cause.
+4. Relevé des compteurs jusqu'au retour au témoin.
+5. Ligne au journal de la campagne : heure, build servi, cause.
 
 ## Ce que les lignes de mesure SIM5 font pendant la fenêtre
 
