@@ -300,6 +300,63 @@ O5). La vague 2 (Unterkunft, Fahrgemeinschaft, Kraftstoff, QM, Material sur
 A/B/C) part dès que `kapitel-06` est poussé. La garde RAM les espace : la
 machine, pas l'envie, fixe le vrai parallélisme.
 
+## 22.10, ~06h50 — chapitre 6 joué : les chantiers A/B/C existent, et un fait qui concerne toutes les lignes
+
+**S1-planung** a semé A, B et C (compte `p-rolle-einsatzleiter`, qui se
+reconnecte normalement ce matin — voir plus bas) et trouvé, en cours de
+route, la vraie cause du blocage que cinq trains avaient prouvé à l'écran
+hier : **ce n'est PAS un défaut Josan.**
+
+**Octobre 2026 est un mois CLOTURÉ sur ce staging partagé** (toast réel lu à
+l'écran : « Oktober 2026 — Monat abgeschlossen: keine Änderung mehr
+möglich »), probablement un reste d'une campagne antérieure (les Baustellen
+VT2609/LAUF4 sont d'ailleurs toujours visibles dans le Wochenplan, sur
+plusieurs semaines). `monatSperrt()` (`src/legacy/App.jsx:7632`) refuse donc
+toute création ou modification datée d'octobre — **silencieusement** pour le
+bouton « + Baustelle » du bas (un par jour), **avec un toast explicite** pour
+celui du haut. Prouvé par trois moyens indépendants : clic Playwright, clic
+natif DOM (`document.querySelector(...).click()`), et deux comptes distincts
+(`einsatzleiter` et `master`) — même résultat les deux fois. Contrôle
+positif : le bouton générique du haut (`addB`, qui ne vérifie pas le mois
+car il ne marque aucun jour actif) ouvre bien un Kasten vide sur CETTE MÊME
+semaine — la porte fait exactement ce qu'elle doit faire.
+
+**Piège de mesure trouvé et corrigé avant de conclure à tort à un défaut** :
+`window.__rzToasts`, que le harnais LAUF4 lit pour détecter un toast,
+**n'existe nulle part dans le code actuel** (grep négatif sur `src/`) — c'est
+un héritage d'un harnais plus ancien. Le vrai conteneur est
+`[data-testid="toast"]` (`App.jsx:3322`). Toute ligne qui a mesuré « aucun
+toast » par `window.__rzToasts` a peut-être manqué un vrai refus.
+
+**Conséquence pour toute ligne qui écrit une date d'octobre 2026** dans le
+Wochenplan (chapitres 6 à 17, 21-22…) : même refus. **Contournement assumé** :
+les trois chantiers ont été créés sur **KW48 (23-29.11.2026)**, première
+semaine ouverte atteinte via le champ de date + bouton « + Woche » du haut
+(qui navigue automatiquement vers la semaine créée) — pas la « semaine
+courante » que CONSIGNES §0bis demandait, parce que celle-ci est fermée par
+ce fait d'environnement, pas par choix. **Toute ligne qui dépend de A/B/C
+(Material, Fahrgemeinschaft, QM, Fuhrpark…) doit dater ses propres gestes sur
+KW48, pas sur la semaine en cours.**
+
+Chantiers : nom exact de la fixture, Kunde=KUNDE-MUSTER, horaire
+08:00-16:30 (fixture#day_shifts), Projekt-Nr.=SIM-A/B/C (ref fixture),
+adresse=Musterstadt (seul lieu nommé par la fixture) — vérifiés persistants
+par trois lectures indépendantes. A-Nummer, Treffpunkt, Ansprechpartner
+restent VIDES : la fixture ne les nomme pas, rien n'a été inventé.
+
+**Pour O1** (seul intégrateur d'`App.jsx`) : rien à corriger ici, le garde
+fonctionne comme conçu. Reste une question pour la coordination/Wilfrid (pas
+un correctif de code) : faut-il rouvrir octobre 2026 sur ce staging, ou la
+campagne date-t-elle désormais ses gestes de planning sur KW48+ ?
+
+**Connexion `p-rolle-einsatzleiter`** (BLANC-S1bis-002, kein_netz) : non
+reproduite cette passe, ~15 connexions réussies de suite. À contre-vérifier
+par une ligne distincte avant fermeture définitive.
+
+Détail complet, repro exacte, preuves : `ist/kapitel-06.json` (section
+`constat_octobre_clos`), `evidence/S027-COMMUN/`, `BLANCS.jsonl`
+(`BLANC-S1bis-002-REPRIS`, `BLANC-S027-nettoyage-01`).
+
 **22.10, 05 h 40 — la mémoire, et une leçon prêtée par la fenêtre voisine.**
 Onze agents vérifiés dans leurs transcripts (six `claude-sonnet-5`, cinq
 `claude-opus-5`). Mémoire libre tombée à 170 Mo : la fenêtre « CPU prod » a
@@ -808,6 +865,61 @@ automatique a la fin d'une session cloud** : la coordination devra
 verifier elle-meme `ESSAI-CLOUD-SONNET5.json` sur cette branche. Si le
 verdict est PRET, le maximum d'agents cloud (mesure Sonnet 5, correction
 Opus 5) part derriere, chacun sur un compte que personne d'autre ne tient.
+
+**13 h 25, S1-planung — URGENT, S028 (le verrou de la campagne) est bloque,
+et sa cause n'est PAS une perte d'ecriture silencieuse.** En posant l'equipe
+du chantier A (M01 150 SA, M02 100 SI) sur les cinq jours de KW45, le champ
+NamensWahl `k2-gemeldet` revient vide apres rechargement a chaque fois — mais
+AVANT tout rechargement, un bandeau ROUGE MOTIVE s'affiche deja sous le champ :
+« Alice Muster kann nicht eingeplant werden — Psychologische Untersuchung
+(fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis
+(fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 100 SI
+Sicherungsposten (fehlt), … » (meme refus, toutes les Prüfungsscheine, pour
+Benoit Muster). Capture : `evidence/S028-equipes/A-Mo-avant-reload.png` et
+`A-Mi-avant-reload.png` (lu dans `ist/ecriture-plan-pertes.json`, corrige
+cette heure).
+
+Lu en source (`NamensWahl.jsx` l.153-169) : quand `pruefe()` (la porte
+`darfEingeplantWerden`) refuse, `onWahl` n'est **jamais appele** — `setP`
+n'est jamais invoque, **rien n'est meme tente vers le serveur** pour ce champ.
+Ce n'est donc **pas** une ecriture confirmee qui ne persiste pas
+(ABW-PLAN-CHAMPS-PERDUS-01, decision 12h40) : c'est une porte qui refuse
+AVANT toute ecriture, et qui le dit tres fort a l'ecran. Le champ `funktion`
+(select natif), lui, n'est pas garde par cette porte et persiste normalement.
+
+**La cause racine est deja connue et deja ouverte : `BLANC-S1-chap3-005`
+(BLANCS.jsonl).** Aucun des cinq salaries ne porte le moindre document de
+qualification sur ce staging, parce que chapitre 3 (creation des
+Prüfungsscheine/pieces medicales sous `p-rolle-verwaltung`, S013/S017/S019/
+S020) a deja constate que ces quatre formulaires ne persistent RIEN
+(« aucun toast, aucune ligne nouvelle, aucune requete reseau vers une table
+dokument/schulung/medizinisch/psa_artikel »). **S028 n'a donc pas une
+nouvelle cause : il est le symptome EN AVAL du meme blocage que chapitre 3.**
+Tant que la Verwaltung ne peut pas enregistrer un document, aucune ligne de
+planung ne peut affecter personne a une fonction qui demande un
+Prüfungsschein — et c'est le cas de 150 SA ET 100 SI, les deux seules
+fonctions de cette campagne. **Toute la chaine qui attend « 0 Einsatz »
+(S1-ma, Kraftstoff, LN, Fuhrpark, le train QM deja releve ligne 783-784)
+reste bloquee tant que ce point precis n'est pas repris.**
+
+Decouverte secondaire, distincte, qui merite sa propre attention : pendant
+cette meme session, une pile d'avis locaux « Jemand anderes hat inzwischen
+gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK »
+grandit sur des cles que p-rolle-einsatzleiter n'a pourtant pas touchees
+(`plan:praesenz23.11-29.11.26`, `state:eventlog_archiv_tag_2026-10-22`) : une
+autre session ecrit ces cles en concurrence, pendant que CE navigateur les
+retient localement en attente d'un clic humain. Serieuse candidate pour la
+cause (c) de la decision 12h40 (file `sSeriell` tenue), sur des cles encore
+plus larges que `plan_woche`. Voir le detail dans
+`ist/ecriture-plan-pertes.json#decouverte_majeure`.
+
+**Demande a la coordination** : (1) confirmer/infirmer ce rattachement
+S028 ↔ BLANC-S1-chap3-005 aupres de la ligne qui reprend chapitre 3 ; (2) si
+confirme, chapitre 3 (creation reelle d'au moins les Prüfungsscheine 150 SA
+et 100 SI pour M01-M05) devient un prealable dur a S028, pas une etape
+parallele ; S1-planung continue en attendant sur ce qui ne depend pas d'une
+affectation nommee (S029 ajout/desactivation d'un jour, S030 Planungsassistent
+en lecture, S031 import, le retrait KW48 en une tentative).
 
 **22.10, 13 h 50 — S028 relié à BLANC-S1-chap3-005, tranché par la coordination (délégation de Wilfrid, hors des trois réserves : aucun droit ne bouge).** S1-planung a prouvé que le refus de NamensWahl sur S028 n'est PAS une perte d'écriture : c'est un refus de porte MOTIVÉ (Prüfungsschein manquant pour les 5 salariés) — donc tout le verrou de la campagne (S1-ma, Kraftstoff, LN 17-19, Fuhrpark, Unterkunft, Fahrgemeinschaft, Material, QM) remonte en réalité à BLANC-S1-chap3-005 (les quatre créations de pièces sous Verwaltung — S013/S017/S019/S020 — ne persistent jamais, aucun toast, aucune requête). **Décision** : (1) la décision du 22.10 à 07h30 point 3 (réaligner sur le STAGING la règle standard de la maison pour l'écriture Verwaltung dans son propre domaine, sous chefin, sans toucher au droit du produit) n'a JAMAIS ete executee à ma connaissance — c'est la cause la plus probable des quatre créations muettes ; (2) priorité absolue : S1-bureau vérifie et pose cette réalignement si manquant, PUIS rejoue S013/S017/S019/S020 ; (3) O4 (cloud, en cours) rendra de toute façon le refus visible à l'écran — les deux se composent (O4 montre le motif, S1-bureau corrige la donnée de test qui le cause) ; (4) S1-planung continue sur ce qui NE dépend PAS d'un nom affecté (catalogue 100 SI, S029/S030 sans affectation, diagnostic KW48) — ne retente pas S028 à l'aveugle avant ce signal.
 
