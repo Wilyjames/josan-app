@@ -372,3 +372,16 @@ sur une clé de sonde que rien ne lit (`app:cpu2110_schreibprobe`), créée et
 effacée en une demi-seconde : upsert 201, update 200, signal porté, delete
 204, puis 0 ligne de sonde relue partout. Suite complète en cours
 (`--maxWorkers=1`, worktree détaché `Temp/josan-cpu2110`, sha 7879a7eff).
+
+**22.10, 06 h 25 — essai de fusion à blanc des six branches de correction**
+(`git merge-tree`, aucun arbre touché), sur la tête servie f7c4044bd :
+O2 → O3 → O6 → O4 → O7 → O1. **Un seul conflit de code : `src/i18n.js`**,
+attendu (O4 et O1 ajoutent leurs clefs au même endroit) ; il se résout à
+l'intégration par l'union des blocs ajoutés, aucune clef d'autrui n'ayant été
+retouchée. Le reste : des conflits de journaux (`BLANCS.jsonl`,
+`ROUTAGE.jsonl`, `etat/*`), résolus par union ligne à ligne. Les lignes encore
+au travail (O1, O2, O4, O5, O6, O8) repasseront dans le même essai avant
+l'intégration réelle. Et une précaution pour le jour de l'intégration : la
+fenêtre « CPU prod » déploie 7879a7eff (`src/supabase.js` une ligne,
+`lohnsaetze.js`, `recht-gedaechtnis.js`, `stammdatenTabellen.js`) — la base
+d'intégration sera SA tête déployée, pas f7c4044bd.
