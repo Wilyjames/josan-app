@@ -1312,3 +1312,80 @@ littéral d'un **appel** de `nurLesenStop` **jusqu'à son indentation**. Deux ba
 de deux lots tiennent donc le **corps** de cette porte **et** un de ses
 **appels** : le point de composition n'est pas libre. La garde se demande une
 ligne **plus haut**, et les deux littéraux sont rendus intacts.
+
+---
+
+## O1 · 22.10, 21 h 10 — le balayage des routages, et le premier OUVERT pris
+
+### Le balayage demandé (23 entrées « vers: O1 »)
+
+Classées une par une dans `etat/O1.json`
+(`balayage_routage_vers_O1_22_10`), avec le numéro de ligne de
+`ROUTAGE.jsonl` sur `origin/sim5/kampagne` :
+
+* **8 CORRIGÉES**, chacune avec son sha : `ABW-X14-ACCOUNT-02` (les deux
+  volets, `93af0344c` — vérifiés au source ce soir), `SOLL-X18-DST` volet
+  App.jsx (`d101b7730`), les trois lots `ABW-X16-LANG` parts O1 (`b6fa25bc1`,
+  `3c1f2cf73`), et le rouge `agenten-bau7` sous ses **deux** noms —
+  `CONSTAT-INTEGRATION-B` (L43) et `ROUGE-INTEG-...-SAVEIST-01` (L51) sont le
+  **même** rouge, et il était **à moi** (`b2e7107cb`).
+* **9 HORS PÉRIMÈTRE, dont SEPT par la même cause** : `src/styles.js`. La
+  famille X16-LANG « responsive » (débordements, libellés coupés, filtres qui
+  ne défilent pas) **est un seul lot, et il est à O8** depuis le matin
+  (CONSIGNES §0 bis n°6). `PERIMETRES-SIM5.md:103` me l'attribue encore
+  (21.10, 21 h 20) : **c'est le fichier qui est en retard, pas la décision.**
+  Je n'y ai pas touché. Qui reprendra ce lot y trouvera sept causes déjà
+  localisées à la ligne par O6, O7 et O4 — c'est du travail mâché.
+* **6 OUVERTES**, dont deux n'ont qu'un volet chez moi (`L30` le `slice(0,34)`
+  dans le JSX, `L34` les `th.kwcol` du trimestre). **Une seule des six porte
+  une preuve d'écran** : L46.
+
+**Deux attendent une mesure qui n'est pas à moi** (L14, L34) : leur preuve est
+un écran à 375 px, et je n'ai ni navigateur ni compte staging. Elles ne sont
+pas refusées — elles attendent S1-bureau.
+
+### Le premier OUVERT : ABW-PLAN-CHAMPS-PERDUS-01, volet App.jsx
+
+Pris parce qu'il est **le seul des six à porter une preuve d'écran de
+Wilfrid** (« confirmé sans erreur », vide après rechargement) et que sa cause
+est déjà fermée de l'autre côté. `fix/ABW-PLAN-CHAMPS-PERDUS-01-O1-ecran.md`.
+
+La porte fusionnante du plan rend un compte rendu complet ; l'écran lisait
+`r.woche` et `r.konflikte` et **ignorait `r.hinweise`** — le champ par lequel
+la porte dit « le Schnellspeicher et les tables ne sont pas rapprochés ». Une
+semaine enregistrée **à moitié** se lisait comme une semaine enregistrée.
+**C'est la famille de tout X04 : non pas un acte sans garde, mais une vérité
+que l'écran tait.**
+
+Une ligne remplacée (`App.jsx:2388`, 1 pour 1), la règle au **bord gauche en
+fin de fichier** — `git diff -U0` ne montre que deux hunks, dont aucun
+n'ajoute de ligne dans un corps cité. Gravité **`err`**, comme `aufFehler` de
+la **même** porte deux lignes plus haut : un demi-enregistrement n'est pas
+moins grave qu'un non-enregistrement. **Un code inconnu se dit quand même,
+avec son code** — on ne refuse jamais sur une ignorance, mais on ne **rapporte**
+pas en silence non plus. Et une trace au Verlauf, parce qu'un toast s'efface
+et qu'une semaine à moitié écrite reste.
+
+**Rouge d'abord : 13 sur 16.** Vert : **16/16**. Le banc n'épingle pas que du
+texte — il **exécute** les deux fonctions tirées de la source, `tt` et
+`logEreignis` en doublure : une fonction vide ne passe pas.
+
+### ⚠ CE QUI RESTE OUVERT, ET QUE PERSONNE NE DOIT LIRE AUTREMENT
+
+**Le côté qui PRODUIT le code n'est pas dans la base de la campagne.**
+`kv_kopie_misslungen` ne vit que sur `origin/sim5/korrektur-o3` — absent de
+`origin/sim5/kampagne` **et** de `origin/sim5/integration` (`git grep` sur les
+trois branches). Mon volet est vrai avant comme après, **mais l'écart n'est
+clos de bout en bout qu'une fois la porte d'O3 fondue.** Je ne fonds pas la
+branche d'un autre lot pour m'en donner la preuve : ce serait emporter son lot
+entier. C'est écrit dans l'en-tête du banc, au §5 du fix, et routé
+(`ROUTAGE.jsonl`, vers `integration`).
+
+**Et une question que je ne tranche pas seul** : les conflits de cette porte
+ont un **panneau**, parce qu'un conflit demande un **arbitrage**. Un
+demi-enregistrement demande de **recommencer**, pas d'arbitrer — d'où le
+toast. Si la phrase doit **rester** à l'écran jusqu'à la reprise, c'est un
+état de plus : `ABW-PLAN-CHAMPS-PERDUS-MOT`, routé.
+
+La puce `Doppel` sur une Schicht annulée reste **indécise (Wilfrid)** : je n'y
+ai pas touché.

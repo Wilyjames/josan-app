@@ -2385,7 +2385,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
         const weeks=d.weeks.slice();weeks[i]=r.woche;return{...d,weeks};});
       // ② Ce que la fusion n'a PAS tranché va à l'écran, jamais au hasard.
       setPlanKonflikte(r&&r.konflikte&&r.konflikte.length?{tag,liste:r.konflikte}:null);
-      return r;},
+      planHinweiseMelden(r&&r.hinweise,tag,toast);return r;},
     // S10, confirmation du 05.09 au soir : `schreiben` passe par le RÉSEAU, et
     // une requête lancée pendant `pagehide` meurt avec la page. Le NOTAIRE, lui,
     // dépose en synchrone dans la file hors-ligne (P8) : ce qui n'a pas eu le
@@ -22487,4 +22487,44 @@ async function planMonatsStopp(weeks,refs){
   }))];
   const zu=await ersterGesperrterMonat(monate,(k)=>abschlussRepository.istGeschlossen(k));
   return zu?monatsSperrSatz(zu):"";
+}
+/*  ============================================================
+ *  SIM5 · ABW-PLAN-CHAMPS-PERDUS-01 — ③ LE DEMI-ENREGISTREMENT SE DIT.
+ *
+ *  La porte fusionnante du plan rend un compte rendu COMPLET
+ *  ({ gespeichert, zusammengefuehrt, woche, uebernommen, konflikte,
+ *  hinweise }). L'écran lisait `woche` (① ci-dessus) et `konflikte` (②) et
+ *  IGNORAIT `hinweise` — or c'est par là que la porte dit « le
+ *  Schnellspeicher et les tables ne sont pas rapprochés ». Une semaine
+ *  enregistrée À MOITIÉ se lisait donc comme une semaine enregistrée :
+ *  « confirmé sans erreur », vide après rechargement.
+ *
+ *  LA GRAVITÉ EST CELLE D'UNE PERTE, PAS CELLE D'UN AVERTISSEMENT. Deux
+ *  lignes plus haut, `aufFehler` de cette MÊME porte dit son refus en
+ *  « err ». Un demi-enregistrement ne mérite pas moins : même chemin.
+ *
+ *  ET L'INCONNU NE SE TAIT PAS. Un code que cette version ne connaît pas
+ *  se dit quand même, AVEC son code — le silence sur l'ignorance est
+ *  précisément l'écart que ce geste ferme. L'autre règle de la maison
+ *  (« on ne refuse jamais sur une ignorance ») vaut pour un REFUS ; ici
+ *  on ne refuse rien, on RAPPORTE, et un rapport muet ne rapporte pas.
+ *
+ *  LA TRACE, parce qu'un toast s'efface et qu'une semaine à moitié écrite
+ *  reste. C'est elle qui permet de retrouver, après coup, la semaine à
+ *  reprendre.
+ *  ============================================================ */
+function planHinweisSatz(code){
+  const c=String(code||"");
+  if(c==="kv_kopie_misslungen")
+    return tt("Die Woche ist nur zur Hälfte gespeichert: Schnellspeicher und Tabellen stimmen nicht überein. Bitte noch einmal speichern.");
+  return tt("Die Woche ist nur zur Hälfte gespeichert — bitte noch einmal speichern.")+" ("+c+")";
+}
+function planHinweiseMelden(hinweise,tag,toast){
+  const liste=[...new Set((Array.isArray(hinweise)?hinweise:[]).map(h=>String(h||"")).filter(Boolean))];
+  if(!liste.length)return liste;
+  if(toast)toast(liste.map(planHinweisSatz).join(" · "),"err");
+  for(const c of liste)
+    logEreignis({domaene:"plan",aktion:"plan_halb_gespeichert",ref:tag,
+      grund:c,details:{tag,hinweis:c}}).catch(()=>{});
+  return liste;
 }

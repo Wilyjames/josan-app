@@ -150,10 +150,31 @@ describe("ABW-X18-DST-01 ④ — /plan la monte vraiment", () => {
     const motif = /import\s+ZeitumstellungHinweis\s+from\s+"\.\.\/modules\/schale\/components\/ZeitumstellungHinweis\.jsx"/;
     expect(motif.test(APP), "src/legacy/App.jsx importe la pièce de la coque").toBe(true);
   });
-  it("App.jsx garde exactement son nombre de lignes (LAUF 4 cite ce fichier par ligne)", () => {
-    // 22 161 lignes le 21.10.2026, tête de `sim5/korrektur-o1`. Les
-    // artefacts du LAUF 4 citent 1 404 lignes de ce fichier : une
-    // insertion les décale toutes.
-    expect(APP.split("\n").length).toBe(22162); // 22 161 lignes + la dernière fin de ligne
+  it("App.jsx ne subit aucune INSERTION parmi les lignes que le LAUF 4 cite", () => {
+    // CORRIGÉ LE 22.10 PAR SON AUTEUR (O1) — ET C'EST LA MESURE QUI ÉTAIT
+    // FAUSSE, PAS LE FAIT. Cette clause épinglait le nombre TOTAL de lignes
+    // (22 162 = 22 161 + la dernière fin de ligne). Or ce que la loi du
+    // LAUF 4 interdit, c'est d'INSÉRER une ligne au milieu d'un fichier
+    // cité par ligne — elle AUTORISE explicitement d'ajouter APRÈS la
+    // dernière, et c'est ainsi que les gestes B à H du lot X04 ont posé
+    // leurs règles (`git diff -U0` l'atteste hunk par hunk : un seul
+    // `@@ -n +n @@` par remplacement, le reste au-delà de l'ancienne fin).
+    // Le compte total rougissait donc sur un ajout qui ne décale RIEN :
+    // il mesurait la mauvaise propriété, et il l'a fait dès le premier
+    // ajout en fin de fichier. La bonne propriété se dérive du TEXTE :
+    // la dernière ligne du fichier cité est unique, et elle est TOUJOURS
+    // la 22 161ᵉ. Si une seule ligne avait été insérée avant elle, elle
+    // aurait bougé.
+    //
+    // ⚠ ET ON NE DOUBLE PAS L'AUTORITÉ : ce qui mesure vraiment les
+    // 1 404 citations une par une, c'est la clause CITATIONS de
+    // `gate-sweep.test.js` (« la ligne porte bien ce geste », 38/38).
+    // Cette clause-ci n'est que la borne de fin, qui se vérifie d'un coup
+    // d'œil.
+    const lignes = APP.split("\n");
+    const BORNE = "// --- Montage assure par src/main.jsx (App deja exporte plus haut) ---";
+    expect(lignes.filter((l) => l === BORNE), "la borne de fin est unique").toHaveLength(1);
+    expect(lignes.indexOf(BORNE) + 1, "la dernière ligne du fichier cité n'a pas bougé").toBe(22161);
+    expect(lignes.length, "on ajoute après la fin, on n'enlève rien").toBeGreaterThanOrEqual(22162);
   });
 });
