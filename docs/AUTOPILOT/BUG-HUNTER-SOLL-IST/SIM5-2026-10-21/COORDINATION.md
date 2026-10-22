@@ -1253,3 +1253,28 @@ timeouts n'est pas encore etablie (tempete de reconnexions apres la pose ?
 le nouveau canal ? un incident Supabase concomitant ?) : diagnostic en cours
 AVANT toute nouvelle pose. Le lot CPU reste valide au banc (suite verte,
 36 066 verts) — c'est le COMPORTEMENT EN LIGNE qui doit etre compris d'abord.
+
+## ⚠⚠⚠ 22.10, 16 h 20 — RETOUR ARRIERE : build_servi = `index-DDW1eYaE.js` DE NOUVEAU
+
+Sur ordre de Wilfrid, la coordination principale a retire la pose CPU : **les
+DEUX mondes resservent `index-DDW1eYaE.js` (f7c4044bd)**, prouve par lecture.
+Cause : des timeouts de connexion a la base (SQL 544, API de gestion) apres la
+pose, « plus rien ne marchait » ; diagnostic en cours (tempete de
+reconnexions, nouveau canal, ou incident Supabase concomitant).
+
+**Pour toutes les lignes de mesure :**
+- relis `build_servi` sur ta page ; tout chapitre joue entre 15 h 40 et le
+  retour (environ 16 h 20) **se rejoue** ;
+- **trois builds** a noter pour un chapitre qui enjambe : `index-DDW1eYaE.js`
+  → `index-BOLsSWdi.js` (15 h 40 staging, 15 h 50 production) →
+  `index-DDW1eYaE.js` (~16 h 20) ;
+- **un refus, un timeout ou une lenteur vu entre 15 h 40 et 16 h 20 n'est pas
+  un ecart de l'application** tant que le diagnostic n'est pas rendu : note-le
+  en blanc nomme (`fenetre CPU 15 h 40-16 h 20`), avec l'heure exacte.
+
+**Pour l'integration :** la fusion de `bugs947/integration` (15945679a) n'a
+**PAS** ete poussee dans `sim5/integration` (elle reste en local, a l'abri) :
+la tete d'integration ne porte aucun lot pose-puis-retire. La migration
+`20261022000500` reste INTERDITE tant que l'ancien client est servi.
+
+La repartition de 16 h 00 tient, sur l'ancien build.
