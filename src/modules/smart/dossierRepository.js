@@ -35,7 +35,7 @@
 //  LÈVE, react-query le porte), `[]` lu et vide, liste lue.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
-import { logEreignis, zugriffVerweigert } from "../../lib/verlauf.js";
+import { logEreignis, ohneWarten, zugriffVerweigert } from "../../lib/verlauf.js";
 import { istProfil } from "../../lib/roles.js";
 import { clean } from "../../lib/format.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -76,7 +76,7 @@ async function melde(n) {
 /** La ligne au Verlauf de la maison : best-effort, un journal muet ne
  *  défait pas un dossier écrit. */
 async function spure(e) {
-  try { await logEreignis({ domaene: DOSSIER_DOMAENE, ...e }); }
+  try { await ohneWarten(logEreignis({ domaene: DOSSIER_DOMAENE, ...e })); }
   catch (err) { console.warn("[dossier] Verlauf", err); }
 }
 

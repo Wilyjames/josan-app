@@ -6,8 +6,8 @@
   "branche": "sim5/korrektur-o3",
   "base": "origin/sim5/kampagne + origin/sim5/korrektur (droit explicite de la coordination)",
   "tz": "Europe/Berlin",
-  "mis_a_jour": "2026-10-21T22:30:00+02:00",
-  "statut": "LOT TERMINE — trois routages, trois verdicts rendus. Deux corriges (rouge d'abord, vert, voisins, Gate Sweep), un REFUTE par la mesure. La session se ferme : pas de veille.",
+  "mis_a_jour": "2026-10-22T13:40:00+02:00",
+  "statut": "LOT ABW-PLAN-CHAMPS-PERDUS-01 TERMINE (22.10, 13 h 40). Les trois causes de la coordination DEPARTAGEES PAR UN BANC, pas par une opinion : (a) ECARTEE par un cas vert, (b) PROUVEE mais pas ou on la cherchait (ce qui est muet n est pas la transaction du serveur, c est la copie KV et le rapprochement KV<->tables du MEME chemin d ecriture), (c) hors perimetre (src/lib/storage.js, O2). Deux hypotheses de plus ecartees par un cas vert chacune. Cause corrigee dans planung.js a compte de lignes constant (1079 -> 1079), rouge d abord. UN routage a O1 avec sa recette. TERMINE, pas de veille.",
   "perimetre_fichiers": [
     "src/modules/einsatzsteuerung/",
     "src/modules/bestaetigung/",
@@ -83,5 +83,116 @@
   },
   "interdits_tenus": "Aucune production, aucun compte staging, aucun deploiement, aucune migration ecrite ni appliquee, aucun coffre, aucun scripts/v10 --help ni option inconnue. Aucun rouge masque : aucune assertion retiree ni affaiblie, aucun skip/todo/it.fails, aucun timeout hausse, aucune valeur de repli qui cache, aucun oracle, fixture, snapshot ou registre regenere, aucun KRITERIEN ni exemption du Gate Sweep touches, src/diagnose non edite. Aucune ligne dans src/lib, src/legacy/App.jsx ou src/styles.js. src/modules/bestaetigung/components/UnbestaetigtBoard.jsx, tenu par la fenetre voisine depuis l'accord du 21.10 12h20, non touche.",
   "bloque": [],
-  "prochaine_action": "Aucune. Les trois routages sont rendus, la branche est poussee. La session se ferme — regle de Wilfrid : pas d'agent ouvert sans travail en main."
+  "prochaine_action": "Aucune. L ecart a son verdict, le routage est rendu, la branche est poussee. La session se ferme — regle de Wilfrid : pas d agent ouvert sans travail en main.",
+  "famille_fuhrpark_01": {
+    "origine": "ABW-FUHRPARK-01, prouve a l ecran du staging par le train Fuhrpark (trois ecrans), corrige par O6 en 536eb7bf8. Cause : fuhrpark/hooks.js:24-33, l emballage d action rend la main apres avoir seulement DEMANDE une relecture.",
+    "critere_applique": "les DEUX moities. (1) un geste d ecriture qui rend la main avant que la relecture de la liste affichee soit faite ; (2) un ECRAN qui enchaine sur ce retour. Et, pour un correctif, une troisieme condition de la maison : un rouge pour la bonne raison, prealable (CONSIGNES §9 point 3).",
+    "candidats": {
+      "C1 antraege/hooks.js:27-33": {
+        "verdict": "ECART — CORRIGE",
+        "commit": "880977fae",
+        "banc": "src/modules/antraege/__tests__/sim5-famille-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx",
+        "rouge": "3 sur 6 (clauses ①②③) + une Unhandled Rejection « Netz weg » venue de hooks.js:27",
+        "vert": "6 sur 6, zero erreur",
+        "ecrans_qui_enchainent": [
+          "MaSonstigeAntraege.jsx check() — toast « Check-in gespeichert » pendant que la ligne lit schonEingecheckt(sa.checkins) l.53-54",
+          "SonstigeAntraegeBereich.jsx los() — setOffen(false) l.405 sur la liste l.451",
+          "MaSonstigeAntraege.jsx stellen() — setF(LEER) l.182 sur antraegeVon(sa.antraege) l.283"
+        ],
+        "correctif": "7 lignes remplacees, 7 rendues, 72 lignes avant comme apres ; await refresh(), et une relecture refusee ne remonte pas."
+      },
+      "C2 bestaetigung/hooks.js:76-100": {
+        "verdict": "ECART NOMME — non corrige ici",
+        "blanc": "BLANC-O3-FAMILLE-FUHRPARK-01-C2",
+        "pourquoi": "l ecran qui enchaine est src/legacy/App.jsx:20785 et :20796 (finally setBstBusy(false)), a O1 seul ; et le banc devrait monter une `week` complete pour jouer la porte."
+      },
+      "C3 abschluss/components/MonatsAbschluss.jsx:129": {
+        "verdict": "ECART NOMME — non prouvable par un banc de cette maison",
+        "blanc": "BLANC-O3-FAMILLE-FUHRPARK-01-C3-C4-C5"
+      },
+      "C4 abwesenheit/components/AbwesenheitenView.jsx:144,172": {
+        "verdict": "ECART NOMME — idem",
+        "blanc": "BLANC-O3-FAMILLE-FUHRPARK-01-C3-C4-C5"
+      },
+      "C5 phasec/PhaseCSchirme.jsx:246 (dix sites) et :746": {
+        "verdict": "ECART NOMME — idem",
+        "blanc": "BLANC-O3-FAMILLE-FUHRPARK-01-C3-C4-C5",
+        "fait_verifie": "le depot n importe @testing-library/react NULLE PART (0 fichier sur toute la suite) : les composants ne se rendent qu en statique, un gestionnaire local n est ni exporte ni capturable."
+      },
+      "C6 durchfuehrung/repository.js:141-146": {
+        "verdict": "ECART NOMME — la cause est dans une PORTE",
+        "blanc": "BLANC-O3-FAMILLE-FUHRPARK-01-C6-C7"
+      },
+      "C7 zeitbefund/repository.js:129-135": {
+        "verdict": "ECART NOMME — la cause est dans une PORTE",
+        "blanc": "BLANC-O3-FAMILLE-FUHRPARK-01-C6-C7"
+      },
+      "C8 einsatzsteuerung/repository.js:37-48": {
+        "verdict": "PAS MON ECRAN — ROUTE a O1",
+        "routage": "ROUTAGE.jsonl",
+        "pourquoi": "le geste part de src/legacy/App.jsx:7731 et :11418, ou l appel n est meme pas attendu."
+      },
+      "C9 durchfuehrung/kontrolle.js:211": {
+        "verdict": "PAS UN ECART — aucun correctif",
+        "motif_au_source": "PraesenzKontrolle ne depend pas de KONTROLLE_QK pour la liste qu elle montre : setNachladen(x+1) l.254 est une dependance de son propre useEffect l.105, qui relit kontrolleRepository.liste(wochenTag) et pose `elk`. La liste se relit AUTREMENT (exception nommee par O6). Un correctif sur l invalidation ne changerait rien a ce que cet ecran montre."
+      }
+    },
+    "controles": {
+      "banc_neuf": "6 clauses — rouge 3/6, vert 6/6",
+      "voisins_antraege": "53 fichiers, 642 verts, 0 rouge",
+      "lauf4_citations": "heritage + liens : 26 verts ; d2-waisenzeile rouge SOUS CHARGE puis 4/4 REJOUE SEUL (banc d arbre, dette deja nommee ; le fichier touche ne peut pas porter la phrase cherchee)",
+      "lint": "0",
+      "gate_sweep": "PAS DE PORTE TOUCHEE — le correctif ne sort d aucun repository ; src/diagnose/*.json non touche"
+    },
+    "remplacer_jamais_inserer": {
+      "src/modules/antraege/hooks.js": "72 -> 72 lignes ; bloc remplace :27-33 ; les SIX citations du LAUF 4 (:16, :44, :45, :58, :66, :68) relues une par une APRES la pose, non supposees depuis la position"
+    },
+    "befunde_m4": "relu avant de corriger. Son seul constat antraege (ligne 3, antragStellen/antragBearbeiten/vorschussAbziehen, repository.js:263) est classe « pas-un-defaut » : une ligne semee directement dans state:sonstige_antraege ne produit ni acte ni avis parce que le journal est tenu par la porte. Hors de cette famille, et mon correctif ne va pas dans repository.js.",
+    "ecran_non_relu": "AUCUN compte staging, aucun navigateur, aucun deploiement. La relecture qui FERME appartient a la ligne de mesure, sur trois chemins : pointer un check-in et lire la ligne sans recharger ; corriger l heure d un check-in et relire la liste sans recharger ; deposer une demande et la relire dans « meine » sans recharger."
+  },
+  "abw_plan_champs_perdus_01": {
+    "ecart": "ABW-PLAN-CHAMPS-PERDUS-01, porte a la correction le 22.10 a 12 h 40 (CONSIGNES §0 bis). Wochenplan KW45, build index-DDW1eYaE.js, compte p-rolle-einsatzleiter.",
+    "ce_qui_a_oriente_le_lot": "Le releve reseau, pas le code. evidence/S027-six-fix-final : SEPT cycles de saisie, UN SEUL plan_woche_schreiben — et c est exactement le seul cycle dont la saisie a survecu au rechargement (C-Mi, 4 champs sur 4). Dans les six autres l ecriture de la semaine N EST JAMAIS PARTIE, alors que l ecran la montrait. Plus, dans les trois releves : PATCH app_state 500 (1, 4, 1), plan_woche_schreiben 500 (1), plan_woche_lesen 500 (1) — et 80 statement timeout au staging entre 09:02 et 09:36 UTC, c est-a-dire DANS la fenetre des trois releves (08:55 -> 09:29).",
+    "cause_prouvee": {
+      "verdict": "ECART — CORRIGE",
+      "chaine": "① sSet NE LEVE PAS quand l ecriture ne part pas : elle depose dans la file hors-ligne et le miroir, et rend la main comme si le serveur avait pris (visible dans le banc : « hors ligne — mis en attente: plan:week: »). kvKopie ne pouvait donc rien apprendre, ses deux catch ne sont jamais atteints. ② des lors kv.readWeek rend MA semaine, lue au miroir, que le serveur n a pas ; tabellenAbgleichen essaie de la deposer dans les tables, cet essai tombe aussi au staging, l echec est avale (logSyncFehler) et la fonction rend ausKv — la semaine du miroir, rendue comme etat du serveur et RETENUE COMME BASE de la fusion. ③ l enregistrement suivant se compare donc a lui-meme : gleichwertig est vrai, la porte sort par le raccourci unveraendert, AUCUNE ecriture ne part, et les tables n ont toujours pas le champ. Aucune erreur, aucun refus, aucun toast.",
+      "cause_fichier_ligne": [
+        "src/data/repositories/planung.js:484-491 (kvKopie)",
+        "src/data/repositories/planung.js:510-523 (tabellenAbgleichen)",
+        "src/data/repositories/planung.js:805 (readWeek, vomServer)",
+        "src/data/repositories/planung.js:860-863 (writeWeekZusammengefuehrt, unveraendert)"
+      ],
+      "correctif": "Un seul fichier source. (1) kvKopie prend une QUITTANCE au lieu de croire sSet : elle demande si plan:week:<tag> attend encore (ausstehendeSchreibungen(), une lecture exportee de storage.js — ce fichier n est pas touche). (2) tabellenAbgleichen NOMME son echec dans _kvOffen ; la regle du 10.10 (« si les deux divergent, le KV gagne ») ne bouge pas d un mot. (3) readWeek ne retient plus une lecture non rapprochee comme etat du serveur. (4) le raccourci unveraendert ne s applique plus a une lecture non rapprochee — il reste entier dans le cas normal. (5) les deux retours a succes portent hinweise:[\"kv_kopie_misslungen\"]. Le geste a donc deux branches et pas trois : ou l ecriture part et la verite du backend la porte, ou le refus atteint l appelant avec son motif.",
+      "aucune_ligne_dans": [
+        "src/lib",
+        "src/legacy/App.jsx",
+        "src/components",
+        "src/styles.js"
+      ]
+    },
+    "les_trois_causes_departagees": {
+      "(a) ecritures successives d un MEME utilisateur (version/CAS, fusion, debounce)": "ECARTEE — cas ④ du banc : deux champs, deux enregistrements, SANS reposer la semaine rendue (le pire cas de la clause ⑥ bis). Les deux tiennent, zero conflit.",
+      "(b) depassement de delai serveur sur l ecriture dont l echec ne remonte pas": "PROUVEE, mais pas ou on la cherchait. Cas ③ : un 57014 sur plan_woche_schreiben REMONTE avec sa phrase — cette moitie n est pas muette. Ce qui est muet, c est la copie KV (cas ①) et le rapprochement KV<->tables (cas ⑥), tous deux sur le MEME chemin d ecriture de la semaine.",
+      "(c) une ecriture retenue dans une file (sSeriell)": "HORS PERIMETRE — src/lib/storage.js, porte par O2. Le banc en montre la moitie visible d ici (cas ① : sSet rend la main sur une ecriture seulement mise en file). storage.js non touche."
+    },
+    "deux_hypotheses_de_plus_ecartees": {
+      "la copie KV muette suffirait a effacer le champ": "ECARTEE — cas ② vert : le miroir local et la file hors-ligne survivent au rechargement du MEME navigateur. Il faut l echec du rapprochement (cas ⑥) pour perdre la saisie.",
+      "un jour qui ne porte qu une Projekt-Nr. n atteint pas les tables": "ECARTEE — cas ⑤ vert. weekToRows juge l occupation par tagGeplant (heure, Kunde, A-Nr., marque), ou la Projekt-Nr. n est PAS — mais le titre du Kasten est pose sur les sept jours et rend le jour occupe. La limite existe dans le code, elle n est pas atteignable pour un Kasten qui porte un nom."
+    },
+    "controles": {
+      "banc_neuf": "src/data/repositories/__tests__/abw-plan-champs-perdus-01.test.js — rouge 2 echoues / 4 passes (6 cas), puis 7/7",
+      "le_rouge_echoue_pour_la_bonne_raison": "cas ① « expected [] to include 'kv_kopie_misslungen' » ; cas ⑥ « r.unveraendert === true » alors que les tables n ont pas la saisie",
+      "voisins_planung": "src/data/repositories/__tests__ + src/lib/__tests__/w2-planmerge-drei-wege : 122/122 (9 fichiers)",
+      "voisins_chemin_reel_des_tables": "wortlaut-532-plan-woche-tabellen-pglite, wortlaut-532-planung-lesequelle-werkzeug, wortlaut-532-k14-plan-montag-in-berlin-pglite : 38/38",
+      "gate_sweep_portes_touchees": "planungRepository.writeWeek, writeWeekZusammengefuehrt, readWeek, vormerkenWeek — 0 rouge sur les 11 controles de chacune",
+      "banc_gate_sweep": "src/__tests__/gate-sweep — 55/55",
+      "diagnose": "src/diagnose/gate-sweep.json REECRIT PAR L OUTIL (gate-sweep.mjs), jamais a la main. Compare porte par porte a HEAD, 673 portes des deux cotes : UNE SEULE difference de fond, sur la porte que je touche — planungRepository.writeWeekZusammengefuehrt, IDEMPOTENCE : stand reste « ohne » avant comme apres, seul le motif passe de I0 a I3 (l outil lit desormais la porte comme « elle n accumule qu une liste LOCALE qui meurt avec l appel », ce qui est exact : le retour construit [...f.hinweise, ...kvHinweise(tag)]). AUCUN gruen perdu, AUCUN rot apparu ni efface, aucune autre porte modifiee, aucun KRITERIEN ni exemption touches. src/diagnose/flex-zeilen.json non touche."
+    },
+    "remplacer_jamais_inserer": {
+      "src/data/repositories/planung.js": "1079 -> 1079 lignes (git diff --numstat : 36/36). 78 citations distinctes du LAUF 4, de :7 a :1077 ; les plus basses relues APRES la pose, une par une : :460, :474, :530, :567, :603, :706, :734, :765, :787, :811, :836, :850, :874, :1001, :1032, :1077 — toutes inchangees.",
+      "befunde_m4": "RELU avant de corriger : BEFUNDE-M4.jsonl ne porte AUCUN constat sur planung.js (0 occurrence). Aucun rouge tenu ouvert n a ete referme par ce lot."
+    },
+    "routage": "ABW-PLAN-CHAMPS-PERDUS-01 volet App.jsx -> O1 : hinweise porte maintenant kv_kopie_misslungen et PERSONNE NE LE MONTRE. L ecran lit deja r.woche (W5 ①) et r.konflikte (W5 ②), il ignore r.hinweise. Recette jointe dans ROUTAGE.jsonl.",
+    "ce_que_ce_lot_ne_ferme_pas": "La relecture a l ecran du staging. Aucun compte staging, aucun navigateur, aucun deploiement depuis cette ligne. Le chemin qui FERME, pour la ligne de mesure : KW45, poser une Projekt-Nr., relire par rechargement complet, et verifier dans le releve reseau qu un plan_woche_schreiben est bien parti — c est lui qui manquait six fois sur sept."
+  }
 }

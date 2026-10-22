@@ -33,7 +33,7 @@ import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus } 
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js";
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
 import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitPendelnGrund, abwesenheitNotif } from "./absenz.js";
-import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
+import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 // 05.09.2026 — S99 : la phrase de refus se traduit AU MOMENT DU THROW.
 import { tt } from "../../i18n.js";
@@ -43,7 +43,7 @@ import { tt } from "../../i18n.js";
  *  ancien→nouveau statut, motif) — mais une trace qui échoue ne doit
  *  jamais faire échouer la réponse du Mitarbeiter. */
 async function spure(e) {
-  try { await logEreignis({ domaene: "bestaetigung", ...e }); }
+  try { await ohneWarten(logEreignis({ domaene: "bestaetigung", ...e })); }
   catch (err) { console.warn("[bestaetigung] Verlauf", err); }
 }
 

@@ -60,7 +60,7 @@
 import { sGet, sSet, seriellesRepository, aufSchreiben } from "../storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { torWache } from "../torwache.js";
-import { logEreignis, akteurPerson, verlaufAkteur } from "../verlauf.js";
+import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf.js";
 import { clean } from "../format.js";
 import { darfSchreiben, schreibRechteAktuell, schreibRollen, DROLE_LABEL, istProfil } from "../roles.js";
 import {
@@ -172,7 +172,7 @@ export function darfBereichFuer(drole) {
 
 /** Trace best-effort : un journal muet ne fait jamais échouer un geste. */
 async function spure(e) {
-  try { await logEreignis({ domaene: "kette", ...e }); }
+  try { await ohneWarten(logEreignis({ domaene: "kette", ...e })); }
   catch (err) { console.warn("[kette] Verlauf", err); }
 }
 
