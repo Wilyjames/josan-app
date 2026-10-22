@@ -100,7 +100,7 @@ function lecteursDe(phrase) {
 describe("LAUF 4 · D2 — la phrase orpheline « Es ist noch nichts angehakt. »", () => {
   it("① n'a aucun lecteur dans les sources (hors dictionnaire)", () => {
     expect(lecteursDe(ORPHELINE)).toEqual([]);
-  }, 300000);
+  });
 
   it("② la phrase que le bouton « ⇄ Übertragen » montre vraiment garde ses cinq langues", () => {
     const lecteurs = lecteursDe(LUE_A_L_ECRAN);

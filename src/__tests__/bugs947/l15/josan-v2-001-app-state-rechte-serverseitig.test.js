@@ -105,7 +105,7 @@ beforeAll(async () => {
 
   await spielen(db, NEU);
   for (const f of dateien.filter((x) => x > NEU)) await spielen(db, f);
-}, 300000);
+});
 
 describe("JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur", () => {
   it("AVANT la migration, un profil kraftstoff ecrivait le materiel et les logements", () => {
@@ -229,7 +229,7 @@ describe("JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur", () =
 
     // chaque domaine seme existe vraiment dans la matrice du code
     for (const [, b] of aus.paare) expect(SCHREIB_BEREICHE[b], `domaine ${b} connu`).toBeTruthy();
-  }, 300000);
+  });
 
   it("aucune cle de la matrice n'est ecrite par un chemin sans porte", () => {
     // L'invariant de construction : le serveur ne refuse JAMAIS plus que la
@@ -239,7 +239,7 @@ describe("JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur", () =
     const gardee = new Set(aus.paare.map(([k]) => k));
     const verletzt = [...aus.offen.entries()].filter(([k]) => gardee.has(k));
     expect(verletzt.map(([k, f]) => `${k} <- ${[...f].join(" ")}`)).toEqual([]);
-  }, 300000);
+  });
 
   // ============================================================
   //  16.10.2026 — LA MEME REGLE, POUR LE CHEMIN QUE J'AVAIS MANQUE : UNE
@@ -276,5 +276,5 @@ describe("JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur", () =
     await db.exec("insert into public.app_state (key, value) values ('state:material', '{}') on conflict (key) do nothing");
     const u = await schreibenAls("kraftstoff", KRAFTSTOFF, "state:material", '{"artikel":["trou-ouvert"]}');
     expect(geschrieben(u), "le trou de state:material reste ouvert, et il est nomme dans le rapport").toBe(true);
-  }, 300000);
+  });
 });

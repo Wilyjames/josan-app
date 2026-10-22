@@ -85,7 +85,7 @@ beforeAll(async () => {
 
   await spielen(db, NEU);
   for (const f of dateien.filter((x) => x > NEU)) await spielen(db, f);
-}, 300000);
+});
 
 describe("T2 — la lecture des cles sensibles de app_state", () => {
   it("AVANT la migration, un Mitarbeiter lisait les pin, les tel et les recettes", () => {
