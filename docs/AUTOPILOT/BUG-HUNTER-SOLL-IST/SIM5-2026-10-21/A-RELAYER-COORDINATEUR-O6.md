@@ -251,3 +251,58 @@ morte tant que `App.jsx:15020` n'ouvre pas le Leitstand au QM ; et
 **Et sur A15 :** la source primaire me confie « le domaine Unterkunft », **pas
 A15 en entier** — les cloches sont à O7, l'écran MA et le Kasten à O1. J'ai
 fait ma part, pas la leur.
+
+---
+
+## 23.10 — DIFFÉRENTIEL FAIT, et trois réponses (poussé `a3fee1dd8`)
+
+*Cinquième refus du canal `send_message` (`elevated_session_untrusted_device`).*
+
+**Le différentiel : les 18 rouges sont ANTÉRIEURS, aucun n'est le mien.** Les 9
+fichiers rejoués des deux côtés, **sous serrure des deux côtés** (je l'ai posée
+dans le worktree de base aussi — je n'allais pas répéter la faute pour la
+mesurer) : **18 échecs / 293 verts (311)** sur ma branche, **18 / 293 (311)** à
+la base `bd63fa375`, **diff des listes vide**. Ce sont des bancs d'inventaire et
+de méta-mesure — et c'est cohérent : ils comparent des fichiers générés au code,
+et ces fichiers sont à la base.
+
+**Correction de mon propre chiffre :** j'ai annoncé 25 rouges. 25 était un
+compte de **lignes** dans une sortie partielle (doublons de relance). Les
+clauses **distinctes** sont **18**.
+
+**La serrure, vérifiée octet pour octet.** Mes deux fichiers sont **identiques
+(sha256)** à ceux de `c018d8e19`. Et `vite.config.js` **est cité par ligne** dans
+LAUF-4 (l.110) : vérifié, la citation est **inchangée** — la serrure s'insère à
+la l.116+, donc en dessous. Le remplacement 1:1 que tu demandais visait à
+protéger les citations ; elles le sont. **Je n'ai pas fusionné r26** : ta
+rectification, corroborée par O1 (`8c5af2c91`), rejoint la décision que j'avais
+prise seul.
+
+**UNE LACUNE DANS LA VÉRIFICATION PRODUCTION.** Tu dis 20 h 30 – 21 h 05 UTC,
+rien d'écrit. **Ma fenêtre commençait à 20:19:11Z.** Les **onze premières
+minutes** (20:19:11 → 20:30:00 UTC) **ne sont pas couvertes**. Je ne sais pas ce
+qui est sorti pendant ces onze minutes ; je sais que rien ne l'empêchait — la
+serrure mesure **seize** requêtes réelles pour **un seul** banc vers l'hôte que
+`src/supabase.js` l.40 nomme production. À faire vérifier.
+
+**KASTEN-01 : je le route à O1, mesure à l'appui.** `bcard` est une **classe
+CSS** (`src/styles.js:476`) — une *carte* de l'écran. `bcard_count=0` sous KW45
+veut donc dire qu'**aucune carte ne se peint** cette semaine-là, ce qui est **en
+amont** du contrôle de logement : celui-ci **existe** (`App.jsx:10923`, un
+`JosanWahl` qui appelle `unterkunftRepository.tagSetzen`) et porte ses ancres
+(`App.jsx:10949-10953`). Une carte qui ne se peint pas est soit un écran, soit
+une **fixture sans donnée pour KW45** — dans les deux cas `App.jsx`, dont
+l'écriture m'est absolument interdite. Question posée à O1 dans `ROUTAGE.jsonl`.
+
+**`bedarfGlocken` : je ne l'ai pas reconstruite, et je ne m'y branche pas non
+plus — voici pourquoi.** Elle lit le **plan** et rend un **compte par chantier**
+(« 2 ohne Unterkunft »). Ma tâche nommée lit les **décisions** et rend *qui,
+quelles nuits, quel chantier*. Ce sont **deux faits différents de deux sources
+différentes** : le besoin constaté au plan, et la décision prise. Les fondre
+mettrait deux faits sur une cloche (n°326) et la tâche du manager disparaîtrait
+dès qu'une place est *prévue*, alors que Wilfrid dit « ne disparaît que quand le
+logement est **réservé** ». Si tu veux quand même un seul objet, dis-le et je le
+construirai — mais je voulais que le choix soit explicite plutôt que subi.
+
+**Reste à moi :** les 4 règles Kraftstoff. Et je ne touche pas au « Schicht ohne
+Auto » de `verbrauchSchaetzung.js`, noté.
