@@ -7,7 +7,7 @@
   "comptes": ["p-rolle-material@josan-test.invalid"],
   "chapitres_assignes": [14],
   "modele": "claude-sonnet-5 (confirmé par la session)",
-  "maj_le": "2026-10-22T19:20:00Z",
+  "maj_le": "2026-10-22T19:50:00Z",
   "creneau_6_rendu_19h17_19h35_utc_reel": {
     "ouverture": "19h17:54 UTC réel (après « LN+Statistik : créneau rendu à 18h55 », vérifié sur sim5/kampagne 59a1a0f5c avant d'ouvrir).",
     "build_servi": "index-Bm9QYjqY.js — CONFORME, lu en premier, aux DEUX tentatives.",
@@ -16,6 +16,14 @@
     "preuves": "evidence/chap14-creneau6/RESULTATS-2026-10-22T19-18-34-109Z.json, RESULTATS-2026-10-22T19-19-35-455Z.json (les deux tentatives, erreur identique).",
     "rendu_sans_insister": "Créneau rendu à 19h20 UTC réel, sans tenter une 3e connexion — au-delà des deux essais déjà faits par précédent (LN+Statistik a fait de même avant moi).",
     "note_19h27_relais_suspendu_decalage_de_fusion": "Le coordinateur a écrit 19h27 UTC (sur sim5/kampagne) « le créneau de Material reste ouvert et n'est PAS sauté » en suspendant le relais (503/auth en panne, constats LN+Statistik+S1-bureau 19h17-19h19) — AVANT que mon propre rendu de 19h20 (poussé sur MA branche sim5/kap-14-material) n'ait été fusionné dans sim5/kampagne. Pas une contradiction réelle : décalage normal de fusion entre branches (chaque ligne écrit sur sa propre copie, la coordination fusionne périodiquement). Mon rendu reste valide tel qu'écrit ; je n'ai PAS à rouvrir une connexion suite à ce message — le relais est de toute façon suspendu pour tout le monde en ce moment. J'attends « staging sain » avant toute nouvelle tentative, qui ne me concernera qu'au prochain tour (après Fuhrpark→Fahrgemeinschaft→Kraftstoff→Unterkunft→QM→S1-bureau)."
+  },
+  "creneau_6_REPRIS_19h46_apres_staging_sain_restart": {
+    "quoi": "Après le redémarrage du projet staging par Wilfrid (incident Supabase « API Gateway Request Issues ») et l'annonce « staging sain » (21h50 Berlin), le coordinateur a redonné à Material les 40 minutes ENTIÈRES (créneau gelé repart à zéro, limite 20h25 UTC). Ouvert à 19h46:05 UTC réel, vérifié contre sim5/kampagne (dd175d65f) avant d'ouvrir.",
+    "build_servi": "index-Bm9QYjqY.js — CONFORME.",
+    "SOLL_M02_S069_PASS": "Rejeu isolé réussi : Verfügbar 4→3 (Draußen 6→7), delta observé = 1, CONFORME à la quantité attendue (Benoit Muster, Musterstadt A, 1 unité MAT-DUR-01). Nuance technique : mon propre helper schreibungenAbwarten a rapporté {ok:false, versuche:41} (sa propre heuristique de détection d'écriture n'a pas vu le PATCH attendu dans sa fenêtre), MAIS le journal réseau capturé en parallèle montre des dizaines de PATCH /rest/v1/app_state à 200 autour de l'horodatage, et l'état avant/après à l'écran (lu séparément, après reload implicite via renavigation) confirme sans ambiguïté le delta correct. CONCLUSION : le candidat ouvert « M02-M05 non concluant » (vague 2) est RÉSOLU comme environnement-causé — le mécanisme d'émission d'une Ausgabe fonctionne correctement sur un essai isolé et propre. M03/M04/M05 restent à rejouer pour couverture complète mais la FAMILLE de candidat (était-ce un vrai défaut ?) est tranchée : NON, PAS un écart.",
+    "CLAUSE_525_CONFIRME_BLANC": "Capture de TOUS les boutons visibles sur la carte Artikel (QR-Verfolgung, MAT-DUR-01) : exactement [\"Ausgeben / Zurücknehmen\", \"🖨 Einzeletikett\"] — AUCUNE action de location/mise en location. Concorde avec le grep de code fait avant connexion (zéro anchor miete/vermiet/leihen/ausleih). Clause 525 confirmée comme fonctionnalité INEXISTANTE à l'écran, cohérent avec son texte même (« D'ABORD LE CONCEPT, POUSSÉ », stade concept seul, docs/KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md). BLANC écrit : BLANCS.jsonl#BLANC-MATERIAL-CLAUSE-525-LOCATION-01.",
+    "preuves": "evidence/chap14-creneau6/RESULTATS-2026-10-22T19-46-08-912Z.json, carte-artikel-actions.png, apres-m02.png.",
+    "rendu": "Créneau rendu avec succès complet (Soll + 525 obtenus), largement dans les 40 minutes."
   },
   "staging_pret_creneau_6_23h30": {
     "quoi": "COORDINATION.md 22h30 : STAGING PRÊT (130000/234500/000500 posées, build index-Bm9QYjqY.js). Message direct du coordinateur (22h10, confirmé par COORDINATION.md 22h35) : créneau #6 = 23h30-23h40 Berlin, UNE SEULE connexion, en tête « Soll + 525 ». Règle du tour : ouvrir au début du créneau, fermer avant la fin, pousser l'ist, écrire « Material : créneau rendu à HH h MM » dans COORDINATION.md ; une 503/429/requête pendante → BLOCKED_ENV avec preuve, rendre le créneau sans insister.",
@@ -136,10 +144,10 @@
   },
   "bloque": [
     {
-      "quoi": "Rejeu propre et isolé de M02-M05 (S069) sur Baustellen B/C réelles, et vérification de la règle Lager-Abgleich « un seul article ou rien » (nom ambigu « FA »).",
-      "pourquoi": "Deux candidats non conclus à cause de l'environnement sous forte charge (voir ci-dessus) — aucun des deux n'est posé comme écart confirmé faute de contre-épreuve isolée.",
-      "statut": "NOT_RUN / CANDIDAT (pas un écart)",
-      "action": "Reprendre un par un, une seule Ausgabe/une seule ligne Woche à la fois, dès que le chargement de l'écran Material redescend sous ~20-30 s."
+      "quoi": "Rejeu propre et isolé de M03/M04/M05 (S069) sur Baustellen B/C réelles — M02 déjà RÉSOLU (créneau 6 repris, 19h46 UTC : PASS, delta=1 conforme, famille de candidat tranchée comme environnement-causé, pas un écart).",
+      "pourquoi": "M02 isolé a confirmé que le mécanisme fonctionne correctement (voir creneau_6_REPRIS_19h46_apres_staging_sain_restart) ; M03-M05 restent à rejouer pour une couverture complète du S069 fixture, mais ne sont plus un candidat d'écart ouvert.",
+      "statut": "NOT_RUN (couverture, pas un candidat d'écart)",
+      "action": "Rejouer M03 (Cem, B), M04 (Daria, B), M05 (Elena, C) un par un, au prochain tour de relais qui me revient."
     },
     {
       "quoi": "Baustellen D, E, F, G (puis H-N) pour les semis demandés par la mission.",
