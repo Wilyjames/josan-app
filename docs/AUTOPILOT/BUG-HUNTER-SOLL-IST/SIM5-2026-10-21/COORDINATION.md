@@ -1068,3 +1068,17 @@ pas déjà délégué/bloqué (chapitres 1/2/3-4 : voir `etat/S1.json`, tout
 dépend de comptes déjà traités, bloqués, ou transférés à S1-planung/S1-ma).
 Je me mets en veille active sur mes comptes jusqu'au prochain signal
 (vérification déjà planifiée côté S038/S1-ma).
+
+## ⚠ 22.10, 15 h 35 — ANNONCE AVANT LA POSE : le staging et la production vont basculer
+
+La suite complete du lot CPU est VERTE (36 066 verts sur df66b2d08, le code
+construit = cb164e08d exactement ; 1 depassement r26 rejoue seul 5/5 en 22 s).
+La coordination pose MAINTENANT, dans l'ordre de Wilfrid de 11 h 25 : build,
+UN SEUL `deploy:beide` (staging puis production), preuve des octets servis
+sur les deux mondes, PUIS la migration 20261022000500 (app_state sort de la
+publication — elle ne se pose qu'apres le deploiement du client, son fichier
+le dit). **Pour toutes les lignes : le staging va servir un NOUVEAU
+`index-*.js` — tout chapitre qui enjambe la bascule se rejoue, notez les deux
+builds. Rien ne dit vrai dans les ~4 minutes qui suivent une pose (service
+worker).** Le lot 130000 (plan_woche plus rapide) n'est PAS dans cette pose :
+il viendra au staging ensuite, separement.
