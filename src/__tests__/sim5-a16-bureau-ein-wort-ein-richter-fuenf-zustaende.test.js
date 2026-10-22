@@ -42,17 +42,24 @@ const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 /** Une semaine jouable : `weekEinsaetze` lit `blocks[].days[]`, et le
  *  `wirk.zaehlt` vient du statut de la journée. On passe donc par la vraie
  *  fonction de la maison plutôt que par un objet inventé. */
+//  Le fixture a été MESURÉ contre `weekEinsaetze` avant d'écrire la moindre
+//  clause, et il a fallu le reprendre deux fois : une journée n'existe que si
+//  `tagGeplant(D)` ou `b.titles[d]` la nomme (woche.js:789), et l'annulation
+//  se dit « Storniert » — `statusWirkung` (lohn.js) ne reconnaît pas la
+//  graphie « Schicht storniert », et la journée comptait encore. Un banc dont
+//  le fixture ne produit rien est vert pour rien.
 const semaine = () => ({
   tag: "2026-W43", monday: "2026-10-19",
   blocks: [{
-    titles: ["Frankfurt", "", "", "", "", "", ""],
+    titles: ["Frankfurt", "Frankfurt", "Frankfurt", "Frankfurt", "Frankfurt", "", ""],
     pers: [
       { perDay: [{ gemeldet: "Hans Müller" }, { gemeldet: "Hans Müller" },
         { gemeldet: "Hans Müller" }, { gemeldet: "Hans Müller" },
         { gemeldet: "hans müller" }, null, null] },
       { perDay: [{ gemeldet: "Ayşe Yıldız" }, { gemeldet: "Ayşe Yıldız" }, null, null, null, null, null] },
     ],
-    days: [{}, {}, {}, {}, { status: "Schicht storniert" }, {}, {}],
+    days: [{ uhrzeit: "06:00-14:00" }, { uhrzeit: "06:00-14:00" }, { uhrzeit: "06:00-14:00" },
+      { uhrzeit: "06:00-14:00" }, { uhrzeit: "06:00-14:00", status: "Storniert" }, {}, {}],
   }],
 });
 
@@ -152,7 +159,7 @@ describe("A16 bureau · les trois écrans LISENT ce juge", () => {
     // à quelle version elle en est. Sans le plan, on ne PRÉTEND rien.
     const w = semaine();
     const e0 = unbestaetigteVon(w, "Hans Müller", new Map())[0];
-    const conf2 = { "2026-W43_hansmuller": { ts: "2026-10-20T08:00:00Z", schichten: {
+    const conf2 = { "2026-W43_hans müller": { ts: "2026-10-20T08:00:00Z", schichten: {
       [`b0:t${e0.tag}:p0`]: { st: "bestaetigt", ts: "2026-10-20T08:00:00Z",
         v: "une-empreinte-qui-nest-plus-la-bonne", snap: { b: "Frankfurt", u: "06:00-14:00" } } } } };
     const avecPlan = bestaetigungenVon(conf2, "Hans Müller", { weeks: [w] });
