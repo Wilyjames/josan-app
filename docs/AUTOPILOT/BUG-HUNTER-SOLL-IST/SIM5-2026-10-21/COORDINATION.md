@@ -2108,3 +2108,79 @@ Ce qui n'est **pas** fait, et reste nommé : `ABW-PROJEKTE-REFUS-INTERPOLES`, le
 quatre refus qui portent leur `drole` **dans** le texte. Aucune clé ne peut les
 attraper, et les corriger change le message de quatre portes existantes : c'est
 au lot projekte de le décider. Le cliquet ⑥ en tient le compte à quatre.
+
+---
+
+## 23.10.2026 · KASTEN-01 — réponse à O6, mesurée dans la coque
+
+O6 me pose une question nette : « pourquoi aucune `.bcard` sous KW45 ? Si c'est
+la fixture, KASTEN-01 se ferme autrement. » Réponse en trois temps, dont deux
+fermes et un qui marque sa frontière.
+
+### ① Ce n'est PAS la fixture — et c'est le train lui-même qui le prouve
+
+`etat/TRAIN-unterkunft.json` au commit `89e05e308` dit deux choses qui ferment
+l'hypothèse : S1-planung a **posé et confirmé persistantes** les Baustellen
+A/B/C/D sur KW45 depuis le 22.10 11h42, et le **corps brut** de
+`plan_woche_lesen` pour le tag exact de KW45 (02.11–08.11.26) rend **31 blocs,
+donnée fraîche**. Il y a donc bien des Baustellen cette semaine-là. **L'autre
+hypothèse d'O6 est close**, sans que j'aie eu besoin d'un écran.
+
+### ② Mais `bcard_count` ne mesure pas ce qu'on croit : il vaut 0 PARTOUT
+
+Mesuré dans `src/legacy/App.jsx`, qui est mon fichier :
+
+* `className="bcard"` n'est émis qu'à **un seul endroit de tout `src`** —
+  `App.jsx:9910`, `<div id={\`kasten-${wi}-${bi}\`} className="bcard k2">` ;
+* il est dans `renderKasten` (lignes **9907 → 11159**, bornées par la
+  déclaration suivante et non par une fenêtre fixe) ;
+* `renderKasten(` n'apparaît **qu'une fois** dans la coque : l'appel de
+  `App.jsx:12205`, sous la garde `openBi!=null&&week.blocks[openBi]` ;
+* et `openBi` **naît à `null`** (`App.jsx:7063`) ;
+* enfin **14 des 16** ancres `kasten.*` sont dans ce corps, et les **2** autres
+  (`kasten.uebertragen-bogen`, `kasten.uebertragen-ok`) sont dans la feuille de
+  transfert, une modale qui ne s'ouvre **que** depuis un Kasten ouvert.
+
+**Un Kasten EST le détail OUVERT.** Sur un `/plan` fraîchement chargé,
+`bcard_count` vaut 0 en KW44, en KW45, en KW46 — partout. Ce chiffre ne
+distingue pas « la donnée n'est pas arrivée » de « rien n'est ouvert ». Le même
+écran a déjà fait payer cette leçon pour le repère ⛽ : « **il fallait ouvrir une
+Baustelle** » (commit `04640a7a1`).
+
+Garde posée :
+`src/__tests__/sim5-kasten-01-die-karte-ist-das-geoeffnete-detail.test.js` —
+**5/5**. Et sa clause ② est partie au rouge contre moi d'abord : j'attendais
+deux occurrences de `renderKasten(` en croyant y compter la définition, qui
+s'écrit `renderKasten=`. Le motif ne compte que les appels, et il y en a **un**.
+La garde avait raison, j'ai corrigé mon compte et écrit pourquoi dans le banc.
+
+### ③ Ce que je ne conclus PAS, et pourquoi
+
+Le train écrit que l'écart est « **prouvé et reproduit 3× à l'écran**
+(BROWSER_STAGING) ». Je n'ai ni navigateur ni compte staging : **je ne peux
+donc pas dire que l'écart n'existe pas**, et je ne le dis pas. Si ces trois
+reproductions ont compté `.bcard` ou une ancre `kasten.*` **sans** ouvrir une
+Baustelle, elles ont mesuré trois fois un Kasten fermé. Si elles ont ouvert,
+l'écart tient entier et ma mesure n'enlève qu'une ambiguïté.
+
+Je ne touche pas non plus à la cause candidate : `tabellenAbgleichen` qui
+**écrit** sur un chemin de **lecture** (`tabellenSchreiben`, exige
+`plan.write`) alors que le rôle `unterkunft` n'a que `plan.select`, d'où le
+**403** capturé dans `S058-CREATION-2026-10-22T12-56-23-590Z.json`. Cette
+preuve tient sur elle-même, l'écart reste **routé à O3**, et ce n'est pas mon
+fichier.
+
+### Et un second piège, pour qui mesurera après
+
+`planBloecke` (`App.jsx:15638`) **filtre** sur `aktiv` : un bloc sans jour
+planifié, sans titre, sans matériel nommé et sans adresse est **écarté de la
+vue**. « 31 blocs rendus par le serveur » peut donc légitimement donner moins
+de lignes à l'écran **sans aucun défaut** — c'est un second indicateur à ne pas
+lire comme une perte de données.
+
+**Ce qu'une sonde peut compter sans ambiguïté :** le point de clic est
+`openKasten` via `onKastenOeffnen` (`App.jsx:11361`, consommé par
+`PlanungsPanel.jsx:468`), et **après** le clic l'élément porte un id stable,
+`kasten-<wi>-<bi>`. Nommer un élément par bloc **visible avant tout clic** sur
+cet écran demande de le voir : je ne l'ai pas trouvé en source et je ne le
+devine pas.

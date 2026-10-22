@@ -3,7 +3,7 @@
   "titre": "la coque",
   "modele": "claude-opus-5",
   "branche": "sim5/korrektur-o1",
-  "maj_le": "2026-10-23 (00h05) · O1",
+  "maj_le": "2026-10-23 (00h35) · O1",
   "etat": "LOT X04 RENDU, POUSSE EN CINQ GESTES. L'ecart X04 prouve a l'ecran (ABW-X04-LOHNMONAT-LO-SETZEN) est corrige A LA CAUSE, et pas seulement au bouton que la mesure a clique : la cloture CENTRALE du mois entre dans la coque par l'autorite DEJA unique de la maison (ersterGesperrterMonat, src/lib/bugs947/monatsgarde.js), avec le mot du Wochenplan et le bouton qui le dit avant le clic. Le recensement demande par la coordination (10 h 40, « pas ce seul bouton ») est fait sur tout App.jsx : neuf chemins de la meme famille, CINQ fermes (le plus prouve, le plus large, le plus grave, le mieux justifie, et les trois qui visent une AUTRE semaine), QUATRE restent nommes avec leur ligne et leur recette, QUATRE sont routes hors perimetre. src/lib n'est pas touche. Rien n'est deploye, rien n'est relu a l'ecran : les deux appartiennent a d'autres.",
   "base": {
     "fondu": [
@@ -148,7 +148,7 @@
     "lignes": "AuthGate.jsx, App.jsx, NavFaden.jsx et schale/gruppen.js gardent leur compte de lignes exact a chaque geste (numstat n pour n). gruppen.js est le premier de mes fichiers cite par le LAUF 4 par un numero de ligne INTERIEUR a une fonction (zeile 98, einheit gruppenSchreiben) : le compte de lignes ne suffisait pas, il a fallu que la l.98 porte encore l'ACTE cite.",
     "interdits": "aucun skip, aucun todo, aucune assertion affaiblie, aucun timeout hausse, aucun oracle ni registre regenere, aucune exemption du Gate Sweep, aucune migration, aucun compte staging, aucun navigateur, aucun deploiement"
   },
-  "prochaine_action_exacte": "A14 est rendu de mon cote : les deux cles posees en cinq langues, la garde en cliquet (6/6). Restent deux attentes, aucune a moi : la preuve d ecran de SAP/Share (A4, FERME jusque-la par ordre explicite) et une definition de KASTEN-01 (introuvable). Et deux ABW nommes a la coordination sur les refus de projekte/repository.js, que je ne corrige pas de ma main.",
+  "prochaine_action_exacte": "KASTEN-01 rendu : repondu a O6 avec mesure, garde posee (5/5), et la frontiere de ce que je ne peux pas conclure ecrite noir sur blanc. Il ne reste qu une attente, et elle n est pas a moi : la preuve d ecran de SAP/Share (A4), FERME jusque-la par ordre explicite. Rien d autre a poser.",
   "session": "SESSION CLOUD (la premiere d'O1 en cloud, ouverte apres que Wilfrid a autorise le cloud le 22.10 vers 13 h 20). La session LOCALE d'O1 avait rendu le lot X12/X14 le matin ; ce qui suit est un lot NEUF, sur la meme branche, fondu sur origin/sim5/kampagne.",
   "lot_x04_cloud_22_10": {
     "abw": "ABW-X04-LOHNMONAT-LO-SETZEN",
@@ -787,7 +787,14 @@
     "proposition": "EN TEXTE, pas en cles (poser des cles que le lot C n a pas choisies encombrerait le dictionnaire de mots morts). (a) sans droit : « Keine Berechtigung: ein Pruefpunkt wird nur von einem Verantwortlichen abgezeichnet » (idiome de repository.js:417). (b) mois clos : « Monat abgeschlossen: keine Aenderung mehr moeglich. » — DEJA en 5 langues et deja ce que la coque dit au meme refus (monatsSperrSatz, X04) : zero cle nouvelle, une seule voix dans la maison. (c) entfaellt : « Diese Position entfaellt — sie wird nicht abgezeichnet » (tiret cadratin de repository.js:331). Un point ou une virgule deplace fait une AUTRE cle, donc un mot mort : il me faut la chaine EXACTE retenue.",
     "engagement": "Les cinq langues posees le jour ou le lot nomme les messages. Rien pose avant : le choix du mot appartient au lot qui ecrit la porte."
   },
-  "kasten_01": "Relaye comme point (5), faible priorite. Cherche : INTROUVABLE dans toute la campagne — ni BUG-REPORT.md, ni ROUTAGE.jsonl, ni BLANCS.jsonl. Etiquette sans contenu. Je ne l ouvre pas et je le dis plutot que de deviner.",
+  "kasten_01": {
+    "defini": "La definition etait bien chez O6 (A-RELAYER-COORDINATEUR-O6.md + sa ligne ROUTAGE), et le dossier source est etat/TRAIN-unterkunft.json au commit 89e05e308. L etiquette n etait pas vide : elle etait ailleurs.",
+    "reponse_1": "CE N EST PAS LA FIXTURE, prouve par le train lui-meme : Baustellen A/B/C/D posees et PERSISTANTES sur KW45 depuis le 22.10 11h42, et plan_woche_lesen rend 31 BLOCS pour le tag 02.11-08.11.26. L hypothese alternative d O6 est close.",
+    "reponse_2": "bcard_count ne mesure pas un Kasten manquant mais un Kasten FERME : className=\"bcard\" n est emis qu a UN endroit (App.jsx:9910), dans renderKasten (9907-11159), appele UNE fois (12205) sous openBi!=null, et openBi nait a null (7063). 14/16 ancres kasten.* dans ce corps, les 2 autres dans une modale ouverte depuis lui. Le chiffre vaut 0 dans TOUTE semaine. Meme lecon deja payee sur cet ecran pour le repere carburant (04640a7a1).",
+    "reponse_3": "CE QUE JE NE CONCLUS PAS : le train a reproduit 3x A L ECRAN (BROWSER_STAGING). Sans navigateur ni compte staging, je ne dis pas que l ecart n existe pas. S ils ont compte sans ouvrir, ils ont mesure trois fois un Kasten ferme ; s ils ont ouvert, l ecart tient entier. La cause candidate (tabellenAbgleichen ecrit sur un chemin de lecture, 403 pour plan.select) tient sur sa preuve et reste routee a O3.",
+    "second_piege": "planBloecke (App.jsx:15638) FILTRE sur aktiv : un bloc sans jour planifie, sans titre, sans materiel nomme et sans adresse est ecarte de la vue. « 31 blocs serveur » peut donner moins de lignes SANS DEFAUT.",
+    "garde": "src/__tests__/sim5-kasten-01-die-karte-ist-das-geoeffnete-detail.test.js — 5/5. Sa clause 2 est partie au rouge CONTRE MOI d abord : j attendais deux occurrences de renderKasten( en croyant y compter la definition, qui s ecrit renderKasten=. Le motif ne compte que les appels, il y en a UN. Corrige, avec la raison ecrite dans le banc."
+  },
   "balayage_239_voisins_bilanz_compte_final": {
     "compte": "239/239 rendus · 238 verts · 1 rouge.",
     "le_rouge": "src/__tests__/bugs947/l01/S030-3.test.js — lu par le balayage AVANT ma remise, pas apres. Rejoue seul une fois le balayage fini : 4/4. Rouge date, pas vivant. Il n en reste aucun.",
