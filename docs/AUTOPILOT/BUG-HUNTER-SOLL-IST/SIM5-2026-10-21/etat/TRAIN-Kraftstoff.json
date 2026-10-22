@@ -6,7 +6,7 @@
   "comptes_a_moi": [
     "p-rolle-kraftstoff"
   ],
-  "maj_le": "2026-10-22T22:12:00+02:00",
+  "maj_le": "2026-10-22T22:40:00+02:00 (heure de recit de la campagne ; vu depuis COORDINATION.md commit df123537d)",
   "statut_global": "BLOQUE SUR LA CONNEXION elle-meme cette passe (12 echecs sur 14 tentatives, deux chemins de garde distincts) -- S073 (prerequis du chapitre 15) TOUJOURS PAS JOUE par S1-ma a cette heure non plus, verifie par lecture de la branche sim5/kap-ma. Rien a corriger cote Kraftstoff : ni un ecart d'application, ni un geste a jouer qui n'attende pas deja quelque chose.",
   "pose_du_debut_de_passe": [
     "git fetch origin && git checkout sim5/kap-15-kraftstoff",
@@ -105,5 +105,25 @@
     "constat": "build_servi attendu desormais = index-Bm9QYjqY.js sur les DEUX mondes (md5 440b44486fa5), pose depuis le commit 9fc703d83 (cpu/signal-fanout), annonce par la coordination principale a 22h05. AVANT ce build (jusqu'a 17h54 au moins) le build servi etait index-DDW1eYaE.js. A la prochaine (et unique) tentative de connexion, je dois LIRE le build_servi reellement servi et le comparer a index-Bm9QYjqY.js avant de faire confiance a toute mesure -- si un autre build est servi, le signaler comme fenetre CPU (blanc), pas un ecart, meme methode que l'episode 15h40-16h20 de cette meme passe.",
     "staging_pret_toujours_absent": "Confirme a la source (COORDINATION.md ligne ~1718-1720) : staging repond HTTP 200, mais la migration 20261022130000 (plan_woche plus rapide) n'est PAS posee -- sans elle /plan reste en attente indefinie (pend). Le signal « STAGING PRET » sera ecrit DANS COORDINATION.md par la coordination (principale ou cloud) SEULEMENT. AUCUNE connexion de ma part jusqu'a ce signal explicite, inchangeage depuis la consigne de 19h45.",
     "ordre_de_reprise_campagne_rappele": "Le message precise aussi (hors de mon perimetre direct, pour memoire) : ordre de reprise inchange = S028 puis S034, une connexion espacee a la fois -- cela concerne les lignes qui jouent S028/S034 (planung), pas Kraftstoff directement, mais confirme que S028 (prerequis de S073, donc du chapitre 15) reste bien le premier geste attendu apres le signal, cote planung."
-  }
+  },
+  "signal_staging_pret_22h30_et_creneaux_22h35": {
+    "verifie_sur": "git fetch origin sim5/kampagne, lecture directe de COORDINATION.md (commit df123537d, sections '22.10, 22 h 30' et '22.10, 22 h 35'), pas seulement le message relaye.",
+    "constat": "STAGING PRET est reellement ecrit par la coordination principale (22h30) : 3 migrations posees (130000, 234500, 000500), build_servi final = index-Bm9QYjqY.js. Le coordinateur cloud (22h35) organise la reprise en CRENEAUX DE 10 MINUTES, UNE SEULE CONNEXION A LA FOIS sur les 12 lignes, dans un ordre fixe.",
+    "mon_creneau": "# 9, a 00 h 00 (narratif), tache = 'Soll + 523'. Ouvrir ma connexion AU DEBUT de ce creneau, la fermer AVANT sa fin (avant 00h10, debut du creneau suivant), pousser mon ist, puis ecrire dans COORDINATION.md une ligne 'Kraftstoff : creneau rendu a HH h MM'.",
+    "regle_premier_geste": "Tout premier geste de ma connexion = lire build_servi sur la page. Si ce n'est PAS index-Bm9QYjqY.js, m'arreter immediatement (fenetre de pose, pas une mesure valide).",
+    "regle_incident": "Une 503, un 429 ou une requete qui reste pendante (jamais de reponse dans le delai) -> classer BLOCKED_ENV avec preuve (capture/instrumentation reseau comme _diag-garde-netz3.mjs), rendre le creneau, NE PAS insister ni retenter dans le meme creneau.",
+    "rien_avant_mon_tour": "Je n'ouvre AUCUNE connexion avant mon tour : les creneaux 1 a 8 (S1-bureau, S1-planung, S1-ma, Lohn, LN+Statistik, Material, Fuhrpark, Fahrgemeinschaft) doivent passer avant moi. Je surveille COORDINATION.md (git fetch seul, sans navigateur) pour voir ces creneaux se rendre un par un, et je ne me connecte que lorsque mon tour est raisonnablement arrive (ou qu'un message du coordinateur me l'indique explicitement)."
+  },
+  "plan_execution_connexion_unique_creneau_9": [
+    "0. git fetch + merge sim5/kampagne une derniere fois juste avant d'ouvrir, pour prendre tout changement de derniere minute (ex. un creneau annule/redonne).",
+    "1. Ouvrir UNE SEULE connexion p-rolle-kraftstoff (comptes.mjs#ouvrirCompte).",
+    "2. Lire build_servi immediatement. Si != index-Bm9QYjqY.js : noter BLOQUE_BUILD, fermer, rendre le creneau, ne PAS mesurer.",
+    "3. Si build correct : aller direct a l'onglet Verbrauch (clause 523①) -- deja identifie comme la verification prioritaire (VerbrauchWoche.jsx, tableau hebdomadaire par Mitarbeiter). Capturer ecran (filtre des 5 identites de jeu uniquement) + noter presence/forme.",
+    "4. Puis parcourir les ecrans jamais charges dans l'ordre deja ecrit (ecrans_kraftstoff_jamais_charges_passent_en_premier) tant que le temps du creneau le permet : Belege & Konten, Zuordnung, Ruckzahlungen, Bericht, Baustellen-Postfach (panel Tankbeleg, verifier aussi clause 523③ -- un Kraftstoffpostfach dedie existe-t-il, ou seulement ce panel generaliste ?).",
+    "5. Si le temps restant le permet seulement : Tankkarten/Auswertung/export.",
+    "6. A 2 minutes de la fin du creneau (peu importe ou j'en suis) : arreter la mesure, fermer la connexion proprement (pas de deconnexion brutale qui laisserait une session ouverte pour le prochain creneau).",
+    "7. Remplacer ist/kapitel-15.json si le chapitre 15 a avance (S073 toujours verifie en premier via DEMANDES-MA.jsonl -- si toujours BLOCKED_ENV, le noter une derniere fois sans rejouer S074-S077).",
+    "8. git add + commit + push le ist et l'etat MIS A JOUR (un seul commit, pas un par ecran, pour rester dans le temps du creneau).",
+    "9. Ecrire dans COORDINATION.md (append) : 'Kraftstoff : creneau rendu a HH h MM' + un resume d'une ligne (ecarts trouves / rien a signaler / BLOQUE_BUILD), puis push ce fichier aussi."
+  ]
 }
