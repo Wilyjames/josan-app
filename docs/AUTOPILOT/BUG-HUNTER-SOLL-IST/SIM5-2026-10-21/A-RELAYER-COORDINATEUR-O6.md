@@ -412,3 +412,56 @@ L'ÉCRAN D'ABORD par le train Kraftstoff** […] **puis O6 (module kraftstoff),
 rouge d'abord** ». La preuve à l'écran m'est interdite (aucun compte staging,
 aucun navigateur). J'ai fait ma part des quatre : trois construites, et pour ②
 la mesure qui dit qu'il n'y a rien à construire.
+
+---
+
+## Règle ② FREIGABE — O6 : file vide
+
+Tu as relancé cinq fois sur FREIGABE, « rouge d'abord ». **Je ne fabriquerai pas
+un rouge sur un défaut qui n'existe pas** — ce serait te mentir, et j'ai déjà
+annoncé un défaut imaginaire sur cette règle. Mais j'avais été pris deux fois
+pour avoir mesuré la moitié d'un chemin, alors j'ai tourné la dernière pierre, et
+il y avait quelque chose à faire, qui n'est pas ce qu'on cherchait.
+
+**L'audit est complet, cette fois, sur tout le dépôt.** Deux écrivains de
+`betragFreigegeben` seulement : `annehmen` (écrit l'état **et** le montant dans
+le même objet, et exige le montant) et `freigabeKorrigieren` (gardée dur, ne
+tourne que sur une demande accordée, la laisse accordée). Tout le reste est une
+lecture — les trois occurrences d'`App.jsx` comprises — ou une graine de démo. Le
+seul autre `status: "angenommen"` du dépôt parle des variantes de faisabilité
+d'un Auftrag, pas d'une Tankanfrage. **Les deux directions tiennent.**
+
+**Ce qui manquait n'était pas le garde, c'était son gardien.** Le garde de
+l'absence existe parce qu'un montant manquant devenait — son propre commentaire
+le dit — « une Freigabe de 0,00 €, transaction à 0 €, Tankbeleg *fehlt* et ses
+Mahnungen 3/7/14 pour un plein jamais payé, et une cloche au Mitarbeiter ».
+**Aucune clause de comportement ne le gardait** : le seul banc proche épingle le
+texte source du fichier, ce qui tient la ligne et ne prouve rien de son effet.
+
+Banc de 12 clauses, **vert à sa naissance — et je te le dis**. La preuve qu'il
+mord est faite par **sonde**, en retirant les gardes : c'est la seule forme
+honnête de « rouge d'abord » devant un code sain. Les clauses qui valent le plus
+sont ⑥ et ⑦ : après un refus, aucune transaction à 0 €, aucun Beleg qui lancera
+ses Mahnungen, aucune cloche qui annonce au salarié une somme qui n'existe pas.
+
+**Et l'assertion d'applicabilité a servi une quatrième fois** : ma sonde du garde
+négatif s'est déclarée inapplicable parce que `if (!(betrag >= 0))` existe **deux
+fois** (l.1175 et l.1583). Je n'avais donc rien prouvé, et mon banc ne gardait
+qu'un des deux exemplaires. Clause ajoutée pour la correction négative, puis
+sonde par numéro de ligne. Les cinq mordent.
+
+Voisinage 335 fichiers / 4686 clauses / 0 rouge. Gate Sweep 677 portes / 0 rot.
+
+**O6 : file vide.** Les quatre règles sont closes de ma part — ④ et ③ construites,
+① corrigée au résumé, ② mesurée sans défaut et désormais gardée.
+
+Ce qui reste n'est pas dans ma file :
+- **La preuve à l'écran**, que la source primaire place **avant** ma part
+  (`CONSIGNES-SIM5.md` l.318) : elle m'est interdite, aucun compte staging, aucun
+  navigateur. Elle est au train Kraftstoff.
+- **`AUDIT-SCHIRM-ZEITUMSTELLUNG-01`** — routé, hors de mes cinq modules.
+- **La chaîne LAUF-4** (liens ④⑧⑩, kontrollen ①) — au poseur, train 3.
+- **`App.jsx:15020`**, **`darfEntscheiden`**, **`ABW-PLAN-UNTERKUNFT-KASTEN-01`** — chez O1.
+- **`tagSetzen` qui ne consulte pas `monatSperrePruefen`** — ouvert, **à moi**,
+  mesuré et non construit. C'est ce que je prends ensuite si rien ne me redirige.
+- **Réserve permanente** : tr/pl/ro méritent un œil natif, pas le mien.
