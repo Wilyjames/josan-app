@@ -32,8 +32,16 @@ suivie, pas le message : c'est tout l'objet de la vérification.
 
 ## 2. Ce que la mesure a trouvé — deux écarts sur quatre, pas quatre
 
-Relevé par **appel direct** de `src/lib/roles.js` (module feuille, aucun import,
-donc interrogeable sans dépendance ajoutée) sur HEAD `903776dbc` :
+Relevé par **appel direct** de `src/lib/roles.js` sur HEAD `903776dbc`, sans
+dépendance ajoutée.
+
+> **Correction d'une affirmation que j'avais d'abord écrite ici.** J'ai noté
+> « module feuille, aucun import » : **c'est faux**. `roles.js:1` importe
+> `{ emLow } from "./format.js"` ; mon `grep "^import"` l'avait raté parce que
+> la ligne 1 porte un BOM. L'appel direct fonctionne quand même (le voisin est
+> là), mais la raison que j'avais donnée n'était pas la bonne, et c'est ce qui
+> a fait échouer ma première tentative de mesure différentielle hors du dépôt.
+> Faite ensuite par **arbre de travail détaché** sur `HEAD~1`.
 
 | droit demandé | vue de la maison | état mesuré AVANT |
 |---|---|---|
@@ -120,6 +128,7 @@ la fermeture de l'écriture est *préexistante*, et non une chose que ce lot fab
 | ⑧ | aucun droit retiré : les 33 vues QM et 35 vues EL d'avant sont toutes là |
 | ⑨ | jamais une seconde liste : les entrées vivent déjà dans les tables de menu d'App.jsx |
 | ⑩ | le fait signalé du §7 ci-dessous, épinglé au banc |
+| ⑪ | **le cas témoin** : les 24 domaines d'écriture de l'Einsatzleiter et les 14 du QM sont inchangés, et chaque vue donnée ne gagne QUE le profil nommé par Wilfrid |
 
 ### Les assertions mordent — cinq affaiblissements soumis
 
@@ -130,6 +139,8 @@ la fermeture de l'écriture est *préexistante*, et non une chose que ce lot fab
 | retirer `stamm` de l'EL | ③ tombe |
 | ouvrir `kraftstoff` au QM | ⑤ tombe |
 | ouvrir `verwaltung` à l'EL | ⑥ tombe |
+| donner à l'EL une écriture de plus (`kraftstoff`) | ⑪ tombe |
+| donner `antr` à `material`, hors de l'ordre | ⑪ tombe |
 
 **Une sonde a d'abord menti, et je le dis** : mon premier essai sur `verwaltung`
 visait un libellé que j'avais inventé (« Stammdaten & Dossiers ») ; le vrai est
@@ -193,6 +204,26 @@ passa 24/24 — ce qui ne prouvait rien du tout. Refaite par index de ligne avec
 assertion d'applicabilité, elle fait tomber ④. C'est le **cinquième** faux signal
 de mon propre instrument sur cette campagne, et le second dans ce seul lot : je
 n'affirme plus qu'une assertion mord sans avoir prouvé que la mutation s'applique.
+
+---
+
+## 5 ter. Le cas témoin — « pas de droit perdu, pas de droit gagné hors de l'ordre »
+
+Mesuré par **arbre de travail détaché sur `HEAD~1` (`903776dbc`)**, et non en
+recopiant l'état courant : une liste copiée depuis « après » ne prouverait rien.
+
+| mesure | avant | après |
+|---|---|---|
+| domaines d'écriture de l'Einsatzleiter | 24 | **24, identiques** |
+| domaines d'écriture du QM | 14 | **14, identiques** |
+| porteurs de `antr` | 6 | 7 — **`qm` seul gagné**, aucun perdu |
+| porteurs de `abwesenheiten` | 8 | 9 — **`qm` seul gagné**, aucun perdu |
+| porteurs de `stamm` | 4 | 5 — **`einsatzleiter` seul gagné**, aucun perdu |
+| tout autre profil | — | **aucun changement, pour aucun** |
+
+Les écritures sont inchangées *par construction* — ce lot ne touche que
+`DISPO_ALLOW`, et `darfSchreiben` ne lit pas `DISPO_ALLOW`. La clause ⑪ le
+**vérifie** au lieu de s'en contenter.
 
 ---
 
