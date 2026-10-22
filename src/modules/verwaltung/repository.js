@@ -46,7 +46,7 @@ import { schulungAngekuendigtNotif } from "../notifications/ereignisse.js";
 
 /** Trace best-effort (Bloc 2, mission 48) — jamais bloquante. */
 async function spure(e) {
-  try { await ohneWarten(logEreignis({ domaene: "verwaltung", ...e })); }
+  try { const lauf = logEreignis({ domaene: "verwaltung", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[verwaltung] Verlauf", err); }
 }
 

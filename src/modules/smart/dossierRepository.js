@@ -76,7 +76,7 @@ async function melde(n) {
 /** La ligne au Verlauf de la maison : best-effort, un journal muet ne
  *  défait pas un dossier écrit. */
 async function spure(e) {
-  try { await ohneWarten(logEreignis({ domaene: DOSSIER_DOMAENE, ...e })); }
+  try { const lauf = logEreignis({ domaene: DOSSIER_DOMAENE, ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[dossier] Verlauf", err); }
 }
 
