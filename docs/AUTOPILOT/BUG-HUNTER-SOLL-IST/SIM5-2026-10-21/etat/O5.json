@@ -6,8 +6,8 @@
   "intitule": "LN, factures, projets et chiffres",
   "modele_configure": "claude-opus-5",
   "branche": "sim5/korrektur-o5",
-  "base": "origin/sim5/kampagne, fusionnee le 22.10 au matin",
-  "ecrit_le": "2026-10-22T05:50:00+02:00",
+  "base": "origin/sim5/kampagne, fusionnee le 22.10 a 10 h 20",
+  "ecrit_le": "2026-10-22T10:45:00+02:00",
   "statut": "LOT_RENDU",
 
   "perimetre_fichiers": [
@@ -19,62 +19,82 @@
     "src/data/repositories/auditMappe.js"
   ],
 
-  "lectures_faites": [
-    "CONSIGNES-SIM5.md en entier, dont le §0 bis du 22.10 au matin (decision 3 : un ecran ou une fonction manquants se construisent ; decision 6 : src/styles.js passe a O8), le §8, le §9 et ses interdits",
-    "PERIMETRES-SIM5.md, ma ligne 96 et le paragraphe styles.js de la ligne 103",
-    "ROUTAGE.jsonl d'origin/sim5/korrektur-o6 (mon lot), de korrektur-o4 et de korrektur-o7",
-    "git show origin/sim5/mesure-s5:.../ist/formes-X16.json (la mesure d'origine)",
-    "fix/ABW-X16-LANG-16.md et -18.md d'origin/sim5/korrektur-o4 (le fix de la dokumentation que le brief me donnait en modele)"
+  "lots_rendus": [
+    {
+      "id": "ABW-X16-LANG-18/22 (part O5)",
+      "rendu_le": "2026-10-22T05:50:00+02:00",
+      "verdict": "HORS_PERIMETRE_ROUTE",
+      "resume": "la cause vit dans src/styles.js (a O8 depuis la decision 6 du 22.10) ; le tableau mesure est src/legacy/App.jsx:12394-12398, a O1. Aucun fichier source touche, routage emis.",
+      "fix": "fix/ABW-X16-LANG-18-22-O5.md"
+    },
+    {
+      "id": "S025-ANCRE-FONCTION",
+      "rendu_le": "2026-10-22T10:45:00+02:00",
+      "verdict": "CORRIGE",
+      "commits": ["df2aafa74", "c84647a3a"],
+      "ancre_posee": "machbarkeit.funktion-0",
+      "gabarit": "machbarkeit.funktion-${i}",
+      "fix": "fix/S025-ANCRE-FONCTION.md",
+
+      "le_blanc": "S025 (paket/02-SOLL-144-ETAPES.json, chapitre 5, « Projektmanager → projet C → Machbarkeit prufen ») demande de renseigner « la periode, les fonctions et les besoins » avant de lancer l examen. Le train LN ne pouvait pas franchir le mot « fonctions » : aucune prise sur ce champ.",
+
+      "cause": "src/modules/projekte/components/MachbarkeitPanel.jsx:139-148. Le champ des fonctions est une JosanWahl, et deux choses s additionnent : (1) elle ne rend pas un <select> mais un <button class=\"jw-knopf\"> et une feuille role=listbox (src/modules/gemeinsam/JosanWahl.jsx:230-244), donc aucun selectOption ne la remplit ; (2) son <label> enveloppe DEUX champs, la liste et l input de l Anzahl, donc une recherche par libelle rend deux elements et n en designe aucun. Sans data-anker, le seul chemin restant etait le libelle traduit, et un libelle change de langue.",
+
+      "pourquoi_ce_nom": "le vocabulaire du panneau (machbarkeit.anfrage, machbarkeit.pruefen, machbarkeit.option-A) et surtout ses trois gabarits indexes deja poses : machbarkeit.zeile-0, machbarkeit.annehmen-0, machbarkeit.verwerfen-0. La grammaire est tenue par un banc existant, s7-machbarkeit-kette.test.jsx:65 (/^machbarkeit\\.[a-z.]+(-([0-9]|[ABC]))?$/). Gabarit et non litteral parce que le champ vit dans un .map() : une ancre litterale se dedoublerait au premier clic sur « + Funktion ». La ligne 0 existe des l ouverture (anfrageAus pose funktionen: [{ code: \"\", anzahl: \"1\" }]).",
+
+      "unicite_verifiee": "aucune ancre de la maison ne commence par machbarkeit.funktion (releve sur src/, litteraux ET gabarits). Les voisines funktionsliste.funktion et kondition.funktion sont d autres ecrans et confirment l idiome <ecran>.funktion. Le controle ⑤ du banc le tient aussi contre le registre.",
+
+      "ce_que_le_train_lit": {
+        "champ": "[data-anker=\"machbarkeit.funktion-0\"] — le bouton qui ouvre la liste",
+        "feuille_une_fois_ouverte": "[data-anker=\"machbarkeit.funktion-0.blatt\"] (JosanWahl.jsx:212 compose <ancre>.blatt)",
+        "options": "chaque option porte data-wert = le code de la fonction",
+        "ligne_suivante": "machbarkeit.funktion-1 apres un clic sur « + Funktion »"
+      },
+
+      "rouge_dabord": "evidence/S025-ANCRE-FONCTION/fix/rouge.txt — 4 echecs sur 5, le temoin positif ⑤ seul au vert, donc le banc sait dire non.",
+      "vert": "evidence/S025-ANCRE-FONCTION/fix/vert.txt — 5 verts.",
+
+      "fichiers_source_touches": [
+        "src/modules/projekte/components/MachbarkeitPanel.jsx (1+/1-, l attribut sur la ligne 142 EXISTANTE)",
+        "src/lib/zwilling/anker.js (une entree dans MACHBARKEIT_ANKER_GABARIT, la liste partagee du panneau)"
+      ],
+      "fichiers_regeneres_par_leur_outil": [
+        "src/diagnose/schirme-nach-abbildung.json — node scripts/v10/register-schirme-p5.mjs, diff de 5 lignes exactement, aucune derive",
+        "docs/AUTOPILOT/VT2609/LAUF-4/ANKER-APP-A-POSER.md — node scripts/v10/lauf4/leser-anker-poser.mjs, diff de 1 ligne, le compteur des ancres cuites de 199 a 200"
+      ],
+      "tests_ajoutes": [
+        "src/modules/projekte/__tests__/sim5-s025-das-funktionsfeld-traegt-seinen-anker.test.jsx (5 controles)"
+      ],
+
+      "remplacer_jamais_inserer": "MachbarkeitPanel.jsx est cite par ligne quinze fois dans docs/AUTOPILOT/VT2609/LAUF-4/ANCRES-PAR-VUE-LAUF-4.json (machbarkeit.anfrage l.129, machbarkeit.pruefen l.169, machbarkeit.simulation l.232, etc.). L attribut a donc ete pose sur une ligne existante : git diff --numstat rend 1 1, le fichier garde son compte de lignes, et les citations ont ete relues apres le geste. src/lib/zwilling/anker.js n est cite par ligne nulle part dans le LAUF 4, l ajout de cinq lignes y est sans effet de bord.",
+
+      "un_rouge_rencontre_et_ferme": "leser-anker-poser.test.js ⑬ (« l artefact sur disque est au niveau de son generateur ») est passe au rouge au premier rejeu. Avant de toucher a l artefact, le diff a ete calcule : UNE ligne, « data-anker={… + …} cuite » de 199 a 200. C etait bien mon ancre. Recompte par l outil de la maison, jamais a la main. Le compteur des litteraux (2 340) n a pas bouge, ce qui confirme la pose en gabarit.",
+
+      "rejeu": {
+        "banc_du_geste": "5 verts",
+        "voisins_projekte_et_juge_du_registre": "npx vitest run src/modules/projekte/__tests__ src/__tests__/schirme-nach-abbildung.test.js --maxWorkers=1 → 17 fichiers, 271 verts (fix/vert-voisins-projekte.txt), dont s7-machbarkeit-kette.test.jsx",
+        "bancs_d_ancres_du_lauf_4": "code-anker-register, ecran-ankren-code, ecran-ankren-dynamisch, ecran-ankren-lecteur, leser-anker, leser-anker-poser, leser-anker-tragen, leser-anker-uebertragen, ecran-schirmnamen, ecran-p5 → 10 fichiers, 114 verts (fix/vert-lauf4-ancres.txt)",
+        "autres_lecteurs_du_registre_reecrit": "seiten-abdeckung, lauf4/ecran-schritte, unterkunft k311, pflichten wortlaut-274, lib wortlaut-263, datencenter k2 → 6 fichiers, 198 verts (fix/vert-lecteurs-registre.txt)",
+        "lint": "npx eslint sur les trois fichiers ecrits : 0",
+        "gate_sweep": "rien a rejouer, et ce n est pas une dispense : aucune porte n est touchee. Le geste n ajoute qu un attribut de DOM, ne modifie aucun repository, aucune migration, aucun droit, et n ecrit rien.",
+        "befunde_m4": "docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M4.jsonl relu avant de corriger (6 lignes) : aucun constat tenu ouvert ne nomme machbarkeit ni les ancres."
+      },
+
+      "ce_que_ce_lot_ne_prouve_pas": "aucune preuve d ecran. Un banc n est pas un navigateur : ces verts disent que l app POSE l ancre, pas que le staging la rend. La relecture a l ecran revient a la ligne de mesure, et c est elle qui ferme S025."
+    }
   ],
 
-  "lot_recu": {
-    "entree": "ROUTAGE.jsonl d'origin/sim5/korrektur-o6, ligne \"vers\":\"O5\"",
-    "abw": "ABW-X16-LANG-18 / ABW-X16-LANG-22, part bilanz",
-    "chemin_mesure": "div.table-scroll.ts-karten>table.tbl.tbl-karten>thead>tr>th (« Mitarbeiter ») et >th.r (« Einsätze »)",
-    "mesure_origine": "origin/sim5/mesure-s5, ist/formes-X16.json, niveau BROWSER_STAGING, 375 px, six langues, depassements 184 px et 347 px, sort_de_l_ecran:false"
-  },
-
-  "verdict": {
-    "id": "ABW-X16-LANG-18/22 (part O5)",
-    "verdict": "HORS_PERIMETRE_ROUTE",
-    "ou_vit_l_ecran": "src/legacy/App.jsx:5755 rend <Bilanz/> ; le tableau est sa section 03, src/legacy/App.jsx:12394-12398 — a O1 seul",
-    "cause_reelle": "src/styles.js:5255 et :5333 (l'en-tete masque facon lecteur d'ecran sous 620 px) sans le complement de largeur que la maison a deja pose pour la paie en src/styles.js:8094-8096",
-    "rien_a_faire_dans_app_jsx": "le repli en cartes que le brief demandait d'appliquer est DEJA pose en entier : ts-karten sur le cadre, tbl-karten sur la table, data-lbl sur les quatre cellules du corps",
-    "sur_le_fond": "ce n'est pas un texte qui deborde a l'oeil : le thead est overflow:hidden et clippe deux fois (clip-path:inset(50%) et clip:rect(0 0 0 0)), et la mesure ecrit elle-meme sort_de_l_ecran:false. Les th releves gagnent position:sticky — ni absolute ni fixed — donc le filtre de la mesure les compte dans le flux, et sans largeur propre ils heritent de la boite de 1 px de leur thead. Mais ce n'est pas un releve a jeter : la maison a tranche le MEME fait en src/styles.js:8089-8093 et l'a ferme en rendant sa largeur naturelle a l'en-tete masque.",
-    "recommandation": "generaliser `.tbl.tbl-karten.lohn-tbl thead th{width:max-content;…}` a toute `.tbl.tbl-karten thead th` : une regle, la famille entiere fermee, y compris mes quatre tables (ProjekteBereich.jsx:939, StatistikBereich.jsx:1899, WirtschaftCockpit.jsx:418 et :708) qu'aucun instrument n'a encore visitees",
-    "a_verifier_par_le_poseur": "que width:max-content sur un th masque ne rouvre aucun axe de defilement sur .table-scroll.ts-karten ; cela se relit a l'ecran, pas au resolveur",
-    "preuves": [
-      "evidence/ABW-X16-LANG-18-22-O5/kaskade-thead-karten.mjs (rejouable : node <ce fichier>)",
-      "evidence/ABW-X16-LANG-18-22-O5/kaskade-375-1440.json",
-      "evidence/ABW-X16-LANG-18-22-O5/lecture.md",
-      "evidence/ABW-X16-LANG-18-22-O5/fix/vert-voisins.txt",
-      "fix/ABW-X16-LANG-18-22-O5.md"
-    ],
-    "niveau_preuve_de_ma_piece": "STATIC (resolveur de cascade de la maison, src/__tests__/_kaskade.js). La preuve d'ecran reste celle d'O6."
-  },
-
-  "autres_routages_vers_O5": {
-    "korrektur-o4": "aucun. Ses trois entrees propres (\"de\":\"O4\") vont toutes vers O1. La seule ligne \"vers\":\"O5\" de ce fichier est celle d'O6, heritee par fusion — le meme lot, pas un second.",
-    "korrektur-o7": "aucun. Ses quatre entrees propres (\"de\":\"O7\") vont toutes vers O1. Meme remarque pour la ligne d'O6.",
-    "korrektur-o1 / korrektur-o3 / korrektur": "pas de ROUTAGE.jsonl sur ces branches a cette heure."
-  },
-
-  "fichiers_source_touches": [],
-  "tests_ajoutes": [],
-  "pourquoi_aucun_rouge_committe": "la correction n'est pas la mienne. Un test rouge laisse sur ma branche serait un rouge que la coordination herite : l'interdit du §9 (« ne masque jamais un rouge ») vaut dans les deux sens — on n'en depose pas un qu'on ne peut pas fermer soi-meme. La reproduction est un script d'evidence rejouable.",
-
-  "rejeu": {
-    "voisins_du_domaine": "npx vitest run src/modules/statistik/__tests__/agenten-responsive-zahlen.test.jsx src/modules/projekte/__tests__ --maxWorkers=1 → 16 fichiers, 291 verts (evidence/ABW-X16-LANG-18-22-O5/fix/vert-voisins.txt)",
-    "gate_sweep": "aucune porte touchee, aucun fichier source modifie : rien a rejouer",
-    "pourquoi_ce_rejeu_malgre_zero_modification": "mesure de controle apres la fusion de sim5/kampagne dans ma branche, pour que mon verdict ne parte pas d'un arbre deja rouge. Le banc choisi est celui qui garde exactement la grammaire en cause (tbl-karten / ts-karten / data-lbl)."
-  },
+  "blancs_ouverts": [],
+  "points_nommes_non_bloquants": [
+    "src/diagnose/seiten-abdeckung.json s est reecrit tout seul quand j ai rejoue son banc, et je l ai REMIS COMME LA BRANCHE L AVAIT. Ce n est pas mon geste : le diff ne touche ni le total (quote 90,5, pass 694, fail 7) ni aucune ancre, il recompte le corpus de preuves du LAUF 4 fondu depuis sim5/kampagne (banc 6774 → 6771 lignes lues, pass 250 → 255, fail 318 → 313, quoteLauf4 28,8 → 29,4) et redate l oracle. Les deux lignes machbarkeit du diff sont identiques mot pour mot hors cette date. Le banc est VERT dans les deux etats. Je ne porte pas sur ma branche la mesure d une autre ligne ; a la coordination de dire qui la repose.",
+    "L input de l Anzahl, voisin immediat dans le meme <label> de MachbarkeitPanel.jsx:146-147, n a pas d ancre non plus. Il ne bloque pas S025 : il nait rempli a « 1 », et l etape se joue sans y toucher. S il faut un jour saisir une autre quantite par ancre, le nom qui suit la meme grammaire est machbarkeit.anzahl-${i}. Non pose, parce qu une ancre qu aucune mesure ne reclame est une ancre que personne ne relit."
+  ],
 
   "bloque_par": [],
-  "ecarts_recus": 1,
-  "ecarts_corriges": 0,
-  "fix_ecrits": 1,
-  "blancs_ouverts": 0,
+  "ecarts_recus": 2,
+  "ecarts_corriges": 1,
+  "fix_ecrits": 2,
   "routages_emis": 1,
 
-  "prochaine_action": "RIEN EN ATTENTE DE MOI. Mon unique lot est rendu et route. Au prochain ecart dont la cause tombe dans mes cinq modules ou dans src/data/repositories/auditMappe.js : git fetch origin, git merge --no-edit origin/sim5/kampagne, puis la boucle du §9 sans sauter d'etape. Pour CE lot, la balle est a la ligne qui tient src/styles.js (O8 depuis la decision 6 du 22.10 ; O1 si la coordination garde la feuille avec la coque) ; la relecture a l'ecran apres son geste revient a la ligne de mesure."
+  "prochaine_action": "RIEN EN ATTENTE DE MOI. L ancre machbarkeit.funktion-0 est posee et poussee sur sim5/korrektur-o5. La balle est au train LN : il lit [data-anker=\"machbarkeit.funktion-0\"] apres avoir fondu ma branche, joue S025 a l ecran, et c est sa mesure qui ferme l etape. Au prochain ecart dont la cause tombe dans mes cinq modules ou dans src/data/repositories/auditMappe.js : git fetch origin, git merge --no-edit origin/sim5/kampagne, puis la boucle du §9 sans sauter d etape."
 }
