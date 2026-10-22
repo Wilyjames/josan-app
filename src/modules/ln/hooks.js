@@ -58,7 +58,7 @@ export function useSakraLn(data, name, { onSync } = {}) {
   );
 
   return useMemo(() => {
-    const refresh = () => queryClient.invalidateQueries({ queryKey: ["ln", "state"] });
+    const refresh = () => queryClient.invalidateQueries({ queryKey: ["ln", "state"] }).then(() => {}, (e) => { console.warn("[ln] Auffrischung", e); });
 
     /** Dépôt/correction d'un LN : compresse, archive, écrit le rec v1
      *  'hochgeladen'. Wortlaut 57 : `file` peut être UN fichier OU une LISTE —
@@ -83,7 +83,7 @@ export function useSakraLn(data, name, { onSync } = {}) {
         datumLabel: eintrag.dd ? dateLabel(eintrag.dd) : "",
       });
       if (onSyncRef.current) await onSyncRef.current();
-      refresh();
+      await refresh();
       return dateien;
     };
     const entfernen = async (eintrag, grund = "") => {
@@ -91,7 +91,7 @@ export function useSakraLn(data, name, { onSync } = {}) {
       // porte : c'est LUI qui refuse un retrait sans raison, pas le bouton.
       const r = await lnRepository.entfernen({ key: eintrag.key, grund });
       if (onSyncRef.current) await onSyncRef.current();
-      refresh();
+      await refresh();
       return r;
     };
 

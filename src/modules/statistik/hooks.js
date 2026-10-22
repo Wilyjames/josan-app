@@ -217,16 +217,16 @@ export function useStatistik() {
   const daten = q.data || LEER;
 
   return useMemo(() => {
-    const refresh = () => {
-      queryClient.invalidateQueries({ queryKey: ["statistik"] });
-      queryClient.invalidateQueries({ queryKey: ["verwaltung"] });
-      queryClient.invalidateQueries({ queryKey: ["fuhrpark"] });
-    };
-    const aktion = (fn) => async (...args) => {
-      const r = await fn(...args);
-      refresh();
-      return r;
-    };
+    // SIM5 FAMILLE ABW-FUHRPARK-01 — LA RELECTURE EST ATTENDUE : l ecran se
+    // repeint au RETOUR de l action (`setForm(leer)`, StatistikBereich
+    // l.1431) ; un refus de relecture ne fait jamais dire « echec » a une
+    // ecriture passee. Meme geste qu au Fuhrpark (536eb7bf8). Les deux clefs
+    // voisines (verwaltung, fuhrpark) sont attendues avec la premiere : la
+    // Rentabilite lit les trois.
+    const refresh = () => Promise.all([["statistik"], ["verwaltung"], ["fuhrpark"]]
+      .map((queryKey) => queryClient.invalidateQueries({ queryKey })))
+      .then(() => {}, (e) => { console.warn("[statistik] Auffrischung", e); });
+    const aktion = (fn) => async (...args) => { const r = await fn(...args); await refresh(); return r; };
     return {
       laedt: q.isLoading,
       zuordnungen: daten.zuordnungen,

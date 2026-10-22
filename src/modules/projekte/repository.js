@@ -188,7 +188,7 @@ export const NACHTRAG_ABRECHENBAR_EMPFAENGER = ["lnb", "projektmanager"];
 // La racine s'écrit EN CLAIR : la garde `interaktion.invalidation-clefs` lit la
 // première entrée littérale du queryKey, et l'Akte (phase C) lit ["projekte"]
 // par useQuery — une constante ici la rendait invisible à la garde (29.09).
-const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: ["projekte"] }); } catch { /* hors app */ } };
+const invalidiere = () => { try { return Promise.resolve(queryClient.invalidateQueries({ queryKey: ["projekte"] })).then(() => {}, (e) => { console.warn("[projekte] Auffrischung", e); }); } catch { return Promise.resolve(); /* hors app */ } };
 const melde = (n) => notificationsRepository.sende(n).catch(() => {});
 
 /* ============================================================
@@ -262,7 +262,7 @@ const _projekteRepositoryRoh = {
     if (schon) return { ...schon, schonVorhanden: true };
     await logEreignis({ domaene: "projekte", aktion: "projekt_angelegt", akteur,
       ref: { projektId: neu.id, kunde: neu.kunde, pnr: neu.pnr }, nachher: neu.titel || neu.pnr });
-    invalidiere();
+    await invalidiere();
     return neu;
   },
 
@@ -299,7 +299,7 @@ const _projekteRepositoryRoh = {
     if (unveraendert) return;
     await logEreignis({ domaene: "projekte", aktion: "projekt_geaendert", akteur,
       ref: { projektId: id, felder: Object.keys(teil || {}) } });
-    invalidiere();
+    await invalidiere();
   },
 
   /** ============================================================
@@ -355,7 +355,7 @@ const _projekteRepositoryRoh = {
     await logEreignis({ domaene: "projekte", aktion: "projekt_geloescht", akteur,
       grund: clean(grund), ref: { projektId: id }, vorher: titel,
       details: { nachtraege: weg } });
-    invalidiere();
+    await invalidiere();
   },
 
   // ============================================================
@@ -401,7 +401,7 @@ const _projekteRepositoryRoh = {
     if (schon) return schon;
     await logEreignis({ domaene: "projekte", aktion: "machbarkeit_variante_gespeichert", akteur,
       grund: v.grund, ref: { projektId, varianteId: v.id, option: v.option }, nachher: varianteText(v) });
-    invalidiere();
+    await invalidiere();
     return v;
   },
 
@@ -440,7 +440,7 @@ const _projekteRepositoryRoh = {
       id: "mb-ann:" + v.id, titel: "Auftrag unter Bedingungen angenommen — Wochenplan noch nicht geändert",
       text: [titel, ...v.bedingungen].join(" · "),
       ziel: { view: "projekte" } });
-    invalidiere();
+    await invalidiere();
     return v;
   },
 
@@ -478,7 +478,7 @@ const _projekteRepositoryRoh = {
     if (vorher === "angenommen") {
       try { await notificationsRepository.zurueckziehen("mb-ann:" + varianteId); } catch { /* la cloche était déjà partie */ }
     }
-    invalidiere();
+    await invalidiere();
     return v;
   },
 
@@ -494,7 +494,7 @@ const _projekteRepositoryRoh = {
     });
     await logEreignis({ domaene: "projekte", aktion: "katalog_preis", akteur,
       ref: { kunde: k, funktion: code }, nachher: String(preis) });
-    invalidiere();
+    await invalidiere();
   },
 
   // ---------- Nachträge : le circuit ----------
@@ -535,7 +535,7 @@ const _projekteRepositoryRoh = {
     if (schon) return { ...schon, schonVorhanden: true };
     await logEreignis({ domaene: "projekte", aktion: "nachtrag_erfasst", akteur,
       ref: { projektId, nachtragId: neu.id, nr: neu.nr, typ }, nachher: neu.betreff });
-    invalidiere();
+    await invalidiere();
     return neu;
   },
 
@@ -595,7 +595,7 @@ const _projekteRepositoryRoh = {
           id: "nt-abr:" + drole + ":" + id, titel: `Nachtrag ${n.nr} genehmigt — abrechenbar`,
           text: `${n.betreff} · ${euro(n.betrag)} · vom Kunden angenommen`,
           ziel: { view: drole === "projektmanager" ? "projekte" : "ln" } });
-    invalidiere();
+    await invalidiere();
     return n;
   },
 };

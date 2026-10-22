@@ -24,12 +24,12 @@ export function useNotation() {
   const daten = q.data || LEER;
 
   return useMemo(() => {
-    const refresh = () => queryClient.invalidateQueries({ queryKey: ["notation"] });
-    const aktion = (fn) => async (...args) => {
-      const r = await fn(...args);
-      refresh();
-      return r;
-    };
+    // SIM5 FAMILLE ABW-FUHRPARK-01 — LA RELECTURE EST ATTENDUE : l ecran se
+    // repeint au RETOUR de l action (`setForm(false)`, StellungnahmeBereich
+    // l.678) ; un refus de relecture ne fait pas echouer l ecriture passee.
+    const refresh = () => queryClient.invalidateQueries({ queryKey: ["notation"] })
+      .then(() => {}, (e) => { console.warn("[notation] Auffrischung", e); });
+    const aktion = (fn) => async (...args) => { const r = await fn(...args); await refresh(); return r; };
     return {
       laedt: q.isLoading,
       bewertungEreignisse: daten.bewertungEreignisse || [],

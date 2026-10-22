@@ -70,9 +70,9 @@ const glockenId = (key) => `ln-phase:${key}`;
 
 const invalidiere = () => {
   try {
-    queryClient.invalidateQueries({ queryKey: ["ln"] });
-    queryClient.invalidateQueries({ queryKey: ["lnDossier"] });
-  } catch { /* hors React */ }
+    return Promise.all([["ln"], ["lnDossier"]].map((queryKey) => queryClient.invalidateQueries({ queryKey })))
+      .then(() => {}, (e) => { console.warn("[ln-dossier] Auffrischung", e); });
+  } catch { return Promise.resolve(); /* hors React */ }
 };
 
 /**
@@ -175,7 +175,7 @@ const _roh = {
         ziel: { view: "ln", unteransicht: "dossier", lnKey: k },
       });
     } catch (e) { console.warn("[ln-dossier] Glocke", e); }
-    invalidiere();
+    await invalidiere();
     return { key: k, phase: p, vorher, rec: geschrieben };
   },
 
@@ -212,7 +212,7 @@ const _roh = {
       ref: { key: k }, details: null });
     try { await notificationsRepository.zurueckziehen(glockenId(k)); }
     catch (e) { console.warn("[ln-dossier] Glocke zurueck", e); }
-    invalidiere();
+    await invalidiere();
     return { key: k, vorher, phase: null };
   },
 };

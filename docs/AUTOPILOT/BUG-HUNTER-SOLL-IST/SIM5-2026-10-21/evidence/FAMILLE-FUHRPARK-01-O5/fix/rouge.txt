@@ -1,0 +1,413 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o5
+
+stdout | src/modules/ln/__tests__/sim5-famille-fuhrpark-01-ln-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · ln — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ② le nouveau depot apparait dans la liste deja ouverte
+✅ Supabase — Mode Team + Temps réel aktiv
+
+stderr | src/modules/ln/__tests__/sim5-famille-fuhrpark-01-ln-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · ln — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ② le nouveau depot apparait dans la liste deja ouverte
+[supabase] window.storage était déjà posé — l'adaptateur Supabase ne le remplace pas (relevé n°99).
+
+stdout | src/modules/ln/__tests__/sim5-famille-fuhrpark-01-ln-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · ln — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ③ la relecture fraiche et attendue de `onSync` a bien eu lieu — elle ne nourrit pas CETTE file
+✅ Supabase — Mode Team + Temps réel aktiv
+
+stderr | src/modules/ln/__tests__/sim5-famille-fuhrpark-01-ln-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · ln — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ③ la relecture fraiche et attendue de `onSync` a bien eu lieu — elle ne nourrit pas CETTE file
+[supabase] window.storage était déjà posé — l'adaptateur Supabase ne le remplace pas (relevé n°99).
+
+stdout | src/modules/ln/__tests__/sim5-famille-fuhrpark-01-ln-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · ln — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ⑤ bis — `lnDossierRepository.phaseSetzen`, meme file et meme ecran qui enchaine
+✅ Supabase — Mode Team + Temps réel aktiv
+
+stderr | src/modules/ln/__tests__/sim5-famille-fuhrpark-01-ln-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · ln — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ⑤ bis — `lnDossierRepository.phaseSetzen`, meme file et meme ecran qui enchaine
+[supabase] window.storage était déjà posé — l'adaptateur Supabase ne le remplace pas (relevé n°99).
+
+ ❯ src/modules/ln/__tests__/sim5-famille-fuhrpark-01-ln-die-offene-liste.test.jsx (6 tests | 4 failed) 22369ms
+     × ① le Nachweis retire avec motif a quitte la liste deja ouverte 15001ms
+     × ② le nouveau depot apparait dans la liste deja ouverte 1578ms
+     × ③ la relecture fraiche et attendue de `onSync` a bien eu lieu — elle ne nourrit pas CETTE file 778ms
+     × ⑤ bis — `lnDossierRepository.phaseSetzen`, meme file et meme ecran qui enchaine 2925ms
+ ❯ src/modules/statistik/__tests__/sim5-famille-fuhrpark-01-statistik-die-offene-liste.test.jsx (6 tests | 3 failed) 7291ms
+     × ① le montant corrige, juste apres le Speichern (l ecran remet son formulaire a vide) 4686ms
+     × ② la nouvelle position apparait dans « EIGENE KOSTEN » deja ouvert 573ms
+     × ③ la position supprimee avec motif a quitte la liste deja ouverte (aucun etat local ne change) 682ms
+stdout | src/modules/notation/__tests__/sim5-famille-fuhrpark-01-notation-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · notation — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ① la nouvelle Stellungnahme, juste apres le Speichern (l ecran ferme son formulaire)
+✅ Supabase — Mode Team + Temps réel aktiv
+
+stderr | src/modules/notation/__tests__/sim5-famille-fuhrpark-01-notation-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · notation — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ① la nouvelle Stellungnahme, juste apres le Speichern (l ecran ferme son formulaire)
+[supabase] window.storage était déjà posé — l'adaptateur Supabase ne le remplace pas (relevé n°99).
+
+stdout | src/modules/notation/__tests__/sim5-famille-fuhrpark-01-notation-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · notation — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ② le statut « erledigt », juste apres le clic (l ecran ne change aucun etat local)
+✅ Supabase — Mode Team + Temps réel aktiv
+
+stderr | src/modules/notation/__tests__/sim5-famille-fuhrpark-01-notation-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · notation — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ② le statut « erledigt », juste apres le clic (l ecran ne change aucun etat local)
+[supabase] window.storage était déjà posé — l'adaptateur Supabase ne le remplace pas (relevé n°99).
+
+stdout | src/modules/notation/__tests__/sim5-famille-fuhrpark-01-notation-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · notation — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ③ l affaire supprimee avec motif a quitte la liste deja ouverte
+✅ Supabase — Mode Team + Temps réel aktiv
+
+stderr | src/modules/notation/__tests__/sim5-famille-fuhrpark-01-notation-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · notation — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ③ l affaire supprimee avec motif a quitte la liste deja ouverte
+[supabase] window.storage était déjà posé — l'adaptateur Supabase ne le remplace pas (relevé n°99).
+
+ ❯ src/modules/notation/__tests__/sim5-famille-fuhrpark-01-notation-die-offene-liste.test.jsx (6 tests | 3 failed) 4031ms
+     × ① la nouvelle Stellungnahme, juste apres le Speichern (l ecran ferme son formulaire) 1437ms
+     × ② le statut « erledigt », juste apres le clic (l ecran ne change aucun etat local) 511ms
+     × ③ l affaire supprimee avec motif a quitte la liste deja ouverte 649ms
+ ❯ src/modules/projekte/__tests__/sim5-famille-fuhrpark-01-projekte-die-offene-liste.test.jsx (6 tests | 3 failed) 4500ms
+     × ① le projet neuf, que l ecran OUVRE aussitot par `setOffenId(neu.id)` 1674ms
+     × ② le champ corrige, juste apres le blur (`aendern` ne change aucun etat local) 617ms
+     × ③ le projet supprime avec motif a quitte la liste deja ouverte 541ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/ln/__tests__/sim5-famille-fuhrpark-01-ln-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · ln — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ① le Nachweis retire avec motif a quitte la liste deja ouverte
+AssertionError: la liste deja ouverte ne le montre plus: expected { st: 'hochgeladen', …(6) } to be falsy
+
+- Expected:
+false
+
++ Received:
+{
+  "baustelle": "Guterbahnhof Karlsruhe",
+  "fileId": "f-sim5-01",
+  "fname": "LN-02-11.pdf",
+  "quelle": "sakra",
+  "st": "hochgeladen",
+  "ts": "2026-10-22T09:19:43.745Z",
+  "wer": "Sakra Muster",
+}
+
+ ❯ src/modules/ln/__tests__/sim5-famille-fuhrpark-01-ln-die-offene-liste.test.jsx:166:52
+    164|       // Et c est CE QUE L ECRAN MONTRE qui est en cause.
+    165|       expect(amSchirm[KEY],
+    166|         "la liste deja ouverte ne le montre plus").toBeFalsy();
+       |                                                    ^
+    167|     } finally { m.abmelden(); }
+    168|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  src/modules/ln/__tests__/sim5-famille-fuhrpark-01-ln-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · ln — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ② le nouveau depot apparait dans la liste deja ouverte
+AssertionError: la file a ete relue avant que l action rende la main: expected { st: 'hochgeladen', …(6) } to be falsy
+
+- Expected:
+false
+
++ Received:
+{
+  "baustelle": "Guterbahnhof Karlsruhe",
+  "fileId": "f-sim5-01",
+  "fname": "LN-02-11.pdf",
+  "quelle": "sakra",
+  "st": "hochgeladen",
+  "ts": "2026-10-22T09:19:45.101Z",
+  "wer": "Sakra Muster",
+}
+
+ ❯ src/modules/ln/__tests__/sim5-famille-fuhrpark-01-ln-die-offene-liste.test.jsx:184:85
+    182|       const amSchirm = m.amSchirm();   // l instant du repeint
+    183|
+    184|       expect(amSchirm[KEY], "la file a ete relue avant que l action re…
+       |                                                                                     ^
+    185|     } finally { m.abmelden(); }
+    186|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  src/modules/ln/__tests__/sim5-famille-fuhrpark-01-ln-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · ln — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ③ la relecture fraiche et attendue de `onSync` a bien eu lieu — elle ne nourrit pas CETTE file
+AssertionError: la file dont l ecran est fait est a jour elle aussi: expected { st: 'hochgeladen', …(6) } to be falsy
+
+- Expected:
+false
+
++ Received:
+{
+  "baustelle": "Guterbahnhof Karlsruhe",
+  "fileId": "f-sim5-01",
+  "fname": "LN-02-11.pdf",
+  "quelle": "sakra",
+  "st": "hochgeladen",
+  "ts": "2026-10-22T09:19:46.365Z",
+  "wer": "Sakra Muster",
+}
+
+ ❯ src/modules/ln/__tests__/sim5-famille-fuhrpark-01-ln-die-offene-liste.test.jsx:197:64
+    195|       // …mais ce que CET ecran montre vient de ["ln","state"] (hooks.…
+    196|       expect(m.amSchirm()[KEY],
+    197|         "la file dont l ecran est fait est a jour elle aussi").toBeFal…
+       |                                                                ^
+    198|     } finally { m.abmelden(); }
+    199|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  src/modules/ln/__tests__/sim5-famille-fuhrpark-01-ln-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · ln — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ⑤ bis — `lnDossierRepository.phaseSetzen`, meme file et meme ecran qui enchaine
+AssertionError: le dossier deja ouvert montre la phase posee: expected undefined to be 'entwurf' // Object.is equality
+
+- Expected:
+"entwurf"
+
++ Received:
+undefined
+
+ ❯ src/modules/ln/__tests__/sim5-famille-fuhrpark-01-ln-die-offene-liste.test.jsx:239:57
+    237|
+    238|       expect(amSchirm[neuerKey] && amSchirm[neuerKey].phase,
+    239|         "le dossier deja ouvert montre la phase posee").toBe("entwurf"…
+       |                                                         ^
+    240|     } finally { m.abmelden(); }
+    241|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  src/modules/notation/__tests__/sim5-famille-fuhrpark-01-notation-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · notation — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ① la nouvelle Stellungnahme, juste apres le Speichern (l ecran ferme son formulaire)
+AssertionError: la liste deja ouverte montre la nouvelle affaire: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/modules/notation/__tests__/sim5-famille-fuhrpark-01-notation-die-offene-liste.test.jsx:153:61
+    151|       // Et c est CE QUE L ECRAN MONTRE qui est en cause.
+    152|       expect(amSchirm.stellungnahmen.some((s) => s.id === neu.id),
+    153|         "la liste deja ouverte montre la nouvelle affaire").toBe(true);
+       |                                                             ^
+    154|     } finally { m.abmelden(); }
+    155|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  src/modules/notation/__tests__/sim5-famille-fuhrpark-01-notation-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · notation — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ② le statut « erledigt », juste apres le clic (l ecran ne change aucun etat local)
+AssertionError: la liste deja ouverte montre « erledigt », pas « offen »: expected 'offen' to be 'erledigt' // Object.is equality
+
+Expected: "erledigt"
+Received: "offen"
+
+ ❯ src/modules/notation/__tests__/sim5-famille-fuhrpark-01-notation-die-offene-liste.test.jsx:169:69
+    167|
+    168|       expect(amSchirm.stellungnahmen[0].status,
+    169|         "la liste deja ouverte montre « erledigt », pas « offen »").to…
+       |                                                                     ^
+    170|     } finally { m.abmelden(); }
+    171|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  src/modules/notation/__tests__/sim5-famille-fuhrpark-01-notation-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · notation — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ③ l affaire supprimee avec motif a quitte la liste deja ouverte
+AssertionError: la liste deja ouverte ne la montre plus: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/modules/notation/__tests__/sim5-famille-fuhrpark-01-notation-die-offene-liste.test.jsx:185:52
+    183|
+    184|       expect(amSchirm.stellungnahmen.some((s) => s.id === m.affaire.id…
+    185|         "la liste deja ouverte ne la montre plus").toBe(false);
+       |                                                    ^
+    186|     } finally { m.abmelden(); }
+    187|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  src/modules/projekte/__tests__/sim5-famille-fuhrpark-01-projekte-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · projekte — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ① le projet neuf, que l ecran OUVRE aussitot par `setOffenId(neu.id)`
+AssertionError: la liste deja ouverte contient le projet que l ecran vient d ouvrir: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ src/modules/projekte/__tests__/sim5-famille-fuhrpark-01-projekte-die-offene-liste.test.jsx:151:80
+    149|       // vient d ouvrir doit exister dans la liste qu il tient.
+    150|       expect(amSchirm.find((p) => p.id === neu.id),
+    151|         "la liste deja ouverte contient le projet que l ecran vient d …
+       |                                                                                ^
+    152|     } finally { m.abmelden(); }
+    153|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  src/modules/projekte/__tests__/sim5-famille-fuhrpark-01-projekte-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · projekte — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ② le champ corrige, juste apres le blur (`aendern` ne change aucun etat local)
+AssertionError: la liste deja ouverte montre le nouveau client: expected 'DB Netz AG' to be 'DB InfraGO AG' // Object.is equality
+
+Expected: "DB InfraGO AG"
+Received: "DB Netz AG"
+
+ ❯ src/modules/projekte/__tests__/sim5-famille-fuhrpark-01-projekte-die-offene-liste.test.jsx:167:59
+    165|
+    166|       expect(amSchirm[0].kunde,
+    167|         "la liste deja ouverte montre le nouveau client").toBe("DB Inf…
+       |                                                           ^
+    168|     } finally { m.abmelden(); }
+    169|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  src/modules/projekte/__tests__/sim5-famille-fuhrpark-01-projekte-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · projekte — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ③ le projet supprime avec motif a quitte la liste deja ouverte
+AssertionError: la liste deja ouverte ne le montre plus: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/modules/projekte/__tests__/sim5-famille-fuhrpark-01-projekte-die-offene-liste.test.jsx:183:52
+    181|
+    182|       expect(amSchirm.some((p) => p.id === m.projekt.id),
+    183|         "la liste deja ouverte ne le montre plus").toBe(false);
+       |                                                    ^
+    184|     } finally { m.abmelden(); }
+    185|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  src/modules/statistik/__tests__/sim5-famille-fuhrpark-01-statistik-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · statistik — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ① le montant corrige, juste apres le Speichern (l ecran remet son formulaire a vide)
+AssertionError: le tableau deja ouvert montre 55, pas 45: expected 45 to be 55 // Object.is equality
+
+- Expected
++ Received
+
+- 55
++ 45
+
+ ❯ src/modules/statistik/__tests__/sim5-famille-fuhrpark-01-statistik-die-offene-liste.test.jsx:164:53
+    162|       // Et c est CE QUE L ECRAN MONTRE qui est en cause.
+    163|       expect(amSchirm.eigeneKosten[0].betrag,
+    164|         "le tableau deja ouvert montre 55, pas 45").toBe(55);
+       |                                                     ^
+    165|     } finally { m.abmelden(); }
+    166|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  src/modules/statistik/__tests__/sim5-famille-fuhrpark-01-statistik-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · statistik — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ② la nouvelle position apparait dans « EIGENE KOSTEN » deja ouvert
+AssertionError: la liste deja ouverte montre la nouvelle position: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/modules/statistik/__tests__/sim5-famille-fuhrpark-01-statistik-die-offene-liste.test.jsx:182:62
+    180|
+    181|       expect(amSchirm.eigeneKosten.some((k) => k.id === neu.id),
+    182|         "la liste deja ouverte montre la nouvelle position").toBe(true…
+       |                                                              ^
+    183|     } finally { m.abmelden(); }
+    184|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  src/modules/statistik/__tests__/sim5-famille-fuhrpark-01-statistik-die-offene-liste.test.jsx > FAMILLE ABW-FUHRPARK-01 · statistik — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ③ la position supprimee avec motif a quitte la liste deja ouverte (aucun etat local ne change)
+AssertionError: la liste deja ouverte ne la montre plus: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/modules/statistik/__tests__/sim5-famille-fuhrpark-01-statistik-die-offene-liste.test.jsx:198:52
+    196|
+    197|       expect(amSchirm.eigeneKosten.some((k) => k.id === m.position.id),
+    198|         "la liste deja ouverte ne la montre plus").toBe(false);
+       |                                                    ^
+    199|     } finally { m.abmelden(); }
+    200|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 4 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Netz weg
+ ❯ QueryClient.m.queryClient.invalidateQueries src/modules/ln/__tests__/sim5-famille-fuhrpark-01-ln-die-offene-liste.test.jsx:207:28
+    205|       m.queryClient.invalidateQueries = (filtre) =>
+    206|         (filtre && filtre.queryKey && filtre.queryKey[0] === "ln")
+    207|           ? Promise.reject(new Error("Netz weg"))
+       |                            ^
+    208|           : echte(filtre);
+    209|       await expect(m.ln.entfernen({ key: KEY }, "Falsches Dokument hoc…
+ ❯ refresh src/modules/ln/hooks.js:61:39
+ ❯ Object.entfernen src/modules/ln/hooks.js:94:7
+ ❯ src/modules/ln/__tests__/sim5-famille-fuhrpark-01-ln-die-offene-liste.test.jsx:209:7
+ ❯ ../../../../josan-pose/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+This error originated in "src/modules/ln/__tests__/sim5-famille-fuhrpark-01-ln-die-offene-liste.test.jsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "④ une relecture qui echoue ne change pas une ecriture reussie en echec". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Netz weg
+ ❯ QueryClient.m.queryClient.invalidateQueries src/modules/statistik/__tests__/sim5-famille-fuhrpark-01-statistik-die-offene-liste.test.jsx:211:28
+    209|       m.queryClient.invalidateQueries = (filtre) =>
+    210|         (filtre && filtre.queryKey && filtre.queryKey[0] === "statisti…
+    211|           ? Promise.reject(new Error("Netz weg"))
+       |                            ^
+    212|           : echte(filtre);
+    213|       await expect(m.st.eigeneKostenSpeichern({ ...zeile, betrag: 77 }…
+ ❯ refresh src/modules/statistik/hooks.js:221:19
+ ❯ Object.eigeneKostenSpeichern src/modules/statistik/hooks.js:227:7
+ ❯ src/modules/statistik/__tests__/sim5-famille-fuhrpark-01-statistik-die-offene-liste.test.jsx:213:7
+ ❯ ../../../../josan-pose/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+This error originated in "src/modules/statistik/__tests__/sim5-famille-fuhrpark-01-statistik-die-offene-liste.test.jsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "④ une relecture qui echoue ne change pas une ecriture reussie en echec". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Netz weg
+ ❯ QueryClient.m.queryClient.invalidateQueries src/modules/notation/__tests__/sim5-famille-fuhrpark-01-notation-die-offene-liste.test.jsx:197:28
+    195|       m.queryClient.invalidateQueries = (filtre) =>
+    196|         (filtre && filtre.queryKey && filtre.queryKey[0] === "notation…
+    197|           ? Promise.reject(new Error("Netz weg"))
+       |                            ^
+    198|           : echte(filtre);
+    199|       await expect(m.no.stellungnahmeStatus({ id: m.affaire.id, status…
+ ❯ refresh src/modules/notation/hooks.js:27:39
+ ❯ Object.stellungnahmeStatus src/modules/notation/hooks.js:30:7
+ ❯ src/modules/notation/__tests__/sim5-famille-fuhrpark-01-notation-die-offene-liste.test.jsx:199:7
+ ❯ ../../../../josan-pose/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+This error originated in "src/modules/notation/__tests__/sim5-famille-fuhrpark-01-notation-die-offene-liste.test.jsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "④ une relecture qui echoue ne change pas une ecriture reussie en echec". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Netz weg
+ ❯ QueryClient.m.queryClient.invalidateQueries src/modules/projekte/__tests__/sim5-famille-fuhrpark-01-projekte-die-offene-liste.test.jsx:195:28
+    193|       m.queryClient.invalidateQueries = (filtre) =>
+    194|         (filtre && filtre.queryKey && filtre.queryKey[0] === "projekte…
+    195|           ? Promise.reject(new Error("Netz weg"))
+       |                            ^
+    196|           : echte(filtre);
+    197|       await expect(m.projekteRepository.aendern(m.projekt.id, { kunde:…
+ ❯ invalidiere src/modules/projekte/repository.js:191:47
+ ❯ Object.aendern src/modules/projekte/repository.js:302:5
+ ❯ src/modules/projekte/__tests__/sim5-famille-fuhrpark-01-projekte-die-offene-liste.test.jsx:197:7
+ ❯ ../../../../josan-pose/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+This error originated in "src/modules/projekte/__tests__/sim5-famille-fuhrpark-01-projekte-die-offene-liste.test.jsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "④ une relecture qui echoue ne change pas une ecriture reussie en echec". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  4 failed (4)
+      Tests  13 failed | 11 passed (24)
+     Errors  4 errors
+   Start at  11:19:22
+   Duration  53.11s (transform 24.02s, setup 10.55s, import 1.51s, tests 38.19s, environment 1ms)
+
