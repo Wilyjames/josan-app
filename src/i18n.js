@@ -3212,6 +3212,50 @@ Object.assign(I18N.ro,{
   "KRAFTSTOFF & TANKBELEGE":"COMBUSTIBIL ȘI BONURI DE COMBUSTIBIL",
   "Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.":"Cererile de combustibil aprobate pentru acest șantier (din deplasările „cu mașina”) și bonurile de combustibil atribuite.",
   "Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.":"Materialele planificate de conducerea operațiunilor pentru fiecare zi — cu cantitate, stare și locație."});
+// ============================================================
+//  SIM5 · ABW-X16-LANG-01/04/07/10/13 (O1, 22.10.2026) — LES TROIS
+//  PHRASES DU FIL QUI PORTENT UN THEME.
+//
+//  Mesure a l ecran du staging le 21.10 : « Allgemein » et « Problem »
+//  restaient allemands sur l ecran `msgs`, dans les cinq langues et aux
+//  deux largeurs. Le correctif passe les peintures de `TOPICS` par `tt` ;
+//  trois de ces endroits sont des PHRASES ENTIERES dans lesquelles le
+//  theme est glisse — les deux invites de saisie et le message de
+//  confirmation du salarie — et ce sont leurs clefs qui vivent ici.
+//
+//  LES CLEFS NAISSENT DANS `modules/schale/mitteilung-themen.js`, un .js,
+//  et arrivent a l ecran par une variable : ce ne sont pas des litteraux
+//  `tt("…")` d un .jsx, donc `i18n.coverage` ne les demande pas dans
+//  `i18n.auto.js`, dont les lignes sont citees par les artefacts du
+//  LAUF 4. Meme raison que le bloc X16 ci-dessus.
+//
+//  LE MARQUEUR `{thema}` RESTE DANS LA CLEF : six themes feraient dix-huit
+//  phrases pour trois. Le theme, lui-meme traduit, se pose APRES la
+//  traduction de la phrase (`themenSatz`).
+//
+//  A RELIRE PAR QUI TIENT LA LANGUE : les tournures turque, polonaise et
+//  roumaine sont posees sans locuteur. Le doute est ecrit, pas cache.
+// ============================================================
+Object.assign(I18N.fr,{
+  "Mitteilung ({thema}) an den Mitarbeiter …":"Message ({thema}) au collaborateur …",
+  "Mitteilung ({thema}) an die Disposition …":"Message ({thema}) à l'exploitation …",
+  "Gesendet ({thema}) — die zuständige Stelle sieht es sofort":"Envoyé ({thema}) — le service concerné le voit immédiatement"});
+Object.assign(I18N.en,{
+  "Mitteilung ({thema}) an den Mitarbeiter …":"Message ({thema}) to the employee …",
+  "Mitteilung ({thema}) an die Disposition …":"Message ({thema}) to dispatch …",
+  "Gesendet ({thema}) — die zuständige Stelle sieht es sofort":"Sent ({thema}) — the team in charge sees it right away"});
+Object.assign(I18N.tr,{
+  "Mitteilung ({thema}) an den Mitarbeiter …":"Çalışana mesaj ({thema}) …",
+  "Mitteilung ({thema}) an die Disposition …":"Sevkiyata mesaj ({thema}) …",
+  "Gesendet ({thema}) — die zuständige Stelle sieht es sofort":"Gönderildi ({thema}) — ilgili birim bunu hemen görüyor"});
+Object.assign(I18N.pl,{
+  "Mitteilung ({thema}) an den Mitarbeiter …":"Wiadomość ({thema}) do pracownika …",
+  "Mitteilung ({thema}) an die Disposition …":"Wiadomość ({thema}) do dyspozycji …",
+  "Gesendet ({thema}) — die zuständige Stelle sieht es sofort":"Wysłano ({thema}) — właściwy dział widzi to natychmiast"});
+Object.assign(I18N.ro,{
+  "Mitteilung ({thema}) an den Mitarbeiter …":"Mesaj ({thema}) către angajat …",
+  "Mitteilung ({thema}) an die Disposition …":"Mesaj ({thema}) către dispecerat …",
+  "Gesendet ({thema}) — die zuständige Stelle sieht es sofort":"Trimis ({thema}) — departamentul responsabil îl vede imediat"});
 }
 
 // Les corrections curées s'appliquent TOUT DE SUITE : un poste allemand ne
