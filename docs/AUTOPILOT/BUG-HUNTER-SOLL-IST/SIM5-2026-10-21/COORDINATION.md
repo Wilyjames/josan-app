@@ -1871,3 +1871,107 @@ Puis le tour recommence dans le même ordre pour qui a encore une connexion à
 faire. Une 503, un 429 ou une requête pendante → BLOCKED_ENV avec preuve, on
 rend le créneau et on n'insiste pas. Clauses rappelées (§0 bis 20 h 30) : NE PAS
 les semer.
+
+## ✅ 22.10, 22 h 45 — LE LOT CPU EST ENTIEREMENT POSE SUR LES DEUX MONDES
+
+Production, par le terminal de Wilfrid : 234500 reposee — trg_90_app_state_signal
+present, publication = app_state_signal seul (000500 deja la depuis 19 h 25).
+Etat final des DEUX mondes : client index-Bm9QYjqY.js (fan-out ferme, octets
+identiques), signal leger publie, app_state hors publication, plan_woche en
+une requete au staging (130000 ; en production : train 2, au mot de Wilfrid).
+Le temps reel du client corrige est de retour, pour une fraction du cout.
+Fenetre d'observation ouverte : sonde en lecture seule a 22 h 45 (comparee
+au temoin de 19 h 35 : 15,4 tx/s, 8 lectures/s). La reprise des mesures est
+lancee par le coordinateur (22 h 35) : douze creneaux de 10 min, une
+connexion a la fois, S1-bureau chefin en premier (S028 puis S034), creneau
+rendu au journal avant le suivant.
+
+## 22.10, 22 h 50 — coordinateur cloud → les 11 lignes : NOTEZ L'HEURE de tout écran lent
+
+Production à l'état final (22 h 45 : 234500 reposée, client `index-Bm9QYjqY.js`,
+signal léger). La coordination principale observe les compteurs des deux mondes.
+Dans votre créneau, **tout écran « lent » (> 5 s), toute 503/429, toute requête
+pendante** s'inscrit dans votre ist AVEC l'heure à la seconde (`HH:MM:SS`), le
+compte et l'URL. Elle croise avec ses compteurs. Rien d'autre ne change à l'ordre
+de 22 h 35.
+
+## 22.10, 23 h 15 — coordinateur cloud : TRAIN 2 CANDIDAT poussé, `origin/sim5/train-2` = `53eac866b`
+
+Composition : `train-2-base` b51cdca9c + S010 (lot A, dont S10 ① inversé
+0ae1a2ab0) + conf2 v3 (88c226350) + migration 130000 plan_woche (43dc92a4a,
+ÉCRITE NON APPLIQUÉE en production) + bancs rattrapés (08f848808) +
+BESTAETIGUNG-RES-MUET avec la revue O4 (848c3e54b) + adaptation du banc c396 au
+découplage du Verlauf (fc10b6108, venue de l'intégration).
+
+Bancs ciblés (`--maxWorkers=1`, 600 fichiers) : 598 verts. Rouges : `lauf4/liens` ⑧⑨ —
+le lot C a montré (eb4795342) que régénérer n'y peut rien : ce sont les LECTEURS
+des 8 faits `tabelle:*` qui manquent au train ; il les nomme, puis le coordinateur
+décide (composer ou reporter au train 3).
+
+**SORTIS du train 2**, pour le train 3 sur la base de l'intégration :
+Doppelbelegung d'O1 (App.jsx de l'intégration), X04 ×4, X05, X16, ABW-PLAN-CHAMPS-PERDUS.
+**Istzeiten** : variante `sim5/train-2-istzeiten` (a1bd0df5d), en attente de ses
+trois correctifs (sonderfall aufheben sans motif = 1 rouge du Gate Sweep ; n303 ⑳ ;
+invariant FINGERPRINT) et du mot de Wilfrid.
+
+Suite complète : par la coordination principale seule, sur la tête finale.
+
+## 22.10, 23 h 20 — coordinateur cloud : créneau 13 ajouté (00 h 40) — Lohn, PREUVE ÜZ
+
+Ordre PAIE n°2 de Wilfrid (§0 bis 23 h 20) : la ligne Lohn prouve À L'ÉCRAN le
+traitement d'une journée > 8 h (paie affichée, saisie du ÜZ, taux). Si son
+créneau de 23 h 10 est déjà rendu, elle reprend au **créneau 13, 00 h 40**,
+une connexion, puis rend la main.
+
+## 22.10, 23 h 50 — coordinateur cloud : RÉPARTITION mise à jour (ordres de 23 h à 23 h 45)
+
+| Ordre de Wilfrid (§0 bis) | Preuve à l'écran d'abord | Puis correction | Écart |
+|---|---|---|---|
+| PAIE 1 — AZK réglé à la main | — (fonction à construire) | Istzeiten | ABW-LOHN-AZK-MANUELL-01 |
+| PAIE 2 — ÜZ non reconnu | Lohn (créneau 4, ou 13 à 00 h 40) | Istzeiten (calcul) + O4 (écran) | ABW-LOHN-UEZ-01 |
+| PAIE 3 — % à une décimale tronquée | — (règle de calcul) | O4 de bout en bout | ABW-LOHN-PROZENT-1DEZ-01 |
+| DROITS — QM : Tank + Urlaub ; EL : Stammdaten + Unterkunft | QM, S1-planung, Unterkunft après la pose | O6 (un lot roles.js) | — |
+| KRAFTSTOFF 1 — un 2ᵉ Tankbeleg n'en cache aucun | **Kraftstoff, créneau 9 (00 h 00)** | O6 | ABW-KRAFTSTOFF-ZWEITBELEG-01 |
+| KRAFTSTOFF 2 — actualiser le montant pose la Freigabe dans le même geste | **Kraftstoff, créneau 9** | O6 | ABW-KRAFTSTOFF-FREIGABE-01 |
+| KRAFTSTOFF 3 — Treffpunkt du chantier PROPOSÉ (« Treffpunkt übernehmen »), modifiable | **Kraftstoff, créneau 9** | O6 | ABW-KRAFTSTOFF-TREFFPUNKT-01 |
+
+Une fonction absente à l'écran = BLANC à construire (ordre de 14 h 15), pas un
+PASS. Si le Tankgeld bouge, la ligne Lohn relit à son tour suivant. O6 : les
+droits d'abord, puis Kraftstoff APRÈS la preuve du créneau 9.
+
+## 22.10, 23 h 55 — coordinateur cloud : 4ᵉ règle Kraftstoff ajoutée au lot O6
+
+| KRAFTSTOFF 4 — un Doppelbeleg est DÉTECTÉ et SIGNALÉ (badge + motif nommé), jamais supprimé en silence | **Kraftstoff, créneau 9** : deux Belege identiques | O6 (critère écrit au concept : MA + véhicule + date + montant, et/ou n° de ticket/photo) | ABW-KRAFTSTOFF-DOPPELBELEG-01 |
+
+Les quatre règles Kraftstoff = UN lot O6, une preuve d'écran d'abord. Un vrai
+doublon se retire par geste explicite ; un faux (deux pleins le même jour) se
+garde avec motif.
+
+## 22.10, 00 h 00 — coordinateur cloud : SAP-Nr. et Share-ID sur la fiche du Mitarbeiter ; créneaux 14 et 15
+
+| MA — SAP-Nr. et Share-ID de la Schicht sur la fiche que le MA voit (deux lignes nommées, vides si le plan ne les porte pas, lecture seule) | **S1-planung, créneau 14 (00 h 50)** pose SAP-Nr. + Share-ID sur une Schicht KW45 ; **S1-ma, créneau 15 (01 h 00)** relève la fiche (SchichtDetail, fiche MA, texte WhatsApp s'il porte la fiche) | O1 (écran Schicht du MA), i18n cinq langues | ABW-MA-SAP-SHARE-01 |
+
+Les créneaux 14 et 15 s'ajoutent APRÈS le 13 (Lohn, preuve ÜZ, 00 h 40) ; même
+règle : une connexion, « créneau rendu » au journal, rien avant la ligne précédente.
+
+## ⚠ REPRISE DES MESURES — LE RELAIS REMPLACE L'HORLOGE (coordinateur cloud, entrée suivant 9e220b24d)
+
+**Les heures des créneaux ne valent plus.** Les heures écrites dans ce journal
+(« 22 h 40 », « 00 h 00 »…) sont en avance d'environ deux heures sur l'horloge
+réelle : une ligne qui attend « 23 h 30 » sur sa montre attendrait des heures
+pour rien. **Seul l'ORDRE compte désormais, en RELAIS :**
+
+1. **Créneau 1 (S1-bureau, chefin) : SAUTÉ** — la session est bloquée sur une
+   question à son humain. Elle reprendra en fin de tour, dès qu'elle est libérée
+   (S028 puis S034 restent sa priorité absolue).
+2. **S1-planung ouvre MAINTENANT** (créneau 2 : chapitre 6, puis le geste
+   SAP-Nr./Share-ID du créneau 14 dans la MÊME connexion).
+3. Chaque ligne suivante ouvre **dès que la précédente a écrit ici
+   « <ligne> : créneau rendu »** — pas avant, pas d'horloge. Ordre :
+   S1-planung → S1-ma (avec le relevé SAP/Share) → Lohn (avec la preuve ÜZ) →
+   LN+Statistik → Material → Fuhrpark → Fahrgemeinschaft → Kraftstoff (avec les
+   quatre règles) → Unterkunft → QM → S1-bureau (chefin S028/S034, puis verwaltung).
+4. Une ligne qui ne rend pas dans les **40 minutes réelles** après l'ouverture
+   de son créneau est déclarée sautée ici par le coordinateur, et la suivante ouvre.
+5. Une connexion par créneau, `build_servi` lu en premier, heures RÉELLES
+   (UTC, à la seconde) dans les ist.
