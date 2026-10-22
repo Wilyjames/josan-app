@@ -1,0 +1,16 @@
+{
+  "konto": "p-rolle-statistiker",
+  "etape": "S122",
+  "maison": {
+    "haus": false,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/"
+  },
+  "build_servi": "index-DDW1eYaE.js",
+  "lien_present": 0,
+  "erreur": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('nav a, nav button, aside a, aside button').filter({ hasText: 'Kostenmodell' }).first()\u001b[22m\n",
+  "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('nav a, nav button, aside a, aside button').filter({ hasText: 'Kostenmodell' }).first()\u001b[22m\n\n    at main (/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/sim5/chap25-s122-kostenmodell.mjs:62:16)"
+}

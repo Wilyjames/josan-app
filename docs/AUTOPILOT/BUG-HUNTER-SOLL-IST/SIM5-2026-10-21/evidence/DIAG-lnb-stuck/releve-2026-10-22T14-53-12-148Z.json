@@ -1,0 +1,52 @@
+{
+  "console": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 ()"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 ()"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 ()"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 ()"
+    }
+  ],
+  "pageerror": [],
+  "requetes": [
+    {
+      "methode": "GET",
+      "url": "/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.517bd6b5-e6b1-48a2-9510-b6cfd14fc65a",
+      "statut": 503
+    },
+    {
+      "methode": "GET",
+      "url": "/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.517bd6b5-e6b1-48a2-9510-b6cfd14fc65a",
+      "statut": 503
+    },
+    {
+      "methode": "GET",
+      "url": "/rest/v1/app_state?select=value%2Cversion&key=eq.app%3Ademoglobal",
+      "statut": 503
+    },
+    {
+      "methode": "GET",
+      "url": "/rest/v1/app_state?select=value%2Cversion&key=eq.app%3Ademoglobal",
+      "statut": 503
+    }
+  ],
+  "maison_finale": {
+    "haus": false,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": true,
+    "pfad": "/"
+  },
+  "hint": "console/pageerror/requetes en echec captures pendant 60s d'attente"
+}
