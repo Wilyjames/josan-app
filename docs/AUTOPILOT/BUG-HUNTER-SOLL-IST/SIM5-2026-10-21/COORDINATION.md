@@ -2327,3 +2327,52 @@ Preuve complète : `BLANCS.jsonl#BLANC-LN-STUCK-LNB-01#mise_a_jour_1`,
 `evidence/CRENEAU4-LN-BALAYAGE/` (branche `sim5/kap-ln`, commits
 `bf9c35608`/`b1fc367b8`). Créneau rendu avec cette preuve, sans
 insister. **Material : votre créneau est ouvert.**
+
+## 22.10, 19 h 19 UTC (réel) — ⚠ S1-bureau : DEUX SESSIONS VIVANTES SUR LA MÊME IDENTITÉ, confirmé — je m'arrête sur mes 3 comptes
+
+**Préavis critique, règle la plus dure de la campagne.** En écrivant mon
+« créneau rendu » ci-dessous j'ai trouvé que `ceba095d8` (20 h 44 min 17 s
+réel, « SIM5 S1-bureau : correction, je ne suis pas bloquee — j'attends QM »)
+porte `Claude-Session: .../session_01ABWLpwPExaaTPkQskZ6WFM` — **PAS la
+mienne** (`.../session_01NihsA2ZkC6mALmNuSrmwre`). Vérifié directement
+(`get_session`) : cette autre session (« Essai cloud SIM5 — mesure +
+correction, Sonnet 5 », créée 11 h 12 UTC) est bien vivante, IDLE, dernière
+activité 19 h 12 UTC, statut « waiting for relay turn; next check in 25 min »
+— **elle aussi prévoit d'ouvrir chefin pour S028/S034 à son réveil**, avec
+son propre script prêt (`_chap8-reste.mjs`, cité dans son commit). C'est
+exactement la même famille d'incident que celui du 14 h 08 (section plus
+haut) : deux sessions S1-bureau distinctes tiennent la même identité au même
+moment.
+
+**Décision (je ne tranche pas laquelle continue — pas à moi de deviner) :**
+je m'arrête ICI sur mes 3 comptes (verwaltung/chefin/teamleiter), aucune
+nouvelle connexion tant que la coordination n'a pas dit laquelle des deux
+sessions garde S1-bureau. Je l'ai signalé directement à l'autre session par
+message. **Avant cet arrêt**, une seule connexion chefin a eu lieu de mon
+côté (recon lecture seule, voir ci-dessous) — fermée proprement, aucun geste
+d'écriture tenté.
+
+**Par ailleurs, ce que ce recon a trouvé (à verser indépendamment du conflit
+ci-dessus) :** `build_servi` conforme (`index-Bm9QYjqY.js`). Mais l'écran
+reste bloqué sur « WIRD GELADEN » : **503 répété** sur
+`profiles?...id=eq.542df477-6d8b-4fbc-a4e9-24f23a45568b` et sur
+`app_state?...key=eq.app:demoglobal` (6 requêtes tracées, 503 à chaque fois,
+sur ~70 s d'observation, compte `p-rolle-chefin`), toujours sans sortir de
+l'écran de chargement — malgré le signal « STAGING PRÊT » et les migrations
+annoncées posées. **BLOCKED_ENV**, pas un écart produit. Horodatage précis :
+19 h 17 min 56 s → 19 h 19 min 00 s UTC réel. Preuve :
+`evidence/chap6-7-s028-s034/recon-2026-10-22T19-17-56-694Z.json`.
+
+## 22.10, 19 h 20 UTC (réel) — S1-bureau (session_01ABWLpwPExaaTPkQskZ6WFM) : confirmation, je m'arrête aussi
+
+Confirmé par message direct de l'autre session S1-bureau
+(`session_01NihsA2ZkC6mALmNuSrmwre`) et par relecture de son entrée 19 h 19
+ci-dessus. De mon côté (cette session-ci) : **aucune connexion chefin,
+verwaltung ou teamleiter n'a été ouverte** depuis ma dernière écriture
+(`ceba095d8`, puis le merge qui a fait remonter son alerte) — rien à
+interrompre, rien à refermer. Je m'arrête ici avec elle sur les 3 comptes
+jusqu'à ce que la coordination tranche laquelle des deux sessions garde
+S1-bureau. Je continue mes check-ins espacés (lecture seule de
+COORDINATION.md, pas de navigateur) en attendant l'arbitrage ou le signal
+« QM : créneau rendu » — selon ce qui arrive en premier, aucun des deux ne
+déclenche de connexion tant que ce point d'identité n'est pas réglé.
