@@ -1,0 +1,86 @@
+{
+  "schema": "sim5-mesure-v1",
+  "run_id": "SIM5-2026-10-21",
+  "ligne": "Lohn (TRAIN LOHN, 22.10 apres-midi)",
+  "mission": "Ordre de Wilfrid, relaye par la coordination : tester la paie au maximum, en particulier l'impact des conges et absences (ABSENCES -> PAIE)",
+  "compte": "p-rolle-lohn, AUCUN autre",
+  "mesure_le": "2026-10-22T14:49:00+02:00",
+  "build_servi": "index-DDW1eYaE.js",
+  "t0_reel": "2026-10-22 (les deux absences sont au 10.11 et 11.11.2026, FUTURES)",
+  "source": "S1-bureau a seme deux absences via /antr (Telefonisch gemeldet) puis decision chefin, voir ist/semis-absences.json : INC-B-LEAVE (Cem Muster/M03, Urlaub, 2026-11-10, GENEHMIGT) et INC-B-SICK (Daria Muster/M04, Krankmeldung, 2026-11-11, GENEHMIGT).",
+  "question_1_absence_visible_cote_paie_avant_la_date": {
+    "verdict": "PARTAGE — visible sur l'ecran de planning/absences (Abwesenheiten), ABSENTE sur l'ecran des demandes (Antrage) pour ce profil precis, et logiquement absente du Lohn-Monat (qui n'affiche que le mois en cours, Octobre, et ne lit ses heures que via le Nachweis, pas via l'Antrag).",
+    "abwesenheiten_ecran": {
+      "verdict": "OUI, les deux absences sont visibles, statut « kommend » (future, pas encore active) — c'est le comportement ATTENDU, pas un ecart : l'ecran les affiche car elles sont GENEHMIGT, mais les distingue clairement comme futures.",
+      "lignes_lues": [
+        "Cem Muster 10.11.26 10.11.26 telefonisch erfasst kommend",
+        "Daria Muster 11.11.26 11.11.26 telefonisch erfasst kommend"
+      ],
+      "attention_capture": "La premiere capture plein ecran de /abwesenheiten exposait 19 personnes REELLES du staging (section KRANKMELDUNG OHNE AU-BESCHEINIGUNG, noms et durees d'arret maladie) : SUPPRIMEE avant tout commit (regle §7 CONSIGNES-SIM5.md), remplacee par des captures ciblees sur les seules sections utiles (nos deux sujets).",
+      "evidence": ["evidence/absences-impact-paie/abwesenheiten-urlaub-genehmigt.png", "evidence/absences-impact-paie/abwesenheiten-krank-bestaetigt.png", "evidence/absences-impact-paie/abwesenheiten-nicht-verfuegbar.png", "evidence/absences-impact-paie/RESULTATS.json"]
+    },
+    "antr_ecran": {
+      "verdict": "ECART PROUVE A L'ECRAN (BROWSER_STAGING), voir ABW-LOHN-ANTR-SEES-01 ci-dessous : le compte p-rolle-lohn ne voit AUCUNE entree sur /antr, dans AUCUNE categorie de statut (OFFEN, IN PRUFUNG, RUCKFRAGE, GENEHMIGT, ABGELEHNT affichent tous « Keine Eintrage », alors que deux demandes existent et sont GENEHMIGT).",
+      "evidence": ["evidence/absences-impact-paie/antr-depuis-lohn-essai2.png"]
+    },
+    "lohn_monat_ecran": {
+      "verdict": "Rien ne mentionne M03/M04 ni les absences — attendu, l'ecran affiche Octobre 2026 (le seul mois ouvert), aucun selecteur vu menant a Novembre dans cette mesure.",
+      "texte_releve_extrait": "Lohn-Monat — Zustandig hier: Unteransicht derselben Berechnung ... Zeiterfassung < Oktober 2026 > ... LOHN-GRUNDLAGE OKTOBER 2026 — ALLE MITARBEITER",
+      "attention_capture": "La capture plein ecran exposait les montants de salaire NOMINATIFS d'une douzaine de personnes REELLES du staging (table LOHN-GRUNDLAGE OKTOBER 2026) : SUPPRIMEE avant tout commit (regle §7, donnee encore plus sensible qu'un simple nom). Le texte utile (titre d'ecran, mois affiche, absence de mention de nos sujets) reste capture integralement dans RESULTATS.json#lohnmonat.texte_releve — suffisant comme preuve sans capture d'ecran.",
+      "evidence": ["evidence/absences-impact-paie/RESULTATS.json"]
+    }
+  },
+  "question_2_montant_change_a_tort_avant_la_date": {
+    "verdict": "NON — rien n'a change. Verifie precisement sur /loehne (Stundenlohne), APRES la pose des deux absences : les taux de Cem Muster (M03) et Daria Muster (M04) sont RIGOUREUSEMENT IDENTIQUES a la mesure d'avant (100 SI toujours +0€, 150 SA toujours +2€, Grundlohn inchange 19€/h et 17€/h). Aucune ligne de BASE n'a bouge.",
+    "cem_M03_100SI": "19 €/h · 19 € geerbt (inchange)",
+    "cem_M03_150SA": "21 €/h · 19 € geerbt + 2 € Ausgangswert (inchange)",
+    "daria_M04_100SI": "17 €/h · 17 € geerbt (inchange)",
+    "daria_M04_150SA": "19 €/h · 17 € geerbt + 2 € Ausgangswert (inchange)",
+    "evidence": ["evidence/absences-impact-paie/loehne-apres-semis-absences.png", "evidence/absences-impact-paie/RESULTATS.json"]
+  },
+  "question_3_regles_lohnfortzahlung_deduction_annoncees": {
+    "verdict": "OUI, TROIS annonces explicites trouvees A L'ECRAN, toutes accessibles au compte p-rolle-lohn.",
+    "annonce_1_abwesenheiten": {
+      "ecran": "/abwesenheiten",
+      "texte_exact": "Genehmigte Urlaube und Krankmeldungen sowie „kann nicht\"-Tage der Mitarbeiter. Alles hier WIRKT bereits: Abwesende erscheinen nicht im Planungs-Vorschlag, werden bei der Zuweisung markiert, das Cockpit warnt — und der Lohn folgt den Regeln (Konditionen).",
+      "evidence": ["evidence/absences-impact-paie/abwesenheiten-depuis-lohn.png"]
+    },
+    "annonce_2_absenzen_lohn_matrice": {
+      "ecran": "/lohnauto, onglet « Konditionen » (LohnBereich.jsx, ancre lohn-absenzen-lohn)",
+      "texte_exact": "Standard = die vereinbarte Regel: Krank wird NUR bei Vollzeit bezahlt; Urlaub, Feiertag, UP und Büro immer. Jede Zelle bleibt flexibel einstellbar — Nachweis und Lohn folgen sofort. Unbezahlt bleibt trotzdem dokumentiert (Zeilen, Damier, AZK-Ist).",
+      "matrice_complete_lue": {
+        "colonnes": ["Unproduktiv (Schulung)", "Krank", "Urlaub", "Feiertag", "Büro"],
+        "Geringfuegig_36h_SAKRA": [true, false, true, true, true],
+        "Geringfuegig_40h": [true, false, true, true, true],
+        "Teilzeit_80h": [true, false, true, true, true],
+        "Teilzeit_80h_ohne_Zuschlaege": [true, false, true, true, true],
+        "Teilzeit_100h": [true, false, true, true, true],
+        "Teilzeit_100h_ohne_Zuschlaege": [true, false, true, true, true],
+        "Werkstudent_80h": [true, false, true, true, true],
+        "Vollzeit_168h": [true, true, true, true, true],
+        "lecture": "Krank n'est payee QUE pour Vollzeit (seule ligne a true dans la colonne Krank). Urlaub/Feiertag/Buro sont payes pour TOUS les Vertragsarten listes."
+      },
+      "evidence": ["evidence/absences-impact-paie/absenzen-lohn-matrice.png", "evidence/absences-impact-paie/RESULTATS-v2.json"]
+    },
+    "annonce_3_lohn_monat_hint": {
+      "ecran": "/lohnauto, onglet « Lohn-Monat » (par defaut)",
+      "texte_exact": "Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter Konditionen). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn ohne Zuschläge. [...] Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge.",
+      "lecture": "Confirme et precise les deux annonces precedentes : une absence PAYEE (selon la regle de la matrice ABSENZEN & LOHN) compte dans le Brutto au Grundlohn NU, sans aucune majoration (Zuschlag) — coherent avec le code (kategorienLohn, src/lib/lohn.js:1092-1107, Grundlohn NU, jamais de Zusatz ni de Zuschlag sur une categorie).",
+      "evidence": ["evidence/absences-impact-paie/lohnauto-onglet-monat-defaut.png"]
+    }
+  },
+  "risque_identifie_par_lecture_de_code_NON_PROUVE_A_L_ECRAN_candidat_uniquement": {
+    "avertissement": "CONSIGNES-SIM5.md §0 : la preuve d'ecran vient AVANT la correction. Ce qui suit est un CANDIDAT (lecture de code, src/lib/vertrag.js), pas un ecart prouve — aucune Schicht/Nachweis de categorie Krank n'existe encore pour M04 au 11.11.2026, la date n'etant pas atteinte : rien n'est observable a l'ecran aujourd'hui. Nomme ici comme BLANC, a verifier A L'ECRAN des que la date reelle est atteinte.",
+    "constat_vertragsart_M03_M04": "Sur /loehne, la colonne VERTRAG de Cem Muster (M03) et Daria Muster (M04) affiche « — kein Vertrag — » : AUCUN Vertragsart n'est regle pour ces deux sujets (comme pour Alice Muster, deja constate en S008.P03).",
+    "lecture_code": "src/lib/vertrag.js:33-34 : istVollzeit(ma) = String(ma.vertrag||\"\").startsWith(\"vollzeit\") ; krankBezahlt(ma) = istVollzeit(ma). src/lib/vertrag.js:100-105 : absenzBezahlt(sd,ma,kategorieId) — si aucune regle explicite n'est posee pour le vertrag de ma ET kategorieId==='krank', elle renvoie krankBezahlt(ma). Pour un Mitarbeiter SANS vertrag regle (chaine vide), istVollzeit('') renvoie FALSE (ne commence pas par 'vollzeit') : le moteur traiterait donc Daria Muster (M04) EXACTEMENT comme un contrat non-Vollzeit pour sa Krankmeldung du 11.11.2026 -> Krank NON PAYEE par defaut.",
+    "contradiction": "ist/semis-absences.json#INC-B-SICK (ecrit par S1-bureau) attend explicitement : « Lohnfortzahlung im Krankheitsfall ... retribution maintenue (continuation legale de salaire pendant la maladie) ». Si le Vertragsart de M04 reste non regle au 11.11.2026, le moteur (tel que lu) NE PAIERAIT PAS ce jour — contredisant l'attente de la fixture.",
+    "cote_positif_urlaub": "Pour Cem Muster (M03), AUCUN risque symetrique : absenzBezahlt() renvoie TRUE par defaut pour toute categorie autre que 'krank' quand aucune regle n'est posee pour le vertrag — Urlaub reste paye meme sans Vertragsart regle. Coherent avec l'attente de la fixture pour M03.",
+    "ferme_quand": "soit (a) une ligne avec acces Stammdaten (master/chefin/teamleiter) regle le Vertragsart de M03/M04/M05 AVANT le 11.11.2026, ce qui rend la question theorique ; soit (b) le calendrier reel atteint le 11.11.2026, le Nachweis de M04 pour ce jour est cree/consulte, et le train Lohn (ou toute ligne operant alors) verifie A L'ECRAN si Krank est effectivement payee ou non, et ferme ce blanc en ECART ou en PASS selon ce qui est observe."
+  },
+  "ecart_pose": {
+    "id": "ABW-LOHN-ANTR-SEES-01",
+    "fichier": "ROUTAGE.jsonl",
+    "resume": "/antr (Anträge) affiche « Keine Einträge » dans les CINQ categories de statut pour le compte p-rolle-lohn, alors que deux demandes existent et sont GENEHMIGT — cause : src/legacy/App.jsx:13377-13379, la fonction sees() exclut inconditionnellement drole==='lohn' de toute visibilite, CONTREDISANT darfEntscheiden (meme fichier, l.13202-13206) qui accorde a lohn le droit de decider un Urlaub. Route vers O1 (proprietaire App.jsx/navigation)."
+  },
+  "verdict_global": "Rien de FAUX ne s'est produit aujourd'hui cote paie (question 2 : NON confirmee, aucun montant n'a change a tort). Les regles sont bien annoncees a l'ecran, a trois endroits distincts et concordants (question 3 : OUI). Un ecart reel et reproductible a ete trouve sur /antr, sans rapport direct avec un montant mais avec la visibilite du processus de decision (ABW-LOHN-ANTR-SEES-01, route vers O1). Un risque latent et nomme (pas un ecart, faute de preuve d'ecran possible avant la date) pese sur la Krankmeldung de M04 si son Vertragsart reste non regle au 11.11.2026 (BLANC-LOHN-ABSENCES-KRANK-VERTRAG-01)."
+}

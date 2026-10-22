@@ -1,0 +1,12 @@
+{
+  "quand": "2026-10-22T19:19:02.159Z",
+  "creneau": "#6 23h30 Berlin",
+  "navigation": {
+    "ok": true,
+    "grund": "déjà sur /material"
+  },
+  "charge_dans_les_15s": true,
+  "build_servi": "index-Bm9QYjqY.js",
+  "erreur_fatale": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"mat-volet-bestand\"]')\u001b[22m\n",
+  "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"mat-volet-bestand\"]')\u001b[22m\n\n    at main (/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/sim5/chap14-creneau6-23h30.mjs:101:62)"
+}
