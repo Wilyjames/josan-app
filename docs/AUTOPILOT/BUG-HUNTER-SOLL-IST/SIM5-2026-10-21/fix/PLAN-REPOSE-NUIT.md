@@ -27,6 +27,16 @@ migrations et toute requête vers la production restent à la fenêtre locale.
   production, diagnostiqué pendant l'incident (candidats au journal) : la re-pose
   de nuit peut emporter les correctifs dont le rouge le justifie (voir
   « Ce que le train de nuit emporte »).
+- ~19 h 05 : le train de ce soir se réduit au FANOUT SEUL (`9fc703d83`) :
+  `877d188a0` (avec O2) portait 4 rouges hérités d'O2 (`lauf4/liens` 8 et 9,
+  `f1` dokumentation, `S41` verwaltung). O2 part au train 2.
+- **19 h 25, main de Wilfrid : `20261022000500` POSÉE EN PRODUCTION** —
+  `app_state` est sortie de la publication temps réel (preuve avant/après au
+  journal, 19 h 25). Le CPU de production était à 100 % depuis le 16.10 : le
+  décodage des blobs d'`app_state` en était la moitié. Conséquence acceptée par
+  Wilfrid : le client servi (`index-DDW1eYaE.js`) n'a plus de temps réel, il vit
+  sur ses filets (20 s, 2 min) jusqu'à la pose du client corrigé. Au STAGING,
+  `000500` n'est pas encore posée.
 
 ## Préalables — tous verts avant la fenêtre
 
@@ -59,50 +69,44 @@ migrations et toute requête vers la production restent à la fenêtre locale.
 6. **Les personnes** : l'équipe de Wilfrid hors de l'app pendant la fenêtre, ou
    prévenue.
 
-## Ce que le train de nuit emporte — ÉTAT AU 22.10, ~18 h 30
+## Ce que le train de nuit emporte — ÉTAT AU 22.10, 19 h 30
 
-Base nommée par la coordination principale (« rien d'autre »). Tête poussée :
-**`sim5/repose-nuit` = `877d188a0`** (manifeste sur la branche :
-`docs/AUTOPILOT/CPU-2210/REPOSE-NUIT/MANIFESTE.md`).
+**Train 1 (ce soir) = `9fc703d83`** (`cpu/signal-fanout`) : `cb164e08d` + le
+correctif fanout, et RIEN d'autre. Rouge `d4c7c2444` (8/9) → vert `9fc703d83` ;
+voisins `src/lib/__tests__` + gate-sweep + lauf4 : 408 fichiers, 5 448 verts.
+Suite complète : fenêtre locale (verdict attendu vers 20 h). Pose au vert.
+
+`sim5/repose-nuit` (`877d188a0`, avec O2) ne part PAS : il porte 4 rouges d'O2.
+
+**Train 2 (demain), en préparation :**
 
 | Morceau | Commits | État |
 |---|---|---|
-| base | `cb164e08d` | le lot CPU du 22.10 |
-| fanout | `d4c7c2444` rouge → `9fc703d83` vert | 33/33 ; voisins 408 fichiers, 5 448 verts |
-| O2 journal hors chaîne | `4d7821649` rouge → `5b0bbe54a` vert (cherry-pick) | dans le train |
-| complément lot A | `f11bcce75`, re-posé sur `storage.js:735` | OBLIGATOIRE : O2 seul fait rougir 10 bancs |
-| conf2-version | `e6bbffcc5` rouge → `dea0b4458` vert (`sim5/conf2-version`) | 3/3 ; voisins en cours ; n'entre qu'au feu de la coordination principale |
+| base | `877d188a0` + gestes liens (`81ce8f8e1`, `823f88c5d`, `3500437b8`) | S41 et f1 fermés |
+| chaîne LAUF 4 | à RELANCER par son outil sur la tête finale du train 2 | le relevé de `c3c3a710c` (fait sur l'intégration) laisse `liens` 8 rouge ici |
+| conf2-version | `e6bbffcc5` rouge → `6b994012a` vert (`sim5/conf2-version` `d3ff1b470`) | voisins 471 fichiers, 5 866 verts ; seuls `liens` 8 et 9, préexistants |
+| BESTAETIGUNG-RES-MUET | `6e07d3347` rouge → `92681184a` vert (`sim5-koordinateur`) | rouges restants tous préexistants sur la base |
+| plan_woche | `20261022130000` (`65738bc88`) + 2 bancs (`df66b2d08`) | 22 verts ; au staging d'abord, au mot de Wilfrid |
+| Doppelbelegung | O1, `sim5/korrektur-o1` | en cours (règle tranchée 18 h 35) |
 
-Bancs ciblés de `877d188a0` : 22 fichiers, 291 verts, 0 rouge.
+**Toujours dehors :** le banc S010 d'O2 (`9bcfe7d7f`, rouge ouvert) — décision
+de la coordination principale après la pose ; la règle Uhrzeit (`6772dc9c9`),
+au seul mot de Wilfrid.
 
-**Laissés dehors :** le banc S010 d'O2 (`9bcfe7d7f`, rouge ouvert « nommé, non
-traité ») ; le reste de `sim5/korrektur` et de `sim5/integration` ; les
-`await` de relecture `bestaetigung` (O4, rouge pas encore poussé) ; la règle
-Uhrzeit (`6772dc9c9`), au seul mot de Wilfrid.
+## La pose du train 1, dans l'ordre (coordination principale, 19 h 25)
 
-La suite complète sur la tête exacte : fenêtre locale (~55 min). L'heure :
-Wilfrid (« si tu es sûr que tout fonctionne, envoie à la prod »).
-
-## La pose, dans l'ordre (ordre fixé par la coordination principale, 17 h 35)
-
-0. **Rejouer `20261021234500`** (table `app_state_signal` + déclencheur
-   `trg_90_app_state_signal`), retiré à la main par Wilfrid vers 17 h 30 : le
-   client corrigé s'abonne au signal, il doit exister AVANT lui. Preuve :
-   `pg_trigger` porte le déclencheur, `pg_publication_tables` porte
-   `app_state_signal`. Tant que l'ancien client est servi, ce déclencheur ne
-   sert à rien et coûte un changement de WAL par écriture : la fenêtre entre
-   l'étape 0 et l'étape 1 est la plus courte possible.
-1. `deploy:beide` du build vérifié (le client corrigé).
+1. `deploy:beide` du build de `9fc703d83` (vérifié, nom de l'`index-*.js` noté).
 2. Preuve des octets servis sur les deux mondes (nom ET empreinte).
-3. **`20261022000500` en fast-follow immédiat**, pré-approuvée par Wilfrid
-   (elle sort `app_state` de la publication : tant qu'elle n'est pas posée, les
-   deux tables sont publiées et chaque écriture fait deux changements évalués
-   par abonné). Ne JAMAIS la poser tant que l'ancien client est servi (il
-   perdrait son temps réel en silence).
-4. Service worker : rien ne dit vrai pendant environ 4 minutes ; les onglets
-   déjà ouverts gardent l'ancien client jusqu'à leur rechargement.
-5. Si Wilfrid l'a voulu : re-vérifier la règle Uhrzeit (changer l'heure d'une
-   Schicht ne redemande pas la Bestätigung) sur un poste, dans le même train.
+3. **Rejouer `20261021234500` sur les DEUX mondes** (table `app_state_signal` +
+   déclencheur `trg_90_app_state_signal`, retiré à la main par Wilfrid vers
+   17 h 30 en production et à 18 h au staging) : le client corrigé s'abonne au
+   signal. Preuve : `pg_trigger` porte le déclencheur, `pg_publication_tables`
+   porte `app_state_signal`. Entre les étapes 1 et 3, le nouveau client n'a pas
+   de temps réel (filets 20 s / 2 min) : la fenêtre est la plus courte possible.
+4. **`20261022000500` au STAGING** (déjà posée en production à 19 h 25).
+5. Vérification : la fenêtre d'observation ci-dessous ; service worker : rien ne
+   dit vrai pendant environ 4 minutes, les onglets ouverts gardent l'ancien
+   client jusqu'à leur rechargement.
 
 ## La fenêtre d'observation (30 min, compteurs sous les yeux)
 
@@ -124,9 +128,10 @@ Un relevé toutes les 60 s, comparé au témoin de l'étape 4 :
 2. Retirer de nouveau `trg_90_app_state_signal` (le geste de Wilfrid de 17 h 30,
    recopié ici par la fenêtre locale : `<À RECOPIER PAR LA COORDINATION
    PRINCIPALE>`) : l'ancien client n'en a pas besoin.
-3. Si `000500` a été posée : la ré-inscription d'`app_state` dans la
-   publication AVANT ou EN MÊME TEMPS que le retour du client (sinon l'ancien
-   client n'a plus de temps réel). Le SQL exact, à préparer par la fenêtre
+3. `000500` EST posée en production (19 h 25) : le retour à l'ancien client
+   n'a de temps réel qu'avec la ré-inscription d'`app_state` dans la
+   publication, AVANT ou EN MÊME TEMPS que le retour du client — sinon il vit
+   sur ses filets, comme depuis 19 h 25 (état accepté par Wilfrid). Le SQL exact, à préparer par la fenêtre
    locale avant la fenêtre : `<À ÉCRIRE ET RELIRE AVANT LA FENÊTRE>`.
 4. Relevé des compteurs jusqu'au retour au témoin.
 5. Ligne au journal de la campagne : heure, build servi, cause.
