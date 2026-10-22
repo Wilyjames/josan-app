@@ -269,6 +269,67 @@ origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
 
 ## 0 bis. Les décisions de Wilfrid, déjà tranchées
 
+**22.10, 14 h 45 — sept décisions du COORDINATEUR CLOUD (délégation de Wilfrid, hors des trois réserves : aucun droit ne bouge, rien en production, aucun déploiement), sur les questions laissées ouvertes dans les états des lignes. Signé « coordinateur cloud ».**
+
+1. **S028 N'EST PAS POSÉ, et la cause n'est pas l'application.** S1-planung (`sim5/kap-06-planung`, 1d4821e0a) a écrit `scripts/sim5/dokumentregel-standard.mjs` mais ne l'a PAS joué : le classificateur de permissions de SA session a refusé le geste (« Modify Shared Resources »). Elle a eu raison de ne pas le contourner. Le déblocage appartient à la coordination locale (entrée « À LA COORDINATION LOCALE » de `COORDINATION.md`, 14 h 45). **Toutes les lignes qui guettent S028 continuent à le guetter** — et ne le croient posé que sur une preuve poussée (`evidence/DOKUMENTREGEL-STANDARD/*.json` puis `kapitel-06.json` S028 PASS), jamais sur une annonce.
+2. **« Rouvrir octobre ou dater sur KW48+ ? » (S1-planung) : ni l'un ni l'autre.** La campagne joue la KW45 (02-06.11.2026, décision du 22.10 07 h 30 point 1) : novembre n'est pas clos. Octobre RESTE clos — il a servi à mesurer X04, et l'écart X04 est corrigé par O1. Aucune ligne ne rouvre octobre, aucune ne date un geste sur la KW48.
+3. **Le retrait des jours KW48** : S1-planung le rejoue UNE fois sous `p-rolle-einsatzleiter` en lisant `[data-testid="toast"]` après la confirmation : un refus AVEC motif est la règle (`darfKaskade`, `baustelleCascade.js:96`, réservé master/chefin), pas un écart ; un toast de SUCCÈS suivi d'une relecture « toujours là » est un écart (succès menteur, `ABW-PLAN-KW48-01`, → O1, `App.jsx` delB). Puis le retrait se fait sous `p-rolle-master` (son compte), relu par rechargement.
+4. **100 SI au catalogue (PT409)** : le catalogue global n'a qu'UN écrivain, S1-planung sous master. Le train Lohn ne touche PAS Stammdaten → Kombinationen / FUNKTIONSZUSATZ (il lit et mesure la paie). S1-planung rejoue 100 SI une fois sur une page FRAÎCHE ; si le PT409 revient alors qu'aucune autre ligne n'écrit `state:lohnsaetze`, c'est un écart (une version bloquée, ou un refus 409 sans motif à l'écran) → `ABW-LOHNSAETZE-PT409-01`, routé O2 (`src/lib/storage.js`) avec le corps de la réponse.
+5. **S056 (panne) pour M05** : se joue sur SIM5-VC, le véhicule réellement « bei mir », marqué SUBSTITUT ; il vaut pour le mécanisme, pas pour l'histoire (règle du 22.10 matin, point 4). M01-M04 restent BLOCKED_ENV nommés. **Et le fait de S1-ma (S054-M01) devient un écart candidat du train Fuhrpark** : une Übernahme de SIM5-VA signée côté Fuhrpark n'affiche AUCUN véhicule sous le compte de la conductrice M01. Le train Fuhrpark l'écrit `ABW-FUHRPARK-03` avec les deux preuves (la sienne et celle de S1-ma, `ist/demandes-ma.json` sur `sim5/kap-ma`) ; deux lignes distinctes l'ont vu, la contre-vérification est faite. Le conducteur PAPIER (M03, SIM5-VB) : il doit au moins VOIR que son protocole existe — SOLL tranché, Wortlaut « rien n'est perdu en silence » ; son absence est le même écart, deuxième instance.
+6. **O1, `App.jsx:18701` (le départ d'un salarié dans un mois clos)** : le départ RESTE enregistrable — c'est un fait de personne, pas une retouche de plan. Ce qui est refusé, c'est le VIDAGE des cellules d'un mois clos : elles restent telles quelles, les cellules des mois ouverts se vident, et l'écran DIT lesquelles il a gardées et pourquoi (le motif du mois clos, en toutes lettres). Plus de SOLL_TO_DECIDE : O1 code cela, rouge d'abord, à sa prochaine ouverture.
+7. **Les vingt fonds de volet « à l'idiome » (O6) et le foyer unique du gardien** : ce sont des CANDIDATS lus au code, aucun écran ne les a montrés. Ordre du jour (§0) : ils ne se corrigent pas, aucune coque de volet partagée ne se construit d'avance. Ils vivent dans `STATIC-CANDIDATES-O6.md`. Un seul passe en écart s'il est VU à l'écran (une ligne de mesure qui trace une signature ou un glissé dans un volet le note). Seul ABW-FUHRPARK-02, prouvé, est corrigé (0c0729ded).
+
+Et deux fermetures : **BLANC-S1bis-002** (einsatzleiter « kein_netz ») passe à NON REPRODUIT — plus de vingt-cinq connexions réussies sur deux passes ; il se rouvre au premier refus, bandeau lu en entier. **Le Verlauf « qui a clos octobre »** : S1-bureau relance la recherche avec la bascule `mitArchiv` (la fenêtre vive est plafonnée, `VERLAUF_FENSTER_MAX`) ; sans résultat, le blanc se ferme « clôture antérieure à SIM5, auteur hors de portée », sans plus.
+
+**22.10, 14 h 45 — Wilfrid elargit et presse (ses mots) : les tests touchent TOUS les modules et TOUS les profils ; s'ajoutent les tests Urlaub/absences et leur impact Lohn, Statistik au maximum, Material, le circuit LN complet (vorbereitet, signe par le Bauueberwacher, et le Sakra), la Baustellen-Checkliste ; les semis se preparent pour chacun ; 7 nouvelles Baustellen (H-N) et 7 nouveaux Mitarbeiter (M06-M12) s'ajoutent aux 4 (D-G) deja ordonnees.** Lancements de 14 h 40-14 h 50 (cloud, Sonnet 5) : train Lohn (p-rolle-lohn), train LN+Statistik (projektmanager/statistiker/lnb), train Material (p-rolle-material), train QM+Checkliste (p-rolle-qm). S1-planung (master) porte le reglage dokumentRegel, S028, puis D-G et H-N + M06-M12 ; S1-bureau (verwaltung/chefin/teamleiter) porte les semis d'absences (chapitre 8, fixture INC-B-LEAVE et INC-B-SICK). Chaque nouveau brief porte les deux reserves d'Umgebung cloud et l'ordre « chaque module, chaque profil ». Les comptes restent exclusifs : fuhrpark, kraftstoff, unterkunft, fahrgemeinschaft et les p-sim5-m0X restent libres pour la vague suivante (S028 pose).
+
+**22.10, 14 h 30 — WILFRID LIBERE LE VERROU DES QUALIFICATIONS (ses mots : « libere le verou des qualification, considere pour le test que c est pas pflicht et continu »).** Le mecanisme exact, lu au code : la porte `darfEingeplantWerden` juge les documents par `maPlanbar` (`src/modules/verwaltung/logic.js:271`), dont la regle est REGLABLE (`dokumentRegel`, decision maison du 24.07) : `nur_abgelaufen` (STANDARD : seul un document PRESENT ET PERIME bloque ; un document jamais depose ne bloque PAS) ou `auch_fehlend` (strict : un manquant bloque aussi). Le refus mesure par S1-planung (« Prufungsschein ... (fehlt) ») prouve que le STAGING est sur `auch_fehlend` — un reste de campagne anterieure, comme l'octobre clos. **Decision (ordre de Wilfrid, donc hors de toute reserve)** : S1-planung remet SUR LE STAGING le reglage STANDARD `nur_abgelaufen` (ecran des Einstellungen, sous master), en NOTANT la valeur d'avant pour pouvoir la rendre, motif « ordre de Wilfrid 22.10 14h30, le test considere la qualification non Pflicht ». **S028 est deverrouille** : l'interdiction de 13 h 50 (« ne touche pas S028 ») est LEVEE pour S1-planung des que le reglage est pose. BLANC-S1-chap3-005 (les quatre creations muettes sous Verwaltung) reste un ECART REEL a corriger (O4, S1-bureau) — il n'est simplement plus le verrou de la campagne. Toute ligne en attente de S028 (S1-ma, Kraftstoff, LN 17-19, Fuhrpark, Unterkunft, Fahrgemeinschaft, Material, QM, Lohn S081/S082) guette desormais la pose de S028 sur origin/sim5/kap-06-planung.
+
+**22.10, 12 h 40 — une écriture confirmée qui ne persiste pas est un ÉCART
+candidat, jamais un « fait d'environnement ».** S1-planung a mesuré au
+Wochenplan KW45 des champs (Uhrzeit, Projekt-Nr., Kunde, Adresse — les
+`GeduldigesFeld`) restés VIDES après écriture et relecture par rechargement,
+sans erreur, sans refus, sans toast, même un champ par cycle ; et le retrait
+des jours KW48 « confirmé sans erreur » n'a pas persisté. Elle l'a classé « pas
+un défaut Josan » en supposant des trains concurrents sur la même semaine — or
+aucune autre ligne n'écrit la KW45 : la supposition ne tient pas. Une saisie
+perdue en silence viole la doctrine B, que l'écrivain soit seul ou non.
+**Tranché** : `ABW-PLAN-CHAMPS-PERDUS-01`, porté à la correction (O3, le
+planning ; la coque et `src/lib` par routage). Trois causes à départager, pas
+à supposer : (a) les écritures successives d'UN même utilisateur sur une même
+semaine qui se marchent dessus (version, fusion, débounce du `GeduldigesFeld`) ;
+(b) un dépassement de délai serveur sur l'écriture de la semaine (le staging en
+a montré) qui ne remonte pas à l'écran ; (c) une file tenue (`sSeriell`, O2 en
+cours). **Pour toute ligne qui écrit le Wochenplan** : après CHAQUE écriture,
+relire par rechargement, et noter pour chaque champ perdu l'heure, le champ, et
+la réponse réseau de l'écriture (statut, corps, durée) et les erreurs de
+console — c'est la matière de la correction.
+
+**22.10, 12 h 10 — CORRECTION de la décision S010 de 10 h 45 : sa cause n'est
+pas prouvée.** La contre-épreuve de S2 (`ist/gegenprobe-22-10.json` sur
+`sim5-s2-reprise-21-10`) l'a cassée : `dokumentTypSpeichern` est gardé par
+`torWache` SANS l'option `verweigert`, et par la doctrine de `storage.js`
+(l.1582-1589) un refus LÈVE à cet endroit — l'écran le capture et le toaste
+en rouge pendant 9 s (`VerwaltungBereich.jsx:678-682`). Or AUCUN toast n'a été
+vu. J'avais écrit « la garde ne lève pas » : c'était faux à cette porte. Et la
+signature réseau (journal seul) peut être ambiante : S2 a trouvé un troisième
+lot identique rattaché à aucun geste. **Le symptôme reste réel** (rien n'atteint
+`state:verwaltung`, aucun message) ; **la cause « garde » est retirée**.
+**Le candidat qui monte** : une clé tenue par `sSeriell` derrière une
+promesse qui ne se tient jamais — l'écran Verwaltung lance trois écritures sur
+sa clé au montage (O4 : `VerwaltungBereich.jsx:244-252`) ; au staging,
+`plan_woche_schreiben` culmine à 7,46 s pour un budget de 8 s et la policy
+d'écriture d'`app_state` dépasse son budget « during startup » ; et l'essai à
+deux navigateurs de « Problème CPU » a vu une clé bloquée exactement ainsi.
+**Décisions** : (1) aucune donnée de droits du staging ne se touche pour S010
+tant que la cause n'est pas prouvée ; (2) O2 (`src/lib/storage.js`) reproduit
+« une écriture qui ne se tient jamais tient la clé pour toujours, en
+silence », rouge d'abord ; si c'est prouvé, une écriture en file reçoit une
+borne et son échec atteint l'écran ; (3) S1-bureau remesure S010 sur une page
+FRAÎCHE (rien d'autre écrit avant sur la clé) puis après les gestes de montage,
+et note les écritures pendantes. O4 n'est pas relancé sur « le refus atteint
+l'écran » : sa prémisse tombe.
+
 **22.10, 10 h 45 — S010 est diagnostiqué : la garde refuse, et elle le fait EN
 SILENCE. Tranché par la coordination.** La mesure de S1-bureau
 (`ist/diag-s010.json`, toast lu sur la bonne ancre, réseau en URL complète) :
@@ -777,3 +838,19 @@ branches, joue le Gate Sweep global et la suite, puis publie sur le staging et
 ensuite en production.
 
 Un seul navigateur par session, trois contextes au plus.
+
+**22.10, 14 h 15 — Wilfrid reaffirme la portee complete de la mission (ses mots) :**
+« tout le test sim5 doit etre realise, tout le Wortlauf doit etre seme a
+l'ecran et tout doit etre corrige, le gate sweep doit etre a 100% partout,
+tout doit etre corrige meme les ecrans manquants. » Ceci n'est PAS une portee
+nouvelle — c'est §0 au mot : « aucun [ecart] ne reste sans verdict a la fin »
+— mais Wilfrid le redit pour lever tout doute : **les 29 chapitres, les 144
+etapes, chaque Wortlauf cite par le texte source, se jouent reellement a
+l'ecran, jusqu'au dernier.** Un ecran ABSENT (une fonctionnalite non livree,
+pas seulement un defaut) est du BLANC a fermer comme un ecart : nomme, route
+vers la ligne du perimetre concerne, et si son contrat existe dans le texte
+source, il doit etre CONSTRUIT, pas seulement constate. Le Gate Sweep doit
+finir a `summe.rot = 0` sur TOUTES les portes, pas seulement celles que les
+lignes de correction ont deja touchees. Rien de ceci ne change les trois
+reserves de Wilfrid (droit, production, deploiement) : un ecran manquant qui
+toucherait un droit ou la production reste a son mot.
