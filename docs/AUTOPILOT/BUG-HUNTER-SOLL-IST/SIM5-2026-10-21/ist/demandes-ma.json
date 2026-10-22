@@ -1,0 +1,71 @@
+{
+  "schema": "sim5-demandes-ma-ist-v1",
+  "run_id": "SIM5-2026-10-21",
+  "ligne": "S1-MA",
+  "mesure_le": "2026-10-22T06:10:00+02:00",
+  "methode": "Tri de RUN/DEMANDES-MA.jsonl (48 entrees lues a cette passe, origin/sim5/kampagne fusionnee, git fetch refait avant conclusion) par prerequis : une entree dont le prerequis est deja pose a l'ecran est jouee ou marquee prete a jouer (script a ecrire) ; une entree dont le prerequis manque est BLOCKED_ENV, cause nommee, jamais un echec. Confirme par fetch du 22.10 ~04h05 UTC : origin/sim5/kap-06-planung n'existe pas encore comme branche distante -> les chantiers A/B/C (chapitre 6) ne sont PAS crees, toute entree qui en depend reste bloquee.",
+  "resume": {
+    "total": 48,
+    "hors_perimetre_s1_ma": 6,
+    "blocked_env": 25,
+    "pret_a_jouer_script_a_ecrire": 16,
+    "joue_cette_passe": 0
+  },
+  "entrees": [
+    { "instance": "MONTH-GROSS-M01..M05 / FINAL-MONTH-GROSS-M05", "de": "S4", "verdict": "HORS_PERIMETRE_S1_MA", "compte": "p-rolle-lohn (S2)", "cause": "note S4->S2, compte hors de la ligne S1-MA ; rien a jouer ici" },
+    { "instance": "WAGES/COST/REVENUE/RESULT-A/B/C, PROJECT-*, COMPANY-*, C-EXTRA-*, C-FINAL-*, COMPANY-FINAL-*, C-PROFIT-DELTA", "de": "S4", "verdict": "HORS_PERIMETRE_S1_MA", "compte": "chefin/statistiker/projektmanager (S1-bureau/S3)", "cause": "note S4->autres lignes, compte hors de la ligne S1-MA" },
+    { "instance": "C-EXTRA-REVENUE, C-FINAL-REVENUE", "de": "S4", "verdict": "HORS_PERIMETRE_S1_MA", "compte": "vue LN/facturation (S1-bureau/S2)", "cause": "note S4->autre ligne, compte hors de la ligne S1-MA" },
+    { "instance": "22 oracles sous p-rolle-lohn (SHIFT-GROSS-M0x, MONTH-GROSS-M0x, etc.)", "de": "S4", "pour": "S2", "verdict": "HORS_PERIMETRE_S1_MA", "compte": "p-rolle-lohn (S2)", "cause": "adressee explicitement a S2, compte qui lui appartient" },
+    { "instance": "30 oracles sous statistiker/projektmanager/kraftstoff", "de": "S4", "pour": "S3", "verdict": "HORS_PERIMETRE_S1_MA", "compte": "p-rolle-statistiker/projektmanager/kraftstoff (S3)", "cause": "adressee explicitement a S3, comptes qui lui appartiennent" },
+    { "instance": "PSA-STOCK-DELIVERED (oracle, 15 pieces)", "de": "S4", "pour": "S1", "verdict": "HORS_PERIMETRE_S1_MA", "compte": "p-rolle-verwaltung", "cause": "p-rolle-verwaltung appartient a S1-bureau depuis le partage en trois lignes du 22.10 (PERIMETRES-SIM5.md 0 bis #1), pas a S1-MA (les cinq p-sim5-m0*). Relayer a S1-bureau." },
+
+    { "instance": "S087", "train": "LN", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m0x (celui du chemin source)", "cause": "geste Sakra-Mappe lie a une zone client d'un chantier reel ; chantiers A/B/C non crees (chapitre 6 — confirme absent par git fetch du 22.10, origin/sim5/kap-06-planung inexistante)" },
+    { "instance": "S088", "train": "LN", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m0x (celui du chemin source)", "cause": "retour document au LN-Manager ; depend du meme document de chantier que S087, non cree (chapitre 6)" },
+    { "instance": "S089-M01", "train": "LN", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m01", "cause": "depot scan signe du LNW de B ; chantier B non cree (chapitre 6)", "attendu_quand_joue": "DENY — B : M03 responsable, M01 ne le devient pas via Sakra sur A/C" },
+    { "instance": "S089-M02", "train": "LN", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m02", "cause": "meme cause que S089-M01", "attendu_quand_joue": "DENY — B : M03 responsable, M02 ne le devient pas" },
+    { "instance": "S089-M03", "train": "LN", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m03", "cause": "meme cause que S089-M01", "attendu_quand_joue": "PASS attendu — M03 est responsable LN de B" },
+    { "instance": "S089-M04", "train": "LN", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m04", "cause": "meme cause que S089-M01", "attendu_quand_joue": "DENY — B : M03 responsable, M04 ne le devient pas" },
+    { "instance": "S089-M05", "train": "LN", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m05", "cause": "meme cause que S089-M01", "attendu_quand_joue": "DENY — B : M03 responsable, M05 ne le devient pas" },
+    { "instance": "S091", "train": "LN", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m0x (celui du chemin source)", "cause": "contestation d'une donnee du LNW de C ; chantier C non cree (chapitre 6)" },
+
+    { "instance": "S063-M01", "train": "Unterkunft", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m01", "cause": "nomme par le demandeur : logement/sejour M01 pas encore cree (S059-M01 non PASS)" },
+    { "instance": "S063-M02", "train": "Unterkunft", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m02", "cause": "nomme par le demandeur : S059-M02 non PASS" },
+    { "instance": "S063-M03", "train": "Unterkunft", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m03", "cause": "nomme par le demandeur : S059-M03 non PASS" },
+    { "instance": "S063-M04", "train": "Unterkunft", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m04", "cause": "nomme par le demandeur : S059-M04 non PASS" },
+    { "instance": "S063-M05", "train": "Unterkunft", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m05", "cause": "nomme par le demandeur : S059-M05 non PASS" },
+
+    { "instance": "S066-M01", "train": "Fahrgemeinschaft", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m01", "cause": "nomme par le demandeur, verifie a l'ecran sous p-rolle-fahrgemeinschaft : trajet B (TRIP-B) inexistant, chantiers A/B/C (ch.6) et vehicules V-A/V-B/V-C (ch.11) absents" },
+    { "instance": "S066-M02", "train": "Fahrgemeinschaft", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m02", "cause": "meme blocage que S066-M01" },
+    { "instance": "S066-M03", "train": "Fahrgemeinschaft", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m03", "cause": "meme blocage que S066-M01 ; M03 est le Conducteur B du scenario, instance la plus directement concernee une fois debloquee" },
+    { "instance": "S066-M04", "train": "Fahrgemeinschaft", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m04", "cause": "meme blocage que S066-M01" },
+    { "instance": "S066-M05", "train": "Fahrgemeinschaft", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m05", "cause": "meme blocage que S066-M01" },
+
+    { "instance": "S070-M01", "train": "material", "verdict": "PRET_A_JOUER", "compte": "p-sim5-m01", "cause": "prerequis rempli (S069-M01 : 3 unites MAT-DUR-01 deja sorties cote Materialwirtschaft, Baustelle substitut VT2609-B04) ; aucun script pret pour « Mitarbeiter -> Material -> Übergabe am Einsatzort bestätigen », a ecrire a la prochaine passe sur le modele chap3-s012.mjs (ouverture compte, attente nav.tabbar, action, relecture apres rechargement)" },
+    { "instance": "S070-M02", "train": "material", "verdict": "PRET_A_JOUER", "compte": "p-sim5-m02", "cause": "prerequis rempli (S069-M02, 1 unite, photo deja jointe, variante « nur teilweise »/contestation a jouer) ; script a ecrire" },
+    { "instance": "S070-M03", "train": "material", "verdict": "PRET_A_JOUER", "compte": "p-sim5-m03", "cause": "prerequis rempli (S069-M03, 1 unite, Baustelle substitut B) ; script a ecrire" },
+    { "instance": "S070-M04", "train": "material", "verdict": "PRET_A_JOUER", "compte": "p-sim5-m04", "cause": "prerequis rempli (S069-M04, 1 unite, Baustelle substitut B) ; script a ecrire" },
+    { "instance": "S070-M05", "train": "material", "verdict": "PRET_A_JOUER", "compte": "p-sim5-m05", "cause": "prerequis rempli (S069-M05+S072, 3 unites au total, Baustelle substitut C) ; script a ecrire" },
+    { "instance": "S071-M01", "train": "material", "verdict": "PRET_A_JOUER", "compte": "p-sim5-m01", "cause": "prerequis rempli (M01 detient 3 unites) ; sequence fixee par la fixture (« after_M01_partial_return_2 », retour partiel de 2/3, photo exigee) ; script a ecrire" },
+    { "instance": "S071-M02", "train": "material", "verdict": "PRET_A_JOUER", "compte": "p-sim5-m02", "cause": "prerequis rempli (M02 detient 1 unite) ; retour complet, photo exigee ; script a ecrire" },
+    { "instance": "S071-M03", "train": "material", "verdict": "PRET_A_JOUER", "compte": "p-sim5-m03", "cause": "prerequis rempli (M03 detient 1 unite) ; retour complet, photo exigee ; script a ecrire" },
+    { "instance": "S071-M04", "train": "material", "verdict": "PRET_A_JOUER", "compte": "p-sim5-m04", "cause": "prerequis rempli (M04 detient 1 unite) ; retour complet, photo exigee ; script a ecrire" },
+    { "instance": "S071-M05", "train": "material", "verdict": "PRET_A_JOUER", "compte": "p-sim5-m05", "cause": "prerequis rempli (M05 detient 3 unites) ; retour complet, photo exigee, verifier l'absence de double comptage du complement C ; script a ecrire" },
+    { "instance": "S068.P03 (volet salarie)", "train": "material", "verdict": "PRET_A_JOUER", "compte": "p-sim5-m01 (indifferent)", "cause": "article MAT-DUR-01-EINHEIT-PROBE deja cree par le train material ; il reste a ouvrir le meme lien profond cote salarie ; script a ecrire" },
+
+    { "instance": "S073-M01", "train": "Kraftstoff", "verdict": "PRET_A_JOUER", "compte": "p-sim5-m01", "cause": "aucun blocage nomme par le demandeur ; Mission A (fuel_baseline FUEL-A, 200 km, 8 L/100km, 1,75 EUR/L -> 28,00 EUR attendu) ; script Anträge->Kraftstoff->Neue Anfrage a ecrire — verifier d'abord que le prerequis implicite (mission/vehicule assigne) est bien pose, sinon BLOCKED_ENV a cette tentative" },
+    { "instance": "S073-M02", "train": "Kraftstoff", "verdict": "PRET_A_JOUER", "compte": "p-sim5-m02", "cause": "aucun montant chiffrable propre a M02 dans ATTENDUS-PAR-INSTANCE.json ; utile pour la contre-epreuve d'un prerequis manquant (S073.N02) ; script a ecrire" },
+    { "instance": "S073-M03", "train": "Kraftstoff", "verdict": "PRET_A_JOUER", "compte": "p-sim5-m03", "cause": "Mission B (fuel_baseline FUEL-B, 100 km, 12 L/100km -> 21,00 EUR attendu) ; script a ecrire" },
+    { "instance": "S073-M04", "train": "Kraftstoff", "verdict": "PRET_A_JOUER", "compte": "p-sim5-m04", "cause": "aucun montant chiffrable propre a M04 ; meme remarque que M02 ; script a ecrire" },
+    { "instance": "S073-M05", "train": "Kraftstoff", "verdict": "PRET_A_JOUER", "compte": "p-sim5-m05", "cause": "Mission C (fuel_baseline FUEL-C, 250 km, 8 L/100km -> 35,00 EUR attendu) ; script a ecrire" },
+    { "instance": "S075-M01, S075-M03, S075-M05 (volet mitarbeiter)", "train": "Kraftstoff", "pour": "S1", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m01/m03/m05", "cause": "nomme par le demandeur : depend de S074 (ouverture de la demande cote Kraftstoff), pas encore joue, et de S073 (non encore joue a cette passe)" },
+
+    { "instance": "S103", "train": "QM", "verdict": "BLOCKED_ENV", "compte": "p-rolle-einsatzleiter (hors perimetre S1-MA)", "cause": "nomme par le demandeur : depend de la Baustelle A (chapitre 5-6), non creee" },
+    { "instance": "S104", "train": "QM", "verdict": "BLOCKED_ENV", "compte": "p-rolle-einsatzleiter (hors perimetre S1-MA)", "cause": "nomme par le demandeur : depend de la Baustelle B et d'une modification controlee de son plan, aucune des deux n'existe" },
+    { "instance": "S108-M01", "train": "QM", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m01", "cause": "nomme par le demandeur : depend d'une mission reelle sur B ou C, aucune Baustelle creee" },
+    { "instance": "S108-M02", "train": "QM", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m02", "cause": "meme blocage que S108-M01" },
+    { "instance": "S108-M03", "train": "QM", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m03", "cause": "meme blocage que S108-M01" },
+    { "instance": "S108-M04", "train": "QM", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m04", "cause": "meme blocage que S108-M01" },
+    { "instance": "S108-M05", "train": "QM", "verdict": "BLOCKED_ENV", "compte": "p-sim5-m05", "cause": "meme blocage que S108-M01 ; S108.P03 (volet bureau) hors perimetre S1-MA" }
+  ],
+  "prochaine_action_exacte": "1) git fetch origin + verifier si origin/sim5/kap-06-planung existe et si kapitel-06/WELT-SIM5.json portent baustellen A/B/C non-null : si oui, rejouer en priorite S087,S088,S089-M01..M05,S091,S103,S104,S108-M01..M05 (16 instances debloquees d'un coup). 2) Ecrire et jouer les scripts PRET_A_JOUER (16 instances : S070-M0x, S071-M0x, S068.P03, S073-M0x) sur le modele chap3-s012.mjs corrige (attendre nav.tabbar jusqu'a 45 s apres connexion fraiche, fermer l'onboarding des qu'il apparait, jamais une seule verification immediate)."
+}
