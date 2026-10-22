@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-18T11:15:11.545Z",
+ "erzeugtAm": "2026-10-22T03:56:22.119Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -67352,15 +67352,15 @@
    ],
    "parCeQuElleAppelle": [
     "DEMO_GESCHRIEBEN.add",
-    "ausstandErledigt",
+    "ausstandBasisMerken",
+    "ausstandHat",
     "ausstandMerken",
     "echteKey",
-    "istKollision",
     "istTeamModus",
     "meldeSchreiben",
-    "memZurueck",
     "nachKollision.has",
-    "schreibBeobachter"
+    "schreibBeobachter",
+    "seriellSchreiben"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (storage.sSet), et les liens nommés sont ceux de ce que cet écrivain touche"
   },

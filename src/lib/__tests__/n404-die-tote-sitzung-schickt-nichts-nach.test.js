@@ -160,7 +160,10 @@ describe("n°404 — UNIT/KETTE : ce qu'une session morte a refusé repart seul 
     // droits). La phrase épinglée est la même — la cause part de `sSet` vers
     // la file, et le rejeu la lit — elle se dit avec `HALTEGRUENDE`.
     expect(src, "sSet transmet la cause à la file").toContain('ausstandMerken(key,json,tot?"sitzung":verweigert?"verweigert":"netz")');
-    expect(src, "le rejeu retient ce qu'une session morte a refusé").toContain('HALTEGRUENDE.has(o[key].grund)){zurueckgehalten++;continue;}');
+    // 22.10.2026 : le rejeu ne RETIENT plus les deux motifs qui restaient
+    // (collision, refus de droit) : il les RÈGLE seul. La cause, elle, se lit
+    // toujours au même endroit, par la même liste.
+    expect(src, "le rejeu lit la cause et règle seul ce qu'elle retenait").toContain('HALTEGRUENDE.has(o[key].grund)){try{if(await ausstandSelbstErledigen(key,o[key])==="gesendet")gesendet++;}');
     expect(src, "…et « sitzung » n'est PLUS l'un de ces motifs retenus (14.10.2026)").toContain('const HALTEGRUENDE=new Set(["kollision","verweigert"])');
     expect(src, "mais la cause reste écrite dans la file").toContain('const BEKANNTE_GRUENDE=new Set(["sitzung","kollision","verweigert"])');
     expect(src, "la reconfirmation est exportée").toContain("export function ausstandBestaetigen(key)");

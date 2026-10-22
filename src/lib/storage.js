@@ -698,7 +698,7 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);
     // gardée : comme au n°404, ce qui ne peut pas repartir seul attend un
     // geste (`ausstandBestaetigen`) et ne s'envoie jamais tout seul par-dessus
     // l'écriture de l'autre onglet.
-    ausstandMerken(key,JSON.stringify(val),"kollision");
+    const warSchon428=ausstandHat(key);ausstandMerken(key,JSON.stringify(val),"kollision");ausstandBasisMerken(key,spiegelLesen(key,undefined),warSchon428);
     const k=new Error("Kollision (veraltet): "+key);k.kollision=true;throw k;}
   const memGab=Object.prototype.hasOwnProperty.call(MEM,key),memVorher=MEM[key];
   MEM[key]=val;
@@ -715,7 +715,7 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);
     // rejuge devant le réseau, sur l'état que la file vient de produire :
     // même refus, même mise en file, même doctrine.
     if(nachKollision.has(key)&&!versionen.has(key)){
-      ausstandMerken(key,json,"kollision");
+      const warSchon460=ausstandHat(key);ausstandMerken(key,json,"kollision");ausstandBasisMerken(key,spiegelLesen(key,undefined),warSchon460);
       const k=new Error("Kollision (veraltet): "+key);k.kollision=true;throw k;}
     try{const r=await window.storage.set(key,json,versionen.get(key));
       sitzungWiederDa();       // l'écriture est passée : la session est vivante
@@ -776,7 +776,7 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);
       // fait enregistrer pendant la coupure (banc speicher-warteschlange ③).
       // C'est la version d'AVANT la coupure qui compte, pas celle qu'une
       // lecture d'apres aurait rafraichie : elle voyage donc avec l'entree.
-      ausstandMerken(key,json,tot?"sitzung":verweigert?"verweigert":"netz");
+      const warSchonNetz=ausstandHat(key);ausstandMerken(key,json,tot?"sitzung":verweigert?"verweigert":"netz");ausstandBasisMerken(key,spiegelLesen(key,undefined),warSchonNetz);
       // S50 (05.09) — À DÉFAUT DE LA VERSION LUE À L'INSTANT, CELLE QUI DATE
       // LE MIROIR SUR LEQUEL LA SAISIE A ÉTÉ COMPOSÉE. Sans elle, un
       // démarrage à froid sans réseau produisait une entrée de file SANS
@@ -1184,7 +1184,7 @@ function ausstandErledigt(key,gesendetJson=undefined){
   const o=ausstandLesen();
   if(!o[key])return;
   if(gesendetJson!==undefined&&o[key].json!==gesendetJson)return;
-  const n={...o};delete n[key];
+  const n={...o};delete n[key];basisVergessen(key);
   ausstandSchreiben(n);
 }
 
@@ -1249,7 +1249,7 @@ export function ausstehendeSchreibungen(){
   const o=ausstandLesen();
   // n°404 : une entrée sans `grund` vient d'avant — un tunnel, elle repart seule.
   return Object.entries(o).map(([key,v])=>({key,ts:v&&v.ts||null,
-    grund:(v&&v.grund)||"netz",wartetAufBestaetigung:!!(v&&HALTEGRUENDE.has(v.grund)),
+    grund:(v&&v.grund)||"netz",wartetAufBestaetigung:false,   // 22.10 : rien n'attend plus un OK (fin du fichier)
     // 03.09.2026, agents — ce qui n'a pas pu etre depose sur le disque ne
     // survivra pas au rechargement : la file le dit au lieu de le taire.
     nurImSpeicher:!ausstandAufPlatte}));
@@ -1348,7 +1348,7 @@ async function ausstandSendenIntern(){
     // n°404 : ce qu'une session morte a refusé ne repart pas seul. Il reste
     // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
     // part au premier `ausstandSenden` qui suit `ausstandBestaetigen(key)`.
-    if(o[key]&&HALTEGRUENDE.has(o[key].grund)){zurueckgehalten++;continue;}
+    if(o[key]&&HALTEGRUENDE.has(o[key].grund)){try{if(await ausstandSelbstErledigen(key,o[key])==="gesendet")gesendet++;}catch(f){if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(!netzFehler)netzFehler=key;}continue;}
     try{
       // 03.09.2026, agents — LE REJEU PORTE LA VERSION LUE, PLUS UN BOOLEEN.
       // `true` ne satisfaisait ni `erwartung.v != null` ni `erwartung.da`
@@ -1412,7 +1412,7 @@ async function ausstandSendenIntern(){
       // en differe. Elle reste dans la file (rien n'est perdu), elle porte
       // desormais son motif, et — comme au n°404 — elle attend un geste
       // (`ausstandBestaetigen`) au lieu de repartir seule par-dessus l'autre.
-      if(istKollision(e)){ausstandGrundSetzen(key,"kollision");zurueckgehalten++;
+      if(istKollision(e)){ausstandGrundSetzen(key,"kollision");try{if(await ausstandSelbstErledigen(key,{...o[key],grund:"kollision"},{serverStand:e.serverStand||null})==="gesendet"){gesendet++;continue;}}catch{/* repart seule au tour suivant */}zurueckgehalten++;
         // La collision RETIENT une saisie qui ne repartira plus seule : c'est
         // une coupure, même si la boucle continue. La PREMIÈRE fait foi — la
         // ligne raconte l'arrêt, elle ne compte pas les clés une à une.
@@ -1421,7 +1421,7 @@ async function ausstandSendenIntern(){
       /* toujours hors ligne : on garde, on réessaiera */
       // S89 — la clef reste en file avec son motif « netz » (rien n'est perdu,
       // rien n'est envoyé deux fois) ; on retient seulement LAQUELLE a lâché.
-      if(!netzFehler)netzFehler=key;
+      if(istVerweigert(e)){try{await ausstandSelbstErledigen(key,{...o[key],grund:"verweigert"},{schonAbgelehnt:true});}catch{/* reste en file */}continue;}if(!netzFehler)netzFehler=key;
     }
   }
   // S89 — LA COUPURE DU TUNNEL SE DIT, une fois la file dans son etat final.
@@ -1643,4 +1643,223 @@ export function zeilenZuerst(){
   try{if(typeof localStorage!=="undefined"&&localStorage.getItem("v2:write_to")==="zeilen")return true;}
   catch{/* localStorage indisponible */}
   return false;
+}
+
+// ============================================================
+//  22.10.2026 — TROISIÈME ORDRE DE WILFRID : RIEN N'ATTEND PLUS UN OK.
+//
+//  « on a pas besoin de bestätigen un changement ça doit se faire tout seul »
+//  (14.10) ; « je ne veux plus voir cette ligne jaune » (16.10) ; « je ne veux
+//  plus voir ces bandes jaunes. tout doit se faire automatiquement, sans qu'on
+//  ne clique sur ok » (22.10, sur la capture « 1 wartet auf dein OK — Jemand
+//  anderes hat inzwischen gespeichert »).
+//
+//  LA MOITIÉ QUI MANQUAIT. Le 14.10 a libéré la session morte ; deux motifs
+//  retenaient encore une saisie derrière un clic : la COLLISION (quelqu'un a
+//  enregistré entre ta lecture et ton envoi) et le REFUS DE DROIT. Les deux se
+//  règlent maintenant seuls, dans le renvoi de la file (`ausstandSendenIntern`).
+//
+//  LA COLLISION SE FUSIONNE, ELLE NE S'ÉCRASE PAS. Renvoyer la saisie telle
+//  quelle effacerait ce que l'autre a enregistré ailleurs dans la même clé
+//  (une semaine entière, les quatre-vingt-dix fiches) : c'est le défaut n°428.
+//  On relit la valeur du serveur, et on y pose CE QUE TU AS CHANGÉ depuis ta
+//  lecture (fusion à trois voies : ta lecture `basis`, ta saisie `meins`, le
+//  serveur `server`). Ce que l'autre a changé ailleurs reste. Sur un champ que
+//  les deux ont changé, LA DÉCISION LA PLUS RÉCENTE GAGNE : ta saisie, sauf si
+//  le serveur a été écrit APRÈS elle (heure portée par la collision,
+//  `serverStand.updated_at`) ; sans heure connue, ta saisie (doctrine B du
+//  10.09). Le côté qui perd est écrit au Verlauf et gardé sur l'appareil
+//  (`ausstand:ueberschrieben`), donc récupérable. Mesuré au banc : un taux
+//  saisi dans le tunnel à 08h13 ne recouvre plus celui du bureau de 08h30.
+//
+//  LE REFUS DE DROIT NE SE REJOUE PAS. Il ne passera jamais pour ce compte : le
+//  renvoyer toutes les dix secondes serait marteler le serveur (la panne de
+//  CPU de la nuit du 21.10 avait cette forme). La saisie va à la corbeille de
+//  la file, récupérable (`verworfeneSchreibungen`, `ausstandWiederherstellen`),
+//  avec sa ligne au Verlauf.
+// ============================================================
+const AUSSTAND_BASIS_KEY="ausstand:basis";
+const AUSSTAND_UEBERSCHRIEBEN_KEY="ausstand:ueberschrieben";
+const BASIS_GRENZE=1500000;   // au-delà, la lecture de départ ne tient pas avec la file sur le disque
+let basisCache=null;
+function basisLesen(){
+  if(basisCache)return basisCache;
+  try{const v=localStorage.getItem(AUSSTAND_BASIS_KEY);basisCache=v?JSON.parse(v):{};}
+  catch{basisCache={};}
+  return basisCache;
+}
+function basisSchreiben(o){
+  basisCache=o;
+  try{localStorage.setItem(AUSSTAND_BASIS_KEY,JSON.stringify(o));return true;}
+  catch{return false;/* quota : la fusion retombera sur « ta saisie entière » */}
+}
+/** La clé a-t-elle DÉJÀ une saisie en file ? (lu juste avant `ausstandMerken`). */
+function ausstandHat(key){return !!ausstandLesen()[key];}
+/** La lecture de départ d'une saisie mise en file : ce que l'écran avait AVANT
+ *  la première saisie non envoyée. Une seconde saisie sur la même clé garde la
+ *  base de la première (`warSchon`) : sinon la fusion prendrait ta propre
+ *  saisie pour l'état du serveur. */
+function ausstandBasisMerken(key,basisWert,warSchon){
+  const o={...basisLesen()};
+  if(warSchon&&Object.prototype.hasOwnProperty.call(o,key))return;
+  if(basisWert===undefined){delete o[key];basisSchreiben(o);return;}
+  let json;try{json=JSON.stringify(basisWert);}catch{return;}
+  if(typeof json!=="string"||json.length>BASIS_GRENZE){delete o[key];basisSchreiben(o);return;}
+  o[key]=json;basisSchreiben(o);
+}
+function basisVergessen(key){
+  const o=basisLesen();
+  if(!Object.prototype.hasOwnProperty.call(o,key))return;
+  const n={...o};delete n[key];basisSchreiben(n);
+}
+const kanonisch=(x)=>Array.isArray(x)?x.map(kanonisch)
+  :(x&&typeof x==="object")?Object.fromEntries(Object.keys(x).sort().map((k)=>[k,kanonisch(x[k])])):x;
+const gleichwertig=(a,b)=>JSON.stringify(kanonisch(a))===JSON.stringify(kanonisch(b));
+const istObjekt=(x)=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+const kennung=(x)=>istObjekt(x)?(x.id??x.sid??x.tag??null):null;
+const istKennungsListe=(a)=>Array.isArray(a)&&a.length>0&&a.every((e)=>kennung(e)!=null)
+  &&new Set(a.map((e)=>String(kennung(e)))).size===a.length;
+/** Fusion à trois voies, PURE. `basis` = ta lecture, `meins` = ta saisie,
+ *  `server` = ce que le serveur porte maintenant. Rend `{wert, konflikte}` :
+ *  `konflikte` liste les chemins changés des deux côtés, avec les deux valeurs
+ *  et celle qui a gagné (`gewinner`). Sur un tel chemin, `meinsGewinnt` dit
+ *  quel côté reste (l'appelant le tranche à l'heure : la décision la plus
+ *  récente). Objets : clé par clé. Listes d'objets identifiés (`id`, `sid`,
+ *  `tag`) : élément par élément, dans ton ordre, les ajouts de l'autre à la
+ *  suite. Toute autre liste est un bloc. */
+export function dreiWegeZusammenfuehren(basis,meins,server,{meinsGewinnt=true}={}){
+  const konflikte=[];
+  const wert=dreiWege(basis,meins,server,"",konflikte,meinsGewinnt);
+  return{wert,konflikte};
+}
+function dreiWege(basis,meins,server,pfad,konflikte,meinsGewinnt){
+  if(gleichwertig(meins,basis))return server;
+  if(gleichwertig(server,basis)||gleichwertig(server,meins))return meins;
+  if(istObjekt(basis)&&istObjekt(meins)&&istObjekt(server)){
+    const wert={};
+    for(const k of new Set([...Object.keys(basis),...Object.keys(meins),...Object.keys(server)])){
+      const r=dreiWege(basis[k],meins[k],server[k],pfad?pfad+"."+k:k,konflikte,meinsGewinnt);
+      if(r!==undefined)wert[k]=r;
+    }
+    return wert;
+  }
+  const basisListe=Array.isArray(basis)&&(basis.length===0||istKennungsListe(basis));
+  if(istKennungsListe(meins)&&istKennungsListe(server)&&(basis===undefined||basisListe)){
+    const b=new Map((Array.isArray(basis)?basis:[]).map((e)=>[String(kennung(e)),e]));
+    const m=new Map(meins.map((e)=>[String(kennung(e)),e]));
+    const s=new Map(server.map((e)=>[String(kennung(e)),e]));
+    const folge=[...m.keys(),...[...s.keys()].filter((id)=>!m.has(id))];
+    const wert=[];
+    for(const id of folge){
+      const r=dreiWege(b.get(id),m.get(id),s.get(id),`${pfad}[${id}]`,konflikte,meinsGewinnt);
+      if(r!==undefined)wert.push(r);
+    }
+    return wert;
+  }
+  konflikte.push({pfad:pfad||"(ganz)",server,meins,gewinner:meinsGewinnt?"meins":"server"});
+  return meinsGewinnt?meins:server;
+}
+const kurz=(x)=>{let t;try{t=JSON.stringify(x);}catch{t=String(x);}return t===undefined?null:t.length>400?t.slice(0,400)+"…":t;};
+/** La ligne de Verlauf d'un règlement automatique — hors file (même règle que
+ *  `ausstandAbbruchSpur`) et sans jamais jeter : ce qui est parti est parti. */
+async function ausstandAutomatischSpur(aktion,key,eintrag,details){
+  spurOhneWarteschlange+=1;
+  try{
+    const{logEreignis}=await import("./verlauf.js");
+    await logEreignis({domaene:"system",aktion,akteur:null,ref:key,grund:(eintrag&&eintrag.grund)||null,
+      vorher:(eintrag&&eintrag.grund)||"netz",nachher:aktion==="ausstand_automatisch_zusammengefuehrt"?"gesendet":"beiseitegelegt",
+      details:{key,konto:(eintrag&&eintrag.konto)||null,ts:(eintrag&&eintrag.ts)||null,...details}});
+  }catch(e){console.warn("[storage] automatische Regelung nicht protokolliert:",String(e&&e.message||e));}
+  finally{spurOhneWarteschlange-=1;}
+}
+/** Ce qu'un règlement automatique a laissé de côté — la valeur du serveur
+ *  quand ta saisie a gagné, ta saisie quand la décision du serveur était plus
+ *  récente —, gardé sur l'appareil (une entrée par clé, la dernière fait foi) :
+ *  rien de saisi ni d'enregistré ne disparaît sans laisser de quoi le rendre. */
+function ueberschriebenMerken(key,eintrag){
+  try{
+    const v=localStorage.getItem(AUSSTAND_UEBERSCHRIEBEN_KEY);const o=v?JSON.parse(v):{};
+    o[key]={...eintrag,am:Date.now()};
+    localStorage.setItem(AUSSTAND_UEBERSCHRIEBEN_KEY,JSON.stringify(o));return true;
+  }catch{return false;}
+}
+/** Ce que les règlements automatiques ont laissé de côté, par clé. */
+export function ueberschriebeneWerte(){
+  try{const v=localStorage.getItem(AUSSTAND_UEBERSCHRIEBEN_KEY);return v?JSON.parse(v):{};}catch{return{};}
+}
+async function verweigertBeiseitelegen(key,eintrag){
+  const korb={...korbLesen()};
+  korb[key]={...eintrag,verworfenAm:Date.now(),
+    verworfenGrund:"Vom Server abgelehnt (keine Berechtigung) — automatisch beiseitegelegt",verworfenVon:null};
+  if(!korbSchreiben(korb))return"offen";
+  const n={...ausstandLesen()};delete n[key];ausstandSchreiben(n);basisVergessen(key);
+  void ausstandAutomatischSpur("ausstand_automatisch_beiseitegelegt",key,eintrag,{ursache:"verweigert"});
+  return"beiseitegelegt";
+}
+/** Règle SEULE une saisie que la file retenait. Rend « gesendet »,
+ *  « beiseitegelegt » ou « offen » (la clé reste en file et repart au tour
+ *  suivant). Jette sur le réseau ou une session morte : l'appelant décide.
+ *  Un refus de droit se retente UNE fois (un droit a pu être accordé depuis,
+ *  ou la saisie revient de la corbeille) et ne part à la corbeille que si le
+ *  serveur refuse encore ; `schonAbgelehnt` : le refus vient d'arriver, on ne
+ *  le redemande pas dans la même seconde. `serverStand` : ce que la collision
+ *  qui vient de tomber a lu du serveur (supabase.js, `kollisionsFehler`). */
+export async function ausstandSelbstErledigen(key,eintrag,{schonAbgelehnt=false,serverStand=null}={}){
+  if(!eintrag)return"offen";
+  if(schonAbgelehnt)return verweigertBeiseitelegen(key,eintrag);
+  try{return await zusammenfuehrenUndSenden(key,eintrag,serverStand);}
+  catch(e){if(istVerweigert(e))return verweigertBeiseitelegen(key,eintrag);throw e;}
+}
+const lies=(t)=>{try{return typeof t==="string"?JSON.parse(t):t;}catch{return t;}};
+/** L'état du serveur, avec son heure quand on peut l'avoir : la collision la
+ *  porte ; sinon un envoi conditionnel sur la version lue la fait tomber (et
+ *  passe tel quel si personne n'a écrit) ; sinon une simple lecture. */
+async function serverStandHolen(key,eintrag){
+  const erw=eintrag.erw;
+  if(erw&&erw.da&&erw.v!=null){
+    try{
+      const r=await seriellSchreiben(key,async()=>await window.storage.set(key,eintrag.json,erw));
+      return{durch:true,r};
+    }catch(e){if(!istKollision(e))throw e;if(e.serverStand)return{stand:e.serverStand};}
+  }
+  const g=await window.storage.get(key);
+  return{stand:g?{value:g.value,version:g.version==null?null:g.version,updated_at:g.updated_at||null}:null};
+}
+async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
+  const h=serverStand?{stand:serverStand}:await serverStandHolen(key,eintrag);
+  let wert,json,r,konflikte=[],meinsGewinnt=true,basisJson;
+  if(h.durch){wert=lies(eintrag.json);json=eintrag.json;r=h.r;}
+  else{
+    const stand=h.stand;const da=!!(stand&&stand.value!=null);
+    const meins=lies(eintrag.json),server=da?lies(stand.value):undefined;
+    basisJson=basisLesen()[key];
+    // LA DÉCISION LA PLUS RÉCENTE GAGNE, sur un champ changé des deux côtés :
+    // si le serveur a été écrit APRÈS ta saisie, sa valeur reste ; sinon (ou
+    // sans heure connue), ta saisie gagne — doctrine B. Mesure de la clé
+    // entière : un doute laisse en place ce qui est ENREGISTRÉ.
+    const serverZeit=da&&stand.updated_at?Date.parse(stand.updated_at):NaN;
+    meinsGewinnt=!(Number.isFinite(serverZeit)&&Number.isFinite(eintrag.ts)&&serverZeit>eintrag.ts);
+    const z=!da?{wert:meins,konflikte:[]}
+      :typeof basisJson==="string"?dreiWegeZusammenfuehren(lies(basisJson),meins,server,{meinsGewinnt})
+      :gleichwertig(meins,server)?{wert:meins,konflikte:[]}
+      :{wert:meinsGewinnt?meins:server,konflikte:[{pfad:"(ganz, ohne Ausgangsstand)",server,meins,gewinner:meinsGewinnt?"meins":"server"}]};
+    wert=z.wert;konflikte=z.konflikte;json=JSON.stringify(wert);
+    r=await seriellSchreiben(key,async()=>await window.storage.set(key,json,
+      {da,v:stand&&stand.version!=null?stand.version:null}));
+    if(konflikte.length)ueberschriebenMerken(key,{
+      json:meinsGewinnt?(typeof stand.value==="string"?stand.value:JSON.stringify(stand.value)):eintrag.json,
+      seite:meinsGewinnt?"server":"meins",pfade:konflikte.map((k)=>k.pfad).slice(0,50)});
+  }
+  versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});
+  spiegelStandMerken(key,versionen.get(key));
+  nachKollision.delete(key);MEM[key]=wert;spiegel(key,json);
+  sitzungWiederDa();
+  ausstandErledigt(key,eintrag.json);basisVergessen(key);
+  meldeSchreiben(key);
+  void ausstandAutomatischSpur("ausstand_automatisch_zusammengefuehrt",key,eintrag,{
+    mitAusgangsstand:typeof basisJson==="string",konflikte:konflikte.length,
+    gewonnen:konflikte.length?(meinsGewinnt?"meins":"server"):null,
+    ueberschrieben:konflikte.slice(0,20).map((k)=>({pfad:k.pfad,
+      vorher:kurz(k.gewinner==="meins"?k.server:k.meins),nachher:kurz(k.gewinner==="meins"?k.meins:k.server)}))});
+  return"gesendet";
 }

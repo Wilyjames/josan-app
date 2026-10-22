@@ -277,17 +277,17 @@ describe("SPEICHER · un refus que le temps ne guerira pas", () => {
     // Trois reprises — un retour de tunnel, un montage d'app, un clic sur
     // « Jetzt senden ». Rien ne compte les echecs, rien ne les date, rien
     // n'abandonne : le bandeau redira « rien n'est perdu » indefiniment.
-    await S.ausstandSenden(); await S.ausstandSenden(); await S.ausstandSenden();
-    const rest = S.ausstehendeSchreibungen()[0];
-    expect(rest, "la saisie est toujours la").toBeTruthy();
     // Regle retenue : un refus de droits n'est ni un tunnel ni une session
     // morte — il porte son propre motif et n'est plus annonce comme « reseau ».
-    expect(rest.grund, "elle porte le motif du refus, pas celui du reseau").toBe("verweigert");
-    // Le n°404 a deja tranche le principe : ce qui ne peut pas repartir seul
-    // se signale et attend un geste (`wartetAufBestaetigung`). Un refus de
-    // droits est exactement de cette nature — et il ne le dit pas.
-    expect(rest.wartetAufBestaetigung,
-      "⑩ ce qui ne peut pas repartir seul le dit, comme au n°404").toBe(true);
+    expect(S.ausstehendeSchreibungen()[0].grund, "elle porte le motif du refus, pas celui du reseau").toBe("verweigert");
+    await S.ausstandSenden(); await S.ausstandSenden(); await S.ausstandSenden();
+    // 22.10.2026 (Wilfrid : « tout automatiquement, sans OK ») : le refus ne
+    // reste plus « en file » sous une promesse fausse, et n'attend plus un
+    // geste. Retenté une fois, il part à la corbeille de la file — récupérable,
+    // dit au Verlauf — et plus rien ne martèle le serveur.
+    expect(S.ausstehendeSchreibungen(), "plus de fausse promesse dans la file").toHaveLength(0);
+    const korb = S.verworfeneSchreibungen().find((x) => x.key === "state:tankbelegzuordnung");
+    expect(korb, "⑩ la saisie n'est pas perdue : elle est à la corbeille").toBeTruthy();
   });
 });
 

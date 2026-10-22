@@ -73,15 +73,20 @@ describe("① la file : une session morte ne retient plus rien — la saisie rep
     expect(S.ausstehendeSchreibungen()).toHaveLength(0);
   });
 
-  it("une COLLISION, elle, attend toujours un OK : la version lue voyage avec la saisie", async () => {
+  // 22.10.2026 — LA RÈGLE DU 14.10 VA AU BOUT. Ici, la collision « attendait
+  // toujours un OK » ; Wilfrid, le 22.10 : « tout doit se faire
+  // automatiquement, sans qu'on ne clique sur ok ». Elle se règle désormais
+  // seule (relue, fusionnée, renvoyée) : voir urgence-2210-nichts-wartet-auf-ok.
+  it("22.10 : une COLLISION ne retient plus non plus — la cause reste écrite, la saisie repart seule", async () => {
     welt.wirf(Object.assign(new Error("conflict"), { kollision: true }));
     await S.sSet("plan:week:KW42", { a: 1 }).catch(() => {});
     welt.heile();
     S.schreibungVormerken("plan:week:KW42", { a: 2 });
     const [e] = S.ausstehendeSchreibungen();
     expect(e.grund).toBe("kollision");
-    expect(e.wartetAufBestaetigung).toBe(true);
-    expect((await S.ausstandSenden()).gesendet, "elle ne passe pas par-dessus l'autre").toBe(0);
+    expect(e.wartetAufBestaetigung, "plus aucun OK à donner").toBe(false);
+    expect((await S.ausstandSenden()).gesendet, "elle part, sans geste").toBe(1);
+    expect(JSON.parse(welt.lager.get("plan:week:KW42"))).toEqual({ a: 2 });
   });
 
   it("SOURCE : HALTEGRUENDE sans « sitzung », la cause gardée par BEKANNTE_GRUENDE", () => {
