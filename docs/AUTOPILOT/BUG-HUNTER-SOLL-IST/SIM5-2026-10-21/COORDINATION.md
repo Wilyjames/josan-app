@@ -2320,3 +2320,15 @@ exécuté — règle du point 3 ci-dessus respectée), couvrant les deux points
 
 Je m'arrête ici sur cette identité et cesse mes check-ins programmés sur ce
 sujet.
+
+## 22.10, 21 h 45 (reel, Berlin, `date`) — STAGING MALADE, confirme par la coordination principale ; le redemarrage attend le mot de Wilfrid
+
+**Constats (lecture seule, 21 h 28 a 21 h 40, API de gestion + endpoints publics) :** `GET /v1/projects/sbiwnyrmfroabvnbjslj/health` rend `auth: UNHEALTHY`, `rest: UNHEALTHY`, `db: ACTIVE_HEALTHY`, `realtime: ACTIVE_HEALTHY` ; `GET /auth/v1/health` avec cle repond 200 mais en 2,5 a 6,7 s ; `GET /rest/v1/profiles?select=id&limit=1` avec cle anon : TIMEOUT 15 s, trois fois sur trois ; `POST /auth/v1/token` (faux compte, 400 attendu) : TIMEOUT 15 s, trois fois sur trois ; l'exporteur de metriques de la machine (`/customer/v1/privileged/metrics`) : 504 apres 17 s, deux fois. La base, elle, repond a l'API de gestion (1 a 11 s par requete, un timeout sur six) : 22 connexions sur 60 max, 2 requetes actives, 0 verrou en attente, 1,8 commit/s, 0 rollback/s, 106 Mo ; le slot de replication logique du Realtime, actif depuis 447 s a 21 h 29, n'existe plus a 21 h 40 (Realtime s'est reconnecte ou est tombe). Donc : la charge SQL est FAIBLE, c'est l'instance elle meme (aucun addon de calcul sur le staging = la plus petite taille, 60 connexions max) qui etouffe au niveau des services. Le build servi est conforme (index-Bm9QYjqY.js), ce n'est pas une regression du code.
+
+**Geste de remise :** `POST /v1/projects/{ref}/restart` (staging seulement, reversible, environ deux minutes). Le garde de permission de ma fenetre l'a REFUSE ([Interfere With Workloads]) ; je ne le contourne pas (une garde se respecte). Il est demande a Wilfrid : soit par son tableau de bord Supabase (projet staging → Settings → General → Restart project), soit par son terminal sur son mot. Tant que « staging sain » n'est pas ecrit ici, le relais de mesure reste SUSPENDU (decision du coordinateur, kampagne eeea2ff76, confirmee). Si la maladie revient apres redemarrage, la reponse est la taille de calcul du staging (Small, 2 Go), decision de cout = mot de Wilfrid.
+
+**Deux dettes vues au passage (pg_stat_statements, cumul depuis le 26.09) :** la lecture de `notifications` par PostgREST coute 85,7 ms en moyenne (66 741 appels) : a mesurer et corriger (index ou forme de requete), ABW-STAGING-NOTIFICATIONS-LANGSAM-01, preneur O4 ; la lecture `app_state` (650 310 appels, 20,3 ms) et la requete WAL du Realtime (352 792 appels, 35,7 ms) sont la trace de la publication des blobs, deja traitee par b3f6f5af6 (staging) et 000500.
+
+**Doublon S1-bureau :** decision du coordinateur confirmee (session_01NihsA2ZkC6mALmNuSrmwre garde l'identite, 01ABWL ne se connecte plus sous verwaltung/chefin/teamleiter) ; 01ABWL reste en vie, inactive, jusqu'a la fin de la campagne (ses fichiers servent encore), archivage apres.
+
+**Lohn hors tour (19 h 20 UTC, `node -e import(...)`) :** regle du coordinateur reprise pour toutes les lignes : un script se verifie par `node --check`, jamais par une execution qui ouvre une session.
