@@ -128,7 +128,14 @@ function welt() {
       tisch.set(key, { value: JSON.stringify(wert), version: (r ? r.version : 0) + 1 });
     },
     lies: (key) => { const r = tisch.get(key); return r ? JSON.parse(r.value) : null; },
-    spuren: (aktion) => {
+    // 22.10.2026 · SIM5 — LA PORTE N'ATTEND PLUS SA LIGNE DE VERLAUF
+    // (verlauf.js `ohneWarten`, la cause du blocage silencieux) : la ligne peut
+    // etre ENCORE EN ROUTE quand le banc la cherche. La maison lit son journal
+    // par la porte qui attend ce qui est en route ; une lecture brute de la
+    // table la pose donc aussi. Rien n'est relache : une ligne qui n'est
+    // jamais ecrite manque toujours a l'appel.
+    spuren: async (aktion) => {
+      await (await import("../../../lib/verlauf.js")).verlaufNachholen();
       const r = tisch.get("state:eventlog");
       return (r ? JSON.parse(r.value) : []).filter((e) => e.aktion === aktion);
     },
@@ -224,7 +231,7 @@ describe("UNITÉ · la porte d'archivage fait la queue au carnet", () => {
     expect(r.eintrag.nummer).toBe("DOK-2026-VW-0001");
     expect(U.lies(CARNET).eintraege.map((e) => e.nummer)).toEqual(["DOK-2026-LO-0001", "DOK-2026-VW-0001"]);
     expect(U.lies(CARNET).zaehler).toEqual({ "2026|LO": 1, "2026|VW": 1 });
-    expect(U.spuren("dokumentation_archiviert")).toHaveLength(1);
+    expect(await U.spuren("dokumentation_archiviert")).toHaveLength(1);
   });
 
   it("⑨ un autre appareil tire un numéro du MÊME service pendant le dépôt : refus dit comme une collision, un seul porteur du numéro, aucune trace", async () => {
@@ -238,7 +245,7 @@ describe("UNITÉ · la porte d'archivage fait la queue au carnet", () => {
     await expect(doku.archivieren(archivArgs("verwaltung", "Personalbuch September 2026")))
       .rejects.toMatchObject({ kollision: true, message: KOLLISION_MELDUNG, grund: "zaehler:2026|VW" });
     expect(U.lies(CARNET).eintraege.map((e) => e.nummer), "DOK-2026-VW-0001 n'a qu'un porteur").toEqual(["DOK-2026-VW-0001"]);
-    expect(U.spuren("dokumentation_archiviert")).toHaveLength(0);
+    expect(await U.spuren("dokumentation_archiviert")).toHaveLength(0);
   });
 });
 
