@@ -10,7 +10,7 @@
     "p-sim5-m04",
     "p-sim5-m05"
   ],
-  "maj_le": "2026-10-22T18:31:07.040267",
+  "maj_le": "2026-10-22T20:05:18.483815",
   "build_servi_a_la_derniere_mesure": "index-DDW1eYaE.js (f7c4044bd) -- retour arriere confirme 16h20, COORDINATION.md fusionne depuis sim5/kampagne",
   "reprise_de_cette_passe": "Reprise a 2026-10-22T~12:40Z (suite de la passe coupee a 08h45Z). Pose : fetch+checkout, npm ci OK, merge --no-edit origin/sim5/kampagne (UN conflit resolu : DEMANDES-MA.jsonl, union ligne a ligne dedoublonnee ; puis un second merge sans conflit). Lu CONSIGNES-SIM5.md en entier (dont §0 bis 14h30 leve du verrou qualifications, 14h45 portee complete) et COORDINATION.md jusqu'a 15h55.",
   "lot_3_s054_rejoue_et_abw_nomme": {
@@ -235,5 +235,7 @@
       "etape": "transverse",
       "quoi": "Chaque etape : screen proof (screenshot + JSON), network record si ecriture, reload+relecture si persistance a prouver, push apres chaque lot (pas tout a la fin)."
     }
-  ]
+  ],
+  "build_servi_attendu": "index-Bm9QYjqY.js (md5 440b44486fa5, pose sur les deux mondes depuis 9fc703d83, annonce coordinateur cloud 22h10) -- PAS ENCORE CONFIRME PAR MOI-MEME (aucune connexion tentee), a relire au premier geste.",
+  "signal_attendu": "Le mot exact « STAGING PRET » doit etre ecrit dans COORDINATION.md par la coordination (principale ou cloud a son mot) et par personne d_autre. Pas encore ecrit a 22h10. Staging repond 200 mais la migration 130000 (plan_woche) n_est pas posee : /plan pend sans elle. AUCUNE connexion tant que ce mot n_est pas ecrit."
 }
