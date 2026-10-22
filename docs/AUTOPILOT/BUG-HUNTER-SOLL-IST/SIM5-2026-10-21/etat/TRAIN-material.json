@@ -8,6 +8,7 @@
   "chapitres_assignes": [14],
   "modele": "claude-sonnet-5 (confirmé par la session)",
   "maj_le": "2026-10-22T18:30:00+02:00",
+  "consigne_coordinateur_19h45_aucune_connexion": "Message direct reçu du coordinateur cloud (session_01CDZeM7WKAVjr3981bFWJjz) : staging en 503 (profiles/app_state), pose du client CPU corrigé ce soir, AUCUNE connexion navigateur avant le signal « STAGING PRÊT » dans COORDINATION.md (le limiteur compte chaque essai). D'ici là : classer chaque échec depuis 15h50 (fait ci-dessous, bilan_echecs_chapitre14_depuis_15h50), écrire l'ordre exact de reprise pour une passe unique (fait ci-dessous, ordre_de_reprise_une_passe), relire mes écarts ouverts contre sim5/integration (fait ci-dessous, reconciliation_sim5_integration). AUCUN geste navigateur depuis ce message — respecté.",
   "build_servi_au_moment_de_la_mesure": "index-DDW1eYaE.js (f7c4044bd, lot 555 « Lager en unités ») — RECONFIRMÉ par GET anonyme sur la racine du staging à plusieurs reprises durant cette passe, inchangé depuis la vague 1. CONSIGNES-SIM5.md §0 ter (clause 555) relu intégralement avant toute écriture.",
   "reprise_vague2": "Reprise de la passe précédente (vague 1, 5 PASS/2 NOT_RUN/10 DELEGUE_MA sur Baustellen de SUBSTITUTION faute de A/B/C). Le chapitre 6 a depuis été joué par S1-planung : les chantiers A/B/C RÉELS existent sur KW45 (02-06.11.2026) sous les noms exacts de la fixture (« Musterstadt A - déroulement nominal », « Musterstadt B - imprévus », « Musterstadt C - évolution de commande »). Conformément à COORDINATION.md (22.10 07h30, point 4 : « le chapitre 14 se rejoue sur A/B/C dès qu'ils existent »), cette passe REJOUE la mission sur les Baustellen réelles au lieu des substituts.",
   "pose": {
@@ -85,6 +86,38 @@
     "contre_mesure": "Deux vérifications fraîches faites APRÈS ce message (18h10-18h18) : build_servi toujours index-DDW1eYaE.js (la pose de nuit n'est pas encore passée) ; patience 8 min pleines, écran JAMAIS sorti de WIRD GELADEN, compteur 4xx/5xx cumulatif 0→75 sur la fenêtre (ACCÉLÈRE, ne décroît pas) ; contrôle 45s immédiat : 503 toujours actifs sur app_state/profiles.",
     "reconciliation": "Fusion de origin/sim5/kampagne (conflit sur COORDINATION.md résolu par union) a révélé que S1-bureau et S1-ma ont fait EXACTEMENT le même constat (6/6 et 8/9 échecs après le retrait du déclencheur) et ont la même explication que la mienne : le retrait du déclencheur à 17h30-18h était une mitigation d'urgence, PAS le correctif réel (ancien build index-DDW1eYaE.js n'a jamais eu la vraie correction) — le vrai correctif (cpu/signal-fanout 9fc703d83) part cette nuit via sim5/repose-nuit, pose déjà autorisée par Wilfrid (18h25 : « pose les deux mondes et la migration sans me redemander »). Je retire donc toute lecture de mystère : j'attends la pose de nuit avant de retester, même règle que les deux autres lignes.",
     "preuves": "scripts/sim5/_diag-erreurs-apres-18h.mjs, _diag-patience-longue.mjs ; relayé sur COORDINATION.md (22.10 18h30, relais de secours)."
+  },
+  "bilan_echecs_chapitre14_depuis_15h50": {
+    "methode": "Chaque tentative de geste ou de diagnostic sous p-rolle-material depuis 15h50 Berlin (fenêtre de bascule CPU officielle) est listée ; TOUTES sont classées BLOCKED_ENV — aucun candidat d'écart produit n'a été observé dans cette fenêtre, seulement des 503/timeouts d'infrastructure, preuve à l'appui pour chacune.",
+    "liste": [
+      { "quand": "~16h38-16h47 (2 tentatives arrière-plan chap14-balayage-7-onglets.mjs, boknhm9rb puis byuq7e0gu)", "statut": "BLOCKED_ENV", "preuve": "evidence/chap14-balayage-7-onglets/RESULTATS-*.json — erreur_fatale identique (« wird geladen » après 540s), zéro écriture tentée" },
+      { "quand": "~16h49 _diag-blocage-chargement.mjs", "statut": "BLOCKED_ENV", "preuve": "evidence/BLOCAGE-CHARGEMENT-22-10/ — 0 requête en attente mais écran toujours WIRD GELADEN (le paradoxe résolu ensuite par le diagnostic 503)" },
+      { "quand": "~16h55-16h59 _diag-boucle-retry.mjs (240s)", "statut": "BLOCKED_ENV", "preuve": "36 tentatives sur app_state key=state:eventlog, 4-8 sur chaque plan:week:* — retry en boucle sans progression, aucune écriture" },
+      { "quand": "~17h05-17h10 _diag-erreurs-console.mjs (×2, 60s chacune)", "statut": "BLOCKED_ENV", "preuve": "503 explicite et répété sur profiles/app_state/app_config, zéro 200 — relayé COORDINATION.md 17h10" },
+      { "quand": "~18h10-18h18 _diag-patience-longue.mjs (480s) + _diag-erreurs-apres-18h.mjs (45s)", "statut": "BLOCKED_ENV", "preuve": "build_servi inchangé (index-DDW1eYaE.js), compteur 4xx/5xx 0→75 sur la fenêtre, 503 toujours actifs après le retrait du déclencheur — relayé COORDINATION.md 18h30" }
+    ],
+    "candidats_anterieurs_a_15h50_non_reclasses_ici": "rejeu_s069_ausgabe_reelle_abc (M02-M05, ~13h25-13h30 UTC soit 15h25-15h30 Berlin, juste AVANT cette fenêtre) et observation_conflit_ecriture_concurrente (FA ambigu) restent classés séparément ci-dessus (déjà BLOCKED_ENV/NOT_RUN, pas des écarts) — mentionnés ici pour mémoire, pas dupliqués."
+  },
+  "ordre_de_reprise_une_passe": {
+    "principe": "Une seule passe, dans cet ordre, dès le signal « STAGING PRÊT » dans COORDINATION.md ET build_servi changé (≠ index-DDW1eYaE.js) ET un diagnostic léger (_diag-erreurs-apres-18h.mjs ou équivalent, 45-60s) montrant zéro 4xx/5xx.",
+    "compte": "p-rolle-material (seul compte prêté à ce train, inchangé)",
+    "etapes": [
+      { "n": 1, "geste": "Relire build_servi (lireBuild sur /material) + confirmer zéro erreur réseau sur 60s avant toute écriture — ARRET et nouvelle attente si l'un des deux manque.", "preuve_attendue": "capture build_servi + journal réseau propre" },
+      { "n": 2, "geste": "Rejouer M02 (Benoit Muster, Musterstadt A) via QR-Verfolgung → Artikel → MAT-DUR-01 → Ausgabe direkt, SHEET fermé et vérifié avant de passer au suivant.", "preuve_attendue": "Verfügbar avant/après, delta=1, Journal « Musterstadt A »" },
+      { "n": 3, "geste": "Rejouer M03 (Cem Muster) et M04 (Daria Muster), Musterstadt B, même méthode, un par un.", "preuve_attendue": "idem, Journal « Musterstadt B »" },
+      { "n": 4, "geste": "Rejouer M05 (Elena Beispiel), Musterstadt C, même méthode.", "preuve_attendue": "idem, Journal « Musterstadt C »" },
+      { "n": 5, "geste": "Poser UNE SEULE ligne « FA » (nom ambigu, Baustelle C, jour libre), isolément — pas d'autre écriture concurrente pendant ce geste précis — puis lire Lager-Abgleich section « nicht im Lagerbestand ».", "preuve_attendue": "ligne FA apparaît seule dans la section sans-article, aucun rattachement" },
+      { "n": 6, "geste": "Lancer scripts/sim5/chap14-semis-def.mjs (déjà écrit, poussé) sur Baustellen D/E réelles — le script a son propre garde-fou (arrêt si D/E absentes à l'écran).", "preuve_attendue": "RESULTATS-*.json#verif_apres_reload + abgleich_gmsr" },
+      { "n": 7, "geste": "Lancer scripts/sim5/chap14-balayage-7-onglets.mjs (déjà écrit, poussé) pour le reste du module (Verlauf, Material-Lage mit Verbrauch, QR-Verfolgung en détail, Lage & Analyse, conservation stock, unités m/Stück/Box, PSA en lecture seule).", "preuve_attendue": "RESULTATS-*.json complet, 7 onglets" },
+      { "n": 8, "geste": "Vérifier à l'écran la clause 525 (location de matériel, Postfach par profil) — grep code déjà fait (négatif), reste la confirmation écran avant d'écrire le blanc dans BLANCS.jsonl.", "preuve_attendue": "capture d'écran de l'absence de fonction, ou découverte contraire à documenter" },
+      { "n": 9, "geste": "Si D-G (F complétée, G rejouée par S1-planung) ou H-N apparaissent sur origin/sim5/kap-06-planung entretemps : semis dessus avec la même méthode (quantités distinctes, Vorhaltung, article partagé).", "preuve_attendue": "idem étape 6" },
+      { "n": 10, "geste": "Commit + push après CHAQUE étape (pas en bloc à la fin), mise à jour de ce fichier à chaque fois.", "preuve_attendue": "git log" }
+    ]
+  },
+  "reconciliation_sim5_integration": {
+    "mes_ecarts_ouverts": "AUCUN écart de ma mesure n'a été formellement écrit dans BLANCS.jsonl ni routé via ROUTAGE.jsonl à ce jour — toutes mes observations (FA ambigu, S069 M02-M05, 503 staging) sont restées des CANDIDATS ou des constats d'environnement dans mon propre etat/TRAIN-material.json, jamais promues en écart confirmé faute de contre-épreuve isolée. Rien à reconcilier contre sim5/integration de mon côté : aucun ticket de ma ligne n'attend une pose.",
+    "lagerAbgleich_deja_verifie_pas_un_ecart": "Le message du coordinateur confirme « LagerAbgleich lit déjà la clôture des mois » — cohérent avec etat/KOORDINATEUR.json (« corrections_faites: … LagerAbgleich : pas un ecart ») et avec ROUTAGE.jsonl (ABW-X04 routé vers O6 concernait le VOLET ASSISTANT, pas le module Lager-Abgleich lui-même). Ma propre mesure de la clause 555 (section_1/2/3 ci-dessus) n'a jamais trouvé de défaut dans ce module — concordant, rien à changer.",
+    "fuhrpark_01_02_03": "Famille d'écarts du train Fuhrpark (chapitre 11), hors périmètre Material — notée pour information, aucune action de ma part n'est attendue ni possible (comptes Fuhrpark non prêtés à ce train)."
   },
   "bloque": [
     {
