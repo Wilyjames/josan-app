@@ -1,6 +1,10 @@
-# ABW-X14-ACCOUNT-01 — ROUTÉ vers O2 (`src/lib/storage.js`)
+# ABW-X14-ACCOUNT-01 — CORRIGÉ (O2 a posé l'effaceur, O1 pose l'appel)
 
-**Ligne** : O1 la coque · **Verdict** : ROUTÉ · **Reproduit** : oui, rouge en main.
+**Ligne** : O1 la coque · **Verdict** : CORRIGÉ le 22.10 au matin · **Reproduit** :
+oui, rouge en main, puis vert. Le geste en deux mains annoncé au §4 ci-dessous a
+eu lieu : `spiegelVergessen()` existe dans `src/lib/storage.js` (O2, fondu dans
+`sim5/korrektur-o1` par droit explicite), son appel vit dans `src/AuthGate.jsx`
+(O1). Voir le §7, écrit après coup.
 
 ## 1. Pas périmé par la bascule 555
 
@@ -124,3 +128,68 @@ et vérifier qu'aucune clef `spiegel:*` du premier compte n'est présente pendan
 la session du second. Et le blanc **BL-X14-02** reste ouvert : savoir ce que le
 second compte **LIT** de ce cache demande deux comptes aux droits franchement
 disjoints, que ni O1 ni S5 ne détiennent.
+
+## 7. Le geste, posé le 22.10 au matin
+
+**Le rouge d'abord, sur la tête du jour.** Le banc est recopié de
+`evidence/ABW-X14-ACCOUNT-01/fix/` dans
+`src/__tests__/sim5-x14-der-spiegel-wechselt-nicht-den-besitzer.test.js` et joué
+tel quel :
+
+```
+Tests  2 failed | 3 passed (5)
+① le miroir `spiegel:*` du premier compte part avec lui
+   expected [ 'spiegel:app:stammdaten', 'spiegel:plan:week:19.10-25.10.26',
+              'spiegel:state:abschluss' ] to deeply equal []
+② la date du miroir `spiegelstand:*` part avec le miroir qu'elle date
+   expected [ 'spiegelstand:app:stammdaten',
+              'spiegelstand:plan:week:19.10-25.10.26' ] to deeply equal []
+```
+
+Deux rouges sur cinq, et ce sont les deux de la mesure de S5 : le rouge est le
+bon, pour la bonne raison. Sortie complète : `evidence/.../fix/rouge.txt`.
+
+**Le correctif, deux lignes RÉÉCRITES, aucune ajoutée.**
+
+- `src/AuthGate.jsx:35` — l'import de `spiegelVergessen` est posé **sur la ligne
+  de `mappeVerwerfen`**, pas sous elle.
+- `src/AuthGate.jsx:941` — l'appel est posé **sur la ligne de
+  `absichtFallenLassen`**, qui suit immédiatement `supabase.auth.signOut`.
+
+`git diff --numstat src/AuthGate.jsx` rend `2  2` : deux lignes pour deux
+lignes, le fichier garde ses 1246 lignes. C'est la règle **REMPLACER, JAMAIS
+INSÉRER**, et elle n'est pas de précaution ici : `AuthGate.jsx` est cité par
+numéro de ligne par les artefacts du LAUF 4, **l.909 comprise**
+(`HERITAGE-LAUF-4.json`) — une seule ligne ajoutée au §3 de `signOut` aurait
+décalé cette citation.
+
+**Et l'appel est APRÈS la sortie d'authentification, non avant.** Le §4
+ci-dessus l'annonçait, la coordination l'a redit : le banc
+`abmelden-nur-dieses-geraet` mesure une fenêtre en CARACTÈRES (683 sur 700, 17
+de marge) entre l'armement du drapeau n°338 et chaque sortie d'auth. Tout ce qui
+se pose **avant** `supabase.auth.signOut` entre dans cette fenêtre ; ce qui se
+pose après n'y entre pas. Les deux lignes du jour ne touchent donc pas la
+fenêtre, et le banc le confirme.
+
+**Le vert, et les voisins.**
+
+```
+npx vitest run src/__tests__/sim5-x14-der-spiegel-wechselt-nicht-den-besitzer.test.js \
+               src/__tests__/abmelden-nur-dieses-geraet.test.js \
+               src/__tests__/agenten-r23-sitzung-passwort-und-profil.test.js --maxWorkers=1
+Test Files  3 passed (3)      Tests  37 passed (37)
+```
+
+Les cinq clauses du banc X14 passent, et les deux bancs voisins qui gardent le
+départ — la portée « nur dieses Gerät » et le drapeau n°338 — passent avec eux :
+**aucun ancien vert perdu**. Sortie : `evidence/.../fix/vert.txt`.
+
+**Gate Sweep.** Aucune porte de repository n'est touchée (ni `AuthGate.jsx` ni
+`storage.js` n'en portent), et la mesure le dit : `673 portes, 4206 gruen,
+0 rot`, puis `npx vitest run src/__tests__/gate-sweep` → `55 passed`. Aucun
+`src/diagnose/*.json` n'a bougé.
+
+**Ce qui reste, et à qui.** La relecture à l'écran du staging est à S5
+(`BLANC-O1-02`) : rejouer `ist/formes-X12-X14.json` étapes 1 à 7 et vérifier
+qu'aucune clef `spiegel:*` du premier compte n'est là pendant la session du
+second. Un correcteur n'a aucun compte staging (CONSIGNES §0).

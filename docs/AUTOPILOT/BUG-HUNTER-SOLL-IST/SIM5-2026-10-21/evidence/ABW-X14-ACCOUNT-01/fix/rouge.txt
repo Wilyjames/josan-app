@@ -2,8 +2,8 @@
  RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o1
 
  ❯ src/__tests__/sim5-x14-der-spiegel-wechselt-nicht-den-besitzer.test.js (5 tests | 2 failed) 28ms
-     × ① le miroir `spiegel:*` du premier compte part avec lui 20ms
-     × ② la date du miroir `spiegelstand:*` part avec le miroir qu'elle date 3ms
+     × ① le miroir `spiegel:*` du premier compte part avec lui 19ms
+     × ② la date du miroir `spiegelstand:*` part avec le miroir qu'elle date 5ms
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
 
@@ -55,6 +55,6 @@ AssertionError: une date sans son miroir daterait un état que plus personne n'a
 
  Test Files  1 failed (1)
       Tests  2 failed | 3 passed (5)
-   Start at  20:13:06
-   Duration  5.01s (transform 3.73s, setup 3.89s, import 688ms, tests 28ms, environment 0ms)
+   Start at  05:39:34
+   Duration  5.08s (transform 3.96s, setup 4.25s, import 528ms, tests 28ms, environment 0ms)
 
