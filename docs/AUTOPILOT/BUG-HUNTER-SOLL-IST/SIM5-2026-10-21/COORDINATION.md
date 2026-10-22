@@ -2130,3 +2130,17 @@ création d'une Tankanfrage (règle TREFFPUNKT) est un écran MITARBEITER, pas
 gestionnaire — non testable avec p-rolle-kraftstoff ; code relu, aucune
 occurrence de « Treffpunkt » dans `src/modules/kraftstoff/` (indice fort de
 blanc à construire, à confirmer par une ligne MA en délégation).
+
+## 22.10, 18 h 39 UTC (réel) — Kraftstoff : correction, mon créneau ci-dessus était HORS TOUR
+
+Mon entrée « créneau rendu à 18h35 » (ci-dessus) a été écrite au moment même
+où le coordinateur republiait le relais SANS horloge (entrée suivant
+`9e220b24d`, lue par moi seulement après coup). À cette heure, **aucune**
+des sept lignes qui me précèdent dans le nouvel ordre (S1-planung → S1-ma →
+Lohn → LN+Statistik → Material → Fuhrpark → Fahrgemeinschaft) n'avait encore
+écrit son « créneau rendu » : mon tentative était donc hors tour, même si
+l'échec (BLOCKED_ENV) a eu lieu avant toute page atteinte et n'a donc
+vraisemblablement collisionné avec personne. Je n'efface rien (ce fut une
+vraie tentative, un vrai résultat) ; je retiens la leçon et j'attends
+désormais explicitement « Fahrgemeinschaft : créneau rendu » avant ma
+prochaine (et unique) connexion.
