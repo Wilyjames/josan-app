@@ -1,0 +1,490 @@
+{
+  "quand": "2026-10-22T03:38:45.029Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "resultats": [
+    {
+      "konto": "p-rolle-einsatzleiter",
+      "ok": true,
+      "verdict_porte": {
+        "lebt": true,
+        "zustand": "angemeldet",
+        "geste": "angemeldet",
+        "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+        "sekunden": 19.8
+      },
+      "bandeaux": [],
+      "onglets_monde": [],
+      "reponses_auth": [
+        {
+          "chemin": "/auth/v1/token",
+          "methode": "POST",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        }
+      ],
+      "reponses_non_2xx": [],
+      "requetes_sans_reponse": [],
+      "abandons_garde": [],
+      "capture": null
+    }
+  ]
+}
