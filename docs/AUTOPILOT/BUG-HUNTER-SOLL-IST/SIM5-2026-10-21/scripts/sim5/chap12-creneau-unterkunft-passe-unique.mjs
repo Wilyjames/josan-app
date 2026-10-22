@@ -43,6 +43,38 @@ async function main() {
     const ecritures = [];
     const off = journalEcrituresPoser(c.context, ecritures, { hoteStagingSupabase: hotes.staging });
 
+    // DEMANDE COORDINATEUR (23.10 00h38, apres O1 9d317842b) : departager (a)
+    // les deux sources refusees vs (b) l'ecriture de reconciliation qui reussit
+    // (plan_tabellen_nachgezogen, src/lib/verlauf.js:310 via EVENTLOG_KEY=
+    // "state:eventlog" -- PART DANS LE CORPS d'un PATCH /rest/v1/app_state,
+    // jamais visible dans journalEcrituresPoser qui ne lit que methode/chemin/
+    // statut). Listener local (comme chap12-abw-plan-kv-fallback.mjs), jamais
+    // touche a aides.mjs (partage par toute la campagne).
+    const TAG_KW45 = "02.11-08.11.26";
+    const relevesLesen = [];
+    const relevesEventlog = [];
+    c.page.on("response", async (resp) => {
+      try {
+        const url = resp.url();
+        if (/rpc\/plan_woche_lesen/.test(url)) {
+          let corps = null; try { corps = resp.request().postData(); } catch {}
+          let tag = null; try { tag = corps ? JSON.parse(corps).p_tag : null; } catch {}
+          if (tag !== TAG_KW45) return;
+          let json = null; try { json = await resp.json(); } catch {}
+          relevesLesen.push({
+            tag, statut: resp.status(),
+            woche_presente: !!(json && json.woche),
+            blocs_count_brut: json && json.woche && Array.isArray(json.woche.blocks) ? json.woche.blocks.length : null,
+          });
+        } else if (/rest\/v1\/app_state/.test(url) && resp.request().method() === "PATCH") {
+          let corps = null; try { corps = resp.request().postData(); } catch {}
+          if (corps && corps.includes("plan_tabellen_nachgezogen")) {
+            relevesEventlog.push({ statut: resp.status(), contient_plan_tabellen_nachgezogen: true, tag_vise_present: corps.includes(TAG_KW45) });
+          }
+        }
+      } catch { /* reponse illisible : rien d'ecrit plutot qu'une ligne fausse */ }
+    });
+
     // (1) build_servi D'ABORD, obligatoire avant tout geste.
     out.build_servi = await lireBuild(c.page);
     if (out.build_servi !== BUILD_ATTENDU) {
@@ -186,6 +218,8 @@ async function main() {
       out.etapes.blanc_o8_datum = { erreur_fatale: e.message };
     }
 
+    out.releves_plan_woche_lesen_kw45 = relevesLesen;
+    out.releves_eventlog_plan_tabellen_nachgezogen = relevesEventlog;
     out.ecritures = ecritures;
     off();
   } catch (e) {
