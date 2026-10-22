@@ -1,14 +1,14 @@
 {
-  "schema": "sim5-kapitel-v1",
+  "schema": "sim5-kapitel-ist-v1",
   "run_id": "SIM5-2026-10-21",
   "chapitre": 17,
   "chapitre_title": "Le LN de A est préparé et signé dans l’application",
   "ligne": "TRAIN-LN",
-  "mesure_le": "2026-10-21T23:00:00+02:00",
-  "build_servi": "NON OBSERVE -- aucune page du staging n'a ete chargee sous session authentifiee cette passe (voir resume)",
+  "mesure_le": "2026-10-22T06:46:00+02:00",
+  "build_servi": "index-DDW1eYaE.js",
   "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
-  "divergence_comptage_contrat": "Aucune : PLAN-DE-JEU.json donne exactement 5 instance(s) pour le chapitre 17, conforme au brief du train (compte verifie directement dans le fichier).",
-  "resume": "0 PASS, 3 BLOCKED_ENV, 2 DELEGUE_MA, 0 FAILED sur 5 instances. Train LN bloque au tout premier geste (connexion) : le secret de campagne JOSAN_V10_KAMPAGNE_PASSWORT est absent de ce poste/session (ni variable d'environnement, ni coffre DPAPI %USERPROFILE%\\JosanV10\\rollen-konten.credential.xml). CONSIGNES-SIM5.md §4 est explicite : « S'il est absent : arrete-toi et dis-le, ne contourne pas. » Aucun des comptes du train (p-rolle-projektmanager, p-rolle-statistiker, p-rolle-lnb) n'a donc pu etre ouvert, et aucune mesure BROWSER_STAGING n'a ete prise ce chapitre. Les 2 instance(s) a geste salarie (profil mitarbeiter, compte p-sim5-m0x pretes a S1 seule) sont ecrites en DELEGUE_MA dans DEMANDES-MA.jsonl independamment de ce blocage (elles n'auraient de toute facon jamais ete jouees sous un compte du train LN).",
+  "divergence_comptage_contrat": "Aucune : PLAN-DE-JEU.json donne exactement 5 instance(s) pour le chapitre 17, conforme au brief du train.",
+  "resume": "0 PASS, 0 FAILED, 3 BLOCKED_ENV, 2 DELEGUE_MA sur 5 instances. Le blocage d'hier (secret absent) n'existe plus : l'essai de fumee du 22.10 a ouvert les trois comptes du train (voir etat/TRAIN-LN.json). Le VRAI blocage, confirme a l'ecran sous p-rolle-lnb (/ln -> LNW-Vorbereitung) : la feuille « Baustelle » (JosanWahl, ouverte et lue -- pas un <select> natif, jamais selectOption) offre 16 options au 22.10 vers 06h40, TOUTES VT2609-B01..B07 (le jeu VT2609/BUGS-947 deja en place), AUCUNE liee a KUNDE-MUSTER. S084 (et ses suites S085/S086) dependent de S009 (KUNDE-MUSTER retrouve en LNW-Vorbereitung -- voir S009.P01, meme constat), S027/S028 (chapitre 6, chantier A) et S080/S081 -- aucun de ces prealables n'existe : aucune branche origin/sim5/kap-06-planung n'est poussee au 22.10 ~04h-06h40 (verifie par git branch -r), donc les chantiers A/B/C n'ont pas encore ete semes. BLOCKED_ENV nomme, pas un echec. Les 2 instances a geste salarie restent DELEGUE_MA (deja dans DEMANDES-MA.jsonl de cette branche depuis hier, inchangees).",
   "instances": [
     {
       "id": "S084",
@@ -16,20 +16,15 @@
       "scope": "COMMUN",
       "subject": "COMMUN",
       "status": "BLOCKED_ENV",
-      "required_assertion_ids": [
-        "S084.P01",
-        "S084.P02",
-        "S084.P03",
-        "S084.P04",
-        "S084.N01",
-        "S084.N02"
-      ],
+      "required_assertion_ids": ["S084.P01", "S084.P02", "S084.P03", "S084.P04", "S084.N01", "S084.N02"],
       "titre": "Le manager prépare le LNW",
       "expected_actor_mode": "ALLOW",
       "ist": {},
       "blanc": {
-        "cause": "Secret de campagne absent sur cet arbre/poste : ni JOSAN_V10_KAMPAGNE_PASSWORT dans l'environnement (verifie), ni le coffre DPAPI %USERPROFILE%\\JosanV10\\rollen-konten.credential.xml (verifie : absent). La porte de connexion (RUN/scripts/sim5/porte.mjs -> geheimnisLesen, scripts/v10/oeil/vt2609-profile.mjs) ne peut donc authentifier AUCUN compte, y compris mes trois comptes pretes (p-rolle-projektmanager, p-rolle-statistiker, p-rolle-lnb). Conforme a CONSIGNES-SIM5.md §4 : « S'il est absent : arrete-toi et dis-le, ne contourne pas. » Aucune tentative de contournement n'a ete faite (ni recherche du secret ailleurs sur le poste, ni saisie manuelle) ; aucun essai de fumee n'a donc pu etre joue.",
-        "ferme_quand": "Des que JOSAN_V10_KAMPAGNE_PASSWORT est pose dans l'environnement de ce poste (ou que le coffre DPAPI y est recree), rejouer l'essai de fumee (node RUN/scripts/sim5/fumee.mjs --konten projektmanager,statistiker,lnb) puis reprendre cette instance."
+        "id": "BLANC-LN-CHAP17-01",
+        "cause": "Confirme a l'ecran le 22.10 sous p-rolle-lnb : /ln -> onglet LNW-Vorbereitung -> feuille « Baustelle » (JosanWahl, ouverte par clic + lue, role=option) ne porte AUCUNE Baustelle liee a KUNDE-MUSTER (16 options, toutes VT2609-B01..B07). Dependances S009/S027/S028/S080/S081 non satisfaites : chapitre 6 (chantiers A/B/C) pas joue -- aucune branche origin/sim5/kap-06-planung au 22.10.",
+        "evidence": ["evidence/S009-P01-lnb/lnw-vorbereitung.png", "evidence/S009-P01-lnb/releve-2026-10-22T04-40-41-842Z.json"],
+        "ferme_quand": "Des que le chapitre 6 cree les chantiers A/B/C sous KUNDE-MUSTER (S027-S031) et qu'une Baustelle liee apparait dans cette meme feuille, rejouer S084-S086 sous p-rolle-lnb."
       }
     },
     {
@@ -38,21 +33,14 @@
       "scope": "COMMUN",
       "subject": "COMMUN",
       "status": "BLOCKED_ENV",
-      "required_assertion_ids": [
-        "S085.P01",
-        "S085.P02",
-        "S085.P03",
-        "S085.P04",
-        "S085.P05",
-        "S085.N01",
-        "S085.N02"
-      ],
+      "required_assertion_ids": ["S085.P01", "S085.P02", "S085.P03", "S085.P04", "S085.P05", "S085.N01", "S085.N02"],
       "titre": "Il corrige la bonne version avant circulation",
       "expected_actor_mode": "ALLOW",
       "ist": {},
       "blanc": {
-        "cause": "Secret de campagne absent sur cet arbre/poste : ni JOSAN_V10_KAMPAGNE_PASSWORT dans l'environnement (verifie), ni le coffre DPAPI %USERPROFILE%\\JosanV10\\rollen-konten.credential.xml (verifie : absent). La porte de connexion (RUN/scripts/sim5/porte.mjs -> geheimnisLesen, scripts/v10/oeil/vt2609-profile.mjs) ne peut donc authentifier AUCUN compte, y compris mes trois comptes pretes (p-rolle-projektmanager, p-rolle-statistiker, p-rolle-lnb). Conforme a CONSIGNES-SIM5.md §4 : « S'il est absent : arrete-toi et dis-le, ne contourne pas. » Aucune tentative de contournement n'a ete faite (ni recherche du secret ailleurs sur le poste, ni saisie manuelle) ; aucun essai de fumee n'a donc pu etre joue.",
-        "ferme_quand": "Des que JOSAN_V10_KAMPAGNE_PASSWORT est pose dans l'environnement de ce poste (ou que le coffre DPAPI y est recree), rejouer l'essai de fumee (node RUN/scripts/sim5/fumee.mjs --konten projektmanager,statistiker,lnb) puis reprendre cette instance."
+        "id": "BLANC-LN-CHAP17-02",
+        "cause": "Depend directement de S084 (document LNW de A ouvert) -- meme blocage racine, voir BLANC-LN-CHAP17-01.",
+        "ferme_quand": "Des que S084 est PASS."
       }
     },
     {
@@ -61,21 +49,14 @@
       "scope": "COMMUN",
       "subject": "COMMUN",
       "status": "BLOCKED_ENV",
-      "required_assertion_ids": [
-        "S086.P01",
-        "S086.P02",
-        "S086.P03",
-        "S086.P04",
-        "S086.P05",
-        "S086.N01",
-        "S086.N02"
-      ],
+      "required_assertion_ids": ["S086.P01", "S086.P02", "S086.P03", "S086.P04", "S086.P05", "S086.N01", "S086.N02"],
       "titre": "Le document arrive chez les personnes choisies",
       "expected_actor_mode": "ALLOW",
       "ist": {},
       "blanc": {
-        "cause": "Secret de campagne absent sur cet arbre/poste : ni JOSAN_V10_KAMPAGNE_PASSWORT dans l'environnement (verifie), ni le coffre DPAPI %USERPROFILE%\\JosanV10\\rollen-konten.credential.xml (verifie : absent). La porte de connexion (RUN/scripts/sim5/porte.mjs -> geheimnisLesen, scripts/v10/oeil/vt2609-profile.mjs) ne peut donc authentifier AUCUN compte, y compris mes trois comptes pretes (p-rolle-projektmanager, p-rolle-statistiker, p-rolle-lnb). Conforme a CONSIGNES-SIM5.md §4 : « S'il est absent : arrete-toi et dis-le, ne contourne pas. » Aucune tentative de contournement n'a ete faite (ni recherche du secret ailleurs sur le poste, ni saisie manuelle) ; aucun essai de fumee n'a donc pu etre joue.",
-        "ferme_quand": "Des que JOSAN_V10_KAMPAGNE_PASSWORT est pose dans l'environnement de ce poste (ou que le coffre DPAPI y est recree), rejouer l'essai de fumee (node RUN/scripts/sim5/fumee.mjs --konten projektmanager,statistiker,lnb) puis reprendre cette instance."
+        "id": "BLANC-LN-CHAP17-03",
+        "cause": "Depend de S028/S032/S084/S085 -- meme blocage racine, voir BLANC-LN-CHAP17-01.",
+        "ferme_quand": "Des que S084 et S085 sont PASS."
       }
     },
     {
@@ -84,20 +65,12 @@
       "scope": "COMMUN",
       "subject": "COMMUN",
       "status": "DELEGUE_MA",
-      "required_assertion_ids": [
-        "S087.P01",
-        "S087.P02",
-        "S087.P03",
-        "S087.P04",
-        "S087.N01",
-        "S087.N02",
-        "S087.N03"
-      ],
+      "required_assertion_ids": ["S087.P01", "S087.P02", "S087.P03", "S087.P04", "S087.N01", "S087.N02", "S087.N03"],
       "titre": "Le Bauüberwacher signe la zone client",
       "expected_actor_mode": "ALLOW",
       "ist": {},
       "blanc": {
-        "cause": "Geste salarie (profil mitarbeiter) : le compte requis appartient aux p-sim5-m0x, pretes a S1 SEULE (PERIMETRES-SIM5.md / CONSIGNES-SIM5.md §4). Le train LN n'ouvre que projektmanager, statistiker et lnb, jamais un compte salarie. Ecrit dans DEMANDES-MA.jsonl de la branche sim5/kap-ln.",
+        "cause": "Geste salarie (profil mitarbeiter) : le compte requis appartient aux p-sim5-m0x, pretes a S1 SEULE (PERIMETRES-SIM5.md / CONSIGNES-SIM5.md §4). Le train LN n'ouvre que projektmanager, statistiker et lnb, jamais un compte salarie. Ecrit dans DEMANDES-MA.jsonl de la branche sim5/kap-ln (inchange depuis le 21.10).",
         "ferme_quand": "S1 joue cette instance sous son propre compte p-sim5-m0x, depose la preuve dans RUN/evidence/, et la ligne LN relit la preuve pour conclure le verdict de son kapitel."
       }
     },
@@ -107,19 +80,12 @@
       "scope": "COMMUN",
       "subject": "COMMUN",
       "status": "DELEGUE_MA",
-      "required_assertion_ids": [
-        "S088.P01",
-        "S088.P02",
-        "S088.P03",
-        "S088.P04",
-        "S088.N01",
-        "S088.N02"
-      ],
+      "required_assertion_ids": ["S088.P01", "S088.P02", "S088.P03", "S088.P04", "S088.N01", "S088.N02"],
       "titre": "Le salarié rend le document au manager",
       "expected_actor_mode": "ALLOW",
       "ist": {},
       "blanc": {
-        "cause": "Geste salarie (profil mitarbeiter) : le compte requis appartient aux p-sim5-m0x, pretes a S1 SEULE (PERIMETRES-SIM5.md / CONSIGNES-SIM5.md §4). Le train LN n'ouvre que projektmanager, statistiker et lnb, jamais un compte salarie. Ecrit dans DEMANDES-MA.jsonl de la branche sim5/kap-ln.",
+        "cause": "Geste salarie (profil mitarbeiter) : le compte requis appartient aux p-sim5-m0x, pretes a S1 SEULE (PERIMETRES-SIM5.md / CONSIGNES-SIM5.md §4). Le train LN n'ouvre que projektmanager, statistiker et lnb, jamais un compte salarie. Ecrit dans DEMANDES-MA.jsonl de la branche sim5/kap-ln (inchange depuis le 21.10).",
         "ferme_quand": "S1 joue cette instance sous son propre compte p-sim5-m0x, depose la preuve dans RUN/evidence/, et la ligne LN relit la preuve pour conclure le verdict de son kapitel."
       }
     }

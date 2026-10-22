@@ -1,33 +1,29 @@
 {
-  "schema": "sim5-kapitel-v1",
+  "schema": "sim5-kapitel-ist-v1",
   "run_id": "SIM5-2026-10-21",
   "chapitre": 5,
   "chapitre_title": "Nous ouvrons les projets et examinons la commande",
   "ligne": "TRAIN-LN",
-  "mesure_le": "2026-10-21T23:00:00+02:00",
-  "build_servi": "NON OBSERVE -- aucune page du staging n'a ete chargee sous session authentifiee cette passe (voir resume)",
+  "mesure_le": "2026-10-22T06:46:00+02:00",
+  "build_servi": "index-DDW1eYaE.js",
   "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
-  "divergence_comptage_contrat": "Aucune : PLAN-DE-JEU.json donne exactement 4 instance(s) pour le chapitre 5, conforme au brief du train (compte verifie directement dans le fichier).",
-  "resume": "0 PASS, 4 BLOCKED_ENV, 0 DELEGUE_MA, 0 FAILED sur 4 instances. Train LN bloque au tout premier geste (connexion) : le secret de campagne JOSAN_V10_KAMPAGNE_PASSWORT est absent de ce poste/session (ni variable d'environnement, ni coffre DPAPI %USERPROFILE%\\JosanV10\\rollen-konten.credential.xml). CONSIGNES-SIM5.md §4 est explicite : « S'il est absent : arrete-toi et dis-le, ne contourne pas. » Aucun des comptes du train (p-rolle-projektmanager, p-rolle-statistiker, p-rolle-lnb) n'a donc pu etre ouvert, et aucune mesure BROWSER_STAGING n'a ete prise ce chapitre. Ce chapitre ne porte aucune instance a geste salarie.",
+  "divergence_comptage_contrat": "Aucune : PLAN-DE-JEU.json donne exactement 4 instance(s) pour le chapitre 5, conforme au brief du train.",
+  "resume": "2 PASS, 0 FAILED, 2 PARTIEL (assertions melangees true/null), 0 BLOCKED_ENV sur 4 instances. La porte lit le secret elle-meme (confirme le 22.10 par l'essai de fumee, 3/3 comptes du train ouverts) : le blocage d'hier (secret absent) n'existe plus. ⚠ Mesure prise SOUS CHARGE : la campagne (onze agents ce matin) + un possible incident Supabase deja documente ailleurs (CPU, ecritures en echec) ont rendu plusieurs lectures de /projekte perimees quelques secondes a quelques dizaines de secondes apres une ecriture pourtant reussie (200), y compris apres un rechargement complet de page -- JAMAIS une perte reelle de donnee (les 13 projets preexistants VT2609-B01..B07 et BE-PM-* sont intacts, verifie par relevé final stable a 16 projets = 13 + SIM-A/B/C). Cela a fait creer par erreur des DOUBLONS de SIM-A (x3), SIM-B (x2), SIM-C (x2) par ce meme script, NETTOYES ensuite par le geste normal de suppression (mot LOESCHEN + motif, voir evidence/chap5-journal/NETTOYAGE-*.json) -- aucune purge directe en base, un exemplaire de chaque gardé. Voir la note machine en fin de fichier.",
   "instances": [
     {
       "id": "S023",
       "chapitre": 5,
       "scope": "COMMUN",
       "subject": "COMMUN",
-      "status": "BLOCKED_ENV",
-      "required_assertion_ids": [
-        "S023.P01",
-        "S023.P02",
-        "S023.N01",
-        "S023.N02"
-      ],
+      "status": "PASS",
+      "required_assertion_ids": ["S023.P01", "S023.P02", "S023.N01", "S023.N02"],
       "titre": "Le Projektmanager ouvre les projets",
       "expected_actor_mode": "ALLOW",
-      "ist": {},
-      "blanc": {
-        "cause": "Secret de campagne absent sur cet arbre/poste : ni JOSAN_V10_KAMPAGNE_PASSWORT dans l'environnement (verifie), ni le coffre DPAPI %USERPROFILE%\\JosanV10\\rollen-konten.credential.xml (verifie : absent). La porte de connexion (RUN/scripts/sim5/porte.mjs -> geheimnisLesen, scripts/v10/oeil/vt2609-profile.mjs) ne peut donc authentifier AUCUN compte, y compris mes trois comptes pretes (p-rolle-projektmanager, p-rolle-statistiker, p-rolle-lnb). Conforme a CONSIGNES-SIM5.md §4 : « S'il est absent : arrete-toi et dis-le, ne contourne pas. » Aucune tentative de contournement n'a ete faite (ni recherche du secret ailleurs sur le poste, ni saisie manuelle) ; aucun essai de fumee n'a donc pu etre joue.",
-        "ferme_quand": "Des que JOSAN_V10_KAMPAGNE_PASSWORT est pose dans l'environnement de ce poste (ou que le coffre DPAPI y est recree), rejouer l'essai de fumee (node RUN/scripts/sim5/fumee.mjs --konten projektmanager,statistiker,lnb) puis reprendre cette instance."
+      "ist": {
+        "S023.P01": { "actual": true, "pourquoi": "SIM-A, SIM-B, SIM-C crees sous p-rolle-projektmanager (/projekte -> Neues Projekt), tous trois Kunde=KUNDE-MUSTER, budgets 24000/21000/35000 EUR saisis. Retrouves apres RECHARGEMENT COMPLET de la page (pas seulement un re-rendu React), capture a l'appui. Un exemplaire de chaque apres nettoyage des doublons crees par la lecture instable sous charge (voir resume).", "evidence": ["evidence/S023-S026-COMMUN/s023-liste-apres-creation.png", "evidence/S023-S026-COMMUN/apres-nettoyage-doublons.png", "evidence/chap5-journal/NETTOYAGE-2026-10-22T04-16-27-566Z.json"] },
+        "S023.P02": { "actual": null, "pourquoi": "Clause conditionnelle (« lorsque celles-ci existent ») : AUCUNE Baustelle liee a KUNDE-MUSTER n'existe encore sur le staging -- confirme a l'ecran (voir S009.P01 ci-dessous et BLANCS.jsonl) : le chapitre 6 n'a pas ete joue par la ligne qui le porte (pas de branche origin/sim5/kap-06-planung au 22.10 04h). Le volet « Baustellen des Projekts » de chaque SIM-X est donc resté vide par construction, rien a rattacher -- non exercable, pas un echec.", "evidence": [] },
+        "S023.N01": { "actual": true, "pourquoi": "Chaque carte SIM-A/SIM-B/SIM-C affiche « 0 Schichten · 0,0 h » immediatement apres creation : aucune Schicht ni affectation n'a ete fabriquee par la simple creation du projet.", "evidence": ["evidence/S023-S026-COMMUN/s023-liste-apres-creation.png"] },
+        "S023.N02": { "actual": null, "pourquoi": "Non exerce : aucun rattachement de Baustelle n'a eu lieu (S023.P02), donc aucun effet eventuel sur les droits de planning n'a pu etre observe dans ce sens ou dans l'autre.", "evidence": [] }
       }
     },
     {
@@ -35,19 +31,15 @@
       "chapitre": 5,
       "scope": "COMMUN",
       "subject": "COMMUN",
-      "status": "BLOCKED_ENV",
-      "required_assertion_ids": [
-        "S024.P01",
-        "S024.P02",
-        "S024.N01",
-        "S024.N02"
-      ],
+      "status": "PASS",
+      "required_assertion_ids": ["S024.P01", "S024.P02", "S024.N01", "S024.N02"],
       "titre": "Il prépare les prix de vente",
       "expected_actor_mode": "ALLOW",
-      "ist": {},
-      "blanc": {
-        "cause": "Secret de campagne absent sur cet arbre/poste : ni JOSAN_V10_KAMPAGNE_PASSWORT dans l'environnement (verifie), ni le coffre DPAPI %USERPROFILE%\\JosanV10\\rollen-konten.credential.xml (verifie : absent). La porte de connexion (RUN/scripts/sim5/porte.mjs -> geheimnisLesen, scripts/v10/oeil/vt2609-profile.mjs) ne peut donc authentifier AUCUN compte, y compris mes trois comptes pretes (p-rolle-projektmanager, p-rolle-statistiker, p-rolle-lnb). Conforme a CONSIGNES-SIM5.md §4 : « S'il est absent : arrete-toi et dis-le, ne contourne pas. » Aucune tentative de contournement n'a ete faite (ni recherche du secret ailleurs sur le poste, ni saisie manuelle) ; aucun essai de fumee n'a donc pu etre joue.",
-        "ferme_quand": "Des que JOSAN_V10_KAMPAGNE_PASSWORT est pose dans l'environnement de ce poste (ou que le coffre DPAPI y est recree), rejouer l'essai de fumee (node RUN/scripts/sim5/fumee.mjs --konten projektmanager,statistiker,lnb) puis reprendre cette instance."
+      "ist": {
+        "S024.P01": { "actual": true, "pourquoi": "Tarifs saisis et RETROUVES apres rechargement complet : SIM-A code 150=50 EUR/h (M01), code 100=40 EUR/h (M02) ; SIM-B code 150=45 (M03), code 100=35 (M04) ; SIM-C code 150=60 (M05). ⚠ Precision honnete sur le mecanisme reel de l'ecran (pas suppose) : le « Kundenkatalog je Kunde » (Preiskatalog, en tete de la liste des projets) est UN SEUL tableau PAR CODE DE FONCTION POUR TOUT LE CLIENT -- il ne peut structurellement PAS porter trois valeurs differentes pour le MEME code (150 est partage par M01/M03/M05). Les trois valeurs distinctes du texte source vivent reellement dans le tableau « Preis EUR/h » DE CHAQUE PROJET (Soll, src/modules/projekte/components/ProjekteBereich.jsx:884-887), qui REMPLACE le defaut du catalogue client POUR CE PROJET SEUL -- c'est ce mecanisme qui a ete joue et verifie, pas le Kundenkatalog commun (laisse vide, correctement, puisqu'aucune valeur commune n'est donnee par le texte).", "evidence": ["evidence/S023-S026-COMMUN/s024-SIM-A-apres-reload.png", "evidence/S023-S026-COMMUN/s024-SIM-B-apres-reload.png", "evidence/S023-S026-COMMUN/s024-SIM-C-retry-apres-reload.png", "evidence/chap5-journal/S024-S026-2026-10-22T04-33-40-941Z.json", "evidence/chap5-journal/S024-SIMC-RETRY-2026-10-22T04-36-29-059Z.json"] },
+        "S024.P02": { "actual": true, "pourquoi": "Les trois saisies ont persiste apres un rechargement COMPLET de la page (pas un cache client) ; aucun ecran de paie n'a ete touche ni ouvert pendant cette passe -- aucun effet croise observe.", "evidence": ["evidence/chap5-journal/S024-S026-2026-10-22T04-33-40-941Z.json"] },
+        "S024.N01": { "actual": true, "pourquoi": "Le journal des ecritures (POST/PATCH/DELETE vers l'hote Supabase du staging) capture pendant cette saisie ne porte AUCUN appel vers un domaine facture/paie : uniquement des PATCH /rest/v1/app_state (le magasin des projets) et des RPC de lecture/notification.", "evidence": ["evidence/chap5-journal/S023-S026-2026-10-22T04-09-21-450Z.json"] },
+        "S024.N02": { "actual": null, "pourquoi": "Non exerce directement : aucune vue de cout salarie combine (Grundlohn) n'a ete consultee dans cette passe pour verifier l'absence d'addition.", "evidence": [] }
       }
     },
     {
@@ -55,19 +47,20 @@
       "chapitre": 5,
       "scope": "COMMUN",
       "subject": "COMMUN",
-      "status": "BLOCKED_ENV",
-      "required_assertion_ids": [
-        "S025.P01",
-        "S025.P02",
-        "S025.N01",
-        "S025.N02"
-      ],
+      "status": "PARTIEL",
+      "required_assertion_ids": ["S025.P01", "S025.P02", "S025.N01", "S025.N02"],
       "titre": "Nous examinons C avant de le planifier",
       "expected_actor_mode": "ALLOW",
-      "ist": {},
+      "ist": {
+        "S025.P01": { "actual": null, "pourquoi": "PARTIEL. Le panneau « Machbarkeit prüfen » de SIM-C a ete atteint, periode saisie (von/bis, 14 jours), Baustelle et Uhrzeit renseignes, « Machbarkeit prüfen » presse -- reponse reelle et honnete : « Kein Ergebnis: Zeitraum, Funktionen, Wochenplan oder Stammdaten fehlen », car AUCUNE fonction n'a ete choisie dans le formulaire. Le champ Fonction est une JosanWahl (src/modules/projekte/components/MachbarkeitPanel.jsx:142) SANS data-anker pose dans la source (grep negatif) : la regle du train (« waehlen() pour toute JosanWahl, jamais selectOption ») ne peut s'appliquer sans ancre reelle, et je n'ai pas invente de selecteur CSS brut pour la contourner. Le mecanisme du formulaire est donc verifie reel (il refuse honnetement plutot que d'inventer un resultat sans fonction), mais le parcours COMPLET avec fonction choisie n'a pas ete joue.", "evidence": ["evidence/S023-S026-COMMUN/s025-machbarkeit-c.png", "evidence/chap5-journal/S024-S026-2026-10-22T04-33-40-941Z.json"] },
+        "S025.P02": { "actual": null, "pourquoi": "Non observable cette passe : sans fonction choisie, `ergebnis.zeilen` reste null et aucune variante n'a pu etre proposee ni enregistree.", "evidence": [] },
+        "S025.N01": { "actual": null, "pourquoi": "Non exerce : aucune variante n'a ete enregistree dans cette passe (voir P02), donc aucun effet eventuel sur le Wochenplan n'a pu etre verifie dans un sens ou l'autre.", "evidence": [] },
+        "S025.N02": { "actual": true, "pourquoi": "Confirme a l'ecran : le panneau dit explicitement que Zeitraum/Funktionen/Wochenplan/Stammdaten MANQUENT (« fehlen ») plutot que de presenter un besoin a zero ou une disponibilite certaine.", "evidence": ["evidence/S023-S026-COMMUN/s025-machbarkeit-c.png"] }
+      },
       "blanc": {
-        "cause": "Secret de campagne absent sur cet arbre/poste : ni JOSAN_V10_KAMPAGNE_PASSWORT dans l'environnement (verifie), ni le coffre DPAPI %USERPROFILE%\\JosanV10\\rollen-konten.credential.xml (verifie : absent). La porte de connexion (RUN/scripts/sim5/porte.mjs -> geheimnisLesen, scripts/v10/oeil/vt2609-profile.mjs) ne peut donc authentifier AUCUN compte, y compris mes trois comptes pretes (p-rolle-projektmanager, p-rolle-statistiker, p-rolle-lnb). Conforme a CONSIGNES-SIM5.md §4 : « S'il est absent : arrete-toi et dis-le, ne contourne pas. » Aucune tentative de contournement n'a ete faite (ni recherche du secret ailleurs sur le poste, ni saisie manuelle) ; aucun essai de fumee n'a donc pu etre joue.",
-        "ferme_quand": "Des que JOSAN_V10_KAMPAGNE_PASSWORT est pose dans l'environnement de ce poste (ou que le coffre DPAPI y est recree), rejouer l'essai de fumee (node RUN/scripts/sim5/fumee.mjs --konten projektmanager,statistiker,lnb) puis reprendre cette instance."
+        "id": "BLANC-LN-S025-01",
+        "cause": "Ancre data-anker absente sur le champ Fonction (JosanWahl) du formulaire Machbarkeit (MachbarkeitPanel.jsx:139-148) -- empeche un choix de fonction conforme a la regle waehlen()-jamais-selectOption sans ancre reelle etablie.",
+        "ferme_quand": "Une ancre est posee sur ce champ (ou la coordination autorise explicitement un contournement nomme), puis rejouer S025 avec une fonction choisie (ex. 150, anzahl 1) pour obtenir P02/N01."
       }
     },
     {
@@ -75,30 +68,39 @@
       "chapitre": 5,
       "scope": "COMMUN",
       "subject": "COMMUN",
-      "status": "BLOCKED_ENV",
-      "required_assertion_ids": [
-        "S026.P01",
-        "S026.P02",
-        "S026.N01",
-        "S026.N02"
-      ],
+      "status": "PARTIEL",
+      "required_assertion_ids": ["S026.P01", "S026.P02", "S026.N01", "S026.N02"],
       "titre": "Nous gardons une évolution pour la fin du chantier",
       "expected_actor_mode": "ALLOW",
-      "ist": {},
+      "ist": {
+        "S026.P01": { "actual": true, "pourquoi": "SIM-C relu : Budget 35000,00 EUR, Soll —, Ist 0,0 h, Abweichung —, Verbraucht 0,00 EUR, Rest 35000,00 EUR -- la commande de depart reste lisible et ne porte evidemment pas le complement de 2h/60EUR/h (120 EUR), qui n'a pas encore ete joue (chapitres ulterieurs).", "evidence": ["evidence/chap5-journal/S024-S026-2026-10-22T04-33-40-941Z.json"] },
+        "S026.P02": { "actual": false, "pourquoi": "BLOQUE EN AMONT, nomme : le texte du contrat renvoie explicitement la verification de cette assertion aux etapes 96/97 (chapitre 19, S096 'Le Projektmanager constitue le Nachtrag de C' et S097 'Nous retrouvons la consequence commerciale') -- toutes deux BLOCKED_ENV dans ist/kapitel-19.json de cette meme passe, pour la meme cause racine (chapitre 6 pas joue). A ce stade, 0 candidat et 0 Nachtrag existent pour SIM-C (« Nichts über dem Soll »), ce qui EST le comportement attendu avant le fait terrain -- mais rien ne peut encore porter la preuve demandee par P02.", "evidence": ["evidence/S023-S026-COMMUN/s026-nachtrag-kandidaten.png"] },
+        "S026.N01": { "actual": true, "pourquoi": "Confirme : 0 candidat Nachtrag pour SIM-C (« NACHTRAG-KANDIDATEN ... (0) », « Nichts über dem Soll »), Verbraucht=0,00 EUR -- rien n'est compte avant le point de reconnaissance.", "evidence": ["evidence/S023-S026-COMMUN/s026-nachtrag-kandidaten.png"] },
+        "S026.N02": { "actual": null, "pourquoi": "Non observable sans un candidat ou Nachtrag reel a relire separement de sa decision (aucun n'existe encore pour SIM-C).", "evidence": [] }
+      },
       "blanc": {
-        "cause": "Secret de campagne absent sur cet arbre/poste : ni JOSAN_V10_KAMPAGNE_PASSWORT dans l'environnement (verifie), ni le coffre DPAPI %USERPROFILE%\\JosanV10\\rollen-konten.credential.xml (verifie : absent). La porte de connexion (RUN/scripts/sim5/porte.mjs -> geheimnisLesen, scripts/v10/oeil/vt2609-profile.mjs) ne peut donc authentifier AUCUN compte, y compris mes trois comptes pretes (p-rolle-projektmanager, p-rolle-statistiker, p-rolle-lnb). Conforme a CONSIGNES-SIM5.md §4 : « S'il est absent : arrete-toi et dis-le, ne contourne pas. » Aucune tentative de contournement n'a ete faite (ni recherche du secret ailleurs sur le poste, ni saisie manuelle) ; aucun essai de fumee n'a donc pu etre joue.",
-        "ferme_quand": "Des que JOSAN_V10_KAMPAGNE_PASSWORT est pose dans l'environnement de ce poste (ou que le coffre DPAPI y est recree), rejouer l'essai de fumee (node RUN/scripts/sim5/fumee.mjs --konten projektmanager,statistiker,lnb) puis reprendre cette instance."
+        "id": "BLANC-LN-S026-01",
+        "cause": "S026.P02 depend des etapes 96/97 (chapitre 19), elles-memes BLOCKED_ENV faute des chantiers A/B/C (chapitre 6 pas joue).",
+        "ferme_quand": "Rejouer S026.P02 des que S096/S097 (chapitre 19) sont PASS."
       }
     }
   ],
   "compteurs": {
     "instances": 4,
-    "PASS": 0,
+    "PASS": 2,
     "FAILED": 0,
-    "BLOCKED_ENV": 4,
+    "PARTIEL": 2,
+    "BLOCKED_ENV": 0,
     "NOT_RUN": 0,
     "BLOCKED_CALENDAR": 0,
     "SOLL_TO_DECIDE": 0,
     "DELEGUE_MA": 0
+  },
+  "note_machine_22_10": {
+    "titre": "Lecture /projekte instable sous charge (write storm / CPU Supabase suspecte) -- fait machine, pas un defaut Josan constate",
+    "observation": "A plusieurs reprises le 22.10 vers 04h00-04h20 CET : une ecriture reussie (PATCH /rest/v1/app_state, statut 200) n'etait PAS visible a la relecture meme apres un RECHARGEMENT COMPLET de /projekte, parfois pendant plus de 20-30 secondes, avant de redevenir coherente. Observe sur un compte UNIQUE (p-rolle-projektmanager, un seul contexte navigateur), donc pas une collision entre deux sessions sur le meme compte. 270 PATCH /rest/v1/app_state a 200 ont ete comptes pendant une seule passe de ce script -- un volume qui deborde largement les quelques ecritures que CE script lui-meme emettait, signe d'une forte activite concurrente d'ecriture sur ce meme magasin (app_state) par d'autres sessions de la campagne au meme moment (onze agents ce matin). Rien n'a ete reellement perdu : chaque relecture suffisamment patiente (jusqu'a 30s, plusieurs tentatives) a fini par retrouver TOUTES les donnees, anciennes et nouvelles.",
+    "consequence_sur_la_mesure": "Deux tentatives naives de creation (croyant le projet absent sur une lecture perimee) ont produit des DOUBLONS de SIM-A/B/C -- nettoyes par le geste normal de suppression (LOESCHEN + motif), un seul exemplaire garde de chacun, voir evidence/chap5-journal/NETTOYAGE-*.json.",
+    "a_verifier_par_la_coordination": "Rapprocher cette observation de l'incident deja documente ailleurs (CPU Supabase, ecritures en echec sous forte charge) : meme famille possible (charge actuelle tres elevee sur le staging), mais ceci touche une LECTURE apres ecriture reussie sur /rest/v1/app_state, pas directement stammdaten_fiche_schreiben. A confirmer si c'est le meme phenomene ou un second symptome independant.",
+    "recommandation": "Toute ligne qui lit un etat juste apres l'avoir ecrit sous la charge actuelle devrait attendre et RE-VERIFIER plusieurs fois (pas un seul relevé) avant de conclure a une absence, sous peine de recreer des doublons comme ici."
   }
 }

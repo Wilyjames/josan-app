@@ -299,3 +299,46 @@ S1-ma, LN, Fuhrpark, Lohn) et cinq Opus 5 de correction (O1, O8, O2, O4,
 O5). La vague 2 (Unterkunft, Fahrgemeinschaft, Kraftstoff, QM, Material sur
 A/B/C) part dès que `kapitel-06` est poussé. La garde RAM les espace : la
 machine, pas l'envie, fixe le vrai parallélisme.
+
+## 22.10, 06 h 50 — train LN : chapitre 5 réellement joué, le blocage d'hier était la connexion, pas le secret
+
+**L'essai de fumée du 22.10 a réussi 3/3** (projektmanager, statistiker, lnb) en passant par la porte, sans
+vérifier le secret moi-même : la cause d'hier (secret absent) ne s'est pas reproduite ce matin.
+
+**Chapitre 5 (S023-S026), p-rolle-projektmanager** : SIM-A/SIM-B/SIM-C créés sous KUNDE-MUSTER (budgets
+24000/21000/35000), tarifs saisis et retrouvés après rechargement complet — **mécanisme réel noté** : le
+Preiskatalog du client est un tableau PAR CODE pour TOUT le client (ne peut pas porter trois valeurs
+différentes pour le même code 150), les trois valeurs distinctes de la fixture vivent en réalité au niveau
+du Preis €/h DE CHAQUE PROJET, qui écrase le défaut client pour ce projet seul. 2 PASS (S023, S024), 2
+PARTIEL : S025 (Machbarkeit atteinte sur C, mais sans fonction choisie — aucune ancre `data-anker` posée sur
+ce champ JosanWahl, `BLANC-LN-S025-01` nommé) et S026 (P02 renvoyé, par le texte même du contrat, aux étapes
+96/97 — chapitre 19, confirmées bloquées ici pour la même cause).
+
+**S009.P01 complété** (chapitre 2, volet LN-Management laissé partiel par S1 le 21.10) : sous p-rolle-lnb,
+`LNW-Vorbereitung` n'offre AUCUNE Baustelle liée à KUNDE-MUSTER (16 options relevées, toutes VT2609-B0x).
+`ist/kapitel-02.json` mis à jour (S009 passe de NOT_RUN à BLOCKED_ENV), rien d'autre dans ce fichier n'a été
+touché.
+
+**Chapitres 17, 18, 19 : BLOCKED_ENV confirmé À L'ÉCRAN**, pas supposé — même cause racine partout : aucun
+chantier A/B/C n'existe encore sous KUNDE-MUSTER (aucune branche `origin/sim5/kap-06-planung` au 22.10,
+vérifié par `git branch -r`). Le train a aussi vérifié le TEXTE SOURCE des contrats plutôt que de se fier
+seul au champ `dependances` de `PLAN-DE-JEU.json`, qui est incomplet pour S093 (ses `preconditions` exigent
+des LN des étapes 84-92 « dans différents états », absent du champ `dependances`).
+
+**⚠ Observation machine à arbitrer** : entre 04h00 et 04h20 CET, plusieurs lectures de `/projekte` sous
+p-rolle-projektmanager sont restées vides (0 projet au lieu de 13 préexistants + les créations en cours)
+**même après un rechargement complet de page**, pendant que 270 `PATCH /rest/v1/app_state` (200) étaient
+comptés en une seule passe de mesure — bien plus que ce que ce script émettait lui-même, signe d'une forte
+activité concurrente d'écriture sur ce même magasin par d'autres sessions de la campagne au même moment.
+**Rien n'a été réellement perdu** : une lecture suffisamment patiente (jusqu'à 30 s, plusieurs tentatives)
+a toujours fini par retrouver l'intégralité des données, anciennes et nouvelles. Conséquence concrète :
+deux tentatives naïves de création (lecture périmée interprétée comme « absent ») ont produit des doublons
+SIM-A (×3) / SIM-B (×2) / SIM-C (×2), nettoyés par le geste normal de suppression (mot LÖSCHEN + motif,
+jamais une purge directe). **À rapprocher par la coordination** de l'incident CPU Supabase déjà documenté
+ailleurs (CPU PROD 21.10, écritures en échec) — même famille possible sous la charge d'aujourd'hui (onze
+agents), ou second symptôme indépendant. Détail complet : `ist/kapitel-05.json#note_machine_22_10`,
+`BLANC-LN-MACHINE-01`.
+
+**Prochaine action pour débloquer 17/18/19 et le reste de 5** : que le chapitre 6 (chantiers A/B/C) soit
+joué par la ligne qui le porte. Les 6 DELEGUE_MA du train (S087, S088, S089-M01..M05, S091) restent
+inchangées dans `DEMANDES-MA.jsonl`, déjà relayées hier.

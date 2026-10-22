@@ -1,0 +1,25 @@
+{
+  "konto": "p-rolle-projektmanager",
+  "maison": {
+    "haus": true,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/projekte"
+  },
+  "build_servi": "index-DDW1eYaE.js",
+  "projets_avant": [],
+  "sim_deja_presents_avant": [],
+  "creations": [
+    {
+      "titel": "SIM-A",
+      "deja_present": false,
+      "refus_avant": null,
+      "refus_apres": null,
+      "trouve_apres": false
+    }
+  ],
+  "erreur_en_cours_de_route": "locator.waitFor: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"pm-projekt-anlegen\"]') to be visible\u001b[22m\n",
+  "stack": "locator.waitFor: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"pm-projekt-anlegen\"]') to be visible\u001b[22m\n\n    at creerProjet (C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-sim5-k-ln\\docs\\AUTOPILOT\\BUG-HUNTER-SOLL-IST\\SIM5-2026-10-21\\scripts\\sim5\\chap5-s023-s026.mjs:53:17)\n    at async main (C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-sim5-k-ln\\docs\\AUTOPILOT\\BUG-HUNTER-SOLL-IST\\SIM5-2026-10-21\\scripts\\sim5\\chap5-s023-s026.mjs:93:7)"
+}

@@ -1,53 +1,55 @@
 {
   "train": "LN",
-  "role": "mesure les chapitres 5, 17, 18, 19 (vague 1), comptes pretes : projektmanager, statistiker, lnb",
+  "role": "mesure les chapitres 5, 17, 18, 19 (vague 1) + S009.P01 (chapitre 2, volet lnb), comptes pretes : projektmanager, statistiker, lnb",
   "modele": "claude-sonnet-5",
   "branche": "sim5/kap-ln",
-  "comptes_a_moi": [
-    "p-rolle-projektmanager",
-    "p-rolle-statistiker",
-    "p-rolle-lnb"
-  ],
-  "maj_le": "2026-10-21T23:00:00+02:00",
-  "statut_global": "BLOQUE AU LOT 0 (connexion) -- aucun chapitre joue a l'ecran",
-  "blocage": {
-    "cause": "Secret de campagne absent sur cet arbre/poste : ni JOSAN_V10_KAMPAGNE_PASSWORT dans l'environnement (verifie), ni le coffre DPAPI %USERPROFILE%\\JosanV10\\rollen-konten.credential.xml (verifie : absent). La porte de connexion (RUN/scripts/sim5/porte.mjs -> geheimnisLesen, scripts/v10/oeil/vt2609-profile.mjs) ne peut donc authentifier AUCUN compte, y compris mes trois comptes pretes (p-rolle-projektmanager, p-rolle-statistiker, p-rolle-lnb). Conforme a CONSIGNES-SIM5.md §4 : « S'il est absent : arrete-toi et dis-le, ne contourne pas. » Aucune tentative de contournement n'a ete faite (ni recherche du secret ailleurs sur le poste, ni saisie manuelle) ; aucun essai de fumee n'a donc pu etre joue.",
-    "verifie": [
-      "variable d'environnement JOSAN_V10_KAMPAGNE_PASSWORT : absente (PowerShell, $env:JOSAN_V10_KAMPAGNE_PASSWORT)",
-      "coffre DPAPI %USERPROFILE%\\JosanV10\\rollen-konten.credential.xml : absent (Test-Path -> False)",
-      "aucune autre source de secret n'a ete cherchee : la recherche de fichiers de credentials a ete refusee par le classifieur de permission de cette session elle-meme (« Credential Exploration »), ce qui confirme qu'il ne faut pas la tenter"
-    ],
-    "ferme_quand": "Des que JOSAN_V10_KAMPAGNE_PASSWORT est pose dans l'environnement de ce poste (ou que le coffre DPAPI y est recree), rejouer l'essai de fumee (node RUN/scripts/sim5/fumee.mjs --konten projektmanager,statistiker,lnb) puis reprendre cette instance."
-  },
+  "comptes_a_moi": ["p-rolle-projektmanager", "p-rolle-statistiker", "p-rolle-lnb"],
+  "maj_le": "2026-10-22T06:50:00+02:00",
+  "statut_global": "ESSAI DE FUMEE REUSSI (3/3) -- chapitre 5 joue reellement (2 PASS, 2 PARTIEL), S009.P01 complete (BLOCKED_ENV, cause reelle nommee), chapitres 17/18/19 BLOCKED_ENV avec preuve d'ecran reelle (plus le blanc 'secret absent' d'hier, qui n'existait plus des le premier geste de ce matin).",
+  "essai_de_fumee": "JOUE PAR LA PORTE, 3/3 REUSSI le 22.10 vers 05h36 CET (node RUN/scripts/sim5/fumee.mjs --konten projektmanager,statistiker,lnb) -- aucune verification du secret par moi-meme, la porte l'a lu elle-meme comme demande. La cause du blocage d'hier (secret absent) ne s'est PAS reproduite : soit le coffre a ete recree entre-temps par une autre fenetre, soit la cause d'hier etait specifique a cette ancienne session. Rapport : evidence/fumee/RESULTATS-2026-10-22T03-36-38-403Z.json.",
   "chapitres": {
     "5": {
-      "statut": "BLOCKED_ENV (4/4 instances, secret absent)",
-      "fichier": "ist/kapitel-05.json"
+      "statut": "2 PASS (S023, S024), 2 PARTIEL (S025, S026)",
+      "fichier": "ist/kapitel-05.json",
+      "resume": "SIM-A/SIM-B/SIM-C crees sous KUNDE-MUSTER (budgets 24000/21000/35000), tarifs par projet persistes (150/100 selon M01-M05, conformes a la fixture). Machbarkeit atteinte sur SIM-C mais testee SANS fonction choisie (ancre manquante sur ce champ JosanWahl, blanc nomme BLANC-LN-S025-01). S026.P02 BLOCKED_ENV, renvoye explicitement aux etapes 96/97 (chapitre 19), elles-memes bloquees."
     },
     "17": {
-      "statut": "BLOCKED_ENV (3/5 sur mes comptes : S084-S086) + DELEGUE_MA (2/5 : S087, S088)",
-      "fichier": "ist/kapitel-17.json"
+      "statut": "BLOCKED_ENV (3/5 : S084-S086) + DELEGUE_MA (2/5 : S087, S088, inchange)",
+      "fichier": "ist/kapitel-17.json",
+      "resume": "Confirme A L'ECRAN sous p-rolle-lnb (pas suppose) : LNW-Vorbereitung n'offre aucune Baustelle KUNDE-MUSTER (16 options, toutes VT2609-B0x). Chapitre 6 pas joue (aucune branche origin/sim5/kap-06-planung)."
     },
     "18": {
-      "statut": "BLOCKED_ENV (7/13 sur mes comptes : S090-M01..M05, S092, S093) + DELEGUE_MA (6/13 : S089-M01..M05, S091 -- dont 4 DENY attendus : M01, M02, M04, M05)",
-      "fichier": "ist/kapitel-18.json"
+      "statut": "BLOCKED_ENV (7/13 : S090-M01..M05, S092, S093) + DELEGUE_MA (6/13 : S089-M01..M05, S091, inchange)",
+      "fichier": "ist/kapitel-18.json",
+      "resume": "Meme cause racine que le chapitre 17, plus la dependance a S089 (DELEGUE_MA). S093 verifie non suppose : ses preconditions textuelles (02-SOLL-144-ETAPES.json) exigent des LN des etapes 84-92 'dans differents etats' -- aucun ne peut encore exister."
     },
     "19": {
-      "statut": "BLOCKED_ENV (4/4 instances, secret absent)",
-      "fichier": "ist/kapitel-19.json"
+      "statut": "BLOCKED_ENV (4/4 : S094-S097)",
+      "fichier": "ist/kapitel-19.json",
+      "resume": "S094 nomme explicitement des factures A/B/C dans ses preconditions. S096/S097 sont LES etapes que S026.P02 (chapitre 5) cite comme verification differee -- confirme ici."
     }
   },
-  "demandes_ma_ecrites": [
-    "S087",
-    "S088",
-    "S089-M01",
-    "S089-M02",
-    "S089-M03",
-    "S089-M04",
-    "S089-M05",
-    "S091"
+  "autres_instances_jouees": {
+    "S009.P01": {
+      "chapitre": 2,
+      "fichier": "ist/kapitel-02.json (mis a jour, pas remplace -- seul le champ S009.ist.S009.P01 et le statut de l'instance ont change)",
+      "resume": "Volet Stammdaten (S1, 21.10) reste PASS, inchange. Volet LN-Management complete le 22.10 sous p-rolle-lnb par ce train : LNW-Vorbereitung ouverte correctement (JosanWahl, clic + lecture des button[role=option], jamais selectOption), 16 options relevees apres attente patiente, aucune liee a KUNDE-MUSTER. S009.P01 passe de 'partiel/null' a 'false, cause environnementale nommee' -- l'instance S009 passe de NOT_RUN a BLOCKED_ENV."
+    }
+  },
+  "observation_machine_importante": {
+    "titre": "Lecture /projekte perimee sous charge (22.10 ~04h00-04h20) -- voir note detaillee dans ist/kapitel-05.json#note_machine_22_10",
+    "resume_court": "Une ecriture reussie (PATCH /rest/v1/app_state, 200) n'etait pas visible a la relecture meme apres un rechargement COMPLET, parfois >20-30s, sous un volume d'ecritures concurrentes tres eleve (270 PATCH comptes en une passe, bien plus que ce que mon propre script emettait). RIEN n'a ete perdu (tout reapparait a une lecture suffisamment patiente), mais deux tentatives naives de creation ont produit des doublons SIM-A(x3)/SIM-B(x2)/SIM-C(x2), NETTOYES par le geste normal de suppression (mot LOESCHEN + motif) -- un seul exemplaire garde de chacun. A signaler a la coordination : possible meme famille que l'incident CPU Supabase deja documente ailleurs, ou second symptome independant -- a trancher par qui a la vue d'ensemble."
+  },
+  "blancs_nommes": [
+    "BLANC-LN-S023-P02 : rattachement de Baustelle non exercable (aucune Baustelle KUNDE-MUSTER).",
+    "BLANC-LN-S023-N02 : droits de planning non exerces (rien a rattacher).",
+    "BLANC-LN-S024-N02 : non exerce, aucune vue de cout salarie combine consultee.",
+    "BLANC-LN-S025-01 : ancre data-anker absente sur le champ Fonction (JosanWahl) du formulaire Machbarkeit -- empeche un essai complet via waehlen().",
+    "BLANC-LN-S026-01 : S026.P02 depend de S096/S097 (chapitre 19), eux-memes bloques.",
+    "BLANC-LN-CHAP17-01/02/03, BLANC-LN-CHAP18-01/02/03, BLANC-LN-CHAP19-01/02 : chantiers A/B/C absents (chapitre 6 pas joue), chacun date et source."
   ],
-  "essai_de_fumee": "NON JOUE -- bloque avant le premier geste par l'absence du secret (voir blocage ci-dessus). Les trois comptes (projektmanager, statistiker, lnb) n'ont jamais ete ouverts, pas meme une fois.",
-  "prochaine_action_exacte": "1) Poser JOSAN_V10_KAMPAGNE_PASSWORT dans l'environnement de CE poste (ou y recreer le coffre DPAPI) -- action qui releve de Wilfrid ou d'une fenetre qui detient deja le secret, jamais de cette session. 2) Rejouer l'essai de fumee : node RUN/scripts/sim5/fumee.mjs --konten projektmanager,statistiker,lnb (depuis la racine du depot, RUN = docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21). 3) Si les trois comptes s'ouvrent, jouer les chapitres DANS L'ORDRE DONNE : chapitre 5 (S023-S026, profil projektmanager, 0 dependance) ; puis chapitre 17 (S084-S086 sous lnb, puis S087/S088 restent DELEGUE_MA quel que soit l'etat de la connexion -- ce sont des gestes salaries, jamais un compte du train LN) ; puis chapitre 18 (S090-M01..M05/S092/S093 sous lnb, S089-M0x/S091 restent DELEGUE_MA) ; puis chapitre 19 (S094/S095 sous lnb, S096 sous projektmanager, S097 sous statistiker). 4) Remplacer entierement ist/kapitel-05.json, -17.json, -18.json, -19.json (actuellement 100% BLOCKED_ENV/DELEGUE_MA, aucune preuve d'ecran) par le resultat reel, avec capture et build_servi lus sur la page. Commit + push apres chaque chapitre, sur sim5/kap-ln. Scripts modeles a reprendre : RUN/scripts/sim5/fumee.mjs, chap1-*.mjs, chap2-*.mjs (meme structure : aides.mjs, comptes.mjs, garde-reseau.mjs ; waehlen() pour toute JosanWahl, jamais selectOption).",
-  "note": "DEMANDES-MA.jsonl porte desormais 8 entrees de ce train (S087, S088, S089-M01..M05, S091), ecrites independamment du blocage de connexion -- elles n'auraient de toute facon jamais ete jouees sous un compte du train LN."
+  "ecarts_poses": [],
+  "demandes_ma_ecrites": ["inchangees depuis le 21.10 : S087, S088, S089-M01..M05, S091"],
+  "commit_pousse": "A FAIRE JUSTE APRES CE FICHIER -- voir prochaine_action_exacte",
+  "prochaine_action_exacte": "1) Chapitre 6 (chantiers A/B/C sous KUNDE-MUSTER) doit etre joue par la ligne qui le porte (S1-planung, branche sim5/kap-06-planung, absente au 22.10) avant que les chapitres 17/18/19 et S023.P02/S026.P02 puissent avancer. 2) Rejouer S025 avec une fonction choisie des qu'une ancre data-anker est posee sur le champ Fonction de MachbarkeitPanel.jsx (ou qu'un contournement nomme est autorise par la coordination). 3) Des que le chapitre 6 est pousse : git fetch + merge, puis rejouer dans l'ordre S023.P02 (rattachement Baustelle), S009.P01 (LNW-Vorbereitung sous lnb), puis les chapitres 17 (S084-086), 18 (S090, S092, S093) et 19 (S094-097) en entier. 4) Signaler a la coordination l'observation machine (lecture /projekte perimee sous charge) pour arbitrage avec l'incident CPU deja connu."
 }

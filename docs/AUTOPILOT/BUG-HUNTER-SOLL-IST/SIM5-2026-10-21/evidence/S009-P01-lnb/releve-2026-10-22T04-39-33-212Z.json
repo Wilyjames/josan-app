@@ -1,0 +1,19 @@
+{
+  "konto": "p-rolle-lnb",
+  "maison": {
+    "haus": true,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/ln"
+  },
+  "build_servi": "index-DDW1eYaE.js",
+  "bouton_lnw_present": 1,
+  "lnw_schirm_present": 1,
+  "baustelle_select_present": 1,
+  "options_baustelle": [],
+  "kunde_muster_dans_les_options": false,
+  "leer_message": "Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.\nDie Vorbereitung deckt danach die ganze Akte ab, nicht nur diese Woche.",
+  "refus": null
+}

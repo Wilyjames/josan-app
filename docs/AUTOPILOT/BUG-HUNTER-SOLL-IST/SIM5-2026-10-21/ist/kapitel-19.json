@@ -1,99 +1,38 @@
 {
-  "schema": "sim5-kapitel-v1",
+  "schema": "sim5-kapitel-ist-v1",
   "run_id": "SIM5-2026-10-21",
   "chapitre": 19,
   "chapitre_title": "Nous rapprochons les factures et le Nachtrag de C",
   "ligne": "TRAIN-LN",
-  "mesure_le": "2026-10-21T23:00:00+02:00",
-  "build_servi": "NON OBSERVE -- aucune page du staging n'a ete chargee sous session authentifiee cette passe (voir resume)",
+  "mesure_le": "2026-10-22T06:46:00+02:00",
+  "build_servi": "index-DDW1eYaE.js",
   "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
-  "divergence_comptage_contrat": "Aucune : PLAN-DE-JEU.json donne exactement 4 instance(s) pour le chapitre 19, conforme au brief du train (compte verifie directement dans le fichier).",
-  "resume": "0 PASS, 4 BLOCKED_ENV, 0 DELEGUE_MA, 0 FAILED sur 4 instances. Train LN bloque au tout premier geste (connexion) : le secret de campagne JOSAN_V10_KAMPAGNE_PASSWORT est absent de ce poste/session (ni variable d'environnement, ni coffre DPAPI %USERPROFILE%\\JosanV10\\rollen-konten.credential.xml). CONSIGNES-SIM5.md §4 est explicite : « S'il est absent : arrete-toi et dis-le, ne contourne pas. » Aucun des comptes du train (p-rolle-projektmanager, p-rolle-statistiker, p-rolle-lnb) n'a donc pu etre ouvert, et aucune mesure BROWSER_STAGING n'a ete prise ce chapitre. Ce chapitre ne porte aucune instance a geste salarie.",
+  "divergence_comptage_contrat": "Aucune : PLAN-DE-JEU.json donne exactement 4 instance(s) pour le chapitre 19, conforme au brief du train.",
+  "resume": "0 PASS, 0 FAILED, 4 BLOCKED_ENV sur 4 instances. Le blocage d'hier (secret absent) n'existe plus. Les quatre instances exigent toutes, par leur texte source (preconditions du contrat, PLAN-DE-JEU.json#dependances etant vide ou incomplet -- verifie en lisant le contrat, pas suppose), les chantiers A/B/C sous KUNDE-MUSTER : S094 nomme explicitement « Factures A/B/C avec references sans ambiguite ». S096 (« Le Projektmanager constitue le Nachtrag de C ») et S097 (« Nous retrouvons la consequence commerciale ») sont precisement les etapes que S026.P02 (chapitre 5, ce meme train) cite comme point de verification differe -- confirme ici BLOCKED_ENV pour la meme cause racine. Aucune branche origin/sim5/kap-06-planung n'existe au 22.10 (verifie par git branch -r) : le chapitre 6 n'a pas ete joue par la ligne qui le porte.",
   "instances": [
     {
-      "id": "S094",
-      "chapitre": 19,
-      "scope": "COMMUN",
-      "subject": "COMMUN",
-      "status": "BLOCKED_ENV",
-      "required_assertion_ids": [
-        "S094.P01",
-        "S094.P02",
-        "S094.P03",
-        "S094.N01",
-        "S094.N02",
-        "S094.N03"
-      ],
-      "titre": "Le bureau apporte la facture connue",
-      "expected_actor_mode": "ALLOW",
-      "ist": {},
-      "blanc": {
-        "cause": "Secret de campagne absent sur cet arbre/poste : ni JOSAN_V10_KAMPAGNE_PASSWORT dans l'environnement (verifie), ni le coffre DPAPI %USERPROFILE%\\JosanV10\\rollen-konten.credential.xml (verifie : absent). La porte de connexion (RUN/scripts/sim5/porte.mjs -> geheimnisLesen, scripts/v10/oeil/vt2609-profile.mjs) ne peut donc authentifier AUCUN compte, y compris mes trois comptes pretes (p-rolle-projektmanager, p-rolle-statistiker, p-rolle-lnb). Conforme a CONSIGNES-SIM5.md §4 : « S'il est absent : arrete-toi et dis-le, ne contourne pas. » Aucune tentative de contournement n'a ete faite (ni recherche du secret ailleurs sur le poste, ni saisie manuelle) ; aucun essai de fumee n'a donc pu etre joue.",
-        "ferme_quand": "Des que JOSAN_V10_KAMPAGNE_PASSWORT est pose dans l'environnement de ce poste (ou que le coffre DPAPI y est recree), rejouer l'essai de fumee (node RUN/scripts/sim5/fumee.mjs --konten projektmanager,statistiker,lnb) puis reprendre cette instance."
-      }
+      "id": "S094", "chapitre": 19, "scope": "COMMUN", "subject": "COMMUN", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S094.P01", "S094.P02", "S094.P03", "S094.N01", "S094.N02", "S094.N03"],
+      "titre": "Le bureau apporte la facture connue", "expected_actor_mode": "ALLOW", "ist": {},
+      "blanc": { "id": "BLANC-LN-CHAP19-01", "cause": "Precondition du contrat (02-SOLL-144-ETAPES.json#S094.preconditions) : « Factures A/B/C avec references sans ambiguite et un cas d'affectation incorrecte reserve ». Aucun chantier A/B/C n'existe sur le staging (chapitre 6 pas joue, confirme par l'absence de origin/sim5/kap-06-planung et par la feuille Baustelle de LNW-Vorbereitung, vide de toute Baustelle KUNDE-MUSTER -- voir S009.P01).", "evidence": ["evidence/S009-P01-lnb/releve-2026-10-22T04-40-41-842Z.json"], "ferme_quand": "Des que le chapitre 6 a cree A/B/C et qu'au moins une facture leur est rattachee dans le registre charge." }
     },
     {
-      "id": "S095",
-      "chapitre": 19,
-      "scope": "COMMUN",
-      "subject": "COMMUN",
-      "status": "BLOCKED_ENV",
-      "required_assertion_ids": [
-        "S095.P01",
-        "S095.P02",
-        "S095.P03",
-        "S095.N01",
-        "S095.N02"
-      ],
-      "titre": "Nous confirmons puis corrigeons le rapprochement",
-      "expected_actor_mode": "ALLOW",
-      "ist": {},
-      "blanc": {
-        "cause": "Secret de campagne absent sur cet arbre/poste : ni JOSAN_V10_KAMPAGNE_PASSWORT dans l'environnement (verifie), ni le coffre DPAPI %USERPROFILE%\\JosanV10\\rollen-konten.credential.xml (verifie : absent). La porte de connexion (RUN/scripts/sim5/porte.mjs -> geheimnisLesen, scripts/v10/oeil/vt2609-profile.mjs) ne peut donc authentifier AUCUN compte, y compris mes trois comptes pretes (p-rolle-projektmanager, p-rolle-statistiker, p-rolle-lnb). Conforme a CONSIGNES-SIM5.md §4 : « S'il est absent : arrete-toi et dis-le, ne contourne pas. » Aucune tentative de contournement n'a ete faite (ni recherche du secret ailleurs sur le poste, ni saisie manuelle) ; aucun essai de fumee n'a donc pu etre joue.",
-        "ferme_quand": "Des que JOSAN_V10_KAMPAGNE_PASSWORT est pose dans l'environnement de ce poste (ou que le coffre DPAPI y est recree), rejouer l'essai de fumee (node RUN/scripts/sim5/fumee.mjs --konten projektmanager,statistiker,lnb) puis reprendre cette instance."
-      }
+      "id": "S095", "chapitre": 19, "scope": "COMMUN", "subject": "COMMUN", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S095.P01", "S095.P02", "S095.P03", "S095.N01", "S095.N02"],
+      "titre": "Nous confirmons puis corrigeons le rapprochement", "expected_actor_mode": "ALLOW", "ist": {},
+      "blanc": { "cause": "Suite directe de S094 (rapprochement d'une facture deja deposee/affectee) -- meme blocage racine, voir BLANC-LN-CHAP19-01.", "ferme_quand": "Des que S094 est PASS." }
     },
     {
-      "id": "S096",
-      "chapitre": 19,
-      "scope": "COMMUN",
-      "subject": "COMMUN",
-      "status": "BLOCKED_ENV",
-      "required_assertion_ids": [
-        "S096.P01",
-        "S096.P02",
-        "S096.P03",
-        "S096.N01",
-        "S096.N02"
-      ],
-      "titre": "Le Projektmanager constitue le Nachtrag de C",
-      "expected_actor_mode": "ALLOW",
-      "ist": {},
-      "blanc": {
-        "cause": "Secret de campagne absent sur cet arbre/poste : ni JOSAN_V10_KAMPAGNE_PASSWORT dans l'environnement (verifie), ni le coffre DPAPI %USERPROFILE%\\JosanV10\\rollen-konten.credential.xml (verifie : absent). La porte de connexion (RUN/scripts/sim5/porte.mjs -> geheimnisLesen, scripts/v10/oeil/vt2609-profile.mjs) ne peut donc authentifier AUCUN compte, y compris mes trois comptes pretes (p-rolle-projektmanager, p-rolle-statistiker, p-rolle-lnb). Conforme a CONSIGNES-SIM5.md §4 : « S'il est absent : arrete-toi et dis-le, ne contourne pas. » Aucune tentative de contournement n'a ete faite (ni recherche du secret ailleurs sur le poste, ni saisie manuelle) ; aucun essai de fumee n'a donc pu etre joue.",
-        "ferme_quand": "Des que JOSAN_V10_KAMPAGNE_PASSWORT est pose dans l'environnement de ce poste (ou que le coffre DPAPI y est recree), rejouer l'essai de fumee (node RUN/scripts/sim5/fumee.mjs --konten projektmanager,statistiker,lnb) puis reprendre cette instance."
-      }
+      "id": "S096", "chapitre": 19, "scope": "COMMUN", "subject": "COMMUN", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S096.P01", "S096.P02", "S096.P03", "S096.N01", "S096.N02"],
+      "titre": "Le Projektmanager constitue le Nachtrag de C", "expected_actor_mode": "ALLOW", "ist": {},
+      "blanc": { "id": "BLANC-LN-CHAP19-02", "cause": "C'est PRECISEMENT l'etape que S026.P02 (chapitre 5, ce meme train, ist/kapitel-05.json) cite comme verification differee : le Nachtrag de SIM-C (le complement de 2h a 60 EUR/h) ne peut etre constitue avant que le fait terrain correspondant ait ete joue (chapitres intermediaires, dont le chantier C lui-meme). Verifie a l'ecran le 22.10 : Nachtrag-Kandidaten de SIM-C = 0 (« Nichts über dem Soll »).", "evidence": ["evidence/S023-S026-COMMUN/s026-nachtrag-kandidaten.png"], "ferme_quand": "Des que le chapitre 6 et les chapitres intermediaires ont fait apparaitre un candidat ou permis un Nachtrag libre sur SIM-C." }
     },
     {
-      "id": "S097",
-      "chapitre": 19,
-      "scope": "COMMUN",
-      "subject": "COMMUN",
-      "status": "BLOCKED_ENV",
-      "required_assertion_ids": [
-        "S097.P01",
-        "S097.P02",
-        "S097.P03",
-        "S097.N01",
-        "S097.N02"
-      ],
-      "titre": "Nous retrouvons la conséquence commerciale",
-      "expected_actor_mode": "ALLOW",
-      "ist": {},
-      "blanc": {
-        "cause": "Secret de campagne absent sur cet arbre/poste : ni JOSAN_V10_KAMPAGNE_PASSWORT dans l'environnement (verifie), ni le coffre DPAPI %USERPROFILE%\\JosanV10\\rollen-konten.credential.xml (verifie : absent). La porte de connexion (RUN/scripts/sim5/porte.mjs -> geheimnisLesen, scripts/v10/oeil/vt2609-profile.mjs) ne peut donc authentifier AUCUN compte, y compris mes trois comptes pretes (p-rolle-projektmanager, p-rolle-statistiker, p-rolle-lnb). Conforme a CONSIGNES-SIM5.md §4 : « S'il est absent : arrete-toi et dis-le, ne contourne pas. » Aucune tentative de contournement n'a ete faite (ni recherche du secret ailleurs sur le poste, ni saisie manuelle) ; aucun essai de fumee n'a donc pu etre joue.",
-        "ferme_quand": "Des que JOSAN_V10_KAMPAGNE_PASSWORT est pose dans l'environnement de ce poste (ou que le coffre DPAPI y est recree), rejouer l'essai de fumee (node RUN/scripts/sim5/fumee.mjs --konten projektmanager,statistiker,lnb) puis reprendre cette instance."
-      }
+      "id": "S097", "chapitre": 19, "scope": "COMMUN", "subject": "COMMUN", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S097.P01", "S097.P02", "S097.P03", "S097.N01", "S097.N02"],
+      "titre": "Nous retrouvons la conséquence commerciale", "expected_actor_mode": "ALLOW", "ist": {},
+      "blanc": { "cause": "Suite directe de S096 (lire la consequence commerciale d'un Nachtrag qui n'existe pas encore) -- meme blocage racine, voir BLANC-LN-CHAP19-02.", "ferme_quand": "Des que S096 est PASS." }
     }
   ],
   "compteurs": {

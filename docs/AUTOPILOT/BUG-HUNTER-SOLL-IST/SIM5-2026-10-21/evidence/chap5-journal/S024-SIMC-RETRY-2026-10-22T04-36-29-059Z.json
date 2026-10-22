@@ -1,0 +1,12 @@
+{
+  "trouve": 1,
+  "idx": 2,
+  "releve_immediat": {
+    "soll": "8",
+    "preis": "60"
+  },
+  "releve_apres_reload": {
+    "soll": "8",
+    "preis": "60"
+  }
+}

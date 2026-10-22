@@ -1,0 +1,65 @@
+{
+  "konto": "p-rolle-projektmanager",
+  "par_projet": {
+    "SIM-A": {
+      "trouve": 1,
+      "titre_ouvert": "SIM-A",
+      "releve_avant": {
+        "150 SA": {
+          "idx": -1
+        },
+        "100 SI": {
+          "idx": -1
+        }
+      },
+      "releve_apres_reload": {}
+    },
+    "SIM-B": {
+      "trouve": 1,
+      "titre_ouvert": "SIM-B",
+      "releve_avant": {
+        "150 SA": {
+          "idx": -1
+        },
+        "100 SI": {
+          "idx": -1
+        }
+      },
+      "releve_apres_reload": {}
+    },
+    "SIM-C": {
+      "trouve": 1,
+      "titre_ouvert": "SIM-C",
+      "releve_avant": {
+        "150 SA": {
+          "idx": -1
+        }
+      },
+      "releve_apres_reload": {},
+      "budget_meta_s026": "BUDGET\n35000,00 €\nSOLL\n—\nIST\n0,0 h\nABWEICHUNG\n—\nVERBRAUCHT\n0,00 €\nREST\n35000,00 €",
+      "nachtrag_kandidaten_titre": "NACHTRAG-KANDIDATEN — DIE MASCHINE ERKENNT, DER MENSCH ENTSCHEIDET (0)",
+      "nachtrag_rien_au_dessus_du_soll": 1,
+      "machbarkeit_formulaire_present": 1,
+      "fonction_select_present": 1,
+      "machbarkeit_simulation_presente": 1,
+      "machbarkeit_stand_texte": "Simulation — es wird nichts geschrieben.\nGelesen am: 06:29",
+      "machbarkeit_tableau_present": 0,
+      "machbarkeit_pas_de_resultat_texte": "Kein Ergebnis: Zeitraum, Funktionen, Wochenplan oder Stammdaten fehlen — ohne sie lässt sich nichts gegenüberstellen."
+    }
+  },
+  "maison": {
+    "haus": true,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/projekte"
+  },
+  "nb_projets_base": 16,
+  "sim_presents_base": [
+    "📁SIM-AKUNDE-MUSTER0 % Budget0,00 €0 Schichten · 0",
+    "📁SIM-BKUNDE-MUSTER0 % Budget0,00 €0 Schichten · 0",
+    "📁SIM-CKUNDE-MUSTER0 % Budget0,00 €0 Schichten · 0"
+  ],
+  "refus_lu_fin": null
+}

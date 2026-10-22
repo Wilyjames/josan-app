@@ -1,0 +1,40 @@
+{
+  "konto": "p-rolle-projektmanager",
+  "maison": {
+    "haus": true,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/projekte"
+  },
+  "build_servi": "index-DDW1eYaE.js",
+  "projets_avant": [],
+  "sim_deja_presents_avant": [],
+  "creations": [
+    {
+      "titel": "SIM-A",
+      "deja_present": false,
+      "refus_avant": null,
+      "refus_apres": null,
+      "trouve_avant_reload": true,
+      "nb_projets_avant_ce_geste": 0,
+      "nb_projets_apres_reload": 0,
+      "trouve_apres_reload": false
+    },
+    {
+      "titel": "SIM-B",
+      "deja_present": true
+    },
+    {
+      "titel": "SIM-C",
+      "deja_present": false,
+      "refus_avant": null,
+      "refus_apres": null,
+      "trouve_avant_reload": false,
+      "nb_projets_avant_ce_geste": 16,
+      "nb_projets_apres_reload": 0,
+      "trouve_apres_reload": false
+    }
+  ]
+}

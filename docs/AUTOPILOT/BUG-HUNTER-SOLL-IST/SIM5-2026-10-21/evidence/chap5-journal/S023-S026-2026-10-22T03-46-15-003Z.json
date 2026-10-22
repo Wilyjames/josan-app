@@ -1,0 +1,31 @@
+{
+  "konto": "p-rolle-projektmanager",
+  "maison": {
+    "haus": true,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/projekte"
+  },
+  "build_servi": "index-DDW1eYaE.js",
+  "projets_avant": [
+    "📁VT2609-B01 FrankfurtDB InfraGO · RB Mitte0 % Budget0,00 €39 Schichten · 340,6 hBudget45000,00 €Soll5,0 hIst340,6 hAbweichung+335,6 h0 % · Rest: 45000,00 €",
+    "📁VT2609-B02 MannheimDB InfraGO · RB Südwest0 % Budget0,00 €37 Schichten · 331,6 hBudget38000,00 €Soll222,0 hIst331,6 hAbweichung+109,6 h0 % · Rest: 38000,00 €",
+    "📁VT2609-B03 KarlsruheAVG Karlsruhe0 % Budget0,00 €35 Schichten · 305,2 hBudget32000,00 €Soll—Ist305,2 hAbweichung—0 % · Rest: 32000,00 €",
+    "📁VT2609-B04 SaarbrückenSaarbahn GmbH0 % Budget0,00 €36 Schichten · 356,1 hBudget29000,00 €Soll5,0 hIst356,1 hAbweichung+351,1 h0 % · Rest: 29000,00 €",
+    "📁VT2609-B05 DarmstadtHEAG mobilo0 % Budget0,00 €26 Schichten · 227,2 hBudget26000,00 €Soll—Ist227,2 hAbweichung—0 % · Rest: 26000,00 €",
+    "📁VT2609-B06 NürnbergDB InfraGO · RB Süd0 % Budget0,00 €35 Schichten · 307,6 hBudget41000,00 €Soll—Ist307,6 hAbweichung—0 % · Rest: 41000,00 €",
+    "📁VT2609-B07 KaiserslauternDB InfraGO · RB Südwest0 % Budget0,00 €23 Schichten · 195,2 hBudget19000,00 €Soll—Ist195,2 hAbweichung—0 % · Rest: 19000,00 €",
+    "📁BE-PM Massnahme 0917070430BE-PM Kunde 0917070430📋 BE-PM-09170704307,8 % Budget✎ (von Hand korrigiert)✓ 1500,00 € genehmigt2000,00 €0 Schichten · 40,0 hBudget25500,00 €Soll10,0 hIst40,0 hAbweichung+30,0 h8 % · Rest: 23500,00 €Rahmen: 25500,00 € (24000,00 € + 1500,00 € genehmigte Nachträge)",
+    "📁BE-PM Massnahme 0917070430BE-PM Kunde 0917070430📋 BE-PM-091707043010 % Budget✎ (von Hand korrigiert)2000,00 €0 Schichten · 40,0 hBudget20000,00 €Soll—Ist40,0 hAbweichung—10 % · Rest: 18000,00 €",
+    "📁BE-PM Massnahme 0917091532BE-PM Kunde 0917091532📋 BE-PM-09170915327,8 % Budget✎ (von Hand korrigiert)✓ 1500,00 € genehmigt2000,00 €0 Schichten · 40,0 hBudget25500,00 €Soll10,0 hIst40,0 hAbweichung+30,0 h8 % · Rest: 23500,00 €Rahmen: 25500,00 € (24000,00 € + 1500,00 € genehmigte Nachträge)",
+    "📁BE-PM Massnahme 0917100639BE-PM Kunde 0917100639📋 BE-PM-09171006397,8 % Budget✎ (von Hand korrigiert)⚖ 1 Nachtrag offen✓ 1500,00 € genehmigt2000,00 €0 Schichten · 40,0 hBudget25500,00 €Soll10,0 hIst40,0 hAbweichung+30,0 h8 % · Rest: 23500,00 €Rahmen: 25500,00 € (24000,00 € + 1500,00 € genehmigte Nachträge)",
+    "📁VT2609-BE-TL3 MaßnahmeDB InfraGOKein Budget gesetzt⚖ 1 Nachtrag offen0,00 €0 Schichten · 0,0 hBudget—Soll—Ist0,0 hAbweichung—",
+    "📁BE-PM KundenprojektFwd📋 BE-PM-KUNDEKein Budget gesetzt0,00 €0 Schichten · 0,0 hBudget—Soll—Ist0,0 hAbweichung—"
+  ],
+  "sim_deja_presents_avant": [],
+  "creations": [],
+  "erreur_en_cours_de_route": "locator.fill: Error: strict mode violation: locator('[data-anker=\"pm-projekt-anlegen\"]').locator('label').filter({ hasText: 'Kunde' }).locator('input') resolved to 2 elements:\n    1) <input value=\"\" class=\"inp\" list=\"pj-kunden\"/> aka getByRole('combobox', { name: 'Kunde', exact: true })\n    2) <input value=\"\" class=\"inp\" type=\"number\"/> aka getByRole('spinbutton', { name: 'Budget (€, vom Kunden)' })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"pm-projekt-anlegen\"]').locator('label').filter({ hasText: 'Kunde' }).locator('input')\u001b[22m\n",
+  "stack": "locator.fill: Error: strict mode violation: locator('[data-anker=\"pm-projekt-anlegen\"]').locator('label').filter({ hasText: 'Kunde' }).locator('input') resolved to 2 elements:\n    1) <input value=\"\" class=\"inp\" list=\"pj-kunden\"/> aka getByRole('combobox', { name: 'Kunde', exact: true })\n    2) <input value=\"\" class=\"inp\" type=\"number\"/> aka getByRole('spinbutton', { name: 'Budget (€, vom Kunden)' })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"pm-projekt-anlegen\"]').locator('label').filter({ hasText: 'Kunde' }).locator('input')\u001b[22m\n\n    at creerProjet (C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-sim5-k-ln\\docs\\AUTOPILOT\\BUG-HUNTER-SOLL-IST\\SIM5-2026-10-21\\scripts\\sim5\\chap5-s023-s026.mjs:55:73)\n    at async main (C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-sim5-k-ln\\docs\\AUTOPILOT\\BUG-HUNTER-SOLL-IST\\SIM5-2026-10-21\\scripts\\sim5\\chap5-s023-s026.mjs:93:7)"
+}

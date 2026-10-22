@@ -1,0 +1,38 @@
+{
+  "konto": "p-rolle-lnb",
+  "maison": {
+    "haus": true,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/ln"
+  },
+  "build_servi": "index-DDW1eYaE.js",
+  "bouton_lnw_present": 1,
+  "lnw_schirm_present": 1,
+  "baustelle_select_present": 1,
+  "feuille_presente": 1,
+  "options_baustelle": [
+    "— Baustelle wählen —✓",
+    "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 19.10.26",
+    "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 19.10.26",
+    "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 20.10.26",
+    "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 20.10.26",
+    "VT2609-B03 Karlsruhe · AVG Karlsruhe · 20.10.26",
+    "VT2609-B04 Saarbrücken · Saarbahn GmbH · 20.10.26",
+    "VT2609-B05 Darmstadt · HEAG mobilo · 20.10.26",
+    "VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 20.10.26",
+    "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 20.10.26",
+    "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 21.10.26",
+    "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 21.10.26",
+    "VT2609-B03 Karlsruhe · AVG Karlsruhe · 21.10.26",
+    "VT2609-B04 Saarbrücken · Saarbahn GmbH · 21.10.26",
+    "VT2609-B05 Darmstadt · HEAG mobilo · 21.10.26",
+    "VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 21.10.26"
+  ],
+  "feuille_texte_vide": null,
+  "kunde_muster_dans_les_options": false,
+  "leer_message": "Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.\nDie Vorbereitung deckt danach die ganze Akte ab, nicht nur diese Woche.",
+  "refus": null
+}

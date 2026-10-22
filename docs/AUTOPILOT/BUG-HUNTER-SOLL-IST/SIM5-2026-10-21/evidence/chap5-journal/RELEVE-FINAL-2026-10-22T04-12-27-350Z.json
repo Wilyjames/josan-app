@@ -1,0 +1,42 @@
+{
+  "maison": {
+    "haus": true,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/projekte"
+  },
+  "nb_projets": 20,
+  "sim_presents": [
+    "📁SIM-AKUNDE-MUSTER0 % Budget0,00 €0 Schichten · 0,0 hBudget24000,00 €Soll—Ist0,0 hAbweichung—0 % · Rest: 24000,00 €",
+    "📁SIM-BKUNDE-MUSTER0 % Budget0,00 €0 Schichten · 0,0 hBudget21000,00 €Soll—Ist0,0 hAbweichung—0 % · Rest: 21000,00 €",
+    "📁SIM-AKUNDE-MUSTER0 % Budget0,00 €0 Schichten · 0,0 hBudget24000,00 €Soll—Ist0,0 hAbweichung—0 % · Rest: 24000,00 €",
+    "📁SIM-CKUNDE-MUSTER0 % Budget0,00 €0 Schichten · 0,0 hBudget35000,00 €Soll—Ist0,0 hAbweichung—0 % · Rest: 35000,00 €",
+    "📁SIM-AKUNDE-MUSTER0 % Budget0,00 €0 Schichten · 0,0 hBudget24000,00 €Soll—Ist0,0 hAbweichung—0 % · Rest: 24000,00 €",
+    "📁SIM-BKUNDE-MUSTER0 % Budget0,00 €0 Schichten · 0,0 hBudget21000,00 €Soll—Ist0,0 hAbweichung—0 % · Rest: 21000,00 €",
+    "📁SIM-CKUNDE-MUSTER0 % Budget0,00 €0 Schichten · 0,0 hBudget35000,00 €Soll—Ist0,0 hAbweichung—0 % · Rest: 35000,00 €"
+  ],
+  "titres": [
+    "VT",
+    "VT",
+    "VT",
+    "VT",
+    "VT",
+    "VT",
+    "VT",
+    "BE-PM Massnahme ",
+    "BE-PM Massnahme ",
+    "BE-PM Massnahme ",
+    "BE-PM Massnahme ",
+    "VT",
+    "BE-PM KundenprojektFwd📋 BE-PM-KUNDEKein Budget gesetzt",
+    "SIM-AKUNDE-MUSTER",
+    "SIM-BKUNDE-MUSTER",
+    "SIM-AKUNDE-MUSTER",
+    "SIM-CKUNDE-MUSTER",
+    "SIM-AKUNDE-MUSTER",
+    "SIM-BKUNDE-MUSTER",
+    "SIM-CKUNDE-MUSTER"
+  ]
+}

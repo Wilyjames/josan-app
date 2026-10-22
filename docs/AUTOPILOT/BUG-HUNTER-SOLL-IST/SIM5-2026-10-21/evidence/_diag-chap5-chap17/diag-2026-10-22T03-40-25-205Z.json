@@ -1,0 +1,17 @@
+{
+  "projektmanager": {
+    "konto": "p-rolle-projektmanager",
+    "build_servi": "index-DDW1eYaE.js",
+    "projets": [],
+    "titre_visible": 0,
+    "pm_projekt_anlegen_bouton_present": 0,
+    "texte_page": "JOSAN\nCOCKPIT\nWIRD GELADEN\n⚠ STAGING · TEST"
+  },
+  "lnb": {
+    "konto": "p-rolle-lnb",
+    "build_servi": "index-DDW1eYaE.js",
+    "ln_schirm_present": 0,
+    "bouton_lnw_present": 0,
+    "texte_page": "JOSAN\nCOCKPIT\nWIRD GELADEN\n⚠ STAGING · TEST"
+  }
+}

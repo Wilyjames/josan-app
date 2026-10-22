@@ -1,0 +1,51 @@
+{
+  "projektmanager": {
+    "konto": "p-rolle-projektmanager",
+    "maison": {
+      "haus": true,
+      "profilwahl": false,
+      "tiles": 0,
+      "formular": false,
+      "laedt": false,
+      "pfad": "/projekte"
+    },
+    "build_servi": "index-DDW1eYaE.js",
+    "projets": [
+      "📁VT2609-B01 FrankfurtDB InfraGO · RB Mitte0 % Budget0,00 €39 Schichten · 340,6 hBudget45000,00 €Soll5,0 hIst340,6 hAbweichung+335,6 h0 % · Rest: 45000,00 €",
+      "📁VT2609-B02 MannheimDB InfraGO · RB Südwest0 % Budget0,00 €37 Schichten · 331,6 hBudget38000,00 €Soll222,0 hIst331,6 hAbweichung+109,6 h0 % · Rest: 38000,00 €",
+      "📁VT2609-B03 KarlsruheAVG Karlsruhe0 % Budget0,00 €35 Schichten · 305,2 hBudget32000,00 €Soll—Ist305,2 hAbweichung—0 % · Rest: 32000,00 €",
+      "📁VT2609-B04 SaarbrückenSaarbahn GmbH0 % Budget0,00 €36 Schichten · 356,1 hBudget29000,00 €Soll5,0 hIst356,1 hAbweichung+351,1 h0 % · Rest: 29000,00 €",
+      "📁VT2609-B05 DarmstadtHEAG mobilo0 % Budget0,00 €26 Schichten · 227,2 hBudget26000,00 €Soll—Ist227,2 hAbweichung—0 % · Rest: 26000,00 €",
+      "📁VT2609-B06 NürnbergDB InfraGO · RB Süd0 % Budget0,00 €35 Schichten · 307,6 hBudget41000,00 €Soll—Ist307,6 hAbweichung—0 % · Rest: 41000,00 €",
+      "📁VT2609-B07 KaiserslauternDB InfraGO · RB Südwest0 % Budget0,00 €23 Schichten · 195,2 hBudget19000,00 €Soll—Ist195,2 hAbweichung—0 % · Rest: 19000,00 €",
+      "📁BE-PM Massnahme 0917070430BE-PM Kunde 0917070430📋 BE-PM-09170704307,8 % Budget✎ (von Hand korrigiert)✓ 1500,00 € genehmigt2000,00 €0 Schichten · 40,0 hBudget25500,00 €Soll10,0 hIst40,0 hAbweichung+30,0 h8 % · Rest: 23500,00 €Rahmen: 25500,00 € (24000,00 € + 1500,00 € genehmigte Nachträge)",
+      "📁BE-PM Massnahme 0917070430BE-PM Kunde 0917070430📋 BE-PM-091707043010 % Budget✎ (von Hand korrigiert)2000,00 €0 Schichten · 40,0 hBudget20000,00 €Soll—Ist40,0 hAbweichung—10 % · Rest: 18000,00 €",
+      "📁BE-PM Massnahme 0917091532BE-PM Kunde 0917091532📋 BE-PM-09170915327,8 % Budget✎ (von Hand korrigiert)✓ 1500,00 € genehmigt2000,00 €0 Schichten · 40,0 hBudget25500,00 €Soll10,0 hIst40,0 hAbweichung+30,0 h8 % · Rest: 23500,00 €Rahmen: 25500,00 € (24000,00 € + 1500,00 € genehmigte Nachträge)",
+      "📁BE-PM Massnahme 0917100639BE-PM Kunde 0917100639📋 BE-PM-09171006397,8 % Budget✎ (von Hand korrigiert)⚖ 1 Nachtrag offen✓ 1500,00 € genehmigt2000,00 €0 Schichten · 40,0 hBudget25500,00 €Soll10,0 hIst40,0 hAbweichung+30,0 h8 % · Rest: 23500,00 €Rahmen: 25500,00 € (24000,00 € + 1500,00 € genehmigte Nachträge)",
+      "📁VT2609-BE-TL3 MaßnahmeDB InfraGOKein Budget gesetzt⚖ 1 Nachtrag offen0,00 €0 Schichten · 0,0 hBudget—Soll—Ist0,0 hAbweichung—",
+      "📁BE-PM KundenprojektFwd📋 BE-PM-KUNDEKein Budget gesetzt0,00 €0 Schichten · 0,0 hBudget—Soll—Ist0,0 hAbweichung—"
+    ],
+    "titre_visible": 0,
+    "pm_projekt_anlegen_bouton_present": 0,
+    "texte_page": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nSTATISTIK\n›\n▾\nRentabilität je Baustelle\nPLANUNG\n120\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\n120\nDatencenter\nKOMMUNIKATION\n1\n›\n▾\nMitteilungen\n1\nMEINE AUFGABEN\n›\n▾\nMeine Aufgaben\nPROJEKTMANAGEMENT\n›\n▾\nProjekte & Nachträge\nQUALITÄT\n›\n▾\nAbweichungen & Maßnahmen\nPROTOKOLL\n›\n▾\nDokumentation\nTEAM\n›\n▾\nMein Konto\nShowroom\n☑\nNach Nutzung ordnen\nnicht gemessen\n🌙\n100 %\n🔑\nStandard\n▾\nAbmelden\nProjekte & Nachträge\n24\n🔎\n🌙\nDeutsch\n▾\n🔑\nPROJEKTMANAGEMENT\n›\nProjekte & Nachträge\n☆\n🔗\nLink kopieren\n📁\nPROJEKTE & NACHTRÄGE (13)\n➕ Neues Projekt\nJedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet.\n📁\nVT2609-B01 Frankfurt\nDB InfraGO · RB Mitte\n0 % Budget\n0,00 €\n39 Schichten · 340,6 h\nBUDGET\n45000,00 €\nSOLL\n5,0 h\nIST\n340,6 h\nABWEICHUNG\n+335,6 h\n0 % · Rest: 45000,00 €\n📁\nVT2609-B02 Mannheim\nDB InfraGO · RB Südwest\n0 % Budget\n0,00 €\n37 Schichten · 331,6 h\nBUDGET\n38000,00 €\nSOLL\n222,0 h\nIST\n331,6 h\nABWEICHUNG\n+109,6 h\n0 % · Rest: 38000,00 €\n📁\nVT2609-B03 Karlsruhe\nAVG Karlsruhe\n0 % Budget\n0,00 €\n35 Schichten · 305,2 h\nBUDGET\n32000,00 €\nSOLL\n—\nIST\n305,2 h\nABWEICHUNG\n—\n0 % · Rest: 32000,00 €\n📁\nVT2609-B04 Saarbrücken\nSaarbahn GmbH\n0 % Budget\n0,00 €\n36 Schichten · 356,"
+  },
+  "lnb": {
+    "konto": "p-rolle-lnb",
+    "maison": {
+      "haus": true,
+      "profilwahl": false,
+      "tiles": 0,
+      "formular": false,
+      "laedt": false,
+      "pfad": "/ln"
+    },
+    "build_servi": "index-DDW1eYaE.js",
+    "ln_schirm_present": 3,
+    "bouton_lnw_present": 1,
+    "lnw_schirm_present": 1,
+    "baustelle_select_present": 1,
+    "options": [],
+    "leer_message": "Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.\nDie Vorbereitung deckt danach die ganze Akte ab, nicht nur diese Woche.",
+    "texte_page": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nPLANUNG\n131\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\n120\nDatencenter\nLeistungsnachweise\n11\nKOMMUNIKATION\n›\n▾\nMitteilungen\nMEINE AUFGABEN\n›\n▾\nMeine Aufgaben\nVERWALTUNG\n›\n▾\nSpeicher\nQUALITÄT\n›\n▾\nAbweichungen & Maßnahmen\nPROTOKOLL\n›\n▾\nDokumentation\nTEAM\n›\n▾\nMein Konto\nShowroom\n☑\nNach Nutzung ordnen\nnicht gemessen\n🌙\n100 %\n🔑\nStandard\n▾\nAbmelden\nLeistungsnachweise\n‹\nKW 43 · 19.10-25.10.26\n▾\n›\n25\n🔎\n🌙\nDeutsch\n▾\n🔑\nPLANUNG\n›\nLeistungsnachweise\n›\nKW 43\n☆\n🔗\nLink kopieren\nJOSAN DENKT MIT\n+8\n🧭\nKOMPASS\n📥\nLeistungsnachweis ohne Zuordnung\nkl:05.10-11.10.26|0#0\nWarum?\nErledigen\nSpäter\n🧭\nKOMPASS\n📥\nLeistungsnachweis ohne Zuordnung\nVT2609-B05 Darmstadt\nWarum?\nErledigen\nSpäter\n🧭\nKOMPASS\n📥\nLeistungsnachweis ohne Zuordnung\nkl:05.10-11.10.26|17#2\nWarum?\nErledigen\nSpäter\n🚨 15 Schicht(en) OHNE Leistungsnachweis — solange nicht bearbeitet, warnt es auch beim Mitarbeiter (Sakra/BÜP).\n→ Ohne LN (Zeitraum)\n🚨 144 Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.\n21.09-27.09.26 · 28.09-04.10.26 · 05.10-11.10.26 · 12.10-18.10.26\n🎯\nWOMIT ANFANGEN\nNicht alles gleich dringend: was am meisten Geld blockiert, am längsten liegt oder schon abgelehnt wurde, steht oben. Die Reihenfolge nennt ihre Gründe.\nGEARBEITET, ABER VON KEINEM LN GEDECKT\nEine Schätzung aus den geleisteten Stunden — nie ein gesicherter Erlös. Sie sagt, wo nachzuhaken sich"
+  }
+}

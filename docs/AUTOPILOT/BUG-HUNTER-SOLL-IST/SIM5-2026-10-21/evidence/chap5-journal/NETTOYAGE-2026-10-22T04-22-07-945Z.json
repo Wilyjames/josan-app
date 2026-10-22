@@ -1,0 +1,60 @@
+{
+  "actions": [
+    {
+      "titel": "SIM-A",
+      "tour": 0,
+      "reste": 3,
+      "supprime": true
+    },
+    {
+      "titel": "SIM-A",
+      "tour": 1,
+      "reste": 2,
+      "supprime": true
+    },
+    {
+      "titel": "SIM-A",
+      "tour": 2,
+      "reste": 1,
+      "supprime": false
+    },
+    {
+      "titel": "SIM-B",
+      "tour": 0,
+      "reste": 2,
+      "supprime": true
+    },
+    {
+      "titel": "SIM-B",
+      "tour": 1,
+      "reste": 1,
+      "supprime": false
+    },
+    {
+      "titel": "SIM-C",
+      "tour": 0,
+      "reste": 2,
+      "supprime": true
+    },
+    {
+      "titel": "SIM-C",
+      "tour": 1,
+      "reste": 1,
+      "supprime": false
+    }
+  ],
+  "maison": {
+    "haus": true,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/projekte"
+  },
+  "liste_finale_nb": 16,
+  "sim_finale": [
+    "📁SIM-AKUNDE-MUSTER0 % Budget0,00 €0 Schichten · 0,0 hBudget",
+    "📁SIM-BKUNDE-MUSTER0 % Budget0,00 €0 Schichten · 0,0 hBudget",
+    "📁SIM-CKUNDE-MUSTER0 % Budget0,00 €0 Schichten · 0,0 hBudget"
+  ]
+}
