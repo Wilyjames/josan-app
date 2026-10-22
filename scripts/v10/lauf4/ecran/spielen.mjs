@@ -349,7 +349,7 @@ export class Spieler {
     // chemin d'arrivée : l'écran courant suffit, et son volet s'ouvre ensuite.
     if (!ziel.pfad) return { ok: true, grund: `${ziel.p5 || "cet écran"} est présent sur chaque écran : aucune arrivée` };
     await schreibungenAbwarten(e.page, { timeoutMs: 90000 });
-    return navigieren(e.page, ziel.pfad, { haltenMs: this.haltenMs });
+    return navigieren(e.page, ziel.pfad, { haltenMs: this.haltenMs, trocken: this.trocken });
   }
 
   /** La cause d'un rouge, relue dans la page (session, écran, couche, objet). */

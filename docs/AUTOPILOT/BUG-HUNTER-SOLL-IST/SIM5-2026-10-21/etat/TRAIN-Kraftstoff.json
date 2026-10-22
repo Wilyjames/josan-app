@@ -6,7 +6,7 @@
   "comptes_a_moi": [
     "p-rolle-kraftstoff"
   ],
-  "maj_le": "2026-10-22T18:39:00Z (reel)",
+  "maj_le": "2026-10-22T19:18:00Z (reel)",
   "statut_global": "EN ATTENTE DE 'Fahrgemeinschaft : creneau rendu' dans COORDINATION.md (relais sans horloge, 7 lignes devant moi : S1-planung, S1-ma, Lohn, LN+Statistik, Material, Fuhrpark, Fahrgemeinschaft). Ma propre tentative du creneau 9 (18h34-18h35 UTC) a echoue en BLOCKED_ENV avant build_servi -- rendue et corrigee comme hors tour. Script kap15-creneau9-passe-unique.mjs pret, inchange, a relancer UNE SEULE fois quand mon tour reel arrive.",
   "pose_du_debut_de_passe": [
     "git fetch origin && git checkout sim5/kap-15-kraftstoff",
@@ -153,5 +153,14 @@
     "constat": "Les heures de creneaux ('22h40', '00h00'...) etaient en avance d'environ deux heures sur l'heure reelle, de facon non constante -- l'ORDRE des lignes reste juste, les heures non. Le relais est desormais SANS HORLOGE : chaque ligne ouvre SEULEMENT quand la precedente a ecrit '<ligne> : creneau rendu' au journal. Ordre redemarre depuis S1-planung : S1-planung -> S1-ma -> Lohn -> LN+Statistik -> Material -> Fuhrpark -> Fahrgemeinschaft -> KRAFTSTOFF -> Unterkunft -> QM -> S1-bureau.",
     "erreur_que_j_ai_commise_et_corrigee": "Ma tentative de connexion (18h34-18h35 UTC, BLOCKED_ENV) a ete faite et son 'creneau rendu' poste AVANT que les 7 lignes qui me precedent dans ce nouvel ordre (S1-planung..Fahrgemeinschaft) n'aient rendu le leur -- j'etais hors tour, meme si l'echec (avant toute page atteinte) a rendu une collision reelle improbable. Note corrective postee dans COORDINATION.md (18h39 UTC), RIEN efface (regle d'append-only).",
     "regle_desormais_appliquee": "N'OUVRIR qu'apres avoir lu explicitement 'Fahrgemeinschaft : creneau rendu' dans COORDINATION.md -- pas avant, pas sur une estimation d'heure. Une ligne qui ne rend pas sous 40 minutes REELLES est declaree sautee par le coordinateur (pas par moi) -- je n'anticipe pas ce sautage non plus, j'attends que le coordinateur l'ecrive."
+  },
+  "position_relais_verifiee_19h18": {
+    "verifie_sur": "sim5/kampagne (59a1a0f5c) + lecture DIRECTE des branches sim5/kap-14-material, sim5/kap-11-fuhrpark, sim5/kap-13-fahrgemeinschaft (meme methode que Lohn pour S1-ma).",
+    "constat": "Lohn (18h39) et LN+Statistik (18h55) ont rendu. Material (devant moi) n'a PAS rendu -- sa branche kap-14-material est STALE (arretee a l'entree '22h10' d'avant STAGING PRET, n'a meme pas fusionne le signal du relais sans horloge) : semble inactive/bloquee, pas encore ouverte sur ce tour. Fuhrpark attend explicitement Material (commit ed79ee8f6). Fahrgemeinschaft a fait la MEME erreur que moi (ouverture anticipee sur l'ancien tableau d'heures, build_servi confirme correct mais ecran Fahrgemeinschaft en echec, BLANC-TRAINFG-creneau8-001), s'est corrigee et attend maintenant explicitement Material PUIS Fuhrpark avant de rendre son propre creneau.",
+    "consequence": "Mon tour reste a une distance INCONNUE (Material peut agir, ou le coordinateur peut le declarer saute apres 40 min reelles sans reponse -- ce n'est pas a moi de le forcer). Je continue a attendre 'Fahrgemeinschaft : creneau rendu' sans rien anticiper, comme annonce."
+  },
+  "ajout_A17_coordinateur_19h17": {
+    "verifie_sur": "message relaye (coordinateur cloud, relance 5 min, 19h17) -- pas encore retrouve textuellement sur sim5/kampagne a cette heure, mais coherent avec ECRANS-MANQUANTS.md (A17 : paie au centime, couts au Statistiker) cite dans la repartition 20h45 (deja fusionnee).",
+    "tache": "Verifier a l'ecran : le Tankgeld (montant freigegeben) apparait-il bien dans le cout total de la Baustelle releve par le Statistiker ? Code deja repere (LeitstandBericht.jsx:92, Kpi 'Baustellen (mit Schicht)' = euro(summe.baustellen.freigegeben)) -- la capture du tour 'Bericht' (deja prevue dans mon script, phase 3) suffira a verifier cela a l'ecran, aucune modification de script necessaire."
   }
 }

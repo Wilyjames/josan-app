@@ -96,7 +96,28 @@ describe("LAUF 4 · K9 · le joueur de l'écran sur une doublure", () => {
     const r = await spieler.geste(GESTE);
     expect(r.grund).toBe("");
     expect(r.statut).toBe("PASS");
-    expect(browser.journal.filter((j) => j.tat === "click").map((j) => [j.konto, j.anker])).toEqual([["p-vt2609-m03", "bestaetigung.ja"]]);
+    // 22.10.2026 · SIM5, BLANC-S1-chap3-001 — LES DEUX `ma-tab-plan` SONT LE
+    // CORRECTIF, VU D'ICI. La coque du salarié ne suit pas l'adresse : ses
+    // onglets sont commutés par l'état de React (App.jsx:19978). Avant ce
+    // lot, `navigieren` poussait `ma/plan` dans l'historique, ne cliquait
+    // RIEN, et rendait pourtant un succès : le geste se jouait sur l'écran
+    // d'accueil. Ce banc comptait alors UN seul clic — et ce compte-là était
+    // le portrait fidèle du faux vert que S1 a mesuré (quinze lectures
+    // perdues derrière lui).
+    //
+    // LA LISTE N'EST PAS RELÂCHÉE : elle reste exacte, chaque clic avec son
+    // compte, et elle épingle toujours que le seul geste qui AGIT est
+    // `bestaetigung.ja`. Elle dit maintenant la vérité au lieu de la version
+    // muette. Le second `ma-tab-plan` est la relecture sous le compte du
+    // lecteur ; dans l'app il n'aurait pas lieu, puisque la barre y marque
+    // son onglet ouvert (`className={tab===id?"on":""}`) et qu'un onglet déjà
+    // actif ne se re-clique pas — la scène de la doublure, elle, ne marque
+    // aucun actif, donc l'arrivée s'y garantit par le clic.
+    expect(browser.journal.filter((j) => j.tat === "click").map((j) => [j.konto, j.anker])).toEqual([
+      ["p-vt2609-m03", "ma-tab-plan"],
+      ["p-vt2609-m03", "bestaetigung.ja"],
+      ["p-vt2609-m03", "ma-tab-plan"],
+    ]);
     expect(r.gelesen.map((x) => x.konto)).toEqual(["p-vt2609-m03", "p-rolle-einsatzleiter"]);
     expect(browser.kontexte.map((c) => c.konto)).toEqual(["p-vt2609-m03", "p-rolle-einsatzleiter"]);
     const z = beweisZeile(GESTE, r);
