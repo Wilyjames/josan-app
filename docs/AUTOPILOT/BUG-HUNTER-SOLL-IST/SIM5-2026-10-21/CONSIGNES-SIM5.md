@@ -269,6 +269,38 @@ origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
 
 ## 0 bis. Les décisions de Wilfrid, déjà tranchées
 
+**22.10, 07 h 30 — trois décisions de la coordination (délégation de
+Wilfrid), sur trois faits que les lignes ont rendus ce matin.**
+
+1. **Le calendrier est celui de la fixture, figé : personne ne le
+   choisit.** `paket/03-FIXTURE-5-MA.json#calendar` : semaine financière du
+   **lundi 2 au vendredi 6 novembre 2026 (KW45)**, missions A/B/C de 08:00 à
+   16:30 ; semaine des absences à partir du lundi 9 novembre (congé de M03 le
+   10, maladie de M04 le 11) ; clôture mensuelle possible à partir du
+   30 novembre ; la piste DAY-A/B/C du jour T0 (21.10) est un point de
+   contrôle À PART. Les chantiers posés ce matin sur la KW48 (23-29.11) l'ont
+   été à tort : ils compteraient en trop dans les totaux de novembre. S1-planung
+   les repose sur la KW45, du lundi au vendredi, et retire les jours KW48
+   qu'elle a créés (objets du jeu, retrait motivé et noté). Les affectations de
+   véhicules du train Fuhrpark (02.11, 03.11, 04-05.11) étaient déjà justes.
+2. **Le catalogue global des fonctions se règle sur la fixture.** Le train
+   Lohn a prouvé à l'écran que le staging porte +1,20 € pour 150 SA et +0 €
+   pour 100 SI ; la fixture dit « global 150 SA +2 EUR et 100 SI +1 EUR ;
+   M05 surcharge individuelle 150 SA +3 EUR ». C'est une donnée du monde de
+   jeu, pas un défaut de Josan : S1-planung la règle sous `p-rolle-master`
+   dans Stammdaten → Kombinationen, en NOTANT les anciennes valeurs (+1,20 et
+   +0) pour pouvoir les rendre, puis le train Lohn rejoue S008.
+3. **Octobre 2026 est clos sur le staging, reste d'une campagne antérieure.**
+   On s'en sert AVANT d'y toucher : S1-bureau mesure d'abord X04 CLOSED MONTH
+   dessus (une écriture dans le mois clos doit être refusée avec son motif, la
+   lecture doit rester possible), puis remesure S010 en lisant le toast sur
+   `[data-testid="toast"]`. **Si et seulement si** le refus vient du mois
+   clos, S1-bureau rouvre octobre par le geste de l'application, avec le motif
+   « reste d'une campagne antérieure, la simulation SIM5 joue en temps réel le
+   22.10 — décision de la coordination », et rejoue S010, S013, S017, S019,
+   S020. Si le refus est un refus de droit, on ne touche à AUCUN droit : la
+   mesure est poussée et la coordination tranche.
+
 **22.10, 07 h — `SOLL-TO-DECIDE-S010-DROIT-01` tranché par la coordination
 selon la recommandation d'O4** (délégation de Wilfrid : « si il y a quelque
 chose tu décides selon ton vorschlag »). **Aucun droit ne bouge** : créer un
