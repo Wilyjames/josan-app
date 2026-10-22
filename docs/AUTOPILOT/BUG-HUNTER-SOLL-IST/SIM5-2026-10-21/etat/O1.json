@@ -759,6 +759,7 @@
   ],
   "total_fichiers_de_bancs_des_quatre_passes": 682,
   "ce_que_ces_quatre_fenetres_ne_couvrent_PAS": "Les bancs joues UN PAR UN entre et avant ces passes (mes propres bancs rouges puis verts, les sept voisins les plus exposes joues a la main, netzsperre.test.js, les rejeux apres correction). La fenetre SANS SERRURE n'est donc pas la somme des quatre : elle va du debut de cette session de travail a 20:57:55 UTC, instant ou le premier balayage AVEC serrure a demarre (bd1sohge1). Le plus ancien temoin horodate que je puisse produire pour le debut est 2026-10-22 11:38:42 UTC (creation du repertoire de session) ; je ne peux pas dater plus precisement le premier banc joue, et je ne le devine pas.",
-  "depuis": "Plus un seul balayage sans la serrure."
+  "depuis": "Plus un seul balayage sans la serrure.",
+  "verdict_de_la_principale": "22.10 21:03 UTC, relaye par le coordinateur cloud : « La principale a verifie toute la soiree : rien ecrit en production. » C'est LEUR verification, pas la mienne : je ne l'ai pas refaite et je n'ai aucun moyen de la refaire (aucun compte staging, aucun navigateur, jamais la production). Je la consigne avec sa source plutot que de l'ecrire comme un fait que j'aurais etabli. Ce qui reste vrai de mon cote, et ne depend d'aucune verification : j'ai joue 682 fichiers de bancs sans la serrure, et il n'y en aura plus un seul."
  }
 }
