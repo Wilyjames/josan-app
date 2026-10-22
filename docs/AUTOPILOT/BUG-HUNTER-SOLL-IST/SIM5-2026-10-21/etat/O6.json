@@ -3,10 +3,10 @@
  "ligne": "O6",
  "role": "correction (Opus 5) — les moyens",
  "branche": "sim5/korrektur-o6",
- "base": "origin/sim5/integration 5f45ba445 (fondue en fast-forward ; ABW-FUHRPARK-03 y etait deja integre)",
+ "base": "origin/sim5/integration 2a2f9c407 (fondue, merge 43206c6ca)",
  "tete_au_depart": "a4e90f89b",
  "commit_de_la_correction": "0c0729ded (ABW-FUHRPARK-02)",
- "ecrit_le": "2026-10-22T20:45:00+02:00",
+ "ecrit_le": "2026-10-22T21:05:00+02:00",
  "statut": "LOT X16-LANG TRAITE ; geste ③ DST TRAITE ; ABW-FUHRPARK-01 CORRIGE (536eb7bf8) ; ABW-FUHRPARK-02 CORRIGE (0c0729ded) ; LA FAMILLE DATENCENTER + DATEIEN CORRIGEE sur ordre explicite de Wilfrid, ce qui leve le point 7 des decisions du coordinateur de 14 h 45 pour ces cinq fonds seulement ; ABW-FUHRPARK-03 CORRIGE DANS MON PERIMETRE (la regle + la porte du depot papier) — la lecture d'ecran App.jsx:20415 est a O1, UNE ligne, routee : SANS ELLE L'ECART RESTE ENTIER. ROUGE PREEXISTANT R08/A15 CORRIGE dans le perimetre d'O3 (autorisation de la coordination au titre de §9, O3 inactive depuis 5 h) : l'instrument, pas la regle. TERMINE, pas de veille.",
  "perimetre_fichiers": [
   "src/modules/material/",
@@ -106,7 +106,7 @@
    "pourquoi_pas_ferme": "recouvrir cette regle depuis mon module serait contourner une garde, pas la corriger. Route vers O1 par defaut, en le disant ; la coordination tranche a qui appartient ce fichier."
   }
  ],
- "prochaine_action": "Aucune de mon cote. A O3 ou a qui reprend einsatzsteuerung : les deux fenetres de 900 (S34:283, waisenzeile:203) restent NON MESUREES par ma sonde — vertes aujourd'hui, je ne les declare pas saines. Pour ABW-FUHRPARK-03, O1 doit toujours changer src/legacy/App.jsx:20415 (une ligne).",
+ "prochaine_action": "Rapporter le resultat du rejeu de src/__tests__ (497 bancs) des qu'il rend, puis le Gate Sweep. Pour ABW-FUHRPARK-03, O1 doit toujours changer src/legacy/App.jsx:20415 (une ligne). Les deux fenetres de 900 d'einsatzsteuerung (S34:283, waisenzeile:203) restent NON MESUREES.",
  "ou_je_pousse": "sim5/korrektur-o6 uniquement",
  "geste_3_dst": {
   "abw": "ABW-X18-DST-01",
@@ -352,5 +352,29 @@
   "effets_de_bord": "AUCUN. Le seul fichier modifie de l'arbre est le banc. App.jsx n'a pas ete ouvert en ecriture.",
   "fix": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/ROUGE-R08-A15-FENETRE-FIXE.md",
   "verdict": "ROUGE CORRIGE — l'instrument, pas la regle. App.jsx jamais touche."
+ },
+ "lot_rouge_i2_e3_nurlesenstop": {
+  "rouge": "src/__tests__/i2-das-kabel-in-app-jsx-e3-f1-w7.test.js > « I2 · E3 — LNView recoit `nurLesen` : les SEPT ecritures de Klassisch sont fermees », l.82",
+  "mesure_avant": "1 echec / 21 verts, sur la base 2a2f9c407",
+  "mesure_apres": "22/22 vert",
+  "les_trois_pistes_annoncees_sont_toutes_ecartees": [
+   "PAS une fenetre fixe : NU n'est pas une fenetre, c'est TOUT App.jsx debarrasse de ses commentaires. Aucune borne a depasser.",
+   "PAS un litteral deplace : les assertions VOISINES de la meme clause passent toutes — <LNView … nurLesen>, const lesegrund=(r)=>klassischNurLesen(, et les SEPT noms d'ecriture (setRec, waErhalten, setStatus, pruefen, ablehnen, anmahnen, setFlag). La region est bien lue.",
+   "PAS une ecriture rouverte : prouve par le diff branche par branche, voir ci-dessous. RIEN n'a ete route vers O1 parce qu'il n'y avait rien a y router."
+  ],
+  "cause": "L'implementation a ete REECRITE, et plus strictement. nurLesenStop n'a change qu'UNE fois en 40 revisions d'App.jsx. AVANT (48b23802f) : `if(!nurLesen)return false;toast(tt(lesegrund(r)),\"warn\");return true;`. APRES (340597edc, « X04, geste B : un Nachweis d'un mois clos ne bouge plus (LNView…) ») : `if(nurLesen){toast(tt(lesegrund(r)),\"warn\");return true;}` PUIS un SECOND refus (zentralesMonatsUrteil, motif toaste en \"err\", return true), puis return false. La branche lecture seule est IDENTIQUE au comportement pres — meme toast, meme motif, meme arret. La condition a ete inversee uniquement pour faire place au second garde. RIEN N'A ETE PERDU, UN REFUS A ETE AJOUTE.",
+  "commit_qui_a_fait_basculer": "340597edc. IL N'EST PAS EN FAUTE et ne doit pas etre defait : son garde EST la regle X04 geste B. L'assertion epinglait la redaction du jour de sa propre ecriture.",
+  "le_banc_portait_deja_la_doctrine": "En tete de ce banc, l.40-41 : « Le texte sans ses commentaires : un banc qui casse quand on documente apprend a ne plus documenter. » Meme lecon d'un cran plus loin : un banc qui casse quand on REFACTORE apprend a ne plus refactorer.",
+  "correctif": "korpusVon(kopf) lit le corps de la fonction jusqu'a SON accolade fermante, par equilibre, SUR NU (donc deja sans commentaires). Puis quatre mesures de la REGLE : il juge bien nurLesen ; il toaste SON motif (toast(tt(lesegrund(r)),\"warn\")) ; il ARRETE l'ecriture (return true) ; et le motif part AVANT le dernier return false qui laisse passer, donc il ne peut pas redevenir muet. 43 lignes ajoutees, 2 remplacees. Ce banc ne porte AUCUNE citation LAUF-4 (verifie). App.jsx JAMAIS ouvert en ecriture.",
+  "preuve_que_la_clause_MORD": "Sonde de mutation en memoire, sans jamais ecrire dans App.jsx : le code reel est ACCEPTE ; sont REFUSEES une version muette (arrete sans dire pourquoi), une version bavarde mais inoffensive (toaste puis laisse ecrire), une version ou le motif part APRES le laisser-passer, et une version qui recopie le motif a la main au lieu de lesegrund(). ET LA COMPARAISON QUI TRANCHE : l'ancienne regex n'exigeait PAS return true — elle s'arretait au toast. Une implementation qui aurait toaste puis laisse l'ecriture passer serait passee au vert. La clause est donc STRICTEMENT PLUS FORTE, pas affaiblie.",
+  "aucun_vert_perdu": "le banc du rouge : 1 fichier / 22 tests vert (etait 1 rouge / 21). LE REJEU DE src/__tests__ EN ENTIER (497 bancs) ETAIT ENCORE EN COURS A L'HEURE DE CE COMMIT — son resultat sera rapporte des qu'il rend, et ce champ corrige si besoin. Je ne le declare pas vert avant de l'avoir lu.",
+  "gate_sweep": "NON REJOUE pour ce lot a l'heure de ce commit (la grande suite occupait la machine) — a jouer avec le resultat du rejeu.",
+  "effets_de_bord": "src/diagnose/seiten-abdeckung.json reecrit par un banc de la grande suite : REMIS A HEAD et nomme. Un seul fichier de source modifie (le banc).",
+  "ce_qui_reste_nomme": [
+   "C'est la DEUXIEME fois que je touche un banc (apres A15). Les deux fois la regle n'avait pas bouge et l'instrument mesurait mal ; les deux fois aucune assertion n'a ete affaiblie — ici elle a ete RESSERREE, avec la sonde de mutation pour le prouver. Si la coordination veut une autre lecture, le diff est d'un seul fichier.",
+   "Le motif du mois clos (\"err\") n'est PAS garde par cette clause. Il est neuf (340597edc) et c'est la regle X04 geste B, pas I2/E3 : je ne l'ai pas ajoute ici pour ne pas elargir une clause qui n'est pas la sienne. A qui tient X04 de le garder chez lui, s'il ne l'est pas deja."
+  ],
+  "fix": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/ROUGE-I2-E3-NURLESENSTOP.md",
+  "verdict": "ROUGE CORRIGE — l'instrument, pas la regle. Aucune des trois pistes annoncees n'etait la bonne. App.jsx jamais touche, rien a router vers O1."
  }
 }
