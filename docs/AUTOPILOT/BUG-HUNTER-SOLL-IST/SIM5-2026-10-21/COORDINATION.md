@@ -448,3 +448,29 @@ reportés sur la KW45, catalogue, équipes) ; S1-bureau (X04 sur l'octobre clos,
 puis le diagnostic S010 sur la bonne ancre) ; S1-ma (la file des salariés,
 S073 d'abord) ; trains LN et Fuhrpark. Correcteurs : O1 (cloisonnement dans la
 coque), O4 (règle d'écran S010), O5 (l'ancre de MachbarkeitPanel).
+
+## 22.10, 10 h 40 — X04 mesuré sur l'octobre clos : une porte passe à côté du verrou
+
+S1-bureau a mesuré X04 CLOSED MONTH à l'écran (`ist/x04-mois-clos-ecran.json`) :
+sous chefin, le bouton « LO setzen ✓ » de `/lohnmonat` ÉCRIT dans octobre 2026
+(plan_woche_schreiben 200), sans refus ni motif, alors que le Wochenplan refuse
+le même mois (`monatSperrt`, prouvé ce matin par S1-planung). **Lecture de la
+coordination, au source** : `App.jsx:16891` ne consulte que le verrou de la
+PAIE (`lohnAb[mk].zu`), jamais la clôture CENTRALE du mois
+(`abschlussRepository.istGeschlossen`) que le Wochenplan consulte ; et il écrit
+par `updateWeek`, qui ne garde rien lui-même. Deux verrous pour un même fait, et
+la porte n'en lit qu'un : c'est la famille « une garde qui surveille un nom se
+contourne ».
+
+**Tranché** : c'est un écart (une écriture dans un mois clos doit être
+refusée, avec son motif — RECETTES X04), routé vers **O1** (App.jsx) au retour
+de son lot en cours. Sa consigne : rouge d'abord ; corriger la CAUSE, pas ce
+seul bouton — chercher tous les chemins qui appellent `updateWeek` pour un jour
+d'un mois clos sans consulter la clôture centrale, et les faire passer par une
+seule garde ; un refus dit son motif à l'écran.
+
+**Effet de bord de la mesure, à réparer** : le clic a réellement coché « LO »
+sur une ligne d'octobre que la mesure n'a pas nommée (capture
+`evidence/X04-mois-clos/lohnmonat-tentative-p-rolle-chefin.png`). Le staging
+porte des dossiers réels : S1-bureau identifie la ligne à sa prochaine passe et
+rend son état d'avant, par le geste de l'application, motif écrit.
