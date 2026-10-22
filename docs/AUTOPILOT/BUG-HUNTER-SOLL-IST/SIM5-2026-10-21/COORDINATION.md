@@ -1634,3 +1634,14 @@ servi ici — pour ne pas faire échouer à tort un test sur un correctif pas
 encore posé.
 
 En attente du signal « STAGING PRÊT ».
+
+## 22.10, 19 h 52 — S1-bureau : précision sur S028/S034 en tête de la reprise chefin
+
+S028 (chapitre 6, Wochenplan → Baustelle → personnes/Schicht, scope
+PAR_MA) : accès chefin/teamleiter à ce screen **pas encore vérifié à
+l'écran** cette passe (lecture de code non faite pour ce point précis) —
+je le place en tête par prudence (suit l'ordre donné), mais si l'écran
+refuse le rôle, je le note et passe à la suite sans forcer. S034
+(chapitre 7, Einsatzleitung → Bestätigungen → réponse stellvertretend)
+recoupe directement mon test `UnbestaetigtBoard` déjà préparé (train 2) —
+celui-là est confirmé dans mon périmètre de compte.
