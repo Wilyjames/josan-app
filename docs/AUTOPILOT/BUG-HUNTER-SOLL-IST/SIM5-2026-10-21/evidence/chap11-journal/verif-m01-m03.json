@@ -1,0 +1,57 @@
+{
+  "build_servi": "index-DDW1eYaE.js",
+  "journal": [
+    {
+      "etape": "build_servi",
+      "detail": "index-DDW1eYaE.js",
+      "t": "2026-10-22T13:16:28.193Z"
+    },
+    {
+      "etape": "_texte_page_fzzuord",
+      "detail": "JOSAN\nCOCKPIT\nWIRD GELADEN\n⚠ STAGING · TEST",
+      "t": "2026-10-22T13:18:31.950Z"
+    },
+    {
+      "etape": "SIM5-VA",
+      "detail": {
+        "erreur": "carte introuvable"
+      },
+      "t": "2026-10-22T13:18:31.959Z"
+    },
+    {
+      "etape": "SIM5-VB",
+      "detail": {
+        "erreur": "carte introuvable"
+      },
+      "t": "2026-10-22T13:18:31.962Z"
+    },
+    {
+      "etape": "SIM5-VC",
+      "detail": {
+        "erreur": "carte introuvable"
+      },
+      "t": "2026-10-22T13:18:31.965Z"
+    },
+    {
+      "etape": "SIM5-VA-protokoll",
+      "detail": {
+        "erreur": "carte introuvable"
+      },
+      "t": "2026-10-22T13:20:35.496Z"
+    },
+    {
+      "etape": "SIM5-VB-protokoll",
+      "detail": {
+        "erreur": "carte introuvable"
+      },
+      "t": "2026-10-22T13:20:35.500Z"
+    },
+    {
+      "etape": "SIM5-VC-protokoll",
+      "detail": {
+        "erreur": "carte introuvable"
+      },
+      "t": "2026-10-22T13:20:35.503Z"
+    }
+  ]
+}

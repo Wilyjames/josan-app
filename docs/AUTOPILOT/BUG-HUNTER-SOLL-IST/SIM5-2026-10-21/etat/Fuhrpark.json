@@ -5,8 +5,9 @@
   "modele": "claude-sonnet-5",
   "branche": "sim5/kap-11-fuhrpark",
   "comptes": ["p-rolle-fuhrpark"],
-  "maj_le": "2026-10-22T11:00:00+02:00",
+  "maj_le": "2026-10-22T15:20:00+02:00",
   "reprise": "Session reprenant une passe de la nuit coupée par la limite de dépense AVANT tout rendu : le travail à l'écran (chap11-explore/outils/s052..s057.mjs, journaux evidence/chap11-journal/*) existait déjà dans le worktree mais rien n'avait été poussé, ni ist/kapitel-11.json ni etat/Fuhrpark.json écrits. Repris depuis zéro sur ces journaux : fusionné origin/sim5/kampagne (3 commits neufs, fusion propre), relu CONSIGNES-SIM5.md en entier + COORDINATION.md (dernière entrée : onze agents ce matin, Fuhrpark = un des six Sonnet 5 de mesure) + PLAN-DE-JEU.json/ATTENDUS-PAR-INSTANCE.json filtrés sur p-rolle-fuhrpark (13 instances jouables : S052, S053-M01..M05, S054-M01..M05, S055, S057 ; S056-M01..M05 hors périmètre dès le premier geste salarié).",
+  "reprise_22-10-apres-midi": "Nouvelle reprise (~13h-15h20) : checkout + npm ci + fusion origin/sim5/kampagne (conflits sur BLANCS.jsonl/COORDINATION.md résolus par union ligne à ligne, poussé b8faeb3d4). Mission reçue : (1) vérifier de mon côté les deux questions relayées par S1-ma à 12h40 (M01 ne voit pas son véhicule, M03 pas son protocole papier) ; (2) ne pas rejouer le geste de signature Rückgabe (perte silencieuse) tant que le correctif O6 n'est pas servi ; (3) guetter S028 pour jouer l'affectation véhicules↔missions du chapitre 11 et vérifier les nouvelles Baustellen D-G/H-N ; (4) balayer tous les écrans du profil fuhrpark.",
   "fait": [
     {
       "quoi": "Les trois véhicules de la fixture créés À L'ÉCRAN (SIM5-VA/VB/VC, gabarit réel de 03-FIXTURE-5-MA.json, consommations 8/12/8 l/100km) — c'est l'objet que le train Fahrgemeinschaft cherchait hier sans le trouver (voir sa demande dans DEMANDES-MA.jsonl).",
@@ -47,13 +48,30 @@
     {
       "quoi": "S056 re-vérifié en direct et en lecture seule : /fzereignis (Ereignisse) ne porte encore AUCUNE mention de SIM5-VA/VB/VC — aucun signalement de panne n'a été posé par un salarié depuis la passe précédente. Rien de jouable côté Fuhrpark pour ce chapitre cette passe non plus.",
       "preuve": "evidence/chap11-journal/s056-ereignisse-verif.json ; evidence/S056-ereignisse-verif/ereignisse.png."
+    },
+    {
+      "quoi": "MISSION (1) — les deux questions relayées par S1-ma (COORDINATION.md 12h40) VÉRIFIÉES DE MON CÔTÉ, deux relectures indépendantes et concordantes (/fzzuord puis /fzprotokoll, build index-DDW1eYaE.js inchangé). M01/Alice (SIM5-VA) : carte « NIEMAND ZUGEORDNET »/« FREI », c.-à-d. fahrzeug.mitarbeiterId=null, malgré l'Übernahme numérique signée. CAUSE APPLICATIVE CONFIRMÉE (code lu : src/modules/fuhrpark/repository.js#protokollAnlegen l.1256-1261 ET App.jsx:20415) : MEIN FAHRZEUG lit EXCLUSIVEMENT mitarbeiterId, jamais les protokolle ; signer une Übernahme DOIT poser ce champ, et c'est exactement ce qu'on observe sur SIM5-VC/Elena (qui, elle, voit bien son véhicule) — la comparaison VA vs VC isole la cause. Pour VA, ce champ est retombé à null sans protocole Rückgabe correspondant : même famille qu'ABW-FUHRPARK-02 (déjà routé O6), pas un nouvel écart à router séparément — noté dans kapitel-11.json#instances (S054-M01) pour que la relecture d'après-déploiement du correctif O6 vérifie aussi la cohérence de mitarbeiterId. M03/Cem (SIM5-VB) : même symptôme écran, mais AUTRE cause — VB n'a jamais reçu de signature numérique (protocole PAPIER, délibéré, texte source), et par construction du code seul le chemin numérique touche mitarbeiterId : PAS un écart démontré côté Fuhrpark, c'est une QUESTION DE SOLL (un conducteur au papier doit-il voir une trace de son véhicule depuis son écran ?), à trancher par la coordination — posée dans kapitel-11.json et COORDINATION.md, pas routée à un correcteur. N'ai PAS rejoué le geste de signature pour creuser davantage (interdiction mission (2)).",
+      "preuve": "ist/kapitel-11.json#instances[S054-M01].note_relais_12h40 et note_relais_m03 ; evidence/chap11-journal/verif-m01-m03.json ; evidence/verif-m01-m03/*.png."
+    },
+    {
+      "quoi": "MISSION (2) — ABW-FUHRPARK-02 : le correctif existe sur origin/sim5/korrektur-o6 (commits 57f4c9ed4, 0c0729ded, eba2a0e28) mais N'EST NI intégré dans sim5/kampagne NI servi au staging : build_servi relu ce jour reste index-DDW1eYaE.js (clause 555, inchangé). Conformément à la mission, le geste de signature Rückgabe n'a PAS été rejoué.",
+      "preuve": "ist/kapitel-11.json#build_servi ; git log --oneline --all --grep=FUHRPARK-02."
+    },
+    {
+      "quoi": "MISSION (3) — guet de S028 (origin/sim5/kap-06-planung, lecture seule, non fusionnée dans mes fichiers de travail). Avancée réelle depuis ma dernière passe : les Baustellen A, B, C, D et E existent maintenant sur la KW45 (5/5 jours chacun) — D et E créées cet après-midi. MAIS S028 (affectation des personnes « mit Auto », le seul mécanisme qui relie un véhicule à un chantier) reste NON JOUÉ : son état (etat/S1-planung.json distant, maj 13h30) le dit « NON COMMENCÉ », et COORDINATION.md (15h30) dit que S028 « attend une approbation humaine ». Rien à jouer côté Fuhrpark pour l'affectation véhicules↔missions tant que ce verrou tient ; pas re-vérifié /fzfahrten à l'écran cette passe (congestion du staging, voir ci-dessous) mais aucune raison d'attendre un résultat différent de 0 trajet.",
+      "preuve": "ist/kapitel-11.json#chantiers_abc.maj_22-10-apres-midi ; etat/S1-planung.json (origin/sim5/kap-06-planung) ; COORDINATION.md (15h30)."
+    },
+    {
+      "quoi": "MISSION (4) — balayage de tous les écrans du profil fuhrpark : outil écrit et poussé (scripts/sim5/chap11-balayage-profil.mjs, lecture seule, lit tous les [data-view] du menu rendu pour CE profil et navigue chacun). Tenté plusieurs fois cette passe : le staging est resté bloqué sur « JOSAN COCKPIT WIRD GELADEN » plus de 90 s à chaque essai (y compris un script qui avait réussi deux fois d'affilée une heure plus tôt) — congestion cohérente avec celle documentée par la coordination (plusieurs agents cloud lancés en vague 14h40-15h10). Balayage NON TERMINÉ cette passe, à relancer dès que le staging répond (pas en boucle serrée).",
+      "preuve": "ist/kapitel-11.json#note_congestion_22-10 ; evidence/chap11-journal/balayage-profil-fuhrpark.json (si produit)."
     }
   ],
   "non_joue_cette_passe": [
-    "Rattachement des véhicules aux chantiers A/B/C : toujours BLOCKED_ENV (nouvelle raison précise : KW45 pas encore posé, S028 pas encore joué — voir ci-dessus), vérifié en direct sur /fzfahrten.",
-    "S054.P04 sur SIM5-VB et SIM5-VC (restitution) : non tenté cette passe non plus (le risque décrit dans ABW-FUHRPARK-02 s'applique probablement aux deux, mais n'a pas été mesuré directement dessus).",
-    "S056 (panne de B), les 5 instances : toujours non jouables sous ce compte, toujours déléguées, toujours sans réponse."
+    "Rattachement des véhicules aux chantiers A/B/C/D/E : toujours BLOCKED_ENV (S028 pas joué, attend une approbation humaine selon COORDINATION.md 15h30).",
+    "S054.P04 sur SIM5-VB et SIM5-VC (restitution) : toujours non tenté — interdit tant que le correctif O6 n'est pas servi (mission 2).",
+    "S056 (panne de B), les 5 instances : toujours non jouables sous ce compte, toujours déléguées.",
+    "Balayage complet du profil (mission 4) : outil prêt, non terminé — staging congestionné cette passe."
   ],
-  "prochaine_action_exacte": "1) Suivre ABW-FUHRPARK-02 jusqu'à son passage en correction (O6) puis rejouer S054-M01 (Rückgabe SIM5-VA) une fois le correctif en ligne, en défilant le volet avant de signer pour confirmer que le mécanisme de base marche indépendamment du bug. 2) Re-vérifier périodiquement /fzfahrten (lecture seule) une fois que S1-planung aura pu poser KW45 + S028 : dès qu'un trajet apparaît pour SIM5-VA/VB/VC, le rattachement est confirmé sans geste supplémentaire côté Fuhrpark. 3) Si S1 répond enfin aux demandes DELEGUE_MA (S054-M02/M04, S056, S057.P05), en tenir compte et fermer les blancs correspondants. 4) Envisager de mesurer le même risque de signature (ABW-FUHRPARK-02) sur l'Übernahme, pas seulement la Rückgabe (champs supplémentaires, canevas encore plus bas).",
+  "prochaine_action_exacte": "1) Relancer scripts/sim5/chap11-balayage-profil.mjs (lecture seule) dès que le staging répond normalement (pas en boucle serrée), pour terminer le balayage de tous les écrans du profil fuhrpark. 2) Suivre l'intégration/déploiement du correctif O6 (ABW-FUHRPARK-02, déjà sur sim5/korrektur-o6) ; une fois SERVI (nouveau build_servi), rejouer S054-M01 Rückgabe SIM5-VA en défilant le volet avant de signer, ET vérifier à cette occasion que fahrzeug.mitarbeiterId redevient cohérent avec le protocole réel (voir note_relais_12h40). 3) Re-vérifier /fzfahrten dès que COORDINATION.md ou l'état de S1-planung signale S028 joué : le rattachement véhicules↔chantiers (A-E, puis F-N) est automatique, pas un geste séparé. 4) Si S1/la coordination tranche la question SOLL posée pour M03 (protocole papier et MEIN FAHRZEUG), en tenir compte.",
   "branche_poussee": "sim5/kap-11-fuhrpark"
 }

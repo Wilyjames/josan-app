@@ -950,3 +950,44 @@ Fahrgemeinschaft — chacune avec du travail immediat (balayage de son profil,
 ordre « chaque module, chaque profil ») et la garde de ses chapitres au
 signal S028. Deja lances a 14 h 40-50 : Lohn, LN+Statistik, Material,
 QM+Checkliste.
+
+## 22.10, ~15h20 — Fuhrpark reprend : reponse aux deux questions relayees par S1-ma (12h40)
+
+**M01 (Alice) ne voit pas son vehicule, cause VERIFIEE** : `src/legacy/App.jsx:20415`
+(`meins = fahrzeuge.find(f => f.mitarbeiterId === me?.id)`) est le SEUL critere
+de MEIN FAHRZEUG, jamais les `protokolle` signes. Signer une Ubernahme DOIT
+poser ce champ (`repository.js#protokollAnlegen`, l.1256-1261, « miroir de
+l'attribution courante ») — confirme a l'ecran sur SIM5-VC/Elena, qui voit
+bien son vehicule et porte la bonne entree ouverte dans son Historie. Pour
+SIM5-VA, ce champ est retombe a null SANS protocole Rueckgabe correspondant
+(carte « NIEMAND ZUGEORDNET », deux lectures independantes concordantes) :
+**meme famille qu'ABW-FUHRPARK-02** (deja routee a O6), pas un nouvel ecart.
+La relecture d'apres-deploiement du correctif O6 devra aussi verifier que
+`mitarbeiterId` redevient coherent avec le protocole reel.
+
+**M03 (Cem) ne voit pas son protocole papier : PAS un ecart demontre cote
+Fuhrpark.** SIM5-VB n'a jamais recu de signature NUMERIQUE (protocole papier
+depose au Postfach, delibere, texte source) ; par construction du code seul
+le chemin numerique touche `mitarbeiterId`. C'est une **question de SOLL** :
+un conducteur au protocole papier doit-il voir au moins une trace de son
+vehicule depuis MEIN FAHRZEUG, ou le silence est-il la forme voulue pour ce
+cas ? Posee a la coordination, pas routee a un correcteur.
+
+Detail complet, preuves, code cite : `ist/kapitel-11.json#instances`
+(S054-M01, notes `note_relais_12h40`/`note_relais_m03`),
+`evidence/chap11-journal/verif-m01-m03.json`.
+
+**ABW-FUHRPARK-02** : correctif present sur `sim5/korrektur-o6`
+(57f4c9ed4, 0c0729ded, eba2a0e28) mais pas integre dans `sim5/kampagne`, pas
+servi (build_servi relu ce jour : toujours `index-DDW1eYaE.js`). Le geste de
+signature Rueckgabe n'a pas ete rejoue.
+
+**S028** : toujours verrouille (A-E existent sur KW45, S028 lui-meme
+« attend une approbation humaine » selon cette meme coordination a 15h30) —
+rien a jouer cote Fuhrpark pour le rattachement vehicules↔missions.
+
+**Balayage du profil fuhrpark (ordre de Wilfrid)** : outil ecrit et pousse
+(`scripts/sim5/chap11-balayage-profil.mjs`, lecture seule). Le staging est
+reste bloque sur « WIRD GELADEN » plus de 90 s a plusieurs tentatives cet
+apres-midi (congestion coherente avec la vague d'agents 14h40-15h10) ; a
+relancer hors boucle serree.
