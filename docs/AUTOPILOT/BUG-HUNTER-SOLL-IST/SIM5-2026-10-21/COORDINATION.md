@@ -632,3 +632,23 @@ test à écrire : un geste dont la promesse ne se tient jamais, tenu dans
 la même clé — ET une écriture ne doit pas attendre le journal pour partir. Une
 écriture qui ne part jamais SANS rien dans `ausstand` est une perte de saisie
 (doctrine B violée).
+
+
+## 22.10, 12 h 40 — la passe de mesure de 10 h 15 a rendu
+
+- **S1-planung** : A/B/C reposés sur la KW45 ; A complet ; B et C avec des champs
+  perdus en silence (→ ABW-PLAN-CHAMPS-PERDUS-01, §0 bis 12 h 40) ; le retrait
+  des jours KW48 confirmé mais non persisté ; catalogue 150 SA réglé à 2 €
+  (ancienne valeur 1,20 € notée), 100 SI bloqué par un conflit d'écriture
+  (PT409) avec le train Lohn ; S028 (équipes) pas commencé. einsatzleiter : des
+  dizaines de connexions, zéro échec — le constat kein_netz ne se reproduit plus.
+- **S1-bureau** : X04 et S010/S013 reconfirmés sur le build servi ; chapitre 8
+  non joué (A/B/C pas encore sur KW45 au moment de sa mesure) ; la ligne LO
+  d'octobre reste à rendre.
+- **S1-ma** : S021 et S073 BLOCKED_ENV (0 Einsatz : S028 manque) ; S054 joué
+  pour les cinq — M01 ne voit pas son véhicule malgré une Übernahme signée,
+  M03 pas son protocole papier (questions relayées au train Fuhrpark).
+- **LN** : S025 mesuré au libellé ; 17-19 BLOCKED_ENV (S028).
+- **Fuhrpark** : ABW-FUHRPARK-02 prouvé ; le reste attend S028.
+**Le verrou de la campagne est maintenant S028** (les équipes), puis la
+correction des champs perdus.
