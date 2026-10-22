@@ -5,7 +5,7 @@
   "branche": "sim5/korrektur-o6",
   "base": "origin/sim5/kampagne",
   "tete_au_depart": "a4e90f89b",
-  "commit_de_la_correction": "voir lot_abw_fuhrpark_02",
+  "commit_de_la_correction": "0c0729ded (ABW-FUHRPARK-02)",
   "ecrit_le": "2026-10-22T16:20:00+02:00",
   "statut": "LOT X16-LANG TRAITE (21.10, 21 h 10) ; geste ③ de la decision DST TRAITE (21.10, 22 h 05) ; ABW-FUHRPARK-01 CORRIGE (22.10, 06 h 55, commit 536eb7bf8) ; ABW-FUHRPARK-02 CORRIGE (22.10, apres-midi, session CLOUD) — le fond du volet de protocole ne ferme plus que si le geste a COMMENCE et FINI sur lui, et jamais en silence quand le volet porte une saisie. TERMINE, pas de veille.",
   "perimetre_fichiers": [
@@ -85,7 +85,7 @@
     "ABW-X16-LANG-25": "ROUTE vers O1, O7 — idem -21",
     "ABW-X18-DST-01": "CORRIGE (part O6, geste ③ : les cinq traductions au dictionnaire) — les gestes ① (O2) et ② (O1) sont fermes ailleurs, chacun sur sa branche",
     "ABW-FUHRPARK-01": "CORRIGE — commit 536eb7bf8, fix/ABW-FUHRPARK-01.md. Cause unique pour les trois ecrans : src/modules/fuhrpark/hooks.js:24-33, l emballage `aktion` rendait la main sans attendre la relecture qu il venait de demander. Rouge 3 sur 6, vert 6 sur 6. L ECRAN N A PAS ETE RELU : la fermeture appartient au train Fuhrpark.",
-    "ABW-FUHRPARK-02": "CORRIGE — fix/ABW-FUHRPARK-02.md. Cause : FahrzeugProtokollSheet.jsx:89-90, `.modal-bg onClick={onClose}` ferme sur un click dont la cible est l ANCETRE COMMUN du mousedown et du mouseup, que le stopPropagation du volet ne voit jamais passer. L idiome courant de la maison (target===currentTarget) NE SUFFIT PAS sur ce geste et le banc le garde (clause ⑨). Rouge 4 sur 9, vert 9 sur 9. FAMILLE : 5 sites du motif nu, tous dans mon perimetre, tous corriges ; 20 sites a l idiome routes (O1, O4) ; une question de feuille routee a O8. L ECRAN N A PAS ETE RELU : la fermeture appartient au train Fuhrpark."
+    "ABW-FUHRPARK-02": "CORRIGE — commit 0c0729ded, fix/ABW-FUHRPARK-02.md. Cause : FahrzeugProtokollSheet.jsx:89-90, `.modal-bg onClick={onClose}` ferme sur un click dont la cible est l ANCETRE COMMUN du mousedown et du mouseup, que le stopPropagation du volet ne voit jamais passer. L idiome courant de la maison (target===currentTarget) NE SUFFIT PAS sur ce geste et le banc le garde (clause ⑨). Rouge 4 sur 9, vert 9 sur 9. FAMILLE : 5 sites du motif nu, tous dans mon perimetre, tous corriges ; 20 sites a l idiome routes (O1, O4) ; une question de feuille routee a O8. L ECRAN N A PAS ETE RELU : la fermeture appartient au train Fuhrpark."
   },
   "bascule_555": "Les 25 ecarts ont ete mesures sur le build du lot 554 entre 13 h 45 et 15 h 35 ; l ecran sert le lot 555 depuis 18 h 52. Les dix ecarts de ma part ont ete REPRODUITS sur la tete courante : aucun n est perime. Les quinze autres n ont pas ete reproduits par moi — leur cause est hors de mon perimetre, et c est a la ligne qui les recoit de dire s ils tiennent encore.",
   "ce_qui_reste_nomme": [
@@ -254,6 +254,7 @@
       "UNE QUESTION DE FEUILLE, routee a O8, qui n est PAS cet ecart : la regle collante du bas de volet (styles.js:9587, `.modal>.m-actions{position:sticky;bottom:0}`) ne vise que `.m-actions` ENFANT DIRECT de `.modal`. Ici la rangee d actions est `.kf-lt-akt`, imbriquee dans `.modal-b > .fp-form` : le bouton « Rueckgabe verbindlich unterschreiben » defile hors de vue (y:1043 pour innerHeight 900, scrollTop 0), et le motif du n°83 juste au-dessus aussi — c est pourquoi le toast l accompagne. NON CORRIGE : aucun ecran ne l a rendu comme ecart, et restructurer le DOM du volet pour adopter `.m-actions` est un geste plus gros que celui-ci. La part DOM est a moi et je la ferai sur demande ; la part feuille est a O8.",
       "La tournure « pour sortir, appuie sur » est la SEULE part neuve des cinq traductions, et je ne parle ni le turc, ni le polonais, ni le roumain. Tout le reste est repris mot pour mot des rendus que le dictionnaire porte deja (« Protokoll » de « Das Protokoll bleibt stehen, als widerrufen markiert… », « deine Eingabe bleibt stehen » de « Der Speicher hat noch nicht geantwortet… », « Abbrechen » de sa propre entree). Le turc dit « „İptal“ düğmesine bas » et non une forme declinee collee au mot entre guillemets : volontaire, et plus sur. Relecture par locuteur = blanc nomme, pas bloqueur.",
       "Ce bloc de dictionnaire est un ABRI, pas une maison : comme les douze clefs du lot X16 et les six du geste DST, il rejoindra i18n.auto.js a la fusion. A l integration, la coordination RECALE ce bloc au lieu de le recopier — O4 et O7 ajoutent les leurs au meme endroit."
-    ]
+    ],
+    "commit_de_la_correction": "0c0729ded"
   }
 }
