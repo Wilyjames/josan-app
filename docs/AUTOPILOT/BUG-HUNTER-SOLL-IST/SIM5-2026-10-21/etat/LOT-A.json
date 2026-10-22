@@ -55,7 +55,7 @@
   "37aaf2a58 — la borne de la file",
   "5a23574d8 — la reponse tardive ne prend plus la place de la saisie suivante"
  ],
- "prochaine_action_exacte": "Rien de ma part : la ligne S010 est rendue (sha 600f89333) et le verdict du temoin S10 est ecrit avec sa preuve. A la coordination de fusionner `sim5/korrektur-s010` dans le train 2, de trancher le geste sur le temoin ① en §0 bis (inverser plutot que supprimer — la mise en garde est ecrite), et de laisser au train 3 / O2 le point `versionen`+miroir apres une reponse tardive, porte au ROUTAGE.",
+ "prochaine_action_exacte": "Rien de ma part : la ligne S010 est rendue, le verdict du temoin est ecrit avec sa preuve, et le geste tranche par §0 bis est fait avec sa preuve de sentinelle. A la coordination de fusionner `sim5/korrektur-s010` dans le train 2. Reste au train 3 / O2 le point `versionen`+miroir apres une reponse tardive, porte au ROUTAGE.",
  "suite_temoin_S10_tranchee": {
   "demande": "la coordination (apres reception de 600f89333) : trouver QUEL commit a fait basculer le temoin, lire ce qu'il simule, ecrire le verdict avec la preuve — et NE PAS ecrire le banc.",
   "verdict": "TEMOIN PERIME. Le banc appelle la VRAIE storage.js : c'est un correctif qui a rendu le defaut impossible, pas un artefact de banc.",
@@ -65,6 +65,13 @@
   "ce_que_ca_ne_dit_pas": "Le notaire n'est pas mort : les cas ② et ③ du meme banc passent toujours. Seul ① est perime. Il y a desormais DEUX filets au lieu d'un.",
   "mise_en_garde_pour_§0_bis": "① est aujourd'hui le SEUL endroit de la maison qui mesure que la frappe survit a un rechargement immediat SANS notaire. Efface sechement, plus rien ne verrait quelqu'un retirer le depot de la l.711. La forme qui garde la mesure en disant la verite serait d'INVERSER le cas plutot que de le supprimer. Ce n'est pas mon geste, et je ne l'ai pas fait.",
   "le_banc_n_est_pas_touche": "Aucune ligne de `src/data/__tests__/agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js` modifiee sur aucune branche. Les deux experiences ont vecu dans une worktree detachee, retiree depuis.",
-  "verdict_ecrit_dans": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/S10-TEMOIN-PERIME.md"
+  "verdict_ecrit_dans": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/S10-TEMOIN-PERIME.md",
+  "geste_fait_apres_arbitrage": {
+   "arbitrage": "CONSIGNES §0 bis, 22.10 20 h 30, sim5/kampagne 42e5667c0 — ① INVERSE, pas efface. Ma forme retenue.",
+   "ce_qui_est_ecrit": "Le titre garde le defaut d'origine comme HISTOIRE ; les deux assertions sont RETOURNEES et deviennent la GARDE : la cellule porte ZEUGE des le rechargement, et l'ausstand porte `plan:week:07.09-13.09.26` avec grund:'netz' et nurImSpeicher:false (la frappe attend SUR LE DISQUE, pas dans un reste de memoire). L'en-tete du fichier est reprise pour que sa prose ne promette plus ce qu'il ne mesure plus. ② et ③ intacts a la ligne pres. 272 -> 312 lignes.",
+   "preuve_de_sentinelle_posee_en_condition": "Une garde qui ne tombe jamais ne garde rien. Worktree jetable sur HEAD, banc inverse en place, SEULE la l.711 defaite : le ① inverse TOMBE — « expected '' to be 'P-R01-VOLLZEIT' » — et ② ③ ne bougent pas (1 failed | 6 passed). Piece : evidence/S10-TEMOIN-PERIME/preuve-sentinelle.txt",
+   "voisins": "src/data/__tests__ + src/lib/__tests__ + les deux bancs S010, --maxWorkers=1 : 276 fichiers, 3937 tests, TOUT VERT. Piece : evidence/S10-TEMOIN-PERIME/voisins-apres-inversion.txt",
+   "banc_7_sur_7": "src/data/__tests__/agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js : 7 passed (7)."
+  }
  }
 }

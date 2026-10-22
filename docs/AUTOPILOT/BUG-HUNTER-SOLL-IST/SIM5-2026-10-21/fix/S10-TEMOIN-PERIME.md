@@ -125,6 +125,45 @@ sa mesure comme garde.
 
 ---
 
+## 5 bis. TRANCHÉ, PUIS FAIT — CONSIGNES §0 bis, 22.10, 20 h 30 (`sim5/kampagne 42e5667c0`)
+
+§0 bis a retenu la forme ci-dessus : **① est inversé, pas effacé.** Le geste est fait sur
+`sim5/korrektur-s010`.
+
+- **Le titre garde le défaut d'origine comme histoire** : « LE DÉFAUT D'ORIGINE, DEVENU
+  IMPOSSIBLE — file d'avant (sans notaire) : après le rechargement la cellule porte QUAND MÊME
+  le nom, parce que `sSet` dépose avant d'attendre ». Le cas dit ce qu'il a mesuré et ce qu'il
+  mesure.
+- **Les deux assertions sont devenues la garde** : la cellule porte `ZEUGE` dès le rechargement,
+  et l'`ausstand` porte la clé de la semaine avec `grund:"netz"` et **`nurImSpeicher:false`** —
+  la frappe attend *sur le disque*, pas dans un reste de mémoire.
+- **② et ③ sont intacts**, à la ligne près. Le notaire garde son banc.
+- L'en-tête du fichier est repris pour que sa prose ne promette plus ce qu'il ne mesure plus,
+  avec le renvoi à ce document et à §0 bis.
+
+### La condition posée par §0 bis : une garde doit TOMBER
+
+Une garde qui ne tombe jamais ne garde rien. Dans une worktree jetable sur `HEAD`, banc inversé
+en place, **seule** la ligne du dépôt (l.711) défaite :
+
+```
+× LE DÉFAUT D'ORIGINE, DEVENU IMPOSSIBLE — … parce que `sSet` dépose avant d'attendre
+AssertionError: LA GARDE : sans notaire, le dépôt de `sSet` suffit — le nom est là
+               dès le rechargement: expected '' to be 'P-R01-VOLLZEIT'
+Tests  1 failed | 6 passed (7)
+```
+
+La sentinelle tombe sur la bonne ligne, et ② et ③ ne bougent pas.
+Pièce : `evidence/S10-TEMOIN-PERIME/preuve-sentinelle.txt`.
+
+### Voisins rejoués après l'inversion
+
+`src/data/__tests__` + `src/lib/__tests__` + les deux bancs S010, `--maxWorkers=1` :
+**276 fichiers, 3937 tests, tout vert.**
+Pièce : `evidence/S10-TEMOIN-PERIME/voisins-apres-inversion.txt`.
+
+---
+
 ## 6. Pièces
 
 | fichier | ce qu'il montre |

@@ -25,10 +25,19 @@
 //  dans le même module, la valeur est encore en mémoire et tout paraît vert.
 //
 //  TROIS MESURES :
-//   ① LE DÉFAUT REJOUÉ — la file d'AVANT (sans notaire), la vraie porte
-//      (réseau qui ne revient jamais), le vrai dépôt, un vrai rechargement :
-//      `readWeek` rend la cellule VIDE. C'est `present=false`, reproduit au
-//      banc, à travers le repository que l'écran appelle vraiment.
+//   ① LE DÉFAUT D'ORIGINE, DEVENU IMPOSSIBLE — la file d'AVANT (sans notaire),
+//      la vraie porte (réseau qui ne revient jamais), un vrai rechargement.
+//      Ce cas a longtemps REPRODUIT le rouge de la sonde : `readWeek` rendait
+//      la cellule VIDE, `present=false`. IL NE LE PEUT PLUS, et c'est un
+//      correctif qui l'en empêche — depuis `d643574d4`, `sSet` DÉPOSE la
+//      saisie dans `ausstand:*` AVANT de lancer la requête, et `localStorage`
+//      est synchrone : la frappe est déjà sur le disque quand la page meurt,
+//      sans notaire, sans file du matin. Le titre garde le défaut comme
+//      HISTOIRE ; les assertions, elles, sont devenues la GARDE de la ligne
+//      qui l'a tué (`storage.js` l.711). Voir
+//      `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/S10-TEMOIN-PERIME.md`
+//      — tranché en CONSIGNES §0 bis : INVERSÉ, pas effacé, pour que plus
+//      personne ne puisse retirer ce dépôt sans qu'un banc le dise.
 //   ② LE REMÈDE — la MÊME chaîne avec le notaire câblé comme dans App.jsx :
 //      `readWeek` rend « P-R01-VOLLZEIT » dans la cellule, tout de suite après
 //      le rechargement, puis le rejeu du démarrage le porte au serveur et la
@@ -163,9 +172,36 @@ describe("S10-KONF2 · la cellule du Kasten après un rechargement immédiat (ch
   afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
 
   // ----------------------------------------------------------
-  //  ① LE DÉFAUT MESURÉ, REJOUÉ PAR LE VRAI REPOSITORY.
+  //  ① LE DÉFAUT D'ORIGINE, DEVENU IMPOSSIBLE — ET SA SENTINELLE.
+  //
+  //  22.10.2026 · SIM5 — CE CAS A CHANGÉ DE MÉTIER, et il faut le dire
+  //  franchement : il a été écrit pour REPRODUIRE le rouge de la sonde, et il
+  //  ne le reproduit plus. Ce n'est pas une régression du banc, c'est un
+  //  correctif de la maison — `d643574d4` fait déposer `sSet` dans `ausstand:*`
+  //  AVANT la requête (`storage.js` l.711, doctrine B). `localStorage` étant
+  //  synchrone, la frappe est sur le disque avant que la page ne meure : sans
+  //  notaire, sans file du matin, sans rien.
+  //
+  //  PROUVÉ, et pas supposé : au commit coupable, en ne défaisant QUE la ligne
+  //  du dépôt — `verlauf.js` (+202 l., `ohneWarten`) et les dix-neuf fichiers
+  //  `spure` du MÊME commit laissés intacts — ce cas redevient le rouge de la
+  //  sonde. La cause est le dépôt, pas le découplage du Verlauf qui voyage
+  //  avec lui. (`evidence/S10-TEMOIN-PERIME/`, et le verdict en entier dans
+  //  `fix/S10-TEMOIN-PERIME.md`.)
+  //
+  //  CE QU'IL MESURE MAINTENANT, et pourquoi il n'a pas été effacé : il est le
+  //  SEUL endroit de la maison qui dise que la frappe survit à un rechargement
+  //  IMMÉDIAT **sans notaire**. Effacé, plus rien ne verrait quelqu'un retirer
+  //  le dépôt de la l.711. Les deux assertions sont donc RETOURNÉES : elles ne
+  //  constatent plus la perte, elles montent la garde devant la ligne qui
+  //  l'empêche. Le titre, lui, garde le défaut d'origine comme histoire.
+  //  Tranché en CONSIGNES §0 bis (22.10, 20 h 30) : INVERSÉ, pas effacé.
+  //
+  //  ET LE NOTAIRE N'EST PAS MORT POUR AUTANT : ② le mesure toujours, et c'est
+  //  lui — pas ce dépôt — qui garantit la clé et la forme pliées par
+  //  `kv.writeWeek` (ce que ③ épingle). Il y a deux filets, pas un de moins.
   // ----------------------------------------------------------
-  it("LE DÉFAUT — file d'avant (sans notaire) : après le rechargement, la cellule est VIDE (`present=false`)", async () => {
+  it("LE DÉFAUT D'ORIGINE, DEVENU IMPOSSIBLE — file d'avant (sans notaire) : après le rechargement la cellule porte QUAND MÊME le nom, parce que `sSet` dépose avant d'attendre", async () => {
     const mort = stubHost(lager, { tot: true });
     const p1 = await seiteOeffnen(ls, mort);
     expect(zelleGelesen(await p1.P.planungRepository.readWeek(TAG)), "au départ la cellule est libre").toBe("");
@@ -175,8 +211,12 @@ describe("S10-KONF2 · la cellule du Kasten après un rechargement immédiat (ch
     const lebt = stubHost(lager);
     const p2 = await seiteOeffnen(ls, lebt);
     expect(zelleGelesen(await p2.P.planungRepository.readWeek(TAG)),
-      "c'est le ROUGE de la sonde : le nom n'est nulle part").toBe("");
-    expect(p2.S.ausstehendeSchreibungen(), "et rien n'attend : la frappe est PERDUE, pas retardée").toEqual([]);
+      "LA GARDE : sans notaire, le dépôt de `sSet` suffit — le nom est là dès le rechargement").toBe(ZEUGE);
+    // Et il y est parce qu'il attend SUR LE DISQUE, pas parce qu'un reste de
+    // mémoire aurait survécu : `nurImSpeicher:false` est le mot décisif.
+    expect(p2.S.ausstehendeSchreibungen().map((e) => ({ key: e.key, grund: e.grund, nurImSpeicher: e.nurImSpeicher })),
+      "la frappe est RETARDÉE, pas perdue — et elle est sur le disque").toEqual(
+      [{ key: "plan:week:" + TAG, grund: "netz", nurImSpeicher: false }]);
   });
 
   // ----------------------------------------------------------
