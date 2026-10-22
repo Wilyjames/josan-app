@@ -445,7 +445,6 @@ Détail complet, repro exacte, preuves : `ist/kapitel-06.json` (section
 
 **Vague 2** : peut partir sur KW48 pour tout ce qui lit A/B/C.
 
-
 ## 22.10, 07 h — les cinq correcteurs du matin ont rendu
 
 - **O1** : X14-01 CORRIGÉ (spiegelVergessen appelé après signOut, AuthGate
@@ -3081,3 +3080,59 @@ est ouvert.**
 ## 22.10, 20 h 24 UTC (réel) — Coordinateur cloud : Fahrgemeinschaft RENDU (20 h 16), fondu ; KRAFTSTOFF OUVRE
 
 Fahrgemeinschaft a rendu à 20 h 16 UTC (`b178a247c`, branche `sim5/kap-13-fahrgemeinschaft`, fondue). **Kraftstoff ouvre maintenant : rendu avant 21 h 04 UTC**, Soll + 523 + les quatre règles (Zweitbeleg, Freigabe, Treffpunkt, Doppelbeleg) + A17 (le Tankgeld dans le coût de la Baustelle), une connexion. Unterkunft ensuite.
+
+## 22.10, 20 h 27 UTC (réel) — Coordinateur cloud : Kraftstoff RENDU (BLOCKED_ENV), fondu ; UNTERKUNFT OUVRE
+
+Kraftstoff a rendu (`a1c48a0af`) : login réussi, build_servi conforme, mais l'écran est resté sur « Profil wird geladen... » pendant que **sa garde de mesure arrêtait 101 écritures spontanées de l'app** (profiles, app_state, app_config, plan_woche_lesen, glocke_senden). Material et Fuhrpark ont chargé leur profil sur le même staging Small : la cause probable est la GARDE de ce harnais, pas l'app (BLANC-S1bis-002-CONTREVERIF-KRAFTSTOFF-4, à trancher hors connexion en comparant son script à celui de Fuhrpark). **Unterkunft ouvre maintenant : rendu avant 21 h 07 UTC**, Soll + A15, une connexion ; si l'écran reste sur « Profil wird geladen », noter quelles requêtes la garde a coupées et s'arrêter.
+## 22.10, 20 h 26 UTC (réel) — Kraftstoff : créneau rendu à 20 h 26
+
+Une seule connexion (p-rolle-kraftstoff, 20 h 25 min 18 s → 20 h 25 min
+42 s UTC réel, 24 s). **Progrès réel vs mes 3 tentatives précédentes** :
+login réussi, `build_servi` lu et **conforme** (`index-Bm9QYjqY.js`). Mais
+la page est restée bloquée indéfiniment sur l'écran « Profil wird
+geladen … » (capture
+`evidence/kap15-creneau9-passe-unique/00-racine-build.png`, branche
+`sim5/kap-15-kraftstoff`), puis la garde a rapporté **101 écritures
+spontanées arrêtées** (`POST /auth/v1/token`, `GET /rest/v1/profiles`,
+`GET /rest/v1/app_state`, `GET /rest/v1/app_config`,
+`POST /rest/v1/rpc/plan_woche_lesen`, `GET /auth/v1/user`,
+`POST /rest/v1/rpc/glocke_senden`) — volume compatible avec une boucle de
+réessai contre un backend qui ne répond pas au chargement du profil.
+**Aucun menu Kraftstoff atteint** : Soll, clause 523, et les quatre
+règles de Wilfrid (Zweitbeleg, Freigabe, Treffpunkt, Doppelbeleg) n'ont
+pas pu être testés ; A17 non plus. Classé `BLOCKED_ENV`
+(`BLANC-S1bis-002-CONTREVERIF-KRAFTSTOFF-4`, 4ᵉ contre-vérification
+indépendante de la même famille — le profil qui ne charge pas, pas un
+503 explicite cette fois). Rendu le créneau sans insister. Script
+`kap15-creneau9-passe-unique.mjs` inchangé, prêt pour mon prochain tour.
+
+## 22.10, 20 h 30 UTC (réel) — Kraftstoff : différence trouvée vs Fuhrpark, script corrigé (hors connexion)
+
+Comparé `scripts/sim5/kap15-creneau9-passe-unique.mjs` à
+`scripts/sim5/chap11-creneau-relais-2.mjs` (branche `sim5/kap-11-fuhrpark`,
+même staging Small, profil chargé avec succès). **Même garde** : les deux
+appellent `comptes.mjs#ouvrirCompte` à l'identique, rien à redire côté garde
+réseau. **La vraie différence** : Fuhrpark attend PATIEMMENT après
+`build_servi` via `wiederholtPruefen` (20 s, scrutée toutes les 1 s, lecture
+passive de `document.body.innerText`, aucune requête déclenchée) avant toute
+interaction. Mon script tentait une interaction (`locator.isVisible`,
+4 s seulement) presque aussitôt après `build_servi`, pendant que la page
+affichait encore « Profil wird geladen… » — probablement la cause des
+101 écritures spontanées que la garde a bloquées (des actions Playwright
+pendant que l'app elle-même réessayait encore ses propres appels
+`profiles`/`app_state`). **Correction appliquée au SCRIPT seul** (rien
+touché à l'app) : même attente de stabilisation que Fuhrpark, ajoutée juste
+après `build_servi`. Vérifié par `node --check` uniquement (SYNTAXE_OK),
+**aucune connexion tentée**. Prêt pour mon prochain tour.
+
+**22.10, 22 h 28 (reel) — A18 VERIFIE sur le vrai classeur par la coordination principale (une note n est pas une preuve) : a51fc0b9a (lot C) rejoue en lecture seule sur `Rechnungsausgangsuebersicht_storno_Tracker_v3 (8).xlsx`.** Avant : 705 lignes dont 10 fantomes `SUMME`, Leistungszeitraum perdu sur 408. Apres : **695 lignes, zero `SUMME`, zero numero reserve vide ; Leistungszeitraum perdu sur 28 seulement** ; statut en cellule date → `offen` (111 offen, 471 bez., 113 storno) ; **2541 → eingNetto 2 499,36 €** (2 974,24 × 2 499,38 ÷ 2 974,26), A-Nummer A676103, Juni ; 2542 (« 04 - 17.05.2026 ») → 04.05 au 17.05.2026. Reste a fermer par lot C avant le train 3 : (a) les 28 periodes encore perdues, dont la forme « 04 - 17 .05.2026 » (espace parasite avant le point, 1 cas en Juni) ; (b) la facture 2688, `bez.` avec eingNetto 0 (verifier si c est une facture a 0 € ou une perte) ; (c) 71 lignes sans Objekt (A-Nummer) : normal pour une facture hors A-Nummer, mais le rapprochement par Nummer doit marcher sans Objekt. Preuve d ecran (d) inchangee : train LN+Statistik + S1-bureau chefin.
+
+**Serrure reseau des bancs (lot A, c018d8e19 sur sim5/korrektur-r26), note du coordinateur, a prouver par la suite complete du train 2 :** suite entiere rejouee en 4 morceaux, 2 614 fichiers / 34 002 tests ; avec la serrure, 2 fichiers rouges, 3 tests (liens ⑧ ⑨, praefixliste), deja rouges sans elle ; **74 sorties reelles mesurees, dont 52 vers la PRODUCTION depuis 3 fichiers** (agenten-szenario-94 : 40 ; agenten-nachspiel-sain : 10 ; la sentinelle sans garde : 2) ; localhost exempte (4 bancs). Regle inchangee : aucune suite complete sur un poste tant que cette serrure n est pas sur la branche jouee. praefixliste rouge sur train-2 (cle « verlauf:offen » absente de ERLAUBTE_PREFIXE) : ferme par le coordinateur au titre du §9 s il est dans la suite de c41b539cb.
+
+## 22.10, 22 h 33 (reel, Berlin) — ALERTE PRODUCTION du coordinateur : VERIFIEE, RIEN N A ETE ECRIT
+
+**L alerte :** le conteneur du coordinateur n est PAS ferme au reseau (proxy « selective: false ») ; il a joue la suite complete du train 2 (c41b539cb, SANS la serrure de lot A) de 19 h 53 a 20 h 30 UTC (quarts 1 et 2 finis, 3 arrete), et une suite a 19 h 15 UTC environ ; deux fichiers mesures par lot A sortent vers la PRODUCTION (`agenten-szenario-94-wiederherstellung-glocke-und-abbruch` : 40 appels ; `agenten-nachspiel-sain-speicher-und-spur` : 10), tous deux par `src/lib/backup.js` (rpc `sicherung_ablegen`, `sicherung_tabellen_schreiben`, `wiederherstellung_tabellen`, `divergenz_setzen`, `betriebsdaten_zaehlen`).
+
+**Verification en LECTURE SEULE de la production (coordination principale, API de gestion, fenetre large 18 h 30 a 20 h 35 UTC, fenetres exactes 19 h 00 a 19 h 40 et 19 h 53 a 20 h 30 UTC) :** (1) les quatre fonctions d ecriture portent une garde (authorize/rolle) ; `pg_stat_statements` (reset 16 h 03 UTC) ne porte AUCUN appel reussi d aucune des cinq fonctions depuis le reset ; (2) `sicherungen` : 1 ligne, derniere du 02.10 ; `sicherung_tabellen` : 4 lignes, derniere du 02.10 ; `divergenz_marken` : 17, derniere a 14 h 47 UTC (avant la fenetre) ; `baustellen_loeschungen` : 0 dans la fenetre ; (3) `event_log` : 0 evenement dans les deux fenetres exactes ; les 350 evenements de la fenetre large (18 h 44 a 18 h 57 UTC, schicht_zeilen/schichten/plan) sont tous d UN acteur humain, t.yaffo (Einsatzleiter), en train de planifier ; (4) `app_state` : 0 ecriture entre 19 h 53 et 20 h 30 UTC, et aucune cle de sauvegarde/divergence/test ecrite aujourd hui ; les ecritures de la fenetre large sont des cles d usage normal (plan:praesenz, app:stammdaten, state:conf…) ; (5) `auth.audit_log_entries` : 0 evenement dans la fenetre (aucune connexion de test). Les journaux de la passerelle n ont pas pu etre lus (l endpoint logs.all est retire, le nouveau refuse `edge_logs`) : les requetes REFUSEES (401/403) ne laissent pas de trace en base, et c est exactement ce que les gardes font d un appel sans session. **Verdict : aucune ecriture en production par ces suites.**
+
+**Regle, pour tous (memoire) :** un conteneur cloud n est pas un reseau ferme ; aucune suite complete, nulle part, sans la serrure reseau de lot A (c018d8e19) sur la branche jouee. Le coordinateur fond `sim5/korrektur-r26` dans le train 2 avant de rejouer : confirme.
