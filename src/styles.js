@@ -8908,11 +8908,27 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ckl-tab td{padding:6px 8px;border-bottom:1px solid ${C.lineSoft};color:${C.ink};vertical-align:top}
 .ckl-nr{font-family:${FONT_MONO};color:${C.slate};white-space:nowrap}
 .ckl-num{text-align:right}
-.ckl-ok-sp{width:38px;text-align:center}
-/* LE CARRE VIDE. Il n'a ni contenu, ni etat, ni :checked — seul un humain le
-   remplit, sur le papier, apres avoir regarde. */
+.ckl-ok-sp{width:44px;text-align:center}
+/* LE CARRE. 22.10.2026 — note 29 du Wortlaut, amendee sur la parole de
+   Wilfrid : la personne qui a controle coche elle-meme, avec son nom et son
+   heure. Le carre a donc deux etats, et la feuille de style n'en FABRIQUE
+   aucun : ni :checked, ni content: — ce qui se voit dedans vient de la
+   personne qui a coche, jamais d'une regle d'ici. Vide, il reste ce qu'il
+   etait, et c'est lui qui part au papier. */
 .ckl-box{display:inline-block;width:14px;height:14px;border:1.5px solid ${C.slate2};
- border-radius:3px;background:${C.card}}
+ border-radius:3px;background:${C.card};vertical-align:middle}
+.ckl-box-ok{border-color:${C.green};background:${C.greenSoft};color:${C.green};
+ font-size:var(--fs-xs);font-weight:900;line-height:12px;text-align:center}
+/* LA CIBLE DE 44 PX (charte 4B) vit sur le BOUTON, pas sur le carre : le carre
+   garde la taille du papier, le doigt garde sa cible. Le bouton n'apporte
+   aucune couleur de son cru — un statut ne se lit pas dans la couleur d'un
+   bouton (point 6), il se lit dans le carre. */
+.ckl-box-btn{min-width:44px;min-height:44px;background:none;border:0;padding:0;
+ font-family:inherit;text-align:center;line-height:44px}
+/* QUI A CONTROLE, QUAND, A QUEL TITRE. Et sur un point repris, la trace de la
+   reprise : decocher n'efface pas le passage, il le dit. */
+.ckl-ok-wer{display:block;font-size:var(--fs-xxs);color:${C.slate};overflow-wrap:break-word}
+.ckl-ok-zurueck{color:${C.amber};font-style:italic}
 .ckl-block{display:flex;flex-direction:column;gap:6px}
 .ckl-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .ckl-liste li{display:flex;flex-direction:column;gap:2px;border-left:3px solid ${C.line};padding-left:10px}
@@ -8952,6 +8968,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
 [data-theme=dark] .ckl-hinweis{background:${C.shell3}}
 [data-theme=dark] .ckl-box{background:${C.shell3};border-color:${C.slate2}}
+[data-theme=dark] .ckl-box-ok{background:${C.green};border-color:${C.green};color:${C.greenSoft}}
 [data-theme=dark] .ckl-liste li{border-left-color:${C.shell3}}
 [data-theme=dark] .ckl-liste li.ckl-pflicht{border-left-color:${C.red}}
 

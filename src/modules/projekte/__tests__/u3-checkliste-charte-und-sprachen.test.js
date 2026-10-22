@@ -261,11 +261,51 @@ describe("U3 écran ⑤ · les cinq langues, sur TOUT ce que l'écran montre", (
 
 // ------------------------------------------------------------
 describe("U3 écran ⑥ · l'écran ne fabrique rien, et il dit ce qu'il ne sait pas", () => {
-  it("la case OK est dessinée VIDE — aucune coche, aucun état, aucun clic", () => {
-    expect(JSX).toMatch(/<span className="ckl-box" role="img" aria-label=\{tt\("Nicht geprüft"\)\} \/>/);
-    expect(JSX, "une coche est fabriquée à l'écran").not.toMatch(/[☑☒✔✓]/);
-    expect(JSX, "la case n'est pas un contrôle : rien ne la clique").not.toMatch(/ckl-box[^>]*onClick/);
+  //  RÉÉCRIT LE 22.10.2026 — Wortlaut note 29, amendée sur la parole de
+  //  Wilfrid : « oui, la personne qui a contrôlé peut cocher elle-même dans
+  //  l'app avec son nom et l'heure ».
+  //
+  //  CE QUI A CHANGÉ : la case n'est plus une image inerte, elle est le
+  //  contrôle de la personne qui a contrôlé.
+  //  CE QUI N'A PAS CHANGÉ, et que ce banc garde avec la même sévérité
+  //  qu'avant : **l'application ne coche jamais d'elle-même**. Elle ne coche
+  //  toujours RIEN — c'est une personne qui coche, et l'écran ne fait que
+  //  porter son nom et son heure. Les quatre interdits d'origine tiennent
+  //  donc tous, sous une autre forme.
+  it("la case OK se coche PAR UNE PERSONNE, et l'écran n'en coche jamais aucune de lui-même", () => {
+    //  ① JAMAIS PRÉ-COCHÉE. L'état se lit dans les contrôles POSÉS qu'on
+    //  passe à l'écran, jamais dans un défaut : sans contrôle posé, la case
+    //  est vide, exactement comme avant.
+    expect(JSX, "l'état de la case vient des contrôles posés").toMatch(/pruefungen/);
+    expect(JSX, "et il se nomme, pour qu'on voie d'où il vient").toMatch(/geprueft/);
+
+    //  ② L'ÉCRAN NE FABRIQUE NI L'HEURE NI LE NOM. C'est la règle de la
+    //  maison (« l'écran ne fabrique rien »), et c'est ce qui distingue « une
+    //  personne coche » de « l'application coche » : l'heure est horodatée
+    //  par la porte, pas par la vue, et le nom vient de la session.
+    expect(JSX, "une vue qui s'horodate elle-même fabrique une attestation")
+      .not.toMatch(/new Date\(/);
+
+    //  ③ UN CLIC REND UN GESTE, IL N'ÉCRIT PAS. Un écran ne détient pas le
+    //  droit d'écrire : il rend `onPunktGeprueft` à son appelant, et c'est
+    //  l'intégration qui passe la porte et journalise au Verlauf.
+    expect(JSX, "le geste est rendu à l'appelant").toMatch(/onPunktGeprueft/);
+    expect(JSX, "aucun repository dans une vue").not.toMatch(/Repository/);
+
+    //  ④ SANS LE DROIT, RIEN NE SE CLIQUE, et la case reste l'image d'avant
+    //  — c'est ce qui sort au papier et ce que voit une lecture seule.
+    expect(JSX, "la case non cochable reste une image, pas un bouton")
+      .toMatch(/role="img"/);
+    expect(JSX, "le droit d'écrire garde le clic").toMatch(/darfSchreiben/);
+
+    //  ⑤ AUCUNE COCHE N'EST FABRIQUÉE PAR LE CSS. L'interdit d'origine, mot
+    //  pour mot : une règle qui remplirait la case peindrait un OK que
+    //  personne n'a donné.
     expect(css, "aucune règle ne remplit la case").not.toMatch(/\.ckl-box[^{]*\{[^}]*content:/);
+
+    //  ⑥ UN POINT DÉCOCHÉ GARDE SA TRACE. Décocher n'efface pas : la reprise
+    //  se voit, avec qui l'a faite.
+    expect(JSX, "une reprise se montre au lieu de s'effacer").toMatch(/zurueck/i);
   });
 
   it("aucune zone de signature n'est remplie : l'écran n'en propose même pas", () => {
