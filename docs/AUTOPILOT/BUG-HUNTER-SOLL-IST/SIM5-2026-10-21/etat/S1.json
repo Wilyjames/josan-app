@@ -13,7 +13,7 @@
     "p-rolle-einsatzleiter": "S1-planung (sim5/kap-06-planung)",
     "p-sim5-m01..m05": "S1-ma (sim5/kap-ma)"
   },
-  "maj_le": "2026-10-22T19:20:40.582342+00:00",
+  "maj_le": "2026-10-22T19:26:44.915930+00:00",
   "passe_22-10-14h35_semis_urlaub_krankmeldung_pour_lohn": {
     "recue_comme": "Nouvelle priorite relayee (ordre de Wilfrid, 22.10 14h30) : 'insister dans les tests sur les Urlaub, absences et leur impact dans le Lohn -- cree des semis qui testent cela'. Deux semis demandes : conge de M03 (10.11.2026, fixture INC-B-LEAVE) et Krankmeldung de M04 (11.11.2026, fixture INC-B-SICK), gestes chefin/teamleiter/verwaltung selon ce que l'ecran offre, la part salarie en DELEGUE_MA.",
     "chemin_choisi": "Chapitre 9 (S043-equivalent) : Verwaltung -> /antr -> Telefonisch gemeldet -> Abwesenheit erfassen, PUIS decision chefin (Genehmigen/Bestaetigen) -- ENTIEREMENT dans mes trois comptes, aucun compte p-sim5-m0X requis pour ce chemin. La part auto-service (S038, M03 depose SA PROPRE demande par son compte) reste DELEGUEE a S1-ma en parallele (DEMANDES-MA.jsonl + amendement notant le risque de doublon/garde-fou n36, pas un echec si ca arrive) : chemin d'entree DISTINCT, teste un autre Soll.",
@@ -224,5 +224,10 @@
     "action": "ARRET sur mes 3 comptes (verwaltung/chefin/teamleiter), aucune nouvelle connexion ; alerte postee COORDINATION.md et message direct envoye a l_autre session ; attente de decision de la coordination",
     "avant_arret": "une seule connexion chefin (recon lecture seule) deja refermee, aucune ecriture tentee",
     "trouvaille_recon": "503 repete sur profiles/app_state sous chefin malgre STAGING PRET + build_servi conforme (index-Bm9QYjqY.js) -- BLOCKED_ENV, horodate 19h17:56-19h19:00 UTC reel"
+  },
+  "arbitrage_19h27utc": {
+    "identite": "confirmee mienne (session_01NihsA2ZkC6mALmNuSrmwre) par le coordinateur cloud, eeea2ff76 ; session_01ABWLpwPExaaTPkQskZ6WFM ne se connecte plus sous mes comptes",
+    "relais": "SUSPENDU jusqu ecriture staging sain par la coordination principale -- aucune connexion dici la",
+    "mon_tour_a_la_reprise": "chefin S028, S034, chapitre 25 (A17, couts ecran = meme somme Statistik/Wirtschaft), puis verwaltung 20/22/31/36/72/74/519"
   }
 }

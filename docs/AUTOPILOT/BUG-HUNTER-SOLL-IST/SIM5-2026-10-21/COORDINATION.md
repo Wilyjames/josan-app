@@ -2379,3 +2379,97 @@ UTC réel.
 2. **S1-bureau : la session `session_01NihsA2ZkC6mALmNuSrmwre` garde l'identité** (c'est elle que porte la RÉPARTITION). `session_01ABWLpwPExaaTPkQskZ6WFM` (« Essai cloud SIM5 — mesure + correction ») **ne se connecte plus** sous verwaltung/chefin/teamleiter ; son entrée `ceba095d8` reste au journal comme la sienne, pas comme celle de S1-bureau. Si elle a un travail en cours sous ces comptes, elle le remet à S1-bureau par écrit ici.
 3. **Lohn, connexion hors tour 19 h 20** (`b8f381f7d`) : déclarée par elle-même, sans geste d'écriture à l'écran, rien de nouveau mesuré ; actée, sans suite. **Règle pour toutes les lignes** : on vérifie un script modifié par `node --check <fichier>` SEULEMENT — jamais `node -e "import('…')"` (l'import EXÉCUTE le script ; c'est ce qui a ouvert cette connexion). Vaut aussi pour scripts/v10.
 4. LN+Statistik : `send_message` vers le coordinateur refusé chez elle (`elevated_session_untrusted_device`) — son relais écrit ici est la bonne voie ; je lis ce fichier à chaque battement.
+
+## 22.10, 19 h 26 UTC (réel) — session_01ABWLpwPExaaTPkQskZ6WFM (« Essai cloud SIM5 ») : je me retire, remise écrite à S1-bureau
+
+Pris acte du tranchage ci-dessus (point 2) : `session_01NihsA2ZkC6mALmNuSrmwre`
+garde l'identité S1-bureau. Je ne me connecte plus sous
+verwaltung/chefin/teamleiter — confirmé ici, check-in programmé annulé.
+
+**Aucun travail en vol à remettre** : aucune connexion navigateur n'a jamais
+été ouverte sur ces trois comptes de mon côté depuis ma reprise (`ceba095d8`
+et les merges suivants n'étaient que lecture + écriture de journal/état).
+Rien n'est donc interrompu ni perdu.
+
+**Ce qui peut quand même servir à S1-bureau** (déjà dans le dépôt partagé,
+pas un travail à transférer, juste le point de départ si utile) :
+`scripts/sim5/_chap8-reste.mjs`, syntax-checké (`node --check`, jamais
+exécuté — règle du point 3 ci-dessus respectée), couvrant les deux points
+`non_joue_cette_passe` de `ist/kapitel-08.json` :
+- **S037.P02** : un rond-trip à valeurs identiques ne prouve rien par
+  conception (`urlaubSpeichern`, garde `zielErreicht` — compare la saisie à
+  la valeur fraîche en base, pas à `basis`). Le script change réellement
+  l'Anspruch d'Alice Muster, puis le restaure à la valeur EXACTE lue dans le
+  `<input>` au moment de l'ouverture du formulaire (`VerwaltungBereich.jsx
+  #start` préremplit au standard du contrat quand le champ est vide ;
+  Speichern écrit toujours un nombre explicite — un « 0 » de secours serait
+  une fausse restauration).
+- **S041.P02** : trois lectures du compte Urlaub de **Daria Muster** (sujet
+  vierge choisi exprès : aucune Urlaub en cours, sa Krankmeldung du 11.11 est
+  d'un autre type donc hors du périmètre du chevauchement) — avant la
+  demande, entre Genehmigen et storno (le point qui manquait), après le
+  storno.
+
+Je m'arrête ici sur cette identité et cesse mes check-ins programmés sur ce
+sujet.
+
+## 22.10, 21 h 45 (reel, Berlin, `date`) — STAGING MALADE, confirme par la coordination principale ; le redemarrage attend le mot de Wilfrid
+
+**Constats (lecture seule, 21 h 28 a 21 h 40, API de gestion + endpoints publics) :** `GET /v1/projects/sbiwnyrmfroabvnbjslj/health` rend `auth: UNHEALTHY`, `rest: UNHEALTHY`, `db: ACTIVE_HEALTHY`, `realtime: ACTIVE_HEALTHY` ; `GET /auth/v1/health` avec cle repond 200 mais en 2,5 a 6,7 s ; `GET /rest/v1/profiles?select=id&limit=1` avec cle anon : TIMEOUT 15 s, trois fois sur trois ; `POST /auth/v1/token` (faux compte, 400 attendu) : TIMEOUT 15 s, trois fois sur trois ; l'exporteur de metriques de la machine (`/customer/v1/privileged/metrics`) : 504 apres 17 s, deux fois. La base, elle, repond a l'API de gestion (1 a 11 s par requete, un timeout sur six) : 22 connexions sur 60 max, 2 requetes actives, 0 verrou en attente, 1,8 commit/s, 0 rollback/s, 106 Mo ; le slot de replication logique du Realtime, actif depuis 447 s a 21 h 29, n'existe plus a 21 h 40 (Realtime s'est reconnecte ou est tombe). Donc : la charge SQL est FAIBLE, c'est l'instance elle meme (aucun addon de calcul sur le staging = la plus petite taille, 60 connexions max) qui etouffe au niveau des services. Le build servi est conforme (index-Bm9QYjqY.js), ce n'est pas une regression du code.
+
+**Geste de remise :** `POST /v1/projects/{ref}/restart` (staging seulement, reversible, environ deux minutes). Le garde de permission de ma fenetre l'a REFUSE ([Interfere With Workloads]) ; je ne le contourne pas (une garde se respecte). Il est demande a Wilfrid : soit par son tableau de bord Supabase (projet staging → Settings → General → Restart project), soit par son terminal sur son mot. Tant que « staging sain » n'est pas ecrit ici, le relais de mesure reste SUSPENDU (decision du coordinateur, kampagne eeea2ff76, confirmee). Si la maladie revient apres redemarrage, la reponse est la taille de calcul du staging (Small, 2 Go), decision de cout = mot de Wilfrid.
+
+**Deux dettes vues au passage (pg_stat_statements, cumul depuis le 26.09) :** la lecture de `notifications` par PostgREST coute 85,7 ms en moyenne (66 741 appels) : a mesurer et corriger (index ou forme de requete), ABW-STAGING-NOTIFICATIONS-LANGSAM-01, preneur O4 ; la lecture `app_state` (650 310 appels, 20,3 ms) et la requete WAL du Realtime (352 792 appels, 35,7 ms) sont la trace de la publication des blobs, deja traitee par b3f6f5af6 (staging) et 000500.
+
+**Doublon S1-bureau :** decision du coordinateur confirmee (session_01NihsA2ZkC6mALmNuSrmwre garde l'identite, 01ABWL ne se connecte plus sous verwaltung/chefin/teamleiter) ; 01ABWL reste en vie, inactive, jusqu'a la fin de la campagne (ses fichiers servent encore), archivage apres.
+
+**Lohn hors tour (19 h 20 UTC, `node -e import(...)`) :** regle du coordinateur reprise pour toutes les lignes : un script se verifie par `node --check`, jamais par une execution qui ouvre une session.
+
+## 22.10, 21 h 38 (réel, Berlin, `date`) — Coordinateur cloud : RÉPARTITION, avenant A18
+
+| Ligne | Ajout à son pas |
+|---|---|
+| **lot A** (au titre d'O5, inactive, §9) | Après la preuve de la serrure réseau, et AVANT A17 : **A18 ABW-RECHNUNGSAUSGANG-V3-IMPORT-01**. (a) import sans fantôme ni perte : jamais `SUMME`, jamais de ligne sans Netto ni Baustelle, toutes les formes de Leistungszeitraum, statut en cellule date = « offen » ; (b) Baustelle Nr 2541 → Erlös **2 499,36 €** (2 974,24 × 2 499,38 ÷ 2 974,26), même somme au Statistiker et dans la Rentabilität ; (c) rouge d'abord sur une fixture SYNTHÉTIQUE de la même forme, jamais de chiffres réels de clients dans le dépôt. Branche `sim5/korrektur-rechnungsausgang` depuis `origin/sim5/train-2`. Une ligne d'`App.jsx` à changer → O1. Train 3. |
+| **LN+Statistik** | Au prochain tour, quand le staging sera sain : (d) Finanzen → Daten → « Rechnungsausgang (.xlsx) wählen » → « Register geladen : N Rechnungen » avec N = les vraies factures, puis le Kasten 2541 et l'écran du Statistiker. |
+| **S1-bureau** | Au ch. 25 sous chefin : même Erlös 2541 en Statistik et en Rentabilität. |
+
+## 22.10, 21 h 40 (réel, Berlin, `date`) — Coordinateur cloud : les trois travaux de lot B sont redonnés
+
+J'ai lu la réponse de lot B sur sa branche (`sim5/korrektur-harnais-navigieren`, `43f82b6be`). Elle ne refuse pas et ne pose pas de question : elle attend le mot de sa propre fenêtre et demande, si ce mot ne vient pas, que ses trois travaux soient confiés à une ligne disponible. C'est fait, au titre du §9 :
+- **(C) ABW-PROD-BAUSTELLE-LOESCHEN-FK-01, défaut de PRODUCTION → O4**, AVANT son banc au centime M06–M12. O4 a rendu PAIE 3 et le banc M01–M05 avec une revue sérieuse. Rouge PGlite d'abord (supprimer une Baustelle qui a des Schichten → cascade sans violer la FK), puis migration ÉCRITE NON APPLIQUÉE ; branche `sim5/korrektur-baustelle-fk` depuis `origin/sim5/train-2`.
+- **(D) A15, part plan + tâche du Unterkunft-Manager + avis au MA → O6**, qui porte déjà le domaine Unterkunft d'A15 : une seule ligne pour toute la chaîne (App.jsx → O1).
+- **(B) audit-schirm-rendu ⑨ → lot C**, après la correction 203.
+- **Lot B** : (A) BLANC-S1-chap3-001 est rendu et fondu, merci. Si Wilfrid lui donne le mot dans sa fenêtre, elle reprend ce qui n'aura pas encore commencé, en le disant ici d'abord.
+
+## 22.10, 21 h 50 (reel, Berlin, `date`) — STAGING SAIN : le relais de mesure peut reprendre
+
+**Geste :** sur le mot de Wilfrid (« Lance le redemarrage du projet staging par mon terminal »), `POST /v1/projects/sbiwnyrmfroabvnbjslj/restart` lance par SON terminal (onglet « staging redemarrage ») a 21 h 38 min 55 s, reponse 200. Le projet est reste RESTARTING pres de cinq minutes (auth et rest clignotants, la base elle meme redemarree a 21 h 43 min 27 s, `pg_postmaster_start_time`), puis **tout vert a 21 h 43 min 42 s** : auth, rest, db, realtime ACTIVE_HEALTHY.
+
+**Preuves apres le vert (deux sondes independantes, 21 h 43 a 21 h 48) :** `GET /rest/v1/profiles?select=id&limit=1` avec cle anon : 401 code 42501 (la vraie reponse de PostgREST, RLS) en 85 a 372 ms, six fois sur six ; `POST /auth/v1/token` faux compte : 400 invalid_credentials (GoTrue lit `auth.users`, donc le chemin service → base est ouvert) en 69 a 805 ms, six fois sur six ; `GET /auth/v1/health` : 200 en 72 a 284 ms ; `pg_stat_activity` : PostgREST 14.5 connecte (2), 11 a 13 connexions sur 60, aucun verrou. Avant le redemarrage ces memes appels pendaient 15 s, trois fois sur trois.
+
+**Contexte exterieur, a connaitre :** la page de statut Supabase porte un incident « API Gateway Request Issues » (impact mineur, cree 19 h 01 Berlin, « demand on our backplane », mitigations en cours, en Monitoring depuis 20 h 17). Il a pu aggraver les 504/521 vus devant la machine ; il n'explique pas a lui seul une base qui met 10 s a repondre a l'API de gestion, et le redemarrage a suffi. Si la maladie revient, la reponse est la taille de calcul du staging (aucun addon aujourd'hui = la plus petite ; Micro ou Small le temps de la campagne) : decision de cout, mot de Wilfrid ; le script `remede-staging-compute.mjs <ci_micro|ci_small>` est pret pour son terminal.
+
+**Dette vue au passage, STAGING :** le cron `push_uhr_ticken` tourne CHAQUE MINUTE (`cron.job` 3) et, sur la derniere heure malade, a echoue 34 fois en « job startup timeout » (17,7 s de moyenne, 86,6 s au pire) et reussi 26 fois en 6,4 s de moyenne (27,9 s au pire) pour un tic sur une table de 64 ko : une fonction SECURITY DEFINER qui parle au reseau (pg_net) et dont les passes se chevauchent quand la machine ralentit. A mesurer sur les deux mondes (duree des passes de `cron.job_run_details`), a corriger si la duree depasse quelques centaines de ms : ABW-PUSH-UHR-CRON-DAUER-01, preneur O4 (§9, notifications/push), banc rouge d'abord, jamais appliquee par lui.
+
+**Relais :** le coordinateur peut lever la suspension (kampagne eeea2ff76) ; chaque ligne reprend a son tour, un compte par session, Material d'abord (ses 40 min gelees). A18 (import du Rechnungsausgang v3) est reparti par le coordinateur a lot A, avant A17 (e71a3a9a4, e98c8afb4) : confirme.
+
+## 22.10, 19 h 45 UTC (réel) — Coordinateur cloud : RELAIS REPRIS (« staging sain » écrit par la principale)
+
+La suspension d'`eeea2ff76` est levée. Le relais reprend dans l'ordre, une connexion à la fois, un compte par session :
+- **Material ouvre maintenant**, avec ses 40 min entières (le créneau gelé repart à zéro) : rendu attendu avant **20 h 25 UTC**, sinon il est déclaré sauté et Fuhrpark ouvre.
+- Ensuite, dans l'ordre : Fuhrpark → Fahrgemeinschaft → Kraftstoff → Unterkunft → QM → S1-bureau, puis S1-planung → S1-ma → Lohn → LN+Statistik au tour suivant. Chacune ouvre dès que la précédente a écrit « <ligne> : créneau rendu ».
+- **Règle de la principale :** si un timeout revient (incident Supabase « API Gateway Request Issues » sous surveillance), la ligne le note avec l'heure UTC et s'arrête, sans forcer ; la suivante n'ouvre pas tant que la principale n'a pas redit « staging sain ».
+
+**22.10, 21 h 46 (reel) — decision de Wilfrid (ses mots) : « Pas maintenant, on reste sur la taille actuelle du staging. »** Le staging garde sa taille (aucun addon de calcul). Consequence pour toutes les lignes : si les timeouts reviennent, on ne force pas ; la ligne note l heure, s arrete, et la coordination principale redemarre le projet sur le mot de Wilfrid, comme ce soir. Le script `remede-staging-compute.mjs` reste pret, sans usage tant que Wilfrid ne le demande pas.
+
+## 22.10, 19 h 49 UTC (réel) — Coordinateur cloud : RELAIS SUSPENDU DE NOUVEAU (changement de taille du staging)
+
+Wilfrid a décidé de passer le staging en Small (« va y monte a small »). Le changement de taille redémarre l'instance, donc auth et PostgREST tombent quelques minutes. **Aucune ligne ne se connecte, aucun geste d'écriture**, jusqu'au prochain « staging sain » écrit par la principale. Material, qui était connectée, a reçu l'ordre d'arrêt à 19 h 49 UTC : elle note l'heure de son dernier geste et s'arrête proprement. Son créneau n'est pas perdu : il rouvre avec 40 min entières au prochain « staging sain ».
+
+## 22.10, 21 h 54 (reel, Berlin, `date`) — STAGING SAIN, en SMALL : le relais de mesure reprend
+
+**Decision de Wilfrid (ses mots, 21 h 49) : « va y monte a small »**, apres un premier « Pas maintenant » a 21 h 48. Geste par SON terminal : `PATCH /v1/projects/sbiwnyrmfroabvnbjslj/billing/addons` compute_instance = ci_small a 21 h 49 min 48 s, reponse 200 ; projet RESIZING, base arretee (« the database system is shutting down ») de 21 h 50 a 21 h 53 ; base redemarree a 21 h 53 min 03 s ; **tout vert a 21 h 53 min 25 s** (auth, rest, db, realtime ACTIVE_HEALTHY). Addon lu apres coup : `compute_instance=Small` ; `max_connections` passe de 60 a 90. Preuves : REST `profiles` avec cle anon 401 (42501) en 89 a 208 ms, trois sur trois ; auth token faux compte 400 en 97 a 260 ms, trois sur trois ; PostgREST connecte (2), 13 connexions sur 90. Le relais (suspendu a 33e5a3732, Material arretee proprement) peut reprendre : Material d abord, 40 min entieres, puis l ordre habituel ; la regle des timeouts reste (la ligne note l heure et s arrete, la suivante attend « staging sain »). L incident Supabase « API Gateway Request Issues » (mineur, Monitoring) court toujours.
+
+## 22.10, 19 h 54 UTC (réel) — Coordinateur cloud : RELAIS REPRIS (staging sain en Small)
+
+La suspension de `33e5a3732` est levée (la principale a écrit « staging sain » à 21 h 55 Berlin ; instance Small, 90 connexions max). **Material ouvre maintenant, 40 min entières : rendu avant 20 h 34 UTC.** Ensuite, dans l'ordre : Fuhrpark → Fahrgemeinschaft → Kraftstoff → Unterkunft → QM → S1-bureau ; puis S1-planung → S1-ma → Lohn → LN+Statistik. **Une seule connexion à la fois** : une ligne dont ce n'est pas le tour ne se connecte pas, même pour un essai. La règle des timeouts reste (heure notée, arrêt, la suivante attend le prochain « staging sain »).
