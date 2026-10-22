@@ -1645,3 +1645,20 @@ refuse le rôle, je le note et passe à la suite sans forcer. S034
 (chapitre 7, Einsatzleitung → Bestätigungen → réponse stellvertretend)
 recoupe directement mon test `UnbestaetigtBoard` déjà préparé (train 2) —
 celui-là est confirmé dans mon périmètre de compte.
+
+## ⛔ 22.10, 20 h 20 — PAS DE POSE CE SOIR : le correctif fan-out casse un banc reel, A/B prouve
+
+Suite complete sur 9fc703d83 (cb164e08d + fan-out) : 36 073 verts, 3
+depassements de 20 s (agenten-nachspiel-sain-r26 x2, speicher-und-spur x1).
+Rejoue SEUL sur machine calme (CPU 0 %, 1,3 Go libres) : r26 4/5 rouges a
+20 s pile, deterministe. **A/B dans le meme worktree : cb164e08d -> r26 5/5
+en 29 s ; 9fc703d83 -> 4/5 rouges.** Le correctif casse donc la restauration
+(backup) par un couplage INDIRECT (r26 n'importe que storage.js et backup.js,
+inchanges) — hypothese : la drossel de 15 s / le planer a gigue atteints par
+un chemin de relecture que la restauration emprunte. Ces bancs (src/__tests__
+racine) n'etaient pas dans les 408 fichiers de voisins du correctif : la suite
+complete reste le seul juge, troisieme fois aujourd'hui. Rendu au coordinateur
+(auteur du correctif), rouge d'abord, voisins elargis a src/__tests__ entier.
+**Production stable depuis B (15 tx/s, temps reel sur filets de 20 s)** : la
+pose attend un sha corrige + suite complete verte ; heure au mot de Wilfrid.
+Le temoin « avant » de 19 h 35 reste valable.
