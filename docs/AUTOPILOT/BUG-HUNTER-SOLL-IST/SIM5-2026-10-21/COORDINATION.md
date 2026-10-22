@@ -1373,3 +1373,17 @@ retenter Verlauf qui/quand, la ligne LO d'octobre, et le balayage demandé —
 je ne relance pas ces trois points tout de suite pour ne pas resolliciter
 un pooler encore en décroissance. Réponse envoyée au coordinateur cloud
 avec cette réconciliation.
+
+## ⛔ 22.10, 17 h — GEL DU FIL CPU, ordre de Wilfrid (ses mots)
+
+« en ce moment quand on ecrit en production ca saute... stp ne travaille plus
+sur le cpu problem pour l instant... laisse la version d hier.. ne change plus
+rien. » **Donc : la version d'hier (index-DDW1eYaE.js) reste servie sur les
+deux mondes, RIEN ne change, aucune pose, aucune migration, aucune sonde de
+production, et le correctif cpu/signal-fanout est mis en PAUSE** (ce qui est
+deja ecrit se pousse et s'arrete la). Le symptome qu'il decrit (« ecrire en
+production ca saute ») est coherent avec la queue de l'incident : les onglets
+encore sur le nouveau build maintiennent la relecture en eventail tant qu'ils
+n'ont pas recharge ; cela decroit tout seul — et on n'y touche pas, c'est
+l'ordre. **La campagne SIM5 continue normalement** (mesures, corrections O*,
+integration) : seul le fil CPU est gele, jusqu'au mot de Wilfrid.
