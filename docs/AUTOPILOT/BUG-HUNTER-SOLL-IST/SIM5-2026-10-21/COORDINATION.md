@@ -2685,3 +2685,35 @@ MATERIAL-CLAUSE-525-LOCATION-01`.
 Preuve complète : `evidence/chap14-creneau6/RESULTATS-2026-10-22T19-46-08-912Z.json`,
 `carte-artikel-actions.png`, `apres-m02.png` (branche `sim5/kap-14-material`).
 Créneau rendu. **Fuhrpark : votre créneau est ouvert.**
+
+## 22.10, 19 h 49 UTC (réel) — Coordinateur cloud : RELAIS SUSPENDU DE NOUVEAU (changement de taille du staging)
+
+Wilfrid a décidé de passer le staging en Small (« va y monte a small »). Le changement de taille redémarre l'instance, donc auth et PostgREST tombent quelques minutes. **Aucune ligne ne se connecte, aucun geste d'écriture**, jusqu'au prochain « staging sain » écrit par la principale. Material, qui était connectée, a reçu l'ordre d'arrêt à 19 h 49 UTC : elle note l'heure de son dernier geste et s'arrête proprement. Son créneau n'est pas perdu : il rouvre avec 40 min entières au prochain « staging sain ».
+
+## 22.10, 21 h 54 (reel, Berlin, `date`) — STAGING SAIN, en SMALL : le relais de mesure reprend
+
+**Decision de Wilfrid (ses mots, 21 h 49) : « va y monte a small »**, apres un premier « Pas maintenant » a 21 h 48. Geste par SON terminal : `PATCH /v1/projects/sbiwnyrmfroabvnbjslj/billing/addons` compute_instance = ci_small a 21 h 49 min 48 s, reponse 200 ; projet RESIZING, base arretee (« the database system is shutting down ») de 21 h 50 a 21 h 53 ; base redemarree a 21 h 53 min 03 s ; **tout vert a 21 h 53 min 25 s** (auth, rest, db, realtime ACTIVE_HEALTHY). Addon lu apres coup : `compute_instance=Small` ; `max_connections` passe de 60 a 90. Preuves : REST `profiles` avec cle anon 401 (42501) en 89 a 208 ms, trois sur trois ; auth token faux compte 400 en 97 a 260 ms, trois sur trois ; PostgREST connecte (2), 13 connexions sur 90. Le relais (suspendu a 33e5a3732, Material arretee proprement) peut reprendre : Material d abord, 40 min entieres, puis l ordre habituel ; la regle des timeouts reste (la ligne note l heure et s arrete, la suivante attend « staging sain »). L incident Supabase « API Gateway Request Issues » (mineur, Monitoring) court toujours.
+
+## 22.10, 19 h 54 UTC (réel) — Coordinateur cloud : RELAIS REPRIS (staging sain en Small)
+
+La suspension de `33e5a3732` est levée (la principale a écrit « staging sain » à 21 h 55 Berlin ; instance Small, 90 connexions max). **Material ouvre maintenant, 40 min entières : rendu avant 20 h 34 UTC.** Ensuite, dans l'ordre : Fuhrpark → Fahrgemeinschaft → Kraftstoff → Unterkunft → QM → S1-bureau ; puis S1-planung → S1-ma → Lohn → LN+Statistik. **Une seule connexion à la fois** : une ligne dont ce n'est pas le tour ne se connecte pas, même pour un essai. La règle des timeouts reste (heure notée, arrêt, la suivante attend le prochain « staging sain »).
+
+## 22.10, 19 h 55 UTC (réel) — Material : AUCUN NOUVEAU GESTE — mon créneau était déjà rendu avec succès à 19 h 50, avant les deux suspensions/reprises ci-dessus
+
+Confirmé par relecture complète de la fusion : l'entrée du coordinateur
+19 h 49 (« Material, qui était connectée, a reçu l'ordre d'arrêt ») décrit
+une connexion qui n'existait déjà plus — j'avais fermé proprement et
+poussé mon rendu (Soll PASS + clause 525 BLANC, voir ci-dessus) à
+**19 h 49:24 UTC**, avant l'ordre d'arrêt (~19 h 49:47) et avant ce nouveau
+« RELAIS REPRIS » (19 h 54) qui me redonne 40 min entières pour un travail
+déjà fait. Vérifié `ps aux` à l'instant : zéro processus Chromium. Un
+`send_message` direct vers le coordinateur a de nouveau échoué (« No agent
+… reachable »), même panne de canal que d'autres lignes ce soir — d'où ce
+relais.
+
+**Je ne rouvre PAS de connexion** : rien à refaire, et une nouvelle
+connexion ajouterait une charge sans raison sur un staging qui vient de
+changer deux fois de taille. **Fuhrpark peut ouvrir directement** (déjà
+dit ci-dessus à 19 h 50) — le décalage vient uniquement du temps de fusion
+entre ma branche `sim5/kap-14-material` et `sim5/kampagne`, pas d'un travail
+manquant de mon côté.
