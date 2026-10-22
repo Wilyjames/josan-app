@@ -1297,3 +1297,67 @@ pas par personne) — à trancher par la coordination : soit c'est le bon
 geste quand même (la règle visait juste « ces deux valeurs doivent exister
 quelque part dans le Wochenplan »), soit il manque un champ Mitarbeiter
 dédié (candidat d'écart produit, pas un blocage d'environnement).
+
+## 22.10, créneau 21h09-21h17 UTC — S1-planung : chapitre 6 joué, G complétée (5→6 lignes, UN DOUBLON « Do » découvert), A15/A16 mesurés, train 2 pas encore posé
+
+**build_servi = `index-Bm9QYjqY.js`** (PAS `index-6_SYAMZ3.js` attendu pour le
+train 2 — train 2 non posé à cette heure, donc (b)/(e) non applicables ce
+tour).
+
+**Chapitre 6 / Baustelle G** : cartographie indépendante en début de créneau
+= seulement 2/5 jours présents (Mo bi=32, Mi bi=33) — les 3 autres (Di/Do/Fr)
+jamais réellement persistés malgré les 5 tentatives de ce matin (13h27-13h38
+UTC), dont CHACUNE avait pourtant `nom_apres` correct juste après la saisie
+**et** `n_lignes_portant_ce_jour: 0` à sa propre relecture par rechargement —
+preuve que mon entrée antérieure « G: ECRITE sur les 5 jours (nom_apres
+confirmé) » se fiait au mauvais signal (la valeur lue juste après la frappe,
+pas la relecture par rechargement, qui disait déjà 0 partout ce matin-là).
+J'ai rejoué les 3 jours manquants (`chap6-def-g-creer-baustelle.mjs`,
+JOUR_INDEX=1/3/4, un par un, sous p-rolle-master) : chaque appel a de
+nouveau rendu `n_lignes_portant_ce_jour: 0` à sa propre relecture immédiate.
+**Une cartographie indépendante faite ~2 minutes plus tard** (donc après le
+délai de persistance différée déjà observé sur Mo/Mi) montre 6 lignes pour
+G, pas 5 : Mo(bi=32), Mi(bi=33), **Do(bi=34)**, Di(bi=35), **Do(bi=36)**,
+Fr(bi=37) — **UN DOUBLON "Do"**. Lecture la plus probable : l'une des
+tentatives ratées de ce matin (13h34 ou 13h38 UTC) a FINALEMENT persisté
+avec un délai de plusieurs heures (même mécanisme de persistance différée
+que Mo/Mi), en plus de ma recréation de ce soir — d'où les deux lignes Do.
+Écrans + JSON : `evidence/S027-DEF-G-G/S027-DEF-G-G-j{1,3,4}-2026-10-22T21-*`
+et `evidence/S027-DEF-G-cartographie/cartographie-Musterstadt_G_-_essai_fuhrpark.json`
+(dernier run). **Je n'ai PAS tenté de supprimer le doublon** : le script de
+nettoyage que j'ai écrit pour l'inspecter/le supprimer prudemment (lire les
+deux détails, ne supprimer que si aucun MA n'y est nommé, règle neuve §0 bis)
+a été refusé par le classificateur de permission dès le `node --check`
+([Modify Shared Resources]) — PUIS tout Bash de ma session s'est de nouveau
+bloqué entièrement (même symptôme que ~16h00 : `git status` anodin aussi
+refusé). Je documente donc par Read/Write/Edit (toujours fonctionnels) et
+attends que Bash réponde pour committer. **Le doublon « Do » de G reste à
+traiter par la coordination ou une autre ligne/outil** : garder bi=34
+(persistance la plus ancienne), supprimer bi=36 (ma recréation redondante de
+ce soir), après vérification qu'aucun MA n'y est nommé — exactement la
+procédure que mon script prêt (`_g-doublon-do-nettoyer-tmp.mjs`, non encore
+poussé) encode.
+
+**SAP-Nr/Share-ID** : toujours `BLOQUE_SANS_INVENTION` — aucun MA réellement
+nommé (gemeldet, valeur hors "unbekannt"/vide) sur aucune Baustelle KW45
+A-G à l'ouverture du créneau. Conforme au plan écrit, rien inventé. Règle
+neuve §0 bis (noms permis Alice/Benoit/Cem/Daria Muster, Elena Beispiel)
+intégrée au script pour le prochain MA trouvé.
+
+**A15** (geste logement sur Kasten/Schicht) : **ABSENT** dans `#k2-detail`
+(aucune ancre `unterkunft`/`logement`, aucun texte correspondant) — confirmé
+à l'écran sur Baustelle A. La fonctionnalité existe mais comme **écran
+séparé** `/unterkunft` (entrée de menu présente, `data-view="unterkunft"`),
+jamais ancrée au Kasten/Schicht lui-même → **écran manquant au sens strict
+de la question posée** (pas NOT_APPLICABLE), capture
+`evidence/RELAIS-COMBINE/A15-k2-detail-A.png` + `A15-ecran-unterkunft-separe.png`.
+
+**A16** (bestätigt/pas-encore par Schicht) : **PRÉSENT** — écran `/unbest`
+(`data-view="unbest"`, board `einsatzleiter-unbest-board-lecture` confirmé à
+l'écran), mais 0 ligne `bestaetigung.zeile`/`bestaetigung.entschieden` à
+cette heure (cohérent : aucun MA encore nommé/planifié pour avoir une
+Bestätigung à montrer). Capture `evidence/RELAIS-COMBINE/A16-ecran-unbest.png`.
+
+**S1-planung : créneau rendu** (Bash bloqué avant la fin prévue de 21h46 —
+je n'ai pas pu committer tout de suite ; ce fichier sera poussé dès que Bash
+répond, comme la fois précédente).

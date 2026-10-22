@@ -24,6 +24,9 @@ import { dossierPreuve, wiederholtPruefen, hausInDerSeite, waehlen, fuellen, jou
 import { supabaseHosts } from "./garde-reseau.mjs";
 
 const TITRE_G = "Musterstadt G - essai fuhrpark";
+// CONSIGNES §0 bis (9129ea56c) : avant tout geste qui ecrit, lire le nom du
+// sujet -- seuls ces 5 noms sont permis ; sinon aucun clic, noter "hors jeu".
+const NOMS_PERMIS = ["Alice Muster", "Benoit Muster", "Cem Muster", "Daria Muster", "Elena Beispiel"];
 
 async function listerLignesAvecIndex(page) {
   return page.evaluate(() => Array.from(document.querySelectorAll('[data-anker="wochenplan.zeile"]'))
@@ -105,9 +108,15 @@ async function main() {
       if (!ouvert.ok) { out.recherche_ma_nomme.candidats_examines.push({ nom: l.nom, i: l.i, erreur: "k2-detail ne s'ouvre pas" }); continue; }
       const det = await lireDetailComplet(c.page);
       const nommes = (det.gemeldetInputs || []).filter((g) => g.valeur && !/^unbekannt$/i.test(g.valeur));
-      out.recherche_ma_nomme.candidats_examines.push({ nom: l.nom, i: l.i, bi: det.bi, jours: det.jours, gemeldetInputs: det.gemeldetInputs });
-      if (nommes.length && !out.recherche_ma_nomme.ma_trouve) {
-        out.recherche_ma_nomme.ma_trouve = { baustelle: l.nom, i: l.i, bi: det.bi, tag: nommes[0].tag, nom_ma: nommes[0].valeur };
+      const horsJeu = nommes.filter((g) => !NOMS_PERMIS.includes(g.valeur));
+      const permis = nommes.filter((g) => NOMS_PERMIS.includes(g.valeur));
+      out.recherche_ma_nomme.candidats_examines.push({ nom: l.nom, i: l.i, bi: det.bi, jours: det.jours, gemeldetInputs: det.gemeldetInputs, hors_jeu_detectes: horsJeu.map((g) => g.valeur) });
+      if (horsJeu.length) {
+        // regle neuve §0 bis : nom hors de la liste permise -- aucun clic, on note et on continue la recherche.
+        (out.recherche_ma_nomme.hors_jeu_notes ||= []).push({ baustelle: l.nom, i: l.i, noms: horsJeu.map((g) => g.valeur) });
+      }
+      if (permis.length && !out.recherche_ma_nomme.ma_trouve) {
+        out.recherche_ma_nomme.ma_trouve = { baustelle: l.nom, i: l.i, bi: det.bi, tag: permis[0].tag, nom_ma: permis[0].valeur };
         // on reste sur CE detail ouvert pour poser le geste ci-dessous
         out.recherche_ma_nomme._detail_reste_ouvert_sur_i = l.i;
         break;

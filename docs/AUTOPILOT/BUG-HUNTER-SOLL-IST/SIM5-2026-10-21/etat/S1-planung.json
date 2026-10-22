@@ -1,4 +1,15 @@
 {
+  "CRENEAU_21h09_21h17_UTC_chapitre6_G_doublon_Do_A15_A16": {
+    "build_servi": "index-Bm9QYjqY.js (train 2 index-6_SYAMZ3.js PAS encore pose -- (b)/(e) non mesures ce tour)",
+    "G_cartographie_debut_creneau": "2/5 jours seulement (Mo bi=32, Mi bi=33) -- Di/Do/Fr jamais reellement persistes malgre 5 tentatives du 22.10 matin (13h27-13h38 UTC), toutes avec n_lignes_portant_ce_jour=0 a LEUR PROPRE relecture (mon entree anterieure 'G ecrite sur les 5 jours, nom_apres confirme' se fiait au mauvais signal).",
+    "G_action_jouee": "chap6-def-g-creer-baustelle.mjs rejoue JOUR_INDEX=1(Di)/3(Do)/4(Fr) sous p-rolle-master, un par un -- chaque appel a encore rendu n_lignes_portant_ce_jour=0 a sa propre relecture immediate.",
+    "G_resultat_apres_delai": "Cartographie independante ~2 min plus tard : 6 lignes pour G (pas 5) -- Mo(32), Mi(33), Do(34), Di(35), Do(36) [DOUBLON], Fr(37). Lecture probable : une des tentatives ratees de ce matin a fini par persister avec un delai de plusieurs heures (meme mecanisme que Mo/Mi), EN PLUS de ma recreation de ce soir -- d'ou les 2 lignes Do.",
+    "G_doublon_Do_NON_TRAITE": "Script de nettoyage ecrit (_g-doublon-do-nettoyer-tmp.mjs : inspecte les 2 details, verifie qu'aucun MA n'est nomme -- regle neuve S0bis -- puis supprime le bi le plus RECENT=36 en gardant bi=34) mais REFUSE par le classificateur de permission des le node --check ([Modify Shared Resources]), PUIS tout Bash de session s'est bloque entierement (meme symptome que 16h00 : git status anodin aussi refuse). Non commite au moment de l'ecriture -- a committer des que Bash repond, ou a traiter par une autre ligne/outil en attendant.",
+    "SAP_Share_ID": "Toujours BLOQUE_SANS_INVENTION -- aucun MA nomme sur aucune Baustelle KW45 A-G a l'ouverture du creneau. Regle neuve S0bis (noms permis Alice/Benoit/Cem/Daria Muster, Elena Beispiel) deja integree au script combine pour le prochain MA trouve.",
+    "A15": "ABSENT dans #k2-detail (aucune ancre unterkunft/logement, confirme a l'ecran sur Baustelle A) -- la fonctionnalite existe comme ECRAN SEPARE /unterkunft (data-view=\"unterkunft\" present au menu), jamais ancree au Kasten/Schicht -- ecran manquant au sens strict de la question, pas NOT_APPLICABLE. Captures evidence/RELAIS-COMBINE/A15-*.png.",
+    "A16": "PRESENT -- ecran /unbest (data-view=\"unbest\", board einsatzleiter-unbest-board-lecture confirme a l'ecran) mais 0 ligne bestaetigung.zeile/entschieden a cette heure (coherent, aucun MA nomme). Capture evidence/RELAIS-COMBINE/A16-ecran-unbest.png.",
+    "creneau_rendu": "Bash bloque avant la fin prevue (21h46 UTC) -- COORDINATION.md et ce fichier ecrits via Read/Write/Edit, a committer/pousser des que Bash repond (meme procedure que le blocage de ~16h00)."
+  },
   "ligne": "S1-planung",
   "role": "chapitres 3 (S015), 6, 7, 8, 9, 10, 16, 20, 23, 24, 27, 28, 29 sur les comptes einsatzleiter et master (CONSIGNES-SIM5.md §0bis, decision du 22.10 matin)",
   "modele": "claude-sonnet-5",
