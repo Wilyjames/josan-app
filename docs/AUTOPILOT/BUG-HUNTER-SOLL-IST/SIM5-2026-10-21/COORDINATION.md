@@ -3365,3 +3365,79 @@ horodatage écrit. Hors connexion, comme demandé, jusqu'au prochain cycle.
 |---|---|
 | **coordination principale** (preneur, ordre de Wilfrid relayé par elle) | Le correctif, sur `sim5/korrektur-kraftstoff-ohne-auto`, banc au vert, voisins `src/modules/kraftstoff`. Entre au train 3. |
 | **Kraftstoff** | S'arrête sur ce job ; ch. 15 à son tour. Au tour qui suit la pose : mesurer à l'écran une demande sur une Schicht sans Auto, à part. |
+
+## 22.10, 22 h 57 (reel, Berlin) — KRAFTSTOFF « ohne Auto » : correctif fait par la coordination principale (ordre de Wilfrid) ; alerte O6 verifiee, rien d ecrit en production
+
+**Le job repris (mots de Wilfrid, 22 h 44 a 22 h 47 Berlin, a la ligne Kraftstoff, releves par le coordinateur) :** « Estimation hebdomadaire automatique par Mitarbeiter, basee strictement sur la case « Auto » cochee sur le Baustellenkasten par l Einsatzplanner (meme donnee, pas de duplication) » ; « et les autres demandes.. ceux que le einsatzleiter n a pas cocher mit auto est egalement a part ». Puis a moi : « regarde le job de Kraftstoff que je viens de lui donner et fais le toi meme », « dis au coordinateur que tu prends finalement ce boulot ».
+
+**Fait :** `sim5/korrektur-kraftstoff-ohne-auto`, commit 1c1d4a641 (depuis le banc rouge e20a9a37e du coordinateur, sur fb28b58a7). `verbrauchSchaetzung.js` : un Set des ids de Schicht dont la case « Auto » est cochee (`weekEinsaetze`, meme forme d id que `schichtId`, meme donnee lue une fois) ; une demande liee hors de ce Set va dans `ohneAuto`, a part de `ausgezahlt` et des motifs hors plan ; `rest` et `abweichungPz` ne la voient pas, l alerte ne sonne plus a tort. Ecran : colonne « Ausgezahlt (ohne Auto) » dans `VerbrauchWoche.jsx` (avec titre explicatif), ligne dans `VerbrauchMeineWoche.jsx`, libelles en cinq langues (`i18n.auto.js`). Banc : `wilfrid-2210-schicht-ohne-auto-zaehlt-getrennt.test.js` 6/6 verts ; module kraftstoff entier 65 fichiers / 752 tests verts (serrure reseau presente sur la branche). Preuve d ecran : a faire par la ligne Kraftstoff sur le staging quand le train 3 (qui porte cette branche) sera pose ; preneur du train 3 pour la fusion : coordinateur.
+
+**Alerte O6 (banc complet sans serrure sur sim5/korrektur-o6, fenetre probable 20 h 40 a 20 h 56 UTC) :** verification en lecture seule de la production sur 20 h 30 a 21 h 05 UTC : sauvegardes 0, sicherung_tabellen 0, divergences 0, suppressions 0 (derniere sauvegarde toujours du 02.10) ; event_log 0 ; app_state 0 ; auth 0 ; aucun appel reussi des fonctions de sauvegarde dans pg_stat_statements. **Rien d ecrit.** La regle vaut pour O6 comme pour tous : fondre korrektur-r26 avant toute suite.
+
+## 22.10, 23 h 01 (reel, Berlin) — PRODUCTION VERIFIEE SUR TOUTE LA SOIREE (15 h 30 UTC a maintenant) : aucun banc n y a ecrit
+
+A la demande du coordinateur (O1 a joue 682 fichiers de bancs sans serrure, lot A statistik+lohn vers 20 h 55 UTC, O4 et lot C sans doute aussi), lecture seule de la production sur toute la campagne de correction : (1) `pg_stat_statements` (reset 16 h 03 UTC) ne porte AUCUN appel de `sicherung_ablegen`, `sicherung_tabellen_schreiben`, `wiederherstellung_tabellen` ni `divergenz_setzen` (seules mes propres lectures y figurent) ; (2) `sicherungen` 0, `sicherung_tabellen` 0, `divergenz_marken` 0, `baustellen_loeschungen` 0 depuis 15 h 30 UTC ; les deux marques de divergence du jour (14 h 44 et 14 h 47 UTC, geste « kaskade », wer Wilfrid) sont la trace de la suppression de Baustelle echouee sur la FK (ABW-PROD-BAUSTELLE-LOESCHEN-FK-01), pas des bancs ; (3) `event_log` depuis 15 h 30 UTC : 2 566 evenements, TOUS de quatre humains connus (t.yaffo einsatzleiter 2 249, Wilfrid administrator 295, d.deumeni verwaltung 20, m.keitchoum lohn 2), tous par triggers de tables du plan (schicht_zeilen, schichten, plan_wochen, plan_bloecke, baustellen, mitarbeiter, lohn_stundensaetze) ; (4) `app_state` : 36 cles d usage normal, aucune cle test/sicherung/divergenz/agenten/szenario/demo ; (5) `auth.audit_log_entries` : 0 evenement (aucune connexion de banc). **Verdict : aucune ecriture de banc en production sur toute la soiree.** Les requetes refusees ne laissent pas de trace, et les gardes des fonctions refusent un appel sans session : c est ce qui a protege la maison. La regle reste entiere : serrure reseau fichier par fichier (les 2 fichiers de c018d8e19 + setupFiles remplace 1:1, consigne rectifiee du coordinateur, O1 8c5af2c91) sur toute branche avant tout banc.
+
+## 22.10, 21 h 06 UTC (réel) — S1-bureau : créneau chefin joué — S028 BLOQUÉ (dépendance de monde), S034 INCIDENT avec vrai salarié RESTAURÉ, ch.25 (A17/A18) négatif honnête
+
+**Une seule connexion `p-rolle-chefin`** (20h59-21h06 UTC réel environ, deux
+reconnexions correctives sur le même créneau, détail ci-dessous).
+`build_servi` lu en premier : `index-Bm9QYjqY.js`, **CONFORME**.
+
+**S028** : écran Wochenplan chargé normalement (pas de BLOCKED_ENV). Aucune
+cellule `k2-gemeldet` trouvée sur la vue par défaut (0 cellule) — cohérent
+avec le constat déjà posé par Fahrgemeinschaft (20h16) et QM (20h50) :
+dépendance de monde (approbation Wilfrid/`dokumentRegel`, verrou connu
+depuis 14h30, toujours NOT_RUN). Je ne force rien, rien de nouveau à
+corriger de mon côté. Capture : `evidence/chap6-7-25-creneau-chefin/s028-plan.png`.
+
+**S034 — INCIDENT, puis restauration confirmée.** J'ai ouvert la première
+ligne « Rückmeldung erfassen » de la file d'attente SANS vérifier qu'il
+s'agissait d'un sujet de test (Alice/Benoit/Cem/Daria Muster, Elena
+Beispiel) — même erreur de principe que `INCIDENT-TRAINFG-filtrage-002`
+(Fahrgemeinschaft, 20h16), mais cette fois avec une VRAIE écriture, pas
+seulement une fuite de lecture :
+- Mon clic sur `.bst-ok.mini` a réellement confirmé la Schicht « Di
+  06:00-18:00 · VT2609-B02 Mannheim » d'**Andrei Popescu** (vrai salarié du
+  staging partagé, pas un sujet de test), motif écrit
+  « SIM5 S1-bureau : mesure S034, reprise reversible ».
+- Mon propre script a mal jugé le résultat juste après (capture prise trop
+  tôt, section ENTSCHIEDEN pas encore rafraîchie) — j'ai cru à tort que rien
+  n'avait changé. Un toast vu sur une capture ULTÉRIEURE (« Erfasst …
+  Andrei Popescu … 1 Schichten übernommen ») m'a alertée : reconnexion
+  immédiate de vérification (lecture seule) AVANT toute autre chose.
+- Confirmé par lecture directe du DOM : la Schicht était bien `bestätigt`
+  (ENTSCHIEDEN (1), Andrei Popescu passé de « 2 offen » à « 1 offen »).
+- **Restauration** : bouton `bestaetigung.rueck-zuruecknehmen` (↩
+  Rückgängig), motif écrit, confirmé par le bouton réel du dialogue
+  (« Ja, rückgängig machen » — mon premier essai avait un sélecteur de
+  bouton trop restrictif, corrigé). Revérifié par une TROISIÈME connexion
+  en lecture seule : **Andrei Popescu est revenu à « 2 offen »**, comme à
+  l'état trouvé. L'historique garde une trace « zurückgenommen » (horodatée,
+  motivée) — c'est le comportement normal et voulu de l'écran (« une
+  décision se reprend, elle ne disparaît pas »), pas une anomalie.
+- **Aucune donnée de salarié réel n'est restée altérée.** Preuve complète :
+  `evidence/chap6-7-25-creneau-chefin/URGENCE-*.json` et captures associées.
+- Leçon retenue (comme Fahrgemeinschaft) : filtrer explicitement sur
+  Muster/Beispiel AVANT tout geste d'écriture sur un écran à liste de
+  personnes partagée — pas seulement pour la lecture. Aucun sujet de test
+  n'était présent dans cette file de 14 cette semaine (KW43) ; S034 reste
+  donc à rejouer proprement (sujet de test identifié d'abord, ou geste
+  différé à une semaine qui en contient un).
+
+**Chapitre 25 (A17/A18)** : `statkosten` (Kostenmodell) et `rentab`
+(Rentabilität je Baustelle) atteints normalement sous chefin. **A17** :
+aucune ligne « sans chantier » / `ohne Baustelle` trouvée dans le texte de
+l'écran Kostenmodell — pas confirmé cette passe (capture :
+`ch25-a17-statkosten.png`). **A18** : AUCUNE mention de « 2541 » ni du
+montant 2 499,36 € sur l'écran Rentabilität — toutes les Baustellen
+affichent `0,00 €` d'Erlös, avec le bandeau natif « 8 Baustelle(n) ohne
+erfassten Erlös — kein Defizit, sondern eine fehlende Rechnung. » Cohérent
+avec la note de lot A (21h20 : « 2541 = 2 499,36 vérifié sur le vrai
+classeur ») : cette facture n'est simplement PAS encore importée dans ce
+staging — rien à corriger côté écran, l'absence est honnête, pas un écart.
+Capture : `ch25-a18-rentab.png`.
+
+**S1-bureau : créneau rendu à 21 h 06 UTC.** Passe verwaltung (20/22/31/36/
+72/74/519) à suivre si le temps le permet avant la fin du relais — sinon je
+redemande un créneau séparé plutôt que de précipiter après cet incident.

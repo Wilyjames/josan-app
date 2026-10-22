@@ -1,0 +1,6 @@
+{
+  "quand": "2026-10-22T21:03:52.486Z",
+  "build_servi": "index-Bm9QYjqY.js",
+  "ligne_trouvee": true,
+  "erreur": "locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"bestaetigung.entschieden\"]').filter({ hasText: 'Andrei Popescu' }).first().getByText('Rückgängig')\u001b[22m\n"
+}
