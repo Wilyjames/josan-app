@@ -157,7 +157,7 @@ describe("③ « stamm » pour le Teamleiter — le droit existait, l'écran ét
       expect(ansichtenVon(r), `${r} a PERDU les Stammdaten`).toContain("stamm");
     const mit = PROFILE.filter((d) => ansichtenVon(d).includes("stamm")).sort();
     expect(mit, "exactement les trois d'avant, plus le Teamleiter")
-      .toEqual([...VORHER_STAMM, "teamleiter"].sort());
+      .toEqual([...VORHER_STAMM, "teamleiter", "einsatzleiter"].sort());
   });
 
   it("sa vue d'atterrissage ne bouge PAS (n°156 : allow[0])", () => {
@@ -167,7 +167,7 @@ describe("③ « stamm » pour le Teamleiter — le droit existait, l'écran ét
   });
 
   it("AUCUN autre profil ne gagne « stamm » au passage", () => {
-    for (const r of PROFILE.filter((p) => ![...VORHER_STAMM, "teamleiter"].includes(p)))
+    for (const r of PROFILE.filter((p) => ![...VORHER_STAMM, "teamleiter", "einsatzleiter"].includes(p)))
       expect(ansichtenVon(r), `${r} ne doit PAS voir les Stammdaten`).not.toContain("stamm");
   });
 
