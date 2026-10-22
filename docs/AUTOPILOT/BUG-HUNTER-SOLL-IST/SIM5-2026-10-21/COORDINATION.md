@@ -605,3 +605,30 @@ UTC, origine non établie. Trouvaille : les journaux de la passerelle sont dans
   créneau à deux navigateurs (même champ, refus de droit). Elle confirme le
   défaut `sSeriell` (clé tenue derrière une promesse jamais tenue), non couvert
   par son lot.
+
+**12 h 25 — second essai à deux navigateurs en cours** (Wilfrid : « Oui, je
+me connecte maintenant pour le second essai, avec mon compte master dans les
+deux origines comme ce matin ») ; C = `p-rolle-kraftstoff`. Objet de (c) :
+`state:lehren` (domaine « erfahrung » : master, chefin, teamleiter), une entrée
+marquée `sim5-essai-c-2210` ajoutée hors ligne par C, que le serveur doit
+refuser — pas « ziele », qui vit dans `state:koordination` et que tous les
+profils écrivent (le serveur juge les droits PAR CLÉ).
+
+**La recette du blocage `sSeriell` vue ce matin, pour O2 et pour S1-bureau**
+(« Problème CPU », staging, master sur deux origines) : clé
+`state:koordination` ; client B sur l'écran Lage, jamais rechargé depuis sa
+connexion. 09:23:12 UTC, B en ligne, `todoSpeichern(...)` : la promesse ne se
+tient pas en 30 s, et pourtant le serveur reçoit l'écriture (v174, 09:23:27) —
+lent mais passé. 09:29:54 UTC, même geste : la promesse ne se tient pas en 25 s,
+la file d'ausstand de B est VIDE, aucune bande, et le serveur reste à v175 —
+l'écriture n'est JAMAIS partie ; un rechargement de B à 09:31:40 la libère,
+la valeur est perdue. Contexte : 80 « statement timeout » au staging entre 09:02
+et 09:36, et sur A les écritures du Verlauf (`sSeriell(EVENTLOG_KEY)` dans
+`logEreignis`) bloquées. **Deux causes possibles, non départagées** : la clé
+tenue par `sSeriell(KOORD_KEY)` derrière une promesse jamais tenue, OU une
+attente sur l'écriture du journal à l'intérieur de la chaîne d'écriture. Le
+test à écrire : un geste dont la promesse ne se tient jamais, tenu dans
+`sSeriell` sur une clé, ne doit pas retenir pour toujours le geste suivant sur
+la même clé — ET une écriture ne doit pas attendre le journal pour partir. Une
+écriture qui ne part jamais SANS rien dans `ausstand` est une perte de saisie
+(doctrine B violée).
