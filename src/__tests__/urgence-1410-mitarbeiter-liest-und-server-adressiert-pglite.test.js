@@ -105,7 +105,13 @@ beforeAll(async () => {
     try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
     catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
   };
-  for (const f of dateien.filter((x) => x !== NEU)) await spielen(f);
+  // 22.10.2026 — « AVANT la migration » veut dire : les seules migrations qui
+  // la PRÉCÈDENT. L'ancien filtre (`x !== NEU`) posait aussi celles d'APRÈS,
+  // si bien que la première migration postérieure touchant plan_woche_lesen
+  // (CPU 2210, 20261022130000) rendait déjà { grund: 'kein_recht' } et le
+  // témoin ④ ne voyait plus jamais l'exception d'avant. Le témoin mesure
+  // l'histoire : il se joue dans l'ordre de l'histoire.
+  for (const f of dateien.filter((x) => x < NEU)) await spielen(f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await db.exec(`
     insert into auth.users (id, email) values ('${PLANER}', 'planer1410@test'), ('${MA}', 'ma1410@test');
@@ -124,6 +130,9 @@ beforeAll(async () => {
   `);
   vorher.serverAvis = Number((await eins("select count(*) as n from public.notifications where an is null")).n);
   await spielen(NEU);
+  // Et l'état d'APRÈS est l'état COMPLET, dans l'ordre de production : les
+  // migrations postérieures à NEU se posent par-dessus, comme chez Supabase.
+  for (const f of dateien.filter((x) => x > NEU)) await spielen(f);
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 

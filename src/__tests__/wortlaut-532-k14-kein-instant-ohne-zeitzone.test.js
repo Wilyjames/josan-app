@@ -77,11 +77,23 @@ describe("K14 ① · aucun instant tiré en jour sans fuseau", () => {
   });
 });
 
-describe("K14 ② · la dernière définition des deux écrivains est celle de K14", () => {
-  for (const name of ["plan_woche_schreiben", "uebernahme_plan_woche"]) {
-    it(`${name} : définie en dernier par K14, le lundi passe par plan_montag`, () => {
-      expect(letzteDefinition(name)).toBe(K14);
-      const k = koerper(K14, name).join("\n");
+// 22.10.2026 — CPU 2210 : plan_woche_schreiben est LEGITIMEMENT redéfinie par
+// 20261022130000 (une Schicht/ligne/Baustelle inchangée ne se réécrit plus).
+// La LOI de ce banc ne change pas : la dernière définition, QUELLE QU'ELLE
+// SOIT, passe par plan_montag et ne tire aucun instant en jour sans fuseau.
+// Le banc nomme donc le dernier écrivain ATTENDU de chaque fonction au lieu
+// de supposer K14 pour toujours — supposer, c'est ce que ce fichier reproche
+// aux autres.
+const CPU2210 = "20261022130000_cpu_2210_plan_woche_schreiben_schneller.sql";
+const LETZTE_ERWARTET = Object.freeze({
+  plan_woche_schreiben: CPU2210,
+  uebernahme_plan_woche: K14,
+});
+describe("K14 ② · la dernière définition des deux écrivains est connue, et passe par plan_montag", () => {
+  for (const [name, datei] of Object.entries(LETZTE_ERWARTET)) {
+    it(`${name} : définie en dernier par ${datei === K14 ? "K14" : "CPU 2210"}, le lundi passe par plan_montag`, () => {
+      expect(letzteDefinition(name)).toBe(datei);
+      const k = koerper(datei, name).join("\n");
       expect(k).toMatch(/v_monday := public\.plan_montag\(/);
       expect(wirkt(k).match(FAUTE)).toBeNull();
     });
