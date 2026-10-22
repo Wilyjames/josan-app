@@ -206,6 +206,17 @@ voisins du volet 4 que mes boucles n'avaient pas couverts : l'arbre vt-lns
 (labels `lohn_sonderfall_*`). Si le train 2 est refondu, il prend ces
 commits avec le reste de la branche.
 
+## A17 · M06-M12 (22.10, 21 h 12 — demandé par la coordination, 23 h 15+)
+
+Le banc « paie au centime » des dimensions M06-M12 est livré sur cette
+branche : `SOLL-RECALCUL-M06-M12.json` (24 oracles dérivés à la main) +
+`sim5-a17-paie-au-centime-m06-m12.test.js` (14 clauses, rouge d'abord,
+adaptateurs d'O4 — aucun second calcul). **VERDICT : AUCUN ÉCART, au centime
+et au dixième de centime** — nuit/dimanche/férié, ÜZ (état n°282), absences
+(n°64), plancher 8 h + Sonderfall, Tankgeld, Unterkunft (pincée comme coût,
+pas retenue), mois composite par `berechneLohnMonat`. Détail :
+`fix/FEATURE-ISTZEITEN-A17-CENTIME-M06-M12.md`.
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :

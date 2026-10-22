@@ -86,6 +86,12 @@
     "ordre_2": "ÜZ au-dela de 8 h : ATTEND la preuve d'ecran de la ligne Lohn — pas touche.",
     "ordre_3": "pourcentages 1 decimale tronquee : fonction unique d'O4 — mes lecteurs se rebrancheront APRES, jamais recopiee."
   },
+  "a17_centime_m06_m12": {
+    "statut": "FAIT — AUCUN ECART",
+    "ordre": "Wilfrid 22.10 21 h 12 (CONSIGNES:280) : la paie exacte au centime, M06-M12 en plus des cinq de la fixture",
+    "resume": "SOLL-RECALCUL-M06-M12.json (24 oracles derives a la main) + banc sim5-a17-paie-au-centime-m06-m12 (14 clauses, rouge d'abord, adaptateurs d'O4/3bc036eec — aucun second calcul) : nuit/dimanche/ferie, UeZ (etat n°282, l'ordre 2 attend sa preuve d'ecran), absences n°64, plancher 8 h + Sonderfall, Tankgeld, Unterkunft (cout, pas retenue — pince), mois composite berechneLohnMonat. Quatorze clauses au centime du premier coup : rien a corriger, pas de AVANT/APRES.",
+    "fix_doc": "fix/FEATURE-ISTZEITEN-A17-CENTIME-M06-M12.md"
+  },
   "commits": ["7449bebc4 (concept)", "6772dc9c9 (volet 5)", "5e1e25bc6 (volet 4)", "a868d89f2 (volet 3)", "70d39954a (volets 1-2)", "1fb8e5c04 (corrections revue train 2)", "aeebfe66a (fiches FAKTEN sonderfall)", "f01cc46de (vt-lns plancher)", "ORDRE 1 : voir git log"],
   "reste": "ORDRE 2 en attente de la preuve d'ecran de la ligne Lohn ; rebranchement ORDRE 3 quand la fonction d'O4 existe. Ouvert pour la coordination : debrancher une a une les lectures brutes ist[e.id] (transition ALTE_LESER, chantier Z4) ; attribution de l'Aufstockung par Baustelle si Wilfrid la veut un jour (Statistik volontairement au reel)."
 }
