@@ -23,7 +23,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import * as XLSX from "xlsx";
-import { parseRegister, parseZeitraum } from "../lib/excel.js";
+import { parseRegister, parseZeitraum, zahlAusZelle } from "../lib/excel.js";
 import { rowAnrs } from "../modules/ln/rechnung.js";
 
 //  La forme du v3 : cinq lignes de KPI, une ligne vide, l'en-tête en ligne 7.
@@ -218,13 +218,19 @@ describe("A18 ⑥ reste (b) — « bez. » avec un encaissé de zéro : facture 
     expect(r.eingNetto).toBe(0);
   });
 
-  it("chemin ② — un montant ILLISIBLE rend le MÊME 0, et c'est l'ambiguïté", () => {
-    //  `geldAusZelle` rend 0 pour l'illisible (`zahlAusZelle` → NaN → 0).
-    //  « 2.974,24 EUR » en est : le lecteur retire l'espace, l'euro et le
-    //  pourcent, pas le mot « EUR ».
-    const r = ligne("2.974,24 EUR", 0, 0, "bez.");
-    expect(r.netto, "le montant n'est pas lu, et il vaut zéro sans le dire").toBe(0);
-    expect(r.eingNetto).toBe(0);
+  it("chemin ② — un montant illisible rend 0 AUSSI, mais il ne se tait plus", () => {
+    //  CETTE CLAUSE A ÉTÉ RÉÉCRITE. Elle disait d'abord que « 2.974,24 EUR »
+    //  valait 0 « sans le dire » — c'était vrai, et c'est exactement ce que
+    //  l'extension du 22.10 à 22 h 38 a réparé : ce montant se lit maintenant.
+    //  L'ambiguïté qu'elle gardait n'existe donc plus sous cette forme-là.
+    //  Ce qui reste vrai, et qu'elle garde désormais : un montant qu'on ne
+    //  sait VRAIMENT pas lire vaut toujours 0 — on ne devine pas un chiffre —
+    //  mais la ligne le NOMME, donc le 0 n'est plus muet.
+    const lu = ligne("2.974,24 EUR", 0, 0, "bez.");
+    expect(lu.netto, "le mot d'une monnaie ne cache plus le montant").toBe(2974.24);
+    const illisible = ligne("ca. 2974", 0, 0, "bez.");
+    expect(illisible.netto).toBe(0);
+    expect(illisible.geldNichtGelesen.map((d) => d.spalte)).toContain("netto");
   });
 
   it("chemin ③ — un encaissé vide avec un brut connu rend le NETTO, pas zéro", () => {
@@ -247,5 +253,147 @@ describe("A18 ⑦ reste (c) — le rapprochement marche sans A-Nummer", () => {
     //  liste VIDE pour que le `some(...)` cède la main au nom au lieu de jeter.
     expect(rowAnrs(r), "une liste vide laisse le nom du chantier rapprocher").toEqual([]);
     expect(r.baustelle).toBe("Baustelle Nord");
+  });
+});
+
+// ============================================================
+//  EXTENSION ÉCRITE DU 22.10 À 22 h 38 (CONSIGNES §0 bis, kampagne 0aedeeca2,
+//  par délégation, signée « coordinateur cloud ») — LIMITÉE AU LECTEUR DE
+//  L'IMPORT DU RECHNUNGSAUSGANG. Deux choses, et rien de plus : le mot « EUR »
+//  se retire comme le signe €, et une cellule d'argent NON LUE ne rend plus 0
+//  en silence — elle se nomme.
+// ============================================================
+describe("A18 ⑧ le mot « EUR » se retire comme le signe €", () => {
+  it("« 2.974,24 EUR » vaut 2 974,24, collé ou espacé", () => {
+    const [a] = parseRegister(mappe([["Mai 2026", blatt([
+      ["2800", null, "Baustelle Nord", "Kunde A", "2.974,24 EUR", "2.974,26 EUR", "2.499,38EUR", 0, "teilweise", "04.05.2026", "04.05.2026", 2026],
+    ])]]));
+    expect(a.netto, "le mot d'une monnaie n'est pas un chiffre, et il n'empêche pas de lire").toBe(2974.24);
+    expect(a.brutto).toBe(2974.26);
+    expect(a.eingB).toBe(2499.38);
+    expect(a.eingNetto, "et le calcul proportionnel retrouve le centime du cas 2541").toBe(2499.36);
+  });
+
+  it("le lecteur de nombre de la maison, lui, NE CHANGE PAS pour ses autres appelants", () => {
+    //  La condition écrite de l'extension : elle est limitée à l'import du
+    //  Rechnungsausgang. `zahlAusZelle` est exporté et lu ailleurs ; sa valeur
+    //  de retour reste donc exactement ce qu'elle était.
+    expect(zahlAusZelle("2.974,24 EUR"), "hors de cet import, « EUR » reste illisible").toBeNaN();
+    expect(zahlAusZelle("2.974,24"), "et ce qu'il lisait, il le lit toujours").toBe(2974.24);
+    expect(zahlAusZelle("2.974,24 €")).toBe(2974.24);
+  });
+});
+
+describe("A18 ⑨ une cellule d'argent NON LUE se nomme, au lieu de valoir zéro en silence", () => {
+  it("la ligne porte un drapeau qui nomme la colonne, la cellule et la ligne du classeur", () => {
+    const [r] = parseRegister(mappe([["Mai 2026", blatt([
+      ["2688", null, "Baustelle Nord", "Kunde A", "ca. 2974", 3540, 3540, 0, "bez.", "04.05.2026", "04.05.2026", 2026],
+    ])]]));
+    expect(r.netto, "la valeur reste 0 — on ne devine pas un montant").toBe(0);
+    expect(Array.isArray(r.geldNichtGelesen), "la ligne dit ce qu'elle n'a pas su lire").toBe(true);
+    expect(r.geldNichtGelesen.length).toBe(1);
+    const d = r.geldNichtGelesen[0];
+    expect(d.spalte).toBe("netto");
+    //  Bloc KPI (6 lignes) + en-tête (ligne 7) → la première facture est en
+    //  ligne 8 du classeur, et « Netto » est la cinquième colonne : E8.
+    expect(d.zelle, "nommer la cellule, pour qu'on aille la lire").toBe("E8");
+    expect(d.zeile).toBe(8);
+    expect(d.roh, "et le texte tel qu'il est écrit, sans l'interpréter").toBe("ca. 2974");
+  });
+
+  it("une facture dont tous les montants se lisent ne porte AUCUN drapeau", () => {
+    //  Un drapeau qui se lève sur du normal ne serait plus un signal.
+    const [r] = parseRegister(mappe([["Mai 2026", blatt([
+      ["2801", null, "Baustelle Süd", "Kunde B", 500, 595, 595, 0, "bez.", "05.05.2026", "05.05.2026", 2026],
+    ])]]));
+    expect(r.geldNichtGelesen, "rien à signaler, donc rien de signalé").toBeUndefined();
+  });
+
+  it("une colonne d'argent VIDE n'est pas une cellule non lue", () => {
+    //  Vide se lit : c'est zéro, et la maison le sait. Le drapeau ne se lève
+    //  que sur un texte PRÉSENT qui ne se lit pas.
+    const [r] = parseRegister(mappe([["Mai 2026", blatt([
+      ["2802", null, "Baustelle Ost", "Kunde C", 300, null, null, null, "offen", "06.05.2026", "06.05.2026", 2026],
+    ])]]));
+    expect(r.netto).toBe(300);
+    expect(r.geldNichtGelesen).toBeUndefined();
+  });
+});
+
+// ============================================================
+//  LES DONNÉES BRUTES DU VRAI CLASSEUR, transmises par la coordination
+//  principale (lecture seule de sa part ; ici, fixture SYNTHÉTIQUE qui n'en
+//  reprend que les FORMES de date — aucune identité, aucun montant de client).
+// ============================================================
+describe("A18 ⑩ la facture 2688 est une vraie facture à 0 €, et non une perte", () => {
+  it("Netto 0 numérique, « bez. » : elle entre, elle vaut 0, et rien n'est signalé", () => {
+    //  Mesure de la principale (feuille August, L14) : Netto t=n v=0 w="0.00",
+    //  Brutto 0, Eingegangenes Brutto 0, Offen 0, Status « bez. ». Donc le
+    //  chemin ① du doute, et non le chemin ②.
+    const [r] = parseRegister(mappe([["August 2026", blatt([
+      ["2688", null, "Baustelle Nord", "Kunde A", 0, 0, 0, 0, "bez.", "14.08.2026", "14.08.2026", 2026],
+    ])]]));
+    expect(r && r.nr, "elle a un numéro, donc elle entre").toBe("2688");
+    expect(r.netto).toBe(0);
+    expect(r.eingNetto, "zéro encaissé sur zéro dû est juste").toBe(0);
+    expect(r.geldNichtGelesen, "un zéro LU n'est pas un zéro illisible : aucun drapeau").toBeUndefined();
+  });
+});
+
+describe("A18 ⑪ les vingt-cinq formes de période du vrai classeur", () => {
+  const jour = (d) => d && [d.getFullYear(), d.getMonth() + 1, d.getDate()].join("-");
+  const zr = (s) => { const z = parseZeitraum(s); return [jour(z.von), jour(z.bis)]; };
+
+  it("famille ① — le jour (ou jour.mois) à point final, puis le tiret", () => {
+    expect(zr("11.10.-15.12.2025"), "deux mois, deux bornes gardées").toEqual(["2025-10-11", "2025-12-15"]);
+    expect(zr("19.6.-22.08.2025"), "mois à un chiffre au début").toEqual(["2025-6-19", "2025-8-22"]);
+    expect(zr("12.-15.12.2025")).toEqual(["2025-12-12", "2025-12-15"]);
+    expect(zr("05.-16.01.2026")).toEqual(["2026-1-5", "2026-1-16"]);
+    expect(zr("19.-23.01.2026")).toEqual(["2026-1-19", "2026-1-23"]);
+    expect(zr("9.-17.01.2026"), "jour à un chiffre").toEqual(["2026-1-9", "2026-1-17"]);
+    expect(zr("09.-23.01.2026")).toEqual(["2026-1-9", "2026-1-23"]);
+    expect(zr("12.-25.01.2026")).toEqual(["2026-1-12", "2026-1-25"]);
+    expect(zr("09.-16.01.2026")).toEqual(["2026-1-9", "2026-1-16"]);
+    expect(zr("11.-17.04.2025")).toEqual(["2025-4-11", "2025-4-17"]);
+    expect(zr("17.-26.01.2026")).toEqual(["2026-1-17", "2026-1-26"]);
+    expect(zr("19.-27.01.2026")).toEqual(["2026-1-19", "2026-1-27"]);
+    expect(zr("05.-22.01.2026")).toEqual(["2026-1-5", "2026-1-22"]);
+    expect(zr("19.-31.01.2026")).toEqual(["2026-1-19", "2026-1-31"]);
+  });
+
+  it("famille ② — l'année à DEUX chiffres se lit 20xx, et les bornes se gardent", () => {
+    expect(zr("28.02-01.03.26"), "deux mois").toEqual(["2026-2-28", "2026-3-1"]);
+    expect(zr("04-05.03.26")).toEqual(["2026-3-4", "2026-3-5"]);
+    expect(zr("26.02-01.03.26")).toEqual(["2026-2-26", "2026-3-1"]);
+    expect(zr("06-07.03.26")).toEqual(["2026-3-6", "2026-3-7"]);
+    expect(zr("16.11-31.12.25"), "deux mois sur la même année").toEqual(["2025-11-16", "2025-12-31"]);
+    expect(zr("09-11.03.26")).toEqual(["2026-3-9", "2026-3-11"]);
+    expect(zr("09.02-08.03.26")).toEqual(["2026-2-9", "2026-3-8"]);
+    expect(zr("25.01-20.03.26")).toEqual(["2026-1-25", "2026-3-20"]);
+  });
+
+  it("famille ③ — l'espace parasite", () => {
+    expect(zr("12 - 15 .06.2026")).toEqual(["2026-6-12", "2026-6-15"]);
+  });
+
+  it("famille ④ — les DEUX fautes de frappe d'année restent ILLISIBLES et se nomment", () => {
+    //  « 28.01.206 » (trois chiffres) et « 27 -29.03.20226 » (cinq) sont des
+    //  fautes de frappe. La règle de la principale : elles doivent rester
+    //  illisibles et se signaler — JAMAIS une date inventée. Tronquer « 206 »
+    //  en 2006 ou « 20226 » en 2022 serait fabriquer une période.
+    expect(parseZeitraum("28.01.206")).toEqual({ von: null, bis: null });
+    expect(parseZeitraum("27 -29.03.20226")).toEqual({ von: null, bis: null });
+  });
+
+  it("une période illisible NOMME sa cellule, comme une cellule d'argent", () => {
+    const [r] = parseRegister(mappe([["Maerz 2026", blatt([
+      ["2900", null, "Baustelle Nord", "Kunde A", 500, 595, 0, 595, "offen", "28.01.2026", "28.01.206", 2026],
+    ])]]));
+    expect(r.von, "aucune date inventée").toBe(null);
+    expect(r.bis).toBe(null);
+    expect(r.zeitraumNichtGelesen, "la période muette se nomme").toBeTruthy();
+    expect(r.zeitraumNichtGelesen.roh).toBe("28.01.206");
+    expect(r.zeitraumNichtGelesen.zelle, "onzième colonne, première ligne de facture").toBe("K8");
+    expect(r.zeitraumNichtGelesen.zeile).toBe(8);
   });
 });

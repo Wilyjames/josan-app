@@ -161,3 +161,75 @@ Nummer ne dépend pas de l'A-Nummer. Clause posée.
 - banc du défaut : **16 passed (16)** ;
 - les quatre voisins + `ln` + `statistik` : **121 fichiers, 1819 tests,
   0 rouge**.
+
+---
+
+# L'extension écrite du 22.10 à 22 h 38, et les données brutes de la principale
+
+Source vérifiée : `CONSIGNES-SIM5.md` §0 bis, commit `0aedeeca2` du 22.10 à
+22 h 38 (+0200), **« par délégation de Wilfrid », signée « coordinateur
+cloud »**, avec « si Wilfrid dit autrement, sa parole remplace celle-ci ».
+C'est la forme juste : la décision dit qui l'a prise.
+
+## Le mot « EUR » — CORRIGÉ, et sans toucher au lecteur de la maison
+
+La condition de l'extension est explicite : elle ne vaut que pour cet import.
+`registerGeld` vit donc **à côté** de `zahlAusZelle` et `geldAusZelle`, qui
+gardent leur valeur de retour pour tous leurs autres appelants — c'est gardé
+par une clause (`zahlAusZelle("2.974,24 EUR")` rend toujours `NaN`).
+
+## La cellule d'argent non lue — CORRIGÉE : un zéro dit, pas un zéro muet
+
+La valeur reste 0 (on ne devine pas un montant), mais la ligne porte
+`geldNichtGelesen: [{ spalte, zelle, zeile, roh }]` : la colonne, la cellule
+du classeur, sa ligne, et le texte tel qu'il est écrit. **Vide ne lève aucun
+drapeau** — vide se lit, c'est zéro ; le drapeau ne se lève que sur un texte
+PRÉSENT qui ne se lit pas. Un drapeau qui se lèverait sur du normal ne serait
+plus un signal.
+
+## La facture 2688 — TRANCHÉE PAR LA MESURE : vraie facture à 0 €
+
+Donnée brute de la principale (feuille August, L14) : Netto `t=n v=0
+w="0.00"`, Brutto 0, Eingegangenes Brutto 0, Offen 0, Status « bez. ». C'est
+donc le chemin ① du doute, pas le ② : `eingNetto` 0 est **juste**, la ligne
+entre parce qu'elle a un numéro, et aucun drapeau ne se lève — un zéro **lu**
+n'est pas un zéro illisible. Clause posée.
+
+## Les 25 formes de période — UN SEUL LECTEUR, pas une pile de motifs
+
+Les 27 cellules restantes font 25 chaînes distinctes, en quatre familles. Je
+n'ai pas ajouté quatre motifs de plus : j'ai **remplacé** la pile par un
+lecteur unique, parce que la règle qui les unit est une seule phrase —
+**la fin est toujours complète, et le début ne porte que ce qui le
+distingue ; ce qui manque au début se lit SUR LA FIN**, jamais ailleurs et
+jamais inventé.
+
+| famille | exemple | lu |
+|---|---|---|
+| jour(.mois) à point final | `11.10.-15.12.2025` | 11.10.2025 → 15.12.2025 |
+| mois à un chiffre | `19.6.-22.08.2025` | 19.06.2025 → 22.08.2025 |
+| jour seul à point final | `12.-15.12.2025` | 12.12.2025 → 15.12.2025 |
+| année à deux chiffres | `28.02-01.03.26` | 28.02.2026 → 01.03.2026 |
+| jour seul sans point | `04-05.03.26` | 04.03.2026 → 05.03.2026 |
+| deux mois | `16.11-31.12.25` | les deux bornes gardées |
+| espace parasite | `12 - 15 .06.2026` | 12.06.2026 → 15.06.2026 |
+
+**Une année s'écrit sur DEUX ou QUATRE chiffres, jamais trois ni cinq.** Les
+deux fautes de frappe mesurées — `28.01.206` et `27 -29.03.20226` — restent
+donc **illisibles** : tronquer « 206 » en 2006 ou « 20226 » en 2022 serait
+fabriquer une période. Et elles **se nomment** : la ligne porte
+`zeitraumNichtGelesen: { zelle, zeile, roh }`, à la demande de la principale,
+pour qu'on sache laquelle aller corriger au lieu de la perdre en silence.
+
+## Ce qui est rejoué
+
+- banc du défaut : **27 passed (27)** ;
+- voisins + `lohn` + `ln` + `statistik` : **280 fichiers, 3548 tests, 0 rouge** ;
+- Gate Sweep : **55 passed (55)**.
+
+## Une clause de moi, réécrite parce que l'extension l'a périmée
+
+Ma clause ⑥② disait que « 2.974,24 EUR » valait 0 « sans le dire ». C'était
+vrai, et c'est précisément ce que l'extension répare : ce montant se lit
+maintenant. La clause garde désormais ce qui reste vrai — un montant qu'on ne
+sait VRAIMENT pas lire vaut toujours 0, mais il se nomme.

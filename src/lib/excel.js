@@ -313,40 +313,46 @@ export function exportWorkbook(data){
   XLSX.writeFile(wb,`Josan_Einsatzplanung_${heuteIso()}.xlsx`);}
 export function parseZeitraum(v){
   if(v instanceof Date)return{von:v,bis:v};
-  // SIM5 · A18, reste (a) — LES ESPACES AUTOUR DES SEPARATEURS. Le classeur
-  // reel ecrit aussi « 04 - 17 .05.2026 » : une espace avant le point du mois.
-  // Mesure de la coordination principale sur le vrai classeur : 28 periodes
-  // encore perdues, dont celle-la. Une espace collee a un point ou a un tiret
-  // n'est pas une information, c'est de la frappe ; on la retire AVANT de
-  // lire, donc une seule fois et pour toutes les formes, au lieu de semer des
-  // `\s*` dans chaque motif.
-  const s=clean(v).replace(/\s*([.\-\u2013])\s*/g,"$1");if(!s)return{von:null,bis:null};
-  const m=/^(\d{1,2})\.(\d{1,2})\.(\d{4})\s*[-\u2013]\s*(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s);
-  if(m)return{von:new Date(+m[3],+m[2]-1,+m[1]),bis:new Date(+m[6],+m[5]-1,+m[4])};
-  const m1=/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s);
-  if(m1){const d=new Date(+m1[3],+m1[2]-1,+m1[1]);return{von:d,bis:d};}
-  // SIM5 · ABW-RECHNUNGSAUSGANG-V3-IMPORT-01 — LES DEUX FORMES ABREGEES DU v3.
-  // Le classeur v3 ecrit la periode en economisant ce qui se devine : la FIN
-  // est toujours complete, et le DEBUT ne porte que ce qui le distingue.
-  //   « 04 -17.05.2026 »    : le debut n'a que son JOUR  -> mois et annee de la fin
-  //   « 18.05 -22.05.2026 » : le debut a jour et mois     -> annee de la fin
-  // Sans ces deux lignes, les deux formes tombaient au repli `revDate`, qui ne
-  // les lit pas : la facture entrait SANS bornes, donc muette pour le
-  // Statistiker et pour la Rentabilite, qui lisent la periode. Le mois et
-  // l'annee ne sont pas INVENTES, ils sont lus sur la fin de la meme chaine.
-  const m2=/^(\d{1,2})\s*[-\u2013]\s*(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s);
-  if(m2)return{von:new Date(+m2[4],+m2[3]-1,+m2[1]),bis:new Date(+m2[4],+m2[3]-1,+m2[2])};
-  const m3=/^(\d{1,2})\.(\d{1,2})\s*[-\u2013]\s*(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s);
-  if(m3)return{von:new Date(+m3[5],+m3[2]-1,+m3[1]),bis:new Date(+m3[5],+m3[4]-1,+m3[3])};
+  // SIM5 · A18 — LES ESPACES AUTOUR DES SEPARATEURS. Le classeur reel ecrit
+  // aussi « 04 - 17 .05.2026 » et « 12 - 15 .06.2026 » : une espace collee a un
+  // point ou a un tiret n'est pas une information, c'est de la frappe. On la
+  // retire UNE fois, avant toute lecture, au lieu de semer des `\s*` partout.
+  const s=clean(v).replace(/\s*([.\-–])\s*/g,"$1");if(!s)return{von:null,bis:null};
+  // SIM5 · A18 — UN SEUL LECTEUR POUR TOUTES LES FORMES, au lieu d'une pile de
+  // motifs qui grandit a chaque forme trouvee. Mesure de la coordination
+  // principale sur le vrai classeur : 25 chaines distinctes hors formes
+  // connues, en quatre familles. La regle qui les unit : LA FIN EST TOUJOURS
+  // COMPLETE, et le DEBUT ne porte que ce qui le distingue. Ce qui manque au
+  // debut se lit SUR LA FIN, jamais ailleurs et jamais invente.
+  //   « 11.10.-15.12.2025 »  jour.mois a point final, annee de la fin
+  //   « 19.6.-22.08.2025 »   mois a un chiffre
+  //   « 12.-15.12.2025 »     jour seul a point final, mois et annee de la fin
+  //   « 28.02-01.03.26 »     annee a DEUX chiffres -> 20xx
+  //   « 04-05.03.26 »        jour seul, sans point
+  //   « 16.11-31.12.25 »     deux mois : les deux bornes se gardent
+  // UNE ANNEE S'ECRIT SUR DEUX OU QUATRE CHIFFRES, jamais trois ni cinq. Les
+  // deux fautes de frappe mesurees (« 28.01.206 », « 27 -29.03.20226 ») restent
+  // donc ILLISIBLES : tronquer « 206 » en 2006 ou « 20226 » en 2022 serait
+  // fabriquer une periode, et une periode fausse se croit quand une periode
+  // vide se voit (c'est la lecon du 1er janvier, deux paragraphes plus bas).
+  const an=(y)=>y==null?null:(String(y).length===2?2000+Number(y):Number(y));
+  const PLAGE=/^(\d{1,2})(?:\.(\d{1,2}))?(?:\.(\d{2}|\d{4}))?\.?[-–](\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})\.?$/;
+  const SEUL=/^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})\.?$/;
+  const p=PLAGE.exec(s);
+  if(p){
+    const anFin=an(p[6]),moFin=Number(p[5]);
+    const anDeb=an(p[3])??anFin,moDeb=p[2]?Number(p[2]):moFin;
+    return{von:new Date(anDeb,moDeb-1,Number(p[1])),bis:new Date(anFin,moFin-1,Number(p[4]))};
+  }
+  const u=SEUL.exec(s);
+  if(u){const d=new Date(an(u[3]),Number(u[2])-1,Number(u[1]));return{von:d,bis:d};}
   // SIM5 · A18 — UNE PERIODE FAUSSE EST PIRE QU'UNE PERIODE ABSENTE.
   // `revDate` fait `new Date(<chaine>)`, et V8 est indulgent : « Mai 2026 » n'y
-  // lit que l'annee et rend le 1er JANVIER 2026. Mesure : toute forme portant
-  // une annee nue devenait le 1er janvier, en silence — la facture de mai se
-  // rangeait en janvier chez le Statistiker et dans la Rentabilite, et rien ne
-  // le disait. Une periode qu'on ne sait pas lire doit rester VIDE : vide, elle
-  // se voit et se corrige ; fausse, elle se croit.
-  // On ne garde donc le repli que pour une forme QUE `revDate` lit sans
-  // deviner : la date ISO, jour compris.
+  // lit que l'annee et rendait le 1er JANVIER 2026. Mesure : toute forme
+  // portant une annee nue devenait le 1er janvier, en silence — la facture de
+  // mai se rangeait en janvier chez le Statistiker et dans la Rentabilite, et
+  // rien ne le disait. On ne garde donc le repli que pour une forme QUE
+  // `revDate` lit sans deviner : la date ISO, jour compris.
   if(!/^\d{4}-\d{1,2}-\d{1,2}(?:[T\s]|$)/.test(s))return{von:null,bis:null};
   const d=revDate(s);return d?{von:d,bis:d}:{von:null,bis:null};}
 // A.2/L536-540-② (route par L16, mesure du 16.10.2026) — `seen` ETAIT GLOBAL
@@ -362,6 +368,33 @@ export function parseZeitraum(v){
 // ligne doublee) : il est garde mot pour mot, la clef porte seulement le nom
 // de la feuille devant. Separateur `\u0000`, qu'aucun nom de feuille ni
 // numero de facture ne peut contenir.
+// SIM5 · A18, EXTENSION ÉCRITE DU 22.10 À 22 h 38 (CONSIGNES §0 bis, kampagne
+// 0aedeeca2, par délégation, signée « coordinateur cloud ») — LE LECTEUR
+// D'ARGENT DE CET IMPORT, ET DE LUI SEUL.
+//
+// La condition de l'extension est explicite : elle ne vaut que pour l'import
+// du Rechnungsausgang. `zahlAusZelle` et `geldAusZelle` gardent donc leur
+// valeur de retour pour tous leurs autres appelants, et ce lecteur-ci vit à
+// côté d'eux au lieu de les modifier.
+//
+// ① LE MOT D'UNE MONNAIE N'EST PAS UN CHIFFRE. « 2.974,24 EUR » ne se lisait
+//    pas : le nettoyage retirait l'espace, l'euro et le pourcent, pas le mot.
+//    Il se retire maintenant comme le signe, collé ou espacé.
+// ② UNE CELLULE PRÉSENTE QUI NE SE LIT PAS NE VAUT PLUS 0 EN SILENCE. C'était
+//    la question de la facture 2688 : « bez. » avec un encaissé de zéro, sans
+//    pouvoir distinguer une vraie facture à 0 € d'un montant illisible. La
+//    valeur reste 0 — on ne devine pas un montant — mais la ligne NOMME ce
+//    qu'elle n'a pas su lire : la colonne, la cellule, la ligne du classeur et
+//    le texte brut. Un zéro muet devient un zéro dit.
+//    Vide, en revanche, SE LIT : c'est zéro, et aucun drapeau ne se lève.
+function registerGeld(v){
+  if(v==null||v==="")return{wert:0,roh:null};
+  if(typeof v==="number")return Number.isFinite(v)?{wert:v,roh:null}:{wert:0,roh:String(v)};
+  const roh=clean(String(v));
+  if(!roh)return{wert:0,roh:null};
+  const x=zahlAusZelle(roh.replace(/eur/gi,""));
+  return Number.isFinite(x)?{wert:x,roh:null}:{wert:0,roh};
+}
 // SIM5 · ABW-RECHNUNGSAUSGANG-V3-IMPORT-01 — DEUX FAÇONS D'ENTRER UN FANTÔME.
 //
 // ① LA LIGNE DE TOTAL. Le v3 ferme chaque feuille par une ligne « SUMME » qui
@@ -403,15 +436,22 @@ export function parseRegister(wb){
     for(let r=hr+1;r<=R.e.r;r++){
       const g=(name)=>{const c=map[name];if(c==null)return null;
         const cell=ws[XLSX.utils.encode_cell({r,c})];return cell?(cell.v??null):null;};
+      // Les colonnes d'argent passent par le lecteur de CET import, qui nomme
+      // ce qu'il n'a pas lu au lieu de rendre un zero muet.
+      const flaggen=[];
+      const geld=(name)=>{const c=map[name];
+        const {wert,roh}=registerGeld(g(name));
+        if(roh!=null)flaggen.push({spalte:name,zelle:c==null?null:XLSX.utils.encode_cell({r,c}),zeile:r+1,roh});
+        return wert;};
       const nr=clean(String(g("nummer")??""));
       const vu=sn+"\u0000"+nr;
       if(!nr||KEIN_RECHNUNGSNUMMER.has(nr.toLowerCase())||seen.has(vu))continue;
       // S062-2 : l'argent passe par le lecteur de nombre, plus par `+`.
-      const netto=geldAusZelle(g("netto"));
+      const netto=geld("netto");
       const bst=clean(String(g("baustelle")??""));
       if(!netto&&!bst)continue;
-      const brutto=geldAusZelle(g("brutto"));
-      const eingB=geldAusZelle(g("eingegangenes brutto"));
+      const brutto=geld("brutto");
+      const eingB=geld("eingegangenes brutto");
       const status=statusAusZelle(g("status"));
       // Defaut 51 de l'ancienne main (route par L16) — UNE FACTURE PAYEE
       // ENTRAIT AVEC UN ENCAISSE DE ZERO. La regle testait `brutto>0` avant
@@ -423,13 +463,25 @@ export function parseRegister(wb){
       const eingNetto=eingB>0&&brutto>0
         ?Math.round(eingB*netto/brutto*100)/100
         :(status.startsWith("bez")?netto:0);
+      const zrRoh=clean(String(g("leistungszeitraum")??""));
       const z=parseZeitraum(g("leistungszeitraum"));
+      // SIM5 · A18, demande de la coordination principale — UNE PERIODE QU'ON
+      // NE SAIT PAS LIRE SE NOMME, comme une cellule d'argent non lue. Sans
+      // cela, les deux fautes de frappe d'annee du classeur disparaissent en
+      // silence : la facture entre sans bornes et personne ne sait laquelle
+      // aller corriger. La valeur reste VIDE — aucune date inventee.
+      const zrC=map["leistungszeitraum"];
+      const zrFlagge=(zrRoh&&!z.von)
+        ?{zelle:zrC==null?null:XLSX.utils.encode_cell({r,c:zrC}),zeile:r+1,roh:zrRoh}
+        :null;
       const dd=(v)=>{const d=v instanceof Date?v:revDate(v);return d&&!isNaN(d)?d.toISOString():null;};
       seen.add(vu);
       rows.push({nr,anr:clean(String(g("objekt")??"")),von:z.von?z.von.toISOString():null,bis:z.bis?z.bis.toISOString():null,
-        netto,brutto,eingB,eingNetto,offen:geldAusZelle(g("offen")),status,
+        netto,brutto,eingB,eingNetto,offen:geld("offen"),status,
         kunde:clean(String(g("kunde")??"")),baustelle:bst,
-        datum:dd(g("datum")),faellig:dd(g("fälligkeit")),jahr:+g("jahr")||null,blatt:sn});}});
+        datum:dd(g("datum")),faellig:dd(g("fälligkeit")),jahr:+g("jahr")||null,blatt:sn,
+        ...(flaggen.length?{geldNichtGelesen:flaggen}:{}),
+        ...(zrFlagge?{zeitraumNichtGelesen:zrFlagge}:{})});}});
   return rows;}
 // Prestige-Export: Einsatzplan als formatiertes Excel (Baukasten-Format) via ExcelJS (dynamischer Import)
 export async function exportBaukastenExcel(data,toast){
