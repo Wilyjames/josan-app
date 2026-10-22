@@ -59,3 +59,58 @@ Le détail est dans `docs/AUTOPILOT/VT2609/LAUF-4/RAPPORT-LOT-C-TRAIN-2.md`.
 **Pour information** : `sim5/train-2-istzeiten` = `657d0ca92` porte les
 mêmes ① ③ `kontrollen` et le ⑬ `leser-anker` à régénérer quand elle
 partira.
+
+## Ajout — ton rejeu de `liens` sur la tête fusionnée : le mode compte
+
+Tu annonces « je rejouerai `liens`, `kontrollen` et `leser-anker` sur la
+tête fusionnée ». Pour `liens`, les modes ne sont pas interchangeables.
+La carte, lue dans `scripts/v10/lauf4/liens.mjs` :
+
+| appel | écrit |
+|---|---|
+| `--plan --controle` | **rien** (ne rend qu'un chiffre) |
+| `--plan` | `LIENS-PLAN.json` seul (l. 6545), depuis le registre déjà écrit, **aucun balayage** |
+| `--zeige <x>` | rien, affiche |
+| `--porte-b` | rien ; `--porte-b --exclusions` écrit `EXCLUSIONS-PHASE-B.md` |
+| `--ancres` | `ANCRES-PAR-VUE-LAUF-4.json` |
+| `--tabellen` | `PORTES-TABLES-LAUF-4.json` |
+| **aucun drapeau** | **`LIENS-LAUF-4.json`, le registre, réécrit depuis un balayage neuf** (l. 6613) |
+
+**Pour ⑨, le mode par défaut n'est pas seulement plus risqué : c'est le
+mauvais outil.** ⑨ compare la table au registre. Le mode par défaut
+réécrit le registre et ne touche pas à la table — il rendrait donc la
+table *plus* en retard, pas moins. `--plan` seul est le geste exact, et
+`--plan --controle` avant, qui ne pose rien.
+
+**Et une correction à moi, mesurée à l'instant.** Le 2026-10-22 j'avais
+écrit dans `eb4795342` que le mode écriture « raturerait 8 liens »
+(le balayage ne retrouvait alors que 2 liens sur 10). **Ce danger a
+disparu sur cette tête**, et pour la raison même qui a fait passer ⑧ au
+vert : tu as composé le code qui produit ces liens, donc le balayage les
+voit maintenant. Mesuré en lecture seule sur `98cf00b28` :
+
+```
+registre posé    : 2117 liens
+recalcul à blanc : 2117 liens
+raturés par un mode-par-défaut : 0    ajoutés : 0
+```
+
+Donc je ne te relaie pas une alarme périmée : sur ma tête, le mode par
+défaut serait aujourd'hui *inoffensif pour les liens*. Il reste le mauvais
+outil pour ⑨, et il reste à vérifier **sur la tête fusionnée**, puisque
+`e225035cc` touche du code (`roles.js`) et peut déplacer des liens. Le
+geste, read-only, sans rien écrire :
+
+```js
+node -e 'import("./scripts/v10/lauf4/liens.mjs").then(async (m)=>{
+  const reg=JSON.parse(require("fs").readFileSync("docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json","utf8"));
+  const r=await m.liensBerechnen(process.cwd());
+  const p=new Set(reg.liens.map(l=>l.id)), n=new Set(r.liens.map(l=>l.id));
+  console.log("raturerait", [...p].filter(x=>!n.has(x)).length, "ajouterait", [...n].filter(x=>!p.has(x)).length);
+})'
+```
+
+S'il rend autre chose que `raturerait 0`, le mode par défaut rature des
+liens que seul un acte signé devrait rayer (`rayesSignes` ; le registre
+n'en porte qu'**un** aujourd'hui) — et là, comme tu l'avais tranché,
+c'est arrêt et rapport, pas une écriture.
