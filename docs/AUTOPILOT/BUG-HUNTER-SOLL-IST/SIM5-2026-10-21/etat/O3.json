@@ -1,0 +1,87 @@
+{
+  "schema": "sim5-etat-ligne-v1",
+  "ligne": "O3",
+  "role": "correction (Opus 5) — le planning et la presence",
+  "modele": "claude-opus-5",
+  "branche": "sim5/korrektur-o3",
+  "base": "origin/sim5/kampagne + origin/sim5/korrektur (droit explicite de la coordination)",
+  "tz": "Europe/Berlin",
+  "mis_a_jour": "2026-10-21T22:30:00+02:00",
+  "statut": "LOT TERMINE — trois routages, trois verdicts rendus. Deux corriges (rouge d'abord, vert, voisins, Gate Sweep), un REFUTE par la mesure. La session se ferme : pas de veille.",
+  "perimetre_fichiers": [
+    "src/modules/einsatzsteuerung/",
+    "src/modules/bestaetigung/",
+    "src/modules/durchfuehrung/",
+    "src/modules/zeitbefund/",
+    "src/modules/abwesenheit/",
+    "src/modules/antraege/",
+    "src/modules/abschluss/",
+    "src/modules/phasec/",
+    "src/data/repositories/planung.js"
+  ],
+  "premiers_gestes": {
+    "merge_kampagne": "git merge --no-edit origin/sim5/kampagne — conflit sur BLANCS.jsonl (fichier append-only) : les DEUX cotes gardes, aucune ligne perdue, toutes les entrees parsent.",
+    "merge_korrektur": "git merge origin/sim5/korrektur (droit explicite) — meme conflit, meme resolution, dedoublonnage verifie. Le lot d'O2 vit desormais dans ma branche : minutenSeitBasis (src/lib/dates.js) est APPELEE, jamais retouchee. Aucune ligne de moi dans src/lib."
+  },
+  "resultats": {
+    "SOLL-X18-DST-O3 · routage 1 (d'O2) — durchfuehrung/differenz.js spanneMinuten": {
+      "verdict": "CORRIGE",
+      "commit": "9e09a4b0a",
+      "cause": "spanneMinuten comptait a l'horloge (d = b - a ; if (d < 0) d += 1440) sans aucune Date : la CINQUIEME jumelle, apres les quatre que O2 a alignees dans src/lib.",
+      "correctif": "`datum` facultatif -> minutenSeitBasis. 22:00-06:00 vaut 540 min la nuit du 24 au 25.10.2026 et 420 fin mars ; sans date, la lecture d'avant tient intacte.",
+      "piege_evite": "la condition est `b < a` et NON `b <= a` (le motif d'O2 dans netMinutes). Ici il n'y a pas de sortie anticipee sur d === 0 : avec `b <= a`, une plage 08:00-08:00 serait devenue une journee entiere. Un temoin garde ce point.",
+      "propage": "istAbweichung, schichtDifferenz et istMeldung recoivent `datum` ; DurchfuehrungBoard (z0.datum), PraesenzKontrolle (gruppenDatum(g)) et zeitbefund/zeiterfassung (zb.tag) le passent.",
+      "effet_reel": "Quand les DEUX plages enjambent la nuit, l'heure s'annule et l'ecart ne bouge pas. C'est quand UNE SEULE l'enjambe que le chiffre etait faux : plan 18:00-23:00 contre Ist 18:00-06:00 le 24.10 donnait +7:00, et vaut +8:00."
+    },
+    "SOLL-X18-DST-O3 · routage 2 (d'O2) — zeitbefund/abrechnung.js MINUTEN_MAX": {
+      "verdict": "CORRIGE",
+      "commit": "9e09a4b0a",
+      "la_garde_d_abord": "« Les plafonds de cette maison ne montent jamais. » Traitee comme un refus par defaut, et mesuree avant de toucher.",
+      "ce_que_le_plafond_protege": "la saisie absurde (9999), le negatif, le non entier, le champ d'espaces, et la separation entre « zero minute » (droit de la clause 223) et « pas encore decide ». TOUT cela reste refuse ; un temoin les rejoue date et non date.",
+      "ce_qui_etait_faux": "la journee ne dure pas toujours 1440 minutes ; le 25.10.2026 en dure 1500, ce que la maison sait deja (Wortlaut 455). Et le refus etait MUET : minutenZahl rendait null, c'est-a-dire « pas encore decide ». Un chiffre saisi devenait une absence de decision, en silence — la moitie de la fonction que son propre en-tete defend.",
+      "correctif": "tagesMinutenMax(datum) = la longueur REELLE du jour (minutenSeitBasis(datum, 1, 0)), MINUTEN_MAX = 1440 restant la valeur quand le jour est inconnu. Jamais une constante haussee.",
+      "preuve_que_ce_n_est_pas_une_hausse": "le plafond DESCEND a 1380 le 29.03.2026, et 1381 minutes y sont desormais refusees — un chiffre qui passait hier. Un plafond qu'on hausse pour faire passer un rouge ne descend jamais. C'est un temoin du banc, pas une phrase.",
+      "le_jour_va_aux_quatre_lieux_qui_jugent_la_valeur": "abrechnungFehler (la porte), abrechnungVon / vorschlagVon / istAbweichungFuerLohn (les lecteurs, et les deux netMinutes l.338 et l.640 que le routage nommait), zeitbefund/repository.js (abrechnungSetzen et abrechnungNachtragen), Zeiterfassung.jsx (champ, formulaire, stundenWort). Un plafond pose a l'ecriture et pas a la lecture aurait fabrique le defaut suivant : la porte accepte 1500, le lecteur relit null."
+    },
+    "ABW-X16-LANG-16/17 · routage 3 (d'O6) — les quatre onglets du planning a 375 px": {
+      "verdict": "REFUTE — aucun defaut, aucun correctif, aucun fichier source touche",
+      "commit": "lot ABW-X16-LANG-16-17-O3",
+      "le_point": "Le Soll dit ATTEIGNABLE, le releve mesure VISIBLE. Une action derriere un depliant n'est pas visible, et reste atteignable.",
+      "mesure": "evidence/ABW-X16-LANG-16-17-O3/fix/mesure.txt — 14/14. Composant rendu, cascade de src/styles.js resolue hors ligne (_kaskade.js) aux deux largeurs. A 375 px : .pa2-koerper display:none (le tiroir du Wortlaut 343), .pa2-koerper.pa2-auf display:flex, et .pa2-griff display:inline-flex — LA POIGNEE EST VISIBLE. L'en-tete qui la porte n'est pas cachee. Les deux poignees rendues (branche telephone ET branche bureau) portent planung.tiroir-oeffnen et setTiroir(true), et le tiroir a sa sortie.",
+      "ce_qui_confirme_le_mecanisme": "dans les donnees du constat lui-meme : les sept entrees planung.* sont EXACTEMENT le contenu du tiroir, et [planung.woche-vorschlagen], qui vit dans l'en-tete au bureau, n'est PAS dans la liste des disparues. Le decoupage epouse au noeud pres la frontiere du tiroir.",
+      "pourquoi_les_deux_branches_comptent": "la recette redimensionne sans recharger, et matchMedia ne suit pas un redimensionnement deja fait : le composant peut etre reste dans sa branche de bureau a 375 px. Les deux branches portent la poignee.",
+      "garde_ajoutee": "Il n'existait AUCUNE garde sur l'atteignabilite de ces onglets au telephone — wortlaut-474 garde la FORME du tiroir, pas la joignabilite de son contenu. Les quatre maillons sont desormais tenus ensemble, plus un temoin qui prouve que le banc sait rougir. Aucune garde affaiblie.",
+      "pas_de_routage_vers_O1": "il n'y a pas de cause a corriger dans styles.js ni dans App.jsx."
+    }
+  },
+  "controles": {
+    "banc_neuf_x18": "sim5-x18-zeitumstellung-verstrichene-minuten.test.js — rouge 10 echoues / 15 passes, puis 25/25",
+    "rouge_repris_une_seconde_fois": "Le premier rouge portait une categorie invalide : un test echouait pour la MAUVAISE raison. Categorie corrigee, puis rouge REJOUE sur les fichiers restaures depuis HEAD (travail mis de cote, git checkout --, rejeu, restauration verifiee par empreinte md5). Le rouge publie est bien celui du code d'avant.",
+    "banc_neuf_x16": "sim5-x16-planung-reiter-am-telefon.test.js — 14/14",
+    "voisins_x18": "durchfuehrung + zeitbefund + einsatzsteuerung : 1800/1800 (116 fichiers)",
+    "voisins_x16": "einsatzsteuerung : 1042/1042 (85 fichiers) ; wortlaut-474-portrait et wortlaut-437-planungsassistent-hoehe : 24/24",
+    "gate_sweep_global": "4206 verts, 0 rouge",
+    "gate_sweep_portes_touchees": "zeitbefundRepository.abrechnungSetzen et abrechnungNachtragen — tous controles verts",
+    "banc_gate_sweep": "src/__tests__/gate-sweep — 55/55",
+    "diagnose": "src/diagnose/*.json NON touches"
+  },
+  "remplacer_jamais_inserer": {
+    "befunde_m4": "docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M4.jsonl RELU avant de corriger : ses six constats tenus ouverts portent sur unterkunft et ln (plus un sur zeitbefund/adapter.js, branche Praesenz — un autre sujet, non touche ici).",
+    "fichiers_a_compte_de_lignes_tenu": {
+      "src/modules/durchfuehrung/differenz.js": "335 -> 335 ; citations :151 (schichtDifferenz) et :305 relues, inchangees",
+      "src/modules/zeitbefund/repository.js": "1342 -> 1342 ; 6 lignes reecrites, 0 ajoutee",
+      "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx": "+-0 ; les ONZE citations (39, 47, 220, 224, 229, 354, 375, 395, 528, 625, 627) relues une a une",
+      "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx": "+-0 ; 211 et 599 relues",
+      "src/modules/zeitbefund/components/Zeiterfassung.jsx": "+-0 ; :1607, la plus basse, relue"
+    },
+    "seul_fichier_qui_recoit_des_lignes": "src/modules/zeitbefund/abrechnung.js — toutes APRES la ligne 139, donc sous ses deux seules citations (:108, :139), qui ne bougent pas."
+  },
+  "sorties_nommees_plutot_que_laissees": {
+    "BLANC-O3-X18-MELDUNG-01": "Le refus du decompte porte son plafond DANS SA PHRASE (« zwischen 0 und 1440 »), ecrite deux fois et traduite en six langues. Depuis ce lot la borne est la longueur reelle du jour. Aucun refus n'est fausse : c'est le MOT qui est en retard sur la valeur. A O6 — une phrase qui porte un nombre n'est pas une clef.",
+    "BLANC-O3-X16-ATTEIGNABLE-01": "La recette de X16 mesure VISIBLE la ou son Soll dit ATTEIGNABLE. ⚠ La portee depasse ma ligne : les NEUF autres entrees de la meme liste (cloches, chat, datencenter, dokumentation, push, nav.faden-*) n'ont pas ete examinees par moi et peuvent relever de la meme cause. A la ligne qui mesure.",
+    "ROUTAGE_vers_O1": "src/legacy/App.jsx:21153 (istAbweichung) et :20673 (istMeldung) connaissent le jour de la Schicht et ne le passent pas encore. Sans la date, rien ne casse — c'est la lecture d'avant. App.jsx est a O1 seul."
+  },
+  "interdits_tenus": "Aucune production, aucun compte staging, aucun deploiement, aucune migration ecrite ni appliquee, aucun coffre, aucun scripts/v10 --help ni option inconnue. Aucun rouge masque : aucune assertion retiree ni affaiblie, aucun skip/todo/it.fails, aucun timeout hausse, aucune valeur de repli qui cache, aucun oracle, fixture, snapshot ou registre regenere, aucun KRITERIEN ni exemption du Gate Sweep touches, src/diagnose non edite. Aucune ligne dans src/lib, src/legacy/App.jsx ou src/styles.js. src/modules/bestaetigung/components/UnbestaetigtBoard.jsx, tenu par la fenetre voisine depuis l'accord du 21.10 12h20, non touche.",
+  "bloque": [],
+  "prochaine_action": "Aucune. Les trois routages sont rendus, la branche est poussee. La session se ferme — regle de Wilfrid : pas d'agent ouvert sans travail en main."
+}

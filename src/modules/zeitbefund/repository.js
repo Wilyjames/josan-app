@@ -782,7 +782,7 @@ const _roh = {
     akteur, rolle, clientRequestId = null } = {}) {
     const rFehler = abrechnungRolleFehler(rolle);
     if (rFehler) throw new Error(rFehler);
-    const aFehler = abrechnungFehler({ kategorie, text, minuten });
+    const aFehler = abrechnungFehler({ kategorie, text, minuten, datum: tag });
     if (aFehler) throw new Error(aFehler);
     // Décision 41 : la pièce est une RÉFÉRENCE au dépôt, ou rien.
     const belegRef = belegNorm(beleg);
@@ -838,8 +838,8 @@ const _roh = {
       if (schon) return schon;
     }
 
-    const abr = minutenZahl(minuten);
-    const vor = minutenZahl(vorschlagMinuten);
+    const abr = minutenZahl(minuten, tag);
+    const vor = minutenZahl(vorschlagMinuten, tag);
     const satz = (typeof satzCentProStunde === "number"
       && Number.isFinite(satzCentProStunde) && satzCentProStunde >= 0)
       ? satzCentProStunde : null;
@@ -977,7 +977,7 @@ const _roh = {
     akteur, rolle, clientRequestId = null } = {}) {
     const rFehler = nachtragRolleFehler(rolle);
     if (rFehler) throw new Error(rFehler);
-    const aFehler = abrechnungFehler({ kategorie, text, minuten });
+    const aFehler = abrechnungFehler({ kategorie, text, minuten, datum: tag });
     if (aFehler) throw new Error(aFehler);
     if (!clean(grund)) throw new Error(NACHTRAG_OHNE_GRUND);
     const belegRef = belegNorm(beleg);
@@ -1009,8 +1009,8 @@ const _roh = {
       if (schon) return schon;
     }
 
-    const abr = minutenZahl(minuten);
-    const vor = minutenZahl(vorschlagMinuten);
+    const abr = minutenZahl(minuten, tag);
+    const vor = minutenZahl(vorschlagMinuten, tag);
     const satz = (typeof satzCentProStunde === "number"
       && Number.isFinite(satzCentProStunde) && satzCentProStunde >= 0)
       ? satzCentProStunde : null;

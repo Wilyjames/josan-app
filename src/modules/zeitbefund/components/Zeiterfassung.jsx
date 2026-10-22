@@ -1275,8 +1275,8 @@ const MIN_JE_STUNDE = 60;
 /** Les minutes en heures lisibles — « 7 h 30 », jamais « 7.5 ». Rend `null`
  *  quand il n'y a rien à lire : l'appelant écrit alors le mot de l'ignorance,
  *  et non un « 0 h 00 » qui se lirait « personne n'a travaillé ». */
-function stundenWort(min) {
-  const m = minutenZahl(min == null ? null : Math.abs(min));
+function stundenWort(min, datum = null) {
+  const m = minutenZahl(min == null ? null : Math.abs(min), datum);
   if (m == null) return null;
   const h = Math.floor(m / MIN_JE_STUNDE);
   const r = m % MIN_JE_STUNDE;
@@ -1345,7 +1345,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
   const nachtragZeigen = zu === true && !!(nachtrag && nachtrag.darf) && !ohneSchicht;
   // Ce que la PORTE refuserait de ce formulaire, posé par la même règle
   // pure : l'écran ne se donne pas raison à sa place.
-  const formFehler = abrechnungFehler({ kategorie, text, minuten })
+  const formFehler = abrechnungFehler({ kategorie, text, minuten, datum: z.tag })
     || (offen === "nachtrag" && !clean(nachtragGrund) ? NACHTRAG_OHNE_GRUND : "");
   // LE REGARD DÉJÀ POSÉ, CALCULÉ ICI ET PAS DANS L'ATTRIBUT. Une flèche
   // (`=>`) écrite dans un `disabled` coupe la balise en deux pour tout
@@ -1392,10 +1392,10 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
       <div className="ze-abr-paar">
         <span className="ze-abr-vor" data-anker="ze-abr-vorschlag">
           <span className="ze-abr-l">{tt("Vorschlag")}</span>
-          {stundenWort(vor.minuten) === null
+          {stundenWort(vor.minuten, z.tag) === null
             ? <span className="ze-unbekannt" data-anker="ze-abr-ohne-vorschlag">
               {tt("nicht erfasst")}</span>
-            : <b>{stundenWort(vor.minuten)}</b>}
+            : <b>{stundenWort(vor.minuten, z.tag)}</b>}
           {vor.herkunft
             ? <span className="ze-abr-q">{tt(VORSCHLAG_WORT[vor.herkunft])}</span>
             : null}
@@ -1403,7 +1403,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
         <span className="ze-abr-end" data-anker="ze-abr-wert">
           <span className="ze-abr-l">{tt("Abrechnung")}</span>
           {abr && abr.minuten != null
-            ? <b data-anker="ze-abr-minuten">{stundenWort(abr.minuten)}</b>
+            ? <b data-anker="ze-abr-minuten">{stundenWort(abr.minuten, z.tag)}</b>
             : <span className="ze-unbekannt" data-anker="ze-abr-offen">
               {tt("noch nicht abgerechnet")}</span>}
         </span>
@@ -1413,7 +1413,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
         <div className="ze-abr-diff" data-anker="ze-abr-abweichung">
           <span className={`wchip ${abw.minuten === 0 ? "slate" : "amber"} ze-chip`}>
             {abw.minuten === 0 ? tt("keine Abweichung")
-              : `${abw.minuten > 0 ? "+" : "−"} ${stundenWort(abw.minuten)}`}
+              : `${abw.minuten > 0 ? "+" : "−"} ${stundenWort(abw.minuten, z.tag)}`}
           </span>
           {/* 30.09.2026 · I1 — L'EURO DIT SUR QUOI IL EST CALCULÉ.
               `satzFuer` n'indexe que par `maId` : UN taux par personne. Or le
@@ -1501,7 +1501,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
               className="inp ze-inp" inputMode="numeric"
               aria-label={tt("Abgerechnete Minuten")}
               placeholder={tt("Minuten")}
-              pruefen={(v) => (minutenZahl(v) == null
+              pruefen={(v) => (minutenZahl(v, z.tag) == null
                 ? "Abgerechnete Minuten müssen eine ganze Zahl zwischen 0 und 1440 sein" : "")}
               onCommit={setMinuten} />
           </label>
