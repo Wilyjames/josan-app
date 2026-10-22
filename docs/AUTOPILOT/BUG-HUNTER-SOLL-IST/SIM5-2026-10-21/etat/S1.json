@@ -1,36 +1,46 @@
 {
-  "ligne": "S1",
-  "role": "le fil / le semeur — les 144 etapes dans l'ordre des 29 chapitres, elle batit le monde",
+  "ligne": "S1-bureau",
+  "role": "le fil / le semeur sur les comptes bureau — issue de la repartition du 22.10 (CONSIGNES-SIM5.md §0 bis point 1) : master et einsatzleiter sont passes a S1-planung, les cinq p-sim5-m0X a S1-ma",
   "modele": "claude-sonnet-5",
   "branche": "sim5/kampagne",
-  "comptes_a_moi": ["p-rolle-master", "p-rolle-chefin", "p-rolle-teamleiter", "p-rolle-einsatzleiter", "p-rolle-verwaltung", "p-sim5-m01", "p-sim5-m02", "p-sim5-m03", "p-sim5-m04", "p-sim5-m05"],
-  "maj_le": "2026-10-21T21:20:00+02:00",
-  "build_servi_a_la_derniere_mesure": "index-DDW1eYaE.js (clause 555, inchange depuis le debut de cette passe — pas de bascule traversee)",
+  "comptes_a_moi": ["p-rolle-verwaltung", "p-rolle-chefin", "p-rolle-teamleiter"],
+  "comptes_qui_ne_sont_plus_a_moi": {
+    "p-rolle-master": "S1-planung (sim5/kap-06-planung)",
+    "p-rolle-einsatzleiter": "S1-planung (sim5/kap-06-planung)",
+    "p-sim5-m01..m05": "S1-ma (sim5/kap-ma)"
+  },
+  "maj_le": "2026-10-22T06:10:00+02:00",
+  "build_servi_a_la_derniere_mesure": "index-DDW1eYaE.js (clause 555, inchange — pas de nouvelle mesure d'ecran cette passe, voir note ci-dessous)",
+  "resume_de_cette_passe": "Passe de reprise/reconciliation, PAS une nouvelle mesure d'ecran. 1) ist/kapitel-03.json etait un JSON CASSE par une coupure de processus de la nuit (tableau \"instances\" ferme puis rouvert sans virgule, trouve par JSON.parse en echec) : repare et revalide, contenu de la derniere vraie passe (chap3-s013-s022.mjs sous p-rolle-verwaltung) conserve sans alteration. 2) ist/kapitel-01.json corrige selon la contre-epreuve de S2 (origin/sim5-s2-reprise-21-10:ist/gegenprobe-kapitel-01.json) : S002-M01 et S002-M05 reclasses PASS->NOT_RUN (P01/P02 restent prouves ; N01 jamais teste, N02 sans preuve au niveau requis par le contrat). 3) Chapitre 4 (S017-S022) et le reliquat du chapitre 3 (S012, S015, S018, S021) retries a la lumiere de la repartition des comptes du 22.10 : les gestes qui exigent un compte p-sim5-m0X (S012 x5, S018, S021) et celui qui exige p-rolle-einsatzleiter (S015) ne m'appartiennent plus -> reclasses DELEGUE_MA, verses dans DEMANDES-MA.jsonl de cette branche (destinataires S1-ma et S1-planung respectivement). 4) Chapitre 8 : verifie origin/sim5/kap-06-planung (git fetch) -> la branche N'EXISTE PAS ENCORE (chantiers A/B/C non poses), reverifie en fin de passe, toujours absente -> chapitre 8 non joue, blanc nomme, pas un echec. 5) DEMANDES-MA.jsonl scanne pour toute entree nommant verwaltung/chefin/teamleiter : une seule demande active me concernant directement (S4->S1, PSA-STOCK-DELIVERED), deja couverte par la tentative S020 de cette meme passe (toujours ouverte, voir BLANC-S1-chap3-005). Les autres mentions de \"chefin\" (S4, lignes 2 generale) relevent du chapitre 25 (Rentabilitaet/Wirtschaft), qui depend lui-meme du chapitre 6 (chantiers A/B/C) : non actionnable tant que ce dernier n'existe pas, note comme dependance plutot que traitee a vide.",
   "chapitre_1": {
-    "statut": "PARTIEL (2 PASS, 6 BLOCKED_ENV, 9 NOT_RUN, 0 FAILED sur 17 instances) — voir ist/kapitel-01.json, inchange cette passe",
-    "a_reprendre": "connexion reelle de M02, M03, M04 (BLOCKED_ENV, machine partagee) ; p-rolle-einsatzleiter (constat ouvert kein_netz, a reprendre au chapitre 3) ; S001.P02/N01, S005 (non joues)"
+    "statut": "CORRIGE cette passe (reclassification seulement, aucune nouvelle mesure d'ecran) : 0 PASS, 6 BLOCKED_ENV, 11 NOT_RUN, 0 FAILED sur 17 instances — voir ist/kapitel-01.json",
+    "a_reprendre": "connexion reelle de M02, M03, M04 (BLOCKED_ENV, desormais a S1-ma) ; p-rolle-einsatzleiter (desormais a S1-planung) ; S001.P02/N01, S005 (non joues) ; S002.N01/N02 a fermer honnetement (voir blanc de chaque instance corrigee)"
   },
   "chapitre_2": {
-    "statut": "JOUE CETTE PASSE — 0 PASS, 5 BLOCKED_ENV, 7 NOT_RUN, 0 FAILED sur 12 instances (voir ist/kapitel-02.json)",
-    "acquis_reel": [
-      "Cinq fiches Mitarbeiter reconfirmees stables PAR RECHERCHE FILTREE (jamais par lecture brute de la table Mitarbeiter du staging, qui porte ~120 fiches reelles a cote des cinq du jeu — piege de vie privee evite, deux captures montrant des personnes reelles supprimees avant tout commit)",
-      "Test complet de renommage ID-preservant sur M02 (parcours prevu : edition du champ Name, pas une creation), verifie apres DEUX rechargements complets, puis restaure a l'identique",
-      "Combinaison 302 (SAS/BAE, double-metier de C) confirmee active a l'ecran sous master",
-      "OBJET CREE (semeur) : le client KUNDE-MUSTER n'existait PAS sur le staging — cree sous p-rolle-master, type LNW=FWD (choix assume, nomme), periodicite=regle standard de la maison (choix explicitement non-presumant), persistance verifiee apres rechargement complet. Correspondances 150 SA->C et 100 SI->A resolues automatiquement du gabarit reel, sans valeur inventee.",
-      "Erreur de resolution de PLAN-DE-JEU.md trouvee a l'ecran (pas un defaut Josan) : Stammdaten->Kombinationen est gardee par DARF_RECHTE_AENDERN=[master,chefin,teamleiter], verwaltung ne la voit pas — S007/S009 joues sous master a la place"
-    ],
-    "non_joue_cette_passe": "S008 (Lohnbuchhaltung x5, compte p-rolle-lohn appartient a S2) ; S006.N01 x5 (depend du tarif client chapitre 5 + dossier Lohn S2) ; S007.N01/N02 (test de collision differe) ; S009.P01 volet LNW-Vorbereitung (compte p-rolle-lnb, S2)"
+    "statut": "INCHANGE cette passe — 0 PASS, 5 BLOCKED_ENV, 7 NOT_RUN, 0 FAILED sur 12 instances (voir ist/kapitel-02.json)",
+    "note": "KUNDE-MUSTER reste l'acquis cle (semeur, type LNW=FWD)."
+  },
+  "chapitre_3_4": {
+    "statut": "RECONCILIE cette passe (JSON repare + delegations) — voir ist/kapitel-03.json : 0 PASS, 6 FAILED, 0 BLOCKED_ENV, 14 NOT_RUN, 8 DELEGUE_MA sur 28 instances.",
+    "acquis_reel_herite_de_la_passe_precedente": "chap3-s013-s022.mjs execute sous p-rolle-verwaltung : S013 (M01/M02) et S017/S019/S020 echouent tous au MEME symptome de non-persistance a la creation (voir BLANC-S1-chap3-005, 4 formulaires distincts, ecart candidat renforce, PAS encore contre-verifie par lecture de code — hors de mon role de mesure). S016 : incident de vie privee du 21.10 (action par erreur sur une personne reelle hors du jeu, deja remedie et redacte des evidence commises) puis correctif de harnais verifie (garde par nom du jeu, arret propre confirme a la reexecution 21:58).",
+    "delegations_cette_passe": "S012-MM01..05, S018-MM01-05, S021-MM01-05 (compte p-sim5-m0X) -> DELEGUE_MA vers S1-ma. S015-MM01-05 (compte p-rolle-einsatzleiter) -> DELEGUE_MA vers S1-planung, avec rappel du constat herite (kein_netz) ET des deux pieges de harnais deja corriges sur sim5/kampagne qui expliquaient tous les refus du 21.10 matin (goto manquant, fenetre de porte.mjs trop pressee) — a verifier par git fetch+merge avant toute nouvelle hypothese.",
+    "prochaine_action_exacte": "Rien de plus a moi sur les chapitres 3-4 tant que S1-ma et S1-planung n'ont pas rendu leurs gestes delegues. Si une contre-verification de BLANC-S1-chap3-005 (lecture de code des gestionnaires Speichern de verwaltung-dokumente/schulungen/medizinisch/psakleidung) devient disponible, rejouer S013/S017/S019/S020 pour confirmer PASS ou FAILED definitif."
+  },
+  "chapitre_8": {
+    "statut": "NON JOUE — bloque sur le chapitre 6 (chantiers A/B/C), qui n'existe pas encore",
+    "verifie": "git fetch origin ; origin/sim5/kap-06-planung n'existe pas (ni au debut ni en fin de cette passe). Branches sim5/* existantes a la fin de cette passe : kampagne, kap-12-unterkunft, kap-13-fahrgemeinschaft, kap-14-material, kap-15-kraftstoff, kap-21-qm, kap-ln, korrektur*, mesure-s2..s5, plan-de-jeu. Pas de kap-06-planung, pas de kap-ma.",
+    "ferme_quand": "S1-planung pousse sim5/kap-06-planung avec kapitel-06.json + WELT-SIM5.json (chantiers A/B/C poses)"
   },
   "ecart_non_resolu": {
     "id": "ECART-S1-L0-2",
     "compte": "p-rolle-einsatzleiter",
-    "statut": "refus de connexion reproductible, cause distinguee par S1-bis (zustand kein_netz, POST /auth/v1/token a 200, sans bandeau) — voir BLANC-S1bis-002",
-    "impact": "aucun sur chapitres 1-2 ; a reprendre chapitre 3 (S015)"
+    "statut": "refus de connexion reproductible (kein_netz), HERITE — desormais compte de S1-planung, je ne le reprends plus moi-meme",
+    "impact": "transfere a S1-planung via DEMANDES-MA.jsonl (ligne S015 de cette passe)"
   },
-  "blancs_nommes_cette_passe": ["BLANC-S1-chap2-001 (ferme : KUNDE-MUSTER cree)", "BLANC-S1-chap2-002 (S009.P01 partiel, attend S2/lnb)", "BLANC-S1-chap2-003 (S008, attend S2/lohn)", "BLANC-S1-chap2-004 (S006.N01, attend chapitre 5 + S2)", "BLANC-S1-chap2-005 (S007.N01/N02, collision differee)", "BLANC-S1-chap2-006 (correction de resolution PLAN-DE-JEU.md)"],
-  "note_harnais": "schreibungenAbwarten()/window.__josanInFlight rend systematiquement {ok:false, inFlight:null} dans ce build pour les ecritures StammTextFeld/KundenStammdaten observees cette passe — l'ecriture reussit neanmoins et persiste (verifie par rechargement complet a chaque fois). Pas un defaut d'app ; a signaler si le harnais doit un jour s'appuyer sur ce signal pour ces ecrans.",
-  "prochaine_action_exacte": "CHAPITRE 3 (S010-S022, documents/Nachweise/formations/PSA, lot 2 selon RUN.md) sur mes comptes a moi. En parallele/des que possible : reprendre la connexion reelle de M02/M03/M04 (3 tentatives echouees sur machine chargee, chapitre 1) et de p-rolle-einsatzleiter (chapitre 3 nomme). Scripts modeles pour la prochaine session : scripts/sim5/chap2-s006-s007-s009.mjs et chap2-s009-creer-kunde-muster.mjs (structure a reprendre : navigieren + wiederholtPruefen pour attendre la pose, waehlen() pour toute JosanWahl — jamais selectOption, recherche filtree stammdaten.mitarbeiter-suche avant toute capture ou lecture de la table Mitarbeiter).",
+  "demande_ma_en_attente": {
+    "recue_de_S4": "PSA-STOCK-DELIVERED (p-rolle-verwaltung) : tentee cette passe via S020, mais la creation de l'article PSA-EX-01 NE PERSISTE PAS a l'ecran (voir BLANC-S1-chap3-005) — la demande reste OUVERTE, non fermee. Pas un refus de ma part : un ecart candidat non contre-verifie bloque la fermeture.",
+    "emises_cette_passe": "S012-MM01..05, S018-MM01-05, S021-MM01-05 vers S1-ma ; S015-MM01-05 vers S1-planung (voir DEMANDES-MA.jsonl, horodatage 2026-10-22)."
+  },
   "transversaux_a_moi": ["X05 MISSING REASON", "X06 CAS", "X07 DOUBLE CLICK", "X08 IDEMPOTENCE", "X09 AUDIT", "X10 NOTIFICATION", "X11 RUECKWEG", "X13 offline", "X20 frontiere humaine"],
-  "demande_ma_en_attente": "DEMANDES-MA.jsonl porte une demande de S4 pour S1 (p-rolle-verwaltung, oracle PSA-STOCK-DELIVERED, chapitre 20/S020) — pas encore jouee, hors de priorite tant que le monde (chapitres 1-14) n'est pas seme ; a reprendre quand ce chapitre viendra ou plus tot si le temps le permet.",
-  "note": "STATE.json (a la racine de RUN) porte le meme etat en plus detaille."
+  "note": "STATE.json (a la racine de RUN) porte le meme etat en plus detaille. Cette passe n'a fait tourner AUCUN script Playwright neuf : travail de reconciliation de donnees (JSON casse, contre-epreuve, repartition des comptes) uniquement, chaque action verifiee (JSON.parse, recomptage programmatique des statuts) avant commit."
 }

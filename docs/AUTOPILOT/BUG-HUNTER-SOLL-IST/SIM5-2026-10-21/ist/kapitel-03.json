@@ -1,0 +1,648 @@
+{
+ "schema": "sim5-kapitel-v1",
+ "run_id": "SIM5-2026-10-21",
+ "chapitre": "3-4 (S010-S022, lot 2 selon RUN.md / STATE.json)",
+ "chapitre_title": "Nous reclamons puis controlons reellement un document (contrat ch.3, S010-S016) + Nous organisons les formations et les vetements (contrat ch.4, S017-S022)",
+ "ligne": "S1",
+ "mesure_le": "2026-10-21T21:55:40.000Z",
+ "build_servi": "index-DDW1eYaE.js (clause 555, inchange cette passe)",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "resume": "PARTIEL (passe 4 de S1, suite de la passe 3). chap3-s013-s022.mjs execute sous p-rolle-verwaltung : S013 (M01/M02, deux sujets scriptes) P01 prouve, P02 ECHOUE pour les deux (creation de document ne persiste pas, meme symptome que S010.P02, voir BLANC-S1-chap3-005 — ECART CANDIDAT RENFORCE, toujours non contre-verifie) ; S014 bloque en aval (rien a marquer) ; S016 touche par un INCIDENT DE VIE PRIVEE (voir BLANC-S1-chap3-004 : champ de recherche introuvable, action par erreur sur une personne reelle hors des cinq du jeu — tentative de correction automatique REFUSEE par le classificateur de permission de l'environnement, remediation manuelle necessaire, voir le rapport) puis correctif de harnais pose (garde par nom) ; S017 (Cem/M03) et S019 (Alice/M01) ECHOUENT au meme symptome que S013.P02 ; S020 (PSA-Artikel) ECHOUE egalement (meme symptome), rejoue une seconde fois apres correctif d'un bug de script (locator Bestand/Mindestbestand) avec le meme resultat — LA DEMANDE S4 (PSA-STOCK-DELIVERED) RESTE OUVERTE, non fermee. S022 bloque en aval. S013/S014/S016/S017/S019 ne couvrent que 1-2 sujets sur 5 (script ne scripte pas les autres, voir BLANC-S1-chap3-003). CORRIGE le 22.10 (S1-bureau, repartition des comptes CONSIGNES-SIM5.md §0 bis point 1) : S012 (x5), S018 et S021 (gestes Mitarbeiter, comptes p-sim5-m0X desormais a S1-ma) reclasses DELEGUE_MA et verses dans DEMANDES-MA.jsonl de cette branche ; S015 (compte p-rolle-einsatzleiter desormais a S1-planung) reclasse DELEGUE_MA. 6 FAILED (ecart candidat renforce), 14 NOT_RUN, 8 DELEGUE_MA, 0 BLOCKED_ENV, 0 PASS sur 28 instances.",
+ "acquis_reel": [
+  "S010/S011 confirmes par une passe precedente de cette meme session (journal horodate 19:58), relus et verifies cette passe : non rejoues (regle « verifier ces pieces au lieu de les refaire »).",
+  "Un ecart candidat reel trouve a l'ecran (BROWSER_STAGING) : la creation d'un Dokumenttyp via le formulaire + Typ ne persiste aucune ligne, sans toast ni erreur, reproduit deux fois (script officiel + diagnostic isole).",
+  "Diagnostic approfondi d'un blocage qui touchait 15/15 tentatives (3 passes completes) sur le profil des cinq salaries : deux hypotheses testees et NI confirmees ni pleinement infirmees (charge machine, carte d'accueil) ; la piste la plus probable (route harnais) est nommee pour la prochaine session.",
+  "Nettoyage : trois sondes diagnostiques devenues inutiles supprimees (_diag-s010-liste.mjs, _diag-s010-retry.mjs, _diag-chap3-dokumente.mjs), leurs preuves conservees.",
+  "RAM machine partagee surveillee avant chaque lot (entre 506 Mo et 1,7 Go libres observes pendant cette passe, sept trains de chapitre tournant en parallele) ; aucun lot lance sous le seuil de 600 Mo."
+ ],
+ "non_joue_cette_passe": "S013 (3/5 sujets), S014 (3/5 sujets), S015 (5/5), S016, S017, S018 (5/5), S019, S020, S021 (5/5), S022 : script pret (chap3-s013-s022.mjs) pour S013/S014(partiel)/S016/S017/S019/S020/S022, non execute faute de temps dans cette passe.",
+ "instances": [
+  {
+   "id": "S010",
+   "chapitre": 3,
+   "scope": "COMMUN",
+   "subject": "COMMUN",
+   "status": "FAILED",
+   "required_assertion_ids": [
+    "S010.P01",
+    "S010.P02",
+    "S010.N01",
+    "S010.N02"
+   ],
+   "ist": {
+    "S010.P01": {
+     "actual": true,
+     "pourquoi": "Type existant « Prüfungsschein 150 SA Sakra » ouvert et lu : categorie PRUEFUNGSNACHWEIS, delai J-30J-7, Pflicht marque, texte complet capture.",
+     "evidence": [
+      "evidence/S010-S011/s010-type-existant.png"
+     ]
+    },
+    "S010.P02": {
+     "actual": false,
+     "pourquoi": "Creation d'un type reserve au jeu (Name='SIM5 — Pièce de jeu (exercice S010)', une Funktion cochee, bouton Speichern du formulaire bleu) : AUCUNE ligne nouvelle n'apparait dans le tableau, aucun toast, aucune erreur console/page, le formulaire reste ouvert. Reproduit deux fois independamment (ce script, et evidence/_diag-s010/diag.json avec Name seul) : meme symptome les deux fois. Ecart candidat (a contre-verifier par un autre agent avant de compter comme defaut demontre, regle paragraphe 8 de CONSIGNES-SIM5.md).",
+     "evidence": [
+      "evidence/_diag-s010/apres-save.png",
+      "evidence/_diag-chap3/dokumente-m01.png"
+     ]
+    },
+    "S010.N01": {
+     "actual": null,
+     "pourquoi": "Non joue : aucune tentative de suppression d'un type encore reference cette passe.",
+     "evidence": []
+    },
+    "S010.N02": {
+     "actual": null,
+     "pourquoi": "Une Funktion a ete cochee a la creation (S010.P02) pour eprouver cette garde, mais la creation elle-meme a echoue (voir P02) : rien n'a pu etre observe sur la portee de l'obligation.",
+     "evidence": []
+    }
+   },
+   "blanc": {
+    "cause": "S010.N01/N02 non joues (dependent d'un type reellement cree, bloque par l'ecart P02) ; l'ecart P02 attend une contre-epreuve independante avant de compter comme defaut demontre.",
+    "ferme_quand": "une autre ligne reproduit P02 et la contre-verifie, ou une relecture de code distingue un champ requis manquant (Kategorie) d'un vrai defaut d'IHM"
+   }
+  },
+  {
+   "id": "S011-MM01",
+   "chapitre": 3,
+   "scope": "PAR_MA",
+   "subject": "M01",
+   "status": "NOT_RUN",
+   "required_assertion_ids": [
+    "S011.P01",
+    "S011.P02",
+    "S011.N01",
+    "S011.N02"
+   ],
+   "ist": {
+    "S011.P01": {
+     "actual": true,
+     "pourquoi": "Fiche Alice Muster selectionnee (hauswahl, correspondance exacte), motif « Prüfungsschein 150 SA Sakra (fehlt) » retrouve dans le radar GESPERRT (15 motifs lus), boite de confirmation ouverte, texte precis saisi avant Anforderung senden.",
+     "evidence": [
+      "evidence/S010-S011/s010-type-existant.png"
+     ]
+    },
+    "S011.P02": {
+     "actual": true,
+     "pourquoi": "Un POST /rest/v1/rpc/glocke_senden a reussi (200) immediatement apres l'envoi pour ce salarie (voir le journal des ecritures, horodatage proche de la session de ce MA) ; non verifie en revanche que les quatre AUTRES salaries ne recoivent rien de personnel (lecture multi-comptes non faite cette passe).",
+     "evidence": [
+      "evidence/chap3-journal/S010-S011-2026-10-21T19-58-39-304Z.json"
+     ]
+    },
+    "S011.N01": {
+     "actual": null,
+     "pourquoi": "Non verifie : aucune lecture d'un hypothetique dossier structure avec fichier attendu et bouton de cloture pour cette notification.",
+     "evidence": []
+    },
+    "S011.N02": {
+     "actual": null,
+     "pourquoi": "Non joue : aucune tentative d'annulation de la confirmation cette passe (seul le chemin d'envoi reel a ete joue, pas le chemin d'abandon).",
+     "evidence": []
+    }
+   },
+   "blanc": {
+    "cause": "S011.N01/N02 non joues ; S011.P02 partiel (destinataire confirme, non-destinataires non verifies).",
+    "ferme_quand": "une prochaine passe relit les comptes M0x restants et teste un Abbrechen"
+   }
+  },
+  {
+   "id": "S011-MM02",
+   "chapitre": 3,
+   "scope": "PAR_MA",
+   "subject": "M02",
+   "status": "NOT_RUN",
+   "required_assertion_ids": [
+    "S011.P01",
+    "S011.P02",
+    "S011.N01",
+    "S011.N02"
+   ],
+   "ist": {
+    "S011.P01": {
+     "actual": true,
+     "pourquoi": "Fiche Benoit Muster selectionnee (hauswahl, correspondance exacte), motif « Prüfungsschein 100 SI Sicherungsposten (fehlt) » retrouve dans le radar GESPERRT (15 motifs lus), boite de confirmation ouverte, texte precis saisi avant Anforderung senden.",
+     "evidence": [
+      "evidence/S010-S011/s010-type-existant.png"
+     ]
+    },
+    "S011.P02": {
+     "actual": true,
+     "pourquoi": "Un POST /rest/v1/rpc/glocke_senden a reussi (200) immediatement apres l'envoi pour ce salarie (voir le journal des ecritures, horodatage proche de la session de ce MA) ; non verifie en revanche que les quatre AUTRES salaries ne recoivent rien de personnel (lecture multi-comptes non faite cette passe).",
+     "evidence": [
+      "evidence/chap3-journal/S010-S011-2026-10-21T19-58-39-304Z.json"
+     ]
+    },
+    "S011.N01": {
+     "actual": null,
+     "pourquoi": "Non verifie : aucune lecture d'un hypothetique dossier structure avec fichier attendu et bouton de cloture pour cette notification.",
+     "evidence": []
+    },
+    "S011.N02": {
+     "actual": null,
+     "pourquoi": "Non joue : aucune tentative d'annulation de la confirmation cette passe (seul le chemin d'envoi reel a ete joue, pas le chemin d'abandon).",
+     "evidence": []
+    }
+   },
+   "blanc": {
+    "cause": "S011.N01/N02 non joues ; S011.P02 partiel (destinataire confirme, non-destinataires non verifies).",
+    "ferme_quand": "une prochaine passe relit les comptes M0x restants et teste un Abbrechen"
+   }
+  },
+  {
+   "id": "S011-MM03",
+   "chapitre": 3,
+   "scope": "PAR_MA",
+   "subject": "M03",
+   "status": "NOT_RUN",
+   "required_assertion_ids": [
+    "S011.P01",
+    "S011.P02",
+    "S011.N01",
+    "S011.N02"
+   ],
+   "ist": {
+    "S011.P01": {
+     "actual": true,
+     "pourquoi": "Fiche Cem Muster selectionnee (hauswahl, correspondance exacte), motif « Prüfungsschein 150 SA Sakra (fehlt) » retrouve dans le radar GESPERRT (15 motifs lus), boite de confirmation ouverte, texte precis saisi avant Anforderung senden.",
+     "evidence": [
+      "evidence/S010-S011/s010-type-existant.png"
+     ]
+    },
+    "S011.P02": {
+     "actual": true,
+     "pourquoi": "Un POST /rest/v1/rpc/glocke_senden a reussi (200) immediatement apres l'envoi pour ce salarie (voir le journal des ecritures, horodatage proche de la session de ce MA) ; non verifie en revanche que les quatre AUTRES salaries ne recoivent rien de personnel (lecture multi-comptes non faite cette passe).",
+     "evidence": [
+      "evidence/chap3-journal/S010-S011-2026-10-21T19-58-39-304Z.json"
+     ]
+    },
+    "S011.N01": {
+     "actual": null,
+     "pourquoi": "Non verifie : aucune lecture d'un hypothetique dossier structure avec fichier attendu et bouton de cloture pour cette notification.",
+     "evidence": []
+    },
+    "S011.N02": {
+     "actual": null,
+     "pourquoi": "Non joue : aucune tentative d'annulation de la confirmation cette passe (seul le chemin d'envoi reel a ete joue, pas le chemin d'abandon).",
+     "evidence": []
+    }
+   },
+   "blanc": {
+    "cause": "S011.N01/N02 non joues ; S011.P02 partiel (destinataire confirme, non-destinataires non verifies).",
+    "ferme_quand": "une prochaine passe relit les comptes M0x restants et teste un Abbrechen"
+   }
+  },
+  {
+   "id": "S011-MM04",
+   "chapitre": 3,
+   "scope": "PAR_MA",
+   "subject": "M04",
+   "status": "NOT_RUN",
+   "required_assertion_ids": [
+    "S011.P01",
+    "S011.P02",
+    "S011.N01",
+    "S011.N02"
+   ],
+   "ist": {
+    "S011.P01": {
+     "actual": true,
+     "pourquoi": "Fiche Daria Muster selectionnee (hauswahl, correspondance exacte), motif « Prüfungsschein 100 SI Sicherungsposten (fehlt) » retrouve dans le radar GESPERRT (15 motifs lus), boite de confirmation ouverte, texte precis saisi avant Anforderung senden.",
+     "evidence": [
+      "evidence/S010-S011/s010-type-existant.png"
+     ]
+    },
+    "S011.P02": {
+     "actual": true,
+     "pourquoi": "Un POST /rest/v1/rpc/glocke_senden a reussi (200) immediatement apres l'envoi pour ce salarie (voir le journal des ecritures, horodatage proche de la session de ce MA) ; non verifie en revanche que les quatre AUTRES salaries ne recoivent rien de personnel (lecture multi-comptes non faite cette passe).",
+     "evidence": [
+      "evidence/chap3-journal/S010-S011-2026-10-21T19-58-39-304Z.json"
+     ]
+    },
+    "S011.N01": {
+     "actual": null,
+     "pourquoi": "Non verifie : aucune lecture d'un hypothetique dossier structure avec fichier attendu et bouton de cloture pour cette notification.",
+     "evidence": []
+    },
+    "S011.N02": {
+     "actual": null,
+     "pourquoi": "Non joue : aucune tentative d'annulation de la confirmation cette passe (seul le chemin d'envoi reel a ete joue, pas le chemin d'abandon).",
+     "evidence": []
+    }
+   },
+   "blanc": {
+    "cause": "S011.N01/N02 non joues ; S011.P02 partiel (destinataire confirme, non-destinataires non verifies).",
+    "ferme_quand": "une prochaine passe relit les comptes M0x restants et teste un Abbrechen"
+   }
+  },
+  {
+   "id": "S011-MM05",
+   "chapitre": 3,
+   "scope": "PAR_MA",
+   "subject": "M05",
+   "status": "NOT_RUN",
+   "required_assertion_ids": [
+    "S011.P01",
+    "S011.P02",
+    "S011.N01",
+    "S011.N02"
+   ],
+   "ist": {
+    "S011.P01": {
+     "actual": true,
+     "pourquoi": "Fiche Elena Beispiel selectionnee (hauswahl, correspondance exacte), motif « Prüfungsschein 150 SA Sakra (fehlt) » retrouve dans le radar GESPERRT (15 motifs lus), boite de confirmation ouverte, texte precis saisi avant Anforderung senden.",
+     "evidence": [
+      "evidence/S010-S011/s010-type-existant.png"
+     ]
+    },
+    "S011.P02": {
+     "actual": true,
+     "pourquoi": "Un POST /rest/v1/rpc/glocke_senden a reussi (200) immediatement apres l'envoi pour ce salarie (voir le journal des ecritures, horodatage proche de la session de ce MA) ; non verifie en revanche que les quatre AUTRES salaries ne recoivent rien de personnel (lecture multi-comptes non faite cette passe).",
+     "evidence": [
+      "evidence/chap3-journal/S010-S011-2026-10-21T19-58-39-304Z.json"
+     ]
+    },
+    "S011.N01": {
+     "actual": null,
+     "pourquoi": "Non verifie : aucune lecture d'un hypothetique dossier structure avec fichier attendu et bouton de cloture pour cette notification.",
+     "evidence": []
+    },
+    "S011.N02": {
+     "actual": null,
+     "pourquoi": "Non joue : aucune tentative d'annulation de la confirmation cette passe (seul le chemin d'envoi reel a ete joue, pas le chemin d'abandon).",
+     "evidence": []
+    }
+   },
+   "blanc": {
+    "cause": "S011.N01/N02 non joues ; S011.P02 partiel (destinataire confirme, non-destinataires non verifies).",
+    "ferme_quand": "une prochaine passe relit les comptes M0x restants et teste un Abbrechen"
+   }
+  },
+  {
+   "id": "S012-MM01",
+   "chapitre": 3,
+   "scope": "PAR_MA",
+   "subject": "M01",
+   "status": "DELEGUE_MA",
+   "required_assertion_ids": [
+    "S012.P01",
+    "S012.P02",
+    "S012.N01",
+    "S012.N02"
+   ],
+   "ist": {
+    "S012.P01": {
+     "actual": false,
+     "pourquoi": "BLOCKED_ENV : navigieren(page,\"/profil\") rend {ok:true, grund:\"déjà sur /profil\"} mais la section Meine Nachweise (icone 🎓) n'apparait jamais en 45s (46 essais). Voir BLANC-S1-chap3-001 : cause probable harnais (route \"/profil\" non reconnue par la coque Mitarbeiter, redirection reelle vers /ma/heute, onglet lateral \"Profil\" jamais clique), non confirmee defaut d'app.",
+     "evidence": [
+      "evidence/_diag-s012-profil/profil-apres-8s.png",
+      "evidence/_diag-s012-profil/profil-apres-28s.png"
+     ]
+    },
+    "S012.P02": {
+     "actual": null,
+     "pourquoi": "Non observable : P01 bloque la suite (aucun Nachweis depose a verifier).",
+     "evidence": []
+    },
+    "S012.N01": {
+     "actual": null,
+     "pourquoi": "Non observable, meme blocage.",
+     "evidence": []
+    },
+    "S012.N02": {
+     "actual": null,
+     "pourquoi": "Non observable, meme blocage.",
+     "evidence": []
+    }
+   },
+   "blanc": {
+    "cause": "DELEGUE_MA (22.10) : le compte p-sim5-m0X appartient desormais a S1-ma (repartition des comptes, CONSIGNES-SIM5.md §0 bis point 1) ; S1-bureau n'ouvre plus ce compte. Diagnostic deja fait avant la repartition (BLANC-S1-chap3-001/002, voir BLANCS.jsonl) : navigieren(page,\"/profil\") rend un faux succes, la section Meine Nachweise n'apparait jamais en 45s. Delegue a S1-ma via DEMANDES-MA.jsonl (geste S012).",
+    "ferme_quand": "S1-ma joue S012 sur ce sujet, idealement par un clic direct sur l'onglet lateral Profil plutot que navigieren(\"/profil\") (BLANC-S1-chap3-001 pourrait toucher aussi son chemin)."
+   }
+  },
+  {
+   "id": "S012-MM02",
+   "chapitre": 3,
+   "scope": "PAR_MA",
+   "subject": "M02",
+   "status": "DELEGUE_MA",
+   "required_assertion_ids": [
+    "S012.P01",
+    "S012.P02",
+    "S012.N01",
+    "S012.N02"
+   ],
+   "ist": {
+    "S012.P01": {
+     "actual": false,
+     "pourquoi": "BLOCKED_ENV : navigieren(page,\"/profil\") rend {ok:true, grund:\"déjà sur /profil\"} mais la section Meine Nachweise (icone 🎓) n'apparait jamais en 45s (45 essais). Voir BLANC-S1-chap3-001 : cause probable harnais (route \"/profil\" non reconnue par la coque Mitarbeiter, redirection reelle vers /ma/heute, onglet lateral \"Profil\" jamais clique), non confirmee defaut d'app.",
+     "evidence": [
+      "evidence/_diag-s012-profil/profil-apres-8s.png",
+      "evidence/_diag-s012-profil/profil-apres-28s.png"
+     ]
+    },
+    "S012.P02": {
+     "actual": null,
+     "pourquoi": "Non observable : P01 bloque la suite (aucun Nachweis depose a verifier).",
+     "evidence": []
+    },
+    "S012.N01": {
+     "actual": null,
+     "pourquoi": "Non observable, meme blocage.",
+     "evidence": []
+    },
+    "S012.N02": {
+     "actual": null,
+     "pourquoi": "Non observable, meme blocage.",
+     "evidence": []
+    }
+   },
+   "blanc": {
+    "cause": "DELEGUE_MA (22.10) : le compte p-sim5-m0X appartient desormais a S1-ma (repartition des comptes, CONSIGNES-SIM5.md §0 bis point 1) ; S1-bureau n'ouvre plus ce compte. Diagnostic deja fait avant la repartition (BLANC-S1-chap3-001/002, voir BLANCS.jsonl) : navigieren(page,\"/profil\") rend un faux succes, la section Meine Nachweise n'apparait jamais en 45s. Delegue a S1-ma via DEMANDES-MA.jsonl (geste S012).",
+    "ferme_quand": "S1-ma joue S012 sur ce sujet, idealement par un clic direct sur l'onglet lateral Profil plutot que navigieren(\"/profil\") (BLANC-S1-chap3-001 pourrait toucher aussi son chemin)."
+   }
+  },
+  {
+   "id": "S012-MM03",
+   "chapitre": 3,
+   "scope": "PAR_MA",
+   "subject": "M03",
+   "status": "DELEGUE_MA",
+   "required_assertion_ids": [
+    "S012.P01",
+    "S012.P02",
+    "S012.N01",
+    "S012.N02"
+   ],
+   "ist": {
+    "S012.P01": {
+     "actual": false,
+     "pourquoi": "BLOCKED_ENV : navigieren(page,\"/profil\") rend {ok:true, grund:\"déjà sur /profil\"} mais la section Meine Nachweise (icone 🎓) n'apparait jamais en 45s (46 essais). Voir BLANC-S1-chap3-001 : cause probable harnais (route \"/profil\" non reconnue par la coque Mitarbeiter, redirection reelle vers /ma/heute, onglet lateral \"Profil\" jamais clique), non confirmee defaut d'app.",
+     "evidence": [
+      "evidence/_diag-s012-profil/profil-apres-8s.png",
+      "evidence/_diag-s012-profil/profil-apres-28s.png"
+     ]
+    },
+    "S012.P02": {
+     "actual": null,
+     "pourquoi": "Non observable : P01 bloque la suite (aucun Nachweis depose a verifier).",
+     "evidence": []
+    },
+    "S012.N01": {
+     "actual": null,
+     "pourquoi": "Non observable, meme blocage.",
+     "evidence": []
+    },
+    "S012.N02": {
+     "actual": null,
+     "pourquoi": "Non observable, meme blocage.",
+     "evidence": []
+    }
+   },
+   "blanc": {
+    "cause": "DELEGUE_MA (22.10) : le compte p-sim5-m0X appartient desormais a S1-ma (repartition des comptes, CONSIGNES-SIM5.md §0 bis point 1) ; S1-bureau n'ouvre plus ce compte. Diagnostic deja fait avant la repartition (BLANC-S1-chap3-001/002, voir BLANCS.jsonl) : navigieren(page,\"/profil\") rend un faux succes, la section Meine Nachweise n'apparait jamais en 45s. Delegue a S1-ma via DEMANDES-MA.jsonl (geste S012).",
+    "ferme_quand": "S1-ma joue S012 sur ce sujet, idealement par un clic direct sur l'onglet lateral Profil plutot que navigieren(\"/profil\") (BLANC-S1-chap3-001 pourrait toucher aussi son chemin)."
+   }
+  },
+  {
+   "id": "S012-MM04",
+   "chapitre": 3,
+   "scope": "PAR_MA",
+   "subject": "M04",
+   "status": "DELEGUE_MA",
+   "required_assertion_ids": [
+    "S012.P01",
+    "S012.P02",
+    "S012.N01",
+    "S012.N02"
+   ],
+   "ist": {
+    "S012.P01": {
+     "actual": false,
+     "pourquoi": "BLOCKED_ENV : navigieren(page,\"/profil\") rend {ok:true, grund:\"déjà sur /profil\"} mais la section Meine Nachweise (icone 🎓) n'apparait jamais en 45s (45 essais). Voir BLANC-S1-chap3-001 : cause probable harnais (route \"/profil\" non reconnue par la coque Mitarbeiter, redirection reelle vers /ma/heute, onglet lateral \"Profil\" jamais clique), non confirmee defaut d'app.",
+     "evidence": [
+      "evidence/_diag-s012-profil/profil-apres-8s.png",
+      "evidence/_diag-s012-profil/profil-apres-28s.png"
+     ]
+    },
+    "S012.P02": {
+     "actual": null,
+     "pourquoi": "Non observable : P01 bloque la suite (aucun Nachweis depose a verifier).",
+     "evidence": []
+    },
+    "S012.N01": {
+     "actual": null,
+     "pourquoi": "Non observable, meme blocage.",
+     "evidence": []
+    },
+    "S012.N02": {
+     "actual": null,
+     "pourquoi": "Non observable, meme blocage.",
+     "evidence": []
+    }
+   },
+   "blanc": {
+    "cause": "DELEGUE_MA (22.10) : le compte p-sim5-m0X appartient desormais a S1-ma (repartition des comptes, CONSIGNES-SIM5.md §0 bis point 1) ; S1-bureau n'ouvre plus ce compte. Diagnostic deja fait avant la repartition (BLANC-S1-chap3-001/002, voir BLANCS.jsonl) : navigieren(page,\"/profil\") rend un faux succes, la section Meine Nachweise n'apparait jamais en 45s. Delegue a S1-ma via DEMANDES-MA.jsonl (geste S012).",
+    "ferme_quand": "S1-ma joue S012 sur ce sujet, idealement par un clic direct sur l'onglet lateral Profil plutot que navigieren(\"/profil\") (BLANC-S1-chap3-001 pourrait toucher aussi son chemin)."
+   }
+  },
+  {
+   "id": "S012-MM05",
+   "chapitre": 3,
+   "scope": "PAR_MA",
+   "subject": "M05",
+   "status": "DELEGUE_MA",
+   "required_assertion_ids": [
+    "S012.P01",
+    "S012.P02",
+    "S012.N01",
+    "S012.N02"
+   ],
+   "ist": {
+    "S012.P01": {
+     "actual": false,
+     "pourquoi": "BLOCKED_ENV : navigieren(page,\"/profil\") rend {ok:true, grund:\"déjà sur /profil\"} mais la section Meine Nachweise (icone 🎓) n'apparait jamais en 45s (46 essais). Voir BLANC-S1-chap3-001 : cause probable harnais (route \"/profil\" non reconnue par la coque Mitarbeiter, redirection reelle vers /ma/heute, onglet lateral \"Profil\" jamais clique), non confirmee defaut d'app.",
+     "evidence": [
+      "evidence/_diag-s012-profil/profil-apres-8s.png",
+      "evidence/_diag-s012-profil/profil-apres-28s.png"
+     ]
+    },
+    "S012.P02": {
+     "actual": null,
+     "pourquoi": "Non observable : P01 bloque la suite (aucun Nachweis depose a verifier).",
+     "evidence": []
+    },
+    "S012.N01": {
+     "actual": null,
+     "pourquoi": "Non observable, meme blocage.",
+     "evidence": []
+    },
+    "S012.N02": {
+     "actual": null,
+     "pourquoi": "Non observable, meme blocage.",
+     "evidence": []
+    }
+   },
+   "blanc": {
+    "cause": "DELEGUE_MA (22.10) : le compte p-sim5-m0X appartient desormais a S1-ma (repartition des comptes, CONSIGNES-SIM5.md §0 bis point 1) ; S1-bureau n'ouvre plus ce compte. Diagnostic deja fait avant la repartition (BLANC-S1-chap3-001/002, voir BLANCS.jsonl) : navigieren(page,\"/profil\") rend un faux succes, la section Meine Nachweise n'apparait jamais en 45s. Delegue a S1-ma via DEMANDES-MA.jsonl (geste S012).",
+    "ferme_quand": "S1-ma joue S012 sur ce sujet, idealement par un clic direct sur l'onglet lateral Profil plutot que navigieren(\"/profil\") (BLANC-S1-chap3-001 pourrait toucher aussi son chemin)."
+   }
+  },
+  {
+   "id": "S013-MM01",
+   "chapitre": 3,
+   "scope": "PAR_MA",
+   "subject": "M01",
+   "status": "FAILED",
+   "required_assertion_ids": ["S013.P01", "S013.P02", "S013.N01", "S013.N02"],
+   "ist": {
+    "S013.P01": {
+     "actual": true,
+     "pourquoi": "Nachweise & Zertifikate (/stamm) : Alice Muster selectionnee par hauswahl exact, section lue (aucun Nachweis existant au depart, conforme).",
+     "evidence": ["evidence/chap3-journal/S013-S022-2026-10-21T21-48-15-515Z.json"]
+    },
+    "S013.P02": {
+     "actual": false,
+     "pourquoi": "Dokument hinzufuegen (/dokumente) : type trouve et choisi (option_type_trouvee=true), dates et texte EXERCICE-M01 remplis, Speichern clique — AUCUNE ligne nouvelle (ligne_visible=false), aucun toast, et toujours absente apres reload complet + reselection (persiste_apres_reload=false). MEME symptome exact que l'ecart deja nomme S010.P02 (creation de Dokumenttyp). Ecart candidat RENFORCE (voir BLANC-S1-chap3-005), pas encore contre-verifie.",
+     "evidence": ["evidence/chap3-journal/S013-S022-2026-10-21T21-48-15-515Z.json"]
+    },
+    "S013.N01": { "actual": null, "pourquoi": "Non observable : aucun document reellement cree (P02).", "evidence": [] },
+    "S013.N02": { "actual": null, "pourquoi": "Non observable : aucun document reellement cree (P02).", "evidence": [] }
+   },
+   "blanc": { "cause": "voir BLANC-S1-chap3-005", "ferme_quand": "contre-verification independante de l'ecart de persistance" }
+  },
+  {
+   "id": "S013-MM02",
+   "chapitre": 3,
+   "scope": "PAR_MA",
+   "subject": "M02",
+   "status": "FAILED",
+   "required_assertion_ids": ["S013.P01", "S013.P02", "S013.N01", "S013.N02"],
+   "ist": {
+    "S013.P01": { "actual": true, "pourquoi": "Idem M01 : Benoit Muster selectionne, section lue.", "evidence": ["evidence/chap3-journal/S013-S022-2026-10-21T21-48-15-515Z.json"] },
+    "S013.P02": { "actual": false, "pourquoi": "Meme symptome que M01 : type trouve, formulaire rempli, Speichern clique, rien ne persiste (voir BLANC-S1-chap3-005).", "evidence": ["evidence/chap3-journal/S013-S022-2026-10-21T21-48-15-515Z.json"] },
+    "S013.N01": { "actual": null, "pourquoi": "Non observable.", "evidence": [] },
+    "S013.N02": { "actual": null, "pourquoi": "Non observable.", "evidence": [] }
+   },
+   "blanc": { "cause": "voir BLANC-S1-chap3-005", "ferme_quand": "contre-verification independante de l'ecart de persistance" }
+  },
+  {
+   "id": "S013-MM03-05", "chapitre": 3, "scope": "PAR_MA", "subject": "M03,M04,M05", "status": "NOT_RUN",
+   "required_assertion_ids": ["S013.P01", "S013.P02", "S013.N01", "S013.N02"],
+   "ist": {},
+   "blanc": { "cause": "chap3-s013-s022.mjs ne scripte nommement que M01 (geprueft) et M02 (unklar) pour S013/S014 — M03/M04/M05 jamais ecrits.", "ferme_quand": "une prochaine passe ecrit les trois sujets restants" }
+  },
+  {
+   "id": "S014-MM01", "chapitre": 3, "scope": "PAR_MA", "subject": "M01", "status": "NOT_RUN",
+   "required_assertion_ids": ["S014.P01", "S014.P02", "S014.N01", "S014.N02"],
+   "ist": { "S014.P01": { "actual": null, "pourquoi": "m01_trouve=false : aucune ligne a marquer geprueft, consequence directe de l'echec S013.P02 (aucun document cree).", "evidence": [] } },
+   "blanc": { "cause": "depend de S013-MM01", "ferme_quand": "S013-MM01 persiste reellement" }
+  },
+  {
+   "id": "S014-MM02", "chapitre": 3, "scope": "PAR_MA", "subject": "M02", "status": "NOT_RUN",
+   "required_assertion_ids": ["S014.P01", "S014.P02", "S014.N01", "S014.N02"],
+   "ist": { "S014.P01": { "actual": null, "pourquoi": "m02_trouve=false : aucune ligne a marquer unklar, consequence directe de l'echec S013.P02.", "evidence": [] } },
+   "blanc": { "cause": "depend de S013-MM02", "ferme_quand": "S013-MM02 persiste reellement" }
+  },
+  {
+   "id": "S014-MM03-05", "chapitre": 3, "scope": "PAR_MA", "subject": "M03,M04,M05", "status": "NOT_RUN",
+   "required_assertion_ids": ["S014.P01", "S014.P02", "S014.N01", "S014.N02"],
+   "ist": {}, "blanc": { "cause": "non scripte (voir S013-MM03-05)", "ferme_quand": "idem" }
+  },
+  {
+   "id": "S015-MM01-05", "chapitre": 3, "scope": "PAR_MA", "subject": "M01,M02,M03,M04,M05", "status": "DELEGUE_MA",
+   "required_assertion_ids": ["S015.P01", "S015.P02", "S015.N01", "S015.N02"],
+   "ist": {},
+   "blanc": { "cause": "DELEGUE (22.10) : compte p-rolle-einsatzleiter desormais a S1-planung (repartition des comptes, CONSIGNES-SIM5.md §0 bis point 1), S1-bureau ne l'ouvre plus. Constat ouvert herite ECART-S1-L0-2/BLANC-S1bis-002 (refus de connexion reproductible, kein_netz apres un POST /auth/v1/token a 200, sans bandeau), a verifier par S1-planung AVANT toute nouvelle hypothese par un simple git fetch+merge de sim5/kampagne (CONSIGNES §10 : deux pieges de harnais deja corriges dessus expliquaient tous les refus du 21.10 matin).", "ferme_quand": "S1-planung joue S015 (une seule tentative a froid, etat de session Playwright efface au prealable, bandeau .jg-err lu en entier avant de conclure) et verse le resultat dans la campagne" }
+  },
+  {
+   "id": "S016-MM01", "chapitre": 3, "scope": "PAR_MA", "subject": "M01", "status": "NOT_RUN",
+   "required_assertion_ids": ["S016.P01", "S016.P02", "S016.N01", "S016.N02"],
+   "ist": {
+    "S016.P01": {
+     "actual": null,
+     "pourquoi": "INCIDENT (voir BLANC-S1-chap3-004) : le champ de recherche attendu n'a pas ete trouve (champ_recherche_trouve=false) ; la liste non filtree (226 lignes) contenait une personne REELLE hors des cinq comptes du jeu en premiere position, et le script d'origine a agi dessus par erreur (Prufen->in_bearbeitung + Notiz). Correctif du harnais pose (n'agit plus que sur une ligne portant un des cinq noms). Consequence attendue une fois corrige : AUCUNE ligne 'Muster' n'existe de toute facon dans le Datencenter puisque S013 n'a rien fait persister — l'assertion reste NOT_RUN, pas FAILED, une fois le filtre correct applique.",
+     "evidence": []
+    }
+   },
+   "blanc": { "cause": "depend de S013-MM01 (rien a prouver au Datencenter) + incident BLANC-S1-chap3-004", "ferme_quand": "S013-MM01 persiste reellement ET le correctif de filtre est confirme par une reexecution" }
+  },
+  {
+   "id": "S016-MM02-05", "chapitre": 3, "scope": "PAR_MA", "subject": "M02,M03,M04,M05", "status": "NOT_RUN",
+   "required_assertion_ids": ["S016.P01", "S016.P02", "S016.N01", "S016.N02"],
+   "ist": {}, "blanc": { "cause": "non scripte", "ferme_quand": "idem" }
+  },
+  {
+   "id": "S017-MM03", "chapitre": 3, "scope": "PAR_MA", "subject": "M03", "status": "FAILED",
+   "required_assertion_ids": ["S017.P01", "S017.P02", "S017.P03", "S017.N01", "S017.N02"],
+   "ist": {
+    "S017.P01": { "actual": true, "pourquoi": "+ Schulung ouvert, Cem Muster trouve dans la liste (option_cem_trouvee=true), formulaire rempli (Thema, Von/Bis 2026-11-05, 4h/jour, 100 EUR, Notiz sur l'absence de Baustelle B).", "evidence": ["evidence/chap3-journal/S013-S022-2026-10-21T21-48-15-515Z.json"] },
+    "S017.P02": { "actual": false, "pourquoi": "Speichern clique : aucun toast, ligne_visible=false. MEME symptome que S013.P02/S019/S020 (voir BLANC-S1-chap3-005).", "evidence": ["evidence/chap3-journal/S013-S022-2026-10-21T21-48-15-515Z.json"] },
+    "S017.P03": { "actual": null, "pourquoi": "Non observable : correction/relecture dependait d'une ligne creee.", "evidence": [] },
+    "S017.N01": { "actual": null, "pourquoi": "Non joue.", "evidence": [] },
+    "S017.N02": { "actual": null, "pourquoi": "Non joue.", "evidence": [] }
+   },
+   "blanc": { "cause": "voir BLANC-S1-chap3-005", "ferme_quand": "contre-verification independante" }
+  },
+  {
+   "id": "S017-MM01-02-04-05", "chapitre": 3, "scope": "PAR_MA", "subject": "M01,M02,M04,M05", "status": "NOT_RUN",
+   "required_assertion_ids": ["S017.P01", "S017.P02", "S017.P03", "S017.N01", "S017.N02"],
+   "ist": {}, "blanc": { "cause": "non scripte (seul M03/Cem joue)", "ferme_quand": "une prochaine passe couvre les sujets restants" }
+  },
+  {
+   "id": "S018-MM01-05", "chapitre": 3, "scope": "PAR_MA", "subject": "M01,M02,M03,M04,M05", "status": "DELEGUE_MA",
+   "required_assertion_ids": ["S018.P01", "S018.P02", "S018.N01", "S018.N02"],
+   "ist": {}, "blanc": { "cause": "DELEGUE_MA (22.10) : geste Mitarbeiter (Profil -> Meine Unterweisungen & Schulungen, lecture seule), compte p-sim5-m0X desormais a S1-ma. Meme blocage potentiel que S012 (BLANC-S1-chap3-001/002) a verifier au passage.", "ferme_quand": "S1-ma joue S018, demande versee dans DEMANDES-MA.jsonl de cette branche" }
+  },
+  {
+   "id": "S019-MM01", "chapitre": 3, "scope": "PAR_MA", "subject": "M01", "status": "FAILED",
+   "required_assertion_ids": ["S019.P01", "S019.P02", "S019.N01", "S019.N02"],
+   "ist": {
+    "S019.P01": { "actual": true, "pourquoi": "/medizinisch : bouton hochladen visible, Alice Muster + Bahnarzt-Untersuchung trouves et choisis, dates remplies.", "evidence": ["evidence/chap3-journal/S013-S022-2026-10-21T21-48-15-515Z.json"] },
+    "S019.P02": { "actual": false, "pourquoi": "Speichern clique : aucun toast, ligne_visible=false. MEME symptome (voir BLANC-S1-chap3-005).", "evidence": ["evidence/chap3-journal/S013-S022-2026-10-21T21-48-15-515Z.json"] },
+    "S019.N01": { "actual": null, "pourquoi": "Non observable.", "evidence": [] },
+    "S019.N02": { "actual": null, "pourquoi": "Non observable.", "evidence": [] }
+   },
+   "blanc": { "cause": "voir BLANC-S1-chap3-005", "ferme_quand": "contre-verification independante" }
+  },
+  {
+   "id": "S019-MM02-05", "chapitre": 3, "scope": "PAR_MA", "subject": "M02,M03,M04,M05", "status": "NOT_RUN",
+   "required_assertion_ids": ["S019.P01", "S019.P02", "S019.N01", "S019.N02"],
+   "ist": {}, "blanc": { "cause": "non scripte", "ferme_quand": "idem" }
+  },
+  {
+   "id": "S020", "chapitre": 4, "scope": "COMMUN", "subject": "COMMUN", "status": "FAILED",
+   "required_assertion_ids": ["S020.P01", "S020.P02", "S020.N01", "S020.N02"],
+   "ist": {
+    "S020.P01": {
+     "actual": false,
+     "pourquoi": "+ PSA-Artikel (Bezeichnung=PSA-EX-01, Einheit=Stuck, Bestand=10, Mindestbestand=2), Speichern : AUCUN toast, artikel_visible=false, a la fois au premier essai (violation de mode strict corrigee en cours de route : locator ambigu 'Bestand'/'Mindestbestand', CORRECTIF HARNAIS pose) et au second essai (locator corrige, meme resultat). AUCUNE requete d'ecriture correspondante dans le journal reseau (glocke_senden/app_state/plan_woche_lesen seulement). MEME symptome que S013/S017/S019 (voir BLANC-S1-chap3-005).",
+     "evidence": ["evidence/chap3-journal/S013-S022-2026-10-21T21-48-15-515Z.json", "evidence/chap3-journal/S020-rejoue-2026-10-21T21-55-39-249Z.json"]
+    },
+    "S020.P02": { "actual": null, "pourquoi": "Non observable : aucun article cree, donc aucune Bestellung/livraison possible (la demande S4 PSA-STOCK-DELIVERED reste OUVERTE, non fermee par cette passe).", "evidence": [] },
+    "S020.N01": { "actual": null, "pourquoi": "Non observable.", "evidence": [] },
+    "S020.N02": { "actual": null, "pourquoi": "Non observable.", "evidence": [] }
+   },
+   "blanc": { "cause": "voir BLANC-S1-chap3-005 ; demande S4 (PSA-STOCK-DELIVERED) toujours ouverte", "ferme_quand": "contre-verification independante de l'ecart de persistance, puis rejeu" }
+  },
+  {
+   "id": "S021-MM01-05", "chapitre": 4, "scope": "PAR_MA", "subject": "M01,M02,M03,M04,M05", "status": "DELEGUE_MA",
+   "required_assertion_ids": ["S021.P01", "S021.P02", "S021.N01", "S021.N02"],
+   "ist": {}, "blanc": { "cause": "DELEGUE_MA (22.10) : geste Mitarbeiter (Plan -> mission -> PSA & Kleidung -> Sicherheit, coche PSA vollstaendig), compte p-sim5-m0X desormais a S1-ma. Depend aussi de S020 (l'article PSA-EX-01 n'a pas persiste, voir BLANC-S1-chap3-005) pour toute verification croisee avec le stock.", "ferme_quand": "S1-ma joue S021, demande versee dans DEMANDES-MA.jsonl de cette branche" }
+  },
+  {
+   "id": "S022", "chapitre": 4, "scope": "COMMUN", "subject": "COMMUN", "status": "NOT_RUN",
+   "required_assertion_ids": ["S022.P01", "S022.P02", "S022.N01", "S022.N02"],
+   "ist": { "S022.P01": { "actual": null, "pourquoi": "ligne_trouvee=false : le document de Benoit Muster (S013-MM02) n'a jamais ete cree, rien a retirer.", "evidence": [] } },
+   "blanc": { "cause": "depend de S013-MM02", "ferme_quand": "S013-MM02 persiste reellement" }
+  }
+ ],
+ "compteurs": {
+  "instances": 28,
+  "PASS": 0,
+  "FAILED": 6,
+  "BLOCKED_ENV": 0,
+  "NOT_RUN": 14,
+  "DELEGUE_MA": 8,
+  "BLOCKED_CALENDAR": 0,
+  "SOLL_TO_DECIDE": 0
+ }
+}
