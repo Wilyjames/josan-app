@@ -1799,3 +1799,32 @@ tenu, et je préfère le dire que de le taire. **Il n'y aura plus un seul
 balayage de ma part sans la serrure.**
 
 **X04 est confirmé clos** : banc 10/10, **133 voisins joués, 0 rouge**.
+
+---
+
+## 00h30 · O1 — les quatre fenêtres UTC, prises au système de fichiers
+
+Pour la vérification de production. Heures lues par `stat` sur les fichiers de
+sortie des tâches, **horloge du conteneur, UTC** — pas de mémoire là-dedans.
+
+| passe | objet | fichiers | début UTC | fin UTC |
+|---|---|---|---|---|
+| `bjrnvgk96` | voisins QM→Tankanfragen | 148 | 19:37:46 | 19:53:54 |
+| `bbp4evizh` | voisins A16 écran | 240 | 19:55:04 | 20:18:22 |
+| `bf9p7t42t` | voisins A16 bureau | 161 | 20:24:48 | 20:42:14 |
+| `bxp5ececb` | voisins X04 | 133 | 20:42:30 | 20:56:13 |
+
+**Et il faut dire ce que ces quatre fenêtres ne couvrent pas** : les bancs joués
+**un par un** entre et avant ces passes — mes propres bancs rouges puis verts,
+les sept voisins les plus exposés joués à la main, les rejeux après correction.
+La fenêtre **sans serrure** n'est donc pas la somme des quatre : elle va du
+début de cette session de travail à **20:57:55 UTC**, instant où le premier
+balayage *avec* serrure a démarré.
+
+Pour le début, le plus ancien témoin horodaté que je puisse produire est
+**2026-10-22 11:38:42 UTC** (création du répertoire de session). **Je ne peux
+pas dater le premier banc joué plus précisément, et je ne le devine pas** — si
+la principale a besoin d'une borne plus serrée, les journaux côté hôte la
+donneront mieux que moi.
+
+Rejeu avec serrure en cours : **22/161, 0 rouge**.

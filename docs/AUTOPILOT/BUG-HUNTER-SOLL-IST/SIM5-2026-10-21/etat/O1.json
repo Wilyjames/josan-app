@@ -718,5 +718,47 @@
   "a16_bureau": "161 joues, 0 rouge.",
   "x04": "133 cibles, en cours au moment du commit.",
   "lecon": "Un balayage ne vaut que sa liste — et les listes ont tenu : c'est la liste du QM qui a trouve le seul rouge de la nuit, pas la chance."
+ },
+ "serrure_du_reseau_22_10": {
+  "consigne_recue": "« git merge origin/sim5/korrektur-r26 » pour obtenir la serrure c018d8e19.",
+  "ce_que_j_ai_fait": "PAS la fusion. Verifie d'abord : ma branche n'avait pas la serrure (vite.config.js:119), c018d8e19 est bien la tete de leur branche, et LA SERRURE NE FAIT QUE DEUX FICHIERS DE CODE sans dependance interne (src/__tests__/setup-netzsperre.mjs, src/__tests__/netzsperre.test.js) plus UNE ligne de setupFiles. git diff HEAD origin/sim5/korrektur-r26 = 555 fichiers, dont cinq migrations SQL et src/supabase.js : fusionner le lot d'un autre dans ma branche de correction est une DECISION DE TRAIN. Pris les deux fichiers un par un, ligne setupFiles en remplacement 1:1 (131 lignes inchangees). La coordination a reconnu que j'avais raison et en fait la consigne pour toutes les lignes.",
+  "mesure_parce_qu_elle_est_globale": "Sentinelle netzsperre.test.js 5/5. Mes cinq bancs de la nuit : 13/13, 18/18, 10/10, 14/14, 21/21. Rejeu de la MEME liste de 161 voisins qui etait a 0 rouge sans elle : tout rouge serait imputable a la serrure et a rien d'autre.",
+  "commit": "8c5af2c91"
+ },
+ "production_fenetres_sans_serrure_UTC": {
+  "pourquoi_cette_note": "La note de la serrure etablit que des bancs de cette maison emettaient de VRAIES requetes vers l'hote que src/supabase.js l.40 nomme PRODUKTION (jusqu'a seize par passe, rpc/sicherung_ablegen compris). Mes consignes disent « jamais la production » : je ne peux pas affirmer l'avoir tenu, et la coordination principale verifie. Heures prises au SYSTEME DE FICHIERS (stat), pas a ma memoire ; horloge du conteneur, UTC.",
+  "quatre_balayages": [
+   {
+    "id": "bjrnvgk96",
+    "objet": "voisins QM->Tankanfragen",
+    "fichiers": 148,
+    "debut_utc": "2026-10-22 19:37:46",
+    "fin_utc": "2026-10-22 19:53:54"
+   },
+   {
+    "id": "bbp4evizh",
+    "objet": "voisins A16 ecran",
+    "fichiers": 240,
+    "debut_utc": "2026-10-22 19:55:04",
+    "fin_utc": "2026-10-22 20:18:22"
+   },
+   {
+    "id": "bf9p7t42t",
+    "objet": "voisins A16 bureau",
+    "fichiers": 161,
+    "debut_utc": "2026-10-22 20:24:48",
+    "fin_utc": "2026-10-22 20:42:14"
+   },
+   {
+    "id": "bxp5ececb",
+    "objet": "voisins X04",
+    "fichiers": 133,
+    "debut_utc": "2026-10-22 20:42:30",
+    "fin_utc": "2026-10-22 20:56:13"
+   }
+  ],
+  "total_fichiers_de_bancs_des_quatre_passes": 682,
+  "ce_que_ces_quatre_fenetres_ne_couvrent_PAS": "Les bancs joues UN PAR UN entre et avant ces passes (mes propres bancs rouges puis verts, les sept voisins les plus exposes joues a la main, netzsperre.test.js, les rejeux apres correction). La fenetre SANS SERRURE n'est donc pas la somme des quatre : elle va du debut de cette session de travail a 20:57:55 UTC, instant ou le premier balayage AVEC serrure a demarre (bd1sohge1). Le plus ancien temoin horodate que je puisse produire pour le debut est 2026-10-22 11:38:42 UTC (creation du repertoire de session) ; je ne peux pas dater plus precisement le premier banc joue, et je ne le devine pas.",
+  "depuis": "Plus un seul balayage sans la serrure."
  }
 }
