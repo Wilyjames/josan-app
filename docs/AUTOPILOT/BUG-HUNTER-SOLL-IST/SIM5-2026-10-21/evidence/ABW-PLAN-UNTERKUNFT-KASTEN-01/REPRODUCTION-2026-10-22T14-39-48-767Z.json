@@ -1,0 +1,24 @@
+{
+  "quand": "2026-10-22T14:39:48.767Z",
+  "konto": "p-rolle-unterkunft",
+  "staging": true,
+  "tag_vise": "02.11-08.11.26",
+  "build_servi": "index-DDW1eYaE.js",
+  "selection_kw45": {
+    "ok": false,
+    "art": null,
+    "grund": "liste .wp absente ou invisible"
+  },
+  "selection_kw45_second_essai": {
+    "ok": false,
+    "art": null,
+    "grund": "liste .wp absente ou invisible"
+  },
+  "url_apres_selection": "https://josan-app-staging.josan-cockpit.workers.dev/plan",
+  "bcard_count_dom": 0,
+  "k2_name_valeurs_dom": [],
+  "datalist_baustelle_options": [],
+  "releves_plan_woche_lesen_kw45": [],
+  "releves_plan_woche_schreiben": [],
+  "ecritures": []
+}
