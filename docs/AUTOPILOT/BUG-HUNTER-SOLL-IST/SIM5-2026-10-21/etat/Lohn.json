@@ -1,0 +1,41 @@
+{
+  "schema": "sim5-etat-v1",
+  "run_id": "SIM5-2026-10-21",
+  "ligne": "Lohn (TRAIN LOHN)",
+  "arbre": "C:/Users/wilfr/AppData/Local/Temp/josan-sim5-klohn",
+  "branche": "sim5/kap-lohn",
+  "compte": "p-rolle-lohn@josan-test.invalid (prete par S2, qui juge desormais sur pieces)",
+  "ecrit_le": "2026-10-22T06:05:00+02:00",
+  "build_servi": "index-DDW1eYaE.js",
+  "fait": {
+    "setup": "git fetch origin ; git merge --no-edit origin/sim5/kampagne -> deja a jour (branche fondue au depart). Lu en entier CONSIGNES-SIM5.md, derniere entree de COORDINATION.md (22.10 05h30), mes instances dans PLAN-DE-JEU.json : S008-M0x (chapitre 2), S081/S082-M0x (chapitre 16), S126-S131-M0x (chapitre 26, 30 instances au drapeau calendrier), S137/S138 (chapitre 28).",
+    "connexion": "Essai de fumee reussi (fumee.mjs --konten lohn) : profil ouvert, maison posee, etat de session ecrit dans SIM5_STATE_DIR (hors depot). Aucun secret vu, lu ni journalise par cette session (porte.mjs lit le coffre lui-meme).",
+    "S008_chapitre_2": "JOUE EN PREMIER (etait en attente faute de ce compte). Cinq lignes de Stundenlohne VIERGES avant ce geste (confirme par capture DOM, _diag-row-alice.html) : premiere saisie reelle, pas une relecture. Grundlohn SAISI ET VERIFIE APRES RECHARGEMENT pour M01-M05 (20/18/19/17/20 EUR/h, exactement la fixture). ECART PROUVE A L'ECRAN (BROWSER_STAGING) : le catalogue GLOBAL des Funktions-Zusatz (Kombinationen, master/chefin, hors de mon compte) porte +1,2EUR/150 SA et +0EUR/100 SI au lieu des +2/+1 attendus -> S008.P01 FAILED pour M01-M04, routes en BLANCS.jsonl (BLANC-LOHN-CATALOGUE-FUNKTION-01) vers S1-bureau (seule ligne avec acces a Kombinationen). M05 seul PASS (surcharge individuelle fest=3, contourne le defaut de catalogue, exactement le cas isole par la fixture). P02 (UP M03 05.11, Buro M05 06.11) et P03 (variante datee M01, V-RATE, 04.11) : blancs nommes (BLOCKED_CALENDAR / non tente par prudence sur ecriture partagee), voir BLANCS.jsonl. N01/N02 : PASS pour les cinq (preuve ecran Lohn automatisch, '0 h Stunden'). Rendu : ist/kapitel-02.json (S008-M01..M05 mis a jour, compteurs 1 PASS / 4 FAILED / 0 BLOCKED_ENV pour ces 5, section complement_22_10 ajoutee).",
+    "S081_S082_chapitre_16": "BLOCKED_ENV pour les dix instances (S081-M01..M05, S082-M01..M05) : dependent de S080 (compte p-rolle-einsatzleiter, ligne S1-planung), introuvable dans tout ist/kapitel-*.json et STATE.json au 22.10 05h51 -> dependance non jouee par une autre ligne, pas un echec. Rendu : ist/kapitel-16.json (30 instances du chapitre, 10 miennes en BLOCKED_ENV, 20 hors perimetre en NOT_RUN).",
+    "chapitre_26": "30/30 instances (S126-S131, M01-M05) au drapeau calendrier, BLOCKED_CALENDAR nomme pour CHACUNE individuellement (PLAN-DE-JEU.json#note_calendrier : semaine de paie FIN 02-06.11.2026, future au 22.10). Aucune horloge truquee. Rendu : ist/kapitel-26.json.",
+    "S137_S138_chapitre_28": "BLOCKED_CALENDAR : S137 (Monatsabschluss, mois cloturable seulement a partir du 30.11.2026) ; S138 (reouverture/Nachtrag) depend de S137. Rendu : ist/kapitel-28.json (5 instances du chapitre, 2 miennes en BLOCKED_CALENDAR, 3 hors perimetre en NOT_RUN)."
+  },
+  "ecarts_poses": [
+    "BLANC-LOHN-CATALOGUE-FUNKTION-01 (BLANCS.jsonl) : catalogue Kombinationen (150 SA=+1,2 au lieu de +2 ; 100 SI=+0 au lieu de +1), preuve BROWSER_STAGING, route vers S1-bureau (acces master/chefin requis, hors de mon compte)."
+  ],
+  "blancs_nommes": [
+    "BLANC-LOHN-S008-P03-01 : variante datee M01 (V-RATE) non tentee, prudence sur ecriture partagee BASE.",
+    "BLANC-LOHN-S008-P02-CALENDRIER-01 : UP M03 (05.11) et Buro M05 (06.11), futurs au 22.10.",
+    "BLANC-LOHN-CH16-S080-01 : S080 (einsatzleiter) non joue par aucune ligne, bloque S081/S082.",
+    "30 blancs nommes individuellement dans ist/kapitel-26.json (S126-S131 x M01-M05) : semaine de paie FIN future.",
+    "2 blancs nommes dans ist/kapitel-28.json (S137, S138) : mois non cloturable avant le 30.11.2026."
+  ],
+  "comptes": {
+    "utilise": ["p-rolle-lohn"],
+    "jamais_ouvert": "aucun autre compte que p-rolle-lohn, conformement a PERIMETRES-SIM5.md et a la consigne du train."
+  },
+  "machine": {
+    "ram_observee": "tres volatile pendant cette session (de 50 Mo a 1,9 Go libres, parfois en moins de 20 s) : coherent avec six lignes de mesure et cinq correcteurs en parallele sur la meme machine. Chaque lot de gestes d'ecran a attendu >=700 Mo libres avant de lancer un contexte navigateur (verifie par Get-CimInstance Win32_OperatingSystem.FreePhysicalMemory, boucle de 15-20 s). Un seul contexte navigateur a la fois, ferme apres chaque lot.",
+    "echec_isole_attribue_a_la_charge": "Lors de la premiere saisie en lot (chap2-s008-saisie-taux.mjs), la relecture post-Tab du Grundlohn de M05 (Elena Beispiel) est revenue vide immediatement apres la saisie, et le second champ (surcharge 150 SA) a chaine une erreur de localisation (le title de cette cellule change de forme des que le Grundlohn est non-vide : de « 150 SA » litteral a « X EUR/h . Y geerbt », ce que mon premier script n'avait pas anticipe). CORRIGE ET VERIFIE : une reprise ciblee, seule dans son contexte, a confirme par relecture apres rechargement que les DEUX valeurs de M05 (Grundlohn=20, surcharge=3) etaient bien ecrites cote serveur des la premiere tentative — l'echec etait dans la LECTURE de confirmation du script (selecteur par title perime), jamais dans l'ecriture elle-meme. Aucune donnee perdue, aucune double ecriture."
+  },
+  "git": {
+    "commits_cette_passe": "voir journal git de la branche sim5/kap-lohn, messages commencant par « Lohn (22.10) »",
+    "pousse": true
+  },
+  "prochaine_action_exacte": "1) Des que S1-bureau confirme avoir regle le catalogue Kombinationen (150 SA=+2, 100 SI=+1), rejouer /loehne sous p-rolle-lohn et verifier que M01=22, M02=19, M03=21, M04=18 EUR/h (M05 deja correct) ; fermer S008.P01 en PASS pour M01-M04 et le blanc BLANC-LOHN-CATALOGUE-FUNKTION-01. 2) Explorer l'ecran Konditionen-mit-gultig-ab (KonditionenGueltigAb, src/legacy/App.jsx) pour tenter S008.P03 (M01, Grundlohn 20->22 effectif au 2026-11-04), avec capture avant/apres et verification que les periodes anciennes restent lisibles. 3) Des que S1-planung confirme avoir joue S080 (p-rolle-einsatzleiter), rejouer S081 puis S082 sous p-rolle-lohn. 4) Des que le calendrier reel atteint le 02.11.2026 (ou une date couverte), rejouer les instances du chapitre 26 concernees, comparees a SOLL-RECALCUL.json, puis le 05.11 (UP M03), le 06.11 (Buro M05), et le 30.11 (S137 Monatsabschluss, puis S138). Git fetch+merge origin/sim5/kampagne avant chaque reprise (le harnais peut avoir change entre-temps)."
+}

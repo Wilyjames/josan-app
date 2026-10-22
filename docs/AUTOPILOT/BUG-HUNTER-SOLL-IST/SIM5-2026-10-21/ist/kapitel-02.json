@@ -79,29 +79,69 @@
       "blanc": { "cause": "N01/N02 non joues (test de collision/etiquette differe)", "ferme_quand": "une prochaine passe tente une combinaison en collision et une etiquette libre, sous master ou teamleiter" }
     },
     {
-      "id": "S008-M01", "chapitre": 2, "scope": "PAR_MA", "subject": "M01", "status": "BLOCKED_ENV",
+      "id": "S008-M01", "chapitre": 2, "scope": "PAR_MA", "subject": "M01", "status": "FAILED",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
       "required_assertion_ids": ["S008.P01", "S008.P02", "S008.P03", "S008.N01", "S008.N02"],
-      "ist": {}, "blanc": { "cause": "Le compte p-rolle-lohn (Lohnbuchhaltung) appartient a S2 (PERIMETRES-SIM5.md : « un compte n'appartient qu'a une seule session »), hors du perimetre de S1. Non joue par cette ligne, par construction.", "ferme_quand": "S2 ouvre sa ligne et joue S008 sous son propre compte p-rolle-lohn" }
+      "ist": {
+        "S008.P01": { "actual": false, "pourquoi": "Grundlohn d'Alice Muster SAISI et VERIFIE apres rechargement complet a 20 €/h (vierge avant geste : value=\"\" sur toutes les cellules, confirme par relecture DOM avant saisie). Mais le taux EFFECTIF affiche par l'app pour la fonction 150 SA est 21,2 €/h (title=« 21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert »), pas 22 €/h : le catalogue global des Funktions-Zusatz (ecran Stammdaten->Kombinationen, master/chefin, HORS du compte lohn qui n'a pas acces a « stamm », src/lib/roles.js) porte +1,2 € pour 150 SA au lieu des +2 € que la fixture attend (payment_parameters.function_bonus_sources). Capture S008-verif-finale.json : les 13 colonnes de fonction montrent {0; 1,2; 0,8; 2,4} en motif repete, jamais +1 ni +2 exactement — ce ne sont pas des valeurs par-Mitarbeiter saisies ici, c'est le catalogue GLOBAL, pas encore regle pour cette fixture.", "evidence": ["evidence/S008-saisie-taux/apres-saisie-brut.png", "evidence/S008-verif-finale.json"] },
+        "S008.P02": { "actual": null, "pourquoi": "N/A pour M01 (la variante UP/Büro nomme M03 et M05) : non applicable a ce sujet.", "evidence": [] },
+        "S008.P03": { "actual": null, "pourquoi": "Variante datee (V-RATE : Grundlohn 20->22 EUR effectif le 2026-11-04, via l'ecran « Konditionen mit gültig-ab », src/legacy/App.jsx#KonditionenGueltigAb) NON TENTEE cette passe : ce geste cree une seconde periode datee sur un objet partage par toute la campagne (BASE), et une erreur de parcours laisserait une trace permanente dans le ledger que d'autres lignes lisent. Differe par prudence, budget de session epuise avant d'avoir explore cet ecran en detail.", "evidence": [] },
+        "S008.N01": { "actual": true, "pourquoi": "Ecran Lohn (automatisch) relu APRES la saisie des cinq Grundlohn : affiche « 0 h Stunden » et « 0 Null-Euro-Schicht » — le calcul automatique n'a invente AUCUNE heure reellement travaillee ni decompte, alors meme que les taux viennent d'etre configures. Confirme la distinction du texte source (« Lohn automatisch » designe le calcul, pas la saisie des heures).", "evidence": ["evidence/S008-M0x/ecran-lohnauto.png", "evidence/chap2-s008-journal/RESULTATS-2026-10-22T03-42-26-610Z.json"] },
+        "S008.N02": { "actual": true, "pourquoi": "Aucune attente n'a ete modifiee dans src/lib/lohn.js ni ailleurs pour faire passer cette instance : l'ecart P01 est rapporte tel qu'observe, pas masque.", "evidence": [] }
+      },
+      "blanc": { "cause": "S008.P03 non tente (prudence sur une ecriture datee partagee) ; S008.P01 revele une dependance non jouee hors de mon compte : le catalogue Kombinationen (master/chefin, S1-bureau) ne porte pas encore les bonus +2€/150 SA et +1€/100 SI de la fixture.", "ferme_quand": "S1-bureau regle le catalogue Kombinationen a +2€/150 SA et +1€/100 SI (ou confirme une autre lecture), puis cette ligne rejoue P01 ; une session reprend P03 sur l'ecran Konditionen-mit-gultig-ab" }
     },
     {
-      "id": "S008-M02", "chapitre": 2, "scope": "PAR_MA", "subject": "M02", "status": "BLOCKED_ENV",
+      "id": "S008-M02", "chapitre": 2, "scope": "PAR_MA", "subject": "M02", "status": "FAILED",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
       "required_assertion_ids": ["S008.P01", "S008.P02", "S008.P03", "S008.N01", "S008.N02"],
-      "ist": {}, "blanc": { "cause": "Compte p-rolle-lohn hors perimetre S1 (appartient a S2).", "ferme_quand": "S2 ouvre sa ligne" }
+      "ist": {
+        "S008.P01": { "actual": false, "pourquoi": "Grundlohn de Benoit Muster saisi et verifie a 18 €/h apres rechargement (vierge avant geste). Taux effectif pour la fonction 100 SI affiche 18 €/h (title=« 18 €/h · 18 € geerbt », AUCUN bonus), pas 19 €/h : meme cause que M01, le catalogue global ne porte PAS DU TOUT de bonus pour 100 SI (ecart encore plus net que 150 SA, qui lui porte au moins +1,2€).", "evidence": ["evidence/S008-verif-finale.json"] },
+        "S008.P02": { "actual": null, "pourquoi": "N/A pour M02.", "evidence": [] },
+        "S008.P03": { "actual": null, "pourquoi": "N/A pour M02 (variante datee nommee pour M01 uniquement) ; observation indirecte : le Grundlohn de M02 (18) n'a pas bouge pendant la saisie des quatre autres employes, aucun effet croise constate.", "evidence": ["evidence/S008-verif-finale.json"] },
+        "S008.N01": { "actual": true, "pourquoi": "Meme preuve que M01 (ecran Lohn automatisch commun, « 0 h Stunden »).", "evidence": ["evidence/S008-M0x/ecran-lohnauto.png"] },
+        "S008.N02": { "actual": true, "pourquoi": "Idem M01.", "evidence": [] }
+      },
+      "blanc": { "cause": "Meme dependance que S008-M01 : catalogue Kombinationen (100 SI) non regle.", "ferme_quand": "S1-bureau regle le catalogue Kombinationen a +1€/100 SI" }
     },
     {
-      "id": "S008-M03", "chapitre": 2, "scope": "PAR_MA", "subject": "M03", "status": "BLOCKED_ENV",
+      "id": "S008-M03", "chapitre": 2, "scope": "PAR_MA", "subject": "M03", "status": "FAILED",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
       "required_assertion_ids": ["S008.P01", "S008.P02", "S008.P03", "S008.N01", "S008.N02"],
-      "ist": {}, "blanc": { "cause": "Compte p-rolle-lohn hors perimetre S1 (appartient a S2).", "ferme_quand": "S2 ouvre sa ligne" }
+      "ist": {
+        "S008.P01": { "actual": false, "pourquoi": "Grundlohn de Cem Muster saisi et verifie a 19 €/h apres rechargement (vierge avant geste). Taux effectif pour 150 SA affiche 20,2 €/h (+1,2€), pas 21 €/h : meme cause que M01.", "evidence": ["evidence/S008-verif-finale.json"] },
+        "S008.P02": { "actual": null, "pourquoi": "BLOCKED_CALENDAR : la fixture (training#TRAIN-M03) date l'UP de M03 au 2026-11-05, « 4 h * 19 EUR de Grundlohn, aucun Funktionszusatz » — posterieur a aujourd'hui (22.10.2026). Le GRUNDLOHN de 19 €/h qui sert de base a ce calcul est deja correctement seme (voir P01, composante par-Mitarbeiter) ; seule l'instance de formation datee du 05.11 reste hors de portee du calendrier reel, sans horloge truquee.", "evidence": [] },
+        "S008.P03": { "actual": null, "pourquoi": "N/A pour M03.", "evidence": [] },
+        "S008.N01": { "actual": true, "pourquoi": "Meme preuve que M01.", "evidence": ["evidence/S008-M0x/ecran-lohnauto.png"] },
+        "S008.N02": { "actual": true, "pourquoi": "Idem M01.", "evidence": [] }
+      },
+      "blanc": { "cause": "Catalogue Kombinationen (150 SA) non regle (P01) ; UP de M03 date au 2026-11-05, futur au 22.10 (P02).", "ferme_quand": "S1-bureau regle le catalogue ; chapitre 16/26 rejoue au 05.11.2026 ou apres" }
     },
     {
-      "id": "S008-M04", "chapitre": 2, "scope": "PAR_MA", "subject": "M04", "status": "BLOCKED_ENV",
+      "id": "S008-M04", "chapitre": 2, "scope": "PAR_MA", "subject": "M04", "status": "FAILED",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
       "required_assertion_ids": ["S008.P01", "S008.P02", "S008.P03", "S008.N01", "S008.N02"],
-      "ist": {}, "blanc": { "cause": "Compte p-rolle-lohn hors perimetre S1 (appartient a S2).", "ferme_quand": "S2 ouvre sa ligne" }
+      "ist": {
+        "S008.P01": { "actual": false, "pourquoi": "Grundlohn de Daria Muster saisi et verifie a 17 €/h apres rechargement (vierge avant geste). Taux effectif pour 100 SI affiche 17 €/h (aucun bonus), pas 18 €/h : meme cause que M02.", "evidence": ["evidence/S008-verif-finale.json"] },
+        "S008.P02": { "actual": null, "pourquoi": "N/A pour M04.", "evidence": [] },
+        "S008.P03": { "actual": null, "pourquoi": "N/A pour M04.", "evidence": [] },
+        "S008.N01": { "actual": true, "pourquoi": "Meme preuve que M01.", "evidence": ["evidence/S008-M0x/ecran-lohnauto.png"] },
+        "S008.N02": { "actual": true, "pourquoi": "Idem M01.", "evidence": [] }
+      },
+      "blanc": { "cause": "Meme dependance que S008-M02 : catalogue Kombinationen (100 SI) non regle.", "ferme_quand": "S1-bureau regle le catalogue Kombinationen a +1€/100 SI" }
     },
     {
-      "id": "S008-M05", "chapitre": 2, "scope": "PAR_MA", "subject": "M05", "status": "BLOCKED_ENV",
+      "id": "S008-M05", "chapitre": 2, "scope": "PAR_MA", "subject": "M05", "status": "PASS",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
       "required_assertion_ids": ["S008.P01", "S008.P02", "S008.P03", "S008.N01", "S008.N02"],
-      "ist": {}, "blanc": { "cause": "Compte p-rolle-lohn hors perimetre S1 (appartient a S2).", "ferme_quand": "S2 ouvre sa ligne" }
+      "ist": {
+        "S008.P01": { "actual": true, "pourquoi": "Grundlohn d'Elena Beispiel saisi et verifie a 20 €/h apres rechargement (vierge avant geste), PUIS surcharge INDIVIDUELLE saisie dans la cellule 150 SA (± Zusätze par Mitarbeiter, pas le catalogue global) a 3, verifiee elle aussi apres rechargement complet : title=« 3 €/h · fest » (« fest » = valeur fixe explicite, pas heritee). Taux effectif = 20+3 = 23 €/h, EXACTEMENT la valeur attendue — la surcharge individuelle de M05 contourne le defaut du catalogue global qui affecte M01-M04, precisement parce que la fixture la prevoit EXPLICITE (« M05 surcharge individuelle 150 SA +3 EUR »). Evidence : dump DOM frais (hors reload du script defaillant) confirmant value=\"3\" title=\"3 €/h · fest\" sur la cellule, et capture d'ecran de la ligne apres rechargement (lot principal).", "evidence": ["evidence/_diag-row-elena.html", "evidence/S008-verif-finale.json", "evidence/S008-saisie-taux/relecture-M05.png"] },
+        "S008.P02": { "actual": null, "pourquoi": "BLOCKED_CALENDAR : la fixture (office#BUERO-M05) date l'allocation Büro de M05 au 2026-11-06, « 4 h a 20 EUR, allocation CENTRAL » — posterieur a aujourd'hui. Le Grundlohn de 20 €/h qui sert de base est deja correctement seme.", "evidence": [] },
+        "S008.P03": { "actual": null, "pourquoi": "N/A pour M05.", "evidence": [] },
+        "S008.N01": { "actual": true, "pourquoi": "Meme preuve que M01.", "evidence": ["evidence/S008-M0x/ecran-lohnauto.png"] },
+        "S008.N02": { "actual": true, "pourquoi": "Idem M01.", "evidence": [] }
+      },
+      "blanc": { "cause": "Büro de M05 date au 2026-11-06, futur au 22.10 (P02).", "ferme_quand": "chapitre 16/26/28 rejoue au 06.11.2026 ou apres" }
     },
     {
       "id": "S009", "chapitre": 2, "scope": "COMMUN", "subject": "COMMUN", "status": "NOT_RUN",
@@ -116,5 +156,11 @@
       "blanc": { "cause": "S009.P01 incomplet : le volet LNW-Vorbereitung sous p-rolle-lnb (compte S2) n'a pas ete joue, hors de mon perimetre.", "ferme_quand": "S2 ouvre sa ligne et verifie, sous p-rolle-lnb, que LNW-Vorbereitung retrouve KUNDE-MUSTER et son modele FWD (desormais cree)" }
     }
   ],
-  "compteurs": { "instances": 12, "PASS": 0, "FAILED": 0, "BLOCKED_ENV": 5, "NOT_RUN": 7, "BLOCKED_CALENDAR": 0, "SOLL_TO_DECIDE": 0 }
+  "compteurs": { "instances": 12, "PASS": 1, "FAILED": 4, "BLOCKED_ENV": 0, "NOT_RUN": 7, "BLOCKED_CALENDAR": 0, "SOLL_TO_DECIDE": 0 },
+  "complement_22_10": {
+    "ligne": "Lohn (TRAIN LOHN), compte p-rolle-lohn prete par S2 qui juge desormais sur pieces",
+    "mesure_le": "2026-10-22T05:51:00+02:00",
+    "build_servi_au_22_10": "index-DDW1eYaE.js (inchange depuis le 21.10 18h52, clause 555 — verifie sur la page a chaque navigation)",
+    "resume": "S008 joue pour la premiere fois (cinq lignes de Stundenlöhne vierges avant ce geste, value=\"\" sur toutes les cellules, confirme par capture DOM avant saisie : _diag-row-alice.html). Grundlohn SAISI ET VERIFIE APRES RECHARGEMENT pour les cinq salaries (M01=20, M02=18, M03=19, M04=17, M05=20 €/h — exactement la fixture). ECART PROUVE A L'ECRAN (BROWSER_STAGING) sur 4/5 sujets : le catalogue GLOBAL des Funktions-Zusatz (Stammdaten->Kombinationen, master/chefin, hors du compte lohn) porte +1,2€ pour 150 SA et +0€ pour 100 SI au lieu des +2€/+1€ de la fixture -- motif repete {0; 1,2; 0,8; 2,4} sur les 13 colonnes de fonction, visiblement un catalogue par defaut jamais regle pour cette fixture, pas une valeur par-Mitarbeiter. M05 seul ferme P01 en PASS, car sa surcharge INDIVIDUELLE (± Zusätze, 150 SA=3, fest) contourne ce defaut de catalogue -- exactement le cas que la fixture isole. P02 (UP de M03 le 05.11, Büro de M05 le 06.11) et P03 (variante datee de M01, V-RATE, effective le 04.11) restent hors de portee du calendrier reel ou non tentes par prudence sur une ecriture partagee -- blancs nommes, pas des echecs."
+  }
 }

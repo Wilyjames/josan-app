@@ -1,0 +1,119 @@
+{
+  "schema": "sim5-kapitel-ist-v1",
+  "run_id": "SIM5-2026-10-21",
+  "chapitre": 28,
+  "chapitre_title": "Nous terminons la semaine puis le mois",
+  "ligne": "Lohn (TRAIN LOHN) pour S137/S138 ; non joue pour S136/S139/S140 (hors perimetre)",
+  "mesure_le": "2026-10-22T06:00:00+02:00",
+  "build_servi": "index-DDW1eYaE.js",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "resume": "S137 (Monatsabschluss, lohn) : le mois 2026-11 n est cloturable qu a partir du 30.11.2026, futur au 22.10 -> BLOCKED_CALENDAR. S138 (reouverture/Nachtrag apres cloture) depend de S137 -> BLOCKED_CALENDAR en cascade. S136, S139, S140 (chefin/verwaltung) hors du perimetre de cette ligne.",
+  "instances": [
+    {
+      "id": "S136",
+      "chapitre": 28,
+      "scope": "COMMUN",
+      "subject": "COMMUN",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S136.P01",
+        "S136.P02",
+        "S136.P03",
+        "S136.N01",
+        "S136.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-rolle-chefin@josan-test.invalid hors perimetre Lohn.",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    },
+    {
+      "id": "S137",
+      "chapitre": 28,
+      "scope": "COMMUN",
+      "subject": "COMMUN",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S137.P01",
+        "S137.P02",
+        "S137.P03",
+        "S137.N01",
+        "S137.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Monatsabschluss : le mois 2026-11 n'est cloturable qu'a partir du 30.11.2026, futur au 21.10 -> BLOCKED_CALENDAR.",
+        "ferme_quand": "le calendrier reel atteint le 30.11.2026 (cloture du mois ouverte des ce jour)"
+      }
+    },
+    {
+      "id": "S138",
+      "chapitre": 28,
+      "scope": "COMMUN",
+      "subject": "COMMUN",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S138.P01",
+        "S138.P02",
+        "S138.P03",
+        "S138.N01",
+        "S138.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Depend d'un mois deja clos (S137) -> BLOCKED_CALENDAR tant que S137 ne l'est pas.",
+        "ferme_quand": "S137 est cloture, puis cette instance (reouverture/Nachtrag) se rejoue"
+      }
+    },
+    {
+      "id": "S139",
+      "chapitre": 28,
+      "scope": "COMMUN",
+      "subject": "COMMUN",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S139.P01",
+        "S139.P02",
+        "S139.P03",
+        "S139.N01",
+        "S139.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-rolle-verwaltung@josan-test.invalid hors perimetre Lohn.",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    },
+    {
+      "id": "S140",
+      "chapitre": 28,
+      "scope": "COMMUN",
+      "subject": "COMMUN",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S140.P01",
+        "S140.P02",
+        "S140.P03",
+        "S140.N01",
+        "S140.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-rolle-chefin@josan-test.invalid hors perimetre Lohn.",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    }
+  ],
+  "compteurs": {
+    "instances": 5,
+    "PASS": 0,
+    "FAILED": 0,
+    "BLOCKED_ENV": 0,
+    "NOT_RUN": 3,
+    "BLOCKED_CALENDAR": 2,
+    "SOLL_TO_DECIDE": 0
+  }
+}
