@@ -3212,6 +3212,31 @@ Object.assign(I18N.ro,{
   "KRAFTSTOFF & TANKBELEGE":"COMBUSTIBIL ȘI BONURI DE COMBUSTIBIL",
   "Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.":"Cererile de combustibil aprobate pentru acest șantier (din deplasările „cu mașina”) și bonurile de combustibil atribuite.",
   "Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.":"Materialele planificate de conducerea operațiunilor pentru fiecare zi — cu cantitate, stare și locație."});
+// ------------------------------------------------------------
+//  SIM5 · ABW-FUHRPARK-02 (22.10.2026, O6) — LE MOTIF DU FOND QUI REFUSE DE
+//  JETER UNE SAISIE. Le volet Uebernahme/Rueckgabe d un vehicule
+//  (FahrzeugProtokollSheet) ne se ferme plus par son fond tant qu il porte un
+//  remplissage : il ecrit cette phrase dans `.fp-form-fehler`, la ou l on a
+//  saisi (doctrine n°83), et « Abbrechen » reste la sortie nommee — rien
+//  n attend un OK.
+//
+//  POSE EN FIN DE `nachtraege()`, apres les clefs d autrui et bien apres la
+//  derniere ligne que les artefacts du LAUF 4 citent dans ce fichier
+//  (`src/i18n.js:2869`) : aucune citation ne se decale.
+//
+//  LES CINQ TRADUCTIONS SONT ASSEMBLEES AVEC DES MORCEAUX QUE LE DICTIONNAIRE
+//  REND DEJA, jamais inventees : « Protokoll » vient de « Das Protokoll bleibt
+//  stehen, als widerrufen markiert… », « deine Eingabe bleibt stehen » de
+//  « Der Speicher hat noch nicht geantwortet… », « Abbrechen » de sa propre
+//  entree. Seule la tournure « pour sortir, appuie sur » est neuve ; elle est
+//  NOMMEE comme relisible par un locuteur dans fix/ABW-FUHRPARK-02.md.
+// ------------------------------------------------------------
+const L06_FOND_OFFEN = "Das Protokoll ist noch nicht unterschrieben — deine Eingabe bleibt stehen. Zum Verlassen „Abbrechen“ drücken.";
+Object.assign(I18N.fr,{[L06_FOND_OFFEN]:"Le procès-verbal n'est pas encore signé — ta saisie reste à l'écran. Pour sortir, appuie sur « Annuler »."});
+Object.assign(I18N.en,{[L06_FOND_OFFEN]:"The protocol is not signed yet — your entry stays on screen. To leave, press “Cancel”."});
+Object.assign(I18N.tr,{[L06_FOND_OFFEN]:"Tutanak henüz imzalanmadı — girdiğin veriler ekranda kalıyor. Çıkmak için „İptal“ düğmesine bas."});
+Object.assign(I18N.pl,{[L06_FOND_OFFEN]:"Protokół nie jest jeszcze podpisany — twój wpis pozostaje na ekranie. Aby wyjść, naciśnij „Anuluj”."});
+Object.assign(I18N.ro,{[L06_FOND_OFFEN]:"Procesul-verbal nu este încă semnat — ce ai introdus rămâne pe ecran. Pentru a ieși, apasă „Anulează”."});
 }
 
 // Les corrections curées s'appliquent TOUT DE SUITE : un poste allemand ne

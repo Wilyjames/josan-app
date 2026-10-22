@@ -6,7 +6,7 @@
 //    · Zurücknehmen : Baustelle → Lager (retour)
 //  Chaque mouvement est tracé (qui/quand). Objectif : que tout revienne au Lager.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -29,7 +29,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
   const [notiz, setNotiz] = useState("");
   // 04.09.2026, constructeur B — la date à laquelle cette Ausgabe est destinée.
   const [geplantFuer, setGeplantFuer] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false); const fondGeste = useRef(false);   // ABW-FUHRPARK-02, meme famille : les DEUX bouts du geste, l.199
 
   const stand = useMemo(() => artikelStand(artikel, bewegungen), [artikel, bewegungen]);
   const mengeNum = +String(menge).replace(",", ".");
@@ -196,7 +196,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
   };
 
   return (
-    <div className="modal-bg" onClick={onClose}>
+    <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) onClose(); }}>
       <div className="modal mat-aktion-sheet" onClick={(e) => e.stopPropagation()}>
         <div className="modal-h">
           <b>📦 {artikel.name}{einheitNr ? ` · ${tt("Einheit")} ${einheitNr}` : ""}</b>

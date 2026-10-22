@@ -5,9 +5,9 @@
   "branche": "sim5/korrektur-o6",
   "base": "origin/sim5/kampagne",
   "tete_au_depart": "a4e90f89b",
-  "commit_de_la_correction": "9e2603f18",
-  "ecrit_le": "2026-10-22T06:55:00+02:00",
-  "statut": "LOT X16-LANG TRAITE (21.10, 21 h 10) ; geste ③ de la decision DST TRAITE (21.10, 22 h 05) ; ABW-FUHRPARK-01 CORRIGE (22.10, 06 h 55, commit 536eb7bf8) — la liste deja ouverte du Fuhrpark porte le nouvel etat des que l ecriture est passee. TERMINE, pas de veille.",
+  "commit_de_la_correction": "voir lot_abw_fuhrpark_02",
+  "ecrit_le": "2026-10-22T16:20:00+02:00",
+  "statut": "LOT X16-LANG TRAITE (21.10, 21 h 10) ; geste ③ de la decision DST TRAITE (21.10, 22 h 05) ; ABW-FUHRPARK-01 CORRIGE (22.10, 06 h 55, commit 536eb7bf8) ; ABW-FUHRPARK-02 CORRIGE (22.10, apres-midi, session CLOUD) — le fond du volet de protocole ne ferme plus que si le geste a COMMENCE et FINI sur lui, et jamais en silence quand le volet porte une saisie. TERMINE, pas de veille.",
   "perimetre_fichiers": [
     "src/modules/material/",
     "src/modules/kraftstoff/",
@@ -84,7 +84,8 @@
     "ABW-X16-LANG-24": "ROUTE vers O4 — idem -20",
     "ABW-X16-LANG-25": "ROUTE vers O1, O7 — idem -21",
     "ABW-X18-DST-01": "CORRIGE (part O6, geste ③ : les cinq traductions au dictionnaire) — les gestes ① (O2) et ② (O1) sont fermes ailleurs, chacun sur sa branche",
-    "ABW-FUHRPARK-01": "CORRIGE — commit 536eb7bf8, fix/ABW-FUHRPARK-01.md. Cause unique pour les trois ecrans : src/modules/fuhrpark/hooks.js:24-33, l emballage `aktion` rendait la main sans attendre la relecture qu il venait de demander. Rouge 3 sur 6, vert 6 sur 6. L ECRAN N A PAS ETE RELU : la fermeture appartient au train Fuhrpark."
+    "ABW-FUHRPARK-01": "CORRIGE — commit 536eb7bf8, fix/ABW-FUHRPARK-01.md. Cause unique pour les trois ecrans : src/modules/fuhrpark/hooks.js:24-33, l emballage `aktion` rendait la main sans attendre la relecture qu il venait de demander. Rouge 3 sur 6, vert 6 sur 6. L ECRAN N A PAS ETE RELU : la fermeture appartient au train Fuhrpark.",
+    "ABW-FUHRPARK-02": "CORRIGE — fix/ABW-FUHRPARK-02.md. Cause : FahrzeugProtokollSheet.jsx:89-90, `.modal-bg onClick={onClose}` ferme sur un click dont la cible est l ANCETRE COMMUN du mousedown et du mouseup, que le stopPropagation du volet ne voit jamais passer. L idiome courant de la maison (target===currentTarget) NE SUFFIT PAS sur ce geste et le banc le garde (clause ⑨). Rouge 4 sur 9, vert 9 sur 9. FAMILLE : 5 sites du motif nu, tous dans mon perimetre, tous corriges ; 20 sites a l idiome routes (O1, O4) ; une question de feuille routee a O8. L ECRAN N A PAS ETE RELU : la fermeture appartient au train Fuhrpark."
   },
   "bascule_555": "Les 25 ecarts ont ete mesures sur le build du lot 554 entre 13 h 45 et 15 h 35 ; l ecran sert le lot 555 depuis 18 h 52. Les dix ecarts de ma part ont ete REPRODUITS sur la tete courante : aucun n est perime. Les quinze autres n ont pas ete reproduits par moi — leur cause est hors de mon perimetre, et c est a la ligne qui les recoit de dire s ils tiennent encore.",
   "ce_qui_reste_nomme": [
@@ -104,7 +105,7 @@
       "pourquoi_pas_ferme": "recouvrir cette regle depuis mon module serait contourner une garde, pas la corriger. Route vers O1 par defaut, en le disant ; la coordination tranche a qui appartient ce fichier."
     }
   ],
-  "prochaine_action": "Aucune de mon cote : ABW-FUHRPARK-01 est pose et pousse, et une session ouverte sans travail trouve du travail. Ce qui attend quelqu un d autre : (1) le train Fuhrpark relit les TROIS chemins apres integration pour FERMER ABW-FUHRPARK-01 — /fzliste creer un permis et lire « Nr. » sans recharger, /fzkosten corriger un montant et le relire sans recharger, /fzzuord supprimer une periode avec motif et relire l Historie sans recharger ; (2) le geste ② d O1 doit etre en ligne pour que la phrase traduite du changement d heure atteigne /plan — le dictionnaire seul ne suffit pas ; (3) la ligne de mesure relit l ecran du staging la semaine du 25.10, en polonais et en roumain de preference ; (4) a l integration, la coordination recale le bloc L01_* ou O4, O6 et O7 ajoutent chacun les siens ; (5) le reste du lot X16 nomme plus haut, par id.",
+  "prochaine_action": "Aucune de mon cote : ABW-FUHRPARK-02 est pose et pousse, et une session ouverte sans travail trouve du travail. Ce qui attend quelqu un d autre : (1) le train Fuhrpark relit l ecran apres integration pour FERMER ABW-FUHRPARK-02 (le chemin exact et ses deux contre-epreuves sont dans lot_abw_fuhrpark_02.ce_qui_reste_nomme) et ABW-FUHRPARK-01 (ses trois chemins) ; (2) O1 recoit les 17 fonds a l idiome d App.jsx, des composants partages et de navigation, PLUS la question du foyer unique du gardien ; (3) O4 recoit les 5 fonds de datencenter/dateien, dont deux portent une saisie ; (4) O8 recoit la question de la rangee d actions collante de `.ma-mat-sheet` ; (5) le geste ② d O1 doit etre en ligne pour que la phrase traduite du changement d heure atteigne /plan ; (6) a l integration, la coordination recale le bloc L01_*/L06_* ou O4, O6 et O7 ajoutent chacun les siens.",
   "ou_je_pousse": "sim5/korrektur-o6 uniquement",
   "geste_3_dst": {
     "abw": "ABW-X18-DST-01",
@@ -195,6 +196,64 @@
       "L ECRAN N A PAS ETE RELU : aucun compte staging, aucun navigateur, aucun deploiement ici. La relecture qui FERME l ecart appartient au train Fuhrpark, sur les trois memes chemins.",
       "Le bouton attend desormais la relecture : un aller-retour de plus sur la meme clef, assume — le geste n est annonce fini que lorsque l ecran dit vrai. Si une mesure d ecran trouvait cette attente trop longue sur une connexion de chantier, la suite serait de FUSIONNER ce que la porte a deja rendu (clause ⑥) au lieu de relire : geste plus gros, vingt portes, et il ne se fait pas sans qu un ecran l ait demande.",
       "Les dix autres modules qui emballent leurs actions de la meme facon n ont pas ete regardes : aucun ecran n a montre d ecart chez eux (CONSIGNES §0)."
+    ]
+  },
+  "lot_abw_fuhrpark_02": {
+    "abw": "ABW-FUHRPARK-02",
+    "recu_de": "train Fuhrpark, origin/sim5/kap-11-fuhrpark:ist/kapitel-11.json (S054-M01, SIM5-VA, Rueckgabe) — bloquant",
+    "session": "CLOUD (Opus 5), autorisee par Wilfrid le 22.10 ; le local continue en parallele sur O2 et O3",
+    "fix": "fix/ABW-FUHRPARK-02.md",
+    "cause": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:89-90. Le volet defile (clientHeight 828 pour scrollHeight 1121 a 1440x900) et la moitie basse du canevas de signature tombe HORS de sa fenetre visible : un trace de signature centre a son mousedown sur `.modal-bg` et son mouseup sur le canevas. Le `click` qui en sort n est pas dispatche sur la cible du mousedown mais sur l ANCETRE COMMUN des deux points — `.modal-bg` lui-meme — et le `stopPropagation()` pose sur `.modal.ma-mat-sheet` ne le voit JAMAIS passer, puisque cette cible n est pas un de ses descendants mais un de ses ASCENDANTS. Le fond portait `onClick={onClose}` : le volet se fermait comme « Abbrechen », en silence, et tout le protocole de restitution etait perdu.",
+    "le_point_central": "L IDIOME COURANT DE LA MAISON NE CORRIGE PAS CE DEFAUT. Les vingt autres fonds ecrivent `e.target === e.currentTarget && onClose()`. Sur ce geste la cible du click EST le fond : l egalite est VRAIE et le volet se fermerait quand meme. Il faut les DEUX bouts du geste (commence ET fini sur le fond). La clause ⑨ du banc le mesure et garde contre un retour a l idiome seul.",
+    "causes_ecartees_par_mesure": [
+      "une cause CSS de src/styles.js : NON, et c est verifie aux deux largeurs. A 1440x900 `.ma-mat-sheet` (styles.js:3963) est le defileur, max-height min(92vh, 100svh-24px) = 828 px, exactement le clientHeight mesure ; canevas et bouton s atteignent en defilant. A 375 px (styles.js:3912, 4194, 4229, 5542) le volet devient un bottom-sheet presque plein ecran et la bande de fond exposee se reduit presque a rien — c est pourquoi le defaut s est montre en desktop. Rien a router vers O8 a ce titre.",
+      "la garde de double clic (`laeuft`, n°420, l.63) : NON, elle ne concerne que `speichern`, jamais appele — le bouton n a jamais ete clique.",
+      "SignaturPad : NON. Son `start` appelle preventDefault, qui n arrete aucune propagation, et le geste fautif ne l atteint meme pas (son pointerdown tombe hors du canevas).",
+      "un refus de la porte d ecriture : NON. `protokollFehler` refuse en nommant sa raison depuis le 05.09 et laisse le volet ouvert ; rien n a ete envoye."
+    ],
+    "fichiers": [
+      "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx — 4 lignes REMPLACEES, 208 lignes avant comme apres. Les deux lignes citees par le LAUF 4 (:63 `const laeuft = useRef(false);`, :73 `await fp.protokollAnlegen({ …`) relues APRES la pose, non supposees depuis leur position.",
+      "src/modules/fuhrpark/components/FuhrparkBereich.jsx — 2 lignes remplacees, 2318 avant comme apres (famille, Fahrzeugpostfach l.1133)",
+      "src/modules/material/components/MaterialMaBereich.jsx — 3 lignes remplacees, 685 avant comme apres (famille, l.561)",
+      "src/modules/material/components/MaterialAktionSheet.jsx — 3 lignes remplacees, 388 avant comme apres (famille, l.199)",
+      "src/modules/material/components/MaterialScan.jsx — 2 lignes remplacees, 142 avant comme apres (famille, l.103)",
+      "src/i18n.js — 25 lignes AJOUTEES, 0 retiree, un seul bloc a la ligne 3215, en fin de nachtraege() : la clef du motif n°83 et ses cinq traductions. Loin apres la derniere ligne citee par le LAUF 4 dans ce fichier (2869) ; les neuf lignes citees relues une par une, intactes.",
+      "src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-02-der-hintergrund-der-das-protokoll-schloss.test.jsx — banc neuf, 9 clauses"
+    ],
+    "doctrine_83": "Un volet qui porte une saisie ne se vide plus par le fond : il ecrit son motif dans `.fp-form-fehler` (meme classe, meme place, meme ✕ que le refus de speichern) et le toast d erreur l accompagne, comme la prise de speichern le fait deja (l.79-83, « le toast demeure : il alerte, il ne remplace pas l ecrit »). L appariement compte double ici : `.fp-form-fehler` vit au bas du formulaire, donc sous le bord visible tant que le volet n a pas defile. « Abbrechen » et « × » restent les sorties nommees, inchangees. AUCUNE confirmation, RIEN n attend un OK. Un volet VIDE se ferme toujours par le fond, sans un mot (clause ②).",
+    "famille_trouvee": {
+      "motif_nu_tous_chez_moi": [
+        "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:89 — l ecart mesure, CORRIGE (trois props + doctrine n°83)",
+        "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1133 — CORRIGE (trois props seules)",
+        "src/modules/material/components/MaterialMaBereich.jsx:561 — CORRIGE (trois props seules)",
+        "src/modules/material/components/MaterialAktionSheet.jsx:199 — CORRIGE (trois props seules)",
+        "src/modules/material/components/MaterialScan.jsx:103 — CORRIGE (trois props seules)"
+      ],
+      "pourquoi_les_quatre_autres_n_ont_pas_la_couche_83": "aucun ecran n a montre de perte chez eux et ils ne portent pas de `.fp-form-fehler` ; inventer un motif sans mesure remplirait la campagne de suspicions que personne n a vues (CONSIGNES §0).",
+      "routes": "20 sites a l idiome, fichier:ligne exacts dans ROUTAGE.jsonl — 12 dans src/legacy/App.jsx et 5 composants partages/navigation vers O1, 5 dans datencenter/dateien vers O4. Tous NOMMES comme candidats de famille, pas comme ecarts prouves.",
+      "foyer_unique": "la maison n a AUCUNE coque de volet partagee : les vingt fonds reecrivent chacun leur gestionnaire, et c est pour cela que la meme faille vit en vingt endroits. Le correctif devrait vivre UNE FOIS, a cote de Bestaetigen (src/components) ou dans src/modules/gemeinsam — ni l un ni l autre n est a O6 (PERIMETRES-SIM5.md:97 ne me donne que mes cinq modules ; `gemeinsam` est explicitement non attribue). Dupliquer un FICHIER entre deux de mes modules serait pire que d ecrire trois props en clair a cinq endroits. Question routee a O1, la coordination tranche."
+    },
+    "rouge": "4 echecs sur 9 — evidence/ABW-FUHRPARK-02/fix/rouge.txt, sorti avec le banc dans sa forme FINALE et les six sources remises a HEAD, puis les sources restaurees. Les cinq clauses temoins passent deja au rouge : le rouge porte sur le defaut, jamais sur l outillage.",
+    "vert": "9 sur 9 — evidence/ABW-FUHRPARK-02/fix/vert.txt",
+    "banc": "Aucune dependance ajoutee : les crochets de React sont doubles (la facon du banc lot522-notify-abweisung-gerendert), le composant est APPELE, son arbre d elements parcouru — un element de composant est DEPLIE en l appelant, et c est ainsi que le canvas.signatur-pad de SignaturPad entre dans l arbre a sa vraie place. Les gestionnaires REELS recoivent la sequence du DOM : mousedown depuis son point, mouseup depuis le sien, puis le click DEPUIS LE PLUS PROCHE ANCETRE COMMUN, le bullage s arretant sur stopPropagation.",
+    "aucun_vert_perdu": {
+      "voisins fuhrpark + kraftstoff + fahrgemeinschaft": "146 fichiers, 1726 verts",
+      "voisins material + unterkunft": "164 fichiers, 2213 verts",
+      "dictionnaire (coverage, doublons, logik, material-antraege, tardif)": "5 fichiers, 38 verts",
+      "LAUF 4, citations de ligne": "5 fichiers, 52 verts",
+      "bancs hors module nommant ces ecrans ou .modal-bg": "9 fichiers, 450 verts",
+      "Gate Sweep, moteur": "673 portes, 4206 gruen, 0 rot, 3197 ohne, 69 ohneTor — le niveau du depart",
+      "Gate Sweep, banc": "3 fichiers, 55 verts",
+      "lint": "0",
+      "portes touchees": "aucune — le correctif ne sort d aucun repository ; src/diagnose/*.json non touche"
+    },
+    "befunde_m4_relu": "Les six constats tenus ouverts parlent du mois clos et de freigeben, d une facture stornee rattachee, d un Vorschuss sans acte, d un etat de trajet pris pour une presence, du verrou de mois qui ne juge que le debut d une periode, et des deux chemins de rechnung_zeitraum_zuordnen. Aucun ne touche cette famille, ni le Fuhrpark, ni un fond de volet.",
+    "ce_qui_reste_nomme": [
+      "L ECRAN N A PAS ETE RELU : aucun compte staging, aucun navigateur, aucun deploiement ici. La relecture qui FERME l ecart appartient au train Fuhrpark, sur le chemin exact de la mesure (/fzprotokoll, un vehicule qui a deja une Uebernahme, remplir sans defiler, tracer la signature depuis le CENTRE VERTICAL du canevas — le volet doit rester ouvert — puis defiler, signer, valider, relire la ligne Rueckgabe apres rechargement), avec les deux contre-epreuves : fond d un volet VIDE ferme toujours, fond d un volet REMPLI laisse le volet ouvert avec son motif.",
+      "Le risque symetrique sur l Uebernahme est couvert par le meme correctif mais n a pas ete mesure a l ecran : meme volet, memes coordonnees, et l Uebernahme pousse le canevas plus bas encore (deux champs et deux cases de plus). Les deux Uebernahme identiques de SIM5-VA viennent probablement du meme geste repete (famille d ABW-FUHRPARK-01).",
+      "UNE QUESTION DE FEUILLE, routee a O8, qui n est PAS cet ecart : la regle collante du bas de volet (styles.js:9587, `.modal>.m-actions{position:sticky;bottom:0}`) ne vise que `.m-actions` ENFANT DIRECT de `.modal`. Ici la rangee d actions est `.kf-lt-akt`, imbriquee dans `.modal-b > .fp-form` : le bouton « Rueckgabe verbindlich unterschreiben » defile hors de vue (y:1043 pour innerHeight 900, scrollTop 0), et le motif du n°83 juste au-dessus aussi — c est pourquoi le toast l accompagne. NON CORRIGE : aucun ecran ne l a rendu comme ecart, et restructurer le DOM du volet pour adopter `.m-actions` est un geste plus gros que celui-ci. La part DOM est a moi et je la ferai sur demande ; la part feuille est a O8.",
+      "La tournure « pour sortir, appuie sur » est la SEULE part neuve des cinq traductions, et je ne parle ni le turc, ni le polonais, ni le roumain. Tout le reste est repris mot pour mot des rendus que le dictionnaire porte deja (« Protokoll » de « Das Protokoll bleibt stehen, als widerrufen markiert… », « deine Eingabe bleibt stehen » de « Der Speicher hat noch nicht geantwortet… », « Abbrechen » de sa propre entree). Le turc dit « „İptal“ düğmesine bas » et non une forme declinee collee au mot entre guillemets : volontaire, et plus sur. Relecture par locuteur = blanc nomme, pas bloqueur.",
+      "Ce bloc de dictionnaire est un ABRI, pas une maison : comme les douze clefs du lot X16 et les six du geste DST, il rejoindra i18n.auto.js a la fusion. A l integration, la coordination RECALE ce bloc au lieu de le recopier — O4 et O7 ajoutent les leurs au meme endroit."
     ]
   }
 }
