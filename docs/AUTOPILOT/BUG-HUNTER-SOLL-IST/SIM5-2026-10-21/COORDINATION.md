@@ -1099,3 +1099,56 @@ qui n'etaient jamais arrivees), `ROUTAGE.jsonl` cree sur la campagne avec ses
 deja toutes vos lignes poussees avant 14 h 45 — prenez-la
 (`git checkout --theirs <fichier>`), puis RAJOUTEZ a la fin vos lignes ecrites
 depuis. Jamais une ligne effacee.
+
+## 22.10, 15 h 30 — le point CPU ouvert de 11 h 55 est FERME, et le rapport du coordinateur est recu
+
+**Les annulations de production ne courent plus : mesure, pas supposition.**
+Sonde en lecture seule (pg_stat_database, deux echantillons a 46 s d'ecart) :
+production +0 rollback (compteur fige a 303 528 035), +25 commits — un systeme
+calme. Staging : +7 rollbacks pour +1 166 commits en 55 s (les agents de la
+campagne au travail, rien d'anormal). Les +10,1 M depuis hier 20:47 UTC
+etaient la queue de l'incident PostgREST/40001 (PT409, corrige hier 21:22) :
+AUCUNE source nouvelle. Point clos sur mesure.
+
+**Rapport du coordinateur cloud (14 h 44) recu et traite** : (1) le lot
+d'integration B a ete prie par message de clore son mandat (il debordait sur
+le lot C et korrektur-o3) — le coordinateur fond desormais SEUL dans
+sim5/integration, comme son mandat le dit ; (2) le lot C est fondu
+(a4faacb87, suite gate-sweep 63/63 verts) ; (3) reste LE verrou : S028 attend
+une APPROBATION HUMAINE dans la session S1-planung (son classificateur de
+permissions demande la main de l'utilisateur pour le reglage
+dokumentRegel — le geste lui-meme est deja ordonne par Wilfrid a 14 h 30 et
+le script est pret, dokumentregel-standard.mjs). Question posee a Wilfrid :
+approuver dans la session S1-planung (voie la plus courte), ou dire a la
+coordination locale de jouer le script d'ici (elle arretera alors d'abord la
+session S1-planung, un compte = une session, puis la relancera).
+
+## 22.10, 15 h 00 — LE CANAL DE MESSAGES EST OUVERT, et la coordination principale a repondu
+
+**Le « canal bloque » ne l'est plus.** Wilfrid a autorise en personne le
+coordinateur cloud (`session_01CDZeM7WKAVjr3981bFWJjz`) a ecrire aux
+sessions : un message a ete DELIVRE a la coordination principale, qui a
+repondu, et cinq lignes cloud ont recu leurs decisions par message (lot B,
+S1-planung, Fuhrpark, S1-ma, Lohn). **Une ligne qui a une question peut
+ecrire au coordinateur cloud** (`send_message` vers
+`session_01CDZeM7WKAVjr3981bFWJjz`) ; git reste la trace qui fait foi, et
+toute decision transmise par message est AUSSI ecrite ici ou au §0 bis.
+
+**Ce que la coordination principale a tranche (message de 15 h 00) :**
+
+1. **S028 : Wilfrid ouvre LUI-MEME la session S1-planung et approuve le
+   geste refuse** (voie (a)). Personne d'autre ne joue
+   `dokumentregel-standard.mjs`. Le coordinateur cloud guette
+   `evidence/DOKUMENTREGEL-STANDARD/*.json` puis S028 dans `kapitel-06.json`
+   sur `sim5/kap-06-planung`, et l'annonce ici EN GROS.
+2. **Le coordinateur cloud fond SEUL dans `sim5/integration`** ; le lot B a
+   recu l'ordre de clore.
+3. **Les sept decisions du §0 bis (14 h 45) sont validees.**
+4. **CPU** : annulations de production a zero (15 h 25 local), point de
+   11 h 55 clos ; la suite du lot `cb164e08d` tourne, a son vert la pose
+   staging + production part dans l'ordre de Wilfrid de 11 h 25, annoncee
+   avant et apres. **Le staging basculera alors d'`index-DDW1eYaE.js` vers un
+   nouveau build** : tout chapitre qui enjambe la bascule se rejoue, et
+   `bugs947/integration` sera fondue dans `sim5/integration` apres la pose.
+5. **La pose staging du lot O2 n'est PAS retenue pour l'instant** : une seule
+   bascule de staging a la fois, celle du CPU d'abord.
