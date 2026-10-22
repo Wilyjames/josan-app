@@ -119,6 +119,43 @@ Le coordinateur a matérialisé la fusion lui-même :
    de mes commits (7449bebc4..310faa40a) sur la base — décision de la
    coordination, pas la mienne.
 
+## Corrections du 22.10, 20 h (revue des bancs de la fusion, 3 points à moi)
+
+1. **DÉFAUT RÉEL — `sonderfallRepository.aufheben` sans grund** (G1 du
+   sweep du train) : la docstring promettait « motivé aussi », la porte ne
+   l'exigeait pas. Rouge d'abord (banc ①bis), puis la porte exige le grund
+   comme `setzen` (sonderfall.js:112) ; `gate-sweep.json` réécrit PAR LE
+   BANC (« rot »:0, MISSING REASON gruen). Dans la foulée, l'écran est
+   réparé : le bouton ⚑ de levée passait `grund:""` — il demande désormais
+   le motif par la boîte `frage()` comme la pose, et porte l'ancre DOM
+   `lohn-monat-sonderfall` (App.jsx, 1+/1−).
+2. **n303 ⑳** épinglait `MaStunden({data,name})` : épingle ajustée AVEC le
+   motif (volet 3, miroir en lecture) et RENFORCÉE — le montage ne passe
+   que data/name/befund, aucun setter/schreib/mutiere/Repository n'atteint
+   l'onglet, et `befund` n'y est consommé que par `spiegelFuer` (26 verts).
+3. **invarianten-motor BESTAETIGUNG-FINGERPRINT** déplaçait le plan par
+   l'Uhrzeit — que le 15 h 12 rend « unwesentlich ». Le banc déplace
+   désormais la BAUSTELLE (re-signature toujours due), l'invariant reste
+   mesuré en entier, ET la règle du 15 h 12 est épinglée en plus (une heure
+   déplacée, même la loi muselée, ne contredit plus la signature) — 47 verts.
+4. **Le générateur des contrôles rendait 0 geste** (`fehlendeFakten`) : les
+   deux portes sonderfall n'avaient pas leur fiche dans la table FAKTEN
+   (`scripts/v10/lauf4/kontrollen.mjs` — table tenue à la main, porte par
+   porte ; ce n'est PAS un artefact régénéré). Les deux fiches sont
+   relevées de la source (motifs aux lignes vérifiées ±3) ; le générateur
+   rend 3 200 gestes, `kontrollen-motif` ④⑤, `invariant-refus-motif-plein`
+   et `kontrollen` ⑦ reviennent verts.
+
+**Restent rouges sur ma branche, PAR CONSTRUCTION, pour la chaîne du lot C
+sur le train composé (consigne du coordinateur : pas moi, pas le registre)** :
+`kontrollen` ①③ (fichiers de jour sur disque ≠ générateur, mes fiches ont
+ajouté des gestes), `leser-anker-poser` ⑬, `liens` ⑦⑧ (registres/artefacts
+à régénérer, dont l'entrée des deux portes sonderfall).
+
+Voisins rejoués après corrections : lauf4 (hors les 5 artefacts ci-dessus),
+gate-sweep 38, src/lib/__tests__ 3 847, lohn 1 757 (162 fichiers),
+zeitbefund 336 — tous verts, --maxWorkers=1, lint zéro.
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :

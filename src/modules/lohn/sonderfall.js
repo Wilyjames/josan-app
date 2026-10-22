@@ -102,10 +102,14 @@ const _roh = {
     return { key, tag, ...eintrag };
   },
 
-  /** Lever la marque : la journée retourne sous le plancher. Motivé aussi. */
+  /** Lever la marque : la journée retourne sous le plancher. Motivé AUSSI —
+   *  lever change la paie du jour autant que poser, et un geste d'argent sans
+   *  grund n'est pas exploitable (relevé par la revue du train 2, 22.10 :
+   *  la docstring promettait le motif, la porte ne l'exigeait pas — G1). */
   async aufheben({ name, datum, grund = "", akteur } = {}) {
     const tag = tagVon(datum);
     if (!clean(name) || !tag) throw new Error(SONDERFALL_TAG_FEHLT);
+    if (!clean(grund)) throw new Error(SONDERFALL_GRUND_FEHLT);
     const mz = await monatZu(tag.slice(0, 7));
     if (mz) throw new Error(mz);
     const karte = await karteLesen();

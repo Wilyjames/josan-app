@@ -327,7 +327,22 @@ describe("n303 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
     const m = APP.match(/<MaStunden[^>]*?\/>/s);
     expect(m).toBeTruthy();
     expect(m[0]).not.toMatch(/nurLesen/);
-    expect(APP).toMatch(/function MaStunden\(\{data,name\}\)\{/);
+    // 22.10.2026, ORDRE DE WILFRID (15 h 05, volet 3 du chantier ISTZEITEN) :
+    // le miroir — l'onglet reçoit EN PLUS la carte des Befunds (`befund`),
+    // pour que ses heures soient celles que la paie retient. L'INTENTION DE
+    // LA CLAUSE NE BOUGE PAS : l'onglet reste en LECTURE SEULE. La carte est
+    // la porte de LECTURE de Z3 (leser.js — « les ÉCRITURES ne passent
+    // jamais par ici ») ; on le prouve sur la source, comme le reste du
+    // banc : le montage ne passe QUE data/name/befund — aucun setter, aucune
+    // poignée d'écriture, aucun mutiere* n'atteint cet onglet.
+    expect(APP).toMatch(/function MaStunden\(\{data,name,befund\}\)\{/);
+    expect(m[0]).toMatch(/<MaStunden data=\{data\} name=\{name\} befund=\{befund\}\/>/);
+    expect(m[0]).not.toMatch(/set[A-Z]|schreib|mutiere|Repository/);
+    // et dans le corps de l'onglet, `befund` n'est consommé que par le
+    // reflet pur (`spiegelFuer`) — jamais tendu à une porte d'écriture.
+    const corps = APP.slice(APP.indexOf("function MaStunden"), APP.indexOf("function MaChat"));
+    expect(corps).toMatch(/spiegelFuer\(e,befund\)/);
+    expect(corps).not.toMatch(/Repository\.|sSet\(/);
   });
 });
 
