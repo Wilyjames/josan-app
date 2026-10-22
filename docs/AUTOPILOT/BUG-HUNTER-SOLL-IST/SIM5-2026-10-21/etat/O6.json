@@ -6,7 +6,7 @@
  "base": "origin/sim5/integration 5f45ba445 (fondue en fast-forward ; ABW-FUHRPARK-03 y etait deja integre)",
  "tete_au_depart": "a4e90f89b",
  "commit_de_la_correction": "0c0729ded (ABW-FUHRPARK-02)",
- "ecrit_le": "2026-10-22T23:10:00+02:00",
+ "ecrit_le": "2026-10-23T00:05:00+02:00",
  "statut": "LOT X16-LANG TRAITE ; geste ③ DST TRAITE ; ABW-FUHRPARK-01 CORRIGE (536eb7bf8) ; ABW-FUHRPARK-02 CORRIGE (0c0729ded) ; LA FAMILLE DATENCENTER + DATEIEN CORRIGEE sur ordre explicite de Wilfrid, ce qui leve le point 7 des decisions du coordinateur de 14 h 45 pour ces cinq fonds seulement ; ABW-FUHRPARK-03 CORRIGE DANS MON PERIMETRE (la regle + la porte du depot papier) — la lecture d'ecran App.jsx:20415 est a O1, UNE ligne, routee : SANS ELLE L'ECART RESTE ENTIER. ROUGE PREEXISTANT R08/A15 CORRIGE dans le perimetre d'O3 (autorisation de la coordination au titre de §9, O3 inactive depuis 5 h) : l'instrument, pas la regle. TERMINE, pas de veille.",
  "perimetre_fichiers": [
   "src/modules/material/",
@@ -106,7 +106,7 @@
    "pourquoi_pas_ferme": "recouvrir cette regle depuis mon module serait contourner une garde, pas la corriger. Route vers O1 par defaut, en le disant ; la coordination tranche a qui appartient ce fichier."
   }
  ],
- "prochaine_action": "Route au poseur de sim5/feature-istzeiten-zentral : rejouer node scripts/v10/lauf4/liens.mjs et committer LIENS-LAUF-4.json regenere, sinon le train 2 part avec lauf4/liens ⑦ rouge. Non route et dit : ⑧ est anterieure ; « fanout » n'a pas de garde nommee que j'aie pu jouer. Reste par ailleurs : O1 doit changer src/legacy/App.jsx:20415 (ABW-FUHRPARK-03) ; la liste des 6 rouges de src/__tests__ est reconstruite par la coordination, ma suite a ete arretee a sa demande.",
+ "prochaine_action": "Aucune entree 'vers O6' ouverte. A O1 : la dette de doctrine n°326 (porte du mois clos en double) est routee ; et src/legacy/App.jsx:20415 reste a changer pour ABW-FUHRPARK-03. Au poseur d'Istzeiten : rejouer scripts/v10/lauf4/liens.mjs. En attente de la composition du train 2 a relire.",
  "ou_je_pousse": "sim5/korrektur-o6 uniquement",
  "geste_3_dst": {
   "abw": "ABW-X18-DST-01",
@@ -404,5 +404,31 @@
   "criblage_mecanique_prealable": "Avant de lire un hunk, recherche mecanique d'un correctif defait DANS LES DEUX SENS sur les 496 fichiers changes : lignes AJOUTEES par le base et absentes de la fusion = 0 ; lignes SUPPRIMEES par le base et reintroduites par la fusion = 0. (53 fichiers ou la fusion retire des lignes, 459 lignes retirees, 39522 ajoutees par le base vs merge-base — aucune intersection.) La fusion est PROPRE au niveau ligne : le defaut n'est pas un conflit mal resolu, c'est une OMISSION de la feature.",
   "les_quatre_invariants_nommes": "Joues en cible sur l'arbre fusionne : sim5-journal-dans-der-kette-des-schluessels VERT ; sim5-x14-der-spiegel-wechselt-nicht-den-besitzer VERT ; audit-gesten-und-gardes VERT ; agenten-konf2-S41-das-wort-der-verwaltung (doctrine B/ausstand) VERT ; f1-die-kette-vom-scan-bis-zum-nachweis VERT ; lauf4/liens ⑦ ROUGE. Soit 54 verts sur 56. « FANOUT » N'A AUCUN BANC QUI LE NOMME dans l'arbre fusionne : je ne peux ni le confirmer ni l'infirmer, et JE NE PRETENDS PAS L'AVOIR COUVERT.",
   "fix": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/REVUE-O6-ISTZEITEN-TRAIN-2.md"
+ },
+ "routage_vers_O6_inventaire": {
+  "demande": "Une ligne par entree 'vers: O6' de ROUTAGE.jsonl — CORRIGE (sha) / OUVERT / HORS PERIMETRE.",
+  "l6_ABW_X18_DST_01": "CORRIGE — sha 12bda180c (« ABW-X18-DST-01 geste 3 : la regle du changement d heure se dit en six langues »). src/i18n.js, prete a O6 le 21.10 (CONSIGNES §0 bis, geste ③).",
+  "l50_ABW_X04_MaterialMaBereich_473": "CORRIGE PAR CE LOT — MaterialMaBereich.jsx:473, onPlanMengeAendern ecrivait updateWeek sans AUCUNE lecture de cloture (grep sur tout le fichier : 0). Banc rouge 6/7 puis 7/7 vert. Voir lot_abw_x04_material_planmenge.",
+  "l54_ABW_X04_LagerAbgleich_retracte": "RIEN A FAIRE — O1 a RETRACTE son propre routage (« JE M'ETAIS TROMPE ») : la garde existe dans LagerAbgleich.jsx:60-72 et elle est plus stricte que la sienne.",
+  "l56_ABW_X04_LagerAbgleich": "SUPERSEDEE PAR l.54 — c'est le routage d'origine, annule par la retractation.",
+  "conclusion": "Aucune autre entree 'vers O6' n'est ouverte. La premiere ouverte de mon perimetre etait la l.50, elle est faite."
+ },
+ "lot_abw_x04_material_planmenge": {
+  "ecart": "ABW-X04 quatrieme site — la Planmenge d'un mois clos. Route par O1 (ROUTAGE.jsonl l.50) : src/modules/material/components/MaterialMaBereich.jsx:473, onPlanMengeAendern ecrit updateWeek(v.wi, …) sans aucune lecture de la cloture du mois.",
+  "verifie_avant_d_ecrire": "grep -c sur TOUT le fichier (istGeschlossen|monatsSperr|ersterGesperrterMonat|zentralesMonatsUrteil|abschlussRepository) = 0. L'ecart etait bien ouvert. C'est litteralement le MEME callback que les trois ecritures jumelles de la coque (App.jsx l.15444, 15796, 15979) que O1 a fermees a son geste E.",
+  "correctif": [
+   "src/modules/material/logic.js — matMonatVonRef (lu comme App.jsx:22261) + materialPlanMonatStopp (async). 46 lignes AJOUTEES EN FIN (2849 -> 2894), apres la plus haute citation LAUF-4 de ce fichier (2717). Deux imports completes SUR PLACE (l.27 et l.33, ni l'une ni l'autre citee ; les citees 23 et 39 intactes), 0 ligne inseree en tete. Le lecteur de cloture arrive EN ARGUMENT : la logique reste pure.",
+   "src/modules/material/components/MaterialMaBereich.jsx — 1 ligne REMPLACEE (473, non citee), 0 ajoutee ; 686 -> 686 lignes ; les 18 citations LAUF-4 relues une par une contre HEAD, AUCUNE divergence. `weeks` etait DEJA une prop (l.92)."
+  ],
+  "ce_que_je_n_ai_pas_reinvente": "Memes pieces que la coque, a leurs sources importables : dayDate/monthKey/monthLabel (lib/dates.js), la clef « Monat abgeschlossen: keine Änderung mehr möglich. » DEJA TRADUITE DANS LES CINQ LANGUES (i18n.auto.js:7498, verifie — 5 occurrences), ersterGesperrterMonat (lib/bugs947/monatsgarde.js:54), abschlussRepository.istGeschlossen. Meme mot, memes pieces, AUCUNE phrase recopiee a la main — et la clause ⑦ du banc l'interdit.",
+  "dette_nommee_et_routee": "La PORTE existe maintenant en DEUX endroits (la coque et mon module). C'est une consequence de l'interdit sur App.jsx, pas un choix de confort. monatsSperrSatz (App.jsx:22226) enonce lui-meme la doctrine n°326 « une seule autorite de mot pour un seul fait » : cette phrase n'est plus litteralement vraie. ROUTE A O1 : descendre monatsSperrSatz et zentralerMonatsStopp dans une lib importable (monatsgarde.js est le voisin naturel).",
+  "fait_notable": "AUCUN module ne consultait encore la cloture (grep sur src/modules : zero ersterGesperrterMonat). Le mien est le premier ; c'est pour cela que la dette apparait maintenant.",
+  "banc": "src/modules/material/__tests__/sim5-abw-x04-die-planmenge-eines-abgeschlossenen-monats.test.js — ROUGE 6/7 puis VERT 7/7. Clause ⑦ (garde-fou : le motif n'est jamais recopie a la main dans l'ecran) verte des DEUX cotes, et c'est voulu.",
+  "un_rouge_qui_venait_de_MON_OUTIL": "Au premier essai ① et ③ echouaient APRES le correctif (expected '2026-02' to be '2026-11'). Ce n'etait pas le correctif : ma fixture ecrivait monday: \"02.11.2026\" alors que la maison stocke monday en ISO (revDate fait new Date, et « 02.11.2026 » se lit fevrier). Fixture corrigee, puis LE ROUGE A ETE RECAPTURE AVEC LE BANC DEFINITIF (sources remises a HEAD, banc rejoue 6/7, sources restaurees) — pour qu'aucun rouge publie ne vienne de l'outil.",
+  "aucun_vert_perdu": "le banc 1 fichier / 7 tests vert ; src/modules/material + src/modules/abschluss 113 fichiers / 1449 tests vert",
+  "gate_sweep": "673 portes, 4206 gruen, 0 rot, 3197 ohne, ohneTor 68 — inchange",
+  "effets_de_bord": "AUCUN",
+  "fix": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/ABW-X04-MATERIAL-PLANMENGE.md",
+  "verdict": "CORRIGE. App.jsx jamais ouvert en ecriture."
  }
 }
