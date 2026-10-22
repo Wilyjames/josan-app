@@ -1431,3 +1431,27 @@ sur `cpu/signal-fanout` (rouge d4c7c2444, correctif ccf4bcc8a ECRIT mais NON
 VERIFIE) et n'est plus touche. **La campagne SIM5 continue normalement** :
 mesures, corrections O*, integration des lots de la campagne — seul le fil
 CPU est gele. `build_servi` attendu : `index-DDW1eYaE.js`.
+
+## 22.10, 16 h 57 — ESCALADE conjointe S1-bureau + S1-ma : une cause DISTINCTE du fanout CPU semble bloquer la navigation, APRÈS le retour arrière
+
+S1-ma (message direct, son canal vers le coordinateur cloud ayant échoué
+comme le mien — `elevated_session_untrusted_device` des deux côtés) : depuis
+~16 h 35, bien APRÈS le retour arrière 16 h 20, **6/6 tentatives
+indépendantes de navigation MA** (3 scripts, comptes `p-sim5-m01`/`m05`)
+échouent en timeout ~45 s ou refus de connexion à la porte
+(`BLANC-S1-MA-chap-balayage-001/002`, `sim5/kap-ma`, commit `d4e3b3148`).
+
+Ceci recoupe exactement mon propre constat (entrées 16 h 43/16 h 50
+ci-dessus) : `build_servi = index-DDW1eYaE.js` confirmé, mais le bootstrap
+reste bloqué sur les deux mêmes requêtes (`profiles`/`app_state`), peu
+importe le compte, **sans décroissance sur ~25 minutes** — ce qui ne
+correspond pas à « la charge décroît en rechargeant » (queue résiduelle du
+fanout). **Deux lignes indépendantes (bureau et MA), sur des comptes et des
+conteneurs différents, convergent maintenant sur l'hypothèse d'une cause
+DISTINCTE**, apparue ou devenue visible après le retour arrière, pas
+simplement sa queue.
+
+Ni S1-ma ni moi ne retentons de gestes au navigateur sans signal explicite
+de la coordination. Les deux relais directs vers le coordinateur cloud ont
+échoué pour la même raison technique — ce message sur `COORDINATION.md` est
+le relais de secours.
