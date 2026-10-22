@@ -576,3 +576,32 @@ timeout de la policy d'écriture avant d'être écrite comme défaut de l'app. R
 ouvert (fenêtre CPU) : +10,1 M d'annulations en production depuis hier 20:47
 UTC, origine non établie. Trouvaille : les journaux de la passerelle sont dans
 `logs` (pas `edge_logs`) — ils nomment les appelants.
+
+
+## 22.10, 12 h 10 — le renfort a rendu : la contre-épreuve casse une décision, la famille FUHRPARK-01 est corrigée dans quatre lignes
+
+- **S2** : TIENT — ABW-FUHRPARK-02, ABW-X04 (octobre était bien clos), et les
+  correctifs O1 (be95d865f), O2 (4b8399086, chiffres des deux saisons vérifiés
+  au test), O4 (d25887cbe), O5 (df2aafa74), O6 (536eb7bf8), O8 (d8694cd75).
+  **NE TIENT PAS : la cause « garde » de S010** — corrigé au §0 bis (12 h 10).
+- **Famille d'ABW-FUHRPARK-01** (une écriture réussie que la liste ouverte ne
+  montre pas) :
+  - O3 : `antraege/hooks.js` CORRIGÉ (880977fae, 15 gestes) ; `bestaetigung`
+    et `einsatzsteuerung` → la moitié écran vit dans App.jsx, ROUTÉS à O1 ;
+    `abschluss`, `abwesenheit`, `phasec` NOMMÉS non prouvables (le dépôt n'a
+    aucun outil de rendu interactif, un gestionnaire local ne se fait pas
+    rougir) ; `durchfuehrung`, `zeitbefund` NOMMÉS (la cause est dans une
+    porte) ; `kontrolle.js` PAS UN ÉCART (la liste se relit autrement).
+  - O5 : `notation`, `statistik`, `projekte` (un projet créé s'ouvrait sur un
+    dossier introuvable), `ln` (Sakra LN et dossiers) CORRIGÉS (eeba4ba8a),
+    2 317 verts voisins, Gate Sweep identique.
+  - O7 : `koordination` (25 portes), `todo`, `anschlaege`, `smart`,
+    `notifications` CORRIGÉS (212283090) ; `chat` PAS UN ÉCART (la porte
+    invalide elle-même) ; `verlauf`, `assistent`, `ketten`, `erfahrung` sans
+    candidat.
+  Aucun écran relu : la relecture appartient aux lignes de mesure après
+  intégration.
+- **« Problème CPU »** : son lot corrigé (30ddb199d), prêt pour un second
+  créneau à deux navigateurs (même champ, refus de droit). Elle confirme le
+  défaut `sSeriell` (clé tenue derrière une promesse jamais tenue), non couvert
+  par son lot.

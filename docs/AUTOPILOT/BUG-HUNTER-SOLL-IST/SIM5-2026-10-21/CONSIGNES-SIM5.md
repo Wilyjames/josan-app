@@ -269,6 +269,31 @@ origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
 
 ## 0 bis. Les décisions de Wilfrid, déjà tranchées
 
+**22.10, 12 h 10 — CORRECTION de la décision S010 de 10 h 45 : sa cause n'est
+pas prouvée.** La contre-épreuve de S2 (`ist/gegenprobe-22-10.json` sur
+`sim5-s2-reprise-21-10`) l'a cassée : `dokumentTypSpeichern` est gardé par
+`torWache` SANS l'option `verweigert`, et par la doctrine de `storage.js`
+(l.1582-1589) un refus LÈVE à cet endroit — l'écran le capture et le toaste
+en rouge pendant 9 s (`VerwaltungBereich.jsx:678-682`). Or AUCUN toast n'a été
+vu. J'avais écrit « la garde ne lève pas » : c'était faux à cette porte. Et la
+signature réseau (journal seul) peut être ambiante : S2 a trouvé un troisième
+lot identique rattaché à aucun geste. **Le symptôme reste réel** (rien n'atteint
+`state:verwaltung`, aucun message) ; **la cause « garde » est retirée**.
+**Le candidat qui monte** : une clé tenue par `sSeriell` derrière une
+promesse qui ne se tient jamais — l'écran Verwaltung lance trois écritures sur
+sa clé au montage (O4 : `VerwaltungBereich.jsx:244-252`) ; au staging,
+`plan_woche_schreiben` culmine à 7,46 s pour un budget de 8 s et la policy
+d'écriture d'`app_state` dépasse son budget « during startup » ; et l'essai à
+deux navigateurs de « Problème CPU » a vu une clé bloquée exactement ainsi.
+**Décisions** : (1) aucune donnée de droits du staging ne se touche pour S010
+tant que la cause n'est pas prouvée ; (2) O2 (`src/lib/storage.js`) reproduit
+« une écriture qui ne se tient jamais tient la clé pour toujours, en
+silence », rouge d'abord ; si c'est prouvé, une écriture en file reçoit une
+borne et son échec atteint l'écran ; (3) S1-bureau remesure S010 sur une page
+FRAÎCHE (rien d'autre écrit avant sur la clé) puis après les gestes de montage,
+et note les écritures pendantes. O4 n'est pas relancé sur « le refus atteint
+l'écran » : sa prémisse tombe.
+
 **22.10, 10 h 45 — S010 est diagnostiqué : la garde refuse, et elle le fait EN
 SILENCE. Tranché par la coordination.** La mesure de S1-bureau
 (`ist/diag-s010.json`, toast lu sur la bonne ancre, réseau en URL complète) :
