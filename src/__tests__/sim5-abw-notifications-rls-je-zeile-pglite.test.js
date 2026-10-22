@@ -178,7 +178,7 @@ describe("ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · la policy installée", () => {
     expect(nom.qual, "notifications_select enveloppe son auth.uid()").toMatch(/\(\s*SELECT\s+auth\.uid\(\)/i);
   });
 
-  it("② l'inventaire : NEUF policies la citent, 17 fois (la cloche enveloppée depuis cpu_2110, les huit autres nues)", async () => {
+  it("② l'inventaire : NEUF policies la citent, 17 fois (la cloche enveloppée depuis cpu_2110 ; des huit autres, six nues et deux déjà enveloppées — O4 §7)", async () => {
     // ⚠ MA PREMIÈRE VERSION DE CETTE CLAUSE SE TROMPAIT, et l'erreur valait
     // d'être gardée : je comptais comme « enveloppée » toute policy dont le
     // texte contient « ( SELECT … eigene_meldungs_kanaele ». Or dans cinq cas
