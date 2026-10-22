@@ -1593,3 +1593,33 @@ TRAIN 2 avec la migration 20261022130000 et la decision sur le banc S010
 ouvert. QUESTION DOPPELBELEGUNG posee a Wilfrid (meme personne deux fois le
 meme jour sans chevauchement : oui ou non) — O1 s'est arrete au bon endroit,
 reponse attendue.
+
+## 22.10, train QM (p-rolle-qm) — APRÈS le fix 18h, le bootstrap reste bloqué : 503 répétés sur profiles/app_state
+
+Sur ordre du coordinateur cloud (« STAGING RÉTABLI 18h, RECHARGE, REPRENDS »),
+nouvel essai sous `p-rolle-qm`, état déjà enregistré, rien touché : le
+chargement reste bloqué sur « Wird geladen » (8e échec consécutif pour cette
+ligne depuis 15h50). Cette fois tracé requête par requête plutôt que
+simplement chronométré : **tous les assets JS/CSS chargent normalement
+(200, ~8s, normal pour un bundle complet)** — ce n'est donc pas un problème
+de build ou de cache local. **`/rest/v1/profiles` et `/rest/v1/app_state`
+(les deux lectures de démarrage) répondent `503` à CHAQUE tentative** (4
+essais chacun, espacés ~10s/26s/22s/10s, sur 67-75s d'observation), jamais
+un succès. Script : `scripts/sim5/qm-diag-trace-reseau.mjs` (lecture seule,
+aucune écriture, aucune connexion forcée).
+
+Deux pistes tentées avant celle-ci, toutes deux abandonnées proprement :
+purger la clé locale `ausstand:schreiben` (deux entrées en attente depuis
+13h40, 798 Ko) — refusée par le classificateur de permission de cette
+session cloud ([Irreversible Local Destruction]), aucun contournement
+tenté ; connexion fraîche dans un état neuf séparé — a elle-même échoué
+pour une raison technique propre au harnais (garde réseau du login bloquant
+`POST /auth/v1/token`), pas concluante.
+
+**Pas de conclusion hâtive** : au moment de cette mesure, COORDINATION.md
+(18h25) annonce une pose imminente du train de nuit (client corrigé +
+migrations) — ce 503 pourrait être la fin de la même queue déjà nommée, ou
+un signe distinct propre à ce compte, ou simplement la fenêtre de la pose en
+cours. Je m'arrête ici comme convenu (« si build_servi change ce soir,
+arrête-toi et relis-le ») : aucun nouvel essai de navigation tant qu'un
+nouveau `build_servi` n'est pas annoncé.
