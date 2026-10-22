@@ -3,8 +3,8 @@
   "titre": "la coque",
   "modele": "claude-opus-5",
   "branche": "sim5/korrektur-o1",
-  "maj_le": "2026-10-22T07:55:00+02:00",
-  "etat": "LOT DU 22.10 AU MATIN RENDU EN ENTIER, POUSSE. Cinq entrees corrigees (rouge puis vert a chaque fois), cinq verdicts rendus sans une ligne de code, quatre causes transmises a O8. Rien n'est deploye, rien n'est relu a l'ecran : les deux appartiennent a d'autres.",
+  "maj_le": "2026-10-22T10:40:00+02:00",
+  "etat": "LOT DU 22.10 RENDU EN ENTIER, POUSSE. SIX entrees corrigees (rouge puis vert a chaque fois), cinq verdicts rendus sans une ligne de code, quatre causes transmises a O8. La derniere, ABW-X14-ACCOUNT-02, branche de bout en bout les DEUX routages d'O2 : la decision (c) de Wilfrid est desormais vivante dans la coque, plus seulement dans src/lib. Rien n'est deploye, rien n'est relu a l'ecran : les deux appartiennent a d'autres.",
 
   "base": {
     "fondu": [
@@ -79,6 +79,16 @@
       "fix": "fix/ABW-X16-LANG-16-O1-faden.md"
     },
     {
+      "id": "ABW-X14-ACCOUNT-02 (les DEUX routages d'O2 vers O1)",
+      "verdict": "CORRIGE",
+      "commit": "be95d865f",
+      "quoi": "La decision (c) de Wilfrid branchee de bout en bout. O2 avait POSE l'autorite (geraete-konto.js) et l'avait prouvee SUR ELLE-MEME ; les deux seuls appelants vivent chez moi. ① App.jsx:5023/5024/5027 donne merkSpeicher() a merkLesen/merkSchreiben — on ne touche PAS a la purete de merkliste.js (il n'importe rien, le banc n4:88 le garde ainsi, il recoit deja son magasin en parametre). ② gruppen.js:60/77/98 aligne le repli du menu sur l'autorite unique. La relecture FRAICHE et la lecture isolee du parse (S187-2) ne sont pas perdues : elles vivent chez l'autorite, mot pour mot.",
+      "rouge": "4 rouges sur 7",
+      "vert": "7/7 ; 82 verts sur les six bancs voisins ; 97 sur p3.coque + lauf4/liens ; 5 sur praefixliste",
+      "lignes": "App.jsx 4 pour 4 et gruppen.js 25 pour 25 — 22161 et 145 lignes avant COMME APRES. ⚠ LAUF 4 cite gruppen.js:98 / gruppenSchreiben : la premiere ecriture ajoutait UNE ligne et faisait glisser la citation (la faute exacte du 21.10 au matin, cinq rouges). Commentaire de queue ramene de deux lignes a une, la l.98 porte toujours l'acte d'ecriture. Atteste par gate-sweep.test.js (38/38), pas par ma lecture.",
+      "fix": "fix/ABW-X14-ACCOUNT-02-O1.md"
+    },
+    {
       "id": "le reste du routage vers O1",
       "verdict": "CINQ VERDICTS + QUATRE TRANSMISSIONS",
       "commit": "414e8b619",
@@ -103,8 +113,8 @@
   "blancs_nommes": [
     {
       "id": "BLANC-O1-01",
-      "etat": "N'EST PLUS A MOI",
-      "pourquoi": "La decision (c) est tombee (BLANCS.jsonl, BLANC-O1-01-DECISION) : josan:anzeige et josan:navigation se cloisonnent par compte sur l'appareil. Mais CONSIGNES §0 bis n°7, du 22.10 au matin, tranche que ce cloisonnement « vit dans src/lib : il est a O2 » — et cette decision-la est POSTERIEURE a celle qui me le donnait. Verifie sur la tete d'O2 fondue ce matin : rien n'est encore pose (geraete-schluessel.js:27 porte toujours UI_LOKAL_KEY sans compte). Le blanc se ferme par le geste d'O2."
+      "etat": "FERME le 22.10 a 10h40, commit be95d865f",
+      "pourquoi": "La decision (c) est tombee (BLANCS.jsonl, BLANC-O1-01-DECISION) : josan:anzeige et josan:navigation se cloisonnent par compte sur l'appareil. CONSIGNES §0 bis n°7 a tranche que le cloisonnement « vit dans src/lib : il est a O2 ». O2 l'a pose (2a5fce323, e73b34796) et m'a route les DEUX branchements avec leur recette exacte (ROUTAGE.jsonl) : ils sont faits. Une autorite juste que personne n'appelle ne cloisonne rien — c'est ce branchement-la qui ferme le blanc, et le banc X14 le mesure sur les APPELANTS, pas sur l'autorite."
     },
     {
       "id": "BLANC-O1-02",
@@ -135,13 +145,14 @@
 
   "garde_apres_chaque_correction": {
     "gate_sweep": "673 portes, 4206 gruen, 0 rot — joue apres chaque correction, jamais bouge",
-    "gate_sweep_banc": "55 verts (3 fichiers)",
-    "lint": "zero sur les dix fichiers touches",
+    "gate_sweep_banc": "55 verts (3 fichiers), dont la clause des CITATIONS — « la ligne porte bien ce geste » — 38/38, qui est ce qui atteste mon remplacement ligne pour ligne dans un fichier cite par le LAUF 4",
+    "deux_timeouts_qui_ne_sont_pas_des_rouges": "praefixliste (lot de 14, 07h08) et gate-sweep.test.js clause citations (lot de 3, 10h28) ont rendu « Test timed out in 20000ms ». AUCUN timeout hausse — c'est un interdit. Rejoues SEULS, sans toucher au code : 5/5 en 16,9 s et 38/38 en 88,9 s. Les deux balayent l'arbre entier ; sous --maxWorkers=1 et a cote d'autres fichiers, c'est l'ATELIER qui manque de souffle. La sortie du lot de 07h08 est gardee telle quelle (voisins-praefixliste-07h08.txt) : un rouge ne s'efface pas, il s'explique. Meme famille que la dette du 21.10, un banc qui mesure son atelier plutot que son sujet.",
+    "lint": "zero sur les douze fichiers touches",
     "diagnose": "aucun src/diagnose/*.json n'a bouge",
     "dependances": "aucune ajoutee ; les bancs montent les composants avec renderToStaticMarkup, pas de jsdom",
-    "lignes": "AuthGate.jsx, App.jsx et NavFaden.jsx gardent leur compte de lignes exact a chaque geste (numstat n pour n)",
+    "lignes": "AuthGate.jsx, App.jsx, NavFaden.jsx et schale/gruppen.js gardent leur compte de lignes exact a chaque geste (numstat n pour n). gruppen.js est le premier de mes fichiers cite par le LAUF 4 par un numero de ligne INTERIEUR a une fonction (zeile 98, einheit gruppenSchreiben) : le compte de lignes ne suffisait pas, il a fallu que la l.98 porte encore l'ACTE cite.",
     "interdits": "aucun skip, aucun todo, aucune assertion affaiblie, aucun timeout hausse, aucun oracle ni registre regenere, aucune exemption du Gate Sweep, aucune migration, aucun compte staging, aucun navigateur, aucun deploiement"
   },
 
-  "prochaine_action_exacte": "Rien n'attend MOI. Trois choses attendent quelqu'un d'autre, par ordre d'utilite : ① la coordination integre sim5/korrektur-o1 — elle porte aussi les fusions d'O2, O3 et O6, faites par droit explicite, donc leurs travaux arrivent avec ; ② S5 relit a l'ecran les cinq correctifs, seule chose qui ferme BLANC-O1-02 ; ③ O2 pose le cloisonnement par compte de josan:anzeige et josan:navigation (CONSIGNES §0 bis n°7), ce qui ferme BLANC-O1-01. Si un nouvel ecart tombe dans App.jsx, AuthGate.jsx, schale ou navigation, il part de ce fichier, pas du debut de la campagne."
+  "prochaine_action_exacte": "Rien n'attend MOI : le routage d'O2 est vide, les deux entrees qui m'etaient adressees sont faites. Deux choses attendent quelqu'un d'autre, par ordre d'utilite : ① la coordination integre sim5/korrektur-o1 — elle porte aussi les fusions d'O2, O3 et O6, faites par droit explicite, donc leurs travaux arrivent avec ; ② S5 relit a l'ecran les SIX correctifs, seule chose qui ferme BLANC-O1-02 (pour X14, rejouer ist/formes-X12-X14.json etapes 1 a 7 avec DEUX comptes successifs sur le meme poste : ni recents, ni favoris, ni repli du menu ne doivent traverser). BLANC-O1-01 est ferme. Si un nouvel ecart tombe dans App.jsx, AuthGate.jsx, schale ou navigation, il part de ce fichier, pas du debut de la campagne."
 }
