@@ -24,13 +24,13 @@
 //  relève de la VERWALTUNG, pas d'ici. Material = matériel de chantier + Lager.
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
-import { revDate, dayDate, isoDay, berlinTeile, berlinInstant } from "../../lib/dates.js";
+import { revDate, dayDate, isoDay, berlinTeile, berlinInstant, monthKey, monthLabel } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { MAT_STATUS, niemandVorOrt } from "../../lib/woche.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
 // 01.10.2026 · décision 38 — la règle du Verbrauch par article (fichier pur, sans import).
-import { verbrauchSaldo, verbrauchsartVon, verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "./verbrauchsart.js"; import { lagerPositionen, lagerVerteilen, engpassZeilen } from "./lagerBedarf.js"; import { artikelFuerName, gleichesMaterial } from "./materialName.js";
+import { verbrauchSaldo, verbrauchsartVon, verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "./verbrauchsart.js"; import { lagerPositionen, lagerVerteilen, engpassZeilen } from "./lagerBedarf.js"; import { artikelFuerName, gleichesMaterial } from "./materialName.js"; import { tt } from "../../i18n.js"; import { ersterGesperrterMonat } from "../../lib/bugs947/monatsgarde.js";   // SIM5 ABW-X04 : la cloture du mois, demandee a l autorite unique
 export { periodenKey, periodenLabel };
 export { MAT_STATUS };
 
@@ -2845,4 +2845,50 @@ export function materialKachel(weeks, { matmin = {}, inventar = null, bewegungen
     radar: planDraussenVorwochen(bestand, now).length,
     nachbestellen: hatInventar ? inventarRadar(inv).length : nachbestellRadar(bestand, matmin).length,
   };
+}
+
+// ---------- SIM5 · ABW-X04, QUATRIÈME SITE — LA PLANMENGE D'UN MOIS CLOS ----------
+//  Routé par O1 : `MaterialMaBereich.jsx:473` (`onPlanMengeAendern`) écrivait
+//  `updateWeek(v.wi, …)` sans AUCUNE lecture de la clôture du mois — le fichier
+//  entier n'en contenait pas une. C'est littéralement le même callback que les
+//  TROIS écritures jumelles de la coque (`App.jsx` l.15444, 15796, 15979), que
+//  O1 a fermées à son geste E. Un mois clos se rouvrait donc par la quantité
+//  planifiée d'un article, depuis le volet du salarié, en silence.
+//
+//  CE QUI EST PRIS À LA MAISON, ET CE QUI NE L'EST PAS. La coque a sa porte
+//  (`App.jsx:22273` `zentralerMonatsStopp`) et son MOT unique (`App.jsx:22226`
+//  `monatsSperrSatz`, doctrine n°326 : « une seule autorité de mot pour un
+//  seul fait »). Les deux vivent dans `App.jsx`, qui m'est interdit en écriture
+//  et qu'un module ne peut pas importer. Les morceaux, eux, sont les MÊMES :
+//  `dayDate` + `monthKey` + `monthLabel` (lib/dates.js), la clef de dictionnaire
+//  déjà traduite dans les cinq langues (i18n.auto.js), et `ersterGesperrterMonat`
+//  (lib/bugs947/monatsgarde.js) devant `abschlussRepository.istGeschlossen`.
+//  Même mot, mêmes pièces — pas une phrase recopiée à la main. Que la PORTE
+//  existe en deux endroits est une dette, et elle part au ROUTAGE vers O1 :
+//  `monatsSperrSatz` devrait vivre dans une lib que les deux importent.
+//
+//  Le lecteur de clôture arrive en ARGUMENT : cette logique reste pure, c'est
+//  l'écran qui apporte le dépôt (`abschlussRepository`). Et une lecture qui
+//  jette ne ferme rien — `ersterGesperrterMonat` avale déjà l'erreur, parce
+//  qu'un dossier illisible n'est pas un mois clos.
+
+/** Le mois d'une référence de matériel dans le plan — lu exactement comme la
+ *  coque le lit (`App.jsx:22261`). @returns "YYYY-M" ou "". */
+export function matMonatVonRef(weeks, wi, bi, mi) {
+  const w = Array.isArray(weeks) ? weeks[wi] : null;
+  const b = w && Array.isArray(w.blocks) ? w.blocks[bi] : null;
+  const z = b && Array.isArray(b.mat) ? b.mat[mi] : null;
+  const dd = (w && w.monday && z) ? dayDate(w.monday, z.tag ?? 0) : null;
+  return dd ? monthKey(dd) : "";
+}
+
+/** La porte d'un geste qui touche la Planmenge d'une semaine QUELCONQUE : elle
+ *  demande la clôture à l'autorité unique de la maison et rend le MOTIF du
+ *  refus, "" quand rien ne s'y oppose. Le mois y est NOMMÉ en toutes lettres,
+ *  jamais sa clef brute. @param ref {wi, bi, mi}. */
+export async function materialPlanMonatStopp(weeks, ref, istGeschlossen) {
+  const mk = ref ? matMonatVonRef(weeks, ref.wi, ref.bi, ref.mi) : "";
+  if (!mk) return "";
+  const zu = await ersterGesperrterMonat([mk], istGeschlossen);
+  return zu === mk ? `${monthLabel(mk)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}` : "";
 }
