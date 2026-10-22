@@ -531,10 +531,10 @@
    "ist": {
     "S021.P01": {
      "actual": false,
-     "pourquoi": "Source : « Mitarbeiter -> Plan -> mission -> PSA & Kleidung puis Sicherheit » (volets d'une mission ouverte, App.jsx:20068 MaPlan). Verifie en direct (_diag-s021-plan.mjs, p-sim5-m01, lecture seule) : l'onglet Plan se pose (meme correctif d'attente que S012 : clic [data-anker=ma-tab-plan] apres jusqu'a 45s), mais la semaine courante (KW 43, 19.10-25.10.26) affiche « 0 Einsätze » / « Diese Woche hast du keine Einsätze » — aucune mission a ouvrir. Cause racine commune au chapitre 6 (chantiers A/B/C non crees) et a S020 (Verwaltung, PSA & Kleidung -> articles/Bestellungen, pas encore joue).",
+     "pourquoi": "Source : « Mitarbeiter -> Plan -> mission -> PSA & Kleidung puis Sicherheit » (volets d'une mission ouverte, App.jsx:20068 MaPlan). REJOUE pour de vrai le 22.10 (chap4-s021.mjs, script dedie sur le modele de chap3-s012.mjs corrige, PAS une extrapolation depuis M01) : l'onglet Plan se pose (clic [data-anker=ma-tab-plan], fensterSchliessen() rappele a chaque tour), la semaine courante (KW 43, 19.10-25.10.26) affiche « Diese Woche hast du keine Einsätze — genieße die freie Zeit. » et 0 bouton « PSA & Kleidung » (accordion_psa_present=0) — aucune mission a ouvrir. Chapitre 6 entre-temps PARTIEL sur sim5/kap-06-planung (chantiers A/B/C crees par S1-planung, S027) mais poses sur KW48 et SANS equipe affectee (S028 encore NOT_RUN, verifie par git fetch frais sur origin/sim5/kap-06-planung au debut de cette passe) : la cause racine est donc toujours ouverte, meme pour KW43 que pour KW45.",
      "evidence": [
-      "evidence/_diag-s021-plan/plan-m01.png",
-      "evidence/_diag-s021-plan/diag.json"
+      "evidence/S021-p-sim5-m01/plan.png",
+      "evidence/chap4-journal/S021-2026-10-22T08-18-45-924Z.json"
      ]
     },
     "S021.P02": {
@@ -554,8 +554,8 @@
     }
    },
    "blanc": {
-    "cause": "Aucun Einsatz dans le Plan (chapitre 6/chantiers A/B/C absents, confirme par git fetch du 22.10 ~04h00 UTC : origin/sim5/kap-06-planung inexistante) ; S020 (Verwaltung) pas encore joue non plus.",
-    "ferme_quand": "chapitre 6 cree ET S020 joue ET une mission reelle apparait dans le Plan d'au moins un des cinq"
+    "cause": "Aucun Einsatz dans le Plan : le chapitre 6 a bien cree A/B/C (S027, sur sim5/kap-06-planung) mais sur KW48 et sans affectation d'equipe (S028 NOT_RUN, confirme par fetch frais le 22.10) ; S020 (Verwaltung) pas encore joue non plus.",
+    "ferme_quand": "S028 joue sur la semaine calendrier fixee (KW45, 02-06.11.2026, §0 bis) ET S020 joue ET une mission reelle apparait dans le Plan d'au moins un des cinq"
    }
   },
   {
@@ -573,9 +573,10 @@
    "ist": {
     "S021.P01": {
      "actual": false,
-     "pourquoi": "Meme cause que S021-MM01 (verifiee sous M01, compte representatif des cinq : aucune mission dans le Plan d'aucun des cinq tant que le chapitre 6 n'a rien cree).",
+     "pourquoi": "REJOUE pour de vrai le 22.10 sous CE compte (chap4-s021.mjs, pas une extrapolation) : meme resultat que M01 — « Diese Woche hast du keine Einsätze », 0 accordion PSA & Kleidung. Chapitre 6 cree A/B/C (S027) mais sur KW48, sans equipe (S028 NOT_RUN).",
      "evidence": [
-      "evidence/_diag-s021-plan/plan-m01.png"
+      "evidence/S021-p-sim5-m02/plan.png",
+      "evidence/chap4-journal/S021-2026-10-22T08-18-45-924Z.json"
      ]
     },
     "S021.P02": {
@@ -595,8 +596,8 @@
     }
    },
    "blanc": {
-    "cause": "Aucun Einsatz dans le Plan (chapitre 6/chantiers A/B/C absents) ; S020 pas encore joue.",
-    "ferme_quand": "chapitre 6 cree ET S020 joue ET une mission reelle apparait dans le Plan de M02"
+    "cause": "Aucun Einsatz dans le Plan : chapitre 6 cree A/B/C mais sur KW48 et sans equipe (S028 NOT_RUN) ; S020 pas encore joue.",
+    "ferme_quand": "S028 joue sur KW45 ET S020 joue ET une mission reelle apparait dans le Plan de M02"
    }
   },
   {
@@ -614,9 +615,10 @@
    "ist": {
     "S021.P01": {
      "actual": false,
-     "pourquoi": "Meme cause que S021-MM01 (verifiee sous M01, compte representatif des cinq).",
+     "pourquoi": "REJOUE pour de vrai le 22.10 sous CE compte (chap4-s021.mjs, pas une extrapolation) : meme resultat que M01 — « Diese Woche hast du keine Einsätze », 0 accordion PSA & Kleidung. Chapitre 6 cree A/B/C (S027) mais sur KW48, sans equipe (S028 NOT_RUN).",
      "evidence": [
-      "evidence/_diag-s021-plan/plan-m01.png"
+      "evidence/S021-p-sim5-m03/plan.png",
+      "evidence/chap4-journal/S021-2026-10-22T08-18-45-924Z.json"
      ]
     },
     "S021.P02": {
@@ -636,8 +638,8 @@
     }
    },
    "blanc": {
-    "cause": "Aucun Einsatz dans le Plan (chapitre 6/chantiers A/B/C absents) ; S020 pas encore joue.",
-    "ferme_quand": "chapitre 6 cree ET S020 joue ET une mission reelle apparait dans le Plan de M03"
+    "cause": "Aucun Einsatz dans le Plan : chapitre 6 cree A/B/C mais sur KW48 et sans equipe (S028 NOT_RUN) ; S020 pas encore joue.",
+    "ferme_quand": "S028 joue sur KW45 ET S020 joue ET une mission reelle apparait dans le Plan de M03"
    }
   },
   {
@@ -655,9 +657,10 @@
    "ist": {
     "S021.P01": {
      "actual": false,
-     "pourquoi": "Meme cause que S021-MM01 (verifiee sous M01, compte representatif des cinq).",
+     "pourquoi": "REJOUE pour de vrai le 22.10 sous CE compte (chap4-s021.mjs, pas une extrapolation) : meme resultat que M01 — « Diese Woche hast du keine Einsätze », 0 accordion PSA & Kleidung. Chapitre 6 cree A/B/C (S027) mais sur KW48, sans equipe (S028 NOT_RUN).",
      "evidence": [
-      "evidence/_diag-s021-plan/plan-m01.png"
+      "evidence/S021-p-sim5-m04/plan.png",
+      "evidence/chap4-journal/S021-2026-10-22T08-18-45-924Z.json"
      ]
     },
     "S021.P02": {
@@ -677,8 +680,8 @@
     }
    },
    "blanc": {
-    "cause": "Aucun Einsatz dans le Plan (chapitre 6/chantiers A/B/C absents) ; S020 pas encore joue.",
-    "ferme_quand": "chapitre 6 cree ET S020 joue ET une mission reelle apparait dans le Plan de M04"
+    "cause": "Aucun Einsatz dans le Plan : chapitre 6 cree A/B/C mais sur KW48 et sans equipe (S028 NOT_RUN) ; S020 pas encore joue.",
+    "ferme_quand": "S028 joue sur KW45 ET S020 joue ET une mission reelle apparait dans le Plan de M04"
    }
   },
   {
@@ -696,9 +699,10 @@
    "ist": {
     "S021.P01": {
      "actual": false,
-     "pourquoi": "Meme cause que S021-MM01 (verifiee sous M01, compte representatif des cinq).",
+     "pourquoi": "REJOUE pour de vrai le 22.10 sous CE compte (chap4-s021.mjs, pas une extrapolation) : meme resultat que M01 — « Diese Woche hast du keine Einsätze », 0 accordion PSA & Kleidung. Chapitre 6 cree A/B/C (S027) mais sur KW48, sans equipe (S028 NOT_RUN).",
      "evidence": [
-      "evidence/_diag-s021-plan/plan-m01.png"
+      "evidence/S021-p-sim5-m05/plan.png",
+      "evidence/chap4-journal/S021-2026-10-22T08-18-45-924Z.json"
      ]
     },
     "S021.P02": {
@@ -718,8 +722,8 @@
     }
    },
    "blanc": {
-    "cause": "Aucun Einsatz dans le Plan (chapitre 6/chantiers A/B/C absents) ; S020 pas encore joue.",
-    "ferme_quand": "chapitre 6 cree ET S020 joue ET une mission reelle apparait dans le Plan de M05"
+    "cause": "Aucun Einsatz dans le Plan : chapitre 6 cree A/B/C mais sur KW48 et sans equipe (S028 NOT_RUN) ; S020 pas encore joue.",
+    "ferme_quand": "S028 joue sur KW45 ET S020 joue ET une mission reelle apparait dans le Plan de M05"
    }
   },
   {
