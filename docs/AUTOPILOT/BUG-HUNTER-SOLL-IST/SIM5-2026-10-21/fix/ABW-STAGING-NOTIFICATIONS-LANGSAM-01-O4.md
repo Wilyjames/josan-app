@@ -168,3 +168,47 @@ Rien n'est appliqué. Au staging, après application par qui en porte le
 périmètre : le temps d'une lecture de `notifications` par un compte connecté,
 avant et après, sur le même nombre de lignes — et la disparition de
 `notifications` de la liste des contextes de timeout citée au §1.
+
+---
+
+## 7. CORRECTION DE MA PROPRE MESURE — « 0 enveloppée sur 9 » était faux
+
+**23.10.2026.** En préparant la fusion du train 2 j'ai remesuré l'inventaire
+avec le **vrai** critère, et il contredit ce que ce document affirmait.
+
+**Ce que je mesurais, et pourquoi c'était faux.** Mon critère était une
+expression régulière qui ne connaissait que l'enveloppe **scalaire**
+`( SELECT f() )` — celle dont le §3 montre qu'elle ne compile pas pour une
+fonction qui rend un tableau. Elle ne reconnaissait donc **aucune** autre
+forme d'enveloppe, d'où le « 0 sur 9 ». Le document le disait honnêtement
+pour la policy de la cloche (« cette clause ne détecterait pas le correctif
+proposé ») — mais il en tirait un inventaire global qui, lui, était faux.
+
+**Le vrai critère**, celui que PostgreSQL applique : un appel est évalué une
+seule fois par requête s'il se trouve **dans un sous-`SELECT`** (InitPlan ou
+`hashed SubPlan`), quelle que soit la forme d'écriture. Je remonte donc tous
+les groupes de parenthèses qui entourent l'appel et je regarde si l'un d'eux
+commence par `SELECT`.
+
+**Les chiffres, remesurés sur `pg_policies` (PGlite, toutes les migrations) :**
+
+| | policies citant la fonction | appels | enveloppés | **nus** | policies avec ≥1 appel nu |
+|---|---|---|---|---|---|
+| état de cette branche | 9 | 17 | **4** | **13** | **7** |
+
+**Deux policies étaient DÉJÀ entièrement enveloppées** et je les comptais à
+tort comme payantes : `dateien.dateien_select_eigenes_portrait` et
+`interne_post_empfaenger.interne_post_empfaenger_insert`.
+
+**Ce que cela change pour `BLANC-O4-PUSH-01`.** Il annonçait « les **huit**
+autres policies ». C'est faux deux fois : il y en a **sept** qui portent un
+appel nu (la cloche comprise), donc **six** autres qu'elle, et **douze**
+appels nus à reprendre une fois la cloche traitée — pas huit policies.
+
+**Ce qui ne change pas :** le mécanisme (§3), le fait qu'une fonction `STABLE`
+nue est appelée une fois par ligne, les mesures ③ à ⑨ du banc, et le texte de
+policy du §6 — c'est, au mot près, la forme que Wilfrid a retenue.
+
+Je corrige plutôt que de laisser le chiffre : un inventaire faux fait croire
+qu'un chantier est plus grand qu'il n'est, et le prochain qui s'y met
+cherchera deux policies qui n'ont rien à se reprocher.
