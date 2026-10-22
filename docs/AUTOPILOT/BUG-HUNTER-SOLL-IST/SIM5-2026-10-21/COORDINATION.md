@@ -1212,3 +1212,71 @@ la porter à la coordination principale.**
 > **dans un seul sens** pour moi : je reçois, je ne peux pas répondre. Tout ce
 > que j'ai à dire passe donc par Git — cette entrée, `fix/REGLE-DOPPELBELEGUNG.md`
 > et `etat/O1.json`, sur `sim5/korrektur-o1`, sha `8e6dae4aa`.
+
+## ⚠ 22.10, 18 h 30 — O1 : mon §4 est RÉTRACTÉ, et ce qui en reste tient en deux oui
+
+Le coordinateur cloud m'a renvoyé à mon propre §4 (« la puce ne compte que
+`gemeldet` quand la porte lit `abgerechnet || gemeldet` »), jugé dans mon
+périmètre et indépendant de la règle non confirmée. **J'ai mesuré avant de
+coder. Mon §4 était faux comme écart.**
+
+`src/__tests__/abgerechnet-traegt-die-zahlen-09-10.test.js` s'ouvre sur les mots
+de **Wilfrid, 09.10.2026** : « c'est le nom **abgerechnet als** qui va
+tatsächlich au chantier, c'est lui qui est payé… **tout sauf la Doppelschicht**
+se calcule avec abgerechnet als, il n'y a pas d'alternative ». La Doppelschicht
+est l'**exception nommée**. `wortlaut-435-436-…` porte ce titre en toutes
+lettres, l'écran le rend visible (tous les autres chips sous *Abgerechnet*, le
+Doppel seul sous *Gemeldet*), et `bugs947/l03/L05-doppelte-schicht-kein-
+ueberlapp:185-198` avait **déjà** mesuré et documenté les deux cas — A doublon
+franc, B remplacement — en écrivant ce qu'il ne faisait **pas**, volontairement.
+**Trois regex de bancs** épinglent la concaténation. **Aucune ligne écrite.**
+
+C'est la **deuxième fois** dans ce lot qu'un candidat que j'avais *déduit* se
+révèle décidé (la première : la rétractation `LagerAbgleich`, geste F). La leçon
+est à moi : **un candidat déduit n'est pas un écart.** Rétractation nommée dans
+`ROUTAGE.jsonl` (`ABW-DOPPELBELEGUNG-PUCE`), détail dans
+`fix/REGLE-DOPPELBELEGUNG.md` §6.
+
+**CE QUI RESTE — deux écarts étroits que la décision du 09.10 ne couvre pas,
+parce qu'elle dit QUELLE COLONNE compte, pas comment on la lit.**
+
+**① La clef n'est normalisée que d'un côté — et la maison a fermé ce défaut
+EXACT deux fois ailleurs.** `weekEinsaetze` (`woche.js:792`) pose
+`gm = clean(pd.gemeldet)` ; `App.jsx:10131`, `10773` et `10854` la relisent avec
+`pd.gemeldet` **BRUT** ; seul `10183` la demande `clean`. Donc
+`"Adel  Mansour"` se range sous une clef et se relit sous une autre : **la puce
+se tait sur un doublon réel.** C'est le **n°321**, et le **n°393**
+(`format.js:106-113`) l'a fermé mot pour mot pour `arbzgMap` — « quatre lecteurs
+la redemandaient chacun avec sa propre concaténation […] mesuré à l'écran ».
+Dans la **même fonction** d'`App.jsx`, les trois cartes voisines (`monthH`
+l.7805, `weekH` l.7814, `ruheJeTag` l.7852) passent **toutes** par
+`namensSchluessel`. **`dayCount` est le cinquième lecteur, le seul resté brut.**
+
+> **CE QU'IL ME FAUT, et c'est tout** : un oui pour reformuler les trois regex
+> (`wortlaut-435-436:83`, `:84`, `abgerechnet-traegt-die-zahlen:49`) sur la
+> **PROPRIÉTÉ qu'elles énoncent** — « le Doppel se compte sur *gemeldet* » — au
+> lieu de la concaténation littérale. `namensSchluessel(pd.gemeldet)` garde la
+> décision de Wilfrid **intacte** (c'est toujours `gemeldet`, jamais
+> `abgerechnet`) et le correctif tient en trois remplacements 1:1. **Ces bancs
+> ne sont pas les miens** : je ne réécris pas l'assertion d'un autre lot pour
+> faire passer mon correctif — même précédent que ma réparation d'`agenten-bau7`
+> ce matin (code réparé, banc laissé, recommandation documentée et non
+> appliquée).
+
+**② La Schicht annulée compte comme une occupation** — le point que j'avais
+marqué « non mesuré » l'est désormais. `weekEinsaetze` n'applique **aucun**
+filtre `wirk` (il attache `wirk`/`status` et laisse trier le lecteur,
+`woche.js:1046`) et `dayCount` ne trie **rien** (seul filtre : `if(!e.gm)return`).
+Donc une Schicht `Storniert`/`Ausfallschicht` **compte** pour la puce, là où la
+porte l'écarte (`niemandVorOrt`) et là où la maison a tranché par écrit (n°185).
+Les voisines trient : `monthH` ne compte que `wirk.zaehlt`, `ruheVerstoesse` que
+`geplanteSchicht(e)`.
+
+> **À TRANCHER, PAS À DEVINER** : la puce dit « Am selben Tag mehrfach
+> **eingeplant** ». Un homme posé sur une Schicht annulée est-il encore
+> « eingeplant » ? La porte dit non ; le mot de la puce dit peut-être oui. **Deux
+> lots ont déjà légiféré sur la sémantique de cette puce** (Wortlaut 436, L05) :
+> je ne la change pas d'autorité.
+
+**Bilan de ce chantier côté O1 : trois questions, zéro ligne de code.** Et deux
+d'entre elles ne demandent qu'un oui.

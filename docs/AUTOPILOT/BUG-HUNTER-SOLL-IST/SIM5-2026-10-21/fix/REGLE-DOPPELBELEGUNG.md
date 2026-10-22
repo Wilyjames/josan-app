@@ -192,3 +192,124 @@ Rien n'est écrit tant que la maille n'est pas confirmée. Dès qu'elle l'est :
 
 `BEFUNDE-M4.jsonl` (`docs/AUTOPILOT/VT2609/LAUF-4/`) relu avant toute écriture :
 six lignes, **aucune** ne touche le doublon, l'écriture du plan ni ces portes.
+
+---
+
+## 6. RÉTRACTATION de mon §4 — et ce qui en reste, mesuré
+
+**22.10, 18 h 30.** Le coordinateur cloud m'a renvoyé à mon propre §4 (« la puce
+ne compte que `gemeldet`, la porte lit `abgerechnet || gemeldet` »), jugé dans
+mon périmètre et indépendant de la règle non confirmée. J'ai mesuré avant de
+coder. **Mon §4 était faux comme écart : la divergence est une DÉCISION, nommée,
+de Wilfrid, et deux bancs l'épinglent.**
+
+### Ce que j'avais manqué
+
+`src/__tests__/abgerechnet-traegt-die-zahlen-09-10.test.js` s'ouvre sur les mots
+mêmes de Wilfrid, **09.10.2026** :
+
+> « c'est le nom **abgerechnet als** qui va tatsächlich au chantier, c'est lui
+> qui est payé… **tout sauf la Doppelschicht** se calcule avec abgerechnet als,
+> il n'y a pas d'alternative ».
+
+La Doppelschicht est donc l'**exception nommée** de la règle « tout se fonde sur
+*abgerechnet als* ». Le banc `src/lib/__tests__/wortlaut-435-436-zeile-loeschen-
+und-abgerechnet-als.test.js` porte ce titre en toutes lettres — « *Wortlaut 436 ·
+tout se fonde sur « abgerechnet als », **sauf la Doppelschicht*** » — et l'écran
+le rend visible : sous la colonne *Abgerechnet* vivent tous les autres chips
+(charge, repos, note, absence, Scheine, ArbZG, remplacement) ; sous *Gemeldet*,
+il ne reste **que** le Doppel.
+
+Et `src/__tests__/bugs947/l03/L05-doppelte-schicht-kein-ueberlapp.test.js:185-198`
+avait **déjà mesuré et documenté** l'écart exact que je croyais découvrir, avec
+ses deux cas (A · doublon franc, la puce crie ; B · remplacement, la puce se
+tait alors que la mesure du repos voit l'homme deux fois), et avait écrit ce
+qu'il ne faisait **pas**, volontairement.
+
+**Deux bancs l'épinglent par regex de source**, donc toute « correction » part
+rouge :
+
+| banc | assertion |
+|---|---|
+| `wortlaut-435-436…:83` | `/const dbl=pd\.gemeldet&&dayCount\[pd\.gemeldet\+"\|"\+d\]>1/` |
+| `wortlaut-435-436…:84` | `/doppelt:!!\(pd\.gemeldet&&dayCount\[pd\.gemeldet\+"\|"\+d\]>1\)/` |
+| `abgerechnet-traegt-die-zahlen…:49` | `/dayCount\[pd\.gemeldet\+"\|"\+d\]/` |
+
+**C'est la deuxième fois dans ce lot** qu'un candidat que j'avais *déduit* se
+révèle décidé (la première : la rétractation `LagerAbgleich`, geste F). La leçon
+est la même et elle est à moi : **un candidat déduit n'est pas un écart.** La
+divergence est réelle, mais elle est voulue, et la changer serait un changement
+de **règle produit** — pas une correction. Aucune ligne n'a été écrite.
+
+### Ce qui RESTE, et qui ne touche pas la décision de Wilfrid
+
+La décision du 09.10 porte sur **quelle colonne** compte (`gemeldet`, pas
+`abgerechnet`). Elle ne dit rien de deux autres points, que j'ai mesurés :
+
+**① LA CLEF N'EST NORMALISÉE QUE D'UN CÔTÉ — et la maison a déjà corrigé ce
+défaut exact deux fois.**
+
+* côté ÉCRITURE, `weekEinsaetze` (`src/lib/woche.js:792`) pose
+  `gm = clean(pd.gemeldet)` → les espaces sont **réduits et coupés** (`clean`,
+  `format.js:20`), la casse est **gardée** ;
+* côté LECTURE, `App.jsx:10131`, `10773` et `10854` redemandent la carte avec
+  **`pd.gemeldet` BRUT** ;
+* le quatrième lecteur, `App.jsx:10183` (le filtre des candidats), demande
+  `clean(m.name)` — **lui seul** est d'accord avec la clef.
+
+Donc une cellule portant `"Adel  Mansour"` (deux espaces) ou `"Adel Mansour "`
+range son Einsatz sous `"Adel Mansour|3"` et le relit sous une autre clef : **la
+puce se tait sur un doublon réel.** La casse non repliée laisse passer le même
+défaut entre `"adel mansour"` et `"Adel Mansour"`.
+
+Ce n'est pas une hypothèse de ma part : **c'est le n°321, et le n°393 l'a déjà
+fermé pour la carte voisine**, mot pour mot (`format.js:106-113`) — « `arbzgMap`
+posait ses avertissements sous `namensSchluessel(nom)|jour` […] et quatre
+lecteurs la redemandaient chacun avec sa propre concaténation […] « Alain Pierre
+Nguemnang|5 » ne trouvait jamais « alain pierre nguemnang|5 » : **mesuré à
+l'écran** ». Dans la **même fonction** d'`App.jsx`, les trois cartes voisines
+(`monthH` l.7805, `weekH` l.7814, `ruheJeTag` l.7852) passent **toutes** par
+`namensSchluessel`, avec la loi écrite à côté : « clé de personne des deux côtés
+— l'avertissement de repos ne peut pas dépendre d'une espace ». `dayCount` est
+**le cinquième lecteur**, et le seul resté à la concaténation brute.
+
+**L'OBSTACLE, et pourquoi je ne le code pas seul :** `namensSchluessel(pd.gemeldet)`
+garde la décision de Wilfrid intacte (c'est toujours `gemeldet`, jamais
+`abgerechnet`) mais **casse les trois regex ci-dessus**, qui épinglent la
+concaténation littérale et non la propriété qu'elles énoncent. Ces deux bancs ne
+sont **pas les miens**. Je ne réécris pas l'assertion d'un autre lot pour faire
+passer mon correctif — c'est le précédent que je me suis donné le même jour sur
+`agenten-bau7` (j'ai réparé mon code, laissé le banc, et documenté la
+recommandation sans l'appliquer). **Question posée, geste non fait.**
+
+**② LA SCHICHT ANNULÉE COMPTE COMME UNE OCCUPATION — le point que j'avais
+marqué « non mesuré ». Il est mesuré.**
+
+`weekEinsaetze` n'applique **aucun** filtre `wirk` : il attache `wirk` et
+`status` et laisse trier le lecteur (`woche.js:1046` : « c'est au LECTEUR de
+trier »). Et `dayCount` (`App.jsx:7801`) ne trie **rien** — son seul filtre est
+`if(!e.gm)return;`. Donc une Schicht `Storniert` ou `Ausfallschicht` **compte**
+pour la puce, là où la porte l'écarte (`niemandVorOrt`, `woche.js:1088`) et là où
+la maison a tranché par écrit (n°185, `woche.js:1069` : « personne n'est allé sur
+place »). Les voisines trient, elles : `monthH` ne compte que `x.wirk.zaehlt`,
+`ruheVerstoesse` ne garde que `geplanteSchicht(e)`.
+
+**L'OBSTACLE :** la puce dit « *Am selben Tag mehrfach **eingeplant*** ». Un
+homme posé sur une Schicht annulée est-il encore « eingeplant » ? La porte dit
+non, le mot de la puce dit peut-être oui. **Deux lots ont déjà légiféré sur la
+sémantique de cette puce** (Wortlaut 436, L05) : je ne la change pas d'autorité.
+
+### Conclusion de ce chantier, côté O1
+
+| point | verdict |
+|---|---|
+| la règle (a)/(b) de 17 h 35 | **question posée**, plus faible que la règle en vigueur — rien écrit |
+| mon §4 « gemeldet vs abgerechnet » | **RÉTRACTÉ** — décision de Wilfrid du 09.10, deux bancs l'épinglent |
+| ① clef non normalisée (n°321 / n°393, cinquième lecteur) | **écart réel**, correctif connu, **bloqué par trois regex de bancs qui ne sont pas les miens** |
+| ② Schicht annulée comptée (n°185 / `niemandVorOrt`) | **candidat réel**, sémantique de la puce déjà légiférée deux fois — à trancher, pas à deviner |
+
+Trois questions, zéro ligne de code, et deux d'entre elles ne demandent qu'un
+oui : ① « normaliser la clef des deux côtés par `namensSchluessel`, en gardant
+`gemeldet` — et reformuler les trois regex sur la PROPRIÉTÉ (« le Doppel se
+compte sur *gemeldet* ») plutôt que sur la concaténation » ; ② « une Schicht
+annulée n'occupe personne, ici comme à la porte ».
