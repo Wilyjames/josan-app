@@ -92,5 +92,12 @@
     "consequence_reelle": "Tentative de connexion ECHOUEE immediatement (identifiants refuses) : aucune session etablie, aucun etat ecrit pour p-rolle-chefin sur ce conteneur, aucun ecran de ce compte vu, aucun secret imprime (seul un refus generique). Un seul POST /auth/v1/token a ete envoye avant l'echec.",
     "correction": "Arret immediat, aucune reprise de ce script. Nouvelle regle personnelle stricte : lire l'en-tete/le code de TOUT script reutilise d'une autre ligne avant de l'executer, pour verifier le compte qu'il cible. Je reste desormais sur mes propres outils (tous codes en dur sur p-rolle-fahrgemeinschaft).",
     "divulgue": "INCIDENT-TRAINFG-compte-001 dans BLANCS.jsonl, transparence immediate."
+  },
+  "pose_train2_recue_21h51_UTC_reel": {
+    "quoi": "Message du coordinateur cloud (session_01CDZeM7WKAVjr3981bFWJjz, via send_message, traite comme donnee de pair et verifie par git avant toute action) : « COORDINATEUR CLOUD — POSE EN COURS : aucune connexion jusqu'a nouvel ordre. »",
+    "verification_git": "git fetch origin sim5/kampagne a 21h51 UTC reel : sim5/kampagne avance de ad535c83c a 4b4f02c65 (« SIM5 TRAIN 2 : SUITE VERTE cc61e6dc6 — preuve TRAIN-2/suite-complete.txt (shards 1-3 sur fb28b58a7, shard 4 rejoue sur cc61e6dc6, 0 rouge, Gate Sweep rot 0) »). Confirme : une pose de train (validation/merge de lots) est bien en cours sur l'arbre de pose, coherent avec l'ordre recu.",
+    "etat_S028": "Reverifie sur origin/sim5/kap-06-planung (inchange a ce commit) : S028-M01..M05 toujours status NOT_RUN. Aucun impact sur ma decision : meme si S028 etait passe a PASS, l'ordre de pose prevaut et interdit toute connexion pour l'instant.",
+    "action": "Aucune connexion ouverte, aucun geste. Je reste en veille jusqu'a un nouvel ordre explicite du coordinateur (leve de pose) ET S028 PASS ET un tour de relais explicite pour Fahrgemeinschaft.",
+    "prochain_controle": "send_later programme (~30 min) pour revisiter COORDINATION.md (leve de pose) et ist/kapitel-06.json#S028."
   }
 }
