@@ -24,6 +24,7 @@
 import { chromium } from "@playwright/test";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { ouvrirCompte, fermerCompte, resoudreCheminChromium } from "./comptes.mjs";
 import { dossierPreuve, journalEcrituresPoser, wiederholtPruefen, waehlen } from "./aides.mjs";
 import { navigieren, refusGelesen } from "../../../../../../scripts/v10/lauf4/ecran/seite.mjs";
@@ -43,7 +44,7 @@ async function toastDe(page) {
   return page.locator('[data-testid="toast"]').first().innerText().catch(() => null);
 }
 
-async function s013(page, r, dir) {
+export async function s013(page, r, dir) {
   const pieces = {};
   for (const ma of [{ id: "M01", nom: "Alice Muster", type: "Prüfungsschein 150 SA Sakra" },
     { id: "M02", nom: "Benoit Muster", type: "Prüfungsschein 100 SI Sicherungsposten" }]) {
@@ -153,11 +154,26 @@ async function s016(page, r, dir) {
     const champRecherche = page.locator('[data-anker="datencenter"] input[type="text"], [data-anker="datencenter"] input[type="search"]').first();
     o.champ_recherche_trouve = await champRecherche.count().then((n) => n > 0);
     if (o.champ_recherche_trouve) { await champRecherche.fill("Muster"); await page.waitForTimeout(900); }
-    const lignes = page.locator('tr[data-anker^="datencenter.dokument."]');
+    // GARDE (incident BLANC-S1-chap3-003, 21.10 passe 4) : sans champ de
+    // recherche trouve, les lignes restent NON FILTREES (le staging porte
+    // des dizaines de personnes reelles a cote des cinq du jeu) — agir sur
+    // la premiere ligne a l'aveugle a deja touche le dossier d'une personne
+    // reelle. On n'agit desormais QUE sur une ligne dont le texte contient
+    // explicitement un des cinq noms du jeu, jamais sur « la premiere ».
+    const NOMS_JEU = ["Alice Muster", "Benoit Muster", "Cem Muster", "Daria Muster", "Elena Beispiel"];
+    const lignesBrutes = page.locator('tr[data-anker^="datencenter.dokument."]');
+    o.nb_lignes_brutes = await lignesBrutes.count();
+    const lignes = o.champ_recherche_trouve
+      ? lignesBrutes
+      : page.locator('tr[data-anker^="datencenter.dokument."]', { hasText: new RegExp(NOMS_JEU.join("|")) });
     o.nb_lignes_filtrees = await lignes.count();
+    if (!o.champ_recherche_trouve && o.nb_lignes_brutes > 0 && o.nb_lignes_filtrees === 0) {
+      o.cause = "champ de recherche introuvable ET aucune ligne ne porte un nom du jeu parmi les lignes brutes — ARRET, aucune action sur une personne non identifiee (voir BLANC-S1-chap3-003)";
+      r.S016 = o; return;
+    }
     if (o.nb_lignes_filtrees > 0) {
       const premiere = lignes.first();
-      o.premiere_ligne_texte = await premiere.innerText().catch(() => null);
+      o.premiere_ligne_contient_nom_du_jeu = NOMS_JEU.some((n) => (o._texte || "").includes(n));
       const idAttr = await premiere.getAttribute("data-anker");
       const docId = idAttr.replace("datencenter.dokument.", "");
       await premiere.locator(`[data-testid="pruefen-${docId}"]`).click();
@@ -179,7 +195,7 @@ async function s016(page, r, dir) {
   r.S016 = o;
 }
 
-async function s017(page, r, dir) {
+export async function s017(page, r, dir) {
   const o = {};
   try {
     await navigieren(page, "/schulungen");
@@ -220,7 +236,7 @@ async function s017(page, r, dir) {
   r.S017 = o;
 }
 
-async function s019(page, r, dir) {
+export async function s019(page, r, dir) {
   const o = {};
   try {
     await navigieren(page, "/medizinisch");
@@ -256,7 +272,7 @@ async function s019(page, r, dir) {
   r.S019 = o;
 }
 
-async function s020(page, r, dir) {
+export async function s020(page, r, dir) {
   const o = {};
   try {
     await navigieren(page, "/psakleidung");
@@ -266,7 +282,10 @@ async function s020(page, r, dir) {
     let form = page.locator(".fp-form").first();
     await form.locator('label', { hasText: "Bezeichnung" }).locator("input").fill("PSA-EX-01");
     await form.locator('label', { hasText: "Einheit" }).locator("input").fill("Stück");
-    await form.locator('label', { hasText: "Bestand" }).locator("input").fill("10");
+    // "Bestand" matche aussi "Mindestbestand" (hasText est une sous-chaine) :
+    // violation de mode strict corrigee en prenant la PREMIERE occurrence
+    // (l'ordre reel du formulaire place Bestand avant Mindestbestand).
+    await form.locator('label', { hasText: "Bestand" }).locator("input").first().fill("10");
     await form.locator('label', { hasText: "Mindestbestand" }).locator("input").fill("2");
     await page.getByRole("button", { name: "Speichern" }).first().click();
     await page.waitForTimeout(1200);
@@ -412,4 +431,12 @@ async function main() {
   writeFileSync(pfad, JSON.stringify(resultat, null, 2) + "\n");
   console.log("ECRIT:", pfad);
 }
-main().catch((e) => { console.error("chap3 S013-S022 : ECHEC FATAL", e); process.exit(2); });
+// GARDE D'IMPORT (ajoutée le 22.10 par S1-bureau, passe « priorité S028 ») :
+// chap3-reprise-droits.mjs importe s013/s017/s019/s020 de ce module pour les
+// rejouer un par un sans réinventer leurs sélecteurs. Sans cette garde,
+// CET IMPORT LANCERAIT TOUT CE main() EN SECOND, un navigateur de plus sur
+// le même compte p-rolle-verwaltung — exactement la collision de jeton que
+// la règle des comptes interdit. Même recette que comptes.mjs/aides.mjs.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((e) => { console.error("chap3 S013-S022 : ECHEC FATAL", e); process.exit(2); });
+}
