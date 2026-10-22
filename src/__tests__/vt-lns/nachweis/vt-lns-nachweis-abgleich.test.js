@@ -666,7 +666,11 @@ describe("BEFUNDE — la comparaison §11 et la chaîne §12", () => {
     for (const monat of MONATE) {
       const n = dok("nw03", "baustelle", monat);
       const A = zeile(monat, "nw03");
-      expect(E2(n.lohnkosten.stdUndZulagen - A.brutto), `NW03 ${monat} · écart`).toBe(0);
+      // 22.10.2026, ordre de Wilfrid (« il doit par jour travailler 8 heures
+      // au moins ») : depuis le Stichtag, le brutto porte AUSSI le plancher
+      // (Lohnart 1006) — et le Stundenzettel dit le MÊME euro (§20 étendu).
+      expect(E2(n.lohnkosten.mindest || 0), `NW03 ${monat} · même plancher des deux côtés`).toBe(E2(A.mindest || 0));
+      expect(E2(n.lohnkosten.stdUndZulagen + (n.lohnkosten.mindest || 0) - A.brutto), `NW03 ${monat} · écart`).toBe(0);
       // Les HEURES restent documentées au damier — c'est l'argent qui ne suit pas.
       const std = n.zaehler.funktionen["400"];
       expect(std, `NW03 ${monat} · les heures du 400 sont là`).toBeGreaterThan(0);
@@ -705,7 +709,13 @@ describe("BEFUNDE — la comparaison §11 et la chaîne §12", () => {
     expect(x.summe, "l'euro, lui, vient des minutes exactes").toBe(95.67);
     expect(E2(119.58 * 0.8), "…et non de l'heure arrondie de la colonne").toBe(95.66);
     expect(n.lohnkosten.stdUndZulagen).toBe(3367.55);
-    expect(zeile("2026-10", "nw02").brutto).toBe(3367.55);
+    // 22.10.2026, ordre de Wilfrid : depuis le Stichtag, les jours d'octobre
+    // sous 8 h portent le plancher — le brutto de la paie est stdUndZulagen
+    // + plancher, et le Stundenzettel nomme le même euro (Lohnart 1006).
+    const A = zeile("2026-10", "nw02");
+    expect(A.mindest, "des jours d'octobre ≥ 22.10 sous 8 h : le plancher est là").toBeGreaterThan(0);
+    expect(E2(n.lohnkosten.mindest || 0), "le document dit l'euro de la paie").toBe(E2(A.mindest));
+    expect(A.brutto).toBe(E2(3367.55 + A.mindest));
   });
 });
 

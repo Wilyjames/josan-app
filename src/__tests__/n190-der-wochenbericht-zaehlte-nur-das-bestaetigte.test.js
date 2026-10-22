@@ -221,14 +221,20 @@ describe("n°190 · KETTE — les compteurs et les listes voient enfin la même 
   it("⑬ ⭐ les appelants qui CALCULENT n'ont pas été touchés", () => {
     // Zahlen-Cockpit (1692/1697) et Verlauf (8642) appellent sans options.
     expect(CODE.includes("computeWeek(w).net/60"), "le Zahlen-Cockpit").toBe(true);
-    // n°321 (21.08) — CE PIN A ÉTÉ AJUSTÉ, ET SON INTENTION EST INTACTE. Il
-    // épinglait la chaîne `computeWeek(w).perMA[name]`. Le Verlauf lit
-    // désormais `perMA[namensSchluessel(name)]` : un homme dont le nom des
-    // Stammdaten diverge d'une espace voyait ONZE semaines à zéro. Ce qui
-    // était et reste vérifié ICI, c'est que ce lecteur appelle `computeWeek`
-    // SANS options — donc sur la base « zählend », celle de la paie.
-    expect(CODE.match(/computeWeek\(w\)\.perMA\[[^\]]*name[^\]]*\]/),
-      "le Verlauf par MA appelle toujours sans options").not.toBeNull();
+    // n°321 (21.08) puis 22.10.2026, ORDRE DE WILFRID (15 h 05, volet 3 du
+    // chantier ISTZEITEN) — CE PIN A ÉTÉ AJUSTÉ DEUX FOIS, ET SON INTENTION
+    // EST INTACTE. Il épinglait `computeWeek(w).perMA[name]`, puis
+    // `perMA[namensSchluessel(name)]` (l'espace finale du n°321). Depuis le
+    // miroir du Mitarbeiter, le Verlauf par MA se regroupe depuis `all` — la
+    // liste déjà filtrée `wirk.zaehlt` (la base « zählend », celle de la
+    // paie) dont chaque ligne porte son reflet `spiegelFuer` (MÊME arbitre
+    // que la paie). Ce qui était et reste vérifié ICI : ce lecteur compte
+    // sur la base de la paie, jamais sur la base « geplant ».
+    expect(CODE.includes(".filter(e=>e.date&&e.wirk.zaehlt)")
+      && CODE.includes("sp:spiegelFuer(e,befund)"),
+      "le Verlauf par MA lit la liste « zählend », refletée").toBe(true);
+    expect(CODE.match(/const proWoche=useMemo[\s\S]{0,160}o\.net\+=e\.sp\.echt/),
+      "et il somme les minutes que la paie retient").not.toBeNull();
     expect(CODE.includes("computeWeek(w,(e)=>e.ab||e.gm,{basis:\"geplant\"}).perMA"),
       "et il n'est pas passé en base « geplant » au passage").toBe(false);
   });

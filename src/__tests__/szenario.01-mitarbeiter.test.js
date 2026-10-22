@@ -362,16 +362,18 @@ describe("Szenario 1B — Mitarbeiter × Einsatzleitung, WhatsApp compris", () =
     expect(st.get(mo.id).st, "④ après validation, le tableau suit").toBe("bestaetigt");
     expect(st.get(di.id).st, "…et le refus aussi").toBe("abgelehnt");
 
-    // ⑥⑦ l'heure change → la coche saute, le message régénéré porte l'heure neuve
+    // ⑥⑦ l'heure change → la coche TIENT (ordre de Wilfrid du 22.10, 15 h 12,
+    // famille clause 553 : l'Uhrzeit ne périme plus une Bestätigung — avant
+    // cet ordre, elle sautait ici), et le message régénéré porte l'heure neuve
     const altFingerprint = fingerprint(snapVon(week, mo));
     week.blocks[0].days[0].uhrzeit = "05:30-13:30";
     E = weekEinsaetze(week);
     const moNeu = schichtVon(week, 0);
     expect(fingerprint(snapVon(week, moNeu)),
-      "l'empreinte change → la promesse ne vaut plus").not.toBe(altFingerprint);
+      "l'empreinte stockée garde l'heure").not.toBe(altFingerprint);
     d2 = await bestaetigungRepository.list(TAG);
     st = wochenStatus(week, d2.conf, d2.conf2);
-    expect(st.get(moNeu.id).st, "⑥ la coche verte saute").not.toBe("bestaetigt");
+    expect(st.get(moNeu.id).st, "⑥ la coche verte tient (ordre du 22.10)").toBe("bestaetigt");
 
     const msgNeu = planNachricht(ANNA.name, week, E, 0, {}, sd);
     expect(msgNeu, "⑦ le message régénéré porte la nouvelle heure").toContain("05:30-13:30");

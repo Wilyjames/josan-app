@@ -1,0 +1,27 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o1
+
+ ❯ src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js (5 tests | 1 failed) 27381ms
+     × chaque clé que l'app écrit elle-même tombe sous un préfixe admis 24892ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js > Le contrôle des clés suit le code, pas une photo > chaque clé que l'app écrit elle-même tombe sous un préfixe admis
+Error: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js:214:3
+    212|
+    213| describe("Le contrôle des clés suit le code, pas une photo", () => {
+    214|   it("chaque clé que l'app écrit elle-même tombe sous un préfixe admis…
+       |   ^
+    215|     const { gefunden } = selbstGeschriebeneSchluessel();
+    216|     expect(gefunden.size, "le relevé n'a rien trouvé — le banc ne prou…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 13 passed (14)
+      Tests  1 failed | 214 passed (215)
+   Start at  07:08:48
+   Duration  108.00s (transform 23.17s, setup 30.66s, import 20.41s, tests 46.51s, environment 4ms)
+

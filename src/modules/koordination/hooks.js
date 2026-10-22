@@ -56,10 +56,10 @@ export function useKoordination({ drole = "", akteur = "", schreibRechte = null 
   const daten = q.data || LEER;
 
   return useMemo(() => {
-    const refresh = () => queryClient.invalidateQueries({ queryKey: ["koordination"] });
+    const refresh = () => queryClient.invalidateQueries({ queryKey: ["koordination"] })
+      .then(() => {}, (e) => console.warn("[koordination] Auffrischung", e));
     const aktion = (fn) => async (...args) => {
-      const r = await fn(...args);
-      refresh();
+      const r = await fn(...args); await refresh();
       return r;
     };
     return {

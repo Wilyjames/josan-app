@@ -106,7 +106,7 @@ export function normFeld(feld,wert){
 export function gleicherFingerprint(a,b){
   const A=String(a??"").split("|"),B=String(b??"").split("|");
   const gleich=(i,feld)=>normFeld(feld,A[i])===normFeld(feld,B[i]);
-  if(!(gleich(0,"d")&&gleich(1,"u")&&gleich(2,"b")&&gleich(3,"t")))return false;
+  if(!(gleich(0,"d")&&gleich(2,"b")&&gleich(3,"t")))return false; // 22.10.2026, ordre de Wilfrid (15 h 12, famille clause 553) : l'Uhrzeit (champ u, index 1) ne périme plus une confirmation — l'empreinte stockée la garde, la comparaison l'ignore.
   if(A.length<5||B.length<5)return true; // fonction inconnue d'un côté
   return gleich(4,"f");}
 const NICHT_BESTAETIGT={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Nicht bestätigt"};
@@ -813,7 +813,7 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
         // 17.09.2026 : la seconde fonction voyage avec l'Einsatz pour l'ÉCRAN et
         // le Nachweis ; la paie (`rateFor`, compteurs par code) ne lit que `funktion`.
         zweitfunktion:normFunktion(pd.zweitfunktion),von,bis,
-        net:(von&&bis)?netMinutes(von,bis):0,
+        net:(von&&bis)?netMinutes(von,bis,dayDate(week.monday,d)):0,
         // même garde qu'au-dessus : un bloc peut porter des jours SANS titres
         // (le titre se saisit après l'horaire) — le chantier s'appelle alors « — ».
         baustelle:((b.titles&&(b.titles[d]||b.titles.find(Boolean)))||"—"),

@@ -747,11 +747,16 @@ describe("§18 · le Statistiker déplace le carburant de B01 vers B02 — la pa
 // ============================================================
 describe("§20 · les neuf critères PASS du cahier", () => {
   it("① Lohn → Nachweis : identique — les six documents le sont (LNS-002, LNS-004 réparés)", () => {
+    // 22.10.2026, ordre de Wilfrid : depuis le Stichtag le Brutto porte AUSSI
+    // le plancher de 8 h (Lohnart 1006), et le document le NOMME
+    // (`lohnkosten.mindest`) — le critère ① s'étend, il ne se tait pas.
     for (const m of DATENSATZ.mitarbeiter) {
       const kette = nachweisKette(m.id);
-      for (const monat of MONATE)
-        expect(E2(kette[monat].lohnkosten.stdUndZulagen), `${m.name} ${monat}`)
+      for (const monat of MONATE) {
+        const lk = kette[monat].lohnkosten;
+        expect(E2(lk.stdUndZulagen + (lk.mindest || 0)), `${m.name} ${monat}`)
           .toBe(W.monat[monat].rows.find((x) => x.maId === m.id).brutto);
+      }
     }
   });
 

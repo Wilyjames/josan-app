@@ -1,0 +1,174 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o1
+
+ ❯ src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js (13 tests | 11 failed) 57ms
+     × les deux pièces de la coque sont livrées 10ms
+     × la nuit du 24 au 25.10.2026 est reconnue, et elle dure 25 h — pas 24 1ms
+     × la nuit du 27 au 28.03.2027 dure 23 h — le sens inverse 1ms
+     × une semaine ordinaire ne porte aucune bascule 1ms
+     × une semaine illisible ne fabrique pas une bascule 1ms
+     × la semaine du 19–25.10.2026 énonce la règle EN TOUTES LETTRES, avec ses 25 h 1ms
+     × fin mars, la MÊME phrase dit 23 h — le nombre est interpolé, il n'est pas dans la clef 1ms
+     × une semaine ordinaire ne dit rien du tout — aucune phrase inventée 1ms
+     × la phrase porte son ancre et la forme sobre des règles de la maison 1ms
+     × le bloc `hinweis` du Wochenplan monte la pièce, avec le lundi de la semaine AFFICHÉE 6ms
+     × App.jsx importe la pièce de la coque 3ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js > ABW-X18-DST-01 ② — la pièce qui énonce la règle existe et compte sur de vrais instants > les deux pièces de la coque sont livrées
+AssertionError: src/modules/schale/zeitumstellung.js doit exister: expected null not to be null
+ ❯ src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js:92:76
+     90| describe("ABW-X18-DST-01 ② — la pièce qui énonce la règle existe et co…
+     91|   it("les deux pièces de la coque sont livrées", () => {
+     92|     expect(Regel, "src/modules/schale/zeitumstellung.js doit exister")…
+       |                                                                            ^
+     93|     expect(Vue, "src/modules/schale/components/ZeitumstellungHinweis.j…
+     94|     expect(typeof Vue.default).toBe("function");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js > ABW-X18-DST-01 ② — la pièce qui énonce la règle existe et compte sur de vrais instants > la nuit du 24 au 25.10.2026 est reconnue, et elle dure 25 h — pas 24
+TypeError: Cannot read properties of null (reading 'umstellungsNacht')
+ ❯ src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js:100:18
+     98|     // Une arithmétique de 1440 min/jour ne peut rendre que 24 : ce 25…
+     99|     // la preuve que la détection passe par de vrais instants.
+    100|     expect(Regel.umstellungsNacht(MONTAG_OKTOBER)).toEqual({ stunden: …
+       |                  ^
+    101|   });
+    102|   it("la nuit du 27 au 28.03.2027 dure 23 h — le sens inverse", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js > ABW-X18-DST-01 ② — la pièce qui énonce la règle existe et compte sur de vrais instants > la nuit du 27 au 28.03.2027 dure 23 h — le sens inverse
+TypeError: Cannot read properties of null (reading 'umstellungsNacht')
+ ❯ src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js:103:18
+    101|   });
+    102|   it("la nuit du 27 au 28.03.2027 dure 23 h — le sens inverse", () => {
+    103|     expect(Regel.umstellungsNacht(MONTAG_MAERZ)).toEqual({ stunden: 23…
+       |                  ^
+    104|   });
+    105|   it("une semaine ordinaire ne porte aucune bascule", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js > ABW-X18-DST-01 ② — la pièce qui énonce la règle existe et compte sur de vrais instants > une semaine ordinaire ne porte aucune bascule
+TypeError: Cannot read properties of null (reading 'umstellungsNacht')
+ ❯ src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js:106:18
+    104|   });
+    105|   it("une semaine ordinaire ne porte aucune bascule", () => {
+    106|     expect(Regel.umstellungsNacht(MONTAG_GEWOEHNLICH)).toBeNull();
+       |                  ^
+    107|   });
+    108|   it("une semaine illisible ne fabrique pas une bascule", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js > ABW-X18-DST-01 ② — la pièce qui énonce la règle existe et compte sur de vrais instants > une semaine illisible ne fabrique pas une bascule
+TypeError: Cannot read properties of null (reading 'umstellungsNacht')
+ ❯ src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js:109:18
+    107|   });
+    108|   it("une semaine illisible ne fabrique pas une bascule", () => {
+    109|     expect(Regel.umstellungsNacht(null)).toBeNull();
+       |                  ^
+    110|     expect(Regel.umstellungsNacht("pas une date")).toBeNull();
+    111|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js > ABW-X18-DST-01 ③ — la phrase de règle, rendue > la semaine du 19–25.10.2026 énonce la règle EN TOUTES LETTRES, avec ses 25 h
+TypeError: Cannot read properties of null (reading 'default')
+ ❯ rendu src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js:80:54
+     78| });
+     79|
+     80| const rendu = (montag) => renderToStaticMarkup(h(Vue.default, { montag…
+       |                                                      ^
+     81|
+     82| describe("ABW-X18-DST-01 ① — le fuseau du banc est bien celui que le d…
+ ❯ src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js:116:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js > ABW-X18-DST-01 ③ — la phrase de règle, rendue > fin mars, la MÊME phrase dit 23 h — le nombre est interpolé, il n'est pas dans la clef
+TypeError: Cannot read properties of null (reading 'default')
+ ❯ rendu src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js:80:54
+     78| });
+     79|
+     80| const rendu = (montag) => renderToStaticMarkup(h(Vue.default, { montag…
+       |                                                      ^
+     81|
+     82| describe("ABW-X18-DST-01 ① — le fuseau du banc est bien celui que le d…
+ ❯ src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js:123:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js > ABW-X18-DST-01 ③ — la phrase de règle, rendue > une semaine ordinaire ne dit rien du tout — aucune phrase inventée
+TypeError: Cannot read properties of null (reading 'default')
+ ❯ rendu src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js:80:54
+     78| });
+     79|
+     80| const rendu = (montag) => renderToStaticMarkup(h(Vue.default, { montag…
+       |                                                      ^
+     81|
+     82| describe("ABW-X18-DST-01 ① — le fuseau du banc est bien celui que le d…
+ ❯ src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js:130:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js > ABW-X18-DST-01 ③ — la phrase de règle, rendue > la phrase porte son ancre et la forme sobre des règles de la maison
+TypeError: Cannot read properties of null (reading 'default')
+ ❯ rendu src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js:80:54
+     78| });
+     79|
+     80| const rendu = (montag) => renderToStaticMarkup(h(Vue.default, { montag…
+       |                                                      ^
+     81|
+     82| describe("ABW-X18-DST-01 ① — le fuseau du banc est bien celui que le d…
+ ❯ src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js:133:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js > ABW-X18-DST-01 ④ — /plan la monte vraiment > le bloc `hinweis` du Wochenplan monte la pièce, avec le lundi de la semaine AFFICHÉE
+AssertionError: le bloc `hinweis` monte <ZeitumstellungHinweis …/>: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js:146:107
+    144|     // `toContain` sur 22 000 lignes déverserait le fichier entier dan…
+    145|     // sortie du banc : la preuve se lirait moins bien que le code.
+    146|     expect(bloc.includes("<ZeitumstellungHinweis"), "le bloc `hinweis`…
+       |                                                                                                           ^
+    147|     expect(/montag=\{week\.monday\}/.test(bloc), "il reçoit le lundi d…
+    148|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js > ABW-X18-DST-01 ④ — /plan la monte vraiment > App.jsx importe la pièce de la coque
+AssertionError: src/legacy/App.jsx importe la pièce de la coque: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js:151:80
+    149|   it("App.jsx importe la pièce de la coque", () => {
+    150|     const motif = /import\s+ZeitumstellungHinweis\s+from\s+"\.\.\/modu…
+    151|     expect(motif.test(APP), "src/legacy/App.jsx importe la pièce de la…
+       |                                                                                ^
+    152|   });
+    153|   it("App.jsx garde exactement son nombre de lignes (LAUF 4 cite ce fi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  11 failed | 2 passed (13)
+   Start at  21:27:54
+   Duration  5.04s (transform 3.69s, setup 4.30s, import 136ms, tests 57ms, environment 0ms)
+

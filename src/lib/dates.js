@@ -608,3 +608,46 @@ export function monatsLeiste(monateMitDaten = [], heute = new Date()) {
   const da = [...new Set((monateMitDaten || []).filter(Boolean))];
   return (!jetzt || da.includes(jetzt) ? da : [...da, jetzt]).sort();
 }
+
+// ============================================================
+//  21.10.2026 · DÉCISION DE WILFRID — UNE NUIT DE CHANGEMENT D'HEURE SE
+//  COMPTE EN TEMPS RÉELLEMENT ÉCOULÉ, POUR LE REPOS ET POUR LA PAIE.
+//
+//  « la nuit du 25.10 compte le temps réellement écoulé (la nuit fait 9 h de
+//  présence réelle) ». Ce qui est tranché, c'est la DURÉE ; l'attribution du
+//  JOUR des majorations reste celle du Wortlaut 455 (lohn.js), en jours du
+//  calendrier, et ne bouge pas.
+//
+//  LA MAISON AVAIT DÉJÀ LA BONNE LECTURE, ÉCRITE À UN SEUL ENDROIT :
+//  `ruheVerstoesse` (woche.js, « Ruhezeit-Radar V11 ») pose ses bornes sur de
+//  VRAIS instants et mesure des millisecondes écoulées. Trois jumelles
+//  comptaient encore à l'horloge — `netMinutes` (lohn.js), `arbzgMessung`
+//  (arbzg.js) et `arbzgMap` (planungsAssistent.js) — en additionnant
+//  `jour × 1440 + minutes`. Sur une nuit irrégulière les deux lectures
+//  divergent d'exactement une heure, DANS LES DEUX SENS : en octobre la
+//  lecture horloge paie une heure de moins et crie un faux « <11h Ruhe » ;
+//  en mars elle SE TAIT sur un repos qui n'a réellement duré que dix heures.
+//  Le second sens est le plus coûteux : le radar est muet pendant une
+//  violation réelle.
+//
+//  CE QUE CETTE FONCTION EST. Le repère commun des quatre lectures : les
+//  minutes RÉELLEMENT ÉCOULÉES entre le minuit local de `basis` et l'instant
+//  qui porte, `tage` jours plus loin, l'heure d'horloge `minuten`. Une heure
+//  de poste est une heure D'HORLOGE : elle se POSE sur le jour (`setMinutes`
+//  après minuit), elle ne s'AJOUTE pas au jour en millisecondes — c'est la
+//  leçon déjà écrite dans `ruheVerstoesse` l.1108-1110, et la même ici.
+//
+//  ELLE N'INVENTE RIEN QUAND ELLE NE SAIT PAS. Sans date lisible elle rend
+//  `null`, et chaque appelant retombe alors sur `tage * 1440 + minuten`,
+//  c'est-à-dire sur le comportement d'avant. Une semaine ordinaire rend
+//  exactement le même nombre qu'avant : seule une semaine qui porte un
+//  changement d'heure bouge, et c'est précisément là qu'elle doit bouger.
+// ============================================================
+export function minutenSeitBasis(basis, tage, minuten) {
+  const b = revDate(basis);
+  const t = Number(tage), m = Number(minuten);
+  if (!b || !Number.isFinite(t) || !Number.isFinite(m)) return null;
+  const nullpunkt = new Date(b); nullpunkt.setHours(0, 0, 0, 0);
+  const ziel = new Date(nullpunkt); ziel.setDate(ziel.getDate() + t); ziel.setMinutes(m);
+  return Math.round((ziel.getTime() - nullpunkt.getTime()) / 60000);
+}

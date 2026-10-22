@@ -222,7 +222,11 @@ describe("décision 39 · le gabarit imprime les deux lignes", () => {
     expect(E2(gedruckt.reduce((s, z) => s + z.summe, 0)),
       "ce que le lecteur additionne à la main").toBe(fz.summe);
     expect(fz.summe, "…EST la ligne de Lohnart du mois").toBe(geldLinie(paie.eur));
-    expect(W.nZwei.lohnkosten.stdUndZulagen, "et le Brutto du document est celui de la paie")
+    // 22.10.2026, ordre de Wilfrid : depuis le Stichtag le versé porte AUSSI le
+    // plancher de 8 h (Lohnart 1006) — le document le nomme à part, et imprimé
+    // + plancher reste l'euro versé, au centime.
+    expect(E2(W.nZwei.lohnkosten.stdUndZulagen + (W.nZwei.lohnkosten.mindest || 0)),
+      "et le Brutto du document est celui de la paie")
       .toBe(zeileVon(W.resZwei, W.sdZwei).brutto);
   });
 

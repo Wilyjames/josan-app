@@ -1,0 +1,321 @@
+{
+  "quand": "2026-10-21T10:19:44.993Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "resultats": [
+    {
+      "konto": "p-rolle-master",
+      "ok": true,
+      "grund": "profil ouvert, maison posée",
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/fumee-p-rolle-master/en-tete.png",
+      "texte_releve": "? Hallo 👋 🎓 Tutorial SMART › ▾ Lage Josan-Assistent Entscheidungen GESCHÄFTSFÜHRUNG › ▾ Zahlen-Cockpit Berichte KOORDINATION › ▾ Koordination Alle Aufgaben Ziele Überwachung STEUERUNG › ▾ Cockpit Monat & Statistik Kosten & Erlöse STATISTIK › ▾ Rentabilität je Baustelle Kosten-Zuordnung Kostenmodel",
+      "refus_lu": null,
+      "ecritures_de_chargement": [],
+      "gesteEchoue": false,
+      "abandons_garde": []
+    },
+    {
+      "konto": "p-rolle-chefin",
+      "ok": true,
+      "grund": "profil ouvert, maison posée",
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/fumee-p-rolle-chefin/en-tete.png",
+      "texte_releve": "? Hallo 👋 🎓 Tutorial SMART › ▾ Lage Josan-Assistent Entscheidungen GESCHÄFTSFÜHRUNG › ▾ Zahlen-Cockpit Berichte KOORDINATION › ▾ Koordination Alle Aufgaben Ziele Überwachung STEUERUNG › ▾ Cockpit Monat & Statistik Kosten & Erlöse STATISTIK › ▾ Rentabilität je Baustelle Kosten-Zuordnung Kostenmodel",
+      "refus_lu": null,
+      "ecritures_de_chargement": [
+        {
+          "horodatage": "2026-10-21T10:17:22.614Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:17:22.614Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:17:22.746Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:17:22.772Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:17:22.790Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:17:22.793Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:17:22.798Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:17:22.895Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:17:22.907Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:17:25.354Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/glocke_senden",
+          "statut": 200
+        }
+      ],
+      "gesteEchoue": false,
+      "abandons_garde": []
+    },
+    {
+      "konto": "p-rolle-lohn",
+      "ok": true,
+      "grund": "profil ouvert, maison posée",
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/fumee-p-rolle-lohn/en-tete.png",
+      "texte_releve": "? Hallo 👋 🎓 Tutorial SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik PLANUNG › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff KOMMUNIKATION 14 › ▾ Bestätigungen 14 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgabe",
+      "refus_lu": null,
+      "ecritures_de_chargement": [
+        {
+          "horodatage": "2026-10-21T10:17:28.814Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:17:28.825Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:17:28.825Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:17:28.834Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:17:28.840Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:17:28.848Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:17:28.857Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:17:28.885Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:17:28.888Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        }
+      ],
+      "gesteEchoue": false,
+      "abandons_garde": []
+    },
+    {
+      "konto": "p-rolle-einsatzleiter",
+      "ok": true,
+      "grund": "profil ouvert, maison posée",
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/fumee-p-rolle-einsatzleiter/en-tete.png",
+      "texte_releve": "? Hallo 👋 🎓 Tutorial SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Cockpit Monat & Statistik PLANUNG 21 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Material 1 Material-QR 20 Notation & Stellungnahme KOMMUNIKATION 20 › ▾ WhatsApp Bestätigungen 14 Durchführung Mitteil",
+      "refus_lu": null,
+      "ecritures_de_chargement": [
+        {
+          "horodatage": "2026-10-21T10:17:37.149Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/glocke_senden",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:17:37.338Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/glocke_senden",
+          "statut": 200
+        }
+      ],
+      "gesteEchoue": false,
+      "abandons_garde": []
+    },
+    {
+      "konto": "p-rolle-verwaltung",
+      "ok": true,
+      "grund": "profil ouvert, maison posée",
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/fumee-p-rolle-verwaltung/en-tete.png",
+      "texte_releve": "? Hallo 👋 🎓 Tutorial SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik PLANUNG › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION 11 › ▾ Mitteilungen 1 Anträge 10 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunf",
+      "refus_lu": null,
+      "ecritures_de_chargement": [
+        {
+          "horodatage": "2026-10-21T10:17:58.938Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/glocke_senden",
+          "statut": 200
+        }
+      ],
+      "gesteEchoue": false,
+      "abandons_garde": []
+    },
+    {
+      "konto": "p-rolle-kraftstoff",
+      "ok": true,
+      "grund": "profil ouvert, maison posée",
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/fumee-p-rolle-kraftstoff/en-tete.png",
+      "texte_releve": "? Hallo 👋 🎓 Tutorial SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik PLANUNG 11 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 11 KOMMUNIKATION › ▾ Mitteilungen MEINE AUFGABEN › ▾ Meine Aufgaben FUHRPARK › ▾ Fahrzeugliste Auto ↔ Mitarbeiter Ü",
+      "refus_lu": null,
+      "ecritures_de_chargement": [
+        {
+          "horodatage": "2026-10-21T10:18:21.803Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/glocke_senden",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:18:21.843Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/glocke_senden",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:18:21.928Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/glocke_senden",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:18:21.929Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/glocke_senden",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:18:21.939Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/glocke_senden",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T10:18:21.939Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/glocke_senden",
+          "statut": 200
+        }
+      ],
+      "gesteEchoue": false,
+      "abandons_garde": []
+    },
+    {
+      "konto": "p-rolle-fuhrpark",
+      "ok": true,
+      "grund": "profil ouvert, maison posée",
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/fumee-p-rolle-fuhrpark/en-tete.png",
+      "texte_releve": "? Hallo 👋 🎓 Tutorial SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik PLANUNG › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION 1 › ▾ Mitteilungen 1 MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Fahrgemeinschaft FUHRPARK › ▾ Fahrz",
+      "refus_lu": null,
+      "ecritures_de_chargement": [
+        {
+          "horodatage": "2026-10-21T10:18:45.816Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/glocke_senden",
+          "statut": 200
+        }
+      ],
+      "gesteEchoue": false,
+      "abandons_garde": []
+    },
+    {
+      "konto": "p-rolle-unterkunft",
+      "ok": true,
+      "grund": "profil ouvert, maison posée",
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/fumee-p-rolle-unterkunft/en-tete.png",
+      "texte_releve": "? Hallo 👋 🎓 Tutorial SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik PLANUNG › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION 1 › ▾ Mitteilungen 1 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemein",
+      "refus_lu": null,
+      "ecritures_de_chargement": [],
+      "gesteEchoue": false,
+      "abandons_garde": []
+    },
+    {
+      "konto": "p-rolle-fahrgemeinschaft",
+      "ok": true,
+      "grund": "profil ouvert, maison posée",
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/fumee-p-rolle-fahrgemeinschaft/en-tete.png",
+      "texte_releve": "? Hallo 👋 🎓 Tutorial SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik PLANUNG › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION 1 › ▾ Mitteilungen 1 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemein",
+      "refus_lu": null,
+      "ecritures_de_chargement": [],
+      "gesteEchoue": false,
+      "abandons_garde": []
+    },
+    {
+      "konto": "p-rolle-projektmanager",
+      "ok": false,
+      "cause": "connexion",
+      "grund": "page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "konto": "p-rolle-teamleiter",
+      "ok": false,
+      "cause": "connexion",
+      "grund": "browser.newContext: Target page, context or browser has been closed"
+    },
+    {
+      "konto": "p-rolle-material",
+      "ok": false,
+      "cause": "connexion",
+      "grund": "browser.newContext: Target page, context or browser has been closed"
+    },
+    {
+      "konto": "p-rolle-statistiker",
+      "ok": false,
+      "cause": "connexion",
+      "grund": "browser.newContext: Target page, context or browser has been closed"
+    },
+    {
+      "konto": "p-rolle-lnb",
+      "ok": false,
+      "cause": "connexion",
+      "grund": "browser.newContext: Target page, context or browser has been closed"
+    },
+    {
+      "konto": "p-rolle-qm",
+      "ok": false,
+      "cause": "connexion",
+      "grund": "browser.newContext: Target page, context or browser has been closed"
+    }
+  ]
+}

@@ -232,7 +232,10 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
       for (const n of reihe.filter((x) => x.bereich === "baustelle")) {
         const A = W.monat[n.kopf.monat].rows.find((x) => x.maId === m.id);
         std[m.id][n.kopf.monat] = E2(n.lohnkosten.stdUndZulagen);
-        delta = Math.max(delta, Math.abs(E2(n.lohnkosten.stdUndZulagen - A.brutto)));
+        // 22.10, ordre de Wilfrid (15 h 05) : le plancher 8 h est une ligne
+        // d'argent propre (Lohnart 1006) — le delta se mesure donc avec elle,
+        // le même terme que la clause du banc et que VT-LNS §20 ①.
+        delta = Math.max(delta, Math.abs(E2(n.lohnkosten.stdUndZulagen + (n.lohnkosten.mindest || 0) - A.brutto)));
         dokumente++;
       }
     }

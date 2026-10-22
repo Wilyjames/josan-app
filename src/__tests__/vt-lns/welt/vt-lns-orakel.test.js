@@ -149,6 +149,9 @@ describe("① Lohn · le Lohn de CHANTIER par homme est celui du cahier §8, au 
   });
 
   it("le Brutto complet ajoute les absences PAYÉES — et le Teilzeit n'est pas payé malade (n°64)", () => {
+    // 22.10.2026, ordre de Wilfrid (« il doit par jour travailler 8 heures au
+    // moins ») : l'oracle d'octobre porte depuis le Stichtag le plancher
+    // (Lohnart 1006) — relu dans le moteur, voir la note de l'ORAKEL.
     for (const [id, o] of Object.entries({ nw01: ORAKEL.lohn_brut_je_mitarbeiter.NW01,
       nw02: ORAKEL.lohn_brut_je_mitarbeiter.NW02, nw03: ORAKEL.lohn_brut_je_mitarbeiter.NW03 })) {
       for (const monat of MONATE) expect(zeile(W.monat[monat], id).brutto, `${id} ${monat}`).toBe(o[monat]);
@@ -317,11 +320,16 @@ describe("② Nachweis · les cases du gabarit sont remplies, et le taux FZ se L
     // tombaient juste et laissait les trois autres à leurs BEFUNDE (LNS-002 et
     // LNS-004). Les deux défauts réparés, il n'y a plus de liste à tenir — le
     // critère ① du §20 vaut pour les six, ou il ne vaut pour aucun.
+    // 22.10.2026, ordre de Wilfrid : depuis le Stichtag, le Brutto porte AUSSI
+    // le plancher de 8 h (Lohnart 1006) — et le document le NOMME dans sa
+    // propre ligne (`lohnkosten.mindest`). Le critère ① s'étend : imprimé
+    // (stdUndZulagen + plancher) = versé, toujours pour les six.
     const gleich = [];
     for (const m of DATENSATZ.mitarbeiter) {
       const kette = nachweisKette(m.id);
       for (const monat of MONATE) {
-        if (E2(kette[monat].lohnkosten.stdUndZulagen) === zeile(W.monat[monat], m.id).brutto)
+        const lk = kette[monat].lohnkosten;
+        if (E2(lk.stdUndZulagen + (lk.mindest || 0)) === zeile(W.monat[monat], m.id).brutto)
           gleich.push(`${m.id}|${monat}`);
       }
     }
@@ -483,9 +491,10 @@ describe("BEFUNDE — ce que le monde a mis au jour", () => {
     // La paie lit `rateFor`, qui donne la priorité à `l["400 ATWS B"] = 0` ;
     // le Nachweis compose sur `lohnRec.std` et paie des heures que personne
     // ne verse. Attendu : les deux documents disent le même euro.
+    // (22.10 : + le plancher de 8 h, que le document nomme — critère ① étendu.)
     const kette = nachweisKette("nw03");
     for (const monat of MONATE)
-      expect(E2(kette[monat].lohnkosten.stdUndZulagen), `NW03 ${monat}`)
+      expect(E2(kette[monat].lohnkosten.stdUndZulagen + (kette[monat].lohnkosten.mindest || 0)), `NW03 ${monat}`)
         .toBe(zeile(W.monat[monat], "nw03").brutto);
   });
 
@@ -496,11 +505,14 @@ describe("BEFUNDE — ce que le monde a mis au jour", () => {
     // qui l'a remplacé, et elle vient de l'oracle : ce n'est pas seulement que
     // les deux documents s'accordent, c'est qu'ils s'accordent sur le nombre du
     // cahier.
+    // (22.10 : l'imprimé compte avec son plancher nommé — l'oracle d'octobre
+    // porte le plancher depuis le Stichtag, voir sa note.)
     const kette = nachweisKette("nw03");
     for (const monat of MONATE) {
-      expect(E2(kette[monat].lohnkosten.stdUndZulagen - zeile(W.monat[monat], "nw03").brutto),
+      const lk = kette[monat].lohnkosten;
+      expect(E2(lk.stdUndZulagen + (lk.mindest || 0) - zeile(W.monat[monat], "nw03").brutto),
         `NW03 ${monat} · écart`).toBe(0);
-      expect(E2(kette[monat].lohnkosten.stdUndZulagen), `NW03 ${monat} · oracle`)
+      expect(E2(lk.stdUndZulagen + (lk.mindest || 0)), `NW03 ${monat} · oracle`)
         .toBe(ORAKEL.lohn_brut_je_mitarbeiter.NW03[monat]);
     }
   });
@@ -535,7 +547,9 @@ describe("BEFUNDE — ce que le monde a mis au jour", () => {
   });
 
   it("BEFUND LNS-004 — le Stundenzettel de NW02 en octobre perd un centime", () => {
-    expect(E2(nachweisKette("nw02")["2026-10"].lohnkosten.stdUndZulagen))
+    // (22.10 : + le plancher de 8 h, nommé par le document — critère ① étendu.)
+    const lk = nachweisKette("nw02")["2026-10"].lohnkosten;
+    expect(E2(lk.stdUndZulagen + (lk.mindest || 0)))
       .toBe(zeile(W.monat["2026-10"], "nw02").brutto);
   });
 
@@ -544,8 +558,13 @@ describe("BEFUNDE — ce que le monde a mis au jour", () => {
     // contre 3.367,55 € versés — l'écart naissait d'une ligne de code arrondie
     // sur des heures elles-mêmes déjà arrondies.
     expect(E2(nachweisKette("nw02")["2026-10"].lohnkosten.stdUndZulagen)).toBe(3367.55);
-    expect(zeile(W.monat["2026-10"], "nw02").brutto).toBe(3367.55);
-    expect(E2(nachweisKette("nw02")["2026-10"].lohnkosten.stdUndZulagen))
+    // 22.10, ordre de Wilfrid : depuis le Stichtag le versé porte EN PLUS le
+    // plancher de 8 h (+125,10 pour NW02 en octobre, Lohnart 1006) — le
+    // centime de LNS-004, lui, reste réparé : 3.367,55 € imprimés AVANT plancher.
+    const lkZ = nachweisKette("nw02")["2026-10"].lohnkosten;
+    expect(zeile(W.monat["2026-10"], "nw02").brutto).toBe(E2(3367.55 + (lkZ.mindest || 0)));
+    expect(lkZ.mindest, "le document nomme son plancher").toBe(125.1);
+    expect(E2(lkZ.stdUndZulagen + lkZ.mindest))
       .toBe(ORAKEL.lohn_brut_je_mitarbeiter.NW02["2026-10"]);
   });
 
@@ -574,7 +593,8 @@ describe("BEFUNDE — ce que le monde a mis au jour", () => {
       for (const m of DATENSATZ.mitarbeiter) {
         const n = nachweisKette(m.id)[monat];
         expect(n.lohnkosten.vmaHinweis, `${m.id} ${monat}`).toBe(true);
-        expect(n.lohnkosten.gesamt).toBe(E2(n.lohnkosten.stdUndZulagen));
+        // (22.10 : le Gesamt compte aussi le plancher de 8 h — pas le VMA.)
+        expect(n.lohnkosten.gesamt).toBe(E2(n.lohnkosten.stdUndZulagen + (n.lohnkosten.mindest || 0)));
       }
     }
     // …et ce que la ligne imprime reste la mesure du cahier : 910,00 €.
@@ -624,7 +644,8 @@ describe("BEFUNDE — ce que le monde a mis au jour", () => {
         const n = nachweisKette(m.id, sdA, vmaJeMa[m.id])[monat];
         expect(n.lohnkosten.vmaHinweis, `${m.id} ${monat}`).toBe(false);
         expect(n.lohnkosten.vma).toBe(A.vma);
-        expect(n.lohnkosten.gesamt).toBe(E2(n.lohnkosten.stdUndZulagen + A.vma));
+        // (22.10 : + le plancher de 8 h, nommé par le document.)
+        expect(n.lohnkosten.gesamt).toBe(E2(n.lohnkosten.stdUndZulagen + (n.lohnkosten.mindest || 0) + A.vma));
       }
     }
     // Les deux mois ensemble : les 910,00 € du Befund, versés cette fois.

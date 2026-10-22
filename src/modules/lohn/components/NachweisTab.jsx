@@ -19,15 +19,15 @@ import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.j
 // n°71 : les jours Büro VALIDÉS remontent dans le Nachweis.
 import { bueroRepository } from "../buero.js";
 import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azkMerkKey, azkMerkSchreiben, ohneEigenenSollFuer, istBueroKategorie, nachweisAufteilung } from "../nachweis.js";
-// BEFUND LNS-005 : l'étiquette de la ligne VMA vit à UN endroit — le PDF et
-// cet écran la demandent, ils ne la recopient pas. Elle habite le GABARIT
-// (module pur) et non `nachweisPdf.js`, qui reste chargé à la demande (jsPDF).
+// 22.10, ordre de Wilfrid (23 h) : la porte du réglage manuel de l'AZK.
+import { azkKorrekturRepository, azkKorrekturenFuer, AZK_KORREKTUR_KEY } from "../azk.js";
+// BEFUND LNS-005 : l'étiquette de la ligne VMA vit à UN endroit — le PDF et cet
+// écran la demandent, ils ne la recopient pas (gabarit pur, pas nachweisPdf.js).
 import { vmaLabel } from "../nachweisVorlage.js";
 
 const NACHWEIS_KEY = "state:nachweis"; // { `${maId}|${monat}`: { azkVormonat, autor?, datum?, grund? } }
 const fh = (h) => (h ? (Math.round(h * 100) / 100).toLocaleString("de-DE") : "—");
-// Saldo-Anzeige (Bloc 12) : la valeur 0 s'écrit « 0 », pas « — » — un compte
-// à zéro est une information, pas une absence.
+// Saldo-Anzeige (Bloc 12) : 0 s'écrit « 0 », pas « — » — une information, pas une absence.
 const fs = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
 
 /** `ist` — n°275 : le constat de Durchführung (`state:ist`). Ce document
@@ -50,13 +50,13 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
     queryFn: async () => ({
       antraege: await sGet("state:antraege", []),
       verwaltung: await sGet("state:verwaltung", {}),
-      merk: await sGet(NACHWEIS_KEY, {}),
+      merk: await sGet(NACHWEIS_KEY, {}), azkKorrekturen: await sGet(AZK_KORREKTUR_KEY, []),
       buero: await bueroRepository.liste(),   // n°71 : jour après jour
       // n°143 : le Soll du bureau vient de SES Konditionen, pas du contrat.
       bkonfig: await bueroRepository.konfigListe(),
     }),
   });
-  const quellen = useMemo(() => q.data || { antraege: [], verwaltung: {}, merk: {}, buero: [], bkonfig: {} }, [q.data]);
+  const quellen = useMemo(() => q.data || { antraege: [], verwaltung: {}, merk: {}, buero: [], bkonfig: {}, azkKorrekturen: [] }, [q.data]);
 
   // n°143 — DEUX documents, jamais un mélange. Le moteur ne change pas : on
   // lui donne deux jeux de SOURCES disjoints.
@@ -106,12 +106,10 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
   }, [ma, quellen]);
   const sollAktiv = aktiv === "buero" ? bueroSollMonat : null;
 
-  // Deux chaînes AZK, deux mémoires — sinon le Vormonat saisi pour le chantier
-  // servirait de départ au compte du bureau.
+  // Deux chaînes AZK, deux mémoires — sinon le Vormonat du chantier servirait au bureau.
   const merkKey = ma ? azkMerkKey(ma.id, monat, aktiv) : null;
-  // Wortlaut 47.5 : la chaîne est AUTOMATIQUE — le NEU du mois précédent
-  // nourrit le Vormonat de celui-ci. Une saisie manuelle mémorisée garde
-  // la priorité et arrête la remontée.
+  // Wortlaut 47.5 : la chaîne est AUTOMATIQUE — le NEU du mois précédent nourrit
+  // le Vormonat de celui-ci ; une saisie mémorisée a priorité et arrête la remontée.
   const handWert = merkKey != null && quellen.merk[merkKey] != null
     ? +quellen.merk[merkKey].azkVormonat || 0 : null;
   const autoWert = useMemo(() => {
@@ -127,15 +125,15 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
       return nurBuero ? alle : alle.filter(istBueroKategorie);
     };
     return azkVormonatAuto({ monat, name: ma.name, sd, einsaetze, ist,
-      kategorienVon, merk: quellen.merk || {}, maId: ma.id,
-      bereich: aktiv, sollStunden: sollAktiv });
+      kategorienVon, merk: quellen.merk || {}, maId: ma.id, bereich: aktiv,
+      sollStunden: sollAktiv,
+      azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: aktiv }) });
   }, [ma, monat, sd, einsaetze, ist, quellen, handWert, aktiv, nurBuero, sollAktiv]);
   const azkVormonat = handWert != null ? handWert : (autoWert || 0);
 
   // n°228 : la décision (« poser » ou « champ vidé = la chaîne reprend la
   // main ») vit dans `azkMerkSchreiben` — l'écran ne fait que l'appliquer.
-  // Bloc 12 : une correction manuelle est un MOUVEMENT du journal AZK —
-  // elle porte son auteur, sa date et son motif, et se trace au Verlauf.
+  // Bloc 12 : une correction manuelle est un MOUVEMENT du journal (Verlauf).
   const setVormonat = async (v) => {
     if (!merkKey) return;
     const alt = await sGet(NACHWEIS_KEY, {});
@@ -200,12 +198,12 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
 
   const nBaustelle = useMemo(() => {
     if (!ma || nurBuero) return null;
-    // I1 · update 16 : le Stundenzettel imprime le DECOMPTE du Lohn-Manager
-    // quand il en existe un (clause 222 : « le decompte commande la paie, le
-    // Nachweis, le DATEV et l'export »).
+    // I1 · update 16 : le Stundenzettel imprime le DECOMPTE du Lohn-Manager quand
+    // il en existe un (clause 222 : « le decompte commande la paie, le Nachweis… »).
     return nachweisMonat({ monat, name: ma.name, sd, einsaetze, ist, befund,
-      kategorien: aufteilung.baustelleKategorien, azkVormonat });
-  }, [ma, monat, sd, einsaetze, ist, befund, aufteilung, azkVormonat, nurBuero]);
+      kategorien: aufteilung.baustelleKategorien, azkVormonat,
+      azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: "baustelle" }) });
+  }, [ma, monat, sd, einsaetze, ist, befund, aufteilung, azkVormonat, nurBuero, quellen]);
 
   const nBuero = useMemo(() => {
     if (!ma || !bueroTage.length) return null;
@@ -218,8 +216,9 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
       // n°276 : la question se pose UNE fois, dans `ohneEigenenSollFuer` — le
       // panneau, la chaîne et le journal y lisent tous la même réponse.
       sollStunden: bueroSollMonat,
-      ohneEigenenSoll: ohneEigenenSollFuer("buero", bueroSollMonat) });
-  }, [ma, monat, sd, aufteilung, bueroTage, azkVormonat, bueroSollMonat]);
+      ohneEigenenSoll: ohneEigenenSollFuer("buero", bueroSollMonat),
+      azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: "buero" }) });
+  }, [ma, monat, sd, aufteilung, bueroTage, azkVormonat, bueroSollMonat, quellen]);
 
   const n = aktiv === "buero" ? nBuero : nBaustelle;
   // n°63 : le compte n'a AUCUNE référence — ni contrat, ni Soll propre au
@@ -241,7 +240,8 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
     };
     return azkJournalFuer({ name: ma.name, sd, einsaetze, ist, kategorienVon,
       merk: quellen.merk || {}, maId: ma.id, bisMonat: monat,
-      bereich: aktiv, sollStunden: sollAktiv });
+      bereich: aktiv, sollStunden: sollAktiv,
+      azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: aktiv }) });
   }, [ma, monat, sd, einsaetze, ist, quellen, aktiv, nurBuero, sollAktiv]);
 
   const monate = useMemo(() => {
@@ -535,6 +535,15 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                       </tr>))}
                   </tbody></table></div>}
             </div>
+
+            {/* ---------- 22.10.2026, ordre de Wilfrid (23 h, ses mots) : « le
+                 lohnmanager peut pouvoir einstellen le Azk manuellement ».
+                 Une LIGNE DE CORRECTION motivée, visible, au Verlauf — jamais
+                 d'effacement : la reprise MARQUE la ligne, le solde cesse de
+                 la compter, l'historique reste lisible (porte : lohn/azk.js). */}
+            <AzkKorrekturPanel ma={ma} monat={monat} bereich={aktiv} toast={toast}
+              korrekturen={azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: aktiv })} />
+
             {/* 03.09.2026 (R02 · A13) — UNE ALERTE DOIT DIRE QUOI RÉPARER. Un
                  seul message couvrait DEUX causes sans rapport (« Zeilen/Zähler
                  oder AZK-Kette »), sans un chiffre ni une date, sur un document
@@ -557,6 +566,79 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
           {q.isError && toast ? null : null}
         </div>
       </section>
+    </div>
+  );
+}
+
+/** 22.10 (23 h) — le panneau du réglage manuel de l'AZK. POSER une ligne
+ *  motivée (grund PFLICHT, la porte refuse sans lui), REPRENDRE une ligne
+ *  posée (motivé aussi, par la boîte `frage()` — n°124, jamais un prompt).
+ *  Les refus de la porte (grund, mois clos, droit) remontent au toast en
+ *  toutes lettres ; le solde au-dessus relit le MÊME pli (nachweisMonat). */
+function AzkKorrekturPanel({ ma, monat, bereich, korrekturen, toast }) {
+  const [stunden, setStunden] = useState("");
+  const [grund, setGrund] = useState("");
+  const desMonats = (korrekturen || []).filter((k) => k && k.monat === monat);
+  const neuLaden = () => queryClient.invalidateQueries({ queryKey: ["nachweis"] });
+  const buchen = async () => {
+    try {
+      await azkKorrekturRepository.korrigieren({ maId: ma.id, name: ma.name, monat,
+        bereich, stunden: parseFloat(String(stunden).replace(",", ".")), grund });
+      setStunden(""); setGrund("");
+      toast && toast(tt("AZK-Korrektur gebucht ✓"));
+      neuLaden();
+    } catch (e) { toast && toast(tt(e.message || "Fehler"), "err"); }
+  };
+  const zurueck = async (k) => {
+    try {
+      const { frage } = await import("../../../lib/frage.js");
+      const a = await frage({ titel: tt("AZK-Korrektur zurücknehmen"),
+        text: `${k.monat} · ${fs(k.stunden)} h — ${k.grund}`,
+        eingabe: { label: tt("Grund"), pflicht: true },
+        okLabel: tt("Zurücknehmen") });
+      if (!a || !a.ok) return;
+      await azkKorrekturRepository.zuruecknehmen({ id: k.id, grund: a.text });
+      toast && toast(tt("AZK-Korrektur zurückgenommen ✓"));
+      neuLaden();
+    } catch (e) { toast && toast(tt(e.message || "Fehler"), "err"); }
+  };
+  return (
+    <div className="ln-panel no-print" style={{ marginTop: 12 }}>
+      <div className="ln-panel-t">{tt("AZK-Korrektur (Hand)")}</div>
+      <div className="hint">{tt("Eine Korrektur ist eine EIGENE Zeile des Kontos: mit Grund, Autor und Datum, im Verlauf und im AZK-Journal. Zurücknehmen markiert die Zeile — die Geschichte bleibt lesbar.")}</div>
+      <div className="kf-lt-akt" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
+        <label className="fns">{tt("Stunden (±)")}{" "}
+          <input className="inp w-menge" type="number" step="0.5" value={stunden}
+            onChange={(e) => setStunden(e.target.value)} /></label>
+        <label className="fns" style={{ flex: "1 1 220px" }}>{tt("Grund")}{" "}
+          <input className="inp" style={{ width: "100%" }} value={grund}
+            placeholder={tt("Pflicht — ohne Grund keine Korrektur")}
+            onChange={(e) => setGrund(e.target.value)} /></label>
+        <button className="btn sm" data-anker="lohn-nachweis-azk-korrektur"
+          disabled={!stunden || !String(grund).trim()} onClick={buchen}
+          title={(!stunden || !String(grund).trim()) ? tt("Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht") : ""}>
+          {tt("Korrektur buchen")}</button>
+      </div>
+      {desMonats.length > 0 && <div className="table-scroll" style={{ marginTop: 8 }}>
+        <table className="tbl"><thead><tr>
+          <th>{tt("Datum")}</th><th className="r">{tt("Std.")}</th><th>{tt("Grund")}</th>
+          <th>{tt("Autor")}</th><th>{tt("Status")}</th><th className="no-print" />
+        </tr></thead><tbody>
+          {desMonats.map((k) => (
+            <tr key={k.id} style={k.zurueckgenommen ? { opacity: 0.6 } : undefined}>
+              <td className="tnum">{String(k.ts || "").slice(0, 10)}</td>
+              <td className="r tnum b">{(k.stunden > 0 ? "+" : "")}{fs(k.stunden)}</td>
+              <td className="fns">{k.grund}</td>
+              <td>{k.akteur}</td>
+              <td>{k.zurueckgenommen
+                ? <span className="wchip" title={`${k.zurueckgenommen.akteur} — ${k.zurueckgenommen.grund}`}>{tt("zurückgenommen")}</span>
+                : <span className="wchip blue">{tt("zählt im Saldo")}</span>}</td>
+              <td className="no-print">{!k.zurueckgenommen &&
+                <button className="btn-ghost sm" title={tt("AZK-Korrektur zurücknehmen")}
+                  onClick={() => zurueck(k)}>⎌</button>}</td>
+            </tr>))}
+        </tbody></table>
+      </div>}
     </div>
   );
 }

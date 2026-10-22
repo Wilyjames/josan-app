@@ -1714,3 +1714,52 @@ function mitSchreibFrist(lauf,key){
     },SCHREIB_FRIST_MS);}),
   ]);
 }
+
+// ============================================================
+//  21.10.2026 · X14 — LE MIROIR NE CHANGE PAS DE PROPRIÉTAIRE AVEC LE COMPTE.
+//
+//  ROUTAGE D'O1 (`ABW-X14-ACCOUNT-01`, mesuré à l'écran) : en changeant de
+//  compte sur le même appareil, le miroir du compte précédent restait sur le
+//  disque. `spiegel:` (l.162) et `spiegelstand:` (l.206) ne sont écrits QUE
+//  dans ce fichier, et aucun export ne savait les oublier —
+//  `spiegelAltlastenEntfernen` (l.148) est privée et ne vise que les tranches
+//  `state:eventlog_archiv*`.
+//
+//  POURQUOI L'EFFACEUR EST ICI, ET PAS DANS LA COQUE. Balayer ces préfixes
+//  depuis `AuthGate.jsx` ferait de la coque la TROISIÈME autorité sur un nom
+//  qui n'en veut qu'une : le jour où le préfixe change, le balayage reste sur
+//  l'ancien et n'efface plus rien, EN SILENCE. C'est le défaut dont
+//  `geraete-schluessel.js` l.18-23 est né. L'effaceur appartient à l'écrivain.
+//  `SPIEGELSTAND("")` est donc lu à sa source plutôt que recopié.
+//
+//  CE QU'ELLE NE TOUCHE PAS, ET C'EST LE POINT QUI COÛTE :
+//   · `ausstand:*` — DOCTRINE B, une écriture échouée ne s'oublie pas. Elle
+//     attend le réseau ; l'oublier perdrait la saisie d'un homme sur un
+//     chantier, sans un mot. Le compte change, la file reste.
+//   · les décisions propres à L'APPAREIL (`v2:write_to`, le drapeau
+//     « nur dieses Gerät »…) : elles ne sont pas du miroir d'un compte.
+//
+//  LE BALAYAGE SE FAIT SUR UNE COPIE DES CLEFS. `localStorage.key(i)` lit un
+//  index VIVANT : retirer pendant la boucle décale ce qui suit, et une clef
+//  sur deux survivrait. La leçon est déjà écrite l.151-157, et elle vaut ici.
+//
+//  ⚠ ÉCRITE EN FIN DE FICHIER À DESSEIN. `storage.js` est cité PAR NUMÉRO DE
+//  LIGNE par les artefacts du LAUF 4 (l.160, 235, 319, 329, 1003, 1215…) :
+//  poser cette fonction à côté de `spiegel` aurait décalé seize citations.
+//  Elle appartient à la famille du miroir ; sa place dans le fichier, non.
+//
+//  Elle rend le NOMBRE de clefs retirées — ce qu'elle a fait, pas ce qu'elle
+//  comptait faire. Sans disque elle rend zéro et ne lève pas : un appareil
+//  sans `localStorage` doit pouvoir se déconnecter quand même.
+// ============================================================
+export function spiegelVergessen(){
+  if(typeof localStorage==="undefined")return 0;
+  try{
+    const praefixe=["spiegel:",SPIEGELSTAND("")];
+    const weg=[];
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
+      if(k&&praefixe.some((p)=>k.startsWith(p)))weg.push(k);}
+    for(const k of weg)localStorage.removeItem(k);
+    return weg.length;
+  }catch{return 0;}
+}
