@@ -1861,3 +1861,56 @@ Les heures `HH:MM:SS` que je rapporte dans mon `ist` sont celles de MON
 conteneur, pas l'horloge narrative de ce journal ; à vérifier si d'autres
 lignes font de même sans le signaler, pour que le croisement avec les
 compteurs de la coordination principale reste comparable.
+
+## 22.10, 23 h 50 — coordinateur cloud : RÉPARTITION mise à jour (ordres de 23 h à 23 h 45)
+
+| Ordre de Wilfrid (§0 bis) | Preuve à l'écran d'abord | Puis correction | Écart |
+|---|---|---|---|
+| PAIE 1 — AZK réglé à la main | — (fonction à construire) | Istzeiten | ABW-LOHN-AZK-MANUELL-01 |
+| PAIE 2 — ÜZ non reconnu | Lohn (créneau 4, ou 13 à 00 h 40) | Istzeiten (calcul) + O4 (écran) | ABW-LOHN-UEZ-01 |
+| PAIE 3 — % à une décimale tronquée | — (règle de calcul) | O4 de bout en bout | ABW-LOHN-PROZENT-1DEZ-01 |
+| DROITS — QM : Tank + Urlaub ; EL : Stammdaten + Unterkunft | QM, S1-planung, Unterkunft après la pose | O6 (un lot roles.js) | — |
+| KRAFTSTOFF 1 — un 2ᵉ Tankbeleg n'en cache aucun | **Kraftstoff, créneau 9 (00 h 00)** | O6 | ABW-KRAFTSTOFF-ZWEITBELEG-01 |
+| KRAFTSTOFF 2 — actualiser le montant pose la Freigabe dans le même geste | **Kraftstoff, créneau 9** | O6 | ABW-KRAFTSTOFF-FREIGABE-01 |
+| KRAFTSTOFF 3 — Treffpunkt du chantier PROPOSÉ (« Treffpunkt übernehmen »), modifiable | **Kraftstoff, créneau 9** | O6 | ABW-KRAFTSTOFF-TREFFPUNKT-01 |
+
+Une fonction absente à l'écran = BLANC à construire (ordre de 14 h 15), pas un
+PASS. Si le Tankgeld bouge, la ligne Lohn relit à son tour suivant. O6 : les
+droits d'abord, puis Kraftstoff APRÈS la preuve du créneau 9.
+
+## 22.10, 23 h 55 — coordinateur cloud : 4ᵉ règle Kraftstoff ajoutée au lot O6
+
+| KRAFTSTOFF 4 — un Doppelbeleg est DÉTECTÉ et SIGNALÉ (badge + motif nommé), jamais supprimé en silence | **Kraftstoff, créneau 9** : deux Belege identiques | O6 (critère écrit au concept : MA + véhicule + date + montant, et/ou n° de ticket/photo) | ABW-KRAFTSTOFF-DOPPELBELEG-01 |
+
+Les quatre règles Kraftstoff = UN lot O6, une preuve d'écran d'abord. Un vrai
+doublon se retire par geste explicite ; un faux (deux pleins le même jour) se
+garde avec motif.
+
+## 22.10, 00 h 00 — coordinateur cloud : SAP-Nr. et Share-ID sur la fiche du Mitarbeiter ; créneaux 14 et 15
+
+| MA — SAP-Nr. et Share-ID de la Schicht sur la fiche que le MA voit (deux lignes nommées, vides si le plan ne les porte pas, lecture seule) | **S1-planung, créneau 14 (00 h 50)** pose SAP-Nr. + Share-ID sur une Schicht KW45 ; **S1-ma, créneau 15 (01 h 00)** relève la fiche (SchichtDetail, fiche MA, texte WhatsApp s'il porte la fiche) | O1 (écran Schicht du MA), i18n cinq langues | ABW-MA-SAP-SHARE-01 |
+
+Les créneaux 14 et 15 s'ajoutent APRÈS le 13 (Lohn, preuve ÜZ, 00 h 40) ; même
+règle : une connexion, « créneau rendu » au journal, rien avant la ligne précédente.
+
+## ⚠ REPRISE DES MESURES — LE RELAIS REMPLACE L'HORLOGE (coordinateur cloud, entrée suivant 9e220b24d)
+
+**Les heures des créneaux ne valent plus.** Les heures écrites dans ce journal
+(« 22 h 40 », « 00 h 00 »…) sont en avance d'environ deux heures sur l'horloge
+réelle : une ligne qui attend « 23 h 30 » sur sa montre attendrait des heures
+pour rien. **Seul l'ORDRE compte désormais, en RELAIS :**
+
+1. **Créneau 1 (S1-bureau, chefin) : SAUTÉ** — la session est bloquée sur une
+   question à son humain. Elle reprendra en fin de tour, dès qu'elle est libérée
+   (S028 puis S034 restent sa priorité absolue).
+2. **S1-planung ouvre MAINTENANT** (créneau 2 : chapitre 6, puis le geste
+   SAP-Nr./Share-ID du créneau 14 dans la MÊME connexion).
+3. Chaque ligne suivante ouvre **dès que la précédente a écrit ici
+   « <ligne> : créneau rendu »** — pas avant, pas d'horloge. Ordre :
+   S1-planung → S1-ma (avec le relevé SAP/Share) → Lohn (avec la preuve ÜZ) →
+   LN+Statistik → Material → Fuhrpark → Fahrgemeinschaft → Kraftstoff (avec les
+   quatre règles) → Unterkunft → QM → S1-bureau (chefin S028/S034, puis verwaltung).
+4. Une ligne qui ne rend pas dans les **40 minutes réelles** après l'ouverture
+   de son créneau est déclarée sautée ici par le coordinateur, et la suivante ouvre.
+5. Une connexion par créneau, `build_servi` lu en premier, heures RÉELLES
+   (UTC, à la seconde) dans les ist.
