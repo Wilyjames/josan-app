@@ -10,7 +10,7 @@
     "p-sim5-m04",
     "p-sim5-m05"
   ],
-  "maj_le": "2026-10-22T17:25:38.704218",
+  "maj_le": "2026-10-22T18:31:07.040267",
   "build_servi_a_la_derniere_mesure": "index-DDW1eYaE.js (f7c4044bd) -- retour arriere confirme 16h20, COORDINATION.md fusionne depuis sim5/kampagne",
   "reprise_de_cette_passe": "Reprise a 2026-10-22T~12:40Z (suite de la passe coupee a 08h45Z). Pose : fetch+checkout, npm ci OK, merge --no-edit origin/sim5/kampagne (UN conflit resolu : DEMANDES-MA.jsonl, union ligne a ligne dedoublonnee ; puis un second merge sans conflit). Lu CONSIGNES-SIM5.md en entier (dont §0 bis 14h30 leve du verrou qualifications, 14h45 portee complete) et COORDINATION.md jusqu'a 15h55.",
   "lot_3_s054_rejoue_et_abw_nomme": {
@@ -128,5 +128,112 @@
     "statut": "fusion sim5/kampagne : S1-bureau a croise ma trouvaille (meme blocage cote bureau/chefin, infirme l hypothese specifique-mitarbeiter) puis retire sa propre lecture cause-distincte au profit de la file 20s residuelle deja annoncee -- 6/6 chez elle aussi, avant ET apres le retrait du declencheur.",
     "vrai_correctif_en_cours": "Wilfrid a donne le mot (18h25) : pose du train de nuit (client corrige cpu/signal-fanout, tete 877d188a0) sans redemander, DES QUE la suite est verte sur sim5/repose-nuit. Ordre : deploy:beide -> recreer le declencheur APRES le client -> migration 20261022000500 -> verif compteurs. PAS ENCORE POSE a 18h25 (dernier message lu).",
     "ce_que_ca_implique": "mon build_servi restera index-DDW1eYaE.js (ancien, toujours bloque) jusqu a cette pose. Inutile de retenter avant : ca ne changera rien tant que le CLIENT lui-meme (qui genere le releve periodique) n est pas remplace."
-  }
+  },
+  "CONSIGNE_19H45_COORDINATEUR": {
+    "recue_le": "2026-10-22T19:45:00+02:00 (message direct, relayee depuis COORDINATION.md)",
+    "contenu": "Staging en 503 (profiles/app_state) classe ENVIRONNEMENT ; pose du client CPU corrige ce soir. AUCUNE connexion avant le signal STAGING PRET dans COORDINATION.md.",
+    "trois_taches_sans_navigateur": [
+      "1) classer chaque echec depuis 15h50 en BLOCKED_ENV ou candidat ecart avec preuve",
+      "2) ecrire l ordre exact de reprise de la file des salaries",
+      "3) preparer (script, pas execution) la mesure Schicht/pastille sans reload -- BLANC-O3-FAMILLE-FUHRPARK-01-C2"
+    ]
+  },
+  "CLASSIFICATION_ECHECS_DEPUIS_15H50": [
+    {
+      "quand": "~16h35-16h52 (avant retour arriere 16h20 lu, puis apres)",
+      "geste": "S056-M05 2e tentative (chap11-s056-m05-panne.mjs)",
+      "signature": "echec de connexion a la porte : Dein Konto ist in Ordnung -- nur die Verbindung fehlt + 1 ecriture spontanee POST /auth/v1/token arretee par le garde",
+      "classe": "BLOCKED_ENV",
+      "preuve": "BLANC-S1-MA-chap-balayage-001, ist/demandes-ma.json S056-M05"
+    },
+    {
+      "quand": "16h35:50 et 16h38:16",
+      "geste": "X16-LANG M01 x2 (x16-lang-plan.mjs)",
+      "signature": "timeout navigation onglet Plan 45-46s, build_servi index-DDW1eYaE.js (bon monde post-rollback)",
+      "classe": "BLOCKED_ENV",
+      "preuve": "BLANC-S1-MA-chap-balayage-001"
+    },
+    {
+      "quand": "16h52 et 17h02",
+      "geste": "wortlaut-32-525-554-balayage.mjs x2 (M01, 4 onglets : heute/plan/profil/stunden)",
+      "signature": "timeout navigation 45s sur les 4 onglets, les 2 fois",
+      "classe": "BLOCKED_ENV",
+      "preuve": "BLANC-S1-MA-chap-balayage-002, ist/demandes-ma.json WORTLAUT-32/525/554"
+    },
+    {
+      "quand": "16h59",
+      "geste": "x142-cloche.mjs (M01)",
+      "signature": "bootstrap APPARENT sans timeout (lecture build_servi/htmlLang reussie) mais c etait une FAUSSE lecture -- le script ne verifiait pas que l app avait fini de charger (voir diagnostic 17h25 qui corrige ce point)",
+      "classe": "BLOCKED_ENV (mesure non concluante, pas un succes reel)",
+      "preuve": "evidence/X142-journal/"
+    },
+    {
+      "quand": "17h17-17h21",
+      "geste": "wortlaut-32-525-554-balayage.mjs (M01, apres l annonce staging retabli/trigger retire)",
+      "signature": "timeout navigation 45s sur les 4 onglets, identique a avant le retrait du declencheur",
+      "classe": "BLOCKED_ENV",
+      "preuve": "BLANC-S1-MA-chap-balayage-002 (confirme persistant)"
+    },
+    {
+      "quand": "17h25",
+      "geste": "_diag-ecran-bloque-ma.mjs (M01) -- diagnostic precis, capture directe du texte toutes les 5s/30s",
+      "signature": "ecran figure en PERMANENCE sur JOSAN/COCKPIT/WIRD GELADEN, 0 onglet rendu a aucun moment (5s a 30s)",
+      "classe": "BLOCKED_ENV (le plus net : ce n est pas un clic d onglet qui bloque, c est le chargement initial qui ne finit jamais)",
+      "preuve": "BLANC-S1-MA-chap-balayage-003"
+    },
+    {
+      "quand": "19h45 (annonce coordinateur)",
+      "geste": "(aucun, constat officiel)",
+      "signature": "staging en 503 sur profiles/app_state, classe environnement par la coordination elle-meme",
+      "classe": "BLOCKED_ENV (confirme par la coordination)",
+      "preuve": "message direct du coordinateur cloud"
+    }
+  ],
+  "RESUME_CLASSIFICATION": "Les 9 tentatives de navigation MA de cette passe (15h50-19h45) sont TOUTES BLOCKED_ENV, AUCUNE candidate d ecart produit -- le produit n a jamais eu la moindre fenetre pour s afficher. Aucun ecart invente. Signature stable et croissante en precision : timeout de clic (001/002) -> echec de porte (001) -> chargement initial jamais termine, confirme par capture directe (003) -> 503 officiel (annonce 19h45).",
+  "ORDRE_EXACT_DE_REPRISE_APRES_STAGING_PRET": [
+    {
+      "etape": 1,
+      "quoi": "Verifier build_servi AVANT tout geste (consigne explicite : si different de ce qui precede, s arreter et relire). Un seul geste leger (bootstrap + lecture body, type _diag-ecran-bloque-ma.mjs) sur p-sim5-m01 pour confirmer le chargement COMPLET (tabs rendus) avant de lancer quoi que ce soit d autre."
+    },
+    {
+      "etape": 2,
+      "quoi": "S073 si jouable (priorite de la queue DEMANDES-MA.jsonl), sinon directement S054 deja joue -- verifier juste que le resume S1-MA.json est a jour (deja le cas)."
+    },
+    {
+      "etape": 3,
+      "quoi": "S038-M03 autoservice (chap8-s038-m03-autoservice.mjs) -- deja ecrit, jamais execute avec succes. Preuve attendue : refus par la garde \"ein Tag zaehlt jamais deux fois\" (logic.js:612), pas la Rueckfrage de chevauchement."
+    },
+    {
+      "etape": 4,
+      "quoi": "S056-M05 (chap11-s056-m05-panne.mjs) -- deja ecrit. Preuve : toast + Verlauf apres reload."
+    },
+    {
+      "etape": 5,
+      "quoi": "Les 12 PRET_A_JOUER Material (S070-M01..M05 via chap14-s070-uebergabe-annehmen.mjs, S071-M01..M05 via chap14-s071-ruecknahme.mjs, S068.P03). AVANT de jouer : revalider que M01 a bien 3 unites visibles (la discordance notee avant 15h40 doit etre revalidee en premier -- si elle persiste, c est un candidat ecart, pas un blanc)."
+    },
+    {
+      "etape": 6,
+      "quoi": "Les 5 X16-LANG (x16-lang-plan.mjs, M01..M05) -- deja ecrit, jamais mesure proprement (toutes les tentatives M01 ont echoue)."
+    },
+    {
+      "etape": 7,
+      "quoi": "BLANC-O3-FAMILLE-FUHRPARK-01-C2 (blanc-o3-fuhrpark-c2-schicht-badge.mjs, NOUVEAU, pret) -- a jouer sur le premier compte qui a une Schicht encore offen (verifier M01..M05 dans l ordre)."
+    },
+    {
+      "etape": 8,
+      "quoi": "Les 3 clauses Wortlaut 32/525/554 (wortlaut-32-525-554-balayage.mjs, deja ecrit et CORRIGE) sur M01..M05 -- analyse au code deja faite (32=garde voulue, 525/554=dette probable), reste la confirmation ecran."
+    },
+    {
+      "etape": 9,
+      "quoi": "Balayage complet x5 (balayage-s1ma-ecrans.mjs) pour M02-M05 (M01 deja fait avant l incident)."
+    },
+    {
+      "etape": 10,
+      "quoi": "S141 -- AMBIGUITE NON LEVEE (voir lot_13) : pas de mecanisme menu/recherche/lien generique trouve cote MA (GlobalSearch.jsx est Dispo-only, confirme par lecture de code). A clarifier avec S5 avant d ecrire le script, ou jouer un sous-ensemble plus etroit si la clarification n arrive pas."
+    },
+    {
+      "etape": "transverse",
+      "quoi": "Chaque etape : screen proof (screenshot + JSON), network record si ecriture, reload+relecture si persistance a prouver, push apres chaque lot (pas tout a la fin)."
+    }
+  ]
 }
