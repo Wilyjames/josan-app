@@ -1,0 +1,52 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/lib/__tests__/sim5-essai-cloud-telhref-klammer.test.js (3 tests | 2 failed) 20ms
+     × ① les cinq ecritures du MEME numero donnent le MEME lien tel: 12ms
+     × ② aucune ne tombe sur le numero LOCAL que la note S068 interdit 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/__tests__/sim5-essai-cloud-telhref-klammer.test.js > SIM5 essai cloud · un signe devant le « + » ne mange plus l'indicatif > ① les cinq ecritures du MEME numero donnent le MEME lien tel:
+AssertionError: expected [ 'tel:+491711234567', …(1) ] to deeply equal [ 'tel:+491711234567' ]
+
+- Expected
++ Received
+
+  [
+    "tel:+491711234567",
++   "tel:491711234567",
+  ]
+
+ ❯ src/lib/__tests__/sim5-essai-cloud-telhref-klammer.test.js:42:24
+     40|   it("① les cinq ecritures du MEME numero donnent le MEME lien tel:", …
+     41|     const liens = new Set(ECRITURES.map(telHref));
+     42|     expect([...liens]).toEqual(["tel:+491711234567"]);
+       |                        ^
+     43|   });
+     44|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/__tests__/sim5-essai-cloud-telhref-klammer.test.js > SIM5 essai cloud · un signe devant le « + » ne mange plus l'indicatif > ② aucune ne tombe sur le numero LOCAL que la note S068 interdit
+AssertionError: "(+49) 171 1234567": expected 'tel:491711234567' to contain '+49'
+
+Expected: "+49"
+Received: "tel:491711234567"
+
+ ❯ src/lib/__tests__/sim5-essai-cloud-telhref-klammer.test.js:47:45
+     45|   it("② aucune ne tombe sur le numero LOCAL que la note S068 interdit"…
+     46|     for (const e of ECRITURES) {
+     47|       expect(telHref(e), JSON.stringify(e)).toContain("+49");
+       |                                             ^
+     48|       expect(telHref(e), JSON.stringify(e)).not.toBe("tel:491711234567…
+     49|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  13:40:37
+   Duration  5.70s (transform 4.19s, setup 5.28s, import 132ms, tests 20ms, environment 0ms)
+

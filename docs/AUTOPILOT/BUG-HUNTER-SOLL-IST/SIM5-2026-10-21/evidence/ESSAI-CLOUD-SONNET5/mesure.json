@@ -1,0 +1,50 @@
+{
+  "id": "ESSAI-CLOUD-SONNET5",
+  "compte": "p-rolle-qm",
+  "monde": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "horodatage_berlin": "22.10.2026, 13:37:36",
+  "build_servi": "index-DDW1eYaE.js",
+  "chromium": {
+    "executablePath": "/opt/pw-browsers/chromium-1194/chrome-linux/chrome",
+    "voie": "resoudreCheminChromium (lot K9)",
+    "version": "141.0.7390.37"
+  },
+  "porte": {
+    "lebt": true,
+    "grund": "contexte ouvert par la porte de la maison (porte.mjs#connecter)"
+  },
+  "garde": {
+    "posee": true,
+    "grund": "gardeJeuPoser a rendu true sur ce contexte (sinon ouvrirCompte leve)"
+  },
+  "ecran_atterrissage": "/",
+  "ecran_lu": {
+    "nav": {
+      "ok": true,
+      "grund": "écran /qmcockpit"
+    },
+    "adresse": "/qmcockpit",
+    "ancre_qmcockpit_tor_presente": true,
+    "menu_qmcockpit_visible": true,
+    "menu_qmcockpit_libelle": "QM-Übersicht",
+    "texte_ecran": "QM-Übersichtⓘ 13 offen 8 nicht gemessen 1 Vor der Baustelle 1 Was noch vermeidbar ist: Qualifikationen zum geplanten Tag, Unterweisung, Sicherungsplan, Material, freigegebene Vorlage. 🕒 Schicht nicht bestätigt 14 Öffnen Einsatzbereitschaft 1 2 Auf der Baustelle 1 Was sich nur vor Ort feststellen lässt und sich nachher nicht rekonstruieren lässt: Kontrolle, Feststellung, Abweichung. 📦 Material nicht bereit VT2609-B04 Saarbrücken Öffnen Einsatzbereitschaft 1 3 Nach der Baustelle 11 Was vor einem Dritten bestehen muss: Leistungsnachweis, Unterschrift, Wirksamkeit, Nachweis-Paket, Bericht. 📥 Leistungsnachweis ohne Zuordnung Öffnen Audits und Wirksamkeit 11 Einsatzbereitschaft 2 2 Nächste Schi",
+    "longueur_texte_ecran": 3763,
+    "sections": 3,
+    "build_servi_relu": "index-DDW1eYaE.js"
+  },
+  "capture": {
+    "fichier": "evidence/ESSAI-CLOUD-SONNET5/qmcockpit.png",
+    "cible": "[data-anker=\"qmcockpit.tor\"]"
+  },
+  "abandons_garde": [],
+  "deconnexion": {
+    "geste": "bouton Abmelden clique",
+    "apres": {
+      "formulaire": 1,
+      "adresse": "/qmcockpit"
+    },
+    "propre": true
+  },
+  "etat_local_efface": true,
+  "erreur": null
+}

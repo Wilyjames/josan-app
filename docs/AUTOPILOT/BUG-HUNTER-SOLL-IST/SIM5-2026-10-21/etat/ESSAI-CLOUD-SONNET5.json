@@ -1,0 +1,140 @@
+{
+  "ligne": "ESSAI-CLOUD-SONNET5",
+  "role": "agent cloud d'essai — prouver que l'Umgebung cloud porte la mesure au navigateur ET la correction, avant que la coordination y lance le maximum d'agents",
+  "branche": "sim5/essai-cloud-sonnet5",
+  "base": "origin/sim5/kampagne = 91326e507",
+  "environnement": "Josan LAUF 4 Écran (anthropic_cloud, env_014AbhuA6wo3ivVRXxid2Dot)",
+  "ecrit_le_berlin": "22.10.2026, 13:45",
+  "compte_prete": "p-rolle-qm (train QM, bloqué sur S028) — RENDU : déconnecté par le geste de l'app, état local effacé",
+
+  "VERDICT_GLOBAL": "PRÊT POUR LE MAXIMUM — sous deux réserves nommées, ni l'une ni l'autre bloquante",
+  "verdict_en_une_phrase": "Tout ce que la mesure et la correction exigent est présent et prouvé de bout en bout : réseau, secret, porte, Chromium, écran lu, test rouge puis vert, commit, push. Deux gestes de pose à mettre dans chaque brief cloud (.env absent, Chromium par le résolveur), et un fait de modèle à vérifier par la coordination.",
+
+  "reserves": [
+    {
+      "id": "RESERVE-ENV-01",
+      "gravite": "bloquante si elle n'est pas dite, triviale si elle l'est",
+      "quoi": ".env est ABSENT du conteneur cloud, et il le sera pour TOUS les agents (il est gitignoré, .gitignore:16-17, donc il n'arrive jamais par le clone).",
+      "consequence_exacte": "garde-reseau.mjs#supabaseHosts() le lit et LÈVE sans lui ; comptes.mjs#ouvrirCompte() appelle supabaseHosts() ligne 98 et lève donc aussi. Sans ce fichier, AUCUNE mesure au navigateur ne démarre, et `node scripts/sim5/garde-reseau.mjs` rend EXIT=2.",
+      "remede_sans_secret": "écrire un .env local non suivi avec les deux SEULS noms d'hôtes dont la garde a besoin, repris du dépôt (scripts/deploy-guard.mjs:30-31) : VITE_SUPABASE_URL_STAGING=\"https://sbiwnyrmfroabvnbjslj.supabase.co\" et VITE_SUPABASE_URL_PRODUKTION=\"https://uvtruhrykxkvjutbzkup.supabase.co\". AUCUNE clé n'est nécessaire : le navigateur charge le bundle déjà déployé, qui porte les siennes.",
+      "fait_ici": "oui — la garde fonctionne et la mesure a eu lieu",
+      "recommandation": "le poser dans les réglages de l'environnement cloud ; à défaut, mettre les deux lignes dans le brief de chaque agent"
+    },
+    {
+      "id": "RESERVE-ENV-02",
+      "gravite": "non bloquante — le dépôt la traite déjà seul",
+      "quoi": "`chromium.launch()` SANS option échoue dans ce conteneur : Playwright 1.64 attend la révision Chromium 1248, seule la 1194 est posée sous /opt/pw-browsers.",
+      "remede": "resoudreCheminChromium() (scripts/v10/lauf4/ecran/chromium-resoudre.mjs, lot K9) trouve le binaire et le lancement réussit. comptes.mjs:160-161 l'utilise DÉJÀ : les scripts de la campagne partent tels quels, sans rien changer.",
+      "interdit": "ne PAS lancer `npx playwright install chromium` : le téléchargement est redirigé vers storage.googleapis.com, refusé par le proxy réseau de l'environnement. Un agent qui s'y acharne perd son temps.",
+      "recommandation": "un agent qui écrit son propre script Playwright DOIT passer par resoudreCheminChromium() ; le dire dans le brief"
+    },
+    {
+      "id": "RESERVE-COORD-01",
+      "gravite": "pas un défaut d'environnement — un fait que la coordination doit connaître",
+      "quoi": "Cette session est configurée `claude-sonnet-5` (configured_model) mais elle est SERVIE par `claude-opus-5` (session_context.model ET external_metadata.last_served_model), avec `user_switched_model: claude-opus-5`.",
+      "consequence": "la preuve de mesure et la preuve de modification ci-dessous ont été produites par Opus 5, pas par Sonnet 5. La comptabilité « sonnet-5 pour les mesures, opus-5 pour la correction » du journal de 13 h 05 ne vaut donc pas pour cet essai.",
+      "ce_que_cela_ne_change_pas": "le verdict sur l'Umgebung : réseau, secret, Chromium, porte et bancs ne dépendent pas du modèle. Ce qui n'est PAS prouvé ici, c'est qu'un Sonnet 5 fasse le même parcours.",
+      "recommandation": "vérifier le modèle servi de chaque agent cloud par get_session (configured_model ≠ session_context.model est possible et silencieux), pas seulement le modèle demandé à la création"
+    }
+  ],
+
+  "items": [
+    {
+      "item": "1. BRANCHE",
+      "verdict": "PRÊT",
+      "preuve": "git fetch origin && git checkout -b sim5/essai-cloud-sonnet5 origin/sim5/kampagne → HEAD = 91326e507, arbre propre (git status vide).",
+      "a_savoir": "le fetch + checkout initial a pris environ 10 minutes dans ce conteneur (dépôt lourd, plusieurs centaines de branches distantes). À compter dans le temps de pose de chaque agent cloud : ce n'est pas un blocage, c'est une attente."
+    },
+    {
+      "item": "2. npm ci (jamais une mise à jour de dépendance)",
+      "verdict": "PRÊT — et meilleur que ce que les consignes redoutaient",
+      "preuve": "EXIT=0. `xlsx` 0.20.3 est INSTALLÉ : le tarball cdn.sheetjs.com n'est PAS refusé par le réseau de cet environnement.",
+      "consequence": "le BLOQUÉ-RÉSEAU prévu par CONSIGNES-SIM5.md §1 n'a PAS lieu ici. La douzaine de fichiers de tests qui dépendent de xlsx tournera. Aucune dépendance n'a été ajoutée ni mise à jour."
+    },
+    {
+      "item": "3. RÉSEAU — staging joignable",
+      "verdict": "PRÊT",
+      "preuve": "GET https://josan-app-staging.josan-cockpit.workers.dev/ → http=200 en 0,60 s, 6032 octets. L'index sert /assets/index-DDW1eYaE.js. Supabase du staging (sbiwnyrmfroabvnbjslj.supabase.co) répond 401 sans apikey — l'hôte est bien là et parle.",
+      "concordance": "index-DDW1eYaE.js = f7c4044bd, exactement ce que COORDINATION.md note à 13 h 05 (« la pose CPU n'a PAS eu lieu »). Le cloud voit le même monde que le local."
+    },
+    {
+      "item": "4. RÉSEAU — production bloquée par la garde du dépôt",
+      "verdict": "PRÊT — preuve faite, et la production n'a reçu AUCUNE requête",
+      "preuve": "`node scripts/sim5/garde-reseau.mjs` → EXIT=0 ; « garde du jeu réel (sans navigateur) : 163 passée(s), 46 bloquée(s) sur 209 adresse(s) construites par l'app » ; « requête volontaire vers la production : BLOQUÉE (preuve faite) » ; josan-cockpit.de est rendu avec le motif « MONDE INTERDIT : josan-cockpit.de est la PRODUCTION — aucune écriture de test n'y va jamais ».",
+      "methode": "la requête volontaire de garde-reseau.mjs est JUGÉE par darfDurchJeu(), fonction pure : rien ne part sur le réseau. Je n'ai à aucun moment adressé la production, ni par curl ni par le navigateur — un essai qui l'adresserait pour « voir si ça bloque » serait précisément le geste que §3 interdit.",
+      "garde_posee_au_navigateur": "gardeJeuPoser a rendu true sur le contexte de mesure, et mon geste n'a enregistré AUCUN abandon (abandons_garde: []) : rien de légitime n'a été bloqué à tort pendant la lecture d'écran."
+    },
+    {
+      "item": "5. SECRET JOSAN_V10_KAMPAGNE_PASSWORT",
+      "verdict": "PRÊT",
+      "preuve": "PRÉSENT et non vide. Jamais affiché, jamais écrit dans un fichier, jamais passé en argument de ligne de commande, jamais dans un page.evaluate.",
+      "pourquoi_la_porte_marche_sans_DPAPI": "geheimnisLesen() (scripts/v10/oeil/vt2609-profile.mjs:72-73) essaie la variable d'environnement D'ABORD, avant le coffre DPAPI, précisément pour un poste non-Windows. Rien à adapter pour le cloud."
+    },
+    {
+      "item": "6. LA PORTE DE CONNEXION (porte.mjs + comptes.mjs)",
+      "verdict": "PRÊT — lue, puis éprouvée pour de vrai",
+      "preuve": "connexion réussie avec p-rolle-qm : « état écrit », puis contexte ouvert avec la garde du jeu réel posée.",
+      "les_deux_defauts_du_harnais_sont_bien_fondus": "comptes.mjs:126 porte son `goto` (le défaut n°1 du §10) et porte.mjs:170-178 attend bien jusqu'à 45 s sans conclure sur un formulaire muet (le défaut n°2). Les deux correctifs de sim5/kampagne sont dans ma base : aucune des deux causes d'échec du 21.10 ne se rejoue ici.",
+      "monde": "mondeDuCompte('p-rolle-qm') = 'disposition' — l'onglet est bien basculé avant de soumettre."
+    },
+    {
+      "item": "7. CHROMIUM HEADLESS",
+      "verdict": "PRÊT par le résolveur du dépôt / BLOQUÉ par le chemin par défaut — voir RESERVE-ENV-02",
+      "preuve_echec": "chromium.launch({headless:true}) sans executablePath → « browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell ».",
+      "preuve_succes": "avec resoudreCheminChromium() → /opt/pw-browsers/chromium-1194/chrome-linux/chrome, Chromium 141.0.7390.37 lancé headless, page rendue et relue, puis la mesure réelle jouée dessus de bout en bout."
+    },
+    {
+      "item": "8. PREUVE DE MESURE (écran du périmètre QM, build_servi lu SUR LA PAGE)",
+      "verdict": "PRÊT — faite",
+      "compte": "p-rolle-qm, par la porte de la maison SEULEMENT (aucun secret manipulé à la main)",
+      "ecran": "/qmcockpit — la QM-Übersicht, chapitre 22 (02-SOLL-144-ETAPES.json#appendix_menu_routes[60], step_range 108-111). roles.js:540 la donne au profil qm ; son atterrissage reste postfach (roles.js:648), et c'est bien sur « / » que la session a ouvert avant de naviguer.",
+      "ecran_rendu": "ancre data-anker=\"qmcockpit.tor\" présente (App.jsx:5731), 3763 caractères de contenu réel du staging, menu « QM-Übersicht » visible. Ce n'est pas un « Wird geladen » ni une page vide : les six salles sont peintes avec leurs compteurs (13 offen, 8 nicht gemessen), et des objets réels du staging (VT2609-B04 Saarbrücken, VT2609-B05 Darmstadt).",
+      "build_servi": "index-DDW1eYaE.js — lu DEUX fois sur la page (à l'ouverture et après navigation), jamais d'après une heure annoncée. Concorde avec le staging servi.",
+      "capture": "evidence/ESSAI-CLOUD-SONNET5/qmcockpit.png — l'ÉLÉMENT de l'écran seulement. Relue par moi : aucune personne n'y figure (ni les cinq salariés du jeu, ni une fiche réelle du staging) ; seulement des codes de chantier et des compteurs. §7 respecté.",
+      "releve_complet": "evidence/ESSAI-CLOUD-SONNET5/mesure.json",
+      "instrument": "scripts/sim5/_essai-cloud.mjs — rejouable par la coordination",
+      "ecriture": "AUCUNE. Lecture seule, aucun geste du scénario joué, aucune des 144 étapes touchée.",
+      "deconnexion": "bouton « Abmelden » de l'application cliqué ; le formulaire de connexion est revenu (1 champ mot de passe) ; puis l'état de session local (qui porte un jeton) a été EFFACÉ. Le compte prêté est rendu : aucune session p-rolle-qm ne reste ouverte derrière moi."
+    },
+    {
+      "item": "9. PREUVE DE MODIFICATION (rouge → vert → commit → push)",
+      "verdict": "PRÊT — faite",
+      "fait_choisi": "un petit fait vérifiable, PAS un écart SIM5 : src/lib/kontakt.js#telHref perdait encore l'indicatif pays dès qu'un signe précédait le « + » — « (+49) 171 1234567 » rendait « tel:491711234567 », le numéro LOCAL que sa propre note S068 interdit.",
+      "rouge": "evidence/ESSAI-CLOUD-SONNET5/fix/rouge.txt — 2 échecs sur 3, pour la bonne raison (expected 'tel:491711234567' to contain '+49')",
+      "vert": "evidence/ESSAI-CLOUD-SONNET5/fix/vert.txt — 3/3",
+      "voisins": "evidence/ESSAI-CLOUD-SONNET5/fix/voisins.txt — 7 fichiers, 100 tests, 100 verts (S068-4, S068-5, S064-7, n167, kontakt, ln/management, le banc neuf). Aucun ancien vert perdu.",
+      "correctif": "une ligne : les deux replace échangés, le « + » jugé parmi les signes gardés. src/lib/kontakt.js, 37 lignes AVANT comme APRÈS — la citation docs/AUTOPILOT/VT2609/LAUF-4/HERITAGE-LAUF-4.json:19836 « src/lib/kontakt.js:27 » porte toujours export function mailHref. REMPLACER JAMAIS INSÉRER respecté.",
+      "rapport": "fix/ESSAI-CLOUD-SONNET5-TELHREF.md",
+      "gate_sweep": "aucun — kontakt.js ne porte aucune porte torWache et n'est nommé par aucun contrôle du Gate Sweep. La suite complète n'est pas jouée : c'est la coordination qui la joue (§10)."
+    },
+    {
+      "item": "10. CANAL DE RETOUR VERS LA COORDINATION",
+      "verdict": "BLOQUÉ — et c'est à savoir avant de lancer le maximum",
+      "preuve": "la coordination m'a écrit en cours de travail et ma réponse a été refusée : « auth: this cloud session cannot message other sessions yet — its credential is accepted for its own work but not for delivering to another session ». Le cloud REÇOIT les messages mais ne peut pas RÉPONDRE.",
+      "consequence": "un agent cloud ne peut rien rendre autrement que par git. COORDINATION.md le pressentait (« Pas de notification automatique a la fin d'une session cloud ») : c'est confirmé, et c'est plus fort que prévu — même une réponse sollicitée ne passe pas.",
+      "recommandation": "la coordination doit LIRE les branches (etat/<ligne>.json, ist/, ROUTAGE.jsonl) pour savoir où en est un agent cloud. Prévoir que chaque agent cloud pousse tôt et souvent, pas seulement à la fin : un agent qui meurt sans pousser n'a rien rendu."
+    }
+  ],
+
+  "interdits_respectes": {
+    "production": "jamais adressée, ni en données ni en déploiement ; la garde la classe MONDE INTERDIT et la preuve du blocage est un jugement pur, pas une requête",
+    "page_clock": "jamais ; aucune horloge truquée ; TZ=Europe/Berlin exporté dans chaque commande qui date quelque chose (le conteneur tourne de toute façon déjà en CEST, vérifié)",
+    "scripts_v10": "aucun script de scripts/v10/* lancé en CLI, ni avec --help ni avec une option inconnue. scripts/v10 n'a été utilisé que par IMPORT de fonctions, comme le harnais SIM5 le fait lui-même.",
+    "dependances": "aucune ajoutée, aucune mise à jour ; npm ci a suivi le lockfile",
+    "port_4173": "jamais ouvert ; aucun serveur local lancé — la mesure se fait sur le staging EN LIGNE",
+    "remplacer_jamais_inserer": "respecté sur src/lib/kontakt.js (cité par LAUF-4 ligne 27) ; App.jsx n'a pas été touché",
+    "toasts": "aucun toast lu dans cet essai ; si un agent en lit, c'est sur [data-testid=\"toast\"] uniquement",
+    "comptes": "seul p-rolle-qm, le compte PRÊTÉ, a été ouvert. Aucun autre compte, pas même une seconde, pas même pour vérifier."
+  },
+
+  "ce_qui_n_est_PAS_prouve": [
+    "qu'un Sonnet 5 fasse ce parcours — cette session a été servie par Opus 5 (voir RESERVE-COORD-01)",
+    "l'ÉCRITURE dans le monde du jeu : cet essai est en lecture seule. La garde laisse passer les écritures vers le Supabase du staging par construction (darfDurchJeu, règle 3, « toutes méthodes »), mais aucune écriture réelle n'a été tentée.",
+    "le comportement à PLUSIEURS agents cloud en parallèle : la règle de la coordination du 22.10 à 12 h 20 (« plus de vague de navigateurs lancée d'un coup ; les lignes démarrent leurs navigateurs l'une après l'autre ») n'a pas été éprouvée ici, et la saturation du staging mesurée ce matin-là reste le vrai risque du « maximum ».",
+    "la suite complète de tests : non jouée, c'est la coordination qui la joue (§10)."
+  ],
+
+  "recommandation_a_la_coordination": "LANCER. Mettre dans le brief de chaque agent cloud, dans cet ordre : (1) les deux lignes de .env ; (2) resoudreCheminChromium() obligatoire pour tout lancement Playwright, et interdiction de `npx playwright install` ; (3) pousser tôt et souvent, le cloud ne sait pas répondre autrement ; (4) démarrer les navigateurs l'un après l'autre, jamais en vague ; (5) compter ~10 min de pose pour le checkout. Et vérifier le modèle SERVI de chaque session, pas seulement le modèle demandé.",
+
+  "prochaine_action_exacte": "Aucune pour cette ligne : l'essai est terminé, le compte p-rolle-qm est rendu à S2, la branche est poussée. La coordination lit ce fichier sur sim5/essai-cloud-sonnet5 et décide du lancement."
+}
