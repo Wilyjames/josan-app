@@ -21,14 +21,14 @@ export function useFuhrpark() {
   const daten = q.data || { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [], versicherungen: [] };
 
   return useMemo(() => {
-    const refresh = () => {
-      queryClient.invalidateQueries({ queryKey: ["fuhrpark"] });
-      queryClient.invalidateQueries({ queryKey: ["kraftstoff"] });
-      queryClient.invalidateQueries({ queryKey: ["statistik"] });
-    };
+    // SIM5 ABW-FUHRPARK-01 — LA RELECTURE EST ATTENDUE : l ecran se repeint au
+    // RETOUR de l action ; un refus de relecture ne fait pas echouer l ecriture.
+    const refresh = () => Promise.all([["fuhrpark"], ["kraftstoff"], ["statistik"]]
+      .map((queryKey) => queryClient.invalidateQueries({ queryKey })))
+      .then(() => {}, (e) => console.warn("[fuhrpark] Auffrischung", e));
     const aktion = (fn) => async (args) => {
       const r = await fn(args);
-      refresh();
+      await refresh();
       return r;
     };
     return {
@@ -89,7 +89,7 @@ export function useFuhrpark() {
       // pas le droit celui qui l'a. Les quatre arguments passent désormais.
       protokollWiderrufen: async (id, grund, wer, opt) => {
         const r = await fuhrparkRepository.protokollWiderrufen(id, grund, wer, opt);
-        refresh();
+        await refresh();
         return r;
       },
       panneMelden: aktion((a) => fuhrparkRepository.panneMelden(a)),
