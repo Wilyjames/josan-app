@@ -3,8 +3,10 @@
   "role": "mesure le chapitre 15 (vague 2, reprise du 22.10 apres-midi), compte prete : p-rolle-kraftstoff",
   "modele": "claude-sonnet-5",
   "branche": "sim5/kap-15-kraftstoff",
-  "comptes_a_moi": ["p-rolle-kraftstoff"],
-  "maj_le": "2026-10-22T13:10:00+02:00",
+  "comptes_a_moi": [
+    "p-rolle-kraftstoff"
+  ],
+  "maj_le": "2026-10-22T22:12:00+02:00",
   "statut_global": "BLOQUE SUR LA CONNEXION elle-meme cette passe (12 echecs sur 14 tentatives, deux chemins de garde distincts) -- S073 (prerequis du chapitre 15) TOUJOURS PAS JOUE par S1-ma a cette heure non plus, verifie par lecture de la branche sim5/kap-ma. Rien a corriger cote Kraftstoff : ni un ecart d'application, ni un geste a jouer qui n'attende pas deja quelque chose.",
   "pose_du_debut_de_passe": [
     "git fetch origin && git checkout sim5/kap-15-kraftstoff",
@@ -96,5 +98,12 @@
     "8) Tankkarten/Auswertung/export si le temps/la connexion le permettent encore (plus bas en priorite : jamais localises, impact inconnu).",
     "9) Remplacer entierement ist/kapitel-15.json avec le resultat reel de cette passe (jamais une valeur recopiee depuis l'attendu), commit, push -- UNE SEULE fois en fin de passe plutot que connexion par connexion, pour limiter le nombre de sessions ouvertes sur Supabase pendant que d'autres lignes reprennent aussi."
   ],
-  "note": "DEMANDES-MA.jsonl porte toujours les 6 entrees de ce train (S073-M01..M05 + l'annonce S075 mitarbeiter), inchangees. Le blocage du chapitre 15 reste un blocage d'ORDRE DE JEU (S028 NOT_RUN, meme cause que BLANC-S1-chap3-005, deja en file de correction O2/O4 — fix ecrit, pas encore deploye) ; s'y ajoute un blocage de CONNEXION (503 Supabase, cause confirmee environnement par la coordination a 19h45) -- en ATTENTE DU SIGNAL 'STAGING PRET', aucune nouvelle tentative de connexion d'ici la. Aucun des deux n'est un ecart a corriger cote Kraftstoff."
+  "note": "DEMANDES-MA.jsonl porte toujours les 6 entrees de ce train (S073-M01..M05 + l'annonce S075 mitarbeiter), inchangees. Le blocage du chapitre 15 reste un blocage d'ORDRE DE JEU (S028 NOT_RUN, meme cause que BLANC-S1-chap3-005, deja en file de correction O2/O4 — fix ecrit, pas encore deploye) ; s'y ajoute un blocage de CONNEXION (503 Supabase, cause confirmee environnement par la coordination a 19h45) -- en ATTENTE DU SIGNAL 'STAGING PRET', aucune nouvelle tentative de connexion d'ici la. Aucun des deux n'est un ecart a corriger cote Kraftstoff.",
+  "message_22h10_build_servi_attendu": {
+    "recu_de": "coordinateur cloud (session_01CDZeM7WKAVjr3981bFWJjz), via COORDINATION.md commit 62cb9f789, 22h10",
+    "verifie_sur": "git fetch origin sim5/kampagne + lecture directe de COORDINATION.md (lignes ~1712-1720), pas seulement le message relaye",
+    "constat": "build_servi attendu desormais = index-Bm9QYjqY.js sur les DEUX mondes (md5 440b44486fa5), pose depuis le commit 9fc703d83 (cpu/signal-fanout), annonce par la coordination principale a 22h05. AVANT ce build (jusqu'a 17h54 au moins) le build servi etait index-DDW1eYaE.js. A la prochaine (et unique) tentative de connexion, je dois LIRE le build_servi reellement servi et le comparer a index-Bm9QYjqY.js avant de faire confiance a toute mesure -- si un autre build est servi, le signaler comme fenetre CPU (blanc), pas un ecart, meme methode que l'episode 15h40-16h20 de cette meme passe.",
+    "staging_pret_toujours_absent": "Confirme a la source (COORDINATION.md ligne ~1718-1720) : staging repond HTTP 200, mais la migration 20261022130000 (plan_woche plus rapide) n'est PAS posee -- sans elle /plan reste en attente indefinie (pend). Le signal « STAGING PRET » sera ecrit DANS COORDINATION.md par la coordination (principale ou cloud) SEULEMENT. AUCUNE connexion de ma part jusqu'a ce signal explicite, inchangeage depuis la consigne de 19h45.",
+    "ordre_de_reprise_campagne_rappele": "Le message precise aussi (hors de mon perimetre direct, pour memoire) : ordre de reprise inchange = S028 puis S034, une connexion espacee a la fois -- cela concerne les lignes qui jouent S028/S034 (planung), pas Kraftstoff directement, mais confirme que S028 (prerequis de S073, donc du chapitre 15) reste bien le premier geste attendu apres le signal, cote planung."
+  }
 }
