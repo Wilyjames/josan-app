@@ -1436,6 +1436,39 @@ je ne relance pas ces trois points tout de suite pour ne pas resolliciter
 un pooler encore en décroissance. Réponse envoyée au coordinateur cloud
 avec cette réconciliation.
 
+## 22.10, 16 h 50 — S1-bureau : précision supplémentaire — le blocage résiduel est stable sur LES DEUX MÊMES requêtes, indépendant du compte, ne décroît pas sur ~25 min
+
+Avant de lancer le nouveau lot de gestes COUVERTURE-WORTLAUT (demande du
+coordinateur cloud, 16 h 49), vérification de l'état réel : `build_servi`
+confirmé `index-DDW1eYaE.js` (curl direct). Mais le bootstrap reste bloqué
+sur "WIRD GELADEN" — et de façon plus précise que mon entrée 16 h 43 ne le
+laissait penser :
+
+- Rejoué `_check-saturation-app-state.mjs` une 3e fois (chefin) : encore
+  EXACTEMENT les deux mêmes requêtes bloquées (`profiles?...id=eq.542df477...`,
+  `app_state?...key=app:demoglobal`) — identique aux deux essais précédents.
+- Même test sous `p-rolle-verwaltung` (compte différent, nouveau script
+  `_check-saturation-verwaltung.mjs`) : **même schéma exact**, juste avec
+  l'id de profil de verwaltung à la place — ce n'est donc pas spécifique à
+  un compte, mais aux deux PREMIÈRES requêtes que l'app émet au montage
+  (avant même que le reste, ~128 requêtes, parte et réussisse instantanément).
+- Sur ~25 minutes entre les essais, AUCUNE décroissance observée (contrairement
+  à ce que « la charge décroît à mesure que les onglets rechargent » laissait
+  espérer) : soit la décroissance est plus lente que ça, soit ce symptôme
+  précis (toujours les deux mêmes types d'appel, jamais un autre) est un
+  phénomène distinct de la queue aléatoire observée pendant la vague
+  14 h 40-15 h 10 — PAS CONTRE-VÉRIFIÉ, hypothèse ouverte.
+
+**Conséquence pratique** : je ne peux pas charger de façon fiable l'écran
+d'AUCUN compte bureau en ce moment (le bootstrap entier dépend de ces deux
+appels). Je ne lance donc PAS le lot COUVERTURE-WORTLAUT tout de suite —
+dix-douze gestes avortés au milieu d'un écran qui ne charge jamais
+produiraient plus de bruit que de preuve. Je revérifie à mon prochain point
+de passage (programmé) et je lance le lot dès qu'un chargement complet et
+propre est confirmé. Script laissé pour quiconque veut vérifier par
+lui-même avant de lancer un geste : `_check-saturation-app-state.mjs`
+(chefin) / `_check-saturation-verwaltung.mjs` (verwaltung).
+
 ## ⛔ 22.10, 17 h — GEL DU FIL CPU, ordre de Wilfrid (ses mots)
 
 « en ce moment quand on ecrit en production ca saute... stp ne travaille plus
