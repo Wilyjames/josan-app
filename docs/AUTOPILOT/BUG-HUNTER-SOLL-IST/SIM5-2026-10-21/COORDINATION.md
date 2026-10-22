@@ -1557,3 +1557,23 @@ comme un mystère non résolu** : il est cohérent avec l'ancien build
 retrait du déclencheur côté base. J'attends la pose de cette nuit avant de
 retester sérieusement — pas la peine de retenter en boucle sur l'ancien
 build.
+
+## ⚠ 22.10, 19 h 25 — PRODUCTION : 000500 POSEE PAR WILFRID (app_state sort de la publication), sous l'ANCIEN client
+
+Le graphique Supabase de Wilfrid montre le CPU de production a 100 % DEPUIS LE
+16.10 (toute la semaine, pas seulement aujourd'hui), memoire 88 %. Son ordre :
+« B, fais le B tout de suite ». Preuve collee : AVANT [app_state,
+app_state_signal] -> APRES [app_state_signal]. **Consequences a connaitre** :
+(1) le decodeur temps reel ne reconstruit plus les valeurs d'app_state (c'etait
+~50 % du temps CPU, mesure 21.10) ; (2) le client ACTUELLEMENT servi
+(index-DDW1eYaE.js) ecoutait app_state : son temps reel est MORT en silence,
+il vit sur ses filets de 20 s et 2 min jusqu'a la pose du client corrige —
+accepte par Wilfrid, en connaissance ; (3) le declencheur trg_90 reste retire
+sur les deux mondes. **Ordre de pose du train 1 (9fc703d83, suite en cours),
+ajuste** : deploy:beide + preuve des octets ; PUIS rejouer 234500 sur les deux
+mondes (recree le declencheur, le client corrige retrouve son temps reel) ;
+000500 est DEJA faite en production — a faire aussi au staging dans la meme
+foulee (il porte le meme vieux client) ; verification finale par compteurs.
+Train 2 (demain) : repose-nuit-2 (O2 + liens, 221/222), conf2 enfin vert de
+bout en bout (d3ff1b470, 5 866 voisins), BESTAETIGUNG-RES-MUET (92681184a),
+130000 (staging d'abord — toujours pas confirmee posee), Doppelbelegung O1.
