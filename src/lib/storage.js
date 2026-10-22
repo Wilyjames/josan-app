@@ -430,7 +430,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
       // repartait sans avoir été lu : l'app servait alors son MIROIR périmé
       // avec l'aplomb d'une donnée fraîche, et la personne décidait dessus.
       if(istSitzungTot(e))sitzungTotMelden();
-      versionen.delete(key);   // version inconnue → pas de CAS au prochain write
+      /* SIM5 conf2 (22.10) : la DERNIÈRE version lue reste opposée au prochain write — une lecture tombée n'autorise pas l'upsert aveugle */
       // S085-5 — LE REPLI HORS LIGNE RENDAIT LE MAGASIN LUI-MEME. Tous les
       // autres chemins de `sGet` rendent une valeur FRAICHE (`JSON.parse`,
       // `repliKopie`) ; celui-ci rendait `MEM[key]` par reference. Un appelant
