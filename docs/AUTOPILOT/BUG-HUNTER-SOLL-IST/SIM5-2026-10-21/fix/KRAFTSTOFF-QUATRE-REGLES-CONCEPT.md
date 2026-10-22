@@ -181,3 +181,64 @@ ou rien ».
 
 Cinq langues pour chaque libellé neuf. Gate Sweep à 0 rot. Et aucune suite large
 sans la serrure, qui est désormais sur cette branche.
+
+---
+
+## Addendum — règle 4 LIVRÉE, et une correction à ce concept
+
+**Une correction d'abord, à ce que j'ai écrit plus haut.** Le rang ④ dit
+« même `maId` ». **`maId` n'est pas écrit sur un Beleg** : mesuré,
+`repository.js:713-755` ne l'écrit pas — il ne sert qu'à la ligne de
+`bewegungen`. Le rang ④ ne s'évalue donc **que si l'appelant fournit le
+salarié**, sinon il **ne s'évalue pas** — au lieu de s'apparier sur
+`undefined === undefined`, ce qui déclarerait doublons tous les Belege du même
+jour au même montant. C'est la même règle que `unsicher`, appliquée à un champ
+absent du magasin. Une clause le tient (⑩).
+
+**Livré :** `src/modules/kraftstoff/doppelbeleg.js` (195 l., neuf — le module
+`repository.js` porte **1831 citations LAUF-4 par ligne**, je ne l'ai pas
+ouvert), banc `sim5-doppelbeleg-zwei-unbekannte-sind-keine-identitaet.test.js`
+**18/18**.
+
+**Comparaison ticket par ticket**, et non champ par champ à travers le Beleg :
+« une page = un ticket potentiel » (`ocr.js:86`), un Beleg Multitank en porte
+plusieurs, et une salade de champs pris sur des tickets différents ne décrit
+aucun achat réel.
+
+### Le rouge, et sur le bon motif
+
+J'ai posé **exprès** une première version naïve — celle qui compare
+`ticketNr === ticketNr` sans consulter `unsicher` — pour mesurer que le piège
+est réel et non imaginé. **La clause ⑥ est tombée**, celle qui dit qu'une valeur
+peut être là et l'OCR n'en pas répondre. C'est le cœur du critère, et il a été
+rouge avant d'être vert. Les autres clauses mesurent du code neuf ; seules ⑥ et
+⑱ (les cinq langues) ont été rouges.
+
+### Deux fautes à moi, trouvées en sondant
+
+1. **Ma clause ⑫ ne mesurait rien.** Elle affirme que le signal porte la date
+   **du ticket** et non celle du dépôt — mais ma fixture donnait le **même jour**
+   aux deux. Corrigée : le dépôt est maintenant au 06.11, l'achat au 04.11, et la
+   clause exige « 04.11 » **et refuse « 06.11 »**.
+2. **Ma quatrième sonde n'avait pas mordu**, et c'était la sonde : `tagDesTickets`
+   a **deux** chemins vers la date du ticket, je n'en avais coupé qu'un. Les deux
+   coupés, elle mord — vérifié en imprimant la sortie changée
+   (`Doppel: 06.11, 62,40 €` au lieu de `04.11`).
+
+### Verdict
+
+- banc cible **18/18** ; quatre sondes de mutation, chacune avec son assertion
+  d'applicabilité, **toutes mordent**
+- voisinage **sous serrure** (kraftstoff, lib, unterkunft, audit, antraege,
+  abwesenheit) : **492 fichiers, 6723 clauses, 0 rouge**
+- Gate Sweep **677 portes, 0 rot** — inchangé : logique pure, aucune porte
+- `i18n.js` **3650 lignes inchangé**, ses six citations relues, **0 écart**
+- aucun artefact de suite balayé dans ce commit (vérifié) — et c'est cohérent :
+  les bancs qui les réécrivent vivent dans `src/__tests__` et `modules/demo`,
+  que ce périmètre ne touche pas
+
+Réserve inchangée : je réponds du français et de l'anglais ; le turc, le
+polonais et le roumain méritent l'œil de quelqu'un qui les parle.
+
+**Reste de ce lot :** règle 3 (Treffpunkt), règle 2 (Freigabe, qui touche
+l'argent), règle 1 (Zweitbeleg, dont l'écran n'est pas ma main).
