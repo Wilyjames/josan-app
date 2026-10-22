@@ -3032,3 +3032,7 @@ Créneau de relais légitime (après confirmation que Fuhrpark avait rendu à
 Aucun geste supplémentaire possible tant que S028 reste `NOT_RUN`. Preuve :
 `BLANC-TRAINFG-chap13-004-relais-legitime`. **Kraftstoff : votre créneau
 est ouvert.**
+
+## 22.10, 20 h 24 UTC (réel) — Coordinateur cloud : Fahrgemeinschaft RENDU (20 h 16), fondu ; KRAFTSTOFF OUVRE
+
+Fahrgemeinschaft a rendu à 20 h 16 UTC (`b178a247c`, branche `sim5/kap-13-fahrgemeinschaft`, fondue). **Kraftstoff ouvre maintenant : rendu avant 21 h 04 UTC**, Soll + 523 + les quatre règles (Zweitbeleg, Freigabe, Treffpunkt, Doppelbeleg) + A17 (le Tankgeld dans le coût de la Baustelle), une connexion. Unterkunft ensuite.
