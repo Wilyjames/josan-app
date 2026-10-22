@@ -945,3 +945,26 @@ qui n'etaient jamais arrivees), `ROUTAGE.jsonl` cree sur la campagne avec ses
 deja toutes vos lignes poussees avant 14 h 45 — prenez-la
 (`git checkout --theirs <fichier>`), puis RAJOUTEZ a la fin vos lignes ecrites
 depuis. Jamais une ligne effacee.
+
+## 22.10, 15 h 30 — le point CPU ouvert de 11 h 55 est FERME, et le rapport du coordinateur est recu
+
+**Les annulations de production ne courent plus : mesure, pas supposition.**
+Sonde en lecture seule (pg_stat_database, deux echantillons a 46 s d'ecart) :
+production +0 rollback (compteur fige a 303 528 035), +25 commits — un systeme
+calme. Staging : +7 rollbacks pour +1 166 commits en 55 s (les agents de la
+campagne au travail, rien d'anormal). Les +10,1 M depuis hier 20:47 UTC
+etaient la queue de l'incident PostgREST/40001 (PT409, corrige hier 21:22) :
+AUCUNE source nouvelle. Point clos sur mesure.
+
+**Rapport du coordinateur cloud (14 h 44) recu et traite** : (1) le lot
+d'integration B a ete prie par message de clore son mandat (il debordait sur
+le lot C et korrektur-o3) — le coordinateur fond desormais SEUL dans
+sim5/integration, comme son mandat le dit ; (2) le lot C est fondu
+(a4faacb87, suite gate-sweep 63/63 verts) ; (3) reste LE verrou : S028 attend
+une APPROBATION HUMAINE dans la session S1-planung (son classificateur de
+permissions demande la main de l'utilisateur pour le reglage
+dokumentRegel — le geste lui-meme est deja ordonne par Wilfrid a 14 h 30 et
+le script est pret, dokumentregel-standard.mjs). Question posee a Wilfrid :
+approuver dans la session S1-planung (voie la plus courte), ou dire a la
+coordination locale de jouer le script d'ici (elle arretera alors d'abord la
+session S1-planung, un compte = une session, puis la relancera).
