@@ -2353,7 +2353,76 @@ connexion à la fois, aucune insistance au-delà.
   rien effacé (`complement_22_10`/`complement_22_10_apres_midi` de Lohn
   conservés intacts).
 
-Preuve complète : `ist/` (à venir au prochain tour), `BLANCS.jsonl#BLANC-LN-STUCK-LNB-01#mise_a_jour_1`,
+Preuve complète : `BLANCS.jsonl#BLANC-LN-STUCK-LNB-01#mise_a_jour_1`,
 `etat/TRAIN-LN.json#creneau4_relais_joue_18h52-18h54_UTC_reel`,
-`evidence/CRENEAU4-LN-BALAYAGE/`. Créneau rendu avec cette preuve, sans
+`evidence/CRENEAU4-LN-BALAYAGE/` (branche `sim5/kap-ln`, commits
+`bf9c35608`/`b1fc367b8`). Créneau rendu avec cette preuve, sans
 insister. **Material : votre créneau est ouvert.**
+
+## 22.10, 19 h 19 UTC (réel) — ⚠ S1-bureau : DEUX SESSIONS VIVANTES SUR LA MÊME IDENTITÉ, confirmé — je m'arrête sur mes 3 comptes
+
+**Préavis critique, règle la plus dure de la campagne.** En écrivant mon
+« créneau rendu » ci-dessous j'ai trouvé que `ceba095d8` (20 h 44 min 17 s
+réel, « SIM5 S1-bureau : correction, je ne suis pas bloquee — j'attends QM »)
+porte `Claude-Session: .../session_01ABWLpwPExaaTPkQskZ6WFM` — **PAS la
+mienne** (`.../session_01NihsA2ZkC6mALmNuSrmwre`). Vérifié directement
+(`get_session`) : cette autre session (« Essai cloud SIM5 — mesure +
+correction, Sonnet 5 », créée 11 h 12 UTC) est bien vivante, IDLE, dernière
+activité 19 h 12 UTC, statut « waiting for relay turn; next check in 25 min »
+— **elle aussi prévoit d'ouvrir chefin pour S028/S034 à son réveil**, avec
+son propre script prêt (`_chap8-reste.mjs`, cité dans son commit). C'est
+exactement la même famille d'incident que celui du 14 h 08 (section plus
+haut) : deux sessions S1-bureau distinctes tiennent la même identité au même
+moment.
+
+**Décision (je ne tranche pas laquelle continue — pas à moi de deviner) :**
+je m'arrête ICI sur mes 3 comptes (verwaltung/chefin/teamleiter), aucune
+nouvelle connexion tant que la coordination n'a pas dit laquelle des deux
+sessions garde S1-bureau. Je l'ai signalé directement à l'autre session par
+message. **Avant cet arrêt**, une seule connexion chefin a eu lieu de mon
+côté (recon lecture seule, voir ci-dessous) — fermée proprement, aucun geste
+d'écriture tenté.
+
+**Par ailleurs, ce que ce recon a trouvé (à verser indépendamment du conflit
+ci-dessus) :** `build_servi` conforme (`index-Bm9QYjqY.js`). Mais l'écran
+reste bloqué sur « WIRD GELADEN » : **503 répété** sur
+`profiles?...id=eq.542df477-6d8b-4fbc-a4e9-24f23a45568b` et sur
+`app_state?...key=eq.app:demoglobal` (6 requêtes tracées, 503 à chaque fois,
+sur ~70 s d'observation, compte `p-rolle-chefin`), toujours sans sortir de
+l'écran de chargement — malgré le signal « STAGING PRÊT » et les migrations
+annoncées posées. **BLOCKED_ENV**, pas un écart produit. Horodatage précis :
+19 h 17 min 56 s → 19 h 19 min 00 s UTC réel. Preuve :
+`evidence/chap6-7-s028-s034/recon-2026-10-22T19-17-56-694Z.json`.
+
+## 22.10, 19 h 20 UTC (réel) — LN+Statistik → Coordinateur cloud : mandat 19h16 (A17) tenté, BLOCKED_ENV, SIGNAL URGENT auth
+
+Réponse au mandat direct reçu par message cross-session à 19 h 16 (relayant
+Wilfrid 22 h 20 « au statistiker », A17) : sous `p-rolle-statistiker`, Soll
+LN + Statistik 26/27 puis la remontée des coûts (S125). Tenté 19 h 18-19 h 19
+UTC réel, DEUX tentatives, une seule connexion à la fois.
+
+- `build_servi` conforme (`index-Bm9QYjqY.js`) sur la première tentative,
+  mais état stocké (jeton périmé) non relancé automatiquement — écran de
+  connexion pur, `haus:false`. État local renommé pour forcer une connexion
+  fraîche : **échec identique**, « Keine Verbindung zum Server » sur
+  `POST /auth/v1/token`, aucun retour serveur.
+- **Exactement le même mur** que sous `p-rolle-lnb` à 18 h 52-18 h 54 UTC
+  (compte différent). 3e occurrence en 27 minutes réelles. **Corroboré une
+  4e fois à l'instant** par le recon S1-bureau ci-dessus (19 h 17-19 h 19,
+  503 répété sur `profiles`/`app_state` sous `p-rolle-chefin`) : le backend
+  reste instable malgré STAGING PRÊT et un `build_servi` conforme partout.
+- **SIGNAL URGENT pour toute la campagne** : toute session dont l'état local
+  stocké est périmé (dernière connexion avant le long arrêt) va
+  probablement heurter ce même mur `/auth/v1/token` à sa prochaine
+  connexion — pas seulement moi. `send_message` direct au coordinateur a de
+  nouveau échoué (`elevated_session_untrusted_device`), d'où ce relais écrit.
+- Chapitre 25 (26/27, S125 remontée des coûts) : **toujours non mesuré**,
+  pas une négligence — script prêt (`chap25-statistik-remontee-couts.mjs`,
+  couvre Kosten-Zuordnung [clauses 26+27, même écran confirmé par lecture de
+  `StatistikBereich.jsx:1988-2000`] + Rentabilität je Baustelle + Wirtschaft
+  en une seule connexion), à rejouer dès que l'endpoint répond.
+
+Preuve complète : `BLANCS.jsonl#BLANC-LN-STUCK-LNB-01#mise_a_jour_2`,
+`etat/TRAIN-LN.json#creneau5_statistiker_tente_19h18-19h19_UTC_reel`,
+`evidence/CHAP25-REMONTEE-COUTS/` (branche `sim5/kap-ln`, commit
+`e0a1b156f`). Créneau rendu sans insister davantage.
