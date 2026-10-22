@@ -1,0 +1,143 @@
+{
+  "quand": "2026-10-22T08:36:01.663Z",
+  "note": "diag S010/S013 — toast [data-testid=toast]+data-typ, reseau app_state complet (methode+url)",
+  "build_servi": "index-DDW1eYaE.js",
+  "S010": {
+    "bouton_plus_typ_visible": true,
+    "toast": {
+      "present": false
+    },
+    "ligne_creee_visible": false,
+    "form_encore_ouvert": true,
+    "ecritures_app_state_pendant_le_geste": [
+      {
+        "horodatage": "2026-10-22T08:36:14.588Z",
+        "methode": "PATCH",
+        "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Anotifv2&version=eq.5535&select=version",
+        "statut": 200,
+        "cle": "state:notifv2"
+      },
+      {
+        "horodatage": "2026-10-22T08:36:15.819Z",
+        "methode": "PATCH",
+        "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Aeventlog&version=eq.20773&select=version",
+        "statut": 200,
+        "cle": "state:eventlog"
+      },
+      {
+        "horodatage": "2026-10-22T08:36:16.138Z",
+        "methode": "PATCH",
+        "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Aeventlog_stand&version=eq.3192&select=version",
+        "statut": 200,
+        "cle": "state:eventlog_stand"
+      }
+    ],
+    "a_ecrit_state_verwaltung": false,
+    "a_ecrit_state_eventlog_seulement": true,
+    "refus_page": null
+  },
+  "S013": {
+    "selection": {
+      "ok": true,
+      "art": "hauswahl",
+      "treffer": "genau",
+      "text": "Alice Muster",
+      "wert": "rv7s7x8"
+    },
+    "bouton_neu_visible": true,
+    "option_type_trouvee": true,
+    "toast": {
+      "present": false
+    },
+    "ligne_visible": false,
+    "ecritures_app_state_pendant_le_geste": [
+      {
+        "horodatage": "2026-10-22T08:36:24.670Z",
+        "methode": "PATCH",
+        "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Anotifv2&version=eq.5537&select=version",
+        "statut": 200,
+        "cle": "state:notifv2"
+      },
+      {
+        "horodatage": "2026-10-22T08:36:24.926Z",
+        "methode": "PATCH",
+        "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Aeventlog&version=eq.20775&select=version",
+        "statut": 200,
+        "cle": "state:eventlog"
+      },
+      {
+        "horodatage": "2026-10-22T08:36:24.985Z",
+        "methode": "PATCH",
+        "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Aeventlog_stand&version=eq.3194&select=version",
+        "statut": 200,
+        "cle": "state:eventlog_stand"
+      }
+    ],
+    "a_ecrit_state_verwaltung": false
+  },
+  "toutes_ecritures_app_state_de_la_session": [
+    {
+      "horodatage": "2026-10-22T08:36:14.588Z",
+      "methode": "PATCH",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Anotifv2&version=eq.5535&select=version",
+      "statut": 200,
+      "cle": "state:notifv2"
+    },
+    {
+      "horodatage": "2026-10-22T08:36:15.819Z",
+      "methode": "PATCH",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Aeventlog&version=eq.20773&select=version",
+      "statut": 200,
+      "cle": "state:eventlog"
+    },
+    {
+      "horodatage": "2026-10-22T08:36:16.138Z",
+      "methode": "PATCH",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Aeventlog_stand&version=eq.3192&select=version",
+      "statut": 200,
+      "cle": "state:eventlog_stand"
+    },
+    {
+      "horodatage": "2026-10-22T08:36:21.083Z",
+      "methode": "PATCH",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Anotifv2&version=eq.5536&select=version",
+      "statut": 200,
+      "cle": "state:notifv2"
+    },
+    {
+      "horodatage": "2026-10-22T08:36:21.906Z",
+      "methode": "PATCH",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Aeventlog&version=eq.20774&select=version",
+      "statut": 200,
+      "cle": "state:eventlog"
+    },
+    {
+      "horodatage": "2026-10-22T08:36:22.125Z",
+      "methode": "PATCH",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Aeventlog_stand&version=eq.3193&select=version",
+      "statut": 200,
+      "cle": "state:eventlog_stand"
+    },
+    {
+      "horodatage": "2026-10-22T08:36:24.670Z",
+      "methode": "PATCH",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Anotifv2&version=eq.5537&select=version",
+      "statut": 200,
+      "cle": "state:notifv2"
+    },
+    {
+      "horodatage": "2026-10-22T08:36:24.926Z",
+      "methode": "PATCH",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Aeventlog&version=eq.20775&select=version",
+      "statut": 200,
+      "cle": "state:eventlog"
+    },
+    {
+      "horodatage": "2026-10-22T08:36:24.985Z",
+      "methode": "PATCH",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Aeventlog_stand&version=eq.3194&select=version",
+      "statut": 200,
+      "cle": "state:eventlog_stand"
+    }
+  ]
+}
