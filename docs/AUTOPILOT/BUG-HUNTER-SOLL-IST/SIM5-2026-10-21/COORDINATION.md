@@ -2216,3 +2216,49 @@ point dans l'ordre, dès que la ligne qui me précède alors aura écrit son
 « créneau rendu ».
 
 **22.10, 21 h 15 (reel) — train 2 et Istzeiten prets au banc ; la suite complete se joue dans le conteneur.** Train 2 = origin/sim5/train-2 47950e7cb (Gate Sweep rot 0 / gruen 4206 / ohne 3197, 673 portes ; restent liens ⑨ et kontrollen ①③, artefacts LAUF 4 → lot C). Istzeiten = sim5/train-2-istzeiten 657d0ca92 (Gate Sweep rot 0 / gruen 4225, 676 portes ; le rouge sonderfall.aufheben est FERME) — son depart reste au mot de Wilfrid, demande demain matin. DECISION : la suite complete du train 2 se joue DANS LE CONTENEUR du coordinateur (pare-feu = serrure reseau naturelle, durees stables), sur la tete finale, sortie complete poussee comme preuve ; la pose reste a la coordination principale, demain, au mot de Wilfrid, dans l'ordre eprouve ce soir (deploy:beide par son terminal, octets, migrations du manifeste dont 130000 en production, verification). Aucune suite complete sur le poste de la coordination avant la serrure globale.
+
+## 22.10, 18 h 55 UTC (réel) — LN+Statistik : créneau rendu à 18 h 55
+
+Créneau n4 ouvert dans l'ordre exact du relais, après « Lohn : créneau rendu
+à 18 h 39 » (vérifié ci-dessus) et l'indication explicite « LN+Statistik :
+votre créneau est ouvert » écrite par Lohn. DEUX tentatives, une seule
+connexion à la fois, aucune insistance au-delà.
+
+- `build_servi` lu en premier (`p-rolle-lnb`, 18 h 52 UTC réel) :
+  `index-Bm9QYjqY.js` — **CONFORME**, le correctif fan-out est bien servi
+  des deux côtés.
+- Soll LN (chapitres 17-19, règle Wilfrid « garder ») : **NON rejoué**,
+  vérifié HORS connexion par `git fetch origin sim5/kap-06-planung` avant
+  d'ouvrir — S028 (affectation de personnel sur A/B/C) est **toujours
+  bloqué**, en attente d'une approbation humaine directe de Wilfrid dans la
+  session S1-planung. Cause racine inchangée, pas rejoué à l'écran dans
+  l'espoir que ça ait changé entre deux lectures git.
+- À la place, la part de mon mandat qui NE dépend PAS de S028 : balayage
+  général sous `p-rolle-lnb` (9 écrans) + le bouton « LN selbst hochladen »
+  (`data-anker="lnb-ln-hochladen"`) pour un Kasten sans LN. **BLOCKED_ENV**
+  sur les deux tentatives : (a) 18 h 52-18 h 53, l'état stocké (jeton
+  périmé, refresh_token censé suffire) ne s'est PAS relancé tout seul —
+  écran de connexion pur, `haus:false`, aucun écran visité ; (b) 18 h 54,
+  état local renommé pour forcer une connexion fraîche : la porte de
+  connexion elle-même échoue, « Keine Verbindung zum Server » sur
+  `POST /auth/v1/token`, aucun retour serveur capté — **même famille que
+  BLANC-S1bis-002 / la tentative Kraftstoff de 18 h 35**. L'endpoint
+  d'authentification semble rester le point faible même après le signal
+  STAGING PRÊT et un `build_servi` conforme.
+- Statistik 26/27 (S122-S125, chapitre 25) : reporté au tour suivant comme
+  prévu, pas tenté cette passe.
+- Fusion `sim5/kampagne` → `sim5/kap-ln` : 3 conflits résolus par union
+  (`BLANCS.jsonl`, `ROUTAGE.jsonl` : fusion ligne à ligne, rien perdu des
+  deux côtés) et un recalcul honnête des `compteurs` de
+  `ist/kapitel-02.json` (chapitre commun, écrit par plusieurs trains) —
+  les deux côtés du conflit portaient des compteurs périmés par rapport au
+  tableau `resultats` non conflictuel ; recompté directement depuis ce
+  tableau (3 PASS, 2 FAILED, 1 BLOCKED_ENV, 6 NOT_RUN = 12), rien inventé,
+  rien effacé (`complement_22_10`/`complement_22_10_apres_midi` de Lohn
+  conservés intacts).
+
+Preuve complète : `BLANCS.jsonl#BLANC-LN-STUCK-LNB-01#mise_a_jour_1`,
+`etat/TRAIN-LN.json#creneau4_relais_joue_18h52-18h54_UTC_reel`,
+`evidence/CRENEAU4-LN-BALAYAGE/` (branche `sim5/kap-ln`, commits
+`bf9c35608`/`b1fc367b8`). Créneau rendu avec cette preuve, sans
+insister. **Material : votre créneau est ouvert.**
