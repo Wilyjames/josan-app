@@ -1,0 +1,120 @@
+{
+  "quand": "2026-10-22T12:35:31.553Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "resultats": [
+    {
+      "konto": "p-rolle-lnb",
+      "ok": true,
+      "grund": "profil ouvert, maison posée",
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/fumee-p-rolle-lnb/en-tete.png",
+      "texte_releve": "? Guten Tag 👋 🎓 Tutorial SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik PLANUNG 26 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Leistungsnachweise 26 KOMMUNIKATION › ▾ Mitteilungen MEINE AUFGABEN › ▾ Meine Aufgaben VERWALTUNG › ▾ Speicher QUALITÄT › ",
+      "refus_lu": null,
+      "ecritures_de_chargement": [
+        {
+          "horodatage": "2026-10-22T12:35:27.037Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T12:35:27.037Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T12:35:27.044Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T12:35:27.052Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T12:35:27.161Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T12:35:27.198Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T12:35:27.201Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T12:35:27.297Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T12:35:27.297Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T12:35:27.312Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T12:35:27.422Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T12:35:28.265Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_schreiben",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T12:35:28.930Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T12:35:29.120Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T12:35:29.180Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T12:35:29.569Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T12:35:31.277Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/glocke_senden",
+          "statut": 200
+        }
+      ],
+      "gesteEchoue": false,
+      "abandons_garde": []
+    }
+  ]
+}
