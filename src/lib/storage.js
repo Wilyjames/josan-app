@@ -673,7 +673,7 @@ export function setzeSchreibBeobachter(fn){ schreibBeobachter = typeof fn === "f
 const schreibSchlangen=new Map();
 function seriellSchreiben(key,fn){
   const vorher=schreibSchlangen.get(key)||Promise.resolve();
-  const lauf=vorher.then(fn,fn);   // un échec précédent ne bloque jamais la file
+  const starten=()=>mitSchreibFrist(fn(),key),lauf=vorher.then(starten,starten);   // un échec précédent ne bloque jamais la file ; la BORNE est en fin de fichier
   // La file ne retient que l'ACHÈVEMENT, jamais l'erreur : sinon un rejet non
   // capturé remonterait à chaque maillon suivant (même doctrine que sSeriell).
   schreibSchlangen.set(key,lauf.then(()=>{},()=>{}));
@@ -1643,4 +1643,74 @@ export function zeilenZuerst(){
   try{if(typeof localStorage!=="undefined"&&localStorage.getItem("v2:write_to")==="zeilen")return true;}
   catch{/* localStorage indisponible */}
   return false;
+}
+
+// ============================================================
+//  22.10.2026 · S010/S013 — UNE ÉCRITURE QUI NE RÉPOND JAMAIS TENAIT SA CLEF
+//  POUR TOUJOURS, ET TOUT CE QUI SUIVAIT ATTENDAIT EN SILENCE.
+//
+//  MESURÉ À L'ÉCRAN (S1-bureau, `ist/diag-s010.json`, build index-DDW1eYaE.js)
+//  sous `p-rolle-verwaltung` : « ＋ Typ » puis Speichern, et « Dokument
+//  hinzufügen » puis Speichern, ne rendent AUCUN toast — ni succès ni erreur —,
+//  aucune ligne n'apparaît, le formulaire reste ouvert, et le réseau ne porte
+//  AUCUNE écriture vers `state:verwaltung`.
+//
+//  LA CAUSE. `seriellSchreiben` (plus haut) chaîne chaque écriture d'une même
+//  clef sur `vorher.then(fn,fn)`. Un ÉCHEC ne bloque jamais la file — c'est
+//  voulu, c'est écrit là-haut, et un banc voisin l'épingle. Mais une promesse
+//  qui ne se tient pas n'est NI un succès NI un échec : `then` n'est jamais
+//  appelé. Le maillon reste en cours pour toujours, `schreibSchlangen` garde
+//  une promesse qui ne se résoudra jamais, et le maillon SUIVANT de cette clef
+//  — le clic sur Speichern — attend un achèvement qui ne viendra pas.
+//
+//  QUE CELA ARRIVE N'EST PAS UNE SUPPOSITION : cette maison l'a déjà écrit
+//  pour `pagehide` (« la promesse n'est jamais reprise, et le `catch` qui met
+//  en file n'est pas atteint non plus »), et au staging
+//  `plan_woche_schreiben` culmine à 7,46 s pour un budget serveur de 8 s.
+//
+//  LA BORNE EST POSÉE DANS LA FILE ELLE-MÊME, et non chez chaque appelant :
+//  c'est le plus petit endroit qui tient les quatre exigences à la fois.
+//   ① toute écriture en file reçoit une borne — les DEUX appelants de
+//     `seriellSchreiben` en héritent, `sSet` comme le renvoi d'`ausstandSenden`
+//     (un renvoi muet tenait la clef pour les saisies de l'écran) ;
+//   ② à l'expiration, l'appelant reçoit une ERREUR qu'un écran sait montrer,
+//     au lieu d'un silence dont il ne peut rien dire ;
+//   ③ LA CLEF EST LIBÉRÉE : le maillon se tient enfin, donc `schreibSchlangen`
+//     avance, donc le maillon de `sSeriell` se tient, donc la clef repart ;
+//   ④ LA SAISIE N'EST JAMAIS LÂCHÉE (doctrine B). `status: 408` n'est ni une
+//     collision (`istKollision` ne lit que le drapeau `kollision`), ni une
+//     session morte, ni un refus — `istVerweigert` (en tête de ce fichier)
+//     EXCLUT NOMMÉMENT 408, « un 408/429 reste un réessaie, donc un tunnel ».
+//     Et le dépôt de `sSet` est fait AVANT la requête : la saisie attend déjà
+//     dans `ausstand:*` quand la borne tombe, et repart seule au réseau.
+//
+//  AUCUNE SÉMANTIQUE DE COLLISION NE BOUGE, à la lettre : `istKollision`,
+//  `mitWiederholung`, `KOLLISION_VERSUCHE`, `nachKollision`, `versionen` et
+//  les chemins `kollision`/`sitzung`/`verweigert` sont intacts.
+//
+//  LE CHIFFRE, ET SA RAISON. Le budget du serveur est de 8 s (7,46 s mesurées
+//  au staging pour ce budget). La borne est à ~4× ce budget : une écriture
+//  lente mais RÉELLE n'est jamais coupée, et une écriture qui n'a pas répondu
+//  après trente secondes n'arrivera plus. C'est l'ordre de grandeur que la
+//  fenêtre « Problème CPU » a posé sur les écritures de son lot.
+//
+//  ⚠ ÉCRITE EN FIN DE FICHIER À DESSEIN, et appelée depuis la SEULE ligne
+//  remplacée du corps : `storage.js` est cité PAR NUMÉRO DE LIGNE par les
+//  artefacts du LAUF 4 (la reprise de collision y est épinglée à la ligne).
+//  La poser près de `seriellSchreiben` aurait décalé toutes ces citations.
+//
+//  ELLE NE CRÉE AUCUN COMPTEUR SUR LE CHEMIN NORMAL : la montre est armée puis
+//  ÉTEINTE dès que l'écriture se tient, dans un sens ou dans l'autre.
+// ============================================================
+const SCHREIB_FRIST_MS=30000;
+const SCHREIB_FRIST_TEXT="Schreiben hat nicht geantwortet";
+function mitSchreibFrist(lauf,key){
+  let uhr=null;
+  const aus=()=>{if(uhr!=null){clearTimeout(uhr);uhr=null;}};
+  return Promise.race([
+    Promise.resolve(lauf).then((w)=>{aus();return w;},(e)=>{aus();throw e;}),
+    new Promise((_,ablehnen)=>{uhr=setTimeout(()=>{
+      const e=new Error(SCHREIB_FRIST_TEXT+": "+key);e.status=408;e.frist=true;ablehnen(e);
+    },SCHREIB_FRIST_MS);}),
+  ]);
 }
