@@ -1,0 +1,8 @@
+# MESURE — ce que le temoin ① lit VRAIMENT apres le rechargement, au commit d643574d4.
+# (worktree jetable ; les deux assertions du banc sont remplacees par une assertion BAVARDE,
+#  rien n'est committe, le banc du depot n'est pas touche)
+
+AssertionError: expected '[MESURE] {"cellule":"P-R01-VOLLZEIT",…' to be '' // Object.is equality
++ [MESURE] {"cellule":"P-R01-VOLLZEIT","ausstand":[{"key":"plan:week:07.09-13.09.26","grund":"netz","nurImSpeicher":false}]}
+    179|     expect("[MESURE] "+JSON.stringify(mes)).toBe("");
+      Tests  1 failed | 6 skipped (7)

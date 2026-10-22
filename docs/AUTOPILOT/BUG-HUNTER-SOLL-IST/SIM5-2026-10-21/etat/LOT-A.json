@@ -55,5 +55,16 @@
   "37aaf2a58 — la borne de la file",
   "5a23574d8 — la reponse tardive ne prend plus la place de la saisie suivante"
  ],
- "prochaine_action_exacte": "Rien de ma part sur cette ligne : elle est rendue. A la coordination de fusionner `sim5/korrektur-s010` dans le train 2, et de trancher les deux points portes au ROUTAGE (le temoin konf2-S10 perime, et `versionen`/miroir apres une reponse tardive)."
+ "prochaine_action_exacte": "Rien de ma part : la ligne S010 est rendue (sha 600f89333) et le verdict du temoin S10 est ecrit avec sa preuve. A la coordination de fusionner `sim5/korrektur-s010` dans le train 2, de trancher le geste sur le temoin ① en §0 bis (inverser plutot que supprimer — la mise en garde est ecrite), et de laisser au train 3 / O2 le point `versionen`+miroir apres une reponse tardive, porte au ROUTAGE.",
+ "suite_temoin_S10_tranchee": {
+  "demande": "la coordination (apres reception de 600f89333) : trouver QUEL commit a fait basculer le temoin, lire ce qu'il simule, ecrire le verdict avec la preuve — et NE PAS ecrire le banc.",
+  "verdict": "TEMOIN PERIME. Le banc appelle la VRAIE storage.js : c'est un correctif qui a rendu le defaut impossible, pas un artefact de banc.",
+  "commit_coupable": "d643574d4e940b0557a003d38451cb5486a94f89 — « SIM5 O2 — VERT : aucune porte metier n'attend sa ligne de Verlauf dans la chaine de sa clef ». Bisect sur le SEUL cas ① entre f7c4044bd (vert) et b51cdca9c (rouge), 15 commits, 4 pas, 125 quand le banc n'existait pas.",
+  "la_cause_isolee_par_experience": "Ce commit porte DEUX choses et son titre n'en nomme qu'une. Au commit coupable, en ne defaisant QUE la ligne du depot (`ausstandMerken`/`ausstandErwartungMerken`, l.711) et en laissant verlauf.js (+202 l., `ohneWarten`) et les 19 fichiers spure INTACTS, le temoin redevient VERT. La cause est le DEPOT de la doctrine B, pas le decouplage du Verlauf.",
+  "pourquoi": "`sSet` depose la saisie dans `ausstand:*` AVANT de lancer la requete, et `localStorage` est synchrone : la frappe est deja sur le disque quand la page meurt, sans notaire. Mesure : {\"cellule\":\"P-R01-VOLLZEIT\",\"ausstand\":[{\"key\":\"plan:week:07.09-13.09.26\",\"grund\":\"netz\",\"nurImSpeicher\":false}]} — `nurImSpeicher:false` est le mot decisif. La frappe est RETARDEE, pas perdue : l'exact inverse des DEUX assertions du temoin.",
+  "ce_que_ca_ne_dit_pas": "Le notaire n'est pas mort : les cas ② et ③ du meme banc passent toujours. Seul ① est perime. Il y a desormais DEUX filets au lieu d'un.",
+  "mise_en_garde_pour_§0_bis": "① est aujourd'hui le SEUL endroit de la maison qui mesure que la frappe survit a un rechargement immediat SANS notaire. Efface sechement, plus rien ne verrait quelqu'un retirer le depot de la l.711. La forme qui garde la mesure en disant la verite serait d'INVERSER le cas plutot que de le supprimer. Ce n'est pas mon geste, et je ne l'ai pas fait.",
+  "le_banc_n_est_pas_touche": "Aucune ligne de `src/data/__tests__/agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js` modifiee sur aucune branche. Les deux experiences ont vecu dans une worktree detachee, retiree depuis.",
+  "verdict_ecrit_dans": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/S10-TEMOIN-PERIME.md"
+ }
 }
