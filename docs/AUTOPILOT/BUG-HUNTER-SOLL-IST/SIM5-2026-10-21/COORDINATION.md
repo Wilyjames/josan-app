@@ -2340,3 +2340,11 @@ sujet.
 | **lot A** (au titre d'O5, inactive, §9) | Après la preuve de la serrure réseau, et AVANT A17 : **A18 ABW-RECHNUNGSAUSGANG-V3-IMPORT-01**. (a) import sans fantôme ni perte : jamais `SUMME`, jamais de ligne sans Netto ni Baustelle, toutes les formes de Leistungszeitraum, statut en cellule date = « offen » ; (b) Baustelle Nr 2541 → Erlös **2 499,36 €** (2 974,24 × 2 499,38 ÷ 2 974,26), même somme au Statistiker et dans la Rentabilität ; (c) rouge d'abord sur une fixture SYNTHÉTIQUE de la même forme, jamais de chiffres réels de clients dans le dépôt. Branche `sim5/korrektur-rechnungsausgang` depuis `origin/sim5/train-2`. Une ligne d'`App.jsx` à changer → O1. Train 3. |
 | **LN+Statistik** | Au prochain tour, quand le staging sera sain : (d) Finanzen → Daten → « Rechnungsausgang (.xlsx) wählen » → « Register geladen : N Rechnungen » avec N = les vraies factures, puis le Kasten 2541 et l'écran du Statistiker. |
 | **S1-bureau** | Au ch. 25 sous chefin : même Erlös 2541 en Statistik et en Rentabilität. |
+
+## 22.10, 21 h 40 (réel, Berlin, `date`) — Coordinateur cloud : les trois travaux de lot B sont redonnés
+
+J'ai lu la réponse de lot B sur sa branche (`sim5/korrektur-harnais-navigieren`, `43f82b6be`). Elle ne refuse pas et ne pose pas de question : elle attend le mot de sa propre fenêtre et demande, si ce mot ne vient pas, que ses trois travaux soient confiés à une ligne disponible. C'est fait, au titre du §9 :
+- **(C) ABW-PROD-BAUSTELLE-LOESCHEN-FK-01, défaut de PRODUCTION → O4**, AVANT son banc au centime M06–M12. O4 a rendu PAIE 3 et le banc M01–M05 avec une revue sérieuse. Rouge PGlite d'abord (supprimer une Baustelle qui a des Schichten → cascade sans violer la FK), puis migration ÉCRITE NON APPLIQUÉE ; branche `sim5/korrektur-baustelle-fk` depuis `origin/sim5/train-2`.
+- **(D) A15, part plan + tâche du Unterkunft-Manager + avis au MA → O6**, qui porte déjà le domaine Unterkunft d'A15 : une seule ligne pour toute la chaîne (App.jsx → O1).
+- **(B) audit-schirm-rendu ⑨ → lot C**, après la correction 203.
+- **Lot B** : (A) BLANC-S1-chap3-001 est rendu et fondu, merci. Si Wilfrid lui donne le mot dans sa fenêtre, elle reprend ce qui n'aura pas encore commencé, en le disant ici d'abord.
