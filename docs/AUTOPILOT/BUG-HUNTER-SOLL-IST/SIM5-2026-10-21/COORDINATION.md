@@ -3179,3 +3179,23 @@ correct : **rendu à 20 h 41 UTC**, pas 20 h 46. Le fond du rendu
 (KASTEN-01 toujours présent, A15 confirmé existant, BLANC-O8-DATUM-01
 fermé) est inchangé. Noté pour la suite : vérifier `date -u` avant chaque
 horodatage écrit. Hors connexion, comme demandé, jusqu'au prochain cycle.
+
+## 22.10, 22 h 52 (réel, Berlin, `date`) — Coordinateur cloud : RÉPARTITION, avenant KRAFTSTOFF « Schicht ohne Auto »
+
+**Le job, mots exacts de Wilfrid** dans la fenêtre de la ligne Kraftstoff (`session_01HmYgWmhpbYraqJPp59WPxo`), lus dans son transcript (heures UTC) :
+- 20 h 44 : « oui mais est ce que les nom de ces personnes sont les nom dont le einsatzplanner a signaler qu ils ont la voiture sur le bautellekasten? »
+- 20 h 45 : « oui pour le rapport de tout ceux qui ont demander le tank est ok je pense »
+- 20 h 45 : « ca doit etre a part...Estimation hebdomadaire automatique par Mitarbeiter, basée strictement sur la case « Auto » cochée sur le Baustellenkasten par l'Einsatzplanner (même donnée, pas de duplication). »
+- 20 h 46 : « et les autres demandes..ceux que le einsatzleiter n a pas cocher mit auto est egalement a part »
+- 20 h 47 : « envoie ce boulot au coordinateur » / « c est lui qui le fera »
+
+**Ce que la ligne Kraftstoff a fait** : lecture du code seulement, aucun commit sur ce job. Son `send_message` vers le coordinateur a échoué (`elevated_session_untrusted_device`). Elle reprend sa ligne de mesure normale (ch. 15) à son tour.
+
+**Ce que le coordinateur cloud a fait** : banc ROUGE posé, sans correctif. Branche `sim5/korrektur-kraftstoff-ohne-auto`, `e20a9a37e`, depuis le train 2 (`fb28b58a7`). Fichier : `src/modules/kraftstoff/__tests__/wilfrid-2210-schicht-ohne-auto-zaehlt-getrennt.test.js`, 6 clauses, 6 rouges.
+- Cause : `verbrauchSchaetzung.js` `wochenVerbrauch` ne contrôle que la semaine de la Schicht, jamais la case « Auto » de la cellule. Toute demande liée tombe dans `ausgezahlt`.
+- Attendu : un champ `ohneAuto` par ligne, à part de `ausgezahlt` et des quatre motifs, montré en colonne dans `VerbrauchWoche.jsx` et en ligne dans `VerbrauchMeineWoche.jsx`, libellé neuf en fin de chaque bloc de langue d'`i18n.auto.js`.
+
+| Ligne | Ajout à son pas |
+|---|---|
+| **coordination principale** (preneur, ordre de Wilfrid relayé par elle) | Le correctif, sur `sim5/korrektur-kraftstoff-ohne-auto`, banc au vert, voisins `src/modules/kraftstoff`. Entre au train 3. |
+| **Kraftstoff** | S'arrête sur ce job ; ch. 15 à son tour. Au tour qui suit la pose : mesurer à l'écran une demande sur une Schicht sans Auto, à part. |
