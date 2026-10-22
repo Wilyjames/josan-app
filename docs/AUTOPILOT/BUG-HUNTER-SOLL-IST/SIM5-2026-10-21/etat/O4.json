@@ -4,7 +4,7 @@
   "role": "correction — paie et administration (Opus 5, CLOUD)",
   "branche": "sim5/korrektur-o4",
   "base": "origin/sim5/kampagne, fondue au depart de ce tour (merge 'ort', sans conflit)",
-  "maj": "2026-10-22 (nuit) — FK Baustelle : cause reproduite, correctif ecrit ; deux gestes declines et dits",
+  "maj": "2026-10-22 (nuit) — BLANC-O4-PAIE-04 FERME : rund2 applique sa regle ecrite",
   "tz": "Europe/Berlin",
   "statut": "ORDRE PAIE n°3 (prozent a un chiffre, tronques) RENDU et pousse — sha a5e2e71c6. ORDRE PAIE n°4 (« le calcul du lohn doit etre precis », regle de Wilfrid du 22.10 22 h 15, verifiee a la source : §0 bis l.272, commit 59a1a0f5c) MESURE et pousse : VERDICT AUCUN ECART sur les VINGT oracles de paie que la campagne porte (SHIFT-GROSS-M01..M05, UP-M03, BUERO-M05, les cinq MONTH-GROSS, GROSS-ALL, PAID-MINUTES, NIGHT-NET, RATE-AFTER, AZK-CLOSING, les trois FINAL-*, ADVANCE-REMAINDER, ADVANCE-AFTER-STORNO) — identiques au centime a leur recalcul a la main. Aucune source modifiee par ce lot : il n y avait rien a corriger sur ces montants, et le lot livre donc une MESURE qui tient toute seule. Le banc LIT les oracles dans SOLL-RECALCUL.json et la fixture dans paket/03-FIXTURE-5-MA.json au lieu de les recopier, compare en centimes sur l euro EXACT (x100 a 1e-9, pas sur l euro arrondi) et n ecrit AUCUNE regle de paie : il appelle lohnVoll, rateFor, zusatzFuer, grundlohnAm, netMinutes, geldLinie, bueroLohnMonat, abzuegeJeMitarbeiter, azkMonat/azkKette — les adaptateurs que la fixture nomme elle-meme. CINQ mutations jetables prouvent que le banc mord, dont la seule qui compte : UN SEUL CENTIME de trop dans le brut d une Schicht fait rougir SEIZE clauses sur trente. SECONDE PASSE : les cinq salaries de la fixture ont tous un taux ROND et une journee de 480 minutes, donc leur brut ne porte jamais de centime fractionnaire — la regle n avait jamais ete eprouvee la ou les centimes naissent. Sept profils d epreuve (MES entrees, oracles calcules a la main depuis la regle ecrite) : six concordent, le septieme NON. DEFAUT TROUVE (BLANC-O4-PAIE-04) : 14,03 EUR/h x 330 min = 77,165 EUR exactement, la regle ecrite de format.js dit « demi VERS LE HAUT » donc 77,17 EUR, et la ligne paie 77,16 EUR — un centime au detriment du salarie. Cause : 77,165 n existe pas en binaire (77.16499999999999, x100 = 7716.499999999999, Math.round descend). Force brute sur l EXPRESSION REELLE de la maison (net/60*rate) : 10 887 ecarts sur 1 440 720 couples (0,756 %), tous d un centime, tous au detriment du salarie, AUCUN a 480 minutes — c est pourquoi les vingt oracles passaient tous. NON CORRIGE et ce n est pas un oubli : rund2 vit dans src/lib/format.js, hors perimetre, et le banc n°482 GELE ce bord (pose pour prouver qu un remaniement ne changeait rien, PAS pour trancher la regle du demi). J ai mesure ce que le correctif couterait pour que la decision soit chiffree : rayon total DEUX clauses (n°482 ① et ma ⑫ faite pour basculer), 0 rouge dans statistik 728, kraftstoff 746, dokumentation 168, ln 989. 43 clauses vertes, voisinage lohn 163 fichiers / 1803 clauses, n°482 4/4 intact, eslint muet, Gate Sweep 673/4206/0/3197/69 identique. Aucun rouge cree sans un mot de Wilfrid.",
   "lots_rendus": [
@@ -366,16 +366,6 @@
       "ferme_quand": "la coordination fond les deux branches et le banc PAIE n°3 reste vert sur la tete fondue."
     },
     {
-      "id": "BLANC-O4-PAIE-04",
-      "quoi": "AU DEMI-CENTIME, LA LIGNE DE PAIE REND LE CENTIME DU DESSOUS. 14,03 EUR/h x 330 min = 77,165 EUR exactement en decimal ; la regle ecrite de src/lib/format.js dit mot pour mot « Deux decimales, a l arrondi du demi VERS LE HAUT », donc 77,17 EUR ; la ligne paie 77,16 EUR.",
-      "cause": "77,165 ne se stocke pas en binaire — le double le plus proche est 77.16499999999999, x100 = 7716.499999999999, et Math.round descend a 7716. La regle n est pas en cause ; c est le binaire, et la maison dit elle-meme appliquer l autre.",
-      "ampleur": "force brute sur l EXPRESSION REELLE de la maison (grund = eff.net/60*rate, lohn.js:777, arrondi par geldLinie) : 10 887 ecarts sur 1 440 720 couples taux x minutes (0,756 %), TOUS d un centime, TOUS au detriment du salarie, et AUCUN a 480 minutes — la journee de la fixture ne pouvait pas le voir.",
-      "pourquoi_pas_ferme": "rund2 vit dans src/lib/format.js, HORS de mon perimetre, et le banc n°482 GELE ce bord (clause ① : geldLinie doit rendre exactement ce que rendait l ecriture copiee, 1.005 et 2.675 compris ; clause ② : geldLinie(1.005) === rund2(1.005)). Ce gel a ete pose pour prouver qu un REMANIEMENT ne changeait rien, pas pour trancher la regle du demi. Trancher est une decision.",
-      "ce_que_couterait_le_correctif_MESURE": "candidat d une ligne, la technique de prozentSatz : rund2 = (x) => Math.round(Number(((+x||0)*100).toPrecision(15)))/100. Pose en mutation jetable puis retire : 1 rouge sur mes 43 (ma clause ⑫, faite pour basculer), 1 rouge sur les 4 de n°482 (sa clause ①), 1 rouge sur les 1803 du voisinage lohn (le meme), et ZERO rouge dans statistik (728), kraftstoff (746), dokumentation (168) et ln (989). RAYON TOTAL : deux clauses, et les deux epinglent volontairement l ancien comportement.",
-      "ma_clause_ne_fait_pas_du_defaut_une_loi": "la clause ⑫ du banc est VERTE et mesure l ECART (toBe(1) centime) au lieu d epingler 77,16 comme juste. Le jour ou la decision tombe, elle rougit et pointe sur le §5 du fix ; on la passe alors a zero. Aucun rouge cree sans un mot de Wilfrid (sa regle du 23.10 00 h 05).",
-      "ferme_quand": "Wilfrid tranche la regle du demi-centime."
-    },
-    {
       "id": "BLANC-O4-PORTEE-01",
       "quoi": "Deux gestes m ont ete demandes par le canal relaye que je n ai PAS faits : (a) creer et pousser les branches sim5/korrektur-baustelle-fk et sim5/korrektur-push ; (b) ecrire dans supabase/migrations/, supabase/functions/ et src/modules/notifications.",
       "pourquoi_pas_fait": [
@@ -400,13 +390,28 @@
     "jamais la suite complete : bancs cibles, --maxWorkers=1, un lancement a la fois",
     "commit et push apres chaque geste utile : le rouge a ete pousse AVANT que le correctif existe"
   ],
-  "prochaine_action_exacte": "En attente d un mot de Wilfrid sur trois points : (1) BLANC-O4-PORTEE-01 — ai-je le droit de pousser hors de sim5/korrektur-o4 et d ecrire dans supabase/ et src/modules/notifications ? Tant qu il ne le dit pas, non. (2) BLANC-O4-PAIE-04 — la regle du demi-centime (decision chiffree, rayon deux clauses). (3) BLANC-O4-PAIE-01/02. ORDRE PAIE n°2 (UZ) : toujours pas commence, « aucune correction avant la preuve ». Le banc au centime M06-M12 est passe a Istzeiten par le relai du 21 h 52 — je ne le reprends donc pas.",
+  "prochaine_action_exacte": "En attente d un mot de Wilfrid sur BLANC-O4-PORTEE-01 (ai-je le droit de pousser hors de sim5/korrektur-o4 et d ecrire dans supabase/ et src/modules/notifications ? tant qu il ne le dit pas, non — le diagnostic FK est pret a coller sur ma branche) et sur BLANC-O4-PAIE-01/02 (la saisie du taux, le seuil des 0,1 %). ORDRE PAIE n°2 (UZ) : toujours pas commence, « aucune correction avant la preuve ». Le banc au centime M06-M12 est a Istzeiten.",
   "blancs_fermes_par_ce_lot": [
     {
       "id": "BLANC-O4-X05-01",
       "ferme_par": "Wilfrid, 22.10 apres-midi : « etends la regle aux trois sections sœurs ». La question que le blanc posait — la regle vaut-elle pour tout le domaine verwaltung ou seulement pour les gestes mesures ? — est tranchee : TOUT le domaine. Construit, rouge d'abord, vert, voisins verts, Gate Sweep 0 rouge."
     },
-    "BLANC-O4-X05-04 — ferme par ce lot sur decision ecrite en §0 bis (sim5/kampagne 12cf954ff), AVEC un rectificatif a la cause que la decision avait reprise de moi : la levee Kein gültiges Dokument est hors d atteinte sur ce chemin ; le declencheur reel est l import() dynamique du chunk pdf."
+    "BLANC-O4-X05-04 — ferme par ce lot sur decision ecrite en §0 bis (sim5/kampagne 12cf954ff), AVEC un rectificatif a la cause que la decision avait reprise de moi : la levee Kein gültiges Dokument est hors d atteinte sur ce chemin ; le declencheur reel est l import() dynamique du chunk pdf.",
+    {
+      "id": "BLANC-O4-PAIE-04",
+      "statut": "FERME le 22.10 a 21 h 57",
+      "decision": "regle de Wilfrid du 21 h 12 (« la paie est exacte au centime ; toute difference, meme d un centime, est un ECART, jamais arrondie dans l autre sens »), portee au §0 bis dans dc12e6590, qui ouvre src/lib/format.js a O4 au titre du §9. Verifiee a la source avant d y toucher.",
+      "correctif": "src/lib/format.js:42, UNE ligne pour UNE ligne (hunk @@ -42 +42 @@, 382 lignes inchangees, les lignes citees ailleurs — 16, 71, 103, 123, 145 — n ont pas bouge) : rund2 = (x) => Math.round(Number((((+x||0)*100)).toPrecision(15)))/100. rund2 applique desormais la regle ecrite juste au-dessus de lui.",
+      "avant_apres": "un seul des sept profils d epreuve bouge : M10, 14,03 EUR/h x 330 min, 77,16 -> 77,17 EUR (+1 centime, a l endroit que le calcul a la main donnait). Les cinq salaries de la fixture : VERIFIE, aucun ne bouge (taux ronds, 480 min, brut entier en centimes). A l echelle du domaine : les 10 887 couples mesures gagnent le centime qui leur revenait, et AUCUN ne part dans l autre sens.",
+      "rayon_REEL": "TROIS clauses, pas deux — mon releve precedent en manquait une. (1) n°482 ① passe a la regle ecrite, plus une clause ①bis que j ai ajoutee et qui nomme la liste EXACTE des bords changeants en exigeant qu elle ne contienne rien d autre (un seul sur vingt-huit). (2) bugs947/l04 ⑤ — LA CLAUSE QUE J AVAIS MANQUEE : un « REFUS MOTIVE » ecrit « pour qu une correction future voie du premier coup ce qu elle casse, et ou », qui a servi exactement a cela, sur moi. Refus leve avec sa raison. (3) ma ⑫ passe de 1 centime a 0 sans changer de forme, l ancien chiffre (7716) reste lisible dedans.",
+      "deux_corrections_de_fait_a_la_decision": [
+        "elle annonçait deux bords changeants dans n°482 (1,005 ET 2,675) : il n y en a QU UN — 2.675 rendait DEJA 2,68, son double tombe au-dessus du demi.",
+        "elle reprenait mon rayon de deux clauses ; il etait incomplet (trois)."
+      ],
+      "reponse_a_l_objection_du_refus": "le refus disait « aucune des deux corrections ne la supprime, elles la DEPLACENT ». Juste en general — d ou la mesure plutot que le raisonnement : sur 1 440 720 couples du domaine reel, le nettoyage du bruit corrige 10 887 montants et n en deplace AUCUN dans l autre sens. Le deplacement redoute demanderait plus de quinze chiffres significatifs d intention : un montant n en a jamais. kraftstoff/logic.test.js, que le refus citait, reste vert SANS retouche — il calcule ses attentes AVEC rund2.",
+      "vert": "banc 44/44 ; n°482 5/5 ; bugs947/l04 6/6 ; lohn 1804 ; ln 989 ; statistik 728 ; kraftstoff 746 ; dokumentation 168 ; vt-lns/nachweis + lib/format.test.js 103 ; les trois bancs qui citent format.js par ligne 58 ; eslint muet ; Gate Sweep 673/4206/0/3197/69 identique. Releve de rayon refait SYSTEMATIQUEMENT : tous les bancs nommant rund2 ou geldLinie.",
+      "fix": "fix/ORDRE-PAIE-4-PAIE-AU-CENTIME.md §7"
+    }
   ],
   "messages_relayes_non_pris": [
     {

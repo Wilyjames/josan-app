@@ -202,3 +202,90 @@ eslint muet ; Gate Sweep **673 portes / 4206 verts / 0 rouge / 3197 ohne / 69 oh
 identique aux releves precedents.
 
 Aucune dependance ajoutee. Aucun droit touche. Aucune source de production modifiee.
+
+---
+
+## 7. L'ECART EST FERME — decision de Wilfrid, et les chiffres
+
+**BLANC-O4-PAIE-04 est tranche.** Regle de Wilfrid du 21 h 12, citee dans la decision :
+« *la paie est exacte au centime ; toute difference, meme d'un centime, est un ECART,
+jamais arrondie dans l'autre sens* » — portee au §0 bis le 22.10 a 21 h 57 (`dc12e6590`),
+qui ouvre `src/lib/format.js` a O4 au titre du §9. Verifiee a la source avant d'y toucher.
+
+### Le correctif
+
+`src/lib/format.js:42`, **une ligne pour une ligne** (hunk `@@ -42 +42 @@`, 382 lignes
+inchangees ; les lignes citees par ailleurs — 16, 71, 103, 123, 145 — n'ont pas bouge) :
+
+```js
+export const rund2=(x)=>Math.round(Number((((+x||0)*100)).toPrecision(15)))/100;
+```
+
+`rund2` **applique desormais la regle ecrite juste au-dessus de lui** (« deux decimales, a
+l'arrondi du demi vers le haut »), le bruit binaire nettoye avant d'arrondir — la technique
+de `prozentSatz` de l'ORDRE PAIE n°3.
+
+### AVANT / APRES, sur les sept profils d'epreuve
+
+| profil | taux | min | matiere exacte | AVANT | APRES | oracle a la main |
+|---|---|---|---|---|---|---|
+| M06 | 17,67 | 480 | 141,36 | 141,36 | 141,36 | 141,36 |
+| M07 | 10,01 | 90 | 15,015 | 15,02 | 15,02 | 15,02 |
+| M08 | 18,33 | 450 | 137,475 | 137,48 | 137,48 | 137,48 |
+| M09 | 19,50 | 480 | 156 | 156,00 | 156,00 | 156,00 |
+| **M10** | **14,03** | **330** | **77.16499999999999** | **77,16** | **77,17** | **77,17** |
+| M11 | 11,13 | 480 | 89.03999999999999 | 89,04 | 89,04 | 89,04 |
+| M12 | 0 | 480 | 0 | 0,00 | 0,00 | 0,00 |
+
+**Un seul montant bouge, de +1 centime, et il va a l'endroit que le calcul a la main
+donnait.** Les cinq salaries de la fixture (taux ronds, 480 min) : **verifie, aucun ne
+bouge** — leur brut est un nombre entier de centimes, donc rien a arrondir. A l'echelle du
+domaine : les **10 887** couples taux x minutes mesures gagnent le centime qui leur
+revenait, et **aucun** ne part dans l'autre sens.
+
+### LE RAYON ETAIT FAUX — il est de TROIS clauses, pas deux
+
+Mon releve precedent annonçait deux clauses. **Il en manquait une**, et c'est un banc de la
+maison qui l'a trouvee en rougissant :
+
+| | |
+|---|---|
+| `n°482` ① | la photo gelee passe a la **regle ecrite**, raison ecrite dans l'en-tete. J'ai ajoute une clause **①bis** qui nomme la liste EXACTE des bords qui changent et exige qu'elle ne contienne rien d'autre : **un seul bord sur vingt-huit** |
+| `bugs947/l04` ⑤ | **la clause que j'avais manquee.** Un « REFUS MOTIVE » ecrit « *pour qu'une correction future voie du premier coup ce qu'elle casse, et ou* » — il a servi exactement a cela, sur moi. Refus leve, avec sa raison |
+| ma ⑫ | passe de **1 centime a 0**, sans changer de forme : elle mesurait l'ecart, elle mesure maintenant sa fermeture. L'ancien chiffre (7716) y reste, pour que ce qui a ete ferme se lise encore |
+
+⚠ **Deux corrections de fait a la decision elle-meme**, par la mesure :
+1. Elle annonçait deux bords changeants dans `n°482` (1,005 **et** 2,675). Il n'y en a
+   **qu'un** : `2.675` rendait **deja** 2,68 (son double tombe au-dessus du demi).
+2. Elle citait mon rayon de deux clauses — le mien etait incomplet, voir ci-dessus.
+
+### Et la reponse a l'objection du refus
+
+Le refus S065-2 disait : « *aucune des deux corrections proposees ne la supprime, elles la
+DEPLACENT* ». L'objection etait juste **en general** — c'est precisement pourquoi il fallait
+mesurer au lieu de raisonner. Sur les 1 440 720 couples du domaine reel de la paie, le
+nettoyage du bruit corrige 10 887 montants et n'en deplace **aucun** dans l'autre sens. Le
+deplacement redoute demanderait une valeur portant plus de quinze chiffres significatifs
+d'intention : un montant n'en a jamais. `kraftstoff/logic.test.js`, que le refus citait,
+reste vert **sans retouche**, parce qu'il calcule ses attentes AVEC `rund2`.
+
+### Le vert, module par module
+
+| | |
+|---|---|
+| mon banc au centime | **44/44** (M10 rejoint la boucle des profils) |
+| `n°482` | **5/5** (① reecrite, ①bis ajoutee) |
+| `bugs947/l04` S064/S065 | **6/6** (⑤ levee) |
+| `modules/lohn` | **1804** |
+| `modules/ln` (LNW) | **989** |
+| `modules/statistik` | **728** |
+| `modules/kraftstoff` | **746** |
+| `modules/dokumentation` | **168** |
+| `vt-lns/nachweis` + `lib/format.test.js` | **103** |
+| les trois bancs qui citent `format.js` par ligne | **58** |
+| eslint | aucune remarque |
+| Gate Sweep | **673 / 4206 / 0 rouge / 3197 / 69** — identique |
+
+Le releve de rayon a ete refait **systematiquement** cette fois : tous les bancs qui
+nomment `rund2` ou `geldLinie`, module par module, plutot qu'une liste supposee.
+

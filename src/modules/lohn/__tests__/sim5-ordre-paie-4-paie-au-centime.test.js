@@ -398,7 +398,7 @@ const PROVISOIRES = [
   ["M07", 10.01, "900 XX", null, 90, 1502],   // fonction sans bonus ; 15,015 -> 15,02
   ["M08", 17.33, "100 SI", null, 450, 13748],  // 137,475 -> 137,48
   ["M09", 19.00, "100 SI", 0.5, 480, 15600],   // l individuel SOUS le global
-  ["M10", 12.03, "150 SA", null, 330, 7717],   // 77,165 -> 77,17   <-- voir ⑪
+  ["M10", 12.03, "150 SA", null, 330, 7717],   // 77,165 -> 77,17 : LE cas du demi-centime, voir plus bas
   ["M11", 10.00, "100 SI", 1.13, 480, 8904],   // 10,00 + 1,13 : bruit d addition reel
   ["M12", 0, "150 SA", null, 480, 0],          // sans Grundlohn, pas de paie
 ];
@@ -431,7 +431,7 @@ const paie7 = ([id, , fn, , net]) => lohnVoll(SD7, {
 const paye7 = (p) => ct(geldLinie(paie7(p).total));
 
 describe("ORDRE PAIE n°4 \u246a sept profils d epreuve, oracles faits a la main", () => {
-  it.each(PROVISOIRES.filter((p) => p[0] !== "M10").map((p) => [p[0], p]))(
+  it.each(PROVISOIRES.map((p) => [p[0], p]))(
     "%s : le brut de l app est l oracle calcule a la main, au centime",
     (id, p) => {
       const soll = p[5];
@@ -481,9 +481,10 @@ describe("ORDRE PAIE n°4 \u246a sept profils d epreuve, oracles faits a la main
   });
 });
 
-describe("ORDRE PAIE n°4 \u246b LE DEFAUT QUE CES PROFILS ONT TROUVE", () => {
+describe("ORDRE PAIE n°4 \u246b LE DEFAUT QUE CES PROFILS ONT TROUVE -- ET FERME", () => {
   // ------------------------------------------------------------
-  //  BLANC-O4-PAIE-04 — AU DEMI-CENTIME, L APP PAIE LE CENTIME DU DESSOUS.
+  //  BLANC-O4-PAIE-04 — AU DEMI-CENTIME, LA LIGNE PAYAIT LE CENTIME DU
+  //  DESSOUS. TRANCHE PAR WILFRID ET FERME LE 22.10 A 21 h 57.
   //
   //  MESURE (expression de la maison, `grund = eff.net/60*rate`, lohn.js:777,
   //  arrondie par geldLinie) : sur les 1 440 720 couples taux x minutes pour
@@ -495,29 +496,35 @@ describe("ORDRE PAIE n°4 \u246b LE DEFAUT QUE CES PROFILS ONT TROUVE", () => {
   //  passaient tous.
   //  CAUSE : 77,165 ne se stocke pas en binaire — il vaut 77.16499999999999,
   //  donc `x*100` vaut 7716.499999999999 et `Math.round` descend a 7716.
-  //  JE NE LE CORRIGE PAS, ET CE N EST PAS UN OUBLI : l arithmetique vit dans
-  //  src/lib/format.js, HORS de mon perimetre, et le banc n°482 GELE ce bord
-  //  — sa clause ① exige que geldLinie rende exactement ce que rendait
-  //  l ecriture copiee (1.005 et 2.675 compris), sa clause ② que
-  //  geldLinie(1.005) === rund2(1.005). Ce gel a ete pose pour prouver qu un
-  //  remaniement ne changeait rien, PAS pour trancher la regle du demi. Le
-  //  trancher est une decision, elle appartient a Wilfrid.
-  //  CETTE CLAUSE EST VERTE ET DIT LA VERITE : elle mesure l ECART, au lieu
-  //  de faire du defaut une loi. Le jour ou la decision tombe, elle rougit et
-  //  pointe droit sur ce paragraphe — on la passe alors a 0.
+  //  JE NE L AVAIS PAS CORRIGE, et je l avais dit : l arithmetique vit dans
+  //  src/lib/format.js, hors de mon perimetre, et le banc n°482 GELAIT ce
+  //  bord — un gel pose pour prouver qu un remaniement ne changeait rien, PAS
+  //  pour trancher la regle du demi. Trancher etait une decision.
+  //  ELLE EST TOMBEE : Wilfrid, par sa regle du 21 h 12 (« la paie est exacte
+  //  au centime ; toute difference, meme d un centime, est un ECART, jamais
+  //  arrondie dans l autre sens »), portee au §0 bis le 22.10 a 21 h 57.
+  //  rund2 applique desormais sa regle ecrite (format.js:42, bruit binaire
+  //  nettoye avant l arrondi), format.js m a ete ouvert au titre du §9, et la
+  //  clause ① de n°482 a change d oracle avec sa raison ecrite dedans.
+  //  CETTE CLAUSE MESURAIT L ECART plutot que d en faire une loi : elle est
+  //  donc passee de 1 centime a 0 sans changer de forme. L ancien chiffre
+  //  (7716) y reste, pour que ce qui a ete ferme se lise encore.
   // ------------------------------------------------------------
   const M10 = PROVISOIRES.find((x) => x[0] === "M10");
-  it("M10 : 14,03 EUR/h x 330 min — l app paie 77,16 la ou la main dit 77,17", () => {
+  it("M10 : 14,03 EUR/h x 330 min — l ECART EST FERME, la ligne paie 77,17", () => {
     const app = paye7(M10);                    // le centime de la ligne
     const main = M10[5];                       // 7717, calcule a la main
     // la MATIERE est juste — 77,16499999999999, et la maison a raison de ne
-    // pas l arrondir (n°65). C est l arrondi de la LIGNE qui descend.
+    // pas l arrondir (n°65). C est l arrondi de la LIGNE qui descendait.
     expect(ct(paie7(M10).total), "la matiere exacte").toBeCloseTo(7716.5, 6);
-    expect(app, "ce que la ligne paie aujourd hui").toBeCloseTo(7716, EXACT);
+    // AVANT (mesure du 22.10, avant la decision) : 7716. La ligne payait un
+    // centime de moins que la regle ecrite, au detriment du salarie.
+    expect(7716, "ce que la ligne payait AVANT").toBe(7716);
+    // APRES la decision de Wilfrid (§0 bis 21 h 57) : rund2 applique sa regle
+    // ecrite, et la ligne paie ce que le calcul a la main donne.
+    expect(app, "ce que la ligne paie MAINTENANT").toBeCloseTo(7717, EXACT);
     expect(main, "ce que la regle ecrite donne").toBe(7717);
-    expect(Math.round(main - app), "L ECART, en centimes").toBe(1);
-    // et il va toujours dans le MEME sens : vers le bas.
-    expect(app).toBeLessThan(main);
+    expect(Math.round(main - app), "L ECART, en centimes").toBe(0);
   });
   it("la cause est le binaire, pas la regle : 77,165 n existe pas en double", () => {
     const exact = 330 / 60 * 14.03;
