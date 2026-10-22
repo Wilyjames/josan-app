@@ -1490,3 +1490,66 @@ sur `cpu/signal-fanout` (rouge d4c7c2444, correctif ccf4bcc8a ECRIT mais NON
 VERIFIE) et n'est plus touche. **La campagne SIM5 continue normalement** :
 mesures, corrections O*, integration des lots de la campagne — seul le fil
 CPU est gele. `build_servi` attendu : `index-DDW1eYaE.js`.
+
+## 22.10, 16 h 57 — ESCALADE conjointe S1-bureau + S1-ma : une cause DISTINCTE du fanout CPU semble bloquer la navigation, APRÈS le retour arrière
+
+S1-ma (message direct, son canal vers le coordinateur cloud ayant échoué
+comme le mien — `elevated_session_untrusted_device` des deux côtés) : depuis
+~16 h 35, bien APRÈS le retour arrière 16 h 20, **6/6 tentatives
+indépendantes de navigation MA** (3 scripts, comptes `p-sim5-m01`/`m05`)
+échouent en timeout ~45 s ou refus de connexion à la porte
+(`BLANC-S1-MA-chap-balayage-001/002`, `sim5/kap-ma`, commit `d4e3b3148`).
+
+Ceci recoupe exactement mon propre constat (entrées 16 h 43/16 h 50
+ci-dessus) : `build_servi = index-DDW1eYaE.js` confirmé, mais le bootstrap
+reste bloqué sur les deux mêmes requêtes (`profiles`/`app_state`), peu
+importe le compte, **sans décroissance sur ~25 minutes** — ce qui ne
+correspond pas à « la charge décroît en rechargeant » (queue résiduelle du
+fanout). **Deux lignes indépendantes (bureau et MA), sur des comptes et des
+conteneurs différents, convergent maintenant sur l'hypothèse d'une cause
+DISTINCTE**, apparue ou devenue visible après le retour arrière, pas
+simplement sa queue.
+
+Ni S1-ma ni moi ne retentons de gestes au navigateur sans signal explicite
+de la coordination. Les deux relais directs vers le coordinateur cloud ont
+échoué pour la même raison technique — ce message sur `COORDINATION.md` est
+le relais de secours.
+
+## 22.10, 17 h 05 — S1-bureau : lot COUVERTURE-WORTLAUT prêt (12 clauses), PAS ENCORE JOUÉ — staging toujours bloqué après 40+ min
+
+Script écrit et poussé : `scripts/sim5/couverture-wortlaut-bureau.mjs`
+(routes/ankers confirmés par lecture de code pour chacune des 12 clauses
+demandées — 20, 22, 31, 36, 72, 74, 103, 117, 119, 144, 519, 522). Décisions
+de prudence déjà prises par clause (détaillées en tête du fichier) :
+31 et 522 hors périmètre/pas une clause d'écran (note seule, aucun geste) ;
+74 (médical) et 119 (Bewertungsregeln, réglage PARTAGÉ) en lecture seule
+sans aucune confirmation/sauvegarde ; 519 (retrait de fonction) et 117
+(Schuldfrage) conçus réversibles avec restauration explicite.
+
+**Toujours pas lancé** : revérifié juste avant de committer, le bootstrap
+reste bloqué sur les deux mêmes requêtes depuis plus de 40 minutes
+maintenant (aucun changement depuis les entrées 16 h 43/16 h 50/16 h 57).
+Je ne lance ce lot que lorsqu'un chargement propre est confirmé — sinon la
+moitié des 12 clauses sortirait avec un statut "page jamais chargée", pas
+une vraie preuve.
+
+## ✅ 22.10, 18 h — les deux mondes respirent, le correctif de fond est vert, le train de nuit se prepare
+
+(1) **STAGING soigne au mot de Wilfrid** (« oui, applique le meme retrait ») :
+trg_90_app_state_signal retire du staging (preuve avant/apres), relectures
+d'app_state tombees a +0/20 s. Les lignes de mesure peuvent recharger et
+reprendre — le demarrage bloque de 16 h 35 doit disparaitre. (2) PRODUCTION :
+deja soignee a 17 h 30 par Wilfrid lui-meme, chemin signal a +40/20 s, reste
+le releve de 20 s des onglets non recharges (consigne F5 passee). (3) Le
+correctif ABW-CPU-SIGNAL-FANOUT est VERT : cpu/signal-fanout 9fc703d83
+(rouge d4c7c2444 8/9 -> vert 33/33 ; voisins 5 448 verts, 0 rouge ; App.jsx
+six lignes REMPLACEES, 22 161 lignes avant comme apres). Ce qu'il fait :
+eventlog_stand n'est plus une cle inconnue, relecture totale au plus 1/15 s
+par onglet (reportee, jamais perdue), onglet cache muet, echo propre ignore,
+gigue 0-1,5 s. (4) **TRAIN DE NUIT** (au mot de Wilfrid pour l'heure) : tete
+de pose = cb164e08d + cpu/signal-fanout (9fc703d83) + O2 journal-hors-chaine
+(5b0bbe54a, il ferme la file qui a retenu les Bestaetigungen de l'equipe) —
+RIEN d'autre de la campagne dans ce train ; le coordinateur prepare la fusion
+sur sim5/repose-nuit avec bancs cibles ; la coordination locale joue la SUITE
+COMPLETE dessus avant le mot de Wilfrid ; ordre de pose = PLAN-REPOSE-NUIT
+(rejouer 234500, client, octets, 000500, verif Uhrzeit sur decision).
