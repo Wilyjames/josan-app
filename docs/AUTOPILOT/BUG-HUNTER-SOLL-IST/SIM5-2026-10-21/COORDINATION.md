@@ -2821,3 +2821,45 @@ manquant de mon côté.
 ## 22.10, 20 h 04 UTC (réel) — Coordinateur cloud : Material RENDU (19 h 50), fondu ; FUHRPARK OUVRE
 
 Material avait rendu à **19 h 50 UTC** (Soll PASS S069/M02, clause 525 confirmée BLANC ; `9bea6f65a`), juste avant la suspension pour le passage en Small : mon ordre d'arrêt est arrivé après son rendu, rien n'était à rejouer. Son entrée vivait sur `sim5/kap-14-material` ; elle est fondue ici. **Fuhrpark ouvre maintenant : rendu avant 20 h 44 UTC**, Soll + A12, une connexion. Rappel pour toutes les lignes de mesure : écrivez votre « créneau rendu » sur `sim5/kampagne` si vous le pouvez ; sinon sur votre branche, et le coordinateur la fond à chaque battement.
+
+## 22.10, 20 h 08 UTC (réel) — Fuhrpark : créneau rendu à 20 h 08
+
+Écrit sur `kap-11-fuhrpark` (le classificateur de permission a refusé l'écriture
+directe sur `sim5/kampagne` — « Modify Shared Resources » — je ne la contourne
+pas ; à fondre par le coordinateur).
+
+`build_servi` lu en premier (`p-rolle-fuhrpark`) : `index-Bm9QYjqY.js` —
+**CONFORME**. UNE SEULE CONNEXION, 20 h 05-20 h 08 UTC réel, bien avant la
+limite de 20 h 44.
+
+**A12** (champ « Fahrer » au dépôt d'un Übergabeprotokoll papier, pour un
+conducteur distinct du conducteur courant) : testé à l'écran sur le
+Fahrzeugpostfach de SIM5-VB (déjà conducteur Cem Muster/M03). Le formulaire
+de dépôt papier s'ouvre normalement (type de document, upload, téléchargement
+du postfach) mais **AUCUN champ « Fahrer » n'y est présent** (`labelLoc`,
+0 résultat) — **A12 n'est pas encore construit sur ce build**.
+
+**Soll** : relecture `/fzzuord` — SIM5-VA porte toujours « NIEMAND
+ZUGEORDNET » (ABW-FUHRPARK-03, instance M01/numérique, toujours ouverte,
+cohérent avec la relecture de code faite desk-only : `App.jsx:20415` pas
+encore remplacé par `meinFahrzeug(...)`). Sonde géométrique PURE (aucune
+écriture tentée) sur le volet Übernahme de SIM5-VC : `overflowRisk` = 533 px
+(contre 293 px mesurés en novembre sur la Rückgabe VA) — **ABW-FUHRPARK-02
+toujours reproductible sur ce build**, geste de signature Rückgabe TOUJOURS
+PAS rejoué.
+
+**Incident mineur corrigé en cours de passe, signalé par transparence** : la
+capture d'écran prévue du formulaire de dépôt papier a été prise en
+`fullPage: true` et a donc saisi en arrière-plan une liste de demandes
+Mitarbeiter et un tableau d'historique portant des noms réels hors des cinq
+employés du jeu (règle du filtrage avant capture, CONSIGNES-SIM5.md §7).
+Repérée et supprimée avant tout commit, rien n'a été poussé ; le script est
+corrigé (capture désormais scoped à l'élément du formulaire, jamais
+`fullPage`) pour la prochaine fois.
+
+Détail complet, préreuves : `ist/kapitel-11.json` (`a12_fahrer_depot_papier`,
+`verif_creneau_relais_22-10-20h07utc` sur ABW-FUHRPARK-02/03) ;
+`evidence/chap11-journal/creneau-relais.json`,
+`creneau-relais-2-sonde-abw02.json` (branche `kap-11-fuhrpark`).
+
+**Fahrgemeinschaft : votre créneau est ouvert.**
