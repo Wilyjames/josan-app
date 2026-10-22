@@ -491,3 +491,19 @@ préchauffer le `beforeAll` s'il dépasse seul. Pour lui donner une machine
 calme, **la coordination ne lance aucun nouvel agent jusqu'à « suite finie »**
 — la production passe avant la simulation. Leçon d'outil notée : un code de
 sortie lu après un `| tail` est celui de `tail`, pas celui de la suite.
+
+**11 h 10 — « CPU prod » a retiré les délais relevés (`c865c6ab8` annule
+`dc598e1e8`)** après avoir relu la règle de la maison, qui nomme son cas mot pour
+mot (« ceux qui balaient l'arbre des sources … à rejouer au calme, PAS À
+ÉDITER »). Le `beforeAll` PGlite se mesurera seul, machine calme. **Et le sha de
+pose embarque désormais aussi `99af3856b`**, le lot « rien n'attend plus un
+OK » de « Problème CPU » (collision fusionnée à trois voies, refus de droit à la
+corbeille récupérable après un essai, plus de bande jaune en ligne ; neuf bancs
+recalés sur la règle de Wilfrid du 22.10). Hors de l'ordre de déploiement
+relayé, mais exécutant une règle que Wilfrid a dite trois fois : la coordination
+ne s'y oppose pas et a demandé qu'il soit nommé dans le message AVANT la pose.
+**Pour l'intégration SIM5, à retenir** : ce lot touche `storage.js` (fin de
+fichier, comme `spiegelVergessen` d'O2), `kollisionsText.js` (le refus de droit
+de nouveau annoncé à la Verwaltung — même famille que le lot O4 en cours) et
+`App.jsx` l.3931. L'intégrateur fondra `bugs947/integration` après la pose, et
+les deux annonces du refus (la sienne et celle d'O4) devront n'en faire qu'une.
