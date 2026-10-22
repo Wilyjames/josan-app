@@ -275,5 +275,12 @@
       "A16 : lors de ma confirmation d une Schicht (meme geste que BLANC-O3-FAMILLE-FUHRPARK-01-C2 -- blanc-o3-fuhrpark-c2-schicht-badge.mjs deja ecrit), noter l heure UTC exacte du clic/de la reponse reseau, utile a S1-planung pour correler avec sa propre mesure SAP/Share sur la meme Schicht."
     ],
     "pas_d_action_immediate": "Aucune connexion ouverte sur la seule base de ce message -- j attends que l ordre reel (COORDINATION.md) me rende la main."
+  },
+  "RELAIS_SUSPENDU_19H27_UTC_REEL": {
+    "source": "COORDINATION.md (commit eeea2ff76, coordinateur cloud) + confirme independamment par cross-session message 19h26",
+    "cause": "4 constats concordants en 27 min reelles : POST /auth/v1/token sans reponse (LN+Statistik, 18h52 et 19h18), 503 repetes sur profiles/app_state (S1-bureau, 19h17-19h19), malgre build_servi conforme (index-Bm9QYjqY.js). Classe BLOCKED_ENV explicitement, pas un ecart produit -- coherent avec mes propres BLANCs (001-005, dont le 504 reel sur le meme endpoint auth).",
+    "regle": "AUCUNE ligne de mesure ne se connecte jusqu a ce que la coordination principale ecrive << staging sain >>. Le creneau de Material (qui avait la main) reste ouvert, pas saute -- les 40 min sont gelees pendant la suspension.",
+    "regle_annexe_node_check": "Verifier un script modifie par node --check <fichier> SEULEMENT -- JAMAIS node -e \"import(...)\"  (l import EXECUTE le script). Je n ai utilise que node --check sur mes propres scripts jusqu ici (blanc-o3-fuhrpark-c2-schicht-badge.mjs) -- deja conforme, rien a corriger retroactivement.",
+    "action": "Pas de connexion. J attends << staging sain >> ecrit par la coordination principale dans COORDINATION.md avant de reprendre quoi que ce soit (y compris mon propre tour deja identifie : A15/A16, S012/S018/S021, SAP/Share, 554)."
   }
 }
