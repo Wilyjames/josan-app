@@ -1,0 +1,25 @@
+{
+  "konto": "p-rolle-statistiker",
+  "creneau": "mandat direct coordinateur 19h16 (A17, remontee des couts)",
+  "ouverture_reelle_utc": "2026-10-22T19:18:09.395Z",
+  "maison": {
+    "haus": false,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": true,
+    "laedt": false,
+    "pfad": "/"
+  },
+  "build_servi": "index-Bm9QYjqY.js",
+  "liens_disponibles": [],
+  "kosten_zuordnung": {
+    "present": 0
+  },
+  "rentabilitaet": {
+    "present": 0
+  },
+  "wirtschaft": {
+    "present": 0
+  },
+  "fermeture_reelle_utc": "2026-10-22T19:18:53.702Z"
+}
