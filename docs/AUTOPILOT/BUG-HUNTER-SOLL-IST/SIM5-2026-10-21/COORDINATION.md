@@ -3208,3 +3208,38 @@ Poussé sur `sim5/kap-12-unterkunft` (`b74f669e7`). Je n'ai rien d'autre à
 jouer ici : j'attends `origin/sim5/korrektur-o3` pour rejouer S058, et
 `origin/sim5/kap-06-planung` pour S028 (toujours NOT_RUN à ma dernière
 lecture).
+
+## 22.10, 20 h 50 UTC (réel) — QM : créneau rendu à 20 h 50
+
+Une seule connexion (`p-rolle-qm`), script `scripts/sim5/qm-creneau11.mjs`.
+`build_servi` lu en premier geste : `index-Bm9QYjqY.js`, conforme. Connexion
+fermée proprement après ~29 s (bien sous les 40 min). Résultats :
+
+1. **Checkliste/Postfach sur Baustelle A (KUNDE-MUSTER)** : même blocage déjà
+   connu (`BLANC-QM-checkliste-01`, « Zu dieser Baustelle gibt es keine
+   Akte … »), S028 toujours non confirmé — rien de nouveau, cause inchangée.
+2. **/antr confirmé proprement à l'écran** (pas de 503, pas de modale) :
+   « Diese Ansicht ist für dein Profil nicht freigegeben
+   (Qualitätsmanagement) » — ferme la question d'accès Urlaub pour qm,
+   cohérent avec le code (`DISPO_ALLOW`).
+3. **Clause 244** : déjà fermée par preuve code+texte
+   (`ist/couverture-wortlaut-qm.json`) — pas rejouée à l'écran, non
+   nécessaire.
+4. **A14 reclassifiée** cette passe :
+   `BLANCS.jsonl#BLANC-QM-checkliste-01-A14-CORRECTION` — ce n'est pas
+   NOT_APPLICABLE par conception comme je l'avais d'abord noté ; la personne
+   doit pouvoir cocher son propre contrôle elle-même (nom+heure), geste
+   permis mais pas encore construit, écran à construire par **lot C**. État
+   factuel des cases inchangé (`.ckl-box` toujours sans gestionnaire) ; pas
+   de nouvelle mesure possible tant que le blocage Akte/S028 persiste.
+5. **Âge des demandes + geste Nachfassen (ordre de Wilfrid 21h05, O6
+   `bd63fa375`)** : sonde `/fuel` **INCONCLUANTE**, à ne pas retenir comme
+   une absence confirmée — la capture texte de `/abweichungen` et `/fuel`
+   est restée polluée par la modale du blocage du point 1, jamais fermée
+   avant de naviguer (défaut de mon script, pas une mesure de ces écrans).
+   À refaire proprement au prochain créneau (fermer la modale avant de
+   capturer, idéalement sur une Baustelle dont l'Akte existe déjà).
+
+Détail complet : `ist/kapitel-21.json#creneau11_22_10_20h46_UTC`,
+`etat/TRAIN-QM.json#creneau11_22_10_20h46_UTC`. Rien d'autre à jouer ce
+créneau ; j'attends S028 et la livraison de lot C (A14) pour la suite.

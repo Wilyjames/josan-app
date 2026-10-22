@@ -17,7 +17,7 @@
   "baustellen_checkliste_ajout_de_wilfrid": {
     "teste_de_bout_en_bout": "OUI, sous p-rolle-qm, Baustelle A (KW45), deux chemins independants.",
     "resultat_ouverture": "ECHEC reproductible 2/2, cause identifiee par lecture de code (S028 non confirme -> weekEinsaetze ignore toute ligne sans nom). BLANC-QM-checkliste-01 + sa precision sur les droits (BLANCS.jsonl). PAS UN DEFAUT D'APPLICATION.",
-    "cocher_chaque_point": "N'EXISTE PAS par conception (Checkliste.jsx, commentaire explicite + .ckl-box sans gestionnaire) — NOT_APPLICABLE, a confirmer a Wilfrid plutot qu'a corriger.",
+    "cocher_chaque_point": "RECLASSIFIE le 22.10 ~20h40 UTC (A14, ECRANS-MANQUANTS.md:67, confirme par Wilfrid) : ce n'est PAS NOT_APPLICABLE par conception comme je l'avais d'abord note. L'app ne coche jamais d'elle-meme (ca reste vrai, .ckl-box sans gestionnaire, Checkliste.jsx) mais la personne doit pouvoir cocher SON PROPRE controle elle-meme, avec nom+heure — geste PERMIS, pas construit. Ecran a construire par lot C (pas O3/phasec). Voir BLANCS.jsonl#BLANC-QM-checkliste-01-A14-CORRECTION.",
     "persistance_par_rechargement": "Verifiee : l'echec d'ouverture persiste identiquement apres rechargement complet.",
     "ce_que_ca_declenche": "Toujours non mesurable, S028 toujours bloque a la cloture de cette passe (voir ci-dessous)."
   },
@@ -65,5 +65,17 @@
       "9) Filtrer par les cinq noms du jeu avant toute lecture détaillée des écrans personnel restés dans le balayage.",
       "10) À la fin de cette passe unique : mettre à jour kapitel-21.json/kapitel-22.json/balayage-ecrans-qm.json/TRAIN-QM.json et pousser, que le résultat soit un progrès ou une confirmation que rien n'a bougé."
     ]
+  },
+  "creneau11_22_10_20h46_UTC": {
+    "deroule": "Relais rouvert (staging sain en Small, 90 connexions). Une seule connexion (p-rolle-qm), script scripts/sim5/qm-creneau11.mjs. build_servi lu en premier geste : index-Bm9QYjqY.js, conforme. Fermeture propre, aucun contexte laissé ouvert. Fenêtre tenue (connexion ~29s, bien sous les 40 min allouées).",
+    "resultats": [
+      "Checkliste/Postfach sur Baustelle A (KUNDE-MUSTER) : MEME blocage connu (BLANC-QM-checkliste-01, « keine Akte », S028 toujours non confirmé) — rien de nouveau, cause inchangée.",
+      "/abweichungen et /fuel : navigation OK (pas de 503), mais capture texte polluée par la modale du blocage ci-dessus restée ouverte (défaut du script, modale jamais fermée avant de naviguer) — PAS une mesure fiable de ces écrans, à refaire au prochain créneau.",
+      "/antr : refus PROPRE et net à l'écran (pas de modale, pas de 503) — « Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — confirme à l'écran ce que le code (DISPO_ALLOW) disait déjà : qm n'a pas accès à Urlaub.",
+      "Clause 244 : déjà fermée par preuve code+texte (ist/couverture-wortlaut-qm.json) — pas rejouée à l'écran, non nécessaire.",
+      "A14 (cases Checkliste) : reclassifiée cette passe (BLANCS.jsonl#BLANC-QM-checkliste-01-A14-CORRECTION ; TRAIN-QM.json#baustellen_checkliste_ajout_de_wilfrid.cocher_chaque_point) — écran à construire par lot C, pas encore livré ; état factuel des cases inchangé, pas de nouvelle mesure possible tant que le blocage Akte/S028 persiste.",
+      "Ordre Wilfrid 21h05 (âge des demandes + geste Nachfassen, Urlaub/Tankanfragen, O6 bd63fa375) : sonde /fuel INCONCLUANTE (même pollution de capture par la modale) — mentionne_alter_age=false et bouton_nachfassen_present=false ne sont PAS une confirmation d'absence, juste une non-mesure à refaire proprement."
+    ],
+    "a_refaire_au_prochain_creneau": "Fermer explicitement toute modale avant de naviguer/capturer ; relire /fuel et /abweichungen proprement pour l'âge/Nachfassen une fois ce correctif de script fait ; revérifier A14 à l'écran quand lot C aura livré ET que S028 aura débloqué l'ouverture de la Checkliste sur une Baustelle."
   }
 }
