@@ -225,3 +225,67 @@ entrée appelle `kompiliere()` dont le défaut est `schreiben = true` (l. 138,
 contourné proprement : j'ai **lu** l'expression dans `zitateImCode` et je
 l'ai lancée telle quelle, sans import et sans rien écrire. Mais tranche :
 l'outil composé garde-t-il son import, ou le refais-je sur ce modèle ?
+
+## Ajout 5 — clause 203 : un constat, et pourquoi je ne corrige pas
+
+**192 et 203 sont lues jusqu'au bout. 203 tient sur deux de ses trois
+parties, et la troisième porte un défaut de doctrine.**
+
+CE QUI TIENT. « Qui peut écrire à qui » : la table est bien **unique**
+(`chat/logic.js:543 CHAT_ABTEILUNGEN`, dix entrées), lue par le
+repository, par l'écran et par les bancs — `DispoPosteingang.jsx:17` le
+dit lui-même, « une seule autorité pour les deux bouts ». Les **trois
+exclus que Wilfrid nomme** (Statistiker, Teamleiter, Projektmanager) ne
+sont ni dans les `rollen` de la table, ni dans `CHAT_ALLES_LESER`
+(`["master","chefin"]`). Les deux sens sont gardés par la même table
+(`darfAbteilungChat` → `chatAbteilungenFuer` → la table). L'écran de
+réception de la Disposition existe (`DispoPosteingang.jsx`).
+
+LE CONSTAT. La clause dit : « elle se rouvre d'elle-même quand
+**quelqu'un** y réécrit ». Ce n'est tenu que d'un côté.
+
+- Le salarié qui réécrit rouvre le fil : `repository.js:940`, dans
+  `senden` — `if (st && st.archiviertAm) await …reaktivieren(konvId, {…
+  automatisch: true })`, avec le commentaire qui nomme le tort évité.
+- Le bureau qui répond **ne rouvre rien** : la branche
+  `istAbteilungFaden` de `dispoSenden` (`repository.js` ~1047) appelle
+  `fassadeSenden` directement et ne passe jamais par la l. 940.
+
+Et la garde « archivé = lecture seule » ne rattrape pas l'écart pour ce
+type de fil : `fassadeSenden` juge sur `konvArchiviert(konvId)`, dont son
+propre commentaire dit qu'il « ne rend `true` que sur un id à semaine
+datable ». Un fil d'Abteilung est `a_<abteilung>_<slug(nom)>` : pas de
+semaine, donc jamais `true`. **Le seul garde-fou est l'écran** —
+`DispoChatFaeden.jsx:275`, `const darf = darfSchreibenHier && !nurLesen
+&& !faden.archiviert`.
+
+POURQUOI C'EST UN DÉFAUT ET PAS UN DÉTAIL. C'est mot pour mot le cas que
+Wilfrid a déjà tranché, et que la façade cite au-dessus d'elle-même :
+« Q30 (“La lecture seule (vue empruntée R6, fil archivé) n'existe qu'à
+l'écran”, 02.09.2026) — Wilfrid a tranché : **bug franc** ». La garde a
+été descendue dans `fassadeSenden` pour tenir « pour tout appelant (autre
+écran, rejeu, vue empruntée qui oublie `nurLesen`) ». Pour les fils
+d'Abteilung, elle n'y tient pas.
+
+CONSÉQUENCE MESURABLE : un message posé par un autre appelant sur un fil
+archivé y reste, alors que l'inbox du bureau filtre sur `f.archiviert`
+(`DispoPosteingang.jsx:77`) et ne le montre plus — tandis que la cloche
+part quand même. C'est exactement le tort que la l. 940 dit éviter : « sa
+question tomberait dans une conversation que plus personne ne regarde ».
+
+**Rien n'est corrigé, pour deux raisons, et aucune n'est de la paresse.**
+1. La campagne impose de lire `BEFUNDE-M4.jsonl` AVANT de corriger. **Ce
+   fichier n'est pas sur ma branche, ni sur aucune branche distante que je
+   vois** (il est dans l'histoire, autour de `a6a66697c`). Donne-moi la
+   branche qui le porte, ou dis-moi si le constat y est déjà.
+2. La réparation est du **code applicatif** (descendre la garde dans la
+   façade, ou faire passer la branche Abteilung de `dispoSenden` par la
+   réouverture). C'est hors du feu vert que Wilfrid m'a donné. J'attends
+   son mot, comme pour A14.
+
+Mon avis sur la forme, pour quand le feu passera : la corriger à la CAUSE
+veut dire rendre l'état d'archivage d'un fil d'Abteilung **visible de la
+façade**, pas ajouter un second appel à `reaktivieren` dans `dispoSenden`
+— sinon le troisième appelant rouvrira le même trou.
+
+Il me reste 193 et 200 à lire, et 217 attend ta réponse sur `demo`.
