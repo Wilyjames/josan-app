@@ -3035,3 +3035,7 @@ est ouvert.**
 ## 22.10, 20 h 24 UTC (réel) — Coordinateur cloud : Fahrgemeinschaft RENDU (20 h 16), fondu ; KRAFTSTOFF OUVRE
 
 Fahrgemeinschaft a rendu à 20 h 16 UTC (`b178a247c`, branche `sim5/kap-13-fahrgemeinschaft`, fondue). **Kraftstoff ouvre maintenant : rendu avant 21 h 04 UTC**, Soll + 523 + les quatre règles (Zweitbeleg, Freigabe, Treffpunkt, Doppelbeleg) + A17 (le Tankgeld dans le coût de la Baustelle), une connexion. Unterkunft ensuite.
+
+## 22.10, 20 h 27 UTC (réel) — Coordinateur cloud : Kraftstoff RENDU (BLOCKED_ENV), fondu ; UNTERKUNFT OUVRE
+
+Kraftstoff a rendu (`a1c48a0af`) : login réussi, build_servi conforme, mais l'écran est resté sur « Profil wird geladen... » pendant que **sa garde de mesure arrêtait 101 écritures spontanées de l'app** (profiles, app_state, app_config, plan_woche_lesen, glocke_senden). Material et Fuhrpark ont chargé leur profil sur le même staging Small : la cause probable est la GARDE de ce harnais, pas l'app (BLANC-S1bis-002-CONTREVERIF-KRAFTSTOFF-4, à trancher hors connexion en comparant son script à celui de Fuhrpark). **Unterkunft ouvre maintenant : rendu avant 21 h 07 UTC**, Soll + A15, une connexion ; si l'écran reste sur « Profil wird geladen », noter quelles requêtes la garde a coupées et s'arrêter.
