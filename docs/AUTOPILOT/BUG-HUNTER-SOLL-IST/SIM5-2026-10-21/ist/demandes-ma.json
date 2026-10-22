@@ -2,10 +2,10 @@
   "schema": "sim5-demandes-ma-ist-v1",
   "run_id": "SIM5-2026-10-21",
   "ligne": "S1-MA",
-  "mesure_le": "2026-10-22T13:10:00.000Z",
+  "mesure_le": "2026-10-22T13:20:00.000Z",
   "methode": "UNION de DEMANDES-MA.jsonl depuis dix branches (git fetch frais) : origin/sim5/kampagne, kap-11-fuhrpark, kap-ln, kap-lohn, kap-12-unterkunft, kap-13-fahrgemeinschaft, kap-14-material, kap-15-kraftstoff, kap-21-qm, kap-06-planung. Dedoublonnage par CONTENU EXACT (clefs triees) : 48 entrees communes a toutes + 4 propres a kampagne/kap-06-planung/kap-12-unterkunft/kap-15-kraftstoff (identiques entre elles) + 11 propres a kap-11-fuhrpark (S054-M01..M05, S056-M01..M05, S057) = 63 entrees uniques, verifie qu'aucune branche ne porte une 64e entree absente de l'union. DEMANDES-MA.jsonl de cette branche recrit avec les 63 (triees par demande_le puis train puis instance). Triage par prerequis : joue en PRIORITE ce que la consigne nommait (S073 Kraftstoff, puis S054 Fuhrpark), puis le reste par cause commune.",
   "resume": {
-    "total": 65,
+    "total": 67,
     "hors_perimetre_s1_ma": 8,
     "deja_traite_ailleurs": 3,
     "blocked_env": 35,
@@ -505,6 +505,21 @@
       "verdict": "EN_COURS",
       "compte": "p-sim5-m01",
       "cause": "balayage-s1ma-ecrans.mjs lance sur M01 (heute/plan/stunden/chat/material/antr/profil + tutorial) -- resultat a verser a la prochaine mise a jour de ce fichier."
+    },
+    {
+      "instance": "S070-M0x/S071-M0x/S068.P03 (12 PRET_A_JOUER)",
+      "train": "material (DELEGUE_MA)",
+      "verdict": "BLOCKED_ENV (charge staging, a reprendre)",
+      "compte": "p-sim5-m01..m05",
+      "cause": "Avant de jouer, verification ciblee sous M01 (chap14-s070-s071-verif-m01.mjs) : la section Material ne montre AUCUNE position (0 offene Positionen, 0 Teile bei dir) alors que le train Material a prouve a l ecran (ist/kapitel-14.json, meme build_servi) que S069-M01 a bien sorti 3 unites vers M01. Deux tentatives independantes cette passe (13h02-13h15 environ) echouent sur des signatures DIFFERENTES de charge staging (connexion en timeout sans bandeau ; puis clic sur l onglet Material lui-meme en timeout 45s, page restee sur Heute avec plusieurs \"Wird geladen\" bloques) -- coherent avec la vague de lancements 14h40-15h00 Berlin notee par la coordination (plusieurs trains cloud actifs simultanement sur le meme staging). PAS DE TROISIEME TENTATIVE A L AVEUGLE (regle ne boucle pas) : a reprendre dans une fenetre moins chargee, en verifiant D ABORD si le probleme vient de la charge (reessayer simplement) ou d une vraie perte de persistance des sorties materiel (meme famille que BLANC-S1-chap3-005 / S010 -- cle sSeriell). Scripts prets : chap14-s070-s071-verif-m01.mjs (diagnostic), balayage-s1ma-ecrans.mjs (sweep generique).",
+      "prochaine_action_exacte": "1) Reprendre chap14-s070-s071-verif-m01.mjs dans une fenetre calme. 2) Si la section Material montre bien les 3 unites de M01 cette fois : jouer S070-M0x (confirmer Uebergabe) puis S071-M0x (Rueckgabe, PHOTO OBLIGATOIRE -- preparer un fichier image factice nomme, SIM5, avant de jouer) pour les 5 comptes, puis S068.P03 (lien profond QR cote salarie). 3) Si la section reste a 0 meme hors charge : ecrire un ABW (sortie materiel qui ne se propage pas a l ecran salarie), contre-verifier avec le train Material avant de le compter comme ecart ferme (regle 8)."
+    },
+    {
+      "instance": "S056-M05",
+      "train": "Fuhrpark (DELEGUE_MA, tranche par le coordinateur cloud 14h45 pt5)",
+      "verdict": "PRET_A_JOUER (pas encore tente cette passe, priorite a la verification Material)",
+      "compte": "p-sim5-m05",
+      "cause": "Script ecrit (chap11-s056-m05-panne.mjs), pas encore execute faute de fenetre calme (meme charge que ci-dessus). M01-M04 restent BLOCKED_ENV nommes (aucun vehicule bei mir, confirme S054)."
     }
   ],
   "prochaine_action_exacte": "1) Relayer au train Fuhrpark (kap-11-fuhrpark) les deux observations croisees de cette passe : S054-M01 (Ubernahme signee cote Fuhrpark mais AUCUN vehicule visible cote salarie — confirmation independante du blanc P04 deja ouvert) et S054-M03/S056-M03 (protocole papier jamais visible cote salarie, meme pour le sujet le plus attendu du contrat Panne/S056). 2) git fetch + revalider si origin/sim5/kap-06-planung a pose S028 (equipe sur une mission) : si oui, rejouer en priorite S073-M0x (Kraftstoff, 28/21/35 EUR attendus), S087/S088/S089-M0x/S091 (LN), S066-M0x (Fahrgemeinschaft), S103/S104/S108-M0x (QM) — 23 instances debloquees d'un coup. 3) Ecrire et jouer les 10 scripts PRET_A_JOUER restants (S070-M0x, S071-M0x, S068.P03, et trancher S056-M05) sur le modele chap3-s012.mjs/chap4-s021.mjs corrige."
