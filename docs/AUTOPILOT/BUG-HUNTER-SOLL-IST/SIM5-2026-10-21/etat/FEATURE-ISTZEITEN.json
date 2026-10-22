@@ -95,6 +95,13 @@
     "doc": "fix/FEATURE-ISTZEITEN-A17-KOSTEN-BAUSTELLE.md (8 decisions, frontiere Q15 tenue)",
     "voisins": "suite lohn complete 165 fichiers / 1790 verts ; lint 0 ; Gate Sweep 679 portes / 4245 verts / rot 0 (fonction pure, aucune porte nouvelle)"
   },
+  "les_21_rouges_sous_serrure": {
+    "statut": "FAIT — 18 verts rendu (AVANT 18 fichiers/27 clauses rouges, APRES 18/722 verts)",
+    "mesure": "lot A 048bfe030 (ROUTAGE.jsonl les_21) : 21 rouges sur ma tete nue, verts sur train-2 ; 3 = chaine LAUF-4 (non touches, train 3)",
+    "familles": "n337 ro 6->5 (ajustat) ; 9 bancs voisins volet 5 (racine src/__tests__) mis a jour en nommant l'ordre 15h12 ; state:azkkorrektur + state:lohnsonderfall -> BACKUP_KEYS (net-zero, citations 724+ intactes) + semis SQL (migration NOUVELLE ecrite jamais appliquee) ; bouton AZK dit son motif (i18n x5) ; ZeitumstellungHinweis (X18) a la liste des ecrans silencieux par dessein ; pins App.jsx bau7 (fenetre 3300) et S025-7 (qNet = e.sp.echt, n°275) ; vt2609-welt ENCADRE -> volet 4 plancher, oracle regenere par SON outil (cibles du cahier toutes verifiees), clause Stundenzettel=Brutto + terme mindest",
+    "serrure": "overlay local cebd49571 pour les runs, jamais fondu ni commite, retire apres",
+    "gate_sweep": "679 portes / 4245 verts / rot 0"
+  },
   "commits": [
     "7449bebc4 (concept)",
     "6772dc9c9 (volet 5)",

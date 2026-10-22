@@ -262,13 +262,13 @@ export const ZUSATZ_BACKUP_KEYS = [
   // a DÉJÀ été relancé, une ligne par tâche et par jour, et c'est la seule
   // chose qui empêche une relance de repartir à chaque ouverture d'écran.
   // Perdre cette clé, ce serait rendre toutes les relances neuves d'un coup :
-  // chaque porteur recevrait, le lendemain d'une restauration, la cloche de
-  // toutes ses tâches en retard. Elle rejoint donc la sauvegarde — et la
-  // sauvegarde SEULE : un Werksreset a le droit de repartir de zéro, puisque
-  // les tâches, elles, partent avec lui.
+  // chaque porteur recevrait, le lendemain d'une restauration, la cloche de toutes
+  // ses tâches en retard. Sauvegarde SEULE : au Werksreset, les tâches partent.
   "state:aufgabenerinnerung",
   "state:lnklaerung", "state:lnanfragen", "state:buero", "state:nachweis",
   "state:buerokonfig", "state:bueroabschluss", "state:lohnklaerung",
+  // 22.10.2026 — ISTZEITEN, sœurs de lohnklaerung : corrections AZK (ordre 1, 23 h) et Sonderfälle du plancher 8 h (volet 4, 15 h 05) — perdues à la restauration, des soldes AZK et des paies se réécriraient en silence.
+  "state:azkkorrektur", "state:lohnsonderfall",
   "state:fahrgemeinschaft", "state:unterkunft", "state:distanzmatrix", "state:bareme", "state:steuerfaelle",
   // Konzept 07.08 : les quatre clés sœurs du module Unterkunft…
   "state:unterkunft_zuordnungen", "state:unterkunft_vertraege",

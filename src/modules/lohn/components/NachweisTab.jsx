@@ -615,7 +615,8 @@ function AzkKorrekturPanel({ ma, monat, bereich, korrekturen, toast }) {
             placeholder={tt("Pflicht — ohne Grund keine Korrektur")}
             onChange={(e) => setGrund(e.target.value)} /></label>
         <button className="btn sm" data-anker="lohn-nachweis-azk-korrektur"
-          disabled={!stunden || !String(grund).trim()} onClick={buchen}>
+          disabled={!stunden || !String(grund).trim()} onClick={buchen}
+          title={(!stunden || !String(grund).trim()) ? tt("Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht") : ""}>
           {tt("Korrektur buchen")}</button>
       </div>
       {desMonats.length > 0 && <div className="table-scroll" style={{ marginTop: 8 }}>

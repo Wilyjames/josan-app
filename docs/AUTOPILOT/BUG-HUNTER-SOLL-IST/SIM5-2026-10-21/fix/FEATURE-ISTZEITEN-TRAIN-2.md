@@ -320,6 +320,60 @@ M06-M12 ne touchent pas le demi-centime corrigé. Mon côté n'a rien à
 rechiffrer ; au prochain train qui porte 693955b7b, mes bancs passent tels
 quels.
 
+## Les 21 rouges de la suite sous serrure (mesure du lot A, 048bfe030) — 18 rendus VERTS
+
+POURQUOI LA TÊTE GELÉE BOUGE : le lot A a joué la suite COMPLÈTE sous la
+serrure réseau et mesuré 21 bancs rouges sur ma tête nue 3f46457fe, verts sur
+train-2 (ROUTAGE.jsonl « les_21 ») — ma tête n'entrait pas au train 3 telle
+quelle. Consigne de la coordination (00 h 28) : les rendre verts, cause
+racine, sans skip, sans plafond relevé, sans assertion affaiblie ; NE PAS
+toucher kontrollen/leser-anker-poser/liens (chaîne LAUF-4, régénérée au
+train 3). Rejoué SOUS SERRURE (overlay local de cebd49571, jamais fondu ni
+commité, retiré après — la serrure arrive par le train).
+
+**AVANT** (ma tête + serrure, les 18 hors chaîne) : 18 fichiers rouges,
+27 clauses. **APRÈS** : 18 fichiers / 722 clauses, TOUT VERT. Par familles :
+
+1. **n337 ⑧** — remède 1:1 mesuré par lot A : « ajustat » entre aux mots
+   légitimes roumains (participe écrit juste, 2 occurrences : Kraftstoff +
+   ma clé AZK de l'ordre 1), la digue BAISSE ro 6 → 5.
+2. **Volet 5 (Uhrzeit, ordre 15 h 12) — 9 bancs voisins de `src/__tests__`
+   racine** qui épinglaient l'ancienne re-confirmation (lauf500.familie01b/
+   02/querschnitt, sollist.familie02, szenario.01/15/27b-P02/P03/P14) :
+   mis à jour EN NOMMANT l'ordre, témoins gardés (Baustelle/fonction/date
+   invalident toujours, la porte refuse toujours un vrai changement). Ils
+   avaient échappé au balayage voisin du volet 5 (leçon : la racine aussi).
+3. **Registres de protection (ordre 1 + volet 4)** : `state:azkkorrektur` et
+   `state:lohnsonderfall` entrent à `ZUSATZ_BACKUP_KEYS` (lib/backup.js,
+   net-zéro : lignes citées 724+ de kontrollen.mjs à l'octet près), à la
+   photographie démo (via backup.js, r25), et au semis SQL par MIGRATION
+   NOUVELLE ÉCRITE JAMAIS APPLIQUÉE
+   (20261022233000_istzeiten_azk_sonderfall_schreibmatrix.sql) — l15 ⑥.
+4. **Écrans** : le bouton AZK dit pourquoi il refuse (title + clé i18n ×5 en
+   fin de blocs) ; `schale/ZeitumstellungHinweis` (X18, arrivé par ma fusion
+   d'intégration, absent du train-2) entre à la liste des écrans silencieux
+   PAR DESSEIN de l'audit, avec sa contrepartie nourrie (banc X18).
+5. **Pins App.jsx** : bau7 — la fenêtre de mesure de saveIst passe à 3300
+   signes (S04+X18 l'avaient allongée, setIst à l'offset 2262), tous les
+   FAITS mesurés inchangés ; S025-7 — qNet compte les minutes CONSTATÉES
+   (`e.sp.echt`, n°275), le pin suit en le disant.
+6. **vt2609-welt** : ENCADRÉ PAR MESURE (worktrees jetables) — volet 5 vert
+   43/43, **volet 4 (5e1e25bc6, plancher 8 h) rouge 4/43** : la piste du lot
+   A confirmée, et son premier soupçon (a1c75a4b3) resté réfuté. Les
+   planchers de nov./déc. (après le Stichtag) entrent au Brutto du monde :
+   l'oracle est RÉGÉNÉRÉ PAR SON OUTIL (`ORAKEL_ABLEITEN=orakel`, toutes les
+   cibles du cahier vérifiées : Lohn 91 500, Kosten 130 830, matrice au
+   centime inchangés — seuls woche3/jalons/hiver portent les planchers), et
+   la clause Stundenzettel=Brutto s'étend du terme plancher (Lohnart 1006),
+   le même que VT-LNS §20 ① — dans le banc ET dans la dérivation.
+
+Lint 0 sur tous les fichiers touchés. Gate Sweep : **679 portes, 4 245
+contrôles verts, rot 0** (le JSON du sweep regénéré identique, restauré).
+Les 3 bancs de la chaîne LAUF-4 (kontrollen ①③⑦, leser-anker ⑬, liens ⑦⑧⑨)
+restent au lot C / train 3, non touchés, comme consigné.
+
+**Istzeiten : 18 verts rendu.**
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :

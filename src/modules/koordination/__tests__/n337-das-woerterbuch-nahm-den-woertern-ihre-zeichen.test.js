@@ -1113,7 +1113,11 @@ const PORTEURS_L209 = [
 // le détecteur la rapproche de l'accusatif « informację » qu'emploient
 // d'autres phrases. Rien n'a perdu ses signes ; elle est épinglée intacte
 // dans INTACTS_L209. Mesuré sur l'arbre du socle fusionné, pas sur une branche.
-const PLAFOND = { fr: 9, tr: 13, pl: 9, ro: 6 };
+// 22.10.2026 (ordre 1 AZK, 8b8ae15bf ; mesure du lot A, N337-RO-PLAFOND) : la
+// digue BAISSE, ro 6 → 5 — « ajustat » entre aux mots légitimes et ses DEUX
+// occurrences (Kraftstoff, AZK) sortent du compte. Un plafond qui baisse
+// n'est pas un masquage : il resserre la porte.
+const PLAFOND = { fr: 9, tr: 13, pl: 9, ro: 5 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");

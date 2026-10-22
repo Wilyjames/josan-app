@@ -46,7 +46,13 @@ export const MOTS_LEGITIMES = {
   tr: new Set(["yarin", "yukari", "imzalanan"]),
   // 02.10.2026 : « se poate planifica » est l infinitif, et non l impératif
   // « planifică » amputé de son signe.
-  ro: new Set(["planifica"]),
+  // 22.10.2026 (ordre 1, AZK manuel, 8b8ae15bf — mesure du lot A,
+  // N337-RO-PLAFOND) : « ajustat » est le participe roumain écrit juste,
+  // dans « Cont de carburant ajustat » comme dans la clé neuve « Cont de
+  // timp de lucru ajustat manual » ; le détecteur le rapprochait d une forme
+  // à signes, aucun signe n est perdu. Son entrée fait BAISSER la digue
+  // ro 6 → 5 (deux occurrences sortent du compte).
+  ro: new Set(["planifica", "ajustat"]),
   // 07.10.2026 : « Kasten » est le terme allemand que l'écran polonais garde
   // tel quel (« Ten Kasten », « ani nr faktury na Kasten »), comme le
   // français garde « Kästen ». Le soupçon est né quand « Dieser Kasten » est

@@ -227,7 +227,11 @@ describe("S015 · Team vom Vortag repris puis modifié", () => {
 });
 
 describe("S016 · début avancé de 2 heures", () => {
-  it("l'horaire change → l'empreinte change → la Bestätigung se redemande", async () => {
+  it("l'horaire change → la Bestätigung TIENT (ordre de Wilfrid du 22.10, 15 h 12) ; la Baustelle, elle, redemande", async () => {
+    // Avant le 22.10, l'heure avancée repassait orange. L'ordre (famille
+    // clause 553, volet 5 Istzeiten) : l'Uhrzeit ne périme plus une
+    // Bestätigung — rien à re-signer, le Mitarbeiter voit le nouvel horaire.
+    // Le témoin Baustelle prouve que la règle verte n'est pas désarmée.
     const w = woche([baustelle({ uhrzeit: "07:00-17:00", team: [["100 SI", "Anna Muster"]] })]);
     const e0 = eins(w)[0];
     await bestaetigungRepository.antwort({ tag: TAG, name: "Anna Muster", monday: MONTAG,
@@ -235,8 +239,12 @@ describe("S016 · début avancé de 2 heures", () => {
     w.blocks[0].days[0].uhrzeit = "05:00-15:00";
     const d = await bestaetigungRepository.list(TAG);
     const st = wochenStatus(w, d.conf, d.conf2).get(eins(w)[0].id);
-    expect(st.st).toBe("geaendert");
-    expect(st.aenderungen.map((a) => a.feld)).toContain("Uhrzeit");
+    expect(st.st).toBe("bestaetigt");
+    w.blocks[0].titles[0] = "Worms Hbf";
+    const d2 = await bestaetigungRepository.list(TAG);
+    const st2 = wochenStatus(w, d2.conf, d2.conf2).get(eins(w)[0].id);
+    expect(st2.st).toBe("geaendert");
+    expect(st2.aenderungen.map((a) => a.feld)).toContain("Baustelle");
   });
   it("une écriture cosmétique de l'horaire NE redemande rien", async () => {
     const w = woche([baustelle({ uhrzeit: "07:00-17:00", team: [["100 SI", "Anna Muster"]] })]);

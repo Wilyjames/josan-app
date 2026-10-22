@@ -13779,6 +13779,7 @@ export default {
     "zählt im Saldo": "compte au solde",
     "Lohn-Sonderfall gesetzt": "Cas particulier de paie marqué",
     "Lohn-Sonderfall aufgehoben": "Cas particulier de paie levé",
+    "Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht": "Heures et motif obligatoires — sans les deux, rien n'est enregistré",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27538,6 +27539,7 @@ export default {
     "zählt im Saldo": "counts in the balance",
     "Lohn-Sonderfall gesetzt": "Payroll special case set",
     "Lohn-Sonderfall aufgehoben": "Payroll special case lifted",
+    "Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht": "Hours and reason are required — without both, nothing is booked",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41297,6 +41299,7 @@ export default {
     "zählt im Saldo": "bakiyede sayılır",
     "Lohn-Sonderfall gesetzt": "Maaş özel durumu işaretlendi",
     "Lohn-Sonderfall aufgehoben": "Maaş özel durumu kaldırıldı",
+    "Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht": "Saat ve gerekçe zorunludur — ikisi olmadan hiçbir şey kaydedilmez",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55062,6 +55065,7 @@ export default {
     "zählt im Saldo": "liczy się w saldzie",
     "Lohn-Sonderfall gesetzt": "Przypadek szczególny płac ustawiony",
     "Lohn-Sonderfall aufgehoben": "Przypadek szczególny płac zniesiony",
+    "Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht": "Godziny i powód są wymagane — bez obu nic nie zostanie zaksięgowane",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -68822,5 +68826,6 @@ export default {
     "zählt im Saldo": "contează în sold",
     "Lohn-Sonderfall gesetzt": "Caz special de salarizare marcat",
     "Lohn-Sonderfall aufgehoben": "Caz special de salarizare ridicat",
+    "Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht": "Orele și motivul sunt obligatorii — fără ambele nu se înregistrează nimic",
   }
 };

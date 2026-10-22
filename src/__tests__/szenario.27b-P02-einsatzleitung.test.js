@@ -261,7 +261,12 @@ describe("B · la porte de Bestätigung", () => {
     await bestaetigungRepository.zuruecknehmen(TAG, DARIO.name, "Bestätigung war ein Irrtum");
     expect((await statusKarte(week)).get(mo.id).st).not.toBe("bestaetigt");
   });
-  it("B7 · Bestätigung VERSIONNÉE : l'heure change après le vert → la coche saute (re-confirmer)", async () => {
+  it("B7 · Bestätigung VERSIONNÉE : l'heure change après le vert → la coche TIENT (ordre de Wilfrid du 22.10, 15 h 12)", async () => {
+    // Avant le 22.10 la coche sautait (« sinon Anna se présente à la
+    // mauvaise heure »). L'ordre (famille clause 553, volet 5 Istzeiten) :
+    // l'Uhrzeit ne périme plus — Anna voit le nouvel horaire au miroir,
+    // rien à re-signer ; date/Baustelle/Treffpunkt/fonction invalident
+    // toujours (témoins au banc du volet 5).
     const week = macheWoche();
     const mo = schichtVon(week, ANNA.name, 0, 0);
     await bestaetigungRepository.antwort({
@@ -270,8 +275,7 @@ describe("B · la porte de Bestätigung", () => {
     });
     week.blocks[0].days[0].uhrzeit = "05:00-13:00"; // l'Einsatzleiter décale la Schicht
     const st = await statusKarte(week);
-    expect(st.get(schichtVon(week, ANNA.name, 0, 0).id).st,
-      "sinon Anna se présente à la mauvaise heure").not.toBe("bestaetigt");
+    expect(st.get(schichtVon(week, ANNA.name, 0, 0).id).st).toBe("bestaetigt");
   });
   it("B8 · WhatsApp-Rücklauf : saisi PUIS validé par l'Einsatzleitung — alors seulement le tableau bouge", async () => {
     const week = macheWoche();
