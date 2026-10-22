@@ -1,0 +1,1647 @@
+{
+  "konto": "p-rolle-einsatzleiter",
+  "quand": "2026-10-22T12:18:33.319Z",
+  "site": "B",
+  "jour": "Di",
+  "s029": {
+    "horaire": {
+      "bi": 6,
+      "avant": null,
+      "saute": "deja a la valeur de test, ou champ introuvable"
+    },
+    "bascule_samedi": {
+      "sequence": [
+        {
+          "etape": "ajout",
+          "on_juste_apres": true,
+          "on_apres_reload": true
+        },
+        {
+          "etape": "desactivation",
+          "on_juste_apres": false,
+          "on_apres_reload": false
+        },
+        {
+          "etape": "reprise",
+          "on_juste_apres": true,
+          "on_apres_reload": true
+        },
+        {
+          "etape": "restauration",
+          "on_juste_apres": false,
+          "on_apres_reload": true
+        }
+      ],
+      "etat_initial_on": false,
+      "etat_final_on": true,
+      "restauration_ok": false
+    }
+  },
+  "s030": {
+    "planungsassistent": {
+      "bi": 6,
+      "bouton_texte": "🧠 Assistent: 15 · ⛔ 110",
+      "panneau_pose": true,
+      "fakten": "⚠ KEIN SAKRA\n🚗 0/0 MIT AUTO\n🚘 3 FAHRZEUG(E) FREI\n🧠 Beste Vorschläge — Nähe · verfügbar · frisch · Note · günstig\n🔬 Platzwechsel\n0\nalte ★\n0/15\nmit Ereignissen\n0/15\nDimension aus — zu wenig Abdeckung\n⛔ Gesperrt: 110 · Dokument 110 · Abdel Rahman Karche (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Abdulkader Alhoumadi (Prüfungsschein 100 SI Sicherungsposten (abgelaufen · 19.07.26), Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Abel Zéphyrin Moffo (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Achile Colins Feunou Fotsing (Prüfungsschein 100 SI Sicherungsposten (abgelaufen · 09.10.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Ahmed Mohamoud Abdullahi (Bahnarzt-Untersuchung (abgelaufen · 10.10.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Alain Pierre Nguemnang (Prüfungsschein 250 BAE Bahnerder (abgelaufen · 09.04.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Alex Bolzano Nguefack (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Alice Muster (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Alparslan Kolbasar (Prüfungsschein 325 BÜP Bahnübergangsposten (abgelaufen · 07.02.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Amer Bervary (Prüfungsschein 150 SA Sakra (abgelaufen · 07.09.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Amir Reza Hashemi (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Annie Flore Begue Kouam (Bahnarzt-Untersuchung (abgelaufen · 30.09.26), Prüfungsschein 150 SA Sakra (abgelaufen · 23.06.26), Prüfungsschein 250 BAE Bahnerder (abgelaufen · 28.06.25), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Antoine Tchatchueng Kamdem (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Artem Zuentin (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Azem Alija (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Aziz Daoudi (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Bashar Alsaleh (Prüfungsschein 100 SI Sicherungsposten (abgelaufen · 19.07.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), BE-Probe Verwaltung (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Behzad Khairi (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Benoit Muster (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Bertan Bogazkaya (Prüfungsschein 100 SI Sicherungsposten (abgelaufen · 16.05.26), Prüfungsschein 325 BÜP Bahnübergangsposten (abgelaufen · 25.10.26), Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Besjan Berisha (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Brice Tchouami Yaho (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Callicles Merlo Nietcho (Prüfungsschein 150 SA Sakra (abgelaufen · 10.10.26), Prüfungsschein 250 BAE Bahnerder (abgelaufen · 01.11.25), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Cem Muster (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Christian Nwanchan Tekoh (Prüfungsschein 150 SA Sakra (abgelaufen · 02.05.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Cyrille Dubois Nono Nankap (Bahnarzt-Untersuchung (abgelaufen · 03.10.26), Prüfungsschein 100 SI Sicherungsposten (abgelaufen · 09.10.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Daniel Derr (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Daria Muster (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Darious Fonkou Tchoulla (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Deniz Kevin Bubrowski (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Dimitri Prado Deumeni Koungoue (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Dino Islamovic (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Edem Sleimani (Prüfungsschein 150 SA Sakra (abgelaufen · 22.03.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Edmond Ngano (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Elena Beispiel (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Emmanuel Brice Wafo Fotso (Prüfungsschein 250 BAE Bahnerder (abgelaufen · 08.07.26), Prüfungsschein 375 HIB Hilfsbediener (abgelaufen · 25.08.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Engin Muhacir (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Epraim Okbai (Prüfungsschein 150 SA Sakra (abgelaufen · 08.10.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Evrey Vaneck Nya Mendjiadeu (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Fahad Ahmad (Prüfungsschein 100 SI Sicherungsposten (abgelaufen · 10.10.26), Prüfungsschein 250 BAE Bahnerder (abgelaufen · 21.05.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Fidan Berisha (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Flaubert Ngogang Patio (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Franck-Victor Nami Tatchou (Prüfungsschein 150 SA Sakra (abgelaufen · 26.10.26), Prüfungsschein 250 BAE Bahnerder (abgelaufen · 09.04.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Garcia Lontsi (Prüfungsschein 375 HIB Hilfsbediener (abgelaufen · 29.09.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Gaspard Ngameleu (Prüfungsschein 100 SI Sicherungsposten (abgelaufen · 09.10.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Georgios Karavasileiadis (Psychologische Untersuchung (abgelaufen · 29.09.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Gökhan Boybeyi (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Hamza Kaddouri (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Hayreddin Öztürk Diyarbakis (Prüfungsschein 250 BAE Bahnerder (abgelaufen · 27.06.26), Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Hiruy Mehari (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Hodr Khodr (Prüfungsschein 150 SA Sakra (abgelaufen · 14.08.26), Prüfungsschein 250 BAE Bahnerder (abgelaufen · 01.02.21), Prüfungsschein 375 HIB Hilfsbediener (abgelaufen · 15.05.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Honore Kaptchumen Nzoupet (Prüfungsschein 100 SI Sicherungsposten (abgelaufen · 12.06.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Ilias Pirzada (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Ishaq Gran (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Jean Rodrigue Mongo (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Jimmy Jevremovic (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Job Franck Njanwouo Ndjampou (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Jojo Marco Taguele Vougmo (Prüfungsschein 375 HIB Hilfsbediener (abgelaufen · 29.09.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Jurij Gette (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Kaan Yilmazer (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Kamal Soulimani (Prüfungsschein 100 SI Sicherungsposten (abgelaufen · 22.07.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Lili Nidelle Diffo Eya´ane (Prüfungsschein 100 SI Sicherungsposten (abgelaufen · 03.04.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Lulzim Krasnici (Prüfungsschein 150 SA Sakra (abgelaufen · 07.10.26), Prüfungsschein 325 BÜP Bahnübergangsposten (abgelaufen · 22.03.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Lutrin Keitchoum Nzouabet (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Maarouf Sali (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Marc Aurel Tatchim Kamgne (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Maslah Yusuf (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Medard Keitchoum Nyanda (Prüfungsschein 250 BAE Bahnerder (abgelaufen · 27.06.26), Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Melih Müfettisoglu (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Mesut Akbas (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Mike Wilhelm (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Mohamed El-Chafik (Prüfungsschein 150 SA Sakra (abgelaufen · 08.03.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Mohamed Yusuf (Prüfungsschein 150 SA Sakra (abgelaufen · 30.09.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Mohammad Aitmad Ahmad Khan (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Mohammad Haqnwaz Khan (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Moses Berket (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Mustafa Ahmed Zaki Al-Baroodi (Prüfungsschein 100 SI Sicherungsposten (abgelaufen · 19.07.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Nasri Mohamed Obsiye (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Nazarius Ndong Njuhu (Prüfungsschein 150 SA Sakra (abgelaufen · 02.05.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Nick Marvin Müller (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Nour Almahdi Mieri (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Patherson Yonkeu Tchuizou (Prüfungsschein 150 SA Sakra (abgelaufen · 15.08.26), Prüfungsschein 325 BÜP Bahnübergangsposten (abgelaufen · 15.08.25), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Patrick Simo Tamo (Prüfungsschein 100 SI Sicherungsposten (abgelaufen · 09.10.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Reza Ansari (Prüfungsschein 250 BAE Bahnerder (abgelaufen · 16.08.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Rodrigue Marc Wandji Nkami (Prüfungsschein 100 SI Sicherungsposten (abgelaufen · 09.10.26), Prüfungsschein 250 BAE Bahnerder (abgelaufen · 28.06.25), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Roman Sayeedi (Prüfungsschein 250 BAE Bahnerder (abgelaufen · 22.10.22), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Romuald Wilfrid Nya (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Rudolf Danton Sihombing (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Saad Mohammed (Prüfungsschein 100 SI Sicherungsposten (abgelaufen · 19.07.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Said Al Shehab (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Saif Mohamed (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Salim Hamdaoui (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Saron afewerki (Prüfungsschein 100 SI Sicherungsposten (abgelaufen · 17.10.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Simon Ngosso Ntoumba (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Soufian Benali (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Thierry Kaka Yaffo (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Tobie Franck Manga Ndi (Prüfungsschein 250 BAE Bahnerder (abgelaufen · 11.06.26), Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Tugce Krasnici (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), U310 Person A (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), U310 Person B (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Ulrich Dumez Temgoua Koudjou (Prüfungsschein 250 BAE Bahnerder (abgelaufen · 01.11.25), Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Umut Vedat Avsar (Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Valery Ngankam (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Yannick Fongang Ngomo (Prüfungsschein 150 SA Sakra (abgelaufen · 26.10.26), Prüfungsschein 250 BAE Bahnerder (abgelaufen · 09.04.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Yasar Yaman (Prüfungsschein 150 SA Sakra (abgelaufen · 03.11.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Yasser Bervary (Psychologische Untersuchung (abgelaufen · 19.08.26), Prüfungsschein 100 SI Sicherungsposten (abgelaufen · 28.08.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Yvan Teddy Noumsi Kamgne (Prüfungsschein 150 SA Sakra (abgelaufen · 02.05.26), Prüfungsschein 250 BAE Bahnerder (abgelaufen · 28.03.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Yves Fabrice Ngassom Tchokouassi (Prüfungsschein 100 SI Sicherungsposten (abgelaufen · 21.10.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)), Yves Mendoza Nganwoua Nanwa (Prüfungsschein 100 SI Sicherungsposten (abgelaufen · 03.04.26), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt))",
+      "vorschlaege_leer": false,
+      "n_vorschlaege": 3,
+      "kandidaten_leer": false,
+      "kandidaten_gesperres_present": false,
+      "contient_0km": false,
+      "contient_km_estime": false,
+      "longueur_texte_kandidaten": 0,
+      "warum_texte_longueur": 438,
+      "n_boutons_engagement_vus_mais_non_cliques": 0
+    },
+    "distanz_korrektur": {
+      "n_lignes_visibles": 0
+    }
+  },
+  "build_servi": "index-DDW1eYaE.js",
+  "ecritures": [
+    {
+      "horodatage": "2026-10-22T12:18:41.136Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:41.458Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:41.612Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:41.654Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:41.654Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:41.660Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:41.751Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:41.751Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:41.757Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:41.886Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:42.069Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:42.541Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:42.862Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:43.133Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:43.774Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:44.412Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:44.535Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:45.036Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:45.423Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:45.653Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:46.016Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:46.708Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:47.087Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:48.219Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:48.706Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:49.477Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:49.482Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:50.078Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:50.460Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:50.647Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:50.658Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:51.028Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_schreiben",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:51.096Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:51.307Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:51.328Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:51.566Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:51.877Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:52.186Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:52.538Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:52.630Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:52.911Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:53.579Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:53.797Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:54.173Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:55.001Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:55.167Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:55.244Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:55.493Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:55.998Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:56.206Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:56.987Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:57.226Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:57.610Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:58.170Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:58.421Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:58.779Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:59.380Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:59.563Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:59.663Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:18:59.909Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:00.200Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:00.430Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:01.353Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:01.572Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:01.733Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:02.096Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:02.311Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:02.788Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:02.970Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:03.536Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:03.711Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:05.002Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:09.504Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:09.772Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:09.987Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:10.025Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:10.103Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:10.203Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:10.203Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:10.314Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:10.314Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:10.314Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:10.319Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:10.826Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:11.002Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:12.339Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:13.079Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:13.260Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:13.614Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:13.645Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:14.423Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:14.605Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:14.666Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:14.796Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:15.507Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_schreiben",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:15.656Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:15.721Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:16.022Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:16.060Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:16.414Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:16.657Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:16.856Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:17.362Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:17.625Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:18.124Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:18.517Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:18.724Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:19.144Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:19.783Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:20.020Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:20.448Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:21.244Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:21.439Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:21.784Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:21.786Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:24.984Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:25.171Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:25.399Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:25.587Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:26.171Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:26.369Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:27.293Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:34.541Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:34.819Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:34.897Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:34.902Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:34.936Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:34.971Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:35.030Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:35.033Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:35.098Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:35.115Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:35.137Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:35.238Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:35.696Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:35.885Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:36.606Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:36.610Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:37.675Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:38.018Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:38.760Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:38.938Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:39.208Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:40.522Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:40.671Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:40.711Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:40.774Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:40.875Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:41.518Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:41.840Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:42.013Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:42.364Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_schreiben",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:42.610Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:43.068Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:43.103Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:43.494Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:43.947Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:44.610Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:44.825Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:45.177Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:47.481Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:47.687Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:48.329Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:49.065Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:49.127Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:49.295Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:49.928Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:50.110Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:52.755Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:53.392Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:53.582Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:19:54.686Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:00.121Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:00.438Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:00.466Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:00.484Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:00.519Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:00.522Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:00.533Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:00.597Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:00.713Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:00.785Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:01.004Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:01.292Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:01.371Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:01.933Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:12.403Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:17.874Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:17.942Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:17.985Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:25.114Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:25.961Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:25.965Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:25.966Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:26.009Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:26.023Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:26.236Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:26.291Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:26.550Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:26.726Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:26.726Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:26.751Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:27.951Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:28.429Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:34.471Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:39.336Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:39.669Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:40.550Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:45.201Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:45.605Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:46.385Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:46.680Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:46.892Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:47.680Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:47.887Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:48.259Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:49.127Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:49.396Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:50.224Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:50.818Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:50.995Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:51.231Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:51.358Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:51.982Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:52.202Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:52.895Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:53.159Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:53.513Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:54.370Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:54.539Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:54.926Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:55.603Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:55.686Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:56.003Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:56.375Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:56.564Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:56.734Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:57.587Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:57.763Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:57.777Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:58.226Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:58.780Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:59.030Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:20:59.460Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:21:00.098Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:21:00.273Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:21:00.619Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:21:01.244Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:21:01.406Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:21:01.739Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:21:02.477Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:21:02.807Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:21:03.243Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:21:04.499Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:21:04.697Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:21:05.106Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:21:06.303Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:21:06.497Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:21:07.021Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:21:07.627Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:21:07.799Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:21:08.152Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:21:08.732Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:21:08.913Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    }
+  ]
+}
