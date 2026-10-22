@@ -1,0 +1,108 @@
+{
+  "quand": "2026-10-22T12:58:20.890Z",
+  "texte_ecran": "JOSAN\nCOCKPIT\nWIRD GELADEN\n⚠ STAGING · TEST",
+  "requetes_encore_en_vol": [
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/profiles?select=droles&id=eq.d33c3266-5fb7-4147-858c-899440d7d6e2",
+      "depart": 1792673913608,
+      "en_vol_depuis_ms": 8665
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_config?select=value&key=eq.read_from",
+      "depart": 1792673913764,
+      "en_vol_depuis_ms": 8509
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A07.09-13.09.26",
+      "depart": 1792673917717,
+      "en_vol_depuis_ms": 4556
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A14.09-20.09.26",
+      "depart": 1792673917719,
+      "en_vol_depuis_ms": 4554
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A21.09-27.09.26",
+      "depart": 1792673917720,
+      "en_vol_depuis_ms": 4553
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A05.10-11.10.26",
+      "depart": 1792673917720,
+      "en_vol_depuis_ms": 4553
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A12.10-18.10.26",
+      "depart": 1792673917721,
+      "en_vol_depuis_ms": 4552
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A19.10-25.10.26",
+      "depart": 1792673917722,
+      "en_vol_depuis_ms": 4551
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A02.11-08.11.26",
+      "depart": 1792673917723,
+      "en_vol_depuis_ms": 4550
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A09.11-15.11.26",
+      "depart": 1792673917724,
+      "en_vol_depuis_ms": 4549
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A23.11-29.11.26",
+      "depart": 1792673917724,
+      "en_vol_depuis_ms": 4549
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A30.11-06.12.26",
+      "depart": 1792673917726,
+      "en_vol_depuis_ms": 4547
+    }
+  ],
+  "requetes_terminees_ou_echouees": [
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.d33c3266-5fb7-4147-858c-899440d7d6e2",
+      "depart": 1792673902099,
+      "duree_ms": 11506,
+      "statut": "fini"
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.app%3Ademoglobal",
+      "depart": 1792673910970,
+      "duree_ms": 2789,
+      "statut": "fini"
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "depart": 1792673913763,
+      "duree_ms": 3945,
+      "statut": "fini"
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A28.09-04.10.26",
+      "depart": 1792673917720,
+      "duree_ms": 4543,
+      "statut": "fini"
+    }
+  ]
+}
