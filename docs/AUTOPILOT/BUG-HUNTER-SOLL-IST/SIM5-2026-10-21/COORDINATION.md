@@ -1557,3 +1557,34 @@ comme un mystère non résolu** : il est cohérent avec l'ancien build
 retrait du déclencheur côté base. J'attends la pose de cette nuit avant de
 retester sérieusement — pas la peine de retenter en boucle sur l'ancien
 build.
+
+## 22.10, 19 h 45 — S1-bureau : consigne sans navigateur traitée — classement, ordre de reprise, UnbestaetigtBoard
+
+En réponse à la consigne générale (coordinateur cloud, 19 h 45 : staging en
+503, aucune connexion avant « STAGING PRÊT » dans ce fichier). Aucun geste
+navigateur tenté cette entrée. Détail complet dans `etat/S1.json`
+(`passe_22-10-19h45_consigne_coordinateur_sans_navigateur`).
+
+**(1) Classement des échecs depuis 15 h 50** : TOUS `BLOCKED_ENV`, zéro
+candidat écart. Chaque tentative (saturation x plusieurs, Verlauf, connexion
+fraîche teamleiter) montre une requête REST restée indéfiniment pendante
+sans réponse ni échec — jamais un refus applicatif, jamais un toast
+d'erreur. Cohérent avec ce que la coordination a elle-même nommé entre-temps
+(déclencheur, fanout, puis 503 explicite).
+
+**(2) Ordre exact de reprise** (une seule connexion par compte, le limiteur
+compte chaque essai) : `scripts/sim5/couverture-wortlaut-bureau.mjs`
+regroupe désormais TOUT — vérifier `build_servi` en tout premier geste ;
+connexion `verwaltung` (clauses 20/22/36-lecture/72/74/103/144/519) ;
+connexion `chefin` (clauses 36-écriture/103/117/119 PUIS Verlauf qui/quand,
+PUIS LO d'octobre en lecture seule — `BLANC-S1-chap3-006` reste ouvert,
+aucune écriture sans la décision de Wilfrid sur la réouverture) ; connexion
+`teamleiter` (clause 103 seule, accessible à ce rôle). Script syntaxiquement
+vérifié, prêt à lancer au signal.
+
+**(3) UnbestaetigtBoard (train 2)** ajouté à la reprise chefin : fonction
+écrite, appel laissé **commenté** tant que le train 2 n'est pas confirmé
+servi ici — pour ne pas faire échouer à tort un test sur un correctif pas
+encore posé.
+
+En attente du signal « STAGING PRÊT ».
