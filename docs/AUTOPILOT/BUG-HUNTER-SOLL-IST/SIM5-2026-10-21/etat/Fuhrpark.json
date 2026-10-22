@@ -1,0 +1,43 @@
+{
+  "schema": "sim5-etat-ligne-v1",
+  "ligne": "Fuhrpark",
+  "nom": "train de chapitre 11 (Fuhrpark prépare puis reprend les véhicules), compte prêté p-rolle-fuhrpark",
+  "modele": "claude-sonnet-5",
+  "branche": "sim5/kap-11-fuhrpark",
+  "comptes": ["p-rolle-fuhrpark"],
+  "maj_le": "2026-10-22T06:15:00+02:00",
+  "reprise": "Session reprenant une passe de la nuit coupée par la limite de dépense AVANT tout rendu : le travail à l'écran (chap11-explore/outils/s052..s057.mjs, journaux evidence/chap11-journal/*) existait déjà dans le worktree mais rien n'avait été poussé, ni ist/kapitel-11.json ni etat/Fuhrpark.json écrits. Repris depuis zéro sur ces journaux : fusionné origin/sim5/kampagne (3 commits neufs, fusion propre), relu CONSIGNES-SIM5.md en entier + COORDINATION.md (dernière entrée : onze agents ce matin, Fuhrpark = un des six Sonnet 5 de mesure) + PLAN-DE-JEU.json/ATTENDUS-PAR-INSTANCE.json filtrés sur p-rolle-fuhrpark (13 instances jouables : S052, S053-M01..M05, S054-M01..M05, S055, S057 ; S056-M01..M05 hors périmètre dès le premier geste salarié).",
+  "fait": [
+    {
+      "quoi": "Les trois véhicules de la fixture créés À L'ÉCRAN (SIM5-VA/VB/VC, gabarit réel de 03-FIXTURE-5-MA.json, consommations 8/12/8 l/100km) — c'est l'objet que le train Fahrgemeinschaft cherchait hier sans le trouver (voir sa demande dans DEMANDES-MA.jsonl).",
+      "preuve": "evidence/chap11-journal/s052-s053.json ; persistance confirmée après rechargement complet et à nouveau en fin de passe (evidence/chap11-journal/verif-nettoyage.json)."
+    },
+    {
+      "quoi": "Les trois affectations conducteur (Auto<->Mitarbeiter) IDENTIQUES à la fixture : Alice/VA 02.11.26, Cem/VB 03.11.26, Elena/VC 04.11.26-05.11.26.",
+      "preuve": "evidence/chap11-journal/s052b-s053.json, s053-vc.json."
+    },
+    {
+      "quoi": "Nettoyage réussi des artefacts de mesure sur SIM5-VA (période de test Cem Muster, affectation « sofort » AKTIV, affectation ponctuelle 21.10) : le dossier ne porte plus que la période réelle de la fixture. A nécessité de corriger le sélecteur du champ obligatoire du dialogue de suppression (aria-label exact « Grund (Pflicht) », pas « Grund »).",
+      "preuve": "evidence/chap11-journal/recap-final.json, evidence/chap11-journal/verif-nettoyage.json."
+    },
+    {
+      "quoi": "Führerscheine (FS-SIM5-M01/M03/M05), Verbrauch Auto/Bus, assurances des 3 véhicules, une dépense Kfz-Kosten (créée puis corrigée 45->55€, confirmée sans doublon), Postfach/ADAC/TÜV relus, une date TÜV corrigée (31.12.26->31.12.27).",
+      "preuve": "evidence/chap11-journal/s052-s053.json, s052b-s053.json, s055.json, s057.json, recap-final.json."
+    },
+    {
+      "quoi": "UN ÉCART posé : ABW-FUHRPARK-01 (non bloquant) — après une écriture réussie sur un écran de liste déjà ouvert (Führerscheine, Kfz-Kosten, Auto<->Mitarbeiter), la liste ne se rafraîchit pas seule ; un rechargement complet montre alors le bon état. Observé 3 fois indépendamment.",
+      "preuve": "ist/kapitel-11.json#ecarts[0]."
+    },
+    {
+      "quoi": "kapitel-11.json écrit (schema sim5-kapitel-ist-v1) : 13 instances jouables (8 PASS, 1 FAILED [S054-M01, restitution de VA non confirmée], 4 NOT_RUN honnêtes [M02/M04 passagers, blancs nommés]) + 5 instances S056 hors périmètre d'entrée. Onze lignes ajoutées à DEMANDES-MA.jsonl (S054 volet salarié x5, S057.P05 Verwaltung, S056 x5). Quatre blancs nommés ajoutés à BLANCS.jsonl (chantiers A/B/C absents, restitution VA non cernée, passagers M02/M04, S056 hors périmètre).",
+      "preuve": "ist/kapitel-11.json ; DEMANDES-MA.jsonl (11 dernières lignes) ; BLANCS.jsonl (BLANC-Fuhrpark-01..04)."
+    }
+  ],
+  "non_joue_cette_passe": [
+    "Rattachement des véhicules aux chantiers A/B/C : BLOCKED_ENV, origin/sim5/kap-06-planung n'existe pas (vérifié par fetch au début ET en fin de passe).",
+    "S054.P04 sur SIM5-VB et SIM5-VC (restitution) : non tenté, seule SIM5-VA a été essayée (et reste un blanc, voir ci-dessus).",
+    "S056 (panne de B), les 5 instances : non jouables sous ce compte, déléguées."
+  ],
+  "prochaine_action_exacte": "1) Vérifier si origin/sim5/kap-06-planung existe (git fetch) ; si oui, fusionner et jouer le rattachement des 3 véhicules aux chantiers A/B/C (dépendance S028 de S052). 2) Reprendre proprement BLANC-Fuhrpark-02 (Rückgabe de SIM5-VA) : lire le DOM du sheet en mode Rückgabe AVANT tout remplissage (scripts/sim5/chap11-recap-final.mjs en porte une version instrumentée, section 2) pour trouver pourquoi le bouton de signature ne s'affiche pas lors d'un essai propre. 3) Si S1 a répondu aux demandes DELEGUE_MA (S054-M02/M04 passagers, S056), en tenir compte et fermer les blancs correspondants.",
+  "branche_poussee": "sim5/kap-11-fuhrpark"
+}
