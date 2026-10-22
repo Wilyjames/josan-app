@@ -4,7 +4,7 @@
   "role": "correction — paie et administration (Opus 5, CLOUD)",
   "branche": "sim5/korrektur-o4",
   "base": "origin/sim5/kampagne, fondue au depart de ce tour (merge 'ort', sans conflit)",
-  "maj": "2026-10-22 — apres le lot « famille du retour muet »",
+  "maj": "2026-10-22 — inventaire X05-FAMILLE-RES-MUET acheve (55 cas), i18n verifie",
   "tz": "Europe/Berlin",
   "statut": "X05-MISSING-REASON rendu en TROIS passes, toutes vertes et poussees. (1) matin : verdict PAS D ECART sur le chemin du refus, prouve par banc sur cinq portes, plus la regle d ecran sur les quatre sections des gestes mesures. (2) apres-midi : les trois sections sœurs — le domaine verwaltung est couvert en entier, ses SEPT portes demandent la garde. (3) apres-midi : les domaines lohn et dateien, ou le verdict a CHANGE le lot — trois ecrans etaient DEJA CONFORMES et n ont pas ete touches, et trois trous reels ont ete corriges. abwesenheit est a O3 : ROUTE avec la recette, pas touche. 3140 tests verts sur les trois modules, Gate Sweep 0 rouge et compte identique aux trois releves precedents. Aucun droit modifie.",
   "lots_rendus": [
@@ -81,7 +81,34 @@
       "bruit_rendu": "docs/AUTOPILOT/REPRISE-2026-10-01/mesures/k3-datencenter-messung.json a ete reecrit par le passage des bancs (win32 -> linux, des millisecondes). Hors perimetre : RENDU tel qu il etait, non livre.",
       "aucun_droit_touche": true,
       "fix": "fix/X05-FAMILLE-RES-MUET.md",
-      "evidence": "evidence/X05-FAMILLE-RES-MUET/fix/{rouge,vert}.txt"
+      "evidence": "evidence/X05-FAMILLE-RES-MUET/fix/{rouge,vert}.txt",
+      "inventaire_acheve": {
+        "annexe": "fix/X05-FAMILLE-RES-MUET-INVENTAIRE.jsonl — une ligne par chemin : fichier, ligne, porte, verdict, atteignable, pourquoi",
+        "total": 55,
+        "verdicts": {
+          "ecart_corrige": 2,
+          "ecart_mineur_non_corrige_nomme": 1,
+          "pas_un_ecart": 50,
+          "pas_un_ecart_meilleure_forme_de_la_maison": 1,
+          "pas_un_ecart_precedent_de_ma_clause": 1
+        },
+        "aucun_cas_laisse_a_voir": true,
+        "deux_cas_a_lire_comme_modele": [
+          "datencenter/components/DatencenterView.jsx:345 et :364 — repeint sur l etat REEL puis nomme le motif avec DEUX clefs deja traduites dans les cinq langues ; son commentaire dit pourquoi : « une tournure neuve n aurait parle qu allemand, et le refus muet serait reste muet pour cinq sixiemes de la maison ».",
+          "datencenter/textExtraktion.js:102 — « ZERO PAGE N EST PAS UN SUCCES » (S105-5), la loi exacte de ma clause ⑩, deja posee ici par une autre main. Je ne l ai pas inventee, je l ai etendue."
+        ],
+        "corroboration_externe_du_correctif_C": "registerNachfuehrung.js:69, la veille de fond, RANGE deja le compte des rejets (abgelehnt: v.abgelehnt.length). L ecran de DatencenterSituationen etait bien le SEUL a le laisser tomber."
+      },
+      "i18n_verifie": {
+        "avertissement_relaye": "les phrases neuves vont dans i18n.auto.js, une clef par ligne en fin de chaque bloc (fr, en, tr, pl, ro), sinon i18n.coverage et i18n.doublons rougissent.",
+        "verdict": "NE S APPLIQUE PAS A CE LOT — verifie, pas suppose. Les SEPT phrases employees ont chacune leurs CINQ blocs de langue dans i18n.auto.js. Six etaient DEPLACEES depuis les handlers mot pour mot ; la seule introduite sur un chemin neuf (« Datei nicht gefunden », acces medical) etait deja traduite partout — c est precisement pourquoi je l ai choisie plutot que d ecrire une tournure neuve.",
+        "bancs": "src/__tests__/i18n.coverage.test.js + src/__tests__/i18n.doublons.test.js — 2 fichiers / 15 clauses, vert.",
+        "aucune_clef_neuve": true
+      },
+      "commits": {
+        "lot": "24656e9fa — rouge, correctif, vert, voisins et fix dans un seul commit (le cycle §9 a ete mene en entier avant de pousser, et rouge.txt comme vert.txt y sont livres cote a cote ; il n y a donc pas DEUX shas, un rouge et un vert, et je ne vais pas en inventer).",
+        "inventaire_et_i18n": "le commit qui porte cette mise a jour"
+      }
     }
   ],
   "x05_missing_reason": {
@@ -187,7 +214,8 @@
       "pourquoi_pas_ferme": "Fichier de MON perimetre, mais travail d une AUTRE ligne en cours : ces imports peuvent etre destines a sa suite. Je ne touche pas, je nomme.",
       "ferme_quand": "la ligne qui a pose 07aad1246 termine son lot, ou la coordination me dit de le nettoyer."
     },
-    "BLANC-O4-X05-03 — la convention « une porte du register rend toujours un objet, jamais null » n est ecrite nulle part, et le helper porte() de DatencenterSituationen en depend (fix/X05-FAMILLE-RES-MUET.md §4-b). Une clause qui l exige des portes fermerait le couplage. C est chez moi, mais c est une LOI NEUVE, pas un ecart : je la propose au lieu de la poser."
+    "BLANC-O4-X05-03 — la convention « une porte du register rend toujours un objet, jamais null » n est ecrite nulle part, et le helper porte() de DatencenterSituationen en depend (fix/X05-FAMILLE-RES-MUET.md §4-b). Une clause qui l exige des portes fermerait le couplage. C est chez moi, mais c est une LOI NEUVE, pas un ecart : je la propose au lieu de la poser.",
+    "BLANC-O4-X05-04 — dokumentation/repository.js:1468 : le PDF de table des matieres d un dossier ZIP est best-effort (`if (roh)` sans else, catch qui ne fait qu un console.warn). Un dossier part SANS son index et personne ne l apprend — la forme que la decision n°158 reproche. NON CORRIGE par choix : ce qu il faut dire a quelqu un dont le dossier est complet SAUF son index est une question de PRODUIT (un toast qui aura disparu quand il ouvrira le zip ? une ligne DANS le zip ? rien ?). Ma recommandation : une ligne dans le zip, parce qu elle voyage avec le dossier et se relit a l ouverture — un toast meurt avant."
   ],
   "interdits_respectes": [
     "aucun rouge masque : pas de skip / todo / it.fails, aucun timeout hausse, aucun plafond remonte ; la seule graphie de banc desserree est prouvee mordante sur les trois facons de casser sa loi",
@@ -202,7 +230,7 @@
     "jamais la suite complete : bancs cibles, --maxWorkers=1, un lancement a la fois",
     "commit et push apres chaque geste utile : le rouge a ete pousse AVANT que le correctif existe"
   ],
-  "prochaine_action_exacte": "RIEN n est en cours. Quatre lots rendus, verts et pousses. Pour aller plus loin dans cette famille, le geste suivant est BLANC-O4-X05-03 : une clause qui exige des portes du register qu elles rendent toujours un objet, ce qui fermerait le seul couplage non garde que l inventaire a trouve.",
+  "prochaine_action_exacte": "RIEN n est en cours ; l inventaire du perimetre est ACHEVE, 55 cas tous tranches. Deux blancs attendent une decision qui n est pas la mienne : BLANC-O4-X05-04 (que dire d un dossier complet sauf son index — question de produit) et BLANC-O4-X05-03 (exiger des portes du register qu elles rendent toujours un objet — loi neuve). Aucun des deux n est un ecart a corriger sans arbitrage.",
   "blancs_fermes_par_ce_lot": [
     {
       "id": "BLANC-O4-X05-01",

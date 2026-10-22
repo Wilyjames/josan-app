@@ -42,8 +42,34 @@ pour ce balayage) ; leur loi est ici pour qu'on puisse les refaire.
 | I | `verwaltung/components/VerwaltungBereich.jsx:1796`, `dateien/.../BaustellenPostfach.jsx:839` | `getFile` | fichier absent | oui | non-écart : **ils le disent déjà** — et c'est eux qui ont servi de modèle à B |
 | J | `datencenter/planAusfuehrung.js:75`, `registerRepository.js:364` | — | — | — | non-écart : le refus est **rendu dans la structure du plan**, pas avalé |
 
-Le reste des 44 chemins sont des lectures (`sGet`), des imports dynamiques ou des
-tests de forme sur une donnée — aucun geste d'écriture derrière.
+Le tableau ci-dessus est la lecture; **l'inventaire complet, cas par cas, est en
+annexe lisible par machine** : `fix/X05-FAMILLE-RES-MUET-INVENTAIRE.jsonl`, une ligne
+par chemin avec `fichier`, `ligne`, `porte`, `verdict`, `atteignable`, `pourquoi`.
+
+**55 cas, tous tranchés — aucun laissé « à voir ».**
+
+| verdict | cas |
+|---|---|
+| **écart — corrigé** | **2** (B et C) |
+| **écart mineur — non corrigé, nommé** | **1** (§9bis) |
+| pas un écart | 50 |
+| pas un écart, et **la meilleure forme de la maison** | 1 (`DatencenterView.jsx:345`) |
+| pas un écart, et **le précédent de ma propre clause** | 1 (`textExtraktion.js:102`) |
+
+Deux cas méritent d'être lus par qui reprendra cette famille, parce qu'ils sont le
+**modèle** et non le défaut :
+
+- **`datencenter/components/DatencenterView.jsx:345`** (et `:364`) repeint sur l'état
+  **réel** puis nomme le motif avec **deux clefs déjà traduites dans les cinq langues**.
+  Son commentaire dit même pourquoi : *« une tournure neuve n'aurait parlé qu'allemand,
+  et le refus muet serait resté muet pour cinq sixièmes de la maison »*.
+- **`datencenter/textExtraktion.js:102`** — *« ZÉRO PAGE N'EST PAS UN SUCCÈS »* (S105-5).
+  C'est exactement la loi de ma clause ⑩, *« un zéro par refus n'est pas un zéro par
+  calme »*, déjà posée ici par une autre main. Je ne l'ai pas inventée : je l'ai étendue.
+
+Et un cas corrobore le correctif **C** de l'extérieur : `registerNachfuehrung.js:69`, la
+veille de fond, **range déjà** le compte des rejets (`abgelehnt: v.abgelehnt.length`).
+L'écran de `DatencenterSituationen` était bien le **seul** à le laisser tomber.
 
 ## §3 · Les deux écarts, et la preuve qu'ils sont atteignables
 
@@ -180,6 +206,25 @@ millisecondes), hors périmètre — **rendu tel qu'il était, non livré**.
   §4-b, ce qui coûte zéro ligne et se relit.
 - **Aucune dépendance**, aucun compte staging, aucun navigateur, aucun déploiement.
 
+## §9bis · Un écart mineur trouvé en finissant l'inventaire, et NON corrigé
+
+**`dokumentation/repository.js:1468`** — le PDF de table des matières d'un dossier ZIP
+est best-effort : `if (roh) dateien["000_Inhaltsverzeichnis.pdf"] = roh;` sans `else`,
+et le `catch` ne fait qu'un `console.warn`. Un dossier part donc **sans son index** et
+personne ne l'apprend — la forme même que la décision **n°158**
+(`agenten-spur-stille-schreibungen`) reproche.
+
+Je ne le corrige pas dans ce lot, et c'est un choix, pas un oubli : **ce qu'il faut dire
+à quelqu'un dont le dossier est complet SAUF son index est une question de produit**
+(un toast, qui aura disparu quand il ouvrira le zip ? une ligne **dans** le zip, qui
+voyage avec lui ? rien, parce que l'index est un extra ?). Je ne tranche pas à la place
+de Wilfrid pour un geste qui change ce que reçoit un destinataire.
+
+**Ma recommandation** : une ligne dans le zip, parce qu'elle voyage avec le dossier et
+se relit quand on l'ouvre — un toast, lui, meurt avant.
+
+Nommé `BLANC-O4-X05-04`.
+
 ## §9 · Ce qui reste ouvert
 
 - `BLANC-O4-X05-03` — la convention « une porte de cette famille rend toujours un
@@ -187,3 +232,32 @@ millisecondes), hors périmètre — **rendu tel qu'il était, non livré**.
   des portes du register fermerait le couplage. C'est du `datencenter` (à moi) **et** du
   `registerRepository` (à moi) : faisable, mais c'est une loi neuve, pas un écart — donc
   je la propose au lieu de la poser.
+
+## §10 · i18n — vérifié, aucune clef neuve
+
+Un message relayé m'a averti que les phrases neuves doivent aller dans `i18n.auto.js`,
+une clef par ligne en fin de chaque bloc de langue, sinon `i18n.coverage` et
+`i18n.doublons` rougissent. **L'avertissement ne s'applique pas à ce lot, et c'est
+vérifié plutôt que supposé.**
+
+Les sept phrases que les deux fonctions de message emploient ont **chacune leurs cinq
+blocs de langue** dans `i18n.auto.js` :
+
+| phrase | `i18n.auto.js` | `i18n.js` |
+|---|---|---|
+| `Zugriff protokolliert (DSGVO)` | 5 | 0 |
+| `keine Datei hinterlegt` | 5 | 0 |
+| `Datei nicht gefunden` | 5 | 5 |
+| `Neue Vorschläge` | 5 | 0 |
+| `geprüfte Dokumente` | 5 | 0 |
+| `Vorschläge sind ausgeschaltet.` | 5 | 0 |
+| `abgelehnt` | 5 | 5 |
+
+Six d'entre elles étaient **déplacées** depuis les handlers, mot pour mot. La seule que
+j'ai introduite sur un chemin où elle n'était pas — `Datei nicht gefunden`, sur l'accès
+médical — était déjà traduite partout, et c'est précisément pourquoi je l'ai choisie
+plutôt que d'écrire une tournure neuve : la leçon est celle du commentaire de
+`DatencenterView.jsx:345` cité en §2.
+
+`src/__tests__/i18n.coverage.test.js` + `src/__tests__/i18n.doublons.test.js` :
+**2 fichiers / 15 clauses — vert.**
