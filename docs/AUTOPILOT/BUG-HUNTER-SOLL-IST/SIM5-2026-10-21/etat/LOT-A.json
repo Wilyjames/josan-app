@@ -206,5 +206,60 @@
     "pourquoi_je_ne_le_pose_pas": "Relever le plafond a 7 serait masquer un rouge (interdit). Le remede juste touche les DEUX fichiers de garde d'un AUTRE lot, et c'est l'ORDRE 1 d'Istzeiten qui a introduit la clef : son arbitrage. Je le porte mesure et pret — un mot suffit.",
     "statut": "NOMME, NON TRAITE — PAS MA LIGNE",
     "preuves": "evidence/N337-RO-PLAFOND/mesure.md"
+  },
+  "suite_complete_sous_serrure": {
+    "commande": "`npx vitest run` — la commande du verdict de deploiement, sur la tete de fusion, serrure en place",
+    "verdict": "Test Files 23 failed | 2758 passed | 1 skipped (2782) ; Tests 36 failed | 36426 passed | 10 skipped (36472) ; Duration 902,83 s",
+    "heures_UTC": "depart 21:51:58Z, fin ~22:07Z (22.10.2026)",
+    "ma_faute_de_mesure_dite_comme_telle": "Une PREMIERE passe (21:21:10Z -> 21:36:28Z) avait rendu le meme nombre de rouges, mais je l'avais capturee par `tail -60` : trop court pour 36 rouges, le sommaire a ete emporte. J'ai rejoue au lieu d'annoncer un chiffre que je n'avais pas vu.",
+    "les_23_rouges_attribues_par_MESURE_sur_bases_nues": {
+      "origin/sim5/train-2 (fb28b58a7)": "23/23 VERTS, 768 tests — le train de ce soir ne porte aucun de ces rouges",
+      "3f46457fe (tete d'Istzeiten)": "21 rouges / 23, 34 tests rouges",
+      "08653795c (ma tete de fusion)": "23 rouges / 23, 36 tests rouges",
+      "conclusion": "VINGT-ET-UN sont entres par la lignee Istzeiten. DEUX n'etaient que sur ma tete, et ce sont les deux dont je reponds. Tous les deux CORRIGES, voir `fix/DEUX-ROUGES-A-MOI.md`."
+    },
+    "les_21_qui_ne_sont_pas_ma_ligne": [
+      "src/__tests__/agenten-bau7-app-monatsschloss-und-rueckwege.test.js",
+      "src/__tests__/audit-knopf-ohne-grund.test.js",
+      "src/__tests__/audit-schirm-rendu.test.js",
+      "src/__tests__/bugs947/l01/S025-7.test.js",
+      "src/__tests__/bugs947/l15/josan-v2-001-app-state-rechte-serverseitig.test.js",
+      "src/__tests__/interaktion.backup-portee.test.js",
+      "src/__tests__/lauf4/kontrollen.test.js",
+      "src/__tests__/lauf4/leser-anker-poser.test.js",
+      "src/__tests__/lauf4/liens.test.js",
+      "src/__tests__/lauf500.familie01b.test.js",
+      "src/__tests__/lauf500.familie02.test.js",
+      "src/__tests__/lauf500.querschnitt.test.js",
+      "src/__tests__/sollist.familie02.test.js",
+      "src/__tests__/szenario.01-mitarbeiter.test.js",
+      "src/__tests__/szenario.15-grenzfaelle.test.js",
+      "src/__tests__/szenario.27b-P02-einsatzleitung.test.js",
+      "src/__tests__/szenario.27b-P03-mitarbeiter.test.js",
+      "src/__tests__/szenario.27b-P14-alltag.test.js",
+      "src/__tests__/vt2609/welt/vt2609-welt.test.js",
+      "src/modules/demo/__tests__/agenten-r25-dichtigkeit.test.js",
+      "src/modules/koordination/__tests__/n337-das-woerterbuch-nahm-den-woertern-ihre-zeichen.test.js"
+    ],
+    "note_sur_le_train": "`origin/sim5/train-2` est a `fb28b58a7` ce soir. Mes mesures anterieures citaient `b51cdca9c` et `53eac866b` : le train a avance, et c'est ce qui explique la rectification du ② ci-dessous. Je ne compare donc qu'a la tete nommee.",
+    "preuves": "evidence/SUITE-COMPLETE-FUSION/suite-brute.txt (la capture entiere) et fix/DEUX-ROUGES-A-MOI.md"
+  },
+  "mes_deux_rouges_corriges": {
+    "1_design_klassen_existieren": {
+      "rouge": "« ces classes n'existent pas : le texte s'affiche sans mise en forme, sans erreur » — `modules/statistik/components/StatistikBereich.jsx: .st-seaue`",
+      "cause_a_moi": "Mon bloc d'ecran A17 enveloppait les lignes de seaux dans `<div className=\"st-seaue\">`. Cette classe n'est definie nulle part. Le banc garde exactement ce defaut : « une classe inventee ne casse rien — elle ne fait rien ».",
+      "pourquoi_PAS_du_CSS": "Le banc ne juge que les classes SEULES sur leur element, « donc aucun style ». Mon conteneur n'avait aucun style a porter : `.hint` (styles.js l.160) porte deja son `margin-top:8px`. Definir `.st-seaue` aurait ete inventer une regle CSS pour justifier une classe inutile.",
+      "geste": "Le conteneur devient un fragment `<>…</>` — l'idiome de ce fichier meme (l.1251, l.1259). UNE LIGNE POUR UNE LIGNE : 2075 lignes avant, 2075 apres. Les citations par numero de ligne de ce fichier (l.329/346, :271) sont toutes AU-DESSUS du bloc : aucun decalage, verifie avant de toucher.",
+      "rejeu": "design.klassen-existieren + banc A17 + tout src/modules/statistik = 57 fichiers, 735 tests VERTS. Puis src/modules/lohn + les gardes n°77 = 165 fichiers, 1790 tests VERTS."
+    },
+    "2_praefixliste": {
+      "rouge": "« l'app ecrit ces cles et son propre controle les denonce ; ajoute-les a ERLAUBTE_PREFIXE — surtout pas l'inverse » : `verlauf:offen (lib/verlauf.js)`",
+      "RECTIFICATION_de_ce_que_j_avais_ecrit": "Je l'avais signale comme « rouge sur train-2 lui-meme ». CE N'EST PLUS VRAI et je le rectifie : le train a avance (b51cdca9c -> fb28b58a7) et porte desormais le remede. Mesure : sur 3f46457fe la cle est ABSENTE de lib/verlauf.js (0 occurrence) donc vert ; sur le train elle est presente ET `ERLAUBTE_PREFIXE` porte `verlauf:` donc vert ; sur ma tete elle est presente SANS la ligne, donc rouge.",
+      "c_est_ma_fusion_qui_l_apporte": "La cle arrive par `r26`, qui descend d'un train ANTERIEUR au remede. Le rouge est donc une consequence de mon geste, pas un heritage — je ne m'en decharge pas.",
+      "geste": "PORTER LA LIGNE D'O2, TELLE QUELLE, commentaire compris. Je ne reecris rien et ne tranche rien : apres portage, `src/modules/diagnose/sammler.js` est IDENTIQUE a celui du train au caractere pres (diff vide). Le portage devient un no-op le jour ou ma branche rencontre le train, et le banc prescrivait ce sens-la.",
+      "rejeu": "src/modules/diagnose + design.klassen-existieren = 17 fichiers, 167 tests VERTS."
+    },
+    "gate_sweep_apres_les_deux": "679 portes, gruen 4245, rot 0, ohne 3224, ohneTor 68 — identique a avant, registre `src/diagnose/gate-sweep.json` non touche d'un octet.",
+    "preuve": "fix/DEUX-ROUGES-A-MOI.md"
   }
 }

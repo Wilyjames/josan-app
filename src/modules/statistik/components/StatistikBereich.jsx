@@ -1392,7 +1392,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                 du §0 bis, mot pour mot.
              ============================================================ */}
           {!!(res.summe.seaue || []).length && (
-            <div className="st-seaue">
+            <>
               {res.summe.seaue.map((x) => (
                 <div className="hint" key={x.schluessel}>
                   💠 <b>{tt(SEAU_WORT[x.art] || x.art)}</b> — <span className="tnum">{eur(x.betrag)}</span>
@@ -1401,7 +1401,7 @@ export function RentabilitaetTab({ ctx, goto }) {
               <div className="hint muted">
                 {tt("Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge.")}
               </div>
-            </div>
+            </>
           )}
           {!!res.summe.defizitaer && (
             <div className="hint st-warnhint">⚠️ {res.summe.defizitaer} {tt("Baustelle(n) im Minus — im Reiter Defizit-Analyse prüfen.")}</div>
