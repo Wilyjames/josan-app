@@ -93,6 +93,7 @@ export default function VerbrauchMeineWoche({ me, name, sd = null }) {
           <div className="kfv-mein-zahlen">
             <div className="kfv-mein-z"><span>{tt("Schätzung")}</span><Schaetzung s={z.schaetzung} /><Quelle v={z.verbrauch} /></div>
             <div className="kfv-mein-z"><span>{tt("Ausgezahlt (Schicht)")}</span><b className="tnum">{euro(z.ausgezahlt)}</b></div>
+            <div className="kfv-mein-z"><span>{tt("Ausgezahlt (ohne Auto)")}</span><b className="tnum">{euro(z.ohneAuto || 0)}</b></div>
             <div className="kfv-mein-z"><span>{tt("Rest")}</span><Rest z={z} /></div>
             <div className="kfv-mein-z"><span>{tt("Außerhalb des Plans")}</span><b className="tnum">{euro(z.ausserhalb.summe)}</b></div>
           </div>
