@@ -1577,3 +1577,5 @@ foulee (il porte le meme vieux client) ; verification finale par compteurs.
 Train 2 (demain) : repose-nuit-2 (O2 + liens, 221/222), conf2 enfin vert de
 bout en bout (d3ff1b470, 5 866 voisins), BESTAETIGUNG-RES-MUET (92681184a),
 130000 (staging d'abord — toujours pas confirmee posee), Doppelbelegung O1.
+
+**19 h 35 — TEMOIN « AVANT » de la fenetre d'observation du train 1, releve APRES 000500 (comme le coordinateur l'exige) :** production, delta 30 s en lecture seule : +462 transactions (15,4/s), lectures de valeur app_state +244 (8/s — contre 233/s au pic de 16 h 30), ecritures app_state +67 (2,2/s), realtime list_changes +60 appels pour 681 ms de CPU serveur (le decodeur ne brule plus). Regime SAIN. Toute lenteur encore ressentie par l'equipe vient desormais des onglets non recharges (Ctrl+F5) ou du temps reel sur filets de 20 s, pas de la base. Ce releve est la base de comparaison de la pose de ce soir.
