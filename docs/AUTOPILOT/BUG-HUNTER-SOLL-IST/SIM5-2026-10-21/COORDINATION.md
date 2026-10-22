@@ -2294,3 +2294,54 @@ C (`31144c429`) et contre l'**union** des deux dictionnaires :
 **Verdict : les trois tiennent.** Et la clause ③, aujourd'hui vraie à vide sur
 ma branche, devient **vivante** le jour de la fusion sans qu'une ligne change —
 c'est exactement ce pour quoi elle a été écrite ainsi.
+
+---
+
+## 23.10.2026 · veille sur A4 : deux mesures faites **sans** ouvrir le lot
+
+SAP/Share reste fermé jusqu'à la preuve d'écran. Je n'ai donc écrit aucune
+ligne de A4 — mais vérifier que sa **prémisse** tient est de la veille, pas du
+travail anticipé, et cela a donné deux résultats.
+
+### ① La prémisse tient de bout en bout — et A4 ne demandera AUCUNE clé
+
+* Les tables conservent les deux champs **dans les deux sens** :
+  `weekToRows` (`planung.js:213`) et `rowsToWeek` (`:355`) portent tous deux
+  `pnr`, `shareId`, `sap`. Rien ne tombe au va-et-vient.
+* `src/lib/woche.js:822` les met **déjà** sur chaque Einsatz :
+  `shareId:clean(D.shareId), sap:clean(D.sap)`. La source de données de la
+  carte MA les porte donc sans qu'on ait rien à brancher.
+* Le Wochenplan a déjà les deux champs de saisie (`App.jsx:10307` et `:10310`,
+  « Share-ID (FWD) » et « SAP-Nr. (FWD) »).
+* **Et les quatre libellés sont déjà au dictionnaire en 5/5** : « Share-ID
+  (FWD) », « SAP-Nr. (FWD) », « Share-ID », « SAP-Nr. ». Si A4 réutilise ces
+  mots, **mon travail d'i18n sur A4 est nul** — mesuré d'avance, pour que
+  personne ne l'attende.
+
+### ② Une question pour Wilfrid, que je ne tranche pas
+
+La copie d'une semaine vers la suivante (`App.jsx:2695`) efface, par jour :
+`status`, `kritisch`, `ln`, `lo`, `re` **et `shareId`** — mais **pas `sap`**,
+ni `pnr`.
+
+J'ai d'abord cru à une asymétrie oubliée. **C'en est une, mais elle est
+autorisée** : le banc
+`einsatzsteuerung/__tests__/agenten-r08-wochenkopie-und-kasten.test.js` cite la
+décision à sa source — « *Q54 et Q55, tranchées par Wilfrid : effacer aussi
+`rechnr` et `shareId` à la copie de semaine* ». Effacer `shareId` est donc
+voulu ; **`sap` n'était simplement pas dans la question posée**.
+
+**Pourquoi cela compte pour A4, maintenant plutôt qu'après :** si la carte MA
+affiche les deux valeurs côte à côte, alors sur une **semaine copiée** elle
+montrera le SAP de la semaine précédente à côté d'une Share-ID vide. Deux
+lectures possibles, et aucune n'est à moi : soit le SAP est l'identité du
+projet (comme `pnr`) et il doit voyager — la carte dira donc vrai ; soit il
+désigne l'ordre du jour, et il doit être effacé comme `shareId`, auquel cas la
+carte afficherait une référence au mauvais ordre, ce que le concept interdit
+(un fait inventé, F2).
+
+Je ne choisis pas, et je n'écris rien : comme « le papier » d'A14, c'est une
+décision qui a un décideur nommé. **Question à porter à Wilfrid : Q54/Q55 ont
+tranché `rechnr` et `shareId` ; `sap` doit-il être effacé lui aussi à la copie
+de semaine ?** Sa réponse change ce que la carte de A4 doit montrer, donc il
+vaut mieux l'avoir avant la pose que la corriger après.
