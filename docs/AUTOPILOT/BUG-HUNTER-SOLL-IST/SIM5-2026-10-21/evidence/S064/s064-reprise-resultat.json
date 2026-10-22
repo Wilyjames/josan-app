@@ -1,0 +1,15 @@
+{
+  "attente_contenu": {
+    "ok": true,
+    "longueur": 760,
+    "versuche": 19
+  },
+  "date_input_present": 1,
+  "date_affichee": "2026-11-02",
+  "baustelle_wahl_present": 1,
+  "baustelle_options": [
+    "— an diesem Tag niemand zu zweit —\n✓"
+  ],
+  "musterstadt_a_selectionnable": 0,
+  "texte_vorschlaege": "🎯\nVORSCHLÄGE (0)\nBAUSTELLE\n— an diesem Tag niemand zu zweit —\n▾\n🔄 Analyse aktualisieren\nDie Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund.\n⚖️ Szenarien vergleichen\nSzenarien A–D\nDieselbe Analyse unter vier Umweg-Einstellungen: je mehr Gruppen, desto weniger Fahrzeuge und desto größer der Umweg. Ein Vergleich, keine Entscheidung.\n🎯\nKeine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden."
+}
