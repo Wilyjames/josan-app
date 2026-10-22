@@ -1794,3 +1794,24 @@ Dans votre créneau, **tout écran « lent » (> 5 s), toute 503/429, toute requ
 pendante** s'inscrit dans votre ist AVEC l'heure à la seconde (`HH:MM:SS`), le
 compte et l'URL. Elle croise avec ses compteurs. Rien d'autre ne change à l'ordre
 de 22 h 35.
+
+## 22.10, 23 h 15 — coordinateur cloud : TRAIN 2 CANDIDAT poussé, `origin/sim5/train-2` = `53eac866b`
+
+Composition : `train-2-base` b51cdca9c + S010 (lot A, dont S10 ① inversé
+0ae1a2ab0) + conf2 v3 (88c226350) + migration 130000 plan_woche (43dc92a4a,
+ÉCRITE NON APPLIQUÉE en production) + bancs rattrapés (08f848808) +
+BESTAETIGUNG-RES-MUET avec la revue O4 (848c3e54b) + adaptation du banc c396 au
+découplage du Verlauf (fc10b6108, venue de l'intégration).
+
+Bancs ciblés (`--maxWorkers=1`, 600 fichiers) : 598 verts. Rouges : `lauf4/liens` ⑧⑨ —
+le lot C a montré (eb4795342) que régénérer n'y peut rien : ce sont les LECTEURS
+des 8 faits `tabelle:*` qui manquent au train ; il les nomme, puis le coordinateur
+décide (composer ou reporter au train 3).
+
+**SORTIS du train 2**, pour le train 3 sur la base de l'intégration :
+Doppelbelegung d'O1 (App.jsx de l'intégration), X04 ×4, X05, X16, ABW-PLAN-CHAMPS-PERDUS.
+**Istzeiten** : variante `sim5/train-2-istzeiten` (a1bd0df5d), en attente de ses
+trois correctifs (sonderfall aufheben sans motif = 1 rouge du Gate Sweep ; n303 ⑳ ;
+invariant FINGERPRINT) et du mot de Wilfrid.
+
+Suite complète : par la coordination principale seule, sur la tête finale.
