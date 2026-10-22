@@ -122,6 +122,20 @@ create trigger trg_90_app_state_signal
   after insert or update or delete on public.app_state
   for each row execute function public.app_state_signal_setzen();
 
+-- La classe de la table neuve, dans la migration QUI LA CRÉE — garde ①
+-- (`wache1-jede-tabelle-sagt-ihre-klasse`) : on ne devine pas si une table se
+-- vide ou se garde, et une table sans classe fait REFUSER la sortie d'usine.
+-- `system`, comme `app_state` dont elle dérive (« le magasin de clefs : c'est
+-- lui que le geste vide déjà ») : elle ne porte ni réglage ni donnée
+-- d'exploitation, seulement le fait qu'une clé a bougé. La garder pendant que
+-- son parent se vide laisserait des signaux qui désignent des clés disparues.
+insert into public.tabellen_klassen (tabelle, klasse, begruendung)
+values
+  ('app_state_signal', 'system',
+   'CPU 21.10 : le signal leger d''app_state (cle, version, heure), pose par le declencheur trg_90_app_state_signal et publie a la place de la valeur. Pur derive du magasin de clefs : aucun reglage, aucune donnee d''exploitation. Meme classe que son parent app_state, et il se vide avec lui — un signal qui survit a sa cle ne designe plus rien.')
+on conflict (tabelle) do update
+  set klasse = excluded.klasse, begruendung = excluded.begruendung, geaendert_am = now();
+
 -- Le signal entre dans la publication. `app_state` y reste : les deux clients
 -- cohabitent jusqu'au déploiement (voir l'en-tête).
 do $$
