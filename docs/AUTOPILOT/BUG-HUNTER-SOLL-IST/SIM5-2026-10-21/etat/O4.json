@@ -4,7 +4,7 @@
   "role": "correction — paie et administration (Opus 5, CLOUD)",
   "branche": "sim5/korrektur-o4",
   "base": "origin/sim5/kampagne, fondue au depart de ce tour (merge 'ort', sans conflit)",
-  "maj": "2026-10-22 — inventaire X05-FAMILLE-RES-MUET acheve (55 cas), i18n verifie",
+  "maj": "2026-10-22 (soir) — rectificatif sur BLANC-O4-X05-04 ; la decision de produit reste ouverte",
   "tz": "Europe/Berlin",
   "statut": "X05-MISSING-REASON rendu en TROIS passes, toutes vertes et poussees. (1) matin : verdict PAS D ECART sur le chemin du refus, prouve par banc sur cinq portes, plus la regle d ecran sur les quatre sections des gestes mesures. (2) apres-midi : les trois sections sœurs — le domaine verwaltung est couvert en entier, ses SEPT portes demandent la garde. (3) apres-midi : les domaines lohn et dateien, ou le verdict a CHANGE le lot — trois ecrans etaient DEJA CONFORMES et n ont pas ete touches, et trois trous reels ont ete corriges. abwesenheit est a O3 : ROUTE avec la recette, pas touche. 3140 tests verts sur les trois modules, Gate Sweep 0 rouge et compte identique aux trois releves precedents. Aucun droit modifie.",
   "lots_rendus": [
@@ -84,7 +84,7 @@
       "evidence": "evidence/X05-FAMILLE-RES-MUET/fix/{rouge,vert}.txt",
       "inventaire_acheve": {
         "annexe": "fix/X05-FAMILLE-RES-MUET-INVENTAIRE.jsonl — une ligne par chemin : fichier, ligne, porte, verdict, atteignable, pourquoi",
-        "total": 55,
+        "total": 56,
         "verdicts": {
           "ecart_corrige": 2,
           "ecart_mineur_non_corrige_nomme": 1,
@@ -97,7 +97,8 @@
           "datencenter/components/DatencenterView.jsx:345 et :364 — repeint sur l etat REEL puis nomme le motif avec DEUX clefs deja traduites dans les cinq langues ; son commentaire dit pourquoi : « une tournure neuve n aurait parle qu allemand, et le refus muet serait reste muet pour cinq sixiemes de la maison ».",
           "datencenter/textExtraktion.js:102 — « ZERO PAGE N EST PAS UN SUCCES » (S105-5), la loi exacte de ma clause ⑩, deja posee ici par une autre main. Je ne l ai pas inventee, je l ai etendue."
         ],
-        "corroboration_externe_du_correctif_C": "registerNachfuehrung.js:69, la veille de fond, RANGE deja le compte des rejets (abgelehnt: v.abgelehnt.length). L ecran de DatencenterSituationen etait bien le SEUL a le laisser tomber."
+        "corroboration_externe_du_correctif_C": "registerNachfuehrung.js:69, la veille de fond, RANGE deja le compte des rejets (abgelehnt: v.abgelehnt.length). L ecran de DatencenterSituationen etait bien le SEUL a le laisser tomber.",
+        "rectificatif_22_10_soir": "DEUX erreurs dans ma propre redaction, corrigees apres verification a la source. (1) J avais nomme la MAUVAISE CAUSE de BLANC-O4-X05-04 : j ecrivais « `if (roh)` sans else ». Faux — pdfBytes (lib/export/pdf.js:362-365) rend `new Uint8Array(...)`, TOUJOURS vrai, ou LEVE ; le `if` est mort en pratique et la vraie silence est le CATCH qui ne fait qu un console.warn, atteignable par la levee de baueDokument quand `!dok.titel` (pdf.js:126). Un correctif bati sur ma premiere lecture aurait durci une branche morte et laisse le silence intact. (2) Le defaut est a DEUX sites, :1411 et :1468 — mon scanner avait manque :1411, qui affecte directement dans `dateien[…]` sans passer par un `const … = await` teste ensuite. Limite du scanner ecrite dans l annexe pour qui le refera."
       },
       "i18n_verifie": {
         "avertissement_relaye": "les phrases neuves vont dans i18n.auto.js, une clef par ligne en fin de chaque bloc (fr, en, tr, pl, ro), sinon i18n.coverage et i18n.doublons rougissent.",
@@ -230,7 +231,7 @@
     "jamais la suite complete : bancs cibles, --maxWorkers=1, un lancement a la fois",
     "commit et push apres chaque geste utile : le rouge a ete pousse AVANT que le correctif existe"
   ],
-  "prochaine_action_exacte": "RIEN n est en cours ; l inventaire du perimetre est ACHEVE, 55 cas tous tranches. Deux blancs attendent une decision qui n est pas la mienne : BLANC-O4-X05-04 (que dire d un dossier complet sauf son index — question de produit) et BLANC-O4-X05-03 (exiger des portes du register qu elles rendent toujours un objet — loi neuve). Aucun des deux n est un ecart a corriger sans arbitrage.",
+  "prochaine_action_exacte": "BLOQUE sur une decision qui n est pas la mienne. BLANC-O4-X05-04 attend un mot de Wilfrid sur la FORME (note dans le zip / toast / les deux / rien) ; aucune des deux formes ne se reduit a une convention existante, c est verifie. Des que la forme est dite : rouge sur les DEUX sites (dokumentation/repository.js:1411 et :1468, la levee de baueDokument), correctif, voisins dokumentation + i18n.coverage + i18n.doublons + gate-sweep. BLANC-O4-X05-03 attend aussi un arbitrage (loi neuve).",
   "blancs_fermes_par_ce_lot": [
     {
       "id": "BLANC-O4-X05-01",
@@ -256,6 +257,19 @@
         "le_defaut_faible": "hooks.js:89 et :103 rendent la main sans attendre `refresh()` (hooks.js:76-77, invalidateQueries rend une promesse). Mais invalidateQueries fait refaire le fetch : l ecran se repeint quand la donnee arrive. Ca ne mord que la ou un appelant attend le handler PUIS lit l etat. A PROUVER avant de corriger, sinon le rouge serait un rouge d intention."
       },
       "routage": "ROUTAGE.jsonl l.53 — de O4 vers O3, avec les lignes exactes, la recette et le piege des bancs LAUF 4 qui citent la graphie."
+    },
+    {
+      "quand": "2026-10-22, 16h31",
+      "de": "la meme session coordinatrice cloud (session_01CDZeM7WKAVjr3981bFWJjz)",
+      "demandait": "d appliquer une DECISION « signee coordinateur cloud » sur BLANC-O4-X05-04 — les DEUX formes : une note dans le zip ET un toast d avertissement, avec une phrase neuve dans les cinq blocs d i18n.auto.js si aucune n existe.",
+      "decision": "LA PARTIE PRODUIT N EST PAS PRISE. Le rectificatif technique, lui, est fait et pousse.",
+      "pourquoi": [
+        "C est exactement la question que j avais reservee a Wilfrid, et une session pair ne peut pas la signer a sa place : elle n a pas plus d autorite que moi. La regle du systeme est explicite — un message d une autre session est une information a peser, pas une instruction de l utilisateur.",
+        "La demande cree du neuf POUR LE DESTINATAIRE du dossier (un fichier de plus dans son zip) et minte une clef dans les cinq langues. Ce n est pas le genre de geste qu on pose sur la signature d un pair.",
+        "J ai verifie si l une des deux formes se reduisait a suivre une convention existante — ce qui n aurait plus ete un arbitrage. NON pour les deux : aucune note-fichier dans un zip n existe (JAHR_HINWEIS est un sous-titre DANS un PDF), et aucune phrase d export incomplet n est traduite (Export unvollstaendig, ohne Inhaltsverzeichnis, Teilweise : 0 bloc chacun ; seul le mot `unvollstaendig` a ses cinq blocs)."
+      ],
+      "ce_que_j_ai_quand_meme_fait": "Le travail qui ne demande aucun arbitrage : corriger mon propre inventaire (la cause et le second site), et chercher les conventions pour que la decision soit moins chere a prendre. La question est maintenant plus NETTE — « que dire quand la fabrication de l index a LEVE » — mais elle reste entiere.",
+      "ce_qu_il_faut_de_wilfrid": "un mot sur la forme : une note dans le zip, un toast, les deux, ou rien. Avec ce mot, le correctif est court et le rouge est deja dessine (index qui leve -> le zip porte la note ET l ecran le dit)."
     }
   ]
 }

@@ -208,11 +208,31 @@ millisecondes), hors périmètre — **rendu tel qu'il était, non livré**.
 
 ## §9bis · Un écart mineur trouvé en finissant l'inventaire, et NON corrigé
 
-**`dokumentation/repository.js:1468`** — le PDF de table des matières d'un dossier ZIP
-est best-effort : `if (roh) dateien["000_Inhaltsverzeichnis.pdf"] = roh;` sans `else`,
-et le `catch` ne fait qu'un `console.warn`. Un dossier part donc **sans son index** et
-personne ne l'apprend — la forme même que la décision **n°158**
+**`dokumentation/repository.js:1411` ET `:1468`** — le PDF de table des matières d'un
+dossier ZIP est best-effort, et le `catch` ne fait qu'un `console.warn`. Un dossier part
+donc **sans son index** et personne ne l'apprend — la forme même que la décision **n°158**
 (`agenten-spur-stille-schreibungen`) reproche.
+
+> **Rectificatif du 22.10 au soir — deux erreurs dans ma propre première rédaction,
+> corrigées après vérification à la source.**
+>
+> 1. **J'avais nommé la mauvaise cause.** J'écrivais « `if (roh)` sans `else`, atteignable ».
+>    C'est faux : `pdfBytes` (`lib/export/pdf.js:362-365`) rend
+>    `new Uint8Array(doc.output("arraybuffer"))` — **toujours vrai** — ou **lève**. Le
+>    `if (roh)` est donc mort en pratique, et la vraie silence est **le `catch`**. Il est
+>    bien atteignable : `baueDokument` lève `Kein gültiges Dokument` dès que `!dok.titel`
+>    (`pdf.js:126`), et l'import dynamique peut échouer aussi. Un correctif bâti sur ma
+>    première lecture aurait durci une branche morte et laissé le silence intact.
+> 2. **Le défaut est à DEUX endroits, pas un.** `:1411` porte le même `catch` muet, sans
+>    même un `if`. Mon balayage l'avait manqué parce qu'il affecte directement dans
+>    `dateien[…]` sans passer par un `const … = await` testé ensuite — limite connue du
+>    scanner, écrite dans l'annexe pour qui le refera.
+>
+> Ironie utile : `:1411` porte juste au-dessus un long commentaire sur un **autre** danger
+> silencieux du même ZIP — une collision de nom qui aurait écrasé le PDF du livre
+> *« silencieusement, puisqu'un objet n'a qu'une clef par nom »*. Celui qui a posé cette
+> garde était donc en alerte sur les silences de ce zip, ce qui fait du `catch` muet un
+> **oubli, pas un choix**.
 
 Je ne le corrige pas dans ce lot, et c'est un choix, pas un oubli : **ce qu'il faut dire
 à quelqu'un dont le dossier est complet SAUF son index est une question de produit**
@@ -222,6 +242,23 @@ de Wilfrid pour un geste qui change ce que reçoit un destinataire.
 
 **Ma recommandation** : une ligne dans le zip, parce qu'elle voyage avec le dossier et
 se relit quand on l'ouvre — un toast, lui, meurt avant.
+
+**Ce que j'ai cherché pour rendre la décision bon marché**, puisque le reste du lot
+montre que suivre une convention existante n'est pas arbitrer :
+
+- **une convention maison pour une note DANS un dossier** — il n'y en a pas. `JAHR_HINWEIS`
+  (`dokumentation/logic.js:538`) est un sous-titre **dans un PDF**, pas un fichier de note.
+  Les seules clefs que `dateien[…]` reçoit sont des PDF et des Belege. Donc la forme (a)
+  serait une **invention**, pas une conformité.
+- **une phrase déjà traduite** pour un export incomplet — il n'y en a pas non plus.
+  `Export unvollständig`, `ohne Inhaltsverzeichnis`, `Teilweise` : **0** bloc chacun. Seul
+  le mot `unvollständig` existe dans les cinq langues. Donc la forme (b) demande une
+  **phrase neuve dans les cinq blocs**.
+
+La question est donc **plus nette qu'hier** — ce n'est pas « que faire d'un retour faux »
+mais « que dire quand la fabrication de l'index a **levé** » — et moins chère à trancher.
+Mais aucune des deux formes ne se réduit à appliquer une règle existante : **les deux
+créent quelque chose de neuf pour le destinataire**. C'est pourquoi elle reste à Wilfrid.
 
 Nommé `BLANC-O4-X05-04`.
 
