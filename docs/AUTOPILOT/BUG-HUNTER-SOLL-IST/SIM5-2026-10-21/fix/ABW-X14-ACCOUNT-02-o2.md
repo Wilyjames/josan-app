@@ -118,7 +118,9 @@ coup :
 ```
 
 Les huit lignes nettes qui manquent sont toutes **sous** la ligne 334 : aucune
-citation ne les enjambe.
+citation ne les enjambe. Vérifié par les bancs, après coup :
+`src/__tests__/lauf4/heritage.test.js`, `liens.test.js` et `imports-pass.test.js`,
+**28/28 verts**.
 
 ## 4. La migration de l'existant
 
@@ -181,7 +183,7 @@ Le repli du menu ne porte ni droit ni argent : non bloquant. Recette exacte join
 | Banc | Avant | Après |
 |---|---|---|
 | `sim5-x12-…-wohnt-am-geraet` (14 clauses) | **5 rouges**, 9 verts | **14 verts** |
-| `JOSAN-V2-R18`, `D5`, `S187-2`, `N4`, `ein-cache-…`, `praefixliste-…`, `v10.die-sprache-…`, `agenten-nachspiel-abmeldung` | verts | **verts** (107 au total) |
+| les 9 voisins du domaine + les bancs de citations LAUF-4 (`heritage`, `liens`) | verts | **verts** (11 fichiers, 130 au total) |
 | `src/lib/__tests__` + `src/modules/schale/__tests__` entiers | — | **264 fichiers, 3847 verts** |
 | `gate-sweep.mjs` (673 portes) | 4206 verts, **0 rouge** | 4206 verts, **0 rouge**, inchangé |
 | `src/__tests__/gate-sweep.test.js` | — | **38 verts** |

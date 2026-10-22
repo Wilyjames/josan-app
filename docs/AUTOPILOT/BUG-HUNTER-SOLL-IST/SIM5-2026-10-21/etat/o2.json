@@ -185,10 +185,11 @@
   },
   "rejeu": {
    "banc_du_lot": "14/14 verts (6 rouges avant)",
-   "voisins_du_domaine": "9 fichiers, 107 verts (JOSAN-V2-R18, D5, S187-2, N4, ein-cache-loescht-kopien, praefixliste, v10.die-sprache-des-messplatzes, agenten-nachspiel-abmeldung)",
+   "voisins_du_domaine": "11 fichiers, 130 verts (JOSAN-V2-R18, D5, S187-2, N4, ein-cache-loescht-kopien, praefixliste, v10.die-sprache-des-messplatzes, agenten-nachspiel-abmeldung, et les bancs de citations LAUF-4 heritage + liens)",
    "voisins_larges": "src/lib/__tests__ + src/modules/schale/__tests__ entiers : 264 fichiers, 3847 verts",
    "gate_sweep_moteur": "673 portes, 4206 verts, 0 rouge — INCHANGE. Aucune porte de repository touchee : le correctif vit dans src/lib. src/diagnose/gate-sweep.json n'a pas bouge d'un octet.",
-   "gate_sweep_banc": "38/38 verts. ⚠ Un rouge d'ATELIER, pas du code : « Test timed out in 20000ms » pendant qu'une suite de 264 fichiers tournait en parallele ; rejoue seul au calme, 38 verts en 82 s. Meme famille que le lot 555 (20 s sous charge, 883 ms au calme). LE TIMEOUT N'A PAS ETE HAUSSE."
+   "gate_sweep_banc": "38/38 verts. ⚠ Un rouge d'ATELIER, pas du code : « Test timed out in 20000ms » pendant qu'une suite de 264 fichiers tournait en parallele ; rejoue seul au calme, 38 verts en 82 s. Meme famille que le lot 555 (20 s sous charge, 883 ms au calme). LE TIMEOUT N'A PAS ETE HAUSSE.",
+   "lauf4_citations": "src/__tests__/lauf4/heritage.test.js + liens.test.js + imports-pass.test.js : 28/28 verts APRES le recalage du fichier sur ses citations."
   },
   "routes_a_o1": "ROUTAGE.jsonl, deux lignes, recettes exactes : (1) App.jsx:5023/5024/5027 — donner merkSpeicher() a merkLesen/merkSchreiben ; (2) modules/schale/gruppen.js:60/77/98 — aligner le repli du menu (il PRESERVE deja les champs reserves, donc rien ne fuit ; il n'aligne pas, fenetre etroite au premier rendu, non bloquant).",
   "blanc_ferme": "BLANC-O1-01 — ligne de fermeture ajoutee a BLANCS.jsonl (jamais une ligne retiree).",
