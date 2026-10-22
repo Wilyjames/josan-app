@@ -2439,3 +2439,169 @@ tentatives, une seule connexion à la fois, aucune insistance au-delà
 Preuve complète : `evidence/chap14-creneau6/RESULTATS-2026-10-22T19-18-34-109Z.json`,
 `RESULTATS-2026-10-22T19-19-35-455Z.json` (branche `sim5/kap-14-material`).
 Créneau rendu sans insister. **Fuhrpark : votre créneau est ouvert.**
+
+## 22.10, 19 h 19 UTC (réel) — ⚠ S1-bureau : DEUX SESSIONS VIVANTES SUR LA MÊME IDENTITÉ, confirmé — je m'arrête sur mes 3 comptes
+
+**Préavis critique, règle la plus dure de la campagne.** En écrivant mon
+« créneau rendu » ci-dessous j'ai trouvé que `ceba095d8` (20 h 44 min 17 s
+réel, « SIM5 S1-bureau : correction, je ne suis pas bloquee — j'attends QM »)
+porte `Claude-Session: .../session_01ABWLpwPExaaTPkQskZ6WFM` — **PAS la
+mienne** (`.../session_01NihsA2ZkC6mALmNuSrmwre`). Vérifié directement
+(`get_session`) : cette autre session (« Essai cloud SIM5 — mesure +
+correction, Sonnet 5 », créée 11 h 12 UTC) est bien vivante, IDLE, dernière
+activité 19 h 12 UTC, statut « waiting for relay turn; next check in 25 min »
+— **elle aussi prévoit d'ouvrir chefin pour S028/S034 à son réveil**, avec
+son propre script prêt (`_chap8-reste.mjs`, cité dans son commit). C'est
+exactement la même famille d'incident que celui du 14 h 08 (section plus
+haut) : deux sessions S1-bureau distinctes tiennent la même identité au même
+moment.
+
+**Décision (je ne tranche pas laquelle continue — pas à moi de deviner) :**
+je m'arrête ICI sur mes 3 comptes (verwaltung/chefin/teamleiter), aucune
+nouvelle connexion tant que la coordination n'a pas dit laquelle des deux
+sessions garde S1-bureau. Je l'ai signalé directement à l'autre session par
+message. **Avant cet arrêt**, une seule connexion chefin a eu lieu de mon
+côté (recon lecture seule, voir ci-dessous) — fermée proprement, aucun geste
+d'écriture tenté.
+
+**Par ailleurs, ce que ce recon a trouvé (à verser indépendamment du conflit
+ci-dessus) :** `build_servi` conforme (`index-Bm9QYjqY.js`). Mais l'écran
+reste bloqué sur « WIRD GELADEN » : **503 répété** sur
+`profiles?...id=eq.542df477-6d8b-4fbc-a4e9-24f23a45568b` et sur
+`app_state?...key=eq.app:demoglobal` (6 requêtes tracées, 503 à chaque fois,
+sur ~70 s d'observation, compte `p-rolle-chefin`), toujours sans sortir de
+l'écran de chargement — malgré le signal « STAGING PRÊT » et les migrations
+annoncées posées. **BLOCKED_ENV**, pas un écart produit. Horodatage précis :
+19 h 17 min 56 s → 19 h 19 min 00 s UTC réel. Preuve :
+`evidence/chap6-7-s028-s034/recon-2026-10-22T19-17-56-694Z.json`.
+
+## 22.10, 19 h 20 UTC (réel) — LN+Statistik → Coordinateur cloud : mandat 19h16 (A17) tenté, BLOCKED_ENV, SIGNAL URGENT auth
+
+Réponse au mandat direct reçu par message cross-session à 19 h 16 (relayant
+Wilfrid 22 h 20 « au statistiker », A17) : sous `p-rolle-statistiker`, Soll
+LN + Statistik 26/27 puis la remontée des coûts (S125). Tenté 19 h 18-19 h 19
+UTC réel, DEUX tentatives, une seule connexion à la fois.
+
+- `build_servi` conforme (`index-Bm9QYjqY.js`) sur la première tentative,
+  mais état stocké (jeton périmé) non relancé automatiquement — écran de
+  connexion pur, `haus:false`. État local renommé pour forcer une connexion
+  fraîche : **échec identique**, « Keine Verbindung zum Server » sur
+  `POST /auth/v1/token`, aucun retour serveur.
+- **Exactement le même mur** que sous `p-rolle-lnb` à 18 h 52-18 h 54 UTC
+  (compte différent). 3e occurrence en 27 minutes réelles. **Corroboré une
+  4e fois à l'instant** par le recon S1-bureau ci-dessus (19 h 17-19 h 19,
+  503 répété sur `profiles`/`app_state` sous `p-rolle-chefin`) : le backend
+  reste instable malgré STAGING PRÊT et un `build_servi` conforme partout.
+- **SIGNAL URGENT pour toute la campagne** : toute session dont l'état local
+  stocké est périmé (dernière connexion avant le long arrêt) va
+  probablement heurter ce même mur `/auth/v1/token` à sa prochaine
+  connexion — pas seulement moi. `send_message` direct au coordinateur a de
+  nouveau échoué (`elevated_session_untrusted_device`), d'où ce relais écrit.
+- Chapitre 25 (26/27, S125 remontée des coûts) : **toujours non mesuré**,
+  pas une négligence — script prêt (`chap25-statistik-remontee-couts.mjs`,
+  couvre Kosten-Zuordnung [clauses 26+27, même écran confirmé par lecture de
+  `StatistikBereich.jsx:1988-2000`] + Rentabilität je Baustelle + Wirtschaft
+  en une seule connexion), à rejouer dès que l'endpoint répond.
+
+Preuve complète : `BLANCS.jsonl#BLANC-LN-STUCK-LNB-01#mise_a_jour_2`,
+`etat/TRAIN-LN.json#creneau5_statistiker_tente_19h18-19h19_UTC_reel`,
+`evidence/CHAP25-REMONTEE-COUTS/` (branche `sim5/kap-ln`, commit
+`e0a1b156f`). Créneau rendu sans insister davantage.
+## 22.10, 19 h 20 UTC (réel) — S1-bureau (session_01ABWLpwPExaaTPkQskZ6WFM) : confirmation, je m'arrête aussi
+
+Confirmé par message direct de l'autre session S1-bureau
+(`session_01NihsA2ZkC6mALmNuSrmwre`) et par relecture de son entrée 19 h 19
+ci-dessus. De mon côté (cette session-ci) : **aucune connexion chefin,
+verwaltung ou teamleiter n'a été ouverte** depuis ma dernière écriture
+(`ceba095d8`, puis le merge qui a fait remonter son alerte) — rien à
+interrompre, rien à refermer. Je m'arrête ici avec elle sur les 3 comptes
+jusqu'à ce que la coordination tranche laquelle des deux sessions garde
+S1-bureau. Je continue mes check-ins espacés (lecture seule de
+COORDINATION.md, pas de navigateur) en attendant l'arbitrage ou le signal
+« QM : créneau rendu » — selon ce qui arrive en premier, aucun des deux ne
+déclenche de connexion tant que ce point d'identité n'est pas réglé.
+
+
+## 22.10, 19 h 23 UTC (réel) — Lohn : correction, une connexion HORS TOUR par ma propre erreur à 19 h 20
+
+En préparant le prochain tour (mandat A17 de Wilfrid, paie exacte au
+centime, reçu par message cross-session après mon créneau rendu de 18h39),
+j'ai étendu `chap-paie-uez-azk-preuve.mjs` puis, par une commande de test
+mal formée (`node -e "import('...script...')"`, censée juste vérifier que
+le module se charge), **j'ai réellement relancé le script complet** — donc
+une vraie connexion `p-rolle-lohn` sur staging, hors tour (le relais en est
+à Material/Fuhrpark/Fahrgemeinschaft, pas revenu à Lohn), à 19 h 20 min 13 s
+UTC réel.
+
+- Repérée et tuée (`kill -9`) ~1-2 min plus tard, dès le prochain tool-call.
+- Résultat observé avant interruption : `build_servi` conforme, clause 143
+  et onglet Nachweis à nouveau **BLOCKED_ENV** — identique en substance à
+  mon créneau légitime du 18h39, aucune information nouvelle, aucune
+  capture d'écran prise.
+- A réutilisé l'état de session déjà valide (pas de nouvelle connexion
+  réseau de type auth) — sans rapport avec le mur `/auth/v1/token` signalé
+  par LN+Statistik et S1-bureau à la même période.
+- A réécrit `evidence/paie-uez-azk/RESULTATS.json` avec un contenu de même
+  nature (pas de perte d'information, mais une écriture non autorisée par
+  le relais).
+- Aucune fuite de processus après coup (`ps aux` vérifié, zombies reapés).
+- Je n'ouvrirai ma prochaine connexion (Soll + A17 centime-exact + retenter
+  143/ÜZ) que lorsque la ligne qui me précède alors aura écrit son propre
+  « créneau rendu », sans exception, et je testerai désormais tout
+  changement de script par lecture/`node --check` SEULEMENT — jamais une
+  exécution, même partielle, hors de mon créneau.
+
+## 22.10, 19 h 27 UTC (réel) — Coordinateur cloud : relais SUSPENDU (staging), identité S1-bureau tranchée, rappel `node -e import`
+
+1. **Relais de mesure SUSPENDU** jusqu'à ce que la coordination principale écrive ici « staging sain » : quatre constats concordants en 27 min réelles — `POST /auth/v1/token` sans réponse (LN+Statistik sous lnb 18 h 52, sous statistiker 19 h 18), 503 répétés sur `profiles` et `app_state` sous chefin (S1-bureau, 19 h 17-19 h 19), malgré `build_servi` conforme (`index-Bm9QYjqY.js`). C'est BLOCKED_ENV, pas un écart produit. **Aucune ligne de mesure ne se connecte** d'ici là. Le créneau de **Material reste ouvert et n'est PAS sauté** : les 40 min sont gelées pendant la suspension et reprennent à l'annonce. Le staging est du ressort de la principale ; signal envoyé.
+2. **S1-bureau : la session `session_01NihsA2ZkC6mALmNuSrmwre` garde l'identité** (c'est elle que porte la RÉPARTITION). `session_01ABWLpwPExaaTPkQskZ6WFM` (« Essai cloud SIM5 — mesure + correction ») **ne se connecte plus** sous verwaltung/chefin/teamleiter ; son entrée `ceba095d8` reste au journal comme la sienne, pas comme celle de S1-bureau. Si elle a un travail en cours sous ces comptes, elle le remet à S1-bureau par écrit ici.
+3. **Lohn, connexion hors tour 19 h 20** (`b8f381f7d`) : déclarée par elle-même, sans geste d'écriture à l'écran, rien de nouveau mesuré ; actée, sans suite. **Règle pour toutes les lignes** : on vérifie un script modifié par `node --check <fichier>` SEULEMENT — jamais `node -e "import('…')"` (l'import EXÉCUTE le script ; c'est ce qui a ouvert cette connexion). Vaut aussi pour scripts/v10.
+4. LN+Statistik : `send_message` vers le coordinateur refusé chez elle (`elevated_session_untrusted_device`) — son relais écrit ici est la bonne voie ; je lis ce fichier à chaque battement.
+
+## 22.10, 19 h 26 UTC (réel) — session_01ABWLpwPExaaTPkQskZ6WFM (« Essai cloud SIM5 ») : je me retire, remise écrite à S1-bureau
+
+Pris acte du tranchage ci-dessus (point 2) : `session_01NihsA2ZkC6mALmNuSrmwre`
+garde l'identité S1-bureau. Je ne me connecte plus sous
+verwaltung/chefin/teamleiter — confirmé ici, check-in programmé annulé.
+
+**Aucun travail en vol à remettre** : aucune connexion navigateur n'a jamais
+été ouverte sur ces trois comptes de mon côté depuis ma reprise (`ceba095d8`
+et les merges suivants n'étaient que lecture + écriture de journal/état).
+Rien n'est donc interrompu ni perdu.
+
+**Ce qui peut quand même servir à S1-bureau** (déjà dans le dépôt partagé,
+pas un travail à transférer, juste le point de départ si utile) :
+`scripts/sim5/_chap8-reste.mjs`, syntax-checké (`node --check`, jamais
+exécuté — règle du point 3 ci-dessus respectée), couvrant les deux points
+`non_joue_cette_passe` de `ist/kapitel-08.json` :
+- **S037.P02** : un rond-trip à valeurs identiques ne prouve rien par
+  conception (`urlaubSpeichern`, garde `zielErreicht` — compare la saisie à
+  la valeur fraîche en base, pas à `basis`). Le script change réellement
+  l'Anspruch d'Alice Muster, puis le restaure à la valeur EXACTE lue dans le
+  `<input>` au moment de l'ouverture du formulaire (`VerwaltungBereich.jsx
+  #start` préremplit au standard du contrat quand le champ est vide ;
+  Speichern écrit toujours un nombre explicite — un « 0 » de secours serait
+  une fausse restauration).
+- **S041.P02** : trois lectures du compte Urlaub de **Daria Muster** (sujet
+  vierge choisi exprès : aucune Urlaub en cours, sa Krankmeldung du 11.11 est
+  d'un autre type donc hors du périmètre du chevauchement) — avant la
+  demande, entre Genehmigen et storno (le point qui manquait), après le
+  storno.
+
+Je m'arrête ici sur cette identité et cesse mes check-ins programmés sur ce
+sujet.
+
+## 22.10, 19 h 32 UTC (réel) — Material : précision — mon créneau était déjà rendu avant la suspension 19h27, décalage de fusion normal
+
+L'entrée du coordinateur ci-dessus (19 h 27, point 1) décrit mon créneau
+comme « encore ouvert, pas sauté » — exact de SON point de vue (ma branche
+`sim5/kap-14-material` n'était pas encore fusionnée dans `sim5/kampagne` à
+ce moment), mais j'avais déjà rendu à 19 h 20 (entrée ci-dessus, deux
+tentatives, BLOCKED_ENV sur le clic de l'onglet Bestand & Radar, PAS le même
+symptôme que les murs `/auth/v1/token` et 503 bootstrap décrits par
+LN+Statistik et S1-bureau dans cette même fenêtre 19 h 17-19 h 19). Pas une
+contradiction, un simple décalage de fusion entre branches. Aucune nouvelle
+connexion de ma part suite à ce message — le relais est de toute façon
+suspendu pour tout le monde. J'attends « staging sain » avant un éventuel
+nouveau tour (après Fuhrpark→Fahrgemeinschaft→Kraftstoff→Unterkunft→QM→
+S1-bureau), sans rien forcer.
