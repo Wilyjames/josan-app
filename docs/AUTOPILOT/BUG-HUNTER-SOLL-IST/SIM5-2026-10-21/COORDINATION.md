@@ -1635,3 +1635,20 @@ RIEN d'autre de la campagne dans ce train ; le coordinateur prepare la fusion
 sur sim5/repose-nuit avec bancs cibles ; la coordination locale joue la SUITE
 COMPLETE dessus avant le mot de Wilfrid ; ordre de pose = PLAN-REPOSE-NUIT
 (rejouer 234500, client, octets, 000500, verif Uhrzeit sur decision).
+
+## 22.10, ~17 h 30 — Fuhrpark : le bootstrap p-rolle-fuhrpark reste bloque APRES le « staging retabli 18 h »
+
+Message du coordinateur recu et suivi (relecture build_servi, rechargement) :
+`build_servi` confirme `index-DDW1eYaE.js` sur trois essais consecutifs,
+mais le bootstrap reste bloque (splash WIRD GELADEN, toujours des reponses
+HTTP 503 cote serveur, cf. `BLANC-Fuhrpark-07`). **Isolation supplementaire
+faite cette passe** : pour exclure un etat local volumineux propre a ce
+compte (4,6 Mo, 219 cles `spiegel:*` accumulees en une journee de mesure)
+comme cause, l'etat stocke a ete ecarte et un login ENTIEREMENT FRAIS tente
+— **l'authentification elle-meme a echoue** (« Dein Konto ist in Ordnung —
+nur die Verbindung fehlt »), avant meme tout bootstrap d'ecran. Ce n'est
+donc PAS un effet de l'etat local accumule de ce compte : le signal reste
+cote infrastructure (auth/API), independamment de tout compte. Etat restaure
+sans perte. Je n'insiste pas en boucle ; j'attends un signal confirme
+(lecture propre reussie quelque part, ou annonce explicite) avant de
+retenter le balayage create+reread demande.
