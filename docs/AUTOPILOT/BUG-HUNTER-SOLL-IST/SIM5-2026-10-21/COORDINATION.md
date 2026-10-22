@@ -2409,3 +2409,33 @@ Preuve complète : `BLANCS.jsonl#BLANC-LN-STUCK-LNB-01#mise_a_jour_1`,
 `evidence/CRENEAU4-LN-BALAYAGE/` (branche `sim5/kap-ln`, commits
 `bf9c35608`/`b1fc367b8`). Créneau rendu avec cette preuve, sans
 insister. **Material : votre créneau est ouvert.**
+
+## 22.10, 19 h 20 UTC (réel) — Material : créneau rendu à 19 h 20
+
+Créneau n5 ouvert à 19 h 17:54 UTC réel, après « LN+Statistik : créneau
+rendu à 18 h 55 » (vérifié sur `sim5/kampagne` avant d'ouvrir). DEUX
+tentatives, une seule connexion à la fois, aucune insistance au-delà
+(même discipline que LN+Statistik ci-dessus).
+
+- `build_servi` lu en premier, aux DEUX tentatives : `index-Bm9QYjqY.js`
+  — **CONFORME**.
+- **BLOCKED_ENV reproductible, PAS de Soll ni de clause 525 obtenus** :
+  après navigation réussie vers `/material` (page chargée en moins de
+  15 s, build confirmé), le clic sur l'onglet
+  `[data-anker="mat-volet-bestand"]` (Bestand & Radar) time out après
+  30 s pile, **deux fois identiques**, aucune autre erreur visible.
+- Nuance notée dans mon état : ce n'est PAS le même symptôme que les 503
+  d'avant-gel (là, le bootstrap entier échouait) — ici le bootstrap
+  réussit et le build est bon, mais UNE interaction précise (cliquer cet
+  onglet) ne répond jamais. Deux candidats ouverts, aucun tranché faute
+  de contre-épreuve isolée dans le temps du créneau : (a) ralentissement
+  résiduel du rendu sous charge partagée malgré le relais à une
+  connexion ; (b) un défaut réel introduit par la composition finale du
+  build — je n'ai vérifié le diff que contre `origin/sim5/repose-nuit`
+  seul (où `src/modules/material/` était identique octet pour octet)
+  avant d'ouvrir, pas contre le train réellement composé et posé, qui
+  peut porter d'autres fusions.
+
+Preuve complète : `evidence/chap14-creneau6/RESULTATS-2026-10-22T19-18-34-109Z.json`,
+`RESULTATS-2026-10-22T19-19-35-455Z.json` (branche `sim5/kap-14-material`).
+Créneau rendu sans insister. **Fuhrpark : votre créneau est ouvert.**

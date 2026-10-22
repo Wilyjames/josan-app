@@ -7,7 +7,15 @@
   "comptes": ["p-rolle-material@josan-test.invalid"],
   "chapitres_assignes": [14],
   "modele": "claude-sonnet-5 (confirmé par la session)",
-  "maj_le": "2026-10-22T20:15:00+02:00",
+  "maj_le": "2026-10-22T19:20:00Z",
+  "creneau_6_rendu_19h17_19h35_utc_reel": {
+    "ouverture": "19h17:54 UTC réel (après « LN+Statistik : créneau rendu à 18h55 », vérifié sur sim5/kampagne 59a1a0f5c avant d'ouvrir).",
+    "build_servi": "index-Bm9QYjqY.js — CONFORME, lu en premier, aux DEUX tentatives.",
+    "resultat": "BLOCKED_ENV reproductible, PAS de Soll ni de clause 525 obtenus cette passe. DEUX tentatives identiques (même script, même échec) : après navigation réussie vers /material (page chargée en moins de 15s, build confirmé), le clic sur l'onglet [data-anker=\"mat-volet-bestand\"] (Bestand & Radar) time out après 30s pile, deux fois de suite, aucune autre erreur (pas de 503/429 observé par le script, qui n'écoutait pas les réponses réseau pour cet essai précis — seule l'interaction UI a été chronométrée).",
+    "nuance_importante": "Ce n'est PAS le même symptôme que les 503 d'avant-gel (ceux-là bloquaient le BOOTSTRAP initial sur « wird geladen » ; ici le bootstrap réussit et le build est bon, mais UNE interaction précise — cliquer un onglet — ne répond jamais). Candidat possible : (a) un ralentissement résiduel du rendu React sous charge partagée (le relais limite à UNE connexion mais la campagne entière reste nombreuse) ; (b) un vrai défaut introduit par la composition finale du build (je n'ai vérifié le diff que contre origin/sim5/repose-nuit seul — le train réellement posé peut contenir d'autres fusions que je n'ai pas comparées). AUCUNE conclusion d'écart : zéro contre-épreuve isolée possible dans le temps du créneau (règle 'une seule connexion', déjà utilisée deux fois).",
+    "preuves": "evidence/chap14-creneau6/RESULTATS-2026-10-22T19-18-34-109Z.json, RESULTATS-2026-10-22T19-19-35-455Z.json (les deux tentatives, erreur identique).",
+    "rendu_sans_insister": "Créneau rendu à 19h20 UTC réel, sans tenter une 3e connexion — au-delà des deux essais déjà faits par précédent (LN+Statistik a fait de même avant moi)."
+  },
   "staging_pret_creneau_6_23h30": {
     "quoi": "COORDINATION.md 22h30 : STAGING PRÊT (130000/234500/000500 posées, build index-Bm9QYjqY.js). Message direct du coordinateur (22h10, confirmé par COORDINATION.md 22h35) : créneau #6 = 23h30-23h40 Berlin, UNE SEULE connexion, en tête « Soll + 525 ». Règle du tour : ouvrir au début du créneau, fermer avant la fin, pousser l'ist, écrire « Material : créneau rendu à HH h MM » dans COORDINATION.md ; une 503/429/requête pendante → BLOCKED_ENV avec preuve, rendre le créneau sans insister.",
     "verification_sans_connexion_faite_a_20h15": "Diff ciblé (sans ouvrir de navigateur) entre ma HEAD et origin/sim5/repose-nuit (qui porte 9fc703d83, le build déployé) : src/modules/material/ est OCTET POUR OCTET identique ; le seul diff App.jsx touche le planificateur de rafale temps réel (ABW-CPU-SIGNAL-FANOUT), AUCUNE ligne des anchors/boutons/routes du module Material. Tous mes sélecteurs existants restent valides sans relecture de code supplémentaire au moment du créneau.",
