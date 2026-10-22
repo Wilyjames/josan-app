@@ -6,8 +6,8 @@
   "comptes_a_moi": [
     "p-rolle-kraftstoff"
   ],
-  "maj_le": "2026-10-22T19:27:00Z (reel)",
-  "statut_global": "RELAIS SUSPENDU (coordination principale, en attente de 'staging sain' dans COORDINATION.md) -- confirme a 19h27 reel, s'appuie en partie sur mon propre constat BLOCKED_ENV du creneau 9. Rien a tenter tant que ce signal n'est pas ecrit ; script kap15-creneau9-passe-unique.mjs pret, inchange, pour ma prochaine (et unique) connexion une fois 'staging sain' puis 'Fahrgemeinschaft : creneau rendu' confirmes.",
+  "maj_le": "2026-10-22T19:45:00Z (reel)",
+  "statut_global": "STAGING SAIN depuis 21h50 reel (confirme a la source) -- relais PEUT reprendre. Material a deja rendu (19h20, sur sa propre branche). J'attends Fuhrpark PUIS Fahrgemeinschaft avant ma prochaine (et unique) connexion. Script kap15-creneau9-passe-unique.mjs pret, inchange.",
   "pose_du_debut_de_passe": [
     "git fetch origin && git checkout sim5/kap-15-kraftstoff",
     "npm ci (452 paquets, OK)",
@@ -167,5 +167,11 @@
     "verifie_sur": "COORDINATION.md (origin/sim5/kampagne, commit 9ebea32bb, entree '19h27 UTC (reel) -- Coordinateur cloud : relais SUSPENDU').",
     "constat": "Le relais de mesure est SUSPENDU jusqu'a ce que la coordination principale ecrive 'staging sain' ICI. Quatre constats concordants en 27 minutes reelles : POST /auth/v1/token sans reponse (LN+Statistik, 18h52 et 19h18), 503 repetes sur profiles/app_state sous chefin (S1-bureau, 19h17-19h19), malgre build_servi conforme. MON PROPRE constat BLOCKED_ENV du creneau 9 (18h34-18h35, gardeJeuPoser abandonnant POST /auth/v1/token et GET /rest/v1/profiles) s'inscrit dans cette MEME serie -- confirme independamment par 3 autres lignes/comptes differents : ce n'est PAS specifique a p-rolle-kraftstoff ni a ma methode. Le creneau de Material reste OUVERT et N'EST PAS saute : les 40 minutes sont GELEES pendant la suspension et reprennent a l'annonce 'staging sain'.",
     "consequence": "AUCUNE connexion de ma part (ni de personne) jusqu'a 'staging sain'. Rien a faire que surveiller COORDINATION.md ; pas de perte de temps a verifier Material/Fuhrpark/Fahrgemeinschaft individuellement tant que la suspension tient -- leur horloge est gelee comme la mienne le serait."
+  },
+  "staging_sain_21h50_reel": {
+    "verifie_sur": "COORDINATION.md (origin/sim5/kampagne, commit ade37d826, entree '21h50 (reel) -- STAGING SAIN').",
+    "constat": "Redemarrage du projet staging par le terminal de Wilfrid (21h38m55s, POST restart), tout vert a 21h43m42s (auth/rest/db/realtime ACTIVE_HEALTHY), preuves 6/6 sur deux sondes independantes. Le relais de mesure peut reprendre : Material d'abord (ses 40 min gelees reprennent).",
+    "position_verifiee_sur_les_branches": "Material A DEJA RENDU son creneau -- 'Material : creneau rendu a 19h20' trouve DIRECTEMENT sur sa branche sim5/kap-14-material (commit 654b2f3a2), ANTERIEUR a la suspension elle-meme (19h27) -- pas encore fusionne dans kampagne. Fuhrpark (sim5/kap-11-fuhrpark) n'a PAS encore rendu (dernier commit = simple merge de kampagne, 21h45, aucune ligne 'creneau rendu'). Fahrgemeinschaft (sim5/kap-13-fahrgemeinschaft) attend toujours explicitement Material PUIS Fuhrpark (dernier commit 20h31, n'a pas encore vu le rendu de Material).",
+    "consequence": "Toujours PAS mon tour : Fuhrpark doit rendre, PUIS Fahrgemeinschaft doit rendre, avant moi. Surveillance resserree car le staging vient de revenir sain -- les lignes vont probablement s'enchainer vite maintenant."
   }
 }
