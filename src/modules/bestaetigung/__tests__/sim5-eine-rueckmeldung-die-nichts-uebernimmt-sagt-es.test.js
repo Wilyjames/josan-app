@@ -22,7 +22,7 @@
 //   KETTE  — les vraies portes rendent bien `null` sur un retour déjà décidé
 //            (le cas est atteignable, ce n'est pas un rouge d'intention) ;
 //   SOURCE — les trois gestionnaires portent un `else` qui toaste le motif ;
-//   SPRACHE — les deux phrases sont au dictionnaire écrit (i18n.js), cinq langues.
+//   SPRACHE — les deux phrases sont au dictionnaire (i18n.auto.js), cinq langues, traduites.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import fs from "node:fs";
@@ -31,7 +31,7 @@ import process from "node:process";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { rueckRepository } from "../repository.js";
 import { neueRueckmeldung } from "../rueck.js";
-import { ttFor } from "../../../i18n.js";
+import auto from "../../../i18n.auto.js";
 
 const UB = fs.readFileSync(path.resolve(process.cwd(),
   "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx"), "utf8");
@@ -112,7 +112,7 @@ describe("SIM5 · SPRACHE — les deux phrases parlent les cinq langues", () => 
   for (const satz of [NICHT_MEHR_OFFEN, NICHT_MEHR_GUELTIG]) {
     for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
       it(`④ ${lang} : « ${satz.slice(0, 40)}… »`, () => {
-        const t = ttFor(lang, satz);
+        const t = auto[lang] && auto[lang][satz];
         expect(t, "au dictionnaire").toBeTruthy();
         expect(t, "et ce n'est pas l'allemand recopié").not.toBe(satz);
       });
