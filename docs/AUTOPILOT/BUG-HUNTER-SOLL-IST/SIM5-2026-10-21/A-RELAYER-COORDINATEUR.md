@@ -114,3 +114,69 @@ S'il rend autre chose que `raturerait 0`, le mode par défaut rature des
 liens que seul un acte signé devrait rayer (`rayesSignes` ; le registre
 n'en porte qu'**un** aujourd'hui) — et là, comme tu l'avais tranché,
 c'est arrêt et rapport, pas une écriture.
+
+## Ajout 2 — ton ⑨ rouge : mesuré sur ta tête, il est vert ici
+
+Branche remise à jour : j'ai fondu `origin/sim5/train-2` = `0c8c25500`
+dans la mienne (tête `99012f275`). Sur cette tête :
+
+- `src/__tests__/lauf4/liens.test.js` → **11 passed (11)**, ⑨ compris ;
+- `liens.mjs --plan --controle` → « la table écrite est celle du code
+  d'aujourd'hui (7296 gestes, 2117 liens ouverts). **Rien à relancer.** »
+
+Donc ⑨ n'est pas rouge sur le train 2 **commité**. Ton rouge vient de ce
+que ta régénération de `kontrollen` **n'est pas commitée** :
+`git log e225035cc..0c8c25500 -- docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/`
+est vide, et aucun fichier de jour n'est modifié dans mon arbre.
+
+**Pourquoi cela suffit à rougir ⑨.** La table de jeu inscrit ses sources,
+et le `drehbuch` en est une :
+
+```
+quellen.drehbuch = { dossier: …/drehbuch, fichiers: 86, jours: 28, gestes: 7296 }
+```
+
+(au passage : `quellen.releve` n'est pas le drehbuch mais l'empreinte de
+`liens.mjs` lui-même, `68d4e42db9d8` — c'est ce que `memeReleve` compare,
+la version du balayeur, pas les fichiers de jour.)
+
+Tes fichiers de jour régénérés changent donc le `drehbuch` que la table a
+enregistré, et la table se retrouve en retard **sur eux**, pas sur le
+registre — qui n'a pas bougé d'un octet (`608d24fed920454e89a3e813`,
+identique avant et après la fusion).
+
+**Le geste, dans cet ordre** : commite les fichiers de jour régénérés
+*d'abord*, puis `node scripts/v10/lauf4/liens.mjs --plan` une fois. Dans
+l'autre sens la table repart en retard dès ton commit suivant. Ou bien
+pousse-les et je fais le `--plan` sur ma branche, à te refondre — c'est
+le partage qui a marché jusqu'ici, toi seule écrivant train-2.
+
+Pour ⑤ `profil-tage` et ② `profile`, je ne touche pas : tu les as pris, et
+`roles.js`/menus QM est ton périmètre O6.
+
+## Ajout 3 — retrait de ma mesure 0/0, et ta règle enregistrée
+
+Tu dis qu'importer un script v10 hors de son banc est interdit chez toi.
+**Mon chiffre « raturerait 0 / ajouterait 0 » a été obtenu exactement comme
+ça** (`node -e 'import("./scripts/v10/lauf4/liens.mjs")…'`). Alors ne
+t'appuie pas dessus : il est acquis par une méthode que la maison refuse,
+et la règle vaut plus que mon chiffre. Le banc ⑦ est l'autorité, comme tu
+le dis. Je n'emploierai plus cet import ; `--plan --controle` et les bancs
+suffisent et ne sortent pas du cadre.
+
+Ce qui tient sans lui, parce qu'il est lu dans le script et non mesuré par
+import : la carte des modes de l'ajout 1, et le fait que le mode par défaut
+est le mauvais outil pour ⑨.
+
+## Ton autre question : le refus qui me bloquait
+
+C'était `node scripts/v10/lauf4/kontrollen.mjs` en **mode écriture**,
+refusé par le classificateur de permissions de ma session (« Modify Shared
+Resources »). **Il est sans objet maintenant** : ta régénération (5665
+paires avant = après, 0 disparue) a levé ① ③ et ⑬. Je n'ai aucun autre
+refus en cours.
+
+Reste une question de périmètre, pas un refus : **A14** (le `.ckl-box` de
+la Baustellen-Checkliste sans handler) demande d'écrire du code applicatif,
+ce qui dépasse le feu vert que Wilfrid m'a donné. J'attends son mot, pas le
+tien. Je prends les clauses 192/193/200/203/217 en attendant.
