@@ -805,7 +805,16 @@ describe("⑩ « ＋ Typ » disparaît du DOM tant qu'un formulaire de type est 
     // encore ici. Une loi se cite par ce qu'elle EST, pas par sa ponctuation.
     expect(ECRAN).toMatch(/\{!form &&[^<]{0,40}<button[\s\S]{0,400}?＋ \{tt\("Typ"\)\}<\/button>\}/);
     // Le même motif garde le « ＋ Dokument hinzufügen » de l'Unterlagenkasten.
-    expect(ECRAN).toMatch(/\{!form && <button[\s\S]{0,400}?＋ \{tt\("Dokument hinzufügen"\)\}<\/button>\}/);
+    // 22.10 (SIM5, X05-MISSING-REASON) : il porte DEUX gardes depuis que SA
+    // section demande elle aussi à `torWache` avant d'offrir le geste —
+    // `{!form && !wacheFehler && <button …>}`. Même desserrage que le « ＋
+    // Typ » juste au-dessus, et pour la même raison : la loi ne bouge pas d'un
+    // mot (le bouton est RETIRÉ, et `!form` le retire toujours), seule la
+    // ponctuation cède, juste assez pour une garde de plus et pas plus.
+    // `[^<]` interdit d'enjamber une autre balise, donc un bouton seulement
+    // `disabled`, ou un « ＋ Dokument hinzufügen » qui ne dépendrait plus de
+    // `!form`, rougit encore ici.
+    expect(ECRAN).toMatch(/\{!form &&[^<]{0,40}<button[\s\S]{0,400}?＋ \{tt\("Dokument hinzufügen"\)\}<\/button>\}/);
   });
 
   it("P1 referme toujours par « Abbrechen », et P6 refuse d'abord tout formulaire ouvert", () => {
