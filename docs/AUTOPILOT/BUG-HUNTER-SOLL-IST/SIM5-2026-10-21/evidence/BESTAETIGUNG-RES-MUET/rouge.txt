@@ -1,0 +1,123 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/modules/bestaetigung/__tests__/sim5-eine-rueckmeldung-die-nichts-uebernimmt-sagt-es.test.js (15 tests | 13 failed) 40ms
+     × ③ erfasse : après `if (res) { … }`, un else qui toaste le motif en erreur 9ms
+     × ③ validiere : après `if (res) { … }`, un else qui toaste le motif en erreur 2ms
+     × ③ nimmZurueck : après `if (res) { … }`, un else qui toaste le motif en erreur 2ms
+     × ④ fr : « Diese Rückmeldung ist nicht mehr offen —… » 1ms
+     × ④ en : « Diese Rückmeldung ist nicht mehr offen —… » 1ms
+     × ④ tr : « Diese Rückmeldung ist nicht mehr offen —… » 1ms
+     × ④ pl : « Diese Rückmeldung ist nicht mehr offen —… » 1ms
+     × ④ ro : « Diese Rückmeldung ist nicht mehr offen —… » 1ms
+     × ④ fr : « Diese Entscheidung ist nicht mehr gültig… » 1ms
+     × ④ en : « Diese Entscheidung ist nicht mehr gültig… » 1ms
+     × ④ tr : « Diese Entscheidung ist nicht mehr gültig… » 1ms
+     × ④ pl : « Diese Entscheidung ist nicht mehr gültig… » 0ms
+     × ④ ro : « Diese Entscheidung ist nicht mehr gültig… » 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/bestaetigung/__tests__/sim5-eine-rueckmeldung-die-nichts-uebernimmt-sagt-es.test.js > SIM5 · SOURCE — un geste qui ne porte pas le dit > ③ erfasse : après `if (res) { … }`, un else qui toaste le motif en erreur
+AssertionError: erfasse : le cas null se tait: expected '\n      // La chaîne complète a réuss…' to match /^\s*else\s*\{?\s*toast\(/
+
+- Expected:
+/^\s*else\s*\{?\s*toast\(/
+
++ Received:
+"
+      // La chaîne complète a réussi : la clef de cet envoi n'a plus à vivre.
+      OFFENE_RUFE.delete(rufSchluessel);
+      ub.refresh();
+    } catch (e) { toast(e.message, \"err\"); } finally { setBusy(false); }
+  }"
+
+ ❯ src/modules/bestaetigung/__tests__/sim5-eine-rueckmeldung-die-nichts-uebernimmt-sagt-es.test.js:104:55
+    102|       const { gefunden, danach } = nachIfRes(k);
+    103|       expect(gefunden, `${name} : plus de \`if (res) {\``).toBe(true);
+    104|       expect(danach, `${name} : le cas null se tait`).toMatch(/^\s*els…
+       |                                                       ^
+    105|       expect(danach).toContain(`tt("${satz}")`);
+    106|       expect(danach).toMatch(/"err"\)/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  src/modules/bestaetigung/__tests__/sim5-eine-rueckmeldung-die-nichts-uebernimmt-sagt-es.test.js > SIM5 · SOURCE — un geste qui ne porte pas le dit > ③ validiere : après `if (res) { … }`, un else qui toaste le motif en erreur
+AssertionError: validiere : le cas null se tait: expected '\n      ub.refresh();\n    } catch (e…' to match /^\s*else\s*\{?\s*toast\(/
+
+- Expected:
+/^\s*else\s*\{?\s*toast\(/
+
++ Received:
+"
+      ub.refresh();
+    } catch (e) { toast(e.message, \"err\"); } finally { setBusy(false); }
+  }"
+
+ ❯ src/modules/bestaetigung/__tests__/sim5-eine-rueckmeldung-die-nichts-uebernimmt-sagt-es.test.js:104:55
+    102|       const { gefunden, danach } = nachIfRes(k);
+    103|       expect(gefunden, `${name} : plus de \`if (res) {\``).toBe(true);
+    104|       expect(danach, `${name} : le cas null se tait`).toMatch(/^\s*els…
+       |                                                       ^
+    105|       expect(danach).toContain(`tt("${satz}")`);
+    106|       expect(danach).toMatch(/"err"\)/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  src/modules/bestaetigung/__tests__/sim5-eine-rueckmeldung-die-nichts-uebernimmt-sagt-es.test.js > SIM5 · SOURCE — un geste qui ne porte pas le dit > ③ nimmZurueck : après `if (res) { … }`, un else qui toaste le motif en erreur
+AssertionError: nimmZurueck : le cas null se tait: expected '\n      ub.refresh();\n    } catch (e…' to match /^\s*else\s*\{?\s*toast\(/
+
+- Expected:
+/^\s*else\s*\{?\s*toast\(/
+
++ Received:
+"
+      ub.refresh();
+    } catch (e) { toast(e.message, \"err\"); } finally { setBusy(false); }
+  }"
+
+ ❯ src/modules/bestaetigung/__tests__/sim5-eine-rueckmeldung-die-nichts-uebernimmt-sagt-es.test.js:104:55
+    102|       const { gefunden, danach } = nachIfRes(k);
+    103|       expect(gefunden, `${name} : plus de \`if (res) {\``).toBe(true);
+    104|       expect(danach, `${name} : le cas null se tait`).toMatch(/^\s*els…
+       |                                                       ^
+    105|       expect(danach).toContain(`tt("${satz}")`);
+    106|       expect(danach).toMatch(/"err"\)/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  src/modules/bestaetigung/__tests__/sim5-eine-rueckmeldung-die-nichts-uebernimmt-sagt-es.test.js > SIM5 · SPRACHE — les deux phrases parlent les cinq langues > ④ fr : « Diese Rückmeldung ist nicht mehr offen —… »
+ FAIL  src/modules/bestaetigung/__tests__/sim5-eine-rueckmeldung-die-nichts-uebernimmt-sagt-es.test.js > SIM5 · SPRACHE — les deux phrases parlent les cinq langues > ④ en : « Diese Rückmeldung ist nicht mehr offen —… »
+ FAIL  src/modules/bestaetigung/__tests__/sim5-eine-rueckmeldung-die-nichts-uebernimmt-sagt-es.test.js > SIM5 · SPRACHE — les deux phrases parlent les cinq langues > ④ tr : « Diese Rückmeldung ist nicht mehr offen —… »
+ FAIL  src/modules/bestaetigung/__tests__/sim5-eine-rueckmeldung-die-nichts-uebernimmt-sagt-es.test.js > SIM5 · SPRACHE — les deux phrases parlent les cinq langues > ④ pl : « Diese Rückmeldung ist nicht mehr offen —… »
+ FAIL  src/modules/bestaetigung/__tests__/sim5-eine-rueckmeldung-die-nichts-uebernimmt-sagt-es.test.js > SIM5 · SPRACHE — les deux phrases parlent les cinq langues > ④ ro : « Diese Rückmeldung ist nicht mehr offen —… »
+ FAIL  src/modules/bestaetigung/__tests__/sim5-eine-rueckmeldung-die-nichts-uebernimmt-sagt-es.test.js > SIM5 · SPRACHE — les deux phrases parlent les cinq langues > ④ fr : « Diese Entscheidung ist nicht mehr gültig… »
+ FAIL  src/modules/bestaetigung/__tests__/sim5-eine-rueckmeldung-die-nichts-uebernimmt-sagt-es.test.js > SIM5 · SPRACHE — les deux phrases parlent les cinq langues > ④ en : « Diese Entscheidung ist nicht mehr gültig… »
+ FAIL  src/modules/bestaetigung/__tests__/sim5-eine-rueckmeldung-die-nichts-uebernimmt-sagt-es.test.js > SIM5 · SPRACHE — les deux phrases parlent les cinq langues > ④ tr : « Diese Entscheidung ist nicht mehr gültig… »
+ FAIL  src/modules/bestaetigung/__tests__/sim5-eine-rueckmeldung-die-nichts-uebernimmt-sagt-es.test.js > SIM5 · SPRACHE — les deux phrases parlent les cinq langues > ④ pl : « Diese Entscheidung ist nicht mehr gültig… »
+ FAIL  src/modules/bestaetigung/__tests__/sim5-eine-rueckmeldung-die-nichts-uebernimmt-sagt-es.test.js > SIM5 · SPRACHE — les deux phrases parlent les cinq langues > ④ ro : « Diese Entscheidung ist nicht mehr gültig… »
+AssertionError: au dictionnaire: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ src/modules/bestaetigung/__tests__/sim5-eine-rueckmeldung-die-nichts-uebernimmt-sagt-es.test.js:116:38
+    114|       it(`④ ${lang} : « ${satz.slice(0, 40)}… »`, () => {
+    115|         const t = auto[lang] && auto[lang][satz];
+    116|         expect(t, "au dictionnaire").toBeTruthy();
+       |                                      ^
+    117|         expect(t, "et ce n'est pas l'allemand recopié").not.toBe(satz);
+    118|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed | 2 passed (15)
+   Start at  17:22:45
+   Duration  9.11s (transform 7.86s, setup 7.15s, import 1.61s, tests 40ms, environment 0ms)
+
+EXIT=1
