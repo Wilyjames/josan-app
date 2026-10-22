@@ -1815,3 +1815,10 @@ trois correctifs (sonderfall aufheben sans motif = 1 rouge du Gate Sweep ; n303 
 invariant FINGERPRINT) et du mot de Wilfrid.
 
 Suite complète : par la coordination principale seule, sur la tête finale.
+
+## 22.10, 23 h 20 — coordinateur cloud : créneau 13 ajouté (00 h 40) — Lohn, PREUVE ÜZ
+
+Ordre PAIE n°2 de Wilfrid (§0 bis 23 h 20) : la ligne Lohn prouve À L'ÉCRAN le
+traitement d'une journée > 8 h (paie affichée, saisie du ÜZ, taux). Si son
+créneau de 23 h 10 est déjà rendu, elle reprend au **créneau 13, 00 h 40**,
+une connexion, puis rend la main.
