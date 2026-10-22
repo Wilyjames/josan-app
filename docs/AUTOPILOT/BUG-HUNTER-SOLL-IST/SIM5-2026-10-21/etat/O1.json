@@ -3,94 +3,145 @@
   "titre": "la coque",
   "modele": "claude-opus-5",
   "branche": "sim5/korrektur-o1",
-  "base": "origin/sim5/kampagne fondue le 21.10 au soir (la decision DST y est arrivee) ; tete courante c504561f9, qui descend de f7c4044bd (lot 555, index-DDW1eYaE.js) — verifie par git merge-base --is-ancestor",
-  "maj_le": "2026-10-21T21:55:00+02:00",
-  "etat": "GESTE ② DE LA DECISION DST POSE, ROUGE PUIS VERT, POUSSE. Il ne s'integre PAS seul : atterrissage couple avec le geste ① d'O2 (voir couplage_avec_O2). La session se ferme ensuite : pas d'Opus ouvert sans ecart en main (ordre de Wilfrid du 21.10 au soir).",
+  "maj_le": "2026-10-22T07:55:00+02:00",
+  "etat": "LOT DU 22.10 AU MATIN RENDU EN ENTIER, POUSSE. Cinq entrees corrigees (rouge puis vert a chaque fois), cinq verdicts rendus sans une ligne de code, quatre causes transmises a O8. Rien n'est deploye, rien n'est relu a l'ecran : les deux appartiennent a d'autres.",
+
+  "base": {
+    "fondu": [
+      "origin/sim5/kampagne (conflit BLANCS.jsonl resolu par UNION, aucune ligne perdue)",
+      "origin/sim5/korrektur (O2) — pour spiegelVergessen et minutenSeitBasis, par droit explicite",
+      "origin/sim5/korrektur-o3 — pour le parametre datum d'istAbweichung/istMeldung, par droit explicite",
+      "origin/sim5/korrektur-o6 — pour ttSatz/ttSatzFor et les clefs X16, par droit explicite"
+    ],
+    "conflits": "uniquement BLANCS.jsonl et ROUTAGE.jsonl, resolus par UNION des deux cotes. Aucun fichier source en conflit.",
+    "tete_apres": "414e8b619"
+  },
+
   "perimetre": [
     "src/legacy/App.jsx (SEUL integrateur de toute la campagne)",
+    "src/AuthGate.jsx",
     "src/modules/schale/",
     "src/modules/navigation/",
-    "src/AuthGate.jsx"
+    "+ mes propres clefs ajoutees en fin de bloc dans src/i18n.js (pret du dictionnaire)"
   ],
   "comptes_a_moi": [],
+  "pas_a_moi": "src/styles.js est passe a O8 le 22.10 au matin (CONSIGNES §0 bis n°6). PERIMETRES-SIM5.md me l'attribue encore (ligne 103, du 21.10 a 21h20) : c'est le fichier qui est en retard, pas la decision. Je n'y ai pas touche.",
 
-  "lot_en_cours": {
-    "id": "ABW-X18-DST-01",
-    "recu_le": "2026-10-21 au soir — geste ② de la decision DST de Wilfrid (CONSIGNES-SIM5 §0 bis)",
-    "dossier_d_origine": "origin/sim5/korrektur-o3:docs/.../BLANCS.jsonl, entree SOLL-TO-DECIDE-X18-DST-01 (les deux lectures chiffrees, les six lieux du code, le banc G2 qui ne voyait rien)",
-    "mesure_d_ecran": "S5, BROWSER_STAGING, 21.10 a 15h35, ist/formes-X18-X15.json : « /plan n'enonce AUCUNE regle de comptage (0 phrase de regle relevee) », alors que /bilanz et /monat enoncent les leurs",
-    "verdict": "CORRIGE",
-    "mot_de_wilfrid_applique": "« Tranche en heures ecoulees : la nuit du 25.10 compte le temps reellement ecoule (la nuit fait 9 h de presence reelle), pour le repos et la paie. »",
-    "note": "fix/ABW-X18-DST-01-o1.md",
-    "preuves": [
-      "evidence/ABW-X18-DST-01/fix-o1/rouge.txt — 11 rouges sur 13, rejoue contre le banc FINAL avec le correctif entierement retire de l'arbre",
-      "evidence/ABW-X18-DST-01/fix-o1/vert.txt — 13 sur 13"
-    ],
-    "controle_de_bascule": "fait moi-meme : zero occurrence de Zeitumstellung / Sommerzeit / Winterzeit dans src/ hors tests sur HEAD, et HEAD descend du lot 555. L'ecart n'est pas perime.",
-    "fichiers_touches": {
-      "src/modules/schale/zeitumstellung.js": "NEUF — la clef i18n (ZEITUMSTELLUNG_REGEL) et umstellungsNacht(montag)",
-      "src/modules/schale/components/ZeitumstellungHinweis.jsx": "NEUF — le rendu : un `hint`, ancre data-anker=\"plan.zeitumstellung\"",
-      "src/legacy/App.jsx": "3 lignes REECRITES, ZERO ajoutee (git diff --numstat rend 3 3) : l'import en second sur la ligne 525, et le montage dans le bloc `hinweis` du Wochenplan",
-      "src/modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.test.js": "NEUF — le banc, 13 clauses"
+  "fait_le_22_10": [
+    {
+      "id": "ABW-X14-ACCOUNT-01",
+      "verdict": "CORRIGE",
+      "commit": "93af0344c",
+      "quoi": "Le miroir du serveur part avec son lecteur. L'effaceur appartient a son ecrivain (spiegelVergessen, pose par O2 dans src/lib/storage.js) ; AuthGate ne fait que l'appeler, APRES supabase.auth.signOut — donc hors de la fenetre de 683/700 caracteres du banc abmelden-nur-dieses-geraet.",
+      "rouge": "2 rouges sur 5 (spiegel:* et spiegelstand:* restaient au compte suivant)",
+      "vert": "37/37 avec les deux bancs voisins du depart",
+      "lignes": "AuthGate.jsx 2 pour 2, aucune ajoutee (cite par le LAUF 4 jusqu'a l.909)",
+      "fix": "fix/ABW-X14-ACCOUNT-01.md §7"
     },
-    "app_jsx_remplace_jamais_insere": "22 161 lignes AVANT et APRES. Les 1 404 citations de ligne du LAUF 4 ne bougent pas d'un cran, et une clause du banc garde ce compte.",
-    "comment_la_detection_marche": "deux MIDIS LOCAUX consecutifs : l'ecart midi -> midi EST la duree de la nuit qui les separe (25 h en octobre, 23 h fin mars, 24 h sinon). Midi et pas minuit : a Berlin l'heure de 02:00 a 03:00 est doublee le 25.10.2026 et sautee le 28.03.2027, un minuit nu est ambigu certains jours, midi ne l'est jamais. Les six nuits entierement contenues dans la semaine affichee sont balayees, sans supposer que la bascule tombe un dimanche.",
-    "la_preuve_que_ce_n_est_pas_de_l_arithmetique_de_1440": "le banc exige 25 en octobre et 23 fin mars, sous TZ=Europe/Berlin reel, sans horloge truquee. Une arithmetique de 1440 min/jour ne peut rendre que 24 : ces deux nombres ne peuvent sortir que de vrais instants.",
-    "utilitaire_NON_ecrit_dans_src_lib_et_nomme": "zeitumstellungIn(vonInstant, bisInstant) dans src/lib/dates.js, voisine de berlinTag / berlinTageDiff — elle rendrait la nuit de bascule d'un intervalle et sa duree. SIX lieux du moteur la voudraient : lohn.js:netMinutes, arbzg.js, planungsAssistent.js:arbzgMap, woche.js:ruheVerstoesse, durchfuehrung/differenz.js, zeitbefund/abrechnung.js. src/lib est le perimetre d'O2, qui y travaille en ce moment : je ne l'ai pas ecrite, je la nomme.",
-    "routage_i18n": "ROUTAGE.jsonl — ABW-X18-DST-01 vers O6 : la clef et les six textes proposes. L'allemand EST la clef et tt() le rend tel quel, donc rien n'est casse en attendant O6. Le nombre (25/23) s'interpole, jamais dans la clef — une clause du banc l'interdit. ⚠ Le polonais dit « {stunden} h » A DESSEIN (23 veut godziny, 25 veut godzin : une seule clef ne peut pas porter les deux) ; c'est ecrit dans le routage pour qu'O6 ne le defasse pas."
-  },
-
-  "couplage_avec_O2": {
-    "le_fait": "aujourd'hui, sur cette tete, arbzgMap — la carte que /plan peint sur la cellule — compte encore a l'horloge : pour la nuit du 24 au 25.10.2026 elle sort « <11h Ruhe » (10:30 h) la ou ruheVerstoesse, posee sur de vrais instants, ne sort rien (11:30 h). Deux lois du meme nom, deux verdicts opposes, sur le meme ecran.",
-    "consequence": "ma phrase dit la regle DECIDEE. Posee SEULE, elle annoncerait une regle que la pastille de la meme page contredit — ce serait pire que le silence d'aujourd'hui.",
-    "ce_que_je_n_ai_pas_fait": "je n'ai PAS fusionne la branche d'O2, et je ne le ferai pas.",
-    "qui_fait_atterrir": "la coordination, ensemble : geste ① (O2, src/lib/arbzg.js, planungsAssistent.js, lohn.js/netMinutes, + le banc G2 etendu a ruheVerstoesse) ET geste ② (celui-ci). Le geste ③ (O6, les six langues) peut suivre : il n'est pas bloquant, l'allemand tient seul."
-  },
-
-  "bancs_joues_pour_ce_lot": [
-    {"commande": "TZ=Europe/Berlin npx vitest run src/modules/schale/__tests__/sim5-x18-...test.js --maxWorkers=1 (correctif retire de l'arbre)", "resultat": "11 ROUGES sur 13 — les 2 verts sont les deux gardes du banc (le fuseau est bien Berlin, App.jsx fait bien 22 161 lignes)", "quand": "2026-10-21T21:28+02:00"},
-    {"commande": "le MEME banc, correctif en place", "resultat": "13 VERTS sur 13", "quand": "2026-10-21T21:28+02:00"},
-    {"commande": "npx vitest run src/__tests__/i18n.coverage.test.js src/__tests__/wortlaut-474-portrait.test.js --maxWorkers=1", "resultat": "31 VERTS — le garde des six langues et celui de l'ordre des blocs du Wochenplan", "quand": "2026-10-21T21:21+02:00"},
-    {"commande": "node scripts/v10/gardes/gate-sweep.mjs", "resultat": "673 portes, 4 206 verts, 0 ROUGE", "quand": "2026-10-21T21:22+02:00"},
-    {"commande": "npx vitest run src/__tests__/gate-sweep --maxWorkers=1", "resultat": "3 fichiers, 55 VERTS ; src/diagnose/ non touche", "quand": "2026-10-21T21:22+02:00"},
-    {"commande": "npx vitest run src/__tests__/p3.coque.test.js src/__tests__/h3-telefon-474-reste.test.js src/__tests__/bugs947/l02/L01-textes-routes.test.js (+ lauf4/code-anker-register)", "resultat": "113 VERTS sur les trois premiers", "quand": "2026-10-21T21:28+02:00"},
-    {"commande": "npx vitest run src/__tests__/lauf4/banc-ankertabelle.test.js src/__tests__/lauf4/invarianten-register.test.js src/__tests__/lauf4/bilan.test.js src/__tests__/lauf4/harmonie-coque-menu.test.js --maxWorkers=1", "resultat": "29 VERTS, 1 saute (pre-existant)", "quand": "2026-10-21T21:30+02:00"},
-    {"commande": "npx vitest run src/__tests__/lauf4/code-anker-register.test.js --maxWorkers=1", "resultat": "19 VERTS, 5,6 s de tests", "quand": "2026-10-21T21:29+02:00"},
-    {"commande": "npx eslint sur les trois fichiers touches", "resultat": "0 probleme. La premiere version exportait le calcul depuis le fichier de composant et faisait rougir react-refresh/only-export-components : le calcul est parti dans zeitumstellung.js, comme mobbar.js a cote de Mobbar.jsx.", "quand": "2026-10-21T21:27+02:00"}
+    {
+      "id": "ABW-X16-LANG-01/04/07/10/13",
+      "verdict": "CORRIGE",
+      "commit": "3c1f2cf73",
+      "quoi": "« Allgemein » et « Problem » passent par tt() aux huit endroits. Trois de ces endroits sont des phrases entieres (les deux invites de saisie, la confirmation d'envoi) : elles naissent dans modules/schale/mitteilung-themen.js, clefs et cinq traductions dans i18n.js, le theme traduit pose APRES la traduction de la phrase. La charge des avis reste une CLEF allemande, et le banc la garde telle : une clef voyage, un texte traduit ne voyage pas.",
+      "rouge": "3 rouges sur 10",
+      "vert": "20/20 avec i18n.coverage, 101 verts sur six bancs voisins",
+      "lignes": "App.jsx 10 pour 10, aucune ajoutee",
+      "fix": "fix/ABW-X16-LANG-01-04-07-10-13.md"
+    },
+    {
+      "id": "ABW-X16-LANG-02/05/08/11/14 et -03/06/09/12/15 (part O1)",
+      "verdict": "CORRIGE",
+      "commit": "b6fa25bc1",
+      "quoi": "Les titres de la bilanz et du mois en turc, polonais et roumain. La cause n'est pas dans le code — Sec passait deja par le traducteur — ce sont les entrees qui manquaient, et une clef absente se rend telle quelle. Sec passe desormais par ttSatz : « MITARBEITER (5) — … » et « MITARBEITER (12) — … » sont la meme phrase.",
+      "rouge": "7 rouges sur 10",
+      "vert": "113/113 avec i18n.coverage et six bancs voisins",
+      "lignes": "App.jsx 3 pour 3, aucune ajoutee",
+      "fix": "fix/ABW-X16-LANG-02-03-O1-titres-bilanz.md"
+    },
+    {
+      "id": "SOLL-X18-DST (volet App.jsx)",
+      "verdict": "CORRIGE",
+      "commit": "d101b7730",
+      "quoi": "Les deux appels d'App.jsx (istMeldung dans saveIst, istAbweichung sur la cellule du plan) passent le jour de leur Schicht. Nuit du 24 au 25.10.2026, Schicht 22:00-06:00 : un depart a 23:30 manquait 6h30 a l'ecran alors que 7h30 se sont ecoulees.",
+      "rouge": "2 rouges sur 8",
+      "vert": "28/28 ; 604 verts sur les 40 fichiers du domaine durchfuehrung",
+      "lignes": "App.jsx 2 pour 2, aucune ajoutee",
+      "fix": "fix/SOLL-X18-DST-O1-appels-app.md"
+    },
+    {
+      "id": "ABW-X16-LANG-16 (part nav.faden)",
+      "verdict": "CORRIGE sur trois ecrans, PAS UN ECART sur quatorze",
+      "commit": "a055c3c5b",
+      "quoi": "Fil a deux niveaux : le « ‹ » porte DEJA le groupe (fadenEltern rend teile[longueur-2]) — pas un ecart, le releve comptait une ancre la ou le Soll parle d'une action, et sa propre reserve le dit. Fil a trois niveaux (bilanz, msgs, plan) : le groupe disparaissait pour de bon ; NavFaden rend desormais tous les aieux, sans une regle de feuille neuve.",
+      "rouge": "2 rouges sur 7",
+      "vert": "17/17 avec n2-faden ; 241 verts sur douze bancs de la coque et du menu",
+      "lignes": "NavFaden.jsx 3 pour 3, aucune ajoutee (cite l.22, 24, 35, 41, 48 par le lecteur d'ancres du LAUF 4)",
+      "fix": "fix/ABW-X16-LANG-16-O1-faden.md"
+    },
+    {
+      "id": "le reste du routage vers O1",
+      "verdict": "CINQ VERDICTS + QUATRE TRANSMISSIONS",
+      "commit": "414e8b619",
+      "quoi": "Cinq entrees tombent sous la decision n°8 du 22.10 (maitre-detail du fil, defileur des filtres, titre coupe dont le texte entier est atteignable, selecteur ferme qui coupe une donnee) ; j'ajoute la cinquieme que personne n'avait regardee : App.jsx:6744 porte deja title={t.fn} sur em.wm-fn. Quatre causes vivent dans src/styles.js et partent a O8.",
+      "fix": "fix/ABW-X16-O1-le-reste-du-routage.md"
+    }
   ],
 
-  "un_rouge_d_atelier_nomme_et_non_masque": "lauf4/code-anker-register.test.js a DEPASSE les 20 s et rougi quand il tournait dans un lot de quatre fichiers, pendant que trois autres lignes travaillaient sur la machine. Rejoue SEUL et au calme : 19 verts, 5,6 s de tests. C'est la famille decrite dans CONSIGNES-SIM5 pour le lot 555 (« un depassement de 20 s sous charge qui passait en 883 ms au calme »). AUCUN timeout n'a ete hausse, le banc est intact, et le fait est ecrit ici et dans la note plutot que tu.",
+  "fait_avant_le_22_10": [
+    "SOLL-X18-DST geste ② : la regle du changement d'heure enoncee sur /plan (commit d62166362, fix/ABW-X18-DST-01-o1.md)",
+    "ABW-X12-PERSIST-01 et ABW-X14-ACCOUNT-02 : rendus SOLL_TO_DECIDE, tranches depuis par Wilfrid en lecture (c)"
+  ],
 
-  "pourquoi_pas_jsdom_alors_que_le_brief_le_demandait": "cette maison n'a NI jsdom NI happy-dom dans ses dependances (p1.schirme-rendu.test.js l'ecrit mot pour mot), vite.config.js ne declare aucun `environment`, et node_modules est une JONCTION : ajouter une dependance pour obtenir du vert est interdit. Le banc rend donc par renderToStaticMarkup, comme wortlaut-474-portrait.test.js le fait DEJA pour cet ecran-ci, et il lit le montage de /plan dans la source de PlanEdit (App.jsx n'exporte pas la piece qu'il monte). CE QUE CE BANC NE PROUVE PAS : la phrase peinte a l'ecran. Cela reste a la mesure de S5 sur le staging.",
+  "verdicts_qui_comptent_le_plus": [
+    "« BUEP » et « HELFER » ne sont PAS des libelles : ce sont des CODES de fonction (lib/funktionen.js : « 200 HELFER », « 325 BUEP »). Le masque du releve a change leur code en « # » et les a fait passer pour des phrases a nombre. Les traduire casserait l'empreinte des fonctions, ce que cette maison a deja paye le 21.10 (clause 553).",
+    "« TEAM » en anglais, « Showroom » en francais et en anglais, « STATUS » en anglais : pas d'entree au dictionnaire, et pas besoin — le mot allemand EST le mot de la langue. Ce qui compte est que les langues qui ont besoin d'un AUTRE mot l'aient, et celles-la sont posees.",
+    "pl/Problem n'est pas un trou : le polonais dit « problem », la traduction coincide avec sa clef. Les six identites sont nommees avec leur raison dans le banc, et une clause rougit le jour ou une raison se perime.",
+    "Le raster du Wochenplan et la matrice du trimestre vivent dans un DEFILEUR HORIZONTAL assume. Un element mesure contre la fenetre dans un defileur rend la largeur du defileur, pas un defaut : c'est la difference entre une regle a corriger et un instrument a recaler. Reserve transmise a O8 avec les causes.",
+    "Le jour d'une Schicht ne change RIEN a la difference quand le plan ET le reel enjambent la meme nuit : les soixante minutes s'ajoutent des deux cotes. Une mesure qui n'aurait regarde que ce cas-la aurait conclu « le jour ne sert a rien ». L'ecart nait quand UN SEUL des deux enjambe."
+  ],
 
-  "lot_precedent_X12_X14": {
-    "etat": "TRAITE ET POUSSE le 21.10 a 20h55 — trois ecarts de S5, trois verdicts, aucune ligne de source modifiee",
-    "verdicts": [
-      {"id": "ABW-X12-PERSIST-01", "verdict": "SOLL_TO_DECIDE", "cause": "src/legacy/App.jsx:3089-3093 — l'ecran du salarie lit stammdaten.sprache, tout autre profil lit ui.lang (josan:anzeige, l'appareil). Contredit par Wortlaut 208 encore debout.", "note": "fix/ABW-X12-PERSIST-01.md", "blanc": "BLANC-O1-01"},
-      {"id": "ABW-X14-ACCOUNT-02", "verdict": "SOLL_TO_DECIDE", "cause": "src/AuthGate.jsx:857-941 — signOut n'efface pas josan:anzeige, delibere (lib/geraete-schluessel.js:8-13). Meme fait que X12 vu de l'autre cote : UNE seule decision ferme les deux. josan:navigation pose la meme question.", "note": "fix/ABW-X14-ACCOUNT-02.md", "blanc": "BLANC-O1-01"},
-      {"id": "ABW-X14-ACCOUNT-01", "verdict": "ROUTE vers O2", "cause": "src/lib/storage.js:160-217 — les prefixes spiegel: et spiegelstand: ne sont nommes que la, et storage.js n'exporte aucune fonction d'oubli. Le site d'appel manquant est chez moi (AuthGate.jsx, juste APRES supabase.auth.signOut l.939, jamais avant).", "note": "fix/ABW-X14-ACCOUNT-01.md", "blanc": "BLANC-O1-02", "routage": "ROUTAGE.jsonl, ligne 1"}
-    ],
-    "fragilite_connue_du_banc_X12": "src/__tests__/sim5-x12-... lit la SOURCE de App.jsx et de ui-schrift.js par litteral (indexOf), pas par numero de ligne : il survit a un decalage. Mais sa clause ⑥ s'appuie sur une PHRASE DE COMMENTAIRE de ui-schrift.js (« la langue d'un SALARIE reste celle de son dossier ») : si O2 reformule ce commentaire, ce banc rougit pour une raison qui n'est pas un defaut."
+  "blancs_nommes": [
+    {
+      "id": "BLANC-O1-01",
+      "etat": "N'EST PLUS A MOI",
+      "pourquoi": "La decision (c) est tombee (BLANCS.jsonl, BLANC-O1-01-DECISION) : josan:anzeige et josan:navigation se cloisonnent par compte sur l'appareil. Mais CONSIGNES §0 bis n°7, du 22.10 au matin, tranche que ce cloisonnement « vit dans src/lib : il est a O2 » — et cette decision-la est POSTERIEURE a celle qui me le donnait. Verifie sur la tete d'O2 fondue ce matin : rien n'est encore pose (geraete-schluessel.js:27 porte toujours UI_LOKAL_KEY sans compte). Le blanc se ferme par le geste d'O2."
+    },
+    {
+      "id": "BLANC-O1-02",
+      "etat": "OUVERT, et c'est a S5",
+      "pourquoi": "La relecture A L'ECRAN de tous mes correctifs. Un correcteur n'a aucun compte staging (CONSIGNES §0). A rejouer : ist/formes-X12-X14.json etapes 1 a 7 (X14), et la recette d'ist/formes-X16.json sur msgs, bilanz, monat et plan dans les cinq langues et aux deux largeurs."
+    },
+    {
+      "id": "BLANC-O1-03",
+      "etat": "OUVERT, et c'est a S5 ou S1",
+      "pourquoi": "BL-X14-02, inchange : savoir ce que le second compte LIT du cache laisse par le premier demande deux comptes aux droits franchement disjoints, que ni O1 ni S5 ne detiennent."
+    },
+    {
+      "id": "BLANC-O1-04",
+      "etat": "OUVERT",
+      "pourquoi": "Les traductions turque, polonaise et roumaine posees ce matin (trois phrases du fil, quinze titres, deux gabarits a marque) le sont SANS LOCUTEUR. Le doute est ecrit dans i18n.js et dans le module. Une relecture par locuteur est un blanc, pas un bloqueur — meme regle que les gabarits d'O6."
+    },
+    {
+      "id": "BLANC-O1-05",
+      "etat": "OUVERT",
+      "pourquoi": "La liste d'exemples de la mesure X16 est TRONQUEE : l'ecart turc annonce nb_total 22 et n'en montre que quinze. J'ai couvert la famille des titres de bilanz et de monat en entier pour cette raison, mais MON CORRECTIF NE PROUVE PAS QU'IL N'EN RESTE PLUS. Les sept non montres qui tomberaient sur un ecran d'une autre ligne restent a relever."
+    },
+    {
+      "id": "BLANC-O1-06",
+      "etat": "OUVERT, hors de mes fichiers",
+      "pourquoi": "Les quatre entrees [planung.reiter-*] de ABW-X16-LANG-16 (onglets de l'assistant de planification, ecran plan) ne sont pas instruites : ni dans mon lot de ce matin, ni dans mes quatre fichiers."
+    }
+  ],
+
+  "garde_apres_chaque_correction": {
+    "gate_sweep": "673 portes, 4206 gruen, 0 rot — joue apres chaque correction, jamais bouge",
+    "gate_sweep_banc": "55 verts (3 fichiers)",
+    "lint": "zero sur les dix fichiers touches",
+    "diagnose": "aucun src/diagnose/*.json n'a bouge",
+    "dependances": "aucune ajoutee ; les bancs montent les composants avec renderToStaticMarkup, pas de jsdom",
+    "lignes": "AuthGate.jsx, App.jsx et NavFaden.jsx gardent leur compte de lignes exact a chaque geste (numstat n pour n)",
+    "interdits": "aucun skip, aucun todo, aucune assertion affaiblie, aucun timeout hausse, aucun oracle ni registre regenere, aucune exemption du Gate Sweep, aucune migration, aucun compte staging, aucun navigateur, aucun deploiement"
   },
 
-  "blancs_que_je_ne_peux_pas_fermer": [
-    "BLANC-O1-01 — la decision de Wilfrid sur X12-01 et X14-02 (les deux SOLL_TO_DECIDE).",
-    "BLANC-O1-02 — la relecture a l'ecran apres le correctif de X14-01, qui n'existera qu'une fois O2 et O1 poses ensemble.",
-    "BLANC-O1-03 — BL-X12-02 et BL-X14-02, les deux blancs de S5 qui restent a elle.",
-    "X18 — la phrase PEINTE a l'ecran : mon banc rend un composant, il ne lit pas le staging. S5 ferme l'etape, apres l'atterrissage couple avec O2.",
-    "X18 — BL-X18-01 a BL-X18-04 restent a S5 : une vacation reelle qui enjambe la nuit du 24 au 25, le cas de minuit, le bord d'annee, et le passage a l'heure d'ete (28.03.2027, date pas encore atteinte et qui ne se truque pas)."
-  ],
-
-  "lois_que_je_tiens": [
-    "App.jsx : REMPLACER, JAMAIS INSERER — 3 lignes reecrites, 0 ajoutee, 22 161 lignes avant et apres, garde par une clause du banc.",
-    "Jamais masquer un rouge : aucune assertion affaiblie, aucun skip/todo/it.fails, aucun timeout hausse, aucun oracle/fixture/snapshot/registre regenere, aucun KRITERIEN ni exemption du Gate Sweep touches, aucun src/diagnose/*.json edite.",
-    "Les plafonds de cette maison ne montent jamais.",
-    "Une cause hors de mon perimetre ne se corrige pas : src/lib reste a O2 (l'utilitaire manquant est NOMME, pas ecrit), src/i18n.js reste a O6 (ROUTAGE.jsonl).",
-    "Je ne pousse que sur sim5/korrektur-o1. Je n'ai fusionne la branche d'AUCUNE autre ligne.",
-    "Je n'ouvre aucun compte et je ne mesure pas a l'ecran : la fermeture d'une etape appartient a la ligne de mesure.",
-    "Aucune migration SQL, aucun script de scripts/v10 avec --help ou une option inconnue, aucun deploiement, aucune touche a la production, aucun coffre.",
-    "RAM verifiee avant chaque banc (Get-CimInstance Win32_OperatingSystem) : 2 105, 1 528 puis 1 276 Mo — toujours au-dessus du seuil de 800 Mo. vitest cible, --maxWorkers=1, jamais la suite entiere."
-  ],
-
-  "prochaine_action_exacte": "AUCUNE DE MA PART — le geste ② est pose et pousse, la session se ferme. POUR LA COORDINATION : faire atterrir ENSEMBLE le geste ① (O2, sim5/korrektur) et ce geste ② ; poses separement, la phrase de /plan et la pastille de la meme page se contrediraient. POUR O6 : ROUTAGE.jsonl porte la clef et les six textes (ne pas defaire le « h » polonais). POUR S5 : relire /plan sur la semaine 19-25.10.2026 apres l'atterrissage, ancre data-anker=\"plan.zeitumstellung\" — c'est elle qui ferme X18-DST/regle-explicite. POUR QUI REPRENDRAIT O1 : les deux reprises du lot precedent restent ecrites dans lot_precedent_X12_X14."
+  "prochaine_action_exacte": "Rien n'attend MOI. Trois choses attendent quelqu'un d'autre, par ordre d'utilite : ① la coordination integre sim5/korrektur-o1 — elle porte aussi les fusions d'O2, O3 et O6, faites par droit explicite, donc leurs travaux arrivent avec ; ② S5 relit a l'ecran les cinq correctifs, seule chose qui ferme BLANC-O1-02 ; ③ O2 pose le cloisonnement par compte de josan:anzeige et josan:navigation (CONSIGNES §0 bis n°7), ce qui ferme BLANC-O1-01. Si un nouvel ecart tombe dans App.jsx, AuthGate.jsx, schale ou navigation, il part de ce fichier, pas du debut de la campagne."
 }
