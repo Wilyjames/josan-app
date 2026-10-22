@@ -2184,3 +2184,37 @@ lire comme une perte de données.
 `kasten-<wi>-<bi>`. Nommer un élément par bloc **visible avant tout clic** sur
 cet écran demande de le voir : je ne l'ai pas trouvé en source et je ne le
 devine pas.
+
+---
+
+## 23.10.2026 · avant le train 3 : mes dix clés n'entrent en doublon chez personne
+
+Deux branches qui posent la **même** clé dans le **même** bloc donnent un
+doublon à la fusion — et `i18n.doublons` le verrait après, pas avant. Vérifié
+donc avant : les **dix** clés que j'ai posées cette nuit (les deux d'A14 et les
+huit de `projekte/repository.js`) n'existent sur **aucune** des 46 autres
+branches `sim5`. Rien à résoudre au train.
+
+**Et la mesure a été éprouvée avant d'être crue :** lancée sur ma propre
+branche, elle rend **35** occurrences là où j'en attendais 35 (sept clés × cinq
+langues). Un balayage qui ne sait pas dire « oui » ne prouve rien quand il dit
+« non ».
+
+### La même faute, une troisième fois — attrapée avant de parler
+
+Mon premier balayage portait sur `head -20` des 47 branches, et s'arrêtait
+alphabétiquement juste **avant** les `korrektur-*` — c'est-à-dire précisément
+les lignes de correction, les seules qui posent des clés. Il rendait « aucune
+branche », ce qui était une **fausse tranquillité**.
+
+C'est la troisième fois cette nuit que je tronque une liste : `head -5` pour les
+refus muets (« trois » au lieu de onze), un comptage à l'œil pour les phrases
+distinctes (« sept » au lieu de huit), et ce `head -20`. Les deux premières, je
+les ai annoncées avant de les mesurer et j'ai dû me corriger. La troisième est
+morte avant d'être dite, parce que j'ai demandé à la mesure de se prouver sur un
+cas où la réponse devait être « oui ».
+
+**La règle que j'en tire, écrite ici pour qu'elle survive à cette session :**
+un `head` dans une mesure est un résultat partiel, jamais un compte ; et un
+balayage qui rend « rien » doit d'abord démontrer qu'il sait rendre « quelque
+chose ».
