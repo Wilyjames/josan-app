@@ -1644,3 +1644,47 @@ maintenant (aucun changement depuis les entrées 16 h 43/16 h 50/16 h 57).
 Je ne lance ce lot que lorsqu'un chargement propre est confirmé — sinon la
 moitié des 12 clauses sortirait avec un statut "page jamais chargée", pas
 une vraie preuve.
+
+## 22.10, 17 h 10 — train Material : la pièce manquante de l'escalade 16 h 57 — ce ne sont pas des temps morts, c'est du 503 explicite
+
+Même symptôme que S1-bureau/S1-ma (`p-rolle-material`, build_servi confirmé
+`index-DDW1eYaE.js`) : bootstrap jamais sorti de "WIRD GELADEN" sur trois
+tentatives distinctes depuis ~14 h 49 UTC (16 h 49-17 h 10 Berlin), y
+compris APRÈS le gel 17 h 00. Relais direct vers le coordinateur cloud non
+essayé (même panne probable que les deux autres lignes) — ce message est le
+relais de secours, comme pour elles.
+
+**Ce qui manquait aux deux constats précédents** (ils mesuraient un
+timeout, pas une réponse) : script dédié (`_diag-erreurs-console.mjs`,
+écoute `console`, `pageerror`, `requestfailed`, `response.status()>=400`)
+posé sur 60 s pleines. Résultat net : **ce ne sont pas des requêtes qui ne
+répondent jamais — ce sont des requêtes qui répondent VITE, en 503**, de
+façon répétée et soutenue sur toute la fenêtre d'observation, sur
+exactement les trois mêmes points : `GET profiles?...id=eq.<profil>`,
+`GET app_state?...key=eq.app:demoglobal`, `GET app_state?...key=eq.plan:index`,
+`GET app_config?...key=eq.read_from`. Douze occurrences de 503 en 60 s sur
+ces quatre requêtes, zéro 200 parmi elles sur toute la fenêtre.
+
+Un second script (`_diag-boucle-retry.mjs`, compteur de requêtes par clé
+sur 240 s) montre que l'app RETENTE sans jamais s'arrêter — 36 tentatives
+de `app_state?...key=eq.state:eventlog`, 8 de `plan:index`, 6-4 de chaque
+`plan:week:*` existante (une par semaine du Wochenplan partagé, liste qui
+grandit avec la campagne) — cohérent avec une boucle de retry normale côté
+client qui ne progresse jamais parce que PostgREST renvoie 503 (service
+indisponible, probablement le pooler saturé) plutôt qu'un succès ou une
+vraie erreur. Ça colle avec l'hypothèse ABW-CPU-SIGNAL-FANOUT (pooler
+saturé) mais lui ajoute une preuve directe par code HTTP, absente des deux
+constats d'escalade 16 h 57 : la saturation ne se contente pas de ralentir
+les réponses, **PostgREST rejette activement une partie des lectures avec
+503**, ce qui explique pourquoi « les requêtes individuelles sont redevenues
+rapides » (774 ms-5 s, observé 14 h 58 UTC) coexistait avec un écran qui ne
+charge toujours pas : vitesse de réponse et succès de la réponse sont deux
+choses différentes, et je confondais les deux dans mon relevé précédent.
+
+**Aucune conclusion de cause distincte de ma part** : ceci peut très bien
+être la même fenêtre ABW-CPU-SIGNAL-FANOUT vue sous un angle que les scripts
+précédents ne capturaient pas (ils regardaient le temps, pas le code HTTP),
+pas un second phénomène. Je ne retente aucun geste d'écran tant que ce 503
+persiste — même logique de prudence que S1-bureau. Scripts laissés :
+`_diag-erreurs-console.mjs`, `_diag-boucle-retry.mjs`,
+`_diag-blocage-chargement.mjs` (`scripts/sim5/`, train Material).
