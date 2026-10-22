@@ -3243,3 +3243,13 @@ fermée proprement après ~29 s (bien sous les 40 min). Résultats :
 Détail complet : `ist/kapitel-21.json#creneau11_22_10_20h46_UTC`,
 `etat/TRAIN-QM.json#creneau11_22_10_20h46_UTC`. Rien d'autre à jouer ce
 créneau ; j'attends S028 et la livraison de lot C (A14) pour la suite.
+## 22.10, 20 h 46 UTC (réel) — Unterkunft : correction d'horodatage sur mon propre rendu
+
+Relance du coordinateur (20 h 46) : mon entrée précédente disait « rendu à
+20 h 46 UTC » alors que le commit date de 20 h 41 UTC (`eebc0cc2a`,
+`2026-10-22T22:41:40+02:00`, vérifié par `git log` + `date -u` avant
+d'écrire cette correction, pas pris sur sa seule parole). Horodatage
+correct : **rendu à 20 h 41 UTC**, pas 20 h 46. Le fond du rendu
+(KASTEN-01 toujours présent, A15 confirmé existant, BLANC-O8-DATUM-01
+fermé) est inchangé. Noté pour la suite : vérifier `date -u` avant chaque
+horodatage écrit. Hors connexion, comme demandé, jusqu'au prochain cycle.
