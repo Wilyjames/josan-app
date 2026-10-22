@@ -16,7 +16,14 @@ import { ouvrirCompte, fermerCompte, resoudreCheminChromium } from "./comptes.mj
 import { dossierPreuve, hausInDerSeite } from "./aides.mjs";
 import { wiederholtPruefen } from "../../../../../../scripts/v10/lauf4/ecran/seite.mjs";
 
-const BUILD_ATTENDU = "index-Bm9QYjqY.js";
+// MAJ 22.10 23h5x (reel, via sim5/kampagne) : train 2 pose (SUITE VERTE
+// cc61e6dc6, 23h36 reel) -- le build attendu passe desormais a
+// index-6_SYAMZ3.js (meme bundle que fb28b58a7, 2 lignes de banc seules
+// ont change, deja annonce "attendu pour train 2" depuis le creneau
+// S1-planung 21h09-21h17 UTC). NE PAS se reconnecter avant le signal
+// explicite "relais normal reprend" -- ce changement est fait hors
+// connexion, en prevision du prochain tour seulement.
+const BUILD_ATTENDU = "index-6_SYAMZ3.js";
 
 async function buildServi(page) {
   return page.evaluate(() => {

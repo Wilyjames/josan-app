@@ -3,9 +3,14 @@
   "role": "mesure les chapitres 5, 17, 18, 19 (vague 1) + S009.P01 (chapitre 2, volet lnb) + Statistik au maximum (statistiker) + balayage general (ordre Wilfrid 14h15/14h45) ; comptes pretes : projektmanager, statistiker, lnb",
   "modele": "claude-sonnet-5",
   "branche": "sim5/kap-ln",
-  "comptes_a_moi": ["p-rolle-projektmanager", "p-rolle-statistiker", "p-rolle-lnb"],
-  "maj_le": "2026-10-22T21:51:30Z",
+  "comptes_a_moi": [
+    "p-rolle-projektmanager",
+    "p-rolle-statistiker",
+    "p-rolle-lnb"
+  ],
+  "maj_le": "2026-10-22T21:58:00Z",
   "pose_train2_en_cours_21h51_UTC_reel": "Annonce coordinateur (message direct) : POSE EN COURS (train 2, conforme a l'ordre Wilfrid 22h43 'deployer des que possible') -- AUCUNE connexion jusqu'a nouvel ordre. Apres les mesures post-pose de QM, S1-bureau, S1-planung, Lohn (confirmation que la tete deployee fonctionne), le relais normal reprend -- mon tour reviendra alors. Pas de connexion, pas de git fetch inutile d'ici la ; attendre le signal explicite.",
+  "train2_suite_verte_23h36_reel_via_fetch_kampagne": "git fetch (utile, pas de connexion staging) sur sim5/kampagne a 23h5x reel : 'SUITE VERTE cc61e6dc6' (commit 4b4f02c65) -- tete train 2 posee et verifiee par la coordination principale : suite complete rejouee en 4 morceaux, shards 1-3 sur fb28b58a7 (36141 verts, 1 rouge corrige en 2 lignes -> cc61e6dc6, 27/27 sous serrure), shard 4 seul rejoue sur cc61e6dc6, Gate Sweep 673 portes/4206 verts/0 rouge identique au commite. build de cc61e6dc6 = index-6_SYAMZ3.js (2045881 octets, md5 05689dad3178) -- DEJA ANNONCE comme attendu pour train 2 depuis le creneau S1-planung 21h09-21h17 UTC (meme bundle que fb28b58a7, seul 1 fichier de banc/2 lignes a change). ACTION PRISE hors connexion : BUILD_ATTENDU mis a jour de 'index-Bm9QYjqY.js' vers 'index-6_SYAMZ3.js' dans mes deux scripts actifs (chap25-statistik-remontee-couts.mjs, creneau4-ln-balayage-hochladen.mjs), verifie node --check seulement. ATTENTION : la SUITE VERTE est la verification technique de la coordination principale, PAS encore le signal 'relais normal reprend' -- j'attends toujours les mesures post-pose des 4 lignes nommees (QM/S1-bureau/S1-planung/Lohn) avant toute reconnexion. Egalement vu au passage (sans rapport avec mon tour, note pour memoire) : lignes voisines sur sim5/kampagne -- Lohn 2e tentative (21h37 UTC reel) toujours sans ÜZ/A17 utiles (2 bugs d'outil, script corrige mais pas rejoue) ; S1-bureau incident Andrei Popescu (sujet hors jeu touche par erreur 21h06, revert immediat verifie sans retombee -- origine concrete de la regle 'sujets du jeu' que j'applique) ; A18 CONFIRME sur le vrai classeur par la coordination principale (22h28 reel) : 695 lignes, 2541 -> eingNetto 2499,36 EUR, A-Nummer A676103 -- mais pas encore dit charge sur le staging a ma connaissance.",
   "creneau13_reussi_21h41-21h43_UTC_reel_A17_A18": "PREMIERE CONNEXION PLEINEMENT REUSSIE depuis le debut de l'incident (16h38). p-rolle-statistiker, build_servi conforme, haus:true, tous les ecrans atteints normalement (stabilisation 20s n'a meme pas ete necessaire -- ok des le 1er essai). Resultats complets dans ist/A17-A18-remontee-couts.json : A17 (Kosten-Zuordnung, clauses 26+27) PASS sur le mecanisme (inventaire 11 categories dont PSA & Kleidung, Wirkung Pauschal/Direkt reglable par position, file de 153 Vorschlage avec 3 actions) + BONUS detecteur de doublons deja actif sur Rentabilitaet ('zweimal im selben Monat ... doppelt ?') ; seul manque confirme = pas de ligne NOMMEE visible pour les couts sans chantier (corrobore le gap deja identifie par lot A, '1,00 € nicht umgelegt' reste une legende, pas une ligne). A18 : ecran d'import fonctionnel, MAIS le registre charge est un ANCIEN/different (8 lignes, Stand 24.9.2026) -- PAS le classeur corrige de lot C (695 lignes, facture 2541->2499,36 EUR) : aucune mention de 2541 trouvee, Erlos 0,00 EUR partout. A verifier au prochain tour si le bon fichier a ete charge entre-temps. Aucun geste d'ecriture tente (lecture seule, 153 Vorschlages non touches, aucun upload) -- regle sujets du jeu non pertinente ici (aucun sujet-personne). Note : mes propres Baustellen de chapitre 5/6 (Musterstadt A/B/C sous KUNDE-MUSTER) ne sont PAS celles vues sur Rentabilitaet (qui montre 'U310 Baustelle Muster A/Beispiel B', fixture distincte) -- a eclaircir si pertinent plus tard, pas bloquant.",
   "progression_relais_21h31_UTC_reel": "S1-planung a rendu son creneau (passe combinee A15/A16, ecran /unterkunft confirme separe du Kasten, ecran /unbest present mais 0 ligne tant que personne n'est nomme -- coherent avec S028 toujours bloque). S028 reconfirme TOUJOURS BLOQUE (dokumentRegel_S028_TOUJOURS_BLOQUE inchange sur kap-06-planung). S1-ma : tour ouvert, pas encore de 'creneau rendu' vu dans COORDINATION.md. Reste avant moi : S1-ma -> Lohn -> LN+Statistik (MOI) -- plus que 2 lignes. Pas de connexion ce tour-ci.",
   "regle_ecriture_sujets_du_jeu_23h08_reel_CRITIQUE": "NOUVELLE REGLE (CONSIGNES-SIM5.md §0 bis, commit 9129ea56c, apres incident S1-bureau 21h06 UTC -- un clic a reellement confirme la Schicht d'un VRAI salarie partage, Andrei Popescu, restauree ensuite avec succes). A APPLIQUER STRICTEMENT A MON PROPRE TOUR : avant TOUT geste qui ecrit (bestatigen, freigeben, annehmen, speichern, cocher, supprimer...), lire le NOM du sujet a l'ecran et verifier qu'il est l'un des cinq salaries du jeu : Alice Muster, Benoit Muster, Cem Muster, Daria Muster, Elena Beispiel. Sinon : AUCUN clic, noter 'sujet hors jeu, geste non joue', passer. Jamais 'la premiere ligne de la file'. Si un geste touche quand meme un sujet hors jeu : Rueckgaengig immediat (motif ecrit), reverifier en lecture seule, journal avec heure UTC, prevenir le coordinateur. Une connexion par creneau reste la regle ; une reconnexion de verification se dit au journal. Aucun texte nominatif d'un sujet hors jeu garde dans une preuve (captures recadrees/floutees, JSON assainis avant commit). Pertinent pour mon A17 (Kostenmodell/Kosten-Zuordnung -- geste de type 'position Pauschal' sans sujet-personne, risque faible) et surtout si je touche un ecran a liste de personnes (improbable pour A17/A18, mais vigilance absolue si S028 debloque et que je tente le circuit LN -- la LNW/Nachweis EST un ecran a sujet-personne).",
@@ -28,12 +33,48 @@
   "classification_echecs_depuis_16h38": {
     "verdict_global": "BLOCKED_ENV pour toutes les tentatives listees ci-dessous -- aucun candidat d'ecart applicatif identifie dans cette serie : signature reseau constante (HTTP 503 sur GET /rest/v1/profiles?...id=eq.<uuid>), identique quel que soit le compte (statistiker, projektmanager, lnb testes), recoupee independamment par deux autres lignes de la campagne (S1-bureau, S1-ma) sur leurs propres comptes (chefin, verwaltung, m01, m05). Racine nommee par la coordination : ABW-CPU-SIGNAL-FANOUT (pose du lot CPU 15h40-15h50, retour arriere 16h20 insuffisant a lui seul, declencheur trg_90_app_state_signal retire a 18h toujours insuffisant au dernier essai 17h24, correctif de fond encore en preparation au 18h55 par etat/KOORDINATEUR.json).",
     "tentatives": [
-      { "quand": "16h38-16h48 locale", "compte": "p-rolle-statistiker", "geste": "S122 Kostenmodell (chap25-s122-kostenmodell.mjs)", "resultat": "BLOCKED_ENV, maison jamais posee, 4 essais", "evidence": "evidence/CHAP25-S122/releve-2026-10-22T14-{38,40,43,48}*.json" },
-      { "quand": "16h44 locale", "compte": "p-rolle-statistiker", "geste": "diagnostic dedie console+reseau", "resultat": "BLOCKED_ENV, cause precise capturee : 503 sur /rest/v1/profiles x4", "evidence": "evidence/DIAG-statistiker-stuck/releve-2026-10-22T14-44-44-217Z.json" },
-      { "quand": "16h54-16h55 locale", "compte": "p-rolle-projektmanager puis p-rolle-lnb", "geste": "verification croisee inter-comptes (meme script, compte change)", "resultat": "BLOCKED_ENV sur les deux, meme signature 503 avec uuid de profil propre a chacun", "evidence": "evidence/DIAG-lnb-stuck/releve-2026-10-22T14-{53,54,55}*.json" },
-      { "quand": "17h20-17h24 locale", "compte": "p-rolle-statistiker", "geste": "retentative apres annonce 'staging retabli 18h' (retrait du declencheur)", "resultat": "BLOCKED_ENV inchange, meme 503, confirme independamment par S1-bureau (6/6)", "evidence": "evidence/CHAP25-S122/releve-2026-10-22T15-20-21-151Z.json, evidence/DIAG-statistiker-stuck/releve-2026-10-22T15-21-42-540Z.json" },
-      { "quand": "17h24 locale (point de passage programme)", "compte": "p-rolle-statistiker", "geste": "nouvelle retentative au point de passage", "resultat": "BLOCKED_ENV inchange, etat/KOORDINATEUR.json confirme que le vrai correctif (train de nuit) etait encore en preparation", "evidence": "evidence/DIAG-statistiker-stuck/releve-2026-10-22T15-24-31-560Z.json" },
-      { "quand": "18h52:05-18h54:54 UTC reel (creneau n4 du relais sans horloge, apres 'Lohn : creneau rendu' 18h39 reel)", "compte": "p-rolle-lnb", "geste": "balayage general (9 ecrans) + bouton lnb-ln-hochladen (scripts/sim5/creneau4-ln-balayage-hochladen.mjs), DEUX tentatives", "resultat": "BLOCKED_ENV persistant MAIS DEPLACE : build_servi desormais CONFORME (index-Bm9QYjqY.js, le correctif fan-out est bien servi) ; (a) l'etat stocke (jeton perime) ne s'est pas relance tout seul -> ecran de connexion pur ; (b) une connexion FRAICHE forcee echoue a son tour, 'Keine Verbindung zum Server' sur POST /auth/v1/token -- meme famille que BLANC-S1bis-002/Kraftstoff (garde abandonne AVANT tout retour serveur, aucun 503 confirme cette fois). L'endpoint d'authentification semble rester le point faible meme apres STAGING PRET.", "evidence": "evidence/CRENEAU4-LN-BALAYAGE/00-atterrissage.png, evidence/CRENEAU4-LN-BALAYAGE/releve-2026-10-22T18-5{2,4}*.json ; BLANCS.jsonl#BLANC-LN-STUCK-LNB-01#mise_a_jour_1" }
+      {
+        "quand": "16h38-16h48 locale",
+        "compte": "p-rolle-statistiker",
+        "geste": "S122 Kostenmodell (chap25-s122-kostenmodell.mjs)",
+        "resultat": "BLOCKED_ENV, maison jamais posee, 4 essais",
+        "evidence": "evidence/CHAP25-S122/releve-2026-10-22T14-{38,40,43,48}*.json"
+      },
+      {
+        "quand": "16h44 locale",
+        "compte": "p-rolle-statistiker",
+        "geste": "diagnostic dedie console+reseau",
+        "resultat": "BLOCKED_ENV, cause precise capturee : 503 sur /rest/v1/profiles x4",
+        "evidence": "evidence/DIAG-statistiker-stuck/releve-2026-10-22T14-44-44-217Z.json"
+      },
+      {
+        "quand": "16h54-16h55 locale",
+        "compte": "p-rolle-projektmanager puis p-rolle-lnb",
+        "geste": "verification croisee inter-comptes (meme script, compte change)",
+        "resultat": "BLOCKED_ENV sur les deux, meme signature 503 avec uuid de profil propre a chacun",
+        "evidence": "evidence/DIAG-lnb-stuck/releve-2026-10-22T14-{53,54,55}*.json"
+      },
+      {
+        "quand": "17h20-17h24 locale",
+        "compte": "p-rolle-statistiker",
+        "geste": "retentative apres annonce 'staging retabli 18h' (retrait du declencheur)",
+        "resultat": "BLOCKED_ENV inchange, meme 503, confirme independamment par S1-bureau (6/6)",
+        "evidence": "evidence/CHAP25-S122/releve-2026-10-22T15-20-21-151Z.json, evidence/DIAG-statistiker-stuck/releve-2026-10-22T15-21-42-540Z.json"
+      },
+      {
+        "quand": "17h24 locale (point de passage programme)",
+        "compte": "p-rolle-statistiker",
+        "geste": "nouvelle retentative au point de passage",
+        "resultat": "BLOCKED_ENV inchange, etat/KOORDINATEUR.json confirme que le vrai correctif (train de nuit) etait encore en preparation",
+        "evidence": "evidence/DIAG-statistiker-stuck/releve-2026-10-22T15-24-31-560Z.json"
+      },
+      {
+        "quand": "18h52:05-18h54:54 UTC reel (creneau n4 du relais sans horloge, apres 'Lohn : creneau rendu' 18h39 reel)",
+        "compte": "p-rolle-lnb",
+        "geste": "balayage general (9 ecrans) + bouton lnb-ln-hochladen (scripts/sim5/creneau4-ln-balayage-hochladen.mjs), DEUX tentatives",
+        "resultat": "BLOCKED_ENV persistant MAIS DEPLACE : build_servi desormais CONFORME (index-Bm9QYjqY.js, le correctif fan-out est bien servi) ; (a) l'etat stocke (jeton perime) ne s'est pas relance tout seul -> ecran de connexion pur ; (b) une connexion FRAICHE forcee echoue a son tour, 'Keine Verbindung zum Server' sur POST /auth/v1/token -- meme famille que BLANC-S1bis-002/Kraftstoff (garde abandonne AVANT tout retour serveur, aucun 503 confirme cette fois). L'endpoint d'authentification semble rester le point faible meme apres STAGING PRET.",
+        "evidence": "evidence/CRENEAU4-LN-BALAYAGE/00-atterrissage.png, evidence/CRENEAU4-LN-BALAYAGE/releve-2026-10-22T18-5{2,4}*.json ; BLANCS.jsonl#BLANC-LN-STUCK-LNB-01#mise_a_jour_1"
+      }
     ],
     "candidats_ecart_non_retenus": "Aucun. Le seul candidat initialement envisage (une divergence account-specifique sur lnb, cf. BLANC-LN-STUCK-LNB-01 plus ancien, fenetre 12h54-15h30) reste SEPARE et deja attribue a une vague de saturation anterieure et distincte (14h40-15h10, avant la pose CPU de 15h40) -- pas la meme cause, pas fusionne a tort.",
     "candidat_a_verifier_des_que_le_staging_repond": "Le menu Baustelle du formulaire Kostenmodell (StatistikBereich.jsx:356-360, baustellenNamen(data) via allEinsaetze/weekEinsaetze) pourrait ne PAS lister Musterstadt A/B/C tant qu'aucun Einsatz nomme n'existe dessus (meme filtre racine que ABW-STATISTIK-MONAT-01) -- hypothese ecrite dans le script chap25-s122-kostenmodell.mjs, PAS ENCORE VERIFIEE A L'ECRAN (bloquee par l'incident reseau avant d'avoir pu l'exercer une seule fois)."
@@ -50,13 +91,23 @@
   },
   "impact_istzeiten_zentral_sur_ln": {
     "branche_examinee": "origin/sim5/feature-istzeiten-zentral (tete 18b4c394d), lecture de code seule (git diff), AUCUNE mesure a l'ecran -- le staging ne sert pas ce code et n'a pas pu etre interroge.",
-    "fichiers_touchant_mon_perimetre": ["src/lib/lnw.js", "src/lib/woche.js", "src/modules/ln/components/LnManagementView.jsx", "src/modules/ln/components/LnwTab.jsx", "src/modules/ln/components/LnwVorbereitung.jsx"],
+    "fichiers_touchant_mon_perimetre": [
+      "src/lib/lnw.js",
+      "src/lib/woche.js",
+      "src/modules/ln/components/LnManagementView.jsx",
+      "src/modules/ln/components/LnwTab.jsx",
+      "src/modules/ln/components/LnwVorbereitung.jsx"
+    ],
     "changements_identifies": [
       "Un nouveau prop `befund` (la carte des Befunds / decompte du Lohn-Manager) est desormais effectivement cable depuis LnManagementView jusqu'a lnwVorbereiten()/lnwEntwurf() (src/lib/lnw.js) -- avant cette branche, lnwZeile consommait deja `befund` en interne mais ne le recevait JAMAIS de l'ecran (chemin mort). Impact direct chapitre 17 : S084.P02 ('Periode/fonctions et origine plan/reel sont relues') et S084.N02 ('Heures planifiees ne sont pas automatiquement heures reelles') peuvent changer de source de verite pour une ligne LNW -- A REJOUER si cette branche part au train 2, meme si mes mesures actuelles de ces assertions restent BLOCKED_ENV (S028) donc rien a invalider pour l'instant, mais la premiere mesure reelle devra se faire sur CE code, pas sur l'ancien.",
       "`gleicherFingerprint` (src/lib/woche.js) ne compare plus le champ Uhrzeit (index 1, 'u') pour decider si une Bestaetigung est perimee -- seuls date/baustelle/titre comptent desormais, l'heure peut changer sans invalider la confirmation stockee. Impact chapitre 18 : toute assertion liee a la validite d'une signature/confirmation apres modification d'horaire (famille S089-093, et plus largement toute mesure Lohn/Bestaetigung croisant une Uhrzeit modifiee) doit etre REJOUEE sur le nouveau comportement si cette branche part au train 2 -- l'ancien comportement (Uhrzeit perime une confirmation) ne doit plus etre tenu pour la regle.",
       "`weekEinsaetze` (src/lib/woche.js:816 dans cette branche) fait desormais passer `dayDate(week.monday,d)` a `netMinutes(von,bis,...)` -- calcul des minutes nettes sensible a la date reelle (coherent avec la decision DST de Wilfrid du 21.10 : la nuit du changement d'heure compte en temps ecoule). Impact : le FILTRE racine de ABW-STATISTIK-MONAT-01 (une ligne sans `name` est sautee, cause par ailleurs) N'EST PAS TOUCHE par ce changement -- ce diff ne referme pas ABW-STATISTIK-MONAT-01, seul le calcul des heures nettes d'une ligne DEJA retenue change. A noter si une figure de Netto-Stunden bouge sans geste apparent apres la pose de cette branche : regarder d'abord ce diff avant d'ecrire un ecart (meme regle que §0 ter)."
     ],
-    "mesures_a_rejouer_si_train_2": ["S084 (chapitre 17, toutes assertions P01-P04/N01-N02)", "S089-S093 (chapitre 18, toute assertion touchant une Bestaetigung/signature apres changement d'Uhrzeit)", "Toute figure de Netto-Stunden lue dans Statistik au maximum ou Wochenbilanz, a re-confirmer sur le nouveau calcul"],
+    "mesures_a_rejouer_si_train_2": [
+      "S084 (chapitre 17, toutes assertions P01-P04/N01-N02)",
+      "S089-S093 (chapitre 18, toute assertion touchant une Bestaetigung/signature apres changement d'Uhrzeit)",
+      "Toute figure de Netto-Stunden lue dans Statistik au maximum ou Wochenbilanz, a re-confirmer sur le nouveau calcul"
+    ],
     "pas_de_proposition_de_correctif_ecrite": "Conforme a mon perimetre de mesure : aucune ligne n'est ajoutee/modifiee de mon cote dans cette branche, ce champ est une lecture preparatoire pour savoir quoi rejouer, pas une revue de code soumise en correction."
   },
   "statut_global": "PASSE TERMINEE (reprise ~14h30, apres compaction de contexte). Dans l'ordre du mandat de Wilfrid (14h15/14h45, CONSIGNES-SIM5.md §0bis) : (1) S023.P02 et S009.P01 rejoues sous KW45 explicite -- decouverte methode majeure (WeekPicker /ln et /plan filtrent par semaine selectionnee, aucun script precedent ne le pilotait) : la cause 'chantiers hors KW45' EST REPAREE, la cause reelle et desormais unique des deux est S028 (personnel non affecte). (2) BLANC-LN-S025-02 departage et FERME : Wochenplan ET Stammdaten de SIM-C etaient bien lus tous les deux, Machbarkeit rend un tableau complet des que les champs sont relus avant le clic -- la 'Kein Ergebnis' anterieure etait un artefact de mesure, pas un defaut. (3) S028 surveille (git fetch repete sur sim5/kampagne et sim5/kap-06-planung) : TOUJOURS PAS JOUE a la fin de cette passe (dernier etat connu, COORDINATION.md 22.10 15h00 : Wilfrid doit l'approuver lui-meme dans la session S1-planung : 'voie (a)' decidee, mais aucune trace de S028 reellement joue dans aucun ist/kapitel-06.json sur les deux branches au dernier fetch de 15h40). Chapitres 17/18/19 (circuit LN complet) restent donc ENTIEREMENT BLOQUES, cause inchangee et unique : S028. (4) Statistik au maximum (statistiker) : 7 ecrans balayes, 1 ecart CONFIRME (ABW-STATISTIK-MONAT-01, route a O5, corrobore par 3 chemins de code independants dont Wochenbilanz), 1 candidat non tranche (ABW-STATISTIK-KOSTEN-ERLOESE-01, meme famille, pas encore a la meme rigueur). (5) Balayage general (pm + lnb) : pm entierement balaye (9 ecrans, rien trouve au-dela de la corroboration Wochenbilanz) ; lnb BLOQUE par un symptome de saturation staging deja documente independamment par la coordination (COORDINATION.md 22.10 15h50, meme symptome sous p-rolle-chefin, cause reseau identifiee -- PAS un ecart produit), toujours present a ma derniere retentative (15h30). ist/kapitel-02.json, 05.json et BLANCS.jsonl mis a jour ; deux nouveaux fichiers ist/statistik-balayage.json et ist/balayage-general.json crees.",
@@ -134,7 +185,9 @@
     "ABW-STATISTIK-MONAT-01 : CONFIRME, route a O5 (ROUTAGE.jsonl), NON CONTRE-VERIFIE (§8). Voir ist/statistik-balayage.json.",
     "ABW-STATISTIK-KOSTEN-ERLOESE-01 : CANDIDAT seulement (meme famille que le precedent), pas encore route -- a reproduire avec la meme rigueur avant promotion."
   ],
-  "demandes_ma_ecrites": ["inchangees depuis le 21.10 : S087, S088, S089-M01..M05, S091"],
+  "demandes_ma_ecrites": [
+    "inchangees depuis le 21.10 : S087, S088, S089-M01..M05, S091"
+  ],
   "commit_pousse": "FAIT a la fin de cette passe (voir git log de la branche sim5/kap-ln) -- commite et pousse apres chaque geste utile, comme demande.",
   "prochaine_action_exacte": "1) Des que S028 affecte au moins un nom a une fonction sur A/B/C (KW45) : git fetch + merge origin/sim5/kap-06-planung (ou origin/sim5/kampagne si deja fondu), puis jouer en entier le CIRCUIT LN COMPLET demande par Wilfrid (chapitres 17 S084-086, 18 S090/S092/S093, 19 S094-097) -- AVEC le circuit complet explicitement voulu : LN vorbereitet (lnb) -> signe par le Bauuberwacher -> volet Sakra, chaque signature prouvee par capture avant/apres et trace reseau. 2) Rejouer le balayage general sous lnb (Wochen-Ubersicht, Wochenbilanz, Baustellen-Postfach, Datencenter, Leistungsnachweise, Mitteilungen, Meine Aufgaben, Speicher, Abweichungen & Massnahmen) des que le compte se repose normalement (BLANC-LN-STUCK-LNB-01). 3) Reproduire ABW-STATISTIK-KOSTEN-ERLOESE-01 avec la meme rigueur que ABW-STATISTIK-MONAT-01 (changer de periode, lire le code source du volet) pour le promouvoir ou l'ecarter, puis le router a O5 si confirme. 4) BLANC-LN-S025-01 (ancre data-anker MachbarkeitPanel.jsx:139-148) reste a poser par O5 cote code. 5) Rejouer Statistik et le balayage general une fois les Baustellen D-G (S1-planung) et le personnel (S028) en place, pour voir si ABW-STATISTIK-MONAT-01 persiste avec les donnees propres de la campagne (pas seulement la fixture VT2609)."
 }

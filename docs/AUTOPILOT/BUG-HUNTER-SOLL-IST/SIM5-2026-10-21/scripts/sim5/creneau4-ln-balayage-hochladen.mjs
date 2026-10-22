@@ -12,7 +12,9 @@ import { join } from "node:path";
 import { ouvrirCompte, fermerCompte, resoudreCheminChromium } from "./comptes.mjs";
 import { dossierPreuve, hausInDerSeite } from "./aides.mjs";
 
-const BUILD_ATTENDU = "index-Bm9QYjqY.js";
+// MAJ 22.10 23h5x (reel, via sim5/kampagne) : train 2 pose (SUITE VERTE
+// cc61e6dc6, 23h36 reel) -- build attendu desormais index-6_SYAMZ3.js.
+const BUILD_ATTENDU = "index-6_SYAMZ3.js";
 
 async function buildServi(page) {
   return page.evaluate(() => {
