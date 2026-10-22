@@ -208,5 +208,15 @@
     "3_unbestaetigtboard_ajoute_a_la_reprise": "Fonction unbestaetigtBoardTest() ecrite dans couverture-wortlaut-bureau.mjs (route/ankers a confirmer a l'ecran, pas devines a l'avance) : erfassen -> validieren, PUIS un second validieren sur le MEME retour doit maintenant dire 'nicht mehr offen' au lieu de se taire (correctif du train 2). Appel laisse COMMENTE dans le script tant que le train 2 n'est pas confirme servi dans COORDINATION.md — a decommenter alors, pas avant (sinon le test sort FAILED a tort sur un correctif pas encore pose)."
   },
   "build_attendu_apres_signal": "index-Bm9QYjqY.js",
-  "note_22-10-22h10": "coordinateur cloud confirme build_servi attendu sur les deux mondes (index-Bm9QYjqY.js, 9fc703d83 pose) ; staging 200 mais migration 130000 pas posee -> /plan pend encore ; STAGING PRET sera ecrit par la coordination seule ; aucune connexion de ma part, ordre S028 puis S034 inchange"
+  "note_22-10-22h10": "coordinateur cloud confirme build_servi attendu sur les deux mondes (index-Bm9QYjqY.js, 9fc703d83 pose) ; staging 200 mais migration 130000 pas posee -> /plan pend encore ; STAGING PRET sera ecrit par la coordination seule ; aucune connexion de ma part, ordre S028 puis S034 inchange",
+  "note_22-10-18h43utc_relais_pas_bloquee": {
+    "quand_reel_utc": "2026-10-22T18:43:00Z",
+    "constat": "La table REPARTITION (COORDINATION.md, 20h45 reel) me porte BLOQUEE sur une question a Wilfrid. Ce n'est plus vrai : Wilfrid a deja tranche ('coordone toi...') et j'ai repris le chapitre 8 de ma propre initiative. Le malentendu vient d'un decalage de visibilite (mon dernier commit pousse avant cette table datait de 15h37).",
+    "decision": "Je ne force PAS mon tour : le relais sans horloge (une connexion a la fois, contre ABW-CPU-SIGNAL-FANOUT) est une regle technique reelle, pas une formalite — j'attends explicitement 'QM : creneau rendu' avant d'ouvrir chefin/verwaltung.",
+    "pret_pour_mon_tour": {
+      "priorite_1_chefin": "S028 (acces chefin/teamleiter au Wochenplan, pas encore verifie a l'ecran) puis S034 (Einsatzleitung Bestaetigungen, UnbestaetigtBoard deja prepare train 2 — decommenter seulement si train 2 confirme servi)",
+      "priorite_2_verwaltung": "scripts/sim5/_chap8-reste.mjs deja ecrit et syntax-checke : S037.P02 rejoue avec vrai changement de valeur (restauration exacte lue dans le formulaire, pas devinee), S041.P02 trois lectures (Daria Muster, sujet vierge) avant/entre/apres"
+    },
+    "point_de_reprise": "Position dans le relais au moment de cette note : LN+Statistik vient d'ouvrir son creneau ; six lignes avant moi (Material, Fuhrpark, Fahrgemeinschaft, Kraftstoff, Unterkunft, QM) ; je me reconnecte des que QM ecrit 'creneau rendu'."
+  }
 }
