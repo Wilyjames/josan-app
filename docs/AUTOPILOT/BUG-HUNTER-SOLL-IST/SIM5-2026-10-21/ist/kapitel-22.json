@@ -109,5 +109,6 @@
       "blanc": { "cause": "Dépend de S110 (lui-même bloqué) et des Baustellen A/B/C (aucune n'existe, même cause racine que le chapitre 21).", "ferme_quand": "S110 est fermé ET les trois Baustellen existent (pour le périmètre complet de l'Audit-Mappe)." }
     }
   ],
-  "compteurs": { "instances": 12, "PASS": 0, "FAILED": 0, "BLOCKED_ENV": 7, "DELEGUE_MA": 5, "NOT_RUN": 0, "BLOCKED_CALENDAR": 0, "SOLL_TO_DECIDE": 0 }
+  "compteurs": { "instances": 12, "PASS": 0, "FAILED": 0, "BLOCKED_ENV": 7, "DELEGUE_MA": 5, "NOT_RUN": 0, "BLOCKED_CALENDAR": 0, "SOLL_TO_DECIDE": 0 },
+  "bascule_build_22_10_15h40": "Même bascule que ist/kapitel-21.json#bascule_build_22_10_15h40 (index-DDW1eYaE.js → index-BOLsSWdi.js, lot CPU, O2 non inclus). Sans effet sur ce chapitre : S108 (DELEGUE_MA, compte p-sim5-m0x) n'a toujours pas été joué par S1-ma à l'heure de cette mise à jour, donc le registre Abweichungen reste vide pour la même raison qu'avant — pas de rejeu utile avant que S108 progresse."
 }
