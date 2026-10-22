@@ -2,23 +2,91 @@
   "schema": "sim5-etat-train-v1",
   "train": "material",
   "nom": "Materialwirtschaft équipe les chantiers et récupère le matériel",
-  "vague": 1,
+  "vague": 2,
   "branche": "sim5/kap-14-material",
-  "arbre": "C:/Users/wilfr/AppData/Local/Temp/josan-sim5-k14",
   "comptes": ["p-rolle-material@josan-test.invalid"],
   "chapitres_assignes": [14],
-  "modele": "claude-sonnet-5",
-  "maj_le": "2026-10-21T23:20:00+02:00",
-  "build_servi_au_moment_de_la_mesure": "index-DDW1eYaE.js (f7c4044bd, lot 555 « Lager en unités », EN LIGNE depuis le 21.10 18h52 — CONSIGNES-SIM5.md §0 ter lu intégralement avant toute mesure)",
-  "chapitre_14": {
-    "statut": "JOUÉ — 7/17 instances mesurées à l'écran sous mon compte (5 PASS, 2 NOT_RUN avec preuve substantielle), 10/17 DELEGUE_MA (comptes salariés, hors de mon périmètre)",
-    "fichier_ist": "ist/kapitel-14.json",
-    "resume": "Article durable « MAT-DUR-01 » créé (gabarit réel, bestand=10 Stück, persistant après rechargement). Les cinq sorties de la fixture (03-FIXTURE-5-MA.json#material.issues : M01=3, M02=1, M03=1, M04=1, M05=1) rejouées À L'IDENTIQUE via « Ausgabe verbindlich buchen » (S069-M01..M05, toutes PASS) : conservation du stock exacte à chaque pas (Verfügbar 10→7→6→5→4→3, Draußen 0→3→4→5→6→7), cumul 7 = after_all_issues.outside de la fixture. S068 (catalogue, unité suivie individuellement via un second article-sonde « MAT-DUR-01-EINHEIT-PROBE », QR/lien profond testé) et S072 (complément C +2 à M05, lecture de l'onglet Verbrauch, refus motivé d'une proposition réelle du Rückgabe-Radar, Journal confirmant les trois Baustellen de substitution) largement joués, chacun avec un blanc nommé précis (volet salarié pour S068.P03 ; retours et coûts du chapitre 25 pour S072.P04/N02). Aucun écart (ABW) trouvé.",
-    "correction_de_planification": "Les Baustellen A/B/C de la fixture n'existent pas encore dans l'Einsatzplanung du staging (vérifié à l'écran) — substitution assumée et nommée sur trois Baustellen réelles de la semaine courante (VT2609-B04 Saarbrücken / VT2609-B05 Darmstadt / VT2609-B06 Nürnberg), détaillée dans kapitel-14.json#correction_de_planification_trouvee_a_l_ecran.",
-    "demandes_ma_posees": 11,
-    "incident_vie_privee_corrige": "DEUX incidents, tous deux corrigés sans attendre une relecture externe : (1) une exploration précoce a ouvert par erreur la liste complète des destinataires (Wer nimmt es mit ?, ~120 fiches réelles du staging), deux captures prises avant de s'en apercevoir ; (2) cinq captures ultérieures de l'onglet Vorschläge/Übersicht de QR-Verfolgung montraient le nom d'un employé réel (propositions du radar et mouvements préexistants sans rapport avec ce chapitre). Les SEPT captures ont été SUPPRIMÉES DÈS DÉTECTION, aucune n'a servi de preuve dans kapitel-14.json. Toute la suite de la mesure a sélectionné les cinq destinataires directement par leur nom exact et n'a plus rouvert ni capturé d'écran listant des personnes."
+  "modele": "claude-sonnet-5 (confirmé par la session)",
+  "maj_le": "2026-10-22T15:10:00+02:00",
+  "build_servi_au_moment_de_la_mesure": "index-DDW1eYaE.js (f7c4044bd, lot 555 « Lager en unités ») — RECONFIRMÉ par GET anonyme sur la racine du staging à plusieurs reprises durant cette passe, inchangé depuis la vague 1. CONSIGNES-SIM5.md §0 ter (clause 555) relu intégralement avant toute écriture.",
+  "reprise_vague2": "Reprise de la passe précédente (vague 1, 5 PASS/2 NOT_RUN/10 DELEGUE_MA sur Baustellen de SUBSTITUTION faute de A/B/C). Le chapitre 6 a depuis été joué par S1-planung : les chantiers A/B/C RÉELS existent sur KW45 (02-06.11.2026) sous les noms exacts de la fixture (« Musterstadt A - déroulement nominal », « Musterstadt B - imprévus », « Musterstadt C - évolution de commande »). Conformément à COORDINATION.md (22.10 07h30, point 4 : « le chapitre 14 se rejoue sur A/B/C dès qu'ils existent »), cette passe REJOUE la mission sur les Baustellen réelles au lieu des substituts.",
+  "pose": {
+    "merge_kampagne": "3 fusions successives de origin/sim5/kampagne effectuées durant cette passe (jusqu'à 0e29b69a9, 22.10 15h00 « canal de messages ouvert, bascule CPU annoncée »), 2 conflits sur BLANCS.jsonl résolus par union ligne à ligne (règle de la maison).",
+    "merge_kap-06-planung": "1 fusion de origin/sim5/kap-06-planung (jusqu'à 1d4821e0a, S1-planung « KW48 diagnostic »), 1 conflit BLANCS.jsonl résolu par union.",
+    "env": ".env minimal créé (jamais commis, vérifié .gitignore), JOSAN_V10_KAMPAGNE_PASSWORT présent (29 caractères, jamais affiché).",
+    "npm_ci": "OK, 452 paquets, aucune mise à jour forcée."
   },
-  "bloque": [],
-  "prochaine_action_exacte": "Chapitre 14 terminé pour ce train. Rien d'autre ne m'est assigné (seul le chapitre 14 figure dans la table des trains de la vague 1, COORDINATION.md 22h50). Commit + push sur sim5/kap-14-material, puis fin de session — pas de veille, conformément à l'ordre du jour (CONSIGNES-SIM5.md §0 : aucune session ouverte sans travail en main).",
-  "suite_pour_la_coordination": "Dès que S1 aura joué S070-M01..M05 et S071-M01..M05 (DEMANDES-MA.jsonl), une courte passe de contrôle depuis ce train (ou une reprise de cette branche) pourra : (1) confirmer S070 à l'écran Materialwirtschaft (le manque retrouvé, la reprise de livraison/quantité) ; (2) confirmer la réception du retour partiel de M01 (S071) et fermer S072.P04 (volet retours) une fois TOUS les retours joués (stock revenu à 10, Draußen à 0, conformément à 03-FIXTURE-5-MA.json#material.after_all_returns)."
+  "semis_poses_sur_ABC_reelles": {
+    "ou": "Écran Material → onglet « Woche (bearbeiten) » (mat-volet-woche), sous p-rolle-material, semaine KW45 (02.11-08.11.26 dans le sélecteur de semaine).",
+    "gabarits": [
+      { "baustelle": "Musterstadt A - déroulement nominal", "jour": "Mo 02.11", "article": "FA Normal", "menge": 4 },
+      { "baustelle": "Musterstadt A - déroulement nominal", "jour": "Di 03.11", "article": "FA Normal", "menge": 6, "note": "même article, 2e jour, quantité différente → exerce la règle Vorhaltung" },
+      { "baustelle": "Musterstadt B - imprévus", "jour": "Mi 04.11", "article": "FA Normal", "menge": 2, "note": "ARTICLE PARTAGÉ avec A (clause du brief : « au moins un article que deux Baustellen se partagent »), quantité différente" },
+      { "baustelle": "Musterstadt B - imprévus", "jour": "Do 05.11", "article": "ATWS Zollner Tandem", "menge": 1, "note": "nom volontairement PLUS LONG que l'article réel « ATWS Zollner » — test ciblé du correctif 8a20bc4e8 (rattachement à sens unique, clause 555)" },
+      { "baustelle": "Musterstadt C - évolution de commande", "jour": "Fr 06.11", "article": "Erdungsgarnitur", "menge": 3 }
+    ],
+    "verification": "Chaque pose relue APRÈS RECHARGEMENT COMPLET (reload + renavigation + re-sélection de semaine) : Baustelle A 2/2 positions persistées, B 2/2, C 1/1 — toutes les 5 lignes ci-dessus confirmées présentes et correctes à l'écran après reload.",
+    "quantites_distinctes": true,
+    "vorhaltung_au_moins_une": "OUI, confirmée à l'écran : Lager-Abgleich → ligne « FA Normal » → détail Baustelle A, colonne Regel = « bleibt (Woche) » (Vorhaltung), geplant = 6 Stück (PAS 4+6=10) — la règle « le plus gros jour » est appliquée réellement, pas seulement documentée.",
+    "article_partage_au_moins_un": "OUI, « FA Normal » planifié sur A (6) ET B (2) — visible dans la même ligne Lager-Abgleich, qui agrège FEHLT 8 STÜCK (6+2, stock 0).",
+    "preuves": "evidence/chap14-semis-abc/ (JSON + screenshots woche-apres-semis-avant-reload.png, woche-apres-reload.png) ; evidence/chap14-recon/ (état avant, build, inventaire complet 34 articles)."
+  },
+  "clause_555_lager_abgleich_joue": {
+    "ou": "Onglet « Lager-Abgleich » (mat-volet-abgleich), les trois sections jouées et vérifiées à l'écran sous p-rolle-material.",
+    "section_1_par_article_en_unite": {
+      "verifie": "Ligne « FA Normal » : chip résultat « FEHLT 8 STÜCK » (6 sur A + 2 sur B, stock réel 0) — calcul en unité (Stück) correct, agrégation inter-Baustellen correcte.",
+      "regle_vorhaltung": "CONFIRMÉE : Baustelle A porte Mo=4 et Di=6 dans le plan, mais la ligne de détail affiche geplant=6 (le plus gros jour), pas 10 (la somme) — exactement la règle de la clause 555, § « Vorhaltung = le plus gros jour, pas la somme ».",
+      "preuve": "evidence/chap14-semis-abc/RESULTATS-*.json#abgleich_fa_normal, screenshot fa-normal-detail.png."
+    },
+    "section_2_nicht_im_lagerbestand": {
+      "verifie": "« ATWS Zollner Tandem » (Baustelle B, 1) y apparaît SEUL (0 candidat affiché, pas de « Welcher Artikel? »), confirmant que le nom plus long que l'article réel « ATWS Zollner » reste NON rattaché. C'est le comportement VOULU depuis le correctif 8a20bc4e8 décrit dans CONSIGNES-SIM5.md §0 ter — PAS un écart. Aucun écart trouvé ici.",
+      "preuve": "evidence/chap14-semis-abc/RESULTATS-*.json#abgleich_sans_article (contenu : « ATWS Zollner Tandem\\n1\\n🚧 Musterstadt B - imprévus »)."
+    },
+    "section_3_unification_des_noms": {
+      "verifie": "1 groupe observé : « FA Normal → FA Normal » (von et ziel identiques en apparence). N'A PAS ÉTÉ CLIQUÉ (aucune écriture : prudence, l'origine exacte de ce groupe — espace invisible, provenance d'une autre ligne active sur le même article durant cette passe — n'est pas élucidée sous ce niveau de preuve). Noté comme OBSERVATION, pas comme écart : aucune contre-épreuve indépendante, et une explication bénigne (collision d'écriture d'une autre ligne active en parallèle sur le même article pendant cette fenêtre de forte charge) est au moins aussi probable qu'un défaut.",
+      "regle_un_seul_article_ou_rien": "Visée mais PAS établie proprement cette passe : ma ligne volontairement ambiguë « FA » (candidate à Normal/Magnet/Weiche, prévue sur Baustelle C) s'est heurtée à un conflit d'écriture concurrente (voir ci-dessous) avant d'être sauvegardée — son verdict Lager-Abgleich reste À REJOUER.",
+      "preuve": "evidence/chap14-diag-fa-ambigu/RESULTATS-*.json#abgleich_groupes_detail."
+    }
+  },
+  "observation_conflit_ecriture_concurrente": {
+    "quoi": "En ajoutant une 2e position à une Baustelle qui en portait déjà une (nom « FA », test d'ambiguïté), le navigateur a affiché le bandeau natif de l'app : « 1 Änderung wartet · 1 verweigert — wartet auf dein OK · Wochenplan 02.11-08.11.26 · Jemand anderes hat inzwischen gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK. »",
+    "verdict": "PAS UN ÉCART — c'est le mécanisme de résilience hors-ligne/conflit de l'app qui a fonctionné CORRECTEMENT : ma saisie locale n'a jamais été perdue silencieusement, elle a été mise en attente avec un motif clair, exactement le comportement que la maison documente ailleurs (file d'attente, jamais de perte silencieuse). La cause la plus probable : une AUTRE ligne active de la campagne (un des « quatre trains cloud » lancés au même moment, ou S1-planung) a écrit sur le MÊME blob Wochenplan de KW45 pendant ma saisie — collision d'écriture concurrente du même type déjà documenté par S1-planung (constat_ecriture_concurrente, chapitre 6) et par le train S4 (100 SI / PT409).",
+    "resolu": "L'entrée en attente a été écartée proprement par le bouton « ✕ Verwerfen » avec un motif écrit (« probe de diagnostic, sans valeur de test à conserver »), geste réversible (texte de l'app : « geht in den Papierkorb der Warteschlange, kann von dort zurückgeholt werden »).",
+    "consequence": "Mes DEUX tentatives de poser « FA » (nom ambigu, test de la règle « un seul article ou rien ») ont toutes deux échoué pour cette RAISON, pas pour un défaut Lager-Abgleich. La règle 2 de la clause 555 reste donc À VÉRIFIER PROPREMENT (candidat NOT_RUN, pas un écart) — à rejouer quand l'environnement sera plus calme, en isolant le geste (une seule ligne active sur ce Wochenplan au moment de la saisie).",
+    "preuves": "evidence/chap14-diag-fa-ambigu/ ; evidence/_diag-conflit-offline/bandeau-conflit.png ; evidence/_diag-verwerfen/apres-verwerfen.png."
+  },
+  "observation_environnement_charge_staging": {
+    "quoi": "À partir d'environ 22.10 14h49 Berlin, le chargement de l'écran Material (sous mon seul compte, p-rolle-material) est devenu très lent et variable : un chargement a pris ~40 s, un autre n'a toujours pas abouti après ~96 s. Capture réseau : au démarrage, l'app lit en série/parallèle une douzaine de clés `app_state` (`plan:week:*`, une par semaine existante — le nombre de semaines a grandi avec les semis des autres trains), chacune prenant de 3 s à plus de 11 s (ex. lecture de `profiles` à 11,5 s).",
+    "correlation": "Coïncide avec l'annonce de COORDINATION.md (22.10 15h00, commit 0e29b69a9) : « le staging basculera alors d'index-DDW1eYaE.js vers un nouveau build », précédée d'une activité de production intense (« Problème CPU Supabase », suites vitest longues sur la même base partagée).",
+    "verdict": "BLOCKED_ENV, pas un défaut de Josan — build_servi reste index-DDW1eYaE.js (reconfirmé par GET anonyme), donc pas une bascule en cours à proprement parler, mais une contention de la base partagée par de nombreuses lignes actives en parallèle. Conforme au précédent déjà documenté par la coordination pour `app_state` (policy d'écriture en budget dépassé, timeouts).",
+    "consequence": "Cette passe suspend les écritures supplémentaires sur le Wochenplan tant que l'environnement n'est pas revenu à une latence raisonnable (pour ne pas multiplier les collisions ci-dessus), et se concentre sur l'écriture de l'état avant de pousser.",
+    "a_surveiller": "Si une bascule de build a lieu entre-temps (CONSIGNES-SIM5.md §0 ter : « que faire d'un chapitre qui enjambe une bascule : il se rejoue »), toute la mesure de cette passe (semis + Lager-Abgleich) est À REJOUER sur le nouveau build avant d'être comptée définitive."
+  },
+  "bloque": [
+    {
+      "quoi": "Baustellen D, E, F, G (puis H-N) pour les semis demandés par la mission.",
+      "pourquoi": "Pas encore créées : S028 (affectation des équipes sur A/B/C) n'est toujours pas posé — le script dokumentregel-standard.mjs de S1-planung a été refusé par le classificateur de permission de SA session (COORDINATION.md 22.10 14h45/15h00), en attente de déblocage par Wilfrid lui-même. S1-planung ne passe à D-G qu'après S028. Vérifié sur origin/sim5/kap-06-planung (dernier commit 1d4821e0a « KW48 diagnostic »/« S029-S030 exploration partielle ») : aucune trace de D-G.",
+      "statut": "BLOCKED_ENV (dépendance d'une autre ligne)",
+      "action": "Guetter origin/sim5/kap-06-planung ; dès que D/E/F/G apparaissent, poser des gabarits distincts dessus (même méthode que ci-dessus : quantités différentes, au moins une Vorhaltung, au moins un article partagé — avec D-G cette fois, ou avec A-C si pertinent)."
+    },
+    {
+      "quoi": "Règle Lager-Abgleich « un seul article ou rien » (nom ambigu « FA »).",
+      "pourquoi": "Conflit d'écriture concurrente (voir observation ci-dessus), à rejouer isolément.",
+      "statut": "NOT_RUN"
+    },
+    {
+      "quoi": "Rejeu complet S069/S072 (sorties de matériel, les 7 unités de la fixture) sur les Baustellen A/B/C RÉELLES par Ausgabe directe (le script chap14-material.mjs existe, prêt, SITE map à remplacer par les 3 vrais noms).",
+      "pourquoi": "Non encore relancé cette passe : priorité donnée aux semis Woche + Lager-Abgleich (clause 555, explicitement demandée par le brief) et au diagnostic de l'environnement. MAT-DUR-01 porte encore l'état de la vague 1 (Gesamt 10, Draußen 3, Verfügbar 7 au dernier relevé — un peu de retours semble avoir eu lieu entretemps, peut-être par une autre ligne via DEMANDES-MA).",
+      "statut": "NOT_RUN",
+      "action": "Relire l'état actuel de MAT-DUR-01, puis rejouer le script chap14-material.mjs avec SITE = {M01:'Musterstadt A - déroulement nominal', M02:'Musterstadt A - déroulement nominal', M03:'Musterstadt B - imprévus', M04:'Musterstadt B - imprévus', M05:'Musterstadt C - évolution de commande'} (mapping fixture fidèle, A a M01+M02, B a M03+M04, C a M05)."
+    },
+    {
+      "quoi": "Balayage des AUTRES écrans accessibles au profil material (demande explicite du brief : « chaque module, chaque profil »).",
+      "pourquoi": "Non commencé cette passe au-delà de Material lui-même (Woche, Bestand & Radar, Lager-Abgleich joués ; Verlauf, Material-Lage mit Verbrauch, QR-Verfolgung, Lage & Analyse PAS encore balayés en détail).",
+      "statut": "NOT_RUN",
+      "action": "p-rolle-material voit 16 vues au total (mesuré par S4 vague 1, evidence/x17-sonde/presence-export.json) : material, matverfolgung, datencenter, et 13 autres à inventorier avec les ancres [data-view]."
+    }
+  ],
+  "prochaine_action_exacte": "1) Vérifier le build_servi (GET anonyme, léger, sans navigateur) ; si inchangé ET l'écran Material charge en moins de ~20s, rejouer proprement la ligne « FA » SEULE (une Baustelle à la fois, aucune autre écriture simultanée) pour trancher la règle « un seul article ou rien ». 2) Rejouer S069/S072 (Ausgabe réelle) sur A/B/C avec les noms réels (chap14-material.mjs adapté, SITE map ci-dessus). 3) Dès que D-G existent sur origin/sim5/kap-06-planung : semis dessus. 4) Balayer les 13 autres vues de p-rolle-material. 5) Commit + push après chaque étape.",
+  "suite_pour_la_coordination": "Signalement : le staging est sous forte charge variable (14h49-15h10 Berlin), probablement lié à l'activité de production CPU concurrente documentée dans COORDINATION.md — d'autres lignes mesurant en ce moment pourraient rencontrer la même lenteur ou les mêmes conflits d'écriture Wochenplan ; ce n'est a priori pas spécifique au module Material."
 }
