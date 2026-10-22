@@ -1,0 +1,22 @@
+{
+  "quand": "2026-10-21T21:08:29.119Z",
+  "konto": "p-rolle-unterkunft",
+  "build_servi": "index-DDW1eYaE.js",
+  "noms_logements": [
+    "VT2609-U01 Mannheim · Pension",
+    "VT2609-U02 Karlsruhe · Pension",
+    "VT2609-U03 Saarbrücken · Wohnung",
+    "VT2609-U04 Nürnberg · Pension",
+    "BE-UK anlegen 2026-10-07 #1",
+    "BE-UK aendern 2026-10-07 #1",
+    "BE-UK zahlung 2026-10-07 #1",
+    "BE-UK zahlung-weg 2026-10-07 #1",
+    "BE-UK zuordnung 2026-10-07 #1",
+    "BE-UK anlegen 2026-10-07 #2",
+    "BE-UK be-hub-fg 2026-10-07 #1",
+    "Neue Unterkunft"
+  ],
+  "h_a_present": false,
+  "h_b_present": false,
+  "h_c_present": false
+}

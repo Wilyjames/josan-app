@@ -1,0 +1,50 @@
+{
+  "quand": "2026-10-22T12:41:19.768Z",
+  "n_lignes_titre_d": 4,
+  "details": [
+    {
+      "i": 16,
+      "bi": "16",
+      "joursOn": [
+        "Di"
+      ],
+      "kunde": "KUNDE-NORD (assume)",
+      "uhrzeit": "07:00-15:30",
+      "pnr": "SIM-D",
+      "adresse": "Musterstadt"
+    },
+    {
+      "i": 18,
+      "bi": "18",
+      "joursOn": [
+        "Mo"
+      ],
+      "kunde": "KUNDE-NORD (assume)",
+      "uhrzeit": "07:00-15:30",
+      "pnr": "SIM-D",
+      "adresse": "Musterstadt"
+    },
+    {
+      "i": 19,
+      "bi": "19",
+      "joursOn": [
+        "Mi"
+      ],
+      "kunde": "KUNDE-NORD (assume)",
+      "uhrzeit": "07:00-15:30",
+      "pnr": "SIM-D",
+      "adresse": "Musterstadt"
+    },
+    {
+      "i": 21,
+      "bi": "21",
+      "joursOn": [
+        "Fr"
+      ],
+      "kunde": "KUNDE-NORD (assume)",
+      "uhrzeit": "07:00-15:30",
+      "pnr": "SIM-D",
+      "adresse": "Musterstadt"
+    }
+  ]
+}

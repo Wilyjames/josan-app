@@ -24,8 +24,9 @@
 //  le verdict final vient de l'ecran, pas de cette note.
 // ============================================================
 import { chromium } from "@playwright/test";
-import { writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { writeFileSync, readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { ouvrirCompte, fermerCompte, resoudreCheminChromium } from "./comptes.mjs";
 import { dossierPreuve, wiederholtPruefen, journalEcrituresPoser } from "./aides.mjs";
 import { navigieren, refusGelesen, waehlen } from "../../../../../../scripts/v10/lauf4/ecran/seite.mjs";
@@ -33,6 +34,31 @@ import { supabaseHosts } from "./garde-reseau.mjs";
 
 const BUILD_ATTENDU = "index-Bm9QYjqY.js";
 const NOMS_JEU = ["Alice Muster", "Benoit Muster", "Cem Muster", "Daria Muster", "Elena Beispiel"];
+const M_ID = { "Alice Muster": "M01", "Benoit Muster": "M02", "Cem Muster": "M03", "Daria Muster": "M04", "Elena Beispiel": "M05" };
+
+// ---- Règle A17 de Wilfrid (22h15 réel, relayée par le coordinateur) : la
+// paie est exacte au centime. Les montants attendus pour AUJOURD'HUI (22.10,
+// avant que UP-M03/05.11 et BUERO-M05/06.11 n'entrent en vigueur) sont les
+// SHIFT-GROSS-M0X du recalcul manuel indépendant (checkpoint BASE), déjà
+// concordants à 56/56 avec le contrat -- on ne les recopie pas à la main. ----
+const __dir = dirname(fileURLToPath(import.meta.url));
+function oracleShiftGrossCents() {
+  const d = JSON.parse(readFileSync(join(__dir, "../../SOLL-RECALCUL.json"), "utf8"));
+  const parM = {};
+  for (const l of d.lignes || []) {
+    if (l.checkpoint === "BASE" && /^SHIFT-GROSS-M0[1-5]$/.test(l.id)) {
+      parM[l.id.replace("SHIFT-GROSS-", "")] = l.soll_contrat;
+    }
+  }
+  return parM; // { M01: 17600, ... } en centimes
+}
+function parseEuroCents(txt) {
+  if (txt == null) return null;
+  const m = String(txt).replace(/[^\d,.-]/g, "");
+  if (!m) return null;
+  const n = parseFloat(m.replace(",", "."));
+  return Number.isFinite(n) ? Math.round(n * 100) : null;
+}
 
 function lireBuild(page) {
   return page.evaluate(() => {
@@ -70,9 +96,19 @@ async function main() {
       return;
     }
 
-    // ---- Clause 143 (a) : le taux Büro de M05 (Elena Beispiel, buero_rate_cents
-    // = 2000 = 20 EUR/h dans la fixture) est-il visible sur /loehne ? Lecture
-    // seule, ligne d'Elena uniquement (filtre avant lecture/capture, regle §7). ----
+    // ---- Clause 143 (a) : CORRECTION (connexion du 22.10 21h32 UTC reel) --
+    // "BÜP" (325 BÜP = Bahnübergangsposten, un METIER de terrain) N'EST PAS
+    // "Büro" (travail de bureau) : fausse piste ecartee par lecture de
+    // src/lib/funktionen.js. BueroTab.jsx (hint l.542) dit que le Büro se
+    // paie au GRUNDLOHN (Std.) du Mitarbeiter OU a un Fixgehalt -- jamais un
+    // Funktionszusatz separe. La bonne cible sur /loehne (3e table,
+    // "STUNDENLÖHNE JE MITARBEITER & FUNKTION") est donc la VALEUR (.value,
+    // PAS .textContent -- un <input> ne porte rien en texte) du champ
+    // Grundlohn (Std.) de la ligne d'Elena, a comparer a 20,00 (buero_rate_
+    // cents=2000 de la fixture). Premiere tentative (21h32) avait lu
+    // .textContent() de toute la ligne -- aveugle aux <input>, n'a capture
+    // que les libelles de Vertrag/StKl (JosanWahl, pas des input). Corrige
+    // ici ; PAS ENCORE REVERIFIE A L'ECRAN avec cette version. ----
     r.clause143_buero_elena = null;
     try {
       await navigieren(c.page, "/loehne");
@@ -82,13 +118,23 @@ async function main() {
       if (!tableOk.ok) {
         r.clause143_buero_elena = { ok: false, requete_pendante: true, note: "aucune table rendue sous 30 s sur /loehne -- BLOCKED_ENV, pas d'insistance" };
       } else {
-        const ligneElena = c.page.locator("tr", { hasText: "Elena Beispiel" }).first();
-        const compte = await ligneElena.count().catch(() => 0);
-        if (!compte) {
-          r.clause143_buero_elena = { ok: false, note: "ligne Elena Beispiel introuvable sur /loehne a cet instant" };
+        const donnees = await c.page.evaluate(() => {
+          const rows = Array.from(document.querySelectorAll("table.tbl.loehne tbody tr"));
+          const row = rows.find((tr) => (tr.querySelector("td.b")?.textContent || "").includes("Elena Beispiel"));
+          if (!row) return null;
+          const vertragTexte = row.querySelector(".w-vertrag .jw-knopf .jw-wert")?.textContent?.trim() ?? null;
+          const stdInput = row.querySelector('input.inp.cell.lohn[type="number"]');
+          return {
+            vertrag_affiche: vertragTexte,
+            grundlohn_std_value: stdInput ? stdInput.value : null,
+            grundlohn_std_placeholder: stdInput ? stdInput.getAttribute("placeholder") : null,
+          };
+        }).catch((e) => ({ erreur: e.message }));
+        if (!donnees) {
+          r.clause143_buero_elena = { ok: false, note: "ligne Elena Beispiel introuvable sur /loehne a cet instant (table.tbl.loehne tbody tr, td.b)" };
         } else {
-          const texte = (await ligneElena.textContent().catch(() => null) || "").replace(/\s+/g, " ").trim();
-          r.clause143_buero_elena = { ok: true, ligne: texte };
+          r.clause143_buero_elena = { ok: true, ...donnees };
+          const ligneElena = c.page.locator("table.tbl.loehne tbody tr", { hasText: "Elena Beispiel" }).first();
           const boite = await ligneElena.boundingBox().catch(() => null);
           if (boite) {
             await c.page.screenshot({ path: join(dir, "preuve-clause143-Elena-Beispiel.png"), clip: boite }).catch(() => {});
@@ -122,10 +168,52 @@ async function main() {
     r.sujets_scannes = [];
     r.jour_plus_de_8h_trouve = null;
 
+    // ---- A17 (Wilfrid, 22h15 reel) : paie exacte au centime pour M01-M05 ----
+    const oracleParM = oracleShiftGrossCents();
+    r.a17_paie_centime = {};
+
     for (const nom of NOMS_JEU) {
-      const choix = await waehlen(c.page, ".kf-lt-akt .jw-knopf.w-text", nom).catch((e) => ({ ok: false, grund: e.message }));
+      // CORRECTION (21h32 UTC reel, connexion precedente) : className passe a
+      // JosanWahl atterrit sur le DIV ENVELOPPE (.jw.w-text), PAS sur le
+      // bouton .jw-knopf lui-meme (verifie dans src/modules/gemeinsam/
+      // JosanWahl.jsx -- le bouton est toujours className="jw-knopf" seul,
+      // {...reste} s'y etale mais className est deja destructure a part).
+      // L'ancienne hypothese ".jw-knopf.w-text" ne matchait donc JAMAIS :
+      // 5/5 sujets en erreur de selecteur, pas un ecart produit.
+      const choix = await waehlen(c.page, ".kf-lt-akt .w-text .jw-knopf", nom).catch((e) => ({ ok: false, grund: e.message }));
       if (!choix.ok) { r.sujets_scannes.push({ nom, erreur: choix.grund }); continue; }
       await c.page.waitForTimeout(600);
+
+      // ---- A17 : lire le contexte affiche (Mitarbeiter + Monat) et le total
+      // Lohnkosten-Gesamt (derniere ligne du panneau Lohnkosten), comparer au
+      // centime pres a l'oracle SHIFT-GROSS-M0X (mois courant = octobre,
+      // AVANT que UP-M03/Buero-M05 n'entrent en vigueur). ----
+      try {
+        const contexteAffiche = await c.page.evaluate(() => Array.from(document.querySelectorAll(".kf-lt-akt .jw-knopf")).map((b) => b.textContent.trim())).catch(() => []);
+        const gesamtTexte = await c.page.evaluate(() => {
+          const panneaux = Array.from(document.querySelectorAll(".ln-panel"));
+          const panneau = panneaux.find((p) => /Lohnkosten/i.test(p.querySelector(".ln-panel-t")?.textContent || "")) || panneaux[0];
+          if (!panneau) return null;
+          const table = panneau.querySelector("table.tbl-karten");
+          const rows = table ? Array.from(table.querySelectorAll("tbody tr")) : [];
+          const last = rows[rows.length - 1];
+          if (!last) return null;
+          const cells = last.querySelectorAll("td");
+          return cells.length ? cells[cells.length - 1].textContent.trim() : null;
+        }).catch(() => null);
+        const mid = M_ID[nom];
+        const ecranCents = parseEuroCents(gesamtTexte);
+        const oracleCents = oracleParM[mid] ?? null;
+        const ecartCents = (ecranCents != null && oracleCents != null) ? (ecranCents - oracleCents) : null;
+        r.a17_paie_centime[nom] = {
+          mitarbeiter_id: mid, contexte_affiche: contexteAffiche,
+          lohnkosten_gesamt_ecran: gesamtTexte, lohnkosten_gesamt_ecran_cents: ecranCents,
+          soll_recalcule_cents_BASE_octobre: oracleCents, ecart_cents: ecartCents,
+          verdict: ecartCents === null ? "NON_COMPARABLE" : (ecartCents === 0 ? "PASS" : "ECART_UN_CENTIME_OU_PLUS"),
+        };
+      } catch (e) {
+        r.a17_paie_centime[nom] = { erreur: e.message };
+      }
       await wiederholtPruefen(async () => {
         const n = await c.page.locator("table.tbl-karten tbody tr").count().catch(() => 0);
         return { ok: n > 0 };
@@ -153,7 +241,13 @@ async function main() {
 
       const nbLignes = lignes.rows ? lignes.rows.length : 0;
       const ligneLongue = lignes.rows ? lignes.rows.find((l) => (parseHeures(l.std) ?? 0) > 8) : null;
-      r.sujets_scannes.push({ nom, lignes_lues: nbLignes, ligne_plus_de_8h: ligneLongue || null });
+      // ---- Note du coordinateur (20h39 reel, releve lot A) : les journees
+      // payees SANS chantier (absences, plancher 8h, Buero) ne remontent pas
+      // chez le Statistiker -- a noter A PART, PAS a confondre avec un ecart
+      // A17 centime. Ici : simple releve, aucune connexion /statistik ouverte
+      // cette passe (hors perimetre du role lohn). ----
+      const joursSansBaustelle = (lignes.rows || []).filter((l) => (parseHeures(l.std) ?? 0) > 0 && (!l.baustelle || /^(-|—|)$/.test(l.baustelle.trim())));
+      r.sujets_scannes.push({ nom, lignes_lues: nbLignes, ligne_plus_de_8h: ligneLongue || null, jours_payes_sans_baustelle: joursSansBaustelle.length ? joursSansBaustelle : undefined });
 
       if (ligneLongue && !r.jour_plus_de_8h_trouve) {
         // ---- Panneau AZK du meme sujet (Vormonat/Aufbau/Abbau/NEU) ----
@@ -206,9 +300,19 @@ async function main() {
     }
 
     // ---- Verdict ----
-    if (!r.jour_plus_de_8h_trouve) {
+    // CORRECTION (connexion du 22.10 21h32 UTC reel) : "aucun jour >8h trouve"
+    // n'est un constat valide QUE si au moins un sujet a reellement ete lu
+    // (sujets_scannes sans `erreur`). Si TOUS les sujets sont en erreur
+    // (ex. selecteur Mitarbeiter non resolu), il n'y a RIEN a conclure --
+    // ni PASS/FAILED, ni "AUCUNE_INSTANCE_TROUVEE" (qui laissait croire a un
+    // balayage reussi alors qu'aucune donnee n'a ete lue).
+    const sujetsLusAvecSucces = (r.sujets_scannes || []).filter((s) => !s.erreur);
+    if (sujetsLusAvecSucces.length === 0) {
+      r.verdict = "AUCUNE_LECTURE";
+      r.verdict_detail = `0/${(r.sujets_scannes || []).length} sujet(s) atteint(s) ce tour -- aucune donnee lue, voir sujets_scannes pour la cause (ex. selecteur Mitarbeiter non resolu). Ne pas lire ceci comme "aucune instance" : le balayage n'a pas eu lieu.`;
+    } else if (!r.jour_plus_de_8h_trouve) {
       r.verdict = "AUCUNE_INSTANCE_TROUVEE";
-      r.verdict_detail = "Aucun des 5 sujets du jeu ne porte de journee avec Std > 8h dans les donnees actuellement visibles sur le Nachweis. Impossible de prouver ou de refuter la clause ÜZ sans une telle journee -- ne PAS en fabriquer (le role lohn ne saisit pas les Istzeiten, et aucune horloge n'est truquee). A signaler : une ligne Durchfuehrung/bureau doit semer un jour reel >8h si Wilfrid veut cette preuve.";
+      r.verdict_detail = `Aucun des ${sujetsLusAvecSucces.length}/5 sujets lus avec succes ne porte de journee avec Std > 8h dans les donnees actuellement visibles sur le Nachweis (sujets non lus cette passe : ${(r.sujets_scannes || []).length - sujetsLusAvecSucces.length}). Impossible de prouver ou de refuter la clause ÜZ sans une telle journee -- ne PAS en fabriquer (le role lohn ne saisit pas les Istzeiten, et aucune horloge n'est truquee). A signaler : une ligne Durchfuehrung/bureau doit semer un jour reel >8h si Wilfrid veut cette preuve.`;
     } else {
       const j = r.jour_plus_de_8h_trouve;
       const uezNonNul = parseHeures(j.jour.uez) > 0;
@@ -217,6 +321,30 @@ async function main() {
         ? `La colonne ÜZ affiche ${j.jour.uez} pour le ${j.jour.datum} (${j.sujet}, Std.=${j.jour.std}) -- le regime semble actif contrairement a ce que le code laissait attendre.`
         : `La colonne ÜZ affiche "${j.jour.uez}" (lu comme 0 ou vide) pour le ${j.jour.datum} (${j.sujet}, Std.=${j.jour.std} > 8h). Aucun champ de saisie ÜZ trouve (champ_uez_saisissable=${j.champ_uez_saisissable}). AZK Aufbau pour ce mois : ${j.azk && j.azk.trouve ? j.azk.aufbau : "panneau AZK introuvable"}. CONCORDANT avec le code (nachweis.js, n°282 : uez fige a 0, regime retracte au profit de l'AZK depuis la decision de Wilfrid du 19.08, Wortlaut 154) -- mais la DEMANDE DE WILFRID (23h20) dit explicitement que le ÜZ 'ne marche pas et n'est pas reconnu', ce qui suggere qu'il n'a PAS ete informe de sa propre decision du 19.08, OU qu'il attend desormais un affichage differe (voir l'AZK Aufbau comme preuve visible que les heures SONT reconnues, juste pas payees en Zuschlag). ECART POSE (ABW-LOHN-UEZ-01) : le champ ÜZ affiche 0/vide sans aucune mention visible renvoyant a l'AZK a cet endroit precis du tableau journalier -- un Lohn-Manager qui regarde cette seule colonne croit a tort que les heures sont perdues, alors qu'elles sont (normalement) dans l'AZK Aufbau. Le defaut n'est donc PAS le calcul (qui suit la decision du 19.08) mais la LISIBILITE : rien, sur la ligne du jour elle-meme, ne dit 'ÜZ=0 car reporte en AZK' -- il faut lire un panneau separe pour le comprendre.`;
     }
+
+    // ---- Note separee (coordinateur, 20h39 reel) : jours payes sans
+    // chantier (absences / plancher 8h / Buero), releve lot A -- ne montent
+    // pas chez le Statistiker. Simple consolidation ici, pas un verdict. ----
+    r.note_jours_sans_baustelle_lot_a = {
+      rappel: "Lot A a mesure que les journees payees SANS chantier (absences, plancher 8h, Buero) ne remontent pas chez le statistiker -- gap connu, PAS un ecart A17 centime si rencontre ici.",
+      sujets_avec_au_moins_un_jour_sans_baustelle: (r.sujets_scannes || []).filter((s) => s.jours_payes_sans_baustelle).map((s) => ({ nom: s.nom, nb_jours: s.jours_payes_sans_baustelle.length })),
+    };
+
+    // ---- Verdict A17 (synthese) ----
+    const a17Entrees = Object.values(r.a17_paie_centime || {});
+    const a17Ecarts = a17Entrees.filter((e) => e.verdict === "ECART_UN_CENTIME_OU_PLUS");
+    const a17NonComparables = a17Entrees.filter((e) => e.verdict === "NON_COMPARABLE" || e.erreur);
+    r.a17_verdict = a17Entrees.length === 0 ? "AUCUNE_LECTURE"
+      : a17Ecarts.length > 0 ? "ECART_ABW-LOHN-A17-CENTIME-01"
+      : a17NonComparables.length === a17Entrees.length ? "NON_COMPARABLE_TOUS"
+      : "PASS";
+    r.a17_detail = a17Entrees.length === 0
+      ? "AUCUNE LECTURE -- 0/5 sujet(s) atteint(s) ce tour (voir sujets_scannes pour la cause, p.ex. echec du selecteur Mitarbeiter). Ne PAS lire ceci comme un PASS ni comme un AUCUNE_INSTANCE : aucune donnee n'a ete comparee."
+      : a17Ecarts.length > 0
+        ? `ECART POSE (ABW-LOHN-A17-CENTIME-01) : ${a17Ecarts.map((e) => `${e.mitarbeiter_id} affiche ${e.lohnkosten_gesamt_ecran} (${e.lohnkosten_gesamt_ecran_cents} c) contre un recalcul independant de ${e.soll_recalcule_cents_BASE_octobre} c -- ecart de ${e.ecart_cents} centime(s)`).join(" ; ")}`
+        : a17NonComparables.length > 0
+          ? `Lecture partielle -- ${a17NonComparables.length}/${a17Entrees.length} sujet(s) non comparable(s) (panneau Lohnkosten non lu ou oracle absent pour ce mois) : ne PAS conclure a un PASS global sur cette seule base.`
+          : "Les 5 sujets concordent au centime avec le recalcul independant (SOLL-RECALCUL.json, checkpoint BASE, mois d'octobre).";
 
     r.refus_lu = await refusGelesen(c.page).catch(() => null);
     r.ecritures = ecritures;

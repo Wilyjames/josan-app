@@ -1,0 +1,283 @@
+{
+  "build_servi": "index-Bm9QYjqY.js",
+  "url_apres_chargement": "https://josan-app-staging.josan-cockpit.workers.dev/fahrgemeinschaft",
+  "pathname": "/fahrgemeinschaft",
+  "titre_section": 1,
+  "onglets": [
+    {
+      "anker": "fg.reiter-vorschlaege",
+      "texte": "🎯 Vorschläge",
+      "classe": "on"
+    },
+    {
+      "anker": "fg.reiter-fahrten",
+      "texte": "🚗 Fahrten",
+      "classe": ""
+    },
+    {
+      "anker": "fg.reiter-nichtoptimiert",
+      "texte": "🧐 Nicht optimiert",
+      "classe": ""
+    },
+    {
+      "anker": "fg.reiter-probleme",
+      "texte": "⚠ Probleme (9)",
+      "classe": ""
+    },
+    {
+      "anker": "fg.reiter-statistik",
+      "texte": "📊 Statistik",
+      "classe": ""
+    }
+  ],
+  "baustelle_wahl_present": 1,
+  "baustelle_wahl_texte": "— an diesem Tag niemand zu zweit —\n▾",
+  "baustelle_options": [
+    "— an diesem Tag niemand zu zweit —\n✓"
+  ],
+  "vorschlaege_cartes": 0,
+  "nicht_optimiert_hint": 0,
+  "fahrten_existantes": 1,
+  "fahrer_options": {
+    "trouve": true,
+    "total_options": 126,
+    "REDACTED": "Liste complete (fiches reelles du staging partage) retiree par prudence vie privee (CONSIGNES-SIM5.md section esprit du §7) ; seules les fiches des 5 employes du jeu sont gardees.",
+    "options_des_5_employes_du_jeu": [
+      {
+        "texte": "— Fahrer —",
+        "valeur": "",
+        "gesperre": false
+      },
+      {
+        "texte": "Alice Muster",
+        "valeur": "rv7s7x8",
+        "gesperre": false
+      },
+      {
+        "texte": "Benoit Muster",
+        "valeur": "zffs69a",
+        "gesperre": false
+      },
+      {
+        "texte": "Cem Muster",
+        "valeur": "8k3zlj4",
+        "gesperre": false
+      },
+      {
+        "texte": "Daria Muster",
+        "valeur": "1qht95a",
+        "gesperre": false
+      },
+      {
+        "texte": "Elena Beispiel",
+        "valeur": "9bbz8ab",
+        "gesperre": false
+      }
+    ]
+  },
+  "fahrzeuge_options": {
+    "trouve": true,
+    "options": [
+      {
+        "texte": "— Fahrzeug —",
+        "valeur": "",
+        "gesperre": false
+      },
+      {
+        "texte": "Privatauto",
+        "valeur": "privat",
+        "gesperre": false
+      },
+      {
+        "texte": "AB-VT 2608",
+        "valeur": "vt2609-fz-08",
+        "gesperre": false
+      },
+      {
+        "texte": "BE-FP1 A",
+        "valeur": "8e4a0901-513f-4454-b242-e0d4b8abd35a",
+        "gesperre": false
+      },
+      {
+        "texte": "DA-VT 2605",
+        "valeur": "vt2609-fz-05",
+        "gesperre": false
+      },
+      {
+        "texte": "F-VT 2601",
+        "valeur": "vt2609-fz-01",
+        "gesperre": false
+      },
+      {
+        "texte": "KA-VT 2603",
+        "valeur": "vt2609-fz-03",
+        "gesperre": false
+      },
+      {
+        "texte": "KL-VT 2607",
+        "valeur": "vt2609-fz-07",
+        "gesperre": false
+      },
+      {
+        "texte": "MA-VT 2602",
+        "valeur": "vt2609-fz-02",
+        "gesperre": false
+      },
+      {
+        "texte": "N-VT 2606",
+        "valeur": "vt2609-fz-06",
+        "gesperre": false
+      },
+      {
+        "texte": "SB-VT 2604",
+        "valeur": "vt2609-fz-04",
+        "gesperre": false
+      },
+      {
+        "texte": "SIM5-VA",
+        "valeur": "ba42ce33-5b44-40b3-abdf-8e215265c0ac",
+        "gesperre": false
+      },
+      {
+        "texte": "SIM5-VB",
+        "valeur": "dce11585-54f5-41be-b281-4b217fcf4a91",
+        "gesperre": false
+      },
+      {
+        "texte": "SIM5-VC",
+        "valeur": "92f46bb1-8db4-4b53-9aff-defa276560ad",
+        "gesperre": false
+      }
+    ]
+  },
+  "baustelle_datalist": [
+    "BE-EL2 Anforderungskasten 2026-10-07",
+    "BE-EL2 LNB-Akzeptieren 2026-10-07",
+    "BE-EL2 LNB-Aufheben 2026-10-07",
+    "BE-EL2 LNB-Box-Quelle 2026-10-07",
+    "BE-EL2 LNB-Erhalten 2026-10-07",
+    "BE-EL2 LNB-Hochladen 2026-10-07",
+    "BE-EL2 LNB-Postfach 2026-10-07",
+    "BE-EL2 LNB-Rechnung 2026-10-07",
+    "BE-EL2 LNB-Tag-Quelle 2026-10-07",
+    "BE-EL2 LNB-Tag-Ziel 2026-10-07",
+    "BE-EL2 LNB-Zuruecknehmen 2026-10-07",
+    "BE-EL2 Probekasten 2026-10-07",
+    "BE-EL2 Zielkasten 2026-10-07",
+    "BE-S63-TL Probe-Kasten",
+    "Musterstadt A - déroulement nominal",
+    "Musterstadt B - imprévus",
+    "Musterstadt C - évolution de commande",
+    "Musterstadt D - essai reseau",
+    "Musterstadt E - essai materiel",
+    "Musterstadt F - essai qm",
+    "Musterstadt G - essai fuhrpark",
+    "U310 Baustelle Beispiel B",
+    "U310 Baustelle Muster A",
+    "VT2609-B01 Frankfurt",
+    "VT2609-B02 Mannheim",
+    "VT2609-B03 Karlsruhe",
+    "VT2609-B04 Saarbrücken",
+    "VT2609-B05 Darmstadt",
+    "VT2609-B06 Nürnberg",
+    "VT2609-B07 Kaiserslautern"
+  ],
+  "ecritures_de_chargement": [
+    {
+      "horodatage": "2026-10-22T20:15:05.498Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T20:15:05.840Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T20:15:05.847Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T20:15:05.982Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T20:15:06.421Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T20:15:06.422Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T20:15:06.422Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T20:15:06.431Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T20:15:07.008Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T20:15:07.113Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T20:15:07.290Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T20:15:07.489Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T20:15:07.837Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T20:15:08.006Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T20:15:08.530Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T20:15:08.756Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    }
+  ]
+}

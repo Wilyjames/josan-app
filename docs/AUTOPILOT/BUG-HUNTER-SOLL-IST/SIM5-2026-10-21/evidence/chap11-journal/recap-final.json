@@ -1,0 +1,188 @@
+[
+  {
+    "etape": "recap-VA-historie-avant",
+    "ok": true,
+    "detail": "Alice Muster | seit 21.10.26 | AKTIV | · Fuhrpark-Manager · 21.10.26 | ✎ bearbeiten | 🗑 löschen | Alice Muster | von 02.11.26 bis 02.11.26 | · p-rolle-fuhrpark@josan-test.invalid · 21.10.26 | ✎ bearbeiten | 🗑 löschen | Alice Muster | von 21.10.26 bis 21.10.26 | · Fuhrpark-Manager · 21.10.26 · beendet: Fuhrpark-Manager · 21.10.26 | ✎ bearbeiten | 🗑 löschen | Cem Muster | von 01.10.26 bis 02.10.26 | · p-rolle-fuhrpark@josan-test.invalid · 21.10.26 | ✎ bearbeiten | 🗑 löschen",
+    "t": "2026-10-22T03:44:31.213Z"
+  },
+  {
+    "etape": "ERREUR",
+    "ok": false,
+    "detail": "locator.waitFor: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[role=\"dialog\"]').first().locator('input[aria-label=\"Grund\"], textarea[aria-label=\"Grund\"]').first() to be visible\u001b[22m\n\n    at retirerLigne (C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-sim5-k11\\docs\\AUTOPILOT\\BUG-HUNTER-SOLL-IST\\SIM5-2026-10-21\\scripts\\sim5\\chap11-recap-final.mjs:34:15)\n    at async main (C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-sim5-k11\\docs\\AUTOPILOT\\BUG-HUNTER-SOLL-IST\\SIM5-2026-10-21\\scripts\\sim5\\chap11-recap-final.mjs:62:18)",
+    "t": "2026-10-22T03:44:36.333Z"
+  },
+  {
+    "etape": "recap-VA-historie-avant",
+    "ok": true,
+    "detail": "Alice Muster | seit 21.10.26 | AKTIV | · Fuhrpark-Manager · 21.10.26 | ✎ bearbeiten | 🗑 löschen | Alice Muster | von 02.11.26 bis 02.11.26 | · p-rolle-fuhrpark@josan-test.invalid · 21.10.26 | ✎ bearbeiten | 🗑 löschen | Alice Muster | von 21.10.26 bis 21.10.26 | · Fuhrpark-Manager · 21.10.26 · beendet: Fuhrpark-Manager · 21.10.26 | ✎ bearbeiten | 🗑 löschen | Cem Muster | von 01.10.26 bis 02.10.26 | · p-rolle-fuhrpark@josan-test.invalid · 21.10.26 | ✎ bearbeiten | 🗑 löschen",
+    "t": "2026-10-22T03:46:33.015Z"
+  },
+  {
+    "etape": "recap-retrait-cem-test",
+    "ok": false,
+    "detail": "{\"ok\":false,\"grund\":\"champ Grund introuvable — dialogue : <div class=\\\"modal frage-box\\\"><div class=\\\"modal-h\\\"><span class=\\\"antrag-ic\\\" style=\\\"background: rgb(162, 51, 47);\\\">🗑</span><b>Zuordnung endgültig löschen?</b><button class=\\\"m-x\\\">×</button></div><div class=\\\"frage-b\\\"><p class=\\\"frage-t\\\">SIM5-VA · V-A SIM5 (Alice/Benoit Muster, Baustelle A) · Cem Muster · von 01.10.26 bis 02.10.26</p><div class=\\\"hint frage-det\\\">Damit verschwindet der Nachweis, wer dieses Fahrzeug in diesem Zeitraum gefahren hat. Dieser Schritt ist unwiderruflich.</div><div class=\\\"frage-blk\\\"><div class=\\\"hint frage-lbl\\\">Grund (Pflicht)</div><input class=\\\"inp frage-voll\\\" aria-label=\\\"Gr\"}",
+    "t": "2026-10-22T03:46:39.305Z"
+  },
+  {
+    "etape": "recap-retrait-sofort-alice",
+    "ok": false,
+    "detail": "ERREUR : locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"fuhrpark-zuordnen-periode\"]').filter({ hasText: 'SIM5-VA' }).first().locator('.fp-hist-z').filter({ hasText: 'AKTIV' }).first().locator('button').filter({ hasText: 'löschen' }).first()\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"linkbtn del no-print\" data-anker=\"fuhrpark-periode-loeschen\" data-id=\"26b47fe0-1da4-4d60-9ded-2164f0c5f48e\">🗑 löschen</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div role=\"dialog\" aria-modal=\"true\" class=\"modal-bg frage-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div role=\"dialog\" aria-modal=\"true\" class=\"modal-bg frage-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    47 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div role=\"dialog\" aria-modal=\"true\" class=\"modal-bg frage-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n",
+    "t": "2026-10-22T03:47:10.038Z"
+  },
+  {
+    "etape": "recap-retrait-ponctuelle-21-10",
+    "ok": false,
+    "detail": "ERREUR : locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"fuhrpark-zuordnen-periode\"]').filter({ hasText: 'SIM5-VA' }).first().locator('.fp-hist-z').filter({ hasText: 'beendet' }).first().locator('button').filter({ hasText: 'löschen' }).first()\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"linkbtn del no-print\" data-anker=\"fuhrpark-periode-loeschen\" data-id=\"2b84e16e-7a76-469b-951b-9c33d7090bd6\">🗑 löschen</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div role=\"dialog\" aria-modal=\"true\" class=\"modal-bg frage-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div role=\"dialog\" aria-modal=\"true\" class=\"modal-bg frage-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    51 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div role=\"dialog\" aria-modal=\"true\" class=\"modal-bg frage-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "t": "2026-10-22T03:47:40.567Z"
+  },
+  {
+    "etape": "recap-VA-historie-apres",
+    "ok": true,
+    "detail": "Alice Muster | seit 21.10.26 | AKTIV | · Fuhrpark-Manager · 21.10.26 | ✎ bearbeiten | 🗑 löschen | Alice Muster | von 02.11.26 bis 02.11.26 | · p-rolle-fuhrpark@josan-test.invalid · 21.10.26 | ✎ bearbeiten | 🗑 löschen | Alice Muster | von 21.10.26 bis 21.10.26 | · Fuhrpark-Manager · 21.10.26 · beendet: Fuhrpark-Manager · 21.10.26 | ✎ bearbeiten | 🗑 löschen | Cem Muster | von 01.10.26 bis 02.10.26 | · p-rolle-fuhrpark@josan-test.invalid · 21.10.26 | ✎ bearbeiten | 🗑 löschen",
+    "t": "2026-10-22T03:48:42.338Z"
+  },
+  {
+    "etape": "recap-historie-SIM5-VB",
+    "ok": true,
+    "detail": "",
+    "t": "2026-10-22T03:49:48.497Z"
+  },
+  {
+    "etape": "recap-historie-SIM5-VC",
+    "ok": true,
+    "detail": "",
+    "t": "2026-10-22T03:50:49.950Z"
+  },
+  {
+    "etape": "recap-kfzkosten-montant",
+    "ok": true,
+    "detail": "lignes=1, montant lu=« 55,00 € »",
+    "t": "2026-10-22T03:50:53.699Z"
+  },
+  {
+    "etape": "recap-tuev-VA",
+    "ok": true,
+    "detail": "ligne SIM5-VA : 🚗 SIM5-VA · V-A SIM5 (Alice/Benoit Muster, Baustelle A) VERFÜGBAR 31.12.27 ✓ IN ORDNUNG (le contrôle d'origine testait le format 31.12.2027 à 4 chiffres ; la maison affiche l'année sur 2 chiffres — bug du script de mesure, pas de l'app)",
+    "t": "2026-10-22T03:50:56.612Z"
+  },
+  {
+    "etape": "recap-protokolle-VA",
+    "ok": true,
+    "detail": "lignes=2, Übernahme=2, Rückgabe=0 :: [\"21.10.26 SIM5-VA ➡ Übernahme Alice Muster 100 voll Betrieb ✔ Schäden/Strafen übernommen ✍ Unterschrift↩ Widerrufen\",\"21.10.26 SIM5-VA ➡ Übernahme Alice Muster 100 voll Betrieb ✔ Schäden/Strafen übernommen ✍ Unterschrift↩ Widerrufen\"]",
+    "t": "2026-10-22T03:50:59.277Z"
+  },
+  {
+    "etape": "recap-VA-historie-avant",
+    "ok": true,
+    "detail": "Alice Muster | seit 21.10.26 | AKTIV | · Fuhrpark-Manager · 21.10.26 | ✎ bearbeiten | 🗑 löschen | Alice Muster | von 02.11.26 bis 02.11.26 | · p-rolle-fuhrpark@josan-test.invalid · 21.10.26 | ✎ bearbeiten | 🗑 löschen | Alice Muster | von 21.10.26 bis 21.10.26 | · Fuhrpark-Manager · 21.10.26 · beendet: Fuhrpark-Manager · 21.10.26 | ✎ bearbeiten | 🗑 löschen | Cem Muster | von 01.10.26 bis 02.10.26 | · p-rolle-fuhrpark@josan-test.invalid · 21.10.26 | ✎ bearbeiten | 🗑 löschen",
+    "t": "2026-10-22T03:55:26.764Z"
+  },
+  {
+    "etape": "recap-retrait-cem-test",
+    "ok": false,
+    "detail": "{\"ok\":false,\"grund\":\"champ Grund introuvable — dialogue : <div class=\\\"modal frage-box\\\"><div class=\\\"modal-h\\\"><span class=\\\"antrag-ic\\\" style=\\\"background: rgb(162, 51, 47);\\\">🗑</span><b>Zuordnung endgültig löschen?</b><button class=\\\"m-x\\\">×</button></div><div class=\\\"frage-b\\\"><p class=\\\"frage-t\\\">SIM5-VA · V-A SIM5 (Alice/Benoit Muster, Baustelle A) · Cem Muster · von 01.10.26 bis 02.10.26</p><div class=\\\"hint frage-det\\\">Damit verschwindet der Nachweis, wer dieses Fahrzeug in diesem Zeitraum gefahren hat. Dieser Schritt ist unwiderruflich.</div><div class=\\\"frage-blk\\\"><div class=\\\"hint frage-lbl\\\">Grund (Pflicht)</div><input class=\\\"inp frage-voll\\\" aria-label=\\\"Gr\"}",
+    "t": "2026-10-22T03:55:35.446Z"
+  },
+  {
+    "etape": "recap-retrait-sofort-alice",
+    "ok": false,
+    "detail": "{\"ok\":false,\"grund\":\"champ Grund introuvable — dialogue : <div class=\\\"modal frage-box\\\"><div class=\\\"modal-h\\\"><span class=\\\"antrag-ic\\\" style=\\\"background: rgb(162, 51, 47);\\\">🗑</span><b>Zuordnung endgültig löschen?</b><button class=\\\"m-x\\\">×</button></div><div class=\\\"frage-b\\\"><p class=\\\"frage-t\\\">SIM5-VA · V-A SIM5 (Alice/Benoit Muster, Baustelle A) · Alice Muster · seit 21.10.26</p><div class=\\\"hint frage-det\\\">Damit verschwindet der Nachweis, wer dieses Fahrzeug in diesem Zeitraum gefahren hat. Dieser Schritt ist unwiderruflich.</div><div class=\\\"frage-blk\\\"><div class=\\\"hint frage-lbl\\\">Grund (Pflicht)</div><input class=\\\"inp frage-voll\\\" aria-label=\\\"Grund (Pflic\"}",
+    "t": "2026-10-22T03:55:44.399Z"
+  },
+  {
+    "etape": "recap-retrait-ponctuelle-21-10",
+    "ok": false,
+    "detail": "{\"ok\":false,\"grund\":\"champ Grund introuvable — dialogue : <div class=\\\"modal frage-box\\\"><div class=\\\"modal-h\\\"><span class=\\\"antrag-ic\\\" style=\\\"background: rgb(162, 51, 47);\\\">🗑</span><b>Zuordnung endgültig löschen?</b><button class=\\\"m-x\\\">×</button></div><div class=\\\"frage-b\\\"><p class=\\\"frage-t\\\">SIM5-VA · V-A SIM5 (Alice/Benoit Muster, Baustelle A) · Alice Muster · von 21.10.26 bis 21.10.26</p><div class=\\\"hint frage-det\\\">Damit verschwindet der Nachweis, wer dieses Fahrzeug in diesem Zeitraum gefahren hat. Dieser Schritt ist unwiderruflich.</div><div class=\\\"frage-blk\\\"><div class=\\\"hint frage-lbl\\\">Grund (Pflicht)</div><input class=\\\"inp frage-voll\\\" aria-label=\\\"\"}",
+    "t": "2026-10-22T03:55:53.491Z"
+  },
+  {
+    "etape": "recap-VA-historie-apres",
+    "ok": true,
+    "detail": "Alice Muster | seit 21.10.26 | AKTIV | · Fuhrpark-Manager · 21.10.26 | ✎ bearbeiten | 🗑 löschen | Alice Muster | von 02.11.26 bis 02.11.26 | · p-rolle-fuhrpark@josan-test.invalid · 21.10.26 | ✎ bearbeiten | 🗑 löschen | Alice Muster | von 21.10.26 bis 21.10.26 | · Fuhrpark-Manager · 21.10.26 · beendet: Fuhrpark-Manager · 21.10.26 | ✎ bearbeiten | 🗑 löschen | Cem Muster | von 01.10.26 bis 02.10.26 | · p-rolle-fuhrpark@josan-test.invalid · 21.10.26 | ✎ bearbeiten | 🗑 löschen",
+    "t": "2026-10-22T03:55:55.275Z"
+  },
+  {
+    "etape": "recap-protokolle-VA-avant",
+    "ok": true,
+    "detail": "lignes SIM5-VA avant essai : 2",
+    "t": "2026-10-22T03:55:58.639Z"
+  },
+  {
+    "etape": "recap-sheet-ouvert",
+    "ok": true,
+    "detail": "sheet ouvert pour SIM5-VA, aperçu : 🚗 SIM5-VA · V-A SIM5 (Alice/Benoit Muster, Baustelle A) × 🚗SIM5-VA Übergabe und Rückgabe finden im BETRIEB statt. Das ",
+    "t": "2026-10-22T03:55:59.638Z"
+  },
+  {
+    "etape": "recap-fzprotokoll-rueckgabe-ERREUR",
+    "ok": false,
+    "detail": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.modal.ma-mat-sheet').first().locator('button').filter({ hasText: 'Rückgabe verbindlich unterschreiben' }).first() to be visible\u001b[22m\n\n    at main (C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-sim5-k11\\docs\\AUTOPILOT\\BUG-HUNTER-SOLL-IST\\SIM5-2026-10-21\\scripts\\sim5\\chap11-recap-final.mjs:142:20)",
+    "t": "2026-10-22T03:56:11.980Z"
+  },
+  {
+    "etape": "recap-VA-historie-avant",
+    "ok": true,
+    "detail": "Alice Muster | seit 21.10.26 | AKTIV | · Fuhrpark-Manager · 21.10.26 | ✎ bearbeiten | 🗑 löschen | Alice Muster | von 02.11.26 bis 02.11.26 | · p-rolle-fuhrpark@josan-test.invalid · 21.10.26 | ✎ bearbeiten | 🗑 löschen | Alice Muster | von 21.10.26 bis 21.10.26 | · Fuhrpark-Manager · 21.10.26 · beendet: Fuhrpark-Manager · 21.10.26 | ✎ bearbeiten | 🗑 löschen | Cem Muster | von 01.10.26 bis 02.10.26 | · p-rolle-fuhrpark@josan-test.invalid · 21.10.26 | ✎ bearbeiten | 🗑 löschen",
+    "t": "2026-10-22T03:58:37.536Z"
+  },
+  {
+    "etape": "recap-retrait-cem-test",
+    "ok": true,
+    "detail": "{\"ok\":true,\"versuche\":1}",
+    "t": "2026-10-22T03:58:38.796Z"
+  },
+  {
+    "etape": "recap-retrait-sofort-alice",
+    "ok": true,
+    "detail": "{\"ok\":true,\"versuche\":1}",
+    "t": "2026-10-22T03:58:41.942Z"
+  },
+  {
+    "etape": "recap-retrait-ponctuelle-21-10",
+    "ok": true,
+    "detail": "{\"ok\":true,\"versuche\":1}",
+    "t": "2026-10-22T03:58:44.802Z"
+  },
+  {
+    "etape": "recap-VA-historie-apres",
+    "ok": true,
+    "detail": "Alice Muster | seit 21.10.26 | AKTIV | · Fuhrpark-Manager · 21.10.26 | ✎ bearbeiten | 🗑 löschen | Alice Muster | von 02.11.26 bis 02.11.26 | · p-rolle-fuhrpark@josan-test.invalid · 21.10.26 | ✎ bearbeiten | 🗑 löschen | Alice Muster | von 21.10.26 bis 21.10.26 | · Fuhrpark-Manager · 21.10.26 · beendet: Fuhrpark-Manager · 21.10.26 | ✎ bearbeiten | 🗑 löschen",
+    "t": "2026-10-22T03:58:46.592Z"
+  },
+  {
+    "etape": "recap-protokolle-VA-avant",
+    "ok": true,
+    "detail": "lignes SIM5-VA avant essai : 2",
+    "t": "2026-10-22T03:58:50.220Z"
+  },
+  {
+    "etape": "recap-sheet-ouvert",
+    "ok": true,
+    "detail": "sheet ouvert pour SIM5-VA, aperçu : 🚗 SIM5-VA · V-A SIM5 (Alice/Benoit Muster, Baustelle A) × 🚗SIM5-VA Übergabe und Rückgabe finden im BETRIEB statt. Das ",
+    "t": "2026-10-22T03:58:51.217Z"
+  },
+  {
+    "etape": "recap-rueckgabe-labels",
+    "ok": true,
+    "detail": "[\"MITARBEITER *\",\"KILOMETERSTAND * 📍 ZULETZT EINGETRAGEN: 100 KM · ➡ ÜBERNAHME · 21.10.26\",\"TANKSTAND voll ▾\",\"ZUSTAND DES FAHRZEUGS (WIRD ZUGESTIMMT) *\",\"MÄNGEL / VORHANDENE SCHÄDEN\"]",
+    "t": "2026-10-22T03:58:52.596Z"
+  },
+  {
+    "etape": "recap-rueckgabe-cases-cochees",
+    "ok": true,
+    "detail": "0 case(s) à cocher trouvée(s) et cochée(s)",
+    "t": "2026-10-22T03:58:54.358Z"
+  },
+  {
+    "etape": "recap-rueckgabe-boutons-dispo",
+    "ok": false,
+    "detail": "bouton de signature introuvable — boutons du sheet : []",
+    "t": "2026-10-22T03:59:03.414Z"
+  },
+  {
+    "etape": "recap-fzprotokoll-rueckgabe-ERREUR",
+    "ok": false,
+    "detail": "Error: bouton Rückgabe verbindlich unterschreiben introuvable\n    at main (file:///C:/Users/wilfr/AppData/Local/Temp/josan-sim5-k11/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/sim5/chap11-recap-final.mjs:161:15)",
+    "t": "2026-10-22T03:59:03.415Z"
+  }
+]
