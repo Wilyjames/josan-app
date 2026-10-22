@@ -1,0 +1,12 @@
+{
+  "quand": "2026-10-22T13:17:11.159Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "resultats": [
+    {
+      "konto": "p-rolle-lnb",
+      "ok": false,
+      "cause": "ecran",
+      "grund": "la maison ne s'est pas posée (chargement : oui)"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "console": [],
+  "pageerror": [],
+  "requetes": [],
+  "maison_finale": {
+    "haus": false,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": true,
+    "pfad": "/"
+  },
+  "hint": "console/pageerror/requetes en echec captures pendant 60s d'attente"
+}

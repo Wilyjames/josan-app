@@ -1,0 +1,4 @@
+{
+  "erreur": "page.waitForTimeout: Target page, context or browser has been closed",
+  "stack": "page.waitForTimeout: Target page, context or browser has been closed\n    at attendreMaison (/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/sim5/balayage-lnb-retry.mjs:15:16)\n    at async main (/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/sim5/balayage-lnb-retry.mjs:51:18)"
+}

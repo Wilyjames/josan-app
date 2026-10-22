@@ -1,0 +1,63 @@
+{
+  "p-rolle-projektmanager": {
+    "Wochen-Übersicht": {
+      "present": 0
+    },
+    "Wochenbilanz": {
+      "present": 0
+    },
+    "Baustellen-Postfach": {
+      "present": 0
+    },
+    "Datencenter": {
+      "present": 0
+    },
+    "Mitteilungen": {
+      "present": 0
+    },
+    "Meine Aufgaben": {
+      "present": 0
+    },
+    "Abweichungen & Maßnahmen": {
+      "present": 0
+    },
+    "Dokumentation": {
+      "present": 0
+    },
+    "Mein Konto": {
+      "present": 0
+    }
+  },
+  "p-rolle-lnb": {
+    "Wochen-Übersicht": {
+      "present": 0
+    },
+    "Wochenbilanz": {
+      "present": 0
+    },
+    "Baustellen-Postfach": {
+      "present": 0
+    },
+    "Datencenter": {
+      "present": 0
+    },
+    "Leistungsnachweise": {
+      "present": 0
+    },
+    "Mitteilungen": {
+      "present": 0
+    },
+    "Meine Aufgaben": {
+      "present": 0
+    },
+    "Speicher": {
+      "present": 0
+    },
+    "Abweichungen & Maßnahmen": {
+      "present": 0
+    },
+    "Dokumentation": {
+      "present": 0
+    }
+  }
+}

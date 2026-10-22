@@ -1,0 +1,11 @@
+{
+  "maison": {
+    "haus": false,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": true,
+    "pfad": "/"
+  },
+  "liens_nav": []
+}
