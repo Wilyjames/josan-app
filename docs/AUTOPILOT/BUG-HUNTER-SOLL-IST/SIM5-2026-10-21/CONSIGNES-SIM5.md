@@ -269,6 +269,107 @@ origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
 
 ## 0 bis. Les décisions de Wilfrid, déjà tranchées
 
+**22.10, 14 h 45 — Wilfrid elargit et presse (ses mots) : les tests touchent TOUS les modules et TOUS les profils ; s'ajoutent les tests Urlaub/absences et leur impact Lohn, Statistik au maximum, Material, le circuit LN complet (vorbereitet, signe par le Bauueberwacher, et le Sakra), la Baustellen-Checkliste ; les semis se preparent pour chacun ; 7 nouvelles Baustellen (H-N) et 7 nouveaux Mitarbeiter (M06-M12) s'ajoutent aux 4 (D-G) deja ordonnees.** Lancements de 14 h 40-14 h 50 (cloud, Sonnet 5) : train Lohn (p-rolle-lohn), train LN+Statistik (projektmanager/statistiker/lnb), train Material (p-rolle-material), train QM+Checkliste (p-rolle-qm). S1-planung (master) porte le reglage dokumentRegel, S028, puis D-G et H-N + M06-M12 ; S1-bureau (verwaltung/chefin/teamleiter) porte les semis d'absences (chapitre 8, fixture INC-B-LEAVE et INC-B-SICK). Chaque nouveau brief porte les deux reserves d'Umgebung cloud et l'ordre « chaque module, chaque profil ». Les comptes restent exclusifs : fuhrpark, kraftstoff, unterkunft, fahrgemeinschaft et les p-sim5-m0X restent libres pour la vague suivante (S028 pose).
+
+**22.10, 14 h 30 — WILFRID LIBERE LE VERROU DES QUALIFICATIONS (ses mots : « libere le verou des qualification, considere pour le test que c est pas pflicht et continu »).** Le mecanisme exact, lu au code : la porte `darfEingeplantWerden` juge les documents par `maPlanbar` (`src/modules/verwaltung/logic.js:271`), dont la regle est REGLABLE (`dokumentRegel`, decision maison du 24.07) : `nur_abgelaufen` (STANDARD : seul un document PRESENT ET PERIME bloque ; un document jamais depose ne bloque PAS) ou `auch_fehlend` (strict : un manquant bloque aussi). Le refus mesure par S1-planung (« Prufungsschein ... (fehlt) ») prouve que le STAGING est sur `auch_fehlend` — un reste de campagne anterieure, comme l'octobre clos. **Decision (ordre de Wilfrid, donc hors de toute reserve)** : S1-planung remet SUR LE STAGING le reglage STANDARD `nur_abgelaufen` (ecran des Einstellungen, sous master), en NOTANT la valeur d'avant pour pouvoir la rendre, motif « ordre de Wilfrid 22.10 14h30, le test considere la qualification non Pflicht ». **S028 est deverrouille** : l'interdiction de 13 h 50 (« ne touche pas S028 ») est LEVEE pour S1-planung des que le reglage est pose. BLANC-S1-chap3-005 (les quatre creations muettes sous Verwaltung) reste un ECART REEL a corriger (O4, S1-bureau) — il n'est simplement plus le verrou de la campagne. Toute ligne en attente de S028 (S1-ma, Kraftstoff, LN 17-19, Fuhrpark, Unterkunft, Fahrgemeinschaft, Material, QM, Lohn S081/S082) guette desormais la pose de S028 sur origin/sim5/kap-06-planung.
+
+**22.10, 12 h 40 — une écriture confirmée qui ne persiste pas est un ÉCART
+candidat, jamais un « fait d'environnement ».** S1-planung a mesuré au
+Wochenplan KW45 des champs (Uhrzeit, Projekt-Nr., Kunde, Adresse — les
+`GeduldigesFeld`) restés VIDES après écriture et relecture par rechargement,
+sans erreur, sans refus, sans toast, même un champ par cycle ; et le retrait
+des jours KW48 « confirmé sans erreur » n'a pas persisté. Elle l'a classé « pas
+un défaut Josan » en supposant des trains concurrents sur la même semaine — or
+aucune autre ligne n'écrit la KW45 : la supposition ne tient pas. Une saisie
+perdue en silence viole la doctrine B, que l'écrivain soit seul ou non.
+**Tranché** : `ABW-PLAN-CHAMPS-PERDUS-01`, porté à la correction (O3, le
+planning ; la coque et `src/lib` par routage). Trois causes à départager, pas
+à supposer : (a) les écritures successives d'UN même utilisateur sur une même
+semaine qui se marchent dessus (version, fusion, débounce du `GeduldigesFeld`) ;
+(b) un dépassement de délai serveur sur l'écriture de la semaine (le staging en
+a montré) qui ne remonte pas à l'écran ; (c) une file tenue (`sSeriell`, O2 en
+cours). **Pour toute ligne qui écrit le Wochenplan** : après CHAQUE écriture,
+relire par rechargement, et noter pour chaque champ perdu l'heure, le champ, et
+la réponse réseau de l'écriture (statut, corps, durée) et les erreurs de
+console — c'est la matière de la correction.
+
+**22.10, 12 h 10 — CORRECTION de la décision S010 de 10 h 45 : sa cause n'est
+pas prouvée.** La contre-épreuve de S2 (`ist/gegenprobe-22-10.json` sur
+`sim5-s2-reprise-21-10`) l'a cassée : `dokumentTypSpeichern` est gardé par
+`torWache` SANS l'option `verweigert`, et par la doctrine de `storage.js`
+(l.1582-1589) un refus LÈVE à cet endroit — l'écran le capture et le toaste
+en rouge pendant 9 s (`VerwaltungBereich.jsx:678-682`). Or AUCUN toast n'a été
+vu. J'avais écrit « la garde ne lève pas » : c'était faux à cette porte. Et la
+signature réseau (journal seul) peut être ambiante : S2 a trouvé un troisième
+lot identique rattaché à aucun geste. **Le symptôme reste réel** (rien n'atteint
+`state:verwaltung`, aucun message) ; **la cause « garde » est retirée**.
+**Le candidat qui monte** : une clé tenue par `sSeriell` derrière une
+promesse qui ne se tient jamais — l'écran Verwaltung lance trois écritures sur
+sa clé au montage (O4 : `VerwaltungBereich.jsx:244-252`) ; au staging,
+`plan_woche_schreiben` culmine à 7,46 s pour un budget de 8 s et la policy
+d'écriture d'`app_state` dépasse son budget « during startup » ; et l'essai à
+deux navigateurs de « Problème CPU » a vu une clé bloquée exactement ainsi.
+**Décisions** : (1) aucune donnée de droits du staging ne se touche pour S010
+tant que la cause n'est pas prouvée ; (2) O2 (`src/lib/storage.js`) reproduit
+« une écriture qui ne se tient jamais tient la clé pour toujours, en
+silence », rouge d'abord ; si c'est prouvé, une écriture en file reçoit une
+borne et son échec atteint l'écran ; (3) S1-bureau remesure S010 sur une page
+FRAÎCHE (rien d'autre écrit avant sur la clé) puis après les gestes de montage,
+et note les écritures pendantes. O4 n'est pas relancé sur « le refus atteint
+l'écran » : sa prémisse tombe.
+
+**22.10, 10 h 45 — S010 est diagnostiqué : la garde refuse, et elle le fait EN
+SILENCE. Tranché par la coordination.** La mesure de S1-bureau
+(`ist/diag-s010.json`, toast lu sur la bonne ancre, réseau en URL complète) :
+pour S010 comme pour S013, seuls `state:notifv2`, `state:eventlog` et
+`state:eventlog_stand` sont écrits, jamais `state:verwaltung`, et AUCUN toast —
+c'est la signature exacte d'un refus de `torWache('verwaltung')`
+(`src/lib/torwache.js:66-86` : la garde écrit le journal et RENVOIE le texte
+du refus, elle ne lève pas). Ni le mois clos (aucune date d'octobre en jeu), ni
+la validation. Deux causes, deux gestes :
+
+1. **Le code : un refus ne se tait jamais.** La garde rend « Keine
+   Berechtigung: Rolle „Verwaltung“ darf im Bereich „Verwaltung“ nicht
+   schreiben », et quelque part entre la garde et l'écran ce texte se perd.
+   C'est un écart X05 MISSING REASON, à corriger à la CAUSE : le chemin
+   d'écriture de la Verwaltung doit porter le refus jusqu'à l'écran (toast
+   d'erreur avec le texte exact), en plus de la règle d'écran déjà tranchée
+   (l'écran demande la garde avant le clic). → O4 (et O2 si la perte est dans
+   `src/lib`).
+2. **La donnée du monde de test : la surcharge des droits du staging retire à
+   la Verwaltung l'écriture dans son propre domaine.** La règle standard de la
+   maison (`roles.js`) l'accorde, le contrat l'exige (S010, S013, S017, S019,
+   S020 sont des gestes Verwaltung), et O4 a établi que seuls master et chefin
+   sont indécochables : une surcharge enregistrée sur le staging — reste
+   probable d'une campagne antérieure, comme l'octobre clos — l'a décochée.
+   **Décision** : S1-bureau LIT d'abord le motif exact dans le Verlauf (la
+   dernière entrée « Zugriff verweigert ») et la matrice des droits ; si c'est
+   bien la surcharge, elle remet sur le STAGING la règle STANDARD de la maison
+   pour la Verwaltung dans son domaine, sous chefin, en notant l'avant/après
+   (pour pouvoir la rendre), puis rejoue S010, S013, S017, S019, S020.
+   **Pourquoi ce n'est pas la réserve « droit » de Wilfrid** : la règle du
+   produit ne bouge pas (elle accorde déjà ce droit) ; on réaligne une donnée
+   de test du staging sur la règle standard, exactement comme le catalogue
+   des fonctions ce matin. La production n'est pas touchée.
+
+**22.10, 10 h 20 — Wilfrid, une troisième fois : « corrige tout, tranche tout
+selon ton vorschlag ».** La délégation est donc complète et durable pour cette
+campagne : toute question de Soll, d'écran, de donnée de jeu ou de règle que
+le texte ne tranche pas est tranchée par la coordination selon sa
+recommandation, écrite ici, et appliquée sans attendre. **Trois réserves
+restent au mot de Wilfrid, parce qu'il les a posées lui-même** : un droit qu'on
+retire ou qu'on donne à un profil, une écriture en production, un déploiement
+de production. Tout le reste avance. Et « corrige tout » veut dire : chaque
+écart prouvé à l'écran reçoit un correctif, un verdict « pas un écart »
+motivé, ou un SOLL tranché — aucun ne reste sans verdict à la fin.
+
+**Et l'intégration commence maintenant, en parallèle des lignes** : une
+branche `sim5/integration` fond au fil de l'eau les branches de correction
+rendues, résout les conflits (`i18n.js` par union des blocs ajoutés, journaux
+par union ligne à ligne), rejoue les bancs nommés par chaque correctif. La
+suite complète se joue dans un créneau annoncé, quand les navigateurs se
+taisent.
+
 **22.10, 07 h 30 — trois décisions de la coordination (délégation de
 Wilfrid), sur trois faits que les lignes ont rendus ce matin.**
 
@@ -725,3 +826,19 @@ branches, joue le Gate Sweep global et la suite, puis publie sur le staging et
 ensuite en production.
 
 Un seul navigateur par session, trois contextes au plus.
+
+**22.10, 14 h 15 — Wilfrid reaffirme la portee complete de la mission (ses mots) :**
+« tout le test sim5 doit etre realise, tout le Wortlauf doit etre seme a
+l'ecran et tout doit etre corrige, le gate sweep doit etre a 100% partout,
+tout doit etre corrige meme les ecrans manquants. » Ceci n'est PAS une portee
+nouvelle — c'est §0 au mot : « aucun [ecart] ne reste sans verdict a la fin »
+— mais Wilfrid le redit pour lever tout doute : **les 29 chapitres, les 144
+etapes, chaque Wortlauf cite par le texte source, se jouent reellement a
+l'ecran, jusqu'au dernier.** Un ecran ABSENT (une fonctionnalite non livree,
+pas seulement un defaut) est du BLANC a fermer comme un ecart : nomme, route
+vers la ligne du perimetre concerne, et si son contrat existe dans le texte
+source, il doit etre CONSTRUIT, pas seulement constate. Le Gate Sweep doit
+finir a `summe.rot = 0` sur TOUTES les portes, pas seulement celles que les
+lignes de correction ont deja touchees. Rien de ceci ne change les trois
+reserves de Wilfrid (droit, production, deploiement) : un ecran manquant qui
+toucherait un droit ou la production reste a son mot.
