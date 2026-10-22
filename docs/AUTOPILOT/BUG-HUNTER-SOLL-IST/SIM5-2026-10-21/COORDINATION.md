@@ -1306,6 +1306,33 @@ fenetre d'observation production courte et reversible, compteurs sous les
 yeux ; (4) la migration 000500 reste interdite jusqu'a la re-pose du nouveau
 client corrige.
 
+## 22.10, 16 h 50 — ABW-CPU-SIGNAL-FANOUT : la cause EXACTE, a quatre amplificateurs, et son preneur
+
+Mon entree de 16 h 35 se corrige : le defaut est bien DANS le client, mais il
+etait LATENT depuis toujours — l'ancien canal (app_state publie) livrait mal
+(valeurs au-dela de max_record_bytes : payload sans cle, ou rien ; les onglets
+vivaient du releve de 20 s), le signal leger LIVRE enfin chaque ecriture, et
+le defaut s'est reveille. Lu au source par le coordinateur cloud, verifie par
+mes mesures (+42 vraies ecritures/30 s seulement ; le reste etait la relecture
+en eventail) :
+A. une cle inconnue d'ECHTZEIT_ZIELE/LEISE rend {alle:true} -> App.jsx:1807
+   invalide TOUTES les requetes de l'onglet ; or state:eventlog_stand (ecrit a
+   CHAQUE geste journalise) et plan:week:* sont inconnues -> 1 ecriture =
+   N onglets x K requetes ;
+B. les onglets CACHES relisent aussi (planifie/refresh ignorent document.hidden) ;
+C. debounce 180 ms sans gigue ni max : tous les onglets lisent ENSEMBLE ;
+D. l'echo de sa propre ecriture n'est pas garde sur ce chemin.
+**Preneur : le coordinateur cloud, branche cpu/signal-fanout (base cb164e08d),
+rouge d'abord** (banc : M signaux sur K cles dont k regardees -> <= k
+relectures debouncees, 0 relecture d'onglet cache, 0 pour l'echo propre).
+**Doctrine de re-pose** (a la coordination principale et au mot de Wilfrid) :
+correctif vert + suite complete verte, pose de NUIT, 000500 en fast-follow
+immediat et pre-approuve (c'est la fenetre de transition a double publication
+qui multiplie le cout realtime), fenetre d'observation courte et REVERSIBLE,
+compteurs sous les yeux (pg_stat_statements + xact). Le rollback Cloudflare
+sans rebuild est le geste de retour, prouve aujourd'hui en moins de deux
+minutes.
+
 ## 22.10, 16 h 43 — S1-bureau : reconciliation — mon constat de blocage persistant rejoint ABW-CPU-SIGNAL-FANOUT, PAS un nouveau mystère
 
 En fusionnant `sim5/kampagne` pour pousser mon propre constat (Verlauf
