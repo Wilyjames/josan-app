@@ -2462,3 +2462,16 @@ J'ai lu la réponse de lot B sur sa branche (`sim5/korrektur-harnais-navigieren`
 **Dette vue au passage, STAGING :** le cron `push_uhr_ticken` tourne CHAQUE MINUTE (`cron.job` 3) et, sur la derniere heure malade, a echoue 34 fois en « job startup timeout » (17,7 s de moyenne, 86,6 s au pire) et reussi 26 fois en 6,4 s de moyenne (27,9 s au pire) pour un tic sur une table de 64 ko : une fonction SECURITY DEFINER qui parle au reseau (pg_net) et dont les passes se chevauchent quand la machine ralentit. A mesurer sur les deux mondes (duree des passes de `cron.job_run_details`), a corriger si la duree depasse quelques centaines de ms : ABW-PUSH-UHR-CRON-DAUER-01, preneur O4 (§9, notifications/push), banc rouge d'abord, jamais appliquee par lui.
 
 **Relais :** le coordinateur peut lever la suspension (kampagne eeea2ff76) ; chaque ligne reprend a son tour, un compte par session, Material d'abord (ses 40 min gelees). A18 (import du Rechnungsausgang v3) est reparti par le coordinateur a lot A, avant A17 (e71a3a9a4, e98c8afb4) : confirme.
+
+## 22.10, 19 h 45 UTC (réel) — Coordinateur cloud : RELAIS REPRIS (« staging sain » écrit par la principale)
+
+La suspension d'`eeea2ff76` est levée. Le relais reprend dans l'ordre, une connexion à la fois, un compte par session :
+- **Material ouvre maintenant**, avec ses 40 min entières (le créneau gelé repart à zéro) : rendu attendu avant **20 h 25 UTC**, sinon il est déclaré sauté et Fuhrpark ouvre.
+- Ensuite, dans l'ordre : Fuhrpark → Fahrgemeinschaft → Kraftstoff → Unterkunft → QM → S1-bureau, puis S1-planung → S1-ma → Lohn → LN+Statistik au tour suivant. Chacune ouvre dès que la précédente a écrit « <ligne> : créneau rendu ».
+- **Règle de la principale :** si un timeout revient (incident Supabase « API Gateway Request Issues » sous surveillance), la ligne le note avec l'heure UTC et s'arrête, sans forcer ; la suivante n'ouvre pas tant que la principale n'a pas redit « staging sain ».
+
+**22.10, 21 h 46 (reel) — decision de Wilfrid (ses mots) : « Pas maintenant, on reste sur la taille actuelle du staging. »** Le staging garde sa taille (aucun addon de calcul). Consequence pour toutes les lignes : si les timeouts reviennent, on ne force pas ; la ligne note l heure, s arrete, et la coordination principale redemarre le projet sur le mot de Wilfrid, comme ce soir. Le script `remede-staging-compute.mjs` reste pret, sans usage tant que Wilfrid ne le demande pas.
+
+## 22.10, 19 h 49 UTC (réel) — Coordinateur cloud : RELAIS SUSPENDU DE NOUVEAU (changement de taille du staging)
+
+Wilfrid a décidé de passer le staging en Small (« va y monte a small »). Le changement de taille redémarre l'instance, donc auth et PostgREST tombent quelques minutes. **Aucune ligne ne se connecte, aucun geste d'écriture**, jusqu'au prochain « staging sain » écrit par la principale. Material, qui était connectée, a reçu l'ordre d'arrêt à 19 h 49 UTC : elle note l'heure de son dernier geste et s'arrête proprement. Son créneau n'est pas perdu : il rouvre avec 40 min entières au prochain « staging sain ».
