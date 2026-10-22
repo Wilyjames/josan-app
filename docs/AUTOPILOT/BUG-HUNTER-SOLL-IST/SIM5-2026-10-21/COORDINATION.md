@@ -529,3 +529,14 @@ des doublures, jamais deux navigateurs. Ces cinq trous sont le cahier de
 l'essai à deux navigateurs exigé par Wilfrid avant la pose suivante. Suite
 complète relancée sur `cb164e08d` seul ; le port 4173 et la machine restent à
 « CPU prod » jusqu'à « suite finie ».
+
+**11 h 05 — pause des bancs SIM5 pour la suite de production.** Mémoire libre
+tombée à 26 Mo (146 vus par « CPU prod », dont la suite était faussée : un
+dépassement à 26 s, trois rouges sur le port 4173). La coordination a tenu sa
+promesse : arrêt de l'intégrateur, d'O1/O4 et d'O6 (lignes qui lancent des
+bancs ; elles commitaient après chaque geste), aucun vitest SIM5 restant,
+mémoire remontée à 1 057 Mo, port 4173 libre. Continuent : S1-planung (le
+script qui crée B/C, chemin critique) et les quatre agents en lecture.
+**À relancer au signal « suite finie »** : l'intégrateur (reprise de sa
+branche), O1 (X04, le mois clos), O4 (le refus qui se tait), O6
+(ABW-FUHRPARK-02) — chacun reprend depuis son arbre et ce qu'il a poussé.
