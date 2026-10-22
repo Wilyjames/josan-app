@@ -511,7 +511,7 @@ const kvHinweise = (t) => (_kvOffen.has(t) ? ["kv_kopie_misslungen"] : []);
  *  retenue comme base : le geste suivant se comparait à lui-même, concluait
  *  « rien n'a changé » et ne partait pas. Le tag reste donc NOMMÉ. */
 async function tabellenAbgleichen(tag, ausTabellen, ausKv) {
-  if (!ausKv || gleichwertig(ohneStand(ausTabellen), ohneStand(ausKv))) { _kvOffen.delete(tag); return ausTabellen; }
+  if (!ausKv || gleichwertig(ohneStand(ausTabellen), ohneStand(ausKv))) { _kvOffen.delete(tag); return ausTabellen; } if (kvKopieIstAermer(tag, ausTabellen, ausKv)) return ausTabellen; // KASTEN-01 : voir en fin de fichier (la copie KV plus pauvre ne vide pas `_kvOffen` : elle EST la copie qui manque)
   try {
     const neu = await tabellenSchreiben(tag, ausKv); _kvOffen.delete(tag);
     try {
@@ -1077,3 +1077,56 @@ export const planungRepository = mitWache(_planungRepositoryRoh,
   torWache("plan", { ohneWache: ["writeWeek", "writeWeekZusammengefuehrt"] }),
   { nurLesen: ["readWeek", "listWeeks", "offeneKonflikte", "praesenzLesen"] });
 
+
+/** KASTEN-01 · UNE LECTURE N'APPAUVRIT PAS LES TABLES.  23.10.2026
+ *
+ *  Pourquoi cette fonction est appelee depuis `tabellenAbgleichen` (ligne 511)
+ *  et DEFINIE ICI, tout en bas : une quarantaine de lignes de ce fichier sont
+ *  citees par numero dans les documents de la campagne (`planung.js:460`,
+ *  `:530`, `:804`, `:1077`, ...). Inserer quoi que ce soit au milieu les
+ *  deplacerait toutes. La ligne 511 est donc REMPLACEE une pour une, et le
+ *  reste s'ajoute apres la derniere ligne, ou il ne bouscule rien. Une
+ *  declaration `function` est hissee : l'appel plus haut la trouve.
+ *
+ *  LE DEFAUT, MESURE (banc sim5-kasten-01-lesen-schreibt-nicht-aermer) :
+ *  31 blocs dans les tables, 1 dans la copie KV, et `readWeek` rendait 1 —
+ *  trente blocs detruits SUR UNE LECTURE. Un seul bloc de moins suffisait.
+ *
+ *  LA CAUSE N'EST PAS LA REGLE WORTLAUT 532, ELLE EST SON RAISONNEMENT.
+ *  La regle veut qu'un KV ecrit par un autre chemin (page ouverte avant la
+ *  bascule, `scripts/dispo/woche-ersetzen.mjs`) ne se perde pas : si les deux
+ *  divergent, « quelqu'un a donc ecrit le KV sans passer par la table ». Cette
+ *  deduction est FAUSSE dans un cas : quand la copie KV est simplement PLUS
+ *  PAUVRE. `tabellenAbgleichen` n'a ni version ni heure pour les distinguer —
+ *  son propre commentaire le dit (« SANS HORLOGE : l'heure du KV est celle du
+ *  navigateur qui ecrit »). Il lui manquait le seul signe disponible sans
+ *  horloge : le VOLUME.
+ *
+ *  CE QUE CETTE FONCTION NE FAIT PAS. Elle ne compare pas les contenus et ne
+ *  tranche aucun conflit : un KV aussi riche, ou plus riche, GAGNE comme
+ *  avant (clauses ④ et ⑤ du banc). Elle ne refuse que ce qui FAIT PERDRE des
+ *  Kaesten, et jamais sur une ecriture — `writeWeek` n'y passe pas. La regle
+ *  ne devient donc pas un verrou : elle cesse d'etre un couteau.
+ *
+ *  ET ELLE NE SE TAIT PAS. Le refus part au journal de reconciliation, celui
+ *  que `leseSyncFehler` rend — un refus silencieux serait le defaut suivant.
+ *
+ *  Un Kasten est « porte » quand sa forme EMBALLEE differe de celle d'un
+ *  `emptyBlock()` : on reutilise la serialisation de la maison plutot que
+ *  d'inventer une notion de vide, et `ohneStand` retire d'abord les
+ *  estampilles pour qu'une date de derniere modification ne compte pas pour
+ *  du contenu. */
+function getrageneKaesten(w) {
+  const leer = JSON.stringify(packWeek({ blocks: [emptyBlock()] }).blocks[0]);
+  return (((w && w.blocks) || []).filter(Boolean)).filter(
+    (b) => JSON.stringify(packWeek({ blocks: [b] }).blocks[0]) !== leer).length;
+}
+function kvKopieIstAermer(tag, ausTabellen, ausKv) {
+  const nTab = getrageneKaesten(ohneStand(ausTabellen));
+  const nKv = getrageneKaesten(ohneStand(ausKv));
+  if (nKv >= nTab) return false;
+  logSyncFehler(tag, new Error(
+    `KV-Kopie aermer als die Tabellen (${nKv} < ${nTab} getragene Kaesten): `
+    + "eine LESUNG schreibt sie nicht zurueck (KASTEN-01)."));
+  return true;
+}

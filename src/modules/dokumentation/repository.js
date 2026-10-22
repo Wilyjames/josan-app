@@ -1377,7 +1377,7 @@ const _dokumentationRepositoryRoh = {
   async archivMitBelegen({ dok, anlagen = [], akteur = null, drole = null, jetzt = new Date() } = {}) {
     if (!dok || !dok.titel) throw new Error("Kein Dokument für das Archiv");
     const { getFile } = await import("../../lib/files.js");
-    const { zipBauen, dataUrlBytes } = await import("./zip.js");
+    const { zipBauen, dataUrlBytes, VERZEICHNIS_FEHLT_DATEI, verzeichnisFehltBytes } = await import("./zip.js");
     const { pdfBytes } = await import("../../lib/export/pdf.js");
     const gesehen = new Set();
     const dateien = {};
@@ -1408,12 +1408,12 @@ const _dokumentationRepositoryRoh = {
     // objet n'a qu'une clef par nom. Les noms générés ne prennent jamais
     // cette forme aujourd'hui ; c'est une garde, et elle ne coûte rien : le
     // même `gesehen` qui dédoublonne les Belege s'en charge.
-    try { dateien[archivName("Inhaltsverzeichnis.pdf", 0, gesehen)] = await pdfBytes(verzeichnis); } catch (e) { console.warn("[dokumentation] Verzeichnis-PDF", e); }
+    let verzeichnisFehlt = null; try { dateien[archivName("Inhaltsverzeichnis.pdf", 0, gesehen)] = await pdfBytes(verzeichnis); } catch (e) { verzeichnisFehlt = clean(e && e.message) || "unbekannt"; dateien[archivName(VERZEICHNIS_FEHLT_DATEI, 0, gesehen)] = verzeichnisFehltBytes(verzeichnisFehlt, jetzt); console.warn("[dokumentation] Verzeichnis-PDF", e); }   // SIM5 X05 : voir zip.js#verzeichnisFehltBytes
     const { daten, motor } = await zipBauen(dateien, jetzt);
     const name = basis + "_mit-Belegen.zip";
     await spure({ aktion: "dokumentation_mit_belegen", akteur: clean(akteur) || null, rolle: ROLLEN_LABEL[drole] || drole || null,
-      ref: basis, details: { belege: zeilen.length, fehlend, motor, datei: name } });
-    return { daten, name, motor, anzahl: Object.keys(dateien).length, fehlend, verzeichnis };
+      ref: basis, details: { belege: zeilen.length, fehlend, motor, datei: name, verzeichnisFehlt } });
+    return { daten, name, motor, anzahl: Object.keys(dateien).length, fehlend, verzeichnis, verzeichnisFehlt };
   },
 
   // ------------------------------------------------------------
@@ -1428,7 +1428,7 @@ const _dokumentationRepositoryRoh = {
   async postfachArchiv({ art = "baustelle", titel = "", stuecke = [],
     akteur = null, drole = null, jetzt = new Date() } = {}) {
     const { getFile } = await import("../../lib/files.js");
-    const { zipBauen, dataUrlBytes } = await import("./zip.js");
+    const { zipBauen, dataUrlBytes, VERZEICHNIS_FEHLT_DATEI, verzeichnisFehltBytes } = await import("./zip.js");
     const gesehen = new Set();
     const dateien = {};
     const zeilen = [];
@@ -1462,11 +1462,11 @@ const _dokumentationRepositoryRoh = {
       art, titel, stuecke: zeilen,
       erstelltVon: { name: clean(akteur) || "—", rolle: DROLE_LABEL[drole] || drole || "—" },
     });
-    try {
-      const { pdfBytes } = await import("../../lib/export/pdf.js");
-      const roh = await pdfBytes(verzeichnis);
-      if (roh) dateien["000_Inhaltsverzeichnis.pdf"] = roh;
-    } catch (e) { console.warn("[dokumentation] Verzeichnis-PDF", e); }
+    let verzeichnisFehlt = null;   // SIM5 X05 — le `if (roh)` d'ici etait MORT : `pdfBytes` rend
+    try {                          // toujours un Uint8Array (pdf.js:362-365) ou LEVE. La silence
+      const { pdfBytes } = await import("../../lib/export/pdf.js");   // etait dans le catch.
+      dateien["000_Inhaltsverzeichnis.pdf"] = await pdfBytes(verzeichnis);
+    } catch (e) { verzeichnisFehlt = clean(e && e.message) || "unbekannt"; dateien["000_" + VERZEICHNIS_FEHLT_DATEI] = verzeichnisFehltBytes(verzeichnisFehlt, jetzt); console.warn("[dokumentation] Verzeichnis-PDF", e); }
 
     const { daten, motor } = await zipBauen(dateien, jetzt);
     const name = `Josan_Postfach_${art === "fahrzeug" ? "Fahrzeug" : "Baustelle"}_`
@@ -1476,9 +1476,9 @@ const _dokumentationRepositoryRoh = {
       aktion: "postfach_heruntergeladen",
       akteur: clean(akteur) || null, rolle: DROLE_LABEL[drole] || drole || null,
       ref: `${art}|${clean(titel)}`,
-      details: { art, titel: clean(titel), stuecke: zeilen.length, fehlend, motor, datei: name },
+      details: { art, titel: clean(titel), stuecke: zeilen.length, fehlend, motor, datei: name, verzeichnisFehlt },
     });
-    return { daten, name, motor, anzahl: Object.keys(dateien).length, fehlend, verzeichnis };
+    return { daten, name, motor, anzahl: Object.keys(dateien).length, fehlend, verzeichnis, verzeichnisFehlt };
   },
 };
 // 17.09.2026 — domaine `dokumentation`, celui du 11.09 : « CHAQUE Abteilung

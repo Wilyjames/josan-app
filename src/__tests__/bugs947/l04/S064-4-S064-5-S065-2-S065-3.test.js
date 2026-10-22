@@ -37,6 +37,29 @@
 //     DEPLACENT, et `rund2` est l'arrondi de TOUT l'argent de la maison. Le
 //     banc l'epingle a l'identique dans `src/modules/kraftstoff/__tests__/
 //     logic.test.js`, qui calcule ses attentes AVEC `rund2` lui-meme.
+//
+//     ⚠ CE REFUS EST LEVE — 22.10.2026 a 21 h 57, par decision de Wilfrid
+//     (sa regle du 21 h 12 : « la paie est exacte au centime ; toute
+//     difference, meme d'un centime, est un ECART, jamais arrondie dans
+//     l'autre sens »), portee au §0 bis de CONSIGNES-SIM5.md. Preneur O4,
+//     `format.js` ouvert au titre du §9.
+//
+//     ET SON OBJECTION A SA REPONSE, par la mesure. « Elles la DEPLACENT »
+//     etait juste en general, et c'est pourquoi il fallait mesurer plutot que
+//     raisonner : sur les 1 440 720 couples taux x minutes du domaine reel de
+//     la paie (10,00 a 30,00 EUR au centime, 1 a 720 minutes), nettoyer le
+//     bruit binaire avant d'arrondir (`toPrecision(15)`, la technique de
+//     `prozentSatz`) corrige 10 887 montants — tous d'un centime, tous au
+//     detriment du salarie — et n'en deplace AUCUN dans l'autre sens. Le
+//     deplacement redoute demanderait une valeur portant plus de quinze
+//     chiffres significatifs d'intention : un montant n'en a jamais.
+//     Ce que ce refus a fait de juste : il a servi. Il a ete ecrit « pour
+//     qu'une correction future voie du premier coup ce qu'elle casse, et
+//     ou » — et c'est exactement ainsi qu'il a ete trouve, en rougissant
+//     sur le correctif. Le releve de rayon de la decision annonçait DEUX
+//     clauses (n°482 ① et la ⑫ d'O4) ; ce banc en est la TROISIEME, et
+//     personne ne l'avait vue. `kraftstoff/logic.test.js` reste vert sans
+//     retouche, parce qu'il calcule ses attentes AVEC `rund2`.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { euro, parseHM, rund2 } from "../../../lib/format.js";
@@ -71,9 +94,14 @@ describe("BUGS-947 L04 · S064-5 · REFUS — l absence de borne est une bizarre
 });
 
 describe("BUGS-947 L04 · S065-2 · REFUS — `rund2` est l arrondi de tout l argent", () => {
-  it("⑤ le demi-centime exact tombe du mauvais cote, par la representation binaire", () => {
+  it("⑤ le demi-centime exact : la machine le rate toujours, l arrondi ne le suit plus", () => {
+    // LE FAIT NE CHANGE PAS — la machine ne porte pas 1,005, et ne le portera
+    // jamais. C est la seule chose que ce banc mesurait, et elle tient.
     expect(1.005 * 100, "la machine ne porte pas 1,005").toBeLessThan(100.5);
-    expect(rund2(1.005), "et l arrondi suit ce que la machine porte").toBe(1);
+    // CE QUI CHANGE : l arrondi ne suit plus le bruit de la machine, il suit
+    // la regle ECRITE au-dessus de `rund2` (« le demi vers le haut »).
+    // AVANT : 1. APRES : 1,01. Decision de Wilfrid du 22.10 21 h 57 (en-tete).
+    expect(rund2(1.005), "l arrondi suit desormais la regle ecrite").toBe(1.01);
   });
 
   it("⑥ et tout ce que la maison calcule avec lui ne bouge pas", () => {

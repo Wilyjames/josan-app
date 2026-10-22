@@ -1,0 +1,480 @@
+{
+  "quand": "2026-10-22T12:28:34.097Z",
+  "mission": "S1-bureau, nouvelle priorite 22.10 14h30 — semis Urlaub/Krankmeldung pour le train Lohn",
+  "saisie_verwaltung": {
+    "urlaub_m03": {
+      "choix_nom": {
+        "ok": true
+      },
+      "choix_art": {
+        "ok": true
+      },
+      "toast": "Erfasst — wartet auf Entscheidung (GF / Teamleiter)"
+    },
+    "krank_m04": {
+      "choix_nom": {
+        "ok": true
+      },
+      "choix_art": {
+        "ok": true
+      },
+      "toast": "Erfasst — wartet auf Entscheidung (GF / Teamleiter)"
+    },
+    "ecritures": [
+      {
+        "horodatage": "2026-10-22T12:28:43.446Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:43.634Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:43.636Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:43.678Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:43.777Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:43.791Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:43.902Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:43.919Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:43.992Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:44.150Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:44.628Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:45.062Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:46.110Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:46.194Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:46.272Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:46.439Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:46.753Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:46.936Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:47.747Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:47.928Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:48.199Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:48.253Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:48.972Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:49.024Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:49.287Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:49.585Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:49.783Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:50.048Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:50.287Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:50.437Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:50.661Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:51.309Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:51.520Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      }
+    ]
+  },
+  "decision_chefin": {
+    "urlaub_m03_ligne_trouvee": true,
+    "urlaub_m03_toast": "Antrag genehmigt",
+    "krank_m04_ligne_trouvee": true,
+    "krank_m04_toast": "Antrag genehmigt",
+    "urlaub_m03_statut_apres_reload": "🏖\nCem Muster · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Verwaltung · SIM5 chapitre 8 (semis Lohn) — Urlaub accordé selon fixture INC-B-LEAVE\n22.10.2026 · 2026-11-10 → 2026-11-10\nGENEHMIGT\n→ ablehnen\n→ stornieren\n→ offen",
+    "krank_m04_statut_apres_reload": "🤒\nDaria Muster · Krankmeldung (AU)\ntelefonisch gemeldet — erfasst von Verwaltung · SIM5 chapitre 9 (semis Lohn) — Krankmeldung selon fixture INC-B-SICK\n22.10.2026 · 2026-11-11 → 2026-11-11\nGENEHMIGT\n→ ablehnen\n→ stornieren\n→ offen",
+    "ecritures": [
+      {
+        "horodatage": "2026-10-22T12:28:58.409Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:58.838Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:59.032Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:59.085Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:59.143Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:59.268Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:59.268Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:59.268Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:59.305Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:59.460Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:59.531Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:59.778Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:28:59.872Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:00.227Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:00.354Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:00.674Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:00.680Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:00.979Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:01.215Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:03.586Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:03.604Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:03.621Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:03.638Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:03.788Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:03.818Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:03.835Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:03.845Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:03.902Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:03.931Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:03.934Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:06.507Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:07.355Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:07.355Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:07.360Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:07.361Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:07.361Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:07.361Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:07.668Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:07.671Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/glocke_senden",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:08.059Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-22T12:29:08.060Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_lesen",
+        "statut": 200
+      }
+    ]
+  }
+}

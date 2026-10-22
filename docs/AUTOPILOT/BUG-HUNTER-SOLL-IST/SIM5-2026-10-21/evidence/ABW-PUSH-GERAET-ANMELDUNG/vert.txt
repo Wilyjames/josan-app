@@ -1,0 +1,19 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ✓ src/__tests__/sim5-abw-push-geraet-anmeldung-pglite.test.js > ABW-PUSH-GERAET-ANMELDUNG-01 · l'essai part à l'instant > ① l'exemption de sonde existait déjà dans la maison — trois gardes qu'elle saute 4ms
+ ✓ src/__tests__/sim5-abw-push-geraet-anmeldung-pglite.test.js > ABW-PUSH-GERAET-ANMELDUNG-01 · l'essai part à l'instant > ② l'essai SORT dans le même appel — et il le dit 24ms
+ ✓ src/__tests__/sim5-abw-push-geraet-anmeldung-pglite.test.js > ABW-PUSH-GERAET-ANMELDUNG-01 · l'essai part à l'instant > ③ la ligne de l'essai est bien là, et elle ne vise QUE cet appareil 2ms
+ ✓ src/__tests__/sim5-abw-push-geraet-anmeldung-pglite.test.js > ABW-PUSH-GERAET-ANMELDUNG-01 · l'essai part à l'instant > ④ la cadence tient : un essai par minute, donc ce chemin ne martèle pas 3ms
+ ✓ src/__tests__/sim5-abw-push-geraet-anmeldung-pglite.test.js > ABW-PUSH-GERAET-ANMELDUNG-01 · l'essai part à l'instant > ⑤ sans appareil, l'essai est refusé par son nom — et rien ne sort 3ms
+ ✓ src/__tests__/sim5-abw-push-geraet-anmeldung-pglite.test.js > ABW-PUSH-GERAET-ANMELDUNG-01 · l'essai part à l'instant > ⑥ si le tic ÉCHOUE, la ligne SURVIT et le motif est rendu 7ms
+ ✓ src/__tests__/sim5-abw-push-geraet-anmeldung-pglite.test.js > ABW-PUSH-GERAET-ANMELDUNG-01 · ce qui était déjà tenu, et que je ne compte pas pour un défaut > ⑦ l'inscription nomme ses cinq issues, et le geste explicite consent 2ms
+ ✓ src/__tests__/sim5-abw-push-geraet-anmeldung-pglite.test.js > ABW-PUSH-GERAET-ANMELDUNG-01 · ce qui était déjà tenu, et que je ne compte pas pour un défaut > ⑧ un appareil muet est marqué sans bloquer les autres — déjà tenu par le Worker 0ms
+ ✓ src/__tests__/sim5-abw-push-geraet-anmeldung-pglite.test.js > ABW-PUSH-GERAET-ANMELDUNG-01 · ce qui était déjà tenu, et que je ne compte pas pour un défaut > ⑨ l'écran dit déjà ses huit phrases dans les CINQ langues 2ms
+ ✓ src/__tests__/sim5-abw-push-geraet-anmeldung-pglite.test.js > ABW-PUSH-GERAET-ANMELDUNG-01 · ce qui était déjà tenu, et que je ne compte pas pour un défaut > ⑩ mais le GESTE pour lever un blocage n'existe que pour la caméra et le micro 1ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  00:04:06
+   Duration  10.27s (transform 3.17s, setup 3.55s, import 48ms, tests 6.46s, environment 0ms)
+

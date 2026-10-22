@@ -1,0 +1,20 @@
+# ABW-NOTIF-FZ-TUEV-DOPPELT-01 — VERT (migration ecrite + notify aligne)
+# 2026-10-22T22:23:00Z · npx vitest run src/__tests__/sim5-abw-notif-fz-tuev-doppelt-pglite.test.js --maxWorkers=1
+
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ✓ src/__tests__/sim5-abw-notif-fz-tuev-doppelt-pglite.test.js > ABW-NOTIF-FZ-TUEV-DOPPELT-01 · ce que la maison fait DÉJÀ bien > ① un avis qui PORTE son identifiant ne se dédouble pas — dix émissions, une ligne 14ms
+ ✓ src/__tests__/sim5-abw-notif-fz-tuev-doppelt-pglite.test.js > ABW-NOTIF-FZ-TUEV-DOPPELT-01 · ce que la maison fait DÉJÀ bien > ⑤ l'id d'un rappel TÜV vaut ~82 caractères — ce rail ne mord pas encore sur lui 1ms
+ ✓ src/__tests__/sim5-abw-notif-fz-tuev-doppelt-pglite.test.js > ABW-NOTIF-FZ-TUEV-DOPPELT-01 · un avis SANS identifiant > ② dix émissions identiques n'écrivent plus qu'UNE ligne 12ms
+ ✓ src/__tests__/sim5-abw-notif-fz-tuev-doppelt-pglite.test.js > ABW-NOTIF-FZ-TUEV-DOPPELT-01 · un avis SANS identifiant > ③ mais un avis déjà LU, ou RETIRÉ, peut revenir — l'idempotence n'est pas un bâillon 7ms
+ ✓ src/__tests__/sim5-abw-notif-fz-tuev-doppelt-pglite.test.js > ABW-NOTIF-FZ-TUEV-DOPPELT-01 · une seule règle de longueur pour une seule clef > ④ les deux anciennes coupes donnaient deux lignes pour une seule cloche 6ms
+ ✓ src/__tests__/sim5-abw-notif-fz-tuev-doppelt-pglite.test.js > ABW-NOTIF-FZ-TUEV-DOPPELT-01 · une seule règle de longueur pour une seule clef > ④bis et le serveur coupe lui-même, pour qu'un appelant oublieux ne dédouble pas 4ms
+ ✓ src/__tests__/sim5-abw-notif-fz-tuev-doppelt-pglite.test.js > ABW-NOTIF-FZ-TUEV-DOPPELT-01 · une seule règle de longueur pour une seule clef > ⑤bis les deux fichiers portent désormais la MÊME limite, et un garde le dit 1ms
+ ✓ src/__tests__/sim5-abw-notif-fz-tuev-doppelt-pglite.test.js > ABW-NOTIF-FZ-TUEV-DOPPELT-01 · ce que ce lot ne répare pas > ⑥ `glocke_senden` invente encore une clef fraîche quand l'id manque (BLANC-O4-NOTIF-01) 0ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  00:23:01
+   Duration  9.11s (transform 2.98s, setup 3.33s, import 56ms, tests 5.54s, environment 0ms)
+

@@ -13786,6 +13786,7 @@ export default {
     "Bezahlte Abwesenheiten (ohne Baustelle)": "Absences payées (sans chantier)",
     "Mindestlohn-Aufstockung (ohne Baustelle)": "Complément de salaire minimum (sans chantier)",
     "Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge.": "Payé, mais rattaché à aucun chantier — dans le total de l'entreprise, dans aucune marge de chantier.",
+    "Archiv unvollständig — Inhaltsverzeichnis fehlt": "Archive incomplète — le sommaire est manquant",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27552,6 +27553,7 @@ export default {
     "Bezahlte Abwesenheiten (ohne Baustelle)": "Paid absences (no site)",
     "Mindestlohn-Aufstockung (ohne Baustelle)": "Minimum-wage top-up (no site)",
     "Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge.": "Paid, but assigned to no site — in the company total, in no site margin.",
+    "Archiv unvollständig — Inhaltsverzeichnis fehlt": "Archive incomplete — table of contents missing",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41318,6 +41320,7 @@ export default {
     "Bezahlte Abwesenheiten (ohne Baustelle)": "Ücretli devamsızlıklar (şantiye yok)",
     "Mindestlohn-Aufstockung (ohne Baustelle)": "Asgari ücret tamamlaması (şantiye yok)",
     "Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge.": "Ödendi, ancak hiçbir şantiyeye atanmadı — şirket toplamında, hiçbir şantiye marjında değil.",
+    "Archiv unvollständig — Inhaltsverzeichnis fehlt": "Arşiv eksik — içindekiler tablosu yok",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55090,6 +55093,7 @@ export default {
     "Bezahlte Abwesenheiten (ohne Baustelle)": "Płatne nieobecności (bez budowy)",
     "Mindestlohn-Aufstockung (ohne Baustelle)": "Dopłata do wynagrodzenia minimalnego (bez budowy)",
     "Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge.": "Zapłacone, ale nieprzypisane do żadnej budowy — w sumie firmy, w żadnej marży budowy.",
+    "Archiv unvollständig — Inhaltsverzeichnis fehlt": "Archiwum niekompletne — brak spisu treści",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -68857,5 +68861,6 @@ export default {
     "Bezahlte Abwesenheiten (ohne Baustelle)": "Absențe plătite (fără șantier)",
     "Mindestlohn-Aufstockung (ohne Baustelle)": "Completare la salariul minim (fără șantier)",
     "Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge.": "Plătit, dar nealocat niciunui șantier — în totalul companiei, în nicio marjă de șantier.",
+    "Archiv unvollständig — Inhaltsverzeichnis fehlt": "Arhivă incompletă — lipsește cuprinsul",
   }
 };

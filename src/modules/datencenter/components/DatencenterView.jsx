@@ -17,7 +17,7 @@ import { getFile, downloadDataUrl } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
 import { BAUSTELLE_DELETE_AUDIT_KEY } from "../../../lib/baustelleCascade.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
-import { useDatencenter } from "../hooks.js";
+import { useDatencenter } from "../hooks.js"; import { werWort } from "../hausWorte.js";
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre écrans, sans JSX.
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { dateienRepository } from "../../dateien/repository.js";
@@ -775,7 +775,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                     <td data-l={tt("Datum")}>{p.ts ? new Date(p.ts).toLocaleString(activeLocale(),
                       { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—"}</td>
                     <td className="b" data-l={tt("Baustelle(n)")}>{(p.baustellen && p.baustellen.length ? p.baustellen : [p.baustelle]).filter(Boolean).join(", ") || "—"}</td>
-                    <td data-l={tt("Wer")}>{p.wer || "—"}</td>
+                    <td data-l={tt("Wer")}>{werWort(p.wer)}</td>
                     <td data-l={tt("Grund")}>{p.grund || "—"}</td>
                     <td className="r tnum" data-l={tt("Kästen")}>{p.kaesten ?? "—"}</td>
                     <td className="r tnum" data-l={tt("Bereiche")}>{p.bereiche ?? "—"}</td>
@@ -884,14 +884,14 @@ export { KATEGORIEN };
 //  `DROLE_LABEL` pour les profils, `istAutoName` (logic.js) pour les noms
 //  que le centre pose. Tout le reste sort tel qu'il est entre.
 // ============================================================
-const ROLLEN_WORTE = new Set(Object.values(DROLE_LABEL).map((l) => String(l).trim()));
-
-/** Le « Von » d'une piece : le mot d'un profil se traduit, un nom non. */
-function werWort(v) {
-  const s = String(v == null ? "" : v).trim();
-  if (!s) return "—";
-  return ROLLEN_WORTE.has(s) ? tt(s) : s;
-}
+//  SIM5 · ABW-X16-LANG-01/04/07/10/13 (22.10.2026, O4) — CETTE LOI A DEMENAGE
+//  dans `../hausWorte.js`, sans un mot de change (`werWort`, `ROLLEN_WORTE`).
+//  Elle etait juste, et elle n'etait appelee qu'ICI : trois autres ecrans
+//  d'O4 peignaient le meme genre de valeur a cru, et un profil y restait en
+//  allemand pour cinq sixiemes de la maison. Partagee, un profil ajoute
+//  demain se traduit PARTOUT ou nulle part — deux copies de la meme loi en
+//  auraient fait une de trop. `dokName` reste ici : elle juge un nom que le
+//  CENTRE pose (`istAutoName`, logic.js), ce qui est propre a cet ecran.
 
 /** Le nom d'une piece : celui du fichier sort tel quel, celui que le centre
  *  a pose faute de fichier nomme est un mot de la maison. */

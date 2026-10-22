@@ -185,7 +185,17 @@ Deno.serve(async (req) => {
         p_titel: titel,
         p_text: clean(b?.text).slice(0, 600) || null,
         p_ziel: b?.ziel && typeof b.ziel === "object" ? b.ziel : null,
-        p_quelle_id: clean(b?.id).slice(0, 120) || null,
+        // ABW-NOTIF-FZ-TUEV-DOPPELT-01 — 120 ETAIT UNE SECONDE REGLE POUR LA
+        // MEME CLEF. `glocke_senden` coupe `quelle_id` a 160
+        // (20261010110000, l.168) ; ici on coupait a 120. Un avis dont l id
+        // depasse 120 recevait donc DEUX clefs differentes selon le chemin,
+        // et le `on conflict (empfaenger_id, quelle_id)` ne pouvait plus
+        // apparier : la MEME cloche s ecrivait deux fois. Les deux limites
+        // sont desormais la meme, et la migration
+        // 20261023000000 pose la meme coupe cote serveur pour que la regle
+        // vive a un seul endroit meme si un appelant oublie de couper.
+        // CODE ECRIT, JAMAIS DEPLOYE.
+        p_quelle_id: clean(b?.id).slice(0, 160) || null,
         p_absender: absender.id,
       });
       if (!error) n++;
