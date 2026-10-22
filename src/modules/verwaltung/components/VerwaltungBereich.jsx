@@ -19,7 +19,7 @@ import { clean, euro, prozent } from "../../../lib/format.js";
 import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
 import { sGet, ausstehendeSchreibungen } from "../../../lib/storage.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
-import { useVerwaltung } from "../hooks.js"; import { medizinischZugriffMeldung } from "../meldungen.js";
+import { useVerwaltung } from "../hooks.js"; import { medizinischZugriffMeldung } from "../meldungen.js"; import { werWort } from "../../datencenter/hausWorte.js";
 // 04.09.2026, ronde 7 — le bouton de retour (motif obligatoire) et la liste
 // des rôles qui l'obtiennent, LUE à côté de la porte qu'elle garde plutôt que
 // recopiée ici (modèle `EINSATZ_FREIGABE_ROLLEN` de la ronde 6).
@@ -2674,7 +2674,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                   <tr key={z.id}>
                     <td data-lbl={tt("Zeitpunkt")}>{new Date(z.ts).toLocaleString(activeLocale())}</td>
                     <td data-lbl={tt("Mitarbeiter")}>{medById.get(z.mitarbeiterId) || (z.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))}</td>
-                    <td data-lbl={tt("Zugriff durch")}>{z.akteur}</td>
+                    <td data-lbl={tt("Zugriff durch")}>{werWort(z.akteur)}</td>
                   </tr>
                 ))}
               </tbody>

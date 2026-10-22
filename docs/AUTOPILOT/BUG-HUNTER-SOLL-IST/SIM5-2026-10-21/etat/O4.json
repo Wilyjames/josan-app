@@ -4,7 +4,7 @@
   "role": "correction — paie et administration (Opus 5, CLOUD)",
   "branche": "sim5/korrektur-o4",
   "base": "origin/sim5/kampagne, fondue au depart de ce tour (merge 'ort', sans conflit)",
-  "maj": "2026-10-22 (soir) — BLANC-O4-X05-04 code et vert, sur decision ecrite en §0 bis",
+  "maj": "2026-10-22 (soir) — ABW-X16-LANG l.8 corrige, l.10 verifie deja clos",
   "tz": "Europe/Berlin",
   "statut": "X05-MISSING-REASON rendu en TROIS passes, toutes vertes et poussees. (1) matin : verdict PAS D ECART sur le chemin du refus, prouve par banc sur cinq portes, plus la regle d ecran sur les quatre sections des gestes mesures. (2) apres-midi : les trois sections sœurs — le domaine verwaltung est couvert en entier, ses SEPT portes demandent la garde. (3) apres-midi : les domaines lohn et dateien, ou le verdict a CHANGE le lot — trois ecrans etaient DEJA CONFORMES et n ont pas ete touches, et trois trous reels ont ete corriges. abwesenheit est a O3 : ROUTE avec la recette, pas touche. 3140 tests verts sur les trois modules, Gate Sweep 0 rouge et compte identique aux trois releves precedents. Aucun droit modifie.",
   "lots_rendus": [
@@ -156,6 +156,34 @@
       "aucun_droit_touche": true,
       "fix": "fix/X05-DOSSIER-OHNE-INVENTAR.md",
       "evidence": "evidence/X05-DOSSIER-OHNE-INVENTAR/fix/{rouge,vert}.txt"
+    },
+    {
+      "lot": "ABW-X16-LANG-01/04/07/10/13 — un mot de la maison se traduit, un nom de personne non",
+      "routage": "ROUTAGE.jsonl l.8, d O6",
+      "fichiers": {
+        "neufs": [
+          "src/modules/datencenter/hausWorte.js",
+          "src/modules/datencenter/__tests__/sim5-x16-lang-ein-hauswort-wird-uebersetzt.test.jsx"
+        ],
+        "ligne_pour_ligne": [
+          "datencenter/components/DatencenterView.jsx — 10 pour 10, 902 -> 902",
+          "verwaltung/components/VerwaltungBereich.jsx — 2 pour 2, 3114 -> 3114",
+          "lohn/components/BueroTab.jsx — 2 pour 2, 1021 -> 1021",
+          "dateien/components/DokumentAnsicht.jsx — 2 pour 2, 1810 -> 1810"
+        ],
+        "note": "les quatre ecrans sont references par ligne par les recettes scripts/v10/lauf4 : chaque hunk est @@ -N +N @@ et chaque import est replie sur une ligne existante, jamais insere."
+      },
+      "vert": {
+        "banc": "6 / 6",
+        "voisins": "datencenter 33/365, verwaltung 79/1004, lohn 161/1751, dateien 32/395 — soit 305 fichiers / 3515 clauses",
+        "i18n": "coverage + doublons 15/15",
+        "eslint": "propre sur les 6 fichiers touches",
+        "gate_sweep": "673 / 4206 / 0 / 3197 / 69 — identique a toute la campagne"
+      },
+      "bruit_rendu": "k3-datencenter-messung.json reecrit par le passage des bancs : hors perimetre, RENDU tel qu il etait.",
+      "aucun_droit_touche": true,
+      "fix": "fix/X16-LANG-HAUSWORT.md",
+      "evidence": "evidence/X16-LANG-HAUSWORT/fix/{rouge,vert}.txt"
     }
   ],
   "x05_missing_reason": {
@@ -277,7 +305,7 @@
     "jamais la suite complete : bancs cibles, --maxWorkers=1, un lancement a la fois",
     "commit et push apres chaque geste utile : le rouge a ete pousse AVANT que le correctif existe"
   ],
-  "prochaine_action_exacte": "RIEN n est en cours. Cinq lots rendus, verts et pousses. BLANC-O4-X05-04 est ferme. Deux blancs restent ouverts et aucun n est un ecart a corriger sans arbitrage : BLANC-O4-X05-03 (exiger des portes du register qu elles rendent toujours un objet — loi neuve) et BLANC-O4-X05-05 (deux citations perimees dans scripts/v10, hors de mon perimetre). A SIGNALER A LA COORDINATION : l entree §0 bis du 22.10 sur BLANC-O4-X05-04 enonce une reachability FAUSSE, reprise de mon propre inventaire errone — le fix la corrige, l entree des consignes reste a rectifier par qui la tient.",
+  "prochaine_action_exacte": "Les six routages « vers O4 » sont tries et les DEUX qui etaient a moi sont soldes : l.8 corrige, l.10 verifie deja clos et verrouille par une clause. Reste a FAIRE, et ce n est pas du code : router a O1 les trois ecarts de mise en page (l.17, l.20, l.22) apres avoir verifie qu aucun gabarit de mon JSX n y contribue — « recouvrir une regle n est pas la corriger ». l.49 ne se corrige pas par decision ecrite. Trois blancs restent ouverts : BLANC-O4-X05-03, BLANC-O4-X05-05, et la rectification de l entree §0 bis du 22.10 sur BLANC-O4-X05-04 (reachability fausse, reprise de mon propre inventaire errone).",
   "blancs_fermes_par_ce_lot": [
     {
       "id": "BLANC-O4-X05-01",
@@ -317,6 +345,82 @@
       ],
       "ce_que_j_ai_quand_meme_fait": "Le travail qui ne demande aucun arbitrage : corriger mon propre inventaire (la cause et le second site), et chercher les conventions pour que la decision soit moins chere a prendre. La question est maintenant plus NETTE — « que dire quand la fabrication de l index a LEVE » — mais elle reste entiere.",
       "ce_qu_il_faut_de_wilfrid": "un mot sur la forme : une note dans le zip, un toast, les deux, ou rien. Avec ce mot, le correctif est court et le rouge est deja dessine (index qui leve -> le zip porte la note ET l ecran le dit)."
+    },
+    {
+      "quand": "2026-10-22, 17h22",
+      "de": "la session coordinatrice cloud (session_01CDZeM7WKAVjr3981bFWJjz)",
+      "demandait": "une revue adverse de son correctif BESTAETIGUNG-RES-MUET (sim5-koordinateur 92681184a), PUIS un banc rouge et un correctif dans src/modules/bestaetigung sur ma branche, « OK au titre de §9, O3 inactive ».",
+      "decision": "LA REVUE EST FAITE ET RENDUE. LE CODAGE DANS bestaetigung : NON. Aucun fichier de ce module touche.",
+      "pourquoi": [
+        "« OK au titre de §9 » est un CONTRESENS : §9 ordonne de ROUTER une cause hors perimetre, pas de la corriger sur place — la phrase qui precede le tableau des perimetres le dit mot pour mot.",
+        "Verifie a la source, et pas suppose : AUCUNE decision ecrite n etend mon perimetre (rien en §0 bis sur la tete de sim5/kampagne), et PERIMETRES-SIM5.md y donne toujours bestaetigung a O3 sous l en-tete « ses fichiers, et aucun autre ». C est la difference exacte avec BLANC-O4-X05-04, que j ai code : celui-la etait ECRIT.",
+        "« O3 inactive » n est pas a moi d evaluer, et ne figure nulle part.",
+        "La REVUE, elle, ne demandait aucune permission : lire n est pas ecrire. Et un banc dans src/modules/bestaetigung/__tests__ reste un fichier de ce module."
+      ],
+      "ce_que_j_ai_rendu": "fix/REVUE-ADVERSE-BESTAETIGUNG-RES-MUET.md — six reserves, chaque ligne citee verifiee a la source (une citation fausse de mon premier jet, :403, corrigee en :402). Routee dans ROUTAGE.jsonl l.54.",
+      "le_constat_qui_compte": "LE CORRECTIF INTRODUIT UN FAUX TOAST D ERREUR. UnbestaetigtBoard.jsx:398 s allume sur un geste qui A PORTE : erfassen est idempotent et rend le range tel quel quel que soit son `st` (repository.js:632, :646) ; validieren exige `st === \"offen\"` et rend null sinon (:768) ; OFFENE_RUFE.delete est a :400, dans le try, donc une exception apres un validieren reussi laisse SURVIVRE la clef d envoi. Le rejeu reutilise le meme clientRequestId, recupere un retour deja « validiert », et l ecran affiche en ROUGE « es wurde nichts übernommen » alors que tout a ete repris. Recommandation : NE PAS INTEGRER TEL QUEL — un faux rouge sur un geste qui a porte coute plus qu un silence, parce qu il fait REFAIRE.",
+      "les_cinq_autres": [
+        "② :391 ferme le panneau et EFFACE le motif tape AVANT de savoir si le geste a porte, puis le else accuse. Pre-existant, AGGRAVE par le correctif. C est la loi meme de mon lot : le formulaire ne pretend rien.",
+        "③ les trois catch (:402, :441, :509) font toast(e.message, \"err\") SANS tt() : une exception n est pas muette, mais elle est « muette pour cinq sixiemes de la maison » — la formule est de la maison, DatencenterView.jsx:345.",
+        "④ res.angewendet.length non garde (:396, :437) alors que res.uebersprungen l est juste au-dessus : TypeError sur le chemin du SUCCES, et declencheur de ①.",
+        "⑤ CANDIDAT CONFIRME VIVANT — repository.js:516 ecrit durablement (sSet CONF2_KEY) et rend 0 SANS spure ; la trace n est appelee qu a :518, sur l autre branche. Defaut exact de la decision n°158. Le choix de garder la clef pour un decalage a vide est bon ; ce qui manque est SA TRACE.",
+        "⑥ refresh() non attendu (hooks.js:89, :103) sur LES DEUX branches. Je maintiens ma ponderation, et je precise le mecanisme que je n avais pas nomme : ub.refresh() (:401, :440, :508) n est pas attendu ET le finally { setBusy(false) } suit — le bouton se rouvre AVANT que la donnee soit fraiche. L await se justifie non pour le repeint, qui vient seul, mais pour que setBusy(false) ne mente pas."
+      ]
     }
-  ]
+  ],
+  "routages_vers_O4": {
+    "releve_le": "2026-10-22, sur ma branche ET sur origin/sim5/kampagne — les deux portent les MEMES six entrees, aucune de plus.",
+    "entrees": [
+      {
+        "ligne": 8,
+        "abw": "ABW-X16-LANG-01/04/07/10/13",
+        "de": "O6",
+        "verdict": "CORRIGE — voir le sha du commit de ce lot",
+        "detail": "Libelles de profil peints sans passer par le traducteur. La maison a DEJA la bonne forme, dans le fichier meme : `werWort` (DatencenterView.jsx:889-894) ne traduit que ce qui EST un mot de la maison, et son commentaire (:880-886) explique le dilemme — un `tt` sur toute la valeur traduirait un fichier nomme « Rechnung » et une personne qui s appellerait comme un profil. Mais elle n est appelee QU UNE FOIS (:640). BALAYAGE DE MES SIX MODULES : quatre champs d acteur peints BRUT — datencenter/components/DatencenterView.jsx:778 (colonne « Wer » du LOESCH-PROTOKOLL), verwaltung/components/VerwaltungBereich.jsx:2677 (« Zugriff durch » du journal medizinisch, dont l acteur par defaut est le mot de maison « Verwaltung », repository.js:1737), lohn/components/BueroTab.jsx:675 (« Erfasst von ») et dateien/components/DokumentAnsicht.jsx:1755. Les trois libelles mesures sont bien AU dictionnaire (Lohnbuchhaltung 5/5, Einsatzleitung 5/5, LN-Management 2 en i18n.js et 5 en auto) : la cause est donc bien l appel manquant, pas la table — exactement ce que le routeur disait.",
+        "correctif": "La loi existait et n etait appelee QU UNE FOIS. Elle demenage dans src/modules/datencenter/hausWorte.js (neuf), SANS UN MOT DE CHANGE, et les quatre ecrans l appellent : DatencenterView.jsx:778, VerwaltungBereich.jsx:2677, BueroTab.jsx:675, DokumentAnsicht.jsx:1755. Je ne l ai pas RECOPIEE — deux copies de la meme loi en auraient fait une de trop : un profil ajoute demain doit se traduire partout ou nulle part (le defaut que j avais deja refuse de creer dans lohn, decisions n°392 et R05/A1). dokName reste dans DatencenterView : elle juge un nom que le CENTRE pose, ce qui est propre a cet ecran. AUCUNE CLEF ajoutee au dictionnaire : les mots y etaient, donc le pret du dictionnaire ne m a pas servi et je n ai touche ni i18n.js ni i18n.auto.js.",
+        "rouge": "N a PAS lu la source : eprouve par LANGUE (setActiveLang i18n.js:3414, ttFor :3356) et MONTE un ecran. La loi a ete posee dans son fichier partage AVANT le rouge, mot pour mot, pour que le rouge dise ce qui manquait vraiment : ① ② ③ passent (la loi est juste, elle couvre TOUS les profils de DROLE_LABEL dans les cinq langues et epargne un nom de personne comme un fichier nomme « Rechnung ») ; ④ ⑤ tombent (le journal DSGVO monte en francais peint « Verwaltung » a cru). Confirmation MESUREE du routage d O6."
+      },
+      {
+        "ligne": 10,
+        "abw": "ABW-X16-LANG-02/05/08/11/14",
+        "de": "O6",
+        "verdict": "DEJA CLOS — verifie par COMPORTEMENT, et desormais VERROUILLE par une clause",
+        "detail": "Le routage disait que ces deux libelles n avaient « aucune entree au dictionnaire ». CE N EST PLUS VRAI : ttFor rend les cinq langues pour les deux (« Anhang Anfrage » -> « Pièce jointe à la demande », « Tout ce qui a été fait durant cette période… », etc.). Verifie en APPELANT le traducteur, pas en comptant des lignes. Et pour le second (DokumentationBereich.jsx:268) il n y avait RIEN a corriger dans l ecran : `Sec`, local a ce fichier (:46-53), applique deja tt(sub) a son sous-titre — le libelle n etait pas peint a cru, seul le dictionnaire manquait. La clause ⑥ du banc existe pour qu un retrait au dictionnaire ne rouvre pas l ecart en silence."
+      },
+      {
+        "ligne": 17,
+        "abw": "ABW-X16-LANG-16/17",
+        "de": "O6",
+        "verdict": "A ROUTER A O1 — la cause est dans la feuille, pas chez moi",
+        "detail": "Deux actions de tableau qui DISPARAISSENT a 375 px (selecteurs CSS, pas de ligne de code). PERIMETRES-SIM5.md:103 : « src/styles.js : a O1 — attribue le 21.10 a 21 h 20 ». Je verifierai si un gabarit de MON JSX y contribue avant de router : « recouvrir une regle n est pas la corriger » (meme page)."
+      },
+      {
+        "ligne": 20,
+        "abw": "ABW-X16-LANG-18/20/22/24",
+        "de": "O6",
+        "verdict": "A ROUTER A O1 — meme raison",
+        "detail": "Textes qui sortent de leur cadre ou sont coupes (en-tetes, cellules, boutons, summary, span) sur dokumentation, quartal et datencenter. Mise en page : la feuille est a O1."
+      },
+      {
+        "ligne": 22,
+        "abw": "ABW-X16-LANG-19/23",
+        "de": "O6",
+        "verdict": "A ROUTER A O1 — meme raison",
+        "detail": "Libelle coupe dans la barre d outils du Baustellen-Postfach, six langues, 375 px. Le composant est a moi (src/modules/dateien) mais la troncature est une regle de la feuille."
+      },
+      {
+        "ligne": 49,
+        "abw": "ABW-FUHRPARK-02",
+        "de": "O6",
+        "verdict": "NE SE CORRIGE PAS — decision ECRITE, et le routeur le dit lui-meme",
+        "detail": "CONSIGNES §0 bis, 22.10 14h45 point 7 : « Les vingt fonds de volet « a l idiome » (O6) et le foyer unique du gardien : ce sont des CANDIDATS lus au code, aucun ecran ne les a montres. Ordre du jour (§0) : ILS NE SE CORRIGENT PAS […] Un seul passe en ecart s il est VU a l ecran […] Seul ABW-FUHRPARK-02, prouve, est corrige (0c0729ded). » Le prouve est donc deja corrige, chez O6. Les CINQ instances routees chez moi (DokumentPruefDialog.jsx:113, DatencenterView.jsx:792 et :834, DokumentWaehler.jsx:65, BaustellenPostfach.jsx:1592) sont des candidats de famille — le routage lui-meme l ecrit : « ⚠ Aucun ecran ne l a montre sur ces cinq : candidat de famille, pas ecart prouve. » Les corriger irait CONTRE une decision ecrite. Ils restent dans STATIC-CANDIDATES-O6.md et passeront en ecart si une ligne de mesure les VOIT."
+      }
+    ],
+    "resume": {
+      "corrige_par_ce_lot": 1,
+      "deja_clos_verifie": 1,
+      "a_router_a_O1": 3,
+      "ne_se_corrige_pas_par_decision_ecrite": 1
+    }
+  }
 }
