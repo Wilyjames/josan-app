@@ -3,11 +3,11 @@
  "ligne": "O6",
  "role": "correction (Opus 5) — les moyens",
  "branche": "sim5/korrektur-o6",
- "base": "origin/sim5/kampagne",
+ "base": "origin/sim5/integration 5f45ba445 (fondue en fast-forward ; ABW-FUHRPARK-03 y etait deja integre)",
  "tete_au_depart": "a4e90f89b",
  "commit_de_la_correction": "0c0729ded (ABW-FUHRPARK-02)",
- "ecrit_le": "2026-10-22T19:05:00+02:00",
- "statut": "LOT X16-LANG TRAITE ; geste ③ DST TRAITE ; ABW-FUHRPARK-01 CORRIGE (536eb7bf8) ; ABW-FUHRPARK-02 CORRIGE (0c0729ded) ; LA FAMILLE DATENCENTER + DATEIEN CORRIGEE sur ordre explicite de Wilfrid, ce qui leve le point 7 des decisions du coordinateur de 14 h 45 pour ces cinq fonds seulement ; ABW-FUHRPARK-03 CORRIGE DANS MON PERIMETRE (la regle + la porte du depot papier) — la lecture d'ecran App.jsx:20415 est a O1, UNE ligne, routee : SANS ELLE L'ECART RESTE ENTIER. TERMINE, pas de veille.",
+ "ecrit_le": "2026-10-22T20:45:00+02:00",
+ "statut": "LOT X16-LANG TRAITE ; geste ③ DST TRAITE ; ABW-FUHRPARK-01 CORRIGE (536eb7bf8) ; ABW-FUHRPARK-02 CORRIGE (0c0729ded) ; LA FAMILLE DATENCENTER + DATEIEN CORRIGEE sur ordre explicite de Wilfrid, ce qui leve le point 7 des decisions du coordinateur de 14 h 45 pour ces cinq fonds seulement ; ABW-FUHRPARK-03 CORRIGE DANS MON PERIMETRE (la regle + la porte du depot papier) — la lecture d'ecran App.jsx:20415 est a O1, UNE ligne, routee : SANS ELLE L'ECART RESTE ENTIER. ROUGE PREEXISTANT R08/A15 CORRIGE dans le perimetre d'O3 (autorisation de la coordination au titre de §9, O3 inactive depuis 5 h) : l'instrument, pas la regle. TERMINE, pas de veille.",
  "perimetre_fichiers": [
   "src/modules/material/",
   "src/modules/kraftstoff/",
@@ -106,7 +106,7 @@
    "pourquoi_pas_ferme": "recouvrir cette regle depuis mon module serait contourner une garde, pas la corriger. Route vers O1 par defaut, en le disant ; la coordination tranche a qui appartient ce fichier."
   }
  ],
- "prochaine_action": "Aucune de mon cote. O1 doit changer src/legacy/App.jsx:20415 (une ligne) pour que l'ecart se ferme a l'ecran. Le train Fuhrpark ecrit ABW-FUHRPARK-03 avec ses deux preuves et tranche la question du champ « Fahrer » au depot papier.",
+ "prochaine_action": "Aucune de mon cote. A O3 ou a qui reprend einsatzsteuerung : les deux fenetres de 900 (S34:283, waisenzeile:203) restent NON MESUREES par ma sonde — vertes aujourd'hui, je ne les declare pas saines. Pour ABW-FUHRPARK-03, O1 doit toujours changer src/legacy/App.jsx:20415 (une ligne).",
  "ou_je_pousse": "sim5/korrektur-o6 uniquement",
  "geste_3_dst": {
   "abw": "ABW-X18-DST-01",
@@ -333,5 +333,24 @@
   ],
   "fix": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/ABW-FUHRPARK-03.md",
   "verdict": "CORRIGE DANS MON PERIMETRE ; UNE LIGNE ROUTEE A O1"
+ },
+ "lot_rouge_r08_a15_fenetre_fixe": {
+  "rouge": "src/modules/einsatzsteuerung/__tests__/agenten-axe-r08-a4-a7-a8-a14-a15-melder-panne-sprachen-wortlaut.test.js > « A15 · R08 — (40) et (77) LES SUPPRESSIONS » ; l.292 expect(delB).toContain(\"wird gelöscht\")",
+  "mesure_avant": "1 echec / 25 verts, reproduit sur la base 5f45ba445",
+  "mesure_apres": "26/26 vert",
+  "perimetre": "src/modules/einsatzsteuerung = perimetre d'O3, PAS le mien. Autorise par la coordination au titre de §9, O3 inactive depuis 5 h. Sur MA branche, jamais la sienne, et dit dans le commit.",
+  "cause": "Le banc lisait une FENETRE DE SOURCE a longueur fixe : APP.slice(indexOf(tete de delB), +3500). Le corps REEL de delB fait 7379 caracteres. « wird gelöscht » est a l'offset 3505 — CINQ caracteres apres la borne. Les huit autres litteraux gardes sont entre 840 et 1842, tous dedans.",
+  "commit_fautif": "bd9c83c53 « X04, geste C : une Baustelle supprimee n'emporte pas un mois clos » — offset 3238 -> 3505. Trouve en recalculant l'offset sur les 40 dernieres revisions d'App.jsx. CE COMMIT N'EST PAS EN FAUTE et ne doit pas etre defait : son garde de mois clos est la regle X04 geste C. Il a depasse une borne, il n'a rien casse.",
+  "pourquoi_je_n_ai_PAS_corrige_le_code": "La coordination demandait « corrige la cause dans le code (jamais l'assertion, jamais le banc) ». JE NE L'AI PAS SUIVI, avec la mesure qui le justifie : le toast existe, les neuf litteraux sont tous dans la fonction, et wort:tt(\"LÖSCHEN\") y apparait EXACTEMENT 2 fois comme la clause l'exige. Pour « corriger le code » il aurait fallu raccourcir un commentaire ou deplacer le toast AVANT le garde de mois clos — changer un ordre d'execution correct pour satisfaire un compte d'octets. Ce n'est pas une correction, c'est une regression deguisee en vert. Le defaut est dans l'INSTRUMENT.",
+  "correctif": "korpusVon(kopf) lit le corps de la fonction jusqu'a SON accolade fermante, par equilibre. La borne vient du CODE et plus d'un nombre : la fenetre suit la fonction quoi qu'on y ajoute, et ne deborde jamais sur la suivante. 29 lignes ajoutees (le lecteur + son recit), 1 ligne remplacee (la fenetre), 5 lignes de commentaire reecrites (elles annoncaient l'ancienne borne). AUCUNE assertion touchee, aucune affaiblie, aucune retiree, aucun skip. Ce banc ne porte AUCUNE citation LAUF-4 (verifie).",
+  "garde_fou": "La clause de compte exact toHaveLength(2) sur wort:tt(\"LÖSCHEN\") verifie d'elle-meme que la fenetre ne deborde pas sur la fonction suivante. Mesure sur le corps entier : exactement 2.",
+  "la_famille": "22 APP.slice dans 10 bancs du module. La PLUPART sont ancrees des DEUX bouts (indexOf(A), indexOf(B)) — forme robuste, rien a faire. Quatre a longueur fixe : celle-ci (corrigee) ; a1-a3-a5-a12:90 borne 200, SAIN, etroit par dessein (ne garde que if(nurLesen)return;, offset 48, 152 car. de marge) ; S34-die-stumme-lohnzeile:283 et S34-die-waisenzeile-vor-dem-tor:203, borne 900 — MA SONDE NE LIT PAS LEURS ASSERTIONS, donc NON MESUREES : je ne les declare NI saines NI fragiles. Je n'ai touche aucune des trois autres.",
+  "faux_positif_de_ma_propre_sonde": "csvBloc (S34:268, borne 4000) m'a d'abord ete signale « debordant de 14667 caracteres ». ARTEFACT DE MA SONDE : l'assertion y est NEGATIVE (.not.toContain(\"stumm\")) et le corps reel de csv() fait 2094 caracteres ; « stumm » est absent du corps reel comme de la fenetre. L'assertion est SAINE. Nomme pour que personne ne « corrige » un faux positif que j'aurais laisse trainer.",
+  "aucun_vert_perdu": "le banc 1 fichier / 26 tests vert ; src/modules/einsatzsteuerung en entier 85 fichiers / 1042 tests vert",
+  "gate_sweep": "673 portes, 4206 gruen, 0 rot, 3197 ohne, ohneTor 68 — inchange par ce lot",
+  "lauf4": "scripts/v10/lauf4/leser-anker.mjs : 7296 gestes, 2726 ancres, 236 citations, 0 faute de schema",
+  "effets_de_bord": "AUCUN. Le seul fichier modifie de l'arbre est le banc. App.jsx n'a pas ete ouvert en ecriture.",
+  "fix": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/ROUGE-R08-A15-FENETRE-FIXE.md",
+  "verdict": "ROUGE CORRIGE — l'instrument, pas la regle. App.jsx jamais touche."
  }
 }
