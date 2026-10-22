@@ -10,7 +10,7 @@
     "p-sim5-m04",
     "p-sim5-m05"
   ],
-  "maj_le": "2026-10-22T16:44:15.239285",
+  "maj_le": "2026-10-22T16:56:46.183054",
   "build_servi_a_la_derniere_mesure": "index-DDW1eYaE.js (f7c4044bd) -- retour arriere confirme 16h20, COORDINATION.md fusionne depuis sim5/kampagne",
   "reprise_de_cette_passe": "Reprise a 2026-10-22T~12:40Z (suite de la passe coupee a 08h45Z). Pose : fetch+checkout, npm ci OK, merge --no-edit origin/sim5/kampagne (UN conflit resolu : DEMANDES-MA.jsonl, union ligne a ligne dedoublonnee ; puis un second merge sans conflit). Lu CONSIGNES-SIM5.md en entier (dont §0 bis 14h30 leve du verrou qualifications, 14h45 portee complete) et COORDINATION.md jusqu'a 15h55.",
   "lot_3_s054_rejoue_et_abw_nomme": {
@@ -78,9 +78,9 @@
     "3251cc1d4 — balayage large M01 (7 onglets + tutorial), decision coordinateur 14h45 pt5 versee dans ABW-S054, nouveaux scripts",
     "(a pousser) — verif Material M01 (diagnostic charge, contre-confirme par S1-bureau), S056-M05 (resultat en cours)"
   ],
-  "prochaine_action_exacte": "1) NE PAS rejouer S056-M05 ni X16-LANG une 3e fois a l_aveugle -- attendre un signal explicite (COORDINATION.md) que la charge residuelle post-rollback (BLANC-S1-MA-chap-balayage-001) est retombee. 2) Verifier S028 a chaque fusion (sim5/kap-06-planung) -- toujours NOT_RUN au dernier controle. 3) En attendant, travail sans navigateur : preparer les scripts S070/S071 (mecanisme lu dans MaterialMaBereich.jsx : section UEBERGABE/uebergaben -> Alles annehmen/Teilweise/Ablehnen ; section NOCH BEI MIR -> MaMaterialSheet modus=zurueck, photo Pflicht, Zustand Pflicht, bouton Zur Pruefung senden) et S141/S142 (ancres de la cloche confirmees par lecture de code : schale-glocke / schale-glocke-knopf / schale-glocke-ruf / schale-glocke-panel, src/modules/notifications/components/NotificationBell.jsx). 4) Relayer a S1-bureau : X14-ACCOUNT/bureau-salarie necessite sa participation.",
+  "prochaine_action_exacte": "NAVIGATEUR MA INTEGRALEMENT BLOQUE depuis au moins 16h35 (6/6 tentatives independantes echouees, 2 scripts differents, 2 comptes). NE RIEN retenter cote navigateur sans un signal explicite de la coordination (vague passee OU diagnostic d un nouvel incident). En attendant : 1) finir d ecrire x141-menu-recherche-lien.mjs (mecanisme S141 encore a identifier dans App.jsx cote MA) ; 2) tenir a jour ist/demandes-ma.json et etat/S1-MA.json ; 3) repasser par COORDINATION.md/BLANCS.jsonl a intervalles pour detecter un signal de calme, sans boucler sur le navigateur en attendant. Tout le travail delegue (S038/S056-M05/12 Material/5 X16/balayage x5/Wortlaut 32-525-554) reste BLOCKED_ENV, pas abandonne.",
   "lot_8_residuel_post_rollback": {
-    "statut": "BLANC-S1-MA-chap-balayage-001 verse",
+    "statut": "ESCALADE -- BLANC-S1-MA-chap-balayage-002 verse : 3 scripts, 6 tentatives de navigation independantes, 100% d echec depuis au moins 16h35, bloque la totalite du travail restant",
     "constat": "X16-LANG M01 x2 (16h35:50 et 16h38:16, build_servi index-DDW1eYaE.js confirme bon monde post-rollback, plus de 15 min apres 16h20 donc hors fenetre cache ~4min) : nav onglet Plan timeout 45-46s les deux fois.",
     "portee": "Charge/connectivite residuelle non couverte par les deux fenetres deja nommees par la coordination (CPU 15h40-16h20, cache post-rollback ~4min). Aucun ecart produit invente.",
     "prochaine_action": "attendre un signal explicite de vague passee ou de diagnostic clos avant de rejouer S056-M05 et X16-LANG une 3e fois."
@@ -91,5 +91,14 @@
     "chap14-s071-ruecknahme.mjs": "section NOCH BEI MIR -> Zurueckbringen -- genere un PNG 1x1 jetable pour le champ photo (Pflicht), retour complet par defaut, verifie pending apres reload",
     "x142-cloche.mjs": "cloche MA -- ancres confirmees par lecture de NotificationBell.jsx (schale-glocke/-knopf/-ruf/-panel) ; ouvre, releve le texte du panneau, referme ; aucune action ecrivante",
     "reste_a_ecrire": "x141-menu-recherche-lien.mjs (S141 : chantier+personne par menu/recherche/lien deja copie, changement de periode, rechargement, retour ; S141.N02 lien interdit ne doit pas ouvrir) -- mecanisme de recherche/lien cote MA pas encore identifie dans App.jsx, a investiguer avant d ecrire ce script"
+  },
+  "lot_10_wortlaut_32_525_554": {
+    "statut": "BLOCKED_ENV -- script ecrit (wortlaut-32-525-554-balayage.mjs), lance 1x sur M01, 4/4 onglets en echec de navigation",
+    "analyse_code_deja_valable": {
+      "clause_32": "garde voulue (App.jsx ~7860-7865, \"nie beim Mitarbeiter\"), PAS un ecart -- confirmation a l ecran encore a faire",
+      "clause_525": "Postfach jamais cite dans un composant ma-* (grep confirme) -- vraie dette probable, confirmation a l ecran encore a faire",
+      "clause_554": "materialStatusAmTag/nachweisMaterial/materialAusPlan jamais appeles cote MA (grep confirme) -- vraie dette probable, confirmation a l ecran encore a faire"
+    },
+    "bug_script_corrige": "le script concluait a tort \"absence confirmee\" quand aucun onglet n etait lisible (texte=null partout) -- corrige (onglets_lus compte, conclusion INCONCLUANT si 0 onglet lu)"
   }
 }
