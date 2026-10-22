@@ -20734,7 +20734,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
     if(alleGruen&&!conf[k])setConf({...conf,[k]:new Date().toISOString()});
     else if(!alleGruen&&conf[k]){const n={...conf};delete n[k];setConf(n);}
   }});
-  const[bstBusy,setBstBusy]=useState(false);
+  const[bstBusy,setBstBusy]=useState(false);const[nurUnbest,setNurUnbest]=useState(false);
   // n°118 : le verrou SYNCHRONE des réponses en cours. `bstBusy` sert à
   // griser le bouton ; celui-ci empêche la rafale. Un `useRef` se met à jour
   // dans le tick même du clic — un `useState` attend le rendu suivant, et
@@ -20942,8 +20942,8 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
       // RÉELLEMENT dû ; les jours écartés sont nommés par la barre du bas.
       return <GanzeWocheLeiste anzahl={best.faellige.length} neue={ns.neue} gedecktAm={ns.am}
         busy={bstBusy||nurLesen} onAlle={wocheOk}/>;})()}
-    <div className="mdays">
-      {week?DAYS.map((day,d)=>{const list=eins.filter(e=>e.tag===d);
+    {week&&<MaBestZaehler eins={eins} best={best} nurUnbestaetigte={nurUnbest} setNurUnbestaetigte={setNurUnbest}/>}<div className="mdays">
+      {week?DAYS.map((day,d)=>{const list=maSichtbareKarten(eins,best,nurUnbest).filter(e=>e.tag===d);
         const dd=dayDate(week.monday,d);const isToday=dd&&dd.toDateString()===now.toDateString();
         const a=isAbsent(abs,name,dd);
         if(!list.length&&!a)return null;
@@ -22534,4 +22534,63 @@ function planHinweiseMelden(hinweise,tag,toast){
     logEreignis({domaene:"plan",aktion:"plan_halb_gespeichert",ref:tag,
       grund:c,details:{tag,hinweis:c}}).catch(()=>{});
   return liste;
+}
+
+// ============================================================
+//  A16 · « bestätigt / noch nicht », par Schicht — le compte et le
+//  filtre du panneau MA (MaPlan).
+//
+//  Le panneau montrait l'état de CHAQUE Schicht depuis le n°303, et en bas
+//  le nombre de réponses encore dues : « Wochenplan bestätigen (3) ». Il ne
+//  disait jamais SUR COMBIEN. L'homme à sept Schichten dont trois attendaient
+//  lisait « (3) » sans savoir s'il en avait confirmé quatre ou zéro, et pour
+//  retrouver ces trois cartes il faisait défiler la semaine entière.
+//
+//  LA LISTE N'EST PAS RECOPIÉE. Le module bestaetigung tient deux autorités,
+//  et ces trois fonctions ne font que les LIRE :
+//    · `best.statusMap.has(e.id)` — « cette Schicht doit-elle une
+//      confirmation ? ». `wochenStatus` (bestaetigung/logic.js:228) en écarte
+//      les Einsätze non zählenden (storniert / Ausfall payé) : rien à
+//      confirmer, donc rien à compter. Réécrire ici le `wirk.zaehlt ||
+//      unbestaetigt` de `zaehlende` (logic.js:253) serait le deuxième calcul
+//      de la même règle — la faute que ce journal traque depuis le n°97 — et
+//      il divergerait au premier motif ajouté.
+//    · `best.statusVon(e).st` — l'état, dans le vocabulaire du module.
+//
+//  « UNBESTÄTIGT », PAS « OFFEN ». Le module tient CINQ états (logic.js:248).
+//  Deux états — « bestätigt / pas encore » — auraient rangé un REFUS MOTIVÉ
+//  parmi les réponses qui n'ont pas eu lieu. Le compteur compte donc ce qu'il
+//  sait compter, le confirmé sur le dû ; et le filtre porte le nom de ce
+//  qu'il montre : ce qui n'est pas bestätigt, refus compris — sa carte le dit
+//  en ✕ et la barre du bas le nomme.
+// ============================================================
+function maBestZaehlung(eins,best){
+  if(!best||!best.statusMap)return{n:0,m:0};
+  const faellig=(Array.isArray(eins)?eins:[]).filter(e=>e&&best.statusMap.has(e.id));
+  return{m:faellig.length,
+    n:faellig.filter(e=>((best.statusVon(e))||{}).st==="bestaetigt").length};
+}
+function maUnbestaetigteKarten(eins,best){
+  if(!best||!best.statusMap)return[];
+  return (Array.isArray(eins)?eins:[]).filter(e=>e&&best.statusMap.has(e.id)
+    &&((best.statusVon(e))||{}).st!=="bestaetigt");
+}
+/** Le filtre ne doit jamais refermer la semaine sur elle-même : la dernière
+ *  confirmation vide la liste filtrée, et le bouton qui rouvrirait tout
+ *  disparaît avec elle (il ne s'affiche qu'à n<m). Sans ce repli, le
+ *  Mitarbeiter se retrouvait devant un plan vide, sans rien pour en sortir. */
+function maSichtbareKarten(eins,best,nurUnbestaetigte){
+  if(!nurUnbestaetigte)return eins;
+  const offen=maUnbestaetigteKarten(eins,best);
+  return offen.length?offen:eins;
+}
+function MaBestZaehler({eins,best,nurUnbestaetigte,setNurUnbestaetigte}){
+  const{n,m}=maBestZaehlung(eins,best);
+  if(!m)return null;
+  return(<div className="bst-zaehler no-print">
+    <span className="bz-wert"><b>{n}/{m}</b> {tt("Schichten bestätigt")}</span>
+    {n<m&&<button type="button" className="linkbtn bz-filter" aria-pressed={nurUnbestaetigte}
+      onClick={()=>setNurUnbestaetigte(v=>!v)}>{nurUnbestaetigte
+        ?tt("Alle zeigen"):tt("Nur unbestätigte zeigen")}</button>}
+  </div>);
 }

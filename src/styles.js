@@ -2617,7 +2617,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .bst-woche{display:flex;align-items:center;gap:10px;background:${C.amberSoft};border:1px solid #EFD8BD;border-radius:14px;padding:11px 13px;margin:0 0 10px;flex-wrap:wrap}
 .bst-woche span{font-size:var(--fs-sm);font-weight:700;color:#7C4713}
 .bst-woche-txt{display:flex;flex-direction:column;gap:5px;flex:1;min-width:190px}
-.bst-neu{line-height:1.45}
+.bst-neu{line-height:1.45}.bst-zaehler{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px;padding:0 2px}.bz-wert{font-size:var(--fs-sm);font-weight:700;color:var(--muted);min-width:min(100%,16ch)}.bz-wert b{font-weight:800}.bz-filter{min-width:min(100%,18ch);text-align:left}/* A16, 22.10 : le compte n/m du panneau MA et le filtre qui l accompagne. 18ch est le plancher de l etalon (clause 311/270 III) : la phrase du bouton est la plus longue en fr, et sans plancher le flex la reduit a un mot par ligne. flex-wrap pour que le bouton passe SOUS le compte au lieu de l ecraser. La couleur du bouton vient de .linkbtn (ligne 2070), elle tient donc deja les deux themes. */
 .ub-chip.blau{background:${C.skyPale};color:${C.blue};border:1px solid ${C.lineSoft}}
 .bst-wbtn{margin-left:auto;background:linear-gradient(180deg,#3a7d3f,${C.green});color:#fff;border:none;padding:11px 16px;border-radius:12px;font-weight:900;font-size:var(--fs-md);box-shadow:0 6px 16px rgba(62,122,76,.3)}
 .cbar-hint{width:100%;background:#fff;border:2px solid #EFD8BD;color:${C.amber};padding:12px;border-radius:14px;font-size:var(--fs-md);font-weight:800;text-align:center}

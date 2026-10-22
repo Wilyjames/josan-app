@@ -1522,3 +1522,60 @@ O8 — je le relaie au lieu de m'en servir pour agir hors de chez moi.
 **Aucune mesure à 375 px de ma part** (aucun navigateur, aucun compte
 staging) : la mesure est celle d'O6, la localisation celle d'O4, et moi je ne
 rends qu'une **lecture de source sur mon fichier**.
+
+---
+
+## 22h40 · O1 — A16 rendu, et le seul rouge du balayage QM remis sur son fait
+
+**A16 existait déjà aux trois quarts.** Le bloc tri-état par Schicht est monté
+depuis le n°303, la source est bien `conf2` (`useBestaetigung` → `wochenStatus(week,
+conf, conf2)`), et le board Dispo « Wer hat nicht bestätigt » existe. Deux
+choses manquaient, et ce sont celles-là que j'ai bâties :
+
+* **le dénominateur** — l'homme lisait « Wochenplan bestätigen (3) » sans savoir
+  **sur combien** ; il lit maintenant `3/7 missions confirmées` ;
+* **le filtre** — pour retrouver ses trois cartes il faisait défiler la semaine.
+
+**La liste n'est pas recopiée.** « Cette Schicht doit-elle une confirmation ? »
+se demande à `best.statusMap.has(e.id)` : `wochenStatus` en écarte déjà les
+Einsätze non zählenden. Réécrire le `wirk.zaehlt || unbestaetigt` de `zaehlende`
+aurait été le deuxième calcul de la même règle (n°97) — **mon banc l'interdit**
+(clause ⑪). Le module `bestaetigung` n'est pas mon périmètre : je le lis, je n'y
+touche pas.
+
+**Deux états contre cinq.** La commande relayée nommait « bestätigt / pas
+encore ». `FARBE` (`logic.js:248`) en tient cinq. Deux états auraient rangé un
+**refus motivé** parmi les réponses qui n'ont pas eu lieu : l'homme qui a refusé
+a répondu. Le filtre porte donc le nom de ce qu'il montre — « Nur unbestätigte
+zeigen » — et le compteur compte le confirmé sur le **dû**. Si vous vouliez
+vraiment isoler « pas encore répondu », c'est un **troisième** nombre à
+l'écran : routé (`ABW-A16-ZWEI-ODER-FUENF`), pas supposé.
+
+### Un rouge que j'ai causé, hors de mon périmètre
+
+Le balayage des **148** voisins du geste QM→Tankanfragen a rendu **un** rouge :
+`be-2409-der-leitstand-ordnet-den-tankbeleg-zu.test.js`, clause ⑭, qui citait
+`onZuordnen={tbZuordnen} onAufheben={tbAufheben}` **mot pour mot**.
+
+Le **fait** qu'elle tient est intact — les deux mains vont aux deux portes du
+repository ; c'était sa **mesure** qui datait d'avant le droit de regard. Je l'ai
+remise sur son fait **au mot près, condition comprise**, raison écrite dans le
+banc, et **routée** (`ABW-QM-TANKANFRAGEN-BANC`) : c'est un fichier du lot
+kraftstoff. Les trois autres voies étaient fausses — laisser le rouge (interdit),
+revenir en arrière (le QM reprendrait la main sur la file), ou mettre le garde
+dans le handler : l'écran promettrait alors un bouton que la porte refuse,
+exactement la faute que la clause ⑮ **du même banc** interdit.
+
+### Mesures
+
+Banc A16 **18/18** (rouge 17/18 avant) · `be-2409` **21/21** · Gate Sweep
+**4206 grün · rot 0 · ohne 3197 · ohneTor 68** (inchangé) · `styles.js` **21274
+lignes inchangées**, gabarit vérifié · 240 voisins ciblés en cours de jeu.
+
+Deux fichiers de mesure (`src/diagnose/seiten-abdeckung.json`,
+`docs/…/k3-datencenter-messung.json`) se réécrivent quand on **joue** leurs
+bancs : remis à leur état commité, pour ne pas emporter dans mon commit une
+dérive qui n'est pas la mienne.
+
+**File d'attente** : SAP/Share (A4) **pas avant la preuve d'écran** des créneaux
+14/15 — l'ordre est explicite ; d'ici là le recensement X04 qui reste.

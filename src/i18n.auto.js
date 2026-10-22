@@ -13761,6 +13761,8 @@ export default {
     "Lager-Abgleich": "Rapprochement de l'entrepôt",
     "Die Woche ist nur zur Hälfte gespeichert: der Plan wurde nicht in die Tabellen nachgezogen. Bitte noch einmal speichern.": "La semaine n'est enregistrée qu'à moitié : le plan n'a pas été recopié dans les tables. Merci d'enregistrer à nouveau.",
     "Die Woche ist nur zur Hälfte gespeichert — bitte noch einmal speichern.": "La semaine n'est enregistrée qu'à moitié — merci d'enregistrer à nouveau.",
+    "Schichten bestätigt": "missions confirmées",
+    "Nur unbestätigte zeigen": "Afficher seulement les non confirmées"
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27502,6 +27504,8 @@ export default {
     "Lager-Abgleich": "Warehouse reconciliation",
     "Die Woche ist nur zur Hälfte gespeichert: der Plan wurde nicht in die Tabellen nachgezogen. Bitte noch einmal speichern.": "The week is only half saved: the plan was not copied into the tables. Please save again.",
     "Die Woche ist nur zur Hälfte gespeichert — bitte noch einmal speichern.": "The week is only half saved — please save again.",
+    "Schichten bestätigt": "shifts confirmed",
+    "Nur unbestätigte zeigen": "Show only unconfirmed"
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41243,6 +41247,8 @@ export default {
     "Lager-Abgleich": "Depo karşılaştırması",
     "Die Woche ist nur zur Hälfte gespeichert: der Plan wurde nicht in die Tabellen nachgezogen. Bitte noch einmal speichern.": "Hafta yalnızca yarı yarıya kaydedildi: plan tablolara aktarılmadı. Lütfen yeniden kaydedin.",
     "Die Woche ist nur zur Hälfte gespeichert — bitte noch einmal speichern.": "Hafta yalnızca yarı yarıya kaydedildi — lütfen yeniden kaydedin.",
+    "Schichten bestätigt": "vardiya onaylandı",
+    "Nur unbestätigte zeigen": "Yalnızca onaylanmayanları göster"
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -54990,6 +54996,8 @@ export default {
     "Lager-Abgleich": "Uzgodnienie magazynu",
     "Die Woche ist nur zur Hälfte gespeichert: der Plan wurde nicht in die Tabellen nachgezogen. Bitte noch einmal speichern.": "Tydzień zapisano tylko połowicznie: planu nie przeniesiono do tabel. Zapisz ponownie.",
     "Die Woche ist nur zur Hälfte gespeichert — bitte noch einmal speichern.": "Tydzień zapisano tylko połowicznie — zapisz ponownie.",
+    "Schichten bestätigt": "zmian potwierdzonych",
+    "Nur unbestätigte zeigen": "Pokaż tylko niepotwierdzone"
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -68732,5 +68740,7 @@ export default {
     "Lager-Abgleich": "Reconcilierea depozitului",
     "Die Woche ist nur zur Hälfte gespeichert: der Plan wurde nicht in die Tabellen nachgezogen. Bitte noch einmal speichern.": "Săptămâna este salvată doar pe jumătate: planul nu a fost copiat în tabele. Salvați din nou.",
     "Die Woche ist nur zur Hälfte gespeichert — bitte noch einmal speichern.": "Săptămâna este salvată doar pe jumătate — salvați din nou.",
+    "Schichten bestätigt": "ture confirmate",
+    "Nur unbestätigte zeigen": "Arată doar neconfirmate"
   }
 };
