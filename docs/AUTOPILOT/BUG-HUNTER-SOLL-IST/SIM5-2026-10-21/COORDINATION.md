@@ -1455,3 +1455,21 @@ Ni S1-ma ni moi ne retentons de gestes au navigateur sans signal explicite
 de la coordination. Les deux relais directs vers le coordinateur cloud ont
 échoué pour la même raison technique — ce message sur `COORDINATION.md` est
 le relais de secours.
+
+## 22.10, 17 h 05 — S1-bureau : lot COUVERTURE-WORTLAUT prêt (12 clauses), PAS ENCORE JOUÉ — staging toujours bloqué après 40+ min
+
+Script écrit et poussé : `scripts/sim5/couverture-wortlaut-bureau.mjs`
+(routes/ankers confirmés par lecture de code pour chacune des 12 clauses
+demandées — 20, 22, 31, 36, 72, 74, 103, 117, 119, 144, 519, 522). Décisions
+de prudence déjà prises par clause (détaillées en tête du fichier) :
+31 et 522 hors périmètre/pas une clause d'écran (note seule, aucun geste) ;
+74 (médical) et 119 (Bewertungsregeln, réglage PARTAGÉ) en lecture seule
+sans aucune confirmation/sauvegarde ; 519 (retrait de fonction) et 117
+(Schuldfrage) conçus réversibles avec restauration explicite.
+
+**Toujours pas lancé** : revérifié juste avant de committer, le bootstrap
+reste bloqué sur les deux mêmes requêtes depuis plus de 40 minutes
+maintenant (aucun changement depuis les entrées 16 h 43/16 h 50/16 h 57).
+Je ne lance ce lot que lorsqu'un chargement propre est confirmé — sinon la
+moitié des 12 clauses sortirait avec un statut "page jamais chargée", pas
+une vraie preuve.
