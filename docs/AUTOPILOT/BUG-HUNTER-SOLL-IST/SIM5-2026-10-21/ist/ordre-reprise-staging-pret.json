@@ -32,12 +32,17 @@
         "verdict": "DEUX tentatives, AUCUNE n'a jamais vu de contenu reel (bloque sur 'wird geladen' les deux fois, 46 tentatives/90s a chaque fois). Rien a corriger : il n'existe aucun resultat suspect a invalider, seulement un geste jamais accompli. A REJOUER integralement des que STAGING PRET. evidence/balayage-approfondi-loehne/RESULTATS.json (deux echecs honnetes, aucune donnee a en tirer)."
       },
       {
-        "instance": "9 clauses Wortlaut (38, 46, 50, 65, 154, 159, 222, 227, 229) -- premier groupe de la mission Wortlaut (16h49)",
-        "commit": "7ac2e4dda (16:56:41 CEST)",
-        "verdict": "Deja marquees BLOQUE_CONGESTION dans ist/wortlaut-clauses-lohn.json au moment meme de leur ecriture (aucune n'a jamais eu de preuve a l'ecran) -- pas une invalidation a faire, juste un rejeu a accomplir. Voir partie 3 (ordre de reprise unique) pour la priorite exacte entre elles."
+        "instance": "RETIRE (20h30) : les 9 clauses Wortlaut (38, 46, 50, 65, 154, 159, 222, 227, 229) marquees BLOQUE_CONGESTION ne sont PLUS a rejouer",
+        "commit": "7ac2e4dda (16:56:41 CEST), rappel par 42e5667c0 (19:21 CEST, lu 20h30)",
+        "verdict": "Le coordinateur a rappele (CONSIGNES-SIM5.md §0 bis, 20h30) que les 43 'AUCUNE_INSTANCE' de l'outil de couverture etaient un DEFAUT DE L'OUTIL : ces 13 clauses Lohn (dont ces 9) sont deja portees par des etapes existantes du Soll (type S078-M01..M05) et ne doivent PAS etre semees en plus. ist/wortlaut-clauses-lohn.json mis a jour en consequence (chaque fiche marquee RAPPELEE_20H30 sans etre effacee). SEULE la clause 143 reste a semer -- voir instance suivante."
+      },
+      {
+        "instance": "Clause Wortlaut 143 (Büro = paie separee) -- seule clause encore active apres le rappel de 20h30",
+        "commit": "7ac2e4dda (statut initial PARTIEL, inchange par le rappel)",
+        "verdict": "Confirmee par le coordinateur comme un des 24 vrais trous restants. Deux volets a rejouer : (a) taux Büro de M05 sur /loehne, des que possible ; (b) les deux Nachweise independants, au 06.11.2026 reel. Voir ist/wortlaut-clauses-lohn.json#143."
       }
     ],
-    "resume_compteurs": "2 instances SURES (pas de rejeu), 1 instance a faible priorite de reconfirmation (meme cause racine, pas une invalidation), 11 instances concretes A REJOUER (2 tentatives de balayage approfondi + 9 clauses Wortlaut)."
+    "resume_compteurs": "2 instances SURES (pas de rejeu), 1 instance a faible priorite de reconfirmation (meme cause racine, pas une invalidation), 2 tentatives de balayage approfondi A REJOUER, 1 seule clause Wortlaut active (143) -- les 9 autres clauses Wortlaut ont ete RETIREES de la liste par le rappel du coordinateur (20h30, defaut d'outil corrige, deja portees par le Soll)."
   },
 
   "partie_2_mesures_lohn_dependantes_istzeiten_central": {
@@ -55,9 +60,9 @@
         "a_faire": "Verifier, au moment de rejouer ces instances (02-06.11.2026 reel), SI sim5/feature-istzeiten-zentral est deja fondu : si oui, s'assurer que SOLL-RECALCUL.json porte le plancher avant de juger un ecart ; si non, l'ancien comportement (pas de plancher) reste le Soll, conformement a la phrase de Wilfrid citee ci-dessus."
       },
       {
-        "instance": "Clause Wortlaut 222 (Lohn-Manager readjuste les heures, deux valeurs cote a cote -- proposition systeme vs decompte -- sous le regard de trois roles)",
-        "pourquoi": "Cette clause DECRIT LA MEME FONCTIONNALITE que l'ordre Istzeiten-centralise du 15h05 (miroir et correction au compte du Mitarbeiter, acces LN-Manager/Lohnmanager/Einsatzleiter/Geschaeftsfuehrung/Teamleiter/Administrator). Actuellement marquee BLOQUE_CONGESTION dans ist/wortlaut-clauses-lohn.json, mais sa vraie cause de blocage est STRUCTURELLE, pas seulement la congestion : l'ecran a deux colonnes (systeme/decompte) decrit par la clause n'existe peut-etre pas encore avant que ce chantier ne soit livre.",
-        "a_faire": "Des que STAGING PRET : verifier d'abord si l'ecran a deux colonnes existe DEJA sur l'ancien systeme eclate (durchfuehrung/zeitbefund actuel) -- si oui, la clause est testable des maintenant (independamment d'Istzeiten-central) ; si non, la clause reste bloquee JUSQU'A la livraison du chantier, pas seulement jusqu'a la fin de la congestion -- mettre a jour son statut dans ist/wortlaut-clauses-lohn.json en consequence des que constate."
+        "instance": "Clause Wortlaut 222 (Lohn-Manager readjuste les heures, deux valeurs cote a cote -- proposition systeme vs decompte -- sous le regard de trois roles) -- RAPPELEE 20h30 (deja portee par le Soll, voir ist/wortlaut-clauses-lohn.json), gardee ici pour la question FONCTIONNELLE qu'elle pose, independamment de la tenue du Wortlaut",
+        "pourquoi": "Cette clause DECRIT LA MEME FONCTIONNALITE que l'ordre Istzeiten-centralise du 15h05 (miroir et correction au compte du Mitarbeiter, acces LN-Manager/Lohnmanager/Einsatzleiter/Geschaeftsfuehrung/Teamleiter/Administrator). Qu'elle soit ou non a semer pour le Wortlaut (elle ne l'est plus depuis le rappel), la question reste vraie pour QUICONQUE mesure l'etape du Soll qui la porte : l'ecran a deux colonnes (systeme/decompte) existe-t-il deja sur le systeme eclate actuel (durchfuehrung/zeitbefund), ou seulement apres la livraison d'Istzeiten-central ?",
+        "a_faire": "Des que STAGING PRET : verifier si l'ecran a deux colonnes existe DEJA sur l'ancien systeme eclate -- si oui, testable des maintenant ; si non, dependant de la livraison du chantier, pas seulement de la fin de la congestion. Noter le resultat ici (ce fichier reste la trace, meme si ce n'est plus une clause Wortlaut a semer separement)."
       },
       {
         "instance": "Mission 4 (balayage des 19 ecrans) -- specifiquement /durchfuehrung et /lohnmonat",
@@ -78,7 +83,7 @@
       { "rang": 2, "action": "Verifier le build_servi reellement servi (le gel du 17h pourrait avoir ete leve par le train de nuit -- cb164e08d + cpu/signal-fanout + O2, voir PLAN-REPOSE-NUIT.md) : noter le nouveau build dans chaque resultat a partir de cette reprise.", "signal_requis": "STAGING PRET" },
       { "rang": 3, "action": "S028 (verrou) : priorite explicite de la coordination pour TOUTES les lignes de mesure des que le signal arrive, meme si ce n'est pas une instance de mon propre perimetre -- verifier simplement qu'il est bien PASS dans kapitel-06.json avant de considerer debloquees les instances qui en dependaient.", "signal_requis": "STAGING PRET" },
       { "rang": 4, "action": "Rejouer la tentative de balayage approfondi /loehne (catalogue, Zuschlage, export, refus) -- script deja pret et corrige (chap2-balayage-approfondi-loehne.mjs), un seul lancement necessaire.", "signal_requis": "STAGING PRET" },
-      { "rang": 5, "action": "Rejouer les 9 clauses Wortlaut BLOQUE_CONGESTION dans l'ordre deja donne dans ist/wortlaut-clauses-lohn.json#prochaine_action_exacte : PRIORITE a 46+154 (option Zuschlag doit avoir disparu -- ecart potentiel sinon), puis 159, puis 229 (a lire avec 154), puis 38/50/65 (telechargement PDF reel), puis 222 (verifier d'abord si testable sans Istzeiten-central, sinon re-marquer comme bloque sur le chantier, pas la congestion), puis 227.", "signal_requis": "STAGING PRET" },
+      { "rang": 5, "action": "RETIRE (20h30) : les 9 clauses Wortlaut n'ont plus a etre semees separement (rappel du coordinateur, deja portees par le Soll). Garder seulement, a titre d'observation si l'occasion se presente en mesurant les etapes du Soll correspondantes : l'absence de l'option Zuschlag sur Stundenlöhne (46/154) et la question de l'ecran a deux colonnes (222, voir partie 2). Rejouer la clause Wortlaut 143 (Büro, seule clause active) : verifier le taux Büro de M05 sur /loehne.", "signal_requis": "STAGING PRET" },
       { "rang": 6, "action": "Reconfirmer a faible priorite /lage et /plan (chargement propre attendu desormais, cf partie 1).", "signal_requis": "STAGING PRET" },
       { "rang": 7, "action": "Rejouer /loehne pour fermer BLANC-LOHN-CATALOGUE-FUNKTION-01 des que S1-bureau/master confirme la correction du reste du catalogue (100 SI).", "signal_requis": "STAGING PRET + correction catalogue confirmee ailleurs" },
       { "rang": 8, "action": "Verifier a nouveau S080 (toujours introuvable a chaque reprise precedente) -- rejouer S081/S082 des qu'il existe.", "signal_requis": "STAGING PRET + S080 joue par S1-planung" },
