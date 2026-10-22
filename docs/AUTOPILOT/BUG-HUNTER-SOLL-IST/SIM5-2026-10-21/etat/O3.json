@@ -6,8 +6,8 @@
   "branche": "sim5/korrektur-o3",
   "base": "origin/sim5/kampagne + origin/sim5/korrektur (droit explicite de la coordination)",
   "tz": "Europe/Berlin",
-  "mis_a_jour": "2026-10-21T22:30:00+02:00",
-  "statut": "LOT TERMINE — trois routages, trois verdicts rendus. Deux corriges (rouge d'abord, vert, voisins, Gate Sweep), un REFUTE par la mesure. La session se ferme : pas de veille.",
+  "mis_a_jour": "2026-10-22T11:35:00+02:00",
+  "statut": "LOT FAMILLE-FUHRPARK-01 TERMINE (22.10, 11 h 35). Neuf candidats tries, neuf verdicts, aucun sans verdict. UN corrige avec rouge prealable (antraege/hooks.js, commit 880977fae) ; UN tranche PAS UN ECART (durchfuehrung/kontrolle.js) ; UN route a O1 (einsatzsteuerung) ; SIX nommes dans BLANCS.jsonl avec leur cause et le chemin d ecran qui les trancherait. Le lot precedent (trois routages X18/X16) reste rendu. TERMINE, pas de veille.",
   "perimetre_fichiers": [
     "src/modules/einsatzsteuerung/",
     "src/modules/bestaetigung/",
@@ -83,5 +83,71 @@
   },
   "interdits_tenus": "Aucune production, aucun compte staging, aucun deploiement, aucune migration ecrite ni appliquee, aucun coffre, aucun scripts/v10 --help ni option inconnue. Aucun rouge masque : aucune assertion retiree ni affaiblie, aucun skip/todo/it.fails, aucun timeout hausse, aucune valeur de repli qui cache, aucun oracle, fixture, snapshot ou registre regenere, aucun KRITERIEN ni exemption du Gate Sweep touches, src/diagnose non edite. Aucune ligne dans src/lib, src/legacy/App.jsx ou src/styles.js. src/modules/bestaetigung/components/UnbestaetigtBoard.jsx, tenu par la fenetre voisine depuis l'accord du 21.10 12h20, non touche.",
   "bloque": [],
-  "prochaine_action": "Aucune. Les trois routages sont rendus, la branche est poussee. La session se ferme — regle de Wilfrid : pas d'agent ouvert sans travail en main."
+  "prochaine_action": "Aucune. Les neuf candidats ont leur verdict, la branche est poussee. La session se ferme — regle de Wilfrid : pas d agent ouvert sans travail en main.",
+  "famille_fuhrpark_01": {
+    "origine": "ABW-FUHRPARK-01, prouve a l ecran du staging par le train Fuhrpark (trois ecrans), corrige par O6 en 536eb7bf8. Cause : fuhrpark/hooks.js:24-33, l emballage d action rend la main apres avoir seulement DEMANDE une relecture.",
+    "critere_applique": "les DEUX moities. (1) un geste d ecriture qui rend la main avant que la relecture de la liste affichee soit faite ; (2) un ECRAN qui enchaine sur ce retour. Et, pour un correctif, une troisieme condition de la maison : un rouge pour la bonne raison, prealable (CONSIGNES §9 point 3).",
+    "candidats": {
+      "C1 antraege/hooks.js:27-33": {
+        "verdict": "ECART — CORRIGE",
+        "commit": "880977fae",
+        "banc": "src/modules/antraege/__tests__/sim5-famille-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx",
+        "rouge": "3 sur 6 (clauses ①②③) + une Unhandled Rejection « Netz weg » venue de hooks.js:27",
+        "vert": "6 sur 6, zero erreur",
+        "ecrans_qui_enchainent": [
+          "MaSonstigeAntraege.jsx check() — toast « Check-in gespeichert » pendant que la ligne lit schonEingecheckt(sa.checkins) l.53-54",
+          "SonstigeAntraegeBereich.jsx los() — setOffen(false) l.405 sur la liste l.451",
+          "MaSonstigeAntraege.jsx stellen() — setF(LEER) l.182 sur antraegeVon(sa.antraege) l.283"
+        ],
+        "correctif": "7 lignes remplacees, 7 rendues, 72 lignes avant comme apres ; await refresh(), et une relecture refusee ne remonte pas."
+      },
+      "C2 bestaetigung/hooks.js:76-100": {
+        "verdict": "ECART NOMME — non corrige ici",
+        "blanc": "BLANC-O3-FAMILLE-FUHRPARK-01-C2",
+        "pourquoi": "l ecran qui enchaine est src/legacy/App.jsx:20785 et :20796 (finally setBstBusy(false)), a O1 seul ; et le banc devrait monter une `week` complete pour jouer la porte."
+      },
+      "C3 abschluss/components/MonatsAbschluss.jsx:129": {
+        "verdict": "ECART NOMME — non prouvable par un banc de cette maison",
+        "blanc": "BLANC-O3-FAMILLE-FUHRPARK-01-C3-C4-C5"
+      },
+      "C4 abwesenheit/components/AbwesenheitenView.jsx:144,172": {
+        "verdict": "ECART NOMME — idem",
+        "blanc": "BLANC-O3-FAMILLE-FUHRPARK-01-C3-C4-C5"
+      },
+      "C5 phasec/PhaseCSchirme.jsx:246 (dix sites) et :746": {
+        "verdict": "ECART NOMME — idem",
+        "blanc": "BLANC-O3-FAMILLE-FUHRPARK-01-C3-C4-C5",
+        "fait_verifie": "le depot n importe @testing-library/react NULLE PART (0 fichier sur toute la suite) : les composants ne se rendent qu en statique, un gestionnaire local n est ni exporte ni capturable."
+      },
+      "C6 durchfuehrung/repository.js:141-146": {
+        "verdict": "ECART NOMME — la cause est dans une PORTE",
+        "blanc": "BLANC-O3-FAMILLE-FUHRPARK-01-C6-C7"
+      },
+      "C7 zeitbefund/repository.js:129-135": {
+        "verdict": "ECART NOMME — la cause est dans une PORTE",
+        "blanc": "BLANC-O3-FAMILLE-FUHRPARK-01-C6-C7"
+      },
+      "C8 einsatzsteuerung/repository.js:37-48": {
+        "verdict": "PAS MON ECRAN — ROUTE a O1",
+        "routage": "ROUTAGE.jsonl",
+        "pourquoi": "le geste part de src/legacy/App.jsx:7731 et :11418, ou l appel n est meme pas attendu."
+      },
+      "C9 durchfuehrung/kontrolle.js:211": {
+        "verdict": "PAS UN ECART — aucun correctif",
+        "motif_au_source": "PraesenzKontrolle ne depend pas de KONTROLLE_QK pour la liste qu elle montre : setNachladen(x+1) l.254 est une dependance de son propre useEffect l.105, qui relit kontrolleRepository.liste(wochenTag) et pose `elk`. La liste se relit AUTREMENT (exception nommee par O6). Un correctif sur l invalidation ne changerait rien a ce que cet ecran montre."
+      }
+    },
+    "controles": {
+      "banc_neuf": "6 clauses — rouge 3/6, vert 6/6",
+      "voisins_antraege": "53 fichiers, 642 verts, 0 rouge",
+      "lauf4_citations": "heritage + liens : 26 verts ; d2-waisenzeile rouge SOUS CHARGE puis 4/4 REJOUE SEUL (banc d arbre, dette deja nommee ; le fichier touche ne peut pas porter la phrase cherchee)",
+      "lint": "0",
+      "gate_sweep": "PAS DE PORTE TOUCHEE — le correctif ne sort d aucun repository ; src/diagnose/*.json non touche"
+    },
+    "remplacer_jamais_inserer": {
+      "src/modules/antraege/hooks.js": "72 -> 72 lignes ; bloc remplace :27-33 ; les SIX citations du LAUF 4 (:16, :44, :45, :58, :66, :68) relues une par une APRES la pose, non supposees depuis la position"
+    },
+    "befunde_m4": "relu avant de corriger. Son seul constat antraege (ligne 3, antragStellen/antragBearbeiten/vorschussAbziehen, repository.js:263) est classe « pas-un-defaut » : une ligne semee directement dans state:sonstige_antraege ne produit ni acte ni avis parce que le journal est tenu par la porte. Hors de cette famille, et mon correctif ne va pas dans repository.js.",
+    "ecran_non_relu": "AUCUN compte staging, aucun navigateur, aucun deploiement. La relecture qui FERME appartient a la ligne de mesure, sur trois chemins : pointer un check-in et lire la ligne sans recharger ; corriger l heure d un check-in et relire la liste sans recharger ; deposer une demande et la relire dans « meine » sans recharger."
+  }
 }
