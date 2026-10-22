@@ -5179,7 +5179,7 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 [data-theme=dark] .inp.korr{background:#26221A}
 @media(max-width:640px){.pj-zahl{margin-left:0;align-items:flex-start;text-align:left}}
 /* Wilfrid 18 h 25 : « toutes les colonnes ou il y a des dates : trop d espace, trop large, grossier » — un champ de date a LA LARGEUR D UNE DATE, jamais celle de sa colonne */
-.datum-feld.inp{width:calc(16ch + 44px);max-width:100%;flex:0 0 auto;font-weight:400;text-transform:none}
+.datum-feld.inp{width:calc(16ch + 45px);max-width:100%;flex:0 0 auto;font-weight:400;text-transform:none}
 .datum-feld.inp.w-text,.datum-feld.inp.grow,.datum-feld.inp.voll{width:100%;flex:1 1 auto}
 .datum-feld.inp.cell,.datum-feld.inp.mini{width:calc(16ch + 36px);min-height:40px}
 .inp.w-datum{width:calc(16ch + 44px)}
