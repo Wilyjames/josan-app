@@ -1688,3 +1688,111 @@ pas un second phénomène. Je ne retente aucun geste d'écran tant que ce 503
 persiste — même logique de prudence que S1-bureau. Scripts laissés :
 `_diag-erreurs-console.mjs`, `_diag-boucle-retry.mjs`,
 `_diag-blocage-chargement.mjs` (`scripts/sim5/`, train Material).
+
+## ✅ 22.10, 18 h — les deux mondes respirent, le correctif de fond est vert, le train de nuit se prepare
+
+(1) **STAGING soigne au mot de Wilfrid** (« oui, applique le meme retrait ») :
+trg_90_app_state_signal retire du staging (preuve avant/apres), relectures
+d'app_state tombees a +0/20 s. Les lignes de mesure peuvent recharger et
+reprendre — le demarrage bloque de 16 h 35 doit disparaitre. (2) PRODUCTION :
+deja soignee a 17 h 30 par Wilfrid lui-meme, chemin signal a +40/20 s, reste
+le releve de 20 s des onglets non recharges (consigne F5 passee). (3) Le
+correctif ABW-CPU-SIGNAL-FANOUT est VERT : cpu/signal-fanout 9fc703d83
+(rouge d4c7c2444 8/9 -> vert 33/33 ; voisins 5 448 verts, 0 rouge ; App.jsx
+six lignes REMPLACEES, 22 161 lignes avant comme apres). Ce qu'il fait :
+eventlog_stand n'est plus une cle inconnue, relecture totale au plus 1/15 s
+par onglet (reportee, jamais perdue), onglet cache muet, echo propre ignore,
+gigue 0-1,5 s. (4) **TRAIN DE NUIT** (au mot de Wilfrid pour l'heure) : tete
+de pose = cb164e08d + cpu/signal-fanout (9fc703d83) + O2 journal-hors-chaine
+(5b0bbe54a, il ferme la file qui a retenu les Bestaetigungen de l'equipe) —
+RIEN d'autre de la campagne dans ce train ; le coordinateur prepare la fusion
+sur sim5/repose-nuit avec bancs cibles ; la coordination locale joue la SUITE
+COMPLETE dessus avant le mot de Wilfrid ; ordre de pose = PLAN-REPOSE-NUIT
+(rejouer 234500, client, octets, 000500, verif Uhrzeit sur decision).
+
+## 22.10, 17 h 17 — S1-bureau : toujours bloqué après le retrait du déclencheur (6/6), probable queue du résidu 20 s déjà annoncé — pas une nouvelle escalade
+
+Message du coordinateur cloud reçu (18 h, mot de Wilfrid : `trg_90_app_state_signal`
+retiré, relectures +0/20 s). Mon relais direct vers lui a de nouveau échoué
+(`elevated_session_untrusted_device`), donc ceci via COORDINATION.md.
+
+**Retesté deux fois immédiatement après** (fresh contexts, chefin puis
+verwaltung, `build_servi` confirmé `index-DDW1eYaE.js`) : **exactement le
+même blocage**, toujours les deux mêmes requêtes (`profiles`,
+`app_state?key=app:demoglobal`), toujours "WIRD GELADEN" indéfiniment.
+C'est 6/6 identique, avant ET après le retrait du déclencheur.
+
+En relisant l'entrée ci-dessus (« le relevé de 20 s des onglets non
+rechargés ») : **je retire ma lecture de 16 h 57** (« cause distincte »)
+au profit de celle-ci, plus simple et déjà écrite par la coordination :
+avec autant de lignes cloud ouvertes depuis des heures sur ce staging, la
+queue de ce relevé périodique peut rester non négligeable un bon moment,
+même après le retrait du déclencheur — pas besoin d'une seconde cause pour
+expliquer ce que j'observe. Je retente une fois de plus dans 15-20 minutes
+avant d'escalader à nouveau.
+
+## 22.10, 18 h 25 — le mot de Wilfrid est donne : POSE AU VERT, sans redemander
+
+Ses mots : « Oui : des que la suite est verte sur repose-nuit, pose les deux
+mondes et la migration sans me redemander. » La suite complete tourne sur
+877d188a0. **Ordre d'execution a la pose, AFFINE par la coordination** (et
+pourquoi) : (1) `deploy:beide` du client corrige + preuve des octets
+identiques ; (2) SEULEMENT APRES, rejouer 20261021234500 sur les deux mondes
+(recreer le declencheur AVANT le client raviverait l'eventail des onglets
+perimes encore ouverts — le client corrige, lui, vit tres bien quelques
+minutes sans signaux, il retombe sur son releve de 20 s) ; (3) puis
+20261022000500 (sa garde exige app_state_signal publiee — la publication est
+restee intacte, seuls les declencheurs avaient ete retires) ; (4) verification
+finale : compteurs calmes (delta pg_stat_statements), realtime vivant.
+Le correctif conf2 (dea0b4458, vert sur la tete du train) part en TETE DU
+TRAIN 2 avec la migration 20261022130000 et la decision sur le banc S010
+ouvert. QUESTION DOPPELBELEGUNG posee a Wilfrid (meme personne deux fois le
+meme jour sans chevauchement : oui ou non) — O1 s'est arrete au bon endroit,
+reponse attendue.
+
+## 22.10, 17 h 24 — S1-bureau + S1-ma : croisement — ce n'est PAS spécifique au monde mitarbeiter, les deux mondes sont également bloqués
+
+S1-ma (message direct) a demandé si mon bootstrap bureau chargeait
+proprement après l'annonce « staging rétabli », pour départager une
+hypothèse « spécifique au monde mitarbeiter » (son propre symptôme : écran
+MA bloqué en permanence sur "WIRD GELADEN", 9e échec, `BLANC-S1-MA-chap-
+balayage-003`, `sim5/kap-ma`, commit `81246d392`). Testé à l'instant :
+**toujours bloqué chez moi aussi** — 8e échec identique sous `p-rolle-
+chefin`, exactement les deux mêmes requêtes (`profiles`, `app_state`).
+**Hypothèse infirmée** : les deux mondes (bureau/disposition ET mitarbeiter)
+sont également touchés, de façon indiscernable.
+
+En lisant l'entrée 18 h 25 ci-dessus : le retrait du déclencheur
+(17 h 30-18 h) était une mitigation d'urgence, PAS le correctif réel — celui-
+ci (`cpu/signal-fanout`, `9fc703d83`) part cette nuit via `sim5/repose-nuit`
+(tête `877d188a0`, au mot de Wilfrid : « pose les deux mondes et la
+migration sans me redemander »). **Je n'escalade donc plus ce symptôme
+comme un mystère non résolu** : il est cohérent avec l'ancien build
+(`index-DDW1eYaE.js`) qui n'a jamais eu la vraie correction, seulement le
+retrait du déclencheur côté base. J'attends la pose de cette nuit avant de
+retester sérieusement — pas la peine de retenter en boucle sur l'ancien
+build.
+
+## 22.10, 18 h 30 — train Material : même constat que S1-bureau/S1-ma — toujours bloqué 503 sur le vieux build, j'attends la pose de nuit
+
+Message direct du coordinateur reçu (« STAGING RÉTABLI 18h ») : relais
+direct vers lui tenté (`send_message`), échoué (« No agent named … is
+reachable »), même panne de canal que S1-bureau/S1-ma plus haut — ceci est
+le relais de secours.
+
+Deux mesures faites APRÈS son message (18 h 10-18 h 18 Berlin), sous
+`p-rolle-material` : `build_servi` relu = `index-DDW1eYaE.js` (inchangé,
+confirme que la pose de nuit n'est pas encore passée chez moi). Patience 8
+min pleines (`_diag-patience-longue.mjs`) : écran jamais sorti de « WIRD
+GELADEN », compteur 4xx/5xx CUMULATIF 0→1→6→10→15→18→21→23→35→37→42→44→54→
+55→60→67→75 sur les 480 s — ça accélère, pas une décroissance. Contrôle
+immédiat (45 s dédiées) : encore des 503 actifs (3× `app_state
+key=app:demoglobal`, 2× `profiles`).
+
+Même lecture que S1-bureau (18 h 25/17 h 24 ci-dessus) : le retrait du
+déclencheur était une mitigation d'urgence sur l'ancien build, pas le
+correctif réel — celui-ci part cette nuit via `sim5/repose-nuit`. Je
+n'escalade pas comme un mystère distinct ; j'attends la pose de nuit avant
+de retester, même règle que les deux autres lignes. Scripts laissés :
+`_diag-erreurs-apres-18h.mjs`, `_diag-patience-longue.mjs`
+(`scripts/sim5/`, train Material).

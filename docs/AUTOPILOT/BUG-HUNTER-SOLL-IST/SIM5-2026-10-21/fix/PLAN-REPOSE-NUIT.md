@@ -59,18 +59,29 @@ migrations et toute requête vers la production restent à la fenêtre locale.
 6. **Les personnes** : l'équipe de Wilfrid hors de l'app pendant la fenêtre, ou
    prévenue.
 
-## Ce que le train de nuit emporte (une tête de pose, chaque morceau vert)
+## Ce que le train de nuit emporte — ÉTAT AU 22.10, ~18 h 30
 
-- le correctif `cpu/signal-fanout` (obligatoire : c'est lui qui rend le signal
-  supportable) ;
-- O2 `5b0bbe54a` (aucune porte métier n'attend sa ligne de Verlauf dans la file
-  de sa clé) — déjà dans `sim5/integration` ;
-- les `await` de relecture façon O6 sur `bestaetigung` (O4, banc
-  `BESTAETIGUNG-REFRESH`) SI son rouge est poussé et son vert prouvé ;
-- au mot de Wilfrid seulement : la règle Uhrzeit sans nouvelle Bestätigung
-  (`sim5/feature-istzeiten-zentral` `6772dc9c9`), re-vérifiée dans le même train ;
-- l'écart `ABW-BESTAETIGUNG-CONF2-UPSERT-NACH-TIMEOUT-01` (routé à O2) n'entre
-  que si la coordination principale donne son feu sur le correctif.
+Base nommée par la coordination principale (« rien d'autre »). Tête poussée :
+**`sim5/repose-nuit` = `877d188a0`** (manifeste sur la branche :
+`docs/AUTOPILOT/CPU-2210/REPOSE-NUIT/MANIFESTE.md`).
+
+| Morceau | Commits | État |
+|---|---|---|
+| base | `cb164e08d` | le lot CPU du 22.10 |
+| fanout | `d4c7c2444` rouge → `9fc703d83` vert | 33/33 ; voisins 408 fichiers, 5 448 verts |
+| O2 journal hors chaîne | `4d7821649` rouge → `5b0bbe54a` vert (cherry-pick) | dans le train |
+| complément lot A | `f11bcce75`, re-posé sur `storage.js:735` | OBLIGATOIRE : O2 seul fait rougir 10 bancs |
+| conf2-version | `e6bbffcc5` rouge → `dea0b4458` vert (`sim5/conf2-version`) | 3/3 ; voisins en cours ; n'entre qu'au feu de la coordination principale |
+
+Bancs ciblés de `877d188a0` : 22 fichiers, 291 verts, 0 rouge.
+
+**Laissés dehors :** le banc S010 d'O2 (`9bcfe7d7f`, rouge ouvert « nommé, non
+traité ») ; le reste de `sim5/korrektur` et de `sim5/integration` ; les
+`await` de relecture `bestaetigung` (O4, rouge pas encore poussé) ; la règle
+Uhrzeit (`6772dc9c9`), au seul mot de Wilfrid.
+
+La suite complète sur la tête exacte : fenêtre locale (~55 min). L'heure :
+Wilfrid (« si tu es sûr que tout fonctionne, envoie à la prod »).
 
 ## La pose, dans l'ordre (ordre fixé par la coordination principale, 17 h 35)
 
