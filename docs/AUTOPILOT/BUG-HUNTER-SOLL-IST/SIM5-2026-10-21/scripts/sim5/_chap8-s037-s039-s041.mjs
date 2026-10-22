@@ -340,7 +340,7 @@ async function main() {
       // la saisie telefonisch de S039, qui ne depend pas de cet ecran.
       try { await s037(c.page, resultat); } catch (e) { resultat.erreur_s037 = String(e && e.message || e); }
       try { await s039Verwaltung(c.page, resultat); } catch (e) { resultat.erreur_s039_verwaltung = String(e && e.message || e); }
-    finally { await fermerCompte(c); await browser.close().catch(() => {}); }
+    } finally { await fermerCompte(c); await browser.close().catch(() => {}); }
   }
 
   // ---- Passe 2 : p-rolle-chefin (decisions) ----
