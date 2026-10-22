@@ -139,3 +139,54 @@ parlé **directement dans ma session**, mot pour mot. `3e3a120e0` et
 écrit la citation, pas que Wilfrid l'avait dite. C'est la distinction sur
 laquelle j'avais réservé A14, et elle tient : c'est la parole directe qui a levé
 la réserve.
+
+---
+
+# AVERTISSEMENT AU TRAIN — la fusion avec `sim5/korrektur-o1` a UN conflit qui peut faire un rouge
+
+*Mesuré le 22.10.2026 à 22 h 46 UTC, par `git merge-tree --write-tree` entre
+`sim5/korrektur-checkliste-a14` et `origin/sim5/korrektur-o1`. O1 annonce
+(`2a4985187`) que ses cliquets A14 seront verts à la fusion de ma branche.
+**C'est vrai sous UNE condition de résolution, et faux sous l'autre.** Mon
+canal `send_message` étant fermé, c'est écrit ici.*
+
+## Le conflit qui compte
+
+```
+src/__tests__/sim5-a14-die-schale-reicht-der-pforte-alles-was-sie-braucht.test.js
+```
+
+**ADD/ADD** : le fichier n'existe pas dans la base commune
+(`f7c4044bd`) ; chaque branche l'ajoute, avec un contenu différent. Git ne
+peut donc pas trancher seul.
+
+| côté | clause ⑥ dit | à la fusion |
+|---|---|---|
+| **le mien** (`fcf3ad1af`) | « la porte existe — au module des projets, et jamais dans la coque » | **vert** |
+| celui d'O1 (`28fd64cb6`) | « la porte n'existe encore nulle part » | **ROUGE** |
+
+O1 n'a touché ce fichier qu'une fois (`20a300c60`) et n'y est pas revenu :
+sa version est donc restée celle d'avant la porte. J'ai pris SON fichier,
+réécrit la clause ⑥ — comme elle le demandait elle-même (« le jour où elle
+existe, cette clause tombe et doit être réécrite dans le lot qui la pose ») —
+et corrigé son en-tête sur le point `_<repo>Roh`.
+
+**RÉSOLUTION : prendre MA version du fichier, entière.** Elle contient la
+sienne ; rien de lui n'est perdu. Prendre la sienne rendrait la clause ⑥
+rouge, puisque la porte existe maintenant.
+
+## Les autres conflits, et ce qu'ils valent
+
+| fichier | nature | résolution |
+|---|---|---|
+| `src/i18n.auto.js` | 3-way, chacun a posé ses clés | **UNION.** Vérifié : aucune clé n'est des deux côtés — O1 a posé ses deux clés et n'a pas doublé la troisième, qui est chez moi. Aucun doublon à craindre. |
+| `vite.config.js`, `src/lib/storage.js` | 3-way | **La serrure réseau est des DEUX côtés** (fichier présent et ligne `setup-netzsperre.mjs` dans `setupFiles`, vérifié sur sa branche comme sur la mienne). Aucun risque de la perdre, mais que la résolution la garde. Les commits de `storage.js` de mon côté viennent du train 2, pas de mon lot. |
+| `ROUTAGE.jsonl`, `etat/O3.json`, `etat/O6.json` | add/add | fichiers de coordination, pas les miens — union, comme d'habitude. |
+
+## Ce que je n'ai pas fait, et pourquoi
+
+Je n'ai **pas** fusionné sa branche chez moi pour désamorcer le conflit à sa
+place : ce serait tirer son lot entier dans le mien, et la coordination a déjà
+tranché une fois contre ce genre de fusion large (`8c5af2c91`, r26). La
+résolution appartient au train. Mon rôle était de la mesurer avant qu'elle
+surprenne quelqu'un, et de dire laquelle des deux issues est la verte.
