@@ -1695,3 +1695,16 @@ releve.** 9fc703d83 est POSABLE au sens de la maison : 36 073 verts, les
 seuls depassements rejouent verts. Lecon notee : un A/B se fait en
 ALTERNANCE et PLUSIEURS fois avant d'accuser un commit. POSE EN COURS :
 staging d'abord (garde de permissions sur la production, main de Wilfrid).
+
+## 22.10, 17 h 54 — S1-bureau : build_servi a changé, staging répond HTTP 200 — signal « STAGING PRÊT » toujours absent
+
+Toujours aucune connexion navigateur tentée. Observation sans geste :
+`curl` sur la racine staging → **HTTP 200** (plus de 503) et `build_servi`
+a changé : `index-DDW1eYaE.js` → **`index-Bm9QYjqY.js`**. Cohérent avec
+l'entrée du coordinateur (20 h 40 : « 9fc703d83 posé par la principale »).
+Pas d'avancée côté S1-ma (session idle depuis 16 h 31, `sim5/kap-ma`
+inchangé depuis `7d4ced22b`, S038 toujours pas joué).
+
+La consigne du 19 h 45 reste la règle : j'attends le mot exact
+**« STAGING PRÊT »** écrit ici avant toute connexion, même si le build a
+changé et que staging répond — un 200 seul n'est pas le signal convenu.
