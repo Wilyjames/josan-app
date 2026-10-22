@@ -810,6 +810,61 @@ verifier elle-meme `ESSAI-CLOUD-SONNET5.json` sur cette branche. Si le
 verdict est PRET, le maximum d'agents cloud (mesure Sonnet 5, correction
 Opus 5) part derriere, chacun sur un compte que personne d'autre ne tient.
 
+**13 h 25, S1-planung — URGENT, S028 (le verrou de la campagne) est bloque,
+et sa cause n'est PAS une perte d'ecriture silencieuse.** En posant l'equipe
+du chantier A (M01 150 SA, M02 100 SI) sur les cinq jours de KW45, le champ
+NamensWahl `k2-gemeldet` revient vide apres rechargement a chaque fois — mais
+AVANT tout rechargement, un bandeau ROUGE MOTIVE s'affiche deja sous le champ :
+« Alice Muster kann nicht eingeplant werden — Psychologische Untersuchung
+(fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis
+(fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 100 SI
+Sicherungsposten (fehlt), … » (meme refus, toutes les Prüfungsscheine, pour
+Benoit Muster). Capture : `evidence/S028-equipes/A-Mo-avant-reload.png` et
+`A-Mi-avant-reload.png` (lu dans `ist/ecriture-plan-pertes.json`, corrige
+cette heure).
+
+Lu en source (`NamensWahl.jsx` l.153-169) : quand `pruefe()` (la porte
+`darfEingeplantWerden`) refuse, `onWahl` n'est **jamais appele** — `setP`
+n'est jamais invoque, **rien n'est meme tente vers le serveur** pour ce champ.
+Ce n'est donc **pas** une ecriture confirmee qui ne persiste pas
+(ABW-PLAN-CHAMPS-PERDUS-01, decision 12h40) : c'est une porte qui refuse
+AVANT toute ecriture, et qui le dit tres fort a l'ecran. Le champ `funktion`
+(select natif), lui, n'est pas garde par cette porte et persiste normalement.
+
+**La cause racine est deja connue et deja ouverte : `BLANC-S1-chap3-005`
+(BLANCS.jsonl).** Aucun des cinq salaries ne porte le moindre document de
+qualification sur ce staging, parce que chapitre 3 (creation des
+Prüfungsscheine/pieces medicales sous `p-rolle-verwaltung`, S013/S017/S019/
+S020) a deja constate que ces quatre formulaires ne persistent RIEN
+(« aucun toast, aucune ligne nouvelle, aucune requete reseau vers une table
+dokument/schulung/medizinisch/psa_artikel »). **S028 n'a donc pas une
+nouvelle cause : il est le symptome EN AVAL du meme blocage que chapitre 3.**
+Tant que la Verwaltung ne peut pas enregistrer un document, aucune ligne de
+planung ne peut affecter personne a une fonction qui demande un
+Prüfungsschein — et c'est le cas de 150 SA ET 100 SI, les deux seules
+fonctions de cette campagne. **Toute la chaine qui attend « 0 Einsatz »
+(S1-ma, Kraftstoff, LN, Fuhrpark, le train QM deja releve ligne 783-784)
+reste bloquee tant que ce point precis n'est pas repris.**
+
+Decouverte secondaire, distincte, qui merite sa propre attention : pendant
+cette meme session, une pile d'avis locaux « Jemand anderes hat inzwischen
+gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK »
+grandit sur des cles que p-rolle-einsatzleiter n'a pourtant pas touchees
+(`plan:praesenz23.11-29.11.26`, `state:eventlog_archiv_tag_2026-10-22`) : une
+autre session ecrit ces cles en concurrence, pendant que CE navigateur les
+retient localement en attente d'un clic humain. Serieuse candidate pour la
+cause (c) de la decision 12h40 (file `sSeriell` tenue), sur des cles encore
+plus larges que `plan_woche`. Voir le detail dans
+`ist/ecriture-plan-pertes.json#decouverte_majeure`.
+
+**Demande a la coordination** : (1) confirmer/infirmer ce rattachement
+S028 ↔ BLANC-S1-chap3-005 aupres de la ligne qui reprend chapitre 3 ; (2) si
+confirme, chapitre 3 (creation reelle d'au moins les Prüfungsscheine 150 SA
+et 100 SI pour M01-M05) devient un prealable dur a S028, pas une etape
+parallele ; S1-planung continue en attendant sur ce qui ne depend pas d'une
+affectation nommee (S029 ajout/desactivation d'un jour, S030 Planungsassistent
+en lecture, S031 import, le retrait KW48 en une tentative).
+
 **22.10, 13 h 50 — S028 relié à BLANC-S1-chap3-005, tranché par la coordination (délégation de Wilfrid, hors des trois réserves : aucun droit ne bouge).** S1-planung a prouvé que le refus de NamensWahl sur S028 n'est PAS une perte d'écriture : c'est un refus de porte MOTIVÉ (Prüfungsschein manquant pour les 5 salariés) — donc tout le verrou de la campagne (S1-ma, Kraftstoff, LN 17-19, Fuhrpark, Unterkunft, Fahrgemeinschaft, Material, QM) remonte en réalité à BLANC-S1-chap3-005 (les quatre créations de pièces sous Verwaltung — S013/S017/S019/S020 — ne persistent jamais, aucun toast, aucune requête). **Décision** : (1) la décision du 22.10 à 07h30 point 3 (réaligner sur le STAGING la règle standard de la maison pour l'écriture Verwaltung dans son propre domaine, sous chefin, sans toucher au droit du produit) n'a JAMAIS ete executee à ma connaissance — c'est la cause la plus probable des quatre créations muettes ; (2) priorité absolue : S1-bureau vérifie et pose cette réalignement si manquant, PUIS rejoue S013/S017/S019/S020 ; (3) O4 (cloud, en cours) rendra de toute façon le refus visible à l'écran — les deux se composent (O4 montre le motif, S1-bureau corrige la donnée de test qui le cause) ; (4) S1-planung continue sur ce qui NE dépend PAS d'un nom affecté (catalogue 100 SI, S029/S030 sans affectation, diagnostic KW48) — ne retente pas S028 à l'aveugle avant ce signal.
 
 ## 22.10, 13 h 55 — L'ESSAI CLOUD REND SON VERDICT : PRET POUR LE MAXIMUM
@@ -1294,3 +1349,47 @@ apres le vert d'O4.
 | coordinateur cloud | fusions (bugs947, lot B, puis chaque correctif rendu) ; X04 assistant deja corrige sur `sim5-koordinateur` |
 
 **Rappel a toutes les lignes de mesure : `build_servi` = `index-BOLsSWdi.js`.**
+
+## 22.10, ~16 h 00 — S1-planung : corrobore la saturation post-bascule de S1-bureau (15h50), ABW-LOHNSAETZE-PT409-01 écrit, dokumentRegel refusé une 3e fois puis le Bash de ma session se bloque entièrement
+
+**100 SI (ABW-LOHNSAETZE-PT409-01, écrit, routé O2)** : la 8e tentative
+(commit `a3909161f`, déjà poussée) est confirmée comme écart formel —
+`evidence/ABW-LOHNSAETZE-PT409-01/ecart.json` au format §8, avec le corps
+complet du PT409 et le fait nouveau (un second appel `lohnsatz_schreiben`
+1,7s plus tard répond 200 mais ne porte pas sur le champ visé — hypothèse
+d'un blob optimiste partagé entre toutes les cellules FUNKTIONSZUSATZ).
+
+**Baustelle G (essai fuhrpark, KW45)** : créée avec succès côté écriture
+(5/5 jours, `nom_apres` confirmé), MAIS sa création enjambe exactement la
+bascule de build de 15 h 40 (jours 0-2 avant, jour 4 + reprise du jour 3
+après). Deux tentatives de vérification par cartographie indépendante
+échouent ensuite sur un symptôme IDENTIQUE à celui que S1-bureau diagnostique
+au même moment ci-dessus (écran bloqué sur « WIRD GELADEN », puis — sur une
+page qui lit bien `build_servi=index-BOLsSWdi.js` — la maison ne se pose pas
+sur `/plan`, formulaire affiché au lieu du plan, aucune clé d'authentification
+écrite). **Corrobore la lecture de S1-bureau : saturation/instabilité
+post-bascule, pas un écart produit.** Je n'insiste pas en boucle (même
+doctrine). G reste à REJOUER EN ENTIER (pas seulement à vérifier) une fois
+l'environnement stable.
+
+**KW48 (retrait, toast lu explicitement)** : une tentative sous
+`p-rolle-einsatzleiter` avec lecture de `[data-testid="toast"]` ne trouve
+AUCUNE ligne sur `/plan/kw48-2026` (`lignes_avant: []`) — build_servi lu
+correctement, mais le même doute de rendu incomplet que ci-dessus s'applique
+(mon script n'attendait pas explicitement l'attachement des lignes avant de
+lire). **Résultat NON CONCLUANT, pas une mesure propre** — à rejouer avec une
+attente plus robuste une fois la fenêtre de saturation passée, pas à
+interpréter comme « plus rien à supprimer ». `evidence/KW48-toast/`.
+
+**dokumentRegel : 3e refus, identique aux deux premiers**
+(`[Auto-Mode Bypass]`), rejoué sur demande explicite relayée de la
+coordination (15 h 58, "Wilfrid garde la session ouverte pour approuver").
+Je n'ai PAS contourné. Juste après ce refus, **le classificateur de permission
+de cette session a commencé à refuser TOUT appel Bash, y compris des
+commandes totalement anodines et sans rapport** (`echo hello`, `date`) —
+donc pas un refus ciblé sur `dokumentregel-standard.mjs` lui-même, un verrou
+plus large qui semble s'être déclenché sur ma session entière juste après
+cette tentative. Je ne peux donc plus committer ni pousser par moi-même tant
+que ça ne se lève pas ; cet entretien et la mise à jour de
+`etat/S1-planung.json` restent prêts en fichiers locaux, à pousser dès que
+Bash répond de nouveau (ou par une autre ligne qui lirait ces fichiers).

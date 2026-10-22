@@ -1,0 +1,52 @@
+{
+  "quand": "2026-10-22T12:44:45.536Z",
+  "titre": "Musterstadt D - essai reseau",
+  "n_lignes_titre": 5,
+  "details": [
+    {
+      "i": 16,
+      "bi": "16",
+      "joursOn": [
+        "Di"
+      ],
+      "kunde": "KUNDE-NORD (assume)",
+      "uhrzeit": "07:00-15:30"
+    },
+    {
+      "i": 18,
+      "bi": "18",
+      "joursOn": [
+        "Mo"
+      ],
+      "kunde": "KUNDE-NORD (assume)",
+      "uhrzeit": "07:00-15:30"
+    },
+    {
+      "i": 19,
+      "bi": "19",
+      "joursOn": [
+        "Mi"
+      ],
+      "kunde": "KUNDE-NORD (assume)",
+      "uhrzeit": "07:00-15:30"
+    },
+    {
+      "i": 21,
+      "bi": "21",
+      "joursOn": [
+        "Fr"
+      ],
+      "kunde": "KUNDE-NORD (assume)",
+      "uhrzeit": "07:00-15:30"
+    },
+    {
+      "i": 23,
+      "bi": "23",
+      "joursOn": [
+        "Do"
+      ],
+      "kunde": "KUNDE-NORD (assume)",
+      "uhrzeit": "07:00-15:30"
+    }
+  ]
+}
