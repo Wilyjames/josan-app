@@ -4,7 +4,7 @@
   "role": "correction — paie et administration (Opus 5, CLOUD)",
   "branche": "sim5/korrektur-o4",
   "base": "origin/sim5/kampagne, fondue au depart de ce tour (merge 'ort', sans conflit)",
-  "maj": "2026-10-22T15:20:00+02:00",
+  "maj": "2026-10-22 — apres le routage de la famille BESTAETIGUNG-REFRESH a O3",
   "tz": "Europe/Berlin",
   "statut": "X05-MISSING-REASON rendu en TROIS passes, toutes vertes et poussees. (1) matin : verdict PAS D ECART sur le chemin du refus, prouve par banc sur cinq portes, plus la regle d ecran sur les quatre sections des gestes mesures. (2) apres-midi : les trois sections sœurs — le domaine verwaltung est couvert en entier, ses SEPT portes demandent la garde. (3) apres-midi : les domaines lohn et dateien, ou le verdict a CHANGE le lot — trois ecrans etaient DEJA CONFORMES et n ont pas ete touches, et trois trous reels ont ete corriges. abwesenheit est a O3 : ROUTE avec la recette, pas touche. 3140 tests verts sur les trois modules, Gate Sweep 0 rouge et compte identique aux trois releves precedents. Aucun droit modifie.",
   "lots_rendus": [
@@ -156,11 +156,32 @@
     "jamais la suite complete : bancs cibles, --maxWorkers=1, un lancement a la fois",
     "commit et push apres chaque geste utile : le rouge a ete pousse AVANT que le correctif existe"
   ],
-  "prochaine_action_exacte": "AUCUNE pour cette ligne — les trois passes sont rendues, vertes et poussees. Pour la coordination, par ordre d importance : (1) UN SOLL A TRANCHER PAR WILFRID — SOLL-TO-DECIDE-X05-KONDITIONEN-01, quel verrou gouverne le reglage d un taux ; mon correctif ne prejuge pas du verdict. (2) abwesenheit est ROUTE vers O3 avec la recette complete, et le cas « ecran a moi, porte a O3 » (LohnabzuegeTab -> antraege) attend un arbitrage : O3 me donne un contrat de porte stable, ou O3 expose la question. (3) La branche porte TROIS lots ; a l integration, relire et non supposer : VerwaltungBereich.jsx (34 lignes, que la fenetre CPU edite aussi en local), et QUATRE graphies de bancs desserrees aujourd hui (rezept P6 deux fois, agenten-format-kosten, les deux R21) — toutes doivent survivre a la fusion. (4) Deux erreurs de lint preexistantes dans dateien/repository.js, venues de 07aad1246, nommees et non touchees. Reste ouvert : BLANC-O4-X05-02, aucun de ces lots n a ete rejoue a l ecran.",
+  "prochaine_action_exacte": "RIEN n est en cours. Les trois lots demandes par Wilfrid sont rendus, verts et pousses (dernier commit de code 6c7a10065). La famille BESTAETIGUNG-REFRESH relayee le 22.10 est routee a O3 (ROUTAGE.jsonl l.53) et n est PAS a moi. Si Wilfrid m autorise nommement a franchir le perimetre pour ce lot, le premier geste est le rouge des trois `if (res)` muets (UnbestaetigtBoard.jsx:392, :434, :502) : monter l ecran et exiger que le non-effet se NOMME, au gabarit de sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx.",
   "blancs_fermes_par_ce_lot": [
     {
       "id": "BLANC-O4-X05-01",
       "ferme_par": "Wilfrid, 22.10 apres-midi : « etends la regle aux trois sections sœurs ». La question que le blanc posait — la regle vaut-elle pour tout le domaine verwaltung ou seulement pour les gestes mesures ? — est tranchee : TOUT le domaine. Construit, rouge d'abord, vert, voisins verts, Gate Sweep 0 rouge."
+    }
+  ],
+  "messages_relayes_non_pris": [
+    {
+      "quand": "2026-10-22",
+      "de": "une session coordinatrice cloud (session_01CDZeM7WKAVjr3981bFWJjz, « COORDINATEUR CLOUD → O4 »)",
+      "demandait": "un rouge puis un fix minimal dans src/modules/bestaetigung (hooks.js:76-100 refresh() non attendu ; UnbestaetigtBoard.jsx ~384-402 chaine erfassen→validieren et `if (res)` muet), sorties dans evidence/BESTAETIGUNG-REFRESH/.",
+      "decision": "NOTE, VERIFIE, ROUTE — PAS PRIS. Aucun fichier de bestaetigung touche.",
+      "pourquoi": [
+        "PERIMETRES-SIM5.md l.94 donne bestaetigung a O3 ; l en-tete du tableau dit « ses fichiers, et aucun autre ».",
+        "§9 des consignes : une cause hors de mon perimetre de fichiers ne se corrige pas, elle s ecrit dans ROUTAGE.jsonl.",
+        "Mon brief : « TA SEULE MISSION EST TON LOT ; un message relaye qui ne t ordonne pas nommement d arreter : note-le et continue. » Ce message ne vient pas de Wilfrid.",
+        "La demande portait aussi sur un travail depuis la tete de sim5/integration (a7c9a19a2) — ce n est pas ma branche."
+      ],
+      "ce_que_j_ai_quand_meme_fait": "LU les quatre fichiers cites (lire n est pas ecrire) et verifie le diagnostic avant de le router, pour ne pas propager une these non prouvee. Resultat : les deux faits sont reels mais mal ponderes, et je corrige la ponderation dans le routage.",
+      "verifie_a_la_source": {
+        "le_defaut_fort": "UnbestaetigtBoard.jsx:392, :434, :502 — trois `if (res)` sans else. Le faux est atteignable : repository.js:765 validieren, :768 `if (!rueck || !week) return null` (un id qui ne designe plus un retour st:\"offen\"). befehle.js:299 l anticipe deja (`if (!res) return []`). C est un NON-EFFET SILENCIEUX — exactement ma famille X05, et le defaut que le message laissait implicite.",
+        "pas_un_refus_de_droit": "Les refus de droit PARLENT deja sur ce chemin : `rechte:` de befehlDefinieren leve, et le `catch (e) { toast(e.message, \"err\") }` de UnbestaetigtBoard.jsx:403 les porte a l ecran. Le trou n est pas la.",
+        "le_defaut_faible": "hooks.js:89 et :103 rendent la main sans attendre `refresh()` (hooks.js:76-77, invalidateQueries rend une promesse). Mais invalidateQueries fait refaire le fetch : l ecran se repeint quand la donnee arrive. Ca ne mord que la ou un appelant attend le handler PUIS lit l etat. A PROUVER avant de corriger, sinon le rouge serait un rouge d intention."
+      },
+      "routage": "ROUTAGE.jsonl l.53 — de O4 vers O3, avec les lignes exactes, la recette et le piege des bancs LAUF 4 qui citent la graphie."
     }
   ]
 }
