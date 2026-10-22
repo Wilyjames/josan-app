@@ -1534,3 +1534,26 @@ TRAIN 2 avec la migration 20261022130000 et la decision sur le banc S010
 ouvert. QUESTION DOPPELBELEGUNG posee a Wilfrid (meme personne deux fois le
 meme jour sans chevauchement : oui ou non) — O1 s'est arrete au bon endroit,
 reponse attendue.
+
+## 22.10, 17 h 24 — S1-bureau + S1-ma : croisement — ce n'est PAS spécifique au monde mitarbeiter, les deux mondes sont également bloqués
+
+S1-ma (message direct) a demandé si mon bootstrap bureau chargeait
+proprement après l'annonce « staging rétabli », pour départager une
+hypothèse « spécifique au monde mitarbeiter » (son propre symptôme : écran
+MA bloqué en permanence sur "WIRD GELADEN", 9e échec, `BLANC-S1-MA-chap-
+balayage-003`, `sim5/kap-ma`, commit `81246d392`). Testé à l'instant :
+**toujours bloqué chez moi aussi** — 8e échec identique sous `p-rolle-
+chefin`, exactement les deux mêmes requêtes (`profiles`, `app_state`).
+**Hypothèse infirmée** : les deux mondes (bureau/disposition ET mitarbeiter)
+sont également touchés, de façon indiscernable.
+
+En lisant l'entrée 18 h 25 ci-dessus : le retrait du déclencheur
+(17 h 30-18 h) était une mitigation d'urgence, PAS le correctif réel — celui-
+ci (`cpu/signal-fanout`, `9fc703d83`) part cette nuit via `sim5/repose-nuit`
+(tête `877d188a0`, au mot de Wilfrid : « pose les deux mondes et la
+migration sans me redemander »). **Je n'escalade donc plus ce symptôme
+comme un mystère non résolu** : il est cohérent avec l'ancien build
+(`index-DDW1eYaE.js`) qui n'a jamais eu la vraie correction, seulement le
+retrait du déclencheur côté base. J'attends la pose de cette nuit avant de
+retester sérieusement — pas la peine de retenter en boucle sur l'ancien
+build.
