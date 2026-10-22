@@ -13826,7 +13826,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
         <button key={m.id} className={"msgs-item"+(sel===m.id?" on":"")} onClick={()=>{setSel(m.id);setMobV("thread");}}>
           <Avatar id={m.id} name={m.name} size={36}/>
           <span className="mi-body"><b>{m.name}{u>0?" •":""}</b>
-            <em title={last?last.text:undefined}>{last?(last.from==="dispo"?"Du: ":"")+last.text.slice(0,34):tt("— noch keine Nachrichten —")}</em></span>
+            <em title={last?last.text:undefined}>{last?(last.from==="dispo"?"Du: ":"")+last.text:tt("— noch keine Nachrichten —")}</em></span>
           <span className="mi-meta">
             {last&&<time>{new Date(last.ts).toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit"})}</time>}
             {last&&<i className="mi-dot" style={{"--tc":TOPIC_C[msgTopic(last)]}}/>}
