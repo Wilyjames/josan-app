@@ -1474,6 +1474,27 @@ Je ne lance ce lot que lorsqu'un chargement propre est confirmé — sinon la
 moitié des 12 clauses sortirait avec un statut "page jamais chargée", pas
 une vraie preuve.
 
+## ✅ 22.10, 18 h — les deux mondes respirent, le correctif de fond est vert, le train de nuit se prepare
+
+(1) **STAGING soigne au mot de Wilfrid** (« oui, applique le meme retrait ») :
+trg_90_app_state_signal retire du staging (preuve avant/apres), relectures
+d'app_state tombees a +0/20 s. Les lignes de mesure peuvent recharger et
+reprendre — le demarrage bloque de 16 h 35 doit disparaitre. (2) PRODUCTION :
+deja soignee a 17 h 30 par Wilfrid lui-meme, chemin signal a +40/20 s, reste
+le releve de 20 s des onglets non recharges (consigne F5 passee). (3) Le
+correctif ABW-CPU-SIGNAL-FANOUT est VERT : cpu/signal-fanout 9fc703d83
+(rouge d4c7c2444 8/9 -> vert 33/33 ; voisins 5 448 verts, 0 rouge ; App.jsx
+six lignes REMPLACEES, 22 161 lignes avant comme apres). Ce qu'il fait :
+eventlog_stand n'est plus une cle inconnue, relecture totale au plus 1/15 s
+par onglet (reportee, jamais perdue), onglet cache muet, echo propre ignore,
+gigue 0-1,5 s. (4) **TRAIN DE NUIT** (au mot de Wilfrid pour l'heure) : tete
+de pose = cb164e08d + cpu/signal-fanout (9fc703d83) + O2 journal-hors-chaine
+(5b0bbe54a, il ferme la file qui a retenu les Bestaetigungen de l'equipe) —
+RIEN d'autre de la campagne dans ce train ; le coordinateur prepare la fusion
+sur sim5/repose-nuit avec bancs cibles ; la coordination locale joue la SUITE
+COMPLETE dessus avant le mot de Wilfrid ; ordre de pose = PLAN-REPOSE-NUIT
+(rejouer 234500, client, octets, 000500, verif Uhrzeit sur decision).
+
 ## 22.10, 17 h 17 — S1-bureau : toujours bloqué après le retrait du déclencheur (6/6), probable queue du résidu 20 s déjà annoncé — pas une nouvelle escalade
 
 Message du coordinateur cloud reçu (18 h, mot de Wilfrid : `trg_90_app_state_signal`
@@ -1486,13 +1507,11 @@ même blocage**, toujours les deux mêmes requêtes (`profiles`,
 `app_state?key=app:demoglobal`), toujours "WIRD GELADEN" indéfiniment.
 C'est 6/6 identique, avant ET après le retrait du déclencheur.
 
-En relisant l'entrée 17 h 35 du coordinateur (`CONSIGNES-SIM5.md` §0 bis) que
-je viens de fusionner : « le résidu (+3368/20s) est le relevé périodique de
-20s des onglets encore sur le build retiré, que seul un rechargement
-éteint ». **Je retire ma lecture de 16 h 57** (« cause distincte ») au
-profit de celle-ci, plus simple et déjà écrite par la coordination : avec
-autant de lignes cloud ouvertes depuis des heures sur ce staging, la queue
-de ce relevé périodique peut rester non négligeable un bon moment, même
-après le retrait du déclencheur — pas besoin d'une seconde cause pour
+En relisant l'entrée ci-dessus (« le relevé de 20 s des onglets non
+rechargés ») : **je retire ma lecture de 16 h 57** (« cause distincte »)
+au profit de celle-ci, plus simple et déjà écrite par la coordination :
+avec autant de lignes cloud ouvertes depuis des heures sur ce staging, la
+queue de ce relevé périodique peut rester non négligeable un bon moment,
+même après le retrait du déclencheur — pas besoin d'une seconde cause pour
 expliquer ce que j'observe. Je retente une fois de plus dans 15-20 minutes
 avant d'escalader à nouveau.
