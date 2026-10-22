@@ -1432,3 +1432,28 @@ retenter Verlauf qui/quand, la ligne LO d'octobre, et le balayage demandé —
 je ne relance pas ces trois points tout de suite pour ne pas resolliciter
 un pooler encore en décroissance. Réponse envoyée au coordinateur cloud
 avec cette réconciliation.
+
+## ⛔ 22.10, 17 h — GEL DU FIL CPU, ordre de Wilfrid (ses mots)
+
+« en ce moment quand on ecrit en production ca saute... stp ne travaille plus
+sur le cpu problem pour l instant... laisse la version d hier.. ne change plus
+rien. » **Donc : la version d'hier (index-DDW1eYaE.js) reste servie sur les
+deux mondes, RIEN ne change, aucune pose, aucune migration, aucune sonde de
+production, et le correctif cpu/signal-fanout est mis en PAUSE** (ce qui est
+deja ecrit se pousse et s'arrete la). Le symptome qu'il decrit (« ecrire en
+production ca saute ») est coherent avec la queue de l'incident : les onglets
+encore sur le nouveau build maintiennent la relecture en eventail tant qu'ils
+n'ont pas recharge ; cela decroit tout seul — et on n'y touche pas, c'est
+l'ordre. **La campagne SIM5 continue normalement** (mesures, corrections O*,
+integration) : seul le fil CPU est gele, jusqu'au mot de Wilfrid.
+
+## 22.10, 17 h 00 — GEL TOTAL DU CHANTIER CPU (mot de Wilfrid) ; SIM5 CONTINUE
+
+Wilfrid : « ne travaille plus sur le probleme CPU, laisse la version d'hier,
+ne change plus rien ». **`index-DDW1eYaE.js` reste servi sur les deux mondes
+et rien ne change jusqu'a son mot** : aucune pose, aucune migration, aucune
+mesure de production. Le correctif ABW-CPU-SIGNAL-FANOUT est pousse tel quel
+sur `cpu/signal-fanout` (rouge d4c7c2444, correctif ccf4bcc8a ECRIT mais NON
+VERIFIE) et n'est plus touche. **La campagne SIM5 continue normalement** :
+mesures, corrections O*, integration des lots de la campagne — seul le fil
+CPU est gele. `build_servi` attendu : `index-DDW1eYaE.js`.
