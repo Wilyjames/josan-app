@@ -6,8 +6,8 @@
   "comptes_a_moi": [
     "p-rolle-kraftstoff"
   ],
-  "maj_le": "2026-10-22T23:50:00+02:00 (heure de recit de la campagne ; vu depuis COORDINATION.md commit 998330ea5 / CONSIGNES-SIM5.md commit b1355e642)",
-  "statut_global": "BLOQUE SUR LA CONNEXION elle-meme cette passe (12 echecs sur 14 tentatives, deux chemins de garde distincts) -- S073 (prerequis du chapitre 15) TOUJOURS PAS JOUE par S1-ma a cette heure non plus, verifie par lecture de la branche sim5/kap-ma. Rien a corriger cote Kraftstoff : ni un ecart d'application, ni un geste a jouer qui n'attende pas deja quelque chose.",
+  "maj_le": "2026-10-22T18:35:00Z (reel)",
+  "statut_global": "CRENEAU 9 RENDU (18h34-18h35 UTC) : UNE SEULE connexion tentee, ECHEC AVANT build_servi -- gardeJeuPoser (garde-reseau.mjs, via comptes.mjs#ouvrirCompte) a abandonne 3 requetes spontanees (POST /auth/v1/token, GET /rest/v1/profiles), 'Keine Verbindung zum Server'. Classe BLOQUE_ENV, preuve dans BLANCS.jsonl (BLANC-S1bis-002-CONTREVERIF-KRAFTSTOFF-3) et evidence/kap15-creneau9-passe-unique/rapport.json. Rendu le creneau SANS INSISTER (regle du coordinateur). Les 4 regles Wilfrid (ZWEITBELEG/FREIGABE/TREFFPUNKT/DOPPELBELEG) et la verification 523 restent A REFAIRE au prochain tour (relais desormais SANS HORLOGE, COORDINATION.md 20h45 reel point d).",
   "pose_du_debut_de_passe": [
     "git fetch origin && git checkout sim5/kap-15-kraftstoff",
     "npm ci (452 paquets, OK)",
@@ -135,5 +135,17 @@
     "format_de_preuve_exige": "Pour CHACUNE des trois : verdict PASS ou FAILED, avec capture(s) d'ecran (filtrees aux 5 identites de jeu uniquement) et heure A LA SECONDE. Une fonction ABSENTE de l'ecran = BLANC 'a construire' (ordre du 14h15), ni un PASS ni un FAILED -- ne pas la classer comme ecart si elle n'existe simplement pas encore.",
     "ne_rien_corriger": "Je ne corrige RIEN sur ces trois points : O6 (module kraftstoff) code APRES ma preuve, rouge d'abord. Mon seul role est la preuve a l'ecran.",
     "effet_de_bord_paie": "Si l'actualisation du montant (regle 2) touche le Tankgeld (clause 269), noter le montant exact AVANT/APRES -- la ligne Lohn le relira a son tour suivant (creneau 4 deja rendu a 23h10, ou creneau 13 a 00h40)."
+  },
+  "creneau_9_resultat": {
+    "quand": "2026-10-22T18:34:33Z a 2026-10-22T18:35:04Z (31s, echec avant d'atteindre la page)",
+    "script_utilise": "scripts/sim5/kap15-creneau9-passe-unique.mjs (ecrit cette passe, node --check OK avant execution)",
+    "erreur_exacte": "connexion refusee pour p-rolle-kraftstoff : « Keine Verbindung zum Server » : l'ecran de travail est hors d'atteinte, la session n'y est pour rien",
+    "detail_garde": "console : 'p-rolle-kraftstoff : 3 ecriture(s) spontanee(s) arretee(s) par la garde — POST /auth/v1/token, GET /rest/v1/profiles' -- cette fois c'est gardeJeuPoser (garde-reseau.mjs) qui abandonne, AVANT tout retour serveur observe (pas confirme comme 503 cette fois, contrairement a BLANC-...-2).",
+    "build_servi_lu": null,
+    "ecrans_atteints": [],
+    "classement": "BLOQUE_ENV (BLANC-S1bis-002-CONTREVERIF-KRAFTSTOFF-3, 3e contre-verification independante de la meme famille)",
+    "4_regles_wilfrid": "AUCUNE testee (connexion jamais etablie) -- ABW-KRAFTSTOFF-ZWEITBELEG-01/-FREIGABE-01/-DOPPELBELEG-01 restent A TESTER ; ABW-KRAFTSTOFF-TREFFPUNKT-01 deja identifie NON TESTABLE avec mon compte (ecran MA, pas gestionnaire) -- a deleguer, code relu : aucune occurrence de 'Treffpunkt' dans src/modules/kraftstoff/ (indice fort de BLANC a construire, a confirmer par une ligne MA).",
+    "523_verbrauch": "NON teste (connexion jamais etablie).",
+    "a_refaire_au_prochain_tour": "Script deja pret (kap15-creneau9-passe-unique.mjs) -- relancer une SEULE fois au prochain tour du relais sans horloge, sans modification sauf si le build_servi attendu change."
   }
 }

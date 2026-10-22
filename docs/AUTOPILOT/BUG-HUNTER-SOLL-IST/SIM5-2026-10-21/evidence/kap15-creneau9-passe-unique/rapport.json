@@ -1,0 +1,8 @@
+{
+  "quand_debut": "2026-10-22T18:34:33.555Z",
+  "creneau": "9 (00h00 narratif), Soll + 523 + 4 regles Wilfrid (ABW-KRAFTSTOFF-ZWEITBELEG-01/-FREIGABE-01/-TREFFPUNKT-01/-DOPPELBELEG-01)",
+  "build_servi_attendu": "index-Bm9QYjqY.js",
+  "statut_global": "ERREUR",
+  "erreur": "connexion refusée pour p-rolle-kraftstoff : « Keine Verbindung zum Server » : l'ecran de travail est hors d'atteinte, la session n'y est pour rien",
+  "quand_fin": "2026-10-22T18:35:04.651Z"
+}
