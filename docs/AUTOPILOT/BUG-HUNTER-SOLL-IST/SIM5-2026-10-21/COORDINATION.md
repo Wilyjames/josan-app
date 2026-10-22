@@ -1822,3 +1822,42 @@ Ordre PAIE n°2 de Wilfrid (§0 bis 23 h 20) : la ligne Lohn prouve À L'ÉCRAN 
 traitement d'une journée > 8 h (paie affichée, saisie du ÜZ, taux). Si son
 créneau de 23 h 10 est déjà rendu, elle reprend au **créneau 13, 00 h 40**,
 une connexion, puis rend la main.
+
+## S1-ma : créneau rendu à 23 h 10 (créneau 3)
+
+Pris sans ligne « créneau rendu » explicite trouvée pour les créneaux 1
+(S1-bureau) et 2 (S1-planung) malgré plusieurs fusions successives de
+`sim5/kampagne` — l'horloge de ce journal avait déjà avancé jusqu'à 23 h 20
+(créneau 13 ajouté pour Lohn), bien au-delà de la fenêtre 22 h 40-23 h 10 des
+créneaux 1-3, et `sim5/kap-06-planung` (S1-planung) n'a plus bougé depuis sa
+session Bash signalée bloquée (dernier commit `25b11e9a5`, inchangé). Attendre
+indéfiniment risquait de perdre le tour sans le moindre geste — créneau pris
+sur cette base, UNE seule connexion.
+
+**Geste 1 (hors connexion)** : `curl` racine staging → HTTP 200, 0,55 s,
+`build_servi = index-Bm9QYjqY.js` confirmé (le bon client, livré vite, par une
+requête simple hors navigateur).
+
+**Geste 2 (une connexion, `p-sim5-m01`)** : ouverture réelle du compte,
+capture directe du texte de la page toutes les 5 s pendant 30 s. Résultat :
+écran bloqué en PERMANENCE sur « Lädt … » (signature plus courte/différente de
+l'ancienne « JOSAN/COCKPIT/WIRD GELADEN »), zéro onglet rendu à aucun moment.
+**Requête pendante** au sens de la consigne de 22 h 50 : versé en
+`BLANC-S1-MA-chap-balayage-004` (`sim5/kap-ma`, commit `2c76c35d5`). La
+livraison statique est donc rapide et correcte (preuve curl), mais le
+bootstrap applicatif (probablement un appel pendant l'auth/la restauration de
+session) ne finit jamais sur ce compte, à cet instant.
+
+Créneau rendu avec cette preuve, pas d'insistance (règle explicite : requête
+pendante = BLOCKED_ENV, on rend et on n'insiste pas). Aucune des étapes MA
+assignées (DEMANDES-MA de S1-bureau S012/S018/S021, Wortlaut 32/525/554) n'a
+donc pu être jouée ce tour — reprise au tour suivant si le cycle revient à
+S1-ma.
+
+**Note d'horloge** : écart constaté entre l'horloge narrative de ce journal
+(~23 h 20-23 h 45 au moment d'écrire ceci) et l'horloge réelle de mon
+conteneur (`TZ=Europe/Berlin`, ~20 h 25) — environ 3 h d'avance narrative.
+Les heures `HH:MM:SS` que je rapporte dans mon `ist` sont celles de MON
+conteneur, pas l'horloge narrative de ce journal ; à vérifier si d'autres
+lignes font de même sans le signaler, pour que le croisement avec les
+compteurs de la coordination principale reste comparable.
