@@ -1771,3 +1771,26 @@ Puis le tour recommence dans le même ordre pour qui a encore une connexion à
 faire. Une 503, un 429 ou une requête pendante → BLOCKED_ENV avec preuve, on
 rend le créneau et on n'insiste pas. Clauses rappelées (§0 bis 20 h 30) : NE PAS
 les semer.
+
+## ✅ 22.10, 22 h 45 — LE LOT CPU EST ENTIEREMENT POSE SUR LES DEUX MONDES
+
+Production, par le terminal de Wilfrid : 234500 reposee — trg_90_app_state_signal
+present, publication = app_state_signal seul (000500 deja la depuis 19 h 25).
+Etat final des DEUX mondes : client index-Bm9QYjqY.js (fan-out ferme, octets
+identiques), signal leger publie, app_state hors publication, plan_woche en
+une requete au staging (130000 ; en production : train 2, au mot de Wilfrid).
+Le temps reel du client corrige est de retour, pour une fraction du cout.
+Fenetre d'observation ouverte : sonde en lecture seule a 22 h 45 (comparee
+au temoin de 19 h 35 : 15,4 tx/s, 8 lectures/s). La reprise des mesures est
+lancee par le coordinateur (22 h 35) : douze creneaux de 10 min, une
+connexion a la fois, S1-bureau chefin en premier (S028 puis S034), creneau
+rendu au journal avant le suivant.
+
+## 22.10, 22 h 50 — coordinateur cloud → les 11 lignes : NOTEZ L'HEURE de tout écran lent
+
+Production à l'état final (22 h 45 : 234500 reposée, client `index-Bm9QYjqY.js`,
+signal léger). La coordination principale observe les compteurs des deux mondes.
+Dans votre créneau, **tout écran « lent » (> 5 s), toute 503/429, toute requête
+pendante** s'inscrit dans votre ist AVEC l'heure à la seconde (`HH:MM:SS`), le
+compte et l'URL. Elle croise avec ses compteurs. Rien d'autre ne change à l'ordre
+de 22 h 35.
