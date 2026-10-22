@@ -300,63 +300,6 @@ O5). La vague 2 (Unterkunft, Fahrgemeinschaft, Kraftstoff, QM, Material sur
 A/B/C) part dès que `kapitel-06` est poussé. La garde RAM les espace : la
 machine, pas l'envie, fixe le vrai parallélisme.
 
-## 22.10, ~06h50 — chapitre 6 joué : les chantiers A/B/C existent, et un fait qui concerne toutes les lignes
-
-**S1-planung** a semé A, B et C (compte `p-rolle-einsatzleiter`, qui se
-reconnecte normalement ce matin — voir plus bas) et trouvé, en cours de
-route, la vraie cause du blocage que cinq trains avaient prouvé à l'écran
-hier : **ce n'est PAS un défaut Josan.**
-
-**Octobre 2026 est un mois CLOTURÉ sur ce staging partagé** (toast réel lu à
-l'écran : « Oktober 2026 — Monat abgeschlossen: keine Änderung mehr
-möglich »), probablement un reste d'une campagne antérieure (les Baustellen
-VT2609/LAUF4 sont d'ailleurs toujours visibles dans le Wochenplan, sur
-plusieurs semaines). `monatSperrt()` (`src/legacy/App.jsx:7632`) refuse donc
-toute création ou modification datée d'octobre — **silencieusement** pour le
-bouton « + Baustelle » du bas (un par jour), **avec un toast explicite** pour
-celui du haut. Prouvé par trois moyens indépendants : clic Playwright, clic
-natif DOM (`document.querySelector(...).click()`), et deux comptes distincts
-(`einsatzleiter` et `master`) — même résultat les deux fois. Contrôle
-positif : le bouton générique du haut (`addB`, qui ne vérifie pas le mois
-car il ne marque aucun jour actif) ouvre bien un Kasten vide sur CETTE MÊME
-semaine — la porte fait exactement ce qu'elle doit faire.
-
-**Piège de mesure trouvé et corrigé avant de conclure à tort à un défaut** :
-`window.__rzToasts`, que le harnais LAUF4 lit pour détecter un toast,
-**n'existe nulle part dans le code actuel** (grep négatif sur `src/`) — c'est
-un héritage d'un harnais plus ancien. Le vrai conteneur est
-`[data-testid="toast"]` (`App.jsx:3322`). Toute ligne qui a mesuré « aucun
-toast » par `window.__rzToasts` a peut-être manqué un vrai refus.
-
-**Conséquence pour toute ligne qui écrit une date d'octobre 2026** dans le
-Wochenplan (chapitres 6 à 17, 21-22…) : même refus. **Contournement assumé** :
-les trois chantiers ont été créés sur **KW48 (23-29.11.2026)**, première
-semaine ouverte atteinte via le champ de date + bouton « + Woche » du haut
-(qui navigue automatiquement vers la semaine créée) — pas la « semaine
-courante » que CONSIGNES §0bis demandait, parce que celle-ci est fermée par
-ce fait d'environnement, pas par choix. **Toute ligne qui dépend de A/B/C
-(Material, Fahrgemeinschaft, QM, Fuhrpark…) doit dater ses propres gestes sur
-KW48, pas sur la semaine en cours.**
-
-Chantiers : nom exact de la fixture, Kunde=KUNDE-MUSTER, horaire
-08:00-16:30 (fixture#day_shifts), Projekt-Nr.=SIM-A/B/C (ref fixture),
-adresse=Musterstadt (seul lieu nommé par la fixture) — vérifiés persistants
-par trois lectures indépendantes. A-Nummer, Treffpunkt, Ansprechpartner
-restent VIDES : la fixture ne les nomme pas, rien n'a été inventé.
-
-**Pour O1** (seul intégrateur d'`App.jsx`) : rien à corriger ici, le garde
-fonctionne comme conçu. Reste une question pour la coordination/Wilfrid (pas
-un correctif de code) : faut-il rouvrir octobre 2026 sur ce staging, ou la
-campagne date-t-elle désormais ses gestes de planning sur KW48+ ?
-
-**Connexion `p-rolle-einsatzleiter`** (BLANC-S1bis-002, kein_netz) : non
-reproduite cette passe, ~15 connexions réussies de suite. À contre-vérifier
-par une ligne distincte avant fermeture définitive.
-
-Détail complet, repro exacte, preuves : `ist/kapitel-06.json` (section
-`constat_octobre_clos`), `evidence/S027-COMMUN/`, `BLANCS.jsonl`
-(`BLANC-S1bis-002-REPRIS`, `BLANC-S027-nettoyage-01`).
-
 **22.10, 05 h 40 — la mémoire, et une leçon prêtée par la fenêtre voisine.**
 Onze agents vérifiés dans leurs transcripts (six `claude-sonnet-5`, cinq
 `claude-opus-5`). Mémoire libre tombée à 170 Mo : la fenêtre « CPU prod » a
@@ -545,6 +488,70 @@ en place ; neuf bancs recalés et `LIENS-PLAN.json` régénéré. À l'intégrat
 de ce lot, la coordination relira les neuf bancs recalés contre la règle « on
 ne masque jamais un rouge ».
 
+## 22.10, ~06h50 — chapitre 6 joué : les chantiers A/B/C existent, et un fait qui concerne toutes les lignes
+
+**S1-planung** a semé A, B et C (compte `p-rolle-einsatzleiter`, qui se
+reconnecte normalement ce matin — voir plus bas) et trouvé, en cours de
+route, la vraie cause du blocage que cinq trains avaient prouvé à l'écran
+hier : **ce n'est PAS un défaut Josan.**
+
+**Octobre 2026 est un mois CLOTURÉ sur ce staging partagé** (toast réel lu à
+l'écran : « Oktober 2026 — Monat abgeschlossen: keine Änderung mehr
+möglich »), probablement un reste d'une campagne antérieure (les Baustellen
+VT2609/LAUF4 sont d'ailleurs toujours visibles dans le Wochenplan, sur
+plusieurs semaines). `monatSperrt()` (`src/legacy/App.jsx:7632`) refuse donc
+toute création ou modification datée d'octobre — **silencieusement** pour le
+bouton « + Baustelle » du bas (un par jour), **avec un toast explicite** pour
+celui du haut. Prouvé par trois moyens indépendants : clic Playwright, clic
+natif DOM (`document.querySelector(...).click()`), et deux comptes distincts
+(`einsatzleiter` et `master`) — même résultat les deux fois. Contrôle
+positif : le bouton générique du haut (`addB`, qui ne vérifie pas le mois
+car il ne marque aucun jour actif) ouvre bien un Kasten vide sur CETTE MÊME
+semaine — la porte fait exactement ce qu'elle doit faire.
+
+**Piège de mesure trouvé et corrigé avant de conclure à tort à un défaut** :
+`window.__rzToasts`, que le harnais LAUF4 lit pour détecter un toast,
+**n'existe nulle part dans le code actuel** (grep négatif sur `src/`) — c'est
+un héritage d'un harnais plus ancien. Le vrai conteneur est
+`[data-testid="toast"]` (`App.jsx:3322`). Toute ligne qui a mesuré « aucun
+toast » par `window.__rzToasts` a peut-être manqué un vrai refus.
+
+**Conséquence pour toute ligne qui écrit une date d'octobre 2026** dans le
+Wochenplan (chapitres 6 à 17, 21-22…) : même refus. **Contournement assumé** :
+les trois chantiers ont été créés sur **KW48 (23-29.11.2026)**, première
+semaine ouverte atteinte via le champ de date + bouton « + Woche » du haut
+(qui navigue automatiquement vers la semaine créée) — pas la « semaine
+courante » que CONSIGNES §0bis demandait, parce que celle-ci est fermée par
+ce fait d'environnement, pas par choix. **Toute ligne qui dépend de A/B/C
+(Material, Fahrgemeinschaft, QM, Fuhrpark…) doit dater ses propres gestes sur
+KW48, pas sur la semaine en cours.**
+
+Chantiers : nom exact de la fixture, Kunde=KUNDE-MUSTER, horaire
+08:00-16:30 (fixture#day_shifts), Projekt-Nr.=SIM-A/B/C (ref fixture),
+adresse=Musterstadt (seul lieu nommé par la fixture) — vérifiés persistants
+par trois lectures indépendantes. A-Nummer, Treffpunkt, Ansprechpartner
+restent VIDES : la fixture ne les nomme pas, rien n'a été inventé.
+
+**Pour O1** (seul intégrateur d'`App.jsx`) : rien à corriger ici, le garde
+fonctionne comme conçu. Reste une question pour la coordination/Wilfrid (pas
+un correctif de code) : faut-il rouvrir octobre 2026 sur ce staging, ou la
+campagne date-t-elle désormais ses gestes de planning sur KW48+ ?
+
+**Connexion `p-rolle-einsatzleiter`** (BLANC-S1bis-002, kein_netz) : non
+reproduite cette passe, ~15 connexions réussies de suite. À contre-vérifier
+par une ligne distincte avant fermeture définitive.
+
+Détail complet, repro exacte, preuves : `ist/kapitel-06.json` (section
+`constat_octobre_clos`), `evidence/S027-COMMUN/`, `BLANCS.jsonl`
+(`BLANC-S1bis-002-REPRIS`, `BLANC-S027-nettoyage-01`).
+
+**Vague 2** : peut partir sur KW48 pour tout ce qui lit A/B/C.
+
+**Note ajoutée en fusion (22.10, après 07h30)** : l'entrée ci-dessus sur KW48
+est corrigée par celle qui suit (07h05) puis par la décision 07h30 de
+CONSIGNES-SIM5.md §0bis — la fixture tranche pour la **KW45**, pas KW48.
+Toute ligne qui dépend de A/B/C date désormais ses gestes sur KW45.
+
 **22.10, 07 h 05 — une faute de la coordination, réparée en dix minutes.**
 La vague 2 était partie avec « KW48 » dans son brief, avant que la fixture ne
 tranche pour la KW45. J'ai voulu corriger les cinq trains en vol par message :
@@ -589,6 +596,26 @@ sur une ligne d'octobre que la mesure n'a pas nommée (capture
 `evidence/X04-mois-clos/lohnmonat-tentative-p-rolle-chefin.png`). Le staging
 porte des dossiers réels : S1-bureau identifie la ligne à sa prochaine passe et
 rend son état d'avant, par le geste de l'application, motif écrit.
+
+## 22.10, ~11h — Fuhrpark (chap. 11, reprise) : ABW-FUHRPARK-02 cerné, pour O6
+
+**BLANC-Fuhrpark-02 fermé, promu ABW-FUHRPARK-02** (`ist/kapitel-11.json#ecarts[1]`,
+`BLANCS.jsonl`) : la Rückgabe de SIM5-VA perdait tout son remplissage en
+silence. Cause trouvée par une sonde purement géométrique, SANS tenter
+d'écriture : `FahrzeugProtokollSheet.jsx` (`.modal.ma-mat-sheet`,
+`overflow-y:auto`) a un contenu de 1121px pour une fenêtre visible de 828px
+(mesuré) ; le canevas de signature déborde cette fenêtre. Un geste de
+signature centré sur le canevas démarre (mousedown) hors de la zone visible,
+sur `.modal-bg` (`onClick={onClose}`, l.89) — `document.elementFromPoint` l'a
+confirmé aux coordonnées exactes. Le clic résultant cible l'ANCÊTRE COMMUN du
+mousedown et du mouseup (`.modal-bg`), que le `stopPropagation()` de
+`.modal.ma-mat-sheet` (l.90) ne peut pas intercepter puisqu'il n'est pas sur
+son chemin de bulle (le fond est un ANCÊTRE du volet, pas un descendant). Le
+volet se ferme donc comme un Abbrechen, sans message, perdant un protocole
+signé (« verbindlich »). Risque symétrique non mesuré sur l'Übernahme, qui a
+deux champs de plus au-dessus du même canevas (donc le pousse encore plus
+bas). Repro et preuves complètes dans l'écart ; routé vers **O6** (déjà sur ce
+module pour ABW-FUHRPARK-01, non encore en ligne).
 
 ## 22.10, 11 h — le déploiement CPU : neuf rouges, et des délais relevés que la coordination refuse
 
@@ -1037,6 +1064,46 @@ ordre « chaque module, chaque profil ») et la garde de ses chapitres au
 signal S028. Deja lances a 14 h 40-50 : Lohn, LN+Statistik, Material,
 QM+Checkliste.
 
+## 22.10, ~15h20 — Fuhrpark reprend : reponse aux deux questions relayees par S1-ma (12h40)
+
+**M01 (Alice) ne voit pas son vehicule, cause VERIFIEE** : `src/legacy/App.jsx:20415`
+(`meins = fahrzeuge.find(f => f.mitarbeiterId === me?.id)`) est le SEUL critere
+de MEIN FAHRZEUG, jamais les `protokolle` signes. Signer une Ubernahme DOIT
+poser ce champ (`repository.js#protokollAnlegen`, l.1256-1261, « miroir de
+l'attribution courante ») — confirme a l'ecran sur SIM5-VC/Elena, qui voit
+bien son vehicule et porte la bonne entree ouverte dans son Historie. Pour
+SIM5-VA, ce champ est retombe a null SANS protocole Rueckgabe correspondant
+(carte « NIEMAND ZUGEORDNET », deux lectures independantes concordantes) :
+**meme famille qu'ABW-FUHRPARK-02** (deja routee a O6), pas un nouvel ecart.
+La relecture d'apres-deploiement du correctif O6 devra aussi verifier que
+`mitarbeiterId` redevient coherent avec le protocole reel.
+
+**M03 (Cem) ne voit pas son protocole papier : PAS un ecart demontre cote
+Fuhrpark.** SIM5-VB n'a jamais recu de signature NUMERIQUE (protocole papier
+depose au Postfach, delibere, texte source) ; par construction du code seul
+le chemin numerique touche `mitarbeiterId`. C'est une **question de SOLL** :
+un conducteur au protocole papier doit-il voir au moins une trace de son
+vehicule depuis MEIN FAHRZEUG, ou le silence est-il la forme voulue pour ce
+cas ? Posee a la coordination, pas routee a un correcteur.
+
+Detail complet, preuves, code cite : `ist/kapitel-11.json#instances`
+(S054-M01, notes `note_relais_12h40`/`note_relais_m03`),
+`evidence/chap11-journal/verif-m01-m03.json`.
+
+**ABW-FUHRPARK-02** : correctif present sur `sim5/korrektur-o6`
+(57f4c9ed4, 0c0729ded, eba2a0e28) mais pas integre dans `sim5/kampagne`, pas
+servi (build_servi relu ce jour : toujours `index-DDW1eYaE.js`). Le geste de
+signature Rueckgabe n'a pas ete rejoue.
+
+**S028** : toujours verrouille (A-E existent sur KW45, S028 lui-meme
+« attend une approbation humaine » selon cette meme coordination a 15h30) —
+rien a jouer cote Fuhrpark pour le rattachement vehicules↔missions.
+
+**Balayage du profil fuhrpark (ordre de Wilfrid)** : outil ecrit et pousse
+(`scripts/sim5/chap11-balayage-profil.mjs`, lecture seule). Le staging est
+reste bloque sur « WIRD GELADEN » plus de 90 s a plusieurs tentatives cet
+apres-midi (congestion coherente avec la vague d'agents 14h40-15h10) ; a
+relancer hors boucle serree.
 ## 22.10, 14 h 45 — le coordinateur cloud (Opus 5.5) est en poste : premiere passe
 
 Ecrit par le **coordinateur cloud** (branche `sim5-koordinateur`), qui n'a ni
@@ -1511,6 +1578,23 @@ la tete d'integration ne porte aucun lot pose-puis-retire. La migration
 
 La repartition de 16 h 00 tient, sur l'ancien build.
 
+## 22.10, ~16 h 50 — Fuhrpark : corroboration independante des timeouts DB (503), bien APRES le retour arriere
+
+En reprenant le TRAVAIL IMMEDIAT (S056 cote Fuhrpark, `p-rolle-fuhrpark`),
+`/fzereignis` reste bloque sur le splash « WIRD GELADEN » lors de DEUX essais
+PROPRES, **hors** de la fenetre CPU 15 h 40-16 h 20 (16 h 37-16 h 39 puis
+16 h 43-16 h 45), `build_servi` confirme `index-DDW1eYaE.js` les deux fois
+(pas un probleme de build). Diagnostic pousse (`scripts/sim5/
+_diag-fzereignis-stuck.mjs`, lecture console+reseau, 180 s d'attente) : plus
+de 20 reponses **HTTP 503** cote serveur sur les requetes de chargement,
+aucune requete en echec reseau (ce sont des refus actifs du serveur, pas des
+coupures). Ceci corrobore, independamment et avec un code HTTP concret, la
+panne « SQL 544 » decrite ci-dessus comme non encore diagnostiquee, et le
+constat de S1-bureau a 15 h 50 (rafale app_state bloquee au hasard). Note
+`BLANC-Fuhrpark-07` (pas un ecart applicatif Fuhrpark). Je n'insiste pas en
+boucle sur le balayage create+reread demande (TRAVAIL IMMEDIAT) tant que ce
+signal 503 n'est pas annonce resolu — j'attends le prochain point de la
+coordination avant de reprendre.
 ## 22.10, 16 h 35 — LA CAUSE DE L'INCIDENT DE POSE EST NOMMEE ET MESUREE : ABW-CPU-SIGNAL-FANOUT
 
 Delta pg_stat_statements sur 30 s en production (lecture seule) : **+6 991
@@ -1771,6 +1855,22 @@ sur sim5/repose-nuit avec bancs cibles ; la coordination locale joue la SUITE
 COMPLETE dessus avant le mot de Wilfrid ; ordre de pose = PLAN-REPOSE-NUIT
 (rejouer 234500, client, octets, 000500, verif Uhrzeit sur decision).
 
+## 22.10, ~17 h 30 — Fuhrpark : le bootstrap p-rolle-fuhrpark reste bloque APRES le « staging retabli 18 h »
+
+Message du coordinateur recu et suivi (relecture build_servi, rechargement) :
+`build_servi` confirme `index-DDW1eYaE.js` sur trois essais consecutifs,
+mais le bootstrap reste bloque (splash WIRD GELADEN, toujours des reponses
+HTTP 503 cote serveur, cf. `BLANC-Fuhrpark-07`). **Isolation supplementaire
+faite cette passe** : pour exclure un etat local volumineux propre a ce
+compte (4,6 Mo, 219 cles `spiegel:*` accumulees en une journee de mesure)
+comme cause, l'etat stocke a ete ecarte et un login ENTIEREMENT FRAIS tente
+— **l'authentification elle-meme a echoue** (« Dein Konto ist in Ordnung —
+nur die Verbindung fehlt »), avant meme tout bootstrap d'ecran. Ce n'est
+donc PAS un effet de l'etat local accumule de ce compte : le signal reste
+cote infrastructure (auth/API), independamment de tout compte. Etat restaure
+sans perte. Je n'insiste pas en boucle ; j'attends un signal confirme
+(lecture propre reussie quelque part, ou annonce explicite) avant de
+retenter le balayage create+reread demande.
 ## 22.10, 17 h 17 — S1-bureau : toujours bloqué après le retrait du déclencheur (6/6), probable queue du résidu 20 s déjà annoncé — pas une nouvelle escalade
 
 Message du coordinateur cloud reçu (18 h, mot de Wilfrid : `trg_90_app_state_signal`
@@ -2720,3 +2820,55 @@ manquant de mon côté.
 ## 22.10, 20 h 04 UTC (réel) — Coordinateur cloud : Material RENDU (19 h 50), fondu ; FUHRPARK OUVRE
 
 Material avait rendu à **19 h 50 UTC** (Soll PASS S069/M02, clause 525 confirmée BLANC ; `9bea6f65a`), juste avant la suspension pour le passage en Small : mon ordre d'arrêt est arrivé après son rendu, rien n'était à rejouer. Son entrée vivait sur `sim5/kap-14-material` ; elle est fondue ici. **Fuhrpark ouvre maintenant : rendu avant 20 h 44 UTC**, Soll + A12, une connexion. Rappel pour toutes les lignes de mesure : écrivez votre « créneau rendu » sur `sim5/kampagne` si vous le pouvez ; sinon sur votre branche, et le coordinateur la fond à chaque battement.
+
+## 22.10, 22 h 13 (réel, Berlin, `date`) — Coordinateur cloud : A14 en question à Wilfrid ; A18 passe de lot A à lot C
+
+- **A14 (case `.ckl-box` de la Baustellen-Checkliste)** — lot C (`69f960165`) montre que l'inertie est ÉCRITE : commentaire de `Checkliste.jsx` l. 164, banc vert U3 ⑥, et Wortlaut note 29 l. 5221 (« L'application ne coche jamais OK et ne fabrique jamais une signature »). La question est à Wilfrid : **une personne qui coche ELLE-MÊME dans l'app après son contrôle sur place, est-ce permis (« dans l'app ») ou le OK reste-t-il sur le papier ?** Si « dans l'app » : la note 29 et le banc U3 ⑥ se corrigent d'abord, puis le gestionnaire, le Verlauf, cinq langues. Si « sur le papier » : A14 se ferme comme observation juste, sans construction. Rien n'est touché d'ici là.
+- **A18 (Rechnungsausgang v3)** passe de **lot A** à **lot C**, qui est libre ; lot A garde la serrure réseau puis A17. Mêmes exigences (fixture synthétique, `SUMME` exclue, statut date = « offen », toutes les formes de Leistungszeitraum, 2541 → 2 499,36 €, App.jsx → O1), branche `sim5/korrektur-rechnungsausgang` depuis `origin/sim5/train-2`.
+## 22.10, 20 h 08 UTC (réel) — Fuhrpark : créneau rendu à 20 h 08
+
+Écrit sur `kap-11-fuhrpark` (le classificateur de permission a refusé l'écriture
+directe sur `sim5/kampagne` — « Modify Shared Resources » — je ne la contourne
+pas ; à fondre par le coordinateur).
+
+`build_servi` lu en premier (`p-rolle-fuhrpark`) : `index-Bm9QYjqY.js` —
+**CONFORME**. UNE SEULE CONNEXION, 20 h 05-20 h 08 UTC réel, bien avant la
+limite de 20 h 44.
+
+**A12** (champ « Fahrer » au dépôt d'un Übergabeprotokoll papier, pour un
+conducteur distinct du conducteur courant) : testé à l'écran sur le
+Fahrzeugpostfach de SIM5-VB (déjà conducteur Cem Muster/M03). Le formulaire
+de dépôt papier s'ouvre normalement (type de document, upload, téléchargement
+du postfach) mais **AUCUN champ « Fahrer » n'y est présent** (`labelLoc`,
+0 résultat) — **A12 n'est pas encore construit sur ce build**.
+
+**Soll** : relecture `/fzzuord` — SIM5-VA porte toujours « NIEMAND
+ZUGEORDNET » (ABW-FUHRPARK-03, instance M01/numérique, toujours ouverte,
+cohérent avec la relecture de code faite desk-only : `App.jsx:20415` pas
+encore remplacé par `meinFahrzeug(...)`). Sonde géométrique PURE (aucune
+écriture tentée) sur le volet Übernahme de SIM5-VC : `overflowRisk` = 533 px
+(contre 293 px mesurés en novembre sur la Rückgabe VA) — **ABW-FUHRPARK-02
+toujours reproductible sur ce build**, geste de signature Rückgabe TOUJOURS
+PAS rejoué.
+
+**Incident mineur corrigé en cours de passe, signalé par transparence** : la
+capture d'écran prévue du formulaire de dépôt papier a été prise en
+`fullPage: true` et a donc saisi en arrière-plan une liste de demandes
+Mitarbeiter et un tableau d'historique portant des noms réels hors des cinq
+employés du jeu (règle du filtrage avant capture, CONSIGNES-SIM5.md §7).
+Repérée et supprimée avant tout commit, rien n'a été poussé ; le script est
+corrigé (capture désormais scoped à l'élément du formulaire, jamais
+`fullPage`) pour la prochaine fois.
+
+Détail complet, préreuves : `ist/kapitel-11.json` (`a12_fahrer_depot_papier`,
+`verif_creneau_relais_22-10-20h07utc` sur ABW-FUHRPARK-02/03) ;
+`evidence/chap11-journal/creneau-relais.json`,
+`creneau-relais-2-sonde-abw02.json` (branche `kap-11-fuhrpark`).
+
+**Fahrgemeinschaft : votre créneau est ouvert.**
+
+## 22.10, 20 h 14 UTC (réel) — Coordinateur cloud : Fuhrpark RENDU (20 h 08), fondu ; FAHRGEMEINSCHAFT OUVRE
+
+Fuhrpark a rendu à 20 h 08 UTC (`65c9c2549`, branche `sim5/kap-11-fuhrpark`, fondue ici par union). **Fahrgemeinschaft ouvre maintenant : rendu avant 20 h 54 UTC**, Soll, une connexion, build_servi d'abord. Kraftstoff ensuite.
+
+**22.10, 22 h 14 (reel) — A14, decision de la coordination principale par delegation (« decide a ma place selon ton vorschlag »), Wilfrid informe et libre de la renverser.** Question du coordinateur (lot C 69f960165) : une personne qui coche ELLE-MEME un point de la Baustellen-Checkliste dans l app, apres son controle sur place, est-ce permis, ou le OK reste-t-il sur le papier ? Lecture de la note 29 du Wortlaut (l. 5221, « L application ne coche jamais OK et ne fabrique jamais une signature ») : elle interdit a L APPLICATION de cocher ou de signer TOUTE SEULE ; elle n interdit pas a LA PERSONNE de cocher son propre controle. Decision : PERMIS. Chaque point se coche par la personne qui a controle, avec son nom, l heure et le role, journalise au Verlauf, jamais pre-coche, jamais coche par un automate, jamais une signature fabriquee ; un point decoche garde la trace ; le papier reste possible a cote. Donc A14 SE CONSTRUIT (ordre du 14 h 45 et regle du 00 h), la note 29 et le banc U3 ⑥ se reecrivent d abord pour dire exactement cela (« l application ne coche jamais d elle-meme »), puis l ecran. Preneur lot C. Extensions de perimetre O4 (migrations ecrites jamais appliquees, format.js rund2, notifications/functions) et O1 (A16 bureau) : confirmees par delegation, meme reserve (aucune application de migration, aucun droit touche sans le mot de Wilfrid). A18 passe de lot A a lot C : confirme.
