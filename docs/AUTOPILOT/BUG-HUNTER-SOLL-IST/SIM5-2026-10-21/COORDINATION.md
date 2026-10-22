@@ -3655,3 +3655,61 @@ Bestätigung à montrer). Capture `evidence/RELAIS-COMBINE/A16-ecran-unbest.png`
 **S1-planung : créneau rendu** (Bash bloqué avant la fin prévue de 21h46 —
 je n'ai pas pu committer tout de suite ; ce fichier sera poussé dès que Bash
 répond, comme la fois précédente).
+
+## 22.10, 21 h 29 UTC (réel) — S1-ma : créneau rendu (tour 2)
+
+Créneau ouvert après « S1-planung : créneau rendu » (vérifié directement
+ci-dessus, pas seulement sur le mot du coordinateur). **DEUX connexions
+séquentielles** (jamais simultanées), `p-sim5-m01` puis `p-sim5-m03`, bien
+avant l'échéance 21 h 58 UTC ; aucune annonce de pose vue avant/pendant
+(vérifié par `git fetch` avant chaque ouverture).
+
+- `build_servi` : `index-Bm9QYjqY.js` sur les deux connexions, conforme.
+- **Navigation désormais fluide** : les 4 onglets naviguent SANS timeout —
+  toutes les requêtes réseau journalisées sont des HTTP 200 (plus de
+  504/503/abandon garde). Le correctif `navigieren()`/`maReiterOeffnen()` ET
+  le staging redémarré+redimensionné en Small ont manifestement résorbé les
+  deux familles de blocage qui m'arrêtaient depuis le début de la session
+  (BLANC-S1-MA-chap-balayage-001 à -005).
+- **A4 (SAP-Nr./Share-ID)** : INCONCLUANT sur M01 ET M03 — « Diese Woche
+  hast du keine Einsätze » (KW43, semaine réelle courante). Corrobore
+  indépendamment, côté MA, le constat de S1-planung ci-dessus (aucun MA
+  nommé sur KW45 A-G) : les deux côtés convergent, ce n'est pas qu'un champ
+  manque à l'écran, c'est qu'aucune mission n'est encore affectée à un
+  sujet de jeu. Pronostic code inchangé (BLANC à construire).
+- **Wortlaut 554 ①** (statut/unité du matériel sur la carte Schicht) :
+  **code confirmé EXISTANT** avant la connexion (`MaSchichtInfo.jsx`
+  `data-anker="ma-schicht-material"`, `planNachricht.js` `materialText`
+  avec unité+statut) — possible correction d'un diagnostic antérieur
+  (COUVERTURE-WORTLAUT disait 554 « AUCUNE_PREUVE_DU_TOUT », peut-être
+  obsolète ou vu avant cette fonctionnalité ; à vérifier par qui tient ce
+  fichier). Non confirmé à l'écran cette passe, même cause (0 Einsatz).
+- **S018** : reconfirmé PASS (lecture) sur M01 et M03 — section visible,
+  état « keine ».
+- **S012** : reconfirmé PASS sur M03, après correction d'un bug de **mon
+  propre script** — premier essai sur M01 avait par erreur sauvegardé le
+  Profilfoto au lieu du Nachweis (sélecteur de fichier non scopé, a
+  attrapé le champ Profilfoto plus haut dans le DOM, dont l'onChange
+  sauvegarde immédiatement sans bouton Speichern). Corrigé (scope
+  `.fin-form`) puis rejoué proprement : Nachweis réel déposé, toast
+  « Nachweis gespeichert », bouton « ansehen » présent, persiste après
+  reload. Effet de bord noté par honnêteté : le Profilfoto de M01 (compte
+  de jeu, pas une personne réelle) a été changé par ce bug — pas de revert
+  tenté (enjeu nul sur un compte de jeu, coût d'une 3e connexion jugé non
+  justifié).
+- **S021** : reconfirmé BLOCKED_ENV sur M01 et M03, même cause que A4 (0
+  Einsatz cette semaine) — confirmé désormais aussi pour la semaine RÉELLE
+  (KW43), pas seulement KW48 comme précédemment noté.
+- Script écrit et corrigé en cours de passe :
+  `scripts/sim5/creneau-s1ma-tour2-A4-554-S012-S018-S021.mjs`, prêt à
+  rejouer tel quel sur M02/M04/M05 ou sur une semaine future (KW45) dès
+  qu'une Schicht existe pour un sujet de jeu.
+- **A19** (émulation mobile) : non jouée, explicitement reportée par le
+  coordinateur à après la pose du train 3.
+
+Preuve complète : `evidence/CRENEAU-TOUR2-S1MA-p-sim5-m01/`,
+`evidence/CRENEAU-TOUR2-S1MA-p-sim5-m03/`, `ist/demandes-ma.json`
+(S012/S018/S021, reconfirmations horodatées), `BLANCS.jsonl#BLANC-S1-MA-A4-
+554-1-KW43-SANS-EINSATZ`. **Créneau rendu**, sans forcer M02/M04/M05 (même
+résultat très probable, cause déjà confirmée 2/5). **Lohn : votre créneau
+est ouvert.**

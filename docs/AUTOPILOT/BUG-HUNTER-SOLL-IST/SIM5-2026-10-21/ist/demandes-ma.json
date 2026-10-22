@@ -79,21 +79,24 @@
       "de": "S1-bureau",
       "verdict": "DEJA_TRAITE_AILLEURS",
       "compte": "p-sim5-m01..m05",
-      "cause": "Deja joue et ferme par S1-MA au chapitre 3 : PASS x5, verifie deux fois (5/5 la seconde), voir ist/kapitel-03.json (instances S011/S012) et evidence/chap3-journal/. Rien a rejouer ici."
+      "cause": "Deja joue et ferme par S1-MA au chapitre 3 : PASS x5, verifie deux fois (5/5 la seconde), voir ist/kapitel-03.json (instances S011/S012) et evidence/chap3-journal/. Rien a rejouer ici.",
+      "reconfirmation_22_10_21h26_UTC_reel": "PASS rejoue a l'ecran sur M03 (creneau-s1ma-tour2-A4-554-S012-S018-S021.mjs, post correctif navigieren() et post staging sain en Small) : depot d'un Nachweis reel, toast 'Nachweis gespeichert', bouton 'ansehen' present, ligne visible SANS reload ET apres reload (persistance confirmee). LECON DE SCRIPT (pas un ecart produit) : un premier essai sur M01 a INVOLONTAIREMENT declenche la sauvegarde du Profilfoto (toast 'Profilfoto gespeichert') au lieu du Nachweis -- mon selecteur de fichier non scope (input[type=file][accept*=image]) attrapait le champ Profilfoto, plus haut dans le DOM, dont l'onChange sauvegarde IMMEDIATEMENT sans bouton Speichern. Corrige en scopant tous les champs au conteneur .fin-form (section Meine Nachweise) avant de rejouer sur M03. Effet de bord sur M01 : son Profilfoto (compte de jeu, pas une personne reelle) a ete modifie par ce bug de script -- note par honnetete, pas revert tente (risque/temps superieurs a l'enjeu sur un compte de jeu)."
     },
     {
       "instance": "S018-MM01..05",
       "de": "S1-bureau",
       "verdict": "DEJA_TRAITE_AILLEURS",
       "compte": "p-sim5-m01..m05",
-      "cause": "Deja triage par S1-MA au chapitre 3/4 : BLOCKED_ENV pour M03 (verifie en direct, section Unterweisungen vide, prerequis S017 Verwaltung pas joue), voir ist/kapitel-03.json. Le contrat ne porte qu'UNE instance (S018-M03, lecture seule), pas cinq — pas force a cinq contre le Soll."
+      "cause": "Deja triage par S1-MA au chapitre 3/4 : BLOCKED_ENV pour M03 (verifie en direct, section Unterweisungen vide, prerequis S017 Verwaltung pas joue), voir ist/kapitel-03.json. Le contrat ne porte qu'UNE instance (S018-M03, lecture seule), pas cinq — pas force a cinq contre le Soll.",
+      "reconfirmation_22_10_21h26_UTC_reel": "Reconfirme a l'ecran sur M01 ET M03 (meme script) : section 'MEINE UNTERWEISUNGEN & SCHULUNGEN' visible, data-uw-stand='keine' (aucune entree) pour les deux -- coherent avec l'etat connu (rien saisi cote Verwaltung), pas un nouvel ecart."
     },
     {
       "instance": "S021-MM01..05",
       "de": "S1-bureau",
       "verdict": "DEJA_TRAITE_AILLEURS",
       "compte": "p-sim5-m01..m05",
-      "cause": "REJOUE EN DIRECT cette passe pour les CINQ comptes (chap4-s021.mjs, pas une extrapolation) : BLOCKED_ENV confirme compte par compte, voir ist/kapitel-03.json (S021-MM01..MM05) et evidence/chap4-journal/. Cause : chapitre 6 (S027) a cree A/B/C sur KW48 mais sans equipe (S028 NOT_RUN)."
+      "cause": "REJOUE EN DIRECT cette passe pour les CINQ comptes (chap4-s021.mjs, pas une extrapolation) : BLOCKED_ENV confirme compte par compte, voir ist/kapitel-03.json (S021-MM01..MM05) et evidence/chap4-journal/. Cause : chapitre 6 (S027) a cree A/B/C sur KW48 mais sans equipe (S028 NOT_RUN).",
+      "reconfirmation_22_10_21h26_UTC_reel": "BLOCKED_ENV reconfirme independamment sur M01 ET M03, MEME semaine reelle actuelle (KW43, 19.10-25.10.26, pas KW48) : 'Diese Woche hast du keine Einsätze' -- aucun accordeon PSA & Kleidung ne peut apparaitre sans Einsatz. Cause coherente avec celle deja nommee (S028 NOT_RUN, aucune equipe affectee) -- confirme desormais aussi pour la semaine REELLE en cours, pas seulement KW48."
     },
     {
       "instance": "S087",
