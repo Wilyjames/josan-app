@@ -14,6 +14,7 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ouvrirCompte, fermerCompte, resoudreCheminChromium } from "./comptes.mjs";
 import { dossierPreuve, hausInDerSeite } from "./aides.mjs";
+import { wiederholtPruefen } from "../../../../../../scripts/v10/lauf4/ecran/seite.mjs";
 
 const BUILD_ATTENDU = "index-Bm9QYjqY.js";
 
@@ -69,7 +70,19 @@ async function main() {
       out.arret_immediat = `build_servi (${out.build_servi}) != attendu (${BUILD_ATTENDU}) -- AUCUNE mesure jouee.`;
       console.log("ARRET:", out.arret_immediat);
     } else {
-      await c.page.waitForTimeout(1500);
+      // Attente PATIENTE/PASSIVE (pas d'interaction) avant tout geste --
+      // enseignement de Kraftstoff (20h26-20h30, meme staging Small) :
+      // interagir trop tot pendant que l'app elle-meme reessaie encore ses
+      // appels profiles/app_state declenche des dizaines d'ecritures
+      // spontanees bloquees par la garde, et aucun ecran n'est atteint.
+      // Meme patron que Fuhrpark (chap11-creneau-relais-2.mjs), qui a
+      // reussi sur ce meme staging Small : lecture seule de innerText,
+      // jusqu'a 20s, aucune requete declenchee.
+      const stab = await wiederholtPruefen(async () => {
+        const t = await c.page.evaluate(() => document.body.innerText).catch(() => "");
+        return { ok: t.length > 500 && !/Wird geladen|wird geladen/i.test(t), longueur: t.length };
+      }, { timeoutMs: 20000, taktMs: 1000 }).catch((e) => ({ ok: false, erreur: e.message }));
+      out.stabilisation_avant_interaction = stab;
       out.liens_disponibles = await c.page.locator("nav a, nav button, aside a, aside button").evaluateAll((els) =>
         els.map((e) => (e.textContent || "").replace(/\s+/g, " ").trim()).filter(Boolean));
       await c.page.screenshot({ path: join(dir, "00-atterrissage.png"), fullPage: true }).catch(() => {});
