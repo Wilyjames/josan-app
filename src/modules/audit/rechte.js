@@ -61,6 +61,19 @@
 //  commodité le rendrait ordinaire.
 // ============================================================
 
+/** LE GESTE QUI POINTE SANS ORDONNER — le domaine nommé, jamais une liste.
+ *
+ *  Wortlaut 287 fixe la limite du profil : « il propose, il n'ordonne pas ».
+ *  Le Nachfassen EST cette limite rendue concrète : il relance celui qui doit
+ *  décider, il s'inscrit au Verlauf, et il ne touche pas à l'état de la
+ *  demande. §0 bis l.280 (22.10, 21 h 05, Wilfrid) : « il dois lire pour
+ *  pouvoir voir ce qui n a pas ete vite repondu et pointer cela pour que ca
+ *  soit rapidemnt fait ».
+ *
+ *  Comme les quatre ci-dessous, cette constante ne porte AUCUN profil : qui a
+ *  le droit se demande à `darfSchreiben`, jamais ici. */
+export const QM_BEREICH = Object.freeze({ nachfassen: "nachfassen" });
+
 /** Les quatre domaines de la matrice, nommés une fois pour tout le module. */
 export const NK_BEREICH = Object.freeze({
   melden: "nichtkonformitaet_melden",

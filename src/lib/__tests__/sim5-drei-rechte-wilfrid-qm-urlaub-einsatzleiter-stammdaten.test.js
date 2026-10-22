@@ -174,11 +174,14 @@ describe("SIM5 · les trois droits de Wilfrid (§0 bis, 23 h 20 / 23 h 25 / 23 h
       "meldungen", "nachrichten", "nichtkonformitaet_massnahme", "nichtkonformitaet_melden",
       "notation", "plan", "sakra", "unterkunft", "zeitbefund",
     ]);
-    expect(ecrit("qm"), "les 14 domaines que le QM ECRIVAIT deja").toEqual([
+    // 22.10.2026 : QUINZE depuis « nachfassen ». Les quatorze d'avant sont
+    // tous la — le droit de POINTER (§0 bis l.280, 21 h 05) s'ajoute, il ne
+    // remplace rien. C'est la seule ecriture que l'ordre donne au QM.
+    expect(ecrit("qm"), "les 14 domaines d avant, plus « nachfassen »").toEqual([
       "akte", "audit_mappe", "berichte_lesen", "dokument-senden", "dokumentation",
-      "koordination", "lesequittung", "ln_anforderung", "meldungen", "nachrichten",
-      "nichtkonformitaet", "nichtkonformitaet_massnahme", "nichtkonformitaet_melden",
-      "qm_freigabe",
+      "koordination", "lesequittung", "ln_anforderung", "meldungen", "nachfassen",
+      "nachrichten", "nichtkonformitaet", "nichtkonformitaet_massnahme",
+      "nichtkonformitaet_melden", "qm_freigabe",
     ]);
 
     // PAS DE DROIT GAGNE HORS DE L'ORDRE : chaque vue donnee ne gagne QUE le

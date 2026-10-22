@@ -188,6 +188,196 @@ d'une règle de relance — et les deux volets d'écran partent à O1 par `ROUTA
 
 ---
 
+## 7 bis. CE QUI EST CONSTRUIT — volet (a) puis volet (b)
+
+### Volet (a) — l'âge · `src/lib/antwortzeit.js` (222 l.), banc 12/12
+
+Rouge d'abord **mesuré** : le blanc à construire (portes présentes et muettes) a
+été posé **avant** le banc, pour que le rouge soit mesuré et non un « module
+introuvable » — qui n'est pas un rouge mais une absence de test. **9 rouges / 3
+verts**, puis 12/12. Les trois verts étaient déjà vrais, dont l'autorité
+`antragOffen` **intouchée**. Voisins : 383 fichiers, 5258 tests, 0 rouge.
+
+**La leçon S49 m'a mordu, et mes propres clauses l'ont attrapée.** Je calculais
+minuit d'un jour avec le décalage de son **midi**. Le 25.10.2026, Berlin change
+d'heure *dans* la journée : minuit y est en +02, midi en +01. Minuit tombait une
+heure trop tard, et cette heure volée atterrissait dans le **samedi**, qui est un
+Werktag. Mesuré : 25 h au lieu de 24, 145 au lieu de 144. On ne calcule plus le
+décalage : on essaie les deux et on garde l'instant qui se relit « ce jour-là,
+00:00 » dans le fuseau nommé. **Les clauses ④ et ⑤ existaient avant la faute.**
+
+### Volet (b) — le geste · le domaine, la logique pure, le magasin gardé
+
+| pièce | où | note |
+|---|---|---|
+| le domaine d'écriture | `roles.js:1608` | **neutre en lignes** — `SCHREIB_BEREICHE` finit l. 1752 et **cinq** citations LAUF-4 vivent après (1763 → 1890) ; deux domaines sur une ligne, à dessein |
+| le nom du domaine | `audit/rechte.js` · `QM_BEREICH` | là où la maison nomme ses domaines, **sans aucune liste de profils** |
+| la logique pure | `audit/nachfassen.js` (100 l.) | mesurable sans monter d'écran — la maison l'exige : « aucun banc ne peut monter ce composant » |
+| le magasin gardé | `audit/nachfassenRepository.js` (127 l.) | `state:nachfassen`, `torWache`, Verlauf |
+
+**Pourquoi un magasin à part, et non un champ dans la demande.** Écrire
+`nachgefasstAm` *dans* un Antrag, c'est écrire dans `state:antraege`, dont la
+porte est fermée au QM — et l'ouvrir pour un seul champ lui donnerait la file
+entière. La relance est donc un **fait à elle**, avec son magasin et son domaine :
+n°326 joue dans les deux sens. `antwortLage` prend `nachgefasstAm` en **entrée** ;
+c'est l'appelant qui joint, et rien ne se recopie.
+
+---
+
+## 7 ter. LE GATE SWEEP M'A APPRIS DEUX CHOSES — trois rouges, nommés et corrigés
+
+Ma première version du magasin a fait **3 rot** d'un coup. Je les écris, parce
+qu'ils disent tous les deux quelque chose de vrai sur mon code.
+
+**① DOUBLE CLICK + IDEMPOTENCE : mon geste EMPILAIT.** J'écrivais
+`[...eintraege, eintrag]` avec un identifiant pourtant **stable**
+(`nachfassId`). Le critère de la maison est plus fin que le mien, et il a
+raison : « une identité FABRIQUÉE au moment d'écrire est l'inverse d'une
+adresse » — et un identifiant stable ne sert à rien si l'écriture n'est pas
+**adressée**. Un double clic créait donc **deux relances**.
+
+Et le modèle juste était déjà là, dans ma propre API : seul le **dernier** regard
+compte — c'est tout l'objet de `letzterRegard`. Le magasin tient donc une **case
+par demande**, adressée par `nachfassId` ; l'historique vit au **Verlauf**, qui
+est fait pour ça. Un second clic au même instant est **reconnu et rendu sans rien
+écrire** (`wiederholung: true`), et la garde teste un **champ** du regard relu, non
+son absence — « une absence ne stoppe jamais un rejeu », dit la maison, et c'est
+exact.
+
+**② WRONG ACTOR : ma garde était INVISIBLE au balayage.** J'avais écrit
+`wache: torWache(QM_BEREICH.nachfassen)` — plus propre à l'œil. Or le lecteur du
+Gate Sweep cherche `wache: torWache("…"` avec une **chaîne entre guillemets**
+(`gate-sweep.mjs:654`). La porte ressortait « aucune vérification de droit avant
+l'écriture » **alors que la garde était bien là**. C'est un piège qu'une autre
+ligne peut rencontrer, donc je le nomme : **au point de garde, le domaine s'écrit
+en littéral** (c'est la pratique de la maison — `notation/repository.js:1127`), et
+une clause du banc vérifie que ce littéral et `QM_BEREICH.nachfassen` ne divergent
+pas.
+
+**Après correction : 677 portes, 4213 gruen, 0 rot, `ohneTor` 68** (+4 portes,
+celles de ce magasin ; `ohneTor` inchangé).
+
+---
+
+## 7 quater. TROIS DE MES PROPRES CLAUSES PASSAIENT À VIDE
+
+Les sondes de mutation les ont trouvées, et c'est pour cela qu'on les passe. Je
+les écris toutes les trois.
+
+| clause | pourquoi elle ne prouvait rien | ce qu'elle mesure maintenant |
+|---|---|---|
+| « le QM ne se relance pas lui-même » | **aucun** des deux domaines ne contient `qm` : l'assertion passait quoi qu'il arrive. Une sonde retirant le filtre laissait tout vert | le prédicat `ohneQm` est **exporté** et éprouvé sur une liste qui porte vraiment le QM (`dokumentation`) |
+| « pas de destinataire → pas de cloche » | aucun cas ne l'exerçait ; une sonde rendant un objet au lieu de `null` laissait tout vert | une file inconnue avec un `refId` valide : la cloche ne part pas |
+| « le Verlauf porte sa ligne » | `log.length > 0` — or le magasin du Verlauf **n'est pas vidé entre les clauses**, et une autre clause du même fichier y écrit. **Isolée**, la clause tombait bien ; dans le passage complet, non | la ligne est nommée par **son instant**, qui n'appartient qu'à cette clause — et la sonde mord désormais dans le passage complet |
+
+La troisième est la plus instructive : **une assertion dont le verdict dépend de
+ce qui a tourné avant ne prouve rien.** Elle ressemblait à un test et n'en était
+pas un.
+
+**ET JE DOIS DIRE CECI : les clauses ⑨ à ⑫ du volet (b) n'ont jamais été
+rouges.** Je les ai écrites après le magasin, dans le même geste. Le rouge de (b)
+a bien été capturé (3/5) mais sur la **logique pure**, pas sur le magasin. Les
+quatre sondes de mutation valent ici davantage qu'un rouge rétrospectif que
+j'aurais pu fabriquer — mais ce n'est pas l'ordre que le §9 demande, et je ne le
+présente pas comme tel.
+
+---
+
+## 7 sexies. LA MATRICE DE LA MAISON M'A CORRIGÉ DEUX FOIS DE PLUS
+
+Le domaine neuf a fait **cinq rouges** chez les voisins. Deux d'entre eux ne sont
+pas de la comptabilité : ce sont des règles, et elles m'ont fait réduire le droit.
+
+### ① « Nul ne peut ÉCRIRE un domaine sans en VOIR l'écran » (n°155, à l'envers)
+
+`agenten-axe-r06-…-die-matrix.test.js:110` tient une carte `TUER` : **chaque
+domaine, avec les écrans depuis lesquels son écriture a lieu** — et vérifie que
+tout porteur du droit voit au moins l'un d'eux. Mon domaine n'y figurait pas.
+
+Le Nachfassen n'a **pas d'écran à lui** : il se fait *sur* les deux files que le QM
+lit. Son entrée est donc `nachfassen: ["antr", "abwesenheiten", "fuel"]`, et les
+trois porteurs voient bien les trois écrans (mesuré).
+
+### ② LE DROIT QUE J'AVAIS DONNÉ ÉTAIT TROP LARGE — et c'est une borne de la maison qui l'a dit
+
+J'avais écrit `standard: ["master", "chefin", "teamleiter", "qm"]`, **par analogie**
+avec `qm_freigabe`. La clause (83) du même banc garde une borne : le **troisième**
+profil le mieux doté doit rester loin derrière les deux qui écrivent partout. Le
+teamleiter y passait de 32 à **33**, et la borne absolue tombait.
+
+J'aurais pu relever la borne — le fichier montre que la maison l'a déjà fait, « la
+borne suit le don ». **Mais la borne avait raison et mon analogie avait tort :
+l'ordre de Wilfrid nomme LE QM.** Le bon patron n'était pas `qm_freigabe` mais
+celui de l'**Audit-Mappe** — `[master, chefin, qm]` — l'autre outil que Wilfrid a
+donné au QM. Le droit est donc réduit à trois profils, la borne ne bouge pas, et
+**il y avait un rouge de moins à corriger chez les autres**.
+
+C'est, au mot près, la règle que ce banc énonce lui-même pour les domaines du
+17.09 : « une MESURE, pas un arbitrage ». Je l'avais enfreinte sans le voir.
+
+> **Pourquoi je ne mesure PAS ici « exactement ceux qui ouvrent l'écran ».** Cette
+> règle du 04.09 servait à *régulariser des écritures de fait* : un domaine naissait
+> pour nommer un droit que du code exerçait déjà en dur. `nachfassen` est
+> l'inverse — un droit **neuf**, que Wilfrid donne à un profil nommé. Appliquer la
+> mesure donnerait **dix** profils (tous ceux qui voient une des deux files) et
+> inventerait neuf droits que personne n'a demandés.
+
+### Les trois autres rouges étaient des inventaires, mis à jour
+
+| banc | ce qui était figé | mise à jour |
+|---|---|---|
+| `…die-matrix` l.580 | `BEREICHE.length === 50` | 51 |
+| `…die-matrix` l.674-676 | master et chefin écrivent 50 domaines | 51 — ce sont toujours les deux mêmes |
+| `agenten-bauB-lohn-bereiche` l.254 | une **somme datée**, un terme par domaine neuf | `+ 1`, avec sa ligne de date |
+| mon témoin ⑪ (lot des trois droits) | le QM écrivait 14 domaines | 15 — les quatorze d'avant sont tous là |
+
+Tous **neutres en lignes** : `…die-matrix` est cité l. 153, 267, 521 et 600 ;
+`agenten-bauB-lohn-bereiche` l. 232. Relus : 0 écart.
+
+---
+
+## 7 septies. CINQ LANGUES — les quatre phrases de la relance
+
+La maison traduit **par phrase**, l'allemand étant la source *et* le repli
+(`i18n.js:3630`) : une phrase absente du dictionnaire ressort en allemand **sans
+bruit**, donc sans rien casser et sans rien signaler. C'est exactement ce qu'il
+faut mesurer plutôt que supposer.
+
+Les quatre phrases (le titre par défaut, le texte, et les deux titres d'étage) sont
+entrées dans `fr`, `en`, `tr`, `pl`, `ro` — **sur la ligne d'ouverture de chaque
+bloc**, donc neutre en lignes : `src/i18n.js` porte six citations LAUF-4 (2233 à
+2869), toutes relues, 0 écart. Le fichier reste à 3650 lignes.
+
+La clause ⑬ mesure **qu'elles sont traduites**, jamais leur libellé — épingler les
+mots ferait rougir ce banc à la première relecture d'un traducteur — et vérifie que
+l'allemand, lui, n'est pas traduit (il est la source).
+
+> **Une réserve que je dois poser.** Je réponds du français et de l'anglais. Le
+> turc, le polonais et le roumain sont plausibles et suivent le registre du
+> dictionnaire existant, mais ils méritent l'œil de quelqu'un qui les parle. La
+> clause ne tombera pas si on les réécrit : elle ne mesure pas les mots.
+
+---
+
+## 7 quinquies. UNE DETTE ROUTÉE À O1 — `darfEntscheiden` est enfermé dans App.jsx
+
+Le Nachfassen doit notifier « le profil qui doit décider ». L'autorité qui tranche
+cela est `darfEntscheiden` (`App.jsx:13202-13206`) — **dans une fonction de
+composant**, donc hors de tout import. La recopier ici en ferait une **seconde
+liste de rôles**.
+
+Je demande donc les destinataires à la **matrice**
+(`SCHREIB_BEREICHE["antraege"].standard`). C'est juste et n'invente rien, mais
+c'est un **sur-ensemble** : la Verwaltung *écrit* le domaine `antraege` sans
+*décider* un Antrag. La relance part donc à quelques profils de plus que
+nécessaire — et je le dis plutôt que de le masquer.
+
+**C'est la même dette que `monatsSperrSatz`**, que j'ai routée le 22.10 : une
+autorité enfermée dans `App.jsx` force chaque module à la recopier ou à
+l'approximer. Routée à O1 dans `ROUTAGE.jsonl`.
+
+---
+
 ## 8. Ce que je demande avant de coder
 
 Rien ne me bloque : je code sur les lectures ci-dessus, en les énonçant. Deux points

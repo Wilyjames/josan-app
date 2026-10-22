@@ -9,7 +9,7 @@
 let LANG="de";
 const LANGS=[["de","Deutsch"],["fr","Français"],["en","English"],["tr","Türkçe"],["pl","Polski"],["ro","Română"]];
 const I18N={};
-I18N.fr={
+I18N.fr={"Nachfassen: Anfrage wartet auf Antwort":"Relance : la demande attend une réponse","Das Qualitätsmanagement erinnert an diese offene Anfrage.":"Le management de la qualité rappelle cette demande en attente.","Seit 48 Werkstunden ohne Antwort":"Sans réponse depuis 48 heures ouvrées","Seit 96 Werkstunden ohne Antwort":"Sans réponse depuis 96 heures ouvrées",
 "ohne Status":"sans statut",
 "Eigener Status":"Statut personnalisé",
 "Hinzufügen":"Ajouter",
@@ -497,7 +497,7 @@ I18N.fr={
 "Akzeptiert — LN auf der Baustelle gesetzt":"Accepté — LN coché sur le chantier",
 "Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"Pour chaque vacation où tu es Sakra, ton attestation de prestation est demandée. Téléverse une photo ou un PDF ; le LN-Management vérifie et coche le LN sur le chantier."
 };
-I18N.en={
+I18N.en={"Nachfassen: Anfrage wartet auf Antwort":"Follow-up: request is awaiting an answer","Das Qualitätsmanagement erinnert an diese offene Anfrage.":"Quality management is following up on this open request.","Seit 48 Werkstunden ohne Antwort":"No answer for 48 working hours","Seit 96 Werkstunden ohne Antwort":"No answer for 96 working hours",
 "ohne Status":"no status",
 "Eigener Status":"Own status",
 "Hinzufügen":"Add",
@@ -951,7 +951,7 @@ I18N.en={
 "Akzeptiert — LN auf der Baustelle gesetzt":"Accepted — LN checked on the site",
 "Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"For every shift where you are Sakra, your performance record is requested. Upload a photo or PDF; LN management reviews it and checks the LN on the site."
 };
-I18N.tr={
+I18N.tr={"Nachfassen: Anfrage wartet auf Antwort":"Takip: talep yanıt bekliyor","Das Qualitätsmanagement erinnert an diese offene Anfrage.":"Kalite yönetimi bu açık talebi hatırlatıyor.","Seit 48 Werkstunden ohne Antwort":"48 iş saatinden beri yanıt yok","Seit 96 Werkstunden ohne Antwort":"96 iş saatinden beri yanıt yok",
 "ohne Status":"durum yok",
 "Eigener Status":"Kendi durum",
 "Hinzufügen":"Ekle",
@@ -1313,7 +1313,7 @@ I18N.tr={
 "Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"Sakra olduğun her vardiya için hizmet belgen istenir. Bir fotoğraf veya PDF yükle; LN yönetimi kontrol eder ve LN'yi şantiyede işaretler.",
 "Datei nicht gefunden":"Dosya bulunamadı"
 };
-I18N.pl={
+I18N.pl={"Nachfassen: Anfrage wartet auf Antwort":"Przypomnienie: wniosek czeka na odpowiedź","Das Qualitätsmanagement erinnert an diese offene Anfrage.":"Dział jakości przypomina o tym otwartym wniosku.","Seit 48 Werkstunden ohne Antwort":"Brak odpowiedzi od 48 godzin roboczych","Seit 96 Werkstunden ohne Antwort":"Brak odpowiedzi od 96 godzin roboczych",
 "ohne Status":"bez statusu",
 "Eigener Status":"Własny status",
 "Hinzufügen":"Dodaj",
@@ -1675,7 +1675,7 @@ I18N.pl={
 "Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"Dla każdej zmiany, na której jesteś Sakra, wymagane jest Twoje poświadczenie. Prześlij zdjęcie lub PDF; LN-Management sprawdza i zaznacza LN na budowie.",
 "Datei nicht gefunden":"Nie znaleziono pliku"
 };
-I18N.ro={
+I18N.ro={"Nachfassen: Anfrage wartet auf Antwort":"Revenire: cererea așteaptă un răspuns","Das Qualitätsmanagement erinnert an diese offene Anfrage.":"Managementul calității reamintește această cerere deschisă.","Seit 48 Werkstunden ohne Antwort":"Fără răspuns de 48 de ore lucrătoare","Seit 96 Werkstunden ohne Antwort":"Fără răspuns de 96 de ore lucrătoare",
 "ohne Status":"fără status",
 "Eigener Status":"Status propriu",
 "Hinzufügen":"Adaugă",
