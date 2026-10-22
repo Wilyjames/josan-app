@@ -20,7 +20,8 @@ import { chromium } from "@playwright/test";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { ouvrirCompte, fermerCompte, resoudreCheminChromium } from "./comptes.mjs";
-import { dossierPreuve, wiederholtPruefen, hausInDerSeite, waehlen, fuellen } from "./aides.mjs";
+import { dossierPreuve, wiederholtPruefen, hausInDerSeite, waehlen, fuellen, journalEcrituresPoser } from "./aides.mjs";
+import { supabaseHosts } from "./garde-reseau.mjs";
 
 const TITRE_G = "Musterstadt G - essai fuhrpark";
 
@@ -59,7 +60,11 @@ async function main() {
   const dir = dossierPreuve("RELAIS-COMBINE");
   const out = { quand_debut: new Date().toISOString() };
   const c = await ouvrirCompte(browser, "p-rolle-einsatzleiter", { pfad: "/plan" });
+  const lignesEcriture = [];
+  let offJournal = null;
   try {
+    const hotes = supabaseHosts();
+    offJournal = journalEcrituresPoser(c.context, lignesEcriture, { hoteStagingSupabase: hotes.staging });
     const posee = await wiederholtPruefen(async () => {
       const h = await c.page.evaluate(hausInDerSeite);
       return { ok: h.haus || h.profilwahl || h.formular, ...h };
@@ -113,9 +118,32 @@ async function main() {
     if (out.recherche_ma_nomme.ma_trouve) {
       const sap = "SAP-SIM5-TEST-01";
       const shareId = "SHARE-SIM5-TEST-01";
+      const t0 = Date.now();
+      const nAvant = lignesEcriture.length;
       const fSap = await fuellen(c.page, "kasten-sap", sap, { timeoutMs: 8000 }).catch((e) => ({ ok: false, grund: e.message }));
       const fShare = await fuellen(c.page, "kasten-shareid", shareId, { timeoutMs: 8000 }).catch((e) => ({ ok: false, grund: e.message }));
       out.geste_sap_share = { valeurs_posees: { sap, shareId }, fSap, fShare };
+
+      // (b)/(e), ajout coordinateur ~20h46, SEULEMENT si train 2 pose : le
+      // champ ecrit passe par le MEME schreibFile/plan_woche_schreiben que
+      // tout le Wochenplan (App.jsx ~2375-2388, setDay -> saveT.current) --
+      // on mesure donc (e) le delai jusqu'a la reponse plan_woche_schreiben
+      // (< 8 s attendu), et (b) la presence d'un mot persistant
+      // (« kv_kopie_misslungen » / « nur zur Haelfte gespeichert »,
+      // ROUTAGE.jsonl ABW-PLAN-CHAMPS-PERDUS-01) au lieu d'une perte muette.
+      const attendu = await wiederholtPruefen(async () => {
+        const nouvelles = lignesEcriture.slice(nAvant).filter((l) => l.chemin.includes("plan_woche_schreiben"));
+        return { ok: nouvelles.length > 0, nouvelles };
+      }, { timeoutMs: 9000, taktMs: 250 }).catch((e) => ({ ok: false, grund: e.message }));
+      const elapsed_ms = Date.now() - t0;
+      const texteApresEcriture = await c.page.evaluate(() => document.body.innerText).catch(() => "");
+      out.mesure_b_e_ABW_PLAN_CHAMPS_PERDUS_01 = {
+        requete_plan_woche_schreiben_vue: !!attendu.ok,
+        requetes: attendu.nouvelles || [],
+        elapsed_ms_jusqu_a_la_reponse: attendu.ok ? elapsed_ms : null,
+        sous_8s: attendu.ok ? elapsed_ms < 8000 : null,
+        mot_persistant_kv_kopie_misslungen_present: /kv_kopie_misslungen|nur zur H(ä|ae)lfte gespeichert|Zwischenspeicher ist nicht durchgegangen/i.test(texteApresEcriture),
+      };
       await fermerDetail(c.page);
       // rechargement + relecture independante
       await c.page.reload({ waitUntil: "domcontentloaded" }).catch(() => {});
@@ -138,6 +166,10 @@ async function main() {
       out.geste_sap_share = {
         statut: "BLOQUE_SANS_INVENTION",
         raison: "aucun MA reellement nomme (gemeldet, valeur != 'unbekannt'/vide) trouve sur aucune Baustelle KW45 A..G -- dokumentRegel reste a auch_fehlend (S028 bloque), conforme au plan ecrit dans etat/S1-planung.json#CRENEAU_14_00h50_SAP-Nr_Share-ID_PREPARATION point 3.",
+      };
+      out.mesure_b_e_ABW_PLAN_CHAMPS_PERDUS_01 = {
+        statut: "NON_MESURE",
+        raison: "pas d'ecriture SAP-Nr/Share-ID jouee (aucun MA nomme) -- je n'ajoute pas une ecriture de substitution sur une Baustelle fixture (A..G) sans motif pour ne pas alterer des valeurs assumees deja posees ; a rejouer avec le meme geste des qu'un MA est nomme.",
       };
     }
 
@@ -193,6 +225,7 @@ async function main() {
     out.erreur_fatale = e.message;
     await c.page.screenshot({ path: join(dir, "echec-relais-combine.png"), fullPage: true }).catch(() => {});
   } finally {
+    if (offJournal) offJournal();
     await fermerCompte(c).catch(() => {});
     await browser.close().catch(() => {});
   }
