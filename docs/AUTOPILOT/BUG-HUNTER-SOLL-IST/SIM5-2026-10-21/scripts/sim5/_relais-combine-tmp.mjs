@@ -34,7 +34,12 @@ async function main() {
   log({ etape: "debut_connexion", compte: KONTO });
   const c = await ouvrirCompte(browser, KONTO, { pfad: "/plan" });
   try {
-    await wiederholtPruefen(async () => { const h = await c.page.evaluate(hausInDerSeite); return { ok: h.haus }; }, { timeoutMs: 100000, taktMs: 1000 });
+    const posee = await wiederholtPruefen(async () => {
+      const h = await c.page.evaluate(hausInDerSeite);
+      return { ok: h.haus || h.profilwahl || h.formular, ...h };
+    }, { timeoutMs: 100000, taktMs: 1000 });
+    log({ etape: "maison_posee", compte: KONTO, url: "/plan", ...posee });
+    if (!posee.haus) throw new Error(`la maison ne s'est pas posee (formular=${posee.formular}, profilwahl=${posee.profilwahl}) -- session probablement perimee ou refusee`);
     const build = await c.page.evaluate(() => {
       const s = Array.from(document.querySelectorAll("script[src]")).map((x) => x.getAttribute("src"));
       const idx = s.find((x) => /index-.*\.js/.test(x || ""));
