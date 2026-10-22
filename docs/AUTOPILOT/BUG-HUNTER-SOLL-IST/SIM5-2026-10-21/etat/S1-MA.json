@@ -4,43 +4,50 @@
   "modele": "claude-sonnet-5 (mesure)",
   "branche": "sim5/kap-ma",
   "comptes_a_moi": ["p-sim5-m01", "p-sim5-m02", "p-sim5-m03", "p-sim5-m04", "p-sim5-m05"],
-  "maj_le": "2026-10-22T06:30:00+02:00",
+  "maj_le": "2026-10-22T08:45:00Z",
   "build_servi_a_la_derniere_mesure": "index-DDW1eYaE.js (clause 555, inchange cette passe)",
-  "merge_fait": "git fetch origin + git merge origin/sim5/kampagne au debut de la passe (deja a jour, aucun nouveau commit) ; refetch en cours de passe pour verifier origin/sim5/kap-06-planung (toujours absente a 04h05 UTC).",
+  "merge_fait": "git fetch origin + git merge --no-edit origin/sim5/kampagne au debut de cette passe (2 commits recuperes : 36458d11e, 7b7dbaba2, fusion propre sans conflit). Refetch de origin/sim5/kap-06-planung en debut ET en fin de passe (inchangee : 89d30fae0, S028 toujours NOT_RUN).",
 
-  "priorite_1_connexion_reelle": {
-    "statut": "FAIT — PASS x4 (M02, M03, M04, M05 ; M01 deja connu ok)",
-    "detail": "chap1-s002-m02-m05-login.mjs rejoue en reel par la porte : les 4 comptes se connectent (versuche 3-5), le bug du 21.10 (« fenetre trop pressee », .jg-err non attendu assez longtemps) est bien corrige par 32a150b0c sur sim5/kampagne et confirme ici.",
-    "evidence": ["evidence/S002-M02/heute-connexion-reelle.png", "evidence/S002-M03/heute-connexion-reelle.png", "evidence/S002-M04/heute-connexion-reelle.png", "scripts/sim5/login-m0x-resultats.json"]
+  "reprise_de_la_coupure_07h15": "La passe precedente (lancee ~07h, coupee ~07h15 par la limite de depense) n'avait rien commite. Un seul fichier non suivi trouve dans l'arbre au reveil : scripts/sim5/chap4-s021.mjs, deja COMPLET et correct (ecrit sur le bon modele, logique BLOCKED_ENV deja juste). Verifie par lecture puis JOUE pour de vrai (pas refait a neuf) — voir lot 1.",
+
+  "lot_1_s021_x5_chapitre_4": {
+    "statut": "FAIT — chap4-s021.mjs (recupere de la passe coupee, verifie puis execute) joue reellement sous les CINQ comptes, pas une extrapolation depuis M01 comme le 21.10",
+    "resultat": "BLOCKED_ENV x5, confirme compte par compte : chaque Plan affiche « Diese Woche hast du keine Einsätze » et 0 accordion PSA & Kleidung. Cause confirmee par fetch frais sur origin/sim5/kap-06-planung : le chapitre 6 (S027) A CREE A/B/C depuis la derniere mesure (nouveau depuis le 22.10 matin) mais sur KW48 (pas KW45, le calendrier fige) et SANS affectation d'equipe (S028 encore NOT_RUN) — donc toujours 0 Einsatz pour personne.",
+    "evidence": ["evidence/S021-p-sim5-m0{1..5}/plan.png", "evidence/chap4-journal/S021-2026-10-22T08-18-45-924Z.json"],
+    "kapitel": "ist/kapitel-03.json (S021-MM01..MM05) mis a jour avec les preuves reelles par compte",
+    "commit": "08db7b1aa, pousse"
   },
 
-  "priorite_2_s012_s018_s021": {
-    "statut": "FAIT pour S012 (PASS x5) ; S018 et S021 verifies en direct et correctement classes BLOCKED_ENV (pas de fabrication, pas de 'pour les cinq' impose contre le contrat)",
-    "s012": "BLANC-S1-chap3-001 FERME : deux causes reelles (routage URL inexistant dans la coque Mitarbeiter + fenetre modal qui peut intercepter le clic pendant le bootstrap ~24s) trouvees par lecture de src/legacy/App.jsx et confirmees par diagnostic navigateur AVANT correction. chap3-s012.mjs corrige et verifie deux fois de suite (5/5 PASS la seconde fois). Voir ist/kapitel-03.json.",
-    "s018": "Le contrat (PLAN-DE-JEU.json/ATTENDUS-PAR-INSTANCE.json) ne porte QU'UNE instance S018 (S018-M03, lecture seule) — pas cinq : je ne l'ai pas forcee a cinq contre le Soll. BLOCKED_ENV confirme en direct (section 'Meine Unterweisungen' vide pour M03) : prerequis S017 (Verwaltung cree la formation) pas encore joue, compte p-rolle-verwaltung = ligne S1-bureau depuis le partage en trois du 22.10 matin, pas S1-MA.",
-    "s021": "Existe bien pour les cinq (S021-M01..M05, chapitre 4, ecran Plan -> mission -> PSA & Kleidung/Sicherheit, PAS Profil). Verifie en direct sous M01 (_diag-s021-plan.mjs, lecture seule) : 0 Einsatz dans le Plan de la semaine courante -> BLOCKED_ENV pour les cinq (meme cause : aucune mission, chapitre 6/chantiers A/B/C absents + S020 Verwaltung pas joue). Les 4 autres comptes non rejoues individuellement (cause deja confirmee commune a tous, pas de Baustelle ni de Schicht pour personne a ce jour) — a revalider des qu'une mission existe."
-  },
-
-  "priorite_3_demandes_ma": {
-    "statut": "FAIT — triage complet des 48 entrees, ecrit dans ist/demandes-ma.json",
-    "resume": "6 hors perimetre S1-MA (comptes d'autres lignes/sous-lignes), 25 BLOCKED_ENV nommees (dont 16 confirmees par la cause meme du demandeur, 9 par ma propre verification chapitre 6 absente), 16 PRET_A_JOUER (material S070-M0x/S071-M0x/S068.P03, Kraftstoff S073-M0x) — scripts d'ecran a ecrire, aucune n'a ete jouee cette passe faute de temps restant.",
-    "prochaine_action_exacte": "Ecrire les scripts PRET_A_JOUER sur le modele de chap3-s012.mjs corrige (ouvrirCompte pfad:'/', boucle d'attente jusqu'a 45s pour l'onglet cible avec fensterSchliessen() a chaque tour, relecture apres rechargement complet). Commencer par S070-M01 (le plus simple : Übergabeart 'direkt', pas de photo) puis S071-M01 (retour partiel 2/3, chiffres de la fixture 'after_M01_partial_return_2')."
+  "lot_2_demandes_ma_union_et_s073_s054_s056": {
+    "statut": "FAIT — union des 10 branches, S073 et S054 JOUES/MESURES en direct, S056 classe",
+    "union": "DEMANDES-MA.jsonl fusionne par contenu EXACT (dedoublonnage sur les clefs triees, pas sur un id qui n'existe pas dans ce format) depuis kampagne, kap-11-fuhrpark, kap-ln, kap-lohn, kap-12-unterkunft, kap-13-fahrgemeinschaft, kap-14-material, kap-15-kraftstoff, kap-21-qm, kap-06-planung : 48 communes + 4 propres a kampagne (S012/S018/S021/S015, deja traitees ailleurs) + 11 propres a kap-11-fuhrpark (S054 x5, S056 x5, S057) = 63, verifie sans perte (chaque branche source est un sous-ensemble exact).",
+    "s073_kraftstoff": "BLOCKED_ENV x5, confirme EN DIRECT (pas suppose) : _diag-s073-kraftstoff.mjs ouvre Antrage->Kraftstoff->+Neue Anfrage sous M01, etape 1 affiche « Keine anstehende Schicht gefunden » apres attente de fin de chargement. Lecture du code (KraftstoffAnfrage.jsx + verbrauchSchaetzung.js#FAHRT_MOTIVE) : la SEULE voie pour une demande liee a une mission est l'etape Schicht (alimentee par les Einsatz reels, 0 partout) ; la liste fermee hors-planning (Materialabholung/Werkstatt/Büro/Sonstiges) est un type de demande DIFFERENT, et y forcer un motif pour approcher 28,00/21,00/35,00 EUR fabriquerait un faux chiffre plausible (loi du 15.10). Meme cause racine que S021 : S028 (equipe sur mission) NOT_RUN.",
+    "s054_fuhrpark": "JOUE pour de vrai sous les cinq comptes (Profil -> section MEIN FAHRZEUG, chap11-s054-mein-fahrzeug.mjs). DEUX PREUVES CROISEES utiles au train Fuhrpark (branche kap-11-fuhrpark, pas la mienne a corriger) : (1) M01 — Übernahme de SIM5-VA signee cote Fuhrpark (100 km) MAIS AUCUN vehicule affiche sous son propre compte : confirme INDEPENDAMMENT, depuis l'autre bout, le doute deja ouvert par leur ist/kapitel-11.json (S054-M01.P04, Rückgabe introuvable a la relecture) ; (2) M03 — conducteur de SIM5-VB au protocole PAPIER, meme constat (rien affiche), coherent avec le fait qu'un depot papier au Postfach n'est pas une signature numerique dans FahrzeugProtokollSheet — mais point NOUVEAU a trancher : le conducteur papier devrait-il au moins VOIR que son document existe ? M02/M04 (passagers) : rien affiche, CONFORME a la fixture. M05 (SIM5-VC) : vehicule affiche, bouton Rückgabe/Protokoll present — repond positivement.",
+    "s056_panne": "Classe sans clic (bouton « Panne melden » n'existe, dans le code, que sous la branche vehicule « bei mir ») : BLOCKED_ENV pour M01-M04 (confirme par les memes captures que S054, aucun vehicule 'bei mir'), PRET_A_JOUER pour M05 seule (vehicule present) mais c'est SIM5-VC, pas SIM5-VB (le vehicule que le scenario nomme) — a trancher avant de jouer (generique accepte ou non).",
+    "evidence": ["evidence/_diag-s073-kraftstoff/etape1-schicht.png", "evidence/S054-p-sim5-m0{1..5}/mein-fahrzeug.png", "evidence/chap11-journal/S054-2026-10-22T08-32-32-324Z.json"],
+    "ist": "ist/demandes-ma.json entierement reecrit (63 instances : 8 hors perimetre, 3 deja traitees ailleurs, 35 BLOCKED_ENV, 12 PRET_A_JOUER, 5 JOUE)",
+    "commit": "6704913c8, pousse"
   },
 
   "priorite_4_chapitre_7_et_gestes_4_10": {
-    "statut": "BLOQUE — confirme par fetch, pas suppose",
-    "detail": "origin/sim5/kap-06-planung n'existe toujours pas comme branche distante a 04h05 UTC le 22.10 (seule origin/sim5/kampagne existe). WELT-SIM5.json (local) : baustellen A/B/C = null. Donc : chapitre 7 (les salaries repondent aux missions) reste bloque, et tout geste de chapitre 4/10 qui depend d'une mission/Baustelle (S021 notamment, voir ci-dessus) aussi.",
-    "prochaine_action_exacte": "git fetch origin au debut de la prochaine passe ; si origin/sim5/kap-06-planung existe ET que kapitel-06/WELT-SIM5.json montrent baustellen non-null : rejouer S021 x5 (script a ecrire sur le modele S012), puis les 16 instances DEMANDES-MA bloquees par le chapitre 6 (voir ist/demandes-ma.json), puis attaquer le chapitre 7."
+    "statut": "TOUJOURS BLOQUE — confirme par DEUX fetchs frais cette passe (debut et fin), pas suppose",
+    "detail": "Chapitre 6 a PROGRESSE depuis le 22.10 matin (S027 : A/B/C crees et verifies persistants, voir kap-06-planung/ist/kapitel-06.json) mais S028 (affectation equipe<->mission, condition posee par la consigne pour attaquer le chapitre 7) reste NOT_RUN, et les chantiers sont sur KW48 au lieu de KW45 (le calendrier fige par la decision de 07h30, pas encore applique par S1-planung dans ce qui est pousse). Donc : chapitre 7 (les salaries repondent aux missions) et le reste du chapitre 10 restent bloques, exactement comme S021/S073 le confirment par la mesure.",
+    "prochaine_action_exacte": "git fetch origin au debut de la prochaine passe ; si origin/sim5/kap-06-planung montre S028 joue ET les missions sur KW45 (pas KW48) : rejouer en PRIORITE S021 x5 (deja scripte, chap4-s021.mjs), S073-M0x (deja scripte, ecrire la suite du Stepper a partir de _diag-s073-kraftstoff.mjs), puis les 23 instances DEMANDES-MA debloquees d'un coup (S087/S088/S089-M0x/S091 LN, S066-M0x Fahrgemeinschaft, S103/S104/S108-M0x QM — voir ist/demandes-ma.json), puis le chapitre 7."
   },
 
-  "observation_annexe_non_bloquante": "Au deuxieme passage de chap3-s012.mjs sur p-sim5-m01 (verification du correctif), une DEUXIEME ligne identique 'Prüfungsschein 150 SA Sakra / 2027-11-02' a ete ajoutee (le formulaire Speichern n'empeche pas un doublon exact) : artefact de mes deux relances de test sur le meme compte, pas une assertion du contrat S012 qui soit tombee en defaut. A garder en tete si une autre ligne lit cette fiche : deux lignes identiques pour M01 a ce jour, cause connue (rejouee par moi, pas un geste du scenario).",
+  "a_relayer_hors_de_ma_branche": [
+    "Au train Fuhrpark (kap-11-fuhrpark) : les deux preuves croisees S054-M01 et S054-M03 ci-dessus (ist/demandes-ma.json les porte deja en detail) — a rapprocher de leur propre blanc S054-M01.P04.",
+    "A S1-bureau : S057 et S015-MM01-05 (comptes p-rolle-verwaltung/p-rolle-einsatzleiter, hors perimetre S1-MA)."
+  ],
 
-  "ram_observee_cette_passe": "Fortes variations sous charge partagee (onze agents en parallele ce matin) : de ~160 Mo a ~1,9 Go libres sur de courtes fenetres. Regle suivie : jamais de nouveau contexte navigateur sous le seuil, attente et remesure sinon (deux cycles de 90s necessaires a un moment). Un seul contexte Playwright ouvert a la fois, ferme apres chaque compte.",
+  "observation_annexe_non_bloquante": "Doublon M01 (deux lignes 'Prüfungsschein 150 SA Sakra / 2027-11-02') signale la passe precedente : non touche cette passe (hors du lot), toujours present si une autre ligne lit cette fiche.",
+
+  "ram_observee_cette_passe": "Tres instable (dix lignes navigateur + correcteurs en parallele) : chutes mesurees a 16 Mo et 119 Mo libres juste apres un contexte ferme, remontees a 850 Mo-1,6 Go apres 90-600s d'attente. Regle strictement suivie : verification avant CHAQUE lot (pas seulement au debut de la passe), attente par sondage (PowerShell, 15s de pas) jamais un sleep bloquant unique, aucun lot lance sous 700 Mo. Un seul contexte Playwright a la fois, ferme (fermerCompte, etat reecrit) apres chaque script.",
 
   "commits_cette_passe": [
-    "80dd6e1b1 — connexion reelle M02-M04 + S012 diagnostique/corrige (premiere verification, 1/5 PASS) + tri demandes-ma.json, pousse sur sim5/kap-ma"
+    "08db7b1aa — S021 x5 rejoue pour de vrai (chap4-s021.mjs), BLOCKED_ENV confirme compte par compte",
+    "6704913c8 — union DEMANDES-MA.jsonl (63), S073/S054/S056 mesures en direct"
   ],
-  "a_pousser_cette_reponse": "Verification complete S012 (5/5 PASS), S018-M03 et S021 x5 ajoutes a kapitel-03.json, ce fichier d'etat.",
 
-  "prochaine_action_exacte": "1) git fetch + verifier chapitre 6 (voir priorite_4). 2) Ecrire et jouer les 16 scripts PRET_A_JOUER de ist/demandes-ma.json (material S070/S071, S068.P03, Kraftstoff S073) sur le modele chap3-s012.mjs corrige. 3) Si souhaite, nettoyer le doublon M01 cree par ma propre reverification (geste de retrait deja prevu par le contrat S012 : 'le salarie peut retirer une ligne de ses propres Nachweise')."
+  "prochaine_action_exacte": "1) git fetch + verifier chapitre 6/S028 sur KW45 (voir priorite_4). 2) Si toujours bloque : ecrire et jouer les 12 scripts PRET_A_JOUER de ist/demandes-ma.json (material S070-M0x/S071-M0x/S068.P03 — independants du chapitre 6, Baustelle substitut VT2609-B04 deja existante — puis trancher S056-M05) sur le modele chap3-s012.mjs/chap4-s021.mjs corrige. 3) Relayer au train Fuhrpark et a S1-bureau les points notes dans a_relayer_hors_de_ma_branche."
 }
