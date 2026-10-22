@@ -430,5 +430,27 @@
   "effets_de_bord": "AUCUN",
   "fix": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/ABW-X04-MATERIAL-PLANMENGE.md",
   "verdict": "CORRIGE. App.jsx jamais ouvert en ecriture."
+ },
+ "lot_trois_droits_wilfrid": {
+  "quoi": "Les TROIS droits de Wilfrid : QM lit Tankanfragen + Urlaub ; Einsatzleiter lit Stammdaten + Unterkunft.",
+  "source_primaire": "CONSIGNES-SIM5.md §0 bis, branche origin/sim5/kampagne — l.280 (23 h 20), l.278 (23 h 25), l.274 (23 h 30) ; attribution a O6 l.276 (23 h 35). VERIFIEE AU TEXTE avant toute ecriture : le message pair qui m a saisi ne portait qu UN des trois droits.",
+  "reponse_a_la_coordination": "TRAIN 2 — src/lib/roles.js seul suffit ; App.jsx ne bouge pas ; aucune porte torWache ne bouge ; aucune seconde liste.",
+  "mesure_avant": "Deux des quatre droits etaient DEJA acquis : QM avait « fuel » ; Einsatzleiter avait « unterkunft ». Ecarts reels = les files Urlaub pour le QM, l ecran « stamm » pour l Einsatzleiter.",
+  "doctrine": "src/lib/torwache.js:92-96 — « une LECTURE ne se refuse pas : le droit de regarder vit dans les vues (DISPO_ALLOW), pas dans la matrice d ecriture ». Un droit de lecture se code donc dans DISPO_ALLOW ; l immobilite des portes est ce qui tient l ecriture fermee.",
+  "correctif": "src/lib/roles.js 1901 -> 1901 lignes. l.279 DISPO_ALLOW.einsatzleiter += \"stamm\" ; l.551 DISPO_ALLOW.qm += \"antr\",\"abwesenheiten\" — en FIN de liste (n°156), motifs en commentaire de fin de ligne. git diff -U0 : @@ -279 +279 @@ et @@ -551 +551 @@ seulement.",
+  "citations_relues": "53 citations LAUF-4 de roles.js ; les 44 a ligne unique relues une a une contre HEAD : 0 ecart. Les lignes 279 et 551 ne sont citees par personne.",
+  "banc": "src/lib/__tests__/sim5-drei-rechte-wilfrid-qm-urlaub-einsatzleiter-stammdaten.test.js — 10 clauses. ROUGE D ABORD sur HEAD intouche : 2 rouges / 8 verts ; APRES : 10/10. Clauses (5) et (6) VERTES AVANT : la fermeture de l ecriture est preexistante.",
+  "mordance": "9 affaiblissements soumis au total ; toutes les assertions reparees tombent. DEUX sondes ont d abord menti par mutation no-op (libelle « Stammdaten & Dossiers » invente ; cible material:[\"material\" inexistante) : refaites avec assertion d applicabilite. Cinquieme et sixieme faux signaux de mon propre instrument sur la campagne.",
+  "bancs_voisins_mis_a_jour": "TROIS bancs figaient l ANCIENNE matrice a la lettre, verts AVANT mon correctif (verifie : roles.js ramene a HEAD, 66/66). qm1-das-fuenfzehnte-profil (VUES + les deux files ; einsatzleiter 32 -> 33) ; agenten-bau7-die-matrix-gewinnt-zwei-bereiche (l ensemble ferme des porteurs de « stamm » s ouvre) ; agenten-szenario-s35-die-tuer-des-plans-sagt-warum (volet « ecran »). Tous neutres en lignes.",
+  "s35_le_cas_qui_aurait_pu_etre_un_defaut": "Le regime des droits se regle DANS l ecran Stammdaten : donner l ecran pouvait ouvrir ce reglage. MESURE : non. Seul le volet « ecran » de la clause tombe ; son volet RESEAU reste vert — darfDokumentRegel(\"einsatzleiter\") rend toujours false (DOKUMENTREGEL_ROLLEN = [master, chefin, teamleiter, verwaltung]) et dokumentRegelSetzen rejette toujours /Keine Berechtigung/, sans rien ecrire au Verlauf.",
+  "instrument_ameliore": "La clause (9) epinglait une chaine litterale d App.jsx — la fragilite meme que j avais diagnostiquee au lot R08/A15. Remplacee par une MESURE DE LA REGLE : extraction de l expression `darfEntscheiden` par sa tete jusqu a son « ; » (246 caracteres, les TROIS listes, includes(drole) present, aucun « qm »), tolerante a un reordonnancement legitime. Mordance prouvee par construction, sans ecrire dans App.jsx (interdit).",
+  "voisins": "TROIS passages, --maxWorkers=1, un seul a la fois — 748 fichiers, 9749 tests, 0 rouge restant. (1) src/lib/__tests__ : 265 fichiers / 3857 tests — 4 rouges, tous miens (verifie : verts avant, roles.js ramene a HEAD, 66/66), tous traites. (2) kraftstoff + antraege + abwesenheit + unterkunft + verwaltung : 294 fichiers / 3707 tests — 1 rouge (s35), traite. (3) audit (le module du QM) + lohn + lib/smart + s35 + deux bancs de src/__tests__ repares par balayage prealable : 189 fichiers / 2185 tests — 0 rouge. Le balayage prealable du depot (grep des assertions figeant ces listes) a permis d anticiper le voisinage au lieu de le decouvrir suite par suite.",
+  "portes": "Gate Sweep IDENTIQUE a la reference : 673 portes, 4206 gruen, 0 rot, 3197 ohne, ohneTor 68. LAUF-4 lecteur : 236 citations, 0 faute de schema.",
+  "questions_pour_wilfrid": [
+   "(1) L ECRITURE pour le QM : ANFORDERUNGEN-WORTLAUT ne nomme AUCUN geste QM sur les deux files (ses occurrences QM+Tank/Urlaub portent sur la QM-Freigabe des Vorlagen, deja detenue par qm_freigabe). Lecture seule posee. S il voulait que le QM DECIDE un Urlaub ou valide un Tankbeleg, il faut qu il le dise : « lire » et « decider » sont deux droits.",
+   "(2) Un droit DEJA plus large que le mot : il a dit « voir les unterkunft », mais l Einsatzleiter y ECRIT depuis le 08.08 (SCHREIB_BEREICHE.unterkunft). Rien retire — retirer n est pas donner, et personne ne m a demande de restreindre. Clause (10) l epingle."
+  ],
+  "routage": "Vers O1 — App.jsx:4376 cable le badge ET le Leitstand des Tankanfragen sur [master, chefin, kraftstoff] : le QM ouvre l ecran mais son compteur vivant ne s allume pas. PREEXISTANT (il avait deja « fuel »). Route comme QUESTION, pas comme defaut certain.",
+  "fix": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/TROIS-DROITS-WILFRID.md"
  }
 }
