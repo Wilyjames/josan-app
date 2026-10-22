@@ -1,0 +1,94 @@
+{
+  "quand": "2026-10-22T13:22:36.631Z",
+  "konto": "p-rolle-unterkunft",
+  "staging": true,
+  "tag_vise": "02.11-08.11.26",
+  "build_servi": "index-DDW1eYaE.js",
+  "selection_kw45": {
+    "ok": true,
+    "art": "hauswahl",
+    "treffer": "enthalten-alle",
+    "text": "KW 45 · 02.11-08.11.26",
+    "wert": "7"
+  },
+  "url_apres_selection": "https://josan-app-staging.josan-cockpit.workers.dev/plan/kw45-2026",
+  "bcard_count_dom": 0,
+  "k2_name_valeurs_dom": [],
+  "datalist_baustelle_options": [],
+  "releves_plan_woche_lesen_kw45": [],
+  "releves_plan_woche_schreiben": [],
+  "ecritures": [
+    {
+      "horodatage": "2026-10-22T13:24:02.599Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:24:27.065Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:24:41.025Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:24:41.035Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:24:44.688Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:24:50.133Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:24:50.180Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:24:50.278Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:24:50.286Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:24:50.301Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:24:50.345Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:24:50.372Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    }
+  ]
+}
