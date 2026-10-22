@@ -10,7 +10,7 @@
     "p-sim5-m04",
     "p-sim5-m05"
   ],
-  "maj_le": "2026-10-22T17:04:05.253778",
+  "maj_le": "2026-10-22T17:24:07.870940",
   "build_servi_a_la_derniere_mesure": "index-DDW1eYaE.js (f7c4044bd) -- retour arriere confirme 16h20, COORDINATION.md fusionne depuis sim5/kampagne",
   "reprise_de_cette_passe": "Reprise a 2026-10-22T~12:40Z (suite de la passe coupee a 08h45Z). Pose : fetch+checkout, npm ci OK, merge --no-edit origin/sim5/kampagne (UN conflit resolu : DEMANDES-MA.jsonl, union ligne a ligne dedoublonnee ; puis un second merge sans conflit). Lu CONSIGNES-SIM5.md en entier (dont §0 bis 14h30 leve du verrou qualifications, 14h45 portee complete) et COORDINATION.md jusqu'a 15h55.",
   "lot_3_s054_rejoue_et_abw_nomme": {
@@ -78,7 +78,7 @@
     "3251cc1d4 — balayage large M01 (7 onglets + tutorial), decision coordinateur 14h45 pt5 versee dans ABW-S054, nouveaux scripts",
     "(a pousser) — verif Material M01 (diagnostic charge, contre-confirme par S1-bureau), S056-M05 (resultat en cours)"
   ],
-  "prochaine_action_exacte": "NAVIGATEUR MA TOUJOURS BLOQUE a 17h02 (8e tentative en echec, precision : le clic sur un onglet MA redeclenche un fetch qui ne revient jamais, meme quand le bootstrap initial reussit -- cohere avec le constat profiles/app_state de S1-bureau). Le gel CPU de Wilfrid (17h00) dit explicitement que la campagne SIM5 continue normalement, mais mon symptome precis persiste malgre ca. NE RIEN retenter au navigateur avant un signal explicite ou un delai long (>30 min). En attendant : continuer l investigation SANS navigateur du mecanisme S141 (menu/recherche/lien cote MA, deep-links tieflinkLesen/matDeepLink/fzDeepLink identifies dans lib/qr.js et modules/notifications/logic.js -- aucun encore confirme cote Baustelle+personne pour un salarie, a creuser), tenir a jour les fichiers de suivi, repasser par COORDINATION.md a intervalles espaces.",
+  "prochaine_action_exacte": "ATTENDRE la reponse de S1-bureau (le bootstrap bureau charge-t-il proprement ?) et/ou un nouveau signal de coordination avant toute nouvelle tentative navigateur MA. Si S1-bureau confirme que SON bootstrap marche : le probleme est specifique au monde mitarbeiter, a dire explicitement dans COORDINATION.md. Travail possible sans navigateur en attendant : rien de nouveau identifie pour l instant (S141 deja documente comme ambigu, scripts S070/S071/S142/Wortlaut deja ecrits et prets).",
   "lot_8_residuel_post_rollback": {
     "statut": "ESCALADE -- BLANC-S1-MA-chap-balayage-002 verse : 3 scripts, 6 tentatives de navigation independantes, 100% d echec depuis au moins 16h35, bloque la totalite du travail restant",
     "constat": "X16-LANG M01 x2 (16h35:50 et 16h38:16, build_servi index-DDW1eYaE.js confirme bon monde post-rollback, plus de 15 min apres 16h20 donc hors fenetre cache ~4min) : nav onglet Plan timeout 45-46s les deux fois.",
@@ -118,5 +118,10 @@
     "recherche_menu_cote_MA": "aucune fonction de recherche trouvee dans les composants ma-* (seule recherche trouvee : stammdaten.mitarbeiter-suche, Verwaltung/Stammdaten, PAS cote salarie).",
     "tension_avec_la_demande": "S141 demande de reprendre un chantier ET une personne par menu/recherche/lien cote salarie -- mais la coque MA ne route pas par URL (fait etabli en debut de mission) et n a ni recherche ni lien generique confirme pour cet usage. A clarifier avec S5 (origine de la demande) avant d ecrire x141-menu-recherche-lien.mjs : soit le mecanisme existe ailleurs (chat ? recherche globale src/lib/globalSuche.js a verifier) soit la demande vise en realite le volet Dispo (S141.P01/P03, deja joue par S5 cote bureau) et la part MA se limite a un sous-ensemble plus etroit.",
     "piste_non_fermee": "src/lib/globalSuche.js existe (vu dans le grep deep-link, mention \"le deep-link porte donc la semaine et le...\") -- PAS ENCORE LU, a verifier si accessible cote MA avant de conclure."
+  },
+  "lot_14_diagnostic_precis_17h25": {
+    "statut": "BLANC-S1-MA-chap-balayage-003 verse -- symptome PRECISE (chargement initial bloque sur WIRD GELADEN, pas un clic d onglet) et toujours present APRES l annonce staging retabli du coordinateur",
+    "preuve": "capture directe du texte de la page toutes les 5s/30s (_diag-ecran-bloque-ma.mjs) : JOSAN/COCKPIT/WIRD GELADEN en permanence, 0 onglet rendu",
+    "relaye_a": "S1-bureau (message delivre), demande de verifier si le bootstrap bureau (monde disposition) charge proprement -- pour savoir si c est specifique au monde mitarbeiter"
   }
 }
