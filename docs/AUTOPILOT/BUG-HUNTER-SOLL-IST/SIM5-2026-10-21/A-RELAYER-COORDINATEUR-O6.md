@@ -176,3 +176,78 @@ l'écrire dans le concept. Dis-moi si Wilfrid veut l'inverse.
 torWache, Verlauf) en module/lib → **train 2** ; l'affichage du marquage sur la
 file **Urlaub** exige `App.jsx` (`function Antraege` y est **définie**, l. 13197),
 donc **train 3 / O1** pour ce volet. À confirmer avant de coder.
+
+---
+
+## 23.10 — SERRURE DU RÉSEAU : alerte reçue, vérifiée, agie (poussé `345796a4c`)
+
+*Canal `send_message` toujours refusé (`elevated_session_untrusted_device`,
+non rejouable). Quatrième tentative, même refus.*
+
+**Vérifié avant d'agir** — je ne prends pas un relais pour une source :
+- la règle est **le commit de Wilfrid lui-même** (`9015f749d`, son adresse,
+  22.10 à 22 h 33) : « aucune suite sans serrure, cloud compris » ;
+- la serrure `cebd49571` n'a pas *supposé* le danger, elle l'a **mesuré** :
+  74 sorties réelles depuis 7 fichiers, dont vers l'hôte de **production** ;
+- mes `setupFiles` n'en portaient effectivement aucune.
+
+J'ai **arrêté la suite en cours dès la lecture**, avant toute autre chose.
+
+**(3) La fenêtre, pour la vérification en lecture seule :** du
+**2026-10-22T20:19:11Z** au **2026-10-22T20:55:16Z**, sur
+`sim5/korrektur-o6`, `npx vitest run --maxWorkers=1`, 488 fichiers.
+**Interrompue par moi — elle n'a donc rendu aucun bilan, et je n'en publie
+pas un.** Inscrite dans `etat/O6.json`.
+
+**(1) Pris : la serrure.** Cherry-pick de `cebd49571` (`netzsperre.test.js`,
+`setup-netzsperre.mjs`, `vite.config.js` setupFiles — 5 fichiers, 230 lignes,
+autonome). `netzsperre.test.js` **vert 5/5**. Module Unterkunft rejoué **avec**
+la serrure : **81 fichiers, 1109 clauses, 0 rouge** — A15 ne devait rien au
+réseau.
+
+**Pas pris, et je le dis plutôt que de le taire.** La fusion de
+`sim5/korrektur-r26` apporte **43 commits, 102 fichiers, +47 986 / −4 285
+lignes**, dont des migrations SQL et `src/supabase.js` : le travail d'autres
+lignes dont je ne peux pas répondre et qui me serait attribué s'il rougissait.
+Ce n'est pas « la serrure », c'est une intégration. Le **but** de la règle de
+Wilfrid est que la serrure soit active : elle l'est. Ma branche porte donc le
+**contenu** de la serrure, pas le sha `c018d8e19` — lequel n'est que le
+procès-verbal de la mesure et touche `LOT-A.json` et le `ROUTAGE` d'une **autre
+ligne**, que je n'ai pas à réécrire. Si la campagne exige ce sha pour sa
+comptabilité, **la fusion complète est une décision de train, pas d'une ligne
+de correction.**
+
+**(4) Le coordinateur a raison, et c'était ma faute.** Mon `git add -A` avait
+balayé **cinq** artefacts réécrits par la suite : `gate-sweep.json`,
+`seiten-abdeckung.json` (632 lignes),
+`REPRISE-2026-10-01/mesures/k3-datencenter-messung.json`,
+`V10/WORTLAUT-ABDECKUNG.md`, et `VT10F/WELT-DUMP.json` (apparu au tour
+suivant).
+
+*Une correction sur un point de la consigne :* ils **sont** lus par des bancs
+(22, 13, 1 et 2 respectivement) — la réponse n'est donc pas « aucun banc ne les
+exige ». Mais **les miens venaient d'une suite interrompue et sans serrure** :
+je ne peux pas en répondre, et un artefact dont on ne peut pas répondre ne vaut
+pas mieux qu'un artefact absent. Les cinq sont remis à la base (`bd63fa375`) ;
+leur régénération revient à leurs générateurs, serrure posée. `gate-sweep.json`
+surtout « se réécrit **par l'outil seul** » (Wilfrid, 23.10 00 h 05) : le
+laisser passer dans un commit de correction était exactement ce que cette règle
+interdit.
+
+**(2) Le différentiel n'est pas lancé.** Mes 25 rouges venaient tous de
+répertoires que mes passages ciblés n'avaient jamais couverts
+(`src/__tests__`, `modules/demo`, `modules/diagnose` : des bancs d'inventaire
+et de méta-mesure) et je soupçonne qu'ils sont **antérieurs** — mais c'est une
+hypothèse, pas une mesure, et je ne la présente pas autrement. Le worktree
+détaché à `bd63fa375` reste prêt. **Je ne relancerai pas une suite large sans
+un mot de Wilfrid sur le périmètre** : la leçon du jour est précisément qu'une
+suite large n'est pas un geste anodin dans un conteneur cloud.
+
+**Deux choses non fermées, côté O1 :** le droit Tank du QM reste une ligne
+morte tant que `App.jsx:15020` n'ouvre pas le Leitstand au QM ; et
+`darfEntscheiden` est toujours enfermé dans `App.jsx` (même dette que
+`monatsSperrSatz`).
+
+**Et sur A15 :** la source primaire me confie « le domaine Unterkunft », **pas
+A15 en entier** — les cloches sont à O7, l'écran MA et le Kasten à O1. J'ai
+fait ma part, pas la leur.
