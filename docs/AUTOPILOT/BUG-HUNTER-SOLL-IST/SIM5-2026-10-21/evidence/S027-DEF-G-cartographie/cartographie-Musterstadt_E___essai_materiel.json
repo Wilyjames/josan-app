@@ -1,0 +1,52 @@
+{
+  "quand": "2026-10-22T13:01:04.247Z",
+  "titre": "Musterstadt E - essai materiel",
+  "n_lignes_titre": 5,
+  "details": [
+    {
+      "i": 24,
+      "bi": "24",
+      "joursOn": [
+        "Mo"
+      ],
+      "kunde": "KUNDE-OST (assume)",
+      "uhrzeit": "09:00-17:30"
+    },
+    {
+      "i": 25,
+      "bi": "25",
+      "joursOn": [
+        "Di"
+      ],
+      "kunde": "KUNDE-OST (assume)",
+      "uhrzeit": "09:00-17:30"
+    },
+    {
+      "i": 27,
+      "bi": "27",
+      "joursOn": [
+        "Fr"
+      ],
+      "kunde": "KUNDE-OST (assume)",
+      "uhrzeit": "09:00-17:30"
+    },
+    {
+      "i": 28,
+      "bi": "28",
+      "joursOn": [
+        "Mi"
+      ],
+      "kunde": "KUNDE-OST (assume)",
+      "uhrzeit": "09:00-17:30"
+    },
+    {
+      "i": 29,
+      "bi": "29",
+      "joursOn": [
+        "Do"
+      ],
+      "kunde": "KUNDE-OST (assume)",
+      "uhrzeit": "09:00-17:30"
+    }
+  ]
+}
