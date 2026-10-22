@@ -1738,7 +1738,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
 //  3) URLAUB-VERWALTUNG — Übertrag verfällt 30.03 (n°132 : ce commentaire
 //     disait 31.03 ; `uebertragGueltig` a toujours tranché au 30.03)
 // ============================================================
-function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = false }) {
+export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = false }) {
   const now = new Date();
   const [edit, setEdit] = useState(null); // maId | null
   const [entwurf, setEntwurf] = useState({});
@@ -2177,7 +2177,7 @@ function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = 
 // ============================================================
 //  4) KOSTEN — remontent au Statistiker (P7)
 // ============================================================
-function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = "", darfRueckweg = false }) {
+export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = "", darfRueckweg = false }) {
   const fp = useFuhrpark();
   const [form, setForm] = useState(null);
   const [vpf, setVpf] = useState({}); // Verpflegung je Baustelle : { baustelle: betrag }
