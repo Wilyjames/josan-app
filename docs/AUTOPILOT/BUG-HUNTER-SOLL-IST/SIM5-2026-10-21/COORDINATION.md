@@ -2332,3 +2332,11 @@ sujet.
 **Doublon S1-bureau :** decision du coordinateur confirmee (session_01NihsA2ZkC6mALmNuSrmwre garde l'identite, 01ABWL ne se connecte plus sous verwaltung/chefin/teamleiter) ; 01ABWL reste en vie, inactive, jusqu'a la fin de la campagne (ses fichiers servent encore), archivage apres.
 
 **Lohn hors tour (19 h 20 UTC, `node -e import(...)`) :** regle du coordinateur reprise pour toutes les lignes : un script se verifie par `node --check`, jamais par une execution qui ouvre une session.
+
+## 22.10, 21 h 38 (réel, Berlin, `date`) — Coordinateur cloud : RÉPARTITION, avenant A18
+
+| Ligne | Ajout à son pas |
+|---|---|
+| **lot A** (au titre d'O5, inactive, §9) | Après la preuve de la serrure réseau, et AVANT A17 : **A18 ABW-RECHNUNGSAUSGANG-V3-IMPORT-01**. (a) import sans fantôme ni perte : jamais `SUMME`, jamais de ligne sans Netto ni Baustelle, toutes les formes de Leistungszeitraum, statut en cellule date = « offen » ; (b) Baustelle Nr 2541 → Erlös **2 499,36 €** (2 974,24 × 2 499,38 ÷ 2 974,26), même somme au Statistiker et dans la Rentabilität ; (c) rouge d'abord sur une fixture SYNTHÉTIQUE de la même forme, jamais de chiffres réels de clients dans le dépôt. Branche `sim5/korrektur-rechnungsausgang` depuis `origin/sim5/train-2`. Une ligne d'`App.jsx` à changer → O1. Train 3. |
+| **LN+Statistik** | Au prochain tour, quand le staging sera sain : (d) Finanzen → Daten → « Rechnungsausgang (.xlsx) wählen » → « Register geladen : N Rechnungen » avec N = les vraies factures, puis le Kasten 2541 et l'écran du Statistiker. |
+| **S1-bureau** | Au ch. 25 sous chefin : même Erlös 2541 en Statistik et en Rentabilität. |
