@@ -5,7 +5,7 @@
 
 Ordre : Wilfrid, 22.10.2026 14h15 — « tout le Wortlaut doit etre seme a l'ecran »
 
-Ecrit le 2026-10-22T14:53:03.483Z. **525 clauses** du registre
+Ecrit le 2026-10-22T17:26:08.671Z. **525 clauses** du registre
 (numerotation : scripts/wortlaut-registre.mjs (defaut n°298 : le Wortlaut est le document de Wilfrid, lui seul le numerote) ; les sous-points sous 10 sont ecartes par la regle du registre lui-meme).
 
 ## ⚠ La reserve de methode, a lire avant tout chiffre
@@ -23,24 +23,27 @@ manque, et aucun manque n'est prononce sur un echec d'appariement lexical.
 | verdict | clauses | ce que ca veut dire |
 |---|---|---|
 | AUCUNE_PREUVE_DU_TOUT | 3 | **la vraie dette** : aucune citation au code, et la couverture calculee ne lui trouve ni Revier ni dossier |
-| MODULE_HORS_TRAIN | 21 | citee dans un module reel qu'aucun train SIM5 ne porte — **fait mecanique** |
+| MODULE_HORS_TRAIN | 23 | citee dans un module reel qu'aucun train SIM5 ne porte — **fait mecanique** |
 | AUCUNE_INSTANCE | 0 | son domaine n'a aucune etape au Soll — **fait mecanique** |
-| SANS_CITATION_AU_CODE | 37 | pas de citation dans src, mais UNE SEULE des trois sources lue ici — **a verifier, pas un trou** |
+| PREUVE_PAR_DOSSIER | 22 | pas de citation dans src, mais un dossier de Revier la cite — **pas un trou** |
 | PREUVE_HORS_DU_CODE | 133 | prouvee par une revendication de Revier (clause 491) — **pas un trou** |
-| NON_LOCALISABLE_TRONC_COMMUN | 194 | citee dans legacy/lib/components : exercee par BEAUCOUP de chapitres — **l'inverse d'un manque** |
-| CANDIDATES_MESUREES | 137 | des etapes de son domaine ont ete mesurees a l'ecran |
+| NON_LOCALISABLE_TRONC_COMMUN | 201 | citee dans legacy/lib/components : exercee par BEAUCOUP de chapitres — **l'inverse d'un manque** |
+| CANDIDATES_MESUREES | 143 | des etapes de son domaine ont ete mesurees a l'ecran |
 | CANDIDATES_NON_MESUREES | 0 | son domaine a des etapes, aucune mesuree a ce jour |
 
-Croisement : docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md, compilee le 2026-10-21 18:53. : 3 clause(s) sans AUCUNE preuve, 133 prouvees seulement par une revendication de Revier.
+Les trois sources, lues en premiere main : ① citations au code : git grep sur src, vocabulaire « Wortlaut n » et « clause n ». ② revendication de Revier : docs/AUTOPILOT/V10/ZUTEILUNG.json#wortlaut, 290 entrees — lue a la SOURCE, pas dans un markdown genere qui peut etre en retard sur elle. ③ dossiers de Reviere : docs/AUTOPILOT/V10/DOSSIERS/*.md, 76 numeros cites, par zitateInDossiers() du lecteur de la maison (jamais recopie : deux lecteurs, une seule verite).
 
 Trains de mesure lus : origin/sim5/kap-06-planung, origin/sim5/kap-11-fuhrpark, origin/sim5/kap-12-unterkunft, origin/sim5/kap-13-fahrgemeinschaft, origin/sim5/kap-14-material, origin/sim5/kap-15-kraftstoff, origin/sim5/kap-21-qm, origin/sim5/kap-ln, origin/sim5/kap-lohn, origin/sim5/kap-ma.
 
-> **⚠ LES DEUX FAUTES DE CE PROGRAMME, ecrites ici pour qu'elles ne reviennent pas.**
+> **⚠ LES TROIS FAUTES DE CE PROGRAMME, ecrites ici pour qu'elles ne reviennent pas.**
 >
 > **avant la premiere publication — attrapee a temps.** 215 clauses classees « domaine non rattache » avec la phrase « l'ecran SIM5 ne l'exerce par aucun chapitre », et 173 « sans citation au code » presentees comme un trou. *Pourquoi c'etait faux :* le tronc commun (legacy/lib/components) est exerce par BEAUCOUP de chapitres, pas par aucun ; et la maison compte TROIS sources de preuve la ou ce grep n'en lisait qu'une — elle ne trouve que 3 clauses sans aucune preuve. **CORRIGE avant publication.**
 >
 > **APRES la premiere publication, et APRES distribution a sept trains.** 43 clauses classees AUCUNE_INSTANCE. Il n'en reste ZERO apres correction : les 43 etaient un defaut de ce programme, pas des trous. *Pourquoi c'etait faux :* le rattachement etape -> domaine lisait le NUMERO dans le nom de la branche de train (sim5/kap-14-material -> 14). Trois branches n'en portent pas — kap-ln, kap-lohn, kap-ma — donc aucune etape ne s'est rattachee aux domaines ln, lohn et ma. La clause 161 l'a revelee : classee sans instance alors que HUIT fichiers la citent, dont un banc qui porte son nom. **CORRIGE — le rattachement se lit desormais dans les TITRES DE CHAPITRE du Soll (table CHAPITRES_DU_DOMAINE, ecrite en clair dans la source).**
 > **A RELAYER :** la liste des trous passe de 67 a 24 clauses (3 sans aucune preuve + 21 module hors train). Les 43 distribuees aux sept trains sont a RAPPELER : les envoyer semerait des ecrans deja couverts.
+>
+> **au troisieme passage, en repondant a la question (1) du coordinateur.** ONZE clauses du bloc 192-217 declarees sans AUCUNE preuve (14 au lieu de 3). Elles sont citees. *Pourquoi c'etait faux :* ce programme avait son PROPRE git grep, faux deux fois en sens contraires : sensible a la CASSE, donc aveugle a « WORTLAUT 517 » en capitales — la forme la plus repandue du depot — et acceptant le TIRET, donc comptant « wortlaut-474 », un nom de fichier de banc, comme une preuve. C'est mot pour mot la lecon H5 du 08.10.2026, ecrite DEUX PARAGRAPHES AU-DESSUS du code que je n'avais pas reutilise. **CORRIGE — plus aucun lecteur a moi : zitateImCode et zitateInDossiers sont ceux de la maison, ZUTEILUNG.json est lu a sa source. Les deux nombres de reference concordent desormais EXACTEMENT avec la couverture calculee de la maison : 3 sans aucune preuve, 133 par revendication de Revier..**
+> **A RELAYER :** la liste des trous passe de 24 a 26 clauses : les faux positifs du tiret disparus, deux clauses de plus se revelent sans citation reelle. 3 sans aucune preuve + 23 module hors train.
 
 ## Les clauses qu'AUCUN ecran SIM5 n'atteint — la sortie qui compte
 
@@ -52,11 +55,11 @@ distribuer aux trains. Les trois autres verdicts ne sont PAS des trous.
 
 | n | clause | modules cites | pourquoi |
 |---|---|---|---|
-| 523 | LE KRAFTSTOFF A UN DOSSIER PAR MITARBEITER QUI ARCHIVE SA | — | aucune citation au code, et la couverture calculee de la maison la compte elle aussi sans AUCUNE preuve (ni Revier, ni dossier). C'est une vraie dette. |
-| 525 | LE MATÉRIEL LOUÉ SE FAIT DANS L'APP ; CHAQUE PROFIL A SON POSTFACH | — | aucune citation au code, et la couverture calculee de la maison la compte elle aussi sans AUCUNE preuve (ni Revier, ni dossier). C'est une vraie dette. |
-| 554 | LA SCHICHT DU MITARBEITER DIT LE STATUT DU MATÉRIEL DU JOUR ET SON UNITÉ ; ET UN RENOMMAGE DE FONCTION NE CHAN | — | aucune citation au code, et la couverture calculee de la maison la compte elle aussi sans AUCUNE preuve (ni Revier, ni dossier). C'est une vraie dette. |
+| 523 | LE KRAFTSTOFF A UN DOSSIER PAR MITARBEITER QUI ARCHIVE SA | — | ni citation au code, ni dossier de Revier qui la cite, ni revendication a ZUTEILUNG.json. C'est une vraie dette. |
+| 525 | LE MATÉRIEL LOUÉ SE FAIT DANS L'APP ; CHAQUE PROFIL A SON POSTFACH | — | ni citation au code, ni dossier de Revier qui la cite, ni revendication a ZUTEILUNG.json. C'est une vraie dette. |
+| 554 | LA SCHICHT DU MITARBEITER DIT LE STATUT DU MATÉRIEL DU JOUR ET SON UNITÉ ; ET UN RENOMMAGE DE FONCTION NE CHAN | — | ni citation au code, ni dossier de Revier qui la cite, ni revendication a ZUTEILUNG.json. C'est une vraie dette. |
 
-### MODULE_HORS_TRAIN — 21 clauses
+### MODULE_HORS_TRAIN — 23 clauses
 
 | n | clause | modules cites | pourquoi |
 |---|---|---|---|
@@ -65,20 +68,22 @@ distribuer aux trains. Les trois autres verdicts ne sont PAS des trous.
 | 26 | LA RÉPARTITION DES COÛTS EST FAUSSE — IL FAUT UN PANNEAU QUI LA RÈGLE. | statistik | citee dans statistik, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
 | 27 | MÊME CHOSE POUR LA PSA & LA KLEIDUNG. IL FAUT UN INVENTAIRE DES COÛTS : | statistik, verwaltung | citee dans statistik, verwaltung, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
 | 31 | UN JUSTIFICATIF DÉPOSÉ PORTE SA BAUSTELLE, ET S'Y RANGE TOUT SEUL | dateien | citee dans dateien, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
-| 32 | LA LEISTUNGSNOTE RESTE INTERNE. Le Mitarbeiter NE DOIT PAS voir sa | notation | citee dans notation, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
 | 36 | LE BAUSTELLEN-POSTFACH, RESTRUCTURÉ ET EN OSMOSE. | dateien | citee dans dateien, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
 | 72 | SCHULUNG = PÉRIODE VON–BIS, VERROU PLANNING, KOSTEN AVEC STATUT PAYÉ. | verwaltung | citee dans verwaltung, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
 | 74 | MEDIZINISCHE UNTERLAGEN : TOUT EST LÖSCHBAR. | verwaltung | citee dans verwaltung, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
 | 117 | LA SCHULDFRAGE SE TRANCHE À LA MAIN — ÊTRE NOMMÉ N'EST PAS ÊTRE | notation | citee dans notation, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
 | 119 | LE BARÈME DE NOTATION SE RÈGLE DANS L'APP. Ce qu'un manquement | notation | citee dans notation, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
-| 143 | LE BÜRO EST UNE PAIE COMPLÈTE, ET ELLE NE SE MÉLANGE PAS À CELLE DU | dokumentation | citee dans dokumentation, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
-| 144 | LE REPORT (UEBERTRAG) VERFAELLT AM 30.03 — TRANCHE PAR WILFRID. | verwaltung | citee dans verwaltung, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
 | 165 | LES DOCUMENTS PFLICHT ET LEUR BLOCAGE DU PLANNING : CHAÎNE À | koordination | citee dans koordination, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
-| 190 | LE PRÜFUNGSSCHEIN FERME PAR FONCTION. Cet ordre renverse la moitié | dokumentation | citee dans dokumentation, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
+| 190 | LE PRÜFUNGSSCHEIN FERME PAR FONCTION. Cet ordre renverse la moitié | dokumentation, verwaltung | citee dans dokumentation, verwaltung, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
+| 192 | DANS MITTEILUNGEN, LES CHATS ARCHIVÉS VONT TOUT EN BAS. Wilfrid, le | chat | citee dans chat, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
+| 193 | LA DOCUMENTATION SE LIT SUR UNE FEUILLE ET DIT TOUT. Wilfrid, le | dokumentation | citee dans dokumentation, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
+| 200 | LE n°189 EST RELU, SUR DÉCISION DE WILFRID, ET LE LIVRE PORTE TOUTE | dokumentation | citee dans dokumentation, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
+| 203 | LE SALARIÉ ÉCRIT À UN SERVICE, LE SERVICE LUI RÉPOND, ET LES ANCIENNES | chat | citee dans chat, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
+| 217 | LA SORTIE D'USINE, CE QU'ELLE EMPORTE ET CE QU'ELLE LAISSE : DEUX | demo | citee dans demo, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
 | 244 | LE DÉPÔT DU BROUILLON DE LA CHECKLISTE AU BAUSTELLEN-POSTFACH EST | phasec | citee dans phasec, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
 | 420 | TOUTES LES BANDES « JOSAN DENKT MIT », DANS CHAQUE MODULE ET POUR CHAQUE PROFIL, SONT REDESSINÉES ET RENDUES C | koordination | citee dans koordination, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
 | 458 | LA FONCTION VOCALE DU JOSAN-ASSISTENT NE FONCTIONNE PAS ET DOIT ÊTRE | assistent | citee dans assistent, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
-| 519 | UN MITARBEITER PORTE PLUSIEURS FONCTIONS À LA FOIS, ET SA ZUORDNUNG | verwaltung | citee dans verwaltung, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
+| 519 | UN MITARBEITER PORTE PLUSIEURS FONCTIONS À LA FOIS, ET SA ZUORDNUNG | diagnose, verwaltung | citee dans diagnose, verwaltung, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
 | 522 | CORRIGER ET DÉPLOYER. Reçu le 08.10.2026 à 22 h 32. L'objet de la | notifications | citee dans notifications, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
 | 549 | UNE MODIFICATION D'UN JOUR DU KASTEN SE REPORTE, POSTE PAR POSTE, SUR LES AUTRES JOURS DE LA BAUSTELLE — ET C' | koordination, verlauf | citee dans koordination, verlauf, qu'aucun train sim5/kap-* ne porte et qui n'est pas le tronc commun : aucun chapitre SIM5 ne l'exerce par son domaine. |
 
@@ -105,8 +110,8 @@ distribuer aux trains. Les trois autres verdicts ne sont PAS des trous.
 | 29 | LE KRAFTSTOFF SAISIT LES ADRESSES PRÉCISES DES BAUSTELLEN. | PREUVE_HORS_DU_CODE | — | — | — |
 | 30 | LES NOMS PROPOSÉS DOIVENT CORRESPONDRE À LA FONCTION VOULUE. | PREUVE_HORS_DU_CODE | — | — | — |
 | 31 | UN JUSTIFICATIF DÉPOSÉ PORTE SA BAUSTELLE, ET S'Y RANGE TOUT SEUL | MODULE_HORS_TRAIN | — | — | — |
-| 32 | LA LEISTUNGSNOTE RESTE INTERNE. Le Mitarbeiter NE DOIT PAS voir sa | MODULE_HORS_TRAIN | — | — | — |
-| 33 | UN CONGÉ NE TOUCHE PAS AU PLAN SANS L'ACCORD DE L'EINSATZLEITER. | CANDIDATES_MESUREES | planung | S027 S028 S029 S030 S031 | S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL |
+| 32 | LA LEISTUNGSNOTE RESTE INTERNE. Le Mitarbeiter NE DOIT PAS voir sa | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
+| 33 | UN CONGÉ NE TOUCHE PAS AU PLAN SANS L'ACCORD DE L'EINSATZLEITER. | CANDIDATES_MESUREES | lohn, planung | S078 S079 S080 S081 S082 S083 S126 S127 +14 | S078-M01:NOT_RUN S078-M02:NOT_RUN S078-M03:NOT_RUN S078-M04:NOT_RUN S078-M05:NOT_RUN |
 | 34 | AUCUNE ZUORDNUNG AUTOMATIQUE N'EST DÉFINITIVE SANS UN HOMME. | CANDIDATES_MESUREES | fahrgemeinschaft, kraftstoff | S064 S065 S066 S067 S073 S074 S075 S076 +1 | S064:BLOCKED_ENV S065-M01:BLOCKED_ENV S065-M02:BLOCKED_ENV S065-M03:BLOCKED_ENV S065-M04:BLOCKED_ENV |
 | 35 | AUCUNE FONCTION SANS CODE, NULLE PART. | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 36 | LE BAUSTELLEN-POSTFACH, RESTRUCTURÉ ET EN OSMOSE. | MODULE_HORS_TRAIN | — | — | — |
@@ -128,7 +133,7 @@ distribuer aux trains. Les trois autres verdicts ne sont PAS des trous.
 | 52 | PERMISSIONS — TOUS LES MODULES, TOUS LES RÔLES DE L'APP. | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 53 | LES STATUTS DES SCHICHTEN NE SONT PAS TOUCHÉS. | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 54 | BLOC 3 = EXÉCUTER, MAIS SANS TOUCHER AUX STATUTS EUX-MÊMES. | PREUVE_HORS_DU_CODE | — | — | — |
-| 55 | LN ET AUSFALLSCHICHTEN — SEUL STORNIERT EST EXCLU DU LN. | CANDIDATES_MESUREES | ln | S084 S085 S086 S087 S088 S089 S090 S091 +6 | S084:BLOCKED_ENV S085:BLOCKED_ENV S086:BLOCKED_ENV S087:DELEGUE_MA S088:DELEGUE_MA |
+| 55 | LN ET AUSFALLSCHICHTEN — SEUL STORNIERT EST EXCLU DU LN. | CANDIDATES_MESUREES | ln, lohn | S084 S085 S086 S087 S088 S089 S090 S091 +23 | S084:BLOCKED_ENV S085:BLOCKED_ENV S086:BLOCKED_ENV S087:DELEGUE_MA S088:DELEGUE_MA |
 | 56 | RAPPEL DISCIPLINAIRE — LE RITUEL D'OUVERTURE N'EST PAS NÉGOCIABLE. | PREUVE_HORS_DU_CODE | — | — | — |
 | 57 | UN LEISTUNGSNACHWEIS = PLUSIEURS PDF POSSIBLES. | CANDIDATES_MESUREES | ln | S084 S085 S086 S087 S088 S089 S090 S091 +6 | S084:BLOCKED_ENV S085:BLOCKED_ENV S086:BLOCKED_ENV S087:DELEGUE_MA S088:DELEGUE_MA |
 | 58 | NOUVEAU BLOC — JUSTE APRÈS LE BLOC 8 : OPTIMISATION DE CHAQUE MODULE. | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
@@ -148,7 +153,7 @@ distribuer aux trains. Les trois autres verdicts ne sont PAS des trous.
 | 72 | SCHULUNG = PÉRIODE VON–BIS, VERROU PLANNING, KOSTEN AVEC STATUT PAYÉ. | MODULE_HORS_TRAIN | — | — | — |
 | 73 | URLAUBSVERWALTUNG : LE DOSSIER PAR MITARBEITER D'ABORD. | PREUVE_HORS_DU_CODE | — | — | — |
 | 74 | MEDIZINISCHE UNTERLAGEN : TOUT EST LÖSCHBAR. | MODULE_HORS_TRAIN | — | — | — |
-| 75 | LES DOKUMENTTYPEN NE SONT PAS « JE FUNKTION » — UN PFLICHT-DOKUMENT | SANS_CITATION_AU_CODE | — | — | — |
+| 75 | LES DOKUMENTTYPEN NE SONT PAS « JE FUNKTION » — UN PFLICHT-DOKUMENT | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 76 | ADRESSE CARBURANT : GENAU — STRASSE + ORT OBLIGATOIRES, DÉPART ET ARRIVÉE. | CANDIDATES_MESUREES | kraftstoff | S073 S074 S075 S076 S077 | S073-M01:DELEGUE_MA S073-M02:DELEGUE_MA S073-M03:DELEGUE_MA S073-M04:DELEGUE_MA S073-M05:DELEGUE_MA |
 | 77 | LA SUPPRESSION MANUELLE D'UNE BAUSTELLE DOIT ÊTRE RAPIDE ET FIABLE. | PREUVE_HORS_DU_CODE | — | — | — |
 | 78 | LE BLOC 27 (OPTIMISATION DES MENUS) EST SAUTÉ. | PREUVE_HORS_DU_CODE | — | — | — |
@@ -175,7 +180,7 @@ distribuer aux trains. Les trois autres verdicts ne sont PAS des trous.
 | 99 | LE VERLAUF A ENFIN SON ÉCRAN. | PREUVE_HORS_DU_CODE | — | — | — |
 | 100 | DEUX DÉFAUTS GRAVES DE NOTIFICATIONS, TROUVÉS ET CORRIGÉS (06.08). | PREUVE_HORS_DU_CODE | — | — | — |
 | 101 | OUI — LA GLOBALE DEMO EST MULTI-UTILISATEURS ET EN TEMPS RÉEL. | PREUVE_HORS_DU_CODE | — | — | — |
-| 102 | LOHNSTEUERKLASSEN 1–6 SELON LA LOI ALLEMANDE — COMPLÉTÉES. | SANS_CITATION_AU_CODE | — | — | — |
+| 102 | LOHNSTEUERKLASSEN 1–6 SELON LA LOI ALLEMANDE — COMPLÉTÉES. | PREUVE_PAR_DOSSIER | — | — | — |
 | 103 | ABWESENHEITS-ÜBERSICHT — NOUVEL ÉCRAN + SAISIE BUREAU. | CANDIDATES_MESUREES | lohn | S078 S079 S080 S081 S082 S083 S126 S127 +9 | S078-M01:NOT_RUN S078-M02:NOT_RUN S078-M03:NOT_RUN S078-M04:NOT_RUN S078-M05:NOT_RUN |
 | 104 | RÈGLES DE PAIE DES ABSENCES — PANNEAU PAR VERTRAGSART. | PREUVE_HORS_DU_CODE | — | — | — |
 | 105 | L'EXCEL N'EST PLUS LA PORTE D'ENTRÉE — L'APP EST LA SOURCE. | PREUVE_HORS_DU_CODE | — | — | — |
@@ -187,7 +192,7 @@ distribuer aux trains. Les trois autres verdicts ne sont PAS des trous.
 | 111 | LE REGISTRE FUSIONNE CE QUI VA ENSEMBLE — CLASSEMENT STRICT. | PREUVE_HORS_DU_CODE | — | — | — |
 | 112 | LE PROJET PROPOSE SES BAUSTELLEN — ET ACCEPTE LA MAIN. | PREUVE_HORS_DU_CODE | — | — | — |
 | 113 | FAHRGEMEINSCHAFT INTELLIGENTE + UNTERKUNFT-IMPAKT. | CANDIDATES_MESUREES | fahrgemeinschaft, unterkunft | S064 S065 S066 S067 S058 S059 S060 S061 +2 | S064:BLOCKED_ENV S065-M01:BLOCKED_ENV S065-M02:BLOCKED_ENV S065-M03:BLOCKED_ENV S065-M04:BLOCKED_ENV |
-| 114 | LES VORSCHÜSSE RETOMBENT CHEZ LE LOHN — AVEC ÜBERSICHT. | SANS_CITATION_AU_CODE | — | — | — |
+| 114 | LES VORSCHÜSSE RETOMBENT CHEZ LE LOHN — AVEC ÜBERSICHT. | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 115 | LE VORSCHUSS SE COUPE AU SALAIRE DU 15. | PREUVE_HORS_DU_CODE | — | — | — |
 | 116 | STORNIERT = STORNIERT PARTOUT — LES TROUS COMBLÉS. | CANDIDATES_MESUREES | material | S068 S069 S070 S071 S072 | S068:NOT_RUN S069-M01:PASS S069-M02:PASS S069-M03:PASS S069-M04:PASS |
 | 117 | LA SCHULDFRAGE SE TRANCHE À LA MAIN — ÊTRE NOMMÉ N'EST PAS ÊTRE | MODULE_HORS_TRAIN | — | — | — |
@@ -195,14 +200,14 @@ distribuer aux trains. Les trois autres verdicts ne sont PAS des trous.
 | 119 | LE BARÈME DE NOTATION SE RÈGLE DANS L'APP. Ce qu'un manquement | MODULE_HORS_TRAIN | — | — | — |
 | 120 | ÉCHELLE TYPOGRAPHIQUE + FIN DU CONCEPT D'OPTIMISATION. | PREUVE_HORS_DU_CODE | — | — | — |
 | 121 | LES SIX POINTS SONT CÂBLÉS À DES ÉCRANS. | PREUVE_HORS_DU_CODE | — | — | — |
-| 122 | LE FUNKTIONSZUSATZ DÉPEND DE L'HOMME, PAS DE LA FONCTION SEULE. | SANS_CITATION_AU_CODE | — | — | — |
+| 122 | LE FUNKTIONSZUSATZ DÉPEND DE L'HOMME, PAS DE LA FONCTION SEULE. | PREUVE_PAR_DOSSIER | — | — | — |
 | 123 | §6 EST COMPLET — LES TROIS DERNIERS VOLETS SONT AU GESTE. | PREUVE_HORS_DU_CODE | — | — | — |
 | 124 | LE TRANSFERT DANS LE RETOUR GROUPÉ, ET LA CASCADE QUI AGIT. | CANDIDATES_MESUREES | material | S068 S069 S070 S071 S072 | S068:NOT_RUN S069-M01:PASS S069-M02:PASS S069-M03:PASS S069-M04:PASS |
 | 125 | LE CONCEPT D'OPTIMISATION EST COUVERT — §7, §9.4, §12. | PREUVE_HORS_DU_CODE | — | — | — |
 | 126 | §12 EST À L'ÉCRAN — ET LE VERLAUF DIT ENFIN LES CONSÉQUENCES. | PREUVE_HORS_DU_CODE | — | — | — |
 | 127 | §14.3 — LE CONFLIT DE VERSION SE DIT EN CLAIR, ET NE SE PERD | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 128 | LA REVUE QUE JE DEVAIS ET QUE J'AVAIS OUBLIÉE. | PREUVE_HORS_DU_CODE | — | — | — |
-| 129 | LES DOUZE POINTS SANS ÉCRAN SONT BRANCHÉS. | SANS_CITATION_AU_CODE | — | — | — |
+| 129 | LES DOUZE POINTS SANS ÉCRAN SONT BRANCHÉS. | CANDIDATES_MESUREES | fuhrpark | S052 S053 S054 S055 S056 S057 | S052:PASS S053-M01:PASS S053-M02:NOT_RUN S053-M03:PASS S053-M04:NOT_RUN |
 | 130 | CE QUI EST OUVERT DOIT S'OUVRIR. | PREUVE_HORS_DU_CODE | — | — | — |
 | 131 | UNE CLASSE INVENTÉE NE CASSE RIEN — ELLE NE FAIT RIEN. | PREUVE_HORS_DU_CODE | — | — | — |
 | 132 | §3.4 — L'EMPREINTE NE CONNAISSAIT NI LA FONCTION NI LA VIRGULE. | PREUVE_HORS_DU_CODE | — | — | — |
@@ -216,8 +221,8 @@ distribuer aux trains. Les trois autres verdicts ne sont PAS des trous.
 | 140 | LE DÉFAUT DE CE TRAVAIL-CI, TROUVÉ AU NAVIGATEUR. | PREUVE_HORS_DU_CODE | — | — | — |
 | 141 | BLANC SUR BLANC : LE TEXTE EST LÀ, IL NE SE VOIT PLUS. | PREUVE_HORS_DU_CODE | — | — | — |
 | 142 | UNE SECTION SANS CORPS COLLE SON CONTENU AU BORD. | PREUVE_HORS_DU_CODE | — | — | — |
-| 143 | LE BÜRO EST UNE PAIE COMPLÈTE, ET ELLE NE SE MÉLANGE PAS À CELLE DU | MODULE_HORS_TRAIN | — | — | — |
-| 144 | LE REPORT (UEBERTRAG) VERFAELLT AM 30.03 — TRANCHE PAR WILFRID. | MODULE_HORS_TRAIN | — | — | — |
+| 143 | LE BÜRO EST UNE PAIE COMPLÈTE, ET ELLE NE SE MÉLANGE PAS À CELLE DU | CANDIDATES_MESUREES | lohn | S078 S079 S080 S081 S082 S083 S126 S127 +9 | S078-M01:NOT_RUN S078-M02:NOT_RUN S078-M03:NOT_RUN S078-M04:NOT_RUN S078-M05:NOT_RUN |
+| 144 | LE REPORT (UEBERTRAG) VERFAELLT AM 30.03 — TRANCHE PAR WILFRID. | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 152 | FEIERTAG — TROIS CAS, ET LE BÜRO FAIT EXCEPTION. CORRECTION DE | CANDIDATES_MESUREES | lohn | S078 S079 S080 S081 S082 S083 S126 S127 +9 | S078-M01:NOT_RUN S078-M02:NOT_RUN S078-M03:NOT_RUN S078-M04:NOT_RUN S078-M05:NOT_RUN |
 | 153 | URLAUB ET KRANKSCHREIBUNG — LE SEUL CONTRAT VOLLZEIT Y A DROIT. | CANDIDATES_MESUREES | lohn | S078 S079 S080 S081 S082 S083 S126 S127 +9 | S078-M01:NOT_RUN S078-M02:NOT_RUN S078-M03:NOT_RUN S078-M04:NOT_RUN S078-M05:NOT_RUN |
 | 154 | ÜBERZEIT — TOUJOURS AU COMPTEUR, ET REPORTÉES AU MOIS SUIVANT. | CANDIDATES_MESUREES | lohn | S078 S079 S080 S081 S082 S083 S126 S127 +9 | S078-M01:NOT_RUN S078-M02:NOT_RUN S078-M03:NOT_RUN S078-M04:NOT_RUN S078-M05:NOT_RUN |
@@ -240,7 +245,7 @@ distribuer aux trains. Les trois autres verdicts ne sont PAS des trous.
 | 171 | LA PORTE DU PLANNING EXIGE UN SALARIÉ ENREGISTRÉ. | CANDIDATES_MESUREES | planung | S027 S028 S029 S030 S031 | S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL |
 | 172 | LA CLOCHE DE LA DISPOSITION SUIT L'UNION, ET SON TEXTE NOMME | CANDIDATES_MESUREES | material | S068 S069 S070 S071 S072 | S068:NOT_RUN S069-M01:PASS S069-M02:PASS S069-M03:PASS S069-M04:PASS |
 | 173 | LE MOT `hoch` PORTE LE DEVOIR D'UN `wichtig`. | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
-| 174 | LA CAMPAGNE COMMENCE PAR UN MITARBEITER-TEST PLANIFIABLE. | SANS_CITATION_AU_CODE | — | — | — |
+| 174 | LA CAMPAGNE COMMENCE PAR UN MITARBEITER-TEST PLANIFIABLE. | PREUVE_PAR_DOSSIER | — | — | — |
 | 175 | LES MITARBEITER-TEST SE CRÉENT UNE FOIS, POUR TOUTE LA CAMPAGNE. | PREUVE_HORS_DU_CODE | — | — | — |
 | 176 | LE TRANSVERSAL POUSSE LE SCÉNARIO JUSQU'AU BOUT DE SES IMPACTS. | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 177 | LE MOTEUR APPLIQUE LES MIGRATIONS, ET LES ÉPROUVE À L'ÉCRAN. | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
@@ -258,32 +263,32 @@ distribuer aux trains. Les trois autres verdicts ne sont PAS des trous.
 | 189 | LA DOCUMENTATION D'UNE ABTEILUNG. | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 190 | LE PRÜFUNGSSCHEIN FERME PAR FONCTION. Cet ordre renverse la moitié | MODULE_HORS_TRAIN | — | — | — |
 | 191 | LA DOCUMENTATION SE LIT À L'ÉCRAN AVANT DE PARTIR. Wilfrid, le | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
-| 192 | DANS MITTEILUNGEN, LES CHATS ARCHIVÉS VONT TOUT EN BAS. Wilfrid, le | SANS_CITATION_AU_CODE | — | — | — |
-| 193 | LA DOCUMENTATION SE LIT SUR UNE FEUILLE ET DIT TOUT. Wilfrid, le | SANS_CITATION_AU_CODE | — | — | — |
-| 194 | LES DONNÉES DE DÉMO COUVRENT TOUTE L'APP. Wilfrid, le 11.09.2026 à | SANS_CITATION_AU_CODE | — | — | — |
+| 192 | DANS MITTEILUNGEN, LES CHATS ARCHIVÉS VONT TOUT EN BAS. Wilfrid, le | MODULE_HORS_TRAIN | — | — | — |
+| 193 | LA DOCUMENTATION SE LIT SUR UNE FEUILLE ET DIT TOUT. Wilfrid, le | MODULE_HORS_TRAIN | — | — | — |
+| 194 | LES DONNÉES DE DÉMO COUVRENT TOUTE L'APP. Wilfrid, le 11.09.2026 à | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 195 | LA DOCUMENTATION EST LA VIE DE L'APP, PAS SES CHANGEMENTS. Cette | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 196 | LE VERLAUF EST REMIS À ZÉRO. Wilfrid, le 12.09.2026 : « VERLAUF — | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 197 | LES QUINZE DÉCISIONS DU CONCEPT DE DOCUMENTATION SONT PRISES, DANS | CANDIDATES_MESUREES | lohn | S078 S079 S080 S081 S082 S083 S126 S127 +9 | S078-M01:NOT_RUN S078-M02:NOT_RUN S078-M03:NOT_RUN S078-M04:NOT_RUN S078-M05:NOT_RUN |
 | 198 | TROIS CHROME À LA FOIS. L'ordre fixe le plafond du pool de | PREUVE_HORS_DU_CODE | — | — | — |
 | 199 | LA DÉMO DOCUMENTE TOUTES LES ABTEILUNGEN. Recensé sur la démo avant | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
-| 200 | LE n°189 EST RELU, SUR DÉCISION DE WILFRID, ET LE LIVRE PORTE TOUTE | SANS_CITATION_AU_CODE | — | — | — |
+| 200 | LE n°189 EST RELU, SUR DÉCISION DE WILFRID, ET LE LIVRE PORTE TOUTE | MODULE_HORS_TRAIN | — | — | — |
 | 201 | LA PIÈCE NE DIT PLUS D'OÙ VIENT LE NOM. La documentation nomme les | CANDIDATES_MESUREES | ln | S084 S085 S086 S087 S088 S089 S090 S091 +6 | S084:BLOCKED_ENV S085:BLOCKED_ENV S086:BLOCKED_ENV S087:DELEGUE_MA S088:DELEGUE_MA |
-| 202 | LA TAILLE ET LA POLICE D'ÉCRITURE SE RÈGLENT À VOLONTÉ. Neuf crans de | SANS_CITATION_AU_CODE | — | — | — |
-| 203 | LE SALARIÉ ÉCRIT À UN SERVICE, LE SERVICE LUI RÉPOND, ET LES ANCIENNES | SANS_CITATION_AU_CODE | — | — | — |
-| 204 | LES DEUX DÉFAUTS TROUVÉS PAR LA CONSOLE SONT CORRIGÉS. Ils n'ont été | SANS_CITATION_AU_CODE | — | — | — |
-| 205 | LA PORTE D'ENTRÉE : TROIS LIGNES, ET RIEN QUI ENCOMBRE. Une suite | SANS_CITATION_AU_CODE | — | — | — |
-| 206 | LE CHOIX DE LA POLICE SE VOIT, ET IL PORTE LE THÈME DE LA MAISON. | SANS_CITATION_AU_CODE | — | — | — |
+| 202 | LA TAILLE ET LA POLICE D'ÉCRITURE SE RÈGLENT À VOLONTÉ. Neuf crans de | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
+| 203 | LE SALARIÉ ÉCRIT À UN SERVICE, LE SERVICE LUI RÉPOND, ET LES ANCIENNES | MODULE_HORS_TRAIN | — | — | — |
+| 204 | LES DEUX DÉFAUTS TROUVÉS PAR LA CONSOLE SONT CORRIGÉS. Ils n'ont été | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
+| 205 | LA PORTE D'ENTRÉE : TROIS LIGNES, ET RIEN QUI ENCOMBRE. Une suite | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
+| 206 | LE CHOIX DE LA POLICE SE VOIT, ET IL PORTE LE THÈME DE LA MAISON. | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 207 | LE RÉGLAGE D'AFFICHAGE NE DESCEND PLUS CHEZ TOUT LE MONDE. | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
-| 208 | LA LANGUE SUIT LA MÊME RÈGLE QUE LA TAILLE ET LA POLICE. Le n°207 | SANS_CITATION_AU_CODE | — | — | — |
+| 208 | LA LANGUE SUIT LA MÊME RÈGLE QUE LA TAILLE ET LA POLICE. Le n°207 | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 209 | LA CAMPAGNE SE TERMINE : CE QUI N'A PAS ÉTÉ JOUÉ SE JOUE, CE QUI A | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 210 | LE SOL DU STAGING EST REMIS À ZÉRO, SUR ORDRE DE WILFRID. C'est le | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
-| 211 | CHAQUE PROCESSUS SA TABLE, ET PLUS AUCUNE COLLISION. Trois phrases | SANS_CITATION_AU_CODE | — | — | — |
+| 211 | CHAQUE PROCESSUS SA TABLE, ET PLUS AUCUNE COLLISION. Trois phrases | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 212 | LE CHEMIN : SEMER, MIGRER LE STAGING, ÉPROUVER DES DEUX CÔTÉS, PUIS | PREUVE_HORS_DU_CODE | — | — | — |
 | 213 | SEMER TOUT CE QUI EST VIDE, PUIS TOUT RENDRE. Deux exigences en une | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 214 | LE SEMIS COUVRE TOUS LES ASPECTS, PAS SEULEMENT CE QU'ON A SOUS LA | PREUVE_HORS_DU_CODE | — | — | — |
 | 215 | CHAQUE PROCESSUS A SA MIGRATION, ET AUCUN COULOIR N'EST OUBLIÉ. | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 216 | UNE ATTRIBUTION SE PROUVE PAR UNE SOURCE INDÉPENDANTE, PAS PAR SA | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
-| 217 | LA SORTIE D'USINE, CE QU'ELLE EMPORTE ET CE QU'ELLE LAISSE : DEUX | SANS_CITATION_AU_CODE | — | — | — |
+| 217 | LA SORTIE D'USINE, CE QU'ELLE EMPORTE ET CE QU'ELLE LAISSE : DEUX | MODULE_HORS_TRAIN | — | — | — |
 | 218 | LES PDF SONT DE NOUVEAU PERMIS. L'ordre du 17.09 visait un concept | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 219 | LE CONCEPT DE PROFESSIONNALISATION COMPLÈTE EST ACCEPTÉ, ET CHAQUE | CANDIDATES_MESUREES | planung, ln, lohn, material, unterkunft | S027 S028 S029 S030 S031 S084 S085 S086 +39 | S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL |
 | 220 | ATWS : LE NOMBRE DE BOX À CÔTÉ DE LA QUANTITÉ, ET POUR LES ATWS | CANDIDATES_MESUREES | material | S068 S069 S070 S071 S072 | S068:NOT_RUN S069-M01:PASS S069-M02:PASS S069-M03:PASS S069-M04:PASS |
@@ -299,7 +304,7 @@ distribuer aux trains. Les trois autres verdicts ne sont PAS des trous.
 | 230 | LES TROIS MANUELS COCKPIT DU LEISTUNGSNACHWEIS SONT LA SPÉCIFICATION | CANDIDATES_MESUREES | planung, ln | S027 S028 S029 S030 S031 S084 S085 S086 +11 | S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL |
 | 231 | LE SCHICHT-DETAIL EST LA SOURCE DE TOUS LES DOCUMENTS. Ce que | CANDIDATES_MESUREES | planung | S027 S028 S029 S030 S031 | S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL |
 | 232 | LE GATE SWEEP ET LE SEITENABDECKUNG À 100 %, POUR TOUT CE QUI EST | CANDIDATES_MESUREES | planung, ln, lohn, material, unterkunft | S027 S028 S029 S030 S031 S084 S085 S086 +39 | S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL |
-| 233 | « GS/SR » N'EXISTE PAS : LA COLONNE DU LEISTUNGSNACHWEIS INFRAGO EST | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
+| 233 | « GS/SR » N'EXISTE PAS : LA COLONNE DU LEISTUNGSNACHWEIS INFRAGO EST | CANDIDATES_MESUREES | ln | S084 S085 S086 S087 S088 S089 S090 S091 +6 | S084:BLOCKED_ENV S085:BLOCKED_ENV S086:BLOCKED_ENV S087:DELEGUE_MA S088:DELEGUE_MA |
 | 234 | « ART DER ARBEIT » DANS LE SCHICHT-DETAIL SERT À LA BAUSTELLEN- | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 235 | UNE BAUSTELLE ENGENDRE AUTOMATIQUEMENT SA BAUSTELLEN-CHECKLISTE, UNE | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 236 | LA BAUSTELLENKONTROLLE SE PRÉPARE SUR PRESSION D'UN BOUTON, UNE PAR | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
@@ -330,50 +335,50 @@ distribuer aux trains. Les trois autres verdicts ne sont PAS des trous.
 | 262 | LE STATUT DU MATÉRIEL SE SAISIT DANS LE PANNEAU DE PLANIFICATION ET | CANDIDATES_MESUREES | planung | S027 S028 S029 S030 S031 | S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL |
 | 263 | LE LN DIGITAL : LE LEISTUNGSNACHWEIS VORBEREITET SE CORRIGE À LA | CANDIDATES_MESUREES | ln | S084 S085 S086 S087 S088 S089 S090 S091 +6 | S084:BLOCKED_ENV S085:BLOCKED_ENV S086:BLOCKED_ENV S087:DELEGUE_MA S088:DELEGUE_MA |
 | 264 | L'EINSATZLEITER A ACCÈS À TOUT CE QUI CONCERNE LE MATÉRIEL. Toutes | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
-| 265 | TOUT CE QUI EST FAIT ET VERT SE DÉPLOIE EN STAGING ET EN PRODUCTION, | SANS_CITATION_AU_CODE | — | — | — |
+| 265 | TOUT CE QUI EST FAIT ET VERT SE DÉPLOIE EN STAGING ET EN PRODUCTION, | PREUVE_PAR_DOSSIER | — | — | — |
 | 266 | UN LEISTUNGSNACHWEIS-POSTFACH, TRIÉ PAR JOUR, SEMAINE, MOIS OU | CANDIDATES_MESUREES | ln, material | S084 S085 S086 S087 S088 S089 S090 S091 +11 | S084:BLOCKED_ENV S085:BLOCKED_ENV S086:BLOCKED_ENV S087:DELEGUE_MA S088:DELEGUE_MA |
 | 267 | LE DATENCENTER EST LA SOURCE UNIQUE DE TOUS LES DOCUMENTS DE TOUTES | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 268 | L'APPLICATION ENTIÈRE EST ORIENTÉE « SMART » : ELLE MITDENKT AVEC | CANDIDATES_MESUREES | fahrgemeinschaft, material, lohn | S064 S065 S066 S067 S068 S069 S070 S071 +18 | S064:BLOCKED_ENV S065-M01:BLOCKED_ENV S065-M02:BLOCKED_ENV S065-M03:BLOCKED_ENV S065-M04:BLOCKED_ENV |
-| 269 | LE MODULE UNTERKUNFT EST LIÉ AU CARBURANT : AVANT DE PAYER LE | CANDIDATES_MESUREES | fahrgemeinschaft, unterkunft | S064 S065 S066 S067 S058 S059 S060 S061 +2 | S064:BLOCKED_ENV S065-M01:BLOCKED_ENV S065-M02:BLOCKED_ENV S065-M03:BLOCKED_ENV S065-M04:BLOCKED_ENV |
+| 269 | LE MODULE UNTERKUNFT EST LIÉ AU CARBURANT : AVANT DE PAYER LE | CANDIDATES_MESUREES | fahrgemeinschaft, kraftstoff, unterkunft | S064 S065 S066 S067 S073 S074 S075 S076 +7 | S064:BLOCKED_ENV S065-M01:BLOCKED_ENV S065-M02:BLOCKED_ENV S065-M03:BLOCKED_ENV S065-M04:BLOCKED_ENV |
 | 270 | LES QUATRE DÉCISIONS DE LA REVUE PREMIUM DU 30.09. Pour les trois | CANDIDATES_MESUREES | ln | S084 S085 S086 S087 S088 S089 S090 S091 +6 | S084:BLOCKED_ENV S085:BLOCKED_ENV S086:BLOCKED_ENV S087:DELEGUE_MA S088:DELEGUE_MA |
 | 271 | DEUX AJOUTS AU CONCEPT UNTERKUNFT ET TANKGELD, À EXÉCUTER. | CANDIDATES_MESUREES | unterkunft | S058 S059 S060 S061 S062 S063 | S058:BLOCKED_ENV S059-M01:BLOCKED_ENV S059-M02:BLOCKED_ENV S059-M03:BLOCKED_ENV S059-M04:BLOCKED_ENV |
 | 272 | LE TEMPS DE TRAJET N'EST PAS PAYÉ COMME TEMPS DE TRAVAIL. La | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 273 | QUATRE DÉCISIONS DU CONCEPT UNTERKUNFT ET TANKGELD, TRANCHÉES SELON | CANDIDATES_MESUREES | unterkunft | S058 S059 S060 S061 S062 S063 | S058:BLOCKED_ENV S059-M01:BLOCKED_ENV S059-M02:BLOCKED_ENV S059-M03:BLOCKED_ENV S059-M04:BLOCKED_ENV |
 | 274 | LES VERSIONS 1 FONT FOI, LES VERSIONS 2 SONT REFUSÉES. Un concept | CANDIDATES_MESUREES | planung, ln, material | S027 S028 S029 S030 S031 S084 S085 S086 +16 | S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL |
-| 275 | TOUT EST COMMITÉ ET POUSSÉ POUR LA REPRISE DEPUIS L'AUTRE COMPTE. | SANS_CITATION_AU_CODE | — | — | — |
+| 275 | TOUT EST COMMITÉ ET POUSSÉ POUR LA REPRISE DEPUIS L'AUTRE COMPTE. | PREUVE_PAR_DOSSIER | — | — | — |
 | 276 | TOUS LES CONCEPTS DONNÉS LE 30.09 S'EXÉCUTENT, ET LE DOSSIER DE | CANDIDATES_MESUREES | ln | S084 S085 S086 S087 S088 S089 S090 S091 +6 | S084:BLOCKED_ENV S085:BLOCKED_ENV S086:BLOCKED_ENV S087:DELEGUE_MA S088:DELEGUE_MA |
 | 277 | LES CONCEPTS CONTINUENT, LE TAGESBERICHT EST RETIRÉ. Le concept du | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
-| 278 | UNE SEULE FENÊTRE EXÉCUTE LES PREMIERS MESSAGES, ET C'EST CELLE DE | SANS_CITATION_AU_CODE | — | — | — |
-| 279 | LES FENÊTRES VOISINES SE ROUVRENT. Les quatre fenêtres 2, 3, 4 et 5 | SANS_CITATION_AU_CODE | — | — | — |
-| 280 | LE TRAVAIL REPREND, LES DEUX REGISTRES SE RÉGÉNÈRENT, LES AGENTS SONT | SANS_CITATION_AU_CODE | — | — | — |
-| 281 | LES AGENTS COUPÉS REPARTENT, ET LE PLAN REPREND LÀ OÙ IL S'EST | SANS_CITATION_AU_CODE | — | — | — |
+| 278 | UNE SEULE FENÊTRE EXÉCUTE LES PREMIERS MESSAGES, ET C'EST CELLE DE | PREUVE_PAR_DOSSIER | — | — | — |
+| 279 | LES FENÊTRES VOISINES SE ROUVRENT. Les quatre fenêtres 2, 3, 4 et 5 | PREUVE_PAR_DOSSIER | — | — | — |
+| 280 | LE TRAVAIL REPREND, LES DEUX REGISTRES SE RÉGÉNÈRENT, LES AGENTS SONT | PREUVE_PAR_DOSSIER | — | — | — |
+| 281 | LES AGENTS COUPÉS REPARTENT, ET LE PLAN REPREND LÀ OÙ IL S'EST | PREUVE_PAR_DOSSIER | — | — | — |
 | 285 | LES AGENTS REPARTENT SANS ATTENDRE QUE LES PRÉCÉDENTS AIENT RENDU. La | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 286 | LE PROFIL QUALITÄTSMANAGER EST TRANCHÉ, ET LE CONCEPT FAIT FOI POUR | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 287 | LE QUALITÄTSMANAGER PROPOSE, IL N'ORDONNE PAS, ET LE CONCEPT TRANCHE | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
-| 288 | IL N'Y A AUCUNE DÉCLARATION À ENVOYER À LA DEUTSCHE BAHN, ET IL N'Y | SANS_CITATION_AU_CODE | — | — | — |
+| 288 | IL N'Y A AUCUNE DÉCLARATION À ENVOYER À LA DEUTSCHE BAHN, ET IL N'Y | PREUVE_PAR_DOSSIER | — | — | — |
 | 289 | LES TRENTE-SEPT DÉCISIONS SONT PRISES, ÉCRITES, ET CHACUNE DIT SON | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 290 | LE CONCEPT SMART REVIENT À SES SEPT DIMENSIONS, ET C'EST LA VERSION 1 | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
-| 291 | LA FENÊTRE 1 GÈRE TOUT ET EXÉCUTE TOUT, ET ELLE LANCE LES AGENTS | SANS_CITATION_AU_CODE | — | — | — |
-| 292 | LES TROIS POINTS SE CORRIGENT, ET LA FENÊTRE 1 FAIT CE QU'IL FAUT | SANS_CITATION_AU_CODE | — | — | — |
+| 291 | LA FENÊTRE 1 GÈRE TOUT ET EXÉCUTE TOUT, ET ELLE LANCE LES AGENTS | PREUVE_PAR_DOSSIER | — | — | — |
+| 292 | LES TROIS POINTS SE CORRIGENT, ET LA FENÊTRE 1 FAIT CE QU'IL FAUT | PREUVE_PAR_DOSSIER | — | — | — |
 | 293 | LE BAUSTELLENKASTEN PORTE LE MAXIMUM, LE SCHICHT-DETAIL NE GARDE QUE | CANDIDATES_MESUREES | planung | S027 S028 S029 S030 S031 | S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL |
 | 294 | LES PASTILLES DU MENU COMPTENT LES CAS, ET LE TIRET GRIS PERMANENT | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
-| 295 | LA CARTE DES RÉFORMES R1 À R17 N'EST PAS URGENTE ET SE LAISSE. Le | SANS_CITATION_AU_CODE | — | — | — |
-| 296 | LES NEUF MISSIONS ÉCRITES ET JAMAIS LANCÉES SE LANCENT, ET LA CARTE | SANS_CITATION_AU_CODE | — | — | — |
-| 297 | TOUT SE FAIT EN PARALLÈLE, PAR DES AGENTS SONNET 5.5 OU OPUS 5. Les | SANS_CITATION_AU_CODE | — | — | — |
+| 295 | LA CARTE DES RÉFORMES R1 À R17 N'EST PAS URGENTE ET SE LAISSE. Le | PREUVE_PAR_DOSSIER | — | — | — |
+| 296 | LES NEUF MISSIONS ÉCRITES ET JAMAIS LANCÉES SE LANCENT, ET LA CARTE | PREUVE_PAR_DOSSIER | — | — | — |
+| 297 | TOUT SE FAIT EN PARALLÈLE, PAR DES AGENTS SONNET 5.5 OU OPUS 5. Les | PREUVE_PAR_DOSSIER | — | — | — |
 | 298 | TOUT CE QUI N'A PAS ÉTÉ TOUCHÉ SE FAIT, EN PARALLÈLE, ET LE TRAVAIL | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
-| 299 | UN DEUXIÈME ORDINATEUR PARTAGE LE TRAVAIL, AVEC LE MÊME COMPTE, EN | SANS_CITATION_AU_CODE | — | — | — |
-| 300 | LE PUSH VIT DANS LES DEUX MONDES, ET LES DEUX MONDES SONT | SANS_CITATION_AU_CODE | — | — | — |
+| 299 | UN DEUXIÈME ORDINATEUR PARTAGE LE TRAVAIL, AVEC LE MÊME COMPTE, EN | PREUVE_PAR_DOSSIER | — | — | — |
+| 300 | LE PUSH VIT DANS LES DEUX MONDES, ET LES DEUX MONDES SONT | PREUVE_PAR_DOSSIER | — | — | — |
 | 301 | TOUTE QUESTION OUVERTE, DANS TOUTES LES FENÊTRES, SE TRANCHE SELON | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
-| 302 | LE PLANCHER DE MÉMOIRE PASSE DE 500 À 200 MO. La clause 285 garde sa | SANS_CITATION_AU_CODE | — | — | — |
-| 303 | LA FENÊTRE 1 COORDONNE TOUTES LES FENÊTRES, ET AUCUNE NE RESTE SANS | SANS_CITATION_AU_CODE | — | — | — |
-| 304 | ON DÉPLOIE DÈS QU'ON PEUT, STAGING ET PRODUCTION, SANS ATTENDRE. La | SANS_CITATION_AU_CODE | — | — | — |
-| 305 | LES PASTILLES DU MENU PORTENT UN NOMBRE, JAMAIS UN TIRET. Le tiret | CANDIDATES_MESUREES | kraftstoff, material, unterkunft | S073 S074 S075 S076 S077 S068 S069 S070 +8 | S073-M01:DELEGUE_MA S073-M02:DELEGUE_MA S073-M03:DELEGUE_MA S073-M04:DELEGUE_MA S073-M05:DELEGUE_MA |
+| 302 | LE PLANCHER DE MÉMOIRE PASSE DE 500 À 200 MO. La clause 285 garde sa | PREUVE_PAR_DOSSIER | — | — | — |
+| 303 | LA FENÊTRE 1 COORDONNE TOUTES LES FENÊTRES, ET AUCUNE NE RESTE SANS | PREUVE_PAR_DOSSIER | — | — | — |
+| 304 | ON DÉPLOIE DÈS QU'ON PEUT, STAGING ET PRODUCTION, SANS ATTENDRE. La | PREUVE_PAR_DOSSIER | — | — | — |
+| 305 | LES PASTILLES DU MENU PORTENT UN NOMBRE, JAMAIS UN TIRET. Le tiret | CANDIDATES_MESUREES | kraftstoff, ln, material, unterkunft | S073 S074 S075 S076 S077 S084 S085 S086 +22 | S073-M01:DELEGUE_MA S073-M02:DELEGUE_MA S073-M03:DELEGUE_MA S073-M04:DELEGUE_MA S073-M05:DELEGUE_MA |
 | 306 | L'ASSISTANT DE PLANIFICATION RESTE, SON BARÈME S'ÉLARGIT, ET SES | CANDIDATES_MESUREES | planung | S027 S028 S029 S030 S031 | S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL |
 | 307 | TOUT CE QUI EST MODIFIÉ EST RESPONSIVE AU TÉLÉPHONE, LE TEXTE EST | CANDIDATES_MESUREES | unterkunft | S058 S059 S060 S061 S062 S063 | S058:BLOCKED_ENV S059-M01:BLOCKED_ENV S059-M02:BLOCKED_ENV S059-M03:BLOCKED_ENV S059-M04:BLOCKED_ENV |
 | 308 | CE QUI PARAÎT SOIXANTE ENDROITS EST UNE LIGNE, ET UN INSTRUMENT LA | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 309 | LE QUALITÄTSMANAGER LIT LE LOHN, SANS L'ÉCRIRE, POUR POUVOIR | CANDIDATES_MESUREES | lohn | S078 S079 S080 S081 S082 S083 S126 S127 +9 | S078-M01:NOT_RUN S078-M02:NOT_RUN S078-M03:NOT_RUN S078-M04:NOT_RUN S078-M05:NOT_RUN |
 | 310 | LA SEITEN-ABDECKUNG REND 100 %, LES ÉCRANS NÉS APRÈS L'ABBILDUNG | CANDIDATES_MESUREES | planung, ln, lohn | S027 S028 S029 S030 S031 S084 S085 S086 +28 | S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL |
-| 311 | TOUT CE QUI EST NÉ DEPUIS LUNDI 28.09 EST REDESSINÉ, D'URGENCE, À | CANDIDATES_MESUREES | planung, fahrgemeinschaft, ln, lohn, unterkunft | S027 S028 S029 S030 S031 S064 S065 S066 +38 | S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL |
+| 311 | TOUT CE QUI EST NÉ DEPUIS LUNDI 28.09 EST REDESSINÉ, D'URGENCE, À | CANDIDATES_MESUREES | planung, fahrgemeinschaft, ln, lohn, material, unterkunft | S027 S028 S029 S030 S031 S064 S065 S066 +43 | S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL |
 | 312 | SEUL CELUI QUI A REÇU OU SIGNÉ LE DOCUMENT LE REND AU MANAGER. La | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 313 | CE QUE L'ÉCRAN DIT D'UN CHAMP SUIT LA VORLAGE DU CHANTIER, ET UN | CANDIDATES_MESUREES | planung | S027 S028 S029 S030 S031 | S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL |
 | 314 | LES TROIS VORLAGEN SONT LA LOI DU LEISTUNGSNACHWEIS, ET LE SYSTÈME | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
@@ -480,7 +485,7 @@ distribuer aux trains. Les trois autres verdicts ne sont PAS des trous.
 | 416 | LE PROFIL KRAFTSTOFF A UNE ESTIMATION DE LA CONSOMMATION DE CHAQUE MITARBEITER PAR SEMAINE | CANDIDATES_MESUREES | kraftstoff | S073 S074 S075 S076 S077 | S073-M01:DELEGUE_MA S073-M02:DELEGUE_MA S073-M03:DELEGUE_MA S073-M04:DELEGUE_MA S073-M05:DELEGUE_MA |
 | 417 | LES HUIT QUESTIONS DU CONCEPT DE NAVIGATION (CLAUSE 407) SONT TRANCHÉES : L'ADRESSE DANS L | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 418 | LE WOCHENPLAN EST LE CENTRE DE L'APPLICATION : ULTRA CHIC, TRÈS RAFFINÉ, TOUS LES OUTILS D | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
-| 419 | LE CONCEPT KRAFTSTOFF (CLAUSE 416) EST TRANCHÉ EN CINQ RÉPONSES, ET « PLUS NUTZUNG » DÉSIG | CANDIDATES_MESUREES | kraftstoff | S073 S074 S075 S076 S077 | S073-M01:DELEGUE_MA S073-M02:DELEGUE_MA S073-M03:DELEGUE_MA S073-M04:DELEGUE_MA S073-M05:DELEGUE_MA |
+| 419 | LE CONCEPT KRAFTSTOFF (CLAUSE 416) EST TRANCHÉ EN CINQ RÉPONSES, ET « PLUS NUTZUNG » DÉSIG | CANDIDATES_MESUREES | kraftstoff, lohn | S073 S074 S075 S076 S077 S078 S079 S080 +14 | S073-M01:DELEGUE_MA S073-M02:DELEGUE_MA S073-M03:DELEGUE_MA S073-M04:DELEGUE_MA S073-M05:DELEGUE_MA |
 | 420 | TOUTES LES BANDES « JOSAN DENKT MIT », DANS CHAQUE MODULE ET POUR CHAQUE PROFIL, SONT REDE | MODULE_HORS_TRAIN | — | — | — |
 | 421 | LE WOCHENPLAN MONTE ENCORE D'UN CRAN : PLUS CHIC, PLUS RAFFINÉ, PLUS | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 422 | LES ÉMOJIS DU WOCHENPLAN RESTENT. 🧰 matériel, 🚗 véhicule, ⚠ | PREUVE_HORS_DU_CODE | — | — | — |
@@ -498,7 +503,7 @@ distribuer aux trains. Les trois autres verdicts ne sont PAS des trous.
 | 434 | LE CLASSEUR « Einsatzplanung Dispo 2026 (3).xlsx » DU DOSSIER Downloads, | PREUVE_HORS_DU_CODE | — | — | — |
 | 435 | DANS LE WOCHENPLAN, ON PEUT EFFACER UNE BAUSTELLE (UN KASTEN ENTIER) ET | CANDIDATES_MESUREES | planung | S027 S028 S029 S030 S031 | S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL |
 | 436 | TOUTES LES INDICATIONS SUR LE MITARBEITER PLANIFIÉ SE FONDENT SUR | CANDIDATES_MESUREES | planung | S027 S028 S029 S030 S031 | S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL |
-| 437 | LE PLANUNGSASSISTENT A UNE HAUTEUR NORMALE, QUELLES QUE SOIENT LES | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
+| 437 | LE PLANUNGSASSISTENT A UNE HAUTEUR NORMALE, QUELLES QUE SOIENT LES | CANDIDATES_MESUREES | kraftstoff | S073 S074 S075 S076 S077 | S073-M01:DELEGUE_MA S073-M02:DELEGUE_MA S073-M03:DELEGUE_MA S073-M04:DELEGUE_MA S073-M05:DELEGUE_MA |
 | 438 | TOUT CE QUI RESTE SE FAIT EN UNE FOIS, PAR DES AGENTS LANCÉS EN | PREUVE_HORS_DU_CODE | — | — | — |
 | 439 | CE QUE LA COORDINATION FAIT MAINTENANT ET TOUT CE QUI RESTE EST CONFIÉ | PREUVE_HORS_DU_CODE | — | — | — |
 | 440 | L'IMPORT DE L'EINSATZPLANUNG DANS L'APP S'ADAPTE AU CLASSEUR | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
@@ -520,7 +525,7 @@ distribuer aux trains. Les trois autres verdicts ne sont PAS des trous.
 | 456 | AUCUN BLOCAGE SUR UNE DÉCISION À PRENDRE : LA COORDINATION TRANCHE | CANDIDATES_MESUREES | planung | S027 S028 S029 S030 S031 | S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL |
 | 457 | RIEN DANS L'APP N'EST LONG À CAUSE DES DONNÉES : UN SYSTÈME DE TAILLE | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 458 | LA FONCTION VOCALE DU JOSAN-ASSISTENT NE FONCTIONNE PAS ET DOIT ÊTRE | MODULE_HORS_TRAIN | — | — | — |
-| 459 | LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE | CANDIDATES_MESUREES | fuhrpark, material | S052 S053 S054 S055 S056 S057 S068 S069 +3 | S052:PASS S053-M01:PASS S053-M02:NOT_RUN S053-M03:PASS S053-M04:NOT_RUN |
+| 459 | LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE | CANDIDATES_MESUREES | fuhrpark, ln, material | S052 S053 S054 S055 S056 S057 S084 S085 +17 | S052:PASS S053-M01:PASS S053-M02:NOT_RUN S053-M03:PASS S053-M04:NOT_RUN |
 | 460 | LA GESTION DES AUTORISATIONS DE L'APPAREIL EST REPRISE : APPAREIL | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 461 | LES CLAUSES 458, 459 ET 460 SONT PROGRAMMÉES PAR DES AGENTS. Reçu le | PREUVE_HORS_DU_CODE | — | — | — |
 | 462 | LES PROTOKOLLE AUSSI : ON DÉFILE PARTOUT, POUR QUE RIEN NE SOIT TROP | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
@@ -534,7 +539,7 @@ distribuer aux trains. Les trois autres verdicts ne sont PAS des trous.
 | 470 | LA CHAÎNE 7 PART DÈS QUE LA CHAÎNE 6 EST FINIE. Reçu le 08.10.2026 : | PREUVE_HORS_DU_CODE | — | — | — |
 | 471 | LES ROUGES DE LA CHAÎNE 6 SE CORRIGENT ET LA CHAÎNE DÉPLOIE. Reçu le | PREUVE_HORS_DU_CODE | — | — | — |
 | 472 | LE LOT H (SEITENABDECKUNG) NE FREINE AUCUN DÉPLOIEMENT : ON NE | PREUVE_HORS_DU_CODE | — | — | — |
-| 473 | LA SEITENABDECKUNG VA À 100 % : IMPÉRATIF ET OBLIGATOIRE ; LES ÉCRANS | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
+| 473 | LA SEITENABDECKUNG VA À 100 % : IMPÉRATIF ET OBLIGATOIRE ; LES ÉCRANS | CANDIDATES_MESUREES | kraftstoff, unterkunft | S073 S074 S075 S076 S077 S058 S059 S060 +3 | S073-M01:DELEGUE_MA S073-M02:DELEGUE_MA S073-M03:DELEGUE_MA S073-M04:DELEGUE_MA S073-M05:DELEGUE_MA |
 | 474 | L'APPLICATION EST RESPONSIVE AU TÉLÉPHONE EN MODE VERTICAL. Reçu le | CANDIDATES_MESUREES | planung | S027 S028 S029 S030 S031 | S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL S027:PARTIEL |
 | 475 | AU MOMENT DE LA SIGNATURE, LA SAKRA COMME LE BAUÜBERWACHER VOIENT LE | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 476 | LA RESPIRATION DU MENU EST ACCEPTÉE TELLE QUELLE, ET LA CHARTE DU | PREUVE_HORS_DU_CODE | — | — | — |
@@ -577,7 +582,7 @@ distribuer aux trains. Les trois autres verdicts ne sont PAS des trous.
 | 513 | LA SIGNATURE DU BAUÜBERWACHER DOIT ÊTRE LA PLUS SIMPLE POSSIBLE ; À | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 514 | LA MARQUE « GEPLANT » SUR LES LIGNES D'UN LEISTUNGSNACHWEIS NE BLOQUE | CANDIDATES_MESUREES | ln | S084 S085 S086 S087 S088 S089 S090 S091 +6 | S084:BLOCKED_ENV S085:BLOCKED_ENV S086:BLOCKED_ENV S087:DELEGUE_MA S088:DELEGUE_MA |
 | 515 | SUPPRIMER COMPLÈTEMENT TOUTE LA PLANIFICATION DE LA KW 41 EN | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
-| 516 | EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
+| 516 | EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS | CANDIDATES_MESUREES | ln | S084 S085 S086 S087 S088 S089 S090 S091 +6 | S084:BLOCKED_ENV S085:BLOCKED_ENV S086:BLOCKED_ENV S087:DELEGUE_MA S088:DELEGUE_MA |
 | 517 | LA SEITENABDECKUNG CONTINUE, PUIS WILFRID TESTE SUR L ÉCRAN. Reçu le 08.10.2026, après 473 | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 518 | L'ÜBERSICHT DU QUALITÄTSMANAGER ENTRE DANS L'INVENTAIRE DU | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 519 | UN MITARBEITER PORTE PLUSIEURS FONCTIONS À LA FOIS, ET SA ZUORDNUNG | MODULE_HORS_TRAIN | — | — | — |
@@ -599,10 +604,10 @@ distribuer aux trains. Les trois autres verdicts ne sont PAS des trous.
 | 541 | LE GATE SWEEP ET LA SEITENABDECKUNG SE REJOUENT ENTIERS À L'ÉCRAN, PAS SEULEMENT AU BANC.  | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 542 | LES SCÉNARIOS METTENT LA TRANSVERSALITÉ AU CENTRE, ET LE TEST SIMULE TROIS SEMAINES DE LA  | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 543 | LA TRANSVERSALITÉ DE CHACUNE DES 765 FONCTIONS EST VÉRIFIÉE ; LE TEST APPREND DE TOUS LES  | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
-| 544 | LE TEST SE CONSTRUIT ET SE JOUE SUR LE CLOUD ET SUR LA MACHINE EN MÊME TEMPS, PAR DES AGEN | SANS_CITATION_AU_CODE | — | — | — |
+| 544 | LE TEST SE CONSTRUIT ET SE JOUE SUR LE CLOUD ET SUR LA MACHINE EN MÊME TEMPS, PAR DES AGEN | PREUVE_PAR_DOSSIER | — | — | — |
 | 545 | CHAQUE PROFIL, CHACUN DE SES MODULES, TOUT SON TRAVAIL. Reçu le 11.10.2026. Les seize prof | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 546 | LE CODE D'AUJOURD'HUI FAIT FOI ; LES TESTS PASSÉS SONT DES PISTES, PAS DES ATTENDUS. Reçu  | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
-| 547 | LE TEST VA AU PLUS VITE, AVEC TOUS LES AGENTS QUE LE CLOUD ET LA MACHINE PEUVENT PORTER. R | SANS_CITATION_AU_CODE | — | — | — |
+| 547 | LE TEST VA AU PLUS VITE, AVEC TOUS LES AGENTS QUE LE CLOUD ET LA MACHINE PEUVENT PORTER. R | PREUVE_PAR_DOSSIER | — | — | — |
 | 548 | SONNET 5 ET OPUS 5, JAMAIS 5.5 ; ET JE SAIS CE QUE JE LANCE AVEC CHACUN. Reçu le 12.10.202 | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |
 | 549 | UNE MODIFICATION D'UN JOUR DU KASTEN SE REPORTE, POSTE PAR POSTE, SUR LES AUTRES JOURS DE  | MODULE_HORS_TRAIN | — | — | — |
 | 550 | LES COMPTES MITARBEITER ET LES COMPTES DISPOSITION SONT SÉPARÉS DÈS LA PORTE : L'ONGLET CH | NON_LOCALISABLE_TRONC_COMMUN | — | — | — |

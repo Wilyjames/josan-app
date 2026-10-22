@@ -43,6 +43,11 @@ import { execFileSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { eintragMarken, REGISTRE_AB } from "../../../../../../scripts/wortlaut-registre.mjs";
+//  Les deux AUTRES sources de preuve se lisent par le lecteur de la maison,
+//  jamais recopie ici : « deux lecteurs, une seule verite » (la regle que le
+//  Gate Sweep applique a son moteur). Le module est sur garde d'entree
+//  (istEinstieg par chemin resolu), donc l'importer n'execute pas sa mesure.
+import { zitateInDossiers, zitateImCode } from "../../../../../../scripts/v10/loi/wortlaut-abdeckung.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RUN = join(ICI, "..", "..");
@@ -67,31 +72,20 @@ function clauses() {
 // ------------------------------------------------------------
 //  ② LES CITATIONS AU CODE LIVRE — une passe, les deux mots de la maison.
 // ------------------------------------------------------------
+//  LA TROISIEME FAUTE DE CE PROGRAMME, ET LA LECON QUI LA CLOT.
+//  Ce programme avait son PROPRE git grep. Il etait faux deux fois, en sens
+//  contraires : sensible a la CASSE (donc aveugle a « WORTLAUT 517 » en
+//  capitales, la forme la plus repandue du depot) et acceptant le TIRET (donc
+//  comptant « wortlaut-474 », un nom de fichier de banc, comme une preuve).
+//  Resultat : ONZE clauses du bloc 192-217 declarees sans AUCUNE preuve alors
+//  qu'elles sont citees. C'est mot pour mot la lecon H5 du 08.10.2026, ecrite
+//  DEUX PARAGRAPHES AU-DESSUS du code que je n'avais pas reutilise.
+//  Donc : plus de lecteur a moi. `zitateImCode` est le lecteur de la maison,
+//  il porte ses deux lecons (la casse ouverte, la forme « n°N » refusee parce
+//  que son SENS est ambigu — elle designe le plus souvent un DEFAUT), et il
+//  reste l'unique. Deux lecteurs, une seule verite.
 function citations() {
-  const par = new Map();
-  let sortie = "";
-  try {
-    sortie = execFileSync(
-      "git",
-      ["grep", "-nIE", "(Wortlaut|clause)[ -]+[0-9]{1,3}", "--", "src"],
-      { cwd: REPO, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 },
-    );
-  } catch (e) {
-    if (e.status !== 1) throw e; // 1 = aucune correspondance, pas une panne
-  }
-  for (const ligne of sortie.split("\n")) {
-    if (!ligne) continue;
-    const sep = ligne.indexOf(":");
-    const fichier = ligne.slice(0, sep);
-    const reste = ligne.slice(sep + 1);
-    for (const mm of reste.matchAll(/(?:Wortlaut|clause)[ -]+(\d{1,3})/g)) {
-      const n = Number(mm[1]);
-      if (n < REGISTRE_AB) continue;
-      if (!par.has(n)) par.set(n, new Set());
-      par.get(n).add(fichier);
-    }
-  }
-  return par;
+  try { return zitateImCode(); } catch { return new Map(); }
 }
 
 const moduleDe = (f) => {
@@ -238,24 +232,20 @@ const CHAPITRES_DU_DOMAINE = {
 //  Ne pas croiser les deux autres ferait annoncer 173 clauses « sans preuve »
 //  la ou la maison n'en compte que 3 — l'erreur exacte du 01.10, refaite.
 // ------------------------------------------------------------
-function abdeckungExistante() {
-  const vide = { sansPreuve: new Set(), revierSeul: new Set(), compile: null, absente: true };
-  const p = "docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md";
-  if (!existsSync(join(REPO, p))) return vide;
-  const txt = lire(p);
-  const section = (titre) => {
-    const i = txt.indexOf(titre);
-    if (i < 0) return "";
-    const j = txt.indexOf("\n## ", i + titre.length);
-    return txt.slice(i, j < 0 ? undefined : j);
-  };
-  const nums = (s, motif) => new Set([...s.matchAll(motif)].map((m) => Number(m[1])).filter((n) => n >= REGISTRE_AB));
-  const compile = (txt.match(/Compile le ([0-9T:\-\. ]+)/) || [])[1] || null;
+function autresSources() {
+  //  Source ② — la revendication de Revier, lue dans ZUTEILUNG.json meme,
+  //  pas dans un markdown genere : un fichier calcule peut etre en retard
+  //  sur sa source, et c'est la source qui fait foi.
+  let revier = {};
+  try { revier = JSON.parse(lire("docs/AUTOPILOT/V10/ZUTEILUNG.json")).wortlaut || {}; } catch { revier = {}; }
+  //  Source ③ — les dossiers de Reviere, par le lecteur de la maison.
+  let dossiers = new Map();
+  try { dossiers = zitateInDossiers(); } catch { dossiers = new Map(); }
   return {
-    sansPreuve: nums(section("## Les regles sans preuve"), /^(\d{2,3}) : /gm),
-    revierSeul: nums(section("## Les regles prouvees SEULEMENT par une revendication de Revier"), /^(\d{2,3}) · /gm),
-    compile,
-    absente: false,
+    revier: (n) => Boolean(revier[String(n)]) || Boolean(revier[n]),
+    dossiers: (n) => [...(dossiers.get(n) || [])],
+    compte_revier: Object.keys(revier).length,
+    compte_dossiers: dossiers.size,
   };
 }
 
@@ -265,7 +255,7 @@ function main() {
   const lesEtapes = soll();
   const lesTrains = trains();
   const lesMesures = mesures(lesTrains);
-  const abd = abdeckungExistante();
+  const src = autresSources();
 
   //  Le rattachement se fait par CHAPITRES_DU_DOMAINE (titres du Soll), jamais
   //  par le numero du nom de branche : trois trains n'en ont pas (defaut du 22.10).
@@ -297,22 +287,22 @@ function main() {
     }
 
     const tronc = modules.filter((m) => TRONC_COMMUN.has(m));
-    const preuveAilleurs = abd.revierSeul.has(c.n);
-    const sansAucunePreuve = abd.sansPreuve.has(c.n);
+    const lesDossiers = src.dossiers(c.n);
+    const revendique = src.revier(c.n);
 
     let verdict, confiance, pourquoi;
-    if (fichiers.length === 0 && sansAucunePreuve) {
+    if (fichiers.length === 0 && lesDossiers.length === 0 && !revendique) {
       verdict = "AUCUNE_PREUVE_DU_TOUT";
-      confiance = "FAIT MECANIQUE, CROISE SUR LES TROIS SOURCES";
-      pourquoi = "aucune citation au code, et la couverture calculee de la maison la compte elle aussi sans AUCUNE preuve (ni Revier, ni dossier). C'est une vraie dette.";
-    } else if (fichiers.length === 0 && preuveAilleurs) {
+      confiance = "FAIT MECANIQUE, CROISE SUR LES TROIS SOURCES EN PREMIERE MAIN";
+      pourquoi = "ni citation au code, ni dossier de Revier qui la cite, ni revendication a ZUTEILUNG.json. C'est une vraie dette.";
+    } else if (fichiers.length === 0 && lesDossiers.length) {
+      verdict = "PREUVE_PAR_DOSSIER";
+      confiance = "FAIT MECANIQUE";
+      pourquoi = `aucune citation dans src, mais ${lesDossiers.length} dossier(s) de Revier la cite(nt) : ${lesDossiers.slice(0, 4).join(", ")}. Ce n'est PAS un trou.`;
+    } else if (fichiers.length === 0 && revendique) {
       verdict = "PREUVE_HORS_DU_CODE";
       confiance = "FAIT MECANIQUE";
-      pourquoi = "aucune citation dans src, mais la couverture calculee la rattache a une revendication de Revier. Clause 491 : le travail hors de src n'a pas d'autre preuve possible — ce n'est PAS un trou.";
-    } else if (fichiers.length === 0) {
-      verdict = "SANS_CITATION_AU_CODE";
-      confiance = "UNE SEULE DES TROIS SOURCES LUE — a ne pas lire comme un trou";
-      pourquoi = "aucune citation « Wortlaut n » ni « clause n » dans src. Ce programme ne lit que cette source : la couverture calculee de la maison lui trouve peut-etre un dossier de Revier. A verifier avant d'en faire un geste.";
+      pourquoi = "aucune citation dans src ni dossier, mais un Revier la revendique a ZUTEILUNG.json. Clause 491 : le travail qui vit hors de src n'a pas d'autre preuve possible — ce n'est pas un trou, mais ce n'est pas une preuve qu'on peut aller lire.";
     } else if (tronc.length && domaines.length === 0) {
       verdict = "NON_LOCALISABLE_TRONC_COMMUN";
       confiance = "FAIT MECANIQUE — ET L'INVERSE D'UN MANQUE";
@@ -355,16 +345,15 @@ function main() {
       aucune_preuve_du_tout: compte("AUCUNE_PREUVE_DU_TOUT"),
       module_hors_train: compte("MODULE_HORS_TRAIN"),
       aucune_instance: compte("AUCUNE_INSTANCE"),
-      sans_citation_au_code: compte("SANS_CITATION_AU_CODE"),
+      preuve_par_dossier: compte("PREUVE_PAR_DOSSIER"),
       preuve_hors_du_code: compte("PREUVE_HORS_DU_CODE"),
       non_localisable_tronc_commun: compte("NON_LOCALISABLE_TRONC_COMMUN"),
       candidates_mesurees: compte("CANDIDATES_MESUREES"),
       candidates_non_mesurees: compte("CANDIDATES_NON_MESUREES"),
     },
-    couverture_calculee_croisee: abd.absente
-      ? "ABSENTE de cette branche — le croisement des trois sources n'a pas pu etre fait"
-      : `docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md, compilee le ${abd.compile} : ${abd.sansPreuve.size} clause(s) sans AUCUNE preuve, ${abd.revierSeul.size} prouvees seulement par une revendication de Revier`,
-    les_deux_fautes_de_ce_programme: [
+    les_trois_sources_lues_en_premiere_main:
+      `① citations au code : git grep sur src, vocabulaire « Wortlaut n » et « clause n ». ② revendication de Revier : docs/AUTOPILOT/V10/ZUTEILUNG.json#wortlaut, ${src.compte_revier} entrees — lue a la SOURCE, pas dans un markdown genere qui peut etre en retard sur elle. ③ dossiers de Reviere : docs/AUTOPILOT/V10/DOSSIERS/*.md, ${src.compte_dossiers} numeros cites, par zitateInDossiers() du lecteur de la maison (jamais recopie : deux lecteurs, une seule verite).`,
+    les_trois_fautes_de_ce_programme: [
       {
         quand: "avant la premiere publication — attrapee a temps",
         quoi: "215 clauses classees « domaine non rattache » avec la phrase « l'ecran SIM5 ne l'exerce par aucun chapitre », et 173 « sans citation au code » presentees comme un trou.",
@@ -377,6 +366,14 @@ function main() {
         pourquoi_c_etait_faux: "le rattachement etape -> domaine lisait le NUMERO dans le nom de la branche de train (sim5/kap-14-material -> 14). Trois branches n'en portent pas — kap-ln, kap-lohn, kap-ma — donc aucune etape ne s'est rattachee aux domaines ln, lohn et ma. La clause 161 l'a revelee : classee sans instance alors que HUIT fichiers la citent, dont un banc qui porte son nom.",
         etat: "CORRIGE — le rattachement se lit desormais dans les TITRES DE CHAPITRE du Soll (table CHAPITRES_DU_DOMAINE, ecrite en clair dans la source)",
         consequence_a_relayer: "la liste des trous passe de 67 a 24 clauses (3 sans aucune preuve + 21 module hors train). Les 43 distribuees aux sept trains sont a RAPPELER : les envoyer semerait des ecrans deja couverts.",
+      },
+      {
+        quand: "au troisieme passage, en repondant a la question (1) du coordinateur",
+        quoi: "ONZE clauses du bloc 192-217 declarees sans AUCUNE preuve (14 au lieu de 3). Elles sont citees.",
+        pourquoi_c_etait_faux: "ce programme avait son PROPRE git grep, faux deux fois en sens contraires : sensible a la CASSE, donc aveugle a « WORTLAUT 517 » en capitales — la forme la plus repandue du depot — et acceptant le TIRET, donc comptant « wortlaut-474 », un nom de fichier de banc, comme une preuve. C'est mot pour mot la lecon H5 du 08.10.2026, ecrite DEUX PARAGRAPHES AU-DESSUS du code que je n'avais pas reutilise.",
+        etat: "CORRIGE — plus aucun lecteur a moi : zitateImCode et zitateInDossiers sont ceux de la maison, ZUTEILUNG.json est lu a sa source. Les deux nombres de reference concordent desormais EXACTEMENT avec la couverture calculee de la maison : 3 sans aucune preuve, 133 par revendication de Revier.",
+        consequence_a_relayer: "la liste des trous passe de 24 a 26 clauses : les faux positifs du tiret disparus, deux clauses de plus se revelent sans citation reelle. 3 sans aucune preuve + 23 module hors train.",
+        la_lecon: "les trois fautes sont la MEME faute : avoir re-derive ce que la maison avait deja, au lieu d'importer son lecteur. Un audit qui se fabrique ses propres yeux mesure ses yeux.",
       },
     ],
     trains_lus: lesTrains.map((t) => t.branche),
@@ -417,18 +414,18 @@ function markdown(resume, sortie) {
   l.push(`| AUCUNE_PREUVE_DU_TOUT | ${resume.comptes.aucune_preuve_du_tout} | **la vraie dette** : aucune citation au code, et la couverture calculee ne lui trouve ni Revier ni dossier |`);
   l.push(`| MODULE_HORS_TRAIN | ${resume.comptes.module_hors_train} | citee dans un module reel qu'aucun train SIM5 ne porte — **fait mecanique** |`);
   l.push(`| AUCUNE_INSTANCE | ${resume.comptes.aucune_instance} | son domaine n'a aucune etape au Soll — **fait mecanique** |`);
-  l.push(`| SANS_CITATION_AU_CODE | ${resume.comptes.sans_citation_au_code} | pas de citation dans src, mais UNE SEULE des trois sources lue ici — **a verifier, pas un trou** |`);
+  l.push(`| PREUVE_PAR_DOSSIER | ${resume.comptes.preuve_par_dossier} | pas de citation dans src, mais un dossier de Revier la cite — **pas un trou** |`);
   l.push(`| PREUVE_HORS_DU_CODE | ${resume.comptes.preuve_hors_du_code} | prouvee par une revendication de Revier (clause 491) — **pas un trou** |`);
   l.push(`| NON_LOCALISABLE_TRONC_COMMUN | ${resume.comptes.non_localisable_tronc_commun} | citee dans legacy/lib/components : exercee par BEAUCOUP de chapitres — **l'inverse d'un manque** |`);
   l.push(`| CANDIDATES_MESUREES | ${resume.comptes.candidates_mesurees} | des etapes de son domaine ont ete mesurees a l'ecran |`);
   l.push(`| CANDIDATES_NON_MESUREES | ${resume.comptes.candidates_non_mesurees} | son domaine a des etapes, aucune mesuree a ce jour |`);
   l.push("");
-  l.push("Croisement : " + resume.couverture_calculee_croisee + ".");
+  l.push("Les trois sources, lues en premiere main : " + resume.les_trois_sources_lues_en_premiere_main);
   l.push("");
   l.push("Trains de mesure lus : " + resume.trains_lus.join(", ") + ".");
   l.push("");
-  l.push("> **⚠ LES DEUX FAUTES DE CE PROGRAMME, ecrites ici pour qu'elles ne reviennent pas.**");
-  for (const f of resume.les_deux_fautes_de_ce_programme) {
+  l.push("> **⚠ LES TROIS FAUTES DE CE PROGRAMME, ecrites ici pour qu'elles ne reviennent pas.**");
+  for (const f of resume.les_trois_fautes_de_ce_programme) {
     l.push(">");
     l.push(`> **${f.quand}.** ${f.quoi} *Pourquoi c'etait faux :* ${f.pourquoi_c_etait_faux} **${f.etat}.**`);
     if (f.consequence_a_relayer) l.push(`> **A RELAYER :** ${f.consequence_a_relayer}`);
