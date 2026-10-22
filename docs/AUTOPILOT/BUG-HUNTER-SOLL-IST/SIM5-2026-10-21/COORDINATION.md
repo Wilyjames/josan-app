@@ -821,3 +821,16 @@ BLANCS.jsonl (BLANC-S1-chap3-005) et etat/S1.json mis a jour avec le detail comp
 **Conclusion, dite clairement comme demandé par la mission** : BLANC-S1-chap3-005 (et donc S028, le verrou de toute la campagne) **n'est pas causé par une surcharge de droits sur le staging**. La signature observée (écriture métier qui ne part jamais, mais les écritures annexes — notification, journal — qui partent et réussissent) est compatible avec la cause déjà établie par cette même coordination le 22.10 à 12h20 pour S010/S013 : une clé `sSeriell` tenue par une promesse jamais tenue (le Verlauf/journal attendu À L'INTÉRIEUR de la chaîne d'écriture), qui bloque en silence le geste métier suivant sur la même clé — PAS un refus de droit. **O4 (en cours sur ce même écart) et O2 (cause du blocage `sSeriell`, COORDINATION.md 12h20) ont dans `ist/chap3-reprise-droits.json` le relevé réseau précis dont ils ont besoin** : méthode, chemin, statut, corps de chaque écriture, par instance, plus l'état complet de l'écran SCHREIBRECHTE avant/après vérification.
 
 **S028 reste donc bloqué**, et sa levée ne passe pas par un geste de droits côté S1-bureau : elle attend le correctif de la cause réelle (clé `sSeriell`/chaîne d'écriture), déjà en file chez O2/O4.
+
+## 22.10, 14 h 35 — S1-bureau : les deux semis Urlaub/Krankmeldung (ordre de Wilfrid 14h30) sont posés et PERSISTENT
+
+Nouvelle priorité relayée (« insister sur les Urlaub, absences et leur impact dans le Lohn — crée des semis qui testent cela ») : deux semis joués, **chemin bureau uniquement** (Verwaltung → Anträge → Telefonisch gemeldet, puis décision chefin), sans attendre aucun compte `p-sim5-m0X` — la part auto-service (S038, M03 dépose sa propre demande) reste déléguée à S1-ma en parallèle (DEMANDES-MA.jsonl), sur un chemin d'entrée distinct.
+
+- **Cem Muster (M03), Urlaub, 2026-11-10** (fixture INC-B-LEAVE) : enregistré par Verwaltung (toast « Erfasst — wartet auf Entscheidung »), approuvé par chefin (toast « Antrag genehmigt »), **persistance confirmée par rechargement complet** : statut `GENEHMIGT` relu à l'écran.
+- **Daria Muster (M04), Krankmeldung, 2026-11-11** (fixture INC-B-SICK) : même chemin, même résultat — `GENEHMIGT` confirmé après rechargement.
+
+**Détail notable** : ce même chemin d'écriture (domaine `antraege`) persiste SANS AUCUN PROBLÈME — toast exact, requêtes d'écriture visibles, statut relu après reload — à la différence de BLANC-S1-chap3-005 (domaine `verwaltung`, dokument/schulung/medizinisch/psa_artikel) où rien ne part jamais. Ceci renforce l'hypothèse que la cause de BLANC-S1-chap3-005 est spécifique à ces quatre écrans/leur chaîne d'écriture (`sSeriell` ou équivalent propre à `verwaltung/repository.js`), pas un défaut général du pipeline d'écriture du staging.
+
+Attendus Lohn écrits dans `ist/semis-absences.json` (pour le train Lohn, qui mesurera de son côté) : Urlaub = jour payé, aucune déduction, décompte d'un jour au solde Urlaubskonto de M03 ; Krankmeldung = Lohnfortzahlung, aucune somme ajoutée à BASE, remplacement de M04 par M02 non automatique (attend un acte de planification de l'Einsatzleitung, hors de mes comptes — blanc nommé, pas forcé).
+
+Poussé après le geste, comme demandé.
