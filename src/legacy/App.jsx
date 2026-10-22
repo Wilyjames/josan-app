@@ -18639,8 +18639,8 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     //  purger autre chose que le futur, il n'aura pas à réinventer la règle.
     // ============================================================
     const stichtag=heuteIso();
-    const planFolgen=austrittSchichten((data&&data.weeks)||[],
-      {name:m&&m.name,maId:m&&m.id,stichtag});
+    const austrittMonate=await austrittMonatsKarte((data&&data.weeks)||[],m,stichtag);const planFolgen=austrittSchichten((data&&data.weeks)||[],
+      {name:m&&m.name,maId:m&&m.id,stichtag,gesperrt:(d)=>austrittMonatGesperrt(austrittMonate,d)});
     // S34 — ET CE QUI RESTE SANS PROMESSE. Une Schicht gardée mais jamais
     // confirmée ne compte pas (Stichtag du 04.08) ; le retrait de la fiche
     // ôte à l'homme le moyen de la confirmer, donc ces heures deviennent
@@ -18704,7 +18704,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
           details:{woche:e.weekTag,block:e.block,tag:e.tag,datum:e.datum,
             baustelle:e.baustelle,funktion:e.funktion,maId:(m&&m.id)||null}}).catch(()=>{});
       }
-      if(planFolgen.entfernen.length)
+      austrittGesperrteMelden(planFolgen.gesperrt,m,toast);if(planFolgen.entfernen.length)
         toast(`${planFolgen.entfernen.length} ${tt("geplante Schicht(en) betroffen")}`,"warn");
       // S34 — le compte des promesses manquantes survit à la boîte : elle
       // disparaît au clic, l'argent qu'elle annonce, non.
@@ -22274,4 +22274,89 @@ async function zentralerMonatsStopp(mk){
   if(!mk)return"";
   const zu=await ersterGesperrterMonat([mk],(k)=>abschlussRepository.istGeschlossen(k));
   return zu===mk?monatsSperrSatz(mk):"";
+}
+
+// ============================================================
+//  SIM5 · 22.10.2026 — X04, VOLET AUSTRITT : UN DEPART S'ENREGISTRE
+//  TOUJOURS, MAIS IL NE VIDE PLUS LES CASES D'UN MOIS CLOS.
+//
+//  LA RAISON ECRITE ETAIT UNE DEDUCTION, PAS UN FAIT. Le fichier portait
+//  sa propre justification a l.18636 : « LE MOIS CLOS N'A PAS BESOIN DE
+//  GARDE ICI, et c'est une raison, pas un oubli : seules les cases
+//  STRICTEMENT APRES le jour du depart sont videes, et un Monatsabschluss
+//  ne ferme que des mois passes. » Le raisonnement se tient sur le
+//  calendrier ; la cloture, elle, est une DONNEE que quelqu'un pose. Dans
+//  le monde de SIM5, T0 est le 22.10.2026 et OCTOBRE 2026 est CLOS : les
+//  cases du 23 au 31 octobre sont a la fois strictement apres le jour du
+//  depart ET dans un mois clos. Un candidat deduit n'est pas un fait —
+//  lecon deja payee par ce lot une fois (retractation LagerAbgleich).
+//
+//  CE QUI EST REFUSE, ET CE QUI NE L'EST PAS (CONSIGNES-SIM5 §0 bis,
+//  22.10 14 h 45, point 6) : le depart RESTE enregistrable, c'est un fait
+//  de personne et pas une retouche de plan. Ce qui est refuse, c'est le
+//  VIDAGE des cellules d'un mois clos : elles restent telles quelles, les
+//  cellules des mois ouverts se vident, et l'ecran DIT lesquelles il a
+//  gardees et pourquoi. Rien du retrait de la fiche n'est touche ici.
+//
+//  LA PORTE ETAIT DEJA PRETE, ET C'EST LA MOITIE DE L'HISTOIRE.
+//  `austrittSchichten` (einsatzsteuerung/logic.js) accepte un juge
+//  `gesperrt = () => false` et range les cases jugees closes dans une
+//  TROISIEME liste. Meme motif qu'au geste F : une garde juste que
+//  personne n'alimente ne garde rien. Le defaut inerte faisait que la
+//  porte se comportait exactement comme avant tant que l'hote se taisait.
+//
+//  LE JUGE EST SYNCHRONE, DONC LA CARTE SE LIT AVANT — ET AVANT LA BOITE.
+//  La boite annonce `planFolgen.entfernen.length` avant le clic : une
+//  boite qui promet cinq cases pour n'en vider que trois serait un
+//  mensonge signe d'un mot tape a la main. La carte est donc demandee
+//  avant, et le compte de la boite redevient vrai tout seul.
+//
+//  AUCUN MOT NEUF. `src/i18n.auto.js` est hors du perimetre d'O1, et une
+//  phrase allemande sans ses cinq traductions est un demi-ecran. Le
+//  rapport ne compose donc QUE des unites deja traduites — le compte par
+//  « geplante Schicht(en) betroffen », le motif par `monatsSperrSatz`.
+//  Une phrase dediee (« ... behalten ») serait plus claire : elle est
+//  routee, pas improvisee.
+// ============================================================
+/** La carte des mois clos que touche un depart. On demande d'abord a la
+ *  porte PURE, sans juge, quelles cases elle VIDERAIT ; on ne lit la
+ *  cloture que pour les mois de celles-la. Deux passes sur le plan, et
+ *  c'est voulu : la porte reste pure, et la boite ne promet que ce qui
+ *  partira vraiment. */
+async function austrittMonatsKarte(weeks,m,stichtag){
+  const kandidaten=austrittSchichten(weeks||[],{name:m&&m.name,maId:m&&m.id,stichtag}).entfernen;
+  const karte={};
+  for(const mk of[...new Set(kandidaten.map(e=>String((e&&e.datum)||"").slice(0,7)).filter(Boolean))]){
+    const zu=await ersterGesperrterMonat([mk],(k)=>abschlussRepository.istGeschlossen(k));
+    if(zu===mk)karte[mk]=true;
+  }
+  return karte;
+}
+
+/** Le juge que l'ecran passe a la porte : ce jour tombe-t-il dans un mois
+ *  clos ? Le mois se lit dans le `datum` que LA PORTE a calcule — jamais
+ *  recalcule ici, sinon ce serait une seconde verite de calendrier (la
+ *  faute que le geste E a ecartee pour le materiel). Carte vide = rien de
+ *  clos : on ne refuse pas un depart sur une ignorance. */
+function austrittMonatGesperrt(karte,isoTag){
+  const mk=String(isoTag||"").slice(0,7);
+  return!!(mk&&karte&&karte[mk]);
+}
+
+/** CE QUE LE DEPART N'A PAS EMPORTE, DIT A L'ECRAN ET AU VERLAUF. L'ecran
+ *  nomme combien de cases sont restees et POURQUOI, en toutes lettres et
+ *  par la maison unique du mot ; le Verlauf porte UNE LIGNE PAR CASE
+ *  gardee — le motif S33 (« une case, une ligne de Verlauf »), applique a
+ *  l'inverse du vidage. Rien a dire ne dit rien : un rapport a zero
+ *  serait du bruit, comme les deux toasts voisins le posent deja. */
+function austrittGesperrteMelden(gesperrt,m,toast){
+  const liste=Array.isArray(gesperrt)?gesperrt:[];
+  if(!liste.length)return;
+  const monate=[...new Set(liste.map(e=>String((e&&e.datum)||"").slice(0,7)).filter(Boolean))].sort();
+  if(toast)toast(`${liste.length} ${tt("geplante Schicht(en) betroffen")} — ${monate.map(monatsSperrSatz).join(" · ")}`,"warn");
+  for(const e of liste)
+    logEreignis({domaene:"plan",aktion:"aus_schicht_behalten",ref:e.weekTag,
+      vorher:e.name,nachher:e.name,grund:monatsSperrSatz(String((e&&e.datum)||"").slice(0,7)),
+      details:{woche:e.weekTag,block:e.block,tag:e.tag,datum:e.datum,
+        baustelle:e.baustelle,funktion:e.funktion,maId:(m&&m.id)||null}}).catch(()=>{});
 }

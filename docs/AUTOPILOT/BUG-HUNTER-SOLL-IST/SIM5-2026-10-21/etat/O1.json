@@ -1,275 +1,297 @@
 {
-  "ligne": "O1",
-  "titre": "la coque",
-  "modele": "claude-opus-5",
-  "branche": "sim5/korrektur-o1",
-  "maj_le": "2026-10-22T16:30:00+02:00",
-  "etat": "LOT X04 RENDU, POUSSE EN CINQ GESTES. L'ecart X04 prouve a l'ecran (ABW-X04-LOHNMONAT-LO-SETZEN) est corrige A LA CAUSE, et pas seulement au bouton que la mesure a clique : la cloture CENTRALE du mois entre dans la coque par l'autorite DEJA unique de la maison (ersterGesperrterMonat, src/lib/bugs947/monatsgarde.js), avec le mot du Wochenplan et le bouton qui le dit avant le clic. Le recensement demande par la coordination (10 h 40, « pas ce seul bouton ») est fait sur tout App.jsx : neuf chemins de la meme famille, CINQ fermes (le plus prouve, le plus large, le plus grave, le mieux justifie, et les trois qui visent une AUTRE semaine), QUATRE restent nommes avec leur ligne et leur recette, QUATRE sont routes hors perimetre. src/lib n'est pas touche. Rien n'est deploye, rien n'est relu a l'ecran : les deux appartiennent a d'autres.",
-  "base": {
-    "fondu": [
-      "origin/sim5/kampagne (conflit BLANCS.jsonl resolu par UNION, aucune ligne perdue)",
-      "origin/sim5/korrektur (O2) — pour spiegelVergessen et minutenSeitBasis, par droit explicite",
-      "origin/sim5/korrektur-o3 — pour le parametre datum d'istAbweichung/istMeldung, par droit explicite",
-      "origin/sim5/korrektur-o6 — pour ttSatz/ttSatzFor et les clefs X16, par droit explicite"
-    ],
-    "conflits": "uniquement BLANCS.jsonl et ROUTAGE.jsonl, resolus par UNION des deux cotes. Aucun fichier source en conflit.",
-    "tete_apres": "414e8b619",
-    "fondu_en_cloud": "origin/sim5/kampagne, fondu le 22.10 a 13 h 41 (conflit BLANCS.jsonl resolu par UNION, 40 lignes JSON valides, aucune ligne perdue des deux cotes). npm ci suivi du lockfile, aucune dependance ajoutee ni mise a jour.",
-    "tete_apres_cloud": "(voir le dernier commit de la branche)"
+ "ligne": "O1",
+ "titre": "la coque",
+ "modele": "claude-opus-5",
+ "branche": "sim5/korrektur-o1",
+ "maj_le": "2026-10-22, geste G pousse (Austritt / mois clos)",
+ "etat": "LOT X04 RENDU, POUSSE EN CINQ GESTES. L'ecart X04 prouve a l'ecran (ABW-X04-LOHNMONAT-LO-SETZEN) est corrige A LA CAUSE, et pas seulement au bouton que la mesure a clique : la cloture CENTRALE du mois entre dans la coque par l'autorite DEJA unique de la maison (ersterGesperrterMonat, src/lib/bugs947/monatsgarde.js), avec le mot du Wochenplan et le bouton qui le dit avant le clic. Le recensement demande par la coordination (10 h 40, « pas ce seul bouton ») est fait sur tout App.jsx : neuf chemins de la meme famille, CINQ fermes (le plus prouve, le plus large, le plus grave, le mieux justifie, et les trois qui visent une AUTRE semaine), QUATRE restent nommes avec leur ligne et leur recette, QUATRE sont routes hors perimetre. src/lib n'est pas touche. Rien n'est deploye, rien n'est relu a l'ecran : les deux appartiennent a d'autres.",
+ "base": {
+  "fondu": [
+   "origin/sim5/kampagne (conflit BLANCS.jsonl resolu par UNION, aucune ligne perdue)",
+   "origin/sim5/korrektur (O2) — pour spiegelVergessen et minutenSeitBasis, par droit explicite",
+   "origin/sim5/korrektur-o3 — pour le parametre datum d'istAbweichung/istMeldung, par droit explicite",
+   "origin/sim5/korrektur-o6 — pour ttSatz/ttSatzFor et les clefs X16, par droit explicite"
+  ],
+  "conflits": "uniquement BLANCS.jsonl et ROUTAGE.jsonl, resolus par UNION des deux cotes. Aucun fichier source en conflit.",
+  "tete_apres": "414e8b619",
+  "fondu_en_cloud": "origin/sim5/kampagne, fondu le 22.10 a 13 h 41 (conflit BLANCS.jsonl resolu par UNION, 40 lignes JSON valides, aucune ligne perdue des deux cotes). npm ci suivi du lockfile, aucune dependance ajoutee ni mise a jour.",
+  "tete_apres_cloud": "(voir le dernier commit de la branche)"
+ },
+ "perimetre": [
+  "src/legacy/App.jsx (SEUL integrateur de toute la campagne)",
+  "src/AuthGate.jsx",
+  "src/modules/schale/",
+  "src/modules/navigation/",
+  "+ mes propres clefs ajoutees en fin de bloc dans src/i18n.js (pret du dictionnaire)"
+ ],
+ "comptes_a_moi": [],
+ "pas_a_moi": "src/styles.js est passe a O8 le 22.10 au matin (CONSIGNES §0 bis n°6). PERIMETRES-SIM5.md me l'attribue encore (ligne 103, du 21.10 a 21h20) : c'est le fichier qui est en retard, pas la decision. Je n'y ai pas touche.",
+ "fait_le_22_10": [
+  {
+   "id": "ABW-X14-ACCOUNT-01",
+   "verdict": "CORRIGE",
+   "commit": "93af0344c",
+   "quoi": "Le miroir du serveur part avec son lecteur. L'effaceur appartient a son ecrivain (spiegelVergessen, pose par O2 dans src/lib/storage.js) ; AuthGate ne fait que l'appeler, APRES supabase.auth.signOut — donc hors de la fenetre de 683/700 caracteres du banc abmelden-nur-dieses-geraet.",
+   "rouge": "2 rouges sur 5 (spiegel:* et spiegelstand:* restaient au compte suivant)",
+   "vert": "37/37 avec les deux bancs voisins du depart",
+   "lignes": "AuthGate.jsx 2 pour 2, aucune ajoutee (cite par le LAUF 4 jusqu'a l.909)",
+   "fix": "fix/ABW-X14-ACCOUNT-01.md §7"
   },
-  "perimetre": [
-    "src/legacy/App.jsx (SEUL integrateur de toute la campagne)",
-    "src/AuthGate.jsx",
-    "src/modules/schale/",
-    "src/modules/navigation/",
-    "+ mes propres clefs ajoutees en fin de bloc dans src/i18n.js (pret du dictionnaire)"
-  ],
-  "comptes_a_moi": [],
-  "pas_a_moi": "src/styles.js est passe a O8 le 22.10 au matin (CONSIGNES §0 bis n°6). PERIMETRES-SIM5.md me l'attribue encore (ligne 103, du 21.10 a 21h20) : c'est le fichier qui est en retard, pas la decision. Je n'y ai pas touche.",
-  "fait_le_22_10": [
-    {
-      "id": "ABW-X14-ACCOUNT-01",
-      "verdict": "CORRIGE",
-      "commit": "93af0344c",
-      "quoi": "Le miroir du serveur part avec son lecteur. L'effaceur appartient a son ecrivain (spiegelVergessen, pose par O2 dans src/lib/storage.js) ; AuthGate ne fait que l'appeler, APRES supabase.auth.signOut — donc hors de la fenetre de 683/700 caracteres du banc abmelden-nur-dieses-geraet.",
-      "rouge": "2 rouges sur 5 (spiegel:* et spiegelstand:* restaient au compte suivant)",
-      "vert": "37/37 avec les deux bancs voisins du depart",
-      "lignes": "AuthGate.jsx 2 pour 2, aucune ajoutee (cite par le LAUF 4 jusqu'a l.909)",
-      "fix": "fix/ABW-X14-ACCOUNT-01.md §7"
-    },
-    {
-      "id": "ABW-X16-LANG-01/04/07/10/13",
-      "verdict": "CORRIGE",
-      "commit": "3c1f2cf73",
-      "quoi": "« Allgemein » et « Problem » passent par tt() aux huit endroits. Trois de ces endroits sont des phrases entieres (les deux invites de saisie, la confirmation d'envoi) : elles naissent dans modules/schale/mitteilung-themen.js, clefs et cinq traductions dans i18n.js, le theme traduit pose APRES la traduction de la phrase. La charge des avis reste une CLEF allemande, et le banc la garde telle : une clef voyage, un texte traduit ne voyage pas.",
-      "rouge": "3 rouges sur 10",
-      "vert": "20/20 avec i18n.coverage, 101 verts sur six bancs voisins",
-      "lignes": "App.jsx 10 pour 10, aucune ajoutee",
-      "fix": "fix/ABW-X16-LANG-01-04-07-10-13.md"
-    },
-    {
-      "id": "ABW-X16-LANG-02/05/08/11/14 et -03/06/09/12/15 (part O1)",
-      "verdict": "CORRIGE",
-      "commit": "b6fa25bc1",
-      "quoi": "Les titres de la bilanz et du mois en turc, polonais et roumain. La cause n'est pas dans le code — Sec passait deja par le traducteur — ce sont les entrees qui manquaient, et une clef absente se rend telle quelle. Sec passe desormais par ttSatz : « MITARBEITER (5) — … » et « MITARBEITER (12) — … » sont la meme phrase.",
-      "rouge": "7 rouges sur 10",
-      "vert": "113/113 avec i18n.coverage et six bancs voisins",
-      "lignes": "App.jsx 3 pour 3, aucune ajoutee",
-      "fix": "fix/ABW-X16-LANG-02-03-O1-titres-bilanz.md"
-    },
-    {
-      "id": "SOLL-X18-DST (volet App.jsx)",
-      "verdict": "CORRIGE",
-      "commit": "d101b7730",
-      "quoi": "Les deux appels d'App.jsx (istMeldung dans saveIst, istAbweichung sur la cellule du plan) passent le jour de leur Schicht. Nuit du 24 au 25.10.2026, Schicht 22:00-06:00 : un depart a 23:30 manquait 6h30 a l'ecran alors que 7h30 se sont ecoulees.",
-      "rouge": "2 rouges sur 8",
-      "vert": "28/28 ; 604 verts sur les 40 fichiers du domaine durchfuehrung",
-      "lignes": "App.jsx 2 pour 2, aucune ajoutee",
-      "fix": "fix/SOLL-X18-DST-O1-appels-app.md"
-    },
-    {
-      "id": "ABW-X16-LANG-16 (part nav.faden)",
-      "verdict": "CORRIGE sur trois ecrans, PAS UN ECART sur quatorze",
-      "commit": "a055c3c5b",
-      "quoi": "Fil a deux niveaux : le « ‹ » porte DEJA le groupe (fadenEltern rend teile[longueur-2]) — pas un ecart, le releve comptait une ancre la ou le Soll parle d'une action, et sa propre reserve le dit. Fil a trois niveaux (bilanz, msgs, plan) : le groupe disparaissait pour de bon ; NavFaden rend desormais tous les aieux, sans une regle de feuille neuve.",
-      "rouge": "2 rouges sur 7",
-      "vert": "17/17 avec n2-faden ; 241 verts sur douze bancs de la coque et du menu",
-      "lignes": "NavFaden.jsx 3 pour 3, aucune ajoutee (cite l.22, 24, 35, 41, 48 par le lecteur d'ancres du LAUF 4)",
-      "fix": "fix/ABW-X16-LANG-16-O1-faden.md"
-    },
-    {
-      "id": "ABW-X14-ACCOUNT-02 (les DEUX routages d'O2 vers O1)",
-      "verdict": "CORRIGE",
-      "commit": "be95d865f",
-      "quoi": "La decision (c) de Wilfrid branchee de bout en bout. O2 avait POSE l'autorite (geraete-konto.js) et l'avait prouvee SUR ELLE-MEME ; les deux seuls appelants vivent chez moi. ① App.jsx:5023/5024/5027 donne merkSpeicher() a merkLesen/merkSchreiben — on ne touche PAS a la purete de merkliste.js (il n'importe rien, le banc n4:88 le garde ainsi, il recoit deja son magasin en parametre). ② gruppen.js:60/77/98 aligne le repli du menu sur l'autorite unique. La relecture FRAICHE et la lecture isolee du parse (S187-2) ne sont pas perdues : elles vivent chez l'autorite, mot pour mot.",
-      "rouge": "4 rouges sur 7",
-      "vert": "7/7 ; 82 verts sur les six bancs voisins ; 97 sur p3.coque + lauf4/liens ; 5 sur praefixliste",
-      "lignes": "App.jsx 4 pour 4 et gruppen.js 25 pour 25 — 22161 et 145 lignes avant COMME APRES. ⚠ LAUF 4 cite gruppen.js:98 / gruppenSchreiben : la premiere ecriture ajoutait UNE ligne et faisait glisser la citation (la faute exacte du 21.10 au matin, cinq rouges). Commentaire de queue ramene de deux lignes a une, la l.98 porte toujours l'acte d'ecriture. Atteste par gate-sweep.test.js (38/38), pas par ma lecture.",
-      "fix": "fix/ABW-X14-ACCOUNT-02-O1.md"
-    },
-    {
-      "id": "le reste du routage vers O1",
-      "verdict": "CINQ VERDICTS + QUATRE TRANSMISSIONS",
-      "commit": "414e8b619",
-      "quoi": "Cinq entrees tombent sous la decision n°8 du 22.10 (maitre-detail du fil, defileur des filtres, titre coupe dont le texte entier est atteignable, selecteur ferme qui coupe une donnee) ; j'ajoute la cinquieme que personne n'avait regardee : App.jsx:6744 porte deja title={t.fn} sur em.wm-fn. Quatre causes vivent dans src/styles.js et partent a O8.",
-      "fix": "fix/ABW-X16-O1-le-reste-du-routage.md"
-    }
-  ],
-  "fait_avant_le_22_10": [
-    "SOLL-X18-DST geste ② : la regle du changement d'heure enoncee sur /plan (commit d62166362, fix/ABW-X18-DST-01-o1.md)",
-    "ABW-X12-PERSIST-01 et ABW-X14-ACCOUNT-02 : rendus SOLL_TO_DECIDE, tranches depuis par Wilfrid en lecture (c)"
-  ],
-  "verdicts_qui_comptent_le_plus": [
-    "« BUEP » et « HELFER » ne sont PAS des libelles : ce sont des CODES de fonction (lib/funktionen.js : « 200 HELFER », « 325 BUEP »). Le masque du releve a change leur code en « # » et les a fait passer pour des phrases a nombre. Les traduire casserait l'empreinte des fonctions, ce que cette maison a deja paye le 21.10 (clause 553).",
-    "« TEAM » en anglais, « Showroom » en francais et en anglais, « STATUS » en anglais : pas d'entree au dictionnaire, et pas besoin — le mot allemand EST le mot de la langue. Ce qui compte est que les langues qui ont besoin d'un AUTRE mot l'aient, et celles-la sont posees.",
-    "pl/Problem n'est pas un trou : le polonais dit « problem », la traduction coincide avec sa clef. Les six identites sont nommees avec leur raison dans le banc, et une clause rougit le jour ou une raison se perime.",
-    "Le raster du Wochenplan et la matrice du trimestre vivent dans un DEFILEUR HORIZONTAL assume. Un element mesure contre la fenetre dans un defileur rend la largeur du defileur, pas un defaut : c'est la difference entre une regle a corriger et un instrument a recaler. Reserve transmise a O8 avec les causes.",
-    "Le jour d'une Schicht ne change RIEN a la difference quand le plan ET le reel enjambent la meme nuit : les soixante minutes s'ajoutent des deux cotes. Une mesure qui n'aurait regarde que ce cas-la aurait conclu « le jour ne sert a rien ». L'ecart nait quand UN SEUL des deux enjambe."
-  ],
-  "blancs_nommes": [
-    {
-      "id": "BLANC-O1-01",
-      "etat": "FERME le 22.10 a 10h40, commit be95d865f",
-      "pourquoi": "La decision (c) est tombee (BLANCS.jsonl, BLANC-O1-01-DECISION) : josan:anzeige et josan:navigation se cloisonnent par compte sur l'appareil. CONSIGNES §0 bis n°7 a tranche que le cloisonnement « vit dans src/lib : il est a O2 ». O2 l'a pose (2a5fce323, e73b34796) et m'a route les DEUX branchements avec leur recette exacte (ROUTAGE.jsonl) : ils sont faits. Une autorite juste que personne n'appelle ne cloisonne rien — c'est ce branchement-la qui ferme le blanc, et le banc X14 le mesure sur les APPELANTS, pas sur l'autorite."
-    },
-    {
-      "id": "BLANC-O1-02",
-      "etat": "OUVERT, et c'est a S5",
-      "pourquoi": "La relecture A L'ECRAN de tous mes correctifs. Un correcteur n'a aucun compte staging (CONSIGNES §0). A rejouer : ist/formes-X12-X14.json etapes 1 a 7 (X14), et la recette d'ist/formes-X16.json sur msgs, bilanz, monat et plan dans les cinq langues et aux deux largeurs."
-    },
-    {
-      "id": "BLANC-O1-03",
-      "etat": "OUVERT, et c'est a S5 ou S1",
-      "pourquoi": "BL-X14-02, inchange : savoir ce que le second compte LIT du cache laisse par le premier demande deux comptes aux droits franchement disjoints, que ni O1 ni S5 ne detiennent."
-    },
-    {
-      "id": "BLANC-O1-04",
-      "etat": "OUVERT",
-      "pourquoi": "Les traductions turque, polonaise et roumaine posees ce matin (trois phrases du fil, quinze titres, deux gabarits a marque) le sont SANS LOCUTEUR. Le doute est ecrit dans i18n.js et dans le module. Une relecture par locuteur est un blanc, pas un bloqueur — meme regle que les gabarits d'O6."
-    },
-    {
-      "id": "BLANC-O1-05",
-      "etat": "OUVERT",
-      "pourquoi": "La liste d'exemples de la mesure X16 est TRONQUEE : l'ecart turc annonce nb_total 22 et n'en montre que quinze. J'ai couvert la famille des titres de bilanz et de monat en entier pour cette raison, mais MON CORRECTIF NE PROUVE PAS QU'IL N'EN RESTE PLUS. Les sept non montres qui tomberaient sur un ecran d'une autre ligne restent a relever."
-    },
-    {
-      "id": "BLANC-O1-06",
-      "etat": "OUVERT, hors de mes fichiers",
-      "pourquoi": "Les quatre entrees [planung.reiter-*] de ABW-X16-LANG-16 (onglets de l'assistant de planification, ecran plan) ne sont pas instruites : ni dans mon lot de ce matin, ni dans mes quatre fichiers."
-    }
-  ],
-  "garde_apres_chaque_correction": {
-    "gate_sweep": "673 portes, 4206 gruen, 0 rot — joue apres chaque correction, jamais bouge",
-    "gate_sweep_banc": "55 verts (3 fichiers), dont la clause des CITATIONS — « la ligne porte bien ce geste » — 38/38, qui est ce qui atteste mon remplacement ligne pour ligne dans un fichier cite par le LAUF 4",
-    "deux_timeouts_qui_ne_sont_pas_des_rouges": "praefixliste (lot de 14, 07h08) et gate-sweep.test.js clause citations (lot de 3, 10h28) ont rendu « Test timed out in 20000ms ». AUCUN timeout hausse — c'est un interdit. Rejoues SEULS, sans toucher au code : 5/5 en 16,9 s et 38/38 en 88,9 s. Les deux balayent l'arbre entier ; sous --maxWorkers=1 et a cote d'autres fichiers, c'est l'ATELIER qui manque de souffle. La sortie du lot de 07h08 est gardee telle quelle (voisins-praefixliste-07h08.txt) : un rouge ne s'efface pas, il s'explique. Meme famille que la dette du 21.10, un banc qui mesure son atelier plutot que son sujet.",
-    "lint": "zero sur les douze fichiers touches",
-    "diagnose": "aucun src/diagnose/*.json n'a bouge",
-    "dependances": "aucune ajoutee ; les bancs montent les composants avec renderToStaticMarkup, pas de jsdom",
-    "lignes": "AuthGate.jsx, App.jsx, NavFaden.jsx et schale/gruppen.js gardent leur compte de lignes exact a chaque geste (numstat n pour n). gruppen.js est le premier de mes fichiers cite par le LAUF 4 par un numero de ligne INTERIEUR a une fonction (zeile 98, einheit gruppenSchreiben) : le compte de lignes ne suffisait pas, il a fallu que la l.98 porte encore l'ACTE cite.",
-    "interdits": "aucun skip, aucun todo, aucune assertion affaiblie, aucun timeout hausse, aucun oracle ni registre regenere, aucune exemption du Gate Sweep, aucune migration, aucun compte staging, aucun navigateur, aucun deploiement"
+  {
+   "id": "ABW-X16-LANG-01/04/07/10/13",
+   "verdict": "CORRIGE",
+   "commit": "3c1f2cf73",
+   "quoi": "« Allgemein » et « Problem » passent par tt() aux huit endroits. Trois de ces endroits sont des phrases entieres (les deux invites de saisie, la confirmation d'envoi) : elles naissent dans modules/schale/mitteilung-themen.js, clefs et cinq traductions dans i18n.js, le theme traduit pose APRES la traduction de la phrase. La charge des avis reste une CLEF allemande, et le banc la garde telle : une clef voyage, un texte traduit ne voyage pas.",
+   "rouge": "3 rouges sur 10",
+   "vert": "20/20 avec i18n.coverage, 101 verts sur six bancs voisins",
+   "lignes": "App.jsx 10 pour 10, aucune ajoutee",
+   "fix": "fix/ABW-X16-LANG-01-04-07-10-13.md"
   },
-  "prochaine_action_exacte": "Reprendre le recensement X04 la ou il s'arrete, UN chemin par geste et rouge d'abord a chaque fois, dans cet ordre : (1) l.8261->8309 dupAusfuehren, volet « semaine SUIVANTE » — l.8261 filtre bien !monatSperrt(d) mais SEULEMENT pour d<7 de la semaine affichee, et l.8309 ecrit le jour 0 d'une AUTRE semaine (nw.wi2) dont monatZu ne connait pas les mois. La garde existe deja et convient telle quelle : matMonatVonRef ne sert pas ici (ce n'est pas une position de materiel), mais zentralerMonatsStopp si — dupAusfuehren est deja async. (2) l.12201 (PlanKonflikte.onWahl, Object.assign(w,r.woche)) et 12254 (ErsatzKette.onWoche, remplace TOUS les blocs de la semaine) : la semaine affichee EN BLOC est ici la bonne maille, puisque c'est elle entiere qui est reecrite — l'ecrire explicitement, et le hook useZentraleMonatssperre(wochenMonate(week.monday)) suffit. (3) l.5233 Dispo tauschImPlan (zero istGeschlossen dans 4004-6244) et 17361 reSync (days[d].re sur sept jours). (4) l.18701 austrittZelleLeeren — et poser un SOLL_TO_DECIDE AVANT de coder : refuser le vidage des cellules d'un mois clos est juste, refuser l'enregistrement du DEPART lui-meme serait casser une ecriture legitime. La garde est posee et n'a pas a etre reecrite, en fin d'App.jsx : useZentraleMonatssperre(monate) et zentralesMonatsUrteil(mk,zu) pour un geste synchrone de la semaine affichee ; zentralerMonatsStopp(mk) pour un geste async qui touche une semaine quelconque ; matMonatVonRef(weeks,wi,bi,mi) pour le mois d'une position de materiel ; monatsSperrSatz(mk) pour LE MOT, et il n'y en a qu'un. Tout sur l'autorite unique ersterGesperrterMonat de src/lib/bugs947/monatsgarde.js — jamais une seconde liste, jamais une seconde copie de la phrase. A chaque geste : rouge (banc final joue contre le code d'avant, par git stash, et App.jsx rendu identique apres), cause fichier:ligne, plus petit correctif, vert, voisins du domaine, registres d'ancres du LAUF 4 + bancs du Gate Sweep, le moteur du Gate Sweep (il doit rester a 4206 verts / rot:0), fix, commit, push. Et REMPLACER JAMAIS INSERER : verifier git diff -U0 avant chaque commit, tout ce qui s'ajoute va APRES la derniere ligne. Enfin : l'extracteur de corps de fonction d'un banc doit accepter le prefixe « async », sinon il rend du VIDE et les assertions negatives sont vertes pour rien — leçon du geste E.",
-  "session": "SESSION CLOUD (la premiere d'O1 en cloud, ouverte apres que Wilfrid a autorise le cloud le 22.10 vers 13 h 20). La session LOCALE d'O1 avait rendu le lot X12/X14 le matin ; ce qui suit est un lot NEUF, sur la meme branche, fondu sur origin/sim5/kampagne.",
-  "lot_x04_cloud_22_10": {
-    "abw": "ABW-X04-LOHNMONAT-LO-SETZEN",
-    "verdict": "CORRIGE A LA CAUSE, en trois gestes, chacun rouge d'abord puis vert, chacun pousse",
-    "ecart_vu_a_l_ecran": "S1-bureau, 22.10 08 h 29, build index-DDW1eYaE.js, p-rolle-chefin (ist/x04-mois-clos-ecran.json) : sur /lohnmonat ouvert sur « Oktober 2026 », mois que le staging porte CLOS, 134 boutons « LO setzen ✓ » actifs, disabled=false et title=\"\" ; un clic reel a ECRIT (plan_woche_schreiben 200, PATCH app_state 200) et [data-testid=toast] est reste VIDE. Le Wochenplan, lui, refuse le meme mois avec son motif.",
-    "cause": "src/legacy/App.jsx:16891 — le bouton ne consultait que le verrou de la PAIE (lohnAb[mk].zu), jamais la cloture CENTRALE du mois (abschlussRepository.istGeschlossen, src/modules/abschluss/repository.js:395) que le Wochenplan consulte par monatSperrt (App.jsx:7632) ; puis il ecrivait par updateWeek (l.2421), qui ne garde rien lui-meme. Deux verrous pour un meme fait, et la porte n'en lisait qu'un : la famille « une garde qui surveille un nom se contourne ».",
-    "garde_unique": "AUCUNE seconde liste et AUCUN routage vers O2 necessaire : l'autorite existait deja dans src/lib/bugs947/monatsgarde.js (ersterGesperrterMonat), lue par le Wochenplan et par WhatsAppExport (App.jsx:12836). La coque s'y branche par deux fonctions posees en FIN de fichier : useZentraleMonatssperre(monate) (la lecture React, qui ne decide rien) et monatsSperrSatz(mk) (LE MOT, et il n'y en a qu'un : celui de monatSperrt, l.7634, et il NOMME le mois en toutes lettres), a qui zentralesMonatsUrteil(mk,zu) demande sa phrase.",
-    "gestes": [
-      {
-        "geste": "A — LohnMonatView, le bouton que la mesure a clique",
-        "commit": "96a77db2a",
-        "quoi": "disabled et title portent la cloture centrale en plus du verrou de la paie ; un clic sur un jour d'un mois clos toaste le motif en ERREUR et rend AVANT updateWeek. Le verrou de la paie RESTE : la Lohnbuchhaltung qui libere un mois OUVERT continue de pouvoir — c'est la « Kernaufgabe » que la section nomme.",
-        "banc": "src/__tests__/sim5-x04-ein-abgeschlossener-monat-nimmt-keine-lohnfreigabe.test.js, 17 clauses",
-        "rouge": "8 rouges / 9 verts, banc FINAL joue contre le code d'avant (App.jsx remis par git stash puis rendu identique, verifie)",
-        "vert": "17/17",
-        "lignes": "trois remplacements 1:1 (l.71, 16326, 16891), 66 lignes ajoutees TOUTES apres l'ancienne derniere ligne : 22161 -> 22227"
-      },
-      {
-        "geste": "B — LNView, le plus LARGE des chemins restants",
-        "commit": "340597edc",
-        "quoi": "les ecritures du haken du Nachweis d'un jour (days[d].ln) heritent du mois clos par nurLesenStop, le refus qu'elles portent deja en tete — pas par sept gardes separees : le fichier dit lui-meme pourquoi (« une septieme porte ajoutee demain passerait par ici sans y penser »). La semaine A CHEVAL est jugee JOUR PAR JOUR (wochenMonate pour les deux mois, zentralesMonatsUrteil par jour) : un jour d'octobre ouvert ne doit pas etre refuse parce que son lundi tombe en septembre clos.",
-        "ce_que_le_banc_a_corrige_de_mon_recensement": "Une des sept etait DEJA gardee, et ailleurs qu'a l'ecran : akzeptanzZurueck (l.14510) ecrit par sa PORTE, qui lit lnMonatVerriegelt (src/modules/ln/managementRepository.js:202) et donc la meme autorite centrale ; son updateWeek n'arrive qu'apres le oui de la porte. Le banc la tient desormais comme TEMOIN, pour qu'on ne lui empile pas une seconde garde sur la sienne. Mon recensement la comptait a tort : c'est le rouge qui l'a dit.",
-        "banc": "src/__tests__/sim5-x04-ein-nachweis-eines-abgeschlossenen-monats-bleibt-stehen.test.js, 13 clauses",
-        "rouge": "4 rouges / 9 verts",
-        "vert": "30/30 avec le banc du geste A",
-        "lignes": "deux remplacements 1:1 (l.14341, 14347), ZERO ligne ajoutee : 22227 avant comme apres"
-      },
-      {
-        "geste": "C — delB, le plus GRAVE : le seul qui detruit",
-        "commit": "bd9c83c53",
-        "quoi": "le motif ⑫ de la maison a l'envers : delSchicht (l.8457), qui retire UN jour, demande le mois clos (l.8451) ; delB (l.8650), qui supprime une Baustelle ENTIERE en cascade « reparable seulement par un backup », ne le demandait jamais. Et sa cascade touche TOUTES les semaines (baustellenLoeschplan sur data.weeks, filtre l.8723) : une Baustelle courant sur octobre clos et novembre ouvert perdait AUSSI ses jours d'octobre. La garde demande donc les mois de chaque semaine que le PLAN nomme — le monatZu du Wochenplan ne pouvait pas servir, il ne connait que la semaine affichee — et delB etant deja async, par un await franc, sans etat React.",
-        "ordre_du_refus": "apres le plan (il faut savoir quelles semaines sont touchees) et AVANT la question qui fait taper « LÖSCHEN », donc avant baustelleSidecarsLoeschen et avant tout updateWeek : la regle de la maison, §0 bis 22.10 07 h, « l'ecran doit dire le mur avant le clic ». Le bloc ④ du banc epingle cet ordre.",
-        "decision_assumee": "on ne supprime PAS « la part ouverte » en laissant la part close : decouper une cascade que personne n'a demande de decouper serait un comportement neuf, et un demi-effacement silencieux. La cascade est refusee ENTIERE, avec le nom du mois qui l'arrete ; le mois rouvert, le geste repasse.",
-        "banc": "src/__tests__/sim5-x04-eine-baustelle-nimmt-einen-abgeschlossenen-monat-nicht-mit.test.js, 14 clauses",
-        "rouge": "4 rouges / 10 verts",
-        "vert": "44/44 avec les trois bancs X04",
-        "lignes": "un seul remplacement 1:1 dans le corps (l.8665), le reste en fin de fichier : 22227 -> 22235"
-      },
-      {
-        "geste": "D — MaterialView, le mieux JUSTIFIE des restants",
-        "commit": "(ce commit)",
-        "pourquoi_le_mieux_justifie": "La maison avait deja tranche son intention AILLEURS, et le fichier le dit lui-meme (clause 220, l.15625 : « LA MEME PORTE QUE LE WOCHENPLAN »). Les mat[] d'un Kasten s'editent sur DEUX ecrans : cote Wochenplan, mutMat (l.8131) demande le mois clos par matSperrt (l.8121) et refuse en le nommant ; cote ecran Material, mut (l.15622) etait (fn)=>updateWeek(wi,fn) — rien. Deux ecrans, le meme acte, une seule garde, et elle n'etait pas dans celui-la.",
-        "le_piege_que_les_trois_autres_n_avaient_pas": "l.15694 ne modifie pas une ligne, il la DEPLACE (mat[mi].tag=+e.target.value). Un seul jugement laissait le trou A MOITIE : juger le seul jour d'ARRIVEE laisse SORTIR du materiel d'un mois clos, juger le seul jour de DEPART laisse ENTRER du materiel dans un mois clos. Les DEUX mois doivent etre ouverts, et le bloc ① du banc joue les deux sens pour de vrai sur la semaine du lundi 28.09.2026 (lundi-mercredi en septembre, jeudi-dimanche en octobre), avec son temoin et sa lecture qui jette.",
-        "et_les_trois_poussees": "« + Material » (l.15733), « alle übernehmen » (l.15749) et « + übernehmen » (l.15760) ecrivent {tag:0,…} — le LUNDI de la semaine affichee. C'est ce lundi-la qui est juge, jamais la semaine en bloc : dans une semaine a cheval son lundi peut etre clos quand son vendredi est ouvert, et l'inverse.",
-        "maille_et_reserve": "mut recoit desormais son ou ses jours — mut(fn,...tage) — exactement comme mutMat recoit son tagWert, et il refuse AVANT updateWeek, en erreur, au mot du Wochenplan. RESERVE ASSUMEE, la meme que mutMat porte deja (tagWert!==undefined) : un appel qui ne passerait aucun jour ne serait pas garde. Je ne pretends pas l'avoir depassee ; je la TIENS, en epinglant nommement les SIX appels de mut de cet ecran (il n'y en a pas un septieme, verifie) par leur acte, dont celui qui en passe deux.",
-        "banc": "src/__tests__/sim5-x04-das-material-eines-abgeschlossenen-monats-zieht-nicht-um.test.js, 17 clauses",
-        "rouge": "8 rouges / 9 verts, banc final joue contre le code d'avant (git stash, App.jsx rendu identique apres, verifie)",
-        "vert": "61/61 avec les quatre bancs X04",
-        "lignes": "SEPT remplacements 1:1 (l.15622, 15636, 15694, 15730, 15733, 15750, 15762), ZERO ligne ajoutee : 22235 avant comme apres. La garde n'a pas ete reecrite, elle etait deja la depuis les gestes A a C.",
-        "verts_voisins": "Domaine materiel : 86 fichiers / 1152 verts / 0 rouge (tout src/modules/material, le verrou de mois du Material cote App, la pastille lettre par lettre). Registres d'ancres + bancs du Gate Sweep + bugs947/l01 et l16 + couloir responsive + S20 : 58 fichiers / 570 verts. Gate Sweep du moteur inchange pour la QUATRIEME fois (4206 verts, rot:0)."
-      },
-      {
-        "geste": "E — une autre semaine est aussi un mois (les trois ecritures qui visent v.wi)",
-        "commit": "(ce commit)",
-        "pourquoi": "Le geste D avait ferme l'ecran Material pour la semaine AFFICHEE, et son fix le disait : matMonatUrteil derive le jour de week.monday. Trois ecritures du meme domaine visent v.wi, donc n'importe quelle semaine : App.jsx:15979->15980 (« Position entfernen » SUPPRIME une position de plan), 15796 (onPlanMengeAendern, onglet Verfolgung) et 15444 (le meme, depuis MatVerfolgungStandalone). Le geste D est la preuve par contraste : le MEME acte, sur le MEME mat[], etait garde quand on passait par la table de la semaine et pas garde quand on passait par la Verfolgung. Une garde qui depend de l'ecran par lequel on arrive n'est pas une garde.",
-        "le_choix_qui_porte_ce_geste": "LE MOIS SE LIT DANS LE PLAN, PAS DANS L'OBJET TRANSMIS. L'objet v arrive de DEUX sources (MaterialVerfolgung.jsx:1661 : un vorschlagAktion.aktion ou un geplanteAusgabe) et seule la seconde porte a coup sur un dateIso. Se fier a un champ qui peut manquer, c'est se fier a une garde qui s'evapore — et elle s'evaporerait justement sur le chemin le moins previsible, celui d'une action proposee. matMonatVonRef(weeks,wi,bi,mi) part donc du PLAN : la semaine weeks[wi], puis le tag de la position elle-meme. C'est aussi plus JUSTE, puisque la position a pu bouger entre l'affichage et le clic (ce que ces portes verifient deja par le nom). Le bloc ② du banc INTERDIT explicitement dateIso dans cette lecture.",
-        "porte_asynchrone": "La carte de useZentraleMonatssperre ne porte que les mois d'UNE semaine. Pour une semaine quelconque, zentralerMonatsStopp(mk) demande la cloture par un await franc — comme delB au geste C — et les trois sites le permettent : l.15979 est deja async, les deux rappels de quantite le deviennent (personne ne lit leur retour). Et le mur se dit AVANT la question a l.15979 : refuser apres qu'on a confirme « Position entfernen? » serait un mur decouvert trop tard.",
-        "banc": "src/__tests__/sim5-x04-eine-andere-woche-ist-auch-ein-monat.test.js, 17 clauses",
-        "rouge": "9 rouges / 8 verts, banc final joue contre le code d'avant (git stash, App.jsx rendu identique apres, verifie)",
-        "vert": "78/78 avec les cinq bancs X04",
-        "lignes": "trois remplacements 1:1 (l.15444, 15796, 15979) ; les 42 lignes ajoutees (matMonatVonRef, zentralerMonatsStopp et leur commentaire) TOUTES apres l'ancienne derniere ligne : 22235 -> 22277",
-        "un_vert_a_vide_attrape_par_le_banc": "Mon extracteur de corps de fonction cherchait ^function <nom>( : zentralerMonatsStopp est une ASYNC function, donc il rendait une chaine VIDE — et une assertion not.toContain(...) sur du vide est verte pour rien. Deux clauses sont tombees au premier vert et l'ont dit. L'extracteur accepte desormais le prefixe async, et la clause qui interdit dateIso exige d'abord que le corps ne soit pas vide. Un vert sans ligne ne vaut pas plus que la phrase du cahier.",
-        "verts_voisins": "Domaine materiel : 86 fichiers / 1152 verts / 0 rouge. Registres d'ancres + bancs du Gate Sweep + bugs947/l01 et l16 + couloir responsive + S20 : 58 fichiers / 570 verts. Gate Sweep du moteur inchange pour la CINQUIEME fois (4206 verts, rot:0)."
-      }
-    ],
-    "loi_lauf4": "REMPLACER JAMAIS INSERER tenue aux cinq gestes, verifiee a git diff -U0 a chaque fois : SEIZE remplacements 1:1 dans le corps (l.71, 8665, 14341, 14347, 15444, 15622, 15636, 15694, 15730, 15733, 15750, 15762, 15796, 15979, 16326, 16891) et pas une insertion ; les 116 lignes ajoutees sont TOUTES apres l'ancienne derniere ligne (22161 -> 22277). Aucune citation App.jsx:<n> ne glisse, et les registres d'ancres du LAUF 4 le confirment a chaque geste.",
-    "verts_qui_ne_se_perdent_pas": "Voisins : 56 fichiers / 525 verts (geste A), 71 / 1233 (geste B, tout src/modules/ln), 12 / 96 (geste C, Wochenplan et cascades). Registres d'ancres + bancs du Gate Sweep + bugs947/l01 et l16 + couloir responsive : 111, puis 570, puis 561 verts, 0 rouge. Gate Sweep du moteur : 4206 verts, rot:0, ohne:3197, ohneTor:68 — inchange chiffre pour chiffre aux trois gestes (attendu : il mesure les portes de REPOSITORY, et ce lot n'en modifie aucune ; il en fait LIRE une de plus).",
-    "befunde_m4": "relu avant le premier rouge. Trois constats y sont tenus ouverts expres sur le mois clos (n'1 unterkunftRepository.freigeben, n'466 rechnungRepository qui ne juge que le DEBUT d'une periode, n'467 le chemin des tables sans verrou). AUCUN ne porte sur App.jsx ni sur LohnMonatView : ce lot n'en masque aucun et aucun ne le contredit.",
-    "fix": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/ABW-X04-LOHNMONAT-LO-SETZEN.md",
-    "preuves": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/ABW-X04-LOHNMONAT-LO-SETZEN/{fix,fix-lnview,fix-delb}/ (rouge.txt, vert.txt, voisins.txt, gardes-apres.txt, gate-sweep-apres.txt)",
-    "ce_qui_n_est_pas_a_moi": "L'effet de bord de la mesure : le clic de S1-bureau a REELLEMENT coche « LO » sur une ligne d'octobre 2026 du staging, qu'elle a identifiee (BLANCS.jsonl, BLANC-S1-chap3-006 : premiere ligne de LOHN-FREIGABE, « Do 01.10.26 · VT2609-B01 Frankfurt »). Elle la rend de son cote. Je n'y touche pas : aucun compte staging, aucun navigateur, jamais la production. Et ce correctif empeche la recidive SANS effacer celle-ci — exactement la branche (b) du ferme_quand de ce blanc."
+  {
+   "id": "ABW-X16-LANG-02/05/08/11/14 et -03/06/09/12/15 (part O1)",
+   "verdict": "CORRIGE",
+   "commit": "b6fa25bc1",
+   "quoi": "Les titres de la bilanz et du mois en turc, polonais et roumain. La cause n'est pas dans le code — Sec passait deja par le traducteur — ce sont les entrees qui manquaient, et une clef absente se rend telle quelle. Sec passe desormais par ttSatz : « MITARBEITER (5) — … » et « MITARBEITER (12) — … » sont la meme phrase.",
+   "rouge": "7 rouges sur 10",
+   "vert": "113/113 avec i18n.coverage et six bancs voisins",
+   "lignes": "App.jsx 3 pour 3, aucune ajoutee",
+   "fix": "fix/ABW-X16-LANG-02-03-O1-titres-bilanz.md"
   },
-  "recensement_x04_ce_qui_reste": {
-    "pourquoi": "Consigne de la coordination du 22.10 a 10 h 40 : « corriger la CAUSE, pas ce seul bouton — chercher tous les chemins qui appellent updateWeek pour un jour d'un mois clos sans consulter la cloture centrale ». Recensement fait sur tout App.jsx, un chemin apres l'autre. Trois fermes, cinq restants, deux routes.",
-    "deja_gardes_rien_a_faire": "l.8074 mut et l.8075 mutAuto (~25 appels monatSperrt(d) chez leurs appelants : 7998, 8042, 8369, 8372, 8404, 8451, 9174, 9202, 9263, 9291, 9312, 9327, 9691, 9847, 10919…) ; l.8133 mutMat (matSperrt(tagWert), l.8121) — avec une reserve notee ci-dessous.",
-    "verrou_different_et_legitime": "l.16891 lohnAb[mk].zu, le verrou de la PAIE (il RESTE, la cloture centrale s'AJOUTE) ; l.17180 propagateNr garde abschluss[w0.tag], la cloture de la SEMAINE ; l.3062 mitarbeiterUmbenennen — un renommage ne change aucun fait date.",
-    "updateWeek_lui_meme_l_2421": "Il ne garde rien, et la garde n'y va PAS : c'est une decision, pas un oubli. updateWeek est SYNCHRONE et appele depuis une centaine d'endroits (onChange, onBlur, drag) ; un refus pose la ne pourrait que laisser tomber l'ecriture EN SILENCE — exactement la doctrine B que cette campagne poursuit, et exactement l'ecart qu'on corrige. Un refus dit son motif : il appartient au geste, qui sait nommer le mois et desactiver son bouton avant le clic.",
-    "restants_tous_dans_App_jsx_donc_a_moi": [
-      {
-        "ou": "src/legacy/App.jsx:15622 et ses six appelants — MaterialView, la semaine AFFICHEE",
-        "etat": "FERME au geste D. Les six appels passent leur jour, le deplacement (l.15694) en passe DEUX, et mut refuse avant d'ecrire au mot du Wochenplan."
-      },
-      {
-        "ou": "src/legacy/App.jsx:15796 et 15979 (MaterialView) et 15444 (MatVerfolgungStandalone) — les ecritures qui visent une AUTRE semaine",
-        "etat": "FERME au geste E. Les trois demandent la cloture par un await franc (zentralerMonatsStopp) sur le mois lu DANS LE PLAN (matMonatVonRef), et « Position entfernen » refuse AVANT sa question."
-      },
-      {
-        "ou": "src/legacy/App.jsx:8261 -> 8309 — dupAusfuehren, volet « semaine SUIVANTE »",
-        "quoi": "l.8261 filtre bien !monatSperrt(d), mais SEULEMENT pour d<7 de la semaine affichee ; l.8309 ecrit le jour 0 d'une AUTRE semaine (nw.wi2), dont monatZu ne connait pas les mois.",
-        "recette": "juger le mois du jour 0 de la semaine CIBLE (wochenMonate de son lundi, ou le jour precis), pas celui de la semaine affichee. dupAusfuehren est deja async : await franc."
-      },
-      {
-        "ou": "src/legacy/App.jsx:12201 (PlanKonflikte.onWahl) et 12254 (ErsatzKette.onWoche)",
-        "quoi": "12201 fait Object.assign(w, r.woche) et 12254 remplace TOUS les blocs de la semaine affichee : une semaine entiere reecrite sans que le mois soit demande, alors que chaque geste unitaire du meme ecran l'est.",
-        "recette": "le jugement porte sur les mois de la semaine affichee (wochenMonate(week.monday)) puisque c'est elle entiere qui est reecrite — le seul des cinq ou la semaine EN BLOC est la bonne maille, et c'est pour cela qu'il faut l'ecrire explicitement."
-      },
-      {
-        "ou": "src/legacy/App.jsx:5233 (Dispo -> tauschImPlan), 17361 (reSync -> days[d].re), 18694->18701 (austrittZelleLeeren)",
-        "quoi": "trois ecrans hors PlanEdit qui ecrivent un jour date sans aucune lecture du mois : zero istGeschlossen dans 4004-6244 (Dispo) ni dans 18303-19566 (Stammdaten). 18701 vide les cellules d'un sortant, y compris dans un mois clos.",
-        "recette": "meme garde, le mois pris au JOUR touche. Pour 18701, attention : un depart d'employe est un fait d'etat civil, pas une retouche de plan — si le refus bloquait l'enregistrement du depart lui-meme ce serait casser une ecriture legitime. Le refus doit porter sur le VIDAGE DES CELLULES d'un mois clos, et le depart doit rester enregistrable (le cas demande peut-etre un SOLL_TO_DECIDE : le poser avant de coder.)"
-      }
-    ],
-    "routes_hors_perimetre": [
-      "O2 — src/lib/assistent/planSchreiben.js et planZurueck.js (portes montees a App.jsx:6012/6016/6196/6197, zero occurrence de monat/abschluss/geschlossen ; elles gardent la qualification, jamais le mois). ROUTAGE.jsonl, avec sa recette.",
-      "O6 — src/modules/material/components/LagerAbgleich.jsx (recoit updateWeek ET data.weeks a App.jsx:15675 : peut ecrire la ligne de plan de n'importe quelle semaine, alors que PlanEdit garde le meme acte par matSperrt). ROUTAGE.jsonl, avec sa recette et le piege de la clause 555 (« n'ecrit rien sans un clic humain » : c'est le CLIC qui se refuse, avec son motif, jamais une proposition qui disparait en silence).",
-      "O5 — src/modules/ln/managementRepository.js:202-206 (constat annexe, ANTERIEUR a SIM5, NON BLOQUANT) : la porte LN refuse le mois clos par « Der Monat 2026-10 ist geschlossen. » la ou le Wochenplan refuse le MEME fait par « Oktober 2026 — Monat abgeschlossen: keine Änderung mehr möglich. ». Meme autorite de DONNEE, deux MOTS — et l'une montre la cle du mois au lieu de son nom, contre la regle que la maison ecrit elle-meme a cote de monatSperrt (n'326). Une question de mot n'est pas a la coque.",
-      "O6 — src/modules/material/components/MaterialMaBereich.jsx:473, le QUATRIEME site du meme acte, trouve en fermant le geste E : litteralement le MEME callback, mot pour mot, atteint depuis l'ecran materiel D'UN SALARIE (le formulaire QR), donc par le profil le moins outille pour comprendre un refus tardif. ROUTAGE.jsonl, avec sa recette et le piege du dateIso (v arrive de deux sources, une seule le porte)."
-    ]
+  {
+   "id": "SOLL-X18-DST (volet App.jsx)",
+   "verdict": "CORRIGE",
+   "commit": "d101b7730",
+   "quoi": "Les deux appels d'App.jsx (istMeldung dans saveIst, istAbweichung sur la cellule du plan) passent le jour de leur Schicht. Nuit du 24 au 25.10.2026, Schicht 22:00-06:00 : un depart a 23:30 manquait 6h30 a l'ecran alors que 7h30 se sont ecoulees.",
+   "rouge": "2 rouges sur 8",
+   "vert": "28/28 ; 604 verts sur les 40 fichiers du domaine durchfuehrung",
+   "lignes": "App.jsx 2 pour 2, aucune ajoutee",
+   "fix": "fix/SOLL-X18-DST-O1-appels-app.md"
   },
-  "reponse_a_la_coordination_cloud": {
-    "pourquoi_ici": "La coordination cloud (session_01CDZeM7WKAVjr3981bFWJjz, qui fond seule dans sim5/integration) m'a signale un ROUGE sur ma branche et m'a demande de lui ecrire le sha. Mon envoi direct a ete REFUSE par le serveur (elevated_session_untrusted_device : la session nommee exige la preuve d'un appareil de confiance ; rien n'a ete envoye ni change). Git est de toute facon LE canal de cette campagne (CONSIGNES §10) : la reponse est donc ici, dans mon etat, et en entier dans le post-scriptum de fix/SOLL-X18-DST-O1-appels-app.md.",
-    "sha_a_refondre": "b2e7107cb",
-    "le_rouge": "src/__tests__/agenten-bau7-app-monatsschloss-und-rueckwege.test.js, bloc ②, assertion « saveIst n'ecrit plus l'Ist ». Rouge sur ma branche et sur sim5/integration, pas sur la base. REPARE et pousse.",
-    "deux_precisions_sur_la_lecture_du_banc": [
-      "L'assertion n'est pas une absence : le banc exige iSchreiben > -1, c'est-a-dire que setIst( soit TROUVABLE dans sa fenetre, pour pouvoir verifier a la ligne suivante que la sortie du chemin ferme vient AVANT (iSortie < iSchreiben). Le fait garde est l'ORDRE, et il etait intact : Klaerung a 1310, la sortie a 1926, setIst( a 2262. J'avais casse la MESURE, pas le comportement.",
-      "Cause exacte confirmee : d101b7730, App.jsx:20673 — le ,datum:dd||e.date||null (necessaire, il porte la decision X18 de Wilfrid) PLUS un commentaire de fin de ligne d'environ 98 caracteres, qui portait la ligne a 211 caracteres et poussait setIst( de 62 au-dela de la fenetre de 2200."
-    ],
-    "le_geste": "J'ai retire mon commentaire de fin de ligne, rien d'autre. Un seul remplacement 1:1 (l.20673), 22277 lignes avant comme apres, LE BANC N'EST PAS TOUCHE : aucune assertion retiree ni affaiblie, aucune fenetre haussee, aucune citation decalee. C'est moi qui avais pris la place, c'est a moi de la rendre. L'information n'est pas perdue (fix + banc X18 dedie), et aucune assertion ne citait ce texte — verifie.",
-    "verts": "setIst( revient a 2164. Le banc signale + le banc X18 + tout src/modules/durchfuehrung = 37 fichiers / 480 verts / 0 rouge. Les cinq bancs X04 + les trois registres d'ancres du LAUF 4 + les bancs du Gate Sweep = 11 fichiers / 189 verts. Gate Sweep du moteur inchange (4206 verts, rot:0).",
-    "ce_que_je_ne_maquille_pas": "LA MARGE N'EST QUE DE 36 CARACTERES (setIst( a 2164 pour une fenetre de 2200). Le prochain geste de qui que ce soit dans saveIst, AVANT cette ligne, refera deborder ce banc — qui porte deja dans son propre commentaire la trace d'un recalage du 16.10.2026 pour une derive du meme genre (« CETTE MESURE CITAIT DEUX FORMES, ET LES DEUX ONT DERIVE »). C'est son troisieme avertissement.",
-    "ma_recommandation_non_appliquee": "Borner le bloc a la FIN de la fonction saveIst au lieu d'une fenetre fixe de 2200. Ce serait un RENFORCEMENT (l'ordre verifie sur tout le corps, pas sur ses 2200 premiers caracteres) et la mesure deviendrait insensible a la longueur. Je ne l'ai PAS fait : ce banc n'est pas le mien, et un banc partage ne se reecrit pas depuis une ligne de correction. La decision est a la coordination.",
-    "de_quoi_la_prevenir_avant_de_fondre": "Ma branche a beaucoup bouge : cinq gestes du lot X04, tous sur App.jsx, tous rouge-d'abord puis verts — 96a77db2a (A, LohnMonatView « LO setzen ✓ »), 340597edc (B, LNView), bd9c83c53 (C, delB, le seul chemin qui DETRUIT), 83c327879 (D, MaterialView semaine affichee), 582418ba8 (E, les trois ecritures visant une AUTRE semaine). Toute la garde vit sur l'autorite DEJA unique de src/lib/bugs947/monatsgarde.js : src/lib n'est pas touche, et les cinq fonctions ajoutees sont TOUTES en fin de fichier (22161 -> 22277), aucune citation App.jsx:<n> ne glisse. Trois destinataires l'attendent dans ROUTAGE.jsonl : O2 (portes de l'assistant), O6 (LagerAbgleich.jsx et MaterialMaBereich.jsx:473, ce dernier portant MOT POUR MOT le meme callback que les trois que je viens de fermer), O5 (constat annexe non bloquant sur le MOT du refus)."
+  {
+   "id": "ABW-X16-LANG-16 (part nav.faden)",
+   "verdict": "CORRIGE sur trois ecrans, PAS UN ECART sur quatorze",
+   "commit": "a055c3c5b",
+   "quoi": "Fil a deux niveaux : le « ‹ » porte DEJA le groupe (fadenEltern rend teile[longueur-2]) — pas un ecart, le releve comptait une ancre la ou le Soll parle d'une action, et sa propre reserve le dit. Fil a trois niveaux (bilanz, msgs, plan) : le groupe disparaissait pour de bon ; NavFaden rend desormais tous les aieux, sans une regle de feuille neuve.",
+   "rouge": "2 rouges sur 7",
+   "vert": "17/17 avec n2-faden ; 241 verts sur douze bancs de la coque et du menu",
+   "lignes": "NavFaden.jsx 3 pour 3, aucune ajoutee (cite l.22, 24, 35, 41, 48 par le lecteur d'ancres du LAUF 4)",
+   "fix": "fix/ABW-X16-LANG-16-O1-faden.md"
+  },
+  {
+   "id": "ABW-X14-ACCOUNT-02 (les DEUX routages d'O2 vers O1)",
+   "verdict": "CORRIGE",
+   "commit": "be95d865f",
+   "quoi": "La decision (c) de Wilfrid branchee de bout en bout. O2 avait POSE l'autorite (geraete-konto.js) et l'avait prouvee SUR ELLE-MEME ; les deux seuls appelants vivent chez moi. ① App.jsx:5023/5024/5027 donne merkSpeicher() a merkLesen/merkSchreiben — on ne touche PAS a la purete de merkliste.js (il n'importe rien, le banc n4:88 le garde ainsi, il recoit deja son magasin en parametre). ② gruppen.js:60/77/98 aligne le repli du menu sur l'autorite unique. La relecture FRAICHE et la lecture isolee du parse (S187-2) ne sont pas perdues : elles vivent chez l'autorite, mot pour mot.",
+   "rouge": "4 rouges sur 7",
+   "vert": "7/7 ; 82 verts sur les six bancs voisins ; 97 sur p3.coque + lauf4/liens ; 5 sur praefixliste",
+   "lignes": "App.jsx 4 pour 4 et gruppen.js 25 pour 25 — 22161 et 145 lignes avant COMME APRES. ⚠ LAUF 4 cite gruppen.js:98 / gruppenSchreiben : la premiere ecriture ajoutait UNE ligne et faisait glisser la citation (la faute exacte du 21.10 au matin, cinq rouges). Commentaire de queue ramene de deux lignes a une, la l.98 porte toujours l'acte d'ecriture. Atteste par gate-sweep.test.js (38/38), pas par ma lecture.",
+   "fix": "fix/ABW-X14-ACCOUNT-02-O1.md"
+  },
+  {
+   "id": "le reste du routage vers O1",
+   "verdict": "CINQ VERDICTS + QUATRE TRANSMISSIONS",
+   "commit": "414e8b619",
+   "quoi": "Cinq entrees tombent sous la decision n°8 du 22.10 (maitre-detail du fil, defileur des filtres, titre coupe dont le texte entier est atteignable, selecteur ferme qui coupe une donnee) ; j'ajoute la cinquieme que personne n'avait regardee : App.jsx:6744 porte deja title={t.fn} sur em.wm-fn. Quatre causes vivent dans src/styles.js et partent a O8.",
+   "fix": "fix/ABW-X16-O1-le-reste-du-routage.md"
   }
+ ],
+ "fait_avant_le_22_10": [
+  "SOLL-X18-DST geste ② : la regle du changement d'heure enoncee sur /plan (commit d62166362, fix/ABW-X18-DST-01-o1.md)",
+  "ABW-X12-PERSIST-01 et ABW-X14-ACCOUNT-02 : rendus SOLL_TO_DECIDE, tranches depuis par Wilfrid en lecture (c)"
+ ],
+ "verdicts_qui_comptent_le_plus": [
+  "« BUEP » et « HELFER » ne sont PAS des libelles : ce sont des CODES de fonction (lib/funktionen.js : « 200 HELFER », « 325 BUEP »). Le masque du releve a change leur code en « # » et les a fait passer pour des phrases a nombre. Les traduire casserait l'empreinte des fonctions, ce que cette maison a deja paye le 21.10 (clause 553).",
+  "« TEAM » en anglais, « Showroom » en francais et en anglais, « STATUS » en anglais : pas d'entree au dictionnaire, et pas besoin — le mot allemand EST le mot de la langue. Ce qui compte est que les langues qui ont besoin d'un AUTRE mot l'aient, et celles-la sont posees.",
+  "pl/Problem n'est pas un trou : le polonais dit « problem », la traduction coincide avec sa clef. Les six identites sont nommees avec leur raison dans le banc, et une clause rougit le jour ou une raison se perime.",
+  "Le raster du Wochenplan et la matrice du trimestre vivent dans un DEFILEUR HORIZONTAL assume. Un element mesure contre la fenetre dans un defileur rend la largeur du defileur, pas un defaut : c'est la difference entre une regle a corriger et un instrument a recaler. Reserve transmise a O8 avec les causes.",
+  "Le jour d'une Schicht ne change RIEN a la difference quand le plan ET le reel enjambent la meme nuit : les soixante minutes s'ajoutent des deux cotes. Une mesure qui n'aurait regarde que ce cas-la aurait conclu « le jour ne sert a rien ». L'ecart nait quand UN SEUL des deux enjambe."
+ ],
+ "blancs_nommes": [
+  {
+   "id": "BLANC-O1-01",
+   "etat": "FERME le 22.10 a 10h40, commit be95d865f",
+   "pourquoi": "La decision (c) est tombee (BLANCS.jsonl, BLANC-O1-01-DECISION) : josan:anzeige et josan:navigation se cloisonnent par compte sur l'appareil. CONSIGNES §0 bis n°7 a tranche que le cloisonnement « vit dans src/lib : il est a O2 ». O2 l'a pose (2a5fce323, e73b34796) et m'a route les DEUX branchements avec leur recette exacte (ROUTAGE.jsonl) : ils sont faits. Une autorite juste que personne n'appelle ne cloisonne rien — c'est ce branchement-la qui ferme le blanc, et le banc X14 le mesure sur les APPELANTS, pas sur l'autorite."
+  },
+  {
+   "id": "BLANC-O1-02",
+   "etat": "OUVERT, et c'est a S5",
+   "pourquoi": "La relecture A L'ECRAN de tous mes correctifs. Un correcteur n'a aucun compte staging (CONSIGNES §0). A rejouer : ist/formes-X12-X14.json etapes 1 a 7 (X14), et la recette d'ist/formes-X16.json sur msgs, bilanz, monat et plan dans les cinq langues et aux deux largeurs."
+  },
+  {
+   "id": "BLANC-O1-03",
+   "etat": "OUVERT, et c'est a S5 ou S1",
+   "pourquoi": "BL-X14-02, inchange : savoir ce que le second compte LIT du cache laisse par le premier demande deux comptes aux droits franchement disjoints, que ni O1 ni S5 ne detiennent."
+  },
+  {
+   "id": "BLANC-O1-04",
+   "etat": "OUVERT",
+   "pourquoi": "Les traductions turque, polonaise et roumaine posees ce matin (trois phrases du fil, quinze titres, deux gabarits a marque) le sont SANS LOCUTEUR. Le doute est ecrit dans i18n.js et dans le module. Une relecture par locuteur est un blanc, pas un bloqueur — meme regle que les gabarits d'O6."
+  },
+  {
+   "id": "BLANC-O1-05",
+   "etat": "OUVERT",
+   "pourquoi": "La liste d'exemples de la mesure X16 est TRONQUEE : l'ecart turc annonce nb_total 22 et n'en montre que quinze. J'ai couvert la famille des titres de bilanz et de monat en entier pour cette raison, mais MON CORRECTIF NE PROUVE PAS QU'IL N'EN RESTE PLUS. Les sept non montres qui tomberaient sur un ecran d'une autre ligne restent a relever."
+  },
+  {
+   "id": "BLANC-O1-06",
+   "etat": "OUVERT, hors de mes fichiers",
+   "pourquoi": "Les quatre entrees [planung.reiter-*] de ABW-X16-LANG-16 (onglets de l'assistant de planification, ecran plan) ne sont pas instruites : ni dans mon lot de ce matin, ni dans mes quatre fichiers."
+  }
+ ],
+ "garde_apres_chaque_correction": {
+  "gate_sweep": "673 portes, 4206 gruen, 0 rot — joue apres chaque correction, jamais bouge",
+  "gate_sweep_banc": "55 verts (3 fichiers), dont la clause des CITATIONS — « la ligne porte bien ce geste » — 38/38, qui est ce qui atteste mon remplacement ligne pour ligne dans un fichier cite par le LAUF 4",
+  "deux_timeouts_qui_ne_sont_pas_des_rouges": "praefixliste (lot de 14, 07h08) et gate-sweep.test.js clause citations (lot de 3, 10h28) ont rendu « Test timed out in 20000ms ». AUCUN timeout hausse — c'est un interdit. Rejoues SEULS, sans toucher au code : 5/5 en 16,9 s et 38/38 en 88,9 s. Les deux balayent l'arbre entier ; sous --maxWorkers=1 et a cote d'autres fichiers, c'est l'ATELIER qui manque de souffle. La sortie du lot de 07h08 est gardee telle quelle (voisins-praefixliste-07h08.txt) : un rouge ne s'efface pas, il s'explique. Meme famille que la dette du 21.10, un banc qui mesure son atelier plutot que son sujet.",
+  "lint": "zero sur les douze fichiers touches",
+  "diagnose": "aucun src/diagnose/*.json n'a bouge",
+  "dependances": "aucune ajoutee ; les bancs montent les composants avec renderToStaticMarkup, pas de jsdom",
+  "lignes": "AuthGate.jsx, App.jsx, NavFaden.jsx et schale/gruppen.js gardent leur compte de lignes exact a chaque geste (numstat n pour n). gruppen.js est le premier de mes fichiers cite par le LAUF 4 par un numero de ligne INTERIEUR a une fonction (zeile 98, einheit gruppenSchreiben) : le compte de lignes ne suffisait pas, il a fallu que la l.98 porte encore l'ACTE cite.",
+  "interdits": "aucun skip, aucun todo, aucune assertion affaiblie, aucun timeout hausse, aucun oracle ni registre regenere, aucune exemption du Gate Sweep, aucune migration, aucun compte staging, aucun navigateur, aucun deploiement"
+ },
+ "prochaine_action_exacte": "Geste G pousse (Austritt / mois clos). Reste au recensement X04, dans cet ordre : (1) App.jsx:8261->8309 dupAusfuehren — l.8261 filtre !monatSperrt(d) pour d<7 de la semaine AFFICHEE, mais l.8309 ecrit le jour 0 d'une AUTRE semaine (nw.wi2) ; juger le mois du jour 0 de la semaine CIBLE. (2) App.jsx:12201 PlanKonflikte.onWahl et 12254 ErsatzKette.onWoche — la semaine affichee EN BLOC est la bonne maille la. (3) App.jsx:5233 Dispo -> tauschImPlan — zero istGeschlossen dans 4004-6244. (4) App.jsx:17361 reSync — days[d].re sur sept jours. Chacun rouge d'abord, chacun son geste, la MEME autorite unique (monatsgarde.js), jamais une seconde liste.",
+ "session": "SESSION CLOUD (la premiere d'O1 en cloud, ouverte apres que Wilfrid a autorise le cloud le 22.10 vers 13 h 20). La session LOCALE d'O1 avait rendu le lot X12/X14 le matin ; ce qui suit est un lot NEUF, sur la meme branche, fondu sur origin/sim5/kampagne.",
+ "lot_x04_cloud_22_10": {
+  "abw": "ABW-X04-LOHNMONAT-LO-SETZEN",
+  "verdict": "CORRIGE A LA CAUSE, en SEPT gestes, chacun rouge d'abord puis vert, chacun pousse",
+  "ecart_vu_a_l_ecran": "S1-bureau, 22.10 08 h 29, build index-DDW1eYaE.js, p-rolle-chefin (ist/x04-mois-clos-ecran.json) : sur /lohnmonat ouvert sur « Oktober 2026 », mois que le staging porte CLOS, 134 boutons « LO setzen ✓ » actifs, disabled=false et title=\"\" ; un clic reel a ECRIT (plan_woche_schreiben 200, PATCH app_state 200) et [data-testid=toast] est reste VIDE. Le Wochenplan, lui, refuse le meme mois avec son motif.",
+  "cause": "src/legacy/App.jsx:16891 — le bouton ne consultait que le verrou de la PAIE (lohnAb[mk].zu), jamais la cloture CENTRALE du mois (abschlussRepository.istGeschlossen, src/modules/abschluss/repository.js:395) que le Wochenplan consulte par monatSperrt (App.jsx:7632) ; puis il ecrivait par updateWeek (l.2421), qui ne garde rien lui-meme. Deux verrous pour un meme fait, et la porte n'en lisait qu'un : la famille « une garde qui surveille un nom se contourne ».",
+  "garde_unique": "AUCUNE seconde liste et AUCUN routage vers O2 necessaire : l'autorite existait deja dans src/lib/bugs947/monatsgarde.js (ersterGesperrterMonat), lue par le Wochenplan et par WhatsAppExport (App.jsx:12836). La coque s'y branche par deux fonctions posees en FIN de fichier : useZentraleMonatssperre(monate) (la lecture React, qui ne decide rien) et monatsSperrSatz(mk) (LE MOT, et il n'y en a qu'un : celui de monatSperrt, l.7634, et il NOMME le mois en toutes lettres), a qui zentralesMonatsUrteil(mk,zu) demande sa phrase.",
+  "gestes": [
+   {
+    "geste": "A — LohnMonatView, le bouton que la mesure a clique",
+    "commit": "96a77db2a",
+    "quoi": "disabled et title portent la cloture centrale en plus du verrou de la paie ; un clic sur un jour d'un mois clos toaste le motif en ERREUR et rend AVANT updateWeek. Le verrou de la paie RESTE : la Lohnbuchhaltung qui libere un mois OUVERT continue de pouvoir — c'est la « Kernaufgabe » que la section nomme.",
+    "banc": "src/__tests__/sim5-x04-ein-abgeschlossener-monat-nimmt-keine-lohnfreigabe.test.js, 17 clauses",
+    "rouge": "8 rouges / 9 verts, banc FINAL joue contre le code d'avant (App.jsx remis par git stash puis rendu identique, verifie)",
+    "vert": "17/17",
+    "lignes": "trois remplacements 1:1 (l.71, 16326, 16891), 66 lignes ajoutees TOUTES apres l'ancienne derniere ligne : 22161 -> 22227"
+   },
+   {
+    "geste": "B — LNView, le plus LARGE des chemins restants",
+    "commit": "340597edc",
+    "quoi": "les ecritures du haken du Nachweis d'un jour (days[d].ln) heritent du mois clos par nurLesenStop, le refus qu'elles portent deja en tete — pas par sept gardes separees : le fichier dit lui-meme pourquoi (« une septieme porte ajoutee demain passerait par ici sans y penser »). La semaine A CHEVAL est jugee JOUR PAR JOUR (wochenMonate pour les deux mois, zentralesMonatsUrteil par jour) : un jour d'octobre ouvert ne doit pas etre refuse parce que son lundi tombe en septembre clos.",
+    "ce_que_le_banc_a_corrige_de_mon_recensement": "Une des sept etait DEJA gardee, et ailleurs qu'a l'ecran : akzeptanzZurueck (l.14510) ecrit par sa PORTE, qui lit lnMonatVerriegelt (src/modules/ln/managementRepository.js:202) et donc la meme autorite centrale ; son updateWeek n'arrive qu'apres le oui de la porte. Le banc la tient desormais comme TEMOIN, pour qu'on ne lui empile pas une seconde garde sur la sienne. Mon recensement la comptait a tort : c'est le rouge qui l'a dit.",
+    "banc": "src/__tests__/sim5-x04-ein-nachweis-eines-abgeschlossenen-monats-bleibt-stehen.test.js, 13 clauses",
+    "rouge": "4 rouges / 9 verts",
+    "vert": "30/30 avec le banc du geste A",
+    "lignes": "deux remplacements 1:1 (l.14341, 14347), ZERO ligne ajoutee : 22227 avant comme apres"
+   },
+   {
+    "geste": "C — delB, le plus GRAVE : le seul qui detruit",
+    "commit": "bd9c83c53",
+    "quoi": "le motif ⑫ de la maison a l'envers : delSchicht (l.8457), qui retire UN jour, demande le mois clos (l.8451) ; delB (l.8650), qui supprime une Baustelle ENTIERE en cascade « reparable seulement par un backup », ne le demandait jamais. Et sa cascade touche TOUTES les semaines (baustellenLoeschplan sur data.weeks, filtre l.8723) : une Baustelle courant sur octobre clos et novembre ouvert perdait AUSSI ses jours d'octobre. La garde demande donc les mois de chaque semaine que le PLAN nomme — le monatZu du Wochenplan ne pouvait pas servir, il ne connait que la semaine affichee — et delB etant deja async, par un await franc, sans etat React.",
+    "ordre_du_refus": "apres le plan (il faut savoir quelles semaines sont touchees) et AVANT la question qui fait taper « LÖSCHEN », donc avant baustelleSidecarsLoeschen et avant tout updateWeek : la regle de la maison, §0 bis 22.10 07 h, « l'ecran doit dire le mur avant le clic ». Le bloc ④ du banc epingle cet ordre.",
+    "decision_assumee": "on ne supprime PAS « la part ouverte » en laissant la part close : decouper une cascade que personne n'a demande de decouper serait un comportement neuf, et un demi-effacement silencieux. La cascade est refusee ENTIERE, avec le nom du mois qui l'arrete ; le mois rouvert, le geste repasse.",
+    "banc": "src/__tests__/sim5-x04-eine-baustelle-nimmt-einen-abgeschlossenen-monat-nicht-mit.test.js, 14 clauses",
+    "rouge": "4 rouges / 10 verts",
+    "vert": "44/44 avec les trois bancs X04",
+    "lignes": "un seul remplacement 1:1 dans le corps (l.8665), le reste en fin de fichier : 22227 -> 22235"
+   },
+   {
+    "geste": "D — MaterialView, le mieux JUSTIFIE des restants",
+    "commit": "(ce commit)",
+    "pourquoi_le_mieux_justifie": "La maison avait deja tranche son intention AILLEURS, et le fichier le dit lui-meme (clause 220, l.15625 : « LA MEME PORTE QUE LE WOCHENPLAN »). Les mat[] d'un Kasten s'editent sur DEUX ecrans : cote Wochenplan, mutMat (l.8131) demande le mois clos par matSperrt (l.8121) et refuse en le nommant ; cote ecran Material, mut (l.15622) etait (fn)=>updateWeek(wi,fn) — rien. Deux ecrans, le meme acte, une seule garde, et elle n'etait pas dans celui-la.",
+    "le_piege_que_les_trois_autres_n_avaient_pas": "l.15694 ne modifie pas une ligne, il la DEPLACE (mat[mi].tag=+e.target.value). Un seul jugement laissait le trou A MOITIE : juger le seul jour d'ARRIVEE laisse SORTIR du materiel d'un mois clos, juger le seul jour de DEPART laisse ENTRER du materiel dans un mois clos. Les DEUX mois doivent etre ouverts, et le bloc ① du banc joue les deux sens pour de vrai sur la semaine du lundi 28.09.2026 (lundi-mercredi en septembre, jeudi-dimanche en octobre), avec son temoin et sa lecture qui jette.",
+    "et_les_trois_poussees": "« + Material » (l.15733), « alle übernehmen » (l.15749) et « + übernehmen » (l.15760) ecrivent {tag:0,…} — le LUNDI de la semaine affichee. C'est ce lundi-la qui est juge, jamais la semaine en bloc : dans une semaine a cheval son lundi peut etre clos quand son vendredi est ouvert, et l'inverse.",
+    "maille_et_reserve": "mut recoit desormais son ou ses jours — mut(fn,...tage) — exactement comme mutMat recoit son tagWert, et il refuse AVANT updateWeek, en erreur, au mot du Wochenplan. RESERVE ASSUMEE, la meme que mutMat porte deja (tagWert!==undefined) : un appel qui ne passerait aucun jour ne serait pas garde. Je ne pretends pas l'avoir depassee ; je la TIENS, en epinglant nommement les SIX appels de mut de cet ecran (il n'y en a pas un septieme, verifie) par leur acte, dont celui qui en passe deux.",
+    "banc": "src/__tests__/sim5-x04-das-material-eines-abgeschlossenen-monats-zieht-nicht-um.test.js, 17 clauses",
+    "rouge": "8 rouges / 9 verts, banc final joue contre le code d'avant (git stash, App.jsx rendu identique apres, verifie)",
+    "vert": "61/61 avec les quatre bancs X04",
+    "lignes": "SEPT remplacements 1:1 (l.15622, 15636, 15694, 15730, 15733, 15750, 15762), ZERO ligne ajoutee : 22235 avant comme apres. La garde n'a pas ete reecrite, elle etait deja la depuis les gestes A a C.",
+    "verts_voisins": "Domaine materiel : 86 fichiers / 1152 verts / 0 rouge (tout src/modules/material, le verrou de mois du Material cote App, la pastille lettre par lettre). Registres d'ancres + bancs du Gate Sweep + bugs947/l01 et l16 + couloir responsive + S20 : 58 fichiers / 570 verts. Gate Sweep du moteur inchange pour la QUATRIEME fois (4206 verts, rot:0)."
+   },
+   {
+    "geste": "E — une autre semaine est aussi un mois (les trois ecritures qui visent v.wi)",
+    "commit": "(ce commit)",
+    "pourquoi": "Le geste D avait ferme l'ecran Material pour la semaine AFFICHEE, et son fix le disait : matMonatUrteil derive le jour de week.monday. Trois ecritures du meme domaine visent v.wi, donc n'importe quelle semaine : App.jsx:15979->15980 (« Position entfernen » SUPPRIME une position de plan), 15796 (onPlanMengeAendern, onglet Verfolgung) et 15444 (le meme, depuis MatVerfolgungStandalone). Le geste D est la preuve par contraste : le MEME acte, sur le MEME mat[], etait garde quand on passait par la table de la semaine et pas garde quand on passait par la Verfolgung. Une garde qui depend de l'ecran par lequel on arrive n'est pas une garde.",
+    "le_choix_qui_porte_ce_geste": "LE MOIS SE LIT DANS LE PLAN, PAS DANS L'OBJET TRANSMIS. L'objet v arrive de DEUX sources (MaterialVerfolgung.jsx:1661 : un vorschlagAktion.aktion ou un geplanteAusgabe) et seule la seconde porte a coup sur un dateIso. Se fier a un champ qui peut manquer, c'est se fier a une garde qui s'evapore — et elle s'evaporerait justement sur le chemin le moins previsible, celui d'une action proposee. matMonatVonRef(weeks,wi,bi,mi) part donc du PLAN : la semaine weeks[wi], puis le tag de la position elle-meme. C'est aussi plus JUSTE, puisque la position a pu bouger entre l'affichage et le clic (ce que ces portes verifient deja par le nom). Le bloc ② du banc INTERDIT explicitement dateIso dans cette lecture.",
+    "porte_asynchrone": "La carte de useZentraleMonatssperre ne porte que les mois d'UNE semaine. Pour une semaine quelconque, zentralerMonatsStopp(mk) demande la cloture par un await franc — comme delB au geste C — et les trois sites le permettent : l.15979 est deja async, les deux rappels de quantite le deviennent (personne ne lit leur retour). Et le mur se dit AVANT la question a l.15979 : refuser apres qu'on a confirme « Position entfernen? » serait un mur decouvert trop tard.",
+    "banc": "src/__tests__/sim5-x04-eine-andere-woche-ist-auch-ein-monat.test.js, 17 clauses",
+    "rouge": "9 rouges / 8 verts, banc final joue contre le code d'avant (git stash, App.jsx rendu identique apres, verifie)",
+    "vert": "78/78 avec les cinq bancs X04",
+    "lignes": "trois remplacements 1:1 (l.15444, 15796, 15979) ; les 42 lignes ajoutees (matMonatVonRef, zentralerMonatsStopp et leur commentaire) TOUTES apres l'ancienne derniere ligne : 22235 -> 22277",
+    "un_vert_a_vide_attrape_par_le_banc": "Mon extracteur de corps de fonction cherchait ^function <nom>( : zentralerMonatsStopp est une ASYNC function, donc il rendait une chaine VIDE — et une assertion not.toContain(...) sur du vide est verte pour rien. Deux clauses sont tombees au premier vert et l'ont dit. L'extracteur accepte desormais le prefixe async, et la clause qui interdit dateIso exige d'abord que le corps ne soit pas vide. Un vert sans ligne ne vaut pas plus que la phrase du cahier.",
+    "verts_voisins": "Domaine materiel : 86 fichiers / 1152 verts / 0 rouge. Registres d'ancres + bancs du Gate Sweep + bugs947/l01 et l16 + couloir responsive + S20 : 58 fichiers / 570 verts. Gate Sweep du moteur inchange pour la CINQUIEME fois (4206 verts, rot:0)."
+   },
+   {
+    "geste": "G — un depart s'enregistre toujours, mais il ne vide plus les cases d'un mois clos",
+    "lignes": "src/legacy/App.jsx:18642, 18643, 18707 (remplacements 1:1) + 85 lignes en FIN de fichier (austrittMonatsKarte, austrittMonatGesperrt, austrittGesperrteMelden)",
+    "banc": "src/__tests__/sim5-x04-ein-abgang-raeumt-keinen-abgeschlossenen-monat.test.js",
+    "rouge": "14 rouges / 14 verts",
+    "vert": "28 verts",
+    "pourquoi_il_etait_different": "Ce chemin portait sa propre justification ecrite (App.jsx:18636 : « LE MOIS CLOS N'A PAS BESOIN DE GARDE ICI, et c'est une raison, pas un oubli — seules les cases STRICTEMENT APRES le jour du depart sont videes, et un Monatsabschluss ne ferme que des mois passes »). La premisse est FAUSSE dans le monde de SIM5 : T0 = 22.10.2026 et octobre 2026 est CLOS, donc les cases du 23 au 31 octobre sont a la fois apres le depart ET dans un mois clos. Le commentaire ne mentait pas : il DEDUISAIT. Un candidat deduit n'est pas un fait — la meme lecon que la retractation LagerAbgleich, dans l'autre sens.",
+    "decision_suivie": "CONSIGNES-SIM5.md §0 bis, 22.10 14 h 45, point 6 : le depart RESTE enregistrable (fait de personne) ; ce qui est refuse, c'est le VIDAGE des cellules d'un mois clos ; l'ecran DIT lesquelles il a gardees et pourquoi.",
+    "la_porte_etait_prete": "austrittSchichten (src/modules/einsatzsteuerung/logic.js:1743) accepte un juge `gesperrt = () => false` et range les cases closes dans une TROISIEME liste. Meme motif qu'au geste F : une garde juste que personne n'alimente ne garde rien. Le banc joue l'ecart avec la VRAIE porte : sans juge, entfernen = [23.10, 24.10, 02.11] ; avec juge, entfernen = [02.11] et gesperrt = [23.10, 24.10].",
+    "pourquoi_avant_la_boite": "La boite annonce planFolgen.entfernen.length AVANT le clic. Une boite qui promet cinq cases pour n'en vider que trois serait un mensonge signe d'un mot tape a la main. La carte des mois est donc lue avant la boite, et le compte de la boite redevient vrai tout seul, sans qu'une ligne de la boite change.",
+    "l_ecran_et_le_verlauf": "toast en warn (comme ses deux voisins de la meme boite) avec le compte et le MOTIF en toutes lettres par monatsSperrSatz ; plus UNE LIGNE DE VERLAUF PAR CASE gardee (aus_schicht_behalten, avec semaine/Kasten/jour/datum/Baustelle/funktion) — le motif S33 du fichier, applique a l'inverse du vidage. Rien a dire ne dit rien.",
+    "piege_du_voisinage_mesure_avant": "agenten-bauD lit cette boite par une fenetre de 900 signes et le code porte lui-meme l'avertissement. Mesure avant d'ecrire : `unwiderruflich` est a 461 signes de l'ancre (marge 439). Les trois retouches sont HORS de la fenetre et RIEN n'est ajoute au details: de la boite. La clause ⑦ du banc epingle desormais la marge (< 900) pour qu'un geste futur ne puisse plus casser bauD sans rouge.",
+    "mot_non_invente": "src/i18n.auto.js est hors perimetre et une phrase allemande sans ses cinq traductions est un demi-ecran (regle que n168 tient deja pour cette boite). Le rapport ne compose que des unites DEJA traduites, et la clause ⑥ du banc le verifie CONTRE la table. La phrase dediee (« geplante Schicht(en) behalten ») est ROUTEE : ROUTAGE.jsonl, ABW-X04-AUSTRITT-MOT, non bloquante.",
+    "voisins": "n168 12 verts · agenten-bauD 30 verts · s33-der-austritt-und-der-plan 14 verts · konf2-S34-die-stumme-lohnzeile 20 verts · konf2-S34-die-waisenzeile-vor-dem-tor 13 verts · bugs947/l10/S126-2 3 verts · agenten-bau7 27 verts · les six bancs X04 des gestes A a F 87 verts",
+    "gate_sweep": "4206 gruen · rot:0 · ohne:3197 · ohneTor:68 — identique a la ligne de base des sept gestes (aucune porte de depot n'a change)"
+   }
+  ],
+  "loi_lauf4": "REMPLACER JAMAIS INSERER tenue aux cinq gestes, verifiee a git diff -U0 a chaque fois : SEIZE remplacements 1:1 dans le corps (l.71, 8665, 14341, 14347, 15444, 15622, 15636, 15694, 15730, 15733, 15750, 15762, 15796, 15979, 16326, 16891) et pas une insertion ; les 116 lignes ajoutees sont TOUTES apres l'ancienne derniere ligne (22161 -> 22277). Aucune citation App.jsx:<n> ne glisse, et les registres d'ancres du LAUF 4 le confirment a chaque geste.",
+  "verts_qui_ne_se_perdent_pas": "Voisins : 56 fichiers / 525 verts (geste A), 71 / 1233 (geste B, tout src/modules/ln), 12 / 96 (geste C, Wochenplan et cascades). Registres d'ancres + bancs du Gate Sweep + bugs947/l01 et l16 + couloir responsive : 111, puis 570, puis 561 verts, 0 rouge. Gate Sweep du moteur : 4206 verts, rot:0, ohne:3197, ohneTor:68 — inchange chiffre pour chiffre aux trois gestes (attendu : il mesure les portes de REPOSITORY, et ce lot n'en modifie aucune ; il en fait LIRE une de plus).",
+  "befunde_m4": "relu avant le premier rouge. Trois constats y sont tenus ouverts expres sur le mois clos (n'1 unterkunftRepository.freigeben, n'466 rechnungRepository qui ne juge que le DEBUT d'une periode, n'467 le chemin des tables sans verrou). AUCUN ne porte sur App.jsx ni sur LohnMonatView : ce lot n'en masque aucun et aucun ne le contredit.",
+  "fix": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/ABW-X04-LOHNMONAT-LO-SETZEN.md",
+  "preuves": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/ABW-X04-LOHNMONAT-LO-SETZEN/{fix,fix-lnview,fix-delb}/ (rouge.txt, vert.txt, voisins.txt, gardes-apres.txt, gate-sweep-apres.txt)",
+  "ce_qui_n_est_pas_a_moi": "L'effet de bord de la mesure : le clic de S1-bureau a REELLEMENT coche « LO » sur une ligne d'octobre 2026 du staging, qu'elle a identifiee (BLANCS.jsonl, BLANC-S1-chap3-006 : premiere ligne de LOHN-FREIGABE, « Do 01.10.26 · VT2609-B01 Frankfurt »). Elle la rend de son cote. Je n'y touche pas : aucun compte staging, aucun navigateur, jamais la production. Et ce correctif empeche la recidive SANS effacer celle-ci — exactement la branche (b) du ferme_quand de ce blanc."
+ },
+ "recensement_x04_ce_qui_reste": {
+  "pourquoi": "Consigne de la coordination du 22.10 a 10 h 40 : « corriger la CAUSE, pas ce seul bouton — chercher tous les chemins qui appellent updateWeek pour un jour d'un mois clos sans consulter la cloture centrale ». Recensement fait sur tout App.jsx, un chemin apres l'autre. Cinq fermes (gestes D, E, G + B et C ailleurs), quatre restants, trois routes.",
+  "deja_gardes_rien_a_faire": "l.8074 mut et l.8075 mutAuto (~25 appels monatSperrt(d) chez leurs appelants : 7998, 8042, 8369, 8372, 8404, 8451, 9174, 9202, 9263, 9291, 9312, 9327, 9691, 9847, 10919…) ; l.8133 mutMat (matSperrt(tagWert), l.8121) — avec une reserve notee ci-dessous.",
+  "verrou_different_et_legitime": "l.16891 lohnAb[mk].zu, le verrou de la PAIE (il RESTE, la cloture centrale s'AJOUTE) ; l.17180 propagateNr garde abschluss[w0.tag], la cloture de la SEMAINE ; l.3062 mitarbeiterUmbenennen — un renommage ne change aucun fait date.",
+  "updateWeek_lui_meme_l_2421": "Il ne garde rien, et la garde n'y va PAS : c'est une decision, pas un oubli. updateWeek est SYNCHRONE et appele depuis une centaine d'endroits (onChange, onBlur, drag) ; un refus pose la ne pourrait que laisser tomber l'ecriture EN SILENCE — exactement la doctrine B que cette campagne poursuit, et exactement l'ecart qu'on corrige. Un refus dit son motif : il appartient au geste, qui sait nommer le mois et desactiver son bouton avant le clic.",
+  "restants_tous_dans_App_jsx_donc_a_moi": [
+   {
+    "ou": "src/legacy/App.jsx:15622 et ses six appelants — MaterialView, la semaine AFFICHEE",
+    "etat": "FERME au geste D. Les six appels passent leur jour, le deplacement (l.15694) en passe DEUX, et mut refuse avant d'ecrire au mot du Wochenplan."
+   },
+   {
+    "ou": "src/legacy/App.jsx:15796 et 15979 (MaterialView) et 15444 (MatVerfolgungStandalone) — les ecritures qui visent une AUTRE semaine",
+    "etat": "FERME au geste E. Les trois demandent la cloture par un await franc (zentralerMonatsStopp) sur le mois lu DANS LE PLAN (matMonatVonRef), et « Position entfernen » refuse AVANT sa question."
+   },
+   {
+    "ou": "src/legacy/App.jsx:8261 -> 8309 — dupAusfuehren, volet « semaine SUIVANTE »",
+    "quoi": "l.8261 filtre bien !monatSperrt(d), mais SEULEMENT pour d<7 de la semaine affichee ; l.8309 ecrit le jour 0 d'une AUTRE semaine (nw.wi2), dont monatZu ne connait pas les mois.",
+    "recette": "juger le mois du jour 0 de la semaine CIBLE (wochenMonate de son lundi, ou le jour precis), pas celui de la semaine affichee. dupAusfuehren est deja async : await franc."
+   },
+   {
+    "ou": "src/legacy/App.jsx:12201 (PlanKonflikte.onWahl) et 12254 (ErsatzKette.onWoche)",
+    "quoi": "12201 fait Object.assign(w, r.woche) et 12254 remplace TOUS les blocs de la semaine affichee : une semaine entiere reecrite sans que le mois soit demande, alors que chaque geste unitaire du meme ecran l'est.",
+    "recette": "le jugement porte sur les mois de la semaine affichee (wochenMonate(week.monday)) puisque c'est elle entiere qui est reecrite — le seul des cinq ou la semaine EN BLOC est la bonne maille, et c'est pour cela qu'il faut l'ecrire explicitement."
+   },
+   {
+    "ou": "src/legacy/App.jsx:5233 (Dispo -> tauschImPlan), 17361 (reSync -> days[d].re)",
+    "quoi": "deux ecrans hors PlanEdit qui ecrivent un jour date sans aucune lecture du mois : zero istGeschlossen dans 4004-6244 (Dispo). 17361 ecrit days[d].re sur sept jours.",
+    "recette": "meme garde, le mois pris au JOUR touche, par la MEME autorite unique (monatsgarde.js). Rouge d'abord, un geste par ecran."
+   },
+   {
+    "ou": "src/legacy/App.jsx:18642, 18643, 18694->18701 (austrittSchichten / austrittZelleLeeren)",
+    "quoi": "le vidage des cellules d'un sortant touchait les mois clos : le fichier le justifiait par « un Monatsabschluss ne ferme que des mois passes », premisse FAUSSE dans SIM5 (T0 = 22.10.2026, octobre 2026 CLOS).",
+    "etat": "FERME au geste G. L'hote passe son juge a la porte (austrittMonatGesperrt sur la carte austrittMonatsKarte, lue AVANT la boite pour que son compte ne mente pas), les cases d'un mois clos restent telles quelles, l'ecran les compte avec le motif en toutes lettres et le Verlauf porte UNE LIGNE PAR CASE gardee. Le depart lui-meme reste enregistrable : aucune garde de mois ne s'interpose entre la boite et mitarbeiterSchreiben, et le banc le tient negativement.",
+    "le_soll_to_decide_a_ete_tranche": "CONSIGNES-SIM5.md §0 bis, 22.10 14 h 45, point 6 — « Plus de SOLL_TO_DECIDE : O1 code cela, rouge d'abord, a sa prochaine ouverture. » C'est fait."
+   }
+  ],
+  "routes_hors_perimetre": [
+   "O2 — src/lib/assistent/planSchreiben.js et planZurueck.js (portes montees a App.jsx:6012/6016/6196/6197, zero occurrence de monat/abschluss/geschlossen ; elles gardent la qualification, jamais le mois). ROUTAGE.jsonl, avec sa recette.",
+   "O6 — src/modules/material/components/LagerAbgleich.jsx (recoit updateWeek ET data.weeks a App.jsx:15675 : peut ecrire la ligne de plan de n'importe quelle semaine, alors que PlanEdit garde le meme acte par matSperrt). ROUTAGE.jsonl, avec sa recette et le piege de la clause 555 (« n'ecrit rien sans un clic humain » : c'est le CLIC qui se refuse, avec son motif, jamais une proposition qui disparait en silence).",
+   "O5 — src/modules/ln/managementRepository.js:202-206 (constat annexe, ANTERIEUR a SIM5, NON BLOQUANT) : la porte LN refuse le mois clos par « Der Monat 2026-10 ist geschlossen. » la ou le Wochenplan refuse le MEME fait par « Oktober 2026 — Monat abgeschlossen: keine Änderung mehr möglich. ». Meme autorite de DONNEE, deux MOTS — et l'une montre la cle du mois au lieu de son nom, contre la regle que la maison ecrit elle-meme a cote de monatSperrt (n'326). Une question de mot n'est pas a la coque.",
+   "O6 — src/modules/material/components/MaterialMaBereich.jsx:473, le QUATRIEME site du meme acte, trouve en fermant le geste E : litteralement le MEME callback, mot pour mot, atteint depuis l'ecran materiel D'UN SALARIE (le formulaire QR), donc par le profil le moins outille pour comprendre un refus tardif. ROUTAGE.jsonl, avec sa recette et le piege du dateIso (v arrive de deux sources, une seule le porte)."
+  ]
+ },
+ "reponse_a_la_coordination_cloud": {
+  "pourquoi_ici": "La coordination cloud (session_01CDZeM7WKAVjr3981bFWJjz, qui fond seule dans sim5/integration) m'a signale un ROUGE sur ma branche et m'a demande de lui ecrire le sha. Mon envoi direct a ete REFUSE par le serveur (elevated_session_untrusted_device : la session nommee exige la preuve d'un appareil de confiance ; rien n'a ete envoye ni change). Git est de toute facon LE canal de cette campagne (CONSIGNES §10) : la reponse est donc ici, dans mon etat, et en entier dans le post-scriptum de fix/SOLL-X18-DST-O1-appels-app.md.",
+  "sha_a_refondre": "b2e7107cb",
+  "le_rouge": "src/__tests__/agenten-bau7-app-monatsschloss-und-rueckwege.test.js, bloc ②, assertion « saveIst n'ecrit plus l'Ist ». Rouge sur ma branche et sur sim5/integration, pas sur la base. REPARE et pousse.",
+  "deux_precisions_sur_la_lecture_du_banc": [
+   "L'assertion n'est pas une absence : le banc exige iSchreiben > -1, c'est-a-dire que setIst( soit TROUVABLE dans sa fenetre, pour pouvoir verifier a la ligne suivante que la sortie du chemin ferme vient AVANT (iSortie < iSchreiben). Le fait garde est l'ORDRE, et il etait intact : Klaerung a 1310, la sortie a 1926, setIst( a 2262. J'avais casse la MESURE, pas le comportement.",
+   "Cause exacte confirmee : d101b7730, App.jsx:20673 — le ,datum:dd||e.date||null (necessaire, il porte la decision X18 de Wilfrid) PLUS un commentaire de fin de ligne d'environ 98 caracteres, qui portait la ligne a 211 caracteres et poussait setIst( de 62 au-dela de la fenetre de 2200."
+  ],
+  "le_geste": "J'ai retire mon commentaire de fin de ligne, rien d'autre. Un seul remplacement 1:1 (l.20673), 22277 lignes avant comme apres, LE BANC N'EST PAS TOUCHE : aucune assertion retiree ni affaiblie, aucune fenetre haussee, aucune citation decalee. C'est moi qui avais pris la place, c'est a moi de la rendre. L'information n'est pas perdue (fix + banc X18 dedie), et aucune assertion ne citait ce texte — verifie.",
+  "verts": "setIst( revient a 2164. Le banc signale + le banc X18 + tout src/modules/durchfuehrung = 37 fichiers / 480 verts / 0 rouge. Les cinq bancs X04 + les trois registres d'ancres du LAUF 4 + les bancs du Gate Sweep = 11 fichiers / 189 verts. Gate Sweep du moteur inchange (4206 verts, rot:0).",
+  "ce_que_je_ne_maquille_pas": "LA MARGE N'EST QUE DE 36 CARACTERES (setIst( a 2164 pour une fenetre de 2200). Le prochain geste de qui que ce soit dans saveIst, AVANT cette ligne, refera deborder ce banc — qui porte deja dans son propre commentaire la trace d'un recalage du 16.10.2026 pour une derive du meme genre (« CETTE MESURE CITAIT DEUX FORMES, ET LES DEUX ONT DERIVE »). C'est son troisieme avertissement.",
+  "ma_recommandation_non_appliquee": "Borner le bloc a la FIN de la fonction saveIst au lieu d'une fenetre fixe de 2200. Ce serait un RENFORCEMENT (l'ordre verifie sur tout le corps, pas sur ses 2200 premiers caracteres) et la mesure deviendrait insensible a la longueur. Je ne l'ai PAS fait : ce banc n'est pas le mien, et un banc partage ne se reecrit pas depuis une ligne de correction. La decision est a la coordination.",
+  "de_quoi_la_prevenir_avant_de_fondre": "Ma branche a beaucoup bouge : cinq gestes du lot X04, tous sur App.jsx, tous rouge-d'abord puis verts — 96a77db2a (A, LohnMonatView « LO setzen ✓ »), 340597edc (B, LNView), bd9c83c53 (C, delB, le seul chemin qui DETRUIT), 83c327879 (D, MaterialView semaine affichee), 582418ba8 (E, les trois ecritures visant une AUTRE semaine). Toute la garde vit sur l'autorite DEJA unique de src/lib/bugs947/monatsgarde.js : src/lib n'est pas touche, et les cinq fonctions ajoutees sont TOUTES en fin de fichier (22161 -> 22277), aucune citation App.jsx:<n> ne glisse. Trois destinataires l'attendent dans ROUTAGE.jsonl : O2 (portes de l'assistant), O6 (LagerAbgleich.jsx et MaterialMaBereich.jsx:473, ce dernier portant MOT POUR MOT le meme callback que les trois que je viens de fermer), O5 (constat annexe non bloquant sur le MOT du refus)."
+ }
 }

@@ -198,7 +198,7 @@ l'écran à ce jour :
 | ~~`15622` (+ ses six appelants)~~ | ~~`MaterialView`, la semaine affichée~~ | **FERMÉ, geste D ci-dessous** |
 | ~~`15796, 15980, 15444`~~ | ~~`MaterialView`, `MatVerfolgungStandalone` — les écritures visant une **autre** semaine~~ | **FERMÉ, geste E ci-dessous** |
 | `17361` | `reSync` | `days[d].re` sur sept jours |
-| `18694→18701` | `austrittZelleLeeren` | vide les cellules d'un sortant |
+| ~~`18642, 18694→18701`~~ | ~~`austrittSchichten` / `austrittZelleLeeren` — le vidage des cellules d'un sortant~~ | **FERMÉ, geste G ci-dessous** |
 
 **Hors périmètre d'O1**, routé : `6012`/`6016`/`6196`/`6197` — les portes
 `planSchreibenTuer` et `planZuruecknehmenTuer` sont **montées** dans `App.jsx`
@@ -624,3 +624,172 @@ campagne combat : un candidat déduit n'est pas un écart. La faute est à moi, 
 rétractation nommée dans `ROUTAGE.jsonl`, pour que personne ne travaille sur un
 faux. Les trois autres routages du même recensement (O2, `MaterialMaBereich:473`,
 O5) ont été vérifiés à la source, eux.
+
+---
+
+## Geste G — un départ s'enregistre toujours, mais il ne vide plus les cases d'un mois clos
+
+Banc : `src/__tests__/sim5-x04-ein-abgang-raeumt-keinen-abgeschlossenen-monat.test.js`
+(28 clauses) · Rouge d'abord : **14 rouges / 14 verts**, puis **28 verts**.
+
+### Ce chemin avait une raison écrite — et c'est ce qui le rendait différent
+
+Les six gestes précédents fermaient des portes qui n'avaient **aucune** raison
+d'être ouvertes. Celle-ci en avait une, écrite noir sur blanc dans le fichier
+lui-même, `App.jsx:18636` :
+
+> « **LE MOIS CLOS N'A PAS BESOIN DE GARDE ICI, et c'est une raison, pas un
+> oubli** : seules les cases STRICTEMENT APRÈS le jour du départ sont vidées,
+> et un Monatsabschluss ne ferme que des mois passés. La porte accepte quand
+> même un juge (`gesperrt`) — le jour où un écran voudra purger autre chose que
+> le futur, il n'aura pas à réinventer la règle. »
+
+C'est pour cela que ce chemin a été mis en attente d'une décision au lieu d'être
+codé avec les autres : le refuser d'office aurait été corriger un code dont
+l'auteur avait **déjà pensé** au mois clos.
+
+**La prémisse est fausse dans le monde de SIM5**, et c'est tout l'écart. Le
+raisonnement « un Monatsabschluss ne ferme que des mois passés » se tient sur le
+calendrier ; la clôture, elle, est une **donnée** que quelqu'un pose. Le staging
+porte **octobre 2026 CLOS** alors que T0 est le **22.10.2026** : les cases du 23
+au 31 octobre sont **à la fois** strictement après le jour du départ **et** dans
+un mois clos. Le commentaire ne mentait pas : il **déduisait**. Et un candidat
+déduit n'est pas un fait — la leçon que ce lot a déjà payée une fois avec la
+rétractation `LagerAbgleich` du geste F, cette fois dans l'autre sens.
+
+Le banc joue la prémisse et sa chute :
+
+```js
+expect("2026-10-23" > STICHTAG).toBe(true);        // strictement après le départ
+expect(OKTOBER_CLOS("2026-10-23".slice(0, 7))).toBe(true);  // et dans un mois clos
+```
+
+### Ce qui est refusé, et ce qui ne l'est PAS
+
+`CONSIGNES-SIM5.md` §0 bis, 22.10 14 h 45, point 6, a tranché, et le geste suit
+mot pour mot : **le départ reste enregistrable** — c'est un fait de personne,
+pas une retouche de plan. Ce qui est refusé, c'est le **VIDAGE** des cellules
+d'un mois clos : elles restent telles quelles, les cellules des mois ouverts se
+vident, et **l'écran DIT lesquelles il a gardées et pourquoi**.
+
+Le bloc ⑤ du banc tient cette moitié-là, et il la tient **négativement** : entre
+la boîte de confirmation et `mitarbeiterSchreiben(` il ne doit apparaître **ni**
+`austrittMonatGesperrt` **ni** `monatsSperrSatz`. Aucune garde de mois ne
+s'interpose devant le retrait de la fiche.
+
+### La porte était déjà prête — et c'est la moitié de l'histoire
+
+`austrittSchichten` (`src/modules/einsatzsteuerung/logic.js:1743`) accepte depuis
+le début un juge `gesperrt = () => false` et range les cases jugées closes dans
+une **troisième** liste :
+
+```js
+if (!datum || datum <= tag0) { out.behalten.push(eintrag); continue; }
+if (gesperrt(datum))        { out.gesperrt.push(eintrag);  continue; }
+out.entfernen.push(eintrag);
+```
+
+C'est **exactement** le motif du geste F : une garde juste que personne
+n'alimente ne garde rien. Le défaut inerte faisait que la porte se comportait
+comme avant tant que l'hôte se taisait — et le banc le **joue** comme témoin de
+l'écart, avec la vraie porte :
+
+| appel de `austrittSchichten` | `entfernen` | `gesperrt` |
+|---|---|---|
+| sans juge (l'état d'avant) | `23.10`, `24.10`, `02.11` | `[]` |
+| avec le juge (l'état d'après) | `02.11` | `23.10`, `24.10` |
+
+et `behalten` garde dans les deux cas le `21.10` et le `22.10` — le passé et le
+jour du départ lui-même, que l'homme a travaillé.
+
+### Le juge est synchrone, donc la carte se lit avant — et avant la BOÎTE
+
+`gesperrt(datum)` répond sans attendre. La coque demande donc d'abord à la porte
+**pure**, sans juge, quelles cases elle viderait, ne lit la clôture que pour les
+mois de celles-là, puis rappelle la porte avec le juge. Deux passes sur le plan,
+et c'est voulu : la porte reste pure.
+
+Et il **faut** que ce soit **avant la boîte**, pas seulement avant l'écriture :
+la boîte annonce `planFolgen.entfernen.length` avant le clic. Une boîte qui
+promet cinq cases pour n'en vider que trois serait un mensonge signé d'un mot
+tapé à la main — `LÖSCHEN`. En posant la carte avant, le compte de la boîte
+redevient vrai **tout seul**, sans qu'une seule ligne de la boîte change. Le
+banc épingle l'ordre (`austrittMonatsKarte(` avant `titel:tt("Mitarbeiter
+entfernen?")`) et le compte intact.
+
+### Les trois retouches, et la loi du LAUF 4
+
+Même loi qu'aux gestes A à F : **remplacer, jamais insérer**. `git diff -U0`
+montre deux remplacements 1:1 dans le corps et un ajout en fin de fichier.
+
+| ligne | avant | après |
+|---|---|---|
+| `18642` | `const planFolgen=austrittSchichten((data&&data.weeks)||[],` | `const austrittMonate=await austrittMonatsKarte(…);` puis le même appel |
+| `18643` | `{name:…,maId:…,stichtag});` | `… ,gesperrt:(d)=>austrittMonatGesperrt(austrittMonate,d)});` |
+| `18707` | `if(planFolgen.entfernen.length)` | `austrittGesperrteMelden(planFolgen.gesperrt,m,toast);` puis le même `if` |
+
+Les trois fonctions neuves (`austrittMonatsKarte`, `austrittMonatGesperrt`,
+`austrittGesperrteMelden`) vivent **après la dernière ligne** du fichier, avec le
+bloc des gestes A à F. Aucune citation `App.jsx:<n>` ne bouge.
+
+### L'écran dit lesquelles, le Verlauf dit lesquelles et pourquoi
+
+Le rapport fait les deux moitiés que la décision demande :
+
+* **l'écran** : un toast en `warn`, comme ses deux voisins de la même boîte, qui
+  porte le compte et le **motif en toutes lettres** — par `monatsSperrSatz`, la
+  maison unique du mot depuis le geste C ;
+* **le Verlauf** : **une ligne par case gardée** (`aus_schicht_behalten`), avec
+  sa semaine, son Kasten, son jour, son `datum`, sa Baustelle et sa fonction.
+  C'est le motif S33 que le fichier porte déjà pour le vidage (« UNE CASE, UNE
+  LIGNE DE VERLAUF », signature d'échec « une seule ligne de Verlauf pour dix
+  conséquences »), appliqué à son inverse.
+
+Et **rien à dire ne dit rien** : `if(!liste.length)return;` — un rapport à zéro
+serait du bruit, ce que les deux toasts voisins posent déjà.
+
+### Aucun mot neuf — et ce n'est pas une négligence, c'est le périmètre
+
+`src/i18n.auto.js` est **hors du périmètre d'O1**, et une phrase allemande sans
+ses cinq traductions est un demi-écran : le banc `n°168` tient lui-même cette
+règle pour la phrase de cette boîte (« la phrase existe dans les cinq autres
+langues — I6 »). Le rapport ne compose donc **que** des unités déjà traduites :
+le compte par `tt("geplante Schicht(en) betroffen")` (traduit en fr/en/tr/pl/ro,
+`i18n.auto.js:9517` et suivants) et le motif par `monatsSperrSatz`. Le banc le
+**vérifie contre la table** : chaque `tt("…")` du rapport doit s'y trouver.
+
+Une phrase dédiée (« … behalten — Monat abgeschlossen ») serait plus claire que
+« betroffen ». Elle est **routée** (`ROUTAGE.jsonl`), pas improvisée : inventer
+une phrase allemande que personne ne traduira, c'est livrer un écran à moitié.
+
+### Le piège du voisinage, mesuré avant d'écrire
+
+Ce code **porte lui-même** l'avertissement : neuf lignes de commentaire écrites
+jadis entre `details:` et le mot d'irréversibilité avaient poussé celui-ci à plus
+de 900 signes de l'ancre, et `agenten-bauD-app-zusage-kachel-feld-2026-09-04`
+lit cette boîte par une **fenêtre de 900 signes**. C'est la même famille que le
+banc `agenten-bau7` que j'ai cassé puis réparé le même jour.
+
+Mesure avant d'écrire : `unwiderruflich` est à **461** signes de l'ancre, marge
+**439**. Les trois retouches de ce geste sont donc placées **hors** de cette
+fenêtre — deux avant l'ancre, une après le mot — et **rien** n'est ajouté au
+`details:` de la boîte. Le banc de ce geste **épingle la marge** (clause ⑦,
+`< 900`) pour qu'un geste futur de cette ligne ne puisse plus casser bauD sans
+qu'un rouge le dise d'abord.
+
+### Voisins — aucun ancien vert perdu
+
+| banc | verdict |
+|---|---|
+| `n168-was-ein-abgang-mitnimmt` | 12 verts |
+| `agenten-bauD-app-zusage-kachel-feld-2026-09-04` (fenêtre 900) | 30 verts |
+| `agenten-phase2-wochenplan-s33-der-austritt-und-der-plan` | 14 verts |
+| `agenten-konf2-S34-die-stumme-lohnzeile` | 20 verts |
+| `agenten-konf2-S34-die-waisenzeile-vor-dem-tor` | 13 verts |
+| `bugs947/l10/S126-2` | 3 verts |
+| `agenten-bau7-app-monatsschloss-und-rueckwege` (fenêtre 2200) | 27 verts |
+| les six bancs X04 des gestes A à F | 87 verts |
+
+`node scripts/v10/gardes/gate-sweep.mjs` : **4206 gruen · rot:0 · ohne:3197 ·
+ohneTor:68** — identique à la ligne de base des sept gestes. Attendu : aucune
+porte de dépôt n'a changé. ESLint sur `App.jsx` et sur le banc : propre.
