@@ -20,10 +20,10 @@ export function useMeineTodos(wer = {}) {
   const daten = q.data || LEER;
 
   return useMemo(() => {
-    const refresh = () => queryClient.invalidateQueries({ queryKey: ["koordination"] });
+    const refresh = () => queryClient.invalidateQueries({ queryKey: ["koordination"] })
+      .then(() => {}, (e) => console.warn("[todo] Auffrischung", e));
     const aktion = (fn) => async (...args) => {
-      const r = await fn(...args);
-      refresh();
+      const r = await fn(...args); await refresh();
       return r;
     };
     const alle = daten.todos || [];
