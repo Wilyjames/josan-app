@@ -465,3 +465,59 @@ Ce qui reste n'est pas dans ma file :
 - **`tagSetzen` qui ne consulte pas `monatSperrePruefen`** — ouvert, **à moi**,
   mesuré et non construit. C'est ce que je prends ensuite si rien ne me redirige.
 - **Réserve permanente** : tr/pl/ro méritent un œil natif, pas le mien.
+
+---
+
+## Le verrou de mois de `tagSetzen` — construit. **O6 : file vide.**
+
+C'était le dernier point ouvert qui **m'appartenait**, et tu avais raison de le
+mettre au pas suivant.
+
+**Le fait.** `tagSetzen` (`unterkunft/repository.js:522`) est la porte
+jour-par-jour du plan : elle borne à la veille le séjour d'une **autre** maison
+(l'homme a déménagé), ou le supprime s'il ne durait qu'un jour. Elle déplace donc
+des **nuits**, et une nuit est un loyer. **Vingt** appels de `monatSperrePruefen`
+gardent chaque autre porte du module — `belegen`, `freigeben`,
+`auszugZuruecknehmen`, six portes de paiement, la Zuordnung, le Vertrag, quatre
+portes d'Entscheidung. `tagSetzen` : **aucun**.
+
+**Le dégât, chiffrable.** Un séjour 10.09 → 30.09 dans un septembre **clos** ; un
+clic sur le 15 le borne au 14 : **quinze nuits de loyer disparaissent d'un mois
+arrêté**, sans un mot. Et dans l'autre sens, poser une journée dans un mois clos y
+fait **apparaître** un loyer.
+
+**La règle appliquée est celle de la maison**, pas une autre : `belegungPatchen`
+l'énonce depuis le train 4 — « les mois **changés** se demandent au verrou,
+l'ancienne borne comme la nouvelle ». Des bornes, pas des étendues.
+
+**Construit** : `monatsTore.js` (95 l., neuf, **pur**, et il ne refuse rien — il
+rend les mois changés ; le refus reste dans `monatSperrePruefen`, seule autorité).
+Autorités empruntées : `deckt`, `tagVorher`, `gleicherName`, `berlinTagPlus`.
+Deux retouches **strictement neutres** : l'import en bout de la l.43, le verrou en
+bout de la l.525 — et **la l.526 est citée**, elle n'a pas bougé d'un cran.
+2271 → 2271 lignes, **373 citations relues, 0 écart**.
+
+**Rouge d'abord 7/10**, puis 10/10. La clause décisive est ④ : séjour
+25.09 → 10.10, **septembre ouvert et octobre clos**, un clic sur le 28.09 ferait
+disparaître **tout octobre**. Un verrou qui ne lirait que le mois du jour cliqué
+laisserait passer — c'est le demi-correctif, et la sonde le prouve : remplacer
+l'appel par `[datum.slice(0,7)]` allume **④ et elle seule**. La clause symétrique
+⑩ garde l'autre bord : un verrou qui refuse **trop** rend la colonne inutilisable.
+
+Voisinage sous la serrure, **tous** les bancs de `tagSetzen` compris : **353
+fichiers / 5191 clauses / 0 rouge** — un verrou trop zélé aurait allumé les
+scénarios. Gate Sweep 677 portes / 0 rot.
+
+**Deux choses routées, et la première est une question pour Wilfrid, pas un
+défaut.** `MONATSSPERRE-BORNES-OU-ETENDUES-01` : un séjour 25.09 → 10.12
+raccourci au 27.09 fait aussi changer **octobre et novembre**, que la convention
+des bornes ne regarde pas. C'est vrai de `belegungPatchen` depuis le train 4.
+Rendre **ma** porte plus stricte que sa voisine créerait deux vocabulaires pour un
+seul fait — ce que la maison se reproche elle-même. La question porte sur une
+vingtaine d'appels : je ne la tranche pas seul, et je peux l'écrire sur un mot.
+Puis `ABW-PLAN-VERROU-MOIS-ECRAN-01` : `App.jsx:10920` gagnerait à **prévenir
+avant** le clic plutôt qu'à rendre une erreur après — le dépôt le refuse
+désormais, donc l'argent est gardé, mais `App.jsx` m'est interdit.
+
+**O6 : file vide.** Plus aucun point ouvert ne m'appartient. Ce qui reste est chez
+d'autres, ou attend un mot de Wilfrid.
