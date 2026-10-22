@@ -82,7 +82,10 @@ async function main() {
     await wiederholtPruefen(async () => { const h = await c.page.evaluate(hausInDerSeite); return { ok: h.haus }; }, { timeoutMs: 60000, taktMs: 500 });
     out.selection_kw45 = await waehlen(c.page, ".wp", ["KW", "45"], { timeoutMs: 8000 }).catch((e) => ({ ok: false, grund: e.message }));
     await c.page.waitForTimeout(1200);
-    out.baustellen_visibles_sur_plan = await c.page.locator(".k2-name, .wm-kasten .k2-name").evaluateAll((els) => els.map((e) => e.textContent.trim())).catch(() => []);
+    // .k2-name est un <input> (StabilesFeld) : sa valeur vit dans .value, pas
+    // .textContent (toujours vide sur un champ de saisie) — piege de mesure
+    // trouve et corrige cette passe avant de conclure a tort a une absence.
+    out.baustellen_visibles_sur_plan = await c.page.locator(".k2-name, .wm-kasten .k2-name").evaluateAll((els) => els.map((e) => (e.value ?? e.textContent ?? "").trim())).catch(() => []);
     await navigieren(c.page, "/unterkunft");
     await wiederholtPruefen(async () => { const h = await c.page.evaluate(hausInDerSeite); return { ok: h.haus }; }, { timeoutMs: 60000, taktMs: 500 });
     await c.page.locator('[data-anker="unterkunft.seg-haeuser"]').click({ timeout: 8000 }).catch(() => {});
