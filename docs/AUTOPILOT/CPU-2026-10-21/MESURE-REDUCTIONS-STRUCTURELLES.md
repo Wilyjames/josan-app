@@ -203,6 +203,37 @@ requête que PostgREST pose, mot pour mot, cinq fois chacune :
 La garde `app_state_lesbar(key)` coûte environ **1 ms** ; tout le reste est la
 taille de la valeur (détoastage + échappement JSON de `json_agg`).
 
+### Le chemin n'est jamais le problème — ce sont les octets demandés
+
+C'est la mesure qui a défait mon propre plan, et elle mérite d'être écrite.
+
+Le poste n°6 du staging est la lecture par préfixe (`getPraefix`, 1 228 appels à
+**510,63 ms**). J'ai d'abord cru à un index manquant : `like 'préfixe%'` sur une
+clé texte ne prend pas toujours la clé primaire, et j'allais poser un
+`text_pattern_ops`. L'EXPLAIN dit autre chose :
+
+| la même requête, au staging | plan | temps |
+|---|---|---|
+| `select key, value … like 'state:eventlog_archiv_tag_%'` | **Seq Scan** | **80,71 ms** |
+| `select key … like 'state:eventlog_archiv_tag_%'` | **Index Only Scan** sur `app_state_pkey` | **1,25 ms** |
+
+Huit lignes dans les deux cas. L'index EXISTE et il SERT dès qu'on ne demande
+pas `value` ; le planificateur ne le dédaigne que parce qu'il doit de toute
+façon aller chercher la valeur dans le tas. Les 80 ms sont le **détoastage de
+1,3 Mo**, pas le balayage. **Un index n'aurait rien changé** — il aurait
+seulement coûté à chaque écriture.
+
+Même leçon pour le filet : `aenderungenSeit`
+(`where updated_at > … order by updated_at limit 1000`) balaye la table sans
+index sur `updated_at`, et coûte **1,18 ms** — parce qu'il ne demande que
+`key, version, updated_at`. Pas d'index là non plus.
+
+**La loi, donc** : tout ce qui est cher dans `app_state` est le nombre d'octets
+qu'on demande. Le chemin — clé primaire, préfixe, balayage — coûte ~1 ms dans
+tous les cas. Il n'y a que trois leviers : ne pas les publier au décodeur du WAL
+(fait, § 1), ne pas mettre de binaires dans une valeur que quelque chose relit
+en entier, et plafonner les tailles.
+
 **Ce que les blobs coûtent vraiment**, donc, c'est trois choses, et une seule des
 trois est réglée par le point 1 :
 
@@ -253,30 +284,58 @@ passent par `sGet`/`sSet` :
 k.startsWith("foto:") || k.startsWith("backup:")` — ils sont déjà exclus du
 miroir localStorage, pour la même raison (le quota).
 
-### Ce que je recommande
+### D'où vient vraiment une valeur de 32 Mo
 
-**Une table sœur, pas Supabase Storage.** `public.app_blob(key, value, updated_at,
-version)`, même forme et même garde que `app_state`, **hors** de la publication,
-et le **routage par préfixe dans `src/lib/storage.js`** (ou dans l'adaptateur
-`SUPABASE_SPEICHER` de `src/supabase.js`) — un seul endroit décide, et les 84 +
-52 points d'appel ne changent pas d'une ligne.
+`sammleBackup` (`src/lib/backup.js` l.749) ne photographie pas seulement les
+clés d'état : elle parcourt `state:fileindex` et **embarque chaque binaire
+`file:*`**, puis chaque `foto:*`, dans **une seule valeur JSON**, écrite dans
+**une seule ligne** d'`app_state` par `sicherungAblegen`. Les 31 Mo de
+`file:doku-*` du staging se retrouvent donc, ré-échappés, dans
+`backup:admin_reset:latest`. C'est voulu et c'est même une correction (audit du
+23.07 : une sauvegarde « complète » perdait les pièces jointes) — mais c'est
+l'origine du 32 Mo, et aucun déplacement de table ne la changera.
 
-Pourquoi pas Storage : les binaires sont des `data:` URL en base64 dans du JSON,
-relus par `getFile` en un aller-retour synchrone ; passer à Storage demanderait
-des URL signées, une politique de bucket, et de reprendre `fileindex.js`, la
-sauvegarde et la restauration — un chantier, pas une réduction de CPU.
+### Ce que je recommande — et ce que je NE recommande plus
 
-**Et surtout, un plafond.** Une valeur de 32 Mo est une dette où qu'elle vive :
-elle coûte 16,6 s de CPU à chaque lecture. `prepFile` plafonne déjà les fichiers
-entrants à ~2,5 Mo ; rien ne plafonne les `backup:*`, qui sont des photos de tout
-le magasin. Une rotation (garder les N derniers par geste) rendrait les 62 Mo du
-staging sans rien perdre d'utile.
+**Je ne recommande PLUS la table sœur `app_blob` comme réduction de CPU, et je ne
+l'ai pas écrite.** C'était ma proposition du premier jet ; les mesures du § « le
+chemin n'est jamais le problème » la défont. Déplacer une valeur de 32 Mo dans
+une autre table ne rend pas sa lecture moins chère : on paierait les mêmes
+octets, ailleurs. Une fois `app_state` sorti de la publication (§ 1), il ne reste
+à `app_blob` que des gains de **place** — sauvegardes de la base, autovacuum —
+réels mais qui ne sont pas du CPU, pour un routage par préfixe à écrire et 93 Mo
+de données à déplacer en production. Le rapport n'y est pas. Si Wilfrid veut ce
+gain de place un jour, la forme reste celle-ci : table `app_blob` de même forme
+et même garde, hors publication, **routage par préfixe dans `src/lib/storage.js`**
+(un seul endroit décide, les 84 + 52 points d'appel ne bougent pas) — et surtout
+pas Supabase Storage, qui demanderait des URL signées, une politique de bucket
+et la reprise de `fileindex.js`, de la sauvegarde et de la restauration.
 
-**Pourquoi je ne l'ai pas posée.** Déplacer des valeurs est un mouvement de
-DONNÉES en production, et la production est à Wilfrid. Le déplacement sans son
-mot ferait en plus diverger les deux mondes. La migration n'est donc pas écrite :
-elle attend sa décision, et elle a besoin des chiffres de production (combien de
-`backup:*`, de quelle taille) que le garde m'a refusés.
+**Je n'ai pas non plus posé d'index** sur `key text_pattern_ops` ni sur
+`updated_at`, pour la raison mesurée plus haut : ils n'auraient rien accéléré et
+auraient coûté à chaque écriture.
+
+**Ce qui reste vrai, et qui est le seul vrai levier restant : un plafond.** Une
+valeur de 32 Mo est une dette où qu'elle vive — 16,6 s de CPU à chaque lecture,
+et `sicherungAblegen` en lit une à chaque geste de sauvegarde, uniquement pour
+la PESER (`backupGewicht`). `prepFile` plafonne déjà les fichiers entrants à
+~2,5 Mo ; rien ne plafonne les `backup:*`. Deux gestes possibles, par ordre de
+rapport :
+1. **une rotation** sur les `backup:<geste>:<horodatage>` des scripts (327 lignes,
+   62 Mo au staging) : garder les N derniers par geste ;
+2. **peser sans relire** : `sicherungAblegen` ne lit l'ancienne photo que pour la
+   comparer ; un poids rangé à côté rendrait la comparaison à ~1 ms.
+
+**Pourquoi ni l'une ni l'autre n'est faite.** La première EFFACE des sauvegardes :
+c'est destructeur, et en production c'est à Wilfrid. La seconde change ce que
+`sicherungAblegen` REND à ses appelants quand elle garde l'ancienne photo
+(`monatOeffnenSicherung` la renvoie à l'écran) : c'est une reprise de contrat
+pour un geste qui se produit quelques fois par an — un coût ponctuel, pas une
+fuite continue. Les deux attendent les chiffres de production (combien de
+`backup:*`, de quelle taille) que le garde m'a refusés : au staging, 327 lignes
+et 62 Mo ; en production, le relevé du 21.10 dit 216 lignes et 13 Mo pour TOUT le
+magasin, donc le problème y est probablement bien plus petit, et c'est
+exactement ce qu'il faut vérifier avant d'y toucher.
 
 ---
 
@@ -324,3 +383,26 @@ mondes → puis, et seulement puis, `20261022000500` (la sortie de la publicatio
 aux deux mondes.
 
 **3. La décision sur les blobs** (§ 3), qui attend les chiffres de production.
+
+**4. Le poste n°2 n'est toujours pas NOMMÉ, et c'est le seul trou de ce lot.**
+« Lire une clé d'`app_state` » pèse 23,5 % du CPU de production : **2 341 353
+appels à 6,80 ms**, soit 5,2 lectures par seconde, jour et nuit. Les mesures de
+cette nuit disent de quoi ces 6,80 ms sont faites — la garde coûte ~1 ms, tout
+le reste est la taille de la valeur — mais pas **quelles clés** sont lues
+2,3 millions de fois. `pg_stat_statements` ne peut pas le dire : la clé y est un
+paramètre (`key = $1`). J'ai tenté la passerelle, qui porte l'URL complète :
+**le projet n'a pas de table `edge_logs`** (l'API des journaux rend
+« Table "edge_logs" does not exist »), et `logs` ne porte que Postgres. La piste
+est morte ici.
+
+Deux façons de la rouvrir, dans l'ordre où je les tenterais :
+- le tableau de bord Supabase, Logs › **API Gateway**, filtre sur
+  `/rest/v1/app_state`, groupé par `key` — c'est la source qui avait déjà manqué
+  le 21.10 pour nommer l'appelant de la boucle 40001 ;
+- ou, côté client, un compteur de lectures par clé posé derrière `sGet` et relu
+  en Diagnose après une journée d'usage réel.
+
+Tant que ce n'est pas nommé, **aucune réduction de ce poste ne doit être
+prescrite** : on ne sait pas encore si ce sont beaucoup de petites lectures (et
+alors c'est la CADENCE du rafraîchissement qu'il faut regarder, dans `App.jsx`)
+ou peu de grosses (et alors c'est la taille d'une valeur précise).
