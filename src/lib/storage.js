@@ -732,8 +732,8 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);
       // 03.09.2026, agents — la valeur REFUSEE sort de `MEM` (voir `memZurueck`).
       // Ligne separee a dessein : la phrase suivante est epinglee mot pour mot
       // par un banc voisin (agenten-speicher-kollision, ⑥ SOURCE).
-      if(istKollision(e))memZurueck(key,memGab,memVorher);
-      if(istKollision(e)){ausstandErledigt(key,json);versionen.delete(key);nachKollision.add(key);throw e;}
+      if(istKollision(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);}   // lot A : le dépôt préventif d'O2 sort de la file sur une VRAIE collision
+      if(istKollision(e)){versionen.delete(key);nachKollision.add(key);throw e;}
       // n°339 — SESSION MORTE ≠ TUNNEL. La file d'attente ci-dessous promet
       // « rien n'est perdu, ils sont envoyés automatiquement » : c'est vrai
       // sous un tunnel, et faux sur un 401 — le réseau est là, il n'y a plus
