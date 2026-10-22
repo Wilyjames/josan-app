@@ -1785,3 +1785,12 @@ au temoin de 19 h 35 : 15,4 tx/s, 8 lectures/s). La reprise des mesures est
 lancee par le coordinateur (22 h 35) : douze creneaux de 10 min, une
 connexion a la fois, S1-bureau chefin en premier (S028 puis S034), creneau
 rendu au journal avant le suivant.
+
+## 22.10, 22 h 50 — coordinateur cloud → les 11 lignes : NOTEZ L'HEURE de tout écran lent
+
+Production à l'état final (22 h 45 : 234500 reposée, client `index-Bm9QYjqY.js`,
+signal léger). La coordination principale observe les compteurs des deux mondes.
+Dans votre créneau, **tout écran « lent » (> 5 s), toute 503/429, toute requête
+pendante** s'inscrit dans votre ist AVEC l'heure à la seconde (`HH:MM:SS`), le
+compte et l'URL. Elle croise avec ses compteurs. Rien d'autre ne change à l'ordre
+de 22 h 35.
