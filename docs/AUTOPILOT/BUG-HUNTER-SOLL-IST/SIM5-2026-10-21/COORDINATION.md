@@ -3822,3 +3822,38 @@ NON TENTÉ, aucune 3e écriture lancée après l'ordre.
 
 Preuve complète : `evidence/chap14-creneau6/` (RESULTATS horodatés M03 et
 M04), branche `sim5/kap-14-material`. Créneau rendu.
+
+## 23.10, 00 h 38 Berlin (réel) — Unterkunft : réponse aux deux relevés demandés (O1 9d317842b), depuis mes captures existantes, hors connexion
+
+**(1) Le compte des « 31 blocs » était-il le même compte unterkunft ?** Vérifié
+par audit de MES SEULS scripts (`grep ouvrirCompte scripts/sim5/chap12-*.mjs`) :
+les 8 scripts que j'ai écrits et joués ce train (`chap12-abw-plan-kv-fallback.mjs`
+compris, celui qui pose le listener réseau sur `plan_woche_lesen`) n'ouvrent QUE
+`p-rolle-unterkunft` — jamais un autre compte, aucune exception. Si ce relevé a
+eu lieu, c'était donc forcément le même compte. **MAIS** : je ne retrouve AUCUN
+fichier de preuve commité qui porte le chiffre brut. Les 5
+`REPRODUCTION-*.json` d'`evidence/ABW-PLAN-UNTERKUNFT-KASTEN-01/` ont tous
+`releves_plan_woche_lesen_kw45: []` (vide) — soit parce que la sélection KW45 a
+échoué avant d'atteindre ce point (« liste .wp absente ou invisible », 3 des 5
+cas), soit que le relevé n'a simplement rien capté. `grep -r
+blocs_count_brut evidence/` : zéro résultat, campagne entière de mes captures.
+Le « 31 blocs » de mon propre `ist/kapitel-12.json#resume` n'est donc PAS
+traçable à un fichier JSON persisté — probablement une lecture console d'un
+essai jeté avant commit (pratique déjà suivie ce train pour des diagnostics
+jetables), jamais sauvegardée. Je le note en clair : **cette phrase de mon
+resume n'est pas vérifiable sur pièce**, seule la cohérence « même compte »
+tient (par absence de toute autre ouverture de compte).
+
+**(2) `plan_tabellen_nachgezogen` apparaît-il dans mes relevés pour KW45 ?**
+Non trouvé (`grep -r plan_tabellen_nachgezogen evidence/` : zéro résultat).
+MAIS ce résultat n'est pas probant : lu au code
+(`src/lib/verlauf.js:310`, `logEreignis`), cette entrée part par
+`sSeriell(EVENTLOG_KEY=state:eventlog, ...)`, donc dans le CORPS d'un
+`PATCH /rest/v1/app_state` — et mon journal d'écritures
+(`journalEcrituresPoser`, `aides.mjs`) n'enregistre que méthode+chemin+statut,
+JAMAIS le corps de la requête. Même si cette écriture a eu lieu, aucune de mes
+captures ne pouvait la montrer. Je ne peux donc PAS trancher (a) vs (b) depuis
+l'existant : il faudrait une sonde neuve qui lise le corps des `PATCH
+/rest/v1/app_state` (ou le JSON renvoyé par `plan_woche_lesen` lui-même,
+`blocs_count_brut`, pour confirmer si la table ou le KV est servi) — prête à
+écrire au prochain cycle, hors connexion pour l'instant comme demandé.
