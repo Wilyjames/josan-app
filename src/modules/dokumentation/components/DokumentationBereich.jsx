@@ -266,7 +266,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
     <div className="jt-tor" data-anker="dokumentation">
     <Sec ic="📘" t="DOKUMENTATION DER ABTEILUNG"
       sub="Alles, was in diesem Zeitraum getan wurde: das Buch der Abteilung — geplant und geschehen, Abweichungen mit Grund, offene Posten, Belege."
-      chip={<span className="kf-chip grau">{DROLE_LABEL[drole] || drole}</span>}>
+      chip={<span className="kf-chip grau">{tt(DROLE_LABEL[drole] || drole)}</span>}>
 
       {/* 11.09.2026, 23 h — « formate mieux l'onglet Dokumentation » (Wilfrid) :
           trois pas lisibles, une feuille. Pas 1 le choix, pas 2 la lecture à
@@ -430,31 +430,31 @@ export default function DokumentationBereich({ drole = "", akteur = "",
           se rouvre telle qu'elle est partie. */}
       <details className="dok-regeln no-print dok-archiv" data-anker="dokumentation.archiv">
         <summary>🗂 {tt("Archiv der Dokumentationen")} <span className="fns">{archiv.length ? archiv.length : tt("Nummer und Version werden beim Herunterladen oder Senden vergeben.")}</span></summary>
+        {/* 21.10.2026 · SIM5 X16 — LE TABLEAU DE L'ARCHIVE VIT MAINTENANT
+            DANS SON PROPRE COMPOSANT, `ArchivTabelle` (bas de ce fichier).
+            Deux raisons, et aucune n'est cosmetique.
+
+            ① Il se MESURE. Le reste de cet ecran se rend hors ligne
+               (react-dom/server, en-tete de ce fichier), mais l'archive
+               arrive par un effet : sous `renderToStaticMarkup`, la liste
+               est vide et le tableau n'existe pas. Aucun banc ne pouvait
+               donc lire la chaine d'ancetres que ses cellules portent —
+               exactement ce qu'il fallait lire pour prouver qu'a 375 px
+               elles sortent de l'ecran (ABW-X16-LANG-16/-17/-18/-22,
+               `ist/formes-X16.json`, jusqu'a 332 px hors du cadre, et le
+               bouton « Öffnen » de la derniere colonne avec eux).
+
+            ② Il se REPLIE. Neuf colonnes ne tiennent pas dans 375 px : la
+               maison a pour cela `ts-karten` / `tbl-karten`, qui changent
+               la ligne en carte sous 620 px. C'est le meme geste que le
+               Datencenter avait deja fait (« la ou la LECTURE prime, la
+               carte bat le tableau qui glisse ») : sans toucher la feuille.
+
+            Le compte de lignes ne bouge pas : le bloc parti en bas est
+            remplace ligne pour ligne (LAUF 4 : remplacer, jamais inserer). */}
         {archiv.length === 0
           ? <div className="hint">{tt("Keine archivierte Dokumentation für diese Abteilung.")}</div>
-          : <div className="tbl-wrap"><table className="tbl">
-            <thead><tr><th>{tt("Nummer")}</th><th>{tt("Version")}</th><th>{tt("Zeitraum")}</th><th>{tt("Fassung")}</th><th>{tt("Erstellt am")}</th><th>{tt("Erstellt von")}</th><th>{tt("Stand")}</th><th>{tt("Geändert")}</th><th></th></tr></thead>
-            <tbody>{archiv.slice(0, 40).map((e) => (
-              <tr key={e.id}>
-                <td className="tnum">{e.nummer}</td><td className="tnum">{e.version}</td>
-                <td>{tt(PERIODE_LABEL[e.art] || e.art)} {e.schluessel}{e.fokus ? " · " + e.fokus : ""}</td>
-                <td>{e.variante === "kunde" ? tt("für den Auftraggeber") : e.variante === "ohneBetraege" ? tt("Fassung ohne Beträge") : "—"}</td>
-                <td>{tagLabel(String(e.erstelltAm || "").slice(0, 10))}</td><td>{e.von || "—"}</td>
-                <td>{e.stand === "endgueltig" ? tt("endgültig") : tt("vorläufig")}</td>
-                <td className="fns">{(e.unterschied || []).join(" · ")}</td>
-                {/* 16.10.2026 · BUGS-947 S117-5 — DEUX MANQUES DIFFERENTS
-                    DISAIENT LA MEME PHRASE. Une entree sans `dateiId` peut
-                    venir de deux histoires : la piece a ete deposee puis a
-                    disparu du magasin, ou son depot a ECHOUE au moment de
-                    l'archivage (`archivieren` pose alors `dateiFehler`).
-                    Elles ne se reglent pas pareil — la seconde se refait en
-                    retelechargeant la piece. Deux clefs deja traduites dans
-                    les cinq langues le disent, au lieu d'une seule. */}
-                <td>{e.dateiId
-                  ? <button className="btn-ghost sm" onClick={() => archivOeffnen(e)}>📄 {tt("Öffnen")}</button>
-                  : <span className="fns">{e.dateiFehler ? tt("Speichern fehlgeschlagen") : tt("Datei nicht mehr im Speicher")}</span>}</td>
-              </tr>))}</tbody>
-          </table></div>}
+          : <ArchivTabelle archiv={archiv} oeffnen={archivOeffnen} />}
       </details>
     </Sec>
     </div>
@@ -606,4 +606,62 @@ export function DokumentAnsicht({ dok }) {
       </div>
     </div>
   );
+}
+
+// ============================================================
+//  L'ARCHIVE DE L'ABTEILUNG, EN TABLEAU — decision ⑮ du 12.09.2026 :
+//  chaque piece produite est figee, numerotee, versionnee, et se relit ici.
+//
+//  Sorti de l'ecran le 21.10.2026 (SIM5, ligne O4) pour qu'un banc puisse le
+//  rendre : la liste arrive par un effet, et `renderToStaticMarkup` n'en
+//  joue aucun. Le markup est celui d'avant, a la lettre.
+// ============================================================
+export function ArchivTabelle({ archiv = [], oeffnen = () => {} }) {
+  return (
+    <div className="tbl-wrap ts-karten"><table className="tbl tbl-karten">
+      <thead><tr><th>{tt("Nummer")}</th><th>{tt("Version")}</th><th>{tt("Zeitraum")}</th><th>{tt("Fassung")}</th><th>{tt("Erstellt am")}</th><th>{tt("Erstellt von")}</th><th>{tt("Stand")}</th><th>{tt("Geändert")}</th><th></th></tr></thead>
+      <tbody>{archiv.slice(0, 40).map((e) => (
+        <tr key={e.id}>
+          <td className="tnum" data-lbl={tt("Nummer")}>{e.nummer}</td><td className="tnum" data-lbl={tt("Version")}>{e.version}</td>
+          <td data-lbl={tt("Zeitraum")}>{tt(PERIODE_LABEL[e.art] || e.art)} {e.schluessel}{e.fokus ? " · " + e.fokus : ""}</td>
+          <td data-lbl={tt("Fassung")}>{e.variante === "kunde" ? tt("für den Auftraggeber") : e.variante === "ohneBetraege" ? tt("Fassung ohne Beträge") : "—"}</td>
+          <td data-lbl={tt("Erstellt am")}>{tagLabel(String(e.erstelltAm || "").slice(0, 10))}</td><td data-lbl={tt("Erstellt von")}>{rolleWort(e.von)}</td>
+          <td data-lbl={tt("Stand")}>{e.stand === "endgueltig" ? tt("endgültig") : tt("vorläufig")}</td>
+          <td className="fns" data-lbl={tt("Geändert")}>{(e.unterschied || []).join(" · ")}</td>
+          {/* 16.10.2026 · BUGS-947 S117-5 — DEUX MANQUES DIFFERENTS DISAIENT
+              LA MEME PHRASE. Une entree sans `dateiId` peut venir de deux
+              histoires : la piece a ete deposee puis a disparu du magasin, ou
+              son depot a ECHOUE au moment de l'archivage (`archivieren` pose
+              alors `dateiFehler`). Elles ne se reglent pas pareil — la seconde
+              se refait en retelechargeant la piece. Deux clefs deja traduites
+              dans les cinq langues le disent, au lieu d'une seule. */}
+          <td>{e.dateiId
+            ? <button className="btn-ghost sm" onClick={() => oeffnen(e)}>📄 {tt("Öffnen")}</button>
+            : <span className="fns">{e.dateiFehler ? tt("Speichern fehlgeschlagen") : tt("Datei nicht mehr im Speicher")}</span>}</td>
+        </tr>))}</tbody>
+    </table></div>
+  );
+}
+
+// ============================================================
+//  SIM5 · X16-LANG (21.10.2026) — « ERSTELLT VON » PEIGNAIT LE MOT DU
+//  PROFIL TEL QUEL.
+//
+//  `archivieren` ecrit dans `von` soit le nom d'une PERSONNE, soit, faute
+//  de personne nommee, le mot du profil (`DROLE_LABEL[drole]`,
+//  repository.js). La mesure du staging a lu « Lohnbuchhaltung » dans cette
+//  cellule en fr, en, tr, pl et ro (`evidence/s5-formes-base-brut.json`,
+//  ecran `dokumentation`, 375 px) alors que le dictionnaire porte le mot
+//  dans les cinq langues : ABW-X16-LANG-01/-04/-07/-10/-13.
+//
+//  On ne traduit que ce qui EST un mot de la maison : un `tt` pose sur
+//  toute la valeur traduirait une personne qui s'appellerait comme un
+//  profil. Meme regle, meme table que l'ecran du Datencenter.
+// ============================================================
+const ROLLEN_WORTE = new Set(Object.values(DROLE_LABEL).map((l) => String(l).trim()));
+
+function rolleWort(v) {
+  const s = String(v == null ? "" : v).trim();
+  if (!s) return "—";
+  return ROLLEN_WORTE.has(s) ? tt(s) : s;
 }

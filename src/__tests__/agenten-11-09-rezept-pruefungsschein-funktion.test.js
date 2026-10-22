@@ -795,7 +795,15 @@ describe("⑩ « ＋ Typ » disparaît du DOM tant qu'un formulaire de type est 
     // ouvert derrière P1 rendait P6 impossible, et la recette accusait l'écran.
     // Le gabarit s'étale sur plusieurs lignes (le `onClick` porte une flèche,
     // donc des « > ») : on le lit en bloc, borné, et non caractère à caractère.
-    expect(ECRAN).toMatch(/\{!form && <button[\s\S]{0,400}?＋ \{tt\("Typ"\)\}<\/button>\}/);
+    // 22.10 (SIM5, S010-DROIT-01) : le « ＋ Typ » porte DEUX gardes depuis que
+    // l'écran demande à `torWache` avant d'offrir le geste — `{!form &&
+    // !wacheFehler && <button …>}`. La loi de cette clause ne bouge pas d'un
+    // mot : le bouton est RETIRÉ, et `!form` le retire toujours. Seule la
+    // graphie se desserre, juste assez pour une garde de plus et pas plus :
+    // `[^<]` interdit d'enjamber une autre balise, donc un bouton seulement
+    // `disabled`, ou un « ＋ Typ » qui ne dépendrait plus de `!form`, rougit
+    // encore ici. Une loi se cite par ce qu'elle EST, pas par sa ponctuation.
+    expect(ECRAN).toMatch(/\{!form &&[^<]{0,40}<button[\s\S]{0,400}?＋ \{tt\("Typ"\)\}<\/button>\}/);
     // Le même motif garde le « ＋ Dokument hinzufügen » de l'Unterlagenkasten.
     expect(ECRAN).toMatch(/\{!form && <button[\s\S]{0,400}?＋ \{tt\("Dokument hinzufügen"\)\}<\/button>\}/);
   });

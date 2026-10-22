@@ -708,7 +708,7 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);
   if(DEMO){meldeSchreiben(key);return;}
   if(istTeamModus()){
     const json=JSON.stringify(val);
-    return seriellSchreiben(key,async()=>{
+    ausstandMerken(key,json,"netz");ausstandErwartungMerken(key,versionen.get(key)||spiegelStandLesen(key));return seriellSchreiben(key,async()=>{   // SIM5 : DEPOSER AVANT D'ATTENDRE (doctrine B). Un geste retenu DEVANT le reseau n'existait que dans la memoire de l'onglet : le fermer perdait la saisie. C'est mot pour mot la doctrine de `schreibungVormerken` (plus bas) — `localStorage` est synchrone, il est ecrit avant que la page ne meure — et le depot ne fait jamais doublon : `ausstandErledigt(key)` le retire des que l'ecriture aboutit. Pose SUR CETTE LIGNE et non au-dessus : `storage.js` est cite par numero de ligne par le LAUF 4.
     // n°460 ① — LE REFUS D'UNE ÉCRITURE PRÉCÉDENTE DE CETTE MÊME CLÉ N'EST
     // CONNU QU'ICI. La garde du n°428 en tête de `sSet` se juge à l'entrée,
     // donc AVANT que celle qui nous précède dans la file ait répondu. On la
@@ -733,7 +733,7 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);
       // Ligne separee a dessein : la phrase suivante est epinglee mot pour mot
       // par un banc voisin (agenten-speicher-kollision, ⑥ SOURCE).
       if(istKollision(e))memZurueck(key,memGab,memVorher);
-      if(istKollision(e)){versionen.delete(key);nachKollision.add(key);throw e;}
+      if(istKollision(e)){ausstandErledigt(key,json);versionen.delete(key);nachKollision.add(key);throw e;}
       // n°339 — SESSION MORTE ≠ TUNNEL. La file d'attente ci-dessous promet
       // « rien n'est perdu, ils sont envoyés automatiquement » : c'est vrai
       // sous un tunnel, et faux sur un 401 — le réseau est là, il n'y a plus
@@ -1643,4 +1643,53 @@ export function zeilenZuerst(){
   try{if(typeof localStorage!=="undefined"&&localStorage.getItem("v2:write_to")==="zeilen")return true;}
   catch{/* localStorage indisponible */}
   return false;
+}
+
+// ============================================================
+//  21.10.2026 · X14 — LE MIROIR NE CHANGE PAS DE PROPRIÉTAIRE AVEC LE COMPTE.
+//
+//  ROUTAGE D'O1 (`ABW-X14-ACCOUNT-01`, mesuré à l'écran) : en changeant de
+//  compte sur le même appareil, le miroir du compte précédent restait sur le
+//  disque. `spiegel:` (l.162) et `spiegelstand:` (l.206) ne sont écrits QUE
+//  dans ce fichier, et aucun export ne savait les oublier —
+//  `spiegelAltlastenEntfernen` (l.148) est privée et ne vise que les tranches
+//  `state:eventlog_archiv*`.
+//
+//  POURQUOI L'EFFACEUR EST ICI, ET PAS DANS LA COQUE. Balayer ces préfixes
+//  depuis `AuthGate.jsx` ferait de la coque la TROISIÈME autorité sur un nom
+//  qui n'en veut qu'une : le jour où le préfixe change, le balayage reste sur
+//  l'ancien et n'efface plus rien, EN SILENCE. C'est le défaut dont
+//  `geraete-schluessel.js` l.18-23 est né. L'effaceur appartient à l'écrivain.
+//  `SPIEGELSTAND("")` est donc lu à sa source plutôt que recopié.
+//
+//  CE QU'ELLE NE TOUCHE PAS, ET C'EST LE POINT QUI COÛTE :
+//   · `ausstand:*` — DOCTRINE B, une écriture échouée ne s'oublie pas. Elle
+//     attend le réseau ; l'oublier perdrait la saisie d'un homme sur un
+//     chantier, sans un mot. Le compte change, la file reste.
+//   · les décisions propres à L'APPAREIL (`v2:write_to`, le drapeau
+//     « nur dieses Gerät »…) : elles ne sont pas du miroir d'un compte.
+//
+//  LE BALAYAGE SE FAIT SUR UNE COPIE DES CLEFS. `localStorage.key(i)` lit un
+//  index VIVANT : retirer pendant la boucle décale ce qui suit, et une clef
+//  sur deux survivrait. La leçon est déjà écrite l.151-157, et elle vaut ici.
+//
+//  ⚠ ÉCRITE EN FIN DE FICHIER À DESSEIN. `storage.js` est cité PAR NUMÉRO DE
+//  LIGNE par les artefacts du LAUF 4 (l.160, 235, 319, 329, 1003, 1215…) :
+//  poser cette fonction à côté de `spiegel` aurait décalé seize citations.
+//  Elle appartient à la famille du miroir ; sa place dans le fichier, non.
+//
+//  Elle rend le NOMBRE de clefs retirées — ce qu'elle a fait, pas ce qu'elle
+//  comptait faire. Sans disque elle rend zéro et ne lève pas : un appareil
+//  sans `localStorage` doit pouvoir se déconnecter quand même.
+// ============================================================
+export function spiegelVergessen(){
+  if(typeof localStorage==="undefined")return 0;
+  try{
+    const praefixe=["spiegel:",SPIEGELSTAND("")];
+    const weg=[];
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
+      if(k&&praefixe.some((p)=>k.startsWith(p)))weg.push(k);}
+    for(const k of weg)localStorage.removeItem(k);
+    return weg.length;
+  }catch{return 0;}
 }

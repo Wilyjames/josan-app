@@ -1,0 +1,7 @@
+ Test Files  85 passed (85)
+      Tests  1042 passed (1042)
+   Start at  22:19:25
+   Duration  144.41s (transform 15.32s, setup 60.51s, import 41.85s, tests 6.33s, environment 17ms)
+
+
+[exited with code 0]

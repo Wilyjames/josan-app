@@ -21,7 +21,7 @@ import { useDatencenter } from "../hooks.js";
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre écrans, sans JSX.
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { dateienRepository } from "../../dateien/repository.js";
-import { KATEGORIEN, SORT_FELDER, katMeta, kategorieReihenfolge, BEARB_STATUS, bearbMeta } from "../logic.js";
+import { KATEGORIEN, SORT_FELDER, katMeta, kategorieReihenfolge, BEARB_STATUS, bearbMeta, istAutoName } from "../logic.js";
 // §12.1/§12.2 — doublons et complétude par Baustelle.
 import DokumentPruefung from "./DokumentPruefung.jsx";
 // 04.09.2026, S68 — la PRÜFUNG d'UNE pièce : stand + note + demande au porteur.
@@ -627,7 +627,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                 {zeilen.map((d) => (
                   <tr key={d.id} data-anker={"datencenter.dokument." + d.id}>
                     <td data-l={tt("Kategorie")}><span className="wchip">{katMeta(d.kategorie).ic} {tt(katMeta(d.kategorie).label)}</span></td>
-                    <td className="b" data-l={tt("Dokument")}>{d.name}
+                    <td className="b" data-l={tt("Dokument")}>{dokName(d.name)}
                       {" "}
                       {d.bearbeitet && <span className="wchip blue">{tt("bearbeitet")}</span>}
                       {d.zuordnungHerkunft && <div className="fns">{tt("Zugeordnet von")} {d.zuordnungHerkunft}</div>}
@@ -637,7 +637,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                           {tt("Gefunden über")}: {fundGruende.get(String(d.id)).map((g) => `${g.wort} → ${tt(FUND_FELD_LABEL[g.feld] || g.feld)}`).join(" · ")}</div>}</td>
                     <td data-l={tt("Zuordnung")}>{d.bezug || "—"}</td>
                     <td data-l={tt("Datum")}>{datumLabel(d.datum)}</td>
-                    <td data-l={tt("Von")}>{d.wer || "—"}</td>
+                    <td data-l={tt("Von")}>{werWort(d.wer)}</td>
                     <td className="no-print" data-l={tt("Stand")}>
                       {/* 16.10.2026 · BUGS-947 S102-7 — LA CORBEILLE AVAIT
                           ENCORE SON MENU. Les lignes du Papierkorb portent le
@@ -861,3 +861,41 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
 }
 
 export { KATEGORIEN };
+
+// ============================================================
+//  SIM5 · X16-LANG (21.10.2026) — L'ECRAN DEMANDE LA TRADUCTION.
+//
+//  Mesure d'origine : `ist/formes-X16.json` sur `origin/sim5/mesure-s5`,
+//  niveau BROWSER_STAGING, ecran `datencenter`, sous p-rolle-unterkunft et
+//  p-rolle-fahrgemeinschaft, en fr, en, tr, pl et ro. Deux colonnes du
+//  tableau peignaient un MOT DE LA MAISON tel quel :
+//    · « Von » rendait `d.wer` brut — « Lohnbuchhaltung », « Einsatzleitung »,
+//      « LN-Management » restaient allemands alors que le dictionnaire porte
+//      les trois (ABW-X16-LANG-01/-04/-07/-10/-13 : « le mot est possede et
+//      jamais demande ») ;
+//    · « Dokument » rendait `d.name` brut, donc aussi le nom que le centre
+//      pose lui-meme faute de nom de fichier (ABW-X16-LANG-02/-05/-08/-11/-14).
+//
+//  CE QUI N'EST PAS TRADUIT, ET POURQUOI. Ces deux champs portent tantot une
+//  DONNEE (le nom d'une personne, le nom d'un fichier depose), tantot un MOT
+//  DE LA MAISON. Un `tt` pose sur toute la valeur traduirait un fichier
+//  nomme « Rechnung » et une personne qui s'appellerait comme un profil : on
+//  ne traduit donc que ce qui EST un mot de la maison, et la table le dit —
+//  `DROLE_LABEL` pour les profils, `istAutoName` (logic.js) pour les noms
+//  que le centre pose. Tout le reste sort tel qu'il est entre.
+// ============================================================
+const ROLLEN_WORTE = new Set(Object.values(DROLE_LABEL).map((l) => String(l).trim()));
+
+/** Le « Von » d'une piece : le mot d'un profil se traduit, un nom non. */
+function werWort(v) {
+  const s = String(v == null ? "" : v).trim();
+  if (!s) return "—";
+  return ROLLEN_WORTE.has(s) ? tt(s) : s;
+}
+
+/** Le nom d'une piece : celui du fichier sort tel quel, celui que le centre
+ *  a pose faute de fichier nomme est un mot de la maison. */
+function dokName(n) {
+  const s = String(n == null ? "" : n).trim();
+  return istAutoName(s) ? tt(s) : n;
+}

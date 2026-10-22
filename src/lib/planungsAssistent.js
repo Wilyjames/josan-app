@@ -15,7 +15,7 @@
 // ============================================================
 import { meldePlanbarkeit } from "./sentinelle.js";
 import { slug, clean, namensSchluessel, arbzgSchluessel, arbzgHinweise } from "./format.js";
-import { isoDay, dayDate } from "./dates.js";
+import { isoDay, dayDate, minutenSeitBasis } from "./dates.js";
 import { maByName, rateFor } from "./lohn.js";
 import { weekEinsaetze, geplanteSchicht } from "./woche.js";
 import { istAbgeleiteteSid } from "./schichtId.js";
@@ -92,12 +92,12 @@ export function arbzgMap(week) {
     return clean(e.sid) || clean(D && D.sid);
   };
   const dienste = (list) => {
-    const out = []; const index = new Map();
+    const out = [], index = new Map(), mb = (t, mi) => { const v = minutenSeitBasis(week && week.monday, t, mi); return v == null ? t * 1440 + mi : v; };
     for (const e of list) {
       const [vh, vm] = (e.von || "0:0").split(":").map(Number);
       const [bh, bm] = (e.bis || "0:0").split(":").map(Number);
-      let s0 = e.tag * 1440 + vh * 60 + vm, en = e.tag * 1440 + bh * 60 + bm;
-      if (en <= s0) en += 1440;
+      let s0 = mb(e.tag, vh * 60 + vm), en = mb(e.tag, bh * 60 + bm);
+      if (en <= s0) en = mb(e.tag + 1, bh * 60 + bm);
       const sid = sidDerZelle(e);
       // LA CELLULE — meme Kasten, meme jour, meme personne : deux lignes d
       // equipe d une seule vacation (`weekEinsaetze` prend les bornes sur le

@@ -42,7 +42,7 @@
 //  moyenne ; ⑦ tombe dès qu'un libellé porte un chiffre ou un paragraphe.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { emptyBlock } from "../woche.js";
+import { emptyBlock, ruheVerstoesse } from "../woche.js";
 import { arbzgMap } from "../planungsAssistent.js";
 import { namensSchluessel } from "../format.js";
 import {
@@ -355,5 +355,90 @@ describe("G2 ⑧ l'ordre des verdicts", () => {
       einstellungen: sd({ torAktiv: true, ausgleichszeitraum: "24_wochen", nachtRegel: true }) });
     expect(r.urteil).toBe(ARBZG_URTEIL.nicht_bewertet);
     expect(r.befunde[0].text).toBe(ARBZG_TEXT.ohne_messung);
+  });
+});
+
+// ============================================================
+//  G2 ⑨ · LA TROISIÈME LOI DU REPOS ENTRE DANS LE CROISEMENT (21.10.2026).
+//
+//  POURQUOI CETTE SECTION EXISTE. Ce banc a été écrit pour empêcher que
+//  « deux lois du même nom divergent » — c'est l'en-tête d'`arbzg.js`. Il
+//  croisait `arbzgMap` contre `arbzgMessung`, c'est-à-dire LES DEUX JUMELLES
+//  QUI COMPTENT DÉJÀ PAREIL : toutes deux additionnent `jour × 1440 +
+//  minutes`. La TROISIÈME loi du repos, `ruheVerstoesse` (woche.js), compte
+//  en temps réellement écoulé, et le banc ne la citait nulle part — zéro
+//  occurrence, vérifié le 21.10 par la ligne O3.
+//
+//  Résultat : trente-deux tests verts, et une divergence d'une heure pleine
+//  qui passait dessous. UNE GARDE QUI SE COMPARE À ELLE-MÊME RESTE VERTE.
+//
+//  CE QUE CETTE SECTION AJOUTE, ET CE QU'ELLE N'ENLÈVE PAS. Rien au-dessus
+//  n'est touché : aucune assertion retirée, aucun seuil déplacé. On ajoute le
+//  troisième terme au croisement, et on le joue sur les semaines qui portent
+//  un changement d'heure — les seules où les trois lectures peuvent se
+//  séparer. Sur une semaine ordinaire les trois disaient déjà la même chose,
+//  et le témoin ci-dessous le tient pour que la section ne puisse pas devenir
+//  verte en ne mesurant plus rien.
+//
+//  Décision de Wilfrid du 21.10.2026 : la durée se compte en temps écoulé,
+//  pour le repos et pour la paie. `ruheVerstoesse` est donc l'arbitre, et les
+//  deux jumelles doivent la suivre.
+// ============================================================
+const LUNDIS = {
+  "semaine ordinaire": new Date(2026, 7, 17),   // 17.08.2026, aucun changement d'heure
+  "nuit de 25 h (octobre)": new Date(2026, 9, 19),  // 19.10.2026
+  "nuit de 23 h (mars)": new Date(2026, 2, 23),     // 23.03.2026
+};
+const SA = 5, SO = 6;
+
+function mkWocheAm(monday, stunden) {
+  const b = emptyBlock();
+  const tage = Object.keys(stunden).map(Number);
+  for (const d of tage) {
+    b.titles[d] = "P-G2-MUSTERSTADT";
+    b.days[d] = { ...b.days[d], uhrzeit: stunden[d], status: "Erfolgreich" };
+  }
+  b.pers = [mkPers(NAME, tage)];
+  return { tag: "G2-DST", monday: monday.toISOString(), blocks: [b] };
+}
+
+/** Les trois lectures du repos du dimanche, pour une même semaine. */
+function dreiLesungen(w) {
+  const luecke = arbzgMessung(w, NAME).ruheLuecken.find((l) => l.tag === SO);
+  return {
+    messung: luecke ? luecke.minuten < ARBZG_MINUTEN.ruhe : false,
+    karte: (arbzgMap(w)[`${KEY}|${SO}`] || []).includes("<11h Ruhe"),
+    radar: ruheVerstoesse({ weeks: [w] }).some((v) => v.gap < 11),
+    minuten: luecke ? luecke.minuten : null,
+  };
+}
+
+describe("G2 ⑨ les TROIS lois du repos ne divergent pas, changement d'heure compris", () => {
+  for (const [nom, lundi] of Object.entries(LUNDIS)) {
+    it(`${nom} · un repos qui tient : les trois se taisent ensemble`, () => {
+      const l = dreiLesungen(mkWocheAm(lundi, { [SA]: "08:00-16:00", [SO]: "08:00-16:00" }));
+      expect(l, `${nom} — aucune des trois ne crie`).toMatchObject({ messung: false, karte: false, radar: false });
+    });
+
+    it(`${nom} · un repos trop court : les trois le disent ensemble`, () => {
+      const l = dreiLesungen(mkWocheAm(lundi, { [SA]: "08:00-22:00", [SO]: "04:00-12:00" }));
+      expect(l, `${nom} — les trois voient la même violation`).toMatchObject({ messung: true, karte: true, radar: true });
+    });
+  }
+
+  it("octobre : un repos réellement de 11:30 h ne prend AUCUN constat, par les trois portes", () => {
+    const l = dreiLesungen(mkWocheAm(LUNDIS["nuit de 25 h (octobre)"], { [SA]: "14:00-22:00", [SO]: "08:30-16:00" }));
+    expect(l.minuten, "la mesure compte les instants, pas l'horloge").toBe(690);
+    expect(l, "aucun faux constat sur une nuit de 25 h").toMatchObject({ messung: false, karte: false, radar: false });
+  });
+
+  it("mars : un repos réellement de 10 h PREND un constat, par les trois portes", () => {
+    const l = dreiLesungen(mkWocheAm(LUNDIS["nuit de 23 h (mars)"], { [SA]: "13:00-21:00", [SO]: "08:00-16:00" }));
+    expect(l.minuten, "dix heures réelles, même si l'horloge en affiche onze").toBe(600);
+    expect(l, "le radar n'est pas muet pendant une violation réelle").toMatchObject({ messung: true, karte: true, radar: true });
+  });
+
+  it("le banc cite bien la troisième loi — une garde qui se compare à elle-même reste verte", () => {
+    expect(typeof ruheVerstoesse, "`ruheVerstoesse` est croisée ici, pas seulement nommée").toBe("function");
   });
 });

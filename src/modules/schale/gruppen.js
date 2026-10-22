@@ -42,7 +42,7 @@
 //  C'est ce qui réalise « 62 entrées, puis 15 » sans jamais masquer le
 //  chemin que l'on est en train de parcourir.
 // ============================================================
-import { UI_LOKAL_KEY } from "../../lib/geraete-schluessel.js";
+import { anzeigeStand, anzeigeSchreiben } from "../../lib/geraete-konto.js";import { UI_LOKAL_KEY } from "../../lib/geraete-schluessel.js";
 
 /** Le champ de `josan:anzeige` où vit le repli. Il n'est PAS dans
  *  `UI_LOKALE_FELDER` : ce n'est pas un réglage de police, et `lokaleAnzeige()`
@@ -57,9 +57,9 @@ export const GRUPPEN_FELD = "gruppen";
  *  Rend {} si le navigateur refuse le stockage — jamais une exception. */
 export function gruppenLesen() {
   try {
-    const roh = globalThis.localStorage && globalThis.localStorage.getItem(UI_LOKAL_KEY);
-    const o = roh ? JSON.parse(roh) : null;
-    const g = o && typeof o === "object" ? o[GRUPPEN_FELD] : null;
+    const g = anzeigeStand(globalThis.localStorage)[GRUPPEN_FELD];
+    // 22.10.2026 — LA CLÉ NE SE LIT PLUS EN DIRECT. `anzeigeStand` remet
+    // `josan:anzeige` en face du compte connecté avant de la rendre.
     if (!g || typeof g !== "object" || Array.isArray(g)) return {};
     const aus = {};
     for (const k of Object.keys(g)) if (typeof g[k] === "boolean") aus[k] = g[k];
@@ -74,29 +74,29 @@ export function gruppenLesen() {
  *  Rend false si le navigateur refuse — jamais une exception. */
 export function gruppenSchreiben(karte) {
   try {
-    const roh = globalThis.localStorage.getItem(UI_LOKAL_KEY);
-    // BUGS-947 · S187-2 — UNE CLÉ ABÎMÉE EMPÊCHAIT TOUT RANGEMENT, POUR
-    // TOUJOURS. Le `JSON.parse` vivait sous le même `try` que l'écriture :
-    // un contenu illisible (une écriture coupée, un autre outil passé par
-    // là) le faisait lever, la fonction rendait `false`, et le repli des
-    // groupes n'était PLUS JAMAIS rangé sur cet appareil — chaque ouverture
-    // repartait des 62 entrées dépliées, sans qu'aucun message ne le dise.
-    // La lecture est donc isolée : illisible, on repart d'un objet propre.
-    //
-    // CE QUE ÇA COÛTE, ET C'EST ASSUMÉ : les autres réglages que portait la
-    // clé abîmée (la police, par exemple) ne sont pas récupérés — ils ne
-    // l'étaient pas davantage avant, puisque personne ne pouvait les lire.
-    // Le soin du commentaire ci-dessus — ne jamais écraser ce qu'un autre
-    // écran vient d'écrire — tient toujours pour une clé LISIBLE, qui est le
-    // cas de tous les jours.
-    let frisch = {};
-    try { frisch = roh ? JSON.parse(roh) : {}; }
-    catch { /* clé abîmée : rien à préserver, on repart propre */ }
-    const basis = frisch && typeof frisch === "object" && !Array.isArray(frisch) ? frisch : {};
     const propre = {};
+    // 22.10.2026 · DÉCISION DE WILFRID, lecture (c) — PAR COMPTE, SUR
+    // L'APPAREIL. Ces deux accès lisaient et écrivaient `josan:anzeige` EN
+    // DIRECT, sans le compte : au premier rendu qui suit une connexion, le
+    // repli du compte PRÉCÉDENT pouvait être lu, et une écriture atterrir
+    // dans SA case. Ni droit ni argent — mais le menu de quelqu'un n'est pas
+    // le nôtre, et l'autorité est unique : `geraete-konto.js`, elle seule.
+    // La relecture FRAÎCHE d'avant (leçon « archive hors miroir ») et la
+    // lecture isolée du parse (BUGS-947 · S187-2 : une clé abîmée ne doit
+    // plus bloquer le rangement POUR TOUJOURS) vivent désormais chez elle,
+    // mot pour mot, une case plus bas.
+    //
+    // ⚠ LA SONDE, qui n'est pas une coquetterie (S187-2, clause ③). Chez
+    // l'autorité, `rohLesen` avale TOUT ce que la lecture lève — le refus du
+    // navigateur compris. C'est juste pour l'affichage, mais ici cela dirait
+    // `true` sur un poste qui REFUSE de se laisser lire, et un rangement qui
+    // se dit réussi sur un magasin muré est le pire des deux mondes. On
+    // touche donc la clef une fois, sans rien en faire : abîmée, on continue ;
+    // REFUSÉE, cela lève et le `catch` rend `false`, comme avant ce lot.
+    globalThis.localStorage.getItem(UI_LOKAL_KEY);
     for (const k of Object.keys(karte || {})) if (typeof karte[k] === "boolean") propre[k] = karte[k];
-    globalThis.localStorage.setItem(UI_LOKAL_KEY, JSON.stringify({ ...basis, [GRUPPEN_FELD]: propre }));
-    return true;
+    return anzeigeSchreiben(globalThis.localStorage, (o) => { o[GRUPPEN_FELD] = propre; return o; });
+    /* Elle rend déjà true (rangé) / false (refus) : le `return true` d'avant. */
   } catch { return false; }
 }
 
