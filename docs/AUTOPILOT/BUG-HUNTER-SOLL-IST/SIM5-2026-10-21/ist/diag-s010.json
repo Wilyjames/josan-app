@@ -1,0 +1,34 @@
+{
+  "id": "diag-S010-S013-2210",
+  "ligne": "S1-bureau",
+  "mesure_le": "2026-10-22T08:36:01.663Z",
+  "build_servi": "index-DDW1eYaE.js",
+  "preuve_brute": "evidence/chap3-journal/diag-S010-S013-2026-10-22T08-36-27-333Z.json, evidence/diag-S010-S013-2210/*.png",
+  "methode": "Toast lu EXCLUSIVEMENT sur [data-testid=\"toast\"] + son attribut data-typ (jamais .toast ni [class*=toast], pieges documentes). Reseau capture en URL COMPLETE (methode + chemin + query string app_state?key=eq....) pour distinguer state:verwaltung de state:eventlog/notifv2.",
+  "S010": {
+    "geste": "Sous p-rolle-verwaltung, /dokumente, « ＋ Typ » -> Name=« SIM5 — diag S010 (22.10) » -> Speichern.",
+    "toast": "ABSENT (present:false) — aucun [data-testid=toast] n'apparait, ni succes ni erreur.",
+    "resultat_ecran": "ligne_creee_visible=false, form_encore_ouvert=true : le formulaire reste ouvert, aucune nouvelle ligne n'apparait dans le tableau des Dokumenttypen.",
+    "reseau": "3 PATCH /rest/v1/app_state reussies (200), TOUTES sur state:notifv2, state:eventlog ou state:eventlog_stand. AUCUNE sur state:verwaltung.",
+    "a_ecrit_state_verwaltung": false,
+    "a_ecrit_state_eventlog_seulement": true,
+    "lecture": "SIGNATURE D'UN REFUS DE LA GARDE TORWACHE (CONSIGNES-SIM5.md §0 bis note 07h, SOLL-TO-DECIDE-S010-DROIT-01) : la donnee du Dokumenttyp n'est jamais ecrite dans state:verwaltung, seul le bruit de fond (notification, journal d'evenements) est pose. ANCIEN RESULTAT IDENTIQUE (21.10, evidence/_diag-s010/diag.json) : confirme sur le build ACTUEL (index-DDW1eYaE.js), ce n'est pas une regression ponctuelle, c'est stable."
+  },
+  "S013": {
+    "sujet": "M01 (Alice Muster)",
+    "geste": "Sous p-rolle-verwaltung, /dokumente, Alice Muster selectionnee (waehlen: hauswahl, correspondance exacte), « Dokument hinzufügen » -> type « Prüfungsschein 150 SA Sakra » -> dates 2026-09-21/2027-11-02 -> Speichern.",
+    "toast": "ABSENT (present:false), meme symptome que S010.",
+    "resultat_ecran": "ligne_visible=false : le document n'apparait pas dans l'Unterlagenkasten d'Alice.",
+    "reseau": "3 PATCH /rest/v1/app_state reussies (200), TOUTES sur state:notifv2/eventlog/eventlog_stand. AUCUNE sur state:verwaltung.",
+    "a_ecrit_state_verwaltung": false,
+    "lecture": "MEME SIGNATURE EXACTE que S010 : refus silencieux, pas de toast, pas d'ecriture state:verwaltung. Confirme l'ecart deja nomme par la passe precedente (BLANC-S1-chap3-005, S013/S017/S019/S020 tous au meme symptome) sur le build ACTUEL."
+  },
+  "ce_que_ca_exclut": "Les deux gestes testes (creation de Dokumenttyp, ajout de Dokument) n'ont AUCUNE date d'octobre 2026 en jeu (dates fixees au 2026-09-21/2027-11-02 pour S013 ; S010 n'a pas de date du tout) : X04 CLOSED MONTH n'est PAS la cause de ce symptome. Ce n'est pas non plus un refus de DROIT visible : aucun des trois motifs exacts attendus (« Name ist Pflicht », « Dokumenttyp bereits vorhanden », « Keine Berechtigung: Rolle ... ») n'a ete affiche — il n'y a eu AUCUN message du tout, succes ou echec.",
+  "ecart_candidat": {
+    "id": "ABW-S010-S013-ECRITURE-SILENCIEUSE",
+    "enonce": "La creation d'un Dokumenttyp (S010) et l'ajout d'un Dokument (S013) sous p-rolle-verwaltung echouent SILENCIEUSEMENT : aucun toast (succes ou erreur), la donnee n'atteint jamais state:verwaltung (seuls state:notifv2/eventlog/eventlog_stand sont ecrits), et l'ecran ne montre ni la nouvelle ligne ni un message explicatif. Viole potentiellement X05 MISSING REASON (un refus doit porter un motif lisible) ET le droit de lecture/ecriture attendu par le contrat verwaltung-dokumenttyp-anlegen / verwaltung-dokument-hinzufuegen.",
+    "statut": "RENFORCE, toujours pas contre-verifie par une autre ligne (regle §8 CONSIGNES-SIM5.md) : deux occurrences independantes (S010, S013), meme machine, meme build, meme signature reseau exacte, coherente avec la mesure du 21.10 (evidence/_diag-s010) ET avec la demande S4->S1 PSA-STOCK-DELIVERED restee ouverte pour la MEME raison (DEMANDES-MA.jsonl ligne 6 : l'article PSA-EX-01 ne persiste pas non plus).",
+    "porte_suspectee": "verwaltungRepository (ecriture Dokumenttyp/Dokument), garde torWache(\"verwaltung\", ...) possiblement appelee mais dont le refus n'est jamais remonte a l'ecran (pas de throw propage, ou toast non declenche cote UI) — a verifier par une ligne de correction (lecture de code, hors de mon role de mesure).",
+    "ferme_quand": "une ligne de correction lit verwaltungRepository et le composant /dokumente pour confirmer si torWache refuse en silence ou si l'ecriture echoue pour une autre raison (ex. validation cote client qui ne soumet jamais le POST reel, ou promesse rejetee non catchee)."
+  }
+}
