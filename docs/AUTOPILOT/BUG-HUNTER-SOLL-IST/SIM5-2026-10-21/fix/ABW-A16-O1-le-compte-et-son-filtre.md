@@ -97,3 +97,24 @@ nombre à l'écran, pas une autre lecture du même : à décider, non à suppose
 * `styles.js` : 21274 lignes **inchangées**, gabarit vérifié après écriture
   (`css.length = 1432472`) ;
 * 240 voisins ciblés en cours de jeu au moment de ce commit.
+
+---
+
+## 8. AMENDEMENT DU 22.10 AU SOIR — le compte a changé de maison
+
+Ce document décrit `maBestZaehlung`, qui **n'existe plus**. La coordination a
+tranché le même soir, et elle avait raison : **une fonction locale à `App.jsx`
+n'est importable par personne**, et le même nombre était demandé par trois
+écrans (la carte du Mitarbeiter, le board de la Dispo, la Personalakte).
+
+Le compte vit désormais dans `bestaetigung/logic.js` — `zaehlungVon`,
+`unbestaetigteVon`, `standProPerson`, `STAND_WORT` — et les trois écrans le
+**lisent**. Ce qui reste dans `App.jsx` n'est que le **passage** à la liste de
+cartes de cet écran, par identifiant.
+
+Ce qui est écrit ci-dessus **reste vrai du raisonnement** — le dû et non
+l'affiché, « unbestätigt » et non « offen », le filtre qui ne referme pas la
+semaine sur elle-même — et **faux de l'emplacement**. Le détail est dans
+`fix/ABW-A16-BUREAU-O1-un-mot-un-juge-cinq-etats.md`, et mon banc d'écran a été
+remesuré en conséquence (il tenait l'arithmétique ; il tient maintenant ce qui
+est à l'écran, 13/13).
