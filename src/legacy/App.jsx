@@ -20670,7 +20670,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
       return;
     }
     // S04 — la porte pure décide (bloc au-dessus de `saveIst`), l'écran applique.
-    const meldung=istMeldung({vorher:ist[e.id],plan:{von:e.von,bis:e.bis},ist:{von,bis}});
+    const meldung=istMeldung({vorher:ist[e.id],plan:{von:e.von,bis:e.bis},ist:{von,bis},datum:dd||e.date||null});   // X18 : le jour de la Schicht, sinon la nuit du changement d heure se compte au tour d horloge
     if(meldung.neu){
       setIst(p=>({...(p||{}),[e.id]:{von,bis,st,ts:new Date().toISOString(),plan:e.net}}));
       logEreignis({domaene:"durchfuehrung",aktion:"ist_gemeldet",akteur:name,
@@ -21150,7 +21150,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                 // tête son plan (13:00–23:00) pour savoir ce qu'il déclare.
                 // C'est ce chiffre-là qui part au Lohn — il se lit, il ne se
                 // calcule pas.
-                const abwIst=rec?istAbweichung({plan:{von:e.von,bis:e.bis},ist:{von:rec.von,bis:rec.bis}}):null;
+                const abwIst=rec?istAbweichung({plan:{von:e.von,bis:e.bis},ist:{von:rec.von,bis:rec.bis},datum:dd||null}):null;   // X18 : le meme jour que la cellule, deja gardé par `dd&&dd<=new Date()` au-dessus
                 return(<div className="mc-ln no-print" data-testid="mc-ln-ist">
                   <span className="fns" style={{fontWeight:800}}>{tt("🕒 Ist:")}</span>
                   {rec?<span className="fns">{rec.von}–{rec.bis} · {rec.st==="ok"?<span style={{color:C.green,fontWeight:800}}>{tt("bestätigt")}</span>:rec.st==="abgelehnt"?<span style={{color:C.red}}>{tt("abgelehnt")}</span>:tt("wird geprüft")}</span>
