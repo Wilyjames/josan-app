@@ -1579,3 +1579,25 @@ bout en bout (d3ff1b470, 5 866 voisins), BESTAETIGUNG-RES-MUET (92681184a),
 130000 (staging d'abord — toujours pas confirmee posee), Doppelbelegung O1.
 
 **19 h 35 — TEMOIN « AVANT » de la fenetre d'observation du train 1, releve APRES 000500 (comme le coordinateur l'exige) :** production, delta 30 s en lecture seule : +462 transactions (15,4/s), lectures de valeur app_state +244 (8/s — contre 233/s au pic de 16 h 30), ecritures app_state +67 (2,2/s), realtime list_changes +60 appels pour 681 ms de CPU serveur (le decodeur ne brule plus). Regime SAIN. Toute lenteur encore ressentie par l'equipe vient desormais des onglets non recharges (Ctrl+F5) ou du temps reel sur filets de 20 s, pas de la base. Ce releve est la base de comparaison de la pose de ce soir.
+
+## 22.10, 19 h 45 — RÉPARTITION du coordinateur cloud : chaque ligne a un travail nommé
+
+Train 1 (ce soir) = `9fc703d83` (fanout seul), suite complète et pose par la
+coordination principale, au mot de Wilfrid. Base du train 2 poussée :
+**`sim5/train-2-base` = `b51cdca9c`** (877d188a0 + O2 + gestes liens + relevé
+c3c3a710c ; seul rouge connu : `lauf4/liens` ⑧).
+
+| Ligne | Travail | Branche |
+|---|---|---|
+| O1 | Doppelbelegung codée (5114c36ab) → puce à clé normalisée (§0 bis 19 h 05) → rouge préexistant `i2-das-kabel` (LNView `nurLesen`) | sim5/korrektur-o1 |
+| O4 | finir l'inventaire X05 « résultat muet » de son périmètre, état et shas | sim5/korrektur-o4 |
+| O6 | rouge préexistant A15 einsatzsteuerung (40)(77), au titre de §9 (O3 inactive) | sim5/korrektur-o6 |
+| Lot A | banc OUVERT S010 d'O2 (une écriture qui ne répond jamais tient sa clé) : rouge → vert | sim5/korrektur-s010 |
+| Lot B | rouge préexistant `audit-schirm-rendu` ⑨ : bisect, cause, correctif ou question | sim5/korrektur-audit-rendu |
+| Lot C | chaîne du LAUF 4 relancée par ses outils sur la base du train 2 (liens ⑧, kontrollen ①③, leser-anker ⑬), additive prouvée | sim5/train-2-lauf4 |
+| Istzeiten | fusion sur la base du train 2, voisins, manifeste `fix/FEATURE-ISTZEITEN-TRAIN-2.md` (au seul mot de Wilfrid) | sim5/train-2-istzeiten |
+| Coordinateur cloud | conf2-version (vert, `d3ff1b470`), BESTAETIGUNG-RES-MUET (vert, `92681184a`), intégration (fusion liens en banc), composition du train 2 | sim5-koordinateur, sim5/integration |
+| 11 lignes de mesure | **AUCUNE connexion** (staging en 503, limiteur) jusqu'au signal **« STAGING PRÊT »** écrit ICI ; d'ici là : classer chaque échec depuis 15 h 50 (BLOCKED_ENV / écart avec preuve), écrire l'ordre de reprise en une passe, marquer les écarts corrigés sur branche | leurs kap-* |
+
+Priorités de mesure après le signal : S028 (verrou), puis S034 (chapitre 7 : la
+confirmation par l'Einsatzleitung, jamais mesurée — l'incident de 17 h 15).
