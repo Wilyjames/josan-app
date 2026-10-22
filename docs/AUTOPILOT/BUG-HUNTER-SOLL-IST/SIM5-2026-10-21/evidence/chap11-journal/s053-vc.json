@@ -1,0 +1,14 @@
+[
+  {
+    "etape": "S053.P01-SIM5-VC",
+    "ok": true,
+    "detail": "historie: Elena Beispiel von 04.11.26 bis 05.11.26 · p-rolle-fuhrpark@josan-test.invalid · 21.10.26 ✎ bearbeiten 🗑 löschen ",
+    "t": "2026-10-21T21:22:44.827Z"
+  },
+  {
+    "etape": "S053.P03-disponibilite-ABC",
+    "ok": true,
+    "detail": "chips personne relus sans recouvrement : {\"SIM5-VA\":\"👤 NIEMAND ZUGEORDNET\",\"SIM5-VB\":\"👤 NIEMAND ZUGEORDNET\",\"SIM5-VC\":\"👤 NIEMAND ZUGEORDNET\"}",
+    "t": "2026-10-21T21:22:45.347Z"
+  }
+]
