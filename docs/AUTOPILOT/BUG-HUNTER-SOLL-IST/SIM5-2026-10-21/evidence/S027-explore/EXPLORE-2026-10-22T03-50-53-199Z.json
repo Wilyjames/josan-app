@@ -1,0 +1,103 @@
+{
+  "build_servi": "index-DDW1eYaE.js",
+  "maison_posee": {
+    "ok": true,
+    "haus": true,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/plan",
+    "versuche": 12
+  },
+  "navigation": {
+    "ok": true,
+    "grund": "déjà sur /plan"
+  },
+  "pathname": "/plan/kw43-2026",
+  "etat_semaine": {
+    "semaineTxt": null,
+    "noms_kasten_ouverts": [],
+    "titres_lignes_wochenboard": [
+      "VT2609-B01 Frankfurt",
+      "VT2609-B01 Frankfurt",
+      "VT2609-B01 Frankfurt",
+      "VT2609-B01 Frankfurt",
+      "VT2609-B01 Frankfurt",
+      "VT2609-B07 Kaiserslautern",
+      "VT2609-B07 Kaiserslautern",
+      "VT2609-B07 Kaiserslautern",
+      "VT2609-B05 Darmstadt",
+      "VT2609-B05 Darmstadt",
+      "VT2609-B05 Darmstadt",
+      "VT2609-B02 Mannheim",
+      "VT2609-B02 Mannheim",
+      "VT2609-B02 Mannheim",
+      "VT2609-B02 Mannheim",
+      "VT2609-B03 Karlsruhe",
+      "VT2609-B03 Karlsruhe",
+      "VT2609-B03 Karlsruhe",
+      "VT2609-B03 Karlsruhe",
+      "VT2609-B04 Saarbrücken",
+      "VT2609-B04 Saarbrücken",
+      "VT2609-B04 Saarbrücken",
+      "VT2609-B04 Saarbrücken",
+      "VT2609-B06 Nürnberg",
+      "VT2609-B06 Nürnberg",
+      "VT2609-B06 Nürnberg",
+      "＋ Neue Baustelle"
+    ]
+  },
+  "boutons_ajout": [
+    {
+      "index": 0,
+      "disabled": false,
+      "titre": "Baustelle hinzufügen"
+    },
+    {
+      "index": 1,
+      "disabled": false,
+      "titre": "Baustelle hinzufügen"
+    },
+    {
+      "index": 2,
+      "disabled": false,
+      "titre": "Baustelle hinzufügen"
+    },
+    {
+      "index": 3,
+      "disabled": false,
+      "titre": "Baustelle hinzufügen"
+    },
+    {
+      "index": 4,
+      "disabled": false,
+      "titre": "Baustelle hinzufügen"
+    },
+    {
+      "index": 5,
+      "disabled": false,
+      "titre": "Baustelle hinzufügen"
+    },
+    {
+      "index": 6,
+      "disabled": false,
+      "titre": "Baustelle hinzufügen"
+    }
+  ],
+  "jours_entetes": [],
+  "entetes_colonnes": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+  ],
+  "html_longueur": 1606490,
+  "bouton_woche_anlegen": {
+    "present": false
+  },
+  "texte_visible_extrait": "🎓 Tutorial PLANUNG 140 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 120 Datencenter Material 1 Material-QR 19 Notation & Stellungnahme KOMMUNIKATION 20 › ▾ WhatsApp Bestätigungen 14 Durchführung Mitteilungen 1 Anträge 5 Abwesenheiten SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Cockpit Monat & Statistik MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft FUHRPARK › ▾ Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug VERWALTUNG › ▾ Lohn QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen 🌙 100 % 🔑 Standard ▾ Abmelden Wochenplan ‹ KW 43 · 19.10-25.10.26 ▾ › 99+ 🔎 🌙 Deutsch ▾ 🔑 PLANUNG "
+}

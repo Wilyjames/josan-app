@@ -1,15 +1,15 @@
 {
   "schema": "sim5-welt-v1",
   "run_id": "SIM5-2026-10-21",
-  "maj_le": "2026-10-21T21:15:00+02:00",
-  "etat": "Chapitre 2 joue (S1), chapitre 1 toujours partiel : les cinq fiches Mitarbeiter existent (stable, revérifié par recherche filtrée) ; deux connexions reelles abouties (M01, M05), trois en attente (M02-M04, BLOCKED_ENV, machine chargee, a reprendre). Chapitre 2 : le client KUNDE-MUSTER N'EXISTAIT PAS ENCORE sur le staging — CREE dans cette passe (type LNW = FWD, periodicite = regle standard de la maison), persistance verifiee. Combinaison 302 (SAS/BAE, pour le double-metier de C) confirmee active. S008 (Lohnbuchhaltung) non joue : compte p-rolle-lohn appartient a S2.",
+  "maj_le": "2026-10-22T09:40:00+02:00",
+  "etat": "Chapitre 2 joue (S1), chapitre 1 toujours partiel : les cinq fiches Mitarbeiter existent (stable, revérifié par recherche filtrée) ; deux connexions reelles abouties (M01, M05), trois en attente (M02-M04, BLOCKED_ENV, machine chargee, a reprendre). Chapitre 2 : le client KUNDE-MUSTER N'EXISTAIT PAS ENCORE sur le staging — CREE dans cette passe (type LNW = FWD, periodicite = regle standard de la maison), persistance verifiee. Combinaison 302 (SAS/BAE, pour le double-metier de C) confirmee active. S008 (Lohnbuchhaltung) non joue : compte p-rolle-lohn appartient a S2. CHAPITRE 6 (22.10, S1-planung) : les chantiers A/B/C CREES et verifies persistants (voir baustellen ci-dessous) -- la clef de voute attendue par cinq trains est posee. Fait majeur decouvert en cours de route : OCTOBRE 2026 EST CLOS sur ce staging partage (fait d'environnement, pas un defaut Josan) -- voir ist/kapitel-06.json#constat_octobre_clos, ca concerne toute ligne qui daterait un geste d'octobre.",
   "comptes": {
     "bureau_p_rolle": [
       { "compte": "p-rolle-master", "etat": "ouvert et verifie (session S1)" },
       { "compte": "p-rolle-verwaltung", "etat": "ouvert et verifie (session S1)" },
       { "compte": "p-rolle-chefin", "etat": "ouvert et verifie (preuve du 21.10 matin, meme campagne)" },
       { "compte": "p-rolle-teamleiter", "etat": "ouvert et verifie (preuve du 21.10 matin, meme campagne)" },
-      { "compte": "p-rolle-einsatzleiter", "etat": "instable : connexion reussie une fois sur quatre essais relevés ce jour, cause distinguée « Keine Verbindung zum Server » — constat ouvert, non bloquant pour les chapitres 1-2 (COORDINATION.md)" }
+      { "compte": "p-rolle-einsatzleiter", "etat": "RECONNECTE ET STABLE le 22.10 (S1-planung) : une tentative a froid (etat de session absent), puis une dizaine de connexions reussies de suite ce jour, 0 echec, aucun bandeau d'erreur. Le constat BLANC-S1bis-002 (kein_netz) ne s'est pas reproduit cette fois — ferme a titre provisoire, reste a contre-verifier par une ligne distincte avant fermeture definitive (CONSIGNES-SIM5.md §8)." }
     ],
     "mitarbeiter_p_sim5_m0x": [
       { "compte": "p-sim5-m01@josan-test.invalid", "etat": "invite, mot de passe pose, email confirme, CONNEXION REELLE ABOUTIE", "fiche": "Alice Muster" },
@@ -20,7 +20,12 @@
     ],
     "note": "Les 15 p-rolle-* existent deja cote Supabase staging (poses par une campagne anterieure, rollen-konten.mjs). Les 5 p-sim5-m0x sont NES dans cette passe (S002, chapitre 1), par invitation depuis leur fiche (Stammdaten), jamais crees directement par un script."
   },
-  "baustellen": { "A": null, "B": null, "C": null, "note": "Non creees : chapitre 5-6 (S023-S031) pas encore joue." },
+  "baustellen": {
+    "A": { "nom": "Musterstadt A - déroulement nominal", "ref": "SIM-A", "kunde": "KUNDE-MUSTER", "uhrzeit": "08:00-16:30", "projekt_nr": "SIM-A", "adresse": "Musterstadt", "semaine": "KW45 (02-06.11.2026, calendrier fige de la fixture), chaque jour ouvre (Lundi-Vendredi, 5 Kasten)", "cree_le": "2026-10-22 (S1-planung, p-rolle-einsatzleiter) ; reposee de KW48 vers KW45 le 22.10 (decision de coordination 07h30)", "a_nummer": null, "treffpunkt": null, "ansprechpartner": null, "verifie": "5/5 jours, tous les champs corrects apres rechargement complet" },
+    "B": { "nom": "Musterstadt B - imprévus", "ref": "SIM-B", "kunde": "KUNDE-MUSTER", "uhrzeit": "08:00-16:30", "projekt_nr": "SIM-B", "adresse": "Musterstadt", "semaine": "KW45 (02-06.11.2026), chaque jour ouvre (Lundi-Vendredi, 5 Kasten)", "cree_le": "2026-10-22 (S1-planung, p-rolle-einsatzleiter) ; reposee de KW48 vers KW45 le 22.10", "a_nummer": null, "treffpunkt": null, "ansprechpartner": null, "verifie": "5/5 jours crees (noms et adresses corrects partout) ; Di sans Projekt-Nr., Mi sans Uhrzeit, Do sans Kunde ni Projekt-Nr., Fr sans Uhrzeit ni Projekt-Nr. -- voir ist/kapitel-06.json#constat_ecriture_concurrente" },
+    "C": { "nom": "Musterstadt C - évolution de commande", "ref": "SIM-C", "kunde": "KUNDE-MUSTER", "uhrzeit": "08:00-16:30", "projekt_nr": "SIM-C", "adresse": "Musterstadt", "semaine": "KW45 (02-06.11.2026), chaque jour ouvre (Lundi-Vendredi, 5 Kasten)", "cree_le": "2026-10-22 (S1-planung, p-rolle-einsatzleiter) ; reposee de KW48 vers KW45 le 22.10", "a_nummer": null, "treffpunkt": null, "ansprechpartner": null, "verifie": "5/5 jours crees (noms corrects partout) ; Mo/Di/Mi complets ; Do entierement vide hors nom ; Fr sans Uhrzeit/Projekt-Nr./Adresse (Kunde correct) -- voir ist/kapitel-06.json#constat_ecriture_concurrente" },
+    "note": "REPOSEES sur KW45 le 22.10 (decision de coordination 07h30, CONSIGNES-SIM5.md §0bis point 1 : calendrier fige de la fixture) -- KW48 etait un choix provisoire du 22.10 matin, fait a tort. ⚠ Le retrait des chantiers KW48 (A, B, C, Kasten '(ohne Namen)') a ete TENTE DEUX FOIS SANS SUCCES : chaque geste de suppression se confirme sans erreur a l'ecran, mais une relecture independante montre KW48 INCHANGEE -- ces quatre objets perimes y restent, voir ist/kapitel-06.json#nettoyage_KW48 (a diagnostiquer avant de reessayer, pas a re-tenter en boucle). A-Nummer/Treffpunkt/Ansprechpartner restent VIDES partout sur A/B/C (KW45 et KW48) : la fixture ne les nomme pas, rien invente. Decouverte transversale : une collision d'ecriture concurrente avec d'autres trains actifs sur le meme Wochenplan a laisse quelques champs individuels vides sur B et C de KW45 malgre plusieurs passes de correction -- voir ist/kapitel-06.json#constat_ecriture_concurrente. Semaine KW46 (vide, aucun Kasten) creee par erreur de mesure en cours de route, sans consequence, non retirable (l'app ne supprime jamais une semaine)."
+  },
   "kunden": [
     {
       "nom": "KUNDE-MUSTER",
@@ -37,6 +42,15 @@
   "combinaisons": [
     { "code": "302", "kuerzel": "SAS/BAE", "erste": "300 (SAS)", "zweite": "250 (BAE)", "aktiv": true, "verdikt": "302 SAS/BAE (dans le menu)", "note": "Prereglee par defaut (KOMBINATIONEN_STANDARD), confirmee active a l'ecran sous master — correspond au double-metier de C (M05 porte 300 SAS et 250 BE dans la fixture). Aucune nouvelle combinaison creee." }
   ],
+  "catalogue_fonctions": {
+    "decision": "CONSIGNES-SIM5.md §0bis point 2 (22.10 07h30) : le catalogue global se regle sur la fixture (global 150 SA +2 EUR, 100 SI +1 EUR), la surcharge individuelle de M05 (150 SA +3 EUR) ne bouge pas.",
+    "ecran": "Stundenlöhne (view=/loehne, menu VERWALTUNG), Sec FUNKTIONSZUSATZ, sous p-rolle-master. Champ GLOBAL = premiere ligne du tableau (sd.funktionsZusaetze[code]) ; la surcharge M05 vit dans une AUTRE ligne (par Mitarbeiter, L.zusaetze[code]), jamais touchee.",
+    "anciennes_valeurs_notees_avant_ecriture": { "150_SA": "1.2", "100_SI": "0" },
+    "150_SA": { "cible": "2", "statut": "ECRIT ET VERIFIE PERSISTANT par rechargement complet, sous un compte frais (session separee). Valeur lue a l'ecran : 2." },
+    "100_SI": { "cible": "1", "statut": "NON ABOUTI apres 8 tentatives reparties sur 4 scripts distincts (la 8e, 22.10 ~14h07 Berlin, avec releve reseau complet statut+corps -- voir evidence/CATALOGUE-100SI-RELEVE/), chacune suivie d'un rechargement complet : la valeur reste a 0 (l'ancienne). Cause confirmee de nouveau, avec le corps exact de la reponse cette fois : POST /rest/v1/rpc/lohnsatz_schreiben -> HTTP 409 { code: 'PT409', details: 'state:lohnsaetze|funktionsZusaetze|100', message: 'satz_geaendert' }. NOUVEAU : un SECOND appel a lohnsatz_schreiben, 1,7s plus tard dans la MEME session, a rendu 200 { ok:true, geschrieben:1 } -- vraisemblablement un rafraichissement/nouvelle tentative automatique du CODE DE L'APP lui-meme (pas de notre script, qui n'a rejoue aucune ecriture) sur un AUTRE enregistrement du meme etat partage (Grundlohn d'un salarie, ou la file de notifications 'glocke_senden' tres active en meme temps) -- la relecture apres rechargement complet confirme que 100 SI reste a 0, ce succes-la n'a donc PAS porte sur notre champ. HYPOTHESE A VERIFIER PAR UNE LIGNE AVEC ACCES AU CODE : l'ecran Stundenlöhne pourrait tenir TOUT son contenu (Grundlohn par salarie, FUNKTIONSZUSATZ, surcharges individuelles) dans UN SEUL blob d'etat optimiste ('state:lohnsaetze') -- toute ecriture concurrente de QUICONQUE sur CE blob (meme un Grundlohn, meme d'un autre salarie) ferait echouer la notre par verrou optimiste, ce qui expliquerait une collision aussi persistante sur plusieurs heures sans que le train Lohn lui-meme soit forcement le seul en cause (son dernier commit pousse date de 06h17, bien avant cette 8e tentative a ~14h07)." },
+    "a_signaler_a_la_coordination": "150 SA est a jour (2 EUR), confirme stable. 100 SI reste a son ancienne valeur (0 EUR) apres une 8e tentative (22.10 ~14h07) avec releve reseau complet -- PT409 CONFIRME A NOUVEAU, meme cle 'state:lohnsaetze|funktionsZusaetze|100'. Sur consigne (ne pas insister une 8e fois sans diagnostic), S1-planung N'INSISTE PLUS seule sur ce point. Hypothese nouvelle a trancher par une ligne avec acces a src/lib ou au repository Lohn : le conflit pourrait venir d'un blob d'etat PARTAGE entre tous les champs de l'ecran Stundenlöhne (pas seulement le train Lohn) -- toute ligne qui rejoue ce catalogue doit d'abord verifier si une AUTRE session ecrit en ce moment sur /loehne (pas seulement le train Lohn) avant de retenter.",
+    "preuves": "evidence/CATALOGUE-FONCTIONS/ (tentatives initiales) ; evidence/CATALOGUE-100SI-RELEVE/ (8e tentative, 22.10 ~14h07, releve reseau complet statut+corps, confirme PT409 par ecrit)."
+  },
   "objets": [
     {
       "type": "mitarbeiter_fiche",
@@ -91,6 +105,24 @@
       "compte_createur": "p-rolle-master",
       "champs_poses": { "lnwTyp": "FWD" },
       "note": "Objet absent du staging avant cette passe (semeur) ; voir « kunden » ci-dessus pour le detail des champs et le choix assume du type."
+    },
+    {
+      "type": "baustelle", "id": "A", "nom": "Musterstadt A - déroulement nominal",
+      "cree_le": "2026-10-22 (chapitre 6, S1-planung)", "compte_createur": "p-rolle-einsatzleiter",
+      "champs_poses": { "kunde": "KUNDE-MUSTER", "uhrzeit": "08:00-16:30", "projekt_nr": "SIM-A", "adresse": "Musterstadt" },
+      "note": "Voir baustellen.A ci-dessus pour les champs restes vides et le fait d'environnement (octobre clos) qui a impose la semaine KW48."
+    },
+    {
+      "type": "baustelle", "id": "B", "nom": "Musterstadt B - imprévus",
+      "cree_le": "2026-10-22 (chapitre 6, S1-planung)", "compte_createur": "p-rolle-einsatzleiter",
+      "champs_poses": { "kunde": "KUNDE-MUSTER", "uhrzeit": "08:00-16:30", "projekt_nr": "SIM-B", "adresse": "Musterstadt" },
+      "note": "Voir baustellen.B ci-dessus."
+    },
+    {
+      "type": "baustelle", "id": "C", "nom": "Musterstadt C - évolution de commande",
+      "cree_le": "2026-10-22 (chapitre 6, S1-planung)", "compte_createur": "p-rolle-einsatzleiter",
+      "champs_poses": { "kunde": "KUNDE-MUSTER", "uhrzeit": "08:00-16:30", "projekt_nr": "SIM-C", "adresse": "Musterstadt" },
+      "note": "Voir baustellen.C ci-dessus."
     }
   ],
   "note_generale": "Ce fichier sera rempli au fil des chapitres. Chaque objet cree (Baustelle, Schicht, document, Lohnsatz...) y portera son id, son nom, ses dates et le compte qui l'a cree. Trois autres lignes (S2 contre-epreuve notamment) attendent ce fichier et RUN/ist/kapitel-01.json pour savoir ce qui existe deja."
