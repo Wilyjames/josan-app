@@ -1,0 +1,94 @@
+{
+  "schema": "sim5-ordre-reprise-v1",
+  "demande": "Coordinateur cloud -> Lohn (19h45, message direct) : consigne generale des lignes de mesure -- staging en 503 (profiles/app_state), pose du client CPU corrige ce soir, AUCUNE connexion avant le signal 'STAGING PRET' dans COORDINATION.md. Sans navigateur : (1) verifier que chaque instance paie/absences porte un statut final avec preuve, celles de 15h50-18h marquees a REJOUER ; (2) lister les mesures Lohn a rejouer si l'Istzeiten central (plancher de paie 8h, sim5/feature-istzeiten-zentral) part au train 2 ; (3) ecrire l'ordre de reprise pour une passe unique ; (4) pousser l'etat.",
+  "ecrit_le": "2026-10-22T19:15:00+02:00",
+  "sans_navigateur_cette_entree": "Ce fichier est ecrit entierement par lecture de depot (git log, fixture, CONSIGNES-SIM5.md, COORDINATION.md) -- AUCUNE connexion au staging, conformement a la consigne du coordinateur (503 en cours, attente du signal STAGING PRET).",
+
+  "partie_1_statuts_par_instance_15h50_18h": {
+    "methode": "Horodatage de chaque instance verifie par 'git log --date=iso-local' sur mes propres commits (heure de commit, toujours APRES la mesure elle-meme -- donc un commit a 14h47 prouve une mesure faite avant 14h47, jamais apres).",
+    "AVANT_15h50_mesures_SURES_pas_de_rejeu_necessaire": [
+      {
+        "instance": "S008.P01 (catalogue 150 SA/100 SI) + S008.P03 (Konditionen mit gultig-ab)",
+        "commit": "be19f6a27 (14:47:07 CEST)",
+        "verdict": "Mesure faite avant 14h47, donc avant toute fenetre de congestion documentee. Statut PASS (M01/M03/M05) et FAILED (M02/M04, 100 SI) tiennent tels quels. ist/kapitel-02.json."
+      },
+      {
+        "instance": "Mission ABSENCES -> PAIE (3 questions de Wilfrid)",
+        "commit": "550dedcce (15:16:29 CEST)",
+        "verdict": "Mesure faite avant 15h16, avant la fenetre. Les trois reponses (rien ne change a tort, 3 annonces de regle citees, ecart ABW-LOHN-ANTR-SEES-01) tiennent. ist/absences-paie-lohn.json."
+      }
+    ],
+    "A_LA_LIMITE_15h17_15h34_meme_cause_racine_desormais_confirmee_rejeu_a_faible_priorite": [
+      {
+        "instance": "Balayage des 19 ecrans -- /lage et /plan bloques sur 'wird geladen' (61 tentatives), /lage confirme charger proprement sur reprise isolee (120s, 31 tentatives)",
+        "commit": "5aa707961 (15:34:45 CEST), mesure demarree 13:17:43Z = 15:17:43 CEST",
+        "verdict": "Techniquement juste AVANT le seuil de 15h50 donne par le coordinateur, mais le symptome (bootstrap bloque sur une rafale de requetes, aucune erreur console) est EXACTEMENT celui qu'ABW-CPU-SIGNAL-FANOUT nomme et corrige cette nuit (2c80d7d00, 16h35). Les 17 autres ecrans du balayage ont charge proprement et ne sont pas suspects. A REJOUER a faible priorite une fois STAGING PRET : reconfirmer que /lage et /plan chargent desormais SANS la patience de 120s qu'il fallait aujourd'hui -- si oui, c'est une preuve supplementaire (pas requise) que le correctif de ce soir fonctionne ; si le meme symptome persiste, c'est un signal serieux que le correctif n'a pas suffi, a remonter immediatement."
+      }
+    ],
+    "A_REJOUER_fenetre_15h50_18h_confirmee": [
+      {
+        "instance": "Tentative de balayage approfondi /loehne (catalogue Stundenlöhne, Zuschläge, export, refus) demandee par le coordinateur a 16h30",
+        "commits": "ae5f2f7b4 (16:48), 7ac2e4dda-era (deuxieme tentative ~16:52)",
+        "verdict": "DEUX tentatives, AUCUNE n'a jamais vu de contenu reel (bloque sur 'wird geladen' les deux fois, 46 tentatives/90s a chaque fois). Rien a corriger : il n'existe aucun resultat suspect a invalider, seulement un geste jamais accompli. A REJOUER integralement des que STAGING PRET. evidence/balayage-approfondi-loehne/RESULTATS.json (deux echecs honnetes, aucune donnee a en tirer)."
+      },
+      {
+        "instance": "RETIRE (20h30) : les 9 clauses Wortlaut (38, 46, 50, 65, 154, 159, 222, 227, 229) marquees BLOQUE_CONGESTION ne sont PLUS a rejouer",
+        "commit": "7ac2e4dda (16:56:41 CEST), rappel par 42e5667c0 (19:21 CEST, lu 20h30)",
+        "verdict": "Le coordinateur a rappele (CONSIGNES-SIM5.md §0 bis, 20h30) que les 43 'AUCUNE_INSTANCE' de l'outil de couverture etaient un DEFAUT DE L'OUTIL : ces 13 clauses Lohn (dont ces 9) sont deja portees par des etapes existantes du Soll (type S078-M01..M05) et ne doivent PAS etre semees en plus. ist/wortlaut-clauses-lohn.json mis a jour en consequence (chaque fiche marquee RAPPELEE_20H30 sans etre effacee). SEULE la clause 143 reste a semer -- voir instance suivante."
+      },
+      {
+        "instance": "Clause Wortlaut 143 (Büro = paie separee) -- seule clause encore active apres le rappel de 20h30",
+        "commit": "7ac2e4dda (statut initial PARTIEL, inchange par le rappel)",
+        "verdict": "Confirmee par le coordinateur comme un des 24 vrais trous restants. Deux volets a rejouer : (a) taux Büro de M05 sur /loehne, des que possible ; (b) les deux Nachweise independants, au 06.11.2026 reel. Voir ist/wortlaut-clauses-lohn.json#143."
+      }
+    ],
+    "resume_compteurs": "2 instances SURES (pas de rejeu), 1 instance a faible priorite de reconfirmation (meme cause racine, pas une invalidation), 2 tentatives de balayage approfondi A REJOUER, 1 seule clause Wortlaut active (143) -- les 9 autres clauses Wortlaut ont ete RETIREES de la liste par le rappel du coordinateur (20h30, defaut d'outil corrige, deja portees par le Soll)."
+  },
+
+  "partie_2_mesures_lohn_dependantes_istzeiten_central": {
+    "source_autoritaire": "CONSIGNES-SIM5.md §0 bis, 22.10 15h05 (ordre de Wilfrid, cite mot a mot), commit 723baf41c. Chantier sur sim5/feature-istzeiten-zentral (Opus 5, cloud), base sur sim5/integration, rejoint la campagne par l'integration -- jamais directement la production. Pas encore livre a ce jour (sim5/train-2-istzeiten n'existe pas encore comme branche distante au 22.10 19h, verifie par git fetch).",
+    "regle_centrale_citee": "« on bezahlt tjr 8 stunden (...) donc pour le payement les stunden qui sont inferieur a 8 doivent etre majorer automatiquement a 8 (...) mais on doit avoir un reglage manuel pour (...) sonderfall ». Consequence ECRITE PAR WILFRID LUI-MEME, a respecter mot pour mot : 'ce plancher devient le Soll des que le chantier est livre et sert -- un montant releve a 8h ne sera alors PAS un ecart. Avant la livraison, l'ancien comportement reste le mesure.' Donc : RIEN de ce que j'ai deja mesure n'est faux aujourd'hui -- mais plusieurs mesures devront etre REFAITES (pas seulement relues) le jour ou ce chantier est integre, parce que le SOLL lui-meme change, pas parce que mes mesures d'aujourd'hui etaient fausses.",
+    "mesures_a_rejouer_apres_livraison_istzeiten_central": [
+      {
+        "instance": "S008.N01/N02 (chapitre 2, passe du matin) -- 'Lohn automatisch, 0h Stunden' pour les sujets sans Istzeiten",
+        "pourquoi": "Le plancher de 8h vise les journees TRAVAILLEES <=8h ('toute journee travaillee de 8h ou moins'). Un sujet a 0h (aucune Schicht du tout, pas de journee travaillee) n'est PEUT-ETRE PAS concerne par le plancher -- mais c'est une zone d'ambiguite non tranchee explicitement par l'ordre de Wilfrid, a verifier precisement une fois le chantier livre : si une implementation naive majorait aussi les jours sans AUCUNE Schicht a 8h, ce serait un ecart grave (paiement invente sur un jour non travaille), pas une interpretation correcte du plancher.",
+        "a_faire": "Rejouer N01/N02 des que sim5/feature-istzeiten-zentral est fondu dans la campagne, en verifiant explicitement que les 0h restent a 0h (pas de plancher applique a un jour sans Schicht)."
+      },
+      {
+        "instance": "Chapitre 26 (S126-S131, M01-M05) -- recalcul de paie sur la semaine FIN 02-06.11.2026, actuellement BLOCKED_CALENDAR",
+        "pourquoi": "Ce sont exactement les instances qui calculent la paie a partir des heures reellement travaillees -- le plancher de 8h, une fois livre, change directement le SOLL de chacune. SOLL-RECALCUL.json (la reference utilisee pour juger ces instances) devra lui-meme etre mis a jour pour integrer le plancher AVANT que ces instances soient jouees, sous peine de comparer a un Soll perime.",
+        "a_faire": "Verifier, au moment de rejouer ces instances (02-06.11.2026 reel), SI sim5/feature-istzeiten-zentral est deja fondu : si oui, s'assurer que SOLL-RECALCUL.json porte le plancher avant de juger un ecart ; si non, l'ancien comportement (pas de plancher) reste le Soll, conformement a la phrase de Wilfrid citee ci-dessus."
+      },
+      {
+        "instance": "Clause Wortlaut 222 (Lohn-Manager readjuste les heures, deux valeurs cote a cote -- proposition systeme vs decompte -- sous le regard de trois roles) -- RAPPELEE 20h30 (deja portee par le Soll, voir ist/wortlaut-clauses-lohn.json), gardee ici pour la question FONCTIONNELLE qu'elle pose, independamment de la tenue du Wortlaut",
+        "pourquoi": "Cette clause DECRIT LA MEME FONCTIONNALITE que l'ordre Istzeiten-centralise du 15h05 (miroir et correction au compte du Mitarbeiter, acces LN-Manager/Lohnmanager/Einsatzleiter/Geschaeftsfuehrung/Teamleiter/Administrator). Qu'elle soit ou non a semer pour le Wortlaut (elle ne l'est plus depuis le rappel), la question reste vraie pour QUICONQUE mesure l'etape du Soll qui la porte : l'ecran a deux colonnes (systeme/decompte) existe-t-il deja sur le systeme eclate actuel (durchfuehrung/zeitbefund), ou seulement apres la livraison d'Istzeiten-central ?",
+        "a_faire": "Des que STAGING PRET : verifier si l'ecran a deux colonnes existe DEJA sur l'ancien systeme eclate -- si oui, testable des maintenant ; si non, dependant de la livraison du chantier, pas seulement de la fin de la congestion. Noter le resultat ici (ce fichier reste la trace, meme si ce n'est plus une clause Wortlaut a semer separement)."
+      },
+      {
+        "instance": "Mission 4 (balayage des 19 ecrans) -- specifiquement /durchfuehrung et /lohnmonat",
+        "pourquoi": "Ce sont les ecrans Istzeiten/Zeiterfassung actuels, exactement ceux que le chantier centralise va remplacer ou fusionner. Mon resultat ('charge proprement, pas de test fonctionnel approfondi') restera vrai pour l'ANCIEN ecran mais n'engagera rien sur le NOUVEAU.",
+        "a_faire": "Re-balayer /durchfuehrung et /lohnmonat des que le chantier Istzeiten-central est fondu, pour voir ce qui a change structurellement (nouveaux ancres, nouveaux acces pour les six profils cites par Wilfrid)."
+      }
+    ],
+    "mesures_NON_affectees_a_tort_ne_pas_confondre": [
+      "Les absences (Urlaub/Krankmeldung, mission 3) ne sont PAS des journees 'travaillees' au sens du plancher -- une absence Urlaub ou Krank payee suit SA PROPRE regle (Lohnfortzahlung), pas le plancher de 8h des heures travaillees. Ne pas appliquer le plancher par erreur a un jour d'absence lors du rejeu futur : seule une journee ou un Mitarbeiter etait cense travailler ET a moins de 8h d'Istzeiten reelles est concernee.",
+      "S008.P01/P03 (taux horaires, Grundlohn) ne sont pas touches : le plancher s'applique aux HEURES comptees, pas au TAUX. Aucun rejeu necessaire pour cette raison."
+    ]
+  },
+
+  "partie_3_ordre_de_reprise_passe_unique": {
+    "principe": "Deux signaux distincts gouvernent deux groupes de rejeu : (A) 'STAGING PRET' (COORDINATION.md) debloque tout ce qui est purement congestionne aujourd'hui ; (B) la fusion de sim5/feature-istzeiten-zentral dans la campagne (signal separe, pas encore programme) debloque en plus les items de la partie 2. Cet ordre suppose que seul (A) est arrive au moment de la reprise -- si (B) est egalement arrive, les etapes de la partie 2 s'inserent a leur tour logique (marquees ci-dessous).",
+    "etapes": [
+      { "rang": 1, "action": "git fetch origin sim5/kampagne + ma propre branche ; relire COORDINATION.md en entier depuis mon dernier commit pour confirmer STAGING PRET et capter toute decision intermediaire (S028, Doppelbelegung, train 2) qui me concernerait.", "signal_requis": "aucun -- toujours la premiere etape" },
+      { "rang": 2, "action": "Verifier le build_servi reellement servi -- ATTENDU : index-Bm9QYjqY.js (pose sur les deux mondes depuis 9fc703d83, annonce par le coordinateur 22h10, PAS index-DDW1eYaE.js). Noter le build reellement vu dans chaque resultat a partir de cette reprise ; si different de l'attendu, le signaler avant toute autre mesure.", "signal_requis": "STAGING PRET" },
+      { "rang": 3, "action": "S028 (verrou) : priorite explicite de la coordination pour TOUTES les lignes de mesure des que le signal arrive, meme si ce n'est pas une instance de mon propre perimetre -- verifier simplement qu'il est bien PASS dans kapitel-06.json avant de considerer debloquees les instances qui en dependaient.", "signal_requis": "STAGING PRET" },
+      { "rang": 4, "action": "Rejouer la tentative de balayage approfondi /loehne (catalogue, Zuschlage, export, refus) -- script deja pret et corrige (chap2-balayage-approfondi-loehne.mjs), un seul lancement necessaire.", "signal_requis": "STAGING PRET" },
+      { "rang": 5, "action": "RETIRE (20h30) : les 9 clauses Wortlaut n'ont plus a etre semees separement (rappel du coordinateur, deja portees par le Soll). Garder seulement, a titre d'observation si l'occasion se presente en mesurant les etapes du Soll correspondantes : l'absence de l'option Zuschlag sur Stundenlöhne (46/154) et la question de l'ecran a deux colonnes (222, voir partie 2). Rejouer la clause Wortlaut 143 (Büro, seule clause active) : verifier le taux Büro de M05 sur /loehne.", "signal_requis": "STAGING PRET" },
+      { "rang": 6, "action": "Reconfirmer a faible priorite /lage et /plan (chargement propre attendu desormais, cf partie 1).", "signal_requis": "STAGING PRET" },
+      { "rang": 7, "action": "Rejouer /loehne pour fermer BLANC-LOHN-CATALOGUE-FUNKTION-01 des que S1-bureau/master confirme la correction du reste du catalogue (100 SI).", "signal_requis": "STAGING PRET + correction catalogue confirmee ailleurs" },
+      { "rang": 8, "action": "Verifier a nouveau S080 (toujours introuvable a chaque reprise precedente) -- rejouer S081/S082 des qu'il existe.", "signal_requis": "STAGING PRET + S080 joue par S1-planung" },
+      { "rang": 9, "action": "SI sim5/feature-istzeiten-zentral est fondu d'ici la : rejouer S008.N01/N02 (verifier l'absence de plancher sur les jours a 0h), re-balayer /durchfuehrung et /lohnmonat, re-statuer la clause 222.", "signal_requis": "STAGING PRET + fusion Istzeiten-central" },
+      { "rang": 10, "action": "Aux dates reelles (02-06.11, puis 11.11, puis 30.11) : chapitre 26 (verifier d'abord si SOLL-RECALCUL.json porte le plancher avant de juger), Urlaub/Buro/Krankmeldung, chapitre 28.", "signal_requis": "date reelle atteinte, quel que soit l'etat d'Istzeiten-central a cette date (le Soll s'ajuste en consequence, voir partie 2)" }
+    ]
+  }
+}
