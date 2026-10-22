@@ -3136,3 +3136,35 @@ après `build_servi`. Vérifié par `node --check` uniquement (SYNTAXE_OK),
 **Verification en LECTURE SEULE de la production (coordination principale, API de gestion, fenetre large 18 h 30 a 20 h 35 UTC, fenetres exactes 19 h 00 a 19 h 40 et 19 h 53 a 20 h 30 UTC) :** (1) les quatre fonctions d ecriture portent une garde (authorize/rolle) ; `pg_stat_statements` (reset 16 h 03 UTC) ne porte AUCUN appel reussi d aucune des cinq fonctions depuis le reset ; (2) `sicherungen` : 1 ligne, derniere du 02.10 ; `sicherung_tabellen` : 4 lignes, derniere du 02.10 ; `divergenz_marken` : 17, derniere a 14 h 47 UTC (avant la fenetre) ; `baustellen_loeschungen` : 0 dans la fenetre ; (3) `event_log` : 0 evenement dans les deux fenetres exactes ; les 350 evenements de la fenetre large (18 h 44 a 18 h 57 UTC, schicht_zeilen/schichten/plan) sont tous d UN acteur humain, t.yaffo (Einsatzleiter), en train de planifier ; (4) `app_state` : 0 ecriture entre 19 h 53 et 20 h 30 UTC, et aucune cle de sauvegarde/divergence/test ecrite aujourd hui ; les ecritures de la fenetre large sont des cles d usage normal (plan:praesenz, app:stammdaten, state:conf…) ; (5) `auth.audit_log_entries` : 0 evenement dans la fenetre (aucune connexion de test). Les journaux de la passerelle n ont pas pu etre lus (l endpoint logs.all est retire, le nouveau refuse `edge_logs`) : les requetes REFUSEES (401/403) ne laissent pas de trace en base, et c est exactement ce que les gardes font d un appel sans session. **Verdict : aucune ecriture en production par ces suites.**
 
 **Regle, pour tous (memoire) :** un conteneur cloud n est pas un reseau ferme ; aucune suite complete, nulle part, sans la serrure reseau de lot A (c018d8e19) sur la branche jouee. Le coordinateur fond `sim5/korrektur-r26` dans le train 2 avant de rejouer : confirme.
+
+## 22.10, 20 h 46 UTC (réel) — Unterkunft : créneau rendu à 20 h 46
+
+Une seule connexion (p-rolle-unterkunft), script
+`chap12-creneau-unterkunft-passe-unique.mjs`. `build_servi` lu en premier
+geste : `index-Bm9QYjqY.js`, conforme. Trois résultats :
+
+1. **ABW-PLAN-UNTERKUNFT-KASTEN-01 toujours présent** (`bcard_count=0` sous
+   KW45, même après le gel 17 h, le resize Small et les deux coupures) : non
+   corrigé par O3 à cette heure. S058 reste `FAILED`, inchangé.
+2. **A15 répondu** : le mécanisme de cloche « Unterkunft-Bedarf offen »
+   (`UnterkunftWaechter`/`bedarfGlocken`, déjà écrit au code) **existe et se
+   déclenche à l'écran** pour ce rôle — ce n'est pas une fonctionnalité à
+   construire. Vérifié via deux avis réels dans le panneau, mais appartenant
+   à une AUTRE campagne (VT2609/LAUF 3) partageant ce staging, pas encore à
+   ma propre fixture (bloquée par KASTEN-01 ci-dessus). Détail :
+   `ist/kapitel-12.json#a15_unterkunft_bedarf_01`.
+3. **BLANC-O8-DATUM-01 fermé** : débordement `scrollWidth>clientWidth`
+   confirmé réel aux deux ancres, français, 1440 px — déjà routé
+   `ABW-X16-LANG-21/25` (O8), rien de nouveau à router.
+
+**Incident de parcours, corrigé avant tout commit** : mon premier filtre du
+panneau de cloches capturait du texte brut nommant des personnes réelles
+hors des 5 salariés du jeu (type « Unterkunft prüfen », d'une autre
+campagne partageant ce staging). Assaini avant toute écriture sur disque
+suivie d'un commit ; script corrigé pour ne plus jamais retenir de texte
+nominatif. Détail : `evidence/CRENEAU-UNTERKUNFT-22-10/INCIDENT-TRAINUNTERKUNFT-filtrage-001.md`.
+
+Poussé sur `sim5/kap-12-unterkunft` (`b74f669e7`). Je n'ai rien d'autre à
+jouer ici : j'attends `origin/sim5/korrektur-o3` pour rejouer S058, et
+`origin/sim5/kap-06-planung` pour S028 (toujours NOT_RUN à ma dernière
+lecture).
