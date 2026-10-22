@@ -862,6 +862,7 @@ async function fassadeSenden(konvId, msg, optionen) {
   return backends[chatBackend()].senden(konvId, msg);
 }
 
+
 // ============================================================
 //  04.09.2026 (20 h 05) — LA CLOCHE CENTRALE DU FIL DE CHANTIER.
 //
@@ -935,9 +936,12 @@ const _chatRepositoryRoh = {
       // Un homme qui réécrit ROUVRE le fil : le bureau avait classé l'affaire,
       // elle revient d'elle-même en haut de la boîte. Sans cela, sa question
       // tomberait dans une conversation que plus personne ne regarde.
+      // Elle porte DÉJÀ le « seulement si archivé » (`reaktivieren` rend
+      // `{ schon: true }` sans rien écrire sur un fil ouvert), donc la règle
+      // ne vit qu'à UN endroit. Objet BRUT : on ne se remet pas dans la file
+      // d'écritures sérialisées, qui nous attendrait nous-mêmes.
       try {
-        const st = await sGet(CHAT_KONV_KEY(konvId), null);
-        if (st && st.archiviertAm) await _chatRepositoryRoh.reaktivieren(konvId, { akteur: mm.vonName || null, automatisch: true });
+        await _chatRepositoryRoh.reaktivieren(konvId, { akteur: mm.vonName || null, automatisch: true });
       } catch (e) { console.warn("[chat] reaktivieren", e); }
       await laeuteAlle(chatNachrichtNotifs({
         konvId,
@@ -1054,6 +1058,19 @@ const _chatRepositoryRoh = {
       const r0 = await fassadeSenden(konvId, { ...(msg || {}), vonRolle: drole || null }, { nurLesen });
       if (!r0 || r0.verboten || r0.leer) return r0;
       const m0 = msg || {};
+      // SIM5 · ABW-CHAT-203-01 — LE BUREAU QUI RÉPOND ROUVRE AUSSI LE FIL.
+      // Wortlaut n°203 dit « quand QUELQU'UN y réécrit », et l'ordre du même
+      // jour met les deux bouts sur le même pied (« et vice versa »). La
+      // règle vivait dans `senden` seule : la réponse d'une Abteilung restait
+      // donc dans un fil classé, que son propre Posteingang ne montre plus
+      // (il filtre sur `archiviert`) alors que la cloche était partie. C'est
+      // la leçon de Q30, citée plus haut : une règle que l'écran est seul à
+      // tenir n'en est pas une. MÊME FONCTION que l'homme, pas une copie de
+      // sa condition — `reaktivieren` ne touche rien sur un fil ouvert.
+      // Avant la cloche : quand l'avis tombe, le fil est déjà revenu.
+      try {
+        await _chatRepositoryRoh.reaktivieren(konvId, { akteur: m0.vonName || null, automatisch: true });
+      } catch (e) { console.warn("[chat] reaktivieren", e); }
       await laeuteAlle(chatNachrichtNotifs({
         konvId,
         baustelle: t.abteilung.label,
