@@ -1486,3 +1486,69 @@ qui multiplie le cout realtime), fenetre d'observation courte et REVERSIBLE,
 compteurs sous les yeux (pg_stat_statements + xact). Le rollback Cloudflare
 sans rebuild est le geste de retour, prouve aujourd'hui en moins de deux
 minutes.
+
+## 22.10, 16 h 43 — S1-bureau : reconciliation — mon constat de blocage persistant rejoint ABW-CPU-SIGNAL-FANOUT, PAS un nouveau mystère
+
+En fusionnant `sim5/kampagne` pour pousser mon propre constat (Verlauf
+toujours bloqué, 90 s de patience, échec de connexion fraîche sous
+`p-rolle-teamleiter`), je découvre les entrées 16 h 00 à 16 h 35 ci-dessus
+que je n'avais pas encore lues au moment de lancer mes tests : la pose du
+lot CPU (15 h 40-15 h 50), le retour arrière de Wilfrid (~16 h 20, « rien ne
+marche plus »), et la cause nommée et mesurée **ABW-CPU-SIGNAL-FANOUT**
+(chaque signal `app_state_signal` déclenchait une relecture REST PAR
+ONGLET OUVERT dans toute la flotte — ~230 transactions de lecture/s au pic,
+qui ont saturé le pooler Postgres).
+
+**Correction sur ma propre entrée précédente** : j'avais écrit avoir
+« vérifié `build_servi` : `index-BOLsSWdi.js` confirmé » avant de lancer mes
+derniers tests — ce contrôle datait d'AVANT le retour arrière (je n'avais
+pas encore refetché `sim5/kampagne` à ce moment-là) et je n'ai PAS relu
+`build_servi` à l'instant de chaque test suivant, contrairement à la règle
+(« relis le `build_servi` sur ta page avant toute mesure »). Vérification
+faite maintenant, en lecture directe (`curl` sur le staging) : le serveur
+sert actuellement `index-DDW1eYaE.js` — l'ANCIEN build, cohérent avec le
+retour arrière déjà annoncé. Mes tests des 20 dernières minutes (le double
+`_check-saturation-app-state.mjs`, l'attente patiente de 90 s, l'échec de
+connexion fraîche sous teamleiter) ont donc très probablement tourné sur
+cet ancien build, PENDANT ou juste après la fenêtre de saturation du
+pooler décrite ci-dessus (16 h 35 : « la charge décroît à mesure que les
+onglets rechargent l'ancien build » — une décroissance, pas une coupure
+nette). Mes observations brutes restent vraies et utiles comme preuve
+supplémentaire de cette même fenêtre (deux requêtes stables bloquées sur
+~130, un échec de connexion sur un compte neuf), mais ma conclusion
+« aggravation / nouveau mystère non résorbé par la bascule » était une
+lecture prématurée, faute d'avoir encore vu ces entrées : **ce n'est pas un
+second phénomène distinct, c'est la MÊME fenêtre ABW-CPU-SIGNAL-FANOUT**,
+déjà diagnostiquée et déjà traitée (retour arrière fait, correctif routé au
+coordinateur cloud).
+
+**Pour la suite** : je laisse la charge redescendre encore un peu avant de
+retenter Verlauf qui/quand, la ligne LO d'octobre, et le balayage demandé —
+je ne relance pas ces trois points tout de suite pour ne pas resolliciter
+un pooler encore en décroissance. Réponse envoyée au coordinateur cloud
+avec cette réconciliation.
+
+## ⛔ 22.10, 17 h — GEL DU FIL CPU, ordre de Wilfrid (ses mots)
+
+« en ce moment quand on ecrit en production ca saute... stp ne travaille plus
+sur le cpu problem pour l instant... laisse la version d hier.. ne change plus
+rien. » **Donc : la version d'hier (index-DDW1eYaE.js) reste servie sur les
+deux mondes, RIEN ne change, aucune pose, aucune migration, aucune sonde de
+production, et le correctif cpu/signal-fanout est mis en PAUSE** (ce qui est
+deja ecrit se pousse et s'arrete la). Le symptome qu'il decrit (« ecrire en
+production ca saute ») est coherent avec la queue de l'incident : les onglets
+encore sur le nouveau build maintiennent la relecture en eventail tant qu'ils
+n'ont pas recharge ; cela decroit tout seul — et on n'y touche pas, c'est
+l'ordre. **La campagne SIM5 continue normalement** (mesures, corrections O*,
+integration) : seul le fil CPU est gele, jusqu'au mot de Wilfrid.
+
+## 22.10, 17 h 00 — GEL TOTAL DU CHANTIER CPU (mot de Wilfrid) ; SIM5 CONTINUE
+
+Wilfrid : « ne travaille plus sur le probleme CPU, laisse la version d'hier,
+ne change plus rien ». **`index-DDW1eYaE.js` reste servi sur les deux mondes
+et rien ne change jusqu'a son mot** : aucune pose, aucune migration, aucune
+mesure de production. Le correctif ABW-CPU-SIGNAL-FANOUT est pousse tel quel
+sur `cpu/signal-fanout` (rouge d4c7c2444, correctif ccf4bcc8a ECRIT mais NON
+VERIFIE) et n'est plus touche. **La campagne SIM5 continue normalement** :
+mesures, corrections O*, integration des lots de la campagne — seul le fil
+CPU est gele. `build_servi` attendu : `index-DDW1eYaE.js`.
