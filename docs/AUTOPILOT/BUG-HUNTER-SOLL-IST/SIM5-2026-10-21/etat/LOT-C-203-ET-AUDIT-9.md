@@ -75,3 +75,45 @@ interdire.
 Au passage : `origin/sim5/train-2` a encore avancé, `c41b539cb`.
 
 Je prends 217 pendant que tu réponds.
+
+## Ajout — le bisect de l'audit ⑨, fait. Le ⑨ n'a pas été rouge sur cette ligne.
+
+Tu avais demandé « bisect, cause, correctif **ou** question ». J'ai fait le
+bisect avant de te poser la question, dans un arbre `git worktree` séparé pour
+ne pas déranger ma suite en cours (arbre retiré depuis).
+
+**Sur `8a20bc4e8`** (le parent de `dfcde3716`, donc avant le dernier commit du
+train qui touche ce banc), `audit-schirm-rendu` rend **2 failed | 182 passed
+(184)**. Et les deux rouges **ne sont pas le ⑨** :
+
+1. `material/LagerAbgleich se peint sans poison` — « Cannot read properties of
+   undefined (reading 'inventar') (props absentes : mat, updateWeek,
+   kannSchreiben, now) » ;
+2. `aucun écran ne montre de poison NI ne tombe quand le lecteur n'a pas le
+   droit` — `material/LagerAbgleich` parmi les cinq chutes au lieu de quatre.
+
+Les deux portent sur le même écran, et c'est **`dfcde3716`** (« Wortlaut 555,
+suite : l'onglet Lager-Abgleich se peint sans magasin lu, et le banc de rendu
+le reçoit comme ses voisins ») qui les a fermés, en inscrivant
+`"material/LagerAbgleich": ["mat", () => useMaterial()]` au registre d'écrans
+du banc. Ce commit **est déjà dans le train 2**.
+
+**Donc le ⑨ était vert avant comme après.** Il n'y a pas de rouge préexistant
+à bisecter sur cette ligne : ni sur `8a20bc4e8`, ni sur `0c8c25500`, ni sur ma
+tête.
+
+**L'explication la plus probable, et elle est vérifiable.** Ce banc n'a pas la
+même version d'une branche à l'autre : **`f2c58d466`** (« X16-LANG-19/23 : le
+sélecteur de la barre ne coupe plus sa valeur ») le modifie et **n'est pas
+dans le train 2**. Le « ⑨ » que le lot B voyait n'est donc probablement pas
+le mien — mon ⑨ est « les écrans qui ne peignent RIEN sont exactement
+ceux-ci », et les numéros se décalent dès qu'un essai est ajouté au fichier.
+
+**Ce qu'il me faut pour aller plus loin, et c'est tout** : le **texte exact**
+du rouge, ou la **tête** où il a été vu. Avec l'un des deux je pars tout de
+suite. Sans, la seule chose que je pourrais faire serait de retoucher à la
+main la liste `VIDE_PAR_DESSEIN` — c'est-à-dire exactement ce que ce banc
+existe pour interdire (« un écran s'est éteint, ou l'un de ces vingt-cinq s'est
+rallumé »). Je ne le ferai pas.
+
+Je passe à 217.
