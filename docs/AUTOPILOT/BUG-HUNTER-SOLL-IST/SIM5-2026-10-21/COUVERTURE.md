@@ -1,0 +1,162 @@
+# SIM5 · Couverture de l'Ist
+
+Consolidé le 21/10/2026 19:29:47 (Europe/Berlin) par `RUN/scripts/consolider-ist.mjs`, depuis 5 fichier(s) sous `RUN/ist/`. Ce document ne juge rien et ne mesure rien : il recense ce que les lignes ont produit jusqu'ici.
+
+Source exacte : `RUN/IST-observations.json` (format attendu par `RUN/paket/08-VERIFIER-RESULTATS.mjs`). Rapport détaillé : `RUN/IST-consolidation-rapport.json`.
+
+## En-tête
+
+- `application_sha` : `2f4b9ca99f3ba2c45e00272553997e94e689cdb1` — repli git (aucune ligne n'a encore déclaré de build_servi) : tip de origin/sim5/kampagne (cet arbre est actuellement sur la branche sim5/mesure-s4, pas kampagne — ignoré à dessein), non confirmé par une lecture d'écran
+- `environment` : `https://josan-app-staging.josan-cockpit.workers.dev` — constante documentée dans RUN.md (monde de jeu de la campagne), aucune ligne n'a encore déclaré son environnement mesuré
+- `executed_by` : _absent_ — aucune ligne n'a encore déclaré son identité dans ses fichiers ist/
+
+## Tableau de bord de la campagne (NUMÉRATEUR / DÉNOMINATEUR)
+
+### Étapes (step_instances) — 436/436
+
+| Statut | Compte | Sur |
+|---|---|---|
+| PASS | 0 | 436 |
+| FAILED | 0 | 436 |
+| BLOCKED_ENV | 0 | 436 |
+| BLOCKED_CALENDAR | 0 | 436 |
+| SOLL_TO_DECIDE | 0 | 436 |
+| NOT_RUN | 436 | 436 |
+
+### Contrôles de profil (department_checks) — 80/80
+
+| Statut | Compte | Sur |
+|---|---|---|
+| PASS | 0 | 80 |
+| FAILED | 0 | 80 |
+| BLOCKED_ENV | 0 | 80 |
+| BLOCKED_CALENDAR | 0 | 80 |
+| SOLL_TO_DECIDE | 0 | 80 |
+| NOT_RUN | 80 | 80 |
+
+### Transversaux (crosscuts) — 20/20
+
+| Statut | Compte | Sur |
+|---|---|---|
+| PASS | 0 | 20 |
+| FAILED | 0 | 20 |
+| BLOCKED_ENV | 0 | 20 |
+| BLOCKED_CALENDAR | 0 | 20 |
+| SOLL_TO_DECIDE | 0 | 20 |
+| NOT_RUN | 20 | 20 |
+
+### Oracles numériques (numeric_oracles) — 56/56
+
+| Statut | Compte | Sur |
+|---|---|---|
+| PASS | 0 | 56 |
+| FAILED | 0 | 56 |
+| BLOCKED_ENV | 0 | 56 |
+| BLOCKED_CALENDAR | 0 | 56 |
+| SOLL_TO_DECIDE | 0 | 56 |
+| NOT_RUN | 56 | 56 |
+
+## Anomalies de consolidation — nommées, jamais absorbées
+
+### IDs inconnus du contrat (0)
+
+_aucun_
+
+### Doublons entre fichiers ist/ (0, dont 0 en conflit de contenu)
+
+_aucun_
+
+### PASS refusés — preuve absente, vide ou hors de evidence/ (0)
+
+_aucun_
+
+### Statuts inconnus du contrat, ignorés (0)
+
+_aucun_
+
+### Fichiers ist/ illisibles (0)
+
+_aucun_
+
+## Ce qui reste ouvert, nommément
+
+### Étapes (step_instances)
+
+**NOT_RUN (436)**
+
+S001, S002-M01, S002-M02, S002-M03, S002-M04, S002-M05, S003, S004-M01, S004-M02, S004-M03
+S004-M04, S004-M05, S005-M01, S005-M02, S005-M03, S005-M04, S005-M05, S006-M01, S006-M02, S006-M03
+S006-M04, S006-M05, S007, S008-M01, S008-M02, S008-M03, S008-M04, S008-M05, S009, S010
+S011-M01, S011-M02, S011-M03, S011-M04, S011-M05, S012-M01, S012-M02, S012-M03, S012-M04, S012-M05
+S013-M01, S013-M02, S013-M03, S013-M04, S013-M05, S014-M01, S014-M02, S014-M03, S014-M04, S014-M05
+S015-M01, S015-M02, S015-M03, S015-M04, S015-M05, S016-M01, S016-M02, S016-M03, S016-M04, S016-M05
+S017-M01, S017-M02, S017-M03, S017-M04, S017-M05, S018-M01, S018-M02, S018-M03, S018-M04, S018-M05
+S019-M01, S019-M02, S019-M03, S019-M04, S019-M05, S020, S021-M01, S021-M02, S021-M03, S021-M04
+S021-M05, S022-M01, S022-M02, S022-M03, S022-M04, S022-M05, S023, S024, S025, S026
+S027, S028-M01, S028-M02, S028-M03, S028-M04, S028-M05, S029, S030, S031, S032-M01
+S032-M02, S032-M03, S032-M04, S032-M05, S033-M01, S033-M02, S033-M03, S033-M04, S033-M05, S034-M01
+S034-M02, S034-M03, S034-M04, S034-M05, S035-M01, S035-M02, S035-M03, S035-M04, S035-M05, S036
+S037-M01, S037-M02, S037-M03, S037-M04, S037-M05, S038-M01, S038-M02, S038-M03, S038-M04, S038-M05
+S039-M01, S039-M02, S039-M03, S039-M04, S039-M05, S040-M01, S040-M02, S040-M03, S040-M04, S040-M05
+S041-M01, S041-M02, S041-M03, S041-M04, S041-M05, S042-M01, S042-M02, S042-M03, S042-M04, S042-M05
+S043-M01, S043-M02, S043-M03, S043-M04, S043-M05, S044-M01, S044-M02, S044-M03, S044-M04, S044-M05
+S045-M01, S045-M02, S045-M03, S045-M04, S045-M05, S046-M01, S046-M02, S046-M03, S046-M04, S046-M05
+S047-M01, S047-M02, S047-M03, S047-M04, S047-M05, S048-M01, S048-M02, S048-M03, S048-M04, S048-M05
+S049-M01, S049-M02, S049-M03, S049-M04, S049-M05, S050-M01, S050-M02, S050-M03, S050-M04, S050-M05
+S051-M01, S051-M02, S051-M03, S051-M04, S051-M05, S052, S053-M01, S053-M02, S053-M03, S053-M04
+S053-M05, S054-M01, S054-M02, S054-M03, S054-M04, S054-M05, S055, S056-M01, S056-M02, S056-M03
+S056-M04, S056-M05, S057, S058, S059-M01, S059-M02, S059-M03, S059-M04, S059-M05, S060
+S061-M01, S061-M02, S061-M03, S061-M04, S061-M05, S062, S063-M01, S063-M02, S063-M03, S063-M04
+S063-M05, S064, S065-M01, S065-M02, S065-M03, S065-M04, S065-M05, S066-M01, S066-M02, S066-M03
+S066-M04, S066-M05, S067-M01, S067-M02, S067-M03, S067-M04, S067-M05, S068, S069-M01, S069-M02
+S069-M03, S069-M04, S069-M05, S070-M01, S070-M02, S070-M03, S070-M04, S070-M05, S071-M01, S071-M02
+S071-M03, S071-M04, S071-M05, S072, S073-M01, S073-M02, S073-M03, S073-M04, S073-M05, S074-M01
+S074-M02, S074-M03, S074-M04, S074-M05, S075-M01, S075-M02, S075-M03, S075-M04, S075-M05, S076-M01
+S076-M02, S076-M03, S076-M04, S076-M05, S077-M01, S077-M02, S077-M03, S077-M04, S077-M05, S078-M01
+S078-M02, S078-M03, S078-M04, S078-M05, S079-M01, S079-M02, S079-M03, S079-M04, S079-M05, S080-M01
+S080-M02, S080-M03, S080-M04, S080-M05, S081-M01, S081-M02, S081-M03, S081-M04, S081-M05, S082-M01
+S082-M02, S082-M03, S082-M04, S082-M05, S083-M01, S083-M02, S083-M03, S083-M04, S083-M05, S084
+S085, S086, S087, S088, S089-M01, S089-M02, S089-M03, S089-M04, S089-M05, S090-M01
+S090-M02, S090-M03, S090-M04, S090-M05, S091, S092, S093, S094, S095, S096
+S097, S098, S099, S100, S101, S102, S103, S104, S105, S106
+S107, S108-M01, S108-M02, S108-M03, S108-M04, S108-M05, S109-M01, S109-M02, S109-M03, S109-M04
+S109-M05, S110, S111, S112-M01, S112-M02, S112-M03, S112-M04, S112-M05, S113, S114
+S115, S116, S117, S118-M01, S118-M02, S118-M03, S118-M04, S118-M05, S119, S120
+S121, S122, S123, S124, S125, S126-M01, S126-M02, S126-M03, S126-M04, S126-M05
+S127-M01, S127-M02, S127-M03, S127-M04, S127-M05, S128-M01, S128-M02, S128-M03, S128-M04, S128-M05
+S129-M01, S129-M02, S129-M03, S129-M04, S129-M05, S130-M01, S130-M02, S130-M03, S130-M04, S130-M05
+S131-M01, S131-M02, S131-M03, S131-M04, S131-M05, S132, S133, S134, S135, S136
+S137, S138, S139, S140, S141-M01, S141-M02, S141-M03, S141-M04, S141-M05, S142-M01
+S142-M02, S142-M03, S142-M04, S142-M05, S143, S144
+
+### Contrôles de profil (department_checks)
+
+**NOT_RUN (80)**
+
+DEP-master-M01, DEP-master-M02, DEP-master-M03, DEP-master-M04, DEP-master-M05, DEP-chefin-M01, DEP-chefin-M02, DEP-chefin-M03, DEP-chefin-M04, DEP-chefin-M05
+DEP-teamleiter-M01, DEP-teamleiter-M02, DEP-teamleiter-M03, DEP-teamleiter-M04, DEP-teamleiter-M05, DEP-einsatzleiter-M01, DEP-einsatzleiter-M02, DEP-einsatzleiter-M03, DEP-einsatzleiter-M04, DEP-einsatzleiter-M05
+DEP-verwaltung-M01, DEP-verwaltung-M02, DEP-verwaltung-M03, DEP-verwaltung-M04, DEP-verwaltung-M05, DEP-lohn-M01, DEP-lohn-M02, DEP-lohn-M03, DEP-lohn-M04, DEP-lohn-M05
+DEP-projektmanager-M01, DEP-projektmanager-M02, DEP-projektmanager-M03, DEP-projektmanager-M04, DEP-projektmanager-M05, DEP-statistiker-M01, DEP-statistiker-M02, DEP-statistiker-M03, DEP-statistiker-M04, DEP-statistiker-M05
+DEP-lnb-M01, DEP-lnb-M02, DEP-lnb-M03, DEP-lnb-M04, DEP-lnb-M05, DEP-qm-M01, DEP-qm-M02, DEP-qm-M03, DEP-qm-M04, DEP-qm-M05
+DEP-kraftstoff-M01, DEP-kraftstoff-M02, DEP-kraftstoff-M03, DEP-kraftstoff-M04, DEP-kraftstoff-M05, DEP-fuhrpark-M01, DEP-fuhrpark-M02, DEP-fuhrpark-M03, DEP-fuhrpark-M04, DEP-fuhrpark-M05
+DEP-material-M01, DEP-material-M02, DEP-material-M03, DEP-material-M04, DEP-material-M05, DEP-unterkunft-M01, DEP-unterkunft-M02, DEP-unterkunft-M03, DEP-unterkunft-M04, DEP-unterkunft-M05
+DEP-fahrgemeinschaft-M01, DEP-fahrgemeinschaft-M02, DEP-fahrgemeinschaft-M03, DEP-fahrgemeinschaft-M04, DEP-fahrgemeinschaft-M05, DEP-mitarbeiter-M01, DEP-mitarbeiter-M02, DEP-mitarbeiter-M03, DEP-mitarbeiter-M04, DEP-mitarbeiter-M05
+
+### Transversaux (crosscuts)
+
+**NOT_RUN (20)**
+
+X01-GOOD-ACTOR, X02-WRONG-ACTOR, X03-LIVE-RIGHT, X04-CLOSED-MONTH, X05-MISSING-REASON, X06-CAS, X07-DOUBLE-CLICK, X08-IDEMPOTENCE, X09-AUDIT, X10-NOTIFICATION
+X11-RETURN, X12-PERSIST, X13-OFFLINE, X14-ACCOUNT, X15-EMPTY, X16-LANG, X17-EXPORT, X18-DST, X19-ORIGIN, X20-MANUAL
+
+### Oracles numériques (numeric_oracles)
+
+**NOT_RUN (56)**
+
+SHIFT-GROSS-M01, SHIFT-GROSS-M02, SHIFT-GROSS-M03, SHIFT-GROSS-M04, SHIFT-GROSS-M05, UP-M03, BUERO-M05, PAID-MINUTES, GROSS-ALL, MONTH-GROSS-M01
+MONTH-GROSS-M02, MONTH-GROSS-M03, MONTH-GROSS-M04, MONTH-GROSS-M05, OTHER-COSTS, WAGES-A, COST-A, REVENUE-A, RESULT-A, WAGES-B
+COST-B, REVENUE-B, RESULT-B, WAGES-C, COST-C, REVENUE-C, RESULT-C, PROJECT-COST, PROJECT-REVENUE, PROJECT-RESULT
+COMPANY-COST, COMPANY-RESULT, C-EXTRA-REVENUE, C-EXTRA-COST, C-FINAL-COST, C-FINAL-REVENUE, C-FINAL-RESULT, COMPANY-FINAL-COST, COMPANY-FINAL-REVENUE, COMPANY-FINAL-RESULT
+C-PROFIT-DELTA, FINAL-MONTH-GROSS-M05, FINAL-GROSS-ALL, FINAL-PAID-MINUTES, FUEL-PROPOSAL, FUEL-BALANCE, ADVANCE-REMAINDER, ADVANCE-AFTER-STORNO, AZK-CLOSING, MATERIAL-STOCK-ISSUED
+MATERIAL-STOCK-PARTIAL, MATERIAL-STOCK-RETURNED, PSA-STOCK-DELIVERED, PSA-COST, RATE-AFTER, NIGHT-NET
+

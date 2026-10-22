@@ -1,0 +1,301 @@
+# SIM5 · le journal de la coordination
+
+Ce fichier appartient à la **fenêtre de coordination** (le poste de Wilfrid).
+Aucune ligne de mesure ni de correction n'y écrit : chacune tient son
+`RUN/etat/<ligne>.json`, et S1 seule tient `RUN/STATE.json`. Un fichier, un
+écrivain — c'est la règle qui nous évite les conflits.
+
+## 21.10 au soir — la campagne quitte le cloud et se joue ici
+
+**Toutes les sessions cloud sont fermées**, sur l'ordre de Wilfrid. Les douze
+lignes avaient consommé la journée sans jouer **un seul des 29 chapitres** : à
+chaque reprise elles se posaient, corrigeaient le harnais, écrivaient leur état,
+et n'arrivaient jamais au premier geste de scénario. Le monde est resté vide.
+
+**Ce que la journée a quand même produit, et qui est acquis :**
+
+- le référentiel figé octet pour octet, et le Soll recalculé depuis la seule
+  fixture — 56 oracles sur 56 concordants ;
+- **les 56 oracles concordent aussi au moteur de Josan**, zéro écart (S4) ;
+- le Soll des droits et son instrument de mesure (S3), plus un fait que rien
+  d'autre n'aurait donné : le retrait d'un droit a **trois mécanismes et trois
+  latences, dont une fenêtre de quatre heures** ;
+- le harnais de jeu d'écran, corrigé **quatre fois** et vérifié : quatre comptes
+  se connectent pour de bon, menu allemand capturé, zéro requête vers la
+  production ;
+- 60 captures réelles d'Unterkunft (S5), et le piège du sélecteur de langue ;
+- deux faux positifs attrapés avant d'être écrits, et une fausse hypothèse
+  éteinte avant qu'elle ne contamine la campagne.
+
+**La suite se joue sur cette machine**, où vivent le coffre des mots de passe,
+Chrome, Playwright et le harnais. Plus d'orchestration : on joue.
+
+## Qui coordonne, et la leçon des deux fenêtres
+
+**Une seule fenêtre coordonne SIM5 : la session `[338caa]`**, sur le poste de
+Wilfrid. Il y en a eu deux pendant une heure, portant le même titre, et la
+fenêtre qui déploie ne savait pas à laquelle écrire. La seconde s'est retirée en
+rendant des comptes — elle n'écrit plus sous ce dossier, ne pousse plus sur
+`sim5/kampagne`, ne lance ni n'arrête aucune ligne — puis Wilfrid l'a fermée.
+
+⚠ **Les deux fenêtres se souvenaient sincèrement d'avoir fait les mêmes gestes.**
+La seconde était très probablement un fork de la première : un fork hérite du
+transcript entier, donc il se rappelle avoir posé le worktree et écrit les
+consignes. Aucune des deux ne mentait.
+
+**La règle qui en sort : le dépôt tranche, pas la mémoire d'une session.** Si
+une fenêtre affirme « j'ai déjà fait X », on le vérifie par `git log` avant de
+le croire — le sien comme le nôtre.
+
+Et la seconde a nommé le vrai danger mieux que moi : **le risque n'est pas que
+l'une garde la ligne, c'est que les deux la lâchent.** C'est exactement ce qui
+est arrivé aux lignes S1 et S5 cet après-midi, chacune se retirant poliment
+devant l'autre jusqu'à ce que plus personne ne bâtisse le monde.
+
+## La cible, et le code que l'écran sert vraiment
+
+| | |
+|---|---|
+| Branche de campagne | `sim5/kampagne` |
+| Base | `origin/bugs947/integration` |
+| Build servi par les DEUX mondes | `index-C4T0R-zg.js` = `263e32aa0` (clause 553), basculé le 21.10 à 11 h 24 |
+
+⚠ La campagne partait de `185da26c5` et aurait lu `funktionen.js` et `woche.js`
+d'avant la clause 553 pendant que l'écran servait autre chose. **Un instrument en
+retard mesure un autre programme.** Recalé par fusion le 21.10 vers 12 h 15 :
+`src` est désormais identique au code déployé.
+
+**À refaire après chaque bascule de la fenêtre voisine.** Et chaque fichier de
+mesure porte son `build_servi`, lu sur la page : un chapitre qui enjambe une
+bascule se rejoue.
+
+## L'accord avec la fenêtre voisine
+
+« Planification matériel et infos schicht » (`local_5fc41fb8`) tient les
+déploiements du jour. Deux bascules déjà faites le 21.10 : 05 h 51
+(`185da26c5`, clause 552) et 11 h 24 (`263e32aa0`, clause 553 — le renommage du
+sigle faisait relire « geändert » les confirmations Helfer).
+
+Accord passé vers 12 h 20 :
+
+- Elle bascule **une seule fois**, d'ici environ 1 h 15, pour le lot du statut
+  du matériel dans la Schicht du Mitarbeiter.
+- Elle m'écrit **avant** : la minute prévue, le commit, le nom du nouvel
+  `index-*.js`, les fichiers touchés. Et **après** : l'heure à la seconde.
+- Fichiers qu'elle prend : `src/lib/planNachricht.js`, `src/lib/planBild.js`,
+  `src/components/MaSchichtInfo.jsx`, une ou deux lignes d'`App.jsx` en
+  remplacement, `UnbestaetigtBoard.jsx`, un banc neuf. **Aucune ligne SIM5 n'y
+  touche** : nos correcteurs sont à l'arrêt volontaire.
+- Je n'ai rien à embarquer et aucune bascule prévue. Avant tout déploiement de
+  ma part, je la préviens et j'attends sa réponse : deux `deploy:beide` croisés
+  écrasent l'un des deux.
+
+⚠ **Je ne peux pas mettre mes propres sessions de mesure en pause.** Les
+sessions cloud n'apparaissent ni dans la liste des agents ni dans celle des
+sessions ; `SendMessage`, `stop` et `archive` ne les atteignent pas. La bascule
+se verra donc dans les données (`build_servi`) au lieu d'être évitée.
+
+## Les décisions de la coordination
+
+**21.10 ~12 h 30 — l'essai de fumée se joue par ligne, sur ses propres comptes.**
+`PERIMETRES-SIM5.md` demandait à S1 les quinze profils alors que son tableau ne
+lui en attribue que cinq. S1 a vu la contradiction après avoir touché dix
+comptes et s'est arrêtée : le bon geste, et la faute était dans mon fichier.
+Corrigé à la source. Deux comptes ont pu subir une collision de jeton vers
+11 h 45 - 11 h 54 UTC (`kraftstoff`, `unterkunft`).
+
+**21.10 ~12 h — les correcteurs attendent.** Ordre de Wilfrid : « les opus ne
+commencent le travail que quand il va falloir corriger ». Les briefs de O1 à O4,
+écrits avant cet ordre, demandaient une relecture statique : retirés nommément
+dans `CONSIGNES-SIM5.md`, et O2 l'a lu et s'y est conformée.
+
+## Ce qui attend la main de Wilfrid
+
+- **Fermer les cinq anciennes sessions de mesure**, bloquées ce matin faute du
+  mot de passe et remplacées par les cinq `(reprise)`. Je ne peux pas les
+  atteindre d'ici.
+
+## Ce que Wilfrid a déjà tranché
+
+**Les modèles, 21.10 au soir.** La mesure tourne en **Sonnet 5**, la correction
+en **Opus 5**, et tout se joue **en local** sur le poste de Wilfrid. Son mot :
+« pour corriger tu lance les agent opus 5 ..tjrs ici en local ». Le modèle de
+chaque agent est écrit explicitement dans le Workflow et relu dans son
+transcript après lancement ; jamais d'héritage implicite.
+
+**Un rouge qui ne décrit pas l'application, 21.10 vers 18 h.** La fenêtre qui
+déploie avait un unique rouge dans sa suite : un banc qui suppose qu'une adresse
+de test ne se résout pas, alors que le DNS du réseau du jour lui répond. Pas une
+ligne de code n'avait bougé entre son vert de la veille et ce rouge. Wilfrid a
+délégué la décision (« repond elon ton vorschlag »), et la coordination a
+répondu **oui, déployer**, sous trois conditions qui font partie du oui : que ce
+rouge soit **le seul**, que le banc **ne soit pas touché** (le réparer pour
+obtenir un vert serait masquer un rouge), et que ce soit **écrit dans le rapport
+de bascule** — sans quoi « on a déployé sur un rouge » se lira plus tard comme un
+précédent, sans la raison qui allait avec.
+
+Le principe : un rouge qui ne parle pas du produit n'est pas une alerte sur le
+produit. Mais la dette reste ouverte et nommée — **un banc dont le verdict dépend
+du DNS ambiant mesure le réseau, pas l'application**, et il devra un jour cesser
+d'en dépendre.
+
+**Le modèle LNW — 21.10 vers 12 h 40, lecture (b).** « Un seul client, un seul
+type de LNW, et le scan papier de B comme choix manuel à l'envoi. » Écrit au
+point 0 bis de `CONSIGNES-SIM5.md`, que les douze lignes lisent en premier. Le
+type qui ne diverge pas par chantier n'est donc pas un écart ; en revanche, un
+envoi qui n'offrirait aucun moyen de refuser le gabarit et de déposer un scan en
+est un, et c'est précisément ce que la décision met à l'épreuve.
+
+## Constats ouverts, hérités des lignes
+
+- `p-rolle-einsatzleiter` refuse la connexion de façon reproductible, cause non
+  distinguée par le bandeau. Compte de S1, sans effet sur les chapitres 1 et 2,
+  à reprendre au chapitre 3.
+- Deux `SOLL_TO_DECIDE` au gel des paramètres (`RUN/SOLL-ABGLEICH.md`) : le
+  modèle LNW ci-dessus, et l'effet qui en découle sur la Rentabilität.
+
+## 21.10, 20 h — les écarts de S5 étaient là depuis l'après-midi, trois lignes Opus ouvrent
+
+Le guetteur gratuit, à sa **première passe**, a trouvé 29 écarts `ABW-*` poussés
+sur `origin/sim5/mesure-s5` entre 13 h 45 et 15 h 35, niveau `BROWSER_STAGING`,
+57 captures à l'appui — et restés sans correcteur pendant quatre heures. La
+leçon : une veille qui n'existe pas ne coûte rien et ne voit rien.
+
+Wilfrid a tranché deux fois dans l'heure : « lance deja les opus qui corrige
+les fehler en temps reel », puis « non ce n est pas une bonne idee les opus en
+veille il vont consommer le nutzung pour rien ». Règle finale : guetteur
+gratuit, Opus ouverts seulement avec un écart en main — et c'est le cas.
+
+**Le routage de ce lot** (la cause tranchera, `ROUTAGE.jsonl` fait foi) :
+
+| Ligne | Écarts | Domaine |
+|---|---|---|
+| O1 la coque | ABW-X12-PERSIST-01, ABW-X14-ACCOUNT-01/02 | langue qui ne vit que dans l'appareil ; 181 clefs locales survivent à la déconnexion |
+| O3 le planning | ABW-X18-DST-01 | aucune règle de comptage affichée sur la semaine du passage à l'heure d'hiver |
+| O6 les moyens | ABW-X16-LANG-01..25 | libellés restés allemands, clefs absentes du dictionnaire, phrases à nombre, actions invisibles à 375 px, textes qui débordent |
+
+**Et une attribution de la coordination : `src/i18n.js` et `src/i18n.auto.js`
+sont à la racine de `src`, hors de tout périmètre — ils sont PRÊTÉS à O6 pour
+ce lot**, avec `src/components/`. `App.jsx` reste à O1, sans partage.
+
+⚠ Ces écarts ont été mesurés sur le build du lot 554 ; l'écran sert 555 depuis
+18 h 52. Chaque correcteur reproduit sur la tête courante d'abord ; un écart
+disparu sur 555 se ferme « périmé par la bascule », preuve à l'appui.
+
+La contre-épreuve de S2 n'est pas sautée : elle se jouera quand S2 ouvrira
+(au premier chapitre poussé), et **aucun correctif n'entre dans la campagne
+sans la relecture d'écran de la ligne de mesure propriétaire**.
+
+## 21.10, 21 h — la file de la coordination
+
+O1 a rendu son lot (20 h 50) : X14-01 routé vers O2 (en cours avec les
+jumelles DST), X12-01 et X14-02 en SOLL_TO_DECIDE chez Wilfrid — sa règle du
+12.09 (Wortlaut 208, « la langue se change aussi localement ») contredit le
+Soll de X12, une seule décision ferme les deux. Le geste ② (la règle DST en
+toutes lettres sur /plan) part maintenant sur la ligne O1 redevenue libre ;
+il ne S'INTÈGRE qu'avec l'alignement d'O2, ensemble, par la coordination.
+
+La file, dans l'ordre : ③ O6 (six textes DST) part quand O6 rend son lot
+X16 ; S2 (contre-épreuve : kapitel-01 est poussé, les 29 écarts de S5
+attendent leur regard adverse) part à la même fenêtre, pour ne pas empiler
+deux lignes navigateur de plus pendant que S1 joue. Et l'atterrissage couplé
+spiegelVergessen (O2) + appel AuthGate (O1) reste à la coordination.
+
+
+## 21.10, 21 h 25 — le lot de la reprise est rendu, trois lignes s'ouvrent, la file se recale
+
+O1 et O6 ont rendu et poussé. O6 : sa part corrigée (dont la porte `ttSatz`
+pour les phrases à nombre), 19 routages vers O1 (7), O4 (5), O7 (5), O3 (1),
+O5 (1) ; traductions turques posées sans locuteur et nommées douteuses, pluriel
+polonais structurellement bancal avec une marque unique — deux faits pour
+Wilfrid. O1 : X14-01 routé vers O2, X12-01 et X14-02 en SOLL_TO_DECIDE
+(décision « langue du bureau » chez Wilfrid ; `josan:navigation` versée au même
+dossier).
+
+**S'ouvrent maintenant, le lot en main : O4 (5 entrées), O7 (5 entrées), S2**
+(contre-épreuve : kapitel-01 et les verdicts des correcteurs, sur la branche de
+reprise `sim5-s2-reprise-21-10`, l'arbre partagé tenant encore `mesure-s2`).
+O4 et O7 reçoivent le droit explicite de fondre `origin/sim5/korrektur-o6`
+dans LEUR branche (ttSatz et les clefs y vivent) ; S2 le droit de la fondre
+dans la sienne pour REJOUER en adversaire.
+
+**La file** : les 7 entrées vers O1 + `styles.js` attendent la fin du geste ②
+(une seule session par ligne) ; O3 attend les routages d'O2 (differenz,
+MINUTEN_MAX) pour ouvrir avec son lot complet ; O5 (1 entrée) ouvre à la même
+fenêtre ; le geste ③ (six textes DST) part quand O1-plan aura routé ses clefs ;
+la relecture d'écran de S5 vient APRÈS intégration et pose sur le staging —
+l'arbre de campagne ne reçoit AUCUNE correction avant la pose (un instrument
+en avance mesurerait un autre programme que l'écran).
+
+**21.10, 21 h 40 — chapitre 2 rendu, et deux instances attendent les comptes de
+S2.** Le semeur a créé KUNDE-MUSTER (type LNW=FWD, la décision (b) de Wilfrid
+appliquée à l'écran), 0 FAILED, et il a trouvé une erreur de MON plan de jeu :
+Stammdaten→Kombinationen est gardée par DARF_RECHTE_AENDERN, verwaltung ne la
+voit pas — S007/S009 joués sous master, le plan se corrige, pas l'app. En file
+nouvelle : **S008 (p-rolle-lohn) et S009.P01 (p-rolle-lnb) se jouent sous les
+comptes de S2** — à donner à la ligne S2 à sa prochaine fenêtre, avec le
+contrat de ces deux instances dans le brief. S1 repart sur le chapitre 3
+(S010-S022) avec la garde de charge machine (un refus sous charge est un fait
+machine, pas un défaut Josan).
+
+## 21.10, 22 h 50 — l'ordre des trains : un agent Sonnet par chapitre, en parallèle
+
+Le mot de Wilfrid : « mets plusieurs agents.. 1 agent par chapitre », puis
+« 1 agent sonnet par chapitre qui mesure tout en parallèle ». La règle des
+comptes ne plie pas pour autant : **le parallélisme suit les comptes**, et le
+découpage est MESURÉ (PLAN-DE-JEU.json, comptes par chapitre), pas supposé.
+
+**Les sept trains de la vague 1** — les comptes des lignes de mesure fermées
+leur sont prêtés, un compte n'appartient qu'à un train :
+
+| Train | Chapitres | Comptes prêtés | Branche |
+|---|---|---|---|
+| LN | 5, 17, 18, 19 | projektmanager, statistiker, lnb | `sim5/kap-ln` |
+| Fuhrpark | 11 | fuhrpark | `sim5/kap-11-fuhrpark` |
+| Unterkunft | 12 | unterkunft | `sim5/kap-12-unterkunft` |
+| Fahrgemeinschaft | 13 | fahrgemeinschaft | `sim5/kap-13-fahrgemeinschaft` |
+| Material | 14 | material | `sim5/kap-14-material` |
+| Kraftstoff | 15 | kraftstoff | `sim5/kap-15-kraftstoff` |
+| QM | 21, 22 | qm | `sim5/kap-21-qm` |
+
+**Ce qui ne plie pas :** les cinq comptes salariés restent à S1 SEULE — tout
+geste salarié d'un train s'écrit dans `RUN/DEMANDES-MA.jsonl` de SA branche
+(l'instance se marque `DELEGUE_MA`, elle n'est pas bloquée), la coordination
+relaie vers la branche de campagne, et S1 joue la file à sa passe suivante.
+Les chapitres sur les comptes de S1 (3, 4, 6, 7, 8, 9, 10, 16, 20, 23, 24,
+27, 28, 29) restent sa colonne, dans l'ordre. Le chapitre 26 (lohn) porte
+30 instances sur 30 au drapeau calendrier : il attend sa fenêtre, blanc nommé.
+Une dépendance vers un chapitre pas encore joué est un blanc nommé
+`BLOCKED_ENV`, jamais un échec. La garde RAM vaut pour tous : sous 600 Mo
+libres, on attend, et un écran qui ne se pose pas sous charge est un fait
+machine.
+
+
+## 22.10, 05 h 30 — la reprise du matin, et ce que la nuit a appris
+
+**La nuit** : deux morts du processus et une limite de dépense de
+l'organisation (atteinte vers 0 h, remise à 1 h 40) ont coupé les agents en
+vol. Rien de poussé n'est perdu. La vague 1 des sept trains a rendu : **le
+seul verrou de la campagne est le chapitre 6** — les chantiers A/B/C
+n'existent pas, cinq trains l'ont prouvé à l'écran chacun de son côté. Le
+train Material a joué ses mécanismes sur des substituts (5 PASS). Le train LN
+a cru le secret absent alors que quatre autres trains se sont connectés sur
+la même machine : il repart en passant par la porte, sans regarder le secret
+lui-même.
+
+**Les fenêtres voisines, ce matin** : « Problème CPU Supabase » — migration
+20261021225500 (40001 → PT409) posée aux deux mondes le 21.10 à 21:22 UTC,
+un correctif local en cours sur `storage.js`, `App.jsx` (ligne pour ligne),
+`OfflineLeiste.jsx`, `kollisionsText.js`, `VerwaltungBereich.jsx` — carte des
+recouvrements échangée. « CPU prod : Realtime sur app_state » — deux
+migrations au STAGING à 21:42-21:44 UTC (`notifications` une policy,
+`app_state_signal`), aucun bundle, écritures d'app_state prouvées intactes ;
+sa suite vitest complète tourne jusque vers 6 h 10. **Aucune pose de
+production n'est décidée par la coordination** : les deux attendent le mot
+de Wilfrid, la coordination le lui remonte.
+
+**Ce matin, onze agents** : six Sonnet 5 de mesure (S1-bureau, S1-planung,
+S1-ma, LN, Fuhrpark, Lohn) et cinq Opus 5 de correction (O1, O8, O2, O4,
+O5). La vague 2 (Unterkunft, Fahrgemeinschaft, Kraftstoff, QM, Material sur
+A/B/C) part dès que `kapitel-06` est poussé. La garde RAM les espace : la
+machine, pas l'envie, fixe le vrai parallélisme.

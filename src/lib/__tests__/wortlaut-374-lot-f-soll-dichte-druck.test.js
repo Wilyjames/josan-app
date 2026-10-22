@@ -45,7 +45,8 @@ describe("§8.1 · la Sollbesetzung", () => {
   it("une ligne sans nom ne compte pas, la Zweitfunktion compte", () => {
     const b = kasten();
     b.soll = [{ funktion: "250 BE", anzahl: 1 }];
-    expect(sollAbgleich(b, 0)).toEqual([{ funktion: "250 BE", soll: 1, ist: 0, fehlt: 1 }]);
+    // 21.10.2026 (Wortlaut 553) : le manque se nomme dans l'écriture officielle du jour.
+    expect(sollAbgleich(b, 0)).toEqual([{ funktion: "250 BAE", soll: 1, ist: 0, fehlt: 1 }]);
     b.pers[1].perDay[0].zweitfunktion = "250 BE";
     expect(sollAbgleich(b, 0)).toEqual([]);
   });

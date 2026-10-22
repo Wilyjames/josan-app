@@ -1,0 +1,96 @@
+{
+  "schema": "sim5-s4-x19-origine-moteur-v1",
+  "genere_le": "2026-10-21T13:53:40.386Z",
+  "niveau": "ENGINE",
+  "transversal": "X19-ORIGIN",
+  "ferme_x19": false,
+  "avertissement": "ENGINE ne ferme jamais un transversal d'écran. X19 se jouera sous p-rolle-fuhrpark et p-rolle-material quand le monde existera. Ce banc dit QUOI comparer à QUOI là-bas.",
+  "code_mesure": {
+    "head": "09d0e3ab7aa2c36eb316e95cb2cb24ddee591f26",
+    "src_modifie": []
+  },
+  "build_servi": {
+    "staging": "index-CpZ1VDes.js",
+    "lu_le": "2026-10-21T15:51:40+02:00"
+  },
+  "volet_carburant": {
+    "entrees_fixture": {
+      "km": 200,
+      "consumption_l_per_100km": 8,
+      "price_eur_per_l": "1.75",
+      "released_cents": 3000,
+      "payment_cents": 3000,
+      "receipt_cents": 2700
+    },
+    "proposition_ct": 2800,
+    "libere_ct": 3000,
+    "reel_ct": 2700,
+    "paiement_ct": 3000,
+    "solde_ct": -300
+  },
+  "volet_psa": {
+    "renvoi": "RUN/ist/oracles-moteur.json#psa_origine_economique",
+    "resume": "la livraison PSA exécutée pose exactement UNE Kostenposition (2000 ct, quelle=psa_bestellung, kategorie=psa_kleidung, verteilungsregel=pro_kopf_tag) — une seule dépense pour une seule source."
+  },
+  "controles_total": 8,
+  "concordants": 8,
+  "ecarts": [],
+  "controles": [
+    {
+      "id": "X19-FUEL-PROPOSITION",
+      "attendu": 2800,
+      "mesure": 2800,
+      "ok": true,
+      "quoi": "la PROPOSITION est calculée par le moteur depuis km × consommation × prix — c'est une estimation, pas une dépense"
+    },
+    {
+      "id": "X19-FUEL-LIBERE",
+      "attendu": 3000,
+      "mesure": 3000,
+      "ok": true,
+      "quoi": "le MONTANT LIBÉRÉ est une décision de l'entreprise, posée par la fixture — le moteur ne le déduit pas de l'estimation"
+    },
+    {
+      "id": "X19-FUEL-REEL",
+      "attendu": 2700,
+      "mesure": 2700,
+      "ok": true,
+      "quoi": "le COÛT RÉEL est ce que le justificatif porte"
+    },
+    {
+      "id": "X19-FUEL-SOLDE",
+      "attendu": -300,
+      "mesure": -300,
+      "ok": true,
+      "quoi": "le SOLDE se calcule sur (réel − libéré), la seule paire qui a un sens comptable"
+    },
+    {
+      "id": "X19-FUEL-DISTINCTS",
+      "attendu": 3,
+      "mesure": 3,
+      "ok": true,
+      "quoi": "proposition, libéré et réel sont trois montants DIFFÉRENTS : les confondre se voit, il n'y a pas d'égalité accidentelle qui masquerait l'erreur"
+    },
+    {
+      "id": "X19-FUEL-LIBERE-EGALE-PAIEMENT",
+      "attendu": 3000,
+      "mesure": 3000,
+      "ok": true,
+      "quoi": "libéré et payé coïncident dans ce jeu (3000 ct) — c'est la fixture qui le veut, pas une déduction du moteur"
+    },
+    {
+      "id": "X19-FUEL-CONTRE-EPREUVE",
+      "attendu": -100,
+      "mesure": -100,
+      "ok": true,
+      "quoi": "si l'on soldait sur l'ESTIMATION au lieu du LIBÉRÉ, le moteur rendrait −100 ct au lieu de −300 : la confusion que le brief signale change bien le résultat, elle n'est pas inoffensive"
+    },
+    {
+      "id": "X19-FUEL-PAS-DE-DOUBLE-COMPTE",
+      "attendu": 3000,
+      "mesure": 3000,
+      "ok": true,
+      "quoi": "une seule dépense d'origine pour cette source : 3000 ct. Un système qui compterait AUSSI la proposition porterait 5800 ct au lieu de 3000"
+    }
+  ]
+}
