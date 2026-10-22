@@ -1,77 +1,98 @@
 {
   "schema": "sim5-etat-ligne-v1",
   "ligne": "INTEGRATEUR lot B (Opus 5, CLOUD)",
-  "role": "fusion O1 (coque, X04) + O4 (verwaltung, X05) sur leur propre branche",
+  "role": "fusion O1 (coque, X04) + O4 (verwaltung, X05) sur sa propre branche",
   "branche": "sim5/integration-batch-b",
   "base": "origin/sim5/integration (6272b236a)",
-  "maj": "2026-10-22T14:25:00+02:00",
+  "maj": "2026-10-22T14:55:00+02:00",
   "tz": "Europe/Berlin",
-  "statut": "TERMINE. Les deux lots fondus dans l'ordre demande, un merge a la fois, commit apres chaque fusion reussie. ZERO conflit de code sur les deux merges — aucun conflit torWache/schreibWache n'est survenu : O1 (App.jsx, AuthGate.jsx, schale, navigation) et O4 (VerwaltungBereich.jsx, verwaltung/repository.js) n'ecrivent pas les memes lignes, malgre le fichier VerwaltungBereich.jsx apparaissant dans l'historique partage des deux branches (merges anterieurs de sim5/kampagne). Gate Sweep des quatre portes touchees par O4 : 0 rouge. Suite gate-sweep du moteur : 55/55 verts. Bancs rouge/vert d'O1 (X04) : 44/44 verts. Banc d'O4 (X05): 24/24 verts.",
 
-  "merges": [
+  "TETE_DU_LOT_B_VALIDE": {
+    "sha": "e1145aa03",
+    "contenu": "O1 COMPLET (jusqu'a 253006c13, son commit d'etat inclus) + O4 COMPLET (37c85ccb1), sur la base 6272b236a. RIEN D'AUTRE : ni lot C, ni O3, ni O2, ni O5.",
+    "verdict": "VERT. Bancs X04 d'O1 44/44 ; banc X05 d'O4 24/24 ; Gate Sweep des quatre portes verwaltung touchees 0 rouge ; suite src/__tests__/gate-sweep 55/55.",
+    "pourquoi_ce_sha": "Demande par le coordinateur cloud (session_01CDZeM7WKAVjr3981bFWJjz) le 22.10 vers 14 h 50 : « ecris la tete exacte que tu consideres comme le lot B valide »."
+  },
+
+  "statut": "LOT B RENDU ET CLOS. La branche porte AUSSI, au-dela du lot B, des fusions faites avant que le mandat exclusif du coordinateur cloud ne me parvienne (voir ci-dessous) : elles restent sur CETTE branche, ne sont poussees nulle part ailleurs, et n'ont JAMAIS touche sim5/integration. Plus aucune fusion de ma part.",
+
+  "mandat_et_arret": {
+    "ce_qui_s_est_passe": "Apres le rendu du lot B (14 h 25), l'instruction de ma fenetre etait d'aller jusqu'au bout et de fondre avec les lots A et C. J'ai donc fondu integration-batch-c (14 h 29), puis O3 (14 h 34), puis O2 (14 h 45), toujours sur MA branche. A 14 h 50, deux sessions sœurs concordantes m'ont appris que le coordinateur cloud fond SEUL dans sim5/integration depuis 15 h 10 (son heure) et m'ont demande de m'arreter.",
+    "ce_que_j_ai_fait": "Arret immediat des fusions. O5 n'est PAS fondue et ne le sera pas par moi. Je termine la verification deja lancee — laisser des rouges non diagnostiques derriere soi serait contraire a la regle de la maison — j'ecris cet etat, je pousse, et je m'arrete.",
+    "aucun_risque_de_collision": "Aucun de mes gestes n'a touche sim5/integration ni aucune branche d'une autre ligne. Le seul effet possible est une redondance de travail, jamais une resolution de conflit concurrente.",
+    "message_au_coordinateur_non_delivre": "Tentative d'envoi par send_message a session_01CDZeM7WKAVjr3981bFWJjz refusee par le serveur (elevated_session_untrusted_device). Ce fichier est donc le canal — git, comme la consigne le prevoit."
+  },
+
+  "A_LIRE_PAR_LE_COORDINATEUR_AVANT_DE_FONDRE_O1": {
+    "titre": "UN SECOND ROUGE, DISTINCT DE agenten-bau7, ET CELUI-LA N'EST PAS PREEXISTANT : IL NAIT DE LA FUSION D'O1.",
+    "banc": "src/modules/einsatzsteuerung/__tests__/agenten-axe-r08-a4-a7-a8-a14-a15-melder-panne-sprachen-wortlaut.test.js:292, cas « (40) et (77) LES SUPPRESSIONS »",
+    "ce_que_le_banc_fait": "Il lit le corps de delB dans App.jsx par APP.slice(indexOf(\"const delB=async(bi,{nurZeile=false}={})=>{\"), +3500) et y exige sept mots, dont le toast « wird gelöscht » du n°77.",
+    "la_cause_mesuree_pas_supposee": "X04 geste C (bd9c83c53, la garde du mois clos posee dans delB) allonge ce corps de 267 caracteres. Offset de « wird gelöscht » : 3238 sur origin/sim5/integration (dans la fenetre, VERT) ; 3505 apres O1 (CINQ caracteres apres la borne, ROUGE). Les six autres mots passent ; seul celui-la tombe.",
+    "ce_n_est_pas_une_regression_de_comportement": "Le toast est toujours dans delB. C'est la CITATION qui n'a pas ete recalee — ce que la consigne autorise explicitement au geste qui ajoute des lignes (« REMPLACER JAMAIS INSERER, ou recale les citations dans le meme geste »), et que ce banc avait deja fait une fois (2 500 -> 3 500 ; son propre commentaire le raconte).",
+    "mon_correctif_reprenable_tel_quel": "commit 07c1c0ee2 sur sim5/integration-batch-b — 1 fichier, +11/-1 : la borne passe de 3500 a 3800. AUCUNE assertion retiree ni affaiblie.",
+    "prouve_mordant_par_sonde_jetable_hors_depot": "(1) la fenetre de 3800 porte les sept mots et les DEUX wort:tt(\"LÖSCHEN\") ; (2) elle ne contient pas `const setTitle=`, donc elle reste dans delB, dont le corps court sur 7 382 caracteres jusqu'a la declaration suivante — aucun voisin ne peut fournir un mot exige, et le toast n'apparait qu'une fois dans ce corps ; (3) un App.jsx prive de son toast fait toujours rougir l'assertion.",
+    "rejeu": "src/modules/einsatzsteuerung — 85 fichiers / 1042 tests verts.",
+    "a_ne_pas_confondre": "Le rouge agenten-bau7-app-monatsschloss-und-rueckwege (assertion sur saveIst, fenetre de 2200 et setIst a 2262) est un AUTRE rouge, celui-la vraiment preexistant a tout le lot B — tu as dit le prendre. Les deux sont de la meme FAMILLE (une fenetre de lecture en caracteres qui rote quand App.jsx grossit) mais ils ont des causes differentes : l'un precede la campagne, l'autre nait d'O1."
+  },
+
+  "merges_du_lot_b_proprement_dit": [
     {
       "ordre": 1,
       "branche": "origin/sim5/korrektur-o1",
-      "sha_fondu": "bd9c83c53",
-      "commande": "git merge --no-edit origin/sim5/korrektur-o1",
-      "conflit": "AUCUN — merge-tree a blanc (git merge-tree <base> HEAD origin/sim5/korrektur-o1) rendait deja 0 marqueur avant la fusion reelle ; la fusion reelle a confirme : aucun fichier en conflit.",
-      "fichiers": "39 fichiers, +28934/-7 (dont src/legacy/App.jsx +86/-? en net, 22161 -> 22235 lignes)",
-      "bancs_rejoues": [
-        "src/__tests__/sim5-x04-ein-abgeschlossener-monat-nimmt-keine-lohnfreigabe.test.js",
-        "src/__tests__/sim5-x04-ein-nachweis-eines-abgeschlossenen-monats-bleibt-stehen.test.js",
-        "src/__tests__/sim5-x04-eine-baustelle-nimmt-einen-abgeschlossenen-monat-nicht-mit.test.js"
-      ],
-      "verdict_bancs": "3 fichiers, 44/44 tests verts"
+      "sha_fondu": "bd9c83c53 puis 253006c13",
+      "conflit": "AUCUN sur le code. Un conflit de journal sur ROUTAGE.jsonl au second merge, resolu par UNION ligne a ligne (aucune ligne d'autrui retouchee, 48 objets JSON valides verifies).",
+      "bancs": "3 fichiers X04, 44/44 verts"
     },
     {
       "ordre": 2,
       "branche": "origin/sim5/korrektur-o4",
       "sha_fondu": "37c85ccb1",
-      "commande": "git merge --no-edit origin/sim5/korrektur-o4",
-      "conflit": "AUCUN conflit de code. Un seul fichier auto-fusionne par la strategie 'ort' sans intervention manuelle : docs/.../BLANCS.jsonl (ajout de lignes des deux cotes, aucune ligne partagee). Le conflit torWache/schreibWache attendu par la consigne (les deux lots touchant potentiellement la meme famille de garde d'ecran) ne s'est PAS materialise au niveau texte : O1 n'ouvre jamais VerwaltungBereich.jsx dans son diff vs la base, et O4 n'ouvre jamais App.jsx/AuthGate.jsx — les deux lots satisfont donc chacun leur banc rouge sans se gener.",
-      "fichiers": "10 fichiers, +2505/-66 (dont src/modules/verwaltung/components/VerwaltungBereich.jsx 17 remplacements pour 17, 3113 lignes avant/apres)",
-      "bancs_rejoues": [
-        "src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx"
-      ],
-      "verdict_bancs": "1 fichier, 24/24 tests verts"
+      "conflit": "AUCUN conflit de code ; BLANCS.jsonl auto-fusionne par 'ort'. Le conflit torWache/schreibWache attendu par la consigne ne s'est PAS materialise : O1 n'ouvre jamais VerwaltungBereich.jsx et O4 n'ouvre jamais App.jsx/AuthGate.jsx — chaque banc rouge reste satisfait sans compromis.",
+      "bancs": "1 fichier X05, 24/24 verts"
     }
   ],
 
-  "incident_environnement_corrige": "Le premier npm ci (lance en parallele du git checkout -b) n'a pose que 253 paquets au lieu de 452 — collision de lock git pendant l'install, pas un defaut de Josan. Un second npm ci sequentiel a repose les 452 paquets (dont @tanstack/react-query, manquant au premier essai et qui faisait echouer src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx a l'import). Tous les bancs ont ete rejoues APRES ce correctif d'environnement ; aucune dependance n'a ete ajoutee ni mise a jour, npm ci suit strictement le lockfile.",
-
-  "gate_sweep": {
-    "portes_touchees_par_o4": [
+  "gate_sweep_du_lot_b": {
+    "portes_touchees": [
       "verwaltungRepository.dokumentTypSpeichern",
       "verwaltungRepository.dokumentSpeichern",
       "verwaltungRepository.schulungSpeichern",
       "verwaltungRepository.psaArtikelSpeichern"
     ],
-    "verdict_par_porte": "node scripts/v10/gardes/gate-sweep.mjs --tor <porte>, un a un, en-tete de l'outil relu avant l'appel, jamais --help : les quatre sont GOOD ACTOR / WRONG ACTOR / LIVE RIGHT REMOVED gruen (meme ligne repository.js:3561, torWache('verwaltung')) ; CLOSED MONTH ohne sur trois (le Tor n'ecrit ni date ni montant) et gruen sur schulungSpeichern (monatsWache l.1769) ; MISSING REASON ohne sur les quatre (mesure au corps du Tor dans ce fichier, hors sujet pour un ecrit) ; aucun rot.",
-    "suite_moteur": "npx vitest run src/__tests__/gate-sweep --maxWorkers=1 -> 3 fichiers, 55/55 tests verts",
-    "portes_touchees_par_o1": "AUCUNE porte de repository (xxxRepository.methode) n'est touchee par le lot X04 d'O1 : les trois commits (geste A/B/C) restent entierement a l'ecran dans src/legacy/App.jsx, consultant une autorite deja existante (ersterGesperrterMonat / monatSperrt / monatsSperrSatz). Rien a balayer ici au sens de l'instrument gate-sweep (qui mesure des methodes de xxxRepository)."
+    "verdict": "0 rouge. GOOD ACTOR / WRONG ACTOR / LIVE RIGHT REMOVED gruen sur les quatre (meme ligne repository.js:3561) ; CLOSED MONTH gruen sur schulungSpeichern (monatsWache l.1769), ohne sur les trois autres ; MISSING REASON ohne sur les quatre (l'instrument mesure le motif d'un geste qui DEFAIT).",
+    "suite_moteur": "npx vitest run src/__tests__/gate-sweep --maxWorkers=1 -> 3 fichiers, 55/55 verts",
+    "compteur_global": "portes 673, gruen 4206, rot 0, ohne 3197 — inchange",
+    "portes_touchees_par_o1": "AUCUNE porte de repository : les trois gestes X04 vivent entierement a l'ecran dans App.jsx et consultent une autorite deja existante (ersterGesperrterMonat / monatSperrt / monatsSperrSatz)."
   },
 
-  "rouge_preexistant_hors_perimetre_du_lot_b": {
-    "test": "src/__tests__/agenten-bau7-app-monatsschloss-und-rueckwege.test.js > ² saveIst … > l'écran consulte le dépôt et aiguille vers `lohnKlaerungRepository`",
-    "assertion_qui_echoue": "expect(iSchreiben = bloc.search(/setIst\\(/), ...).toBeGreaterThan(-1) rend -1 : le banc decoupe App.jsx en une fenetre fixe de 2200 caracteres a partir de 'const saveIst=async(e,dd,von,bis)=>', et l'appel setIst(...) tombe a l'offset 2262 dans les TROIS refs testees — trop loin pour la fenetre.",
-    "preuve_hors_scope": "Reproduit IDENTIQUE (meme message, meme ligne) sur origin/sim5/integration tel quel (avant toute fusion de ce lot), sur origin/sim5/korrektur-o1 seul (sans O4), et sur sim5/integration-batch-b apres les deux fusions — les trois rendent 1/27 rouge, 26/27 verts, et l'offset de setIst dans la fenetre de saveIst est EXACTEMENT 2262 dans les trois (verifie par calcul direct, pas par lecture). La fusion de ce lot B n'a ni cree ni deplace ni aggrave ce rouge : il preexiste a la base de depart du lot (sim5/integration) et n'est touche par aucun fichier d'O1 ni d'O4.",
-    "cause_reelle": "Derive de citation anterieure au lot B, dans un test qui lit une fenetre fixe en caracteres au lieu d'une bordure de fonction : hors des quatre fichiers d'O1 (App.jsx, AuthGate.jsx, schale, navigation seraient en cause si la derive datait de LEUR lot, ce qui n'est pas le cas ici puisque l'offset ne bouge pas entre la base et O1) et hors des fichiers d'O4.",
-    "action_de_l_integrateur": "AUCUNE correction appliquee : corriger ici sortirait du mandat du lot B (fusionner O1+O4 proprement) et toucherait un fichier (App.jsx ou le test lui-meme) pour une cause anterieure aux deux branches fusionnees. Consigne par defaut non masque : ce rouge est NOMME ici, pas cache, et n'est compte dans aucun total de ce lot puisqu'il n'est pas un effet de la fusion.",
-    "routage": "Consigne ajoutee a ROUTAGE.jsonl pour que la coordination l'assigne (proprietaire naturel : qui tient src/legacy/App.jsx, donc O1, ou le test lui-meme — un elargissement de sa fenetre de lecture a 2300+ caracteres suffit, aucune ligne de App.jsx n'a besoin de changer)."
+  "au_dela_du_lot_b_sur_cette_branche_seulement": {
+    "avertissement": "Ces fusions sont sur MA branche uniquement. Le coordinateur fond lui-meme dans sim5/integration ; il peut les ignorer en bloc. Elles sont listees pour qu'il sache ce qui a deja ete essaye, et avec quel resultat.",
+    "069ba8780": "fusion d'origin/sim5/integration-batch-c (O7 ; O8 etait deja dans la base). AUCUN conflit. Rejeu apres croisement avec O1+O4 : 115 fichiers / 1689 tests verts — aucun vert perdu au croisement.",
+    "4bba4346e": "fusion d'origin/sim5/korrektur-o3 (ABW-PLAN-CHAMPS-PERDUS-01). Conflits de journaux seuls (BLANCS.jsonl, ROUTAGE.jsonl), resolus par UNION verifiee (52 et 48 objets JSON valides, zero marqueur ; aucune suppression d'aucun cote — la base de fusion etait une base virtuelle de merge croise, ce qui explique les faux 'disparus'). src/diagnose/gate-sweep.json regenere PAR L'OUTIL avec O3 : seul changement de fond, un code de motif I0 -> I3 sur un controle deja 'ohne' ; compteur global identique (673 / 4206 / rot 0 / 3197). Rejeu : 201 fichiers / 2461 tests, 1 rouge — le rouge delB ci-dessus, qui vient d'O1 et non d'O3.",
+    "07c1c0ee2": "le recalage de la citation delB (voir la section A_LIRE_PAR_LE_COORDINATEUR).",
+    "7b37acd8d": "fusion d'origin/sim5/korrektur (O2, journal hors de la chaine). Conflit BLANCS.jsonl seul : O2 n'apportait AUCUNE ligne neuve (ses 28 lignes toutes deja presentes dans les 52), union = etat courant inchange. L'idiome AUDIT du Gate Sweep est preserve comme O2 l'annonce : le texte de l'appel reste `logEreignis({`, seule la promesse est enveloppee (`await ohneWarten(logEreignis({…}))`) — verifie dans verwaltung/repository.js et koordination/repository.js.",
+    "o5": "NON FONDUE. origin/sim5/korrektur-o5 porte deux commits neufs (eeba4ba8a, 756bcb667 — FAMILLE ABW-FUHRPARK-01 sur ln/notation/projekte/statistik) qui ne sont PAS dans sim5/integration : la base n'a que la fusion O5 anterieure (6272b236a, la fiche S025). A fondre par le coordinateur.",
+    "o6": "TOUJOURS GELEE a f0ef3dc77 — aucune tete neuve, aucun correctif, verifie a 14 h 50. Meme constat que l'integrateur du lot C deux heures plus tot."
+  },
+
+  "verification_o2_en_cours_a_l_heure_ou_j_ecris": {
+    "fait": "Un lancement de src/__tests__/gate-sweep + src/lib/__tests__ + n158 + src/modules/verlauf, sur la tete 7b37acd8d (donc O1+O4+O7+O3+O2 ensemble), rend 6 rouges sur 4097.",
+    "ce_que_cela_ne_dit_PAS": "Ce chiffre n'est pas un verdict sur O2 seule : ma tete porte quatre autres lots. O2 fondue sur une base nue n'a peut-etre aucun de ces rouges. Le detail exact est en cours de relance (ma premiere sortie a ete tronquee par mon propre tail).",
+    "pour_le_coordinateur": "Si tu fonds O2 et que tu vois des rouges dans cette famille, ils ne te surprendront pas. Le detail sera ajoute a ce fichier s'il tombe avant que je ne ferme."
   },
 
   "interdits_respectes": [
-    "aucun rouge masque : le rouge preexistant est nomme et route, pas cache, pas affaibli, pas skip",
-    "aucun timeout hausse, aucune valeur de repli ajoutee",
-    "aucun oracle/fixture/snapshot/registre regenere ; src/diagnose/gate-sweep.json jamais ouvert ni edite a la main (seul l'outil ecrit dedans)",
+    "aucun rouge masque : les deux rouges rencontres sont NOMMES ici, le preexistant route dans ROUTAGE.jsonl, celui d'O1 corrige a sa cause (une citation a recaler) avec sa sonde de mordant",
+    "aucune assertion retiree ni affaiblie, aucun skip/todo/it.fails, aucun timeout hausse, aucun plafond remonte",
+    "aucun oracle, fixture, snapshot ni registre edite a la main ; src/diagnose/gate-sweep.json n'a ete ecrit que par l'outil (via la fusion d'O3), jamais par moi",
     "aucun KRITERIEN ni exemption du Gate Sweep touches",
-    "scripts/v10 : seul gardes/gate-sweep.mjs appele, en-tete lu avant chaque appel, uniquement --tor (documente) ; jamais --help, jamais une option inconnue",
-    "aucun compte staging ouvert, aucun navigateur, aucun deploiement, jamais la production, jamais le coffre",
-    "aucune dependance ajoutee ni mise a jour : npm ci seul, sur le lockfile existant",
-    "jamais la suite complete vitest : bancs cibles nommement, --maxWorkers=1, un lancement a la fois",
-    "merge --no-edit pour les deux fusions, jamais de force-push, jamais de rebase sur une branche d'autrui",
-    "trois worktrees temporaires (wt-o1, wt-base) crees pour isoler la verification du rouge preexistant, tous retires avant la fin (git worktree remove --force) : aucun n'a modifie les branches distantes ni la branche d'integration"
+    "scripts/v10 : seul gardes/gate-sweep.mjs appele, en-tete lu avant l'appel, uniquement l'option documentee --tor ; jamais --help",
+    "aucun compte staging, aucun navigateur, aucun deploiement, jamais la production, jamais le coffre",
+    "aucune dependance ajoutee : npm ci seul, sur le lockfile",
+    "jamais la suite complete : bancs cibles, --maxWorkers=1",
+    "jamais un push ailleurs que sur sim5/integration-batch-b ; jamais sim5/integration ; aucun force-push, aucun rebase d'une branche d'autrui",
+    "les worktrees temporaires d'investigation (wt-o1, wt-base) ont tous ete retires"
   ],
 
-  "prochaine_action_exacte": "AUCUNE pour ce lot — push effectue sur sim5/integration-batch-b, les deux branches de correction sont fondues, vertes, et le Gate Sweep des portes touchees est a 0 rouge. Pour la coordination : (1) fondre sim5/integration-batch-b dans sim5/integration avec les lots A et C ; (2) trancher le routage du rouge preexistant agenten-bau7 (elargir la fenetre du banc, ou re-citer saveIst) ; (3) BLANC-O4-X05-01 reste ouvert (la regle d'ecran vaut-elle a tout le domaine verwaltung ou seulement aux cinq gestes mesures) — non du ressort de l'integrateur."
+  "prochaine_action_exacte": "AUCUNE. Le lot B est rendu a la tete e1145aa03, la branche est poussee, le mandat de fusion est au coordinateur cloud. Si ma fenetre me redemande de reprendre : ne rien fondre sans l'accord du coordinateur, et se limiter au cas qu'il a lui-meme autorise — refondre la nouvelle tete d'O4 dans batch-b quand O4 rendra son vert."
 }
