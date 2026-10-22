@@ -15441,7 +15441,7 @@ function MatVerfolgungStandalone({data,toast,account,dispoProfiles,drole,matDeep
   return <MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter}
     wer={werName} toast={toast} openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={onMatDeepConsumed} admin={istAdmin(drole)}
     drole={drole} darfStorno={darfSchreiben("material",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null)}
-    onPlanMengeAendern={(v,menge)=>{if(!updateWeek||v?.wi==null)return;updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>;
+    onPlanMengeAendern={async(v,menge)=>{if(!updateWeek||v?.wi==null)return;const motiv=await zentralerMonatsStopp(matMonatVonRef(data.weeks,v.wi,v.bi,v.mi));if(motiv){toast(motiv,"err");return;}updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>;
 }
 function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoProfiles,drole,matDeepId,matDeepUnit,onMatDeepConsumed}){
   const[seg,setSeg]=useState(matDeepId?"verfolgung":"woche");
@@ -15793,7 +15793,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     {seg==="verfolgung"&&<MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} wer={werName} toast={toast}
       openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={onMatDeepConsumed} admin={istAdmin(drole)}
       drole={drole} darfStorno={darfSchreiben("material",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null)}
-      onPlanMengeAendern={(v,menge)=>{if(v?.wi==null)return;updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>}
+      onPlanMengeAendern={async(v,menge)=>{if(v?.wi==null)return;const motiv=await zentralerMonatsStopp(matMonatVonRef(data.weeks,v.wi,v.bi,v.mi));if(motiv){toast(motiv,"err");return;}updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>}
     {/* §6 — les positions qui sont DEHORS (Verlauf) + le stock du Lager.
         Le prix et l'ancienneté viennent de l'inventaire : sans eux,
         l'analyse rendrait des quantités sans valeur. */}
@@ -15976,7 +15976,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
                 dehors se reprend là où les mouvements se bookent. */}
             {v.neueLage==="verfuegbar"
               ?<button className="linkbtn no-print" title={tt("Diese Planposition entfernen — der Bedarf besteht nicht mehr")}
-                 onClick={async()=>{if(!await frage({titel:tt("Position entfernen?"),text:`${v.name} · ${v.baustelle}`}))return;
+                 onClick={async()=>{const motiv=await zentralerMonatsStopp(matMonatVonRef(data.weeks,v.wi,v.bi,v.mi));if(motiv){toast(motiv,"err");return;}if(!await frage({titel:tt("Position entfernen?"),text:`${v.name} · ${v.baustelle}`}))return;
                    updateWeek(v.wi,w=>{const z=w.blocks[v.bi]&&w.blocks[v.bi].mat&&w.blocks[v.bi].mat[v.mi];if(!z||clean(z.name)!==clean(v.name)){toast(tt("Der Plan hat sich geändert — bitte erneut versuchen."),"warn");return;}w.blocks[v.bi].mat.splice(v.mi,1);});}}>
                  {tt("Position entfernen")}</button>
               :<button className="linkbtn no-print" title={tt("Rückgabe dort erfassen, wo die Bewegungen gebucht werden")}
@@ -22232,4 +22232,46 @@ function monatsSperrSatz(mk){
  *  oppose — et "" se lit « pas de motif », jamais « clos ». */
 function zentralesMonatsUrteil(mk,zu){
   return(mk&&zu&&zu[mk])?monatsSperrSatz(mk):"";
+}
+
+// ============================================================
+//  SIM5 · 22.10.2026 — X04, VOLET « UNE AUTRE SEMAINE EST AUSSI UN MOIS ».
+//
+//  La carte de `useZentraleMonatssperre` ne porte que les mois d'UNE
+//  semaine : celle qu'un ecran affiche. Trois ecritures du domaine
+//  materiel visent `v.wi`, c'est-a-dire N'IMPORTE QUELLE semaine
+//  (App.jsx:15444, 15796 et la suppression de position de la bande des
+//  stornos). Pour elles, la cloture se lit par un `await` franc, comme
+//  `delB` le fait au geste C — et ces trois sites le permettent : l'une
+//  est deja `async`, les deux autres sont des rappels dont personne ne lit
+//  le retour.
+//
+//  LE MOIS SE LIT DANS LE PLAN, PAS DANS L'OBJET TRANSMIS. L'objet `v`
+//  arrive de deux sources (MaterialVerfolgung.jsx:1661 : un
+//  `vorschlagAktion.aktion` ou un `geplanteAusgabe`), et seule la seconde
+//  porte a coup sur un `dateIso`. Se fier a un champ qui peut manquer,
+//  c'est se fier a une garde qui s'evapore. On part donc de la semaine de
+//  la reference, puis du `tag` de la position elle-meme — et c'est aussi
+//  plus juste, puisque la position a pu bouger entre l'affichage et le
+//  clic (ce que ces portes verifient deja par le nom).
+// ============================================================
+/** Le mois de la position de materiel que designe une reference (wi,bi,mi),
+ *  lu dans LE PLAN. Rend "" sur toute reference illisible : on ne refuse
+ *  jamais un geste ordinaire sur une ignorance. */
+function matMonatVonRef(weeks,wi,bi,mi){
+  const w=Array.isArray(weeks)?weeks[wi]:null;
+  const b=w&&Array.isArray(w.blocks)?w.blocks[bi]:null;
+  const z=b&&Array.isArray(b.mat)?b.mat[mi]:null;
+  const dd=(w&&w.monday&&z)?dayDate(w.monday,z.tag??0):null;
+  return dd?monthKey(dd):"";
+}
+
+/** La porte d'un geste qui touche une semaine QUELCONQUE : elle demande la
+ *  cloture centrale a l'autorite unique de la maison et rend le MOTIF du
+ *  refus, "" quand rien ne s'y oppose. Une lecture qui jette ne ferme rien
+ *  (`ersterGesperrterMonat` l'avale deja). */
+async function zentralerMonatsStopp(mk){
+  if(!mk)return"";
+  const zu=await ersterGesperrterMonat([mk],(k)=>abschlussRepository.istGeschlossen(k));
+  return zu===mk?monatsSperrSatz(mk):"";
 }

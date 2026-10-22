@@ -196,7 +196,7 @@ l'écran à ce jour :
 | `12254` | `ErsatzKette.onWoche` | remplace **tous** les blocs de la semaine |
 | `5233` | `Dispo` → `tauschImPlan` | une personne sur une Schicht — zéro `istGeschlossen` dans 4004-6244 |
 | ~~`15622` (+ ses six appelants)~~ | ~~`MaterialView`, la semaine affichée~~ | **FERMÉ, geste D ci-dessous** |
-| `15796, 15980, 15444` | `MaterialView`, `MatVerfolgungStandalone` — les écritures visant une **autre** semaine | `blocks[bi].mat[mi]` de `v.wi` ; le mois se prend à `v.dateIso` (la ligne le porte), jamais à la semaine affichée |
+| ~~`15796, 15980, 15444`~~ | ~~`MaterialView`, `MatVerfolgungStandalone` — les écritures visant une **autre** semaine~~ | **FERMÉ, geste E ci-dessous** |
 | `17361` | `reSync` | `days[d].re` sur sept jours |
 | `18694→18701` | `austrittZelleLeeren` | vide les cellules d'un sortant |
 
@@ -443,6 +443,92 @@ glisse.
   0 rouge**.
 - **Gate Sweep, le moteur** : **4206 verts · rot: 0 · ohne: 3197 · ohneTor:
   68** — inchangé chiffre pour chiffre, pour la **quatrième** fois.
+
+## Geste E — une autre semaine est aussi un mois
+
+Le geste D avait fermé l'écran Material **pour la semaine affichée** et le fix
+le disait : `matMonatUrteil` dérive le jour de `week.monday`, il ne connaît que
+la semaine qu'on regarde. Trois écritures du même domaine visent `v.wi` —
+**n'importe quelle semaine**. Banc :
+`src/__tests__/sim5-x04-eine-andere-woche-ist-auch-ein-monat.test.js`,
+17 clauses, preuves dans `evidence/.../fix-andere-woche/`.
+
+| ligne | geste | ce qu'il écrit |
+|---|---|---|
+| `15979→15980` | « Position entfernen » (bande des stornos) | **supprime** une position de plan |
+| `15796` | `onPlanMengeAendern` (onglet Verfolgung) | la **quantité** de plan |
+| `15444` | `onPlanMengeAendern` (`MatVerfolgungStandalone`, l'écran monté seul) | la même |
+
+**Le geste D est la preuve par contraste.** Le **même** acte, sur le **même**
+`mat[]`, était gardé dès qu'on passait par la table de la semaine et pas gardé
+dès qu'on passait par la Verfolgung. Une garde qui dépend de l'écran par lequel
+on arrive n'est pas une garde.
+
+### Le mois se lit dans LE PLAN, pas dans l'objet transmis
+
+C'est le choix qui porte ce geste, et il mérite son paragraphe. L'objet `v`
+arrive de **deux** sources (`MaterialVerfolgung.jsx:1661` :
+`vorschlagAktion ? {...vorschlagAktion.aktion,…} : geplanteAusgabe(…)`), et
+seule la seconde porte à coup sûr un `dateIso`. **Se fier à un champ qui peut
+manquer, c'est se fier à une garde qui s'évapore** — et elle s'évaporerait
+exactement sur le chemin le moins prévisible, celui d'une action proposée.
+
+`matMonatVonRef(weeks,wi,bi,mi)` part donc du **plan** : la semaine
+`weeks[wi]`, puis le `tag` de la position elle-même. Même raisonnement que
+`matTagVon` au geste D, et c'est aussi plus **juste** : la position a pu bouger
+entre l'affichage et le clic, ce que ces portes vérifient déjà par le nom
+(« Der Plan hat sich geändert »). Une référence illisible rend `""` — on ne
+refuse jamais un geste ordinaire sur une ignorance. Le bloc ② du banc interdit
+explicitement `dateIso` dans cette lecture.
+
+**Pourquoi une porte asynchrone et pas le hook.** La carte de
+`useZentraleMonatssperre` ne porte que les mois d'**une** semaine. Pour une
+semaine quelconque, `zentralerMonatsStopp(mk)` demande la clôture par un
+`await` franc — exactement ce que `delB` fait au geste C — et les trois sites le
+permettent : l.15979 est déjà `async`, les deux rappels de quantité le
+deviennent (personne ne lit leur retour).
+
+**Et le mur se dit avant la question**, à l.15979 comme pour `delB` : refuser
+après qu'on a confirmé « Position entfernen? » serait un mur découvert trop
+tard. Le bloc ④ épingle l'ordre : le refus **avant** `frage`, et avant tout
+`updateWeek`.
+
+| @@ | ligne | ce qui change |
+|---|---|---|
+| `-15444 +15444` | `App.jsx:15444` | le rappel devient async et refuse avant d'écrire |
+| `-15796 +15796` | `App.jsx:15796` | idem |
+| `-15979 +15979` | `App.jsx:15979` | le refus passe **avant** la question |
+
+**Trois remplacements 1:1 dans le corps** ; les 42 lignes ajoutées
+(`matMonatVonRef`, `zentralerMonatsStopp` et leur commentaire) sont **toutes
+après l'ancienne dernière ligne** : 22 235 → 22 277. Aucune citation ne glisse.
+
+- **Rouge** (`evidence/.../fix-andere-woche/rouge.txt`), banc final joué contre
+  le code d'avant (`App.jsx` remis par `git stash`, puis rendu identique —
+  vérifié) : **9 rouges / 8 verts**.
+- **Vert** (`evidence/.../fix-andere-woche/vert.txt`) : **78/78**, les **cinq**
+  bancs X04 ensemble.
+- **Voisins du domaine matériel** : **86 fichiers, 1152 verts, 0 rouge**.
+- **Registres d'ancres, bancs du Gate Sweep, `bugs947/l01` + `l16`, couloir
+  responsive, S20** : **58 fichiers, 570 verts, 0 rouge**.
+- **Gate Sweep, le moteur** : **4206 verts · rot: 0 · ohne: 3197 · ohneTor:
+  68** — inchangé, pour la **cinquième** fois.
+
+> **Et le banc a attrapé un vert à vide, le mien.** Mon extracteur de corps de
+> fonction cherchait `^function <nom>(` : `zentralerMonatsStopp` est une
+> `async function`, donc il rendait une chaîne **vide** — et une assertion
+> `not.toContain(…)` sur du vide est verte pour rien. Deux clauses sont tombées
+> au premier vert et l'ont dit. L'extracteur accepte désormais le préfixe
+> `async`, et la clause qui interdit `dateIso` exige d'abord que le corps ne
+> soit pas vide. C'est la même leçon que la maison écrit partout : un vert sans
+> ligne ne vaut pas plus que la phrase du cahier.
+
+**Un QUATRIÈME site du même acte, trouvé et routé** (`ROUTAGE.jsonl` → **O6**) :
+`src/modules/material/components/MaterialMaBereich.jsx:473` porte **mot pour
+mot** le même callback, et il est atteint depuis l'écran matériel **d'un
+salarié** (le formulaire QR) — donc par le profil le moins outillé pour
+comprendre un refus tardif. Il vit dans `src/modules/material`, pas chez moi ;
+sa recette exacte, avec le piège du `dateIso`, est dans le routage.
 
 ## L'effet de bord de la mesure — ce n'est PAS à O1
 
