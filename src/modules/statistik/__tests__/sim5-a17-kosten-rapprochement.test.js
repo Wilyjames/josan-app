@@ -43,7 +43,7 @@ import { readFileSync } from "node:fs";
 import { normSd, statusWirkung, netMinutes } from "../../../lib/lohn.js";
 import { lohnkostenJeBaustelle } from "../../lohn/logic.js";
 import { rentabilitaetJeBaustelle } from "../logic.js";
-import { agregatVon, mitLohnkosten } from "../lohnkosten.js";
+import { agregatVon, mitLohnkosten, seaueVon, istSeau } from "../lohnkosten.js";
 
 const BASIS = "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21";
 const lies = (p) => JSON.parse(readFileSync(`${BASIS}/${p}`, "utf8"));
@@ -190,17 +190,58 @@ describe("A17 · ② LE RAPPROCHEMENT — Σ couts lus par le statistiker = Σ p
       .toBeCloseTo(oracle("PROJECT-COST"), EXACT);
   });
 
-  it("LE TROU, CHIFFRE : ce qui n'a pas de chantier ne monte pas — le transport le JETTE", () => {
-    // `agregatVon` : `const b = clean(z.baustelle); if (!b) continue;`
-    // Un seau n'a pas de chantier. On le lui presente, nomme, comme une ligne.
-    const avec = agregatVon([
-      { baustelle: "SIM-A", lohn: PAIE.baustellen["SIM-A"].gesamt },
-      { baustelle: "", lohn: PAIE.ohneBaustelle.kategorien },     // le seau
-    ]);
+  it("③ LE TROU EST FERME : ce qui est paye sans chantier MONTE, sous son nom", () => {
+    // LE DEFAUT MESURE, et ce qui le fermait : l'agregat est indexe par
+    // chantier, et `if (!b) continue` jetait toute ligne sans chantier. Les
+    // seaux du calcul central n'ont pas de chantier — ils ne montaient pas.
+    // AVANT 48 400 ct presentes, 32 800 arrives ; 15 600 perdus.
+    const seaue = { kategorien: PAIE.ohneBaustelle.kategorien, mindest: PAIE.ohneBaustelle.mindest };
+    const avec = agregatVon(
+      Object.values(PAIE.baustellen).map((b) => ({ baustelle: b.baustelle, lohn: b.gesamt })), seaue);
     const monte = Object.values(avec).reduce((a, b) => a + b, 0);
-    const attendu = ct(PAIE.baustellen["SIM-A"].gesamt) + ct(PAIE.ohneBaustelle.kategorien);
-    expect(monte, `AVANT ${attendu} ct presentes — APRES ${monte} ct arrives : le seau est perdu en route`)
-      .toBe(attendu);
+    const presente = ct(PAIE.summe.gesamt);
+    expect(monte, `AVANT ${presente} ct presentes — APRES ${monte} ct arrives`).toBe(presente);
+    expect(monte, "et c'est le Brutto du mois, au centime").toBeCloseTo(oracle("GROSS-ALL"), EXACT);
+
+    // SOUS SON NOM, et jamais confondu avec un chantier.
+    const noms = seaueVon(avec).map((x) => x.art);
+    expect(noms, "un seau par nature, nomme").toEqual(["kategorien"]);
+    expect(ct(seaueVon(avec)[0].betrag), "la formation UP + le jour de Büro")
+      .toBeCloseTo(oracle("UP-M03") + oracle("BUERO-M05"), EXACT);
+    for (const k of Object.keys(avec))
+      expect(istSeau(k) ? true : Object.values(PAIE.baustellen).some((b) => b.baustelle === k),
+        `${k} est soit un seau, soit un chantier connu — jamais un hybride`).toBe(true);
+  });
+
+  it("④ LES SEAUX SE VOIENT, comptent dans le total de l'entreprise, et dans AUCUNE marge de chantier", () => {
+    // La decision du §0 bis, mot pour mot : « seaux NOMMES transportes et
+    // montres en LIGNES VISIBLES chez le statistiker, une par seau, dans le
+    // total entreprise et dans AUCUNE marge de chantier ».
+    const nu = ecranNu();
+    const seaue = { kategorien: PAIE.ohneBaustelle.kategorien, mindest: PAIE.ohneBaustelle.mindest };
+    const agregat = agregatVon(
+      Object.values(PAIE.baustellen).map((b) => ({ baustelle: b.baustelle, lohn: b.gesamt })), seaue);
+    const sansSeaux = mitLohnkosten(nu, agregatVon(
+      Object.values(PAIE.baustellen).map((b) => ({ baustelle: b.baustelle, lohn: b.gesamt }))));
+    const avecSeaux = mitLohnkosten(nu, agregat);
+
+    // (a) une ligne par seau, nommee, rendue a l'ecran
+    expect(avecSeaux.res.summe.seaue.map((x) => x.art), "une ligne par seau").toEqual(["kategorien"]);
+    expect(avecSeaux.seaue, "et le retour les porte aussi, pour le rendu").toEqual(avecSeaux.res.summe.seaue);
+
+    // (b) AUCUNE marge de chantier ne bouge
+    expect(avecSeaux.res.zeilen.map((z) => [z.baustelle, z.kosten, z.marge]),
+      "les lignes de chantier sont identiques, au centime et au dixieme de point")
+      .toEqual(sansSeaux.res.zeilen.map((z) => [z.baustelle, z.kosten, z.marge]));
+
+    // (c) et le total de l'entreprise les compte
+    expect(ct(avecSeaux.res.summe.kosten) - ct(sansSeaux.res.summe.kosten),
+      "le total monte exactement du montant des seaux")
+      .toBeCloseTo(oracle("UP-M03") + oracle("BUERO-M05"), EXACT);
+    expect(ct(avecSeaux.res.summe.kostenJeBaustelle) + oracle("UP-M03"),
+      "Σ par chantier seule reste PROJECT-COST").toBeCloseTo(oracle("PROJECT-COST"), EXACT);
+    expect(ct(avecSeaux.res.summe.kosten) + ct(PAIE.ohneBaustelle.mindest),
+      "Σ chantiers + seaux = le cout de l'entreprise").toBeCloseTo(oracle("COMPANY-COST"), EXACT);
   });
 
   it("LA CLOTURE DE L'ENTREPRISE : Σ couts par chantier + les seaux = COMPANY-COST", () => {
