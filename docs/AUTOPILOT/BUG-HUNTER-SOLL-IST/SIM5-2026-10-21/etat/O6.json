@@ -6,7 +6,7 @@
  "base": "origin/sim5/integration 5f45ba445 (fondue en fast-forward ; ABW-FUHRPARK-03 y etait deja integre)",
  "tete_au_depart": "a4e90f89b",
  "commit_de_la_correction": "0c0729ded (ABW-FUHRPARK-02)",
- "ecrit_le": "2026-10-22T22:20:00+02:00",
+ "ecrit_le": "2026-10-22T23:10:00+02:00",
  "statut": "LOT X16-LANG TRAITE ; geste ③ DST TRAITE ; ABW-FUHRPARK-01 CORRIGE (536eb7bf8) ; ABW-FUHRPARK-02 CORRIGE (0c0729ded) ; LA FAMILLE DATENCENTER + DATEIEN CORRIGEE sur ordre explicite de Wilfrid, ce qui leve le point 7 des decisions du coordinateur de 14 h 45 pour ces cinq fonds seulement ; ABW-FUHRPARK-03 CORRIGE DANS MON PERIMETRE (la regle + la porte du depot papier) — la lecture d'ecran App.jsx:20415 est a O1, UNE ligne, routee : SANS ELLE L'ECART RESTE ENTIER. ROUGE PREEXISTANT R08/A15 CORRIGE dans le perimetre d'O3 (autorisation de la coordination au titre de §9, O3 inactive depuis 5 h) : l'instrument, pas la regle. TERMINE, pas de veille.",
  "perimetre_fichiers": [
   "src/modules/material/",
@@ -106,7 +106,7 @@
    "pourquoi_pas_ferme": "recouvrir cette regle depuis mon module serait contourner une garde, pas la corriger. Route vers O1 par defaut, en le disant ; la coordination tranche a qui appartient ce fichier."
   }
  ],
- "prochaine_action": "Nommer les quatre autres fichiers rouges de src/__tests__ (suite relancee avec journal conserve) et dire pour chacun s'il m'est imputable. A O2 : la fragilite `parken` (case globale) est decrite, non corrigee. A O1 : src/legacy/App.jsx:20415, une ligne, sans laquelle ABW-FUHRPARK-03 reste entier ; et l'integration de 5114c36ab rendra i2-das-kabel vert.",
+ "prochaine_action": "Route au poseur de sim5/feature-istzeiten-zentral : rejouer node scripts/v10/lauf4/liens.mjs et committer LIENS-LAUF-4.json regenere, sinon le train 2 part avec lauf4/liens ⑦ rouge. Non route et dit : ⑧ est anterieure ; « fanout » n'a pas de garde nommee que j'aie pu jouer. Reste par ailleurs : O1 doit changer src/legacy/App.jsx:20415 (ABW-FUHRPARK-03) ; la liste des 6 rouges de src/__tests__ est reconstruite par la coordination, ma suite a ete arretee a sa demande.",
  "ou_je_pousse": "sim5/korrektur-o6 uniquement",
  "geste_3_dst": {
   "abw": "ABW-X18-DST-01",
@@ -390,5 +390,19 @@
    "src/__tests__/i2-das-kabel-in-app-jsx-e3-f1-w7.test.js : ROUGE dans ma branche, ATTENDU et VOULU — mon revert a restitue le banc dans sa forme gardee, et le correctif est dans le CODE sur sim5/korrektur-o1 (5114c36ab). Il redeviendra vert a l'integration d'O1, pas par moi."
   ],
   "ce_qui_reste_a_nommer": "Les quatre autres fichiers en echec. Je relance la suite avec un journal que je garde pour les nommer, et je dirai pour chacun s'il est anterieur a moi ou non. Je ne declare rien vert en attendant."
+ },
+ "lot_revue_istzeiten_train_2": {
+  "objet": "sim5/train-2-istzeiten = a1bd0df5d = train-2-base b51cdca9c + sim5/feature-istzeiten-zentral ; merge-base f7c4044bd",
+  "contraintes": "Aucun staging, aucun navigateur, AUCUNE suite relancee — j'ai ARRETE la mienne (src/__tests__) en recevant la consigne, d'autant qu'elle etait redondante avec la reconstruction en cours cote coordination. Bancs cibles --maxWorkers=1 dans des arbres DETACHES, supprimes apres mesure. Aucune ecriture dans l'arbre fusionne.",
+  "verdict_1_defaut_reel": "lauf4/liens ⑦ : VERTE sur le train-2-base b51cdca9c, ROUGE sur la fusion a1bd0df5d. C'est la feature qui fait basculer. Rouge mot pour mot : « porte sonderfallRepository.aufheben absente du registre pose » et « porte sonderfallRepository.setzen absente du registre pose » (liens.test.js:331).",
+  "cause_1": "La feature livre une porte NEUVE sans l'inscrire au registre : src/modules/lohn/sonderfall.js:131 (export const sonderfallRepository = seriellesRepository(LOHN_SONDERFALL_KEY, …)), gestes appeles en src/modules/lohn/hooks.js:79 (setzen) et :84 (aufheben). Le registre docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json ne les connait pas. Ce n'est PAS un correctif du base defait : c'est un invariant du base que la feature enfreint.",
+  "pas_de_banc_neuf_et_c_est_voulu": "La consigne disait « defaut reel -> banc ROUGE d'abord ». LE BANC ROUGE EXISTE DEJA : lauf4/liens ⑦, le garde de la maison, rouge sur la fusion et vert sur le base. En ecrire un second dirait la meme chose avec mes mots au lieu des siens ; le differentiel EST la preuve.",
+  "remede_pas_a_moi": "Le registre est POSE PAR UN OUTIL : node scripts/v10/lauf4/liens.mjs (ZIEL_REL l.46). C'est au POSEUR de la feature de le rejouer et de committer le registre regenere, comme pour les src/diagnose/*.json. JE NE L'AI PAS ECRIT : un registre regenere par moi, depuis une branche qui n'est pas la sienne, serait une ecriture non mesurable par celui qui en repond.",
+  "ce_qui_n_est_PAS_de_la_feature": "⑧ (« la table de jeu ne nomme que des liens du registre et des gestes qui existent ») est ROUGE SUR LE BASE AUSSI ; ses 20 entrees portent toutes sur planungRepository.writeWeekZusammengefuehrt, sans rapport avec Istzeiten. Anterieure, non imputable a la fusion, et je ne la route pas comme telle.",
+  "verdict_2_diagnose_COHERENTS": "Les deux fichiers declarent leur source et ce sont des BANCS qui les ecrivent (gate-sweep.json <- src/__tests__/gate-sweep.test.js ; schirme-nach-abbildung.json <- src/__tests__/schirme-nach-abbildung.test.js). J'ai rejoue CES DEUX BANCS SEULEMENT dans l'arbre fusionne : 2 fichiers / 55 tests verts, et git status + git diff sur src/diagnose/ rendent VIDE. Les deux json sont exactement ce que leur outil produit sur l'arbre fusionne. RIEN A REGENERER.",
+  "verdict_3_i18n_COMPLETES": "57 clefs allemandes ajoutees (i18n.js +516, i18n.auto.js +25). Je ne les ai pas comparees de l'oeil : j'ai IMPORTE le dictionnaire fusionne et appele ttFor(langue, clef) sur les 57 x 5 combinaisons. Une seule alerte, ET C'ETAIT UN FAUX POSITIF DE MA SONDE (en :: STATUS) : ma regle « une traduction egale a la clef est manquante » est fausse quand le mot est le meme dans les deux langues. Leve dans la source : \"STATUS\":\"STATUS\" est PRESENTE dans le bloc en (src/i18n.js:728), aux cotes de STATUT/DURUM/STAN/STARE. AUCUNE CLEF MANQUANTE. Je le nomme plutot que de le taire, pour que personne n'aille corriger un faux positif venu de moi.",
+  "criblage_mecanique_prealable": "Avant de lire un hunk, recherche mecanique d'un correctif defait DANS LES DEUX SENS sur les 496 fichiers changes : lignes AJOUTEES par le base et absentes de la fusion = 0 ; lignes SUPPRIMEES par le base et reintroduites par la fusion = 0. (53 fichiers ou la fusion retire des lignes, 459 lignes retirees, 39522 ajoutees par le base vs merge-base — aucune intersection.) La fusion est PROPRE au niveau ligne : le defaut n'est pas un conflit mal resolu, c'est une OMISSION de la feature.",
+  "les_quatre_invariants_nommes": "Joues en cible sur l'arbre fusionne : sim5-journal-dans-der-kette-des-schluessels VERT ; sim5-x14-der-spiegel-wechselt-nicht-den-besitzer VERT ; audit-gesten-und-gardes VERT ; agenten-konf2-S41-das-wort-der-verwaltung (doctrine B/ausstand) VERT ; f1-die-kette-vom-scan-bis-zum-nachweis VERT ; lauf4/liens ⑦ ROUGE. Soit 54 verts sur 56. « FANOUT » N'A AUCUN BANC QUI LE NOMME dans l'arbre fusionne : je ne peux ni le confirmer ni l'infirmer, et JE NE PRETENDS PAS L'AVOIR COUVERT.",
+  "fix": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/REVUE-O6-ISTZEITEN-TRAIN-2.md"
  }
 }
