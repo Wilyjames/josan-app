@@ -282,6 +282,44 @@ lot A peut LIRE `summe`/`baustellen` au lieu de recalculer.
 « rot » : 0 (fonction pure — aucune porte nouvelle, le fichier regénéré par
 l'outil est identique à l'octet).
 
+## rund2 (le demi-centime d'O4) — mes bancs PRÉ-MESURÉS, AVANT/APRÈS prêt (22.10)
+
+Demande de la coordination (22 h 16) : rejouer mes bancs sur la tête d'O4
+quand son rund2 part, et chiffrer ce qui bouge. État vérifié à la source :
+`origin/sim5/korrektur-o4` ec5ab17e4 MESURE le défaut (BLANC-O4-PAIE-04 : au
+demi-centime exact le binaire rabaisse, l'app paie le centime du dessous) et
+ÉCRIT le candidat (`rund2 = Math.round(Number((x*100).toPrecision(15)))/100`,
+format.js:42) **sans l'appliquer** — le banc n°482 gèle ce bord et la règle
+du demi est une décision qui attend le mot de Wilfrid. Rien à rejouer sur sa
+tête aujourd'hui : aucune source n'y a bougé.
+
+**Pré-mesure chez moi** (mutation JETABLE du candidat dans un worktree
+temporaire de ma tête a1c75a4b3, retirée ensuite — rien de commité) :
+
+| banc | AVANT (ma tête) | APRÈS (candidat rund2) |
+|---|---|---|
+| A17 paie au centime M06-M12 (14 cl.) | vert | vert — 0 mouvement |
+| A17 coût par Baustelle (10 cl.) | vert | vert — 0 mouvement |
+| vt-lns (§20 plancher compris) | vert | vert — 0 mouvement |
+| suite lohn complète (165 f. / 1790) | vert | vert — 0 mouvement |
+| n°482 (le gel de l'arrondi) | vert | **1 rouge / clause ①** (le gel, voulu) |
+
+Conclusion : la mesure d'O4 se confirme depuis ma ligne — le rayon du
+correctif est LE GEL SEUL. Aucun de mes oracles (campagne, M06-M12, plancher,
+AZK, coût par Baustelle) ne vit sur le demi-centime qui tombe.
+
+**REJOUÉ SUR LE RÉEL (22 h 23)** : Wilfrid a tranché (§0 bis 21 h 57,
+dc12e6590) et O4 a poussé `693955b7b` — le MÊME rund2 que le candidat
+(`toPrecision(15)` avant `Math.round`, format.js:42), avec les gels n°482 et
+S064 (l04) mis à jour de son côté. Rejoué dans un worktree jetable de ma tête
+(58ba8fb62 + son format.js + ses deux gels, rien de poussé) : **suite lohn +
+vt-lns 177 fichiers / 2 064 clauses, TOUT VERT — 0 mouvement**, mes deux
+bancs A17 (24 cl.) au centime près inchangés, les gels d'O4 verts. AVANT =
+APRÈS sur tous mes chiffres : la fixture (taux ronds, 480 min) et mes oracles
+M06-M12 ne touchent pas le demi-centime corrigé. Mon côté n'a rien à
+rechiffrer ; au prochain train qui porte 693955b7b, mes bancs passent tels
+quels.
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
