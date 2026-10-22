@@ -117,3 +117,50 @@ existe pour interdire (« un écran s'est éteint, ou l'un de ces vingt-cinq s'e
 rallumé »). Je ne le ferai pas.
 
 Je passe à 217.
+
+## Clause 217 — TENUE. Je n'ai pas touché à `demo`.
+
+Tu m'avais ouvert `demo` « limité à ce que 217 exige ». 217 n'exige rien :
+le code la tient sur ses quatre décisions, et je l'ai vérifié ligne par
+ligne plutôt que de me fier aux bancs verts.
+
+**① la grille des forfaits RESTE** — `global.js` l. 820-827 : le tiroir
+`state:finanzen` est réécrit en gardant `kostenmodell`, `margeZiel`,
+`matpreise` et `reglinks`, et en vidant `rechnungen`, `ausgaben`, `regZeit`.
+Le commentaire au-dessus nomme la décision et, en plus, la forme qui compte
+(« `kostenmodell` est une LISTE … y laisser un objet ferait lever le calcul »).
+
+**② le compteur RESTE, ses lignes PARTENT** — l. 791-792 :
+`sSet("state:dokumentationen", { eintraege: [], zaehler: (dok && dok.zaehler) || {} })`.
+C'est exactement la phrase de la clause, et c'est aussi sa correction du
+12.09 : le compteur survit, les lignes qui portent un NOM s'en vont.
+
+Et le piège que la clause signale elle-même — « appliquer ma phrase à la
+lettre aurait fait survivre des noms et du contenu d'exploitation » — est
+fermé partout, pas seulement là : `state:akten`, `state:dokumente`,
+`state:dokumentregister`, `state:dokumentregister_zeiger` et
+`state:dokumentkatalog` sont tous dans `KOMPLETT_LEEREN`, chacun avec sa
+raison écrite et sa clause. Aucun numéro ne vit ailleurs que dans
+`state:dokumentationen.zaehler`.
+
+**③ les dépenses et les chantiers PARTENT** — `ausgaben: []` au même
+endroit ; les chantiers et leurs pièces plus haut (l. 373-379).
+
+**LA RÈGLE DE MÉTHODE — « les deux étages doivent dire la même phrase »** —
+n'est pas laissée à ma lecture : la maison en a fait un garde nommé,
+`wache2-der-katalog-ist-die-kopie-der-doktrin`. Rejoué avec l'autre banc que
+la clause cite : **2 fichiers, 14 tests, 0 rouge**.
+
+**Donc pas de rouge à écrire, et rien à corriger.** Le feu vert sur `demo`
+n'est pas consommé : je le laisse fermé, puisque l'ouvrir « pour faire
+quelque chose » serait toucher un module non attribué sans défaut à réparer.
+
+## Ce qui reste chez moi
+
+1. l'outil `couverture-wortlaut.mjs` branché sur `kompiliere({ schreiben:
+   false })`, une seule source — je le fais tout de suite ;
+2. **A14** : toujours en attente du mot de Wilfrid, parce que bâtir le
+   handler absent du `.ckl-box` est une fonctionnalité neuve et non la
+   réparation d'un défaut nommé. Je lui ai reposé la question.
+3. ma suite complète (train 2 + la correction 203) tourne encore ; je
+   t'enverrai son verdict. La tienne sur `c41b539cb` la recoupe.
