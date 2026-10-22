@@ -549,3 +549,16 @@ message « essai fini ». Les trains Unterkunft, QM et Material NE S'OUVRENT PAS
 avant. Objet : une Aufgabe neuve « SIM5 essai deux navigateurs — à supprimer »
 (domaine koordination), supprimée après l'essai. `bugs947/integration` locale
 ramenée à `cb164e08d` : le lot vit sur sa branche à part.
+
+**11 h 40 — essai à deux navigateurs fini ; comptes rendus ; une alerte.** Les
+trois comptes réservés n'ont pas servi (Wilfrid s'est connecté avec son propre
+compte dans deux origines locales) : `unterkunft`, `qm`, `material` sont rendus
+aux trains. Verdict du lot « rien n'attend plus un OK » : (a) deux champs
+différents fusionnés sans clic ✅ ; (b) même champ et (c) refus de droit NON
+JOUÉS ; trois défauts du lot trouvés par l'essai (renvoi bloqué derrière
+l'écriture du Verlauf ; les clés à lignes ajoutées fusionnées sans base, une
+liste entière mise de côté ; la ligne de Verlauf de la fusion absente). **Lot
+non prêt.** Objet d'essai supprimé et relu absent. **Alerte relayée à « CPU
+prod »** : des « statement timeout » sur `plan_woche_schreiben` au staging ;
+son déclencheur `trg_90_app_state_signal` (staging depuis 21:44 UTC,
+production depuis 04:00 UTC) est le premier suspect à écarter avant sa pose.
