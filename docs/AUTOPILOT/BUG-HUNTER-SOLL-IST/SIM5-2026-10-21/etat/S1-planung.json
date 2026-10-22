@@ -4,7 +4,12 @@
   "modele": "claude-sonnet-5",
   "branche": "sim5/kap-06-planung",
   "comptes_a_moi": ["p-rolle-einsatzleiter", "p-rolle-master"],
-  "maj_le": "2026-10-22T09:41:00+02:00",
+  "maj_le": "2026-10-22T10:10:00+02:00",
+  "passe_22-10-etape2_catalogue_fonctions": {
+    "fait": "150 SA regle a 2 EUR sous p-rolle-master (Stundenlöhne/FUNKTIONSZUSATZ), VERIFIE PERSISTANT par rechargement complet sous une session fraiche. Anciennes valeurs notees avant ecriture : 150 SA=1,20 EUR, 100 SI=0 EUR (voir WELT-SIM5.json#catalogue_fonctions).",
+    "non_abouti": "100 SI reste a 0 EUR malgre 7 tentatives (3 scripts distincts, rechargement complet entre chaque) : conflit d'ecriture optimiste confirme au moins une fois (HTTP 409, PT409, 'state:lohnsaetze|funktionsZusaetze|100') -- une autre session (le train Lohn, cite par la tache) ecrit sur ce meme enregistrement en ce moment. Pas re-tente indefiniment : signale a la coordination (WELT-SIM5.json#catalogue_fonctions#a_signaler_a_la_coordination), a rejouer dans une fenetre sans collision.",
+    "surcharge_individuelle_M05": "NON TOUCHEE (hors scope de cette ecriture, confirme par lecture du code avant d'agir)."
+  },
   "passe_22-10-matin-suite_calendrier_KW45": {
     "ordre_recu": "CONSIGNES-SIM5.md §0bis point 1 (decision 07h30) : reposer A/B/C sur KW45 (02-06.11.2026), chaque jour ouvre, retirer KW48.",
     "fait": "A, B, C reposes sur KW45, 5 jours chacun (Lundi-Vendredi). A verifie 5/5 complet par rechargement. B et C verifies 5/5 crees, mais quelques champs (Uhrzeit/Projekt-Nr./Kunde/Adresse) sont restes vides sur certaines lignes malgre plusieurs passes de correction isolee -- voir ist/kapitel-06.json#constat_ecriture_concurrente pour le detail exact et la cause probable (collision d'ecriture avec d'autres trains actifs en meme temps sur le Wochenplan, COORDINATION.md 22.10 07h10). WELT-SIM5.json et kapitel-06.json mis a jour.",

@@ -42,6 +42,15 @@
   "combinaisons": [
     { "code": "302", "kuerzel": "SAS/BAE", "erste": "300 (SAS)", "zweite": "250 (BAE)", "aktiv": true, "verdikt": "302 SAS/BAE (dans le menu)", "note": "Prereglee par defaut (KOMBINATIONEN_STANDARD), confirmee active a l'ecran sous master — correspond au double-metier de C (M05 porte 300 SAS et 250 BE dans la fixture). Aucune nouvelle combinaison creee." }
   ],
+  "catalogue_fonctions": {
+    "decision": "CONSIGNES-SIM5.md §0bis point 2 (22.10 07h30) : le catalogue global se regle sur la fixture (global 150 SA +2 EUR, 100 SI +1 EUR), la surcharge individuelle de M05 (150 SA +3 EUR) ne bouge pas.",
+    "ecran": "Stundenlöhne (view=/loehne, menu VERWALTUNG), Sec FUNKTIONSZUSATZ, sous p-rolle-master. Champ GLOBAL = premiere ligne du tableau (sd.funktionsZusaetze[code]) ; la surcharge M05 vit dans une AUTRE ligne (par Mitarbeiter, L.zusaetze[code]), jamais touchee.",
+    "anciennes_valeurs_notees_avant_ecriture": { "150_SA": "1.2", "100_SI": "0" },
+    "150_SA": { "cible": "2", "statut": "ECRIT ET VERIFIE PERSISTANT par rechargement complet, sous un compte frais (session separee). Valeur lue a l'ecran : 2." },
+    "100_SI": { "cible": "1", "statut": "NON ABOUTI apres 7 tentatives reparties sur 3 scripts distincts, chacune suivie d'un rechargement complet : la valeur reste a 0 (l'ancienne). Cause identifiee avec certitude sur au moins une tentative : conflit d'ecriture optimiste HTTP 409, code PT409, message 'satz_geaendert', details 'state:lohnsaetze|funktionsZusaetze|100' -- une AUTRE session ecrit EN CE MOMENT sur ce meme enregistrement (tres probablement le train Lohn, nomme explicitement par la tache comme ayant deja lu les anciennes valeurs). Les tentatives suivantes n'ont capture aucune reponse du tout (la requete de commande pourrait partir hors de la fenetre d'ecoute du script, ou le conflit continue sans que PT409 soit chaque fois visible)." },
+    "a_signaler_a_la_coordination": "150 SA est a jour (2 EUR). 100 SI reste a son ancienne valeur (0 EUR) faute d'une fenetre sans collision avec le train Lohn -- une ligne qui mesure le Lohn APRES cette passe doit RELIRE A L'ECRAN avant de conclure a une valeur, ne pas supposer que les deux moities du catalogue ont ete posees ensemble.",
+    "preuves": "evidence/CATALOGUE-FONCTIONS/ (premiere tentative, montre l'echec non diagnostique) ; les scripts de diagnostic du conflit n'ont pas laisse de preuve ecrite (lignes de console uniquement) -- a rejouer avec capture si une preuve formelle est exigee."
+  },
   "objets": [
     {
       "type": "mitarbeiter_fiche",
