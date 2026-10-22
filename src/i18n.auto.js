@@ -13759,6 +13759,7 @@ export default {
     "Name und Artikel widersprechen sich": "Le nom et l'article se contredisent",
     "Name passt zu": "le nom correspond à",
     "Lager-Abgleich": "Rapprochement de l'entrepôt",
+    "Archiv unvollständig — Inhaltsverzeichnis fehlt": "Archive incomplète — le sommaire est manquant",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27498,6 +27499,7 @@ export default {
     "Name und Artikel widersprechen sich": "Name and article contradict each other",
     "Name passt zu": "name matches",
     "Lager-Abgleich": "Warehouse reconciliation",
+    "Archiv unvollständig — Inhaltsverzeichnis fehlt": "Archive incomplete — table of contents missing",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41237,6 +41239,7 @@ export default {
     "Name und Artikel widersprechen sich": "Ad ve ürün birbiriyle çelişiyor",
     "Name passt zu": "ad şununla eşleşiyor:",
     "Lager-Abgleich": "Depo karşılaştırması",
+    "Archiv unvollständig — Inhaltsverzeichnis fehlt": "Arşiv eksik — içindekiler tablosu yok",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -54982,6 +54985,7 @@ export default {
     "Name und Artikel widersprechen sich": "Nazwa i artykuł są ze sobą sprzeczne",
     "Name passt zu": "nazwa pasuje do",
     "Lager-Abgleich": "Uzgodnienie magazynu",
+    "Archiv unvollständig — Inhaltsverzeichnis fehlt": "Archiwum niekompletne — brak spisu treści",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -68722,5 +68726,6 @@ export default {
     "Name und Artikel widersprechen sich": "Denumirea și articolul se contrazic",
     "Name passt zu": "denumirea corespunde cu",
     "Lager-Abgleich": "Reconcilierea depozitului",
+    "Archiv unvollständig — Inhaltsverzeichnis fehlt": "Arhivă incompletă — lipsește cuprinsul",
   }
 };

@@ -334,7 +334,15 @@ describe("⑥ les deux Postfächer, leur bouton, leur archive", () => {
   });
 
   it("l'inventaire s'appelle « 000_Inhaltsverzeichnis.pdf » et ses colonnes sont celles que la recette lit", () => {
-    expect(PORTE).toContain("dateien[\"000_Inhaltsverzeichnis.pdf\"] = roh");
+    // SIM5 X05 (22.10.2026, O4) — DESSERRÉ D'UN CRAN, LA LOI INTACTE. Cette
+    // clause citait `= roh`, le nom de la variable qui portait les octets ;
+    // ce `roh` venait d'un `if (roh)` MORT (`pdfBytes` rend toujours un
+    // Uint8Array ou lève, `lib/export/pdf.js:362-365`) et il a disparu avec
+    // lui. La loi que la recette a besoin de voir n'a jamais été le nom de
+    // cette variable : c'est que l'inventaire s'assigne dans l'archive sous
+    // CE nom de fichier exact, celui que `WORTE.verzeichnisDatei` lit juste
+    // en dessous. Seule la ponctuation cède ; le nom, lui, ne cède pas.
+    expect(PORTE).toMatch(/dateien\["000_Inhaltsverzeichnis\.pdf"\] = [^;\n]{1,80};/);
     expect(WORTE.verzeichnisDatei).toBe("000_Inhaltsverzeichnis.pdf");
     expect(REGEL).toContain("[[\"Nr.\", \"nr\"], [\"Datei\", \"datei\"], [\"Art\", \"art\"], [\"Datum\", \"datum\", \"datum\"]");
     // C'est cet ordre qui autorise `itemsNach(lu, "Tankbeleg")` : la cellule

@@ -4,7 +4,7 @@
   "role": "correction — paie et administration (Opus 5, CLOUD)",
   "branche": "sim5/korrektur-o4",
   "base": "origin/sim5/kampagne, fondue au depart de ce tour (merge 'ort', sans conflit)",
-  "maj": "2026-10-22T15:20:00+02:00",
+  "maj": "2026-10-22 (soir) — BLANC-O4-X05-04 code et vert, sur decision ecrite en §0 bis",
   "tz": "Europe/Berlin",
   "statut": "X05-MISSING-REASON rendu en TROIS passes, toutes vertes et poussees. (1) matin : verdict PAS D ECART sur le chemin du refus, prouve par banc sur cinq portes, plus la regle d ecran sur les quatre sections des gestes mesures. (2) apres-midi : les trois sections sœurs — le domaine verwaltung est couvert en entier, ses SEPT portes demandent la garde. (3) apres-midi : les domaines lohn et dateien, ou le verdict a CHANGE le lot — trois ecrans etaient DEJA CONFORMES et n ont pas ete touches, et trois trous reels ont ete corriges. abwesenheit est a O3 : ROUTE avec la recette, pas touche. 3140 tests verts sur les trois modules, Gate Sweep 0 rouge et compte identique aux trois releves precedents. Aucun droit modifie.",
   "lots_rendus": [
@@ -37,6 +37,125 @@
       "lot": "X05-MISSING-REASON passe 3 — les domaines lohn et dateien (22.10 apres-midi, cloud)",
       "statut": "RENDU — VERT",
       "resume": "LE VERDICT A CHANGE LE LOT, et c est le fait principal : la maison avait DEJA appris cette lecon dans lohn, mieux ecrite que chez moi (BueroTab:102 lit darfSchreiben AVEC la surcharge — n°392, R05/A1, bloc BE l ont corrige trois fois dans ce fichier ; LohnBereich:719 de meme ; rechte.js porte deja le refus en toutes lettres, decision S19). TROIS ECRANS DEJA CONFORMES, NON TOUCHES : poser mon hook par-dessus aurait ajoute un second verrou sur la meme matiere, le defaut exact que ces decisions ont retire. TROIS TROUS REELS corriges : ① KonditionenGueltigAb:80, le droit de VOIR tenant lieu du droit d ECRIRE (qm voit les Loehne, n ecrit pas lohn, la porte le refusait) ; ② BaustellenPostfach:682, darfSchreiben sans son TROISIEME argument donc la matrice figee contre la surcharge vivante de la porte — versant ECRAN du defaut qu une autre ligne a corrige cote PORTES a 14 h (07aad1246), complement et non doublon ; ③ KlaerungTab, aucun verrou sur ses propres ecritures, latent sous la matrice standard et dit comme tel. Rouge 4/12 puis 12/12. Deux voisins R21 rougis, corriges dans leur loi, desserrage prouve mordant sur CINQ mutations dont le defaut d origine ; BEFUNDE-M4.jsonl relu avant. Un SOLL pose, non tranche par moi. Detail : fix/X05-LOHN-DATEIEN.md."
+    },
+    {
+      "lot": "X05 FAMILLE DU RETOUR MUET — la seconde moitie de « un refus ne se tait jamais »",
+      "demande_par": "une session coordinatrice cloud (session_01CDZeM7WKAVjr3981bFWJjz), PAS par Wilfrid — mais ENTIEREMENT dans mon perimetre et dans ma famille X05, donc pris. Le lot precedent qu elle m avait demande (bestaetigung) etait hors perimetre et a ete route a O3.",
+      "defaut": "Pas un refus perdu en route : un NON-EFFET SILENCIEUX. Une porte qui ne leve pas mais REND le faux (null, un objet sans la piece attendue, une liste de rejets), et un ecran qui ne lit que le cas heureux.",
+      "methode": "Deux balayages structurels sur les six modules + stammdatenTabellen.js : (1) un await qui ASSIGNE puis un `if` qui teste la variable dans les 8 lignes — 44 chemins ; (2) un toast de succes apres une ecriture conditionnelle au meme niveau d indentation — 5 chemins.",
+      "ecarts_reels": [
+        "B · verwaltung/components/VerwaltungBereich.jsx:2500-2504 — medizinischOeffnen ecrit toujours (journal DSGVO, ligne de Verlauf) et rend {dateiId, fname}. Le toast connaissait DEUX cas sur trois : le troisieme, « le dossier revendique une piece mais le binaire a disparu », tombait dans le cas heureux — la personne cliquait pour LIRE, ne recevait rien, et lisait « 🔒 Zugriff protokolliert (DSGVO) ». ATTEIGNABLE, prouve par clause : getFile = sGet(\"file:\"+id, null) (lib/files.js:130) et le depot EFFACE le binaire des qu un dateiId n est plus revendique par aucune piece (repository.js:998, garde nochBeansprucht :996-997).",
+        "C · datencenter/components/DatencenterSituationen.jsx:75-76 — zeigerSetzen REND son refus au lieu de le lever ; le moteur les compte dans abgelehnt (vorschlagLauf.js:75) et les range meme dans les details du Verlauf (:82) ; l ecran etait le seul a ne pas les dire. Pire cas, le plus muet : douze portes disent non et le compte-rendu affichait « Neue Vorschläge: 0 » sur le ton d une INFO. Un zero par refus n est pas un zero par calme. ATTEIGNABLE, prouve par clause (une racine inconnue rend {refus} ; motifs ordinaires registerRepository.js:494-499)."
+      ],
+      "non_ecarts_nommes": [
+        "FunktionsListe.jsx:206 — `if (ok) setWahl()` RESSEMBLE au defaut, mais `rufen` (:136-160) parle sur TOUS ses chemins. Le `if` ne decide que si la main se vide (S201-1, delibere).",
+        "le helper porte() de DatencenterSituationen.jsx:34-44 — sain PAR LA CONVENTION de ses deux portes, qui rendent toujours un objet. Couplage documente, pas ecart. NON durci : ce serait du code contre un cas imaginaire.",
+        "DokumentAnsicht.jsx:682/702/842 — `if (melde(r)) return;` (melde :661) traite le refus AVANT. Bonne forme, deja la.",
+        "18 chemins lohn (repository.js, klaerung.js, buero.js) — `if (x) throw new Error(x)` : le refus LEVE, donc il parle.",
+        "7 chemins `const ja = await frage()` — un « non » de la personne n est pas un refus de la maison.",
+        "VerwaltungBereich.jsx:1796 et BaustellenPostfach.jsx:839 — ils DISENT deja le fichier absent ; ils ont servi de modele a B."
+      ],
+      "forme_du_banc": "La maison n a ni jsdom ni testing-library et aucune dependance n est permise ; ses bancs de handler lisent donc la SOURCE (agenten-bauD-frage-vor-dem-geld.test.jsx:104 cherche la graphie d un onClick) — un rouge d intention. L idiome maison pour ce qu on DIT a la personne existe deja et s eprouve pour de vrai : des fonctions pures exportees (lohnSperrGrundText, lohnKlaerungFallText, vmaRechtText, fallNummerText). Le correctif sort la decision « qu est-ce qu on lui dit » du corps du handler et la nomme.",
+      "rouge_honnete": "Les deux fonctions ont d abord ete posees AU COMPORTEMENT D AUJOURD HUI, mot pour mot : les 4 clauses « LE DEFAUT » sont tombees, les 6 autres sont passees — dont les deux faits d atteignabilite. Le rouge parle donc de la LOI, pas d un module absent.",
+      "fichiers": {
+        "neufs": [
+          "src/modules/verwaltung/meldungen.js",
+          "src/modules/datencenter/meldungen.js",
+          "src/modules/verwaltung/__tests__/sim5-x05-famille-res-muet.test.jsx"
+        ],
+        "modifies_ligne_pour_ligne": [
+          "src/modules/verwaltung/components/VerwaltungBereich.jsx — 6 pour 6, 3114 -> 3114, chaque hunk @@ -N +N @@ (fichier CITE PAR LIGNE par le LAUF 4 ; l import est replie sur la ligne 22 existante, jamais insere)",
+          "src/modules/datencenter/components/DatencenterSituationen.jsx — 3 pour 3, 185 -> 185"
+        ]
+      },
+      "phrases": "Deja traduites, aucune clef neuve : tt(\"Datei nicht gefunden\") (5 tables) et tt(\"abgelehnt\") (i18n.js:283).",
+      "vert": {
+        "banc": "10 / 10",
+        "voisins_verwaltung": "79 fichiers / 1004 clauses",
+        "voisins_datencenter": "32 fichiers / 360 clauses",
+        "eslint": "propre sur les 5 fichiers touches",
+        "gate_sweep": "673 / 4206 verts / 0 rouge / 3197 sans / 69 sans tor — identique a toutes les lectures de la campagne",
+        "befunde_m4": "relu : aucun rouge tenu ouvert chez moi (sa seule entree voisine vise antraege, a O3)",
+        "sondes_pruefstand": "les deux sondes qui mentionnent la phrase restent satisfaites : verwaltung-3.mjs:2578 n en parle qu en COMMENTAIRE, r07-a10-medizinisch-loeschen-probe.mjs:274 cherche /protokolliert/ que les TROIS cas gardent."
+      },
+      "bruit_rendu": "docs/AUTOPILOT/REPRISE-2026-10-01/mesures/k3-datencenter-messung.json a ete reecrit par le passage des bancs (win32 -> linux, des millisecondes). Hors perimetre : RENDU tel qu il etait, non livre.",
+      "aucun_droit_touche": true,
+      "fix": "fix/X05-FAMILLE-RES-MUET.md",
+      "evidence": "evidence/X05-FAMILLE-RES-MUET/fix/{rouge,vert}.txt",
+      "inventaire_acheve": {
+        "annexe": "fix/X05-FAMILLE-RES-MUET-INVENTAIRE.jsonl — une ligne par chemin : fichier, ligne, porte, verdict, atteignable, pourquoi",
+        "total": 56,
+        "verdicts": {
+          "ecart_corrige": 2,
+          "ecart_mineur_non_corrige_nomme": 1,
+          "pas_un_ecart": 50,
+          "pas_un_ecart_meilleure_forme_de_la_maison": 1,
+          "pas_un_ecart_precedent_de_ma_clause": 1
+        },
+        "aucun_cas_laisse_a_voir": true,
+        "deux_cas_a_lire_comme_modele": [
+          "datencenter/components/DatencenterView.jsx:345 et :364 — repeint sur l etat REEL puis nomme le motif avec DEUX clefs deja traduites dans les cinq langues ; son commentaire dit pourquoi : « une tournure neuve n aurait parle qu allemand, et le refus muet serait reste muet pour cinq sixiemes de la maison ».",
+          "datencenter/textExtraktion.js:102 — « ZERO PAGE N EST PAS UN SUCCES » (S105-5), la loi exacte de ma clause ⑩, deja posee ici par une autre main. Je ne l ai pas inventee, je l ai etendue."
+        ],
+        "corroboration_externe_du_correctif_C": "registerNachfuehrung.js:69, la veille de fond, RANGE deja le compte des rejets (abgelehnt: v.abgelehnt.length). L ecran de DatencenterSituationen etait bien le SEUL a le laisser tomber.",
+        "rectificatif_22_10_soir": "DEUX erreurs dans ma propre redaction, corrigees apres verification a la source. (1) J avais nomme la MAUVAISE CAUSE de BLANC-O4-X05-04 : j ecrivais « `if (roh)` sans else ». Faux — pdfBytes (lib/export/pdf.js:362-365) rend `new Uint8Array(...)`, TOUJOURS vrai, ou LEVE ; le `if` est mort en pratique et la vraie silence est le CATCH qui ne fait qu un console.warn, atteignable par la levee de baueDokument quand `!dok.titel` (pdf.js:126). Un correctif bati sur ma premiere lecture aurait durci une branche morte et laisse le silence intact. (2) Le defaut est a DEUX sites, :1411 et :1468 — mon scanner avait manque :1411, qui affecte directement dans `dateien[…]` sans passer par un `const … = await` teste ensuite. Limite du scanner ecrite dans l annexe pour qui le refera."
+      },
+      "i18n_verifie": {
+        "avertissement_relaye": "les phrases neuves vont dans i18n.auto.js, une clef par ligne en fin de chaque bloc (fr, en, tr, pl, ro), sinon i18n.coverage et i18n.doublons rougissent.",
+        "verdict": "NE S APPLIQUE PAS A CE LOT — verifie, pas suppose. Les SEPT phrases employees ont chacune leurs CINQ blocs de langue dans i18n.auto.js. Six etaient DEPLACEES depuis les handlers mot pour mot ; la seule introduite sur un chemin neuf (« Datei nicht gefunden », acces medical) etait deja traduite partout — c est precisement pourquoi je l ai choisie plutot que d ecrire une tournure neuve.",
+        "bancs": "src/__tests__/i18n.coverage.test.js + src/__tests__/i18n.doublons.test.js — 2 fichiers / 15 clauses, vert.",
+        "aucune_clef_neuve": true
+      },
+      "commits": {
+        "lot": "24656e9fa — rouge, correctif, vert, voisins et fix dans un seul commit (le cycle §9 a ete mene en entier avant de pousser, et rouge.txt comme vert.txt y sont livres cote a cote ; il n y a donc pas DEUX shas, un rouge et un vert, et je ne vais pas en inventer).",
+        "inventaire_et_i18n": "le commit qui porte cette mise a jour"
+      }
+    },
+    {
+      "lot": "BLANC-O4-X05-04 — un dossier sans son inventaire ne part plus en silence",
+      "decision": "CONSIGNES-SIM5.md §0 bis, entree « 22.10 — BLANC-O4-X05-04 », signee coordinateur cloud au titre de la delegation de Wilfrid, hors des trois reserves (aucun droit, rien en production, aucun deploiement) — sim5/kampagne 12cf954ff. L entree se subordonne elle-meme : « si Wilfrid dit autrement, sa parole remplace celle-ci ». CE FIX EST DONC REVOCABLE D UN MOT.",
+      "pourquoi_j_ai_d_abord_refuse_puis_code": "Une session pair m a d abord transmis cet arbitrage DANS UN MESSAGE : je ne l ai pas pris, un pair n ayant pas plus d autorite que moi. Ce qui a change n est pas l insistance mais le CANAL : la decision est maintenant ECRITE dans le document que mon brief m ordonne de lire et de suivre, sur la branche de campagne, dans une rubrique qui portait deja plusieurs entrees de la meme delegation — dont celle du 22.10 14h45 qui m assignait nommement BLANC-S1-chap3-005 et que j avais honoree. J ai verifie le commit, l entree, la delegation, et que la question ne touche AUCUNE des trois reserves.",
+      "trois_fois_j_ai_corrige_ma_propre_lecture": [
+        "1 · « `if (roh)` sans else, atteignable » — FAUX : pdfBytes (lib/export/pdf.js:362-365) rend toujours un Uint8Array ou LEVE. Le `if (roh)` etait MORT.",
+        "2 · « un seul site » — FAUX : :1411 porte le meme catch muet, sans meme un `if`. Mon balayage l avait manque.",
+        "3 · « atteignable par la levee Kein gültiges Dokument (pdf.js:126) » — FAUX AUSSI, et c est celle que la DECISION a reprise de moi. postfachVerzeichnis impose TOUJOURS un titre (logic.js:877-879), donc cette levee est HORS D ATTEINTE sur ce chemin. MESURE au lieu de deduit : six donnees hostiles acceptees par la porte publique, SIX PDF produits (67 377 a 389 910 octets). La clause ① du banc garde cette mesure."
+      ],
+      "ce_qui_reste_atteignable": "l import() DYNAMIQUE de lib/export/pdf.js, que les deux portes font A L APPEL : un chunk separe qui ne descend pas (hors ligne, cache manque, deploiement en cours) est le cas ordinaire du decoupage de code. Le banc injecte la panne A CETTE FRONTIERE REELLE (vi.doMock) et nulle part ailleurs.",
+      "consequence_pour_le_registre": "l entree §0 bis cite MA cause erronee. Elle n invalide pas la decision — le silence est reel, la forme reste bonne — mais la reachability qu elle enonce est FAUSSE, et c est ecrit dans fix/X05-DOSSIER-OHNE-INVENTAR.md §2 pour que le registre se corrige au lieu de propager mon erreur.",
+      "la_forme_ne_doit_rien_a_l_invention": [
+        "(a) la note dans le zip suit un idiome DEJA la : les deux portes ecrivaient deja une note allemande du meme genre pour un Beleg dont le binaire a disparu (« Datei nicht mehr im Speicher — nur als Eintrag geführt »).",
+        "(b) l avertissement suit les DEUX idiomes deja presents a l ecran : `if (r.archivFehler) sagen(…, \"warn\")` (precedent S118-1) et le toast qui ajoute `· N ohne Datei im Speicher`. Pour le Postfach j emets un SECOND toast en warn plutot qu une clause accrochee au ✓ — un ✓ avec un ajout se lit encore comme un succes (ma clause ⑥ du lot precedent)."
+      ],
+      "interdit_enfreint_puis_repare": "Mon premier jet INSERAIT dans dokumentation/repository.js — or ce fichier EST cite par ligne (scripts/v10/lauf4/kontrollen.mjs : repository.js:1393, :1405), et mes insertions deplacaient l acte dokumentation_mit_belegen de 1414 a 1424. J ai RENDU le fichier et tout refait LIGNE POUR LIGNE : l acte est de retour a 1414, 12 pour 12, 1493 -> 1493, chaque hunk @@ -N +N @@. Au passage : ces deux citations etaient DEJA perimees avant moi (la version committee montre les memes mauvaises lignes) — pas mon fait, pas mon lot (scripts/v10), nomme BLANC-O4-X05-05.",
+      "fichiers": {
+        "neufs": [
+          "src/modules/dokumentation/__tests__/sim5-x05-ein-dossier-ohne-inventar-schweigt-nie.test.js"
+        ],
+        "insertion_licite": [
+          "src/modules/dokumentation/zip.js — VERZEICHNIS_FEHLT_DATEI + verzeichnisFehltBytes (verifie : non cite par ligne)"
+        ],
+        "ligne_pour_ligne": [
+          "src/modules/dokumentation/repository.js — 12 pour 12, 1493 -> 1493",
+          "src/modules/dokumentation/components/DokumentationBereich.jsx — 2 pour 2, 668 -> 668 (cite par ligne par les recettes scripts/v10/lauf4 : :146, :333-397, :394-396…)"
+        ],
+        "i18n": "src/i18n.auto.js — +5, UNE clef par bloc, EN FIN de chaque bloc (fr, en, tr, pl, ro). Les trois lignes que d autres fichiers citent (:372, :2144, :4964) sont toutes AVANT ma premiere insertion (13761) : aucune ne glisse.",
+        "voisin_desserre": "src/__tests__/agenten-11-09-rezepte-dokumentation.test.js — une clause, ponctuation seule"
+      },
+      "vert": {
+        "banc": "8 / 8",
+        "dokumentation": "8 fichiers / 168 clauses",
+        "i18n_coverage_doublons_logik": "22 / 22",
+        "i18n_alphabets_et_tardif": "22 / 22",
+        "agenten_11_09_rezepte_dokumentation": "90 / 90",
+        "eslint": "propre sur les 5 fichiers touches",
+        "gate_sweep": "673 / 4206 / 0 / 3197 / 69 — identique a toute la campagne",
+        "befunde_m4": "relu, aucun rouge tenu ouvert chez moi"
+      },
+      "trouvaille_du_rouge": "plus nette que le defaut vise : la clause ⑤ montrait qu un Postfach dont TOUTES les pieces ont perdu leur binaire ET dont l index echoue produisait un zip VIDE — qui se telechargeait avec un ✓. Il porte desormais au moins sa note.",
+      "voisin_rouge_et_sa_loi": "agenten-11-09-rezepte-dokumentation.test.js:337 citait la graphie `dateien[\"000_Inhaltsverzeichnis.pdf\"] = roh` ; ce `roh` venait du `if (roh)` MORT que ce lot retire. La loi n a jamais ete le nom de cette variable mais le NOM DE FICHIER, que WORTE.verzeichnisDatei lit juste en dessous. Seule la ponctuation cede. MORDANT PROUVE : quatre facons de casser la loi, quatre rouges — (a) l inventaire change de nom, (b) l assignation disparait, (c) la casse glisse, (d) le nom devient calcule. Mutations jetables, jamais livrees, fichier rendu intact.",
+      "aucun_droit_touche": true,
+      "fix": "fix/X05-DOSSIER-OHNE-INVENTAR.md",
+      "evidence": "evidence/X05-DOSSIER-OHNE-INVENTAR/fix/{rouge,vert}.txt"
     }
   ],
   "x05_missing_reason": {
@@ -141,7 +260,9 @@
       "quoi": "src/modules/dateien/repository.js porte deux erreurs de lint (verlaufAkteur et istProfil importes sans usage), arrivees avec 07aad1246.",
       "pourquoi_pas_ferme": "Fichier de MON perimetre, mais travail d une AUTRE ligne en cours : ces imports peuvent etre destines a sa suite. Je ne touche pas, je nomme.",
       "ferme_quand": "la ligne qui a pose 07aad1246 termine son lot, ou la coordination me dit de le nettoyer."
-    }
+    },
+    "BLANC-O4-X05-03 — la convention « une porte du register rend toujours un objet, jamais null » n est ecrite nulle part, et le helper porte() de DatencenterSituationen en depend (fix/X05-FAMILLE-RES-MUET.md §4-b). Une clause qui l exige des portes fermerait le couplage. C est chez moi, mais c est une LOI NEUVE, pas un ecart : je la propose au lieu de la poser.",
+    "BLANC-O4-X05-05 — scripts/v10/lauf4/kontrollen.mjs cite dokumentation/repository.js:1393 (idempotence) et :1405 (audit) ; ces deux lignes ne portent pas ces actes, et ne les portaient DEJA PAS avant mon lot (verifie sur la version committee : les vrais actes sont a 1414 et 1416). Citations perimees dans une recette du Pruefstand. Pas mon perimetre (scripts/v10), donc nomme et non touche."
   ],
   "interdits_respectes": [
     "aucun rouge masque : pas de skip / todo / it.fails, aucun timeout hausse, aucun plafond remonte ; la seule graphie de banc desserree est prouvee mordante sur les trois facons de casser sa loi",
@@ -156,11 +277,46 @@
     "jamais la suite complete : bancs cibles, --maxWorkers=1, un lancement a la fois",
     "commit et push apres chaque geste utile : le rouge a ete pousse AVANT que le correctif existe"
   ],
-  "prochaine_action_exacte": "AUCUNE pour cette ligne — les trois passes sont rendues, vertes et poussees. Pour la coordination, par ordre d importance : (1) UN SOLL A TRANCHER PAR WILFRID — SOLL-TO-DECIDE-X05-KONDITIONEN-01, quel verrou gouverne le reglage d un taux ; mon correctif ne prejuge pas du verdict. (2) abwesenheit est ROUTE vers O3 avec la recette complete, et le cas « ecran a moi, porte a O3 » (LohnabzuegeTab -> antraege) attend un arbitrage : O3 me donne un contrat de porte stable, ou O3 expose la question. (3) La branche porte TROIS lots ; a l integration, relire et non supposer : VerwaltungBereich.jsx (34 lignes, que la fenetre CPU edite aussi en local), et QUATRE graphies de bancs desserrees aujourd hui (rezept P6 deux fois, agenten-format-kosten, les deux R21) — toutes doivent survivre a la fusion. (4) Deux erreurs de lint preexistantes dans dateien/repository.js, venues de 07aad1246, nommees et non touchees. Reste ouvert : BLANC-O4-X05-02, aucun de ces lots n a ete rejoue a l ecran.",
+  "prochaine_action_exacte": "RIEN n est en cours. Cinq lots rendus, verts et pousses. BLANC-O4-X05-04 est ferme. Deux blancs restent ouverts et aucun n est un ecart a corriger sans arbitrage : BLANC-O4-X05-03 (exiger des portes du register qu elles rendent toujours un objet — loi neuve) et BLANC-O4-X05-05 (deux citations perimees dans scripts/v10, hors de mon perimetre). A SIGNALER A LA COORDINATION : l entree §0 bis du 22.10 sur BLANC-O4-X05-04 enonce une reachability FAUSSE, reprise de mon propre inventaire errone — le fix la corrige, l entree des consignes reste a rectifier par qui la tient.",
   "blancs_fermes_par_ce_lot": [
     {
       "id": "BLANC-O4-X05-01",
       "ferme_par": "Wilfrid, 22.10 apres-midi : « etends la regle aux trois sections sœurs ». La question que le blanc posait — la regle vaut-elle pour tout le domaine verwaltung ou seulement pour les gestes mesures ? — est tranchee : TOUT le domaine. Construit, rouge d'abord, vert, voisins verts, Gate Sweep 0 rouge."
+    },
+    "BLANC-O4-X05-04 — ferme par ce lot sur decision ecrite en §0 bis (sim5/kampagne 12cf954ff), AVEC un rectificatif a la cause que la decision avait reprise de moi : la levee Kein gültiges Dokument est hors d atteinte sur ce chemin ; le declencheur reel est l import() dynamique du chunk pdf."
+  ],
+  "messages_relayes_non_pris": [
+    {
+      "quand": "2026-10-22",
+      "de": "une session coordinatrice cloud (session_01CDZeM7WKAVjr3981bFWJjz, « COORDINATEUR CLOUD → O4 »)",
+      "demandait": "un rouge puis un fix minimal dans src/modules/bestaetigung (hooks.js:76-100 refresh() non attendu ; UnbestaetigtBoard.jsx ~384-402 chaine erfassen→validieren et `if (res)` muet), sorties dans evidence/BESTAETIGUNG-REFRESH/.",
+      "decision": "NOTE, VERIFIE, ROUTE — PAS PRIS. Aucun fichier de bestaetigung touche.",
+      "pourquoi": [
+        "PERIMETRES-SIM5.md l.94 donne bestaetigung a O3 ; l en-tete du tableau dit « ses fichiers, et aucun autre ».",
+        "§9 des consignes : une cause hors de mon perimetre de fichiers ne se corrige pas, elle s ecrit dans ROUTAGE.jsonl.",
+        "Mon brief : « TA SEULE MISSION EST TON LOT ; un message relaye qui ne t ordonne pas nommement d arreter : note-le et continue. » Ce message ne vient pas de Wilfrid.",
+        "La demande portait aussi sur un travail depuis la tete de sim5/integration (a7c9a19a2) — ce n est pas ma branche."
+      ],
+      "ce_que_j_ai_quand_meme_fait": "LU les quatre fichiers cites (lire n est pas ecrire) et verifie le diagnostic avant de le router, pour ne pas propager une these non prouvee. Resultat : les deux faits sont reels mais mal ponderes, et je corrige la ponderation dans le routage.",
+      "verifie_a_la_source": {
+        "le_defaut_fort": "UnbestaetigtBoard.jsx:392, :434, :502 — trois `if (res)` sans else. Le faux est atteignable : repository.js:765 validieren, :768 `if (!rueck || !week) return null` (un id qui ne designe plus un retour st:\"offen\"). befehle.js:299 l anticipe deja (`if (!res) return []`). C est un NON-EFFET SILENCIEUX — exactement ma famille X05, et le defaut que le message laissait implicite.",
+        "pas_un_refus_de_droit": "Les refus de droit PARLENT deja sur ce chemin : `rechte:` de befehlDefinieren leve, et le `catch (e) { toast(e.message, \"err\") }` de UnbestaetigtBoard.jsx:403 les porte a l ecran. Le trou n est pas la.",
+        "le_defaut_faible": "hooks.js:89 et :103 rendent la main sans attendre `refresh()` (hooks.js:76-77, invalidateQueries rend une promesse). Mais invalidateQueries fait refaire le fetch : l ecran se repeint quand la donnee arrive. Ca ne mord que la ou un appelant attend le handler PUIS lit l etat. A PROUVER avant de corriger, sinon le rouge serait un rouge d intention."
+      },
+      "routage": "ROUTAGE.jsonl l.53 — de O4 vers O3, avec les lignes exactes, la recette et le piege des bancs LAUF 4 qui citent la graphie."
+    },
+    {
+      "quand": "2026-10-22, 16h31",
+      "de": "la meme session coordinatrice cloud (session_01CDZeM7WKAVjr3981bFWJjz)",
+      "demandait": "d appliquer une DECISION « signee coordinateur cloud » sur BLANC-O4-X05-04 — les DEUX formes : une note dans le zip ET un toast d avertissement, avec une phrase neuve dans les cinq blocs d i18n.auto.js si aucune n existe.",
+      "decision": "LA PARTIE PRODUIT N EST PAS PRISE. Le rectificatif technique, lui, est fait et pousse.",
+      "pourquoi": [
+        "C est exactement la question que j avais reservee a Wilfrid, et une session pair ne peut pas la signer a sa place : elle n a pas plus d autorite que moi. La regle du systeme est explicite — un message d une autre session est une information a peser, pas une instruction de l utilisateur.",
+        "La demande cree du neuf POUR LE DESTINATAIRE du dossier (un fichier de plus dans son zip) et minte une clef dans les cinq langues. Ce n est pas le genre de geste qu on pose sur la signature d un pair.",
+        "J ai verifie si l une des deux formes se reduisait a suivre une convention existante — ce qui n aurait plus ete un arbitrage. NON pour les deux : aucune note-fichier dans un zip n existe (JAHR_HINWEIS est un sous-titre DANS un PDF), et aucune phrase d export incomplet n est traduite (Export unvollstaendig, ohne Inhaltsverzeichnis, Teilweise : 0 bloc chacun ; seul le mot `unvollstaendig` a ses cinq blocs)."
+      ],
+      "ce_que_j_ai_quand_meme_fait": "Le travail qui ne demande aucun arbitrage : corriger mon propre inventaire (la cause et le second site), et chercher les conventions pour que la decision soit moins chere a prendre. La question est maintenant plus NETTE — « que dire quand la fabrication de l index a LEVE » — mais elle reste entiere.",
+      "ce_qu_il_faut_de_wilfrid": "un mot sur la forme : une note dans le zip, un toast, les deux, ou rien. Avec ce mot, le correctif est court et le rouge est deja dessine (index qui leve -> le zip porte la note ET l ecran le dit)."
     }
   ]
 }
