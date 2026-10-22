@@ -3,7 +3,7 @@
  "titre": "la coque",
  "modele": "claude-opus-5",
  "branche": "sim5/korrektur-o1",
- "maj_le": "2026-10-22, 19 h 50 — puce « Doppel » a clef normalisee, et le rouge i2 signale etait deja corrige",
+ "maj_le": "2026-10-22, 20 h 20 — X04 geste H pousse (le lundi de la semaine suivante)",
  "etat": "LOT X04 RENDU, POUSSE EN CINQ GESTES. L'ecart X04 prouve a l'ecran (ABW-X04-LOHNMONAT-LO-SETZEN) est corrige A LA CAUSE, et pas seulement au bouton que la mesure a clique : la cloture CENTRALE du mois entre dans la coque par l'autorite DEJA unique de la maison (ersterGesperrterMonat, src/lib/bugs947/monatsgarde.js), avec le mot du Wochenplan et le bouton qui le dit avant le clic. Le recensement demande par la coordination (10 h 40, « pas ce seul bouton ») est fait sur tout App.jsx : neuf chemins de la meme famille, CINQ fermes (le plus prouve, le plus large, le plus grave, le mieux justifie, et les trois qui visent une AUTRE semaine), QUATRE restent nommes avec leur ligne et leur recette, QUATRE sont routes hors perimetre. src/lib n'est pas touche. Rien n'est deploye, rien n'est relu a l'ecran : les deux appartiennent a d'autres.",
  "base": {
   "fondu": [
@@ -148,11 +148,11 @@
   "lignes": "AuthGate.jsx, App.jsx, NavFaden.jsx et schale/gruppen.js gardent leur compte de lignes exact a chaque geste (numstat n pour n). gruppen.js est le premier de mes fichiers cite par le LAUF 4 par un numero de ligne INTERIEUR a une fonction (zeile 98, einheit gruppenSchreiben) : le compte de lignes ne suffisait pas, il a fallu que la l.98 porte encore l'ACTE cite.",
   "interdits": "aucun skip, aucun todo, aucune assertion affaiblie, aucun timeout hausse, aucun oracle ni registre regenere, aucune exemption du Gate Sweep, aucune migration, aucun compte staging, aucun navigateur, aucun deploiement"
  },
- "prochaine_action_exacte": "Geste G pousse (Austritt / mois clos). Reste au recensement X04, dans cet ordre : (1) App.jsx:8261->8309 dupAusfuehren — l.8261 filtre !monatSperrt(d) pour d<7 de la semaine AFFICHEE, mais l.8309 ecrit le jour 0 d'une AUTRE semaine (nw.wi2) ; juger le mois du jour 0 de la semaine CIBLE. (2) App.jsx:12201 PlanKonflikte.onWahl et 12254 ErsatzKette.onWoche — la semaine affichee EN BLOC est la bonne maille la. (3) App.jsx:5233 Dispo -> tauschImPlan — zero istGeschlossen dans 4004-6244. (4) App.jsx:17361 reSync — days[d].re sur sept jours. Chacun rouge d'abord, chacun son geste, la MEME autorite unique (monatsgarde.js), jamais une seconde liste.",
+ "prochaine_action_exacte": "X04 geste H pousse. Reste au recensement, dans cet ordre : (1) App.jsx:12201 PlanKonflikte.onWahl et 12254 ErsatzKette.onWoche — la semaine affichee EN BLOC est la bonne maille la. (2) App.jsx:5233 Dispo -> tauschImPlan — zero istGeschlossen dans 4004-6244. (3) App.jsx:17361 reSync — days[d].re sur sept jours. Chacun rouge d'abord, la MEME autorite unique, jamais une seconde liste, et la MARGE DES BANCS VOISINS MESUREE AVANT D'ECRIRE.",
  "session": "SESSION CLOUD (la premiere d'O1 en cloud, ouverte apres que Wilfrid a autorise le cloud le 22.10 vers 13 h 20). La session LOCALE d'O1 avait rendu le lot X12/X14 le matin ; ce qui suit est un lot NEUF, sur la meme branche, fondu sur origin/sim5/kampagne.",
  "lot_x04_cloud_22_10": {
   "abw": "ABW-X04-LOHNMONAT-LO-SETZEN",
-  "verdict": "CORRIGE A LA CAUSE, en SEPT gestes, chacun rouge d'abord puis vert, chacun pousse",
+  "verdict": "CORRIGE A LA CAUSE, en HUIT gestes, chacun rouge d'abord puis vert, chacun pousse",
   "ecart_vu_a_l_ecran": "S1-bureau, 22.10 08 h 29, build index-DDW1eYaE.js, p-rolle-chefin (ist/x04-mois-clos-ecran.json) : sur /lohnmonat ouvert sur « Oktober 2026 », mois que le staging porte CLOS, 134 boutons « LO setzen ✓ » actifs, disabled=false et title=\"\" ; un clic reel a ECRIT (plan_woche_schreiben 200, PATCH app_state 200) et [data-testid=toast] est reste VIDE. Le Wochenplan, lui, refuse le meme mois avec son motif.",
   "cause": "src/legacy/App.jsx:16891 — le bouton ne consultait que le verrou de la PAIE (lohnAb[mk].zu), jamais la cloture CENTRALE du mois (abschlussRepository.istGeschlossen, src/modules/abschluss/repository.js:395) que le Wochenplan consulte par monatSperrt (App.jsx:7632) ; puis il ecrivait par updateWeek (l.2421), qui ne garde rien lui-meme. Deux verrous pour un meme fait, et la porte n'en lisait qu'un : la famille « une garde qui surveille un nom se contourne ».",
   "garde_unique": "AUCUNE seconde liste et AUCUN routage vers O2 necessaire : l'autorite existait deja dans src/lib/bugs947/monatsgarde.js (ersterGesperrterMonat), lue par le Wochenplan et par WhatsAppExport (App.jsx:12836). La coque s'y branche par deux fonctions posees en FIN de fichier : useZentraleMonatssperre(monate) (la lecture React, qui ne decide rien) et monatsSperrSatz(mk) (LE MOT, et il n'y en a qu'un : celui de monatSperrt, l.7634, et il NOMME le mois en toutes lettres), a qui zentralesMonatsUrteil(mk,zu) demande sa phrase.",
@@ -228,6 +228,20 @@
     "mot_non_invente": "src/i18n.auto.js est hors perimetre et une phrase allemande sans ses cinq traductions est un demi-ecran (regle que n168 tient deja pour cette boite). Le rapport ne compose que des unites DEJA traduites, et la clause ⑥ du banc le verifie CONTRE la table. La phrase dediee (« geplante Schicht(en) behalten ») est ROUTEE : ROUTAGE.jsonl, ABW-X04-AUSTRITT-MOT, non bloquante.",
     "voisins": "n168 12 verts · agenten-bauD 30 verts · s33-der-austritt-und-der-plan 14 verts · konf2-S34-die-stumme-lohnzeile 20 verts · konf2-S34-die-waisenzeile-vor-dem-tor 13 verts · bugs947/l10/S126-2 3 verts · agenten-bau7 27 verts · les six bancs X04 des gestes A a F 87 verts",
     "gate_sweep": "4206 gruen · rot:0 · ohne:3197 · ohneTor:68 — identique a la ligne de base des sept gestes (aucune porte de depot n'a change)"
+   },
+   {
+    "geste": "H — le lundi de la semaine suivante est aussi un mois",
+    "lignes": "src/legacy/App.jsx:7618 (la liste des mois interroges), 8262 (inNaechste), 12135 (la case desactivee), 12140 (le motif) — quatre remplacements 1:1, AUCUNE ligne ajoutee",
+    "banc": "src/__tests__/sim5-x04-der-montag-der-naechsten-woche-ist-auch-ein-monat.test.js",
+    "rouge": "5 rouges / 12 verts",
+    "vert": "17 verts",
+    "l_asymetrie": "dupAusfuehren filtre les jours de la semaine AFFICHEE par !monatSperrt(d) (l.8261) et ecrivait le lundi de la semaine SUIVANTE (updateWeek(nw.wi2), l.8309) sans AUCUNE lecture du mois. Un seul chemin d'ecriture vers l'autre semaine (grep nw.wi2), donc ce lot est exactement d'un trou.",
+    "la_cause_vraie": "Pas un oubli de garde : une QUESTION JAMAIS POSEE. La carte monatZu se remplissait sur les jours [0..6], donc tagGesperrt(7) lisait une clef ABSENTE et rendait false — « rien ne s'y oppose », par la bonne raison de la maison (on ne refuse pas sur une ignorance). La garde etait juste ; personne ne lui avait demande ce jour-la. Meme famille que le geste F, prise a sa source.",
+    "le_remede": "dayDate(week.monday,7) EST le lundi suivant — le code appelle deja ce jour 7. Son mois s'ajoute a la liste interrogee, et monatVonTag(7)/tagGesperrt(7)/monatSperrt(7)/monatUrteil(7) marchent TELS QUELS. Aucune autorite neuve.",
+    "pourquoi_pas_0_a_7": "agenten-bau7 epingle le litteral [0,1,2,3,4,5,6] de cette ligne et ce banc N'EST PAS LE MIEN : aucune autorisation ecrite de reformuler son assertion (celle du 19 h 05 ne couvrait que les trois regex de la puce). Le litteral reste intact, le lundi suivant s'ajoute SANS DOUBLON — la propriete que bau7 enonce (« une seule question par mois touche ») est tenue aussi. C'est le banc que j'avais casse ce matin : cette fois je l'ai mesure AVANT d'ecrire.",
+    "une_erreur_a_moi": "Ma premiere version ajoutait une LIGNE au corps d'App.jsx — interdit par la loi du LAUF 4, et cela aurait decale des milliers de citations. Corrige dans la minute : tout sur la ligne existante, 22490 lignes avant comme apres.",
+    "le_refus_aux_deux_bouts": "Avant le clic, la case « Montag · nächste Woche » est desactivee et DIT pourquoi (elle portait deja disabled={!!nw.fehlt} et une phrase pour « la semaine suivante n'existe pas encore » : le mois clos prend le MEME chemin, avec monatUrteil(7)). A l'execution, inNaechste=...&&!monatSperrt(7), strictement symetrique du filtre des jours affiches, et le banc verifie que le refus arrive AVANT updateWeek(nw.wi2.",
+    "voisins": "34 fichiers rejoues, ZERO rouge (dont agenten-bau7 27 verts et les neuf bancs X04). Gate Sweep 4206 gruen / rot:0, inchange pour la dixieme fois. ESLint propre."
    }
   ],
   "loi_lauf4": "REMPLACER JAMAIS INSERER tenue aux cinq gestes, verifiee a git diff -U0 a chaque fois : SEIZE remplacements 1:1 dans le corps (l.71, 8665, 14341, 14347, 15444, 15622, 15636, 15694, 15730, 15733, 15750, 15762, 15796, 15979, 16326, 16891) et pas une insertion ; les 116 lignes ajoutees sont TOUTES apres l'ancienne derniere ligne (22161 -> 22277). Aucune citation App.jsx:<n> ne glisse, et les registres d'ancres du LAUF 4 le confirment a chaque geste.",
@@ -253,8 +267,7 @@
    },
    {
     "ou": "src/legacy/App.jsx:8261 -> 8309 — dupAusfuehren, volet « semaine SUIVANTE »",
-    "quoi": "l.8261 filtre bien !monatSperrt(d), mais SEULEMENT pour d<7 de la semaine affichee ; l.8309 ecrit le jour 0 d'une AUTRE semaine (nw.wi2), dont monatZu ne connait pas les mois.",
-    "recette": "juger le mois du jour 0 de la semaine CIBLE (wochenMonate de son lundi, ou le jour precis), pas celui de la semaine affichee. dupAusfuehren est deja async : await franc."
+    "etat": "FERME au geste H. Le mois du lundi suivant entre dans la liste que l'effet interroge ; la case est desactivee avec son motif, et l'execution refuse symetriquement."
    },
    {
     "ou": "src/legacy/App.jsx:12201 (PlanKonflikte.onWahl) et 12254 (ErsatzKette.onWoche)",
