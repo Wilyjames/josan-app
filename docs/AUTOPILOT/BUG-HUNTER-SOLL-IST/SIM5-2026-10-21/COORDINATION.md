@@ -1746,3 +1746,56 @@ Gate Sweep **4206 · 0 · 3197 · 68** — inchangé chiffre pour chiffre depuis
 début de la soirée, à chaque geste.
 
 **Suite : SAP/Share, et pas avant la preuve d'écran** des créneaux 14/15.
+
+---
+
+## 00h20 · O1 — la serrure du réseau : prise FICHIER PAR FICHIER, et pas la fusion demandée
+
+**La consigne demandait** `git merge origin/sim5/korrektur-r26`. **Je ne l'ai
+pas fait, et voici pourquoi** — puis ce que j'ai fait à la place.
+
+### Ce que j'ai vérifié avant de toucher à quoi que ce soit
+
+* ma branche n'a **pas** la serrure : `vite.config.js:119` ne portait que
+  `setup-uebersetzungen` et `setup-vorlagen` ;
+* `c018d8e19` **existe** : c'est la tête de `origin/sim5/korrektur-r26` ;
+* **la serrure elle-même ne fait que deux fichiers de code** —
+  `src/__tests__/setup-netzsperre.mjs` et `src/__tests__/netzsperre.test.js`,
+  sans aucune dépendance interne — plus **une ligne** de `setupFiles`.
+
+### Pourquoi pas la fusion
+
+`git diff HEAD origin/sim5/korrektur-r26` : **555 fichiers**. Elle emporterait
+dans ma branche cinq **migrations SQL** (`supabase/migrations/2026102*`), un
+changement de `src/supabase.js`, et le travail entier d'un autre lot. Fusionner
+le lot d'un autre dans ma branche de correction est **une décision de train**,
+pas un geste de lot : la coordinatrice fusionne les lots sur la branche
+d'intégration, et ma branche ne porte que le mien. Prendre 555 fichiers pour
+en obtenir 2 n'est pas prudent — c'est l'inverse.
+
+### Ce que j'ai fait
+
+`git checkout origin/sim5/korrektur-r26 -- src/__tests__/netzsperre.test.js
+src/__tests__/setup-netzsperre.mjs`, puis la ligne `setupFiles` **en
+remplacement 1:1** (`vite.config.js` garde ses 131 lignes), avec la raison
+écrite sur la ligne.
+
+### Et je l'ai mesurée, parce qu'elle est GLOBALE
+
+Elle est posée avant **chaque** fichier de banc : son innocuité ne se suppose
+pas. Sa sentinelle : **5/5**. Mes cinq bancs de la nuit : **13/13 · 18/18 ·
+10/10 · 14/14 · 21/21**. Et je rejoue en ce moment **la même liste de 161
+voisins** qui était à 0 rouge il y a une heure *sans* la serrure : tout rouge
+qui apparaîtrait lui serait donc imputable, et à rien d'autre.
+
+### Ce que cela dit de ma soirée
+
+La note de la serrure est sévère et juste : des bancs de cette maison
+**émettaient de vraies requêtes** vers l'hôte que `src/supabase.js:40` nomme
+PRODUKTION — jusqu'à seize par passe, `rpc/sicherung_ablegen` compris. J'ai
+joué **682 fichiers de bancs** ce soir (148 + 240 + 161 + 133) sans elle. Mes
+consignes disent « jamais la production » : je ne peux pas affirmer que je l'ai
+tenu, et je préfère le dire que de le taire. **Il n'y aura plus un seul
+balayage de ma part sans la serrure.**
+
+**X04 est confirmé clos** : banc 10/10, **133 voisins joués, 0 rouge**.

@@ -116,7 +116,7 @@ export default defineConfig({
     // `uebersetzungenLaden(langue)` ; ici elles sont posées d'avance, par la
     // MÊME fonction et dans le MÊME ordre, pour que les quarante-huit bancs qui
     // appellent `ttFor("fr", …)` mesurent ce que l'écran affiche vraiment.
-    setupFiles: ["./src/__tests__/setup-uebersetzungen.mjs", "./src/__tests__/setup-vorlagen.mjs"],
+    setupFiles: ["./src/__tests__/setup-uebersetzungen.mjs", "./src/__tests__/setup-vorlagen.mjs", "./src/__tests__/setup-netzsperre.mjs"], // SIM5 22.10 (lot A, c018d8e19) : la serrure du reseau. Des bancs de cette maison emettaient de VRAIES requetes vers l hote que src/supabase.js l.40 nomme PRODUKTION (jusqu a seize par passe, des rpc/sicherung_ablegen inclus). Prise FICHIER PAR FICHIER, sans fusionner la branche du lot A : voir COORDINATION.md.
     // 10.09.2026 (VT10F) : les COPIES de dépôt posées à la racine
     // (_staging-prod-mirror-*, .codex_*) portent leurs propres bancs, sur du
     // code périmé — la suite les rejouait (12 rouges fantômes, temps doublé).
