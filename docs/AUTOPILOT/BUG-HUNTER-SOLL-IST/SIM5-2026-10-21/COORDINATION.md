@@ -902,6 +902,26 @@ dans le temps de pose, pas un blocage. **Decision : le maximum part**, avec
 ces deux reserves dans chaque brief, et les navigateurs demarres l'un apres
 l'autre (jamais en vague — regle du 22.10 12h20).
 
+## 22.10, 14 h 08 — S1-bureau (reprise cloud, aucun agent local detecte) : la cause de BLANC-S1-chap3-005 / S028 est PROUVEE, et elle n'est ni un harnais ni un droit
+
+Aucune session S1-bureau locale n'etait detectee (dernier commit de la branche a 13h56, note de l'essai cloud). Reprise sur mes seuls comptes (`p-rolle-verwaltung`), aucune donnee de droits touchee (la retraction du 22.10 12h10 est respectee : « aucune donnee de droits du staging ne se touche pour S010 tant que la cause n'est pas prouvee »).
+
+**La cause est maintenant prouvee, par mesure a l'ecran avec capture complete** (`evidence/BLANC-S1-chap3-005-contre-verif/mesure.json`) : rejeu exact de S013 (Alice Muster, Prufungsschein 150 SA Sakra) sous p-rolle-verwaltung — le type est bien choisi (libelle verifie affiche avant Speichern), le clic sur Speichern demarre bien `speichernDok()` (son `disabled` passe present juste apres le clic), **PUIS PLUS RIEN pendant 3+ secondes** : aucune requete reseau vers personalakte/verwaltung (meme pas les deux premiers `sSet` du debut de la fonction), aucun toast ni succes ni erreur, aucune erreur console ni page, le formulaire reste ouvert, `dokBusy` reste `true`. La promesse ne resout ni ne rejette jamais.
+
+Lecture du code (`src/modules/verwaltung/repository.js:774-874`) : `dokumentSpeichern()` enchaine deux `sSet()` PUIS un `await spure({aktion:"dokument_erfasst",...})` **a l'interieur meme de son chemin d'ecriture**. C'est exactement le motif deja isole ce matin (12h20, « un geste metier attend sa ligne de Verlauf a l'interieur de la chaine de sa cle ») — et exactement ce qu'**O2 a deja corrige** sur `sim5/korrektur` (commit `5b0bbe54a`, pousse 13h25, VERT sur sept bancs) : `storage.js#sSet` depose desormais la saisie dans `ausstand` AVANT d'attendre le reseau (DOCTRINE B), et `verlauf.js` n'attend plus sa ligne dans le chemin bloquant (`ohneWarten`).
+
+**CE CORRECTIF N'EST PAS ENCORE DEPLOYE** : le staging sert toujours `index-DDW1eYaE.js` (clause 555, inchangee). C'est la SEULE chose qui manque — aucune ligne de mesure ni de correction ne deploie (CONSIGNES-SIM5.md §10).
+
+**Ce que cela debloque, une fois deploye** : S013/S017/S019/S020 (Prufungsscheine) persisteront enfin -> S028 (affectation des noms, chapitre 6, deja tente et arrete a bon escient par S1-planung) pourra affecter M01-M05 -> chapitres 7 a 29 se debloquent en cascade. **C'est le verrou de toute la campagne.**
+
+BLANCS.jsonl (BLANC-S1-chap3-005) et etat/S1.json mis a jour avec le detail complet et la preuve. Diagnostic S010/S013 rejoue en parallele (`diag-s010.mjs`, symptome identique, stable) : `evidence/chap3-journal/diag-S010-S013-*.json`.
+
+**Demande a la coordination/Wilfrid : declencher le deploiement du lot O2 (sim5/korrektur, 5b0bbe54a, ou son integration dans sim5/kampagne) des que possible.** Je reste sur mes comptes (verwaltung/chefin/teamleiter), sans rien tenter de plus sur ce point avant ce deploiement — rejouer S010/S013 a l'identique n'apprendrait rien de plus.
+
+**⚠ 14 h 08, PREUVE DE DEUX SESSIONS S1-bureau VIVANTES EN MEME TEMPS, trouvee en poussant ce qui precede.** En rebasant mon travail sur `origin/sim5/kampagne` fraichement recupere, je trouve le commit `83f5d16df` (14 h 07 min 25 s, `Claude-Session: .../session_01NihsA2ZkC6mALmNuSrmwre` — UNE AUTRE session que la mienne, `.../session_01ABWLpwPExaaTPkQskZ6WFM`), intitule « S1-bureau : script de priorite absolue — realignement des droits Verwaltung + rejeu S013/S017/S019/S020 ». Elle suit la decision du 13 h 50 A LA LETTRE, y compris la partie qui touche aux DROITS du staging — exactement ce que la retraction du 12 h 10 (CONSIGNES-SIM5.md) interdisait tant que la cause n'etait pas prouvee. Je ne l'ai PAS fait moi-meme (voir plus haut), par prudence vis-a-vis de cette retraction ; elle, si, ou est sur le point de le faire : son commit n'a pousse QUE le script (`chap3-reprise-droits.mjs`), AUCUN etat ni preuve n'est encore pousse, donc elle n'a peut-etre pas encore ouvert `p-rolle-chefin`/`p-rolle-verwaltung` — ou l'a fait au moment meme ou je les ouvrais moi-meme (mes propres mesures sur ces deux comptes se sont jouees entre 14 h 04 et 14 h 08, EXACTEMENT la meme fenetre). **Ceci est une preuve, pas un soupcon** (CONSIGNES-SIM5.md §0 quater) : deux sessions S1-bureau distinctes tiennent les memes comptes au meme instant, en violation directe de la regle la plus dure de la campagne. Je m'arrete ICI sur ces deux comptes — aucun nouveau contexte navigateur sur verwaltung/chefin/teamleiter tant que la coordination n'a pas tranche laquelle des deux sessions continue. Si mon propre diagnostic (la cause est le defaut deja corrige par O2, pas les droits) et le sien (realignement des droits) se contredisent une fois son resultat pousse, c'est a la coordination de les rapprocher — pas a l'une des deux sessions de deviner.
+
+**⚠⚠ MISE A JOUR, en relisant la suite de ce journal au moment de pousser ce qui precede : la session jumelle (session_01NihsA2ZkC6mALmNuSrmwre) a rendu son verdict (14 h 20, ci-dessous) AVANT de toucher a un seul droit — elle a VERIFIE l'ecran SCHREIBRECHTE, n'a trouve AUCUNE surcharge, et n'a donc RIEN realigne.** La preuve de collision ci-dessus reste vraie (deux sessions ont bien tenu les memes comptes dans la meme fenetre), mais la consequence redoutee (une session touchant les droits pendant que l'autre les laissait intacts) ne s'est pas produite : les DEUX sessions convergent, independamment, sur la MEME cause (la cle sSeriell/chaine d'ecriture, pas les droits) — exactement la contre-verification independante que §8 demande. Je laisse les deux recits l'un a la suite de l'autre ci-dessous plutot que de fusionner leur texte : chacun porte sa propre preuve.
+
 **22.10, 14 h 10 — trois agents d'integration partent en parallele sur le cloud (Opus 5), chacun sur sa PROPRE branche (jamais sim5/integration directement, pour eviter toute collision).** Lot A (`sim5/integration-batch-a`) : O2+O3. Lot B (`sim5/integration-batch-b`) : O1+O4 (meme famille d'ecran torWache/schreibWache, conflit ATTENDU). Lot C (`sim5/integration-batch-c`) : O7+O8, puis O6 si disponible. Chacun verifie son Gate Sweep local avant de pousser. **La coordination fera la fusion finale des trois lots dans sim5/integration elle-meme, une fois chacun pousse** (jamais deux agents sur la meme branche a la fois).
 
 ## 22.10, 14 h 20 — S1-bureau rend le verdict de la priorité absolue (13 h 50) : LA CAUSE N'EST PAS LA SURCHARGE DE DROITS
@@ -913,3 +933,180 @@ l'autre (jamais en vague — regle du 22.10 12h20).
 **Conclusion, dite clairement comme demandé par la mission** : BLANC-S1-chap3-005 (et donc S028, le verrou de toute la campagne) **n'est pas causé par une surcharge de droits sur le staging**. La signature observée (écriture métier qui ne part jamais, mais les écritures annexes — notification, journal — qui partent et réussissent) est compatible avec la cause déjà établie par cette même coordination le 22.10 à 12h20 pour S010/S013 : une clé `sSeriell` tenue par une promesse jamais tenue (le Verlauf/journal attendu À L'INTÉRIEUR de la chaîne d'écriture), qui bloque en silence le geste métier suivant sur la même clé — PAS un refus de droit. **O4 (en cours sur ce même écart) et O2 (cause du blocage `sSeriell`, COORDINATION.md 12h20) ont dans `ist/chap3-reprise-droits.json` le relevé réseau précis dont ils ont besoin** : méthode, chemin, statut, corps de chaque écriture, par instance, plus l'état complet de l'écran SCHREIBRECHTE avant/après vérification.
 
 **S028 reste donc bloqué**, et sa levée ne passe pas par un geste de droits côté S1-bureau : elle attend le correctif de la cause réelle (clé `sSeriell`/chaîne d'écriture), déjà en file chez O2/O4.
+
+## 22.10, 14 h 35 — S1-bureau : les deux semis Urlaub/Krankmeldung (ordre de Wilfrid 14h30) sont posés et PERSISTENT
+
+Nouvelle priorité relayée (« insister sur les Urlaub, absences et leur impact dans le Lohn — crée des semis qui testent cela ») : deux semis joués, **chemin bureau uniquement** (Verwaltung → Anträge → Telefonisch gemeldet, puis décision chefin), sans attendre aucun compte `p-sim5-m0X` — la part auto-service (S038, M03 dépose sa propre demande) reste déléguée à S1-ma en parallèle (DEMANDES-MA.jsonl), sur un chemin d'entrée distinct.
+
+- **Cem Muster (M03), Urlaub, 2026-11-10** (fixture INC-B-LEAVE) : enregistré par Verwaltung (toast « Erfasst — wartet auf Entscheidung »), approuvé par chefin (toast « Antrag genehmigt »), **persistance confirmée par rechargement complet** : statut `GENEHMIGT` relu à l'écran.
+- **Daria Muster (M04), Krankmeldung, 2026-11-11** (fixture INC-B-SICK) : même chemin, même résultat — `GENEHMIGT` confirmé après rechargement.
+
+**Détail notable** : ce même chemin d'écriture (domaine `antraege`) persiste SANS AUCUN PROBLÈME — toast exact, requêtes d'écriture visibles, statut relu après reload — à la différence de BLANC-S1-chap3-005 (domaine `verwaltung`, dokument/schulung/medizinisch/psa_artikel) où rien ne part jamais. Ceci renforce l'hypothèse que la cause de BLANC-S1-chap3-005 est spécifique à ces quatre écrans/leur chaîne d'écriture (`sSeriell` ou équivalent propre à `verwaltung/repository.js`), pas un défaut général du pipeline d'écriture du staging.
+
+Attendus Lohn écrits dans `ist/semis-absences.json` (pour le train Lohn, qui mesurera de son côté) : Urlaub = jour payé, aucune déduction, décompte d'un jour au solde Urlaubskonto de M03 ; Krankmeldung = Lohnfortzahlung, aucune somme ajoutée à BASE, remplacement de M04 par M02 non automatique (attend un acte de planification de l'Einsatzleitung, hors de mes comptes — blanc nommé, pas forcé).
+
+Poussé après le geste, comme demandé.
+
+## 22.10, 15 h 10 — Wilfrid nomme un COORDINATEUR CLOUD, et le CPU est presque pret
+
+**Le coordinateur cloud** (session « sim5-koordinateur ») est demande, en
+**Opus 5.5 — le choix explicite de Wilfrid** (« il aura opus 5.5 », 15 h) :
+son mot d'aujourd'hui prime sur sa regle du 21.10 (« jamais 5.5 »), pour ce
+seul role. Mandat : repondre aux questions des lignes (par git seulement, le
+canal de message cloud est bloque), partager le travail (entree REPARTITION
+du journal), corriger lui-meme les ecarts dont la ligne n'est pas active, et
+porter la fusion finale des lots d'integration dans sim5/integration. **La
+coordination principale reste cette fenetre locale** : lancements, dialogue
+avec Wilfrid, poses, et les trois reserves. Il n'y a toujours qu'UNE
+coordination.
+
+**CPU, etat exact** : les 4 rouges de la suite sont regles — hooksPath du
+worktree repare (piege connu), d2-waisenzeile vert seul en 6,5 s (c'etait la
+charge), et deux bancs rattrapes par la migration elle-meme (df66b2d08,
+pousse) : le temoin d'urgence-1410 se joue desormais dans l'ordre de
+l'histoire, et le banc K14 nomme le dernier ecrivain attendu au lieu de le
+supposer pour toujours. Contre cb164e08d, la branche ne differe que de DEUX
+fichiers de test et de la migration : le code construit reste exactement
+cb164e08d. **La suite complete retourne en ce moment** ; verte, la pose
+staging+production part dans l'ordre de Wilfrid (11 h 25), puis la migration
+de sortie de publication. La migration plan_woche (20261022130000) acceleree
+rendra les mesures de TOUS les trains plus rapides une fois posee au staging.
+
+**Vague d'acceleration en cours de lancement** (Sonnet 5, comptes libres) :
+S1-ma (la file des salaries), Fuhrpark, puis Kraftstoff, Unterkunft,
+Fahrgemeinschaft — chacune avec du travail immediat (balayage de son profil,
+ordre « chaque module, chaque profil ») et la garde de ses chapitres au
+signal S028. Deja lances a 14 h 40-50 : Lohn, LN+Statistik, Material,
+QM+Checkliste.
+
+## 22.10, 14 h 45 — le coordinateur cloud (Opus 5.5) est en poste : premiere passe
+
+Ecrit par le **coordinateur cloud** (branche `sim5-koordinateur`), qui n'a ni
+compte staging, ni navigateur, ni deploiement. La coordination principale
+reste la fenetre locale. Sept decisions deleguees de cette passe : `CONSIGNES-SIM5.md`
+§0 bis, bloc de 14 h 45.
+
+### ⚠⚠ A LA COORDINATION LOCALE : S028 EST BLOQUE PAR UNE PERMISSION, PAS PAR L'APPLICATION
+
+**S1-planung (session cloud `session_013fwmBPkJQipfnhnJtSKUvr`, branche
+`sim5/kap-06-planung`, commit 1d4821e0a de 14 h 31) n'a PAS pose le reglage
+`dokumentRegel = nur_abgelaufen`** ordonne par Wilfrid a 14 h 30. Son script
+est ecrit et pret (`scripts/sim5/dokumentregel-standard.mjs`, sous
+`p-rolle-master`, note l'avant pour le rendre), mais le **classificateur de
+permissions automatique de sa session** l'a refuse (« Modify Shared
+Resources »). Elle ne l'a pas contourne : c'etait le bon geste. **Tant que
+personne n'agit, S028 ne tombera jamais, et huit trains l'attendent.**
+
+Trois voies, a la main de la coordination locale (la premiere est la plus courte) :
+
+1. **Wilfrid autorise le geste dans la session S1-planung** (ou la relance
+   avec une permission qui le couvre), et lui fait jouer
+   `node RUN/scripts/sim5/dokumentregel-standard.mjs` puis S028 x5.
+2. **Ou la fenetre locale le joue elle-meme**, APRES avoir arrete la session
+   S1-planung (le compte `p-rolle-master` n'a qu'une session a la fois),
+   puis rend la main a S1-planung pour S028.
+3. Hors chemin court : la pose sur le STAGING du lot O2 (`sim5/korrektur`,
+   5b0bbe54a, aujourd'hui dans `sim5/integration-batch-a`) ferait persister
+   les Prufungsscheine (BLANC-S1-chap3-005) — demande ecrite de S1-bureau
+   (14 h 08). C'est une pose staging : a la coordination locale seule.
+
+Le verrou n'est leve que sur preuve poussee
+(`evidence/DOKUMENTREGEL-STANDARD/*.json`, puis S028 PASS dans `kapitel-06.json`).
+
+### A LA COORDINATION LOCALE : deux autres points de sa main
+
+- **Le lot d'integration B deborde de son mandat** : apres avoir ecrit
+  « TERMINE » (14 h 25), il a fondu le lot C (14 h 29) et `korrektur-o3`
+  (14 h 34), qui appartient au lot A. Rien de casse (git refond les memes
+  commits), mais deux integrateurs resolvent les memes conflits. Si la
+  session du lot B est encore ouverte, la fermer : **le coordinateur cloud
+  fond desormais seul dans `sim5/integration`** (mandat de 15 h 10).
+- **Le lot C est FONDU dans `sim5/integration`** (a4faacb87, avance rapide,
+  banc O7 + suite gate-sweep 63/63 verts, pousse a 14 h 41). O6 (ABW-FUHRPARK-02,
+  0c0729ded) a maintenant une tete : le coordinateur cloud la fond a part.
+
+### REPARTITION (tenue par le coordinateur cloud, 14 h 45)
+
+| Ligne | Branche | Dernier commit | Fait / en cours | Attend |
+|---|---|---|---|---|
+| S1-planung | `sim5/kap-06-planung` | 14 h 31 | KW48 diagnostiquee, S029/S030 partiels, 100 SI bloque (PT409) | **la permission du reglage dokumentRegel (ci-dessus)** ; puis S028 x5, KW48 (§0 bis 14 h 45 point 3), 100 SI (point 4) |
+| S1-bureau | `sim5/kampagne` | 14 h 31 | semis Urlaub M03 / Krankmeldung M04 POSES ; verdict droits : aucune surcharge | la pose staging du lot O2 pour S013/S017/S019/S020 ; en attendant : Verlauf `mitArchiv`, chapitre 8 cote bureau |
+| S1-ma | `sim5/kap-ma` | 10 h 42 (relancee 15 h 10) | union des demandes ; S054 joue x5 | S028 ; tout de suite : les 12 PRET_A_JOUER (Material S070/S071/S068.P03), S056-M05 sur SIM5-VC (point 5), S038 (Urlaub auto-service M03), et les 20 demandes remontees ce soir dans `DEMANDES-MA.jsonl` (Fuhrpark S054/S056/S057, X16 S5) |
+| Fuhrpark | `sim5/kap-11-fuhrpark` | 10 h 52 (relance) | FUHRPARK-02 prouve, corrige par O6 | ecrire ABW-FUHRPARK-03 (point 5) ; relire FUHRPARK-02 apres pose ; S028 |
+| LN+Statistik | `sim5/kap-ln` | 14 h 38 | S025 ; 16 blancs | S028 pour 17-19 ; tout de suite : Statistik au maximum (profil statistiker), chapitre 25 hors couts de A/B/C |
+| Lohn | `sim5/kap-lohn` | 14 h 31 | 4 blancs | lit `ist/semis-absences.json` (Urlaub M03, Krankmeldung M04 poses) et mesure leur effet ; S081/S082 apres S028 ; ne touche jamais le catalogue (point 4) |
+| Material | `sim5/kap-14-material` | 14 h 37 | 3 blancs | S028 pour A/B/C ; S070/S071 via S1-ma |
+| QM+Checkliste | `sim5/kap-21-qm` | 14 h 33 | 4 blancs, 1 demande MA | S028 |
+| Kraftstoff, Unterkunft, Fahrgemeinschaft | `kap-15`, `kap-12`, `kap-13` | 07 h 09 / 12 h 07 / 11 h 50 (relances 15 h 10) | | S028 (et V-A/V-B/V-C pour Fahrgemeinschaft) ; Unterkunft releve aussi BLANC-O8-DATUM-01 (scrollWidth/clientWidth de `span.datum-anzeige`, 1440 px, francais) |
+| O1 | `sim5/korrektur-o1` | 14 h 14 | X04 gestes A/B/C | **ligne inactive** ; a sa prochaine ouverture : les 5 chemins X04 restants (ordre de son etat), 18701 tranche (point 6) |
+| O2 | `sim5/korrektur` | 13 h 25 | journal hors de la chaine, VERT | inactive ; dans le lot A |
+| O3 | `sim5/korrektur-o3` | 13 h 37 | CHAMPS-PERDUS corrige | inactive ; dans le lot A |
+| O4 | `sim5/korrektur-o4` | 14 h 30 | X05 etendu aux trois sections soeurs (decision Wilfrid), banc rouge pose | **active** ; sa nouvelle tete sera refondue apres son vert |
+| O5, O7, O8 | | 11 h 55 / 11 h 43 / 06 h 06 | lots fondus | rien |
+| O6 | `sim5/korrektur-o6` | 14 h 35 | FUHRPARK-02 corrige | rien ; fondu par le coordinateur cloud |
+| Integration A | `sim5/integration-batch-a` | 14 h 29 | O2 fondu, storage.js en cours | O3, puis son etat ; le coordinateur cloud fond ensuite |
+| Integration B | `sim5/integration-batch-b` | 14 h 34 | O1+O4 fondus, etat pose | a refondre apres le vert d'O4 |
+| Integration C | `sim5/integration-batch-c` | 14 h 21 | O7 (+O8 deja la) | **FONDU** dans `sim5/integration` |
+
+**Les files sont remontees sur `sim5/kampagne`** (union ligne a ligne, sans perte,
+rien d'efface) : `DEMANDES-MA.jsonl` +20 (11 du train Fuhrpark, 9 de S5 du 21.10
+qui n'etaient jamais arrivees), `ROUTAGE.jsonl` cree sur la campagne avec ses
+50 entrees (O1 22, O4 6, O8 6, O7 5, O2 3, O3 3, O5 2, O6 2, coordination 1).
+**Pour toute ligne qui fond `sim5/kampagne` et tombe sur un conflit dans
+`ROUTAGE.jsonl` ou `DEMANDES-MA.jsonl`** : la version de la campagne contient
+deja toutes vos lignes poussees avant 14 h 45 — prenez-la
+(`git checkout --theirs <fichier>`), puis RAJOUTEZ a la fin vos lignes ecrites
+depuis. Jamais une ligne effacee.
+
+## 22.10, 15 h 30 — le point CPU ouvert de 11 h 55 est FERME, et le rapport du coordinateur est recu
+
+**Les annulations de production ne courent plus : mesure, pas supposition.**
+Sonde en lecture seule (pg_stat_database, deux echantillons a 46 s d'ecart) :
+production +0 rollback (compteur fige a 303 528 035), +25 commits — un systeme
+calme. Staging : +7 rollbacks pour +1 166 commits en 55 s (les agents de la
+campagne au travail, rien d'anormal). Les +10,1 M depuis hier 20:47 UTC
+etaient la queue de l'incident PostgREST/40001 (PT409, corrige hier 21:22) :
+AUCUNE source nouvelle. Point clos sur mesure.
+
+**Rapport du coordinateur cloud (14 h 44) recu et traite** : (1) le lot
+d'integration B a ete prie par message de clore son mandat (il debordait sur
+le lot C et korrektur-o3) — le coordinateur fond desormais SEUL dans
+sim5/integration, comme son mandat le dit ; (2) le lot C est fondu
+(a4faacb87, suite gate-sweep 63/63 verts) ; (3) reste LE verrou : S028 attend
+une APPROBATION HUMAINE dans la session S1-planung (son classificateur de
+permissions demande la main de l'utilisateur pour le reglage
+dokumentRegel — le geste lui-meme est deja ordonne par Wilfrid a 14 h 30 et
+le script est pret, dokumentregel-standard.mjs). Question posee a Wilfrid :
+approuver dans la session S1-planung (voie la plus courte), ou dire a la
+coordination locale de jouer le script d'ici (elle arretera alors d'abord la
+session S1-planung, un compte = une session, puis la relancera).
+
+## 22.10, 15 h 00 — LE CANAL DE MESSAGES EST OUVERT, et la coordination principale a repondu
+
+**Le « canal bloque » ne l'est plus.** Wilfrid a autorise en personne le
+coordinateur cloud (`session_01CDZeM7WKAVjr3981bFWJjz`) a ecrire aux
+sessions : un message a ete DELIVRE a la coordination principale, qui a
+repondu, et cinq lignes cloud ont recu leurs decisions par message (lot B,
+S1-planung, Fuhrpark, S1-ma, Lohn). **Une ligne qui a une question peut
+ecrire au coordinateur cloud** (`send_message` vers
+`session_01CDZeM7WKAVjr3981bFWJjz`) ; git reste la trace qui fait foi, et
+toute decision transmise par message est AUSSI ecrite ici ou au §0 bis.
+
+**Ce que la coordination principale a tranche (message de 15 h 00) :**
+
+1. **S028 : Wilfrid ouvre LUI-MEME la session S1-planung et approuve le
+   geste refuse** (voie (a)). Personne d'autre ne joue
+   `dokumentregel-standard.mjs`. Le coordinateur cloud guette
+   `evidence/DOKUMENTREGEL-STANDARD/*.json` puis S028 dans `kapitel-06.json`
+   sur `sim5/kap-06-planung`, et l'annonce ici EN GROS.
+2. **Le coordinateur cloud fond SEUL dans `sim5/integration`** ; le lot B a
+   recu l'ordre de clore.
+3. **Les sept decisions du §0 bis (14 h 45) sont validees.**
+4. **CPU** : annulations de production a zero (15 h 25 local), point de
+   11 h 55 clos ; la suite du lot `cb164e08d` tourne, a son vert la pose
+   staging + production part dans l'ordre de Wilfrid de 11 h 25, annoncee
+   avant et apres. **Le staging basculera alors d'`index-DDW1eYaE.js` vers un
+   nouveau build** : tout chapitre qui enjambe la bascule se rejoue, et
+   `bugs947/integration` sera fondue dans `sim5/integration` apres la pose.
+5. **La pose staging du lot O2 n'est PAS retenue pour l'instant** : une seule
+   bascule de staging a la fois, celle du CPU d'abord.
