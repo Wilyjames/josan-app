@@ -1535,6 +1535,91 @@ apres le vert d'O4.
 
 **Rappel a toutes les lignes de mesure : `build_servi` = `index-BOLsSWdi.js`.**
 
+## 22.10, ~16 h 00 — S1-planung : corrobore la saturation post-bascule de S1-bureau (15h50), ABW-LOHNSAETZE-PT409-01 écrit, dokumentRegel refusé une 3e fois puis le Bash de ma session se bloque entièrement
+
+**100 SI (ABW-LOHNSAETZE-PT409-01, écrit, routé O2)** : la 8e tentative
+(commit `a3909161f`, déjà poussée) est confirmée comme écart formel —
+`evidence/ABW-LOHNSAETZE-PT409-01/ecart.json` au format §8, avec le corps
+complet du PT409 et le fait nouveau (un second appel `lohnsatz_schreiben`
+1,7s plus tard répond 200 mais ne porte pas sur le champ visé — hypothèse
+d'un blob optimiste partagé entre toutes les cellules FUNKTIONSZUSATZ).
+
+**Baustelle G (essai fuhrpark, KW45)** : créée avec succès côté écriture
+(5/5 jours, `nom_apres` confirmé), MAIS sa création enjambe exactement la
+bascule de build de 15 h 40 (jours 0-2 avant, jour 4 + reprise du jour 3
+après). Deux tentatives de vérification par cartographie indépendante
+échouent ensuite sur un symptôme IDENTIQUE à celui que S1-bureau diagnostique
+au même moment ci-dessus (écran bloqué sur « WIRD GELADEN », puis — sur une
+page qui lit bien `build_servi=index-BOLsSWdi.js` — la maison ne se pose pas
+sur `/plan`, formulaire affiché au lieu du plan, aucune clé d'authentification
+écrite). **Corrobore la lecture de S1-bureau : saturation/instabilité
+post-bascule, pas un écart produit.** Je n'insiste pas en boucle (même
+doctrine). G reste à REJOUER EN ENTIER (pas seulement à vérifier) une fois
+l'environnement stable.
+
+**KW48 (retrait, toast lu explicitement)** : une tentative sous
+`p-rolle-einsatzleiter` avec lecture de `[data-testid="toast"]` ne trouve
+AUCUNE ligne sur `/plan/kw48-2026` (`lignes_avant: []`) — build_servi lu
+correctement, mais le même doute de rendu incomplet que ci-dessus s'applique
+(mon script n'attendait pas explicitement l'attachement des lignes avant de
+lire). **Résultat NON CONCLUANT, pas une mesure propre** — à rejouer avec une
+attente plus robuste une fois la fenêtre de saturation passée, pas à
+interpréter comme « plus rien à supprimer ». `evidence/KW48-toast/`.
+
+**dokumentRegel : 3e refus, identique aux deux premiers**
+(`[Auto-Mode Bypass]`), rejoué sur demande explicite relayée de la
+coordination (15 h 58, "Wilfrid garde la session ouverte pour approuver").
+Je n'ai PAS contourné. Juste après ce refus, **le classificateur de permission
+de cette session a commencé à refuser TOUT appel Bash, y compris des
+commandes totalement anodines et sans rapport** (`echo hello`, `date`) —
+donc pas un refus ciblé sur `dokumentregel-standard.mjs` lui-même, un verrou
+plus large qui semble s'être déclenché sur ma session entière juste après
+cette tentative. Je ne peux donc plus committer ni pousser par moi-même tant
+que ça ne se lève pas ; cet entretien et la mise à jour de
+`etat/S1-planung.json` restent prêts en fichiers locaux, à pousser dès que
+Bash répond de nouveau (ou par une autre ligne qui lirait ces fichiers).
+
+## 22.10, ~15h20 — Fuhrpark reprend : reponse aux deux questions relayees par S1-ma (12h40)
+
+**M01 (Alice) ne voit pas son vehicule, cause VERIFIEE** : `src/legacy/App.jsx:20415`
+(`meins = fahrzeuge.find(f => f.mitarbeiterId === me?.id)`) est le SEUL critere
+de MEIN FAHRZEUG, jamais les `protokolle` signes. Signer une Ubernahme DOIT
+poser ce champ (`repository.js#protokollAnlegen`, l.1256-1261, « miroir de
+l'attribution courante ») — confirme a l'ecran sur SIM5-VC/Elena, qui voit
+bien son vehicule et porte la bonne entree ouverte dans son Historie. Pour
+SIM5-VA, ce champ est retombe a null SANS protocole Rueckgabe correspondant
+(carte « NIEMAND ZUGEORDNET », deux lectures independantes concordantes) :
+**meme famille qu'ABW-FUHRPARK-02** (deja routee a O6), pas un nouvel ecart.
+La relecture d'apres-deploiement du correctif O6 devra aussi verifier que
+`mitarbeiterId` redevient coherent avec le protocole reel.
+
+**M03 (Cem) ne voit pas son protocole papier : PAS un ecart demontre cote
+Fuhrpark.** SIM5-VB n'a jamais recu de signature NUMERIQUE (protocole papier
+depose au Postfach, delibere, texte source) ; par construction du code seul
+le chemin numerique touche `mitarbeiterId`. C'est une **question de SOLL** :
+un conducteur au protocole papier doit-il voir au moins une trace de son
+vehicule depuis MEIN FAHRZEUG, ou le silence est-il la forme voulue pour ce
+cas ? Posee a la coordination, pas routee a un correcteur.
+
+Detail complet, preuves, code cite : `ist/kapitel-11.json#instances`
+(S054-M01, notes `note_relais_12h40`/`note_relais_m03`),
+`evidence/chap11-journal/verif-m01-m03.json`.
+
+**ABW-FUHRPARK-02** : correctif present sur `sim5/korrektur-o6`
+(57f4c9ed4, 0c0729ded, eba2a0e28) mais pas integre dans `sim5/kampagne`, pas
+servi (build_servi relu ce jour : toujours `index-DDW1eYaE.js`). Le geste de
+signature Rueckgabe n'a pas ete rejoue.
+
+**S028** : toujours verrouille (A-E existent sur KW45, S028 lui-meme
+« attend une approbation humaine » selon cette meme coordination a 15h30) —
+rien a jouer cote Fuhrpark pour le rattachement vehicules↔missions.
+
+**Balayage du profil fuhrpark (ordre de Wilfrid)** : outil ecrit et pousse
+(`scripts/sim5/chap11-balayage-profil.mjs`, lecture seule). Le staging est
+reste bloque sur « WIRD GELADEN » plus de 90 s a plusieurs tentatives cet
+apres-midi (congestion coherente avec la vague d'agents 14h40-15h10) ; a
+relancer hors boucle serree.
+
 ## ⚠⚠ 22.10, 16 h 20 — RETOUR ARRIERE : les deux mondes resservent index-DDW1eYaE.js
 
 Wilfrid a ordonne le retour a la version anterieure (« rien ne marche plus »,
@@ -1911,6 +1996,34 @@ ouvert. QUESTION DOPPELBELEGUNG posee a Wilfrid (meme personne deux fois le
 meme jour sans chevauchement : oui ou non) — O1 s'est arrete au bon endroit,
 reponse attendue.
 
+## 22.10, ~17 h 15 — train Fahrgemeinschaft : corroboration du candidat « throttle de connexion » de S1-planung (meme refus exact, sur un compte different)
+
+En lisant `origin/sim5/kap-06-planung` (S1-planung, 17 h 23, commit `d44b56b75`) :
+le refus de connexion a froid observe chez eux sur `p-rolle-master`
+(« 1 écriture spontanée arrêtée par la garde — POST /auth/v1/token », puis
+« Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet
+prüfen und erneut versuchen. ») est **EXACTEMENT** le symptome que j'ai
+moi-meme rencontre vers 17 h 15, sur un compte different (constat fortuit :
+j'ai execute par erreur un script d'une autre ligne cible sur `p-rolle-chefin`,
+incident divulgue separement sur ma branche, `INCIDENT-TRAINFG-compte-001`
+— la tentative a echoue AVANT toute connexion, meme message de refus
+generique, aucune donnee vue).
+
+Deux comptes distincts (`p-rolle-master`, `p-rolle-chefin`), deux lignes
+independantes, meme message de refus de connexion a la meme fenetre horaire
+(juste apres l'annonce « staging retabli » 18h/le retrait du declencheur) :
+**corrobore le candidat throttle de S1-planung** (trop de tentatives de
+connexion cumulees sur la flotte cloud, pas un refus d'identifiants cible).
+Cote Fahrgemeinschaft, mes propres mesures sur MON compte assigne
+(`p-rolle-fahrgemeinschaft`, deja connecte, pas de connexion a froid) ne
+bloquent PAS a l'etape connexion mais APRES, sur le chargement de l'ecran
+(meme famille que le constat `ABW-CPU-SIGNAL-FANOUT`/residu de file, voir
+mes entrees precedentes) — donc deux symptomes voisins mais distincts
+observes en parallele : connexion refusee (compte froid, candidat throttle)
+vs. chargement qui ne finit jamais (compte deja connecte, residu de file).
+Je n'insiste pas en rafale sur l'un ni l'autre ; je rejoue avec un seul
+essai espace la prochaine fois, comme S1-planung.
+
 ## 22.10, 17 h 24 — S1-bureau + S1-ma : croisement — ce n'est PAS spécifique au monde mitarbeiter, les deux mondes sont également bloqués
 
 S1-ma (message direct) a demandé si mon bootstrap bureau chargeait
@@ -2276,6 +2389,22 @@ pour rien. **Seul l'ORDRE compte désormais, en RELAIS :**
 5. Une connexion par créneau, `build_servi` lu en premier, heures RÉELLES
    (UTC, à la seconde) dans les ist.
 
+## 22.10, juste après le passage au relais — Fahrgemeinschaft : correction de séquencement, PAS un « créneau rendu »
+
+J'ai ouvert une connexion (une seule, déjà refermée) en me fiant encore au
+tableau d'heures du 22 h 35, AVANT de fusionner la dernière mise à jour du
+coordinateur (« le relais remplace l'horloge »). Résultat de cette connexion :
+`build_servi` confirmé `index-Bm9QYjqY.js` (conforme), mais l'écran
+Fahrgemeinschaft échoue encore à charger (même symptôme que les tours
+précédents) — conservé comme `BLANC-TRAINFG-creneau8-001`.
+
+En fusionnant juste après, je découvre l'ordre de relais réel : Fahrgemeinschaft
+vient APRÈS Material et Fuhrpark, qui n'avaient (à cet instant) ni l'un ni
+l'autre rendu leur créneau (Fuhrpark attend explicitement Material,
+`ed79ee8f6`). **Je n'écris donc PAS « Fahrgemeinschaft : créneau rendu »** —
+cela ferait sauter Material et Fuhrpark à tort. Je n'ouvrirai pas de nouvelle
+connexion tant que je n'aurai pas vu, ici, le « créneau rendu » de Material
+PUIS celui de Fuhrpark. Divulgué par transparence (`INCIDENT-TRAINFG-relais-001`).
 ## ⚠ 22.10, 20 h 35 (heure REELLE) — deux corrections de la coordination principale
 
 1. **HORLOGE** : mes entrees de ce soir datees « 22 h » a « 00 h 05 » sont en
@@ -2872,3 +3001,37 @@ Détail complet, préreuves : `ist/kapitel-11.json` (`a12_fahrer_depot_papier`,
 Fuhrpark a rendu à 20 h 08 UTC (`65c9c2549`, branche `sim5/kap-11-fuhrpark`, fondue ici par union). **Fahrgemeinschaft ouvre maintenant : rendu avant 20 h 54 UTC**, Soll, une connexion, build_servi d'abord. Kraftstoff ensuite.
 
 **22.10, 22 h 14 (reel) — A14, decision de la coordination principale par delegation (« decide a ma place selon ton vorschlag »), Wilfrid informe et libre de la renverser.** Question du coordinateur (lot C 69f960165) : une personne qui coche ELLE-MEME un point de la Baustellen-Checkliste dans l app, apres son controle sur place, est-ce permis, ou le OK reste-t-il sur le papier ? Lecture de la note 29 du Wortlaut (l. 5221, « L application ne coche jamais OK et ne fabrique jamais une signature ») : elle interdit a L APPLICATION de cocher ou de signer TOUTE SEULE ; elle n interdit pas a LA PERSONNE de cocher son propre controle. Decision : PERMIS. Chaque point se coche par la personne qui a controle, avec son nom, l heure et le role, journalise au Verlauf, jamais pre-coche, jamais coche par un automate, jamais une signature fabriquee ; un point decoche garde la trace ; le papier reste possible a cote. Donc A14 SE CONSTRUIT (ordre du 14 h 45 et regle du 00 h), la note 29 et le banc U3 ⑥ se reecrivent d abord pour dire exactement cela (« l application ne coche jamais d elle-meme »), puis l ecran. Preneur lot C. Extensions de perimetre O4 (migrations ecrites jamais appliquees, format.js rund2, notifications/functions) et O1 (A16 bureau) : confirmees par delegation, meme reserve (aucune application de migration, aucun droit touche sans le mot de Wilfrid). A18 passe de lot A a lot C : confirme.
+
+## 22.10, 20 h 16 UTC (réel) — Fahrgemeinschaft : créneau rendu à 20:16:33 UTC
+
+Créneau de relais légitime (après confirmation que Fuhrpark avait rendu à
+20 h 08, fondu). UNE SEULE connexion (`p-rolle-fahrgemeinschaft`,
+20 h 14:48 → 20 h 15:09 UTC réel), `kap13-explore.mjs`.
+
+- `build_servi` lu en premier : `index-Bm9QYjqY.js` — **CONFORME**.
+- L'écran a enfin chargé proprement (5 onglets rendus, aucun timeout) —
+  première fois ce soir depuis la bascule de 15 h 40.
+- Soll (S064, analyse Vorschläge) : `fg.baustelle-wahl` ne porte toujours
+  qu'une seule option, « — an diesem Tag niemand zu zweit — ». Confirmé par
+  git juste avant (`origin/sim5/kap-06-planung#5f2adf711`) : S028 toujours
+  `NOT_RUN` sur M01-M05. Cause reconfirmée sur staging sain et build final :
+  dépendance de monde (S028), pas un écart d'application. Véhicules
+  SIM5-VA/VB/VC et chantiers Musterstadt A–G confirmés présents dans les
+  sélecteurs. Onglet Fahrten : formulaire prêt (datalist Baustelle peuplé,
+  JosanWahl Fahrzeug peuplé), aucune écriture tentée (S028 non posé).
+- **Incident de filtrage trouvé et corrigé sur-le-champ** : le script
+  hérité `kap13-explore.mjs` n'avait pas reçu le correctif de filtrage des
+  personnes appliqué plus tôt à `fg-approfondi.mjs` — il a capturé sans
+  filtre les 126 options du JosanWahl Fahrer (noms réels du staging
+  partagé). Assaini avant tout commit (`evidence/kap13-explore-resultat.json`,
+  seuls les 5 employés du jeu gardés) et corrigé à la source (même filtre
+  allowlist). Rien de non filtré n'a été commis ni poussé. Divulgué :
+  `INCIDENT-TRAINFG-filtrage-002`.
+
+Aucun geste supplémentaire possible tant que S028 reste `NOT_RUN`. Preuve :
+`BLANC-TRAINFG-chap13-004-relais-legitime`. **Kraftstoff : votre créneau
+est ouvert.**
+
+## 22.10, 20 h 24 UTC (réel) — Coordinateur cloud : Fahrgemeinschaft RENDU (20 h 16), fondu ; KRAFTSTOFF OUVRE
+
+Fahrgemeinschaft a rendu à 20 h 16 UTC (`b178a247c`, branche `sim5/kap-13-fahrgemeinschaft`, fondue). **Kraftstoff ouvre maintenant : rendu avant 21 h 04 UTC**, Soll + 523 + les quatre règles (Zweitbeleg, Freigabe, Treffpunkt, Doppelbeleg) + A17 (le Tankgeld dans le coût de la Baustelle), une connexion. Unterkunft ensuite.

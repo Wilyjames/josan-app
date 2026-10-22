@@ -1,0 +1,267 @@
+{
+  "build_servi": "index-DDW1eYaE.js",
+  "pathname_initial": "/",
+  "attente_maison": {
+    "ok": true,
+    "haus": true,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/lage",
+    "versuche": 55
+  },
+  "texte_page": "?\nGuten Tag 👋\n🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nPLANUNG\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\nDatencenter\nKOMMUNIKATION\n1\n›\n▾\nMitteilungen\n1\nAbwesenheiten\nMEINE AUFGABEN\n›\n▾\nMeine Aufgaben\nUNTERKUNFT & FAHRTEN\n›\n▾\nUnterkunft\nFahrgemeinschaft\nFUHRPARK\n›\n▾\nFahrzeugliste\nAuto ↔ Mitarbeiter\nQUALITÄT\n›\n▾\nAbweichungen & Maßnahmen\nPROTOKOLL\n›\n▾\nDokumentation\nTEAM\n›\n▾\nMein Konto\nShowroom\n☑\nNach Nutzung ordnen\nnicht gemessen\n🌙\n100 %\n🔑\nStandard\n▾\nAbmelden\nLage\n🔎\n🌙\nDeutsch\n▾\n🔑\nSMART\n›\nLage\n☆\n🔗\nLink kopieren\nGuten Tag, p-rolle-fahrgemeinschaft@josan-test.invalid\n\nDein Assistent für die Fahrten\n\nKOMPASS\n\nDie Warteschlange wurde gelesen: für diese Rolle steht nichts offen.\n\nNICHT GEMESSEN\nEinweisung fehlt vor Schicht — nicht geme",
+  "pathname_apres_attente": "/lage",
+  "entrees_menu_desktop": [
+    {
+      "id": "lage",
+      "anker": "menue-eintrag-lage",
+      "texte": "Lage",
+      "titre_infobulle": "Lage"
+    },
+    {
+      "id": "assistent",
+      "anker": "menue-eintrag-assistent",
+      "texte": "Josan-Assistent",
+      "titre_infobulle": "Josan-Assistent"
+    },
+    {
+      "id": "monat",
+      "anker": "menue-eintrag-monat",
+      "texte": "Monat & Statistik",
+      "titre_infobulle": "Monat & Statistik"
+    },
+    {
+      "id": "plan",
+      "anker": "menue-eintrag-plan",
+      "texte": "Wochenplan",
+      "titre_infobulle": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen."
+    },
+    {
+      "id": "quartal",
+      "anker": "menue-eintrag-quartal",
+      "texte": "Wochen-Übersicht",
+      "titre_infobulle": "Wochen-Übersicht"
+    },
+    {
+      "id": "bilanz",
+      "anker": "menue-eintrag-bilanz",
+      "texte": "Wochenbilanz",
+      "titre_infobulle": "Wochenbilanz"
+    },
+    {
+      "id": "postfach",
+      "anker": "menue-eintrag-postfach",
+      "texte": "Baustellen-Postfach",
+      "titre_infobulle": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen."
+    },
+    {
+      "id": "datencenter",
+      "anker": "menue-eintrag-datencenter",
+      "texte": "Datencenter",
+      "titre_infobulle": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen."
+    },
+    {
+      "id": "msgs",
+      "anker": "menue-eintrag-msgs",
+      "texte": "Mitteilungen\n1",
+      "titre_infobulle": "Wartet auf eine Entscheidung"
+    },
+    {
+      "id": "abwesenheiten",
+      "anker": "menue-eintrag-abwesenheiten",
+      "texte": "Abwesenheiten",
+      "titre_infobulle": "Abwesenheiten"
+    },
+    {
+      "id": "todos",
+      "anker": "menue-eintrag-todos",
+      "texte": "Meine Aufgaben",
+      "titre_infobulle": "Meine Aufgaben"
+    },
+    {
+      "id": "unterkunft",
+      "anker": "menue-eintrag-unterkunft",
+      "texte": "Unterkunft",
+      "titre_infobulle": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen."
+    },
+    {
+      "id": "fahrgemeinschaft",
+      "anker": "menue-eintrag-fahrgemeinschaft",
+      "texte": "Fahrgemeinschaft",
+      "titre_infobulle": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen."
+    },
+    {
+      "id": "fzliste",
+      "anker": "menue-eintrag-fzliste",
+      "texte": "Fahrzeugliste",
+      "titre_infobulle": "Fahrzeugliste"
+    },
+    {
+      "id": "fzzuord",
+      "anker": "menue-eintrag-fzzuord",
+      "texte": "Auto ↔ Mitarbeiter",
+      "titre_infobulle": "Auto ↔ Mitarbeiter"
+    },
+    {
+      "id": "abweichungen",
+      "anker": "menue-eintrag-abweichungen",
+      "texte": "Abweichungen & Maßnahmen",
+      "titre_infobulle": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen."
+    },
+    {
+      "id": "dokumentation",
+      "anker": "menue-eintrag-dokumentation",
+      "texte": "Dokumentation",
+      "titre_infobulle": "Dokumentation"
+    },
+    {
+      "id": "konto",
+      "anker": "menue-eintrag-konto",
+      "texte": "Mein Konto",
+      "titre_infobulle": "Mein Konto"
+    },
+    {
+      "id": "showroom",
+      "anker": "menue-eintrag-showroom",
+      "texte": "Showroom",
+      "titre_infobulle": "Showroom"
+    },
+    {
+      "id": "lage",
+      "anker": "mobbar-lage",
+      "texte": "Lage",
+      "titre_infobulle": ""
+    },
+    {
+      "id": "assistent",
+      "anker": "mobbar-assistent",
+      "texte": "Josan-Assistent",
+      "titre_infobulle": ""
+    },
+    {
+      "id": "monat",
+      "anker": "mobbar-monat",
+      "texte": "Monat & Statistik",
+      "titre_infobulle": ""
+    }
+  ],
+  "entrees_menu_uniques": [
+    {
+      "id": "lage",
+      "anker": "menue-eintrag-lage",
+      "texte": "Lage",
+      "titre_infobulle": "Lage"
+    },
+    {
+      "id": "assistent",
+      "anker": "menue-eintrag-assistent",
+      "texte": "Josan-Assistent",
+      "titre_infobulle": "Josan-Assistent"
+    },
+    {
+      "id": "monat",
+      "anker": "menue-eintrag-monat",
+      "texte": "Monat & Statistik",
+      "titre_infobulle": "Monat & Statistik"
+    },
+    {
+      "id": "plan",
+      "anker": "menue-eintrag-plan",
+      "texte": "Wochenplan",
+      "titre_infobulle": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen."
+    },
+    {
+      "id": "quartal",
+      "anker": "menue-eintrag-quartal",
+      "texte": "Wochen-Übersicht",
+      "titre_infobulle": "Wochen-Übersicht"
+    },
+    {
+      "id": "bilanz",
+      "anker": "menue-eintrag-bilanz",
+      "texte": "Wochenbilanz",
+      "titre_infobulle": "Wochenbilanz"
+    },
+    {
+      "id": "postfach",
+      "anker": "menue-eintrag-postfach",
+      "texte": "Baustellen-Postfach",
+      "titre_infobulle": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen."
+    },
+    {
+      "id": "datencenter",
+      "anker": "menue-eintrag-datencenter",
+      "texte": "Datencenter",
+      "titre_infobulle": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen."
+    },
+    {
+      "id": "msgs",
+      "anker": "menue-eintrag-msgs",
+      "texte": "Mitteilungen\n1",
+      "titre_infobulle": "Wartet auf eine Entscheidung"
+    },
+    {
+      "id": "abwesenheiten",
+      "anker": "menue-eintrag-abwesenheiten",
+      "texte": "Abwesenheiten",
+      "titre_infobulle": "Abwesenheiten"
+    },
+    {
+      "id": "todos",
+      "anker": "menue-eintrag-todos",
+      "texte": "Meine Aufgaben",
+      "titre_infobulle": "Meine Aufgaben"
+    },
+    {
+      "id": "unterkunft",
+      "anker": "menue-eintrag-unterkunft",
+      "texte": "Unterkunft",
+      "titre_infobulle": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen."
+    },
+    {
+      "id": "fahrgemeinschaft",
+      "anker": "menue-eintrag-fahrgemeinschaft",
+      "texte": "Fahrgemeinschaft",
+      "titre_infobulle": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen."
+    },
+    {
+      "id": "fzliste",
+      "anker": "menue-eintrag-fzliste",
+      "texte": "Fahrzeugliste",
+      "titre_infobulle": "Fahrzeugliste"
+    },
+    {
+      "id": "fzzuord",
+      "anker": "menue-eintrag-fzzuord",
+      "texte": "Auto ↔ Mitarbeiter",
+      "titre_infobulle": "Auto ↔ Mitarbeiter"
+    },
+    {
+      "id": "abweichungen",
+      "anker": "menue-eintrag-abweichungen",
+      "texte": "Abweichungen & Maßnahmen",
+      "titre_infobulle": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen."
+    },
+    {
+      "id": "dokumentation",
+      "anker": "menue-eintrag-dokumentation",
+      "texte": "Dokumentation",
+      "titre_infobulle": "Dokumentation"
+    },
+    {
+      "id": "konto",
+      "anker": "menue-eintrag-konto",
+      "texte": "Mein Konto",
+      "titre_infobulle": "Mein Konto"
+    },
+    {
+      "id": "showroom",
+      "anker": "menue-eintrag-showroom",
+      "texte": "Showroom",
+      "titre_infobulle": "Showroom"
+    }
+  ],
+  "compte_entrees_dom_total": 22
+}
