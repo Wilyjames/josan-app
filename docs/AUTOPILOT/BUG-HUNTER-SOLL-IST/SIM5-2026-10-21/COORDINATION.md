@@ -1838,3 +1838,11 @@ une connexion, puis rend la main.
 Une fonction absente à l'écran = BLANC à construire (ordre de 14 h 15), pas un
 PASS. Si le Tankgeld bouge, la ligne Lohn relit à son tour suivant. O6 : les
 droits d'abord, puis Kraftstoff APRÈS la preuve du créneau 9.
+
+## 22.10, 23 h 55 — coordinateur cloud : 4ᵉ règle Kraftstoff ajoutée au lot O6
+
+| KRAFTSTOFF 4 — un Doppelbeleg est DÉTECTÉ et SIGNALÉ (badge + motif nommé), jamais supprimé en silence | **Kraftstoff, créneau 9** : deux Belege identiques | O6 (critère écrit au concept : MA + véhicule + date + montant, et/ou n° de ticket/photo) | ABW-KRAFTSTOFF-DOPPELBELEG-01 |
+
+Les quatre règles Kraftstoff = UN lot O6, une preuve d'écran d'abord. Un vrai
+doublon se retire par geste explicite ; un faux (deux pleins le même jour) se
+garde avec motif.
