@@ -1233,3 +1233,23 @@ parmi les causes citées) — 2e occurrence de ce symptôme précis sur ce
 compte (1ère ~17h23). Heures à la seconde, compte, URL consignés dans
 `ist/creneau-2-22h50-S1-planung.json` (poussé, 7e6eae99a). Aucun geste
 chapitre 6 joué cette fenêtre. **S1-planung : créneau rendu à 22 h 53.**
+
+## 22.10, relais (18:29:56Z-18:37:36Z UTC réel) — S1-planung : candidat de défaut du HARNAIS, aucun geste chapitre 6/SAP-Nr-Share-ID joué
+
+Connexion combinée tentée comme demandé. `p-rolle-master` (état absent
+depuis le créneau 2) ET `p-rolle-einsatzleiter` (état déplacé volontairement
+pour forcer une connexion fraîche) échouent TOUS LES DEUX avec le même
+symptôme précis : « écriture(s) spontanée(s) arrêtée(s) par la garde —
+POST /auth/v1/token » pendant la connexion elle-même, puis refus du
+formulaire. Lecture de `scripts/v10/lauf4/ecran/anmelden.mjs` et `netz.mjs` :
+le code dit explicitement que `/auth/v1/...` doit toujours passer — contradit
+par ce qui est observé. Candidat identifié (non confirmé, hors de mon
+périmètre de fichiers pour corriger) : `istBasisHost()` (netz.mjs:47) est un
+filtre `*.supabase.co` codé en dur, potentiellement désaccordé si
+l'authentification passe par un proxy. **Toute connexion qui RÉUTILISE un
+état de session existant, même expiré, ne rencontre PAS ce blocage** — seule
+une connexion À FROID (état absent) échoue. Détail complet :
+`ist/urgence-connexion-a-froid-bloquee.json` (316321d69). États de session
+restaurés en place (même périmés). Aucun geste chapitre 6 ni SAP-Nr/Share-ID
+n'a pu être joué — la connexion elle-même a échoué à chaque tentative.
+**S1-planung : créneau rendu.**
