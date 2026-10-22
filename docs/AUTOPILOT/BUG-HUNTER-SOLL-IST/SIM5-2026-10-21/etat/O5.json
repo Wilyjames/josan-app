@@ -6,9 +6,9 @@
   "intitule": "LN, factures, projets et chiffres",
   "modele_configure": "claude-opus-5",
   "branche": "sim5/korrektur-o5",
-  "base": "origin/sim5/kampagne = 574421cb8",
-  "ecrit_le": "2026-10-21T11:28:00+02:00",
-  "statut": "POSEE_EN_ATTENTE",
+  "base": "origin/sim5/kampagne, fusionnee le 22.10 au matin",
+  "ecrit_le": "2026-10-22T05:50:00+02:00",
+  "statut": "LOT_RENDU",
 
   "perimetre_fichiers": [
     "src/modules/ln/",
@@ -18,71 +18,63 @@
     "src/modules/notation/",
     "src/data/repositories/auditMappe.js"
   ],
-  "terrain_contrat": {
-    "chapitres": [17, 18, 19, 22, 24, 25],
-    "sujets": "preparation du LNW, correction de la bonne version, circulation et signatures, depot du scan, refus et correction, reaffectation de periode, facture rapprochee, Nachtrag du chantier C, ecarts qualite, notation, couts et rentabilite",
-    "lots_du_plan": [9, 10, 11]
-  },
-  "limites_metier_a_respecter_telles_quelles": [
-    "Une facture rapprochee, un export, une signature de jeu et un versement consigne ne prouvent PAS une execution externe reelle.",
-    "Le QM propose et controle ; il ne recoit pas le pouvoir general d'un autre metier.",
-    "La recette complementaire de C ne se compte qu'au point commercial approuve et applique, jamais deux fois avec la facture."
-  ],
 
   "lectures_faites": [
-    "CONSIGNES-SIM5.md en entier (point 0 : ordre du jour de Wilfrid ; point 9 : la boucle de correction en six etapes et ses interdits)",
-    "PERIMETRES-SIM5.md",
-    "RUN.md"
+    "CONSIGNES-SIM5.md en entier, dont le §0 bis du 22.10 au matin (decision 3 : un ecran ou une fonction manquants se construisent ; decision 6 : src/styles.js passe a O8), le §8, le §9 et ses interdits",
+    "PERIMETRES-SIM5.md, ma ligne 96 et le paragraphe styles.js de la ligne 103",
+    "ROUTAGE.jsonl d'origin/sim5/korrektur-o6 (mon lot), de korrektur-o4 et de korrektur-o7",
+    "git show origin/sim5/mesure-s5:.../ist/formes-X16.json (la mesure d'origine)",
+    "fix/ABW-X16-LANG-16.md et -18.md d'origin/sim5/korrektur-o4 (le fix de la dokumentation que le brief me donnait en modele)"
   ],
 
-  "se_poser": {
-    "TZ": "Europe/Berlin (conteneur en UTC : TZ pose dans chaque commande qui date)",
-    "T0_constate": "2026-10-21 11:21 CEST",
-    "checkout": "git checkout -B sim5/korrektur-o5 origin/sim5/kampagne — OK",
-    "npm_ci": "OK, code 0. xlsx 0.20.3 present : le blocage reseau cdn.sheetjs.com NE S'EST PAS produit dans ce conteneur, aucun fichier de test n'est ecarte pour cette cause.",
-    "arbre_propre_apres_les_essais": "git status vide : ni le test cible ni le banc gate-sweep n'ont modifie un fichier suivi"
+  "lot_recu": {
+    "entree": "ROUTAGE.jsonl d'origin/sim5/korrektur-o6, ligne \"vers\":\"O5\"",
+    "abw": "ABW-X16-LANG-18 / ABW-X16-LANG-22, part bilanz",
+    "chemin_mesure": "div.table-scroll.ts-karten>table.tbl.tbl-karten>thead>tr>th (« Mitarbeiter ») et >th.r (« Einsätze »)",
+    "mesure_origine": "origin/sim5/mesure-s5, ist/formes-X16.json, niveau BROWSER_STAGING, 375 px, six langues, depassements 184 px et 347 px, sort_de_l_ecran:false"
   },
 
-  "outillage_verifie": {
-    "test_cible": {
-      "commande": "npx vitest run src/modules/ln/__tests__/agenten-szenario-s16-rechnung-glocke.test.js --maxWorkers=1",
-      "resultat": "1 fichier, 8 tests, tous verts, 7,8 s",
-      "conclusion": "je sais lancer un test cible de mon perimetre"
-    },
-    "gate_sweep_une_porte": {
-      "en_tete_lu_avant_appel": true,
-      "ce_que_l_en_tete_dit": "moteur de mesure en LECTURE SEULE de la source ; aucune cible reseau, donc aucun risque de production ; --tor <porte> montre les onze verdicts du bloc BF puis le corps resolu ligne a ligne",
-      "commande": "node scripts/v10/gardes/gate-sweep.mjs --tor rechnungRepository.bestaetigen",
-      "resultat": "porte lue en src/modules/ln/rechnungRepository.js:137 [ln] SCHREIBT ; 10 gruen, 1 ohne (MISSING REASON, sans objet : le tor ne defait rien), 0 rot",
-      "conclusion": "je sais interroger le Gate Sweep sur une porte de mon perimetre"
-    },
-    "banc_gate_sweep": {
-      "commande": "npx vitest run src/__tests__/gate-sweep --maxWorkers=1",
-      "resultat": "3 fichiers, 55 tests, tous verts, 38 s",
-      "pourquoi": "c'est l'etape 5 de la boucle de correction ; mesure de depart, pour qu'aucun ancien vert ne se perde"
-    },
-    "portes_de_mon_perimetre_reperees": [
-      "auditMappeRepository (src/data/repositories/auditMappe.js)",
-      "lnRepository, lnManagementRepository, lnPostfachRepository, lnAnfrageRepository, lnDossierRepository, rechnungRepository, kanalRepository, klaerungRepository (src/modules/ln/)",
-      "projekteRepository, aktenRepository, qmFreigabeRepository (src/modules/projekte/)",
-      "statistikRepository, lohnkostenRepository, befundRepository, entscheidungRepository, wirtschaftRegelnRepository (src/modules/statistik/)",
-      "notationRepository (src/modules/notation/)"
-    ]
+  "verdict": {
+    "id": "ABW-X16-LANG-18/22 (part O5)",
+    "verdict": "HORS_PERIMETRE_ROUTE",
+    "ou_vit_l_ecran": "src/legacy/App.jsx:5755 rend <Bilanz/> ; le tableau est sa section 03, src/legacy/App.jsx:12394-12398 — a O1 seul",
+    "cause_reelle": "src/styles.js:5255 et :5333 (l'en-tete masque facon lecteur d'ecran sous 620 px) sans le complement de largeur que la maison a deja pose pour la paie en src/styles.js:8094-8096",
+    "rien_a_faire_dans_app_jsx": "le repli en cartes que le brief demandait d'appliquer est DEJA pose en entier : ts-karten sur le cadre, tbl-karten sur la table, data-lbl sur les quatre cellules du corps",
+    "sur_le_fond": "ce n'est pas un texte qui deborde a l'oeil : le thead est overflow:hidden et clippe deux fois (clip-path:inset(50%) et clip:rect(0 0 0 0)), et la mesure ecrit elle-meme sort_de_l_ecran:false. Les th releves gagnent position:sticky — ni absolute ni fixed — donc le filtre de la mesure les compte dans le flux, et sans largeur propre ils heritent de la boite de 1 px de leur thead. Mais ce n'est pas un releve a jeter : la maison a tranche le MEME fait en src/styles.js:8089-8093 et l'a ferme en rendant sa largeur naturelle a l'en-tete masque.",
+    "recommandation": "generaliser `.tbl.tbl-karten.lohn-tbl thead th{width:max-content;…}` a toute `.tbl.tbl-karten thead th` : une regle, la famille entiere fermee, y compris mes quatre tables (ProjekteBereich.jsx:939, StatistikBereich.jsx:1899, WirtschaftCockpit.jsx:418 et :708) qu'aucun instrument n'a encore visitees",
+    "a_verifier_par_le_poseur": "que width:max-content sur un th masque ne rouvre aucun axe de defilement sur .table-scroll.ts-karten ; cela se relit a l'ecran, pas au resolveur",
+    "preuves": [
+      "evidence/ABW-X16-LANG-18-22-O5/kaskade-thead-karten.mjs (rejouable : node <ce fichier>)",
+      "evidence/ABW-X16-LANG-18-22-O5/kaskade-375-1440.json",
+      "evidence/ABW-X16-LANG-18-22-O5/lecture.md",
+      "evidence/ABW-X16-LANG-18-22-O5/fix/vert-voisins.txt",
+      "fix/ABW-X16-LANG-18-22-O5.md"
+    ],
+    "niveau_preuve_de_ma_piece": "STATIC (resolveur de cascade de la maison, src/__tests__/_kaskade.js). La preuve d'ecran reste celle d'O6."
   },
 
-  "ce_que_je_n_ai_pas_fait_et_pourquoi": [
-    "Aucune relecture de code a la recherche de defauts, aucune liste de candidats statiques, aucun correctif d'avance : ordre de Wilfrid du 21.10 — « les Opus ne commencent le travail que quand il va falloir corriger ». Chercher un defaut avant que l'ecran en ait montre un remplirait la campagne de suspicions que personne n'a vues.",
-    "Aucun compte ouvert : la ligne O5 n'a pas de compte, elle ne mesure pas a l'ecran.",
-    "Aucun script de scripts/v10 lance hors du gate-sweep en lecture seule, et son en-tete lu avant l'appel."
-  ],
+  "autres_routages_vers_O5": {
+    "korrektur-o4": "aucun. Ses trois entrees propres (\"de\":\"O4\") vont toutes vers O1. La seule ligne \"vers\":\"O5\" de ce fichier est celle d'O6, heritee par fusion — le meme lot, pas un second.",
+    "korrektur-o7": "aucun. Ses quatre entrees propres (\"de\":\"O7\") vont toutes vers O1. Meme remarque pour la ligne d'O6.",
+    "korrektur-o1 / korrektur-o3 / korrektur": "pas de ROUTAGE.jsonl sur ces branches a cette heure."
+  },
+
+  "fichiers_source_touches": [],
+  "tests_ajoutes": [],
+  "pourquoi_aucun_rouge_committe": "la correction n'est pas la mienne. Un test rouge laisse sur ma branche serait un rouge que la coordination herite : l'interdit du §9 (« ne masque jamais un rouge ») vaut dans les deux sens — on n'en depose pas un qu'on ne peut pas fermer soi-meme. La reproduction est un script d'evidence rejouable.",
+
+  "rejeu": {
+    "voisins_du_domaine": "npx vitest run src/modules/statistik/__tests__/agenten-responsive-zahlen.test.jsx src/modules/projekte/__tests__ --maxWorkers=1 → 16 fichiers, 291 verts (evidence/ABW-X16-LANG-18-22-O5/fix/vert-voisins.txt)",
+    "gate_sweep": "aucune porte touchee, aucun fichier source modifie : rien a rejouer",
+    "pourquoi_ce_rejeu_malgre_zero_modification": "mesure de controle apres la fusion de sim5/kampagne dans ma branche, pour que mon verdict ne parte pas d'un arbre deja rouge. Le banc choisi est celui qui garde exactement la grammaire en cause (tbl-karten / ts-karten / data-lbl)."
+  },
 
   "bloque_par": [],
-  "ecarts_recus": 0,
-  "fix_ecrits": 0,
+  "ecarts_recus": 1,
+  "ecarts_corriges": 0,
+  "fix_ecrits": 1,
   "blancs_ouverts": 0,
-  "routages_emis": 0,
+  "routages_emis": 1,
 
-  "ce_qui_me_reveille": "un ecart CONFIRME, prouve a l'ecran (niveau BROWSER_STAGING) et contre-verifie, dont la cause tombe dans mon perimetre de fichiers. Les mesures le poussent dans RUN/ist/*.json sur origin/sim5/kampagne et sur sim5/mesure-s2..s5 ; S2 le contre-verifie dans RUN/ist/contre-*.json.",
-
-  "prochaine_action": "ATTENDRE. Au reveil, dans cet ordre : (1) git fetch origin puis rebase de sim5/korrektur-o5 sur origin/sim5/kampagne ; (2) lire RUN/ist/*.json et RUN/ist/contre-*.json, prendre les bloquants d'abord ; (3) pour chaque ecart de mon perimetre, la boucle du point 9 sans sauter d'etape — reproduire moi-meme sans chercher le raisonnement du decouvreur, trouver la cause, ECRIRE D'ABORD le test rouge (RUN/evidence/<abw>/fix/rouge.txt), corriger au plus petit, rejouer le test (vert.txt) + les tests voisins + le Gate Sweep des portes touchees, ecrire RUN/fix/<abw>.md ; (4) fermer dans le meme geste le blanc qui accompagne l'ecart, et nommer dans RUN/BLANCS.jsonl ce qui ne peut pas se fermer tout de suite ; (5) une cause hors perimetre part dans RUN/ROUTAGE.jsonl, elle ne se corrige pas sur place. Pousser sur sim5/korrektur-o5 uniquement."
+  "prochaine_action": "RIEN EN ATTENTE DE MOI. Mon unique lot est rendu et route. Au prochain ecart dont la cause tombe dans mes cinq modules ou dans src/data/repositories/auditMappe.js : git fetch origin, git merge --no-edit origin/sim5/kampagne, puis la boucle du §9 sans sauter d'etape. Pour CE lot, la balle est a la ligne qui tient src/styles.js (O8 depuis la decision 6 du 22.10 ; O1 si la coordination garde la feuille avec la coque) ; la relecture a l'ecran apres son geste revient a la ligne de mesure."
 }

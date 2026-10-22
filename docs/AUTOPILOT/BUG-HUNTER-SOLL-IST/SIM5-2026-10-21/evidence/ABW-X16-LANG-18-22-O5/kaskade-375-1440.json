@@ -1,0 +1,176 @@
+{
+ "ecart": "ABW-X16-LANG-18 / ABW-X16-LANG-22, part « vers O5 » du ROUTAGE d O6",
+ "chemin_mesure": "div.table-scroll.ts-karten>table.tbl.tbl-karten>thead>tr>th (« Mitarbeiter ») et >th.r (« Einsätze »)",
+ "ecran": "bilanz",
+ "rendu_par": "src/legacy/App.jsx:12394-12398 (composant Bilanz, section 03), hors du perimetre O5",
+ "niveau_preuve": "STATIC (resolveur de cascade de la maison, src/__tests__/_kaskade.js)",
+ "ce_que_ca_ne_prouve_pas": "le resolveur ne sait pas la largeur d un glyphe : il dit quelle regle gagne, pas si un texte tient. La preuve d ecran reste celle d O6 (evidence/s5-formes-base-brut.json).",
+ "releves": [
+  {
+   "nom": "bilanz · thead (l ancetre des deux th releves)",
+   "largeur_px": 375,
+   "gagnants": {
+    "position": {
+     "valeur": "absolute",
+     "par": ".tbl.tbl-karten thead"
+    },
+    "width": {
+     "valeur": "1px",
+     "par": ".tbl.tbl-karten thead"
+    },
+    "height": {
+     "valeur": "1px",
+     "par": ".tbl.tbl-karten thead"
+    },
+    "overflow-x": {
+     "valeur": "hidden",
+     "par": ".tbl.tbl-karten thead"
+    },
+    "overflow-y": {
+     "valeur": "hidden",
+     "par": ".tbl.tbl-karten thead"
+    },
+    "clip-path": {
+     "valeur": "inset(50%)",
+     "par": ".tbl.tbl-karten thead"
+    },
+    "clip": {
+     "valeur": "rect(0 0 0 0)",
+     "par": ".tbl.tbl-karten thead"
+    },
+    "white-space": {
+     "valeur": "nowrap",
+     "par": ".tbl.tbl-karten thead"
+    }
+   }
+  },
+  {
+   "nom": "bilanz · thead > tr",
+   "largeur_px": 375,
+   "gagnants": {
+    "width": {
+     "valeur": "100%",
+     "par": ".tbl.tbl-karten tr"
+    },
+    "display": {
+     "valeur": "block",
+     "par": ".tbl.tbl-karten tr"
+    }
+   }
+  },
+  {
+   "nom": "bilanz · thead > tr > th « Mitarbeiter »",
+   "largeur_px": 375,
+   "gagnants": {
+    "position": {
+     "valeur": "sticky",
+     "par": ".table-scroll thead th"
+    },
+    "white-space": {
+     "valeur": "nowrap",
+     "par": ".tbl th"
+    }
+   }
+  },
+  {
+   "nom": "bilanz · thead > tr > th.r « Einsätze »",
+   "largeur_px": 375,
+   "gagnants": {
+    "position": {
+     "valeur": "sticky",
+     "par": ".table-scroll thead th"
+    },
+    "white-space": {
+     "valeur": "nowrap",
+     "par": ".tbl th"
+    }
+   }
+  },
+  {
+   "nom": "PRECEDENT paie · tbl-karten.lohn-tbl thead > tr > th",
+   "largeur_px": 375,
+   "gagnants": {
+    "position": {
+     "valeur": "sticky",
+     "par": ".table-scroll thead th"
+    },
+    "width": {
+     "valeur": "max-content",
+     "par": ".tbl.tbl-karten.lohn-tbl thead th"
+    },
+    "overflow-x": {
+     "valeur": "visible",
+     "par": ".tbl.tbl-karten.lohn-tbl thead th"
+    },
+    "overflow-y": {
+     "valeur": "visible",
+     "par": ".tbl.tbl-karten.lohn-tbl thead th"
+    },
+    "white-space": {
+     "valeur": "nowrap",
+     "par": ".tbl.tbl-karten.lohn-tbl thead th"
+    },
+    "display": {
+     "valeur": "block",
+     "par": ".tbl.tbl-karten.lohn-tbl thead th"
+    },
+    "max-width": {
+     "valeur": "none",
+     "par": ".tbl.tbl-karten.lohn-tbl thead th"
+    }
+   }
+  },
+  {
+   "nom": "bilanz · thead (l ancetre des deux th releves)",
+   "largeur_px": 1440,
+   "gagnants": {}
+  },
+  {
+   "nom": "bilanz · thead > tr",
+   "largeur_px": 1440,
+   "gagnants": {}
+  },
+  {
+   "nom": "bilanz · thead > tr > th « Mitarbeiter »",
+   "largeur_px": 1440,
+   "gagnants": {
+    "position": {
+     "valeur": "sticky",
+     "par": ".table-scroll thead th"
+    },
+    "white-space": {
+     "valeur": "nowrap",
+     "par": ".tbl th"
+    }
+   }
+  },
+  {
+   "nom": "bilanz · thead > tr > th.r « Einsätze »",
+   "largeur_px": 1440,
+   "gagnants": {
+    "position": {
+     "valeur": "sticky",
+     "par": ".table-scroll thead th"
+    },
+    "white-space": {
+     "valeur": "nowrap",
+     "par": ".tbl th"
+    }
+   }
+  },
+  {
+   "nom": "PRECEDENT paie · tbl-karten.lohn-tbl thead > tr > th",
+   "largeur_px": 1440,
+   "gagnants": {
+    "position": {
+     "valeur": "sticky",
+     "par": ".table-scroll thead th"
+    },
+    "white-space": {
+     "valeur": "nowrap",
+     "par": ".tbl th"
+    }
+   }
+  }
+ ]
+}
