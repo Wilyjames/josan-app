@@ -7,7 +7,7 @@
   "comptes": ["p-rolle-material@josan-test.invalid"],
   "chapitres_assignes": [14],
   "modele": "claude-sonnet-5 (confirmé par la session)",
-  "maj_le": "2026-10-22T19:50:00Z",
+  "maj_le": "2026-10-22T21:52:00Z",
   "creneau_6_rendu_19h17_19h35_utc_reel": {
     "ouverture": "19h17:54 UTC réel (après « LN+Statistik : créneau rendu à 18h55 », vérifié sur sim5/kampagne 59a1a0f5c avant d'ouvrir).",
     "build_servi": "index-Bm9QYjqY.js — CONFORME, lu en premier, aux DEUX tentatives.",
@@ -24,6 +24,16 @@
     "CLAUSE_525_CONFIRME_BLANC": "Capture de TOUS les boutons visibles sur la carte Artikel (QR-Verfolgung, MAT-DUR-01) : exactement [\"Ausgeben / Zurücknehmen\", \"🖨 Einzeletikett\"] — AUCUNE action de location/mise en location. Concorde avec le grep de code fait avant connexion (zéro anchor miete/vermiet/leihen/ausleih). Clause 525 confirmée comme fonctionnalité INEXISTANTE à l'écran, cohérent avec son texte même (« D'ABORD LE CONCEPT, POUSSÉ », stade concept seul, docs/KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md). BLANC écrit : BLANCS.jsonl#BLANC-MATERIAL-CLAUSE-525-LOCATION-01.",
     "preuves": "evidence/chap14-creneau6/RESULTATS-2026-10-22T19-46-08-912Z.json, carte-artikel-actions.png, apres-m02.png.",
     "rendu": "Créneau rendu avec succès complet (Soll + 525 obtenus), largement dans les 40 minutes."
+  },
+  "creneau_7_21h49_apres_LN_Statistik_M03_M04_PASS": {
+    "quoi": "Après « LN+Statistik : créneau rendu à 21h45 », Material ouvert à 21h49:46 UTC réel. Mandat du coordinateur : rejouer le Soll du chapitre 14 sur le build servi, reconfirmer 525 (déjà BLANC). Scripts chap14-creneau-suivant-m03.mjs et -m04.mjs (adaptations ciblées de chap14-creneau6-23h30.mjs) exécutés coup sur coup.",
+    "build_servi": "index-Bm9QYjqY.js — CONFORME aux deux tentatives.",
+    "M03_PASS": "Cem Muster / Musterstadt B / 1 unité MAT-DUR-01 : Verfügbar 3→2, delta=1, CONFORME. Aucun refus.",
+    "M04_PASS": "Daria Muster / Musterstadt B / 1 unité MAT-DUR-01 : Verfügbar 2→1, delta=1, CONFORME. Aucun refus.",
+    "clause_525": "Reconfirmée BLANC (mêmes deux boutons, aucune action de location) lors du passage M03 — cohérent avec le créneau précédent.",
+    "consequence": "S069 désormais couvert PASS pour M01 (vague 1), M02/M03/M04 (ce tour et le précédent) — seul M05 (Elena, Musterstadt C) reste à rejouer pour une couverture complète des 5 instances de la fixture. MAT-DUR-01 Verfügbar=1 à l'instant de l'arrêt (Gesamt 10, Draußen 9).",
+    "ARRET_SUR_ORDRE_22h27_approx": "Message direct du coordinateur reçu ~21h51 UTC : la coordination principale pose le staging dans les 5 minutes, fermer immédiatement. Dernier geste (M04) terminé et navigateur fermé à 21h50:59 UTC, AVANT ce message — confirmé ps aux (zéro processus Chromium) à 21h51:43 UTC. M05 NON TENTÉ (pas de 3e écriture lancée après l'ordre).",
+    "preuves": "evidence/chap14-creneau6/ (RESULTATS-2026-10-22T21-49-57*.json pour M03, RESULTATS-2026-10-22T21-50-59*.json pour M04 — même dossier que le créneau précédent, scripts dérivés ponctuels)."
   },
   "staging_pret_creneau_6_23h30": {
     "quoi": "COORDINATION.md 22h30 : STAGING PRÊT (130000/234500/000500 posées, build index-Bm9QYjqY.js). Message direct du coordinateur (22h10, confirmé par COORDINATION.md 22h35) : créneau #6 = 23h30-23h40 Berlin, UNE SEULE connexion, en tête « Soll + 525 ». Règle du tour : ouvrir au début du créneau, fermer avant la fin, pousser l'ist, écrire « Material : créneau rendu à HH h MM » dans COORDINATION.md ; une 503/429/requête pendante → BLOCKED_ENV avec preuve, rendre le créneau sans insister.",
@@ -144,10 +154,10 @@
   },
   "bloque": [
     {
-      "quoi": "Rejeu propre et isolé de M03/M04/M05 (S069) sur Baustellen B/C réelles — M02 déjà RÉSOLU (créneau 6 repris, 19h46 UTC : PASS, delta=1 conforme, famille de candidat tranchée comme environnement-causé, pas un écart).",
-      "pourquoi": "M02 isolé a confirmé que le mécanisme fonctionne correctement (voir creneau_6_REPRIS_19h46_apres_staging_sain_restart) ; M03-M05 restent à rejouer pour une couverture complète du S069 fixture, mais ne sont plus un candidat d'écart ouvert.",
+      "quoi": "Rejeu propre et isolé de M05 (Elena Beispiel, Musterstadt C) — M02/M03/M04 déjà RÉSOLUS PASS (créneaux 6 et 7, 19h46 et 21h49 UTC : tous delta=1 conformes).",
+      "pourquoi": "M02/M03/M04 isolés ont tous confirmé que le mécanisme fonctionne correctement ; seul M05 reste pour une couverture complète des 5 instances S069 de la fixture. Le candidat d'écart original (M02-M05 non concluant, vague 2) est définitivement tranché environnement-causé.",
       "statut": "NOT_RUN (couverture, pas un candidat d'écart)",
-      "action": "Rejouer M03 (Cem, B), M04 (Daria, B), M05 (Elena, C) un par un, au prochain tour de relais qui me revient."
+      "action": "Rejouer M05 (Elena Beispiel, Musterstadt C - évolution de commande, 1 unité MAT-DUR-01) au prochain tour de relais."
     },
     {
       "quoi": "Baustellen D, E, F, G (puis H-N) pour les semis demandés par la mission.",
