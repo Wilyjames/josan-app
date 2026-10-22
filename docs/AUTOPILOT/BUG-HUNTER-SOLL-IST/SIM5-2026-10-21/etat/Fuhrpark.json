@@ -5,7 +5,7 @@
   "modele": "claude-sonnet-5",
   "branche": "sim5/kap-11-fuhrpark",
   "comptes": ["p-rolle-fuhrpark"],
-  "maj_le": "2026-10-22T15:35:00+02:00",
+  "maj_le": "2026-10-22T16:50:00+02:00",
   "reprise": "Session reprenant une passe de la nuit coupée par la limite de dépense AVANT tout rendu : le travail à l'écran (chap11-explore/outils/s052..s057.mjs, journaux evidence/chap11-journal/*) existait déjà dans le worktree mais rien n'avait été poussé, ni ist/kapitel-11.json ni etat/Fuhrpark.json écrits. Repris depuis zéro sur ces journaux : fusionné origin/sim5/kampagne (3 commits neufs, fusion propre), relu CONSIGNES-SIM5.md en entier + COORDINATION.md (dernière entrée : onze agents ce matin, Fuhrpark = un des six Sonnet 5 de mesure) + PLAN-DE-JEU.json/ATTENDUS-PAR-INSTANCE.json filtrés sur p-rolle-fuhrpark (13 instances jouables : S052, S053-M01..M05, S054-M01..M05, S055, S057 ; S056-M01..M05 hors périmètre dès le premier geste salarié).",
   "reprise_22-10-apres-midi": "Nouvelle reprise (~13h-15h20) : checkout + npm ci + fusion origin/sim5/kampagne (conflits sur BLANCS.jsonl/COORDINATION.md résolus par union ligne à ligne, poussé b8faeb3d4). Mission reçue : (1) vérifier de mon côté les deux questions relayées par S1-ma à 12h40 (M01 ne voit pas son véhicule, M03 pas son protocole papier) ; (2) ne pas rejouer le geste de signature Rückgabe (perte silencieuse) tant que le correctif O6 n'est pas servi ; (3) guetter S028 pour jouer l'affectation véhicules↔missions du chapitre 11 et vérifier les nouvelles Baustellen D-G/H-N ; (4) balayer tous les écrans du profil fuhrpark.",
   "fait": [
@@ -72,6 +72,14 @@
     {
       "quoi": "Message reçu du coordinateur cloud SIM5 (session_01CDZeM7WKAVjr3981bFWJjz) traité : ABW-FUHRPARK-03 écrit dans kapitel-11.json#ecarts (deux instances M01/numérique et M03/papier, deux causes distinctes dans le même mécanisme MEIN FAHRZEUG), routé à O6 dans ROUTAGE.jsonl. Pas de question à renvoyer.",
       "preuve": "ist/kapitel-11.json#ecarts (ABW-FUHRPARK-03) ; ROUTAGE.jsonl."
+    },
+    {
+      "quoi": "TRAVAIL IMMÉDIAT reçu du coordinateur (message 2, ~15h50) : écrire ABW-FUHRPARK-03 (déjà fait, cf. ci-dessus) + balayage complet création+relecture du profil fuhrpark sur le nouveau build, écrans Fahrzeuge/Protokolle/Schaden/Versicherung/Kfz-Kosten/Termine-TÜV/Tankkarten, SIM5-VA/VB/VC, S057 et « S056 côté Fuhrpark ». Démarré par S056 côté Fuhrpark (scripts/sim5/chap11-s056-fuhrpark-panne.mjs, mécanisme isolé via le bouton + Ereignis du Fuhrpark-Manager, PAS le vrai S056 salarié) : PREMIER essai pendant la fenêtre CPU (build_servi=index-BOLsSWdi.js, ~15h50-15h52) — bouton + Ereignis introuvable, splash WIRD GELADEN >90s. Noté BLANC-Fuhrpark-06 (fenêtre CPU 15h40-16h20, conformément à COORDINATION.md entrée 16h20 : « un timeout/refus vu dans cette fenêtre est un blanc, pas un écart »), PAS promu en écart.",
+      "preuve": "BLANCS.jsonl (BLANC-Fuhrpark-06) ; evidence/chap11-journal/s056-fuhrpark-panne.json (premier essai)."
+    },
+    {
+      "quoi": "RETOUR ARRIÈRE 16h20 (COORDINATION.md, message coordinateur) : relu, fusionné origin/sim5/kampagne (3 conflits BLANCS.jsonl/COORDINATION.md/ROUTAGE.jsonl résolus par union, poussé 48b422221). build_servi reconfirmé index-DDW1eYaE.js (f7c4044bd) par lecture directe. MAIS deux essais PROPRES et INDÉPENDANTS du même script, hors fenêtre CPU (16h37-16h39 puis 16h43-16h45, build_servi index-DDW1eYaE.js confirmé les deux fois), reproduisent EXACTEMENT le même symptôme (splash WIRD GELADEN persistant, bouton + Ereignis introuvable) que le premier essai pendant la fenêtre CPU. Ceci n'est PAS couvert par le blanc nommé « fenêtre CPU » (hors de cette fenêtre, build confirmé correct) : diagnostic approfondi lancé (_diag-fzereignis-stuck.mjs, console+réseau+attente 180s) pour trancher congestion persistante (cohérente avec la vague d'agents documentée ce jour) vs écart réel de navigation/chargement sur /fzereignis — résultat à noter à la prochaine mise à jour.",
+      "preuve": "evidence/chap11-journal/s056-fuhrpark-panne.json (2e et 3e essais) ; scripts/sim5/_diag-fzereignis-stuck.mjs (diagnostic non-mesure)."
     }
   ],
   "non_joue_cette_passe": [

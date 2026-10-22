@@ -3,8 +3,20 @@
     {
       "etape": "build_servi",
       "ok": true,
-      "detail": "index-BOLsSWdi.js",
-      "t": "2026-10-22T14:34:34.979Z"
+      "detail": "index-DDW1eYaE.js",
+      "t": "2026-10-22T14:43:23.267Z"
+    },
+    {
+      "etape": "etat-avant-creer",
+      "ok": true,
+      "detail": "JOSAN\nCOCKPIT\nWIRD GELADEN\n⚠ STAGING · TEST",
+      "t": "2026-10-22T14:45:27.017Z"
+    },
+    {
+      "etape": "bouton-ereignis-trouve",
+      "ok": false,
+      "detail": "count=0",
+      "t": "2026-10-22T14:45:27.026Z"
     }
   ]
 }
