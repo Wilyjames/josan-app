@@ -4,11 +4,11 @@
   "chapitre": 17,
   "chapitre_title": "Le LN de A est préparé et signé dans l’application",
   "ligne": "TRAIN-LN",
-  "mesure_le": "2026-10-22T06:46:00+02:00",
+  "mesure_le": "2026-10-22T07:11:00+02:00",
   "build_servi": "index-DDW1eYaE.js",
   "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
   "divergence_comptage_contrat": "Aucune : PLAN-DE-JEU.json donne exactement 5 instance(s) pour le chapitre 17, conforme au brief du train.",
-  "resume": "0 PASS, 0 FAILED, 3 BLOCKED_ENV, 2 DELEGUE_MA sur 5 instances. Le blocage d'hier (secret absent) n'existe plus : l'essai de fumee du 22.10 a ouvert les trois comptes du train (voir etat/TRAIN-LN.json). Le VRAI blocage, confirme a l'ecran sous p-rolle-lnb (/ln -> LNW-Vorbereitung) : la feuille « Baustelle » (JosanWahl, ouverte et lue -- pas un <select> natif, jamais selectOption) offre 16 options au 22.10 vers 06h40, TOUTES VT2609-B01..B07 (le jeu VT2609/BUGS-947 deja en place), AUCUNE liee a KUNDE-MUSTER. S084 (et ses suites S085/S086) dependent de S009 (KUNDE-MUSTER retrouve en LNW-Vorbereitung -- voir S009.P01, meme constat), S027/S028 (chapitre 6, chantier A) et S080/S081 -- aucun de ces prealables n'existe : aucune branche origin/sim5/kap-06-planung n'est poussee au 22.10 ~04h-06h40 (verifie par git branch -r), donc les chantiers A/B/C n'ont pas encore ete semes. BLOCKED_ENV nomme, pas un echec. Les 2 instances a geste salarie restent DELEGUE_MA (deja dans DEMANDES-MA.jsonl de cette branche depuis hier, inchangees).",
+  "resume": "0 PASS, 0 FAILED, 3 BLOCKED_ENV, 2 DELEGUE_MA sur 5 instances. Le blocage d'hier (secret absent) n'existe plus : l'essai de fumee du 22.10 a ouvert les trois comptes du train (voir etat/TRAIN-LN.json). Le VRAI blocage, confirme a l'ecran sous p-rolle-lnb (/ln -> LNW-Vorbereitung) : la feuille « Baustelle » (JosanWahl, ouverte et lue -- pas un <select> natif, jamais selectOption) offre 16 options, TOUTES VT2609-B01..B07 (le jeu VT2609/BUGS-947 deja en place), AUCUNE liee a KUNDE-MUSTER. MIS A JOUR 22.10 ~07h11 (reprise apres coupure) : relu A L'IDENTIQUE apres que le chapitre 6 ait cree les chantiers A/B/C sous KUNDE-MUSTER (commit c65d9ded6, ~06h55, branche origin/sim5/kap-06-planung desormais poussee) -- la cause n'est donc plus l'absence des chantiers, mais l'absence de personnel planifie dessus (S027 PARTIEL, 0 Schichten des la creation ; S028 NOT_RUN) et le fait qu'ils sont sur KW48, pas la KW45 figee par la decision de coordination du 22.10 07h30. S084 (et ses suites S085/S086) dependent toujours de S009/S027/S028/S080/S081, dont aucun n'est encore satisfait au sens requis (Baustelle AVEC Schichten). BLOCKED_ENV nomme, pas un echec. Les 2 instances a geste salarie restent DELEGUE_MA (deja dans DEMANDES-MA.jsonl de cette branche depuis hier, inchangees).",
   "instances": [
     {
       "id": "S084",
@@ -22,9 +22,9 @@
       "ist": {},
       "blanc": {
         "id": "BLANC-LN-CHAP17-01",
-        "cause": "Confirme a l'ecran le 22.10 sous p-rolle-lnb : /ln -> onglet LNW-Vorbereitung -> feuille « Baustelle » (JosanWahl, ouverte par clic + lue, role=option) ne porte AUCUNE Baustelle liee a KUNDE-MUSTER (16 options, toutes VT2609-B01..B07). Dependances S009/S027/S028/S080/S081 non satisfaites : chapitre 6 (chantiers A/B/C) pas joue -- aucune branche origin/sim5/kap-06-planung au 22.10.",
-        "evidence": ["evidence/S009-P01-lnb/lnw-vorbereitung.png", "evidence/S009-P01-lnb/releve-2026-10-22T04-40-41-842Z.json"],
-        "ferme_quand": "Des que le chapitre 6 cree les chantiers A/B/C sous KUNDE-MUSTER (S027-S031) et qu'une Baustelle liee apparait dans cette meme feuille, rejouer S084-S086 sous p-rolle-lnb."
+        "cause": "Confirme a l'ecran le 22.10, RELU A L'IDENTIQUE a ~07h11 (reprise) sous p-rolle-lnb : /ln -> onglet LNW-Vorbereitung -> feuille « Baustelle » (JosanWahl, ouverte par clic + lue, role=option) ne porte AUCUNE Baustelle liee a KUNDE-MUSTER (16 options, toutes VT2609-B01..B07) -- MEME apres que le chapitre 6 ait cree les chantiers A/B/C (commit c65d9ded6, branche origin/sim5/kap-06-planung desormais poussee). Dependances S009/S027/S028/S080/S081 non satisfaites au sens requis : les chantiers existent mais SANS personnel planifie (S027 PARTIEL 0 Schichten, S028 NOT_RUN) et sur KW48, pas la KW45 figee le 22.10 07h30.",
+        "evidence": ["evidence/S009-P01-lnb/lnw-vorbereitung.png", "evidence/S009-P01-lnb/releve-2026-10-22T04-40-41-842Z.json", "evidence/S009-P01-lnb/releve-2026-10-22T05-08-18-258Z.json"],
+        "ferme_quand": "Des que des Schichten sont planifies sur au moins un chantier KUNDE-MUSTER pour la KW45 et qu'une Baustelle liee apparait dans cette meme feuille, rejouer S084-S086 sous p-rolle-lnb."
       }
     },
     {

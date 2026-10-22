@@ -4,11 +4,11 @@
   "chapitre": 18,
   "chapitre_title": "B utilise le papier et C demande une correction",
   "ligne": "TRAIN-LN",
-  "mesure_le": "2026-10-22T06:46:00+02:00",
+  "mesure_le": "2026-10-22T07:11:00+02:00",
   "build_servi": "index-DDW1eYaE.js",
   "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
   "divergence_comptage_contrat": "Aucune : PLAN-DE-JEU.json donne exactement 13 instance(s) pour le chapitre 18, conforme au brief du train.",
-  "resume": "0 PASS, 0 FAILED, 7 BLOCKED_ENV, 6 DELEGUE_MA sur 13 instances. Le blocage d'hier (secret absent) n'existe plus (essai de fumee 22.10, 3/3 comptes ouverts). S090/S092/S093 dependent toutes de S089 (depose du scan B, DELEGUE_MA a S1) et/ou de S084 (chapitre 17, lui-meme bloque par l'absence des chantiers A/B/C -- voir kapitel-17.json). S093 precise meme dans son texte source un prealable explicite : « LN des étapes 84–92 dans différents états, dont retour papier et reprise motivée » -- aucun n'existe encore. BLOCKED_ENV nomme pour les 7 instances COMMUN/PAR_MA restantes, pas un echec. Les 6 instances a geste salarie restent DELEGUE_MA (deja dans DEMANDES-MA.jsonl, inchangees).",
+  "resume": "0 PASS, 0 FAILED, 7 BLOCKED_ENV, 6 DELEGUE_MA sur 13 instances. Le blocage d'hier (secret absent) n'existe plus (essai de fumee 22.10, 3/3 comptes ouverts). S090/S092/S093 dependent toutes de S089 (depose du scan B, DELEGUE_MA a S1) et/ou de S084 (chapitre 17). MIS A JOUR 22.10 ~07h11 (reprise) : le chapitre 6 a depuis cree les chantiers A/B/C (commit c65d9ded6), mais sans personnel planifie (S027 PARTIEL, S028 NOT_RUN) et sur KW48 plutot que la KW45 figee le 22.10 07h30 -- S084 reste donc lui-meme bloque (relu a l'identique, voir kapitel-17.json), et S090/S092 avec lui. S093 precise meme dans son texte source un prealable explicite : « LN des étapes 84–92 dans différents états, dont retour papier et reprise motivée » -- aucun n'existe encore. BLOCKED_ENV nomme pour les 7 instances COMMUN/PAR_MA restantes, pas un echec. Les 6 instances a geste salarie restent DELEGUE_MA (deja dans DEMANDES-MA.jsonl, inchangees).",
   "instances": [
     {
       "id": "S089-M01", "chapitre": 18, "scope": "PAR_MA", "subject": "M01", "status": "DELEGUE_MA",
@@ -38,7 +38,7 @@
     {
       "id": "S090-M01", "chapitre": 18, "scope": "PAR_MA", "subject": "COMMUN", "status": "BLOCKED_ENV",
       "required_assertion_ids": ["S090.P01", "S090.P02", "S090.P03", "S090.P04", "S090.P05", "S090.N01", "S090.N02", "S090.N03"], "titre": "Le manager refuse puis reçoit une correction", "expected_actor_mode": "ALLOW", "ist": {},
-      "blanc": { "id": "BLANC-LN-CHAP18-01", "cause": "Depend de S089 (depose du scan signe de B, DELEGUE_MA a S1 -- pas encore joue) ET, en amont, des chantiers A/B/C (chapitre 6 pas joue, voir kapitel-17.json BLANC-LN-CHAP17-01).", "ferme_quand": "Des que S089 (toutes variantes M01-M05) est joue et que le chapitre 6 a cree les chantiers." }
+      "blanc": { "id": "BLANC-LN-CHAP18-01", "cause": "MIS A JOUR 22.10 ~07h11 : depend de S089 (depose du scan signe de B, DELEGUE_MA a S1 -- pas encore joue) ET, en amont, des chantiers A/B/C AVEC personnel planifie -- le chapitre 6 les a crees (commit c65d9ded6) mais sans Schichten (S027 PARTIEL) et sur KW48, pas la KW45 figee le 22.10 07h30 ; voir kapitel-17.json BLANC-LN-CHAP17-01 (relu a l'identique).", "ferme_quand": "Des que S089 (toutes variantes M01-M05) est joue et que des Schichten sont planifies sur un chantier KUNDE-MUSTER pour la KW45." }
     },
     {
       "id": "S090-M02", "chapitre": 18, "scope": "PAR_MA", "subject": "COMMUN", "status": "BLOCKED_ENV",
@@ -68,7 +68,7 @@
     {
       "id": "S092", "chapitre": 18, "scope": "COMMUN", "subject": "COMMUN", "status": "BLOCKED_ENV",
       "required_assertion_ids": ["S092.P01", "S092.P02", "S092.P03", "S092.P04", "S092.N01", "S092.N02", "S092.N03"], "titre": "Nous affectons un document à sa vraie période", "expected_actor_mode": "ALLOW", "ist": {},
-      "blanc": { "id": "BLANC-LN-CHAP18-02", "cause": "Depend de S027 (chapitre 6, chantier A -- pas joue), S084 (chapitre 17, meme cause) et S089 (DELEGUE_MA a S1, pas encore joue) -- confirme via PLAN-DE-JEU.json#dependances.", "ferme_quand": "Des que S027, S084 et S089 sont joues." }
+      "blanc": { "id": "BLANC-LN-CHAP18-02", "cause": "MIS A JOUR 22.10 ~07h11 : depend de S027 (chapitre 6, chantier A -- cree mais PARTIEL, 0 Schichten), S084 (chapitre 17, meme cause, relu a l'identique) et S089 (DELEGUE_MA a S1, pas encore joue) -- confirme via PLAN-DE-JEU.json#dependances.", "ferme_quand": "Des que S027 porte des Schichten sur la KW45, que S084 est jouable et que S089 est joue." }
     },
     {
       "id": "S093", "chapitre": 18, "scope": "COMMUN", "subject": "COMMUN", "status": "BLOCKED_ENV",

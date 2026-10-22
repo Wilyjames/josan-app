@@ -4,52 +4,61 @@
   "modele": "claude-sonnet-5",
   "branche": "sim5/kap-ln",
   "comptes_a_moi": ["p-rolle-projektmanager", "p-rolle-statistiker", "p-rolle-lnb"],
-  "maj_le": "2026-10-22T06:50:00+02:00",
-  "statut_global": "ESSAI DE FUMEE REUSSI (3/3) -- chapitre 5 joue reellement (2 PASS, 2 PARTIEL), S009.P01 complete (BLOCKED_ENV, cause reelle nommee), chapitres 17/18/19 BLOCKED_ENV avec preuve d'ecran reelle (plus le blanc 'secret absent' d'hier, qui n'existait plus des le premier geste de ce matin).",
-  "essai_de_fumee": "JOUE PAR LA PORTE, 3/3 REUSSI le 22.10 vers 05h36 CET (node RUN/scripts/sim5/fumee.mjs --konten projektmanager,statistiker,lnb) -- aucune verification du secret par moi-meme, la porte l'a lu elle-meme comme demande. La cause du blocage d'hier (secret absent) ne s'est PAS reproduite : soit le coffre a ete recree entre-temps par une autre fenetre, soit la cause d'hier etait specifique a cette ancienne session. Rapport : evidence/fumee/RESULTATS-2026-10-22T03-36-38-403Z.json.",
+  "maj_le": "2026-10-22T07:20:00+02:00",
+  "statut_global": "REPRISE APRES COUPURE (passe lancee ~07h, coupee ~07h15 par la limite de depense de l'organisation, avant tout rendu). Travail non commite de cette passe coupee INVENTORIE, VERIFIE et CONSERVE (rien refait) : relecture S009.P01 reconfirmee a l'identique, et S025 rejoue avec une fonction choisie par mesure au libelle visible (BLANC-LN-S025-01 resolu cote mesure). git fetch effectue deux fois (debut et fin de passe) : origin/sim5/kap-06-planung existe desormais et porte le chapitre 6 (chantiers A/B/C crees, commit c65d9ded6), mais SUR KW48 et SANS personnel planifie -- pas encore sur la KW45 figee par la decision de coordination du 22.10 07h30. S023.P02 reste donc PASSE (chantiers KW45 'pas encore la', comme prevu par la consigne), chapitres 17/18/19 et S026.P02 restent BLOCKED_ENV, mais pour une cause plus etroite et reverifiee (personnel/fait-terrain absent, plus chapitre 6 absent). ist/kapitel-02.json, 05.json, 17.json, 18.json, 19.json et BLANCS.jsonl mis a jour en consequence (phrases perimees corrigees, pas seulement les statuts).",
+  "essai_de_fumee": "JOUE PAR LA PORTE, 3/3 REUSSI le 22.10 vers 05h36 CET (node RUN/scripts/sim5/fumee.mjs --konten projektmanager,statistiker,lnb) -- aucune verification du secret par moi-meme. Non rejoue cette passe (pas de nouveau signe de blocage, pas de geste necessitant une ouverture de compte neuve au-dela de la reprise des deux mesures deja en cours). Rapport : evidence/fumee/RESULTATS-2026-10-22T03-36-38-403Z.json.",
   "chapitres": {
     "5": {
       "statut": "2 PASS (S023, S024), 2 PARTIEL (S025, S026)",
       "fichier": "ist/kapitel-05.json",
-      "resume": "SIM-A/SIM-B/SIM-C crees sous KUNDE-MUSTER (budgets 24000/21000/35000), tarifs par projet persistes (150/100 selon M01-M05, conformes a la fixture). Machbarkeit atteinte sur SIM-C mais testee SANS fonction choisie (ancre manquante sur ce champ JosanWahl, blanc nomme BLANC-LN-S025-01). S026.P02 BLOCKED_ENV, renvoye explicitement aux etapes 96/97 (chapitre 19), elles-memes bloquees."
+      "resume": "SIM-A/SIM-B/SIM-C crees sous KUNDE-MUSTER (budgets 24000/21000/35000), tarifs par projet persistes. S025 rejoue le 22.10 ~07h11 (reprise) AVEC une fonction choisie (150 SA, par mesure au libelle visible, BLANC-LN-S025-01 resolu cote mesure, script scripts/sim5/chap5-s025-fonction-par-libelle.mjs) : Machbarkeit repond pourtant toujours « Kein Ergebnis », cause desormais plus etroite et non disambiguee (Wochenplan ou Stammdaten de SIM-C, nouveau BLANC-LN-S025-02). S026.P02 toujours BLOCKED_ENV, renvoye aux etapes 96/97 (chapitre 19), elles-memes BLOCKED_ENV."
     },
     "17": {
       "statut": "BLOCKED_ENV (3/5 : S084-S086) + DELEGUE_MA (2/5 : S087, S088, inchange)",
       "fichier": "ist/kapitel-17.json",
-      "resume": "Confirme A L'ECRAN sous p-rolle-lnb (pas suppose) : LNW-Vorbereitung n'offre aucune Baustelle KUNDE-MUSTER (16 options, toutes VT2609-B0x). Chapitre 6 pas joue (aucune branche origin/sim5/kap-06-planung)."
+      "resume": "LNW-Vorbereitung relue a l'identique le 22.10 ~07h11 (reprise), APRES la creation des chantiers A/B/C par le chapitre 6 : toujours aucune Baustelle KUNDE-MUSTER (16 options, toutes VT2609-B0x). Cause reconfirmee plus etroite : chantiers crees SANS personnel planifie (S027 PARTIEL, S028 NOT_RUN), sur KW48 et non la KW45 figee le 22.10 07h30."
     },
     "18": {
       "statut": "BLOCKED_ENV (7/13 : S090-M01..M05, S092, S093) + DELEGUE_MA (6/13 : S089-M01..M05, S091, inchange)",
       "fichier": "ist/kapitel-18.json",
-      "resume": "Meme cause racine que le chapitre 17, plus la dependance a S089 (DELEGUE_MA). S093 verifie non suppose : ses preconditions textuelles (02-SOLL-144-ETAPES.json) exigent des LN des etapes 84-92 'dans differents etats' -- aucun ne peut encore exister."
+      "resume": "Meme cause racine reconfirmee que le chapitre 17 (chantiers sans personnel planifie sur la KW45), plus la dependance a S089 (DELEGUE_MA)."
     },
     "19": {
       "statut": "BLOCKED_ENV (4/4 : S094-S097)",
       "fichier": "ist/kapitel-19.json",
-      "resume": "S094 nomme explicitement des factures A/B/C dans ses preconditions. S096/S097 sont LES etapes que S026.P02 (chapitre 5) cite comme verification differee -- confirme ici."
+      "resume": "S094 exige des factures A/B/C reelles, S096/S097 un Nachtrag reel sur C -- aucun des deux n'existe, meme apres la creation des chantiers par le chapitre 6 (pas de fait terrain encore joue dessus)."
     }
   },
   "autres_instances_jouees": {
     "S009.P01": {
       "chapitre": 2,
-      "fichier": "ist/kapitel-02.json (mis a jour, pas remplace -- seul le champ S009.ist.S009.P01 et le statut de l'instance ont change)",
-      "resume": "Volet Stammdaten (S1, 21.10) reste PASS, inchange. Volet LN-Management complete le 22.10 sous p-rolle-lnb par ce train : LNW-Vorbereitung ouverte correctement (JosanWahl, clic + lecture des button[role=option], jamais selectOption), 16 options relevees apres attente patiente, aucune liee a KUNDE-MUSTER. S009.P01 passe de 'partiel/null' a 'false, cause environnementale nommee' -- l'instance S009 passe de NOT_RUN a BLOCKED_ENV."
+      "fichier": "ist/kapitel-02.json (mis a jour, pas remplace -- seul le champ S009.ist.S009.P01 et le blanc associe ont change)",
+      "resume": "Relu une seconde fois le 22.10 ~07h11 (reprise), APRES que le chapitre 6 ait cree les chantiers A/B/C : meme releve a l'identique (16 options VT2609-B0x, toujours aucune KUNDE-MUSTER). Reste BLOCKED_ENV, cause reconfirmee plus etroite : chantiers crees sans personnel planifie, sur KW48 et non la KW45."
+    }
+  },
+  "autres_instances_non_jouees_cette_passe": {
+    "S023.P02": {
+      "chapitre": 5,
+      "statut": "PASSE (skip), comme prevu par la consigne de cette passe",
+      "resume": "git fetch effectue deux fois (debut ~07h, fin ~07h20) : origin/sim5/kap-06-planung existe et porte le chapitre 6, mais les chantiers A/B/C y sont sur KW48, PAS la KW45 figee le 22.10 07h30 -- au sens de la consigne reçue (« sur la KW45 ... s'ils n'y sont pas encore, passe »), ils n'y sont pas encore. Rattachement de Baustelle a rejouer a la prochaine passe si S1-planung a repose les chantiers sur la KW45 d'ici la."
     }
   },
   "observation_machine_importante": {
     "titre": "Lecture /projekte perimee sous charge (22.10 ~04h00-04h20) -- voir note detaillee dans ist/kapitel-05.json#note_machine_22_10",
-    "resume_court": "Une ecriture reussie (PATCH /rest/v1/app_state, 200) n'etait pas visible a la relecture meme apres un rechargement COMPLET, parfois >20-30s, sous un volume d'ecritures concurrentes tres eleve (270 PATCH comptes en une passe, bien plus que ce que mon propre script emettait). RIEN n'a ete perdu (tout reapparait a une lecture suffisamment patiente), mais deux tentatives naives de creation ont produit des doublons SIM-A(x3)/SIM-B(x2)/SIM-C(x2), NETTOYES par le geste normal de suppression (mot LOESCHEN + motif) -- un seul exemplaire garde de chacun. A signaler a la coordination : possible meme famille que l'incident CPU Supabase deja documente ailleurs, ou second symptome independant -- a trancher par qui a la vue d'ensemble."
+    "resume_court": "Deja signale a la passe precedente (06h50), inchange cette passe : une ecriture reussie pouvait rester invisible a la relecture sous forte charge concurrente. Rien de nouveau observe de ce type cette passe (reprise courte, deux mesures seulement)."
   },
   "blancs_nommes": [
-    "BLANC-LN-S023-P02 : rattachement de Baustelle non exercable (aucune Baustelle KUNDE-MUSTER).",
+    "BLANC-LN-S023-P02 : rattachement de Baustelle non exercable (chantiers KUNDE-MUSTER existent desormais mais sur KW48, pas la KW45).",
     "BLANC-LN-S023-N02 : droits de planning non exerces (rien a rattacher).",
     "BLANC-LN-S024-N02 : non exerce, aucune vue de cout salarie combine consultee.",
-    "BLANC-LN-S025-01 : ancre data-anker absente sur le champ Fonction (JosanWahl) du formulaire Machbarkeit -- empeche un essai complet via waehlen().",
+    "BLANC-LN-S025-01 : RESOLU cote mesure (choix de fonction par libelle visible, sans ancre) le 22.10 ~07h11 ; reste ouvert cote code (ancre data-anker toujours absente, transmis a O5).",
+    "BLANC-LN-S025-02 (nouveau, 22.10 ~07h11) : Machbarkeit reste « Kein Ergebnis » meme fonction choisie (150 SA) et Anzahl rempli -- cause non disambiguee (Wochenplan ou Stammdaten de SIM-C).",
     "BLANC-LN-S026-01 : S026.P02 depend de S096/S097 (chapitre 19), eux-memes bloques.",
-    "BLANC-LN-CHAP17-01/02/03, BLANC-LN-CHAP18-01/02/03, BLANC-LN-CHAP19-01/02 : chantiers A/B/C absents (chapitre 6 pas joue), chacun date et source."
+    "BLANC-LN-S009-01 (mis a jour 22.10 ~07h11) : LNW-Vorbereitung sous lnb toujours sans Baustelle KUNDE-MUSTER, cause reconfirmee plus etroite (personnel/KW45 absent, plus chantiers absents).",
+    "BLANC-LN-CHAP17-01/02/03, BLANC-LN-CHAP18-01/02/03, BLANC-LN-CHAP19-01/02 : causes mises a jour en consequence (meme lignee, chantiers existent desormais sans personnel planifie / hors KW45)."
   ],
   "ecarts_poses": [],
   "demandes_ma_ecrites": ["inchangees depuis le 21.10 : S087, S088, S089-M01..M05, S091"],
-  "commit_pousse": "A FAIRE JUSTE APRES CE FICHIER -- voir prochaine_action_exacte",
-  "prochaine_action_exacte": "1) Chapitre 6 (chantiers A/B/C sous KUNDE-MUSTER) doit etre joue par la ligne qui le porte (S1-planung, branche sim5/kap-06-planung, absente au 22.10) avant que les chapitres 17/18/19 et S023.P02/S026.P02 puissent avancer. 2) Rejouer S025 avec une fonction choisie des qu'une ancre data-anker est posee sur le champ Fonction de MachbarkeitPanel.jsx (ou qu'un contournement nomme est autorise par la coordination). 3) Des que le chapitre 6 est pousse : git fetch + merge, puis rejouer dans l'ordre S023.P02 (rattachement Baustelle), S009.P01 (LNW-Vorbereitung sous lnb), puis les chapitres 17 (S084-086), 18 (S090, S092, S093) et 19 (S094-097) en entier. 4) Signaler a la coordination l'observation machine (lecture /projekte perimee sous charge) pour arbitrage avec l'incident CPU deja connu."
+  "commit_pousse": "FAIT a la fin de cette passe (voir git log de la branche sim5/kap-ln) -- commite et pousse apres chaque geste utile, comme demande.",
+  "prochaine_action_exacte": "1) Des que S1-planung repose les chantiers A/B/C sur la KW45 (et idealement y ajoute du personnel planifie, S028) : git fetch + merge origin/sim5/kap-06-planung (ou origin/sim5/kampagne si deja fondu), puis rejouer dans l'ordre S023.P02 (rattachement Baustelle), S009.P01 (LNW-Vorbereitung sous lnb), puis les chapitres 17 (S084-086), 18 (S090, S092, S093) et 19 (S094-097) en entier. 2) S025.P02/N01 (BLANC-LN-S025-02) : rejouer des qu'un Wochenplan existe pour SIM-C, en isolant si possible Wochenplan vs Stammdaten comme cause reelle du « Kein Ergebnis » persistant. 3) BLANC-LN-S025-01 (ancre data-anker MachbarkeitPanel.jsx:139-148) reste a poser par O5 cote code, meme si la mesure n'en depend plus (contournement par libelle visible, reutilisable : scripts/sim5/chap5-s025-fonction-par-libelle.mjs). 4) Signaler a la coordination, si pas deja fait : l'observation machine (lecture /projekte perimee sous charge) pour arbitrage avec l'incident CPU deja connu."
 }
