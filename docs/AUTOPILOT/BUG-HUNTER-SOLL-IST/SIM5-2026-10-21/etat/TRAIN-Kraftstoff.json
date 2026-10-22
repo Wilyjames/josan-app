@@ -1,15 +1,20 @@
 {
   "train": "Kraftstoff",
-  "role": "mesure le chapitre 15 (vague 1), compte prete : kraftstoff",
+  "role": "mesure le chapitre 15 (vague 2, reprise du 22.10 matin), compte prete : kraftstoff",
   "modele": "claude-sonnet-5",
   "branche": "sim5/kap-15-kraftstoff",
   "comptes_a_moi": ["p-rolle-kraftstoff"],
-  "maj_le": "2026-10-21T23:15:00+02:00",
-  "statut_global": "BLOQUE APRES LE LOT 0 -- connexion reussie, chapitre non jouable faute d'objet de jeu (S073 pas encore joue par S1)",
-  "essai_de_fumee": "REUSSI : p-rolle-kraftstoff ouvert, maison posee, 4 ecriture(s) spontanee(s) au chargement (normal), 0 ecriture non attendue. evidence/fumee-p-rolle-kraftstoff/en-tete.png, evidence/fumee/RESULTATS-2026-10-21T20-59-41-235Z.json.",
+  "maj_le": "2026-10-22T07:06:00+02:00",
+  "statut_global": "BLOQUE APRES REJEU COMPLET DE LA PASSE -- chapitre toujours non jouable faute d'objet de jeu (S073 pas encore joue par S1-ma a cette heure), rien a corriger cote Kraftstoff",
+  "fusions_du_debut_de_passe": [
+    "git fetch origin",
+    "git merge --no-edit origin/sim5/kampagne (deja fondue a 06:59, puis la tete de 07:03 avec les decisions de 07h30 fondue a nouveau)",
+    "git merge --no-edit origin/sim5/kap-06-planung (deja a jour, c65d9ded6)"
+  ],
+  "essai_de_fumee": "REUSSI (heritte de la passe d'hier, non rejoue a l'identique ce matin faute de necessite) : p-rolle-kraftstoff ouvert, maison posee, 4 ecriture(s) spontanee(s) au chargement (normal), 0 ecriture non attendue. evidence/fumee-p-rolle-kraftstoff/en-tete.png, evidence/fumee/RESULTATS-2026-10-21T20-59-41-235Z.json. La reconnexion de ce matin pour _kap15-preuve.mjs a elle-meme reussi sans incident (pas de refus, pas de bandeau .jg-err).",
   "chapitres": {
     "15": {
-      "statut": "DELEGUE_MA (5/25 : S073-M01..M05) + BLOCKED_ENV (20/25 : S074-S077, dependance sur S073)",
+      "statut": "DELEGUE_MA (5/25 : S073-M01..M05) + BLOCKED_ENV (20/25 : S074-S077, dependance sur S073) -- inchange dans le fond, REJOUE et reconfirme ce matin",
       "fichier": "ist/kapitel-15.json"
     }
   },
@@ -18,14 +23,20 @@
     "S075-M01/M03/M05 (volet mitarbeiter, annonce par avance pour la reprise)"
   ],
   "preuve_blocage": {
-    "methode": "BROWSER_STAGING reel, p-rolle-kraftstoff, /fuel (ancre kraftstoff.leitstand)",
-    "constat": "ANFRAGEN — FREIGABE (9 offen) ; recherche textuelle des 5 identites du jeu (Muster, Alice, Benoit, Cem, Daria, Elena, Beispiel) dans tout le texte de l'ecran : 0 occurrence. Les 9 demandes ouvertes appartiennent a des fiches reelles du staging (~120 fiches reelles cote de la fixture), jamais capturees ni nommees dans ce depot (regle RUN §7).",
-    "build_servi": "index-DDW1eYaE.js (clause 555, f7c4044bd)",
+    "methode": "BROWSER_STAGING reel, p-rolle-kraftstoff, /fuel (ancre kraftstoff.leitstand), node RUN/scripts/sim5/_kap15-preuve.mjs, rejoue ce matin",
+    "constat": "ANFRAGEN — FREIGABE (0 offen) au 22.10 07:05:26 (contre 9 offen hier 23h : la file a ete videe entre-temps par un geste hors de ce train) ; recherche textuelle des 5 identites du jeu (Muster, Alice, Benoit, Cem, Daria, Elena, Beispiel) dans tout le texte de l'ecran : 0 occurrence, la encore. Croise avec origin/sim5/kap-ma (ist/demandes-ma.json) : dernier commit a 06:27:30, AVANT la creation des chantiers A/B/C (06:55:43) -- S1-ma n'avait a cette heure que classe S073-M01/M03/M05 'PRET_A_JOUER', rien de joue.",
+    "build_servi": "index-DDW1eYaE.js (clause 555, f7c4044bd) -- identique a hier soir, pas de bascule enjambee sur ce lot",
     "fichiers": [
       "evidence/S074-S077-bloque/rapport.json",
       "evidence/S074-S077-bloque/ks-ansicht-onglets.png"
     ]
   },
-  "prochaine_action_exacte": "1) S1 joue S073-M01..M05 sous p-sim5-m01..m05 (voir DEMANDES-MA.jsonl pour le detail : km/consommation/prix des missions A/B/C portees par M01/M03/M05 ; M02/M04 sans montant chiffrable distinct). 2) Des que la demande reapparait au Leitstand Kraftstoff (recherche 'Muster' ou 'Beispiel'), rejouer ce train : node RUN/scripts/sim5/_kap15-preuve.mjs pour confirmer, puis jouer S074 (Annehmen/Ablehnen sur chaque proposition A/B/C, comparee a fuel_baseline), S075 (verser la consigne -- ATTENTION : porte aussi un geste mitarbeiter de depot du justificatif, delegue a S1 separement), S076 (reprendre le Tankbeleg, relire Belege & Konten), S077 (affecter le cout au chantier via Zuordnung). 3) Remplacer entierement ist/kapitel-15.json (actuellement 100% DELEGUE_MA/BLOCKED_ENV, 0 preuve d'ecran sur S074-S077) par le resultat reel, assertion par assertion (P01..P05, N01..N02 selon l'etape), capture a l'appui, jamais de valeur recopiee depuis l'attendu. 4) Commit + push apres le chapitre, sur sim5/kap-15-kraftstoff.",
-  "note": "DEMANDES-MA.jsonl porte 6 entrees de ce train (S073-M01..M05 + l'annonce S075 mitarbeiter). La connexion elle-meme n'est PAS bloquee sur ce poste (contrairement au train LN le meme soir) : le secret de campagne est disponible ici. Le blocage de ce chapitre est un blocage d'ORDRE DE JEU (dependance inter-chapitre), pas un blocage d'environnement technique."
+  "verification_fin_de_passe": {
+    "quand": "2026-10-22T07:08:00+02:00 environ",
+    "geste": "git fetch origin, relecture de origin/sim5/kap-ma et origin/sim5/kap-06-planung",
+    "constat": "Aucun nouveau commit sur les deux branches depuis la mesure d'ecran ci-dessus (kap-ma toujours a 2c33b2381/06:27, kap-06-planung toujours a c65d9ded6/06:55) : rien a rejouer avant de clore cette passe.",
+    "ram_note": "RAM libre tombee a 359 948 Ko (< 700 Mo) apres le lot navigateur de ce matin : pas de second contexte navigateur ouvert pour cette seule verification, le fetch git suffit a confirmer qu'aucune dependance n'a bouge."
+  },
+  "prochaine_action_exacte": "1) S1-ma joue S073-M01..M05 sous p-sim5-m01..m05 (voir DEMANDES-MA.jsonl pour le detail : km/consommation/prix des missions A/B/C portees par M01/M03/M05 ; M02/M04 sans montant chiffrable distinct) -- dependance desormais prete cote chantiers (A/B/C existent, meme si leur semaine est en cours de report KW48->KW45 par S1-planung ; ce report ne concerne pas directement S073). 2) Des que la demande reapparait au Leitstand Kraftstoff (recherche 'Muster' ou 'Beispiel'), rejouer ce train : node RUN/scripts/sim5/_kap15-preuve.mjs pour confirmer, puis jouer S074 (Annehmen/Ablehnen sur chaque proposition A/B/C, comparee a fuel_baseline), S075 (verser la consigne -- ATTENTION : porte aussi un geste mitarbeiter de depot du justificatif, delegue a S1 separement), S076 (reprendre le Tankbeleg, relire Belege & Konten), S077 (affecter le cout au chantier via Zuordnung). 3) Remplacer entierement ist/kapitel-15.json (actuellement 100% DELEGUE_MA/BLOCKED_ENV, 0 preuve d'ecran sur S074-S077) par le resultat reel, assertion par assertion (P01..P05, N01..N02 selon l'etape), capture a l'appui, jamais de valeur recopiee depuis l'attendu. 4) Commit + push apres le chapitre, sur sim5/kap-15-kraftstoff.",
+  "note": "DEMANDES-MA.jsonl porte toujours les 6 entrees de ce train (S073-M01..M05 + l'annonce S075 mitarbeiter), relues ce matin, inchangees. La connexion elle-meme n'est PAS bloquee sur ce poste. Le blocage de ce chapitre reste un blocage d'ORDRE DE JEU (dependance inter-chapitre sur S073, jouee par une autre ligne), pas un blocage d'environnement technique : rien a corriger cote Kraftstoff, aucun ecart pose."
 }

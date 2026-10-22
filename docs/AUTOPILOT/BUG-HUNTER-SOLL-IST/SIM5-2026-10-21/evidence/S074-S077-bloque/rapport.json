@@ -1,5 +1,5 @@
 {
-  "quand": "2026-10-21T21:08:03.833Z",
+  "quand": "2026-10-22T05:05:26.986Z",
   "compte": "p-rolle-kraftstoff",
   "ecran": "/fuel (Leitstand, ancre kraftstoff.leitstand)",
   "build_servi": "index-DDW1eYaE.js",
@@ -7,7 +7,7 @@
     "ok": true,
     "grund": "écran /fuel"
   },
-  "ligne_compteur_anfragen": "ANFRAGEN — FREIGABE (9 offen)",
+  "ligne_compteur_anfragen": "ANFRAGEN — FREIGABE (0 offen)",
   "recherche_noms_jeu": [
     "Muster",
     "Alice",
