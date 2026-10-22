@@ -3,7 +3,7 @@
  "titre": "la coque",
  "modele": "claude-opus-5",
  "branche": "sim5/korrektur-o1",
- "maj_le": "2026-10-22, geste G pousse (Austritt / mois clos)",
+ "maj_le": "2026-10-22, 18 h 05 — chantier Doppelbelegung MESURE, question posee, aucun code ecrit",
  "etat": "LOT X04 RENDU, POUSSE EN CINQ GESTES. L'ecart X04 prouve a l'ecran (ABW-X04-LOHNMONAT-LO-SETZEN) est corrige A LA CAUSE, et pas seulement au bouton que la mesure a clique : la cloture CENTRALE du mois entre dans la coque par l'autorite DEJA unique de la maison (ersterGesperrterMonat, src/lib/bugs947/monatsgarde.js), avec le mot du Wochenplan et le bouton qui le dit avant le clic. Le recensement demande par la coordination (10 h 40, « pas ce seul bouton ») est fait sur tout App.jsx : neuf chemins de la meme famille, CINQ fermes (le plus prouve, le plus large, le plus grave, le mieux justifie, et les trois qui visent une AUTRE semaine), QUATRE restent nommes avec leur ligne et leur recette, QUATRE sont routes hors perimetre. src/lib n'est pas touche. Rien n'est deploye, rien n'est relu a l'ecran : les deux appartiennent a d'autres.",
  "base": {
   "fondu": [
@@ -301,5 +301,21 @@
    "8709153bd": "X04 geste F — les deux portes de l'assistant recoivent leur mois, et la retractation LagerAbgleich",
    "ce13a125e": "X04 geste G — un depart s'enregistre toujours, mais il ne vide plus les cases d'un mois clos (le SOLL_TO_DECIDE du §0 bis point 6 est tranche et code)"
   }
+ },
+ "chantier_doppelbelegung_22_10": {
+  "d_ou_il_vient": "Message du coordinateur cloud (session_01CDZeM7WKAVjr3981bFWJjz), regle produit de Wilfrid du 22.10 17 h 35, marquee « a confirmer » par la coordination elle-meme. Ordre impose : MESURER d'abord, et S'ARRETER si le code ou l'ecran racontent un autre decoupage.",
+  "etat": "ARRETE AU POINT 2 DE L'ORDRE. Le constat est ecrit (fix/REGLE-DOPPELBELEGUNG.md), la question est posee (COORDINATION.md, « QUESTION A WILFRID — Doppelbelegung »). AUCUNE LIGNE DE CODE.",
+  "pourquoi_l_arret": "La regle relayee est PLUS FAIBLE que la regle deja en vigueur. Deux Schichten 06-14 et 14-22 le meme jour pour le meme homme sont AUJOURD'HUI un doublon (schonEingeplantAmTag, decision du 05.09 terrain S03, refuse au Tausch et a l'assistant, compte par la puce ambre). Avec « au meme moment » elles deviendraient PERMISES. Coder cela ne serait pas ajouter une garde : ce serait desserrer une regle decidee et contredire l'ecran — ce que le code s'est interdit PAR ECRIT (« une regle d'horaires inventee ici contredirait la puce »).",
+  "la_regle_existe_deux_fois": {
+   "maille_jour": "schonEingeplantAmTag, src/modules/antraege/logic.js:670 — meme personne, deux cases le meme jour, HORAIRES IGNORES PAR DECISION. Lue par tauschImPlan (l.732) et par l'assistant planTuer.js:191. Nom compare par gleicherName ; occupant lu comme partout : abgerechnet || gemeldet.",
+   "maille_heure": "ruheVerstoesse(...).ueberschneidung, src/lib/woche.js:1141 — meme personne, deux Schichten dont les horaires SE CHEVAUCHENT. Pose par une correction BUGS-947 (A.2 LL635-643) qui decrit litteralement le cas (b). ET PERSONNE NE LIT CE DRAPEAU : App.jsx:7849 ne garde que gap pour peindre la pastille ⏱ x.x h. Famille (ii), une valeur que personne ne lit.",
+   "l_ecran": "puce ambre Doppel: N× (App.jsx:10854 sur dayCount l.7801) — affiche, ne bloque rien."
+  },
+  "la_porte_du_plan_a_la_main_ne_consulte_rien": "setP (App.jsx:9688) : grep schonEingeplantAmTag src/legacy/App.jsx = ZERO ; SPERRE (einsatzsteuerung/logic.js:286-302) porte six codes et aucun doppelt ; darfEingeplantWerden (l.433) recoit {datum,funktion,name,zweitfunktion} et ne voit JAMAIS le reste du plan — elle ne peut pas detecter un doublon, donc ce n'est PAS la porte de cette regle, contrairement a la premisse du chantier.",
+  "le_cas_a_ne_se_lit_pas_dans_le_modele": "Un Kasten porte blocks[bi].pers[], un TABLEAU de lignes de personnes, et blocks[bi].days[tag] porte UN SEUL uhrzeit pour tout le Kasten-jour. Plusieurs personnes sur la meme Schicht au meme horaire est le cas NORMAL : une EQUIPE sur un chantier. Bloquer cela fermerait la planification en entier. Deux lectures possibles de (a) : deux ecritures sur la MEME CASE (ecrasement — deja nomme cote assistant par zeile_belegt, planTuer.js:65, absent cote plan a la main), ou la meme personne deux fois (= le cas b).",
+  "defaut_mesure_en_passant": "L'ecran et la porte ne lisent pas « qui occupe cette case » de la meme facon : dayCount (App.jsx:7801) ne compte que gemeldet, schonEingeplantAmTag lit abgerechnet || gemeldet. Un homme porte abgerechnet sur une case et gemeldet sur une autre est un doublon POUR LA PORTE et INVISIBLE POUR LA PUCE. C'est dans mon perimetre (App.jsx) ; a traiter A PART, rouge d'abord, hors de toute regle non confirmee. NON MESURE, a ne pas supposer : le filtre wirk de weekEinsaetze qui alimente dayCount (la puce compte-t-elle une Schicht Storniert/Ausfall, que schonEingeplantAmTag ecarte par niemandVorOrt ?).",
+  "befunde_m4": "docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M4.jsonl relu : six lignes, aucune ne touche le doublon, l'ecriture du plan ni ces portes.",
+  "branche": "L'entree de COORDINATION.md est sur sim5/korrektur-o1, PAS sur sim5/kampagne : CONSIGNES §10 (« sur ta branche a toi, jamais sur celle d'une autre ») et ma consigne de branche l'interdisent. Au coordinateur de la porter a la coordination principale ; il integre ma branche de toute facon.",
+  "des_la_reponse": "Rouge d'abord (le meme homme deux fois, avec ET sans chevauchement d'horaires -> la seconde ecriture refusee AVANT updateWeek, motif a l'ecran), puis le correctif PAR LA PORTE EXISTANTE (schonEingeplantAmTag et/ou ueberschneidung, jamais une seconde liste), sur TOUTES les portes d'ecriture du plan (setP, planTuer deja ferme, tauschImPlan deja ferme, Wochenkopie/dupB/dupAusfuehren), avec les phrases deja traduites dans les six langues."
  }
 }

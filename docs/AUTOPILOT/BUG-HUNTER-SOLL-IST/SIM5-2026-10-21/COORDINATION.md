@@ -1128,3 +1128,78 @@ remplace `index-DDW1eYaE.js`.
   mois clos avec le mot du Wochenplan ; le cablage de l'hote (deux montages
   d'`App.jsx`) est route a O1. **Volet LagerAbgleich : PAS UN ECART**, la
   garde y est deja (l.60-72, clause 555).
+
+## ⚠ 22.10, 18 h 05 — QUESTION À WILFRID — Doppelbelegung (O1, la coque)
+
+**La règle relayée par le coordinateur cloud (22.10 17 h 35, marquée « à
+confirmer ») est PLUS FAIBLE que la règle déjà en vigueur. Je me suis arrêté
+avant d'écrire une ligne, comme l'ordre imposé le demande.**
+
+Constat complet et mesuré : `fix/REGLE-DOPPELBELEGUNG.md`. Résumé pour la
+décision :
+
+**La règle n'est pas absente — elle existe DEUX fois, à deux mailles.**
+
+1. **La maille du JOUR** est **décidée** (05.09.2026, terrain S03) et vit dans
+   `schonEingeplantAmTag` (`src/modules/antraege/logic.js:670`). Son commentaire
+   exclut les horaires **expressément** : « elle ne juge que le JOUR, **jamais
+   les horaires** — deux Schichten qui ne se chevauchent pas restent un doublon
+   […] une règle d'horaires inventée ici contredirait la puce ». Deux portes la
+   consultent : le Tausch et l'assistant `planTuer`.
+2. **La maille de L'HEURE** existe aussi : `ruheVerstoesse(...).ueberschneidung`
+   (`src/lib/woche.js:1141`), posée par une correction BUGS-947 qui décrit
+   littéralement le cas (b) — « un double engagement est le cas le plus grave de
+   la famille : l'homme ne peut pas etre aux deux endroits ». **Et personne ne
+   lit ce drapeau** : `App.jsx:7849` ne garde que `gap` pour peindre la pastille
+   `⏱ x.x h`. Famille (ii), une valeur que personne ne lit.
+3. **La porte du plan à la main (`setP`, `App.jsx:9688`) ne consulte AUCUNE des
+   deux.** `grep schonEingeplantAmTag src/legacy/App.jsx` → zéro ; `SPERRE` porte
+   six codes et aucun `doppelt` ; `darfEingeplantWerden` ne voit jamais le reste
+   du plan et ne peut donc pas détecter un doublon — **ce n'est pas la porte de
+   cette règle**, contrairement à la prémisse du chantier.
+
+**LES TROIS QUESTIONS, et pourquoi elles ne sont pas des détails.**
+
+**Q1 — la maille : le JOUR ou l'HEURE ?** Aujourd'hui, pour le même homme, deux
+Schichten **06-14 et 14-22 le même jour** sont un **doublon** (refusé au Tausch
+et à l'assistant, compté par la puce ambre `Doppel: N×`). Avec « au même
+moment », elles **deviendraient permises**. Coder la règle telle qu'elle est
+relayée **desserrerait** une règle décidée et contredirait l'écran. S'y ajoute
+une raison de sûreté : `ruheVerstoesse` ne voit que les Schichten qui portent
+des horaires lisibles — **une règle d'heure seule ne garderait rien là où le plan
+n'a pas encore d'horaires**, c'est-à-dire pendant le geste de planification, qui
+pose d'abord des noms.
+
+**Q2 — « 2 personnes sur le même Schicht » : que faut-il bloquer ?** Un Kasten
+porte un **tableau** de lignes de personnes et **un seul** `uhrzeit` pour tout le
+Kasten-jour : plusieurs personnes sur la même Schicht au même horaire est le cas
+**NORMAL** — une **équipe sur un chantier**. Bloquer cela fermerait la
+planification. Le cas (a) veut-il dire **deux écritures sur la MÊME CASE**
+(écrasement du premier par le second) ? Si oui, c'est `zeile_belegt`, déjà
+nommé côté assistant (`planTuer.js:65`) et absent côté plan à la main.
+
+**Q3 — une Schicht où personne ne va.** `schonEingeplantAmTag` écarte
+`Storniert` / `Ausfall` (`niemandVorOrt`) : un homme n'est pas occupé par une
+Schicht annulée. Cela reste-t-il ainsi ?
+
+**CE QUE JE FAIS DÈS LA RÉPONSE** : rouge d'abord (le même homme deux fois, avec
+et sans chevauchement d'horaires → la seconde écriture refusée **avant**
+`updateWeek`, motif à l'écran), puis le correctif **par la porte existante**
+— `schonEingeplantAmTag` et/ou `ueberschneidung`, jamais une seconde liste —
+sur **toutes** les portes d'écriture du plan, avec les phrases déjà traduites
+dans les six langues.
+
+**UN DÉFAUT MESURÉ EN PASSANT, indépendant de la réponse** : l'écran et la porte
+ne lisent pas « qui occupe cette case » de la même façon. La puce ambre
+(`dayCount`, `App.jsx:7801`) ne compte que `gemeldet` ; `schonEingeplantAmTag`
+lit `abgerechnet || gemeldet`. Un homme porté `abgerechnet` sur une case et
+`gemeldet` sur une autre est donc un doublon **pour la porte** et **invisible
+pour la puce**. C'est dans mon périmètre (`App.jsx`) ; je le traiterai à part,
+rouge d'abord, sans le mêler à une règle non confirmée.
+
+**POURQUOI CETTE ENTRÉE EST SUR `sim5/korrektur-o1` ET PAS SUR `sim5/kampagne`.**
+Le coordinateur demandait de l'écrire sur `sim5/kampagne`. CONSIGNES §10 dit
+l'inverse, et ma consigne de branche aussi : « commite et pousse […] sur **ta
+branche à toi**, jamais sur celle d'une autre ». Elle est donc ici, au même
+chemin, sur ma branche — que le coordinateur intègre de toute façon. **À lui de
+la porter à la coordination principale.**
