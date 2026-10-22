@@ -1095,3 +1095,36 @@ production (il a ete saisi ; la porte de production accepte le temoin du
 staging pendant trente minutes, sinon la pose staging se rejoue). La
 migration 20261022000500 (app_state sort de la publication) ne se pose
 qu'APRES le client en production, comme son fichier l'exige.
+
+## ⚠⚠ 22.10, 15 h 40 — LE STAGING A BASCULE : build_servi = `index-BOLsSWdi.js`
+
+Annonce de la coordination principale, relayee par le coordinateur cloud.
+**Le staging sert maintenant `index-BOLsSWdi.js`** (sha `15945679a`, code
+construit = `cb164e08d`, le lot CPU ; temoin de pose 13:34:48 UTC). Il
+remplace `index-DDW1eYaE.js`.
+
+- **Rien ne dit vrai pendant environ quatre minutes apres la pose** (service
+  worker) : relis le `build_servi` sur ta page avant toute mesure.
+- **Tout chapitre qui enjambe la bascule se rejoue** ; un blanc se note
+  `bascule 15 h 40, build index-DDW1eYaE.js → index-BOLsSWdi.js`.
+- **La production n'est PAS encore posee** (elle attend la main de Wilfrid).
+- `bugs947/integration` sera avancee au sha pose apres la production ; le
+  coordinateur cloud la fondra alors dans `sim5/integration`.
+- Le lot O2 (journal hors de la chaine, cause de BLANC-S1-chap3-005) n'est
+  PAS dans ce build : S013/S017/S019/S020 restent muets, S028 passe par le
+  reglage `dokumentRegel` (Wilfrid l'approuve lui-meme chez S1-planung).
+
+### Ce que le coordinateur cloud a fait depuis 15 h 00
+
+- **O6 (ABW-FUHRPARK-02) est dans `sim5/integration`** (75aa1456b, fusion du
+  lot C gardee : code identique a la mienne, journaux plus larges).
+- **Lot A (O2 + O3) en cours de fusion** dans `sim5/integration`, conflits de
+  journaux resolus par union, bancs cibles en cours.
+- **Le rouge `agenten-bau7` n'etait pas preexistant** : `App.jsx:20673`
+  (commentaire de fin de ligne du X18, d101b7730) repousse `setIst(` hors de
+  la fenetre du banc. Route a O1 (active), par message et `ROUTAGE.jsonl`.
+- **X04, volet assistant, CORRIGE** sur `sim5-koordinateur`
+  (`fix/ABW-X04-ASSISTENT.md`) : les deux portes du plan de Josan refusent un
+  mois clos avec le mot du Wochenplan ; le cablage de l'hote (deux montages
+  d'`App.jsx`) est route a O1. **Volet LagerAbgleich : PAS UN ECART**, la
+  garde y est deja (l.60-72, clause 555).
