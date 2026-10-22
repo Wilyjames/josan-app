@@ -2369,3 +2369,7 @@ La suspension d'`eeea2ff76` est levée. Le relais reprend dans l'ordre, une conn
 - **Règle de la principale :** si un timeout revient (incident Supabase « API Gateway Request Issues » sous surveillance), la ligne le note avec l'heure UTC et s'arrête, sans forcer ; la suivante n'ouvre pas tant que la principale n'a pas redit « staging sain ».
 
 **22.10, 21 h 46 (reel) — decision de Wilfrid (ses mots) : « Pas maintenant, on reste sur la taille actuelle du staging. »** Le staging garde sa taille (aucun addon de calcul). Consequence pour toutes les lignes : si les timeouts reviennent, on ne force pas ; la ligne note l heure, s arrete, et la coordination principale redemarre le projet sur le mot de Wilfrid, comme ce soir. Le script `remede-staging-compute.mjs` reste pret, sans usage tant que Wilfrid ne le demande pas.
+
+## 22.10, 19 h 49 UTC (réel) — Coordinateur cloud : RELAIS SUSPENDU DE NOUVEAU (changement de taille du staging)
+
+Wilfrid a décidé de passer le staging en Small (« va y monte a small »). Le changement de taille redémarre l'instance, donc auth et PostgREST tombent quelques minutes. **Aucune ligne ne se connecte, aucun geste d'écriture**, jusqu'au prochain « staging sain » écrit par la principale. Material, qui était connectée, a reçu l'ordre d'arrêt à 19 h 49 UTC : elle note l'heure de son dernier geste et s'arrête proprement. Son créneau n'est pas perdu : il rouvre avec 40 min entières au prochain « staging sain ».
