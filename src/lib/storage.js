@@ -723,7 +723,7 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);
       // dans le même onglet passent sans relire.
       versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});
       spiegelStandMerken(key,versionen.get(key));   // S50 : le miroir est daté
-      spiegel(key,json);ausstandErledigt(key);}
+      spiegel(key,json);ausstandErledigt(key,json);}   // S010 : `json` À DESSEIN — une réponse qui arrive APRÈS sa borne ne retire que CE QU'ELLE A ENVOYÉ, jamais la saisie suivante (le garde est l.1186). Sur le chemin normal, le dépôt de la l.711 EST ce `json` : il sort comme avant.
     catch(e){
       // COLLISION ≠ hors ligne. Quelqu'un a écrit entre notre lecture et notre
       // écriture : surtout ne pas mettre en file (on réécrirait l'état périmé).
