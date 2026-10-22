@@ -9,7 +9,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { clean } from "../../../lib/format.js";
+import { clean } from "../../../lib/format.js"; import { materialPlanMonatStopp } from "../logic.js"; import { abschlussRepository } from "../../abschluss/repository.js";   // SIM5 ABW-X04 : la cloture du mois avant la Planmenge
 import { effektiveZelle } from "../../../lib/woche.js";
 import { berlinZeit } from "../../../lib/dates.js";
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
@@ -470,7 +470,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
       {aktiv && (
         <MaMaterialSheet artikel={aktiv} bewegungen={bewegungen} rueckgaben={rueckgaben} maName={maName} maId={maId} baustellen={baustellen}
           mein={mein} mat={mat} toast={toast} einheitNr={aktivEinheit} vorgabe={geplanteAusgabe(aktiv,weeks,bewegungen)} nurLesen={nurLesen}
-          onPlanMengeAendern={(v,menge)=>updateWeek&&updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;})}
+          onPlanMengeAendern={async(v,menge)=>{if(!updateWeek||v?.wi==null)return;const motiv=await materialPlanMonatStopp(weeks,v,(k)=>abschlussRepository.istGeschlossen(k));if(motiv){toast&&toast(motiv,"err");return;}updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}
           onClose={() => {setAktiv(null);setAktivEinheit(null);}} />
       )}
       {scan && (

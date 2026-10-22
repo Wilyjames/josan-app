@@ -1,0 +1,119 @@
+{
+  "ligne": "integrateur, lot A (O2 + O3) — Opus 5, session cloud",
+  "branche": "sim5/integration-batch-a",
+  "base": "origin/sim5/integration = 6272b236a",
+  "le_22_10": "2026-10-22T15:15:00+02:00",
+  "verdict": "LOT A FUSIONNE ET POUSSE. Les deux lots sont dedans, les trois rouges nes de la fusion sont fermes A LA CAUSE, et un quatrieme rouge (deux clauses) est porte OUVERTEMENT a la coordination avec sa recette, parce que sa fermeture depasse un lot d integration. Gate Sweep inchange : 0 rouge.",
+
+  "ce_qui_est_fusionne": [
+    {
+      "lot": "O2",
+      "branche": "origin/sim5/korrektur",
+      "tete": "5b0bbe54a",
+      "commit_de_fusion": "241ec99e7",
+      "ce_qu_il_apporte": "LA CAUSE DU BLOCAGE SILENCIEUX, en deux moities. (1) src/lib/verlauf.js — une porte metier n attend plus sa ligne de Verlauf DANS la file de sa propre clef : `logEreignis` entrait dans sSeriell(state:eventlog) pendant que la porte tenait sa clef, si bien que le maillon restait ouvert et que le geste SUIVANT n atteignait jamais son `sSet` (mesure de la fenetre CPU au staging, 22.10 10:13 UTC : state:koordination et state:eventlog BLOQUEES, les autres libres ; fermer l onglet = saisie perdue). L enveloppe `ohneWarten` decouple, et un filet garde la ligne : deposee sur le disque, suivie dans VERLAUF_UNTERWEGS, relue par `verlaufBereit` — aucune ligne de journal n est perdue. Dix-neuf depots suivent (+4/-4 chacun). (2) src/lib/storage.js:711 — DEPOSER AVANT D ATTENDRE (doctrine B) : `sSet` met la saisie dans la file AVANT la requete reseau, pour qu un onglet ferme pendant le vol ne l emporte pas."
+    },
+    {
+      "lot": "O3",
+      "branche": "origin/sim5/korrektur-o3",
+      "tete": "cb11f8ca5",
+      "commit_de_fusion": "d7defa586",
+      "ce_qu_il_apporte": "ABW-PLAN-CHAMPS-PERDUS-01 corrige a la cause, dans src/data/repositories/planung.js : `kvKopie` ne declare plus un enregistrement propre quand le KV et les tables ne sont PAS rapproches. `sSet` NE LEVE PAS quand l ecriture n est pas partie (elle entre dans la file hors-ligne et rend la main), donc la copie n est acquittee que si la clef n attend plus dans la file (`ausstehendeSchreibungen`), et un demi-enregistrement se DIT desormais (`hinweise: [\"kv_kopie_misslungen\"]`). Avec la famille FUHRPARK-01 (neuf candidats, neuf verdicts) et l alignement X18 (differenz.js, abrechnung.js, zeiterfassung)."
+    }
+  ],
+
+  "le_couplage_o2_o3_verifie": "O3 lit `ausstehendeSchreibungen` que O2 expose. VERIFIE APRES LA FUSION : la fonction n est pas nee d O2 — elle existait deja dans la base commune (storage.js:1245) — ce que O2 apporte, c est qu elle dit la VERITE PENDANT LE VOL : son depot prealable (l.711) met la clef dans la file des l appel, au lieu de l y mettre seulement si le reseau a echoue. C est exactement ce dont la quittance d O3 a besoin. Import et appel confirmes en place : planung.js:26 et planung.js:489. Aucun conflit de code entre les deux lots : le `spiegelVergessen` qu O3 portait aussi dans storage.js etait le MEME texte, herite de leur ancetre commun (9824f7290).",
+
+  "conflits_resolus": [
+    {
+      "fichier": "docs/.../SIM5-2026-10-21/BLANCS.jsonl",
+      "a_la_fusion_de": "O2",
+      "nature": "deux entrees (BLANC-S1-chap3-004 et -005) ajoutees des DEUX cotes, mot pour mot identiques",
+      "resolution": "UNION SANS DOUBLON : le bloc de HEAD les portait deja, le cote d O2 n apportait qu une seconde copie — gardee une seule fois. Aucune clef d autrui retouchee. 46 lignes, toutes valides en JSON."
+    },
+    {
+      "fichier": "docs/.../SIM5-2026-10-21/BLANCS.jsonl",
+      "a_la_fusion_de": "O3",
+      "nature": "deux blocs : (a) trois entrees (BLANC-O2-X18-ZUSCHLAG-01, BLANC-O3-X18-MELDUNG-01, BLANC-O3-X16-ATTEIGNABLE-01) deja presentes ailleurs dans le fichier de HEAD ; (b) trois entrees NEUVES d O3 (BLANC-O3-FAMILLE-FUHRPARK-01-C2, -C3-C4-C5, -C6-C7)",
+      "resolution": "UNION : (a) le doublon ecarte, (b) les trois blancs neufs d O3 ajoutes. 46 -> 49 lignes, soit exactement les trois entrees neuves. Les neuf id en double du fichier PREEXISTAIENT sur origin/sim5/integration (verifie : meme liste, 46 lignes) — je n en ai cree aucun."
+    },
+    {
+      "fichier": "docs/.../SIM5-2026-10-21/ROUTAGE.jsonl",
+      "a_la_fusion_de": "O3",
+      "nature": "deux routages neufs d O3 contre le bloc de HEAD",
+      "resolution": "UNION ligne a ligne : FAMILLE-FUHRPARK-01 (candidat C8, vers O1) et ABW-PLAN-CHAMPS-PERDUS-01 (volet App.jsx, vers O1 — l ecran doit MONTRER le `hinweises` que la porte d O3 rend desormais). 44 routages, tous valides en JSON. Aucune retouche d un routage d autrui."
+    }
+  ],
+  "aucun_conflit_de_code": "Ni storage.js, ni planung.js, ni verlauf.js, ni src/i18n.js n ont conflite. Les deux seuls conflits etaient des journaux, resolus par union.",
+
+  "rouges_nes_de_la_fusion": [
+    {
+      "id": "A-1 · la collision laissait une entree orpheline dans la file",
+      "ferme": true,
+      "commit": "f11bcce75",
+      "ou": "src/lib/storage.js:736",
+      "combien": "6 rouges sur 5 fichiers (agenten-konf2-S97, agenten-szenario-94, n428, n460, n461 x2)",
+      "cause": "Le depot prealable d O2 (l.711, doctrine B) n etait JAMAIS retire quand l ecriture se terminait par une VRAIE collision : le `catch` de collision ne fait que `memZurueck` + `versionen.delete` + `nachKollision.add` + `throw`, conformement a la doctrine ecrite juste au-dessus (« COLLISION != hors ligne : surtout ne pas mettre en file, on reecrirait l etat perime »). L entree \"netz\" restait donc en file et repartait plus tard PAR-DESSUS l etat frais : {a:2} au lieu de {a:99}, un state:fileindex refuse qui revenait, une entree de projection perdue.",
+      "correctif": "`ausstandErledigt(key,json)` avant le throw de collision — il ne retire l entree que si elle porte ENCORE la meme valeur (garde S085-4 deja dans la maison), donc une saisie plus recente sous la meme clef n est jamais emportee.",
+      "loi_lauf4": "REMPLACER JAMAIS INSERER tenue : le geste tient sur la ligne 736 existante, storage.js reste a 1695 lignes (comme integration), aucune de ses 30 citations ne glisse.",
+      "preuve": "Vert pre-O2 (52/52 sur les 5 fichiers, mesure sur 6272b236a), rouge apres la fusion, vert apres le correctif. src/lib/__tests__ en entier : 264 fichiers / 3847 tests, 0 rouge. BEFUNDE-M4.jsonl relu AVANT de corriger : aucun de ces rouges n y est un constat tenu ouvert.",
+      "et_il_protege_aussi_o3": "Sans ce correctif, la quittance d O3 aurait vu une entree orpheline sous `plan:week:*` et crie `kv_kopie_misslungen` sur une semaine CORRECTEMENT enregistree — un faux demi-enregistrement."
+    },
+    {
+      "id": "A-2 · un banc lisait le journal en brut, sous une ligne encore en route",
+      "ferme": true,
+      "commit": "fc10b6108",
+      "ou": "src/data/repositories/__tests__/c396-die-audit-mappe-hat-ihren-magasin.test.js:39",
+      "combien": "1 rouge",
+      "cause": "Consequence directe du decouplage d O2 : une ligne de Verlauf peut etre EN ROUTE quand on lit. La maison lit son journal par `verlaufBereit`, qui attend ce qui est en route (verlauf.js:628 et :727) ; ce banc, lui, lisait `sGet(\"state:eventlog\")` EN BRUT et voyait une ligne sur deux. La ligne n est jamais perdue — elle est deposee sur le disque et suivie.",
+      "correctif": "La lecture brute du banc attend desormais elle-meme ce qui est en route (`verlaufNachholen`, exporte par la maison pour cela). AUCUNE assertion touchee ni relachee : `toHaveLength(2)` et le controle de `vorher` restent mot pour mot.",
+      "temoin_que_le_banc_sait_encore_rougir": "`spure` rendue muette -> 3 rouges ; `spure` rendue -> 22/22 verts. auditMappe.js rendu identique au commit.",
+      "preuve": "Vert pre-O2 22/22, rouge apres la fusion, vert apres le correctif. src/data/repositories/__tests__ : 8 fichiers / 92 tests, 0 rouge."
+    },
+    {
+      "id": "A-3 · planung.js:488 ne lisait plus ce que le registre des liens cite",
+      "ferme": true,
+      "commit": "cdd5fc36c",
+      "ou": "src/data/repositories/planung.js:488",
+      "combien": "1 rouge (clause (7) de src/__tests__/lauf4/liens.test.js)",
+      "cause": "La reecriture de `kvKopie` par O3 a decale la lecture de `plan:week:` de la l.488 a la l.493. LIENS-LAUF-4.json cite cette ligne nommement comme LE lecteur de `kv:plan:week:*` pour la cascade des Baustellen.",
+      "correctif": "Le CODE garde sa citation juste, et non le registre : `quittung` tient sur une ligne, son commentaire voyage au bout, et `sGet(\"plan:week:\" + tag, null)` retrouve EXACTEMENT la l.488. planung.js reprend ses 1079 lignes (comme integration), donc aucune de ses 84 citations ne glisse ; a partir de la l.805 les retouches d O3 sont 1:1.",
+      "acte_verifie_pas_seulement_le_compte": "La citation voisine planung.js:517 (`listWeeksTables`) derivait DEJA sur integration — l acte vit a la l.539 avant comme apres, il n a pas bouge d une ligne avec ce lot.",
+      "preuve": "Clause (7) verte apres le geste. Banc d O3 intact 7/7, repositories 92/92."
+    }
+  ],
+
+  "rouge_porte_a_la_coordination": {
+    "id": "A-4 · la table de jeu et le registre des liens sont en retard sur le decouplage du journal",
+    "ferme": false,
+    "masque": false,
+    "combien": "2 rouges (clauses (8) et (9) de src/__tests__/lauf4/liens.test.js), sur 20 liens nommes",
+    "les_20_liens": "TOUS de la forme `<porte>>kv:state:eventlog` : verwaltungRepository.einsatzFreigabeEntscheiden, auditMappeRepository.anlegen, qmFreigabeRepository.freigabeErteilen, nichtkonformitaetenRepository.schliessen, sonstigeAntraegeRepository.checkinBuchen et .checkinKorrigieren, koordinationRepository.berichtGelesen/.berichtSpeichern/.todoOrganisation, notationRepository.bewertungEinmalig/.bewertungZuruecknehmen/.puenktlichkeitBuchen/.puenktlichkeitStornieren, bestaetigungRepository.zeileEntfernt/.zuruecknehmen, rueckRepository.abwesenheitAbgleichen — c est-a-dire EXACTEMENT les depots qu O2 a touches.",
+    "cause": "Le fait ne change pas : la porte ecrit toujours au journal, et la ligne n est jamais perdue. Mais le detecteur de liens lit un IDIOME, et il ne voit plus le lien a travers l enveloppe `ohneWarten(logEreignis(...))` qui remplace `await logEreignis(...)`. Vert sur origin/sim5/integration (11/11), rouge apres la fusion d O2 : la cause est bien dans ce lot.",
+    "pourquoi_je_ne_le_ferme_pas": "Les deux fermetures possibles depassent un lot d integration. (a) RELANCER LA CHAINE, ce que le message de l outil prescrit lui-meme : essaye ici, puis ANNULE — le relevé committe date du 18.10 et porte 1681 liens quand le code d aujourd hui en porte 1843 ; le regenerer depuis ce lot emporte QUATRE JOURS de travail d une dizaine d autres lignes (26 800 lignes de diff, 29 gestes retires de la table) et entrerait en conflit frontal avec la fusion des lots B et C. Les deux registres sont rendus INTACTS, bit pour bit. (b) APPRENDRE L ENVELOPPE A L INSTRUMENT (que liens.mjs voie a travers `ohneWarten`) : c est toucher un instrument de mesure partage de 7 000 lignes depuis une ligne de correction, et le risque de fabriquer du faux vert ailleurs n est pas a moi de le prendre.",
+    "ce_qu_il_faut": "A la fusion finale des trois lots, le poseur relance LA CHAINE ENTIERE une seule fois, sur l arbre fusionne : `node scripts/v10/lauf4/liens.mjs` puis `node scripts/v10/lauf4/liens.mjs --plan`, puis `npx vitest run src/__tests__/lauf4/liens.test.js` (11/11 attendus). Un seul relevé sur la tete finale, au lieu de trois qui se marcheraient dessus.",
+    "ou_il_est_ecrit": "ROUTAGE.jsonl, derniere entree, avec les 20 liens et la recette."
+  },
+
+  "gate_sweep": {
+    "avant_sur_origin_sim5_integration": { "portes": 673, "gruen": 4206, "rot": 0, "ohne": 3197, "ohneTor": 68 },
+    "apres_le_lot_A": { "portes": 673, "gruen": 4206, "rot": 0, "ohne": 3197, "ohneTor": 68 },
+    "verdict": "IDENTIQUE, chiffre pour chiffre. Aucune porte perdue, aucun vert perdu, aucun rouge nouveau.",
+    "banc_du_sweep": "npx vitest run src/__tests__/gate-sweep : 3 fichiers / 55 tests, 0 rouge, avant comme apres.",
+    "porte_fixee_par_O3_interrogee": "node scripts/v10/gardes/gate-sweep.mjs --tor planungRepository.writeWeekZusammengefuehrt : GOOD ACTOR, WRONG ACTOR, LIVE RIGHT REMOVED, DOUBLE CLICK et AUDIT verts ; les six autres controles `ohne` avec leur motif. Le corps resolu porte bien `hinweise: kvHinweise(tag)`.",
+    "src_diagnose_gate_sweep_json": "JAMAIS touche a la main. Apres avoir fait tourner l outil ET le banc, `git status src/diagnose/` est VIDE : le registre fusionne est exactement celui que l outil reecrit lui-meme."
+  },
+
+  "bancs_joues": [
+    { "quoi": "src/lib/__tests__ (tout)", "resultat": "264 fichiers / 3847 tests / 0 rouge" },
+    { "quoi": "src/data/repositories/__tests__ (tout)", "resultat": "8 fichiers / 92 tests / 0 rouge" },
+    { "quoi": "src/data/repositories/__tests__/abw-plan-champs-perdus-01.test.js (le banc d O3)", "resultat": "7/7" },
+    { "quoi": "src/__tests__/gate-sweep", "resultat": "3 fichiers / 55 tests / 0 rouge" },
+    { "quoi": "les voisins d O3 : src/modules/zeitbefund + durchfuehrung + antraege + planung", "resultat": "104 fichiers / 1414 tests / 0 rouge" },
+    { "quoi": "src/__tests__/lauf4/liens.test.js", "resultat": "9/11 — les deux rouges restants sont A-4, porte a la coordination" }
+  ],
+
+  "interdits_tenus": "Aucun rouge masque, aucune assertion supprimee ni affaiblie, aucun skip/todo/it.fails, aucun timeout hausse, aucun plafond monte. Aucun oracle, fixture, snapshot ni registre regenere pour effacer un ecart (la seule regeneration essayee a ete ANNULEE, et le rouge nomme a la place). src/diagnose/*.json jamais edite a la main. Aucune dependance ajoutee (npm ci sur le lockfile). Aucun compte staging, aucun navigateur, aucun deploiement, jamais la production, jamais le coffre. Aucun script de scripts/v10 lance avec --help ni « pour voir » : liens.mjs et gate-sweep.mjs ont ete lus (en-tete et cible par defaut) avant d etre appeles, et tous deux ne lisent que src/ et n ecrivent qu en local.",
+
+  "prochaine_action_exacte": "RIEN pour ce lot : il est fusionne, verifie et pousse sur sim5/integration-batch-a. La coordination fond les trois lots (A, B, C) puis, SUR LA TETE FINALE et une seule fois, relance la chaine des liens du LAUF 4 (A-4 ci-dessus) avant de rejouer src/__tests__/lauf4/liens.test.js."
+}

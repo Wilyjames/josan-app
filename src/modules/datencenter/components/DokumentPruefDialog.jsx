@@ -30,7 +30,7 @@
 //  conséquence, il n'en décide pas : deux écrans qui écrivent la même date
 //  divergeraient le jour où l'un des deux se trompe.
 // ============================================================
-import { useState } from "react";
+import { useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -41,11 +41,11 @@ import { frage } from "../../../lib/frage.js";
 // porte cette pièce), pas un morceau d'écran — et le banc doit pouvoir
 // l'interroger sans monter React.
 import { BEARB_STATUS, bearbMeta, katMeta, traegerVon } from "../logic.js";
-
+const FOND_OFFEN = "Nicht gespeichert — deine Eingabe bleibt stehen. Zum Verlassen „Abbrechen“ drücken.";
 export default function DokumentPruefDialog({ dok, akteur = "", onStand, onAnfordern, onClose, toast }) {
   const [status, setStatus] = useState((dok && dok.bearbStatus) || "neu");
   const [notiz, setNotiz] = useState((dok && dok.bearbNotiz) || "");
-  const [laeuft, setLaeuft] = useState(false);
+  const [laeuft, setLaeuft] = useState(false); const [fondFehler, setFondFehler] = useState(""); const fondGeste = useRef(false);   // ABW-FUHRPARK-02 : les DEUX bouts du geste, l.111 et l.113
   if (!dok) return null;
   const traeger = traegerVon(dok);
 
@@ -108,9 +108,9 @@ export default function DokumentPruefDialog({ dok, akteur = "", onStand, onAnfor
       toast && toast(tt((e && e.message) || "Anforderung fehlgeschlagen"), "err");
     } finally { setLaeuft(false); }
   };
-
+  const fondVerlassen = () => { if (clean(notiz) !== clean((dok && dok.bearbNotiz) || "") || status !== ((dok && dok.bearbStatus) || "neu")) { setFondFehler(tt(FOND_OFFEN)); toast && toast(tt(FOND_OFFEN), "err"); return; } onClose && onClose(); };   // n°83 : l'écrit reste, le toast alerte
   return (
-    <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onClose && onClose()}>
+    <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) fondVerlassen(); }}>
       <div className="modal">
         <div className="modal-h">
           <span className="antrag-ic blau">🔍</span>
@@ -151,7 +151,7 @@ export default function DokumentPruefDialog({ dok, akteur = "", onStand, onAnfor
 
           <div className="hint" style={{ marginTop: 8 }}>
             {tt("Notiz und Stand gehören zusammen: sie sagen dem nächsten Kollegen, warum diese Datei noch offen ist. Die Datei selbst und ihre Akte bleiben unverändert.")}</div>
-
+          {fondFehler && <div className="hint rot dz-form-fehler">✕ {fondFehler}</div>}
           <div className="m-actions">
             <button className="btn-ghost" onClick={() => onClose && onClose()}>{tt("Abbrechen")}</button>
             {/* Réclamer n'a de sens que pour une pièce qui appartient à

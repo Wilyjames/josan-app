@@ -1419,7 +1419,7 @@ export function tankbelegeLeitstand({ anfragen = [], zuordnung = {}, kaesten = [
       betrag: betragDerAnfrage(a),
       belegBetrag: b.belegBetrag != null ? b.belegBetrag : null,
       betragGesendet: b.betragGesendet != null ? b.betragGesendet : null,
-      dateiId: b.dateiId || null,
+      dateiId: b.dateiId || null, dateien: (Array.isArray(b.dateien) && b.dateien.length ? b.dateien : [b.dateiId]).filter(Boolean), // regle ① : TOUS les Tankbelege restent visibles — le pluriel avec repli sur le singulier, idiome de datencenter/logic.js:331
       fahrt: a.besonderheit ? (a.besonderheitGrund || a.zielAdresse || "")
         : ((a.schichtInfo && a.schichtInfo.baustelle) || a.zielAdresse || ""),
       note: z ? (z.note || "") : "",
