@@ -2033,6 +2033,46 @@ ouvert. QUESTION DOPPELBELEGUNG posee a Wilfrid (meme personne deux fois le
 meme jour sans chevauchement : oui ou non) — O1 s'est arrete au bon endroit,
 reponse attendue.
 
+## 22.10, train QM (p-rolle-qm) — APRÈS le fix 18h, le bootstrap reste bloqué : 503 répétés sur profiles/app_state
+
+Sur ordre du coordinateur cloud (« STAGING RÉTABLI 18h, RECHARGE, REPRENDS »),
+nouvel essai sous `p-rolle-qm`, état déjà enregistré, rien touché : le
+chargement reste bloqué sur « Wird geladen » (8e échec consécutif pour cette
+ligne depuis 15h50). Cette fois tracé requête par requête plutôt que
+simplement chronométré : **tous les assets JS/CSS chargent normalement
+(200, ~8s, normal pour un bundle complet)** — ce n'est donc pas un problème
+de build ou de cache local. **`/rest/v1/profiles` et `/rest/v1/app_state`
+(les deux lectures de démarrage) répondent `503` à CHAQUE tentative** (4
+essais chacun, espacés ~10s/26s/22s/10s, sur 67-75s d'observation), jamais
+un succès. Script : `scripts/sim5/qm-diag-trace-reseau.mjs` (lecture seule,
+aucune écriture, aucune connexion forcée).
+
+Deux pistes tentées avant celle-ci, toutes deux abandonnées proprement :
+purger la clé locale `ausstand:schreiben` (deux entrées en attente depuis
+13h40, 798 Ko) — refusée par le classificateur de permission de cette
+session cloud ([Irreversible Local Destruction]), aucun contournement
+tenté ; connexion fraîche dans un état neuf séparé — a elle-même échoué
+pour une raison technique propre au harnais (garde réseau du login bloquant
+`POST /auth/v1/token`), pas concluante.
+
+**Pas de conclusion hâtive** : au moment de cette mesure, COORDINATION.md
+(18h25) annonce une pose imminente du train de nuit (client corrigé +
+migrations) — ce 503 pourrait être la fin de la même queue déjà nommée, ou
+un signe distinct propre à ce compte, ou simplement la fenêtre de la pose en
+cours. Je m'arrête ici comme convenu (« si build_servi change ce soir,
+arrête-toi et relis-le ») : aucun nouvel essai de navigation tant qu'un
+nouveau `build_servi` n'est pas annoncé.
+
+**Addendum après lecture de l'entrée suivante (S1-bureau/S1-ma, 17h24)** :
+exactement les deux mêmes requêtes (`profiles`, `app_state`) touchées sous
+un compte entièrement différent (`p-rolle-chefin`) — confirme que ce n'est
+pas spécifique à `p-rolle-qm` ni à mes deux pistes de diagnostic locales
+(l'hypothèse `ausstand` locale et la connexion fraîche n'étaient donc pas
+la bonne piste, utile de le savoir pour ne pas la rejouer). J'adopte la
+même conclusion : le retrait du déclencheur (17h30-18h) était une
+mitigation d'urgence sur l'ancien build, pas le correctif réel ; j'attends
+la pose du train de nuit (`cpu/signal-fanout`, `sim5/repose-nuit`) avant de
+retester.
 ## 22.10, ~17 h 15 — train Fahrgemeinschaft : corroboration du candidat « throttle de connexion » de S1-planung (meme refus exact, sur un compte different)
 
 En lisant `origin/sim5/kap-06-planung` (S1-planung, 17 h 23, commit `d44b56b75`) :
@@ -3168,3 +3208,68 @@ Poussé sur `sim5/kap-12-unterkunft` (`b74f669e7`). Je n'ai rien d'autre à
 jouer ici : j'attends `origin/sim5/korrektur-o3` pour rejouer S058, et
 `origin/sim5/kap-06-planung` pour S028 (toujours NOT_RUN à ma dernière
 lecture).
+
+## 22.10, 20 h 50 UTC (réel) — QM : créneau rendu à 20 h 50
+
+Une seule connexion (`p-rolle-qm`), script `scripts/sim5/qm-creneau11.mjs`.
+`build_servi` lu en premier geste : `index-Bm9QYjqY.js`, conforme. Connexion
+fermée proprement après ~29 s (bien sous les 40 min). Résultats :
+
+1. **Checkliste/Postfach sur Baustelle A (KUNDE-MUSTER)** : même blocage déjà
+   connu (`BLANC-QM-checkliste-01`, « Zu dieser Baustelle gibt es keine
+   Akte … »), S028 toujours non confirmé — rien de nouveau, cause inchangée.
+2. **/antr confirmé proprement à l'écran** (pas de 503, pas de modale) :
+   « Diese Ansicht ist für dein Profil nicht freigegeben
+   (Qualitätsmanagement) » — ferme la question d'accès Urlaub pour qm,
+   cohérent avec le code (`DISPO_ALLOW`).
+3. **Clause 244** : déjà fermée par preuve code+texte
+   (`ist/couverture-wortlaut-qm.json`) — pas rejouée à l'écran, non
+   nécessaire.
+4. **A14 reclassifiée** cette passe :
+   `BLANCS.jsonl#BLANC-QM-checkliste-01-A14-CORRECTION` — ce n'est pas
+   NOT_APPLICABLE par conception comme je l'avais d'abord noté ; la personne
+   doit pouvoir cocher son propre contrôle elle-même (nom+heure), geste
+   permis mais pas encore construit, écran à construire par **lot C**. État
+   factuel des cases inchangé (`.ckl-box` toujours sans gestionnaire) ; pas
+   de nouvelle mesure possible tant que le blocage Akte/S028 persiste.
+5. **Âge des demandes + geste Nachfassen (ordre de Wilfrid 21h05, O6
+   `bd63fa375`)** : sonde `/fuel` **INCONCLUANTE**, à ne pas retenir comme
+   une absence confirmée — la capture texte de `/abweichungen` et `/fuel`
+   est restée polluée par la modale du blocage du point 1, jamais fermée
+   avant de naviguer (défaut de mon script, pas une mesure de ces écrans).
+   À refaire proprement au prochain créneau (fermer la modale avant de
+   capturer, idéalement sur une Baustelle dont l'Akte existe déjà).
+
+Détail complet : `ist/kapitel-21.json#creneau11_22_10_20h46_UTC`,
+`etat/TRAIN-QM.json#creneau11_22_10_20h46_UTC`. Rien d'autre à jouer ce
+créneau ; j'attends S028 et la livraison de lot C (A14) pour la suite.
+## 22.10, 20 h 46 UTC (réel) — Unterkunft : correction d'horodatage sur mon propre rendu
+
+Relance du coordinateur (20 h 46) : mon entrée précédente disait « rendu à
+20 h 46 UTC » alors que le commit date de 20 h 41 UTC (`eebc0cc2a`,
+`2026-10-22T22:41:40+02:00`, vérifié par `git log` + `date -u` avant
+d'écrire cette correction, pas pris sur sa seule parole). Horodatage
+correct : **rendu à 20 h 41 UTC**, pas 20 h 46. Le fond du rendu
+(KASTEN-01 toujours présent, A15 confirmé existant, BLANC-O8-DATUM-01
+fermé) est inchangé. Noté pour la suite : vérifier `date -u` avant chaque
+horodatage écrit. Hors connexion, comme demandé, jusqu'au prochain cycle.
+
+## 22.10, 22 h 52 (réel, Berlin, `date`) — Coordinateur cloud : RÉPARTITION, avenant KRAFTSTOFF « Schicht ohne Auto »
+
+**Le job, mots exacts de Wilfrid** dans la fenêtre de la ligne Kraftstoff (`session_01HmYgWmhpbYraqJPp59WPxo`), lus dans son transcript (heures UTC) :
+- 20 h 44 : « oui mais est ce que les nom de ces personnes sont les nom dont le einsatzplanner a signaler qu ils ont la voiture sur le bautellekasten? »
+- 20 h 45 : « oui pour le rapport de tout ceux qui ont demander le tank est ok je pense »
+- 20 h 45 : « ca doit etre a part...Estimation hebdomadaire automatique par Mitarbeiter, basée strictement sur la case « Auto » cochée sur le Baustellenkasten par l'Einsatzplanner (même donnée, pas de duplication). »
+- 20 h 46 : « et les autres demandes..ceux que le einsatzleiter n a pas cocher mit auto est egalement a part »
+- 20 h 47 : « envoie ce boulot au coordinateur » / « c est lui qui le fera »
+
+**Ce que la ligne Kraftstoff a fait** : lecture du code seulement, aucun commit sur ce job. Son `send_message` vers le coordinateur a échoué (`elevated_session_untrusted_device`). Elle reprend sa ligne de mesure normale (ch. 15) à son tour.
+
+**Ce que le coordinateur cloud a fait** : banc ROUGE posé, sans correctif. Branche `sim5/korrektur-kraftstoff-ohne-auto`, `e20a9a37e`, depuis le train 2 (`fb28b58a7`). Fichier : `src/modules/kraftstoff/__tests__/wilfrid-2210-schicht-ohne-auto-zaehlt-getrennt.test.js`, 6 clauses, 6 rouges.
+- Cause : `verbrauchSchaetzung.js` `wochenVerbrauch` ne contrôle que la semaine de la Schicht, jamais la case « Auto » de la cellule. Toute demande liée tombe dans `ausgezahlt`.
+- Attendu : un champ `ohneAuto` par ligne, à part de `ausgezahlt` et des quatre motifs, montré en colonne dans `VerbrauchWoche.jsx` et en ligne dans `VerbrauchMeineWoche.jsx`, libellé neuf en fin de chaque bloc de langue d'`i18n.auto.js`.
+
+| Ligne | Ajout à son pas |
+|---|---|
+| **coordination principale** (preneur, ordre de Wilfrid relayé par elle) | Le correctif, sur `sim5/korrektur-kraftstoff-ohne-auto`, banc au vert, voisins `src/modules/kraftstoff`. Entre au train 3. |
+| **Kraftstoff** | S'arrête sur ce job ; ch. 15 à son tour. Au tour qui suit la pose : mesurer à l'écran une demande sur une Schicht sans Auto, à part. |
