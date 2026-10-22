@@ -752,3 +752,40 @@ verdict est PRET, le maximum d'agents cloud (mesure Sonnet 5, correction
 Opus 5) part derriere, chacun sur un compte que personne d'autre ne tient.
 
 **22.10, 13 h 50 — S028 relié à BLANC-S1-chap3-005, tranché par la coordination (délégation de Wilfrid, hors des trois réserves : aucun droit ne bouge).** S1-planung a prouvé que le refus de NamensWahl sur S028 n'est PAS une perte d'écriture : c'est un refus de porte MOTIVÉ (Prüfungsschein manquant pour les 5 salariés) — donc tout le verrou de la campagne (S1-ma, Kraftstoff, LN 17-19, Fuhrpark, Unterkunft, Fahrgemeinschaft, Material, QM) remonte en réalité à BLANC-S1-chap3-005 (les quatre créations de pièces sous Verwaltung — S013/S017/S019/S020 — ne persistent jamais, aucun toast, aucune requête). **Décision** : (1) la décision du 22.10 à 07h30 point 3 (réaligner sur le STAGING la règle standard de la maison pour l'écriture Verwaltung dans son propre domaine, sous chefin, sans toucher au droit du produit) n'a JAMAIS ete executee à ma connaissance — c'est la cause la plus probable des quatre créations muettes ; (2) priorité absolue : S1-bureau vérifie et pose cette réalignement si manquant, PUIS rejoue S013/S017/S019/S020 ; (3) O4 (cloud, en cours) rendra de toute façon le refus visible à l'écran — les deux se composent (O4 montre le motif, S1-bureau corrige la donnée de test qui le cause) ; (4) S1-planung continue sur ce qui NE dépend PAS d'un nom affecté (catalogue 100 SI, S029/S030 sans affectation, diagnostic KW48) — ne retente pas S028 à l'aveugle avant ce signal.
+
+## 22.10, 13 h 55 — L'ESSAI CLOUD REND SON VERDICT : PRET POUR LE MAXIMUM
+
+Branche `sim5/essai-cloud-sonnet5` (547c06b83), fichier complet
+`etat/ESSAI-CLOUD-SONNET5.json`. **VERDICT_GLOBAL : PRET POUR LE MAXIMUM**,
+sous deux reserves non bloquantes a mettre dans CHAQUE brief cloud desormais :
+
+1. **`.env` est ABSENT du conteneur cloud pour TOUS les agents** (gitignore).
+   `garde-reseau.mjs#supabaseHosts()` leve sans lui -> aucune mesure ne
+   demarre. Remede SANS secret, deux lignes seulement (`scripts/deploy-guard.mjs:30-31`) :
+   `VITE_SUPABASE_URL_STAGING="https://sbiwnyrmfroabvnbjslj.supabase.co"` et
+   `VITE_SUPABASE_URL_PRODUKTION="https://uvtruhrykxkvjutbzkup.supabase.co"`.
+2. **`chromium.launch()` SANS option echoue** (revision 1248 attendue, 1194
+   posee). Passer par `resoudreCheminChromium()` (`scripts/v10/lauf4/ecran/chromium-resoudre.mjs`,
+   deja utilise par `comptes.mjs:160-161` — les scripts de la campagne
+   partent TELS QUELS). **Ne JAMAIS lancer `npx playwright install`** : 403
+   du proxy reseau, perte de temps pure.
+
+Prouve de bout en bout : reseau (staging joignable, production BLOQUEE par
+la garde, preuve faite sans l'adresser), secret present, porte franchie avec
+p-rolle-qm (rendu, deconnecte, etat local efface), Chromium par le resolveur,
+un ecran reel lu (QM-Übersicht, build_servi=index-DDW1eYaE.js, concorde avec
+le local), un test rouge->vert->commit->push reel (`src/lib/kontakt.js#telHref`).
+
+**Deux points a retenir pour la suite** :
+- **Le canal de retour cloud->coordination est BLOQUE dans les deux sens pour
+  une reponse sollicitee** (confirme, pire que prevu) : seul git fait foi.
+  Chaque agent cloud doit pousser TOT ET SOUVENT, pas seulement a la fin.
+- **Le modele SERVI peut differer du modele CONFIGURE, silencieusement.**
+  Cet essai etait configure Sonnet 5 mais servi par Opus 5
+  (`user_switched_model: claude-opus-5`, cote utilisateur). A VERIFIER par
+  `get_session` sur chaque session cloud, pas seulement a la creation.
+
+Le checkout initial (depot lourd) prend ~10 min dans ce conteneur : a compter
+dans le temps de pose, pas un blocage. **Decision : le maximum part**, avec
+ces deux reserves dans chaque brief, et les navigateurs demarres l'un apres
+l'autre (jamais en vague — regle du 22.10 12h20).
