@@ -70,3 +70,72 @@ Dans `fix/ABW-RECHNUNGSAUSGANG-V3-IMPORT-01.md` (branche
 après le correctif, et combien de factures portaient une période au
 1er janvier avant lui (la mesure du dommage de la fausse période). Elles y sont
 consignées parce que je ne peux pas vous les dire de vive voix.
+
+---
+
+# RÉPONSE AUX QUATRE RELANCES DU COORDINATEUR (22.10.2026, 20h54 → 21h03 UTC)
+
+*(`send_message` refusé une fois de plus : `elevated_session_untrusted_device`.
+Rien n'est parti. Ce paragraphe est la réponse.)*
+
+## 1. La serrure réseau : RIEN À FAIRE ICI — elle y est déjà
+
+La consigne (« checkout de `setup-netzsperre.mjs` et `netzsperre.test.js` de
+`c018d8e19`, puis remplacer la ligne `setupFiles` 1:1 ») **ne s'applique pas à
+cette branche**. Vérifié avant de toucher à quoi que ce soit :
+
+| mesure | résultat |
+|---|---|
+| `git merge-base --is-ancestor c018d8e19 HEAD` | **oui** |
+| les deux fichiers présents | **oui** |
+| `vite.config.js` l. 128-129 | porte `"./src/__tests__/setup-netzsperre.mjs"` |
+| `git diff c018d8e19 HEAD --` sur les trois fichiers | **vide** — à l'identique |
+| `netzsperre.test.js` | **5 / 5 vert** |
+
+La raison est simple : `sim5/korrektur-checkliste-a14` est partie de
+`origin/sim5/train-2` = `fb28b58a7`, **qui est un merge de
+`origin/sim5/korrektur-r26`**. La serrure est arrivée avec le socle. Je n'ai
+donc fait **ni** checkout **ni** fusion, et je n'ai pas touché
+`vite.config.js`.
+
+## 2. Les heures UTC demandées — et une correction au registre
+
+**Tous** mes bancs larges de ce soir sur cette branche ont tourné **AVEC** la
+serrure, pas sans :
+
+| banc | résultat | heure UTC |
+|---|---|---|
+| `u3-checkliste-charte-und-sprachen` | 31/31 | ~20 h 50 |
+| `projekte` + `phasec` + les 5 bancs qui lisent `.ckl-` (30 fichiers) | 615/615 | ~20 h 55 |
+| 7 gardes i18n + charte | 65/65 | ~20 h 58 |
+| `gate-sweep` ×3 | 55/55 | **21 h 03 m 35 s** (horodaté par l'artefact lui-même) |
+| `netzsperre` | 5/5 | 21 h 09 |
+
+Seule la dernière ligne est datée à la seconde : c'est l'artefact
+`src/diagnose/gate-sweep.json` qui s'horodate (`erzeugtAm
+2026-10-22T21:03:35.872Z`). Les autres, je les donne comme des **à-peu-près
+honnêtes**, pas comme des mesures — je n'ai pas horodaté chaque lancement, et
+je ne vais pas fabriquer des secondes.
+
+**Là où le trou existe vraiment**, et ta consigne de sécurité est juste pour
+elles : mes **deux autres** branches n'ont pas la serrure **du tout**.
+
+```
+origin/sim5/korrektur-rechnungsausgang   setup-netzsperre.mjs : ABSENT
+origin/sim5/korrektur-chat-203           setup-netzsperre.mjs : ABSENT
+```
+
+Le travail A18 et 203 a donc bien tourné sans serrure. Je ne les ai pas
+rattrapées de ma propre initiative : elles sont livrées, et y repousser
+toucherait des branches que tu es en train de fusionner. **À toi de dire** si
+tu veux la serrure posée dessus ou si le train la leur apporte.
+
+## 3. Sur « QM l'a reclassée écran à construire » (248221188)
+
+Pris en compte, et c'est bien ce qui est livré. Mais pour le registre : la note
+29 **n'a pas été amendée sur ton relais**. Elle l'a été parce que Wilfrid a
+parlé **directement dans ma session**, mot pour mot. `3e3a120e0` et
+`248221188` sont des commits de sessions cloud ; ils établissaient que tu avais
+écrit la citation, pas que Wilfrid l'avait dite. C'est la distinction sur
+laquelle j'avais réservé A14, et elle tient : c'est la parole directe qui a levé
+la réserve.
