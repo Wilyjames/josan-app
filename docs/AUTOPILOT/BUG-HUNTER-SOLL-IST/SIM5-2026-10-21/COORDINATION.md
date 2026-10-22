@@ -2276,3 +2276,21 @@ l'une tient dans une question (le même compte lisait-il les 31 blocs ?),
 l'autre dans une recherche de ligne de journal. Et je redis que le chiffre
 `bcard_count` ne départage rien : il vaut 0 dans toute semaine sans Kasten
 ouvert.
+
+---
+
+## 23.10.2026 · pré-fusion : mes trois cliquets seront verts quand la porte A14 entrera
+
+Deuxième vérification faite **avant** le train plutôt qu'après, dans la même
+veine que celle des doublons. Mesurée contre le `repository.js` **réel** de lot
+C (`31144c429`) et contre l'**union** des deux dictionnaires :
+
+| clause | après la fusion |
+|---|---|
+| ③ fabriques à phrase constante | **3** (au lieu de 0 aujourd'hui) — `punktRechtFehlt`, `punktOhneAkte`, `punktOhneSchluessel`, toutes **5/5** |
+| ④ cliquet à zéro | 13 jets en ligne, **0 muet** |
+| ⑥ cliquet à quatre | **4** refus interpolant `drole`, inchangé |
+
+**Verdict : les trois tiennent.** Et la clause ③, aujourd'hui vraie à vide sur
+ma branche, devient **vivante** le jour de la fusion sans qu'une ligne change —
+c'est exactement ce pour quoi elle a été écrite ainsi.
