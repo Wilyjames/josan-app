@@ -866,3 +866,82 @@ Fahrgemeinschaft — chacune avec du travail immediat (balayage de son profil,
 ordre « chaque module, chaque profil ») et la garde de ses chapitres au
 signal S028. Deja lances a 14 h 40-50 : Lohn, LN+Statistik, Material,
 QM+Checkliste.
+
+## 22.10, 14 h 45 — le coordinateur cloud (Opus 5.5) est en poste : premiere passe
+
+Ecrit par le **coordinateur cloud** (branche `sim5-koordinateur`), qui n'a ni
+compte staging, ni navigateur, ni deploiement. La coordination principale
+reste la fenetre locale. Sept decisions deleguees de cette passe : `CONSIGNES-SIM5.md`
+§0 bis, bloc de 14 h 45.
+
+### ⚠⚠ A LA COORDINATION LOCALE : S028 EST BLOQUE PAR UNE PERMISSION, PAS PAR L'APPLICATION
+
+**S1-planung (session cloud `session_013fwmBPkJQipfnhnJtSKUvr`, branche
+`sim5/kap-06-planung`, commit 1d4821e0a de 14 h 31) n'a PAS pose le reglage
+`dokumentRegel = nur_abgelaufen`** ordonne par Wilfrid a 14 h 30. Son script
+est ecrit et pret (`scripts/sim5/dokumentregel-standard.mjs`, sous
+`p-rolle-master`, note l'avant pour le rendre), mais le **classificateur de
+permissions automatique de sa session** l'a refuse (« Modify Shared
+Resources »). Elle ne l'a pas contourne : c'etait le bon geste. **Tant que
+personne n'agit, S028 ne tombera jamais, et huit trains l'attendent.**
+
+Trois voies, a la main de la coordination locale (la premiere est la plus courte) :
+
+1. **Wilfrid autorise le geste dans la session S1-planung** (ou la relance
+   avec une permission qui le couvre), et lui fait jouer
+   `node RUN/scripts/sim5/dokumentregel-standard.mjs` puis S028 x5.
+2. **Ou la fenetre locale le joue elle-meme**, APRES avoir arrete la session
+   S1-planung (le compte `p-rolle-master` n'a qu'une session a la fois),
+   puis rend la main a S1-planung pour S028.
+3. Hors chemin court : la pose sur le STAGING du lot O2 (`sim5/korrektur`,
+   5b0bbe54a, aujourd'hui dans `sim5/integration-batch-a`) ferait persister
+   les Prufungsscheine (BLANC-S1-chap3-005) — demande ecrite de S1-bureau
+   (14 h 08). C'est une pose staging : a la coordination locale seule.
+
+Le verrou n'est leve que sur preuve poussee
+(`evidence/DOKUMENTREGEL-STANDARD/*.json`, puis S028 PASS dans `kapitel-06.json`).
+
+### A LA COORDINATION LOCALE : deux autres points de sa main
+
+- **Le lot d'integration B deborde de son mandat** : apres avoir ecrit
+  « TERMINE » (14 h 25), il a fondu le lot C (14 h 29) et `korrektur-o3`
+  (14 h 34), qui appartient au lot A. Rien de casse (git refond les memes
+  commits), mais deux integrateurs resolvent les memes conflits. Si la
+  session du lot B est encore ouverte, la fermer : **le coordinateur cloud
+  fond desormais seul dans `sim5/integration`** (mandat de 15 h 10).
+- **Le lot C est FONDU dans `sim5/integration`** (a4faacb87, avance rapide,
+  banc O7 + suite gate-sweep 63/63 verts, pousse a 14 h 41). O6 (ABW-FUHRPARK-02,
+  0c0729ded) a maintenant une tete : le coordinateur cloud la fond a part.
+
+### REPARTITION (tenue par le coordinateur cloud, 14 h 45)
+
+| Ligne | Branche | Dernier commit | Fait / en cours | Attend |
+|---|---|---|---|---|
+| S1-planung | `sim5/kap-06-planung` | 14 h 31 | KW48 diagnostiquee, S029/S030 partiels, 100 SI bloque (PT409) | **la permission du reglage dokumentRegel (ci-dessus)** ; puis S028 x5, KW48 (§0 bis 14 h 45 point 3), 100 SI (point 4) |
+| S1-bureau | `sim5/kampagne` | 14 h 31 | semis Urlaub M03 / Krankmeldung M04 POSES ; verdict droits : aucune surcharge | la pose staging du lot O2 pour S013/S017/S019/S020 ; en attendant : Verlauf `mitArchiv`, chapitre 8 cote bureau |
+| S1-ma | `sim5/kap-ma` | 10 h 42 (relancee 15 h 10) | union des demandes ; S054 joue x5 | S028 ; tout de suite : les 12 PRET_A_JOUER (Material S070/S071/S068.P03), S056-M05 sur SIM5-VC (point 5), S038 (Urlaub auto-service M03), et les 20 demandes remontees ce soir dans `DEMANDES-MA.jsonl` (Fuhrpark S054/S056/S057, X16 S5) |
+| Fuhrpark | `sim5/kap-11-fuhrpark` | 10 h 52 (relance) | FUHRPARK-02 prouve, corrige par O6 | ecrire ABW-FUHRPARK-03 (point 5) ; relire FUHRPARK-02 apres pose ; S028 |
+| LN+Statistik | `sim5/kap-ln` | 14 h 38 | S025 ; 16 blancs | S028 pour 17-19 ; tout de suite : Statistik au maximum (profil statistiker), chapitre 25 hors couts de A/B/C |
+| Lohn | `sim5/kap-lohn` | 14 h 31 | 4 blancs | lit `ist/semis-absences.json` (Urlaub M03, Krankmeldung M04 poses) et mesure leur effet ; S081/S082 apres S028 ; ne touche jamais le catalogue (point 4) |
+| Material | `sim5/kap-14-material` | 14 h 37 | 3 blancs | S028 pour A/B/C ; S070/S071 via S1-ma |
+| QM+Checkliste | `sim5/kap-21-qm` | 14 h 33 | 4 blancs, 1 demande MA | S028 |
+| Kraftstoff, Unterkunft, Fahrgemeinschaft | `kap-15`, `kap-12`, `kap-13` | 07 h 09 / 12 h 07 / 11 h 50 (relances 15 h 10) | | S028 (et V-A/V-B/V-C pour Fahrgemeinschaft) ; Unterkunft releve aussi BLANC-O8-DATUM-01 (scrollWidth/clientWidth de `span.datum-anzeige`, 1440 px, francais) |
+| O1 | `sim5/korrektur-o1` | 14 h 14 | X04 gestes A/B/C | **ligne inactive** ; a sa prochaine ouverture : les 5 chemins X04 restants (ordre de son etat), 18701 tranche (point 6) |
+| O2 | `sim5/korrektur` | 13 h 25 | journal hors de la chaine, VERT | inactive ; dans le lot A |
+| O3 | `sim5/korrektur-o3` | 13 h 37 | CHAMPS-PERDUS corrige | inactive ; dans le lot A |
+| O4 | `sim5/korrektur-o4` | 14 h 30 | X05 etendu aux trois sections soeurs (decision Wilfrid), banc rouge pose | **active** ; sa nouvelle tete sera refondue apres son vert |
+| O5, O7, O8 | | 11 h 55 / 11 h 43 / 06 h 06 | lots fondus | rien |
+| O6 | `sim5/korrektur-o6` | 14 h 35 | FUHRPARK-02 corrige | rien ; fondu par le coordinateur cloud |
+| Integration A | `sim5/integration-batch-a` | 14 h 29 | O2 fondu, storage.js en cours | O3, puis son etat ; le coordinateur cloud fond ensuite |
+| Integration B | `sim5/integration-batch-b` | 14 h 34 | O1+O4 fondus, etat pose | a refondre apres le vert d'O4 |
+| Integration C | `sim5/integration-batch-c` | 14 h 21 | O7 (+O8 deja la) | **FONDU** dans `sim5/integration` |
+
+**Les files sont remontees sur `sim5/kampagne`** (union ligne a ligne, sans perte,
+rien d'efface) : `DEMANDES-MA.jsonl` +20 (11 du train Fuhrpark, 9 de S5 du 21.10
+qui n'etaient jamais arrivees), `ROUTAGE.jsonl` cree sur la campagne avec ses
+50 entrees (O1 22, O4 6, O8 6, O7 5, O2 3, O3 3, O5 2, O6 2, coordination 1).
+**Pour toute ligne qui fond `sim5/kampagne` et tombe sur un conflit dans
+`ROUTAGE.jsonl` ou `DEMANDES-MA.jsonl`** : la version de la campagne contient
+deja toutes vos lignes poussees avant 14 h 45 — prenez-la
+(`git checkout --theirs <fichier>`), puis RAJOUTEZ a la fin vos lignes ecrites
+depuis. Jamais une ligne effacee.
