@@ -316,6 +316,11 @@ export const AKTION_LABEL = {
   buero_monat_geprueft: "Büromonat geprüft",
   buero_monat_geschlossen: "Büromonat geschlossen",
   checkin_gebucht: "Check-in gebucht",
+  // 22.10.2026 · A14 — le code que `aktenRepository.punktGeprueft` emet. Sans
+  // libelle il retombait sur le repli brut (« checkliste punkt geprueft »),
+  // donc hors de tt() : l'ecran qui prouve QUI a vise QUOI aurait dit le quoi
+  // en allemand bricole, et c'est le defaut K-1676 lui-meme.
+  checkliste_punkt_geprueft: "Checkliste: Punkt abgezeichnet",
   datei_geloescht: "Datei gelöscht",
   demo_global_an: "Demo-Modus eingeschaltet",
   demo_global_aus: "Demo-Modus ausgeschaltet",

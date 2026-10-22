@@ -163,8 +163,15 @@ describe("UNITÉ · ③ la section est celle de l'Auftrag, l'autre dit « entfä
     expect(e.sektion).toBe("A");
     expect(e.auftrag).toBe(L.AUFTRAG.JOSAN);
     // Wortlaut 254 : la ligne EST l'article planifié, et son SOLL la quantité du plan.
+    //  22.10.2026 · A14 — `schluessel` EST ENTRÉ DANS LA LIGNE, et ce banc le
+    //  nomme plutôt que de l'ignorer. Le `nr` est une POSITION dans le plan ;
+    //  depuis que la case OK se coche (note 29 amendée), une coche rangée sur
+    //  le numéro migrerait d'un article à l'autre au premier changement de
+    //  plan. Elle se range donc sur cette clé. Ici, « FA Muster 600 » n'a pas
+    //  d'artikelId : sa clé est son NOM normalisé, et c'est tout ce que la
+    //  maison sait de lui.
     expect(e.tabellen.a4, "une ligne par article planifié, rien de plus")
-      .toEqual([{ nr: "A.4.1", material: "FA Muster 600", soll: "600 m", ist: null }]);
+      .toEqual([{ nr: "A.4.1", schluessel: "n:fa muster 600", material: "FA Muster 600", soll: "600 m", ist: null }]);
     const b = [...e.tabellen.b1, ...e.tabellen.b2, ...e.tabellen.b3, ...e.tabellen.b4];
     expect(b.length, "les huit lignes de contrôle de B existent toujours, et UNE ligne de matériel").toBe(9);
     expect(b.every((z) => z.entfaellt === true)).toBe(true);
@@ -175,8 +182,10 @@ describe("UNITÉ · ③ la section est celle de l'Auftrag, l'autre dit « entfä
     const e = entwurf(A20);
     expect(e.sektion).toBe("B");
     expect(e.tabellen.b2.find((z) => z.nr === "B.2.1").angabe).toBe(FREMDFIRMA);
+    //  Celui-ci, lui, EST au catalogue : sa clé vient de l'artikelId, donc un
+    //  renommage ne lui ferait pas perdre sa coche (A14).
     expect(e.tabellen.b4, "le Sh2 de la maison suit l'Auftrag, sur SA ligne")
-      .toEqual([{ nr: "B.4.1", material: "SH2 Scheibe", soll: "6 Stk", ist: null }]);
+      .toEqual([{ nr: "B.4.1", schluessel: "a:std-sh2-scheibe", material: "SH2 Scheibe", soll: "6 Stk", ist: null }]);
     const a = [...e.tabellen.a1, ...e.tabellen.a2, ...e.tabellen.a3, ...e.tabellen.a4];
     expect(a.length, "les huit lignes de contrôle de A existent toujours, et UNE ligne de matériel").toBe(9);
     expect(a.every((z) => z.entfaellt === true)).toBe(true);
