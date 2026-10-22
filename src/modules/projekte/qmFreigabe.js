@@ -36,7 +36,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
-import { logEreignis, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
+import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
 import { berlinDatum } from "../../lib/dates.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
@@ -121,7 +121,7 @@ export function freigabeAlsText(freigabe) {
 
 /** Trace : un journal muet ne fait jamais échouer l'acte, mais il se plaint. */
 async function spure(e) {
-  try { await logEreignis({ domaene: "projekte", ...e }); }
+  try { await ohneWarten(logEreignis({ domaene: "projekte", ...e })); }
   catch (err) { console.warn("[qm-freigabe] Verlauf", err); }
 }
 
