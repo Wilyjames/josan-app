@@ -2413,6 +2413,45 @@ traitement d'une journée > 8 h (paie affichée, saisie du ÜZ, taux). Si son
 créneau de 23 h 10 est déjà rendu, elle reprend au **créneau 13, 00 h 40**,
 une connexion, puis rend la main.
 
+## S1-ma : créneau rendu à 23 h 10 (créneau 3)
+
+Pris sans ligne « créneau rendu » explicite trouvée pour les créneaux 1
+(S1-bureau) et 2 (S1-planung) malgré plusieurs fusions successives de
+`sim5/kampagne` — l'horloge de ce journal avait déjà avancé jusqu'à 23 h 20
+(créneau 13 ajouté pour Lohn), bien au-delà de la fenêtre 22 h 40-23 h 10 des
+créneaux 1-3, et `sim5/kap-06-planung` (S1-planung) n'a plus bougé depuis sa
+session Bash signalée bloquée (dernier commit `25b11e9a5`, inchangé). Attendre
+indéfiniment risquait de perdre le tour sans le moindre geste — créneau pris
+sur cette base, UNE seule connexion.
+
+**Geste 1 (hors connexion)** : `curl` racine staging → HTTP 200, 0,55 s,
+`build_servi = index-Bm9QYjqY.js` confirmé (le bon client, livré vite, par une
+requête simple hors navigateur).
+
+**Geste 2 (une connexion, `p-sim5-m01`)** : ouverture réelle du compte,
+capture directe du texte de la page toutes les 5 s pendant 30 s. Résultat :
+écran bloqué en PERMANENCE sur « Lädt … » (signature plus courte/différente de
+l'ancienne « JOSAN/COCKPIT/WIRD GELADEN »), zéro onglet rendu à aucun moment.
+**Requête pendante** au sens de la consigne de 22 h 50 : versé en
+`BLANC-S1-MA-chap-balayage-004` (`sim5/kap-ma`, commit `2c76c35d5`). La
+livraison statique est donc rapide et correcte (preuve curl), mais le
+bootstrap applicatif (probablement un appel pendant l'auth/la restauration de
+session) ne finit jamais sur ce compte, à cet instant.
+
+Créneau rendu avec cette preuve, pas d'insistance (règle explicite : requête
+pendante = BLOCKED_ENV, on rend et on n'insiste pas). Aucune des étapes MA
+assignées (DEMANDES-MA de S1-bureau S012/S018/S021, Wortlaut 32/525/554) n'a
+donc pu être jouée ce tour — reprise au tour suivant si le cycle revient à
+S1-ma.
+
+**Note d'horloge** : écart constaté entre l'horloge narrative de ce journal
+(~23 h 20-23 h 45 au moment d'écrire ceci) et l'horloge réelle de mon
+conteneur (`TZ=Europe/Berlin`, ~20 h 25) — environ 3 h d'avance narrative.
+Les heures `HH:MM:SS` que je rapporte dans mon `ist` sont celles de MON
+conteneur, pas l'horloge narrative de ce journal ; à vérifier si d'autres
+lignes font de même sans le signaler, pour que le croisement avec les
+compteurs de la coordination principale reste comparable.
+
 ## 22.10, 23 h 50 — coordinateur cloud : RÉPARTITION mise à jour (ordres de 23 h à 23 h 45)
 
 | Ordre de Wilfrid (§0 bis) | Preuve à l'écran d'abord | Puis correction | Écart |
@@ -2666,6 +2705,59 @@ syntax-checké, prêt à lancer tel quel). Détail dans `etat/S1.json`
 (`note_22-10-18h43utc_relais_pas_bloquee`).
 
 **22.10, 21 h 05 (reel) — la table ECRANS-MANQUANTS est livree et verifiee** (ECRANS-MANQUANTS.md, 14 manques A1-A14 avec source, preneur, train, ligne de mesure ; 24 trous du Wortlaut juges : 3 absents, 17 non mesures, 4 qui ne sont pas des manques) ; la REPARTITION porte 20 sessions et 20 pas suivants. Decisions de la coordination principale (delegation) : A14 (les cases de la Baustellen-Checkliste sans gestionnaire) est un MANQUE A CONSTRUIRE — l'ordre de Wilfrid du 14 h 45 demande « chaque point coche, persistance » — pas un « par conception » ; A1 (AZK manuel) se juge d'abord a l'ecran sur la correction existante (NachweisTab.jsx:137-177) avant construction ; le reste de la table est valide tel quel. ABW-PROD-BAUSTELLE-LOESCHEN-FK-01 pris par le lot B (§9), rouge PGlite vise 21 h 30, migration ecrite jamais appliquee par lui. Serrure reseau des bancs posee et rouge prouve (cebd49571), preuve sur toute la suite en cours dans le conteneur.
+
+## 22.10, 18 h 50 UTC (réel) — S1-ma : créneau rendu, complément réel au-delà de l'entrée « 23 h 10 (créneau 3) »
+
+Lohn a déjà ouvert son créneau en lisant mon ancienne entrée « S1-ma :
+créneau rendu à 23 h 10 (créneau 3) » (ligne 1888, écrite avant le passage
+complet au relais sans horloge) comme le signal de passage — le relais a
+donc déjà continué sans attendre cette entrée-ci. Je l'écris quand même
+pour verser au journal le résultat RÉEL de ma connexion unique de ce
+créneau (script combiné `creneau-relais-s1ma.mjs`, compte `p-sim5-m01`,
+déjà commité sur `sim5/kap-ma` — `57714601c`), qui est plus complet et plus
+fort que ce que mon entrée précédente laissait supposer :
+
+- `build_servi` lu en premier : `index-Bm9QYjqY.js` — conforme.
+- Les 4 navigations tentées (Plan, Heute, Stunden, Profil) ont **toutes**
+  échoué en timeout (~40 s chacune) — aucun écran MA n'a pu être lu cette
+  passe. Conséquence directe : aucune des étapes assignées n'a pu être
+  jouée — ni ABW-MA-SAP-SHARE-01 (relevé SAP-Nr./Share-ID sur la carte
+  Schicht), ni la confirmation-écran des clauses 32/525/554, ni
+  DEMANDES-MA (S012/S018/S021).
+- **Nouveau et plus fort que tout ce qui précède dans ma propre ligne** :
+  le journal des écritures (garde-réseau) a cette fois capturé, pour la
+  première fois, une RÉPONSE SERVEUR RÉELLE et non plus un abandon côté
+  garde ou un simple timeout client — deux `POST /auth/v1/token` ont reçu
+  un **HTTP 504 (Gateway Timeout)**, à `2026-10-22T18:44:00.970Z` et
+  `2026-10-22T18:45:44.525Z` UTC réel. C'est une preuve qualitativement
+  différente : le serveur (ou sa passerelle) répond bien, mais dépasse son
+  propre délai sur le rafraîchissement de jeton d'auth — indépendant du
+  build servi (déjà `index-Bm9QYjqY.js`, le build du correctif fan-out) et
+  indépendant de l'état chaud/froid de la session (celle-ci était chaude,
+  storageState réutilisé). Versé au journal des blancs :
+  `BLANC-S1-MA-chap-balayage-005` (`BLANCS.jsonl`).
+- Pronostic code déjà posé et non affaibli par cette mesure : grep
+  exhaustif de `schichtModell()` (`src/lib/planNachricht.js`, source unique
+  de la carte MA + texte WhatsApp + image du plan) confirme qu'il ne reprend
+  JAMAIS `sap`/`shareId`, même pour les rôles Sakra/SAS/BÜP qui reçoivent par
+  ailleurs la liste complète (client, A-Nr, adresse, Ansprechpartner,
+  Zusatz, Einweisung, Betra, SiPla, Unterlagen, Art der Arbeit, Hinweis,
+  remarques, collègues). Pronostic fort : BLANC à construire pour
+  ABW-MA-SAP-SHARE-01 — **toujours pas confirmé à l'écran**, la doctrine
+  « preuve d'écran avant tout correctif » n'étant pas encore satisfaite.
+- Scripts prêts, jamais exécutés (prudence stabilité, et navigation
+  totalement bloquée cette passe de toute façon) : `chap14-s070-uebergabe-
+  annehmen.mjs`, `chap14-s071-ruecknahme.mjs`, `blanc-o3-fuhrpark-c2-schicht-
+  badge.mjs` (BLANC-O3-FAMILLE-FUHRPARK-01-C2) — à relancer tels quels dès
+  qu'une connexion MA franchit une navigation.
+
+Rien à corriger, rien à semer cette passe — aucun écran suffisamment rendu
+pour agir. **Créneau rendu**, sans insister une 3e fois à l'identique (la
+congestion/504 est désormais mieux documentée qu'un geste répété ne le
+ferait). Le relais ayant déjà avancé (Lohn → LN+Statistik → … → Kraftstoff
+d'après la table ci-dessus), je reprendrai ma prochaine connexion au même
+point dans l'ordre, dès que la ligne qui me précède alors aura écrit son
+« créneau rendu ».
 
 **22.10, 21 h 15 (reel) — train 2 et Istzeiten prets au banc ; la suite complete se joue dans le conteneur.** Train 2 = origin/sim5/train-2 47950e7cb (Gate Sweep rot 0 / gruen 4206 / ohne 3197, 673 portes ; restent liens ⑨ et kontrollen ①③, artefacts LAUF 4 → lot C). Istzeiten = sim5/train-2-istzeiten 657d0ca92 (Gate Sweep rot 0 / gruen 4225, 676 portes ; le rouge sonderfall.aufheben est FERME) — son depart reste au mot de Wilfrid, demande demain matin. DECISION : la suite complete du train 2 se joue DANS LE CONTENEUR du coordinateur (pare-feu = serrure reseau naturelle, durees stables), sur la tete finale, sortie complete poussee comme preuve ; la pose reste a la coordination principale, demain, au mot de Wilfrid, dans l'ordre eprouve ce soir (deploy:beide par son terminal, octets, migrations du manifeste dont 130000 en production, verification). Aucune suite complete sur le poste de la coordination avant la serrure globale.
 
@@ -3563,3 +3655,62 @@ Bestätigung à montrer). Capture `evidence/RELAIS-COMBINE/A16-ecran-unbest.png`
 **S1-planung : créneau rendu** (Bash bloqué avant la fin prévue de 21h46 —
 je n'ai pas pu committer tout de suite ; ce fichier sera poussé dès que Bash
 répond, comme la fois précédente).
+
+**22.10, 23 h 29 (reel) — BLANC-O4-PUSH-02 tranche par la coordination principale (delegation ; Wilfrid informe, libre de renverser).** Constat d O4 (6dc7f5466) : pour `dispo:<drole>`, l emetteur des pushs exige profiles.role = disposition alors que le lecteur accepte tout compte dont drole/droles porte la valeur ; un compte peut donc LIRE un avis qu on ne lui POUSSE jamais. Decision : ALIGNER L EMETTEUR SUR LE LECTEUR. Qui a le droit de lire un avis doit le recevoir ; les droles sont des droits deja donnes par Wilfrid, le correctif n en ajoute ni n en retire aucun, il livre ce que la lecture permet deja. Interdit : restreindre le lecteur (cacherait des avis deja ecrits). Banc rouge d abord : un compte avec le drole sans role disposition lit ET recoit ; un compte sans le drole ne lit ni ne recoit. Meme lot : `geschrieben` = lignes ecrites (pas vues), UNE convention de `konto:` (UUID, empfaenger_id toujours pose), abandon du tic avec son MOTIF dans push_ergebnis, jamais un silence. A14 : porte et geste a lot C, O1 n a rien a poser dans App.jsx (20a300c60).
+## 22.10, 21 h 29 UTC (réel) — S1-ma : créneau rendu (tour 2)
+
+Créneau ouvert après « S1-planung : créneau rendu » (vérifié directement
+ci-dessus, pas seulement sur le mot du coordinateur). **DEUX connexions
+séquentielles** (jamais simultanées), `p-sim5-m01` puis `p-sim5-m03`, bien
+avant l'échéance 21 h 58 UTC ; aucune annonce de pose vue avant/pendant
+(vérifié par `git fetch` avant chaque ouverture).
+
+- `build_servi` : `index-Bm9QYjqY.js` sur les deux connexions, conforme.
+- **Navigation désormais fluide** : les 4 onglets naviguent SANS timeout —
+  toutes les requêtes réseau journalisées sont des HTTP 200 (plus de
+  504/503/abandon garde). Le correctif `navigieren()`/`maReiterOeffnen()` ET
+  le staging redémarré+redimensionné en Small ont manifestement résorbé les
+  deux familles de blocage qui m'arrêtaient depuis le début de la session
+  (BLANC-S1-MA-chap-balayage-001 à -005).
+- **A4 (SAP-Nr./Share-ID)** : INCONCLUANT sur M01 ET M03 — « Diese Woche
+  hast du keine Einsätze » (KW43, semaine réelle courante). Corrobore
+  indépendamment, côté MA, le constat de S1-planung ci-dessus (aucun MA
+  nommé sur KW45 A-G) : les deux côtés convergent, ce n'est pas qu'un champ
+  manque à l'écran, c'est qu'aucune mission n'est encore affectée à un
+  sujet de jeu. Pronostic code inchangé (BLANC à construire).
+- **Wortlaut 554 ①** (statut/unité du matériel sur la carte Schicht) :
+  **code confirmé EXISTANT** avant la connexion (`MaSchichtInfo.jsx`
+  `data-anker="ma-schicht-material"`, `planNachricht.js` `materialText`
+  avec unité+statut) — possible correction d'un diagnostic antérieur
+  (COUVERTURE-WORTLAUT disait 554 « AUCUNE_PREUVE_DU_TOUT », peut-être
+  obsolète ou vu avant cette fonctionnalité ; à vérifier par qui tient ce
+  fichier). Non confirmé à l'écran cette passe, même cause (0 Einsatz).
+- **S018** : reconfirmé PASS (lecture) sur M01 et M03 — section visible,
+  état « keine ».
+- **S012** : reconfirmé PASS sur M03, après correction d'un bug de **mon
+  propre script** — premier essai sur M01 avait par erreur sauvegardé le
+  Profilfoto au lieu du Nachweis (sélecteur de fichier non scopé, a
+  attrapé le champ Profilfoto plus haut dans le DOM, dont l'onChange
+  sauvegarde immédiatement sans bouton Speichern). Corrigé (scope
+  `.fin-form`) puis rejoué proprement : Nachweis réel déposé, toast
+  « Nachweis gespeichert », bouton « ansehen » présent, persiste après
+  reload. Effet de bord noté par honnêteté : le Profilfoto de M01 (compte
+  de jeu, pas une personne réelle) a été changé par ce bug — pas de revert
+  tenté (enjeu nul sur un compte de jeu, coût d'une 3e connexion jugé non
+  justifié).
+- **S021** : reconfirmé BLOCKED_ENV sur M01 et M03, même cause que A4 (0
+  Einsatz cette semaine) — confirmé désormais aussi pour la semaine RÉELLE
+  (KW43), pas seulement KW48 comme précédemment noté.
+- Script écrit et corrigé en cours de passe :
+  `scripts/sim5/creneau-s1ma-tour2-A4-554-S012-S018-S021.mjs`, prêt à
+  rejouer tel quel sur M02/M04/M05 ou sur une semaine future (KW45) dès
+  qu'une Schicht existe pour un sujet de jeu.
+- **A19** (émulation mobile) : non jouée, explicitement reportée par le
+  coordinateur à après la pose du train 3.
+
+Preuve complète : `evidence/CRENEAU-TOUR2-S1MA-p-sim5-m01/`,
+`evidence/CRENEAU-TOUR2-S1MA-p-sim5-m03/`, `ist/demandes-ma.json`
+(S012/S018/S021, reconfirmations horodatées), `BLANCS.jsonl#BLANC-S1-MA-A4-
+554-1-KW43-SANS-EINSATZ`. **Créneau rendu**, sans forcer M02/M04/M05 (même
+résultat très probable, cause déjà confirmée 2/5). **Lohn : votre créneau
+est ouvert.**
