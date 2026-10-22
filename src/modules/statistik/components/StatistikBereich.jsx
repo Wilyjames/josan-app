@@ -244,6 +244,19 @@ function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
   );
 }
 
+// ============================================================
+//  22.10.2026 · A17 — LE MOT DE CHAQUE SEAU.
+//  Ce qui est payé sans chantier ne se répartit pas : il se MONTRE, une ligne
+//  par nature, dans le total de l'entreprise et dans aucune marge de chantier
+//  (CONSIGNES §0 bis, 22 h 38). Les clés viennent de `ohneBaustelle` du calcul
+//  central ; un seau que la maison n'aurait pas encore nommé s'affiche sous sa
+//  clé brute plutôt que de disparaître.
+// ============================================================
+const SEAU_WORT = {
+  kategorien: "Bezahlte Abwesenheiten (ohne Baustelle)",
+  mindest: "Mindestlohn-Aufstockung (ohne Baustelle)",
+};
+
 // Assemble toutes les données de rentabilité (buildGeld + Kosten + carburant).
 function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, periode, anker, sortBy }) {
   const roh = useMemo(() => {
@@ -1360,6 +1373,35 @@ export function RentabilitaetTab({ ctx, goto }) {
                 </tr></tfoot>
               </table>
             </div>
+          )}
+          {/* ============================================================
+                22.10.2026 · A17 — CE QUI EST PAYÉ SANS CHANTIER SE MONTRE ICI,
+                UNE LIGNE PAR SEAU.
+
+                POURQUOI SOUS LE TABLEAU ET NON DANS SON PIED, et c'est mesuré :
+                le n°77 tient que « le pied suit l'en-tête », et deux bancs le
+                gardent en comptant les cellules du pied dans la source même
+                (`rentabilitaet-spalten` ⑥, `agenten-lns-008` ⑦⑧). Une seconde
+                ligne au pied doublait ce compte — 24 cellules pour 12 — et
+                aurait demandé d'affaiblir une garde qui existe pour un défaut
+                mesuré. Un seau n'est d'ailleurs PAS une ligne de ce tableau :
+                le tableau parle par chantier, et un seau n'en a pas.
+
+                Ces montants sont DÉJÀ dans la Summe des Kosten ci-dessus (voir
+                `mitLohnkosten`) et dans AUCUNE marge de chantier : la décision
+                du §0 bis, mot pour mot.
+             ============================================================ */}
+          {!!(res.summe.seaue || []).length && (
+            <>
+              {res.summe.seaue.map((x) => (
+                <div className="hint" key={x.schluessel}>
+                  💠 <b>{tt(SEAU_WORT[x.art] || x.art)}</b> — <span className="tnum">{eur(x.betrag)}</span>
+                </div>
+              ))}
+              <div className="hint muted">
+                {tt("Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge.")}
+              </div>
+            </>
           )}
           {!!res.summe.defizitaer && (
             <div className="hint st-warnhint">⚠️ {res.summe.defizitaer} {tt("Baustelle(n) im Minus — im Reiter Defizit-Analyse prüfen.")}</div>

@@ -13783,6 +13783,9 @@ export default {
     "Lohn-Sonderfall gesetzt": "Cas particulier de paie marqué",
     "Lohn-Sonderfall aufgehoben": "Cas particulier de paie levé",
     "Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht": "Heures et motif obligatoires — sans les deux, rien n'est enregistré",
+    "Bezahlte Abwesenheiten (ohne Baustelle)": "Absences payées (sans chantier)",
+    "Mindestlohn-Aufstockung (ohne Baustelle)": "Complément de salaire minimum (sans chantier)",
+    "Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge.": "Payé, mais rattaché à aucun chantier — dans le total de l'entreprise, dans aucune marge de chantier.",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27546,6 +27549,9 @@ export default {
     "Lohn-Sonderfall gesetzt": "Payroll special case set",
     "Lohn-Sonderfall aufgehoben": "Payroll special case lifted",
     "Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht": "Hours and reason are required — without both, nothing is booked",
+    "Bezahlte Abwesenheiten (ohne Baustelle)": "Paid absences (no site)",
+    "Mindestlohn-Aufstockung (ohne Baustelle)": "Minimum-wage top-up (no site)",
+    "Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge.": "Paid, but assigned to no site — in the company total, in no site margin.",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41309,6 +41315,9 @@ export default {
     "Lohn-Sonderfall gesetzt": "Maaş özel durumu işaretlendi",
     "Lohn-Sonderfall aufgehoben": "Maaş özel durumu kaldırıldı",
     "Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht": "Saat ve gerekçe zorunludur — ikisi olmadan hiçbir şey kaydedilmez",
+    "Bezahlte Abwesenheiten (ohne Baustelle)": "Ücretli devamsızlıklar (şantiye yok)",
+    "Mindestlohn-Aufstockung (ohne Baustelle)": "Asgari ücret tamamlaması (şantiye yok)",
+    "Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge.": "Ödendi, ancak hiçbir şantiyeye atanmadı — şirket toplamında, hiçbir şantiye marjında değil.",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55078,6 +55087,9 @@ export default {
     "Lohn-Sonderfall gesetzt": "Przypadek szczególny płac ustawiony",
     "Lohn-Sonderfall aufgehoben": "Przypadek szczególny płac zniesiony",
     "Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht": "Godziny i powód są wymagane — bez obu nic nie zostanie zaksięgowane",
+    "Bezahlte Abwesenheiten (ohne Baustelle)": "Płatne nieobecności (bez budowy)",
+    "Mindestlohn-Aufstockung (ohne Baustelle)": "Dopłata do wynagrodzenia minimalnego (bez budowy)",
+    "Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge.": "Zapłacone, ale nieprzypisane do żadnej budowy — w sumie firmy, w żadnej marży budowy.",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -68842,5 +68854,8 @@ export default {
     "Lohn-Sonderfall gesetzt": "Caz special de salarizare marcat",
     "Lohn-Sonderfall aufgehoben": "Caz special de salarizare ridicat",
     "Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht": "Orele și motivul sunt obligatorii — fără ambele nu se înregistrează nimic",
+    "Bezahlte Abwesenheiten (ohne Baustelle)": "Absențe plătite (fără șantier)",
+    "Mindestlohn-Aufstockung (ohne Baustelle)": "Completare la salariul minim (fără șantier)",
+    "Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge.": "Plătit, dar nealocat niciunui șantier — în totalul companiei, în nicio marjă de șantier.",
   }
 };
