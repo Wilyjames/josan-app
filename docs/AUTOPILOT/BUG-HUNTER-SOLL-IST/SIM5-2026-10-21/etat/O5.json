@@ -81,6 +81,70 @@
       },
 
       "ce_que_ce_lot_ne_prouve_pas": "aucune preuve d ecran. Un banc n est pas un navigateur : ces verts disent que l app POSE l ancre, pas que le staging la rend. La relecture a l ecran revient a la ligne de mesure, et c est elle qui ferme S025."
+    },
+    {
+      "id": "FAMILLE-ABW-FUHRPARK-01 (part O5)",
+      "rendu_le": "2026-10-22T13:05:00+02:00",
+      "verdict": "CORRIGE",
+      "commits": ["eeba4ba8a"],
+      "fix": "fix/FAMILLE-FUHRPARK-01-O5.md",
+
+      "d_ou_vient_la_demande": "l ecart d origine ABW-FUHRPARK-01 a ete prouve A L ECRAN par le train Fuhrpark (BROWSER_STAGING, p-rolle-fuhrpark, build index-DDW1eYaE.js, trois fois sur trois ecrans) et corrige par O6 (536eb7bf8, src/modules/fuhrpark/hooks.js:24-33). Ce lot ne le re-prouve pas : il cherche sa FAMILLE dans le perimetre O5.",
+
+      "le_motif": "deux moities qui doivent etre REUNIES pour mordre. (1) un geste d ecriture qui rend la main avant que la relecture de la liste affichee soit faite : invalidateQueries part et ne s attend pas. (2) un ecran qui enchaine SUR CE RETOUR (setForm, setBusy, setOffenId) et se repeint donc sur le magasin tel qu il est a cet instant, c est a dire sur l etat d AVANT. Une ecriture reussie qui ne se voit pas, et que l utilisateur retente.",
+
+      "candidats_ecart": [
+        "notation/hooks.js:27-32 (useNotation) + StellungnahmeBereich.jsx:678 setForm(false)",
+        "statistik/hooks.js:220-229 (useStatistik) + StatistikBereich.jsx:1431 setForm(leer)",
+        "projekte/repository.js:191 (invalidiere, 9 portes) + ProjekteBereich.jsx:269-271 setNeuOffen(false) et setOffenId(neu.id)",
+        "ln/hooks.js:61,86,94 (useSakraLn) + SakraLnBereich.jsx:73-80 setBusy et setZiel(null)",
+        "ln/dossierRepository.js:71-76 (invalidiere, 2 portes) + LnDossier.jsx:185-186 setGrund"
+      ],
+
+      "candidats_pas_un_ecart": [
+        "audit/hooks.js (useAbweichungenWelt) : la PREMIERE moitie manque, le crochet ne porte aucun geste d ecriture, il est en lecture seule (37 lignes, un useQuery et un verdict null).",
+        "auditMappe.js (src/lib/audit/ et src/data/repositories/) : la PREMIERE moitie manque, aucun invalidateQueries ni refetch dans les deux fichiers. Ce magasin ne demande aucune relecture, donc il n en oublie aucune.",
+        "ln/anfrageRepository.js:44-47 (invalidate) : la SECONDE moitie manque, le seul appelant d ecran lu est App.jsx:21547, lnAnfrageRepository.fuerMitarbeiter(...), une LECTURE. Verdict sur ce que j ai lu, pas sur tous les ecrans possibles.",
+        "ln/hooks.js, les 40 verlaufQ.refetch() de useLnManagement : geste different. refetch() relit vraiment, et l ecran recoit deja l etat ecrit par sync(r.ln) — c est la FUSION que O6 nomme comme l alternative plus grosse. Aucun banc ne l a fait rougir : nomme, non corrige."
+      ],
+
+      "le_cas_qui_demandait_une_mesure": "useSakraLn. L ecran lui passe onSync=lnSync (App.jsx:21563), et lnSync (App.jsx:21554) est une relecture FRAICHE ET ATTENDUE : setLnState(await sGet(state:ln, {})). Le hook l attend bien AVANT refresh(). Le banc fournit donc un onSync fidele a celui-la et pose la question : la clause ③ repond que cette relecture a bien lieu et qu elle est A JOUR, mais qu elle nourrit l etat de l HOTE, pas la file ln/state dont cet ecran est fait (hooks.js:54-58). Si elle avait suffi, le banc aurait VERDI sur le code actuel et le verdict aurait ete PAS UN ECART.",
+
+      "bancs_ajoutes": [
+        "src/modules/notation/__tests__/sim5-famille-fuhrpark-01-notation-die-offene-liste.test.jsx (6 clauses)",
+        "src/modules/statistik/__tests__/sim5-famille-fuhrpark-01-statistik-die-offene-liste.test.jsx (6 clauses)",
+        "src/modules/projekte/__tests__/sim5-famille-fuhrpark-01-projekte-die-offene-liste.test.jsx (6 clauses)",
+        "src/modules/ln/__tests__/sim5-famille-fuhrpark-01-ln-die-offene-liste.test.jsx (6 clauses)"
+      ],
+
+      "les_deux_pieges_du_banc_d_o6_repris": "① le magasin double repond en UN ALLER RETOUR (ANTWORT_MS = 15) et non dans le tour de boucle de l appel : sans ce fait le banc mesure une course de micro taches et VERDIT sur le code fautif, c est ainsi que le banc d O6 a verdi deux fois avant de rougir. ② la question se pose a l instant precis ou l ecran se repeint, AU RETOUR DE L ACTION, avant toute autre attente.",
+
+      "rouge_dabord": "evidence/FAMILLE-FUHRPARK-01-O5/fix/rouge.txt — 13 echecs sur 24, et les 13 pour la bonne raison : chaque message dit la VUE (la liste deja ouverte montre la nouvelle affaire: expected false to be true ; le tableau deja ouvert montre 55, pas 45 ; la liste deja ouverte contient le projet que l ecran vient d ouvrir: expected undefined to be truthy). Chaque clause rouge prouve D ABORD par une relecture A FROID que l ECRITURE A EU LIEU : le rouge porte sur la vue, jamais sur la donnee. Les 11 deja vertes au rouge sont les gardes (④ une relecture qui echoue ne change pas une ecriture reussie en echec, ⑤ une ecriture refusee se dit toujours refusee, ⑥ l action rend ce que le magasin a ecrit) et elles le restent.",
+      "vert": "evidence/FAMILLE-FUHRPARK-01-O5/fix/vert.txt — 24 sur 24.",
+
+      "fichiers_source_touches": [
+        "src/modules/notation/hooks.js (110 -> 110 lignes)",
+        "src/modules/statistik/hooks.js (261 -> 261 lignes)",
+        "src/modules/projekte/repository.js (606 -> 606 lignes, 9 appels passes a await)",
+        "src/modules/ln/hooks.js (1326 -> 1326 lignes)",
+        "src/modules/ln/dossierRepository.js (226 -> 226 lignes, 2 appels passes a await)"
+      ],
+
+      "remplacer_jamais_inserer": "git diff --stat rend 34 insertions et 34 suppressions : aucune ligne ajoutee nulle part, les cinq fichiers gardent leur compte. Sur les 210 citations de ligne que les artefacts du LAUF 4 portent vers ces cinq fichiers, UNE SEULE tombe sur une ligne reecrite : src/modules/projekte/repository.js:265. L acte cite a ete LU et non suppose depuis la position — DECKUNG-PLAN-LAUF-4.json y nomme la porte projekteRepository.loeschen, qui vit l.330 et que ce correctif ne touche pas ; la ligne 265 porte le meme enonce qu avant, seulement attendu.",
+
+      "befunde_m4": "docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M4.jsonl relu AVANT de corriger (6 lignes). Ses constats tenus ouverts parlent du mois clos d un sejour (unterkunft), du rattachement d une facture stornee et du verrou de mois qui ne juge que le debut de la periode (ln/rechnungRepository.js, deux fois), d un Vorschuss sans acte (antraege), d un etat de trajet pris pour une presence (zeitbefund) et des deux chemins de rechnung_zeitraum_zuordnen. Aucun ne touche cette famille, aucun ne vit dans un des cinq fichiers corriges.",
+
+      "rejeu": {
+        "bancs_du_geste": "24 verts sur 24",
+        "voisins": "npx vitest run src/modules/notation/__tests__ src/modules/statistik/__tests__ src/modules/projekte/__tests__ src/modules/ln/__tests__ --maxWorkers=1 → 162 fichiers, 2317 verts (fix/voisins.txt)",
+        "gate_sweep_moteur": "4206 gruen, 0 rot, 3197 ohne, 69 ohneTor (fix/gate-sweep-moteur.txt) — IDENTIQUE au niveau de depart releve par O6",
+        "gate_sweep_banc": "3 fichiers, 55 verts (fix/gate-sweep-banc.txt)",
+        "lint": "0 (fix/lint.txt)",
+        "diagnose_json": "src/diagnose/ intact, rien de regenere ni edite a la main",
+        "pourquoi_le_gate_sweep_etait_obligatoire": "a la difference du geste d O6, qui vivait dans un hook APPELANT, deux des cinq fichiers corriges SONT des repositories : projekte/repository.js (9 portes touchees dans leur corps) et ln/dossierRepository.js (2 portes). Le correctif sort donc bien d un repository, et le moteur devait le dire."
+      },
+
+      "ce_que_ce_lot_ne_prouve_pas": "L ECRAN N A PAS ETE RELU et ce geste ne le pretend pas. Aucun compte staging, aucun navigateur, aucun deploiement ici. La relecture d ecran qui FERME ces ecarts revient aux lignes de mesure apres integration, sur les chemins que les bancs nomment : la Stellungnahme enregistree puis relue sans recharger, EIGENE KOSTEN apres une correction de montant et apres une suppression, le projet neuf ouvert par setOffenId, le Nachweis retire, la phase posee dans le dossier LN. Le bouton attend desormais la relecture, comme au Fuhrpark : un aller retour de plus sur la meme clef, et le geste n est annonce fini que lorsque l ecran dit vrai."
     }
   ],
 

@@ -127,8 +127,27 @@ Les **11 clauses vertes dès le rouge** sont les gardes : une relecture qui
 dit toujours refusée (⑤), l'action rend ce que le magasin a écrit (⑥). Elles
 étaient vertes avant et le restent après — c'est leur rôle.
 
-- rouge : `evidence/FAMILLE-FUHRPARK-01-O5/fix/rouge.txt`
-- vert : `evidence/FAMILLE-FUHRPARK-01-O5/fix/vert.txt`
+- rouge : `evidence/FAMILLE-FUHRPARK-01-O5/fix/rouge.txt` (13 échecs sur 24)
+- vert : `evidence/FAMILLE-FUHRPARK-01-O5/fix/vert.txt` (**24 sur 24**)
+
+## Aucun vert perdu
+
+| ce qui a été rejoué | résultat | fichier de preuve |
+|---|---|---|
+| voisins `notation` + `statistik` + `projekte` + `ln` | **162 fichiers, 2317 verts** | `fix/voisins.txt` |
+| Gate Sweep, moteur | **4206 gruen, 0 rot**, 3197 ohne, 69 ohneTor | `fix/gate-sweep-moteur.txt` |
+| Gate Sweep, banc | 3 fichiers, 55 verts | `fix/gate-sweep-banc.txt` |
+| lint (5 sources + 4 bancs) | **0** | `fix/lint.txt` |
+
+**Les portes sont rejouées, et ce n'était pas facultatif.** À la différence du
+geste d'O6, qui vivait dans un hook appelant, deux des cinq fichiers corrigés
+**sont des repositories** : `projekte/repository.js` (9 portes touchées dans
+leur corps : `anlegen`, `aendern`, `loeschen`, `varianteSpeichern`,
+`varianteAnnehmen`, `varianteVerwerfen`, `katalogSetzen`, `nachtragErfassen`,
+`nachtragStatus`) et `ln/dossierRepository.js` (2 portes : `phaseSetzen`,
+`phaseZuruecknehmen`). Le compte du moteur est **identique au niveau de départ**
+(celui qu'O6 a relevé : 4206 gruen, 0 rot, 3197 ohne, 69 ohneTor), et
+`src/diagnose/*.json` n'a pas été touché.
 
 ## Ce qui reste nommé
 
