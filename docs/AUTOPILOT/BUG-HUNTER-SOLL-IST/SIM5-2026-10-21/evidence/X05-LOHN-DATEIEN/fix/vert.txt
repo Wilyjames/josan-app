@@ -1,0 +1,36 @@
+# SIM5 · X05 MISSING REASON — lohn et dateien : VERT
+#
+# 12/12 sur le banc du lot, et le voisinage entier vert : les 4 rouges de
+# rouge.txt sont verts, les 8 deja verts le restent.
+#
+# DEUX VOISINS ROUGIS, NOMMES ET CORRIGES DANS LEUR LOI (R21 A1 et R21
+# reparatur) : ils citaient par son LITTERAL la ligne meme qui portait le
+# defaut — `darfSchreiben("dateien", drole)` sans son troisieme argument. Leur
+# loi ne bouge pas d un mot (« le garde est un DROIT, et le mode d affichage
+# reste — les deux conditions vraies ensemble ») ; elle est desormais citee
+# comme une LOI et non comme un litteral, et elle est PLUS FORTE qu avant :
+# le droit lu doit etre la garde du domaine.
+#
+# LES CINQ FACONS DE CASSER CETTE LOI ROUGISSENT TOUJOURS (sonde jetable, hors
+# depot) :
+#   source REELLE                                      : MATCH
+#   (a) le DROIT disparait (mode d affichage seul)      : NO MATCH -> rougit
+#   (b) le MODE D AFFICHAGE disparait                   : NO MATCH -> rougit
+#   (c) un droit qui n en est pas un (&& true)          : NO MATCH -> rougit
+#   (d) la garde lue sur un AUTRE domaine               : NO MATCH -> rougit
+#   (e) retour a la matrice FIGEE (le defaut d origine) : NO MATCH -> rougit
+#
+# BEFUNDE-M4.jsonl relu AVANT de toucher ces deux clauses : aucun constat tenu
+# ouvert ne les couvre (sa seule entree voisine porte sur
+# rechnungRepository.bestaetigen, module ln).
+# Tete : 55b12b523 + le correctif de l arbre  ·  Date : 2026-10-22T15:18:04+02:00
+
+
+ RUN  v4.1.11 /home/user/josan-app
+
+
+ Test Files  271 passed (271)
+      Tests  3140 passed (3140)
+   Start at  15:18:05
+   Duration  296.56s (transform 25.28s, setup 127.01s, import 78.68s, tests 39.57s, environment 36ms)
+

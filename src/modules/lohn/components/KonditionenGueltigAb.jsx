@@ -50,7 +50,7 @@ import { clean, euro } from "../../../lib/format.js";
 import { berlinDatum } from "../../../lib/dates.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import { darfLohnsaetze } from "../../../lib/lohnsaetze.js";
+import { darfLohnsaetze } from "../../../lib/lohnsaetze.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js";
 import {
   KONDITION_ARTEN, KONDITION_ART_LABEL,
   konditionFehler, konditionHistorie, konditionSerien,
@@ -77,12 +77,22 @@ const serieTitel = (serie, nameVon) => {
 
 export default function KonditionenGueltigAb({ sd, drole = null, toast = null, heute = null }) {
   const qc = useQueryClient();
-  const darf = darfLohnsaetze(drole);
+  // 22.10.2026 · SIM5 X05 — CETTE PORTE PORTE DEUX VERROUS, ET ILS REPONDAIENT
+  // DEUX CHOSES. `darfLohnsaetze` est le droit de VOIR (`ansichtenVon(drole)
+  // .includes("loehne")`, lohnsaetze.js:153) ; la porte, elle, est AUSSI gardee
+  // par `torWache("lohn")` (repository.js:987). « qm » voit les Loehne et
+  // n'ecrit pas le domaine : l'ecran lui offrait le geste, la porte le
+  // refusait. L'ecran demande donc aussi la garde qu'il pousse — pas une
+  // seconde liste de roles, LA MEME garde, qui lit la surcharge vivante.
+  const wacheFehler = useSchreibWache("lohn", "konditionenSetzen");
+  const darf = darfLohnsaetze(drole) && !wacheFehler;
   // Le refus se dit AVANT le clic : `title` porte la phrase, jamais une
   // chaîne vide qui laisserait le bouton muet (règle de la maison, 09.08).
   // Et c'est LA MÊME phrase que celle que la porte jette (`konditionRechtText`)
   // : deux formulations d'un seul refus finissent par se contredire.
-  const ohneRecht = darf ? "" : konditionRechtText();
+  // Le mot de la GARDE d'abord quand c'est elle qui refuse : elle nomme le
+  // domaine et le profil. Sinon la phrase de la porte, inchangee.
+  const ohneRecht = darf ? "" : (wacheFehler || konditionRechtText());
 
   const q = useQuery({ queryKey: LOHN_KONDITIONEN_QK, queryFn: () => lohnRepository.konditionen() });
   // `null ≠ []` : tant que la lecture n'a rien rendu, l'écran ne prétend pas
@@ -172,6 +182,11 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
         </label>
       </header>
 
+      {/* 22.10.2026 · SIM5 X05 — le refus A DEMEURE, pas seulement dans un
+          `title` qu'un doigt ne survole jamais. Il se lit AVANT les champs. */}
+      {!!ohneRecht && (
+        <p className="hint orange" role="status" data-testid="lohn-konditionen-schreibwache-refus">🔒 {ohneRecht}</p>
+      )}
       {befund.stand === "unbekannt" && (
         <p className="kge-leer" data-anker="kondition.unbekannt">{tt("Noch nicht gemessen — die Konditionen wurden nicht gelesen.")}</p>
       )}

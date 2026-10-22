@@ -4,9 +4,9 @@
   "role": "correction — paie et administration (Opus 5, CLOUD)",
   "branche": "sim5/korrektur-o4",
   "base": "origin/sim5/kampagne, fondue au depart de ce tour (merge 'ort', sans conflit)",
-  "maj": "2026-10-22T14:40:00+02:00",
+  "maj": "2026-10-22T15:20:00+02:00",
   "tz": "Europe/Berlin",
-  "statut": "LOT X05-MISSING-REASON RENDU ET VERT, EN DEUX PASSES. Passe 1 (matin) : la part (1) est un verdict PAS D'ECART prouve par banc sur les cinq portes, et la regle d'ecran est posee sur les quatre sections des gestes mesures. Passe 2 (apres-midi, sur decision de Wilfrid) : la regle est ETENDUE aux trois sections sœurs, ce qui TRANCHE ET FERME BLANC-O4-X05-01 — le domaine verwaltung est desormais couvert en entier a l'ecran, ses SEPT portes demandent la garde avant le clic. 36/36 vertes, 994 tests verwaltung verts, Gate Sweep 0 rouge et compte identique. Aucun droit modifie. Pousse sur sim5/korrektur-o4.",
+  "statut": "X05-MISSING-REASON rendu en TROIS passes, toutes vertes et poussees. (1) matin : verdict PAS D ECART sur le chemin du refus, prouve par banc sur cinq portes, plus la regle d ecran sur les quatre sections des gestes mesures. (2) apres-midi : les trois sections sœurs — le domaine verwaltung est couvert en entier, ses SEPT portes demandent la garde. (3) apres-midi : les domaines lohn et dateien, ou le verdict a CHANGE le lot — trois ecrans etaient DEJA CONFORMES et n ont pas ete touches, et trois trous reels ont ete corriges. abwesenheit est a O3 : ROUTE avec la recette, pas touche. 3140 tests verts sur les trois modules, Gate Sweep 0 rouge et compte identique aux trois releves precedents. Aucun droit modifie.",
   "lots_rendus": [
     {
       "lot": "X16-LANG (21.10)",
@@ -32,6 +32,11 @@
       "lot": "X05-MISSING-REASON passe 2 — les trois sections sœurs (22.10 apres-midi, cloud)",
       "statut": "RENDU — VERT",
       "resume": "UrlaubTab (urlaubSpeichern), KostenTab (kostenSpeichern) et la section Bestellungen de PsaKleidungTab (psaBestellungSpeichern, SECONDE porte du MEME composant, donc second hook et second refus). Tous les gestes d'ecriture de chaque section, pas seulement leur « + » : le crayon et le Speichern d'une ligne d'Urlaub et le ↻ du Jahreswechsel ; le + Kostenposition, son Speichern et le + de la Verpflegung par chantier ; le + Bestellung, son Speichern et le 📦 geliefert. Rouge d'abord : 5 rouges sur 36, puis 36/36. Un second voisin rougi, nomme et corrige dans sa loi (agenten-format-kosten), desserrage prouve mordant sur QUATRE facons de casser sa loi. 17 lignes pour 17, 3113 lignes avant comme apres. Detail : fix/X05-MISSING-REASON.md §9."
+    },
+    {
+      "lot": "X05-MISSING-REASON passe 3 — les domaines lohn et dateien (22.10 apres-midi, cloud)",
+      "statut": "RENDU — VERT",
+      "resume": "LE VERDICT A CHANGE LE LOT, et c est le fait principal : la maison avait DEJA appris cette lecon dans lohn, mieux ecrite que chez moi (BueroTab:102 lit darfSchreiben AVEC la surcharge — n°392, R05/A1, bloc BE l ont corrige trois fois dans ce fichier ; LohnBereich:719 de meme ; rechte.js porte deja le refus en toutes lettres, decision S19). TROIS ECRANS DEJA CONFORMES, NON TOUCHES : poser mon hook par-dessus aurait ajoute un second verrou sur la meme matiere, le defaut exact que ces decisions ont retire. TROIS TROUS REELS corriges : ① KonditionenGueltigAb:80, le droit de VOIR tenant lieu du droit d ECRIRE (qm voit les Loehne, n ecrit pas lohn, la porte le refusait) ; ② BaustellenPostfach:682, darfSchreiben sans son TROISIEME argument donc la matrice figee contre la surcharge vivante de la porte — versant ECRAN du defaut qu une autre ligne a corrige cote PORTES a 14 h (07aad1246), complement et non doublon ; ③ KlaerungTab, aucun verrou sur ses propres ecritures, latent sous la matrice standard et dit comme tel. Rouge 4/12 puis 12/12. Deux voisins R21 rougis, corriges dans leur loi, desserrage prouve mordant sur CINQ mutations dont le defaut d origine ; BEFUNDE-M4.jsonl relu avant. Un SOLL pose, non tranche par moi. Detail : fix/X05-LOHN-DATEIEN.md."
     }
   ],
   "x05_missing_reason": {
@@ -124,6 +129,18 @@
       "quoi": "Ce lot n'a pas ete rejoue A L'ECRAN.",
       "pourquoi_pas_ferme": "Aucun correcteur n'ouvre un compte staging. Ce qui est acquis est plus etroit et plus sur : ce que les cinq sections OFFRENT et ce que les cinq portes ACCEPTENT sont desormais la meme chose, lue au meme endroit.",
       "ferme_quand": "S1-bureau rejoue S010, S013, S017, S019, S020 sur un build qui porte cette branche."
+    },
+    {
+      "id": "SOLL-TO-DECIDE-X05-KONDITIONEN-01",
+      "quoi": "Quel verrou gouverne le reglage d un taux : le droit de VOIR les Loehne (darfLohnsaetze, verifie dans le CORPS de la porte) ou le domaine d ECRITURE lohn (torWache, a l ENVELOPPE) ? Pour qm ils divergent.",
+      "pourquoi_pas_ferme": "C est une question de DROIT : reserve de Wilfrid. Mon correctif prend le CROISEMENT des deux, ce qui ne retire aucun droit quel que soit le verdict (la porte refusait deja) et cesse de mentir en attendant.",
+      "ferme_quand": "Wilfrid tranche."
+    },
+    {
+      "id": "LINT-PREEXISTANT-DATEIEN-REPO",
+      "quoi": "src/modules/dateien/repository.js porte deux erreurs de lint (verlaufAkteur et istProfil importes sans usage), arrivees avec 07aad1246.",
+      "pourquoi_pas_ferme": "Fichier de MON perimetre, mais travail d une AUTRE ligne en cours : ces imports peuvent etre destines a sa suite. Je ne touche pas, je nomme.",
+      "ferme_quand": "la ligne qui a pose 07aad1246 termine son lot, ou la coordination me dit de le nettoyer."
     }
   ],
   "interdits_respectes": [
@@ -139,7 +156,7 @@
     "jamais la suite complete : bancs cibles, --maxWorkers=1, un lancement a la fois",
     "commit et push apres chaque geste utile : le rouge a ete pousse AVANT que le correctif existe"
   ],
-  "prochaine_action_exacte": "AUCUNE pour cette ligne — les deux passes sont rendues, vertes et poussees. Pour la coordination : la branche sim5/korrektur-o4 porte TROIS lots (S010-DROIT-01 du matin, puis X05-MISSING-REASON en deux passes). Trois points d'attention a l'integration, a relire et non a supposer : (1) VerwaltungBereich.jsx, que la fenetre CPU edite aussi en local dans josan-pose — mes 34 lignes (17 + 17) sont disjointes des siennes autant que je peux le voir d'ici ; (2) la clause ⑩ de agenten-11-09-rezept-pruefungsschein-funktion, desserree DEUX fois aujourd'hui (le « + Typ » ce matin, le « + Dokument hinzufügen » cet apres-midi) — les deux desserrages doivent survivre a la fusion ; (3) la clause de forme de agenten-format-kosten, desserree une fois, meme famille. Reste ouvert : BLANC-O4-X05-02, ce lot n'a pas ete rejoue a l'ecran. Et une remarque hors lot : la meme famille existe partout ou un ecran offre un geste que torWache refusera — les autres domaines (lohn, dateien, abwesenheit, meldungen…) n'ont pas ete regardes, ce qui n'est NI un verdict NI une absence de defaut.",
+  "prochaine_action_exacte": "AUCUNE pour cette ligne — les trois passes sont rendues, vertes et poussees. Pour la coordination, par ordre d importance : (1) UN SOLL A TRANCHER PAR WILFRID — SOLL-TO-DECIDE-X05-KONDITIONEN-01, quel verrou gouverne le reglage d un taux ; mon correctif ne prejuge pas du verdict. (2) abwesenheit est ROUTE vers O3 avec la recette complete, et le cas « ecran a moi, porte a O3 » (LohnabzuegeTab -> antraege) attend un arbitrage : O3 me donne un contrat de porte stable, ou O3 expose la question. (3) La branche porte TROIS lots ; a l integration, relire et non supposer : VerwaltungBereich.jsx (34 lignes, que la fenetre CPU edite aussi en local), et QUATRE graphies de bancs desserrees aujourd hui (rezept P6 deux fois, agenten-format-kosten, les deux R21) — toutes doivent survivre a la fusion. (4) Deux erreurs de lint preexistantes dans dateien/repository.js, venues de 07aad1246, nommees et non touchees. Reste ouvert : BLANC-O4-X05-02, aucun de ces lots n a ete rejoue a l ecran.",
   "blancs_fermes_par_ce_lot": [
     {
       "id": "BLANC-O4-X05-01",

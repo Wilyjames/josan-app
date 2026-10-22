@@ -75,7 +75,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import {
-  DISPO_ALLOW, SCHREIB_BEREICHE, DROLE_LABEL, darfSchreiben, setSchreibRechteAktuell,
+  DISPO_ALLOW, DROLE_LABEL, darfSchreiben, setSchreibRechteAktuell,
 } from "../../../lib/roles.js";
 import { ansichtenVon } from "../../../lib/roles.js";
 import { torWache } from "../../../lib/torwache.js";
