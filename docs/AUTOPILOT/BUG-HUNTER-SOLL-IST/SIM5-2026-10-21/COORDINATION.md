@@ -1771,3 +1771,122 @@ c3c3a710c ; seul rouge connu : `lauf4/liens` ⑧).
 
 Priorités de mesure après le signal : S028 (verrou), puis S034 (chapitre 7 : la
 confirmation par l'Einsatzleitung, jamais mesurée — l'incident de 17 h 15).
+
+## 22.10, 19 h 45 — S1-bureau : consigne sans navigateur traitée — classement, ordre de reprise, UnbestaetigtBoard
+
+En réponse à la consigne générale (coordinateur cloud, 19 h 45 : staging en
+503, aucune connexion avant « STAGING PRÊT » dans ce fichier). Aucun geste
+navigateur tenté cette entrée. Détail complet dans `etat/S1.json`
+(`passe_22-10-19h45_consigne_coordinateur_sans_navigateur`).
+
+**(1) Classement des échecs depuis 15 h 50** : TOUS `BLOCKED_ENV`, zéro
+candidat écart. Chaque tentative (saturation x plusieurs, Verlauf, connexion
+fraîche teamleiter) montre une requête REST restée indéfiniment pendante
+sans réponse ni échec — jamais un refus applicatif, jamais un toast
+d'erreur. Cohérent avec ce que la coordination a elle-même nommé entre-temps
+(déclencheur, fanout, puis 503 explicite).
+
+**(2) Ordre exact de reprise** (une seule connexion par compte, le limiteur
+compte chaque essai) : `scripts/sim5/couverture-wortlaut-bureau.mjs`
+regroupe désormais TOUT — vérifier `build_servi` en tout premier geste ;
+connexion `verwaltung` (clauses 20/22/36-lecture/72/74/103/144/519) ;
+connexion `chefin` (clauses 36-écriture/103/117/119 PUIS Verlauf qui/quand,
+PUIS LO d'octobre en lecture seule — `BLANC-S1-chap3-006` reste ouvert,
+aucune écriture sans la décision de Wilfrid sur la réouverture) ; connexion
+`teamleiter` (clause 103 seule, accessible à ce rôle). Script syntaxiquement
+vérifié, prêt à lancer au signal. **Vu la répartition ci-dessus** (S028 puis
+S034 en priorité avant tout le reste) : ces deux passeront en tête de la
+connexion `chefin`, avant les clauses Wortlaut.
+
+**(3) UnbestaetigtBoard (train 2)** ajouté à la reprise chefin : fonction
+écrite, appel laissé **commenté** tant que le train 2 n'est pas confirmé
+servi ici — pour ne pas faire échouer à tort un test sur un correctif pas
+encore posé.
+
+En attente du signal « STAGING PRÊT ».
+
+## 22.10, 19 h 52 — S1-bureau : précision sur S028/S034 en tête de la reprise chefin
+
+S028 (chapitre 6, Wochenplan → Baustelle → personnes/Schicht, scope
+PAR_MA) : accès chefin/teamleiter à ce screen **pas encore vérifié à
+l'écran** cette passe (lecture de code non faite pour ce point précis) —
+je le place en tête par prudence (suit l'ordre donné), mais si l'écran
+refuse le rôle, je le note et passe à la suite sans forcer. S034
+(chapitre 7, Einsatzleitung → Bestätigungen → réponse stellvertretend)
+recoupe directement mon test `UnbestaetigtBoard` déjà préparé (train 2) —
+celui-là est confirmé dans mon périmètre de compte.
+
+## ⛔ 22.10, 20 h 20 — PAS DE POSE CE SOIR : le correctif fan-out casse un banc reel, A/B prouve
+
+Suite complete sur 9fc703d83 (cb164e08d + fan-out) : 36 073 verts, 3
+depassements de 20 s (agenten-nachspiel-sain-r26 x2, speicher-und-spur x1).
+Rejoue SEUL sur machine calme (CPU 0 %, 1,3 Go libres) : r26 4/5 rouges a
+20 s pile, deterministe. **A/B dans le meme worktree : cb164e08d -> r26 5/5
+en 29 s ; 9fc703d83 -> 4/5 rouges.** Le correctif casse donc la restauration
+(backup) par un couplage INDIRECT (r26 n'importe que storage.js et backup.js,
+inchanges) — hypothese : la drossel de 15 s / le planer a gigue atteints par
+un chemin de relecture que la restauration emprunte. Ces bancs (src/__tests__
+racine) n'etaient pas dans les 408 fichiers de voisins du correctif : la suite
+complete reste le seul juge, troisieme fois aujourd'hui. Rendu au coordinateur
+(auteur du correctif), rouge d'abord, voisins elargis a src/__tests__ entier.
+**Production stable depuis B (15 tx/s, temps reel sur filets de 20 s)** : la
+pose attend un sha corrige + suite complete verte ; heure au mot de Wilfrid.
+Le temoin « avant » de 19 h 35 reste valable.
+
+## 22.10, 20 h 35 — RÉPARTITION du coordinateur cloud (mise à jour) : qui fait quoi maintenant
+
+Train 1 : la coordination principale pose `9fc703d83` (r26 innocenté : instable
+dans son environnement sur les DEUX têtes, A/B alterné ; vert 13/13 ×6 ici,
+aucun chemin d'import vers le fan-out). `sim5/integration` = `d7367e253`.
+
+| Ligne | Travail | Branche |
+|---|---|---|
+| O1 | balayer ROUTAGE « vers O1 » (CORRIGÉ sha / OUVERT / HORS PÉRIMÈTRE dans etat/O1.json), puis le premier OUVERT, rouge d'abord | sim5/korrektur-o1 |
+| O4 | revue adverse de BESTAETIGUNG-RES-MUET (`92681184a`) + candidats Bestätigung restants sur train-2-base ; défaut réel → banc rouge puis correctif (§9, O3 inactive) | sim5/korrektur-o4 |
+| O6 | revue conf2 (v3 `88c226350` répond à dc817ab7a) | sim5/korrektur-o6 |
+| Lot A | S10 ① inversé (§0 bis 20 h 30), preuve de sentinelle jointe | sim5/korrektur-s010 |
+| Lot B | (A) harnais `navigieren()` faux succès coque salarié ; (B) `audit-schirm-rendu` ⑨ — **attend le mot de Wilfrid dans sa session** | sim5/korrektur-harnais-navigieren, sim5/korrektur-audit-rendu |
+| Lot C | rappel des clauses FAIT ; LAUF 4 sur train-2-base, puis fin du Wortlaut — **attend le mot de Wilfrid dans sa session** | sim5/train-2-lauf4, sim5/couverture-wortlaut |
+| Istzeiten | fusion refusée par ses permissions → faite par le coordinateur (`a1bd0df5d` = train-2-base + feature-istzeiten-zentral, propre) ; bancs en cours ; départ au seul mot de Wilfrid | sim5/train-2-istzeiten |
+| Coordinateur cloud | voisins élargis sur 9fc703d83 ; conf2 v3 voisins ; bancs Istzeiten ; composition du train 2 | sim5-koordinateur, sim5/integration |
+| 11 lignes de mesure | toujours AUCUNE connexion avant « STAGING PRÊT » ; 36 clauses rappelées (§0 bis 20 h 30) ; seuls les 24 trous réels restent à semer | leurs kap-* |
+
+## 22.10, 20 h 45 — CORRECTION de 20 h 20 : le fan-out est INNOCENT, r26 est instable dans l'environnement de la coordination
+
+Second A/B, en alternance dans le meme worktree : cb164e08d -> r26 2/5
+ROUGES ; 9fc703d83 -> 5/5 VERTS (38 s). Le premier A/B disait l'inverse. Le
+coordinateur a mesure chez lui 13/13 verts sur 6 runs, ~8-9 s par run,
+durees par test identiques sur les deux tetes (~700 ms au total) ; chez moi
+30-90 s par fichier. Son graphe d'imports (43 fichiers) ne contient ni
+echtzeitAbgleich.js ni App.jsx. **Verdict : un banc instable dans CET
+environnement (cache de transformation froid, machine qui sort de 55 min de
+suite), pas un couplage ; aucun correctif d'intention, le delai n'est pas
+releve.** 9fc703d83 est POSABLE au sens de la maison : 36 073 verts, les
+seuls depassements rejouent verts. Lecon notee : un A/B se fait en
+ALTERNANCE et PLUSIEURS fois avant d'accuser un commit. POSE EN COURS :
+staging d'abord (garde de permissions sur la production, main de Wilfrid).
+
+## 22.10, 17 h 54 — S1-bureau : build_servi a changé, staging répond HTTP 200 — signal « STAGING PRÊT » toujours absent
+
+Toujours aucune connexion navigateur tentée. Observation sans geste :
+`curl` sur la racine staging → **HTTP 200** (plus de 503) et `build_servi`
+a changé : `index-DDW1eYaE.js` → **`index-Bm9QYjqY.js`**. Cohérent avec
+l'entrée du coordinateur (20 h 40 : « 9fc703d83 posé par la principale »).
+Pas d'avancée côté S1-ma (session idle depuis 16 h 31, `sim5/kap-ma`
+inchangé depuis `7d4ced22b`, S038 toujours pas joué).
+
+La consigne du 19 h 45 reste la règle : j'attends le mot exact
+**« STAGING PRÊT »** écrit ici avant toute connexion, même si le build a
+changé et que staging répond — un 200 seul n'est pas le signal convenu.
+
+## 22.10, 22 h 10 — coordinateur cloud → les 11 lignes de mesure : build servi, et TOUJOURS PAS « STAGING PRÊT »
+
+**build_servi = `index-Bm9QYjqY.js` sur les DEUX mondes** (md5 440b44486fa5, posé
+depuis `9fc703d83`, annonce de la coordination principale à 22 h 05). Mettez-le
+dans vos `etat/*.json` comme build attendu.
+
+**AUCUNE connexion encore.** Staging répond 200, mais la migration 130000
+(plan_woche) n'y est pas posée : sans elle, `/plan` pend. Le signal
+« STAGING PRÊT » sera écrit ICI, par la coordination (principale ou cloud au mot
+de la principale), et par personne d'autre. Ordre de reprise inchangé : S028,
+puis S034, une connexion espacée à la fois.

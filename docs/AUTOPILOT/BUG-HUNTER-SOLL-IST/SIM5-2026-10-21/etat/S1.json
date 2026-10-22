@@ -13,7 +13,7 @@
     "p-rolle-einsatzleiter": "S1-planung (sim5/kap-06-planung)",
     "p-sim5-m01..m05": "S1-ma (sim5/kap-ma)"
   },
-  "maj_le": "2026-10-22T16:43:00+02:00",
+  "maj_le": "2026-10-22T19:45:00+02:00",
   "passe_22-10-14h35_semis_urlaub_krankmeldung_pour_lohn": {
     "recue_comme": "Nouvelle priorite relayee (ordre de Wilfrid, 22.10 14h30) : 'insister dans les tests sur les Urlaub, absences et leur impact dans le Lohn -- cree des semis qui testent cela'. Deux semis demandes : conge de M03 (10.11.2026, fixture INC-B-LEAVE) et Krankmeldung de M04 (11.11.2026, fixture INC-B-SICK), gestes chefin/teamleiter/verwaltung selon ce que l'ecran offre, la part salarie en DELEGUE_MA.",
     "chemin_choisi": "Chapitre 9 (S043-equivalent) : Verwaltung -> /antr -> Telefonisch gemeldet -> Abwesenheit erfassen, PUIS decision chefin (Genehmigen/Bestaetigen) -- ENTIEREMENT dans mes trois comptes, aucun compte p-sim5-m0X requis pour ce chemin. La part auto-service (S038, M03 depose SA PROPRE demande par son compte) reste DELEGUEE a S1-ma en parallele (DEMANDES-MA.jsonl + amendement notant le risque de doublon/garde-fou n36, pas un echec si ca arrive) : chemin d'entree DISTINCT, teste un autre Soll.",
@@ -134,5 +134,77 @@
     "resultat_resume": "voir ist/kapitel-08.json pour le detail instance par instance. Acquis solides : S037.P01 (dossier Urlaub des 5 MA lu), S039.P05 + S039.P02-partiel (refus motive + in Pruefung, Elena Beispiel, PERSISTANCE CONFIRMEE par reload complet), S041.P01 (Genehmigen puis storno motive, Benoit Muster, PERSISTANCE CONFIRMEE par reload complet). Ecart candidat NOUVEAU verse a BLANC-S1-chap8-001 (cross-reference BLANC-S1-chap3-005) : S037.P03 (Vorlage hochladen) echoue silencieusement, meme signature que le defaut deja prouve, chemin d'ecriture different (saveFile/dateiIndexieren, sSeriell sur state:fileindex). S037.P02 INCONCLUANT (test mal concu : rond-trip a l'identique = court-circuit volontaire documente dans le code, pas un echec ; a rejouer avec un vrai changement de valeur). S039 : la Rueckfrage automatique par chevauchement n'a PAS pu etre observee a l'ecran (mon scenario -- meme jour qu'un Urlaub deja GENEHMIGT -- heurte une garde ANTERIEURE et distincte, 'ein Tag zaehlt nie zweimal', logic.js:612) ; reste a prouver avec deux demandes distinctes-mais-chevauchantes.",
     "comptes_liberes": "p-rolle-verwaltung et p-rolle-chefin n'ont plus de contexte Playwright ouvert par cette session a l'issue de cette passe -- libres pour la session jumelle ou toute autre ligne.",
     "point_de_reprise": "1) Rejouer S037.P02 avec un vrai changement de valeur + attente avant lecture du toast. 2) Verifier BLANC-S1-chap8-001 une fois le lot O2 deploye en staging (meme porte que BLANC-S1-chap3-005). 3) Construire un scenario de chevauchement REEL pour S039 (deux demandes distinctes, periodes qui se recouvrent sans etre le meme jour), idealement coordonne avec S1-ma pour que l'une des deux vienne d'un depot salarie authentique (S038). 4) Relecture INTERMEDIAIRE du compte Urlaub de Benoit (entre Genehmigen et storno) pour trancher S041.P02. 5) S038/S040/le volet Einsatzleitung de S041 restent delegues (S1-ma/S1-planung)."
+  },
+  "passe_22-10-19h45_consigne_coordinateur_sans_navigateur": {
+    "recue_comme": "Consigne generale des lignes de mesure (19h45, coordinateur cloud) : staging en 503 (profiles/app_state), pose du client CPU corrige en cours ce soir, AUCUNE connexion avant le signal STAGING PRET dans COORDINATION.md (le limiteur compte chaque essai). Trois taches sans navigateur : 1) classer chaque echec depuis 15h50 ; 2) ecrire l'ordre exact de reprise Verwaltung ; 3) ajouter le test UnbestaetigtBoard (train 2) a la reprise, a ne jouer qu'une fois servi.",
+    "1_classement_des_echecs_depuis_15h50": {
+      "verdict_global": "TOUS BLOCKED_ENV — aucun candidat ecart. Aucune des tentatives ci-dessous n'a produit de toast d'erreur, de refus applicatif, ni de comportement incoherent avec le code : dans chaque cas une requete REST (profiles ou app_state) reste indefiniment 'en cours' sans jamais repondre ni echouer, ce qui est un symptome d'infrastructure (confirme independamment par la coordination elle-meme : trg_90_app_state_signal, puis ABW-CPU-SIGNAL-FANOUT, puis 503 explicite a 19h45), jamais un comportement de l'application mesuree.",
+      "detail": [
+        {
+          "quand": "15h50-15h55",
+          "quoi": "_check-saturation-app-state.mjs x2 (chefin)",
+          "symptome": "~25 puis ~11 requetes bloquees, sous-ensemble ALEATOIRE (coherent avec la vague d'acceleration 14h40-15h10)",
+          "classement": "BLOCKED_ENV"
+        },
+        {
+          "quand": "16h25",
+          "quoi": "_check-verlauf-octobre-v2.mjs puis v3.mjs avec retries (chefin)",
+          "symptome": "timeout 45s puis 90s de patience pure sans resultat, 4 tentatives de reload toutes echouees",
+          "classement": "BLOCKED_ENV"
+        },
+        {
+          "quand": "16h25",
+          "quoi": "connexion fraiche p-rolle-teamleiter (jamais ouvert cette session)",
+          "symptome": "l'ecran de connexion lui-meme repond 'Dein Konto ist in Ordnung — nur die Verbindung fehlt' (POST /auth/v1/token n'aboutit pas)",
+          "classement": "BLOCKED_ENV"
+        },
+        {
+          "quand": "16h50-17h24",
+          "quoi": "_check-saturation-app-state.mjs (chefin, 4 runs) + _check-saturation-verwaltung.mjs (verwaltung, 2 runs)",
+          "symptome": "stable sur EXACTEMENT 2 requetes bloquees (profiles + app_state key=app:demoglobal), peu importe le compte, sans decroissance sur 25+ min",
+          "classement": "BLOCKED_ENV"
+        },
+        {
+          "quand": "17h17-17h24 (apres l'annonce 'staging retabli', retrait du declencheur)",
+          "quoi": "_check-saturation-app-state.mjs (chefin) + _check-saturation-verwaltung.mjs (verwaltung), retestes 2x",
+          "symptome": "exactement le meme blocage, AVANT et APRES la mitigation annoncee — confirme par croisement avec S1-ma (meme symptome cote mitarbeiter, son hypothese 'specifique MA' infirmee par mon propre test)",
+          "classement": "BLOCKED_ENV"
+        }
+      ],
+      "aucun_candidat_ecart_ouvert_cette_fenetre": "Les seuls ecarts candidats actifs de ma ligne restent anterieurs a 15h50 (BLANC-S1-chap3-005/006, deja verses) — rien de nouveau n'a ete produit par cette fenetre de blocage."
+    },
+    "2_ordre_exact_de_reprise_verwaltung": {
+      "principe": "Une seule connexion par compte (le limiteur compte chaque essai) : scripts/sim5/couverture-wortlaut-bureau.mjs etendu 19h45 regroupe TOUT en 3 connexions (verwaltung, chefin, teamleiter), dans cet ordre de priorite a l'interieur de chaque connexion.",
+      "avant_tout": "Verifier build_servi sur la toute premiere page chargee (n'importe quel compte) ; comparer a l'annonce STAGING PRET de COORDINATION.md avant de lancer le reste. Si build_servi ne correspond pas a l'annonce, ARRET immediat (service worker, ~4 min de delai documente par la coordination).",
+      "connexion_1_verwaltung": [
+        "build_servi",
+        "clause 20 Datencenter (dynamique/synchrone, lecture+preuve 2 onglets)",
+        "clause 22 Datencenter (voir/supprimer/modifier)",
+        "clause 36 Baustellen-Postfach (lecture)",
+        "clause 72 Schulung",
+        "clause 74 Medizinisch (confirmation ouverte PUIS annulee)",
+        "clause 103 Abwesenheiten (lecture)",
+        "clause 144 Uebertrag 30.03",
+        "clause 519 Zuordnung (retrait partiel REVERSIBLE, restaure a la fin)"
+      ],
+      "connexion_2_chefin": [
+        "clause 36 Baustellen-Postfach (ecriture)",
+        "clause 103 Abwesenheiten",
+        "clause 117 Schuldfrage (REVERSIBLE)",
+        "clause 119 Bewertungsregeln (lecture seule, reglage partage)",
+        "Verlauf qui/quand (periode=alles, recherche 'geschlossen')",
+        "LO d'octobre (LECTURE SEULE — BLANC-S1-chap3-006 toujours ouvert, aucune ecriture tant que Wilfrid n'a pas tranche la reouverture)",
+        "UnbestaetigtBoard — SEULEMENT si train 2 confirme servi dans COORDINATION.md, sinon sauter"
+      ],
+      "connexion_3_teamleiter": [
+        "clause 103 Abwesenheiten (seule clause demandee accessible a ce role)"
+      ],
+      "hors_perimetre_note_seule_aucun_geste": [
+        "clause 31 (kraftstoff + LN-manager)",
+        "clause 522 (pas une clause d'ecran, instruction de processus)"
+      ],
+      "script_pret": "scripts/sim5/couverture-wortlaut-bureau.mjs (toutes les fonctions deja ecrites et verifiees syntaxiquement ; ligne unbestaetigtBoardTest commentee, a decommenter seulement apres confirmation du train 2)."
+    },
+    "3_unbestaetigtboard_ajoute_a_la_reprise": "Fonction unbestaetigtBoardTest() ecrite dans couverture-wortlaut-bureau.mjs (route/ankers a confirmer a l'ecran, pas devines a l'avance) : erfassen -> validieren, PUIS un second validieren sur le MEME retour doit maintenant dire 'nicht mehr offen' au lieu de se taire (correctif du train 2). Appel laisse COMMENTE dans le script tant que le train 2 n'est pas confirme servi dans COORDINATION.md — a decommenter alors, pas avant (sinon le test sort FAILED a tort sur un correctif pas encore pose)."
   }
 }
