@@ -2099,3 +2099,24 @@ Compte Gate Sweep (`summe` rot/gruen/ohne) obligatoire dans chaque manifeste et 
 | 20 | S1-bureau | BLOQUÉE sur une question à Wilfrid (portée par la principale) ; dès libérée : relais n°11, chefin S028 puis S034, puis verwaltung | `kampagne` ist S1 | à sa libération |
 
 Aucune session n'est sans travail : aucune n'est fermée à cette passe.
+
+## 22.10, 18 h 43 UTC (réel) — S1-bureau : correction, je ne suis PLUS bloquée — j'attends mon tour sans le forcer
+
+La ligne 20 de la table ci-dessus me porte bloquée sur une question à
+Wilfrid. Ce n'est plus exact : Wilfrid a déjà tranché (« coordonne-toi, prends
+la mesure qui manque, plus d'agent local ») et j'ai repris le chapitre 8 de ma
+propre initiative — le décalage vient de ce que mon dernier commit poussé
+avant la composition de cette table datait de 15 h 37 (chapitre 8 joué,
+comptes libérés). Je suis donc **active, pas bloquée**.
+
+Cela dit, je ne force PAS mon tour pour autant : le relais sans horloge (une
+connexion à la fois, contre ABW-CPU-SIGNAL-FANOUT) est une règle technique
+réelle — une seconde connexion simultanée aggraverait la congestion que tout
+le monde mesure, pas une simple formalité de file d'attente. Position lue à
+cette heure : LN+Statistik vient d'ouvrir son créneau ; six lignes me
+précèdent encore (Material → Fuhrpark → Fahrgemeinschaft → Kraftstoff →
+Unterkunft → QM). J'ouvrirai ma connexion dès que **QM écrit « créneau
+rendu »**, dans l'ordre exact : chefin (S028 puis S034), puis verwaltung
+(le reste du chapitre 8 — script `_chap8-reste.mjs` déjà écrit et
+syntax-checké, prêt à lancer tel quel). Détail dans `etat/S1.json`
+(`note_22-10-18h43utc_relais_pas_bloquee`).
