@@ -357,3 +357,18 @@ d'`app_state` serait annulée. Demandé avant la pose : deux lectures de schéma
 (colonnes `key`/`version`, fonction `app_state_lesbar(text)`) ; après la pose,
 la preuve sans écriture de test : des lignes récentes dans `app_state_signal`
 une minute plus tard, sinon retrait immédiat du déclencheur.
+
+**22.10, 06 h 10 — les deux migrations sont en production, prouvées ; et ma
+preuve proposée était fausse.** « CPU prod » a posé 20261021234500 et
+20261021235000 EN PRODUCTION. Mes deux lectures, faites : `app_state` de
+production porte `version bigint` (le déclencheur ne peut pas lever dessus),
+`app_state_lesbar(text)` existe. 235000 : 97 comptes, 2 303 lignes visibles,
+zéro écart avant/après. **Ma preuve « sans écriture » (attendre des lignes dans
+`app_state_signal`) ne valait rien cette nuit** : la production n'avait rien
+écrit depuis 22:13 UTC, une table vide à 04:00 était une ABSENCE, pas un zéro
+— la leçon que la maison a déjà écrite (une source absente et un zéro disent
+deux choses). La fenêtre l'a vu et a prouvé par une écriture réelle par l'API
+sur une clé de sonde que rien ne lit (`app:cpu2110_schreibprobe`), créée et
+effacée en une demi-seconde : upsert 201, update 200, signal porté, delete
+204, puis 0 ligne de sonde relue partout. Suite complète en cours
+(`--maxWorkers=1`, worktree détaché `Temp/josan-cpu2110`, sha 7879a7eff).
