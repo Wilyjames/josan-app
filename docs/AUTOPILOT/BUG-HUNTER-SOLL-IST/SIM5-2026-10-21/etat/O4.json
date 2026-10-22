@@ -3,69 +3,79 @@
   "ligne": "O4",
   "role": "correction — paie et administration (Opus 5, local)",
   "branche": "sim5/korrektur-o4",
-  "base": "origin/sim5/kampagne, fondue au depart de ce tour",
-  "maj": "2026-10-22T06:00:00+02:00",
+  "base": "origin/sim5/kampagne, fondue au depart de ce tour (merge 'ort', sans conflit)",
+  "maj": "2026-10-22T10:40:00+02:00",
   "tz": "Europe/Berlin",
-  "statut": "LOT S010 TRAITE — TERMINE. Cause ELIMINEE du perimetre O4 par banc, routee vers O2, et la regle de droit qu'elle souleve posee en SOLL_TO_DECIDE. Aucune ligne de source modifiee.",
+  "statut": "LOT S010-DROIT-01 CONSTRUIT ET VERT — TERMINE. La regle d'ecran tranchee a 07 h est posee : l'ecran interroge la garde qu'il pousse et affiche le refus a demeure. Aucun droit modifie. Pousse sur sim5/korrektur-o4.",
 
   "lots_rendus": [
-    { "lot": "X16-LANG (21.10)", "statut": "CLOS", "resume": "2 corrections, 3 routages vers O1, 2 non-defauts ; detail dans fix/ABW-X16-LANG-*.md et dans l'historique git de ce fichier" },
-    { "lot": "S010 (22.10)", "statut": "RENDU", "resume": "verdict ROUTE, voir ci-dessous" }
+    { "lot": "X16-LANG (21.10)", "statut": "CLOS", "resume": "2 corrections, 3 routages vers O1, 2 non-defauts ; detail dans fix/ABW-X16-LANG-*.md" },
+    { "lot": "S010 diagnostic (22.10 matin)", "statut": "CLOS", "resume": "verdict ROUTE vers O2, porte prouvee saine, SOLL-TO-DECIDE-S010-DROIT-01 pose avec recommandation ; fix/ABW-S010-1.md" },
+    { "lot": "S010-DROIT-01 construction (22.10)", "statut": "RENDU — VERT", "resume": "la regle d'ecran, voir ci-dessous" }
   ],
 
-  "s010": {
-    "ecart": "ABW-S010-1 — profil Verwaltung, /dokumente : creer un Dokumenttyp (Name + une Funktion) ne persiste aucune ligne, sans toast ni message d'erreur. Reproduit 2x par S1, BROWSER_STAGING, build index-DDW1eYaE.js (f7c4044bd).",
-    "verdict": "CAUSE HORS PERIMETRE O4 — routee vers O2. Non reproduite au moteur : la porte est saine, et c'est prouve.",
-    "ce_qui_a_ete_verifie_et_non_refait": "La session O4 d'hier soir (coupee par la limite de depense) avait laisse un banc NON COMMITE dans l'arbre. Je l'ai relu puis REJOUE sur la tete courante au lieu de le reecrire : 6 clauses, 6 vertes. Il est desormais commite — il etait a un `git checkout` de disparaitre.",
+  "s010_droit_01": {
+    "lot": "CONSTRUIRE la regle d'ecran tranchee par la coordination le 22.10 a 07 h selon la recommandation d'O4 (CONSIGNES-SIM5 §0 bis, SOLL-TO-DECIDE-S010-DROIT-01).",
+    "verdict": "CONSTRUIT ET VERT. Rouge d'abord (3 clauses sur 6), correctif au plus petit, 6/6 vertes, voisins verts, Gate Sweep 0 rouge.",
+    "commits": ["d25887cbe — le lot", "c127d7b83 — le voisin rougi, corrige dans sa loi"],
 
-    "ce_qui_est_prouve": [
-      "Le code lu EST le code que l'ecran servait : git diff --stat f7c4044bd HEAD sur verwaltung/, storage.js, torwache.js, roles.js, App.jsx = vide.",
-      "La porte ecrit sa ligne et le tableau la relit, sous drole:verwaltung, avec l'objet exact que l'ecran batit au clic sur « + Typ » (VerwaltungBereich.jsx:751-753) et le nom exact de la mesure — clause (1), verte.",
-      "Le hook n'avale rien : verwaltung/hooks.js:31-35, `aktion` await puis refresh, sans catch.",
-      "L'ecran n'avale rien : VerwaltungBereich.jsx:678-684 toaste sur les DEUX chemins et ne ferme le formulaire que sur le succes ; le toast est bien cable (App.jsx:6085 toast={props.toast} ; Dispo recoit {...shared}, qui porte toast — App.jsx:3302 et 3065).",
-      "Les trois refus possibles portent chacun un mot EXACT (clauses 2, 3, 4) — le prochain releve d'ecran n'aura plus a deviner lequel.",
-      "L'asymetrie du journal reseau est nommee (clause 5) : dokumentAblaufMelden est jugee sous `meldungen`, ouvert a TOUS les profils, et ecrit le MEME magasin. Un releve qui voit passer des ecritures n'a donc PAS prouve que le registre est ecrivable."
-    ],
+    "reprise_apres_coupure": "La passe precedente (lancee vers 07 h, coupee vers 07 h 15 par la limite de depense de l'organisation) avait laisse son travail NON COMMITE dans l'arbre : le hook schreibWache.js, l'edition de VerwaltungBereich.jsx, le renfort du banc et un vert.txt. Je n'ai rien refait : j'ai VERIFIE chaque piece (remplacement ligne pour ligne mesure au numstat, .hint.orange trouve en styles.js:5240, DokumentTypen jamais appele comme fonction donc hook sain, rouge.txt relu et son markup recu confirmant un rouge genuin), puis REJOUE le banc sur la tete courante apres fusion. Tout etait juste ; rien n'a ete efface ; tout est desormais commite et pousse. Aucune sonde temporaire ne restait a nettoyer.",
 
-    "le_fait_decisif": "Le NEGATIF du journal reseau. sSet(VERWALTUNG_KEY) est la premiere ecriture de dokumentTypSpeichern et precede spure ; aucun PATCH state:verwaltung n'est parti en 30 s. Le geste a donc leve — ou n'a jamais rendu — AVANT sSet. Le formulaire reste ouvert le confirme par l'autre bout : setForm(null) ne tourne que sur le chemin du succes.",
+    "ce_qui_change": "L'ECRAN, et rien d'autre. DokumentTypen (VerwaltungBereich.jsx) appelle useSchreibWache('verwaltung','dokumentTypSpeichern') — la MEME garde torWache que pousse la porte verwaltungRepository.dokumentTypSpeichern (repository.js:3561). Les quatre gestes d'ecriture (+ Typ, Speichern, bascule Pflicht, corbeille, plus le crayon qui est l'autre chemin vers Speichern) ne sont rendus que si elle laisse passer ; le refus s'affiche A DEMEURE, en toutes lettres, dans le corps de la section et AVANT le registre, en .hint.orange (styles.js:5240) avec role=status et data-testid=verwaltung-schreibwache-refus.",
 
-    "les_trois_candidats_et_ce_qu_il_en_reste": {
-      "validation (verwaltung/logic.js:681-689)": "ELIMINEE par banc, clause (1).",
-      "garde (src/lib/torwache.js:66-86)": "RESTE. torwache.js:82 appelle zugriffVerweigert, qui ecrit state:eventlog + eventlog_stand et rien d'autre (verlauf.js:616-644) — exactement la signature lue — et dedoublonne a la minute, ce qui explique qu'une seconde tentative n'ecrive plus.",
-      "file serialisee (src/lib/storage.js:1550-1559)": "RESTE. La file est saine en elle-meme (un echec ne la bloque jamais : vorher.then(lauf1, lauf1)), mais un sSet qui ne rend JAMAIS la bloque — et cet ecran lance trois gestes sur cette clef au montage (VerwaltungBereich.jsx:244-252). Une file bloquee rend exactement ce qui est decrit : pas de requete, pas de toast (la promesse ne se resout ni ne rejette), formulaire ouvert, console muette."
+    "aucun_droit_ne_bouge": "Verifie et assume : SCHREIB_BEREICHE, DISPO_ALLOW et toutes les portes sont intacts. Creer un Dokumenttyp reste a master, chefin et verwaltung, exactement comme hier. La decision ne retire ni n'accorde rien a personne — c'est ce qui la garde hors de la reserve « droit » de Wilfrid.",
+
+    "une_seule_source_de_verite": "Aucune seconde liste de roles a l'ecran. Le mot affiche est celui que la garde redige (torwache.js:83-84) : « Keine Berechtigung: Rolle „…“ darf im Bereich „…“ nicht schreiben ». AUCUNE clef i18n nouvelle n'a ete necessaire — la phrase se construit depuis DROLE_LABEL et SCHREIB_BEREICHE[].label, deja traduits. La clause ⑥ prouve la single source la ou une liste recopiee se trahirait : la surcharge des Stammdaten retire « verwaltung » du domaine, et l'ecran suit la garde, pas la matrice figee.",
+
+    "elle_se_tait_comme_la_garde": "Hors session et devant un non-profil (« mitarbeiter »), torWache rend null (torwache.js:70-78) et l'ecran rend exactement ce qu'il rendait hier. Clauses ③ et ④. Cette regle ne retire un ecran A PERSONNE : ni aux bancs, ni aux semis, ni a l'ecran du Mitarbeiter.",
+
+    "remplacement_ligne_pour_ligne": {
+      "pourquoi": "VerwaltungBereich.jsx est cite par numero de ligne par les artefacts du LAUF 4 ET edite EN LOCAL par la fenetre « Probleme CPU Supabase » (josan-pose, jamais touche depuis ici).",
+      "mesure": "git diff --numstat = 9 insertions / 9 suppressions ; fichier a 3113 lignes avant comme apres ; les neuf hunks sont tous de la forme @@ -N +N @@ (meme numero en entree et en sortie, aucune derive).",
+      "lignes_remplacees": [32, 674, 750, 755, 838, 891, 894, 897, 901],
+      "le_surplus": "src/modules/verwaltung/components/schreibWache.js — hook NOMME de mon perimetre (useSchreibWache, schreibWacheFehler), appele depuis une ligne remplacee."
     },
 
-    "la_mesure_qui_discrimine": "Une seule, decrite au paragraphe 4 de fix/ABW-S010-1.md : lire le droit au moment du clic (l'acteur de session, et stammdaten.schreibrechte.verwaltung). Toast « Keine Berechtigung… » ou entree zugriff_verweigert neuve au Verlauf → c'est la garde, donc un DROIT. Ni l'un ni l'autre au-dela de 60 s → c'est la file : relever alors les requetes EN ATTENTE (pending), pas seulement celles qui ont repondu.",
+    "rouge_puis_vert": {
+      "rouge": "evidence/S010-DROIT-01/fix/rouge.txt — 6 clauses, 3 rouges sur l'ecran non corrige. Le markup RECU y est imprime en entier : + Typ present, les deux data-anker presents, le crayon present, et aucun « Keine Berechtigung » nulle part.",
+      "vert": "evidence/S010-DROIT-01/fix/vert.txt — 6/6, rejoue sur la tete courante apres fusion.",
+      "le_banc": "src/modules/verwaltung/__tests__/sim5-s010-droit-01-der-schirm-fragt-die-wache.test.jsx — il MONTE l'ecran (renderToStaticMarkup), il ne lit pas une intention."
+    },
 
-    "piege_de_lecture_signale_a_la_mesure": "Le releve d'origine conclut « aucun toast ». Le selecteur est le piege connu de la maison (App.jsx:3315-3322 : « les sondes lisaient .toast, [class*=toast] », qui attrape d'abord le CONTENEUR, et aussi le bandeau wtoast). L'ancre juste est [data-testid=toast], avec son data-typ. Tant que le releve n'est pas refait sur cette ancre, « aucun toast » n'est pas un fait acquis — et c'est la moitie de l'ecart.",
+    "voisins": {
+      "verwaltung": "77 fichiers, 958 tests, tous verts",
+      "mon_banc_s010": "sim5-abw-s010-der-neue-dokumenttyp-wurde-nicht-geschrieben — 6/6, vert",
+      "lauf4_et_app": "lauf4/leser-anker, n181, a9-ronde8, design.sektionen-koerper, n471 — verts. Les deux ancres restent dans la SOURCE (enveloppees, pas retirees), donc les catalogues du LAUF 4 qui les lisent par balayage de source ne bougent pas.",
+      "un_rouge_nomme_et_corrige": "agenten-11-09-rezept-pruefungsschein-funktion clause ⑩ : elle dit une loi juste (« l'ecran RETIRE le bouton, il ne le desactive pas ») mais la citait par sa graphie exacte. Le + Typ porte desormais deux gardes. La loi ne bouge pas d'un mot ; seule la graphie se desserre, juste assez pour une garde de plus et pas plus (un motif qui interdit d'enjamber une balise). CE N'EST PAS UN ROUGE MASQUE, ET C'EST PROUVE : les trois facons de casser la loi (« !form » retire, bouton disabled au lieu de retire, balise enjambee) rougissent toujours. Rouge et vert du voisin dans evidence/S010-DROIT-01/fix/rouge-voisin-rezept-p6.txt et vert-voisin-rezept-p6.txt (1/94 puis 94/94). Le « + Dokument hinzufügen » garde sa graphie stricte : il n'a pas change, sa clause non plus."
+    },
 
-    "trouve_en_chemin_vrai_quel_que_soit_le_verdict": "VerwaltungBereich.jsx ne consulte JAMAIS la matrice d'ecriture : aucun darfSchreiben, aucun schreibRechte dans tout le fichier (le `gesperrt` qu'on y lit designe un Mitarbeiter non planifiable, autre chose). L'ecran offre « + Typ », un « Speichern » actif, la bascule Pflicht et la corbeille a tout profil qui a le droit de VOIR l'ecran (DISPO_ALLOW, roles.js:339), sans demander a la garde qui tient la porte (torWache('verwaltung')) si elle laissera passer. Famille « une porte insatisfaisable est un mur ».",
-
-    "pourquoi_je_ne_l_ai_pas_corrige": "Fermer ce bouton revient a repondre « quel profil peut creer un Dokumenttyp ? », qui est une regle de DROIT — reservee a Wilfrid (CONSIGNES §2 et §0 bis). La question est posee en SOLL_TO_DECIDE avec ma recommandation, et le geste est pret a etre pose des qu'elle est tranchee.",
+    "gate_sweep": "Aucune porte modifiee — le correctif est entierement a l'ecran. Balayage complet rejoue pour le PROUVER et non le supposer : portes 673, gruen 4206, rot 0, ohne 3197, ohneTor 69. Et la porte que l'ecran pousse, lue une a une (--tor verwaltungRepository.dokumentTypSpeichern) : GOOD ACTOR, WRONG ACTOR et LIVE RIGHT REMOVED les trois gruen, tous prouves par la MEME ligne repository.js:3561 que l'ecran interroge desormais.",
 
     "sorties": [
-      "fix/ABW-S010-1.md",
-      "evidence/ABW-S010-1/fix/diagnostic-porte-verte.txt — 6 clauses, 6 vertes",
-      "src/modules/verwaltung/__tests__/sim5-abw-s010-der-neue-dokumenttyp-wurde-nicht-geschrieben.test.js",
-      "ROUTAGE.jsonl — ABW-S010-1 vers O2",
-      "BLANCS.jsonl — SOLL-TO-DECIDE-S010-DROIT-01"
+      "fix/S010-DROIT-01.md",
+      "evidence/S010-DROIT-01/fix/rouge.txt, vert.txt",
+      "evidence/S010-DROIT-01/fix/rouge-voisin-rezept-p6.txt, vert-voisin-rezept-p6.txt",
+      "src/modules/verwaltung/__tests__/sim5-s010-droit-01-der-schirm-fragt-die-wache.test.jsx",
+      "src/modules/verwaltung/components/schreibWache.js",
+      "src/modules/verwaltung/components/VerwaltungBereich.jsx (9 lignes pour 9)",
+      "src/__tests__/agenten-11-09-rezept-pruefungsschein-funktion.test.js (une graphie de clause desserree, prouvee mordante)"
     ]
   },
 
-  "fichiers_source_touches": "AUCUN. Un seul fichier de banc ajoute, sous __tests__. VerwaltungBereich.jsx n'a pas ete ouvert en ecriture : il est cite par numero de ligne par les artefacts du LAUF 4 et modifie EN LOCAL par la fenetre « Probleme CPU Supabase » (josan-pose). S'il faut y revenir, ce sera en remplacement ligne pour ligne, et le fix le nommera.",
-
   "interdits_respectes": [
-    "aucun rouge masque : pas de skip / todo / it.fails, aucune assertion affaiblie, aucun timeout hausse, aucun plafond remonte",
+    "aucun rouge masque : pas de skip / todo / it.fails, aucun timeout hausse, aucun plafond remonte ; la seule graphie de banc desserree est prouvee mordante sur les trois facons de casser sa loi",
     "aucun oracle, fixture, snapshot ni registre regenere ; src/diagnose/*.json jamais edite",
-    "aucun KRITERIEN ni exemption du Gate Sweep touches ; aucune porte modifiee, donc aucune porte a rebalayer",
-    "aucune dependance ajoutee ; npm install / ci jamais appele (node_modules est une jonction)",
-    "aucune migration SQL, aucun deploiement, aucun compte staging, aucun navigateur connecte, jamais la production, jamais le coffre",
-    "aucun script de scripts/v10 lance, ni avec --help",
-    "jamais la suite complete : banc cible, --maxWorkers=1, et RAM relue avant de lancer (452 Mo au premier controle, puis 837 Mo apres attente)",
-    "BEFUNDE-M4.jsonl : sans objet, aucun rouge du Pruefstand corrige ici"
+    "aucun KRITERIEN ni exemption du Gate Sweep touches",
+    "REMPLACER JAMAIS INSERER : VerwaltungBereich.jsx 9 pour 9, 3113 lignes avant comme apres, les neuf hunks en @@ -N +N @@ ; App.jsx jamais ouvert ; josan-pose jamais touche",
+    "aucun droit modifie : matrice, DISPO_ALLOW et portes intactes",
+    "aucune dependance ajoutee ; npm install / ci jamais appele (node_modules est une JONCTION)",
+    "aucune migration SQL, aucun deploiement, aucun compte staging, aucun navigateur, jamais la production, jamais le coffre",
+    "jamais la suite complete : bancs cibles, --maxWorkers=1, RAM relue avant chaque lancement (1626 Mo, puis 1623 Mo — jamais sous 700 Mo, aucune attente necessaire)",
+    "BEFUNDE-M4.jsonl : sans objet, aucun rouge du Pruefstand corrige ici",
+    "commit et push apres CHAQUE geste utile, la limite de depense ayant deja coupe une passe : seul ce qui est pousse survit"
   ],
 
-  "ce_que_ce_lot_ne_prouve_pas": "Il ne dit pas LEQUEL des deux candidats a joue le 21.10 au soir : ce fait n'a pas ete releve et ne se lit pas depuis un banc. Il n'a pas non plus ete rejoue a l'ecran — aucun correcteur n'ouvre un compte staging. La relecture d'ecran qui FERME S010 appartient a S1-bureau, apres integration.",
+  "ce_que_ce_lot_ne_prouve_pas": "Il ne FERME PAS S010. La cause racine (garde vs file de storage, les deux candidats de fix/ABW-S010-1.md §4) n'etait pas mon lot : elle attend la remesure de S1-bureau sur [data-testid=toast]. Ce lot repare un fait vrai QUEL QUE SOIT ce verdict. Il n'a pas ete rejoue a l'ecran — aucun correcteur n'ouvre un compte staging. Ce qui est acquis est plus etroit et plus sur : ce que l'ecran offre et ce que la porte accepte sont desormais la meme chose, lue au meme endroit.",
 
-  "prochaine_action_exacte": "AUCUNE pour cette ligne — le lot est rendu et la session s'arrete (pas de veille). Si la coordination rouvre O4 : soit SOLL-TO-DECIDE-S010-DROIT-01 est tranche, et le geste est deja decrit (lire torWache('verwaltung') depuis l'ecran, remplacement ligne pour ligne, rouge d'abord) ; soit O2 rend sa cause, et O4 reprend la part d'ecran qui lui revient."
+  "prochaine_action_exacte": "AUCUNE pour cette ligne — le lot est rendu, vert et pousse, la session s'arrete (pas de veille). Pour la coordination : la branche sim5/korrektur-o4 est prete a fondre. A l'integration, le seul point d'attention est VerwaltungBereich.jsx, que la fenetre CPU edite aussi en local dans josan-pose : mes neuf lignes sont disjointes des siennes autant que je peux le voir d'ici, mais la fusion doit etre relue, pas supposee."
 }
