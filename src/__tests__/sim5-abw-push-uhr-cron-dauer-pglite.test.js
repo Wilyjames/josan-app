@@ -5,10 +5,19 @@
 //  parfois pas..ca doit etre corriger.. ». Famille A19. Périmètre d'O4 étendu
 //  par écrit au §0 bis le 22.10 à 22 h 02 (`d21ac68f5`).
 //
-//  LE FAIT MESURÉ (COORDINATION.md:2918, staging) : le cron `push-uhr` tourne
-//  chaque minute et a échoué 34 fois en « job startup timeout » (17,7 s de
-//  moyenne, 86,6 s au pire), pour 26 réussites à 6,4 s — sur une table de
-//  64 ko. Des échecs AU DÉMARRAGE, pas des instructions lentes.
+//  LE FAIT, ET D'OÙ IL VIENT EXACTEMENT. ÉCRIT au dépôt : le commit
+//  `ade37d826` porte en titre « dette push_uhr_ticken (cron chaque minute,
+//  PASSES DE 6 À 87 S) », et `COORDINATION.md:563-570` établit que les
+//  timeouts du staging datent du 21.10 à 08:29 UTC, leurs contextes nommant
+//  Realtime, la policy d'écriture d'`app_state` et `notifications`.
+//  RELAYÉ seulement, par une session pair, donc non vérifiable à la source par
+//  moi : 34 « job startup timeout » (17,7 s de moyenne, 86,6 s au pire) pour
+//  26 réussites à 6,4 s, sur une table de 64 ko. Des échecs AU DÉMARRAGE, pas
+//  des instructions lentes.
+//  ⚠ J'avais d'abord cité « COORDINATION.md:2918 » : CETTE LIGNE N'EXISTE PAS
+//  (le fichier fait 1000 lignes et n'en a jamais porté plus). Corrigé ici et
+//  au fix §1. La cause du banc ne dépend d'aucun de ces chiffres : elle est
+//  lue dans l'ordre des instructions, qui est au dépôt.
 //
 //  LA CAUSE, lue dans l'ordre des instructions : la garde d'anti-chevauchement
 //  ('laeuft') vit APRÈS l'`update public.push_uhr ... where id = 1`, qui pose
@@ -22,8 +31,9 @@
 //  consultatif pris dans la seule session réussit toujours. La preuve du
 //  chevauchement est donc (a) STRUCTURELLE — l'ordre des instructions, que la
 //  clause ① lit dans la source et qui ne laisse aucune place au doute — et
-//  (b) la mesure du staging citée plus haut, faite par la coordination. Ce
-//  banc ne prétend pas la remplacer.
+//  (b) le relevé du staging cité plus haut, fait par la coordination — relayé,
+//  non relisible par moi, et étiqueté comme tel. Ce banc ne prétend pas le
+//  remplacer.
 //
 //  CE QU'IL MESURE VRAIMENT, et qui est déjà beaucoup :
 //   ① l'ordre fautif existe encore dans la migration d'origine, et la garde
