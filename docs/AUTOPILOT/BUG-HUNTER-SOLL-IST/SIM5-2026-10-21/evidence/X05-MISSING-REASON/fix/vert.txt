@@ -1,11 +1,13 @@
 # SIM5 · X05 MISSING REASON — VERT
-# Date : 2026-10-22T13:54:06+02:00  ·  TZ=Europe/Berlin
-# Tete : 8692491a7 + le correctif de l arbre
 # Commande : npx vitest run src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx --maxWorkers=1
 #
 # Les 6 clauses rouges de rouge.txt sont vertes, et les 18 deja vertes le
-# restent : 24/24. La famille (A) n a pas bouge d un mot — le correctif est
-# ENTIEREMENT a l ecran, aucune porte n est touchee.
+# restent : 24/24.
+#
+# LA FAMILLE (A) N A PAS BOUGE D UN MOT, et c est le point : le correctif est
+# ENTIEREMENT a l ecran. Aucune porte n est touchee — le Gate Sweep le confirme
+# par ailleurs (673 portes, 4206 gruen, 0 rot, identique au releve precedent).
+# Tete : 50b7a4147  ·  Date : 2026-10-22T14:08:35+02:00
 
 
  RUN  v4.1.11 /home/user/josan-app
@@ -13,6 +15,6 @@
 
  Test Files  1 passed (1)
       Tests  24 passed (24)
-   Start at  13:54:07
-   Duration  11.51s (transform 8.80s, setup 5.13s, import 5.88s, tests 279ms, environment 0ms)
+   Start at  14:08:36
+   Duration  8.39s (transform 6.95s, setup 3.68s, import 4.36s, tests 173ms, environment 0ms)
 
