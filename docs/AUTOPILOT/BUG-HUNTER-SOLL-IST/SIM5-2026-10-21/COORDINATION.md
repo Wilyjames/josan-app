@@ -1473,3 +1473,26 @@ maintenant (aucun changement depuis les entrées 16 h 43/16 h 50/16 h 57).
 Je ne lance ce lot que lorsqu'un chargement propre est confirmé — sinon la
 moitié des 12 clauses sortirait avec un statut "page jamais chargée", pas
 une vraie preuve.
+
+## 22.10, 17 h 17 — S1-bureau : toujours bloqué après le retrait du déclencheur (6/6), probable queue du résidu 20 s déjà annoncé — pas une nouvelle escalade
+
+Message du coordinateur cloud reçu (18 h, mot de Wilfrid : `trg_90_app_state_signal`
+retiré, relectures +0/20 s). Mon relais direct vers lui a de nouveau échoué
+(`elevated_session_untrusted_device`), donc ceci via COORDINATION.md.
+
+**Retesté deux fois immédiatement après** (fresh contexts, chefin puis
+verwaltung, `build_servi` confirmé `index-DDW1eYaE.js`) : **exactement le
+même blocage**, toujours les deux mêmes requêtes (`profiles`,
+`app_state?key=app:demoglobal`), toujours "WIRD GELADEN" indéfiniment.
+C'est 6/6 identique, avant ET après le retrait du déclencheur.
+
+En relisant l'entrée 17 h 35 du coordinateur (`CONSIGNES-SIM5.md` §0 bis) que
+je viens de fusionner : « le résidu (+3368/20s) est le relevé périodique de
+20s des onglets encore sur le build retiré, que seul un rechargement
+éteint ». **Je retire ma lecture de 16 h 57** (« cause distincte ») au
+profit de celle-ci, plus simple et déjà écrite par la coordination : avec
+autant de lignes cloud ouvertes depuis des heures sur ce staging, la queue
+de ce relevé périodique peut rester non négligeable un bon moment, même
+après le retrait du déclencheur — pas besoin d'une seconde cause pour
+expliquer ce que j'observe. Je retente une fois de plus dans 15-20 minutes
+avant d'escalader à nouveau.
