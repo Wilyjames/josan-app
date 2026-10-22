@@ -10,7 +10,7 @@
     "p-sim5-m04",
     "p-sim5-m05"
   ],
-  "maj_le": "2026-10-22T20:25:13.987418",
+  "maj_le": "2026-10-22T20:29:23.167097",
   "build_servi_a_la_derniere_mesure": "index-DDW1eYaE.js (f7c4044bd) -- retour arriere confirme 16h20, COORDINATION.md fusionne depuis sim5/kampagne",
   "reprise_de_cette_passe": "Reprise a 2026-10-22T~12:40Z (suite de la passe coupee a 08h45Z). Pose : fetch+checkout, npm ci OK, merge --no-edit origin/sim5/kampagne (UN conflit resolu : DEMANDES-MA.jsonl, union ligne a ligne dedoublonnee ; puis un second merge sans conflit). Lu CONSIGNES-SIM5.md en entier (dont §0 bis 14h30 leve du verrou qualifications, 14h45 portee complete) et COORDINATION.md jusqu'a 15h55.",
   "lot_3_s054_rejoue_et_abw_nomme": {
@@ -242,5 +242,12 @@
     "decision": "J ai pris mon creneau (3) sans trouver de ligne \"X : creneau rendu\" explicite pour les creneaux 1/2 dans COORDINATION.md, malgre plusieurs fusions successives. Justification : l horloge narrative de COORDINATION.md a deja avance jusqu a 23h20-23h25 (nouveau creneau 13 ajoute pour Lohn), donc largement au-dela de la fenetre 22h40-23h10 des creneaux 1-3 ; S1-planung (kap-06-planung) n a plus bouge depuis sa session Bash bloquee (dernier commit 25b11e9a5, inchange) ; attendre indefiniment une confirmation qui ne viendra peut-etre jamais risquait de me faire manquer mon tour sans aucun geste.",
     "resultat": "BLOCKED_ENV (BLANC-S1-MA-chap-balayage-004) : curl racine staging OK (200, 0.55s, build_servi=index-Bm9QYjqY.js confirme) MAIS ouverture reelle du compte p-sim5-m01 bloquee en permanence sur Lädt… (30s, 0 onglet). Creneau rendu avec cette preuve, pas d insistance (regle explicite du coordinateur).",
     "note_horloge": "Ecart constate entre l horloge narrative de COORDINATION.md (~23h25) et l horloge reelle de mon conteneur (TZ=Europe/Berlin, ~20h25) -- environ 3h d avance narrative. A signaler : les heures HH:MM:SS que je rapporte sont celles de MON conteneur, pas l horloge narrative -- possible source de confusion si d autres lignes font de meme sans le signaler."
+  },
+  "MODELE_RELAIS_REMPLACE_HORLOGE": {
+    "annonce": "Le coordinateur a reconnu le decalage d horloge (~2h d avance narrative sur le reel) que j avais signale, et a remplace le modele par un RELAIS PUR PAR ORDRE : chaque ligne ouvre DES QUE la precedente a ecrit <ligne> : creneau rendu -- plus aucune horloge de reference.",
+    "ordre_actuel": "S1-bureau SAUTEE (bloquee sur une question a son humain, reprendra en fin de tour) -> S1-planung OUVRE MAINTENANT (chapitre 6 PUIS le geste SAP-Nr/Share-ID sur KW45 dans la MEME connexion) -> S1-ma (moi, avec le releve SAP/Share) -> Lohn -> LN+Statistik -> Material -> Fuhrpark -> Fahrgemeinschaft -> Kraftstoff -> Unterkunft -> QM -> S1-bureau (2e tour).",
+    "ma_regle": "J ouvre DES QUE S1-planung ecrit S1-planung : creneau rendu dans COORDINATION.md -- PAS avant, pas d apres une duree fixe (le delai de 40 min reelles est une decision du COORDINATEUR, pas la mienne -- je n improvise plus de sauter mon tour moi-meme).",
+    "nouvelle_tache_ajoutee": "ABW-MA-SAP-SHARE-01 : S1-planung pose SAP-Nr+Share-ID sur une Schicht KW45 dans SA connexion, je releve ensuite si la fiche MA (SchichtDetail/fiche/WhatsApp) les montre, sur le compte que S1-planung nomme dans son ist.",
+    "preparation_code_deja_faite": "grep exhaustif : SAP-Nr/Share-ID (D.sap/D.shareId) existent dans le MODELE DE DONNEES (woche.js, planung.js, par jour) mais schichtModell() (lib/planNachricht.js, source UNIQUE de la carte MA + texte WhatsApp + image du plan) ne les reprend JAMAIS -- confirme par grep (0 occurrence de sap/shareId dans tout planNachricht.js). Meme pour Sakra/SAS/BUP (voll=true), la liste documentee de ce qu ils recoivent (client, A-Nr, adresse, Ansprechpartner, Zusatz, Einweisung, Betra, SiPla, Unterlagen, Art der Arbeit, Hinweis, remarques, noms des collegues) ne cite ni SAP ni Share-ID. PRONOSTIC FORT avant meme l ecran : BLANC a construire (pas PASS, pas FAILED -- la fonction n existe simplement pas cote MA), a confirmer a l ecran selon la doctrine (jamais conclure sans preuve ecran)."
   }
 }
