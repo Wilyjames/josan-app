@@ -237,3 +237,138 @@ comptes de S2** — à donner à la ligne S2 à sa prochaine fenêtre, avec le
 contrat de ces deux instances dans le brief. S1 repart sur le chapitre 3
 (S010-S022) avec la garde de charge machine (un refus sous charge est un fait
 machine, pas un défaut Josan).
+
+## 21.10, 22 h 50 — l'ordre des trains : un agent Sonnet par chapitre, en parallèle
+
+Le mot de Wilfrid : « mets plusieurs agents.. 1 agent par chapitre », puis
+« 1 agent sonnet par chapitre qui mesure tout en parallèle ». La règle des
+comptes ne plie pas pour autant : **le parallélisme suit les comptes**, et le
+découpage est MESURÉ (PLAN-DE-JEU.json, comptes par chapitre), pas supposé.
+
+**Les sept trains de la vague 1** — les comptes des lignes de mesure fermées
+leur sont prêtés, un compte n'appartient qu'à un train :
+
+| Train | Chapitres | Comptes prêtés | Branche |
+|---|---|---|---|
+| LN | 5, 17, 18, 19 | projektmanager, statistiker, lnb | `sim5/kap-ln` |
+| Fuhrpark | 11 | fuhrpark | `sim5/kap-11-fuhrpark` |
+| Unterkunft | 12 | unterkunft | `sim5/kap-12-unterkunft` |
+| Fahrgemeinschaft | 13 | fahrgemeinschaft | `sim5/kap-13-fahrgemeinschaft` |
+| Material | 14 | material | `sim5/kap-14-material` |
+| Kraftstoff | 15 | kraftstoff | `sim5/kap-15-kraftstoff` |
+| QM | 21, 22 | qm | `sim5/kap-21-qm` |
+
+**Ce qui ne plie pas :** les cinq comptes salariés restent à S1 SEULE — tout
+geste salarié d'un train s'écrit dans `RUN/DEMANDES-MA.jsonl` de SA branche
+(l'instance se marque `DELEGUE_MA`, elle n'est pas bloquée), la coordination
+relaie vers la branche de campagne, et S1 joue la file à sa passe suivante.
+Les chapitres sur les comptes de S1 (3, 4, 6, 7, 8, 9, 10, 16, 20, 23, 24,
+27, 28, 29) restent sa colonne, dans l'ordre. Le chapitre 26 (lohn) porte
+30 instances sur 30 au drapeau calendrier : il attend sa fenêtre, blanc nommé.
+Une dépendance vers un chapitre pas encore joué est un blanc nommé
+`BLOCKED_ENV`, jamais un échec. La garde RAM vaut pour tous : sous 600 Mo
+libres, on attend, et un écran qui ne se pose pas sous charge est un fait
+machine.
+
+
+## 22.10, 05 h 30 — la reprise du matin, et ce que la nuit a appris
+
+**La nuit** : deux morts du processus et une limite de dépense de
+l'organisation (atteinte vers 0 h, remise à 1 h 40) ont coupé les agents en
+vol. Rien de poussé n'est perdu. La vague 1 des sept trains a rendu : **le
+seul verrou de la campagne est le chapitre 6** — les chantiers A/B/C
+n'existent pas, cinq trains l'ont prouvé à l'écran chacun de son côté. Le
+train Material a joué ses mécanismes sur des substituts (5 PASS). Le train LN
+a cru le secret absent alors que quatre autres trains se sont connectés sur
+la même machine : il repart en passant par la porte, sans regarder le secret
+lui-même.
+
+**Les fenêtres voisines, ce matin** : « Problème CPU Supabase » — migration
+20261021225500 (40001 → PT409) posée aux deux mondes le 21.10 à 21:22 UTC,
+un correctif local en cours sur `storage.js`, `App.jsx` (ligne pour ligne),
+`OfflineLeiste.jsx`, `kollisionsText.js`, `VerwaltungBereich.jsx` — carte des
+recouvrements échangée. « CPU prod : Realtime sur app_state » — deux
+migrations au STAGING à 21:42-21:44 UTC (`notifications` une policy,
+`app_state_signal`), aucun bundle, écritures d'app_state prouvées intactes ;
+sa suite vitest complète tourne jusque vers 6 h 10. **Aucune pose de
+production n'est décidée par la coordination** : les deux attendent le mot
+de Wilfrid, la coordination le lui remonte.
+
+**Ce matin, onze agents** : six Sonnet 5 de mesure (S1-bureau, S1-planung,
+S1-ma, LN, Fuhrpark, Lohn) et cinq Opus 5 de correction (O1, O8, O2, O4,
+O5). La vague 2 (Unterkunft, Fahrgemeinschaft, Kraftstoff, QM, Material sur
+A/B/C) part dès que `kapitel-06` est poussé. La garde RAM les espace : la
+machine, pas l'envie, fixe le vrai parallélisme.
+
+**22.10, 05 h 40 — la mémoire, et une leçon prêtée par la fenêtre voisine.**
+Onze agents vérifiés dans leurs transcripts (six `claude-sonnet-5`, cinq
+`claude-opus-5`). Mémoire libre tombée à 170 Mo : la fenêtre « CPU prod » a
+arrêté sa suite complète à la demande de la coordination, en vérifiant
+l'arbre des processus avant de tirer (elle n'a tué que les siens) — 368 Mo
+libres ensuite ; son créneau de suite lui sera annoncé au retour des
+correcteurs. Elle a aussi **retiré sa propre recommandation** d'une table
+`app_blob`, défaite par la mesure : la même lecture par préfixe coûte 80,71 ms
+avec la colonne `value` (Seq Scan) et 1,25 ms sans (Index Only Scan sur la clé
+primaire) — le coût est le détoastage, pas le chemin. **Aucun correcteur ne
+propose d'index sur `app_state`** : la mesure l'a déjà jugé inutile.
+
+**22.10, 05 h 45 — Wilfrid donne le feu vert au déploiement CPU de
+production.** Son mot : « Oui : les fenêtres CPU déploient leur correctif en
+production (client qui écoute app_state_signal + 2dd8978f8 + e12cd3768), en
+prévenant la coordination SIM5 avant et après, puis la 3e migration (sortie
+d'app_state de la publication) seulement une fois le nouveau client en
+ligne. » Transmis aux deux fenêtres avec la répartition de la coordination :
+« CPU prod » pose seule (elle enchaîne la 3e migration) ; contenu exact
+b3f6f5af6 + 2dd8978f8 + e12cd3768 (+ la note 7879a7eff), poussé d'abord,
+depuis un worktree détaché propre ; le travail non commité de « Problème
+CPU » ne part pas ; suite complète verte et build propre avant un seul
+deploy:beide ; la production passe avant la simulation pour la mémoire.
+**Conséquence pour la campagne** : le staging va basculer. Chaque chapitre
+porte son `build_servi`, et un chapitre qui enjambe la bascule se rejoue —
+c'est prévu, personne ne l'attend.
+
+**22.10, 05 h 55 — le déploiement CPU est ARRÊTÉ avant la pose, et c'est la
+bonne nouvelle.** « CPU prod » a lu le schéma de PRODUCTION avant de poser :
+la table `app_state_signal` n'y existe pas, `notifications` y porte encore deux
+policies, `app_state` y est encore publiée — les deux premières migrations
+n'ont été posées qu'au staging. Le plan transmis (le mien) supposait la base
+prête : déployer le client qui s'abonne à `app_state_signal` sur une base où
+la table manque aurait tué le temps réel de la production SANS ERREUR
+VISIBLE. L'ordre corrigé, en sept étapes, est remonté à Wilfrid : pousser ;
+`20261021234500` en production (crée le signal, laisse `app_state` publiée :
+le client en ligne ne voit rien) ; `20261021235000` en production
+(notifications) ; worktree propre, suite verte, build ; `deploy:beide` ;
+octets vérifiés sur les deux mondes ; puis seulement `20261022000500`. Rien
+ne bouge avant son mot. **Leçon : un ordre de déploiement relayé se relit
+contre l'état de la base cible, pas contre l'état du monde où le correctif a
+été essayé.**
+
+**22.10, 06 h 05 — Wilfrid a approuvé l'ordre corrigé directement chez « CPU
+prod », et m'a dit « teste toi-même ».** Ses mots chez elle : « Oui : pose
+20261021234500 puis 20261021235000 en production, puis enchaîne le worktree,
+la suite, le build, deploy:beide, la preuve des octets servis, et enfin
+20261022000500 aux deux mondes. » Sha : 7879a7eff. **La relecture de la
+coordination** (le test demandé) : le client change une seule ligne
+(`app_state` → `app_state_signal` dans le canal), 000500 refuse de partir si le
+signal n'est pas publié, 235000 vérifie qu'il ne reste qu'une policy. **Un
+point pouvait murer la production** : le déclencheur lit `new.version` — si
+`app_state` de production n'avait pas cette colonne, chaque écriture
+d'`app_state` serait annulée. Demandé avant la pose : deux lectures de schéma
+(colonnes `key`/`version`, fonction `app_state_lesbar(text)`) ; après la pose,
+la preuve sans écriture de test : des lignes récentes dans `app_state_signal`
+une minute plus tard, sinon retrait immédiat du déclencheur.
+
+**22.10, 06 h 10 — les deux migrations sont en production, prouvées ; et ma
+preuve proposée était fausse.** « CPU prod » a posé 20261021234500 et
+20261021235000 EN PRODUCTION. Mes deux lectures, faites : `app_state` de
+production porte `version bigint` (le déclencheur ne peut pas lever dessus),
+`app_state_lesbar(text)` existe. 235000 : 97 comptes, 2 303 lignes visibles,
+zéro écart avant/après. **Ma preuve « sans écriture » (attendre des lignes dans
+`app_state_signal`) ne valait rien cette nuit** : la production n'avait rien
+écrit depuis 22:13 UTC, une table vide à 04:00 était une ABSENCE, pas un zéro
+— la leçon que la maison a déjà écrite (une source absente et un zéro disent
+deux choses). La fenêtre l'a vu et a prouvé par une écriture réelle par l'API
+sur une clé de sonde que rien ne lit (`app:cpu2110_schreibprobe`), créée et
+effacée en une demi-seconde : upsert 201, update 200, signal porté, delete
+204, puis 0 ligne de sonde relue partout. Suite complète en cours
+(`--maxWorkers=1`, worktree détaché `Temp/josan-cpu2110`, sha 7879a7eff).
