@@ -269,6 +269,40 @@ origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
 
 ## 0 bis. Les décisions de Wilfrid, déjà tranchées
 
+**22.10, 10 h 45 — S010 est diagnostiqué : la garde refuse, et elle le fait EN
+SILENCE. Tranché par la coordination.** La mesure de S1-bureau
+(`ist/diag-s010.json`, toast lu sur la bonne ancre, réseau en URL complète) :
+pour S010 comme pour S013, seuls `state:notifv2`, `state:eventlog` et
+`state:eventlog_stand` sont écrits, jamais `state:verwaltung`, et AUCUN toast —
+c'est la signature exacte d'un refus de `torWache('verwaltung')`
+(`src/lib/torwache.js:66-86` : la garde écrit le journal et RENVOIE le texte
+du refus, elle ne lève pas). Ni le mois clos (aucune date d'octobre en jeu), ni
+la validation. Deux causes, deux gestes :
+
+1. **Le code : un refus ne se tait jamais.** La garde rend « Keine
+   Berechtigung: Rolle „Verwaltung“ darf im Bereich „Verwaltung“ nicht
+   schreiben », et quelque part entre la garde et l'écran ce texte se perd.
+   C'est un écart X05 MISSING REASON, à corriger à la CAUSE : le chemin
+   d'écriture de la Verwaltung doit porter le refus jusqu'à l'écran (toast
+   d'erreur avec le texte exact), en plus de la règle d'écran déjà tranchée
+   (l'écran demande la garde avant le clic). → O4 (et O2 si la perte est dans
+   `src/lib`).
+2. **La donnée du monde de test : la surcharge des droits du staging retire à
+   la Verwaltung l'écriture dans son propre domaine.** La règle standard de la
+   maison (`roles.js`) l'accorde, le contrat l'exige (S010, S013, S017, S019,
+   S020 sont des gestes Verwaltung), et O4 a établi que seuls master et chefin
+   sont indécochables : une surcharge enregistrée sur le staging — reste
+   probable d'une campagne antérieure, comme l'octobre clos — l'a décochée.
+   **Décision** : S1-bureau LIT d'abord le motif exact dans le Verlauf (la
+   dernière entrée « Zugriff verweigert ») et la matrice des droits ; si c'est
+   bien la surcharge, elle remet sur le STAGING la règle STANDARD de la maison
+   pour la Verwaltung dans son domaine, sous chefin, en notant l'avant/après
+   (pour pouvoir la rendre), puis rejoue S010, S013, S017, S019, S020.
+   **Pourquoi ce n'est pas la réserve « droit » de Wilfrid** : la règle du
+   produit ne bouge pas (elle accorde déjà ce droit) ; on réaligne une donnée
+   de test du staging sur la règle standard, exactement comme le catalogue
+   des fonctions ce matin. La production n'est pas touchée.
+
 **22.10, 10 h 20 — Wilfrid, une troisième fois : « corrige tout, tranche tout
 selon ton vorschlag ».** La délégation est donc complète et durable pour cette
 campagne : toute question de Soll, d'écran, de donnée de jeu ou de règle que
