@@ -4,7 +4,7 @@
   "role": "correction — paie et administration (Opus 5, CLOUD)",
   "branche": "sim5/korrektur-o4",
   "base": "origin/sim5/kampagne, fondue au depart de ce tour (merge 'ort', sans conflit)",
-  "maj": "2026-10-22 (soir) — BLANC-O4-X05-04 code et vert, sur decision ecrite en §0 bis",
+  "maj": "2026-10-22 (soir) — revue adverse de BESTAETIGUNG-RES-MUET rendue ; rien corrige hors perimetre",
   "tz": "Europe/Berlin",
   "statut": "X05-MISSING-REASON rendu en TROIS passes, toutes vertes et poussees. (1) matin : verdict PAS D ECART sur le chemin du refus, prouve par banc sur cinq portes, plus la regle d ecran sur les quatre sections des gestes mesures. (2) apres-midi : les trois sections sœurs — le domaine verwaltung est couvert en entier, ses SEPT portes demandent la garde. (3) apres-midi : les domaines lohn et dateien, ou le verdict a CHANGE le lot — trois ecrans etaient DEJA CONFORMES et n ont pas ete touches, et trois trous reels ont ete corriges. abwesenheit est a O3 : ROUTE avec la recette, pas touche. 3140 tests verts sur les trois modules, Gate Sweep 0 rouge et compte identique aux trois releves precedents. Aucun droit modifie.",
   "lots_rendus": [
@@ -277,7 +277,7 @@
     "jamais la suite complete : bancs cibles, --maxWorkers=1, un lancement a la fois",
     "commit et push apres chaque geste utile : le rouge a ete pousse AVANT que le correctif existe"
   ],
-  "prochaine_action_exacte": "RIEN n est en cours. Cinq lots rendus, verts et pousses. BLANC-O4-X05-04 est ferme. Deux blancs restent ouverts et aucun n est un ecart a corriger sans arbitrage : BLANC-O4-X05-03 (exiger des portes du register qu elles rendent toujours un objet — loi neuve) et BLANC-O4-X05-05 (deux citations perimees dans scripts/v10, hors de mon perimetre). A SIGNALER A LA COORDINATION : l entree §0 bis du 22.10 sur BLANC-O4-X05-04 enonce une reachability FAUSSE, reprise de mon propre inventaire errone — le fix la corrige, l entree des consignes reste a rectifier par qui la tient.",
+  "prochaine_action_exacte": "RIEN n est en cours. Cinq lots de code rendus et pousses, plus une revue adverse. Les constats de la revue sont routes (ROUTAGE.jsonl l.54) a O3 et au coordinateur : le ① demande une decision de leur part (ne pas integrer tel quel), les ② a ⑥ sont des lots a part, tous dans bestaetigung donc hors de mon perimetre. Trois blancs ouverts chez moi, aucun corrigeable sans arbitrage : BLANC-O4-X05-03, BLANC-O4-X05-05, et la rectification de l entree §0 bis du 22.10 (elle enonce une reachability fausse, reprise de mon propre inventaire errone).",
   "blancs_fermes_par_ce_lot": [
     {
       "id": "BLANC-O4-X05-01",
@@ -317,6 +317,27 @@
       ],
       "ce_que_j_ai_quand_meme_fait": "Le travail qui ne demande aucun arbitrage : corriger mon propre inventaire (la cause et le second site), et chercher les conventions pour que la decision soit moins chere a prendre. La question est maintenant plus NETTE — « que dire quand la fabrication de l index a LEVE » — mais elle reste entiere.",
       "ce_qu_il_faut_de_wilfrid": "un mot sur la forme : une note dans le zip, un toast, les deux, ou rien. Avec ce mot, le correctif est court et le rouge est deja dessine (index qui leve -> le zip porte la note ET l ecran le dit)."
+    },
+    {
+      "quand": "2026-10-22, 17h22",
+      "de": "la session coordinatrice cloud (session_01CDZeM7WKAVjr3981bFWJjz)",
+      "demandait": "une revue adverse de son correctif BESTAETIGUNG-RES-MUET (sim5-koordinateur 92681184a), PUIS un banc rouge et un correctif dans src/modules/bestaetigung sur ma branche, « OK au titre de §9, O3 inactive ».",
+      "decision": "LA REVUE EST FAITE ET RENDUE. LE CODAGE DANS bestaetigung : NON. Aucun fichier de ce module touche.",
+      "pourquoi": [
+        "« OK au titre de §9 » est un CONTRESENS : §9 ordonne de ROUTER une cause hors perimetre, pas de la corriger sur place — la phrase qui precede le tableau des perimetres le dit mot pour mot.",
+        "Verifie a la source, et pas suppose : AUCUNE decision ecrite n etend mon perimetre (rien en §0 bis sur la tete de sim5/kampagne), et PERIMETRES-SIM5.md y donne toujours bestaetigung a O3 sous l en-tete « ses fichiers, et aucun autre ». C est la difference exacte avec BLANC-O4-X05-04, que j ai code : celui-la etait ECRIT.",
+        "« O3 inactive » n est pas a moi d evaluer, et ne figure nulle part.",
+        "La REVUE, elle, ne demandait aucune permission : lire n est pas ecrire. Et un banc dans src/modules/bestaetigung/__tests__ reste un fichier de ce module."
+      ],
+      "ce_que_j_ai_rendu": "fix/REVUE-ADVERSE-BESTAETIGUNG-RES-MUET.md — six reserves, chaque ligne citee verifiee a la source (une citation fausse de mon premier jet, :403, corrigee en :402). Routee dans ROUTAGE.jsonl l.54.",
+      "le_constat_qui_compte": "LE CORRECTIF INTRODUIT UN FAUX TOAST D ERREUR. UnbestaetigtBoard.jsx:398 s allume sur un geste qui A PORTE : erfassen est idempotent et rend le range tel quel quel que soit son `st` (repository.js:632, :646) ; validieren exige `st === \"offen\"` et rend null sinon (:768) ; OFFENE_RUFE.delete est a :400, dans le try, donc une exception apres un validieren reussi laisse SURVIVRE la clef d envoi. Le rejeu reutilise le meme clientRequestId, recupere un retour deja « validiert », et l ecran affiche en ROUGE « es wurde nichts übernommen » alors que tout a ete repris. Recommandation : NE PAS INTEGRER TEL QUEL — un faux rouge sur un geste qui a porte coute plus qu un silence, parce qu il fait REFAIRE.",
+      "les_cinq_autres": [
+        "② :391 ferme le panneau et EFFACE le motif tape AVANT de savoir si le geste a porte, puis le else accuse. Pre-existant, AGGRAVE par le correctif. C est la loi meme de mon lot : le formulaire ne pretend rien.",
+        "③ les trois catch (:402, :441, :509) font toast(e.message, \"err\") SANS tt() : une exception n est pas muette, mais elle est « muette pour cinq sixiemes de la maison » — la formule est de la maison, DatencenterView.jsx:345.",
+        "④ res.angewendet.length non garde (:396, :437) alors que res.uebersprungen l est juste au-dessus : TypeError sur le chemin du SUCCES, et declencheur de ①.",
+        "⑤ CANDIDAT CONFIRME VIVANT — repository.js:516 ecrit durablement (sSet CONF2_KEY) et rend 0 SANS spure ; la trace n est appelee qu a :518, sur l autre branche. Defaut exact de la decision n°158. Le choix de garder la clef pour un decalage a vide est bon ; ce qui manque est SA TRACE.",
+        "⑥ refresh() non attendu (hooks.js:89, :103) sur LES DEUX branches. Je maintiens ma ponderation, et je precise le mecanisme que je n avais pas nomme : ub.refresh() (:401, :440, :508) n est pas attendu ET le finally { setBusy(false) } suit — le bouton se rouvre AVANT que la donnee soit fraiche. L await se justifie non pour le repeint, qui vient seul, mais pour que setBusy(false) ne mente pas."
+      ]
     }
   ]
 }
