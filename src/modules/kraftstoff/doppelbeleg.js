@@ -63,7 +63,7 @@ export const DOPPEL_GRUND = Object.freeze({
   datei: "un fichier commun : c est le meme document",
   ticket: "meme numero de ticket a la meme station",
   einkauf: "meme date, meme station, meme montant et memes litres",
-  aehnlich: "meme salarie, meme date, meme montant — a verifier, deux pleins le meme jour arrivent",
+  aehnlich: "meme salarie ou meme vehicule, meme date, meme montant — a verifier, deux pleins le meme jour arrivent",
 });
 
 const tickets = (b) => (b && Array.isArray(b.ocrTickets) ? b.ocrTickets : []);
@@ -123,15 +123,31 @@ export function doppelBefund(a, b) {
     return { rang: best.rang, sicher: true, felder: best.felder,
       grund: DOPPEL_GRUND[best.rang], andere: b, ticket: best.y };
 
-  // ④ la ressemblance — et SEULEMENT si l'appelant a fourni le salarie.
+  // ④ LA RESSEMBLANCE — LE CAS QUE WILFRID A NOMME, et il ne doit jamais se
+  //    taire : « meme Mitarbeiter + meme vehicule + meme date + meme montant ».
+  //
+  //    QUI identifie le plein : le SALARIE quand l'appelant le joint, ou LE
+  //    VEHICULE quand le ticket le porte. `maId` n'est pas ecrit sur un Beleg
+  //    (repository.js:713-755) : s'en tenir a lui rendrait le cas de Wilfrid
+  //    MUET des qu'un appelant ne le joint pas — un banc l'a montre en
+  //    rougissant. Le vehicule, lui, EST sur le ticket (KENNZEICHEN_RE), et
+  //    Wilfrid le nomme.
+  //
+  //    IL N'EN DEVIENT PAS UNE CERTITUDE POUR AUTANT : une plaque lue sur un
+  //    justificatif de carte carburant n'est pas celle du vehicule conduit.
+  //    Elle identifie assez pour DEMANDER DE VERIFIER, jamais pour conclure —
+  //    et la date ET le montant restent exiges tous les deux.
   const ma = clean(a.maId), mb = clean(b.maId);
-  if (ma && mb && ma === mb) {
-    for (const x of tickets(a)) {
-      for (const y of tickets(b)) {
-        if (paarGleich(x, y, "datum") && paarGleich(x, y, "betrag"))
-          return { rang: "aehnlich", sicher: false, felder: ["maId", "datum", "betrag"],
-            grund: DOPPEL_GRUND.aehnlich, andere: b, ticket: y };
-      }
+  const memeSalarie = !!(ma && mb && ma === mb);
+  for (const x of tickets(a)) {
+    for (const y of tickets(b)) {
+      if (!paarGleich(x, y, "datum") || !paarGleich(x, y, "betrag")) continue;
+      const memeAuto = paarGleich(x, y, "fahrzeug");
+      if (!memeSalarie && !memeAuto) continue;
+      const felder = [...(memeSalarie ? ["maId"] : []), ...(memeAuto ? ["fahrzeug"] : []),
+        "datum", "betrag"];
+      return { rang: "aehnlich", sicher: false, felder,
+        grund: DOPPEL_GRUND.aehnlich, andere: b, ticket: y };
     }
   }
   return null;

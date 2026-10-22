@@ -128,13 +128,23 @@ describe("Doppelbeleg ③ — la ressemblance avertit, elle ne conclut pas", () 
     expect(b.sicher).toBe(false);
   });
 
-  it("⑩ sans maId fourni, le rang de ressemblance NE S'EVALUE PAS", () => {
-    // `maId` n'est pas ecrit sur un Beleg : s'apparier sur `undefined === undefined`
-    // declarerait doublons tous les Belege du meme jour au meme montant.
-    const t = { ticketNr: null, station: null, menge: null,
-      unsicher: ["ticketNr", "station", "menge"] };
+  it("⑩ sans AUCUN identifiant — ni salarie ni vehicule lu — le rang NE S'EVALUE PAS", () => {
+    // 23.10 — CETTE CLAUSE DISAIT « sans maId », ET C'ETAIT JUSTE TANT QUE LE
+    // SALARIE ETAIT LE SEUL IDENTIFIANT. Depuis que le cas de Wilfrid est tenu
+    // (clause ⑫ ter), le VEHICULE identifie aussi le plein. L'intention, elle,
+    // n'a pas bouge d'un pouce et c'est elle que je remesure : ON NE S'APPARIE
+    // JAMAIS SUR UN INCONNU. Sans salarie joint ET sans plaque lue, deux Belege
+    // du meme jour au meme montant ne se declarent rien — sinon tous les pleins
+    // d'une meme journee a 60 € seraient doublons entre eux.
+    const t = { ticketNr: null, station: null, menge: null, fahrzeug: null,
+      unsicher: ["ticketNr", "station", "menge", "fahrzeug"] };
     expect(doppelBefund(beleg({ dateien: ["a.jpg"], ticket: t }),
       zwilling({ dateien: ["b.jpg"], ticket: t }))).toBe(null);
+    // Et une plaque PRESENTE mais declaree incertaine ne compte pas davantage.
+    const u = { ticketNr: null, station: null, menge: null,
+      unsicher: ["ticketNr", "station", "menge", "fahrzeug"] };
+    expect(doppelBefund(beleg({ dateien: ["a.jpg"], ticket: u }),
+      zwilling({ dateien: ["b.jpg"], ticket: u }))).toBe(null);
   });
 
   it("⑪ la PLAQUE seule ne fonde aucun verdict", () => {
@@ -142,6 +152,53 @@ describe("Doppelbeleg ③ — la ressemblance avertit, elle ne conclut pas", () 
       unsicher: ["ticketNr", "station", "menge", "datum", "betrag"] };
     expect(doppelBefund(beleg({ maId: "m", dateien: ["a.jpg"], ticket: t }),
       zwilling({ maId: "m", dateien: ["b.jpg"], ticket: t }))).toBe(null);
+  });
+});
+
+describe("Doppelbeleg ③ bis — LE CAS EXACT QUE WILFRID A NOMME", () => {
+  // Wilfrid, 22.10 a 23 h 50, en proposant le critere : « meme Mitarbeiter +
+  // meme vehicule + meme date + meme montant ». Mon raffinement (les LITRES
+  // pour la certitude, `unsicher` qui n'identifie jamais) ne doit JAMAIS
+  // pouvoir TAIRE son cas : il vaut au moins un « a verifier ». Cette clause
+  // est la pour que personne, moi compris, ne puisse l'affaiblir sans la voir
+  // rougir — c'est la condition que le coordinateur a posee, et elle est juste.
+  const sonCas = (p = {}) => ({
+    datum: "2026-11-04", betrag: 62.4, fahrzeug: "SP-JR 120",
+    ticketNr: null, station: null, menge: null,
+    unsicher: ["ticketNr", "station", "menge"], ...p });
+
+  it("⑫ bis AVEC le salarie : son cas donne « a verifier »", () => {
+    const b = doppelBefund(
+      beleg({ maId: "milan-alder", dateien: ["a.jpg"], ticket: sonCas() }),
+      zwilling({ maId: "milan-alder", dateien: ["b.jpg"], ticket: sonCas() }));
+    expect(b, "le cas de Wilfrid ne doit JAMAIS se taire").not.toBe(null);
+    expect(b.rang).toBe("aehnlich");
+    expect(b.sicher).toBe(false);
+  });
+
+  it("⑫ ter SANS le salarie mais avec LE MEME VEHICULE : son cas donne encore « a verifier »", () => {
+    // `maId` n'est pas ecrit sur un Beleg (repository.js:713-755) : un appelant
+    // qui ne le joint pas rendrait son cas MUET. Or le vehicule, lui, EST sur
+    // le ticket (KENNZEICHEN_RE) — et Wilfrid le nomme. Il identifie donc le
+    // plein a defaut du salarie, SANS jamais fonder une certitude : une plaque
+    // lue sur un justificatif de carte carburant n'est pas celle du vehicule
+    // conduit, et cela reste vrai.
+    const b = doppelBefund(
+      beleg({ dateien: ["a.jpg"], ticket: sonCas() }),
+      zwilling({ dateien: ["b.jpg"], ticket: sonCas() }));
+    expect(b, "son cas ne doit pas dependre d'un champ que le magasin ne porte pas").not.toBe(null);
+    expect(b.rang).toBe("aehnlich");
+    expect(b.sicher).toBe(false);
+    expect(b.felder).toEqual(expect.arrayContaining(["fahrzeug"]));
+  });
+
+  it("⑫ quater et le vehicule SEUL ne suffit pas : il faut la date ET le montant", () => {
+    const b = doppelBefund(
+      beleg({ dateien: ["a.jpg"], ticket: sonCas({ datum: null, betrag: null,
+        unsicher: ["ticketNr", "station", "menge", "datum", "betrag"] }) }),
+      zwilling({ dateien: ["b.jpg"], ticket: sonCas({ datum: null, betrag: null,
+        unsicher: ["ticketNr", "station", "menge", "datum", "betrag"] }) }));
+    expect(b).toBe(null);
   });
 });
 

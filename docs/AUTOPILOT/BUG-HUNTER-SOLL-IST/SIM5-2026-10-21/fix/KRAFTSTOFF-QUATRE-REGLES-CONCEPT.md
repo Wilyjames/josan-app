@@ -242,3 +242,74 @@ polonais et le roumain méritent l'œil de quelqu'un qui les parle.
 
 **Reste de ce lot :** règle 3 (Treffpunkt), règle 2 (Freigabe, qui touche
 l'argent), règle 1 (Zweitbeleg, dont l'écran n'est pas ma main).
+
+---
+
+## Addendum 2 — JE ME SUIS TROMPÉ SUR LA RÈGLE 2, et la clause de Wilfrid est posée
+
+### La correction d'abord : il n'y a pas le défaut que j'ai annoncé
+
+J'ai écrit plus haut, et répété deux fois à Wilfrid, que la règle 2 portait un
+**défaut réel** : `freigabeKorrigieren` exige `status === "angenommen"`, donc
+« actualiser le montant d'une demande pas encore acceptée est refusé, alors que
+l'ordre dit que le montant posé vaut Freigabe ».
+
+**C'est techniquement vrai et pratiquement faux.** Mesuré depuis :
+
+- pour une demande `eingereicht`, le geste n'est pas `freigabeKorrigieren`,
+  c'est **`annehmen`** — et `annehmen` pose le montant **et** accepte dans le
+  même appel (`repository.js:1153`) ;
+- l'écran fait déjà exactement cela : `LeitstandAnfragen.jsx:150`,
+  `tuAnnehmen` envoie `betragFreigegeben` **et** la notiz en un seul geste ;
+- `freigabeKorrigieren` **est** câblé (`hooks.js:208`,
+  `LeitstandAnfragen.jsx:723`) et, après correction, la demande **reste**
+  `angenommen` : l'état ne diverge pas du montant ;
+- `belegPruefen` ne touche **pas** `betragFreigegeben` — il clôt la demande et
+  rebooke la différence, donc il n'y a pas là non plus de somme freigegeben
+  qu'on « actualiserait » sans Freigabe.
+
+**Et ma seconde réserve était fausse aussi.** J'ai écrit que fondre les deux
+gestes risquait de faire disparaître le motif obligatoire. `annehmen` exige
+**déjà** une notiz : *« Bearbeitungs-Notiz ist Pflicht (Dokumentation der
+Annahme) »*. Les deux gestes en demandent un. Il n'y avait rien à protéger.
+
+**Ce qui reste donc de la règle 2** est une question d'**écran** que je ne peux
+pas mesurer (aucun navigateur) : l'écran offre-t-il quelque part **deux** gestes
+là où il devrait n'y en avoir qu'un — un champ de montant qu'on peut poser sans
+que la Freigabe suive ? Si oui, `ABW-KRAFTSTOFF-FREIGABE-01` est réel et il est
+à l'écran. Si non, la règle est **déjà tenue** et le lot se ferme par la preuve
+à l'écran, pas par du code. **Routé au train Kraftstoff.**
+
+Je préfère dire cela que livrer une correction à un défaut que je n'ai pas su
+montrer. J'avais annoncé un défaut mesuré ; je n'avais mesuré qu'une moitié du
+chemin.
+
+### La clause du cas exact de Wilfrid (règle 4)
+
+Le coordinateur a posé une condition juste : mon raffinement — les **litres**
+pour la certitude, `unsicher` qui n'identifie jamais — ne doit **jamais** pouvoir
+**taire** le cas que Wilfrid a nommé (« même Mitarbeiter + même véhicule + même
+date + même montant »). Trois clauses le tiennent maintenant, et la première
+version **a rougi** :
+
+- **⑫ bis** avec le salarié : son cas donne « à vérifier ». Déjà vrai.
+- **⑫ ter** *sans* le salarié mais avec le **même véhicule** : son cas donne
+  encore « à vérifier ». **C'était rouge** — et c'est un vrai trou que la
+  condition du coordinateur a exposé : `maId` n'est pas écrit sur un Beleg, donc
+  un appelant qui ne le joint pas rendait son cas **muet**. Le véhicule, lui,
+  **est** sur le ticket (`KENNZEICHEN_RE`), et Wilfrid le nomme. Il identifie
+  donc le plein à défaut du salarié — **sans jamais fonder une certitude** : une
+  plaque lue sur un justificatif de carte carburant n'est pas celle du véhicule
+  conduit, et cela reste vrai.
+- **⑫ quater** le véhicule **seul** ne suffit pas : la date **et** le montant
+  restent exigés tous les deux.
+
+Et **ma clause ⑩ a changé d'énoncé sans changer d'intention.** Elle disait
+« sans `maId`, le rang ne s'évalue pas » — juste tant que le salarié était le
+seul identifiant. Elle dit maintenant : **sans aucun identifiant, ni salarié ni
+plaque lue, le rang ne s'évalue pas.** On ne s'apparie jamais sur un inconnu ;
+sinon tous les pleins d'une même journée à 60 € seraient doublons entre eux.
+
+**Deux sondes** sur le chemin neuf : couper le véhicule tue le cas de Wilfrid
+(1 rouge) ; transformer la ressemblance en certitude allume **six** clauses. La
+frontière entre « certain » et « à vérifier » est donc gardée des deux côtés.
