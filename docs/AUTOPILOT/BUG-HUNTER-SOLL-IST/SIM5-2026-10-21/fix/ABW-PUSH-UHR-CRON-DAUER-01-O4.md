@@ -9,17 +9,40 @@ n'est touché**.
 
 ---
 
-## 1. Le fait, mesuré au staging et non supposé
+## 1. Le fait — et d'où il vient EXACTEMENT
 
-`COORDINATION.md:2918` donne, pour le job pg_cron de l'horloge push :
+⚠ **Correction d'une citation fausse que j'ai moi-même écrite dans le commit
+`6f26fe315`.** J'y citais « `COORDINATION.md:2918` » comme source des chiffres
+du staging. **Cette ligne n'existe pas** : le `COORDINATION.md` de la campagne
+fait 1000 lignes et n'en a jamais porté plus (vérifié sur ses six dernières
+révisions). L'interdit dit de vérifier l'ACTE cité, pas seulement le compte ;
+je ne l'avais pas fait. Voici la provenance réelle, séparée en deux.
+
+**Ce qui est ÉCRIT dans le dépôt** — commit `ade37d826`, en titre :
+
+> « dette push_uhr_ticken (cron chaque minute, **passes de 6 à 87 s**) »
+
+et `COORDINATION.md:563-570`, qui établit que les timeouts du staging existent
+depuis le 21.10 à 08:29 UTC et que leurs contextes nomment l'abonnement
+Realtime, la policy d'écriture d'`app_state` (`app_state_schreibbar`, « qui
+dépasse son budget *during startup* ») et **`notifications`**.
+
+**Ce qui vient d'un MESSAGE RELAYÉ** d'une session pair, et non d'un fichier de
+la campagne — donc non vérifiable à la source par moi :
 
 | | nombre | durée moyenne | pire cas |
 |---|---|---|---|
-| échecs « job startup timeout » | **34** | 17,7 s | **86,6 s** |
+| échecs « job startup timeout » | 34 | 17,7 s | 86,6 s |
 | succès | 26 | 6,4 s | — |
 
-Sur une table `notifications` de **64 Ko**. Une table de 64 Ko ne met pas six
-secondes à être lue : le temps ne part pas dans les données.
+sur une table `notifications` de 64 Ko.
+
+**Ce que ce partage change, et ce qu'il ne change pas.** Le détail chiffré n'est
+pas opposable : je ne peux pas le relire. Mais il **concorde** avec ce qui est
+écrit (« passes de 6 à 87 s » contre 6,4 s et 86,6 s), et surtout **la cause du
+§3 ne repose sur aucun de ces chiffres** : elle est lue dans l'ordre des
+instructions de la fonction, qui est dans le dépôt et que le banc mesure. Les
+chiffres disent l'ampleur ; le code dit la cause.
 
 ## 2. Ce que j'ai cru d'abord, et qui est FAUX
 
@@ -50,8 +73,8 @@ en vol — vit **une centaine de lignes plus bas**.
 Conséquence : pendant qu'un tic travaille, le tic suivant **n'atteint jamais sa
 garde**. Il se bloque sur le verrou de ligne et attend. pg_cron en lance un par
 minute, les ouvriers s'empilent, les slots s'épuisent — et ce qu'on voit, c'est
-« job startup timeout », pas « ça tourne déjà ». Les 34 échecs à 17,7 s de
-moyenne pour 86,6 s au pire sont la **file d'attente**, pas le travail.
+« job startup timeout », pas « ça tourne déjà ». Les « passes de 6 à 87 s » du commit `ade37d826` sont la **file d'attente**,
+pas le travail.
 
 La garde existait. Elle était simplement **derrière** la porte qu'elle devait
 tenir.
@@ -134,6 +157,6 @@ const codeSeul = (s) => s.split("\n").filter((l) => !l.trimStart().startsWith("-
   d'ouvriers. Le temps lui-même est le maillon suivant
   (`ABW-STAGING-NOTIFICATIONS-LANGSAM-01`, les 85 ms).
 - **Rien n'est appliqué.** La migration est écrite. Le chiffre qui vaudra
-  preuve est le même tableau qu'au §1, repris au staging après application par
-  qui en porte le périmètre : les « job startup timeout » doivent tomber à
+  preuve est le même relevé qu'au §1, repris au staging après application par qui en
+  porte le périmètre : les « job startup timeout » doivent tomber à
   **0**, et des `'laeuft'` apparaître à leur place.
