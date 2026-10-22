@@ -2345,3 +2345,27 @@ décision qui a un décideur nommé. **Question à porter à Wilfrid : Q54/Q55 o
 tranché `rechnr` et `shareId` ; `sap` doit-il être effacé lui aussi à la copie
 de semaine ?** Sa réponse change ce que la carte de A4 doit montrer, donc il
 vaut mieux l'avoir avant la pose que la corriger après.
+
+---
+
+## 23.10.2026 · conflit ADD/ADD sur ma garde A14 : prendre la version de lot C est JUSTE, mesuré
+
+C'est mon banc, et la résolution annoncée jette ma version : je l'ai donc
+vérifiée au lieu d'acquiescer. Comparaison de mes 15 assertions avec les 17 de
+lot C (`78c1ac9ea`) :
+
+**Une seule de mes assertions manque chez eux** —
+`expect(projekte).not.toMatch(/punktGeprueft/)`. C'est **exactement celle qui
+devait mourir** : elle datait l'absence de la porte, et j'avais écrit dans la
+garde que « le jour où elle est écrite, la clause ⑥ tombe et doit être réécrite
+par le lot qui la pose ». Elle est tombée parce que la porte existe.
+
+**Tout le reste survit**, en-tête de doctrine compris, mot pour mot. Et leur ⑥
+est plus forte que la mienne : elle tient que la porte **est là**, qu'elle est
+une **méthode d'un repository exporté** — la forme que le balayeur résout —,
+que le **geste** est câblé chez phasec, et surtout que la coque ne contient
+**aucune porte improvisée** (`expect(APP).not.toMatch(/punktGeprueft/)`). Cette
+dernière protège mon fichier : elle reste.
+
+**Verdict : prendre la version de lot C au train 3 est correct.** Rien de ce
+que ma garde tenait n'est perdu, sauf la clause qui ne pouvait plus être vraie.
