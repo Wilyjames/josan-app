@@ -172,7 +172,7 @@ export function darfBereichFuer(drole) {
 
 /** Trace best-effort : un journal muet ne fait jamais échouer un geste. */
 async function spure(e) {
-  try { await ohneWarten(logEreignis({ domaene: "kette", ...e })); }
+  try { const lauf = logEreignis({ domaene: "kette", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[kette] Verlauf", err); }
 }
 

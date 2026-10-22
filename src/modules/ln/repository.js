@@ -33,7 +33,7 @@ import { sakraSchichten, lnMonatAusKey } from "./logic.js";
 
 /** Trace best-effort : un journal muet ne fait jamais échouer l'action. */
 async function spure(e) {
-  try { await ohneWarten(logEreignis({ domaene: "ln", ...e })); }
+  try { const lauf = logEreignis({ domaene: "ln", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[ln] Verlauf", err); }
 }
 
