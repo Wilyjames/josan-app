@@ -4,7 +4,7 @@
   "role": "correction — paie et administration (Opus 5, CLOUD)",
   "branche": "sim5/korrektur-o4",
   "base": "origin/sim5/kampagne, fondue au depart de ce tour (merge 'ort', sans conflit)",
-  "maj": "2026-10-22 (soir) — ABW-X16-LANG l.8 corrige, l.10 verifie deja clos",
+  "maj": "2026-10-22 (soir) — les six routages « vers O4 » sont SOLDES",
   "tz": "Europe/Berlin",
   "statut": "X05-MISSING-REASON rendu en TROIS passes, toutes vertes et poussees. (1) matin : verdict PAS D ECART sur le chemin du refus, prouve par banc sur cinq portes, plus la regle d ecran sur les quatre sections des gestes mesures. (2) apres-midi : les trois sections sœurs — le domaine verwaltung est couvert en entier, ses SEPT portes demandent la garde. (3) apres-midi : les domaines lohn et dateien, ou le verdict a CHANGE le lot — trois ecrans etaient DEJA CONFORMES et n ont pas ete touches, et trois trous reels ont ete corriges. abwesenheit est a O3 : ROUTE avec la recette, pas touche. 3140 tests verts sur les trois modules, Gate Sweep 0 rouge et compte identique aux trois releves precedents. Aucun droit modifie.",
   "lots_rendus": [
@@ -305,7 +305,7 @@
     "jamais la suite complete : bancs cibles, --maxWorkers=1, un lancement a la fois",
     "commit et push apres chaque geste utile : le rouge a ete pousse AVANT que le correctif existe"
   ],
-  "prochaine_action_exacte": "Les six routages « vers O4 » sont tries et les DEUX qui etaient a moi sont soldes : l.8 corrige, l.10 verifie deja clos et verrouille par une clause. Reste a FAIRE, et ce n est pas du code : router a O1 les trois ecarts de mise en page (l.17, l.20, l.22) apres avoir verifie qu aucun gabarit de mon JSX n y contribue — « recouvrir une regle n est pas la corriger ». l.49 ne se corrige pas par decision ecrite. Trois blancs restent ouverts : BLANC-O4-X05-03, BLANC-O4-X05-05, et la rectification de l entree §0 bis du 22.10 sur BLANC-O4-X05-04 (reachability fausse, reprise de mon propre inventaire errone).",
+  "prochaine_action_exacte": "RIEN n est en cours, et les SIX routages « vers O4 » sont soldes : l.8 corrige (970f415ad), l.10 verifie deja clos et verrouille, l.17/20/22 routes a O1 avec la verification du gabarit (ROUTAGE.jsonl l.55, dont une cause EXACTE : styles.js:19399), l.49 non corrige par decision ecrite. Trois blancs attendent un arbitrage qui n est pas le mien : BLANC-O4-X05-03 (loi neuve), BLANC-O4-X05-05 (citations perimees dans scripts/v10, hors perimetre), et la rectification de l entree §0 bis du 22.10 sur BLANC-O4-X05-04 — elle enonce une reachability FAUSSE, reprise de mon propre inventaire errone, et c est a qui tient les consignes de la corriger.",
   "blancs_fermes_par_ce_lot": [
     {
       "id": "BLANC-O4-X05-01",
@@ -391,22 +391,25 @@
         "ligne": 17,
         "abw": "ABW-X16-LANG-16/17",
         "de": "O6",
-        "verdict": "A ROUTER A O1 — la cause est dans la feuille, pas chez moi",
-        "detail": "Deux actions de tableau qui DISPARAISSENT a 375 px (selecteurs CSS, pas de ligne de code). PERIMETRES-SIM5.md:103 : « src/styles.js : a O1 — attribue le 21.10 a 21 h 20 ». Je verifierai si un gabarit de MON JSX y contribue avant de router : « recouvrir une regle n est pas la corriger » (meme page)."
+        "verdict": "ROUTE A O1 — verification du gabarit FAITE, ROUTAGE.jsonl l.55",
+        "detail": "Deux actions de tableau qui DISPARAISSENT a 375 px (selecteurs CSS, pas de ligne de code). PERIMETRES-SIM5.md:103 : « src/styles.js : a O1 — attribue le 21.10 a 21 h 20 ». Je verifierai si un gabarit de MON JSX y contribue avant de router : « recouvrir une regle n est pas la corriger » (meme page).",
+        "verification": "les barres `.kf-lt-akt .dz-leiste` (DatencenterView.jsx:478, :492, :561) ne portent AUCUN style en ligne, et c est delibere — le commentaire de :475 dit que la barre est unifiee « par une seule classe (`.dz-leiste`) ». Rien a corriger chez moi."
       },
       {
         "ligne": 20,
         "abw": "ABW-X16-LANG-18/20/22/24",
         "de": "O6",
-        "verdict": "A ROUTER A O1 — meme raison",
-        "detail": "Textes qui sortent de leur cadre ou sont coupes (en-tetes, cellules, boutons, summary, span) sur dokumentation, quartal et datencenter. Mise en page : la feuille est a O1."
+        "verdict": "ROUTE A O1 — verification du gabarit FAITE, ROUTAGE.jsonl l.55",
+        "detail": "Textes qui sortent de leur cadre ou sont coupes (en-tetes, cellules, boutons, summary, span) sur dokumentation, quartal et datencenter. Mise en page : la feuille est a O1.",
+        "verification": "la table « Fassung » porte DEJA le motif responsive de la maison (DokumentationBereich.jsx:621, `tbl-wrap ts-karten` + `tbl tbl-karten` + `data-lbl` a :627) : il ne manque rien a mon JSX. ET `table.matrix>thead>tr>th.kwcol` n est pas dans un module du tout — il est rendu par src/legacy/App.jsx:12754, :12757, :12760, donc DOUBLEMENT a O1 (le gabarit comme la feuille). Ce point corrige mon propre triage de ce matin, qui parlait d un « ecran quartal » sans dire qui le portait."
       },
       {
         "ligne": 22,
         "abw": "ABW-X16-LANG-19/23",
         "de": "O6",
-        "verdict": "A ROUTER A O1 — meme raison",
-        "detail": "Libelle coupe dans la barre d outils du Baustellen-Postfach, six langues, 375 px. Le composant est a moi (src/modules/dateien) mais la troncature est une regle de la feuille."
+        "verdict": "ROUTE A O1 — verification du gabarit FAITE, ROUTAGE.jsonl l.55",
+        "detail": "Libelle coupe dans la barre d outils du Baustellen-Postfach, six langues, 375 px. Le composant est a moi (src/modules/dateien) mais la troncature est une regle de la feuille.",
+        "cause_exacte_trouvee": "src/styles.js:19399 — `.jw-wert{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}`. La troncature qu O6 a mesuree est une regle DELIBEREE de la feuille."
       },
       {
         "ligne": 49,
@@ -419,8 +422,20 @@
     "resume": {
       "corrige_par_ce_lot": 1,
       "deja_clos_verifie": 1,
-      "a_router_a_O1": 3,
-      "ne_se_corrige_pas_par_decision_ecrite": 1
+      "route_a_O1": 3,
+      "ne_se_corrige_pas_par_decision_ecrite": 1,
+      "reste_a_faire": 0
+    },
+    "verification_du_gabarit": {
+      "pourquoi": "PERIMETRES-SIM5.md:103 ordonne « recouvrir une regle n est pas la corriger : on corrige la regle a sa source ». Je ne pose donc AUCUN style en ligne pour masquer une regle de la feuille, meme la ou ce serait le geste le plus court. Mais je ne route pas non plus sans avoir verifie que l ecart n est pas le mien.",
+      "quatre_controles": [
+        "les huit classes citees ont toutes leurs regles dans styles.js (dz-leiste 9, kf-lt-akt 29, dc-zahl 1, dz-erkl 6, kwcol 4, jw-wert 2, plan-toolbar 21, btn-ghost 98)",
+        "aucun style en ligne de largeur, de flex ou de whiteSpace sur les elements cites dans mes composants",
+        "la table de dokumentation porte deja le mecanisme responsive de la maison — rien ne lui manque",
+        "un selecteur n est pas dans mes modules du tout (th.kwcol, dans App.jsx)"
+      ],
+      "indice_rendu_a_O1": "la correction en ligne EXISTE DEJA a un fichier de la — DokumentWaehler.jsx:73, `<div className=\"kf-lt-akt\" style={{ flexWrap: \"wrap\", gap: 6 }}>`. Une barre `.kf-lt-akt` a donc recu son flex-wrap A LA MAIN tandis que `.dz-leiste` ne l a pas : ca dit ce que la regle devrait faire (envelopper plutot que deborder), et ca signale un recouvrement a retirer une fois la regle corrigee a sa source.",
+      "ce_que_je_n_ai_pas_fait": "je n ai PAS reproduit la mesure a 375 px — aucun navigateur, aucun staging (interdits de campagne). Je rends la LOCALISATION, pas une seconde mesure ; la mesure reste celle d O6."
     }
   }
 }
