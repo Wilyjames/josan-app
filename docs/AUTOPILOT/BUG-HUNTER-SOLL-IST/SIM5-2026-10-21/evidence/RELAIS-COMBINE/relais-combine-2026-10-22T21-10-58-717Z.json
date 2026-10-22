@@ -1,0 +1,379 @@
+{
+  "quand_debut": "2026-10-22T21:09:00.465Z",
+  "maison_posee": {
+    "ok": true,
+    "haus": true,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/plan",
+    "versuche": 6
+  },
+  "build_servi": "index-Bm9QYjqY.js",
+  "n_lignes_total": 34,
+  "cartographie_G": {
+    "details": [
+      {
+        "i": 32,
+        "bi": "32",
+        "jours": [
+          "Mo"
+        ],
+        "gemeldetInputs": [],
+        "anchorsUnterkunft": [],
+        "texteUnterkunft_present_dans_innerText": false
+      },
+      {
+        "i": 33,
+        "bi": "33",
+        "jours": [
+          "Mi"
+        ],
+        "gemeldetInputs": [],
+        "anchorsUnterkunft": [],
+        "texteUnterkunft_present_dans_innerText": false
+      }
+    ],
+    "n_lignes_titre": 2
+  },
+  "recherche_ma_nomme": {
+    "candidats_examines": [
+      {
+        "nom": "Musterstadt A - déroulement nominal",
+        "i": 0,
+        "bi": "0",
+        "jours": [
+          "Mo"
+        ],
+        "gemeldetInputs": [
+          {
+            "tag": "Mon Nov 02 2026 00:00:00 GMT+0100 (Mitteleuropäische Normalzeit)",
+            "valeur": ""
+          },
+          {
+            "tag": "Mon Nov 02 2026 00:00:00 GMT+0100 (Mitteleuropäische Normalzeit)",
+            "valeur": ""
+          }
+        ],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt A - déroulement nominal",
+        "i": 1,
+        "bi": "1",
+        "jours": [
+          "Di"
+        ],
+        "gemeldetInputs": [
+          {
+            "tag": "Tue Nov 03 2026 00:00:00 GMT+0100 (Mitteleuropäische Normalzeit)",
+            "valeur": ""
+          },
+          {
+            "tag": "Tue Nov 03 2026 00:00:00 GMT+0100 (Mitteleuropäische Normalzeit)",
+            "valeur": ""
+          }
+        ],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt A - déroulement nominal",
+        "i": 2,
+        "bi": "2",
+        "jours": [
+          "Mi"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt A - déroulement nominal",
+        "i": 3,
+        "bi": "3",
+        "jours": [
+          "Do"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt A - déroulement nominal",
+        "i": 4,
+        "bi": "4",
+        "jours": [
+          "Fr"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt B - imprévus",
+        "i": 5,
+        "bi": "5",
+        "jours": [
+          "Mo"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt B - imprévus",
+        "i": 6,
+        "bi": "6",
+        "jours": [
+          "Di"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt B - imprévus",
+        "i": 7,
+        "bi": "7",
+        "jours": [
+          "Mi"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt B - imprévus",
+        "i": 8,
+        "bi": "8",
+        "jours": [
+          "Do"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt B - imprévus",
+        "i": 9,
+        "bi": "9",
+        "jours": [
+          "Fr"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt C - évolution de commande",
+        "i": 10,
+        "bi": "10",
+        "jours": [
+          "Mo"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt C - évolution de commande",
+        "i": 11,
+        "bi": "11",
+        "jours": [
+          "Di"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt C - évolution de commande",
+        "i": 12,
+        "bi": "12",
+        "jours": [
+          "Mi"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt C - évolution de commande",
+        "i": 13,
+        "bi": "13",
+        "jours": [
+          "Do"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt C - évolution de commande",
+        "i": 14,
+        "bi": "14",
+        "jours": [
+          "Fr"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt D - essai reseau",
+        "i": 16,
+        "bi": "16",
+        "jours": [
+          "Di"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt D - essai reseau",
+        "i": 18,
+        "bi": "18",
+        "jours": [
+          "Mo"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt D - essai reseau",
+        "i": 19,
+        "bi": "19",
+        "jours": [
+          "Mi"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt D - essai reseau",
+        "i": 21,
+        "bi": "21",
+        "jours": [
+          "Fr"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt D - essai reseau",
+        "i": 23,
+        "bi": "23",
+        "jours": [
+          "Do"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt E - essai materiel",
+        "i": 24,
+        "bi": "24",
+        "jours": [
+          "Mo"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt E - essai materiel",
+        "i": 25,
+        "bi": "25",
+        "jours": [
+          "Di"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt E - essai materiel",
+        "i": 27,
+        "bi": "27",
+        "jours": [
+          "Fr"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt E - essai materiel",
+        "i": 28,
+        "bi": "28",
+        "jours": [
+          "Mi"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt E - essai materiel",
+        "i": 29,
+        "bi": "29",
+        "jours": [
+          "Do"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt F - essai qm",
+        "i": 30,
+        "bi": "30",
+        "jours": [
+          "Di"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt F - essai qm",
+        "i": 31,
+        "bi": "31",
+        "jours": [
+          "Do"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt G - essai fuhrpark",
+        "i": 32,
+        "bi": "32",
+        "jours": [
+          "Mo"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      },
+      {
+        "nom": "Musterstadt G - essai fuhrpark",
+        "i": 33,
+        "bi": "33",
+        "jours": [
+          "Mi"
+        ],
+        "gemeldetInputs": [],
+        "hors_jeu_detectes": []
+      }
+    ],
+    "ma_trouve": null
+  },
+  "geste_sap_share": {
+    "statut": "BLOQUE_SANS_INVENTION",
+    "raison": "aucun MA reellement nomme (gemeldet, valeur != 'unbekannt'/vide) trouve sur aucune Baustelle KW45 A..G -- dokumentRegel reste a auch_fehlend (S028 bloque), conforme au plan ecrit dans etat/S1-planung.json#CRENEAU_14_00h50_SAP-Nr_Share-ID_PREPARATION point 3."
+  },
+  "mesure_b_e_ABW_PLAN_CHAMPS_PERDUS_01": {
+    "statut": "NON_MESURE",
+    "raison": "pas d'ecriture SAP-Nr/Share-ID jouee (aucun MA nomme) -- je n'ajoute pas une ecriture de substitution sur une Baustelle fixture (A..G) sans motif pour ne pas alterer des valeurs assumees deja posees ; a rejouer avec le meme geste des qu'un MA est nomme."
+  },
+  "A15": {
+    "ecran": "wochenplan.kasten-detail",
+    "anchorsUnterkunft_dans_k2detail": [],
+    "texte_unterkunft_present": false,
+    "gesture_absente": true,
+    "ecran_separe_unterkunft_present_dans_menu": 1,
+    "ecran_separe_unterkunft_url": "/unterkunft"
+  },
+  "A16": {
+    "ecran": "unbest (Bestätigungen)",
+    "entree_menu_unbest_presente": 1,
+    "url": "/unbest/kw45-2026",
+    "board_lecture_present": 1,
+    "n_lignes_bestaetigung_zeile": 0,
+    "n_lignes_entschieden": 0,
+    "badge_menu_unbest_texte": null
+  },
+  "quand_fin": "2026-10-22T21:10:58.229Z"
+}
