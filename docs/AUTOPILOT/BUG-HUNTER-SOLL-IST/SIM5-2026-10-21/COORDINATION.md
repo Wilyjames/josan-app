@@ -489,6 +489,11 @@ Détail complet, repro exacte, preuves : `ist/kapitel-06.json` (section
 
 **Vague 2** : peut partir sur KW48 pour tout ce qui lit A/B/C.
 
+**Note ajoutée en fusion (22.10, après 07h30)** : l'entrée ci-dessus sur KW48
+est corrigée par celle qui suit (07h05) puis par la décision 07h30 de
+CONSIGNES-SIM5.md §0bis — la fixture tranche pour la **KW45**, pas KW48.
+Toute ligne qui dépend de A/B/C date désormais ses gestes sur KW45.
+
 **22.10, 07 h 05 — une faute de la coordination, réparée en dix minutes.**
 La vague 2 était partie avec « KW48 » dans son brief, avant que la fixture ne
 tranche pour la KW45. J'ai voulu corriger les cinq trains en vol par message :
@@ -533,6 +538,26 @@ sur une ligne d'octobre que la mesure n'a pas nommée (capture
 `evidence/X04-mois-clos/lohnmonat-tentative-p-rolle-chefin.png`). Le staging
 porte des dossiers réels : S1-bureau identifie la ligne à sa prochaine passe et
 rend son état d'avant, par le geste de l'application, motif écrit.
+
+## 22.10, ~11h — Fuhrpark (chap. 11, reprise) : ABW-FUHRPARK-02 cerné, pour O6
+
+**BLANC-Fuhrpark-02 fermé, promu ABW-FUHRPARK-02** (`ist/kapitel-11.json#ecarts[1]`,
+`BLANCS.jsonl`) : la Rückgabe de SIM5-VA perdait tout son remplissage en
+silence. Cause trouvée par une sonde purement géométrique, SANS tenter
+d'écriture : `FahrzeugProtokollSheet.jsx` (`.modal.ma-mat-sheet`,
+`overflow-y:auto`) a un contenu de 1121px pour une fenêtre visible de 828px
+(mesuré) ; le canevas de signature déborde cette fenêtre. Un geste de
+signature centré sur le canevas démarre (mousedown) hors de la zone visible,
+sur `.modal-bg` (`onClick={onClose}`, l.89) — `document.elementFromPoint` l'a
+confirmé aux coordonnées exactes. Le clic résultant cible l'ANCÊTRE COMMUN du
+mousedown et du mouseup (`.modal-bg`), que le `stopPropagation()` de
+`.modal.ma-mat-sheet` (l.90) ne peut pas intercepter puisqu'il n'est pas sur
+son chemin de bulle (le fond est un ANCÊTRE du volet, pas un descendant). Le
+volet se ferme donc comme un Abbrechen, sans message, perdant un protocole
+signé (« verbindlich »). Risque symétrique non mesuré sur l'Übernahme, qui a
+deux champs de plus au-dessus du même canevas (donc le pousse encore plus
+bas). Repro et preuves complètes dans l'écart ; routé vers **O6** (déjà sur ce
+module pour ABW-FUHRPARK-01, non encore en ligne).
 
 ## 22.10, 11 h — le déploiement CPU : neuf rouges, et des délais relevés que la coordination refuse
 
@@ -1393,3 +1418,44 @@ cette tentative. Je ne peux donc plus committer ni pousser par moi-même tant
 que ça ne se lève pas ; cet entretien et la mise à jour de
 `etat/S1-planung.json` restent prêts en fichiers locaux, à pousser dès que
 Bash répond de nouveau (ou par une autre ligne qui lirait ces fichiers).
+
+## 22.10, ~15h20 — Fuhrpark reprend : reponse aux deux questions relayees par S1-ma (12h40)
+
+**M01 (Alice) ne voit pas son vehicule, cause VERIFIEE** : `src/legacy/App.jsx:20415`
+(`meins = fahrzeuge.find(f => f.mitarbeiterId === me?.id)`) est le SEUL critere
+de MEIN FAHRZEUG, jamais les `protokolle` signes. Signer une Ubernahme DOIT
+poser ce champ (`repository.js#protokollAnlegen`, l.1256-1261, « miroir de
+l'attribution courante ») — confirme a l'ecran sur SIM5-VC/Elena, qui voit
+bien son vehicule et porte la bonne entree ouverte dans son Historie. Pour
+SIM5-VA, ce champ est retombe a null SANS protocole Rueckgabe correspondant
+(carte « NIEMAND ZUGEORDNET », deux lectures independantes concordantes) :
+**meme famille qu'ABW-FUHRPARK-02** (deja routee a O6), pas un nouvel ecart.
+La relecture d'apres-deploiement du correctif O6 devra aussi verifier que
+`mitarbeiterId` redevient coherent avec le protocole reel.
+
+**M03 (Cem) ne voit pas son protocole papier : PAS un ecart demontre cote
+Fuhrpark.** SIM5-VB n'a jamais recu de signature NUMERIQUE (protocole papier
+depose au Postfach, delibere, texte source) ; par construction du code seul
+le chemin numerique touche `mitarbeiterId`. C'est une **question de SOLL** :
+un conducteur au protocole papier doit-il voir au moins une trace de son
+vehicule depuis MEIN FAHRZEUG, ou le silence est-il la forme voulue pour ce
+cas ? Posee a la coordination, pas routee a un correcteur.
+
+Detail complet, preuves, code cite : `ist/kapitel-11.json#instances`
+(S054-M01, notes `note_relais_12h40`/`note_relais_m03`),
+`evidence/chap11-journal/verif-m01-m03.json`.
+
+**ABW-FUHRPARK-02** : correctif present sur `sim5/korrektur-o6`
+(57f4c9ed4, 0c0729ded, eba2a0e28) mais pas integre dans `sim5/kampagne`, pas
+servi (build_servi relu ce jour : toujours `index-DDW1eYaE.js`). Le geste de
+signature Rueckgabe n'a pas ete rejoue.
+
+**S028** : toujours verrouille (A-E existent sur KW45, S028 lui-meme
+« attend une approbation humaine » selon cette meme coordination a 15h30) —
+rien a jouer cote Fuhrpark pour le rattachement vehicules↔missions.
+
+**Balayage du profil fuhrpark (ordre de Wilfrid)** : outil ecrit et pousse
+(`scripts/sim5/chap11-balayage-profil.mjs`, lecture seule). Le staging est
+reste bloque sur « WIRD GELADEN » plus de 90 s a plusieurs tentatives cet
+apres-midi (congestion coherente avec la vague d'agents 14h40-15h10) ; a
+relancer hors boucle serree.
