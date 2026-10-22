@@ -789,3 +789,5 @@ Le checkout initial (depot lourd) prend ~10 min dans ce conteneur : a compter
 dans le temps de pose, pas un blocage. **Decision : le maximum part**, avec
 ces deux reserves dans chaque brief, et les navigateurs demarres l'un apres
 l'autre (jamais en vague — regle du 22.10 12h20).
+
+**22.10, 14 h 10 — trois agents d'integration partent en parallele sur le cloud (Opus 5), chacun sur sa PROPRE branche (jamais sim5/integration directement, pour eviter toute collision).** Lot A (`sim5/integration-batch-a`) : O2+O3. Lot B (`sim5/integration-batch-b`) : O1+O4 (meme famille d'ecran torWache/schreibWache, conflit ATTENDU). Lot C (`sim5/integration-batch-c`) : O7+O8, puis O6 si disponible. Chacun verifie son Gate Sweep local avant de pousser. **La coordination fera la fusion finale des trois lots dans sim5/integration elle-meme, une fois chacun pousse** (jamais deux agents sur la meme branche a la fois).
