@@ -82,6 +82,14 @@ visibles, **rien n'attend un OK** (règle dite trois fois).
   LIT, il ne crée pas de deuxième journal.
 - Libellés nouveaux : clés dans les cinq langues (fr, en, tr, pl, ro) —
   `src/i18n.auto.js` fin de bloc pour les `tt()` de `.jsx`.
+- **[décision, écrite à la livraison]** Le reflet vit dans une fonction PURE
+  (`src/modules/zeitbefund/spiegel.js#spiegelFuer`) testée rouge-d'abord ; un
+  relevé « offen » (wird geprüft) reste au PLAN dans les totaux — le miroir
+  dit les minutes que la paie retient, jamais une 2e vérité (ce « OK »-là est
+  celui de la paie sur la déclaration du Mitarbeiter, pas un OK du
+  Mitarbeiter sur une correction — la règle de Wilfrid interdit le second) ;
+  carte pas encore chargée → le plan tient lieu de reflet et `gemessen:false`
+  le dit.
 
 ## 5. Le plancher de paie 8 h (volet 4 — de l'ARGENT, rouge d'abord)
 

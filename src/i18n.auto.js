@@ -13763,6 +13763,7 @@ export default {
     "Sonderfall aufheben": "Lever le cas particulier",
     "Sonderfall setzen": "Marquer un cas particulier",
     "Mindestvergütung 8 h (Aufstockung)": "Rémunération minimale 8 h (complément)",
+    "Deine Ist-Zeiten, wie die Lohnabrechnung sie rechnet — bestätigte Ist-Zeiten und Korrekturen des Lohnbüros sofort sichtbar, sonst der Plan. Storniert & unbezahlte Ausfälle zählen nicht.": "Tes heures réelles, comme la paie les calcule — Ist-Zeiten confirmées et corrections du bureau de paie visibles aussitôt, sinon le plan. Annulé & services non payés ne comptent pas.",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27506,6 +27507,7 @@ export default {
     "Sonderfall aufheben": "Remove special case",
     "Sonderfall setzen": "Mark special case",
     "Mindestvergütung 8 h (Aufstockung)": "Minimum pay 8 h (top-up)",
+    "Deine Ist-Zeiten, wie die Lohnabrechnung sie rechnet — bestätigte Ist-Zeiten und Korrekturen des Lohnbüros sofort sichtbar, sonst der Plan. Storniert & unbezahlte Ausfälle zählen nicht.": "Your actual hours as payroll calculates them — confirmed actual times and payroll-office corrections visible at once, otherwise the plan. Cancelled & unpaid cancellations don't count.",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41249,6 +41251,7 @@ export default {
     "Sonderfall aufheben": "Özel durumu kaldır",
     "Sonderfall setzen": "Özel durum işaretle",
     "Mindestvergütung 8 h (Aufstockung)": "Asgari ücret 8 saat (tamamlama)",
+    "Deine Ist-Zeiten, wie die Lohnabrechnung sie rechnet — bestätigte Ist-Zeiten und Korrekturen des Lohnbüros sofort sichtbar, sonst der Plan. Storniert & unbezahlte Ausfälle zählen nicht.": "Gerçek saatlerin, bordronun hesapladığı gibi — onaylanmış gerçek saatler ve bordro bürosunun düzeltmeleri hemen görünür, yoksa plan. İptal edilen & ücretsiz iptaller sayılmaz.",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -54998,6 +55001,7 @@ export default {
     "Sonderfall aufheben": "Usuń przypadek szczególny",
     "Sonderfall setzen": "Oznacz przypadek szczególny",
     "Mindestvergütung 8 h (Aufstockung)": "Wynagrodzenie minimalne 8 h (uzupełnienie)",
+    "Deine Ist-Zeiten, wie die Lohnabrechnung sie rechnet — bestätigte Ist-Zeiten und Korrekturen des Lohnbüros sofort sichtbar, sonst der Plan. Storniert & unbezahlte Ausfälle zählen nicht.": "Twoje godziny rzeczywiste, tak jak liczy je lista płac — potwierdzone godziny rzeczywiste i korekty biura płac widoczne od razu, inaczej plan. Anulowane i nieopłacone odwołania nie liczą się.",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -68742,5 +68746,6 @@ export default {
     "Sonderfall aufheben": "Elimină cazul special",
     "Sonderfall setzen": "Marchează caz special",
     "Mindestvergütung 8 h (Aufstockung)": "Remunerație minimă 8 h (completare)",
+    "Deine Ist-Zeiten, wie die Lohnabrechnung sie rechnet — bestätigte Ist-Zeiten und Korrekturen des Lohnbüros sofort sichtbar, sonst der Plan. Storniert & unbezahlte Ausfälle zählen nicht.": "Orele tale reale, așa cum le calculează salarizarea — ore reale confirmate și corecturile biroului de salarizare vizibile imediat, altfel planul. Anulate & anulările neplătite nu se numără.",
   }
 };
