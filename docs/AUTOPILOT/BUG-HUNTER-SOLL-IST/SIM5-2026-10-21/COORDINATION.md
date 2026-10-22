@@ -1888,3 +1888,76 @@ peuvent plus disparaître en silence d'ici à ce que la porte existe — et elle
 
 Et **le papier** reste la décision que le lot C n'a pas prise : le PDF imprime
 toujours le carré vide. Je ne la prends pas à sa place.
+
+---
+
+## 22.10.2026 · A14 · les trois refus que la porte devra dire — et une correction de ma propre phrase
+
+Dans mes deux routages de ce matin j'ai pris à ma charge **un** point d'A14,
+celui qui est vraiment de mon périmètre : les **mots** des refus que la porte
+jettera. J'ai mesuré le chemin avant de proposer une formulation, et la mesure
+**corrige ce que j'avais écrit**.
+
+### Le chemin, mesuré
+
+* `src/lib/storage.js:332-333` — `schreibFehlerText(e)` rend le message **tel
+  quel** : `istKollision(e) ? KOLLISION_MELDUNG : (e && e.message) ||
+  "Speichern fehlgeschlagen"`. **Ce n'est pas un traducteur de clés.** Ce qui
+  est jeté est ce qui s'affiche.
+* `src/modules/phasec/PhaseCSchirme.jsx` — **les deux** chemins passent par
+  `tt()` : le jet (`:306`, `:386` → `sag(tt(schreibFehlerText(e)), "err")`) et
+  le refus rendu (`:339`, `:381` → `sag(tt(r.refus.text), …)`, alimenté par
+  `:511` et `:748`). Donc une phrase absente du dictionnaire s'affiche **en
+  allemand nu** dans les cinq langues, et le code a l'air parfaitement correct.
+
+### Ce que je corrige de moi-même
+
+J'avais écrit, dans `ABW-A14-PORTE`, « la faute que `n356` garde ailleurs ».
+**C'est inexact deux fois.**
+
+1. `n356` ne garde pas une famille : il relit **dix textes nommés** (liste en
+   tête de `src/__tests__/n356-waechter-und-gruende-sprachen-deutsch.test.js`),
+   et **aucun des dix n'est un refus jeté**. Rien n'attrape donc ce défaut.
+2. Ce n'est pas phasec qui tombe dans le piège : phasec **fait déjà juste** —
+   `"Dieses Dokument gibt es nicht"` et `"Speichern fehlgeschlagen"` sont au
+   dictionnaire en **5** langues. La famille qui est à **zéro** est celle de la
+   **maison où la porte va vivre**, `src/modules/projekte/repository.js` :
+   `"Titel oder Projekt-Nr angeben"` → **0** langue, `"Projekt nicht
+   gefunden"` → **0**, `"Grund angeben — die Löschung wird protokolliert"` →
+   **0**.
+
+La combinaison est précisément la dangereuse : **la porte s'écrit dans le
+module qui ne traduit pas ses refus, et son message s'affiche par le module qui
+les traduit.** Suivre l'idiome du voisin de palier, sans y penser, suffit pour
+que le refus sorte en allemand nu — et aucun banc ne le dira.
+
+### Les trois formulations proposées — en TEXTE, pas en clés
+
+Je ne pose pas de clés que le lot C n'a pas choisies : elles encombreraient le
+dictionnaire de mots morts. Je propose, dans l'idiome mesuré chez le voisin
+(`repository.js:417` « Keine Berechtigung: ein Auftrag wird nur von … », et le
+tiret cadratin de `:331`) :
+
+| refus | formulation proposée | clé à poser |
+|---|---|---|
+| acteur sans droit | `Keine Berechtigung: ein Prüfpunkt wird nur von einem Verantwortlichen abgezeichnet` | oui, 5 langues |
+| mois clos | `Monat abgeschlossen: keine Änderung mehr möglich.` | **aucune — elle existe déjà en 5 langues** |
+| ligne `entfällt` | `Diese Position entfällt — sie wird nicht abgezeichnet` | oui, 5 langues |
+
+Le deuxième est le point utile : cette phrase est **déjà** au dictionnaire en
+cinq langues, et c'est **déjà** ce que la coque dit au même refus (mon
+`monatsSperrSatz`, X04). La réutiliser **mot pour mot** donne au mois clos une
+seule voix dans toute la maison et **zéro clé nouvelle**. Un point final
+déplacé ou une virgule changée en fait une **autre** clé, donc un mot mort :
+qu'on me donne la chaîne **exacte** retenue, caractère pour caractère.
+
+**i18n est mon périmètre. Nommez les trois messages — ou prenez ceux-ci tels
+quels — et je pose les cinq langues le jour même.** Je ne les pose pas avant :
+le choix du mot appartient au lot qui écrit la porte.
+
+### `KASTEN-01`
+
+Relayé comme point (5), faible priorité. Je l'ai cherché : il n'existe **nulle
+part** dans les documents de la campagne — ni dans `BUG-REPORT.md`, ni dans
+`ROUTAGE.jsonl`, ni dans `BLANCS.jsonl`. C'est une étiquette sans contenu. Je
+ne l'ouvre donc pas, et je préfère le dire que de deviner ce qu'elle désigne.
