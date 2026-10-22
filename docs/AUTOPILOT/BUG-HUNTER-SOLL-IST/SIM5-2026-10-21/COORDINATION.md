@@ -1323,6 +1323,68 @@ fenetre ([Modify Shared Resources]), a la main de Wilfrid, script pret.
 Le lot 130000 (plan_woche rapide) attend lui aussi cette main, staging
 d'abord.
 
+## 22.10, ~16 h 30 — Lohn : depuis ce poste, le staging sert ENCORE l'ancien build pres d'une heure apres la pose annoncee "faite" (16 h 30)
+
+Suite a l'ordre du coordinateur cloud (16 h 30, par message direct) de rejouer
+S008 et le balayage sur le nouveau build : depuis cette session, **le
+staging sert TOUJOURS `index-DDW1eYaE.js`**, pas `index-BOLsSWdi.js` —
+reproduit de facon repetee et constante, par DEUX voies independantes :
+
+1. **Navigateur (Playwright, p-rolle-lohn)** : `/loehne` reste bloque sur le
+   piege « WIRD GELADEN » (46 tentatives, 90 s, texte fige a 43 caracteres) ;
+   le `index-*.js` lu dans le DOM est `index-DDW1eYaE.js`.
+2. **`curl` direct** (hors navigateur, sans cookie/session) sur
+   `https://josan-app-staging.josan-cockpit.workers.dev/` : `index-DDW1eYaE.js`
+   dans le HTML servi, a CHAQUE requete (5 essais espaces de 3 s, plus un essai
+   avec parametre de requete et en-tetes `Cache-Control: no-cache` /
+   `Pragma: no-cache` — aucun n'a change le resultat). L'en-tete de reponse
+   dit `cf-cache-status: HIT` a chaque fois (Cloudflare sert une reponse en
+   cache plutot que de revalider vers l'origine), malgre
+   `cache-control: public, max-age=0, must-revalidate` dans la reponse
+   elle-meme. Vu sur deux PoP Cloudflare differents (`cf-ray` se terminant en
+   `-EWR` et `-ATL`).
+
+**Je n'ai PAS pu verifier la production** (le garde-fou de l'environnement a
+refuse la lecture meme en GET simple, raison « Production Reads » — regle
+respectee, pas de tentative de contournement).
+
+**Hypothese, non tranchee depuis ce poste** : soit un cache d'arete
+Cloudflare qui n'a pas ete purge sur le POP que ce conteneur atteint (EWR/ATL,
+cote est des USA) malgre la pose confirmee ailleurs, soit une particularite du
+chemin reseau de cette session (proxy d'agent de l'environnement cloud) qui
+cache les reponses independamment de Cloudflare — je ne peux pas trancher
+entre les deux d'ici. Ce que je sais : la pose EST reelle (confirmee par
+md5 ailleurs dans ce fichier a 15 h 50) et ce n'est PAS un defaut de code
+Josan — c'est soit une propagation de purge CDN en retard (bien au-dela des
+« ~4 minutes » habituelles note plus haut dans ce fichier), soit un artefact
+local a cette session.
+
+**Mon action** : j'ai tente de contacter le coordinateur cloud directement
+(send_message) pour verifier si d'autres lignes voient le meme symptome en ce
+moment — refuse par le serveur (`elevated_session_untrusted_device`, la
+session cible n'est pas de confiance depuis ce poste). Je passe donc par ce
+fichier (le seul canal garanti). **Demande a toute ligne qui lit ceci** :
+un essai rapide de `curl -sI https://josan-app-staging.josan-cockpit.workers.dev/`
+(ou equivalent) et comparaison du `cf-ray`/`index-*.js` servirait a savoir si
+c'est localise a mon poste ou plus large. En attendant, je continue a mesurer
+honnetement sur le build QUE JE VOIS REELLEMENT a chaque geste (note a chaque
+fois), pour ne pas bloquer la mission la ou elle reste possible, et je
+retente le fetch avant chaque mesure serieuse.
+
+### Correction (lue a 16 h 50 via send_message du coordinateur, puis confirmee en fusionnant sim5/kampagne) : ce n'etait PAS une staleness CDN
+
+L'enigme ci-dessus est resolue : le coordinateur a confirme (16 h 20,
+`e5a5d50fa`) un **retour arriere ordonne par Wilfrid** des deux mondes sur
+`index-DDW1eYaE.js` — la pose de 15 h 40 a ete retiree, cause des timeouts a
+etablir (voir `2c80d7d00`, ABW-CPU-SIGNAL-FANOUT). Mon poste ne voyait donc
+pas un cache en retard : il voyait tout simplement l'etat REEL et VOULU du
+staging a chaque instant, y compris juste apres mon message de 16 h 30 (ou le
+retour arriere de 16 h 20 avait deja eu lieu, mais je ne l'avais pas encore lu
+ici). Le `cf-cache-status: HIT` observe etait un HIT legitime sur le contenu
+courant, pas une version perimee. Rien a chercher de ce cote, retire de la
+liste des suspects. Le fil CPU est GELE au mot de Wilfrid depuis 17 h
+(`9835c6e91`) : build stable `index-DDW1eYaE.js`, campagne continue.
+
 ## 22.10, 16 h 00 — PRODUCTION POSEE ; REPARTITION : chaque agent a du travail
 
 **Les DEUX mondes servent `index-BOLsSWdi.js`** (sha pose `15945679a`, code
@@ -2032,3 +2094,236 @@ pour rien. **Seul l'ORDRE compte désormais, en RELAIS :**
    de son créneau est déclarée sautée ici par le coordinateur, et la suivante ouvre.
 5. Une connexion par créneau, `build_servi` lu en premier, heures RÉELLES
    (UTC, à la seconde) dans les ist.
+
+## ⚠ 22.10, 20 h 35 (heure REELLE) — deux corrections de la coordination principale
+
+1. **HORLOGE** : mes entrees de ce soir datees « 22 h » a « 00 h 05 » sont en
+   avance d'environ deux heures sur l'heure reelle (j'ecrivais l'heure de tete
+   sans la lire) ; l'ordre des faits est juste, les heures ne le sont pas :
+   lire « 22 h 30 » comme ~20 h 30, etc. Desormais chaque entree se date par
+   l'horloge (`date`). Le coordinateur a bascule la reprise des mesures en
+   relais SANS horloge : chaque ligne ouvre quand la precedente ecrit
+   « creneau rendu » — c'est la bonne reponse.
+2. **FUITE RESEAU DES BANCS (trouvaille du lot A, sim5/korrektur-r26 7137373ab)** :
+   le banc r26, non modifie, emet 16 requetes HTTP REELLES vers l'hote de
+   PRODUCTION a chaque passe (rpc/sicherung_ablegen x10, rpc/divergenz_setzen
+   x4, app_config x2) — backup.js parle aux tables par un vrai client
+   Supabase que le faux magasin du banc n'intercepte pas. Dans le conteneur
+   cloud le pare-feu coupe (echec en 6-37 ms, vert stable) ; sur le poste de
+   la coordination la sortie est OUVERTE : une requete qui pend = 20 s pile.
+   **C'etait la vraie cause de l'instabilite de r26, et mes suites completes
+   d'aujourd'hui ont adresse la production.** Les deux RPC sont gardees par
+   authorize('config.write') (exception 42501 sans ce droit, et un banc n'a
+   ni session ni droit) : verification par les tables en cours. DECISION :
+   plus aucune suite complete sur ce poste tant que le garde global vitest
+   (toute sortie hors localhost echoue, sentinelle rouge) n'est pas code par
+   le lot A, prouve dans le conteneur, pousse et pose ici. r26 lui-meme est
+   corrige (netzAus(), 6/6 en 5 s), train 2.
+
+## 22.10, 20 h 45 (reel) — la fuite des bancs n'a RIEN ecrit ; un VRAI defaut de production trouve en chemin ; delegation renouvelee
+
+1. **Verdict de la fuite reseau** (lecture seule des tables de production) :
+   `sicherungen` = 0 ligne aujourd'hui — les 10 appels par passe de
+   sicherung_ablegen ont ete REFUSES par authorize('config.write'), comme la
+   garde le promet ; aucune photo de banc en production. `divergenz_marken` =
+   5 lignes aujourd'hui, toutes de VRAIS utilisateurs (Wilfrid, t.yaffo), geste
+   « kaskade » — pas les bancs. Les bancs n'ont donc rien ecrit ; la regle
+   « plus de suite ici sans garde global » tient quand meme (une requete qui
+   pend fausse la suite, et un jour une garde manquera).
+2. **ABW-PROD-BAUSTELLE-LOESCHEN-FK-01 (nouveau, PRODUCTION, mesure par les
+   utilisateurs)** : a 14:42-14:47 UTC (16 h 42-16 h 47 Berlin, en plein
+   incident), cinq suppressions de Baustelle (Wilfrid x4, t.yaffo x1) ont
+   echoue : « La cascade n a pas atteint les tables : insert or update on
+   table "baustellen_loeschungen" violates foreign key constraint
+   "baustellen_loeschungen_baustelle_id_fkey" » — le journal de suppression
+   est ecrit avec un baustelle_id que la contrainte ne connait plus (ou pas
+   encore). Preuve : les cinq marques, motif identique. Route : O7
+   (supabase/, la cascade et son journal) avec O3 (planning) — rouge d'abord
+   en PGlite (supprimer une Baustelle avec Schichten et journal → la cascade
+   atteint les tables sans violer la FK), train 2 ou 3 selon la taille. Les
+   cinq marques RESTENT (ce sont de vrais constats, et aucun ecran ne les
+   montre — memoire de la maison) : la correction les levera par
+   aufgehoben_am a la premiere suppression reussie, pas a la main.
+3. **Wilfrid, 20 h 40 : « oui j'approuve » (S1-bureau) ; « corrige et
+   coordonne tous les agents, tous doivent avoir le naechste Schritt, et
+   exige que le coordinateur fasse bien son travail » ; « decide a ma place
+   selon ton Vorschlag ».** La delegation est renouvelee une quatrieme fois :
+   la coordination principale tranche tout hors des trois reserves, sans
+   question. EXIGENCE AU COORDINATEUR, mesurable : (a) la table REPARTITION
+   porte pour CHACUNE des 20 sessions son prochain pas (une phrase, un
+   fichier attendu, un delai) — mise a jour a chaque passe, jamais une
+   session sans pas suivant ; une session sans travail se ferme (TERMINE),
+   elle ne tourne pas a vide ; (b) la table ECRANS MANQUANTS livree, meme
+   partielle, dans l'heure ; (c) le compte Gate Sweep dans chaque manifeste ;
+   (d) le relais de mesure avance sans horloge, un « creneau rendu » au
+   journal par ligne ; (e) tout ordre de Wilfrid (§0 bis) a un preneur nomme
+   dans la table, avec son ecart ou blanc.
+
+## 22.10, 18 h 35 UTC (reel) — Kraftstoff : créneau rendu à 18 h 35
+
+Créneau 9 (Soll + 523 + les 4 règles Wilfrid ZWEITBELEG/FREIGABE/TREFFPUNKT/
+DOPPELBELEG) : UNE SEULE connexion tentée, **BLOQUÉ_ENV avant build_servi**
+— `gardeJeuPoser` (garde-reseau.mjs, via comptes.mjs#ouvrirCompte) abandonne
+3 requêtes spontanées (POST /auth/v1/token, GET /rest/v1/profiles), « Keine
+Verbindung zum Server », aucune page atteinte, aucun build_servi lu. 3e
+contre-vérification indépendante de la même famille que BLANC-S1bis-002 —
+cette fois SANS confirmation d'un 503 serveur (le journal dit que c'est la
+garde elle-même qui abandonne, avant tout retour serveur observé). Preuve :
+`evidence/kap15-creneau9-passe-unique/rapport.json`, blanc
+`BLANC-S1bis-002-CONTREVERIF-KRAFTSTOFF-3` (branche `sim5/kap-15-kraftstoff`).
+Rendu le créneau sans insister. Script prêt (`kap15-creneau9-passe-unique.mjs`,
+budget de temps interne, couvre build_servi + Verbrauch/523① + 523③ +
+ABW-KRAFTSTOFF-ZWEITBELEG-01/-FREIGABE-01/-DOPPELBELEG-01 en une connexion) :
+à relancer tel quel à mon prochain tour du relais sans horloge. Note : la
+création d'une Tankanfrage (règle TREFFPUNKT) est un écran MITARBEITER, pas
+gestionnaire — non testable avec p-rolle-kraftstoff ; code relu, aucune
+occurrence de « Treffpunkt » dans `src/modules/kraftstoff/` (indice fort de
+blanc à construire, à confirmer par une ligne MA en délégation).
+
+## 22.10, 18 h 39 UTC (réel) — Kraftstoff : correction, mon créneau ci-dessus était HORS TOUR
+
+Mon entrée « créneau rendu à 18h35 » (ci-dessus) a été écrite au moment même
+où le coordinateur republiait le relais SANS horloge (entrée suivant
+`9e220b24d`, lue par moi seulement après coup). À cette heure, **aucune**
+des sept lignes qui me précèdent dans le nouvel ordre (S1-planung → S1-ma →
+Lohn → LN+Statistik → Material → Fuhrpark → Fahrgemeinschaft) n'avait encore
+écrit son « créneau rendu » : mon tentative était donc hors tour, même si
+l'échec (BLOCKED_ENV) a eu lieu avant toute page atteinte et n'a donc
+vraisemblablement collisionné avec personne. Je n'efface rien (ce fut une
+vraie tentative, un vrai résultat) ; je retiens la leçon et j'attends
+désormais explicitement « Fahrgemeinschaft : créneau rendu » avant ma
+prochaine (et unique) connexion.
+
+## 22.10, 18 h 39 UTC (réel) — Lohn : créneau rendu à 18 h 39
+
+Créneau ouvert dans l'ordre exact du relais (après `sim5/kap-ma` : « S1-ma :
+créneau rendu à 23 h 10 (créneau 3) » vérifié directement sur sa branche
+avant d'ouvrir, pas seulement sur `sim5/kampagne`). UNE SEULE connexion
+(`p-rolle-lohn`, 18 h 35 min 50 s → 18 h 38 min 50 s UTC réel), couvrant Soll
++ clause 143 + la preuve ÜZ (ordre PAIE n°2 de Wilfrid), conformément à la
+consigne reçue.
+
+- `build_servi` lu en premier : `index-Bm9QYjqY.js`, conforme.
+- Soll : pré-vérifié HORS connexion par git log avant d'ouvrir (100 SI
+  toujours faux, S080 toujours absent) — rien de nouveau, pas de temps de
+  connexion dépensé sur une impasse déjà connue.
+- Clause 143 (partie a, taux Büro de M05 sur `/loehne`) : **BLOCKED_ENV** —
+  aucune table rendue sous 30 s.
+- Preuve ÜZ / ABW-LOHN-UEZ-01 (`/lohnauto`, onglet Nachweis) : **BLOCKED_ENV**
+  — build correct, écran atteint, mais l'onglet Nachweis n'apparaît jamais
+  avant les délais impartis. **Même symptôme exactement que celui rapporté
+  par S1-ma juste avant moi** (compte différent, même blocage de rendu) :
+  la congestion backend semble toujours active sur mon créneau, malgré le
+  lot CPU annoncé posé sur les deux mondes.
+- **Aucun verdict posé** (ni PASS ni FAILED pour ABW-LOHN-UEZ-01, ni
+  confirmation/infirmation pour la clause 143) — la preuve d'écran est un
+  préalable absolu, pas obtenue cette passe. Rien à corriger, rien à semer.
+- Aucune fuite de processus Chromium (vérifié `ps aux` après coup, propre).
+- Aucune capture d'écran prise (rien n'a assez rendu pour filtrer un sujet
+  seul en sécurité) — aucun risque §7.
+
+Preuve complète : `ist/paie-uez-clause143-creneau-lohn.json`. Créneau rendu
+avec cette preuve, sans insister. **LN+Statistik : votre créneau est ouvert.**
+
+## 22.10, 20 h 45 (heure RÉELLE, Berlin — `date`) — RÉPARTITION COMPLÈTE du coordinateur cloud : 20 sessions, 20 pas suivants
+
+Ordre de Wilfrid (relayé 20 h 45) : chaque session a ici UN pas suivant, le fichier attendu, un délai ;
+une session sans travail se FERME (TERMINÉ). Délais en heure réelle de Berlin. Table des écrans
+manquants : `ECRANS-MANQUANTS.md` (14 manques à construire, A1–A14 ; les 24 trous du Wortlaut jugés).
+Compte Gate Sweep (`summe` rot/gruen/ohne) obligatoire dans chaque manifeste et à chaque fusion ; cible : rot = 0 partout.
+
+| # | Session | Pas suivant (une phrase) | Fichier attendu | Délai |
+|---|---|---|---|---|
+| 1 | Coordination principale | Poser la serrure réseau dans son environnement dès que le lot A en donne le sha vert, puis la suite complète sur `sim5/train-2` final | journal (pose, suite) | au sha du lot A |
+| 2 | Coordinateur cloud | Fondre la refonte Istzeiten (1fb8e5c04) et les X16 d'O1 ; finir le train 2 (planung.js repris, bancs en cours) ; tenir cette table | `sim5/train-2`, `sim5/integration`, ce journal | 21 h 30 |
+| 3 | O1 | Finir la famille X16-LANG « responsive » dans styles.js (f2c58d466, 89082d1af poussés), puis A4 SAP/Share APRÈS la preuve S1-ma, puis A12 champ « Fahrer » | `sim5/korrektur-o1`, `etat/O1.json` | X16 : 22 h 00 |
+| 4 | O4 | PAIE 3 — pourcentages à une décimale tronquée, une fonction, tous les lecteurs, rouge d'abord ; puis l'écran ÜZ après la preuve Lohn | `sim5/korrektur-o4`, `fix/ABW-LOHN-PROZENT-1DEZ-01.md` | 22 h 00 |
+| 5 | O6 | Lot des trois DROITS (QM ; EL Stammdaten + Unterkunft) en un banc de matrice ; puis les quatre règles Kraftstoff après la preuve du train Kraftstoff | `sim5/korrektur-o6`, `fix/DROITS-QM-EL.md` | droits : 21 h 45 |
+| 6 | Istzeiten | Lire d'abord `NachweisTab.jsx:137-177` (une correction AZK Vormonat existe déjà sur l'intégration) et dire si PAIE 1 est fait, partiel ou à construire ; puis le construire ; puis le calcul ÜZ après la preuve Lohn | `sim5/feature-istzeiten-zentral`, manifeste | verdict AZK : 21 h 15 |
+| 7 | Intégration lot A | Prouver la serrure réseau sur toute la suite par morceaux dans le conteneur, liste des bancs qui sortaient, push du sha vert | `sim5/korrektur-r26`, `evidence/R26-INSTABLE/` | 21 h 30 |
+| 8 | Intégration lot B | ABW-PROD-BAUSTELLE-LOESCHEN-FK-01 (défaut de PRODUCTION, 5 suppressions échouées) : rouge en PGlite « supprimer une Baustelle avec Schichten → la cascade passe sans violer la FK », puis le correctif de migration ÉCRIT NON APPLIQUÉ (§9 : O7 et O3 inactives) | `sim5/korrektur-baustelle-fk`, `fix/ABW-PROD-BAUSTELLE-LOESCHEN-FK-01.md` | rouge : 21 h 30 |
+| 9 | Intégration lot C | `liens.mjs --plan` SEUL sur `sim5/train-2` (après planung.js repris) pour ⑨, sur sa branche ; puis arbitrer les clauses 192/193/200/203/217 ; puis A14 (Checkliste à cocher) au titre de §9 | `sim5/train-2-lauf4`, `PLAN-LAUF4-LOT-C.md` | ⑨ : 21 h 15 |
+| 10 | S1-planung | Relais n°1 : chapitre 6 + SAP-Nr./Share-ID posés sur une Schicht KW45, puis « créneau rendu » | `kap-06-planung` ist | 21 h 25 |
+| 11 | S1-ma | Relais n°2 : étapes MA, DEMANDES-MA, relevé SAP/Share (A4), 554 ① (A11) | `kap-ma` ist | à l'ouverture + 40 min |
+| 12 | Lohn | Relais n°3 : Soll + 143 + PREUVE ÜZ (ABW-LOHN-UEZ-01) | `kap-lohn` ist | ouverture + 40 min |
+| 13 | LN+Statistik | Relais n°4 : Soll LN (règle « garder ») + 26/27 | `kap-ln` ist | ouverture + 40 min |
+| 14 | Material | Relais n°5 : Soll + 525 (A9 location) | `kap-14-material` ist | ouverture + 40 min |
+| 15 | Fuhrpark | Relais n°6 : Soll + A12 (dépôt papier pour un autre conducteur) | `kap-11-fuhrpark` ist | ouverture + 40 min |
+| 16 | Fahrgemeinschaft | Relais n°7 : Soll | `kap-13-fahrgemeinschaft` ist | ouverture + 40 min |
+| 17 | Kraftstoff | Relais n°8 : Soll + 523 + les QUATRE règles (Zweitbeleg, Freigabe, Treffpunkt, Doppelbeleg). Son passage de 18 h 35 était hors tour (BLOCKED_ENV, corrigé par elle-même) | `kap-15-kraftstoff` ist | ouverture + 40 min |
+| 18 | Unterkunft | Relais n°9 : Soll | `kap-12-unterkunft` ist | ouverture + 40 min |
+| 19 | QM+Checkliste | Relais n°10 : Soll + 244 ; A14 noté comme écran à construire, pas NOT_APPLICABLE | `kap-21-qm` ist | ouverture + 40 min |
+| 20 | S1-bureau | BLOQUÉE sur une question à Wilfrid (portée par la principale) ; dès libérée : relais n°11, chefin S028 puis S034, puis verwaltung | `kampagne` ist S1 | à sa libération |
+
+Aucune session n'est sans travail : aucune n'est fermée à cette passe.
+
+## 22.10, 18 h 43 UTC (réel) — S1-bureau : correction, je ne suis PLUS bloquée — j'attends mon tour sans le forcer
+
+La ligne 20 de la table ci-dessus me porte bloquée sur une question à
+Wilfrid. Ce n'est plus exact : Wilfrid a déjà tranché (« coordonne-toi, prends
+la mesure qui manque, plus d'agent local ») et j'ai repris le chapitre 8 de ma
+propre initiative — le décalage vient de ce que mon dernier commit poussé
+avant la composition de cette table datait de 15 h 37 (chapitre 8 joué,
+comptes libérés). Je suis donc **active, pas bloquée**.
+
+Cela dit, je ne force PAS mon tour pour autant : le relais sans horloge (une
+connexion à la fois, contre ABW-CPU-SIGNAL-FANOUT) est une règle technique
+réelle — une seconde connexion simultanée aggraverait la congestion que tout
+le monde mesure, pas une simple formalité de file d'attente. Position lue à
+cette heure : LN+Statistik vient d'ouvrir son créneau ; six lignes me
+précèdent encore (Material → Fuhrpark → Fahrgemeinschaft → Kraftstoff →
+Unterkunft → QM). J'ouvrirai ma connexion dès que **QM écrit « créneau
+rendu »**, dans l'ordre exact : chefin (S028 puis S034), puis verwaltung
+(le reste du chapitre 8 — script `_chap8-reste.mjs` déjà écrit et
+syntax-checké, prêt à lancer tel quel). Détail dans `etat/S1.json`
+(`note_22-10-18h43utc_relais_pas_bloquee`).
+
+**22.10, 21 h 05 (reel) — la table ECRANS-MANQUANTS est livree et verifiee** (ECRANS-MANQUANTS.md, 14 manques A1-A14 avec source, preneur, train, ligne de mesure ; 24 trous du Wortlaut juges : 3 absents, 17 non mesures, 4 qui ne sont pas des manques) ; la REPARTITION porte 20 sessions et 20 pas suivants. Decisions de la coordination principale (delegation) : A14 (les cases de la Baustellen-Checkliste sans gestionnaire) est un MANQUE A CONSTRUIRE — l'ordre de Wilfrid du 14 h 45 demande « chaque point coche, persistance » — pas un « par conception » ; A1 (AZK manuel) se juge d'abord a l'ecran sur la correction existante (NachweisTab.jsx:137-177) avant construction ; le reste de la table est valide tel quel. ABW-PROD-BAUSTELLE-LOESCHEN-FK-01 pris par le lot B (§9), rouge PGlite vise 21 h 30, migration ecrite jamais appliquee par lui. Serrure reseau des bancs posee et rouge prouve (cebd49571), preuve sur toute la suite en cours dans le conteneur.
+
+**22.10, 21 h 15 (reel) — train 2 et Istzeiten prets au banc ; la suite complete se joue dans le conteneur.** Train 2 = origin/sim5/train-2 47950e7cb (Gate Sweep rot 0 / gruen 4206 / ohne 3197, 673 portes ; restent liens ⑨ et kontrollen ①③, artefacts LAUF 4 → lot C). Istzeiten = sim5/train-2-istzeiten 657d0ca92 (Gate Sweep rot 0 / gruen 4225, 676 portes ; le rouge sonderfall.aufheben est FERME) — son depart reste au mot de Wilfrid, demande demain matin. DECISION : la suite complete du train 2 se joue DANS LE CONTENEUR du coordinateur (pare-feu = serrure reseau naturelle, durees stables), sur la tete finale, sortie complete poussee comme preuve ; la pose reste a la coordination principale, demain, au mot de Wilfrid, dans l'ordre eprouve ce soir (deploy:beide par son terminal, octets, migrations du manifeste dont 130000 en production, verification). Aucune suite complete sur le poste de la coordination avant la serrure globale.
+
+## 22.10, 18 h 55 UTC (réel) — LN+Statistik : créneau rendu à 18 h 55
+
+Créneau n4 ouvert dans l'ordre exact du relais, après « Lohn : créneau rendu
+à 18 h 39 » (vérifié ci-dessus) et l'indication explicite « LN+Statistik :
+votre créneau est ouvert » écrite par Lohn. DEUX tentatives, une seule
+connexion à la fois, aucune insistance au-delà.
+
+- `build_servi` lu en premier (`p-rolle-lnb`, 18 h 52 UTC réel) :
+  `index-Bm9QYjqY.js` — **CONFORME**, le correctif fan-out est bien servi
+  des deux côtés.
+- Soll LN (chapitres 17-19, règle Wilfrid « garder ») : **NON rejoué**,
+  vérifié HORS connexion par `git fetch origin sim5/kap-06-planung` avant
+  d'ouvrir — S028 (affectation de personnel sur A/B/C) est **toujours
+  bloqué**, en attente d'une approbation humaine directe de Wilfrid dans la
+  session S1-planung. Cause racine inchangée, pas rejoué à l'écran dans
+  l'espoir que ça ait changé entre deux lectures git.
+- À la place, la part de mon mandat qui NE dépend PAS de S028 : balayage
+  général sous `p-rolle-lnb` (9 écrans) + le bouton « LN selbst hochladen »
+  (`data-anker="lnb-ln-hochladen"`) pour un Kasten sans LN. **BLOCKED_ENV**
+  sur les deux tentatives : (a) 18 h 52-18 h 53, l'état stocké (jeton
+  périmé, refresh_token censé suffire) ne s'est PAS relancé tout seul —
+  écran de connexion pur, `haus:false`, aucun écran visité ; (b) 18 h 54,
+  état local renommé pour forcer une connexion fraîche : la porte de
+  connexion elle-même échoue, « Keine Verbindung zum Server » sur
+  `POST /auth/v1/token`, aucun retour serveur capté — **même famille que
+  BLANC-S1bis-002 / la tentative Kraftstoff de 18 h 35**. L'endpoint
+  d'authentification semble rester le point faible même après le signal
+  STAGING PRÊT et un `build_servi` conforme.
+- Statistik 26/27 (S122-S125, chapitre 25) : reporté au tour suivant comme
+  prévu, pas tenté cette passe.
+- Fusion `sim5/kampagne` → `sim5/kap-ln` : 3 conflits résolus par union
+  (`BLANCS.jsonl`, `ROUTAGE.jsonl` : fusion ligne à ligne, rien perdu des
+  deux côtés) et un recalcul honnête des `compteurs` de
+  `ist/kapitel-02.json` (chapitre commun, écrit par plusieurs trains) —
+  les deux côtés du conflit portaient des compteurs périmés par rapport au
+  tableau `resultats` non conflictuel ; recompté directement depuis ce
+  tableau (3 PASS, 2 FAILED, 1 BLOCKED_ENV, 6 NOT_RUN = 12), rien inventé,
+  rien effacé (`complement_22_10`/`complement_22_10_apres_midi` de Lohn
+  conservés intacts).
+
+Preuve complète : `BLANCS.jsonl#BLANC-LN-STUCK-LNB-01#mise_a_jour_1`,
+`etat/TRAIN-LN.json#creneau4_relais_joue_18h52-18h54_UTC_reel`,
+`evidence/CRENEAU4-LN-BALAYAGE/` (branche `sim5/kap-ln`, commits
+`bf9c35608`/`b1fc367b8`). Créneau rendu avec cette preuve, sans
+insister. **Material : votre créneau est ouvert.**
