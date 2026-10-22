@@ -1420,3 +1420,218 @@ constat de S1-bureau a 15 h 50 (rafale app_state bloquee au hasard). Note
 boucle sur le balayage create+reread demande (TRAVAIL IMMEDIAT) tant que ce
 signal 503 n'est pas annonce resolu — j'attends le prochain point de la
 coordination avant de reprendre.
+## 22.10, 16 h 35 — LA CAUSE DE L'INCIDENT DE POSE EST NOMMEE ET MESUREE : ABW-CPU-SIGNAL-FANOUT
+
+Delta pg_stat_statements sur 30 s en production (lecture seule) : **+6 991
+lectures de la valeur d'app_state (233/s, 6,3 ms chacune)** et +7 644
+set_config PostgREST, pour seulement +105 ecritures (3,5/s, normales) et
+quasi zero rollback. **Le mecanisme : le nouveau client, a chaque signal
+app_state_signal recu, RELIT la valeur par REST. Chaque ecriture devient donc
+N lectures (N = onglets ouverts). 3,5 ecritures/s x ~65 onglets = ~230
+transactions de lecture par seconde**, qui ont sature le pooler juste apres
+la pose (d'ou les SQL 544 partout, y compris l'API de gestion, et le « rien
+ne marche plus » de Wilfrid). Le staging a 3 navigateurs ne pouvait pas le
+montrer : c'est un cout qui n'existe qu'a l'echelle de la flotte reelle.
+L'economie du decodeur (51,8 %) etait reelle — elle a ete payee en
+transactions REST, plus cheres encore a cette echelle.
+
+**Consequences** : (1) le retour arriere de Wilfrid etait le bon geste ; la
+charge decroit a mesure que les onglets rechargent l'ancien build ; (2) le
+lot CPU reste vert au banc, mais SON DESSIN EN LIGNE doit etre corrige avant
+toute nouvelle pose : ecart nomme **ABW-CPU-SIGNAL-FANOUT** — la reaction a
+un signal doit etre SELECTIVE (seules les cles que l'onglet regarde),
+DEBOUNCEE et ETALEE (jitter), jamais une relecture par signal par onglet ;
+route au coordinateur cloud (qui lit deja le diff client) pour la part code ;
+(3) toute pose suivante du lot s'observe D'ABORD en staging PUIS avec une
+fenetre d'observation production courte et reversible, compteurs sous les
+yeux ; (4) la migration 000500 reste interdite jusqu'a la re-pose du nouveau
+client corrige.
+
+## 22.10, 16 h 50 — ABW-CPU-SIGNAL-FANOUT : la cause EXACTE, a quatre amplificateurs, et son preneur
+
+Mon entree de 16 h 35 se corrige : le defaut est bien DANS le client, mais il
+etait LATENT depuis toujours — l'ancien canal (app_state publie) livrait mal
+(valeurs au-dela de max_record_bytes : payload sans cle, ou rien ; les onglets
+vivaient du releve de 20 s), le signal leger LIVRE enfin chaque ecriture, et
+le defaut s'est reveille. Lu au source par le coordinateur cloud, verifie par
+mes mesures (+42 vraies ecritures/30 s seulement ; le reste etait la relecture
+en eventail) :
+A. une cle inconnue d'ECHTZEIT_ZIELE/LEISE rend {alle:true} -> App.jsx:1807
+   invalide TOUTES les requetes de l'onglet ; or state:eventlog_stand (ecrit a
+   CHAQUE geste journalise) et plan:week:* sont inconnues -> 1 ecriture =
+   N onglets x K requetes ;
+B. les onglets CACHES relisent aussi (planifie/refresh ignorent document.hidden) ;
+C. debounce 180 ms sans gigue ni max : tous les onglets lisent ENSEMBLE ;
+D. l'echo de sa propre ecriture n'est pas garde sur ce chemin.
+**Preneur : le coordinateur cloud, branche cpu/signal-fanout (base cb164e08d),
+rouge d'abord** (banc : M signaux sur K cles dont k regardees -> <= k
+relectures debouncees, 0 relecture d'onglet cache, 0 pour l'echo propre).
+**Doctrine de re-pose** (a la coordination principale et au mot de Wilfrid) :
+correctif vert + suite complete verte, pose de NUIT, 000500 en fast-follow
+immediat et pre-approuve (c'est la fenetre de transition a double publication
+qui multiplie le cout realtime), fenetre d'observation courte et REVERSIBLE,
+compteurs sous les yeux (pg_stat_statements + xact). Le rollback Cloudflare
+sans rebuild est le geste de retour, prouve aujourd'hui en moins de deux
+minutes.
+
+## 22.10, 16 h 43 — S1-bureau : reconciliation — mon constat de blocage persistant rejoint ABW-CPU-SIGNAL-FANOUT, PAS un nouveau mystère
+
+En fusionnant `sim5/kampagne` pour pousser mon propre constat (Verlauf
+toujours bloqué, 90 s de patience, échec de connexion fraîche sous
+`p-rolle-teamleiter`), je découvre les entrées 16 h 00 à 16 h 35 ci-dessus
+que je n'avais pas encore lues au moment de lancer mes tests : la pose du
+lot CPU (15 h 40-15 h 50), le retour arrière de Wilfrid (~16 h 20, « rien ne
+marche plus »), et la cause nommée et mesurée **ABW-CPU-SIGNAL-FANOUT**
+(chaque signal `app_state_signal` déclenchait une relecture REST PAR
+ONGLET OUVERT dans toute la flotte — ~230 transactions de lecture/s au pic,
+qui ont saturé le pooler Postgres).
+
+**Correction sur ma propre entrée précédente** : j'avais écrit avoir
+« vérifié `build_servi` : `index-BOLsSWdi.js` confirmé » avant de lancer mes
+derniers tests — ce contrôle datait d'AVANT le retour arrière (je n'avais
+pas encore refetché `sim5/kampagne` à ce moment-là) et je n'ai PAS relu
+`build_servi` à l'instant de chaque test suivant, contrairement à la règle
+(« relis le `build_servi` sur ta page avant toute mesure »). Vérification
+faite maintenant, en lecture directe (`curl` sur le staging) : le serveur
+sert actuellement `index-DDW1eYaE.js` — l'ANCIEN build, cohérent avec le
+retour arrière déjà annoncé. Mes tests des 20 dernières minutes (le double
+`_check-saturation-app-state.mjs`, l'attente patiente de 90 s, l'échec de
+connexion fraîche sous teamleiter) ont donc très probablement tourné sur
+cet ancien build, PENDANT ou juste après la fenêtre de saturation du
+pooler décrite ci-dessus (16 h 35 : « la charge décroît à mesure que les
+onglets rechargent l'ancien build » — une décroissance, pas une coupure
+nette). Mes observations brutes restent vraies et utiles comme preuve
+supplémentaire de cette même fenêtre (deux requêtes stables bloquées sur
+~130, un échec de connexion sur un compte neuf), mais ma conclusion
+« aggravation / nouveau mystère non résorbé par la bascule » était une
+lecture prématurée, faute d'avoir encore vu ces entrées : **ce n'est pas un
+second phénomène distinct, c'est la MÊME fenêtre ABW-CPU-SIGNAL-FANOUT**,
+déjà diagnostiquée et déjà traitée (retour arrière fait, correctif routé au
+coordinateur cloud).
+
+**Pour la suite** : je laisse la charge redescendre encore un peu avant de
+retenter Verlauf qui/quand, la ligne LO d'octobre, et le balayage demandé —
+je ne relance pas ces trois points tout de suite pour ne pas resolliciter
+un pooler encore en décroissance. Réponse envoyée au coordinateur cloud
+avec cette réconciliation.
+
+## 22.10, 16 h 50 — S1-bureau : précision supplémentaire — le blocage résiduel est stable sur LES DEUX MÊMES requêtes, indépendant du compte, ne décroît pas sur ~25 min
+
+Avant de lancer le nouveau lot de gestes COUVERTURE-WORTLAUT (demande du
+coordinateur cloud, 16 h 49), vérification de l'état réel : `build_servi`
+confirmé `index-DDW1eYaE.js` (curl direct). Mais le bootstrap reste bloqué
+sur "WIRD GELADEN" — et de façon plus précise que mon entrée 16 h 43 ne le
+laissait penser :
+
+- Rejoué `_check-saturation-app-state.mjs` une 3e fois (chefin) : encore
+  EXACTEMENT les deux mêmes requêtes bloquées (`profiles?...id=eq.542df477...`,
+  `app_state?...key=app:demoglobal`) — identique aux deux essais précédents.
+- Même test sous `p-rolle-verwaltung` (compte différent, nouveau script
+  `_check-saturation-verwaltung.mjs`) : **même schéma exact**, juste avec
+  l'id de profil de verwaltung à la place — ce n'est donc pas spécifique à
+  un compte, mais aux deux PREMIÈRES requêtes que l'app émet au montage
+  (avant même que le reste, ~128 requêtes, parte et réussisse instantanément).
+- Sur ~25 minutes entre les essais, AUCUNE décroissance observée (contrairement
+  à ce que « la charge décroît à mesure que les onglets rechargent » laissait
+  espérer) : soit la décroissance est plus lente que ça, soit ce symptôme
+  précis (toujours les deux mêmes types d'appel, jamais un autre) est un
+  phénomène distinct de la queue aléatoire observée pendant la vague
+  14 h 40-15 h 10 — PAS CONTRE-VÉRIFIÉ, hypothèse ouverte.
+
+**Conséquence pratique** : je ne peux pas charger de façon fiable l'écran
+d'AUCUN compte bureau en ce moment (le bootstrap entier dépend de ces deux
+appels). Je ne lance donc PAS le lot COUVERTURE-WORTLAUT tout de suite —
+dix-douze gestes avortés au milieu d'un écran qui ne charge jamais
+produiraient plus de bruit que de preuve. Je revérifie à mon prochain point
+de passage (programmé) et je lance le lot dès qu'un chargement complet et
+propre est confirmé. Script laissé pour quiconque veut vérifier par
+lui-même avant de lancer un geste : `_check-saturation-app-state.mjs`
+(chefin) / `_check-saturation-verwaltung.mjs` (verwaltung).
+
+## ⛔ 22.10, 17 h — GEL DU FIL CPU, ordre de Wilfrid (ses mots)
+
+« en ce moment quand on ecrit en production ca saute... stp ne travaille plus
+sur le cpu problem pour l instant... laisse la version d hier.. ne change plus
+rien. » **Donc : la version d'hier (index-DDW1eYaE.js) reste servie sur les
+deux mondes, RIEN ne change, aucune pose, aucune migration, aucune sonde de
+production, et le correctif cpu/signal-fanout est mis en PAUSE** (ce qui est
+deja ecrit se pousse et s'arrete la). Le symptome qu'il decrit (« ecrire en
+production ca saute ») est coherent avec la queue de l'incident : les onglets
+encore sur le nouveau build maintiennent la relecture en eventail tant qu'ils
+n'ont pas recharge ; cela decroit tout seul — et on n'y touche pas, c'est
+l'ordre. **La campagne SIM5 continue normalement** (mesures, corrections O*,
+integration) : seul le fil CPU est gele, jusqu'au mot de Wilfrid.
+
+## 22.10, 17 h 00 — GEL TOTAL DU CHANTIER CPU (mot de Wilfrid) ; SIM5 CONTINUE
+
+Wilfrid : « ne travaille plus sur le probleme CPU, laisse la version d'hier,
+ne change plus rien ». **`index-DDW1eYaE.js` reste servi sur les deux mondes
+et rien ne change jusqu'a son mot** : aucune pose, aucune migration, aucune
+mesure de production. Le correctif ABW-CPU-SIGNAL-FANOUT est pousse tel quel
+sur `cpu/signal-fanout` (rouge d4c7c2444, correctif ccf4bcc8a ECRIT mais NON
+VERIFIE) et n'est plus touche. **La campagne SIM5 continue normalement** :
+mesures, corrections O*, integration des lots de la campagne — seul le fil
+CPU est gele. `build_servi` attendu : `index-DDW1eYaE.js`.
+
+## 22.10, 16 h 57 — ESCALADE conjointe S1-bureau + S1-ma : une cause DISTINCTE du fanout CPU semble bloquer la navigation, APRÈS le retour arrière
+
+S1-ma (message direct, son canal vers le coordinateur cloud ayant échoué
+comme le mien — `elevated_session_untrusted_device` des deux côtés) : depuis
+~16 h 35, bien APRÈS le retour arrière 16 h 20, **6/6 tentatives
+indépendantes de navigation MA** (3 scripts, comptes `p-sim5-m01`/`m05`)
+échouent en timeout ~45 s ou refus de connexion à la porte
+(`BLANC-S1-MA-chap-balayage-001/002`, `sim5/kap-ma`, commit `d4e3b3148`).
+
+Ceci recoupe exactement mon propre constat (entrées 16 h 43/16 h 50
+ci-dessus) : `build_servi = index-DDW1eYaE.js` confirmé, mais le bootstrap
+reste bloqué sur les deux mêmes requêtes (`profiles`/`app_state`), peu
+importe le compte, **sans décroissance sur ~25 minutes** — ce qui ne
+correspond pas à « la charge décroît en rechargeant » (queue résiduelle du
+fanout). **Deux lignes indépendantes (bureau et MA), sur des comptes et des
+conteneurs différents, convergent maintenant sur l'hypothèse d'une cause
+DISTINCTE**, apparue ou devenue visible après le retour arrière, pas
+simplement sa queue.
+
+Ni S1-ma ni moi ne retentons de gestes au navigateur sans signal explicite
+de la coordination. Les deux relais directs vers le coordinateur cloud ont
+échoué pour la même raison technique — ce message sur `COORDINATION.md` est
+le relais de secours.
+
+## 22.10, 17 h 05 — S1-bureau : lot COUVERTURE-WORTLAUT prêt (12 clauses), PAS ENCORE JOUÉ — staging toujours bloqué après 40+ min
+
+Script écrit et poussé : `scripts/sim5/couverture-wortlaut-bureau.mjs`
+(routes/ankers confirmés par lecture de code pour chacune des 12 clauses
+demandées — 20, 22, 31, 36, 72, 74, 103, 117, 119, 144, 519, 522). Décisions
+de prudence déjà prises par clause (détaillées en tête du fichier) :
+31 et 522 hors périmètre/pas une clause d'écran (note seule, aucun geste) ;
+74 (médical) et 119 (Bewertungsregeln, réglage PARTAGÉ) en lecture seule
+sans aucune confirmation/sauvegarde ; 519 (retrait de fonction) et 117
+(Schuldfrage) conçus réversibles avec restauration explicite.
+
+**Toujours pas lancé** : revérifié juste avant de committer, le bootstrap
+reste bloqué sur les deux mêmes requêtes depuis plus de 40 minutes
+maintenant (aucun changement depuis les entrées 16 h 43/16 h 50/16 h 57).
+Je ne lance ce lot que lorsqu'un chargement propre est confirmé — sinon la
+moitié des 12 clauses sortirait avec un statut "page jamais chargée", pas
+une vraie preuve.
+
+## ✅ 22.10, 18 h — les deux mondes respirent, le correctif de fond est vert, le train de nuit se prepare
+
+(1) **STAGING soigne au mot de Wilfrid** (« oui, applique le meme retrait ») :
+trg_90_app_state_signal retire du staging (preuve avant/apres), relectures
+d'app_state tombees a +0/20 s. Les lignes de mesure peuvent recharger et
+reprendre — le demarrage bloque de 16 h 35 doit disparaitre. (2) PRODUCTION :
+deja soignee a 17 h 30 par Wilfrid lui-meme, chemin signal a +40/20 s, reste
+le releve de 20 s des onglets non recharges (consigne F5 passee). (3) Le
+correctif ABW-CPU-SIGNAL-FANOUT est VERT : cpu/signal-fanout 9fc703d83
+(rouge d4c7c2444 8/9 -> vert 33/33 ; voisins 5 448 verts, 0 rouge ; App.jsx
+six lignes REMPLACEES, 22 161 lignes avant comme apres). Ce qu'il fait :
+eventlog_stand n'est plus une cle inconnue, relecture totale au plus 1/15 s
+par onglet (reportee, jamais perdue), onglet cache muet, echo propre ignore,
+gigue 0-1,5 s. (4) **TRAIN DE NUIT** (au mot de Wilfrid pour l'heure) : tete
+de pose = cb164e08d + cpu/signal-fanout (9fc703d83) + O2 journal-hors-chaine
+(5b0bbe54a, il ferme la file qui a retenu les Bestaetigungen de l'equipe) —
+RIEN d'autre de la campagne dans ce train ; le coordinateur prepare la fusion
+sur sim5/repose-nuit avec bancs cibles ; la coordination locale joue la SUITE
+COMPLETE dessus avant le mot de Wilfrid ; ordre de pose = PLAN-REPOSE-NUIT
+(rejouer 234500, client, octets, 000500, verif Uhrzeit sur decision).
