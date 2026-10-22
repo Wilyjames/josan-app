@@ -4,7 +4,7 @@
   "role": "correction — paie et administration (Opus 5, CLOUD)",
   "branche": "sim5/korrektur-o4",
   "base": "origin/sim5/kampagne, fondue au depart de ce tour (merge 'ort', sans conflit)",
-  "maj": "2026-10-22 (soir) — revue adverse de BESTAETIGUNG-RES-MUET rendue ; rien corrige hors perimetre",
+  "maj": "2026-10-22 (soir) — triage des six routages « vers O4 »",
   "tz": "Europe/Berlin",
   "statut": "X05-MISSING-REASON rendu en TROIS passes, toutes vertes et poussees. (1) matin : verdict PAS D ECART sur le chemin du refus, prouve par banc sur cinq portes, plus la regle d ecran sur les quatre sections des gestes mesures. (2) apres-midi : les trois sections sœurs — le domaine verwaltung est couvert en entier, ses SEPT portes demandent la garde. (3) apres-midi : les domaines lohn et dateien, ou le verdict a CHANGE le lot — trois ecrans etaient DEJA CONFORMES et n ont pas ete touches, et trois trous reels ont ete corriges. abwesenheit est a O3 : ROUTE avec la recette, pas touche. 3140 tests verts sur les trois modules, Gate Sweep 0 rouge et compte identique aux trois releves precedents. Aucun droit modifie.",
   "lots_rendus": [
@@ -277,7 +277,7 @@
     "jamais la suite complete : bancs cibles, --maxWorkers=1, un lancement a la fois",
     "commit et push apres chaque geste utile : le rouge a ete pousse AVANT que le correctif existe"
   ],
-  "prochaine_action_exacte": "RIEN n est en cours. Cinq lots de code rendus et pousses, plus une revue adverse. Les constats de la revue sont routes (ROUTAGE.jsonl l.54) a O3 et au coordinateur : le ① demande une decision de leur part (ne pas integrer tel quel), les ② a ⑥ sont des lots a part, tous dans bestaetigung donc hors de mon perimetre. Trois blancs ouverts chez moi, aucun corrigeable sans arbitrage : BLANC-O4-X05-03, BLANC-O4-X05-05, et la rectification de l entree §0 bis du 22.10 (elle enonce une reachability fausse, reprise de mon propre inventaire errone).",
+  "prochaine_action_exacte": "Triage des six routages « vers O4 » ECRIT. Deux sont a moi : l.8 (les quatre champs d acteur peints brut, cause localisee) et l.10 (deux clefs a ajouter, pret du dictionnaire ecrit). Je prends l.8, ROUGE D ABORD : eprouver `werWort` par langue avec setActiveLang/ttFor (i18n.js:3414, :3356) — un mot de profil se traduit, un nom de personne non, le vide rend « — » — et MONTER au moins un ecran (MedizinischTab, dont j ai deja la recette de montage) pour que la preuve soit de bout en bout et non une lecture de source. Trois a router a O1, un ne se corrige pas par decision ecrite.",
   "blancs_fermes_par_ce_lot": [
     {
       "id": "BLANC-O4-X05-01",
@@ -339,5 +339,58 @@
         "⑥ refresh() non attendu (hooks.js:89, :103) sur LES DEUX branches. Je maintiens ma ponderation, et je precise le mecanisme que je n avais pas nomme : ub.refresh() (:401, :440, :508) n est pas attendu ET le finally { setBusy(false) } suit — le bouton se rouvre AVANT que la donnee soit fraiche. L await se justifie non pour le repeint, qui vient seul, mais pour que setBusy(false) ne mente pas."
       ]
     }
-  ]
+  ],
+  "routages_vers_O4": {
+    "releve_le": "2026-10-22, sur ma branche ET sur origin/sim5/kampagne — les deux portent les MEMES six entrees, aucune de plus.",
+    "entrees": [
+      {
+        "ligne": 8,
+        "abw": "ABW-X16-LANG-01/04/07/10/13",
+        "de": "O6",
+        "verdict": "OUVERT — A MOI, et la cause est LOCALISEE (le routeur ne l avait pas trouvee)",
+        "detail": "Libelles de profil peints sans passer par le traducteur. La maison a DEJA la bonne forme, dans le fichier meme : `werWort` (DatencenterView.jsx:889-894) ne traduit que ce qui EST un mot de la maison, et son commentaire (:880-886) explique le dilemme — un `tt` sur toute la valeur traduirait un fichier nomme « Rechnung » et une personne qui s appellerait comme un profil. Mais elle n est appelee QU UNE FOIS (:640). BALAYAGE DE MES SIX MODULES : quatre champs d acteur peints BRUT — datencenter/components/DatencenterView.jsx:778 (colonne « Wer » du LOESCH-PROTOKOLL), verwaltung/components/VerwaltungBereich.jsx:2677 (« Zugriff durch » du journal medizinisch, dont l acteur par defaut est le mot de maison « Verwaltung », repository.js:1737), lohn/components/BueroTab.jsx:675 (« Erfasst von ») et dateien/components/DokumentAnsicht.jsx:1755. Les trois libelles mesures sont bien AU dictionnaire (Lohnbuchhaltung 5/5, Einsatzleitung 5/5, LN-Management 2 en i18n.js et 5 en auto) : la cause est donc bien l appel manquant, pas la table — exactement ce que le routeur disait."
+      },
+      {
+        "ligne": 10,
+        "abw": "ABW-X16-LANG-02/05/08/11/14",
+        "de": "O6",
+        "verdict": "OUVERT — A MOI, et le pret du dictionnaire m y autorise PAR ECRIT",
+        "detail": "Deux libelles sans entree au dictionnaire, lignes citees : datencenter/logic.js:366 (« Anhang Anfrage ») et dokumentation/components/DokumentationBereich.jsx:268. PERIMETRES-SIM5.md, « Le pret du dictionnaire s elargit — 21.10 a 21 h 20 » : « O4 et O7 recoivent ses routages et peuvent AJOUTER leurs clefs a src/i18n.js (chacune les siennes, en fin de bloc, jamais une retouche des clefs d autrui) »."
+      },
+      {
+        "ligne": 17,
+        "abw": "ABW-X16-LANG-16/17",
+        "de": "O6",
+        "verdict": "A ROUTER A O1 — la cause est dans la feuille, pas chez moi",
+        "detail": "Deux actions de tableau qui DISPARAISSENT a 375 px (selecteurs CSS, pas de ligne de code). PERIMETRES-SIM5.md:103 : « src/styles.js : a O1 — attribue le 21.10 a 21 h 20 ». Je verifierai si un gabarit de MON JSX y contribue avant de router : « recouvrir une regle n est pas la corriger » (meme page)."
+      },
+      {
+        "ligne": 20,
+        "abw": "ABW-X16-LANG-18/20/22/24",
+        "de": "O6",
+        "verdict": "A ROUTER A O1 — meme raison",
+        "detail": "Textes qui sortent de leur cadre ou sont coupes (en-tetes, cellules, boutons, summary, span) sur dokumentation, quartal et datencenter. Mise en page : la feuille est a O1."
+      },
+      {
+        "ligne": 22,
+        "abw": "ABW-X16-LANG-19/23",
+        "de": "O6",
+        "verdict": "A ROUTER A O1 — meme raison",
+        "detail": "Libelle coupe dans la barre d outils du Baustellen-Postfach, six langues, 375 px. Le composant est a moi (src/modules/dateien) mais la troncature est une regle de la feuille."
+      },
+      {
+        "ligne": 49,
+        "abw": "ABW-FUHRPARK-02",
+        "de": "O6",
+        "verdict": "NE SE CORRIGE PAS — decision ECRITE, et le routeur le dit lui-meme",
+        "detail": "CONSIGNES §0 bis, 22.10 14h45 point 7 : « Les vingt fonds de volet « a l idiome » (O6) et le foyer unique du gardien : ce sont des CANDIDATS lus au code, aucun ecran ne les a montres. Ordre du jour (§0) : ILS NE SE CORRIGENT PAS […] Un seul passe en ecart s il est VU a l ecran […] Seul ABW-FUHRPARK-02, prouve, est corrige (0c0729ded). » Le prouve est donc deja corrige, chez O6. Les CINQ instances routees chez moi (DokumentPruefDialog.jsx:113, DatencenterView.jsx:792 et :834, DokumentWaehler.jsx:65, BaustellenPostfach.jsx:1592) sont des candidats de famille — le routage lui-meme l ecrit : « ⚠ Aucun ecran ne l a montre sur ces cinq : candidat de famille, pas ecart prouve. » Les corriger irait CONTRE une decision ecrite. Ils restent dans STATIC-CANDIDATES-O6.md et passeront en ecart si une ligne de mesure les VOIT."
+      }
+    ],
+    "resume": {
+      "ouvert_a_moi": 2,
+      "a_router_a_O1": 3,
+      "ne_se_corrige_pas_par_decision_ecrite": 1,
+      "corrige_deja": 0
+    }
+  }
 }
