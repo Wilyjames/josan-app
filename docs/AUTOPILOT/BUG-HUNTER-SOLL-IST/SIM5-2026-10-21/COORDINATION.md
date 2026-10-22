@@ -505,3 +505,207 @@ reportés sur la KW45, catalogue, équipes) ; S1-bureau (X04 sur l'octobre clos,
 puis le diagnostic S010 sur la bonne ancre) ; S1-ma (la file des salariés,
 S073 d'abord) ; trains LN et Fuhrpark. Correcteurs : O1 (cloisonnement dans la
 coque), O4 (règle d'écran S010), O5 (l'ancre de MachbarkeitPanel).
+
+## 22.10, 10 h 40 — X04 mesuré sur l'octobre clos : une porte passe à côté du verrou
+
+S1-bureau a mesuré X04 CLOSED MONTH à l'écran (`ist/x04-mois-clos-ecran.json`) :
+sous chefin, le bouton « LO setzen ✓ » de `/lohnmonat` ÉCRIT dans octobre 2026
+(plan_woche_schreiben 200), sans refus ni motif, alors que le Wochenplan refuse
+le même mois (`monatSperrt`, prouvé ce matin par S1-planung). **Lecture de la
+coordination, au source** : `App.jsx:16891` ne consulte que le verrou de la
+PAIE (`lohnAb[mk].zu`), jamais la clôture CENTRALE du mois
+(`abschlussRepository.istGeschlossen`) que le Wochenplan consulte ; et il écrit
+par `updateWeek`, qui ne garde rien lui-même. Deux verrous pour un même fait, et
+la porte n'en lit qu'un : c'est la famille « une garde qui surveille un nom se
+contourne ».
+
+**Tranché** : c'est un écart (une écriture dans un mois clos doit être
+refusée, avec son motif — RECETTES X04), routé vers **O1** (App.jsx) au retour
+de son lot en cours. Sa consigne : rouge d'abord ; corriger la CAUSE, pas ce
+seul bouton — chercher tous les chemins qui appellent `updateWeek` pour un jour
+d'un mois clos sans consulter la clôture centrale, et les faire passer par une
+seule garde ; un refus dit son motif à l'écran.
+
+**Effet de bord de la mesure, à réparer** : le clic a réellement coché « LO »
+sur une ligne d'octobre que la mesure n'a pas nommée (capture
+`evidence/X04-mois-clos/lohnmonat-tentative-p-rolle-chefin.png`). Le staging
+porte des dossiers réels : S1-bureau identifie la ligne à sa prochaine passe et
+rend son état d'avant, par le geste de l'application, motif écrit.
+
+## 22.10, 11 h — le déploiement CPU : neuf rouges, et des délais relevés que la coordination refuse
+
+« CPU prod » n'a pas encore construit : sa suite avait 9 rouges, rendus depuis.
+Deux réels et à elle (la classe `system` manquait à `app_state_signal` au
+catalogue des tables, posée et reposée aux deux mondes — `cb164e08d`) ; trois
+dus au port 4173 que des agents SIM5 tenaient (conflit réel entre deux
+travaux, dit tel quel) ; quatre bancs d'autrui et deux `beforeAll` PGlite
+tombés en « Test timed out » — qu'elle a fait passer en **déclarant un
+budget** (`dc598e1e8`). **La coordination refuse ce dernier geste**, au nom
+d'une règle écrite de la maison (24.09 : préchauffer dans le banc, jamais
+relever le délai) et de la loi de la campagne (pas de timeout haussé) :
+retirer les budgets, rejouer seuls les bancs d'autrui et écrire la mesure,
+préchauffer le `beforeAll` s'il dépasse seul. Pour lui donner une machine
+calme, **la coordination ne lance aucun nouvel agent jusqu'à « suite finie »**
+— la production passe avant la simulation. Leçon d'outil notée : un code de
+sortie lu après un `| tail` est celui de `tail`, pas celui de la suite.
+
+**11 h 10 — « CPU prod » a retiré les délais relevés (`c865c6ab8` annule
+`dc598e1e8`)** après avoir relu la règle de la maison, qui nomme son cas mot pour
+mot (« ceux qui balaient l'arbre des sources … à rejouer au calme, PAS À
+ÉDITER »). Le `beforeAll` PGlite se mesurera seul, machine calme. **Et le sha de
+pose embarque désormais aussi `99af3856b`**, le lot « rien n'attend plus un
+OK » de « Problème CPU » (collision fusionnée à trois voies, refus de droit à la
+corbeille récupérable après un essai, plus de bande jaune en ligne ; neuf bancs
+recalés sur la règle de Wilfrid du 22.10). Hors de l'ordre de déploiement
+relayé, mais exécutant une règle que Wilfrid a dite trois fois : la coordination
+ne s'y oppose pas et a demandé qu'il soit nommé dans le message AVANT la pose.
+**Pour l'intégration SIM5, à retenir** : ce lot touche `storage.js` (fin de
+fichier, comme `spiegelVergessen` d'O2), `kollisionsText.js` (le refus de droit
+de nouveau annoncé à la Verwaltung — même famille que le lot O4 en cours) et
+`App.jsx` l.3931. L'intégrateur fondra `bugs947/integration` après la pose, et
+les deux annonces du refus (la sienne et celle d'O4) devront n'en faire qu'une.
+
+**11 h 25 — Wilfrid tranche l'ordre des poses de production.** Son mot :
+« CPU seul d'abord : posez cb164e08d (2dd8978f8, e12cd3768, b3f6f5af6,
+7879a7eff, cb164e08d) apres sa propre suite verte ; le lot plus de bande jaune
+(99af3856b) part dans une pose suivante, apres un essai a deux navigateurs
+reels de la fusion a trois voies. » Transmis mot pour mot aux deux fenêtres :
+« CPU prod » refait une suite complète sur cb164e08d seul, puis pose ;
+« Problème CPU » prépare son essai à deux navigateurs sur le staging, avec des
+comptes que la coordination lui réservera (un compte, une session).
+
+**11 h 35 — la pose part SANS 99af3856b, et c'était juste.** L'auteure du lot
+« rien n'attend plus un OK » a relu son propre code et rendu un non net, avec
+cinq trous qu'elle a trouvés elle-même : `ausstand:ueberschrieben` ne garde
+qu'une entrée par clé (une seconde collision efface la valeur perdante de la
+première) ; le collègue dont la saisie perd n'a rien sur SON appareil ; le
+Verlauf tronque à 400 caractères et 20 chemins, en écriture « au mieux » ;
+disque plein, la mémorisation rend faux en silence ; l'heure compare l'horloge
+de l'appareil à un `updated_at` par clé, pas par champ. Ses 641 verts étaient
+des doublures, jamais deux navigateurs. Ces cinq trous sont le cahier de
+l'essai à deux navigateurs exigé par Wilfrid avant la pose suivante. Suite
+complète relancée sur `cb164e08d` seul ; le port 4173 et la machine restent à
+« CPU prod » jusqu'à « suite finie ».
+
+**11 h 05 — pause des bancs SIM5 pour la suite de production.** Mémoire libre
+tombée à 26 Mo (146 vus par « CPU prod », dont la suite était faussée : un
+dépassement à 26 s, trois rouges sur le port 4173). La coordination a tenu sa
+promesse : arrêt de l'intégrateur, d'O1/O4 et d'O6 (lignes qui lancent des
+bancs ; elles commitaient après chaque geste), aucun vitest SIM5 restant,
+mémoire remontée à 1 057 Mo, port 4173 libre. Continuent : S1-planung (le
+script qui crée B/C, chemin critique) et les quatre agents en lecture.
+**À relancer au signal « suite finie »** : l'intégrateur (reprise de sa
+branche), O1 (X04, le mois clos), O4 (le refus qui se tait), O6
+(ABW-FUHRPARK-02) — chacun reprend depuis son arbre et ce qu'il a poussé.
+
+**22.10, 11 h 15 — comptes PRÊTÉS à l'essai à deux navigateurs de « Problème
+CPU »** (lot `cpu/nichts-wartet-auf-ok`, local sur staging.localhost:5173, sans
+déploiement ; Wilfrid connecte les navigateurs) : **`p-rolle-unterkunft` (A),
+`p-rolle-qm` (B), `p-rolle-material` (C)**, une session chacun, jusqu'à son
+message « essai fini ». Les trains Unterkunft, QM et Material NE S'OUVRENT PAS
+avant. Objet : une Aufgabe neuve « SIM5 essai deux navigateurs — à supprimer »
+(domaine koordination), supprimée après l'essai. `bugs947/integration` locale
+ramenée à `cb164e08d` : le lot vit sur sa branche à part.
+
+**11 h 40 — essai à deux navigateurs fini ; comptes rendus ; une alerte.** Les
+trois comptes réservés n'ont pas servi (Wilfrid s'est connecté avec son propre
+compte dans deux origines locales) : `unterkunft`, `qm`, `material` sont rendus
+aux trains. Verdict du lot « rien n'attend plus un OK » : (a) deux champs
+différents fusionnés sans clic ✅ ; (b) même champ et (c) refus de droit NON
+JOUÉS ; trois défauts du lot trouvés par l'essai (renvoi bloqué derrière
+l'écriture du Verlauf ; les clés à lignes ajoutées fusionnées sans base, une
+liste entière mise de côté ; la ligne de Verlauf de la fusion absente). **Lot
+non prêt.** Objet d'essai supprimé et relu absent. **Alerte relayée à « CPU
+prod »** : des « statement timeout » sur `plan_woche_schreiben` au staging ;
+son déclencheur `trg_90_app_state_signal` (staging depuis 21:44 UTC,
+production depuis 04:00 UTC) est le premier suspect à écarter avant sa pose.
+
+**11 h 55 — l'alerte « statement timeout » est levée : le déclencheur CPU est
+hors de cause, mesuré.** Les timeouts du staging existent depuis le 21.10 à
+08:29 UTC, avant la pose de 21:44 ; leurs contextes nomment l'abonnement
+Realtime, la policy d'ÉCRITURE d'`app_state` (`app_state_schreibbar`, qui
+dépasse son budget « during startup ») et `notifications`, jamais
+`app_state_signal_setzen` ; aucune écriture de `plan_woche_schreiben` au
+journal (le blocage de l'essai est probablement resté côté client, `sSeriell`).
+Production : zéro timeout depuis 03:00 UTC. **Pour la campagne** : une
+écriture SIM5 qui ne passe pas au staging doit d'abord être départagée d'un
+timeout de la policy d'écriture avant d'être écrite comme défaut de l'app. Reste
+ouvert (fenêtre CPU) : +10,1 M d'annulations en production depuis hier 20:47
+UTC, origine non établie. Trouvaille : les journaux de la passerelle sont dans
+`logs` (pas `edge_logs`) — ils nomment les appelants.
+
+
+## 22.10, 12 h 10 — le renfort a rendu : la contre-épreuve casse une décision, la famille FUHRPARK-01 est corrigée dans quatre lignes
+
+- **S2** : TIENT — ABW-FUHRPARK-02, ABW-X04 (octobre était bien clos), et les
+  correctifs O1 (be95d865f), O2 (4b8399086, chiffres des deux saisons vérifiés
+  au test), O4 (d25887cbe), O5 (df2aafa74), O6 (536eb7bf8), O8 (d8694cd75).
+  **NE TIENT PAS : la cause « garde » de S010** — corrigé au §0 bis (12 h 10).
+- **Famille d'ABW-FUHRPARK-01** (une écriture réussie que la liste ouverte ne
+  montre pas) :
+  - O3 : `antraege/hooks.js` CORRIGÉ (880977fae, 15 gestes) ; `bestaetigung`
+    et `einsatzsteuerung` → la moitié écran vit dans App.jsx, ROUTÉS à O1 ;
+    `abschluss`, `abwesenheit`, `phasec` NOMMÉS non prouvables (le dépôt n'a
+    aucun outil de rendu interactif, un gestionnaire local ne se fait pas
+    rougir) ; `durchfuehrung`, `zeitbefund` NOMMÉS (la cause est dans une
+    porte) ; `kontrolle.js` PAS UN ÉCART (la liste se relit autrement).
+  - O5 : `notation`, `statistik`, `projekte` (un projet créé s'ouvrait sur un
+    dossier introuvable), `ln` (Sakra LN et dossiers) CORRIGÉS (eeba4ba8a),
+    2 317 verts voisins, Gate Sweep identique.
+  - O7 : `koordination` (25 portes), `todo`, `anschlaege`, `smart`,
+    `notifications` CORRIGÉS (212283090) ; `chat` PAS UN ÉCART (la porte
+    invalide elle-même) ; `verlauf`, `assistent`, `ketten`, `erfahrung` sans
+    candidat.
+  Aucun écran relu : la relecture appartient aux lignes de mesure après
+  intégration.
+- **« Problème CPU »** : son lot corrigé (30ddb199d), prêt pour un second
+  créneau à deux navigateurs (même champ, refus de droit). Elle confirme le
+  défaut `sSeriell` (clé tenue derrière une promesse jamais tenue), non couvert
+  par son lot.
+
+**12 h 25 — second essai à deux navigateurs en cours** (Wilfrid : « Oui, je
+me connecte maintenant pour le second essai, avec mon compte master dans les
+deux origines comme ce matin ») ; C = `p-rolle-kraftstoff`. Objet de (c) :
+`state:lehren` (domaine « erfahrung » : master, chefin, teamleiter), une entrée
+marquée `sim5-essai-c-2210` ajoutée hors ligne par C, que le serveur doit
+refuser — pas « ziele », qui vit dans `state:koordination` et que tous les
+profils écrivent (le serveur juge les droits PAR CLÉ).
+
+**La recette du blocage `sSeriell` vue ce matin, pour O2 et pour S1-bureau**
+(« Problème CPU », staging, master sur deux origines) : clé
+`state:koordination` ; client B sur l'écran Lage, jamais rechargé depuis sa
+connexion. 09:23:12 UTC, B en ligne, `todoSpeichern(...)` : la promesse ne se
+tient pas en 30 s, et pourtant le serveur reçoit l'écriture (v174, 09:23:27) —
+lent mais passé. 09:29:54 UTC, même geste : la promesse ne se tient pas en 25 s,
+la file d'ausstand de B est VIDE, aucune bande, et le serveur reste à v175 —
+l'écriture n'est JAMAIS partie ; un rechargement de B à 09:31:40 la libère,
+la valeur est perdue. Contexte : 80 « statement timeout » au staging entre 09:02
+et 09:36, et sur A les écritures du Verlauf (`sSeriell(EVENTLOG_KEY)` dans
+`logEreignis`) bloquées. **Deux causes possibles, non départagées** : la clé
+tenue par `sSeriell(KOORD_KEY)` derrière une promesse jamais tenue, OU une
+attente sur l'écriture du journal à l'intérieur de la chaîne d'écriture. Le
+test à écrire : un geste dont la promesse ne se tient jamais, tenu dans
+`sSeriell` sur une clé, ne doit pas retenir pour toujours le geste suivant sur
+la même clé — ET une écriture ne doit pas attendre le journal pour partir. Une
+écriture qui ne part jamais SANS rien dans `ausstand` est une perte de saisie
+(doctrine B violée).
+
+
+## 22.10, 12 h 40 — la passe de mesure de 10 h 15 a rendu
+
+- **S1-planung** : A/B/C reposés sur la KW45 ; A complet ; B et C avec des champs
+  perdus en silence (→ ABW-PLAN-CHAMPS-PERDUS-01, §0 bis 12 h 40) ; le retrait
+  des jours KW48 confirmé mais non persisté ; catalogue 150 SA réglé à 2 €
+  (ancienne valeur 1,20 € notée), 100 SI bloqué par un conflit d'écriture
+  (PT409) avec le train Lohn ; S028 (équipes) pas commencé. einsatzleiter : des
+  dizaines de connexions, zéro échec — le constat kein_netz ne se reproduit plus.
+- **S1-bureau** : X04 et S010/S013 reconfirmés sur le build servi ; chapitre 8
+  non joué (A/B/C pas encore sur KW45 au moment de sa mesure) ; la ligne LO
+  d'octobre reste à rendre.
+- **S1-ma** : S021 et S073 BLOCKED_ENV (0 Einsatz : S028 manque) ; S054 joué
+  pour les cinq — M01 ne voit pas son véhicule malgré une Übernahme signée,
+  M03 pas son protocole papier (questions relayées au train Fuhrpark).
+- **LN** : S025 mesuré au libellé ; 17-19 BLOCKED_ENV (S028).
+- **Fuhrpark** : ABW-FUHRPARK-02 prouvé ; le reste attend S028.
+**Le verrou de la campagne est maintenant S028** (les équipes), puis la
+correction des champs perdus.
