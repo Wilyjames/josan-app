@@ -3061,6 +3061,25 @@ indépendante de la même famille — le profil qui ne charge pas, pas un
 503 explicite cette fois). Rendu le créneau sans insister. Script
 `kap15-creneau9-passe-unique.mjs` inchangé, prêt pour mon prochain tour.
 
+## 22.10, 20 h 30 UTC (réel) — Kraftstoff : différence trouvée vs Fuhrpark, script corrigé (hors connexion)
+
+Comparé `scripts/sim5/kap15-creneau9-passe-unique.mjs` à
+`scripts/sim5/chap11-creneau-relais-2.mjs` (branche `sim5/kap-11-fuhrpark`,
+même staging Small, profil chargé avec succès). **Même garde** : les deux
+appellent `comptes.mjs#ouvrirCompte` à l'identique, rien à redire côté garde
+réseau. **La vraie différence** : Fuhrpark attend PATIEMMENT après
+`build_servi` via `wiederholtPruefen` (20 s, scrutée toutes les 1 s, lecture
+passive de `document.body.innerText`, aucune requête déclenchée) avant toute
+interaction. Mon script tentait une interaction (`locator.isVisible`,
+4 s seulement) presque aussitôt après `build_servi`, pendant que la page
+affichait encore « Profil wird geladen… » — probablement la cause des
+101 écritures spontanées que la garde a bloquées (des actions Playwright
+pendant que l'app elle-même réessayait encore ses propres appels
+`profiles`/`app_state`). **Correction appliquée au SCRIPT seul** (rien
+touché à l'app) : même attente de stabilisation que Fuhrpark, ajoutée juste
+après `build_servi`. Vérifié par `node --check` uniquement (SYNTAXE_OK),
+**aucune connexion tentée**. Prêt pour mon prochain tour.
+
 **22.10, 22 h 28 (reel) — A18 VERIFIE sur le vrai classeur par la coordination principale (une note n est pas une preuve) : a51fc0b9a (lot C) rejoue en lecture seule sur `Rechnungsausgangsuebersicht_storno_Tracker_v3 (8).xlsx`.** Avant : 705 lignes dont 10 fantomes `SUMME`, Leistungszeitraum perdu sur 408. Apres : **695 lignes, zero `SUMME`, zero numero reserve vide ; Leistungszeitraum perdu sur 28 seulement** ; statut en cellule date → `offen` (111 offen, 471 bez., 113 storno) ; **2541 → eingNetto 2 499,36 €** (2 974,24 × 2 499,38 ÷ 2 974,26), A-Nummer A676103, Juni ; 2542 (« 04 - 17.05.2026 ») → 04.05 au 17.05.2026. Reste a fermer par lot C avant le train 3 : (a) les 28 periodes encore perdues, dont la forme « 04 - 17 .05.2026 » (espace parasite avant le point, 1 cas en Juni) ; (b) la facture 2688, `bez.` avec eingNetto 0 (verifier si c est une facture a 0 € ou une perte) ; (c) 71 lignes sans Objekt (A-Nummer) : normal pour une facture hors A-Nummer, mais le rapprochement par Nummer doit marcher sans Objekt. Preuve d ecran (d) inchangee : train LN+Statistik + S1-bureau chefin.
 
 **Serrure reseau des bancs (lot A, c018d8e19 sur sim5/korrektur-r26), note du coordinateur, a prouver par la suite complete du train 2 :** suite entiere rejouee en 4 morceaux, 2 614 fichiers / 34 002 tests ; avec la serrure, 2 fichiers rouges, 3 tests (liens ⑧ ⑨, praefixliste), deja rouges sans elle ; **74 sorties reelles mesurees, dont 52 vers la PRODUCTION depuis 3 fichiers** (agenten-szenario-94 : 40 ; agenten-nachspiel-sain : 10 ; la sentinelle sans garde : 2) ; localhost exempte (4 bancs). Regle inchangee : aucune suite complete sur un poste tant que cette serrure n est pas sur la branche jouee. praefixliste rouge sur train-2 (cle « verlauf:offen » absente de ERLAUBTE_PREFIXE) : ferme par le coordinateur au titre du §9 s il est dans la suite de c41b539cb.
