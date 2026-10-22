@@ -306,3 +306,56 @@ construirai — mais je voulais que le choix soit explicite plutôt que subi.
 
 **Reste à moi :** les 4 règles Kraftstoff. Et je ne touche pas au « Schicht ohne
 Auto » de `verbrauchSchaetzung.js`, noté.
+
+---
+
+## Règle ③ TREFFPUNKT livrée — et les quatre règles sont toutes traitées
+
+**Deux construites, deux routées avec leur motif. Le lot Kraftstoff de Wilfrid
+(§0 bis) est clos de ma part.**
+
+- **④ Doppelbeleg** — livrée (`e21d04bb2`, `782cc8cd1`, `5de8960a8`).
+- **③ Treffpunkt** — livrée ci-dessous.
+- **① ZWEITBELEG** — le magasin **ne masque rien** : il remplace par
+  `transaktionId`, et c'est le comportement juste. La règle porte sur les
+  **écrans qui résument**, hors de mon périmètre. **À router au train
+  Kraftstoff / O1.** Ma part, si on la veut : des clauses prouvant qu'aucun
+  résumé de module ne perd un Beleg.
+- **② FREIGABE** — **aucun défaut de code.** Je l'ai annoncé à tort et je l'ai
+  corrigé au concept et deux fois à Wilfrid : pour une demande `eingereicht` le
+  geste est `annehmen`, qui fixe le montant **et** accepte en un appel ; l'écran
+  le fait déjà ; `freigabeKorrigieren` est câblé ; et `annehmen` exige déjà une
+  notiz — ma seconde réserve était fausse aussi. **Question d'écran, routée.**
+
+**Ce que la règle ③ a trouvé.** Le mot `Treffpunkt` est **absent du module
+kraftstoff**. Il vit dans `src/lib/treffpunkt.js` et le champ `tp` d'une case de
+plan. Et la maison **nomme elle-même le piège** : `App.jsx:373` écrit « le
+Treffpunkt est un champ libre — parfois une adresse, parfois… », et
+`dispoImport.js` compte **199** cases `Treffpunkt: 07:00`. Dans les données
+réelles, le champ censé porter un **lieu** contient souvent une **heure**.
+
+`src/modules/kraftstoff/treffpunkt.js` (117 l., neuf) refuse **en disant
+pourquoi** — `zeit`, `ohneStrasse`, `nurLink` — et, quand deux entrées d'un même
+chantier se contredisent, **ne rend rien** : pas « la première », car l'ordre
+d'une liste n'est pas une autorité. Aucune seconde autorité de mot : `plzVon`,
+`treffpunktTeile`, `gleicherName`.
+
+**Mesures.** Banc 13/13 (rouge d'abord 12/13 sur les langues). Quatre sondes,
+chacune avec son assertion d'applicabilité, mordent sur la clause attendue.
+Voisinage sous serrure 333 fichiers / 4663 clauses / 0 rouge. Gate Sweep 677
+portes / 0 rot. `i18n.js` 3649 → 3649 lignes, six citations relues, 0 écart.
+`src/diagnose/gate-sweep.json` rendu à sa base avant l'index.
+
+**Une erreur de méthode à signaler, parce qu'elle peut mordre un autre.** J'ai
+d'abord contrôlé `i18n.js` sur une liste de citations **tirée de ma mémoire** —
+2233/2404/2538/2672/2806/2869. Re-dérivée de la source, la vraie liste est
+**2233/2461/2831/2833/2863/2869** : quatre de mes six contrôles portaient sur des
+lignes non citées. Les six vraies sont identiques, donc la livraison tient — mais
+la méthode était fausse, et c'est la même faute que le différentiel dont la base
+était fausse. **Une liste de citations se re-dérive de la source à chaque lot.**
+
+**Ce qui reste ouvert et m'appartient**, mesuré et non construit : `tagSetzen`
+(la porte du plan) ne consulte pas `monatSperrePruefen`, alors que toutes les
+autres écritures qui déplacent une nuit le font ; et le verrou d'`App.jsx:10920`
+est incomplet — il teste le mois du jour affiché, pas le mois de l'ancien `bis`
+d'un séjour raccourci. Le second est dans `App.jsx`, donc chez O1.

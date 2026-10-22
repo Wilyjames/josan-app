@@ -313,3 +313,71 @@ sinon tous les pleins d'une même journée à 60 € seraient doublons entre eux
 **Deux sondes** sur le chemin neuf : couper le véhicule tue le cas de Wilfrid
 (1 rouge) ; transformer la ressemblance en certitude allume **six** clauses. La
 frontière entre « certain » et « à vérifier » est donc gardée des deux côtés.
+
+---
+
+## Addendum 3 — règle ③ TREFFPUNKT, livrée : proposer, jamais imposer
+
+**Le mot n'était pas dans le module.** Première mesure, et elle commande tout le
+reste : `Treffpunkt` est **absent** de `src/modules/kraftstoff/`. Il vit ailleurs,
+dans `src/lib/treffpunkt.js` et dans le champ `tp` d'une case de plan
+(`woche.js`, `leererTag` → `tp:""`). La règle ③ ne corrigeait donc rien dans le
+module : elle y manquait entièrement.
+
+**Et la maison nomme elle-même le piège.** `App.jsx:373` écrit, de sa propre
+plume, que « le Treffpunkt est un champ libre — parfois une adresse, parfois… ».
+`dispoImport.js` compte **199** cases de la forme `Treffpunkt: 07:00`. C'est-à-dire
+que, dans les données réelles, le champ le plus souvent rempli d'un **lieu** de
+rendez-vous contient une **heure**. Un lecteur naïf qui prendrait `tp` pour une
+adresse enverrait un chauffeur à « 07:00 ».
+
+**Ce qui est construit.** `src/modules/kraftstoff/treffpunkt.js` (117 l., NEUF —
+donc aucune citation LAUF-4 à préserver) :
+
+- `treffpunktAdresse(tp)` → `null`, ou `{adresse, url, host, plz, grund}`. Il
+  **refuse** et dit pourquoi, en trois motifs nommés (`TREFFPUNKT_GRUND`) :
+  `zeit` — « une heure, pas un lieu » ; `ohneStrasse` — « ni code postal ni rue
+  avec numéro — on ne devine pas » ; `nurLink` — « un lien de carte, pas un texte
+  d'adresse ».
+- `treffpunktFuerBaustelle({baustelle, eintraege})` → la proposition d'un
+  chantier, **et rien si les entrées se contredisent**.
+
+**Aucune seconde autorité de mot.** Le code postal passe par `plzVon`
+(`src/lib/geo.js:261`), les morceaux par `treffpunktTeile`
+(`src/lib/treffpunkt.js`), le nom de chantier par `gleicherName`
+(`src/lib/format.js`). La maison n'a **pas** de juge d'adresse — je n'en ai pas
+écrit un : j'ai écrit un **refus motivé**, ce qui n'est pas la même chose et ne
+prétend pas la même compétence.
+
+**Pourquoi ça propose et n'impose pas.** Deux entrées du même chantier peuvent
+porter deux adresses. Trancher à la place de l'homme, ce serait inventer un fait
+que personne n'a établi ; prendre « la première » serait pire, car l'ordre d'une
+liste n'est pas une autorité. Donc : `adresse: null`, les candidates conservées,
+et à l'écran « Mehrere Treffpunkte — bitte wählen ». C'est la doctrine n°326 une
+fois de plus : **une seule autorité de mot pour un seul fait**, et quand il n'y
+en a pas, on le dit.
+
+**Verdict.** Banc `sim5-treffpunkt-propose-jamais-impose.test.js` (146 l.) :
+**13/13**. Premier jet **12/13**, le rouge sur ⑬ (les cinq langues) ; trois
+libellés ajoutés à `fr/en/tr/pl/ro`, `i18n.js` **3649 → 3649 lignes**, ses
+**6 citations LAUF-4 relues, 0 écart** (et je corrige ici une erreur de ma
+mémoire : les lignes citées sont 2233, 2461, 2831, 2833, 2863, 2869 — j'en avais
+d'abord contrôlé quatre qui ne sont pas citées ; les six vraies sont identiques).
+
+**Quatre sondes, chacune avec son assertion d'applicabilité** (la règle qui m'a
+pris trois fois dans ce segment) : l'heure nue passe → ① rouge ; tout texte
+devient une adresse → ② rouge ; en cas de désaccord on prend la première →
+⑩ rouge ; le nom de chantier comparé à l'identique au lieu de `gleicherName` →
+⑫ rouge. Les quatre mordent, et sur la clause attendue.
+
+**Voisinage sous la serrure** : `src/modules/kraftstoff src/lib/__tests__` →
+**333 fichiers / 4663 clauses / 0 rouge** (exactement +1 fichier et +13 clauses
+sur la règle ④). **Gate Sweep** : **677 portes / 0 rot**, inchangé —
+`treffpunkt.js` est de la logique pure et n'ouvre aucune porte. L'artefact que la
+suite réécrit (`src/diagnose/gate-sweep.json`) a été **rendu à sa base** avant
+l'index.
+
+**Reste des quatre règles.** ① ZWEITBELEG : le magasin ne masque rien (il
+remplace par `transaktionId`, et c'est juste) — la règle porte sur les écrans qui
+résument, routée au train Kraftstoff. ② FREIGABE : **aucun défaut de code**, je
+l'ai corrigé au concept et deux fois à Wilfrid — question d'écran, routée.
