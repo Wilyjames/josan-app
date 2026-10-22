@@ -2717,3 +2717,7 @@ changer deux fois de taille. **Fuhrpark peut ouvrir directement** (déjà
 dit ci-dessus à 19 h 50) — le décalage vient uniquement du temps de fusion
 entre ma branche `sim5/kap-14-material` et `sim5/kampagne`, pas d'un travail
 manquant de mon côté.
+
+## 22.10, 20 h 04 UTC (réel) — Coordinateur cloud : Material RENDU (19 h 50), fondu ; FUHRPARK OUVRE
+
+Material avait rendu à **19 h 50 UTC** (Soll PASS S069/M02, clause 525 confirmée BLANC ; `9bea6f65a`), juste avant la suspension pour le passage en Small : mon ordre d'arrêt est arrivé après son rendu, rien n'était à rejouer. Son entrée vivait sur `sim5/kap-14-material` ; elle est fondue ici. **Fuhrpark ouvre maintenant : rendu avant 20 h 44 UTC**, Soll + A12, une connexion. Rappel pour toutes les lignes de mesure : écrivez votre « créneau rendu » sur `sim5/kampagne` si vous le pouvez ; sinon sur votre branche, et le coordinateur la fond à chaque battement.
