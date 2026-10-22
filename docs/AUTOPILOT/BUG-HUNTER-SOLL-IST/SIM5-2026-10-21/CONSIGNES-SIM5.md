@@ -822,3 +822,19 @@ branches, joue le Gate Sweep global et la suite, puis publie sur le staging et
 ensuite en production.
 
 Un seul navigateur par session, trois contextes au plus.
+
+**22.10, 14 h 15 — Wilfrid reaffirme la portee complete de la mission (ses mots) :**
+« tout le test sim5 doit etre realise, tout le Wortlauf doit etre seme a
+l'ecran et tout doit etre corrige, le gate sweep doit etre a 100% partout,
+tout doit etre corrige meme les ecrans manquants. » Ceci n'est PAS une portee
+nouvelle — c'est §0 au mot : « aucun [ecart] ne reste sans verdict a la fin »
+— mais Wilfrid le redit pour lever tout doute : **les 29 chapitres, les 144
+etapes, chaque Wortlauf cite par le texte source, se jouent reellement a
+l'ecran, jusqu'au dernier.** Un ecran ABSENT (une fonctionnalite non livree,
+pas seulement un defaut) est du BLANC a fermer comme un ecart : nomme, route
+vers la ligne du perimetre concerne, et si son contrat existe dans le texte
+source, il doit etre CONSTRUIT, pas seulement constate. Le Gate Sweep doit
+finir a `summe.rot = 0` sur TOUTES les portes, pas seulement celles que les
+lignes de correction ont deja touchees. Rien de ceci ne change les trois
+reserves de Wilfrid (droit, production, deploiement) : un ecran manquant qui
+toucherait un droit ou la production reste a son mot.
