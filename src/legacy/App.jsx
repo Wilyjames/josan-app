@@ -68,7 +68,7 @@ import { zeitWaechter, schichtAenderungsPlan } from "../modules/verlauf/schichtZ
 import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMitWoche,
   wocheNeuVerankern } from "../lib/ladeplan.js";
 import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
-import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheDesTages } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from "../lib/bugs947/periode.js";import { seedStammdaten } from "../lib/bugs947/seedAusgabe.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";import { wochenEinnahmen } from "../lib/bugs947/wochenGeld.js";import { umbenennenPlan, wocheUmbenennen } from "../lib/bugs947/umbenennen.js";
+import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { ersterGesperrterMonat, gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheDesTages } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from "../lib/bugs947/periode.js";import { seedStammdaten } from "../lib/bugs947/seedAusgabe.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";import { wochenEinnahmen } from "../lib/bugs947/wochenGeld.js";import { umbenennenPlan, wocheUmbenennen } from "../lib/bugs947/umbenennen.js";
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
 import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext, schichtModell } from "../lib/planNachricht.js"; import MaSchichtInfo from "../components/MaSchichtInfo.jsx";
@@ -8662,7 +8662,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const zeileBis=nurZeile?((zeilenBilden(week).find(L=>L.kaesten.some(k=>k.bi===bi))||{kaesten:[{bi}]}).kaesten.map(k=>k.bi)):[];
     const plan=nurZeile
       ?baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,bis:zeileBis})
-      :baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});
+      :baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});const zuMonat=await ersterGesperrterMonat([...new Set(plan.refs.flatMap(r=>{const w0=data.weeks.find(x=>x.tag===r.weekTag);return w0?wochenMonate(w0.monday):[];}))],(k)=>abschlussRepository.istGeschlossen(k));if(zuMonat){toast(monatsSperrSatz(zuMonat),"err");return;}
     // Cascade sur toute l'application, réparable seulement par un backup.
     if(nurZeile){
       if(!await frage({titel:tt("Diese Zeile wirklich löschen?"),text:`${titel} · ${weekLabel(week)}`,
@@ -14338,13 +14338,13 @@ function lnName(baustelle,dd,fname){
 // ============================================================
 function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drole,nurLesen=false,onDossier=null}){
   const[seg,setSeg]=useState("woche");
-  const[seen,setSeen]=useState(new Set());
+  const[seen,setSeen]=useState(new Set());const lnMonatZu=useZentraleMonatssperre(wochenMonate(week&&week.monday));const lnMonatVonTag=(d)=>{const dd=(week&&week.monday&&d!=null)?dayDate(week.monday,d):null;return dd?monthKey(dd):"";};
   // Le motif de la lecture seule, pour CETTE ligne. `ungelesen` n'est pas
   // deviné ici : la phrase courte suffit tant que la pièce n'a pas été
   // comptée, et le dossier, lui, compte pour de bon.
   const lesegrund=(r)=>klassischNurLesen({weekTag:week&&week.tag,bi:r&&r.bi,d:r&&r.d,ungelesen:0}).grund;
   // Le refus qui parle, posé en tête de chacune des sept écritures.
-  const nurLesenStop=(r)=>{if(!nurLesen)return false;toast(tt(lesegrund(r)),"warn");return true;};
+  const nurLesenStop=(r)=>{if(nurLesen){toast(tt(lesegrund(r)),"warn");return true;}const motiv=zentralesMonatsUrteil(lnMonatVonTag(r&&r.d),lnMonatZu);if(motiv){toast(motiv,"err");return true;}return false;};
   // Le lien vers le dossier : `klassischNurLesen().ziel` porte la vue, la
   // semaine, le Kasten, le jour ET `unteransicht:"dossier"` — c'est ce
   // dernier champ qui ouvre l'onglet, pas seulement l'écran.
@@ -16323,7 +16323,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const lohnMonateMitDaten=useMemo(()=>[...new Set(monatsQuelle.map(e=>monthKey(e.date)))].sort(),[monatsQuelle]);
   const months=useMemo(()=>monatsLeiste(lohnMonateMitDaten,new Date()),[lohnMonateMitDaten]);
   const[mk,setMk]=useState(()=>{const c=monthKey(new Date());return lohnMonateMitDaten.includes(c)?c:(lohnMonateMitDaten[lohnMonateMitDaten.length-1]||c);});
-  useEffect(()=>{if(months.length&&!months.includes(mk))setMk(months[months.length-1]);},[months.join("|")]);
+  useEffect(()=>{if(months.length&&!months.includes(mk))setMk(months[months.length-1]);},[months.join("|")]);const lohnMonatZu=useZentraleMonatssperre(mk);const lohnMonatSperrMotiv=zentralesMonatsUrteil(mk,lohnMonatZu);const lohnMonatZentralZu=!!lohnMonatSperrMotiv;
   // ============================================================
   //  29.09.2026 · Z4 — LES SEMAINES QUI TOUCHENT LE MOIS AFFICHÉ.
   //
@@ -16888,7 +16888,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
           <div key={i} className="drow"><span className="mono">{tt(DAYS_S[r.b.tag])} {dateLabel(r.dd)}</span>
             <span className="b w150">{r.b.name}</span><span className="grow fns">{r.b.kunde}</span>
             <span className="fns">{r.w.tag}</span>
-            <button className="linkbtn" disabled={!!(lohnAb[mk]||{}).zu} title={(lohnAb[mk]||{}).zu?tt("Monat abgeschlossen — keine Änderung möglich"):""} onClick={()=>{if((lohnAb[mk]||{}).zu)return;updateWeek(r.wi,w=>{w.blocks[r.b.block].days[r.b.tag].lo="X";});}}>{tt("LO setzen ✓")}</button></div>))
+            <button className="linkbtn" disabled={!!(lohnAb[mk]||{}).zu||lohnMonatZentralZu} title={(lohnAb[mk]||{}).zu?tt("Monat abgeschlossen — keine Änderung möglich"):lohnMonatSperrMotiv} onClick={()=>{if((lohnAb[mk]||{}).zu)return;if(lohnMonatZentralZu){toast(lohnMonatSperrMotiv,"err");return;}updateWeek(r.wi,w=>{w.blocks[r.b.block].days[r.b.tag].lo="X";});}}>{tt("LO setzen ✓")}</button></div>))
           :<div className="okrow">{I.check}<span>{tt("Alle Tage des Monats sind LO-freigegeben.")}</span></div>;})()}
     </Sec>
     <div className="hint">{tt("Häkchen „abgerechnet“ = Monats-Abschluss je Mitarbeiter (gespeichert). Fehlende Stundenlöhne unter „Stundenlöhne“ ergänzen.")}</div></>}
@@ -22159,3 +22159,77 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
 
 
 // --- Montage assure par src/main.jsx (App deja exporte plus haut) ---
+
+// ============================================================
+//  SIM5 · 22.10.2026 — ABW-X04-LOHNMONAT-LO-SETZEN · LA CLOTURE CENTRALE
+//  DU MOIS, POUR LES ECRANS QUI ECRIVENT UN JOUR SANS PASSER PAR LE
+//  WOCHENPLAN.
+//
+//  POURQUOI CE BLOC EST EN FIN DE FICHIER. Les registres du LAUF 4
+//  portent des milliers de citations `App.jsx:<n>` : une seule ligne
+//  inseree au milieu du monolithe en deplace des milliers. Tout ce qui
+//  s'ajoute vient donc APRES la derniere ligne du fichier, et les
+//  retouches du corps sont des remplacements ligne pour ligne.
+//
+//  CE QUI ETAIT FAUX, mesure a l'ecran par S1-bureau le 22.10 a 08 h 29
+//  (RUN/ist/x04-mois-clos-ecran.json, build index-DDW1eYaE.js, compte
+//  p-rolle-chefin) : sur l'ecran Lohn-Monat ouvert sur « Oktober 2026 »,
+//  un mois que le staging porte CLOS, les boutons « LO setzen ✓ » sont
+//  actifs, sans title ni marque, et un clic reel ECRIT (plan_woche_
+//  schreiben 200) sans aucun toast. Au source, l.16891 ne consultait que
+//  le verrou de la PAIE (`lohnAb[mk].zu`) et jamais la cloture CENTRALE
+//  du mois — celle que le Wochenplan consulte par `monatSperrt` (l.7632)
+//  et que treize autres portes de la maison posent. Les deux partagent le
+//  mot « mois clos » sans etre la meme donnee. C'est la famille « une
+//  garde qui surveille un nom se contourne ».
+//
+//  UNE SEULE GARDE, JAMAIS UNE SECONDE LISTE. L'autorite vit deja dans
+//  `src/lib/bugs947/monatsgarde.js` (`ersterGesperrterMonat`), lue par le
+//  Wochenplan et par WhatsAppExport (l.12836). Ce hook n'en est que la
+//  lecture React : il ne decide rien, il ne tient aucune seconde liste de
+//  mois clos.
+//
+//  POURQUOI UN ETAT ET PAS UN `await` DANS LE GESTE — la raison du
+//  Wochenplan, mot pour mot : le geste doit pouvoir DIRE son refus avant
+//  le clic (bouton desactive, title qui porte le motif), ce qu'une lecture
+//  asynchrone posee dans le `onClick` ne permet pas. La question est donc
+//  posee une fois par mois affiche, et le refus se lit synchroniquement au
+//  moment du geste.
+//
+//  ET ON NE REFUSE JAMAIS SUR UNE IGNORANCE : tant que la reponse n'est
+//  pas revenue, la carte est vide et rien n'est bloque — `ersterGesperrter
+//  Monat` avale deja la lecture qui jette. Le verrou de la paie reste
+//  derriere, intact : la Lohnbuchhaltung qui libere un mois OUVERT doit
+//  continuer a pouvoir, c'est la « Kernaufgabe » que la section nomme.
+// ============================================================
+function useZentraleMonatssperre(monate){
+  const schluessel=[...new Set((Array.isArray(monate)?monate:[monate]).filter(Boolean).map(String))].sort().join("|");
+  const[zu,setZu]=useState({});
+  useEffect(()=>{let abgebrochen=false;
+    (async()=>{
+      const stand={};
+      for(const m of (schluessel?schluessel.split("|"):[])){
+        const geschlossen=await ersterGesperrterMonat([m],(k)=>abschlussRepository.istGeschlossen(k));
+        stand[m]=(geschlossen===m);
+      }
+      if(!abgebrochen)setZu(stand);
+    })();
+    return()=>{abgebrochen=true;};
+  },[schluessel]);
+  return zu;
+}
+
+/** LE MOT du refus, et il n'y en a qu'un : celui du Wochenplan
+ *  (`monatSperrt`, l.7634). Il NOMME le mois en toutes lettres — jamais sa
+ *  cle brute. Tout geste de la coque qui refuse un mois clos passe par
+ *  ici : une seule autorite de mot pour un seul fait (n'326). */
+function monatsSperrSatz(mk){
+  return`${monthLabel(mk)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`;
+}
+
+/** Le jugement d'un jour ou d'un mois affiche, pour un geste qui tient la
+ *  carte rendue par `useZentraleMonatssperre`. Rend "" quand rien ne s'y
+ *  oppose — et "" se lit « pas de motif », jamais « clos ». */
+function zentralesMonatsUrteil(mk,zu){
+  return(mk&&zu&&zu[mk])?monatsSperrSatz(mk):"";
+}
