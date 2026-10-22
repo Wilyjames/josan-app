@@ -85,7 +85,7 @@ const abzuegeVon = (x) => {
 /** Trace best-effort (Bloc 2, mission 48) : création/validation/refus d'un
  *  Antrag dans le Verlauf central — sans jamais faire échouer l'action. */
 async function spure(e) {
-  try { await ohneWarten(logEreignis({ domaene: "antraege", ...e })); }
+  try { const lauf = logEreignis({ domaene: "antraege", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[antraege] Verlauf", err); }
 }
 

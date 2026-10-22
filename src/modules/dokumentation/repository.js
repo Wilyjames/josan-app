@@ -65,7 +65,7 @@ export const DOKU_DOMAENE = "dokumentation";
 
 /** Trace : un journal muet ne fait jamais échouer l'acte, mais il se plaint. */
 async function spure(e) {
-  try { await ohneWarten(logEreignis({ domaene: DOKU_DOMAENE, ...e })); }
+  try { const lauf = logEreignis({ domaene: DOKU_DOMAENE, ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[dokumentation] Verlauf", err); }
 }
 

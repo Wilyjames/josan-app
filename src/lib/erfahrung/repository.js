@@ -58,7 +58,7 @@ function handelnde(von, drole) {
 
 /** Trace best-effort : un journal muet ne fait jamais échouer un geste. */
 async function spure(e) {
-  try { await ohneWarten(logEreignis({ domaene: "erfahrung", ...e })); }
+  try { const lauf = logEreignis({ domaene: "erfahrung", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[erfahrung] Verlauf", err); }
 }
 
