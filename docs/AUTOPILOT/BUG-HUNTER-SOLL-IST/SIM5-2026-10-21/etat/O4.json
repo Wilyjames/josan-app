@@ -4,7 +4,7 @@
   "role": "correction — paie et administration (Opus 5, CLOUD)",
   "branche": "sim5/korrektur-o4",
   "base": "origin/sim5/kampagne, fondue au depart de ce tour (merge 'ort', sans conflit)",
-  "maj": "2026-10-22 (soir) — triage des six routages « vers O4 »",
+  "maj": "2026-10-22 (soir) — ABW-X16-LANG l.8 corrige, l.10 verifie deja clos",
   "tz": "Europe/Berlin",
   "statut": "X05-MISSING-REASON rendu en TROIS passes, toutes vertes et poussees. (1) matin : verdict PAS D ECART sur le chemin du refus, prouve par banc sur cinq portes, plus la regle d ecran sur les quatre sections des gestes mesures. (2) apres-midi : les trois sections sœurs — le domaine verwaltung est couvert en entier, ses SEPT portes demandent la garde. (3) apres-midi : les domaines lohn et dateien, ou le verdict a CHANGE le lot — trois ecrans etaient DEJA CONFORMES et n ont pas ete touches, et trois trous reels ont ete corriges. abwesenheit est a O3 : ROUTE avec la recette, pas touche. 3140 tests verts sur les trois modules, Gate Sweep 0 rouge et compte identique aux trois releves precedents. Aucun droit modifie.",
   "lots_rendus": [
@@ -156,6 +156,34 @@
       "aucun_droit_touche": true,
       "fix": "fix/X05-DOSSIER-OHNE-INVENTAR.md",
       "evidence": "evidence/X05-DOSSIER-OHNE-INVENTAR/fix/{rouge,vert}.txt"
+    },
+    {
+      "lot": "ABW-X16-LANG-01/04/07/10/13 — un mot de la maison se traduit, un nom de personne non",
+      "routage": "ROUTAGE.jsonl l.8, d O6",
+      "fichiers": {
+        "neufs": [
+          "src/modules/datencenter/hausWorte.js",
+          "src/modules/datencenter/__tests__/sim5-x16-lang-ein-hauswort-wird-uebersetzt.test.jsx"
+        ],
+        "ligne_pour_ligne": [
+          "datencenter/components/DatencenterView.jsx — 10 pour 10, 902 -> 902",
+          "verwaltung/components/VerwaltungBereich.jsx — 2 pour 2, 3114 -> 3114",
+          "lohn/components/BueroTab.jsx — 2 pour 2, 1021 -> 1021",
+          "dateien/components/DokumentAnsicht.jsx — 2 pour 2, 1810 -> 1810"
+        ],
+        "note": "les quatre ecrans sont references par ligne par les recettes scripts/v10/lauf4 : chaque hunk est @@ -N +N @@ et chaque import est replie sur une ligne existante, jamais insere."
+      },
+      "vert": {
+        "banc": "6 / 6",
+        "voisins": "datencenter 33/365, verwaltung 79/1004, lohn 161/1751, dateien 32/395 — soit 305 fichiers / 3515 clauses",
+        "i18n": "coverage + doublons 15/15",
+        "eslint": "propre sur les 6 fichiers touches",
+        "gate_sweep": "673 / 4206 / 0 / 3197 / 69 — identique a toute la campagne"
+      },
+      "bruit_rendu": "k3-datencenter-messung.json reecrit par le passage des bancs : hors perimetre, RENDU tel qu il etait.",
+      "aucun_droit_touche": true,
+      "fix": "fix/X16-LANG-HAUSWORT.md",
+      "evidence": "evidence/X16-LANG-HAUSWORT/fix/{rouge,vert}.txt"
     }
   ],
   "x05_missing_reason": {
@@ -277,7 +305,7 @@
     "jamais la suite complete : bancs cibles, --maxWorkers=1, un lancement a la fois",
     "commit et push apres chaque geste utile : le rouge a ete pousse AVANT que le correctif existe"
   ],
-  "prochaine_action_exacte": "Triage des six routages « vers O4 » ECRIT. Deux sont a moi : l.8 (les quatre champs d acteur peints brut, cause localisee) et l.10 (deux clefs a ajouter, pret du dictionnaire ecrit). Je prends l.8, ROUGE D ABORD : eprouver `werWort` par langue avec setActiveLang/ttFor (i18n.js:3414, :3356) — un mot de profil se traduit, un nom de personne non, le vide rend « — » — et MONTER au moins un ecran (MedizinischTab, dont j ai deja la recette de montage) pour que la preuve soit de bout en bout et non une lecture de source. Trois a router a O1, un ne se corrige pas par decision ecrite.",
+  "prochaine_action_exacte": "Les six routages « vers O4 » sont tries et les DEUX qui etaient a moi sont soldes : l.8 corrige, l.10 verifie deja clos et verrouille par une clause. Reste a FAIRE, et ce n est pas du code : router a O1 les trois ecarts de mise en page (l.17, l.20, l.22) apres avoir verifie qu aucun gabarit de mon JSX n y contribue — « recouvrir une regle n est pas la corriger ». l.49 ne se corrige pas par decision ecrite. Trois blancs restent ouverts : BLANC-O4-X05-03, BLANC-O4-X05-05, et la rectification de l entree §0 bis du 22.10 sur BLANC-O4-X05-04 (reachability fausse, reprise de mon propre inventaire errone).",
   "blancs_fermes_par_ce_lot": [
     {
       "id": "BLANC-O4-X05-01",
@@ -347,15 +375,17 @@
         "ligne": 8,
         "abw": "ABW-X16-LANG-01/04/07/10/13",
         "de": "O6",
-        "verdict": "OUVERT — A MOI, et la cause est LOCALISEE (le routeur ne l avait pas trouvee)",
-        "detail": "Libelles de profil peints sans passer par le traducteur. La maison a DEJA la bonne forme, dans le fichier meme : `werWort` (DatencenterView.jsx:889-894) ne traduit que ce qui EST un mot de la maison, et son commentaire (:880-886) explique le dilemme — un `tt` sur toute la valeur traduirait un fichier nomme « Rechnung » et une personne qui s appellerait comme un profil. Mais elle n est appelee QU UNE FOIS (:640). BALAYAGE DE MES SIX MODULES : quatre champs d acteur peints BRUT — datencenter/components/DatencenterView.jsx:778 (colonne « Wer » du LOESCH-PROTOKOLL), verwaltung/components/VerwaltungBereich.jsx:2677 (« Zugriff durch » du journal medizinisch, dont l acteur par defaut est le mot de maison « Verwaltung », repository.js:1737), lohn/components/BueroTab.jsx:675 (« Erfasst von ») et dateien/components/DokumentAnsicht.jsx:1755. Les trois libelles mesures sont bien AU dictionnaire (Lohnbuchhaltung 5/5, Einsatzleitung 5/5, LN-Management 2 en i18n.js et 5 en auto) : la cause est donc bien l appel manquant, pas la table — exactement ce que le routeur disait."
+        "verdict": "CORRIGE — voir le sha du commit de ce lot",
+        "detail": "Libelles de profil peints sans passer par le traducteur. La maison a DEJA la bonne forme, dans le fichier meme : `werWort` (DatencenterView.jsx:889-894) ne traduit que ce qui EST un mot de la maison, et son commentaire (:880-886) explique le dilemme — un `tt` sur toute la valeur traduirait un fichier nomme « Rechnung » et une personne qui s appellerait comme un profil. Mais elle n est appelee QU UNE FOIS (:640). BALAYAGE DE MES SIX MODULES : quatre champs d acteur peints BRUT — datencenter/components/DatencenterView.jsx:778 (colonne « Wer » du LOESCH-PROTOKOLL), verwaltung/components/VerwaltungBereich.jsx:2677 (« Zugriff durch » du journal medizinisch, dont l acteur par defaut est le mot de maison « Verwaltung », repository.js:1737), lohn/components/BueroTab.jsx:675 (« Erfasst von ») et dateien/components/DokumentAnsicht.jsx:1755. Les trois libelles mesures sont bien AU dictionnaire (Lohnbuchhaltung 5/5, Einsatzleitung 5/5, LN-Management 2 en i18n.js et 5 en auto) : la cause est donc bien l appel manquant, pas la table — exactement ce que le routeur disait.",
+        "correctif": "La loi existait et n etait appelee QU UNE FOIS. Elle demenage dans src/modules/datencenter/hausWorte.js (neuf), SANS UN MOT DE CHANGE, et les quatre ecrans l appellent : DatencenterView.jsx:778, VerwaltungBereich.jsx:2677, BueroTab.jsx:675, DokumentAnsicht.jsx:1755. Je ne l ai pas RECOPIEE — deux copies de la meme loi en auraient fait une de trop : un profil ajoute demain doit se traduire partout ou nulle part (le defaut que j avais deja refuse de creer dans lohn, decisions n°392 et R05/A1). dokName reste dans DatencenterView : elle juge un nom que le CENTRE pose, ce qui est propre a cet ecran. AUCUNE CLEF ajoutee au dictionnaire : les mots y etaient, donc le pret du dictionnaire ne m a pas servi et je n ai touche ni i18n.js ni i18n.auto.js.",
+        "rouge": "N a PAS lu la source : eprouve par LANGUE (setActiveLang i18n.js:3414, ttFor :3356) et MONTE un ecran. La loi a ete posee dans son fichier partage AVANT le rouge, mot pour mot, pour que le rouge dise ce qui manquait vraiment : ① ② ③ passent (la loi est juste, elle couvre TOUS les profils de DROLE_LABEL dans les cinq langues et epargne un nom de personne comme un fichier nomme « Rechnung ») ; ④ ⑤ tombent (le journal DSGVO monte en francais peint « Verwaltung » a cru). Confirmation MESUREE du routage d O6."
       },
       {
         "ligne": 10,
         "abw": "ABW-X16-LANG-02/05/08/11/14",
         "de": "O6",
-        "verdict": "OUVERT — A MOI, et le pret du dictionnaire m y autorise PAR ECRIT",
-        "detail": "Deux libelles sans entree au dictionnaire, lignes citees : datencenter/logic.js:366 (« Anhang Anfrage ») et dokumentation/components/DokumentationBereich.jsx:268. PERIMETRES-SIM5.md, « Le pret du dictionnaire s elargit — 21.10 a 21 h 20 » : « O4 et O7 recoivent ses routages et peuvent AJOUTER leurs clefs a src/i18n.js (chacune les siennes, en fin de bloc, jamais une retouche des clefs d autrui) »."
+        "verdict": "DEJA CLOS — verifie par COMPORTEMENT, et desormais VERROUILLE par une clause",
+        "detail": "Le routage disait que ces deux libelles n avaient « aucune entree au dictionnaire ». CE N EST PLUS VRAI : ttFor rend les cinq langues pour les deux (« Anhang Anfrage » -> « Pièce jointe à la demande », « Tout ce qui a été fait durant cette période… », etc.). Verifie en APPELANT le traducteur, pas en comptant des lignes. Et pour le second (DokumentationBereich.jsx:268) il n y avait RIEN a corriger dans l ecran : `Sec`, local a ce fichier (:46-53), applique deja tt(sub) a son sous-titre — le libelle n etait pas peint a cru, seul le dictionnaire manquait. La clause ⑥ du banc existe pour qu un retrait au dictionnaire ne rouvre pas l ecart en silence."
       },
       {
         "ligne": 17,
@@ -387,10 +417,10 @@
       }
     ],
     "resume": {
-      "ouvert_a_moi": 2,
+      "corrige_par_ce_lot": 1,
+      "deja_clos_verifie": 1,
       "a_router_a_O1": 3,
-      "ne_se_corrige_pas_par_decision_ecrite": 1,
-      "corrige_deja": 0
+      "ne_se_corrige_pas_par_decision_ecrite": 1
     }
   }
 }

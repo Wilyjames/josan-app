@@ -116,7 +116,7 @@ import { unterschriftFeld, feldSeitenIndex } from "../../../lib/dokument/origina
 // L5 · 01.10.2026 — le libellé du geste du mode client, écrit une fois.
 import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js";
 // L6 · 01.10.2026 — la phrase du geste pris sans réseau (concept LN digital §8).
-import { gesteMeldung } from "../../../lib/unterwegs-mappe.js";
+import { gesteMeldung } from "../../../lib/unterwegs-mappe.js"; import { werWort } from "../../datencenter/hausWorte.js";
 
 /** La pastille d'état. UN STATUT SE LIT DANS SA PASTILLE, jamais dans la
  *  couleur d'un bouton (charte 4B point 6, faux vert du pictogramme mesuré). */
@@ -1752,7 +1752,7 @@ export default function DokumentAnsicht({
                 <span className="dka-e-label">
                   {s.von ? tt(s.von) + " → " : ""}{tt(s.nach)}</span>
                 {s.am && <span className="dka-e-grund">{berlinDatum(s.am)}</span>}
-                {s.wer && <span className="dka-e-grund">{clean(s.wer)}</span>}
+                {s.wer && <span className="dka-e-grund">{werWort(s.wer)}</span>}
                 {s.grund && <span className="dka-e-grund">{tt(s.grund)}</span>}
               </li>
             ))}
