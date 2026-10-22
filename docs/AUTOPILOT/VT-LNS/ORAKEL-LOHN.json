@@ -62,7 +62,8 @@
       "korrektur": "Le taux EXPLICITE `l[\"400 ATWS B\"] = 0` quitte les Stammdaten par `stammdatenSchreiben` (n°370) ; `rateFor` retombe sur Grundlohn 15,20 + Funktionszusatz 1,60 = 16,80 €/h.",
       "brutto_vor": 3003.8, "_brutto_vor": "hors correction : 2.877,80 € — voir `brutto_vor_roh`",
       "brutto_vor_roh": 2877.8, "brutto_nach": 3003.8, "wirkung_eur": 126.0,
-      "oktober_vor": 2908.6, "oktober_nach": 3286.6, "oktober_wirkung_eur": 378.0,
+      "_oktober": "MIS À JOUR le 22.10.2026, ordre de Wilfrid (plancher 8 h, Lohnart 1006, Stichtag 22.10) : les jours d'octobre sous 8 h portent +198,10 des deux côtés de la clarification — la wirkung de la clarification, elle, ne bouge pas.",
+      "oktober_vor": 3106.7, "oktober_nach": 3484.7, "oktober_wirkung_eur": 378.0,
       "ohneSatz_vor": 1, "ohneSatz_nach": 0,
       "satz_vor": 0, "satz_nach": 16.8
     }
@@ -138,7 +139,8 @@
     "NW01": { "brutto": 3817.2, "abzuege": 325.0, "auszahlung": 3492.2, "positionen": 2 },
     "NW02": { "brutto": 3428.45, "abzuege": 200.0, "auszahlung": 3228.45, "positionen": 1 },
     "NW03": { "brutto": 2877.8, "abzuege": 40.0, "auszahlung": 2837.8, "positionen": 1 },
-    "oktober_ohne_abzug": { "NW01": 4262.8, "NW02": 3367.55, "NW03": 2908.6 }
+    "_oktober_ohne_abzug": "MIS À JOUR le 22.10.2026, ordre de Wilfrid : octobre porte le plancher de 8 h depuis le Stichtag (NW02 +125,10, NW03 +198,10 ; NW01 sans jour court).",
+    "oktober_ohne_abzug": { "NW01": 4262.8, "NW02": 3492.65, "NW03": 3106.7 }
   },
 
   "_befunde": "Les identifiants portent le préfixe du territoire (« L » comme Lohn) : les blocs voisins écrivent dans le MÊME docs/AUTOPILOT/VT-LNS/BEFUNDE.jsonl, et une numérotation continue se serait heurtée à celle de la Statistik (LNS-007…010) et du Nachweis (LNS-N01, LNS-N02).",
