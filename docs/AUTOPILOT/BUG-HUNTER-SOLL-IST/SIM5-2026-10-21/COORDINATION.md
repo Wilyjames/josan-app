@@ -1128,3 +1128,19 @@ remplace `index-DDW1eYaE.js`.
   mois clos avec le mot du Wochenplan ; le cablage de l'hote (deux montages
   d'`App.jsx`) est route a O1. **Volet LagerAbgleich : PAS UN ECART**, la
   garde y est deja (l.60-72, clause 555).
+
+## ✅ 22.10, 15 h 50 — ANNONCE APRES : LES DEUX MONDES SERVENT LE LOT CPU
+
+Pose production FAITE (EXIT=0, approbation de Wilfrid dans la fenetre de
+coordination). **Les deux mondes servent `index-BOLsSWdi.js` et leurs octets
+sont IDENTIQUES** (empreinte md5 f4ad74b1d237b577b139f97e1c72bdbd des deux
+cotes — deux mondes peuvent servir le meme nom sans servir le meme code,
+c'est l'empreinte qui tranche). Sha pose : 15945679a (code = cb164e08d,
+l'ordre de 11 h 25 au mot). `origin/bugs947/integration` est AVANCE a
+15945679a : c'est de nouveau la tete reelle ET servie ; le coordinateur la
+fond dans sim5/integration. RESTE UN GESTE de l'ordre : la migration
+20261022000500 (app_state sort de la publication, l'economie de 51,8 % du
+temps reel de production) — refusee par le garde de permissions de la
+fenetre ([Modify Shared Resources]), a la main de Wilfrid, script pret.
+Le lot 130000 (plan_woche rapide) attend lui aussi cette main, staging
+d'abord.
