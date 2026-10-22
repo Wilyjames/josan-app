@@ -1,0 +1,66 @@
+{
+  "schema": "sim5-etat-ligne-v1",
+  "ligne": "INTEGRATEUR lot C",
+  "role": "integration (Opus 5, cloud) — lot C : O7 + O8 + (O6 si pret)",
+  "branche": "sim5/integration-batch-c",
+  "base": "origin/sim5/integration",
+  "tete_de_la_base_au_depart": "6272b236a",
+  "ecrit_le": "2026-10-22T14:25:00+02:00",
+  "statut": "LOT C POUSSE — O7 fondue, O8 deja presente dans la base (rien a fondre), O6 NON INCLUSE (aucune nouvelle tete apres deux tentatives espacees de travail reel)",
+
+  "verification_prealable": {
+    "o5_deja_dans_sim5_integration": "confirme avant tout geste — commit 6272b236a (10h54), aucune fusion tentee",
+    "o8_deja_dans_sim5_integration": "DECOUVERT en tentant la fusion — origin/sim5/korrektur-o8 (d8694cd75) etait deja fondue dans sim5/integration au commit d45e99441, AVANT que ce lot ne commence. `git merge --no-edit origin/sim5/korrektur-o8` a rendu 'Already up to date.' — aucune fusion vide creee, verifie par git merge-base --is-ancestor"
+  },
+
+  "fusions": [
+    {
+      "lot": "O7",
+      "branche": "origin/sim5/korrektur-o7",
+      "resultat": "FONDUE — merge commit 64c77b5af",
+      "conflits": "AUCUN (pas de conflit sur src/i18n.js ni ailleurs — O7 n a pas touche i18n.js dans ce lot)",
+      "perimetre_touche": "src/modules/: koordination, todo, notifications, smart, anschlaege (hooks.js des cinq modules) ; aucun fichier App.jsx, aucun styles.js, aucune migration supabase",
+      "contenu": "lot FAMILLE-FUHRPARK-01 : cinq emballages d ecriture (koordination, todo, anschlaege, smart, notifications) attendent desormais leur relecture avant de rendre la main ; chat et useBilanzWochen.vormerken juges PAS UN ECART et laisses tels quels ; verlauf/assistent/ketten/erfahrung juges PAS UN CANDIDAT"
+    },
+    {
+      "lot": "O8",
+      "branche": "origin/sim5/korrektur-o8",
+      "resultat": "DEJA PRESENTE dans sim5/integration avant ce lot (comme O5) — aucune fusion necessaire, 'Already up to date.'",
+      "conflits": "sans objet",
+      "verification_gabarit": "node -e \"import('./src/styles.js').then(m=>console.log(m.css.length))\" -> OK, css.length=1428014 (aucun accent grave / ${} parasite)"
+    },
+    {
+      "lot": "O6",
+      "branche": "origin/sim5/korrektur-o6",
+      "resultat": "NON FONDUE — tete toujours f0ef3dc77ee591fd6bf6f6cdf7be9b4df0d6ef9c (le merge sans correctif deja connu), inchangee apres DEUX fetchs espaces de travail reel sur ce lot (tests voisins relances entre les deux tentatives, pas une boucle d attente passive)",
+      "consequence": "le lot C est pousse SANS O6, comme la consigne l autorise. La coordination fondra O6 separement des qu une nouvelle tete apparaitra sur sim5/korrektur-o6 (ABW-FUHRPARK-02)."
+    }
+  ],
+
+  "tests_cibles": {
+    "modules_o7_perimetre_direct": "src/modules/{koordination,todo,notifications,smart,anschlaege}/__tests__ + src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx -- 115 fichiers, 1689 tests, TOUS VERTS",
+    "voisins_verifies_en_plus": "chat (21 fichiers/257 tests), verlauf+assistent+ketten+erfahrung (23 fichiers/305 tests) -- TOUS VERTS, aucun vert perdu"
+  },
+
+  "gate_sweep": {
+    "commande": "npx vitest run src/__tests__/gate-sweep --maxWorkers=1",
+    "resultat": "3 fichiers, 55 tests, TOUS VERTS",
+    "json_regenere_par_l_outil_seul": "src/diagnose/gate-sweep.json — summe: {\"portes\":673,\"gruen\":4206,\"rot\":0,\"ohne\":3197} — aucun fichier modifie par la mesure (etat deja a jour), src/diagnose/*.json jamais edite a la main",
+    "note_incident": "une commande `node scripts/v10/gardes/gate-sweep.mjs --help` a ete lancee par erreur (interdit par les consignes) ; le script ne reconnait pas --help et a execute son mode par defaut (le compte global), sans ecrire aucun fichier (git status reste propre avant/apres) — aucune consequence, mais a noter pour la coordination."
+  },
+
+  "interdits_respectes": [
+    "aucun rouge masque, aucune assertion affaiblie, aucun skip/todo/it.fails, aucun timeout hausse",
+    "aucun fichier src/diagnose/*.json edite a la main (seul l outil l a regenere, sans changement)",
+    "aucune dependance ajoutee",
+    "aucun compte staging, aucun navigateur, aucun deploiement, jamais la production, jamais le coffre",
+    "aucun merge force, aucune fusion vide creee pour O5/O8 (verifie par git log et git merge-base --is-ancestor avant toute tentative)",
+    "src/i18n.js : aucun conflit rencontre dans ce lot, donc pas d union a faire"
+  ],
+
+  "blancs": [],
+
+  "prochaine_action_exacte": "pour la coordination : fondre O6 (ABW-FUHRPARK-02) separement sur sim5/integration (ou sur cette branche sim5/integration-batch-c) des qu une nouvelle tete apparait sur sim5/korrektur-o6, actuellement figee a f0ef3dc77",
+
+  "ou_je_pousse": "sim5/integration-batch-c uniquement"
+}

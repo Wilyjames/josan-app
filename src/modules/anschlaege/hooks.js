@@ -97,7 +97,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
   });
 
   return useMemo(() => {
-    const refetch = () => { storeQ.refetch(); lesQ.refetch(); };
+    const refetch = () => Promise.all([storeQ.refetch(), lesQ.refetch()]).then(() => {}, (e) => console.warn("[anschlaege] Auffrischung", e));
     return {
       laedt: storeQ.isLoading,
       liste,
@@ -134,7 +134,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
             await notificationsRepository.sendeAlle(adressen.map((an) => anschlagNotif(an, cible)));
           }
         } catch (e) { console.warn("[anschlaege] Benachrichtigung", e); }
-        refetch();
+        await refetch();
         return r;
       },
       // 02.09.2026 — décision de Wilfrid, les 245 : le retrait d'un Aushang
@@ -154,13 +154,13 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
         await anschlaegeRepository.loeschen({ id, grund: grund || null,
           von: (L && L.name) || null, vonRolle: (L && L.drole) || null,
           schreibRechte: (L && L.schreibRechte) || null, clientRequestId });
-        refetch();
+        await refetch();
       },
       alsGelesen: async (id) => {
         const { mId: id2 } = ref.current;
         if (!id2) return;
         await anschlaegeRepository.alsGelesen({ id, leserId: id2 });
-        refetch();
+        await refetch();
       },
       // ------------------------------------------------------------
       //  04.09.2026 — R7 · LES TROIS GESTES QUI MANQUAIENT AU BRETT.
@@ -189,7 +189,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
             })));
           }
         } catch (e) { console.warn("[anschlaege] Änderungs-Benachrichtigung", e); }
-        refetch();
+        await refetch();
         return r;
       },
       //  ② RETIRER une signature posée par erreur (la sienne, ou celle qu'un
@@ -200,7 +200,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
           id, leserId: leserId || id2, grund,
           von: (L && L.name) || null, vonRolle: (L && L.drole) || null,
         });
-        refetch();
+        await refetch();
         return r;
       },
       //  ③ RAPPELER nommément ceux qui n'ont pas signé (S62). Ce n'est pas
