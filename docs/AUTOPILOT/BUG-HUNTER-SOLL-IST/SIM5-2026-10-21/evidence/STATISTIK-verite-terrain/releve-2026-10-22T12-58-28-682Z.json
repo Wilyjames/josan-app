@@ -1,0 +1,14 @@
+{
+  "maison": {
+    "haus": true,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/lage"
+  },
+  "lien_wochenplan_present": 1,
+  "semaine_affichee": null,
+  "carte_vt2609_b01_presente": 0,
+  "nombre_cartes_semaine": 26
+}

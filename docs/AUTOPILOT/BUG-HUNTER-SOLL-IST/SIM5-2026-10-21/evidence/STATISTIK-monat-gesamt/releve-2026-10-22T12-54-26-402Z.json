@@ -1,0 +1,15 @@
+{
+  "maison": {
+    "haus": true,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/"
+  },
+  "mois_affiche_defaut": "Oktober 2026",
+  "kpis_octobre": "0\nEINSÄTZE\n0:00\nNETTO-STUNDEN\n0,00 €\nLOHNSUMME (BRUTTO, GESCHÄTZT)\n0\nAKTIVE MITARBEITER\n0\nERFOLGREICH\n0\nKRITISCH\n0\nAUTO-EINSÄTZE\n0\nDOPPEL (GEMELDET)",
+  "bouton_precedent_actif": true,
+  "kpis_gesamt": "0\nEINSÄTZE\n0:00\nNETTO-STUNDEN\n0,00 €\nLOHNSUMME (BRUTTO, GESCHÄTZT)\n0\nAKTIVE MITARBEITER\n0\nERFOLGREICH\n0\nKRITISCH\n0\nAUTO-EINSÄTZE\n0\nDOPPEL (GEMELDET)",
+  "top_baustellen_gesamt": "BST\nTOP BAUSTELLEN\nKeine Daten."
+}

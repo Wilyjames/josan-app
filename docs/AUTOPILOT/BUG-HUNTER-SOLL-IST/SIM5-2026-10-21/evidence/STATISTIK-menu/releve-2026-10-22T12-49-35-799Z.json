@@ -1,0 +1,232 @@
+{
+  "maison": {
+    "haus": true,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/lage"
+  },
+  "liens_nav": [
+    {
+      "texte": "✕",
+      "href": null
+    },
+    {
+      "texte": "🎓Tutorial",
+      "href": null
+    },
+    {
+      "texte": "SMART›",
+      "href": null
+    },
+    {
+      "texte": "▾",
+      "href": null
+    },
+    {
+      "texte": "Lage",
+      "href": null
+    },
+    {
+      "texte": "Josan-Assistent",
+      "href": null
+    },
+    {
+      "texte": "STEUERUNG›",
+      "href": null
+    },
+    {
+      "texte": "▾",
+      "href": null
+    },
+    {
+      "texte": "Monat & Statistik",
+      "href": null
+    },
+    {
+      "texte": "Kosten & Erlöse",
+      "href": null
+    },
+    {
+      "texte": "STATISTIK›",
+      "href": null
+    },
+    {
+      "texte": "▾",
+      "href": null
+    },
+    {
+      "texte": "Rentabilität je Baustelle",
+      "href": null
+    },
+    {
+      "texte": "Kosten-Zuordnung",
+      "href": null
+    },
+    {
+      "texte": "Kostenmodell",
+      "href": null
+    },
+    {
+      "texte": "Wirtschaft",
+      "href": null
+    },
+    {
+      "texte": "PLANUNG›",
+      "href": null
+    },
+    {
+      "texte": "▾",
+      "href": null
+    },
+    {
+      "texte": "Wochenplan",
+      "href": null
+    },
+    {
+      "texte": "Wochen-Übersicht",
+      "href": null
+    },
+    {
+      "texte": "Wochenbilanz",
+      "href": null
+    },
+    {
+      "texte": "Baustellen-Postfach",
+      "href": null
+    },
+    {
+      "texte": "Datencenter",
+      "href": null
+    },
+    {
+      "texte": "KOMMUNIKATION›",
+      "href": null
+    },
+    {
+      "texte": "▾",
+      "href": null
+    },
+    {
+      "texte": "Mitteilungen",
+      "href": null
+    },
+    {
+      "texte": "MEINE AUFGABEN›",
+      "href": null
+    },
+    {
+      "texte": "▾",
+      "href": null
+    },
+    {
+      "texte": "Meine Aufgaben",
+      "href": null
+    },
+    {
+      "texte": "PROJEKTMANAGEMENT›",
+      "href": null
+    },
+    {
+      "texte": "▾",
+      "href": null
+    },
+    {
+      "texte": "Projekte & Nachträge",
+      "href": null
+    },
+    {
+      "texte": "QUALITÄT›",
+      "href": null
+    },
+    {
+      "texte": "▾",
+      "href": null
+    },
+    {
+      "texte": "Abweichungen & Maßnahmen",
+      "href": null
+    },
+    {
+      "texte": "PROTOKOLL›",
+      "href": null
+    },
+    {
+      "texte": "▾",
+      "href": null
+    },
+    {
+      "texte": "Dokumentation",
+      "href": null
+    },
+    {
+      "texte": "TEAM›",
+      "href": null
+    },
+    {
+      "texte": "▾",
+      "href": null
+    },
+    {
+      "texte": "Mein Konto",
+      "href": null
+    },
+    {
+      "texte": "Showroom",
+      "href": null
+    },
+    {
+      "texte": "☑Nach Nutzung ordnen",
+      "href": null
+    },
+    {
+      "texte": "🌙",
+      "href": null
+    },
+    {
+      "texte": "🔑",
+      "href": null
+    },
+    {
+      "texte": "Standard▾",
+      "href": null
+    },
+    {
+      "texte": "Abmelden",
+      "href": null
+    },
+    {
+      "texte": "‹SMART",
+      "href": null
+    },
+    {
+      "texte": "SMART",
+      "href": null
+    },
+    {
+      "texte": "☆",
+      "href": null
+    },
+    {
+      "texte": "🔗Link kopieren",
+      "href": null
+    },
+    {
+      "texte": "Lage",
+      "href": null
+    },
+    {
+      "texte": "Josan-Assistent",
+      "href": null
+    },
+    {
+      "texte": "Monat & Statistik",
+      "href": null
+    },
+    {
+      "texte": "☰Mehr",
+      "href": null
+    }
+  ]
+}

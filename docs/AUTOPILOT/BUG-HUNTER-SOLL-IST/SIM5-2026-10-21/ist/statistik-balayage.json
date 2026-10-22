@@ -1,0 +1,69 @@
+{
+  "schema": "sim5-statistik-balayage-v1",
+  "run_id": "SIM5-2026-10-21",
+  "ligne": "TRAIN-LN",
+  "compte": "p-rolle-statistiker",
+  "mesure_le": "2026-10-22T14:50:00+02:00",
+  "build_servi": "index-DDW1eYaE.js",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "ordre": "Wilfrid, 22.10 14h45 (CONSIGNES-SIM5.md §0bis) : « Statistik au maximum » sous le profil statistiker — chaque ecran accessible ouvert, chaque chiffre affiche confronte a ce que le monde du jeu porte reellement.",
+  "menu_releve": [
+    "SMART : Lage, Josan-Assistent",
+    "STEUERUNG : Monat & Statistik, Kosten & Erlöse",
+    "STATISTIK : Rentabilität je Baustelle, Kosten-Zuordnung, Kostenmodell, Wirtschaft",
+    "PLANUNG, KOMMUNIKATION, MEINE AUFGABEN, PROJEKTMANAGEMENT, QUALITÄT, PROTOKOLL, TEAM — visibles mais hors perimetre Statistik, balayes separement (voir balayage-general.json)"
+  ],
+  "ecrans": {
+    "Lage": {
+      "statut": "VIDE PAR CONSTRUCTION, PAS UN BLANC",
+      "constat": "Kompass/7 dimensions toutes a « nicht gemessen »/0 : koherent avec un profil qui n'a encore rien lu (Dossiers « noch nicht gelesen », Warteschlange « nichts offen »). Pas un ecart : c'est l'etat initial honnete du tableau de bord, pas une absence de donnee cachee.",
+      "evidence": ["evidence/STATISTIK-balayage/01-lage.png"]
+    },
+    "Monat & Statistik": {
+      "statut": "ECART CONFIRME",
+      "ecart_id": "ABW-STATISTIK-MONAT-01",
+      "constat": "0 EINSÄTZE, 0:00 NETTO-STUNDEN, 0 AKTIVE MITARBEITER pour Oktober 2026 (mois par defaut) ET en mode « Gesamt » (toutes les semaines chargees, aucun filtre de mois) : les deux modes rendent exactement zero. Confronte a la VERITE TERRAIN : le Wochenplan (/plan) de la semaine KW43 (19-25.10.26), lu sous le MEME compte juste apres, montre VT2609-B01 Frankfurt avec CINQ Schichten nommees (Camille Ferrin, Jonas Weber, Olivier Grant, Lukas Brandt, et une cinquieme), plus VT2609-B02..B07 egalement peuples (26 cartes au total sur cette seule semaine) -- coherent avec les totaux deja vus sous /projekte (VT2609-B01 : 39 Schichten x 340,6 h). `MonatView` (src/legacy/App.jsx:12549) et `/plan` lisent pourtant la MEME source (`allEinsaetze(data)` -> `weekEinsaetze(w)` sur `data.weeks`, src/lib/woche.js:948/787) : le mode Gesamt n'applique AUCUN filtre de date (`list=mode===\"quartal\"?all:...`), donc son zero ne peut pas s'expliquer par un probleme de mois -- la liste `all` elle-meme est vide au moment du calcul pour cet ecran, alors que `/plan` montre des Schichten nommees bien reelles au meme instant, sous le meme compte.",
+      "hypotheses_non_tranchees": [
+        "Une course de chargement : `data.weeks` n'est peut-etre pas encore charge au moment du premier rendu de MonatView (React Query), et rien ne redeclenche le calcul une fois charge.",
+        "Un filtre cache sur `e.wirk.zaehlt` qui exclurait ces Schichten pour une raison non identifiee ici (statut particulier) -- a verifier en lisant le `status` reel de ces lignes.",
+        "Une difference de peuplement entre la route /plan et la route /monat (deux composants, deux hooks de donnees) qui ne partagent pas reellement le meme `data` au meme instant."
+      ],
+      "repro": "1) Se connecter p-rolle-statistiker. 2) Menu STEUERUNG > Monat & Statistik : le mois par defaut est Oktober 2026, tous les KPI a 0. 3) Cliquer 'Gesamt' : toujours tous les KPI a 0, 'Keine Daten' pour Funktionen et Top Baustellen. 4) Menu PLANUNG > Wochenplan, semaine KW43 (19-25.10.26) affichee par defaut : VT2609-B01 Frankfurt et six autres chantiers portent des Schichten nommees reelles, visibles a l'ecran.",
+      "evidence": ["evidence/STATISTIK-balayage/02-monat-statistik.png", "evidence/STATISTIK-monat-gesamt/octobre.png", "evidence/STATISTIK-monat-gesamt/gesamt.png", "evidence/STATISTIK-verite-terrain/wochenplan-semaine-courante.png", "evidence/STATISTIK-monat-gesamt/releve-2026-10-22T12-54-26-402Z.json", "evidence/STATISTIK-verite-terrain/releve-2026-10-22T12-58-28-682Z.json"],
+      "impact": "La statistique mensuelle (Einsätze, heures nettes, masse salariale estimee, Mitarbeiter actifs) est FAUSSE (zero) pour tout le mois en cours malgre une activite reelle et substantielle -- rend ce tableau de bord inutilisable pour le pilotage que le profil Statistiker est cense faire.",
+      "bloquant": false,
+      "contre_verification": "NON FAITE (regle §8 : seul mesureur de cette passe sur ce point) -- a confirmer par une session distincte avant correction."
+    },
+    "Kosten & Erlöse": {
+      "statut": "ECART PROBABLE, MEME FAMILLE",
+      "ecart_id": "ABW-STATISTIK-KOSTEN-ERLOESE-01",
+      "constat": "« 0 BAUSTELLEN IN DER PERIODE », « 0 MIT ERLÖS », « 0,00 € ERLÖS DER PERIODE » pour la periode par defaut (Oktober), ALORS QUE le bandeau juste en dessous affiche lui-meme « 🚫 BEZAHLT, ABER KEINER BAUSTELLE ZUGEORDNET (8) » -- huit paiements REELS existent et sont lus (ils sont juste mal rattaches), ce qui contredit « 0 Baustellen in der Periode ». Meme famille que Monat & Statistik : un volet qui depend du Wochenplan/des Einsatze rend zero, un volet qui depend des enregistrements de paiement/cout independants (Kostenmodell) en voit huit. Non reproduit avec autant de details que Monat & Statistik faute de temps dans cette passe -- signale comme candidat de la meme cause, pas affirme avec la meme certitude.",
+      "evidence": ["evidence/STATISTIK-balayage/03-kosten-erloese.png"],
+      "contre_verification": "NON FAITE -- candidat, a reproduire plus precisement (changer de periode/mois, lire le code de la source des baustellen de ce volet) avant de l'affirmer au meme niveau que ABW-STATISTIK-MONAT-01."
+    },
+    "Rentabilität je Baustelle": {
+      "statut": "PAS UN BLANC -- FAUSSE ALERTE DE MA PROPRE MESURE, CORRIGEE",
+      "constat": "Le premier balayage (attente fixe 2500 ms) a capture l'ecran EN PLEIN CHARGEMENT (squelette shimmer `.skel-karte[aria-busy=true]`), lu a tort comme vide. Relu avec une attente patiente (jusqu'a disparition des squelettes, 30 s max) : l'ecran est RICHEMENT PEUPLE, 15 WIRTSCHAFTS-ALARME reels (paiements en double suspectes, ex. 'frei/kraftstoff 250,00 € deux fois le meme mois sur VT2609-B06 Nürnberg'). Piege de mesure note pour les autres lignes : cet ecran demande une attente de squelette, pas un delai fixe.",
+      "evidence": ["evidence/STATISTIK-balayage/04-rentabilitaet.png (squelette, a ignorer)", "evidence/STATISTIK-rentabilitaet-kostenzuordnung/rentabilitaet.png (peuple)"]
+    },
+    "Kosten-Zuordnung": {
+      "statut": "PAS UN BLANC -- MEME FAUSSE ALERTE, CORRIGEE",
+      "constat": "Meme piege que Rentabilität je Baustelle (squelette capture trop tot). Relu : KOSTEN-INVENTAR (11 categories) totalisant 48358,22 € sur 2026, chaque categorie avec sa regle de repartition (Pauschal/Direkt) et son montant -- coherent et riche. Pas d'ecart trouve sur ce volet dans cette passe.",
+      "evidence": ["evidence/STATISTIK-rentabilitaet-kostenzuordnung/kosten-zuordnung.png"]
+    },
+    "Kostenmodell": {
+      "statut": "PEUPLE, RIEN TROUVE",
+      "constat": "16 lignes de couts propres (« EIGENE KOSTEN ») deja saisies (Fremdleistung Technik B04 2400€, Steuern/Umlage 200€, etc.), chacune rattachee a une Baustelle VT2609-B0x reelle ou a une regle Pauschal. Formulaire de saisie fonctionnel (categorie, montant, date, Baustelle, verteilung, rythme). Rien d'anormal observe cette passe.",
+      "evidence": ["evidence/STATISTIK-balayage/06-kostenmodell.png"]
+    },
+    "Wirtschaft": {
+      "statut": "PEUPLE, UN CANDIDAT DE DOUBLON DEJA NOMME PAR L'APP ELLE-MEME",
+      "constat": "Baustelle VT2609-B06 Nürnberg selectionnee par defaut, 58 % 'Datenbild unzureichend', Defizit vermutet -11599,21 €, avec sa propre explication : '1 Rechnung ausstehend', 'Kein belastbarer Vergleich: Nenner unbekannt', et une cause deja identifiee par l'app elle-meme ('frei/kraftstoff 250,00 € deux fois le meme mois -- doublon ?'). C'est l'app qui nomme honnêtement ses propres lacunes de donnees (texte 'nicht gemessen', 'nicht berechenbar') plutot que d'inventer un chiffre -- comportement voulu, pas un ecart.",
+      "evidence": ["evidence/STATISTIK-balayage/07-wirtschaft.png"]
+    }
+  },
+  "ecarts_poses": ["ABW-STATISTIK-MONAT-01"],
+  "blancs_nommes": [],
+  "candidats_non_affirmes": ["ABW-STATISTIK-KOSTEN-ERLOESE-01 (meme famille, non reproduit avec la meme rigueur)"],
+  "prochaine_action_exacte": "1) Router ABW-STATISTIK-MONAT-01 vers O5 (perimetre src/modules/statistik, PERIMETRES-SIM5.md) via ROUTAGE.jsonl. 2) Contre-verification par une ligne distincte avant qu'un correctif ne soit tente (regle §8). 3) Reproduire ABW-STATISTIK-KOSTEN-ERLOESE-01 avec la meme rigueur (changer de mois, lire le code de la source 'Baustellen in der Periode') pour le faire passer de candidat a confirme ou l'ecarter. 4) Rejouer les deux fois que D-G (Baustellen posees par S1-planung) et du personnel (S028) existeront, pour voir si le symptome persiste avec des donnees de la campagne elle-meme (pas seulement la fixture VT2609)."
+}
