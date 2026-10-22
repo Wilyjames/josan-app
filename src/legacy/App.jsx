@@ -247,7 +247,7 @@ import NavFaden from "../modules/navigation/NavFaden.jsx";
 // Clause 407, lot N5 : le jeu court de raccourcis et sa feuille.
 import { tasteDeuten } from "../lib/navigation/tasten.js";
 import Tastenblatt from "../modules/navigation/Tastenblatt.jsx";
-import { merkLesen, merkSchreiben, zuletztMerken, favoritUmschalten, favoritHoch, istFavorit } from "../lib/navigation/merkliste.js";
+import { merkLesen, merkSchreiben, zuletztMerken, favoritUmschalten, favoritHoch, istFavorit } from "../lib/navigation/merkliste.js";import { merkSpeicher } from "../lib/geraete-konto.js";
 import { phaseCOeffnen, phaseCSchliessen, phaseCStand } from "../lib/phasec.js";
 import DossierSchirm from "../modules/smart/components/DossierSchirm.jsx";
 import { DIMENSIONEN } from "../lib/smart/dimensionen.js";
@@ -5020,11 +5020,11 @@ function Dispo(props){
   //  quand l'adresse est ARRIVÉE (pas pendant une relecture) ; ouvrir un
   //  récent ou un favori relit son adresse, donc passe par `go`.
   // ============================================================
-  const[merk,setMerk]=useState(()=>merkLesen());
-  const merkSetzen=(n)=>{setMerk(n);merkSchreiben(n);};
+  const[merk,setMerk]=useState(()=>merkLesen(merkSpeicher()));
+  const merkSetzen=(n)=>{setMerk(n);merkSchreiben(n,merkSpeicher());};
   const ortTitel=navFaden.filter(t=>t.art!=="gruppe").map(t=>t.art==="schirm"?tt(t.text):t.text).join(" · ");
   const zuletztNotieren=(pfad,titel)=>{if(!pfad||pfad==="/"||!titel)return;
-    setMerk(m=>{const n=zuletztMerken(m,pfad,titel);merkSchreiben(n);return n;});};
+    setMerk(m=>{const n=zuletztMerken(m,pfad,titel);merkSchreiben(n,merkSpeicher());return n;});};
   useEffect(()=>{if(!ortZiel.current)zuletztNotieren(ortPfad,ortTitel);},[ortPfad]);
   const ortOeffnen=(pfad)=>{const a=adresseLesen(pfad);if(!a){props.toast&&props.toast(tt("Nicht mehr vorhanden"),"warn");return;}
     ortAnwenden(a);};
