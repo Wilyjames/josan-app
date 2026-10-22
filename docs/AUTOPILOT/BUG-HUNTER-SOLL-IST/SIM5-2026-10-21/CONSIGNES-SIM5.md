@@ -269,6 +269,54 @@ origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
 
 ## 0 bis. Les décisions de Wilfrid, déjà tranchées
 
+**22.10 au matin — Wilfrid : « decide tt selon tn vorschlag », « va y jusqu'à
+la fin », « s'il y a des écrans manquants tu corriges et construis »,
+« maximise les agents Sonnet 5 pour mesure et Opus 5 pour correction ».**
+La coordination tranche donc selon sa recommandation — sauf production, droit
+et déploiement, qui restent au mot de Wilfrid. Tranché ce matin :
+
+1. **Le monde se bâtit en trois lignes, plus en une.** Les dix comptes de S1
+   se partagent, chaque compte à une seule ligne : **S1-bureau** (verwaltung,
+   chefin, teamleiter — branche `sim5/kampagne`), **S1-planung**
+   (einsatzleiter, master — `sim5/kap-06-planung`), **S1-ma** (les cinq
+   `p-sim5-m0*` — `sim5/kap-ma`, qui joue aussi toute la file
+   `DEMANDES-MA.jsonl`).
+2. **Le chapitre 6 d'abord.** Les chantiers A/B/C n'existent pas, et cinq
+   trains l'ont prouvé à l'écran : c'est la clef de voûte. S1-planung le joue
+   en premier sous `p-rolle-einsatzleiter`, après UNE tentative à froid. Si
+   le compte refuse encore la connexion, **S027-S031 se jouent sous
+   `p-rolle-master` en acteur de substitution, écrit dans chaque instance**
+   (comme S007/S009 hier), et le refus d'einsatzleiter devient un écart
+   `bloquant`, porté à la correction. On ne laisse pas toute l'histoire
+   arrêtée derrière un compte.
+3. **Un écran ou une fonction manquants se construisent.** Une instance qui
+   échoue parce que l'écran, le bouton ou la fonction que le contrat décrit
+   n'existe pas n'est plus seulement classée NON-IMPLÉMENTATION : la ligne de
+   correction du périmètre la CONSTRUIT, au plus petit, dans le vocabulaire et
+   les composants de la maison, depuis le texte du contrat — rouge d'abord
+   comme pour tout correctif. Une règle d'argent ou de droit qu'aucun texte ne
+   tranche reste un SOLL_TO_DECIDE, que la coordination tranche désormais
+   selon sa recommandation et écrit ici.
+4. **Les mesures faites sur des substituts se rejouent.** Le train Material a
+   joué ses sorties sur trois Baustellen réelles faute de A/B/C : ses PASS
+   valent pour le mécanisme, pas pour l'histoire ; le chapitre 14 se rejoue
+   sur A/B/C dès qu'ils existent.
+5. **S2 a cassé deux PASS du chapitre 1** (S002-M01 et S002-M05, non portés
+   par leurs preuves) : S1-bureau corrige `kapitel-01.json` selon
+   `ist/gegenprobe-kapitel-01.json`. La contre-épreuve fait son travail.
+6. **`src/styles.js` passe à O8, « la feuille », pour le lot de ce matin**,
+   O1 gardant `App.jsx`, `AuthGate.jsx`, `schale`, `navigation` : deux
+   écrivains, deux fichiers. La règle du gabarit vaut pour O8 mot pour mot.
+7. **Le cloisonnement par compte de `josan:anzeige` et `josan:navigation`**
+   (décision (c) d'hier) vit dans `src/lib` : il est à O2.
+8. **Trois verdicts « pas un écart » d'O7 sont confirmés** : le fil de
+   discussion au téléphone est un maître-détail (le Soll dit atteignable, pas
+   visible) ; le défileur horizontal des filtres de tâches est une forme
+   voulue ; la coupure d'un titre saisi par un humain dans une liste est
+   acceptée quand le texte entier est atteignable (attribut `title` et
+   panneau de détail). Le sélecteur fermé `jw-wert` suit la même règle : il
+   peut couper une DONNÉE si la liste ouverte la montre entière.
+
 **21.10, 22 h 20 — Wilfrid délègue : « decide tt selon tn vorschlag ». Deux
 décisions tombent, selon les recommandations qui lui étaient posées :**
 

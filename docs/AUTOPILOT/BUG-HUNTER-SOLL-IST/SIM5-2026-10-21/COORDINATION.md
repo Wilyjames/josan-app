@@ -269,3 +269,33 @@ Une dépendance vers un chapitre pas encore joué est un blanc nommé
 `BLOCKED_ENV`, jamais un échec. La garde RAM vaut pour tous : sous 600 Mo
 libres, on attend, et un écran qui ne se pose pas sous charge est un fait
 machine.
+
+
+## 22.10, 05 h 30 — la reprise du matin, et ce que la nuit a appris
+
+**La nuit** : deux morts du processus et une limite de dépense de
+l'organisation (atteinte vers 0 h, remise à 1 h 40) ont coupé les agents en
+vol. Rien de poussé n'est perdu. La vague 1 des sept trains a rendu : **le
+seul verrou de la campagne est le chapitre 6** — les chantiers A/B/C
+n'existent pas, cinq trains l'ont prouvé à l'écran chacun de son côté. Le
+train Material a joué ses mécanismes sur des substituts (5 PASS). Le train LN
+a cru le secret absent alors que quatre autres trains se sont connectés sur
+la même machine : il repart en passant par la porte, sans regarder le secret
+lui-même.
+
+**Les fenêtres voisines, ce matin** : « Problème CPU Supabase » — migration
+20261021225500 (40001 → PT409) posée aux deux mondes le 21.10 à 21:22 UTC,
+un correctif local en cours sur `storage.js`, `App.jsx` (ligne pour ligne),
+`OfflineLeiste.jsx`, `kollisionsText.js`, `VerwaltungBereich.jsx` — carte des
+recouvrements échangée. « CPU prod : Realtime sur app_state » — deux
+migrations au STAGING à 21:42-21:44 UTC (`notifications` une policy,
+`app_state_signal`), aucun bundle, écritures d'app_state prouvées intactes ;
+sa suite vitest complète tourne jusque vers 6 h 10. **Aucune pose de
+production n'est décidée par la coordination** : les deux attendent le mot
+de Wilfrid, la coordination le lui remonte.
+
+**Ce matin, onze agents** : six Sonnet 5 de mesure (S1-bureau, S1-planung,
+S1-ma, LN, Fuhrpark, Lohn) et cinq Opus 5 de correction (O1, O8, O2, O4,
+O5). La vague 2 (Unterkunft, Fahrgemeinschaft, Kraftstoff, QM, Material sur
+A/B/C) part dès que `kapitel-06` est poussé. La garde RAM les espace : la
+machine, pas l'envie, fixe le vrai parallélisme.
