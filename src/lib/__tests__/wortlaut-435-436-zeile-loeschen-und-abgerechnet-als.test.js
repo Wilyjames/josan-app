@@ -80,7 +80,15 @@ describe("Wortlaut 436 · tout se fonde sur « abgerechnet als », sauf la Doppe
 
   it("③ bis la simulation lit la personne effective ; la Doppelschicht lit « gemeldet »", () => {
     expect(APP).toMatch(/lesen:\(bi,pi,tag\)=>\{const z=week\.blocks\[bi\]\?\.pers\[pi\]\?\.perDay\[tag\]\|\|\{\};return effektiveZelle\(z\)\.name\|\|"";\}/);
-    expect(APP).toMatch(/const dbl=pd\.gemeldet&&dayCount\[pd\.gemeldet\+"\|"\+d\]>1/);
-    expect(APP).toMatch(/doppelt:!!\(pd\.gemeldet&&dayCount\[pd\.gemeldet\+"\|"\+d\]>1\)/);
+    // 22.10, 19 h 05 — REFORMULEE PLUS ETROITE, par la decision §0 bis
+    // de la coordination (O1 : la clef de `dayCount` etait rangee
+    // `clean(...)` et relue BRUTE — n°321/n°393, la puce se taisait sur un
+    // nom a double espace). L'assertion exige EXACTEMENT la forme
+    // normalisee de la MEME colonne, et n'accepte aucune autre forme :
+    // `Gemeldet als` reste la colonne du Doppel (Wilfrid, 09.10).
+    expect(APP).toMatch(/const dbl=pd\.gemeldet&&dayCount\[namensSchluessel\(pd\.gemeldet\)\+"\|"\+d\]>1/);
+    expect(APP, "la concatenation brute n'est plus acceptee").not.toMatch(/dayCount\[pd\.gemeldet\+/);
+    expect(APP).toMatch(/doppelt:!!\(pd\.gemeldet&&dayCount\[namensSchluessel\(pd\.gemeldet\)\+"\|"\+d\]>1\)/);
+    expect(APP, "et le Doppel ne se lit jamais sur abgerechnet").not.toMatch(/dayCount\[[^\]]*abgerechnet/);
   });
 });

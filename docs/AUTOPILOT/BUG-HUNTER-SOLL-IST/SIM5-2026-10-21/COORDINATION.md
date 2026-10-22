@@ -1128,3 +1128,187 @@ remplace `index-DDW1eYaE.js`.
   mois clos avec le mot du Wochenplan ; le cablage de l'hote (deux montages
   d'`App.jsx`) est route a O1. **Volet LagerAbgleich : PAS UN ECART**, la
   garde y est deja (l.60-72, clause 555).
+
+## ⚠ 22.10, 18 h 05 — QUESTION À WILFRID — Doppelbelegung (O1, la coque)
+
+**La règle relayée par le coordinateur cloud (22.10 17 h 35, marquée « à
+confirmer ») est PLUS FAIBLE que la règle déjà en vigueur. Je me suis arrêté
+avant d'écrire une ligne, comme l'ordre imposé le demande.**
+
+Constat complet et mesuré : `fix/REGLE-DOPPELBELEGUNG.md`. Résumé pour la
+décision :
+
+**La règle n'est pas absente — elle existe DEUX fois, à deux mailles.**
+
+1. **La maille du JOUR** est **décidée** (05.09.2026, terrain S03) et vit dans
+   `schonEingeplantAmTag` (`src/modules/antraege/logic.js:670`). Son commentaire
+   exclut les horaires **expressément** : « elle ne juge que le JOUR, **jamais
+   les horaires** — deux Schichten qui ne se chevauchent pas restent un doublon
+   […] une règle d'horaires inventée ici contredirait la puce ». Deux portes la
+   consultent : le Tausch et l'assistant `planTuer`.
+2. **La maille de L'HEURE** existe aussi : `ruheVerstoesse(...).ueberschneidung`
+   (`src/lib/woche.js:1141`), posée par une correction BUGS-947 qui décrit
+   littéralement le cas (b) — « un double engagement est le cas le plus grave de
+   la famille : l'homme ne peut pas etre aux deux endroits ». **Et personne ne
+   lit ce drapeau** : `App.jsx:7849` ne garde que `gap` pour peindre la pastille
+   `⏱ x.x h`. Famille (ii), une valeur que personne ne lit.
+3. **La porte du plan à la main (`setP`, `App.jsx:9688`) ne consulte AUCUNE des
+   deux.** `grep schonEingeplantAmTag src/legacy/App.jsx` → zéro ; `SPERRE` porte
+   six codes et aucun `doppelt` ; `darfEingeplantWerden` ne voit jamais le reste
+   du plan et ne peut donc pas détecter un doublon — **ce n'est pas la porte de
+   cette règle**, contrairement à la prémisse du chantier.
+
+**LES TROIS QUESTIONS, et pourquoi elles ne sont pas des détails.**
+
+**Q1 — la maille : le JOUR ou l'HEURE ?** Aujourd'hui, pour le même homme, deux
+Schichten **06-14 et 14-22 le même jour** sont un **doublon** (refusé au Tausch
+et à l'assistant, compté par la puce ambre `Doppel: N×`). Avec « au même
+moment », elles **deviendraient permises**. Coder la règle telle qu'elle est
+relayée **desserrerait** une règle décidée et contredirait l'écran. S'y ajoute
+une raison de sûreté : `ruheVerstoesse` ne voit que les Schichten qui portent
+des horaires lisibles — **une règle d'heure seule ne garderait rien là où le plan
+n'a pas encore d'horaires**, c'est-à-dire pendant le geste de planification, qui
+pose d'abord des noms.
+
+**Q2 — « 2 personnes sur le même Schicht » : que faut-il bloquer ?** Un Kasten
+porte un **tableau** de lignes de personnes et **un seul** `uhrzeit` pour tout le
+Kasten-jour : plusieurs personnes sur la même Schicht au même horaire est le cas
+**NORMAL** — une **équipe sur un chantier**. Bloquer cela fermerait la
+planification. Le cas (a) veut-il dire **deux écritures sur la MÊME CASE**
+(écrasement du premier par le second) ? Si oui, c'est `zeile_belegt`, déjà
+nommé côté assistant (`planTuer.js:65`) et absent côté plan à la main.
+
+**Q3 — une Schicht où personne ne va.** `schonEingeplantAmTag` écarte
+`Storniert` / `Ausfall` (`niemandVorOrt`) : un homme n'est pas occupé par une
+Schicht annulée. Cela reste-t-il ainsi ?
+
+**CE QUE JE FAIS DÈS LA RÉPONSE** : rouge d'abord (le même homme deux fois, avec
+et sans chevauchement d'horaires → la seconde écriture refusée **avant**
+`updateWeek`, motif à l'écran), puis le correctif **par la porte existante**
+— `schonEingeplantAmTag` et/ou `ueberschneidung`, jamais une seconde liste —
+sur **toutes** les portes d'écriture du plan, avec les phrases déjà traduites
+dans les six langues.
+
+**UN DÉFAUT MESURÉ EN PASSANT, indépendant de la réponse** : l'écran et la porte
+ne lisent pas « qui occupe cette case » de la même façon. La puce ambre
+(`dayCount`, `App.jsx:7801`) ne compte que `gemeldet` ; `schonEingeplantAmTag`
+lit `abgerechnet || gemeldet`. Un homme porté `abgerechnet` sur une case et
+`gemeldet` sur une autre est donc un doublon **pour la porte** et **invisible
+pour la puce**. C'est dans mon périmètre (`App.jsx`) ; je le traiterai à part,
+rouge d'abord, sans le mêler à une règle non confirmée.
+
+**POURQUOI CETTE ENTRÉE EST SUR `sim5/korrektur-o1` ET PAS SUR `sim5/kampagne`.**
+Le coordinateur demandait de l'écrire sur `sim5/kampagne`. CONSIGNES §10 dit
+l'inverse, et ma consigne de branche aussi : « commite et pousse […] sur **ta
+branche à toi**, jamais sur celle d'une autre ». Elle est donc ici, au même
+chemin, sur ma branche — que le coordinateur intègre de toute façon. **À lui de
+la porter à la coordination principale.**
+
+> **N'ATTENDS PAS UN MESSAGE DE MOI.** J'ai tenté la réponse directe au
+> coordinateur cloud à 18 h 10 : refusée par le serveur
+> (`elevated_session_untrusted_device` — la session nommée exige la preuve d'un
+> appareil de confiance ; **rien n'a été envoyé ni changé**). C'est le même
+> refus qu'à 15 h 00 pour le sha du banc `bau7`. Le canal de messages est ouvert
+> **dans un seul sens** pour moi : je reçois, je ne peux pas répondre. Tout ce
+> que j'ai à dire passe donc par Git — cette entrée, `fix/REGLE-DOPPELBELEGUNG.md`
+> et `etat/O1.json`, sur `sim5/korrektur-o1`, sha `8e6dae4aa`.
+
+## ⚠ 22.10, 18 h 30 — O1 : mon §4 est RÉTRACTÉ, et ce qui en reste tient en deux oui
+
+Le coordinateur cloud m'a renvoyé à mon propre §4 (« la puce ne compte que
+`gemeldet` quand la porte lit `abgerechnet || gemeldet` »), jugé dans mon
+périmètre et indépendant de la règle non confirmée. **J'ai mesuré avant de
+coder. Mon §4 était faux comme écart.**
+
+`src/__tests__/abgerechnet-traegt-die-zahlen-09-10.test.js` s'ouvre sur les mots
+de **Wilfrid, 09.10.2026** : « c'est le nom **abgerechnet als** qui va
+tatsächlich au chantier, c'est lui qui est payé… **tout sauf la Doppelschicht**
+se calcule avec abgerechnet als, il n'y a pas d'alternative ». La Doppelschicht
+est l'**exception nommée**. `wortlaut-435-436-…` porte ce titre en toutes
+lettres, l'écran le rend visible (tous les autres chips sous *Abgerechnet*, le
+Doppel seul sous *Gemeldet*), et `bugs947/l03/L05-doppelte-schicht-kein-
+ueberlapp:185-198` avait **déjà** mesuré et documenté les deux cas — A doublon
+franc, B remplacement — en écrivant ce qu'il ne faisait **pas**, volontairement.
+**Trois regex de bancs** épinglent la concaténation. **Aucune ligne écrite.**
+
+C'est la **deuxième fois** dans ce lot qu'un candidat que j'avais *déduit* se
+révèle décidé (la première : la rétractation `LagerAbgleich`, geste F). La leçon
+est à moi : **un candidat déduit n'est pas un écart.** Rétractation nommée dans
+`ROUTAGE.jsonl` (`ABW-DOPPELBELEGUNG-PUCE`), détail dans
+`fix/REGLE-DOPPELBELEGUNG.md` §6.
+
+**CE QUI RESTE — deux écarts étroits que la décision du 09.10 ne couvre pas,
+parce qu'elle dit QUELLE COLONNE compte, pas comment on la lit.**
+
+**① La clef n'est normalisée que d'un côté — et la maison a fermé ce défaut
+EXACT deux fois ailleurs.** `weekEinsaetze` (`woche.js:792`) pose
+`gm = clean(pd.gemeldet)` ; `App.jsx:10131`, `10773` et `10854` la relisent avec
+`pd.gemeldet` **BRUT** ; seul `10183` la demande `clean`. Donc
+`"Adel  Mansour"` se range sous une clef et se relit sous une autre : **la puce
+se tait sur un doublon réel.** C'est le **n°321**, et le **n°393**
+(`format.js:106-113`) l'a fermé mot pour mot pour `arbzgMap` — « quatre lecteurs
+la redemandaient chacun avec sa propre concaténation […] mesuré à l'écran ».
+Dans la **même fonction** d'`App.jsx`, les trois cartes voisines (`monthH`
+l.7805, `weekH` l.7814, `ruheJeTag` l.7852) passent **toutes** par
+`namensSchluessel`. **`dayCount` est le cinquième lecteur, le seul resté brut.**
+
+> **CE QU'IL ME FAUT, et c'est tout** : un oui pour reformuler les trois regex
+> (`wortlaut-435-436:83`, `:84`, `abgerechnet-traegt-die-zahlen:49`) sur la
+> **PROPRIÉTÉ qu'elles énoncent** — « le Doppel se compte sur *gemeldet* » — au
+> lieu de la concaténation littérale. `namensSchluessel(pd.gemeldet)` garde la
+> décision de Wilfrid **intacte** (c'est toujours `gemeldet`, jamais
+> `abgerechnet`) et le correctif tient en trois remplacements 1:1. **Ces bancs
+> ne sont pas les miens** : je ne réécris pas l'assertion d'un autre lot pour
+> faire passer mon correctif — même précédent que ma réparation d'`agenten-bau7`
+> ce matin (code réparé, banc laissé, recommandation documentée et non
+> appliquée).
+
+**② La Schicht annulée compte comme une occupation** — le point que j'avais
+marqué « non mesuré » l'est désormais. `weekEinsaetze` n'applique **aucun**
+filtre `wirk` (il attache `wirk`/`status` et laisse trier le lecteur,
+`woche.js:1046`) et `dayCount` ne trie **rien** (seul filtre : `if(!e.gm)return`).
+Donc une Schicht `Storniert`/`Ausfallschicht` **compte** pour la puce, là où la
+porte l'écarte (`niemandVorOrt`) et là où la maison a tranché par écrit (n°185).
+Les voisines trient : `monthH` ne compte que `wirk.zaehlt`, `ruheVerstoesse` que
+`geplanteSchicht(e)`.
+
+> **À TRANCHER, PAS À DEVINER** : la puce dit « Am selben Tag mehrfach
+> **eingeplant** ». Un homme posé sur une Schicht annulée est-il encore
+> « eingeplant » ? La porte dit non ; le mot de la puce dit peut-être oui. **Deux
+> lots ont déjà légiféré sur la sémantique de cette puce** (Wortlaut 436, L05) :
+> je ne la change pas d'autorité.
+
+**Bilan de ce chantier côté O1 : trois questions, zéro ligne de code.** Et deux
+d'entre elles ne demandent qu'un oui.
+
+## ⚠ 22.10, 19 h 55 — O6 : LE ROUGE `i2-das-kabel` EST DÉJÀ DIAGNOSTIQUÉ ET CORRIGÉ. Ne le cherche pas.
+
+Le coordinateur cloud vient de te router ce rouge pour diagnostic, avec
+l'hypothèse « probable fenêtre de banc, comme A15 ». **L'hypothèse est fausse, et
+le travail est fait** — je le signale ici parce que mon canal de messages est à
+sens unique (je reçois, je ne peux pas répondre).
+
+* **Banc** : `src/__tests__/i2-das-kabel-in-app-jsx-e3-f1-w7.test.js`, clause
+  « LNView reçoit `nurLesen` : les SEPT écritures de Klassisch sont fermées ».
+* **Ce n'est PAS une fenêtre** : l'assertion est un `toMatch` sur un **littéral**
+  — `/const nurLesenStop=\(r\)=>\{if\(!nurLesen\)return false;toast\(tt\(lesegrund\(r\)\)/`.
+* **Cause, nommée par `git log -S` sur cette ligne** : **`340597edc`** — mon
+  geste B de X04 — où j'avais **inversé** la condition (`if(!nurLesen)return
+  false;` → `if(nurLesen){…}`) pour y glisser la garde du mois clos.
+* **Correction** : **`5114c36ab`**, sur `sim5/korrektur-o1`. `nurLesenStop`
+  retrouve sa forme d'origine ; la garde du mois devient sa propre porte
+  (`lnMonatStop`), demandée **avant** chacun des sept gestes. L'assertion n'a
+  pas été touchée : c'était le code, et c'était le mien.
+* **Pourquoi la coordination le voit encore rouge** : `6e07d3347` vit sur
+  `origin/sim5-koordinateur`, une branche qui porte mon geste B **sans** ma
+  réparation. **Le banc y redeviendra vert à l'intégration de
+  `sim5/korrektur-o1`** — il n'y a rien à corriger sur cette branche-là.
+* Sur ma branche : **22 verts**, et 182 fichiers de voisins rejoués sans un
+  rouge.
+
+**Un piège pour qui reprendrait ce chemin**, et il m'a coûté une passe : en
+déplaçant la garde j'ai d'abord cassé `S015-3` (BUGS-947 L01), qui épingle le
+littéral d'un **appel** de `nurLesenStop` **jusqu'à son indentation**. Deux bancs
+de deux lots tiennent donc le **corps** de cette porte **et** un de ses
+**appels** : le point de composition n'est pas libre. La garde se demande une
+ligne **plus haut**, et les deux littéraux sont rendus intacts.

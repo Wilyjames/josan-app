@@ -54,11 +54,14 @@ const SRC = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "
 const ohneKommentar = (s) =>
   s.replace(/^\s*\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
 
+/** `async function` compte : la chercher sans son préfixe rendait une chaîne
+ *  VIDE, donc un vert à vide — le piège même que ce banc est censé fermer.
+ *  Et un corps vide est désormais un ROUGE explicite, pas un silence. */
 function corps(nom) {
-  const debut = SRC.search(new RegExp(`^function ${nom}\\s*\\(`, "m"));
+  const debut = SRC.search(new RegExp(`^(?:async )?function ${nom}\\s*\\(`, "m"));
   if (debut < 0) return "";
   const reste = SRC.slice(debut + 1);
-  const suite = reste.search(/^(?:export |function |const [A-Za-z_$])/m);
+  const suite = reste.search(/^(?:export |(?:async )?function |const [A-Za-z_$])/m);
   return ohneKommentar(suite < 0 ? reste : reste.slice(0, suite));
 }
 
@@ -113,14 +116,24 @@ describe("SIM5 · X04/delB — une Baustelle n'emporte pas un mois clos", () => 
   // ---------------------------------------------------------- ③
   describe("③ le branchement : delB demande le mois de CHAQUE semaine touchée", () => {
     it("il interroge l'autorité unique de la maison", () => {
-      expect(DELB).toContain("ersterGesperrterMonat");
-      expect(DELB).toContain("abschlussRepository.istGeschlossen");
+      // 22.10, 18 h 50 — LA REGLE A DEMENAGE, ET POUR UNE RAISON MESUREE.
+      // Posée EN LIGNE, elle tenait 267 signes dans `delB` et poussait le
+      // toast « wird gelöscht » de 3238 à 3505 — hors de la fenêtre FIXE de
+      // 3500 que lit `agenten-axe-r08-a4-…`. Le fait gardé était intact ;
+      // c'était la MESURE du voisin que j'avais cassée. Le banc n'a pas été
+      // élargi : mon code est redevenu court. Aucune assertion n'est
+      // retirée — elles visent la maison de la règle au lieu de la boîte.
+      expect(corps("planMonatsStopp")).not.toBe("");
+      expect(corps("planMonatsStopp")).toContain("ersterGesperrterMonat");
+      expect(corps("planMonatsStopp")).toContain("abschlussRepository.istGeschlossen");
+      expect(DELB).toContain("await planMonatsStopp(data.weeks,plan.refs)");
     });
     it("sur les mois des semaines que son PLAN nomme, pas la seule affichée", () => {
-      expect(DELB).toMatch(/plan\.refs[\s\S]{0,200}wochenMonate\(/);
+      expect(corps("planMonatsStopp")).toMatch(/refs[\s\S]{0,200}wochenMonate\(/);
     });
     it("et le refus parle, en ERREUR, au MOT du Wochenplan", () => {
-      expect(DELB).toMatch(/toast\(monatsSperrSatz\([A-Za-z]+\),"err"\)/);
+      expect(DELB).toMatch(/toast\(zuMonat,"err"\)/);
+      expect(corps("planMonatsStopp")).toContain("monatsSperrSatz(");
       expect(corps("monatsSperrSatz")).toContain(`tt("${WOCHENPLAN_SATZ}")`);
       expect(DELB).not.toContain(WOCHENPLAN_SATZ);
     });
@@ -130,14 +143,14 @@ describe("SIM5 · X04/delB — une Baustelle n'emporte pas un mois clos", () => 
   describe("④ le mur se dit AVANT qu'on tape « LÖSCHEN »", () => {
     it("le refus vient après le plan et avant la question", () => {
       const plan = DELB.indexOf("baustellenLoeschplan(data.weeks");
-      const refus = DELB.indexOf("monatsSperrSatz(");
+      const refus = DELB.indexOf("planMonatsStopp(");
       const frage = DELB.indexOf("await frage(");
       expect(plan).toBeGreaterThan(-1);
       expect(refus).toBeGreaterThan(plan);
       expect(frage).toBeGreaterThan(refus);
     });
     it("et donc avant toute destruction", () => {
-      const refus = DELB.indexOf("monatsSperrSatz(");
+      const refus = DELB.indexOf("planMonatsStopp(");
       expect(DELB.indexOf("baustelleSidecarsLoeschen(")).toBeGreaterThan(refus);
       expect(DELB.indexOf("updateWeek(")).toBeGreaterThan(refus);
     });
@@ -154,6 +167,23 @@ describe("SIM5 · X04/delB — une Baustelle n'emporte pas un mois clos", () => 
     });
     it("TÉMOIN — la suppression elle-même est toujours là", () => {
       expect(DELB).toContain("nw.blocks=nw.blocks.filter((_,idx)=>!ids.has(idx))");
+    });
+  });
+
+  // ---------------------------------------------------------- ⑦
+  describe("⑦ et le banc VOISIN reste mesurable — la leçon, épinglée", () => {
+    it("« wird gelöscht » reste dans la fenêtre FIXE de 3500 signes d'`agenten-axe-r08-a4`", () => {
+      // Deux fois le même jour j'ai cassé la MESURE d'un voisin sans toucher
+      // son fait : `agenten-bau7` (fenêtre 2200) le matin, celui-ci (3500) le
+      // soir. Un banc dont le fenêtrage est trop court ne mesure plus la règle
+      // qu'il garde — il mesure la longueur de ce qu'on écrit à côté. Alors
+      // la marge est désormais GARDÉE ici, du côté de celui qui écrit.
+      const brut = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
+      const ancre = brut.indexOf("const delB=async(bi,{nurZeile=false}={})=>{");
+      expect(ancre).toBeGreaterThan(-1);
+      const ecart = brut.indexOf("wird gelöscht", ancre) - ancre;
+      expect(ecart).toBeGreaterThan(0);
+      expect(ecart, "une garde de plus dans delB repousserait le mot hors de la fenêtre").toBeLessThan(3500);
     });
   });
 });
