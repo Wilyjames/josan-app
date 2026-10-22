@@ -652,3 +652,87 @@ la même clé — ET une écriture ne doit pas attendre le journal pour partir. 
 - **Fuhrpark** : ABW-FUHRPARK-02 prouvé ; le reste attend S028.
 **Le verrou de la campagne est maintenant S028** (les équipes), puis la
 correction des champs perdus.
+
+**12 h 20 — LA CAUSE DU BLOCAGE SILENCIEUX EST PROUVÉE** (« Problème CPU »,
+essai à deux navigateurs, 10:13 UTC, reproduit puis lu au source) : un geste
+métier attend sa ligne de Verlauf À L'INTÉRIEUR de la chaîne de sa clé
+(`todoSpeichern` : `sSet` puis `await spure(...)` = `logEreignis` →
+`sSeriell('state:eventlog')`, puis `await melde(...)`). Journal lent (4 à 20 s
+au staging) → la chaîne métier attend → le geste SUIVANT n'atteint jamais son
+`sSet` ni `ausstand` : il n'existe que dans l'onglet, fermer l'onglet = saisie
+perdue. Très probablement la cause de S010/S013, et peut-être des champs
+perdus du Wochenplan. **O2 arrêté et relancé** sur cette cause (correctif au
+point commun, `src/lib` : la ligne de Verlauf part sans être attendue, bornée,
+dans une file durable ; un geste retenu entre dans `ausstand` avant
+d'attendre). Le staging a été saturé vers 10:10 UTC (auth 12,7 s, lectures
+16-20 s) — coïncide avec le démarrage simultané de plusieurs navigateurs de
+mesure ; mesuré revenu à 0,1 s à 10:18 UTC. **Règle** : plus de vague de
+navigateurs lancée d'un coup ; les lignes démarrent leurs navigateurs l'une
+après l'autre.
+
+
+## 22.10, 12 h 50 — la coordination passe a « Autopilot prompt reprise simulation [d7101b] », l'usage du compte precedent etant epuise
+
+Verification faite avant la prise : aucune session Claude listee sur le poste,
+dernier commit de l'ancienne coordination a 12 h 19, plus rien ne bouge sur
+`sim5-koord` ni sur les branches `sim5/*` depuis. **Les deux fenetres CPU ne
+sont plus la non plus** : le signal « suite finie » ne viendra jamais d'elles.
+La pose CPU revient donc a cette coordination.
+
+**Mots de Wilfrid a la reprise (12 h 41 - 12 h 48, cites)** : « je veux que tu
+continu ce travail la ou il a ete laisser » ; « tu dois finir ce travail le
+plus vite possible » ; « tu vas egalement lancer en cloud en plus de ce que tu
+fera en local des agent sonnet 5 et opus 5 pour la correction » ; « les gent
+de mesure local et cloud sonnet 5 le maxi possible » ; « rassure toi dabord,
+avant de lancer les agents cloud, qu ils ont tout le necessaire pour faire la
+mesure, si le ungebung est tres bien configurer ... tout les outil necessaire
+pour mesurer au browser et corriger ... tu lancera le maximum » ; « tu le fait
+a mon signa parceque je dois anpassen le bon modelle » ; « n oublie pas
+egalement de corriger le prbleme de cpu definitivement ».
+
+Ce que cela change : **l'interdit du cloud du 21.10 est leve par son propre
+mot** ; les agents cloud (mesure Sonnet 5, correction Opus 5) ne partent qu'a
+SON SIGNAL, apres verification que l'environnement cloud porte bien le
+navigateur, la porte du mot de passe et l'acces au staging. Le maximum de
+mesure Sonnet 5 part en local des maintenant, dans la regle de la RAM et un
+navigateur demarre apres l'autre.
+
+**Etat trouve a la prise** : RAM libre 840 Mo ; le staging sert toujours
+`index-DDW1eYaE.js` (f7c4044bd) : la pose CPU n'a PAS eu lieu ;
+`cb164e08d` (« CPU : la table de signaux dit sa classe ») existe dans le depot
+mais n'est sur AUCUNE branche distante — le travail de la fenetre CPU n'a pas
+ete pousse, il faut le retrouver dans son arbre local et le mettre a l'abri
+avant toute chose.
+
+**13 h 05, les relances de la nouvelle coordination.** (1) Le lot CPU de la
+fenetre morte est a l'abri sur trois refs distantes : `cpu/pose-cb164e08d`
+(le sha de pose orde par Wilfrid), `cpu/plan-woche-schreiben-schneller`
+(65738bc88 : s'y ajoute une migration NEUVE laissee non commise par la fenetre,
+`20261022130000_cpu_2210_plan_woche_schreiben_schneller.sql`, ecrite JAMAIS
+appliquee, qui repond exactement aux « statement timeout » du staging sur
+`plan_woche_schreiben` : lecture en une requete, plus de reecriture de
+l'inchange), et `cpu/nichts-wartet-auf-ok` (30ddb199d). `origin/bugs947/integration`
+n'a PAS bouge : la tete servie reste f7c4044bd. (2) La suite complete de
+production tourne sur cb164e08d (`--maxWorkers=1`), dans le worktree
+`lauf4-m6-deckung-rot-90ffa2` dont la jonction `node_modules` a ete reposee
+vers `josan-pose` (elle pointait vers un `node_modules` sans vitest ; premier
+essai EXIT=0 en 30 s, qui etait le code de `tr`, pas celui de la suite :
+le verdict se lira au JOURNAL de la suite, jamais a ce code). (3) Relances :
+O2 (journal hors de la chaine, wf_5e5b5bf2) et le trio O3 + S1-planung +
+S1-bureau (champs perdus + S028 + LO d'octobre, wf_16878e10). Modeles verifies
+aux meta.json : opus-5 pour O2 et O3, sonnet-5 pour les mesures. O1 (X04), O4,
+O6 (FUHRPARK-02) et l'integrateur attendent la fin de la suite, comme promis.
+(4) Cloud : a venir au signal de Wilfrid, UN agent d'essai d'abord
+(mesure + modification), compte prete `p-rolle-qm` (train QM bloque sur S028,
+rendu des l'essai fini).
+
+**13 h 10, une ligne s'est arretee a tort sur le mot « signal ».** O2 a lu dans
+ce journal « les agents cloud ne partent qu'a son signal » et s'est cru vise :
+il a rendu un inventaire d'Umgebung et n'a pas touche son lot. Clarification,
+valable pour TOUTES les lignes : **le signal de Wilfrid ne concerne QUE le
+depart des agents CLOUD. Les lignes locales travaillent sans attendre**, c'est
+le mot de Wilfrid lui-meme (« continue ce travail la ou il a ete laisser »,
+« finir le plus vite possible »). O2 relance avec cette clarification en tete
+de brief. Au passage, son inventaire a confirme : jonction vers josan-pose
+saine, vitest 4.1.11, hooks armes, et cpu/nichts-wartet-auf-ok lu en seule
+lecture pour la composition des deux lots.
