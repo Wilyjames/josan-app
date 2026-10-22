@@ -189,7 +189,7 @@ l'écran à ce jour :
 
 | ligne | geste | ce qu'il écrit |
 |---|---|---|
-| `14426, 14528, 14569, 14575, 14583, 14611, 14662` | `LNView`, ses **sept** écritures | `days[d].ln` — l'écran n'a **aucune** lecture du mois clos, seulement `nurLesenStop` |
+| ~~`14426, 14569, 14575, 14583, 14611, 14662`~~ | ~~`LNView`~~ | **FERMÉ, geste B ci-dessous** |
 | `8650→8723` | `delB` (× / Zeile) | **supprime des blocs dans TOUTES les semaines** — alors que `delSchicht` (l.8457) est gardé l.8451 ; le motif ⑫ de la maison, « le retour mieux gardé que l'aller », ici **inversé** |
 | `8261→8309` | `dupAusfuehren`, volet « semaine SUIVANTE » | jour 0 d'une **autre** semaine (`nw.wi2`) : l.8261 ne filtre `!monatSperrt(d)` que pour `d<7`, et `monatZu` ne connaît que les mois de la semaine **affichée** |
 | `12201` | `PlanKonflikte.onWahl` | `Object.assign(w, r.woche)` |
@@ -210,6 +210,79 @@ Ces trous reçoivent la **même** garde (`useZentraleMonatssperre` +
 séparés et chacun avec son rouge : un seul geste de quinze chemins sur six
 écrans serait précisément le correctif qui apporte une erreur. L'état d'O1
 (`etat/O1.json`) porte la liste et la prochaine action exacte.
+
+## Geste B — `LNView` : un Nachweis d'un mois clos ne bouge plus
+
+Le plus large des neuf chemins, fermé par la **même** garde, avec son propre
+rouge. Banc :
+`src/__tests__/sim5-x04-ein-nachweis-eines-abgeschlossenen-monats-bleibt-stehen.test.js`,
+13 clauses, preuves dans `evidence/.../fix-lnview/`.
+
+**Ce qui était faux.** `LNView` (`App.jsx:14339`) porte sept écritures qui posent
+ou retirent le haken du Leistungsnachweis d'un jour — `days[d].ln` : « per
+WhatsApp erhalten », geprüft, abgelehnt, « fehlt », le retour en arrière, le
+basculement de drapeau, et l'écriture basse `setRec`. Elles ne demandaient que
+la lecture seule. **L'écran n'avait aucune lecture de la clôture du mois** :
+zéro `istGeschlossen`, zéro `monatSperrt` dans ses 477 lignes. Un Nachweis d'un
+mois dont la paie est partie pouvait être retourné, rejeté ou effacé — en
+silence.
+
+**Et une des sept était déjà gardée, ailleurs qu'à l'écran** — le banc l'a
+trouvé en rougissant sur elle, et c'est le banc qui avait raison : la reprise
+d'acceptation (`akzeptanzZurueck`, l.14510) écrit par sa **porte**, et cette
+porte lit `lnMonatVerriegelt` (`src/modules/ln/managementRepository.js:202`),
+qui interroge la **même** autorité centrale ; son `updateWeek` n'arrive
+qu'après le oui de la porte. Elle n'est donc **pas** un trou : le banc la tient
+comme **témoin**, pour qu'on ne lui empile pas une seconde garde par-dessus la
+sienne. Le recensement de départ la comptait à tort parmi les sept.
+
+**Où la garde est posée, et pourquoi là.** Dans `nurLesenStop` (l.14347), le
+refus que les gestes portent déjà en tête — pas dans les sept gestes. Le
+fichier dit lui-même la raison, à propos de son écriture basse : « Elle porte
+la garde elle-même, et pas seulement ses appelants : une septième porte ajoutée
+demain passerait par ici sans y penser. » Une garde posée sept fois est sept
+occasions de l'oublier une huitième.
+
+**La semaine à cheval est jugée JOUR PAR JOUR.** Une semaine du LN peut porter
+deux mois (KW 40 porte septembre **et** octobre) : la garde demande les deux
+(`wochenMonate`) et juge **chaque jour par le sien**
+(`zentralesMonatsUrteil(lnMonatVonTag(r.d), lnMonatZu)`) — sinon un jour
+d'octobre ouvert serait refusé parce que son lundi tombe en septembre clos. Le
+bloc ① du banc le joue pour de vrai, dans les deux sens, avec son témoin.
+
+**On ajoute, on ne remplace pas** : la lecture seule garde son propre motif et
+son **avertissement** ; le mois clos, lui, parle en **erreur**.
+
+| @@ | ligne | ce qui change |
+|---|---|---|
+| `-14341 +14341` | `App.jsx:14341` | la garde des mois de la semaine, et le mois d'un jour |
+| `-14347 +14347` | `App.jsx:14347` | le refus de l'écran juge aussi le mois clos, et le dit |
+
+**Deux remplacements 1:1, zéro ligne ajoutée** : 22 227 lignes avant comme
+après. Aucune citation ne glisse.
+
+- **Rouge** (`evidence/.../fix-lnview/rouge.txt`) : **4 rouges / 9 verts** —
+  les quatre sur le branchement, les neuf sur l'autorité, les témoins et la
+  porte de la reprise.
+- **Vert** (`evidence/.../fix-lnview/vert.txt`) : **30/30**, les deux bancs X04
+  ensemble.
+- **Voisins du domaine LN** (`evidence/.../fix-lnview/voisins.txt`) : **71
+  fichiers, 1233 verts, 0 rouge** — tout `src/modules/ln`, les trois audits LN,
+  les deux scénarios LN-Management, le modèle et l'écran du Nachweis, le zusatz,
+  la colonne LN du plan.
+- **Registres d'ancres, bancs du Gate Sweep, `bugs947/l01` + `l16`, couloir
+  responsive, S20 Monatsgrenze** (`evidence/.../fix-lnview/gardes-apres.txt`) :
+  **58 fichiers, 570 verts, 0 rouge**.
+- **Gate Sweep, le moteur** : **4206 verts · rot: 0 · ohne: 3197 · ohneTor:
+  68** — inchangé chiffre pour chiffre.
+
+**Un constat annexe, routé et non tranché ici** (`ROUTAGE.jsonl` → **O5**) : la
+porte LN refuse le mois clos par « Der Monat **2026-10** ist geschlossen. »
+quand le Wochenplan refuse le même fait par « **Oktober 2026** — Monat
+abgeschlossen: keine Änderung mehr möglich. » Les deux lisent la même autorité
+de **donnée** ; c'est le **mot** qui diverge, et l'une montre la clé du mois au
+lieu de son nom. Antérieur à SIM5, non bloquant, et une question de mot
+n'appartient pas à la coque.
 
 ## L'effet de bord de la mesure — ce n'est PAS à O1
 
