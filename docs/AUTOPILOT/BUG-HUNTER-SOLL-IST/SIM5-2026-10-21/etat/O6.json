@@ -86,7 +86,7 @@
     "ABW-X18-DST-01": "CORRIGE (part O6, geste ③ : les cinq traductions au dictionnaire) — les gestes ① (O2) et ② (O1) sont fermes ailleurs, chacun sur sa branche",
     "ABW-FUHRPARK-01": "CORRIGE — commit 536eb7bf8, fix/ABW-FUHRPARK-01.md. Cause unique pour les trois ecrans : src/modules/fuhrpark/hooks.js:24-33, l emballage `aktion` rendait la main sans attendre la relecture qu il venait de demander. Rouge 3 sur 6, vert 6 sur 6. L ECRAN N A PAS ETE RELU : la fermeture appartient au train Fuhrpark.",
     "ABW-FUHRPARK-02": "CORRIGE — commit 0c0729ded, fix/ABW-FUHRPARK-02.md. Cause : FahrzeugProtokollSheet.jsx:89-90, `.modal-bg onClick={onClose}` ferme sur un click dont la cible est l ANCETRE COMMUN du mousedown et du mouseup, que le stopPropagation du volet ne voit jamais passer. L idiome courant de la maison (target===currentTarget) NE SUFFIT PAS sur ce geste et le banc le garde (clause ⑨). Rouge 4 sur 9, vert 9 sur 9. FAMILLE : 5 sites du motif nu, tous dans mon perimetre, tous corriges ; 20 sites a l idiome routes (O1, O4) ; une question de feuille routee a O8. L ECRAN N A PAS ETE RELU : la fermeture appartient au train Fuhrpark.",
-    "ABW-FUHRPARK-02-famille-datencenter": "CORRIGE SUR ORDRE — fix/ABW-FUHRPARK-02-famille-datencenter.md. Les 5 fonds de datencenter/dateien recoivent la meme garde (les DEUX bouts du geste) et, pour les deux qui portent une saisie, la doctrine n°83. Rouge 9 sur 16, vert 16 sur 16. ⚠ HORS DE MON PERIMETRE (ces fichiers sont a O4) et CONTRE le point 7 de 14 h 45 : les deux sont leves par le mot de Wilfrid, et les deux sont ecrits dans le fix. O4 n a rien a refaire : son entree de ROUTAGE est marquee REPRIS PAR O6."
+    "ABW-FUHRPARK-02-famille-datencenter": "CORRIGE SUR ORDRE — commit b5b55fdfe, fix/ABW-FUHRPARK-02-famille-datencenter.md. Les 5 fonds de datencenter/dateien recoivent la meme garde (les DEUX bouts du geste) et, pour les deux qui portent une saisie, la doctrine n°83. Rouge 9 sur 16, vert 16 sur 16. ⚠ HORS DE MON PERIMETRE (ces fichiers sont a O4) et CONTRE le point 7 de 14 h 45 : les deux sont leves par le mot de Wilfrid, et les deux sont ecrits dans le fix. O4 n a rien a refaire : son entree de ROUTAGE est marquee REPRIS PAR O6."
   },
   "bascule_555": "Les 25 ecarts ont ete mesures sur le build du lot 554 entre 13 h 45 et 15 h 35 ; l ecran sert le lot 555 depuis 18 h 52. Les dix ecarts de ma part ont ete REPRODUITS sur la tete courante : aucun n est perime. Les quinze autres n ont pas ete reproduits par moi — leur cause est hors de mon perimetre, et c est a la ligne qui les recoit de dire s ils tiennent encore.",
   "ce_qui_reste_nomme": [
@@ -301,6 +301,7 @@
       "Le foyer unique du gardien reste la bonne reponse et n est toujours pas a moi : ces trois props vivent desormais a DIX endroits de ma main. Route a O1, question ouverte.",
       "Le moteur de geste du banc est le jumeau de celui du banc Fuhrpark — meme question, meme reponse : il devrait vivre une fois dans un atelier partage. Recopie, et dit dans l en-tete du banc.",
       "Les DIX-SEPT autres fonds a l idiome ne sont PAS corriges (12 dans src/legacy/App.jsx, 5 dans src/components et src/modules/navigation) : le point 7 de 14 h 45 tient pour eux, ils restent routes a O1."
-    ]
+    ],
+    "commit_de_la_correction": "b5b55fdfe"
   }
 }
