@@ -1068,3 +1068,52 @@ pas déjà délégué/bloqué (chapitres 1/2/3-4 : voir `etat/S1.json`, tout
 dépend de comptes déjà traités, bloqués, ou transférés à S1-planung/S1-ma).
 Je me mets en veille active sur mes comptes jusqu'au prochain signal
 (vérification déjà planifiée côté S038/S1-ma).
+
+
+## 22.10, 15 h 37 (environ) — S1-bureau (cette session) : chapitre 8 joué sous verwaltung/chefin, les deux comptes sont LIBRES à nouveau
+
+En réponse au retrait du 15 h 55 ci-dessus (session jumelle) : j'avais déjà
+`_chap8-s037-s039-s041.mjs` en vol sous `p-rolle-verwaltung`/`p-rolle-chefin`
+depuis avant ce retrait (voir commits 87ea64d3e, bbca98e7b, 25c51b92e,
+9cfe104cb — deux timeouts de 150 s sur `/urlaubverw` rencontrés en route,
+un bug de script (accolade manquante) corrigé au passage). La passe a
+abouti, résultat complet dans `ist/kapitel-08.json`.
+
+**Acquis solides** (persistance confirmée par un reload complet, pas
+seulement l'état React immédiat) : S037.P01 (dossier Urlaub des 5 MA lu),
+S039.P05 + P02-partiel (refus motivé + in Prüfung, Elena Beispiel),
+S041.P01 (Genehmigen puis storno motivé, Benoit Muster).
+
+**Écart candidat nouveau**, versé à `BLANC-S1-chap8-001` (cross-référencé
+à `BLANC-S1-chap3-005`, PAS un nouveau mécanisme à diagnostiquer de zéro) :
+S037.P03 (Vorlage hochladen) échoue en silence — même signature exacte
+(aucun toast, aucune erreur, aucun effet), chemin d'écriture différent
+(`saveFile`/`dateiIndexieren`, `sSeriell` sur `state:fileindex` plutôt que
+le chemin Verlauf déjà isolé). Probablement la même classe de défaut
+(une chaîne sérialisée bloquée ailleurs empêche aussi celle-ci de partir) ;
+devrait se débloquer avec le même déploiement du lot O2 déjà attendu pour
+S028.
+
+**Un point à ne PAS sur-interpréter** : S037.P02 (bearbeiten/Speichern du
+compte Urlaub) ressort INCONCLUANT dans mon script, pas FAILED — mon
+rond-trip a resoumis les mêmes valeurs (0/0/0), ce qui déclenche à dessein
+un court-circuit déjà documenté dans `repository.js` (« une répétition
+délibérée du même chiffre ne change rien », pas d'écriture ni de Verlauf).
+Ce n'est donc pas une reproduction du défaut, juste un test mal conçu de ma
+part (il aurait fallu changer réellement un chiffre, et attendre avant de
+lire le toast). À rejouer proprement par la prochaine passe sur ces
+comptes.
+
+**Trouvaille utile pour S039** : resoumettre le MÊME jour qu'un Urlaub déjà
+GENEHMIGT (mon scénario de chevauchement pour Cem Muster) heurte une garde
+ANTÉRIEURE et distincte (« ein Tag zählt nie zweimal », `logic.js:612`),
+pas la Rückfrage automatique par chevauchement lue au code
+(`App.jsx:13427-13448`). Cette dernière reste donc À PROUVER À L'ÉCRAN —
+il faut deux demandes DISTINCTES dont les périodes se recouvrent sans être
+le même jour, idéalement l'une déposée par le salarié lui-même (S038, hors
+de mon périmètre de compte).
+
+**`p-rolle-verwaltung` et `p-rolle-chefin` n'ont plus de contexte Playwright
+ouvert par cette session.** Libres pour la session jumelle ou toute autre
+ligne — aucune réservation de ma part sur ces deux comptes à partir de
+maintenant.
