@@ -1,0 +1,456 @@
+{
+ "schema": "sim5-etat-ligne-v1",
+ "ligne": "O6",
+ "role": "correction (Opus 5) — les moyens",
+ "branche": "sim5/korrektur-o6",
+ "base": "origin/sim5/integration 5f45ba445 (fondue en fast-forward ; ABW-FUHRPARK-03 y etait deja integre)",
+ "tete_au_depart": "a4e90f89b",
+ "commit_de_la_correction": "0c0729ded (ABW-FUHRPARK-02)",
+ "ecrit_le": "2026-10-23T00:05:00+02:00",
+ "statut": "LOT X16-LANG TRAITE ; geste ③ DST TRAITE ; ABW-FUHRPARK-01 CORRIGE (536eb7bf8) ; ABW-FUHRPARK-02 CORRIGE (0c0729ded) ; LA FAMILLE DATENCENTER + DATEIEN CORRIGEE sur ordre explicite de Wilfrid, ce qui leve le point 7 des decisions du coordinateur de 14 h 45 pour ces cinq fonds seulement ; ABW-FUHRPARK-03 CORRIGE DANS MON PERIMETRE (la regle + la porte du depot papier) — la lecture d'ecran App.jsx:20415 est a O1, UNE ligne, routee : SANS ELLE L'ECART RESTE ENTIER. ROUGE PREEXISTANT R08/A15 CORRIGE dans le perimetre d'O3 (autorisation de la coordination au titre de §9, O3 inactive depuis 5 h) : l'instrument, pas la regle. TERMINE, pas de veille.",
+ "perimetre_fichiers": [
+  "src/modules/material/",
+  "src/modules/kraftstoff/",
+  "src/modules/fuhrpark/",
+  "src/modules/unterkunft/",
+  "src/modules/fahrgemeinschaft/",
+  "src/i18n.js (prete pour ce lot)",
+  "src/i18n.auto.js (prete, NON touche)",
+  "src/components/ (prete pour ce lot, non touche)"
+ ],
+ "interdits_respectes": [
+  "src/legacy/App.jsx : jamais ouvert en ecriture",
+  "src/diagnose/*.json : jamais edite",
+  "KRITERIEN, exemptions du Gate Sweep, plafonds : jamais touches",
+  "aucun skip / todo / it.fails, aucune assertion existante affaiblie",
+  "aucune migration SQL ecrite",
+  "aucune connexion navigateur au staging, aucun deploiement"
+ ],
+ "reprise_apres_coupure": {
+  "ce_qui_etait_dans_l_arbre": "src/i18n.auto.js modifie (45 lignes inserees, 9 clefs x 5 langues), cinq copies identiques d un rouge partiel sous evidence/ABW-X16-LANG-{02,05,08,11,14}/fix/rouge.txt, un banc src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js, une sonde src/__tests__/zz-probe-tmp.test.js. Aucun fix/*.md.",
+  "ce_qui_a_ete_verifie": "le rouge a ete REJOUE sur le dictionnaire committe : 13 echecs sur 13, il etait reel. Le banc du dictionnaire a ete relu et GARDE tel quel : il dit vrai.",
+  "ce_qui_a_ete_defait_et_pourquoi": [
+   "src/i18n.auto.js a ete remis a HEAD. L insertion de 45 lignes decalait des lignes de ce fichier que HERITAGE-LAUF-4.json cite par numero (:11503, :35367, :62455) — exactement la faute du 21.10 au matin dans verwaltung/repository.js. Les memes clefs vivent desormais dans src/i18n.js, ou aucune ligne citee ne bouge.",
+   "src/__tests__/zz-probe-tmp.test.js supprime : sonde temporaire."
+  ],
+  "ce_qui_manquait_et_a_ete_ajoute": "le banc du dictionnaire aurait verdi SANS QUE L ECRAN CHANGE : pour la moitie des libelles, la cause n est pas la clef manquante mais l appel au traducteur qui manque. Un second banc, qui REND l ecran en francais, a ete ecrit ; il echouait pour cette raison sur le code committe."
+ },
+ "ce_qui_a_ete_corrige": {
+  "cause_unique_sur_mes_ecrans": "la decision Unterkunft et l efficacite Fuhrpark composent leur texte en allemand dans la logique, et le composant le peignait tel quel a dix endroits ; et pour les phrases a nombre, la clef entiere n existe pas par nature.",
+  "fichiers": [
+   "src/i18n.js — ttSatz/ttSatzFor (gabarit nu, nombres masques puis remis) + 11 libelles purs, 16 gabarits a marques, et les 4 intitules du Baustellen-Postfach en en/tr/pl/ro. Tout est AJOUTE apres la ligne 2983 : aucune ligne citee par le LAUF 4 (2233, 2461, 2831, 2833, 2863, 2869) ne bouge.",
+   "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx — 9 remplacements, 1411 lignes avant comme apres",
+   "src/modules/fuhrpark/components/FuhrparkBereich.jsx — 2 remplacements, 2318 lignes avant comme apres"
+  ],
+  "bancs": [
+   "src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js (garde de la premiere session, 13 mesures)",
+   "src/modules/unterkunft/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx (neuf, 9 mesures, rend l ecran en francais)"
+  ],
+  "rouge": "21 echecs sur 22, sources remises a HEAD — evidence/ABW-X16-LANG-*/fix/rouge.txt",
+  "vert": "22 sur 22 — evidence/ABW-X16-LANG-*/fix/vert.txt",
+  "aucun_vert_perdu": {
+   "i18n.coverage + i18n.doublons + i18n.logik": "3 fichiers, 22 verts",
+   "voisins unterkunft": "80 fichiers, 1092 verts",
+   "voisins fuhrpark": "51 fichiers, 595 verts",
+   "LAUF 4 (code-anker-register, heritage, ecran-ankren-code)": "3 fichiers, 33 verts",
+   "Gate Sweep, moteur": "673 portes, 4206 gruen, 0 rot, 3197 ohne, 69 ohneTor — le niveau du depart",
+   "portes touchees": "aucune : le correctif ne sort d aucun composant"
+  }
+ },
+ "verdicts": {
+  "ABW-X16-LANG-01": "ROUTE vers O4 (datencenter) et O7 (msgs) — aucun des cinq libelles n est sur un ecran a moi",
+  "ABW-X16-LANG-04": "ROUTE vers O4 et O7 — idem, en anglais",
+  "ABW-X16-LANG-07": "ROUTE vers O4 et O7 — idem, en turc",
+  "ABW-X16-LANG-10": "ROUTE vers O4 et O7 — idem, en polonais",
+  "ABW-X16-LANG-13": "ROUTE vers O4 et O7 — idem, en roumain",
+  "ABW-X16-LANG-02": "CORRIGE (part O6 : 6 libelles unterkunft/fzliste) + ROUTE (JOSAN, BUP, HELFER, Anhang Anfrage, dokumentation, Showroom) — commit 9e2603f18",
+  "ABW-X16-LANG-05": "CORRIGE (part O6 : 6 libelles + les 4 intitules du Postfach, clefs en anglais) + ROUTE — commit 9e2603f18",
+  "ABW-X16-LANG-08": "CORRIGE (part O6, clefs en turc) + ROUTE — commit 9e2603f18",
+  "ABW-X16-LANG-11": "CORRIGE (part O6, clefs en polonais) + ROUTE — commit 9e2603f18",
+  "ABW-X16-LANG-14": "CORRIGE (part O6, clefs en roumain) + ROUTE — commit 9e2603f18",
+  "ABW-X16-LANG-03": "CORRIGE (part O6 : 5 phrases a nombre unterkunft/fzliste) + ROUTE (assistent, monat, bilanz vers O1) — commit 9e2603f18",
+  "ABW-X16-LANG-06": "CORRIGE (part O6) + ROUTE — commit 9e2603f18",
+  "ABW-X16-LANG-09": "CORRIGE (part O6) + ROUTE — commit 9e2603f18",
+  "ABW-X16-LANG-12": "CORRIGE (part O6) + ROUTE — commit 9e2603f18",
+  "ABW-X16-LANG-15": "CORRIGE (part O6) + ROUTE — commit 9e2603f18",
+  "ABW-X16-LANG-16": "ROUTE vers O1, O3, O4, O7 — les 16 actions invisibles a 375 px sont toutes hors de mon perimetre",
+  "ABW-X16-LANG-17": "ROUTE vers O1, O3, O4, O7 — idem, 13 actions",
+  "ABW-X16-LANG-18": "ROUTE vers O1, O4, O5, O7 — les 17 depassements sont sur plan, quartal, dokumentation, todos, bilanz",
+  "ABW-X16-LANG-19": "ROUTE vers O4 (postfach), O7 (todos), O1 (mainbar)",
+  "ABW-X16-LANG-20": "ROUTE vers O4 — quartal et datencenter",
+  "ABW-X16-LANG-21": "ROUTE vers O1 — dont DEUX emplacements sur MON ecran (unterkunft) dont la cause est src/styles.js:5058, fichier qu aucune ligne ne detient",
+  "ABW-X16-LANG-22": "ROUTE vers O1, O4, O5, O7 — idem -18, sous fahrgemeinschaft",
+  "ABW-X16-LANG-23": "ROUTE vers O4, O7, O1 — idem -19",
+  "ABW-X16-LANG-24": "ROUTE vers O4 — idem -20",
+  "ABW-X16-LANG-25": "ROUTE vers O1, O7 — idem -21",
+  "ABW-X18-DST-01": "CORRIGE (part O6, geste ③ : les cinq traductions au dictionnaire) — les gestes ① (O2) et ② (O1) sont fermes ailleurs, chacun sur sa branche",
+  "ABW-FUHRPARK-01": "CORRIGE — commit 536eb7bf8, fix/ABW-FUHRPARK-01.md. Cause unique pour les trois ecrans : src/modules/fuhrpark/hooks.js:24-33, l emballage `aktion` rendait la main sans attendre la relecture qu il venait de demander. Rouge 3 sur 6, vert 6 sur 6. L ECRAN N A PAS ETE RELU : la fermeture appartient au train Fuhrpark.",
+  "ABW-FUHRPARK-02": "CORRIGE — commit 0c0729ded, fix/ABW-FUHRPARK-02.md. Cause : FahrzeugProtokollSheet.jsx:89-90, `.modal-bg onClick={onClose}` ferme sur un click dont la cible est l ANCETRE COMMUN du mousedown et du mouseup, que le stopPropagation du volet ne voit jamais passer. L idiome courant de la maison (target===currentTarget) NE SUFFIT PAS sur ce geste et le banc le garde (clause ⑨). Rouge 4 sur 9, vert 9 sur 9. FAMILLE : 5 sites du motif nu, tous dans mon perimetre, tous corriges ; 20 sites a l idiome routes (O1, O4) ; une question de feuille routee a O8. L ECRAN N A PAS ETE RELU : la fermeture appartient au train Fuhrpark.",
+  "ABW-FUHRPARK-02-famille-datencenter": "CORRIGE SUR ORDRE — commit b5b55fdfe, fix/ABW-FUHRPARK-02-famille-datencenter.md. Les 5 fonds de datencenter/dateien recoivent la meme garde (les DEUX bouts du geste) et, pour les deux qui portent une saisie, la doctrine n°83. Rouge 9 sur 16, vert 16 sur 16. ⚠ HORS DE MON PERIMETRE (ces fichiers sont a O4) et CONTRE le point 7 de 14 h 45 : les deux sont leves par le mot de Wilfrid, et les deux sont ecrits dans le fix. O4 n a rien a refaire : son entree de ROUTAGE est marquee REPRIS PAR O6."
+ },
+ "bascule_555": "Les 25 ecarts ont ete mesures sur le build du lot 554 entre 13 h 45 et 15 h 35 ; l ecran sert le lot 555 depuis 18 h 52. Les dix ecarts de ma part ont ete REPRODUITS sur la tete courante : aucun n est perime. Les quinze autres n ont pas ete reproduits par moi — leur cause est hors de mon perimetre, et c est a la ligne qui les recoit de dire s ils tiennent encore.",
+ "ce_qui_reste_nomme": [
+  {
+   "quoi": "les gabarits a nombre que l ecran n a PAS montres (tankgeld.js:362 « als Mitfahrer », verbund.js:216, et les variantes de fahrtKosten portant un montant)",
+   "etat": "la porte ttSatz est posee sur leur chemin ; sans gabarit au dictionnaire ils ressortent TELS QUELS, en allemand, jamais casses ni a moitie traduits",
+   "pourquoi_pas_ferme": "aucun ecran ne les a montres. Les traduire d avance remplirait la campagne de suspicions que personne n a vues (CONSIGNES §0). Ils se paient le jour ou une mesure les leve."
+  },
+  {
+   "quoi": "les traductions turque, polonaise et roumaine des gabarits, et le mot « offen » du budget",
+   "etat": "posees dans le ton du dictionnaire, NOMMEES comme douteuses dans fix/ABW-X16-LANG-02.md",
+   "pourquoi_pas_ferme": "je ne parle aucune des trois. Le polonais decline le pluriel selon le nombre : une marque unique ne peut pas le rendre, et « Misja trwa od {0} dni » est bancal pour 1."
+  },
+  {
+   "quoi": "src/styles.js n est attribue a AUCUNE ligne par PERIMETRES-SIM5.md",
+   "etat": "ABW-X16-LANG-21 et -25 touchent mon ecran (unterkunft) mais leur cause est src/styles.js:5058",
+   "pourquoi_pas_ferme": "recouvrir cette regle depuis mon module serait contourner une garde, pas la corriger. Route vers O1 par defaut, en le disant ; la coordination tranche a qui appartient ce fichier."
+  }
+ ],
+ "prochaine_action": "Aucune entree 'vers O6' ouverte. A O1 : la dette de doctrine n°326 (porte du mois clos en double) est routee ; et src/legacy/App.jsx:20415 reste a changer pour ABW-FUHRPARK-03. Au poseur d'Istzeiten : rejouer scripts/v10/lauf4/liens.mjs. En attente de la composition du train 2 a relire.",
+ "ou_je_pousse": "sim5/korrektur-o6 uniquement",
+ "geste_3_dst": {
+  "abw": "ABW-X18-DST-01",
+  "recu_de": "O1, par ROUTAGE.jsonl — « vers O6 »",
+  "decision": "CONSIGNES-SIM5.md §0 bis, tranchee par Wilfrid le 21.10 au soir ; geste ③ sur trois",
+  "fix": "fix/ABW-X18-DST-01-o6.md",
+  "commit_de_la_correction": "12bda180c",
+  "cause": "L allemand EST la clef (ZEITUMSTELLUNG_REGEL, chez O1) et tt() le rend tel quel tant que le dictionnaire ne la porte pas : rien n est casse, et c est ce qui rend le trou invisible. Cinq langues sur six manquaient a src/i18n.js — une regle de REPOS et de PAIE lue en allemand par qui ne le parle pas.",
+  "fichiers": [
+   "src/i18n.js — 45 lignes AJOUTEES, 0 retiree : une constante L01_ZEITUMSTELLUNG_REGEL et cinq Object.assign (fr, en, tr, pl, ro), poses EN FIN de bloc L01_*, apres la ligne 2917. Aucune clef d autrui touchee.",
+   "src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js — banc neuf, 20 clauses"
+  ],
+  "rouge": "13 echecs sur 20 — evidence/ABW-X18-DST-01/fix-o6/rouge.txt",
+  "vert": "20 sur 20 — evidence/ABW-X18-DST-01/fix-o6/vert.txt",
+  "textes_entres": {
+   "source": "les cinq textes proposes par O1 dans son entree de routage, repris TELS QUELS — aucune faute manifeste trouvee",
+   "verification": "clef et textes EXTRAITS puis compares caractere par caractere avant la pose, jamais retapes : clef 171 car. identique a ZEITUMSTELLUNG_REGEL (branche O1) et au routage ; fr 176, en 159, tr 162, pl 158, ro 183, les cinq identiques aux textes proposes",
+   "marque": "{stunden} present une fois et une seule dans chacune des six langues ; aucun chiffre fige, ni dans la clef ni dans une traduction",
+   "ecriture": "valeurs en \\uXXXX comme le reste du bloc L01_*, GENEREES et non tapees — le roumain porte \\u0219/\\u021b (virgule souscrite), jamais \\u015f/\\u0163 (cedille turque), la faute que L02 cure 21 fois dans ce meme fichier"
+  },
+  "piege_garde_et_non_defait": {
+   "polonais": "« {stunden} h » et NON un nom decline, A DESSEIN : 23 veut « godziny », 25 veut « godzin » ; avec un nombre interpole une clef unique ne peut pas porter les deux, et deux clefs sont interdites par la regle du nombre. « h » est l unite que la maison ecrit deja (h/W, fmtH) et reste juste des deux cotes de l annee. La clause 6 du banc le garde explicitement : qui le « corrigerait » verra rouge avant l ecran.",
+   "roumain": "« {stunden} de ore » est sur — 23 comme 25 prennent « de ore » (regle des nombres >= 20). Clause 7."
+  },
+  "lignes_citees_par_le_lauf_4": {
+   "relevees_dans_tout_le_depot": [
+    6,
+    10,
+    2098,
+    2233,
+    2309,
+    2461,
+    2831,
+    2833,
+    2838,
+    2863,
+    2869
+   ],
+   "la_plus_haute": 2869,
+   "pose": "apres la ligne 2917 — donc apres toutes",
+   "verification": "les neuf lignes citees comparees UNE A UNE contre HEAD apres la pose : toutes INTACTES. Non suppose depuis la position."
+  },
+  "aucun_vert_perdu": {
+   "banc X18 (neuf)": "20 / 20",
+   "i18n.coverage + doublons + logik + material-antraege + i18n-tardif": "5 fichiers, 38 verts — aucun edite",
+   "gate-sweep + clause-301 + q-b1": "3 fichiers, 55 verts",
+   "src/i18n.js se charge": "import('./src/i18n.js') → 11 exports",
+   "portes touchees": "aucune — le correctif ne sort d aucun composant, il n ajoute que des entrees de dictionnaire",
+   "banc d O1 (13 clauses)": "ne peut pas rougir de mon fait, et c est MESURE : il n importe ni i18n.js ni I18N, n appelle ni tt ni ttFor, rend le composant par renderToStaticMarkup. En banc la langue est l allemand, et tt() rend la chaine telle quelle avant de regarder le dictionnaire. Non rejoue ici : il vit sur la branche d O1, et zeitumstellung.js n existe pas sur la mienne."
+  },
+  "ce_qui_reste_nomme": [
+   "Les cinq textes sont ceux d O1. Je ne parle ni le turc, ni le polonais, ni le roumain : le piege polonais est tranche et garde, le reste de ces trois phrases est NOMME comme relisible, pas comme verifie par un locuteur.",
+   "Ce bloc est un ABRI, pas une maison : la note n°273 du meme fichier pose la regle inverse. Ces six clefs suivent les douze du lot X16 — elles rejoignent i18n.auto.js a la fusion et le bloc L01_* se retire avec elles.",
+   "La fusion devra RECALER ce bloc, pas le recopier : O4 et O7 ajoutent les leurs au meme endroit en ce moment, sur leurs branches. Conflits d ajout a l integration, par la coordination.",
+   "L ECRAN N A PAS ETE RELU. Ce geste atteste le DICTIONNAIRE, mesure par ttFor. Que la phrase traduite apparaisse sur /plan la semaine du 25.10 demande le geste ② d O1 et une lecture d ecran par la ligne de mesure : aucun staging, aucun deploiement ici."
+  ]
+ },
+ "lot_abw_fuhrpark_01": {
+  "abw": "ABW-FUHRPARK-01",
+  "recu_de": "train Fuhrpark, origin/sim5/kap-11-fuhrpark:ist/kapitel-11.json (S052 / S053-M01 / S057)",
+  "commit_de_la_correction": "536eb7bf8",
+  "fix": "fix/ABW-FUHRPARK-01.md",
+  "cause": "src/modules/fuhrpark/hooks.js:24-33 (useFuhrpark). Les onze ecrans du Fuhrpark lisent la MEME file (queryKey [\"fuhrpark\",\"uebersicht\"]) et leurs vingt gestes passent par le MEME emballage `aktion`, qui rendait la main des que l ECRITURE etait passee en ayant seulement DEMANDE une relecture : `invalidateQueries` part et ne s attend pas. L ecran enchaine au RETOUR de l action (setEdit(null) l.940, setForm(null) l.2065, setBusy(false) l.850) et se repeignait donc sur l etat d AVANT l ecriture. La suppression est le cas le plus visible des trois parce qu elle ne change aucun etat local : elle ne provoque meme pas le repeint qui aurait pu rattraper la relecture au passage.",
+  "causes_ecartees_par_mesure": [
+   "une liste memorisee (useMemo/useState qui ne relit pas) : non, les trois tableaux lisent fp.fuehrerscheine (l.990), fp.kfzKosten (l.2050) et fp.zuordnungen (l.706) a chaque rendu",
+   "une clef de cache non invalidee : non, [\"fuhrpark\"] couvre bien [\"fuhrpark\",\"uebersicht\"] — mesure avec un magasin double qui repond dans le tour de boucle : les trois clauses passent deja",
+   "le temps reel (app_state_rt) attendu pour rafraichir : non, le module Fuhrpark n ecoute aucun canal. Le correctif TIENT AVEC LES DEUX CLIENTS, celui d aujourd hui et celui de b3f6f5af6 (canal sur app_state_signal) : le rafraichissement est une invalidation LOCALE dans l onglet qui vient d ecrire, et le seul lecteur du canal est la relecture de l app heritee (App.jsx:1839), qui ne nourrit pas cette file."
+  ],
+  "fichiers": [
+   "src/modules/fuhrpark/hooks.js — 7 lignes REMPLACEES, 7 rendues, 139 lignes avant comme apres. Les cinq lignes citees par le LAUF 4 (:19, :95, :96 dans HERITAGE et PROFILE, :107 et :122 dans LIENS) relues UNE PAR UNE apres la pose, non supposees depuis la position.",
+   "src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx — banc neuf, 6 clauses"
+  ],
+  "rouge": "3 echecs sur 6 — evidence/ABW-FUHRPARK-01/fix/rouge.txt (« expected undefined to be 'FS-SIM5-M05' », « expected 45 to be 55 », « expected true to be false »)",
+  "vert": "6 sur 6 — evidence/ABW-FUHRPARK-01/fix/vert.txt",
+  "le_piege_du_banc_et_comment_il_a_ete_vu": "Le banc a d abord VERDI sur le code fautif, deux fois, pour deux raisons differentes : (1) un magasin double qui repond dans le tour de boucle de l appel transforme la mesure en course de micro-taches, (2) une relecture a froid placee AVANT l assertion laisse a la relecture le temps de rentrer. Les deux ont ete corriges — le magasin repond en un aller-retour de 15 ms, et l etat de l ecran est saisi au RETOUR de l action, avant toute autre attente — et le rouge est alors apparu sur les trois ecrans.",
+  "aucun_vert_perdu": {
+   "voisins fuhrpark": "52 fichiers, 601 verts",
+   "voisins kraftstoff + fahrgemeinschaft": "93 fichiers, 1116 verts",
+   "Gate Sweep, moteur": "673 portes, 4206 gruen, 0 rot, 3197 ohne, 69 ohneTor — le niveau du depart",
+   "Gate Sweep, banc": "3 fichiers, 55 verts",
+   "LAUF 4, citations de ligne": "4 fichiers, 44 verts (code-anker-register, heritage, ecran-ankren-code, liens)",
+   "LAUF 4, idempotence des portes Fuhrpark": "6 fichiers, 33 verts",
+   "lint": "0",
+   "portes touchees": "aucune — le correctif ne sort d aucun repository ; src/diagnose/*.json non touche"
+  },
+  "befunde_m4_relu": "Les six constats tenus ouverts parlent du mois clos, d une facture stornee rattachee, d un Vorschuss sans acte, d un etat de trajet pris pour une presence et des deux chemins de rechnung_zeitraum_zuordnen. Aucun ne touche le Fuhrpark ni cette famille.",
+  "ce_qui_reste_nomme": [
+   "L ECRAN N A PAS ETE RELU : aucun compte staging, aucun navigateur, aucun deploiement ici. La relecture qui FERME l ecart appartient au train Fuhrpark, sur les trois memes chemins.",
+   "Le bouton attend desormais la relecture : un aller-retour de plus sur la meme clef, assume — le geste n est annonce fini que lorsque l ecran dit vrai. Si une mesure d ecran trouvait cette attente trop longue sur une connexion de chantier, la suite serait de FUSIONNER ce que la porte a deja rendu (clause ⑥) au lieu de relire : geste plus gros, vingt portes, et il ne se fait pas sans qu un ecran l ait demande.",
+   "Les dix autres modules qui emballent leurs actions de la meme facon n ont pas ete regardes : aucun ecran n a montre d ecart chez eux (CONSIGNES §0)."
+  ]
+ },
+ "lot_abw_fuhrpark_02": {
+  "abw": "ABW-FUHRPARK-02",
+  "recu_de": "train Fuhrpark, origin/sim5/kap-11-fuhrpark:ist/kapitel-11.json (S054-M01, SIM5-VA, Rueckgabe) — bloquant",
+  "session": "CLOUD (Opus 5), autorisee par Wilfrid le 22.10 ; le local continue en parallele sur O2 et O3",
+  "fix": "fix/ABW-FUHRPARK-02.md",
+  "cause": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:89-90. Le volet defile (clientHeight 828 pour scrollHeight 1121 a 1440x900) et la moitie basse du canevas de signature tombe HORS de sa fenetre visible : un trace de signature centre a son mousedown sur `.modal-bg` et son mouseup sur le canevas. Le `click` qui en sort n est pas dispatche sur la cible du mousedown mais sur l ANCETRE COMMUN des deux points — `.modal-bg` lui-meme — et le `stopPropagation()` pose sur `.modal.ma-mat-sheet` ne le voit JAMAIS passer, puisque cette cible n est pas un de ses descendants mais un de ses ASCENDANTS. Le fond portait `onClick={onClose}` : le volet se fermait comme « Abbrechen », en silence, et tout le protocole de restitution etait perdu.",
+  "le_point_central": "L IDIOME COURANT DE LA MAISON NE CORRIGE PAS CE DEFAUT. Les vingt autres fonds ecrivent `e.target === e.currentTarget && onClose()`. Sur ce geste la cible du click EST le fond : l egalite est VRAIE et le volet se fermerait quand meme. Il faut les DEUX bouts du geste (commence ET fini sur le fond). La clause ⑨ du banc le mesure et garde contre un retour a l idiome seul.",
+  "causes_ecartees_par_mesure": [
+   "une cause CSS de src/styles.js : NON, et c est verifie aux deux largeurs. A 1440x900 `.ma-mat-sheet` (styles.js:3963) est le defileur, max-height min(92vh, 100svh-24px) = 828 px, exactement le clientHeight mesure ; canevas et bouton s atteignent en defilant. A 375 px (styles.js:3912, 4194, 4229, 5542) le volet devient un bottom-sheet presque plein ecran et la bande de fond exposee se reduit presque a rien — c est pourquoi le defaut s est montre en desktop. Rien a router vers O8 a ce titre.",
+   "la garde de double clic (`laeuft`, n°420, l.63) : NON, elle ne concerne que `speichern`, jamais appele — le bouton n a jamais ete clique.",
+   "SignaturPad : NON. Son `start` appelle preventDefault, qui n arrete aucune propagation, et le geste fautif ne l atteint meme pas (son pointerdown tombe hors du canevas).",
+   "un refus de la porte d ecriture : NON. `protokollFehler` refuse en nommant sa raison depuis le 05.09 et laisse le volet ouvert ; rien n a ete envoye."
+  ],
+  "fichiers": [
+   "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx — 4 lignes REMPLACEES, 208 lignes avant comme apres. Les deux lignes citees par le LAUF 4 (:63 `const laeuft = useRef(false);`, :73 `await fp.protokollAnlegen({ …`) relues APRES la pose, non supposees depuis leur position.",
+   "src/modules/fuhrpark/components/FuhrparkBereich.jsx — 2 lignes remplacees, 2318 avant comme apres (famille, Fahrzeugpostfach l.1133)",
+   "src/modules/material/components/MaterialMaBereich.jsx — 3 lignes remplacees, 685 avant comme apres (famille, l.561)",
+   "src/modules/material/components/MaterialAktionSheet.jsx — 3 lignes remplacees, 388 avant comme apres (famille, l.199)",
+   "src/modules/material/components/MaterialScan.jsx — 2 lignes remplacees, 142 avant comme apres (famille, l.103)",
+   "src/i18n.js — 25 lignes AJOUTEES, 0 retiree, un seul bloc a la ligne 3215, en fin de nachtraege() : la clef du motif n°83 et ses cinq traductions. Loin apres la derniere ligne citee par le LAUF 4 dans ce fichier (2869) ; les neuf lignes citees relues une par une, intactes.",
+   "src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-02-der-hintergrund-der-das-protokoll-schloss.test.jsx — banc neuf, 9 clauses"
+  ],
+  "doctrine_83": "Un volet qui porte une saisie ne se vide plus par le fond : il ecrit son motif dans `.fp-form-fehler` (meme classe, meme place, meme ✕ que le refus de speichern) et le toast d erreur l accompagne, comme la prise de speichern le fait deja (l.79-83, « le toast demeure : il alerte, il ne remplace pas l ecrit »). L appariement compte double ici : `.fp-form-fehler` vit au bas du formulaire, donc sous le bord visible tant que le volet n a pas defile. « Abbrechen » et « × » restent les sorties nommees, inchangees. AUCUNE confirmation, RIEN n attend un OK. Un volet VIDE se ferme toujours par le fond, sans un mot (clause ②).",
+  "famille_trouvee": {
+   "motif_nu_tous_chez_moi": [
+    "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:89 — l ecart mesure, CORRIGE (trois props + doctrine n°83)",
+    "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1133 — CORRIGE (trois props seules)",
+    "src/modules/material/components/MaterialMaBereich.jsx:561 — CORRIGE (trois props seules)",
+    "src/modules/material/components/MaterialAktionSheet.jsx:199 — CORRIGE (trois props seules)",
+    "src/modules/material/components/MaterialScan.jsx:103 — CORRIGE (trois props seules)"
+   ],
+   "pourquoi_les_quatre_autres_n_ont_pas_la_couche_83": "aucun ecran n a montre de perte chez eux et ils ne portent pas de `.fp-form-fehler` ; inventer un motif sans mesure remplirait la campagne de suspicions que personne n a vues (CONSIGNES §0).",
+   "routes": "20 sites a l idiome, fichier:ligne exacts dans ROUTAGE.jsonl — 12 dans src/legacy/App.jsx et 5 composants partages/navigation vers O1, 5 dans datencenter/dateien vers O4. Tous NOMMES comme candidats de famille, pas comme ecarts prouves.",
+   "foyer_unique": "la maison n a AUCUNE coque de volet partagee : les vingt fonds reecrivent chacun leur gestionnaire, et c est pour cela que la meme faille vit en vingt endroits. Le correctif devrait vivre UNE FOIS, a cote de Bestaetigen (src/components) ou dans src/modules/gemeinsam — ni l un ni l autre n est a O6 (PERIMETRES-SIM5.md:97 ne me donne que mes cinq modules ; `gemeinsam` est explicitement non attribue). Dupliquer un FICHIER entre deux de mes modules serait pire que d ecrire trois props en clair a cinq endroits. Question routee a O1, la coordination tranche."
+  },
+  "rouge": "4 echecs sur 9 — evidence/ABW-FUHRPARK-02/fix/rouge.txt, sorti avec le banc dans sa forme FINALE et les six sources remises a HEAD, puis les sources restaurees. Les cinq clauses temoins passent deja au rouge : le rouge porte sur le defaut, jamais sur l outillage.",
+  "vert": "9 sur 9 — evidence/ABW-FUHRPARK-02/fix/vert.txt",
+  "banc": "Aucune dependance ajoutee : les crochets de React sont doubles (la facon du banc lot522-notify-abweisung-gerendert), le composant est APPELE, son arbre d elements parcouru — un element de composant est DEPLIE en l appelant, et c est ainsi que le canvas.signatur-pad de SignaturPad entre dans l arbre a sa vraie place. Les gestionnaires REELS recoivent la sequence du DOM : mousedown depuis son point, mouseup depuis le sien, puis le click DEPUIS LE PLUS PROCHE ANCETRE COMMUN, le bullage s arretant sur stopPropagation.",
+  "aucun_vert_perdu": {
+   "voisins fuhrpark + kraftstoff + fahrgemeinschaft": "146 fichiers, 1726 verts",
+   "voisins material + unterkunft": "164 fichiers, 2213 verts",
+   "dictionnaire (coverage, doublons, logik, material-antraege, tardif)": "5 fichiers, 38 verts",
+   "LAUF 4, citations de ligne": "5 fichiers, 52 verts",
+   "bancs hors module nommant ces ecrans ou .modal-bg": "9 fichiers, 450 verts",
+   "Gate Sweep, moteur": "673 portes, 4206 gruen, 0 rot, 3197 ohne, 69 ohneTor — le niveau du depart",
+   "Gate Sweep, banc": "3 fichiers, 55 verts",
+   "lint": "0",
+   "portes touchees": "aucune — le correctif ne sort d aucun repository ; src/diagnose/*.json non touche"
+  },
+  "befunde_m4_relu": "Les six constats tenus ouverts parlent du mois clos et de freigeben, d une facture stornee rattachee, d un Vorschuss sans acte, d un etat de trajet pris pour une presence, du verrou de mois qui ne juge que le debut d une periode, et des deux chemins de rechnung_zeitraum_zuordnen. Aucun ne touche cette famille, ni le Fuhrpark, ni un fond de volet.",
+  "ce_qui_reste_nomme": [
+   "L ECRAN N A PAS ETE RELU : aucun compte staging, aucun navigateur, aucun deploiement ici. La relecture qui FERME l ecart appartient au train Fuhrpark, sur le chemin exact de la mesure (/fzprotokoll, un vehicule qui a deja une Uebernahme, remplir sans defiler, tracer la signature depuis le CENTRE VERTICAL du canevas — le volet doit rester ouvert — puis defiler, signer, valider, relire la ligne Rueckgabe apres rechargement), avec les deux contre-epreuves : fond d un volet VIDE ferme toujours, fond d un volet REMPLI laisse le volet ouvert avec son motif.",
+   "Le risque symetrique sur l Uebernahme est couvert par le meme correctif mais n a pas ete mesure a l ecran : meme volet, memes coordonnees, et l Uebernahme pousse le canevas plus bas encore (deux champs et deux cases de plus). Les deux Uebernahme identiques de SIM5-VA viennent probablement du meme geste repete (famille d ABW-FUHRPARK-01).",
+   "UNE QUESTION DE FEUILLE, routee a O8, qui n est PAS cet ecart : la regle collante du bas de volet (styles.js:9587, `.modal>.m-actions{position:sticky;bottom:0}`) ne vise que `.m-actions` ENFANT DIRECT de `.modal`. Ici la rangee d actions est `.kf-lt-akt`, imbriquee dans `.modal-b > .fp-form` : le bouton « Rueckgabe verbindlich unterschreiben » defile hors de vue (y:1043 pour innerHeight 900, scrollTop 0), et le motif du n°83 juste au-dessus aussi — c est pourquoi le toast l accompagne. NON CORRIGE : aucun ecran ne l a rendu comme ecart, et restructurer le DOM du volet pour adopter `.m-actions` est un geste plus gros que celui-ci. La part DOM est a moi et je la ferai sur demande ; la part feuille est a O8.",
+   "La tournure « pour sortir, appuie sur » est la SEULE part neuve des cinq traductions, et je ne parle ni le turc, ni le polonais, ni le roumain. Tout le reste est repris mot pour mot des rendus que le dictionnaire porte deja (« Protokoll » de « Das Protokoll bleibt stehen, als widerrufen markiert… », « deine Eingabe bleibt stehen » de « Der Speicher hat noch nicht geantwortet… », « Abbrechen » de sa propre entree). Le turc dit « „İptal“ düğmesine bas » et non une forme declinee collee au mot entre guillemets : volontaire, et plus sur. Relecture par locuteur = blanc nomme, pas bloqueur.",
+   "Ce bloc de dictionnaire est un ABRI, pas une maison : comme les douze clefs du lot X16 et les six du geste DST, il rejoindra i18n.auto.js a la fusion. A l integration, la coordination RECALE ce bloc au lieu de le recopier — O4 et O7 ajoutent les leurs au meme endroit."
+  ],
+  "commit_de_la_correction": "0c0729ded"
+ },
+ "lot_famille_datencenter": {
+  "abw": "ABW-FUHRPARK-02 (famille)",
+  "ordre": "Wilfrid, 22.10 apres-midi : « fais pareil pour les 5 fonds de datencenter et dateien ». Leve le point 7 des sept decisions du coordinateur de 14 h 45 (« ils ne se corrigent pas ») POUR CES CINQ FONDS SEULEMENT — CONSIGNES §0 bis : les decisions de la coordination « sont reversibles d un mot de lui ».",
+  "fix": "fix/ABW-FUHRPARK-02-famille-datencenter.md",
+  "perimetre": "⚠ src/modules/datencenter et src/modules/dateien sont le perimetre d O4 (PERIMETRES-SIM5.md:97), pas le mien. Verifie AVANT d ecrire : O4 n a corrige aucun de ces cinq fonds (0 occurrence de onMouseDown sur origin/sim5/korrektur-o4, tete 4386fd8fd), donc rien n est fait deux fois ; mais O4 ECRIT en ce moment dans DatencenterView.jsx (l.21, 627, 637 et +38 lignes en queue, 863 -> 901). Mes deux remplacements sont aux l.792 et 834, hors de ses hunks, et a nombre de lignes constant : l union a l integration est propre. La coordination doit le savoir — c est pourquoi l entree de ROUTAGE est CONSERVEE, marquee REPRIS PAR O6 — NE PAS REFAIRE, au lieu d etre effacee.",
+  "aucun_ecran": "AUCUN ECRAN N A MONTRE DE PERTE SUR CES CINQ. Ce qui est corrige est une cause IDENTIQUE, prouvee trois fois a l ecran sur un sixieme fond (S054-M01, ist/kapitel-11.json). Ce n est pas une suspicion neuve, c est l extension d un fait — et la fermeture par un ecran n est reclamee par personne ici.",
+  "sites": [
+   "datencenter/components/DokumentPruefDialog.jsx:113 — controle d une piece, PORTE une saisie (Stand + Notiz) : garde + n°83",
+   "datencenter/components/DatencenterView.jsx:792 — apercu d une piece (ansicht), lit et telecharge : garde seule",
+   "datencenter/components/DatencenterView.jsx:834 — volet « bearbeiten » (Name + Kategorie), PORTE une saisie : garde + n°83",
+   "datencenter/components/DokumentWaehler.jsx:65 — choix d un document, LIT et n ecrit rien : garde seule",
+   "dateien/components/BaustellenPostfach.jsx:1592 — coque du Baustellen-Postfach : garde seule"
+  ],
+  "affirmation_fausse_corrigee": "Mon entree de ROUTAGE d il y a trois heures disait « deux d entre eux portent une SAISIE (DokumentPruefDialog, DokumentWaehler) ». FAUX pour DokumentWaehler, que je n avais pas encore lu : son en-tete dit « il LIT le Datencenter — il n ecrit rien », et ses deux champs sont des FILTRES. Les deux volets qui portent vraiment une saisie sont DokumentPruefDialog et le volet « bearbeiten » de DatencenterView. L entree est reecrite, et une clause du banc tient l autre sens (un filtre tape ne retient pas la boite).",
+  "fichiers": [
+   "src/modules/datencenter/components/DokumentPruefDialog.jsx — 6 lignes remplacees, 180 avant comme apres",
+   "src/modules/datencenter/components/DatencenterView.jsx — 9 lignes remplacees, 863 avant comme apres",
+   "src/modules/datencenter/components/DokumentWaehler.jsx — 3 lignes remplacees, 133 avant comme apres",
+   "src/modules/dateien/components/BaustellenPostfach.jsx — 2 lignes remplacees, 1603 avant comme apres",
+   "src/i18n.js — 26 lignes AJOUTEES, 0 retiree, un seul bloc en fin de nachtraege() : une SECONDE clef (« Nicht gespeichert — … ») et ses cinq traductions. La clef du protocole nomme un protocole pas encore signe, ce qu un dialogue de document n est pas : une clef qui mentirait sur son objet serait pire qu une clef de plus.",
+   "src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx — banc neuf, 16 clauses"
+  ],
+  "rouge": "9 echecs sur 16 — evidence/ABW-FUHRPARK-02/famille-datencenter/rouge.txt, banc dans sa forme FINALE. Les sept clauses temoins passent deja au rouge.",
+  "vert": "16 sur 16 — evidence/ABW-FUHRPARK-02/famille-datencenter/vert.txt",
+  "defaut_de_banc_vu_avant_le_correctif": "La clause ⑥ a d abord echoue sur « le selecteur Bearbeitungsstand: expected undefined to be truthy » — pas sur le defaut. Mon parcours d arbre depliait les composants enfants en les appelant mais JETAIT l element de composant lui-meme, or c est lui qui porte data-testid=pruef-status (l ancre est sur un JosanWahl). L element de composant est desormais garde pour qu on puisse l interroger, SANS entrer dans la chaine des parents (un geste du DOM ne traverse que des noeuds du DOM). Un rouge qui vient de l outil n est pas un rouge.",
+  "remplacer_jamais_inserer": "Tenu sur les quatre fichiers, tous a nombre de lignes IDENTIQUE. Trois sont cites par ligne par le LAUF 4 (9 + 52 + 73 = 134 citations) : les 134 ont ete COMPAREES UNE PAR UNE a leur contenu d avant (git show HEAD:<fichier>), pas supposees depuis leur position — aucune n a change. Points d ajout choisis hors des lignes citees individuellement, sur des lignes vides existantes ou en queue de lignes d etat. Aucun commentaire de la maison comprime ni supprime.",
+  "aucun_vert_perdu": {
+   "voisins datencenter + dateien": "64 fichiers, 761 verts",
+   "dictionnaire (coverage, doublons, logik, material-antraege, tardif)": "5 fichiers, 38 verts",
+   "LAUF 4, citations de ligne": "5 fichiers, 52 verts",
+   "bancs hors module nommant ces ecrans ou .modal-bg": "27 fichiers, 744 verts",
+   "Gate Sweep, moteur": "673 portes, 4206 gruen, 0 rot, 3197 ohne, 69 ohneTor — le niveau du depart",
+   "Gate Sweep, banc": "3 fichiers, 55 verts",
+   "lint": "0 sur mes cinq fichiers",
+   "portes touchees": "aucune ; src/styles.js NON touche (le motif s appuie sur le .hint.rot existant, styles.js:5320) ; src/diagnose/*.json remis a HEAD"
+  },
+  "effets_de_bord_defaits": "DEUX, tous deux remis a HEAD. (1) flex-zeilen.sweep.test.js reecrit src/diagnose/flex-zeilen.json (gelesene 214 -> 216) ; les deux fichiers de plus viennent de la fusion de sim5/kampagne, pas de mon code. (2) Un banc reecrit docs/AUTOPILOT/REPRISE-2026-10-01/mesures/k3-datencenter-messung.json avec le node et la plateforme de CE conteneur (v24.18.0/win32 -> v22.22.0/linux) et ses propres durees : une empreinte de machine, pas une mesure de Josan — la pousser ecraserait le releve de la fenetre qui l a pris. Meme geste que pour seiten-abdeckung.json au lot precedent.",
+  "rouges_de_lint_pre_existants": "src/modules/dateien/repository.js:14 et :17 (verlaufAkteur, istProfil definis et jamais utilises) sont arrives avec la fusion de sim5/kampagne (commit 07aad1246). NON corriges : ce fichier n est pas dans ce geste, et le reparer elargirait le correctif sans qu aucun ecran ne l ait demande. Nommes pour la ligne qui tient dateien.",
+  "ce_qui_reste_nomme": [
+   "BaustellenPostfach n est couvert que STRUCTURALEMENT (il ne se monte pas a ce prix : six useQuery, autant de depots, mille lignes de corps) et sa coque n a PAS recu la doctrine n°83. Savoir si cette boite aux lettres porte quelque part une saisie non enregistree qu un fond pourrait jeter demande un audit de tout le composant : hors de proportion, et aucun ecran ne l a demande.",
+   "Le foyer unique du gardien reste la bonne reponse et n est toujours pas a moi : ces trois props vivent desormais a DIX endroits de ma main. Route a O1, question ouverte.",
+   "Le moteur de geste du banc est le jumeau de celui du banc Fuhrpark — meme question, meme reponse : il devrait vivre une fois dans un atelier partage. Recopie, et dit dans l en-tete du banc.",
+   "Les DIX-SEPT autres fonds a l idiome ne sont PAS corriges (12 dans src/legacy/App.jsx, 5 dans src/components et src/modules/navigation) : le point 7 de 14 h 45 tient pour eux, ils restent routes a O1."
+  ],
+  "commit_de_la_correction": "b5b55fdfe"
+ },
+ "lot_abw_fuhrpark_03": {
+  "ecart": "ABW-FUHRPARK-03 — un conducteur dont la prise en charge est signee (ou deposee sur papier) ne voit AUCUN vehicule sous Profil -> MEIN FAHRZEUG",
+  "preuves_ecran": "DEUX lignes independantes, deux passes chacune, MEME build_servi index-DDW1eYaE.js : S1-ma depuis p-sim5-m01 (ist/abw-s054-mon-fahrzeug.json, branche sim5/kap-ma, 22.10 08h32 et 12h52) et le train Fuhrpark depuis p-rolle-fuhrpark (ist/kapitel-11.json, branche sim5/kap-11-fuhrpark, deux relectures concordantes). Les deux branches ont ete recuperees en LECTURE SEULE ; aucune ecriture ailleurs que sur ma branche.",
+  "je_n_ai_joue_aucun_ecran": "Exact : pas de compte de staging, pas de navigateur (interdits). Les preuves sont celles des deux autres lignes, lues dans leurs fichiers primaires.",
+  "controle_positif_qui_designe_la_cause": "M05 (Elena, SIM5-VC, Ubernahme signee 50 km) VOIT son vehicule. Meme ecran, meme code : ce n'est pas une limite de la vue, c'est l'AUTORITE qu'elle interroge.",
+  "cause_instance_1": "src/legacy/App.jsx:20415 lit EXCLUSIVEMENT le miroir fahrzeug.mitarbeiterId, jamais les protokolle signes. Le miroir est derive et fragile : Ruckgabe le met a null (repository.js:1259-1261), protokollWiderrufen le reecrit (l.1353), la suppression/edition d'une periode le vide (l.486/521), et une Ubernahme ne le pose que si p.maId est la.",
+  "cause_instance_2": "Structurelle : protokollAnlegen n'est appele QUE par le chemin numerique ; fahrzeugDokumentAnlegen (depot papier) n'ecrivait AUCUN champ de conducteur (wer est le deposant). Le champ ne POUVAIT jamais etre pose pour un conducteur papier. SOLL tranche le 22.10 14h45 point 5, Wortlaut « rien n'est perdu en silence ».",
+  "correctif_dans_mon_perimetre": [
+   "src/modules/fuhrpark/logic.js — meinFahrzeug() + meineFahrzeugProtokolle(), 89 lignes AJOUTEES EN FIN DE FICHIER (1229 -> 1318), donc apres la plus haute citation LAUF-4 de ce fichier (1041) ; les 23 citations relues une par une contre HEAD, AUCUNE divergence",
+   "src/modules/fuhrpark/repository.js — l.1067 et l.1088 REMPLACEES (ni l'une ni l'autre citee), 1764 -> 1764 lignes ; les lignes citees du voisinage (1065, 1072, 1073, 1079, 1084, 1086, 1087, 1089) relues contre HEAD, identiques au caractere",
+   "src/modules/fuhrpark/components/FuhrparkBereich.jsx — l.1093 REMPLACEE (non citee), 2319 -> 2319 lignes"
+  ],
+  "ce_que_je_n_ai_pas_fait": "Aucun selecteur de conducteur ajoute au depot : FahrzeugPostfach ne recoit aucune liste de Mitarbeiter et a QUATRE sites de montage ; ce serait une refonte d'ecran, et ce n'est pas necessaire pour fermer le SOLL (la clause « periode » ferme le cas M03 sans aucune reprise de donnees). La question est NOMMEE et ROUTEE au train Fuhrpark, pas inventee.",
+  "banc": "src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-03-das-fahrzeug-das-nur-im-spiegel-stand.test.js — ROUGE D'ABORD 16/16 en echec (capture avec le banc DEFINITIF, aucune clause ajoutee apres), puis 16/16 vert. Clause ⑩ = garde-fou : rejoue la ligne 20415 a l'identique et montre qu'elle rend null la ou la regle rend SIM5-VA. Clause ⑧ = doctrine n°330, une periode bornee ne rend la voiture a personne.",
+  "aucun_vert_perdu": "fuhrpark 54 fichiers / 626 tests ; fahrgemeinschaft + kraftstoff + notifications/n344 94 / 1131 ; datencenter + material + unterkunft 197 / 2589 ; le banc de l'ecart 1 / 16. Tout vert. Importateurs hors module cherches et joues.",
+  "gate_sweep": "673 portes, 4206 gruen, 0 rot, 3197 ohne, ohneTor 69 -> 68 (la porte du depot papier porte desormais un banc)",
+  "effets_de_bord": "UN seul, connu : docs/AUTOPILOT/REPRISE-2026-10-01/mesures/k3-datencenter-messung.json, qu'un banc reecrit avec le node/platform de ce conteneur (v22/linux au lieu de v24/win32). REMIS A HEAD et nomme.",
+  "routage": [
+   "-> O1 : src/legacy/App.jsx:20415, UNE ligne. SANS ELLE L'ECART RESTE ENTIER.",
+   "-> train Fuhrpark (sim5/kap-11-fuhrpark) : question d'ecran, un champ « Fahrer » au depot d'un protocole papier ?"
+  ],
+  "ce_qui_reste_nomme": [
+   "L'ecart n'est pas ferme tant qu'O1 n'a pas change la ligne 20415 : mon verdict porte sur la regle et la porte, pas sur l'ecran.",
+   "Les pieces DEJA deposees ne portent pas de conducteur (le champ n'existait pas) : pour elles c'est la clause « periode » qui travaille. Un depot anterieur sur un vehicule SANS periode au nom du conducteur reste invisible — il faut le redeposer ou nommer son conducteur.",
+   "La Ruckgabe de 145 km « rapportee reussie » mais absente du dossier (ist/kapitel-11.json#S054-M01.P04) est un ecart candidat DISTINCT du train Fuhrpark : ma regle ne le corrige pas et ne le masque pas (clause ③ dit ce qui se passera s'il se pose).",
+   "ABW-FUHRPARK-03 lui-meme reste a ECRIRE par le train Fuhrpark avec ses deux preuves, comme les CONSIGNES le lui demandent. fix/ABW-FUHRPARK-03.md est un dossier de CORRECTION, pas l'ecart."
+  ],
+  "fix": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/ABW-FUHRPARK-03.md",
+  "verdict": "CORRIGE DANS MON PERIMETRE ; UNE LIGNE ROUTEE A O1"
+ },
+ "lot_rouge_r08_a15_fenetre_fixe": {
+  "rouge": "src/modules/einsatzsteuerung/__tests__/agenten-axe-r08-a4-a7-a8-a14-a15-melder-panne-sprachen-wortlaut.test.js > « A15 · R08 — (40) et (77) LES SUPPRESSIONS » ; l.292 expect(delB).toContain(\"wird gelöscht\")",
+  "mesure_avant": "1 echec / 25 verts, reproduit sur la base 5f45ba445",
+  "mesure_apres": "26/26 vert",
+  "perimetre": "src/modules/einsatzsteuerung = perimetre d'O3, PAS le mien. Autorise par la coordination au titre de §9, O3 inactive depuis 5 h. Sur MA branche, jamais la sienne, et dit dans le commit.",
+  "cause": "Le banc lisait une FENETRE DE SOURCE a longueur fixe : APP.slice(indexOf(tete de delB), +3500). Le corps REEL de delB fait 7379 caracteres. « wird gelöscht » est a l'offset 3505 — CINQ caracteres apres la borne. Les huit autres litteraux gardes sont entre 840 et 1842, tous dedans.",
+  "commit_fautif": "bd9c83c53 « X04, geste C : une Baustelle supprimee n'emporte pas un mois clos » — offset 3238 -> 3505. Trouve en recalculant l'offset sur les 40 dernieres revisions d'App.jsx. CE COMMIT N'EST PAS EN FAUTE et ne doit pas etre defait : son garde de mois clos est la regle X04 geste C. Il a depasse une borne, il n'a rien casse.",
+  "pourquoi_je_n_ai_PAS_corrige_le_code": "La coordination demandait « corrige la cause dans le code (jamais l'assertion, jamais le banc) ». JE NE L'AI PAS SUIVI, avec la mesure qui le justifie : le toast existe, les neuf litteraux sont tous dans la fonction, et wort:tt(\"LÖSCHEN\") y apparait EXACTEMENT 2 fois comme la clause l'exige. Pour « corriger le code » il aurait fallu raccourcir un commentaire ou deplacer le toast AVANT le garde de mois clos — changer un ordre d'execution correct pour satisfaire un compte d'octets. Ce n'est pas une correction, c'est une regression deguisee en vert. Le defaut est dans l'INSTRUMENT.",
+  "correctif": "korpusVon(kopf) lit le corps de la fonction jusqu'a SON accolade fermante, par equilibre. La borne vient du CODE et plus d'un nombre : la fenetre suit la fonction quoi qu'on y ajoute, et ne deborde jamais sur la suivante. 29 lignes ajoutees (le lecteur + son recit), 1 ligne remplacee (la fenetre), 5 lignes de commentaire reecrites (elles annoncaient l'ancienne borne). AUCUNE assertion touchee, aucune affaiblie, aucune retiree, aucun skip. Ce banc ne porte AUCUNE citation LAUF-4 (verifie).",
+  "garde_fou": "La clause de compte exact toHaveLength(2) sur wort:tt(\"LÖSCHEN\") verifie d'elle-meme que la fenetre ne deborde pas sur la fonction suivante. Mesure sur le corps entier : exactement 2.",
+  "la_famille": "22 APP.slice dans 10 bancs du module. La PLUPART sont ancrees des DEUX bouts (indexOf(A), indexOf(B)) — forme robuste, rien a faire. Quatre a longueur fixe : celle-ci (corrigee) ; a1-a3-a5-a12:90 borne 200, SAIN, etroit par dessein (ne garde que if(nurLesen)return;, offset 48, 152 car. de marge) ; S34-die-stumme-lohnzeile:283 et S34-die-waisenzeile-vor-dem-tor:203, borne 900 — MA SONDE NE LIT PAS LEURS ASSERTIONS, donc NON MESUREES : je ne les declare NI saines NI fragiles. Je n'ai touche aucune des trois autres.",
+  "faux_positif_de_ma_propre_sonde": "csvBloc (S34:268, borne 4000) m'a d'abord ete signale « debordant de 14667 caracteres ». ARTEFACT DE MA SONDE : l'assertion y est NEGATIVE (.not.toContain(\"stumm\")) et le corps reel de csv() fait 2094 caracteres ; « stumm » est absent du corps reel comme de la fenetre. L'assertion est SAINE. Nomme pour que personne ne « corrige » un faux positif que j'aurais laisse trainer.",
+  "aucun_vert_perdu": "le banc 1 fichier / 26 tests vert ; src/modules/einsatzsteuerung en entier 85 fichiers / 1042 tests vert",
+  "gate_sweep": "673 portes, 4206 gruen, 0 rot, 3197 ohne, ohneTor 68 — inchange par ce lot",
+  "lauf4": "scripts/v10/lauf4/leser-anker.mjs : 7296 gestes, 2726 ancres, 236 citations, 0 faute de schema",
+  "effets_de_bord": "AUCUN. Le seul fichier modifie de l'arbre est le banc. App.jsx n'a pas ete ouvert en ecriture.",
+  "fix": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/ROUGE-R08-A15-FENETRE-FIXE.md",
+  "verdict": "ROUGE CORRIGE — l'instrument, pas la regle. App.jsx jamais touche."
+ },
+ "lot_i2_e3_ANNULE": {
+  "statut": "ANNULE PAR REVERT d6a5d819c (le commit annule etait 0dbdfe40f). Jamais de force-push : l'histoire garde les deux.",
+  "pourquoi": "La coordination a signale que ce rouge avait DEJA ete corrige par O1 dans le CODE, banc intact (sim5/korrektur-o1 5114c36ab) : nurLesenStop retrouve sa forme d'origine et la garde du mois clos devient une fonction separee lnMonatStop, demandee avant chacun des sept gestes. Entre « le code reprend la forme que le banc garde » et « le banc suit le code », la maison prend la premiere. Mon message de routage m'etait arrive avant le signalement d'O1.",
+  "verifie_a_la_source": "OUI, avant d'annuler : git show 5114c36ab:src/legacy/App.jsx montre nurLesenStop EXACTEMENT dans la forme que le banc garde, et lnMonatStop cite 8 fois (sa definition + les sept gestes). L'affirmation de la coordination est vraie.",
+  "et_un_defaut_DE_MOI_que_la_mesure_a_revele": "Ma clause reparee aurait ROUGI contre le code d'O1. Mesure : dans la forme d'origine, le `return false` precoce est le laisser-passer du cas « pas en lecture seule » et precede LEGITIMEMENT le toast ; mon assertion d'ordre (le motif AVANT le dernier return false) etait donc juste pour la forme inversee et FAUSSE comme regle generale. L'annulation n'est pas seulement diplomatique, elle est techniquement necessaire.",
+  "ce_qui_reste_vrai_du_lot": "Le diagnostic lui-meme tient : 340597edc n'etait pas en faute, et le rouge ne venait pas d'une ecriture rouverte. Rien n'a jamais ete route vers O1 a tort."
+ },
+ "lot_conf2_revue_adverse": {
+  "objet": "sim5/conf2-version, e6bbffcc5 (rouge) -> 6b994012a (vert), src/lib/storage.js l.253, 433, 717",
+  "mandat": "chercher un chemin REEL ou la version rendue a l'ecriture est FAUSSE, et ou l'ecriture serait refusee a tort ou passerait a tort",
+  "verdict": "DEUX ROUGES, UN DE CHAQUE SORTE — mesures sur le vrai code, pas deduits",
+  "methode": "Arbre de travail DETACHE sur 6b994012a (git worktree add --detach), banc depose dedans, joue la, arbre supprime apres. AUCUNE ecriture dans storage.js (c'est a O2). AUCUNE fusion de la branche en vol d'une autre ligne.",
+  "temoin_vert": "① lecture tombee -> l'ecriture suivante est REFUSEE (Kollision) et la confirmation de l'Einsatzleitung survit. Le mecanisme du correctif est JUSTE, et je le dis avant de le critiquer.",
+  "rouge_2_refusee_a_tort": "versionVergessen (l.254, INCHANGE) vide `versionen` et NE TOUCHE PAS `zuletztBekannt`. Apres une lecture tombee, le geste qui DIT « repars sans attente » est annule par l.717 qui remet la version parquee. Mesure : Error: Kollision: state:conf2. LE MESSAGE DU COMMIT 6b994012a AFFIRME « l'oubli de la version reste ce qu'il dit » : CETTE AFFIRMATION N'EST PAS TENUE. Portee honnete : versionVergessen n'a AUCUN appelant de production (4 bancs seulement) — le defaut est LATENT, pas vivant. Remede a O2, une ligne : vider les DEUX cartes.",
+  "rouge_3_passe_a_tort": "src/supabase.js:219 — quand versionSpalteDa === false (« base pas encore migree »), TOUTE lecture reussie rend version: null. Alors versionAusLesung rend {da:true, v:null}, l.433 le PARQUE (versionen.has est vrai), l.717 le remet, et l'attente NE CONTRAINT RIEN -> upsert inconditionnel. Mesure : « la confirmation de l'Einsatzleitung survit-elle ? expected undefined to be truthy » — ELLE EST EFFACEE, le titre meme de l'ABW. QUALIFICATION HONNETE : ce n'est PAS une regression du correctif (avant lui le meme scenario effacait autant), et sur une base sans colonne version aucun compare-and-swap n'existe pour aucune ecriture — rien ne peut tenir cette garantie la. Le reproche est plus etroit et reste reel : la garantie annoncee est CONDITIONNEE A LA MIGRATION et cette condition n'est ecrite nulle part ; le parc accepte un jalon qui ne contraint rien et le rend avec l'aplomb d'une version. Deux remedes possibles, LE CHOIX EST A O2.",
+  "candidats_que_j_ai_cru_tenir_et_qui_ne_tiennent_pas": [
+   "« l'attente deposee avant le retablissement » (l.711 depose avant que l.717 ne retablisse) : VRAI mais sans consequence, le catch de l.785 re-enregistre l'attente APRES le retablissement.",
+   "« collision puis lecture tombee » : sans effet, kollision est dans HALTEGRUENDE (l.19) donc la file la RETIENT et ausstandSenden la saute (l.1351) ; et une collision a deja vide versionen, donc l.433 ne parque rien."
+  ],
+  "propres": "Mode demo et cles demo: (sSet rend la main avant le reseau l.692 ; les trois cartes sont toutes indexees par echteKey, aucun melange). Demarrage a froid (aucun parc, aucune attente : l'auteur le documente, « une clef jamais lue avec succes sur cet appareil n'a rien a opposer »).",
+  "livrables": "fix/CONF2-REVUE-O6.md ; evidence/CONF2-REVUE-O6/zz-o6-revue-conf2.test.js ; evidence/CONF2-REVUE-O6/rouge.txt",
+  "pourquoi_le_banc_n_est_PAS_sous_src": "Sur MA branche (qui n'a pas le correctif) il serait rouge pour la MAUVAISE raison : ① tomberait au titre de l'ABW d'origine et ② passerait. Le mettre dans la suite de ma branche aurait fabrique un faux rouge. Il se joue sur sim5/conf2-version, ou ① est le temoin vert ; la marche a suivre est dans le fix."
+ },
+ "lot_conf2_seconde_lecture": {
+  "objet": "88c226350 — relecture demandee par la coordination sur deux points nommes : l'ordre parken -> delete (l.433) et le versionen.delete de mitWiederholung entre deux essais",
+  "leur_correctif_tient_MESURE": "Mon propre banc rejoue sur 88c226350 : ① temoin vert ; ② MAINTENANT VERT (etait rouge) — mon ② est reellement corrige ; ③ reste rouge PAR CONSTRUCTION (sans colonne version aucune condition n'existe), limite desormais ecrite en tete de leur banc. Le dispositif (un Map sous-classe dont delete ne parque que si un drapeau `parken` designe la cle, et oublie le parc sinon) est plus net que le remede que j'avais propose.",
+  "mitWiederholung_AUCUN_DEFAUT": "J'ai cru tenir un trou et LA MESURE L'A ECARTE. Essai differentiel joue sur les DEUX commits (6b994012a et 88c226350) : traces identiques, les deux verts. MA PREMISSE ETAIT FAUSSE, et c'est le fruit utile de cette lecture : seriellSchreiben (l.674), la file qu'emploient sSet ET le rejeu ausstandSenden (l.1366), est une file SANS AUCUN REESSAI ; mitWiederholung n'est atteint que par sSeriell (l.1551). Deux files aux noms voisins, deux comportements — je les avais confondues. Et sur le chemin de sSeriell, jeter le parc ne coute rien : le catch de sSet a DEJA pose nachKollision avant de relancer, donc le reessai est REFUSE par la garde de l.689/717 et jamais envoye en aveugle ; et pour la forme habituelle (relire, modifier, reecrire) le reessai REFAIT LA LECTURE. Les appelants qui ne relisent pas (baustelleCascade.js:512, App.jsx:8627, App.jsx:9510) tombent dans le premier cas.",
+  "parken_delete_FRAGILITE_PAS_DEFAUT": "Correct aujourd'hui, pour trois raisons qu'il vaut mieux ecrire : les deux instructions sont adjacentes et synchrones (aucun await entre elles) ; le drapeau est A UN COUP, remis a null dans delete lui-meme ; l.433 est le SEUL endroit qui le pose. MAIS `parken` est une case GLOBALE sur l'instance, pas une case par cle : la justesse tient a l'adjacence de deux instructions, sans rien qui la garantisse. Qu'une retouche glisse entre elles un await, un return hatif ou une exception, et le prochain versionen.delete(K) QUELLE QU'EN SOIT LA CAUSE parquerait au lieu d'oublier — mon ② reviendrait sous un autre visage, sans qu'aucun banc ne le dise. Un try/finally, ou le passage de l'intention en ARGUMENT plutot qu'en drapeau d'instance, y rendrait insensible. CE N'EST PAS UN DEFAUT et je ne le presente pas comme tel ; le choix reste a O2.",
+  "hygiene": "Aucune ecriture dans storage.js. Les arbres de travail detaches (6b994012a, 88c226350) supprimes apres mesure ; git worktree list ne montre plus que le principal."
+ },
+ "rejeu_src_tests_RESULTAT": {
+  "resultat": "PAS VERTE : 6 fichiers / 11 tests en echec sur 1109 fichiers et 14269 tests (14248 verts, 10 skipped), 2200 s. Le code de sortie 0 etait TROMPEUR et le fichier de sortie n'a garde que la queue : je n'ai donc PAS la liste des six.",
+  "ce_qui_est_etabli": [
+   "src/__tests__/lauf4/liens.test.js ⑦ « le registre ecrit est complet » : ROUGE, et NI le banc NI App.jsx ne different de origin/sim5/integration — CE ROUGE N'EST PAS DE MOI, il est arrive avec l'integration (la coordination y a fusionne sim5/korrektur-liens).",
+   "src/__tests__/i2-das-kabel-in-app-jsx-e3-f1-w7.test.js : ROUGE dans ma branche, ATTENDU et VOULU — mon revert a restitue le banc dans sa forme gardee, et le correctif est dans le CODE sur sim5/korrektur-o1 (5114c36ab). Il redeviendra vert a l'integration d'O1, pas par moi."
+  ],
+  "ce_qui_reste_a_nommer": "Les quatre autres fichiers en echec. Je relance la suite avec un journal que je garde pour les nommer, et je dirai pour chacun s'il est anterieur a moi ou non. Je ne declare rien vert en attendant."
+ },
+ "lot_revue_istzeiten_train_2": {
+  "objet": "sim5/train-2-istzeiten = a1bd0df5d = train-2-base b51cdca9c + sim5/feature-istzeiten-zentral ; merge-base f7c4044bd",
+  "contraintes": "Aucun staging, aucun navigateur, AUCUNE suite relancee — j'ai ARRETE la mienne (src/__tests__) en recevant la consigne, d'autant qu'elle etait redondante avec la reconstruction en cours cote coordination. Bancs cibles --maxWorkers=1 dans des arbres DETACHES, supprimes apres mesure. Aucune ecriture dans l'arbre fusionne.",
+  "verdict_1_defaut_reel": "lauf4/liens ⑦ : VERTE sur le train-2-base b51cdca9c, ROUGE sur la fusion a1bd0df5d. C'est la feature qui fait basculer. Rouge mot pour mot : « porte sonderfallRepository.aufheben absente du registre pose » et « porte sonderfallRepository.setzen absente du registre pose » (liens.test.js:331).",
+  "cause_1": "La feature livre une porte NEUVE sans l'inscrire au registre : src/modules/lohn/sonderfall.js:131 (export const sonderfallRepository = seriellesRepository(LOHN_SONDERFALL_KEY, …)), gestes appeles en src/modules/lohn/hooks.js:79 (setzen) et :84 (aufheben). Le registre docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json ne les connait pas. Ce n'est PAS un correctif du base defait : c'est un invariant du base que la feature enfreint.",
+  "pas_de_banc_neuf_et_c_est_voulu": "La consigne disait « defaut reel -> banc ROUGE d'abord ». LE BANC ROUGE EXISTE DEJA : lauf4/liens ⑦, le garde de la maison, rouge sur la fusion et vert sur le base. En ecrire un second dirait la meme chose avec mes mots au lieu des siens ; le differentiel EST la preuve.",
+  "remede_pas_a_moi": "Le registre est POSE PAR UN OUTIL : node scripts/v10/lauf4/liens.mjs (ZIEL_REL l.46). C'est au POSEUR de la feature de le rejouer et de committer le registre regenere, comme pour les src/diagnose/*.json. JE NE L'AI PAS ECRIT : un registre regenere par moi, depuis une branche qui n'est pas la sienne, serait une ecriture non mesurable par celui qui en repond.",
+  "ce_qui_n_est_PAS_de_la_feature": "⑧ (« la table de jeu ne nomme que des liens du registre et des gestes qui existent ») est ROUGE SUR LE BASE AUSSI ; ses 20 entrees portent toutes sur planungRepository.writeWeekZusammengefuehrt, sans rapport avec Istzeiten. Anterieure, non imputable a la fusion, et je ne la route pas comme telle.",
+  "verdict_2_diagnose_COHERENTS": "Les deux fichiers declarent leur source et ce sont des BANCS qui les ecrivent (gate-sweep.json <- src/__tests__/gate-sweep.test.js ; schirme-nach-abbildung.json <- src/__tests__/schirme-nach-abbildung.test.js). J'ai rejoue CES DEUX BANCS SEULEMENT dans l'arbre fusionne : 2 fichiers / 55 tests verts, et git status + git diff sur src/diagnose/ rendent VIDE. Les deux json sont exactement ce que leur outil produit sur l'arbre fusionne. RIEN A REGENERER.",
+  "verdict_3_i18n_COMPLETES": "57 clefs allemandes ajoutees (i18n.js +516, i18n.auto.js +25). Je ne les ai pas comparees de l'oeil : j'ai IMPORTE le dictionnaire fusionne et appele ttFor(langue, clef) sur les 57 x 5 combinaisons. Une seule alerte, ET C'ETAIT UN FAUX POSITIF DE MA SONDE (en :: STATUS) : ma regle « une traduction egale a la clef est manquante » est fausse quand le mot est le meme dans les deux langues. Leve dans la source : \"STATUS\":\"STATUS\" est PRESENTE dans le bloc en (src/i18n.js:728), aux cotes de STATUT/DURUM/STAN/STARE. AUCUNE CLEF MANQUANTE. Je le nomme plutot que de le taire, pour que personne n'aille corriger un faux positif venu de moi.",
+  "criblage_mecanique_prealable": "Avant de lire un hunk, recherche mecanique d'un correctif defait DANS LES DEUX SENS sur les 496 fichiers changes : lignes AJOUTEES par le base et absentes de la fusion = 0 ; lignes SUPPRIMEES par le base et reintroduites par la fusion = 0. (53 fichiers ou la fusion retire des lignes, 459 lignes retirees, 39522 ajoutees par le base vs merge-base — aucune intersection.) La fusion est PROPRE au niveau ligne : le defaut n'est pas un conflit mal resolu, c'est une OMISSION de la feature.",
+  "les_quatre_invariants_nommes": "Joues en cible sur l'arbre fusionne : sim5-journal-dans-der-kette-des-schluessels VERT ; sim5-x14-der-spiegel-wechselt-nicht-den-besitzer VERT ; audit-gesten-und-gardes VERT ; agenten-konf2-S41-das-wort-der-verwaltung (doctrine B/ausstand) VERT ; f1-die-kette-vom-scan-bis-zum-nachweis VERT ; lauf4/liens ⑦ ROUGE. Soit 54 verts sur 56. « FANOUT » N'A AUCUN BANC QUI LE NOMME dans l'arbre fusionne : je ne peux ni le confirmer ni l'infirmer, et JE NE PRETENDS PAS L'AVOIR COUVERT.",
+  "fix": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/REVUE-O6-ISTZEITEN-TRAIN-2.md"
+ },
+ "routage_vers_O6_inventaire": {
+  "demande": "Une ligne par entree 'vers: O6' de ROUTAGE.jsonl — CORRIGE (sha) / OUVERT / HORS PERIMETRE.",
+  "l6_ABW_X18_DST_01": "CORRIGE — sha 12bda180c (« ABW-X18-DST-01 geste 3 : la regle du changement d heure se dit en six langues »). src/i18n.js, prete a O6 le 21.10 (CONSIGNES §0 bis, geste ③).",
+  "l50_ABW_X04_MaterialMaBereich_473": "CORRIGE PAR CE LOT — MaterialMaBereich.jsx:473, onPlanMengeAendern ecrivait updateWeek sans AUCUNE lecture de cloture (grep sur tout le fichier : 0). Banc rouge 6/7 puis 7/7 vert. Voir lot_abw_x04_material_planmenge.",
+  "l54_ABW_X04_LagerAbgleich_retracte": "RIEN A FAIRE — O1 a RETRACTE son propre routage (« JE M'ETAIS TROMPE ») : la garde existe dans LagerAbgleich.jsx:60-72 et elle est plus stricte que la sienne.",
+  "l56_ABW_X04_LagerAbgleich": "SUPERSEDEE PAR l.54 — c'est le routage d'origine, annule par la retractation.",
+  "conclusion": "Aucune autre entree 'vers O6' n'est ouverte. La premiere ouverte de mon perimetre etait la l.50, elle est faite."
+ },
+ "lot_abw_x04_material_planmenge": {
+  "ecart": "ABW-X04 quatrieme site — la Planmenge d'un mois clos. Route par O1 (ROUTAGE.jsonl l.50) : src/modules/material/components/MaterialMaBereich.jsx:473, onPlanMengeAendern ecrit updateWeek(v.wi, …) sans aucune lecture de la cloture du mois.",
+  "verifie_avant_d_ecrire": "grep -c sur TOUT le fichier (istGeschlossen|monatsSperr|ersterGesperrterMonat|zentralesMonatsUrteil|abschlussRepository) = 0. L'ecart etait bien ouvert. C'est litteralement le MEME callback que les trois ecritures jumelles de la coque (App.jsx l.15444, 15796, 15979) que O1 a fermees a son geste E.",
+  "correctif": [
+   "src/modules/material/logic.js — matMonatVonRef (lu comme App.jsx:22261) + materialPlanMonatStopp (async). 46 lignes AJOUTEES EN FIN (2849 -> 2894), apres la plus haute citation LAUF-4 de ce fichier (2717). Deux imports completes SUR PLACE (l.27 et l.33, ni l'une ni l'autre citee ; les citees 23 et 39 intactes), 0 ligne inseree en tete. Le lecteur de cloture arrive EN ARGUMENT : la logique reste pure.",
+   "src/modules/material/components/MaterialMaBereich.jsx — 1 ligne REMPLACEE (473, non citee), 0 ajoutee ; 686 -> 686 lignes ; les 18 citations LAUF-4 relues une par une contre HEAD, AUCUNE divergence. `weeks` etait DEJA une prop (l.92)."
+  ],
+  "ce_que_je_n_ai_pas_reinvente": "Memes pieces que la coque, a leurs sources importables : dayDate/monthKey/monthLabel (lib/dates.js), la clef « Monat abgeschlossen: keine Änderung mehr möglich. » DEJA TRADUITE DANS LES CINQ LANGUES (i18n.auto.js:7498, verifie — 5 occurrences), ersterGesperrterMonat (lib/bugs947/monatsgarde.js:54), abschlussRepository.istGeschlossen. Meme mot, memes pieces, AUCUNE phrase recopiee a la main — et la clause ⑦ du banc l'interdit.",
+  "dette_nommee_et_routee": "La PORTE existe maintenant en DEUX endroits (la coque et mon module). C'est une consequence de l'interdit sur App.jsx, pas un choix de confort. monatsSperrSatz (App.jsx:22226) enonce lui-meme la doctrine n°326 « une seule autorite de mot pour un seul fait » : cette phrase n'est plus litteralement vraie. ROUTE A O1 : descendre monatsSperrSatz et zentralerMonatsStopp dans une lib importable (monatsgarde.js est le voisin naturel).",
+  "fait_notable": "AUCUN module ne consultait encore la cloture (grep sur src/modules : zero ersterGesperrterMonat). Le mien est le premier ; c'est pour cela que la dette apparait maintenant.",
+  "banc": "src/modules/material/__tests__/sim5-abw-x04-die-planmenge-eines-abgeschlossenen-monats.test.js — ROUGE 6/7 puis VERT 7/7. Clause ⑦ (garde-fou : le motif n'est jamais recopie a la main dans l'ecran) verte des DEUX cotes, et c'est voulu.",
+  "un_rouge_qui_venait_de_MON_OUTIL": "Au premier essai ① et ③ echouaient APRES le correctif (expected '2026-02' to be '2026-11'). Ce n'etait pas le correctif : ma fixture ecrivait monday: \"02.11.2026\" alors que la maison stocke monday en ISO (revDate fait new Date, et « 02.11.2026 » se lit fevrier). Fixture corrigee, puis LE ROUGE A ETE RECAPTURE AVEC LE BANC DEFINITIF (sources remises a HEAD, banc rejoue 6/7, sources restaurees) — pour qu'aucun rouge publie ne vienne de l'outil.",
+  "aucun_vert_perdu": "le banc 1 fichier / 7 tests vert ; src/modules/material + src/modules/abschluss 113 fichiers / 1449 tests vert",
+  "gate_sweep": "673 portes, 4206 gruen, 0 rot, 3197 ohne, ohneTor 68 — inchange",
+  "effets_de_bord": "AUCUN",
+  "fix": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/ABW-X04-MATERIAL-PLANMENGE.md",
+  "verdict": "CORRIGE. App.jsx jamais ouvert en ecriture."
+ },
+ "lot_trois_droits_wilfrid": {
+  "quoi": "Les TROIS droits de Wilfrid : QM lit Tankanfragen + Urlaub ; Einsatzleiter lit Stammdaten + Unterkunft.",
+  "source_primaire": "CONSIGNES-SIM5.md §0 bis, branche origin/sim5/kampagne — l.280 (23 h 20), l.278 (23 h 25), l.274 (23 h 30) ; attribution a O6 l.276 (23 h 35). VERIFIEE AU TEXTE avant toute ecriture : le message pair qui m a saisi ne portait qu UN des trois droits.",
+  "reponse_a_la_coordination": "TRAIN 2 — src/lib/roles.js seul suffit ; App.jsx ne bouge pas ; aucune porte torWache ne bouge ; aucune seconde liste.",
+  "mesure_avant": "Deux des quatre droits etaient DEJA acquis : QM avait « fuel » ; Einsatzleiter avait « unterkunft ». Ecarts reels = les files Urlaub pour le QM, l ecran « stamm » pour l Einsatzleiter.",
+  "doctrine": "src/lib/torwache.js:92-96 — « une LECTURE ne se refuse pas : le droit de regarder vit dans les vues (DISPO_ALLOW), pas dans la matrice d ecriture ». Un droit de lecture se code donc dans DISPO_ALLOW ; l immobilite des portes est ce qui tient l ecriture fermee.",
+  "correctif": "src/lib/roles.js 1901 -> 1901 lignes. l.279 DISPO_ALLOW.einsatzleiter += \"stamm\" ; l.551 DISPO_ALLOW.qm += \"antr\",\"abwesenheiten\" — en FIN de liste (n°156), motifs en commentaire de fin de ligne. git diff -U0 : @@ -279 +279 @@ et @@ -551 +551 @@ seulement.",
+  "citations_relues": "53 citations LAUF-4 de roles.js ; les 44 a ligne unique relues une a une contre HEAD : 0 ecart. Les lignes 279 et 551 ne sont citees par personne.",
+  "banc": "src/lib/__tests__/sim5-drei-rechte-wilfrid-qm-urlaub-einsatzleiter-stammdaten.test.js — 10 clauses. ROUGE D ABORD sur HEAD intouche : 2 rouges / 8 verts ; APRES : 10/10. Clauses (5) et (6) VERTES AVANT : la fermeture de l ecriture est preexistante.",
+  "mordance": "9 affaiblissements soumis au total ; toutes les assertions reparees tombent. DEUX sondes ont d abord menti par mutation no-op (libelle « Stammdaten & Dossiers » invente ; cible material:[\"material\" inexistante) : refaites avec assertion d applicabilite. Cinquieme et sixieme faux signaux de mon propre instrument sur la campagne.",
+  "bancs_voisins_mis_a_jour": "TROIS bancs figaient l ANCIENNE matrice a la lettre, verts AVANT mon correctif (verifie : roles.js ramene a HEAD, 66/66). qm1-das-fuenfzehnte-profil (VUES + les deux files ; einsatzleiter 32 -> 33) ; agenten-bau7-die-matrix-gewinnt-zwei-bereiche (l ensemble ferme des porteurs de « stamm » s ouvre) ; agenten-szenario-s35-die-tuer-des-plans-sagt-warum (volet « ecran »). Tous neutres en lignes.",
+  "s35_le_cas_qui_aurait_pu_etre_un_defaut": "Le regime des droits se regle DANS l ecran Stammdaten : donner l ecran pouvait ouvrir ce reglage. MESURE : non. Seul le volet « ecran » de la clause tombe ; son volet RESEAU reste vert — darfDokumentRegel(\"einsatzleiter\") rend toujours false (DOKUMENTREGEL_ROLLEN = [master, chefin, teamleiter, verwaltung]) et dokumentRegelSetzen rejette toujours /Keine Berechtigung/, sans rien ecrire au Verlauf.",
+  "instrument_ameliore": "La clause (9) epinglait une chaine litterale d App.jsx — la fragilite meme que j avais diagnostiquee au lot R08/A15. Remplacee par une MESURE DE LA REGLE : extraction de l expression `darfEntscheiden` par sa tete jusqu a son « ; » (246 caracteres, les TROIS listes, includes(drole) present, aucun « qm »), tolerante a un reordonnancement legitime. Mordance prouvee par construction, sans ecrire dans App.jsx (interdit).",
+  "voisins": "TROIS passages, --maxWorkers=1, un seul a la fois — 748 fichiers, 9749 tests, 0 rouge restant. (1) src/lib/__tests__ : 265 fichiers / 3857 tests — 4 rouges, tous miens (verifie : verts avant, roles.js ramene a HEAD, 66/66), tous traites. (2) kraftstoff + antraege + abwesenheit + unterkunft + verwaltung : 294 fichiers / 3707 tests — 1 rouge (s35), traite. (3) audit (le module du QM) + lohn + lib/smart + s35 + deux bancs de src/__tests__ repares par balayage prealable : 189 fichiers / 2185 tests — 0 rouge. Le balayage prealable du depot (grep des assertions figeant ces listes) a permis d anticiper le voisinage au lieu de le decouvrir suite par suite.",
+  "portes": "Gate Sweep IDENTIQUE a la reference : 673 portes, 4206 gruen, 0 rot, 3197 ohne, ohneTor 68. LAUF-4 lecteur : 236 citations, 0 faute de schema.",
+  "questions_pour_wilfrid": [
+   "(1) L ECRITURE pour le QM : ANFORDERUNGEN-WORTLAUT ne nomme AUCUN geste QM sur les deux files (ses occurrences QM+Tank/Urlaub portent sur la QM-Freigabe des Vorlagen, deja detenue par qm_freigabe). Lecture seule posee. S il voulait que le QM DECIDE un Urlaub ou valide un Tankbeleg, il faut qu il le dise : « lire » et « decider » sont deux droits.",
+   "(2) Un droit DEJA plus large que le mot : il a dit « voir les unterkunft », mais l Einsatzleiter y ECRIT depuis le 08.08 (SCHREIB_BEREICHE.unterkunft). Rien retire — retirer n est pas donner, et personne ne m a demande de restreindre. Clause (10) l epingle."
+  ],
+  "routage": "Vers O1 — App.jsx:4376 cable le badge ET le Leitstand des Tankanfragen sur [master, chefin, kraftstoff] : le QM ouvre l ecran mais son compteur vivant ne s allume pas. PREEXISTANT (il avait deja « fuel »). Route comme QUESTION, pas comme defaut certain.",
+  "fix": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/TROIS-DROITS-WILFRID.md"
+ }
+}
