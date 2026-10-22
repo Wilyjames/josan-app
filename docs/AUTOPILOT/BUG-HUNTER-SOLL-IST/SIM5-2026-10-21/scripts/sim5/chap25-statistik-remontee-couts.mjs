@@ -97,6 +97,21 @@ async function main() {
       // ---- Kosten-Zuordnung (statzuord) : clause 26 (Pauschal/par-Baustelle)
       //      + Kosteninventar (clause 27, meme ecran) ----
       out.kosten_zuordnung = await ouvrirEcran(c.page, dir, "Kosten-Zuordnung", "01-kosten-zuordnung");
+      // Repere lot A (4b2a06171, relaye par le coordinateur 22h35 UTC reel) :
+      // `.st-seaue` n'existe plus -- chaque seau est desormais une ligne
+      // `.hint` avec son libelle traduit (marque 💠), l'explication en
+      // `.hint.muted`. But : verifier que le seau "sans chantier" (couts
+      // Gemeinkosten/nicht umgelegt) apparait bien comme une ligne NOMMEE
+      // ici, pas juste une legende, une fois le train 3 pose.
+      if (out.kosten_zuordnung.present) {
+        out.kosten_zuordnung_hints = await c.page.locator(".hint").evaluateAll((els) =>
+          els.map((e) => ({
+            texte: (e.textContent || "").replace(/\s+/g, " ").trim(),
+            muted: e.classList.contains("muted"),
+          })));
+        out.kosten_zuordnung_ligne_sans_chantier_visible = (out.kosten_zuordnung_hints || []).some((h) =>
+          !h.muted && /💠/.test(h.texte) && /sans chantier|ohne chantier|nicht umgelegt|kein(e)? chantier|Gemeinkosten/i.test(h.texte));
+      }
 
       // ---- Rentabilität je Baustelle (rentab) : S125, remontee des couts ----
       out.rentabilitaet = await ouvrirEcran(c.page, dir, "Rentabilität je Baustelle", "02-rentabilitaet");
