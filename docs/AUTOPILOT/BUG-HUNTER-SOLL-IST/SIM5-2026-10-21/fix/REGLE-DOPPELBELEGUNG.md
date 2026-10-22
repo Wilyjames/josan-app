@@ -392,3 +392,67 @@ C'est le même piège que j'avais déjà fermé au geste E.
 
 **Voisins rejoués : 67 fichiers, zéro rouge.** Gate Sweep **4206 gruen · rot:0 ·
 ohne:3197 · ohneTor:68**, inchangé pour la huitième fois. ESLint propre.
+
+---
+
+## 9. LA PUCE « Doppel » À CLEF NORMALISÉE (§0 bis, 22.10 19 h 05)
+
+Banc : `src/__tests__/sim5-doppel-die-puce-findet-den-namen-mit-zwei-leerzeichen.test.js`
+(17 clauses) · **rouge d'abord 5/12, puis 17 verts.**
+
+L'autorisation de reformuler trois regex de deux bancs d'autres lots n'est pas
+venue d'un message : elle est **écrite dans `CONSIGNES-SIM5.md` l.272 sur
+`origin/sim5/kampagne`**, datée, signée, avec sa condition — « exige exactement
+la forme normalisée de la MÊME colonne, continue de refuser `abgerechnet`,
+n'accepte AUCUNE autre forme : une reformulation plus ÉTROITE, jamais plus
+large ». Je l'ai vérifiée à la source avant d'y toucher.
+
+**L'écart, joué pour de vrai** (bloc ①, avec le vrai `weekEinsaetze`) : deux
+Kästen, le même mercredi, le même homme — « Adel  Mansour » d'un côté (deux
+espaces, champ libre à datalist), « Adel Mansour » de l'autre. `weekEinsaetze`
+range les **deux** sous `gm = "Adel Mansour"`, donc sous la clef
+`"Adel Mansour|2"` ; le lecteur d'`App.jsx` interrogeait la carte avec
+`pd.gemeldet`, la valeur **brute** de la case, soit `"Adel  Mansour|2"` →
+`undefined`. **Doublon réel, puce muette.** Et la casse de même : `clean` ne la
+replie pas, donc « adel mansour » et « Adel Mansour » restaient deux clefs des
+DEUX côtés.
+
+C'est le **n°321**, et le **n°393** l'a fermé mot pour mot pour la carte
+voisine. Dans la **même fonction** d'`App.jsx`, `monthH`, `weekH` et `ruheJeTag`
+passent toutes par `namensSchluessel` : `dayCount` était le **cinquième**
+lecteur, le seul resté brut.
+
+**Cinq remplacements 1:1**, aucune ligne ajoutée : la pose (`7801`) et les
+quatre relectures (`10131`, `10183`, `10773` ×2, `10854`).
+
+**La décision de Wilfrid du 09.10 est intacte**, et le bloc ④ la tient
+négativement : aucune lecture de `dayCount`/`dayWo` ne mentionne `abgerechnet`
+ni `effektiveZelle`, et la carte se range toujours sur `e.gm`, jamais sur
+`e.name`.
+
+**Les trois regex, avant → après** (chacune a reçu **en plus** un refus
+explicite, donc elles sont strictement plus étroites) :
+
+| banc | avant | après |
+|---|---|---|
+| `wortlaut-435-436:83` | `/const dbl=pd\.gemeldet&&dayCount\[pd\.gemeldet\+"\|"\+d\]>1/` | `…dayCount\[namensSchluessel\(pd\.gemeldet\)\+"\|"\+d\]>1/` + `not.toMatch(/dayCount\[pd\.gemeldet\+/)` |
+| `wortlaut-435-436:84` | `/doppelt:!!\(pd\.gemeldet&&dayCount\[pd\.gemeldet\+"\|"\+d\]>1\)/` | `…namensSchluessel\(pd\.gemeldet\)…` + `not.toMatch(/dayCount\[[^\]]*abgerechnet/)` |
+| `abgerechnet-traegt-die-zahlen:49` | `/dayCount\[pd\.gemeldet\+"\|"\+d\]/` | `…namensSchluessel\(pd\.gemeldet\)…` + les **deux** refus ci-dessus |
+
+Le bloc ⑤ de mon banc garde cette condition du dehors, et sur la propriété
+juste : la forme brute **peut** reparaître dans ces bancs, mais **jamais comme
+une exigence** — seulement dans un `not.toMatch`. Une première version de ma
+clause disait « elle a disparu » et se mordait la queue ; corrigée.
+
+**Voisins : 182 fichiers rejoués, zéro rouge.** Gate Sweep **4206 gruen · rot:0**,
+inchangé pour la neuvième fois. ESLint propre.
+
+### Et le rouge `i2` que la coordination signalait : déjà corrigé
+
+Le coordinateur signalait `i2-das-kabel-in-app-jsx-e3-f1-w7` rouge sur
+`6e07d3347`. C'est le rouge du §8 ci-dessus. `git log -S` sur la ligne épinglée
+nomme la cause : **`340597edc`** — mon geste B — et **`5114c36ab`** la
+correction. `6e07d3347` vit sur `origin/sim5-koordinateur`, une branche qui porte
+mon geste B **sans** ma réparation : le banc y est donc encore rouge, et il
+redeviendra vert à l'intégration de `sim5/korrektur-o1`. Rien à faire de plus de
+mon côté ; sur ma branche, 22 verts.
