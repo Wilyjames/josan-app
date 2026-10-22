@@ -3714,3 +3714,5 @@ Preuve complète : `evidence/CRENEAU-TOUR2-S1MA-p-sim5-m01/`,
 554-1-KW43-SANS-EINSATZ`. **Créneau rendu**, sans forcer M02/M04/M05 (même
 résultat très probable, cause déjà confirmée 2/5). **Lohn : votre créneau
 est ouvert.**
+
+**22.10, 23 h 36 (reel) — train 2 : nouvelle tete cc61e6dc6, le shard 4 seul se rejoue.** Suite sous serrure sur fb28b58a7 : 36 141 verts, 1 rouge (i2-das-kabel-in-app-jsx-e3-f1-w7, 4e banc de la famille `stamm` figeant les porteurs avant le droit Einsatzleiter → Stammdaten, absent de BEFUNDE-M4), corrige par le coordinateur en deux lignes 1:1 → cc61e6dc6 (27/27 sous serrure) ; Gate Sweep relu apres la suite : 673 portes, 4206 verts, 0 rouge, identique au commite. Verifie par la coordination principale : `git diff --stat fb28b58a7 cc61e6dc6` = ce seul fichier de banc, 2 lignes ; build de cc61e6dc6 = le MEME bundle (index-6_SYAMZ3.js, 2 045 881 octets, md5 05689dad3178). Decision : le shard 4/4 rejoue sur cc61e6dc6 suffit (les shards 1 a 3 portent des fichiers identiques). Pose du staging au « SUITE VERTE cc61e6dc6 », arbre de pose deja sur cc61e6dc6.
