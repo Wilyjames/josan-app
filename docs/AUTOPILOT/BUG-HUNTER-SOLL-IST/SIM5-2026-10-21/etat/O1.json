@@ -3,7 +3,7 @@
   "titre": "la coque",
   "modele": "claude-opus-5",
   "branche": "sim5/korrektur-o1",
-  "maj_le": "2026-10-22, 23 h 35 — champ de date : mesure livree, calibre ROUTE (une mesure au pixel ne se defait pas par un calcul)",
+  "maj_le": "2026-10-22, 23 h 50 — .aufg-filter : faux positif retire de la famille, et la moitie manquante du motif routee a O7",
   "etat": "LOT X04 RENDU, POUSSE EN CINQ GESTES. L'ecart X04 prouve a l'ecran (ABW-X04-LOHNMONAT-LO-SETZEN) est corrige A LA CAUSE, et pas seulement au bouton que la mesure a clique : la cloture CENTRALE du mois entre dans la coque par l'autorite DEJA unique de la maison (ersterGesperrterMonat, src/lib/bugs947/monatsgarde.js), avec le mot du Wochenplan et le bouton qui le dit avant le clic. Le recensement demande par la coordination (10 h 40, « pas ce seul bouton ») est fait sur tout App.jsx : neuf chemins de la meme famille, CINQ fermes (le plus prouve, le plus large, le plus grave, le mieux justifie, et les trois qui visent une AUTRE semaine), QUATRE restent nommes avec leur ligne et leur recette, QUATRE sont routes hors perimetre. src/lib n'est pas touche. Rien n'est deploye, rien n'est relu a l'ecran : les deux appartiennent a d'autres.",
   "base": {
     "fondu": [
@@ -613,6 +613,13 @@
       "ce_que_je_livre_quand_meme": "src/__tests__/sim5-x16-lang-21-25-das-datumfeld-ist-auf-seinen-laengsten-inhalt-kalibriert.test.js, 9/9. Il n'epingle NI 14 NI 19 : il garde l'ARITHMETIQUE que rien ne consignait (les trois contenus, leurs longueurs dans les six langues, l'italique de l'invitation, et que le second terme EST la somme des retraits du calque). Il restera vert quelle que soit la reponse. Ce qui serait faux : le laisser ROUGE pour marquer un desaccord, ou le rendre vert en BAISSANT le besoin.",
       "un_bug_de_mon_banc_trouve_en_le_jouant": "styles.js est un GABARIT : une regle comme .datum-feld.leer .datum-anzeige{color:<interpolation>;font-style:italic} fait qu'une fenetre [^}]* s'arrete a l'accolade de l'interpolation et manque la MOITIE de la regle — font-style:italic tombait hors de la fenetre. Les interpolations sont desormais neutralisees avant toute lecture. Quatrieme bug de mes propres bancs trouve ce soir, et le quatrieme trouve AVANT d'accuser quoi que ce soit.",
       "voisins": "les 14 bancs qui citent datum-feld/datum-anzeige/DatumFeld/14ch : 0 rouge apres le retour a 14ch (harmonie-planung 5/5) · mon banc 9/9 · gate-sweep 4206 gruen rot 0"
+    },
+    "geste_4_VERDICT_PAS_UN_ECART": {
+      "abw": "ABW-X16-LANG-18/22, volet .aufg-filter",
+      "verdict": "PAS UN ECART. Aucune ligne changee dans src/styles.js.",
+      "pourquoi": "La feuille l'enonce DEUX FOIS : styles.js:12252 (« les actions au pouce », puis overflow-x:auto/flex-wrap:nowrap/scrollbar-width:thin/flex:none) et styles.js:2908-2910 (Wortlaut 270 ①) qui en fait LE MOTIF DE LA MAISON — « la rangee defile dans son cadre, COMME LES FILTRES DES AUFGABEN ». Le contenu d'un defileur est plus large que son cadre : c'est le mecanisme, pas le defaut. Les quatre depassements croissants d'O7 (105, 134, 203, 416) sont la signature meme d'une rangee qui defile.",
+      "ce_que_le_verdict_a_livre_en_plus": "Le motif de la maison a DEUX moities, et la rangee des Aufgaben n'en a qu'une. styles.js:2910 dit aussi « ET L ECRAN RAMENE L ONGLET OUVERT AU MILIEU (LnManagementView, reiterRef) ». Verifie : LnManagementView.jsx:133/135/1171 a son reiterRef ; AufgabePanel.jsx:509 n'a AUCUN ref. A 375 px, si le filtre actif est une des dernieres puces, la barre s'ouvre sur les premieres et A L AIR de ne rien filtrer. Petit, mais vrai — et ce n'est pas la feuille, c'est src/modules/todo/, pas mon perimetre. Route a O7 avec les lignes du precedent a copier.",
+      "aucun_banc_ajoute": "La feuille porte deja, en toutes lettres et a deux endroits, la raison de cette forme. Un banc de plus ne dirait rien que ces deux commentaires ne disent mieux, et epinglerait des lignes qui peuvent bouger. Meme raisonnement que pour le plancher de .mi-body : on ne construit pas pour rien."
     }
   },
   "file_d_attente": {
