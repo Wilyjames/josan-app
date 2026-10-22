@@ -64,7 +64,10 @@ describe("Tankanfragen · la Bilanz charge la file sur la matrice", () => {
 
   it("③ `anfragen` de la Bilanz vient bien de cette file, et d'elle seule", () => {
     expect(APP).toMatch(/<Bilanz week=\{week\}[^>]*anfragen=\{bilanzLt\.anfragen\}/);
-    expect(APP.match(/useLeitstand\(\{enabled:/g) || [],
+    // et UNE SEULE porte pour la Bilanz : on compte `bilanzLt`, pas tous les
+    // `useLeitstand` du fichier — la vue Kraftstoff a le sien (l. 15024), et
+    // la premiere ecriture de cette clause les comptait ensemble.
+    expect(APP.match(/const bilanzLt=/g) || [],
       "une seule porte de chargement pour la Bilanz").toHaveLength(1);
   });
 });

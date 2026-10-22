@@ -148,7 +148,7 @@
   "lignes": "AuthGate.jsx, App.jsx, NavFaden.jsx et schale/gruppen.js gardent leur compte de lignes exact a chaque geste (numstat n pour n). gruppen.js est le premier de mes fichiers cite par le LAUF 4 par un numero de ligne INTERIEUR a une fonction (zeile 98, einheit gruppenSchreiben) : le compte de lignes ne suffisait pas, il a fallu que la l.98 porte encore l'ACTE cite.",
   "interdits": "aucun skip, aucun todo, aucune assertion affaiblie, aucun timeout hausse, aucun oracle ni registre regenere, aucune exemption du Gate Sweep, aucune migration, aucun compte staging, aucun navigateur, aucun deploiement"
  },
- "prochaine_action_exacte": "Attendre les 133 voisins de X04 et reparer tout rouge. Ensuite SAP/Share (A4) — et PAS AVANT la preuve d'ecran des creneaux 14/15 (S1-planung pose les valeurs a 00h50, S1-ma lit la carte a 01h00) : l'ordre est explicite. Reste aussi, non bloquant : ABW-A16-AKTE-PLAN (une ligne chez verwaltung) et les questions routees non tranchees.",
+ "prochaine_action_exacte": "Attendre les 239 voisins de la Bilanz (sous serrure) et reparer tout rouge. Puis A14 : la porte qui horodate elle-meme, le Verlauf, et le branchement pruefungen/onPunktGeprueft dans App.jsx — rouge d'abord, en sachant que la porte sera inerte chez moi jusqu'a la fusion de sim5/korrektur-checkliste-a14. Puis A16 (deja rendu, rien a refaire) et SAP/Share (ferme jusqu'a la preuve d'ecran).",
  "session": "SESSION CLOUD (la premiere d'O1 en cloud, ouverte apres que Wilfrid a autorise le cloud le 22.10 vers 13 h 20). La session LOCALE d'O1 avait rendu le lot X12/X14 le matin ; ce qui suit est un lot NEUF, sur la meme branche, fondu sur origin/sim5/kampagne.",
  "lot_x04_cloud_22_10": {
   "abw": "ABW-X04-LOHNMONAT-LO-SETZEN",
@@ -723,7 +723,8 @@
   "consigne_recue": "« git merge origin/sim5/korrektur-r26 » pour obtenir la serrure c018d8e19.",
   "ce_que_j_ai_fait": "PAS la fusion. Verifie d'abord : ma branche n'avait pas la serrure (vite.config.js:119), c018d8e19 est bien la tete de leur branche, et LA SERRURE NE FAIT QUE DEUX FICHIERS DE CODE sans dependance interne (src/__tests__/setup-netzsperre.mjs, src/__tests__/netzsperre.test.js) plus UNE ligne de setupFiles. git diff HEAD origin/sim5/korrektur-r26 = 555 fichiers, dont cinq migrations SQL et src/supabase.js : fusionner le lot d'un autre dans ma branche de correction est une DECISION DE TRAIN. Pris les deux fichiers un par un, ligne setupFiles en remplacement 1:1 (131 lignes inchangees). La coordination a reconnu que j'avais raison et en fait la consigne pour toutes les lignes.",
   "mesure_parce_qu_elle_est_globale": "Sentinelle netzsperre.test.js 5/5. Mes cinq bancs de la nuit : 13/13, 18/18, 10/10, 14/14, 21/21. Rejeu de la MEME liste de 161 voisins qui etait a 0 rouge sans elle : tout rouge serait imputable a la serrure et a rien d'autre.",
-  "commit": "8c5af2c91"
+  "commit": "8c5af2c91",
+  "verdict_de_la_mesure": "161/161, 0 rouge AVEC la serrure — exactement la liste qui etait a 0 rouge sans elle deux heures plus tot. La serrure ne coute rien, et je peux le dire avec la mesure et non d'apres leur preuve."
  },
  "production_fenetres_sans_serrure_UTC": {
   "pourquoi_cette_note": "La note de la serrure etablit que des bancs de cette maison emettaient de VRAIES requetes vers l'hote que src/supabase.js l.40 nomme PRODUKTION (jusqu'a seize par passe, rpc/sicherung_ablegen compris). Mes consignes disent « jamais la production » : je ne peux pas affirmer l'avoir tenu, et la coordination principale verifie. Heures prises au SYSTEME DE FICHIERS (stat), pas a ma memoire ; horloge du conteneur, UTC.",
@@ -761,5 +762,21 @@
   "ce_que_ces_quatre_fenetres_ne_couvrent_PAS": "Les bancs joues UN PAR UN entre et avant ces passes (mes propres bancs rouges puis verts, les sept voisins les plus exposes joues a la main, netzsperre.test.js, les rejeux apres correction). La fenetre SANS SERRURE n'est donc pas la somme des quatre : elle va du debut de cette session de travail a 20:57:55 UTC, instant ou le premier balayage AVEC serrure a demarre (bd1sohge1). Le plus ancien temoin horodate que je puisse produire pour le debut est 2026-10-22 11:38:42 UTC (creation du repertoire de session) ; je ne peux pas dater plus precisement le premier banc joue, et je ne le devine pas.",
   "depuis": "Plus un seul balayage sans la serrure.",
   "verdict_de_la_principale": "22.10 21:03 UTC, relaye par le coordinateur cloud : « La principale a verifie toute la soiree : rien ecrit en production. » C'est LEUR verification, pas la mienne : je ne l'ai pas refaite et je n'ai aucun moyen de la refaire (aucun compte staging, aucun navigateur, jamais la production). Je la consigne avec sa source plutot que de l'ecrire comme un fait que j'aurais etabli. Ce qui reste vrai de mon cote, et ne depend d'aucune verification : j'ai joue 682 fichiers de bancs sans la serrure, et il n'y en aura plus un seul."
+ },
+ "tank_bilanz_22_10": {
+  "ce_que_mon_geste_du_soir_avait_manque": "App.jsx:4376 alimente <Bilanz anfragen={bilanzLt.anfragen}> (l.5755) et chargeait sur une LISTE RECOPIEE. La matrice donne « bilanz » aux QUINZE profils et « fuel » a six : un QM qui ouvrait la Bilanz recevait une file VIDE. Meme defaut que celui corrige dans KraftstoffFuelView, dans un autre ecran. C'est O6 qui l'a mesure, pas moi.",
+  "l_autorite_juste": "Le droit de VOIR la file est la vue « fuel », pas « bilanz » : lire « bilanz » aurait charge la file pour les quinze profils (neuf qui ne l'ont jamais chargee). Un remplacement 1:1, 22593 lignes inchangees.",
+  "la_consequence_que_je_dois_dire": "Lire la matrice n'ouvre pas la file « au QM » mais a QUI LA MATRICE DESIGNE : master, chefin, TEAMLEITER, kraftstoff, LOHN, qm — SIX et non quatre. C'est le but de la doctrine (roles.js:571-580), mais l'ordre recu ne nommait que le QM et je ne l'avais pas enonce. Le banc le mesure A LA MATRICE : si un profil gagne ou perd « fuel », aucune ligne de banc ne change.",
+  "le_badge_ne_bouge_pas": "useLeitstandBadge compte les `eingereicht` — ce qui attend une DECISION. Regle etroite PINNEE avec son motif, question routee (ABW-TANK-BADGE-LECTEUR) : ni elargie en silence, ni fermee sans le dire.",
+  "une_clause_a_moi_etait_fausse": "La clause 3 comptait TOUS les useLeitstand({enabled: du fichier, donc aussi celui que j'ai pose ce soir dans la vue Kraftstoff (l.15024). Elle compte maintenant les affectations de bilanzLt. La mesure etait fausse, pas le code.",
+  "banc": "src/__tests__/sim5-tankanfragen-die-bilanz-zeigt-die-schlange-die-der-schirm-zeigt.test.js — rouge 2/6, vert 6/6.",
+  "voisins": "239 cibles en cours de jeu, SOUS SERRURE."
+ },
+ "a14_ce_qui_m_est_du": {
+  "source": "origin/sim5/korrektur-checkliste-a14, commit fa004d451, etat/LOT-C-A14-RENDUE.md. Lu, pas suppose.",
+  "l_autorisation": "Le lot C note que Wilfrid a parle DIRECTEMENT dans sa session : « oui, la personne qui a controle peut cocher elle-meme dans l app avec son nom et l heure ». La reserve est levee sur cette parole, pas sur le relais.",
+  "ce_qui_est_du_par_moi": "(1) LA PORTE (akte,nr,geprueft) : elle HORODATE elle-meme (geprueftAm), pose geprueftVon et rolle depuis la session, et sur un decochage ecrit zurueckVon/zurueckAm SANS EFFACER geprueftVon/geprueftAm. L'ecran n'horodate pas — son banc le lui interdit — donc SI LA PORTE NE LE FAIT PAS, L'HEURE N'EXISTE NULLE PART. (2) Le Verlauf de chaque coche et de chaque reprise, avec nom, heure, role. (3) App.jsx passe pruefungen et onPunktGeprueft.",
+  "ce_qui_n_est_pas_a_moi": "Le papier : le PDF imprime toujours le carre vide et CHECKLISTE_KASTEN_HINWEIS (« Ein leeres Kästchen ist kein OK ») reste vrai mot pour mot. Le lot C dit lui-meme que c'est une DECISION de plus, non prise. Je ne la prends pas.",
+  "la_difficulte_reelle": "Leur ecran (Checkliste.jsx avec OkKasten/pruefungen/onPunktGeprueft) vit sur LEUR branche, pas sur la mienne. Ma porte sera donc INERTE chez moi jusqu'a la fusion — exactement comme leur ecran est inerte sans ma porte. C'est symetrique et sans risque (ils le disent : darf est faux, la case reste l'image d'avant). Mon banc tiendra donc LA PORTE seule, qui est testable sans leur ecran."
  }
 }
