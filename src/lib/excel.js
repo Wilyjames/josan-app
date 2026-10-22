@@ -318,6 +318,19 @@ export function parseZeitraum(v){
   if(m)return{von:new Date(+m[3],+m[2]-1,+m[1]),bis:new Date(+m[6],+m[5]-1,+m[4])};
   const m1=/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s);
   if(m1){const d=new Date(+m1[3],+m1[2]-1,+m1[1]);return{von:d,bis:d};}
+  // SIM5 · ABW-RECHNUNGSAUSGANG-V3-IMPORT-01 — LES DEUX FORMES ABREGEES DU v3.
+  // Le classeur v3 ecrit la periode en economisant ce qui se devine : la FIN
+  // est toujours complete, et le DEBUT ne porte que ce qui le distingue.
+  //   « 04 -17.05.2026 »    : le debut n'a que son JOUR  -> mois et annee de la fin
+  //   « 18.05 -22.05.2026 » : le debut a jour et mois     -> annee de la fin
+  // Sans ces deux lignes, les deux formes tombaient au repli `revDate`, qui ne
+  // les lit pas : la facture entrait SANS bornes, donc muette pour le
+  // Statistiker et pour la Rentabilite, qui lisent la periode. Le mois et
+  // l'annee ne sont pas INVENTES, ils sont lus sur la fin de la meme chaine.
+  const m2=/^(\d{1,2})\s*[-\u2013]\s*(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s);
+  if(m2)return{von:new Date(+m2[4],+m2[3]-1,+m2[1]),bis:new Date(+m2[4],+m2[3]-1,+m2[2])};
+  const m3=/^(\d{1,2})\.(\d{1,2})\s*[-\u2013]\s*(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s);
+  if(m3)return{von:new Date(+m3[5],+m3[2]-1,+m3[1]),bis:new Date(+m3[5],+m3[4]-1,+m3[3])};
   const d=revDate(s);return d?{von:d,bis:d}:{von:null,bis:null};}
 // A.2/L536-540-② (route par L16, mesure du 16.10.2026) — `seen` ETAIT GLOBAL
 // AUX FEUILLES, ET UN NUMERO REUTILISE SUR UNE AUTRE FEUILLE ETAIT JETE EN
@@ -332,6 +345,32 @@ export function parseZeitraum(v){
 // ligne doublee) : il est garde mot pour mot, la clef porte seulement le nom
 // de la feuille devant. Separateur `\u0000`, qu'aucun nom de feuille ni
 // numero de facture ne peut contenir.
+// SIM5 · ABW-RECHNUNGSAUSGANG-V3-IMPORT-01 — DEUX FAÇONS D'ENTRER UN FANTÔME.
+//
+// ① LA LIGNE DE TOTAL. Le v3 ferme chaque feuille par une ligne « SUMME » qui
+// porte un Netto, un Brutto et un encaissé : pour qui ne lit que les colonnes,
+// elle a tout l'air d'une facture, et elle entrait comme telle — un doublon de
+// la feuille entière, qui double le chiffre d'affaires lu. Le filtre d'avant ne
+// connaissait qu'une seule exception, `nr === "Nummer"`, et il la comparait
+// SENSIBLE À LA CASSE : une ligne d'en-tête répétée en « NUMMER » passait aussi.
+// La liste est donc nommée ici, en minuscules, et elle vaut pour les deux cas.
+const KEIN_RECHNUNGSNUMMER = new Set([
+  "nummer", "summe", "gesamt", "gesamtsumme", "zwischensumme", "total", "sum",
+]);
+// ③ LE STATUT ÉCRIT DANS UNE CELLULE DE DATE. Excel ne rend pas un mot : une
+// cellule formatée en date arrive comme NUMÉRO DE SÉRIE (mesuré : « 46162 »
+// pour le 20.05.2026). `status` valait donc ce numéro — un statut parasite qui
+// n'est ni « bez. » ni « offen », donc une facture qui n'est comptée nulle part
+// comme encaissée et nulle part comme ouverte. Un statut est un MOT ; un nombre
+// ou une date n'en est pas un, et une facture sans statut lisible est OUVERTE
+// (c'est la lecture de la campagne, avenant A18).
+function statusAusZelle(v) {
+  if (v instanceof Date) return "offen";
+  const t = clean(String(v ?? "")).toLowerCase();
+  if (!t) return "";
+  if (/^\d+([.,]\d+)?$/.test(t)) return "offen";
+  return t;
+}
 export function parseRegister(wb){
   const rows=[];const seen=new Set();
   wb.SheetNames.forEach(sn=>{const ws=wb.Sheets[sn];if(!ws||!ws["!ref"])return;
@@ -349,14 +388,14 @@ export function parseRegister(wb){
         const cell=ws[XLSX.utils.encode_cell({r,c})];return cell?(cell.v??null):null;};
       const nr=clean(String(g("nummer")??""));
       const vu=sn+"\u0000"+nr;
-      if(!nr||nr==="Nummer"||seen.has(vu))continue;
+      if(!nr||KEIN_RECHNUNGSNUMMER.has(nr.toLowerCase())||seen.has(vu))continue;
       // S062-2 : l'argent passe par le lecteur de nombre, plus par `+`.
       const netto=geldAusZelle(g("netto"));
       const bst=clean(String(g("baustelle")??""));
       if(!netto&&!bst)continue;
       const brutto=geldAusZelle(g("brutto"));
       const eingB=geldAusZelle(g("eingegangenes brutto"));
-      const status=clean(String(g("status")??"")).toLowerCase();
+      const status=statusAusZelle(g("status"));
       // Defaut 51 de l'ancienne main (route par L16) — UNE FACTURE PAYEE
       // ENTRAIT AVEC UN ENCAISSE DE ZERO. La regle testait `brutto>0` avant
       // tout : avec un brut connu mais la colonne « eingegangenes brutto »

@@ -1,0 +1,138 @@
+// ============================================================
+//  SIM5 · ABW-RECHNUNGSAUSGANG-V3-IMPORT-01 (A18) — LE REGISTRE V3 SE LIT
+//  SANS FANTÔME ET SANS PERTE.
+//
+//  Le classeur « Rechnungsausgang v3 » n'a pas la forme du registre d'avant :
+//  il porte un bloc de KPI en tête (lignes 1 à 5), son en-tête est en ligne 7,
+//  ses feuilles sont MENSUELLES, et il traîne des feuilles de tableau de bord
+//  qui ne sont pas des registres. `parseRegister` doit en sortir les factures,
+//  et RIEN d'autre.
+//
+//  CE BANC N'UTILISE AUCUN CHIFFRE RÉEL DE CLIENT. La fixture est SYNTHÉTIQUE
+//  et n'a de commun avec le classeur que sa FORME — c'est la consigne de la
+//  campagne, et elle vaut aussi pour un banc : un dépôt ne porte pas les
+//  factures d'un client. Le seul nombre repris du constat est le rapport de
+//  proportionnalité du cas Nr 2541, parce que c'est lui qui est en cause.
+//
+//  DEUX FAÇONS DE SE TROMPER, ET LE BANC GARDE LES DEUX :
+//   · le FANTÔME — une ligne qui n'est pas une facture entre quand même (la
+//     ligne « SUMME » du bas de feuille porte un Netto : elle a tout l'air
+//     d'une facture pour qui ne lit que les colonnes) ;
+//   · la PERTE — une facture vraie n'entre pas, ou entre sans sa période,
+//     parce que sa forme de Leistungszeitraum n'est pas reconnue.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import * as XLSX from "xlsx";
+import { parseRegister, parseZeitraum } from "../lib/excel.js";
+
+//  La forme du v3 : cinq lignes de KPI, une ligne vide, l'en-tête en ligne 7.
+const KPI = [
+  ["Rechnungsausgang 2026", null, null, null, null],
+  ["Offen (Netto)", 12345.67, null, null, null],
+  ["Bezahlt (Netto)", 23456.78, null, null, null],
+  ["Überfällig", 2, null, null, null],
+  ["Stand", "22.10.2026", null, null, null],
+  [],
+];
+const KOPF = ["Nummer", "Objekt", "Baustelle", "Kunde", "Netto", "Brutto",
+  "Eingegangenes Brutto", "Offen", "Status", "Datum", "Leistungszeitraum", "Jahr"];
+
+/** Une feuille de registre au format v3. */
+const blatt = (zeilen) => XLSX.utils.aoa_to_sheet([...KPI, KOPF, ...zeilen]);
+/** Une feuille de tableau de bord : des chiffres, aucun en-tête de registre. */
+const brett = () => XLSX.utils.aoa_to_sheet([
+  ["Dashboard"], ["Monat", "Umsatz"], ["Mai", 9999.99], ["Juni", 8888.88],
+]);
+
+function mappe(blaetter) {
+  const wb = XLSX.utils.book_new();
+  for (const [name, ws] of blaetter) XLSX.utils.book_append_sheet(wb, ws, name);
+  return wb;
+}
+
+describe("A18 ① le fantôme : ce qui n'est pas une facture n'entre pas", () => {
+  it("la ligne SUMME du bas de feuille est écartée, bien qu'elle porte un Netto", () => {
+    const r = parseRegister(mappe([["Mai 2026", blatt([
+      ["2541", "A-1", "Baustelle Nord", "Kunde A", 1000, 1190, 1190, 0, "bez.", "04.05.2026", "04.05.2026", 2026],
+      ["SUMME", null, null, null, 1000, 1190, 1190, 0, null, null, null, null],
+    ])]]));
+    expect(r.map((x) => x.nr), "SUMME n'est pas un numéro de facture").toEqual(["2541"]);
+  });
+
+  it("une ligne sans Netto NI Baustelle n'entre pas, et un numéro réservé vide non plus", () => {
+    const r = parseRegister(mappe([["Mai 2026", blatt([
+      ["2542", null, "Baustelle Süd", "Kunde B", 500, 595, 0, 595, "offen", "05.05.2026", "05.05.2026", 2026],
+      ["2543", null, null, null, null, null, null, null, null, null, null, null],
+    ])]]));
+    expect(r.map((x) => x.nr), "le numéro réservé vide reste vide").toEqual(["2542"]);
+  });
+
+  it("une feuille de tableau de bord n'est pas un registre", () => {
+    const r = parseRegister(mappe([
+      ["Übersicht", brett()],
+      ["Mai 2026", blatt([["2544", null, "Baustelle Ost", "Kunde C", 100, 119, 0, 119, "offen", "06.05.2026", "06.05.2026", 2026]])],
+    ]));
+    expect(r.map((x) => x.nr)).toEqual(["2544"]);
+  });
+});
+
+describe("A18 ② la perte : une facture vraie entre, avec sa période", () => {
+  it("les numéros RK-2026-n sont des factures et sont gardés", () => {
+    const r = parseRegister(mappe([["Juni 2026", blatt([
+      ["RK-2026-7", null, "Baustelle West", "Kunde D", 250, 297.5, 0, 297.5, "offen", "02.06.2026", "02.06.2026", 2026],
+    ])]]));
+    expect(r.map((x) => x.nr), "un RK n'est pas moins une facture qu'un numéro nu").toEqual(["RK-2026-7"]);
+  });
+
+  it("parseZeitraum lit les deux formes abrégées du v3", () => {
+    //  LA FORME DE L'ATTENTE COMPTE. Une première rédaction de ce banc
+    //  comparait `toISOString().slice(0,10)`, donc une date UTC, à un jour de
+    //  calendrier. Le conteneur est à Berlin : le 4 mai à minuit local est le
+    //  3 mai à 22 h UTC, et le banc rougissait sur un correctif JUSTE. Un
+    //  banc qui dépend du fuseau ne mesure pas le code, il mesure la machine.
+    //  L'attente se construit donc comme le code la construit — `new Date(an,
+    //  mois, jour)` — et on compare les jours de calendrier LOCAUX.
+    const jour = (d) => d && [d.getFullYear(), d.getMonth() + 1, d.getDate()].join("-");
+    //  « 04 -17.05.2026 » : le début ne porte QUE son jour — le mois et
+    //  l'année se lisent sur la fin, qui est complète.
+    const a = parseZeitraum("04 -17.05.2026");
+    expect(jour(a.von), "04 -17.05.2026 → début").toBe("2026-5-4");
+    expect(jour(a.bis), "04 -17.05.2026 → fin").toBe("2026-5-17");
+    //  « 18.05 -22.05.2026 » : le début porte jour et mois, pas l'année.
+    const b = parseZeitraum("18.05 -22.05.2026");
+    expect(jour(b.von), "18.05 -22.05.2026 → début").toBe("2026-5-18");
+    expect(jour(b.bis), "18.05 -22.05.2026 → fin").toBe("2026-5-22");
+  });
+
+  it("une facture dont le Leistungszeitraum est abrégé entre AVEC ses bornes", () => {
+    const [r] = parseRegister(mappe([["Mai 2026", blatt([
+      ["2545", null, "Baustelle Nord", "Kunde A", 800, 952, 0, 952, "offen", "17.05.2026", "04 -17.05.2026", 2026],
+    ])]]));
+    //  La ligne porte la date en ISO (UTC), comme `parseRegister` l'écrit :
+    //  l'attente se construit donc de la même façon, et non à la main.
+    expect(r.von, "sans ses bornes, la facture est muette au Statistiker").toBe(new Date(2026, 4, 4).toISOString());
+    expect(r.bis).toBe(new Date(2026, 4, 17).toISOString());
+  });
+});
+
+describe("A18 ③ le statut en cellule DATE vaut « offen »", () => {
+  it("une date dans la colonne Status ne devient pas un statut parasite", () => {
+    const [r] = parseRegister(mappe([["Mai 2026", blatt([
+      ["2546", null, "Baustelle Süd", "Kunde B", 400, 476, 0, 476, new Date(2026, 4, 20), "20.05.2026", "20.05.2026", 2026],
+    ])]]));
+    expect(r.status, "une date n'est pas « bez. » : la facture est ouverte").toBe("offen");
+    expect(r.eingNetto, "rien n'est encaissé sur une facture ouverte").toBe(0);
+  });
+});
+
+describe("A18 ④ le cas Nr 2541 : l'Erlös suit l'encaissé, au centime", () => {
+  it("un encaissé partiel donne 2 499,36 € de Netto encaissé", () => {
+    //  Le rapport du constat : netto × encaissé_brut ÷ brut.
+    //  2 974,24 × 2 499,38 ÷ 2 974,26 = 2 499,363… → 2 499,36.
+    const [r] = parseRegister(mappe([["Mai 2026", blatt([
+      ["2541", null, "Baustelle Nord", "Kunde A", 2974.24, 2974.26, 2499.38, 474.88, "teilweise", "04.05.2026", "04 -17.05.2026", 2026],
+    ])]]));
+    expect(r.eingNetto, "c'est cette somme que le Statistiker et la Rentabilität doivent lire").toBe(2499.36);
+    expect(r.netto).toBe(2974.24);
+  });
+});
