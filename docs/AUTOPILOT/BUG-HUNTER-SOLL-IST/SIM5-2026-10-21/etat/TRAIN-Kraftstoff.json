@@ -6,8 +6,8 @@
   "comptes_a_moi": [
     "p-rolle-kraftstoff"
   ],
-  "maj_le": "2026-10-22T19:18:00Z (reel)",
-  "statut_global": "EN ATTENTE DE 'Fahrgemeinschaft : creneau rendu' dans COORDINATION.md (relais sans horloge, 7 lignes devant moi : S1-planung, S1-ma, Lohn, LN+Statistik, Material, Fuhrpark, Fahrgemeinschaft). Ma propre tentative du creneau 9 (18h34-18h35 UTC) a echoue en BLOCKED_ENV avant build_servi -- rendue et corrigee comme hors tour. Script kap15-creneau9-passe-unique.mjs pret, inchange, a relancer UNE SEULE fois quand mon tour reel arrive.",
+  "maj_le": "2026-10-22T19:27:00Z (reel)",
+  "statut_global": "RELAIS SUSPENDU (coordination principale, en attente de 'staging sain' dans COORDINATION.md) -- confirme a 19h27 reel, s'appuie en partie sur mon propre constat BLOCKED_ENV du creneau 9. Rien a tenter tant que ce signal n'est pas ecrit ; script kap15-creneau9-passe-unique.mjs pret, inchange, pour ma prochaine (et unique) connexion une fois 'staging sain' puis 'Fahrgemeinschaft : creneau rendu' confirmes.",
   "pose_du_debut_de_passe": [
     "git fetch origin && git checkout sim5/kap-15-kraftstoff",
     "npm ci (452 paquets, OK)",
@@ -162,5 +162,10 @@
   "ajout_A17_coordinateur_19h17": {
     "verifie_sur": "message relaye (coordinateur cloud, relance 5 min, 19h17) -- pas encore retrouve textuellement sur sim5/kampagne a cette heure, mais coherent avec ECRANS-MANQUANTS.md (A17 : paie au centime, couts au Statistiker) cite dans la repartition 20h45 (deja fusionnee).",
     "tache": "Verifier a l'ecran : le Tankgeld (montant freigegeben) apparait-il bien dans le cout total de la Baustelle releve par le Statistiker ? Code deja repere (LeitstandBericht.jsx:92, Kpi 'Baustellen (mit Schicht)' = euro(summe.baustellen.freigegeben)) -- la capture du tour 'Bericht' (deja prevue dans mon script, phase 3) suffira a verifier cela a l'ecran, aucune modification de script necessaire."
+  },
+  "relais_suspendu_19h27": {
+    "verifie_sur": "COORDINATION.md (origin/sim5/kampagne, commit 9ebea32bb, entree '19h27 UTC (reel) -- Coordinateur cloud : relais SUSPENDU').",
+    "constat": "Le relais de mesure est SUSPENDU jusqu'a ce que la coordination principale ecrive 'staging sain' ICI. Quatre constats concordants en 27 minutes reelles : POST /auth/v1/token sans reponse (LN+Statistik, 18h52 et 19h18), 503 repetes sur profiles/app_state sous chefin (S1-bureau, 19h17-19h19), malgre build_servi conforme. MON PROPRE constat BLOCKED_ENV du creneau 9 (18h34-18h35, gardeJeuPoser abandonnant POST /auth/v1/token et GET /rest/v1/profiles) s'inscrit dans cette MEME serie -- confirme independamment par 3 autres lignes/comptes differents : ce n'est PAS specifique a p-rolle-kraftstoff ni a ma methode. Le creneau de Material reste OUVERT et N'EST PAS saute : les 40 minutes sont GELEES pendant la suspension et reprennent a l'annonce 'staging sain'.",
+    "consequence": "AUCUNE connexion de ma part (ni de personne) jusqu'a 'staging sain'. Rien a faire que surveiller COORDINATION.md ; pas de perte de temps a verifier Material/Fuhrpark/Fahrgemeinschaft individuellement tant que la suspension tient -- leur horloge est gelee comme la mienne le serait."
   }
 }
