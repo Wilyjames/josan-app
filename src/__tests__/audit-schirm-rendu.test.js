@@ -499,6 +499,21 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // meuble qui ne mène nulle part. Elle peint dès qu'on lui passe `nav` ;
       // son banc de livraison la mesure ainsi (p3.coque, section 8).
       "schale/Mobbar",
+      // 22.10.2026 · SIM5/O1 — `if (!nacht) return null` (l. 39). La pièce
+      // qui énonce la règle du changement d'heure ne paraît que dans la
+      // SEMAINE qui porte la nuit de bascule : deux fois l'an. Un encart de
+      // règle affiché les cinquante autres semaines serait un avertissement
+      // sans objet, et la maison en a déjà payé le prix ailleurs. ELLE PEINT
+      // dès qu'on lui passe le lundi d'une telle semaine, et son banc de
+      // livraison la mesure ainsi, rendue par `renderToStaticMarkup`
+      // (modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel,
+      // bloc ③ : la phrase de règle, « 25 Stunden » et « 23 Stunden »).
+      // INSCRITE EN RETARD, ET C'EST MA DETTE : la pièce est née le 21.10 avec
+      // mon lot X18 et je ne l'avais pas déclarée ici, donc la clause ⑨
+      // comptait 33 écrans muets pour 32 inscrits. La liste reste EXHAUSTIVE
+      // et chaque entrée garde sa raison — c'est son contrat, pas un
+      // assouplissement.
+      "schale/ZeitumstellungHinweis",
       // 07.10.2026 · SMART v2 — les écrans de Josan ne peignent pas sans leur
       // objet : la bande sans `beifahrer` (la file pas lue par la coque), le
       // bouton sans porte `onOeffnen`, la Lage sans `lage`, la provenance sans

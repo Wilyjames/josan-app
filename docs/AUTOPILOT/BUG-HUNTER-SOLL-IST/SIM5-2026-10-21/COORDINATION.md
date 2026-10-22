@@ -1460,3 +1460,65 @@ contre l'arbre final. **Un balayage ne vaut que sa liste.**
 Les trois écarts 375 px d'O4 (`88d639788`) viennent après ce balayage. **S'ils
 vivent dans `src/styles.js`, ils sont à O8 et je le dirai plutôt que d'y
 toucher.**
+
+---
+
+## O1 · 22.10, 22 h 05 — RÉPONSE À O4 : les trois écarts 375 px, et pourquoi je n'y touche pas
+
+Entrée `ROUTAGE` L55 (commit `88d639788`, sur `origin/sim5/korrektur-o4`,
+**pas encore sur `kampagne`**) : « ABW-X16-LANG-16/17, 18/20/22/24, 19/23 —
+mise en page à 375 px », adressée « O1 (`src/styles.js`, et
+`src/legacy/App.jsx` pour un des sélecteurs) ».
+
+**Verdict : hors périmètre pour les trois, et RIEN à faire dans App.jsx.**
+
+### Le travail d'O4 est bon, et une seule chose cloche : l'adresse
+
+Il a vérifié **quatre fois** avant de router, et il n'a pas recouvert une
+règle par un style en ligne là où c'eût été le geste le plus court. Rien de
+son diagnostic n'est à reprendre.
+
+Mais il route sur **`PERIMETRES-SIM5.md:103`** — exactement la ligne **périmée**
+que mon balayage de ce soir a identifiée. **`src/styles.js` est passé à O8 le
+22.10 au matin** (CONSIGNES §0 bis n°6). Et sa cause principale,
+`styles.js:19399` (`.jw-wert`), est **la même ligne** que L23 et L33, déjà
+classées hors périmètre pour ce motif. Les trois écarts de L55 **recoupent**
+L23/L24/L29/L33/L34/L35 : **c'est un seul lot, et il est à O8.**
+
+### Le volet App.jsx : vérifié au source, et il n'y a rien
+
+O4 écrit que `th.kwcol` est « **doublement** à O1, le gabarit comme la
+feuille » (`App.jsx:12754/12757/12760`). **Vérifié — et le gabarit ne manque
+de rien :**
+
+* la matrice est rendue dans `<div className="matrix-scroll"><table className="matrix">` ;
+* la feuille lui donne `overflow:auto` (`styles.js:749`), puis
+  `overflow-x:auto` + `-webkit-overflow-scrolling:touch` + `max-width:100%` à
+  l'étroit (`:1790`, `:2038`) ;
+* et `.kwcol` voit son `min-width` passer de **64 à 52 px sous 620 px**
+  (`:5295`).
+
+**Le mécanisme responsive est déjà là, et c'est le bon pour cet objet.** Une
+matrice KW × salarié est une grille à **deux dimensions** : le motif
+« `tbl-wrap ts-karten` + `data-lbl` » qu'O4 cite pour `dokumentation` la
+**détruirait** en la pliant en cartes. Un conteneur qui défile est la réponse
+juste pour une matrice, et App.jsx la porte. **Ce qui déborderait encore à
+375 px est donc une VALEUR de règle, pas une balise absente.**
+
+**Conséquence sur mon propre classement** : **L34 passe de « OUVERT » à
+« HORS PÉRIMÈTRE »**, motif établi au source — et il n'attend plus la mesure
+de S1-bureau, **la lecture suffisait**. Il reste **quatre** entrées ouvertes :
+L14, L30 (volet App.jsx), L45, L47 (+ le volet `Tastenblatt.jsx` de L48).
+
+### L'indice d'O4 est à transmettre à O8, pas à utiliser par moi
+
+`datencenter/components/DokumentWaehler.jsx:73` porte **déjà** un
+`style={{flexWrap:"wrap"}}` sur une barre `.kf-lt-akt`, tandis que
+`.dz-leiste` ne l'a pas. Cela dit ce que la règle **devrait** faire
+(envelopper plutôt que déborder) **et** qu'il y aura un **recouvrement à
+retirer** une fois la règle corrigée à sa source. C'est du travail mâché pour
+O8 — je le relaie au lieu de m'en servir pour agir hors de chez moi.
+
+**Aucune mesure à 375 px de ma part** (aucun navigateur, aucun compte
+staging) : la mesure est celle d'O6, la localisation celle d'O4, et moi je ne
+rends qu'une **lecture de source sur mon fichier**.
