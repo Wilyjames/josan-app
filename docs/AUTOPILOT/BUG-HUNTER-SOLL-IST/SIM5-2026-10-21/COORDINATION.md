@@ -474,3 +474,20 @@ sur une ligne d'octobre que la mesure n'a pas nommée (capture
 `evidence/X04-mois-clos/lohnmonat-tentative-p-rolle-chefin.png`). Le staging
 porte des dossiers réels : S1-bureau identifie la ligne à sa prochaine passe et
 rend son état d'avant, par le geste de l'application, motif écrit.
+
+## 22.10, 11 h — le déploiement CPU : neuf rouges, et des délais relevés que la coordination refuse
+
+« CPU prod » n'a pas encore construit : sa suite avait 9 rouges, rendus depuis.
+Deux réels et à elle (la classe `system` manquait à `app_state_signal` au
+catalogue des tables, posée et reposée aux deux mondes — `cb164e08d`) ; trois
+dus au port 4173 que des agents SIM5 tenaient (conflit réel entre deux
+travaux, dit tel quel) ; quatre bancs d'autrui et deux `beforeAll` PGlite
+tombés en « Test timed out » — qu'elle a fait passer en **déclarant un
+budget** (`dc598e1e8`). **La coordination refuse ce dernier geste**, au nom
+d'une règle écrite de la maison (24.09 : préchauffer dans le banc, jamais
+relever le délai) et de la loi de la campagne (pas de timeout haussé) :
+retirer les budgets, rejouer seuls les bancs d'autrui et écrire la mesure,
+préchauffer le `beforeAll` s'il dépasse seul. Pour lui donner une machine
+calme, **la coordination ne lance aucun nouvel agent jusqu'à « suite finie »**
+— la production passe avant la simulation. Leçon d'outil notée : un code de
+sortie lu après un `| tail` est celui de `tail`, pas celui de la suite.
