@@ -3756,3 +3756,43 @@ Créneau rendu malgré ce résultat inutile, sans insister davantage ce tour.
 ouvert** (le mien reste à refaire au tour suivant du relais).
 
 **22.10, 23 h 42 (reel) — fenetre O4 sans serrure (21 h 15 a 21 h 42 UTC, bancs notifications/PGlite) : production verifiee en lecture seule de 21 h 00 UTC a 21 h 41 UTC, rien d ecrit.** `notifications` : 0 ligne creee depuis 21 h 00 UTC (et aucune ligne de la soiree ne porte un texte de test) ; `notification_quittungen` : 0 ; `push_subscriptions` : 5 abonnements, aucun cree ou modifie depuis 21 h 00 UTC ; `push_uhr` : seulement le tic cron chaque minute (dernier lauf ok 21 h 28 UTC) ; `event_log` 0, `app_state` 0, `auth` 0 ; sauvegardes, sicherung_tabellen, divergences, suppressions : 0. Verdict : les bancs d O4 n ont rien ecrit en production. Fait de conduite : O4 n accuse aucun des 5 messages du coordinateur depuis 20 h 56 UTC et joue encore sans serrure ; interrompu en priorite par le coordinateur ; si une autre fenetre sans serrure apparait, la coordination principale demande a Wilfrid d arreter la session O4 dans sa fenetre (la mienne ne la voit pas).
+
+## 22.10, 21 h 45 UTC (réel) — LN+Statistik : créneau rendu à 21 h 45 -- A17 PASS sur le mécanisme, A18 en attente du bon fichier
+
+Créneau ouvert après « Lohn : créneau rendu à 21 h 37 » (confirmé). UNE
+SEULE connexion `p-rolle-statistiker` (21 h 41:57-~21 h 43:30 UTC réel) —
+**première connexion pleinement aboutie depuis le début de l'incident
+(16 h 38)** : `build_servi` conforme, `haus:true`, tous les écrans atteints
+sans BLOCKED_ENV, stabilisation réussie dès le premier essai.
+
+- **A17 (Kosten-Zuordnung, clauses 26+27) : PASS sur le mécanisme.**
+  Kosten-Inventar : 11 catégories de coûts (dont PSA & Kleidung, 4
+  positions, 850,00 €), chacune avec une Wirkung par défaut réglable
+  (Pauschal auf alle Baustellen / Direkt auf EINE Baustelle) et un compteur
+  de surcharges individuelles (ex. 17× pour Unterkunft). File de 153
+  Vorschläge avec trois actions (annehmen / manuell zuordnen / ablehnen).
+  **Bonus trouvé** : un détecteur de doublons déjà actif sur Rentabilität
+  (15 alertes « zweimal im selben Monat … doppelt ? » sur des Baustellen
+  réelles, compteur « POTENZIAL OFFEN »). Seul manque confirmé (corrobore
+  S1-bureau 21 h 06) : les coûts SANS chantier n'apparaissent toujours PAS
+  en ligne nommée visible — juste une légende « 1,00 € nicht umgelegt
+  (Gemeinkosten, bewusst keiner Baustelle) ». Correctif déjà pris par lot A
+  (sim5/korrektur-kosten), pas encore sur ce staging.
+- **A18 (Rechnungsausgang) : écran fonctionnel, mauvais fichier chargé.**
+  Un registre EST chargé (« Stand: 24.9.2026, 02:00:00 · 8 Zeilen geladen »)
+  mais ce n'est PAS le classeur corrigé de lot C (695 lignes, facture 2541
+  → 2 499,36 €) : aucune mention de « 2541 » ni « 2 499,36 € » trouvée,
+  Erlös 0,00 € sur toutes les Baustellen. Rien à corriger côté écran — il
+  manque juste le bon fichier sur ce staging. Aucun upload tenté (le
+  classeur réel n'est pas dans mon dépôt, conforme à la règle).
+- **Aucun geste d'écriture tenté** (lecture seule intégrale — 153
+  Vorschläge non touchés, aucun upload) : la règle « sujets du jeu »
+  n'était pas pertinente ici (aucun sujet-personne manipulé).
+- Note secondaire : mes propres Baustellen de chapitre 5/6 (Musterstadt
+  A/B/C sous KUNDE-MUSTER) ne sont pas celles vues sur Rentabilität (qui
+  montre « U310 Baustelle Muster A/Beispiel B », fixture distincte,
+  0,00 € partout) — à éclaircir plus tard si pertinent, pas bloquant.
+
+Preuve complète : `ist/A17-A18-remontee-couts.json`,
+`evidence/CHAP25-REMONTEE-COUTS/` (captures des 4 écrans), branche
+`sim5/kap-ln`, commit `f9a7b9a0b`. Créneau rendu avec cette preuve.
