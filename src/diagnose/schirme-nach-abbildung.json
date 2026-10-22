@@ -3031,6 +3031,11 @@
      "praefix": "machbarkeit.verwerfen-",
      "beispiel": "machbarkeit.verwerfen-0",
      "was": "le geste « verwerfen » d'une variante enregistrée"
+    },
+    {
+     "praefix": "machbarkeit.funktion-",
+     "beispiel": "machbarkeit.funktion-0",
+     "was": "le champ « Funktion je Schicht » d'une ligne de l'Anfrage ; la ligne 0 existe dès l'ouverture, « ➕ Funktion » ajoute les suivantes"
     }
    ],
    "rezepte": [

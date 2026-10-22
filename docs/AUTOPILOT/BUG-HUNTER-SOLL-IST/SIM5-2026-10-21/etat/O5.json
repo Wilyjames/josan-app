@@ -1,0 +1,80 @@
+{
+  "schema": "sim5-etat-ligne-v1",
+  "run_id": "SIM5-2026-10-21",
+  "ligne": "O5",
+  "role": "correction",
+  "intitule": "LN, factures, projets et chiffres",
+  "modele_configure": "claude-opus-5",
+  "branche": "sim5/korrektur-o5",
+  "base": "origin/sim5/kampagne, fusionnee le 22.10 au matin",
+  "ecrit_le": "2026-10-22T05:50:00+02:00",
+  "statut": "LOT_RENDU",
+
+  "perimetre_fichiers": [
+    "src/modules/ln/",
+    "src/modules/projekte/",
+    "src/modules/statistik/",
+    "src/modules/audit/",
+    "src/modules/notation/",
+    "src/data/repositories/auditMappe.js"
+  ],
+
+  "lectures_faites": [
+    "CONSIGNES-SIM5.md en entier, dont le §0 bis du 22.10 au matin (decision 3 : un ecran ou une fonction manquants se construisent ; decision 6 : src/styles.js passe a O8), le §8, le §9 et ses interdits",
+    "PERIMETRES-SIM5.md, ma ligne 96 et le paragraphe styles.js de la ligne 103",
+    "ROUTAGE.jsonl d'origin/sim5/korrektur-o6 (mon lot), de korrektur-o4 et de korrektur-o7",
+    "git show origin/sim5/mesure-s5:.../ist/formes-X16.json (la mesure d'origine)",
+    "fix/ABW-X16-LANG-16.md et -18.md d'origin/sim5/korrektur-o4 (le fix de la dokumentation que le brief me donnait en modele)"
+  ],
+
+  "lot_recu": {
+    "entree": "ROUTAGE.jsonl d'origin/sim5/korrektur-o6, ligne \"vers\":\"O5\"",
+    "abw": "ABW-X16-LANG-18 / ABW-X16-LANG-22, part bilanz",
+    "chemin_mesure": "div.table-scroll.ts-karten>table.tbl.tbl-karten>thead>tr>th (« Mitarbeiter ») et >th.r (« Einsätze »)",
+    "mesure_origine": "origin/sim5/mesure-s5, ist/formes-X16.json, niveau BROWSER_STAGING, 375 px, six langues, depassements 184 px et 347 px, sort_de_l_ecran:false"
+  },
+
+  "verdict": {
+    "id": "ABW-X16-LANG-18/22 (part O5)",
+    "verdict": "HORS_PERIMETRE_ROUTE",
+    "ou_vit_l_ecran": "src/legacy/App.jsx:5755 rend <Bilanz/> ; le tableau est sa section 03, src/legacy/App.jsx:12394-12398 — a O1 seul",
+    "cause_reelle": "src/styles.js:5255 et :5333 (l'en-tete masque facon lecteur d'ecran sous 620 px) sans le complement de largeur que la maison a deja pose pour la paie en src/styles.js:8094-8096",
+    "rien_a_faire_dans_app_jsx": "le repli en cartes que le brief demandait d'appliquer est DEJA pose en entier : ts-karten sur le cadre, tbl-karten sur la table, data-lbl sur les quatre cellules du corps",
+    "sur_le_fond": "ce n'est pas un texte qui deborde a l'oeil : le thead est overflow:hidden et clippe deux fois (clip-path:inset(50%) et clip:rect(0 0 0 0)), et la mesure ecrit elle-meme sort_de_l_ecran:false. Les th releves gagnent position:sticky — ni absolute ni fixed — donc le filtre de la mesure les compte dans le flux, et sans largeur propre ils heritent de la boite de 1 px de leur thead. Mais ce n'est pas un releve a jeter : la maison a tranche le MEME fait en src/styles.js:8089-8093 et l'a ferme en rendant sa largeur naturelle a l'en-tete masque.",
+    "recommandation": "generaliser `.tbl.tbl-karten.lohn-tbl thead th{width:max-content;…}` a toute `.tbl.tbl-karten thead th` : une regle, la famille entiere fermee, y compris mes quatre tables (ProjekteBereich.jsx:939, StatistikBereich.jsx:1899, WirtschaftCockpit.jsx:418 et :708) qu'aucun instrument n'a encore visitees",
+    "a_verifier_par_le_poseur": "que width:max-content sur un th masque ne rouvre aucun axe de defilement sur .table-scroll.ts-karten ; cela se relit a l'ecran, pas au resolveur",
+    "preuves": [
+      "evidence/ABW-X16-LANG-18-22-O5/kaskade-thead-karten.mjs (rejouable : node <ce fichier>)",
+      "evidence/ABW-X16-LANG-18-22-O5/kaskade-375-1440.json",
+      "evidence/ABW-X16-LANG-18-22-O5/lecture.md",
+      "evidence/ABW-X16-LANG-18-22-O5/fix/vert-voisins.txt",
+      "fix/ABW-X16-LANG-18-22-O5.md"
+    ],
+    "niveau_preuve_de_ma_piece": "STATIC (resolveur de cascade de la maison, src/__tests__/_kaskade.js). La preuve d'ecran reste celle d'O6."
+  },
+
+  "autres_routages_vers_O5": {
+    "korrektur-o4": "aucun. Ses trois entrees propres (\"de\":\"O4\") vont toutes vers O1. La seule ligne \"vers\":\"O5\" de ce fichier est celle d'O6, heritee par fusion — le meme lot, pas un second.",
+    "korrektur-o7": "aucun. Ses quatre entrees propres (\"de\":\"O7\") vont toutes vers O1. Meme remarque pour la ligne d'O6.",
+    "korrektur-o1 / korrektur-o3 / korrektur": "pas de ROUTAGE.jsonl sur ces branches a cette heure."
+  },
+
+  "fichiers_source_touches": [],
+  "tests_ajoutes": [],
+  "pourquoi_aucun_rouge_committe": "la correction n'est pas la mienne. Un test rouge laisse sur ma branche serait un rouge que la coordination herite : l'interdit du §9 (« ne masque jamais un rouge ») vaut dans les deux sens — on n'en depose pas un qu'on ne peut pas fermer soi-meme. La reproduction est un script d'evidence rejouable.",
+
+  "rejeu": {
+    "voisins_du_domaine": "npx vitest run src/modules/statistik/__tests__/agenten-responsive-zahlen.test.jsx src/modules/projekte/__tests__ --maxWorkers=1 → 16 fichiers, 291 verts (evidence/ABW-X16-LANG-18-22-O5/fix/vert-voisins.txt)",
+    "gate_sweep": "aucune porte touchee, aucun fichier source modifie : rien a rejouer",
+    "pourquoi_ce_rejeu_malgre_zero_modification": "mesure de controle apres la fusion de sim5/kampagne dans ma branche, pour que mon verdict ne parte pas d'un arbre deja rouge. Le banc choisi est celui qui garde exactement la grammaire en cause (tbl-karten / ts-karten / data-lbl)."
+  },
+
+  "bloque_par": [],
+  "ecarts_recus": 1,
+  "ecarts_corriges": 0,
+  "fix_ecrits": 1,
+  "blancs_ouverts": 0,
+  "routages_emis": 1,
+
+  "prochaine_action": "RIEN EN ATTENTE DE MOI. Mon unique lot est rendu et route. Au prochain ecart dont la cause tombe dans mes cinq modules ou dans src/data/repositories/auditMappe.js : git fetch origin, git merge --no-edit origin/sim5/kampagne, puis la boucle du §9 sans sauter d'etape. Pour CE lot, la balle est a la ligne qui tient src/styles.js (O8 depuis la decision 6 du 22.10 ; O1 si la coordination garde la feuille avec la coque) ; la relecture a l'ecran apres son geste revient a la ligne de mesure."
+}
