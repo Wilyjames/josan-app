@@ -1,0 +1,45 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o4
+
+ ❯ src/modules/dokumentation/__tests__/sim5-x16-375-das-archiv-rutscht-vom-schirm.test.jsx (5 tests | 3 failed) 234ms
+     × A 375 PX, LA LIGNE DEVIENT UNE CARTE — la cellule n'est plus une case de tableau 85ms
+     × a 375 px, la table NE GARDE PLUS sa largeur naturelle 89ms
+     × chaque cellule du corps porte son etiquette de carte, sinon la carte est muette 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/dokumentation/__tests__/sim5-x16-375-das-archiv-rutscht-vom-schirm.test.jsx > SIM5 X16 · l'archive se replie au telephone au lieu de glisser > A 375 PX, LA LIGNE DEVIENT UNE CARTE — la cellule n'est plus une case de tableau
+AssertionError: la cellule reste une case : les neuf colonnes gardent leur rang et glissent hors de l'ecran: expected [ 'block', 'flex' ] to include null
+ ❯ src/modules/dokumentation/__tests__/sim5-x16-375-das-archiv-rutscht-vom-schirm.test.jsx:90:8
+     88|     expect(["block", "flex"],
+     89|       "la cellule reste une case : les neuf colonnes gardent leur rang…
+     90|       .toContain(R.wert(mesure(375), "display"));
+       |        ^
+     91|   });
+     92|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/modules/dokumentation/__tests__/sim5-x16-375-das-archiv-rutscht-vom-schirm.test.jsx > SIM5 X16 · l'archive se replie au telephone au lieu de glisser > a 375 px, la table NE GARDE PLUS sa largeur naturelle
+AssertionError: min-width: max-content tient la table a sa largeur de neuf colonnes et la fait glisser: expected 'max-content' not to be 'max-content' // Object.is equality
+ ❯ src/modules/dokumentation/__tests__/sim5-x16-375-das-archiv-rutscht-vom-schirm.test.jsx:96:12
+     94|     const v = R.wert(mesure(375, PILE_TABELLE), "min-width");
+     95|     expect(v, "min-width: max-content tient la table a sa largeur de n…
+     96|       .not.toBe("max-content");
+       |            ^
+     97|   });
+     98|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/modules/dokumentation/__tests__/sim5-x16-375-das-archiv-rutscht-vom-schirm.test.jsx > SIM5 X16 · l'archive se replie au telephone au lieu de glisser > chaque cellule du corps porte son etiquette de carte, sinon la carte est muette
+AssertionError: cellules sans etiquette : <td class="tnum"> <td class="tnum"> <td> <td> <td> <td> <td> <td class="fns">: expected [ '<td class="tnum">', …(7) ] to have a length of +0 but got 8
+
+- Expected
++ Received
+
+- 0
++ 8
+
+ ❯ src/modules/dokumentation/__tests__/sim5-x16-375-das-archiv-rutscht-vom-schirm.test.jsx:110:83
+    108|     // sans etiquette (styles.js, `.tbl.tbl-karten td:last-child`).
