@@ -6,7 +6,7 @@
   "comptes_a_moi": [
     "p-rolle-kraftstoff"
   ],
-  "maj_le": "2026-10-22T20:26:00Z (reel)",
+  "maj_le": "2026-10-22T20:30:00Z (reel)",
   "statut_global": "CRENEAU 9 RENDU (20h25-20h25 UTC) : connexion reussie cette fois (login OK, build_servi LU et CONFORME index-Bm9QYjqY.js -- progres par rapport aux 3 tentatives precedentes), MAIS page restee bloquee sur 'Profil wird geladen...' indefiniment, puis 101 ecritures spontanees arretees par la garde (profiles/app_state/app_config/plan_woche_lesen/user/glocke_senden). Classe BLOCKED_ENV (BLANC-S1bis-002-CONTREVERIF-KRAFTSTOFF-4), preuve capture evidence/kap15-creneau9-passe-unique/00-racine-build.png. AUCUN des 4 ecrans/regles testable (profil jamais charge). Rendu le creneau SANS INSISTER.",
   "pose_du_debut_de_passe": [
     "git fetch origin && git checkout sim5/kap-15-kraftstoff",
@@ -182,5 +182,10 @@
     "4_regles_wilfrid": "AUCUNE testee (profil jamais charge, aucun menu Kraftstoff accessible).",
     "523_verbrauch": "NON teste (meme cause).",
     "a_refaire_au_prochain_tour": "Script inchange, relancer UNE SEULE fois au prochain tour -- surveiller si 'Profil wird geladen' persiste (signe d'un probleme specifique au chargement du profil, distinct des 503 deja vus ailleurs)."
+  },
+  "correction_script_apres_comparaison_fuhrpark": {
+    "demande_par": "coordinateur cloud, message hors-connexion (apres rendu a1c48a0af) : comparer ma garde de mesure a celle de Fuhrpark (branche kap-11, meme staging Small, profil charge avec succes), corriger le SCRIPT pas l'app, verifier par node --check seulement.",
+    "comparaison": "Lu directement scripts/sim5/chap11-creneau-relais-2.mjs sur origin/sim5/kap-11-fuhrpark : MEME import comptes.mjs#ouvrirCompte (identique au mien, aucune difference de garde reseau). La difference reelle : Fuhrpark attend PATIEMMENT apres build_servi via wiederholtPruefen (seite.mjs, re-exporte par aides.mjs) -- 20s, scrutee toutes les 1s, lecture PASSIVE de document.body.innerText (aucune nouvelle requete), avant toute autre interaction. Mon script tentait un locator.isVisible(timeout:4000) presque immediatement apres build_servi, pendant que la page etait encore sur 'Profil wird geladen...' -- probablement ce qui a declenche/coincide avec les 101 ecritures spontanees bloquees par la garde (des actions Playwright pendant que l'app elle-meme etait encore en train de reessayer ses propres appels profiles/app_state).",
+    "correction_appliquee": "scripts/sim5/kap15-creneau9-passe-unique.mjs : ajout d'une etape d'attente de stabilisation identique a celle de Fuhrpark (wiederholtPruefen, 20s/1s, lecture passive document.body.innerText, condition longueur>300 ET absence de /wird geladen/i) juste apres la verification de build_servi, AVANT toute autre interaction (menu Kraftstoff, Verbrauch, etc.). Capture supplementaire '00b-apres-stabilisation' ajoutee. AUCUN changement a l'application -- uniquement au script de mesure, verifie par node --check (SYNTAXE_OK), sans aucune connexion (conforme a la consigne : aucune connexion avant mon prochain tour)."
   }
 }

@@ -16,7 +16,7 @@ import { chromium } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ouvrirCompte, fermerCompte, resoudreCheminChromium } from "./comptes.mjs";
-import { navigieren, dossierPreuve, toastsHolen, refusGelesen } from "./aides.mjs";
+import { navigieren, dossierPreuve, toastsHolen, refusGelesen, wiederholtPruefen } from "./aides.mjs";
 
 const BUILD_ATTENDU = "index-Bm9QYjqY.js";
 const BUDGET_MS = 8 * 60 * 1000; // 8 min de connexion max, marge avant la fin du créneau de 10 min
@@ -90,6 +90,25 @@ async function main() {
       console.log(JSON.stringify(resultats, null, 2));
       return;
     }
+
+    // ---------- ATTENTE DE STABILISATION (correction du 22.10, creneau 9, tentative 4) ----------
+    // La tentative precedente (BLANC-S1bis-002-CONTREVERIF-KRAFTSTOFF-4) est
+    // restee bloquee sur l'ecran "Profil wird geladen ..." : build_servi lu
+    // correctement, mais toute interaction suivante tentee TROP TOT (4s de
+    // timeout seulement) pendant que l'app chargeait encore son profil.
+    // Fuhrpark (chap11-creneau-relais-2.mjs, meme comptes.mjs#ouvrirCompte,
+    // meme staging Small) attend PATIEMMENT via wiederholtPruefen (20s,
+    // scrutee toutes les 1s, lecture passive de document.body.innerText,
+    // sans declencher de nouvelle requete) que la page se stabilise AVANT
+    // toute autre action -- c'est cette discipline qui manquait ici, pas un
+    // probleme de garde reseau (comptes.mjs est identique dans les deux
+    // scripts). Correction du SCRIPT seul, rien touche a l'app.
+    const stabilisation = await wiederholtPruefen(async () => {
+      const t = await page.evaluate(() => document.body.innerText).catch(() => "");
+      return { ok: t.length > 300 && !/wird geladen|profil wird geladen/i.test(t), longueur: t.length };
+    }, { timeoutMs: 20000, taktMs: 1000 });
+    resultats.attente_stabilisation_apres_build = stabilisation;
+    await captureEcran(page, dir, "00b-apres-stabilisation");
 
     // ---------- PHASE 1 : Verbrauch (clause 523①) + recherche Kraftstoffpostfach (523③) ----------
     resultats.phase1_verbrauch_523 = {};
