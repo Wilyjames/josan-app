@@ -92,6 +92,33 @@ existants (`state:ist`, `state:zeitbefunde`, `state:lohnsonderfall` —
 app_state par clé, comme tout `state:*`) portent tout. Rien à appliquer, ni
 au staging ni ailleurs.
 
+## Relecture de a1bd0df5d (22.10, 19 h 30 — demandée par le coordinateur)
+
+Le coordinateur a matérialisé la fusion lui-même :
+`sim5/train-2-istzeiten` = `a1bd0df5d` (parents `b51cdca9c` +
+`310faa40a`). Relu depuis cette session, en lecture seule :
+
+1. **Aucun fichier attendu ne manque** : les 47 fichiers du chantier
+   (46 + ce manifeste) sont tous dans `git diff b51cdca9c a1bd0df5d`
+   (comm → 0 manquant).
+2. **Le contenu de MES fichiers au merge est exactement ma tête**
+   (`git diff feature..a1bd0df5d -- <mes 47>` vide), à UNE exception
+   attendue : `src/legacy/App.jsx` porte en plus les hunks PROPRES À LA
+   BASE (ABW-CPU-SIGNAL-FANOUT, 9fc703d83 : imports echtzeitPlaner/
+   alleDrossel l. 111, planificateur l. 1804-1837) — zones disjointes des
+   miennes (l. 19588+, 21142+), 6+/6−, c'est le comportement correct d'un
+   merge. **Aucun hunk étranger dans mes zones.**
+3. **⚠ À SAVOIR pour la revue d'O6 et le départ** : ma branche étant basée
+   sur `sim5/integration` (75aa1456b), le merge embarque AUSSI tout le
+   delta d'integration depuis l'ancêtre commun `f7c4044bd` — 453 fichiers,
+   +134 923 lignes qui NE SONT PAS de ce chantier (lots O* déjà fondus
+   dans integration, docs SIM5, etc.). `git diff b51cdca9c a1bd0df5d` fait
+   donc 496 fichiers, pas 47. C'est inhérent au choix de base : le train 2
+   qui prend ce commit prend l'état d'integration au point de ma branche.
+   Si le train ne doit porter QUE ce chantier, il faudrait un cherry-pick
+   de mes commits (7449bebc4..310faa40a) sur la base — décision de la
+   coordination, pas la mienne.
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
