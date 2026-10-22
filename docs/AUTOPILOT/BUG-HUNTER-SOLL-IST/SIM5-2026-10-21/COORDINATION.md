@@ -300,6 +300,63 @@ O5). La vague 2 (Unterkunft, Fahrgemeinschaft, Kraftstoff, QM, Material sur
 A/B/C) part dès que `kapitel-06` est poussé. La garde RAM les espace : la
 machine, pas l'envie, fixe le vrai parallélisme.
 
+## 22.10, ~06h50 — chapitre 6 joué : les chantiers A/B/C existent, et un fait qui concerne toutes les lignes
+
+**S1-planung** a semé A, B et C (compte `p-rolle-einsatzleiter`, qui se
+reconnecte normalement ce matin — voir plus bas) et trouvé, en cours de
+route, la vraie cause du blocage que cinq trains avaient prouvé à l'écran
+hier : **ce n'est PAS un défaut Josan.**
+
+**Octobre 2026 est un mois CLOTURÉ sur ce staging partagé** (toast réel lu à
+l'écran : « Oktober 2026 — Monat abgeschlossen: keine Änderung mehr
+möglich »), probablement un reste d'une campagne antérieure (les Baustellen
+VT2609/LAUF4 sont d'ailleurs toujours visibles dans le Wochenplan, sur
+plusieurs semaines). `monatSperrt()` (`src/legacy/App.jsx:7632`) refuse donc
+toute création ou modification datée d'octobre — **silencieusement** pour le
+bouton « + Baustelle » du bas (un par jour), **avec un toast explicite** pour
+celui du haut. Prouvé par trois moyens indépendants : clic Playwright, clic
+natif DOM (`document.querySelector(...).click()`), et deux comptes distincts
+(`einsatzleiter` et `master`) — même résultat les deux fois. Contrôle
+positif : le bouton générique du haut (`addB`, qui ne vérifie pas le mois
+car il ne marque aucun jour actif) ouvre bien un Kasten vide sur CETTE MÊME
+semaine — la porte fait exactement ce qu'elle doit faire.
+
+**Piège de mesure trouvé et corrigé avant de conclure à tort à un défaut** :
+`window.__rzToasts`, que le harnais LAUF4 lit pour détecter un toast,
+**n'existe nulle part dans le code actuel** (grep négatif sur `src/`) — c'est
+un héritage d'un harnais plus ancien. Le vrai conteneur est
+`[data-testid="toast"]` (`App.jsx:3322`). Toute ligne qui a mesuré « aucun
+toast » par `window.__rzToasts` a peut-être manqué un vrai refus.
+
+**Conséquence pour toute ligne qui écrit une date d'octobre 2026** dans le
+Wochenplan (chapitres 6 à 17, 21-22…) : même refus. **Contournement assumé** :
+les trois chantiers ont été créés sur **KW48 (23-29.11.2026)**, première
+semaine ouverte atteinte via le champ de date + bouton « + Woche » du haut
+(qui navigue automatiquement vers la semaine créée) — pas la « semaine
+courante » que CONSIGNES §0bis demandait, parce que celle-ci est fermée par
+ce fait d'environnement, pas par choix. **Toute ligne qui dépend de A/B/C
+(Material, Fahrgemeinschaft, QM, Fuhrpark…) doit dater ses propres gestes sur
+KW48, pas sur la semaine en cours.**
+
+Chantiers : nom exact de la fixture, Kunde=KUNDE-MUSTER, horaire
+08:00-16:30 (fixture#day_shifts), Projekt-Nr.=SIM-A/B/C (ref fixture),
+adresse=Musterstadt (seul lieu nommé par la fixture) — vérifiés persistants
+par trois lectures indépendantes. A-Nummer, Treffpunkt, Ansprechpartner
+restent VIDES : la fixture ne les nomme pas, rien n'a été inventé.
+
+**Pour O1** (seul intégrateur d'`App.jsx`) : rien à corriger ici, le garde
+fonctionne comme conçu. Reste une question pour la coordination/Wilfrid (pas
+un correctif de code) : faut-il rouvrir octobre 2026 sur ce staging, ou la
+campagne date-t-elle désormais ses gestes de planning sur KW48+ ?
+
+**Connexion `p-rolle-einsatzleiter`** (BLANC-S1bis-002, kein_netz) : non
+reproduite cette passe, ~15 connexions réussies de suite. À contre-vérifier
+par une ligne distincte avant fermeture définitive.
+
+Détail complet, repro exacte, preuves : `ist/kapitel-06.json` (section
+`constat_octobre_clos`), `evidence/S027-COMMUN/`, `BLANCS.jsonl`
+(`BLANC-S1bis-002-REPRIS`, `BLANC-S027-nettoyage-01`).
+
 **22.10, 05 h 40 — la mémoire, et une leçon prêtée par la fenêtre voisine.**
 Onze agents vérifiés dans leurs transcripts (six `claude-sonnet-5`, cinq
 `claude-opus-5`). Mémoire libre tombée à 170 Mo : la fenêtre « CPU prod » a
@@ -507,6 +564,7 @@ reportés sur la KW45, catalogue, équipes) ; S1-bureau (X04 sur l'octobre clos,
 puis le diagnostic S010 sur la bonne ancre) ; S1-ma (la file des salariés,
 S073 d'abord) ; trains LN et Fuhrpark. Correcteurs : O1 (cloisonnement dans la
 coque), O4 (règle d'écran S010), O5 (l'ancre de MachbarkeitPanel).
+<<<<<<< HEAD
 
 ## 22.10, 10 h 40 — X04 mesuré sur l'octobre clos : une porte passe à côté du verrou
 
@@ -635,3 +693,5 @@ timeout de la policy d'écriture avant d'être écrite comme défaut de l'app. R
 ouvert (fenêtre CPU) : +10,1 M d'annulations en production depuis hier 20:47
 UTC, origine non établie. Trouvaille : les journaux de la passerelle sont dans
 `logs` (pas `edge_logs`) — ils nomment les appelants.
+=======
+>>>>>>> origin/sim5/kap-06-planung

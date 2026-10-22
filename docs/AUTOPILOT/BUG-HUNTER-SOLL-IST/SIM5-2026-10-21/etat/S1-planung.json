@@ -4,7 +4,13 @@
   "modele": "claude-sonnet-5",
   "branche": "sim5/kap-06-planung",
   "comptes_a_moi": ["p-rolle-einsatzleiter", "p-rolle-master"],
-  "maj_le": "2026-10-22T06:52:00+02:00",
+  "maj_le": "2026-10-22T09:41:00+02:00",
+  "passe_22-10-matin-suite_calendrier_KW45": {
+    "ordre_recu": "CONSIGNES-SIM5.md §0bis point 1 (decision 07h30) : reposer A/B/C sur KW45 (02-06.11.2026), chaque jour ouvre, retirer KW48.",
+    "fait": "A, B, C reposes sur KW45, 5 jours chacun (Lundi-Vendredi). A verifie 5/5 complet par rechargement. B et C verifies 5/5 crees, mais quelques champs (Uhrzeit/Projekt-Nr./Kunde/Adresse) sont restes vides sur certaines lignes malgre plusieurs passes de correction isolee -- voir ist/kapitel-06.json#constat_ecriture_concurrente pour le detail exact et la cause probable (collision d'ecriture avec d'autres trains actifs en meme temps sur le Wochenplan, COORDINATION.md 22.10 07h10). WELT-SIM5.json et kapitel-06.json mis a jour.",
+    "non_abouti": "Retrait des chantiers KW48 (A, B, C, orphelin) TENTE DEUX FOIS, chaque fois confirme sans erreur par l'app mais une relecture independante montre KW48 inchangee -- a diagnostiquer avant de re-tenter (voir ist/kapitel-06.json#nettoyage_KW48). Catalogue des fonctions (etape 2 de la tache) et equipes S028 (etape 3) pas encore joues a l'heure de cette note.",
+    "decouverte_transversale_a_signaler": "Un champ GeduldigesFeld (src/components/GeduldigesFeld.jsx -- kasten-uhrzeit, kasten-pnr, kasten-adresse, k2-kunde-feld) rempli par `fuellen()` (un seul `.fill()` puis `.blur()`) peut rester VIDE apres ecriture, sans aucune erreur ni refus, meme avec un rechargement complet entre chaque geste. `.type()` caractere par caractere est plus fiable mais n'elimine pas le phenomene a 100% -- toute ligne qui ecrit sur le Wochenplan en ce moment doit RELIRE PAR RECHARGEMENT avant de declarer un champ pose, jamais faire confiance a la valeur lue juste apres la saisie."
+  },
   "build_servi_a_la_derniere_mesure": "index-DDW1eYaE.js (clause 555, inchange cette passe)",
   "premiers_gestes": "git fetch + merge --no-edit origin/sim5/kampagne : deja a jour (Already up to date). Lu CONSIGNES-SIM5.md en entier, COORDINATION.md (derniere entree 22.10 05h30), PLAN-DE-JEU.json (mes instances), BLANCS.jsonl, DEMANDES-MA.jsonl.",
   "priorite_1_connexion_einsatzleiter": {
