@@ -214,7 +214,13 @@ async function main() {
 
       const nbLignes = lignes.rows ? lignes.rows.length : 0;
       const ligneLongue = lignes.rows ? lignes.rows.find((l) => (parseHeures(l.std) ?? 0) > 8) : null;
-      r.sujets_scannes.push({ nom, lignes_lues: nbLignes, ligne_plus_de_8h: ligneLongue || null });
+      // ---- Note du coordinateur (20h39 reel, releve lot A) : les journees
+      // payees SANS chantier (absences, plancher 8h, Buero) ne remontent pas
+      // chez le Statistiker -- a noter A PART, PAS a confondre avec un ecart
+      // A17 centime. Ici : simple releve, aucune connexion /statistik ouverte
+      // cette passe (hors perimetre du role lohn). ----
+      const joursSansBaustelle = (lignes.rows || []).filter((l) => (parseHeures(l.std) ?? 0) > 0 && (!l.baustelle || /^(-|—|)$/.test(l.baustelle.trim())));
+      r.sujets_scannes.push({ nom, lignes_lues: nbLignes, ligne_plus_de_8h: ligneLongue || null, jours_payes_sans_baustelle: joursSansBaustelle.length ? joursSansBaustelle : undefined });
 
       if (ligneLongue && !r.jour_plus_de_8h_trouve) {
         // ---- Panneau AZK du meme sujet (Vormonat/Aufbau/Abbau/NEU) ----
@@ -278,6 +284,14 @@ async function main() {
         ? `La colonne ÜZ affiche ${j.jour.uez} pour le ${j.jour.datum} (${j.sujet}, Std.=${j.jour.std}) -- le regime semble actif contrairement a ce que le code laissait attendre.`
         : `La colonne ÜZ affiche "${j.jour.uez}" (lu comme 0 ou vide) pour le ${j.jour.datum} (${j.sujet}, Std.=${j.jour.std} > 8h). Aucun champ de saisie ÜZ trouve (champ_uez_saisissable=${j.champ_uez_saisissable}). AZK Aufbau pour ce mois : ${j.azk && j.azk.trouve ? j.azk.aufbau : "panneau AZK introuvable"}. CONCORDANT avec le code (nachweis.js, n°282 : uez fige a 0, regime retracte au profit de l'AZK depuis la decision de Wilfrid du 19.08, Wortlaut 154) -- mais la DEMANDE DE WILFRID (23h20) dit explicitement que le ÜZ 'ne marche pas et n'est pas reconnu', ce qui suggere qu'il n'a PAS ete informe de sa propre decision du 19.08, OU qu'il attend desormais un affichage differe (voir l'AZK Aufbau comme preuve visible que les heures SONT reconnues, juste pas payees en Zuschlag). ECART POSE (ABW-LOHN-UEZ-01) : le champ ÜZ affiche 0/vide sans aucune mention visible renvoyant a l'AZK a cet endroit precis du tableau journalier -- un Lohn-Manager qui regarde cette seule colonne croit a tort que les heures sont perdues, alors qu'elles sont (normalement) dans l'AZK Aufbau. Le defaut n'est donc PAS le calcul (qui suit la decision du 19.08) mais la LISIBILITE : rien, sur la ligne du jour elle-meme, ne dit 'ÜZ=0 car reporte en AZK' -- il faut lire un panneau separe pour le comprendre.`;
     }
+
+    // ---- Note separee (coordinateur, 20h39 reel) : jours payes sans
+    // chantier (absences / plancher 8h / Buero), releve lot A -- ne montent
+    // pas chez le Statistiker. Simple consolidation ici, pas un verdict. ----
+    r.note_jours_sans_baustelle_lot_a = {
+      rappel: "Lot A a mesure que les journees payees SANS chantier (absences, plancher 8h, Buero) ne remontent pas chez le statistiker -- gap connu, PAS un ecart A17 centime si rencontre ici.",
+      sujets_avec_au_moins_un_jour_sans_baustelle: (r.sujets_scannes || []).filter((s) => s.jours_payes_sans_baustelle).map((s) => ({ nom: s.nom, nb_jours: s.jours_payes_sans_baustelle.length })),
+    };
 
     // ---- Verdict A17 (synthese) ----
     const a17Entrees = Object.values(r.a17_paie_centime || {});
