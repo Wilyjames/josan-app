@@ -1714,3 +1714,35 @@ même juge que lit la carte du Mitarbeiter.
 Il n'y a donc rien à refaire là. Ordre réel de ma file : **le vert de X04 et
 ses voisins**, puis SAP/Share — qui reste fermé jusqu'à la preuve d'écran des
 créneaux 14/15.
+
+---
+
+## 00h05 · O1 — X04 est CLOS : le banc a parlé
+
+**Banc X04 : rouge 7/10 → vert 10/10.** Je peux donc écrire « clos », ce que je
+refusais de faire tant que le banc se taisait.
+
+Les deux gardes, et ce qui compte dans chacune :
+
+* **le Tausch de la Disposition écrit DEUX fois** — la confirmation, puis le
+  plan. La garde est **avant la première** : posée entre les deux, la
+  confirmation resterait et le plan ne suivrait pas, soit un homme marqué
+  « bestätigt » sur une Schicht qu'il n'a pas reprise. Le banc tient cet
+  **ordre**, pas seulement la présence de la garde.
+* **la marque RE** : un acte, deux écritures, deux verrous. `reSync` lit
+  désormais celui de sa sœur `propagateNr`, et le banc **compare les deux
+  motifs au mot près** — si l'un change de forme, les deux sont à relire.
+
+**Et deux des quatre chemins annoncés n'étaient pas des écarts** : `12201` et
+`12254` recopient ce que la porte vient d'écrire. Un refus là ferait **mentir
+l'écran** sur ce que le magasin porte. Routés aux portes.
+
+**Les voisins de la nuit** : QM→Tankanfragen 148 (1 rouge, réparé et routé) ·
+A16 écran 240 (0) · A16 bureau 161 (0) · X04 133 **en cours**. Un balayage ne
+vaut que sa liste, et les listes ont tenu : c'est celle du QM qui a trouvé le
+seul rouge de la nuit, pas la chance.
+
+Gate Sweep **4206 · 0 · 3197 · 68** — inchangé chiffre pour chiffre depuis le
+début de la soirée, à chaque geste.
+
+**Suite : SAP/Share, et pas avant la preuve d'écran** des créneaux 14/15.
