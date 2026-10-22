@@ -512,3 +512,23 @@ reportés sur la KW45, catalogue, équipes) ; S1-bureau (X04 sur l'octobre clos,
 puis le diagnostic S010 sur la bonne ancre) ; S1-ma (la file des salariés,
 S073 d'abord) ; trains LN et Fuhrpark. Correcteurs : O1 (cloisonnement dans la
 coque), O4 (règle d'écran S010), O5 (l'ancre de MachbarkeitPanel).
+
+## 22.10, ~11h — Fuhrpark (chap. 11, reprise) : ABW-FUHRPARK-02 cerné, pour O6
+
+**BLANC-Fuhrpark-02 fermé, promu ABW-FUHRPARK-02** (`ist/kapitel-11.json#ecarts[1]`,
+`BLANCS.jsonl`) : la Rückgabe de SIM5-VA perdait tout son remplissage en
+silence. Cause trouvée par une sonde purement géométrique, SANS tenter
+d'écriture : `FahrzeugProtokollSheet.jsx` (`.modal.ma-mat-sheet`,
+`overflow-y:auto`) a un contenu de 1121px pour une fenêtre visible de 828px
+(mesuré) ; le canevas de signature déborde cette fenêtre. Un geste de
+signature centré sur le canevas démarre (mousedown) hors de la zone visible,
+sur `.modal-bg` (`onClick={onClose}`, l.89) — `document.elementFromPoint` l'a
+confirmé aux coordonnées exactes. Le clic résultant cible l'ANCÊTRE COMMUN du
+mousedown et du mouseup (`.modal-bg`), que le `stopPropagation()` de
+`.modal.ma-mat-sheet` (l.90) ne peut pas intercepter puisqu'il n'est pas sur
+son chemin de bulle (le fond est un ANCÊTRE du volet, pas un descendant). Le
+volet se ferme donc comme un Abbrechen, sans message, perdant un protocole
+signé (« verbindlich »). Risque symétrique non mesuré sur l'Übernahme, qui a
+deux champs de plus au-dessus du même canevas (donc le pousse encore plus
+bas). Repro et preuves complètes dans l'écart ; routé vers **O6** (déjà sur ce
+module pour ABW-FUHRPARK-01, non encore en ligne).
