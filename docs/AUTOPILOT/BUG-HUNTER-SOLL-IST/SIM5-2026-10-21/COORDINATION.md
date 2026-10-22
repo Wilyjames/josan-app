@@ -1387,3 +1387,14 @@ encore sur le nouveau build maintiennent la relecture en eventail tant qu'ils
 n'ont pas recharge ; cela decroit tout seul — et on n'y touche pas, c'est
 l'ordre. **La campagne SIM5 continue normalement** (mesures, corrections O*,
 integration) : seul le fil CPU est gele, jusqu'au mot de Wilfrid.
+
+## 22.10, 17 h 00 — GEL TOTAL DU CHANTIER CPU (mot de Wilfrid) ; SIM5 CONTINUE
+
+Wilfrid : « ne travaille plus sur le probleme CPU, laisse la version d'hier,
+ne change plus rien ». **`index-DDW1eYaE.js` reste servi sur les deux mondes
+et rien ne change jusqu'a son mot** : aucune pose, aucune migration, aucune
+mesure de production. Le correctif ABW-CPU-SIGNAL-FANOUT est pousse tel quel
+sur `cpu/signal-fanout` (rouge d4c7c2444, correctif ccf4bcc8a ECRIT mais NON
+VERIFIE) et n'est plus touche. **La campagne SIM5 continue normalement** :
+mesures, corrections O*, integration des lots de la campagne — seul le fil
+CPU est gele. `build_servi` attendu : `index-DDW1eYaE.js`.
