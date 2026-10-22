@@ -36,7 +36,7 @@ import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   // et non plus au brouillon (voir le bloc de timeline.js qui la porte).
   offenerVorschussAmTag, vorschussHeuteSchonText } from "./timeline.js";
 import { notationRepository } from "../notation/repository.js";
-import { logEreignis } from "../../lib/verlauf.js";
+import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 // DÉCISION n°245 : une règle qui filtre une Schicht vit AU MAGASIN — l'écran
 // garde le refus motivé, il n'est plus la seule serrure. Voir schichtTor.js
 // pour la décision, son motif et ce qu'elle ne dit volontairement pas.
@@ -85,7 +85,7 @@ const abzuegeVon = (x) => {
 /** Trace best-effort (Bloc 2, mission 48) : création/validation/refus d'un
  *  Antrag dans le Verlauf central — sans jamais faire échouer l'action. */
 async function spure(e) {
-  try { await logEreignis({ domaene: "antraege", ...e }); }
+  try { await ohneWarten(logEreignis({ domaene: "antraege", ...e })); }
   catch (err) { console.warn("[antraege] Verlauf", err); }
 }
 

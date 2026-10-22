@@ -70,8 +70,8 @@ const invalidate = () => {
  *  plusieurs écrans, on ne lui ajoute pas d'arête statique vers lib/. */
 async function spure(e) {
   try {
-    const { logEreignis } = await import("../../lib/verlauf.js");
-    await logEreignis({ domaene: "ln", ...e });
+    const { logEreignis, ohneWarten } = await import("../../lib/verlauf.js");
+    await ohneWarten(logEreignis({ domaene: "ln", ...e }));
   } catch (err) { console.warn("[ln-postfach] Verlauf", err); }
 }
 

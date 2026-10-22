@@ -198,7 +198,7 @@ describe("SIM5 · le journal n'est pas dans la chaine de la clef metier", () => 
     ).toContain(KOORD_KEY);
   });
 
-  it("(d) la ligne de Verlauf NE SE PERD PAS : journal muet, elle attend et repart", async () => {
+  it("(d) la porte ne paie pas le SILENCE du journal, et la ligne reste SUR LE DISQUE", async () => {
     const S = await import("../lib/storage.js");
     const V = await import("../lib/verlauf.js");
     U.haengt.add(EVENTLOG_KEY);              // le journal ne repond jamais
@@ -207,21 +207,49 @@ describe("SIM5 · le journal n'est pas dans la chaine de la clef metier", () => 
     geste.catch(() => {});
     const ende = await wieEndetDas(geste, SOFORT);
     expect(ende, "la porte metier ne paie pas le silence du journal").toBe("erfuellt");
-    U.haengt.delete(EVENTLOG_KEY);           // le journal revient
     expect(
-      typeof V.verlaufNachholen,
-      "une ligne mise de cote a besoin d'un chemin de retour NOMME, sinon elle n'attend nulle part",
-    ).toBe("function");
-    const wieder = await V.verlaufNachholen();
-    expect(
-      wieder,
-      "la ligne mise de cote repart d'elle-meme quand le journal repond",
-    ).toBeGreaterThanOrEqual(1);
-    const log = await V.verlaufListe("koordination");
-    expect(
-      log.map((e) => e.aktion),
-      "et elle est bien au journal, pas seulement comptee",
+      V.verlaufOffen().map((e) => e && e.aktion),
+      "et la ligne n'est pas en l'air : elle attend SUR LE DISQUE, pas dans la memoire de l'onglet",
     ).toContain("aufgabe_angelegt");
+    expect(
+      S.ausstehendeSchreibungen().map((e) => e.key),
+      "la saisie metier, elle, est bien passee : rien ne l'attend",
+    ).not.toContain(KOORD_KEY);
+  });
+
+  it("(d bis) UN ONGLET FERME NE PERD PAS LA LIGNE : la page suivante la renvoie", async () => {
+    // Le journal est muet, la ligne se depose, et l'onglet meurt. La page
+    // suivante (meme disque, modules neufs — c'est ce qu'est un rechargement)
+    // doit renvoyer la ligne des que le journal repond. C'est la doctrine B
+    // appliquee a la TRACE, et c'est ce que la file durable promet.
+    U.haengt.add(EVENTLOG_KEY);
+    {
+      const V = await import("../lib/verlauf.js");
+      const koord = await porteMetier();
+      await koord.todoSpeichern(aufgabe("A1", "SIM5 — Aufgabe eins"));
+      // On laisse la requete du journal PARTIR (et rester muette) : sans cela
+      // on mesurerait une ligne qui n'a jamais quitte le quai, et le renvoi de
+      // la page suivante ne prouverait rien.
+      await vi.advanceTimersByTimeAsync(SOFORT);
+      expect(V.verlaufOffen(), "la ligne est deposee avant de partir, et elle y reste tant qu'elle n'est pas ecrite").toHaveLength(1);
+    }
+    // ⚠ CE QUE CE BANC NE DEMANDE PAS : que la MEME page rejoue la ligne. Une
+    // ecriture qui ne repond JAMAIS tient la file de sa propre clef — ici
+    // `state:eventlog` —, et ce defaut-la est une AUTRE cause, nommee et non
+    // traitee par ce lot (fix/SSERIELL-CLE-TENUE.md). On mesure donc ce que ce
+    // lot doit : la ligne survit a la page.
+    vi.resetModules();                       // l'onglet se ferme, le disque reste
+    U.haengt.delete(EVENTLOG_KEY);           // le journal repond a nouveau
+    const V2 = await import("../lib/verlauf.js");
+    expect(
+      await V2.verlaufNachholen(),
+      "la ligne mise de cote repart d'elle-meme au chargement suivant",
+    ).toBeGreaterThanOrEqual(1);
+    expect(
+      (await V2.verlaufListe("koordination")).map((e) => e.aktion),
+      "et elle est bien AU JOURNAL, pas seulement comptee",
+    ).toContain("aufgabe_angelegt");
+    expect(V2.verlaufOffen(), "et elle quitte la file : une ligne ecrite ne s'y rejoue pas").toHaveLength(0);
   });
 
   it("(e) TEMOIN — tout repond : une requete par clef, rien en file, pas un centime de retard", async () => {

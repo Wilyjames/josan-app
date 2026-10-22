@@ -37,8 +37,8 @@ const melde = (n) => notificationsRepository.sende(n)
 /** Trace best-effort : un journal muet ne fait jamais échouer la réclamation. */
 async function spure(e) {
   try {
-    const { logEreignis } = await import("../../lib/verlauf.js");
-    await logEreignis({ domaene: "ln", ...e });
+    const { logEreignis, ohneWarten } = await import("../../lib/verlauf.js");
+    await ohneWarten(logEreignis({ domaene: "ln", ...e }));
   } catch (err) { console.warn("[ln-anfrage] Verlauf", err); }
 }
 

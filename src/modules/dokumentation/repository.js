@@ -24,7 +24,7 @@ import { sGet, sSet, sSeriell, KOLLISION_MELDUNG } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { clean, uid } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { logEreignis } from "../../lib/verlauf.js";
+import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
 import {
   abteilungVon, dokuFehler, periodeSpanne, dokuDateiname,
@@ -65,7 +65,7 @@ export const DOKU_DOMAENE = "dokumentation";
 
 /** Trace : un journal muet ne fait jamais échouer l'acte, mais il se plaint. */
 async function spure(e) {
-  try { await logEreignis({ domaene: DOKU_DOMAENE, ...e }); }
+  try { await ohneWarten(logEreignis({ domaene: DOKU_DOMAENE, ...e })); }
   catch (err) { console.warn("[dokumentation] Verlauf", err); }
 }
 
