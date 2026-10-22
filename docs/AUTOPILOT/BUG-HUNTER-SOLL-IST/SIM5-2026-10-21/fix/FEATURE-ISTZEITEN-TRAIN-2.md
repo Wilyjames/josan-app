@@ -261,6 +261,27 @@ et la clause ② du banc A17 se met à jour EN NOMMANT l'ordre.
 **Compte Gate Sweep au dernier push (d3682bd97)** : 679 portes, 4 245
 contrôles verts, « rot » : 0.
 
+## A17, exigence (2) — la fonction « coût salarial par Baustelle et période » (22.10, sur demande de la coordination 21 h 58)
+
+LIVRÉ : `lohnkostenJeBaustelle` (fin de `src/modules/lohn/logic.js`, append
+pur — aucune ligne citée LAUF-4 ne bouge) + banc
+`sim5-a17-lohnkosten-je-baustelle.test.js` (10 clauses, rouge d'abord :
+`evidence/FEATURE-ISTZEITEN/a17-kosten-baustelle/fix/rouge.txt`). Oracles =
+WAGES-A/B/C + UP-M03 de la campagne, fixture financière 03-FIXTURE-5-MA :
+**AUCUN ÉCART** (32 800 · 38 800 · 18 400). La fonction est une PROJECTION de
+`berechneLohnMonat` (mêmes arbitres : `zaehltMit`, `lohnEinsatz` — carte des
+Zeitbefunde incluse —, `mindestJeTag`, `kategorienLohn`), groupée par
+`e.baustelle` ; ce qui n'a pas de chantier (plancher 8 h, absences payées)
+sort dans des SEAUX NOMMÉS `ohneBaustelle`, et la clause ④ ferme le
+rapprochement : Σ Baustellen + seaux = Σ Brutto de la paie, au centime.
+Décisions et frontières (Q15 tenue, attribution de l'UP au lecteur) :
+`fix/FEATURE-ISTZEITEN-A17-KOSTEN-BAUSTELLE.md`. Le banc de rapprochement de
+lot A peut LIRE `summe`/`baustellen` au lieu de recalculer.
+
+**Compte Gate Sweep à ce push** : 679 portes, 4 245 contrôles verts,
+« rot » : 0 (fonction pure — aucune porte nouvelle, le fichier regénéré par
+l'outil est identique à l'octet).
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :

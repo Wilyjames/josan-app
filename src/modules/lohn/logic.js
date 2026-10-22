@@ -1773,3 +1773,88 @@ export function mindestJeTag(rows, { name = "", sonderfaelle = undefined } = {})
   }
   return { tage, minuten, eur, sonder };
 }
+
+// ============================================================
+//  22.10.2026 · A17, EXIGENCE (2) — « TOUS LES COÛTS REMONTENT » :
+//  LE COÛT SALARIAL PAR BAUSTELLE ET PÉRIODE, DEPUIS LE CALCUL CENTRAL.
+//
+//  Règle de Wilfrid (CONSIGNES-SIM5.md §0 bis, 21 h 12) : « la somme des
+//  coûts par Baustelle = la somme des paies + frais sur la période » — le
+//  banc de rapprochement du lot A doit LIRE ce chiffre, pas le recalculer.
+//  Cette fonction est donc UNE PROJECTION de `berechneLohnMonat` : les MÊMES
+//  arbitres (`zaehltMit`, `lohnEinsatz` — donc la carte des Zeitbefunde et
+//  les heures CONSTATÉES, n°275 —, `mindestJeTag`, `kategorienLohn`), le
+//  même euro par Einsatz, GROUPÉ par `e.baustelle` au lieu de l'être par
+//  homme. Aucun second calcul : si la paie change, ce chiffre change avec
+//  elle, par construction.
+//
+//  CE QUI N'A PAS DE CHANTIER NE DISPARAÎT PAS ET N'EST PAS RÉPARTI EN
+//  SILENCE : les absences payées (kategorien, décision 29/n°277 — une
+//  absence n'a pas de Baustelle) et le plancher 8 h (volet 4 : l'Aufstockung
+//  n'est PAS attribuée par chantier tant que Wilfrid n'a pas tranché)
+//  sortent dans des SEAUX NOMMÉS (`ohneBaustelle`), et `summe.gesamt` =
+//  Σ Baustellen + seaux — le rapprochement se ferme sans trou ni doublon.
+//
+//  L'ARRONDI suit le n°230 : les euros par Einsatz s'accumulent EXACTS,
+//  chaque ligne PUBLIÉE (un chantier, un seau) passe UNE fois par
+//  `geldLinie` — exactement la discipline de la ligne de paie d'un homme.
+//
+//  `kategorienJeMa` : la coupe du mois de l'appelant (même contrat que
+//  `berechneLohnMonat`) ; une journée datée HORS période est écartée ici,
+//  pour qu'une période d'un mois dans une coupe plus large ne compte pas
+//  l'absence d'un autre mois.
+// ============================================================
+export function lohnkostenJeBaustelle({ einsaetze = [], sd, konfig = null, ist = {}, befund = null,
+  vonMonat = null, bisMonat = null, statusMap = null, kategorienJeMa = null, sonderfaelle = undefined } = {}) {
+  const K = normLohnKonfig(konfig);
+  const karte = karteOder(befund, { ist });
+  const inPeriode = (m) => (!vonMonat || m >= vonMonat) && (!bisMonat || m <= bisMonat);
+  const baustellen = {};
+  const jeMann = {}; // clé n°321 (namensSchluessel) → { name, rows } pour le plancher
+  for (const e of einsaetze) {
+    if (!e || !e.date) continue;
+    if (!inPeriode(monthKey(e.date))) continue;
+    if (!zaehltMit(e, K, statusMap)) continue;
+    const L = lohnEinsatz(sd, K, e, karte.istFuer(e));
+    const b = String(e.baustelle == null ? "" : e.baustelle).trim() || "(ohne Baustelle)";
+    const g = baustellen[b] || (baustellen[b] = { baustelle: b, count: 0, minuten: 0, grund: 0, zuschlagSum: 0, zuschlaege: {}, gesamt: 0 });
+    g.count += 1; g.minuten += L.netMin; g.grund += L.grund; g.zuschlagSum += L.zuschlaege.sum;
+    for (const z of L.zuschlaege.list || []) {
+      const zz = g.zuschlaege[z.name] || (g.zuschlaege[z.name] = { name: z.name, lohnart: z.lohnart, h: 0, eur: 0 });
+      if (zz.lohnart == null && z.lohnart != null) zz.lohnart = z.lohnart;
+      zz.h += z.h; zz.eur += z.eur;
+    }
+    const k = namensSchluessel(e.name);
+    const A = jeMann[k] || (jeMann[k] = { name: e.name, rows: [] });
+    A.rows.push({ ...e, L });
+  }
+  // le seau du plancher — par homme, la MÊME porte datée que la paie
+  let mindest = 0, mindestMin = 0, mindestTage = 0;
+  for (const A of Object.values(jeMann)) {
+    const mi = mindestJeTag(A.rows, { name: A.name, sonderfaelle });
+    if (mi.tage.length) { mindest += geldLinie(mi.eur); mindestMin += mi.minuten; mindestTage += mi.tage.length; }
+  }
+  // le seau des absences payées — la MÊME porte (lohnStamm + kategorienLohn)
+  let kategorien = 0, kategorienStunden = 0;
+  if (kategorienJeMa instanceof Map) {
+    const imZeitraum = (x) => !x.datum || inPeriode(String(x.datum).slice(0, 7));
+    for (const [name, kats] of kategorienJeMa) {
+      const st = lohnStamm(sd || {}, name);
+      const kl = kategorienLohn((st && st.sd) || sd, (st && st.ma) || { name }, (kats || []).filter((x) => x && imZeitraum(x)));
+      kategorien += geldLinie(kl.betrag); kategorienStunden += kl.stunden;
+    }
+  }
+  let summeBaustellen = 0;
+  for (const g of Object.values(baustellen)) {
+    for (const z of Object.values(g.zuschlaege)) z.eur = geldLinie(z.eur);
+    g.grund = geldLinie(g.grund);
+    g.zuschlagSum = geldLinie(Object.values(g.zuschlaege).reduce((s, z) => s + z.eur, 0));
+    g.gesamt = geldLinie(g.grund + g.zuschlagSum);
+    summeBaustellen += g.gesamt;
+  }
+  const ohneBaustelle = { mindest: geldLinie(mindest), mindestMin, mindestTage,
+    kategorien: geldLinie(kategorien), kategorienStunden };
+  return { vonMonat, bisMonat, baustellen, ohneBaustelle,
+    summe: { baustellen: geldLinie(summeBaustellen),
+      gesamt: geldLinie(summeBaustellen + ohneBaustelle.mindest + ohneBaustelle.kategorien) } };
+}
