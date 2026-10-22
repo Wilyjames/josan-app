@@ -1447,7 +1447,7 @@ async function ausstandSendenIntern(){
     abbruchGrund:abbruch?abbruch.grund:null};
   // Ronde ABC, règle ① : la file est DÉJÀ dans son état final quand la ligne
   // s'écrit. Elle raconte un fait accompli, elle n'y participe pas.
-  if(abbruch)await ausstandAbbruchSpur(abbruch,ergebnis);
+  if(abbruch)await mitFrist(ausstandAbbruchSpur(abbruch,ergebnis),SPUR_FRIST_MS,undefined);   // borné : un Verlauf figé ne retient plus le rejeu (essai réel 22.10)
   return ergebnis;
 }
 
@@ -1727,6 +1727,37 @@ const istKennungsListe=(a)=>Array.isArray(a)&&a.length>0&&a.every((e)=>kennung(e
  *  récente). Objets : clé par clé. Listes d'objets identifiés (`id`, `sid`,
  *  `tag`) : élément par élément, dans ton ordre, les ajouts de l'autre à la
  *  suite. Toute autre liste est un bloc. */
+// 22.10.2026, ESSAI RÉEL ② : les clés À LIGNES AJOUTÉES (state:eventlog, ses tranches,
+// les archives) arrivaient ici SANS lecture de départ (les archives n'ont pas de miroir,
+// `SPIEGEL_NUR_SERVER_PRAEFIXE`) et la clé ENTIÈRE allait au plus récent : la ligne de
+// l'un effaçait celles de l'autre. Sans lecture de départ, deux listes de lignes à
+// numéro se fusionnent par UNION : rien n'y est jamais retiré en douce (une liste vide
+// en est une : la rotation du jour la vide). Le prix, nommé : une ligne que l'autre
+// côté a déplacée vers une tranche peut y figurer deux fois — un doublon vaut mieux
+// qu'une perte.
+const zeilenListe=(a)=>Array.isArray(a)&&(a.length===0||istKennungsListe(a));
+export function zeilenVereinigen(meins,server,{meinsGewinnt=true}={}){
+  const konflikte=[];const m=new Map(meins.map((e)=>[String(kennung(e)),e]));
+  const wert=server.map((s)=>{
+    const id=String(kennung(s));if(!m.has(id))return s;
+    const e=m.get(id);m.delete(id);if(gleichwertig(e,s))return s;
+    konflikte.push({pfad:`[${id}]`,server:s,meins:e,gewinner:meinsGewinnt?"meins":"server"});
+    return meinsGewinnt?e:s;
+  });
+  return{wert:[...wert,...m.values()],konflikte};
+}
+// Les compteurs de ces listes ({anzahl, stand}) ne se choisissent pas : ils
+// s'ADDITIONNENT. Avec la lecture de départ, le serveur plus ce que ta saisie y
+// a ajouté ; sans elle, le serveur (on ne devine pas un chiffre — piège connu).
+const ZAEHLER_SCHLUESSEL=new Set(["state:eventlog_stand","state:eventlog_archiv_stand"]);
+function zaehlerZusammenfuehren(basis,meins,server){
+  const zahl=(x)=>{const n=istObjekt(x)&&x.anzahl!=null?Number(x.anzahl):NaN;return Number.isFinite(n)?n:null;};
+  const b=zahl(basis),m=zahl(meins),s=zahl(server);
+  if(s==null)return{wert:meins,konflikte:[]};
+  if(b==null||m==null)return{wert:server,konflikte:[]};
+  const stand=[meins.stand,server.stand].filter((t)=>typeof t==="string").sort().pop()||null;
+  return{wert:{...server,anzahl:Math.max(0,s+(m-b)),stand},konflikte:[]};
+}
 export function dreiWegeZusammenfuehren(basis,meins,server,{meinsGewinnt=true}={}){
   const konflikte=[];
   const wert=dreiWege(basis,meins,server,"",konflikte,meinsGewinnt);
@@ -1744,7 +1775,9 @@ function dreiWege(basis,meins,server,pfad,konflikte,meinsGewinnt){
     return wert;
   }
   const basisListe=Array.isArray(basis)&&(basis.length===0||istKennungsListe(basis));
-  if(istKennungsListe(meins)&&istKennungsListe(server)&&(basis===undefined||basisListe)){
+  // une liste VIDE est une liste de lignes (la rotation du jour vide state:eventlog) :
+  // sinon la clé entière allait au plus récent et la ligne ajoutée se perdait (essai réel ②)
+  if(zeilenListe(meins)&&zeilenListe(server)&&(meins.length||server.length)&&(basis===undefined||basisListe)){
     const b=new Map((Array.isArray(basis)?basis:[]).map((e)=>[String(kennung(e)),e]));
     const m=new Map(meins.map((e)=>[String(kennung(e)),e]));
     const s=new Map(server.map((e)=>[String(kennung(e)),e]));
@@ -1789,17 +1822,60 @@ async function ausstandAutomatischSpur(aktion,key,eintrag,details){
   }catch(e){console.warn("[storage] automatische Regelung nicht protokolliert:",String(e&&e.message||e));return false;}
   finally{spurOhneWarteschlange-=1;}
 }
-/** Une ligne de Verlauf qui n'a pas pu s'écrire attend ici, et repart. */
+// 22.10.2026, ESSAI RÉEL À DEUX CLIENTS (staging, 09:20-09:37) : le Verlauf ATTENDU dans la
+// boucle de renvoi s'est figé (staging en « statement timeout ») et a figé la file ENTIÈRE —
+// plus rien ne partait, ni chez A ni chez B. Aucune écriture de journal n'est plus attendue
+// sans borne : SPUR_FRIST_MS, puis la ligne attend dans `ausstand:spur-offen`. Et chaque
+// règlement automatique est borné (SCHRITT_FRIST_MS) : un pas figé ne retient plus les autres.
+// Le prix, nommé : une ligne lente qui finit par passer peut figurer deux fois au Verlauf —
+// un doublon vaut mieux qu'une perte.
+const SPUR_FRIST_MS=5000;
+export const SCHRITT_FRIST_MS=30000;
+const mitFrist=(p,ms,sonst)=>{
+  let uhr=null;
+  if(p&&typeof p.catch==="function")p.catch(()=>{});   // un échec APRÈS la borne n'est pas un rejet orphelin
+  return Promise.race([p,new Promise((ok)=>{uhr=setTimeout(()=>ok(sonst),ms);})]).finally(()=>clearTimeout(uhr));
+};
+const spurBegrenzt=(z)=>mitFrist(ausstandAutomatischSpur(z.aktion,z.key,z.eintrag,z.details),SPUR_FRIST_MS,false);
+/** Une ligne de Verlauf attend ici DÈS qu'elle naît, et n'en sort qu'écrite :
+ *  un onglet fermé, une borne dépassée ou un journal figé ne la perdent pas. */
+let spurNr=0;
+const spurId=()=>Date.now().toString(36)+"-"+(spurNr++).toString(36)+"-"+Math.random().toString(36).slice(2,8);
+const spurUnterwegs=new Map();   // id → promesse : spurNachholen attend la ligne en route, ne la double pas
+function spurListe(){try{const v=localStorage.getItem(SPUR_OFFEN_KEY);const l=v?JSON.parse(v):[];return Array.isArray(l)?l:[];}catch{return[];}}
 function spurVormerken(zeile){
-  try{const v=localStorage.getItem(SPUR_OFFEN_KEY);const l=v?JSON.parse(v):[];l.push(zeile);
-    localStorage.setItem(SPUR_OFFEN_KEY,JSON.stringify(l));return true;}catch{return false;}
+  try{const l=spurListe();l.push(zeile);localStorage.setItem(SPUR_OFFEN_KEY,JSON.stringify(l));return true;}catch{return false;}
 }
+function spurAustragen(id){
+  try{localStorage.setItem(SPUR_OFFEN_KEY,JSON.stringify(spurListe().filter((z)=>!z||z.id!==id)));}
+  catch{/* elle repartira : un doublon vaut mieux qu'une perte */}
+}
+function spurSenden(z){
+  const p=spurBegrenzt(z).then((ok)=>{if(ok)spurAustragen(z.id);return ok;})
+    .finally(()=>{if(spurUnterwegs.get(z.id)===p)spurUnterwegs.delete(z.id);});
+  spurUnterwegs.set(z.id,p);
+  return p;
+}
+/** La ligne part sans retenir personne ; tant qu'elle n'est pas écrite, elle attend. */
+function spurOhneWarten(zeile){
+  const z={...zeile,id:zeile.id||spurId()};
+  spurVormerken(z);void spurSenden(z);
+}
+/** Rejoue les lignes en attente ; une ligne déjà en route est attendue (bornée),
+ *  pas doublée. Rend le nombre de lignes écrites pendant l'appel. */
 export async function spurNachholen(){
-  let l;try{const v=localStorage.getItem(SPUR_OFFEN_KEY);l=v?JSON.parse(v):[];}catch{return 0;}
-  if(!Array.isArray(l)||!l.length)return 0;
-  const rest=[];let n=0;
-  for(const z of l){if(await ausstandAutomatischSpur(z.aktion,z.key,z.eintrag,z.details))n++;else rest.push(z);}
-  try{localStorage.setItem(SPUR_OFFEN_KEY,JSON.stringify(rest));}catch{/* repartira au tour suivant */}
+  let n=0;
+  for(const ok of await Promise.all([...spurUnterwegs.values()]))if(ok)n++;
+  const l=spurListe();
+  if(l.some((z)=>z&&typeof z==="object"&&!z.id)){   // lignes d'avant les numéros
+    for(const z of l)if(z&&typeof z==="object"&&!z.id)z.id=spurId();
+    try{localStorage.setItem(SPUR_OFFEN_KEY,JSON.stringify(l));}catch{return 0;}
+  }
+  for(const z of l){
+    if(!z||typeof z!=="object")continue;
+    const unterwegs=spurUnterwegs.get(z.id);
+    if(await (unterwegs||spurSenden(z)))n++;
+  }
   return n;
 }
 /** Ce qu'un règlement automatique a laissé de côté — la valeur du serveur
@@ -1826,8 +1902,7 @@ async function verweigertBeiseitelegen(key,eintrag){
     verworfenGrund:"Vom Server abgelehnt (keine Berechtigung) — automatisch beiseitegelegt",verworfenVon:null};
   if(!korbSchreiben(korb))return"offen";
   const n={...ausstandLesen()};delete n[key];ausstandSchreiben(n);basisVergessen(key);
-  const zeile={aktion:"ausstand_automatisch_beiseitegelegt",key,eintrag:{grund:eintrag.grund,konto:eintrag.konto||null,ts:eintrag.ts||null},details:{ursache:"verweigert"}};
-  if(!(await ausstandAutomatischSpur(zeile.aktion,key,zeile.eintrag,zeile.details)))spurVormerken(zeile);
+  spurOhneWarten({aktion:"ausstand_automatisch_beiseitegelegt",key,eintrag:{grund:eintrag.grund,konto:eintrag.konto||null,ts:eintrag.ts||null},details:{ursache:"verweigert"}});
   return"beiseitegelegt";
 }
 /** Règle SEULE une saisie que la file retenait. Rend « gesendet »,
@@ -1838,7 +1913,13 @@ async function verweigertBeiseitelegen(key,eintrag){
  *  serveur refuse encore ; `schonAbgelehnt` : le refus vient d'arriver, on ne
  *  le redemande pas dans la même seconde. `serverStand` : ce que la collision
  *  qui vient de tomber a lu du serveur (supabase.js, `kollisionsFehler`). */
-export async function ausstandSelbstErledigen(key,eintrag,{schonAbgelehnt=false,serverStand=null}={}){
+export function ausstandSelbstErledigen(key,eintrag,optionen={}){
+  // Borné : un pas figé (réseau, journal, serveur en « statement timeout ») rend « offen »
+  // et la boucle continue ; il repartira au tour suivant. L'envoi conditionnel protège
+  // d'un second règlement qui croiserait le premier encore en route.
+  return mitFrist(ausstandSelbstErledigenRoh(key,eintrag,optionen),SCHRITT_FRIST_MS,"offen");
+}
+async function ausstandSelbstErledigenRoh(key,eintrag,{schonAbgelehnt=false,serverStand=null}={}){
   if(!eintrag)return"offen";
   if(schonAbgelehnt)return verweigertBeiseitelegen(key,eintrag);
   try{return await zusammenfuehrenUndSenden(key,eintrag,serverStand);}
@@ -1873,9 +1954,12 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
     // entière : un doute laisse en place ce qui est ENREGISTRÉ.
     const serverZeit=da&&stand.updated_at?Date.parse(stand.updated_at):NaN;
     meinsGewinnt=!(Number.isFinite(serverZeit)&&Number.isFinite(eintrag.ts)&&serverZeit>eintrag.ts);
+    const basis=typeof basisJson==="string"?lies(basisJson):undefined;
     const z=!da?{wert:meins,konflikte:[]}
-      :typeof basisJson==="string"?dreiWegeZusammenfuehren(lies(basisJson),meins,server,{meinsGewinnt})
+      :ZAEHLER_SCHLUESSEL.has(key)?zaehlerZusammenfuehren(basis,meins,server)
+      :basis!==undefined?dreiWegeZusammenfuehren(basis,meins,server,{meinsGewinnt})
       :gleichwertig(meins,server)?{wert:meins,konflikte:[]}
+      :zeilenListe(meins)&&zeilenListe(server)?zeilenVereinigen(meins,server,{meinsGewinnt})
       :{wert:meinsGewinnt?meins:server,konflikte:[{pfad:"(ganz, ohne Ausgangsstand)",server,meins,gewinner:meinsGewinnt?"meins":"server"}]};
     wert=z.wert;konflikte=z.konflikte;json=JSON.stringify(wert);
   }
@@ -1895,7 +1979,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
       seite:meinsGewinnt?"server":"meins",pfade:konflikte.map((k)=>k.pfad).slice(0,200)});
     if(!lokal){
       const ganz=konflikte.every((k)=>{const t=voll(k.gewinner==="meins"?k.server:k.meins);return t===null||t.length<=VERLAUF_WERT_GRENZE;});
-      if(!ganz||!(await ausstandAutomatischSpur(zeile.aktion,key,zeile.eintrag,zeile.details))){
+      if(!ganz||!(await spurBegrenzt(zeile))){
         console.warn("[storage] Keine Spur moeglich — Zusammenfuehrung bleibt in der Warteschlange:",key);return"offen";}
       imVerlauf=true;
     }
@@ -1908,6 +1992,6 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
   sitzungWiederDa();
   ausstandErledigt(key,eintrag.json);basisVergessen(key);
   meldeSchreiben(key);
-  if(!imVerlauf&&!(await ausstandAutomatischSpur(zeile.aktion,key,zeile.eintrag,zeile.details)))spurVormerken(zeile);
+  if(!imVerlauf)spurOhneWarten(zeile);   // le Verlauf ne retient plus la file (essai réel du 22.10)
   return"gesendet";
 }

@@ -278,3 +278,113 @@ describe("urgence 22.10 · le côté perdant est TOUJOURS retenu", () => {
     expect(await S.spurNachholen(), "plus rien n'attend").toBe(0);
   });
 });
+
+// ============================================================
+//  22.10.2026, ESSAI RÉEL À DEUX CLIENTS (staging, 09:20-09:37 UTC) : deux
+//  défauts que les doublures ne voyaient pas, rejoués ici.
+//   ⑪ un Verlauf qui ne répond JAMAIS ne fige plus la file ;
+//   ⑫ les clés à lignes ajoutées se fusionnent par UNION, même sans lecture
+//      de départ (les archives n'ont pas de miroir) ; ⑬ leurs compteurs
+//      s'additionnent.
+// ============================================================
+describe("urgence 22.10 · essai réel : rien ne fige la file, aucune ligne ne se perd", () => {
+  let haengt, zeilen, platteVoll;
+  beforeEach(async () => {
+    haengt = false; zeilen = []; platteVoll = false;
+    const m = new Map();
+    vi.stubGlobal("localStorage", {
+      getItem: (k) => (m.has(k) ? m.get(k) : null),
+      setItem: (k, v) => { if (platteVoll && k === "ausstand:ueberschrieben") throw new Error("QuotaExceededError"); m.set(k, String(v)); },
+      removeItem: (k) => m.delete(k),
+    });
+    vi.resetModules();
+    vi.doMock("../lib/verlauf.js", () => ({
+      logEreignis: (z) => (haengt ? new Promise(() => {}) : (zeilen.push(z), Promise.resolve())),
+    }));
+    S = await import("../lib/storage.js");
+    S.setDemo(false);
+    window.storage = W.teamSpeicher;
+  });
+  afterEach(() => { vi.doUnmock("../lib/verlauf.js"); });
+
+  const offen = () => JSON.parse(localStorage.getItem("ausstand:spur-offen") || "[]");
+
+  it("⑪ a · Verlauf figé après l'envoi : la file se vide quand même, la ligne attend", async () => {
+    const K2 = "state:fahrtenbuch2";
+    W.legeAn(K, { km: 1000, notiz: "a" }); W.legeAn(K2, { km: 5 });
+    await S.sGet(K, null); await S.sGet(K2, null);
+    haengt = true;
+    W.wirf(NETZ());
+    await S.sSet(K, { km: 1000, notiz: "meins" });
+    await S.sSet(K2, { km: 6 });
+    W.heile();
+    W.fremdSchreibt(K, { km: 1000, notiz: "vom Büro" });
+    const r = await S.ausstandSenden();
+    expect(r.gesendet, "les deux clés partent, le journal figé ne retient rien").toBe(2);
+    expect(S.ausstehendeSchreibungen()).toEqual([]);
+    expect(offen().map((z) => z.aktion), "la ligne de la fusion attend son tour").toEqual(["ausstand_automatisch_zusammengefuehrt"]);
+    haengt = false;
+    expect(await S.spurNachholen(), "la ligne figée a atteint sa borne (5 s), puis elle repart").toBe(1);
+    expect(offen()).toEqual([]);
+    expect(zeilen.map((z) => z.aktion)).toEqual(["ausstand_automatisch_zusammengefuehrt"]);
+  }, 20000);
+
+  it("⑪ b · ni disque ni Verlauf (figé) : la clé attend, les AUTRES partent quand même", async () => {
+    const K2 = "state:fahrtenbuch2";
+    W.legeAn(K, { km: 1000 }); W.legeAn(K2, { km: 5 });
+    await S.sGet(K, null); await S.sGet(K2, null);
+    haengt = true; platteVoll = true;
+    W.wirf(NETZ());
+    await S.sSet(K, { km: 1250 });
+    await S.sSet(K2, { km: 6 });
+    W.heile();
+    W.fremdSchreibt(K, { km: 1100 });
+    const r = await S.ausstandSenden();   // borne du Verlauf : 5 s, en vrai temps
+    expect(r.gesendet, "la clé sans trace possible attend ; l'autre est partie").toBe(1);
+    expect(W.wert(K2)).toEqual({ km: 6 });
+    expect(W.wert(K), "le serveur n'a pas été remplacé sans trace").toEqual({ km: 1100 });
+    expect(S.ausstehendeSchreibungen().map((x) => x.key)).toEqual([K]);
+  }, 20000);
+
+  it("⑫ une tranche d archive (sans miroir, donc sans lecture de départ) : la ligne de chacun reste (union)", async () => {
+    const L = "state:eventlog_archiv_tag_2026-10-22";
+    W.legeAn(L, [{ id: "a", ts: "2026-10-22T09:00:00Z" }]);
+    await S.sGet(L, []);
+    W.wirf(NETZ());
+    await S.sSet(L, [{ id: "a", ts: "2026-10-22T09:00:00Z" }, { id: "mein", ts: "2026-10-22T09:21:00Z" }]);
+    W.heile();
+    W.fremdSchreibt(L, [{ id: "a", ts: "2026-10-22T09:00:00Z" }, { id: "buero", ts: "2026-10-22T09:22:00Z" }], "2026-10-22T09:22:00Z");
+    expect((await S.ausstandSenden()).gesendet).toBe(1);
+    expect(W.wert(L).map((e) => e.id).sort(), "aucune ligne ne chasse l'autre").toEqual(["a", "buero", "mein"]);
+  });
+
+  it("⑫ bis · liste vide au serveur (rotation du jour) : ma ligne n'est pas perdue", async () => {
+    const L = "state:eventlog";
+    W.legeAn(L, [{ id: "a" }]);
+    await S.sGet(L, []);
+    W.wirf(NETZ());
+    await S.sSet(L, [{ id: "a" }, { id: "mein" }]);
+    W.heile();
+    W.fremdSchreibt(L, [], new Date(Date.now() + 60000).toISOString());   // même PLUS RÉCENT que ma saisie
+    expect((await S.ausstandSenden()).gesendet).toBe(1);
+    expect(W.wert(L).map((e) => e.id)).toContain("mein");
+  });
+
+  it("⑫ ter · les fonctions pures : union par numéro, conflit d'une même ligne nommé", () => {
+    const { wert, konflikte } = S.zeilenVereinigen([{ id: 1, t: "m" }, { id: 3 }], [{ id: 1, t: "s" }, { id: 2 }], { meinsGewinnt: false });
+    expect(wert).toEqual([{ id: 1, t: "s" }, { id: 2 }, { id: 3 }]);
+    expect(konflikte.map((k) => k.pfad)).toEqual(["[1]"]);
+  });
+
+  it("⑬ state:eventlog_stand : les compteurs s'additionnent, ils ne se choisissent pas", async () => {
+    const Z = "state:eventlog_stand";
+    W.legeAn(Z, { anzahl: 10, stand: "2026-10-22T09:00:00Z" });
+    await S.sGet(Z, null);
+    W.wirf(NETZ());
+    await S.sSet(Z, { anzahl: 11, stand: "2026-10-22T09:21:00Z" });
+    W.heile();
+    W.fremdSchreibt(Z, { anzahl: 12, stand: "2026-10-22T09:22:00Z" }, "2026-10-22T09:22:00Z");
+    expect((await S.ausstandSenden()).gesendet).toBe(1);
+    expect(W.wert(Z), "dix, plus deux au bureau, plus un chez moi").toEqual({ anzahl: 13, stand: "2026-10-22T09:22:00Z" });
+  });
+});
