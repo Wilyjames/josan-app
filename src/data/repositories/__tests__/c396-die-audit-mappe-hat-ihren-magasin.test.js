@@ -18,7 +18,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { MEM, setDemo, sGet } from "../../../lib/storage.js";
-import { setVerlaufAkteur } from "../../../lib/verlauf.js";
+import { setVerlaufAkteur, verlaufNachholen } from "../../../lib/verlauf.js";
 import { STATE_KEYS } from "../../../lib/backup.js";
 import { SCHREIB_BEREICHE, DISPO_ALLOW, darfSchreiben } from "../../../lib/roles.js";
 import { AKTION_LABEL } from "../../../modules/verlauf/aktionen.js";
@@ -36,7 +36,13 @@ const BS = [
 ];
 const T = (h) => `2026-10-0${h}T08:00:00.000Z`;
 const sitzung = (name, drole) => setVerlaufAkteur({ name, drole });
-const log = async (aktion) => (await sGet("state:eventlog", [])).filter((e) => e.aktion === aktion);
+// 22.10.2026 · lot A — `spure` ne tient plus la file de sa clef (verlauf.js
+// `ohneWarten`) : une ligne peut etre EN ROUTE quand le banc lit. La maison lit
+// son journal par `verlaufBereit`, qui attend ce qui est en route ; une lecture
+// BRUTE doit donc le faire elle-meme. Aucune assertion n'est relachee : la
+// ligne attendue doit toujours etre la, et un vrai manque rougit encore.
+const log = async (aktion) => { await verlaufNachholen();
+  return (await sGet("state:eventlog", [])).filter((e) => e.aktion === aktion); };
 
 beforeEach(() => {
   setDemo(true);
