@@ -8662,7 +8662,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const zeileBis=nurZeile?((zeilenBilden(week).find(L=>L.kaesten.some(k=>k.bi===bi))||{kaesten:[{bi}]}).kaesten.map(k=>k.bi)):[];
     const plan=nurZeile
       ?baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,bis:zeileBis})
-      :baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});const zuMonat=await ersterGesperrterMonat([...new Set(plan.refs.flatMap(r=>{const w0=data.weeks.find(x=>x.tag===r.weekTag);return w0?wochenMonate(w0.monday):[];}))],(k)=>abschlussRepository.istGeschlossen(k));if(zuMonat){toast(monatsSperrSatz(zuMonat),"err");return;}
+      :baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});const zuMonat=await planMonatsStopp(data.weeks,plan.refs);if(zuMonat){toast(zuMonat,"err");return;}
     // Cascade sur toute l'application, réparable seulement par un backup.
     if(nurZeile){
       if(!await frage({titel:tt("Diese Zeile wirklich löschen?"),text:`${titel} · ${weekLabel(week)}`,
@@ -9678,7 +9678,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // ============================================================
   const zellePruefen=(bi,pi,d,feld,wert)=>{
     const sperre=monatUrteil(d);
-    if(sperre)return{erlaubt:false,grund:sperre};
+    if(sperre)return{erlaubt:false,grund:sperre};if((feld==="gemeldet"||feld==="abgerechnet")&&doppelteZeileInSchicht(week,bi,pi,d,wert,data.stammdaten))return{erlaubt:false,grund:tt(TAUSCH_REFUS_TEXT.doppelt)};
     const zelle=week.blocks[bi]?.pers[pi]?.perDay[d]||{};
     const e=zellenEntscheidung({zelle,feld,wert,stammdaten:data.stammdaten,
       tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion),
@@ -9688,7 +9688,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // S13 — LE MOIS CLOS REFUSE LA CELLULE. C'est la porte qui écrit le NOM
     // d'un homme sur un jour : elle fabrique la paie. Aucune exception, pas
     // même la colonne « mit Auto » — un mois clôturé est clôturé pour tous.
-    if(monatSperrt(d))return false;
+    if(monatSperrt(d))return false;if((f==="gemeldet"||f==="abgerechnet")&&doppelteZeileInSchicht(week,bi,pi,d,v,data.stammdaten)){toast(tt(TAUSCH_REFUS_TEXT.doppelt),"err");return false;}
     const zelle=week.blocks[bi]?.pers[pi]?.perDay[d]||{};
     // SEULES l'affectation et la fonction se simulent : ce sont les deux
     // champs que `AKTION_ART` sait nommer. Le reste (auto, notes) continue
@@ -14344,7 +14344,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
   // comptée, et le dossier, lui, compte pour de bon.
   const lesegrund=(r)=>klassischNurLesen({weekTag:week&&week.tag,bi:r&&r.bi,d:r&&r.d,ungelesen:0}).grund;
   // Le refus qui parle, posé en tête de chacune des sept écritures.
-  const nurLesenStop=(r)=>{if(nurLesen){toast(tt(lesegrund(r)),"warn");return true;}const motiv=zentralesMonatsUrteil(lnMonatVonTag(r&&r.d),lnMonatZu);if(motiv){toast(motiv,"err");return true;}return false;};
+  const nurLesenStop=(r)=>{if(!nurLesen)return false;toast(tt(lesegrund(r)),"warn");return true;};const lnMonatStop=(r)=>{const motiv=zentralesMonatsUrteil(lnMonatVonTag(r&&r.d),lnMonatZu);if(motiv){toast(motiv,"err");return true;}return false;};
   // Le lien vers le dossier : `klassischNurLesen().ziel` porte la vue, la
   // semaine, le Kasten, le jour ET `unteransicht:"dossier"` — c'est ce
   // dernier champ qui ouvre l'onglet, pas seulement l'écran.
@@ -14410,7 +14410,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
   // ÉCRITURE ① — la plus basse. Elle porte la garde elle-même, et pas
   // seulement ses appelants : une septième porte ajoutée demain passerait
   // par ici sans y penser.
-  const setRec=(bi,d,rec)=>{if(nurLesenStop({bi,d}))return;
+  const setRec=(bi,d,rec)=>{if(lnMonatStop({bi,d}))return;if(nurLesenStop({bi,d}))return;
     setLnState({...lnState,[lnKey(week.tag,bi,d)]:rec});};
   const lnNotify=(r,ok,motiv)=>{const wer=(r.rec&&r.rec.wer)||r.sak||(r.team[0]&&r.team[0].name);
     const m=wer&&maByName(data.stammdaten,wer);if(!m)return;
@@ -14421,7 +14421,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     setMsgs([...msgs,{id:uid(),maId:m.id,name:m.name,from:"dispo",von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"LN-Management",topic:"ln",
       text,ts:new Date().toISOString(),rd:true,rm:false}]);};
   // ÉCRITURE ② — « per WhatsApp erhalten ».
-  const waErhalten=(r)=>{if(nurLesenStop(r))return;
+  const waErhalten=(r)=>{if(lnMonatStop(r))return;if(nurLesenStop(r))return;
     setRec(r.bi,r.d,{st:"whatsapp",wer:(r.rec&&r.rec.wer)||"",ts:new Date().toISOString()});
     updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln="X";});
     lnNotify(r,true);
@@ -14532,7 +14532,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     // ÉCRITURE ③ — le <select> du statut. Il porte la garde AVANT les deux
     // renvois vers `akzeptanzZurueck` : reprendre une acceptation est la plus
     // lourde des écritures de cet écran.
-    if(nurLesenStop(r))return;
+    if(lnMonatStop(r))return;if(nurLesenStop(r))return;
     // LE CHEMIN MUET EST FERMÉ : sortir de « geprüft », c'est défaire une
     // décision, et cela ne se fait que par la porte qui parle.
     if(r.rec&&r.rec.st==="geprueft"&&st!=="geprueft"){
@@ -14564,7 +14564,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     //  ne retire pas l'entrée du menu, on la fait passer PAR LA PORTE QUI
     //  PARLE. Une seule décision, un seul chemin.
     // ============================================================
-    if(st==="abgelehnt"){ablehnen(r).catch(e=>console.warn("[ln] ablehnen",e));return;}
+    if(st==="abgelehnt"){ablehnen(r).catch(e=>console.warn("[ln] ablehnen",e));return;}if(lnMonatStop({bi:r.bi,d:r.d}))return;
     if(!st){if(nurLesenStop({bi:r.bi,d:r.d}))return;lnLog(r,"ln_entfernt");setLnState(p=>{const n={...(p||{})};delete n[lnKey(week.tag,r.bi,r.d)];return n;});
       updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln="";});toast(tt("Status gesetzt: fehlt"));return;}
     const rec={...(r.rec&&r.rec.st!=="excel"?r.rec:{}),st,wer:(r.rec&&r.rec.wer)||"",
@@ -14578,7 +14578,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     else if(st==="whatsapp")lnLog(r,"ln_erhalten");
     toast(tt("LN-Status gespeichert"));};
   // ÉCRITURE ④ — « ✓ geprüft ».
-  const pruefen=(r)=>{if(nurLesenStop(r))return;
+  const pruefen=(r)=>{if(lnMonatStop(r))return;if(nurLesenStop(r))return;
     if(lnMustRead(r))return toast("Bitte zuerst den Nachweis öffnen","warn");setRec(r.bi,r.d,{...(r.rec||{}),st:"geprueft",pruefTs:new Date().toISOString(),pruefer:DROLE_LABEL[drole]||"LN"});
     updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln="X";});
     lnNotify(r,true);
@@ -14586,7 +14586,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     toast(tt("LN geprüft — LN-Haken gesetzt"));};
   // ÉCRITURE ⑤ — « ablehnen ». La garde passe AVANT la question : on ne
   // demande pas un motif pour un geste qu'on refusera ensuite.
-  const ablehnen=async(r)=>{if(nurLesenStop(r))return;
+  const ablehnen=async(r)=>{if(lnMonatStop(r))return;if(nurLesenStop(r))return;
     if(lnMustRead(r))return toast("Bitte zuerst den Nachweis öffnen","warn");
     // Le prompt proposait « unleserlich / unvollständig » PRÉ-REMPLI : valider
     // sans lire accusait le déposant d'un défaut qu'on n'avait pas constaté.
@@ -14658,7 +14658,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
   // ÉCRITURE ⑦ — les deux hakens « LN setzen ✓ » et « RE setzen ✓ ». Elles
   // touchent le PLAN, pas `state:ln` : le motif reste le même, et la ligne
   // vient de `b.block`/`b.tag` (les `BD` ne portent ni `bi` ni `d`).
-  const setFlag=(b,flag,val)=>{if(nurLesenStop({bi:b&&b.block,d:b&&b.tag}))return;
+  const setFlag=(b,flag,val)=>{if(lnMonatStop({bi:b&&b.block,d:b&&b.tag}))return;if(nurLesenStop({bi:b&&b.block,d:b&&b.tag}))return;
     updateWeek(wi,w=>{w.blocks[b.block].days[b.tag][flag]=val?"X":"";});};
   return(<div>
     <div className="plan-toolbar no-print">
@@ -15619,8 +15619,8 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     try{const f=await getFile(v.fotoId);if(!f||!f.data)return toast(tt("Datei nicht gefunden"),"err");
       setMatVorschau({...f,name:f.name||v.fotoName||"Material-Rueckgabe"});}
     catch{toast(tt("Datei konnte nicht geöffnet werden"),"err");}};
-  const matMonatZu=useZentraleMonatssperre(wochenMonate(week&&week.monday));const matTagVon=(bi,mi)=>{const z=week&&week.blocks&&week.blocks[bi]&&week.blocks[bi].mat&&week.blocks[bi].mat[mi];return z?(z.tag??0):null;};const matMonatUrteil=(tage)=>{for(const t of (Array.isArray(tage)?tage:[tage])){const dd=(week&&week.monday&&t!=null)?dayDate(week.monday,t):null;const u=dd?zentralesMonatsUrteil(monthKey(dd),matMonatZu):"";if(u)return u;}return"";};const mut=(fn,...tage)=>{const motiv=matMonatUrteil(tage);if(motiv){toast(motiv,"err");return;}updateWeek(wi,fn);};
-  const setPlanMaterial=(bi,mi,f,v)=>mut(w=>{const m=w.blocks[bi].mat[mi];m[f]=v;
+  const matMonatZu=useZentraleMonatssperre(wochenMonate(week&&week.monday));const matTagVon=(bi,mi)=>{const z=week&&week.blocks&&week.blocks[bi]&&week.blocks[bi].mat&&week.blocks[bi].mat[mi];return z?(z.tag??0):null;};const matMonatUrteil=(tage)=>{for(const t of (Array.isArray(tage)?tage:[tage])){const dd=(week&&week.monday&&t!=null)?dayDate(week.monday,t):null;const u=dd?zentralesMonatsUrteil(monthKey(dd),matMonatZu):"";if(u)return u;}return"";};const mutStumm=(fn,...tage)=>{if(matMonatUrteil(tage))return;updateWeek(wi,fn);};const mut=(fn,...tage)=>{const motiv=matMonatUrteil(tage);if(motiv){toast(motiv,"err");return;}updateWeek(wi,fn);};
+  const setPlanMaterial=(bi,mi,f,v)=>mutStumm(w=>{const m=w.blocks[bi].mat[mi];m[f]=v;
     if(f==="name"){const a=mat.inventar.find(x=>clean(x.name).toLowerCase()===clean(v).toLowerCase());m.artikelId=a?a.id:"";}
     // ============================================================
     //  UPDATE 15 · 29.09.2026 (clause 220) — LA MÊME PORTE QUE LE WOCHENPLAN.
@@ -15690,22 +15690,22 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
               ligne à l'autre casserait l'alignement ; c'est la CELLULE qui
               reste vide hors ATWS. Même choix qu'au Wochenplan. */}
           <thead><tr><th>{tt("Tag · Datum")}</th><th>{tt("Material")}</th><th>{tt("Menge")}</th><th>{tt("Box")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th/></tr></thead>
-          <tbody>{b.mat.map((m,mi)=>{const auto=materialPlanStatus(m,title,mat.inventar,mat.bewegungen,mat.rueckgaben);return(<tr key={mi} data-anker="mat.position">
-            <td style={{whiteSpace:"nowrap"}}><JosanWahl className="inp cell" disabled={!kannMaterial} value={m.tag??0} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].tag=+e.target.value;},m.tag??0,+e.target.value)}>
+          <tbody>{b.mat.map((m,mi)=>{const auto=materialPlanStatus(m,title,mat.inventar,mat.bewegungen,mat.rueckgaben);const matZu=matMonatUrteil(matTagVon(bi,mi));return(<tr key={mi} data-anker="mat.position" title={matZu||undefined}>
+            <td style={{whiteSpace:"nowrap"}}><JosanWahl className="inp cell" disabled={!kannMaterial||!!matZu} value={m.tag??0} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].tag=+e.target.value;},m.tag??0,+e.target.value)}>
               {DAYS_S.map((d,i)=><option key={i} value={i}>{d}</option>)}</JosanWahl>
               <span className="fns" style={{marginLeft:6,fontSize:"var(--fs-xs)"}}>{(()=>{const dd=dayDate(week.monday,m.tag??0);return dd?dateLabel(dd):"";})()}</span></td>
-            <td><StabilesFeld className="inp cell" readOnly={!kannMaterial} list={`material-stammdaten-${bi}`} value={m.name||""} placeholder={tt("Material")} onChange={e=>setPlanMaterial(bi,mi,"name",e.target.value)}/></td>
+            <td><StabilesFeld className="inp cell" readOnly={!kannMaterial||!!matZu} list={`material-stammdaten-${bi}`} value={m.name||""} placeholder={tt("Material")} onChange={e=>setPlanMaterial(bi,mi,"name",e.target.value)}/></td>
             {/* UPDATE 15 : la CELLULE dit la position entière — « 130 m · 4 Box ».
                 Le mot vient de l'écran (`tt("Box")`, cinq langues) : `matAnzeige`
                 reste pure et ne tire pas i18n.js dans lib/. La légende
                 n'apparaît que pour un ATWS ; ailleurs elle répéterait mot pour
                 mot les champs d'à côté. */}
-            <td><StabilesFeld className="inp cell mat-mg" readOnly={!kannMaterial} value={m.menge??""} placeholder={tt("Mg.")} onChange={e=>setPlanMaterial(bi,mi,"menge",e.target.value)}/>
+            <td><StabilesFeld className="inp cell mat-mg" readOnly={!kannMaterial||!!matZu} value={m.menge??""} placeholder={tt("Mg.")} onChange={e=>setPlanMaterial(bi,mi,"menge",e.target.value)}/>
               {istAtws(m)&&matAnzeige(m,{boxWort:tt("Box")})&&<span className="fns">{matAnzeige(m,{boxWort:tt("Box")})}</span>}</td>
             {/* UPDATE 15 : le champ n'EXISTE que pour un ATWS. Hors ATWS la
                 cellule est vide — pas un « 0 » grisé : zéro Box est un fait,
                 l'absence est une question (n°450). */}
-            <td>{istAtws(m)?<StabilesFeld className="inp cell mat-mg" inputMode="numeric" readOnly={!kannMaterial} value={m.boxen??""} placeholder={tt("Box")} onChange={e=>setPlanMaterial(bi,mi,"boxen",e.target.value)}/>:null}</td>
+            <td>{istAtws(m)?<StabilesFeld className="inp cell mat-mg" inputMode="numeric" readOnly={!kannMaterial||!!matZu} value={m.boxen??""} placeholder={tt("Box")} onChange={e=>setPlanMaterial(bi,mi,"boxen",e.target.value)}/>:null}</td>
             {/* n°141 : DIRE D'OÙ VIENT LE STATUT AUTOMATIQUE — l'écran du
                 Wochenplan le fait depuis toujours (« QR · bei Mitarbeiter ») ;
                 celui-ci, qui porte le MÊME réglage, affichait « Automatisch:
@@ -15717,10 +15717,10 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
                 le texte du fichier, que la valeur sélectionnée porte bien le
                 choix HUMAIN (`m.status`) et non le statut deviné. Le verrou
                 d'écriture se pose APRÈS, il n'a rien à dire sur la provenance. */}
-            <td><JosanWahl className="inp cell" value={m.status||""} data-anker="mat.position-status" disabled={!kannMaterial} onChange={e=>setPlanMaterial(bi,mi,"status",e.target.value)}>
+            <td><JosanWahl className="inp cell" value={m.status||""} data-anker="mat.position-status" disabled={!kannMaterial||!!matZu} onChange={e=>setPlanMaterial(bi,mi,"status",e.target.value)}>
               <option value="">{tt("Automatisch")}: {tt(auto.status)}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</JosanWahl>
               {!m.status&&<span className="fns">{tt("QR ·")} {tt(auto.status)}</span>}</td>
-            <td><StabilesFeld className="inp cell" readOnly={!kannMaterial} value={m.standort||""} placeholder={auto.standort||tt("Standort")} onChange={e=>setPlanMaterial(bi,mi,"standort",e.target.value)}/></td>
+            <td><StabilesFeld className="inp cell" readOnly={!kannMaterial||!!matZu} value={m.standort||""} placeholder={auto.standort||tt("Standort")} onChange={e=>setPlanMaterial(bi,mi,"standort",e.target.value)}/></td>
             {/* 04.09.2026, règle (1) — A1-38, deuxième porte (Materialplanung). */}
             <td>{kannMaterial&&<button className="edp-del" title={tt("Position löschen")} onClick={async()=>{
               if(!await frage({titel:tt("Position löschen?"),
@@ -22359,4 +22359,132 @@ function austrittGesperrteMelden(gesperrt,m,toast){
       vorher:e.name,nachher:e.name,grund:monatsSperrSatz(String((e&&e.datum)||"").slice(0,7)),
       details:{woche:e.weekTag,block:e.block,tag:e.tag,datum:e.datum,
         baustelle:e.baustelle,funktion:e.funktion,maId:(m&&m.id)||null}}).catch(()=>{});
+}
+
+// ============================================================
+//  SIM5 · 22.10.2026 — REGLE DOPPELBELEGUNG : UNE PERSONNE NE S'INSCRIT
+//  PAS DEUX FOIS DANS LA MEME SCHICHT.
+//
+//  LA REGLE, ET D'OU ELLE VIENT. Wilfrid, 22.10 18 h 35, ses mots : « deux
+//  nom sur la meme personne le meme schicht a la meme heure ». Portee par
+//  CONSIGNES-SIM5 §0 bis : la MEME personne ne s'inscrit pas DEUX FOIS sur
+//  la MEME Schicht au meme horaire. DEUX PERSONNES DIFFERENTES SUR LA MEME
+//  SCHICHT RESTENT UNE EQUIPE — c'est le cas normal du metier, et une garde
+//  qui la fermerait fermerait l'ecran de planification en entier.
+//
+//  « MEME SCHICHT A LA MEME HEURE » ≡ « MEME KASTEN, MEME JOUR », et c'est
+//  une mesure, pas une interpretation : `blocks[bi].days[d].uhrzeit` est
+//  UNIQUE pour tout le Kasten-jour. Il n'y a pas de creneau plus fin a
+//  juger, donc il n'y en avait pas a inventer. Et `zweitfunktion` est un
+//  CHAMP DE LA CELLULE, pas une seconde ligne : « une personne qui tient
+//  deux fonctions le meme jour » (decision du 17.09) ne produit aucun
+//  doublon de ligne.
+//
+//  LA REGLE DU JOUR NE BOUGE PAS. `schonEingeplantAmTag` (module antraege,
+//  decision du 05.09, terrain S03) refuse le meme homme deux fois le meme
+//  JOUR, a travers les Baustellen, horaires ignores — et elle couvre donc
+//  DEJA ce cas-ci pour les deux portes qui la consultent (le Tausch et
+//  l'assistant `planTuer`). Ce geste n'etend ni ne retire cette regle : il
+//  ferme la porte qui ne consultait RIEN, celle du plan A LA MAIN, avec la
+//  maille que Wilfrid a nommee. La coque ne duplique pas la regle du jour.
+//
+//  LA PERSONNE JUGEE EST L'EFFECTIVE, et le choix est nomme. La consigne
+//  relayee disait « le meme nom (gemeldet ou abgerechnet) ». Lu comme « les
+//  deux colonnes, chacune pour soi », cela refuserait d'ecrire Adel a cote
+//  d'une ligne ou Adel n'est que le nom ANNONCE et ou quelqu'un d'autre est
+//  decompte — donc a cote d'une ligne ou Adel N'EST PAS. La maison a
+//  tranche l'inverse deux fois, par ecrit : Wilfrid le 09.10 (« c'est le nom
+//  abgerechnet als qui va tatsachlich au chantier […] il n'y a pas
+//  d'alternative »), `schonEingeplantAmTag` qui lit `abgerechnet||gemeldet`,
+//  et le registre de notification de ce fichier qui lit `effektiveZelle`
+//  (« la comparaison se fait sur la personne effective de ces lignes, pas
+//  sur leur colonne gemeldet als »). ENTRE SOUS-REFUSER ET SUR-REFUSER, ON
+//  PREND LE MOINS DESTRUCTEUR : sous-refuser laisse passer un cas etroit,
+//  sur-refuser CASSE UNE ECRITURE LEGITIME. Si Wilfrid veut les deux
+//  colonnes chacune pour soi, c'est UNE ligne a changer, et la clause ③ du
+//  banc l'epingle pour que le changement se voie.
+//
+//  L'IDENTIFIANT PRIME, LE NOM SUIT (U0.1, n°319/321) : deux homonymes ne
+//  sont pas la meme personne, et un homme renomme reste le meme. Quand les
+//  deux cotes portent un identifiant, c'est lui qui tranche ; sinon le nom,
+//  par `gleicherName` — jamais a l'octet, un espace surnumeraire dans un
+//  champ libre a datalist ne doit pas ouvrir la porte au doublon.
+//
+//  VIDER UNE CASE NE SE REFUSE JAMAIS : une regle ne retient pas un retrait.
+//
+//  LE MOT NE SE REECRIT PAS ICI. `TAUSCH_REFUS_TEXT.doppelt` — « Dieser
+//  Kollege ist an diesem Tag bereits eingeplant » — est deja la phrase de la
+//  maison pour ce refus exact, traduite dans les six langues, et deja
+//  importee par ce fichier. Une phrase dediee (« ... schon in dieser
+//  Schicht ») serait plus precise : elle est ROUTEE, pas improvisee —
+//  src/i18n.auto.js est hors du perimetre d'O1 et une phrase allemande sans
+//  ses cinq traductions est un demi-ecran.
+// ============================================================
+/** Une AUTRE ligne du meme Kasten porte-t-elle la meme personne ce jour-la ?
+ *  Rend le nom trouve (pour que le motif puisse le nommer), "" sinon — et ""
+ *  se lit « rien ne s'y oppose », jamais « pas verifie ». */
+function doppelteZeileInSchicht(week,bi,pi,d,wert,stammdaten){
+  const n=clean(wert);
+  if(!n)return"";
+  const id=clean((effektivePerson({gemeldet:n},stammdaten)||{}).maId);
+  const pers=((week&&week.blocks&&week.blocks[bi])||{}).pers||[];
+  for(let j=0;j<pers.length;j++){
+    if(j===pi)continue;
+    const eff=effektiveZelle((pers[j]&&pers[j].perDay)?pers[j].perDay[d]:null)||{};
+    const wer=clean(eff.name);
+    if(!wer)continue;
+    const zid=clean(eff.maId);
+    if((id&&zid)?zid===id:gleicherName(wer,n))return wer;
+  }
+  return"";
+}
+
+// ============================================================
+//  SIM5 · 22.10.2026 — DEUX REPARATIONS DE MES PROPRES GESTES, ET LA
+//  MEME LECON QUE LE BANC `agenten-bau7` M'AVAIT DEJA DONNEE LE MATIN.
+//
+//  ① LA FENETRE DE 3500 SIGNES DE `delB`. Le banc
+//  `agenten-axe-r08-a4-a7-a8-a14-a15-melder-panne-sprachen-wortlaut` lit le
+//  corps de `delB` par une fenetre FIXE de 3500 caracteres et y cherche le
+//  toast « wird gelöscht ». Mon geste C (X04) avait pose la garde du mois
+//  EN LIGNE dans `delB` — 267 caracteres — et poussait ce mot de 3238 a
+//  3505 : CINQ caracteres de trop. Mesure : 3238 sur `origin/sim5/kampagne`,
+//  3505 sur ma branche. Le fait garde par le banc etait intact ; j'avais
+//  casse la MESURE, exactement comme a `App.jsx:20673` le matin. Le banc
+//  n'est pas elargi, et il n'est pas touche : c'est MON code qui redevient
+//  court, la regle s'en va dans sa propre maison, et il ne reste a `delB`
+//  qu'un appel de 98 signes. Marge rendue : environ 160 caracteres.
+//
+//  ② LES SAISIES QUI CRIAIENT LETTRE PAR LETTRE (Wortlaut 249). Mon geste D
+//  avait mis le refus du mois clos DANS `mut`, la porte basse de l'ecran
+//  Material — avec son `toast`. Or quatre champs de cet ecran sont des
+//  saisies CONTROLEES qui appellent `mut` a CHAQUE TOUCHE par
+//  `setPlanMaterial` (Material, Mg., Box, Standort) : chaque lettre tapee
+//  dans un mois clos faisait donc eclore une bulle rouge. C'est precisement
+//  ce que la clause 249 a eliminé de toute l'app, et le banc
+//  `wortlaut-249-keine-eingabe-schreit-buchstabenweise` le nomme sans liste
+//  blanche.
+//
+//  LE REMEDE EST CELUI DE LA MAISON, PAS UN SILENCE. La doctrine W5 (clause
+//  241 ③) et mon propre geste A disent la meme chose : un refus qui se sait
+//  AVANT le geste ne se crie pas, il DESARME le champ et porte son motif.
+//  La ligne entiere d'une position dans un mois clos devient donc en lecture
+//  seule, ses deux listes deroulantes desactivees, et le `title` de la LIGNE
+//  porte le motif en toutes lettres. `setPlanMaterial` passe alors par une
+//  porte MUETTE (`mutStumm`) : muette parce que l'ecran a deja parle, jamais
+//  parce qu'on cache le refus. `mut` garde son toast pour les gestes qui ne
+//  se tapent pas — les boutons, les poussees, la suppression d'une position.
+// ============================================================
+/** Le premier mois clos qu'une cascade de suppression toucherait, rendu sous
+ *  forme de MOTIF — "" quand rien ne s'y oppose. Sortie du monolithe parce
+ *  qu'elle y tenait 267 signes dans une fonction qu'un banc lit par une
+ *  fenetre fixe : une regle vit mieux dans sa maison que dans une boite dont
+ *  on mesure la longueur. */
+async function planMonatsStopp(weeks,refs){
+  const monate=[...new Set((refs||[]).flatMap(r=>{
+    const w0=(weeks||[]).find(x=>x&&x.tag===r.weekTag);
+    return w0?wochenMonate(w0.monday):[];
+  }))];
+  const zu=await ersterGesperrterMonat(monate,(k)=>abschlussRepository.istGeschlossen(k));
+  return zu?monatsSperrSatz(zu):"";
 }

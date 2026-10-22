@@ -313,3 +313,82 @@ oui : ① « normaliser la clef des deux côtés par `namensSchluessel`, en gard
 `gemeldet` — et reformuler les trois regex sur la PROPRIÉTÉ (« le Doppel se
 compte sur *gemeldet* ») plutôt que sur la concaténation » ; ② « une Schicht
 annulée n'occupe personne, ici comme à la porte ».
+
+---
+
+## 7. LA RÈGLE EST TRANCHÉE, ET ELLE EST CODÉE (22.10, 18 h 35 → 19 h 20)
+
+Wilfrid, ses mots : « **deux nom sur la meme personne le meme schicht a la
+meme heure** ». CONSIGNES §0 bis : la **même** personne ne s'inscrit pas **deux
+fois** sur la **même** Schicht au même horaire → refusé **avant** l'écriture,
+motif à l'écran, à toutes les portes du plan. **Deux personnes différentes =
+équipe normale.** La règle du JOUR ne bouge pas.
+
+Banc : `src/__tests__/sim5-doppelbelegung-eine-person-steht-nicht-zweimal-in-derselben-schicht.test.js`
+(27 clauses) · **rouge d'abord 9/18, puis 27 verts.**
+
+**La précondition que la coordination posait est levée, par mesure et non par
+interprétation** : `blocks[bi].days[d].uhrzeit` est **unique** pour tout le
+Kasten-jour — « même Schicht à la même heure » ≡ « même Kasten, même jour », il
+n'y avait pas de créneau plus fin à juger ; et `zweitfunktion` est un **champ de
+la cellule**, pas une seconde ligne, donc « une personne, deux fonctions le même
+jour » (décision du 17.09) ne produit aucun doublon de ligne. Rien à remonter.
+
+**La personne jugée est l'EFFECTIVE, et le choix est nommé.** La consigne disait
+« le même nom (gemeldet ou abgerechnet) ». Lu comme « les deux colonnes, chacune
+pour soi », cela refuserait d'écrire Adel à côté d'une ligne où Adel n'est que le
+nom **annoncé** et où quelqu'un d'autre est décompté — donc à côté d'une ligne où
+Adel **n'est pas**. La maison a tranché l'inverse deux fois : Wilfrid le 09.10
+(« c'est le nom abgerechnet als qui va tatsächlich au chantier […] il n'y a pas
+d'alternative »), `schonEingeplantAmTag` qui lit `abgerechnet || gemeldet`, et le
+registre de notification d'`App.jsx` qui lit `effektiveZelle`. **Entre
+sous-refuser et sur-refuser, on prend le moins destructeur** : sur-refuser casse
+une écriture légitime. La clause ③ du banc épingle ce choix — si Wilfrid veut les
+deux colonnes chacune pour soi, c'est **une ligne** à changer et le banc le dira.
+
+L'identifiant prime, le nom suit (`gleicherName`, jamais l'octet) : deux
+homonymes ne sont pas la même personne. Vider une case ne se refuse jamais.
+Le mot vient de `TAUSCH_REFUS_TEXT.doppelt`, déjà traduit — **aucun mot neuf**,
+et la clause ⑥ le vérifie contre `src/i18n.auto.js`.
+
+Deux remplacements 1:1 (`9681` l'essai à blanc de `NamensWahl`, `9691` `setP`)
+et une fonction en fin de fichier. Routé : une phrase dédiée (« … schon in
+dieser Schicht ») serait plus précise que « an diesem Tag ».
+
+---
+
+## 8. TROIS ROUGES DE MES PROPRES GESTES, trouvés en jouant les voisins
+
+En jouant les voisins de ce geste j'ai trouvé **trois bancs rouges que mes
+gestes X04 du matin avaient cassés et que je n'avais pas vus**. Aucun n'était un
+faux positif, aucun banc n'a été élargi ni touché : c'est **mon** code qui est
+corrigé dans les trois cas. L'attribution est mesurée à chaque fois en rejouant
+le banc sur `origin/sim5/kampagne`.
+
+| banc | mon geste | mesure | remède |
+|---|---|---|---|
+| `agenten-axe-r08-a4-…` (fenêtre **3500**) | **C** (`delB`) | « wird gelöscht » à **3238** sur le tronc, **3505** chez moi — 5 signes de trop | la garde sort du monolithe (`planMonatsStopp`), `delB` repasse à **3337** (marge 163) |
+| `wortlaut-249-keine-eingabe-schreit-buchstabenweise` | **D** (`MaterialView`) | **quatre** saisies contrôlées (Material, Mg., Box, Standort) criaient un toast **à chaque touche** | la ligne d'un mois clos devient lecture seule, le motif passe dans son `title`, et `setPlanMaterial` prend une porte **muette** |
+| `i2-das-kabel-in-app-jsx-e3-f1-w7` | **B** (`LNView`) | j'avais **inversé** le littéral de `nurLesenStop` que ce banc épingle | `nurLesenStop` retrouve sa forme d'origine, la garde du mois devient `lnMonatStop`, demandée **avant** chacun des sept gestes |
+
+Le troisième cas a demandé deux passes, et la seconde est la leçon : en
+déplaçant la garde j'ai d'abord cassé `S015-3` (BUGS-947 L01), qui épingle le
+littéral d'un **appel** — **jusqu'à son indentation**. Deux bancs de deux lots
+différents tenaient donc le corps de la porte **et** un de ses appels : mon
+point de composition n'était pas libre. La garde se demande désormais une ligne
+**plus haut**, et les deux littéraux sont rendus intacts.
+
+**La leçon, et c'est la troisième fois le même jour** (après `agenten-bau7` le
+matin) : *une garde juste, posée au mauvais endroit, casse la mesure d'un voisin
+sans toucher son fait.* Un banc dont le fenêtrage est trop court ne mesure plus
+la règle qu'il garde — il mesure la longueur de ce qu'on écrit à côté. J'ai donc
+**épinglé la marge du côté de celui qui écrit** : la clause ⑦ du banc du geste C
+garde désormais `< 3500`, comme la clause ⑦ du geste G garde `< 900`.
+
+Et une dernière, sur mes propres bancs : le `corps()` du banc du geste C
+cherchait `^function <nom>(` sans le préfixe `async` et rendait donc une chaîne
+**vide** — un vert à vide. Corrigé, avec un rouge explicite sur un corps vide.
+C'est le même piège que j'avais déjà fermé au geste E.
+
+**Voisins rejoués : 67 fichiers, zéro rouge.** Gate Sweep **4206 gruen · rot:0 ·
+ohne:3197 · ohneTor:68**, inchangé pour la huitième fois. ESLint propre.

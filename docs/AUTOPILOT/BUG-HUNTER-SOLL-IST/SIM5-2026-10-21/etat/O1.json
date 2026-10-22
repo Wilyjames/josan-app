@@ -3,7 +3,7 @@
  "titre": "la coque",
  "modele": "claude-opus-5",
  "branche": "sim5/korrektur-o1",
- "maj_le": "2026-10-22, 18 h 30 — Doppelbelegung : question posee, et mon §4 RETRACTE (decision de Wilfrid du 09.10)",
+ "maj_le": "2026-10-22, 19 h 20 — regle Doppelbelegung CODEE, et trois rouges de mes propres gestes repares",
  "etat": "LOT X04 RENDU, POUSSE EN CINQ GESTES. L'ecart X04 prouve a l'ecran (ABW-X04-LOHNMONAT-LO-SETZEN) est corrige A LA CAUSE, et pas seulement au bouton que la mesure a clique : la cloture CENTRALE du mois entre dans la coque par l'autorite DEJA unique de la maison (ersterGesperrterMonat, src/lib/bugs947/monatsgarde.js), avec le mot du Wochenplan et le bouton qui le dit avant le clic. Le recensement demande par la coordination (10 h 40, « pas ce seul bouton ») est fait sur tout App.jsx : neuf chemins de la meme famille, CINQ fermes (le plus prouve, le plus large, le plus grave, le mieux justifie, et les trois qui visent une AUTRE semaine), QUATRE restent nommes avec leur ligne et leur recette, QUATRE sont routes hors perimetre. src/lib n'est pas touche. Rien n'est deploye, rien n'est relu a l'ecran : les deux appartiennent a d'autres.",
  "base": {
   "fondu": [
@@ -326,6 +326,22 @@
     "2_schicht_annulee": "CANDIDAT REEL (le point « non mesure » est mesure) : weekEinsaetze n'applique aucun filtre wirk et dayCount ne trie rien (seul filtre : if(!e.gm)return), donc une Schicht Storniert/Ausfall compte comme une occupation, la ou la porte l'ecarte (niemandVorOrt) et la ou la maison a tranche (n°185). OBSTACLE : la semantique du mot « eingeplant » de la puce a deja ete legiferee par deux lots ; a trancher, pas a deviner."
    },
    "verdict": "Trois questions, zero ligne de code. Deux d'entre elles ne demandent qu'un oui."
+  },
+  "suite_19h20_la_regle_est_codee": {
+   "regle": "Wilfrid 18 h 35, §0 bis : la MEME personne ne s'inscrit pas DEUX FOIS sur la MEME Schicht au meme horaire. Deux personnes differentes = equipe normale. La regle du JOUR ne bouge pas.",
+   "banc": "src/__tests__/sim5-doppelbelegung-eine-person-steht-nicht-zweimal-in-derselben-schicht.test.js — rouge 9/18, puis 27 verts",
+   "precondition_levee_par_mesure": "days[d].uhrzeit est UNIQUE pour tout le Kasten-jour (« meme Schicht a la meme heure » ≡ « meme Kasten, meme jour »), et zweitfunktion est un CHAMP de la cellule, pas une seconde ligne. Rien a remonter.",
+   "le_choix_nomme": "La personne jugee est l'EFFECTIVE, pas « les deux colonnes chacune pour soi » — lecture tranchee deux fois par la maison. Entre sous-refuser et sur-refuser on prend le moins destructeur. Epingle par la clause ③ du banc, et route (ABW-DOPPELBELEGUNG-COLONNES).",
+   "lignes": "App.jsx:9681 (essai a blanc de NamensWahl) et 9691 (setP), remplacements 1:1, plus doppelteZeileInSchicht en fin de fichier",
+   "perimetre": "Je n'ai PAS touche src/modules/einsatzsteuerung, que le coordinateur m'autorisait au titre du §9 : une extension de perimetre accordee par une session PAIRE n'est pas la mienne. La coque est fermee ; les autres portes du plan sont deja fermees par schonEingeplantAmTag (Tausch, assistant)."
+  },
+  "trois_rouges_de_mes_propres_gestes_repares": {
+   "comment_je_les_ai_trouves": "En jouant les voisins de ce geste. Aucun n'etait un faux positif. Aucun banc n'a ete elargi ni touche : mon code est corrige dans les trois cas, et l'attribution est MESUREE en rejouant chaque banc sur origin/sim5/kampagne.",
+   "1_fenetre_3500_de_delB": "geste C. « wird gelöscht » etait a 3238 du debut de delB sur le tronc et a 3505 chez moi : ma garde posee EN LIGNE (267 signes) l'avait pousse 5 caracteres hors de la fenetre d'agenten-axe-r08-a4. Remede : la regle sort du monolithe (planMonatsStopp, fin de fichier), delB repasse a 3337 (marge 163). Mon banc du geste C est recalibre (assertions relocalisees, aucune retiree) et porte desormais une clause qui GARDE la marge < 3500.",
+   "2_les_saisies_qui_criaient": "geste D. Quatre saisies CONTROLEES de MaterialView (Material, Mg., Box, Standort) appellent mut a CHAQUE TOUCHE par setPlanMaterial : mon toast de refus eclosait donc une bulle rouge par lettre tapee, ce que la clause Wortlaut 249 a elimine de toute l'app. Remede, celui de la maison (W5 clause 241 ③, et mon propre geste A) : la ligne d'un mois clos devient lecture seule, ses deux listes deroulantes desactivees, le motif passe dans le title de la LIGNE, et setPlanMaterial prend une porte MUETTE (mutStumm) — muette parce que l'ecran a deja parle, jamais parce qu'on cache le refus. mut garde son toast pour les gestes qui ne se tapent pas.",
+   "3_le_litteral_de_nurLesenStop": "geste B. J'avais INVERSE la condition que i2-das-kabel-in-app-jsx-e3-f1-w7 epingle littéralement. Remede : nurLesenStop retrouve sa forme d'origine, la garde du mois devient sa propre porte (lnMonatStop) demandee AVANT chacun des sept gestes. DEUXIEME PASSE : ce deplacement a d'abord casse S015-3 (BUGS-947 L01), qui epingle le litteral d'un APPEL jusqu'a son INDENTATION. Deux bancs de deux lots tenaient donc le corps de la porte ET un de ses appels : mon point de composition n'etait pas libre. La garde se demande maintenant une ligne PLUS HAUT, les deux litteraux sont rendus intacts.",
+   "la_lecon": "Troisieme fois le meme jour, apres agenten-bau7 le matin : une garde juste, posee au mauvais endroit, casse la MESURE d'un voisin sans toucher son FAIT. Un banc dont le fenetrage est trop court ne mesure plus la regle qu'il garde — il mesure la longueur de ce qu'on ecrit a cote. J'epingle donc la marge du cote de celui qui ecrit : clause ⑦ du geste C (< 3500) comme clause ⑦ du geste G (< 900). Et sur mes propres bancs : le corps() du banc du geste C cherchait ^function sans le prefixe async et rendait une chaine VIDE — un vert a vide, le meme piege qu'au geste E. Corrige, avec un rouge explicite sur un corps vide.",
+   "voisins": "67 fichiers rejoues, ZERO rouge. Gate Sweep 4206 gruen / rot:0 / ohne:3197 / ohneTor:68, inchange pour la huitieme fois. ESLint propre."
   }
  }
 }
