@@ -285,7 +285,17 @@ describe("A15 · R08 — ses clauses du Wortlaut, une par une, VERBATIM a la sou
     // « wird gelöscht … » est passé 21 caractères après l'ancienne borne.
     // Un banc qui rougit parce que son FENÊTRAGE est trop court ne mesure
     // plus la règle qu'il garde — il mesure la longueur d'un commentaire.
-    const delB = APP.slice(APP.indexOf("const delB=async(bi,{nurZeile=false}={})=>{"), APP.indexOf("const delB=async(bi,{nurZeile=false}={})=>{") + 3500);
+    // 22.10.2026, intégration SIM5 — ET C'EST ARRIVÉ UNE SECONDE FOIS : la
+    // garde du mois clos posée dans `delB` par X04 geste C (une Baustelle
+    // supprimée n'emporte pas un mois clos) allonge le corps de 267 caractères
+    // et pousse le toast à 3 505, CINQ caractères après la borne. La règle
+    // gardée n'a pas bougé d'un mot ; seule la borne se recale, à 3 800, ce
+    // que la consigne demande au geste qui ajoute des lignes (« recale les
+    // citations dans le même geste »). Elle reste LARGEMENT dans `delB`, dont
+    // le corps court sur 7 382 caractères jusqu'à `const setTitle=` : aucun
+    // voisin ne peut fournir un des mots exigés ci-dessous, et le toast
+    // n'apparaît qu'une fois dans ce corps.
+    const delB = APP.slice(APP.indexOf("const delB=async(bi,{nurZeile=false}={})=>{"), APP.indexOf("const delB=async(bi,{nurZeile=false}={})=>{") + 3800);
     expect(delB, "la corbeille dit la PORTEE avant d'agir (etalon n326)")
       .toContain("Baustelle wirklich vollständig löschen?");
     expect(delB, "et elle demande un mot ecrit").toContain("LÖSCHEN");
