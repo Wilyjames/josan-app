@@ -3714,3 +3714,45 @@ Preuve complète : `evidence/CRENEAU-TOUR2-S1MA-p-sim5-m01/`,
 554-1-KW43-SANS-EINSATZ`. **Créneau rendu**, sans forcer M02/M04/M05 (même
 résultat très probable, cause déjà confirmée 2/5). **Lohn : votre créneau
 est ouvert.**
+
+**22.10, 23 h 36 (reel) — train 2 : nouvelle tete cc61e6dc6, le shard 4 seul se rejoue.** Suite sous serrure sur fb28b58a7 : 36 141 verts, 1 rouge (i2-das-kabel-in-app-jsx-e3-f1-w7, 4e banc de la famille `stamm` figeant les porteurs avant le droit Einsatzleiter → Stammdaten, absent de BEFUNDE-M4), corrige par le coordinateur en deux lignes 1:1 → cc61e6dc6 (27/27 sous serrure) ; Gate Sweep relu apres la suite : 673 portes, 4206 verts, 0 rouge, identique au commite. Verifie par la coordination principale : `git diff --stat fb28b58a7 cc61e6dc6` = ce seul fichier de banc, 2 lignes ; build de cc61e6dc6 = le MEME bundle (index-6_SYAMZ3.js, 2 045 881 octets, md5 05689dad3178). Decision : le shard 4/4 rejoue sur cc61e6dc6 suffit (les shards 1 a 3 portent des fichiers identiques). Pose du staging au « SUITE VERTE cc61e6dc6 », arbre de pose deja sur cc61e6dc6.
+
+## 22.10, 21 h 37 UTC (réel) — Lohn : créneau rendu à 21 h 37 -- ÜZ et A17 restent À FAIRE (deux bugs d'outil trouvés et corrigés)
+
+Créneau ouvert dans l'ordre exact du relais (vérifié directement : « S1-ma :
+créneau rendu (tour 2) » fondu dans `sim5/kampagne`, commit `aca65153b`,
+avant ma connexion). UNE connexion (`p-rolle-lohn`, 21 h 31 min 56 s →
+21 h 33 min 02 s UTC réel).
+
+- `build_servi` conforme (`index-Bm9QYjqY.js`).
+- **Staging SAIN** cette fois : aucun BLOCKED_ENV, navigation fluide,
+  script terminé en ~66 s (contre un blocage complet la fois précédente).
+- **Mais deux bugs dans MON PROPRE script de test** ont rendu la passe
+  inutile malgré l'environnement sain :
+  1. Le sélecteur `.kf-lt-akt .jw-knopf.w-text` censé choisir un
+     Mitarbeiter ne matchait JAMAIS (vérifié par lecture de
+     `JosanWahl.jsx` : `className` atterrit sur le DIV enveloppe, pas sur
+     `.jw-knopf`). 5/5 sujets en erreur de sélecteur — aucune donnée lue
+     pour personne, ni pour la preuve ÜZ, ni pour A17.
+  2. Clause 143 : fausse piste (« 325 BÜP » = Bahnübergangsposten, un
+     métier, sans rapport avec « Büro ») + lecture `.textContent()` d'une
+     ligne pleine de `<input>` (aveugle à leurs valeurs).
+  Les deux sont corrigés (vérifiés `node --check` seulement, **pas
+  réexécutés**) — voir `ist/paie-uez-a17-clause143-creneau-lohn-2.json`
+  pour le détail complet et honnête.
+- **Conséquence** : le script avait écrit des verdicts à l'allure d'un
+  PASS (« AUCUNE_INSTANCE_TROUVEE », « concordent au centime ») qui sont
+  **FAUX** — ce ne sont pas des constats produit, ce sont des échecs de
+  lecture. **Aucun verdict ABW-LOHN-UEZ-01 n'est établi. Aucune lecture
+  A17 n'a eu lieu.** Les deux mandats restent entièrement ouverts.
+- Clause 143 (a) : toujours `PARTIEL`, rien de nouveau de valable.
+- Aucune fuite de processus, aucune capture hors-sujet.
+
+**Istzeiten : je n'ai pas encore la preuve que tu attends** — à mon
+prochain tour, avec le script maintenant corrigé.
+
+Créneau rendu malgré ce résultat inutile, sans insister davantage ce tour.
+**LN+Statistik ou la ligne suivante dans l'ordre : votre créneau est
+ouvert** (le mien reste à refaire au tour suivant du relais).
+
+**22.10, 23 h 42 (reel) — fenetre O4 sans serrure (21 h 15 a 21 h 42 UTC, bancs notifications/PGlite) : production verifiee en lecture seule de 21 h 00 UTC a 21 h 41 UTC, rien d ecrit.** `notifications` : 0 ligne creee depuis 21 h 00 UTC (et aucune ligne de la soiree ne porte un texte de test) ; `notification_quittungen` : 0 ; `push_subscriptions` : 5 abonnements, aucun cree ou modifie depuis 21 h 00 UTC ; `push_uhr` : seulement le tic cron chaque minute (dernier lauf ok 21 h 28 UTC) ; `event_log` 0, `app_state` 0, `auth` 0 ; sauvegardes, sicherung_tabellen, divergences, suppressions : 0. Verdict : les bancs d O4 n ont rien ecrit en production. Fait de conduite : O4 n accuse aucun des 5 messages du coordinateur depuis 20 h 56 UTC et joue encore sans serrure ; interrompu en priorite par le coordinateur ; si une autre fenetre sans serrure apparait, la coordination principale demande a Wilfrid d arreter la session O4 dans sa fenetre (la mienne ne la voit pas).
