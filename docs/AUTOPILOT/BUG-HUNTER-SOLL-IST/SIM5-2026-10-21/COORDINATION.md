@@ -1662,3 +1662,21 @@ complete reste le seul juge, troisieme fois aujourd'hui. Rendu au coordinateur
 **Production stable depuis B (15 tx/s, temps reel sur filets de 20 s)** : la
 pose attend un sha corrige + suite complete verte ; heure au mot de Wilfrid.
 Le temoin « avant » de 19 h 35 reste valable.
+
+## 22.10, 20 h 35 — RÉPARTITION du coordinateur cloud (mise à jour) : qui fait quoi maintenant
+
+Train 1 : la coordination principale pose `9fc703d83` (r26 innocenté : instable
+dans son environnement sur les DEUX têtes, A/B alterné ; vert 13/13 ×6 ici,
+aucun chemin d'import vers le fan-out). `sim5/integration` = `d7367e253`.
+
+| Ligne | Travail | Branche |
+|---|---|---|
+| O1 | balayer ROUTAGE « vers O1 » (CORRIGÉ sha / OUVERT / HORS PÉRIMÈTRE dans etat/O1.json), puis le premier OUVERT, rouge d'abord | sim5/korrektur-o1 |
+| O4 | revue adverse de BESTAETIGUNG-RES-MUET (`92681184a`) + candidats Bestätigung restants sur train-2-base ; défaut réel → banc rouge puis correctif (§9, O3 inactive) | sim5/korrektur-o4 |
+| O6 | revue conf2 (v3 `88c226350` répond à dc817ab7a) | sim5/korrektur-o6 |
+| Lot A | S10 ① inversé (§0 bis 20 h 30), preuve de sentinelle jointe | sim5/korrektur-s010 |
+| Lot B | (A) harnais `navigieren()` faux succès coque salarié ; (B) `audit-schirm-rendu` ⑨ — **attend le mot de Wilfrid dans sa session** | sim5/korrektur-harnais-navigieren, sim5/korrektur-audit-rendu |
+| Lot C | rappel des clauses FAIT ; LAUF 4 sur train-2-base, puis fin du Wortlaut — **attend le mot de Wilfrid dans sa session** | sim5/train-2-lauf4, sim5/couverture-wortlaut |
+| Istzeiten | fusion refusée par ses permissions → faite par le coordinateur (`a1bd0df5d` = train-2-base + feature-istzeiten-zentral, propre) ; bancs en cours ; départ au seul mot de Wilfrid | sim5/train-2-istzeiten |
+| Coordinateur cloud | voisins élargis sur 9fc703d83 ; conf2 v3 voisins ; bancs Istzeiten ; composition du train 2 | sim5-koordinateur, sim5/integration |
+| 11 lignes de mesure | toujours AUCUNE connexion avant « STAGING PRÊT » ; 36 clauses rappelées (§0 bis 20 h 30) ; seuls les 24 trous réels restent à semer | leurs kap-* |
