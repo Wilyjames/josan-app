@@ -67,6 +67,37 @@ describe("A18 ① le fantôme : ce qui n'est pas une facture n'entre pas", () =>
     expect(r.map((x) => x.nr), "le numéro réservé vide reste vide").toEqual(["2542"]);
   });
 
+  it("un BLOC de numéros réservés vides est écarté en entier, et n'emporte pas les vraies factures", () => {
+    //  Demandé par la coordination : le classeur réserve d'avance une plage de
+    //  numéros pour le mois (mesuré sur « Oktober », 46 lignes). Chacune porte
+    //  SON NUMÉRO et rien d'autre. Une ligne par ligne, le filtre `!netto &&
+    //  !bst` les écarte — mais la vraie question est le BLOC : 46 lignes
+    //  consécutives ne doivent ni entrer, ni empêcher les factures qui les
+    //  suivent d'entrer. Un numéro réservé est une place gardée, pas une
+    //  facture : il n'existe au registre que le jour où il porte un montant
+    //  ou un chantier.
+    const reserves = [];
+    for (let n = 70; n <= 115; n++) reserves.push([String(n), null, null, null, null, null, null, null, null, null, null, null]);
+    const r = parseRegister(mappe([["Oktober 2026", blatt([
+      ["69", null, "Baustelle Nord", "Kunde A", 300, 357, 357, 0, "bez.", "02.10.2026", "02.10.2026", 2026],
+      ...reserves,
+      ["116", null, "Baustelle Süd", "Kunde B", 150, 178.5, 0, 178.5, "offen", "30.10.2026", "30.10.2026", 2026],
+    ])]]));
+    expect(r.map((x) => x.nr), "les 46 places gardées restent gardées, et les deux factures entrent").toEqual(["69", "116"]);
+  });
+
+  it("un numéro réservé qui porte DÉJÀ un chantier entre, même sans Netto", () => {
+    //  Le revers de la clause ci-dessus, et c'est la règle de l'avenant : ce
+    //  qui exclut est « sans Netto NI Baustelle ». Dès qu'un chantier est
+    //  nommé, la ligne n'est plus une place gardée : elle est une facture en
+    //  cours de saisie, et la perdre serait la seconde façon de se tromper.
+    const [r] = parseRegister(mappe([["Oktober 2026", blatt([
+      ["117", null, "Baustelle Ost", null, null, null, null, null, null, null, null, 2026],
+    ])]]));
+    expect(r && r.nr, "un chantier nommé suffit à faire exister la ligne").toBe("117");
+    expect(r.netto, "sans montant, le Netto est zéro et non inventé").toBe(0);
+  });
+
   it("une feuille de tableau de bord n'est pas un registre", () => {
     const r = parseRegister(mappe([
       ["Übersicht", brett()],
