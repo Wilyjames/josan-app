@@ -269,6 +269,25 @@ origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
 
 ## 0 bis. Les décisions de Wilfrid, déjà tranchées
 
+**22.10, 07 h — `SOLL-TO-DECIDE-S010-DROIT-01` tranché par la coordination
+selon la recommandation d'O4** (délégation de Wilfrid : « si il y a quelque
+chose tu décides selon ton vorschlag »). **Aucun droit ne bouge** : créer un
+Dokumenttyp reste à master, chefin et verwaltung, comme aujourd'hui — la
+décision ne retire ni n'accorde rien à personne, ce qui la garde hors de la
+réserve « droit » de Wilfrid. Ce qui change est l'ÉCRAN : (b)
+`VerwaltungBereich` interroge lui-même la garde qu'il pousse
+(`torWache('verwaltung')`) au lieu d'offrir « + Typ » et « Speichern » à
+tout profil qui voit l'écran, et un refus s'affiche **à demeure, en toutes
+lettres**, au lieu d'un toast qui passe ; (c) l'écran se tait hors session et
+pour un non-profil, exactement comme la garde. Une porte qu'on ne peut pas
+satisfaire est un mur : l'écran doit le dire avant le clic, pas après.
+
+**Et le fait S010 lui-même n'est pas acquis** : la mesure a lu les toasts sur
+le sélecteur piège que la maison documente (App.jsx:3315-3322). S1-bureau le
+remesure sur `[data-testid="toast"]` avant que quiconque corrige la cause :
+les trois refus possibles portent chacun un mot exact, un seul relevé dira
+lequel a joué.
+
 **22.10 au matin — Wilfrid : « decide tt selon tn vorschlag », « va y jusqu'à
 la fin », « s'il y a des écrans manquants tu corriges et construis »,
 « maximise les agents Sonnet 5 pour mesure et Opus 5 pour correction ».**

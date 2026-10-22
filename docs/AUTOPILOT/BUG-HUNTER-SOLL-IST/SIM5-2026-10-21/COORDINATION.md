@@ -385,3 +385,34 @@ l'intégration réelle. Et une précaution pour le jour de l'intégration : la
 fenêtre « CPU prod » déploie 7879a7eff (`src/supabase.js` une ligne,
 `lohnsaetze.js`, `recht-gedaechtnis.js`, `stammdatenTabellen.js`) — la base
 d'intégration sera SA tête déployée, pas f7c4044bd.
+
+
+## 22.10, 07 h — les cinq correcteurs du matin ont rendu
+
+- **O1** : X14-01 CORRIGÉ (spiegelVergessen appelé après signOut, AuthGate
+  2 lignes pour 2) ; « Allgemein »/« Problem » CORRIGÉ aux huit endroits,
+  phrases à thème traduites ENTIÈRES ; titres bilanz/mois CORRIGÉS (la cause
+  était des entrées absentes, pas du code) ; volet DST d'App.jsx CORRIGÉ (le
+  piège écrit au banc : l'écart naît quand UN SEUL du plan et du réel enjambe
+  la nuit) ; fil de navigation : 3 écrans CORRIGÉS, 14 « pas un écart » (le
+  relevé comptait des ancres, le Soll parle d'actions). App.jsx toujours
+  remplacé ligne pour ligne.
+- **O8** : `.datum-feld.inp` CORRIGÉ d'un caractère (la règle citée par le
+  routage NE GAGNAIT PAS la cascade : le résolveur a trouvé la vraie) ; cinq
+  « pas un écart » prouvés au résolveur — matrice du trimestre, bilanz,
+  Wochenplan, datencenter polonais vivent dans des DÉFILEURS assumés ; le
+  `.jw-wert` sous la décision n°8. Un banc qu'O8 avait écrit puis RETIRÉ
+  parce qu'il était rouge pour une mauvaise raison : c'est le bon geste.
+- **O5** : son seul lot vit dans App.jsx et la feuille ; tranché par O8.
+- **O2** : cloisonnement par compte de `josan:anzeige` posé de bout en bout
+  (`geraete-konto.js`, seule autorité), migration de l'existant selon la
+  coordination, le piège de `main.jsx:126` évité ; `josan:navigation` écrit
+  et vert, son branchement est à O1 (deux routages). Citations LAUF 4 tenues.
+- **O4** : S010 NON reproduit au moteur, porte prouvée saine ; deux candidats
+  restent dans `src/lib` (la garde `torwache` ou la file de `storage`) ; le
+  relevé « aucun toast » est à refaire sur la bonne ancre ; règle d'écran
+  tranchée ci-dessus.
+
+**Lancés maintenant** : O1 (les deux routages d'O2), O4 (la règle d'écran
+S010). **En attente d'une mesure** : la cause de S010 (O2), après le relevé de
+S1-bureau sur la bonne ancre.
