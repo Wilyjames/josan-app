@@ -13765,7 +13765,9 @@ export default {
     "Nur unbestätigte zeigen": "Afficher seulement les non confirmées",
     "neu zu bestätigen": "à reconfirmer",
     "Version nicht geprüft": "Version non vérifiée",
-    "Der Plan dieser Woche liegt diesem Reiter nicht vor.": "Le plan de cette semaine n'est pas disponible dans cet onglet."
+    "Der Plan dieser Woche liegt diesem Reiter nicht vor.": "Le plan de cette semaine n'est pas disponible dans cet onglet.",
+    "Keine Berechtigung: einen Punkt der Checkliste zeichnet nur ab, wer Projekte schreiben darf.": "Pas d'autorisation : un point de la checklist n'est visé que par qui a le droit d'écrire les projets.",
+    "Dieser Punkt hat keinen Schlüssel: ohne ihn wüsste niemand, was abgezeichnet wurde.": "Ce point n'a pas de clé : sans elle, personne ne saurait ce qui a été visé."
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27511,7 +27513,9 @@ export default {
     "Nur unbestätigte zeigen": "Show only unconfirmed",
     "neu zu bestätigen": "to confirm again",
     "Version nicht geprüft": "Version not checked",
-    "Der Plan dieser Woche liegt diesem Reiter nicht vor.": "The plan for this week is not available in this tab."
+    "Der Plan dieser Woche liegt diesem Reiter nicht vor.": "The plan for this week is not available in this tab.",
+    "Keine Berechtigung: einen Punkt der Checkliste zeichnet nur ab, wer Projekte schreiben darf.": "No permission: a checklist point is only signed off by someone allowed to write projects.",
+    "Dieser Punkt hat keinen Schlüssel: ohne ihn wüsste niemand, was abgezeichnet wurde.": "This point has no key: without it, nobody would know what was signed off."
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41257,7 +41261,9 @@ export default {
     "Nur unbestätigte zeigen": "Yalnızca onaylanmayanları göster",
     "neu zu bestätigen": "yeniden onaylanmalı",
     "Version nicht geprüft": "Sürüm doğrulanmadı",
-    "Der Plan dieser Woche liegt diesem Reiter nicht vor.": "Bu haftanın planı bu sekmede mevcut değil."
+    "Der Plan dieser Woche liegt diesem Reiter nicht vor.": "Bu haftanın planı bu sekmede mevcut değil.",
+    "Keine Berechtigung: einen Punkt der Checkliste zeichnet nur ab, wer Projekte schreiben darf.": "Yetki yok: kontrol listesindeki bir nokta yalnızca projeleri yazma yetkisi olan biri tarafından onaylanır.",
+    "Dieser Punkt hat keinen Schlüssel: ohne ihn wüsste niemand, was abgezeichnet wurde.": "Bu noktanın anahtarı yok: onsuz kimse neyin onaylandığını bilemez."
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55009,7 +55015,9 @@ export default {
     "Nur unbestätigte zeigen": "Pokaż tylko niepotwierdzone",
     "neu zu bestätigen": "do ponownego potwierdzenia",
     "Version nicht geprüft": "Wersja niesprawdzona",
-    "Der Plan dieser Woche liegt diesem Reiter nicht vor.": "Plan tego tygodnia nie jest dostępny w tej zakładce."
+    "Der Plan dieser Woche liegt diesem Reiter nicht vor.": "Plan tego tygodnia nie jest dostępny w tej zakładce.",
+    "Keine Berechtigung: einen Punkt der Checkliste zeichnet nur ab, wer Projekte schreiben darf.": "Brak uprawnień: punkt listy kontrolnej zatwierdza tylko ten, kto może zapisywać projekty.",
+    "Dieser Punkt hat keinen Schlüssel: ohne ihn wüsste niemand, was abgezeichnet wurde.": "Ten punkt nie ma klucza: bez niego nikt nie wiedziałby, co zostało zatwierdzone."
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -68756,6 +68764,8 @@ export default {
     "Nur unbestätigte zeigen": "Arată doar neconfirmate",
     "neu zu bestätigen": "de reconfirmat",
     "Version nicht geprüft": "Versiune neverificată",
-    "Der Plan dieser Woche liegt diesem Reiter nicht vor.": "Planul acestei săptămâni nu este disponibil în această filă."
+    "Der Plan dieser Woche liegt diesem Reiter nicht vor.": "Planul acestei săptămâni nu este disponibil în această filă.",
+    "Keine Berechtigung: einen Punkt der Checkliste zeichnet nur ab, wer Projekte schreiben darf.": "Fără permisiune: un punct din lista de verificare este avizat doar de cine are dreptul să scrie proiecte.",
+    "Dieser Punkt hat keinen Schlüssel: ohne ihn wüsste niemand, was abgezeichnet wurde.": "Acest punct nu are cheie: fără ea, nimeni nu ar ști ce a fost avizat."
   }
 };

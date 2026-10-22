@@ -1993,3 +1993,67 @@ les 238 autres.
 * **`KASTEN-01`** : introuvable dans toute la campagne. Étiquette sans contenu.
 * **Le papier d'A14** (le PDF qui imprime le carré vide) : décision que le lot C
   n'a pas prise, et que je ne prends pas à sa place.
+
+---
+
+## 22.10.2026 (nuit) · A14 · les deux clés posées — et je corrige mon propre chiffre
+
+Le lot C a livré la porte (`sim5/korrektur-checkliste-a14`, `31144c429`) et sa
+liste. J'ai pris les deux phrases **dans son code**, pas dans son document :
+`src/modules/projekte/repository.js`, `punktRechtFehlt` et `punktOhneSchluessel`
+au commit annoncé. Une virgule retapée aurait fait une autre clé.
+
+**Posées dans `src/i18n.auto.js`, en fin de chacun des cinq blocs :**
+
+| allemand (mot pour mot, lu dans la porte) | état |
+|---|---|
+| `Keine Berechtigung: einen Punkt der Checkliste zeichnet nur ab, wer Projekte schreiben darf.` | **5/5** |
+| `Dieser Punkt hat keinen Schlüssel: ohne ihn wüsste niemand, was abgezeichnet wurde.` | **5/5** |
+
+Les verbes suivent ceux que lot C a déjà choisis pour `Punkt abgezeichnet` —
+fr *viser*, en *sign off*, tr *onaylamak*, pl *zatwierdzać*, ro *aviza* — pour
+qu'un même geste ne porte pas deux mots dans la même langue. Je **n'ai pas
+doublé** les trois clés que lot C a posées lui-même : à la fusion, elles
+auraient fait doublon.
+
+Compte des clés par langue après le geste : **13214 · 13214 · 13214 · 13214 ·
+13214** — aucune langue en retard d'une clé. Gardes rejouées une à la fois :
+`i18n.coverage` 10/10, `i18n.doublons` 5/5, `i18n.logik` 7/7,
+`audit-sprache-schluessel` 4/4, `i18n-tardif` 6/6, `n162` 9/9, `n163` 12/12,
+`n356` 1/1. Gate Sweep **4206 · 0 · 3197 · 68**, inchangé.
+
+### La garde, et le cliquet
+
+`src/__tests__/sim5-a14-die-absagen-der-pforte-sprechen-fuenf-sprachen.test.js`
+— **6/6**. Elle ne gèle aucun défaut : la clause ④ **compte** les refus en ligne
+non traduits et interdit qu'il y en ait **de plus**. Les réparer la laisse
+verte ; geler le compte aurait fait rougir celui qui les répare.
+
+### JE CORRIGE MON PROPRE CHIFFRE
+
+Il y a une heure j'ai écrit, ici et dans un message de commit, que
+`projekte/repository.js` comptait **trois** refus à zéro langue. **C'est faux,
+et la faute est de ma main** : je l'avais lu sur un `grep … | head -5`, donc sur
+les cinq premières lignes d'une liste que je n'avais pas déroulée.
+
+Le vrai compte de ce fichier, mesuré :
+
+* **18** `throw new Error(…)` en tout ;
+* dont **13** à phrase constante — et **onze** d'entre eux ne sont dans
+  **aucune** des cinq langues (sept phrases distinctes : `Projekt nicht
+  gefunden` y revient quatre fois, puis `Titel oder Projekt-Nr angeben`,
+  `Grund angeben — die Löschung wird protokolliert`, `Variante nicht gefunden`,
+  `Kunde angeben`, `Projekt fehlt`, `Betreff angeben`, `Nachtrag nicht
+  gefunden`). **Deux** seulement sont traduits ;
+* et **quatre** refus portent leur `drole` **dans le texte** (deux jets en
+  ligne, deux fabriques — `aktenRechtFehlt`, `akteAnlegenRechtFehlt`). Ceux-là
+  ne peuvent pas être traduits **du tout** : la chaîne change avec le profil,
+  donc aucune clé ne les attrapera jamais. Lot C l'avait mesuré pour ses deux
+  voisines ; je l'ai étendu au fichier et la clause ⑥ en tient le cliquet.
+
+Ce n'est pas mon lot — je ne touche pas à onze messages de portes existantes au
+milieu de la nuit, et les corriger changerait ce que disent des portes que
+d'autres bancs citent. **Mais ce n'est pas trois, c'est onze**, et le dire
+faux était pire que de ne rien dire. À la coordination d'en faire un ABW :
+`ABW-PROJEKTE-REFUS-MUETS` (onze jets sans leurs cinq langues) et
+`ABW-PROJEKTE-REFUS-INTERPOLES` (quatre refus qu'aucune clé ne peut attraper).

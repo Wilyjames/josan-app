@@ -3,7 +3,7 @@
   "titre": "la coque",
   "modele": "claude-opus-5",
   "branche": "sim5/korrektur-o1",
-  "maj_le": "2026-10-22 (23h45) · O1",
+  "maj_le": "2026-10-23 (00h05) · O1",
   "etat": "LOT X04 RENDU, POUSSE EN CINQ GESTES. L'ecart X04 prouve a l'ecran (ABW-X04-LOHNMONAT-LO-SETZEN) est corrige A LA CAUSE, et pas seulement au bouton que la mesure a clique : la cloture CENTRALE du mois entre dans la coque par l'autorite DEJA unique de la maison (ersterGesperrterMonat, src/lib/bugs947/monatsgarde.js), avec le mot du Wochenplan et le bouton qui le dit avant le clic. Le recensement demande par la coordination (10 h 40, « pas ce seul bouton ») est fait sur tout App.jsx : neuf chemins de la meme famille, CINQ fermes (le plus prouve, le plus large, le plus grave, le mieux justifie, et les trois qui visent une AUTRE semaine), QUATRE restent nommes avec leur ligne et leur recette, QUATRE sont routes hors perimetre. src/lib n'est pas touche. Rien n'est deploye, rien n'est relu a l'ecran : les deux appartiennent a d'autres.",
   "base": {
     "fondu": [
@@ -148,7 +148,7 @@
     "lignes": "AuthGate.jsx, App.jsx, NavFaden.jsx et schale/gruppen.js gardent leur compte de lignes exact a chaque geste (numstat n pour n). gruppen.js est le premier de mes fichiers cite par le LAUF 4 par un numero de ligne INTERIEUR a une fonction (zeile 98, einheit gruppenSchreiben) : le compte de lignes ne suffisait pas, il a fallu que la l.98 porte encore l'ACTE cite.",
     "interdits": "aucun skip, aucun todo, aucune assertion affaiblie, aucun timeout hausse, aucun oracle ni registre regenere, aucune exemption du Gate Sweep, aucune migration, aucun compte staging, aucun navigateur, aucun deploiement"
   },
-  "prochaine_action_exacte": "RIEN EN COURS. Le balayage est fini (239/239, aucun rouge vivant) et l invariant est intact. Trois attentes, aucune a moi : (1) que le lot projekte nomme les trois refus d A14 — je pose fr/en/tr/pl/ro le jour meme ; (2) la preuve d ecran de SAP/Share (A4), qui reste FERME jusque-la par ordre explicite ; (3) une definition de KASTEN-01, introuvable dans toute la campagne. Aucun geste de code ne part sans la serrure du reseau.",
+  "prochaine_action_exacte": "A14 est rendu de mon cote : les deux cles posees en cinq langues, la garde en cliquet (6/6). Restent deux attentes, aucune a moi : la preuve d ecran de SAP/Share (A4, FERME jusque-la par ordre explicite) et une definition de KASTEN-01 (introuvable). Et deux ABW nommes a la coordination sur les refus de projekte/repository.js, que je ne corrige pas de ma main.",
   "session": "SESSION CLOUD (la premiere d'O1 en cloud, ouverte apres que Wilfrid a autorise le cloud le 22.10 vers 13 h 20). La session LOCALE d'O1 avait rendu le lot X12/X14 le matin ; ce qui suit est un lot NEUF, sur la meme branche, fondu sur origin/sim5/kampagne.",
   "lot_x04_cloud_22_10": {
     "abw": "ABW-X04-LOHNMONAT-LO-SETZEN",
@@ -794,5 +794,17 @@
     "invariant": "Gate Sweep apres le balayage : 4206 gruen · rot 0 · ohne 3197 · ohneTor 68 — inchange chiffre pour chiffre depuis ce matin.",
     "ce_que_cela_regle": "Les 239 voisins de la famille fuel/Bilanz ont parle SOUS LA SERRURE DU RESEAU, donc sans une seule requete vers l hote que src/supabase.js:40 nomme PRODUKTION. Mon geste App.jsx:4376 (la Bilanz lit la matrice au lieu de recopier une liste de profils) ne casse rien chez les 238 autres.",
     "arbre_propre": "git status vide apres le balayage : aucune mesure d un autre lot regeneree n est partie dans ma branche."
+  },
+  "a14_les_cles_posees": {
+    "source": "Pris DANS LE CODE de lot C (sim5/korrektur-checkliste-a14, 31144c429, src/modules/projekte/repository.js : punktRechtFehlt et punktOhneSchluessel), pas dans son document. Une virgule retapee aurait fait une autre cle.",
+    "posees": "2 cles x 5 langues en fin de chacun des cinq blocs de src/i18n.auto.js. Verbes alignes sur ceux que lot C avait deja choisis pour « Punkt abgezeichnet » (fr viser, en sign off, tr onaylamak, pl zatwierdzac, ro aviza). Les TROIS cles que lot C a posees lui-meme ne sont PAS doublees : a la fusion elles auraient fait doublon.",
+    "verifie": "5/5 pour les deux cles, aucune traduction egale a l allemand. 13214 cles dans chacune des cinq langues (aucune langue en retard). Gardes une a la fois : i18n.coverage 10/10, i18n.doublons 5/5, i18n.logik 7/7, audit-sprache-schluessel 4/4, i18n-tardif 6/6, n162 9/9, n163 12/12, n356 1/1. Gate Sweep 4206/0/3197/68 inchange.",
+    "garde": "src/__tests__/sim5-a14-die-absagen-der-pforte-sprechen-fuenf-sprachen.test.js — 6/6. Clause 3 vivante a la fusion (toute fabrique a phrase constante doit parler cinq langues) ; clauses 4 et 6 en CLIQUET, pas en gel : reparer laisse vert, ajouter rougit."
+  },
+  "ma_faute_du_chiffre_trois": {
+    "ce_que_j_ai_ecrit": "Que projekte/repository.js comptait TROIS refus a zero langue (COORDINATION.md et le message du commit 09417fa26).",
+    "pourquoi_c_est_faux": "Je l avais lu sur un `grep … | head -5` : les cinq premieres lignes d une liste que je n avais pas deroulee. La faute est de ma main.",
+    "le_vrai_compte": "18 throw new Error(...) dans le fichier ; 13 a phrase constante, dont ONZE dans AUCUNE des cinq langues (sept phrases distinctes, « Projekt nicht gefunden » quatre fois) et deux seulement traduits ; et QUATRE refus portent leur drole DANS le texte (deux jets, deux fabriques) donc aucune cle ne les attrapera jamais.",
+    "ce_que_je_n_ai_pas_fait": "Je ne touche pas a onze messages de portes existantes : ce n est pas mon lot et les corriger changerait ce que disent des portes que d autres bancs citent. Nomme a la coordination : ABW-PROJEKTE-REFUS-MUETS et ABW-PROJEKTE-REFUS-INTERPOLES."
   }
 }
