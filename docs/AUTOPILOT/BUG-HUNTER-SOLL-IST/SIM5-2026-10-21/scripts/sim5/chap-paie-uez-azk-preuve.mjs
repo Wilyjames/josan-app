@@ -1,0 +1,207 @@
+// ============================================================
+//  SIM5-2026-10-21 · TRAIN LOHN — ORDRE PAIE n°2 de Wilfrid (23h20, via le
+//  coordinateur cloud) : « le ÜZ ne marche pas et n'est pas reconnu ».
+//  PROUVER A L'ECRAN avant toute correction (ne rien corriger ici).
+//
+//  Plan de preuve (/lohnauto, onglet Nachweis -- src/modules/lohn/components/
+//  NachweisTab.jsx) :
+//   1. build_servi DOIT etre index-Bm9QYjqY.js (rien ne dit vrai dans les
+//      ~4 min apres une pose -- on s'arrete si ce n'est pas lui).
+//   2. Pour chacun des 5 sujets du jeu, lire le tableau journalier du
+//      Nachweis (colonnes Std./ÜZ, data-lbl) et chercher une journee avec
+//      Std > 8 h.
+//   3. Sur la premiere trouvee : capturer (a) Std + montant du jour
+//      (panneau Lohnkosten), (b) la valeur ÜZ affichee pour ce jour et si un
+//      champ de saisie existe, (c) le taux applique / ce que montre le
+//      Nachweis, (d) le panneau AZK (Vormonat/Aufbau/Abbau/NEU) du sujet.
+//   4. Verdict PASS/FAILED ecrit en clair ; ABW-LOHN-UEZ-01 si FAILED.
+//
+//  Preparation faite par LECTURE DE CODE (src/modules/lohn/nachweis.js,
+//  commentaire n°282) : le champ uez est VOLONTAIREMENT fige a 0 depuis la
+//  retractation du regime Zuschlag (Wortlaut 154, decision de Wilfrid du
+//  19.08) -- les heures au-dela du contrat partent en AZK Aufbau, jamais
+//  payees en plus. C'est un CANDIDAT de lecture de code, PAS une preuve :
+//  le verdict final vient de l'ecran, pas de cette note.
+// ============================================================
+import { chromium } from "@playwright/test";
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { ouvrirCompte, fermerCompte, resoudreCheminChromium } from "./comptes.mjs";
+import { dossierPreuve, wiederholtPruefen, journalEcrituresPoser } from "./aides.mjs";
+import { navigieren, refusGelesen, waehlen } from "../../../../../../scripts/v10/lauf4/ecran/seite.mjs";
+import { supabaseHosts } from "./garde-reseau.mjs";
+
+const BUILD_ATTENDU = "index-Bm9QYjqY.js";
+const NOMS_JEU = ["Alice Muster", "Benoit Muster", "Cem Muster", "Daria Muster", "Elena Beispiel"];
+
+function lireBuild(page) {
+  return page.evaluate(() => {
+    const scripts = Array.from(document.querySelectorAll("script[src]")).map((s) => s.getAttribute("src"));
+    const idx = scripts.find((s) => /index-.*\.js/.test(s || ""));
+    return idx ? idx.replace(/^.*\//, "") : null;
+  }).catch(() => null);
+}
+
+function parseHeures(txt) {
+  // fh() formate probablement "8,50" (virgule allemande) ou "8.5" -- on
+  // accepte les deux, jamais une supposition sur le separateur.
+  if (txt == null) return null;
+  const n = parseFloat(String(txt).trim().replace(",", "."));
+  return Number.isFinite(n) ? n : null;
+}
+
+async function main() {
+  const executablePath = resoudreCheminChromium();
+  const browser = await chromium.launch(executablePath ? { headless: true, executablePath } : { headless: true, channel: "chrome" });
+  const hotes = supabaseHosts();
+  const r = { konto: "p-rolle-lohn", quand: new Date().toISOString(), instance: "ORDRE PAIE n°2 (ÜZ) -- preuve a l'ecran avant correction, ABW-LOHN-UEZ-01 si FAILED" };
+  let c;
+  try {
+    c = await ouvrirCompte(browser, "p-rolle-lohn", { pfad: "/" });
+    const ecritures = [];
+    const off = journalEcrituresPoser(c.context, ecritures, { hoteStagingSupabase: hotes.staging });
+    const dir = dossierPreuve("paie-uez-azk");
+
+    r.build_servi = await lireBuild(c.page);
+    if (r.build_servi !== BUILD_ATTENDU) {
+      r.arret = `build inattendu (${r.build_servi}), attendu ${BUILD_ATTENDU} -- rien ne dit vrai dans les minutes qui suivent une pose, je n'insiste pas`;
+      writeFileSync(join(dir, "RESULTATS.json"), JSON.stringify(r, null, 2) + "\n");
+      console.log("ARRET:", r.arret);
+      return;
+    }
+
+    r.navigation = await navigieren(c.page, "/lohnauto").catch((e) => ({ erreur: e.message }));
+    await wiederholtPruefen(async () => {
+      const n = await c.page.locator("button", { hasText: "Nachweis" }).count().catch(() => 0);
+      return { ok: n > 0 };
+    }, { timeoutMs: 60000, taktMs: 1500 });
+
+    const ongletNachweis = c.page.getByRole("button", { name: "Nachweis", exact: true }).first();
+    const ongletTrouve = await ongletNachweis.count().catch(() => 0);
+    if (!ongletTrouve) {
+      r.erreur_en_cours_de_route = "onglet Nachweis introuvable";
+      writeFileSync(join(dir, "RESULTATS.json"), JSON.stringify(r, null, 2) + "\n");
+      console.log(JSON.stringify(r, null, 2));
+      return;
+    }
+    await ongletNachweis.click();
+    await wiederholtPruefen(async () => {
+      const n = await c.page.locator(".kf-lt-akt .jw-knopf").count().catch(() => 0);
+      return { ok: n >= 2 };
+    }, { timeoutMs: 20000, taktMs: 800 });
+
+    r.sujets_scannes = [];
+    r.jour_plus_de_8h_trouve = null;
+
+    for (const nom of NOMS_JEU) {
+      const choix = await waehlen(c.page, ".kf-lt-akt .jw-knopf.w-text", nom).catch((e) => ({ ok: false, grund: e.message }));
+      if (!choix.ok) { r.sujets_scannes.push({ nom, erreur: choix.grund }); continue; }
+      await c.page.waitForTimeout(600);
+      await wiederholtPruefen(async () => {
+        const n = await c.page.locator("table.tbl-karten tbody tr").count().catch(() => 0);
+        return { ok: n > 0 };
+      }, { timeoutMs: 15000, taktMs: 700 });
+
+      const lignes = await c.page.evaluate(() => {
+        const tables = Array.from(document.querySelectorAll("table.tbl-karten"));
+        // Le tableau journalier est celui dont l'en-tete porte "Tag"/"Datum"/"Std.".
+        const t = tables.find((tb) => {
+          const heads = Array.from(tb.querySelectorAll("thead th")).map((th) => th.textContent.trim());
+          return heads.includes("Tag") && heads.includes("Std.");
+        });
+        if (!t) return { erreur: "tableau_journalier_introuvable" };
+        const rows = Array.from(t.querySelectorAll("tbody tr")).map((tr) => {
+          const cell = (lbl) => tr.querySelector(`td[data-lbl="${lbl}"]`)?.textContent?.trim() ?? null;
+          return {
+            tag: cell("Tag"), datum: cell("Datum"), als: cell("als"),
+            von: cell("von"), bis: cell("bis"), pause: cell("Pause"),
+            std: cell("Std."), uez: cell("ÜZ"), nz: cell("NZ"), sz: cell("SZ"), fz: cell("FZ"),
+            baustelle: cell("Baustelle"), vma: cell("VMA"),
+          };
+        });
+        return { rows };
+      }).catch((e) => ({ erreur: e.message }));
+
+      const nbLignes = lignes.rows ? lignes.rows.length : 0;
+      const ligneLongue = lignes.rows ? lignes.rows.find((l) => (parseHeures(l.std) ?? 0) > 8) : null;
+      r.sujets_scannes.push({ nom, lignes_lues: nbLignes, ligne_plus_de_8h: ligneLongue || null });
+
+      if (ligneLongue && !r.jour_plus_de_8h_trouve) {
+        // ---- Panneau AZK du meme sujet (Vormonat/Aufbau/Abbau/NEU) ----
+        const azk = await c.page.evaluate(() => {
+          const panneau = Array.from(document.querySelectorAll(".ln-panel")).find((p) => (p.querySelector(".ln-panel-t")?.textContent || "").trim() === "AZK");
+          if (!panneau) return { trouve: false };
+          const ligne = (lbl) => {
+            const tr = Array.from(panneau.querySelectorAll("tr")).find((tr) => (tr.querySelector("td")?.textContent || "").trim() === lbl);
+            return tr ? tr.querySelectorAll("td")[1]?.textContent?.trim() : null;
+          };
+          const hint = panneau.querySelector(".hint")?.textContent?.trim() || null;
+          return {
+            trouve: true,
+            vormonat: ligne("AZK Vormonat"), aufbau: ligne("AZK Aufbau (−)"), abbau: ligne("AZK Abbau (+)"),
+            neu: ligne("AZK NEU"), hint_si_pas_de_vertrag: hint,
+          };
+        }).catch((e) => ({ trouve: false, erreur: e.message }));
+
+        // ---- Existe-t-il un CHAMP de saisie pour le ÜZ (vs. une cellule en lecture seule) ? ----
+        const champUezExiste = await c.page.evaluate(() => {
+          const cellules = Array.from(document.querySelectorAll('td[data-lbl="ÜZ"]'));
+          return cellules.some((td) => td.querySelector("input,select,button"));
+        }).catch(() => false);
+
+        // ---- Lohnkosten (montant du mois, pour situer le jour dans le total) ----
+        const lohnkosten = await c.page.evaluate(() => {
+          const panneau = Array.from(document.querySelectorAll(".ln-panel")).find((p) => (p.querySelector(".ln-panel-t")?.textContent || "").trim() === "Lohnkosten");
+          if (!panneau) return null;
+          return (panneau.querySelector(".table-scroll")?.textContent || "").replace(/\s+/g, " ").trim().slice(0, 800);
+        }).catch(() => null);
+
+        r.jour_plus_de_8h_trouve = { sujet: nom, jour: ligneLongue, azk, champ_uez_saisissable: champUezExiste, lohnkosten_extrait: lohnkosten };
+        await c.page.screenshot({ path: join(dir, `preuve-${nom.replace(/\s+/g, "-")}.png`), fullPage: false }).catch(() => {});
+      }
+    }
+
+    // ---- Secondaire (si temps restant) : l'option "Zuschlag" existe-t-elle
+    // encore sur Stundenlöhne (clause 46), alors qu'elle devrait avoir
+    // disparu (clause 154) ? Lecture seule, aucun clic de reglage. ----
+    r.verification_secondaire_zuschlag_stundenloehne = null;
+    try {
+      await navigieren(c.page, "/loehne");
+      await wiederholtPruefen(async () => (
+        { ok: (await c.page.locator("table").count().catch(() => 0)) > 0 }
+      ), { timeoutMs: 20000, taktMs: 1000 });
+      const texteZuschlag = await c.page.evaluate(() => (document.body.innerText || "").match(/Zuschlag[^\n]{0,80}/g));
+      r.verification_secondaire_zuschlag_stundenloehne = { mentions_texte: texteZuschlag || [] };
+    } catch (e) {
+      r.verification_secondaire_zuschlag_stundenloehne = { erreur: e.message };
+    }
+
+    // ---- Verdict ----
+    if (!r.jour_plus_de_8h_trouve) {
+      r.verdict = "AUCUNE_INSTANCE_TROUVEE";
+      r.verdict_detail = "Aucun des 5 sujets du jeu ne porte de journee avec Std > 8h dans les donnees actuellement visibles sur le Nachweis. Impossible de prouver ou de refuter la clause ÜZ sans une telle journee -- ne PAS en fabriquer (le role lohn ne saisit pas les Istzeiten, et aucune horloge n'est truquee). A signaler : une ligne Durchfuehrung/bureau doit semer un jour reel >8h si Wilfrid veut cette preuve.";
+    } else {
+      const j = r.jour_plus_de_8h_trouve;
+      const uezNonNul = parseHeures(j.jour.uez) > 0;
+      r.verdict = uezNonNul ? "PASS" : "FAILED";
+      r.verdict_detail = uezNonNul
+        ? `La colonne ÜZ affiche ${j.jour.uez} pour le ${j.jour.datum} (${j.sujet}, Std.=${j.jour.std}) -- le regime semble actif contrairement a ce que le code laissait attendre.`
+        : `La colonne ÜZ affiche "${j.jour.uez}" (lu comme 0 ou vide) pour le ${j.jour.datum} (${j.sujet}, Std.=${j.jour.std} > 8h). Aucun champ de saisie ÜZ trouve (champ_uez_saisissable=${j.champ_uez_saisissable}). AZK Aufbau pour ce mois : ${j.azk && j.azk.trouve ? j.azk.aufbau : "panneau AZK introuvable"}. CONCORDANT avec le code (nachweis.js, n°282 : uez fige a 0, regime retracte au profit de l'AZK depuis la decision de Wilfrid du 19.08, Wortlaut 154) -- mais la DEMANDE DE WILFRID (23h20) dit explicitement que le ÜZ 'ne marche pas et n'est pas reconnu', ce qui suggere qu'il n'a PAS ete informe de sa propre decision du 19.08, OU qu'il attend desormais un affichage differe (voir l'AZK Aufbau comme preuve visible que les heures SONT reconnues, juste pas payees en Zuschlag). ECART POSE (ABW-LOHN-UEZ-01) : le champ ÜZ affiche 0/vide sans aucune mention visible renvoyant a l'AZK a cet endroit precis du tableau journalier -- un Lohn-Manager qui regarde cette seule colonne croit a tort que les heures sont perdues, alors qu'elles sont (normalement) dans l'AZK Aufbau. Le defaut n'est donc PAS le calcul (qui suit la decision du 19.08) mais la LISIBILITE : rien, sur la ligne du jour elle-meme, ne dit 'ÜZ=0 car reporte en AZK' -- il faut lire un panneau separe pour le comprendre.`;
+    }
+
+    r.refus_lu = await refusGelesen(c.page).catch(() => null);
+    r.ecritures = ecritures;
+    off();
+
+    writeFileSync(join(dir, "RESULTATS.json"), JSON.stringify(r, null, 2) + "\n");
+    console.log("ECRIT:", join(dir, "RESULTATS.json"));
+    console.log("VERDICT:", r.verdict, "--", (r.verdict_detail || "").slice(0, 200));
+  } catch (e) {
+    r.erreur_en_cours_de_route = e.message;
+    console.error("ECHEC:", e);
+  } finally {
+    if (c) await fermerCompte(c).catch(() => {});
+  }
+  await browser.close().catch(() => {});
+}
+main().catch((e) => { console.error("chap-paie-uez-azk-preuve : ECHEC FATAL", e); process.exit(2); });
