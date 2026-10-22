@@ -1090,7 +1090,7 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
       const prep = await prepFile(file);
       const dateiId = dokDatei();
       await saveFile(dateiId, prep);
-      await fp.fahrzeugDokumentAnlegen({ fahrzeugId: f.id, art, titel: prep.name, dateiId, dateiName: prep.name, wer,
+      await fp.fahrzeugDokumentAnlegen({ fahrzeugId: f.id, art, titel: prep.name, dateiId, dateiName: prep.name, wer, maId: f.mitarbeiterId || null,
         clientRequestId: dokRuf() });
       dokRufRef.current = null;
       dokDateiRef.current = null;
