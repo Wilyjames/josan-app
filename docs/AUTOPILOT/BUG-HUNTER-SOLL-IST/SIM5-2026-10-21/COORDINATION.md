@@ -562,3 +562,17 @@ non prêt.** Objet d'essai supprimé et relu absent. **Alerte relayée à « CPU
 prod »** : des « statement timeout » sur `plan_woche_schreiben` au staging ;
 son déclencheur `trg_90_app_state_signal` (staging depuis 21:44 UTC,
 production depuis 04:00 UTC) est le premier suspect à écarter avant sa pose.
+
+**11 h 55 — l'alerte « statement timeout » est levée : le déclencheur CPU est
+hors de cause, mesuré.** Les timeouts du staging existent depuis le 21.10 à
+08:29 UTC, avant la pose de 21:44 ; leurs contextes nomment l'abonnement
+Realtime, la policy d'ÉCRITURE d'`app_state` (`app_state_schreibbar`, qui
+dépasse son budget « during startup ») et `notifications`, jamais
+`app_state_signal_setzen` ; aucune écriture de `plan_woche_schreiben` au
+journal (le blocage de l'essai est probablement resté côté client, `sSeriell`).
+Production : zéro timeout depuis 03:00 UTC. **Pour la campagne** : une
+écriture SIM5 qui ne passe pas au staging doit d'abord être départagée d'un
+timeout de la policy d'écriture avant d'être écrite comme défaut de l'app. Reste
+ouvert (fenêtre CPU) : +10,1 M d'annulations en production depuis hier 20:47
+UTC, origine non établie. Trouvaille : les journaux de la passerelle sont dans
+`logs` (pas `edge_logs`) — ils nomment les appelants.
