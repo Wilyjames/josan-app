@@ -2109,3 +2109,24 @@ pour rien. **Seul l'ORDRE compte désormais, en RELAIS :**
    (d) le relais de mesure avance sans horloge, un « creneau rendu » au
    journal par ligne ; (e) tout ordre de Wilfrid (§0 bis) a un preneur nomme
    dans la table, avec son ecart ou blanc.
+
+## 22.10, 18 h 35 UTC (reel) — Kraftstoff : créneau rendu à 18 h 35
+
+Créneau 9 (Soll + 523 + les 4 règles Wilfrid ZWEITBELEG/FREIGABE/TREFFPUNKT/
+DOPPELBELEG) : UNE SEULE connexion tentée, **BLOQUÉ_ENV avant build_servi**
+— `gardeJeuPoser` (garde-reseau.mjs, via comptes.mjs#ouvrirCompte) abandonne
+3 requêtes spontanées (POST /auth/v1/token, GET /rest/v1/profiles), « Keine
+Verbindung zum Server », aucune page atteinte, aucun build_servi lu. 3e
+contre-vérification indépendante de la même famille que BLANC-S1bis-002 —
+cette fois SANS confirmation d'un 503 serveur (le journal dit que c'est la
+garde elle-même qui abandonne, avant tout retour serveur observé). Preuve :
+`evidence/kap15-creneau9-passe-unique/rapport.json`, blanc
+`BLANC-S1bis-002-CONTREVERIF-KRAFTSTOFF-3` (branche `sim5/kap-15-kraftstoff`).
+Rendu le créneau sans insister. Script prêt (`kap15-creneau9-passe-unique.mjs`,
+budget de temps interne, couvre build_servi + Verbrauch/523① + 523③ +
+ABW-KRAFTSTOFF-ZWEITBELEG-01/-FREIGABE-01/-DOPPELBELEG-01 en une connexion) :
+à relancer tel quel à mon prochain tour du relais sans horloge. Note : la
+création d'une Tankanfrage (règle TREFFPUNKT) est un écran MITARBEITER, pas
+gestionnaire — non testable avec p-rolle-kraftstoff ; code relu, aucune
+occurrence de « Treffpunkt » dans `src/modules/kraftstoff/` (indice fort de
+blanc à construire, à confirmer par une ligne MA en délégation).
