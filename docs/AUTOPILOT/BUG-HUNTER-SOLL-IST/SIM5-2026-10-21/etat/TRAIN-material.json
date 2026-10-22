@@ -62,7 +62,25 @@
     "consequence": "Cette passe suspend les écritures supplémentaires sur le Wochenplan tant que l'environnement n'est pas revenu à une latence raisonnable (pour ne pas multiplier les collisions ci-dessus), et se concentre sur l'écriture de l'état avant de pousser.",
     "a_surveiller": "Si une bascule de build a lieu entre-temps (CONSIGNES-SIM5.md §0 ter : « que faire d'un chapitre qui enjambe une bascule : il se rejoue »), toute la mesure de cette passe (semis + Lager-Abgleich) est À REJOUER sur le nouveau build avant d'être comptée définitive."
   },
+  "rejeu_s069_ausgabe_reelle_abc": {
+    "ou": "Écran Material → QR-Verfolgung → Artikel → MAT-DUR-01 → Ausgabe direkt, sous p-rolle-material, article existant (pas recréé).",
+    "M01_Alice_Muster_site_A": "RÉUSSI ET VÉRIFIÉ : Verfügbar 7→4 (delta observé 3, conforme à la fixture issues.M01=3), confirmé après rechargement complet ET présent dans le Journal sous « Musterstadt A ». PASS.",
+    "M02_M05_sites_A_B_C": "NON CONCLUANT — les 4 cycles suivants (Benoit/A, Cem/B, Daria/B, Elena/C, 1 Stück chacun) ont été joués par le script SANS lever d'erreur, mais Verfügbar est resté figé à 4 à chaque fois (delta observé 0, non conforme) : la trace réseau ne montre AUCUNE requête d'écriture pendant ces 4 cycles (un grand silence réseau de 114 s entre deux mesures), signe le plus probable d'un SHEET D'ACTION resté dans un état périmé (non réinitialisé proprement entre deux « Ausgabe » consécutives) sous la très forte latence de cette fenêtre — PAS confirmé comme défaut de l'app : aucune contre-épreuve, aucune reproduction isolée, et l'environnement était en pleine dégradation au même moment (voir observation_environnement ci-dessous). CANDIDAT, pas un écart : à rejouer un par un (une seule Ausgabe par session de script, fermeture confirmée du sheet avant la suivante) quand l'environnement sera stable, avant de conclure.",
+    "journal_verifie": "« Musterstadt A » présent au Journal (confirme M01) ; « Musterstadt B » et « Musterstadt C » absents à cette lecture — cohérent avec le fait que ces sorties n'ont pas réellement eu lieu.",
+    "preuve": "evidence/chap14-ausgabe-abc-reelles/RESULTATS-2026-10-22T13-30-20-710Z.json, etat-avant.png, formulaire-M0x.png, etat-apres-reload.png, journal.png."
+  },
+  "observation_environnement_degradation_continue": {
+    "quoi": "Sur les ~50 minutes de cette passe (14h49-15h30 Berlin), le temps de chargement de l'écran Material sous mon seul compte s'est DÉGRADÉ progressivement : ~40 s, puis >96 s (abandonné), puis 120 s, puis actions individuelles (un clic + une écriture) prenant elles-mêmes plusieurs dizaines de secondes lors du rejeu S069. Tendance à la hausse, pas stable.",
+    "hypothese": "Contention croissante de la base Supabase de staging partagée par de nombreuses lignes actives en parallèle (COORDINATION.md documente une activité de production concurrente — « Problème CPU Supabase » — au même moment), cohérente avec les timeouts déjà documentés sur app_state par la coordination.",
+    "decision": "Cette passe s'arrête ici sur les écritures en direct pour ne pas ajouter de charge à une ressource déjà sous tension et ne pas multiplier les collisions ; elle consolide, commit et pousse l'état."
+  },
   "bloque": [
+    {
+      "quoi": "Rejeu propre et isolé de M02-M05 (S069) sur Baustellen B/C réelles, et vérification de la règle Lager-Abgleich « un seul article ou rien » (nom ambigu « FA »).",
+      "pourquoi": "Deux candidats non conclus à cause de l'environnement sous forte charge (voir ci-dessus) — aucun des deux n'est posé comme écart confirmé faute de contre-épreuve isolée.",
+      "statut": "NOT_RUN / CANDIDAT (pas un écart)",
+      "action": "Reprendre un par un, une seule Ausgabe/une seule ligne Woche à la fois, dès que le chargement de l'écran Material redescend sous ~20-30 s."
+    },
     {
       "quoi": "Baustellen D, E, F, G (puis H-N) pour les semis demandés par la mission.",
       "pourquoi": "Pas encore créées : S028 (affectation des équipes sur A/B/C) n'est toujours pas posé — le script dokumentregel-standard.mjs de S1-planung a été refusé par le classificateur de permission de SA session (COORDINATION.md 22.10 14h45/15h00), en attente de déblocage par Wilfrid lui-même. S1-planung ne passe à D-G qu'après S028. Vérifié sur origin/sim5/kap-06-planung (dernier commit 1d4821e0a « KW48 diagnostic »/« S029-S030 exploration partielle ») : aucune trace de D-G.",
@@ -87,6 +105,6 @@
       "action": "p-rolle-material voit 16 vues au total (mesuré par S4 vague 1, evidence/x17-sonde/presence-export.json) : material, matverfolgung, datencenter, et 13 autres à inventorier avec les ancres [data-view]."
     }
   ],
-  "prochaine_action_exacte": "1) Vérifier le build_servi (GET anonyme, léger, sans navigateur) ; si inchangé ET l'écran Material charge en moins de ~20s, rejouer proprement la ligne « FA » SEULE (une Baustelle à la fois, aucune autre écriture simultanée) pour trancher la règle « un seul article ou rien ». 2) Rejouer S069/S072 (Ausgabe réelle) sur A/B/C avec les noms réels (chap14-material.mjs adapté, SITE map ci-dessus). 3) Dès que D-G existent sur origin/sim5/kap-06-planung : semis dessus. 4) Balayer les 13 autres vues de p-rolle-material. 5) Commit + push après chaque étape.",
+  "prochaine_action_exacte": "1) Dès que l'écran Material charge en moins de ~20-30s : rejouer M02 (Benoit, A), M03/M04 (Cem/Daria, B), M05 (Elena, C) un par un, SHEET fermé et vérifié entre chaque, pour établir si le blocage observé était l'environnement ou un vrai défaut. 2) Rejouer la ligne « FA » (nom ambigu) SEULE pour trancher la règle Lager-Abgleich « un seul article ou rien ». 3) Dès que D-G existent sur origin/sim5/kap-06-planung : semis dessus (même méthode : quantités distinctes, Vorhaltung, article partagé). 4) Balayer les 13 autres vues de p-rolle-material (Verlauf, Material-Lage mit Verbrauch, Lage & Analyse, QR-Verfolgung en détail, datencenter, matverfolgung, etc.). 5) Commit + push après chaque étape.",
   "suite_pour_la_coordination": "Signalement : le staging est sous forte charge variable (14h49-15h10 Berlin), probablement lié à l'activité de production CPU concurrente documentée dans COORDINATION.md — d'autres lignes mesurant en ce moment pourraient rencontrer la même lenteur ou les mêmes conflits d'écriture Wochenplan ; ce n'est a priori pas spécifique au module Material."
 }
