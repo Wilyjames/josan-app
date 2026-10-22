@@ -32,7 +32,7 @@ import { LOGO } from "../lib/logo.js";
 // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
 // point de passage autorise vers le carnet — il rend "" au lieu de deviner.
 import { baustellenAdresse } from "../lib/baustellen-adresse.js";
-import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale, uebersetzungenLaden } from "../i18n.js";
+import { LANG, tt, ttSatz, ttFor, LANGS, setActiveLang, activeLocale, uebersetzungenLaden } from "../i18n.js";
 import { supabase } from "../supabase.js";
 import { eigeneUnterweisungen } from "../lib/eigene-unterweisungen.js";
 import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff } from "../lib/dates.js";
@@ -880,9 +880,9 @@ function Spark({values,color=C.prim,h=44,fmt}){const roh=Array.isArray(values)?v
 // ceux du module ln sont montés dans une `Sec`. L'attribut est facultatif :
 // une section qui n'en passe pas rend exactement ce qu'elle rendait.
 function Sec({n,t,sub,children,actions,anker}){return(<section className="sec" data-anker={anker||undefined}>
-  <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{tt(t)}</span>
+  <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{ttSatz(t)}</span>
     {actions&&<span className="sec-act">{actions}</span>}</div>
-  {sub&&<div className="sec-sub">{tt(sub)}</div>}<div className="sec-b">{children}</div></section>);}
+  {sub&&<div className="sec-sub">{ttSatz(sub)}</div>}<div className="sec-b">{children}</div></section>);}   /* X16 : `ttSatz` et non `tt` — un titre de section porte parfois un nombre (« MITARBEITER (5) — … »), et une phrase qui porte un nombre n'est pas une clef ; sans gabarit, `ttSatz` retombe exactement sur `tt`. */
 /** Champ texte qui garde la frappe locale et sauvegarde automatiquement à la
  * sortie. La liste peut ainsi se reclasser sans déplacer la suite de la frappe
  * vers un autre Mitarbeiter. */
