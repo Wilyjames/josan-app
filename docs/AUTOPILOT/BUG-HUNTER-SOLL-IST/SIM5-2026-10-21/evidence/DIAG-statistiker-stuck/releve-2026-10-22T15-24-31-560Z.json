@@ -1,0 +1,25 @@
+{
+  "console": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 ()"
+    }
+  ],
+  "pageerror": [],
+  "requetes_echec": [],
+  "requetes_4xx5xx": [
+    {
+      "methode": "GET",
+      "url": "/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.a4944078-7453-4436-bc90-8a6626af9efa",
+      "statut": 503
+    }
+  ],
+  "maison_finale": {
+    "haus": false,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/"
+  }
+}
