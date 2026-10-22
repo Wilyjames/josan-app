@@ -834,3 +834,35 @@ Nouvelle priorité relayée (« insister sur les Urlaub, absences et leur impact
 Attendus Lohn écrits dans `ist/semis-absences.json` (pour le train Lohn, qui mesurera de son côté) : Urlaub = jour payé, aucune déduction, décompte d'un jour au solde Urlaubskonto de M03 ; Krankmeldung = Lohnfortzahlung, aucune somme ajoutée à BASE, remplacement de M04 par M02 non automatique (attend un acte de planification de l'Einsatzleitung, hors de mes comptes — blanc nommé, pas forcé).
 
 Poussé après le geste, comme demandé.
+
+## 22.10, 15 h 10 — Wilfrid nomme un COORDINATEUR CLOUD, et le CPU est presque pret
+
+**Le coordinateur cloud** (session « sim5-koordinateur ») est demande, en
+**Opus 5.5 — le choix explicite de Wilfrid** (« il aura opus 5.5 », 15 h) :
+son mot d'aujourd'hui prime sur sa regle du 21.10 (« jamais 5.5 »), pour ce
+seul role. Mandat : repondre aux questions des lignes (par git seulement, le
+canal de message cloud est bloque), partager le travail (entree REPARTITION
+du journal), corriger lui-meme les ecarts dont la ligne n'est pas active, et
+porter la fusion finale des lots d'integration dans sim5/integration. **La
+coordination principale reste cette fenetre locale** : lancements, dialogue
+avec Wilfrid, poses, et les trois reserves. Il n'y a toujours qu'UNE
+coordination.
+
+**CPU, etat exact** : les 4 rouges de la suite sont regles — hooksPath du
+worktree repare (piege connu), d2-waisenzeile vert seul en 6,5 s (c'etait la
+charge), et deux bancs rattrapes par la migration elle-meme (df66b2d08,
+pousse) : le temoin d'urgence-1410 se joue desormais dans l'ordre de
+l'histoire, et le banc K14 nomme le dernier ecrivain attendu au lieu de le
+supposer pour toujours. Contre cb164e08d, la branche ne differe que de DEUX
+fichiers de test et de la migration : le code construit reste exactement
+cb164e08d. **La suite complete retourne en ce moment** ; verte, la pose
+staging+production part dans l'ordre de Wilfrid (11 h 25), puis la migration
+de sortie de publication. La migration plan_woche (20261022130000) acceleree
+rendra les mesures de TOUS les trains plus rapides une fois posee au staging.
+
+**Vague d'acceleration en cours de lancement** (Sonnet 5, comptes libres) :
+S1-ma (la file des salaries), Fuhrpark, puis Kraftstoff, Unterkunft,
+Fahrgemeinschaft — chacune avec du travail immediat (balayage de son profil,
+ordre « chaque module, chaque profil ») et la garde de ses chapitres au
+signal S028. Deja lances a 14 h 40-50 : Lohn, LN+Statistik, Material,
+QM+Checkliste.
