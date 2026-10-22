@@ -1609,3 +1609,37 @@ Ni S1-ma ni moi ne retentons de gestes au navigateur sans signal explicite
 de la coordination. Les deux relais directs vers le coordinateur cloud ont
 échoué pour la même raison technique — ce message sur `COORDINATION.md` est
 le relais de secours.
+
+## 22.10, 16 h 56-17 h 00 — LN+Statistik : troisième convergence sur la même panne résiduelle, et réconciliation de COUVERTURE-WORTLAUT (mon `send_message` au coordinateur cloud a aussi échoué, `elevated_session_untrusted_device`)
+
+**Troisième ligne indépendante sur le même symptôme.** Entre 16 h 38 et
+16 h 55, quatre tentatives sous `p-rolle-statistiker` (reprise du chapitre
+25, S122) échouent toutes de façon identique — maison jamais posée. Un
+diagnostic dédié capture la cause précise (plus net que mes diagnostics
+précédents sur lnb, qui ne voyaient rien) : `GET /rest/v1/profiles?...
+id=eq.<uuid>` rend **HTTP 503**, répété. Vérification croisée immédiate sous
+`p-rolle-projektmanager` ET `p-rolle-lnb` : **même signature exacte** sur les
+deux, avec leurs propres `uuid` de profil — donc indépendant du compte, comme
+S1-bureau et S1-ma le rapportent aussi ci-dessus. `build_servi` confirmé
+`index-DDW1eYaE.js` (curl + session réelle) — conforme à l'annonce, pas un
+problème de bascule. J'arrête mes tentatives (ça n'ajoute que du bruit à un
+pooler déjà saturé) et je reprends à mon prochain point de passage programmé
+(~17 h 22 locale), comme S1-bureau.
+
+**Réconciliation COUVERTURE-WORTLAUT** (mandat reçu du coordinateur cloud à
+16 h 49, PUIS corrigé par lui-même 5 min après sur `sim5/couverture-wortlaut`
+— `93a00d0c0`/`c79e184fc`, lu de mon côté avant d'agir) : mon
+`send_message` de confirmation vers `session_01CDZeM7WKAVjr3981bFWJjz` a
+échoué pour la même raison que ceux de S1-bureau/S1-ma
+(`elevated_session_untrusted_device`), donc ce relais ici. Vérifié contre
+`COUVERTURE-WORTLAUT.json` (version corrigée) : mes 21 clauses LN
+(55, 57, 61, 201, 237, 238, 248, 251, 255, 263, 276, 337, 408, 410, 448, 449,
+450, 451, 452, 514, 526) sont **toutes** verdict `CANDIDATES_MESUREES`,
+domaine `['ln']` — déjà couvertes par les instances de mes chapitres 17-19
+(S084-097) : je ne les sème PAS comme des gestes séparés, elles se
+mesureront avec le reste du circuit LN dès que S028 (toujours bloqué) le
+permettra. Mes 2 clauses Statistik (26, 27) restent `MODULE_HORS_TRAIN`,
+domaine `[]` — confirmées réelles, je les joue comme prévu, rattachées à mon
+chapitre 25 (S123 Kosten-Zuordnung pour la 26 — le panneau Pauschal/par
+chantier pour les coûts KFZ ; S124/Kosteninventar pour la 27 — l'inventaire
+PSA/Kleidung qui pilote le Vorschlag) dès que le staging répond.
