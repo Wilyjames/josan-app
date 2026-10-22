@@ -10,8 +10,8 @@
     "p-sim5-m04",
     "p-sim5-m05"
   ],
-  "maj_le": "2026-10-22T16:35:35.087726",
-  "build_servi_a_la_derniere_mesure": "index-BOLsSWdi.js (bascule 15h40 confirmee, deux mondes identiques md5 f4ad74b1d237b577b139f97e1c72bdbd)",
+  "maj_le": "2026-10-22T16:41:49.637700",
+  "build_servi_a_la_derniere_mesure": "index-DDW1eYaE.js (f7c4044bd) -- retour arriere confirme 16h20, COORDINATION.md fusionne depuis sim5/kampagne",
   "reprise_de_cette_passe": "Reprise a 2026-10-22T~12:40Z (suite de la passe coupee a 08h45Z). Pose : fetch+checkout, npm ci OK, merge --no-edit origin/sim5/kampagne (UN conflit resolu : DEMANDES-MA.jsonl, union ligne a ligne dedoublonnee ; puis un second merge sans conflit). Lu CONSIGNES-SIM5.md en entier (dont §0 bis 14h30 leve du verrou qualifications, 14h45 portee complete) et COORDINATION.md jusqu'a 15h55.",
   "lot_3_s054_rejoue_et_abw_nomme": {
     "statut": "FAIT — S054 rejoue sous les 5 comptes (deuxieme passe independante, meme build_servi), ABW formellement nomme",
@@ -53,7 +53,7 @@
     "statut": "BLOCKED_ENV, deuxieme tentative apres la bascule 15h40, NE PAS retenter une 3e fois a l_aveugle",
     "tentative_1_avant_bascule": "timeout de navigation (meme charge que S070/S071/S068.P03), build index-DDW1eYaE.js",
     "tentative_2_apres_bascule": "echec DES LA PORTE (ouvrirCompte) : « Dein Konto ist in Ordnung -- nur die Verbindung fehlt. » + 1 ecriture spontanee POST /auth/v1/token arretee par le garde-reseau (comportement attendu du garde, pas un bug de harnais). build index-BOLsSWdi.js, plus de 50 min apres la pose (hors fenetre service-worker).",
-    "diagnostic": "S028 toujours NOT_RUN (sim5/kap-06-planung @25b11e9a5, dokumentRegel refuse 3x) : rien n_indique que la charge-cote-coordination ait baisse malgre la bascule CPU. Deux signatures d_echec differentes sur le meme geste = probable charge/connectivite still-haute plutot qu_un defaut produit (aucun ecart invente).",
+    "diagnostic": "S028 toujours NOT_RUN (sim5/kap-06-planung @25b11e9a5, dokumentRegel refuse 3x) : rien n_indique que la charge-cote-coordination ait baisse malgre la bascule CPU. Deux signatures d_echec differentes sur le meme geste = probable charge/connectivite still-haute plutot qu_un defaut produit (aucun ecart invente). MIS A JOUR apres fusion sim5/kampagne : la 2e tentative (post-bascule, echec de connexion a la porte) tombe EXACTEMENT dans la fenetre CPU 15h40-16h20 nommee par la coordination (SQL 544, timeouts de connexion a la base suite a la pose, retour arriere ordonne par Wilfrid) -- pas un ecart produit, confirme par la coordination elle-meme. La 1re tentative (avant 15h40) reste attribuee a la saturation generale independante (cross-confirmee par S1-bureau).",
     "prochaine_action": "retenter plus tard dans la passe, ou sur signal explicite de coordination (vague passee) ; en attendant, prioriser le travail en lecture seule (X16-LANG, balayage M02-M05) qui tolere mieux la charge."
   },
   "guette_s028": {
@@ -78,5 +78,11 @@
     "3251cc1d4 — balayage large M01 (7 onglets + tutorial), decision coordinateur 14h45 pt5 versee dans ABW-S054, nouveaux scripts",
     "(a pousser) — verif Material M01 (diagnostic charge, contre-confirme par S1-bureau), S056-M05 (resultat en cours)"
   ],
-  "prochaine_action_exacte": "1) git fetch + verifier si S028 a une preuve poussee (evidence/DOKUMENTREGEL-STANDARD/*.json + kapitel-06.json PASS sur sim5/kap-06-planung) -- SI OUI : rejouer en PRIORITE S021 x5 (chap4-s021.mjs), S073 x5 (suite du Stepper depuis _diag-s073-kraftstoff.mjs), puis toutes les instances DEMANDES-MA debloquees d'un coup (S087/S088/S089-M0x/S091 LN, S066-M0x Fahrgemeinschaft, S103/S104/S108-M0x QM), puis chapitre 7. 2) Si charge toujours haute (requetes >5s, timeouts) : attendre un signal 'vague passee' avant de retenter Material S070/S071/S056-M05/X16-LANG -- NE PAS boucler. 3) Hors charge : terminer le balayage M02-M05, X16-LANG x5+refus, S141/S142 x5 chacun. 4) Relayer a S1-bureau : X14-ACCOUNT/bureau-salarie necessite sa participation (compte bureau)."
+  "prochaine_action_exacte": "1) NE PAS rejouer S056-M05 ni X16-LANG une 3e fois a l_aveugle -- attendre un signal explicite (COORDINATION.md) que la charge residuelle post-rollback (BLANC-S1-MA-chap-balayage-001) est retombee. 2) Verifier S028 a chaque fusion (sim5/kap-06-planung) -- toujours NOT_RUN au dernier controle. 3) En attendant, travail sans navigateur : preparer les scripts S070/S071 (mecanisme lu dans MaterialMaBereich.jsx : section UEBERGABE/uebergaben -> Alles annehmen/Teilweise/Ablehnen ; section NOCH BEI MIR -> MaMaterialSheet modus=zurueck, photo Pflicht, Zustand Pflicht, bouton Zur Pruefung senden) et S141/S142 (ancres de la cloche confirmees par lecture de code : schale-glocke / schale-glocke-knopf / schale-glocke-ruf / schale-glocke-panel, src/modules/notifications/components/NotificationBell.jsx). 4) Relayer a S1-bureau : X14-ACCOUNT/bureau-salarie necessite sa participation.",
+  "lot_8_residuel_post_rollback": {
+    "statut": "BLANC-S1-MA-chap-balayage-001 verse",
+    "constat": "X16-LANG M01 x2 (16h35:50 et 16h38:16, build_servi index-DDW1eYaE.js confirme bon monde post-rollback, plus de 15 min apres 16h20 donc hors fenetre cache ~4min) : nav onglet Plan timeout 45-46s les deux fois.",
+    "portee": "Charge/connectivite residuelle non couverte par les deux fenetres deja nommees par la coordination (CPU 15h40-16h20, cache post-rollback ~4min). Aucun ecart produit invente.",
+    "prochaine_action": "attendre un signal explicite de vague passee ou de diagnostic clos avant de rejouer S056-M05 et X16-LANG une 3e fois."
+  }
 }
