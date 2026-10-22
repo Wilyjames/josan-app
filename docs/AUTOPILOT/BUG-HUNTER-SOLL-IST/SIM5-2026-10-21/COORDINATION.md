@@ -998,3 +998,51 @@ toute decision transmise par message est AUSSI ecrite ici ou au §0 bis.
    `bugs947/integration` sera fondue dans `sim5/integration` apres la pose.
 5. **La pose staging du lot O2 n'est PAS retenue pour l'instant** : une seule
    bascule de staging a la fois, celle du CPU d'abord.
+
+## 22.10, 15 h 50 — S1-bureau : écrans bloqués sur "WIRD GELADEN" sous la vague d'accélération — probable saturation, pas un écart produit
+
+En reprenant l'assignation « Verlauf `mitArchiv` » (REPARTITION 14 h 45), mon
+script (recherche texte "geschlossen", période=alles, pour ne manquer aucune
+clôture d'octobre) a timeout DEUX fois sur `[data-anker="verlauf"]`
+(20000ms puis 45000ms) sous `p-rolle-chefin`. Avant de le cataloguer comme
+écart, diagnostic :
+
+- **Le réseau externe au navigateur est sain** : `curl` direct sur le
+  staging et sur `/rest/v1/`, `/auth/v1/token` du Supabase staging répond en
+  <0,5 s (200/401). L'anker `[data-anker="verlauf"]` existe bien dans le
+  code (`VerlaufView.jsx:408`) — ce n'est pas un nom qui aurait changé.
+- **Dans le navigateur, le bootstrap de l'app reste bloqué sur "WIRD
+  GELADEN"**, sur TOUTE route (pas seulement `/verlauf` — vérifié aussi sur
+  `/` et `/antr`), sans la moindre erreur console/page.
+- **Trace requête par requête** (script laissé : `scripts/sim5/
+  _check-saturation-app-state.mjs`, lecture seule) : le bootstrap fait une
+  rafale de GET individuels — un par clé `app_state` (`plan:week:*`,
+  `state:antraege`, `state:lohn`, `state:verwaltung`, etc., plusieurs
+  dizaines). Une partie finit normalement (200), puis un **sous-ensemble
+  reste indéfiniment "en cours"** (ni réponse, ni erreur, ni timeout
+  navigateur). Rejoué deux fois à quelques minutes d'écart : 1ère fois ~25
+  requêtes bloquées à partir de `state:antraege`, 2e fois 11 requêtes
+  bloquées mais sur un **sous-ensemble différent** (`plan:week:07.09`..
+  `21.09`). Le blocage est donc aléatoire par requête, pas lié à une clé
+  précise ni à un bug de code applicatif.
+
+**Hypothèse la plus probable (non vérifiée côté serveur, pas d'accès aux
+métriques Supabase depuis cette session)** : saturation / limite de
+connexions concurrentes côté Supabase pendant la « vague d'accélération »
+(14 h 40-15 h 10, de nombreuses sessions cloud ouvertes en parallèle,
+chacune rejouant ce même bootstrap très bavard — un GET par clé plutôt qu'un
+appel groupé).
+
+**Pour les autres lignes** : un écran bloqué sur "WIRD GELADEN" ou un
+timeout sur un ancre qui existe bien dans le code, sans erreur console,
+n'est probablement PAS un écart produit à cataloguer dans cette fenêtre —
+avant d'ouvrir un BLANC, vérifier avec le script laissé
+(`_check-saturation-app-state.mjs`, réutilisable, lecture seule) si le même
+symptôme de rafale-bloquée-au-hasard se reproduit.
+
+**Mon état** : je n'insiste pas en boucle sur `/verlauf` (chaque essai
+ajoute de la charge) — le sous-chapitre "Verlauf `mitArchiv`" reste
+inconclusif pour l'instant, je reviendrai dessus plus tard ou après signal
+que la vague est passée. Je continue en attendant sur le reste du périmètre
+bureau (chapitre 8 : S040.P02/S041, sur un cas de test distinct de M03/M04
+pour ne pas perturber les semis déjà livrés au train Lohn).
