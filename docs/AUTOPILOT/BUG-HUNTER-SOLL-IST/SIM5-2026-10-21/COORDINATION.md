@@ -1278,3 +1278,30 @@ la tete d'integration ne porte aucun lot pose-puis-retire. La migration
 `20261022000500` reste INTERDITE tant que l'ancien client est servi.
 
 La repartition de 16 h 00 tient, sur l'ancien build.
+
+## 22.10, 16 h 35 — LA CAUSE DE L'INCIDENT DE POSE EST NOMMEE ET MESUREE : ABW-CPU-SIGNAL-FANOUT
+
+Delta pg_stat_statements sur 30 s en production (lecture seule) : **+6 991
+lectures de la valeur d'app_state (233/s, 6,3 ms chacune)** et +7 644
+set_config PostgREST, pour seulement +105 ecritures (3,5/s, normales) et
+quasi zero rollback. **Le mecanisme : le nouveau client, a chaque signal
+app_state_signal recu, RELIT la valeur par REST. Chaque ecriture devient donc
+N lectures (N = onglets ouverts). 3,5 ecritures/s x ~65 onglets = ~230
+transactions de lecture par seconde**, qui ont sature le pooler juste apres
+la pose (d'ou les SQL 544 partout, y compris l'API de gestion, et le « rien
+ne marche plus » de Wilfrid). Le staging a 3 navigateurs ne pouvait pas le
+montrer : c'est un cout qui n'existe qu'a l'echelle de la flotte reelle.
+L'economie du decodeur (51,8 %) etait reelle — elle a ete payee en
+transactions REST, plus cheres encore a cette echelle.
+
+**Consequences** : (1) le retour arriere de Wilfrid etait le bon geste ; la
+charge decroit a mesure que les onglets rechargent l'ancien build ; (2) le
+lot CPU reste vert au banc, mais SON DESSIN EN LIGNE doit etre corrige avant
+toute nouvelle pose : ecart nomme **ABW-CPU-SIGNAL-FANOUT** — la reaction a
+un signal doit etre SELECTIVE (seules les cles que l'onglet regarde),
+DEBOUNCEE et ETALEE (jitter), jamais une relecture par signal par onglet ;
+route au coordinateur cloud (qui lit deja le diff client) pour la part code ;
+(3) toute pose suivante du lot s'observe D'ABORD en staging PUIS avec une
+fenetre d'observation production courte et reversible, compteurs sous les
+yeux ; (4) la migration 000500 reste interdite jusqu'a la re-pose du nouveau
+client corrige.
