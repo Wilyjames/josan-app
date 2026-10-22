@@ -311,3 +311,34 @@ correcteurs. Elle a aussi **retiré sa propre recommandation** d'une table
 avec la colonne `value` (Seq Scan) et 1,25 ms sans (Index Only Scan sur la clé
 primaire) — le coût est le détoastage, pas le chemin. **Aucun correcteur ne
 propose d'index sur `app_state`** : la mesure l'a déjà jugé inutile.
+
+**22.10, 05 h 45 — Wilfrid donne le feu vert au déploiement CPU de
+production.** Son mot : « Oui : les fenêtres CPU déploient leur correctif en
+production (client qui écoute app_state_signal + 2dd8978f8 + e12cd3768), en
+prévenant la coordination SIM5 avant et après, puis la 3e migration (sortie
+d'app_state de la publication) seulement une fois le nouveau client en
+ligne. » Transmis aux deux fenêtres avec la répartition de la coordination :
+« CPU prod » pose seule (elle enchaîne la 3e migration) ; contenu exact
+b3f6f5af6 + 2dd8978f8 + e12cd3768 (+ la note 7879a7eff), poussé d'abord,
+depuis un worktree détaché propre ; le travail non commité de « Problème
+CPU » ne part pas ; suite complète verte et build propre avant un seul
+deploy:beide ; la production passe avant la simulation pour la mémoire.
+**Conséquence pour la campagne** : le staging va basculer. Chaque chapitre
+porte son `build_servi`, et un chapitre qui enjambe la bascule se rejoue —
+c'est prévu, personne ne l'attend.
+
+**22.10, 05 h 55 — le déploiement CPU est ARRÊTÉ avant la pose, et c'est la
+bonne nouvelle.** « CPU prod » a lu le schéma de PRODUCTION avant de poser :
+la table `app_state_signal` n'y existe pas, `notifications` y porte encore deux
+policies, `app_state` y est encore publiée — les deux premières migrations
+n'ont été posées qu'au staging. Le plan transmis (le mien) supposait la base
+prête : déployer le client qui s'abonne à `app_state_signal` sur une base où
+la table manque aurait tué le temps réel de la production SANS ERREUR
+VISIBLE. L'ordre corrigé, en sept étapes, est remonté à Wilfrid : pousser ;
+`20261021234500` en production (crée le signal, laisse `app_state` publiée :
+le client en ligne ne voit rien) ; `20261021235000` en production
+(notifications) ; worktree propre, suite verte, build ; `deploy:beide` ;
+octets vérifiés sur les deux mondes ; puis seulement `20261022000500`. Rien
+ne bouge avant son mot. **Leçon : un ordre de déploiement relayé se relit
+contre l'état de la base cible, pas contre l'état du monde où le correctif a
+été essayé.**
