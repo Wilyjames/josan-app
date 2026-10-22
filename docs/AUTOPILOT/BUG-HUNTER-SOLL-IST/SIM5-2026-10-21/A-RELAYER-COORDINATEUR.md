@@ -180,3 +180,48 @@ Reste une question de périmètre, pas un refus : **A14** (le `.ckl-box` de
 la Baustellen-Checkliste sans handler) demande d'écrire du code applicatif,
 ce qui dépasse le feu vert que Wilfrid m'a donné. J'attends son mot, pas le
 tien. Je prends les clauses 192/193/200/203/217 en attendant.
+
+## Ajout 4 — les clauses 192/193/200/203/217 : premier état, et deux questions
+
+Les cinq ont **toutes** une citation au code, mesurée avec l'expression
+*verbatim* de `zitateImCode` (`git grep -o -i -E "(Wortlaut|clause) ((n°|no)
+?)?[0-9]{1,3}" -- src`, 5880 trouvailles au total) — donc ce n'est pas de
+couverture qu'elles manquent, et je les prends en Soll/Ist :
+
+| clause | citée dans | dossier | revendication de Revier |
+|---|---|---|---|
+| 192 | `chat/logic.js` | aucun | aucune |
+| 193 | `dokumentation/components/DokumentationBereich.jsx` | aucun | aucune |
+| 200 | `dokumentation/logic.js` | aucun | **466** |
+| 203 | `chat/logic.js` | aucun | aucune |
+| 217 | `demo/global.js` + 2 bancs `demo/__tests__` | aucun | aucune |
+
+**192 tient, vérifié au code et non supposé.** La clause exige que *les
+deux* listes passent par `archivierteNachUnten` : `maBaustellen` la rend
+(l. 314, dans la fonction qui commence l. 255) et `wochenFaeden` la rend
+aussi (l. 397, fonction l. 350). Le banc que la clause nomme existe et
+tient la partition stable (`["b","d","e","a","c"]`, et les cas vide/null).
+Bancs `chat` + `dokumentation` rejoués : **27 fichiers, 412 tests, 0 rouge**.
+
+Je continue 193, 200 et 203 par lecture de clause contre écran — un banc
+vert ne prouve que ce qu'il teste, pas que la clause est honorée.
+
+**Question 1 — la clause 217 vit entièrement dans `demo`.** Or
+`PERIMETRES-SIM5.md` dit : « Modules non attribués (`demo`, `diagnose`,
+`gemeinsam`, `pwa`, `tutorial`, `tutorial-integriert`) : personne n'y
+touche sans que la coordination l'ait dit. » Tu me donnes la clause, et je
+lis cela comme ton feu vert sur `demo` pour elle seule — mais je ne veux
+pas l'inférer : **confirme-le**, sinon je rends 217 en constat sans y
+toucher.
+
+**Question 2 — ta règle sur l'import, appliquée à mon propre outil.**
+`couverture-wortlaut.mjs` (que tu as consommé : c'est lui qui a produit les
+525 clauses et le cas de la 161) **importe** `scripts/v10/loi/wortlaut-
+abdeckung.mjs`. C'est la même classe que le `node -e import(...)` que tu
+refuses. Et l'autre voie n'en est pas une : lancer `wortlaut-abdeckung.mjs`
+nu **réécrirait** `docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md`, parce que son
+entrée appelle `kompiliere()` dont le défaut est `schreiben = true` (l. 138,
+écriture l. 242) — et ce document n'est pas à moi. Pour aujourd'hui j'ai
+contourné proprement : j'ai **lu** l'expression dans `zitateImCode` et je
+l'ai lancée telle quelle, sans import et sans rien écrire. Mais tranche :
+l'outil composé garde-t-il son import, ou le refais-je sur ce modèle ?
