@@ -529,3 +529,126 @@ des doublures, jamais deux navigateurs. Ces cinq trous sont le cahier de
 l'essai à deux navigateurs exigé par Wilfrid avant la pose suivante. Suite
 complète relancée sur `cb164e08d` seul ; le port 4173 et la machine restent à
 « CPU prod » jusqu'à « suite finie ».
+
+**11 h 05 — pause des bancs SIM5 pour la suite de production.** Mémoire libre
+tombée à 26 Mo (146 vus par « CPU prod », dont la suite était faussée : un
+dépassement à 26 s, trois rouges sur le port 4173). La coordination a tenu sa
+promesse : arrêt de l'intégrateur, d'O1/O4 et d'O6 (lignes qui lancent des
+bancs ; elles commitaient après chaque geste), aucun vitest SIM5 restant,
+mémoire remontée à 1 057 Mo, port 4173 libre. Continuent : S1-planung (le
+script qui crée B/C, chemin critique) et les quatre agents en lecture.
+**À relancer au signal « suite finie »** : l'intégrateur (reprise de sa
+branche), O1 (X04, le mois clos), O4 (le refus qui se tait), O6
+(ABW-FUHRPARK-02) — chacun reprend depuis son arbre et ce qu'il a poussé.
+
+**22.10, 11 h 15 — comptes PRÊTÉS à l'essai à deux navigateurs de « Problème
+CPU »** (lot `cpu/nichts-wartet-auf-ok`, local sur staging.localhost:5173, sans
+déploiement ; Wilfrid connecte les navigateurs) : **`p-rolle-unterkunft` (A),
+`p-rolle-qm` (B), `p-rolle-material` (C)**, une session chacun, jusqu'à son
+message « essai fini ». Les trains Unterkunft, QM et Material NE S'OUVRENT PAS
+avant. Objet : une Aufgabe neuve « SIM5 essai deux navigateurs — à supprimer »
+(domaine koordination), supprimée après l'essai. `bugs947/integration` locale
+ramenée à `cb164e08d` : le lot vit sur sa branche à part.
+
+**11 h 40 — essai à deux navigateurs fini ; comptes rendus ; une alerte.** Les
+trois comptes réservés n'ont pas servi (Wilfrid s'est connecté avec son propre
+compte dans deux origines locales) : `unterkunft`, `qm`, `material` sont rendus
+aux trains. Verdict du lot « rien n'attend plus un OK » : (a) deux champs
+différents fusionnés sans clic ✅ ; (b) même champ et (c) refus de droit NON
+JOUÉS ; trois défauts du lot trouvés par l'essai (renvoi bloqué derrière
+l'écriture du Verlauf ; les clés à lignes ajoutées fusionnées sans base, une
+liste entière mise de côté ; la ligne de Verlauf de la fusion absente). **Lot
+non prêt.** Objet d'essai supprimé et relu absent. **Alerte relayée à « CPU
+prod »** : des « statement timeout » sur `plan_woche_schreiben` au staging ;
+son déclencheur `trg_90_app_state_signal` (staging depuis 21:44 UTC,
+production depuis 04:00 UTC) est le premier suspect à écarter avant sa pose.
+
+**11 h 55 — l'alerte « statement timeout » est levée : le déclencheur CPU est
+hors de cause, mesuré.** Les timeouts du staging existent depuis le 21.10 à
+08:29 UTC, avant la pose de 21:44 ; leurs contextes nomment l'abonnement
+Realtime, la policy d'ÉCRITURE d'`app_state` (`app_state_schreibbar`, qui
+dépasse son budget « during startup ») et `notifications`, jamais
+`app_state_signal_setzen` ; aucune écriture de `plan_woche_schreiben` au
+journal (le blocage de l'essai est probablement resté côté client, `sSeriell`).
+Production : zéro timeout depuis 03:00 UTC. **Pour la campagne** : une
+écriture SIM5 qui ne passe pas au staging doit d'abord être départagée d'un
+timeout de la policy d'écriture avant d'être écrite comme défaut de l'app. Reste
+ouvert (fenêtre CPU) : +10,1 M d'annulations en production depuis hier 20:47
+UTC, origine non établie. Trouvaille : les journaux de la passerelle sont dans
+`logs` (pas `edge_logs`) — ils nomment les appelants.
+
+
+## 22.10, 12 h 10 — le renfort a rendu : la contre-épreuve casse une décision, la famille FUHRPARK-01 est corrigée dans quatre lignes
+
+- **S2** : TIENT — ABW-FUHRPARK-02, ABW-X04 (octobre était bien clos), et les
+  correctifs O1 (be95d865f), O2 (4b8399086, chiffres des deux saisons vérifiés
+  au test), O4 (d25887cbe), O5 (df2aafa74), O6 (536eb7bf8), O8 (d8694cd75).
+  **NE TIENT PAS : la cause « garde » de S010** — corrigé au §0 bis (12 h 10).
+- **Famille d'ABW-FUHRPARK-01** (une écriture réussie que la liste ouverte ne
+  montre pas) :
+  - O3 : `antraege/hooks.js` CORRIGÉ (880977fae, 15 gestes) ; `bestaetigung`
+    et `einsatzsteuerung` → la moitié écran vit dans App.jsx, ROUTÉS à O1 ;
+    `abschluss`, `abwesenheit`, `phasec` NOMMÉS non prouvables (le dépôt n'a
+    aucun outil de rendu interactif, un gestionnaire local ne se fait pas
+    rougir) ; `durchfuehrung`, `zeitbefund` NOMMÉS (la cause est dans une
+    porte) ; `kontrolle.js` PAS UN ÉCART (la liste se relit autrement).
+  - O5 : `notation`, `statistik`, `projekte` (un projet créé s'ouvrait sur un
+    dossier introuvable), `ln` (Sakra LN et dossiers) CORRIGÉS (eeba4ba8a),
+    2 317 verts voisins, Gate Sweep identique.
+  - O7 : `koordination` (25 portes), `todo`, `anschlaege`, `smart`,
+    `notifications` CORRIGÉS (212283090) ; `chat` PAS UN ÉCART (la porte
+    invalide elle-même) ; `verlauf`, `assistent`, `ketten`, `erfahrung` sans
+    candidat.
+  Aucun écran relu : la relecture appartient aux lignes de mesure après
+  intégration.
+- **« Problème CPU »** : son lot corrigé (30ddb199d), prêt pour un second
+  créneau à deux navigateurs (même champ, refus de droit). Elle confirme le
+  défaut `sSeriell` (clé tenue derrière une promesse jamais tenue), non couvert
+  par son lot.
+
+**12 h 25 — second essai à deux navigateurs en cours** (Wilfrid : « Oui, je
+me connecte maintenant pour le second essai, avec mon compte master dans les
+deux origines comme ce matin ») ; C = `p-rolle-kraftstoff`. Objet de (c) :
+`state:lehren` (domaine « erfahrung » : master, chefin, teamleiter), une entrée
+marquée `sim5-essai-c-2210` ajoutée hors ligne par C, que le serveur doit
+refuser — pas « ziele », qui vit dans `state:koordination` et que tous les
+profils écrivent (le serveur juge les droits PAR CLÉ).
+
+**La recette du blocage `sSeriell` vue ce matin, pour O2 et pour S1-bureau**
+(« Problème CPU », staging, master sur deux origines) : clé
+`state:koordination` ; client B sur l'écran Lage, jamais rechargé depuis sa
+connexion. 09:23:12 UTC, B en ligne, `todoSpeichern(...)` : la promesse ne se
+tient pas en 30 s, et pourtant le serveur reçoit l'écriture (v174, 09:23:27) —
+lent mais passé. 09:29:54 UTC, même geste : la promesse ne se tient pas en 25 s,
+la file d'ausstand de B est VIDE, aucune bande, et le serveur reste à v175 —
+l'écriture n'est JAMAIS partie ; un rechargement de B à 09:31:40 la libère,
+la valeur est perdue. Contexte : 80 « statement timeout » au staging entre 09:02
+et 09:36, et sur A les écritures du Verlauf (`sSeriell(EVENTLOG_KEY)` dans
+`logEreignis`) bloquées. **Deux causes possibles, non départagées** : la clé
+tenue par `sSeriell(KOORD_KEY)` derrière une promesse jamais tenue, OU une
+attente sur l'écriture du journal à l'intérieur de la chaîne d'écriture. Le
+test à écrire : un geste dont la promesse ne se tient jamais, tenu dans
+`sSeriell` sur une clé, ne doit pas retenir pour toujours le geste suivant sur
+la même clé — ET une écriture ne doit pas attendre le journal pour partir. Une
+écriture qui ne part jamais SANS rien dans `ausstand` est une perte de saisie
+(doctrine B violée).
+
+
+## 22.10, 12 h 40 — la passe de mesure de 10 h 15 a rendu
+
+- **S1-planung** : A/B/C reposés sur la KW45 ; A complet ; B et C avec des champs
+  perdus en silence (→ ABW-PLAN-CHAMPS-PERDUS-01, §0 bis 12 h 40) ; le retrait
+  des jours KW48 confirmé mais non persisté ; catalogue 150 SA réglé à 2 €
+  (ancienne valeur 1,20 € notée), 100 SI bloqué par un conflit d'écriture
+  (PT409) avec le train Lohn ; S028 (équipes) pas commencé. einsatzleiter : des
+  dizaines de connexions, zéro échec — le constat kein_netz ne se reproduit plus.
+- **S1-bureau** : X04 et S010/S013 reconfirmés sur le build servi ; chapitre 8
+  non joué (A/B/C pas encore sur KW45 au moment de sa mesure) ; la ligne LO
+  d'octobre reste à rendre.
+- **S1-ma** : S021 et S073 BLOCKED_ENV (0 Einsatz : S028 manque) ; S054 joué
+  pour les cinq — M01 ne voit pas son véhicule malgré une Übernahme signée,
+  M03 pas son protocole papier (questions relayées au train Fuhrpark).
+- **LN** : S025 mesuré au libellé ; 17-19 BLOCKED_ENV (S028).
+- **Fuhrpark** : ABW-FUHRPARK-02 prouvé ; le reste attend S028.
+**Le verrou de la campagne est maintenant S028** (les équipes), puis la
+correction des champs perdus.
