@@ -592,10 +592,10 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
               }).catch((err) => console.warn("[praesenz] Verlauf", err));
             }
           };
-          // S04 (05.09.2026) — la DIFFÉRENCE, en clair, à côté des heures.
-          // Elle ne s'affiche que lorsque les quatre heures existent : « ±0:00 »
-          // sur une Schicht dont personne n'a saisi l'Ist serait un mensonge.
-          const abw = p.real ? istAbweichung({ plan: p.geplant, ist: p.real }) : null;
+          // S04 — la DIFFÉRENCE en clair, affichée seulement quand les quatre
+          // heures existent ; le jour va avec (SOLL-X18-DST, changement d'heure).
+          const abw = p.real ? istAbweichung({ plan: p.geplant, ist: p.real,
+            datum: gruppenDatum(g) }) : null;
           // S05 — le motif enregistré avec la présence. `state:anwesen` porte
           // encore d'anciennes entrées en CHAÎNE nue (App.jsx l.12110) : on ne
           // lit un champ que sur un objet.
