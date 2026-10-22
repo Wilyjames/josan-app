@@ -406,7 +406,7 @@ import { useAbweichungenWelt } from "../modules/audit/hooks.js";
 import MaNkErklaerungen from "../modules/audit/components/MaNkErklaerungen.jsx";
 import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif, mitteilungNotif } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
-import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, wKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz } from "../modules/bestaetigung/index.js";
+import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, wKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz, zaehlungVon, unbestaetigteVon } from "../modules/bestaetigung/index.js";
 // 03.09.2026 (14 h) — le §3.4 relu du SNAPSHOT, pour la garde de `tauschAnwenden`.
 // `index.js` n'en réexporte pas encore la variante « ausSnap » (renvoi « offen ») :
 // on lit la logique à sa source, sans en écrire une seconde.
@@ -20942,8 +20942,8 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
       // RÉELLEMENT dû ; les jours écartés sont nommés par la barre du bas.
       return <GanzeWocheLeiste anzahl={best.faellige.length} neue={ns.neue} gedecktAm={ns.am}
         busy={bstBusy||nurLesen} onAlle={wocheOk}/>;})()}
-    {week&&<MaBestZaehler eins={eins} best={best} nurUnbestaetigte={nurUnbest} setNurUnbestaetigte={setNurUnbest}/>}<div className="mdays">
-      {week?DAYS.map((day,d)=>{const list=maSichtbareKarten(eins,best,nurUnbest).filter(e=>e.tag===d);
+    {week&&<MaBestZaehler week={week} name={name} best={best} nurUnbestaetigte={nurUnbest} setNurUnbestaetigte={setNurUnbest}/>}<div className="mdays">
+      {week?DAYS.map((day,d)=>{const list=maSichtbareKarten(eins,best,nurUnbest,week,name).filter(e=>e.tag===d);
         const dd=dayDate(week.monday,d);const isToday=dd&&dd.toDateString()===now.toDateString();
         const a=isAbsent(abs,name,dd);
         if(!list.length&&!a)return null;
@@ -22546,16 +22546,19 @@ function planHinweiseMelden(hinweise,tag,toast){
 //  lisait « (3) » sans savoir s'il en avait confirmé quatre ou zéro, et pour
 //  retrouver ces trois cartes il faisait défiler la semaine entière.
 //
-//  LA LISTE N'EST PAS RECOPIÉE. Le module bestaetigung tient deux autorités,
-//  et ces trois fonctions ne font que les LIRE :
-//    · `best.statusMap.has(e.id)` — « cette Schicht doit-elle une
-//      confirmation ? ». `wochenStatus` (bestaetigung/logic.js:228) en écarte
-//      les Einsätze non zählenden (storniert / Ausfall payé) : rien à
-//      confirmer, donc rien à compter. Réécrire ici le `wirk.zaehlt ||
-//      unbestaetigt` de `zaehlende` (logic.js:253) serait le deuxième calcul
-//      de la même règle — la faute que ce journal traque depuis le n°97 — et
-//      il divergerait au premier motif ajouté.
-//    · `best.statusVon(e).st` — l'état, dans le vocabulaire du module.
+//  LE COMPTE NE SE FAIT PLUS ICI — 22.10.2026, et la coordination a eu
+//  raison de le dire : une fonction locale à `App.jsx` n'est importable par
+//  personne, et le même nombre était demandé par trois écrans. Le juge vit
+//  donc dans `bestaetigung/logic.js`, à côté de `zaehlende` :
+//    · `zaehlungVon(week,name,statusMap)` rend `{n,m}` — n confirmées sur m
+//      DUES, le dû et non l'affiché (`zaehlende` écarte les Einsätze non
+//      zählenden : la carte grisée d'une Schicht annulée reste à l'écran et
+//      n'entre pas au compte) ;
+//    · `unbestaetigteVon(...)` rend ce qui est dû et pas bestätigt.
+//  Ce qui reste ici n'est que le PASSAGE à la liste de cartes de cet écran,
+//  par identifiant : `eins` est `weekEinsaetze(week)` filtré sur le nom
+//  (l. 20689/20697), donc les mêmes `id`. Aucune règle n'est réécrite — ni
+//  celle de `zaehlende`, ni celle des états.
 //
 //  « UNBESTÄTIGT », PAS « OFFEN ». Le module tient CINQ états (logic.js:248).
 //  Deux états — « bestätigt / pas encore » — auraient rangé un REFUS MOTIVÉ
@@ -22564,28 +22567,22 @@ function planHinweiseMelden(hinweise,tag,toast){
 //  qu'il montre : ce qui n'est pas bestätigt, refus compris — sa carte le dit
 //  en ✕ et la barre du bas le nomme.
 // ============================================================
-function maBestZaehlung(eins,best){
-  if(!best||!best.statusMap)return{n:0,m:0};
-  const faellig=(Array.isArray(eins)?eins:[]).filter(e=>e&&best.statusMap.has(e.id));
-  return{m:faellig.length,
-    n:faellig.filter(e=>((best.statusVon(e))||{}).st==="bestaetigt").length};
-}
-function maUnbestaetigteKarten(eins,best){
+function maUnbestaetigteKarten(eins,best,week,name){
   if(!best||!best.statusMap)return[];
-  return (Array.isArray(eins)?eins:[]).filter(e=>e&&best.statusMap.has(e.id)
-    &&((best.statusVon(e))||{}).st!=="bestaetigt");
+  const dus=new Set(unbestaetigteVon(week,name,best.statusMap).map(e=>e.id));
+  return (Array.isArray(eins)?eins:[]).filter(e=>e&&dus.has(e.id));
 }
 /** Le filtre ne doit jamais refermer la semaine sur elle-même : la dernière
  *  confirmation vide la liste filtrée, et le bouton qui rouvrirait tout
  *  disparaît avec elle (il ne s'affiche qu'à n<m). Sans ce repli, le
  *  Mitarbeiter se retrouvait devant un plan vide, sans rien pour en sortir. */
-function maSichtbareKarten(eins,best,nurUnbestaetigte){
+function maSichtbareKarten(eins,best,nurUnbestaetigte,week,name){
   if(!nurUnbestaetigte)return eins;
-  const offen=maUnbestaetigteKarten(eins,best);
+  const offen=maUnbestaetigteKarten(eins,best,week,name);
   return offen.length?offen:eins;
 }
-function MaBestZaehler({eins,best,nurUnbestaetigte,setNurUnbestaetigte}){
-  const{n,m}=maBestZaehlung(eins,best);
+function MaBestZaehler({week,name,best,nurUnbestaetigte,setNurUnbestaetigte}){
+  const{n,m}=(best&&best.statusMap)?zaehlungVon(week,name,best.statusMap):{n:0,m:0};
   if(!m)return null;
   return(<div className="bst-zaehler no-print">
     <span className="bz-wert"><b>{n}/{m}</b> {tt("Schichten bestätigt")}</span>

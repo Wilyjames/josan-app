@@ -8,15 +8,47 @@
 //  ces deux fonctions se jouent au banc sans monter quoi que ce soit.
 // ============================================================
 import { gleicherName, namensSchluessel } from "../../lib/format.js";
+// 22.10.2026 · A16 — LE JUGE DE L'ETAT, ET LUI SEUL. Cette lecture prenait
+// l'etat BRUT du magasin (`e.st`), donc SANS la verification de version : une
+// Schicht confirmee PUIS DEPLACEE se lisait encore « bestätigt » dans le
+// dossier de l'homme — dans le document meme qu'on vient consulter six mois
+// plus tard quand la Schicht est contestee, et que l'en-tete de ce fichier
+// revendique. `wochenStatus` / `statusFuer` (bestaetigung/logic.js) rendent
+// `geaendert` pour ce cas : on les LIT au lieu de refaire leur calcul.
+import { wochenStatus, sKey } from "../bestaetigung/logic.js";
+import { weekEinsaetze } from "../../lib/woche.js";
+
+/** L'etat JUGE de chaque Schicht d'une semaine, par la cle de Schicht que
+ *  porte la ligne du dossier (`sKey`). Une Schicht sortie du plan depuis la
+ *  reponse n'y figure pas : elle sera dite NON VERIFIEE, jamais supposee. */
+function karteDerWoche(week, conf2) {
+  const statusMap = wochenStatus(week, {}, conf2);
+  const nach = new Map();
+  for (const e of weekEinsaetze(week)) {
+    const st = statusMap.get(e.id);
+    if (st && st.st) nach.set(sKey(e), st.st);
+  }
+  return nach;
+}
 
 /** Les entrées de `state:conf2` qui concernent CE Mitarbeiter, à plat : une
  *  ligne par vacation répondue. La clé porte le jour et le nom
  *  (`${tag}_${namensSchluessel(name)}`, bestaetigung/logic.js `wKey`) — on ne
  *  devine pas le nom, on le compare par la clé de nom de la maison (n°321 :
  *  deux orthographes d'un même homme sont le même homme). */
-export function bestaetigungenVon(conf2, name) {
+export function bestaetigungenVon(conf2, name, { weeks = null } = {}) {
   const schluessel = namensSchluessel(name || "");
   if (!schluessel) return [];
+  // Une carte par semaine, calculee a la demande : un dossier porte des mois
+  // de vacations, et la plupart des semaines n'y sont pour rien.
+  const karten = new Map();
+  const karte = (tag) => {
+    if (karten.has(tag)) return karten.get(tag);
+    const w = Array.isArray(weeks) ? weeks.find((x) => x && x.tag === tag) : null;
+    const k = w ? karteDerWoche(w, conf2) : null;
+    karten.set(tag, k);
+    return k;
+  };
   const zeilen = [];
   for (const [k, eintrag] of Object.entries(conf2 || {})) {
     const trenner = String(k).indexOf("_");
@@ -25,7 +57,15 @@ export function bestaetigungenVon(conf2, name) {
     const tag = String(k).slice(0, trenner);
     for (const [schichtKey, e] of Object.entries((eintrag && eintrag.schichten) || {})) {
       if (!e || typeof e !== "object") continue;
-      zeilen.push({ tag, schichtKey, st: e.st || "offen", ts: e.ts || eintrag.ts || null,
+      // LE PLAN TRANCHE QUAND ON L'A ; SANS LUI, LA LIGNE LE DIT. `geprueft`
+      // vaut faux tant que la semaine n'est pas la (ou que la Schicht n'y est
+      // plus) : l'ecran montre alors la reponse TELLE QU'ELLE A ETE DONNEE et
+      // annonce qu'elle n'est pas verifiee, au lieu d'affirmer un etat.
+      const kw = karte(tag);
+      const geurteilt = kw ? kw.get(schichtKey) : null;
+      zeilen.push({ tag, schichtKey, st: geurteilt || e.st || "offen",
+        geprueft: !!geurteilt, rohStand: e.st || "offen",
+        ts: e.ts || eintrag.ts || null,
         quelle: e.quelle || "app", stellvertretend: !!e.stellvertretend,
         erfasstVon: e.erfasst_von || "", grund: e.grund || "",
         baustelle: (e.snap && (e.snap.b || e.snap.baustelle)) || "" });

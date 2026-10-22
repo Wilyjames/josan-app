@@ -3,7 +3,7 @@
  "titre": "la coque",
  "modele": "claude-opus-5",
  "branche": "sim5/korrektur-o1",
- "maj_le": "2026-10-22, nuit — A16 rendu (le compte n/m et son filtre dans le panneau MA), et le seul rouge du balayage QM remis sur son fait.",
+ "maj_le": "2026-10-22, nuit — A16 cote bureau rendu : un juge, un vocabulaire, cinq etats. Perimetre etendu par ecrit.",
  "etat": "LOT X04 RENDU, POUSSE EN CINQ GESTES. L'ecart X04 prouve a l'ecran (ABW-X04-LOHNMONAT-LO-SETZEN) est corrige A LA CAUSE, et pas seulement au bouton que la mesure a clique : la cloture CENTRALE du mois entre dans la coque par l'autorite DEJA unique de la maison (ersterGesperrterMonat, src/lib/bugs947/monatsgarde.js), avec le mot du Wochenplan et le bouton qui le dit avant le clic. Le recensement demande par la coordination (10 h 40, « pas ce seul bouton ») est fait sur tout App.jsx : neuf chemins de la meme famille, CINQ fermes (le plus prouve, le plus large, le plus grave, le mieux justifie, et les trois qui visent une AUTRE semaine), QUATRE restent nommes avec leur ligne et leur recette, QUATRE sont routes hors perimetre. src/lib n'est pas touche. Rien n'est deploye, rien n'est relu a l'ecran : les deux appartiennent a d'autres.",
  "base": {
   "fondu": [
@@ -148,7 +148,7 @@
   "lignes": "AuthGate.jsx, App.jsx, NavFaden.jsx et schale/gruppen.js gardent leur compte de lignes exact a chaque geste (numstat n pour n). gruppen.js est le premier de mes fichiers cite par le LAUF 4 par un numero de ligne INTERIEUR a une fonction (zeile 98, einheit gruppenSchreiben) : le compte de lignes ne suffisait pas, il a fallu que la l.98 porte encore l'ACTE cite.",
   "interdits": "aucun skip, aucun todo, aucune assertion affaiblie, aucun timeout hausse, aucun oracle ni registre regenere, aucune exemption du Gate Sweep, aucune migration, aucun compte staging, aucun navigateur, aucun deploiement"
  },
- "prochaine_action_exacte": "Attendre la fin des 240 voisins d'A16 (tache de fond) et reparer tout rouge dans un commit de suite. Puis, SEULEMENT apres la preuve d'ecran des creneaux 14/15, le lot SAP/Share (A4). D'ici la, le recensement X04 qui reste (App.jsx:12201, 12254, 5233, 17361). Ne pas ouvrir SAP/Share avant la preuve : l'ordre est explicite.",
+ "prochaine_action_exacte": "Attendre les 161 voisins d'A16-bureau et reparer tout rouge. Puis les deux gardes X04 (banc deja rouge : 7 echecs sur 10) — le Tausch de la Disposition AVANT sa premiere ecriture, et reSync qui doit lire le verrou abschluss[w.tag].abgerechnet que sa soeur propagateNr lit deja. Puis SAP/Share, et pas avant la preuve d'ecran des creneaux 14/15.",
  "session": "SESSION CLOUD (la premiere d'O1 en cloud, ouverte apres que Wilfrid a autorise le cloud le 22.10 vers 13 h 20). La session LOCALE d'O1 avait rendu le lot X12/X14 le matin ; ce qui suit est un lot NEUF, sur la meme branche, fondu sur origin/sim5/kampagne.",
  "lot_x04_cloud_22_10": {
   "abw": "ABW-X04-LOHNMONAT-LO-SETZEN",
@@ -693,5 +693,15 @@
  "deux_mesures_que_mes_essais_ont_regenerees": {
   "fait": "src/diagnose/seiten-abdeckung.json et docs/AUTOPILOT/REPRISE-2026-10-01/mesures/k3-datencenter-messung.json se reecrivent quand on JOUE leurs bancs.",
   "decision": "Remises a leur etat commite (git checkout). Ce sont des mesures d'autres lots, regenerables ; les emporter dans mon commit y melangerait une derive qui n'est pas la mienne."
+ },
+ "a16_bureau_22_10": {
+  "perimetre": "Etendu PAR ECRIT (coordination principale, par delegation de Wilfrid) a bestaetigung/logic.js, UnbestaetigtBoard.jsx, verwaltung/components/BestaetigungenTab.jsx, verwaltung/bestaetigungenAkte.js. Je l'ai demande et attendu plutot que de construire chez un autre lot.",
+  "le_juge": "Pose APRES la derniere ligne de logic.js (fichier cite par ligne) : bestaetigteVon, unbestaetigteVon, zaehlungVon -> {n,m}, standProPerson -> un enregistrement par homme, STAND_WORT -> les mots des cinq etats la ou vivent deja leurs couleurs. standProPerson part de zaehlende(week) : la regle n'est pas reecrite une quatrieme fois, et elle SORT du board.",
+  "le_defaut_que_j_ai_trouve_en_lisant": "UnbestaetigtBoard.stand reecrivait « e.wirk.zaehlt || e.unbestaetigt » dans un for a lui — la TROISIEME ecriture de la regle. Personne ne me l'avait signale ; je l'ai vu en ecrivant le banc.",
+  "la_schicht_deplacee": "bestaetigungenVon(conf2,name,{weeks}) juge par wochenStatus/statusFuer, carte par semaine calculee a la demande. SANS le plan, la ligne DIT qu'elle n'est pas verifiee (geprueft:false, pastille « Version nicht geprüft », un mot en tete) — on ne pretend jamais ce qu'on n'a pas mesure. rohStand reste sur la ligne.",
+  "ce_qui_manque_et_n_est_pas_a_moi": "ABW-A16-AKTE-PLAN : une ligne, weeks={weeks} a VerwaltungBereich.jsx:3108 (hors extension). Le parent recoit deja les semaines d'App.jsx:6093.",
+  "mon_propre_banc_remesure": "Mon banc A16 du matin tenait l'ARITHMETIQUE, qui a change de maison : il garde ce qui est a l'ecran (13/13). Et une de ses clauses etait FAUSSE SUR LA MAISON — « la coque n'importe jamais logic.js » — alors qu'App.jsx:413 importe selbstAntwortErlaubtAusSnap depuis toujours. Remise sur son fait avec la citation.",
+  "mesures": "banc A16-bureau rouge 14/18 -> vert 18/18 · banc A16 ecran 13/13 · agenten-bauB-personalakte-bestaetigungen 9/9 · logic.test 25/25 · agenten-r09-bilanz-zaehlt-doppelt 9/9 · i18n.coverage 10/10 · i18n.doublons 5/5 · Gate Sweep 4206/0/3197/68 inchange · i18n 13209 -> 13212 (3 cles x 5 langues) · 161 voisins cibles en cours de jeu.",
+  "lauf4": "git diff -U0 : App.jsx:409 (1:1), 20945-20946 (2:2), et tout le reste A PARTIR DE 22549 — dans le bloc que j'avais moi-meme ajoute apres l'ancienne derniere ligne. Aucune citation App.jsx:<n> ne glisse."
  }
 }

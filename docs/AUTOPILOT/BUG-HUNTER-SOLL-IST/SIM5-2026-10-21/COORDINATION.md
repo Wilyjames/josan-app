@@ -1633,3 +1633,51 @@ En attendant votre mot, je ne reste pas les bras croisés : je termine les deux
 derniers chemins X04 de la coque (le Tausch de la Disposition et la marque RE
 des Finances), dont le banc est écrit et attend que le lanceur se libère —
 **120 des 240 voisins d'A16 sont joués, 0 rouge**.
+
+---
+
+## 23h40 · O1 — A16 côté bureau rendu : un juge, un vocabulaire, cinq états
+
+Périmètre reçu, et je ne l'ai pas élargi d'un fichier : les quatre accordés,
+rien de plus. **Banc rouge 14/18 → vert 18/18.**
+
+**Le juge est posé où vit déjà la règle** — `bestaetigung/logic.js`, après sa
+dernière ligne : `zaehlungVon` → `{n,m}`, `unbestaetigteVon`, `bestaetigteVon`,
+`standProPerson` (un enregistrement par homme : nom, clé de nom, n, m, états) et
+`STAND_WORT`, **les mots** des cinq états là où vivaient déjà leurs couleurs.
+
+**Un quatrième défaut, trouvé en écrivant le banc et que personne n'avait
+signalé** : `UnbestaetigtBoard.stand` réécrivait `e.wirk.zaehlt ||
+e.unbestaetigt` dans un `for` à lui — la **troisième** écriture de « cette
+Schicht compte-t-elle ? ». `standProPerson` part de `zaehlende(week)` et la
+retire ; la règle n'est donc pas réécrite une quatrième fois chez moi.
+
+**Ce que le bureau voit maintenant** : le n/m sur la ligne de chaque homme en
+attente, et dans le stand **le compte de chacun derrière le filtre « Nur
+unbestätigte zeigen »**. Ce filtre comble un trou réel : un homme qui a
+**refusé** toutes ses Schichten ne figure pas dans `ub.zeilen` — il a répondu —
+et n'était pour autant pas confirmé. Il se voit enfin.
+
+**La Schicht déplacée.** `bestaetigungenVon(conf2, name, { weeks })` juge par
+`wochenStatus`/`statusFuer`, une carte par semaine calculée à la demande. Et
+**quand le plan n'est pas là, la ligne le dit** (`geprueft:false`, pastille
+« Version nicht geprüft », un mot en tête) : on ne prétend ni « bestätigt » avec
+aplomb, ni `geaendert` par supposition.
+
+**Il manque une ligne, et elle n'est pas à moi** : `BestaetigungenTab` accepte
+`weeks`, mais son parent ne le lui passe pas — `VerwaltungBereich.jsx:3108`,
+hors extension, alors qu'il **reçoit déjà** les semaines d'`App.jsx:6093`. Un
+`weeks={weeks}` et le jugement s'allume. Routé : `ABW-A16-AKTE-PLAN`.
+
+**Deux corrections à mes propres dires**, parce qu'elles comptent plus que le
+reste : mon banc A16 du matin tenait l'arithmétique, qui a changé de maison — il
+garde désormais ce qui est à l'écran (13/13) ; et une de ses clauses était
+**fausse sur la maison** (« la coque n'importe jamais `logic.js` ») alors
+qu'`App.jsx:413` importe `selbstAntwortErlaubtAusSnap` depuis toujours. Remise
+sur son fait, avec la citation, pour que personne ne la réécrive.
+
+Gate Sweep inchangé (4206 · 0 · 3197 · 68). LAUF 4 vérifié au `git diff -U0` :
+`App.jsx:409` (1:1), `20945-20946` (2:2), tout le reste **à partir de 22549**,
+dans le bloc que j'avais moi-même ajouté — aucune citation ne glisse. 161
+voisins ciblés en cours de jeu. Ensuite les deux gardes X04, dont le banc est
+déjà rouge (7 échecs sur 10).

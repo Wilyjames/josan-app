@@ -377,3 +377,70 @@ export function wochenBilanz(week, statusMap) {
   for (const stati of proName.values()) if (stati.every((s) => s === "bestaetigt")) gruen++;
   return { gruen, gesamt: proName.size, minuten };
 }
+
+// ============================================================
+//  A16 · 22.10.2026 — LE COMPTE DES CONFIRMATIONS, ET SES MOTS.
+//
+//  TROIS ÉCRANS DEMANDAIENT LE MÊME NOMBRE ET AUCUN NE POUVAIT LE LIRE ICI :
+//   · la carte du Mitarbeiter (App.jsx, `MaBestZaehler`) le calculait chez
+//     elle — une fonction locale à `App.jsx` n'est importable par personne ;
+//   · le board de la Dispo (`UnbestaetigtBoard`, `stand`) réécrivait la règle
+//     de `zaehlende` dans un `for` à lui : la TROISIÈME écriture de « cette
+//     Schicht compte-t-elle ? » ;
+//   · la Personalakte lisait le magasin brut, donc sans la version.
+//  Le compte vit donc où vit déjà `zaehlende` — un seul juge, et les écrans
+//  le LISENT (n°97 : un deuxième calcul de la même règle est la faute que ce
+//  journal traque, et il divergerait au premier motif ajouté).
+//
+//  `m` EST LE DÛ, PAS L'AFFICHÉ. `zaehlende` écarte les Einsätze non
+//  zählenden (storniert, Ausfall payé) : la carte grisée d'une Schicht
+//  annulée reste à l'écran et n'entre pas au compte — personne n'a jamais eu
+//  à la confirmer.
+//
+//  `wochenBilanz` au-dessus garde son compte : il répond à une AUTRE question
+//  (combien d'hommes sont tout verts, et les minutes confirmées).
+// ============================================================
+export const bestaetigteVon = (week, name, statusMap) =>
+  zaehlende(week, name).filter((e) => (statusMap.get(e.id) || {}).st === "bestaetigt");
+
+/** Ce qui n'est pas bestätigt et qui est DÛ — refus compris. « unbestätigt »
+ *  n'est pas « offen » : un refus motivé EST une réponse, mais il n'est pas
+ *  une confirmation. Les deux écrans qui pointent ce qui traîne lisent ceci,
+ *  et portent le mot exact de ce qu'ils montrent. */
+export const unbestaetigteVon = (week, name, statusMap) =>
+  zaehlende(week, name).filter((e) => (statusMap.get(e.id) || { st: "offen" }).st !== "bestaetigt");
+
+/** `{n,m}` pour UN homme : n confirmées sur m dues. */
+export function zaehlungVon(week, name, statusMap) {
+  return { n: bestaetigteVon(week, name, statusMap).length, m: zaehlende(week, name).length };
+}
+
+/** Le stand de TOUTE la semaine, un enregistrement par homme : son nom tel
+ *  qu'il s'écrit, sa clé de nom (n°321 et n°345 : deux orthographes d'un même
+ *  homme, casse comprise, sont un seul homme), son `{n,m}` et ses états.
+ *  Part de `zaehlende(week)` — sans nom, elle rend tout ce qui compte — donc
+ *  la règle n'est pas réécrite une fois de plus. */
+export function standProPerson(week, statusMap) {
+  const pro = new Map();
+  for (const e of zaehlende(week)) {
+    if (!e.name) continue;
+    const k = namensSchluessel(e.name);
+    if (!pro.has(k)) pro.set(k, { name: e.name, schluessel: k, stati: [], n: 0, m: 0 });
+    const p = pro.get(k);
+    const st = ((statusMap && statusMap.get(e.id)) || { st: "offen" }).st;
+    p.stati.push(st); p.m += 1; if (st === "bestaetigt") p.n += 1;
+  }
+  return [...pro.values()];
+}
+
+/** LES MOTS des cinq états, là où vivent déjà leurs couleurs (`FARBE`).
+ *  La Personalakte en tenait quatre à elle (`geaendert` manquait, et `offen`
+ *  y était GRIS là où la maison le peint rouge) : un seul vocabulaire pour un
+ *  seul fait. Chaque mot passe par `tt()` chez l'écran — ici, aucune i18n. */
+export const STAND_WORT = {
+  bestaetigt: "bestätigt",
+  pendeln: "unsicher",
+  geaendert: "neu zu bestätigen",
+  abgelehnt: "abgelehnt",
+  offen: "offen",
+};
