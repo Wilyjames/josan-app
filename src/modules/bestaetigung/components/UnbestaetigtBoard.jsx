@@ -395,7 +395,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
         toast(`${tt("Erfasst — gilt sofort und fließt in die Planung ein")} · ${name} · `
           + `${res.angewendet.length} ${tt("Schichten übernommen")}`
           + (ueber ? ` · ${ueber} ${tt("übersprungen (neuere Entscheidung gilt)")}` : ""));
-      }
+      } else toast(tt("Diese Rückmeldung ist nicht mehr offen — es wurde nichts übernommen"), "err");   // SIM5 : un geste qui ne porte pas le dit
       // La chaîne complète a réussi : la clef de cet envoi n'a plus à vivre.
       OFFENE_RUFE.delete(rufSchluessel);
       ub.refresh();
@@ -436,7 +436,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
         const ueber = (res.uebersprungen || []).length;
         toast(`${res.angewendet.length} ${tt("Schichten übernommen")}` +
           (ueber ? ` · ${ueber} ${tt("übersprungen (neuere Entscheidung gilt)")}` : ""));
-      }
+      } else toast(tt("Diese Rückmeldung ist nicht mehr offen — es wurde nichts übernommen"), "err");   // SIM5 : un geste qui ne porte pas le dit
       ub.refresh();
     } catch (e) { toast(e.message, "err"); } finally { setBusy(false); }
   };
@@ -504,7 +504,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
         const ueber = (res.uebersprungen || []).length;
         toast(`${tt("Entscheidung zurückgenommen")} · ${r.name}`
           + (ueber ? ` · ${ueber} ${tt("übersprungen (neuere Entscheidung gilt)")}` : ""));
-      }
+      } else toast(tt("Diese Entscheidung ist nicht mehr gültig — es wurde nichts zurückgenommen"), "err");   // SIM5 : un geste qui ne porte pas le dit
       ub.refresh();
     } catch (e) { toast(e.message, "err"); } finally { setBusy(false); }
   };
