@@ -67,13 +67,34 @@ async function main() {
       }
     } catch { /* lu tel quel plus bas */ }
     await c.page.waitForTimeout(2500);
+    // CORRECTION O1 (sim5/korrektur-o1, 1e26d1f93) : .bcard/.k2 = id="kasten-<wi>-<bi>"
+    // (App.jsx:9910) N'EXISTE QUE SOUS UN KASTEN OUVERT (openBi!=null, App.jsx:7063 part
+    // de null) -- bcard_count vaut 0 sur TOUT /plan fraichement charge, Baustelle active ou
+    // pas. Ne JAMAIS lire ce compte comme preuve avant d'avoir clique un bouton "Öffnen"
+    // (PlanungsPanel.jsx:468, onKastenOeffnen). datalist_baustelle_options (plus bas, onglet
+    // Unterkünfte) reste la mesure independante de cet etat d'ouverture : elle vient de
+    // aktiveBaustellenNamen(data.weeks) (App.jsx:6061), pas du DOM du Kasten.
+    const boutonOeffnen = c.page.locator('button:has-text("Öffnen")').first();
+    let kastenOuvertId = null;
+    if (await boutonOeffnen.count().catch(() => 0)) {
+      await boutonOeffnen.click({ timeout: 5000 }).catch(() => {});
+      await c.page.waitForTimeout(800);
+      kastenOuvertId = await c.page.locator('[id^="kasten-"]').first().getAttribute("id").catch(() => null);
+    }
     out.etapes.plan_kw45 = {
       url: c.page.url(),
-      bcard_count: await c.page.locator(".bcard, .k2").count().catch(() => null),
+      bouton_oeffnen_trouve: await boutonOeffnen.count().catch(() => 0) > 0,
+      kasten_ouvert_id: kastenOuvertId,
+      bcard_count_apres_ouverture: await c.page.locator(".bcard, .k2").count().catch(() => null),
       kompass_musterstadt_present: await c.page.locator("text=Musterstadt").count().catch(() => null),
     };
     await c.page.screenshot({ path: join(dir, "01-plan-kw45.png") }).catch(() => {});
-    out.etapes.plan_kw45.ecart_toujours_present = (out.etapes.plan_kw45.bcard_count === 0);
+    // Preuve exploitable seulement si un bouton Öffnen existait ET que malgre le clic
+    // aucun .bcard/.k2 n'apparait : sinon (aucun bouton trouve) ne rien conclure ici,
+    // s'appuyer sur datalist_baustelle_options (etape Unterkünfte) à la place.
+    out.etapes.plan_kw45.ecart_demontre_par_ouverture = (
+      out.etapes.plan_kw45.bouton_oeffnen_trouve && out.etapes.plan_kw45.bcard_count_apres_ouverture === 0
+    );
 
     // (3) A15 — la cloche Unterkunft-Bedarf (deja codee : UnterkunftWaechter/bedarfGlocken)
     await navigieren(c.page, "/unterkunft").catch(() => {});
