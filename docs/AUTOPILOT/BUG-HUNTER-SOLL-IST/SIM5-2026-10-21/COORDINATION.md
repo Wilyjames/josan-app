@@ -1198,3 +1198,83 @@ temps reel de production) — refusee par le garde de permissions de la
 fenetre ([Modify Shared Resources]), a la main de Wilfrid, script pret.
 Le lot 130000 (plan_woche rapide) attend lui aussi cette main, staging
 d'abord.
+
+## 22.10, 16 h 00 — PRODUCTION POSEE ; REPARTITION : chaque agent a du travail
+
+**Les DEUX mondes servent `index-BOLsSWdi.js`** (sha pose `15945679a`, code
+`cb164e08d`), octets identiques (md5 verifie par la coordination principale,
+15 h 50). `bugs947/integration` = `15945679a`. Reste a la main de Wilfrid la
+migration `20261022000500` (sans effet sur les mesures).
+
+**Le lot A est fondu dans `sim5/integration`** (36e33c76f ; bancs cibles
+800/800 verts). Ensuite : `bugs947/integration` (15945679a), puis le lot B
+apres le vert d'O4.
+
+### REPARTITION, 16 h 00 — chacun a recu son travail PAR MESSAGE
+
+| Agent | Travail immediat (sans attendre S028) |
+|---|---|
+| S1-planung | Wilfrid y approuve lui-meme `dokumentregel-standard.mjs`, puis S028 x5 ; KW48 et 100 SI (§0 bis 14 h 45) |
+| S1-bureau | Verlauf `mitArchiv`, ligne LO d'octobre rendue, chapitre 8 bureau, balayage verwaltung/chefin/teamleiter (pas S013/S017/S019/S020) |
+| S1-ma | S038 (Urlaub auto-service M03, 12.11), S056-M05 (SIM5-VC), 12 PRET_A_JOUER Material, 5 X16 de S5, balayage des menus Mitarbeiter x5 |
+| Fuhrpark | ecrire ABW-FUHRPARK-03 ; balayage complet p-rolle-fuhrpark, S057 |
+| LN+Statistik | Statistik au maximum (tous onglets, oracles), chapitre 25 hors affectation ; balayage projektmanager/lnb, LN et gabarit/scan |
+| Lohn | effet Lohn des semis M03/M04 ; balayage p-rolle-lohn ; S008 rejoue |
+| Material | balayage des 7 onglets, conservation du stock, unites, PSA ; semis des articles manquants |
+| QM+Checkliste | balayage p-rolle-qm, Nichtkonformitaten, Audit-Mappe, Baustellen-Checkliste |
+| Kraftstoff | balayage p-rolle-kraftstoff, Tankbelege sur SIM5-VA/VB/VC |
+| Unterkunft | S058 (logements H-A/B/C) rejoue, BLANC-O8-DATUM-01 mesure, balayage |
+| Fahrgemeinschaft | kap13-explore rejoue (A/B/C et vehicules existent), puis balayage |
+| O1 | rouge agenten-bau7 (App.jsx:20673), cablage `istGeschlossen` des portes de l'assistant, X04 restants, 18701 |
+| O4 | X05 etendu aux sections soeurs (en cours) |
+| O6 | **ABW-FUHRPARK-03**, branche neuve depuis `sim5/integration` |
+| ex-lot A | rouge A-4 (registre des liens du LAUF 4), branche `sim5/korrektur-liens` |
+| ex-lot B | BLANC-S1-chap3-001 (navigation `/profil` du harnais, faux succes), branche `sim5/korrektur-harnais` |
+| ex-lot C | COUVERTURE-WORTLAUT : chaque clause du Wortlaut -> instance qui la joue ; la liste des non-semees |
+| essai cloud | X16-RESTE : clefs encore absentes d'une des six langues |
+| coordinateur cloud | fusions (bugs947, lot B, puis chaque correctif rendu) ; X04 assistant deja corrige sur `sim5-koordinateur` |
+
+**Rappel a toutes les lignes de mesure : `build_servi` = `index-BOLsSWdi.js`.**
+
+## ⚠⚠ 22.10, 16 h 20 — RETOUR ARRIERE : les deux mondes resservent index-DDW1eYaE.js
+
+Wilfrid a ordonne le retour a la version anterieure (« rien ne marche plus »,
+des timeouts de connexion a la base sont apparus apres la pose — SQL 544 sur
+l'API de gestion, reproduits sur les deux mondes et chez Wilfrid lui-meme).
+Rollback Cloudflare FAIT sur les deux mondes (sans rebuild), PROUVE :
+production ET staging servent de nouveau `index-DDW1eYaE.js` (f7c4044bd).
+**Pour toutes les lignes : build_servi = index-DDW1eYaE.js de nouveau ; tout
+chapitre qui a enjambe les deux bascules note les trois builds ; rien ne dit
+vrai pendant ~4 minutes (service worker).** La migration 20261022000500 n'a
+PAS ete posee (les timeouts l'ont empechee — une chance : avec le retour du
+vieux client, elle serait devenue un poison silencieux du temps reel ; elle
+est INTERDITE tant que le nouveau client n'est pas re-pose). La CAUSE des
+timeouts n'est pas encore etablie (tempete de reconnexions apres la pose ?
+le nouveau canal ? un incident Supabase concomitant ?) : diagnostic en cours
+AVANT toute nouvelle pose. Le lot CPU reste valide au banc (suite verte,
+36 066 verts) — c'est le COMPORTEMENT EN LIGNE qui doit etre compris d'abord.
+
+## ⚠⚠⚠ 22.10, 16 h 20 — RETOUR ARRIERE : build_servi = `index-DDW1eYaE.js` DE NOUVEAU
+
+Sur ordre de Wilfrid, la coordination principale a retire la pose CPU : **les
+DEUX mondes resservent `index-DDW1eYaE.js` (f7c4044bd)**, prouve par lecture.
+Cause : des timeouts de connexion a la base (SQL 544, API de gestion) apres la
+pose, « plus rien ne marchait » ; diagnostic en cours (tempete de
+reconnexions, nouveau canal, ou incident Supabase concomitant).
+
+**Pour toutes les lignes de mesure :**
+- relis `build_servi` sur ta page ; tout chapitre joue entre 15 h 40 et le
+  retour (environ 16 h 20) **se rejoue** ;
+- **trois builds** a noter pour un chapitre qui enjambe : `index-DDW1eYaE.js`
+  → `index-BOLsSWdi.js` (15 h 40 staging, 15 h 50 production) →
+  `index-DDW1eYaE.js` (~16 h 20) ;
+- **un refus, un timeout ou une lenteur vu entre 15 h 40 et 16 h 20 n'est pas
+  un ecart de l'application** tant que le diagnostic n'est pas rendu : note-le
+  en blanc nomme (`fenetre CPU 15 h 40-16 h 20`), avec l'heure exacte.
+
+**Pour l'integration :** la fusion de `bugs947/integration` (15945679a) n'a
+**PAS** ete poussee dans `sim5/integration` (elle reste en local, a l'abri) :
+la tete d'integration ne porte aucun lot pose-puis-retire. La migration
+`20261022000500` reste INTERDITE tant que l'ancien client est servi.
+
+La repartition de 16 h 00 tient, sur l'ancien build.
