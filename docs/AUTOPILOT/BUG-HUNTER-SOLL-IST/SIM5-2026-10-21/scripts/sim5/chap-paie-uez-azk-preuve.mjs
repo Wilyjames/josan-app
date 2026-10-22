@@ -32,7 +32,10 @@ import { dossierPreuve, wiederholtPruefen, journalEcrituresPoser } from "./aides
 import { navigieren, refusGelesen, waehlen } from "../../../../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { supabaseHosts } from "./garde-reseau.mjs";
 
-const BUILD_ATTENDU = "index-Bm9QYjqY.js";
+// MAJ 22.10 22h06 UTC reel (coordinateur cloud, pose du train 2 en cours) :
+// nouveau build annonce apres cette pose -- relire build_servi d'abord,
+// comme toujours, sans presumer qu'il correspond encore a la reconnexion.
+const BUILD_ATTENDU = "index-6_SYAMZ3.js";
 const NOMS_JEU = ["Alice Muster", "Benoit Muster", "Cem Muster", "Daria Muster", "Elena Beispiel"];
 const M_ID = { "Alice Muster": "M01", "Benoit Muster": "M02", "Cem Muster": "M03", "Daria Muster": "M04", "Elena Beispiel": "M05" };
 
