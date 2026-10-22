@@ -540,3 +540,12 @@ script qui crée B/C, chemin critique) et les quatre agents en lecture.
 **À relancer au signal « suite finie »** : l'intégrateur (reprise de sa
 branche), O1 (X04, le mois clos), O4 (le refus qui se tait), O6
 (ABW-FUHRPARK-02) — chacun reprend depuis son arbre et ce qu'il a poussé.
+
+**22.10, 11 h 15 — comptes PRÊTÉS à l'essai à deux navigateurs de « Problème
+CPU »** (lot `cpu/nichts-wartet-auf-ok`, local sur staging.localhost:5173, sans
+déploiement ; Wilfrid connecte les navigateurs) : **`p-rolle-unterkunft` (A),
+`p-rolle-qm` (B), `p-rolle-material` (C)**, une session chacun, jusqu'à son
+message « essai fini ». Les trains Unterkunft, QM et Material NE S'OUVRENT PAS
+avant. Objet : une Aufgabe neuve « SIM5 essai deux navigateurs — à supprimer »
+(domaine koordination), supprimée après l'essai. `bugs947/integration` locale
+ramenée à `cb164e08d` : le lot vit sur sa branche à part.
