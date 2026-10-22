@@ -1,10 +1,15 @@
 // ============================================================
-//  ABW-PUSH-ZUSTELLUNG-01 — « N ÉMISES = N ARRIVÉES » : ON COMPTE, MAILLON PAR
-//  MAILLON. ET LE COMPTE NE FERME PAS.
+//  ABW-PUSH-ZUSTELLUNG-01 — « N ÉMISES = N ARRIVÉES » : LE COMPTE FERME, ET
+//  AUCUN REFUS NE SE TAIT.
 //
-//  Famille A19, maillon 3. Mission X05 MISSING REASON : « un refus ne se tait
-//  jamais » — pris À LA CAUSE, c'est-à-dire là où l'avis se perd, pas là où on
-//  s'en aperçoit.
+//  Famille A19, maillon 3. Mission X05 MISSING REASON — « un refus ne se tait
+//  jamais » — prise À LA CAUSE, c'est-à-dire là où l'avis se perd, pas là où
+//  on s'en aperçoit.
+//
+//  Correctif : supabase/migrations/20261022223000_sim5_push_zustellung_zaehlt_und_nennt.sql
+//  (ÉCRITE, JAMAIS APPLIQUÉE). Constat chiffré d'avant :
+//  docs/.../fix/ABW-PUSH-ZUSTELLUNG-01-CONSTAT-O4.md, et son journal
+//  evidence/ABW-PUSH-ZUSTELLUNG/constat.txt.
 //
 //  LA CHAÎNE, telle que le dépôt la construit :
 //    émetteur → `glocke_senden` → `glocke_empfaenger` (éclatement de l'adresse)
@@ -13,54 +18,72 @@
 //
 //  CE BANC TIENT LES TROIS PREMIERS MAILLONS, qui sont dans la base. Le Worker,
 //  l'endpoint et l'appareil sont hors de PGlite : je ne les simule pas, et je ne
-//  prétends donc pas clore la chaîne entière. Ce que je prouve est que LE COMPTE
-//  EST DÉJÀ FAUX AVANT de sortir de la base — donc qu'aucune mesure côté Worker
-//  ne pouvait expliquer l'écart.
+//  prétends donc pas clore la chaîne entière. Ce qu'il établit est que LE COMPTE
+//  ÉTAIT DÉJÀ FAUX AVANT de sortir de la base — donc qu'aucune mesure côté
+//  Worker ne pouvait expliquer l'écart.
 //
-//  TROIS PERTES MUETTES, MESURÉES :
+//  ─── CE QUI ÉTAIT MESURÉ, ET QUE CE BANC EXIGE MAINTENANT ───────────────────
 //
-//  ① LES DEUX MOITIÉS DE L'ADRESSAGE NE S'ACCORDENT PAS. Le commentaire de la
-//     colonne `notifications.an` écrit le contrat : « ma:<id>, dispo,
-//     dispo:<drole>, konto:<email> ». La RLS le respecte —
-//     `eigene_meldungs_kanaele()` émet `'konto:' || lower(p.email)`. Mais
-//     l'ÉMETTEUR, `glocke_empfaenger`, résout `konto:%` par
-//     `p.id::text = substr(p_an, 7)` : un UUID DE PROFIL, pas un email. Une
-//     adresse écrite comme le contrat la décrit ne trouve donc PERSONNE.
+//  ① CE N'ÉTAIT PAS UN SILENCE, C'ÉTAIT UNE CONFIRMATION FAUSSE — et je ne
+//     l'attendais pas. Dans `glocke_senden`, `v_geschr := v_geschr + 1` vivait
+//     HORS de la boucle des destinataires : il comptait les avis VUS, écrits ou
+//     non. Sept avis dont aucun ne produisait de ligne faisaient lire
+//     « geschrieben: 7 » — « écrites : sept » — pour ZÉRO ligne en table. Le
+//     champ qui annonçait la réussite portait le nom qui trompe le mieux, et le
+//     fichier promettait pourtant « avis ÉCRITS OU CHANGÉS ».
+//     → Les TROIS sorts d'un avis sont désormais distingués : écrit/changé,
+//       réémis à l'identique (`unveraendert`), et sans destinataire — ce
+//       dernier NOMMÉ dans `ohne_empfaenger`. Clauses ②③④.
 //
-//  ② ET CETTE PERTE NE LÈVE PAS — ELLE SE FAIT CONFIRMER. La maison écrit
-//     elle-même, au-dessus de `glocke_senden` : « Un avis sans destinataire
-//     n'écrit rien et NE LÈVE PAS (le client dit déjà "ohne Empfänger" à la
-//     console) ». Une ligne de console n'est pas un refus rendu à qui a appuyé
-//     sur « envoyer ».
+//  ② LES DEUX MOITIÉS DE L'ADRESSAGE NE S'ACCORDAIENT PAS. Le contrat écrit sur
+//     la colonne `notifications.an` dit « `konto:<email>` », et le LECTEUR
+//     (`eigene_meldungs_kanaele`) émet bien l'email. Seul l'ÉMETTEUR
+//     (`glocke_empfaenger`) résolvait `konto:%` par `p.id::text` — un uuid. Une
+//     adresse écrite comme le contrat la décrit ne trouvait donc PERSONNE, et
+//     `glocke_empfaenger('konto:<uuid>')`, lui, trouvait : ce n'était pas
+//     « adresse invalide », c'était un désaccord interne.
+//     → Les deux formes sont acceptées. Rien de ce qui marchait ne change.
+//       Clause ①.
 //
-//     ⚠ MAIS LE PIRE N'EST PAS LE SILENCE, ET JE NE L'ATTENDAIS PAS : le retour
-//     ANNONCE LA RÉUSSITE. Le même fichier promet « Rend { geschrieben,
-//     empfaenger } : avis écrits ou changés, et lignes de destinataires
-//     touchées ». Or `v_geschr := v_geschr + 1` est à la ligne 84, HORS de la
-//     boucle des destinataires : il compte les avis VUS, écrits ou non. Le vrai
-//     compte est `v_zeilen` (l.82), rendu sous le nom `empfaenger`. Donc sept
-//     avis dont AUCUN n'a produit de ligne font lire « geschrieben: 7 » —
-//     « écrites : sept » — pour zéro ligne en table. Ce n'est plus un refus
-//     muet : c'est une CONFIRMATION FAUSSE, et elle porte le nom qui trompe le
-//     mieux. Clauses ② et ⑨.
+//  ③ AU TIC, TROIS PORTES SE REFERMAIENT SANS RIEN DIRE. Chaque condition
+//     manquante de `push_faellige_beanspruchen` laissait l'avis
+//     `push_gesendet_am` nul ET `push_ergebnis` nul — c'est-à-dire « à
+//     pousser », pour toujours : sans `empfaenger_id`, passé six heures, ou
+//     sans appareil.
+//     ⚠ C'est là que le maillon 1 devenait grave : des passes de 6 à 87 s avec
+//     des « job startup timeout » (commit `ade37d826`) font VIEILLIR la file, et
+//     au-delà de six heures la perte devenait DÉFINITIVE et SILENCIEUSE. Les
+//     deux défauts se composaient — le premier retarde, le second oublie.
+//     → Chaque famille porte un motif (`kein_empfaenger`,
+//       `verfallen_ohne_geraet`, `verfallen`), et le correctif N'AJOUTE QUE DE
+//       LA PAROLE : `push_ergebnis` n'entre dans aucune condition de
+//       réclamation, et `push_gesendet_am` reste intouché — donc rien ne change
+//       de ce qui part ou ne part pas. Clauses ⑥⑦⑧.
 //
-//  ③ `dispo:<drole>` N'EST PAS LA MÊME CHOSE DES DEUX CÔTÉS. L'émetteur exige
-//     `p.role = 'disposition'` ; le lecteur, lui, accepte n'importe quel `role`
-//     dès que `drole`/`droles` porte la valeur. Un compte peut donc SE CROIRE
-//     destinataire — et le prouver, puisque la RLS lui laisse lire l'avis — sans
-//     jamais en recevoir un.
+//  ─── CE QUE CE LOT NE RÉPARE PAS, ET POURQUOI JE LE DIS AU LIEU DE CHOISIR ──
 //
-//  PUIS, AU TIC, DEUX PORTES QUI SE REFERMENT SANS RIEN DIRE :
-//  ④ `push_faellige_beanspruchen` exige `empfaenger_id is not null`. Or les deux
-//     déversements du magasin (`20260912200000` l.1054 et `20261008100000`
-//     l.1114) insèrent `(source_id, an, …)` SANS `empfaenger_id`. Ces lignes
-//     sont lisibles dans la cloche et ne seront JAMAIS poussées.
-//  ⑤ la fenêtre `created_at > now() - interval '6 hours'`. Passé six heures,
-//     l'avis n'est plus réclamé — et rien ne le marque : `push_gesendet_am` et
-//     `push_ergebnis` restent nuls, c'est-à-dire « à pousser », pour toujours.
-//     ⚠ C'est ici que le maillon 1 devient grave : des passes de 6 à 87 s avec
-//     des « job startup timeout » font vieillir la file, et au-delà de six
-//     heures la perte devient DÉFINITIVE et SILENCIEUSE.
+//  · `dispo:<drole>` reste asymétrique (clause ⑤, BLANC-O4-PUSH-02).
+//    L'émetteur exige `role = 'disposition'` ; le lecteur accepte tout `role`
+//    portant le drole. Un compte peut donc SE CROIRE destinataire — et le
+//    prouver, puisque la RLS lui laisse lire l'avis — sans jamais en recevoir
+//    un. Les deux lectures sont défendables, et choisir mal n'est pas neutre :
+//    élargir l'émetteur enverrait des avis de la Disposition à des salariés,
+//    restreindre le lecteur rendrait invisibles des avis déjà écrits. Décision
+//    de Wilfrid. Le banc FIGE l'écart pour qu'elle se voie quand elle viendra.
+//
+//  · une ligne déversée en `konto:<uuid>` sans `empfaenger_id` reste INVISIBLE
+//    à son destinataire (clause ⑨, BLANC-O4-PUSH-03) : la RLS ne reconnaît un
+//    compte qu'à son email, et corriger cela voudrait dire toucher une POLICY —
+//    un DROIT, que mon interdit me défend. Ce qui change : elle n'est plus
+//    muette.
+//
+//  · le CLIENT ne montre encore rien. `tabelleSenden` rend bien le résultat du
+//    serveur, et ses DEUX appelants (`repository.js`, `sende` l.1608 et
+//    `sendeAlle` l.1633) le JETTENT ; `push_ergebnis` n'a aucun lecteur dans
+//    `src/`. Le refus EXISTE et se nomme désormais — le MONTRER est une
+//    décision de doctrine (la maison écrit « Un échec JETTE (doctrine B) »
+//    juste au-dessus de `tabelleSenden`), et je ne la prends pas à sa place.
+//    → BLANC-O4-PUSH-04.
 //
 //  Décor et chargement des migrations : le modèle de la maison. Joué seul.
 // ============================================================
@@ -154,7 +177,7 @@ beforeAll(async () => {
 afterAll(async () => { if (db) await db.close(); });
 
 describe("ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés", () => {
-  it("① le contrat écrit dit `konto:<email>` — et l'émetteur, lui, résout un UUID", async () => {
+  it("① les deux formes de `konto:` trouvent leur compte — l'uuid ET l'email du contrat", async () => {
     // le contrat, lu dans la base et non dans un fichier
     const c = await un(`
       select col_description('public.notifications'::regclass,
@@ -167,158 +190,193 @@ describe("ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés"
     const k = (await un("select public.eigene_meldungs_kanaele() as k")).k;
     expect(k, "la RLS tient konto:<email> pour un canal du compte").toContain(`konto:${MAIL_DISPO}`);
 
-    // l'ÉMETTEUR ne le respecte pas : l'email ne trouve personne…
+    // AVANT le correctif, l'email ne trouvait PERSONNE (l'émetteur comparait
+    // `p.id::text`). Les deux formes marchent maintenant.
     const parMail = await q("select public.glocke_empfaenger($1) as id", [`konto:${MAIL_DISPO}`]);
-    expect(parMail, "l'adresse du contrat ne trouve PERSONNE").toEqual([]);
-    // …tandis que l'uuid, lui, trouve. Ce n'est donc pas « adresse invalide ».
+    expect(parMail.map((r) => r.id), "l'adresse du CONTRAT trouve son compte").toEqual([DISPO]);
     const parId = await q("select public.glocke_empfaenger($1) as id", [`konto:${DISPO}`]);
-    expect(parId.map((r) => r.id), "l'uuid trouve, lui").toEqual([DISPO]);
+    expect(parId.map((r) => r.id), "et l'uuid continue de trouver : rien ne casse").toEqual([DISPO]);
+    // la casse de l'email ne décide de rien (le lecteur minuscule, lui aussi)
+    const parMailMaj = await q("select public.glocke_empfaenger($1) as id",
+      [`konto:${MAIL_DISPO.toUpperCase()}`]);
+    expect(parMailMaj.map((r) => r.id), "majuscules comprises").toEqual([DISPO]);
+    // et `konto:` NU ne trouve toujours personne : c'est une faute d'émetteur.
+    expect(await q("select public.glocke_empfaenger($1) as id", ["konto:"]), "konto: nu").toEqual([]);
   });
 
-  it("② la perte ne lève pas, et le retour est un AGRÉGAT : l'émetteur ne peut pas la rattraper", async () => {
+  it("② le compte dit la vérité : trois avis émis, trois lignes, et rien d'inventé", async () => {
     await als(DISPO);
-    const avant = await compteAvis();
-    // trois avis : deux adressés comme l'émetteur l'attend, un comme le CONTRAT l'écrit.
+    await db.exec("delete from public.notifications");
+    // AVANT : l'avis écrit comme le contrat le décrit était perdu, et le retour
+    // annonçait quand même « geschrieben: 3 » pour 2 lignes.
     const r = await senden([
       { id: "z-ok-1", an: `konto:${DISPO}`, typ: "banc", titel: "arrive 1" },
-      { id: "z-perdu", an: `konto:${MAIL_DISPO}`, typ: "banc", titel: "perdu" },
+      { id: "z-contrat", an: `konto:${MAIL_DISPO}`, typ: "banc", titel: "par le contrat" },
       { id: "z-ok-2", an: `konto:${MA}`, typ: "banc", titel: "arrive 2" },
     ]);
-    const apres = await compteAvis();
-    // DEUX lignes écrites pour TROIS avis émis : le compte ne ferme pas.
-    expect(apres - avant, "2 lignes pour 3 avis émis").toBe(2);
-    // ⚠ ET LE RETOUR DIT « TROIS ». C'est pire qu'un silence : `geschrieben`
-    // — « écrites » — est incrémenté HORS de la boucle des destinataires
-    // (`20261010110000`, l.84), donc une fois par avis VU, écrit ou non. Le
-    // vrai compte est dans `empfaenger` (l.82), dont le nom dit
-    // « destinataires » et non « écrites ».
-    expect(r.geschrieben, "« écrites » annonce les TROIS").toBe(3);
-    expect(r.empfaenger, "alors que DEUX lignes seulement existent").toBe(2);
-    // rien, nulle part, ne nomme l'avis perdu ni sa raison.
-    expect(JSON.stringify(r), "aucun motif, aucun id fautif dans le retour").not.toMatch(/perdu|ohne|fehl|grund/i);
-    expect(await compteAvis("quelle_id = 'z-perdu'"), "aucune trace de l'avis perdu").toBe(0);
+    expect(await compteAvis(), "trois lignes pour trois avis").toBe(3);
+    expect(r.geschrieben, "« écrites » dit trois").toBe(3);
+    expect(r.empfaenger, "et trois destinataires touchés").toBe(3);
+    expect(r.ohne_empfaenger, "aucun avis sans destinataire").toEqual([]);
+    expect(await compteAvis("quelle_id = 'z-contrat'"), "l'avis du contrat EXISTE").toBe(1);
   });
 
-  it("③ `dispo:<drole>` : un compte peut LIRE l'avis sans jamais en recevoir", async () => {
-    // l'émetteur exige role = 'disposition' : le compte LOHN ne sort pas.
+  it("③ un avis qui ne trouve personne est NOMMÉ, et ne gonfle plus le compte", async () => {
+    await als(DISPO);
+    await db.exec("delete from public.notifications");
+    const r = await senden([
+      { id: "n-ok", an: `konto:${MA}`, typ: "banc", titel: "arrive" },
+      { id: "n-perdu", an: "konto:personne@nulle-part.invalid", typ: "banc", titel: "personne" },
+      { id: "n-perdu-2", an: "dispo:drole-inexistant", typ: "banc", titel: "personne non plus" },
+    ]);
+    expect(await compteAvis(), "une seule ligne").toBe(1);
+    expect(r.geschrieben, "« écrites » ne compte QUE l'écrite").toBe(1);
+    // LE REFUS SE NOMME — c'est le cœur de la mission X05.
+    expect([...r.ohne_empfaenger].sort(), "les deux perdus, par leur id d'émetteur")
+      .toEqual(["n-perdu", "n-perdu-2"]);
+  });
+
+  it("④ réémettre à l'identique n'est ni une écriture ni un refus, et se dit à part", async () => {
+    await als(DISPO);
+    await db.exec("delete from public.notifications");
+    const avis = [{ id: "idem", an: `konto:${MA}`, typ: "banc", titel: "deux fois" }];
+    const r1 = await senden(avis);
+    const r2 = await senden(avis);
+    expect(r1.geschrieben, "la première écrit").toBe(1);
+    expect(r1.unveraendert, "et ne compte aucun inchangé").toBe(0);
+    // AVANT, la seconde comptait « geschrieben: 1 » alors qu'elle n'écrivait
+    // rien — et un avis sans destinataire comptait pareil. Les trois sorts
+    // sont maintenant distingués.
+    expect(r2.geschrieben, "la seconde n'écrit rien").toBe(0);
+    expect(r2.unveraendert, "elle est INCHANGÉE, ce qui est voulu").toBe(1);
+    expect(r2.ohne_empfaenger, "et ce n'est PAS un refus").toEqual([]);
+    expect(await compteAvis(), "toujours une seule ligne").toBe(1);
+  });
+
+  it("⑤ `dispo:<drole>` reste asymétrique — NON corrigé, et nommé (BLANC-O4-PUSH-02)", async () => {
+    // L'émetteur exige role = 'disposition' ; le lecteur accepte tout role
+    // portant le drole. Les deux lectures sont défendables : élargir
+    // l'émetteur enverrait des avis de la Disposition à des salariés,
+    // restreindre le lecteur rendrait invisibles des avis déjà écrits.
+    // Ce banc FIGE donc l'écart au lieu de le trancher, pour que la décision
+    // de Wilfrid se voie quand elle viendra.
     const dest = (await q("select public.glocke_empfaenger($1) as id", ["dispo:plan"])).map((r) => r.id);
     expect(dest, "seul le compte dont le ROLE est disposition est destinataire").toEqual([DISPO]);
-
-    // et pourtant le compte LOHN tient « dispo:plan » pour un de SES canaux…
     await als(LOHN);
     const k = (await un("select public.eigene_meldungs_kanaele() as k")).k;
     expect(k, "le lecteur, lui, ne regarde que droles").toContain("dispo:plan");
-    // …et la RLS le laisse LIRE un avis ainsi adressé. Il peut donc constater
-    // qu'un avis « pour lui » existe, et n'en recevra jamais.
     const voit = (await un(
-      `select ($1::text is not null and $1::text = any (public.eigene_meldungs_kanaele())) as v`, ["dispo:plan"])).v;
-    expect(voit, "la RLS le lui laisse lire").toBe(true);
+      `select ($1::text is not null and $1::text = any (public.eigene_meldungs_kanaele())) as v`,
+      ["dispo:plan"])).v;
+    expect(voit, "la RLS le lui laisse lire : l'écart est réel").toBe(true);
   });
 });
 
-describe("ABW-PUSH-ZUSTELLUNG-01 · maillon 2 : du tic, deux portes muettes", () => {
-  it("④ une ligne déversée en `konto:<uuid>` est invisible à son destinataire ET jamais poussée", async () => {
-    // Les deux déversements du magasin écrivent `an` SANS `empfaenger_id`. Si
-    // le magasin portait une adresse de compte, elle y est sous la forme que
-    // l'ÉMETTEUR emploie — un uuid. Or la RLS, elle, ne reconnaît un compte
-    // qu'à son EMAIL. La ligne est alors perdue DES DEUX CÔTÉS à la fois :
-    // son destinataire ne peut pas la lire, et le tic ne peut pas la prendre.
-    await db.exec("delete from public.notifications");
-    await db.exec(`
-      insert into public.notifications (source_id, an, typ, prioritaet, titel)
-      values ('dev-konto', 'konto:${MA}', 'banc', 'info', 'deversee-uuid')`);
-
-    await als(MA);
-    const vu = (await un(
-      `select (an is not null and an = any (public.eigene_meldungs_kanaele())) as v
-         from public.notifications where source_id = 'dev-konto'`)).v;
-    expect(vu, "son propre destinataire ne la voit pas : la RLS attend l'email").toBe(false);
-    expect((await reclamer()).length, "et le tic ne la prend pas : pas d'empfaenger_id").toBe(0);
-    const l = await un("select push_ergebnis from public.notifications where source_id = 'dev-konto'");
-    expect(l.push_ergebnis, "aucun motif, des deux côtés").toBeNull();
-  });
-
-  it("⑤ une ligne adressée par `an` seul n'est JAMAIS réclamée, et rien ne la marque", async () => {
-    // C'est la forme des deux déversements du magasin (20260912200000 l.1054,
+describe("ABW-PUSH-ZUSTELLUNG-01 · maillon 2 : plus un refus muet au tic", () => {
+  it("⑥ une ligne sans destinataire nommé porte son motif — et n'est toujours pas réclamée", async () => {
+    // La forme des deux déversements du magasin (20260912200000 l.1054,
     // 20261008100000 l.1114) : `an` renseigné, `empfaenger_id` nul.
-    // La table est remise à nu : sans cela la clause compterait les avis
-    // laissés par les précédentes, et mesurerait son voisinage.
     await db.exec("delete from public.notifications");
     await db.exec(`
       insert into public.notifications (source_id, an, typ, prioritaet, titel)
       values ('dev-1', 'global', 'banc', 'info', 'deversee')`);
-    const pris = (await reclamer()).length;
-    const ligne = await un("select push_gesendet_am, push_ergebnis, push_versuche from public.notifications where source_id = 'dev-1'");
-    expect(pris, "le tic ne la prend pas").toBe(0);
-    // et le silence : elle reste « à pousser » sans fin, sans motif.
-    expect(ligne.push_gesendet_am, "jamais marquée envoyée").toBeNull();
-    expect(ligne.push_ergebnis, "et AUCUN motif").toBeNull();
-    expect(ligne.push_versuche, "pas même une tentative").toBe(0);
+    expect((await reclamer()).length, "le tic ne la prend pas — inchangé, et voulu").toBe(0);
+    const l = await un("select push_gesendet_am, push_ergebnis, push_versuche from public.notifications where source_id = 'dev-1'");
+    expect(l.push_ergebnis, "MAIS elle dit pourquoi").toBe("kein_empfaenger");
+    // et elle ne se fait pas passer pour envoyée : le motif ne ment pas non plus.
+    expect(l.push_gesendet_am, "jamais marquée envoyée").toBeNull();
+    expect(l.push_versuche, "aucune tentative inventée").toBe(0);
   });
 
-  it("⑥ passé six heures, l'avis n'est plus réclamé — et reste « à pousser » pour toujours", async () => {
+  it("⑦ passé six heures, l'avis dit « verfallen » au lieu de rester muet", async () => {
     await db.exec("delete from public.notifications");
     await db.exec(`
       insert into public.notifications (empfaenger_id, typ, prioritaet, titel, created_at)
       values ('${MA}', 'banc', 'info', 'vieille', now() - interval '6 hours 1 minute'),
              ('${MA}', 'banc', 'info', 'fraiche', now() - interval '5 hours 59 minutes')`);
     const pris = await reclamer();
-    const titres = await q(
-      `select titel from public.notifications where id = any($1::uuid[]) order by titel`,
-      [pris.map((r) => r.id)]);
-    expect(titres.map((t) => t.titel), "la fraîche part, la vieille non").toContain("fraiche");
-    expect(titres.map((t) => t.titel)).not.toContain("vieille");
+    const titres = (await q(
+      `select titel from public.notifications where id = any($1::uuid[])`,
+      [pris.map((r) => r.id)])).map((t) => t.titel);
+    expect(titres, "la fraîche part").toContain("fraiche");
+    expect(titres, "la vieille non — ce comportement ne change pas").not.toContain("vieille");
     const v = await un("select push_gesendet_am, push_ergebnis from public.notifications where titel = 'vieille'");
-    expect(v.push_gesendet_am, "et elle n'est jamais marquée").toBeNull();
-    expect(v.push_ergebnis, "ni motivée").toBeNull();
+    expect(v.push_ergebnis, "mais elle est MOTIVÉE").toBe("verfallen");
+    expect(v.push_gesendet_am, "sans se dire envoyée").toBeNull();
+    // la fraîche, elle, n'est pas motivée : elle n'est pas refusée, elle part.
+    const f = await un("select push_ergebnis from public.notifications where titel = 'fraiche'");
+    expect(f.push_ergebnis, "une ligne qui part n'a rien à motiver").toBeNull();
   });
 
-  it("⑦ sans abonnement, l'avis n'est pas réclamé non plus — même silence", async () => {
+  it("⑧ sans appareil, le motif NOMME le bon maillon — l'inscription, pas la livraison", async () => {
     await db.exec("delete from public.notifications");
     await db.exec(`
-      insert into public.notifications (empfaenger_id, typ, prioritaet, titel)
-      values ('${LOHN}', 'banc', 'info', 'sans-abo')`);
+      insert into public.notifications (empfaenger_id, typ, prioritaet, titel, created_at)
+      values ('${LOHN}', 'banc', 'info', 'sans-abo-frais', now()),
+             ('${LOHN}', 'banc', 'info', 'sans-abo-vieux', now() - interval '7 hours')`);
     expect((await reclamer()).length, "rien à prendre : LOHN n'a aucun appareil").toBe(0);
-    const l = await un("select push_ergebnis from public.notifications where titel = 'sans-abo'");
-    expect(l.push_ergebnis, "aucun motif, là encore").toBeNull();
+    const frais = await un("select push_ergebnis from public.notifications where titel = 'sans-abo-frais'");
+    // ⚠ VOULU : un avis FRAIS sans appareil n'est pas encore refusé — l'appareil
+    // peut s'inscrire dans la minute. Le motiver tout de suite serait mentir
+    // dans l'autre sens.
+    expect(frais.push_ergebnis, "pas encore refusé : il attend").toBeNull();
+    const vieux = await un("select push_ergebnis from public.notifications where titel = 'sans-abo-vieux'");
+    // et quand il expire, le motif distingue l'INSCRIPTION de la LIVRAISON :
+    // les confondre renverrait au mauvais maillon (GERAET-ANMELDUNG, pas ZUSTELLUNG).
+    expect(vieux.push_ergebnis, "expiré SANS appareil : le motif le dit").toBe("verfallen_ohne_geraet");
+  });
+
+  it("⑨ ce qui reste perdu, et que ce lot ne peut PAS réparer (BLANC-O4-PUSH-03)", async () => {
+    // Une ligne déversée en `konto:<uuid>` sans `empfaenger_id` reste
+    // INVISIBLE à son destinataire : la RLS ne reconnaît un compte qu'à son
+    // EMAIL, et corriger cela voudrait dire toucher `eigene_meldungs_kanaele`,
+    // donc une POLICY — un DROIT, que mon interdit me défend.
+    // Ce qui CHANGE : elle n'est plus muette.
+    await db.exec("delete from public.notifications");
+    await db.exec(`
+      insert into public.notifications (source_id, an, typ, prioritaet, titel)
+      values ('dev-konto', 'konto:${MA}', 'banc', 'info', 'deversee-uuid')`);
+    await als(MA);
+    const vu = (await un(
+      `select (an is not null and an = any (public.eigene_meldungs_kanaele())) as v
+         from public.notifications where source_id = 'dev-konto'`)).v;
+    expect(vu, "toujours invisible à son destinataire : c'est le blanc nommé").toBe(false);
+    expect((await reclamer()).length, "et toujours pas réclamée").toBe(0);
+    const l = await un("select push_ergebnis from public.notifications where source_id = 'dev-konto'");
+    expect(l.push_ergebnis, "mais elle n'est plus MUETTE").toBe("kein_empfaenger");
   });
 });
 
-describe("ABW-PUSH-ZUSTELLUNG-01 · le compte, des deux côtés", () => {
-  it("⑧ sur le chemin SAIN, le compte ferme : N émises = N réclamées = N marquées", async () => {
+describe("ABW-PUSH-ZUSTELLUNG-01 · le compte ferme, des deux côtés", () => {
+  const bout_en_bout = async (an, N) => {
     await db.exec("delete from public.notifications");
     await als(DISPO);
-    const N = 7;
-    const lot = Array.from({ length: N }, (_, i) =>
-      ({ id: `sain-${i}`, an: `konto:${MA}`, typ: "banc", titel: `sain ${i}` }));
-    const r = await senden(lot);
-    expect(r.geschrieben, `${N} émises`).toBe(N);
-    expect(await compteAvis(), `${N} lignes`).toBe(N);
-
+    const r = await senden(Array.from({ length: N }, (_, i) =>
+      ({ id: `${an}-${i}`, an, typ: "banc", titel: `avis ${i}` })));
+    const lignes = await compteAvis();
     const pris = await reclamer();
-    expect(pris.length, `${N} réclamées`).toBe(N);
     for (const p of pris) {
       const st = await un("select created_at from public.notifications where id = $1", [p.id]);
       await un("select public.push_ergebnis_melden($1, $2, null, 'gesendet') as v", [p.id, st.created_at]);
     }
-    expect(await compteAvis("push_gesendet_am is not null"), `${N} marquées`).toBe(N);
-    expect(await compteAvis("push_ergebnis = 'gesendet'"), `${N} abouties`).toBe(N);
+    return { r, lignes, reclamees: pris.length, marquees: await compteAvis("push_ergebnis = 'gesendet'") };
+  };
+
+  it("⑩ par l'uuid : N émises = N lignes = N réclamées = N marquées", async () => {
+    const N = 7;
+    const m = await bout_en_bout(`konto:${MA}`, N);
+    expect([m.r.geschrieben, m.lignes, m.reclamees, m.marquees], "le compte ferme")
+      .toEqual([N, N, N, N]);
+    expect(m.r.ohne_empfaenger, "aucun refus").toEqual([]);
   });
 
-  it("⑨ et sur le chemin du CONTRAT, le même compte donne N émises, ZÉRO arrivée, ZÉRO refus", async () => {
-    await db.exec("delete from public.notifications");
-    await als(DISPO);
+  it("⑪ par l'EMAIL du contrat : le même compte ferme — il donnait 7 / 0 / 0 / 0", async () => {
     const N = 7;
-    const r = await senden(Array.from({ length: N }, (_, i) =>
-      ({ id: `contrat-${i}`, an: `konto:ma@beispiel.de`, typ: "banc", titel: `contrat ${i}` })));
-    expect(await compteAvis(), "zéro ligne").toBe(0);
-    expect((await reclamer()).length, "zéro réclamée").toBe(0);
-    expect(r.empfaenger, "aucun destinataire touché").toBe(0);
-    // ⚠ ET VOICI TOUT LE DÉFAUT, EN UN CHIFFRE : le champ qui s'appelle
-    // « geschrieben » (écrites) annonce SEPT, quand la table en porte ZÉRO.
-    // Ce n'est pas seulement un refus muet : c'est une CONFIRMATION FAUSSE.
-    // L'émetteur a écrit son adresse exactement comme le contrat de la colonne
-    // la décrit, n'a reçu aucune erreur, et lit « sept ».
-    expect(r.geschrieben, "« écrites » annonce SEPT pour ZÉRO ligne").toBe(7);
+    const m = await bout_en_bout(`konto:${MAIL_DISPO}`, N);
+    // AVANT le correctif : geschrieben 7, lignes 0, réclamées 0, marquées 0,
+    // et AUCUN refus — « écrites : sept » pour zéro ligne.
+    expect([m.r.geschrieben, m.lignes, m.reclamees, m.marquees], "le compte ferme aussi")
+      .toEqual([N, N, N, N]);
+    expect(m.r.ohne_empfaenger, "et toujours aucun refus — cette fois c'est vrai").toEqual([]);
   });
 });
