@@ -105,6 +105,29 @@ async function main() {
 
       // ---- Wirtschaft (defizit) : capture rapide pour completude ----
       out.wirtschaft = await ouvrirEcran(c.page, dir, "Wirtschaft", "03-wirtschaft");
+
+      // ---- A18 : Finanzen -> Daten (Stammdaten) -> Rechnungsausgang import --
+      // Lecture seule (pas d'upload, aucune fixture disponible dans ce
+      // depot -- cf prep). Verifie l'etat courant : "Noch keine Datenbank
+      // geladen" ou "N Zeilen geladen" + stand, et toute mention de 2541.
+      const lienFinanzen = c.page.locator("nav a, nav button, aside a, aside button", { hasText: "Kosten & Erlöse" }).first();
+      out.a18_finanzen_lien_present = await lienFinanzen.count();
+      if (out.a18_finanzen_lien_present) {
+        await lienFinanzen.click();
+        await c.page.waitForTimeout(2000);
+        const ongletStammdaten = c.page.locator("button, a", { hasText: "Stammdaten" }).first();
+        out.a18_onglet_stammdaten_present = await ongletStammdaten.count();
+        if (out.a18_onglet_stammdaten_present) {
+          await ongletStammdaten.click();
+          await c.page.waitForTimeout(1500);
+          const texteDaten = await c.page.locator("main, #root, body").first().innerText({ timeout: 5000 }).catch(() => null);
+          out.a18_texte_stammdaten = texteDaten;
+          out.a18_mention_2541 = texteDaten ? /2541/.test(texteDaten) : null;
+          out.a18_mention_2499 = texteDaten ? /2[.,]?\s?499[,.]3[68]/.test(texteDaten) : null;
+          out.a18_registre_charge = texteDaten ? !/Noch keine Datenbank geladen/i.test(texteDaten) : null;
+          await c.page.screenshot({ path: join(dir, "04-a18-stammdaten-rechnungsausgang.png"), fullPage: true }).catch(() => {});
+        }
+      }
     }
   } catch (e) { out.erreur = e.message; out.stack = e.stack; }
   finally {
