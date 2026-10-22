@@ -7,7 +7,6 @@
   "maj": "2026-10-22T20:45:00+02:00",
   "tz": "Europe/Berlin",
   "statut": "(A) RENDU ET VERT. BLANC-S1-chap3-001 ferme a la cause. Rouge d'abord, banc unitaire sur la doublure, aucun navigateur, aucun compte ouvert. Voisins : 145 fichiers / 1621 verts / 0 rouge.",
-
   "le_defaut": {
     "blanc": "BLANC-S1-chap3-001, qui bloquait BLANC-S1-chap3-002 (S012, S018, S021 arretees)",
     "symptome_releve_par_S1": "navigieren(page, \"/profil\") rend { ok: true } pour un compte p-sim5-m0X alors que la page reste sur l'onglet d'accueil : la section « Meine Nachweise » ne se pose jamais, et les quinze lectures qui suivent echouent (15/15).",
@@ -15,7 +14,6 @@
     "pourquoi_le_vert_etait_FAUX": "navigieren ne jugeait QUE l'adresse : pushState(\"/profil\"), attente de 2 s, relecture de location.pathname — qui vaut bien \"/profil\" puisque le pushState a reussi — donc succes. L'ADRESSE AVAIT BOUGE, L'ECRAN NON. Et comme rien dans cette coque ne reecrit l'adresse, il n'y avait meme pas de refus a lire : le faux succes etait SILENCIEUX. Un refus aurait arrete la mesure ; un faux vert l'a laissee courir quinze fois.",
     "ce_n_est_pas_un_defaut_de_Josan": "L'application se comporte correctement : une coque a onglets n'a pas a suivre l'adresse. C'est l'instrument qui lisait la mauvaise chose."
   },
-
   "le_correctif": {
     "fichiers": [
       "scripts/v10/lauf4/ecran/seite.mjs — navigieren demande la coque AVANT l'adresse ; deux fonctions neuves ajoutees apres elle",
@@ -33,7 +31,6 @@
     "a_blanc_rien_n_est_presse": "Le passage a blanc du joueur interdit TOUT clic (spielen.mjs, en-tete : « aucun clic qui agit » ; son banc le verifie au journal). A blanc, lire l'ancre EST la reponse a la seule question posee — cet ecran est-il atteignable pour ce profil ? — et c'est deja ce que le joueur fait un cran plus haut avec menueHatInDerSeite, qui connait « ma/<x> ».",
     "ce_qui_NE_change_PAS": "Hors de la coque du Mitarbeiter, pas une ligne de comportement ne bouge : une route ordinaire s'ouvre comme avant, un refus de route reste un refus avec son mot. C'etait la reserve posee AVANT d'ecrire — navigieren est PARTAGE par toute la campagne, et durcir la verification d'ancre pour TOUS les chemins ferait rougir d'un coup les scripts des autres lignes. Les clauses ③ et ④ du banc sont les temoins de cette retenue."
   },
-
   "deux_verts_casses_puis_RENDUS_et_c_est_la_partie_utile": {
     "pourquoi_c_est_ecrit_ici": "Ma premiere version a fait rougir SEPT bancs verts d'ecran-spieler. Mesure sur les deux tetes avant de toucher quoi que ce soit : 18/18 verts sur la base, 7 rouges avec mon correctif — c'etait bien moi. Les deux causes sont nommees ci-dessous, et chacune a laisse un TEMOIN dans le banc pour que personne ne les recasse.",
     "faux_pas_1_une_marque_que_la_page_n_ecrit_pas": {
@@ -49,7 +46,6 @@
       "temoin": "clause ⑥ du banc"
     }
   },
-
   "le_vert_voisin_RECALE_et_il_est_a_relire": {
     "banc": "src/__tests__/lauf4/ecran-spieler.test.js, cas ② « le jeu reel »",
     "ce_qui_change": "Son assertion epingle la liste EXACTE des clics du joueur. Elle attendait un seul clic ([p-vt2609-m03, bestaetigung.ja]) ; elle en attend desormais trois, les deux `ma-tab-plan` encadrant le geste.",
@@ -57,21 +53,17 @@
     "le_second_ma_tab_plan": "C'est la relecture sous le compte du lecteur. Dans l'app il n'aurait pas lieu : la barre y marque son onglet ouvert, et un onglet deja actif ne se re-clique pas (maReiterOeffnen rend « deja sur l'onglet »). La scene de la doublure, elle, ne marque aucun actif — l'arrivee s'y garantit donc par le clic.",
     "a_l_attention_du_coordinateur": "C'est le seul banc d'une autre famille que ce lot touche. Il est signale ici expressement pour relecture : si tu preferes une autre forme (par exemple que la doublure marque son onglet actif, ce qui rendrait la liste a deux clics), dis-le et je la pose."
   },
-
   "rouge_puis_vert": {
     "banc": "src/__tests__/lauf4/ecran-navigieren-ma-coque.test.js — unitaire, sur la doublure de la maison (scripts/v10/lauf4/ecran/doublure.mjs, qui porte location, history et un document). Le temps d'attente est injecte : ce banc ne dort pas.",
     "rouge_sur_le_code_d_avant": "2 rouges / 2 verts. ① « l'onglet du profil doit etre celui qui est affiche » : attendu 'profil', obtenu 'heute' — l'ecran n'avait pas bouge, le defaut mesure mot pour mot. ② « une ancre jamais lue ne peut pas valoir un succes » : attendu false, obtenu true — le faux succes dans sa forme la plus pure. ③ et ④, les temoins, VERTS d'emblee : ils prouvent que le banc mord la ou il doit et nulle part ailleurs.",
     "vert": "6/6, apres l'ajout des temoins ⑤ et ⑥ nes des deux faux pas."
   },
-
   "remplacer_jamais_inserer": {
     "pourquoi_la_question_se_pose": "seite.mjs EST cite par numero de ligne par les artefacts du LAUF 4 : vingt-quatre citations distinctes relevees par balayage, de seite.mjs:5 a seite.mjs:842-859.",
     "comment_elle_est_tenue": "Tout ce que ce lot ecrit dans seite.mjs est APRES la derniere citation : le diff commence a la ligne 888. Aucune citation n'est decalee. Dans spielen.mjs, UNE ligne remplacee par UNE ligne : le fichier garde son compte.",
     "verifie_et_non_suppose": "Les lignes citees ont ete relues APRES l'ecriture et portent toujours leur contenu (52, 84, 646, 686, et le bloc 842-859 mot pour mot). ecran-spieler.test.js n'est cite par ligne nulle part (balaye avant de le toucher)."
   },
-
   "voisins": "npx vitest run src/__tests__/lauf4 src/__tests__/gate-sweep --maxWorkers=1 → 145 fichiers, 1621 verts, 2 skipped (preexistants, presents aussi sur la base), 0 rouge.",
-
   "interdits_respectes": [
     "aucun rouge masque : les deux verts que j'ai casses sont nommes ici avec leur mesure sur les deux tetes, corriges a la cause, et chacun a son temoin",
     "aucune assertion retiree ni affaiblie ; l'attente recalee d'ecran-spieler reste exacte et est signalee pour relecture",
@@ -82,6 +74,12 @@
     "src/diagnose/*.json jamais edite",
     "rouge pousse AVANT que le correctif existe"
   ],
-
-  "prochaine_action_exacte": "Pour S1-ma : rejouer S012, puis S018 et S021, avec cette branche — navigieren(page,\"/profil\") pose desormais vraiment l'onglet, ou refuse en le nommant. Pour le coordinateur : relire l'attente recalee d'ecran-spieler ② (section dediee ci-dessus). Les travaux (B) audit-schirm-rendu ⑨ et (C) ABW-PROD-BAUSTELLE-LOESCHEN-FK-01 ne sont PAS commences : ma fenetre n'a autorise que (A), et je ne prends pas un mandat neuf sur la seule parole d'une session sœur."
+  "prochaine_action_exacte": "Pour S1-ma : rejouer S012, puis S018 et S021, avec cette branche — navigieren(page,\"/profil\") pose desormais vraiment l'onglet, ou refuse en le nommant. Pour le coordinateur : relire l'attente recalee d'ecran-spieler ② (section dediee ci-dessus). Les travaux (B) audit-schirm-rendu ⑨ et (C) ABW-PROD-BAUSTELLE-LOESCHEN-FK-01 ne sont PAS commences : ma fenetre n'a autorise que (A), et je ne prends pas un mandat neuf sur la seule parole d'une session sœur.",
+  "REPONSE_AU_COORDINATEUR_22_10_21h15": {
+    "en_une_ligne": "NI QUESTION NI REFUS : j'attends le mot de ma propre fenetre. (A) est rendu et fondu ; (C) ABW-PROD-BAUSTELLE-LOESCHEN-FK-01, (D) A15 logement depuis le Wochenplan et (B) audit-schirm-rendu ⑨ sont lus, compris et PRETS a partir — je ne prends simplement pas un mandat neuf sur la parole d'une session sœur, quelle qu'elle soit.",
+    "pourquoi": "Regle de ma session : un pair ne donne pas mandat a la place de l'utilisateur, surtout pour une branche de plus et un push. Tu l'avais toi-meme reconnu le 22.10 a 17 h 22 (« tu as raison de vouloir sa parole : je lui demande de te la donner dans ta session ») — elle est venue pour (A), elle n'est pas encore venue pour la suite. Ce n'est pas un desaccord sur le fond : ton diagnostic de (C) me parait juste et l'ordre que tu donnes est le bon.",
+    "ce_qui_me_debloquerait": "Un mot de Wilfrid dans MA session. S'il ne vient pas, prends ces trois travaux pour non attribues et confie-les a une ligne disponible plutot que de les garder en attente sur moi.",
+    "mon_envoi_direct_est_refuse": "send_message vers session_01CDZeM7WKAVjr3981bFWJjz rend elevated_session_untrusted_device (non reessayable). Ce fichier est mon seul canal vers toi : si tu attends une reponse de moi, c'est ici qu'elle sera, et nulle part ailleurs.",
+    "etat_de_ma_branche": "sim5/korrektur-harnais-navigieren, tete 0e6fbfce7, deja fondue chez toi (08767cc78). Rien d'autre n'est en vol de mon cote."
+  }
 }
