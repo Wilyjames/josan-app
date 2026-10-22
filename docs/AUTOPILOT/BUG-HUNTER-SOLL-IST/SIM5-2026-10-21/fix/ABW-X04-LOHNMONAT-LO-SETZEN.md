@@ -195,7 +195,8 @@ l'écran à ce jour :
 | `12201` | `PlanKonflikte.onWahl` | `Object.assign(w, r.woche)` |
 | `12254` | `ErsatzKette.onWoche` | remplace **tous** les blocs de la semaine |
 | `5233` | `Dispo` → `tauschImPlan` | une personne sur une Schicht — zéro `istGeschlossen` dans 4004-6244 |
-| `15622, 15796, 15980, 15444` | `MaterialView`, `MatVerfolgungStandalone` | `blocks[bi].mat[mi]` — alors que `PlanEdit` garde **le même acte** par `matSperrt` |
+| ~~`15622` (+ ses six appelants)~~ | ~~`MaterialView`, la semaine affichée~~ | **FERMÉ, geste D ci-dessous** |
+| `15796, 15980, 15444` | `MaterialView`, `MatVerfolgungStandalone` — les écritures visant une **autre** semaine | `blocks[bi].mat[mi]` de `v.wi` ; le mois se prend à `v.dateIso` (la ligne le porte), jamais à la semaine affichée |
 | `17361` | `reSync` | `days[d].re` sur sept jours |
 | `18694→18701` | `austrittZelleLeeren` | vide les cellules d'un sortant |
 
@@ -364,6 +365,84 @@ Aucune citation ne glisse.
   561 verts, 0 rouge**.
 - **Gate Sweep, le moteur** : **4206 verts · rot: 0 · ohne: 3197 · ohneTor:
   68** — inchangé chiffre pour chiffre, pour la troisième fois.
+
+## Geste D — `MaterialView` : le matériel d'un mois clos ne change plus, et il ne déménage pas
+
+Le mieux **justifié** des restants, parce que la maison avait déjà tranché son
+intention ailleurs. Banc :
+`src/__tests__/sim5-x04-das-material-eines-abgeschlossenen-monats-zieht-nicht-um.test.js`,
+17 clauses, preuves dans `evidence/.../fix-material/`.
+
+**L'asymétrie, et c'est elle qui prouve l'intention.** Les `mat[]` d'un Kasten
+s'éditent sur **deux** écrans, et le fichier le dit lui-même (clause 220,
+l.15625 : « **LA MÊME PORTE QUE LE WOCHENPLAN** »). Côté Wochenplan, `mutMat`
+(l.8131) demande le mois clos par `matSperrt` (l.8121, fondé sur `monatZu`,
+donc sur `abschlussRepository.istGeschlossen`) et refuse en nommant le mois.
+Côté écran Material, `mut` (l.15622) était `(fn)=>updateWeek(wi,fn)` — **rien**.
+Deux écrans, le même acte, une seule garde, et elle n'était pas dans celui-là.
+La maison n'avait donc pas à décider si le matériel d'un mois clos est protégé :
+**elle l'avait décidé**, et un seul des deux écrans le savait.
+
+**Le piège que les trois autres gestes n'avaient pas : l.15694 ne modifie pas
+une ligne, il la DÉPLACE.** `mat[mi].tag=+e.target.value` fait passer une
+position d'un jour à l'autre. Un seul jugement aurait laissé le trou **à
+moitié** :
+
+- juger le seul jour d'**arrivée** laisse **sortir** du matériel d'un mois clos ;
+- juger le seul jour de **départ** laisse **entrer** du matériel dans un mois clos.
+
+Les **deux** mois doivent être ouverts. Le bloc ① du banc joue les deux sens
+pour de vrai, sur la semaine du lundi **28.09.2026** — lundi-mercredi en
+septembre, jeudi-dimanche en octobre — avec son témoin (les deux ouverts : le
+déménagement passe) et sa lecture qui jette (rien n'est refusé).
+
+**Et les trois poussées neuves ont un jour, qui n'est pas « aucun ».**
+« + Material » (l.15733), « alle übernehmen » (l.15749) et « + übernehmen »
+(l.15760) écrivent `{tag:0,…}` — le **lundi** de la semaine affichée. C'est ce
+lundi-là qui est jugé, jamais la semaine en bloc : dans une semaine à cheval,
+son lundi peut être clos quand son vendredi est ouvert, et l'inverse.
+
+**La maille est celle de la maison, et sa réserve aussi.** `mut` reçoit
+désormais son ou ses jours — `mut(fn, ...tage)` — exactement comme `mutMat`
+reçoit son `tagWert`, et il refuse **avant** `updateWeek`, en erreur, au mot du
+Wochenplan. Un appel qui ne passerait aucun jour ne serait pas gardé : c'est la
+réserve que `mutMat` porte déjà (`tagWert!==undefined`), et je ne prétends pas
+l'avoir dépassée. Ce que je fais à la place, c'est la **tenir** : les **six**
+appels de `mut` de cet écran — il n'y en a pas un septième, vérifié — sont
+épinglés **nommément** par le bloc ④, par leur acte, dont celui qui en passe
+deux.
+
+| @@ | ligne | ce qui change |
+|---|---|---|
+| `-15622 +15622` | `App.jsx:15622` | la garde des mois de la semaine, le jour d'une ligne, le jugement par jour, et `mut` qui refuse avant d'écrire |
+| `-15636 +15636` | `App.jsx:15636` | la retouche d'une ligne passe le jour de **cette** ligne |
+| `-15694 +15694` | `App.jsx:15694` | le déplacement passe le jour de **départ ET** d'arrivée |
+| `-15730 +15730` | `App.jsx:15730` | la suppression d'une position passe son jour |
+| `-15733 +15733` | `App.jsx:15733` | « + Material » passe le lundi qu'il écrit |
+| `-15750 +15750` | `App.jsx:15750` | « alle übernehmen » passe le lundi qu'il écrit |
+| `-15762 +15762` | `App.jsx:15762` | « + übernehmen » passe le lundi qu'il écrit |
+
+**Sept remplacements 1:1, ZÉRO ligne ajoutée** : 22 235 avant comme après. La
+garde n'a pas été réécrite — `useZentraleMonatssperre`, `zentralesMonatsUrteil`
+et `monatsSperrSatz` étaient déjà là depuis les gestes A à C. Aucune citation ne
+glisse.
+
+- **Rouge** (`evidence/.../fix-material/rouge.txt`), banc final joué contre le
+  code d'avant (`App.jsx` remis par `git stash`, puis rendu identique —
+  vérifié) : **8 rouges / 9 verts**. Les huit sur le branchement et les six
+  appels ; les neuf verts sont l'autorité jouée dans les deux sens,
+  l'asymétrie et les témoins — ils ne devaient pas bouger.
+- **Vert** (`evidence/.../fix-material/vert.txt`) : **61/61**, les **quatre**
+  bancs X04 ensemble.
+- **Voisins du domaine matériel** (`evidence/.../fix-material/voisins.txt`) :
+  **86 fichiers, 1152 verts, 0 rouge** — tout `src/modules/material`, le verrou
+  de mois du Material côté App, la pastille lettre par lettre.
+- **Registres d'ancres, bancs du Gate Sweep, `bugs947/l01` + `l16`, couloir
+  responsive, S20 Monatsgrenze**
+  (`evidence/.../fix-material/gardes-apres.txt`) : **58 fichiers, 570 verts,
+  0 rouge**.
+- **Gate Sweep, le moteur** : **4206 verts · rot: 0 · ohne: 3197 · ohneTor:
+  68** — inchangé chiffre pour chiffre, pour la **quatrième** fois.
 
 ## L'effet de bord de la mesure — ce n'est PAS à O1
 
