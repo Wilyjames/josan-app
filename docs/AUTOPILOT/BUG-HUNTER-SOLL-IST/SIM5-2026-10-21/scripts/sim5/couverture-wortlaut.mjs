@@ -178,23 +178,65 @@ function mesures(lesTrains) {
 //  Un module absent de cette table n'est PAS devine : il rend null, et la
 //  clause qui n'a que ce module reste « domaine non rattache ».
 // ------------------------------------------------------------
-const DOMAINE_DE_MODULE = {
-  material: "material", kraftstoff: "kraftstoff", fuhrpark: "fuhrpark",
-  unterkunft: "unterkunft", fahrgemeinschaft: "fahrgemeinschaft",
-  ln: "ln", lohn: "lohn", qm: "qm",
-  einsatzsteuerung: "planung", bestaetigung: "planung", durchfuehrung: "planung",
-  zeitbefund: "lohn", abwesenheit: "lohn", abschluss: "lohn",
+//  MODULE -> CHAPITRES DU SOLL QUI L'EXERCENT.
+//
+//  QUATRIEME FAUTE DE CE PROGRAMME, trouvee en tranchant les clauses
+//  192/193/200/203/217 a la demande du coordinateur. Les versions precedentes
+//  ne rattachaient un module qu'aux DIX domaines ayant un train `sim5/kap-*`
+//  dedie. Or le Soll a VINGT-NEUF chapitres : `chat` est joue par le chapitre
+//  23 (« Les collegues communiquent et se passent le travail »),
+//  `dokumentation` par le 20 (« Nous retrouvons le dossier commun et le
+//  Datencenter »), et ainsi de suite. Les clauses qui ne citaient que ces
+//  modules tombaient donc en MODULE_HORS_TRAIN — « aucun chapitre ne
+//  l'exerce » — alors qu'un chapitre les exerce. Encore un faux trou, encore
+//  la meme famille : avoir deduit la carte du monde de la liste des trains au
+//  lieu de la lire dans le Soll.
+//
+//  La table est donc ecrite ici en clair, chaque ligne justifiee par le TITRE
+//  du chapitre, pour pouvoir etre relue et corrigee. Un module absent de cette
+//  table rend [] et sa clause reste nommee, jamais devinee.
+const CHAPITRES_DU_MODULE = {
+  // le monde se pose : metiers, acces, personnes, regles
+  roles: [1], auth: [1], stammdaten: [2],
+  // les documents reclames puis controles, les formations et les vetements
+  verwaltung: [2, 3, 4], pflichten: [3, 4],
+  dateien: [3, 20], datencenter: [3, 20], dokumentation: [20], dokumente: [3, 20],
+  // les projets et la commande
+  projekte: [5, 19],
+  // le planning, puis les reponses des salaries
+  einsatzsteuerung: [6], bestaetigung: [7],
+  // les absences et les demandes
+  abwesenheit: [8, 9], antraege: [8, 10], durchfuehrung: [10, 16],
+  // les moyens
+  fuhrpark: [11], unterkunft: [12], fahrgemeinschaft: [13],
+  material: [14], kraftstoff: [15],
+  // le constat du travail, puis la paie et la cloture
+  zeitbefund: [16], lohn: [26], abschluss: [28], phasec: [28],
+  // le LN, le papier, les factures
+  ln: [17, 18, 19],
+  // la checklist et le QM
+  qm: [21, 22],
+  // la Stellungnahme et les faits
+  notation: [24], audit: [24],
+  // les couts et la rentabilite
+  statistik: [25],
+  // les collegues communiquent et se passent le travail
+  chat: [23], koordination: [23], todo: [23], anschlaege: [23],
+  notifications: [23], verlauf: [23],
+  // Lage Josan, l'assistant et les decisions
+  smart: [27], assistent: [27], ketten: [27], erfahrung: [27],
 };
 
-//  LE TRONC COMMUN — et pourquoi il ne doit JAMAIS compter comme un trou.
-//  Premiere version de ce programme : 215 clauses classees « domaine non
-//  rattache », avec la phrase « l'ecran SIM5 ne l'exerce par aucun chapitre ».
-//  C'etait un CONTRESENS, attrape avant publication. Ces modules sont le tronc
-//  ou vivent presque tous les ecrans — `src/legacy/App.jsx` fait 22 000 lignes
-//  et porte la coque de tous les profils. Une clause citee la est exercee par
-//  BEAUCOUP de chapitres, pas par aucun : elle n'est pas localisable a UN
-//  train, ce qui est l'inverse d'un manque. Les envoyer aux trains comme des
-//  trous, c'est faire semer des ecrans deja couverts.
+//  LES MODULES QUE LA CAMPAGNE N'ATTRIBUE A PERSONNE, nommes par
+//  PERIMETRES-SIM5.md : « Modules non attribues (demo, diagnose, gemeinsam,
+//  pwa, tutorial, tutorial-integriert) : personne n'y touche sans que la
+//  coordination l'ait dit. » Une clause qui ne cite QUE ceux-la n'est pas un
+//  trou d'ecran du jeu : c'est de la machinerie hors scenario. Elle est rendue
+//  a part, nommee, jamais comptee comme un geste a semer.
+const MODULES_NON_ATTRIBUES = new Set([
+  "demo", "diagnose", "gemeinsam", "pwa", "tutorial", "tutorial-integriert",
+]);
+
 const TRONC_COMMUN = new Set(["legacy", "lib", "components", "data", "bancs", "src"]);
 
 //  DOMAINE -> CHAPITRES DU SOLL, et pourquoi cette table existe.
@@ -210,18 +252,6 @@ const TRONC_COMMUN = new Set(["legacy", "lib", "components", "data", "bancs", "s
 //  Le rattachement se lit desormais dans les TITRES DE CHAPITRE du Soll, qui
 //  nomment le domaine en clair. C'est une lecture, elle est donc ecrite ici
 //  pour pouvoir etre relue et corrigee — pas cachee dans une expression.
-const CHAPITRES_DU_DOMAINE = {
-  planung: [6],            // « Nous construisons A B et C dans le planning »
-  ma: [7, 8, 9, 10],       // reponses aux missions, conge, maladie, demandes et Check-in
-  fuhrpark: [11],          // « Fuhrpark prepare puis reprend les vehicules »
-  unterkunft: [12],        // « Unterkunft organise les sejours »
-  fahrgemeinschaft: [13],  // « Fahrgemeinschaft organise puis adapte les trajets »
-  material: [14],          // « Materialwirtschaft equipe les chantiers »
-  kraftstoff: [15],        // « Kraftstoff traite une demande jusqu'au justificatif »
-  lohn: [16, 26, 28],      // heures saisies, la paie, la cloture de semaine et de mois
-  ln: [17, 18, 19],        // le LN signe, le papier et la correction, les factures
-  qm: [21, 22],            // checklist et controle chantier, l'ecart QM et sa mesure
-};
 
 // ------------------------------------------------------------
 //  ⑦ LES DEUX AUTRES SOURCES DE PREUVE, lues dans la couverture DEJA CALCULEE
@@ -257,26 +287,26 @@ function main() {
   const lesMesures = mesures(lesTrains);
   const src = autresSources();
 
-  //  Le rattachement se fait par CHAPITRES_DU_DOMAINE (titres du Soll), jamais
-  //  par le numero du nom de branche : trois trains n'en ont pas (defaut du 22.10).
-  const etapesParDomaine = new Map();
-  for (const d of Object.keys(CHAPITRES_DU_DOMAINE)) {
-    const chs = CHAPITRES_DU_DOMAINE[d];
-    etapesParDomaine.set(d, lesEtapes.filter((e) => chs.includes(e.chapitre)));
+  //  GARDE DE COHERENCE. Un module de la table qui pointerait un chapitre
+  //  inexistant au Soll est une faute de la table, pas un fait du monde : il
+  //  se dit tout de suite. Le silence est ce qui a laisse passer les trois
+  //  fautes precedentes.
+  const chapitresDuSoll = new Set(lesEtapes.map((e) => e.chapitre));
+  const faux = [];
+  for (const [mod, chs] of Object.entries(CHAPITRES_DU_MODULE)) {
+    for (const c of chs) if (!chapitresDuSoll.has(c)) faux.push(`${mod}->ch${c}`);
   }
-  const domainesSansEtape = [...etapesParDomaine.entries()].filter(([, v]) => !v.length).map(([k]) => k);
-  if (domainesSansEtape.length) {
-    process.stderr.write(`ATTENTION domaine(s) sans aucune etape au Soll : ${domainesSansEtape.join(", ")}\n`);
-  }
+  if (faux.length) process.stderr.write(`ATTENTION la table pointe des chapitres absents du Soll : ${faux.join(", ")}\n`);
 
   const sortie = lesClauses.map((c) => {
     const fichiers = [...(lesCitations.get(c.n) || [])].sort();
     const modules = [...new Set(fichiers.map(moduleDe))].sort();
-    const domaines = [...new Set(modules.map((m) => DOMAINE_DE_MODULE[m]).filter(Boolean))];
+    const domaines = [...new Set(modules.flatMap((m) => CHAPITRES_DU_MODULE[m] || []))].sort((a, b) => a - b);
+    const nonAttribues = modules.filter((m) => MODULES_NON_ATTRIBUES.has(m));
 
     const candidates = [];
     for (const d of domaines) {
-      for (const e of etapesParDomaine.get(d) || []) {
+      for (const e of lesEtapes.filter((x) => x.chapitre === d)) {
         candidates.push({
           etape: e.id, chapitre: e.chapitre, titre: e.titre, scope: e.scope,
           acteurs: e.acteurs, instances_au_contrat: e.instances,
@@ -307,6 +337,10 @@ function main() {
       verdict = "NON_LOCALISABLE_TRONC_COMMUN";
       confiance = "FAIT MECANIQUE — ET L'INVERSE D'UN MANQUE";
       pourquoi = `citee dans le tronc commun (${tronc.join(", ")}), ou vivent presque tous les ecrans. Elle est donc exercee par BEAUCOUP de chapitres, pas par aucun : non localisable a un train. Ne pas distribuer comme un trou.`;
+    } else if (domaines.length === 0 && nonAttribues.length && nonAttribues.length === modules.filter((m) => !TRONC_COMMUN.has(m)).length) {
+      verdict = "MODULE_NON_ATTRIBUE";
+      confiance = "FAIT MECANIQUE";
+      pourquoi = `citee seulement dans ${nonAttribues.join(", ")}, que PERIMETRES-SIM5.md declare NON ATTRIBUE (« personne n'y touche sans que la coordination l'ait dit »). C'est de la machinerie hors scenario, pas un ecran du jeu : nommee, jamais a semer.`;
     } else if (domaines.length === 0) {
       verdict = "MODULE_HORS_TRAIN";
       confiance = "FAIT MECANIQUE";
@@ -344,6 +378,7 @@ function main() {
     comptes: {
       aucune_preuve_du_tout: compte("AUCUNE_PREUVE_DU_TOUT"),
       module_hors_train: compte("MODULE_HORS_TRAIN"),
+      module_non_attribue: compte("MODULE_NON_ATTRIBUE"),
       aucune_instance: compte("AUCUNE_INSTANCE"),
       preuve_par_dossier: compte("PREUVE_PAR_DOSSIER"),
       preuve_hors_du_code: compte("PREUVE_HORS_DU_CODE"),
@@ -364,7 +399,7 @@ function main() {
         quand: "APRES la premiere publication, et APRES distribution a sept trains",
         quoi: "43 clauses classees AUCUNE_INSTANCE. Il n'en reste ZERO apres correction : les 43 etaient un defaut de ce programme, pas des trous.",
         pourquoi_c_etait_faux: "le rattachement etape -> domaine lisait le NUMERO dans le nom de la branche de train (sim5/kap-14-material -> 14). Trois branches n'en portent pas — kap-ln, kap-lohn, kap-ma — donc aucune etape ne s'est rattachee aux domaines ln, lohn et ma. La clause 161 l'a revelee : classee sans instance alors que HUIT fichiers la citent, dont un banc qui porte son nom.",
-        etat: "CORRIGE — le rattachement se lit desormais dans les TITRES DE CHAPITRE du Soll (table CHAPITRES_DU_DOMAINE, ecrite en clair dans la source)",
+        etat: "CORRIGE — le rattachement se lit dans les TITRES DE CHAPITRE du Soll (table CHAPITRES_DU_MODULE, ecrite en clair dans la source)",
         consequence_a_relayer: "la liste des trous passe de 67 a 24 clauses (3 sans aucune preuve + 21 module hors train). Les 43 distribuees aux sept trains sont a RAPPELER : les envoyer semerait des ecrans deja couverts.",
       },
       {
@@ -377,7 +412,8 @@ function main() {
       },
     ],
     trains_lus: lesTrains.map((t) => t.branche),
-    modules_rattaches_a_un_domaine: DOMAINE_DE_MODULE,
+    chapitres_du_module: CHAPITRES_DU_MODULE,
+    modules_non_attribues: [...MODULES_NON_ATTRIBUES],
   };
 
   writeFileSync(join(RUN, "COUVERTURE-WORTLAUT.json"), JSON.stringify({ resume, clauses: sortie }, null, 1) + "\n");
@@ -412,7 +448,8 @@ function markdown(resume, sortie) {
   l.push("| verdict | clauses | ce que ca veut dire |");
   l.push("|---|---|---|");
   l.push(`| AUCUNE_PREUVE_DU_TOUT | ${resume.comptes.aucune_preuve_du_tout} | **la vraie dette** : aucune citation au code, et la couverture calculee ne lui trouve ni Revier ni dossier |`);
-  l.push(`| MODULE_HORS_TRAIN | ${resume.comptes.module_hors_train} | citee dans un module reel qu'aucun train SIM5 ne porte — **fait mecanique** |`);
+  l.push(`| MODULE_HORS_TRAIN | ${resume.comptes.module_hors_train} | citee dans un module reel qu'aucun chapitre du Soll n'exerce — **fait mecanique** |`);
+  l.push(`| MODULE_NON_ATTRIBUE | ${resume.comptes.module_non_attribue} | citee seulement dans demo/diagnose/gemeinsam/pwa/tutorial — hors scenario par decision — **pas un trou** |`);
   l.push(`| AUCUNE_INSTANCE | ${resume.comptes.aucune_instance} | son domaine n'a aucune etape au Soll — **fait mecanique** |`);
   l.push(`| PREUVE_PAR_DOSSIER | ${resume.comptes.preuve_par_dossier} | pas de citation dans src, mais un dossier de Revier la cite — **pas un trou** |`);
   l.push(`| PREUVE_HORS_DU_CODE | ${resume.comptes.preuve_hors_du_code} | prouvee par une revendication de Revier (clause 491) — **pas un trou** |`);
