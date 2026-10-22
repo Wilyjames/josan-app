@@ -167,3 +167,41 @@ rail, et le banc le dit dans son propre commentaire.
 `COORDINATION.md` (`d21ac68f5`, 22.10 à 22 h 02, par délégation de Wilfrid),
 pour les ordres A19 et sur `sim5/korrektur-o4`. Les trois réserves tenues :
 **rien d'appliqué, rien de déployé, aucun droit touché.**
+
+---
+
+## 7. La clef demandée n'existe pas — et je le dis plutôt que de la mimer
+
+Le signalement relayé demande l'idempotence **par `(an, typ, véhicule,
+échéance)`**. Je ne l'ai pas livrée, et voici la mesure qui explique pourquoi.
+
+**La table `notifications` n'a aucune colonne pour un véhicule ni pour une
+échéance.** Ses colonnes sont, en tout :
+
+```
+id · empfaenger_id · typ · prioritaet · titel · text · ref_tabelle · ref_id
+gelesen_am · bestaetigt_am · push_gesendet_am · created_at
++ ajoutées ensuite : an · quelle_id · ziel · daten · source_id
+  push_ergebnis · push_versuche · abgelehnt_am
+```
+
+Le véhicule et l'échéance ne vivent **nulle part comme données** : ils sont
+enfouis dans la chaîne `quelle_id` que le **client** compose
+(`fz-tuev:<id>:<tuevBis>:<étage>:<an>`) et dans le texte lisible. Une
+idempotence sur ce quadruplet exigerait donc soit de **découper une chaîne
+cliente** dans une contrainte serveur — une clef qui dépend du format d'un
+appelant est une clef qu'un appelant peut casser —, soit **deux nouvelles
+colonnes sur une table vivante**, c'est-à-dire une migration de **schéma** :
+`BLANC-O4-NOTIF-01`, pas un geste que je prends seul.
+
+Et `an` n'est même pas disponible là où la règle doit vivre :
+`notification_upsert` reçoit `p_empfaenger` — **un profil déjà résolu** — et
+aucun `p_an` (signature vérifiée, 9 paramètres).
+
+**Ce que j'ai livré à la place est plus étroit et vérifiable :** l'idempotence
+sur `(empfaenger_id, typ, titel, text, ziel)`, c'est-à-dire sur **ce que la
+personne voit**. Pour un rappel TÜV, `titel` + `text` portent déjà le véhicule
+(« KL-VT 2607 ») et l'échéance (« 2026-11-20 ») : le quadruplet demandé est
+**contenu** dans le mien, sans ajouter une colonne ni dépendre du format d'un
+client. C'est la même règle, prise par le seul bout que le schéma actuel
+permette de tenir.
