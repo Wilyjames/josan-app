@@ -725,3 +725,14 @@ O6 (FUHRPARK-02) et l'integrateur attendent la fin de la suite, comme promis.
 (4) Cloud : a venir au signal de Wilfrid, UN agent d'essai d'abord
 (mesure + modification), compte prete `p-rolle-qm` (train QM bloque sur S028,
 rendu des l'essai fini).
+
+**13 h 10, une ligne s'est arretee a tort sur le mot « signal ».** O2 a lu dans
+ce journal « les agents cloud ne partent qu'a son signal » et s'est cru vise :
+il a rendu un inventaire d'Umgebung et n'a pas touche son lot. Clarification,
+valable pour TOUTES les lignes : **le signal de Wilfrid ne concerne QUE le
+depart des agents CLOUD. Les lignes locales travaillent sans attendre**, c'est
+le mot de Wilfrid lui-meme (« continue ce travail la ou il a ete laisser »,
+« finir le plus vite possible »). O2 relance avec cette clarification en tete
+de brief. Au passage, son inventaire a confirme : jonction vers josan-pose
+saine, vitest 4.1.11, hooks armes, et cpu/nichts-wartet-auf-ok lu en seule
+lecture pour la composition des deux lots.
