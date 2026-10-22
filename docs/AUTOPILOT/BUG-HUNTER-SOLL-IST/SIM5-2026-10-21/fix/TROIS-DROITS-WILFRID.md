@@ -240,6 +240,57 @@ en écriture — c'est le fichier d'O1.)
 
 ---
 
+## 6 bis. CORRECTION DE MON PROPRE RAPPORT — le volet Tank n'est PAS atteignable
+
+**J'ai annoncé « train 2 » pour les trois droits. C'est faux pour le volet Tank,
+et je le corrige ici plutôt que de le laisser passer.**
+
+Après la livraison, en instruisant le lot suivant, j'ai lu
+`KraftstoffFuelView` (`src/legacy/App.jsx:15018`) :
+
+```js
+const kann = ["master","chefin","kraftstoff"].includes(drole||"");   // l.15020
+const lt   = useLeitstand({ enabled: kann });                        // l.15024
+…
+if (!kann) return <KraftstoffView {...props}/>;                      // l.15052
+```
+
+Le QM a bien la vue `fuel` — ma clause ① le mesure correctement, et le menu
+affiche l'entrée. **Mais `kann` est faux pour lui**, donc le Leitstand qui porte
+la file des Tankanfragen n'est **même pas chargé** (`useLeitstand`, plus quatre
+`useQuery` en `enabled: kann`), et l'écran lui rend `KraftstoffView` — qui n'est
+pas la file. **Le QM atteint un écran, pas sa file.**
+
+Donc l'ordre du §0 bis l. 280 (23 h 20, « acces au anfrage de tank ») **n'est pas
+satisfait par la matrice seule.** Ce qui reste vrai, et que le banc prouve :
+
+| volet du droit | atteignable par `roles.js` seul ? |
+|---|---|
+| QM → Urlaub (`antr`, `abwesenheiten`) | **oui** — train 2 |
+| Einsatzleiter → Stammdaten (`stamm`) | **oui** — train 2 |
+| Einsatzleiter → Unterkunft | **oui**, déjà acquis |
+| **QM → Tankanfragen** | **NON — App.jsx:15020, train 3, O1** |
+
+**Et ma première version du routage était trop petite.** J'avais routé
+`App.jsx:4376` comme une *question sur un badge* (« son compteur vivant ne
+s'allume pas »). Ce n'est pas le compteur qui manque, c'est **la file**. L'entrée
+de `ROUTAGE.jsonl` est corrigée en conséquence, et elle n'est plus une question
+mais un **bloquant**.
+
+**Ce que je propose à O1** (sans le coder — `App.jsx` m'est interdit) : le mot
+`kann` mélange deux choses, « qui peut AGIR sur le Leitstand » et « qui peut le
+VOIR ». Les séparer : un `siehtLeitstand` (master, chefin, kraftstoff, **qm**)
+pour le chargement et l'affichage, et `kann` inchangé pour les gestes. Sinon le
+QM lit une file vide, et le droit de Wilfrid reste une ligne morte dans la
+matrice.
+
+**Pourquoi ce constat n'est PAS écrit en clause de banc.** Une assertion qui
+épinglerait l'absence du QM dans `kann` deviendrait **rouge le jour où O1
+corrige** — un piège posé sous les pieds d'une autre ligne. Le fait vit donc ici
+et dans `ROUTAGE.jsonl`, pas dans une clause.
+
+---
+
 ## 7. DEUX QUESTIONS POUR WILFRID — « lire » et « décider » sont deux droits
 
 **① L'écriture, pour le QM.** `docs/ANFORDERUNGEN-WORTLAUT.md` ne nomme **aucun**

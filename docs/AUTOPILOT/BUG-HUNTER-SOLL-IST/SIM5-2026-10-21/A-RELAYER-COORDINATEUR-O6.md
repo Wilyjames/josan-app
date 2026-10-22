@@ -107,3 +107,72 @@ et le **critère du DOPPELBELEG à écrire dans le concept du fix AVANT de coder
 **Non commencé.**
 
 Fix complet : `fix/TROIS-DROITS-WILFRID.md`
+
+
+---
+
+# AJOUT — DEUX CHOSES À CORRIGER DANS CE QUE JE T'AI DIT
+
+## ① « Train 2 pour les trois droits » était FAUX pour le volet Tank
+
+En instruisant le lot suivant j'ai lu `KraftstoffFuelView` (`App.jsx:15018`) :
+
+```js
+const kann = ["master","chefin","kraftstoff"].includes(drole||"");   // l.15020
+const lt   = useLeitstand({ enabled: kann });                        // l.15024
+if (!kann) return <KraftstoffView {...props}/>;                      // l.15052
+```
+
+Le QM a bien la vue `fuel` et l'entrée paraît au menu — ma clause ① le mesure
+juste. **Mais `kann` est faux pour lui** : le Leitstand qui porte la file des
+Tankanfragen n'est **même pas chargé**, et l'écran lui rend `KraftstoffView`, qui
+n'est pas la file. **Le QM atteint un écran, pas sa file.** L'ordre de 23 h 20
+n'est donc **pas satisfait** par la matrice seule.
+
+| volet | train |
+|---|---|
+| QM → Urlaub, Einsatzleiter → Stammdaten, → Unterkunft | **train 2** (confirmé) |
+| **QM → Tankanfragen** | **train 3 — App.jsx:15020, O1** |
+
+**Et mon routage était trop petit** : j'avais routé `App.jsx:4376` comme une
+*question sur un badge*. Ce n'est pas le compteur qui manque, c'est la **file**.
+L'entrée de `ROUTAGE.jsonl` est corrigée : plus une question, un **bloquant**.
+Proposition à O1 (non codée) : `kann` mélange « qui peut AGIR » et « qui peut
+VOIR » ; séparer un `siehtLeitstand` (master, chefin, kraftstoff, **qm**) pour le
+chargement et l'affichage, `kann` inchangé pour les gestes.
+
+Ce constat n'est **pas** écrit en clause de banc à dessein : une assertion
+épinglant l'absence du QM dans `kann` deviendrait rouge **le jour où O1 corrige**
+— un piège sous les pieds d'une autre ligne.
+
+## ② Pour le lot (a)+(b), le code contredit deux de tes indications
+
+**Qui décide l'Urlaub.** Tu dis « Verwaltung/Disposition ». Le code dit autre
+chose — `App.jsx:13202-13206`, `darfEntscheiden` dans `function Antraege` :
+krank `[einsatzleiter, chefin, teamleiter, master]` · urlaub
+`[chefin, teamleiter, master, lohn]` · sinon `[chefin, teamleiter, master]`.
+**La Verwaltung n'y est pas**, bien qu'elle écrive le domaine `antraege`. Le
+Nachfassen notifiera **ceux que le code nomme**. Pour les Tankanfragen, Kraftstoff
+n'a aucune liste de rôles en dur : les décideurs sont les porteurs du domaine
+d'écriture `kraftstoff` = `[master, chefin, kraftstoff]`.
+
+**Le Nachfassen existe déjà dans la maison** — et il porte déjà la doctrine de
+Wilfrid : `src/modules/unterkunft/logic.js:300-345`, « on alerte, on ne décide
+pas ; c'est une question ». Je le **réemploie** au lieu d'en poser un second
+(doctrine n°326). Trois leçons que j'en tire et que je porterai :
+un **seuil nommé unique** ; l'échéance comptée **depuis le dernier regard**
+(sinon la cloche resonne à l'identique et on apprend à ne plus la lire — donc un
+Nachfassen du QM doit **réarmer** l'horloge) ; et le calcul **en jours, jamais en
+millisecondes** (au changement d'heure une semaine dure 169 h).
+
+**Une question à trancher avant de coder, et je ne la tranche pas seul.** Wilfrid
+a dit « ce qui n'a pas été vite **répondu** ». Dans `antraege`, `rueckfrage` et
+`kollege` attendent **le Mitarbeiter ou un collègue**, pas la maison : une demande
+en Rückfrage *a reçu* une réponse. Les marquer reprocherait à la maison le retard
+d'un autre. Je propose de **ne marquer que `beantragt` et `pruefung`**, et de
+l'écrire dans le concept. Dis-moi si Wilfrid veut l'inverse.
+
+**Train pressenti pour (a)+(b)** : la logique (âge, seuil, porte Nachfassen,
+torWache, Verlauf) en module/lib → **train 2** ; l'affichage du marquage sur la
+file **Urlaub** exige `App.jsx` (`function Antraege` y est **définie**, l. 13197),
+donc **train 3 / O1** pour ce volet. À confirmer avant de coder.
