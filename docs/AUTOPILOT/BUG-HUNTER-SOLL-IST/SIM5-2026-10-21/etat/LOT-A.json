@@ -193,7 +193,9 @@
     "voisins_rejoues_SOUS_LA_SERRURE": "banc A17 + src/modules/statistik + src/modules/lohn, --maxWorkers=1 : 221 fichiers, 2524 tests, TOUT VERT (191 s). Preuve : evidence/A17-KOSTEN/voisins-sous-la-serrure.txt",
     "gardes_du_dictionnaire_rejouees_parce_que_la_fusion_a_touche_i18n": "13 gardes d'integrite du dictionnaire + le banc qui possede les trois clefs CONF2 : 12 verts, UN ROUGE — n°337 ⑧. Il n'est NI de ma fusion NI de la serrure : mesure sur deux bases nues, il est deja rouge sur la tete d'Istzeiten `3f46457fe` et sur ma propre tete d'avant la fusion `b77cf3921`, et ABSENT de train-2 et de r26. Voir la ligne `rouge_n337_pas_ma_ligne`.",
     "interdits_tenus": "Aucun rouge masque — le n°337 est nomme, mesure sur base nue et porte avec son remede. Aucun delai releve. Aucune dependance ajoutee. `src/diagnose/gate-sweep.json` non touche. Aucun compte staging, aucun navigateur, aucun deploiement, jamais la production (la serrure est precisement la pour ca).",
-    "preuves": "evidence/FUSION-R26-DANS-KOSTEN/les-quatre-conflits.md"
+    "preuves": "evidence/FUSION-R26-DANS-KOSTEN/les-quatre-conflits.md",
+    "gate_sweep_sur_la_tete_de_fusion": "679 portes, gruen 4245, rot 0, ohne 3224, ohneTor 68. Le registre `src/diagnose/gate-sweep.json` n'a pas bouge d'un octet apres la passe : l'outil l'a reecrit identique, aucune main dedans. (Les comptes montent par rapport a mes rapports d'avant la fusion — 673 / 4206 / 3197 / 69 — parce que la fusion apporte les portes de r26 ET celles d'Istzeiten. Ce qui ne bouge pas, et qui est le point : rot 0.)",
+    "tete_poussee": "f649cd2ef (fusion 981895b6f + ce rapport)"
   },
   "rouge_n337_pas_ma_ligne": {
     "quoi": "n°337 ⑧ « digue de famille : les valeurs sans signes ne se multiplient pas » — le roumain compte SEPT valeurs nues pour un plafond fige a SIX.",
