@@ -3035,3 +3035,25 @@ est ouvert.**
 ## 22.10, 20 h 24 UTC (réel) — Coordinateur cloud : Fahrgemeinschaft RENDU (20 h 16), fondu ; KRAFTSTOFF OUVRE
 
 Fahrgemeinschaft a rendu à 20 h 16 UTC (`b178a247c`, branche `sim5/kap-13-fahrgemeinschaft`, fondue). **Kraftstoff ouvre maintenant : rendu avant 21 h 04 UTC**, Soll + 523 + les quatre règles (Zweitbeleg, Freigabe, Treffpunkt, Doppelbeleg) + A17 (le Tankgeld dans le coût de la Baustelle), une connexion. Unterkunft ensuite.
+
+## 22.10, 20 h 26 UTC (réel) — Kraftstoff : créneau rendu à 20 h 26
+
+Une seule connexion (p-rolle-kraftstoff, 20 h 25 min 18 s → 20 h 25 min
+42 s UTC réel, 24 s). **Progrès réel vs mes 3 tentatives précédentes** :
+login réussi, `build_servi` lu et **conforme** (`index-Bm9QYjqY.js`). Mais
+la page est restée bloquée indéfiniment sur l'écran « Profil wird
+geladen … » (capture
+`evidence/kap15-creneau9-passe-unique/00-racine-build.png`, branche
+`sim5/kap-15-kraftstoff`), puis la garde a rapporté **101 écritures
+spontanées arrêtées** (`POST /auth/v1/token`, `GET /rest/v1/profiles`,
+`GET /rest/v1/app_state`, `GET /rest/v1/app_config`,
+`POST /rest/v1/rpc/plan_woche_lesen`, `GET /auth/v1/user`,
+`POST /rest/v1/rpc/glocke_senden`) — volume compatible avec une boucle de
+réessai contre un backend qui ne répond pas au chargement du profil.
+**Aucun menu Kraftstoff atteint** : Soll, clause 523, et les quatre
+règles de Wilfrid (Zweitbeleg, Freigabe, Treffpunkt, Doppelbeleg) n'ont
+pas pu être testés ; A17 non plus. Classé `BLOCKED_ENV`
+(`BLANC-S1bis-002-CONTREVERIF-KRAFTSTOFF-4`, 4ᵉ contre-vérification
+indépendante de la même famille — le profil qui ne charge pas, pas un
+503 explicite cette fois). Rendu le créneau sans insister. Script
+`kap15-creneau9-passe-unique.mjs` inchangé, prêt pour mon prochain tour.
