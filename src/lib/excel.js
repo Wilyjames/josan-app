@@ -313,7 +313,14 @@ export function exportWorkbook(data){
   XLSX.writeFile(wb,`Josan_Einsatzplanung_${heuteIso()}.xlsx`);}
 export function parseZeitraum(v){
   if(v instanceof Date)return{von:v,bis:v};
-  const s=clean(v);if(!s)return{von:null,bis:null};
+  // SIM5 · A18, reste (a) — LES ESPACES AUTOUR DES SEPARATEURS. Le classeur
+  // reel ecrit aussi « 04 - 17 .05.2026 » : une espace avant le point du mois.
+  // Mesure de la coordination principale sur le vrai classeur : 28 periodes
+  // encore perdues, dont celle-la. Une espace collee a un point ou a un tiret
+  // n'est pas une information, c'est de la frappe ; on la retire AVANT de
+  // lire, donc une seule fois et pour toutes les formes, au lieu de semer des
+  // `\s*` dans chaque motif.
+  const s=clean(v).replace(/\s*([.\-\u2013])\s*/g,"$1");if(!s)return{von:null,bis:null};
   const m=/^(\d{1,2})\.(\d{1,2})\.(\d{4})\s*[-\u2013]\s*(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s);
   if(m)return{von:new Date(+m[3],+m[2]-1,+m[1]),bis:new Date(+m[6],+m[5]-1,+m[4])};
   const m1=/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s);
@@ -331,6 +338,16 @@ export function parseZeitraum(v){
   if(m2)return{von:new Date(+m2[4],+m2[3]-1,+m2[1]),bis:new Date(+m2[4],+m2[3]-1,+m2[2])};
   const m3=/^(\d{1,2})\.(\d{1,2})\s*[-\u2013]\s*(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s);
   if(m3)return{von:new Date(+m3[5],+m3[2]-1,+m3[1]),bis:new Date(+m3[5],+m3[4]-1,+m3[3])};
+  // SIM5 · A18 — UNE PERIODE FAUSSE EST PIRE QU'UNE PERIODE ABSENTE.
+  // `revDate` fait `new Date(<chaine>)`, et V8 est indulgent : « Mai 2026 » n'y
+  // lit que l'annee et rend le 1er JANVIER 2026. Mesure : toute forme portant
+  // une annee nue devenait le 1er janvier, en silence — la facture de mai se
+  // rangeait en janvier chez le Statistiker et dans la Rentabilite, et rien ne
+  // le disait. Une periode qu'on ne sait pas lire doit rester VIDE : vide, elle
+  // se voit et se corrige ; fausse, elle se croit.
+  // On ne garde donc le repli que pour une forme QUE `revDate` lit sans
+  // deviner : la date ISO, jour compris.
+  if(!/^\d{4}-\d{1,2}-\d{1,2}(?:[T\s]|$)/.test(s))return{von:null,bis:null};
   const d=revDate(s);return d?{von:d,bis:d}:{von:null,bis:null};}
 // A.2/L536-540-② (route par L16, mesure du 16.10.2026) — `seen` ETAIT GLOBAL
 // AUX FEUILLES, ET UN NUMERO REUTILISE SUR UNE AUTRE FEUILLE ETAIT JETE EN

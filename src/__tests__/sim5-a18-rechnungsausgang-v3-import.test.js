@@ -24,6 +24,7 @@
 import { describe, it, expect } from "vitest";
 import * as XLSX from "xlsx";
 import { parseRegister, parseZeitraum } from "../lib/excel.js";
+import { rowAnrs } from "../modules/ln/rechnung.js";
 
 //  La forme du v3 : cinq lignes de KPI, une ligne vide, l'en-tête en ligne 7.
 const KPI = [
@@ -165,5 +166,86 @@ describe("A18 ④ le cas Nr 2541 : l'Erlös suit l'encaissé, au centime", () =>
     ])]]));
     expect(r.eingNetto, "c'est cette somme que le Statistiker et la Rentabilität doivent lire").toBe(2499.36);
     expect(r.netto).toBe(2974.24);
+  });
+});
+
+// ============================================================
+//  LES TROIS RESTES MESURÉS PAR LA COORDINATION PRINCIPALE SUR LE VRAI
+//  CLASSEUR (lecture seule) — rejoués ici sur fixture SYNTHÉTIQUE.
+// ============================================================
+describe("A18 ⑤ reste (a) — l'espace collée au séparateur", () => {
+  it("« 04 - 17 .05.2026 » se lit comme « 04 -17.05.2026 »", () => {
+    const jour = (d) => d && [d.getFullYear(), d.getMonth() + 1, d.getDate()].join("-");
+    const a = parseZeitraum("04 - 17 .05.2026");
+    expect(jour(a.von), "une espace avant le point du mois n'est pas une information").toBe("2026-5-4");
+    expect(jour(a.bis)).toBe("2026-5-17");
+    //  Et la forme pleine, espacée elle aussi, continue de se lire.
+    const b = parseZeitraum("04.05.2026 - 17.05.2026");
+    expect(jour(b.von)).toBe("2026-5-4");
+    expect(jour(b.bis)).toBe("2026-5-17");
+  });
+
+  it("une période qu'on ne sait PAS lire reste vide — elle ne devient pas le 1er janvier", () => {
+    //  TROUVÉ EN MESURANT LE RESTE (a), ET PIRE QUE LUI. `revDate` fait
+    //  `new Date(<chaîne>)`, et V8 est indulgent : « Mai 2026 » n'y lit que
+    //  l'année et rendait le 1er JANVIER 2026. La facture de mai se rangeait
+    //  donc en janvier chez le Statistiker et dans la Rentabilität, sans que
+    //  rien le dise. Une période vide se voit et se corrige ; une période
+    //  fausse se croit.
+    expect(parseZeitraum("Mai 2026")).toEqual({ von: null, bis: null });
+    expect(parseZeitraum("2026")).toEqual({ von: null, bis: null });
+    expect(parseZeitraum("KW 20")).toEqual({ von: null, bis: null });
+    //  La forme ISO, que `revDate` lit sans deviner, reste acceptée.
+    const iso = parseZeitraum("2026-05-04");
+    expect(iso.von && iso.von.getFullYear()).toBe(2026);
+  });
+});
+
+describe("A18 ⑥ reste (b) — « bez. » avec un encaissé de zéro : facture à 0 € ou perte ?", () => {
+  //  MESURÉ, PAS SUPPOSÉ. Avec un statut « bez. », `eingNetto` ne peut valoir
+  //  0 que si le NETTO lui-même se lit 0. Les trois chemins ci-dessous sont
+  //  tout ce que le code permet, et DEUX d'entre eux rendent le même 0 : le
+  //  registre seul ne peut donc pas distinguer une vraie facture à 0 € d'un
+  //  montant que le lecteur de nombre n'a pas su lire. Le discriminant n'est
+  //  pas ici, il est dans la CELLULE de la facture 2688.
+  const ligne = (netto, eingB, brutto, status) => parseRegister(mappe([["Mai 2026", blatt([
+    ["2688", null, "Baustelle Nord", "Kunde A", netto, brutto, eingB, 0, status, "04.05.2026", "04.05.2026", 2026],
+  ])]]))[0];
+
+  it("chemin ① — une vraie facture à 0 € payée rend bien 0", () => {
+    const r = ligne(0, 0, 0, "bez.");
+    expect(r.netto).toBe(0);
+    expect(r.eingNetto).toBe(0);
+  });
+
+  it("chemin ② — un montant ILLISIBLE rend le MÊME 0, et c'est l'ambiguïté", () => {
+    //  `geldAusZelle` rend 0 pour l'illisible (`zahlAusZelle` → NaN → 0).
+    //  « 2.974,24 EUR » en est : le lecteur retire l'espace, l'euro et le
+    //  pourcent, pas le mot « EUR ».
+    const r = ligne("2.974,24 EUR", 0, 0, "bez.");
+    expect(r.netto, "le montant n'est pas lu, et il vaut zéro sans le dire").toBe(0);
+    expect(r.eingNetto).toBe(0);
+  });
+
+  it("chemin ③ — un encaissé vide avec un brut connu rend le NETTO, pas zéro", () => {
+    //  C'est la réparation du défaut 51, et elle tient : ce chemin-ci ne peut
+    //  donc pas expliquer un eingNetto de 0 sur une facture « bez. ».
+    const r = ligne(500, 0, 595, "bez.");
+    expect(r.eingNetto).toBe(500);
+  });
+});
+
+describe("A18 ⑦ reste (c) — le rapprochement marche sans A-Nummer", () => {
+  it("une ligne sans Objekt entre, porte un anr vide, et se rapproche par le NOM du chantier", () => {
+    const [r] = parseRegister(mappe([["Mai 2026", blatt([
+      ["2700", null, "Baustelle Nord", "Kunde A", 900, 1071, 1071, 0, "bez.", "04.05.2026", "04.05.2026", 2026],
+    ])]]));
+    expect(r.nr, "le numéro suffit à faire exister la facture").toBe("2700");
+    expect(r.anr, "sans Objekt, l'A-Nummer est vide — pas absente, vide").toBe("");
+    //  `matchtBaustelle` de ln/rechnung.js est « anr OU nom du chantier » :
+    //  sans A-Nummer, c'est le nom qui rapproche, et `rowAnrs` doit rendre une
+    //  liste VIDE pour que le `some(...)` cède la main au nom au lieu de jeter.
+    expect(rowAnrs(r), "une liste vide laisse le nom du chantier rapprocher").toEqual([]);
+    expect(r.baustelle).toBe("Baustelle Nord");
   });
 });

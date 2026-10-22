@@ -85,3 +85,79 @@ machine.
 `src/diagnose/gate-sweep.json` n'est pas dans ce commit : son seul écart est
 l'horodatage et un `n` de preuve d'une porte d'`antraege` qui passe de 2 à 1 —
 `src/lib/excel.js` ne touche aucune porte, donc cet écart n'est pas le mien.
+
+---
+
+# Les trois restes, mesurés par la coordination sur le vrai classeur
+
+Vérification en lecture seule (`d39b3b45a`) : 695 lignes, 0 `SUMME`,
+2541 = 2 499,36 €, périodes perdues **408 → 28**. Trois restes à fermer.
+
+## (a) l'espace collée au séparateur — CORRIGÉ
+
+Le classeur écrit aussi « 04 - 17 .05.2026 » : une espace **avant le point du
+mois**. Une espace collée à un point ou à un tiret n'est pas une information,
+c'est de la frappe. Elle est retirée **avant** la lecture, une fois et pour
+toutes les formes, au lieu de semer des `\s*` dans chaque motif.
+
+## ET CE QUE LE RESTE (a) A FAIT TROUVER, QUI EST PIRE — CORRIGÉ
+
+`parseZeitraum` se rabattait sur `revDate`, qui fait `new Date(<chaîne>)`.
+**V8 est indulgent** : « Mai 2026 » n'y lit que l'année et rendait le
+**1er JANVIER 2026**. Toute forme portant une année nue devenait donc le 1er
+janvier, **en silence** : la facture de mai se rangeait en janvier chez le
+Statistiker et dans la Rentabilität, et rien ne le disait. Ce n'était pas une
+période *perdue* — c'était une période *fausse*, et une période vide se voit
+et se corrige quand une période fausse se croit.
+
+Le repli ne vaut plus que pour la forme ISO, celle que `revDate` lit sans
+deviner. `revDate` lui-même n'est pas touché : seul le moment où
+`parseZeitraum` s'en sert a changé, et `parseZeitraum` n'a qu'**un** appelant
+en production.
+
+**Les 27 autres périodes perdues ne sont pas devinables d'ici.** Il me faut
+leurs chaînes brutes distinctes (ce sont des dates, pas des données de client :
+les lister ne livre rien).
+
+## (b) la facture 2688, « bez. » avec un encaissé de zéro — MESURÉ, PAS CORRIGÉ
+
+Avec un statut « bez. », `eingNetto` **ne peut** valoir 0 que si le NETTO se
+lit 0. Les trois chemins que le code permet sont posés en clauses, et deux
+rendent le même 0 :
+
+| chemin | ce qui est écrit | `netto` | `eingNetto` |
+|---|---|---|---|
+| ① vraie facture à 0 € payée | `0` | 0 | 0 |
+| ② montant **illisible** | « 2.974,24 EUR » | **0** | **0** |
+| ③ encaissé vide, brut connu | `500` / brut 595 | 500 | **500** |
+
+`geldAusZelle` rend **0 pour l'illisible** (`zahlAusZelle` → NaN → 0), et
+« 2.974,24 EUR » en est : le lecteur retire l'espace, l'euro et le pourcent,
+pas le mot « EUR ». Le chemin ③ est la réparation du défaut 51, et elle tient
+— donc il n'explique pas un `eingNetto` de 0 sur une facture payée.
+
+**Conclusion, et c'est une mesure, pas une supposition : le registre seul ne
+peut pas distinguer ① de ②.** Le discriminant est la CELLULE Netto de 2688, à
+lire en lecture seule sur le classeur : un `0` numérique, ou autre chose.
+
+**Ce que je n'ai pas fait, et pourquoi.** Faire propager l'illisible
+(`geldAusZelle` qui cesse de rendre 0) toucherait **toutes** les colonnes
+d'argent du registre, bien au-delà d'A18. La réparation proportionnée serait
+additive : la ligne porterait un drapeau nommant la cellule non lue, pour
+qu'un zéro silencieux devienne un zéro **dit**. Je ne l'ai pas posée sans le
+demander : c'est une extension de périmètre, et A18 ne la nomme pas.
+
+## (c) 71 lignes sans Objekt — MESURÉ, aucun correctif nécessaire
+
+Une ligne sans Objekt entre, porte un `anr` **vide** (pas absent), et se
+rapproche par le NOM du chantier : `matchtBaustelle` de `ln/rechnung.js`
+l. 146 est « anr **OU** nom du chantier », et `rowAnrs` rend une liste vide
+qui laisse le `some(...)` céder la main au nom au lieu de jeter. Les factures
+sont par ailleurs indexées par `nr` (`regByNr`), donc le rapprochement par
+Nummer ne dépend pas de l'A-Nummer. Clause posée.
+
+## Ce qui est rejoué
+
+- banc du défaut : **16 passed (16)** ;
+- les quatre voisins + `ln` + `statistik` : **121 fichiers, 1819 tests,
+  0 rouge**.
