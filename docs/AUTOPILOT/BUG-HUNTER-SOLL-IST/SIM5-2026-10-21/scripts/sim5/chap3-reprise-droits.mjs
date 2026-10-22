@@ -101,8 +101,16 @@ async function partie1Droits(browser) {
     r.build_servi = await lireBuild(c.page);
     await navigieren(c.page, "/stamm");
     const sec = c.page.locator('[data-anker="stammdaten.schreibrechte"]');
-    r.section_schreibrechte_visible = await sec.count().then((n) => n > 0);
-    if (!r.section_schreibrechte_visible) { r.cause = "section SCHREIBRECHTE introuvable sous chefin (/stamm) — darfRegelnAendern refuserait-il chefin ? a verifier par ailleurs"; return r; }
+    // BUG DE CETTE MEME PASSE (corrigé en relisant le premier essai) : un
+    // simple sec.count() juste après navigieren() a rendu 0 — la section vit
+    // loin dans /stamm (dix-sept domaines de SCHREIB_BEREICHE listés plus
+    // haut) et sd.stammdaten vient d'une requête React Query qui n'a pas
+    // forcément fini de rendre au moment même où `navigieren` conclut que
+    // « la maison est posée ». On ATTEND l'ancre elle-même avant de conclure
+    // à une absence réelle (darfRegelnAendern qui refuserait chefin serait un
+    // fait grave — pas une conclusion à tirer d'une course de rendu).
+    r.section_schreibrechte_visible = await sec.first().waitFor({ state: "attached", timeout: 20000 }).then(() => true).catch(() => false);
+    if (!r.section_schreibrechte_visible) { r.cause = "section SCHREIBRECHTE introuvable sous chefin (/stamm) même après attente de 20 s — darfRegelnAendern refuserait-il chefin ? a verifier par ailleurs"; return r; }
     await sec.scrollIntoViewIfNeeded().catch(() => {});
 
     r.avant = await lireLigneDroits(c.page);
@@ -201,10 +209,25 @@ function persisteParToast(sortie, cleToast) {
 }
 
 async function main() {
+  // --droits-seule : relance UNIQUEMENT la vérification/réalignement des
+  // droits (p-rolle-chefin), sans rejouer S013/S017/S019/S020 — posé après
+  // un premier essai où la lecture de la section SCHREIBRECHTE avait manqué
+  // par course de rendu (corrigé ci-dessus) : pas besoin de rouvrir aussi le
+  // compte p-rolle-verwaltung pour revérifier seulement la partie 1.
+  const droitsSeule = process.argv.includes("--droits-seule");
   const executablePath = resoudreCheminChromium();
   const browser = await chromium.launch(executablePath ? { headless: true, executablePath } : { headless: true, channel: "chrome" });
-  const resultat = { quand: new Date().toISOString(), mission: "S1-bureau, priorité absolue COORDINATION.md 22.10 13h50 — BLANC-S1-chap3-005 / verrou S028" };
+  const resultat = { quand: new Date().toISOString(), mission: "S1-bureau, priorité absolue COORDINATION.md 22.10 13h50 — BLANC-S1-chap3-005 / verrou S028", mode: droitsSeule ? "droits-seule" : "complet" };
   const dirJ = dossierPreuve("chap3-journal");
+  if (droitsSeule) {
+    try { resultat.partie1_droits = await partie1Droits(browser); }
+    catch (e) { resultat.erreur_fatale = e.message; }
+    finally { await browser.close().catch(() => {}); }
+    const pfad = join(dirJ, `chap3-reprise-droits-seule-${new Date().toISOString().replace(/[:.]/g, "-")}.json`);
+    writeFileSync(pfad, JSON.stringify(resultat, null, 2) + "\n");
+    console.log("ECRIT:", pfad);
+    return;
+  }
   try {
     resultat.partie1_droits = await partie1Droits(browser);
     resultat.partie2_rejeu = await partie2Rejeu(browser);
