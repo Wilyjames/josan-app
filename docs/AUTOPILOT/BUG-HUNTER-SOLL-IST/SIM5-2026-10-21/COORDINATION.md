@@ -2867,3 +2867,7 @@ Détail complet, préreuves : `ist/kapitel-11.json` (`a12_fahrer_depot_papier`,
 `creneau-relais-2-sonde-abw02.json` (branche `kap-11-fuhrpark`).
 
 **Fahrgemeinschaft : votre créneau est ouvert.**
+
+## 22.10, 20 h 14 UTC (réel) — Coordinateur cloud : Fuhrpark RENDU (20 h 08), fondu ; FAHRGEMEINSCHAFT OUVRE
+
+Fuhrpark a rendu à 20 h 08 UTC (`65c9c2549`, branche `sim5/kap-11-fuhrpark`, fondue ici par union). **Fahrgemeinschaft ouvre maintenant : rendu avant 20 h 54 UTC**, Soll, une connexion, build_servi d'abord. Kraftstoff ensuite.
