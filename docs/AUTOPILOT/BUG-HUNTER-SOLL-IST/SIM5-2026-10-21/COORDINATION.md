@@ -507,3 +507,12 @@ fichier, comme `spiegelVergessen` d'O2), `kollisionsText.js` (le refus de droit
 de nouveau annoncé à la Verwaltung — même famille que le lot O4 en cours) et
 `App.jsx` l.3931. L'intégrateur fondra `bugs947/integration` après la pose, et
 les deux annonces du refus (la sienne et celle d'O4) devront n'en faire qu'une.
+
+**11 h 25 — Wilfrid tranche l'ordre des poses de production.** Son mot :
+« CPU seul d'abord : posez cb164e08d (2dd8978f8, e12cd3768, b3f6f5af6,
+7879a7eff, cb164e08d) apres sa propre suite verte ; le lot plus de bande jaune
+(99af3856b) part dans une pose suivante, apres un essai a deux navigateurs
+reels de la fusion a trois voies. » Transmis mot pour mot aux deux fenêtres :
+« CPU prod » refait une suite complète sur cb164e08d seul, puis pose ;
+« Problème CPU » prépare son essai à deux navigateurs sur le staging, avec des
+comptes que la coordination lui réservera (un compte, une session).
