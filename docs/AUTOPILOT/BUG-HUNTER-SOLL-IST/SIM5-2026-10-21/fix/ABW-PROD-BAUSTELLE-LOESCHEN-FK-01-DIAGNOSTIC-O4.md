@@ -55,12 +55,14 @@ production obtenu mot pour mot) :
    ligne — alors `v_id` est NULL, et NULL satisfait toujours une FK. Autrement dit : **la
    suppression reussit son journal exactement quand il n'y avait rien a supprimer.**
 
-2. **La suppression echouee ne laisse AUCUNE trace.** Dans le cas rouge, le journal compte
-   **zero ligne**. L'utilisateur a demande une suppression, la cascade a deja efface des
-   lignes dans les tables metier (la boucle `delete` tourne AVANT, l. 100-152), puis
-   l'ecriture du journal explose — et il ne reste rien qui dise ce qui a ete tente. C'est la
-   famille que je poursuis depuis X05 : **un refus qui ne se dit pas**, ici aggrave d'un
-   travail a moitie fait.
+2. **La suppression echouee ne laisse AUCUNE trace — mais RIEN n'est fait a moitie**, et
+   c'est une correction a mon propre diagnostic. J'avais ecrit que la cascade effaçait des
+   lignes metier puis explosait sur le journal, laissant un travail a demi. **FAUX, mesure
+   faite** : la fonction est UNE instruction, donc tout est annule. Apres l'echec, le
+   chantier et ses Schichten sont encore la, et le journal compte zero ligne. Le defaut est
+   que **la suppression ne part pas**, pas qu'elle part a demi — et que l'utilisateur reçoit
+   un message technique de clef etrangere a la place. C'est toujours la famille X05 (**un
+   refus qui ne se dit pas en clair**), sans l'aggravation que j'avais annoncee.
 
 ## 4. LE CORRECTIF, ECRIT ET PROUVE — JAMAIS APPLIQUE
 
@@ -138,3 +140,72 @@ corrige* ») est reel et je ne le conteste pas une seconde. Ce que je conteste, 
 ligne de la paie le prenne sur deux branches qui ne sont pas la sienne et trois repertoires
 qui ne sont pas les siens, sur la foi d'un message de session. Un mot de Wilfrid, et je m'y
 mets.
+
+---
+
+## 7. LA MIGRATION EST POSEE — avec deux decouvertes de plus
+
+Le perimetre d'O4 a ete **etendu par ecrit** au §0 bis le 22.10 a 22 h 02 (`d21ac68f5`), par
+delegation de Wilfrid (« *decide tt selon tn vorschlag* »), **pour ce seul ordre et sur ma
+branche `sim5/korrektur-o4`** — les deux noms de branches separees sont retires. Mes deux
+objections du §5 sont donc levees ; verifie a la source avant d'ecrire une ligne.
+
+**Migration ecrite, JAMAIS appliquee** (aucun `supabase db push`, aucun deploiement ; seul le
+banc l'execute, en memoire) :
+`supabase/migrations/20261022220000_sim5_baustellen_loeschungen_ueberlebt_was_sie_bezeugt.sql`
+
+**Banc PGlite** : `src/__tests__/sim5-abw-prod-baustelle-loeschen-fk-pglite.test.js`, **8/8**,
+toutes les migrations de la maison chargees, l'appel **reel** de
+`public.baustelle_tabellen_loeschen` sous un role portant `config.write`, sur une Baustelle
+**qui a des Schichten** — le cas que l'ordre nomme.
+
+### Ce que le banc prouve, et pas seulement affirme
+
+| clause | ce qu'elle tient |
+|---|---|
+| ① | la cascade supprime **encore** le parent avant d'ecrire son journal — si quelqu'un inverse ces deux lignes, le banc tombe au lieu de mesurer une cause disparue |
+| ② | la migration ne fait **que** retirer la contrainte : aucun `delete`, `truncate`, `drop table` ni `grant` |
+| ③ | la clef n'est plus la, **et la colonne reste** : c'est une memoire |
+| ④ | supprimer une Baustelle **avec ses Schichten** passe, et **laisse sa trace, avec l'id du chantier disparu** |
+| ⑤ | **la clef etait bien la cause** : remise le temps d'une mesure, le message de production revient au caractere pres |
+| ⑥ | **rien n'etait fait a moitie** : apres l'echec le chantier et sa Schicht sont intacts |
+| ⑦ | le geste **n'emporte plus la memoire** des suppressions passees |
+| ⑧ | **la clef ne peut meme plus etre remise** |
+
+### Les deux decouvertes
+
+**a) La cascade effaçait la memoire qu'elle devait ecrire.** Soupçonne au §4, maintenant
+mesure. La cascade cherche ses tables dans `pg_constraint` (branche ① : « toute table portant
+une clef etrangere vers `baustellen` et classee `betrieb`/`gemischt` »), et
+`baustellen_loeschungen` **est** classee `betrieb` — le catalogue k1 classe ainsi toute table
+qu'il ne nomme pas. Tant que la clef existait, le geste effaçait donc les traces des
+suppressions **passees** du meme chantier. En retirant la clef, la table sort de
+`pg_constraint` pour `baustellen` et **sort de ce balayage par la meme occasion** : un seul
+geste repare les deux.
+
+**b) La clef etait devenue impossible, et je ne l'avais pas vu venir.** En ecrivant la clause
+⑤ j'ai voulu remettre la contrainte — **et l'`ALTER ADD CONSTRAINT` a echoue**, parce qu'il
+valide les lignes **deja presentes** : le journal portait la trace d'un chantier legitimement
+supprime, qui ne pourra jamais satisfaire une clef vers la table vivante. C'est la preuve la
+plus forte que cette clef n'avait rien a faire la : non seulement elle empechait d'ecrire la
+memoire, mais **elle devient elle-meme impossible des la premiere suppression correctement
+journalisee**. La clause ⑧ tient ce fait ; les clauses ⑤ et ⑥ posent desormais la contrainte
+en `not valid` pour pouvoir mesurer malgre cela.
+
+### Le vert
+
+banc **8/8** ; eslint muet ; Gate Sweep **673 / 4206 / 0 rouge / 3197 / 69**, identique.
+
+**Et les voisins qui comptent vraiment** : une migration est chargee par CHAQUE banc PGlite
+de la maison, donc les neuf ont ete rejoues avec elle, deux groupes a la suite,
+`--maxWorkers=1` :
+
+| | |
+|---|---|
+| `gardien-buero-tag-nicht-doppelt`, `gardien-kraftstoff-baustelle-verbuchung`, `gardien-listweekstables`, `gardien-ln-anfordern` | **16/16** |
+| `gardien-ln-schichten-neu-berechnen`, `gardien-presence-genehmigt-pruefen`, `gardien-schicht-version-sync`, `gardien-textes-figes`, `gardien-zuweisung-verbuchung` | **24/24** |
+
+**Neuf bancs, quarante clauses, aucun rouge.** C'est le voisinage exact d'une migration : les
+bancs qui chargent `supabase/migrations/`. Le lot `lauf4` entier n'a pas ete passe — l'interdit
+de la suite complete tient, et les bancs qui ne touchent pas la base ne peuvent pas voir cette
+migration.

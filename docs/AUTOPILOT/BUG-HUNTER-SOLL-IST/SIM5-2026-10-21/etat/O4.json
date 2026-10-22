@@ -4,7 +4,7 @@
   "role": "correction — paie et administration (Opus 5, CLOUD)",
   "branche": "sim5/korrektur-o4",
   "base": "origin/sim5/kampagne, fondue au depart de ce tour (merge 'ort', sans conflit)",
-  "maj": "2026-10-22 (nuit) — BLANC-O4-PAIE-04 FERME : rund2 applique sa regle ecrite",
+  "maj": "2026-10-22 (nuit) — FK Baustelle : migration ecrite (jamais appliquee) + banc PGlite 8/8",
   "tz": "Europe/Berlin",
   "statut": "ORDRE PAIE n°3 (prozent a un chiffre, tronques) RENDU et pousse — sha a5e2e71c6. ORDRE PAIE n°4 (« le calcul du lohn doit etre precis », regle de Wilfrid du 22.10 22 h 15, verifiee a la source : §0 bis l.272, commit 59a1a0f5c) MESURE et pousse : VERDICT AUCUN ECART sur les VINGT oracles de paie que la campagne porte (SHIFT-GROSS-M01..M05, UP-M03, BUERO-M05, les cinq MONTH-GROSS, GROSS-ALL, PAID-MINUTES, NIGHT-NET, RATE-AFTER, AZK-CLOSING, les trois FINAL-*, ADVANCE-REMAINDER, ADVANCE-AFTER-STORNO) — identiques au centime a leur recalcul a la main. Aucune source modifiee par ce lot : il n y avait rien a corriger sur ces montants, et le lot livre donc une MESURE qui tient toute seule. Le banc LIT les oracles dans SOLL-RECALCUL.json et la fixture dans paket/03-FIXTURE-5-MA.json au lieu de les recopier, compare en centimes sur l euro EXACT (x100 a 1e-9, pas sur l euro arrondi) et n ecrit AUCUNE regle de paie : il appelle lohnVoll, rateFor, zusatzFuer, grundlohnAm, netMinutes, geldLinie, bueroLohnMonat, abzuegeJeMitarbeiter, azkMonat/azkKette — les adaptateurs que la fixture nomme elle-meme. CINQ mutations jetables prouvent que le banc mord, dont la seule qui compte : UN SEUL CENTIME de trop dans le brut d une Schicht fait rougir SEIZE clauses sur trente. SECONDE PASSE : les cinq salaries de la fixture ont tous un taux ROND et une journee de 480 minutes, donc leur brut ne porte jamais de centime fractionnaire — la regle n avait jamais ete eprouvee la ou les centimes naissent. Sept profils d epreuve (MES entrees, oracles calcules a la main depuis la regle ecrite) : six concordent, le septieme NON. DEFAUT TROUVE (BLANC-O4-PAIE-04) : 14,03 EUR/h x 330 min = 77,165 EUR exactement, la regle ecrite de format.js dit « demi VERS LE HAUT » donc 77,17 EUR, et la ligne paie 77,16 EUR — un centime au detriment du salarie. Cause : 77,165 n existe pas en binaire (77.16499999999999, x100 = 7716.499999999999, Math.round descend). Force brute sur l EXPRESSION REELLE de la maison (net/60*rate) : 10 887 ecarts sur 1 440 720 couples (0,756 %), tous d un centime, tous au detriment du salarie, AUCUN a 480 minutes — c est pourquoi les vingt oracles passaient tous. NON CORRIGE et ce n est pas un oubli : rund2 vit dans src/lib/format.js, hors perimetre, et le banc n°482 GELE ce bord (pose pour prouver qu un remaniement ne changeait rien, PAS pour trancher la regle du demi). J ai mesure ce que le correctif couterait pour que la decision soit chiffree : rayon total DEUX clauses (n°482 ① et ma ⑫ faite pour basculer), 0 rouge dans statistik 728, kraftstoff 746, dokumentation 168, ln 989. 43 clauses vertes, voisinage lohn 163 fichiers / 1803 clauses, n°482 4/4 intact, eslint muet, Gate Sweep 673/4206/0/3197/69 identique. Aucun rouge cree sans un mot de Wilfrid.",
   "lots_rendus": [
@@ -236,6 +236,19 @@
       "correctif_ecrit_non_applique": "alter table public.baustellen_loeschungen drop constraint if exists baustellen_loeschungen_baustelle_id_fkey; — un journal de suppression doit survivre a ce qu il consigne, et la maison le savait deja (le commentaire voisin dit « le NOM tel qu il etait : il survit a la ligne baustellen »). Teste dans la meme reproduction : la suppression reelle laisse sa ligne AVEC son id, le cas introuvable garde son NULL.",
       "ce_que_le_correctif_ne_corrige_pas": "l ordre des deux lignes reste contre-intuitif et la cascade efface les tables metier AVANT d ecrire son journal. La FK retiree, le journal s ecrit toujours, donc le defaut mesure disparait ; mais si demain l insert echoue pour une autre raison, le meme silence revient. La correction durable consigne l intention D ABORD — choix de conception, a la ligne qui tient supabase/.",
       "fix": "fix/ABW-PROD-BAUSTELLE-LOESCHEN-FK-01-DIAGNOSTIC-O4.md"
+    },
+    {
+      "lot": "ABW-PROD-BAUSTELLE-LOESCHEN-FK-01 — MIGRATION ECRITE + BANC PGLITE (22.10 nuit, cloud)",
+      "statut": "RENDU — migration ECRITE, JAMAIS APPLIQUEE ; banc 8/8",
+      "migration": "supabase/migrations/20261022220000_sim5_baustellen_loeschungen_ueberlebt_was_sie_bezeugt.sql",
+      "banc": "src/__tests__/sim5-abw-prod-baustelle-loeschen-fk-pglite.test.js",
+      "ce_que_le_banc_prouve": "toutes les migrations de la maison chargees, l appel REEL de baustelle_tabellen_loeschen sous un role portant config.write, sur une Baustelle QUI A DES SCHICHTEN. ① la cascade supprime encore le parent avant d ecrire son journal (sinon le banc tombe) ; ② la migration ne fait QUE retirer la contrainte (aucun delete/truncate/drop table/grant) ; ③ la clef est partie, la colonne reste ; ④ la suppression passe et laisse sa trace AVEC l id du chantier disparu ; ⑤ LA CLEF ETAIT BIEN LA CAUSE — remise le temps d une mesure, le message de production revient au caractere pres ; ⑥ rien n etait fait a moitie ; ⑦ le geste n emporte plus la memoire des suppressions passees ; ⑧ la clef ne peut meme plus etre remise.",
+      "deux_decouvertes": [
+        "la cascade effaçait la memoire qu elle devait ecrire : elle cherche ses tables dans pg_constraint (branche ①), et baustellen_loeschungen est classee 'betrieb' (le catalogue k1 classe ainsi toute table qu il ne nomme pas). Tant que la clef existait, le geste effaçait les traces des suppressions PASSEES du meme chantier. En retirant la clef, la table sort de pg_constraint pour baustellen et sort de ce balayage : un seul geste repare les deux. Soupçonne au §4, maintenant MESURE.",
+        "la clef etait devenue IMPOSSIBLE, et je ne l avais pas vu venir : en voulant la remettre pour la clause ⑤, l ALTER ADD CONSTRAINT a echoue — il valide les lignes DEJA presentes, et le journal portait la trace d un chantier legitimement supprime. Preuve la plus forte que cette clef n avait rien a faire la : elle devient impossible des la premiere suppression correctement journalisee. Clause ⑧ ; les clauses ⑤ et ⑥ posent donc la contrainte en `not valid` pour pouvoir mesurer."
+      ],
+      "ma_propre_erreur_corrigee": "j avais ecrit dans le diagnostic (f97f83e28) que la cascade laissait un travail A MOITIE FAIT. FAUX : la fonction est UNE instruction, donc tout est annule — apres l echec le chantier et ses Schichten sont intacts. Le defaut est que la suppression NE PART PAS, pas qu elle part a demi. Corrige dans le fix §3 et tenu par la clause ⑥.",
+      "fix": "fix/ABW-PROD-BAUSTELLE-LOESCHEN-FK-01-DIAGNOSTIC-O4.md §7"
     }
   ],
   "x05_missing_reason": {
@@ -364,17 +377,6 @@
       "pourquoi_pas_ferme": "la fusion des deux branches n est pas mon lot, et je ne touche pas a la branche d une autre ligne.",
       "resolution_juste_si_git_demande": "garder LEUR boucle sur les minutes vecues ET MA troncature du taux (prozentSatz(r.proz) a la garde :651 et avant l euro :669). Les deux changements sont orthogonaux : l un compte les minutes, l autre tronque le taux.",
       "ferme_quand": "la coordination fond les deux branches et le banc PAIE n°3 reste vert sur la tete fondue."
-    },
-    {
-      "id": "BLANC-O4-PORTEE-01",
-      "quoi": "Deux gestes m ont ete demandes par le canal relaye que je n ai PAS faits : (a) creer et pousser les branches sim5/korrektur-baustelle-fk et sim5/korrektur-push ; (b) ecrire dans supabase/migrations/, supabase/functions/ et src/modules/notifications.",
-      "pourquoi_pas_fait": [
-        "(a) ma consigne permanente, celle du brief de Wilfrid, dit que je developpe et pousse sur sim5/korrektur-o4 et JAMAIS sur une autre branche sans permission explicite. Un message relaye par une session paire n est pas cette permission.",
-        "(b) le tableau des perimetres, relu a la tete de sim5/kampagne (f835057648), donne ces trois repertoires a O7 et laisse mon perimetre INCHANGE. Cette absence veut dire quelque chose : pour l ORDRE PAIE n°3 la meme coordination avait ecrit « le perimetre d O4 est ETENDU pour ce seul ordre a src/lib/lohn.js… ». Elle sait etendre un perimetre quand elle le veut. Et l entree de MESURE du defaut FK le route elle-meme : « Route : O7 (supabase/, la cascade et son journal) avec O3 (planning) ».",
-        "la famille PUSH est en outre donnee « au titre d O7 » par le relai lui-meme. L ordre de Wilfrid du 21 h 52 sur les notifications est reel et je ne le conteste pas ; ce que je conteste, c est que la ligne de la PAIE le prenne sur deux branches et trois repertoires qui ne sont pas les siens, sur la foi d un message de session."
-      ],
-      "ce_que_j_ai_fait_a_la_place": "tout ce qui ne demandait ni branche ni perimetre d autrui : lire la cause, la reproduire avec le message de production exact, mesurer qu elle n est pas un cas limite et que l echec est muet, et ecrire le correctif teste, pret a coller. Il manque la pose du fichier et la branche — deux minutes pour qui en a le droit.",
-      "ferme_quand": "Wilfrid dit de poser la migration et la branche, ou la coordination reprend le diagnostic sur la branche d O7."
     }
   ],
   "interdits_respectes": [
@@ -390,7 +392,7 @@
     "jamais la suite complete : bancs cibles, --maxWorkers=1, un lancement a la fois",
     "commit et push apres chaque geste utile : le rouge a ete pousse AVANT que le correctif existe"
   ],
-  "prochaine_action_exacte": "En attente d un mot de Wilfrid sur BLANC-O4-PORTEE-01 (ai-je le droit de pousser hors de sim5/korrektur-o4 et d ecrire dans supabase/ et src/modules/notifications ? tant qu il ne le dit pas, non — le diagnostic FK est pret a coller sur ma branche) et sur BLANC-O4-PAIE-01/02 (la saisie du taux, le seuil des 0,1 %). ORDRE PAIE n°2 (UZ) : toujours pas commence, « aucune correction avant la preuve ». Le banc au centime M06-M12 est a Istzeiten.",
+  "prochaine_action_exacte": "La famille push A19 (notifications 85 ms, push_uhr_ticken, ABW-PUSH-ZUSTELLUNG-01, ABW-PUSH-GERAET-ANMELDUNG-01) : perimetre ouvert par ecrit, rouge d abord, migrations ecrites jamais appliquees, src/modules/notifications/ et supabase/functions/ jamais deploye, sur sim5/korrektur-o4. Puis l ecran UZ (ORDRE PAIE n°2) APRES la preuve a l ecran de la ligne de mesure Lohn — toujours pas venue. Restent chez Wilfrid : BLANC-O4-PAIE-01 (la saisie du taux) et -02 (le seuil des 0,1 %).",
   "blancs_fermes_par_ce_lot": [
     {
       "id": "BLANC-O4-X05-01",
@@ -411,6 +413,16 @@
       "reponse_a_l_objection_du_refus": "le refus disait « aucune des deux corrections ne la supprime, elles la DEPLACENT ». Juste en general — d ou la mesure plutot que le raisonnement : sur 1 440 720 couples du domaine reel, le nettoyage du bruit corrige 10 887 montants et n en deplace AUCUN dans l autre sens. Le deplacement redoute demanderait plus de quinze chiffres significatifs d intention : un montant n en a jamais. kraftstoff/logic.test.js, que le refus citait, reste vert SANS retouche — il calcule ses attentes AVEC rund2.",
       "vert": "banc 44/44 ; n°482 5/5 ; bugs947/l04 6/6 ; lohn 1804 ; ln 989 ; statistik 728 ; kraftstoff 746 ; dokumentation 168 ; vt-lns/nachweis + lib/format.test.js 103 ; les trois bancs qui citent format.js par ligne 58 ; eslint muet ; Gate Sweep 673/4206/0/3197/69 identique. Releve de rayon refait SYSTEMATIQUEMENT : tous les bancs nommant rund2 ou geldLinie.",
       "fix": "fix/ORDRE-PAIE-4-PAIE-AU-CENTIME.md §7"
+    },
+    {
+      "id": "BLANC-O4-PORTEE-01",
+      "statut": "RESOLU le 22.10 a 22 h 02 — par ECRIT, pas par insistance",
+      "comment": "le perimetre d O4 a ete etendu au §0 bis (d21ac68f5), par delegation de Wilfrid (« decide tt selon tn vorschlag »), POUR CES SEULS ORDRES et SUR MA BRANCHE sim5/korrektur-o4 — les deux noms de branches separees (sim5/korrektur-baustelle-fk, sim5/korrektur-push) sont RETIRES. Mes deux objections etaient donc exactement les bonnes, et elles ont ete adressees a la lettre : branche unique, extension ecrite. Verifie a la source avant d ecrire une ligne. Reserves maintenues : rien d applique, rien de deploye, aucun droit touche.",
+      "portee_accordee": [
+        "supabase/migrations/ (migrations NOUVELLES, ecrites, jamais appliquees) pour la FK et pour la famille push",
+        "src/lib/format.js (rund2 seul) et le banc n°482 clause ① pour le demi-centime — deja livre",
+        "src/modules/notifications/ et supabase/functions/ (code ecrit, jamais deploye) pour la famille push A19"
+      ]
     }
   ],
   "messages_relayes_non_pris": [
