@@ -6,8 +6,8 @@
   "comptes_a_moi": [
     "p-rolle-kraftstoff"
   ],
-  "maj_le": "2026-10-22T19:45:00Z (reel)",
-  "statut_global": "STAGING SAIN depuis 21h50 reel (confirme a la source) -- relais PEUT reprendre. Material a deja rendu (19h20, sur sa propre branche). J'attends Fuhrpark PUIS Fahrgemeinschaft avant ma prochaine (et unique) connexion. Script kap15-creneau9-passe-unique.mjs pret, inchange.",
+  "maj_le": "2026-10-22T19:55:00Z (reel)",
+  "statut_global": "RELAIS REPRIS (staging passe en Small, 90 connexions max, sain confirme 21h55 Berlin / commit f835057648). Material ouvre maintenant ses 40 min entieres (rendu attendu avant 20h34 UTC). Ordre ensuite : Fuhrpark -> Fahrgemeinschaft -> KRAFTSTOFF -> Unterkunft -> QM -> S1-bureau. J'attends toujours Fuhrpark PUIS Fahrgemeinschaft. Script kap15-creneau9-passe-unique.mjs pret, inchange.",
   "pose_du_debut_de_passe": [
     "git fetch origin && git checkout sim5/kap-15-kraftstoff",
     "npm ci (452 paquets, OK)",
