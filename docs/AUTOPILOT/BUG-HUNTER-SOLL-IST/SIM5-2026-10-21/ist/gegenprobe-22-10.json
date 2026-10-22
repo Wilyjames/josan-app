@@ -1,0 +1,84 @@
+{
+  "schema": "sim5-s2-gegenprobe-v1",
+  "run_id": "SIM5-2026-10-21",
+  "ligne": "S2 (contre-epreuve, 22.10)",
+  "mesure_le": "2026-10-22T13:00:00+02:00",
+  "methode": "Entierement sur pieces : git show / git diff --numstat / git grep / lecture de code et de vert.txt-rouge.txt, AUCUN vitest, AUCUN navigateur, AUCUN build. Memoire libre mesuree a 154 Mo (PowerShell Get-CimInstance Win32_OperatingSystem, FreePhysicalMemory=157420 Ko) au debut de la passe, tres en dessous du seuil de 1000 Mo pose par la mission : aucun rejeu moteur n'a ete tente. Une fenetre voisine fait tourner une suite complete qui conditionne une pose de production (CPU prod, cb164e08d et la suite) ; cette passe ne lui dispute aucune ressource.",
+  "resume": "6 verdicts rendus : 1 NE TIENT PAS (diagnostic S010/S013, l'attribution a torWache), 7 TIENT (ABW-FUHRPARK-02, ABW-X04-LOHNMONAT-LO-SETZEN, et les corrections d'O1, O2, O4, O5, O6, O8 — detaillees ci-dessous). Rien d'UNPRUEFBAR : chaque question posee a pu etre tranchee par lecture directe du code, du git log ou des bancs deja ecrits.",
+  "verdicts": [
+    {
+      "id": "DIAG-S010-S013-TORWACHE",
+      "cible": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/ist/diag-s010.json (ecart_candidat ABW-S010-S013-ECRITURE-SILENCIEUSE) et CONSIGNES-SIM5.md §0 bis, 22.10 10h45 (\"c'est la signature exacte d'un refus de torWache('verwaltung')\" ; \"la garde ecrit le journal et RENVOIE le texte du refus, elle ne leve pas\")",
+      "verdict": "NE TIENT PAS",
+      "ce_qui_le_porte": "La lecture du code CONTREDIT le mecanisme invoque pour expliquer le silence. verwaltungRepository (src/modules/verwaltung/repository.js, export en fin de fichier) est construit par seriellesRepository(VERWALTUNG_KEY, _verwaltungRepositoryRoh, { wache: torWache('verwaltung', {...}) }) SANS l'option `verweigert`. Or src/lib/storage.js:1582-1589 est explicite : torWache('bereich') lui-meme ne leve pas (il RENVOIE le texte, c'est vrai au niveau de torwache.js:66-86), mais le wrapper seriellesRepository, LUI, en l'absence de `verweigert`, convertit ce texte en `throw new Error(fehler)` AVANT d'appeler la fonction metier (`if(fehler){if(verweigert)return verweigert(fehler);throw new Error(fehler);}`) — donc pour CETTE porte precise, un refus de torWache LEVE bel et bien une exception. Et src/modules/verwaltung/components/VerwaltungBereich.jsx:678-682 (DokumentTypen.speichern) CAPTURE explicitement cette exception et appelle `toast(tt(e.message),\"err\")` — un toast \"err\" reste affiche 9000ms (TOAST_MS.err, src/legacy/App.jsx:3730). Un refus de torWache sur ce chemin d'appel DEVRAIT donc produire un toast visible pendant 9 secondes ; la mesure dit `toast.present:false`. Ce n'est pas un detail : la propre explication de CONSIGNES-SIM5.md (\"elle ne leve pas\") ne s'applique pas a l'appel reellement fait par l'ecran. Second point independant : le fichier de preuve brut (evidence/chap3-journal/diag-S010-S013-2026-10-22T08-36-27-333Z.json) montre, ENTRE le lot d'ecritures attribue a S010 (08:36:14-16) et celui attribue a S013 (08:36:24), un TROISIEME lot (08:36:21.083-22.125) qui porte EXACTEMENT la meme signature (state:notifv2 puis state:eventlog puis state:eventlog_stand) sans etre rattache a aucun des deux gestes dans le detail du fichier — preuve que cette signature triple peut survenir de facon ambiante/periodique (probablement une cloche ou un sondage de fond), et affaiblit l'idee que les deux lots mesures prouvent, a eux seuls, qu'un appel a dokumentTypSpeichern a seulement ete tente. Ce qui RESTE solide et non conteste : aucune ligne Dokumenttyp/Dokument n'est apparue, state:verwaltung n'a pas ete ecrit, le formulaire est reste ouvert — le symptome est reel et reproduit deux fois (S010, S013), mais SA CAUSE EXACTE (refus de droit tu versus une autre defaillance silencieuse, p.ex. le `toast` ou l'etat React qui ne se propage pas, ou un rejet non capture ailleurs dans la chaine useVerwaltung/aktion) n'est pas etablie par cette signature reseau, contrairement a ce que CONSIGNES-SIM5.md affirme comme tranche. Une ligne de correction doit lire le chemin complet speichern() -> vw.dokumentTypSpeichern (hooks.js `aktion`) -> verwaltungRepository.dokumentTypSpeichern AVEC les devtools reseau ET console ouvertes (pas seulement [data-testid=toast]) pour voir si une exception JS non liee au refus de droit interrompt la chaine avant le toast.",
+      "fichiers_lus": [
+        "src/lib/torwache.js (fonctions torWache, lignes ~55-83)",
+        "src/lib/storage.js:1560-1589 (seriellesRepository)",
+        "src/modules/verwaltung/repository.js (export verwaltungRepository, ~l.3547-3563 ; dokumentTypSpeichern ~l.563-634)",
+        "src/modules/verwaltung/components/VerwaltungBereich.jsx:672-682 (DokumentTypen.speichern)",
+        "src/modules/verwaltung/hooks.js:29-63 (aktion wrapper)",
+        "src/lib/verlauf.js:600-645 (zugriffVerweigert, logEreignis, EVENTLOG_KEY/EVENTLOG_STAND_KEY)",
+        "evidence/chap3-journal/diag-S010-S013-2026-10-22T08-36-27-333Z.json (horodatages des trois lots d'ecriture)"
+      ]
+    },
+    {
+      "id": "ABW-FUHRPARK-02",
+      "cible": "origin/sim5/kap-11-fuhrpark, ist/kapitel-11.json#ecarts[1] (sonde geometrique, clic sur l'ancetre commun)",
+      "verdict": "TIENT",
+      "ce_qui_le_porte": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:89-90 (lu sur origin/sim5/kap-11-fuhrpark) montre EXACTEMENT la structure que le raisonnement suppose : `<div className=\"modal-bg\" onClick={onClose}>` (l.89) qui ENGLOBE `<div className=\"modal ma-mat-sheet\" onClick={(e)=>e.stopPropagation()}>` (l.90, qui contient a son tour le canevas de signature). `.modal-bg` est donc un ANCETRE reel du canevas, pas un simple voisin — condition necessaire pour que la regle du navigateur (le `click` synthetise, quand mousedown et mouseup touchent deux elements differents, cible leur plus proche ancetre commun) retombe precisement sur `.modal-bg` quand un mousedown part d'un point clippe par l'`overflow-y:auto` du volet. Les mesures citees (elementFromPoint, getBoundingClientRect, scrollHeight=1121 vs clientHeight=828) sont des lectures directes du DOM, pas des inferences, et la sonde dit elle-meme n'avoir tente aucune ecriture pour la troisieme passe. Le mecanisme explique aussi pourquoi aucune erreur `.fp-form-fehler` n'apparait : le clic ferme le volet par `onClose` AVANT que `speichern()` (et son chemin `try/catch` -> `setFehler`) ne soit jamais appele — cela colle avec S054.P04=false et S054.P05=true (la RELECTURE marche, seul le contenu qu'elle revele est en cause). Rien dans le code ne contredit la chaine causale decrite ; aucune memoire de la maison ne documente un garde-fou pour ce cas.",
+      "fichiers_lus": ["src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:1-120 (branche origin/sim5/kap-11-fuhrpark)"]
+    },
+    {
+      "id": "ABW-X04-LOHNMONAT-LO-SETZEN",
+      "cible": "origin/sim5/kampagne, ist/x04-mois-clos-ecran.json",
+      "verdict": "TIENT",
+      "ce_qui_le_porte": "Deux questions posees, deux reponses positives. (1) La porte ne lit-elle vraiment que lohnAb ? OUI : src/legacy/App.jsx:16891 garde le bouton par `disabled={!!(lohnAb[mk]||{}).zu}` et l'onClick par `if((lohnAb[mk]||{}).zu)return` — `lohnAb` est un etat React local (`useState({})`, l.1157, mis a jour par `setLohnAb`, jamais lie a `abschlussRepository`). Le MEME fichier appelle `abschlussRepository.istGeschlossen(...)` a au moins six autres endroits (lignes 6458, 7621, 12947, 20652, 21139, 21143), chacun avec son propre toast de refus (\"Monat abgeschlossen: keine Anderung mehr moglich.\") — la porte LO-setzen est la seule, parmi toutes celles grep-ees, a ne JAMAIS consulter ce verrou central. (2) Le mois etait-il vraiment clos au moment de la mesure ? OUI, par une preuve independante : le commit c65d9ded6 (S1-planung, chapitre 6, 2026-10-22T04:48:00Z — 3h41 AVANT la mesure X04 a 08:29:44Z, meme staging) rapporte un TOAST REEL lu a l'ecran sur une AUTRE porte (le Wochenplan) : \"Oktober 2026 — Monat abgeschlossen...\" (evidence/S027-COMMUN/S027-CREATION-2026-10-22T04-31-33-984Z.json). Aucun commit entre 04:48 et 08:29 ce jour-la ne rouvre octobre (verifie par git log --since/--until sur cette fenetre et par une recherche des mots reouvrir/rouvrir/oeffnen dans tout l'historique). Les deux verrous — `lohnAb[mk].zu` (local, Lohn) et `abschlussRepository.istGeschlossen` (central) — sont donc bien deux donnees distinctes comme l'ist le supposait (cause_possible_A confirmee, cause_possible_B ecartee).",
+      "fichiers_lus": [
+        "src/legacy/App.jsx:1157,16248-16523,16891 (lohnAb) et 6458,7621,12947,20652,21139-21143 (abschlussRepository.istGeschlossen, pour comparaison)",
+        "commit c65d9ded6 — ist/kapitel-06.json#constat_octobre_clos et evidence/S027-COMMUN/S027-CREATION-2026-10-22T04-31-33-984Z.json"
+      ]
+    },
+    {
+      "id": "KORREKTUR-O1-be95d865f",
+      "cible": "sim5/korrektur-o1, commits be95d865f / 740a3b046 / 33af37514 (ABW-X14-ACCOUNT-02, cloisonnement par compte)",
+      "verdict": "TIENT",
+      "ce_qui_le_porte": "REMPLACER-JAMAIS-INSERER tenu a l'octet pres (git diff --numstat be95d865f) : src/legacy/App.jsx 4/4, src/modules/schale/gruppen.js 25/25 — aucune ligne nette ajoutee ou retiree dans les deux fichiers cites par le LAUF 4. rouge.txt montre 4 echecs/7 avant, vert.txt 7 passed/7 apres (src/__tests__/sim5-x14-die-schale-eines-kontos-bleibt-bei-diesem-konto.test.js) — aucun skip/todo/xit/`.fails` dans le fichier de test. Le commit 740a3b046 documente HONNETEMENT un piege attrape AVANT commit (une premiere ecriture du correctif avait fait glisser une citation gruppen.js:98 d'une ligne ; corrige puis atteste par gate-sweep.test.js 38/38) et deux timeouts expliques comme effet de charge machine (atelier, pas le code), rejoues seuls et verts (5/5, 38/38) sans aucune hausse de timeout — conforme a l'interdit de la maison. 33af37514 ferme BLANC-O1-01 par une seule ligne ajoutee au JSONL (union, jamais une edition).",
+      "fichiers_lus": ["git show be95d865f --numstat", "fix/rouge.txt, fix/vert.txt de ABW-X14-ACCOUNT-02-O1", "src/__tests__/sim5-x14-die-schale-eines-kontos-bleibt-bei-diesem-konto.test.js"]
+    },
+    {
+      "id": "KORREKTUR-O2-4b8399086",
+      "cible": "sim5/korrektur, commit 4b8399086 (Wortlaut 455 bis, gelebteMinuten)",
+      "verdict": "TIENT",
+      "ce_qui_le_porte": "REMPLACER-JAMAIS-INSERER verifie ligne a ligne : src/lib/lohn.js passe de 1183 a 1231 lignes (+48) ; les 8 lignes touchees dans le corps (4 retouches) sont exactement 1-pour-1 (meme nombre de + que de -, confirme par lecture du diff complet : chaque bloc retire est remplace par un bloc de meme longueur), et les 48 lignes ajoutees sont TOUTES une nouvelle fonction `gelebteMinuten` posee apres la derniere ligne existante — aucune citation anterieure a l.1181 ne peut avoir glisse. rouge.txt : 5 echecs/15 avant (dont l'assertion Mars `toBeCloseTo(78.9285714,6)` deja presente, donc pas ecrite apres coup pour coller au resultat) ; vert.txt : 15/15 apres, PLUS 322 tests voisins verts sur 20 fichiers (dont heritage.test.js 12/12, le banc des citations par ligne), Gate Sweep inchange (673 portes, 4206 verts, 0 rouge, identique avant/apres). Les deux chiffres de saison cites (octobre 25h : 100,00->105,42 EUR ; mars 23h : 81,25->78,93 EUR) sont des valeurs asserees PAR LE TEST LUI-MEME et executees, pas de simples affirmations de commit ; la semaine ordinaire (93,75 EUR) est verifiee inchangee par le meme banc, et 0 autre vert perdu.",
+      "fichiers_lus": ["git show 4b8399086 (diff complet src/lib/lohn.js)", "fix/rouge.txt, fix/vert.txt de BLANC-O2-X18-ZUSCHLAG"]
+    },
+    {
+      "id": "KORREKTUR-O4-d25887cbe",
+      "cible": "sim5/korrektur-o4, commit d25887cbe (S010-DROIT-01, la porte demande la garde qu'elle pousse)",
+      "verdict": "TIENT",
+      "ce_qui_le_porte": "src/modules/verwaltung/components/VerwaltungBereich.jsx : 9/9 (remplacement strict), le surplus de logique vit dans un NOUVEAU fichier src/modules/verwaltung/components/schreibWache.js (69 lignes ajoutees, pas une insertion dans un fichier cite par numero de ligne). rouge.txt : 3 echecs/6 avant (markup montrant encore \"+ Typ\"/crayon/corbeille offerts a un role \"qm\" sans droit) ; vert.txt : 6/6 apres. Aucun skip/todo dans le test ajoute. Cette decision ne touche AUCUN droit (le commit le dit et le code le confirme : c'est l'ECRAN qui interroge desormais la meme garde qu'il poussait deja en aveugle, pas une nouvelle regle de la matrice) — conforme a la reserve \"droit\" de Wilfrid qui n'est donc pas franchie.",
+      "fichiers_lus": ["git show d25887cbe --numstat et --stat", "fix/rouge.txt, fix/vert.txt de S010-DROIT-01"]
+    },
+    {
+      "id": "KORREKTUR-O5-df2aafa74",
+      "cible": "sim5/korrektur-o5, commit df2aafa74 (S025, ancre machbarkeit.funktion-0)",
+      "verdict": "TIENT",
+      "ce_qui_le_porte": "src/modules/projekte/components/MachbarkeitPanel.jsx : 1 insertion/1 suppression exactement sur la ligne 142 citee par ANCRES-PAR-VUE-LAUF-4.json. rouge.txt : 4 echecs/5 avant ; vert.txt : 5/5 apres, aucun skip/todo. Le registre src/diagnose/schirme-nach-abbildung.json n'est PAS edite a la main (interdit explicite de CONSIGNES-SIM5.md §9) : il est regenere par scripts/v10/register-schirme-p5.mjs, et le commit nomme precisement les 5 lignes qu'il modifie. La source de verite (src/lib/zwilling/anker.js, MACHBARKEIT_ANKER_GABARIT) est une liste unique a trois lecteurs, pas une recopie.",
+      "fichiers_lus": ["git show df2aafa74 --numstat", "fix/rouge.txt, fix/vert.txt de S025-ANCRE-FONCTION"]
+    },
+    {
+      "id": "KORREKTUR-O6-536eb7bf8",
+      "cible": "sim5/korrektur-o6, commit 536eb7bf8 (ABW-FUHRPARK-01, rafraichissement de la liste deja ouverte)",
+      "verdict": "TIENT",
+      "ce_qui_le_porte": "src/modules/fuhrpark/hooks.js : 7/7 (remplacement strict). Le correctif rend `refresh()` asynchrone et l'AWAIT avant de rendre la main a l'appelant (`await refresh()` au lieu de `refresh()` en fire-and-forget), ce qui correspond exactement au symptome mesure (la liste deja ouverte ne se repeint qu'apres un rechargement complet). rouge.txt : 3 echecs + 1 erreur /6 avant ; vert.txt : 6/6 apres, aucun skip/todo. 601 tests voisins verts sur 52 fichiers (voisins-fuhrpark.txt), Gate Sweep inchange (673 portes, 4206 verts, 0 rouge). Le commit dit lui-meme, honnetement, que L'ECRAN N'A PAS ETE RELU en navigateur reel — seule la relecture a l'ecran par le train Fuhrpark pourra fermer l'ecart pour de bon ; rien n'est surclaime ici.",
+      "fichiers_lus": ["git show 536eb7bf8 --numstat (diff complet src/modules/fuhrpark/hooks.js)", "fix/rouge.txt, fix/vert.txt, voisins-fuhrpark.txt, gate-sweep-moteur.txt de ABW-FUHRPARK-01"]
+    },
+    {
+      "id": "KORREKTUR-O8-d8694cd75",
+      "cible": "sim5/korrektur-o8, commit d8694cd75 (datum-feld + cinq « pas un ecart » au resolveur de cascade)",
+      "verdict": "TIENT",
+      "ce_qui_le_porte": "src/styles.js : 1/1 (44px -> 45px sur .datum-feld.inp, correctif chirurgical d'un seul pixel). rouge.txt : 1 echec/14 avant ; vert.txt : 14/14 apres, 0 ancien vert perdu, Gate Sweep 55/55 et 0 rouge sur 673 portes. Les cinq verdicts \"pas un ecart\" sont demontres (pas affirmes) par le resolveur de cascade CSS reel de la maison applique sur la feuille reelle, avec un signe de preuve methodologiquement solide : un MEME chiffre de depassement dans les SIX langues, allemand compris, qui exclut une cause de traduction (un defaut de traduction varierait par langue). Le commit nomme aussi honnetement une correction de dossier (le ROUTAGE citait styles.js:5058 qui NE GAGNE PAS dans la cascade — 5186 l'emporte avec 11/34 ; corriger 5058 n'aurait rien change) et un blanc explicitement laisse OUVERT (BLANC-O8-DATUM-01, largeur d'un glyphe inconnue hors ligne) plutot que surclaime — l'auteur dit meme avoir ECRIT PUIS RETIRE un banc errone (comptant un caractere pour un ch) qui l'aurait fait corriger a tort contre le Wortlaut de Wilfrid. Aucun indice de garde affaiblie.",
+      "fichiers_lus": ["git show d8694cd75 --numstat et --stat (diff complet src/styles.js)", "fix/rouge.txt, fix/vert.txt de ABW-X16-LANG-O8"]
+    }
+  ]
+}
