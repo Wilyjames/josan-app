@@ -18,7 +18,11 @@
   "x05_missing_reason": {
     "lot": "« Un refus ne se tait jamais » — X05 MISSING REASON a la CAUSE, pour les cinq gestes d'ecriture de la Verwaltung (S010, S013, S017, S019, S020), sur ce qui n'est pas deja couvert par O2.",
     "verdict": "DEUX VERDICTS, un par part. (1) PAS D'ECART sur le chemin du refus : il ne se perd nulle part, et c'est PROUVE par banc, pas lu dans le code. (2) LA REGLE D'ECRAN MANQUAIT aux quatre autres sections : construite, rouge d'abord, 24/24 vertes.",
-    "commits": ["8692491a7 — le banc rouge (6 rouges, 18 vertes), pousse AVANT que le correctif existe"],
+    "commits": [
+      "8692491a7 — le banc rouge (6 rouges, 18 vertes), pousse AVANT que le correctif existe",
+      "50b7a4147 — le lot : la regle d'ecran aux quatre sections, le fix, les preuves, les deux blancs",
+      "537c629cc — vert.txt regenere sur la tete livree (une preuve qui ne nomme pas sa tete ne prouve rien)"
+    ],
 
     "etat_le_plus_recent_verifie_avant_d_agir": "FAIT, et il a change mon lot. La CONSIGNE §0 bis entree « 22.10, 12 h 10 » retire la cause « garde » du diagnostic de 10 h 45 et dit mot pour mot : « O4 n'est pas relance sur le refus atteint l'ecran : sa premisse tombe ». J'ai donc NOTE que le symptome S010/S013 est desormais attribue a O2 (une clef tenue par sSeriell derriere une promesse jamais tenue, src/lib/storage.js:1551-1558, branche sim5/korrektur, en cours pendant que j'ecris) et je n'ai RIEN duplique de son travail : src/lib n'est pas mon perimetre, et le routage ABW-S010-1 vers O2 dans ROUTAGE.jsonl couvre deja exactement ce chemin — rien a y ajouter.",
 
