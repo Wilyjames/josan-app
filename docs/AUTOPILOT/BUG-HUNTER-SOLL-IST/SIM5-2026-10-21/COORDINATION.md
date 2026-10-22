@@ -1900,3 +1900,42 @@ pour rien. **Seul l'ORDRE compte désormais, en RELAIS :**
    (toute sortie hors localhost echoue, sentinelle rouge) n'est pas code par
    le lot A, prouve dans le conteneur, pousse et pose ici. r26 lui-meme est
    corrige (netzAus(), 6/6 en 5 s), train 2.
+
+## 22.10, 20 h 45 (reel) — la fuite des bancs n'a RIEN ecrit ; un VRAI defaut de production trouve en chemin ; delegation renouvelee
+
+1. **Verdict de la fuite reseau** (lecture seule des tables de production) :
+   `sicherungen` = 0 ligne aujourd'hui — les 10 appels par passe de
+   sicherung_ablegen ont ete REFUSES par authorize('config.write'), comme la
+   garde le promet ; aucune photo de banc en production. `divergenz_marken` =
+   5 lignes aujourd'hui, toutes de VRAIS utilisateurs (Wilfrid, t.yaffo), geste
+   « kaskade » — pas les bancs. Les bancs n'ont donc rien ecrit ; la regle
+   « plus de suite ici sans garde global » tient quand meme (une requete qui
+   pend fausse la suite, et un jour une garde manquera).
+2. **ABW-PROD-BAUSTELLE-LOESCHEN-FK-01 (nouveau, PRODUCTION, mesure par les
+   utilisateurs)** : a 14:42-14:47 UTC (16 h 42-16 h 47 Berlin, en plein
+   incident), cinq suppressions de Baustelle (Wilfrid x4, t.yaffo x1) ont
+   echoue : « La cascade n a pas atteint les tables : insert or update on
+   table "baustellen_loeschungen" violates foreign key constraint
+   "baustellen_loeschungen_baustelle_id_fkey" » — le journal de suppression
+   est ecrit avec un baustelle_id que la contrainte ne connait plus (ou pas
+   encore). Preuve : les cinq marques, motif identique. Route : O7
+   (supabase/, la cascade et son journal) avec O3 (planning) — rouge d'abord
+   en PGlite (supprimer une Baustelle avec Schichten et journal → la cascade
+   atteint les tables sans violer la FK), train 2 ou 3 selon la taille. Les
+   cinq marques RESTENT (ce sont de vrais constats, et aucun ecran ne les
+   montre — memoire de la maison) : la correction les levera par
+   aufgehoben_am a la premiere suppression reussie, pas a la main.
+3. **Wilfrid, 20 h 40 : « oui j'approuve » (S1-bureau) ; « corrige et
+   coordonne tous les agents, tous doivent avoir le naechste Schritt, et
+   exige que le coordinateur fasse bien son travail » ; « decide a ma place
+   selon ton Vorschlag ».** La delegation est renouvelee une quatrieme fois :
+   la coordination principale tranche tout hors des trois reserves, sans
+   question. EXIGENCE AU COORDINATEUR, mesurable : (a) la table REPARTITION
+   porte pour CHACUNE des 20 sessions son prochain pas (une phrase, un
+   fichier attendu, un delai) — mise a jour a chaque passe, jamais une
+   session sans pas suivant ; une session sans travail se ferme (TERMINE),
+   elle ne tourne pas a vide ; (b) la table ECRANS MANQUANTS livree, meme
+   partielle, dans l'heure ; (c) le compte Gate Sweep dans chaque manifeste ;
+   (d) le relais de mesure avance sans horloge, un « creneau rendu » au
+   journal par ligne ; (e) tout ordre de Wilfrid (§0 bis) a un preneur nomme
+   dans la table, avec son ecart ou blanc.
