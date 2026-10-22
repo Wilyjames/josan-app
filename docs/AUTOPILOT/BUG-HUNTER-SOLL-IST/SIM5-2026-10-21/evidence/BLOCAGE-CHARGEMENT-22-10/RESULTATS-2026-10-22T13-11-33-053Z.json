@@ -1,0 +1,75 @@
+{
+  "quand": "2026-10-22T13:11:11.732Z",
+  "texte_ecran": "JOSAN\nCOCKPIT\nWIRD GELADEN\n⚠ STAGING · TEST",
+  "requetes_encore_en_vol": [
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A09.11-15.11.26",
+      "depart": 1792674686276,
+      "en_vol_depuis_ms": 6777
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A19.10-25.10.26",
+      "depart": 1792674686281,
+      "en_vol_depuis_ms": 6772
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A14.09-20.09.26",
+      "depart": 1792674686283,
+      "en_vol_depuis_ms": 6770
+    }
+  ],
+  "requetes_terminees_ou_echouees": [
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.d33c3266-5fb7-4147-858c-899440d7d6e2",
+      "depart": 1792674672871,
+      "duree_ms": 3336,
+      "statut": "fini"
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/profiles?select=droles&id=eq.d33c3266-5fb7-4147-858c-899440d7d6e2",
+      "depart": 1792674676211,
+      "duree_ms": 3953,
+      "statut": "fini"
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.app%3Ademoglobal",
+      "depart": 1792674680877,
+      "duree_ms": 1459,
+      "statut": "fini"
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_config?select=value&key=eq.read_from",
+      "depart": 1792674682343,
+      "duree_ms": 1303,
+      "statut": "fini"
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "depart": 1792674682342,
+      "duree_ms": 2455,
+      "statut": "fini"
+    },
+    {
+      "methode": "POST",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/plan_woche_lesen",
+      "depart": 1792674684821,
+      "duree_ms": 1450,
+      "statut": "fini"
+    },
+    {
+      "methode": "GET",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A21.09-27.09.26",
+      "depart": 1792674686512,
+      "duree_ms": 598,
+      "statut": "fini"
+    }
+  ]
+}

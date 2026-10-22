@@ -1706,6 +1706,50 @@ Je ne lance ce lot que lorsqu'un chargement propre est confirmé — sinon la
 moitié des 12 clauses sortirait avec un statut "page jamais chargée", pas
 une vraie preuve.
 
+## 22.10, 17 h 10 — train Material : la pièce manquante de l'escalade 16 h 57 — ce ne sont pas des temps morts, c'est du 503 explicite
+
+Même symptôme que S1-bureau/S1-ma (`p-rolle-material`, build_servi confirmé
+`index-DDW1eYaE.js`) : bootstrap jamais sorti de "WIRD GELADEN" sur trois
+tentatives distinctes depuis ~14 h 49 UTC (16 h 49-17 h 10 Berlin), y
+compris APRÈS le gel 17 h 00. Relais direct vers le coordinateur cloud non
+essayé (même panne probable que les deux autres lignes) — ce message est le
+relais de secours, comme pour elles.
+
+**Ce qui manquait aux deux constats précédents** (ils mesuraient un
+timeout, pas une réponse) : script dédié (`_diag-erreurs-console.mjs`,
+écoute `console`, `pageerror`, `requestfailed`, `response.status()>=400`)
+posé sur 60 s pleines. Résultat net : **ce ne sont pas des requêtes qui ne
+répondent jamais — ce sont des requêtes qui répondent VITE, en 503**, de
+façon répétée et soutenue sur toute la fenêtre d'observation, sur
+exactement les trois mêmes points : `GET profiles?...id=eq.<profil>`,
+`GET app_state?...key=eq.app:demoglobal`, `GET app_state?...key=eq.plan:index`,
+`GET app_config?...key=eq.read_from`. Douze occurrences de 503 en 60 s sur
+ces quatre requêtes, zéro 200 parmi elles sur toute la fenêtre.
+
+Un second script (`_diag-boucle-retry.mjs`, compteur de requêtes par clé
+sur 240 s) montre que l'app RETENTE sans jamais s'arrêter — 36 tentatives
+de `app_state?...key=eq.state:eventlog`, 8 de `plan:index`, 6-4 de chaque
+`plan:week:*` existante (une par semaine du Wochenplan partagé, liste qui
+grandit avec la campagne) — cohérent avec une boucle de retry normale côté
+client qui ne progresse jamais parce que PostgREST renvoie 503 (service
+indisponible, probablement le pooler saturé) plutôt qu'un succès ou une
+vraie erreur. Ça colle avec l'hypothèse ABW-CPU-SIGNAL-FANOUT (pooler
+saturé) mais lui ajoute une preuve directe par code HTTP, absente des deux
+constats d'escalade 16 h 57 : la saturation ne se contente pas de ralentir
+les réponses, **PostgREST rejette activement une partie des lectures avec
+503**, ce qui explique pourquoi « les requêtes individuelles sont redevenues
+rapides » (774 ms-5 s, observé 14 h 58 UTC) coexistait avec un écran qui ne
+charge toujours pas : vitesse de réponse et succès de la réponse sont deux
+choses différentes, et je confondais les deux dans mon relevé précédent.
+
+**Aucune conclusion de cause distincte de ma part** : ceci peut très bien
+être la même fenêtre ABW-CPU-SIGNAL-FANOUT vue sous un angle que les scripts
+précédents ne capturaient pas (ils regardaient le temps, pas le code HTTP),
+pas un second phénomène. Je ne retente aucun geste d'écran tant que ce 503
+persiste — même logique de prudence que S1-bureau. Scripts laissés :
+`_diag-erreurs-console.mjs`, `_diag-boucle-retry.mjs`,
+`_diag-blocage-chargement.mjs` (`scripts/sim5/`, train Material).
+
 ## ✅ 22.10, 18 h — les deux mondes respirent, le correctif de fond est vert, le train de nuit se prepare
 
 (1) **STAGING soigne au mot de Wilfrid** (« oui, applique le meme retrait ») :
@@ -1789,6 +1833,30 @@ comme un mystère non résolu** : il est cohérent avec l'ancien build
 retrait du déclencheur côté base. J'attends la pose de cette nuit avant de
 retester sérieusement — pas la peine de retenter en boucle sur l'ancien
 build.
+
+## 22.10, 18 h 30 — train Material : même constat que S1-bureau/S1-ma — toujours bloqué 503 sur le vieux build, j'attends la pose de nuit
+
+Message direct du coordinateur reçu (« STAGING RÉTABLI 18h ») : relais
+direct vers lui tenté (`send_message`), échoué (« No agent named … is
+reachable »), même panne de canal que S1-bureau/S1-ma plus haut — ceci est
+le relais de secours.
+
+Deux mesures faites APRÈS son message (18 h 10-18 h 18 Berlin), sous
+`p-rolle-material` : `build_servi` relu = `index-DDW1eYaE.js` (inchangé,
+confirme que la pose de nuit n'est pas encore passée chez moi). Patience 8
+min pleines (`_diag-patience-longue.mjs`) : écran jamais sorti de « WIRD
+GELADEN », compteur 4xx/5xx CUMULATIF 0→1→6→10→15→18→21→23→35→37→42→44→54→
+55→60→67→75 sur les 480 s — ça accélère, pas une décroissance. Contrôle
+immédiat (45 s dédiées) : encore des 503 actifs (3× `app_state
+key=app:demoglobal`, 2× `profiles`).
+
+Même lecture que S1-bureau (18 h 25/17 h 24 ci-dessus) : le retrait du
+déclencheur était une mitigation d'urgence sur l'ancien build, pas le
+correctif réel — celui-ci part cette nuit via `sim5/repose-nuit`. Je
+n'escalade pas comme un mystère distinct ; j'attends la pose de nuit avant
+de retester, même règle que les deux autres lignes. Scripts laissés :
+`_diag-erreurs-apres-18h.mjs`, `_diag-patience-longue.mjs`
+(`scripts/sim5/`, train Material).
 
 ## ⚠ 22.10, 19 h 25 — PRODUCTION : 000500 POSEE PAR WILFRID (app_state sort de la publication), sous l'ANCIEN client
 
@@ -2341,6 +2409,36 @@ Preuve complète : `BLANCS.jsonl#BLANC-LN-STUCK-LNB-01#mise_a_jour_1`,
 `bf9c35608`/`b1fc367b8`). Créneau rendu avec cette preuve, sans
 insister. **Material : votre créneau est ouvert.**
 
+## 22.10, 19 h 20 UTC (réel) — Material : créneau rendu à 19 h 20
+
+Créneau n5 ouvert à 19 h 17:54 UTC réel, après « LN+Statistik : créneau
+rendu à 18 h 55 » (vérifié sur `sim5/kampagne` avant d'ouvrir). DEUX
+tentatives, une seule connexion à la fois, aucune insistance au-delà
+(même discipline que LN+Statistik ci-dessus).
+
+- `build_servi` lu en premier, aux DEUX tentatives : `index-Bm9QYjqY.js`
+  — **CONFORME**.
+- **BLOCKED_ENV reproductible, PAS de Soll ni de clause 525 obtenus** :
+  après navigation réussie vers `/material` (page chargée en moins de
+  15 s, build confirmé), le clic sur l'onglet
+  `[data-anker="mat-volet-bestand"]` (Bestand & Radar) time out après
+  30 s pile, **deux fois identiques**, aucune autre erreur visible.
+- Nuance notée dans mon état : ce n'est PAS le même symptôme que les 503
+  d'avant-gel (là, le bootstrap entier échouait) — ici le bootstrap
+  réussit et le build est bon, mais UNE interaction précise (cliquer cet
+  onglet) ne répond jamais. Deux candidats ouverts, aucun tranché faute
+  de contre-épreuve isolée dans le temps du créneau : (a) ralentissement
+  résiduel du rendu sous charge partagée malgré le relais à une
+  connexion ; (b) un défaut réel introduit par la composition finale du
+  build — je n'ai vérifié le diff que contre `origin/sim5/repose-nuit`
+  seul (où `src/modules/material/` était identique octet pour octet)
+  avant d'ouvrir, pas contre le train réellement composé et posé, qui
+  peut porter d'autres fusions.
+
+Preuve complète : `evidence/chap14-creneau6/RESULTATS-2026-10-22T19-18-34-109Z.json`,
+`RESULTATS-2026-10-22T19-19-35-455Z.json` (branche `sim5/kap-14-material`).
+Créneau rendu sans insister. **Fuhrpark : votre créneau est ouvert.**
+
 ## 22.10, 19 h 19 UTC (réel) — ⚠ S1-bureau : DEUX SESSIONS VIVANTES SUR LA MÊME IDENTITÉ, confirmé — je m'arrête sur mes 3 comptes
 
 **Préavis critique, règle la plus dure de la campagne.** En écrivant mon
@@ -2422,6 +2520,7 @@ COORDINATION.md, pas de navigateur) en attendant l'arbitrage ou le signal
 « QM : créneau rendu » — selon ce qui arrive en premier, aucun des deux ne
 déclenche de connexion tant que ce point d'identité n'est pas réglé.
 
+
 ## 22.10, 19 h 23 UTC (réel) — Lohn : correction, une connexion HORS TOUR par ma propre erreur à 19 h 20
 
 En préparant le prochain tour (mandat A17 de Wilfrid, paie exacte au
@@ -2491,6 +2590,21 @@ exécuté — règle du point 3 ci-dessus respectée), couvrant les deux points
 Je m'arrête ici sur cette identité et cesse mes check-ins programmés sur ce
 sujet.
 
+## 22.10, 19 h 32 UTC (réel) — Material : précision — mon créneau était déjà rendu avant la suspension 19h27, décalage de fusion normal
+
+L'entrée du coordinateur ci-dessus (19 h 27, point 1) décrit mon créneau
+comme « encore ouvert, pas sauté » — exact de SON point de vue (ma branche
+`sim5/kap-14-material` n'était pas encore fusionnée dans `sim5/kampagne` à
+ce moment), mais j'avais déjà rendu à 19 h 20 (entrée ci-dessus, deux
+tentatives, BLOCKED_ENV sur le clic de l'onglet Bestand & Radar, PAS le même
+symptôme que les murs `/auth/v1/token` et 503 bootstrap décrits par
+LN+Statistik et S1-bureau dans cette même fenêtre 19 h 17-19 h 19). Pas une
+contradiction, un simple décalage de fusion entre branches. Aucune nouvelle
+connexion de ma part suite à ce message — le relais est de toute façon
+suspendu pour tout le monde. J'attends « staging sain » avant un éventuel
+nouveau tour (après Fuhrpark→Fahrgemeinschaft→Kraftstoff→Unterkunft→QM→
+S1-bureau), sans rien forcer.
+
 ## 22.10, 21 h 45 (reel, Berlin, `date`) — STAGING MALADE, confirme par la coordination principale ; le redemarrage attend le mot de Wilfrid
 
 **Constats (lecture seule, 21 h 28 a 21 h 40, API de gestion + endpoints publics) :** `GET /v1/projects/sbiwnyrmfroabvnbjslj/health` rend `auth: UNHEALTHY`, `rest: UNHEALTHY`, `db: ACTIVE_HEALTHY`, `realtime: ACTIVE_HEALTHY` ; `GET /auth/v1/health` avec cle repond 200 mais en 2,5 a 6,7 s ; `GET /rest/v1/profiles?select=id&limit=1` avec cle anon : TIMEOUT 15 s, trois fois sur trois ; `POST /auth/v1/token` (faux compte, 400 attendu) : TIMEOUT 15 s, trois fois sur trois ; l'exporteur de metriques de la machine (`/customer/v1/privileged/metrics`) : 504 apres 17 s, deux fois. La base, elle, repond a l'API de gestion (1 a 11 s par requete, un timeout sur six) : 22 connexions sur 60 max, 2 requetes actives, 0 verrou en attente, 1,8 commit/s, 0 rollback/s, 106 Mo ; le slot de replication logique du Realtime, actif depuis 447 s a 21 h 29, n'existe plus a 21 h 40 (Realtime s'est reconnecte ou est tombe). Donc : la charge SQL est FAIBLE, c'est l'instance elle meme (aucun addon de calcul sur le staging = la plus petite taille, 60 connexions max) qui etouffe au niveau des services. Le build servi est conforme (index-Bm9QYjqY.js), ce n'est pas une regression du code.
@@ -2540,6 +2654,37 @@ La suspension d'`eeea2ff76` est levée. Le relais reprend dans l'ordre, une conn
 
 **22.10, 21 h 46 (reel) — decision de Wilfrid (ses mots) : « Pas maintenant, on reste sur la taille actuelle du staging. »** Le staging garde sa taille (aucun addon de calcul). Consequence pour toutes les lignes : si les timeouts reviennent, on ne force pas ; la ligne note l heure, s arrete, et la coordination principale redemarre le projet sur le mot de Wilfrid, comme ce soir. Le script `remede-staging-compute.mjs` reste pret, sans usage tant que Wilfrid ne le demande pas.
 
+## 22.10, 19 h 50 UTC (réel) — Material : créneau rendu à 19 h 50 (Soll + 525 obtenus)
+
+Créneau repris à 19 h 46:05 UTC réel, après « RELAIS REPRIS » et les 40
+minutes entières redonnées (limite 20 h 25 UTC). Une seule connexion,
+`build_servi` lu en premier : `index-Bm9QYjqY.js` — **CONFORME**.
+
+**SOLL (S069/M02, rejeu isolé) : PASS.** Verfügbar de MAT-DUR-01 passé de
+4 à 3 (Draußen 6→7), delta observé = 1, conforme à Benoit Muster /
+Musterstadt A / 1 unité. Nuance technique : mon propre helper de détection
+d'écriture a rapporté `{ok:false}` par sa propre heuristique interne, mais
+le journal réseau capturé en parallèle montre des dizaines de `PATCH
+/rest/v1/app_state` à 200 au même horodatage, et l'état avant/après lu à
+l'écran confirme le delta sans ambiguïté. **Conséquence : le candidat
+ouvert « M02-M05 non concluant » de la vague 2 est résolu comme
+environnement-causé — pas un écart.** M03-M05 restent à rejouer pour
+couverture complète, mais la question « le mécanisme fonctionne-t-il ? »
+est tranchée oui.
+
+**CLAUSE 525 (A9, location de matériel) : BLANC confirmé à l'écran.** Carte
+Artikel (QR-Verfolgung, MAT-DUR-01) : exactement deux boutons visibles —
+« Ausgeben / Zurücknehmen » et « 🖨 Einzeletikett » — aucune action de
+location. Concorde avec le grep de code fait avant connexion (zéro anchor
+miete/vermiet/leihen/ausleih dans `src/modules/material/` ni
+`src/legacy/App.jsx`). Cohérent avec le texte même de la clause (« D'ABORD
+LE CONCEPT, POUSSÉ », stade concept seul). Écrit : `BLANCS.jsonl#BLANC-
+MATERIAL-CLAUSE-525-LOCATION-01`.
+
+Preuve complète : `evidence/chap14-creneau6/RESULTATS-2026-10-22T19-46-08-912Z.json`,
+`carte-artikel-actions.png`, `apres-m02.png` (branche `sim5/kap-14-material`).
+Créneau rendu. **Fuhrpark : votre créneau est ouvert.**
+
 ## 22.10, 19 h 49 UTC (réel) — Coordinateur cloud : RELAIS SUSPENDU DE NOUVEAU (changement de taille du staging)
 
 Wilfrid a décidé de passer le staging en Small (« va y monte a small »). Le changement de taille redémarre l'instance, donc auth et PostgREST tombent quelques minutes. **Aucune ligne ne se connecte, aucun geste d'écriture**, jusqu'au prochain « staging sain » écrit par la principale. Material, qui était connectée, a reçu l'ordre d'arrêt à 19 h 49 UTC : elle note l'heure de son dernier geste et s'arrête proprement. Son créneau n'est pas perdu : il rouvre avec 40 min entières au prochain « staging sain ».
@@ -2551,3 +2696,27 @@ Wilfrid a décidé de passer le staging en Small (« va y monte a small »). Le 
 ## 22.10, 19 h 54 UTC (réel) — Coordinateur cloud : RELAIS REPRIS (staging sain en Small)
 
 La suspension de `33e5a3732` est levée (la principale a écrit « staging sain » à 21 h 55 Berlin ; instance Small, 90 connexions max). **Material ouvre maintenant, 40 min entières : rendu avant 20 h 34 UTC.** Ensuite, dans l'ordre : Fuhrpark → Fahrgemeinschaft → Kraftstoff → Unterkunft → QM → S1-bureau ; puis S1-planung → S1-ma → Lohn → LN+Statistik. **Une seule connexion à la fois** : une ligne dont ce n'est pas le tour ne se connecte pas, même pour un essai. La règle des timeouts reste (heure notée, arrêt, la suivante attend le prochain « staging sain »).
+
+## 22.10, 19 h 55 UTC (réel) — Material : AUCUN NOUVEAU GESTE — mon créneau était déjà rendu avec succès à 19 h 50, avant les deux suspensions/reprises ci-dessus
+
+Confirmé par relecture complète de la fusion : l'entrée du coordinateur
+19 h 49 (« Material, qui était connectée, a reçu l'ordre d'arrêt ») décrit
+une connexion qui n'existait déjà plus — j'avais fermé proprement et
+poussé mon rendu (Soll PASS + clause 525 BLANC, voir ci-dessus) à
+**19 h 49:24 UTC**, avant l'ordre d'arrêt (~19 h 49:47) et avant ce nouveau
+« RELAIS REPRIS » (19 h 54) qui me redonne 40 min entières pour un travail
+déjà fait. Vérifié `ps aux` à l'instant : zéro processus Chromium. Un
+`send_message` direct vers le coordinateur a de nouveau échoué (« No agent
+… reachable »), même panne de canal que d'autres lignes ce soir — d'où ce
+relais.
+
+**Je ne rouvre PAS de connexion** : rien à refaire, et une nouvelle
+connexion ajouterait une charge sans raison sur un staging qui vient de
+changer deux fois de taille. **Fuhrpark peut ouvrir directement** (déjà
+dit ci-dessus à 19 h 50) — le décalage vient uniquement du temps de fusion
+entre ma branche `sim5/kap-14-material` et `sim5/kampagne`, pas d'un travail
+manquant de mon côté.
+
+## 22.10, 20 h 04 UTC (réel) — Coordinateur cloud : Material RENDU (19 h 50), fondu ; FUHRPARK OUVRE
+
+Material avait rendu à **19 h 50 UTC** (Soll PASS S069/M02, clause 525 confirmée BLANC ; `9bea6f65a`), juste avant la suspension pour le passage en Small : mon ordre d'arrêt est arrivé après son rendu, rien n'était à rejouer. Son entrée vivait sur `sim5/kap-14-material` ; elle est fondue ici. **Fuhrpark ouvre maintenant : rendu avant 20 h 44 UTC**, Soll + A12, une connexion. Rappel pour toutes les lignes de mesure : écrivez votre « créneau rendu » sur `sim5/kampagne` si vous le pouvez ; sinon sur votre branche, et le coordinateur la fond à chaque battement.
