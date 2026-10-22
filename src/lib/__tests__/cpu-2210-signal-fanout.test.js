@@ -53,7 +53,7 @@ const KEYS = Array.from({ length: 12 }, (_, i) => `state:k${i}`);
 function onglet({ versteckt = false, eigen = () => false, zufall = () => 0.5 } = {}) {
   const u = uhr(); const laeufe = []; const zustand = { versteckt };
   const planer = E.echtzeitPlaner({
-    ausfuehren: (r) => laeufe.push({ an: u.jetztMs(), ...r }),
+    ausfuehren: (raf) => laeufe.push({ an: u.jetztMs(), ...raf.nimm() }),
     versteckt: () => zustand.versteckt, eigen, zufall,
     setT: u.setT, clearT: u.clearT, jetztMs: u.jetztMs,
   });

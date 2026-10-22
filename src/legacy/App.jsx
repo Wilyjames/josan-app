@@ -1811,7 +1811,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // Wortlaut 531 ① : la rafale garde TOUTES ses clés (avant : la dernière
     // seulement, les autres attendaient le filet de deux minutes).
     const rafale=echtzeitSammler();const drossel=alleDrossel();
-    const planer=echtzeitPlaner({rafale,ausfuehren:r=>refresh(r),versteckt:()=>typeof document!=="undefined"&&document.hidden,eigen:k=>kuerzlichGeschrieben(k)});const planifie=planer.planifie;   // ABW-CPU-SIGNAL-FANOUT : regroupe, etale, rien cache, rien pour son propre echo
+    const planer=echtzeitPlaner({rafale,aufnehmen:change=>rafale.add(change),ausfuehren:()=>refresh(rafale.nimm()),versteckt:()=>typeof document!=="undefined"&&document.hidden,eigen:k=>kuerzlichGeschrieben(k)});const planifie=planer.planifie;   // ABW-CPU-SIGNAL-FANOUT : regroupe, etale, rien cache, rien pour son propre echo
     frischLesen.current=refresh;   // n°460 ③ : la poignée, posée une fois montée
     // Wortlaut 531 ② : canal temps réel pas vivant → toutes les 20 s (onglet
     // visible seulement), le relevé des clés qui ont bougé, sans leurs valeurs ;

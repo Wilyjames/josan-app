@@ -194,7 +194,7 @@ export function alleDrossel({ abstandMs = 15_000, jetztMs = () => Date.now(), se
  *  Une rafale regroupée relue après `ruheMs` plus une gigue propre à l'onglet,
  *  au plus `maxMs` après le premier signal, rien dans un onglet caché (le retour
  *  au premier plan relit tout), rien pour l'écho de sa propre écriture. */
-export function echtzeitPlaner({ rafale = echtzeitSammler(), ausfuehren, versteckt = () => false, eigen = () => false,
+export function echtzeitPlaner({ rafale = echtzeitSammler(), aufnehmen = (c) => rafale.add(c), ausfuehren, versteckt = () => false, eigen = () => false,
   zufall = Math.random, setT = setTimeout, clearT = clearTimeout, jetztMs = () => Date.now(),
   ruheMs = 180, gigueMs = 1500, maxMs = 2000 } = {}) {
   const gigue = Math.floor(Math.max(0, Math.min(1, Number(zufall()) || 0)) * gigueMs);
@@ -203,13 +203,13 @@ export function echtzeitPlaner({ rafale = echtzeitSammler(), ausfuehren, verstec
   const feuern = () => {
     timer = null; erstes = null;
     if (versteckt() || rafale.leer()) return;
-    ausfuehren(rafale.nimm());
+    ausfuehren(rafale);   // l'appelant prend la rafale entière (`rafale.nimm()`)
   };
   return {
     planifie(change) {
       const k = change && typeof change.key === "string" ? change.key : "";
       if (k && eigen(k)) return;
-      rafale.add(change);
+      aufnehmen(change);
       if (versteckt()) return;
       const jetzt = jetztMs();
       if (erstes == null) erstes = jetzt;
