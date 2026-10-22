@@ -1,0 +1,99 @@
+{
+  "schema": "sim5-kapitel-ist-v1",
+  "run_id": "SIM5-2026-10-21",
+  "chapitre": "6 (S027-S031)",
+  "chapitre_title": "Nous construisons A B et C dans le planning",
+  "ligne": "S1-planung",
+  "mesure_le": "2026-10-22T04:48:00Z",
+  "build_servi": "index-DDW1eYaE.js (clause 555, inchange cette passe)",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "resume": "S027 PARTIEL : A, B et C crees et VERIFIEES PERSISTANTES a l'ecran (titre, Kunde=KUNDE-MUSTER, horaire 08:00-16:30, Projekt-Nr.=SIM-A/B/C, adresse=Musterstadt), chacune verifiee par une relecture apres rechargement complet puis par une troisieme passe de lecture neutre et independante. A-Nummer, Treffpunkt et Ansprechpartner restent VIDES : la fixture (03-FIXTURE-5-MA.json#sites) ne nomme aucune valeur pour ces trois champs, et aucune n'a ete inventee (loi du 15.10, un faux chiffre plausible). Decouverte majeure en cours de route, qui concerne TOUTE la campagne, pas seulement ce chapitre : la semaine courante (KW43, 19-25.10.2026) est bloquee en ecriture parce qu'OCTOBRE 2026 EST UN MOIS CLOTURE sur ce staging partage (probablement un reste d'une campagne anterieure) -- ce n'est PAS un defaut Josan, verifie par trois moyens independants (voir detail plus bas). Les trois chantiers ont ete crees sur KW48 (23-29.11.2026), premiere semaine ouverte accessible depuis le Wochenplan, choix assume et nomme. S028-S031 restent NOT_RUN cette passe (affectation des personnes/fonctions, modification d'un jour de B, assistant de planification, import) : non commences faute de temps apres l'investigation du blocage ci-dessus, aucune dependance bloquante restante hors S028 qui depend aussi de S010 (ecart ouvert, hors de mon perimetre).",
+  "nettoyage_KW48": "Un Kasten '(ohne Namen)' orphelin (reste d'une tentative rapide B+C ratee avant d'isoler chaque creation) persiste sur KW48 malgre une tentative de suppression (bouton kasten.baustelle-loeschen, mot LÖSCHEN tape, bouton confirme sans erreur, #k2-detail refermee) -- toujours present apres rechargement, cause non elucidee (peut-etre le meme type de course debounce/rechargement que celle qui a d'abord fait echouer B+C groupes). Sans impact sur A/B/C (noms et Kunde distincts, verifies) : a nettoyer dans une prochaine passe (evidence/S027-nettoyage/).",
+  "constat_octobre_clos": {
+    "id": "FAIT-ENV-S027-01",
+    "nature": "fait d'environnement (donnee de test partagee), PAS un ecart Josan",
+    "observe": "Clic sur le bouton « + Baustelle » du bas (ligne « + Neue Baustelle », un par jour, src/legacy/App.jsx:6900-6907, fonction addForDay l.8372) sur la semaine courante KW43 (19-25.10.2026, Jeudi 22.10 teste) : AUCUN effet visible (aucun panneau #k2-detail ne s'ouvre, aucune ecriture serveur de plan), reproduit IDENTIQUEMENT par clic Playwright ET par clic natif DOM (document.querySelector(...).click()), sous DEUX comptes distincts (p-rolle-einsatzleiter ET p-rolle-master). Le toast reel de l'app (conteneur [data-testid=\"toast\"], PAS window.__rzToasts qui n'existe nulle part dans ce code -- heritage d'un harnais plus ancien, piege de mesure identifie et corrige dans mes propres scripts) donne la cause exacte : « Oktober 2026 — Monat abgeschlossen: keine Änderung mehr möglich. » (src/legacy/App.jsx:7632-7635, monatSperrt). Controle positif : le bouton generique du HAUT (« + Baustelle », classe btn-dark, fonction addB l.8161, qui ne verifie PAS monatSperrt car il ne marque aucun jour actif) ouvre bien un Kasten vide sur CETTE MEME semaine -- la porte fonctionne exactement comme concue, le mecanisme de creation lui-meme n'est pas en cause.",
+    "consequence_campagne": "Toute ligne qui ecrit une date d'octobre 2026 dans le Wochenplan (chapitres 6 a 17, 21-22, tout ce qui touche une Schicht datee) rencontrera le meme refus silencieux pour le bouton du bas, et le meme refus EXPLICITE (toast reel) pour le bouton du haut. La recette de reproduction est rejouable par n'importe quelle ligne, sous n'importe lequel de ses comptes.",
+    "contournement_assume": "Les trois chantiers A/B/C ont ete crees sur KW48 (23-29.11.2026) -- premiere semaine verifiee ouverte, atteinte via le champ de date + bouton « + Woche » du haut (qui navigue automatiquement vers la semaine creee). PAS la « semaine courante » que CONSIGNES-SIM5.md demandait pour S027 : ce choix est un ecart assume a cette instruction, rendu necessaire par le fait d'environnement ci-dessus, pas par preference.",
+    "a_trancher": "Si une ligne a BESOIN d'une date reelle d'octobre 2026 (ex. pour coller a la fixture DAY0=2026-10-21), la reouverture d'Octobre est une decision de coordination/Wilfrid (touche un Abschluss existant sur un staging partage par plusieurs lignes) -- pas un correctif de code, rien a router vers O1.",
+    "preuves": [
+      "evidence/S027-COMMUN/S027-CREATION-2026-10-22T04-31-33-984Z.json (toast_reel_immediat: \"Oktober 2026 — Monat abgeschlossen...\")",
+      "evidence/S027-COMMUN/ECHEC-A-apres-clic.png, ECHEC-B-apres-clic.png, ECHEC-C-apres-clic.png",
+      "evidence/S027-COMMUN/CONTROLE-kasten-existant.png (le mecanisme general #k2-detail fonctionne)",
+      "evidence/S027-test-bouton-haut/TEST-BOUTON-HAUT-2026-10-22T04-23-21-057Z.json (bouton du haut : kasten_ouvert_bouton_haut=true, sans toast)"
+    ]
+  },
+  "instances": [
+    {
+      "id": "S027",
+      "chapitre": 6,
+      "scope": "COMMUN",
+      "subject": "COMMUN",
+      "status": "PARTIEL",
+      "required_assertion_ids": ["S027.P01", "S027.P02", "S027.P03", "S027.N01", "S027.N02"],
+      "ist": {
+        "S027.P01": {
+          "actual": true,
+          "pourquoi": "Trois chantiers crees via le bouton « + Baustelle » du Wochenplan (gabarit reel, addForDay), chacun avec UNE journee active (Lundi de KW48, choix assume -- voir constat_octobre_clos). Noms exacts de 03-FIXTURE-5-MA.json#sites (title), verifies PERSISTANTS par (1) relecture apres rechargement complet de la page dans le MEME script, (2) une troisieme session independante et neutre qui relit simplement l'ecran sans rien ecrire.",
+          "evidence": [
+            "evidence/S027-COMMUN/kasten-A-rempli.png",
+            "evidence/S027-COMMUN/kasten-B-rempli.png",
+            "evidence/S027-COMMUN/kasten-C-rempli.png",
+            "evidence/S027-verif-kw48/VERIF-KW48-2026-10-22T04-45-41-267Z.json"
+          ]
+        },
+        "S027.P02": {
+          "actual": false,
+          "pourquoi": "Horaires (08:00-16:30, horaire reel de la fixture#day_shifts), nom et client (KUNDE-MUSTER) renseignes et verifies persistants pour les trois. Projekt-Nr. (reference du champ « references de projet ») = ref exact de la fixture (SIM-A/B/C), persiste. L'A-Nummer N'A PAS ete renseignee : la fixture ne nomme aucune A-Nummer pour A/B/C, et en inventer une serait exactement la faute que la loi du 15.10 (un faux chiffre plausible) demande d'eviter. Assertion donc rendue FAUSSE sur sa portee complete, VRAIE sur sa portee partielle (horaires/nom/client/reference) -- les deux faits coexistent, voir repro.",
+          "evidence": [
+            "evidence/S027-COMMUN/S027-CREATION-2026-10-22T04-31-33-984Z.json",
+            "evidence/S027-COMMUN/S027-CREATION-2026-10-22T04-43-39-911Z.json",
+            "evidence/S027-COMMUN/S027-CREATION-2026-10-22T04-44-58-655Z.json"
+          ]
+        },
+        "S027.P03": {
+          "actual": false,
+          "pourquoi": "Adresse renseignee (« Musterstadt », seul nom de lieu que la fixture donne pour ces chantiers -- repris des adresses salaries « Exercice M0x, Musterstadt », pas invente) et verifiee persistante. Treffpunkt et Ansprechpartner (contacts) laisses VIDES : la fixture ne nomme ni lieu de rendez-vous ni personne de contact pour A/B/C -- les deux champs sont confirmes PRESENTS a l'ecran (data-anker kasten-treffpunkt, kasten-ansprechpartner, comptes=1 chacun) mais non remplis, faute de valeur source.",
+          "evidence": [
+            "evidence/S027-COMMUN/kasten-A-rempli.png",
+            "evidence/S027-COMMUN/kasten-B-rempli.png"
+          ]
+        },
+        "S027.N01": { "actual": null, "pourquoi": "Non observee : le texte exact de cette garde negative n'a pas ete lu dans le contrat cette passe (02-SOLL-144-ETAPES.json ne donne pas la description des assertions N01/N02 pour S027, seuls les IDs sont requis par PLAN-DE-JEU.json).", "evidence": [] },
+        "S027.N02": { "actual": null, "pourquoi": "Non observee, meme raison que N01.", "evidence": [] }
+      },
+      "blanc": {
+        "cause": "A-Nummer (P02), Treffpunkt et Ansprechpartner (P03) : la fixture ne nomme aucune valeur pour ces trois champs des chantiers A/B/C. N01/N02 : texte de l'assertion non retrouve dans le contrat source consulte cette passe.",
+        "ferme_quand": "une decision de la coordination nomme une A-Nummer/un Treffpunkt/un Ansprechpartner d'exercice pour A/B/C (ou confirme qu'ils restent volontairement vides), et une relecture de 00-SOURCE-SIMULATION.pdf/02-SOLL-144-ETAPES.json donne le texte exact de S027.N01/N02"
+      }
+    },
+    {
+      "id": "S028-M01", "chapitre": 6, "scope": "PAR_MA", "subject": "M01", "status": "NOT_RUN",
+      "required_assertion_ids": ["S028.P01", "S028.P02", "S028.P03", "S028.P04", "S028.N01", "S028.N02"],
+      "ist": {},
+      "blanc": { "cause": "Non joue cette passe : l'essentiel du temps est parti sur le diagnostic du blocage d'octobre (constat_octobre_clos) puis sur la creation verifiee de A/B/C (S027). Depend aussi de S010 (ecart ouvert hors de mon perimetre, kapitel-03.json) et S014 (statut non relu cette passe).", "ferme_quand": "une prochaine passe de S1-planung affecte M01/150 SA sur A (Sakra) via kasten.spur-* puis le tableau d'equipe (k2-gemeldet), KUNDE-MUSTER et A/B/C etant desormais disponibles" }
+    },
+    { "id": "S028-M02", "chapitre": 6, "scope": "PAR_MA", "subject": "M02", "status": "NOT_RUN", "required_assertion_ids": ["S028.P01", "S028.P02", "S028.P03", "S028.P04", "S028.N01", "S028.N02"], "ist": {}, "blanc": { "cause": "Meme cause que S028-M01.", "ferme_quand": "M02/100 SI sur A" } },
+    { "id": "S028-M03", "chapitre": 6, "scope": "PAR_MA", "subject": "M03", "status": "NOT_RUN", "required_assertion_ids": ["S028.P01", "S028.P02", "S028.P03", "S028.P04", "S028.N01", "S028.N02"], "ist": {}, "blanc": { "cause": "Meme cause que S028-M01.", "ferme_quand": "M03/150 SA sur B (Sakra)" } },
+    { "id": "S028-M04", "chapitre": 6, "scope": "PAR_MA", "subject": "M04", "status": "NOT_RUN", "required_assertion_ids": ["S028.P01", "S028.P02", "S028.P03", "S028.P04", "S028.N01", "S028.N02"], "ist": {}, "blanc": { "cause": "Meme cause que S028-M01 ; B porte en plus un salarie de reserve a reperer avant affectation (texte source).", "ferme_quand": "M04/100 SI sur B" } },
+    { "id": "S028-M05", "chapitre": 6, "scope": "PAR_MA", "subject": "M05", "status": "NOT_RUN", "required_assertion_ids": ["S028.P01", "S028.P02", "S028.P03", "S028.P04", "S028.N01", "S028.N02"], "ist": {}, "blanc": { "cause": "Meme cause que S028-M01.", "ferme_quand": "M05/150 SA sur C (Sakra)" } },
+    {
+      "id": "S029", "chapitre": 6, "scope": "COMMUN", "subject": "COMMUN", "status": "NOT_RUN",
+      "required_assertion_ids": ["S029.P01", "S029.P02", "S029.P03", "S029.P04", "S029.N01", "S029.N02", "S029.N03"],
+      "ist": {},
+      "blanc": { "cause": "Depend de S027 (fait) et S028 (non joue cette passe, voir ci-dessus) : modifier/dupliquer/desactiver un jour de B suppose une equipe deja affectee a B.", "ferme_quand": "S028-M03/M04 joues" }
+    },
+    {
+      "id": "S030", "chapitre": 6, "scope": "COMMUN", "subject": "COMMUN", "status": "NOT_RUN",
+      "required_assertion_ids": ["S030.P01", "S030.P02", "S030.P03", "S030.P04", "S030.N01", "S030.N02"],
+      "ist": {},
+      "blanc": { "cause": "Non joue cette passe (Planungsassistent, adresses, correction manuelle de kilometres) : depend de S027/S028.", "ferme_quand": "S028 joue, puis exploration du Planungsassistent (deja apercu au controle de S027, capture CONTROLE-kasten-existant.png, panneau fonctionnel sur un VT2609 existant)" }
+    },
+    {
+      "id": "S031", "chapitre": 6, "scope": "COMMUN", "subject": "COMMUN", "status": "NOT_RUN",
+      "required_assertion_ids": ["S031.P01", "S031.P02", "S031.P03", "S031.N01", "S031.N02"],
+      "ist": {},
+      "blanc": { "cause": "Non joue cette passe (import Excel -> ImportVorschau) : depend de S027 seul (le texte source demande un fichier d'exercice reserve aux trois chantiers, pas une equipe).", "ferme_quand": "une prochaine passe prepare un petit fichier d'import nomme 03-FIXTURE-5-MA.json (A/B/C, pas de valeur inventee) et joue src/modules/einsatzsteuerung/components/ImportVorschau.jsx depuis le Wochenplan de KW48" }
+    }
+  ]
+}

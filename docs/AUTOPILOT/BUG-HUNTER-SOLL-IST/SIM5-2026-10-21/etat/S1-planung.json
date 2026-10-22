@@ -1,0 +1,40 @@
+{
+  "ligne": "S1-planung",
+  "role": "chapitres 3 (S015), 6, 7, 8, 9, 10, 16, 20, 23, 24, 27, 28, 29 sur les comptes einsatzleiter et master (CONSIGNES-SIM5.md §0bis, decision du 22.10 matin)",
+  "modele": "claude-sonnet-5",
+  "branche": "sim5/kap-06-planung",
+  "comptes_a_moi": ["p-rolle-einsatzleiter", "p-rolle-master"],
+  "maj_le": "2026-10-22T06:52:00+02:00",
+  "build_servi_a_la_derniere_mesure": "index-DDW1eYaE.js (clause 555, inchange cette passe)",
+  "premiers_gestes": "git fetch + merge --no-edit origin/sim5/kampagne : deja a jour (Already up to date). Lu CONSIGNES-SIM5.md en entier, COORDINATION.md (derniere entree 22.10 05h30), PLAN-DE-JEU.json (mes instances), BLANCS.jsonl, DEMANDES-MA.jsonl.",
+  "priorite_1_connexion_einsatzleiter": {
+    "consigne": "effacer l'etat de session, UNE tentative a froid, lire le bandeau .jg-err en entier",
+    "constat": "Aucun etat de session enregistre au depart (rien a effacer). UNE tentative a froid par node diag-porte.mjs --konten einsatzleiter : CONNEXION REUSSIE du premier coup (POST /auth/v1/token -> 200, aucun bandeau d'erreur, aucune reponse non-2xx). Le constat ouvert BLANC-S1bis-002/ECART-S1-L0-2 (kein_netz) ne s'est PAS reproduit. Confirme ensuite par une dizaine de connexions reussies de suite dans les scripts de ce chapitre.",
+    "decision": "Pas besoin de l'acteur de substitution master pour la CONNEXION (le compte repond). Suite normale : S027-S031 joues sous einsatzleiter lui-meme.",
+    "a_faire": "Une ligne DISTINCTE doit contre-verifier avant de fermer definitivement BLANC-S1bis-002 (regle CONSIGNES §8 : aucun ecart/blanc ne se ferme sur une seule mesure)."
+  },
+  "chapitre_6": {
+    "statut": "S027 PARTIEL (voir ist/kapitel-06.json) ; S028 (x5), S029, S030, S031 NOT_RUN",
+    "acquis_reel": [
+      "DECOUVERTE MAJEURE, concerne toute la campagne : octobre 2026 est un mois CLOTURE sur ce staging partage (monatSperrt, toast reel 'Oktober 2026 — Monat abgeschlossen'), probablement un reste d'une campagne anterieure. Prouve par 3 moyens independants (clic Playwright, clic natif DOM, 2 comptes distincts) + 1 controle positif (le bouton generique du haut n'est pas garde par mois, il fonctionne). CE N'EST PAS UN DEFAUT JOSAN.",
+      "Piege de mesure trouve et corrige DANS MES PROPRES SCRIPTS avant de conclure a tort a un defaut : window.__rzToasts (utilise par le harnais LAUF4 pour lire les toasts) n'existe NULLE PART dans le code actuel de l'app -- grep negatif sur src/. Le vrai conteneur est [data-testid=\"toast\"] (App.jsx:3322). Qui que ce soit d'autre utilisant ce harnais pour lire un toast se heurtera au meme faux-negatif.",
+      "Les trois chantiers A/B/C CREES a l'ecran (bouton + Baustelle, gabarit reel, src/legacy/App.jsx addForDay), sur KW48 (23-29.11.2026, choix assume car KW43 est fermee) : nom exact de la fixture, Kunde=KUNDE-MUSTER, horaire=08:00-16:30 (fixture#day_shifts), Projekt-Nr.=SIM-A/B/C (ref fixture), adresse=Musterstadt (seul lieu nomme par la fixture). VERIFIES PERSISTANTS par TROIS lectures independantes (dans le script de creation, apres reload ; puis une session separee neutre qui ne fait que lire).",
+      "A-Nummer, Treffpunkt, Ansprechpartner laisses VIDES (fixture muette) plutot que remplis d'une valeur inventee — loi du 15.10."
+    ],
+    "non_joue_cette_passe": "S028 (affecter M01..M05/fonctions aux trois chantiers via kasten.spur-* puis le tableau d'equipe), S029 (modifier un jour de B), S030 (Planungsassistent), S031 (import Excel) : non commences, l'essentiel du temps est parti sur le diagnostic du blocage d'octobre puis la creation verifiee de A/B/C en 3 passes isolees (une tentative groupee B+C a echoue silencieusement -- debounce de sauvegarde + rechargement trop rapproches, chaque site cree seul a reussi).",
+    "nettoyage_restant": "Un Kasten '(ohne Namen)' orphelin subsiste sur KW48 (reste de la tentative B+C groupee ratee) : une tentative de suppression (bouton + mot LÖSCHEN tape + confirme, sans erreur) ne l'a PAS fait disparaitre apres rechargement -- cause non elucidee, sans impact sur A/B/C (noms distincts). A refaire ou a laisser, sans consequence pour les autres trains.",
+    "prochaine_action_exacte": "1) S028 : pour chaque Mx, ouvrir KW48, le Kasten du chantier concerne (A: M01/150 SA Sakra, M02/100 SI ; B: M03/150 SA Sakra, M04/100 SI, reperer un salarie de reserve avant affectation ; C: M05/150 SA Sakra), cliquer kasten.spur-<code> pour ouvrir une Spur de cette fonction, puis renseigner le tableau d'equipe (NamensWahl k2-gemeldet) avec le nom du salarie. 2) S029 sur B une fois ses deux salaries affectes. 3) S030 (Planungsassistent, deja apercu fonctionnel sur un Kasten existant, capture evidence/S027-COMMUN/CONTROLE-kasten-existant.png). 4) S031 (import), avec un petit fichier d'exercice a preparer, nomme, sans valeur inventee."
+  },
+  "a_faire_ensuite_dans_l_ordre": [
+    "S015 (chapitre 3, 5 sujets M01-M05, compte einsatzleiter) : constat ouvert ferme par la reconnexion reussie -- a rejouer.",
+    "Chapitre 7 (S034, gestes einsatzleiter cote 'Reponse stellvertretend' pour les 5 salaries, Bestaetigungen).",
+    "Chapitre 9 (S044, S045, S047 cote einsatzleiter/bureau habilite, 5 sujets chacun : Abwesenheit erfassen, Ersatz vorbereiten dans le Kasten).",
+    "La file DEMANDES-MA.jsonl de la branche de campagne (sim5/kampagne) pour les entrees qui nomment einsatzleiter ou master : S103, S104 (train QM) deja identifiees, dependaient de la Baustelle A/B/C -- maintenant deverrouillees par ce chapitre 6."
+  ],
+  "a_signaler_a_la_coordination": [
+    "URGENT, concerne toute ligne qui touche le Wochenplan : octobre 2026 est clos sur ce staging. Voir ist/kapitel-06.json#constat_octobre_clos pour la recette de reproduction et le contournement (KW48).",
+    "A trancher par la coordination/Wilfrid (touche un Abschluss existant partage) : faut-il rouvrir octobre 2026, ou toute la campagne doit-elle dater ses gestes de planning sur KW48+ ?",
+    "BLANC-S1bis-002 (kein_netz einsatzleiter) : ma connexion a reussi 100% des tentatives cette passe (environ 15 connexions). A contre-verifier par une ligne distincte avant fermeture definitive."
+  ],
+  "note_methode": "Garde RAM respectee : chaque lot de gestes d'ecran precede d'une mesure PowerShell Get-CimInstance Win32_OperatingSystem FreePhysicalMemory, attente par palier de 5-8s jusqu'a >=700 Mo avant tout lancement de navigateur (la machine est passee plusieurs fois sous 250 Mo libres pendant cette passe, remontee ensuite au-dela de 1 Go -- tres volatile, six+ agents en parallele). Un seul contexte navigateur a la fois, ferme apres chaque lot."
+}
