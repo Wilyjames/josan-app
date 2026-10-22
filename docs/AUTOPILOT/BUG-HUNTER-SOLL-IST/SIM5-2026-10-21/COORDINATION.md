@@ -299,3 +299,76 @@ S1-ma, LN, Fuhrpark, Lohn) et cinq Opus 5 de correction (O1, O8, O2, O4,
 O5). La vague 2 (Unterkunft, Fahrgemeinschaft, Kraftstoff, QM, Material sur
 A/B/C) part dès que `kapitel-06` est poussé. La garde RAM les espace : la
 machine, pas l'envie, fixe le vrai parallélisme.
+
+**22.10, 05 h 40 — la mémoire, et une leçon prêtée par la fenêtre voisine.**
+Onze agents vérifiés dans leurs transcripts (six `claude-sonnet-5`, cinq
+`claude-opus-5`). Mémoire libre tombée à 170 Mo : la fenêtre « CPU prod » a
+arrêté sa suite complète à la demande de la coordination, en vérifiant
+l'arbre des processus avant de tirer (elle n'a tué que les siens) — 368 Mo
+libres ensuite ; son créneau de suite lui sera annoncé au retour des
+correcteurs. Elle a aussi **retiré sa propre recommandation** d'une table
+`app_blob`, défaite par la mesure : la même lecture par préfixe coûte 80,71 ms
+avec la colonne `value` (Seq Scan) et 1,25 ms sans (Index Only Scan sur la clé
+primaire) — le coût est le détoastage, pas le chemin. **Aucun correcteur ne
+propose d'index sur `app_state`** : la mesure l'a déjà jugé inutile.
+
+**22.10, 05 h 45 — Wilfrid donne le feu vert au déploiement CPU de
+production.** Son mot : « Oui : les fenêtres CPU déploient leur correctif en
+production (client qui écoute app_state_signal + 2dd8978f8 + e12cd3768), en
+prévenant la coordination SIM5 avant et après, puis la 3e migration (sortie
+d'app_state de la publication) seulement une fois le nouveau client en
+ligne. » Transmis aux deux fenêtres avec la répartition de la coordination :
+« CPU prod » pose seule (elle enchaîne la 3e migration) ; contenu exact
+b3f6f5af6 + 2dd8978f8 + e12cd3768 (+ la note 7879a7eff), poussé d'abord,
+depuis un worktree détaché propre ; le travail non commité de « Problème
+CPU » ne part pas ; suite complète verte et build propre avant un seul
+deploy:beide ; la production passe avant la simulation pour la mémoire.
+**Conséquence pour la campagne** : le staging va basculer. Chaque chapitre
+porte son `build_servi`, et un chapitre qui enjambe la bascule se rejoue —
+c'est prévu, personne ne l'attend.
+
+**22.10, 05 h 55 — le déploiement CPU est ARRÊTÉ avant la pose, et c'est la
+bonne nouvelle.** « CPU prod » a lu le schéma de PRODUCTION avant de poser :
+la table `app_state_signal` n'y existe pas, `notifications` y porte encore deux
+policies, `app_state` y est encore publiée — les deux premières migrations
+n'ont été posées qu'au staging. Le plan transmis (le mien) supposait la base
+prête : déployer le client qui s'abonne à `app_state_signal` sur une base où
+la table manque aurait tué le temps réel de la production SANS ERREUR
+VISIBLE. L'ordre corrigé, en sept étapes, est remonté à Wilfrid : pousser ;
+`20261021234500` en production (crée le signal, laisse `app_state` publiée :
+le client en ligne ne voit rien) ; `20261021235000` en production
+(notifications) ; worktree propre, suite verte, build ; `deploy:beide` ;
+octets vérifiés sur les deux mondes ; puis seulement `20261022000500`. Rien
+ne bouge avant son mot. **Leçon : un ordre de déploiement relayé se relit
+contre l'état de la base cible, pas contre l'état du monde où le correctif a
+été essayé.**
+
+**22.10, 06 h 05 — Wilfrid a approuvé l'ordre corrigé directement chez « CPU
+prod », et m'a dit « teste toi-même ».** Ses mots chez elle : « Oui : pose
+20261021234500 puis 20261021235000 en production, puis enchaîne le worktree,
+la suite, le build, deploy:beide, la preuve des octets servis, et enfin
+20261022000500 aux deux mondes. » Sha : 7879a7eff. **La relecture de la
+coordination** (le test demandé) : le client change une seule ligne
+(`app_state` → `app_state_signal` dans le canal), 000500 refuse de partir si le
+signal n'est pas publié, 235000 vérifie qu'il ne reste qu'une policy. **Un
+point pouvait murer la production** : le déclencheur lit `new.version` — si
+`app_state` de production n'avait pas cette colonne, chaque écriture
+d'`app_state` serait annulée. Demandé avant la pose : deux lectures de schéma
+(colonnes `key`/`version`, fonction `app_state_lesbar(text)`) ; après la pose,
+la preuve sans écriture de test : des lignes récentes dans `app_state_signal`
+une minute plus tard, sinon retrait immédiat du déclencheur.
+
+**22.10, 06 h 10 — les deux migrations sont en production, prouvées ; et ma
+preuve proposée était fausse.** « CPU prod » a posé 20261021234500 et
+20261021235000 EN PRODUCTION. Mes deux lectures, faites : `app_state` de
+production porte `version bigint` (le déclencheur ne peut pas lever dessus),
+`app_state_lesbar(text)` existe. 235000 : 97 comptes, 2 303 lignes visibles,
+zéro écart avant/après. **Ma preuve « sans écriture » (attendre des lignes dans
+`app_state_signal`) ne valait rien cette nuit** : la production n'avait rien
+écrit depuis 22:13 UTC, une table vide à 04:00 était une ABSENCE, pas un zéro
+— la leçon que la maison a déjà écrite (une source absente et un zéro disent
+deux choses). La fenêtre l'a vu et a prouvé par une écriture réelle par l'API
+sur une clé de sonde que rien ne lit (`app:cpu2110_schreibprobe`), créée et
+effacée en une demi-seconde : upsert 201, update 200, signal porté, delete
+204, puis 0 ligne de sonde relue partout. Suite complète en cours
+(`--maxWorkers=1`, worktree détaché `Temp/josan-cpu2110`, sha 7879a7eff).

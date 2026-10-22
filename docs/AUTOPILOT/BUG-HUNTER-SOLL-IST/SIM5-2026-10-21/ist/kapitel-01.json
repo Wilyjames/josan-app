@@ -8,7 +8,7 @@
   "build_servi": "index-DDW1eYaE.js",
   "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
   "divergence_comptage_contrat": "Le contrat (paket/02-SOLL-144-ETAPES.json) ne definit que 17 instances pour S001-S005 (S001:1 COMMUN, S002:5, S003:1 COMMUN, S004:5, S005:5), pas 21 : verifie directement dans le fichier, pas recopie d'une consigne.",
-  "resume": "2 PASS, 6 BLOCKED_ENV, 9 NOT_RUN, 0 FAILED sur 17 instances. Acquis reel de cette passe : les cinq fiches Mitarbeiter (Alice/Benoit/Cem/Daria/Elena) creees et rattachees, les cinq comptes @josan-test.invalid invites puis confirmes (correctif apporte a ma-passwort.mjs : email_confirm manquant, sans quoi Supabase refusait toute connexion avec « compte non active » malgre le bon mot de passe), et la premiere connexion reelle d'Alice Muster (M01) integralement verifiee (identite, langue, sept espaces). La machine joue plusieurs sessions concurrentes (au moins S1 et S4 dans le meme worktree au depart, corrige en creant un worktree isole) : /stamm a mis jusqu'a 54 s a se poser, et la fenetre de connexion de 45 s a ete depassee sur les quatre autres comptes a la premiere ET parfois la seconde tentative — BLOCKED_ENV nomme, pas un refus d'identifiants.",
+  "resume": "0 PASS, 6 BLOCKED_ENV, 11 NOT_RUN, 0 FAILED sur 17 instances (CORRIGE le 22.10 par S1-bureau : S002-M01 et S002-M05 reclasses de PASS a NOT_RUN suite a la contre-epreuve de S2, voir leur champ 'blanc' — P01/P02 restent prouves, N01 jamais teste et N02 sans preuve au niveau requis). Acquis reel de cette passe (21.10, inchange) : les cinq fiches Mitarbeiter (Alice/Benoit/Cem/Daria/Elena) creees et rattachees, les cinq comptes @josan-test.invalid invites puis confirmes (correctif apporte a ma-passwort.mjs : email_confirm manquant, sans quoi Supabase refusait toute connexion avec « compte non active » malgre le bon mot de passe), et la premiere connexion reelle d'Alice Muster (M01) integralement verifiee (identite, langue, sept espaces). La machine joue plusieurs sessions concurrentes (au moins S1 et S4 dans le meme worktree au depart, corrige en creant un worktree isole) : /stamm a mis jusqu'a 54 s a se poser, et la fenetre de connexion de 45 s a ete depassee sur les quatre autres comptes a la premiere ET parfois la seconde tentative — BLOCKED_ENV nomme, pas un refus d'identifiants.",
   "instances": [
     {
       "id": "S001",
@@ -56,7 +56,7 @@
       "chapitre": 1,
       "scope": "PAR_MA",
       "subject": "M01",
-      "status": "PASS",
+      "status": "NOT_RUN",
       "required_assertion_ids": [
         "S002.P01",
         "S002.P02",
@@ -85,9 +85,13 @@
         },
         "S002.N02": {
           "actual": true,
-          "pourquoi": "Aucun courriel n'est sorti (domaine @josan-test.invalid, JOSAN_EINLADUNG_OHNE_MAIL=1 sur le staging) : le mot de passe a ete pose APRES COUP par l'API admin (scripts/sim5/ma-passwort.mjs), jamais par un lien de courriel recu — l'invitation declenchee n'a donc pas ete confondue avec une reception de courriel.",
+          "pourquoi": "Aucun courriel n'est sorti (domaine @josan-test.invalid, JOSAN_EINLADUNG_OHNE_MAIL=1 sur le staging) : le mot de passe a ete pose APRES COUP par l'API admin (scripts/sim5/ma-passwort.mjs), jamais par un lien de courriel recu — l'invitation declenchee n'a donc pas ete confondue avec une reception de courriel. Preuve au niveau STATIC/raisonnement seulement (pas de capture) : insuffisant seul pour fermer une garde negative requise (voir correctif ci-dessous).",
           "evidence": []
         }
+      },
+      "blanc": {
+        "cause": "CORRECTIF du 22.10 (S1-bureau), suite a la contre-epreuve de S2 sur origin/sim5-s2-reprise-21-10:ist/gegenprobe-kapitel-01.json : statut PASS reclasse NOT_RUN. P01/P02 restent reellement prouves (BROWSER_STAGING, inchanges). Mais S002.N01 est 'actual': null (jamais reellement tente sur aucune des 5 instances de ce chapitre) et S002.N02 'actual': true sans aucune piece citee, un raisonnement d'environnement (STATIC) alors que le contrat (paket/02-SOLL-144-ETAPES.json, step S002, evidence_level_rule) exige BROWSER_LOCAL/BROWSER_STAGING/HOSTED_INTEGRATION pour fermer une assertion et dit que STATIC seul 'ne ferme jamais seule la fiche ecran'. pass_rule du meme step : 'NON TESTE/BLOQUE n'est jamais PASS'. PAS reclasse en FAILED (aucune assertion n'a ete observee fausse) ni BLOCKED_ENV (rien ne bloque une tentative de N01, elle n'a simplement pas ete jouee) : NOT_RUN est la lecture honnete, par le meme principe que S004-M01 dans ce fichier (preuve P02 solide, statut global NOT_RUN tant que les 4 assertions requises ne sont pas toutes fermees).",
+        "ferme_quand": "une instance de ce chapitre teste reellement S002.N01 (tentative de connexion d'un compte sans fiche/role exploitable) et S002.N02 porte une preuve au niveau requis (capture ou journal reseau confirmant l'absence d'envoi de courriel), ou la coordination tranche formellement N01/N02 'N/A' pour ce scenario et l'ecrit."
       }
     },
     {
@@ -250,9 +254,13 @@
         },
         "S002.N02": {
           "actual": true,
-          "pourquoi": "Aucun courriel n'est sorti (domaine @josan-test.invalid, JOSAN_EINLADUNG_OHNE_MAIL=1 sur le staging) : le mot de passe a ete pose APRES COUP par l'API admin (scripts/sim5/ma-passwort.mjs), jamais par un lien de courriel recu — l'invitation declenchee n'a donc pas ete confondue avec une reception de courriel.",
+          "pourquoi": "Aucun courriel n'est sorti (domaine @josan-test.invalid, JOSAN_EINLADUNG_OHNE_MAIL=1 sur le staging) : le mot de passe a ete pose APRES COUP par l'API admin (scripts/sim5/ma-passwort.mjs), jamais par un lien de courriel recu — l'invitation declenchee n'a donc pas ete confondue avec une reception de courriel. Preuve au niveau STATIC/raisonnement seulement (pas de capture) : insuffisant seul pour fermer une garde negative requise (voir correctif ci-dessous).",
           "evidence": []
         }
+      },
+      "blanc": {
+        "cause": "CORRECTIF du 22.10 (S1-bureau), suite a la contre-epreuve de S2 (meme defaut que S002-M01, voir sa note) : statut PASS reclasse NOT_RUN. P01/P02 restent reellement prouves (BROWSER_STAGING, inchanges) ; S002.N01 jamais reellement tente, S002.N02 sans piece au niveau requis par le contrat.",
+        "ferme_quand": "idem S002-M01 : N01 reellement teste et N02 porte une preuve au niveau requis sur une instance de ce chapitre, ou la coordination tranche N01/N02 'N/A' pour ce scenario."
       }
     },
     {
@@ -702,10 +710,10 @@
   ],
   "compteurs": {
     "instances": 17,
-    "PASS": 2,
+    "PASS": 0,
     "FAILED": 0,
     "BLOCKED_ENV": 6,
-    "NOT_RUN": 9,
+    "NOT_RUN": 11,
     "BLOCKED_CALENDAR": 0,
     "SOLL_TO_DECIDE": 0
   }
