@@ -41,28 +41,6 @@ const APP = readFileSync(join(RACINE, "legacy", "App.jsx"), "utf8");
  *  apprend à ne plus documenter. */
 const NU = APP.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/^[ \t]*\/\/.*$/gm, " ");
 
-/** Le CORPS d'une fonction de l'hôte, lu jusqu'à SON accolade fermante.
- *
- *  22.10.2026 · SIM5 — MÊME LEÇON QUE LE COMMENTAIRE JUSTE AU-DESSUS, D'UN
- *  CRAN PLUS LOIN. Un banc qui casse quand on documente apprend à ne plus
- *  documenter ; un banc qui casse quand on REFACTORE apprend à ne plus
- *  refactorer. Une assertion qui épingle la LETTRE d'une implémentation —
- *  `if(!nurLesen)return false;toast(…` — retombe au premier changement de
- *  forme, sans qu'une règle ait bougé d'un cheveu. On lit donc le corps de la
- *  fonction par équilibre d'accolades (sur NU, déjà débarrassé de ses
- *  commentaires), et on y mesure la RÈGLE plutôt que sa rédaction du jour.
- *  @param kopf la tête de la fonction, qui DOIT finir par l'accolade du corps. */
-const korpusVon = (kopf) => {
-  const d = NU.indexOf(kopf);
-  if (d < 0) throw new Error("tête de fonction introuvable dans App.jsx : " + kopf);
-  let prof = 0;
-  for (let j = d + kopf.length - 1; j < NU.length; j += 1) {
-    if (NU[j] === "{") prof += 1;
-    else if (NU[j] === "}") { prof -= 1; if (prof === 0) return NU.slice(d, j + 1); }
-  }
-  throw new Error("corps de fonction non clos dans App.jsx : " + kopf);
-};
-
 /** La ligne (sans commentaire) qui porte ce fragment, ou "" s'il n'y en a pas. */
 const ligneAvec = (fragment) =>
   NU.split("\n").find((l) => l.includes(fragment)) || "";
@@ -101,28 +79,7 @@ describe("I2 · E3 — le LN-Dossier est monté, et Klassisch est devenu une vue
       expect(NU, `l'écriture ${fn} de Klassisch n'est pas fermée`)
         .toMatch(new RegExp(`\\b${fn}\\b`));
     // `nurLesenStop` est le refus commun ; il TOASTE le motif au lieu de se taire.
-    //
-    // 22.10.2026 · SIM5 — CETTE ASSERTION ÉPINGLAIT LA LETTRE, PAS LA RÈGLE.
-    // Elle lisait `if(!nurLesen)return false;toast(tt(lesegrund(r))` : la forme
-    // exacte du jour de son écriture (`48b23802f`). `340597edc` (« X04, geste B :
-    // un Nachweis d'un mois clos ne bouge plus ») a INVERSÉ la condition pour
-    // pouvoir ajouter un SECOND refus derrière — le mois clos, via
-    // `zentralesMonatsUrteil`. La branche `nurLesen` est restée la même au
-    // comportement près : même `toast(tt(lesegrund(r)),"warn")`, même
-    // `return true`. RIEN N'A ÉTÉ PERDU, le refus est devenu PLUS strict —
-    // seule la rédaction a changé, et le banc a rougi pour cela seul.
-    // On mesure donc la règle, et un cran PLUS SERRÉ qu'avant : le chemin
-    // lecture seule toaste SON motif, il ARRÊTE l'écriture, et il le fait
-    // AVANT le `return false` qui laisse passer — c'est-à-dire qu'il ne peut
-    // pas redevenir muet sans que cette clause le dise.
-    const stop = korpusVon("const nurLesenStop=(r)=>{");
-    expect(stop, "le refus commun juge bien `nurLesen`").toMatch(/\bnurLesen\b/);
-    expect(stop, "il toaste SON motif (`lesegrund`), jamais une phrase recopiée")
-      .toMatch(/toast\(tt\(lesegrund\(r\)\)\s*,\s*"warn"\)/);
-    expect(stop, "et le chemin lecture seule ARRÊTE l'écriture").toMatch(/return true;/);
-    expect(stop.indexOf('toast(tt(lesegrund(r))'),
-      "le motif part AVANT le `return false` qui laisse passer — il ne peut pas redevenir muet")
-      .toBeLessThan(stop.lastIndexOf("return false"));
+    expect(NU).toMatch(/const nurLesenStop=\(r\)=>\{if\(!nurLesen\)return false;toast\(tt\(lesegrund\(r\)\)/);
   });
 
   it("`lnKey` n'est plus écrit une seconde fois dans l'hôte", () => {
