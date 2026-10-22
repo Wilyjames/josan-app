@@ -8,7 +8,7 @@
 //  le centre (pour garnir le Baustellen-Postfach). Il LIT le Datencenter —
 //  il n'écrit rien : c'est l'appelant qui décide quoi faire du choix.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { useDatencenter } from "../hooks.js";
@@ -43,7 +43,7 @@ export default function DokumentWaehler({
   // pas un droit : le voile tient des deux cotes (n°468).
   const dz = useDatencenter(weeks || [], { drole, nurMeineStart: false });
   const [kat, setKat] = useState(kategorie);
-  const [q, setQ] = useState("");
+  const [q, setQ] = useState(""); const fondGeste = useRef(false);   // ABW-FUHRPARK-02 : les DEUX bouts du geste (l.65). Pas de n°83 ici : cette boite LIT, ses deux champs sont des FILTRES, pas une saisie.
 
   // Le voile vaut AUSSI pour le choix des categories : une categorie proposee
   // qui ne rendra jamais rien nomme a elle seule ce qu'elle cache.
@@ -62,7 +62,7 @@ export default function DokumentWaehler({
   }, [dz.sichtbar, kat, q, nurMitDatei]);
 
   return (
-    <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onSchliessen && onSchliessen()}>
+    <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) onSchliessen && onSchliessen(); }}>
       <div className="modal mittel">
         <div className="modal-h">
           <span className="antrag-ic blau">🗄</span>

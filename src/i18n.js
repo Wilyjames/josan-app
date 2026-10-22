@@ -3413,6 +3413,32 @@ Object.assign(I18N.en,{[L06_FOND_OFFEN]:"The protocol is not signed yet — your
 Object.assign(I18N.tr,{[L06_FOND_OFFEN]:"Tutanak henüz imzalanmadı — girdiğin veriler ekranda kalıyor. Çıkmak için „İptal“ düğmesine bas."});
 Object.assign(I18N.pl,{[L06_FOND_OFFEN]:"Protokół nie jest jeszcze podpisany — twój wpis pozostaje na ekranie. Aby wyjść, naciśnij „Anuluj”."});
 Object.assign(I18N.ro,{[L06_FOND_OFFEN]:"Procesul-verbal nu este încă semnat — ce ai introdus rămâne pe ecran. Pentru a ieși, apasă „Anulează”."});
+// ------------------------------------------------------------
+//  SIM5 · ABW-FUHRPARK-02, LA FAMILLE (22.10.2026, O6) — LE MEME MOTIF, POUR
+//  UN VOLET QUI N EST PAS UN PROTOCOLE. Les volets du Datencenter qui portent
+//  une saisie (DokumentPruefDialog : Stand + Notiz ; DatencenterView
+//  « bearbeiten » : Name + Kategorie) ne se vident plus par leur fond : ils
+//  ecrivent ce motif la ou l on a saisi (`.dz-form-fehler`), et « Abbrechen »
+//  reste la sortie nommee. Rien n attend un OK.
+//
+//  POURQUOI UNE SECONDE CLEF ET PAS CELLE DU PROTOCOLE : la premiere nomme un
+//  PROTOCOLE PAS ENCORE SIGNE, ce qu un dialogue de document n est pas. Une
+//  clef qui mentirait sur l objet serait pire qu une clef de plus.
+//
+//  MEMES MORCEAUX EMPRUNTES AU DICTIONNAIRE, meme methode que la clef du
+//  protocole : « Nicht gespeichert » a sa propre entree dans i18n.auto.js
+//  (Non enregistre / Not saved / Kaydedilmedi / Niezapisane / Nesalvat),
+//  « deine Eingabe bleibt stehen » vient de « Der Speicher hat noch nicht
+//  geantwortet… », « Abbrechen » de sa propre entree. Seule la tournure
+//  « pour sortir, appuie sur » est neuve, et c est LA MEME que celle de la
+//  clef du protocole : une seule tournure a relire, pas deux.
+// ------------------------------------------------------------
+const L06_FOND_OFFEN_DZ = "Nicht gespeichert — deine Eingabe bleibt stehen. Zum Verlassen „Abbrechen“ drücken.";
+Object.assign(I18N.fr,{[L06_FOND_OFFEN_DZ]:"Non enregistré — ta saisie reste à l'écran. Pour sortir, appuie sur « Annuler »."});
+Object.assign(I18N.en,{[L06_FOND_OFFEN_DZ]:"Not saved — your entry stays on screen. To leave, press “Cancel”."});
+Object.assign(I18N.tr,{[L06_FOND_OFFEN_DZ]:"Kaydedilmedi — girdiğin veriler ekranda kalıyor. Çıkmak için „İptal“ düğmesine bas."});
+Object.assign(I18N.pl,{[L06_FOND_OFFEN_DZ]:"Niezapisane — twój wpis pozostaje na ekranie. Aby wyjść, naciśnij „Anuluj”."});
+Object.assign(I18N.ro,{[L06_FOND_OFFEN_DZ]:"Nesalvat — ce ai introdus rămâne pe ecran. Pentru a ieși, apasă „Anulează”."});
 }
 
 // Les corrections curées s'appliquent TOUT DE SUITE : un poste allemand ne
