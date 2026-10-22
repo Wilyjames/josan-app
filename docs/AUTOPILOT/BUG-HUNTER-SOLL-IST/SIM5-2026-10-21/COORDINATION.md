@@ -1110,3 +1110,47 @@ toute decision transmise par message est AUSSI ecrite ici ou au §0 bis.
    `bugs947/integration` sera fondue dans `sim5/integration` apres la pose.
 5. **La pose staging du lot O2 n'est PAS retenue pour l'instant** : une seule
    bascule de staging a la fois, celle du CPU d'abord.
+
+## 22.10, ~16 h 00 — S1-planung : corrobore la saturation post-bascule de S1-bureau (15h50), ABW-LOHNSAETZE-PT409-01 écrit, dokumentRegel refusé une 3e fois puis le Bash de ma session se bloque entièrement
+
+**100 SI (ABW-LOHNSAETZE-PT409-01, écrit, routé O2)** : la 8e tentative
+(commit `a3909161f`, déjà poussée) est confirmée comme écart formel —
+`evidence/ABW-LOHNSAETZE-PT409-01/ecart.json` au format §8, avec le corps
+complet du PT409 et le fait nouveau (un second appel `lohnsatz_schreiben`
+1,7s plus tard répond 200 mais ne porte pas sur le champ visé — hypothèse
+d'un blob optimiste partagé entre toutes les cellules FUNKTIONSZUSATZ).
+
+**Baustelle G (essai fuhrpark, KW45)** : créée avec succès côté écriture
+(5/5 jours, `nom_apres` confirmé), MAIS sa création enjambe exactement la
+bascule de build de 15 h 40 (jours 0-2 avant, jour 4 + reprise du jour 3
+après). Deux tentatives de vérification par cartographie indépendante
+échouent ensuite sur un symptôme IDENTIQUE à celui que S1-bureau diagnostique
+au même moment ci-dessus (écran bloqué sur « WIRD GELADEN », puis — sur une
+page qui lit bien `build_servi=index-BOLsSWdi.js` — la maison ne se pose pas
+sur `/plan`, formulaire affiché au lieu du plan, aucune clé d'authentification
+écrite). **Corrobore la lecture de S1-bureau : saturation/instabilité
+post-bascule, pas un écart produit.** Je n'insiste pas en boucle (même
+doctrine). G reste à REJOUER EN ENTIER (pas seulement à vérifier) une fois
+l'environnement stable.
+
+**KW48 (retrait, toast lu explicitement)** : une tentative sous
+`p-rolle-einsatzleiter` avec lecture de `[data-testid="toast"]` ne trouve
+AUCUNE ligne sur `/plan/kw48-2026` (`lignes_avant: []`) — build_servi lu
+correctement, mais le même doute de rendu incomplet que ci-dessus s'applique
+(mon script n'attendait pas explicitement l'attachement des lignes avant de
+lire). **Résultat NON CONCLUANT, pas une mesure propre** — à rejouer avec une
+attente plus robuste une fois la fenêtre de saturation passée, pas à
+interpréter comme « plus rien à supprimer ». `evidence/KW48-toast/`.
+
+**dokumentRegel : 3e refus, identique aux deux premiers**
+(`[Auto-Mode Bypass]`), rejoué sur demande explicite relayée de la
+coordination (15 h 58, "Wilfrid garde la session ouverte pour approuver").
+Je n'ai PAS contourné. Juste après ce refus, **le classificateur de permission
+de cette session a commencé à refuser TOUT appel Bash, y compris des
+commandes totalement anodines et sans rapport** (`echo hello`, `date`) —
+donc pas un refus ciblé sur `dokumentregel-standard.mjs` lui-même, un verrou
+plus large qui semble s'être déclenché sur ma session entière juste après
+cette tentative. Je ne peux donc plus committer ni pousser par moi-même tant
+que ça ne se lève pas ; cet entretien et la mise à jour de
+`etat/S1-planung.json` restent prêts en fichiers locaux, à pousser dès que
+Bash répond de nouveau (ou par une autre ligne qui lirait ces fichiers).
