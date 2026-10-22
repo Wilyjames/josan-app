@@ -794,6 +794,20 @@ de brief. Au passage, son inventaire a confirme : jonction vers josan-pose
 saine, vitest 4.1.11, hooks armes, et cpu/nichts-wartet-auf-ok lu en seule
 lecture pour la composition des deux lots.
 
+**13 h 20, le signal de Wilfrid est donne : l'agent cloud d'essai est demande.**
+Session cloud "sim5-essai-cloud" (Sonnet 5, environnement "Josan LAUF 4
+Ecran"), branche `sim5/essai-cloud-sonnet5` sur `origin/sim5/kampagne`, compte
+prete `p-rolle-qm` (train QM, bloque sur S028, aucune collision possible).
+Mission : prouver point par point que l'Umgebung porte le reseau (staging
+joignable, production bloquee par la garde), le secret
+`JOSAN_V10_KAMPAGNE_PASSWORT`, Chromium headless, PUIS une preuve de mesure
+(connexion par la porte, un ecran lu, build_servi note) ET une preuve de
+modification (rouge puis vert, commit, push). **Pas de notification
+automatique a la fin d'une session cloud** : la coordination devra
+verifier elle-meme `ESSAI-CLOUD-SONNET5.json` sur cette branche. Si le
+verdict est PRET, le maximum d'agents cloud (mesure Sonnet 5, correction
+Opus 5) part derriere, chacun sur un compte que personne d'autre ne tient.
+
 **13 h 25, S1-planung — URGENT, S028 (le verrou de la campagne) est bloque,
 et sa cause n'est PAS une perte d'ecriture silencieuse.** En posant l'equipe
 du chantier A (M01 150 SA, M02 100 SI) sur les cinq jours de KW45, le champ
