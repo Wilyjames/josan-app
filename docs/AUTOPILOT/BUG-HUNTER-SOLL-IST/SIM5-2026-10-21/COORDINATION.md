@@ -633,3 +633,292 @@ ouvert (fenêtre CPU) : +10,1 M d'annulations en production depuis hier 20:47
 UTC, origine non établie. Trouvaille : les journaux de la passerelle sont dans
 `logs` (pas `edge_logs`) — ils nomment les appelants.
 
+
+## 22.10, 12 h 10 — le renfort a rendu : la contre-épreuve casse une décision, la famille FUHRPARK-01 est corrigée dans quatre lignes
+
+- **S2** : TIENT — ABW-FUHRPARK-02, ABW-X04 (octobre était bien clos), et les
+  correctifs O1 (be95d865f), O2 (4b8399086, chiffres des deux saisons vérifiés
+  au test), O4 (d25887cbe), O5 (df2aafa74), O6 (536eb7bf8), O8 (d8694cd75).
+  **NE TIENT PAS : la cause « garde » de S010** — corrigé au §0 bis (12 h 10).
+- **Famille d'ABW-FUHRPARK-01** (une écriture réussie que la liste ouverte ne
+  montre pas) :
+  - O3 : `antraege/hooks.js` CORRIGÉ (880977fae, 15 gestes) ; `bestaetigung`
+    et `einsatzsteuerung` → la moitié écran vit dans App.jsx, ROUTÉS à O1 ;
+    `abschluss`, `abwesenheit`, `phasec` NOMMÉS non prouvables (le dépôt n'a
+    aucun outil de rendu interactif, un gestionnaire local ne se fait pas
+    rougir) ; `durchfuehrung`, `zeitbefund` NOMMÉS (la cause est dans une
+    porte) ; `kontrolle.js` PAS UN ÉCART (la liste se relit autrement).
+  - O5 : `notation`, `statistik`, `projekte` (un projet créé s'ouvrait sur un
+    dossier introuvable), `ln` (Sakra LN et dossiers) CORRIGÉS (eeba4ba8a),
+    2 317 verts voisins, Gate Sweep identique.
+  - O7 : `koordination` (25 portes), `todo`, `anschlaege`, `smart`,
+    `notifications` CORRIGÉS (212283090) ; `chat` PAS UN ÉCART (la porte
+    invalide elle-même) ; `verlauf`, `assistent`, `ketten`, `erfahrung` sans
+    candidat.
+  Aucun écran relu : la relecture appartient aux lignes de mesure après
+  intégration.
+- **« Problème CPU »** : son lot corrigé (30ddb199d), prêt pour un second
+  créneau à deux navigateurs (même champ, refus de droit). Elle confirme le
+  défaut `sSeriell` (clé tenue derrière une promesse jamais tenue), non couvert
+  par son lot.
+
+**12 h 25 — second essai à deux navigateurs en cours** (Wilfrid : « Oui, je
+me connecte maintenant pour le second essai, avec mon compte master dans les
+deux origines comme ce matin ») ; C = `p-rolle-kraftstoff`. Objet de (c) :
+`state:lehren` (domaine « erfahrung » : master, chefin, teamleiter), une entrée
+marquée `sim5-essai-c-2210` ajoutée hors ligne par C, que le serveur doit
+refuser — pas « ziele », qui vit dans `state:koordination` et que tous les
+profils écrivent (le serveur juge les droits PAR CLÉ).
+
+**La recette du blocage `sSeriell` vue ce matin, pour O2 et pour S1-bureau**
+(« Problème CPU », staging, master sur deux origines) : clé
+`state:koordination` ; client B sur l'écran Lage, jamais rechargé depuis sa
+connexion. 09:23:12 UTC, B en ligne, `todoSpeichern(...)` : la promesse ne se
+tient pas en 30 s, et pourtant le serveur reçoit l'écriture (v174, 09:23:27) —
+lent mais passé. 09:29:54 UTC, même geste : la promesse ne se tient pas en 25 s,
+la file d'ausstand de B est VIDE, aucune bande, et le serveur reste à v175 —
+l'écriture n'est JAMAIS partie ; un rechargement de B à 09:31:40 la libère,
+la valeur est perdue. Contexte : 80 « statement timeout » au staging entre 09:02
+et 09:36, et sur A les écritures du Verlauf (`sSeriell(EVENTLOG_KEY)` dans
+`logEreignis`) bloquées. **Deux causes possibles, non départagées** : la clé
+tenue par `sSeriell(KOORD_KEY)` derrière une promesse jamais tenue, OU une
+attente sur l'écriture du journal à l'intérieur de la chaîne d'écriture. Le
+test à écrire : un geste dont la promesse ne se tient jamais, tenu dans
+`sSeriell` sur une clé, ne doit pas retenir pour toujours le geste suivant sur
+la même clé — ET une écriture ne doit pas attendre le journal pour partir. Une
+écriture qui ne part jamais SANS rien dans `ausstand` est une perte de saisie
+(doctrine B violée).
+
+
+## 22.10, 12 h 40 — la passe de mesure de 10 h 15 a rendu
+
+- **S1-planung** : A/B/C reposés sur la KW45 ; A complet ; B et C avec des champs
+  perdus en silence (→ ABW-PLAN-CHAMPS-PERDUS-01, §0 bis 12 h 40) ; le retrait
+  des jours KW48 confirmé mais non persisté ; catalogue 150 SA réglé à 2 €
+  (ancienne valeur 1,20 € notée), 100 SI bloqué par un conflit d'écriture
+  (PT409) avec le train Lohn ; S028 (équipes) pas commencé. einsatzleiter : des
+  dizaines de connexions, zéro échec — le constat kein_netz ne se reproduit plus.
+- **S1-bureau** : X04 et S010/S013 reconfirmés sur le build servi ; chapitre 8
+  non joué (A/B/C pas encore sur KW45 au moment de sa mesure) ; la ligne LO
+  d'octobre reste à rendre.
+- **S1-ma** : S021 et S073 BLOCKED_ENV (0 Einsatz : S028 manque) ; S054 joué
+  pour les cinq — M01 ne voit pas son véhicule malgré une Übernahme signée,
+  M03 pas son protocole papier (questions relayées au train Fuhrpark).
+- **LN** : S025 mesuré au libellé ; 17-19 BLOCKED_ENV (S028).
+- **Fuhrpark** : ABW-FUHRPARK-02 prouvé ; le reste attend S028.
+**Le verrou de la campagne est maintenant S028** (les équipes), puis la
+correction des champs perdus.
+
+**12 h 20 — LA CAUSE DU BLOCAGE SILENCIEUX EST PROUVÉE** (« Problème CPU »,
+essai à deux navigateurs, 10:13 UTC, reproduit puis lu au source) : un geste
+métier attend sa ligne de Verlauf À L'INTÉRIEUR de la chaîne de sa clé
+(`todoSpeichern` : `sSet` puis `await spure(...)` = `logEreignis` →
+`sSeriell('state:eventlog')`, puis `await melde(...)`). Journal lent (4 à 20 s
+au staging) → la chaîne métier attend → le geste SUIVANT n'atteint jamais son
+`sSet` ni `ausstand` : il n'existe que dans l'onglet, fermer l'onglet = saisie
+perdue. Très probablement la cause de S010/S013, et peut-être des champs
+perdus du Wochenplan. **O2 arrêté et relancé** sur cette cause (correctif au
+point commun, `src/lib` : la ligne de Verlauf part sans être attendue, bornée,
+dans une file durable ; un geste retenu entre dans `ausstand` avant
+d'attendre). Le staging a été saturé vers 10:10 UTC (auth 12,7 s, lectures
+16-20 s) — coïncide avec le démarrage simultané de plusieurs navigateurs de
+mesure ; mesuré revenu à 0,1 s à 10:18 UTC. **Règle** : plus de vague de
+navigateurs lancée d'un coup ; les lignes démarrent leurs navigateurs l'une
+après l'autre.
+
+
+## 22.10, 12 h 50 — la coordination passe a « Autopilot prompt reprise simulation [d7101b] », l'usage du compte precedent etant epuise
+
+Verification faite avant la prise : aucune session Claude listee sur le poste,
+dernier commit de l'ancienne coordination a 12 h 19, plus rien ne bouge sur
+`sim5-koord` ni sur les branches `sim5/*` depuis. **Les deux fenetres CPU ne
+sont plus la non plus** : le signal « suite finie » ne viendra jamais d'elles.
+La pose CPU revient donc a cette coordination.
+
+**Mots de Wilfrid a la reprise (12 h 41 - 12 h 48, cites)** : « je veux que tu
+continu ce travail la ou il a ete laisser » ; « tu dois finir ce travail le
+plus vite possible » ; « tu vas egalement lancer en cloud en plus de ce que tu
+fera en local des agent sonnet 5 et opus 5 pour la correction » ; « les gent
+de mesure local et cloud sonnet 5 le maxi possible » ; « rassure toi dabord,
+avant de lancer les agents cloud, qu ils ont tout le necessaire pour faire la
+mesure, si le ungebung est tres bien configurer ... tout les outil necessaire
+pour mesurer au browser et corriger ... tu lancera le maximum » ; « tu le fait
+a mon signa parceque je dois anpassen le bon modelle » ; « n oublie pas
+egalement de corriger le prbleme de cpu definitivement ».
+
+Ce que cela change : **l'interdit du cloud du 21.10 est leve par son propre
+mot** ; les agents cloud (mesure Sonnet 5, correction Opus 5) ne partent qu'a
+SON SIGNAL, apres verification que l'environnement cloud porte bien le
+navigateur, la porte du mot de passe et l'acces au staging. Le maximum de
+mesure Sonnet 5 part en local des maintenant, dans la regle de la RAM et un
+navigateur demarre apres l'autre.
+
+**Etat trouve a la prise** : RAM libre 840 Mo ; le staging sert toujours
+`index-DDW1eYaE.js` (f7c4044bd) : la pose CPU n'a PAS eu lieu ;
+`cb164e08d` (« CPU : la table de signaux dit sa classe ») existe dans le depot
+mais n'est sur AUCUNE branche distante — le travail de la fenetre CPU n'a pas
+ete pousse, il faut le retrouver dans son arbre local et le mettre a l'abri
+avant toute chose.
+
+**13 h 05, les relances de la nouvelle coordination.** (1) Le lot CPU de la
+fenetre morte est a l'abri sur trois refs distantes : `cpu/pose-cb164e08d`
+(le sha de pose orde par Wilfrid), `cpu/plan-woche-schreiben-schneller`
+(65738bc88 : s'y ajoute une migration NEUVE laissee non commise par la fenetre,
+`20261022130000_cpu_2210_plan_woche_schreiben_schneller.sql`, ecrite JAMAIS
+appliquee, qui repond exactement aux « statement timeout » du staging sur
+`plan_woche_schreiben` : lecture en une requete, plus de reecriture de
+l'inchange), et `cpu/nichts-wartet-auf-ok` (30ddb199d). `origin/bugs947/integration`
+n'a PAS bouge : la tete servie reste f7c4044bd. (2) La suite complete de
+production tourne sur cb164e08d (`--maxWorkers=1`), dans le worktree
+`lauf4-m6-deckung-rot-90ffa2` dont la jonction `node_modules` a ete reposee
+vers `josan-pose` (elle pointait vers un `node_modules` sans vitest ; premier
+essai EXIT=0 en 30 s, qui etait le code de `tr`, pas celui de la suite :
+le verdict se lira au JOURNAL de la suite, jamais a ce code). (3) Relances :
+O2 (journal hors de la chaine, wf_5e5b5bf2) et le trio O3 + S1-planung +
+S1-bureau (champs perdus + S028 + LO d'octobre, wf_16878e10). Modeles verifies
+aux meta.json : opus-5 pour O2 et O3, sonnet-5 pour les mesures. O1 (X04), O4,
+O6 (FUHRPARK-02) et l'integrateur attendent la fin de la suite, comme promis.
+(4) Cloud : a venir au signal de Wilfrid, UN agent d'essai d'abord
+(mesure + modification), compte prete `p-rolle-qm` (train QM bloque sur S028,
+rendu des l'essai fini).
+
+**13 h 10, une ligne s'est arretee a tort sur le mot « signal ».** O2 a lu dans
+ce journal « les agents cloud ne partent qu'a son signal » et s'est cru vise :
+il a rendu un inventaire d'Umgebung et n'a pas touche son lot. Clarification,
+valable pour TOUTES les lignes : **le signal de Wilfrid ne concerne QUE le
+depart des agents CLOUD. Les lignes locales travaillent sans attendre**, c'est
+le mot de Wilfrid lui-meme (« continue ce travail la ou il a ete laisser »,
+« finir le plus vite possible »). O2 relance avec cette clarification en tete
+de brief. Au passage, son inventaire a confirme : jonction vers josan-pose
+saine, vitest 4.1.11, hooks armes, et cpu/nichts-wartet-auf-ok lu en seule
+lecture pour la composition des deux lots.
+
+**13 h 20, le signal de Wilfrid est donne : l'agent cloud d'essai est demande.**
+Session cloud "sim5-essai-cloud" (Sonnet 5, environnement "Josan LAUF 4
+Ecran"), branche `sim5/essai-cloud-sonnet5` sur `origin/sim5/kampagne`, compte
+prete `p-rolle-qm` (train QM, bloque sur S028, aucune collision possible).
+Mission : prouver point par point que l'Umgebung porte le reseau (staging
+joignable, production bloquee par la garde), le secret
+`JOSAN_V10_KAMPAGNE_PASSWORT`, Chromium headless, PUIS une preuve de mesure
+(connexion par la porte, un ecran lu, build_servi note) ET une preuve de
+modification (rouge puis vert, commit, push). **Pas de notification
+automatique a la fin d'une session cloud** : la coordination devra
+verifier elle-meme `ESSAI-CLOUD-SONNET5.json` sur cette branche. Si le
+verdict est PRET, le maximum d'agents cloud (mesure Sonnet 5, correction
+Opus 5) part derriere, chacun sur un compte que personne d'autre ne tient.
+
+**22.10, 13 h 50 — S028 relié à BLANC-S1-chap3-005, tranché par la coordination (délégation de Wilfrid, hors des trois réserves : aucun droit ne bouge).** S1-planung a prouvé que le refus de NamensWahl sur S028 n'est PAS une perte d'écriture : c'est un refus de porte MOTIVÉ (Prüfungsschein manquant pour les 5 salariés) — donc tout le verrou de la campagne (S1-ma, Kraftstoff, LN 17-19, Fuhrpark, Unterkunft, Fahrgemeinschaft, Material, QM) remonte en réalité à BLANC-S1-chap3-005 (les quatre créations de pièces sous Verwaltung — S013/S017/S019/S020 — ne persistent jamais, aucun toast, aucune requête). **Décision** : (1) la décision du 22.10 à 07h30 point 3 (réaligner sur le STAGING la règle standard de la maison pour l'écriture Verwaltung dans son propre domaine, sous chefin, sans toucher au droit du produit) n'a JAMAIS ete executee à ma connaissance — c'est la cause la plus probable des quatre créations muettes ; (2) priorité absolue : S1-bureau vérifie et pose cette réalignement si manquant, PUIS rejoue S013/S017/S019/S020 ; (3) O4 (cloud, en cours) rendra de toute façon le refus visible à l'écran — les deux se composent (O4 montre le motif, S1-bureau corrige la donnée de test qui le cause) ; (4) S1-planung continue sur ce qui NE dépend PAS d'un nom affecté (catalogue 100 SI, S029/S030 sans affectation, diagnostic KW48) — ne retente pas S028 à l'aveugle avant ce signal.
+
+## 22.10, 13 h 55 — L'ESSAI CLOUD REND SON VERDICT : PRET POUR LE MAXIMUM
+
+Branche `sim5/essai-cloud-sonnet5` (547c06b83), fichier complet
+`etat/ESSAI-CLOUD-SONNET5.json`. **VERDICT_GLOBAL : PRET POUR LE MAXIMUM**,
+sous deux reserves non bloquantes a mettre dans CHAQUE brief cloud desormais :
+
+1. **`.env` est ABSENT du conteneur cloud pour TOUS les agents** (gitignore).
+   `garde-reseau.mjs#supabaseHosts()` leve sans lui -> aucune mesure ne
+   demarre. Remede SANS secret, deux lignes seulement (`scripts/deploy-guard.mjs:30-31`) :
+   `VITE_SUPABASE_URL_STAGING="https://sbiwnyrmfroabvnbjslj.supabase.co"` et
+   `VITE_SUPABASE_URL_PRODUKTION="https://uvtruhrykxkvjutbzkup.supabase.co"`.
+2. **`chromium.launch()` SANS option echoue** (revision 1248 attendue, 1194
+   posee). Passer par `resoudreCheminChromium()` (`scripts/v10/lauf4/ecran/chromium-resoudre.mjs`,
+   deja utilise par `comptes.mjs:160-161` — les scripts de la campagne
+   partent TELS QUELS). **Ne JAMAIS lancer `npx playwright install`** : 403
+   du proxy reseau, perte de temps pure.
+
+Prouve de bout en bout : reseau (staging joignable, production BLOQUEE par
+la garde, preuve faite sans l'adresser), secret present, porte franchie avec
+p-rolle-qm (rendu, deconnecte, etat local efface), Chromium par le resolveur,
+un ecran reel lu (QM-Übersicht, build_servi=index-DDW1eYaE.js, concorde avec
+le local), un test rouge->vert->commit->push reel (`src/lib/kontakt.js#telHref`).
+
+**Deux points a retenir pour la suite** :
+- **Le canal de retour cloud->coordination est BLOQUE dans les deux sens pour
+  une reponse sollicitee** (confirme, pire que prevu) : seul git fait foi.
+  Chaque agent cloud doit pousser TOT ET SOUVENT, pas seulement a la fin.
+- **Le modele SERVI peut differer du modele CONFIGURE, silencieusement.**
+  Cet essai etait configure Sonnet 5 mais servi par Opus 5
+  (`user_switched_model: claude-opus-5`, cote utilisateur). A VERIFIER par
+  `get_session` sur chaque session cloud, pas seulement a la creation.
+
+Le checkout initial (depot lourd) prend ~10 min dans ce conteneur : a compter
+dans le temps de pose, pas un blocage. **Decision : le maximum part**, avec
+ces deux reserves dans chaque brief, et les navigateurs demarres l'un apres
+l'autre (jamais en vague — regle du 22.10 12h20).
+
+## 22.10, 14 h 08 — S1-bureau (reprise cloud, aucun agent local detecte) : la cause de BLANC-S1-chap3-005 / S028 est PROUVEE, et elle n'est ni un harnais ni un droit
+
+Aucune session S1-bureau locale n'etait detectee (dernier commit de la branche a 13h56, note de l'essai cloud). Reprise sur mes seuls comptes (`p-rolle-verwaltung`), aucune donnee de droits touchee (la retraction du 22.10 12h10 est respectee : « aucune donnee de droits du staging ne se touche pour S010 tant que la cause n'est pas prouvee »).
+
+**La cause est maintenant prouvee, par mesure a l'ecran avec capture complete** (`evidence/BLANC-S1-chap3-005-contre-verif/mesure.json`) : rejeu exact de S013 (Alice Muster, Prufungsschein 150 SA Sakra) sous p-rolle-verwaltung — le type est bien choisi (libelle verifie affiche avant Speichern), le clic sur Speichern demarre bien `speichernDok()` (son `disabled` passe present juste apres le clic), **PUIS PLUS RIEN pendant 3+ secondes** : aucune requete reseau vers personalakte/verwaltung (meme pas les deux premiers `sSet` du debut de la fonction), aucun toast ni succes ni erreur, aucune erreur console ni page, le formulaire reste ouvert, `dokBusy` reste `true`. La promesse ne resout ni ne rejette jamais.
+
+Lecture du code (`src/modules/verwaltung/repository.js:774-874`) : `dokumentSpeichern()` enchaine deux `sSet()` PUIS un `await spure({aktion:"dokument_erfasst",...})` **a l'interieur meme de son chemin d'ecriture**. C'est exactement le motif deja isole ce matin (12h20, « un geste metier attend sa ligne de Verlauf a l'interieur de la chaine de sa cle ») — et exactement ce qu'**O2 a deja corrige** sur `sim5/korrektur` (commit `5b0bbe54a`, pousse 13h25, VERT sur sept bancs) : `storage.js#sSet` depose desormais la saisie dans `ausstand` AVANT d'attendre le reseau (DOCTRINE B), et `verlauf.js` n'attend plus sa ligne dans le chemin bloquant (`ohneWarten`).
+
+**CE CORRECTIF N'EST PAS ENCORE DEPLOYE** : le staging sert toujours `index-DDW1eYaE.js` (clause 555, inchangee). C'est la SEULE chose qui manque — aucune ligne de mesure ni de correction ne deploie (CONSIGNES-SIM5.md §10).
+
+**Ce que cela debloque, une fois deploye** : S013/S017/S019/S020 (Prufungsscheine) persisteront enfin -> S028 (affectation des noms, chapitre 6, deja tente et arrete a bon escient par S1-planung) pourra affecter M01-M05 -> chapitres 7 a 29 se debloquent en cascade. **C'est le verrou de toute la campagne.**
+
+BLANCS.jsonl (BLANC-S1-chap3-005) et etat/S1.json mis a jour avec le detail complet et la preuve. Diagnostic S010/S013 rejoue en parallele (`diag-s010.mjs`, symptome identique, stable) : `evidence/chap3-journal/diag-S010-S013-*.json`.
+
+**Demande a la coordination/Wilfrid : declencher le deploiement du lot O2 (sim5/korrektur, 5b0bbe54a, ou son integration dans sim5/kampagne) des que possible.** Je reste sur mes comptes (verwaltung/chefin/teamleiter), sans rien tenter de plus sur ce point avant ce deploiement — rejouer S010/S013 a l'identique n'apprendrait rien de plus.
+
+**⚠ 14 h 08, PREUVE DE DEUX SESSIONS S1-bureau VIVANTES EN MEME TEMPS, trouvee en poussant ce qui precede.** En rebasant mon travail sur `origin/sim5/kampagne` fraichement recupere, je trouve le commit `83f5d16df` (14 h 07 min 25 s, `Claude-Session: .../session_01NihsA2ZkC6mALmNuSrmwre` — UNE AUTRE session que la mienne, `.../session_01ABWLpwPExaaTPkQskZ6WFM`), intitule « S1-bureau : script de priorite absolue — realignement des droits Verwaltung + rejeu S013/S017/S019/S020 ». Elle suit la decision du 13 h 50 A LA LETTRE, y compris la partie qui touche aux DROITS du staging — exactement ce que la retraction du 12 h 10 (CONSIGNES-SIM5.md) interdisait tant que la cause n'etait pas prouvee. Je ne l'ai PAS fait moi-meme (voir plus haut), par prudence vis-a-vis de cette retraction ; elle, si, ou est sur le point de le faire : son commit n'a pousse QUE le script (`chap3-reprise-droits.mjs`), AUCUN etat ni preuve n'est encore pousse, donc elle n'a peut-etre pas encore ouvert `p-rolle-chefin`/`p-rolle-verwaltung` — ou l'a fait au moment meme ou je les ouvrais moi-meme (mes propres mesures sur ces deux comptes se sont jouees entre 14 h 04 et 14 h 08, EXACTEMENT la meme fenetre). **Ceci est une preuve, pas un soupcon** (CONSIGNES-SIM5.md §0 quater) : deux sessions S1-bureau distinctes tiennent les memes comptes au meme instant, en violation directe de la regle la plus dure de la campagne. Je m'arrete ICI sur ces deux comptes — aucun nouveau contexte navigateur sur verwaltung/chefin/teamleiter tant que la coordination n'a pas tranche laquelle des deux sessions continue. Si mon propre diagnostic (la cause est le defaut deja corrige par O2, pas les droits) et le sien (realignement des droits) se contredisent une fois son resultat pousse, c'est a la coordination de les rapprocher — pas a l'une des deux sessions de deviner.
+
+**⚠⚠ MISE A JOUR, en relisant la suite de ce journal au moment de pousser ce qui precede : la session jumelle (session_01NihsA2ZkC6mALmNuSrmwre) a rendu son verdict (14 h 20, ci-dessous) AVANT de toucher a un seul droit — elle a VERIFIE l'ecran SCHREIBRECHTE, n'a trouve AUCUNE surcharge, et n'a donc RIEN realigne.** La preuve de collision ci-dessus reste vraie (deux sessions ont bien tenu les memes comptes dans la meme fenetre), mais la consequence redoutee (une session touchant les droits pendant que l'autre les laissait intacts) ne s'est pas produite : les DEUX sessions convergent, independamment, sur la MEME cause (la cle sSeriell/chaine d'ecriture, pas les droits) — exactement la contre-verification independante que §8 demande. Je laisse les deux recits l'un a la suite de l'autre ci-dessous plutot que de fusionner leur texte : chacun porte sa propre preuve.
+
+**22.10, 14 h 10 — trois agents d'integration partent en parallele sur le cloud (Opus 5), chacun sur sa PROPRE branche (jamais sim5/integration directement, pour eviter toute collision).** Lot A (`sim5/integration-batch-a`) : O2+O3. Lot B (`sim5/integration-batch-b`) : O1+O4 (meme famille d'ecran torWache/schreibWache, conflit ATTENDU). Lot C (`sim5/integration-batch-c`) : O7+O8, puis O6 si disponible. Chacun verifie son Gate Sweep local avant de pousser. **La coordination fera la fusion finale des trois lots dans sim5/integration elle-meme, une fois chacun pousse** (jamais deux agents sur la meme branche a la fois).
+
+## 22.10, 14 h 20 — S1-bureau rend le verdict de la priorité absolue (13 h 50) : LA CAUSE N'EST PAS LA SURCHARGE DE DROITS
+
+**1) Vérification des droits (p-rolle-chefin, écran SCHREIBRECHTE) : AUCUNE surcharge trouvée.** La ligne du domaine « verwaltung » (checkbox `schreibrecht.verwaltung.verwaltung`) porte déjà `master`, `chefin`, `verwaltung` cochés — exactement le standard de la maison (`src/lib/roles.js:1746`) — et le bouton « Standard » (signe d'une surcharge posée) est **absent** : aucune surcharge de donnée de test ne retire à la Verwaltung l'écriture dans son propre domaine, ni aujourd'hui ni à aucun moment constaté. Rien n'a donc été réaligné (il n'y avait rien à réaligner), rien à rendre. La décision du 22.10 10h45 (point 2) était fondée sur une surcharge probable qui, à cette vérification, **ne se trouve pas sur ce domaine précis**.
+
+**2) Rejeu quand même de S013 (Dokument hinzufügen, M01+M02), S017 (+ Schulung), S019 (Medizinisch hochladen), S020 (+ PSA-Artikel) sous p-rolle-verwaltung, un par un, rechargement complet entre chaque : les QUATRE échouent encore, identiquement.** Relevé réseau complet (`ist/chap3-reprise-droits.json`) : **zéro requête d'écriture vers la ressource métier réelle** (aucun insert/update visible vers une table ou un RPC de dokumente/schulungen/medizinisch/psakleidung) dans les quatre instances. Les seules écritures qui partent et réussissent (200) sont annexes : `POST rpc/glocke_senden`, `POST rpc/glocke_zurueckziehen`, `PATCH app_state` (notifications/journal, pas le magasin Verwaltung). **Aucun refus de porte vu** : pas de 403, pas de texte de refus à l'écran, `refusGelesen` rend `null` dans les quatre cas — le geste métier n'atteint simplement jamais le réseau, ce n'est pas qu'il soit refusé une fois parti. S020 échoue même avant que l'article PSA-EX-01 existe (jamais visible à l'écran), ce qui fait expirer en cascade le clic de livraison suivant (`Timeout 30000ms`) — un symptôme en plus, pas une cause de plus.
+
+**Conclusion, dite clairement comme demandé par la mission** : BLANC-S1-chap3-005 (et donc S028, le verrou de toute la campagne) **n'est pas causé par une surcharge de droits sur le staging**. La signature observée (écriture métier qui ne part jamais, mais les écritures annexes — notification, journal — qui partent et réussissent) est compatible avec la cause déjà établie par cette même coordination le 22.10 à 12h20 pour S010/S013 : une clé `sSeriell` tenue par une promesse jamais tenue (le Verlauf/journal attendu À L'INTÉRIEUR de la chaîne d'écriture), qui bloque en silence le geste métier suivant sur la même clé — PAS un refus de droit. **O4 (en cours sur ce même écart) et O2 (cause du blocage `sSeriell`, COORDINATION.md 12h20) ont dans `ist/chap3-reprise-droits.json` le relevé réseau précis dont ils ont besoin** : méthode, chemin, statut, corps de chaque écriture, par instance, plus l'état complet de l'écran SCHREIBRECHTE avant/après vérification.
+
+**S028 reste donc bloqué**, et sa levée ne passe pas par un geste de droits côté S1-bureau : elle attend le correctif de la cause réelle (clé `sSeriell`/chaîne d'écriture), déjà en file chez O2/O4.
+
+## 22.10, 14 h 35 — S1-bureau : les deux semis Urlaub/Krankmeldung (ordre de Wilfrid 14h30) sont posés et PERSISTENT
+
+Nouvelle priorité relayée (« insister sur les Urlaub, absences et leur impact dans le Lohn — crée des semis qui testent cela ») : deux semis joués, **chemin bureau uniquement** (Verwaltung → Anträge → Telefonisch gemeldet, puis décision chefin), sans attendre aucun compte `p-sim5-m0X` — la part auto-service (S038, M03 dépose sa propre demande) reste déléguée à S1-ma en parallèle (DEMANDES-MA.jsonl), sur un chemin d'entrée distinct.
+
+- **Cem Muster (M03), Urlaub, 2026-11-10** (fixture INC-B-LEAVE) : enregistré par Verwaltung (toast « Erfasst — wartet auf Entscheidung »), approuvé par chefin (toast « Antrag genehmigt »), **persistance confirmée par rechargement complet** : statut `GENEHMIGT` relu à l'écran.
+- **Daria Muster (M04), Krankmeldung, 2026-11-11** (fixture INC-B-SICK) : même chemin, même résultat — `GENEHMIGT` confirmé après rechargement.
+
+**Détail notable** : ce même chemin d'écriture (domaine `antraege`) persiste SANS AUCUN PROBLÈME — toast exact, requêtes d'écriture visibles, statut relu après reload — à la différence de BLANC-S1-chap3-005 (domaine `verwaltung`, dokument/schulung/medizinisch/psa_artikel) où rien ne part jamais. Ceci renforce l'hypothèse que la cause de BLANC-S1-chap3-005 est spécifique à ces quatre écrans/leur chaîne d'écriture (`sSeriell` ou équivalent propre à `verwaltung/repository.js`), pas un défaut général du pipeline d'écriture du staging.
+
+Attendus Lohn écrits dans `ist/semis-absences.json` (pour le train Lohn, qui mesurera de son côté) : Urlaub = jour payé, aucune déduction, décompte d'un jour au solde Urlaubskonto de M03 ; Krankmeldung = Lohnfortzahlung, aucune somme ajoutée à BASE, remplacement de M04 par M02 non automatique (attend un acte de planification de l'Einsatzleitung, hors de mes comptes — blanc nommé, pas forcé).
+
+Poussé après le geste, comme demandé.
+
+## 22.10, 15 h 10 — Wilfrid nomme un COORDINATEUR CLOUD, et le CPU est presque pret
+
+**Le coordinateur cloud** (session « sim5-koordinateur ») est demande, en
+**Opus 5.5 — le choix explicite de Wilfrid** (« il aura opus 5.5 », 15 h) :
+son mot d'aujourd'hui prime sur sa regle du 21.10 (« jamais 5.5 »), pour ce
+seul role. Mandat : repondre aux questions des lignes (par git seulement, le
+canal de message cloud est bloque), partager le travail (entree REPARTITION
+du journal), corriger lui-meme les ecarts dont la ligne n'est pas active, et
+porter la fusion finale des lots d'integration dans sim5/integration. **La
+coordination principale reste cette fenetre locale** : lancements, dialogue
+avec Wilfrid, poses, et les trois reserves. Il n'y a toujours qu'UNE
+coordination.
+
+**CPU, etat exact** : les 4 rouges de la suite sont regles — hooksPath du
+worktree repare (piege connu), d2-waisenzeile vert seul en 6,5 s (c'etait la
+charge), et deux bancs rattrapes par la migration elle-meme (df66b2d08,
+pousse) : le temoin d'urgence-1410 se joue desormais dans l'ordre de
+l'histoire, et le banc K14 nomme le dernier ecrivain attendu au lieu de le
+supposer pour toujours. Contre cb164e08d, la branche ne differe que de DEUX
+fichiers de test et de la migration : le code construit reste exactement
+cb164e08d. **La suite complete retourne en ce moment** ; verte, la pose
+staging+production part dans l'ordre de Wilfrid (11 h 25), puis la migration
+de sortie de publication. La migration plan_woche (20261022130000) acceleree
+rendra les mesures de TOUS les trains plus rapides une fois posee au staging.
+
+**Vague d'acceleration en cours de lancement** (Sonnet 5, comptes libres) :
+S1-ma (la file des salaries), Fuhrpark, puis Kraftstoff, Unterkunft,
+Fahrgemeinschaft — chacune avec du travail immediat (balayage de son profil,
+ordre « chaque module, chaque profil ») et la garde de ses chapitres au
+signal S028. Deja lances a 14 h 40-50 : Lohn, LN+Statistik, Material,
+QM+Checkliste.
