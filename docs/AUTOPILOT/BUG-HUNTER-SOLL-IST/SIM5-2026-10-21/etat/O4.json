@@ -3,111 +3,69 @@
   "ligne": "O4",
   "role": "correction — paie et administration (Opus 5, local)",
   "branche": "sim5/korrektur-o4",
-  "base": "origin/sim5/kampagne, fondue au depart de ce tour ; plus origin/sim5/korrektur-o6 (droit explicite de la coordination)",
-  "maj": "2026-10-21T22:30:00+02:00",
+  "base": "origin/sim5/kampagne, fondue au depart de ce tour",
+  "maj": "2026-10-22T06:00:00+02:00",
   "tz": "Europe/Berlin",
-  "statut": "LOT X16-LANG TRAITE — TERMINE. Deux corrections poussees, trois routages vers O1, deux releves identifies comme non-defauts avec leur preuve.",
+  "statut": "LOT S010 TRAITE — TERMINE. Cause ELIMINEE du perimetre O4 par banc, routee vers O2, et la regle de droit qu'elle souleve posee en SOLL_TO_DECIDE. Aucune ligne de source modifiee.",
 
-  "le_lot_recu": {
-    "source": "les cinq entrees « vers O4 » de ROUTAGE.jsonl sur origin/sim5/korrektur-o6",
-    "mesure_d_origine": "git show origin/sim5/mesure-s5:docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/ist/formes-X16.json — niveau BROWSER_STAGING, statut FAILED",
-    "preuve_brute_relue_cellule_par_cellule": "origin/sim5/mesure-s5:.../evidence/s5-formes-base-brut.json"
+  "lots_rendus": [
+    { "lot": "X16-LANG (21.10)", "statut": "CLOS", "resume": "2 corrections, 3 routages vers O1, 2 non-defauts ; detail dans fix/ABW-X16-LANG-*.md et dans l'historique git de ce fichier" },
+    { "lot": "S010 (22.10)", "statut": "RENDU", "resume": "verdict ROUTE, voir ci-dessous" }
+  ],
+
+  "s010": {
+    "ecart": "ABW-S010-1 — profil Verwaltung, /dokumente : creer un Dokumenttyp (Name + une Funktion) ne persiste aucune ligne, sans toast ni message d'erreur. Reproduit 2x par S1, BROWSER_STAGING, build index-DDW1eYaE.js (f7c4044bd).",
+    "verdict": "CAUSE HORS PERIMETRE O4 — routee vers O2. Non reproduite au moteur : la porte est saine, et c'est prouve.",
+    "ce_qui_a_ete_verifie_et_non_refait": "La session O4 d'hier soir (coupee par la limite de depense) avait laisse un banc NON COMMITE dans l'arbre. Je l'ai relu puis REJOUE sur la tete courante au lieu de le reecrire : 6 clauses, 6 vertes. Il est desormais commite — il etait a un `git checkout` de disparaitre.",
+
+    "ce_qui_est_prouve": [
+      "Le code lu EST le code que l'ecran servait : git diff --stat f7c4044bd HEAD sur verwaltung/, storage.js, torwache.js, roles.js, App.jsx = vide.",
+      "La porte ecrit sa ligne et le tableau la relit, sous drole:verwaltung, avec l'objet exact que l'ecran batit au clic sur « + Typ » (VerwaltungBereich.jsx:751-753) et le nom exact de la mesure — clause (1), verte.",
+      "Le hook n'avale rien : verwaltung/hooks.js:31-35, `aktion` await puis refresh, sans catch.",
+      "L'ecran n'avale rien : VerwaltungBereich.jsx:678-684 toaste sur les DEUX chemins et ne ferme le formulaire que sur le succes ; le toast est bien cable (App.jsx:6085 toast={props.toast} ; Dispo recoit {...shared}, qui porte toast — App.jsx:3302 et 3065).",
+      "Les trois refus possibles portent chacun un mot EXACT (clauses 2, 3, 4) — le prochain releve d'ecran n'aura plus a deviner lequel.",
+      "L'asymetrie du journal reseau est nommee (clause 5) : dokumentAblaufMelden est jugee sous `meldungen`, ouvert a TOUS les profils, et ecrit le MEME magasin. Un releve qui voit passer des ecritures n'a donc PAS prouve que le registre est ecrivable."
+    ],
+
+    "le_fait_decisif": "Le NEGATIF du journal reseau. sSet(VERWALTUNG_KEY) est la premiere ecriture de dokumentTypSpeichern et precede spure ; aucun PATCH state:verwaltung n'est parti en 30 s. Le geste a donc leve — ou n'a jamais rendu — AVANT sSet. Le formulaire reste ouvert le confirme par l'autre bout : setForm(null) ne tourne que sur le chemin du succes.",
+
+    "les_trois_candidats_et_ce_qu_il_en_reste": {
+      "validation (verwaltung/logic.js:681-689)": "ELIMINEE par banc, clause (1).",
+      "garde (src/lib/torwache.js:66-86)": "RESTE. torwache.js:82 appelle zugriffVerweigert, qui ecrit state:eventlog + eventlog_stand et rien d'autre (verlauf.js:616-644) — exactement la signature lue — et dedoublonne a la minute, ce qui explique qu'une seconde tentative n'ecrive plus.",
+      "file serialisee (src/lib/storage.js:1550-1559)": "RESTE. La file est saine en elle-meme (un echec ne la bloque jamais : vorher.then(lauf1, lauf1)), mais un sSet qui ne rend JAMAIS la bloque — et cet ecran lance trois gestes sur cette clef au montage (VerwaltungBereich.jsx:244-252). Une file bloquee rend exactement ce qui est decrit : pas de requete, pas de toast (la promesse ne se resout ni ne rejette), formulaire ouvert, console muette."
+    },
+
+    "la_mesure_qui_discrimine": "Une seule, decrite au paragraphe 4 de fix/ABW-S010-1.md : lire le droit au moment du clic (l'acteur de session, et stammdaten.schreibrechte.verwaltung). Toast « Keine Berechtigung… » ou entree zugriff_verweigert neuve au Verlauf → c'est la garde, donc un DROIT. Ni l'un ni l'autre au-dela de 60 s → c'est la file : relever alors les requetes EN ATTENTE (pending), pas seulement celles qui ont repondu.",
+
+    "piege_de_lecture_signale_a_la_mesure": "Le releve d'origine conclut « aucun toast ». Le selecteur est le piege connu de la maison (App.jsx:3315-3322 : « les sondes lisaient .toast, [class*=toast] », qui attrape d'abord le CONTENEUR, et aussi le bandeau wtoast). L'ancre juste est [data-testid=toast], avec son data-typ. Tant que le releve n'est pas refait sur cette ancre, « aucun toast » n'est pas un fait acquis — et c'est la moitie de l'ecart.",
+
+    "trouve_en_chemin_vrai_quel_que_soit_le_verdict": "VerwaltungBereich.jsx ne consulte JAMAIS la matrice d'ecriture : aucun darfSchreiben, aucun schreibRechte dans tout le fichier (le `gesperrt` qu'on y lit designe un Mitarbeiter non planifiable, autre chose). L'ecran offre « + Typ », un « Speichern » actif, la bascule Pflicht et la corbeille a tout profil qui a le droit de VOIR l'ecran (DISPO_ALLOW, roles.js:339), sans demander a la garde qui tient la porte (torWache('verwaltung')) si elle laissera passer. Famille « une porte insatisfaisable est un mur ».",
+
+    "pourquoi_je_ne_l_ai_pas_corrige": "Fermer ce bouton revient a repondre « quel profil peut creer un Dokumenttyp ? », qui est une regle de DROIT — reservee a Wilfrid (CONSIGNES §2 et §0 bis). La question est posee en SOLL_TO_DECIDE avec ma recommandation, et le geste est pret a etre pose des qu'elle est tranchee.",
+
+    "sorties": [
+      "fix/ABW-S010-1.md",
+      "evidence/ABW-S010-1/fix/diagnostic-porte-verte.txt — 6 clauses, 6 vertes",
+      "src/modules/verwaltung/__tests__/sim5-abw-s010-der-neue-dokumenttyp-wurde-nicht-geschrieben.test.js",
+      "ROUTAGE.jsonl — ABW-S010-1 vers O2",
+      "BLANCS.jsonl — SOLL-TO-DECIDE-S010-DROIT-01"
+    ]
   },
 
-  "perimetre_fichiers": [
-    "src/modules/lohn/", "src/modules/verwaltung/", "src/modules/dateien/",
-    "src/modules/datencenter/", "src/modules/dokumentation/", "src/modules/pflichten/",
-    "src/data/repositories/stammdatenTabellen.js",
-    "src/i18n.js — ajouts de MES clefs seulement, en fin de bloc (pret elargi le 21.10 a 21 h 20)"
-  ],
-
-  "les_cinq_points_du_brief": [
-    {
-      "point": "1 — libelles de profil du datencenter (Lohnbuchhaltung, Einsatzleitung, LN-Management)",
-      "abw": "ABW-X16-LANG-01/04/07/10/13",
-      "verdict": "CORRIGE",
-      "cause": "DatencenterView.jsx:640 peignait d.wer brut ; DokumentationBereich.jsx:269 (chip) et sa colonne « Erstellt von » faisaient de meme. Le dictionnaire PORTE les trois mots dans les cinq langues. O6 avait raison : la table (src/lib/roles.js:42) n est pas en cause, c est l appel au traducteur qui manquait au moment de peindre. src/lib/roles.js n a PAS ete touche (il est a O2).",
-      "fix": "fix/ABW-X16-LANG-01.md"
-    },
-    {
-      "point": "2 — « Anhang Anfrage » (datencenter/logic.js:366) et le sous-titre de dokumentation",
-      "abw": "part O4 de ABW-X16-LANG-02/05/08/11/14",
-      "verdict": "CORRIGE",
-      "cause": "deux libelles sans aucune entree au dictionnaire. Le sous-titre passait deja par tt (Sec rend tt(sub)) : il manquait la clef. « Anhang Anfrage » est le nom que le centre pose lui-meme ; clef posee ET appel ajoute au moment de peindre, pas a la production — useDatencenter memorise la liste, un nom traduit a la production resterait dans la langue d avant.",
-      "fix": "fix/ABW-X16-LANG-01.md"
-    },
-    {
-      "point": "3 — boutons btn-ghost invisibles ou coupes a 375 px",
-      "abw": "ABW-X16-LANG-16/17",
-      "verdict": "CORRIGE pour dokumentation ; NON-DEFAUT pour datencenter",
-      "cause": "dokumentation : le bouton « Öffnen » est la derniere colonne d un tableau de neuf colonnes qui glisse hors de l ecran — meme cause que le point 4. datencenter : le releve compare une page de 1440 px NON CHARGEE (actions_1440 = 22 contre 125 a 375 px sur le meme ecran) et identifie ces boutons par un texte qui porte un compteur ; l autre profil, dont la lecture a 1440 px est saine (126 actions), ne perd rien.",
-      "fix": "fix/ABW-X16-LANG-16.md"
-    },
-    {
-      "point": "4 — en-tete « Fassung », cellule « Version # », cellule « — » sur dokumentation",
-      "abw": "ABW-X16-LANG-18/20/22/24",
-      "verdict": "CORRIGE pour dokumentation ; ROUTE vers O1 pour quartal, bilanz et la part polonaise du datencenter ; NON-DEFAUT pour details.dz-erkl>summary (depasse_px_max = 0)",
-      "cause": "neuf colonnes dans un div.tbl-wrap : sous 620 px la feuille donne min-width:max-content a la table, elle garde sa largeur naturelle et glisse, jusqu a 332 px hors de l ecran. L ecran demande maintenant le repli en cartes que la maison possede deja (ts-karten / tbl-karten + data-lbl), sans toucher la feuille.",
-      "fix": "fix/ABW-X16-LANG-16.md"
-    },
-    {
-      "point": "5 — le selecteur jw-knopf de l ecran postfach, texte coupe dans les six langues",
-      "abw": "ABW-X16-LANG-19/23",
-      "verdict": "ROUTE vers O1",
-      "cause": "src/styles.js:19399 — .jw-wert{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} tient TOUT selecteur ferme sur une ligne ; c est pourquoi le meme chemin est coupe sur bilanz, msgs et plan. Le composant (BaustellenPostfach.jsx:1177-1186) est a moi et ne porte aucune regle de coupe : une retouche chez moi recouvrirait la regle au lieu de la corriger. Et la valeur coupee est une DONNEE (titre · date · client), pas un libelle.",
-      "fix": "fix/ABW-X16-LANG-19.md, ROUTAGE.jsonl"
-    }
-  ],
-
-  "fichiers_touches": [
-    "src/i18n.js — 2 clefs x 5 langues, AJOUTEES en fin de nachtraege(), apres le bloc d O6 ; aucune clef d autrui retouchee",
-    "src/modules/datencenter/logic.js — l.366 remplacee (AUTO_NAME.anfrage) ; AUTO_NAME / istAutoName ajoutes APRES la derniere ligne",
-    "src/modules/datencenter/components/DatencenterView.jsx — l.24, 630, 640 remplacees ; werWort / dokName ajoutes APRES la derniere ligne",
-    "src/modules/dokumentation/components/DokumentationBereich.jsx — l.269 remplacee ; bloc 433-457 remplace LIGNE POUR LIGNE (609 lignes avant comme apres) ; ArchivTabelle et rolleWort ajoutes APRES la derniere ligne",
-    "deux bancs neufs : src/modules/datencenter/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx et src/modules/dokumentation/__tests__/sim5-x16-375-das-archiv-rutscht-vom-schirm.test.jsx"
-  ],
-
-  "remplacer_jamais_inserer": {
-    "verifie_comment": "comparaison ligne a ligne avec HEAD jusqu a la derniere ligne citee par les artefacts du LAUF 4, pour les quatre fichiers",
-    "resultat": "DokumentationBereich.jsx (1..497) : seules 269 et 433-457, aucune deplacee. DatencenterView.jsx (1..740) : 24, 630, 640. datencenter/logic.js (1..817) : 366. i18n.js (1..2869) : AUCUNE.",
-    "bancs_de_citation": "code-anker-register, heritage, ecran-ankren-code, banc-ankertabelle — 34 verts, 1 skip"
-  },
-
-  "mesures": {
-    "rouge_langues": "evidence/ABW-X16-LANG-01/fix/rouge.txt — 5 echecs sur 10, sources remises a HEAD",
-    "rouge_mise_en_page": "evidence/ABW-X16-LANG-16/fix/rouge.txt — 3 echecs sur 5, pris sur l etat EXTRAIT ET NON REPLIE pour que le banc echoue sur la mise en page et sur rien d autre",
-    "vert": "evidence/ABW-X16-LANG-01/fix/vert.txt — 15 verts sur 15",
-    "bancs_i18n_de_la_maison": "evidence/ABW-X16-LANG-01/fix/vert-bancs-i18n-de-la-maison.txt — 5 fichiers, 38 verts",
-    "voisins_datencenter_dokumentation": "evidence/ABW-X16-LANG-01/fix/vert-voisins.txt — 39 fichiers, 520 verts",
-    "voisins_dateien_lohn": "evidence/ABW-X16-LANG-01/fix/vert-voisins-dateien-lohn.txt — 192 fichiers, 2134 verts",
-    "gate_sweep": "evidence/ABW-X16-LANG-01/fix/gate-sweep.txt — 3 fichiers, 55 verts ; AUCUNE porte touchee, le correctif ne sort d aucun composant",
-    "lint": "npx eslint sur les six fichiers — zero avertissement"
-  },
-
-  "dette_nommee_qui_n_est_pas_un_ecart": [
-    "La cellule « Geändert » de l archive rend des phrases du depot qui portent un nombre (« Version 2 »). La sonde les a vues DEBORDER, jamais EN ALLEMAND : le <details> de l archive etait ferme, et innerText ne lit pas sous un details ferme. Non traduites : aucun ecran ne l a montre. ttSatz (porte d O6) les prendra le jour ou un ecran le montrera.",
-    "Les cellules du tableau du Datencenter portent data-l alors que la feuille lit data-lbl (styles.js:5259) : au telephone, ses cartes sont sans etiquette. Dans aucun ecart mesure — et c est justement ce qui a rendu les trois mots de profil lisibles a la sonde a 375 px. Non corrige (CONSIGNES §0)."
-  ],
-
-  "traductions_douteuses_a_relire": [
-    "« Anhang Anfrage » en tr/pl/ro : « Anfrage » est ici la Kraftstoff-Anfrage, une demande de carburant, pas une question",
-    "le sous-titre de la Dokumentation en tr/pl/ro : « Abweichungen mit Grund » veut dire l ecart ACCOMPAGNE DE SON MOTIF, pas l ecart pour cette raison",
-    "« Belege » rendu belgeler / dokumenty / documente justificative : ce sont les justificatifs comptables"
-  ],
+  "fichiers_source_touches": "AUCUN. Un seul fichier de banc ajoute, sous __tests__. VerwaltungBereich.jsx n'a pas ete ouvert en ecriture : il est cite par numero de ligne par les artefacts du LAUF 4 et modifie EN LOCAL par la fenetre « Probleme CPU Supabase » (josan-pose). S'il faut y revenir, ce sera en remplacement ligne pour ligne, et le fix le nommera.",
 
   "interdits_respectes": [
-    "src/legacy/App.jsx et src/styles.js : jamais ouverts en ecriture (verifie par git status)",
-    "src/lib/roles.js (a O2) : non touche, bien que la table DROLE_LABEL y vive",
-    "src/i18n.auto.js : non touche (lignes citees par HERITAGE-LAUF-4.json)",
-    "src/diagnose/*.json : jamais edite ; le script qui ecrit le Gate Sweep n a pas ete lance, seul son banc l a ete",
-    "aucun skip / todo / it.fails, aucune assertion existante affaiblie, aucun plafond remonte",
-    "aucune migration SQL ecrite, aucun deploiement, aucune requete a la production, aucun compte staging ouvert",
-    "aucun script de scripts/v10 lance ; npm install / ci jamais appele (node_modules est une jonction)",
-    "BEFUNDE-M4.jsonl relu : aucune entree ne nomme datencenter ni dokumentation",
-    "jamais la suite complete : bancs cibles, --maxWorkers=1"
+    "aucun rouge masque : pas de skip / todo / it.fails, aucune assertion affaiblie, aucun timeout hausse, aucun plafond remonte",
+    "aucun oracle, fixture, snapshot ni registre regenere ; src/diagnose/*.json jamais edite",
+    "aucun KRITERIEN ni exemption du Gate Sweep touches ; aucune porte modifiee, donc aucune porte a rebalayer",
+    "aucune dependance ajoutee ; npm install / ci jamais appele (node_modules est une jonction)",
+    "aucune migration SQL, aucun deploiement, aucun compte staging, aucun navigateur connecte, jamais la production, jamais le coffre",
+    "aucun script de scripts/v10 lance, ni avec --help",
+    "jamais la suite complete : banc cible, --maxWorkers=1, et RAM relue avant de lancer (452 Mo au premier controle, puis 837 Mo apres attente)",
+    "BEFUNDE-M4.jsonl : sans objet, aucun rouge du Pruefstand corrige ici"
   ],
 
-  "ce_que_ce_lot_ne_prouve_pas": "renderToStaticMarkup ne pose aucun pixel et le resolveur de cascade ne sait pas la largeur d un glyphe. La relecture A L ECRAN du staging reste due a la ligne de mesure S5, qui seule ferme l etape. La coordination integre et pose.",
+  "ce_que_ce_lot_ne_prouve_pas": "Il ne dit pas LEQUEL des deux candidats a joue le 21.10 au soir : ce fait n'a pas ete releve et ne se lit pas depuis un banc. Il n'a pas non plus ete rejoue a l'ecran — aucun correcteur n'ouvre un compte staging. La relecture d'ecran qui FERME S010 appartient a S1-bureau, apres integration.",
 
-  "prochaine_action_exacte": "AUCUNE — cette ligne a rendu son lot et s arrete (pas de veille : une session ouverte sans ecart en main consomme le Nutzung pour rien). Si la coordination rouvre O4 avec un nouvel ecart : git fetch origin ; git merge --no-edit origin/sim5/kampagne ; relire CONSIGNES-SIM5.md ; puis le point 9 sans sauter d etape. Les trois routages poses attendent O1 ; la part O4 des dix identifiants X16-LANG est close, le reste ne l est pas."
+  "prochaine_action_exacte": "AUCUNE pour cette ligne — le lot est rendu et la session s'arrete (pas de veille). Si la coordination rouvre O4 : soit SOLL-TO-DECIDE-S010-DROIT-01 est tranche, et le geste est deja decrit (lire torWache('verwaltung') depuis l'ecran, remplacement ligne pour ligne, rouge d'abord) ; soit O2 rend sa cause, et O4 reprend la part d'ecran qui lui revient."
 }
