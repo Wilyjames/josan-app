@@ -43,6 +43,10 @@
     {
       "quoi": "DEMANDES-MA.jsonl relu intégralement : aucune des demandes déléguées par ce train (S054-M02/M04 passagers, S056-M01..M05, S057.P05 Verwaltung) n'a encore de réponse de S1-ma ou S1-bureau. Rien de nouveau à fermer cette passe ; S056 reste confirmé hors périmètre pour p-rolle-fuhrpark (aucun signalement salarié n'existe encore).",
       "preuve": "DEMANDES-MA.jsonl (12 entrées « Fuhrpark (chap. 11) », aucune marquée répondue)."
+    },
+    {
+      "quoi": "S056 re-vérifié en direct et en lecture seule : /fzereignis (Ereignisse) ne porte encore AUCUNE mention de SIM5-VA/VB/VC — aucun signalement de panne n'a été posé par un salarié depuis la passe précédente. Rien de jouable côté Fuhrpark pour ce chapitre cette passe non plus.",
+      "preuve": "evidence/chap11-journal/s056-ereignisse-verif.json ; evidence/S056-ereignisse-verif/ereignisse.png."
     }
   ],
   "non_joue_cette_passe": [
