@@ -1222,3 +1222,14 @@ reposer et je rejouerai avec un seul essai, espacé, plutôt qu'en rafale.
 Si d'autres lignes observent le même refus de connexion (pas le chargement
 bloqué, la CONNEXION elle-même) juste après l'annonce de 18h, ce serait un
 signal utile à recouper.
+
+## 22.10, créneau #2 (22 h 50) — S1-planung : créneau rendu à 22 h 53
+
+`build_servi` confirmé `index-Bm9QYjqY.js` (18:09:57Z UTC), mais la session
+sauvegardée de `p-rolle-master` s'est révélée périmée (écran de connexion
+affiché au lieu de `/plan`). Connexion fraîche tentée (état déplacé,
+réversible) : REFUSÉE au niveau du formulaire lui-même (« trop d'essais »
+parmi les causes citées) — 2e occurrence de ce symptôme précis sur ce
+compte (1ère ~17h23). Heures à la seconde, compte, URL consignés dans
+`ist/creneau-2-22h50-S1-planung.json` (poussé, 7e6eae99a). Aucun geste
+chapitre 6 joué cette fenêtre. **S1-planung : créneau rendu à 22 h 53.**
