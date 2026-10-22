@@ -10,7 +10,7 @@
     "p-sim5-m04",
     "p-sim5-m05"
   ],
-  "maj_le": "2026-10-22T17:24:07.870940",
+  "maj_le": "2026-10-22T17:25:38.704218",
   "build_servi_a_la_derniere_mesure": "index-DDW1eYaE.js (f7c4044bd) -- retour arriere confirme 16h20, COORDINATION.md fusionne depuis sim5/kampagne",
   "reprise_de_cette_passe": "Reprise a 2026-10-22T~12:40Z (suite de la passe coupee a 08h45Z). Pose : fetch+checkout, npm ci OK, merge --no-edit origin/sim5/kampagne (UN conflit resolu : DEMANDES-MA.jsonl, union ligne a ligne dedoublonnee ; puis un second merge sans conflit). Lu CONSIGNES-SIM5.md en entier (dont §0 bis 14h30 leve du verrou qualifications, 14h45 portee complete) et COORDINATION.md jusqu'a 15h55.",
   "lot_3_s054_rejoue_et_abw_nomme": {
@@ -78,7 +78,7 @@
     "3251cc1d4 — balayage large M01 (7 onglets + tutorial), decision coordinateur 14h45 pt5 versee dans ABW-S054, nouveaux scripts",
     "(a pousser) — verif Material M01 (diagnostic charge, contre-confirme par S1-bureau), S056-M05 (resultat en cours)"
   ],
-  "prochaine_action_exacte": "ATTENDRE la reponse de S1-bureau (le bootstrap bureau charge-t-il proprement ?) et/ou un nouveau signal de coordination avant toute nouvelle tentative navigateur MA. Si S1-bureau confirme que SON bootstrap marche : le probleme est specifique au monde mitarbeiter, a dire explicitement dans COORDINATION.md. Travail possible sans navigateur en attendant : rien de nouveau identifie pour l instant (S141 deja documente comme ambigu, scripts S070/S071/S142/Wortlaut deja ecrits et prets).",
+  "prochaine_action_exacte": "ATTENDRE le changement de build_servi (le train de nuit, tete 877d188a0, pas encore pose a 18h25) -- c est le signal de reprise, pas une simple annonce de correctif cote base. Verifier build_servi a CHAQUE nouvelle tentative (consigne explicite du coordinateur : si build_servi change, arrete-toi et relis-le). En attendant, aucun travail navigateur ; ne pas boucler. Scripts S070/S071/S142/Wortlaut-32-525-554 et le constat S141 restent prets pour la reprise.",
   "lot_8_residuel_post_rollback": {
     "statut": "ESCALADE -- BLANC-S1-MA-chap-balayage-002 verse : 3 scripts, 6 tentatives de navigation independantes, 100% d echec depuis au moins 16h35, bloque la totalite du travail restant",
     "constat": "X16-LANG M01 x2 (16h35:50 et 16h38:16, build_servi index-DDW1eYaE.js confirme bon monde post-rollback, plus de 15 min apres 16h20 donc hors fenetre cache ~4min) : nav onglet Plan timeout 45-46s les deux fois.",
@@ -123,5 +123,10 @@
     "statut": "BLANC-S1-MA-chap-balayage-003 verse -- symptome PRECISE (chargement initial bloque sur WIRD GELADEN, pas un clic d onglet) et toujours present APRES l annonce staging retabli du coordinateur",
     "preuve": "capture directe du texte de la page toutes les 5s/30s (_diag-ecran-bloque-ma.mjs) : JOSAN/COCKPIT/WIRD GELADEN en permanence, 0 onglet rendu",
     "relaye_a": "S1-bureau (message delivre), demande de verifier si le bootstrap bureau (monde disposition) charge proprement -- pour savoir si c est specifique au monde mitarbeiter"
+  },
+  "lot_15_reconciliation_18h25": {
+    "statut": "fusion sim5/kampagne : S1-bureau a croise ma trouvaille (meme blocage cote bureau/chefin, infirme l hypothese specifique-mitarbeiter) puis retire sa propre lecture cause-distincte au profit de la file 20s residuelle deja annoncee -- 6/6 chez elle aussi, avant ET apres le retrait du declencheur.",
+    "vrai_correctif_en_cours": "Wilfrid a donne le mot (18h25) : pose du train de nuit (client corrige cpu/signal-fanout, tete 877d188a0) sans redemander, DES QUE la suite est verte sur sim5/repose-nuit. Ordre : deploy:beide -> recreer le declencheur APRES le client -> migration 20261022000500 -> verif compteurs. PAS ENCORE POSE a 18h25 (dernier message lu).",
+    "ce_que_ca_implique": "mon build_servi restera index-DDW1eYaE.js (ancien, toujours bloque) jusqu a cette pose. Inutile de retenter avant : ca ne changera rien tant que le CLIENT lui-meme (qui genere le releve periodique) n est pas remplace."
   }
 }
