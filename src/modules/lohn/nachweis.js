@@ -29,7 +29,7 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 // aussi par l'autorité unique : un Stundennachweis vide n'est pas un mois sans
 // travail, c'est un nom qu'on n'a pas su reconnaître.
 import { gleicherName } from "../../lib/format.js";
-import { rateFor, zuschlaegeFuer, maByName, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie } from "../../lib/lohn.js";
+import { prozentSatz, rateFor, zuschlaegeFuer, maByName, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrechnungsCode, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
 import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat } from "../../lib/vertrag.js";
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. Pure : ni magasin, ni
@@ -88,7 +88,7 @@ function prozAusRegeln(sd, typ, tag = null, datum = null) {
   const ausserKraft = zuschlagAusserKraftAm(alle, datum == null ? new Date() : datum);
   const r = alle.find((x, i) => x && x.aktiv !== false && !ausserKraft.has(i) && x.typ === typ
     && (tag == null || (Array.isArray(x.tage) && x.tage.includes(tag))));
-  return r && r.proz != null && r.proz !== "" ? Number(r.proz) : null;
+  return r && r.proz != null && r.proz !== "" ? prozentSatz(r.proz) : null;   // ORDRE PAIE n°3
 }
 
 /** Les quatre pourcentages du gabarit, à la date demandée (`Date`, « YYYY-MM »
@@ -195,7 +195,7 @@ function zuschlagStunden(sd, e, date) {
     const spalte = ZUSCHLAG_SPALTE[r.name];
     if (!spalte) continue;
     out[spalte] += r.h;
-    out.teile.push({ spalte, prozent: +r.proz || 0, h: r.h });
+    out.teile.push({ spalte, prozent: prozentSatz(r.proz), h: r.h });   // ORDRE PAIE n°3 — le gabarit LNW/PDF lit CE taux
   }
   return out;
 }

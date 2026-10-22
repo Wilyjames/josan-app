@@ -139,7 +139,7 @@ export function setAusfallBezahltZuschlaege(on){AUSFALL_BEZAHLT_ZUSCHLAEGE=!!on;
  *  Ausfall bezahlt — et c'est l'option qui tranche. `lohn` faux (Storniert,
  *  Ausfall unbezahlt, décision ouverte, non durchgeführt) = jamais. */
 export const zuschlagPflicht=(w)=>!!(w&&(w.zuschl||(w.lohn&&AUSFALL_BEZAHLT_ZUSCHLAEGE)));
-
+export const prozentSatz=(x)=>{const n=Number(x);if(!Number.isFinite(n))return 0;return Math.trunc(Number((n*10).toPrecision(12)))/10;};   // ORDRE DE WILFRID, 22.10 (§0 bis 23 h 20) : « le calcul des prozent doit etre a 1 chiffre apres la virgule — 6,59 = 6,5 ». TRONQUE, jamais arrondi. `toPrecision(12)` D ABORD : sans lui 29/100*100 vaut 28.999999999999996 et la troncature naive rendrait 28,9 % (mesure : 65 cas sur ~80 000). Vers ZERO. Lecteurs et preuves : fix/ORDRE-PAIE-3-PROZENT-EINE-STELLE.md
 // ---------- Zuschläge (V11): frei programmierbare Regeln — Beginn/Ende/Prozent/Tage in den Einstellungen ----------
 export const ZUSCHLAG_DEF={regeln:[
  {id:"z-nacht",name:"Nachtzuschlag",proz:25,typ:"nacht",von:"22:00",bis:"06:00",tage:[],aktiv:true,lohnart:8100},
@@ -648,7 +648,7 @@ export function zuschlaegeFuer(sd,e,date,rate){
     // DEFAUT S073-8 — une entree `null` dans `regeln` (config abimee, import
     // ancien) faisait lever un TypeError en pleine paie. Une regle illisible
     // ne se calcule pas, et elle n emporte pas les autres avec elle.
-    if(!r||!r.aktiv||!(+r.proz))continue;
+    if(!r||!r.aktiv||!prozentSatz(r.proz))continue;   // ORDRE PAIE n°3 : la garde juge le taux TRONQUE — tout taux sous 0,1 % tronque a 0, donc ne verse plus rien et ne fait plus de ligne (mesure : 0,09 % versait 9 centimes sur 101,25 €). Dit a Wilfrid dans fix/ORDRE-PAIE-3-PROZENT-EINE-STELLE.md §4a
     if(ausserKraft.has(ri))continue;
     const v=r.von?parseHM(r.von):null,b=r.bis?parseHM(r.bis):null;
     const inWin=(t)=>{if(v==null||b==null)return true;return v<=b?(t>=v&&t<b):(t>=v||t<b);};
@@ -666,7 +666,7 @@ export function zuschlaegeFuer(sd,e,date,rate){
         else if(r.typ==="feiertag")hit=!!d&&fey.has(isoDay(d))&&inWin(t);
         else if(r.typ==="immer")hit=inWin(t);}
       if(hit)m++;}
-    if(m>0){const h=m*ratio/60;res.push({name:r.name,lohnart:lohnartFuerRegel(r,ri),proz:+r.proz,h,eur:h*rate*(+r.proz)/100});}}
+    if(m>0){const h=m*ratio/60,pz=prozentSatz(r.proz);res.push({name:r.name,lohnart:lohnartFuerRegel(r,ri),proz:pz,h,eur:h*rate*pz/100});}}   // ORDRE PAIE n°3 : le taux est tronque AVANT l euro ; l euro lui-meme reste la matiere exacte (n°65)
   return{list:res,sum:res.reduce((s,x)=>s+x.eur,0)};}
 // ============================================================
 //  RETEST P0 · DÉFAUT n°275 — LE STUNDENZETTEL LISAIT LE PLAN, LA PAIE

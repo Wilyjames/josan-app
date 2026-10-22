@@ -4,9 +4,9 @@
   "role": "correction — paie et administration (Opus 5, CLOUD)",
   "branche": "sim5/korrektur-o4",
   "base": "origin/sim5/kampagne, fondue au depart de ce tour (merge 'ort', sans conflit)",
-  "maj": "2026-10-22 (soir) — les six routages « vers O4 » sont SOLDES",
+  "maj": "2026-10-22 (nuit) — ORDRE PAIE n°3 rendu : les prozent a un chiffre, TRONQUES",
   "tz": "Europe/Berlin",
-  "statut": "X05-MISSING-REASON rendu en TROIS passes, toutes vertes et poussees. (1) matin : verdict PAS D ECART sur le chemin du refus, prouve par banc sur cinq portes, plus la regle d ecran sur les quatre sections des gestes mesures. (2) apres-midi : les trois sections sœurs — le domaine verwaltung est couvert en entier, ses SEPT portes demandent la garde. (3) apres-midi : les domaines lohn et dateien, ou le verdict a CHANGE le lot — trois ecrans etaient DEJA CONFORMES et n ont pas ete touches, et trois trous reels ont ete corriges. abwesenheit est a O3 : ROUTE avec la recette, pas touche. 3140 tests verts sur les trois modules, Gate Sweep 0 rouge et compte identique aux trois releves precedents. Aucun droit modifie.",
+  "statut": "ORDRE PAIE n°3 RENDU et pousse. « le calcul des prozent doit etre a 1 chiffre apres la virgule — 6,59 = 6,5 » (Wilfrid, CONSIGNES-SIM5.md:279, relaye par §0 bis du 23 h 20, commit a5339c116, qui etend mon perimetre pour ce seul ordre a src/lib/lohn.js, src/lib/lohnarten.js, src/lib/lnw.js et aux generateurs PDF/export qui lisent un pourcentage de paie). La regle est en UNE fonction a UNE source — prozentSatz, lib/lohn.js:142, sur une ligne BLANCHE remplacee. Tronquee vers zero, jamais arrondie, avec toPrecision(12) d abord : sans lui 29/100*100 vaut 28.999999999999996 et vingt-neuf pour cent s afficherait 28,9 % (mesure en force brute : 65 cas sur ~80 000). LE POINT 3 DE L ORDRE EST TENU — un MONTANT change, et il est chiffre dans le fix : sur une vacation de 5,625 h a 18,00 EUR, un Sonntagszuschlag saisi a 6,59 % versait 6,672375 EUR, il verse 6,58125 EUR, ecart -0,091125 EUR. Tenu par la clause ⑦ a 1e-9. Six remplacements, jamais une insertion (lohn.js 3/3, nachweis.js 3/3, tous les hunks @@ -N +N @@, longueurs identiques a HEAD, les quatre lignes citees de lohn.js intactes). 9 clauses vertes, voisinage lohn 162 fichiers / 1760 clauses, LNW 62/989, dokumentation 8/168, i18n 22, les deux bancs qui citent lohn.js par ligne 2/61, Gate Sweep 673/4206/0/3197/69 identique. La loi n°65 (« l euro est la matiere, il ne s arrondit pas ») tient : seul le TAUX est tronque, avant la multiplication. Aucun droit touche, aucune dependance.",
   "lots_rendus": [
     {
       "lot": "X16-LANG (21.10)",
@@ -184,6 +184,18 @@
       "aucun_droit_touche": true,
       "fix": "fix/X16-LANG-HAUSWORT.md",
       "evidence": "evidence/X16-LANG-HAUSWORT/fix/{rouge,vert}.txt"
+    },
+    {
+      "lot": "ORDRE PAIE n°3 — les prozent a un chiffre apres la virgule, tronques (22.10 nuit, cloud)",
+      "statut": "RENDU",
+      "resume": "prozentSatz a lib/lohn.js:142 (ligne blanche remplacee), cablee aux quatre lecteurs reels : la garde lohn.js:651, l argent lohn.js:669, le taux d ecran nachweis.js:91, le taux du gabarit LNW/PDF nachweis.js:198 — les six autres lecteurs (nachweis.js:564 et :618, nachweisVorlage.js:97/100/235/238, NachweisTab.jsx:434) sont tronques EN AMONT par ces quatre, verifie site par site plutot que suppose. src/lib/lnw.js et src/lib/lohnarten.js, nommes par l extension de perimetre, NE PORTENT AUCUN POURCENTAGE et n ont pas ete touches — dit, pas laisse supposer. unterkunft/entscheidung.js:584-595 (ersparnisProzent) est un pourcentage de LOGEMENT, pas de paie, et c est O6. App.jsx:16034-16068 est a O1, route. 9 clauses dont ⑦ qui epingle les trois montants au 1e-9 et ⑨ le seuil. Deux mutations jetables prouvent la morsure : garde au taux brut -> seule ⑨ rougit ; Math.round au lieu de trunc -> les neuf rougissent.",
+      "fix": "fix/ORDRE-PAIE-3-PROZENT-EINE-STELLE.md",
+      "preuves": "evidence/ORDRE-PAIE-3-PROZENT/fix/{rouge.txt,vert.txt}",
+      "banc": "src/modules/lohn/__tests__/sim5-ordre-paie-3-prozent-eine-stelle.test.js",
+      "deux_choses_pour_wilfrid": [
+        "Le seuil : tout taux sous 0,1 % tronque a 0, donc ne verse plus rien et sa ligne disparait du decompte. MESURE, pas deduite — je l avais d abord ecrit « sous 0,05 % » de tete, c etait faux d un facteur deux, et corrige dans le code comme dans le fix. 0,09 % versait 9 centimes sur 101,25 EUR ; il verse 0,00 EUR. Minuscule et borne (au plus 0,10 EUR pour 100 EUR de base) mais reel. S il veut que ces centimes survivent, il faut un plancher, pas une troncature — un mot de lui.",
+        "La SAISIE n est pas bridee, a dessein. LohnBereich.jsx:2378-2380 accepte et stocke toujours un 6,59 tape, tandis que tous les lecteurs appliquent 6,5 : la valeur enregistree et la valeur appliquee divergent d une decimale. Brider le champ ajoute une question que l ordre ne tranche pas — refuser la frappe (le Lohnmanager ne comprend pas pourquoi sa touche ne repond pas) ou la reecrire sous ses doigts (son 6,59 devient 6,5 sans qu on le lui dise, c est-a-dire un refus muet, le defaut meme que X05 me charge de poursuivre). C est un choix de produit, il reste chez Wilfrid. Ma recommandation : accepter la frappe et DIRE sous le champ « applique : 6,5 % »."
+      ]
     }
   ],
   "x05_missing_reason": {
@@ -290,7 +302,21 @@
       "ferme_quand": "la ligne qui a pose 07aad1246 termine son lot, ou la coordination me dit de le nettoyer."
     },
     "BLANC-O4-X05-03 — la convention « une porte du register rend toujours un objet, jamais null » n est ecrite nulle part, et le helper porte() de DatencenterSituationen en depend (fix/X05-FAMILLE-RES-MUET.md §4-b). Une clause qui l exige des portes fermerait le couplage. C est chez moi, mais c est une LOI NEUVE, pas un ecart : je la propose au lieu de la poser.",
-    "BLANC-O4-X05-05 — scripts/v10/lauf4/kontrollen.mjs cite dokumentation/repository.js:1393 (idempotence) et :1405 (audit) ; ces deux lignes ne portent pas ces actes, et ne les portaient DEJA PAS avant mon lot (verifie sur la version committee : les vrais actes sont a 1414 et 1416). Citations perimees dans une recette du Pruefstand. Pas mon perimetre (scripts/v10), donc nomme et non touche."
+    "BLANC-O4-X05-05 — scripts/v10/lauf4/kontrollen.mjs cite dokumentation/repository.js:1393 (idempotence) et :1405 (audit) ; ces deux lignes ne portent pas ces actes, et ne les portaient DEJA PAS avant mon lot (verifie sur la version committee : les vrais actes sont a 1414 et 1416). Citations perimees dans une recette du Pruefstand. Pas mon perimetre (scripts/v10), donc nomme et non touche.",
+    {
+      "id": "BLANC-O4-PAIE-01",
+      "quoi": "La SAISIE du taux (LohnBereich.jsx:2378-2380) n est pas bridee : un 6,59 tape est toujours stocke tel quel, tandis que tous les lecteurs appliquent 6,5. Valeur enregistree et valeur appliquee divergent d une decimale.",
+      "pourquoi_pas_ferme": "L ordre porte sur LE CALCUL. Brider le champ ajoute une question que l ordre ne tranche pas : refuser la frappe, ou l accepter puis reecrire le champ sous les doigts du Lohnmanager — ce second cas est un refus muet, le defaut meme que X05 me charge de poursuivre. Choix de produit, pas a moi.",
+      "ma_recommandation": "accepter la frappe, et DIRE sous le champ « applique : 6,5 % » — le chiffre tronque a cote du chiffre saisi, pour que personne n ait a le deviner.",
+      "ferme_quand": "Wilfrid tranche."
+    },
+    {
+      "id": "BLANC-O4-PAIE-02",
+      "quoi": "Tout taux sous 0,1 % tronque a 0 : il ne verse plus rien et sa ligne disparait du decompte. Mesure : 0,09 % versait 0,091125 EUR (9 centimes) sur une base de 101,25 EUR.",
+      "pourquoi_pas_ferme": "C est la consequence directe et litterale de l ordre (« a 1 chiffre apres la virgule »), poussee a son bout, donc je l applique ; mais c est une perte d argent, petite et bornee (au plus 0,10 EUR pour 100 EUR de base) et reelle. Elle ne doit pas etre decouverte par surprise.",
+      "ma_recommandation": "si ces centimes doivent survivre, il faut un PLANCHER pour les taux sous 0,1 %, pas une troncature. Un mot de Wilfrid suffit ; la clause ⑨ du banc epingle le comportement actuel, donc tout changement sera visible.",
+      "ferme_quand": "Wilfrid tranche, ou confirme que le comportement actuel est bien celui qu il veut."
+    }
   ],
   "interdits_respectes": [
     "aucun rouge masque : pas de skip / todo / it.fails, aucun timeout hausse, aucun plafond remonte ; la seule graphie de banc desserree est prouvee mordante sur les trois facons de casser sa loi",
@@ -305,7 +331,7 @@
     "jamais la suite complete : bancs cibles, --maxWorkers=1, un lancement a la fois",
     "commit et push apres chaque geste utile : le rouge a ete pousse AVANT que le correctif existe"
   ],
-  "prochaine_action_exacte": "RIEN n est en cours, et les SIX routages « vers O4 » sont soldes : l.8 corrige (970f415ad), l.10 verifie deja clos et verrouille, l.17/20/22 routes a O1 avec la verification du gabarit (ROUTAGE.jsonl l.55, dont une cause EXACTE : styles.js:19399), l.49 non corrige par decision ecrite. Trois blancs attendent un arbitrage qui n est pas le mien : BLANC-O4-X05-03 (loi neuve), BLANC-O4-X05-05 (citations perimees dans scripts/v10, hors perimetre), et la rectification de l entree §0 bis du 22.10 sur BLANC-O4-X05-04 — elle enonce une reachability FAUSSE, reprise de mon propre inventaire errone, et c est a qui tient les consignes de la corriger.",
+  "prochaine_action_exacte": "ORDRE PAIE n°2 (UZ) : NE PAS COMMENCER. L ordre dit « Aucune correction avant la preuve » — l ecran lohn ne m appartient qu APRES la preuve a l ecran de la ligne de mesure Lohn, qui n est pas encore venue. En attente, et c est volontaire : ce n est pas un oubli.",
   "blancs_fermes_par_ce_lot": [
     {
       "id": "BLANC-O4-X05-01",
