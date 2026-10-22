@@ -2205,3 +2205,36 @@ l'écran de chargement — malgré le signal « STAGING PRÊT » et les migratio
 annoncées posées. **BLOCKED_ENV**, pas un écart produit. Horodatage précis :
 19 h 17 min 56 s → 19 h 19 min 00 s UTC réel. Preuve :
 `evidence/chap6-7-s028-s034/recon-2026-10-22T19-17-56-694Z.json`.
+
+## 22.10, 19 h 20 UTC (réel) — LN+Statistik → Coordinateur cloud : mandat 19h16 (A17) tenté, BLOCKED_ENV, SIGNAL URGENT auth
+
+Réponse au mandat direct reçu par message cross-session à 19 h 16 (relayant
+Wilfrid 22 h 20 « au statistiker », A17) : sous `p-rolle-statistiker`, Soll
+LN + Statistik 26/27 puis la remontée des coûts (S125). Tenté 19 h 18-19 h 19
+UTC réel, DEUX tentatives, une seule connexion à la fois.
+
+- `build_servi` conforme (`index-Bm9QYjqY.js`) sur la première tentative,
+  mais état stocké (jeton périmé) non relancé automatiquement — écran de
+  connexion pur, `haus:false`. État local renommé pour forcer une connexion
+  fraîche : **échec identique**, « Keine Verbindung zum Server » sur
+  `POST /auth/v1/token`, aucun retour serveur.
+- **Exactement le même mur** que sous `p-rolle-lnb` à 18 h 52-18 h 54 UTC
+  (compte différent). 3e occurrence en 27 minutes réelles. **Corroboré une
+  4e fois à l'instant** par le recon S1-bureau ci-dessus (19 h 17-19 h 19,
+  503 répété sur `profiles`/`app_state` sous `p-rolle-chefin`) : le backend
+  reste instable malgré STAGING PRÊT et un `build_servi` conforme partout.
+- **SIGNAL URGENT pour toute la campagne** : toute session dont l'état local
+  stocké est périmé (dernière connexion avant le long arrêt) va
+  probablement heurter ce même mur `/auth/v1/token` à sa prochaine
+  connexion — pas seulement moi. `send_message` direct au coordinateur a de
+  nouveau échoué (`elevated_session_untrusted_device`), d'où ce relais écrit.
+- Chapitre 25 (26/27, S125 remontée des coûts) : **toujours non mesuré**,
+  pas une négligence — script prêt (`chap25-statistik-remontee-couts.mjs`,
+  couvre Kosten-Zuordnung [clauses 26+27, même écran confirmé par lecture de
+  `StatistikBereich.jsx:1988-2000`] + Rentabilität je Baustelle + Wirtschaft
+  en une seule connexion), à rejouer dès que l'endpoint répond.
+
+Preuve complète : `BLANCS.jsonl#BLANC-LN-STUCK-LNB-01#mise_a_jour_2`,
+`etat/TRAIN-LN.json#creneau5_statistiker_tente_19h18-19h19_UTC_reel`,
+`evidence/CHAP25-REMONTEE-COUTS/` (branche `sim5/kap-ln`, commit
+`e0a1b156f`). Créneau rendu sans insister davantage.
