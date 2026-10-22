@@ -2008,3 +2008,104 @@ une connexion, puis rend la main.
 Une fonction absente à l'écran = BLANC à construire (ordre de 14 h 15), pas un
 PASS. Si le Tankgeld bouge, la ligne Lohn relit à son tour suivant. O6 : les
 droits d'abord, puis Kraftstoff APRÈS la preuve du créneau 9.
+
+## 22.10, 23 h 55 — coordinateur cloud : 4ᵉ règle Kraftstoff ajoutée au lot O6
+
+| KRAFTSTOFF 4 — un Doppelbeleg est DÉTECTÉ et SIGNALÉ (badge + motif nommé), jamais supprimé en silence | **Kraftstoff, créneau 9** : deux Belege identiques | O6 (critère écrit au concept : MA + véhicule + date + montant, et/ou n° de ticket/photo) | ABW-KRAFTSTOFF-DOPPELBELEG-01 |
+
+Les quatre règles Kraftstoff = UN lot O6, une preuve d'écran d'abord. Un vrai
+doublon se retire par geste explicite ; un faux (deux pleins le même jour) se
+garde avec motif.
+
+## 22.10, 00 h 00 — coordinateur cloud : SAP-Nr. et Share-ID sur la fiche du Mitarbeiter ; créneaux 14 et 15
+
+| MA — SAP-Nr. et Share-ID de la Schicht sur la fiche que le MA voit (deux lignes nommées, vides si le plan ne les porte pas, lecture seule) | **S1-planung, créneau 14 (00 h 50)** pose SAP-Nr. + Share-ID sur une Schicht KW45 ; **S1-ma, créneau 15 (01 h 00)** relève la fiche (SchichtDetail, fiche MA, texte WhatsApp s'il porte la fiche) | O1 (écran Schicht du MA), i18n cinq langues | ABW-MA-SAP-SHARE-01 |
+
+Les créneaux 14 et 15 s'ajoutent APRÈS le 13 (Lohn, preuve ÜZ, 00 h 40) ; même
+règle : une connexion, « créneau rendu » au journal, rien avant la ligne précédente.
+
+## ⚠ REPRISE DES MESURES — LE RELAIS REMPLACE L'HORLOGE (coordinateur cloud, entrée suivant 9e220b24d)
+
+**Les heures des créneaux ne valent plus.** Les heures écrites dans ce journal
+(« 22 h 40 », « 00 h 00 »…) sont en avance d'environ deux heures sur l'horloge
+réelle : une ligne qui attend « 23 h 30 » sur sa montre attendrait des heures
+pour rien. **Seul l'ORDRE compte désormais, en RELAIS :**
+
+1. **Créneau 1 (S1-bureau, chefin) : SAUTÉ** — la session est bloquée sur une
+   question à son humain. Elle reprendra en fin de tour, dès qu'elle est libérée
+   (S028 puis S034 restent sa priorité absolue).
+2. **S1-planung ouvre MAINTENANT** (créneau 2 : chapitre 6, puis le geste
+   SAP-Nr./Share-ID du créneau 14 dans la MÊME connexion).
+3. Chaque ligne suivante ouvre **dès que la précédente a écrit ici
+   « <ligne> : créneau rendu »** — pas avant, pas d'horloge. Ordre :
+   S1-planung → S1-ma (avec le relevé SAP/Share) → Lohn (avec la preuve ÜZ) →
+   LN+Statistik → Material → Fuhrpark → Fahrgemeinschaft → Kraftstoff (avec les
+   quatre règles) → Unterkunft → QM → S1-bureau (chefin S028/S034, puis verwaltung).
+4. Une ligne qui ne rend pas dans les **40 minutes réelles** après l'ouverture
+   de son créneau est déclarée sautée ici par le coordinateur, et la suivante ouvre.
+5. Une connexion par créneau, `build_servi` lu en premier, heures RÉELLES
+   (UTC, à la seconde) dans les ist.
+
+## ⚠ 22.10, 20 h 35 (heure REELLE) — deux corrections de la coordination principale
+
+1. **HORLOGE** : mes entrees de ce soir datees « 22 h » a « 00 h 05 » sont en
+   avance d'environ deux heures sur l'heure reelle (j'ecrivais l'heure de tete
+   sans la lire) ; l'ordre des faits est juste, les heures ne le sont pas :
+   lire « 22 h 30 » comme ~20 h 30, etc. Desormais chaque entree se date par
+   l'horloge (`date`). Le coordinateur a bascule la reprise des mesures en
+   relais SANS horloge : chaque ligne ouvre quand la precedente ecrit
+   « creneau rendu » — c'est la bonne reponse.
+2. **FUITE RESEAU DES BANCS (trouvaille du lot A, sim5/korrektur-r26 7137373ab)** :
+   le banc r26, non modifie, emet 16 requetes HTTP REELLES vers l'hote de
+   PRODUCTION a chaque passe (rpc/sicherung_ablegen x10, rpc/divergenz_setzen
+   x4, app_config x2) — backup.js parle aux tables par un vrai client
+   Supabase que le faux magasin du banc n'intercepte pas. Dans le conteneur
+   cloud le pare-feu coupe (echec en 6-37 ms, vert stable) ; sur le poste de
+   la coordination la sortie est OUVERTE : une requete qui pend = 20 s pile.
+   **C'etait la vraie cause de l'instabilite de r26, et mes suites completes
+   d'aujourd'hui ont adresse la production.** Les deux RPC sont gardees par
+   authorize('config.write') (exception 42501 sans ce droit, et un banc n'a
+   ni session ni droit) : verification par les tables en cours. DECISION :
+   plus aucune suite complete sur ce poste tant que le garde global vitest
+   (toute sortie hors localhost echoue, sentinelle rouge) n'est pas code par
+   le lot A, prouve dans le conteneur, pousse et pose ici. r26 lui-meme est
+   corrige (netzAus(), 6/6 en 5 s), train 2.
+
+## 22.10, 20 h 45 (reel) — la fuite des bancs n'a RIEN ecrit ; un VRAI defaut de production trouve en chemin ; delegation renouvelee
+
+1. **Verdict de la fuite reseau** (lecture seule des tables de production) :
+   `sicherungen` = 0 ligne aujourd'hui — les 10 appels par passe de
+   sicherung_ablegen ont ete REFUSES par authorize('config.write'), comme la
+   garde le promet ; aucune photo de banc en production. `divergenz_marken` =
+   5 lignes aujourd'hui, toutes de VRAIS utilisateurs (Wilfrid, t.yaffo), geste
+   « kaskade » — pas les bancs. Les bancs n'ont donc rien ecrit ; la regle
+   « plus de suite ici sans garde global » tient quand meme (une requete qui
+   pend fausse la suite, et un jour une garde manquera).
+2. **ABW-PROD-BAUSTELLE-LOESCHEN-FK-01 (nouveau, PRODUCTION, mesure par les
+   utilisateurs)** : a 14:42-14:47 UTC (16 h 42-16 h 47 Berlin, en plein
+   incident), cinq suppressions de Baustelle (Wilfrid x4, t.yaffo x1) ont
+   echoue : « La cascade n a pas atteint les tables : insert or update on
+   table "baustellen_loeschungen" violates foreign key constraint
+   "baustellen_loeschungen_baustelle_id_fkey" » — le journal de suppression
+   est ecrit avec un baustelle_id que la contrainte ne connait plus (ou pas
+   encore). Preuve : les cinq marques, motif identique. Route : O7
+   (supabase/, la cascade et son journal) avec O3 (planning) — rouge d'abord
+   en PGlite (supprimer une Baustelle avec Schichten et journal → la cascade
+   atteint les tables sans violer la FK), train 2 ou 3 selon la taille. Les
+   cinq marques RESTENT (ce sont de vrais constats, et aucun ecran ne les
+   montre — memoire de la maison) : la correction les levera par
+   aufgehoben_am a la premiere suppression reussie, pas a la main.
+3. **Wilfrid, 20 h 40 : « oui j'approuve » (S1-bureau) ; « corrige et
+   coordonne tous les agents, tous doivent avoir le naechste Schritt, et
+   exige que le coordinateur fasse bien son travail » ; « decide a ma place
+   selon ton Vorschlag ».** La delegation est renouvelee une quatrieme fois :
+   la coordination principale tranche tout hors des trois reserves, sans
+   question. EXIGENCE AU COORDINATEUR, mesurable : (a) la table REPARTITION
+   porte pour CHACUNE des 20 sessions son prochain pas (une phrase, un
+   fichier attendu, un delai) — mise a jour a chaque passe, jamais une
+   session sans pas suivant ; une session sans travail se ferme (TERMINE),
+   elle ne tourne pas a vide ; (b) la table ECRANS MANQUANTS livree, meme
+   partielle, dans l'heure ; (c) le compte Gate Sweep dans chaque manifeste ;
+   (d) le relais de mesure avance sans horloge, un « creneau rendu » au
+   journal par ligne ; (e) tout ordre de Wilfrid (§0 bis) a un preneur nomme
+   dans la table, avec son ecart ou blanc.
