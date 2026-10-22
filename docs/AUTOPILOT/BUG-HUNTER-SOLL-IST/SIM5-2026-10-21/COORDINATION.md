@@ -299,3 +299,15 @@ S1-ma, LN, Fuhrpark, Lohn) et cinq Opus 5 de correction (O1, O8, O2, O4,
 O5). La vague 2 (Unterkunft, Fahrgemeinschaft, Kraftstoff, QM, Material sur
 A/B/C) part dès que `kapitel-06` est poussé. La garde RAM les espace : la
 machine, pas l'envie, fixe le vrai parallélisme.
+
+**22.10, 05 h 40 — la mémoire, et une leçon prêtée par la fenêtre voisine.**
+Onze agents vérifiés dans leurs transcripts (six `claude-sonnet-5`, cinq
+`claude-opus-5`). Mémoire libre tombée à 170 Mo : la fenêtre « CPU prod » a
+arrêté sa suite complète à la demande de la coordination, en vérifiant
+l'arbre des processus avant de tirer (elle n'a tué que les siens) — 368 Mo
+libres ensuite ; son créneau de suite lui sera annoncé au retour des
+correcteurs. Elle a aussi **retiré sa propre recommandation** d'une table
+`app_blob`, défaite par la mesure : la même lecture par préfixe coûte 80,71 ms
+avec la colonne `value` (Seq Scan) et 1,25 ms sans (Index Only Scan sur la clé
+primaire) — le coût est le détoastage, pas le chemin. **Aucun correcteur ne
+propose d'index sur `app_state`** : la mesure l'a déjà jugé inutile.
