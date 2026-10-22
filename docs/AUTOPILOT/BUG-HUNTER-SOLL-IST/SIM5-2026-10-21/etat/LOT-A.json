@@ -55,7 +55,7 @@
   "37aaf2a58 — la borne de la file",
   "5a23574d8 — la reponse tardive ne prend plus la place de la saisie suivante"
  ],
- "prochaine_action_exacte": "Rien de ma part : la ligne S010 est rendue, le verdict du temoin est ecrit avec sa preuve, et le geste tranche par §0 bis est fait avec sa preuve de sentinelle. A la coordination de fusionner `sim5/korrektur-s010` dans le train 2. Reste au train 3 / O2 le point `versionen`+miroir apres une reponse tardive, porte au ROUTAGE.",
+ "prochaine_action_exacte": "A la coordination : fusionner `sim5/korrektur-r26` dans le train 2 (il porte deja le merge de train-2, donc sans conflit). Deux points lui reviennent : (a) `praefixliste` est rouge sur train-2 lui-meme, cle `verlauf:offen` de lib/verlauf.js — territoire d'O2 ; (b) les deux bancs qui sortaient (szenario-94, nachspiel-sain-speicher-und-spur) sont desormais tenus par la serrure, mais leur bouchon propre resterait plus explicite — dire si je le pose.",
  "suite_temoin_S10_tranchee": {
   "demande": "la coordination (apres reception de 600f89333) : trouver QUEL commit a fait basculer le temoin, lire ce qu'il simule, ecrire le verdict avec la preuve — et NE PAS ecrire le banc.",
   "verdict": "TEMOIN PERIME. Le banc appelle la VRAIE storage.js : c'est un correctif qui a rendu le defaut impossible, pas un artefact de banc.",
@@ -106,5 +106,50 @@
   ],
   "prochaine_action_exacte": "A la coordination : fusionner `sim5/korrektur-r26` dans le train 2 (en UNION avec `etat/LOT-A.json` de `sim5/korrektur-s010`), et dire si je pose le meme bouchon sur les deux bancs qui fuient encore — ou si une autre ligne s'en charge."
  },
- "⚠_ce_fichier_est_une_UNION": "Deux lignes du MEME lot A y cohabitent : la ligne S010 + le temoin S10 (au niveau du haut, telle qu'elle etait sur train-2, rien n'a bouge) et la ligne R26 (sous `ligne_R26_garde_reseau`). Fusionnee par UNION le 22.10 au merge de train-2 dans sim5/korrektur-r26 : aucun cote n'a ete choisi contre l'autre."
+ "⚠_ce_fichier_est_une_UNION": "Deux lignes du MEME lot A y cohabitent : la ligne S010 + le temoin S10 (au niveau du haut, telle qu'elle etait sur train-2, rien n'a bouge) et la ligne R26 (sous `ligne_R26_garde_reseau`). Fusionnee par UNION le 22.10 au merge de train-2 dans sim5/korrektur-r26 : aucun cote n'a ete choisi contre l'autre.",
+ "ligne_SERRURE_RESEAU": {
+  "ligne": "LOT A (cloud, Opus 5) — LA SERRURE DU RESEAU, generalisation de la trouvaille R26 a toute la suite",
+  "branche": "sim5/korrektur-r26 (train-2 fusionne dedans : 1d45561c6)",
+  "base": "origin/sim5/train-2 = 53eac866b",
+  "verdict": "RENDU — la serrure est posee, sa sentinelle la verifie, et la suite entiere n'a GAGNE AUCUN rouge.",
+  "1_la_mesure_de_l_etendue": {
+   "comment": "Sonde hors depot sur CINQ chemins (fetch, XMLHttpRequest, WebSocket, http/https.request|get, et `net.Socket.prototype.connect` — le rattrape-tout, sous undici lui-meme). Configuration de mesure IMMUNISEE : elle nomme les deux setups d'origine et EXCLUT volontairement la serrure, pour voir la maison telle qu'elle etait. Perimetre : src/__tests__ + src/lib/__tests__ + src/data/__tests__ + src/modules, --maxWorkers=1, en quatre morceaux.",
+   "resultat": "74 sorties reelles depuis 7 fichiers de bancs.",
+   "vers_l_hote_de_PRODUKTION_uvtruhrykxkvjutbzkup_supabase_co": {
+    "src/lib/__tests__/agenten-szenario-94-wiederherstellung-glocke-und-abbruch.test.js": "40 — 20 connexions TCP, 11 rpc/sicherung_ablegen, 8 rpc/divergenz_setzen, 1 app_config",
+    "src/__tests__/agenten-nachspiel-sain-speicher-und-spur.test.js": "10 — 5 connexions TCP, 4 app_config, 1 rpc/divergenz_setzen",
+    "src/__tests__/netzsperre.test.js": "2 — MA PROPRE sentinelle, jouee sans son garde : son cas ③ tente une sortie a dessein. C'est son role, pas une fuite."
+   },
+   "vers_un_serveur_LOCAL_et_donc_legitimes": {
+    "src/__tests__/v10.porte-phantome-rejeu-n436-n437.test.js": "13 vers 127.0.0.1:4599x",
+    "src/__tests__/lauf4/ecran-kopie.test.js": "4 via http.get vers 127.0.0.1",
+    "src/__tests__/v10.supervision-instrument-ronde2.test.js": "4 vers localhost:4190",
+    "src/__tests__/agenten-fix-instrument-schirm-2026-09-03-soir.test.js": "1 vers localhost:4190",
+    "ce_que_cela_prouve": "L'EXEMPTION DE LOCALHOST N'EST PAS UNE PRECAUTION DE STYLE : quatre bancs parlent a un serveur local. Une serrure qui les aurait barres les cassait. La mesure a valide la decision, au lieu de la supposer."
+   }
+  },
+  "2_la_serrure": {
+   "ou": "`src/__tests__/setup-netzsperre.mjs`, nomme dans `setupFiles` de `vite.config.js`. AUCUN code de production touche.",
+   "ce_qu_elle_rend": "L'echec IMMEDIAT d'un pare-feu — `TypeError: fetch failed` — c'est-a-dire MOT POUR MOT ce que rendait la machine ou ces bancs passaient pour sains. Aucune semantique ne change pour les bancs : ils rencontrent l'echec qu'ils rencontraient deja, mais sans attendre un reseau, donc sans pouvoir mourir a 20 s.",
+   "deux_chemins": "`fetch` (le chemin du client Supabase) et `net.Socket.prototype.connect` (le rattrape-tout, sous http.request, https.request, XMLHttpRequest, WebSocket et undici). Une porte que la serrure ne regarderait pas serait une serrure pour rien.",
+   "ce_qu_elle_ne_tient_pas": "localhost, 127.0.0.1, ::1, 0.0.0.0 et les sockets de fichier ; et les bancs qui VEULENT simuler le reseau — la serrure vient du setup, donc AVANT le fichier de banc ; un bouchon de banc vient APRES et c'est le sien qui sert. Rien a declarer, rien a desactiver."
+  },
+  "3_rouge_d_abord_puis_vert": "Sentinelle `src/__tests__/netzsperre.test.js` jouee AVANT que la serrure existe : 5 rouges, et son cas ③ met 64 ms — ce ne sont pas 64 ms de calcul, c'est une VRAIE requete sortie vers l'hote de production. Serrure posee : 5 verts, et ③ tombe a 3 ms.",
+  "4_la_suite_entiere_rejouee": {
+   "comment": "Quatre morceaux, --maxWorkers=1, dans ce conteneur (pas d'un seul tenant : la suite complete est reservee a la coordination principale). 2614 fichiers, 34 002 tests.",
+   "avec_la_serrure": "2 fichiers rouges, 3 tests rouges — `lauf4/liens.test.js` ⑧ et ⑨, et `src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js`.",
+   "la_base_sans_la_serrure": "3 fichiers rouges, 8 tests rouges — les memes, PLUS les 5 de ma sentinelle jouee sans son garde (c'est son role).",
+   "verdict": "LA SERRURE N'A INTRODUIT AUCUN ROUGE. La comptabilite ferme exactement : 7 rouges de src/__tests__ a la base = 5 (sentinelle sans garde) + 2 (liens ⑧⑨).",
+   "les_deux_fuyards_restent_VERTS": "agenten-szenario-94 (40 sorties) et agenten-nachspiel-sain-speicher-und-spur (10) passent avec la serrure : couper le reseau n'a change aucun de leurs verdicts. Et les quatre bancs a serveur local passent aussi."
+  },
+  "rouge_preexistant_que_je_signale_et_qui_n_est_pas_a_moi": "`src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js` est ROUGE SUR train-2 LUI-MEME : mesure sur la base nue 53eac866b, meme assertion, meme valeur — « l'app ecrit ces cles et son propre controle les denonce ; ajoute-les a ERLAUBTE_PREFIXE — surtout pas l'inverse : expected [ 'verlauf:offen  (lib/verlauf.js)' ] to deeply equal [] ». La cle vient de `verlaufVormerken` (lib/verlauf.js, O2). Le banc dit lui-meme le geste attendu. CE N'EST PAS MA LIGNE et je ne l'ai pas touche.",
+  "interdits_tenus": "Aucun rouge masque (les trois sont nommes et chacun mesure sur une base nue). Aucun timeout releve. Aucun cas saute, aucune assertion affaiblie — cinq cas AJOUTES. Aucun code de production touche : un setup de test, sa sentinelle, une ligne de `setupFiles`. Jamais la production : la serrure la rend desormais INATTEIGNABLE depuis les bancs, et mes propres mesures l'ont approchee une seule fois, par le cas ③ de la sentinelle joue sans garde, a dessein et pour le prouver. Aucune dependance ajoutee. Les sondes et configurations de mesure vivent dans le scratchpad, hors depot. Worktrees jetables retirees. Les artefacts d'effet de bord des passes completes (5 fichiers de diagnostic reecrits avec les valeurs de ce conteneur) sont defaits, jamais committes.",
+  "pieces": [
+   "evidence/NETZSPERRE/rouge.txt",
+   "evidence/NETZSPERRE/vert.txt",
+   "evidence/NETZSPERRE/etendue-mesuree.txt",
+   "evidence/NETZSPERRE/suite-avec-serrure.txt",
+   "evidence/NETZSPERRE/suite-base-sans-serrure.txt"
+  ]
+ }
 }
