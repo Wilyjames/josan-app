@@ -1198,3 +1198,40 @@ temps reel de production) — refusee par le garde de permissions de la
 fenetre ([Modify Shared Resources]), a la main de Wilfrid, script pret.
 Le lot 130000 (plan_woche rapide) attend lui aussi cette main, staging
 d'abord.
+
+## 22.10, 16 h 00 — PRODUCTION POSEE ; REPARTITION : chaque agent a du travail
+
+**Les DEUX mondes servent `index-BOLsSWdi.js`** (sha pose `15945679a`, code
+`cb164e08d`), octets identiques (md5 verifie par la coordination principale,
+15 h 50). `bugs947/integration` = `15945679a`. Reste a la main de Wilfrid la
+migration `20261022000500` (sans effet sur les mesures).
+
+**Le lot A est fondu dans `sim5/integration`** (36e33c76f ; bancs cibles
+800/800 verts). Ensuite : `bugs947/integration` (15945679a), puis le lot B
+apres le vert d'O4.
+
+### REPARTITION, 16 h 00 — chacun a recu son travail PAR MESSAGE
+
+| Agent | Travail immediat (sans attendre S028) |
+|---|---|
+| S1-planung | Wilfrid y approuve lui-meme `dokumentregel-standard.mjs`, puis S028 x5 ; KW48 et 100 SI (§0 bis 14 h 45) |
+| S1-bureau | Verlauf `mitArchiv`, ligne LO d'octobre rendue, chapitre 8 bureau, balayage verwaltung/chefin/teamleiter (pas S013/S017/S019/S020) |
+| S1-ma | S038 (Urlaub auto-service M03, 12.11), S056-M05 (SIM5-VC), 12 PRET_A_JOUER Material, 5 X16 de S5, balayage des menus Mitarbeiter x5 |
+| Fuhrpark | ecrire ABW-FUHRPARK-03 ; balayage complet p-rolle-fuhrpark, S057 |
+| LN+Statistik | Statistik au maximum (tous onglets, oracles), chapitre 25 hors affectation ; balayage projektmanager/lnb, LN et gabarit/scan |
+| Lohn | effet Lohn des semis M03/M04 ; balayage p-rolle-lohn ; S008 rejoue |
+| Material | balayage des 7 onglets, conservation du stock, unites, PSA ; semis des articles manquants |
+| QM+Checkliste | balayage p-rolle-qm, Nichtkonformitaten, Audit-Mappe, Baustellen-Checkliste |
+| Kraftstoff | balayage p-rolle-kraftstoff, Tankbelege sur SIM5-VA/VB/VC |
+| Unterkunft | S058 (logements H-A/B/C) rejoue, BLANC-O8-DATUM-01 mesure, balayage |
+| Fahrgemeinschaft | kap13-explore rejoue (A/B/C et vehicules existent), puis balayage |
+| O1 | rouge agenten-bau7 (App.jsx:20673), cablage `istGeschlossen` des portes de l'assistant, X04 restants, 18701 |
+| O4 | X05 etendu aux sections soeurs (en cours) |
+| O6 | **ABW-FUHRPARK-03**, branche neuve depuis `sim5/integration` |
+| ex-lot A | rouge A-4 (registre des liens du LAUF 4), branche `sim5/korrektur-liens` |
+| ex-lot B | BLANC-S1-chap3-001 (navigation `/profil` du harnais, faux succes), branche `sim5/korrektur-harnais` |
+| ex-lot C | COUVERTURE-WORTLAUT : chaque clause du Wortlaut -> instance qui la joue ; la liste des non-semees |
+| essai cloud | X16-RESTE : clefs encore absentes d'une des six langues |
+| coordinateur cloud | fusions (bugs947, lot B, puis chaque correctif rendu) ; X04 assistant deja corrige sur `sim5-koordinateur` |
+
+**Rappel a toutes les lignes de mesure : `build_servi` = `index-BOLsSWdi.js`.**
