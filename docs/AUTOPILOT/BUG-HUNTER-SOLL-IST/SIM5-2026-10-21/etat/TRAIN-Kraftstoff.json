@@ -6,7 +6,7 @@
   "comptes_a_moi": [
     "p-rolle-kraftstoff"
   ],
-  "maj_le": "2026-10-22T22:40:00+02:00 (heure de recit de la campagne ; vu depuis COORDINATION.md commit df123537d)",
+  "maj_le": "2026-10-22T23:50:00+02:00 (heure de recit de la campagne ; vu depuis COORDINATION.md commit 998330ea5 / CONSIGNES-SIM5.md commit b1355e642)",
   "statut_global": "BLOQUE SUR LA CONNEXION elle-meme cette passe (12 echecs sur 14 tentatives, deux chemins de garde distincts) -- S073 (prerequis du chapitre 15) TOUJOURS PAS JOUE par S1-ma a cette heure non plus, verifie par lecture de la branche sim5/kap-ma. Rien a corriger cote Kraftstoff : ni un ecart d'application, ni un geste a jouer qui n'attende pas deja quelque chose.",
   "pose_du_debut_de_passe": [
     "git fetch origin && git checkout sim5/kap-15-kraftstoff",
@@ -124,6 +124,16 @@
     "6. A 2 minutes de la fin du creneau (peu importe ou j'en suis) : arreter la mesure, fermer la connexion proprement (pas de deconnexion brutale qui laisserait une session ouverte pour le prochain creneau).",
     "7. Remplacer ist/kapitel-15.json si le chapitre 15 a avance (S073 toujours verifie en premier via DEMANDES-MA.jsonl -- si toujours BLOCKED_ENV, le noter une derniere fois sans rejouer S074-S077).",
     "8. git add + commit + push le ist et l'etat MIS A JOUR (un seul commit, pas un par ecran, pour rester dans le temps du creneau).",
-    "9. Ecrire dans COORDINATION.md (append) : 'Kraftstoff : creneau rendu a HH h MM' + un resume d'une ligne (ecarts trouves / rien a signaler / BLOQUE_BUILD), puis push ce fichier aussi."
-  ]
+    "9. Ecrire dans COORDINATION.md (append) : 'Kraftstoff : creneau rendu a HH h MM' + un resume d'une ligne (ecarts trouves / rien a signaler / BLOQUE_BUILD), puis push ce fichier aussi.",
+    "3bis. Juste apres Verbrauch/523 (ou avant, selon le temps restant) : prouver a l'ecran, dans cet ordre, les trois regles de Wilfrid (23h45) -- (a) ZWEITBELEG : poser un 2e Tankbeleg sur une demande existante, verifier liste+detail+apres reload ; (b) FREIGABE : relever le montant freigegeben AVANT, l'actualiser, relever l'etat APRES dans le MEME geste ; (c) TREFFPUNKT : ouvrir une Tankanfrage, choisir un chantier, verifier si le Treffpunkt est propose/repris d'un geste. Pour chacune : capture + heure a la seconde + verdict PASS/FAILED/BLANC-a-construire. Ne RIEN corriger (O6 le fera apres)."
+  ],
+  "trois_regles_wilfrid_23h45_a_prouver_creneau_9": {
+    "verifie_sur": "CONSIGNES-SIM5.md ligne ~272 (commit b1355e642, mots de Wilfrid cites directement) ET COORDINATION.md (commit 998330ea5, tableau 23h50) -- pas seulement le message relaye du coordinateur.",
+    "regle_1_ABW-KRAFTSTOFF-ZWEITBELEG-01": "Ajouter un DEUXIEME Tankbeleg a une meme demande (Anfrage). Les DEUX Belege doivent rester visibles PARTOUT : liste, detail, apres rechargement complet de la page. Aucun masque, remplacement ni agregation silencieuse.",
+    "regle_2_ABW-KRAFTSTOFF-FREIGABE-01": "Actualiser le montant freigegeben (relever l'etat AVANT puis APRES). La Freigabe doit se poser AUTOMATIQUEMENT dans le MEME geste -- montant et etat ne doivent jamais diverger, pas de seconde validation separee.",
+    "regle_3_ABW-KRAFTSTOFF-TREFFPUNKT-01": "Dans une Tankanfrage, choisir un chantier. L'ecran doit PROPOSER le Treffpunkt lie a ce chantier (Wochenplan / fiche Baustelle) comme adresse, repris d'un geste (bouton/action 'Treffpunkt uebernehmen'), modifiable -- jamais impose en silence.",
+    "format_de_preuve_exige": "Pour CHACUNE des trois : verdict PASS ou FAILED, avec capture(s) d'ecran (filtrees aux 5 identites de jeu uniquement) et heure A LA SECONDE. Une fonction ABSENTE de l'ecran = BLANC 'a construire' (ordre du 14h15), ni un PASS ni un FAILED -- ne pas la classer comme ecart si elle n'existe simplement pas encore.",
+    "ne_rien_corriger": "Je ne corrige RIEN sur ces trois points : O6 (module kraftstoff) code APRES ma preuve, rouge d'abord. Mon seul role est la preuve a l'ecran.",
+    "effet_de_bord_paie": "Si l'actualisation du montant (regle 2) touche le Tankgeld (clause 269), noter le montant exact AVANT/APRES -- la ligne Lohn le relira a son tour suivant (creneau 4 deja rendu a 23h10, ou creneau 13 a 00h40)."
+  }
 }
