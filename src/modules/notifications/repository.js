@@ -337,7 +337,7 @@ export const KV_NOTIF_V2_KEY = "state:notifv2";
 async function spure(e) {
   try {
     const { logEreignis, ohneWarten } = await import("../../lib/verlauf.js");
-    await ohneWarten(logEreignis({ domaene: "notifications", ...e }));
+    const lauf = logEreignis({ domaene: "notifications", ...e }); await ohneWarten(lauf);
   } catch (err) { console.warn("[notifications] Verlauf", err); }
 }
 

@@ -121,7 +121,7 @@ export function freigabeAlsText(freigabe) {
 
 /** Trace : un journal muet ne fait jamais échouer l'acte, mais il se plaint. */
 async function spure(e) {
-  try { await ohneWarten(logEreignis({ domaene: "projekte", ...e })); }
+  try { const lauf = logEreignis({ domaene: "projekte", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[qm-freigabe] Verlauf", err); }
 }
 

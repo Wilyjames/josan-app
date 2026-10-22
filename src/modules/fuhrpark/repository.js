@@ -64,7 +64,7 @@ const fpMelden = (n) => notificationsRepository.sende(n)
 async function spure(e) {
   try {
     const { logEreignis, ohneWarten } = await import("../../lib/verlauf.js");
-    await ohneWarten(logEreignis({ domaene: "fuhrpark", ...e }));
+    const lauf = logEreignis({ domaene: "fuhrpark", ...e }); await ohneWarten(lauf);
   } catch (err) { console.warn("[fuhrpark] Verlauf", err); }
 }
 

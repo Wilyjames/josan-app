@@ -38,7 +38,7 @@ const melde = (n) => notificationsRepository.sende(n)
 async function spure(e) {
   try {
     const { logEreignis, ohneWarten } = await import("../../lib/verlauf.js");
-    await ohneWarten(logEreignis({ domaene: "ln", ...e }));
+    const lauf = logEreignis({ domaene: "ln", ...e }); await ohneWarten(lauf);
   } catch (err) { console.warn("[ln-anfrage] Verlauf", err); }
 }
 
