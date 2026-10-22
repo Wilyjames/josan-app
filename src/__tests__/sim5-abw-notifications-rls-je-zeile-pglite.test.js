@@ -162,15 +162,15 @@ beforeAll(async () => {
 afterAll(async () => { if (db) await db.close(); });
 
 describe("ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · la policy installée", () => {
-  it("① la policy de la cloche appelle sa fonction NUE, là où ses voisines enveloppent", async () => {
-    // Lu sur la policy INSTALLÉE (pg_policies), pas sur le texte d'un fichier :
-    // c'est ce que la base applique qui compte.
+  it("① la cloche n'appelle PLUS sa fonction nue : cpu_2110 (train 2) l'a enveloppée, et cela tient", async () => {
+    // Lu sur la policy INSTALLÉE (pg_policies). TRAIN 3 (coordinateur, 23.10) : 20261021235000_cpu_2110_notifications_eine_policy.sql
+    // (train 2) a fondu notifications_select_an DANS notifications_select, l'appel passant par « in (select unnest(f())) » — le correctif de ce banc.
     const an = await un(
       "select qual from pg_policies where tablename = 'notifications' and policyname = 'notifications_select_an'");
-    expect(an, "la policy notifications_select_an doit exister").toBeTruthy();
-    expect(an.qual).toContain("eigene_meldungs_kanaele()");
-    // NUE : l'appel n'est pas dans un sous-select.
-    expect(an.qual, "l'appel est nu").not.toMatch(/\(\s*SELECT[\s\S]*eigene_meldungs_kanaele/i);
+    expect(an, "notifications_select_an n'existe plus : fondue par cpu_2110").toBeFalsy();
+    const enveloppe = await un("select qual from pg_policies where tablename = 'notifications' and policyname = 'notifications_select'");
+    // ENVELOPPÉE : l'appel vit dans le sous-select unnest (④⑤ : coût constant ; ⑥⑦ : aucun droit changé).
+    expect(enveloppe.qual, "l'appel est enveloppé").toMatch(/IN\s*\(\s*SELECT\s+unnest\(\s*(public\.)?eigene_meldungs_kanaele\(\)\s*\)/i);
 
     // sa voisine sur la MÊME table enveloppe, elle.
     const nom = await un(
@@ -178,7 +178,7 @@ describe("ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · la policy installée", () => {
     expect(nom.qual, "notifications_select enveloppe son auth.uid()").toMatch(/\(\s*SELECT\s+auth\.uid\(\)/i);
   });
 
-  it("② l'inventaire : NEUF policies l'appellent, 17 fois par ligne", async () => {
+  it("② l'inventaire : NEUF policies la citent, 17 fois (la cloche enveloppée depuis cpu_2110, les huit autres nues)", async () => {
     // ⚠ MA PREMIÈRE VERSION DE CETTE CLAUSE SE TROMPAIT, et l'erreur valait
     // d'être gardée : je comptais comme « enveloppée » toute policy dont le
     // texte contient « ( SELECT … eigene_meldungs_kanaele ». Or dans cinq cas
@@ -206,7 +206,7 @@ describe("ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · la policy installée", () => {
       "interne_post_empfaenger.interne_post_empfaenger_select",
       "nachricht_lesungen.nachricht_lesungen_eigene",
       "notification_quittungen.notification_quittungen_eigene",
-      "notifications.notifications_select_an",
+      "notifications.notifications_select", // était notifications_select_an : fondue par cpu_2110 (train 2)
       "profilbilder.profilbilder_schreiben",
     ]);
     // ⚠ CE QUE CETTE LIGNE MESURE, EXACTEMENT, ET CE QU'ELLE NE MESURE PAS.
