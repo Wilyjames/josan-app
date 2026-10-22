@@ -357,4 +357,151 @@ Détail complet, repro exacte, preuves : `ist/kapitel-06.json` (section
 `constat_octobre_clos`), `evidence/S027-COMMUN/`, `BLANCS.jsonl`
 (`BLANC-S1bis-002-REPRIS`, `BLANC-S027-nettoyage-01`).
 
-**Vague 2** : peut partir sur KW48 pour tout ce qui lit A/B/C.
+**22.10, 05 h 40 — la mémoire, et une leçon prêtée par la fenêtre voisine.**
+Onze agents vérifiés dans leurs transcripts (six `claude-sonnet-5`, cinq
+`claude-opus-5`). Mémoire libre tombée à 170 Mo : la fenêtre « CPU prod » a
+arrêté sa suite complète à la demande de la coordination, en vérifiant
+l'arbre des processus avant de tirer (elle n'a tué que les siens) — 368 Mo
+libres ensuite ; son créneau de suite lui sera annoncé au retour des
+correcteurs. Elle a aussi **retiré sa propre recommandation** d'une table
+`app_blob`, défaite par la mesure : la même lecture par préfixe coûte 80,71 ms
+avec la colonne `value` (Seq Scan) et 1,25 ms sans (Index Only Scan sur la clé
+primaire) — le coût est le détoastage, pas le chemin. **Aucun correcteur ne
+propose d'index sur `app_state`** : la mesure l'a déjà jugé inutile.
+
+**22.10, 05 h 45 — Wilfrid donne le feu vert au déploiement CPU de
+production.** Son mot : « Oui : les fenêtres CPU déploient leur correctif en
+production (client qui écoute app_state_signal + 2dd8978f8 + e12cd3768), en
+prévenant la coordination SIM5 avant et après, puis la 3e migration (sortie
+d'app_state de la publication) seulement une fois le nouveau client en
+ligne. » Transmis aux deux fenêtres avec la répartition de la coordination :
+« CPU prod » pose seule (elle enchaîne la 3e migration) ; contenu exact
+b3f6f5af6 + 2dd8978f8 + e12cd3768 (+ la note 7879a7eff), poussé d'abord,
+depuis un worktree détaché propre ; le travail non commité de « Problème
+CPU » ne part pas ; suite complète verte et build propre avant un seul
+deploy:beide ; la production passe avant la simulation pour la mémoire.
+**Conséquence pour la campagne** : le staging va basculer. Chaque chapitre
+porte son `build_servi`, et un chapitre qui enjambe la bascule se rejoue —
+c'est prévu, personne ne l'attend.
+
+**22.10, 05 h 55 — le déploiement CPU est ARRÊTÉ avant la pose, et c'est la
+bonne nouvelle.** « CPU prod » a lu le schéma de PRODUCTION avant de poser :
+la table `app_state_signal` n'y existe pas, `notifications` y porte encore deux
+policies, `app_state` y est encore publiée — les deux premières migrations
+n'ont été posées qu'au staging. Le plan transmis (le mien) supposait la base
+prête : déployer le client qui s'abonne à `app_state_signal` sur une base où
+la table manque aurait tué le temps réel de la production SANS ERREUR
+VISIBLE. L'ordre corrigé, en sept étapes, est remonté à Wilfrid : pousser ;
+`20261021234500` en production (crée le signal, laisse `app_state` publiée :
+le client en ligne ne voit rien) ; `20261021235000` en production
+(notifications) ; worktree propre, suite verte, build ; `deploy:beide` ;
+octets vérifiés sur les deux mondes ; puis seulement `20261022000500`. Rien
+ne bouge avant son mot. **Leçon : un ordre de déploiement relayé se relit
+contre l'état de la base cible, pas contre l'état du monde où le correctif a
+été essayé.**
+
+**22.10, 06 h 05 — Wilfrid a approuvé l'ordre corrigé directement chez « CPU
+prod », et m'a dit « teste toi-même ».** Ses mots chez elle : « Oui : pose
+20261021234500 puis 20261021235000 en production, puis enchaîne le worktree,
+la suite, le build, deploy:beide, la preuve des octets servis, et enfin
+20261022000500 aux deux mondes. » Sha : 7879a7eff. **La relecture de la
+coordination** (le test demandé) : le client change une seule ligne
+(`app_state` → `app_state_signal` dans le canal), 000500 refuse de partir si le
+signal n'est pas publié, 235000 vérifie qu'il ne reste qu'une policy. **Un
+point pouvait murer la production** : le déclencheur lit `new.version` — si
+`app_state` de production n'avait pas cette colonne, chaque écriture
+d'`app_state` serait annulée. Demandé avant la pose : deux lectures de schéma
+(colonnes `key`/`version`, fonction `app_state_lesbar(text)`) ; après la pose,
+la preuve sans écriture de test : des lignes récentes dans `app_state_signal`
+une minute plus tard, sinon retrait immédiat du déclencheur.
+
+**22.10, 06 h 10 — les deux migrations sont en production, prouvées ; et ma
+preuve proposée était fausse.** « CPU prod » a posé 20261021234500 et
+20261021235000 EN PRODUCTION. Mes deux lectures, faites : `app_state` de
+production porte `version bigint` (le déclencheur ne peut pas lever dessus),
+`app_state_lesbar(text)` existe. 235000 : 97 comptes, 2 303 lignes visibles,
+zéro écart avant/après. **Ma preuve « sans écriture » (attendre des lignes dans
+`app_state_signal`) ne valait rien cette nuit** : la production n'avait rien
+écrit depuis 22:13 UTC, une table vide à 04:00 était une ABSENCE, pas un zéro
+— la leçon que la maison a déjà écrite (une source absente et un zéro disent
+deux choses). La fenêtre l'a vu et a prouvé par une écriture réelle par l'API
+sur une clé de sonde que rien ne lit (`app:cpu2110_schreibprobe`), créée et
+effacée en une demi-seconde : upsert 201, update 200, signal porté, delete
+204, puis 0 ligne de sonde relue partout. Suite complète en cours
+(`--maxWorkers=1`, worktree détaché `Temp/josan-cpu2110`, sha 7879a7eff).
+
+**22.10, 06 h 25 — essai de fusion à blanc des six branches de correction**
+(`git merge-tree`, aucun arbre touché), sur la tête servie f7c4044bd :
+O2 → O3 → O6 → O4 → O7 → O1. **Un seul conflit de code : `src/i18n.js`**,
+attendu (O4 et O1 ajoutent leurs clefs au même endroit) ; il se résout à
+l'intégration par l'union des blocs ajoutés, aucune clef d'autrui n'ayant été
+retouchée. Le reste : des conflits de journaux (`BLANCS.jsonl`,
+`ROUTAGE.jsonl`, `etat/*`), résolus par union ligne à ligne. Les lignes encore
+au travail (O1, O2, O4, O5, O6, O8) repasseront dans le même essai avant
+l'intégration réelle. Et une précaution pour le jour de l'intégration : la
+fenêtre « CPU prod » déploie 7879a7eff (`src/supabase.js` une ligne,
+`lohnsaetze.js`, `recht-gedaechtnis.js`, `stammdatenTabellen.js`) — la base
+d'intégration sera SA tête déployée, pas f7c4044bd.
+
+
+## 22.10, 07 h — les cinq correcteurs du matin ont rendu
+
+- **O1** : X14-01 CORRIGÉ (spiegelVergessen appelé après signOut, AuthGate
+  2 lignes pour 2) ; « Allgemein »/« Problem » CORRIGÉ aux huit endroits,
+  phrases à thème traduites ENTIÈRES ; titres bilanz/mois CORRIGÉS (la cause
+  était des entrées absentes, pas du code) ; volet DST d'App.jsx CORRIGÉ (le
+  piège écrit au banc : l'écart naît quand UN SEUL du plan et du réel enjambe
+  la nuit) ; fil de navigation : 3 écrans CORRIGÉS, 14 « pas un écart » (le
+  relevé comptait des ancres, le Soll parle d'actions). App.jsx toujours
+  remplacé ligne pour ligne.
+- **O8** : `.datum-feld.inp` CORRIGÉ d'un caractère (la règle citée par le
+  routage NE GAGNAIT PAS la cascade : le résolveur a trouvé la vraie) ; cinq
+  « pas un écart » prouvés au résolveur — matrice du trimestre, bilanz,
+  Wochenplan, datencenter polonais vivent dans des DÉFILEURS assumés ; le
+  `.jw-wert` sous la décision n°8. Un banc qu'O8 avait écrit puis RETIRÉ
+  parce qu'il était rouge pour une mauvaise raison : c'est le bon geste.
+- **O5** : son seul lot vit dans App.jsx et la feuille ; tranché par O8.
+- **O2** : cloisonnement par compte de `josan:anzeige` posé de bout en bout
+  (`geraete-konto.js`, seule autorité), migration de l'existant selon la
+  coordination, le piège de `main.jsx:126` évité ; `josan:navigation` écrit
+  et vert, son branchement est à O1 (deux routages). Citations LAUF 4 tenues.
+- **O4** : S010 NON reproduit au moteur, porte prouvée saine ; deux candidats
+  restent dans `src/lib` (la garde `torwache` ou la file de `storage`) ; le
+  relevé « aucun toast » est à refaire sur la bonne ancre ; règle d'écran
+  tranchée ci-dessus.
+
+**Lancés maintenant** : O1 (les deux routages d'O2), O4 (la règle d'écran
+S010). **En attente d'une mesure** : la cause de S010 (O2), après le relevé de
+S1-bureau sur la bonne ancre.
+
+**22.10, 07 h 10 — carte de fusion reçue de « Problème CPU Supabase »** (son
+lot local, non commité, pour une pose ultérieure) : AUCUNE ligne de
+`VerwaltungBereich.jsx` (O4 a le champ libre) ; `kollisionsText.js` l.126 et
+l.187 (un refus de droit est de nouveau annoncé par la Verwaltung) ; le banc
+`verwaltung/__tests__/agenten-konf2-S41-das-wort-der-verwaltung.test.js`
+(+5/-2) — **point de croisement possible avec O4** ; `storage.js` (ajout en
+fin de fichier + remplacements ligne pour ligne — O2 y a ajouté
+`spiegelVergessen` en fin de fichier lui aussi : fusion à surveiller) ;
+`OfflineLeiste.jsx` 11/11 ; `App.jsx` l.3931 seule ; `i18n.auto.js` 10 lignes
+en place ; neuf bancs recalés et `LIENS-PLAN.json` régénéré. À l'intégration
+de ce lot, la coordination relira les neuf bancs recalés contre la règle « on
+ne masque jamais un rouge ».
+
+**22.10, 07 h 05 — une faute de la coordination, réparée en dix minutes.**
+La vague 2 était partie avec « KW48 » dans son brief, avant que la fixture ne
+tranche pour la KW45. J'ai voulu corriger les cinq trains en vol par message :
+un agent de Workflow n'a pas de boîte aux lettres, et chaque message a
+**démarré un double** du train sur le même compte. Les doubles arrêtés aussitôt,
+les originaux tombés avec eux (transcripts muets depuis 07:00:39), le Workflow
+arrêté et relancé avec le brief corrigé. Aucune trace d'écran à reprendre :
+les trains n'avaient que trois minutes, en lecture. **Règle** : on ne parle
+jamais à un agent de Workflow en cours ; on arrête, on corrige, on relance —
+et un fait qui peut changer s'écrit dans la loi que l'agent relit, pas dans son
+brief.
+
+**07 h 10 — dix lignes de mesure en cours** : vague 2 (Unterkunft,
+Fahrgemeinschaft, Material, Kraftstoff, QM) sur la KW45 ; S1-planung (A/B/C
+reportés sur la KW45, catalogue, équipes) ; S1-bureau (X04 sur l'octobre clos,
+puis le diagnostic S010 sur la bonne ancre) ; S1-ma (la file des salariés,
+S073 d'abord) ; trains LN et Fuhrpark. Correcteurs : O1 (cloisonnement dans la
+coque), O4 (règle d'écran S010), O5 (l'ancre de MachbarkeitPanel).
