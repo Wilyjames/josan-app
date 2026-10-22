@@ -25,7 +25,7 @@
       "scripts/sim5/_diag-garde-netz2.mjs",
       "scripts/sim5/_kraftstoff-login-et-sauver.mjs"
     ],
-    "prochaine_action": "reessayer la connexion (kap15-balayage-ecrans.mjs ou _kraftstoff-login-et-sauver.mjs) a un autre moment de la passe -- c'est intermittent (2/14 reussi), pas bloque en dur. Si une autre ligne isole la requete precise qui declenche kein_netz cote client, la cause se fermera pour toutes les lignes a la fois."
+    "prochaine_action": "reessayer la connexion (kap15-balayage-ecrans.mjs ou _kraftstoff-login-et-sauver.mjs) a un autre moment de la passe -- c'est intermittent (2/17 reussi), pas bloque en dur. CORRELATION TROUVEE apres coup (fetch de sim5/kap-ma a 15h55) : S1-bureau a diagnostique independamment, a 15h50, une SATURATION cote Supabase pendant la 'vague d'acceleration' (14h40-15h10, de nombreuses sessions cloud ouvertes en parallele sur le meme projet Supabase) -- WIRD GELADEN bloque au hasard par requete, reseau externe sain (curl <0,5s), script reutilisable scripts/sim5/_check-saturation-app-state.mjs laisse par S1-bureau sur sim5/kampagne. Mes echecs de connexion (kein_netz / repli NetworkError) sont vraisemblablement LA MEME SATURATION vue depuis la porte de connexion plutot qu'un defaut distinct : reessayer plus tard, apres que la vague soit passee, plutot que de chercher plus loin."
   },
   "balayage_ecrans": {
     "script_ecrit": "scripts/sim5/kap15-balayage-ecrans.mjs — balaye les six onglets du Leitstand Kraftstoff (Anfragen, Belege & Konten, Zuordnung, Ruckzahlungen, Verbrauch, Bericht), note forme (bandeau/squelette/erreur console) et capture restreinte (jamais une table de personnes).",
