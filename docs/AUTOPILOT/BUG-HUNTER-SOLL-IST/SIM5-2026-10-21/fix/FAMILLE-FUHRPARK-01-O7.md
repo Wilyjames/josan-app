@@ -38,10 +38,10 @@ candidat, et aucune n'a été supposée depuis la forme du code.
 
 | | module | l'emballage | l'écran qui enchaîne | verdict |
 |---|---|---|---|---|
-| ① | `koordination` | `aktion`, `hooks.js:60-64` — partagé par ses **25** portes d'écriture | `TeamleiterBereich.jsx:1311` `setForm(null)` après `await ko.zielSpeichern` ; `:998-1000` le toast après `await ko.todoSpeichern` | **ÉCART** |
+| ① | `koordination` | `aktion`, `hooks.js:60-64` — partagé par ses **25** portes d'écriture | `TeamleiterBereich.jsx:1312` `setForm(null)` après `await ko.zielSpeichern` ; `:998-1000` le toast après `await ko.todoSpeichern` | **ÉCART** |
 | ② | `todo` | `aktion`, `hooks.js:24-28` — même file de cache `["koordination"]` | `TodoEcke.jsx:802-804` `setForm(false)` après `await td.todoSpeichern` | **ÉCART** |
 | ③ | `chat` | cinq gestes qui appellent `refresh()` sans l'attendre, `hooks.js:45-72` | `MaChatSchichten.jsx:341-343` `setBearbeite(null); setEntwurf(""); setHinweis(null)` | **PAS UN ÉCART** (mesuré) |
-| ④ | `anschlaege` | `refetch()`, `hooks.js:100` — lance les DEUX relectures sans les attendre | `SchwarzesBrett.jsx:147-149` `setTitel(""); setText(""); …` ; `:244` `setBearb(null)` | **ÉCART** |
+| ④ | `anschlaege` | `refetch()`, `hooks.js:100` — lance les DEUX relectures sans les attendre | `SchwarzesBrett.jsx:147-149` `setTitel(""); setText(""); …` ; `:245` `setBearb(null)` | **ÉCART** |
 | ⑤ | `smart` | `geste`, `hooks.js:20-24` (Wörterbuch) et `:75-80` (Dossiers) | `App.jsx:6031` (le toast de refus) ; `App.jsx:4960-4962` `dossierZu()` après `await smartDossiers.ketteVermerken` | **ÉCART** |
 | ⑥ | `notifications` | les cinq gestes **sans** avance optimiste, `hooks.js:97,107,110,114,118` | `NotificationBell.jsx:204-211` le toast « ↩ Entscheidung ändern — Erledigt » | **ÉCART** |
 
@@ -193,6 +193,19 @@ périmètre ni cette famille.**
 `hooks.js` sont les **appelants** des portes, pas des portes. `src/diagnose/*.json`
 n'a pas été touché ; aucun `KRITERIEN`, aucune exemption du Gate Sweep, aucun
 plafond.
+
+## Aucun vert perdu
+
+| ce qui a été rejoué | résultat | fichier de preuve |
+|---|---|---|
+| voisins `koordination` + `todo` + `smart` | 60 fichiers, **1023 verts** | `fix/voisins-koordination-todo-smart.txt` |
+| voisins `anschlaege` + `notifications` + `chat` | 75 fichiers, **915 verts** | `fix/voisins-anschlaege-notifications-chat.txt` |
+| LAUF 4 (`code-anker-register`, `heritage`, `ecran-ankren-code`) + Gate Sweep (3 bancs) | 6 fichiers, **88 verts** | `fix/lauf4-et-gate-sweep.txt` |
+| lint des cinq fichiers touchés + le banc | **0** | |
+
+Soit **141 fichiers et 2026 verts** rejoués, plus les 8 clauses du banc. Aucun
+`skip`, aucun `todo`, aucun `it.fails`, aucun délai relevé, aucune assertion
+existante affaiblie.
 
 ## Ce qui reste nommé
 
