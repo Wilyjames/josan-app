@@ -1,0 +1,16 @@
+{
+  "quand": "2026-10-22T18:09:57.486Z",
+  "titre": "Musterstadt G - essai fuhrpark",
+  "build_servi": "index-Bm9QYjqY.js",
+  "maison_posee": {
+    "ok": true,
+    "haus": false,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": true,
+    "laedt": false,
+    "pfad": "/plan",
+    "versuche": 61
+  },
+  "erreur": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.wp').first() to be visible\u001b[22m\n"
+}
