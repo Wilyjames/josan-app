@@ -564,7 +564,6 @@ reportés sur la KW45, catalogue, équipes) ; S1-bureau (X04 sur l'octobre clos,
 puis le diagnostic S010 sur la bonne ancre) ; S1-ma (la file des salariés,
 S073 d'abord) ; trains LN et Fuhrpark. Correcteurs : O1 (cloisonnement dans la
 coque), O4 (règle d'écran S010), O5 (l'ancre de MachbarkeitPanel).
-<<<<<<< HEAD
 
 ## 22.10, 10 h 40 — X04 mesuré sur l'octobre clos : une porte passe à côté du verrou
 
@@ -693,5 +692,3 @@ timeout de la policy d'écriture avant d'être écrite comme défaut de l'app. R
 ouvert (fenêtre CPU) : +10,1 M d'annulations en production depuis hier 20:47
 UTC, origine non établie. Trouvaille : les journaux de la passerelle sont dans
 `logs` (pas `edge_logs`) — ils nomment les appelants.
-=======
->>>>>>> origin/sim5/kap-06-planung
