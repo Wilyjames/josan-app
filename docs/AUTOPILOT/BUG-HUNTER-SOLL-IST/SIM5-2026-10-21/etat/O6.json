@@ -6,8 +6,8 @@
   "base": "origin/sim5/kampagne",
   "tete_au_depart": "a4e90f89b",
   "commit_de_la_correction": "0c0729ded (ABW-FUHRPARK-02)",
-  "ecrit_le": "2026-10-22T16:20:00+02:00",
-  "statut": "LOT X16-LANG TRAITE (21.10, 21 h 10) ; geste ③ de la decision DST TRAITE (21.10, 22 h 05) ; ABW-FUHRPARK-01 CORRIGE (22.10, 06 h 55, commit 536eb7bf8) ; ABW-FUHRPARK-02 CORRIGE (22.10, apres-midi, session CLOUD) — le fond du volet de protocole ne ferme plus que si le geste a COMMENCE et FINI sur lui, et jamais en silence quand le volet porte une saisie. TERMINE, pas de veille.",
+  "ecrit_le": "2026-10-22T18:10:00+02:00",
+  "statut": "LOT X16-LANG TRAITE ; geste ③ DST TRAITE ; ABW-FUHRPARK-01 CORRIGE (536eb7bf8) ; ABW-FUHRPARK-02 CORRIGE (0c0729ded) ; LA FAMILLE DATENCENTER + DATEIEN CORRIGEE sur ordre explicite de Wilfrid, ce qui leve le point 7 des decisions du coordinateur de 14 h 45 pour ces cinq fonds seulement. TERMINE, pas de veille.",
   "perimetre_fichiers": [
     "src/modules/material/",
     "src/modules/kraftstoff/",
@@ -85,7 +85,8 @@
     "ABW-X16-LANG-25": "ROUTE vers O1, O7 — idem -21",
     "ABW-X18-DST-01": "CORRIGE (part O6, geste ③ : les cinq traductions au dictionnaire) — les gestes ① (O2) et ② (O1) sont fermes ailleurs, chacun sur sa branche",
     "ABW-FUHRPARK-01": "CORRIGE — commit 536eb7bf8, fix/ABW-FUHRPARK-01.md. Cause unique pour les trois ecrans : src/modules/fuhrpark/hooks.js:24-33, l emballage `aktion` rendait la main sans attendre la relecture qu il venait de demander. Rouge 3 sur 6, vert 6 sur 6. L ECRAN N A PAS ETE RELU : la fermeture appartient au train Fuhrpark.",
-    "ABW-FUHRPARK-02": "CORRIGE — commit 0c0729ded, fix/ABW-FUHRPARK-02.md. Cause : FahrzeugProtokollSheet.jsx:89-90, `.modal-bg onClick={onClose}` ferme sur un click dont la cible est l ANCETRE COMMUN du mousedown et du mouseup, que le stopPropagation du volet ne voit jamais passer. L idiome courant de la maison (target===currentTarget) NE SUFFIT PAS sur ce geste et le banc le garde (clause ⑨). Rouge 4 sur 9, vert 9 sur 9. FAMILLE : 5 sites du motif nu, tous dans mon perimetre, tous corriges ; 20 sites a l idiome routes (O1, O4) ; une question de feuille routee a O8. L ECRAN N A PAS ETE RELU : la fermeture appartient au train Fuhrpark."
+    "ABW-FUHRPARK-02": "CORRIGE — commit 0c0729ded, fix/ABW-FUHRPARK-02.md. Cause : FahrzeugProtokollSheet.jsx:89-90, `.modal-bg onClick={onClose}` ferme sur un click dont la cible est l ANCETRE COMMUN du mousedown et du mouseup, que le stopPropagation du volet ne voit jamais passer. L idiome courant de la maison (target===currentTarget) NE SUFFIT PAS sur ce geste et le banc le garde (clause ⑨). Rouge 4 sur 9, vert 9 sur 9. FAMILLE : 5 sites du motif nu, tous dans mon perimetre, tous corriges ; 20 sites a l idiome routes (O1, O4) ; une question de feuille routee a O8. L ECRAN N A PAS ETE RELU : la fermeture appartient au train Fuhrpark.",
+    "ABW-FUHRPARK-02-famille-datencenter": "CORRIGE SUR ORDRE — fix/ABW-FUHRPARK-02-famille-datencenter.md. Les 5 fonds de datencenter/dateien recoivent la meme garde (les DEUX bouts du geste) et, pour les deux qui portent une saisie, la doctrine n°83. Rouge 9 sur 16, vert 16 sur 16. ⚠ HORS DE MON PERIMETRE (ces fichiers sont a O4) et CONTRE le point 7 de 14 h 45 : les deux sont leves par le mot de Wilfrid, et les deux sont ecrits dans le fix. O4 n a rien a refaire : son entree de ROUTAGE est marquee REPRIS PAR O6."
   },
   "bascule_555": "Les 25 ecarts ont ete mesures sur le build du lot 554 entre 13 h 45 et 15 h 35 ; l ecran sert le lot 555 depuis 18 h 52. Les dix ecarts de ma part ont ete REPRODUITS sur la tete courante : aucun n est perime. Les quinze autres n ont pas ete reproduits par moi — leur cause est hors de mon perimetre, et c est a la ligne qui les recoit de dire s ils tiennent encore.",
   "ce_qui_reste_nomme": [
@@ -105,7 +106,7 @@
       "pourquoi_pas_ferme": "recouvrir cette regle depuis mon module serait contourner une garde, pas la corriger. Route vers O1 par defaut, en le disant ; la coordination tranche a qui appartient ce fichier."
     }
   ],
-  "prochaine_action": "Aucune de mon cote : ABW-FUHRPARK-02 est pose et pousse, et une session ouverte sans travail trouve du travail. Ce qui attend quelqu un d autre : (1) le train Fuhrpark relit l ecran apres integration pour FERMER ABW-FUHRPARK-02 (le chemin exact et ses deux contre-epreuves sont dans lot_abw_fuhrpark_02.ce_qui_reste_nomme) et ABW-FUHRPARK-01 (ses trois chemins) ; (2) O1 recoit les 17 fonds a l idiome d App.jsx, des composants partages et de navigation, PLUS la question du foyer unique du gardien ; (3) O4 recoit les 5 fonds de datencenter/dateien, dont deux portent une saisie ; (4) O8 recoit la question de la rangee d actions collante de `.ma-mat-sheet` ; (5) le geste ② d O1 doit etre en ligne pour que la phrase traduite du changement d heure atteigne /plan ; (6) a l integration, la coordination recale le bloc L01_*/L06_* ou O4, O6 et O7 ajoutent chacun les siens.",
+  "prochaine_action": "Aucune de mon cote. Ce qui attend quelqu un d autre : (1) le train Fuhrpark relit l ecran apres integration pour FERMER ABW-FUHRPARK-02 et ABW-FUHRPARK-01 ; (2) a l integration, la coordination sait que DatencenterView.jsx a DEUX ecrivains (O4 aux l.21/627/637/queue, moi aux l.792/834) — hunks disjoints, union propre ; (3) O4 ne refait RIEN sur les cinq fonds (son entree de ROUTAGE est marquee REPRIS PAR O6) mais recoit toujours BLANC-S1-chap3-005 ; (4) O1 garde les 17 fonds restants a l idiome et la question du foyer unique du gardien ; (5) O8 garde la question de la rangee d actions collante de .ma-mat-sheet ; (6) a l integration, recaler les blocs L06_* de src/i18n.js (DEUX clefs maintenant) ou O4 et O7 ajoutent les leurs.",
   "ou_je_pousse": "sim5/korrektur-o6 uniquement",
   "geste_3_dst": {
     "abw": "ABW-X18-DST-01",
@@ -256,5 +257,50 @@
       "Ce bloc de dictionnaire est un ABRI, pas une maison : comme les douze clefs du lot X16 et les six du geste DST, il rejoindra i18n.auto.js a la fusion. A l integration, la coordination RECALE ce bloc au lieu de le recopier — O4 et O7 ajoutent les leurs au meme endroit."
     ],
     "commit_de_la_correction": "0c0729ded"
+  },
+  "lot_famille_datencenter": {
+    "abw": "ABW-FUHRPARK-02 (famille)",
+    "ordre": "Wilfrid, 22.10 apres-midi : « fais pareil pour les 5 fonds de datencenter et dateien ». Leve le point 7 des sept decisions du coordinateur de 14 h 45 (« ils ne se corrigent pas ») POUR CES CINQ FONDS SEULEMENT — CONSIGNES §0 bis : les decisions de la coordination « sont reversibles d un mot de lui ».",
+    "fix": "fix/ABW-FUHRPARK-02-famille-datencenter.md",
+    "perimetre": "⚠ src/modules/datencenter et src/modules/dateien sont le perimetre d O4 (PERIMETRES-SIM5.md:97), pas le mien. Verifie AVANT d ecrire : O4 n a corrige aucun de ces cinq fonds (0 occurrence de onMouseDown sur origin/sim5/korrektur-o4, tete 4386fd8fd), donc rien n est fait deux fois ; mais O4 ECRIT en ce moment dans DatencenterView.jsx (l.21, 627, 637 et +38 lignes en queue, 863 -> 901). Mes deux remplacements sont aux l.792 et 834, hors de ses hunks, et a nombre de lignes constant : l union a l integration est propre. La coordination doit le savoir — c est pourquoi l entree de ROUTAGE est CONSERVEE, marquee REPRIS PAR O6 — NE PAS REFAIRE, au lieu d etre effacee.",
+    "aucun_ecran": "AUCUN ECRAN N A MONTRE DE PERTE SUR CES CINQ. Ce qui est corrige est une cause IDENTIQUE, prouvee trois fois a l ecran sur un sixieme fond (S054-M01, ist/kapitel-11.json). Ce n est pas une suspicion neuve, c est l extension d un fait — et la fermeture par un ecran n est reclamee par personne ici.",
+    "sites": [
+      "datencenter/components/DokumentPruefDialog.jsx:113 — controle d une piece, PORTE une saisie (Stand + Notiz) : garde + n°83",
+      "datencenter/components/DatencenterView.jsx:792 — apercu d une piece (ansicht), lit et telecharge : garde seule",
+      "datencenter/components/DatencenterView.jsx:834 — volet « bearbeiten » (Name + Kategorie), PORTE une saisie : garde + n°83",
+      "datencenter/components/DokumentWaehler.jsx:65 — choix d un document, LIT et n ecrit rien : garde seule",
+      "dateien/components/BaustellenPostfach.jsx:1592 — coque du Baustellen-Postfach : garde seule"
+    ],
+    "affirmation_fausse_corrigee": "Mon entree de ROUTAGE d il y a trois heures disait « deux d entre eux portent une SAISIE (DokumentPruefDialog, DokumentWaehler) ». FAUX pour DokumentWaehler, que je n avais pas encore lu : son en-tete dit « il LIT le Datencenter — il n ecrit rien », et ses deux champs sont des FILTRES. Les deux volets qui portent vraiment une saisie sont DokumentPruefDialog et le volet « bearbeiten » de DatencenterView. L entree est reecrite, et une clause du banc tient l autre sens (un filtre tape ne retient pas la boite).",
+    "fichiers": [
+      "src/modules/datencenter/components/DokumentPruefDialog.jsx — 6 lignes remplacees, 180 avant comme apres",
+      "src/modules/datencenter/components/DatencenterView.jsx — 9 lignes remplacees, 863 avant comme apres",
+      "src/modules/datencenter/components/DokumentWaehler.jsx — 3 lignes remplacees, 133 avant comme apres",
+      "src/modules/dateien/components/BaustellenPostfach.jsx — 2 lignes remplacees, 1603 avant comme apres",
+      "src/i18n.js — 26 lignes AJOUTEES, 0 retiree, un seul bloc en fin de nachtraege() : une SECONDE clef (« Nicht gespeichert — … ») et ses cinq traductions. La clef du protocole nomme un protocole pas encore signe, ce qu un dialogue de document n est pas : une clef qui mentirait sur son objet serait pire qu une clef de plus.",
+      "src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx — banc neuf, 16 clauses"
+    ],
+    "rouge": "9 echecs sur 16 — evidence/ABW-FUHRPARK-02/famille-datencenter/rouge.txt, banc dans sa forme FINALE. Les sept clauses temoins passent deja au rouge.",
+    "vert": "16 sur 16 — evidence/ABW-FUHRPARK-02/famille-datencenter/vert.txt",
+    "defaut_de_banc_vu_avant_le_correctif": "La clause ⑥ a d abord echoue sur « le selecteur Bearbeitungsstand: expected undefined to be truthy » — pas sur le defaut. Mon parcours d arbre depliait les composants enfants en les appelant mais JETAIT l element de composant lui-meme, or c est lui qui porte data-testid=pruef-status (l ancre est sur un JosanWahl). L element de composant est desormais garde pour qu on puisse l interroger, SANS entrer dans la chaine des parents (un geste du DOM ne traverse que des noeuds du DOM). Un rouge qui vient de l outil n est pas un rouge.",
+    "remplacer_jamais_inserer": "Tenu sur les quatre fichiers, tous a nombre de lignes IDENTIQUE. Trois sont cites par ligne par le LAUF 4 (9 + 52 + 73 = 134 citations) : les 134 ont ete COMPAREES UNE PAR UNE a leur contenu d avant (git show HEAD:<fichier>), pas supposees depuis leur position — aucune n a change. Points d ajout choisis hors des lignes citees individuellement, sur des lignes vides existantes ou en queue de lignes d etat. Aucun commentaire de la maison comprime ni supprime.",
+    "aucun_vert_perdu": {
+      "voisins datencenter + dateien": "64 fichiers, 761 verts",
+      "dictionnaire (coverage, doublons, logik, material-antraege, tardif)": "5 fichiers, 38 verts",
+      "LAUF 4, citations de ligne": "5 fichiers, 52 verts",
+      "bancs hors module nommant ces ecrans ou .modal-bg": "27 fichiers, 744 verts",
+      "Gate Sweep, moteur": "673 portes, 4206 gruen, 0 rot, 3197 ohne, 69 ohneTor — le niveau du depart",
+      "Gate Sweep, banc": "3 fichiers, 55 verts",
+      "lint": "0 sur mes cinq fichiers",
+      "portes touchees": "aucune ; src/styles.js NON touche (le motif s appuie sur le .hint.rot existant, styles.js:5320) ; src/diagnose/*.json remis a HEAD"
+    },
+    "effets_de_bord_defaits": "DEUX, tous deux remis a HEAD. (1) flex-zeilen.sweep.test.js reecrit src/diagnose/flex-zeilen.json (gelesene 214 -> 216) ; les deux fichiers de plus viennent de la fusion de sim5/kampagne, pas de mon code. (2) Un banc reecrit docs/AUTOPILOT/REPRISE-2026-10-01/mesures/k3-datencenter-messung.json avec le node et la plateforme de CE conteneur (v24.18.0/win32 -> v22.22.0/linux) et ses propres durees : une empreinte de machine, pas une mesure de Josan — la pousser ecraserait le releve de la fenetre qui l a pris. Meme geste que pour seiten-abdeckung.json au lot precedent.",
+    "rouges_de_lint_pre_existants": "src/modules/dateien/repository.js:14 et :17 (verlaufAkteur, istProfil definis et jamais utilises) sont arrives avec la fusion de sim5/kampagne (commit 07aad1246). NON corriges : ce fichier n est pas dans ce geste, et le reparer elargirait le correctif sans qu aucun ecran ne l ait demande. Nommes pour la ligne qui tient dateien.",
+    "ce_qui_reste_nomme": [
+      "BaustellenPostfach n est couvert que STRUCTURALEMENT (il ne se monte pas a ce prix : six useQuery, autant de depots, mille lignes de corps) et sa coque n a PAS recu la doctrine n°83. Savoir si cette boite aux lettres porte quelque part une saisie non enregistree qu un fond pourrait jeter demande un audit de tout le composant : hors de proportion, et aucun ecran ne l a demande.",
+      "Le foyer unique du gardien reste la bonne reponse et n est toujours pas a moi : ces trois props vivent desormais a DIX endroits de ma main. Route a O1, question ouverte.",
+      "Le moteur de geste du banc est le jumeau de celui du banc Fuhrpark — meme question, meme reponse : il devrait vivre une fois dans un atelier partage. Recopie, et dit dans l en-tete du banc.",
+      "Les DIX-SEPT autres fonds a l idiome ne sont PAS corriges (12 dans src/legacy/App.jsx, 5 dans src/components et src/modules/navigation) : le point 7 de 14 h 45 tient pour eux, ils restent routes a O1."
+    ]
   }
 }

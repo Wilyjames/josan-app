@@ -690,7 +690,7 @@ export default function BaustellenPostfach(props) {
       .filter(Boolean).join(" ").toLowerCase().includes(q));
   }, [baustellen, suche]);
   const [sel, setSel] = useState(props.baustelleKey || (baustellen[0] && baustellen[0].key) || "");
-  const [vorschau, setVorschau] = useState(null);
+  const [vorschau, setVorschau] = useState(null); const fondGeste = useRef(false);   // ABW-FUHRPARK-02 : les DEUX bouts du geste (l.1592)
   // Recherche active : si la sélection n'est plus dans les résultats, sauter au 1ᵉʳ match.
   useEffect(() => {
     if (props.baustelleKey || !clean(suche)) return;
@@ -1589,7 +1589,7 @@ export default function BaustellenPostfach(props) {
   const preview = vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />;
   if (embedded) {
     return (
-      <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onClose && onClose()}>
+      <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) onClose && onClose(); }}>
         <div className="modal gross">
           <div className="modal-h"><span className="antrag-ic" style={{ background: C.prim }}>🗂</span>
             <b>{tt("Baustellen-Postfach")}</b>
