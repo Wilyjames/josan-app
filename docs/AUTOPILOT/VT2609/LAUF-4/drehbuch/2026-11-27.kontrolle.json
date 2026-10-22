@@ -14647,12 +14647,12 @@
    }
   },
   {
-   "id": "2026-11-27|statistiker|falscher-akteur|sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen#kontrolle",
+   "id": "2026-11-27|qm|falscher-akteur|sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T20:18",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1712)",
@@ -14662,7 +14662,7 @@
     "id": "vt2609-av-m09-tausch",
     "grund": "LAUF 4, essai : le collègue reprend sa réponse",
     "akteur": "einsatzleiter",
-    "rolle": "statistiker",
+    "rolle": "qm",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -14674,12 +14674,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "antr",
      "anker": "antr",
      "ort": "Anträge › carte Tausch › ↩ Antwort des Kollegen zurücknehmen"
@@ -14696,9 +14696,9 @@
      "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "antraege"
     }
    ],
@@ -14712,7 +14712,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "antr",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen : ansicht « antr », chemin « Anträge › carte Tausch › ↩ Antwort des Kollegen zurücknehmen »"
@@ -14723,7 +14723,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -14892,12 +14892,12 @@
    }
   },
   {
-   "id": "2026-11-27|statistiker|falscher-akteur|sonstigeAntraegeRepository.tauschZurueckziehen#kontrolle",
+   "id": "2026-11-27|qm|falscher-akteur|sonstigeAntraegeRepository.tauschZurueckziehen#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T20:21",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschZurueckziehen (src/modules/antraege/repository.js:1720)",
@@ -14907,7 +14907,7 @@
     "id": "vt2609-av-m09-tausch",
     "akteur": "einsatzleiter",
     "grund": "LAUF 4, essai : le Tausch est retiré avant toute décision",
-    "rolle": "statistiker",
+    "rolle": "qm",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -14919,12 +14919,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "antr",
      "anker": "antr",
      "ort": "Anträge › carte Tausch › Antrag zurückziehen (côté Mitarbeiter : Meine Tauschanträge › zurückziehen)"
@@ -14941,9 +14941,9 @@
      "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "antraege"
     }
    ],
@@ -14957,7 +14957,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente sonstigeAntraegeRepository.tauschZurueckziehen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente sonstigeAntraegeRepository.tauschZurueckziehen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "antr",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschZurueckziehen : ansicht « antr », chemin « Anträge › carte Tausch › Antrag zurückziehen (côté Mitarbeiter : Meine Tauschanträge › zurückziehen) »"
@@ -14968,7 +14968,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }

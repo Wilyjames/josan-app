@@ -1298,12 +1298,12 @@
    ]
   },
   {
-   "id": "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
+   "id": "2026-11-26|qm|falscher-akteur|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T18:06",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragBearbeiten (src/modules/antraege/repository.js:1707)",
@@ -1325,12 +1325,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "antr",
      "anker": "chefin-vorschuss",
      "ort": "Anträge › Vorschuss › Genehmigen / Ablehnen"
@@ -1347,9 +1347,9 @@
      "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "antraege"
     }
    ],
@@ -1363,7 +1363,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente sonstigeAntraegeRepository.antragBearbeiten : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente sonstigeAntraegeRepository.antragBearbeiten : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "antr",
     "ankerVorschlag": [
@@ -1381,7 +1381,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -6542,8 +6542,8 @@
      "porte": "planungRepository.writeWeekZusammengefuehrt",
      "kontrolle": "IDEMPOTENCE",
      "stand": "ohne",
-     "grund": "I0",
-     "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
+     "grund": "I3",
+     "bedeutung": "Das Tor hält den Speicher nicht selbst: was es anhäuft, ist eine örtliche Liste (ZIP-Inventar, Bericht), die mit dem Aufruf stirbt. Was geschrieben wird, schreibt eine andere Tür mit ihrer eigenen Wache — gemessen an ihrer eigenen Zeile (dieselbe Lehre wie S3)",
      "ergebnis": "ok",
      "erwartung": "I0 : enregistrer deux fois la même semaine, puis compter : une seule version écrite (le second appel rend unveraendert), une seule ligne au plus"
     },
@@ -30926,12 +30926,12 @@
    ]
   },
   {
-   "id": "2026-11-26|statistiker|falscher-akteur|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle",
+   "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T20:18",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeAnfordern (src/modules/verwaltung/repository.js:3491)",
@@ -30961,12 +30961,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Abwesenheiten“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Abwesenheiten“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "antr",
      "anker": "teamleiter-antrag-urlaub",
      "ort": "Anträge › Urlaub genehmigen (la demande de libération part toute seule, sans bouton propre)"
@@ -30983,9 +30983,9 @@
      "zeile": "src/modules/verwaltung/repository.js:3561",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Abwesenheiten“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Abwesenheiten“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "abwesenheit"
     }
    ],
@@ -30999,7 +30999,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.einsatzFreigabeAnfordern : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.einsatzFreigabeAnfordern : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "antr",
     "anker": [
@@ -31016,7 +31016,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -39067,12 +39067,12 @@
    }
   },
   {
-   "id": "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
+   "id": "2026-11-26|qm|falscher-akteur|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T21:02",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinKorrigieren (src/modules/antraege/repository.js:1726)",
@@ -39083,7 +39083,7 @@
     "amNeu": "2026-11-26T11:50:00.000Z",
     "grund": "LAUF 4, essai : pas de réseau sur le chantier, arrivée réelle à 12:50",
     "akteur": "einsatzleiter",
-    "rolle": "statistiker",
+    "rolle": "qm",
     "schreibRechte": null,
     "basis": {
      "art": "rest",
@@ -39097,12 +39097,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "antr",
      "anker": "antr",
      "ort": "Anträge › Check-ins › ↩ Check-in korrigieren"
@@ -39119,9 +39119,9 @@
      "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "antraege"
     }
    ],
@@ -39135,7 +39135,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente sonstigeAntraegeRepository.checkinKorrigieren : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente sonstigeAntraegeRepository.checkinKorrigieren : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "antr",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinKorrigieren : ansicht « antr », chemin « Anträge › Check-ins › ↩ Check-in korrigieren »"
@@ -39147,7 +39147,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -39478,12 +39478,12 @@
    }
   },
   {
-   "id": "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.genehmigungZuruecknehmen#kontrolle",
+   "id": "2026-11-26|qm|falscher-akteur|sonstigeAntraegeRepository.genehmigungZuruecknehmen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T21:04",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.genehmigungZuruecknehmen (src/modules/antraege/repository.js:1716)",
@@ -39493,7 +39493,7 @@
     "id": "vt2609-av-m01-vorschuss",
     "grund": "LAUF 4, essai : l'accord de 300 € est repris, l'Antrag repasse en Prüfung",
     "akteur": "chefin",
-    "rolle": "statistiker",
+    "rolle": "qm",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -39505,12 +39505,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "antr",
      "anker": "antr",
      "ort": "Anträge › carte genehmigt › ↩ Entscheidung zurücknehmen"
@@ -39527,9 +39527,9 @@
      "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "antraege"
     }
    ],
@@ -39543,7 +39543,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente sonstigeAntraegeRepository.genehmigungZuruecknehmen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente sonstigeAntraegeRepository.genehmigungZuruecknehmen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "antr",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.genehmigungZuruecknehmen : ansicht « antr », chemin « Anträge › carte genehmigt › ↩ Entscheidung zurücknehmen »"
@@ -39554,7 +39554,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -56602,12 +56602,12 @@
    }
   },
   {
-   "id": "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
+   "id": "2026-11-26|qm|falscher-akteur|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T22:20",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragWiederherstellen (src/modules/antraege/repository.js:1710)",
@@ -56617,7 +56617,7 @@
     "id": "vt2609-av-m01-vorschuss",
     "grund": "LAUF 4, essai : l'Antrag supprimé revient de la corbeille",
     "akteur": "chefin",
-    "rolle": "statistiker",
+    "rolle": "qm",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -56629,12 +56629,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "antr",
      "anker": "antr",
      "ort": "Anträge › Papierkorb › ↩ Wiederherstellen"
@@ -56651,9 +56651,9 @@
      "zeile": "src/modules/antraege/repository.js:1763",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "antraege"
     }
    ],
@@ -56667,7 +56667,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente sonstigeAntraegeRepository.antragWiederherstellen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente sonstigeAntraegeRepository.antragWiederherstellen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "antr",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragWiederherstellen : ansicht « antr », chemin « Anträge › Papierkorb › ↩ Wiederherstellen »"
@@ -56678,7 +56678,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }

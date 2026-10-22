@@ -7,14 +7,14 @@
   "wintertage": 7
  },
  "hinweis": "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
- "gemessenAm": "2026-10-18T11:14:28.553Z",
- "kopf": "54e16bb7b9117169eb9b0e7a7fde8569efc49d7f",
+ "gemessenAm": "2026-10-22T19:39:25.154Z",
+ "kopf": "0c8c25500c03fa41ff6f531bdd1471563be3c299",
  "sockel": "76b259d1cbd9d25d210e6d4c9e5634bb7bf0123d",
- "ligneEtat": "4360 des 7296 gestes jouables, 59,8 %, socle 76b259d1cbd9d25d210e6d4c9e5634bb7bf0123d",
+ "ligneEtat": "4363 des 7299 gestes jouables, 59,8 %, socle 76b259d1cbd9d25d210e6d4c9e5634bb7bf0123d",
  "synthese": {
-  "text": "jouables 4360/7296 (59,8 %), à blanc 433 de plus (recette à écrire), écartés 1394, fautifs 1542, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
-  "gesamt": 7296,
-  "spielbar": 4360,
+  "text": "jouables 4363/7299 (59,8 %), à blanc 433 de plus (recette à écrire), écartés 1394, fautifs 1542, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
+  "gesamt": 7299,
+  "spielbar": 4363,
   "prozent": 59.8,
   "nurTrocken": 433,
   "ausgeschlossen": 1394,
@@ -24,7 +24,7 @@
   "tageGesamt": 28,
   "tageFertig": 13,
   "tageLeer": 0,
-  "gestenGelesen": 7296,
+  "gestenGelesen": 7299,
   "ursachen": {
    "aucune recette": 952,
    "essai interdit sans ancre": 526,
@@ -871,8 +871,8 @@
     "ursachen": {}
    },
    "deckung": {
-    "gesamt": 822,
-    "spielbar": 819,
+    "gesamt": 825,
+    "spielbar": 822,
     "ausgeschlossen": 3,
     "fehlerhaft": 0,
     "nurTrocken": 0,
@@ -1367,8 +1367,8 @@
   },
   {
    "tag": "2026-12-01",
-   "gesamt": 217,
-   "spielbar": 104,
+   "gesamt": 218,
+   "spielbar": 105,
    "ausgeschlossen": 101,
    "fehlerhaft": 12,
    "nurTrocken": 7,
@@ -1414,8 +1414,8 @@
      }
     },
     "deckung": {
-     "gesamt": 39,
-     "spielbar": 39,
+     "gesamt": 40,
+     "spielbar": 40,
      "ausgeschlossen": 0,
      "fehlerhaft": 0,
      "nurTrocken": 0,
@@ -2076,8 +2076,8 @@
   },
   {
    "tag": "2026-12-15",
-   "gesamt": 117,
-   "spielbar": 108,
+   "gesamt": 119,
+   "spielbar": 110,
    "ausgeschlossen": 9,
    "fehlerhaft": 0,
    "nurTrocken": 0,
@@ -2113,8 +2113,8 @@
      "ursachen": {}
     },
     "deckung": {
-     "gesamt": 39,
-     "spielbar": 39,
+     "gesamt": 41,
+     "spielbar": 41,
      "ausgeschlossen": 0,
      "fehlerhaft": 0,
      "nurTrocken": 0,

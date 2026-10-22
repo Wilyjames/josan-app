@@ -1448,6 +1448,34 @@
    ],
    "kontrollen": [],
    "text": "Kraftstoff ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-einsatzleiter-stamm#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T14:24",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/stamm",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "stamm",
+     "anker": "stamm"
+    }
+   ],
+   "deckt": [
+    "ansicht:stamm"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Stammdaten » et en consulte le contenu (droit de lecture de Wilfrid, roles.js e225035cc)."
   }
  ]
 }

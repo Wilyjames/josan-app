@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-22T18:48:41.486Z",
+ "erzeugtAm": "2026-10-22T19:39:18.001Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7296
+   "gestes": 7299
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,7 +27,7 @@
   "liens": 2117,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7296,
+  "gestes": 7299,
   "gestesPorteurs": 5394,
   "liensOuverts": 2117,
   "liensFermes": 0,
@@ -36,7 +36,7 @@
   "portesEcriture": 515,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13339,
+  "lectures": 13342,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -5162,6 +5162,55 @@
      ]
     },
     {
+     "id": "2026-11-26|qm|falscher-akteur|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
+     "tor": "sonstigeAntraegeRepository.antragBearbeiten",
+     "akteur": "qm",
+     "deckt": [
+      "lien:sonstigeAntraegeRepository.antragBearbeiten>kv:state:eventlog",
+      "lien:sonstigeAntraegeRepository.antragBearbeiten>kv:state:notifv2",
+      "lien:sonstigeAntraegeRepository.antragBearbeiten>kv:state:sonstige_antraege",
+      "lien:sonstigeAntraegeRepository.antragBearbeiten>lokal:verlauf:offen",
+      "lien:sonstigeAntraegeRepository.antragBearbeiten>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-26|qm|falscher-akteur|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
+     "tor": "sonstigeAntraegeRepository.antragWiederherstellen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:sonstigeAntraegeRepository.antragWiederherstellen>kv:state:eventlog",
+      "lien:sonstigeAntraegeRepository.antragWiederherstellen>kv:state:notifv2",
+      "lien:sonstigeAntraegeRepository.antragWiederherstellen>kv:state:sonstige_antraege",
+      "lien:sonstigeAntraegeRepository.antragWiederherstellen>lokal:verlauf:offen",
+      "lien:sonstigeAntraegeRepository.antragWiederherstellen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-26|qm|falscher-akteur|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
+     "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
+     "akteur": "qm",
+     "deckt": [
+      "lien:sonstigeAntraegeRepository.checkinKorrigieren>kv:state:eventlog",
+      "lien:sonstigeAntraegeRepository.checkinKorrigieren>kv:state:notation",
+      "lien:sonstigeAntraegeRepository.checkinKorrigieren>kv:state:notifv2",
+      "lien:sonstigeAntraegeRepository.checkinKorrigieren>kv:state:sonstige_antraege",
+      "lien:sonstigeAntraegeRepository.checkinKorrigieren>lokal:verlauf:offen",
+      "lien:sonstigeAntraegeRepository.checkinKorrigieren>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-26|qm|falscher-akteur|sonstigeAntraegeRepository.genehmigungZuruecknehmen#kontrolle",
+     "tor": "sonstigeAntraegeRepository.genehmigungZuruecknehmen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:sonstigeAntraegeRepository.genehmigungZuruecknehmen>kv:state:eventlog",
+      "lien:sonstigeAntraegeRepository.genehmigungZuruecknehmen>kv:state:notifv2",
+      "lien:sonstigeAntraegeRepository.genehmigungZuruecknehmen>kv:state:sonstige_antraege",
+      "lien:sonstigeAntraegeRepository.genehmigungZuruecknehmen>lokal:verlauf:offen",
+      "lien:sonstigeAntraegeRepository.genehmigungZuruecknehmen>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-11-26|qm|falscher-akteur|statistikRepository.eigeneKostenLoeschen#kontrolle",
      "tor": "statistikRepository.eigeneKostenLoeschen",
      "akteur": "qm",
@@ -5291,6 +5340,18 @@
       "lien:verwaltungRepository.dokumentWiederherstellen>kv:state:verwaltung",
       "lien:verwaltungRepository.dokumentWiederherstellen>lokal:verlauf:offen",
       "lien:verwaltungRepository.dokumentWiederherstellen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle",
+     "tor": "verwaltungRepository.einsatzFreigabeAnfordern",
+     "akteur": "qm",
+     "deckt": [
+      "lien:verwaltungRepository.einsatzFreigabeAnfordern>kv:state:eventlog",
+      "lien:verwaltungRepository.einsatzFreigabeAnfordern>kv:state:notifv2",
+      "lien:verwaltungRepository.einsatzFreigabeAnfordern>kv:state:verwaltung",
+      "lien:verwaltungRepository.einsatzFreigabeAnfordern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.einsatzFreigabeAnfordern>tabelle:notifications"
      ]
     },
     {
@@ -5802,18 +5863,6 @@
      ]
     },
     {
-     "id": "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
-     "tor": "sonstigeAntraegeRepository.antragBearbeiten",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:sonstigeAntraegeRepository.antragBearbeiten>kv:state:eventlog",
-      "lien:sonstigeAntraegeRepository.antragBearbeiten>kv:state:notifv2",
-      "lien:sonstigeAntraegeRepository.antragBearbeiten>kv:state:sonstige_antraege",
-      "lien:sonstigeAntraegeRepository.antragBearbeiten>lokal:verlauf:offen",
-      "lien:sonstigeAntraegeRepository.antragBearbeiten>tabelle:notifications"
-     ]
-    },
-    {
      "id": "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragLoeschen#kontrolle",
      "tor": "sonstigeAntraegeRepository.antragLoeschen",
      "akteur": "statistiker",
@@ -5838,18 +5887,6 @@
      ]
     },
     {
-     "id": "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
-     "tor": "sonstigeAntraegeRepository.antragWiederherstellen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:sonstigeAntraegeRepository.antragWiederherstellen>kv:state:eventlog",
-      "lien:sonstigeAntraegeRepository.antragWiederherstellen>kv:state:notifv2",
-      "lien:sonstigeAntraegeRepository.antragWiederherstellen>kv:state:sonstige_antraege",
-      "lien:sonstigeAntraegeRepository.antragWiederherstellen>lokal:verlauf:offen",
-      "lien:sonstigeAntraegeRepository.antragWiederherstellen>tabelle:notifications"
-     ]
-    },
-    {
      "id": "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.checkinBuchen#kontrolle",
      "tor": "sonstigeAntraegeRepository.checkinBuchen",
      "akteur": "statistiker",
@@ -5863,31 +5900,6 @@
      ]
     },
     {
-     "id": "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
-     "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:sonstigeAntraegeRepository.checkinKorrigieren>kv:state:eventlog",
-      "lien:sonstigeAntraegeRepository.checkinKorrigieren>kv:state:notation",
-      "lien:sonstigeAntraegeRepository.checkinKorrigieren>kv:state:notifv2",
-      "lien:sonstigeAntraegeRepository.checkinKorrigieren>kv:state:sonstige_antraege",
-      "lien:sonstigeAntraegeRepository.checkinKorrigieren>lokal:verlauf:offen",
-      "lien:sonstigeAntraegeRepository.checkinKorrigieren>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.genehmigungZuruecknehmen#kontrolle",
-     "tor": "sonstigeAntraegeRepository.genehmigungZuruecknehmen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:sonstigeAntraegeRepository.genehmigungZuruecknehmen>kv:state:eventlog",
-      "lien:sonstigeAntraegeRepository.genehmigungZuruecknehmen>kv:state:notifv2",
-      "lien:sonstigeAntraegeRepository.genehmigungZuruecknehmen>kv:state:sonstige_antraege",
-      "lien:sonstigeAntraegeRepository.genehmigungZuruecknehmen>lokal:verlauf:offen",
-      "lien:sonstigeAntraegeRepository.genehmigungZuruecknehmen>tabelle:notifications"
-     ]
-    },
-    {
      "id": "2026-11-26|statistiker|falscher-akteur|unterkunftRepository.tagSetzen#kontrolle",
      "tor": "unterkunftRepository.tagSetzen",
      "akteur": "statistiker",
@@ -5897,18 +5909,6 @@
       "lien:unterkunftRepository.tagSetzen>kv:state:unterkunft",
       "lien:unterkunftRepository.tagSetzen>lokal:verlauf:offen",
       "lien:unterkunftRepository.tagSetzen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-26|statistiker|falscher-akteur|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle",
-     "tor": "verwaltungRepository.einsatzFreigabeAnfordern",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:verwaltungRepository.einsatzFreigabeAnfordern>kv:state:eventlog",
-      "lien:verwaltungRepository.einsatzFreigabeAnfordern>kv:state:notifv2",
-      "lien:verwaltungRepository.einsatzFreigabeAnfordern>kv:state:verwaltung",
-      "lien:verwaltungRepository.einsatzFreigabeAnfordern>lokal:verlauf:offen",
-      "lien:verwaltungRepository.einsatzFreigabeAnfordern>tabelle:notifications"
      ]
     },
     {
@@ -12752,6 +12752,30 @@
      ]
     },
     {
+     "id": "2026-11-27|qm|falscher-akteur|sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen#kontrolle",
+     "tor": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen>kv:state:eventlog",
+      "lien:sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen>kv:state:notifv2",
+      "lien:sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen>kv:state:sonstige_antraege",
+      "lien:sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen>lokal:verlauf:offen",
+      "lien:sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-27|qm|falscher-akteur|sonstigeAntraegeRepository.tauschZurueckziehen#kontrolle",
+     "tor": "sonstigeAntraegeRepository.tauschZurueckziehen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:sonstigeAntraegeRepository.tauschZurueckziehen>kv:state:eventlog",
+      "lien:sonstigeAntraegeRepository.tauschZurueckziehen>kv:state:notifv2",
+      "lien:sonstigeAntraegeRepository.tauschZurueckziehen>kv:state:sonstige_antraege",
+      "lien:sonstigeAntraegeRepository.tauschZurueckziehen>lokal:verlauf:offen",
+      "lien:sonstigeAntraegeRepository.tauschZurueckziehen>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-11-27|qm|falscher-akteur|unterkunftRepository.nachfassBestaetigen#kontrolle",
      "tor": "unterkunftRepository.nachfassBestaetigen",
      "akteur": "qm",
@@ -13018,30 +13042,6 @@
       "lien:sonstigeAntraegeRepository.tauschKollegeAntwort>kv:state:sonstige_antraege",
       "lien:sonstigeAntraegeRepository.tauschKollegeAntwort>lokal:verlauf:offen",
       "lien:sonstigeAntraegeRepository.tauschKollegeAntwort>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-27|statistiker|falscher-akteur|sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen#kontrolle",
-     "tor": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen>kv:state:eventlog",
-      "lien:sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen>kv:state:notifv2",
-      "lien:sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen>kv:state:sonstige_antraege",
-      "lien:sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen>lokal:verlauf:offen",
-      "lien:sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-27|statistiker|falscher-akteur|sonstigeAntraegeRepository.tauschZurueckziehen#kontrolle",
-     "tor": "sonstigeAntraegeRepository.tauschZurueckziehen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:sonstigeAntraegeRepository.tauschZurueckziehen>kv:state:eventlog",
-      "lien:sonstigeAntraegeRepository.tauschZurueckziehen>kv:state:notifv2",
-      "lien:sonstigeAntraegeRepository.tauschZurueckziehen>kv:state:sonstige_antraege",
-      "lien:sonstigeAntraegeRepository.tauschZurueckziehen>lokal:verlauf:offen",
-      "lien:sonstigeAntraegeRepository.tauschZurueckziehen>tabelle:notifications"
      ]
     },
     {
@@ -35300,6 +35300,18 @@
      ]
     },
     {
+     "id": "2026-11-30|qm|falscher-akteur|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle",
+     "tor": "sonstigeAntraegeRepository.tauschUmsetzen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:sonstigeAntraegeRepository.tauschUmsetzen>kv:state:eventlog",
+      "lien:sonstigeAntraegeRepository.tauschUmsetzen>kv:state:notifv2",
+      "lien:sonstigeAntraegeRepository.tauschUmsetzen>kv:state:sonstige_antraege",
+      "lien:sonstigeAntraegeRepository.tauschUmsetzen>lokal:verlauf:offen",
+      "lien:sonstigeAntraegeRepository.tauschUmsetzen>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-11-30|qm|falscher-akteur|sonstigeAntraegeRepository.vorschussAbziehen#kontrolle",
      "tor": "sonstigeAntraegeRepository.vorschussAbziehen",
      "akteur": "qm",
@@ -35583,18 +35595,6 @@
       "lien:materialRepository.vorschlagEntscheiden>kv:state:notifv2",
       "lien:materialRepository.vorschlagEntscheiden>lokal:verlauf:offen",
       "lien:materialRepository.vorschlagEntscheiden>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-30|statistiker|falscher-akteur|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle",
-     "tor": "sonstigeAntraegeRepository.tauschUmsetzen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:sonstigeAntraegeRepository.tauschUmsetzen>kv:state:eventlog",
-      "lien:sonstigeAntraegeRepository.tauschUmsetzen>kv:state:notifv2",
-      "lien:sonstigeAntraegeRepository.tauschUmsetzen>kv:state:sonstige_antraege",
-      "lien:sonstigeAntraegeRepository.tauschUmsetzen>lokal:verlauf:offen",
-      "lien:sonstigeAntraegeRepository.tauschUmsetzen>tabelle:notifications"
      ]
     },
     {
@@ -75701,7 +75701,7 @@
    "2026-11-26|gf|ohne-g0|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
    "2026-11-26|gf|ohne-r2|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
    "2026-11-26|gf|passage|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
-   "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
+   "2026-11-26|qm|falscher-akteur|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
    "2026-11-26|teamleiter|veraltet|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
    "2026-11-26|teamleiter|veraltet|sonstigeAntraegeRepository.antragBearbeiten#kontrolle"
   ],

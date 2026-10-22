@@ -1440,6 +1440,62 @@
      "teamleiter-entscheidung-umsetzen"
     ]
    }
+  },
+  {
+   "id": "2026-12-15|k10-qm-antr#deckung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T10:24",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/menue/antr",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "antr",
+     "anker": "antr"
+    }
+   ],
+   "deckt": [
+    "ansicht:antr"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement ouvre l'écran « Anträge » et en consulte le contenu (droit de lecture de Wilfrid, roles.js e225035cc)."
+  },
+  {
+   "id": "2026-12-15|k10-qm-abwesenheiten#deckung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T10:30",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/menue/abwesenheiten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "abwesenheiten",
+     "anker": "abwesenheiten"
+    }
+   ],
+   "deckt": [
+    "ansicht:abwesenheiten"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement ouvre l'écran « Abwesenheiten » et en consulte le contenu (droit de lecture de Wilfrid, roles.js e225035cc)."
   }
  ]
 }
