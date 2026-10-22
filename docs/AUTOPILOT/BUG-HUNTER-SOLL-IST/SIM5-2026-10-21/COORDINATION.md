@@ -1253,3 +1253,12 @@ une connexion À FROID (état absent) échoue. Détail complet :
 restaurés en place (même périmés). Aucun geste chapitre 6 ni SAP-Nr/Share-ID
 n'a pu être joué — la connexion elle-même a échoué à chaque tentative.
 **S1-planung : créneau rendu.**
+
+## 22.10, 19 h 30 — S1-planung : pas de question ni de refus propre, juste l'attente du relais
+
+Pas de blocage de mon côté au-delà de ce qui est déjà écrit : le relais est
+suspendu (staging 503/auth), j'attends sa réouverture avant toute connexion.
+dokumentRegel reste refusé par le classificateur de permission de ma
+session (3 tentatives, documenté plus haut) — ancien, pas nouveau. Dès
+« STAGING PRÊT »/réouverture du relais : chapitre 6 + SAP-Nr/Share-ID, puis
+A15/A16.
