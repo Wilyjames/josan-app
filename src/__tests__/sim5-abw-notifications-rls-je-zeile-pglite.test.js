@@ -172,10 +172,10 @@ describe("ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · la policy installée", () => {
     // ENVELOPPÉE : l'appel vit dans le sous-select unnest (④⑤ : coût constant ; ⑥⑦ : aucun droit changé).
     expect(enveloppe.qual, "l'appel est enveloppé").toMatch(/IN\s*\(\s*SELECT\s+unnest\(\s*(public\.)?eigene_meldungs_kanaele\(\)\s*\)/i);
 
-    // sa voisine sur la MÊME table enveloppe, elle.
-    const nom = await un(
-      "select qual from pg_policies where tablename = 'notifications' and policyname = 'notifications_select'");
-    expect(nom.qual, "notifications_select enveloppe son auth.uid()").toMatch(/\(\s*SELECT\s+auth\.uid\(\)/i);
+    // Plus de voisine depuis cpu_2110 : les deux policies n'en font qu'UNE. L'autre
+    // branche de son OU — l'adresse nominative — enveloppe, elle aussi, son auth.uid().
+    // (Relecture d'O4, 1c157beb1 : relire la même policy une seconde fois était du poids mort.)
+    expect(enveloppe.qual, "la branche nominative enveloppe son auth.uid()").toMatch(/\(\s*SELECT\s+auth\.uid\(\)/i);
   });
 
   it("② l'inventaire : NEUF policies la citent, 17 fois (la cloche enveloppée depuis cpu_2110 ; des huit autres, six nues et deux déjà enveloppées — O4 §7)", async () => {
