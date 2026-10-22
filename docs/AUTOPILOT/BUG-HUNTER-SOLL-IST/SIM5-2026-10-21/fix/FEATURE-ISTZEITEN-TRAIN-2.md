@@ -217,6 +217,50 @@ et au dixième de centime** — nuit/dimanche/férié, ÜZ (état n°282), absen
 pas retenue), mois composite par `berechneLohnMonat`. Détail :
 `fix/FEATURE-ISTZEITEN-A17-CENTIME-M06-M12.md`.
 
+## ORDRE 2 (ÜZ reconnu) — PRÉPARATION ; la correction attend la preuve
+
+Les relances de la coordination (23 h 46 → 23 h 55) demandent « l'ÜZ reconnu
+au calcul central » comme pas suivant. La règle ÉCRITE n'a pas bougé :
+CONSIGNES §0 bis (23 h) — « ÉCART À PROUVER À L'ÉCRAN D'ABORD … PUIS
+correction » — et la répartition signée du coordinateur (23 h 20) — « Aucune
+correction avant la preuve. » Or la preuve (ABW-LOHN-UEZ-01, ligne Lohn)
+est **BLOCKED_ENV, aucun verdict posé** (COORDINATION.md, créneau rendu
+18 h 39 UTC ; créneau 13 rouvert à 00 h 40). Je ne corrige donc PAS encore —
+je prépare, pour que la correction parte dans l'heure qui suit la preuve :
+
+**Inventaire — où l'ÜZ vit aujourd'hui dans le calcul central :**
+- `ueberzeitZuschlagFuer` a été RETIRÉE par le n°282 (Wilfrid 19.08 : « les
+  heures supplementaire vont au compteur ») — aucune majoration ÜZ versée le
+  mois même ; l'excédent mensuel (ist > soll du contrat) part en Aufbau AZK
+  (`azkMonat`, vertrag.js). C'est l'état que le banc A17 M06-M12 pinne
+  (clause ② : UEZ-ZUSCHLAG-M07 = 0, AZK-AUFBAU-M07 = 2 h).
+- Le POURCENTAGE ÜZ existe encore comme Satz d'affichage :
+  `NACHWEIS_SAETZE_STANDARD.uez = 25` et `sd.nachweisSaetze.uez`
+  (nachweis.js:39/103) ; les lignes du Stundenzettel portent `uez: 0`
+  (nachweis.js:316), le gabarit et la LNW (lnw.js:874) ont la colonne.
+- Lohnarten majorations existantes : 8100 NZ, 8101 SZ, 8102 FZ (8103 =
+  Samstag, inactif) — l'ÜZ reconnu aura besoin de SA Lohnart.
+
+**Les questions que la preuve d'écran doit trancher (sans elle, toute
+construction serait une devinette) :**
+1. Le seuil : par JOURNÉE au-delà de 8 h (les mots de 23 h) ou par MOIS
+   au-delà du Soll (l'actuel n°282) — et l'articulation avec n°282 : le
+   supplément reconnu s'ajoute-t-il PENDANT que l'heure va quand même au
+   compteur, ou remplace-t-il l'Aufbau ?
+2. Le taux : `nachweisSaetze.uez` (25 % par défaut) ou un réglage nouveau ;
+   la Lohnart de la ligne.
+3. L'articulation avec le plancher 8 h (une journée de 10 h : ÜZ sur 2 h ;
+   une journée aufgestockt n'en a pas) et avec le Sonderfall.
+4. Le cumul avec NZ/SZ/FZ sur les mêmes minutes.
+5. La base : les heures CONSTATÉES (befund, même arbitre que tout le reste).
+
+Dès le verdict de la ligne Lohn : rouge d'abord sur ses chiffres, correction
+dans `lohnVoll`/`mindestJeTag`-voisinage (calcul central = moi, écran = O4),
+et la clause ② du banc A17 se met à jour EN NOMMANT l'ordre.
+
+**Compte Gate Sweep au dernier push (d3682bd97)** : 679 portes, 4 245
+contrôles verts, « rot » : 0.
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
