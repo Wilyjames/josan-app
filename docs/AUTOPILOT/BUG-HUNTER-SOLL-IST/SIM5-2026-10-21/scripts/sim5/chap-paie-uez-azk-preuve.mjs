@@ -24,8 +24,9 @@
 //  le verdict final vient de l'ecran, pas de cette note.
 // ============================================================
 import { chromium } from "@playwright/test";
-import { writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { writeFileSync, readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { ouvrirCompte, fermerCompte, resoudreCheminChromium } from "./comptes.mjs";
 import { dossierPreuve, wiederholtPruefen, journalEcrituresPoser } from "./aides.mjs";
 import { navigieren, refusGelesen, waehlen } from "../../../../../../scripts/v10/lauf4/ecran/seite.mjs";
@@ -33,6 +34,31 @@ import { supabaseHosts } from "./garde-reseau.mjs";
 
 const BUILD_ATTENDU = "index-Bm9QYjqY.js";
 const NOMS_JEU = ["Alice Muster", "Benoit Muster", "Cem Muster", "Daria Muster", "Elena Beispiel"];
+const M_ID = { "Alice Muster": "M01", "Benoit Muster": "M02", "Cem Muster": "M03", "Daria Muster": "M04", "Elena Beispiel": "M05" };
+
+// ---- Règle A17 de Wilfrid (22h15 réel, relayée par le coordinateur) : la
+// paie est exacte au centime. Les montants attendus pour AUJOURD'HUI (22.10,
+// avant que UP-M03/05.11 et BUERO-M05/06.11 n'entrent en vigueur) sont les
+// SHIFT-GROSS-M0X du recalcul manuel indépendant (checkpoint BASE), déjà
+// concordants à 56/56 avec le contrat -- on ne les recopie pas à la main. ----
+const __dir = dirname(fileURLToPath(import.meta.url));
+function oracleShiftGrossCents() {
+  const d = JSON.parse(readFileSync(join(__dir, "../../SOLL-RECALCUL.json"), "utf8"));
+  const parM = {};
+  for (const l of d.lignes || []) {
+    if (l.checkpoint === "BASE" && /^SHIFT-GROSS-M0[1-5]$/.test(l.id)) {
+      parM[l.id.replace("SHIFT-GROSS-", "")] = l.soll_contrat;
+    }
+  }
+  return parM; // { M01: 17600, ... } en centimes
+}
+function parseEuroCents(txt) {
+  if (txt == null) return null;
+  const m = String(txt).replace(/[^\d,.-]/g, "");
+  if (!m) return null;
+  const n = parseFloat(m.replace(",", "."));
+  return Number.isFinite(n) ? Math.round(n * 100) : null;
+}
 
 function lireBuild(page) {
   return page.evaluate(() => {
@@ -122,10 +148,45 @@ async function main() {
     r.sujets_scannes = [];
     r.jour_plus_de_8h_trouve = null;
 
+    // ---- A17 (Wilfrid, 22h15 reel) : paie exacte au centime pour M01-M05 ----
+    const oracleParM = oracleShiftGrossCents();
+    r.a17_paie_centime = {};
+
     for (const nom of NOMS_JEU) {
       const choix = await waehlen(c.page, ".kf-lt-akt .jw-knopf.w-text", nom).catch((e) => ({ ok: false, grund: e.message }));
       if (!choix.ok) { r.sujets_scannes.push({ nom, erreur: choix.grund }); continue; }
       await c.page.waitForTimeout(600);
+
+      // ---- A17 : lire le contexte affiche (Mitarbeiter + Monat) et le total
+      // Lohnkosten-Gesamt (derniere ligne du panneau Lohnkosten), comparer au
+      // centime pres a l'oracle SHIFT-GROSS-M0X (mois courant = octobre,
+      // AVANT que UP-M03/Buero-M05 n'entrent en vigueur). ----
+      try {
+        const contexteAffiche = await c.page.evaluate(() => Array.from(document.querySelectorAll(".kf-lt-akt .jw-knopf")).map((b) => b.textContent.trim())).catch(() => []);
+        const gesamtTexte = await c.page.evaluate(() => {
+          const panneaux = Array.from(document.querySelectorAll(".ln-panel"));
+          const panneau = panneaux.find((p) => /Lohnkosten/i.test(p.querySelector(".ln-panel-t")?.textContent || "")) || panneaux[0];
+          if (!panneau) return null;
+          const table = panneau.querySelector("table.tbl-karten");
+          const rows = table ? Array.from(table.querySelectorAll("tbody tr")) : [];
+          const last = rows[rows.length - 1];
+          if (!last) return null;
+          const cells = last.querySelectorAll("td");
+          return cells.length ? cells[cells.length - 1].textContent.trim() : null;
+        }).catch(() => null);
+        const mid = M_ID[nom];
+        const ecranCents = parseEuroCents(gesamtTexte);
+        const oracleCents = oracleParM[mid] ?? null;
+        const ecartCents = (ecranCents != null && oracleCents != null) ? (ecranCents - oracleCents) : null;
+        r.a17_paie_centime[nom] = {
+          mitarbeiter_id: mid, contexte_affiche: contexteAffiche,
+          lohnkosten_gesamt_ecran: gesamtTexte, lohnkosten_gesamt_ecran_cents: ecranCents,
+          soll_recalcule_cents_BASE_octobre: oracleCents, ecart_cents: ecartCents,
+          verdict: ecartCents === null ? "NON_COMPARABLE" : (ecartCents === 0 ? "PASS" : "ECART_UN_CENTIME_OU_PLUS"),
+        };
+      } catch (e) {
+        r.a17_paie_centime[nom] = { erreur: e.message };
+      }
       await wiederholtPruefen(async () => {
         const n = await c.page.locator("table.tbl-karten tbody tr").count().catch(() => 0);
         return { ok: n > 0 };
@@ -217,6 +278,20 @@ async function main() {
         ? `La colonne ÜZ affiche ${j.jour.uez} pour le ${j.jour.datum} (${j.sujet}, Std.=${j.jour.std}) -- le regime semble actif contrairement a ce que le code laissait attendre.`
         : `La colonne ÜZ affiche "${j.jour.uez}" (lu comme 0 ou vide) pour le ${j.jour.datum} (${j.sujet}, Std.=${j.jour.std} > 8h). Aucun champ de saisie ÜZ trouve (champ_uez_saisissable=${j.champ_uez_saisissable}). AZK Aufbau pour ce mois : ${j.azk && j.azk.trouve ? j.azk.aufbau : "panneau AZK introuvable"}. CONCORDANT avec le code (nachweis.js, n°282 : uez fige a 0, regime retracte au profit de l'AZK depuis la decision de Wilfrid du 19.08, Wortlaut 154) -- mais la DEMANDE DE WILFRID (23h20) dit explicitement que le ÜZ 'ne marche pas et n'est pas reconnu', ce qui suggere qu'il n'a PAS ete informe de sa propre decision du 19.08, OU qu'il attend desormais un affichage differe (voir l'AZK Aufbau comme preuve visible que les heures SONT reconnues, juste pas payees en Zuschlag). ECART POSE (ABW-LOHN-UEZ-01) : le champ ÜZ affiche 0/vide sans aucune mention visible renvoyant a l'AZK a cet endroit precis du tableau journalier -- un Lohn-Manager qui regarde cette seule colonne croit a tort que les heures sont perdues, alors qu'elles sont (normalement) dans l'AZK Aufbau. Le defaut n'est donc PAS le calcul (qui suit la decision du 19.08) mais la LISIBILITE : rien, sur la ligne du jour elle-meme, ne dit 'ÜZ=0 car reporte en AZK' -- il faut lire un panneau separe pour le comprendre.`;
     }
+
+    // ---- Verdict A17 (synthese) ----
+    const a17Entrees = Object.values(r.a17_paie_centime || {});
+    const a17Ecarts = a17Entrees.filter((e) => e.verdict === "ECART_UN_CENTIME_OU_PLUS");
+    const a17NonComparables = a17Entrees.filter((e) => e.verdict === "NON_COMPARABLE" || e.erreur);
+    r.a17_verdict = a17Entrees.length === 0 ? "AUCUNE_LECTURE"
+      : a17Ecarts.length > 0 ? "ECART_ABW-LOHN-A17-CENTIME-01"
+      : a17NonComparables.length === a17Entrees.length ? "NON_COMPARABLE_TOUS"
+      : "PASS";
+    r.a17_detail = a17Ecarts.length > 0
+      ? `ECART POSE (ABW-LOHN-A17-CENTIME-01) : ${a17Ecarts.map((e) => `${e.mitarbeiter_id} affiche ${e.lohnkosten_gesamt_ecran} (${e.lohnkosten_gesamt_ecran_cents} c) contre un recalcul independant de ${e.soll_recalcule_cents_BASE_octobre} c -- ecart de ${e.ecart_cents} centime(s)`).join(" ; ")}`
+      : a17NonComparables.length > 0
+        ? `Lecture partielle -- ${a17NonComparables.length}/${a17Entrees.length} sujet(s) non comparable(s) (panneau Lohnkosten non lu ou oracle absent pour ce mois) : ne PAS conclure a un PASS global sur cette seule base.`
+        : "Les 5 sujets concordent au centime avec le recalcul independant (SOLL-RECALCUL.json, checkpoint BASE, mois d'octobre).";
 
     r.refus_lu = await refusGelesen(c.page).catch(() => null);
     r.ecritures = ecritures;
