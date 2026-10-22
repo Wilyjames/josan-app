@@ -1,15 +1,11 @@
 {
   "attente_contenu": {
-    "ok": true,
-    "longueur": 760,
-    "versuche": 19
+    "ok": false,
+    "longueur": 0,
+    "versuche": 31
   },
-  "date_input_present": 1,
-  "date_affichee": "2026-11-02",
-  "baustelle_wahl_present": 1,
-  "baustelle_options": [
-    "— an diesem Tag niemand zu zweit —\n✓"
-  ],
-  "musterstadt_a_selectionnable": 0,
-  "texte_vorschlaege": "🎯\nVORSCHLÄGE (0)\nBAUSTELLE\n— an diesem Tag niemand zu zweit —\n▾\n🔄 Analyse aktualisieren\nDie Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund.\n⚖️ Szenarien vergleichen\nSzenarien A–D\nDieselbe Analyse unter vier Umweg-Einstellungen: je mehr Gruppen, desto weniger Fahrzeuge und desto größer der Umweg. Ein Vergleich, keine Entscheidung.\n🎯\nKeine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden."
+  "date_input_present": 0,
+  "baustelle_wahl_present": 0,
+  "capture_erreur": "locator.screenshot: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"fg.vorschlaege\"]')\u001b[22m\n",
+  "texte_vorschlaege": null
 }
