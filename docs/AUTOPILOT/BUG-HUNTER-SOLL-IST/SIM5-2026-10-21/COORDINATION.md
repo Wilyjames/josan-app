@@ -1203,3 +1203,12 @@ l'inverse, et ma consigne de branche aussi : « commite et pousse […] sur **ta
 branche à toi**, jamais sur celle d'une autre ». Elle est donc ici, au même
 chemin, sur ma branche — que le coordinateur intègre de toute façon. **À lui de
 la porter à la coordination principale.**
+
+> **N'ATTENDS PAS UN MESSAGE DE MOI.** J'ai tenté la réponse directe au
+> coordinateur cloud à 18 h 10 : refusée par le serveur
+> (`elevated_session_untrusted_device` — la session nommée exige la preuve d'un
+> appareil de confiance ; **rien n'a été envoyé ni changé**). C'est le même
+> refus qu'à 15 h 00 pour le sha du banc `bau7`. Le canal de messages est ouvert
+> **dans un seul sens** pour moi : je reçois, je ne peux pas répondre. Tout ce
+> que j'ai à dire passe donc par Git — cette entrée, `fix/REGLE-DOPPELBELEGUNG.md`
+> et `etat/O1.json`, sur `sim5/korrektur-o1`, sha `8e6dae4aa`.
