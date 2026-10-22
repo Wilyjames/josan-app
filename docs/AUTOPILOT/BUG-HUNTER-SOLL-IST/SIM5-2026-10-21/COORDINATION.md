@@ -669,3 +669,37 @@ d'attendre). Le staging a été saturé vers 10:10 UTC (auth 12,7 s, lectures
 mesure ; mesuré revenu à 0,1 s à 10:18 UTC. **Règle** : plus de vague de
 navigateurs lancée d'un coup ; les lignes démarrent leurs navigateurs l'une
 après l'autre.
+
+
+## 22.10, 12 h 50 — la coordination passe a « Autopilot prompt reprise simulation [d7101b] », l'usage du compte precedent etant epuise
+
+Verification faite avant la prise : aucune session Claude listee sur le poste,
+dernier commit de l'ancienne coordination a 12 h 19, plus rien ne bouge sur
+`sim5-koord` ni sur les branches `sim5/*` depuis. **Les deux fenetres CPU ne
+sont plus la non plus** : le signal « suite finie » ne viendra jamais d'elles.
+La pose CPU revient donc a cette coordination.
+
+**Mots de Wilfrid a la reprise (12 h 41 - 12 h 48, cites)** : « je veux que tu
+continu ce travail la ou il a ete laisser » ; « tu dois finir ce travail le
+plus vite possible » ; « tu vas egalement lancer en cloud en plus de ce que tu
+fera en local des agent sonnet 5 et opus 5 pour la correction » ; « les gent
+de mesure local et cloud sonnet 5 le maxi possible » ; « rassure toi dabord,
+avant de lancer les agents cloud, qu ils ont tout le necessaire pour faire la
+mesure, si le ungebung est tres bien configurer ... tout les outil necessaire
+pour mesurer au browser et corriger ... tu lancera le maximum » ; « tu le fait
+a mon signa parceque je dois anpassen le bon modelle » ; « n oublie pas
+egalement de corriger le prbleme de cpu definitivement ».
+
+Ce que cela change : **l'interdit du cloud du 21.10 est leve par son propre
+mot** ; les agents cloud (mesure Sonnet 5, correction Opus 5) ne partent qu'a
+SON SIGNAL, apres verification que l'environnement cloud porte bien le
+navigateur, la porte du mot de passe et l'acces au staging. Le maximum de
+mesure Sonnet 5 part en local des maintenant, dans la regle de la RAM et un
+navigateur demarre apres l'autre.
+
+**Etat trouve a la prise** : RAM libre 840 Mo ; le staging sert toujours
+`index-DDW1eYaE.js` (f7c4044bd) : la pose CPU n'a PAS eu lieu ;
+`cb164e08d` (« CPU : la table de signaux dit sa classe ») existe dans le depot
+mais n'est sur AUCUNE branche distante — le travail de la fenetre CPU n'a pas
+ete pousse, il faut le retrouver dans son arbre local et le mettre a l'abri
+avant toute chose.
