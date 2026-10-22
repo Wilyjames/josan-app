@@ -1,0 +1,16 @@
+{
+  "konto": "p-rolle-lohn",
+  "quand": "2026-10-22T18:35:53.543Z",
+  "instance": "ORDRE PAIE n°2 (ÜZ) -- preuve a l'ecran avant correction, ABW-LOHN-UEZ-01 si FAILED",
+  "build_servi": "index-Bm9QYjqY.js",
+  "clause143_buero_elena": {
+    "ok": false,
+    "requete_pendante": true,
+    "note": "aucune table rendue sous 30 s sur /loehne -- BLOCKED_ENV, pas d'insistance"
+  },
+  "navigation": {
+    "ok": true,
+    "grund": "écran /lohnauto"
+  },
+  "erreur_en_cours_de_route": "onglet Nachweis introuvable"
+}
