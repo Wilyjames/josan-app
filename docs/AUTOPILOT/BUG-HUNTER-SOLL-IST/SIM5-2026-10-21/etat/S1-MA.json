@@ -10,7 +10,7 @@
     "p-sim5-m04",
     "p-sim5-m05"
   ],
-  "maj_le": "2026-10-22T16:41:49.637700",
+  "maj_le": "2026-10-22T16:44:15.239285",
   "build_servi_a_la_derniere_mesure": "index-DDW1eYaE.js (f7c4044bd) -- retour arriere confirme 16h20, COORDINATION.md fusionne depuis sim5/kampagne",
   "reprise_de_cette_passe": "Reprise a 2026-10-22T~12:40Z (suite de la passe coupee a 08h45Z). Pose : fetch+checkout, npm ci OK, merge --no-edit origin/sim5/kampagne (UN conflit resolu : DEMANDES-MA.jsonl, union ligne a ligne dedoublonnee ; puis un second merge sans conflit). Lu CONSIGNES-SIM5.md en entier (dont §0 bis 14h30 leve du verrou qualifications, 14h45 portee complete) et COORDINATION.md jusqu'a 15h55.",
   "lot_3_s054_rejoue_et_abw_nomme": {
@@ -84,5 +84,12 @@
     "constat": "X16-LANG M01 x2 (16h35:50 et 16h38:16, build_servi index-DDW1eYaE.js confirme bon monde post-rollback, plus de 15 min apres 16h20 donc hors fenetre cache ~4min) : nav onglet Plan timeout 45-46s les deux fois.",
     "portee": "Charge/connectivite residuelle non couverte par les deux fenetres deja nommees par la coordination (CPU 15h40-16h20, cache post-rollback ~4min). Aucun ecart produit invente.",
     "prochaine_action": "attendre un signal explicite de vague passee ou de diagnostic clos avant de rejouer S056-M05 et X16-LANG une 3e fois."
+  },
+  "lot_9_scripts_prepares_sans_navigateur": {
+    "statut": "ecrits et verifies (node --check), PAS ENCORE EXECUTES -- en attente de la fin de la charge residuelle (BLANC-S1-MA-chap-balayage-001)",
+    "chap14-s070-uebergabe-annehmen.mjs": "section UEBERGABE AM EINSATZORT BESTAETIGEN -- voll(Alles annehmen)/refus(Ablehnen, motif Pflicht) ; verifie la presence de la carte avant tout geste, repond conclusion=discordance si absente (voir S070-M0x/S071-M0x/S068.P03)",
+    "chap14-s071-ruecknahme.mjs": "section NOCH BEI MIR -> Zurueckbringen -- genere un PNG 1x1 jetable pour le champ photo (Pflicht), retour complet par defaut, verifie pending apres reload",
+    "x142-cloche.mjs": "cloche MA -- ancres confirmees par lecture de NotificationBell.jsx (schale-glocke/-knopf/-ruf/-panel) ; ouvre, releve le texte du panneau, referme ; aucune action ecrivante",
+    "reste_a_ecrire": "x141-menu-recherche-lien.mjs (S141 : chantier+personne par menu/recherche/lien deja copie, changement de periode, rechargement, retour ; S141.N02 lien interdit ne doit pas ouvrir) -- mecanisme de recherche/lien cote MA pas encore identifie dans App.jsx, a investiguer avant d ecrire ce script"
   }
 }
