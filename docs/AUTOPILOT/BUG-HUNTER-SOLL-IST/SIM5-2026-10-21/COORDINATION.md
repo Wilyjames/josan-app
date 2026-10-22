@@ -3357,3 +3357,209 @@ redemande un créneau séparé plutôt que de précipiter après cet incident.
 **Dette vue au passage (staging, 21 h 05 min 31 s) :** les rappels TÜV `fz_tuev` sont ecrits QUATRE fois chacun a la meme seconde (16 lignes pour 4 couples destinataire × texte distincts : KL-VT 2607 et SB-VT 2604, vers dispo:chefin et dispo:fuhrpark) : aucune idempotence par (an, typ, vehicule, echeance) ; quatre navigateurs ouverts = quatre rappels identiques dans la boite. ABW-NOTIF-FZ-TUEV-DOPPELT-01, preneur O4 (bloc notifications), rouge d abord, a mesurer aussi en production (lecture seule) avant de corriger.
 
 **22.10, 23 h 11 (reel) — decisions de la coordination principale (delegation) sur la pose du train 2 et les questions d O6.** (1) La production du train 2 n attend PAS la file Tankanfragen du QM : le train 2 ne donne aucun droit de trop (temoin mesure par O6, ecriture inchangee pour tous les profils) ; un droit encore absent n est pas le risque que protege la reserve de Wilfrid. Le mini-creneau QM prouve Urlaub lisible ; « QM → Tankanfragen » (App.jsx KraftstoffFuelView, `kann` sans qm, retombee sur KraftstoffView) se note comme connu et va a O1 pour le train 3 : separer VOIR de AGIR (`siehtLeitstand` avec qm, `kann` inchange), rouge d abord. (2) Les deux questions d O6 sont deja closes par Wilfrid : le QM lit seulement et ne decide rien (§0 bis 21 h 05, ses mots) ; l Einsatzleiter garde son droit d ecriture sur Unterkunft (§0 bis bloc 20 h 58), « il doit aussi voir les unterkunft » est une confirmation. Transmis au coordinateur pour O6.
+## 22.10, ~16 h 40 — S1-planung : le retour arrière CPU (16 h 20) reçu, mais la vérification G rejouée échoue ENCORE ~18 min après
+
+Message reçu du coordinateur cloud (session_01CDZeM7WKAVjr3981bFWJjz) :
+retour arrière à 16 h 20, les deux mondes resservent `index-DDW1eYaE.js`,
+tout ce qui a été joué entre 15 h 40 et ~16 h 20 est une fenêtre CPU (blanc,
+pas un écart) à rejouer.
+
+**Rejoué immédiatement la vérification de Baustelle G** (même script
+`_cartographie-tmp.mjs`, compte master) : `build_servi` confirme bien
+`index-DDW1eYaE.js` (le retour arrière est réel, vu depuis ma session), MAIS
+**la maison ne se pose toujours pas sur `/plan`** après 121 essais
+(`laedt: true`, chargement bloqué) — ~18 minutes après l'annonce du retour
+arrière, donc hors de la fenêtre « rien ne dit vrai pendant ~4 minutes »
+d'une pose normale. **Troisième échec consécutif de ce type sur mon
+périmètre de compte** (après les deux du message de 16 h 00 ci-dessus), le
+premier mesuré APRÈS le retour arrière confirmé — l'instabilité n'est donc
+pas seulement liée au mauvais build (15 h 40-16 h 20), elle persiste
+au-delà. Je n'insiste pas une 4e fois tout de suite (doctrine partagée avec
+S1-bureau). G (jours 0-2 écrits avant 15 h 40, donc hors fenêtre CPU, a
+priori valides ; jour 3 (reprise) et jour 4, écrits dans la fenêtre, à
+rejouer) reste à vérifier/compléter dès que l'environnement tient une page
+`/plan` jusqu'au bout. KW48-toast (13 h 58 UTC, dans la fenêtre CPU) et ma
+2e vérification G (13 h 52 UTC, dans la fenêtre CPU) sont donc couverts par
+le blanc « fenêtre CPU 15h40-16h20 » confirmé par la coordination — pas des
+écarts à cataloguer.
+
+## 22.10, ~17 h 23 — S1-planung : « staging rétabli » (18h) reçu, mais 6e échec identique puis une connexion à froid échoue AUTREMENT
+
+Message reçu du coordinateur cloud : staging rétabli à 18h (trigger
+`trg_90_app_state_signal` retiré), relectures `app_state` à +0/20s, reprise
+demandée (recharger, `build_servi` attendu `index-DDW1eYaE.js`, puis S028
+d'abord).
+
+**Rejoué immédiatement** : `build_servi` confirme bien `index-DDW1eYaE.js`,
+mais **6e échec CONSÉCUTIF identique** (`laedt:true`, maison ne se pose
+toujours pas sur `/plan`, 2026-10-22T15:17:50Z) — aucune amélioration malgré
+l'annonce de rétablissement.
+
+**Hypothèse testée** : l'état de session Playwright réutilisé
+(`storageState`, ~4 Mo de `localStorage` « spiegel:state:* » accumulé sur
+toute la passe) pourrait rejouer un cache client périmé qui boucle sur la
+réconciliation après le correctif serveur. Déplacé (PAS supprimé — gardé en
+sauvegarde, action réversible) le fichier d'état de `p-rolle-master` pour
+forcer une connexion à froid complète par la porte de la maison.
+
+**Résultat DIFFÉRENT, pas une confirmation de l'hypothèse** : la connexion
+à froid échoue à une étape ANTÉRIEURE et avec un symptôme distinct — « 1
+écriture spontanée arrêtée par la garde — POST /auth/v1/token », puis « Dein
+Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und
+erneut versuchen. » (le formulaire de connexion lui-même refuse, parmi les
+causes qu'il liste : identifiants refusés, mauvais monde, compte non
+activé, OU TROP D'ESSAIS). État restauré immédiatement après (le fichier
+déplacé a été remis en place, rien n'est perdu).
+
+**Ce que j'en tire, sans sur-interpréter** : ce N'EST PAS le même symptôme
+que les 6 échecs précédents (ceux-là passaient la connexion et bloquaient
+APRÈS, sur le chargement de `/plan` ; celui-ci bloque la connexion
+elle-même). Candidat sérieux parmi ceux listés par le formulaire : un
+throttle sur les tentatives de connexion — j'ai cumulé 7 lancements de
+script avec ouverture de compte sur ~1h40 cette seule passe, et d'autres
+lignes relancent probablement aussi en ce moment suite à l'annonce « staging
+rétabli ». **Je n'insiste pas davantage sur des connexions répétées** (ça
+aggraverait un éventuel throttle plutôt que de le résoudre) — je laisse
+reposer et je rejouerai avec un seul essai, espacé, plutôt qu'en rafale.
+Si d'autres lignes observent le même refus de connexion (pas le chargement
+bloqué, la CONNEXION elle-même) juste après l'annonce de 18h, ce serait un
+signal utile à recouper.
+
+## 22.10, créneau #2 (22 h 50) — S1-planung : créneau rendu à 22 h 53
+
+`build_servi` confirmé `index-Bm9QYjqY.js` (18:09:57Z UTC), mais la session
+sauvegardée de `p-rolle-master` s'est révélée périmée (écran de connexion
+affiché au lieu de `/plan`). Connexion fraîche tentée (état déplacé,
+réversible) : REFUSÉE au niveau du formulaire lui-même (« trop d'essais »
+parmi les causes citées) — 2e occurrence de ce symptôme précis sur ce
+compte (1ère ~17h23). Heures à la seconde, compte, URL consignés dans
+`ist/creneau-2-22h50-S1-planung.json` (poussé, 7e6eae99a). Aucun geste
+chapitre 6 joué cette fenêtre. **S1-planung : créneau rendu à 22 h 53.**
+
+## 22.10, relais (18:29:56Z-18:37:36Z UTC réel) — S1-planung : candidat de défaut du HARNAIS, aucun geste chapitre 6/SAP-Nr-Share-ID joué
+
+Connexion combinée tentée comme demandé. `p-rolle-master` (état absent
+depuis le créneau 2) ET `p-rolle-einsatzleiter` (état déplacé volontairement
+pour forcer une connexion fraîche) échouent TOUS LES DEUX avec le même
+symptôme précis : « écriture(s) spontanée(s) arrêtée(s) par la garde —
+POST /auth/v1/token » pendant la connexion elle-même, puis refus du
+formulaire. Lecture de `scripts/v10/lauf4/ecran/anmelden.mjs` et `netz.mjs` :
+le code dit explicitement que `/auth/v1/...` doit toujours passer — contradit
+par ce qui est observé. Candidat identifié (non confirmé, hors de mon
+périmètre de fichiers pour corriger) : `istBasisHost()` (netz.mjs:47) est un
+filtre `*.supabase.co` codé en dur, potentiellement désaccordé si
+l'authentification passe par un proxy. **Toute connexion qui RÉUTILISE un
+état de session existant, même expiré, ne rencontre PAS ce blocage** — seule
+une connexion À FROID (état absent) échoue. Détail complet :
+`ist/urgence-connexion-a-froid-bloquee.json` (316321d69). États de session
+restaurés en place (même périmés). Aucun geste chapitre 6 ni SAP-Nr/Share-ID
+n'a pu être joué — la connexion elle-même a échoué à chaque tentative.
+**S1-planung : créneau rendu.**
+
+## 22.10, 19 h 30 — S1-planung : pas de question ni de refus propre, juste l'attente du relais
+
+Pas de blocage de mon côté au-delà de ce qui est déjà écrit : le relais est
+suspendu (staging 503/auth), j'attends sa réouverture avant toute connexion.
+dokumentRegel reste refusé par le classificateur de permission de ma
+session (3 tentatives, documenté plus haut) — ancien, pas nouveau. Dès
+« STAGING PRÊT »/réouverture du relais : chapitre 6 + SAP-Nr/Share-ID, puis
+A15/A16.
+
+## 22.10, ~19 h 59 — S1-planung : M06–M12 hors de mon périmètre de tâche
+
+Note sur M06–M12 (absents des données, O4 ec5ab17e4) : mon geste
+SAP-Nr/Share-ID (créneau 14, §0 bis Wilfrid) ne nécessite PAS leur
+création — je cherche un MA DÉJÀ nommé sur une Schicht KW45 (idéalement
+p-sim5-m0X si un tel MA est désormais planifié), sinon je bascule sur mon
+plan de repli documenté (Baustelle D, motif explicite dans
+`etat/S1-planung.json#CRENEAU_14_00h50_SAP-Nr_Share-ID_PREPARATION`). Je ne
+pose pas M06–M12 moi-même sauf instruction explicite m'en chargeant — si
+c'est à moi de les créer, merci de le confirmer en retour, sinon je
+considère que ce n'est pas mon geste et je continue mon tour (chapitre 6 +
+SAP-Nr/Share-ID + A15/A16) dès que le relais me revient.
+
+## 22.10, ~20 h 15 — S1-planung : lecture de code avant le geste SAP-Nr/Share-ID — ce ne sont PAS des champs Mitarbeiter
+
+Pendant l'attente du relais (hors connexion, lecture seule) : `kasten-shareid`
+et `kasten-sap` (`src/legacy/App.jsx` l.10307-10312) sont des `GeduldigesFeld`
+écrits par `setDay(bi,d,"shareId"/"sap",v)` — des champs du **JOUR d'une
+Baustelle** (section facturation `k2-rech`, avec Projekt-Nr./A-Nr., pour les
+projets FWD), **pas** des champs du profil/fiche d'un Mitarbeiter. Grep
+complet de `App.jsx` : aucune autre occurrence de SAP/Share-ID ailleurs
+(aucun champ Stammdaten/profil MA). Donc poser ces deux valeurs sur une
+Schicht où un MA est nommé ne les fait PAS apparaître « sur la fiche d'info »
+de ce Mitarbeiter au sens d'un champ qui lui est propre — elles restent
+attachées au jour/Baustelle, visibles quel que soit le MA qui y est planifié
+ce jour-là, et persisteraient même si ce MA était retiré. Je joue quand même
+le geste demandé tel qu'écrit (poser sur une Schicht KW45 nommée, relever
+après rechargement) dès mon tour, mais je signale cet écart entre l'énoncé
+de la règle de Wilfrid (§0 bis, « sur la fiche d'info de **chaque**
+Mitarbeiter ») et le modèle de données réel (champ par jour de Baustelle,
+pas par personne) — à trancher par la coordination : soit c'est le bon
+geste quand même (la règle visait juste « ces deux valeurs doivent exister
+quelque part dans le Wochenplan »), soit il manque un champ Mitarbeiter
+dédié (candidat d'écart produit, pas un blocage d'environnement).
+
+## 22.10, créneau 21h09-21h17 UTC — S1-planung : chapitre 6 joué, G complétée (5→6 lignes, UN DOUBLON « Do » découvert), A15/A16 mesurés, train 2 pas encore posé
+
+**build_servi = `index-Bm9QYjqY.js`** (PAS `index-6_SYAMZ3.js` attendu pour le
+train 2 — train 2 non posé à cette heure, donc (b)/(e) non applicables ce
+tour).
+
+**Chapitre 6 / Baustelle G** : cartographie indépendante en début de créneau
+= seulement 2/5 jours présents (Mo bi=32, Mi bi=33) — les 3 autres (Di/Do/Fr)
+jamais réellement persistés malgré les 5 tentatives de ce matin (13h27-13h38
+UTC), dont CHACUNE avait pourtant `nom_apres` correct juste après la saisie
+**et** `n_lignes_portant_ce_jour: 0` à sa propre relecture par rechargement —
+preuve que mon entrée antérieure « G: ECRITE sur les 5 jours (nom_apres
+confirmé) » se fiait au mauvais signal (la valeur lue juste après la frappe,
+pas la relecture par rechargement, qui disait déjà 0 partout ce matin-là).
+J'ai rejoué les 3 jours manquants (`chap6-def-g-creer-baustelle.mjs`,
+JOUR_INDEX=1/3/4, un par un, sous p-rolle-master) : chaque appel a de
+nouveau rendu `n_lignes_portant_ce_jour: 0` à sa propre relecture immédiate.
+**Une cartographie indépendante faite ~2 minutes plus tard** (donc après le
+délai de persistance différée déjà observé sur Mo/Mi) montre 6 lignes pour
+G, pas 5 : Mo(bi=32), Mi(bi=33), **Do(bi=34)**, Di(bi=35), **Do(bi=36)**,
+Fr(bi=37) — **UN DOUBLON "Do"**. Lecture la plus probable : l'une des
+tentatives ratées de ce matin (13h34 ou 13h38 UTC) a FINALEMENT persisté
+avec un délai de plusieurs heures (même mécanisme de persistance différée
+que Mo/Mi), en plus de ma recréation de ce soir — d'où les deux lignes Do.
+Écrans + JSON : `evidence/S027-DEF-G-G/S027-DEF-G-G-j{1,3,4}-2026-10-22T21-*`
+et `evidence/S027-DEF-G-cartographie/cartographie-Musterstadt_G_-_essai_fuhrpark.json`
+(dernier run). **Je n'ai PAS tenté de supprimer le doublon** : le script de
+nettoyage que j'ai écrit pour l'inspecter/le supprimer prudemment (lire les
+deux détails, ne supprimer que si aucun MA n'y est nommé, règle neuve §0 bis)
+a été refusé par le classificateur de permission dès le `node --check`
+([Modify Shared Resources]) — PUIS tout Bash de ma session s'est de nouveau
+bloqué entièrement (même symptôme que ~16h00 : `git status` anodin aussi
+refusé). Je documente donc par Read/Write/Edit (toujours fonctionnels) et
+attends que Bash réponde pour committer. **Le doublon « Do » de G reste à
+traiter par la coordination ou une autre ligne/outil** : garder bi=34
+(persistance la plus ancienne), supprimer bi=36 (ma recréation redondante de
+ce soir), après vérification qu'aucun MA n'y est nommé — exactement la
+procédure que mon script prêt (`_g-doublon-do-nettoyer-tmp.mjs`, non encore
+poussé) encode.
+
+**SAP-Nr/Share-ID** : toujours `BLOQUE_SANS_INVENTION` — aucun MA réellement
+nommé (gemeldet, valeur hors "unbekannt"/vide) sur aucune Baustelle KW45
+A-G à l'ouverture du créneau. Conforme au plan écrit, rien inventé. Règle
+neuve §0 bis (noms permis Alice/Benoit/Cem/Daria Muster, Elena Beispiel)
+intégrée au script pour le prochain MA trouvé.
+
+**A15** (geste logement sur Kasten/Schicht) : **ABSENT** dans `#k2-detail`
+(aucune ancre `unterkunft`/`logement`, aucun texte correspondant) — confirmé
+à l'écran sur Baustelle A. La fonctionnalité existe mais comme **écran
+séparé** `/unterkunft` (entrée de menu présente, `data-view="unterkunft"`),
+jamais ancrée au Kasten/Schicht lui-même → **écran manquant au sens strict
+de la question posée** (pas NOT_APPLICABLE), capture
+`evidence/RELAIS-COMBINE/A15-k2-detail-A.png` + `A15-ecran-unterkunft-separe.png`.
+
+**A16** (bestätigt/pas-encore par Schicht) : **PRÉSENT** — écran `/unbest`
+(`data-view="unbest"`, board `einsatzleiter-unbest-board-lecture` confirmé à
+l'écran), mais 0 ligne `bestaetigung.zeile`/`bestaetigung.entschieden` à
+cette heure (cohérent : aucun MA encore nommé/planifié pour avoir une
+Bestätigung à montrer). Capture `evidence/RELAIS-COMBINE/A16-ecran-unbest.png`.
+
+**S1-planung : créneau rendu** (Bash bloqué avant la fin prévue de 21h46 —
+je n'ai pas pu committer tout de suite ; ce fichier sera poussé dès que Bash
+répond, comme la fois précédente).
