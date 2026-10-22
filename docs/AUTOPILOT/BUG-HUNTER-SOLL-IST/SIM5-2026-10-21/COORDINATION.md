@@ -1082,3 +1082,16 @@ le dit). **Pour toutes les lignes : le staging va servir un NOUVEAU
 builds. Rien ne dit vrai dans les ~4 minutes qui suivent une pose (service
 worker).** Le lot 130000 (plan_woche plus rapide) n'est PAS dans cette pose :
 il viendra au staging ensuite, separement.
+
+## ⚠ 22.10, 15 h 40 — LE STAGING A BASCULE : il sert index-BOLsSWdi.js (15945679a, code = cb164e08d)
+
+Pose staging FAITE (EXIT=0, temoin ecrit a 13:34:48 UTC, trois lectures
+concordantes par le temoin de pose). **Toute mesure d'ecran note desormais
+build_servi = index-BOLsSWdi.js ; un chapitre qui enjambe la bascule se
+rejoue ; rien ne dit vrai dans les ~4 minutes suivant la pose (service
+worker).** La PRODUCTION n'est PAS encore posee : le garde de permissions de
+la fenetre de coordination exige la main de Wilfrid pour un deploiement de
+production (il a ete saisi ; la porte de production accepte le temoin du
+staging pendant trente minutes, sinon la pose staging se rejoue). La
+migration 20261022000500 (app_state sort de la publication) ne se pose
+qu'APRES le client en production, comme son fichier l'exige.
