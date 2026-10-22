@@ -28,7 +28,7 @@
 // ============================================================
 import { FS_SKALA, SEITE_SKALA, FONT_STACK, FONT_MONO } from "../styles.js";
 import { UI_LOKAL_KEY } from "./geraete-schluessel.js";
-
+import { anzeigeStand, anzeigeSchreiben } from "./geraete-konto.js";
 /** Les crans, en pour cent. Du plus petit lisible au très grand. */
 export const SCHRIFT_STUFEN = [80, 90, 100, 110, 125, 140, 160, 180, 200];
 export const SCHRIFT_STANDARD = 100;
@@ -181,12 +181,19 @@ export function schriftAnwenden(wurzel, u) {
 export { UI_LOKAL_KEY };
 export const UI_LOKALE_FELDER = ["theme", "fs", "fsProzent", "schrift", "lang"];
 
-/** Le réglage d'affichage de CET appareil. {} si rien, ou si le navigateur refuse. */
+// 21.10.2026 · DÉCISION DE WILFRID, lecture (c) — PAR COMPTE, SUR L'APPAREIL.
+// « Chacun retrouve SON choix sur CE poste ; le compte suivant n'hérite plus
+// de rien. » Wortlaut 207 et 208 tiennent entiers : rien ne monte au serveur,
+// la clef ne change ni de nom ni de forme pour ses lecteurs. Le cloisonnement
+// se dit à UN SEUL endroit, `geraete-konto.js` — trois autorités pour un fait,
+// c'est le défaut du 13.09. Les cinq accès de ce fichier passent par lui.
+const GERAET = () => globalThis.localStorage;
+
+/** Le réglage d'affichage de CET appareil, POUR LE COMPTE CONNECTÉ. {} si
+ *  rien, si le compte n'a rien choisi ici, ou si le navigateur refuse. */
 export function lokaleAnzeige() {
   try {
-    const roh = globalThis.localStorage && globalThis.localStorage.getItem(UI_LOKAL_KEY);
-    const o = roh ? JSON.parse(roh) : null;
-    if (!o || typeof o !== "object") return {};
+    const o = anzeigeStand(GERAET());
     const aus = {};
     for (const k of UI_LOKALE_FELDER) if (o[k] != null) aus[k] = o[k];
     return aus;
@@ -227,23 +234,26 @@ export function lokaleAnzeige() {
  *  CE QUI NE CHANGE PAS : `lokaleAnzeige()` ne remonte toujours QUE
  *  `UI_LOKALE_FELDER`, donc rien d'étranger n'entre dans l'objet `ui` ;
  *  `ohneAnzeige()` retire toujours ces cinq champs de ce qui part au
- *  magasin partagé. Aucun garde ne s'affaiblit. */
+ *  magasin partagé. Aucun garde ne s'affaiblit.
+ *
+ *  21.10.2026 — ET LA LECTURE FRAÎCHE EST DÉSORMAIS CELLE DU COMPTE CONNECTÉ.
+ *  Le corps de la relecture-fusion-réécriture n'a pas changé de nature : il a
+ *  changé de PROPRIÉTAIRE. `anzeigeSchreiben` le joue sur la case de la
+ *  personne, pas sur la case du poste, et ce qui est garé pour les autres
+ *  comptes traverse l'écriture intact — un écrivain ne peut pas l'atteindre,
+ *  puisque les deux champs réservés ne lui sont jamais montrés. Les trois
+ *  leçons ci-dessus tiennent donc mot pour mot, une case plus bas. */
 export function lokaleAnzeigeSchreiben(u) {
-  try {
-    let o = {};
-    try {
-      const roh = globalThis.localStorage && globalThis.localStorage.getItem(UI_LOKAL_KEY);
-      const frisch = roh ? JSON.parse(roh) : null;
-      if (frisch && typeof frisch === "object" && !Array.isArray(frisch)) o = { ...frisch };
-    } catch { /* une clé illisible ne fait pas perdre le geste en cours */ }
+  return anzeigeSchreiben(GERAET(), (o) => {
     // Un champ absent de `u` est RETIRÉ, comme avant : c'est ainsi que
-    // `lokaleAnzeigeLoeschen` rend la main au standard de la maison.
+    // `lokaleAnzeigeLoeschen` rend la main au standard de la maison. Et `o`
+    // est la lecture FRAÎCHE des champs du compte connecté, pas un objet
+    // neuf : ce qui ne nous appartient pas reste (D5, P3, P5, R18).
     for (const k of UI_LOKALE_FELDER) {
       if (u && u[k] != null) o[k] = u[k]; else delete o[k];
     }
-    globalThis.localStorage.setItem(UI_LOKAL_KEY, JSON.stringify(o));
-    return true;
-  } catch { return false; }
+    return o;
+  });
 }
 
 // ------------------------------------------------------------
@@ -268,28 +278,18 @@ export const UI_MENUE_FELD = "menue";
  *  appareil n'a rien choisi » et « il a choisi de ne rien replier ». */
 export function lokalesMenue() {
   try {
-    const roh = globalThis.localStorage && globalThis.localStorage.getItem(UI_LOKAL_KEY);
-    const o = roh ? JSON.parse(roh) : null;
-    if (!o || typeof o !== "object") return null;
-    const m = o[UI_MENUE_FELD];
+    const m = anzeigeStand(GERAET())[UI_MENUE_FELD];
     return m && typeof m === "object" ? m : null;
   } catch { return null; }
 }
 
 /** Range le réglage de menu sur CET appareil, sans toucher au reste de la clé. */
 export function lokalesMenueSchreiben(m) {
-  try {
-    let o = {};
-    try {
-      const roh = globalThis.localStorage && globalThis.localStorage.getItem(UI_LOKAL_KEY);
-      const vorher = roh ? JSON.parse(roh) : null;
-      if (vorher && typeof vorher === "object") o = { ...vorher };
-    } catch { /* idem : une clé illisible ne coûte pas le geste */ }
+  return anzeigeSchreiben(GERAET(), (o) => {
     if (m && typeof m === "object") o[UI_MENUE_FELD] = m;
     else delete o[UI_MENUE_FELD];
-    globalThis.localStorage.setItem(UI_LOKAL_KEY, JSON.stringify(o));
-    return true;
-  } catch { return false; }
+    return o;
+  });
 }
 
 /** Ce qui a le droit de partir dans le magasin PARTAGÉ : tout sauf l'affichage. */
@@ -348,14 +348,6 @@ export function lokaleAnzeigeLoeschen(feld) {
     // `josan:anzeige` partaient a la premiere remise au standard, sans un mot.
     // C'est le defaut que `lokaleAnzeigeSchreiben` et `lokalesMenueSchreiben`
     // ont deja repare le 30.09 (D5) ; cette troisieme ecriture etait restee nue.
-    let l = {};
-    try {
-      const roh = globalThis.localStorage && globalThis.localStorage.getItem(UI_LOKAL_KEY);
-      const v = roh ? JSON.parse(roh) : null;
-      if (v && typeof v === "object") l = { ...v };
-    } catch { /* une cle illisible ne coute pas le geste */ }
-    delete l[feld];
-    globalThis.localStorage.setItem(UI_LOKAL_KEY, JSON.stringify(l));
-    return true;
+    return anzeigeSchreiben(GERAET(), (l) => { delete l[feld]; return l; });
   } catch { return false; }
 }

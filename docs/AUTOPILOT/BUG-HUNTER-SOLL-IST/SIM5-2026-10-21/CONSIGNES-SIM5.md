@@ -1,0 +1,676 @@
+# SIM5 · les consignes communes aux douze sessions
+
+Lis ce fichier en entier avant ton premier geste, puis `PERIMETRES-SIM5.md` pour
+ta ligne, puis `RUN.md`. Tout chemin ci-dessous part de
+`docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/`, appelé **RUN**.
+
+## 0. L'ordre du jour, qui commande tout le reste
+
+Wilfrid, 21.10.2026 : **« la campagne doit être axée directement sur la preuve à
+l'écran avant la correction, ensuite directe du Abweichung et du blanc en même
+temps ».**
+
+Deux règles en sortent, et elles passent avant tout ce qui suit.
+
+**La preuve d'écran vient avant la correction.** Aucune ligne ne corrige sur une
+lecture de code, sur un soupçon, sur un test seul ni sur un raisonnement : il
+faut d'abord l'écart **vu à l'écran du staging**, niveau `BROWSER_STAGING`, avec
+son fichier de preuve. Un candidat statique reste un candidat tant qu'un écran ne
+l'a pas montré ; il vit dans `STATIC-CANDIDATES-<ligne>.md` et ne compte dans
+aucun total. L'ordre est : **écran → écart prouvé → contre-épreuve → test rouge →
+correctif → vert → écran à nouveau.** On ne saute pas le premier maillon parce
+qu'on a compris la cause en lisant le code.
+
+**Le blanc se traite en même temps que l'écart.** Une case vide est un résultat,
+pas une absence de résultat : une instance `NOT_RUN`, un `BLOCKED_ENV`, une
+assertion rendue `null`, une sous-action du texte source sans preuve, une
+fonction attendue par le contrat et introuvable à l'écran — tout cela est **du
+blanc**, et il se ferme dans le même geste que l'écart, pas « plus tard ».
+
+Concrètement : une mesure rend **deux colonnes**, les écarts et les blancs, et
+nomme chaque blanc avec sa cause exacte (objet pas encore créé, date pas encore
+atteinte, droit manquant, écran introuvable, fonction non livrée). Une
+correction prend l'écart **et** le blanc qui l'accompagne : si une étape a échoué
+parce qu'un écran n'existe pas, le correctif ne se contente pas de réparer le
+message d'erreur, il nomme la non-implémentation et la ferme si son contrat
+existe. Un blanc qu'on laisse derrière soi se lit plus tard comme un vert : c'est
+exactement ce que cette campagne cherche à éviter.
+
+Ce qui ne peut pas se fermer tout de suite — une date pas encore venue, une
+décision de Wilfrid, un acte externe — reste ouvert **nommé**, dans
+`RUN/BLANCS.jsonl` (`{"id":"…","ligne":"S3","cause":"…","ferme_quand":"…"}`), et
+la ligne continue sur ce qui ne dépend pas de lui.
+
+**Et il en découle ceci, dit par Wilfrid le même jour : « les Opus ne commencent
+le travail que quand il va falloir corriger ».** Les sept lignes de correction
+ne font **aucune relecture de code, aucune liste de candidats, aucun correctif
+d'avance**. Elles se posent, vérifient qu'elles savent lancer un test, puis
+attendent. Tant qu'aucun écart prouvé à l'écran et contre-vérifié ne tombe dans
+leur périmètre, elles ne font rien — et ne rien faire est alors le bon travail.
+Chercher des défauts dans le code avant que l'écran en ait montré un, c'est
+remplir la campagne de suspicions que personne n'a vues : exactement ce que
+l'ordre du jour écarte.
+
+> **⚠ Ce fichier prime sur ton brief de départ.** Quatre lignes de correction
+> (O1, O2, O3, O4) ont reçu un brief écrit AVANT cet ordre, qui leur demandait
+> une relecture adverse de leur périmètre et un fichier
+> `STATIC-CANDIDATES-<ligne>.md`, et à O2 un rapprochement des règles. **Ces
+> instructions sont retirées.** Ne fais pas cette relecture, n'écris pas ce
+> fichier : pose-toi, vérifie que tu sais lancer un test ciblé et le Gate Sweep
+> d'une porte, écris-le dans `RUN/etat/<ligne>.json`, et arrête-toi. Le
+> rapprochement des règles (`PARAMETRES-GELES.json`, `SOLL-ABGLEICH.md`) est
+> porté par la ligne de mesure S1, qui le joue à l'écran : il n'appartient à
+> aucun correcteur.
+
+**21.10 au soir — un ordre donné puis repris dans la même demi-heure : les sept
+lignes restent FERMÉES, et le temps réel se joue autrement.** Le premier mot de
+Wilfrid : « lance deja les opus qui corrige les fehler en temps reel ». Le
+second, qui tranche : « non ce n est pas une bonne idee les opus en veille il
+vont consommer le nutzung pour rien ». Ce qui reste du premier ordre, c'est le
+**temps réel** ; ce que le second retire, c'est la **veille payante**. La règle
+finale :
+
+- **Aucun Opus ouvert sans écart en main.** Une session ouverte qui attend
+  consomme le Nutzung pour rien — et une session ouverte sans travail trouve du
+  travail, ce qui est pire.
+- **La veille est gratuite.** La coordination tient un guetteur git (un script,
+  pas un agent) sur les branches des cinq mesures : au premier `ABW-*` poussé
+  dans `RUN/ist/*` ou `RUN/ROUTAGE.jsonl`, elle ouvre **dans la minute** la
+  ligne de correction dont le périmètre reçoit la cause, l'écart dans son brief.
+- **Ouvrir ne coûte plus de temps de pose.** Les sept arbres `josan-sim5-o1` à
+  `o7` sont posés d'avance sur leurs branches `sim5/korrektur*`, jonction
+  `node_modules` et `.env` compris : la ligne qui ouvre commence à la cause,
+  pas au checkout.
+- Tout le reste du paragraphe ci-dessus tient : pas de relecture statique, pas
+  de correctif d'avance, aucun compte staging pour un correcteur, aucun
+  déploiement, la fermeture d'une étape reste à la ligne de mesure.
+
+## 0 quater. L'épisode des sessions en double est CLOS — ne te retire pas
+
+Il a existé ce matin deux sessions par ligne, et `ARBITRAGE-DEUX-S1.md`
+demandait aux reprises de se retirer. **Elles l'ont fait, et c'est allé trop
+loin** : Wilfrid avait entre-temps fermé les sessions d'origine, si bien que
+plus personne ne bâtissait le monde. La campagne est restée deux heures à
+l'arrêt, aucun chapitre joué.
+
+**Tu es la seule session de ta ligne. Ne te retire pas, ne cède ta ligne à
+personne, va travailler.** Wilfrid l'a confirmé avant chaque lancement.
+
+La règle de fond tient toujours : **un compte n'appartient qu'à une seule
+ligne**, et tu n'ouvres jamais celui d'une autre. Mais ne t'arrête que sur une
+**preuve** qu'une autre session agit sur TES comptes — un jeton volé, une
+écriture que tu n'as pas faite, un objet du scénario en double. Un soupçon ne
+suffit pas, et l'existence de `ARBITRAGE-DEUX-S1.md` n'est pas une preuve : il
+raconte un épisode terminé.
+
+## 0 ter. Le journal des bascules — à relire avant de clore un chapitre
+
+Une autre fenêtre déploie l'application pendant que nous mesurons. **Chaque
+fichier de mesure porte son `build_servi`, lu sur la page** : c'est ce qui
+distingue une mesure valide d'une mesure prise à cheval sur deux codes.
+
+| Heure (Berlin) | Build servi | Commit | Ce qui change |
+|---|---|---|---|
+| 21.10, 05 h 51 | `index-BvEHn-A8.js` | `185da26c5` | clause 552 : Material dans la Schicht du Mitarbeiter, « 200 ARB » devient « 200 HELFER » |
+| 21.10, 11 h 24 | `index-C4T0R-zg.js` | `263e32aa0` | clause 553 : l'empreinte de la fonction se compare par code, les confirmations Helfer ne se relisent plus « geändert » |
+| 21.10, ~12 h 40 | — | — | **ANNONCÉE PUIS REPORTÉE**, rien n'est parti : la suite du lot 554 rendait EXIT=1 |
+| 21.10, **13 h 06 min 56 s — FAITE** | `index-CpZ1VDes.js` | `ac3d9d4ba` | clause 554, voir ci-dessous |
+
+**Le build servi est maintenant `index-CpZ1VDes.js` (`ac3d9d4ba`)**, et la
+campagne est recalée dessus. Confirmé par deux mesures indépendantes : la mienne
+(lecture des deux mondes toutes les vingt secondes — staging à 13 h 06 min 36 s,
+production à 13 h 06 min 56 s) et celle de la fenêtre qui a publié (témoin de
+staging à 13 h 06 min 21 s, wrangler rendu à 13 h 06 min 47 s, trois lectures
+concordantes par monde). **Les octets de `/assets/index-CpZ1VDes.js` servis par
+les deux mondes sont identiques** — vérifié par empreinte de mon côté, par
+comparaison au `dist` local du sien. Deux mondes peuvent servir le même *nom* de
+paquet sans servir le même *code* : c'est la vérification qui sépare les deux.
+
+**Ne crois pas une heure annoncée : crois le `build_servi` que tu lis sur ta
+page.** L'annonce de 12 h 40 n'a pas eu lieu, celle de 13 h 15 est partie à
+13 h 06.
+
+**⚠ Ce que la bascule du lot 554 a changé, et qui n'est donc pas un défaut :**
+
+1. **La ligne Material change de forme** dans la Schicht du Mitarbeiter et dans
+   le texte WhatsApp : désormais « Warnkegel 3 Stück, Vorhaltung (LKW 7) », les
+   lignes séparées par « ; ». Concerne le chapitre 14 et tout écran de Schicht
+   vu par un salarié. Une forme relevée avant 12 h 40 n'est plus la forme
+   attendue après.
+2. **Une Sollbesetzung enregistrée sous un ancien sigle ne peint plus la Schicht
+   incomplète.** Concerne le chapitre 6.
+
+   > **⚠ Correction du 21.10 à 19 h 25 : ce paragraphe disait une chose fausse,
+   > et c'est S4 qui l'a mesurée au lieu de la croire.** J'avais écrit que nos
+   > cinq salariés ne jouent pas `200`, donc que la fixture était épargnée. La
+   > conclusion tient, mais **la raison était fausse** : deux de nos cinq codes
+   > sont eux aussi renommés par `normFunktion` — `250 BE` devient `250 BAE` et
+   > `400 ATWS B` devient `400 ATWS BED`. Trois salariés portent un sigle
+   > renommé dans leurs qualifications : M01 et M03 (`250 BE`), M05 (`250 BE` et
+   > `400 ATWS B`). Leur **fonction active** reste `150 SA`, inchangée.
+   >
+   > Ce qui nous épargne **aujourd'hui**, c'est autre chose : la fixture ne
+   > porte aucun Kostenmodell ni aucune Pauschale, donc il n'y a rien à
+   > ré-appliquer.
+   >
+   > **⚠⚠ ET CETTE EXEMPTION A UNE DATE DE PÉREMPTION, fixée par Wilfrid le
+   > 21.10 : « dans le jeu il doit avoir les coûts, tout doit être simulé ».**
+   > Le monde du jeu ne reste pas sans coûts : **le chapitre 25 les crée.**
+   > S121 fait saisir une dépense manuelle par la Verwaltung, S122 fait entrer
+   > au Statistiker ses propres coûts dans le Kostenmodell, S123 les affecte,
+   > S124 relit l'inventaire, S125 rend la Rentabilität je Baustelle puis le
+   > Wirtschaft. Les coûts de la fixture — matériel, carburant, logement,
+   > véhicule, formation, PSA, coûts manuels, chantier par chantier —
+   > **doivent être SAISIS DANS L'APPLICATION**, pas seulement exister dans un
+   > fichier. C'est une simulation d'entreprise, pas une feuille de calcul.
+   >
+   > **Donc, dès que le chapitre 25 est joué, « il n'y a rien à ré-appliquer »
+   > devient faux.** Une Pauschale portant un ancien sigle s'appliquerait de
+   > nouveau, et le Gewinn je Baustelle baisserait sans qu'aucun geste ne
+   > l'explique. La ligne qui joue le chapitre 25 relit donc cette mise en garde
+   > **avant de saisir le premier coût**, et celle qui mesure la rentabilité
+   > regarde le `build_servi` avant de conclure à un écart.
+   >
+   > C'est la forme d'erreur la plus coûteuse de cette campagne : **un fait
+   > d'absence se périme plus vite qu'un fait de présence.** « Il n'y a aucun
+   > coût dans le monde » était vrai à 19 h 25 et cessera de l'être au
+   > chapitre 25.
+   >
+   > **Ce qui reste à voir à l'écran**, car cette mesure est au moteur et ne dit
+   > rien de l'affichage : la Sollbesetzung au chapitre 6 et le Gewinn je
+   > Baustelle au chapitre 25. `src/lib/sollBesetzung.js` a changé dans cette
+   > bascule.
+3. **Le Gewinn par Baustelle peut baisser** si une Pauschale du Kostenmodell
+   porte un ancien sigle : elle s'applique de nouveau. Concerne le chapitre 25
+   et les oracles de rentabilité. **Si un montant de rentabilité change entre
+   deux lectures sans qu'aucun geste ne l'explique, regarde d'abord le
+   `build_servi` avant d'écrire un écart.**
+
+### Le lot « Lager et unités » (clause 555) — POSÉ le 21.10 à 18 h 52
+
+**Build servi par les deux mondes : `index-DDW1eYaE.js`, commit `f7c4044bd`.**
+Confirmé par ma propre lecture des deux mondes, et les octets de
+`/assets/index-DDW1eYaE.js` sont **identiques des deux côtés** (empreinte
+`a961e452…`) — deux mondes peuvent servir le même *nom* de paquet depuis deux
+builds différents, c'est cette vérification qui les sépare.
+
+Il a fallu quatre suites complètes pour y arriver, et le chemin vaut d'être
+retenu : un rouge réel dans le code (un onglet neuf qui tombait sans ses
+données), un deuxième réel (vingt-cinq libellés sans traduction), un
+dépassement de 20 s sous charge qui passait en 883 ms au calme, et le rouge du
+DNS. **Deux des quatre ne parlaient pas de l'application mais de l'atelier.**
+
+Le lot est parti avec **un rouge assumé** — le banc du DNS — sur décision de
+Wilfrid, le banc intact et la raison écrite. Les annonces de 12 h 40, 13 h 15,
+18 h 05, 18 h 20 et 18 h 40 n'ont pas eu lieu : **crois le `build_servi` que tu
+lis sur ta page, jamais une heure annoncée.**
+
+> **Un vrai trou a été trouvé et bouché AVANT la pose, grâce à ce que cette
+> campagne mesure.** La coordination avait demandé : que se passe-t-il si un nom
+> se cale sur le **mauvais** article ? Réponse de la fenêtre qui publie : le
+> rattachement par début de clé allait **dans les deux sens**, si bien que
+> « ATWS Zollner Tandem » se rattachait à « ATWS Zollner » — alors que les mots
+> en plus nomment justement une autre variante. Le besoin partait sur l'article
+> voisin, **sans un mot à l'écran**.
+>
+> Corrigé en `8a20bc4e8` : le début ne rattache plus que dans un sens, un nom
+> du plan **plus court** que l'article. Un nom plus long reste une question.
+> Cinq cas de banc tiennent désormais les voisins séparés, dont deux articles
+> sur une même clé qui ne se volent pas, et une alerte qui ne met pas les 50 m
+> d'un « Tandem » sur l'article voisin même en stock.
+>
+> **Et le stock ne peut pas glisser, même au pire :** le rattachement n'écrit
+> que la ligne du **plan**, jamais un mouvement. Un mouvement prend l'article du
+> **QR scanné**. Un mauvais rattachement fausserait une pénurie ou une
+> proposition, pas un `artikelStand`. Le seul chemin vers un mouvement passe par
+> une proposition acceptée par un humain qui lit le nom de l'article.
+>
+> Pour le chapitre 14, cela veut dire : **une ligne « nicht im Lagerbestand »
+> sur un nom plus long que l'article est le comportement voulu**, pas un écart.
+
+Il ne fait **pas** partie de la bascule de 13 h 15. Il arrivera plus tard, avec
+sa propre fenêtre. Il touche directement le **chapitre 14** et les oracles de
+matériel ; lis ceci avant de les mesurer, et surtout avant d'écrire un écart.
+
+**Ce qui va bouger, et qui n'est donc pas un défaut :**
+
+1. L'alerte « Materialprüfung vor Einsatz erforderlich » rendra **moins de
+   lignes et des chiffres plus bas** : une Vorhaltung compte désormais **le plus
+   gros jour**, pas la somme des jours (130 m sur trois jours font 130, plus
+   390). L'unité s'affichera (« fehlt 260 m »). Une ligne Box peut apparaître
+   pour un ATWS planifié avec des Box.
+2. « nicht im Bestand » **disparaîtra** pour une simple variante d'orthographe
+   d'un article qui existe : les noms qui se ressemblent sont désormais
+   rattachés (`Sh2 Scheiben` = `SH2 Scheibe`, `EG` = `Erdungsgarnitur`…).
+3. Un nom tapé au Kasten **se calera sur l'article** au moment de la saisie.
+4. Un septième onglet apparaîtra à l'écran Material, « Lager-Abgleich »
+   (ancre `mat-volet-abgleich`), avec un outil d'uniformisation des noms qui
+   **n'écrit rien sans un clic humain**.
+
+**Ce qui ne doit PAS bouger, et qui est donc un vrai écart si ça bouge :** les
+mouvements (`bewegungen`), `artikelStand`, `imLager`, les Rückgaben, les retours
+partiels, et **la conservation du stock** — stock disponible plus quantités
+détenues reste égal au stock initial, hors perte ou transfert documenté, et un
+retour répété ne crée pas de stock. Nos oracles `MATERIAL-STOCK-ISSUED` (3),
+`MATERIAL-STOCK-PARTIAL` (5), `MATERIAL-STOCK-RETURNED` (10),
+`PSA-STOCK-DELIVERED` (15) et `PSA-COST` (2000) reposent dessus.
+
+⚠ **Le rattachement des noms est le point à surveiller.** La règle annoncée est
+« un seul article, sinon rien » : un nom ambigu reste non rattaché. Si une
+saisie du jeu se calait sur **le mauvais** article, la conservation du stock
+casserait sans que rien ne le dise — c'est le défaut qu'il faut attraper, et il
+ne ressemblera pas à un message d'erreur.
+
+**Que faire d'un chapitre qui enjambe une bascule :** il se rejoue. Ne le ferme
+pas, note le blanc avec sa cause (`bascule <heure>, build <ancien> → <nouveau>`)
+et reprends-le sur le build stable. Après chaque bascule, la coordination fond
+la nouvelle tête dans `sim5/kampagne` : `git fetch origin && git merge
+origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
+
+## 0 bis. Les décisions de Wilfrid, déjà tranchées
+
+**22.10 au matin — Wilfrid : « decide tt selon tn vorschlag », « va y jusqu'à
+la fin », « s'il y a des écrans manquants tu corriges et construis »,
+« maximise les agents Sonnet 5 pour mesure et Opus 5 pour correction ».**
+La coordination tranche donc selon sa recommandation — sauf production, droit
+et déploiement, qui restent au mot de Wilfrid. Tranché ce matin :
+
+1. **Le monde se bâtit en trois lignes, plus en une.** Les dix comptes de S1
+   se partagent, chaque compte à une seule ligne : **S1-bureau** (verwaltung,
+   chefin, teamleiter — branche `sim5/kampagne`), **S1-planung**
+   (einsatzleiter, master — `sim5/kap-06-planung`), **S1-ma** (les cinq
+   `p-sim5-m0*` — `sim5/kap-ma`, qui joue aussi toute la file
+   `DEMANDES-MA.jsonl`).
+2. **Le chapitre 6 d'abord.** Les chantiers A/B/C n'existent pas, et cinq
+   trains l'ont prouvé à l'écran : c'est la clef de voûte. S1-planung le joue
+   en premier sous `p-rolle-einsatzleiter`, après UNE tentative à froid. Si
+   le compte refuse encore la connexion, **S027-S031 se jouent sous
+   `p-rolle-master` en acteur de substitution, écrit dans chaque instance**
+   (comme S007/S009 hier), et le refus d'einsatzleiter devient un écart
+   `bloquant`, porté à la correction. On ne laisse pas toute l'histoire
+   arrêtée derrière un compte.
+3. **Un écran ou une fonction manquants se construisent.** Une instance qui
+   échoue parce que l'écran, le bouton ou la fonction que le contrat décrit
+   n'existe pas n'est plus seulement classée NON-IMPLÉMENTATION : la ligne de
+   correction du périmètre la CONSTRUIT, au plus petit, dans le vocabulaire et
+   les composants de la maison, depuis le texte du contrat — rouge d'abord
+   comme pour tout correctif. Une règle d'argent ou de droit qu'aucun texte ne
+   tranche reste un SOLL_TO_DECIDE, que la coordination tranche désormais
+   selon sa recommandation et écrit ici.
+4. **Les mesures faites sur des substituts se rejouent.** Le train Material a
+   joué ses sorties sur trois Baustellen réelles faute de A/B/C : ses PASS
+   valent pour le mécanisme, pas pour l'histoire ; le chapitre 14 se rejoue
+   sur A/B/C dès qu'ils existent.
+5. **S2 a cassé deux PASS du chapitre 1** (S002-M01 et S002-M05, non portés
+   par leurs preuves) : S1-bureau corrige `kapitel-01.json` selon
+   `ist/gegenprobe-kapitel-01.json`. La contre-épreuve fait son travail.
+6. **`src/styles.js` passe à O8, « la feuille », pour le lot de ce matin**,
+   O1 gardant `App.jsx`, `AuthGate.jsx`, `schale`, `navigation` : deux
+   écrivains, deux fichiers. La règle du gabarit vaut pour O8 mot pour mot.
+7. **Le cloisonnement par compte de `josan:anzeige` et `josan:navigation`**
+   (décision (c) d'hier) vit dans `src/lib` : il est à O2.
+8. **Trois verdicts « pas un écart » d'O7 sont confirmés** : le fil de
+   discussion au téléphone est un maître-détail (le Soll dit atteignable, pas
+   visible) ; le défileur horizontal des filtres de tâches est une forme
+   voulue ; la coupure d'un titre saisi par un humain dans une liste est
+   acceptée quand le texte entier est atteignable (attribut `title` et
+   panneau de détail). Le sélecteur fermé `jw-wert` suit la même règle : il
+   peut couper une DONNÉE si la liste ouverte la montre entière.
+
+**21.10, 22 h 20 — Wilfrid délègue : « decide tt selon tn vorschlag ». Deux
+décisions tombent, selon les recommandations qui lui étaient posées :**
+
+1. **La boucle du Wortlaut 455 se réécrit** (`src/lib/lohn.js:655-667`) pour
+   parcourir les minutes réellement écoulées : les majorations de la nuit de
+   25 h se comptent EXACTES (8,250 h de nuit réelle cette nuit-là, et le sens
+   de mars pareil), et **l'attribution du JOUR ne change pas** — le texte du
+   455 reste la loi de l'attribution. Le blanc `BLANC-O2-X18-ZUSCHLAG-01` se
+   ferme par ce geste. O2 le porte, rouge d'abord.
+2. **La langue d'un profil de bureau : lecture (c)** — `josan:anzeige` se
+   cloisonne **par compte, sur l'appareil**. Chacun retrouve SON choix sur CE
+   poste ; le compte suivant n'hérite plus de rien. Wortlaut 208 tient (« la
+   langue se change aussi localement ») : X14-ACCOUNT-02 se corrige ainsi, et
+   X12-PERSIST-01 se ferme « c'est la règle, pas un défaut » pour le volet
+   inter-appareils. `josan:navigation` (récents, favoris), versée au même
+   dossier par O1, suit le même cloisonnement : un choix par personne et par
+   poste. Le blanc `BLANC-O1-01` se ferme par ce geste. O1 le porte dans son
+   lot groupé.
+
+Et les traductions marquées douteuses (turc posé sans locuteur, pluriel
+polonais à marque unique) restent posées telles quelles, le doute écrit dans
+les fix : une relecture par locuteur est un blanc nommé, pas un bloqueur.
+
+**La nuit du changement d'heure se compte en heures ÉCOULÉES — tranché par
+Wilfrid le 21.10 au soir.** Son mot : « Tranche en heures écoulées : la nuit du
+25.10 compte le temps réellement écoulé (la nuit fait 9 h de présence réelle),
+pour le repos et la paie. Écris-le au Soll et fais faire les trois gestes. »
+Cela ferme `SOLL-TO-DECIDE-X18-DST-01` (le dossier complet — les deux lectures
+chiffrées, les six lieux dans le code, le banc G2 qui ne voyait rien — est dans
+`BLANCS.jsonl` de la branche `sim5/korrektur-o3`, preuves
+`evidence/ABW-X18-DST-01/`).
+
+Le Soll, désormais : **une vacation et un repos qui enjambent un changement
+d'heure se comptent en temps réellement écoulé.** La nuit du 24 au 25.10.2026 :
+la vacation 22:00–06:00 vaut 9 h brutes (540 min ; 495 nettes avec la pause de
+la maison), et le repos sa 22:00 → di 08:30 vaut 11:30 h, donc AUCUN constat
+« <11h Ruhe ». Fin mars, la nuit de 23 heures suit la même règle, en sens
+inverse. La lecture déjà écrite dans `ruheVerstoesse`
+(`src/lib/woche.js:1101-1139`) devient la loi de la maison ; les jumelles à
+l'horloge (`arbzgMessung`, `arbzgMap`, `netMinutes`) s'alignent sur elle.
+
+Les trois gestes, dans cet ordre :
+
+- **① O2, lancé** : aligner les lectures dans `src/lib` (`arbzg.js`,
+  `planungsAssistent.js`, `lohn.js`/`netMinutes` pour la paie), rouge d'abord,
+  et étendre le banc G2 pour qu'il croise AUSSI `ruheVerstoesse` — ajouter une
+  garde est permis, l'affaiblir jamais. Causes hors `src/lib`
+  (`durchfuehrung/differenz.js`, `zeitbefund/abrechnung.js` et son
+  `MINUTEN_MAX = 1440`) → `ROUTAGE.jsonl` vers O3.
+- **② O1, en file** : écrire la règle en toutes lettres sur `/plan` quand la
+  semaine affichée porte un changement d'heure (`App.jsx`, remplacer jamais
+  insérer). Part quand la ligne O1 a rendu son lot X12/X14 en cours.
+- **③ O6, en file** : les clefs et leurs six textes dans `src/i18n.js`, le
+  nombre interpolé, jamais dans la clef. Part quand la ligne O6 a rendu son
+  lot X16.
+
+⚠ Et une conséquence à vérifier : si un oracle du Soll porte une vacation qui
+enjambe cette nuit-là, il suit la décision — le recalcul du Soll (S4,
+coordination) se rejoue après ①, et un oracle qui bouge pour cette raison n'est
+pas un écart, c'est la décision qui s'applique.
+
+**Tout doit être simulé, les coûts compris — 21.10 au soir.** Son mot : « dans
+le jeu il doit avoir les coûts, tout doit être simulé ». Les montants de la
+fixture ne sont pas un tableau de référence à comparer de loin : ils se
+**saisissent dans l'application**, par le profil qui en a le droit, au chapitre
+où le scénario le prévoit. Les coûts de chaque chantier (matériel, carburant,
+logement, véhicule, formation, PSA, coûts manuels), les recettes, le modèle de
+coûts du Statistiker et ses affectations entrent dans Josan comme le ferait
+l'entreprise. Une rentabilité calculée sur des coûts jamais saisis ne mesure
+rien.
+
+Conséquence pratique : aucune ligne ne note « BLOCKED » un coût au motif que la
+fixture le donne déjà. Le chiffre de la fixture est l'**attendu** ;
+l'application doit le produire après qu'on l'y a mis.
+
+Elles priment sur toute lecture du contrat qui dirait autre chose, et elles sont
+réversibles d'un mot de lui. Une contradiction nouvelle ne s'arbitre pas ici :
+elle se rend en `SOLL_TO_DECIDE`, avec les deux textes cités.
+
+**Le modèle LNW — tranché le 21.10 vers 12 h 40, lecture (b).** Le scénario veut
+trois comportements par chantier — A en LNW numérique, B en scan papier signé,
+C contesté puis corrigé — alors que les trois sont chez **un même client** et
+que, dans Josan, le type de LNW est un champ **du client**
+(`lnwTypFuerKunde`, `src/lib/kunden.js`), pas du chantier.
+
+Mot de Wilfrid : « un seul client, un seul type de LNW, et le scan papier de B
+comme choix manuel à l'envoi ».
+
+Donc : **une seule fiche client `KUNDE-MUSTER`, un seul `lnwTyp`**, et aucune
+fiche client supplémentaire créée pour arranger le scénario. Le chantier A joue
+le gabarit numérique proposé. Le chantier B joue **le refus du gabarit à
+l'envoi** et le dépôt d'un scan signé : c'est un geste humain, indépendant du
+champ `lnwTyp`, et c'est lui qu'on éprouve. Le chantier C joue le gabarit
+numérique, sa contestation et sa version corrigée.
+
+La ligne qui mesure le chapitre 17 ne compte donc **pas** comme un écart le fait
+que le type ne diverge pas par chantier : c'est la décision. En revanche, si
+l'envoi n'offre **aucun** moyen de refuser le gabarit et de déposer un scan à la
+place, c'est un vrai écart — et c'est exactement ce que cette décision met à
+l'épreuve.
+
+## 1. Se poser
+
+```
+export TZ=Europe/Berlin
+git fetch origin
+git checkout -B <ta branche> origin/sim5/kampagne
+npm ci
+```
+
+⚠ Une session cloud démarre sur `main`, **des milliers de commits en retard**.
+La vraie tête est `origin/bugs947/integration` = `185da26c5`, dont
+`sim5/kampagne` descend. N'audite, ne corrige, ne mesure jamais `main`.
+
+⚠ Le conteneur tourne en **UTC**, le dépôt suppose **Berlin**. `TZ=Europe/Berlin`
+dans toute commande qui date quelque chose.
+
+`npm ci` suit le lockfile. **Ne mets jamais une dépendance à jour pour obtenir du
+vert.** S'il échoue sur `xlsx` (tarball `cdn.sheetjs.com` refusé par le réseau),
+dis-le : c'est un blocage d'environnement, pas un défaut de Josan, et une douzaine
+de fichiers de tests ne tourneront pas. Tests : `npx vitest run <fichiers> --maxWorkers=1`.
+Jamais la suite complète : c'est la coordination qui la joue.
+
+## 2. Les sources du Soll
+
+| Fichier | Ce qu'il est |
+|---|---|
+| `RUN/paket/02-SOLL-144-ETAPES.json` | le contrat : 144 étapes, 436 instances, 783 assertions, 80 contrôles profil × salarié, 20 transversaux, 56 oracles |
+| `RUN/paket/03-FIXTURE-5-MA.json` | les identités, dates, montants, objets, variantes |
+| `RUN/SOLL-RECALCUL.json` | les 56 oracles recalculés depuis la seule fixture, 56/56 concordants |
+| `RUN/paket/00-SOURCE-SIMULATION.pdf` | la source humaine |
+| `docs/ANFORDERUNGEN-WORTLAUT.md` | les exigences au mot de Wilfrid |
+
+**Tu ne réécris jamais le Soll d'après ce que fait le code.** Une contradiction
+entre la fixture et une règle documentée de Josan se rend en `SOLL_TO_DECIDE`,
+avec les deux textes cités. Wilfrid tranche lui-même toute règle d'argent, de
+droit ou de rémunération. Les montants du jeu sont des choix de banc semés dans
+un monde d'exercice : ce ne sont pas des règles d'entreprise à changer.
+
+## 3. Le monde de jeu, et la frontière
+
+Jeu : **staging en ligne** `https://josan-app-staging.josan-cockpit.workers.dev`,
+base Supabase du staging (ref `sbiwnyrmfroabvnbjslj`).
+
+**La PRODUCTION (`josan-cockpit.de`, Supabase ref `uvtruhrykxkvjutbzkup`) ne
+reçoit aucune requête de jeu et aucune écriture de test.** Le harnais porte une
+garde réseau (`RUN/scripts/sim5/garde-reseau.mjs`) : seules l'origine du staging
+et sa base répondent, tout le reste est abandonné et noté. Pose-la sur chaque
+contexte de navigateur, et vérifie-la avant de jouer.
+
+⚠ **N'exécute jamais un script de `scripts/v10` « pour voir s'il démarre », ni
+avec `--help`.** Deux pièges payés par cette maison : `rollen-konten.mjs` sans
+`--staging` crée des comptes de test **en production** ; `be-treiben.mjs` lance
+un tour complet sur n'importe quel argument inconnu. Lis l'en-tête d'un outil et
+cherche sa cible par défaut dans sa source avant de l'appeler.
+
+## 4. Les comptes : la règle la plus dure de cette campagne
+
+Le refresh token Supabase **tourne à chaque chargement de l'app**. Deux sessions
+sur un même compte se volent leur jeton et se déconnectent mutuellement.
+
+**`PERIMETRES-SIM5.md` donne à chaque session la liste exacte des comptes qui
+lui appartiennent. Tu n'ouvres JAMAIS un compte qui n'est pas dans ta liste**,
+même pour une seconde, même pour vérifier.
+
+Les cinq comptes salariés `p-sim5-m01` à `p-sim5-m05@josan-test.invalid`
+appartiennent à **S1 seule**. Si ta mesure a besoin d'un écran vu par un
+Mitarbeiter, écris une ligne dans `RUN/DEMANDES-MA.jsonl`
+(`{"de":"S3","quoi":"…","instance":"…","demande_le":"<ISO>"}`), pousse, et
+continue autre chose : S1 la joue et dépose la preuve.
+
+Le mot de passe de campagne se lit dans la variable d'environnement
+`JOSAN_V10_KAMPAGNE_PASSWORT`. **Ne l'affiche jamais, ne l'écris dans aucun
+fichier, journal ou rapport, ne le passe pas en argument de ligne de commande ni
+dans un `page.evaluate`.** Seule sa longueur peut être mentionnée. S'il est
+absent : arrête-toi et dis-le, ne contourne pas. Les états de session portent un
+jeton : ils vivent hors du dépôt.
+
+Porte de connexion de la maison : `scripts/v10/oeil/vt2609-anmeldung.mjs`
+(`anmeldenVt2609ImFenster`, `geheimnisLesen`), enveloppée par
+`RUN/scripts/sim5/porte.mjs`. Quatre causes rendent la même phrase « le
+formulaire est encore là » : mot de passe refusé, adresse inconnue, quota de
+sécurité, fenêtre trop pressée. Lis le bandeau `.jg-err` / `[role=alert]` et
+attends jusqu'à 45 s par demi-seconde avant de conclure.
+
+## 5. Mesurer à l'écran
+
+- Joue chaque sous-action **sous le profil du chemin source**, jamais
+  l'Administrator à la place d'un autre métier.
+- Par instance : état avant, geste réel, relecture **après rechargement**, vue du
+  collègue destinataire, et les refus attendus que le contrat nomme.
+- Les instances `DENY` prouvent un refus (S079-M02 et S079-M04 ne sont pas Sakra ;
+  S089 : M03 est responsable LN de B, les autres ne le deviennent pas parce
+  qu'ils sont Sakra ailleurs). **N'ajoute jamais un rôle ou une affectation pour
+  faire passer une contre-épreuve.**
+- Une assertion vaut `actual: true` **seulement si tu l'as observée**. Sinon
+  `false` avec ce que tu as vu, ou `null` si elle n'est pas observable, en disant
+  pourquoi. **Ne recopie jamais l'attendu dans l'observé.**
+- Pièges de lecture d'écran : « Wird geladen » n'est pas un écran vide ; un 200 ne
+  prouve pas une page ; vise les ancres de la maison (ids, `data-*`) plutôt que
+  les mots, car les cinq salariés jouent en allemand, français, turc, polonais et
+  roumain ; un clic sur l'emballage ou hors écran passe sans rien faire, donc
+  relis toujours l'effet.
+- Niveaux de preuve : `BROWSER_STAGING` pour un geste d'écran. `ENGINE`, `PGLITE`
+  et `STATIC` ne ferment jamais à eux seuls une étape d'écran.
+
+Statuts : `PASS`, `FAILED`, `BLOCKED_ENV` (cause nommée), `BLOCKED_CALENDAR`,
+`SOLL_TO_DECIDE`, `NOT_RUN`. Un prérequis manquant à cause d'une autre session
+donne `BLOCKED_ENV` avec la cause, et tu continues les cas indépendants.
+
+## 6. Le calendrier, sans jamais toucher l'horloge
+
+Ni `page.clock`, ni `Date` falsifiée : une fausse date casse aussi `supabase-js`,
+qui rafraîchit son jeton en boucle jusqu'au 429.
+
+T0 est le jour réel à Berlin. La semaine de paie FIN est du **02 au 06.11.2026**,
+les absences de B les **10 et 11.11**, la clôture du mois dès le **30.11**. Tout
+acte que l'app réserve à une date déjà passée reste `BLOCKED_CALENDAR` **avec la
+preuve du refus**. Le Check-in (S051) et la vue Sakra (S079) veulent une mission
+du jour entre 08:00 et 16:30 : résous T0 au jour où tu les joues et note-le.
+
+## 7. Les preuves
+
+Sous `RUN/evidence/<id>/` : captures PNG de l'élément utile seulement, relevés
+JSON ou texte, requêtes d'écriture (méthode, chemin, statut — **jamais un
+en-tête ni un jeton**). Une preuve est un fichier réel et non vide.
+
+⚠ **Aucune capture ne doit montrer une personne autre que les cinq salariés du
+jeu** (Alice Muster, Benoit Muster, Cem Muster, Daria Muster, Elena Beispiel) :
+le staging porte des fiches réelles importées. Vise l'élément, ou masque.
+
+## 8. Un écart
+
+```
+{ "id": "ABW-<instance>-<n>", "instance": "…", "assertion": "…",
+  "soll": "…", "ist": "…", "impact": "…", "bloquant": false,
+  "repro": "la recette, pas à pas" }
+```
+Dans `repro`, **la recette sans ton raisonnement sur la cause** : un autre agent
+doit pouvoir la rejouer sans être orienté. `bloquant: true` seulement si la suite
+de l'histoire ne peut plus se jouer.
+
+**Aucun écart n'entre au compte des défauts démontrés sans reproduction exécutée
+et contre-vérification par un agent distinct.** Les confirmations par simple
+lecture de code restent dans une liste séparée (`RUN/STATIC-CANDIDATES.md`).
+
+## 9. Corriger (sessions Opus seulement)
+
+Dans cet ordre, sans en sauter un :
+1. **Reproduire** l'écart soi-même, depuis l'affirmation et le contrat, sans
+   chercher le raisonnement du découvreur. Non reproduit = non corrigé.
+2. **Trouver la cause** (appelants, repositories, `src/lib`, migrations, Edge
+   functions), en lisant les preuves d'écran.
+3. **Écrire D'ABORD un test vitest ordinaire et minimal qui échoue sur le code
+   actuel, pour la bonne raison.** Sortie gardée en `RUN/evidence/<abw>/fix/rouge.txt`.
+   Un correctif sans rouge préalable n'en est pas un.
+4. **Corriger la cause** par le plus petit changement cohérent — la cause, pas le
+   symptôme.
+5. **Rejouer** le même test (`vert.txt`), les tests voisins du domaine, et le Gate
+   Sweep des portes touchées (`node scripts/v10/gardes/gate-sweep.mjs --tor <porte>`,
+   puis `npx vitest run src/__tests__/gate-sweep --maxWorkers=1`). **Aucun ancien
+   vert ne se perd.**
+6. Écrire `RUN/fix/<abw>.md` : cause, test, fichiers, sorties rouge et vert,
+   contrôles du Gate Sweep concernés.
+
+### Les interdits, sans exception
+
+Ne masque jamais un rouge : pas de suppression ni d'affaiblissement d'une
+assertion existante, pas de `skip`/`todo`/`it.fails`, pas de timeout haussé, pas
+de valeur de repli qui cache, pas d'oracle, de fixture, de snapshot ou de
+registre régénéré pour effacer un écart, pas de `KRITERIEN` ni d'exemption du
+Gate Sweep touchés, pas de `src/diagnose/*.json` édité à la main. **Les plafonds
+de cette maison ne montent jamais.**
+
+⚠ **REMPLACER, JAMAIS INSÉRER** dans `src/legacy/App.jsx` (22 000 lignes) et dans
+tout fichier source cité par numéro de ligne par les artefacts du LAUF 4
+(`docs/AUTOPILOT/VT2609/LAUF-4/` : liens, essais, `torOrt`, `INVARIANTEN`,
+`gate-sweep.json`). Garde le même nombre de lignes en réécrivant des lignes
+existantes, ou recale les citations dans le même geste. Le 21.10 au matin, dix
+lignes ajoutées dans `verwaltung/repository.js` ont décalé les citations et fait
+cinq rouges.
+
+⚠ **Vérifie `docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M4.jsonl` avant de corriger** :
+certains rouges du Prüfstand sont des constats tenus ouverts exprès.
+
+Une migration SQL peut s'écrire (`supabase/migrations/`) mais **ne s'applique
+nulle part** : c'est Wilfrid qui la joue. Dis-le quand tu en écris une.
+
+Une fonctionnalité acceptée mais absente se classe **NON-IMPLÉMENTATION** : ne
+transforme pas l'audit en conception d'un module sans contrat.
+
+Un écart dont la cause tombe **hors de ton périmètre de fichiers** ne se corrige
+pas : écris-le dans `RUN/ROUTAGE.jsonl`
+(`{"abw":"…","vers":"O5","cause":"fichier:ligne","pourquoi":"…"}`), pousse, et passe au suivant.
+
+## 10. Le rythme, et comment on se parle
+
+Une session cloud **ne peut pas écrire à la fenêtre de Wilfrid**. Git est le seul
+canal : commite et pousse **après chaque chapitre ou chaque correction**, sur **ta
+branche à toi** (`PERIMETRES-SIM5.md`), jamais sur celle d'une autre, jamais sur
+`bugs947/integration`.
+
+> **⚠ Deux pièges de branche, mesurés le 21.10 — lis-les avant ton premier push.**
+>
+> **DEUX défauts du harnais, tous deux corrigés sur `sim5/kampagne` seulement.**
+> Ils expliquent, à eux deux, tous les échecs de connexion du 21.10 au matin.
+> **Aucun n'est un défaut de Josan**, et aucun ne se reproduit une fois la
+> branche fondue.
+>
+> 1. **Le `goto` manquant** (trouvé par S1). `ouvrirCompte`
+>    (`RUN/scripts/sim5/comptes.mjs`) ouvrait un second contexte Playwright et
+>    rendait sa page **sans jamais la faire naviguer vers le staging**. Une page
+>    neuve naît vide, et le jeton de `storageState` ne rejoue qu'une fois qu'une
+>    page de la bonne origine l'a lu. Tous les comptes échouaient en « la maison
+>    ne s'est pas posée », y compris un compte déjà connecté.
+> 2. **La fenêtre trop pressée** (isolée par S1 et S2 ensemble). `porte.mjs`
+>    concluait au refus **dès la première vue du formulaire, vers 12 s** — alors
+>    qu'après un jeton rendu en 200 et **sans bandeau d'erreur**, cet écran
+>    re-rend le formulaire pendant son amorçage et ne pose la maison que vers
+>    **17 à 18 s**. Le point 4 de ces consignes demandait déjà d'attendre
+>    jusqu'à 45 s ; le harnais, lui, ne le faisait pas. Signature exacte :
+>    « le formulaire TIENT », sans nouveau bandeau. Corrigé en `32a150b0c`.
+>
+> **⚠ L'hypothèse du quota de sécurité est écartée, et elle doit cesser de
+> circuler.** Elle a été avancée prudemment, reprise par une autre ligne, et
+> elle a déjà produit une mauvaise consigne (« éviter de relancer des connexions
+> à répétition »). Pour un refus **sans bandeau**, elle n'est pas soutenue : la
+> cause est la fenêtre trop pressée. Un quota peut exister par ailleurs, mais il
+> n'explique pas ce qu'on lui attribue, et attendre au lieu de fondre la branche
+> fait perdre du temps pour rien.
+>
+> **Donc, si un compte refuse la connexion : `git fetch origin && git merge
+> origin/sim5/kampagne` AVANT toute autre hypothèse**, puis vérifie que
+> `comptes.mjs` porte son `goto` et que `porte.mjs` attend ses 45 s. Ensuite
+> seulement, lis le bandeau `.jg-err` / `[role=alert]` et nomme la cause. Un
+> refus **avec** bandeau est une tout autre histoire qu'un refus sans.
+>
+> **Ta branche existe peut-être déjà, écrite par ta jumelle de ce matin.** Si ton
+> push est refusé en *non-fast-forward*, **ne force jamais** : son état porte des
+> mesures et des constats que personne d'autre n'a.
+> `git fetch origin && git merge --no-edit origin/<ta branche>`, résous, pousse.
+> Et en cas de conflit sur un fichier qui n'est pas à toi — `STATE.json`
+> appartient à S1 seule — prends sa version et mets ta note ailleurs.
+
+Tiens à jour `RUN/etat/<ta ligne>.json` : ce qui est fait, ce qui est bloqué et
+pourquoi, **la prochaine action exacte**. Une reprise part de là ; elle ne
+recommence pas la campagne.
+
+Messages de commit en français, qui disent ce qui est vrai maintenant, finissant
+par `Co-Authored-By: Claude <ton modèle> <noreply@anthropic.com>`.
+
+**Personne ne déploie, personne ne construit, personne ne joue la suite
+complète, personne ne touche à la production.** La coordination intègre les douze
+branches, joue le Gate Sweep global et la suite, puis publie sur le staging et
+ensuite en production.
+
+Un seul navigateur par session, trois contextes au plus.

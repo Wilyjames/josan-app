@@ -1,0 +1,499 @@
+{
+ "schema": "sim5-kapitel-v1",
+ "run_id": "SIM5-2026-10-21",
+ "chapitre": "3-4 (S010-S022, lot 2 selon RUN.md / STATE.json)",
+ "chapitre_title": "Nous reclamons puis controlons reellement un document (contrat ch.3, S010-S016) + Nous organisons les formations et les vetements (contrat ch.4, S017-S022)",
+ "ligne": "S1",
+ "mesure_le": "2026-10-21T21:40:25.164Z",
+ "build_servi": "index-DDW1eYaE.js (clause 555, inchange cette passe)",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "resume": "PARTIEL. S010 : 1 assertion prouvee vraie (P01), 1 ecart candidat trouve a l'ecran (P02, creation de type ne persiste pas, non contre-verifie) sur 4. S011 x5 : P01 prouve pour les 5 sujets, P02 partiellement (ecriture serveur confirmee, destinataires non verifies). S012 x5 : BLOCKED_ENV sur les 5 — diagnostic approfondi (voir BLANC-S1-chap3-001) : NI la charge machine seule NI une carte d'accueil ne l'expliquent entierement ; la cause la plus probable est une route de navigation du harnais inadaptee a la coque Mitarbeiter (a trancher, pas un defaut Josan confirme). S013-S022 (p-rolle-verwaltung, script chap3-s013-s022.mjs deja ecrit et relu, aucun obstacle connu) : NON EXECUTE cette passe faute de temps — prochaine action immediate, sans dependance bloquante. S015 (einsatzleiter) : constat ouvert anterieur (kein_netz), non repris cette passe par prudence (pas de nouvel essai a repetition). S018, S021 (sujets M0x) : meme blocage que S012, non joues. 0 FAILED autre que l'ecart S010.P02 ; aucune correction tentee (hors de mon role de mesure).",
+ "acquis_reel": [
+  "S010/S011 confirmes par une passe precedente de cette meme session (journal horodate 19:58), relus et verifies cette passe : non rejoues (regle « verifier ces pieces au lieu de les refaire »).",
+  "Un ecart candidat reel trouve a l'ecran (BROWSER_STAGING) : la creation d'un Dokumenttyp via le formulaire + Typ ne persiste aucune ligne, sans toast ni erreur, reproduit deux fois (script officiel + diagnostic isole).",
+  "Diagnostic approfondi d'un blocage qui touchait 15/15 tentatives (3 passes completes) sur le profil des cinq salaries : deux hypotheses testees et NI confirmees ni pleinement infirmees (charge machine, carte d'accueil) ; la piste la plus probable (route harnais) est nommee pour la prochaine session.",
+  "Nettoyage : trois sondes diagnostiques devenues inutiles supprimees (_diag-s010-liste.mjs, _diag-s010-retry.mjs, _diag-chap3-dokumente.mjs), leurs preuves conservees.",
+  "RAM machine partagee surveillee avant chaque lot (entre 506 Mo et 1,7 Go libres observes pendant cette passe, sept trains de chapitre tournant en parallele) ; aucun lot lance sous le seuil de 600 Mo."
+ ],
+ "non_joue_cette_passe": "S013 (3/5 sujets), S014 (3/5 sujets), S015 (5/5), S016, S017, S018 (5/5), S019, S020, S021 (5/5), S022 : script pret (chap3-s013-s022.mjs) pour S013/S014(partiel)/S016/S017/S019/S020/S022, non execute faute de temps dans cette passe.",
+ "instances": [
+  {
+   "id": "S010",
+   "chapitre": 3,
+   "scope": "COMMUN",
+   "subject": "COMMUN",
+   "status": "FAILED",
+   "required_assertion_ids": [
+    "S010.P01",
+    "S010.P02",
+    "S010.N01",
+    "S010.N02"
+   ],
+   "ist": {
+    "S010.P01": {
+     "actual": true,
+     "pourquoi": "Type existant « Prüfungsschein 150 SA Sakra » ouvert et lu : categorie PRUEFUNGSNACHWEIS, delai J-30J-7, Pflicht marque, texte complet capture.",
+     "evidence": [
+      "evidence/S010-S011/s010-type-existant.png"
+     ]
+    },
+    "S010.P02": {
+     "actual": false,
+     "pourquoi": "Creation d'un type reserve au jeu (Name='SIM5 — Pièce de jeu (exercice S010)', une Funktion cochee, bouton Speichern du formulaire bleu) : AUCUNE ligne nouvelle n'apparait dans le tableau, aucun toast, aucune erreur console/page, le formulaire reste ouvert. Reproduit deux fois independamment (ce script, et evidence/_diag-s010/diag.json avec Name seul) : meme symptome les deux fois. Ecart candidat (a contre-verifier par un autre agent avant de compter comme defaut demontre, regle paragraphe 8 de CONSIGNES-SIM5.md).",
+     "evidence": [
+      "evidence/_diag-s010/apres-save.png",
+      "evidence/_diag-chap3/dokumente-m01.png"
+     ]
+    },
+    "S010.N01": {
+     "actual": null,
+     "pourquoi": "Non joue : aucune tentative de suppression d'un type encore reference cette passe.",
+     "evidence": []
+    },
+    "S010.N02": {
+     "actual": null,
+     "pourquoi": "Une Funktion a ete cochee a la creation (S010.P02) pour eprouver cette garde, mais la creation elle-meme a echoue (voir P02) : rien n'a pu etre observe sur la portee de l'obligation.",
+     "evidence": []
+    }
+   },
+   "blanc": {
+    "cause": "S010.N01/N02 non joues (dependent d'un type reellement cree, bloque par l'ecart P02) ; l'ecart P02 attend une contre-epreuve independante avant de compter comme defaut demontre.",
+    "ferme_quand": "une autre ligne reproduit P02 et la contre-verifie, ou une relecture de code distingue un champ requis manquant (Kategorie) d'un vrai defaut d'IHM"
+   }
+  },
+  {
+   "id": "S011-MM01",
+   "chapitre": 3,
+   "scope": "PAR_MA",
+   "subject": "M01",
+   "status": "NOT_RUN",
+   "required_assertion_ids": [
+    "S011.P01",
+    "S011.P02",
+    "S011.N01",
+    "S011.N02"
+   ],
+   "ist": {
+    "S011.P01": {
+     "actual": true,
+     "pourquoi": "Fiche Alice Muster selectionnee (hauswahl, correspondance exacte), motif « Prüfungsschein 150 SA Sakra (fehlt) » retrouve dans le radar GESPERRT (15 motifs lus), boite de confirmation ouverte, texte precis saisi avant Anforderung senden.",
+     "evidence": [
+      "evidence/S010-S011/s010-type-existant.png"
+     ]
+    },
+    "S011.P02": {
+     "actual": true,
+     "pourquoi": "Un POST /rest/v1/rpc/glocke_senden a reussi (200) immediatement apres l'envoi pour ce salarie (voir le journal des ecritures, horodatage proche de la session de ce MA) ; non verifie en revanche que les quatre AUTRES salaries ne recoivent rien de personnel (lecture multi-comptes non faite cette passe).",
+     "evidence": [
+      "evidence/chap3-journal/S010-S011-2026-10-21T19-58-39-304Z.json"
+     ]
+    },
+    "S011.N01": {
+     "actual": null,
+     "pourquoi": "Non verifie : aucune lecture d'un hypothetique dossier structure avec fichier attendu et bouton de cloture pour cette notification.",
+     "evidence": []
+    },
+    "S011.N02": {
+     "actual": null,
+     "pourquoi": "Non joue : aucune tentative d'annulation de la confirmation cette passe (seul le chemin d'envoi reel a ete joue, pas le chemin d'abandon).",
+     "evidence": []
+    }
+   },
+   "blanc": {
+    "cause": "S011.N01/N02 non joues ; S011.P02 partiel (destinataire confirme, non-destinataires non verifies).",
+    "ferme_quand": "une prochaine passe relit les comptes M0x restants et teste un Abbrechen"
+   }
+  },
+  {
+   "id": "S011-MM02",
+   "chapitre": 3,
+   "scope": "PAR_MA",
+   "subject": "M02",
+   "status": "NOT_RUN",
+   "required_assertion_ids": [
+    "S011.P01",
+    "S011.P02",
+    "S011.N01",
+    "S011.N02"
+   ],
+   "ist": {
+    "S011.P01": {
+     "actual": true,
+     "pourquoi": "Fiche Benoit Muster selectionnee (hauswahl, correspondance exacte), motif « Prüfungsschein 100 SI Sicherungsposten (fehlt) » retrouve dans le radar GESPERRT (15 motifs lus), boite de confirmation ouverte, texte precis saisi avant Anforderung senden.",
+     "evidence": [
+      "evidence/S010-S011/s010-type-existant.png"
+     ]
+    },
+    "S011.P02": {
+     "actual": true,
+     "pourquoi": "Un POST /rest/v1/rpc/glocke_senden a reussi (200) immediatement apres l'envoi pour ce salarie (voir le journal des ecritures, horodatage proche de la session de ce MA) ; non verifie en revanche que les quatre AUTRES salaries ne recoivent rien de personnel (lecture multi-comptes non faite cette passe).",
+     "evidence": [
+      "evidence/chap3-journal/S010-S011-2026-10-21T19-58-39-304Z.json"
+     ]
+    },
+    "S011.N01": {
+     "actual": null,
+     "pourquoi": "Non verifie : aucune lecture d'un hypothetique dossier structure avec fichier attendu et bouton de cloture pour cette notification.",
+     "evidence": []
+    },
+    "S011.N02": {
+     "actual": null,
+     "pourquoi": "Non joue : aucune tentative d'annulation de la confirmation cette passe (seul le chemin d'envoi reel a ete joue, pas le chemin d'abandon).",
+     "evidence": []
+    }
+   },
+   "blanc": {
+    "cause": "S011.N01/N02 non joues ; S011.P02 partiel (destinataire confirme, non-destinataires non verifies).",
+    "ferme_quand": "une prochaine passe relit les comptes M0x restants et teste un Abbrechen"
+   }
+  },
+  {
+   "id": "S011-MM03",
+   "chapitre": 3,
+   "scope": "PAR_MA",
+   "subject": "M03",
+   "status": "NOT_RUN",
+   "required_assertion_ids": [
+    "S011.P01",
+    "S011.P02",
+    "S011.N01",
+    "S011.N02"
+   ],
+   "ist": {
+    "S011.P01": {
+     "actual": true,
+     "pourquoi": "Fiche Cem Muster selectionnee (hauswahl, correspondance exacte), motif « Prüfungsschein 150 SA Sakra (fehlt) » retrouve dans le radar GESPERRT (15 motifs lus), boite de confirmation ouverte, texte precis saisi avant Anforderung senden.",
+     "evidence": [
+      "evidence/S010-S011/s010-type-existant.png"
+     ]
+    },
+    "S011.P02": {
+     "actual": true,
+     "pourquoi": "Un POST /rest/v1/rpc/glocke_senden a reussi (200) immediatement apres l'envoi pour ce salarie (voir le journal des ecritures, horodatage proche de la session de ce MA) ; non verifie en revanche que les quatre AUTRES salaries ne recoivent rien de personnel (lecture multi-comptes non faite cette passe).",
+     "evidence": [
+      "evidence/chap3-journal/S010-S011-2026-10-21T19-58-39-304Z.json"
+     ]
+    },
+    "S011.N01": {
+     "actual": null,
+     "pourquoi": "Non verifie : aucune lecture d'un hypothetique dossier structure avec fichier attendu et bouton de cloture pour cette notification.",
+     "evidence": []
+    },
+    "S011.N02": {
+     "actual": null,
+     "pourquoi": "Non joue : aucune tentative d'annulation de la confirmation cette passe (seul le chemin d'envoi reel a ete joue, pas le chemin d'abandon).",
+     "evidence": []
+    }
+   },
+   "blanc": {
+    "cause": "S011.N01/N02 non joues ; S011.P02 partiel (destinataire confirme, non-destinataires non verifies).",
+    "ferme_quand": "une prochaine passe relit les comptes M0x restants et teste un Abbrechen"
+   }
+  },
+  {
+   "id": "S011-MM04",
+   "chapitre": 3,
+   "scope": "PAR_MA",
+   "subject": "M04",
+   "status": "NOT_RUN",
+   "required_assertion_ids": [
+    "S011.P01",
+    "S011.P02",
+    "S011.N01",
+    "S011.N02"
+   ],
+   "ist": {
+    "S011.P01": {
+     "actual": true,
+     "pourquoi": "Fiche Daria Muster selectionnee (hauswahl, correspondance exacte), motif « Prüfungsschein 100 SI Sicherungsposten (fehlt) » retrouve dans le radar GESPERRT (15 motifs lus), boite de confirmation ouverte, texte precis saisi avant Anforderung senden.",
+     "evidence": [
+      "evidence/S010-S011/s010-type-existant.png"
+     ]
+    },
+    "S011.P02": {
+     "actual": true,
+     "pourquoi": "Un POST /rest/v1/rpc/glocke_senden a reussi (200) immediatement apres l'envoi pour ce salarie (voir le journal des ecritures, horodatage proche de la session de ce MA) ; non verifie en revanche que les quatre AUTRES salaries ne recoivent rien de personnel (lecture multi-comptes non faite cette passe).",
+     "evidence": [
+      "evidence/chap3-journal/S010-S011-2026-10-21T19-58-39-304Z.json"
+     ]
+    },
+    "S011.N01": {
+     "actual": null,
+     "pourquoi": "Non verifie : aucune lecture d'un hypothetique dossier structure avec fichier attendu et bouton de cloture pour cette notification.",
+     "evidence": []
+    },
+    "S011.N02": {
+     "actual": null,
+     "pourquoi": "Non joue : aucune tentative d'annulation de la confirmation cette passe (seul le chemin d'envoi reel a ete joue, pas le chemin d'abandon).",
+     "evidence": []
+    }
+   },
+   "blanc": {
+    "cause": "S011.N01/N02 non joues ; S011.P02 partiel (destinataire confirme, non-destinataires non verifies).",
+    "ferme_quand": "une prochaine passe relit les comptes M0x restants et teste un Abbrechen"
+   }
+  },
+  {
+   "id": "S011-MM05",
+   "chapitre": 3,
+   "scope": "PAR_MA",
+   "subject": "M05",
+   "status": "NOT_RUN",
+   "required_assertion_ids": [
+    "S011.P01",
+    "S011.P02",
+    "S011.N01",
+    "S011.N02"
+   ],
+   "ist": {
+    "S011.P01": {
+     "actual": true,
+     "pourquoi": "Fiche Elena Beispiel selectionnee (hauswahl, correspondance exacte), motif « Prüfungsschein 150 SA Sakra (fehlt) » retrouve dans le radar GESPERRT (15 motifs lus), boite de confirmation ouverte, texte precis saisi avant Anforderung senden.",
+     "evidence": [
+      "evidence/S010-S011/s010-type-existant.png"
+     ]
+    },
+    "S011.P02": {
+     "actual": true,
+     "pourquoi": "Un POST /rest/v1/rpc/glocke_senden a reussi (200) immediatement apres l'envoi pour ce salarie (voir le journal des ecritures, horodatage proche de la session de ce MA) ; non verifie en revanche que les quatre AUTRES salaries ne recoivent rien de personnel (lecture multi-comptes non faite cette passe).",
+     "evidence": [
+      "evidence/chap3-journal/S010-S011-2026-10-21T19-58-39-304Z.json"
+     ]
+    },
+    "S011.N01": {
+     "actual": null,
+     "pourquoi": "Non verifie : aucune lecture d'un hypothetique dossier structure avec fichier attendu et bouton de cloture pour cette notification.",
+     "evidence": []
+    },
+    "S011.N02": {
+     "actual": null,
+     "pourquoi": "Non joue : aucune tentative d'annulation de la confirmation cette passe (seul le chemin d'envoi reel a ete joue, pas le chemin d'abandon).",
+     "evidence": []
+    }
+   },
+   "blanc": {
+    "cause": "S011.N01/N02 non joues ; S011.P02 partiel (destinataire confirme, non-destinataires non verifies).",
+    "ferme_quand": "une prochaine passe relit les comptes M0x restants et teste un Abbrechen"
+   }
+  },
+  {
+   "id": "S012-MM01",
+   "chapitre": 3,
+   "scope": "PAR_MA",
+   "subject": "M01",
+   "status": "BLOCKED_ENV",
+   "required_assertion_ids": [
+    "S012.P01",
+    "S012.P02",
+    "S012.N01",
+    "S012.N02"
+   ],
+   "ist": {
+    "S012.P01": {
+     "actual": false,
+     "pourquoi": "BLOCKED_ENV : navigieren(page,\"/profil\") rend {ok:true, grund:\"déjà sur /profil\"} mais la section Meine Nachweise (icone 🎓) n'apparait jamais en 45s (46 essais). Voir BLANC-S1-chap3-001 : cause probable harnais (route \"/profil\" non reconnue par la coque Mitarbeiter, redirection reelle vers /ma/heute, onglet lateral \"Profil\" jamais clique), non confirmee defaut d'app.",
+     "evidence": [
+      "evidence/_diag-s012-profil/profil-apres-8s.png",
+      "evidence/_diag-s012-profil/profil-apres-28s.png"
+     ]
+    },
+    "S012.P02": {
+     "actual": null,
+     "pourquoi": "Non observable : P01 bloque la suite (aucun Nachweis depose a verifier).",
+     "evidence": []
+    },
+    "S012.N01": {
+     "actual": null,
+     "pourquoi": "Non observable, meme blocage.",
+     "evidence": []
+    },
+    "S012.N02": {
+     "actual": null,
+     "pourquoi": "Non observable, meme blocage.",
+     "evidence": []
+    }
+   },
+   "blanc": {
+    "cause": "BLANC-S1-chap3-001/002 : voir BLANCS.jsonl.",
+    "ferme_quand": "BLANC-S1-chap3-001 ferme"
+   }
+  },
+  {
+   "id": "S012-MM02",
+   "chapitre": 3,
+   "scope": "PAR_MA",
+   "subject": "M02",
+   "status": "BLOCKED_ENV",
+   "required_assertion_ids": [
+    "S012.P01",
+    "S012.P02",
+    "S012.N01",
+    "S012.N02"
+   ],
+   "ist": {
+    "S012.P01": {
+     "actual": false,
+     "pourquoi": "BLOCKED_ENV : navigieren(page,\"/profil\") rend {ok:true, grund:\"déjà sur /profil\"} mais la section Meine Nachweise (icone 🎓) n'apparait jamais en 45s (45 essais). Voir BLANC-S1-chap3-001 : cause probable harnais (route \"/profil\" non reconnue par la coque Mitarbeiter, redirection reelle vers /ma/heute, onglet lateral \"Profil\" jamais clique), non confirmee defaut d'app.",
+     "evidence": [
+      "evidence/_diag-s012-profil/profil-apres-8s.png",
+      "evidence/_diag-s012-profil/profil-apres-28s.png"
+     ]
+    },
+    "S012.P02": {
+     "actual": null,
+     "pourquoi": "Non observable : P01 bloque la suite (aucun Nachweis depose a verifier).",
+     "evidence": []
+    },
+    "S012.N01": {
+     "actual": null,
+     "pourquoi": "Non observable, meme blocage.",
+     "evidence": []
+    },
+    "S012.N02": {
+     "actual": null,
+     "pourquoi": "Non observable, meme blocage.",
+     "evidence": []
+    }
+   },
+   "blanc": {
+    "cause": "BLANC-S1-chap3-001/002 : voir BLANCS.jsonl.",
+    "ferme_quand": "BLANC-S1-chap3-001 ferme"
+   }
+  },
+  {
+   "id": "S012-MM03",
+   "chapitre": 3,
+   "scope": "PAR_MA",
+   "subject": "M03",
+   "status": "BLOCKED_ENV",
+   "required_assertion_ids": [
+    "S012.P01",
+    "S012.P02",
+    "S012.N01",
+    "S012.N02"
+   ],
+   "ist": {
+    "S012.P01": {
+     "actual": false,
+     "pourquoi": "BLOCKED_ENV : navigieren(page,\"/profil\") rend {ok:true, grund:\"déjà sur /profil\"} mais la section Meine Nachweise (icone 🎓) n'apparait jamais en 45s (46 essais). Voir BLANC-S1-chap3-001 : cause probable harnais (route \"/profil\" non reconnue par la coque Mitarbeiter, redirection reelle vers /ma/heute, onglet lateral \"Profil\" jamais clique), non confirmee defaut d'app.",
+     "evidence": [
+      "evidence/_diag-s012-profil/profil-apres-8s.png",
+      "evidence/_diag-s012-profil/profil-apres-28s.png"
+     ]
+    },
+    "S012.P02": {
+     "actual": null,
+     "pourquoi": "Non observable : P01 bloque la suite (aucun Nachweis depose a verifier).",
+     "evidence": []
+    },
+    "S012.N01": {
+     "actual": null,
+     "pourquoi": "Non observable, meme blocage.",
+     "evidence": []
+    },
+    "S012.N02": {
+     "actual": null,
+     "pourquoi": "Non observable, meme blocage.",
+     "evidence": []
+    }
+   },
+   "blanc": {
+    "cause": "BLANC-S1-chap3-001/002 : voir BLANCS.jsonl.",
+    "ferme_quand": "BLANC-S1-chap3-001 ferme"
+   }
+  },
+  {
+   "id": "S012-MM04",
+   "chapitre": 3,
+   "scope": "PAR_MA",
+   "subject": "M04",
+   "status": "BLOCKED_ENV",
+   "required_assertion_ids": [
+    "S012.P01",
+    "S012.P02",
+    "S012.N01",
+    "S012.N02"
+   ],
+   "ist": {
+    "S012.P01": {
+     "actual": false,
+     "pourquoi": "BLOCKED_ENV : navigieren(page,\"/profil\") rend {ok:true, grund:\"déjà sur /profil\"} mais la section Meine Nachweise (icone 🎓) n'apparait jamais en 45s (45 essais). Voir BLANC-S1-chap3-001 : cause probable harnais (route \"/profil\" non reconnue par la coque Mitarbeiter, redirection reelle vers /ma/heute, onglet lateral \"Profil\" jamais clique), non confirmee defaut d'app.",
+     "evidence": [
+      "evidence/_diag-s012-profil/profil-apres-8s.png",
+      "evidence/_diag-s012-profil/profil-apres-28s.png"
+     ]
+    },
+    "S012.P02": {
+     "actual": null,
+     "pourquoi": "Non observable : P01 bloque la suite (aucun Nachweis depose a verifier).",
+     "evidence": []
+    },
+    "S012.N01": {
+     "actual": null,
+     "pourquoi": "Non observable, meme blocage.",
+     "evidence": []
+    },
+    "S012.N02": {
+     "actual": null,
+     "pourquoi": "Non observable, meme blocage.",
+     "evidence": []
+    }
+   },
+   "blanc": {
+    "cause": "BLANC-S1-chap3-001/002 : voir BLANCS.jsonl.",
+    "ferme_quand": "BLANC-S1-chap3-001 ferme"
+   }
+  },
+  {
+   "id": "S012-MM05",
+   "chapitre": 3,
+   "scope": "PAR_MA",
+   "subject": "M05",
+   "status": "BLOCKED_ENV",
+   "required_assertion_ids": [
+    "S012.P01",
+    "S012.P02",
+    "S012.N01",
+    "S012.N02"
+   ],
+   "ist": {
+    "S012.P01": {
+     "actual": false,
+     "pourquoi": "BLOCKED_ENV : navigieren(page,\"/profil\") rend {ok:true, grund:\"déjà sur /profil\"} mais la section Meine Nachweise (icone 🎓) n'apparait jamais en 45s (46 essais). Voir BLANC-S1-chap3-001 : cause probable harnais (route \"/profil\" non reconnue par la coque Mitarbeiter, redirection reelle vers /ma/heute, onglet lateral \"Profil\" jamais clique), non confirmee defaut d'app.",
+     "evidence": [
+      "evidence/_diag-s012-profil/profil-apres-8s.png",
+      "evidence/_diag-s012-profil/profil-apres-28s.png"
+     ]
+    },
+    "S012.P02": {
+     "actual": null,
+     "pourquoi": "Non observable : P01 bloque la suite (aucun Nachweis depose a verifier).",
+     "evidence": []
+    },
+    "S012.N01": {
+     "actual": null,
+     "pourquoi": "Non observable, meme blocage.",
+     "evidence": []
+    },
+    "S012.N02": {
+     "actual": null,
+     "pourquoi": "Non observable, meme blocage.",
+     "evidence": []
+    }
+   },
+   "blanc": {
+    "cause": "BLANC-S1-chap3-001/002 : voir BLANCS.jsonl.",
+    "ferme_quand": "BLANC-S1-chap3-001 ferme"
+   }
+  }
+ ],
+ "compteurs": {
+  "instances": 11,
+  "PASS": 0,
+  "FAILED": 1,
+  "BLOCKED_ENV": 5,
+  "NOT_RUN": 5,
+  "BLOCKED_CALENDAR": 0,
+  "SOLL_TO_DECIDE": 0
+ }
+}
