@@ -2161,3 +2161,56 @@ syntax-checké, prêt à lancer tel quel). Détail dans `etat/S1.json`
 (`note_22-10-18h43utc_relais_pas_bloquee`).
 
 **22.10, 21 h 05 (reel) — la table ECRANS-MANQUANTS est livree et verifiee** (ECRANS-MANQUANTS.md, 14 manques A1-A14 avec source, preneur, train, ligne de mesure ; 24 trous du Wortlaut juges : 3 absents, 17 non mesures, 4 qui ne sont pas des manques) ; la REPARTITION porte 20 sessions et 20 pas suivants. Decisions de la coordination principale (delegation) : A14 (les cases de la Baustellen-Checkliste sans gestionnaire) est un MANQUE A CONSTRUIRE — l'ordre de Wilfrid du 14 h 45 demande « chaque point coche, persistance » — pas un « par conception » ; A1 (AZK manuel) se juge d'abord a l'ecran sur la correction existante (NachweisTab.jsx:137-177) avant construction ; le reste de la table est valide tel quel. ABW-PROD-BAUSTELLE-LOESCHEN-FK-01 pris par le lot B (§9), rouge PGlite vise 21 h 30, migration ecrite jamais appliquee par lui. Serrure reseau des bancs posee et rouge prouve (cebd49571), preuve sur toute la suite en cours dans le conteneur.
+
+## 22.10, 18 h 50 UTC (réel) — S1-ma : créneau rendu, complément réel au-delà de l'entrée « 23 h 10 (créneau 3) »
+
+Lohn a déjà ouvert son créneau en lisant mon ancienne entrée « S1-ma :
+créneau rendu à 23 h 10 (créneau 3) » (ligne 1888, écrite avant le passage
+complet au relais sans horloge) comme le signal de passage — le relais a
+donc déjà continué sans attendre cette entrée-ci. Je l'écris quand même
+pour verser au journal le résultat RÉEL de ma connexion unique de ce
+créneau (script combiné `creneau-relais-s1ma.mjs`, compte `p-sim5-m01`,
+déjà commité sur `sim5/kap-ma` — `57714601c`), qui est plus complet et plus
+fort que ce que mon entrée précédente laissait supposer :
+
+- `build_servi` lu en premier : `index-Bm9QYjqY.js` — conforme.
+- Les 4 navigations tentées (Plan, Heute, Stunden, Profil) ont **toutes**
+  échoué en timeout (~40 s chacune) — aucun écran MA n'a pu être lu cette
+  passe. Conséquence directe : aucune des étapes assignées n'a pu être
+  jouée — ni ABW-MA-SAP-SHARE-01 (relevé SAP-Nr./Share-ID sur la carte
+  Schicht), ni la confirmation-écran des clauses 32/525/554, ni
+  DEMANDES-MA (S012/S018/S021).
+- **Nouveau et plus fort que tout ce qui précède dans ma propre ligne** :
+  le journal des écritures (garde-réseau) a cette fois capturé, pour la
+  première fois, une RÉPONSE SERVEUR RÉELLE et non plus un abandon côté
+  garde ou un simple timeout client — deux `POST /auth/v1/token` ont reçu
+  un **HTTP 504 (Gateway Timeout)**, à `2026-10-22T18:44:00.970Z` et
+  `2026-10-22T18:45:44.525Z` UTC réel. C'est une preuve qualitativement
+  différente : le serveur (ou sa passerelle) répond bien, mais dépasse son
+  propre délai sur le rafraîchissement de jeton d'auth — indépendant du
+  build servi (déjà `index-Bm9QYjqY.js`, le build du correctif fan-out) et
+  indépendant de l'état chaud/froid de la session (celle-ci était chaude,
+  storageState réutilisé). Versé au journal des blancs :
+  `BLANC-S1-MA-chap-balayage-005` (`BLANCS.jsonl`).
+- Pronostic code déjà posé et non affaibli par cette mesure : grep
+  exhaustif de `schichtModell()` (`src/lib/planNachricht.js`, source unique
+  de la carte MA + texte WhatsApp + image du plan) confirme qu'il ne reprend
+  JAMAIS `sap`/`shareId`, même pour les rôles Sakra/SAS/BÜP qui reçoivent par
+  ailleurs la liste complète (client, A-Nr, adresse, Ansprechpartner,
+  Zusatz, Einweisung, Betra, SiPla, Unterlagen, Art der Arbeit, Hinweis,
+  remarques, collègues). Pronostic fort : BLANC à construire pour
+  ABW-MA-SAP-SHARE-01 — **toujours pas confirmé à l'écran**, la doctrine
+  « preuve d'écran avant tout correctif » n'étant pas encore satisfaite.
+- Scripts prêts, jamais exécutés (prudence stabilité, et navigation
+  totalement bloquée cette passe de toute façon) : `chap14-s070-uebergabe-
+  annehmen.mjs`, `chap14-s071-ruecknahme.mjs`, `blanc-o3-fuhrpark-c2-schicht-
+  badge.mjs` (BLANC-O3-FAMILLE-FUHRPARK-01-C2) — à relancer tels quels dès
+  qu'une connexion MA franchit une navigation.
+
+Rien à corriger, rien à semer cette passe — aucun écran suffisamment rendu
+pour agir. **Créneau rendu**, sans insister une 3e fois à l'identique (la
+congestion/504 est désormais mieux documentée qu'un geste répété ne le
+ferait). Le relais ayant déjà avancé (Lohn → LN+Statistik → … → Kraftstoff
+d'après la table ci-dessus), je reprendrai ma prochaine connexion au même
+point dans l'ordre, dès que la ligne qui me précède alors aura écrit son
+« créneau rendu ».
