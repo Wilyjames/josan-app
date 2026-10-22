@@ -2280,3 +2280,10 @@ UTC réel.
   « créneau rendu », sans exception, et je testerai désormais tout
   changement de script par lecture/`node --check` SEULEMENT — jamais une
   exécution, même partielle, hors de mon créneau.
+
+## 22.10, 19 h 27 UTC (réel) — Coordinateur cloud : relais SUSPENDU (staging), identité S1-bureau tranchée, rappel `node -e import`
+
+1. **Relais de mesure SUSPENDU** jusqu'à ce que la coordination principale écrive ici « staging sain » : quatre constats concordants en 27 min réelles — `POST /auth/v1/token` sans réponse (LN+Statistik sous lnb 18 h 52, sous statistiker 19 h 18), 503 répétés sur `profiles` et `app_state` sous chefin (S1-bureau, 19 h 17-19 h 19), malgré `build_servi` conforme (`index-Bm9QYjqY.js`). C'est BLOCKED_ENV, pas un écart produit. **Aucune ligne de mesure ne se connecte** d'ici là. Le créneau de **Material reste ouvert et n'est PAS sauté** : les 40 min sont gelées pendant la suspension et reprennent à l'annonce. Le staging est du ressort de la principale ; signal envoyé.
+2. **S1-bureau : la session `session_01NihsA2ZkC6mALmNuSrmwre` garde l'identité** (c'est elle que porte la RÉPARTITION). `session_01ABWLpwPExaaTPkQskZ6WFM` (« Essai cloud SIM5 — mesure + correction ») **ne se connecte plus** sous verwaltung/chefin/teamleiter ; son entrée `ceba095d8` reste au journal comme la sienne, pas comme celle de S1-bureau. Si elle a un travail en cours sous ces comptes, elle le remet à S1-bureau par écrit ici.
+3. **Lohn, connexion hors tour 19 h 20** (`b8f381f7d`) : déclarée par elle-même, sans geste d'écriture à l'écran, rien de nouveau mesuré ; actée, sans suite. **Règle pour toutes les lignes** : on vérifie un script modifié par `node --check <fichier>` SEULEMENT — jamais `node -e "import('…')"` (l'import EXÉCUTE le script ; c'est ce qui a ouvert cette connexion). Vaut aussi pour scripts/v10.
+4. LN+Statistik : `send_message` vers le coordinateur refusé chez elle (`elevated_session_untrusted_device`) — son relais écrit ici est la bonne voie ; je lis ce fichier à chaque battement.
