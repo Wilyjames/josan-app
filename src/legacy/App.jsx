@@ -5072,7 +5072,7 @@ function Dispo(props){
     const i=data.weeks.findIndex(w=>w.tag===r.weekTag);
     if(i<0)throw new Error("Die Woche dieser Schicht ist nicht geladen");
     const ma=(data.stammdaten.mitarbeiter||[]).find(m=>m.id===a.zielMitarbeiterId);
-    if(!ma||!ma.name)throw new Error("Der Kollege steht nicht in den Stammdaten");
+    if(!ma||!ma.name)throw new Error("Der Kollege steht nicht in den Stammdaten");/* X04 22.10 : un echange ECRIT DEUX FOIS (la confirmation par bestaetigungRepository.antwort, le plan par updateWeek/tauschImPlan) et aucune des deux ne demandait le mois. La garde se pose donc AVANT LA PREMIERE : entre les deux, la confirmation resterait et le plan ne suivrait pas — un homme marque bestaetigt sur une Schicht qu il n a pas reprise. Le mois se lit DANS LE PLAN (la semaine de data.weeks, le jour de la reference), jamais dans un champ de l objet recu qui peut manquer. Et le refus LEVE, comme les trois autres refus de cette fonction. */const mkTausch=(()=>{const w0=data.weeks[i];const dd=(w0&&w0.monday&&r.tag!=null)?dayDate(w0.monday,r.tag):null;return dd?monthKey(dd):"";})();const stoppTausch=await zentralerMonatsStopp(mkTausch);if(stoppTausch)throw new Error(stoppTausch);
     // Sans valeur tant que le brouillon n'a pas ete visite : si updateWeek
     // ne rappelait pas, on leve au lieu de lire un verdict imaginaire.
     let verdikt;
@@ -17357,7 +17357,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       //  posée à la main sans aucune facture derrière ne survit pas à une
       //  saisie de facture sur ce bloc — c'est le fait qui commande le drapeau.
       // ------------------------------------------------------------
-      const reSync=(r,quellen)=>{if(!updateWeek)return;
+      const reSync=(r,quellen)=>{if(!updateWeek)return;/* X04 22.10 : LE MEME ACTE ECRIVAIT DEUX CHOSES SOUS DEUX VERROUS. propagateNr ECARTE les semaines decomptees (abschluss[w.tag].abgerechnet) avant de poser le numero ; ce recalcul du drapeau RE ne demandait rien et ecrivait D.re sur les sept jours — « une garde qui surveille un nom se contourne ». Aucune regle nouvelle : on lit le verrou que la soeur lit deja, au mot pres. Et jamais de refus sur une ignorance — une semaine introuvable ou sans entree de cloture laisse le recalcul passer. */const w0=data.weeks[r.wi];if(w0&&(abschluss&&abschluss[w0.tag]&&abschluss[w0.tag].abgerechnet))return;
         updateWeek(r.wi,w=>{const b=w.blocks[r.bi];if(!b)return;
           const tage=reTageDesBlocks(w,r.bi,quellen);
           for(let d=0;d<7;d++){const D=b.days[d];if(!D)continue;
