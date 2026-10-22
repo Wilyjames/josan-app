@@ -388,18 +388,18 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       // 12.10.2026 — sur UNE Schicht, le panneau reste ouvert : la ligne passe
       // au vert sous les yeux de celui qui vient de cliquer, et les suivantes
       // attendent avec le même motif. Il se ferme sur « Ganze Woche ».
-      if (umfang === "woche") { setErfassenFuer(null); setGrund(""); }
+      // SIM5 (revue O4 ②) : sur « Ganze Woche », fermé et vidé APRÈS un geste qui a porté — plus bas.
       if (res) {
-        await projiziere(name, auswirkungen);
+        await projiziere(name, auswirkungen); if (umfang === "woche") { setErfassenFuer(null); setGrund(""); }
         const ueber = (res.uebersprungen || []).length;
         toast(`${tt("Erfasst — gilt sofort und fließt in die Planung ein")} · ${name} · `
-          + `${res.angewendet.length} ${tt("Schichten übernommen")}`
+          + `${(res.angewendet || []).length} ${tt("Schichten übernommen")}`
           + (ueber ? ` · ${ueber} ${tt("übersprungen (neuere Entscheidung gilt)")}` : ""));
-      }
+      } else if (erfasst && erfasst.st === "validiert") toast(tt("Diese Rückmeldung wurde bereits übernommen — nichts doppelt angewendet")); else toast(tt("Diese Rückmeldung ist nicht mehr offen — es wurde nichts übernommen"), "err");   // SIM5 : le rejeu d'un geste qui a porté n'est pas « rien repris » (revue O4 ①)
       // La chaîne complète a réussi : la clef de cet envoi n'a plus à vivre.
       OFFENE_RUFE.delete(rufSchluessel);
-      ub.refresh();
-    } catch (e) { toast(e.message, "err"); } finally { setBusy(false); }
+      await ub.refresh();
+    } catch (e) { toast(tt(e.message), "err"); } finally { setBusy(false); }
   };
 
   // ---- Validation / refus Einsatzleiter (horodaté, tracé)
@@ -434,11 +434,11 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       if (res) {
         await projiziere(r.name, auswirkungen);
         const ueber = (res.uebersprungen || []).length;
-        toast(`${res.angewendet.length} ${tt("Schichten übernommen")}` +
+        toast(`${(res.angewendet || []).length} ${tt("Schichten übernommen")}` +
           (ueber ? ` · ${ueber} ${tt("übersprungen (neuere Entscheidung gilt)")}` : ""));
-      }
-      ub.refresh();
-    } catch (e) { toast(e.message, "err"); } finally { setBusy(false); }
+      } else toast(tt("Diese Rückmeldung ist nicht mehr offen — es wurde nichts übernommen"), "err");   // SIM5 : un geste qui ne porte pas le dit
+      await ub.refresh();
+    } catch (e) { toast(tt(e.message), "err"); } finally { setBusy(false); }
   };
   // ============================================================
   //  RÈGLE DE WILFRID, 04.09.2026 · audit A1-20.
@@ -504,9 +504,9 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
         const ueber = (res.uebersprungen || []).length;
         toast(`${tt("Entscheidung zurückgenommen")} · ${r.name}`
           + (ueber ? ` · ${ueber} ${tt("übersprungen (neuere Entscheidung gilt)")}` : ""));
-      }
-      ub.refresh();
-    } catch (e) { toast(e.message, "err"); } finally { setBusy(false); }
+      } else toast(tt("Diese Entscheidung ist nicht mehr gültig — es wurde nichts zurückgenommen"), "err");   // SIM5 : un geste qui ne porte pas le dit
+      await ub.refresh();
+    } catch (e) { toast(tt(e.message), "err"); } finally { setBusy(false); }
   };
 
   const chip = (n, cls, lbl) => n > 0 && <span className={"ub-chip " + cls}>{n} {tt(lbl)}</span>;

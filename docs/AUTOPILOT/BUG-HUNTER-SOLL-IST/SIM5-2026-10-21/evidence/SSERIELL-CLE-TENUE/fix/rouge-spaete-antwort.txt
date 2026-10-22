@@ -1,0 +1,33 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/__tests__/sim5-s010-die-spaete-antwort-nimmt-der-zweiten-saisie-ihren-platz.test.js (2 tests | 1 failed) 111ms
+     × ① la reponse tardive de la PREMIERE ecriture ne retire pas la saisie de la SECONDE 106ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/sim5-s010-die-spaete-antwort-nimmt-der-zweiten-saisie-ihren-platz.test.js > SIM5 · S010 — la reponse en retard et la saisie suivante > ① la reponse tardive de la PREMIERE ecriture ne retire pas la saisie de la SECONDE
+AssertionError: la saisie que personne n'a envoyee attend TOUJOURS: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ src/__tests__/sim5-s010-die-spaete-antwort-nimmt-der-zweiten-saisie-ihren-platz.test.js:115:75
+    113|
+    114|     const nachher = wasWartet(U.lager, K);
+    115|     expect(nachher, "la saisie que personne n'a envoyee attend TOUJOUR…
+       |                                                                           ^
+    116|     expect(nachher.dokumentTypen, "intacte, et c'est la seconde").toHa…
+    117|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  18:40:16
+   Duration  3.60s (transform 2.99s, setup 3.27s, import 33ms, tests 111ms, environment 0ms)
+

@@ -116,7 +116,17 @@ export default defineConfig({
     // `uebersetzungenLaden(langue)` ; ici elles sont posées d'avance, par la
     // MÊME fonction et dans le MÊME ordre, pour que les quarante-huit bancs qui
     // appellent `ttFor("fr", …)` mesurent ce que l'écran affiche vraiment.
-    setupFiles: ["./src/__tests__/setup-uebersetzungen.mjs", "./src/__tests__/setup-vorlagen.mjs"],
+    // 22.10.2026 (SIM5, lot A) — LA SERRURE DU RESEAU, posee AVANT tout banc.
+    // R26 ⒣ etait « instable sous charge » : une passe de ce seul banc emettait
+    // SEIZE requetes HTTP reelles vers l'hote que `src/supabase.js` l.40 nomme
+    // PRODUKTION, et une requete qui PEND tuait les cinq tests a 20 s pile — le
+    // `testTimeout` ci-dessus. La serrure rend a toute sortie vers un hote non
+    // local l'echec IMMEDIAT d'un pare-feu (`TypeError: fetch failed`), c'est-a-dire
+    // mot pour mot ce que rendait la machine ou ces bancs paraissaient sains.
+    // Elle ne touche ni localhost ni les bancs qui posent leur propre bouchon
+    // (le leur vient APRES le setup). Sentinelle : src/__tests__/netzsperre.test.js.
+    setupFiles: ["./src/__tests__/setup-uebersetzungen.mjs", "./src/__tests__/setup-vorlagen.mjs",
+      "./src/__tests__/setup-netzsperre.mjs"],
     // 10.09.2026 (VT10F) : les COPIES de dépôt posées à la racine
     // (_staging-prod-mirror-*, .codex_*) portent leurs propres bancs, sur du
     // code périmé — la suite les rejouait (12 rouges fantômes, temps doublé).

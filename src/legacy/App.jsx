@@ -111,7 +111,7 @@ import Bestaetigen from "../components/Bestaetigen.jsx";
 import FrageHost from "../components/FrageHost.jsx";
 import { frage } from "../lib/frage.js";
 // Wortlaut 531 : la rafale du temps réel et le relevé quand le canal est mort.
-import { echtzeitSammler, relesenAuftrag, aenderungsAbgleich, abgleichNoetig, ABGLEICH_MS, invalidierungFuer } from "../lib/echtzeitAbgleich.js";
+import { echtzeitSammler, relesenAuftrag, aenderungsAbgleich, abgleichNoetig, ABGLEICH_MS, invalidierungFuer, echtzeitPlaner, alleDrossel } from "../lib/echtzeitAbgleich.js";
 import { kanalZustand } from "../lib/kanalstatus.js";
 import OfflineLeiste from "../components/OfflineLeiste.jsx";
 // 07.10.2026 · CLAUSE 395 — le garde de la session : vingt-cinq minutes sans
@@ -1804,14 +1804,14 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       // Tous les repositories (Material, Fuhrpark, Kraftstoff, Verwaltung,
       // notifications, statistiques…) recalculent leurs projections à partir
       // de leur source unique après chaque changement partagé.
-      const inv=invalidierungFuer({tout,keys:[...keys]});
+      const inv=invalidierungFuer({tout,keys:[...keys]},drossel);   // ABW-CPU-SIGNAL-FANOUT : la relecture TOTALE freinee par onglet
       if(inv.alle)queryClient.invalidateQueries();
-      else for(const qk of inv.queryKeys)queryClient.invalidateQueries({queryKey:qk});
+      else{for(const qk of inv.queryKeys)queryClient.invalidateQueries({queryKey:qk});if(inv.aufgeschoben)drossel.nachholen(()=>queryClient.invalidateQueries());}
     };
     // Wortlaut 531 ① : la rafale garde TOUTES ses clés (avant : la dernière
     // seulement, les autres attendaient le filet de deux minutes).
-    const rafale=echtzeitSammler();
-    const planifie=(change)=>{rafale.add(change);clearTimeout(rtTimer);rtTimer=setTimeout(()=>{if(!rafale.leer())refresh(rafale.nimm());},180);};
+    const rafale=echtzeitSammler();const drossel=alleDrossel();
+    const planer=echtzeitPlaner({rafale,aufnehmen:change=>rafale.add(change),ausfuehren:()=>refresh(rafale.nimm()),versteckt:()=>typeof document!=="undefined"&&document.hidden,eigen:k=>kuerzlichGeschrieben(k)});const planifie=planer.planifie;   // ABW-CPU-SIGNAL-FANOUT : regroupe, etale, rien cache, rien pour son propre echo
     frischLesen.current=refresh;   // n°460 ③ : la poignée, posée une fois montée
     // Wortlaut 531 ② : canal temps réel pas vivant → toutes les 20 s (onglet
     // visible seulement), le relevé des clés qui ont bougé, sans leurs valeurs ;
@@ -1837,7 +1837,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     const sichtbar=()=>{if(typeof document!=="undefined"&&!document.hidden)planifie({});};
     if(typeof document!=="undefined")document.addEventListener("visibilitychange",sichtbar);
     const unsub=(window.storage&&window.storage.subscribe)?window.storage.subscribe(planifie):null; // temps réel instantané
-    return()=>{clearInterval(t);clearInterval(ta);clearTimeout(rtTimer);if(unsub)unsub();if(typeof document!=="undefined")document.removeEventListener("visibilitychange",sichtbar);};},[]);
+    return()=>{clearInterval(t);clearInterval(ta);clearTimeout(rtTimer);planer.stop();if(unsub)unsub();if(typeof document!=="undefined")document.removeEventListener("visibilitychange",sichtbar);};},[]);
 
   // ------------------------------------------------------------
   //  MIROIR d'un état React vers le magasin partagé.

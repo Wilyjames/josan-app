@@ -32,7 +32,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository, frischGelesen } from "../storage.js";
 import { torWache } from "../torwache.js";
-import { logEreignis, akteurPerson, verlaufAkteur } from "../verlauf.js";
+import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf.js";
 import { clean } from "../format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { DROLE_LABEL, istProfil } from "../roles.js";
@@ -58,7 +58,7 @@ function handelnde(von, drole) {
 
 /** Trace best-effort : un journal muet ne fait jamais échouer un geste. */
 async function spure(e) {
-  try { await logEreignis({ domaene: "erfahrung", ...e }); }
+  try { const lauf = logEreignis({ domaene: "erfahrung", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[erfahrung] Verlauf", err); }
 }
 

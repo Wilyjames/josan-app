@@ -17,7 +17,7 @@ import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { clean } from "../../lib/format.js";
-import { logEreignis, verlaufListe, verlaufAkteur } from "../../lib/verlauf.js";
+import { logEreignis, ohneWarten, verlaufListe, verlaufAkteur } from "../../lib/verlauf.js";
 import {
   stellungnahmeFehler, verursacherEreignis, puenktlichkeitDelta, SCHULD_STATUS,
   regelnFehler, notationRegelnMitStandard, schuldEntscheidungFehler,
@@ -159,7 +159,7 @@ async function zieheMeldungenZurueck(stId, maId) {
 // ============================================================
 /** Trace best-effort : un journal muet ne fait jamais échouer l'action. */
 async function spure(e) {
-  try { await logEreignis({ domaene: "notation", ...e }); }
+  try { const lauf = logEreignis({ domaene: "notation", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[notation] Verlauf", err); }
 }
 

@@ -85,7 +85,7 @@ import { aufgabeStatusFehler, urteilRolle, anlagenVerbot, erinnerungsId }
 // 03.09.2026 — Renvoi #13 : `verlaufAkteur()` rejoint les imports. C'est la
 // MÊME source de personne que `logEreignis` consulte en dernier recours
 // (n°159) : la cloche et le journal nomment donc le même auteur, ou personne.
-import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
+import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkzeptiertNotif,
   aufgabeGeloeschtNotif,
@@ -125,7 +125,7 @@ async function ziehZurueck(id) {
  *  ne laisse rien derrière elle n'a pas eu lieu) — sans jamais faire
  *  échouer l'action métier. */
 async function spure(e) {
-  try { await logEreignis({ domaene: "koordination", ...e }); }
+  try { const lauf = logEreignis({ domaene: "koordination", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[koordination] Verlauf", err); }
 }
 

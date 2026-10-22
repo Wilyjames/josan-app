@@ -13782,6 +13782,9 @@ export default {
     "Bezahlte Abwesenheiten (ohne Baustelle)": "Absences payées (sans chantier)",
     "Mindestlohn-Aufstockung (ohne Baustelle)": "Complément de salaire minimum (sans chantier)",
     "Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge.": "Payé, mais rattaché à aucun chantier — dans le total de l'entreprise, dans aucune marge de chantier.",
+    "Diese Rückmeldung ist nicht mehr offen — es wurde nichts übernommen": "Ce retour n'est plus ouvert — rien n'a été repris",
+    "Diese Entscheidung ist nicht mehr gültig — es wurde nichts zurückgenommen": "Cette décision n'est plus en vigueur — rien n'a été annulé",
+    "Diese Rückmeldung wurde bereits übernommen — nichts doppelt angewendet": "Ce retour a déjà été repris — rien n'a été appliqué deux fois",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27544,6 +27547,9 @@ export default {
     "Bezahlte Abwesenheiten (ohne Baustelle)": "Paid absences (no site)",
     "Mindestlohn-Aufstockung (ohne Baustelle)": "Minimum-wage top-up (no site)",
     "Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge.": "Paid, but assigned to no site — in the company total, in no site margin.",
+    "Diese Rückmeldung ist nicht mehr offen — es wurde nichts übernommen": "This reply is no longer open — nothing was applied",
+    "Diese Entscheidung ist nicht mehr gültig — es wurde nichts zurückgenommen": "This decision is no longer in force — nothing was reverted",
+    "Diese Rückmeldung wurde bereits übernommen — nichts doppelt angewendet": "This response was already applied — nothing was applied twice",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41306,6 +41312,9 @@ export default {
     "Bezahlte Abwesenheiten (ohne Baustelle)": "Ücretli devamsızlıklar (şantiye yok)",
     "Mindestlohn-Aufstockung (ohne Baustelle)": "Asgari ücret tamamlaması (şantiye yok)",
     "Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge.": "Ödendi, ancak hiçbir şantiyeye atanmadı — şirket toplamında, hiçbir şantiye marjında değil.",
+    "Diese Rückmeldung ist nicht mehr offen — es wurde nichts übernommen": "Bu geri bildirim artık açık değil — hiçbir şey uygulanmadı",
+    "Diese Entscheidung ist nicht mehr gültig — es wurde nichts zurückgenommen": "Bu karar artık geçerli değil — hiçbir şey geri alınmadı",
+    "Diese Rückmeldung wurde bereits übernommen — nichts doppelt angewendet": "Bu geri bildirim zaten uygulandı — hiçbir şey iki kez uygulanmadı",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55074,6 +55083,9 @@ export default {
     "Bezahlte Abwesenheiten (ohne Baustelle)": "Płatne nieobecności (bez budowy)",
     "Mindestlohn-Aufstockung (ohne Baustelle)": "Dopłata do wynagrodzenia minimalnego (bez budowy)",
     "Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge.": "Zapłacone, ale nieprzypisane do żadnej budowy — w sumie firmy, w żadnej marży budowy.",
+    "Diese Rückmeldung ist nicht mehr offen — es wurde nichts übernommen": "Ta odpowiedź nie jest już otwarta — nic nie zostało przejęte",
+    "Diese Entscheidung ist nicht mehr gültig — es wurde nichts zurückgenommen": "Ta decyzja już nie obowiązuje — nic nie zostało cofnięte",
+    "Diese Rückmeldung wurde bereits übernommen — nichts doppelt angewendet": "Ta odpowiedź została już przejęta — nic nie zostało zastosowane dwukrotnie",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -68837,5 +68849,8 @@ export default {
     "Bezahlte Abwesenheiten (ohne Baustelle)": "Absențe plătite (fără șantier)",
     "Mindestlohn-Aufstockung (ohne Baustelle)": "Completare la salariul minim (fără șantier)",
     "Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge.": "Plătit, dar nealocat niciunui șantier — în totalul companiei, în nicio marjă de șantier.",
+    "Diese Rückmeldung ist nicht mehr offen — es wurde nichts übernommen": "Acest răspuns nu mai este deschis — nu s-a preluat nimic",
+    "Diese Entscheidung ist nicht mehr gültig — es wurde nichts zurückgenommen": "Această decizie nu mai este valabilă — nu s-a anulat nimic",
+    "Diese Rückmeldung wurde bereits übernommen — nichts doppelt angewendet": "Acest răspuns a fost deja preluat — nimic nu a fost aplicat de două ori",
   }
 };

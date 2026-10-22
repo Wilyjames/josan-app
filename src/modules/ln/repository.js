@@ -27,13 +27,13 @@ import { notificationsRepository } from "../notifications/repository.js";
 // 03.09.2026 — banc SPUR (A10) : `entfernen` retirait un Leistungsnachweis
 // déposé sans une ligne au journal universel. Le module n'appelait pas encore
 // lib/verlauf.js ; il le fait maintenant, comme koordination et material.
-import { logEreignis } from "../../lib/verlauf.js";
+import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 // S161-4 : le mois d'une cle de LN — le JOUR depose, annee comprise.
 import { sakraSchichten, lnMonatAusKey } from "./logic.js";
 
 /** Trace best-effort : un journal muet ne fait jamais échouer l'action. */
 async function spure(e) {
-  try { await logEreignis({ domaene: "ln", ...e }); }
+  try { const lauf = logEreignis({ domaene: "ln", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[ln] Verlauf", err); }
 }
 

@@ -284,6 +284,14 @@ describe("S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistr
     const a = await gesteSpeichern(DOK("P-KETTE-S41-D3"));
     expect(a.fehler, "une session morte ne jette pas : rien n'est perdu (n°404)").toBe(null);
     expect(a.wort, "le mot qui nomme le bandeau où « Prüfen & senden » attend").toBe(MOT_SITZUNG);
+    // 22.10.2026 · SIM5 — LA PORTE N'ATTEND PLUS SON JOURNAL (verlauf.js
+    // `ohneWarten`, la cause du blocage silencieux). La ligne de Verlauf est
+    // donc ENCORE EN VOL quand on lit la file, et son depot prealable
+    // (doctrine B) y figure en « netz » le temps que son refus la re-marque.
+    // La maison lit son journal par la porte qui attend ce qui est en route ;
+    // une question posee a la file la pose donc aussi. Aucune assertion n'est
+    // relachee : les trois clefs doivent etre garees « sitzung ».
+    await (await import("../../../lib/verlauf.js")).verlaufNachholen();
     const f = S.ausstehendeSchreibungen();
     expect(f.every((x) => x.grund === "sitzung"), "les deux clefs sont garées").toBe(true);
     expect(f.every((x) => !x.wartetAufBestaetigung), "la promesse de la phrase est vraie : elles repartent seules (14.10)").toBe(true);

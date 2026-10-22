@@ -28,7 +28,7 @@ import { backendFuer } from "../../data/backendFlag.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
-import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
+import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
 // 11.09.2026 — le catalogue des fonctions est la SOURCE des Prüfungsscheine :
 // ajouter une fonction au Nachweis ajoutera son Schein (sauf si la table des
 // fusions la fait couvrir par le Schein d'une autre, comme SA W par SA).
@@ -46,7 +46,7 @@ import { schulungAngekuendigtNotif } from "../notifications/ereignisse.js";
 
 /** Trace best-effort (Bloc 2, mission 48) — jamais bloquante. */
 async function spure(e) {
-  try { await logEreignis({ domaene: "verwaltung", ...e }); }
+  try { const lauf = logEreignis({ domaene: "verwaltung", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[verwaltung] Verlauf", err); }
 }
 
