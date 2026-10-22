@@ -6,8 +6,8 @@
   "comptes_a_moi": [
     "p-rolle-kraftstoff"
   ],
-  "maj_le": "2026-10-22T18:35:00Z (reel)",
-  "statut_global": "CRENEAU 9 RENDU (18h34-18h35 UTC) : UNE SEULE connexion tentee, ECHEC AVANT build_servi -- gardeJeuPoser (garde-reseau.mjs, via comptes.mjs#ouvrirCompte) a abandonne 3 requetes spontanees (POST /auth/v1/token, GET /rest/v1/profiles), 'Keine Verbindung zum Server'. Classe BLOQUE_ENV, preuve dans BLANCS.jsonl (BLANC-S1bis-002-CONTREVERIF-KRAFTSTOFF-3) et evidence/kap15-creneau9-passe-unique/rapport.json. Rendu le creneau SANS INSISTER (regle du coordinateur). Les 4 regles Wilfrid (ZWEITBELEG/FREIGABE/TREFFPUNKT/DOPPELBELEG) et la verification 523 restent A REFAIRE au prochain tour (relais desormais SANS HORLOGE, COORDINATION.md 20h45 reel point d).",
+  "maj_le": "2026-10-22T18:39:00Z (reel)",
+  "statut_global": "EN ATTENTE DE 'Fahrgemeinschaft : creneau rendu' dans COORDINATION.md (relais sans horloge, 7 lignes devant moi : S1-planung, S1-ma, Lohn, LN+Statistik, Material, Fuhrpark, Fahrgemeinschaft). Ma propre tentative du creneau 9 (18h34-18h35 UTC) a echoue en BLOCKED_ENV avant build_servi -- rendue et corrigee comme hors tour. Script kap15-creneau9-passe-unique.mjs pret, inchange, a relancer UNE SEULE fois quand mon tour reel arrive.",
   "pose_du_debut_de_passe": [
     "git fetch origin && git checkout sim5/kap-15-kraftstoff",
     "npm ci (452 paquets, OK)",
@@ -147,5 +147,11 @@
     "4_regles_wilfrid": "AUCUNE testee (connexion jamais etablie) -- ABW-KRAFTSTOFF-ZWEITBELEG-01/-FREIGABE-01/-DOPPELBELEG-01 restent A TESTER ; ABW-KRAFTSTOFF-TREFFPUNKT-01 deja identifie NON TESTABLE avec mon compte (ecran MA, pas gestionnaire) -- a deleguer, code relu : aucune occurrence de 'Treffpunkt' dans src/modules/kraftstoff/ (indice fort de BLANC a construire, a confirmer par une ligne MA).",
     "523_verbrauch": "NON teste (connexion jamais etablie).",
     "a_refaire_au_prochain_tour": "Script deja pret (kap15-creneau9-passe-unique.mjs) -- relancer une SEULE fois au prochain tour du relais sans horloge, sans modification sauf si le build_servi attendu change."
+  },
+  "relais_sans_horloge_corrige": {
+    "verifie_sur": "COORDINATION.md (origin/sim5/kampagne, entrees '20h35 (heure REELLE)' et 'REPRISE DES MESURES -- LE RELAIS REMPLACE L'HORLOGE', suivant commit 9e220b24d).",
+    "constat": "Les heures de creneaux ('22h40', '00h00'...) etaient en avance d'environ deux heures sur l'heure reelle, de facon non constante -- l'ORDRE des lignes reste juste, les heures non. Le relais est desormais SANS HORLOGE : chaque ligne ouvre SEULEMENT quand la precedente a ecrit '<ligne> : creneau rendu' au journal. Ordre redemarre depuis S1-planung : S1-planung -> S1-ma -> Lohn -> LN+Statistik -> Material -> Fuhrpark -> Fahrgemeinschaft -> KRAFTSTOFF -> Unterkunft -> QM -> S1-bureau.",
+    "erreur_que_j_ai_commise_et_corrigee": "Ma tentative de connexion (18h34-18h35 UTC, BLOCKED_ENV) a ete faite et son 'creneau rendu' poste AVANT que les 7 lignes qui me precedent dans ce nouvel ordre (S1-planung..Fahrgemeinschaft) n'aient rendu le leur -- j'etais hors tour, meme si l'echec (avant toute page atteinte) a rendu une collision reelle improbable. Note corrective postee dans COORDINATION.md (18h39 UTC), RIEN efface (regle d'append-only).",
+    "regle_desormais_appliquee": "N'OUVRIR qu'apres avoir lu explicitement 'Fahrgemeinschaft : creneau rendu' dans COORDINATION.md -- pas avant, pas sur une estimation d'heure. Une ligne qui ne rend pas sous 40 minutes REELLES est declaree sautee par le coordinateur (pas par moi) -- je n'anticipe pas ce sautage non plus, j'attends que le coordinateur l'ecrive."
   }
 }
