@@ -306,11 +306,19 @@ temporaire de ma tête a1c75a4b3, retirée ensuite — rien de commité) :
 
 Conclusion : la mesure d'O4 se confirme depuis ma ligne — le rayon du
 correctif est LE GEL SEUL. Aucun de mes oracles (campagne, M06-M12, plancher,
-AZK, coût par Baustelle) ne vit sur le demi-centime qui tombe ; le jour où le
-mot de Wilfrid arrive, mon côté n'a RIEN à rechiffrer, seul le banc n°482
-(côté décision/O4) se met à jour. Je rejouerai quand même mes bancs sur la
-tête réelle d'O4 dès que son push part, au cas où le correctif final diffère
-du candidat.
+AZK, coût par Baustelle) ne vit sur le demi-centime qui tombe.
+
+**REJOUÉ SUR LE RÉEL (22 h 23)** : Wilfrid a tranché (§0 bis 21 h 57,
+dc12e6590) et O4 a poussé `693955b7b` — le MÊME rund2 que le candidat
+(`toPrecision(15)` avant `Math.round`, format.js:42), avec les gels n°482 et
+S064 (l04) mis à jour de son côté. Rejoué dans un worktree jetable de ma tête
+(58ba8fb62 + son format.js + ses deux gels, rien de poussé) : **suite lohn +
+vt-lns 177 fichiers / 2 064 clauses, TOUT VERT — 0 mouvement**, mes deux
+bancs A17 (24 cl.) au centime près inchangés, les gels d'O4 verts. AVANT =
+APRÈS sur tous mes chiffres : la fixture (taux ronds, 480 min) et mes oracles
+M06-M12 ne touchent pas le demi-centime corrigé. Mon côté n'a rien à
+rechiffrer ; au prochain train qui porte 693955b7b, mes bancs passent tels
+quels.
 
 ## Garde du départ
 
