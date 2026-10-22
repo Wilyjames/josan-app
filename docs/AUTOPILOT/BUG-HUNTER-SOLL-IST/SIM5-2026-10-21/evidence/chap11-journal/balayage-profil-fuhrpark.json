@@ -1,0 +1,162 @@
+{
+  "build_servi": "index-DDW1eYaE.js",
+  "mesure_le": "2026-10-22T13:28:04.185Z",
+  "resultats": [
+    {
+      "id": "lage",
+      "label": "Lage",
+      "etat": "OK",
+      "detail": "2450 car. affiches en 16 ms"
+    },
+    {
+      "id": "assistent",
+      "label": "Josan-Assistent",
+      "etat": "OK",
+      "detail": "24774 car. affiches en 2054 ms"
+    },
+    {
+      "id": "monat",
+      "label": "Monat & Statistik",
+      "etat": "OK",
+      "detail": "1168 car. affiches en 2050 ms"
+    },
+    {
+      "id": "plan",
+      "label": "Wochenplan",
+      "etat": "OK",
+      "detail": "5092 car. affiches en 2243 ms"
+    },
+    {
+      "id": "quartal",
+      "label": "Wochen-Übersicht",
+      "etat": "OK",
+      "detail": "2857 car. affiches en 2064 ms"
+    },
+    {
+      "id": "bilanz",
+      "label": "Wochenbilanz",
+      "etat": "OK",
+      "detail": "3946 car. affiches en 2030 ms"
+    },
+    {
+      "id": "postfach",
+      "label": "Baustellen-Postfach",
+      "etat": "OK",
+      "detail": "2680 car. affiches en 2030 ms"
+    },
+    {
+      "id": "datencenter",
+      "label": "Datencenter",
+      "etat": "OK",
+      "detail": "1044 car. affiches en 2047 ms"
+    },
+    {
+      "id": "msgs",
+      "label": "Mitteilungen 1",
+      "etat": "OK",
+      "detail": "8881 car. affiches en 2196 ms"
+    },
+    {
+      "id": "todos",
+      "label": "Meine Aufgaben",
+      "etat": "BLANC",
+      "detail": "reste sur « Wird geladen… » plus de 20 s"
+    },
+    {
+      "id": "fahrgemeinschaft",
+      "label": "Fahrgemeinschaft",
+      "etat": "OK",
+      "detail": "1368 car. affiches en 2037 ms"
+    },
+    {
+      "id": "fzliste",
+      "label": "Fahrzeugliste",
+      "etat": "OK",
+      "detail": "4773 car. affiches en 2032 ms"
+    },
+    {
+      "id": "fzzuord",
+      "label": "Auto ↔ Mitarbeiter",
+      "etat": "OK",
+      "detail": "12174 car. affiches en 2062 ms"
+    },
+    {
+      "id": "fzprotokoll",
+      "label": "Übergabe-Protokolle",
+      "etat": "OK",
+      "detail": "4993 car. affiches en 2025 ms"
+    },
+    {
+      "id": "fzpostfach",
+      "label": "Fahrzeugpostfach",
+      "etat": "OK",
+      "detail": "1752 car. affiches en 2022 ms"
+    },
+    {
+      "id": "fzfuehrerschein",
+      "label": "Führerscheine",
+      "etat": "OK",
+      "detail": "6972 car. affiches en 2034 ms"
+    },
+    {
+      "id": "fzadac",
+      "label": "ADAC",
+      "etat": "OK",
+      "detail": "2035 car. affiches en 2027 ms"
+    },
+    {
+      "id": "fzwartung",
+      "label": "TÜV & Wartung",
+      "etat": "OK",
+      "detail": "1947 car. affiches en 2026 ms"
+    },
+    {
+      "id": "fzereignis",
+      "label": "Ereignisse",
+      "etat": "OK",
+      "detail": "3863 car. affiches en 2028 ms"
+    },
+    {
+      "id": "fzfahrten",
+      "label": "Fahrten je Fahrzeug",
+      "etat": "OK",
+      "detail": "3724 car. affiches en 2040 ms"
+    },
+    {
+      "id": "fzversicherung",
+      "label": "Versicherung",
+      "etat": "OK",
+      "detail": "1304 car. affiches en 2022 ms"
+    },
+    {
+      "id": "fzkosten",
+      "label": "Kfz-Kosten",
+      "etat": "OK",
+      "detail": "3227 car. affiches en 2030 ms"
+    },
+    {
+      "id": "abweichungen",
+      "label": "Abweichungen & Maßnahmen",
+      "etat": "OK",
+      "detail": "895 car. affiches en 2032 ms"
+    },
+    {
+      "id": "dokumentation",
+      "label": "Dokumentation",
+      "etat": "OK",
+      "detail": "1513 car. affiches en 2019 ms"
+    },
+    {
+      "id": "konto",
+      "label": "Mein Konto",
+      "etat": "OK",
+      "detail": "1077 car. affiches en 2024 ms"
+    },
+    {
+      "id": "showroom",
+      "label": "Showroom",
+      "etat": "OK",
+      "detail": "1034 car. affiches en 2024 ms"
+    }
+  ]
+}

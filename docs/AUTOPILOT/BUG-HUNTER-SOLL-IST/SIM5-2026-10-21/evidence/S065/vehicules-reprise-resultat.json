@@ -1,0 +1,65 @@
+{
+  "attente_vehicules": {
+    "ok": true,
+    "trouve": true,
+    "options": [
+      {
+        "texte": "— Fahrzeug —",
+        "gesperre": false
+      },
+      {
+        "texte": "Privatauto",
+        "gesperre": false
+      },
+      {
+        "texte": "AB-VT 2608",
+        "gesperre": false
+      },
+      {
+        "texte": "BE-FP1 A",
+        "gesperre": false
+      },
+      {
+        "texte": "DA-VT 2605",
+        "gesperre": false
+      },
+      {
+        "texte": "F-VT 2601",
+        "gesperre": false
+      },
+      {
+        "texte": "KA-VT 2603",
+        "gesperre": false
+      },
+      {
+        "texte": "KL-VT 2607",
+        "gesperre": false
+      },
+      {
+        "texte": "MA-VT 2602",
+        "gesperre": false
+      },
+      {
+        "texte": "N-VT 2606",
+        "gesperre": false
+      },
+      {
+        "texte": "SB-VT 2604",
+        "gesperre": false
+      },
+      {
+        "texte": "SIM5-VA",
+        "gesperre": false
+      },
+      {
+        "texte": "SIM5-VB",
+        "gesperre": false
+      },
+      {
+        "texte": "SIM5-VC",
+        "gesperre": false
+      }
+    ],
+    "versuche": 13
+  }
+}

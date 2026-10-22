@@ -1,0 +1,55 @@
+{
+  "quand_debut": "2026-10-22T20:25:18.006Z",
+  "creneau": "9 (00h00 narratif), Soll + 523 + 4 regles Wilfrid (ABW-KRAFTSTOFF-ZWEITBELEG-01/-FREIGABE-01/-TREFFPUNKT-01/-DOPPELBELEG-01)",
+  "build_servi_attendu": "index-Bm9QYjqY.js",
+  "navigation_racine": {
+    "ok": true,
+    "grund": "déjà sur /"
+  },
+  "build_servi_lu": "index-Bm9QYjqY.js",
+  "phase1_verbrauch_523": {
+    "leitstand_menu_trouve": false,
+    "onglet_verbrauch_visible": false,
+    "kraftstoffpostfach_dedie_trouve": false
+  },
+  "phase2_regles_wilfrid": {
+    "anfragen_liste": {
+      "nombre_cartes": 0,
+      "capture": "02a-anfragen-liste.png"
+    },
+    "ABW-KRAFTSTOFF-FREIGABE-01": {
+      "ok": false,
+      "cause": "aucune carte Anfrage au statut 'angenommen' avec bouton Korrigieren visible dans la liste actuelle -- non testable sans donnee (ni PASS ni FAILED ni BLANC) ; code relu confirme l'existence de kraftstoffRepository.freigabeKorrigieren (repository.js ~1573) deja cable a l'ecran (LeitstandAnfragen.jsx:723), donc la fonction N'EST PAS absente."
+    },
+    "ABW-KRAFTSTOFF-ZWEITBELEG-01": {
+      "ok": false,
+      "erreur": "bloc du chantier \"Musterstadt A\" introuvable sur la semaine 2026-11-02"
+    },
+    "ABW-KRAFTSTOFF-DOPPELBELEG-01": {
+      "ok": false,
+      "cause": "bloc Musterstadt B introuvable"
+    },
+    "ABW-KRAFTSTOFF-TREFFPUNKT-01": {
+      "ok": null,
+      "cause": "NON TESTABLE avec le compte p-rolle-kraftstoff : la saisie d'une Tankanfrage (choix du chantier) est l'ecran MITARBEITER (KraftstoffBereich.jsx, bouton + Neue Anfrage, desactive en nurLesen) -- ouvrir un compte MA est interdit (une session = un compte). Delegation necessaire a une ligne MA (comme S073), a consigner dans DEMANDES-MA.jsonl.",
+      "indice_code": "grep -rn Treffpunkt src/modules/kraftstoff/ -> AUCUNE occurrence (lu avant cette passe) -- tres probablement BLANC a construire, a confirmer par l'ecran MA quand delegue."
+    }
+  },
+  "phase3_balayage_ecarte": {
+    "Belege": {
+      "visible": false
+    },
+    "Zuordnung": {
+      "visible": false
+    },
+    "Rückzahlungen": {
+      "visible": false
+    },
+    "Bericht": {
+      "visible": false
+    }
+  },
+  "statut_global": "CONNEXION_MENEE_A_BIEN",
+  "temps_total_ms": 25395,
+  "quand_fin": "2026-10-22T20:25:42.189Z"
+}
