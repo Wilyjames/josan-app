@@ -568,7 +568,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
           <div className="ub-main">
             <div className="ub-name"><b>{z.name}</b>
               {(() => { const p = zaehlungPro.get(namensSchluessel(z.name));
-                return p ? <span className="ub-zaehler" title={tt("Schichten bestätigt")}>
+                return p ? <span className="ub-chip blau" title={tt("Schichten bestätigt")}>
                   {p.n}/{p.m}</span> : null; })()}
               {chip(z.offen.length, "rot", "offen")}
               {chip(z.pendeln.length, "orange", "unsicher")}
@@ -764,7 +764,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             {nurUnbest ? tt("Alle zeigen") : tt("Nur unbestätigte zeigen")}</button>
         </div>}
         {(nurUnbest ? personen.filter((p) => p.n < p.m) : personen).map((p) => (
-          <div key={p.schluessel} className="ub-meta ub-zaehler-zeile">
+          <div key={p.schluessel} className="ub-meta">
             <span className={"bst-pill " + (p.n === p.m ? "gruen" : "rot")}>{p.n}/{p.m}</span>
             {" "}{p.name}</div>))}
         {entschiedene.length ? <div className="ub-hist feed-scroll">

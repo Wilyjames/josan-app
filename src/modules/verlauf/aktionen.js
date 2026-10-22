@@ -1267,6 +1267,21 @@ export const AKTION_LABEL = {
   aenderung_uebertragen_zurueck: "Übertragung zurückgenommen",
   schichten_angelegt: "Schichten der Baustelle angelegt",
   sollbesetzung_gesetzt: "Sollbesetzung festgelegt",
+  // 23.10.2026 · O1 — DEUX CODES QUE LE DEPOT EMETTAIT SANS LIBELLE, et le
+  // journal les montrait donc en code nu (banc k1676 clause ②, rouge du
+  // train 3). Ils ne sont PAS a leur place alphabetique : `aus_schicht_behalten`
+  // irait pres de `aus_schicht_entfernt` (l.147), mais ce fichier est cite par
+  // ligne (`aktionen.js:585`, banc n210) et inserer avant cette ligne la
+  // perimerait. On ajoute donc en fin de table — REMPLACER JAMAIS INSERER.
+  //
+  // `aus_schicht_behalten` (App.jsx:22358) : a la SORTIE d un salarie, une
+  // Schicht planifiee qui tombe dans un mois CLOS ne peut pas etre retiree —
+  // elle est donc gardee, et `vorher`/`nachher` portent le meme nom. Le motif
+  // du mois clos est deja dans `grund` : le libelle ne le repete pas.
+  aus_schicht_behalten: "Beim Austritt in der Schicht behalten",
+  // `plan_halb_gespeichert` (App.jsx:22534) : l ecriture du plan n a passe
+  // QU EN PARTIE, et chaque Hinweis dit lequel. Le detail est dans `grund`.
+  plan_halb_gespeichert: "Plan nur teilweise gespeichert",
 };
 
 /** 03.09.2026 (14 h) — les clés HISTORIQUES : plus aucun écran ne les émet,
