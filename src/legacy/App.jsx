@@ -15017,23 +15017,23 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
 // traitement (Statistiker & co n'ont pas la vue) gardent la v1 seule.
 function KraftstoffFuelView(props){
   const{drole,account,dispoProfiles}=props;
-  const kann=["master","chefin","kraftstoff"].includes(drole||"");
+  const kann=["master","chefin","kraftstoff"].includes(drole||"");const siehtLeitstand=ansichtenVon(drole||"").includes("fuel");
   // Wortlaut 17.07 (a) : l'Auswertung est DYNAMIQUE — elle lit les Anfragen
   // genehmigt du repository (même query que le Leitstand, invalidée à chaque
   // Freigabe → la Wochen-Tabelle s'actualise sans recharger).
-  const lt=useLeitstand({enabled:kann});
-  const[seg,setSeg]=useState(kann?"leitstand":"v1");
+  const lt=useLeitstand({enabled:siehtLeitstand});
+  const[seg,setSeg]=useState(siehtLeitstand?"leitstand":"v1");
   // Wortlaut 18.07 §111 : le Kraftstoff-Manager zuordnet les Tankbelege à une
   // Baustelle DANS SON Leitstand (manuel/auto/pauschal). Cibles = Baustellenkästen
   // de toutes les semaines ; la Zuordnung persiste dans le sidecar PARTAGÉ
   // state:tankbelegzuordnung (même repository que le LN-Management, une seule source).
-  const tbZuordnungQ=useQuery({queryKey:TANKBELEG_ZUORDNUNG_QK,queryFn:()=>lnManagementRepository.tankbelegZuordnungList(),enabled:kann});
+  const tbZuordnungQ=useQuery({queryKey:TANKBELEG_ZUORDNUNG_QK,queryFn:()=>lnManagementRepository.tankbelegZuordnungList(),enabled:siehtLeitstand});
   const weeksAlle=props.data&&props.data.weeks;
   const kaesten=useMemo(()=>baustellenkaesten(weeksAlle),[weeksAlle]);
   // Konzept FG §16 : le Kraftstoff-Manager VOIT lui-même les équipes
   // validées à N véhicules qui déposent plus de N demandes — sans attendre
   // que l'Einsatzleitung ouvre son propre écran.
-  const fgKfQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste(),enabled:kann});
+  const fgKfQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste(),enabled:siehtLeitstand});
   const fgKonflikte=useMemo(()=>{
     const anfragen=(lt.anfragen||[])
       .filter(a=>!["abgelehnt","storniert"].includes(String(a&&a.status||"").toLowerCase()))
@@ -15049,7 +15049,7 @@ function KraftstoffFuelView(props){
       .filter(a=>a.datum&&a.baustelle);
     return kraftstoffKonflikte(fgKfQ.data||[],anfragen);
   },[lt.anfragen,weeksAlle,fgKfQ.data]);
-  if(!kann)return<KraftstoffView {...props}/>;
+  if(!siehtLeitstand)return<KraftstoffView {...props}/>;
   const wer=(dispoProfiles&&account&&(dispoProfiles[emLow(account.email)]||{}).name)||tt(DROLE_LABEL[drole]||"Kraftstoff");
   const tbZuordnen=async(belegId,baustelleKey,baustelle,note)=>{
     try{await lnManagementRepository.tankbelegZuordnen({belegId,baustelleKey,baustelle,note,akteur:wer});}catch(e){props.toast&&props.toast(tt(String((e&&e.message)||e)),"err");return;}
@@ -15098,7 +15098,7 @@ function KraftstoffFuelView(props){
       schreibRechte={(props.data.stammdaten||{}).schreibrechte||null}
       /* Clauses 416 et 419 : les domiciles des Mitarbeiter, depart du trajet estime. */
       mitarbeiter={(props.data.stammdaten||{}).mitarbeiter||[]}
-      kaesten={kaesten} zuordnung={tbZuordnungQ.data||{}} onZuordnen={tbZuordnen} onAufheben={tbAufheben}/>}
+      kaesten={kaesten} zuordnung={tbZuordnungQ.data||{}} onZuordnen={kann?tbZuordnen:undefined} onAufheben={kann?tbAufheben:undefined}/>}
     {seg==="v1"&&<KraftstoffView {...props} anfragen={lt.anfragen} onBeleg={()=>setSeg("leitstand")}/>}
   </div>);
 }
