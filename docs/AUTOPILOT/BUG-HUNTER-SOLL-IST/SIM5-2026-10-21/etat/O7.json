@@ -3,102 +3,182 @@
   "ligne": "O7",
   "role": "correction (Opus 5) — le serveur et les avis",
   "branche": "sim5/korrektur-o7",
-  "base": "origin/sim5/kampagne (72f96e5a2), fondue avec origin/sim5/korrektur-o6 (eedc7719a) par droit explicite de la coordination",
+  "base": "origin/sim5/kampagne, fondue au debut de ce lot",
   "tete_au_depart": "33214cdb0",
-  "ecrit_le": "2026-10-21T21:41:00+02:00",
-  "statut": "LOT DES CINQ ENTREES VERS O7 TRAITE — aucune correction, deux constats clos, trois causes localisees et routees",
+  "commit_du_banc": "d880943da",
+  "commit_de_la_correction": "212283090",
+  "ecrit_le": "2026-10-22T11:45:00+02:00",
+  "statut": "LOT FAMILLE-FUHRPARK-01 TRAITE — six candidats mesures au banc, cinq corriges, un PAS UN ECART motive au source ; quatre autres ecartes avant le banc, sur lecture. Chaque candidat a son verdict.",
 
   "perimetre_fichiers": [
     "src/modules/ : koordination, todo, chat, anschlaege, notifications, verlauf, assistent, smart, ketten, erfahrung",
     "supabase/migrations/ (aucune ecrite)",
-    "supabase/functions/ (non touche)",
-    "src/i18n.js : pret pour mes clefs, en fin de bloc — AUCUNE ajoutee, aucune n etait necessaire"
+    "supabase/functions/ (non touche)"
   ],
 
   "ce_qui_est_fait": {
-    "lot": "les cinq entrees \"vers\":\"O7\" de ROUTAGE.jsonl, ecrites par O6 sur sim5/korrektur-o6",
-    "document": "fix/ABW-X16-LANG-O7-cinq-entrees.md",
-    "preuves": [
-      "evidence/ABW-X16-LANG-O7/kaskade-375-1440.json",
-      "evidence/ABW-X16-LANG-O7/lecture.md"
+    "lot": "LA FAMILLE de ABW-FUHRPARK-01 — l ecart prouve a l ecran trois fois par le train Fuhrpark et corrige par O6 (536eb7bf8, src/modules/fuhrpark/hooks.js:24-33)",
+    "document": "fix/FAMILLE-FUHRPARK-01-O7.md",
+    "banc": "src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx (8 clauses)",
+    "le_critere_a_deux_moities": "un geste d ecriture qui rend la main avant que la relecture de la liste AFFICHEE soit faite, ET un ecran qui enchaine sur ce retour. Les deux moities lues au source pour chaque candidat, aucune supposee depuis la forme du code.",
+    "les_deux_pieges_du_banc_d_O6_repris": [
+      "le magasin double repond en un aller-retour de 15 ms, jamais dans le tour de boucle de l appel — sans ce fait le banc mesure une course de micro-taches et VERDIT sur le code fautif",
+      "« la liste deja ouverte » est un abonne VIVANT de la meme clef (QueryObserver + subscribe) — une requete sans abonne n est pas relue par invalidateQueries"
     ],
-    "instrument": "src/__tests__/_kaskade.js, le resolveur de cascade hors ligne de la maison : il rend la valeur gagnante de chaque propriete ET le selecteur qui l a emportee, a 375 et 1440 px. Il ne sait pas la largeur d un glyphe, donc il ne dit jamais si un texte tient dans sa boite — il dit quelle regle decide, et dans quel fichier elle vit. C est ce qu il fallait, puisque O6 avait route SANS lire les composants (elle le dit a chaque entree).",
+    "chaque_rouge_prouve_d_abord_l_ecriture": "par une relecture A FROID du magasin : le rouge porte sur la VUE, jamais sur la donnee. Les cinq messages rouges le disent mot pour mot.",
+
     "verdicts": [
       {
-        "id": "ABW-X16-LANG-01/04/07/10/13",
-        "quoi": "libelles de theme « Allgemein » et « Problem », ecran msgs",
-        "verdict": "ROUTE vers O1 — VRAI DEFAUT, hors de mon perimetre",
-        "cause": "src/legacy/App.jsx:13773, :13778, :13859, :13866, :13870, :21505, :21512, :21519 peignent TOPICS[...] brut ; le dictionnaire porte deja les deux mots dans les cinq langues ; l idiome tt(TOPICS[...]) existe deja a App.jsx:13744"
+        "id": "FAMILLE-FUHRPARK-01 ① koordination",
+        "verdict": "ECART — CORRIGE",
+        "emballage": "aktion, src/modules/koordination/hooks.js:60-64 — partage par les 25 portes d ecriture du module",
+        "ecran_qui_enchaine": "TeamleiterBereich.jsx:1312 setForm(null) apres await ko.zielSpeichern ; :998-1000 le toast apres await ko.todoSpeichern",
+        "rouge": "la liste deja ouverte montre la tache: expected false to be true",
+        "commit": "212283090"
       },
       {
-        "id": "ABW-X16-LANG-02/05/08/11/14",
-        "quoi": "« JOSAN » en tete de l ecran assistent",
-        "verdict": "PAS UN ECART — mon fichier, je ferme",
-        "cause": "src/modules/assistent/components/AssistentFrage.jsx:228 rend <span class=ja-wer>Josan</span>, le nom de celui qui repond ; styles.js:19167 le met en capitales, d ou « JOSAN » dans innerText. src/__tests__/i18n.coverage.test.js:19 declare « Josan » et « JOSAN » TERMES INTERNATIONAUX. Un nom propre ne se traduit pas : le traduire serait le defaut. La regle est deja ecrite et gardee par un banc, ce n est donc pas un SOLL_TO_DECIDE."
+        "id": "FAMILLE-FUHRPARK-01 ② todo",
+        "verdict": "ECART — CORRIGE",
+        "emballage": "aktion, src/modules/todo/hooks.js:24-28 — meme file de cache [\"koordination\"]",
+        "ecran_qui_enchaine": "TodoEcke.jsx:802-804 setForm(false) apres await td.todoSpeichern",
+        "rouge": "la liste deja ouverte montre la tache: expected false to be true",
+        "commit": "212283090"
       },
       {
-        "id": "ABW-X16-LANG-16/17 (a) div.chat-send-row, ecran msgs",
-        "quoi": "le choix et le bouton d envoi du fil, invisibles a 375 px",
-        "verdict": "ROUTE vers O1 — hors de mon perimetre, et probablement pas un defaut",
-        "cause": "src/styles.js:2024 (.msgs-layout.m-list .msg-thread{display:none}) ; le fil mesure est MsgsView, src/legacy/App.jsx:13822-13877. Maitre-detail de telephone : un clic sur une conversation bascule (setMobV(thread), App.jsx:13826) et le fil vaut alors display:flex a 375 px. Mes deux fils a moi (DispoChatFaeden.jsx:401, MaChatSchichten.jsx:604) portent la meme classe mais ne sont PAS sous .msg-thread, et leur bouton d envoi reste visible a 375 px."
+        "id": "FAMILLE-FUHRPARK-01 ③ chat",
+        "verdict": "PAS UN ECART — mesure au banc, et motive au source",
+        "emballage": "cinq gestes qui appellent refresh() sans l attendre, src/modules/chat/hooks.js:45-72",
+        "pourquoi": "le banc PASSE sur le code non corrige. La porte invalide ELLE-MEME la clef affichee a sa derniere ligne (repository.js:376, via invalidate() l.60-69 qui porte chatQK(konvId)) : la relecture part un retour de porte plus tot que partout ailleurs. Et la facade attend ensuite, pour un fil de chantier (istBaustellenFaden, logic.js:508-514, vrai pour tout id qui ne commence ni par d_ ni par a_), schreibRechteAusStammdaten() (l.879-882, un sGet complet) puis laeuteAlle(...) — autant d allers-retours de magasin avant que l action rende la main. La relecture a atterri entre-temps.",
+        "reserve_nommee": "cette protection est INCIDENTE : elle tient a ce que la porte travaille encore apres avoir invalide, pas a ce qu elle attende sa relecture. Pas de rouge, donc pas de correctif — c est la regle de la campagne. Nomme pour qu une mesure d ecran le regarde.",
+        "commit": null
       },
       {
-        "id": "ABW-X16-LANG-16/17 (b) [schale-glocke-ruf]",
-        "quoi": "la carte d arrivee de la cloche, invisible a 375 px en pl et tr",
-        "verdict": "PAS UN ECART — mon fichier, je ferme",
-        "cause": "NotificationBell.jsx:21 RUF_MS = 9000 et :79 setTimeout(() => setRuf(null), RUF_MS) : la carte s eteint TOUTE SEULE au bout de neuf secondes. La recette releve a 1440, redimensionne, puis releve a nouveau — la carte avait expire entre les deux. A 375 px elle n est pas cachee mais PEINTE pour le telephone (styles.js:2562 : position:fixed, left:10px, right:10px, width:auto), verifie au resolveur."
+        "id": "FAMILLE-FUHRPARK-01 ④ anschlaege",
+        "verdict": "ECART — CORRIGE",
+        "emballage": "refetch(), src/modules/anschlaege/hooks.js:100 — lance les DEUX relectures sans les attendre, 5 points d appel",
+        "ecran_qui_enchaine": "SchwarzesBrett.jsx:147-149 setTitel(\"\"); setText(\"\"); … ; :245 setBearb(null)",
+        "rouge": "le Brett deja ouvert montre l avis: expected false to be true",
+        "commit": "212283090"
       },
       {
-        "id": "ABW-X16-LANG-16/17 (c) [push.aktivieren]",
-        "quoi": "le bouton d activation du push, ecran konto",
-        "verdict": "PAS UN ECART — mon fichier, je ferme",
-        "cause": "PushOptIn.jsx:93-101 : ce bouton n existe que si status === « inaktiv ». C est un ETAT, pas une largeur. Lecture de la feuille entiere : AUCUNE regle de src/styles.js ne cache .btn-prim ni .sendbtn, a aucune largeur, ni par display:none ni par visibility:hidden."
+        "id": "FAMILLE-FUHRPARK-01 ⑤ smart (Woerterbuch + Dossiers)",
+        "verdict": "ECART — CORRIGE",
+        "emballage": "geste, src/modules/smart/hooks.js:20-24 (Woerterbuch) et :75-80 (Dossiers) — l en-tete du fichier dit lui-meme « meme forme que useFuhrpark »",
+        "ecran_qui_enchaine": "App.jsx:6031 (le toast de refus, la liste restant celle du hook) ; App.jsx:4960-4962 dossierZu() apres await smartDossiers.ketteVermerken",
+        "rouge": "la liste deja ouverte montre la decision: expected 'vorgeschlagen' to be 'angenommen'",
+        "commit": "212283090"
       },
       {
-        "id": "ABW-X16-LANG-18/22",
-        "quoi": "les etiquettes des filtres du panneau aufgabe, ecran todos",
-        "verdict": "ROUTE vers O1 — mon JSX n est pas en cause",
-        "cause": "src/styles.js:12259-12262, bloc @media (max-width:430px) : .aufg-filter{overflow-x:auto;flex-wrap:nowrap} fait de la rangee des six filtres un DEFILEUR HORIZONTAL. Les quatre elements releves sont les quatre derniers de la rangee (aufgabe.js:396-403) et leurs depassements se suivent dans cet ordre exact : 105, 134, 203, 416 px. AufgabePanel.jsx:521 et :530 rendent bien tt(f.label) — et la mesure voit la meme forme dans les six langues, allemand compris, donc ce n est pas une affaire de traduction."
+        "id": "FAMILLE-FUHRPARK-01 ⑥ notifications",
+        "verdict": "ECART — CORRIGE",
+        "emballage": "les cinq gestes SANS avance optimiste, src/modules/notifications/hooks.js:97,107,110,114,118 ; et l attente ajoutee au geste de la clause 532 (l.76)",
+        "ecran_qui_enchaine": "NotificationBell.jsx:204-211, le toast « ↩ Entscheidung ändern — Erledigt »",
+        "rouge": "la cloche deja ouverte ne montre plus la marque: expected '2026-10-22T09:23:42.176Z' to be falsy",
+        "precision": "l avance optimiste de la clause 532 (glockeVorab) n est PAS touchee : markGelesen, markAlleGelesen, bestaetigen et ablehnen continuent de se voir tout de suite sur leur cloche. Le correctif n attend que la relecture qui les confirme.",
+        "commit": "212283090"
       },
       {
-        "id": "ABW-X16-LANG-21/25",
-        "quoi": "textes coupes : span.mi-body>em (msgs) et span.aufg-z-titel (todos)",
-        "verdict": "ROUTE vers O1 — les deux coupures naissent dans la feuille",
-        "cause": "mi-body>em : App.jsx:13829 (slice(0,34)) ET styles.js:986. aufg-z-titel : styles.js:12184, aux deux largeurs. Mon JSX fait deja ce qu il faut : AufgabePanel.jsx:97 donne le titre entier en attribut title, et le panneau de detail le rend en entier. Les deux mesures portent texte_si_de_la_maison: null — c est du CONTENU saisi par un humain, pas un libelle de la maison. Un texte coupe se corrige a sa source CSS, jamais en recouvrant la regle depuis mon module."
+        "id": "smart / useBilanzWochen.vormerken",
+        "verdict": "PAS UN ECART — la seconde moitie du critere manque",
+        "pourquoi": "l emballage n attend pas (hooks.js:51-55), mais AUCUN ecran n enchaine sur son retour : son unique appelant est App.jsx:4637-4639, dans un useEffect, avec un seul .catch. C est un instantane automatique, pas un geste dont l ecran peint le resultat.",
+        "commit": null
+      },
+      {
+        "id": "verlauf, assistent, ketten",
+        "verdict": "PAS UN CANDIDAT",
+        "pourquoi": "aucun useQuery, aucun queryClient dans tout le module : ni liste en cache ni emballage d ecriture. Rien a attendre, donc rien de cette famille.",
+        "commit": null
+      },
+      {
+        "id": "erfahrung",
+        "verdict": "PAS UN CANDIDAT",
+        "pourquoi": "hooks.js lit (useErfahrungsQuellen, useErfahrungLageQuellen) et n ecrit pas.",
+        "commit": null
       }
     ],
-    "routage_pousse": "quatre lignes ajoutees a ROUTAGE.jsonl, toutes « de »:« O7 », « vers »:« O1 », avec la cause a la ligne pres. Les 19 lignes d O6 sont intactes."
-  },
 
-  "la_ligne_sait_travailler": {
-    "test_cible": "npx vitest run src/modules/todo/__tests__/d2-aufgabe-panel-kette.test.jsx --maxWorkers=1 → 1 fichier, 26 tests, tous verts, 13,8 s",
-    "gate_sweep": "node scripts/v10/gardes/gate-sweep.mjs --tor todoRepository.todoSpeichern → les onze controles rendus, « nur Lesen », avec le corps resolu ligne a ligne",
-    "ram_libre_au_moment_de_la_mesure_mo": 1824
+    "le_correctif": {
+      "forme": "celui d O6 : la relecture est ATTENDUE, et une relecture refusee ne fait jamais dire « echec » a une ecriture passee (elle se dit a la console, elle ne devient pas un toast rouge)",
+      "fichiers": [
+        "src/modules/koordination/hooks.js — 3 remplacees, 3 rendues, 158 lignes avant comme apres",
+        "src/modules/todo/hooks.js — 3 / 3, 44 lignes avant comme apres",
+        "src/modules/anschlaege/hooks.js — 6 / 6, 232 lignes avant comme apres",
+        "src/modules/notifications/hooks.js — 7 / 7, 130 lignes avant comme apres",
+        "src/modules/smart/hooks.js — 8 / 8, 95 lignes avant comme apres"
+      ],
+      "un_defaut_de_plus_ferme_au_passage": "avant le correctif, un refus de relecture partait en REJET NON CAPTURE (visible dans rouge.txt, clause ⑦). Le .then(onRejected) le ferme.",
+      "rouge": "evidence/FAMILLE-FUHRPARK-01-O7/fix/rouge.txt — 5 echecs sur 8",
+      "vert": "evidence/FAMILLE-FUHRPARK-01-O7/fix/vert.txt — 8 sur 8"
+    },
+
+    "lauf4_remplacer_jamais_inserer": {
+      "regle": "les cinq fichiers touches sont cites PAR NUMERO DE LIGNE par les artefacts du LAUF 4",
+      "nombre_de_lignes": "158 / 44 / 232 / 130 / 95 avant comme apres ; git diff --numstat rend n+/n- EGAUX pour les cinq — aucune insertion",
+      "lignes_citees_relues_une_par_une_apres_la_pose": {
+        "koordination/hooks.js": ":45, :53, :115 — inchangees (queryKey de useQuery, berichtArchivieren)",
+        "anschlaege/hooks.js": ":62, :119, :149, :157, :170, :194 — :157 portait refetch(); et porte await refetch(); (MEME acte, MEME ligne) ; les cinq autres inchangees. La citation d :157 nomme l appel de anschlaegeRepository.alsGelesen, qui vit en realite a :162 — elle etait DEJA decalee avant ce correctif, qui ne deplace rien.",
+        "notifications/hooks.js": ":63, :88, :89, :90, :97, :113, :118 — :97 et :118 gardent leur acte cite (notificationsRepository.erinnern, …ablehnungGrundKorrigieren) sur leur ligne ; les cinq autres inchangees",
+        "smart/hooks.js": ":30, :85, :86 — inchangees (vorschlagen, anlegen, abgleichen). Une premiere version du correctif ajoutait UNE ligne a useDossiers et decalait :85/:86 ; resserree AVANT toute mesure, le fichier est revenu a 95 lignes.",
+        "todo/hooks.js": "aucune citation par numero de ligne"
+      }
+    },
+
+    "befunde_m4_relu_avant_de_corriger": "ses six constats tenus ouverts parlent du mois clos d un Auszug (unterkunft), d une Rechnung stornee et du verrou de mois qui ne juge que le debut (ln, deux fois), d un Vorschuss sans acte (antraege), d un etat de trajet pris pour une presence (zeitbefund) et des deux chemins de rechnung_zeitraum_zuordnen. AUCUN ne touche mon perimetre ni cette famille.",
+
+    "aucun_vert_perdu": {
+      "voisins koordination + todo + smart": "60 fichiers, 1023 verts — fix/voisins-koordination-todo-smart.txt",
+      "voisins anschlaege + notifications + chat": "75 fichiers, 915 verts — fix/voisins-anschlaege-notifications-chat.txt",
+      "LAUF 4 (code-anker-register, heritage, ecran-ankren-code) + Gate Sweep (3 bancs)": "6 fichiers, 88 verts — fix/lauf4-et-gate-sweep.txt",
+      "lint des cinq fichiers touches + le banc": "0",
+      "total rejoue": "141 fichiers, 2026 verts, plus les 8 clauses du banc",
+      "portes touchees": "AUCUNE : le correctif ne sort d aucun repository. Les hooks.js sont les APPELANTS des portes, pas des portes. src/diagnose/*.json non touche, aucun KRITERIEN, aucune exemption, aucun plafond."
+    }
   },
 
   "interdits_respectes": [
-    "AUCUN fichier source touche : zero ligne ajoutee, retiree ou deplacee, dans aucun fichier",
-    "src/legacy/App.jsx et src/styles.js : jamais ouverts en ecriture (a O1)",
-    "src/lib/roles.js : jamais ouvert en ecriture (a O2)",
-    "src/i18n.js et src/i18n.auto.js : aucune clef ajoutee, aucune retouchee",
-    "ttSatz / ttSatzFor (poses par O6) : lus, jamais reecrits, et aucun appel n etait requis par ce lot",
-    "aucun banc ecrit, aucun skip / todo / it.fails, aucune assertion existante affaiblie",
-    "src/diagnose/*.json : jamais edite ; KRITERIEN et exemptions du Gate Sweep : jamais touches ; les plafonds ne montent pas",
-    "aucune migration SQL ecrite, donc aucune a appliquer",
-    "aucune connexion navigateur, aucun compte ouvert, aucune requete vers la production ni vers le staging",
-    "aucun deploiement, aucune construction, aucune suite complete jouee",
-    "aucun script de scripts/v10 lance avec --help ni avec une option inconnue : l en-tete de gate-sweep.mjs lu avant de l appeler, et il ne fait que lire",
+    "aucun rouge masque : aucune assertion existante affaiblie, aucun skip / todo / it.fails, aucun delai releve, aucune fixture ni snapshot regenere",
+    "REMPLACER JAMAIS INSERER tenu sur les cinq fichiers cites par le LAUF 4 ; l acte de chaque ligne citee verifie, pas suppose depuis la position",
+    "src/legacy/App.jsx : jamais ouvert en ecriture (lu seulement, pour les ecrans qui enchainent)",
+    "src/styles.js : jamais ouvert (a O1) ; src/lib/roles.js : jamais ouvert (a O2)",
+    "src/diagnose/*.json : jamais edite ; KRITERIEN et exemptions du Gate Sweep : jamais touches",
+    "aucune dependance ajoutee : renderToStaticMarkup et QueryObserver sont les outils de la maison",
+    "aucune migration SQL ecrite, donc aucune a appliquer par Wilfrid",
+    "aucun compte staging, aucun navigateur, aucun serveur, aucun port 4173, aucun deploiement, jamais la production, jamais le coffre, jamais josan-pose",
+    "la machine : memoire libre MESUREE avant chaque lancement, attente et remesure sous 1 000 Mo (plusieurs cycles, la fenetre voisine qui conditionne une pose de production passant avant) ; vitest cible, --maxWorkers=1, un seul a la fois ; aucun « Test timed out »",
     "pousse sur sim5/korrektur-o7 seule"
   ],
 
   "blancs": [],
 
-  "un_voisin_non_mesure_signale_sans_y_toucher": {
-    "ou": "src/modules/notifications/ereignisse.js:1841",
-    "quoi": "le titre d une cloche de Mitteilung est compose en allemand — \"Neue Mitteilung\" + (th ? \" · \" + th : \"\") — puis peint par tt(ruf.liste[0].titel) (NotificationBell.jsx:259). Un titre compose n est pas une clef : tt(\"Neue Mitteilung · Allgemein\") ne trouvera jamais rien et retombera en allemand, quelle que soit la langue.",
-    "pourquoi_je_n_y_touche_pas": "aucun ecran ne l a montre. L ordre du jour est net : chercher des defauts dans le code avant que l ecran en ait montre un, c est remplir la campagne de suspicions que personne n a vues. Je le nomme pour qu une ligne de mesure aille le regarder.",
-    "comment_le_voir": "envoyer une Mitteilung depuis msgs, puis lire la cloche du destinataire en pl ou en tr. Si l ecran le montre, il est a moi et je le prends."
-  },
+  "ce_qui_reste_nomme": [
+    {
+      "quoi": "L ECRAN N A PAS ETE RELU, et ce geste ne le pretend pas",
+      "etat": "aucun compte staging, aucun navigateur, aucun deploiement ici",
+      "pourquoi_pas_ferme": "la relecture d ecran qui FERME ces ecarts appartient aux lignes de mesure, apres integration : une tache creee depuis todos et relue sans recharger ; un Ziel enregistre depuis la Koordination ; un Aushang publie, corrige puis retire au Schwarzes Brett ; un mot accepte au Woerterbuch ; une marque de lecture retiree a la cloche."
+    },
+    {
+      "quoi": "chat est vert PAR ACCIDENT",
+      "etat": "sa protection vient de ce que sa porte travaille encore (droits, cloches) apres avoir invalide, pas d une attente",
+      "pourquoi_pas_ferme": "pas de rouge, pas de correctif — c est la regle de la campagne. Le jour ou ce travail disparait (un fil prive, un chemin sans cloche, une optimisation), le meme defaut revient sans que rien ne l annonce."
+    },
+    {
+      "quoi": "le meme angle mort dans anschlaege.erstellen",
+      "etat": "quand l annonce a des destinataires, le hook attend notificationsRepository.sendeAlle(...) avant de relire, ce qui peut masquer l ecart comme il le masque dans chat",
+      "pourquoi_pas_ferme": "le banc le mesure sans destinataire, donc sans ce masque, et les autres chemins du Brett (loeschen, alsGelesen, lesungZuruecknehmen) n ont de toute facon aucune cloche. C est precisement pourquoi le correctif tient a l emballage et non a la chance."
+    },
+    {
+      "quoi": "le bouton attend desormais la relecture",
+      "etat": "voulu, comme chez O6 : un aller-retour de plus sur la meme clef, le geste n est annonce fini que lorsque l ecran dit vrai",
+      "pourquoi_pas_ferme": "si une mesure d ecran trouvait cette attente trop longue, la suite serait de FUSIONNER ce que la porte a deja rendu plutot que de relire — geste bien plus gros, qui ne se fait pas sans qu un ecran l ait demande."
+    },
+    {
+      "quoi": "NotificationBell.jsx:190",
+      "etat": "appelle refresh() sans l attendre apres avoir envoye une reponse de relais, puis affiche « Antwort gesendet ✓ » — meme famille, mais DANS UN ECRAN",
+      "pourquoi_pas_ferme": "le correctif minimal est a la cause, et la cause ici est le composant. Aucun ecran ne l a montre ; nomme sans y toucher."
+    }
+  ],
 
-  "prochaine_action_exacte": "RIEN, et c est le bon travail : le lot recu est clos. La ligne se referme (ordre de Wilfrid du 21.10 : aucun Opus ouvert sans ecart en main, une session ouverte sans travail trouve du travail). Elle rouvre quand la coordination lui pousse un ecart PROUVE A L ECRAN dont la cause tombe dans koordination, todo, chat, anschlaege, notifications, verlauf, assistent, smart, ketten, erfahrung, supabase/migrations ou supabase/functions. Le premier candidat naturel est le voisin ci-dessus, s il se voit."
+  "prochaine_action_exacte": "RIEN de mon cote : le lot recu est traite, chaque candidat a son verdict. Ce qui attend quelqu un d autre : (1) la ligne de mesure relit l ecran du staging apres integration, sur les cinq chemins nommes ci-dessus — elle seule ferme l etape ; (2) la coordination dit si chat et NotificationBell.jsx:190 meritent une mesure d ecran.",
+
+  "ou_je_pousse": "sim5/korrektur-o7 uniquement"
 }
