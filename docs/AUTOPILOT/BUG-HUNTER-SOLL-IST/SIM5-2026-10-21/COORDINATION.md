@@ -200,3 +200,102 @@ X16 ; S2 (contre-épreuve : kapitel-01 est poussé, les 29 écarts de S5
 attendent leur regard adverse) part à la même fenêtre, pour ne pas empiler
 deux lignes navigateur de plus pendant que S1 joue. Et l'atterrissage couplé
 spiegelVergessen (O2) + appel AuthGate (O1) reste à la coordination.
+
+
+## 21.10, 21 h 25 — le lot de la reprise est rendu, trois lignes s'ouvrent, la file se recale
+
+O1 et O6 ont rendu et poussé. O6 : sa part corrigée (dont la porte `ttSatz`
+pour les phrases à nombre), 19 routages vers O1 (7), O4 (5), O7 (5), O3 (1),
+O5 (1) ; traductions turques posées sans locuteur et nommées douteuses, pluriel
+polonais structurellement bancal avec une marque unique — deux faits pour
+Wilfrid. O1 : X14-01 routé vers O2, X12-01 et X14-02 en SOLL_TO_DECIDE
+(décision « langue du bureau » chez Wilfrid ; `josan:navigation` versée au même
+dossier).
+
+**S'ouvrent maintenant, le lot en main : O4 (5 entrées), O7 (5 entrées), S2**
+(contre-épreuve : kapitel-01 et les verdicts des correcteurs, sur la branche de
+reprise `sim5-s2-reprise-21-10`, l'arbre partagé tenant encore `mesure-s2`).
+O4 et O7 reçoivent le droit explicite de fondre `origin/sim5/korrektur-o6`
+dans LEUR branche (ttSatz et les clefs y vivent) ; S2 le droit de la fondre
+dans la sienne pour REJOUER en adversaire.
+
+**La file** : les 7 entrées vers O1 + `styles.js` attendent la fin du geste ②
+(une seule session par ligne) ; O3 attend les routages d'O2 (differenz,
+MINUTEN_MAX) pour ouvrir avec son lot complet ; O5 (1 entrée) ouvre à la même
+fenêtre ; le geste ③ (six textes DST) part quand O1-plan aura routé ses clefs ;
+la relecture d'écran de S5 vient APRÈS intégration et pose sur le staging —
+l'arbre de campagne ne reçoit AUCUNE correction avant la pose (un instrument
+en avance mesurerait un autre programme que l'écran).
+
+**21.10, 21 h 40 — chapitre 2 rendu, et deux instances attendent les comptes de
+S2.** Le semeur a créé KUNDE-MUSTER (type LNW=FWD, la décision (b) de Wilfrid
+appliquée à l'écran), 0 FAILED, et il a trouvé une erreur de MON plan de jeu :
+Stammdaten→Kombinationen est gardée par DARF_RECHTE_AENDERN, verwaltung ne la
+voit pas — S007/S009 joués sous master, le plan se corrige, pas l'app. En file
+nouvelle : **S008 (p-rolle-lohn) et S009.P01 (p-rolle-lnb) se jouent sous les
+comptes de S2** — à donner à la ligne S2 à sa prochaine fenêtre, avec le
+contrat de ces deux instances dans le brief. S1 repart sur le chapitre 3
+(S010-S022) avec la garde de charge machine (un refus sous charge est un fait
+machine, pas un défaut Josan).
+
+## 21.10, 22 h 50 — l'ordre des trains : un agent Sonnet par chapitre, en parallèle
+
+Le mot de Wilfrid : « mets plusieurs agents.. 1 agent par chapitre », puis
+« 1 agent sonnet par chapitre qui mesure tout en parallèle ». La règle des
+comptes ne plie pas pour autant : **le parallélisme suit les comptes**, et le
+découpage est MESURÉ (PLAN-DE-JEU.json, comptes par chapitre), pas supposé.
+
+**Les sept trains de la vague 1** — les comptes des lignes de mesure fermées
+leur sont prêtés, un compte n'appartient qu'à un train :
+
+| Train | Chapitres | Comptes prêtés | Branche |
+|---|---|---|---|
+| LN | 5, 17, 18, 19 | projektmanager, statistiker, lnb | `sim5/kap-ln` |
+| Fuhrpark | 11 | fuhrpark | `sim5/kap-11-fuhrpark` |
+| Unterkunft | 12 | unterkunft | `sim5/kap-12-unterkunft` |
+| Fahrgemeinschaft | 13 | fahrgemeinschaft | `sim5/kap-13-fahrgemeinschaft` |
+| Material | 14 | material | `sim5/kap-14-material` |
+| Kraftstoff | 15 | kraftstoff | `sim5/kap-15-kraftstoff` |
+| QM | 21, 22 | qm | `sim5/kap-21-qm` |
+
+**Ce qui ne plie pas :** les cinq comptes salariés restent à S1 SEULE — tout
+geste salarié d'un train s'écrit dans `RUN/DEMANDES-MA.jsonl` de SA branche
+(l'instance se marque `DELEGUE_MA`, elle n'est pas bloquée), la coordination
+relaie vers la branche de campagne, et S1 joue la file à sa passe suivante.
+Les chapitres sur les comptes de S1 (3, 4, 6, 7, 8, 9, 10, 16, 20, 23, 24,
+27, 28, 29) restent sa colonne, dans l'ordre. Le chapitre 26 (lohn) porte
+30 instances sur 30 au drapeau calendrier : il attend sa fenêtre, blanc nommé.
+Une dépendance vers un chapitre pas encore joué est un blanc nommé
+`BLOCKED_ENV`, jamais un échec. La garde RAM vaut pour tous : sous 600 Mo
+libres, on attend, et un écran qui ne se pose pas sous charge est un fait
+machine.
+
+
+## 22.10, 05 h 30 — la reprise du matin, et ce que la nuit a appris
+
+**La nuit** : deux morts du processus et une limite de dépense de
+l'organisation (atteinte vers 0 h, remise à 1 h 40) ont coupé les agents en
+vol. Rien de poussé n'est perdu. La vague 1 des sept trains a rendu : **le
+seul verrou de la campagne est le chapitre 6** — les chantiers A/B/C
+n'existent pas, cinq trains l'ont prouvé à l'écran chacun de son côté. Le
+train Material a joué ses mécanismes sur des substituts (5 PASS). Le train LN
+a cru le secret absent alors que quatre autres trains se sont connectés sur
+la même machine : il repart en passant par la porte, sans regarder le secret
+lui-même.
+
+**Les fenêtres voisines, ce matin** : « Problème CPU Supabase » — migration
+20261021225500 (40001 → PT409) posée aux deux mondes le 21.10 à 21:22 UTC,
+un correctif local en cours sur `storage.js`, `App.jsx` (ligne pour ligne),
+`OfflineLeiste.jsx`, `kollisionsText.js`, `VerwaltungBereich.jsx` — carte des
+recouvrements échangée. « CPU prod : Realtime sur app_state » — deux
+migrations au STAGING à 21:42-21:44 UTC (`notifications` une policy,
+`app_state_signal`), aucun bundle, écritures d'app_state prouvées intactes ;
+sa suite vitest complète tourne jusque vers 6 h 10. **Aucune pose de
+production n'est décidée par la coordination** : les deux attendent le mot
+de Wilfrid, la coordination le lui remonte.
+
+**Ce matin, onze agents** : six Sonnet 5 de mesure (S1-bureau, S1-planung,
+S1-ma, LN, Fuhrpark, Lohn) et cinq Opus 5 de correction (O1, O8, O2, O4,
+O5). La vague 2 (Unterkunft, Fahrgemeinschaft, Kraftstoff, QM, Material sur
+A/B/C) part dès que `kapitel-06` est poussé. La garde RAM les espace : la
+machine, pas l'envie, fixe le vrai parallélisme.

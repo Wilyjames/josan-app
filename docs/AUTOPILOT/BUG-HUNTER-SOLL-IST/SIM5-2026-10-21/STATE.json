@@ -7,7 +7,7 @@
   "modeles": { "mesure": "claude-sonnet-5", "correction": "claude-opus-5" },
   "soll_recalcul": { "oracles": 56, "concordants": 56, "fautes_fixture": 0 },
   "lots": {
-    "0": "FAIT", "1": "A_FAIRE", "2": "A_FAIRE", "3": "A_FAIRE", "4": "A_FAIRE", "5": "A_FAIRE", "6": "A_FAIRE",
+    "0": "FAIT", "1": "PARTIEL (chapitre 1 : 2 PASS/6 BLOCKED_ENV/9 NOT_RUN sur 17 ; chapitre 2 : 0 PASS/5 BLOCKED_ENV/7 NOT_RUN sur 12 — voir ist/kapitel-01.json, ist/kapitel-02.json)", "2": "A_FAIRE", "3": "A_FAIRE", "4": "A_FAIRE", "5": "A_FAIRE", "6": "A_FAIRE",
     "7": "A_FAIRE", "8": "A_FAIRE", "9": "A_FAIRE", "10": "A_FAIRE", "11": "A_FAIRE", "12": "A_FAIRE", "13": "A_FAIRE"
   },
   "lot0_detail": {
@@ -43,5 +43,7 @@
     "non_recidive": "Apres ce constat, plus aucun compte hors de ma liste (master, chefin, teamleiter, einsatzleiter, verwaltung + les 5 p-sim5-m0X) n'a ete touche."
   },
   "deploiements": [],
-  "prochaine_action": "Lot 0 termine. Enchainer lot 1 (chapitres 1-2, S001-S009) sur mes seuls comptes (S1). p-rolle-einsatzleiter reste a reprendre au chapitre 3 si le besoin se confirme."
+  "chapitre_2_resume": "Joue le 21.10 soir sous build index-DDW1eYaE.js (clause 555, inchange). 0 PASS, 5 BLOCKED_ENV (S008, compte p-rolle-lohn hors perimetre S1), 7 NOT_RUN (S006 x5 + S007 + S009, chacun avec 2-3 assertions sur 4 prouvees a l'ecran), 0 FAILED sur 12 instances. Semeur : le client KUNDE-MUSTER (chantiers A/B/C, chapitre 5+) N'EXISTAIT PAS sur le staging — CREE (type FWD, persistance verifiee). Combinaison 302 (double-metier de C) confirmee active. Erreur de resolution de PLAN-DE-JEU.md trouvee (S007/S009 doivent se jouer sous master, pas verwaltung : Kombinationen est gardee par DARF_RECHTE_AENDERN). Detail : ist/kapitel-02.json, BLANCS.jsonl (6 nouvelles entrees), WELT-SIM5.json (kunden, combinaisons).",
+  "chapitre_3_4_resume": "Joue partiellement le 21.10 23h-23h40, build index-DDW1eYaE.js inchange. ist/kapitel-03.json : 11 instances couvertes (S010, S011 x5, S012 x5) sur 27+ attendues — 0 PASS, 1 FAILED (S010.P02, ecart candidat : creation d'un Dokumenttyp ne persiste aucune ligne, sans erreur ni toast, reproduit 2x), 5 BLOCKED_ENV (S012 x5, voir decouverte cle ci-dessous), 5 NOT_RUN (S011 x5, P01 prouve/P02 partiel). S013-S022 NON EXECUTE faute de temps (script chap3-s013-s022.mjs pret, aucun obstacle connu). DECOUVERTE CLE (BLANC-S1-chap3-001) : navigieren(page,'/profil') rend un faux succes pour un compte p-sim5-m0X (reste en realite sur /ma/heute) ; reproduit 15/15 sur 3 passes completes ; charge machine seule et carte d'accueil Willkommen toutes deux ecartees comme explication complete sans trancher la vraie cause (route harnais suspectee). Detail : ist/kapitel-03.json, BLANCS.jsonl (+3), etat/S1.json.",
+  "prochaine_action": "1) scripts/sim5/chap3-s013-s022.mjs (pret, p-rolle-verwaltung, aucun obstacle connu) : S013/S014(partiel)/S016/S017/S019/S020/S022. 2) Resoudre BLANC-S1-chap3-001 (onglet Profil clique directement) puis rejouer S012/S018/S021. 3) p-rolle-einsatzleiter (S015) en dernier, une seule tentative a froid, prudence quota."
 }
