@@ -1473,3 +1473,24 @@ maintenant (aucun changement depuis les entrées 16 h 43/16 h 50/16 h 57).
 Je ne lance ce lot que lorsqu'un chargement propre est confirmé — sinon la
 moitié des 12 clauses sortirait avec un statut "page jamais chargée", pas
 une vraie preuve.
+
+## ✅ 22.10, 18 h — les deux mondes respirent, le correctif de fond est vert, le train de nuit se prepare
+
+(1) **STAGING soigne au mot de Wilfrid** (« oui, applique le meme retrait ») :
+trg_90_app_state_signal retire du staging (preuve avant/apres), relectures
+d'app_state tombees a +0/20 s. Les lignes de mesure peuvent recharger et
+reprendre — le demarrage bloque de 16 h 35 doit disparaitre. (2) PRODUCTION :
+deja soignee a 17 h 30 par Wilfrid lui-meme, chemin signal a +40/20 s, reste
+le releve de 20 s des onglets non recharges (consigne F5 passee). (3) Le
+correctif ABW-CPU-SIGNAL-FANOUT est VERT : cpu/signal-fanout 9fc703d83
+(rouge d4c7c2444 8/9 -> vert 33/33 ; voisins 5 448 verts, 0 rouge ; App.jsx
+six lignes REMPLACEES, 22 161 lignes avant comme apres). Ce qu'il fait :
+eventlog_stand n'est plus une cle inconnue, relecture totale au plus 1/15 s
+par onglet (reportee, jamais perdue), onglet cache muet, echo propre ignore,
+gigue 0-1,5 s. (4) **TRAIN DE NUIT** (au mot de Wilfrid pour l'heure) : tete
+de pose = cb164e08d + cpu/signal-fanout (9fc703d83) + O2 journal-hors-chaine
+(5b0bbe54a, il ferme la file qui a retenu les Bestaetigungen de l'equipe) —
+RIEN d'autre de la campagne dans ce train ; le coordinateur prepare la fusion
+sur sim5/repose-nuit avec bancs cibles ; la coordination locale joue la SUITE
+COMPLETE dessus avant le mot de Wilfrid ; ordre de pose = PLAN-REPOSE-NUIT
+(rejouer 234500, client, octets, 000500, verif Uhrzeit sur decision).
