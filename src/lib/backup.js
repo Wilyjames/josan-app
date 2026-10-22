@@ -124,7 +124,7 @@ export const STATE_KEYS = [
   // paramétré : une maison remise à zéro n'hérite pas des manquements d'une
   // autre, et une restauration qui ne le rendrait pas laisserait des dossiers
   // déclarés fermés par des preuves disparues.
-  "state:nichtkonformitaeten",
+  "state:nichtkonformitaeten", "state:nachfassen",  // 22.10.2026 · SIM5 (§0 bis l.280) — LA RELANCE DU QM. Le geste « Nachfassen » porte son auteur et son heure : c est du SAISI, pas du parametre. Sa place est donc ICI, dans les DEUX portees — un banc de la maison me l a appris en rougissant (« magasin jamais photographie -> module vide en demo globale ») et la regle est ecrite dix lignes plus haut : une photo qu on ne sauvegarde pas se perd sans bruit, la restauration laisse l ancien. Ajoute EN FIN DE LIGNE : backup.js porte des centaines de citations LAUF-4 par ligne, une insertion les aurait toutes decalees.
   // 08.10.2026 · clause 396 — LES AUDIT-MAPPEN (`data/repositories/auditMappe.js`).
   // Un périmètre tiré avec sa graine, des constats à la main avec leur auteur,
   // la Gleissicherung saisie pour la préparation : c'est du SAISI. Il se

@@ -211,10 +211,18 @@ describe("I2 · W7 — la liste des fonctions est atteignable, sans un droit de 
     const j = NU.indexOf("<FunktionsListe");
     expect(i, "le composant Stammdaten a disparu").toBeGreaterThan(0);
     expect(j, "FunktionsListe n'est montée nulle part").toBeGreaterThan(i);
-    // AUCUN DROIT NEUF : la vue `stamm` est au menu de ces quatre profils et
-    // de personne d'autre. Si la liste ouvrait un droit, ce compte changerait.
+    // AUCUN DROIT NEUF : la vue `stamm` est au menu de ces profils et de
+    // personne d'autre. Si la liste ouvrait un droit, ce compte changerait.
+    //
+    // 22.10.2026 (SIM5, O6) — L'EINSATZLEITER EST ENTRE DANS CETTE LISTE, et ce
+    // n'est PAS la FunktionsListe qui l'y a mis : c'est un ordre de Wilfrid
+    // (CONSIGNES §0 bis, « il doit aussi voir les stammdaten »), pose en
+    // LECTURE seule dans DISPO_ALLOW. Le droit d'ECRITURE de cet ecran, lui, ne
+    // bouge pas d'un pouce — la clause suivante le mesure, et c'est elle qui
+    // garde ce que celle-ci surveille. La liste reste EPINGLEE : un cinquieme
+    // profil arrive sans mot de Wilfrid rougira ici, ce qui est tout son role.
     const avecStamm = Object.keys(DISPO_ALLOW).filter((r) => DISPO_ALLOW[r].includes("stamm"));
-    expect(avecStamm.sort()).toEqual(["chefin", "master", "teamleiter", "verwaltung"]);
+    expect(avecStamm.sort()).toEqual(["chefin", "einsatzleiter", "master", "teamleiter", "verwaltung"]);
   });
 
   it("le droit d'ÉCRITURE est celui du domaine `verwaltung`, le même que la porte", () => {
