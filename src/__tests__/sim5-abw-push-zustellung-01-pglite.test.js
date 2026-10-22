@@ -36,14 +36,23 @@
 //       dernier NOMMÉ dans `ohne_empfaenger`. Clauses ②③④.
 //
 //  ② LES DEUX MOITIÉS DE L'ADRESSAGE NE S'ACCORDAIENT PAS. Le contrat écrit sur
-//     la colonne `notifications.an` dit « `konto:<email>` », et le LECTEUR
+//     la colonne `notifications.an` disait « `konto:<email>` », et le LECTEUR
 //     (`eigene_meldungs_kanaele`) émet bien l'email. Seul l'ÉMETTEUR
 //     (`glocke_empfaenger`) résolvait `konto:%` par `p.id::text` — un uuid. Une
-//     adresse écrite comme le contrat la décrit ne trouvait donc PERSONNE, et
-//     `glocke_empfaenger('konto:<uuid>')`, lui, trouvait : ce n'était pas
+//     adresse écrite comme le contrat la décrivait ne trouvait donc PERSONNE,
+//     et `glocke_empfaenger('konto:<uuid>')`, lui, trouvait : ce n'était pas
 //     « adresse invalide », c'était un désaccord interne.
-//     → Les deux formes sont acceptées. Rien de ce qui marchait ne change.
-//       Clause ①.
+//     → UNE SEULE CONVENTION : l'uuid. Et le CONTRAT est corrigé, puisque
+//       c'est lui qui mentait.
+//     ⚠ CELA DÉFAIT MA PREMIÈRE VERSION, et la décision a raison. J'avais fait
+//       accepter les DEUX formes. Mais deux conventions sont exactement ce qui
+//       a produit ce défaut : la bonne réponse n'est pas d'en tolérer une
+//       seconde. Et le cas n'est pas muet pour autant — une adresse par l'email
+//       est NOMMÉE dans `ohne_empfaenger` (clauses ②③⑪). Un refus n'a jamais eu
+//       besoin d'être accepté pour cesser de se taire.
+//       Tranché par la coordination principale le 22.10 à 23 h 29
+//       (COORDINATION.md:3659, délégation ; Wilfrid informé, libre de
+//       renverser). Clause ①.
 //
 //  ③ AU TIC, TROIS PORTES SE REFERMAIENT SANS RIEN DIRE. Chaque condition
 //     manquante de `push_faellige_beanspruchen` laissait l'avis
@@ -60,16 +69,21 @@
 //       réclamation, et `push_gesendet_am` reste intouché — donc rien ne change
 //       de ce qui part ou ne part pas. Clauses ⑥⑦⑧.
 //
-//  ─── CE QUE CE LOT NE RÉPARE PAS, ET POURQUOI JE LE DIS AU LIEU DE CHOISIR ──
+//  ④ `dispo:<drole>` : QUI A LE DROIT DE LIRE UN AVIS LE REÇOIT. C'était
+//     BLANC-O4-PUSH-02, que j'avais refusé de trancher seul — l'émetteur
+//     exigeait `role = 'disposition'`, le lecteur acceptait tout `role` portant
+//     le drole, et un compte pouvait donc LIRE un avis qu'on ne lui POUSSAIT
+//     jamais. TRANCHÉ par la coordination principale le 22.10 à 23 h 29
+//     (COORDINATION.md:3659, délégation ; Wilfrid informé, libre de renverser) :
+//     aligner l'ÉMETTEUR sur le LECTEUR, jamais l'inverse — « les droles sont
+//     des droits déjà donnés par Wilfrid, le correctif n'en ajoute ni n'en
+//     retire aucun, il livre ce que la lecture permet déjà ».
+//     → Le `p.role = 'disposition'` tombe. La clause ⑤ exige les deux moitiés :
+//       le compte qui PORTE le drole lit ET reçoit ; celui qui ne le porte pas
+//       ne fait NI l'un NI l'autre — c'est cette seconde moitié qui prouve que
+//       l'alignement n'accorde rien à personne.
 //
-//  · `dispo:<drole>` reste asymétrique (clause ⑤, BLANC-O4-PUSH-02).
-//    L'émetteur exige `role = 'disposition'` ; le lecteur accepte tout `role`
-//    portant le drole. Un compte peut donc SE CROIRE destinataire — et le
-//    prouver, puisque la RLS lui laisse lire l'avis — sans jamais en recevoir
-//    un. Les deux lectures sont défendables, et choisir mal n'est pas neutre :
-//    élargir l'émetteur enverrait des avis de la Disposition à des salariés,
-//    restreindre le lecteur rendrait invisibles des avis déjà écrits. Décision
-//    de Wilfrid. Le banc FIGE l'écart pour qu'elle se voie quand elle viendra.
+//  ─── CE QUE CE LOT NE RÉPARE PAS, ET POURQUOI JE LE DIS AU LIEU DE CHOISIR ──
 //
 //  · une ligne déversée en `konto:<uuid>` sans `empfaenger_id` reste INVISIBLE
 //    à son destinataire (clause ⑨, BLANC-O4-PUSH-03) : la RLS ne reconnaît un
@@ -177,48 +191,46 @@ beforeAll(async () => {
 afterAll(async () => { if (db) await db.close(); });
 
 describe("ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés", () => {
-  it("① les deux formes de `konto:` trouvent leur compte — l'uuid ET l'email du contrat", async () => {
-    // le contrat, lu dans la base et non dans un fichier
+  it("① UNE seule convention de `konto:` — l'uuid — et le contrat le dit enfin", async () => {
+    // Tranché par la coordination principale le 22.10 à 23 h 29
+    // (COORDINATION.md:3659) : « UNE convention de konto: (UUID) ».
+    // ⚠ Cela DÉFAIT ma première version, qui acceptait les deux formes. Deux
+    // conventions sont exactement ce qui a produit le défaut ; la bonne
+    // réponse n'est pas d'en tolérer une seconde.
     const c = await un(`
       select col_description('public.notifications'::regclass,
         (select attnum from pg_attribute
           where attrelid = 'public.notifications'::regclass and attname = 'an')) as d`);
-    expect(c.d, "le commentaire de la colonne nomme konto:<email>").toContain("konto:<email>");
+    expect(c.d, "le contrat dit maintenant l'uuid").toContain("konto:<uuid de profil>");
+    // et il ne se contente pas de changer de forme : il DIT que l'autre ne
+    // désigne personne, pour que le prochain lecteur du contrat ne refasse
+    // pas l'erreur que ce contrat m'a fait faire.
+    expect(c.d, "une seule convention, nommée").toContain("UNE seule convention");
+    expect(c.d, "et l'email est dit sans effet").toMatch(/konto:<email> ne designe personne/);
 
-    // le LECTEUR respecte ce contrat : il émet l'email
-    await als(DISPO);
-    const k = (await un("select public.eigene_meldungs_kanaele() as k")).k;
-    expect(k, "la RLS tient konto:<email> pour un canal du compte").toContain(`konto:${MAIL_DISPO}`);
-
-    // AVANT le correctif, l'email ne trouvait PERSONNE (l'émetteur comparait
-    // `p.id::text`). Les deux formes marchent maintenant.
-    const parMail = await q("select public.glocke_empfaenger($1) as id", [`konto:${MAIL_DISPO}`]);
-    expect(parMail.map((r) => r.id), "l'adresse du CONTRAT trouve son compte").toEqual([DISPO]);
     const parId = await q("select public.glocke_empfaenger($1) as id", [`konto:${DISPO}`]);
-    expect(parId.map((r) => r.id), "et l'uuid continue de trouver : rien ne casse").toEqual([DISPO]);
-    // la casse de l'email ne décide de rien (le lecteur minuscule, lui aussi)
-    const parMailMaj = await q("select public.glocke_empfaenger($1) as id",
-      [`konto:${MAIL_DISPO.toUpperCase()}`]);
-    expect(parMailMaj.map((r) => r.id), "majuscules comprises").toEqual([DISPO]);
-    // et `konto:` NU ne trouve toujours personne : c'est une faute d'émetteur.
+    expect(parId.map((r) => r.id), "l'uuid trouve son compte").toEqual([DISPO]);
+    // l'email ne désigne personne — et ce n'est plus un problème, parce que le
+    // refus se NOMME (clause ③). Il n'a jamais eu besoin d'être accepté.
+    expect(await q("select public.glocke_empfaenger($1) as id", [`konto:${MAIL_DISPO}`]),
+      "l'email ne désigne personne").toEqual([]);
     expect(await q("select public.glocke_empfaenger($1) as id", ["konto:"]), "konto: nu").toEqual([]);
   });
 
-  it("② le compte dit la vérité : trois avis émis, trois lignes, et rien d'inventé", async () => {
+  it("② le compte dit la vérité : deux écrites sur trois, et la troisième nommée", async () => {
     await als(DISPO);
     await db.exec("delete from public.notifications");
-    // AVANT : l'avis écrit comme le contrat le décrit était perdu, et le retour
-    // annonçait quand même « geschrieben: 3 » pour 2 lignes.
     const r = await senden([
       { id: "z-ok-1", an: `konto:${DISPO}`, typ: "banc", titel: "arrive 1" },
-      { id: "z-contrat", an: `konto:${MAIL_DISPO}`, typ: "banc", titel: "par le contrat" },
+      { id: "z-email", an: `konto:${MAIL_DISPO}`, typ: "banc", titel: "par l'email" },
       { id: "z-ok-2", an: `konto:${MA}`, typ: "banc", titel: "arrive 2" },
     ]);
-    expect(await compteAvis(), "trois lignes pour trois avis").toBe(3);
-    expect(r.geschrieben, "« écrites » dit trois").toBe(3);
-    expect(r.empfaenger, "et trois destinataires touchés").toBe(3);
-    expect(r.ohne_empfaenger, "aucun avis sans destinataire").toEqual([]);
-    expect(await compteAvis("quelle_id = 'z-contrat'"), "l'avis du contrat EXISTE").toBe(1);
+    expect(await compteAvis(), "deux lignes").toBe(2);
+    // AVANT, le retour annonçait « geschrieben: 3 » pour ces deux lignes.
+    expect(r.geschrieben, "« écrites » dit deux").toBe(2);
+    expect(r.empfaenger, "deux destinataires touchés").toBe(2);
+    // ET LA TROISIÈME EST NOMMÉE : c'est cela qui remplace son acceptation.
+    expect(r.ohne_empfaenger, "l'avis par l'email est nommé").toEqual(["z-email"]);
   });
 
   it("③ un avis qui ne trouve personne est NOMMÉ, et ne gonfle plus le compte", async () => {
@@ -253,22 +265,44 @@ describe("ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés"
     expect(await compteAvis(), "toujours une seule ligne").toBe(1);
   });
 
-  it("⑤ `dispo:<drole>` reste asymétrique — NON corrigé, et nommé (BLANC-O4-PUSH-02)", async () => {
-    // L'émetteur exige role = 'disposition' ; le lecteur accepte tout role
-    // portant le drole. Les deux lectures sont défendables : élargir
-    // l'émetteur enverrait des avis de la Disposition à des salariés,
-    // restreindre le lecteur rendrait invisibles des avis déjà écrits.
-    // Ce banc FIGE donc l'écart au lieu de le trancher, pour que la décision
-    // de Wilfrid se voie quand elle viendra.
-    const dest = (await q("select public.glocke_empfaenger($1) as id", ["dispo:plan"])).map((r) => r.id);
-    expect(dest, "seul le compte dont le ROLE est disposition est destinataire").toEqual([DISPO]);
+  it("⑤ `dispo:<drole>` : qui a le droit de LIRE un avis le REÇOIT", async () => {
+    // BLANC-O4-PUSH-02, tranché par la coordination principale le 22.10 à
+    // 23 h 29 (COORDINATION.md:3659) : « ALIGNER L'ÉMETTEUR SUR LE LECTEUR.
+    // Qui a le droit de lire un avis doit le recevoir ; les droles sont des
+    // droits déjà donnés par Wilfrid, le correctif n'en ajoute ni n'en retire
+    // aucun, il livre ce que la lecture permet déjà. Interdit : restreindre le
+    // lecteur. »
+    //
+    // AVANT : l'émetteur exigeait `p.role = 'disposition'`, le lecteur non.
+    // LOHN (role « mitarbeiter », droles {plan}) LISAIT « dispo:plan » et ne le
+    // RECEVAIT jamais. Ce banc figeait cet écart ; il exige maintenant qu'il
+    // n'existe plus.
+    const dest = (await q("select public.glocke_empfaenger($1) as id", ["dispo:plan"]))
+      .map((r) => r.id).sort();
+    expect(dest, "les DEUX comptes qui portent le drole, quel que soit leur role")
+      .toEqual([DISPO, LOHN].sort());
+
+    // le compte qui PORTE le drole : il lit ET il reçoit.
     await als(LOHN);
-    const k = (await un("select public.eigene_meldungs_kanaele() as k")).k;
-    expect(k, "le lecteur, lui, ne regarde que droles").toContain("dispo:plan");
-    const voit = (await un(
-      `select ($1::text is not null and $1::text = any (public.eigene_meldungs_kanaele())) as v`,
-      ["dispo:plan"])).v;
-    expect(voit, "la RLS le lui laisse lire : l'écart est réel").toBe(true);
+    const kL = (await un("select public.eigene_meldungs_kanaele() as k")).k;
+    expect(kL, "LOHN lit « dispo:plan »").toContain("dispo:plan");
+    expect(dest, "et maintenant il le reçoit").toContain(LOHN);
+
+    // le compte qui NE le porte PAS : ni l'un ni l'autre. L'alignement
+    // n'accorde rien à personne — c'est la moitié qui compte le plus.
+    await als(MA);
+    const kM = (await un("select public.eigene_meldungs_kanaele() as k")).k;
+    expect(kM, "MA ne lit pas « dispo:plan »").not.toContain("dispo:plan");
+    expect(dest, "et ne le reçoit pas").not.toContain(MA);
+
+    // et l'émission le confirme de bout en bout : deux lignes, pas trois.
+    await als(DISPO);
+    await db.exec("delete from public.notifications");
+    const r = await senden([{ id: "d-plan", an: "dispo:plan", typ: "banc", titel: "au drole plan" }]);
+    expect(r.empfaenger, "deux lignes écrites : DISPO et LOHN").toBe(2);
+    expect(await compteAvis(`empfaenger_id = '${LOHN}'`), "LOHN a bien la sienne").toBe(1);
+    expect(await compteAvis(`empfaenger_id = '${MA}'`), "MA n'en a aucune").toBe(0);
+    expect(r.ohne_empfaenger, "et aucun refus").toEqual([]);
   });
 });
 
@@ -370,13 +404,18 @@ describe("ABW-PUSH-ZUSTELLUNG-01 · le compte ferme, des deux côtés", () => {
     expect(m.r.ohne_empfaenger, "aucun refus").toEqual([]);
   });
 
-  it("⑪ par l'EMAIL du contrat : le même compte ferme — il donnait 7 / 0 / 0 / 0", async () => {
+  it("⑪ par l'EMAIL : zéro ligne — mais un refus NOMMÉ, là où il n'y en avait aucun", async () => {
     const N = 7;
     const m = await bout_en_bout(`konto:${MAIL_DISPO}`, N);
     // AVANT le correctif : geschrieben 7, lignes 0, réclamées 0, marquées 0,
     // et AUCUN refus — « écrites : sept » pour zéro ligne.
-    expect([m.r.geschrieben, m.lignes, m.reclamees, m.marquees], "le compte ferme aussi")
-      .toEqual([N, N, N, N]);
-    expect(m.r.ohne_empfaenger, "et toujours aucun refus — cette fois c'est vrai").toEqual([]);
+    expect([m.r.geschrieben, m.lignes, m.reclamees, m.marquees], "rien n'est inventé")
+      .toEqual([0, 0, 0, 0]);
+    // LES SEPT SONT NOMMÉS, UN PAR UN. C'est ce que « un refus ne se tait
+    // jamais » veut dire : pas « l'adresse est tolérée », mais « on te dit
+    // lesquels n'ont atteint personne ».
+    expect([...m.r.ohne_empfaenger].sort(),
+      "les sept avis perdus, par leur id d'émetteur").toEqual(
+      Array.from({ length: N }, (_, i) => `konto:${MAIL_DISPO}-${i}`).sort());
   });
 });

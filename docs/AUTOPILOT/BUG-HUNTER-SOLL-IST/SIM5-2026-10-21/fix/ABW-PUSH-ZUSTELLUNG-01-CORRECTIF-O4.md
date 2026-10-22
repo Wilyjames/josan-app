@@ -16,20 +16,62 @@ Constat chiffré : `ABW-PUSH-ZUSTELLUNG-01-CONSTAT-O4.md`.
 
 ## 1. Les trois changements, et ce que chacun répare
 
-### ① `glocke_empfaenger` — les deux moitiés de l'adressage s'accordent
+### ① `glocke_empfaenger` — UNE seule convention de `konto:`, et c'est l'uuid
 
 ```sql
 when p_an like 'konto:%' and substr(p_an, 7) <> '' then
   p.id::text = substr(p_an, 7)
-  or (p.email is not null and lower(p.email) = lower(substr(p_an, 7)))
 ```
 
-Le contrat écrit sur la colonne dit `konto:<email>` ; le lecteur
-(`eigene_meldungs_kanaele`) émet bien l'email ; seul cet émetteur attendait un
-uuid. **On accepte désormais les deux** : l'uuid (ce que l'app émet aujourd'hui
-— rien ne casse) et l'email (ce que le contrat décrit — et qui ne trouvait
-personne). `konto:` nu continue de ne rien trouver : c'est une faute
-d'émetteur, et la clause ① le fige.
+Le contrat écrit sur la colonne **disait** `konto:<email>`, le lecteur
+(`eigene_meldungs_kanaele`) émet bien l'email, et seul cet émetteur attendait
+un uuid.
+
+⚠ **Ma première version acceptait les DEUX formes. La coordination principale a
+tranché pour UNE — l'uuid — et elle a raison.** Décision du 22.10 à 23 h 29
+(`COORDINATION.md:3659`, délégation ; Wilfrid informé, libre de renverser) :
+« UNE convention de `konto:` (UUID, `empfaenger_id` toujours posé) ». Deux
+conventions sont exactement ce qui a produit ce défaut : la bonne réponse n'est
+pas d'en tolérer une seconde, c'est de n'en garder qu'une **et de corriger le
+contrat** — puisque c'est le contrat qui mentait.
+
+Le `comment on column public.notifications.an` est donc réécrit : il nomme
+l'uuid, dit qu'il n'y a **qu'une** convention, et ajoute qu'une adresse
+`konto:<email>` **ne désigne personne** — pour que le prochain lecteur du
+contrat ne refasse pas l'erreur que ce contrat m'a fait faire. Un commentaire
+n'est pas un droit : rien n'est accordé ni retiré.
+
+**Et le cas n'est pas muet pour autant** : une adresse par l'email ne trouve
+personne, donc `glocke_senden` la **nomme** dans `ohne_empfaenger`. Un refus
+n'a jamais eu besoin d'être accepté pour cesser de se taire.
+
+### ①bis `glocke_empfaenger` — `dispo:<drole>` : qui a le droit de LIRE un avis le REÇOIT
+
+```sql
+when p_an like 'dispo:%' and substr(p_an, 7) <> '' then
+  p.drole = substr(p_an, 7) or substr(p_an, 7) = any (coalesce(p.droles, '{}'))
+  or p.drole = 'master' or 'master' = any (coalesce(p.droles, '{}'))
+```
+
+C'était **BLANC-O4-PUSH-02**, que j'avais refusé de trancher seul. **Tranché**
+par la coordination principale le 22.10 à 23 h 29 (`COORDINATION.md:3659`) :
+
+> « ALIGNER L'ÉMETTEUR SUR LE LECTEUR. Qui a le droit de lire un avis doit le
+> recevoir ; les droles sont des droits déjà donnés par Wilfrid, le correctif
+> n'en ajoute ni n'en retire aucun, il livre ce que la lecture permet déjà.
+> Interdit : restreindre le lecteur. »
+
+**Ce qui change, exactement** : le `p.role = 'disposition'` tombe. Le lecteur
+émet `dispo:<d>` pour tout `d` de `array[p.drole] || p.droles` **sans regarder
+`p.role`** — donc un compte portant le drole pouvait LIRE un avis qu'on ne lui
+POUSSAIT jamais. Il le reçoit maintenant.
+
+**Aucun droit n'est ajouté** : les droles sont déjà posés, et la RLS laissait
+déjà ces comptes lire ces avis. Le lecteur n'est pas touché.
+
+La clause `SIEHT_ALLE_DISPO` **reste** : l'Administrator reçoit chaque cloche
+de la Disposition. La retirer *retrancherait* à l'émetteur, ce que la décision
+ne demande pas.
 
 ### ② `glocke_senden` — le champ « geschrieben » cesse de mentir
 
@@ -88,42 +130,49 @@ update public.notifications n
   second un échec de **livraison**. Les confondre renverrait au mauvais
   maillon.
 
-## 2. La mesure : le compte ferme des deux côtés
+## 2. La mesure
 
 | chemin | émises | lignes | réclamées | marquées | refus nommés |
 |---|---|---|---|---|---|
 | `konto:<uuid>` | 7 | 7 | 7 | 7 | — |
-| `konto:<email>` **avant** | 7 | **0** | **0** | **0** | **aucun**, et « geschrieben : 7 » |
-| `konto:<email>` **après** | 7 | **7** | **7** | **7** | — |
+| `konto:<email>` **avant** | 7 | 0 | 0 | 0 | **aucun**, et « geschrieben : 7 » |
+| `konto:<email>` **après** | 7 | 0 | 0 | 0 | **les sept, un par un** |
+
+La seconde ligne et la troisième donnent les mêmes zéros — et c'est le point :
+ce qui change n'est pas le nombre de lignes, c'est qu'**on sait lesquels n'ont
+atteint personne**. « geschrieben » dit désormais **0**, pas 7.
 
 Et un lot de trois dont deux adresses ne désignent personne rend
-`geschrieben: 1` avec `ohne_empfaenger: ["n-perdu", "n-perdu-2"]` — **le refus
-porte le nom de l'avis**.
+`geschrieben: 1` avec `ohne_empfaenger: ["n-perdu", "n-perdu-2"]`.
+
+**`dispo:plan`**, après l'alignement : un envoi écrit **deux** lignes — le
+compte `role = disposition` **et** le compte `role = mitarbeiter` qui porte le
+drole dans `droles` — et **zéro** pour le compte qui ne le porte pas.
 
 ## 3. Le banc, et la preuve qu'il mord
 
 `src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js` — **11 clauses, 11
 vertes.**
 
-**Migration écartée : 10 rouges / 1 verte.** La seule qui reste verte est la
-clause ⑤ — l'asymétrie `dispo:<drole>`, que ce lot **ne corrige pas** (§4).
-C'est exactement le résultat attendu : tout ce que le correctif répare rougit
-sans lui, et ce qu'il laisse en place ne bouge pas.
+**Migration écartée : 11 rouges sur 11.** Toutes les clauses mordent, la ⑤
+comprise — avant la décision elle FIGEAIT l'écart `dispo:<drole>` et restait
+donc verte sans la migration ; elle EXIGE maintenant l'alignement, et rougit
+comme les autres.
 
 Journaux : `evidence/ABW-PUSH-ZUSTELLUNG/{constat.txt,rouge.txt,vert.txt}`.
 
 ## 4. Ce que ce lot NE répare pas — nommé, pas tu
 
-### `BLANC-O4-PUSH-02` — l'asymétrie `dispo:<drole>`
+### ~~`BLANC-O4-PUSH-02`~~ — FERMÉ par la décision du 22.10 à 23 h 29
 
-L'émetteur exige `role = 'disposition'` ; le lecteur accepte tout `role`
-portant le drole. Un compte peut **se croire destinataire — et le prouver,
-puisque la RLS lui laisse lire l'avis — sans jamais en recevoir un.**
-
-Les deux lectures sont défendables et choisir mal n'est pas neutre : élargir
-l'émetteur enverrait des avis de la Disposition à des salariés ; restreindre le
-lecteur rendrait invisibles des avis déjà écrits. **Décision de Wilfrid.** La
-clause ⑤ fige l'écart pour qu'elle se voie quand elle viendra.
+J'avais refusé de le trancher seul, parce qu'élargir l'émetteur enverrait des
+avis de la Disposition à des salariés et que restreindre le lecteur rendrait
+invisibles des avis déjà écrits. La coordination principale a tranché
+(`COORDINATION.md:3659`, délégation ; Wilfrid informé, libre de renverser) :
+**aligner l'émetteur sur le lecteur**, jamais l'inverse. C'est fait (§1①bis), et
+la clause ⑤ en exige les **deux** moitiés — celui qui porte le drole lit et
+reçoit, celui qui ne le porte pas ne fait ni l'un ni l'autre. La seconde moitié
+est celle qui prouve que l'alignement n'accorde rien à personne.
 
 ### `BLANC-O4-PUSH-03` — la ligne déversée en `konto:<uuid>`
 

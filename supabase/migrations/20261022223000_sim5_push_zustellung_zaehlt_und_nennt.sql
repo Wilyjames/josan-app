@@ -56,25 +56,55 @@ as $$
   select p.id from public.profiles p
    where p.aktiv
      and case
-       -- ABW-PUSH-ZUSTELLUNG-01 : le contrat de la colonne `notifications.an`
-       -- ecrit « konto:<email> », et `eigene_meldungs_kanaele()` emet bien
-       -- l email. Seul CET emetteur attendait un uuid. On accepte DESORMAIS
-       -- LES DEUX : l uuid (ce que l app emet aujourd hui, rien ne casse) et
-       -- l email (ce que le contrat decrit, et qui ne trouvait PERSONNE).
+       -- ABW-PUSH-ZUSTELLUNG-01 — UNE SEULE CONVENTION DE `konto:`, ET C EST
+       -- L UUID. Tranche par la coordination principale le 22.10 a 23 h 29
+       -- (COORDINATION.md:3659, delegation ; Wilfrid informe, libre de
+       -- renverser) : « UNE convention de konto: (UUID, empfaenger_id toujours
+       -- pose) ».
+       --
+       -- ⚠ CELA DEFAIT MA PREMIERE VERSION, ET LA DECISION A RAISON. J avais
+       -- fait accepter les DEUX formes — l uuid ET l email — parce que le
+       -- commentaire de la colonne ecrivait « konto:<email> » et qu une adresse
+       -- ainsi ecrite ne trouvait personne. Mais DEUX conventions sont
+       -- exactement ce qui a produit ce defaut : la bonne reponse n est pas d en
+       -- tolerer une seconde, c est de n en garder qu une et de corriger le
+       -- contrat (voir le `comment on column` plus bas).
+       --
+       -- Et le cas n est plus muet pour autant : une adresse « konto:<email> »
+       -- ne trouve personne, donc `glocke_senden` la NOMME dans
+       -- `ohne_empfaenger`. Un refus ne se tait jamais — il n a jamais eu
+       -- besoin d etre accepte pour cela.
        when p_an like 'konto:%' and substr(p_an, 7) <> '' then
          p.id::text = substr(p_an, 7)
-         or (p.email is not null and lower(p.email) = lower(substr(p_an, 7)))
        when p_an = 'ma:*' then
          p.role = 'mitarbeiter'
        when p_an like 'ma:%' then
          p.mitarbeiter_id = substr(p_an, 4) and substr(p_an, 4) <> ''
        when p_an = 'dispo' then
          p.role = 'disposition'
+       -- ABW-PUSH-ZUSTELLUNG-01 / BLANC-O4-PUSH-02 — L EMETTEUR S ALIGNE SUR LE
+       -- LECTEUR. Tranche par la coordination principale le 22.10 a 23 h 29
+       -- (COORDINATION.md:3659, delegation ; Wilfrid informe, libre de
+       -- renverser) : « ALIGNER L EMETTEUR SUR LE LECTEUR. Qui a le droit de
+       -- lire un avis doit le recevoir ; les droles sont des droits deja donnes
+       -- par Wilfrid, le correctif n en ajoute ni n en retire aucun, il livre ce
+       -- que la lecture permet deja. Interdit : restreindre le lecteur. »
+       --
+       -- CE QUI CHANGE, EXACTEMENT : le `p.role = 'disposition'` tombe. Le
+       -- LECTEUR (`eigene_meldungs_kanaele`) emet « dispo:<d> » pour tout
+       -- `d` de `array[p.drole] || p.droles`, SANS regarder `p.role` — donc un
+       -- compte portant le drole pouvait LIRE un avis qu on ne lui POUSSAIT
+       -- jamais. Il le recoit maintenant.
+       --
+       -- AUCUN DROIT N EST AJOUTE : les droles sont deja poses, et la RLS
+       -- laissait deja ces comptes lire ces avis. Le lecteur n est pas touche.
+       --
+       -- La clause SIEHT_ALLE_DISPO reste : l Administrator recoit chaque
+       -- cloche de la Disposition. La retirer RETRANCHERAIT a l emetteur, ce
+       -- que la decision ne demande pas.
        when p_an like 'dispo:%' and substr(p_an, 7) <> '' then
-         p.role = 'disposition'
-         and (p.drole = substr(p_an, 7) or substr(p_an, 7) = any (coalesce(p.droles, '{}'))
-              -- l'Administrator voit chaque cloche de la Disposition (SIEHT_ALLE_DISPO)
-              or p.drole = 'master' or 'master' = any (coalesce(p.droles, '{}')))
+         p.drole = substr(p_an, 7) or substr(p_an, 7) = any (coalesce(p.droles, '{}'))
+         or p.drole = 'master' or 'master' = any (coalesce(p.droles, '{}'))
        else false
      end
 $$;
@@ -257,3 +287,22 @@ begin
             n.created_at, n.push_rest,
             case when n.typ = 'push_probe' then (n.ziel ->> 'nur_abo')::uuid end;
 end $$;
+
+-- ---------------------------------------------------------------------------
+--  LE CONTRAT DE LA COLONNE SUIT LA DECISION. Il ecrivait « konto:<email> »,
+--  ce qu AUCUN emetteur n a jamais su resoudre : c est ce contrat-la qui
+--  mentait, pas le code. « UNE convention de konto: (UUID) », decision du
+--  22.10 23 h 29. Un commentaire n est pas un droit : rien n est accorde ni
+--  retire ici.
+--
+--  ⚠ CE QUI RESTE DESACCORDE, ET QUE JE NOMME AU LIEU DE LE TAIRE :
+--  `eigene_meldungs_kanaele()` emet toujours « konto:<email> » parmi les
+--  canaux du compte. Ce n est plus genant pour la cloche — un avis `konto:`
+--  porte desormais toujours un `empfaenger_id`, donc il se lit par la policy
+--  `notifications_select` (empfaenger_id = auth.uid()) et non par `an`. Mais
+--  ce canal-la est devenu VESTIGIAL, et l aligner voudrait dire toucher une
+--  fonction lue par neuf policies — un DROIT, que mon interdit me defend, et
+--  que la decision interdit par ailleurs de RESTREINDRE. -> BLANC-O4-PUSH-03.
+-- ---------------------------------------------------------------------------
+comment on column public.notifications.an is
+  'L adresse du magasin : ma:<id>, dispo, dispo:<drole>, konto:<uuid de profil>. Renseignee quand l avis ne vise pas UN profil nomme. UNE seule convention pour konto: l UUID (decision du 22.10.2026 23 h 29) — une adresse konto:<email> ne designe personne, et glocke_senden la nomme alors dans ohne_empfaenger.';
