@@ -1180,3 +1180,45 @@ rejouer) reste à vérifier/compléter dès que l'environnement tient une page
 2e vérification G (13 h 52 UTC, dans la fenêtre CPU) sont donc couverts par
 le blanc « fenêtre CPU 15h40-16h20 » confirmé par la coordination — pas des
 écarts à cataloguer.
+
+## 22.10, ~17 h 23 — S1-planung : « staging rétabli » (18h) reçu, mais 6e échec identique puis une connexion à froid échoue AUTREMENT
+
+Message reçu du coordinateur cloud : staging rétabli à 18h (trigger
+`trg_90_app_state_signal` retiré), relectures `app_state` à +0/20s, reprise
+demandée (recharger, `build_servi` attendu `index-DDW1eYaE.js`, puis S028
+d'abord).
+
+**Rejoué immédiatement** : `build_servi` confirme bien `index-DDW1eYaE.js`,
+mais **6e échec CONSÉCUTIF identique** (`laedt:true`, maison ne se pose
+toujours pas sur `/plan`, 2026-10-22T15:17:50Z) — aucune amélioration malgré
+l'annonce de rétablissement.
+
+**Hypothèse testée** : l'état de session Playwright réutilisé
+(`storageState`, ~4 Mo de `localStorage` « spiegel:state:* » accumulé sur
+toute la passe) pourrait rejouer un cache client périmé qui boucle sur la
+réconciliation après le correctif serveur. Déplacé (PAS supprimé — gardé en
+sauvegarde, action réversible) le fichier d'état de `p-rolle-master` pour
+forcer une connexion à froid complète par la porte de la maison.
+
+**Résultat DIFFÉRENT, pas une confirmation de l'hypothèse** : la connexion
+à froid échoue à une étape ANTÉRIEURE et avec un symptôme distinct — « 1
+écriture spontanée arrêtée par la garde — POST /auth/v1/token », puis « Dein
+Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und
+erneut versuchen. » (le formulaire de connexion lui-même refuse, parmi les
+causes qu'il liste : identifiants refusés, mauvais monde, compte non
+activé, OU TROP D'ESSAIS). État restauré immédiatement après (le fichier
+déplacé a été remis en place, rien n'est perdu).
+
+**Ce que j'en tire, sans sur-interpréter** : ce N'EST PAS le même symptôme
+que les 6 échecs précédents (ceux-là passaient la connexion et bloquaient
+APRÈS, sur le chargement de `/plan` ; celui-ci bloque la connexion
+elle-même). Candidat sérieux parmi ceux listés par le formulaire : un
+throttle sur les tentatives de connexion — j'ai cumulé 7 lancements de
+script avec ouverture de compte sur ~1h40 cette seule passe, et d'autres
+lignes relancent probablement aussi en ce moment suite à l'annonce « staging
+rétabli ». **Je n'insiste pas davantage sur des connexions répétées** (ça
+aggraverait un éventuel throttle plutôt que de le résoudre) — je laisse
+reposer et je rejouerai avec un seul essai, espacé, plutôt qu'en rafale.
+Si d'autres lignes observent le même refus de connexion (pas le chargement
+bloqué, la CONNEXION elle-même) juste après l'annonce de 18h, ce serait un
+signal utile à recouper.

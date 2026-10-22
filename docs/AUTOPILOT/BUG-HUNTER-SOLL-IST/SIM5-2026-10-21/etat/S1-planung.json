@@ -5,6 +5,13 @@
   "branche": "sim5/kap-06-planung",
   "comptes_a_moi": ["p-rolle-einsatzleiter", "p-rolle-master"],
   "maj_le": "2026-10-22T16:40:00+02:00",
+  "STAGING_RETABLI_18h_mais_ma_session_toujours_bloquee": {
+    "reçu": "Coordinateur cloud, 18h : trg_90_app_state_signal retire, relectures app_state a +0/20s, reprise demandee (S028 d'abord).",
+    "verifie": "build_servi=index-DDW1eYaE.js confirme, mais 6e echec consecutif identique (laedt:true) a 15h17:50Z -- AUCUNE amelioration malgre l'annonce.",
+    "test_hypothese_cache_client": "Deplace (reversible, sauvegarde gardee) l'etat Playwright de p-rolle-master pour forcer une connexion a froid -- resultat DIFFERENT, pas une confirmation : la connexion elle-meme echoue maintenant ('Dein Konto ist in Ordnung — nur die Verbindung fehlt', causes listees par le formulaire : identifiants/monde/compte/TROP D'ESSAIS). Etat restaure immediatement apres, rien perdu.",
+    "lecture": "Deux symptomes DISTINCTS observes : (1) 6x connexion OK puis /plan bloque au chargement ; (2) 1x la connexion elle-meme refusee. Candidat pour (2) : throttle sur les tentatives de connexion (7 lancements de script sur ~1h40 cette passe). Je n'insiste pas en rafale -- un seul essai espace la prochaine fois.",
+    "prochaine_action": "Reessayer UNE fois, apres un espacement, pas en rafale. Si ca marche : S028 immediatement (priorite de la coordination). Documente dans COORDINATION.md ~17h23."
+  },
   "RETOUR_ARRIERE_CPU_16h20_confirme": {
     "reçu_du": "coordinateur cloud, session_01CDZeM7WKAVjr3981bFWJjz, via send_message",
     "contenu": "Les deux mondes resservent index-DDW1eYaE.js (la pose CPU de 15h40 est retiree). Tout ce qui a ete joue entre 15h40 et ~16h20 est une fenetre CPU, un blanc, pas un ecart. Priorite inchangee : dokumentRegel (Wilfrid approuve) puis S028 x5.",
