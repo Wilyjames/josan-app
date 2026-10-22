@@ -703,3 +703,25 @@ navigateur demarre apres l'autre.
 mais n'est sur AUCUNE branche distante — le travail de la fenetre CPU n'a pas
 ete pousse, il faut le retrouver dans son arbre local et le mettre a l'abri
 avant toute chose.
+
+**13 h 05, les relances de la nouvelle coordination.** (1) Le lot CPU de la
+fenetre morte est a l'abri sur trois refs distantes : `cpu/pose-cb164e08d`
+(le sha de pose orde par Wilfrid), `cpu/plan-woche-schreiben-schneller`
+(65738bc88 : s'y ajoute une migration NEUVE laissee non commise par la fenetre,
+`20261022130000_cpu_2210_plan_woche_schreiben_schneller.sql`, ecrite JAMAIS
+appliquee, qui repond exactement aux « statement timeout » du staging sur
+`plan_woche_schreiben` : lecture en une requete, plus de reecriture de
+l'inchange), et `cpu/nichts-wartet-auf-ok` (30ddb199d). `origin/bugs947/integration`
+n'a PAS bouge : la tete servie reste f7c4044bd. (2) La suite complete de
+production tourne sur cb164e08d (`--maxWorkers=1`), dans le worktree
+`lauf4-m6-deckung-rot-90ffa2` dont la jonction `node_modules` a ete reposee
+vers `josan-pose` (elle pointait vers un `node_modules` sans vitest ; premier
+essai EXIT=0 en 30 s, qui etait le code de `tr`, pas celui de la suite :
+le verdict se lira au JOURNAL de la suite, jamais a ce code). (3) Relances :
+O2 (journal hors de la chaine, wf_5e5b5bf2) et le trio O3 + S1-planung +
+S1-bureau (champs perdus + S028 + LO d'octobre, wf_16878e10). Modeles verifies
+aux meta.json : opus-5 pour O2 et O3, sonnet-5 pour les mesures. O1 (X04), O4,
+O6 (FUHRPARK-02) et l'integrateur attendent la fin de la suite, comme promis.
+(4) Cloud : a venir au signal de Wilfrid, UN agent d'essai d'abord
+(mesure + modification), compte prete `p-rolle-qm` (train QM bloque sur S028,
+rendu des l'essai fini).
