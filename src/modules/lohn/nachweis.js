@@ -28,7 +28,7 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 // Anträge (saisis). La question « est-ce le même homme ? » passe désormais ici
 // aussi par l'autorité unique : un Stundennachweis vide n'est pas un mois sans
 // travail, c'est un nom qu'on n'a pas su reconnaître.
-import { gleicherName } from "../../lib/format.js";
+import { gleicherName } from "../../lib/format.js"; import { mindestJeTag } from "./logic.js"; // 22.10 : le plancher de 8 h — la MÊME règle que la paie, jamais recopiée
 import { rateFor, zuschlaegeFuer, maByName, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrechnungsCode, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
 import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat } from "../../lib/vertrag.js";
@@ -244,7 +244,7 @@ const TAGE_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
  *  qu'alors il l'affirme, au lieu de le recopier. */
 export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = [],
   azkVormonat = 0, sollStunden = null, ohneEigenenSoll = false, ist = {},
-  vmaAusLohn = null, befund = null }) {
+  vmaAusLohn = null, mindestAusLohn = null, befund = null }) {
   // 29.09.2026 · Z3, clause 226 — LE STUNDENZETTEL NE FOUILLE PLUS `state:ist`.
   // `(ist || {})[e.id]` disait DEUX choses à la fois : « prends la case » et
   // « s'il n'y a pas de magasin, fais comme s'il était vide ». La seconde est
@@ -633,14 +633,14 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   const zulagenSumme = geldLinie(Object.values(lohnkosten.funktionen).reduce((s, x) => s + x.summe, 0)
     + Object.values(lohnkosten.zuschlaege).reduce((s, x) => s + x.summe, 0));
   lohnkosten.stdUndZulagen = geldLinie(lohnkosten.grundlohn.summe + zulagenSumme);
-  // BEFUND LNS-005 — LE TOTAL NE DIT PLUS UN MONTANT QUE LA PAIE NE VERSE PAS.
-  //  · « auszahlung » : le VMA est une ligne de paie, il entre dans le total —
-  //    et le total EST alors la fiche de paie, au centime (critère ① du §20) ;
-  //  · « hinweis » : la ligne s'imprime comme INFORMATION et sort du total.
-  //    Mesuré avant ce jour sur le monde VT-LNS : 910,00 € annoncés dans
-  //    « Lohnkosten-Gesamt » de six documents officiels, versés par aucune
-  //    porte (ni Lohn-Monat, ni DATEV, ni CSV).
-  lohnkosten.gesamt = geldLinie(lohnkosten.stdUndZulagen + lohnkosten.vmaAusgezahlt);
+  // LNS-005 : le total ne dit qu'un montant que la paie VERSE (« hinweis » en sort).
+  // 22.10, ordre de Wilfrid (15 h 05) : le PLANCHER DE 8 H entre au total — lu de la
+  // paie quand l'appelant l'apporte (`mindestAusLohn`), sinon la MÊME règle (`mindestJeTag`).
+  const mindestGeliefert = mindestAusLohn == null ? null : (typeof mindestAusLohn === "object" ? +mindestAusLohn.betrag || 0 : +mindestAusLohn || 0);
+  const miNw = mindestGeliefert == null ? mindestJeTag(zeilen.filter((z) => z.art === "einsatz").map((z) => ({ date: z.datum, L: { netMin: z.netMin, rate: ma.id ? rateFor(sd, ma.id, z.als, z.datum) : grundsatz } })), { name }) : null;
+  // Règle DATÉE : avant son Stichtag, aucune trace, pas même un champ à zéro.
+  if (mindestGeliefert != null ? mindestGeliefert > 0 : (miNw.tage.length || miNw.sonder)) { lohnkosten.mindest = geldLinie(mindestGeliefert != null ? mindestGeliefert : miNw.eur); lohnkosten.mindestTage = mindestGeliefert != null ? ((typeof mindestAusLohn === "object" && +mindestAusLohn.tage) || 0) : miNw.tage.length; }
+  lohnkosten.gesamt = geldLinie(lohnkosten.stdUndZulagen + (lohnkosten.mindest || 0) + lohnkosten.vmaAusgezahlt);
 
   // ---------- 4. La chaîne AZK (Wortlaut 154) ----------
   // n°282 — LE RÉGIME « ÜZ AUSBEZAHLT » N'EXISTE PLUS. Wilfrid, 19.08 :

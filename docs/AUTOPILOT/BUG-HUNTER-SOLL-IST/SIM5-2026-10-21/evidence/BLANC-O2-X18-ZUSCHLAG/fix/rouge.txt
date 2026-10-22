@@ -1,0 +1,78 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o2
+
+ ❯ src/lib/__tests__/sim5-x18-zuschlag-gelebte-minuten.test.js (15 tests | 5 failed) 49ms
+     × la majoration de nuit couvre les 495 minutes payées, pas 480 13ms
+     × la part dimanche suit les minutes vécues du 25.10, l'heure doublée comprise 3ms
+     × la somme de la nuit de 25 h 3ms
+     × la part dimanche ne compte que les 300 minutes réellement vécues le 29.03 2ms
+     × la somme de la nuit de 23 h 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/__tests__/sim5-x18-zuschlag-gelebte-minuten.test.js > X18-ZUSCHLAG ① octobre : la nuit de 25 h paie ses 8:15 h > la majoration de nuit couvre les 495 minutes payées, pas 480
+AssertionError: 8,250 h de présence de nuit réelle: expected 8 to be close to 8.25, received difference is 0.25, but expected 5e-10
+ ❯ src/lib/__tests__/sim5-x18-zuschlag-gelebte-minuten.test.js:77:74
+     75|   it("la majoration de nuit couvre les 495 minutes payées, pas 480", (…
+     76|     const { parNom } = zu("2026-10-24", 495);
+     77|     expect(parNom.Nachtzuschlag.h, "8,250 h de présence de nuit réelle…
+       |                                                                          ^
+     78|     expect(parNom.Nachtzuschlag.eur, "8,250 h × 20 € × 25 %").toBeClos…
+     79|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/lib/__tests__/sim5-x18-zuschlag-gelebte-minuten.test.js > X18-ZUSCHLAG ① octobre : la nuit de 25 h paie ses 8:15 h > la part dimanche suit les minutes vécues du 25.10, l'heure doublée comprise
+AssertionError: expected 6 to be close to 6.416666666666667, received difference is 0.41666666666666696, but expected 5e-10
+ ❯ src/lib/__tests__/sim5-x18-zuschlag-gelebte-minuten.test.js:85:39
+     83|     // 420 minutes vécues tombent le dimanche 25.10 (00:00 → 06:00, do…
+     84|     // réduites par le rapport 495/540 de la pause de la maison.
+     85|     expect(parNom.Sonntagszuschlag.h).toBeCloseTo(420 * (495 / 540) / …
+       |                                       ^
+     86|     expect(parNom.Sonntagszuschlag.h, "6,417 h et non 6,000").toBeClos…
+     87|     expect(parNom.Sonntagszuschlag.eur).toBeCloseTo(64.1666667, 6);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/lib/__tests__/sim5-x18-zuschlag-gelebte-minuten.test.js > X18-ZUSCHLAG ① octobre : la nuit de 25 h paie ses 8:15 h > la somme de la nuit de 25 h
+AssertionError: expected 100 to be close to 105.4166667, received difference is 5.416666699999993, but expected 5e-7
+ ❯ src/lib/__tests__/sim5-x18-zuschlag-gelebte-minuten.test.js:91:39
+     89|
+     90|   it("la somme de la nuit de 25 h", () => {
+     91|     expect(zu("2026-10-24", 495).sum).toBeCloseTo(105.4166667, 6);
+       |                                       ^
+     92|   });
+     93| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/lib/__tests__/sim5-x18-zuschlag-gelebte-minuten.test.js > X18-ZUSCHLAG ② mars : l'heure sautée ne se paie pas > la part dimanche ne compte que les 300 minutes réellement vécues le 29.03
+AssertionError: expected 4.875 to be close to 4.642857142857142, received difference is 0.23214285714285765, but expected 5e-10
+ ❯ src/lib/__tests__/sim5-x18-zuschlag-gelebte-minuten.test.js:98:39
+     96|   it("la part dimanche ne compte que les 300 minutes réellement vécues…
+     97|     const { parNom } = zu("2026-03-28", 390);
+     98|     expect(parNom.Sonntagszuschlag.h).toBeCloseTo(300 * (390 / 420) / …
+       |                                       ^
+     99|     expect(parNom.Sonntagszuschlag.h, "4,643 h et non 4,875 — l'heure …
+    100|       .toBeCloseTo(4.6428571, 6);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/lib/__tests__/sim5-x18-zuschlag-gelebte-minuten.test.js > X18-ZUSCHLAG ② mars : l'heure sautée ne se paie pas > la somme de la nuit de 23 h
+AssertionError: expected 81.25 to be close to 78.9285714, received difference is 2.3214286000000044, but expected 5e-7
+ ❯ src/lib/__tests__/sim5-x18-zuschlag-gelebte-minuten.test.js:111:39
+    109|
+    110|   it("la somme de la nuit de 23 h", () => {
+    111|     expect(zu("2026-03-28", 390).sum).toBeCloseTo(78.9285714, 6);
+       |                                       ^
+    112|   });
+    113| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 10 passed (15)
+   Start at  22:29:39
+   Duration  4.94s (transform 3.55s, setup 4.01s, import 470ms, tests 49ms, environment 0ms)
+

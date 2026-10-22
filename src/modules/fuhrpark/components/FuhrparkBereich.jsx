@@ -28,7 +28,7 @@ function useFormularSichtbar(offen) {
   }, [offen]);
   return ref;
 }
-import { tt } from "../../../i18n.js";
+import { tt, ttSatz } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -177,7 +177,7 @@ export function FahrzeugEffizienz({ e }) {
       <div className="kf-item-z">
         <span className={"kf-chip " + (EFFIZIENZ_FARBE[e.stufe] || "grau")}>{tt("Effizienz")}: {tt(e.wort)}</span>
         <span className="fns mono">{e.summe} {tt("Punkte")}</span>
-        {(e.punkte || []).map((pk, i) => <span key={i} className="fns">{pk.grund}</span>)}
+        {(e.punkte || []).map((pk, i) => <span key={i} className="fns">{ttSatz(pk.grund)}</span>)}
       </div>
       {e.luecken.length > 0 &&
         <div className="fns" data-anker="fp.effizienz-luecken">
@@ -1053,7 +1053,7 @@ function LeseKnopf({ className = "", onClick, title, children, style, ...rest })
 
 function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) {
   const [art, setArt] = useState(artStart || "uebergabeprotokoll");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false); const fondGeste = useRef(false);   // ABW-FUHRPARK-02, meme famille : les DEUX bouts du geste, l.1133
   const [vorschau, setVorschau] = useState(null);
   const fileRef = useRef(null);
   const dokumente = (fp.dokumente || []).filter((d) => d.fahrzeugId === f.id)
@@ -1130,7 +1130,7 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
     } catch (err) { toast && toast(tt(err && err.message ? err.message : "Dokument nicht entfernt"), "err"); }
   };
   return (
-    <div className="modal-bg" onClick={onClose}>
+    <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) onClose(); }}>
       <div className="modal ma-mat-sheet" onClick={(e) => e.stopPropagation()}>
         <div className="modal-h"><b>📮 {tt("Fahrzeugpostfach")} · {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
           {/* n°406 : refermer n'écrit rien — un rôle en lecture seule doit

@@ -648,10 +648,16 @@ function materialAnhang(material) {
  *  Wochenplan, `befund` pour une Ist-Zeit tranchée). Une valeur sans couche ne
  *  vaut pas preuve, et `feldSetzen` refuserait une couche inconnue.
  */
+// 22.10.2026 · ordre de Wilfrid (15 h 05, volet 1 — CENTRALISER) : `befund`
+// (la carte des Befunds) traverse jusqu'à `lnwZeile`, qui la consommait déjà
+// (Z3) sans jamais la recevoir d'ici. Le décompte du Lohn-Manager atteint
+// ainsi la feuille LNW — « le décompte commande … la feuille LNW … par
+// construction » (update 16, leser.js). `null` = pas de carte : le chemin
+// d'hier (magasin brut `ist`) tient, nommé par `karteOder`.
 export function lnwEntwurf({
   kunde, periode, einsaetze, ist = null, personalnummern = null, material = null,
   gemeldetProTag = null, bemerkungProTag = null, sakraProTag = null,
-  akte = null, baustelleKey = null, kopf = {},
+  akte = null, baustelleKey = null, kopf = {}, befund = null,
 } = {}) {
   const typ = txt(kunde && kunde.lnwTyp);
   if (!istMusterTyp(typ)) return { refus: refusKunde("kein_muster", { lnwTyp: typ || null }) };
@@ -659,7 +665,7 @@ export function lnwEntwurf({
 
   const materialVorhanden = Array.isArray(material) && material.length > 0;
   const { zeilen, offen, blockiert, sakren } = lnwZeilen(einsaetze, {
-    kunde, ist, personalnummern, sakraProTag, materialVorhanden,
+    kunde, ist, befund, personalnummern, sakraProTag, materialVorhanden,
   });
   const blaetter = lnwBlaetter(typ, zeilen);
   const g = lnwGabarit(typ, {
@@ -889,6 +895,7 @@ export function lnwVorbereiten({
   kunde, einsaetze, ist = null, personalnummern = null, material = null,
   gemeldetProTag = null, bemerkungProTag = null, sakraProTag = null,
   akte = null, baustelleKey = null, kopf = {}, von = null, bis = null,
+  befund = null, // 22.10, volet 1 : la carte des Befunds, jusqu'à la feuille
 } = {}) {
   const typ = txt(kunde && kunde.lnwTyp);
   if (!istMusterTyp(typ)) return { vorbereitungen: [], perioden: [], refus: refusKunde("kein_muster", { lnwTyp: typ || null }) };
@@ -913,7 +920,7 @@ export function lnwVorbereiten({
     });
     if (!drin.length) continue;
     const r = lnwEntwurf({
-      kunde, periode: p, einsaetze: drin, ist, personalnummern, material,
+      kunde, periode: p, einsaetze: drin, ist, befund, personalnummern, material,
       gemeldetProTag, bemerkungProTag, sakraProTag, akte, baustelleKey, kopf,
     });
     if (r.refus) return { vorbereitungen: [], perioden, periodizitaet, refus: r.refus };

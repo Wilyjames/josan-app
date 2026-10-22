@@ -204,7 +204,7 @@ export function zeilenAus({ zeitbefunde = null, klaerungen = null,
     const ist = zb.ist || null;
     const abw = (plan && ist)
       ? istAbweichung({ plan: { von: plan.von, bis: plan.bis },
-        ist: { von: ist.von, bis: ist.bis } })
+        ist: { von: ist.von, bis: ist.bis }, datum: zb.tag || null })
       : null;
     const pm = praesenzMeta(zb.praesenz && zb.praesenz.status);
     const dm = durchMeta((zb.durchfuehrung && zb.durchfuehrung.status) || "offen");

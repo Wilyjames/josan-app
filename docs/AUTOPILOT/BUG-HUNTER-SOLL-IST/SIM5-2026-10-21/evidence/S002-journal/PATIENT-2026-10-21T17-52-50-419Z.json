@@ -1,0 +1,340 @@
+{
+  "resultats": [
+    {
+      "id": "M01",
+      "nom": "Alice Muster",
+      "fiche_deja_existante": true,
+      "email_final": "p-sim5-m01@josan-test.invalid",
+      "konto_avant": "Einladen",
+      "invitation_tentee": true,
+      "konto_apres": "…",
+      "toasts": []
+    },
+    {
+      "id": "M02",
+      "nom": "Benoit Muster",
+      "fiche_deja_existante": true,
+      "email_final": "p-sim5-m02@josan-test.invalid",
+      "konto_avant": "⏳ Eingel. Erneut senden",
+      "invitation_tentee": false,
+      "konto_apres": "⏳ Eingel. Erneut senden"
+    },
+    {
+      "id": "M03",
+      "nom": "Cem Muster",
+      "fiche_deja_existante": true,
+      "email_final": "p-sim5-m03@josan-test.invalid",
+      "konto_avant": "⏳ Eingel. Erneut senden",
+      "invitation_tentee": false,
+      "konto_apres": "⏳ Eingel. Erneut senden"
+    },
+    {
+      "id": "M04",
+      "nom": "Daria Muster",
+      "fiche_deja_existante": true,
+      "email_final": "p-sim5-m04@josan-test.invalid",
+      "konto_avant": "Einladen",
+      "invitation_tentee": true,
+      "konto_apres": "…",
+      "toasts": [
+        {
+          "typ": "ok",
+          "text": "Einladung gesendet an p-sim5-m01@josan-test.invalid"
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "nom": "Elena Beispiel",
+      "fiche_deja_existante": true,
+      "email_final": "p-sim5-m05@josan-test.invalid",
+      "konto_avant": "Einladen",
+      "invitation_tentee": true,
+      "konto_apres": "…",
+      "toasts": [
+        {
+          "typ": "ok",
+          "text": "Einladung gesendet an p-sim5-m04@josan-test.invalid"
+        }
+      ]
+    }
+  ],
+  "ecritures": [
+    {
+      "horodatage": "2026-10-21T17:51:59.308Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:51:59.309Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:51:59.310Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:51:59.319Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:51:59.494Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:51:59.497Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:51:59.497Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:51:59.498Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:51:59.498Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:10.578Z",
+      "methode": "POST",
+      "chemin": "/functions/v1/admin-accounts",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:15.228Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:15.230Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:15.234Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:16.396Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:16.397Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:18.218Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:18.221Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:18.335Z",
+      "methode": "POST",
+      "chemin": "/functions/v1/admin-accounts",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:19.514Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/stammdaten_fichen_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:22.764Z",
+      "methode": "POST",
+      "chemin": "/functions/v1/admin-accounts",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:22.795Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:22.796Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:25.797Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/stammdaten_fichen_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:25.882Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:29.032Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/stammdaten_fiche_schreiben",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:30.538Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:32.409Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:32.409Z",
+      "methode": "POST",
+      "chemin": "/functions/v1/admin-accounts",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:32.803Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:32.803Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:33.064Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:33.986Z",
+      "methode": "POST",
+      "chemin": "/functions/v1/admin-accounts",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:34.089Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:34.116Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:35.385Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/stammdaten_fichen_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:36.693Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:36.969Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:37.632Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:39.197Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:40.249Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:41.781Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/stammdaten_fichen_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:43.169Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/stammdaten_fiche_schreiben",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:45.455Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:47.649Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:47.709Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-21T17:52:49.436Z",
+      "methode": "POST",
+      "chemin": "/functions/v1/admin-accounts",
+      "statut": 200
+    }
+  ]
+}

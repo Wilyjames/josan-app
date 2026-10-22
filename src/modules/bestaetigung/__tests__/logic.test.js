@@ -73,15 +73,17 @@ describe("clés & fingerprint (version KV)", () => {
     const neu = fingerprintVon(eVon(w, "Anna", 0), w.monday);
     expect(gleicherFingerprint(neu.split("|").slice(0, 4).join("|"), neu)).toBe(true);
   });
-  it("vergleicheSchnappschuss liste ce qui a changé (Datum/Uhrzeit/Baustelle)", () => {
+  it("vergleicheSchnappschuss liste ce qui a changé (l'Uhrzeit n'y est plus : ordre de Wilfrid du 22.10, 15 h 12)", () => {
     const alt = { d: "2026-07-13", u: "06:00-14:00", b: "KL Hbf", t: "" };
     const neu = { d: "2026-07-14", u: "07:00-19:00", b: "KL Hbf", t: "" };
-    expect(vergleicheSchnappschuss(alt, neu).map((a) => a.feld)).toEqual(["Datum", "Uhrzeit"]);
+    // L'Uhrzeit a bougé mais ne figure plus dans les motifs de re-confirmation
+    // (famille clause 553) : seule la date reste à re-signer ici.
+    expect(vergleicheSchnappschuss(alt, neu).map((a) => a.feld)).toEqual(["Datum"]);
     expect(vergleicheSchnappschuss({ ...alt, u: neu.u, d: neu.d, t: "Tor 3" }, neu))
       .toEqual([{ feld: "Treffpunkt", alt: "Tor 3", neu: "" }]);
     // Ce que la confirmation n'a jamais enregistré ne peut pas avoir changé.
     expect(vergleicheSchnappschuss(alt, { ...neu, f: "100 SI" }).map((a) => a.feld))
-      .toEqual(["Datum", "Uhrzeit"]);
+      .toEqual(["Datum"]);
   });
 });
 
@@ -137,8 +139,10 @@ describe("statusFuer — fusion v1 + tri-état, l'horodatage le plus récent fai
   // « la Schicht a-t-elle bougé ? » ne s'exécutait jamais : on déplaçait une
   // Schicht de 20:00 à 22:00 et tout le monde restait vert.
   it("un marquage v1 plus récent ne DÉSARME pas la version : la Schicht déplacée repasse orange", () => {
-    const eintrag = eintragBest();                       // empreinte de 07:00-15:00
-    const deplace = { ...e, uhrzeit: "22:00-05:00" };    // l'Einsatzleitung déplace
+    const eintrag = eintragBest();                       // empreinte de KL Hbf
+    // 22.10, ordre de Wilfrid : l'Uhrzeit ne périme plus — la Schicht se
+    // déplace donc ici par sa Baustelle, et la règle verte garde son sens.
+    const deplace = { ...e, baustelle: "Worms Hbf" };    // l'Einsatzleitung déplace
     // le v1 arrive une demi-seconde après la décision qu'il projette
     const v1PlusRecent = "2026-07-16T12:00:00.500Z";
     const st = statusFuer(deplace, w.monday, v1PlusRecent, eintrag);
@@ -157,16 +161,23 @@ describe("statusFuer — fusion v1 + tri-état, l'horodatage le plus récent fai
 });
 
 describe("détection de changement de version (règle verte)", () => {
-  it("Uhrzeit modifiée après confirmation → geaendert + liste des changements", () => {
+  it("Uhrzeit modifiée après confirmation → reste bestätigt (ordre de Wilfrid du 22.10, 15 h 12) ; la Baustelle, elle, fait geaendert", () => {
     const w = mkWeek();
     const e = eVon(w, "Anna", 0);
     const eintrag = { st: "bestaetigt", ts: "2026-07-16T12:00:00Z",
       v: fingerprintVon(e, w.monday), snap: schnappschuss(e, w.monday) };
+    // Avant le 22.10 une heure déplacée repassait orange. L'ordre de Wilfrid
+    // (famille clause 553) : rien à re-signer, le Mitarbeiter voit le nouvel
+    // horaire sur son plan.
     w.blocks[0].days[0].uhrzeit = "22:00-06:00";
     const e2 = eVon(w, "Anna", 0);
-    const st = statusFuer(e2, w.monday, undefined, eintrag);
+    expect(statusFuer(e2, w.monday, undefined, eintrag).st).toBe("bestaetigt");
+    // La règle verte garde tout son mordant sur les autres champs :
+    w.blocks[0].titles[0] = "Worms Hbf";
+    const e3 = eVon(w, "Anna", 0);
+    const st = statusFuer(e3, w.monday, undefined, eintrag);
     expect(st.st).toBe("geaendert");
-    expect(st.aenderungen).toEqual([{ feld: "Uhrzeit", alt: "07:00-19:00", neu: "22:00-06:00" }]);
+    expect(st.aenderungen.map((a) => a.feld)).toContain("Baustelle");
     expect(farbeFuer(st.st)).toBe("orange");
   });
   it("backend tables : bestaetigte_version ≠ version courante → geaendert", () => {
@@ -213,7 +224,7 @@ describe("projections & bilans", () => {
   it("offene/geaenderte/abgelehnte listent par statut", () => {
     const w = mkWeek();
     const c2 = { [wKey(w.tag, "Anna")]: conf2Fuer(w, "Anna", "bestaetigt") };
-    w.blocks[0].days[0].uhrzeit = "09:00-17:00"; // Anna tag 0 → geaendert
+    w.blocks[0].days[0].tp = "Gleis 9"; // Anna tag 0 → geaendert (22.10 : l'Uhrzeit ne périme plus, le Treffpunkt si)
     const map = wochenStatus(w, {}, c2);
     expect(geaenderteVon(w, "Anna", map).map((e) => e.tag)).toEqual([0]);
     expect(offeneVon(w, "Ben", map)).toHaveLength(1);
@@ -246,7 +257,7 @@ describe("Excel round-trip — les statuts vivent HORS de la semaine", () => {
     const eintrag = { st: "bestaetigt", ts: "2026-07-16T12:00:00Z",
       v: fingerprintVon(e, w.monday), snap: schnappschuss(e, w.monday) };
     const p = packWeek(w);
-    p.blocks[0].d[0][0] = "06:00-18:00"; // uhrzeit modifiée dans l'import
+    p.blocks[0].d[0][8] = "Gleis 9"; // Treffpunkt modifié dans l'import (22.10 : l'Uhrzeit ne périme plus, le Treffpunkt si)
     const w2 = unpackWeek(p);
     expect(statusFuer(eVon(w2, "Anna", 0), w2.monday, undefined, eintrag).st).toBe("geaendert");
   });

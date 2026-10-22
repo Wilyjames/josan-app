@@ -29,7 +29,7 @@ import { VERWALTUNG_RUECKWEG_ROLLEN, VERWALTUNG_KEY, PERSONALAKTE_KEY } from "..
 // S41 (KONF2) — ce que la maison DIT d'une saisie retenue, et à qui elle
 // appartient : écrit une seule fois, ici seulement lu.
 import { haltGrundSatz, ausstandStempel, neuZurueckgehalten } from "../../../lib/kollisionsText.js";
-import { verlaufAkteur } from "../../../lib/verlauf.js";
+import { verlaufAkteur } from "../../../lib/verlauf.js"; import { useSchreibWache } from "./schreibWache.js";
 import { ortMelden } from "../../../lib/navigation/ort.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 // 04.09.2026 (14 h 30) — les props qui rendent un conteneur ouvrable au clic ET
@@ -670,8 +670,8 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
 //
 //  Le texte dit désormais le régime EN VIGUEUR, et dit qu'il se règle.
 // ============================================================
-function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", darfRueckweg = false }) {
-  const regel = dokumentRegel(einstellungen);
+export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", darfRueckweg = false }) {
+  const regel = dokumentRegel(einstellungen), wacheFehler = useSchreibWache("verwaltung", "dokumentTypSpeichern");
   const [form, setForm] = useState(null); // null | {id?,name,kategorie,pflicht}
   const korb = vw.dokumentTypenPapierkorb || [];
 
@@ -747,12 +747,12 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
       <div className="sec-h"><span className="sec-n">🗂️</span>
         <span className="sec-t">{tt("DOKUMENTTYPEN — REGISTER")} ({vw.dokumentTypen.length})</span>
         <span className="grow" />
-        {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
+        {!form && !wacheFehler && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
           onClick={() => setForm({ name: "", kategorie: "schein", pflicht: false,
             voraussetzungFuerFunktionen: [],
             warnungTage: warnungTageText(null) })}>＋ {tt("Typ")}</button>}
       </div>
-      <div className="sec-b">
+      <div className="sec-b">{wacheFehler && <div className="hint orange" role="status" data-testid="verwaltung-schreibwache-refus">🔒 {wacheFehler}</div>}
         <div className="hint">{tt("Frei programmierbar: Typ anlegen, umbenennen, löschen — jede Spalte der Übersicht kommt von hier.")}{" "}
           {regel === "auch_fehlend"
             ? tt("PFLICHT = Voraussetzung: fehlt das Dokument oder ist es abgelaufen/ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung).")
@@ -835,7 +835,7 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
                 : tt("J-30 · J-7")}
             </div>
             <div className="kf-lt-akt" style={{ marginTop: 10 }}>
-              <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>
+              {!wacheFehler && <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>}
               <button className="btn-ghost sm" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
             </div>
           </div>
@@ -888,17 +888,17 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
                       styles.js) et `aria-pressed` porte le même fait au
                       lecteur d'écran. La classe, elle, ne bouge pas — le banc
                       a9-ronde8 la lit mot pour mot. */}
-                  <button className={"btn-ghost sm no-print" + (pflichtFuerAlle(t) ? " fp-typ-on" : "")}
+                  {!wacheFehler && <button className={"btn-ghost sm no-print" + (pflichtFuerAlle(t) ? " fp-typ-on" : "")}
                     aria-pressed={!!pflichtFuerAlle(t)}
                     title={pflichtFuerAlle(t) ? tt("Pflicht — Klick hebt auf") : tt("Klick macht dieses Dokument zur Pflicht")}
-                    onClick={() => pflichtUmschalten(t)} data-anker="verwaltung.verwaltung.dokument-typ-pflicht-umschalten">{pflichtFuerAlle(t) ? "⚠ " + tt("Pflicht") : "·"}</button>
+                    onClick={() => pflichtUmschalten(t)} data-anker="verwaltung.verwaltung.dokument-typ-pflicht-umschalten">{pflichtFuerAlle(t) ? "⚠ " + tt("Pflicht") : "·"}</button>}
                   <span className="print-only">{pflichtFuerAlle(t) ? "⚠" : ""}</span>
                 </td>
-                <td className="no-print" style={{ whiteSpace: "nowrap" }}>
+                <td className="no-print" style={{ whiteSpace: "nowrap" }}>{!wacheFehler && <>
                   <button className="linkbtn" onClick={() => setForm({ ...t, pflicht: pflichtFuerAlle(t),
                     warnungTage: warnungTageText(t.warnungTage) })}>✎</button>
                   <button className="linkbtn del" title={tt("Dokumenttyp löschen")} onClick={() => loeschen(t)} data-anker="verwaltung.verwaltung.dokument-typ-loeschen">🗑</button>
-                </td>
+                </>}</td>
               </tr>))}
             {!vw.dokumentTypen.length && <tr><td colSpan={5} className="fns">{tt("Noch kein Dokumenttyp — mit ＋ Typ anlegen.")}</td></tr>}
           </tbody></table>

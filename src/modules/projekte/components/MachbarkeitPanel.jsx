@@ -139,7 +139,7 @@ export default function MachbarkeitPanel({
           {form.funktionen.map((x, i) => (
             <label key={"f" + i} className="mbk-funktion">{tt("Funktion je Schicht")}
               <span className="kf-lt-akt">
-                <JosanWahl className="inp" value={x.code} onChange={(e) => set({ funktionen: form.funktionen.map((y, j) => j === i ? { ...y, code: e.target.value } : y) })}>
+                <JosanWahl className="inp" data-anker={`machbarkeit.funktion-${i}`} value={x.code} onChange={(e) => set({ funktionen: form.funktionen.map((y, j) => j === i ? { ...y, code: e.target.value } : y) })}>
                   <option value="">{tt("— wählen —")}</option>
                   {FUNKTIONS_KATALOG.map((f) => <option key={f.code} value={f.code}>{f.code} {f.kuerzel}</option>)}
                 </JosanWahl>

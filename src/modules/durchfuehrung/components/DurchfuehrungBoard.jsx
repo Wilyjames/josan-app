@@ -200,7 +200,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
       const [pv, pb] = splitUhrzeit(D.uhrzeit).map((x) => x || "");
       const diff = schichtDifferenz({
         plan: { personen: geplant, von: pv, bis: pb },
-        ist: { personen: ist, von: z0.von, bis: z0.bis } });
+        ist: { personen: ist, von: z0.von, bis: z0.bis }, datum: z0.datum || null });
       out.push({ ...diff, baustelle: z0.baustelle, tag: z0.tag, datum: z0.datum });
     }
     return out;
