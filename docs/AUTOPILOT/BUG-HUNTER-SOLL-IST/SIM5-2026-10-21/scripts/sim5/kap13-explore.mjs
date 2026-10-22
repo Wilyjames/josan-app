@@ -71,6 +71,12 @@ async function main() {
       await c.page.waitForTimeout(800);
       out.fahrten_existantes = await c.page.locator(".uk-karte .uk-kopf .uk-name").count();
 
+      // Filtre AVANT de rendre : toute table de personnes se filtre sur les
+      // employes du jeu avant lecture/capture (CONSIGNES-SIM5.md §7) --
+      // jamais la liste entiere d'un selecteur qui porte des fiches reelles
+      // du staging partage (incident trouve et corrige le 22.10, cf.
+      // INCIDENT-TRAINFG-* dans BLANCS.jsonl).
+      const JEU = new Set(["Alice Muster", "Benoit Muster", "Cem Muster", "Daria Muster", "Elena Beispiel", "— Fahrer —", "— Fahrzeug —", "Privatauto"]);
       async function josanWahlOptions(labelTexteExact) {
         const label = c.page.locator("label", { hasText: labelTexteExact }).filter({ has: c.page.locator(".jw-knopf") }).first();
         const n = await label.count();
@@ -78,10 +84,11 @@ async function main() {
         const knopf = label.locator(".jw-knopf").first();
         await knopf.click();
         await c.page.waitForTimeout(300);
-        const options = await c.page.locator(".jw-blatt.jw-schwebt, .jw-blatt").first().locator("button.jw-zeile").evaluateAll(
+        const toutes = await c.page.locator(".jw-blatt.jw-schwebt, .jw-blatt").first().locator("button.jw-zeile").evaluateAll(
           (els) => els.map((e) => ({ texte: e.querySelector(".jw-zeile-t")?.textContent?.trim(), valeur: e.getAttribute("data-wert"), gesperre: e.disabled })));
         await c.page.keyboard.press("Escape").catch(() => {});
-        return { trouve: true, options };
+        const filtre = toutes.filter((o) => JEU.has(o.texte));
+        return { trouve: true, total_options: toutes.length, options: filtre };
       }
       out.fahrer_options = await josanWahlOptions("Fahrer").catch((e) => ({ trouve: false, erreur: e.message }));
       out.fahrzeuge_options = await josanWahlOptions("Fahrzeug").catch((e) => ({ trouve: false, erreur: e.message }));
