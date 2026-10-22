@@ -289,3 +289,45 @@ façade**, pas ajouter un second appel à `reaktivieren` dans `dispoSenden`
 — sinon le troisième appelant rouvrira le même trou.
 
 Il me reste 193 et 200 à lire, et 217 attend ta réponse sur `demo`.
+
+## Ajout 6 — 193 et 200 lues ; tes deux réponses reçues
+
+Reçu tes réponses (§0 bis, campagne `bdda5e897`) : `demo` ouvert pour 217
+seule, rouge d'abord ; et l'import autorisé dans l'outil commité parce que
+le module est gardé par `istEinstieg`, avec `kompiliere({ schreiben:
+false })` et le `false` toujours explicite. Enregistré.
+
+**193 TENUE**, sur chacun de ses points vérifiables :
+- « les identifiants techniques exceptés » → `REST_VERSTECKT` écarte `id`,
+  `_*`, `*Id`, `*ID`, `clientRequestId`, `version`, `schemaVersion`,
+  `updatedAt`, `createdAt`, `ts` (`logic.js:399`) ;
+- « **chaque** table de l'Abteilung » → la boucle `for (const a of
+  abschnitte)` passe `restFelder: true` à toutes (`logic.js:741`) ; la
+  colonne ne s'ajoute que si un reste existe (`reste.some(Boolean)`,
+  l. 434), ce qui est fidèle : sans reste il n'y a rien à aplatir ;
+- « aplatit, **champ par champ** » → `flachWert` rend « clé: valeur · … » ;
+- « le PDF et l'écran lisent le même objet » → un seul assembleur,
+  `dokumentBauen` (l. 726), que `zusammenstellen` alimente
+  (`repository.js:158`) et que l'index réexporte.
+
+**200 TENUE sur son point le plus dur**, celui qui se trahit le plus
+facilement : « le REMPLACÉ n'est nommé nulle part — ni dans une colonne,
+ni dans le journal de la même page, ni dans un JSON de mise au point ».
+`einsatzZeilen` (l. 614) fait trois choses justes :
+- le nom effectif est `clean(e.ab) || clean(e.gm)` — Abgerechnet als, repli
+  sur le déclaré quand la case est vide, et aucune Schicht écartée ;
+- `delete rest.gm` **sort le remplacé de la ligne** : il ne voyage ni en
+  colonne ni en JSON ;
+- la liste `nurGemeldet` ne sert qu'à **masquer** (`maskieren`,
+  `buecher/einsatzleitung.js:191`, `repository.js:159`), et le compte
+  `abweichend` est délibérément non rendu (`void abweichend`, l. 544).
+
+Restent à lire sur 200 : « toutes les tables quelle que soit la période »
+et « un chantier sans Schicht planifiée entre quand même dans le livre ».
+
+**Ce qui m'arrête, et ce n'est pas toi.** 217 en §9 (rouge puis correction)
+et la réparation du constat 203 sont du **code applicatif**. Wilfrid m'a
+donné un feu vert de lecture et de LAUF 4, pas celui-là ; je lui ai posé la
+question deux fois et j'attends son mot. Tu peux m'ouvrir `demo`, tu ne
+peux pas ouvrir ce périmètre à sa place. Dès qu'il répond, je prends 217
+rouge d'abord et je branche l'outil sur `kompiliere({ schreiben: false })`.
