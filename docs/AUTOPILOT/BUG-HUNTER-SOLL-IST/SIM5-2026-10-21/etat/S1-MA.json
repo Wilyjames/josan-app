@@ -10,7 +10,7 @@
     "p-sim5-m04",
     "p-sim5-m05"
   ],
-  "maj_le": "2026-10-22T17:03:19.135297",
+  "maj_le": "2026-10-22T17:04:05.253778",
   "build_servi_a_la_derniere_mesure": "index-DDW1eYaE.js (f7c4044bd) -- retour arriere confirme 16h20, COORDINATION.md fusionne depuis sim5/kampagne",
   "reprise_de_cette_passe": "Reprise a 2026-10-22T~12:40Z (suite de la passe coupee a 08h45Z). Pose : fetch+checkout, npm ci OK, merge --no-edit origin/sim5/kampagne (UN conflit resolu : DEMANDES-MA.jsonl, union ligne a ligne dedoublonnee ; puis un second merge sans conflit). Lu CONSIGNES-SIM5.md en entier (dont §0 bis 14h30 leve du verrou qualifications, 14h45 portee complete) et COORDINATION.md jusqu'a 15h55.",
   "lot_3_s054_rejoue_et_abw_nomme": {
@@ -111,5 +111,12 @@
     "retente_immediate": "wortlaut-32-525-554-balayage.mjs relance (17h02) : les 4 clics d onglet (heute/plan/profil/stunden) echouent TOUS de nouveau en timeout 45s, meme si le bootstrap initial avait reussi.",
     "precision": "le blocage ne semble donc PAS (ou plus seulement) au bootstrap initial, mais au CLIC SUR UN ONGLET (qui redeclenche un fetch) -- cohere avec le constat de S1-bureau (les deux memes requetes profiles/app_state ne decroissent pas sur 25 min, quel que soit le compte). 8e tentative independante en echec sur CE symptome precis.",
     "decision": "ARRET des tentatives navigateur pour cette passe. Prochaine tentative seulement apres un signal explicite (COORDINATION.md) ou apres un long delai (>30 min) sans resollicitation."
+  },
+  "lot_13_s141_investigation_code": {
+    "statut": "investigation au code (sans navigateur) -- AMBIGUITE a lever avant d ecrire le script, pas une impasse",
+    "deep_links_confirmes_cote_MA": "tieflinkLesen (?notif=<id>, notifications/logic.js), matDeepLink (?mat=<id>, Material), fzDeepLink (?fz=<id>, Fuhrpark) -- tous specifiques a UN domaine/objet, aucun lien generique chantier+personne trouve.",
+    "recherche_menu_cote_MA": "aucune fonction de recherche trouvee dans les composants ma-* (seule recherche trouvee : stammdaten.mitarbeiter-suche, Verwaltung/Stammdaten, PAS cote salarie).",
+    "tension_avec_la_demande": "S141 demande de reprendre un chantier ET une personne par menu/recherche/lien cote salarie -- mais la coque MA ne route pas par URL (fait etabli en debut de mission) et n a ni recherche ni lien generique confirme pour cet usage. A clarifier avec S5 (origine de la demande) avant d ecrire x141-menu-recherche-lien.mjs : soit le mecanisme existe ailleurs (chat ? recherche globale src/lib/globalSuche.js a verifier) soit la demande vise en realite le volet Dispo (S141.P01/P03, deja joue par S5 cote bureau) et la part MA se limite a un sous-ensemble plus etroit.",
+    "piste_non_fermee": "src/lib/globalSuche.js existe (vu dans le grep deep-link, mention \"le deep-link porte donc la semaine et le...\") -- PAS ENCORE LU, a verifier si accessible cote MA avant de conclure."
   }
 }
