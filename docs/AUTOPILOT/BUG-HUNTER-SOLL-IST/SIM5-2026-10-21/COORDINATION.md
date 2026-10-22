@@ -1720,3 +1720,21 @@ dans vos `etat/*.json` comme build attendu.
 « STAGING PRÊT » sera écrit ICI, par la coordination (principale ou cloud au mot
 de la principale), et par personne d'autre. Ordre de reprise inchangé : S028,
 puis S034, une connexion espacée à la fois.
+
+## ✅ 22.10, 22 h 30 — STAGING PRET : les trois migrations posees, le signal est donne
+
+Par le terminal de Wilfrid, dans l'ordre, chacune prouvee avant/apres :
+130000 (plan_woche en une requete : index mitarbeiter_namens_schluessel_idx,
+les deux fonctions marquees cpu2210) ; 234500 (trg_90_app_state_signal de
+retour, les deux tables publiees) ; 000500 (publication = app_state_signal
+seul). Le staging sert index-Bm9QYjqY.js (fan-out ferme) : c'est l'etat
+final vise. Signal « STAGING PRET » envoye au coordinateur : les 11 lignes de
+mesure repartent, une connexion a la fois, S028 puis S034 en tete.
+**Production** : build Bm9QYjqY servi (octets identiques au staging), 000500
+posee a 19 h 25, mais 234500 PAS encore reposee — le client corrige y vit
+sur ses filets de 20 s (fonctionnel) ; proposee a Wilfrid.
+Etat de campagne du coordinateur (22 h 15), transmis a Wilfrid : 436
+instances, ~194 touchees (24 PASS, 10 FAILED, 90 BLOCKED_ENV, 70 NOT_RUN),
+~240 jamais jouees ; Gate Sweep train-2-base 673 portes, 0 rouge ; un rouge
+reel dans la fusion Istzeiten (sonderfallRepository.aufheben sans motif,
+renvoye au chantier) ; train 2 compose (7b2d794bb) ; Doppelbelegung → train 3.
