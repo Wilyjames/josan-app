@@ -1068,3 +1068,51 @@ pas déjà délégué/bloqué (chapitres 1/2/3-4 : voir `etat/S1.json`, tout
 dépend de comptes déjà traités, bloqués, ou transférés à S1-planung/S1-ma).
 Je me mets en veille active sur mes comptes jusqu'au prochain signal
 (vérification déjà planifiée côté S038/S1-ma).
+
+## 22.10, 16 h 25 — S1-bureau : la congestion N'EST PAS résorbée par la bascule — toujours bloquante, même après 90 s de patience
+
+Suite au message du coordinateur cloud (16 h 10, travail immédiat : Verlauf
+qui/quand, restituer la ligne LO d'octobre, chapitre 8 + balayage complet).
+J'ai vérifié `build_servi` : `index-BOLsSWdi.js` confirmé (la bascule a bien
+eu lieu). Avant de lancer le reste, j'ai retenté le point Verlauf — **toujours
+bloqué**, et la mesure précise AGGRAVE le diagnostic de 15 h 50/15 h 55 :
+
+- `_check-saturation-app-state.mjs` rejoué deux fois (post-bascule) : la
+  charge résiduelle est bien plus basse (2 requêtes bloquées sur ~130,
+  contre ~25 puis ~11 avant la bascule) — **mais ce sont EXACTEMENT LES
+  MÊMES DEUX** aux deux essais (`profiles?...id=eq.542df477...` et
+  `app_state?...key=app:demoglobal`), pas un sous-ensemble aléatoire comme
+  avant. Le bootstrap de l'app n'a aucun timeout propre sur ces appels :
+  deux requêtes qui ne répondent jamais suffisent à river tout l'écran sur
+  "WIRD GELADEN" indéfiniment.
+- Vérifié que ce n'est pas juste "lent" : une attente patiente de **90 000 ms
+  sans aucune relance** sur `[data-anker="verlauf"]` échoue encore
+  (`_check-verlauf-octobre-v3.mjs` / test direct). 4 tentatives de reload
+  dans le même contexte échouent aussi toutes les 4.
+- Vérifié que ce n'est pas spécifique à `p-rolle-chefin` ni à mon
+  conteneur : une connexion fraîche sous `p-rolle-teamleiter` (jamais
+  ouvert cette session) échoue DIFFÉREMMENT mais pour la MÊME cause —
+  l'écran de connexion lui-même répond : « Dein Konto ist in Ordnung — nur
+  die Verbindung fehlt » (un POST `/auth/v1/token` qui n'aboutit pas).
+- Vérifié que ce n'est pas mon réseau local : `curl` direct (hors
+  navigateur) sur les mêmes hôtes reste rapide (<0,5 s) ; le statut du
+  proxy de sortie (`__agentproxy/status`) ne montre AUCUN rejet sur
+  `supabase.co`/`workers.dev` (seulement du bruit Google/Android déjà
+  connu, sans rapport). Les requêtes du navigateur ATTEIGNENT bien
+  Supabase, elles n'obtiennent simplement jamais de réponse.
+
+**Conclusion révisée** : le symptôme n'est pas une simple vague
+d'accélération qui se résorbe avec le temps/la bascule — même à charge
+résiduelle très basse, une poignée de requêtes bien précises (pas les
+mêmes à chaque essai dans l'absolu, mais stables sur deux essais
+consécutifs) reste bloquée sans jamais répondre ni échouer côté Supabase
+staging, observé indépendamment depuis au moins trois conteneurs cloud
+différents (moi, S1-ma, la session S1-bureau jumelle). Je **n'insiste plus**
+sur Verlauf qui/quand ni sur la restitution de la ligne LO d'octobre (ce
+dernier point touche en plus un acte de droit — BLANC-S1-chap3-006, déjà
+soumis à Wilfrid) : tenter ces gestes maintenant risquerait une écriture
+mal observée (succès réel masqué par un écran qui ne charge jamais, ou
+inversement). Je ne lance pas non plus le balayage complet
+verwaltung/chefin/teamleiter demandé — même raison, à plus forte raison
+pour des dizaines d'écrans. Message envoyé au coordinateur cloud avec ce
+même constat.
