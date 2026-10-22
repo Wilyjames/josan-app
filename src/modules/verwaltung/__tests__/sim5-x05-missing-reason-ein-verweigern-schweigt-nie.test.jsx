@@ -19,8 +19,9 @@
 //       objet muet, elle ne rend pas `undefined`, et elle n'ecrit rien. C'est
 //       la moitie du chemin que la CORRECTION du 22.10 a 12 h 10 (CONSIGNES
 //       §0 bis) a retiree a O4 pour `dokumentTypSpeichern` : le refus LEVE a
-//       cet endroit (doctrine de `storage.js` l.1582-1589 : sans l'option
-//       `verweigert`, un refus leve), l'ecran le capture et le toaste. Cette
+//       cet endroit (doctrine de `storage.js` l.1578-1583, appliquee l.1591 :
+//       sans l'option `verweigert`, un refus leve), l'ecran le capture et le
+//       toaste en rouge. Cette
 //       famille l'ETEND aux quatre autres portes et le PROUVE au lieu de le
 //       supposer — aucune des cinq ne porte l'option `verweigert`
 //       (verwaltung/repository.js:3561).
@@ -227,7 +228,7 @@ describe("SIM5 · X05 (A) — les cinq portes refusent A VOIX HAUTE", () => {
 
       const avant = JSON.stringify(MEM[VERWALTUNG_KEY] === undefined ? null : MEM[VERWALTUNG_KEY]);
       // Le geste part avec un objet quelconque : la garde est posee DEVANT le
-      // magasin (storage.js:1589), donc elle juge avant toute validation. Si
+      // magasin (storage.js:1591), donc elle juge avant toute validation. Si
       // un jour elle passait derriere, cette clause le dirait en rendant un
       // autre message que celui de la garde.
       await expect(verwaltungRepository[c.porte]({ name: "SIM5 X05", mitarbeiterId: MA.id, typId: TYP_SCHEIN.id, thema: "SIM5 X05" }))
