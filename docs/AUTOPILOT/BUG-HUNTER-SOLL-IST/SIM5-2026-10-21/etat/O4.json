@@ -4,9 +4,9 @@
   "role": "correction — paie et administration (Opus 5, CLOUD)",
   "branche": "sim5/korrektur-o4",
   "base": "origin/sim5/kampagne, fondue au depart de ce tour (merge 'ort', sans conflit)",
-  "maj": "2026-10-22 (nuit) — ORDRE PAIE n°4 mesure : la paie au centime, 20 oracles, 0 ecart",
+  "maj": "2026-10-22 (nuit) — ORDRE PAIE n°4 : 20 oracles sans ecart, PUIS un defaut trouve au demi-centime",
   "tz": "Europe/Berlin",
-  "statut": "ORDRE PAIE n°3 (prozent a un chiffre, tronques) RENDU et pousse — sha a5e2e71c6. ORDRE PAIE n°4 (« le calcul du lohn doit etre precis », regle de Wilfrid du 22.10 22 h 15, verifiee a la source : §0 bis l.272, commit 59a1a0f5c) MESURE et pousse : VERDICT AUCUN ECART sur les VINGT oracles de paie que la campagne porte (SHIFT-GROSS-M01..M05, UP-M03, BUERO-M05, les cinq MONTH-GROSS, GROSS-ALL, PAID-MINUTES, NIGHT-NET, RATE-AFTER, AZK-CLOSING, les trois FINAL-*, ADVANCE-REMAINDER, ADVANCE-AFTER-STORNO) — identiques au centime a leur recalcul a la main. Aucune source modifiee par ce lot : il n y avait rien a corriger sur ces montants, et le lot livre donc une MESURE qui tient toute seule. Le banc LIT les oracles dans SOLL-RECALCUL.json et la fixture dans paket/03-FIXTURE-5-MA.json au lieu de les recopier, compare en centimes sur l euro EXACT (x100 a 1e-9, pas sur l euro arrondi) et n ecrit AUCUNE regle de paie : il appelle lohnVoll, rateFor, zusatzFuer, grundlohnAm, netMinutes, geldLinie, bueroLohnMonat, abzuegeJeMitarbeiter, azkMonat/azkKette — les adaptateurs que la fixture nomme elle-meme. CINQ mutations jetables prouvent que le banc mord, dont la seule qui compte : UN SEUL CENTIME de trop dans le brut d une Schicht fait rougir SEIZE clauses sur trente. 30 clauses vertes, voisinage lohn 163 fichiers / 1790 clauses, LNW 62/989, eslint muet, Gate Sweep 673/4206/0/3197/69 identique.",
+  "statut": "ORDRE PAIE n°3 (prozent a un chiffre, tronques) RENDU et pousse — sha a5e2e71c6. ORDRE PAIE n°4 (« le calcul du lohn doit etre precis », regle de Wilfrid du 22.10 22 h 15, verifiee a la source : §0 bis l.272, commit 59a1a0f5c) MESURE et pousse : VERDICT AUCUN ECART sur les VINGT oracles de paie que la campagne porte (SHIFT-GROSS-M01..M05, UP-M03, BUERO-M05, les cinq MONTH-GROSS, GROSS-ALL, PAID-MINUTES, NIGHT-NET, RATE-AFTER, AZK-CLOSING, les trois FINAL-*, ADVANCE-REMAINDER, ADVANCE-AFTER-STORNO) — identiques au centime a leur recalcul a la main. Aucune source modifiee par ce lot : il n y avait rien a corriger sur ces montants, et le lot livre donc une MESURE qui tient toute seule. Le banc LIT les oracles dans SOLL-RECALCUL.json et la fixture dans paket/03-FIXTURE-5-MA.json au lieu de les recopier, compare en centimes sur l euro EXACT (x100 a 1e-9, pas sur l euro arrondi) et n ecrit AUCUNE regle de paie : il appelle lohnVoll, rateFor, zusatzFuer, grundlohnAm, netMinutes, geldLinie, bueroLohnMonat, abzuegeJeMitarbeiter, azkMonat/azkKette — les adaptateurs que la fixture nomme elle-meme. CINQ mutations jetables prouvent que le banc mord, dont la seule qui compte : UN SEUL CENTIME de trop dans le brut d une Schicht fait rougir SEIZE clauses sur trente. SECONDE PASSE : les cinq salaries de la fixture ont tous un taux ROND et une journee de 480 minutes, donc leur brut ne porte jamais de centime fractionnaire — la regle n avait jamais ete eprouvee la ou les centimes naissent. Sept profils d epreuve (MES entrees, oracles calcules a la main depuis la regle ecrite) : six concordent, le septieme NON. DEFAUT TROUVE (BLANC-O4-PAIE-04) : 14,03 EUR/h x 330 min = 77,165 EUR exactement, la regle ecrite de format.js dit « demi VERS LE HAUT » donc 77,17 EUR, et la ligne paie 77,16 EUR — un centime au detriment du salarie. Cause : 77,165 n existe pas en binaire (77.16499999999999, x100 = 7716.499999999999, Math.round descend). Force brute sur l EXPRESSION REELLE de la maison (net/60*rate) : 10 887 ecarts sur 1 440 720 couples (0,756 %), tous d un centime, tous au detriment du salarie, AUCUN a 480 minutes — c est pourquoi les vingt oracles passaient tous. NON CORRIGE et ce n est pas un oubli : rund2 vit dans src/lib/format.js, hors perimetre, et le banc n°482 GELE ce bord (pose pour prouver qu un remaniement ne changeait rien, PAS pour trancher la regle du demi). J ai mesure ce que le correctif couterait pour que la decision soit chiffree : rayon total DEUX clauses (n°482 ① et ma ⑫ faite pour basculer), 0 rouge dans statistik 728, kraftstoff 746, dokumentation 168, ln 989. 43 clauses vertes, voisinage lohn 163 fichiers / 1803 clauses, n°482 4/4 intact, eslint muet, Gate Sweep 673/4206/0/3197/69 identique. Aucun rouge cree sans un mot de Wilfrid.",
   "lots_rendus": [
     {
       "lot": "X16-LANG (21.10)",
@@ -210,7 +210,18 @@
         "absences (Urlaub/Krankheit, regles de maintien) : V-ABSENCE, V-B-LEAVE et V-B-SICK existent mais leurs attendus sont des COMPTEURS DE JOURS et des disponibilites, aucun montant.",
         "plancher 8 h et Sonderfaelle : DEJA tenus par la branche Istzeiten (sim5-mindestlohn-8h-plancher.test.js, sim5-sonderfall-reglage-manuel.test.js). Les dupliquer ferait deux lois pour un plancher.",
         "Tankgeld/Unterkunft (clause 269) : la fixture pose baseline_advance_and_withholding_cents = 0 et ne seme aucun Tankgeld dans la paie ; FUEL-PROPOSAL et FUEL-BALANCE sont des soldes kraftstoff (O6). Le pont « une difference carburant confirmee devient une retenue de paie » existe chez moi (abzuegeJeMitarbeiter lit kraftstoff) — seul l oracle manque."
-      ]
+      ],
+      "seconde_passe": {
+        "pourquoi": "la coordination a demande d etendre a M06-M12 ; ils n existent nulle part, mais la demande portait quelque chose de juste : les cinq salaries de la fixture ont des taux RONDS et 480 minutes, donc taux_ct x 8 — un nombre entier de centimes, toujours. La regle « exact au centime » n avait jamais ete eprouvee la ou les centimes naissent.",
+        "sept_profils": "MES entrees, PAS les M06-M12 de la campagne ; chaque oracle calcule a la main depuis la regle ecrite. 6 concordent, 1 non.",
+        "defaut": "BLANC-O4-PAIE-04 — au demi-centime, la ligne paie le centime du dessous.",
+        "mes_propres_erreurs_corrigees_par_le_banc": [
+          "mon premier balayage annonçait 11 741 ecarts : il calculait taux x minutes / 60, alors que la maison calcule (minutes / 60) x taux, et l ordre change le resultat binaire. Le chiffre juste est 10 887 ; le premier ne doit pas etre repris.",
+          "j avais ecrit que 16,67 + 1,33 portait du bruit binaire : cette somme vaut EXACTEMENT 18 en IEEE754. Profil recale sur 10,00 + 1,13, qui en porte vraiment.",
+          "j avais ecrit que la matiere portait encore son bruit au centime : 89.03999999999999 x 100 vaut EXACTEMENT 8904 — la multiplication le reabsorbe. L inegalite juste porte sur l euro, pas sur le centime.",
+          "mon premier oracle de M11 etait faux, pas l app : je lui avais donne la fonction 150 SA (+2,00 global) tout en calculant a la main avec un bonus de 1,33 inexistant dans son bareme."
+        ]
+      }
     }
   ],
   "x05_missing_reason": {
@@ -339,6 +350,16 @@
       "pourquoi_pas_ferme": "la fusion des deux branches n est pas mon lot, et je ne touche pas a la branche d une autre ligne.",
       "resolution_juste_si_git_demande": "garder LEUR boucle sur les minutes vecues ET MA troncature du taux (prozentSatz(r.proz) a la garde :651 et avant l euro :669). Les deux changements sont orthogonaux : l un compte les minutes, l autre tronque le taux.",
       "ferme_quand": "la coordination fond les deux branches et le banc PAIE n°3 reste vert sur la tete fondue."
+    },
+    {
+      "id": "BLANC-O4-PAIE-04",
+      "quoi": "AU DEMI-CENTIME, LA LIGNE DE PAIE REND LE CENTIME DU DESSOUS. 14,03 EUR/h x 330 min = 77,165 EUR exactement en decimal ; la regle ecrite de src/lib/format.js dit mot pour mot « Deux decimales, a l arrondi du demi VERS LE HAUT », donc 77,17 EUR ; la ligne paie 77,16 EUR.",
+      "cause": "77,165 ne se stocke pas en binaire — le double le plus proche est 77.16499999999999, x100 = 7716.499999999999, et Math.round descend a 7716. La regle n est pas en cause ; c est le binaire, et la maison dit elle-meme appliquer l autre.",
+      "ampleur": "force brute sur l EXPRESSION REELLE de la maison (grund = eff.net/60*rate, lohn.js:777, arrondi par geldLinie) : 10 887 ecarts sur 1 440 720 couples taux x minutes (0,756 %), TOUS d un centime, TOUS au detriment du salarie, et AUCUN a 480 minutes — la journee de la fixture ne pouvait pas le voir.",
+      "pourquoi_pas_ferme": "rund2 vit dans src/lib/format.js, HORS de mon perimetre, et le banc n°482 GELE ce bord (clause ① : geldLinie doit rendre exactement ce que rendait l ecriture copiee, 1.005 et 2.675 compris ; clause ② : geldLinie(1.005) === rund2(1.005)). Ce gel a ete pose pour prouver qu un REMANIEMENT ne changeait rien, pas pour trancher la regle du demi. Trancher est une decision.",
+      "ce_que_couterait_le_correctif_MESURE": "candidat d une ligne, la technique de prozentSatz : rund2 = (x) => Math.round(Number(((+x||0)*100).toPrecision(15)))/100. Pose en mutation jetable puis retire : 1 rouge sur mes 43 (ma clause ⑫, faite pour basculer), 1 rouge sur les 4 de n°482 (sa clause ①), 1 rouge sur les 1803 du voisinage lohn (le meme), et ZERO rouge dans statistik (728), kraftstoff (746), dokumentation (168) et ln (989). RAYON TOTAL : deux clauses, et les deux epinglent volontairement l ancien comportement.",
+      "ma_clause_ne_fait_pas_du_defaut_une_loi": "la clause ⑫ du banc est VERTE et mesure l ECART (toBe(1) centime) au lieu d epingler 77,16 comme juste. Le jour ou la decision tombe, elle rougit et pointe sur le §5 du fix ; on la passe alors a zero. Aucun rouge cree sans un mot de Wilfrid (sa regle du 23.10 00 h 05).",
+      "ferme_quand": "Wilfrid tranche la regle du demi-centime."
     }
   ],
   "interdits_respectes": [
@@ -354,7 +375,7 @@
     "jamais la suite complete : bancs cibles, --maxWorkers=1, un lancement a la fois",
     "commit et push apres chaque geste utile : le rouge a ete pousse AVANT que le correctif existe"
   ],
-  "prochaine_action_exacte": "ORDRE PAIE n°2 (UZ) : NE PAS COMMENCER — « Aucune correction avant la preuve », l ecran lohn ne m appartient qu APRES la preuve a l ecran de la ligne de mesure Lohn, qui n est pas venue. Pour PAIE n°4, ce qui reste n est pas de moi : il manque des ORACLES (M06-M12, maintien de salaire, pont Tankgeld->retenue). Des qu ils arrivent, les clauses de taux et de brut les prennent sans reecriture ; celles du mois demandent une ligne par nouveau salarie.",
+  "prochaine_action_exacte": "Attendre une decision sur BLANC-O4-PAIE-04 (le demi-centime : elle est chiffree, rayon deux clauses) et des ORACLES pour ce que PAIE n°4 ne peut pas encore mesurer (M06-M12 reels, maintien de salaire, pont Tankgeld->retenue). ORDRE PAIE n°2 (UZ) : toujours NE PAS COMMENCER — « Aucune correction avant la preuve », la preuve a l ecran de la ligne de mesure Lohn n est pas venue. Je ne fabrique pas les oracles manquants : un oracle que j ecris confirme ce que le code fait deja.",
   "blancs_fermes_par_ce_lot": [
     {
       "id": "BLANC-O4-X05-01",

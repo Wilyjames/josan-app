@@ -375,3 +375,163 @@ describe("ORDRE PAIE n°4 ⑧ UN CENTIME EST UN ECART", () => {
     }
   });
 });
+
+// ============================================================
+//  M06-M12 : MES ENTREES, MES ORACLES CALCULES A LA MAIN.
+//
+//  CE QUE CES SEPT PROFILS NE SONT PAS : les M06-M12 de la campagne. Ceux-la
+//  n existent nulle part (ni fixture, ni oracle, ni semis) — ils sont confies
+//  a S1-planung (§0 bis, 14 h 45). Les sept ci-dessous sont des cas d EPREUVE
+//  que je choisis, et dont je calcule l oracle A LA MAIN depuis la regle
+//  ecrite de la maison : taux = Grundlohn + Funktionszusatz (individuel s il
+//  existe, sinon global) ; brut = minutes/60 x taux ; l euro d une ligne
+//  s arrete au centime, « a l arrondi du demi vers le haut » (format.js).
+//
+//  POURQUOI ILS EXISTENT : les cinq salaries de la fixture ont tous un taux
+//  ROND et une journee de 480 minutes — leur brut ne porte JAMAIS de centime
+//  fractionnaire. La regle « exact au centime » n avait donc jamais ete
+//  eprouvee la ou les centimes naissent. Ces sept profils vont la.
+// ============================================================
+const PROVISOIRES = [
+  // id    Grundlohn  fonction    zusatz individuel   minutes   oracle A LA MAIN
+  ["M06", 16.67, "100 SI", null, 480, 14136],
+  ["M07", 10.01, "900 XX", null, 90, 1502],   // fonction sans bonus ; 15,015 -> 15,02
+  ["M08", 17.33, "100 SI", null, 450, 13748],  // 137,475 -> 137,48
+  ["M09", 19.00, "100 SI", 0.5, 480, 15600],   // l individuel SOUS le global
+  ["M10", 12.03, "150 SA", null, 330, 7717],   // 77,165 -> 77,17   <-- voir ⑪
+  ["M11", 10.00, "100 SI", 1.13, 480, 8904],   // 10,00 + 1,13 : bruit d addition reel
+  ["M12", 0, "150 SA", null, 480, 0],          // sans Grundlohn, pas de paie
+];
+const MAS7 = PROVISOIRES.map(([id]) => ({ id, name: `P-PAIE4-prov-${id}`,
+  vertrag: "vollzeit_168", steuerklasse: "1" }));
+const loehne7 = {};
+for (const [id, std, fn, eigen] of PROVISOIRES) {
+  loehne7[id] = { std };
+  if (eigen != null) loehne7[id].zusaetze = { "100": eigen };
+  void fn;
+}
+const SD7 = Object.freeze({
+  mitarbeiter: MAS7, loehne: loehne7,
+  // le MEME bareme global que la fixture : 150 SA +2,00 ; 100 SI +1,00.
+  // Le code 900 n y figure pas : sa fonction ne porte aucun bonus.
+  funktionsZusaetze: { "150": 2, "100": 1 },
+  zuschlaege: { feiertage: [], regeln: [] }, vertragStunden: {},
+});
+const JOUR = "2026-11-10";
+const paie7 = ([id, , fn, , net]) => lohnVoll(SD7, {
+  id: `p4-prov-${id}`, name: MAS7.find((m) => m.id === id).name, funktion: fn,
+  date: JOUR, von: "08:00", bis: "16:30", net,
+  status: STATUS, wirk: statusWirkung(STATUS),
+}, JOUR, null);
+/** LE CENTIME PAYE sur une ligne : geldLinie du total. `lohnVoll` rend la
+ *  MATIERE non arrondie (loi n°65 — « l euro de zuschlaegeFuer ne s arrondit
+ *  pas »), et c est la ligne de paie qui s arrete au centime. Les oracles
+ *  calcules a la main sont des centimes : c est donc a CE chiffre qu ils se
+ *  comparent, celui que le Nachweis imprime et que le DATEV emporte. */
+const paye7 = (p) => ct(geldLinie(paie7(p).total));
+
+describe("ORDRE PAIE n°4 \u246a sept profils d epreuve, oracles faits a la main", () => {
+  it.each(PROVISOIRES.filter((p) => p[0] !== "M10").map((p) => [p[0], p]))(
+    "%s : le brut de l app est l oracle calcule a la main, au centime",
+    (id, p) => {
+      const soll = p[5];
+      expect(paye7(p), `${id} centime paye`).toBeCloseTo(soll, EXACT);
+    },
+  );
+  it("M07 : une fonction SANS bonus ne paie que le Grundlohn", () => {
+    const p = PROVISOIRES.find((x) => x[0] === "M07");
+    expect(rateFor(SD7, "M07", "900 XX"), "aucun bonus pour le code 900").toBe(10.01);
+    // 10,01 x 1,5 h = 15,015 EUR : le demi-centime tombe du BON cote ici
+    // (15,02), parce que le binaire place 15.015 juste AU-DESSUS du demi.
+    // C est le voisin immediat de M10, et il passe : le defaut de M10 n est
+    // donc pas « tout demi-centime », c est « le demi que le binaire rabaisse ».
+    expect(paye7(p)).toBeCloseTo(1502, EXACT);
+    expect(ct(paie7(p).total), "la matiere, elle, n est pas arrondie")
+      .toBeCloseTo(1501.5, EXACT);
+  });
+  it("M09 : un Zusatz individuel INFERIEUR au global gagne quand meme", () => {
+    // « Ne les impose pas a tous les Mitarbeiter » : l individuel fait loi,
+    // meme quand il est moins favorable. 19,00 + 0,50 et non 19,00 + 1,00.
+    expect(rateFor(SD7, "M09", "100 SI")).toBe(19.5);
+    expect(rateFor(SD7, "M09", "100 SI")).not.toBe(20);
+  });
+  it("M11 : 10,00 + 1,13 ne vaut pas 11,13 en binaire, et la ligne paie 89,04", () => {
+    // CHOISI PAR MESURE, non par supposition : j avais d abord pris
+    // 16,67 + 1,33 en croyant y trouver du bruit — cette somme vaut
+    // EXACTEMENT 18 en IEEE754, et le banc me l a dit. 10,00 + 1,13, lui,
+    // vaut 11.129999999999999, et 11.129999999999999 x 8 = 89.03999999999999.
+    // Le bruit d addition ne doit pas fuir jusqu au centime : il ne fuit pas.
+    const p = PROVISOIRES.find((x) => x[0] === "M11");
+    const r = rateFor(SD7, "M11", "100 SI");
+    expect(r, "la somme porte son bruit").not.toBe(11.13);
+    expect(r).toBeCloseTo(11.13, 12);
+    // la MATIERE porte encore le bruit : 89.03999999999999, qui n est pas
+    // 89,04. Mais x 100 elle rend EXACTEMENT 8904 — la multiplication
+    // reabsorbe le bruit. Mesure, pas supposition : j avais d abord ecrit
+    // l inverse, et le banc m a corrige.
+    expect(paie7(p).total, "l euro brut porte le bruit").not.toBe(89.04);
+    expect(ct(paie7(p).total), "mais x 100 le bruit disparait").toBe(8904);
+    expect(paye7(p), "et la ligne paie le bon centime").toBeCloseTo(8904, EXACT);
+  });
+  it("M12 : sans Grundlohn, le brut est zero — pas un NaN, pas une estimation", () => {
+    const L = paie7(PROVISOIRES.find((x) => x[0] === "M12"));
+    expect(L.rate).toBe(0);
+    expect(L.total).toBe(0);
+    expect(Number.isFinite(L.total)).toBe(true);
+  });
+});
+
+describe("ORDRE PAIE n°4 \u246b LE DEFAUT QUE CES PROFILS ONT TROUVE", () => {
+  // ------------------------------------------------------------
+  //  BLANC-O4-PAIE-04 — AU DEMI-CENTIME, L APP PAIE LE CENTIME DU DESSOUS.
+  //
+  //  MESURE (expression de la maison, `grund = eff.net/60*rate`, lohn.js:777,
+  //  arrondie par geldLinie) : sur les 1 440 720 couples taux x minutes pour
+  //  un taux de 10,00 a 30,00 EUR au centime et 1 a 720 minutes, 10 887
+  //  (0,756 %) rendent UN CENTIME DE MOINS que l arrondi decimal du demi vers
+  //  le haut — celui que format.js dit lui-meme appliquer. TOUS d un centime,
+  //  TOUS au detriment du salarie, et AUCUN a 480 minutes : la journee de la
+  //  fixture ne pouvait pas le voir, et c est pourquoi les vingt oracles
+  //  passaient tous.
+  //  CAUSE : 77,165 ne se stocke pas en binaire — il vaut 77.16499999999999,
+  //  donc `x*100` vaut 7716.499999999999 et `Math.round` descend a 7716.
+  //  JE NE LE CORRIGE PAS, ET CE N EST PAS UN OUBLI : l arithmetique vit dans
+  //  src/lib/format.js, HORS de mon perimetre, et le banc n°482 GELE ce bord
+  //  — sa clause ① exige que geldLinie rende exactement ce que rendait
+  //  l ecriture copiee (1.005 et 2.675 compris), sa clause ② que
+  //  geldLinie(1.005) === rund2(1.005). Ce gel a ete pose pour prouver qu un
+  //  remaniement ne changeait rien, PAS pour trancher la regle du demi. Le
+  //  trancher est une decision, elle appartient a Wilfrid.
+  //  CETTE CLAUSE EST VERTE ET DIT LA VERITE : elle mesure l ECART, au lieu
+  //  de faire du defaut une loi. Le jour ou la decision tombe, elle rougit et
+  //  pointe droit sur ce paragraphe — on la passe alors a 0.
+  // ------------------------------------------------------------
+  const M10 = PROVISOIRES.find((x) => x[0] === "M10");
+  it("M10 : 14,03 EUR/h x 330 min — l app paie 77,16 la ou la main dit 77,17", () => {
+    const app = paye7(M10);                    // le centime de la ligne
+    const main = M10[5];                       // 7717, calcule a la main
+    // la MATIERE est juste — 77,16499999999999, et la maison a raison de ne
+    // pas l arrondir (n°65). C est l arrondi de la LIGNE qui descend.
+    expect(ct(paie7(M10).total), "la matiere exacte").toBeCloseTo(7716.5, 6);
+    expect(app, "ce que la ligne paie aujourd hui").toBeCloseTo(7716, EXACT);
+    expect(main, "ce que la regle ecrite donne").toBe(7717);
+    expect(Math.round(main - app), "L ECART, en centimes").toBe(1);
+    // et il va toujours dans le MEME sens : vers le bas.
+    expect(app).toBeLessThan(main);
+  });
+  it("la cause est le binaire, pas la regle : 77,165 n existe pas en double", () => {
+    const exact = 330 / 60 * 14.03;
+    expect(exact).not.toBe(77.165);
+    expect(exact).toBeCloseTo(77.165, 12);
+    expect(exact * 100).toBeLessThan(7716.5);   // d un cheveu, et c est tout le defaut
+    expect(Math.round(exact * 100)).toBe(7716);
+  });
+  it("la journee de 480 minutes ne peut PAS voir ce defaut", () => {
+    // ce qui explique les vingt oracles verts : taux_ct x 480 / 60 = taux_ct x 8,
+    // toujours un nombre ENTIER de centimes — jamais de demi a arrondir.
+    for (let c = 1000; c <= 3000; c += 7) {
+      const eur = 480 / 60 * (c / 100);
+      expect(geldLinie(eur), `${c} ct/h`).toBeCloseTo(eur, 12);
+    }
+  });
+});

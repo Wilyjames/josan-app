@@ -108,11 +108,96 @@ Je ne touche pas a leur branche : ce n'est pas mon lot.
 
 ---
 
-## 5. La mesure
+## 5. SECONDE PASSE — UN DEFAUT TROUVE, ET IL COUTE UN CENTIME AU SALARIE
 
-`evidence/ORDRE-PAIE-4-CENTIME/mesure.txt` : le banc **30/30** ; les vingt recalculs a la
+La coordination a demande d'etendre le banc a M06–M12. Ceux-la n'existent nulle part
+(§3) ; mais la demande portait quelque chose de juste, et je l'ai suivi : **les cinq
+salaries de la fixture ont tous un taux rond et une journee de 480 minutes**, donc
+`taux_ct x 480 / 60 = taux_ct x 8`, un nombre **entier** de centimes, toujours. La regle
+« exact au centime » n'avait jamais ete eprouvee **la ou les centimes naissent**.
+
+J'ai donc pose sept profils d'epreuve — **mes** entrees, pas les M06–M12 de la campagne —
+chaque oracle calcule a la main depuis la regle ecrite. Six concordent. Le septieme non.
+
+### Le chiffre
+
+**M10 : 14,03 €/h x 330 min = 77,165 € exactement, en decimal.**
+
+| | |
+|---|---|
+| la regle ecrite de la maison (`format.js`, mot pour mot) | « Deux decimales, a l'arrondi du demi **vers le haut** » → **77,17 €** |
+| ce que la ligne paie | **77,16 €** |
+| **ecart** | **−1 centime, au detriment du salarie** |
+
+**Cause** : 77,165 ne se stocke pas en binaire. Le double le plus proche est
+`77.16499999999999` ; `x 100` donne `7716.499999999999` ; `Math.round` descend a 7716.
+**La regle n'est pas en cause — c'est le binaire, et la maison dit elle-meme appliquer
+l'autre.**
+
+### L'ampleur, en force brute sur l'expression REELLE de la maison
+
+Sur les **1 440 720** couples taux x minutes (taux de 10,00 a 30,00 € au centime,
+1 a 720 minutes), avec `grund = eff.net/60*rate` (`lohn.js:777`) arrondi par `geldLinie` :
+
+- **10 887 ecarts (0,756 %)** ;
+- **tous d'un centime** ;
+- **tous au detriment du salarie** — la ligne ne paie jamais le centime du dessus ;
+- **aucun a 480 minutes**, la journee de la fixture. C'est exactement pourquoi les vingt
+  oracles du §1 passaient tous : ils ne pouvaient pas voir ce defaut.
+
+*Note de methode, parce que je m'etais trompe* : mon premier balayage annonçait 11 741. Il
+calculait `taux x minutes / 60` ; la maison calcule `(minutes / 60) x taux`, et l'ordre des
+operations change le resultat binaire. **Le chiffre juste est 10 887** ; le premier ne doit
+pas etre repris. Trois autres de mes suppositions ont ete corrigees de la meme façon par le
+banc en cours d'ecriture (`16,67 + 1,33` vaut exactement 18 en IEEE754, contrairement a ce
+que j'avais ecrit ; `89.03999999999999 x 100` vaut exactement 8904) — elles sont dans le
+code du banc, en clair, avec la mention de l'erreur.
+
+### Pourquoi je ne le corrige pas, et ce que coute le correctif
+
+`geldLinie` delegue a `rund2`, qui vit dans **`src/lib/format.js` — hors de mon
+perimetre**. Et le banc **`n°482` GELE ce bord** : sa clause ① exige que `geldLinie` rende
+exactement ce que rendait l'ecriture copiee (`1.005` et `2.675` compris), sa clause ② que
+`geldLinie(1.005) === rund2(1.005)`. Ce gel a ete pose pour prouver qu'un **remaniement** ne
+changeait rien — **pas pour trancher la regle du demi**. Le trancher est une decision.
+
+Pour qu'elle soit chiffree et non devinee, j'ai **mesure** ce que le correctif couterait.
+Candidat, une ligne, la meme technique que `prozentSatz` de l'ORDRE PAIE n°3 — nettoyer le
+bruit binaire avant d'arrondir :
+
+```js
+export const rund2=(x)=>Math.round(Number(((+x||0)*100).toPrecision(15)))/100;
+```
+
+Pose en mutation **jetable**, puis retire. Ce qui rougit, exactement :
+
+| | |
+|---|---|
+| mon banc au centime | **1 rouge / 43** — ma clause ⑫, faite pour basculer |
+| banc `n°482` (le gel) | **1 rouge / 4** — sa clause ① |
+| voisinage `lohn` | **1 rouge / 1803** — le meme, aucun autre |
+| `statistik` | 0 rouge / 728 |
+| `kraftstoff` | 0 rouge / 746 |
+| `dokumentation` | 0 rouge / 168 |
+| `ln` (LNW) | 0 rouge / 989 |
+
+**Rayon total : DEUX clauses, et les deux epinglent volontairement l'ancien
+comportement.** Aucun autre calcul de la maison ne depend de ce bord. Ce n'est donc pas un
+changement risque — c'est un changement qui demande un mot.
+
+**Ma clause ⑫ est VERTE et dit la verite** : elle mesure l'**ecart** (`toBe(1)` centime) au
+lieu de faire du defaut une loi. Le jour ou la decision tombe, elle rougit et pointe droit
+sur ce paragraphe ; on la passe alors a zero. Je n'ai cree aucun rouge sans un mot de
+Wilfrid, comme sa regle du 23.10 00 h 05 le demande.
+
+---
+
+## 6. La mesure
+
+`evidence/ORDRE-PAIE-4-CENTIME/mesure.txt` : le banc **43/43** ; les vingt recalculs a la
 main en regard des vingt oracles ; les cinq mutations et leurs cinq rouges cibles ;
-voisinage `modules/lohn` **163 fichiers / 1790 clauses**, `modules/ln` (LNW) **62 / 989** ;
+voisinage `modules/lohn` **163 fichiers / 1803 clauses**, `modules/ln` (LNW) **62 / 989** ;
+le banc `n°482` **4/4, intact** ;
 eslint muet ; Gate Sweep **673 portes / 4206 verts / 0 rouge / 3197 ohne / 69 ohneTor**,
 identique aux releves precedents.
 
