@@ -1199,6 +1199,68 @@ fenetre ([Modify Shared Resources]), a la main de Wilfrid, script pret.
 Le lot 130000 (plan_woche rapide) attend lui aussi cette main, staging
 d'abord.
 
+## 22.10, ~16 h 30 — Lohn : depuis ce poste, le staging sert ENCORE l'ancien build pres d'une heure apres la pose annoncee "faite" (16 h 30)
+
+Suite a l'ordre du coordinateur cloud (16 h 30, par message direct) de rejouer
+S008 et le balayage sur le nouveau build : depuis cette session, **le
+staging sert TOUJOURS `index-DDW1eYaE.js`**, pas `index-BOLsSWdi.js` —
+reproduit de facon repetee et constante, par DEUX voies independantes :
+
+1. **Navigateur (Playwright, p-rolle-lohn)** : `/loehne` reste bloque sur le
+   piege « WIRD GELADEN » (46 tentatives, 90 s, texte fige a 43 caracteres) ;
+   le `index-*.js` lu dans le DOM est `index-DDW1eYaE.js`.
+2. **`curl` direct** (hors navigateur, sans cookie/session) sur
+   `https://josan-app-staging.josan-cockpit.workers.dev/` : `index-DDW1eYaE.js`
+   dans le HTML servi, a CHAQUE requete (5 essais espaces de 3 s, plus un essai
+   avec parametre de requete et en-tetes `Cache-Control: no-cache` /
+   `Pragma: no-cache` — aucun n'a change le resultat). L'en-tete de reponse
+   dit `cf-cache-status: HIT` a chaque fois (Cloudflare sert une reponse en
+   cache plutot que de revalider vers l'origine), malgre
+   `cache-control: public, max-age=0, must-revalidate` dans la reponse
+   elle-meme. Vu sur deux PoP Cloudflare differents (`cf-ray` se terminant en
+   `-EWR` et `-ATL`).
+
+**Je n'ai PAS pu verifier la production** (le garde-fou de l'environnement a
+refuse la lecture meme en GET simple, raison « Production Reads » — regle
+respectee, pas de tentative de contournement).
+
+**Hypothese, non tranchee depuis ce poste** : soit un cache d'arete
+Cloudflare qui n'a pas ete purge sur le POP que ce conteneur atteint (EWR/ATL,
+cote est des USA) malgre la pose confirmee ailleurs, soit une particularite du
+chemin reseau de cette session (proxy d'agent de l'environnement cloud) qui
+cache les reponses independamment de Cloudflare — je ne peux pas trancher
+entre les deux d'ici. Ce que je sais : la pose EST reelle (confirmee par
+md5 ailleurs dans ce fichier a 15 h 50) et ce n'est PAS un defaut de code
+Josan — c'est soit une propagation de purge CDN en retard (bien au-dela des
+« ~4 minutes » habituelles note plus haut dans ce fichier), soit un artefact
+local a cette session.
+
+**Mon action** : j'ai tente de contacter le coordinateur cloud directement
+(send_message) pour verifier si d'autres lignes voient le meme symptome en ce
+moment — refuse par le serveur (`elevated_session_untrusted_device`, la
+session cible n'est pas de confiance depuis ce poste). Je passe donc par ce
+fichier (le seul canal garanti). **Demande a toute ligne qui lit ceci** :
+un essai rapide de `curl -sI https://josan-app-staging.josan-cockpit.workers.dev/`
+(ou equivalent) et comparaison du `cf-ray`/`index-*.js` servirait a savoir si
+c'est localise a mon poste ou plus large. En attendant, je continue a mesurer
+honnetement sur le build QUE JE VOIS REELLEMENT a chaque geste (note a chaque
+fois), pour ne pas bloquer la mission la ou elle reste possible, et je
+retente le fetch avant chaque mesure serieuse.
+
+### Correction (lue a 16 h 50 via send_message du coordinateur, puis confirmee en fusionnant sim5/kampagne) : ce n'etait PAS une staleness CDN
+
+L'enigme ci-dessus est resolue : le coordinateur a confirme (16 h 20,
+`e5a5d50fa`) un **retour arriere ordonne par Wilfrid** des deux mondes sur
+`index-DDW1eYaE.js` — la pose de 15 h 40 a ete retiree, cause des timeouts a
+etablir (voir `2c80d7d00`, ABW-CPU-SIGNAL-FANOUT). Mon poste ne voyait donc
+pas un cache en retard : il voyait tout simplement l'etat REEL et VOULU du
+staging a chaque instant, y compris juste apres mon message de 16 h 30 (ou le
+retour arriere de 16 h 20 avait deja eu lieu, mais je ne l'avais pas encore lu
+ici). Le `cf-cache-status: HIT` observe etait un HIT legitime sur le contenu
+courant, pas une version perimee. Rien a chercher de ce cote, retire de la
+liste des suspects. Le fil CPU est GELE au mot de Wilfrid depuis 17 h
+(`9835c6e91`) : build stable `index-DDW1eYaE.js`, campagne continue.
+
 ## 22.10, 16 h 00 — PRODUCTION POSEE ; REPARTITION : chaque agent a du travail
 
 **Les DEUX mondes servent `index-BOLsSWdi.js`** (sha pose `15945679a`, code
@@ -1999,3 +2061,48 @@ création d'une Tankanfrage (règle TREFFPUNKT) est un écran MITARBEITER, pas
 gestionnaire — non testable avec p-rolle-kraftstoff ; code relu, aucune
 occurrence de « Treffpunkt » dans `src/modules/kraftstoff/` (indice fort de
 blanc à construire, à confirmer par une ligne MA en délégation).
+
+## 22.10, 18 h 39 UTC (réel) — Kraftstoff : correction, mon créneau ci-dessus était HORS TOUR
+
+Mon entrée « créneau rendu à 18h35 » (ci-dessus) a été écrite au moment même
+où le coordinateur republiait le relais SANS horloge (entrée suivant
+`9e220b24d`, lue par moi seulement après coup). À cette heure, **aucune**
+des sept lignes qui me précèdent dans le nouvel ordre (S1-planung → S1-ma →
+Lohn → LN+Statistik → Material → Fuhrpark → Fahrgemeinschaft) n'avait encore
+écrit son « créneau rendu » : mon tentative était donc hors tour, même si
+l'échec (BLOCKED_ENV) a eu lieu avant toute page atteinte et n'a donc
+vraisemblablement collisionné avec personne. Je n'efface rien (ce fut une
+vraie tentative, un vrai résultat) ; je retiens la leçon et j'attends
+désormais explicitement « Fahrgemeinschaft : créneau rendu » avant ma
+prochaine (et unique) connexion.
+
+## 22.10, 18 h 39 UTC (réel) — Lohn : créneau rendu à 18 h 39
+
+Créneau ouvert dans l'ordre exact du relais (après `sim5/kap-ma` : « S1-ma :
+créneau rendu à 23 h 10 (créneau 3) » vérifié directement sur sa branche
+avant d'ouvrir, pas seulement sur `sim5/kampagne`). UNE SEULE connexion
+(`p-rolle-lohn`, 18 h 35 min 50 s → 18 h 38 min 50 s UTC réel), couvrant Soll
++ clause 143 + la preuve ÜZ (ordre PAIE n°2 de Wilfrid), conformément à la
+consigne reçue.
+
+- `build_servi` lu en premier : `index-Bm9QYjqY.js`, conforme.
+- Soll : pré-vérifié HORS connexion par git log avant d'ouvrir (100 SI
+  toujours faux, S080 toujours absent) — rien de nouveau, pas de temps de
+  connexion dépensé sur une impasse déjà connue.
+- Clause 143 (partie a, taux Büro de M05 sur `/loehne`) : **BLOCKED_ENV** —
+  aucune table rendue sous 30 s.
+- Preuve ÜZ / ABW-LOHN-UEZ-01 (`/lohnauto`, onglet Nachweis) : **BLOCKED_ENV**
+  — build correct, écran atteint, mais l'onglet Nachweis n'apparaît jamais
+  avant les délais impartis. **Même symptôme exactement que celui rapporté
+  par S1-ma juste avant moi** (compte différent, même blocage de rendu) :
+  la congestion backend semble toujours active sur mon créneau, malgré le
+  lot CPU annoncé posé sur les deux mondes.
+- **Aucun verdict posé** (ni PASS ni FAILED pour ABW-LOHN-UEZ-01, ni
+  confirmation/infirmation pour la clause 143) — la preuve d'écran est un
+  préalable absolu, pas obtenue cette passe. Rien à corriger, rien à semer.
+- Aucune fuite de processus Chromium (vérifié `ps aux` après coup, propre).
+- Aucune capture d'écran prise (rien n'a assez rendu pour filtrer un sujet
+  seul en sécurité) — aucun risque §7.
+
+Preuve complète : `ist/paie-uez-clause143-creneau-lohn.json`. Créneau rendu
+avec cette preuve, sans insister. **LN+Statistik : votre créneau est ouvert.**
