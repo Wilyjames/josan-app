@@ -52,7 +52,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../storage.js";
 import { torWache } from "../torwache.js";
-import { logEreignis, akteurPerson, verlaufAkteur } from "../verlauf.js";
+import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf.js";
 import { clean } from "../format.js";
 import { berlinTag } from "../dates.js";
 import { DROLE_LABEL, darfSchreiben } from "../roles.js";
@@ -437,7 +437,7 @@ function handelnde(von, drole) {
 
 /** Trace : un journal muet ne fait jamais échouer l'acte, mais il se plaint. */
 async function spure(e) {
-  try { await logEreignis({ domaene: "audit", ...e }); }
+  try { await ohneWarten(logEreignis({ domaene: "audit", ...e })); }
   catch (err) { console.warn("[nichtkonformitaet] Verlauf", err); }
 }
 

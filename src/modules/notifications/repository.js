@@ -336,8 +336,8 @@ export const KV_NOTIF_V2_KEY = "state:notifv2";
 /** Trace best-effort : un journal muet ne fait jamais échouer l'action. */
 async function spure(e) {
   try {
-    const { logEreignis } = await import("../../lib/verlauf.js");
-    await logEreignis({ domaene: "notifications", ...e });
+    const { logEreignis, ohneWarten } = await import("../../lib/verlauf.js");
+    await ohneWarten(logEreignis({ domaene: "notifications", ...e }));
   } catch (err) { console.warn("[notifications] Verlauf", err); }
 }
 
