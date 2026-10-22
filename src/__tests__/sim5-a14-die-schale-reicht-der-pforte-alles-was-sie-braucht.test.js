@@ -11,10 +11,19 @@
 //   · ses gestes voisins (`onAkteAnlegen`, `onEntwurfSpeichern`) sont
 //     fabriqués DANS le module phasec, chacun sous SON droit — c'est le motif
 //     de la maison, et `onPunktGeprueft` est de la même famille ;
-//   · la porte, elle, doit vivre dans `_projekteRepositoryRoh` : le contrat du
-//     lot C l'a mesuré (piège ③ — le balayeur de portes ne résout que
-//     `_<repo>Roh.<méthode>`, et factoriser ailleurs a déjà fait passer SEPT
-//     contrôles de `grün` à `ohne` sur ABW-CHAT-203-01).
+//   · la porte, elle, doit vivre dans le repository du module projets, comme
+//     une MÉTHODE d'un objet `…Repository` exporté (piège ③ du contrat du lot
+//     C : factoriser une écriture hors d'une telle méthode a déjà fait passer
+//     SEPT contrôles de `grün` à `ohne` sur ABW-CHAT-203-01).
+//
+//     PRÉCISION MESURÉE LE 22.10 PAR LE LOT C, en posant la porte : la forme
+//     `_<repo>Roh` n'est PAS ce que le balayeur exige — `aktenRepository` est
+//     un objet exporté nu, sans `mitWache` ni suffixe `Roh`, et ses quatre
+//     méthodes figurent bel et bien dans `gate-sweep.json`
+//     (`aktenRepository.setzen`, `.konsolidieren`, `.lesen`, `.list`). Ce que
+//     le balayeur résout, c'est `<repoExporté>.<méthode>` ; ce qu'il perd,
+//     c'est une écriture SORTIE de la méthode. Mon contrat disait la forme,
+//     là où la règle est le lieu. Corrigé ici et dans le contrat.
 //
 //  Écrire la porte ou le geste dans `App.jsx` parce qu'on me l'a demandé
 //  aveuglerait donc l'instrument qui surveille les portes — et contredirait
@@ -91,12 +100,26 @@ describe("A14 · ce qui n'est PAS à la coque, mesuré", () => {
     // `onPunktGeprueft` est de la même famille : sa place est là, pas chez moi.
   });
 
-  it("⑥ et la porte n'existe encore nulle part — c'est ce qui reste dû", () => {
-    // Le jour où elle existe, cette clause tombe et doit être réécrite dans le
-    // lot qui la pose : elle ne garde pas une absence, elle la DATE.
+  //  ⑥ RÉÉCRITE LE 22.10.2026 PAR LE LOT C, qui a posé la porte.
+  //
+  //  La clause d'O1 disait « la porte n'existe encore nulle part », et elle
+  //  portait sa propre consigne : « le jour où elle existe, cette clause tombe
+  //  et doit être réécrite dans le lot qui la pose : elle ne garde pas une
+  //  absence, elle la DATE ». Ce jour est arrivé — la porte est
+  //  `aktenRepository.punktGeprueft` (banc
+  //  `src/modules/projekte/__tests__/sim5-a14-die-pforte-zeichnet-ab.test.js`).
+  //
+  //  Ce que la clause garde MAINTENANT est ce qu'elle gardait vraiment : non
+  //  pas une absence, mais le PARTAGE. La porte est au module, et la coque
+  //  n'en improvise pas une.
+  it("⑥ la porte existe — au module des projets, et jamais dans la coque", () => {
     const projekte = readFileSync("src/modules/projekte/repository.js", "utf8");
-    expect(projekte).not.toMatch(/punktGeprueft/);
+    expect(projekte, "la porte est là").toMatch(/punktGeprueft/);
+    expect(projekte, "et c'est une méthode d'un repository exporté, que le balayeur résout")
+      .toMatch(/\n\s*async punktGeprueft\([^\n]*\)\s*\{/);
     expect(APP, "et surtout : pas de porte improvisée dans la coque")
       .not.toMatch(/punktGeprueft/);
+    // Le geste, lui, est au module phasec, avec ses frères — clause ⑤.
+    expect(SCHIRME, "le geste est câblé là où vivent ses frères").toMatch(/punktGeprueft/);
   });
 });
