@@ -48,10 +48,16 @@ async function main() {
 
     await allerVue(page, "fzereignis");
     const dir = dossierPreuve("s056-fuhrpark-panne");
+    await page.screenshot({ path: join(dir, "00-avant-clic.png"), fullPage: true }).catch(() => {});
+    const texteAvant = await page.evaluate(() => document.body.innerText).catch(() => "");
+    noter("etat-avant-creer", true, texteAvant.slice(0, 1000));
 
     // ---- Creer l'Ereignis "panne" pour SIM5-VB ----
     nouveauGeste("S056-fuhrpark-panne-creer");
-    await page.locator("button", { hasText: "Ereignis" }).first().click();
+    const btnEreignis = page.locator('[data-anker="fzereignis"] button', { hasText: "Ereignis" }).first();
+    const btnCount = await btnEreignis.count();
+    noter("bouton-ereignis-trouve", btnCount > 0, `count=${btnCount}`);
+    await btnEreignis.click({ timeout: 15000 });
     const form = page.locator('[data-anker="fuhrpark-ereignis-anlegen"]').first();
     await form.waitFor({ state: "visible", timeout: 8000 });
     // Fahrzeug et Ereignistyp sont des JosanWahl (pas des <select> natifs) : choisirParLabel (= waehlen()).
