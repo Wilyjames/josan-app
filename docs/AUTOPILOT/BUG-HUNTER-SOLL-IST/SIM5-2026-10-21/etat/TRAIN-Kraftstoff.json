@@ -1,42 +1,40 @@
 {
   "train": "Kraftstoff",
-  "role": "mesure le chapitre 15 (vague 2, reprise du 22.10 matin), compte prete : kraftstoff",
+  "role": "mesure le chapitre 15 (vague 2, reprise du 22.10 apres-midi), compte prete : p-rolle-kraftstoff",
   "modele": "claude-sonnet-5",
   "branche": "sim5/kap-15-kraftstoff",
   "comptes_a_moi": ["p-rolle-kraftstoff"],
-  "maj_le": "2026-10-22T07:06:00+02:00",
-  "statut_global": "BLOQUE APRES REJEU COMPLET DE LA PASSE -- chapitre toujours non jouable faute d'objet de jeu (S073 pas encore joue par S1-ma a cette heure), rien a corriger cote Kraftstoff",
-  "fusions_du_debut_de_passe": [
-    "git fetch origin",
-    "git merge --no-edit origin/sim5/kampagne (deja fondue a 06:59, puis la tete de 07:03 avec les decisions de 07h30 fondue a nouveau)",
-    "git merge --no-edit origin/sim5/kap-06-planung (deja a jour, c65d9ded6)"
+  "maj_le": "2026-10-22T13:10:00+02:00",
+  "statut_global": "BLOQUE SUR LA CONNEXION elle-meme cette passe (12 echecs sur 14 tentatives, deux chemins de garde distincts) -- S073 (prerequis du chapitre 15) TOUJOURS PAS JOUE par S1-ma a cette heure non plus, verifie par lecture de la branche sim5/kap-ma. Rien a corriger cote Kraftstoff : ni un ecart d'application, ni un geste a jouer qui n'attende pas deja quelque chose.",
+  "pose_du_debut_de_passe": [
+    "git fetch origin && git checkout sim5/kap-15-kraftstoff",
+    "npm ci (452 paquets, OK)",
+    "git merge --no-edit origin/sim5/kampagne (conflit resolu sur BLANCS.jsonl/COORDINATION.md : fusion des deux cotes, rien efface)",
+    "git merge --no-edit origin/sim5/kap-06-planung (conflit resolu, meme methode)",
+    ".env cree (VITE_SUPABASE_URL_STAGING + VITE_SUPABASE_URL_PRODUKTION seulement, jamais commis)",
+    "pousse a d3bbd85e0"
   ],
-  "essai_de_fumee": "REUSSI (heritte de la passe d'hier, non rejoue a l'identique ce matin faute de necessite) : p-rolle-kraftstoff ouvert, maison posee, 4 ecriture(s) spontanee(s) au chargement (normal), 0 ecriture non attendue. evidence/fumee-p-rolle-kraftstoff/en-tete.png, evidence/fumee/RESULTATS-2026-10-21T20-59-41-235Z.json. La reconnexion de ce matin pour _kap15-preuve.mjs a elle-meme reussi sans incident (pas de refus, pas de bandeau .jg-err).",
-  "chapitres": {
-    "15": {
-      "statut": "DELEGUE_MA (5/25 : S073-M01..M05) + BLOCKED_ENV (20/25 : S074-S077, dependance sur S073) -- inchange dans le fond, REJOUE et reconfirme ce matin",
-      "fichier": "ist/kapitel-15.json"
-    }
+  "s073_verifie_sur_kap_ma": {
+    "quand": "lecture a 12h30 environ (git fetch frais de origin/sim5/kap-ma, commit 96f60288a)",
+    "constat": "docs/.../ist/demandes-ma.json (S1-MA) confirme S073-M01..M05 toujours BLOCKED_ENV : 'Keine anstehende Schicht gefunden' -- cause racine S028 (equipe/Schicht sur Kasten A/B/C) NOT_RUN. Meme cause que BLANC-S1-chap3-005 (verwaltung/repository.js#dokumentSpeichern bloque par une cle sSeriell tenue par une promesse Verlauf jamais tenue), deja corrigee par O2 (sim5/korrektur, commit 5b0bbe54a, VERT) mais PAS ENCORE DEPLOYEE sur le staging (build_servi reste index-DDW1eYaE.js). Rien a faire cote Kraftstoff pour debloquer cela : c'est hors de mon perimetre de fichiers (verwaltung/repository.js, O2/O4) et hors de ma main (deploiement staging, coordination seule)."
   },
-  "demandes_ma_ecrites": [
-    "S073-M01", "S073-M02", "S073-M03", "S073-M04", "S073-M05",
-    "S075-M01/M03/M05 (volet mitarbeiter, annonce par avance pour la reprise)"
-  ],
-  "preuve_blocage": {
-    "methode": "BROWSER_STAGING reel, p-rolle-kraftstoff, /fuel (ancre kraftstoff.leitstand), node RUN/scripts/sim5/_kap15-preuve.mjs, rejoue ce matin",
-    "constat": "ANFRAGEN — FREIGABE (0 offen) au 22.10 07:05:26 (contre 9 offen hier 23h : la file a ete videe entre-temps par un geste hors de ce train) ; recherche textuelle des 5 identites du jeu (Muster, Alice, Benoit, Cem, Daria, Elena, Beispiel) dans tout le texte de l'ecran : 0 occurrence, la encore. Croise avec origin/sim5/kap-ma (ist/demandes-ma.json) : dernier commit a 06:27:30, AVANT la creation des chantiers A/B/C (06:55:43) -- S1-ma n'avait a cette heure que classe S073-M01/M03/M05 'PRET_A_JOUER', rien de joue.",
-    "build_servi": "index-DDW1eYaE.js (clause 555, f7c4044bd) -- identique a hier soir, pas de bascule enjambee sur ce lot",
-    "fichiers": [
-      "evidence/S074-S077-bloque/rapport.json",
-      "evidence/S074-S077-bloque/ks-ansicht-onglets.png"
-    ]
+  "connexion_cette_passe": {
+    "constat": "p-rolle-kraftstoff : 2 succes sur 14 tentatives de connexion a froid (14h-ish), par DEUX chemins de garde reseau distincts (netz.mjs/gardeSetzen via comptes.mjs#ouvrirCompte, ET garde-reseau.mjs/gardeJeuPoser via porte.mjs#connecter direct, comme diag-porte.mjs). Deux signatures, toutes deux DEJA NOMMEES par BLANC-S1bis-002 le 21.10 (einsatzleiter) : zustand kein_netz (« Keine Verbindung zum Server ») et zustand unentschieden/anmeldeformular avec repli i18n st===0/NetworkError (« Dein Konto ist in Ordnung -- nur die Verbindung fehlt »). DANS LES DEUX CAS verifie par instrumentation : POST /auth/v1/token reussit (200), AUCUNE requete n'est abandonnee par la garde (verifie requete par requete). curl brut (hors navigateur) vers le meme hote Supabase repond en 0,13-0,55s sur 5 appels consecutifs, aucun echec -- CE N'EST PAS une coupure reseau reelle. Contre-verification independante ecrite dans BLANCS.jsonl (BLANC-S1bis-002-CONTREVERIF-KRAFTSTOFF), avec les scripts de diagnostic qui l'etablissent.",
+    "scripts_diagnostic_ecrits": [
+      "scripts/sim5/_diag-garde-netz.mjs",
+      "scripts/sim5/_diag-garde-netz2.mjs",
+      "scripts/sim5/_kraftstoff-login-et-sauver.mjs"
+    ],
+    "prochaine_action": "reessayer la connexion (kap15-balayage-ecrans.mjs ou _kraftstoff-login-et-sauver.mjs) a un autre moment de la passe -- c'est intermittent (2/14 reussi), pas bloque en dur. Si une autre ligne isole la requete precise qui declenche kein_netz cote client, la cause se fermera pour toutes les lignes a la fois."
   },
-  "verification_fin_de_passe": {
-    "quand": "2026-10-22T07:08:00+02:00 environ",
-    "geste": "git fetch origin, relecture de origin/sim5/kap-ma et origin/sim5/kap-06-planung",
-    "constat": "Aucun nouveau commit sur les deux branches depuis la mesure d'ecran ci-dessus (kap-ma toujours a 2c33b2381/06:27, kap-06-planung toujours a c65d9ded6/06:55) : rien a rejouer avant de clore cette passe.",
-    "ram_note": "RAM libre tombee a 359 948 Ko (< 700 Mo) apres le lot navigateur de ce matin : pas de second contexte navigateur ouvert pour cette seule verification, le fetch git suffit a confirmer qu'aucune dependance n'a bouge."
+  "balayage_ecrans": {
+    "script_ecrit": "scripts/sim5/kap15-balayage-ecrans.mjs — balaye les six onglets du Leitstand Kraftstoff (Anfragen, Belege & Konten, Zuordnung, Ruckzahlungen, Verbrauch, Bericht), note forme (bandeau/squelette/erreur console) et capture restreinte (jamais une table de personnes).",
+    "statut": "NON JOUE cette passe, bloque par connexion (voir ci-dessus). Pret a executer des que la connexion tient."
   },
-  "prochaine_action_exacte": "1) S1-ma joue S073-M01..M05 sous p-sim5-m01..m05 (voir DEMANDES-MA.jsonl pour le detail : km/consommation/prix des missions A/B/C portees par M01/M03/M05 ; M02/M04 sans montant chiffrable distinct) -- dependance desormais prete cote chantiers (A/B/C existent, meme si leur semaine est en cours de report KW48->KW45 par S1-planung ; ce report ne concerne pas directement S073). 2) Des que la demande reapparait au Leitstand Kraftstoff (recherche 'Muster' ou 'Beispiel'), rejouer ce train : node RUN/scripts/sim5/_kap15-preuve.mjs pour confirmer, puis jouer S074 (Annehmen/Ablehnen sur chaque proposition A/B/C, comparee a fuel_baseline), S075 (verser la consigne -- ATTENTION : porte aussi un geste mitarbeiter de depot du justificatif, delegue a S1 separement), S076 (reprendre le Tankbeleg, relire Belege & Konten), S077 (affecter le cout au chantier via Zuordnung). 3) Remplacer entierement ist/kapitel-15.json (actuellement 100% DELEGUE_MA/BLOCKED_ENV, 0 preuve d'ecran sur S074-S077) par le resultat reel, assertion par assertion (P01..P05, N01..N02 selon l'etape), capture a l'appui, jamais de valeur recopiee depuis l'attendu. 4) Commit + push apres le chapitre, sur sim5/kap-15-kraftstoff.",
-  "note": "DEMANDES-MA.jsonl porte toujours les 6 entrees de ce train (S073-M01..M05 + l'annonce S075 mitarbeiter), relues ce matin, inchangees. La connexion elle-meme n'est PAS bloquee sur ce poste. Le blocage de ce chapitre reste un blocage d'ORDRE DE JEU (dependance inter-chapitre sur S073, jouee par une autre ligne), pas un blocage d'environnement technique : rien a corriger cote Kraftstoff, aucun ecart pose."
+  "semis_s074_s077": {
+    "script_ecrit": "scripts/sim5/kap15-semis-s074-s077.mjs — pret pour Baustellen A/B/C (les seules que WELT-SIM5.json porte a ce jour ; D/G places tenues, 'ABSENT_DU_MONDE' si invoquees, rien invente faute de fixture). S074 (Annehmen/Ablehnen) est volontairement laisse 'A_COMPLETER_SUR_ECRAN_REEL' : l'ancre exacte du bouton de decision n'a pas encore ete vue sur un Leitstand qui porte une vraie Anfrage (S073 jamais joue a ce jour), et CONSIGNES-SIM5.md interdit de deviner un selecteur plausible. Verifie par node --check (syntaxe) seulement, PAS execute contre le staging (prerequis S073/connexion manquants).",
+    "ce_qui_reste_a_faire_une_fois_S073_visible": "ouvrir le Leitstand reel avec une Anfrage du jeu, relever l'ancre/le selecteur exact du bouton Freigeben/Ablehnen et des champs notiz/grund, completer jouerS074(), puis ecrire S075/S076/S077 sur le meme modele (actuellement seul S074 a un corps ecrit)."
+  },
+  "prochaine_action_exacte": "1) Reessayer la connexion p-rolle-kraftstoff (intermittente, pas bloquee). 2) Si connectee : jouer kap15-balayage-ecrans.mjs (balayage des six onglets), puis verifier a nouveau DEMANDES-MA.jsonl/kap-ma pour S073. 3) Si S073 toujours pas joue : rien de plus a faire cote mesure -- repasser en veille gratuite (pas de session ouverte sans ecart en main, CONSIGNES §0). 4) Si S073 tombe : completer et jouer kap15-semis-s074-s077.mjs, remplacer entierement ist/kapitel-15.json.",
+  "note": "DEMANDES-MA.jsonl porte toujours les 6 entrees de ce train (S073-M01..M05 + l'annonce S075 mitarbeiter), inchangees. Le blocage du chapitre 15 reste un blocage d'ORDRE DE JEU (S028 NOT_RUN, meme cause que BLANC-S1-chap3-005, deja en file de correction O2/O4 — fix ecrit, pas encore deploye) ; s'y ajoute cette passe un blocage de CONNEXION intermittent et deja documente, contre-verifie independamment. Aucun des deux n'est un ecart a corriger cote Kraftstoff."
 }
