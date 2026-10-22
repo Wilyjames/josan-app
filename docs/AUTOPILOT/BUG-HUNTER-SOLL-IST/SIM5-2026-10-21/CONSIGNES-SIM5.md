@@ -269,6 +269,24 @@ origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
 
 ## 0 bis. Les décisions de Wilfrid, déjà tranchées
 
+**22.10, 10 h 20 — Wilfrid, une troisième fois : « corrige tout, tranche tout
+selon ton vorschlag ».** La délégation est donc complète et durable pour cette
+campagne : toute question de Soll, d'écran, de donnée de jeu ou de règle que
+le texte ne tranche pas est tranchée par la coordination selon sa
+recommandation, écrite ici, et appliquée sans attendre. **Trois réserves
+restent au mot de Wilfrid, parce qu'il les a posées lui-même** : un droit qu'on
+retire ou qu'on donne à un profil, une écriture en production, un déploiement
+de production. Tout le reste avance. Et « corrige tout » veut dire : chaque
+écart prouvé à l'écran reçoit un correctif, un verdict « pas un écart »
+motivé, ou un SOLL tranché — aucun ne reste sans verdict à la fin.
+
+**Et l'intégration commence maintenant, en parallèle des lignes** : une
+branche `sim5/integration` fond au fil de l'eau les branches de correction
+rendues, résout les conflits (`i18n.js` par union des blocs ajoutés, journaux
+par union ligne à ligne), rejoue les bancs nommés par chaque correctif. La
+suite complète se joue dans un créneau annoncé, quand les navigateurs se
+taisent.
+
 **22.10, 07 h 30 — trois décisions de la coordination (délégation de
 Wilfrid), sur trois faits que les lignes ont rendus ce matin.**
 
