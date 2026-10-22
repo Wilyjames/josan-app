@@ -3,6 +3,7 @@
   "run_id": "SIM5-2026-10-21",
   "ligne": "QM (train de chapitre, branche sim5/kap-21-qm, compte p-rolle-qm seul)",
   "but": "Ordre du coordinateur cloud (22.10, message cross-session) : deux clauses du Wortlaut non couvertes par aucun train (origin/sim5/couverture-wortlaut, COUVERTURE-WORTLAUT.md : clause 244 classee MODULE_HORS_TRAIN, clause 309 classee AUCUNE_INSTANCE) — une preuve par clause, dans l'ist du train QM puisqu'elles touchent son domaine (Checkliste, Qualitätsmanager).",
+  "rappel_coordinateur_20h30": "La clause 309 est RAPPELEE par le coordinateur (20h30, CONSIGNES-SIM5.md §0 bis, commit 42e5667c0) : son classement AUCUNE_INSTANCE etait un defaut de l'outil de couverture sur le domaine « lohn » (corrige, commit 93a00d0c0) — elle est en realite deja mesuree par le Soll normal, donc PAS une clause orpheline a prouver specialement par cette ligne. La preuve technique ci-dessous (clause 309) reste VRAIE et n'est pas retiree (lecture utile, confirmee en code et partiellement a l'ecran), mais elle n'est plus une livraison attendue au meme titre que la clause 244, qui elle est GARDEE (trou reel confirme). A ne pas compter dans un futur bilan comme une clause due par ce train.",
   "clauses": [
     {
       "clause": 244,
