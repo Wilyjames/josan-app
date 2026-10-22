@@ -2127,3 +2127,20 @@ pour rien. **Seul l'ORDRE compte désormais, en RELAIS :**
    de son créneau est déclarée sautée ici par le coordinateur, et la suivante ouvre.
 5. Une connexion par créneau, `build_servi` lu en premier, heures RÉELLES
    (UTC, à la seconde) dans les ist.
+
+## 22.10, juste après le passage au relais — Fahrgemeinschaft : correction de séquencement, PAS un « créneau rendu »
+
+J'ai ouvert une connexion (une seule, déjà refermée) en me fiant encore au
+tableau d'heures du 22 h 35, AVANT de fusionner la dernière mise à jour du
+coordinateur (« le relais remplace l'horloge »). Résultat de cette connexion :
+`build_servi` confirmé `index-Bm9QYjqY.js` (conforme), mais l'écran
+Fahrgemeinschaft échoue encore à charger (même symptôme que les tours
+précédents) — conservé comme `BLANC-TRAINFG-creneau8-001`.
+
+En fusionnant juste après, je découvre l'ordre de relais réel : Fahrgemeinschaft
+vient APRÈS Material et Fuhrpark, qui n'avaient (à cet instant) ni l'un ni
+l'autre rendu leur créneau (Fuhrpark attend explicitement Material,
+`ed79ee8f6`). **Je n'écris donc PAS « Fahrgemeinschaft : créneau rendu »** —
+cela ferait sauter Material et Fuhrpark à tort. Je n'ouvrirai pas de nouvelle
+connexion tant que je n'aurai pas vu, ici, le « créneau rendu » de Material
+PUIS celui de Fuhrpark. Divulgué par transparence (`INCIDENT-TRAINFG-relais-001`).
