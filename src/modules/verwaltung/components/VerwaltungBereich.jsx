@@ -670,7 +670,7 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
 //
 //  Le texte dit désormais le régime EN VIGUEUR, et dit qu'il se règle.
 // ============================================================
-function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", darfRueckweg = false }) {
+export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", darfRueckweg = false }) {
   const regel = dokumentRegel(einstellungen);
   const [form, setForm] = useState(null); // null | {id?,name,kategorie,pflicht}
   const korb = vw.dokumentTypenPapierkorb || [];
