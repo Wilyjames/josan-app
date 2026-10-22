@@ -24,6 +24,7 @@
 import { chromium } from "@playwright/test";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { ouvrirCompte, fermerCompte, resoudreCheminChromium } from "./comptes.mjs";
 import { dossierPreuve, journalEcrituresPoser, wiederholtPruefen, waehlen } from "./aides.mjs";
 import { navigieren, refusGelesen } from "../../../../../../scripts/v10/lauf4/ecran/seite.mjs";
@@ -43,7 +44,7 @@ async function toastDe(page) {
   return page.locator('[data-testid="toast"]').first().innerText().catch(() => null);
 }
 
-async function s013(page, r, dir) {
+export async function s013(page, r, dir) {
   const pieces = {};
   for (const ma of [{ id: "M01", nom: "Alice Muster", type: "Prüfungsschein 150 SA Sakra" },
     { id: "M02", nom: "Benoit Muster", type: "Prüfungsschein 100 SI Sicherungsposten" }]) {
@@ -194,7 +195,7 @@ async function s016(page, r, dir) {
   r.S016 = o;
 }
 
-async function s017(page, r, dir) {
+export async function s017(page, r, dir) {
   const o = {};
   try {
     await navigieren(page, "/schulungen");
@@ -235,7 +236,7 @@ async function s017(page, r, dir) {
   r.S017 = o;
 }
 
-async function s019(page, r, dir) {
+export async function s019(page, r, dir) {
   const o = {};
   try {
     await navigieren(page, "/medizinisch");
@@ -430,4 +431,12 @@ async function main() {
   writeFileSync(pfad, JSON.stringify(resultat, null, 2) + "\n");
   console.log("ECRIT:", pfad);
 }
-main().catch((e) => { console.error("chap3 S013-S022 : ECHEC FATAL", e); process.exit(2); });
+// GARDE D'IMPORT (ajoutée le 22.10 par S1-bureau, passe « priorité S028 ») :
+// chap3-reprise-droits.mjs importe s013/s017/s019/s020 de ce module pour les
+// rejouer un par un sans réinventer leurs sélecteurs. Sans cette garde,
+// CET IMPORT LANCERAIT TOUT CE main() EN SECOND, un navigateur de plus sur
+// le même compte p-rolle-verwaltung — exactement la collision de jeton que
+// la règle des comptes interdit. Même recette que comptes.mjs/aides.mjs.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((e) => { console.error("chap3 S013-S022 : ECHEC FATAL", e); process.exit(2); });
+}

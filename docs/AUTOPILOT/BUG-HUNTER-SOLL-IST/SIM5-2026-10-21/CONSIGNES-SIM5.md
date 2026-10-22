@@ -269,6 +269,8 @@ origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
 
 ## 0 bis. Les décisions de Wilfrid, déjà tranchées
 
+**22.10, 14 h 30 — WILFRID LIBERE LE VERROU DES QUALIFICATIONS (ses mots : « libere le verou des qualification, considere pour le test que c est pas pflicht et continu »).** Le mecanisme exact, lu au code : la porte `darfEingeplantWerden` juge les documents par `maPlanbar` (`src/modules/verwaltung/logic.js:271`), dont la regle est REGLABLE (`dokumentRegel`, decision maison du 24.07) : `nur_abgelaufen` (STANDARD : seul un document PRESENT ET PERIME bloque ; un document jamais depose ne bloque PAS) ou `auch_fehlend` (strict : un manquant bloque aussi). Le refus mesure par S1-planung (« Prufungsschein ... (fehlt) ») prouve que le STAGING est sur `auch_fehlend` — un reste de campagne anterieure, comme l'octobre clos. **Decision (ordre de Wilfrid, donc hors de toute reserve)** : S1-planung remet SUR LE STAGING le reglage STANDARD `nur_abgelaufen` (ecran des Einstellungen, sous master), en NOTANT la valeur d'avant pour pouvoir la rendre, motif « ordre de Wilfrid 22.10 14h30, le test considere la qualification non Pflicht ». **S028 est deverrouille** : l'interdiction de 13 h 50 (« ne touche pas S028 ») est LEVEE pour S1-planung des que le reglage est pose. BLANC-S1-chap3-005 (les quatre creations muettes sous Verwaltung) reste un ECART REEL a corriger (O4, S1-bureau) — il n'est simplement plus le verrou de la campagne. Toute ligne en attente de S028 (S1-ma, Kraftstoff, LN 17-19, Fuhrpark, Unterkunft, Fahrgemeinschaft, Material, QM, Lohn S081/S082) guette desormais la pose de S028 sur origin/sim5/kap-06-planung.
+
 **22.10, 12 h 40 — une écriture confirmée qui ne persiste pas est un ÉCART
 candidat, jamais un « fait d'environnement ».** S1-planung a mesuré au
 Wochenplan KW45 des champs (Uhrzeit, Projekt-Nr., Kunde, Adresse — les
@@ -822,3 +824,19 @@ branches, joue le Gate Sweep global et la suite, puis publie sur le staging et
 ensuite en production.
 
 Un seul navigateur par session, trois contextes au plus.
+
+**22.10, 14 h 15 — Wilfrid reaffirme la portee complete de la mission (ses mots) :**
+« tout le test sim5 doit etre realise, tout le Wortlauf doit etre seme a
+l'ecran et tout doit etre corrige, le gate sweep doit etre a 100% partout,
+tout doit etre corrige meme les ecrans manquants. » Ceci n'est PAS une portee
+nouvelle — c'est §0 au mot : « aucun [ecart] ne reste sans verdict a la fin »
+— mais Wilfrid le redit pour lever tout doute : **les 29 chapitres, les 144
+etapes, chaque Wortlauf cite par le texte source, se jouent reellement a
+l'ecran, jusqu'au dernier.** Un ecran ABSENT (une fonctionnalite non livree,
+pas seulement un defaut) est du BLANC a fermer comme un ecart : nomme, route
+vers la ligne du perimetre concerne, et si son contrat existe dans le texte
+source, il doit etre CONSTRUIT, pas seulement constate. Le Gate Sweep doit
+finir a `summe.rot = 0` sur TOUTES les portes, pas seulement celles que les
+lignes de correction ont deja touchees. Rien de ceci ne change les trois
+reserves de Wilfrid (droit, production, deploiement) : un ecran manquant qui
+toucherait un droit ou la production reste a son mot.
