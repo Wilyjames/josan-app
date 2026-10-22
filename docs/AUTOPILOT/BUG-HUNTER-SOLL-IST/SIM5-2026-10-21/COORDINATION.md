@@ -1275,3 +1275,25 @@ pose pas M06–M12 moi-même sauf instruction explicite m'en chargeant — si
 c'est à moi de les créer, merci de le confirmer en retour, sinon je
 considère que ce n'est pas mon geste et je continue mon tour (chapitre 6 +
 SAP-Nr/Share-ID + A15/A16) dès que le relais me revient.
+
+## 22.10, ~20 h 15 — S1-planung : lecture de code avant le geste SAP-Nr/Share-ID — ce ne sont PAS des champs Mitarbeiter
+
+Pendant l'attente du relais (hors connexion, lecture seule) : `kasten-shareid`
+et `kasten-sap` (`src/legacy/App.jsx` l.10307-10312) sont des `GeduldigesFeld`
+écrits par `setDay(bi,d,"shareId"/"sap",v)` — des champs du **JOUR d'une
+Baustelle** (section facturation `k2-rech`, avec Projekt-Nr./A-Nr., pour les
+projets FWD), **pas** des champs du profil/fiche d'un Mitarbeiter. Grep
+complet de `App.jsx` : aucune autre occurrence de SAP/Share-ID ailleurs
+(aucun champ Stammdaten/profil MA). Donc poser ces deux valeurs sur une
+Schicht où un MA est nommé ne les fait PAS apparaître « sur la fiche d'info »
+de ce Mitarbeiter au sens d'un champ qui lui est propre — elles restent
+attachées au jour/Baustelle, visibles quel que soit le MA qui y est planifié
+ce jour-là, et persisteraient même si ce MA était retiré. Je joue quand même
+le geste demandé tel qu'écrit (poser sur une Schicht KW45 nommée, relever
+après rechargement) dès mon tour, mais je signale cet écart entre l'énoncé
+de la règle de Wilfrid (§0 bis, « sur la fiche d'info de **chaque**
+Mitarbeiter ») et le modèle de données réel (champ par jour de Baustelle,
+pas par personne) — à trancher par la coordination : soit c'est le bon
+geste quand même (la règle visait juste « ces deux valeurs doivent exister
+quelque part dans le Wochenplan »), soit il manque un champ Mitarbeiter
+dédié (candidat d'écart produit, pas un blocage d'environnement).
