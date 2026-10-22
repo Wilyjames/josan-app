@@ -5,8 +5,12 @@
 //  clause, statut dans ton ist").
 //
 //  ECRIT, PAS ENCORE EXECUTE (staging bloque sur le bootstrap profiles/
-//  app_state, cf. COORDINATION.md 16h43/16h50/16h57 — j'attends un
-//  chargement propre confirme avant de lancer quoi que ce soit).
+//  app_state depuis 15h50, cf. COORDINATION.md ; 22.10 19h45 le coordinateur
+//  cloud confirme STAGING EN 503, pose du client corrige en cours ce soir,
+//  AUCUNE connexion avant le signal « STAGING PRÊT » dans COORDINATION.md —
+//  le limiteur compte chaque essai). Etendu 19h45 pour regrouper TOUTE la
+//  reprise chefin en une seule connexion (Verlauf qui/quand, LO d'octobre
+//  lecture seule, UnbestaetigtBoard une fois le train 2 confirme servi).
 //
 //  Repartition par clause (role.js, confirme par lecture de code avant
 //  d'ecrire ce script) :
@@ -261,6 +265,71 @@ async function clause119(context, r) {
 }
 
 // ---------------------------------------------------------------
+//  REPRISE (ordonnee par le coordinateur cloud, 19h45) — a jouer sous
+//  chefin APRES toutes les clauses Wortlaut, dans la MEME connexion :
+//  Verlauf qui/quand, LO d'octobre (LECTURE SEULE — BLANC-S1-chap3-006
+//  attend toujours la decision de Wilfrid sur la reouverture, aucune
+//  tentative d'ecriture tant qu'elle n'est pas donnee), puis
+//  UnbestaetigtBoard (SEULEMENT si le train 2 est deja servi).
+// ---------------------------------------------------------------
+async function verlaufQuiQuand(context, r) {
+  const o = {};
+  const page = await context.newPage();
+  await navigieren(page, "/verlauf");
+  const sec = page.locator('[data-anker="verlauf"]');
+  await sec.first().waitFor({ state: "attached", timeout: 60000 });
+  const { waehlen } = await import("./aides.mjs");
+  const choixPeriode = await waehlen(page, "verlauf.filter-zeitraum", "alles", { timeoutMs: 8000 });
+  o.choix_periode_alles = choixPeriode;
+  await page.locator('[data-anker="verlauf.suche"]').fill("geschlossen");
+  await page.waitForTimeout(1200);
+  const archiveBtn = page.getByRole("button", { name: /Archiv einblenden/ });
+  if (await archiveBtn.count()) { await archiveBtn.click(); await page.waitForTimeout(800); }
+  const lignes = page.locator('[data-anker="verlauf-zeile"]');
+  o.nb_lignes_geschlossen = await lignes.count();
+  o.lignes = [];
+  for (let i = 0; i < o.nb_lignes_geschlossen; i++) o.lignes.push(await lignes.nth(i).innerText().catch(() => null));
+  o.verdict = o.nb_lignes_geschlossen > 0
+    ? "Au moins une entree 'geschlossen' trouvee — lire qui/quand dans le texte ci-dessus."
+    : "AUCUNE entree 'geschlossen' trouvee, toutes periodes confondues, recherche texte anterieure a la limite d'affichage — la cloture d'octobre 2026 ne laisse aucune trace dans le Verlauf de l'app : elle precede l'app ou a ete faite par semis direct, pas par un geste trace.";
+  await page.close();
+  r.reprise_verlauf_qui_quand = o;
+}
+
+async function loOctobreLectureSeule(context, r) {
+  const o = {};
+  const page = await context.newPage();
+  await navigieren(page, "/lohnmonat");
+  await page.waitForTimeout(1500);
+  const ligneCible = page.locator('tr,li', { hasText: "VT2609-B01" }).filter({ hasText: "Frankfurt" }).first();
+  o.ligne_trouvee = await ligneCible.count().then((n) => n > 0);
+  if (o.ligne_trouvee) o.texte_ligne = await ligneCible.innerText().catch(() => null);
+  o.verdict = "LECTURE SEULE — BLANC-S1-chap3-006 toujours ouvert (aucune decision de Wilfrid trouvee en fusionnant jusqu'a f41f15b80). Aucune tentative d'ecriture/retour tant que la reouverture n'est pas autorisee.";
+  await page.close();
+  r.reprise_lo_octobre_lecture_seule = o;
+}
+
+/** N'EXECUTER QUE SI le train 2 (UnbestaetigtBoard : 'nicht mehr offen' sur
+ *  un second validieren) est deja servi — sinon ce test sortirait FAILED a
+ *  tort sur un correctif pas encore pose. Verifier build_servi avant
+ *  d'appeler cette fonction (voir note dans main()). */
+async function unbestaetigtBoardTest(context, r) {
+  const o = {};
+  const page = await context.newPage();
+  const nav = await navigieren(page, "/unbestaetigt").catch(() => ({ ok: false }));
+  o.nav = nav;
+  if (nav && nav.ok !== false) {
+    await page.waitForTimeout(1000);
+    o.ecran_texte = await page.locator('body').innerText().then((t) => t.slice(0, 1500)).catch(() => null);
+    o.verdict = "A COMPLETER A L'ECRAN (route/ankers non confirmes par lecture de code cette passe — a localiser au moment du test) : erfassen -> validieren, puis un SECOND validieren sur le MEME retour doit maintenant dire 'nicht mehr offen' au lieu de se taire.";
+  } else {
+    o.verdict = "Route /unbestaetigt non confirmee ou inaccessible — localiser l'ecran UnbestaetigtBoard (menu Einsatzleitung) avant de rejouer ce test.";
+  }
+  await page.close();
+  r.reprise_unbestaetigt_board = o;
+}
+
+// ---------------------------------------------------------------
 //  144 — Uebertrag verfaelt 30.03. Verwaltung, lecture + capture.
 // ---------------------------------------------------------------
 async function clause144(context, r) {
@@ -336,7 +405,9 @@ async function main() {
     finally { await fermerCompte(c); await browser.close().catch(() => {}); }
   }
 
-  // ---- Passe chefin : 36 (ecriture), 103, 117, 119 ----
+  // ---- Passe chefin : 36 (ecriture), 103, 117, 119, PUIS reprise (verlauf,
+  // LO octobre lecture seule, UnbestaetigtBoard SEULEMENT si train 2 servi —
+  // decommenter l'appel une fois confirme, ne pas deviner) ----
   {
     const browser = await chromium.launch({ headless: true, executablePath });
     const c = await ouvrirCompte(browser, "p-rolle-chefin", { pfad: "/" });
@@ -345,6 +416,9 @@ async function main() {
       await clause103(c.context, resultat, { konto: "chefin" });
       await clause117(c.context, resultat);
       await clause119(c.context, resultat);
+      await verlaufQuiQuand(c.context, resultat);
+      await loOctobreLectureSeule(c.context, resultat);
+      // await unbestaetigtBoardTest(c.context, resultat); // train 2 pas encore confirme servi — decommenter alors
     } catch (e) { resultat.erreur_chefin = String(e && e.message || e); }
     finally { await fermerCompte(c); await browser.close().catch(() => {}); }
   }

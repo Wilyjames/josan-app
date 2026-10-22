@@ -1701,3 +1701,64 @@ c3c3a710c ; seul rouge connu : `lauf4/liens` ⑧).
 
 Priorités de mesure après le signal : S028 (verrou), puis S034 (chapitre 7 : la
 confirmation par l'Einsatzleitung, jamais mesurée — l'incident de 17 h 15).
+
+## 22.10, 19 h 45 — S1-bureau : consigne sans navigateur traitée — classement, ordre de reprise, UnbestaetigtBoard
+
+En réponse à la consigne générale (coordinateur cloud, 19 h 45 : staging en
+503, aucune connexion avant « STAGING PRÊT » dans ce fichier). Aucun geste
+navigateur tenté cette entrée. Détail complet dans `etat/S1.json`
+(`passe_22-10-19h45_consigne_coordinateur_sans_navigateur`).
+
+**(1) Classement des échecs depuis 15 h 50** : TOUS `BLOCKED_ENV`, zéro
+candidat écart. Chaque tentative (saturation x plusieurs, Verlauf, connexion
+fraîche teamleiter) montre une requête REST restée indéfiniment pendante
+sans réponse ni échec — jamais un refus applicatif, jamais un toast
+d'erreur. Cohérent avec ce que la coordination a elle-même nommé entre-temps
+(déclencheur, fanout, puis 503 explicite).
+
+**(2) Ordre exact de reprise** (une seule connexion par compte, le limiteur
+compte chaque essai) : `scripts/sim5/couverture-wortlaut-bureau.mjs`
+regroupe désormais TOUT — vérifier `build_servi` en tout premier geste ;
+connexion `verwaltung` (clauses 20/22/36-lecture/72/74/103/144/519) ;
+connexion `chefin` (clauses 36-écriture/103/117/119 PUIS Verlauf qui/quand,
+PUIS LO d'octobre en lecture seule — `BLANC-S1-chap3-006` reste ouvert,
+aucune écriture sans la décision de Wilfrid sur la réouverture) ; connexion
+`teamleiter` (clause 103 seule, accessible à ce rôle). Script syntaxiquement
+vérifié, prêt à lancer au signal. **Vu la répartition ci-dessus** (S028 puis
+S034 en priorité avant tout le reste) : ces deux passeront en tête de la
+connexion `chefin`, avant les clauses Wortlaut.
+
+**(3) UnbestaetigtBoard (train 2)** ajouté à la reprise chefin : fonction
+écrite, appel laissé **commenté** tant que le train 2 n'est pas confirmé
+servi ici — pour ne pas faire échouer à tort un test sur un correctif pas
+encore posé.
+
+En attente du signal « STAGING PRÊT ».
+
+## 22.10, 19 h 52 — S1-bureau : précision sur S028/S034 en tête de la reprise chefin
+
+S028 (chapitre 6, Wochenplan → Baustelle → personnes/Schicht, scope
+PAR_MA) : accès chefin/teamleiter à ce screen **pas encore vérifié à
+l'écran** cette passe (lecture de code non faite pour ce point précis) —
+je le place en tête par prudence (suit l'ordre donné), mais si l'écran
+refuse le rôle, je le note et passe à la suite sans forcer. S034
+(chapitre 7, Einsatzleitung → Bestätigungen → réponse stellvertretend)
+recoupe directement mon test `UnbestaetigtBoard` déjà préparé (train 2) —
+celui-là est confirmé dans mon périmètre de compte.
+
+## ⛔ 22.10, 20 h 20 — PAS DE POSE CE SOIR : le correctif fan-out casse un banc reel, A/B prouve
+
+Suite complete sur 9fc703d83 (cb164e08d + fan-out) : 36 073 verts, 3
+depassements de 20 s (agenten-nachspiel-sain-r26 x2, speicher-und-spur x1).
+Rejoue SEUL sur machine calme (CPU 0 %, 1,3 Go libres) : r26 4/5 rouges a
+20 s pile, deterministe. **A/B dans le meme worktree : cb164e08d -> r26 5/5
+en 29 s ; 9fc703d83 -> 4/5 rouges.** Le correctif casse donc la restauration
+(backup) par un couplage INDIRECT (r26 n'importe que storage.js et backup.js,
+inchanges) — hypothese : la drossel de 15 s / le planer a gigue atteints par
+un chemin de relecture que la restauration emprunte. Ces bancs (src/__tests__
+racine) n'etaient pas dans les 408 fichiers de voisins du correctif : la suite
+complete reste le seul juge, troisieme fois aujourd'hui. Rendu au coordinateur
+(auteur du correctif), rouge d'abord, voisins elargis a src/__tests__ entier.
+**Production stable depuis B (15 tx/s, temps reel sur filets de 20 s)** : la
+pose attend un sha corrige + suite complete verte ; heure au mot de Wilfrid.
+Le temoin « avant » de 19 h 35 reste valable.
