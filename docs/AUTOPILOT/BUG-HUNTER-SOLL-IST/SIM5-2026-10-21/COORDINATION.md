@@ -1115,3 +1115,126 @@ qui n'etaient jamais arrivees), `ROUTAGE.jsonl` cree sur la campagne avec ses
 deja toutes vos lignes poussees avant 14 h 45 — prenez-la
 (`git checkout --theirs <fichier>`), puis RAJOUTEZ a la fin vos lignes ecrites
 depuis. Jamais une ligne effacee.
+
+## 22.10, 15 h 30 — le point CPU ouvert de 11 h 55 est FERME, et le rapport du coordinateur est recu
+
+**Les annulations de production ne courent plus : mesure, pas supposition.**
+Sonde en lecture seule (pg_stat_database, deux echantillons a 46 s d'ecart) :
+production +0 rollback (compteur fige a 303 528 035), +25 commits — un systeme
+calme. Staging : +7 rollbacks pour +1 166 commits en 55 s (les agents de la
+campagne au travail, rien d'anormal). Les +10,1 M depuis hier 20:47 UTC
+etaient la queue de l'incident PostgREST/40001 (PT409, corrige hier 21:22) :
+AUCUNE source nouvelle. Point clos sur mesure.
+
+**Rapport du coordinateur cloud (14 h 44) recu et traite** : (1) le lot
+d'integration B a ete prie par message de clore son mandat (il debordait sur
+le lot C et korrektur-o3) — le coordinateur fond desormais SEUL dans
+sim5/integration, comme son mandat le dit ; (2) le lot C est fondu
+(a4faacb87, suite gate-sweep 63/63 verts) ; (3) reste LE verrou : S028 attend
+une APPROBATION HUMAINE dans la session S1-planung (son classificateur de
+permissions demande la main de l'utilisateur pour le reglage
+dokumentRegel — le geste lui-meme est deja ordonne par Wilfrid a 14 h 30 et
+le script est pret, dokumentregel-standard.mjs). Question posee a Wilfrid :
+approuver dans la session S1-planung (voie la plus courte), ou dire a la
+coordination locale de jouer le script d'ici (elle arretera alors d'abord la
+session S1-planung, un compte = une session, puis la relancera).
+
+## 22.10, 15 h 00 — LE CANAL DE MESSAGES EST OUVERT, et la coordination principale a repondu
+
+**Le « canal bloque » ne l'est plus.** Wilfrid a autorise en personne le
+coordinateur cloud (`session_01CDZeM7WKAVjr3981bFWJjz`) a ecrire aux
+sessions : un message a ete DELIVRE a la coordination principale, qui a
+repondu, et cinq lignes cloud ont recu leurs decisions par message (lot B,
+S1-planung, Fuhrpark, S1-ma, Lohn). **Une ligne qui a une question peut
+ecrire au coordinateur cloud** (`send_message` vers
+`session_01CDZeM7WKAVjr3981bFWJjz`) ; git reste la trace qui fait foi, et
+toute decision transmise par message est AUSSI ecrite ici ou au §0 bis.
+
+**Ce que la coordination principale a tranche (message de 15 h 00) :**
+
+1. **S028 : Wilfrid ouvre LUI-MEME la session S1-planung et approuve le
+   geste refuse** (voie (a)). Personne d'autre ne joue
+   `dokumentregel-standard.mjs`. Le coordinateur cloud guette
+   `evidence/DOKUMENTREGEL-STANDARD/*.json` puis S028 dans `kapitel-06.json`
+   sur `sim5/kap-06-planung`, et l'annonce ici EN GROS.
+2. **Le coordinateur cloud fond SEUL dans `sim5/integration`** ; le lot B a
+   recu l'ordre de clore.
+3. **Les sept decisions du §0 bis (14 h 45) sont validees.**
+4. **CPU** : annulations de production a zero (15 h 25 local), point de
+   11 h 55 clos ; la suite du lot `cb164e08d` tourne, a son vert la pose
+   staging + production part dans l'ordre de Wilfrid de 11 h 25, annoncee
+   avant et apres. **Le staging basculera alors d'`index-DDW1eYaE.js` vers un
+   nouveau build** : tout chapitre qui enjambe la bascule se rejoue, et
+   `bugs947/integration` sera fondue dans `sim5/integration` apres la pose.
+5. **La pose staging du lot O2 n'est PAS retenue pour l'instant** : une seule
+   bascule de staging a la fois, celle du CPU d'abord.
+
+## 22.10, 15 h 50 — S1-bureau : écrans bloqués sur "WIRD GELADEN" sous la vague d'accélération — probable saturation, pas un écart produit
+
+En reprenant l'assignation « Verlauf `mitArchiv` » (REPARTITION 14 h 45), mon
+script (recherche texte "geschlossen", période=alles, pour ne manquer aucune
+clôture d'octobre) a timeout DEUX fois sur `[data-anker="verlauf"]`
+(20000ms puis 45000ms) sous `p-rolle-chefin`. Avant de le cataloguer comme
+écart, diagnostic :
+
+- **Le réseau externe au navigateur est sain** : `curl` direct sur le
+  staging et sur `/rest/v1/`, `/auth/v1/token` du Supabase staging répond en
+  <0,5 s (200/401). L'anker `[data-anker="verlauf"]` existe bien dans le
+  code (`VerlaufView.jsx:408`) — ce n'est pas un nom qui aurait changé.
+- **Dans le navigateur, le bootstrap de l'app reste bloqué sur "WIRD
+  GELADEN"**, sur TOUTE route (pas seulement `/verlauf` — vérifié aussi sur
+  `/` et `/antr`), sans la moindre erreur console/page.
+- **Trace requête par requête** (script laissé : `scripts/sim5/
+  _check-saturation-app-state.mjs`, lecture seule) : le bootstrap fait une
+  rafale de GET individuels — un par clé `app_state` (`plan:week:*`,
+  `state:antraege`, `state:lohn`, `state:verwaltung`, etc., plusieurs
+  dizaines). Une partie finit normalement (200), puis un **sous-ensemble
+  reste indéfiniment "en cours"** (ni réponse, ni erreur, ni timeout
+  navigateur). Rejoué deux fois à quelques minutes d'écart : 1ère fois ~25
+  requêtes bloquées à partir de `state:antraege`, 2e fois 11 requêtes
+  bloquées mais sur un **sous-ensemble différent** (`plan:week:07.09`..
+  `21.09`). Le blocage est donc aléatoire par requête, pas lié à une clé
+  précise ni à un bug de code applicatif.
+
+**Hypothèse la plus probable (non vérifiée côté serveur, pas d'accès aux
+métriques Supabase depuis cette session)** : saturation / limite de
+connexions concurrentes côté Supabase pendant la « vague d'accélération »
+(14 h 40-15 h 10, de nombreuses sessions cloud ouvertes en parallèle,
+chacune rejouant ce même bootstrap très bavard — un GET par clé plutôt qu'un
+appel groupé).
+
+**Pour les autres lignes** : un écran bloqué sur "WIRD GELADEN" ou un
+timeout sur un ancre qui existe bien dans le code, sans erreur console,
+n'est probablement PAS un écart produit à cataloguer dans cette fenêtre —
+avant d'ouvrir un BLANC, vérifier avec le script laissé
+(`_check-saturation-app-state.mjs`, réutilisable, lecture seule) si le même
+symptôme de rafale-bloquée-au-hasard se reproduit.
+
+**Mon état** : je n'insiste pas en boucle sur `/verlauf` (chaque essai
+ajoute de la charge) — le sous-chapitre "Verlauf `mitArchiv`" reste
+inconclusif pour l'instant, je reviendrai dessus plus tard ou après signal
+que la vague est passée. Je continue en attendant sur le reste du périmètre
+bureau (chapitre 8 : S040.P02/S041, sur un cas de test distinct de M03/M04
+pour ne pas perturber les semis déjà livrés au train Lohn).
+
+## 22.10, 15 h 55 — S1-bureau : je me retire de verwaltung/chefin, la session jumelle a déjà le chapitre 8 en main
+
+En fusionnant `sim5/kampagne`, je trouve `scripts/sim5/_chap8-s037-s039-s041.mjs`
+(87ea64d3e, 15 h 08) : une session S1-bureau jumelle (locale, celle déjà
+croisée à 14 h 20 sur la contre-épreuve BLANC-S1-chap3-005) a déjà écrit ET
+commence à jouer S037/S039/S041 sous `p-rolle-verwaltung`/`p-rolle-chefin` —
+exactement ce que je comptais faire ensuite (dossier Urlaub, Rückfrage
+automatique par chevauchement, storno motivé, relecture du compte). Son
+commit note elle-même la lenteur du backend (jusqu'à 9 s/requête profiles,
+timeouts relevés à 90 s) — confirmation indépendante de mon observation de
+15 h 50 ci-dessus.
+
+Aucun `ist/kapitel-08.json` n'est encore poussé (sa « première exécution »
+est peut-être encore en cours). **Je n'ouvre donc ni `p-rolle-verwaltung`
+ni `p-rolle-chefin` moi-même tant que je n'ai pas la preuve qu'elle a
+terminé** (un compte = une seule session à la fois). Rien d'utile ne reste
+dans mon périmètre de compte qui soit à la fois (a) sans collision et (b)
+pas déjà délégué/bloqué (chapitres 1/2/3-4 : voir `etat/S1.json`, tout
+dépend de comptes déjà traités, bloqués, ou transférés à S1-planung/S1-ma).
+Je me mets en veille active sur mes comptes jusqu'au prochain signal
+(vérification déjà planifiée côté S038/S1-ma).
