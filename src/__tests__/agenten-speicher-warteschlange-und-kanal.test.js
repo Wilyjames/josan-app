@@ -223,7 +223,7 @@ describe("SPEICHER · la file hors ligne face a ce qu'un autre a enregistre", ()
     expect(U.lies(LOHN_KEY), "④ le taux du bureau survit").toEqual({ loehne: { "P-R01": 19 } });
     // Et la saisie du tunnel n'est pas jetée en silence : elle est gardée sur
     // l'appareil, nommée, et dite au Verlauf (storage.js, fin du fichier).
-    const garde = S.ueberschriebeneWerte()[LOHN_KEY];
+    const garde = S.ueberschriebeneWerte()[LOHN_KEY].at(-1);
     expect(garde.seite, "c'est TA saisie qui a cédé").toBe("meins");
     expect(JSON.parse(garde.json), "et elle est là, entière").toEqual({ loehne: { "P-R01": 20 } });
   });

@@ -1302,7 +1302,7 @@ async function ausstandAbbruchSpur(abbruch,ergebnis){
   }finally{spurOhneWarteschlange-=1;}
 }
 async function ausstandSendenIntern(){
-  if(DEMO||!istTeamModus())return{gesendet:0,offen:0};
+  if(DEMO||!istTeamModus())return{gesendet:0,offen:0};void spurNachholen();   // 22.10 : les lignes de Verlauf en attente repartent
   const konto=kontoAngleichen();
   const o=ausstandLesen();
   const keys=Object.keys(o);
@@ -1759,9 +1759,25 @@ function dreiWege(basis,meins,server,pfad,konflikte,meinsGewinnt){
   konflikte.push({pfad:pfad||"(ganz)",server,meins,gewinner:meinsGewinnt?"meins":"server"});
   return meinsGewinnt?meins:server;
 }
-const kurz=(x)=>{let t;try{t=JSON.stringify(x);}catch{t=String(x);}return t===undefined?null:t.length>400?t.slice(0,400)+"…":t;};
-/** La ligne de Verlauf d'un règlement automatique — hors file (même règle que
- *  `ausstandAbbruchSpur`) et sans jamais jeter : ce qui est parti est parti. */
+// 22.10.2026, relu avant la production (question de la fenêtre CPU : « y a-t-il
+// un cas où le côté perdant n'est PAS retenu ? » — il y en avait quatre) :
+// une valeur n'est JAMAIS remplacée sans que sa trace soit d'abord assurée.
+//  · la trace de l'appareil est une LISTE par clé (une seconde collision
+//    n'efface plus la première), écrite AVANT l'envoi ;
+//  · la ligne du Verlauf porte les valeurs ENTIÈRES de chaque chemin perdant
+//    (jusqu'à VERLAUF_WERT_GRENZE signes), lisible par tout le monde, donc
+//    aussi par le collègue dont la saisie a cédé ;
+//  · une ligne de Verlauf qui n'a pas pu s'écrire est rejouée au tour suivant
+//    (`ausstand:spur-offen`) au lieu d'être perdue ;
+//  · si NI l'appareil NI le Verlauf n'ont pu prendre la trace, la fusion n'est
+//    PAS envoyée : la saisie reste en file et repart au tour suivant.
+const VERLAUF_WERT_GRENZE=20000;
+const UEBERSCHRIEBEN_JE_SCHLUESSEL=20;
+const SPUR_OFFEN_KEY="ausstand:spur-offen";
+const voll=(x)=>{let t;try{t=JSON.stringify(x);}catch{t=String(x);}return t===undefined?null:t;};
+const kurz=(x)=>{const t=voll(x);return t===null?null:t.length>VERLAUF_WERT_GRENZE?t.slice(0,VERLAUF_WERT_GRENZE)+"…":t;};
+/** La ligne de Verlauf d'un règlement automatique, hors file (même règle que
+ *  `ausstandAbbruchSpur`). Ne jette jamais ; rend VRAI si elle est écrite. */
 async function ausstandAutomatischSpur(aktion,key,eintrag,details){
   spurOhneWarteschlange+=1;
   try{
@@ -1769,23 +1785,40 @@ async function ausstandAutomatischSpur(aktion,key,eintrag,details){
     await logEreignis({domaene:"system",aktion,akteur:null,ref:key,grund:(eintrag&&eintrag.grund)||null,
       vorher:(eintrag&&eintrag.grund)||"netz",nachher:aktion==="ausstand_automatisch_zusammengefuehrt"?"gesendet":"beiseitegelegt",
       details:{key,konto:(eintrag&&eintrag.konto)||null,ts:(eintrag&&eintrag.ts)||null,...details}});
-  }catch(e){console.warn("[storage] automatische Regelung nicht protokolliert:",String(e&&e.message||e));}
+    return true;
+  }catch(e){console.warn("[storage] automatische Regelung nicht protokolliert:",String(e&&e.message||e));return false;}
   finally{spurOhneWarteschlange-=1;}
+}
+/** Une ligne de Verlauf qui n'a pas pu s'écrire attend ici, et repart. */
+function spurVormerken(zeile){
+  try{const v=localStorage.getItem(SPUR_OFFEN_KEY);const l=v?JSON.parse(v):[];l.push(zeile);
+    localStorage.setItem(SPUR_OFFEN_KEY,JSON.stringify(l));return true;}catch{return false;}
+}
+export async function spurNachholen(){
+  let l;try{const v=localStorage.getItem(SPUR_OFFEN_KEY);l=v?JSON.parse(v):[];}catch{return 0;}
+  if(!Array.isArray(l)||!l.length)return 0;
+  const rest=[];let n=0;
+  for(const z of l){if(await ausstandAutomatischSpur(z.aktion,z.key,z.eintrag,z.details))n++;else rest.push(z);}
+  try{localStorage.setItem(SPUR_OFFEN_KEY,JSON.stringify(rest));}catch{/* repartira au tour suivant */}
+  return n;
 }
 /** Ce qu'un règlement automatique a laissé de côté — la valeur du serveur
  *  quand ta saisie a gagné, ta saisie quand la décision du serveur était plus
- *  récente —, gardé sur l'appareil (une entrée par clé, la dernière fait foi) :
- *  rien de saisi ni d'enregistré ne disparaît sans laisser de quoi le rendre. */
+ *  récente —, gardé sur l'appareil, en LISTE par clé (les
+ *  UEBERSCHRIEBEN_JE_SCHLUESSEL dernières). Rend VRAI si le disque l'a pris. */
 function ueberschriebenMerken(key,eintrag){
   try{
     const v=localStorage.getItem(AUSSTAND_UEBERSCHRIEBEN_KEY);const o=v?JSON.parse(v):{};
-    o[key]={...eintrag,am:Date.now()};
+    const alt=Array.isArray(o[key])?o[key]:o[key]?[o[key]]:[];
+    o[key]=[...alt,{...eintrag,am:Date.now()}].slice(-UEBERSCHRIEBEN_JE_SCHLUESSEL);
     localStorage.setItem(AUSSTAND_UEBERSCHRIEBEN_KEY,JSON.stringify(o));return true;
   }catch{return false;}
 }
-/** Ce que les règlements automatiques ont laissé de côté, par clé. */
+/** Ce que les règlements automatiques ont laissé de côté : clé → liste, la
+ *  plus récente en dernier. */
 export function ueberschriebeneWerte(){
-  try{const v=localStorage.getItem(AUSSTAND_UEBERSCHRIEBEN_KEY);return v?JSON.parse(v):{};}catch{return{};}
+  try{const v=localStorage.getItem(AUSSTAND_UEBERSCHRIEBEN_KEY);const o=v?JSON.parse(v):{};
+    for(const k of Object.keys(o))if(!Array.isArray(o[k]))o[k]=[o[k]];return o;}catch{return{};}
 }
 async function verweigertBeiseitelegen(key,eintrag){
   const korb={...korbLesen()};
@@ -1793,7 +1826,8 @@ async function verweigertBeiseitelegen(key,eintrag){
     verworfenGrund:"Vom Server abgelehnt (keine Berechtigung) — automatisch beiseitegelegt",verworfenVon:null};
   if(!korbSchreiben(korb))return"offen";
   const n={...ausstandLesen()};delete n[key];ausstandSchreiben(n);basisVergessen(key);
-  void ausstandAutomatischSpur("ausstand_automatisch_beiseitegelegt",key,eintrag,{ursache:"verweigert"});
+  const zeile={aktion:"ausstand_automatisch_beiseitegelegt",key,eintrag:{grund:eintrag.grund,konto:eintrag.konto||null,ts:eintrag.ts||null},details:{ursache:"verweigert"}};
+  if(!(await ausstandAutomatischSpur(zeile.aktion,key,zeile.eintrag,zeile.details)))spurVormerken(zeile);
   return"beiseitegelegt";
 }
 /** Règle SEULE une saisie que la file retenait. Rend « gesendet »,
@@ -1844,22 +1878,36 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
       :gleichwertig(meins,server)?{wert:meins,konflikte:[]}
       :{wert:meinsGewinnt?meins:server,konflikte:[{pfad:"(ganz, ohne Ausgangsstand)",server,meins,gewinner:meinsGewinnt?"meins":"server"}]};
     wert=z.wert;konflikte=z.konflikte;json=JSON.stringify(wert);
-    r=await seriellSchreiben(key,async()=>await window.storage.set(key,json,
-      {da,v:stand&&stand.version!=null?stand.version:null}));
-    if(konflikte.length)ueberschriebenMerken(key,{
-      json:meinsGewinnt?(typeof stand.value==="string"?stand.value:JSON.stringify(stand.value)):eintrag.json,
-      seite:meinsGewinnt?"server":"meins",pfade:konflikte.map((k)=>k.pfad).slice(0,50)});
   }
+  const zeile={aktion:"ausstand_automatisch_zusammengefuehrt",key,eintrag:{grund:eintrag.grund,konto:eintrag.konto||null,ts:eintrag.ts||null},
+    details:{mitAusgangsstand:typeof basisJson==="string",konflikte:konflikte.length,
+      gewonnen:konflikte.length?(meinsGewinnt?"meins":"server"):null,
+      ueberschrieben:konflikte.slice(0,200).map((k)=>({pfad:k.pfad,
+        vorher:kurz(k.gewinner==="meins"?k.server:k.meins),nachher:kurz(k.gewinner==="meins"?k.meins:k.server)}))}};
+  // LA TRACE AVANT L'ENVOI. Sur l'appareil d'abord (liste) ; à défaut, au
+  // Verlauf, attendu, et seulement si toutes ses valeurs y tiennent entières.
+  // Sans aucune trace, rien ne part : la saisie reste en file.
+  let imVerlauf=false;
+  if(konflikte.length){
+    const stand=h.stand;
+    const lokal=ueberschriebenMerken(key,{
+      json:meinsGewinnt?(typeof stand.value==="string"?stand.value:JSON.stringify(stand.value)):eintrag.json,
+      seite:meinsGewinnt?"server":"meins",pfade:konflikte.map((k)=>k.pfad).slice(0,200)});
+    if(!lokal){
+      const ganz=konflikte.every((k)=>{const t=voll(k.gewinner==="meins"?k.server:k.meins);return t===null||t.length<=VERLAUF_WERT_GRENZE;});
+      if(!ganz||!(await ausstandAutomatischSpur(zeile.aktion,key,zeile.eintrag,zeile.details))){
+        console.warn("[storage] Keine Spur moeglich — Zusammenfuehrung bleibt in der Warteschlange:",key);return"offen";}
+      imVerlauf=true;
+    }
+  }
+  if(!h.durch)r=await seriellSchreiben(key,async()=>await window.storage.set(key,json,
+    {da:!!(h.stand&&h.stand.value!=null),v:h.stand&&h.stand.version!=null?h.stand.version:null}));
   versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});
   spiegelStandMerken(key,versionen.get(key));
   nachKollision.delete(key);MEM[key]=wert;spiegel(key,json);
   sitzungWiederDa();
   ausstandErledigt(key,eintrag.json);basisVergessen(key);
   meldeSchreiben(key);
-  void ausstandAutomatischSpur("ausstand_automatisch_zusammengefuehrt",key,eintrag,{
-    mitAusgangsstand:typeof basisJson==="string",konflikte:konflikte.length,
-    gewonnen:konflikte.length?(meinsGewinnt?"meins":"server"):null,
-    ueberschrieben:konflikte.slice(0,20).map((k)=>({pfad:k.pfad,
-      vorher:kurz(k.gewinner==="meins"?k.server:k.meins),nachher:kurz(k.gewinner==="meins"?k.meins:k.server)}))});
+  if(!imVerlauf&&!(await ausstandAutomatischSpur(zeile.aktion,key,zeile.eintrag,zeile.details)))spurVormerken(zeile);
   return"gesendet";
 }

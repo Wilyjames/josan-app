@@ -108,7 +108,7 @@ describe("urgence 22.10 · la file règle seule ce qu'elle retenait derrière un
     W.fremdSchreibt(K, { km: 1100, farbe: "weiss" });
     expect((await S.ausstandSenden()).gesendet).toBe(1);
     expect(W.wert(K)).toEqual({ km: 1250, farbe: "weiss" });
-    const u = S.ueberschriebeneWerte()[K];
+    const u = S.ueberschriebeneWerte()[K].at(-1);
     expect(JSON.parse(u.json), "ce que le bureau avait enregistré n'est pas perdu").toEqual({ km: 1100, farbe: "weiss" });
     expect(u.pfade).toEqual(["km"]);
   });
@@ -122,7 +122,7 @@ describe("urgence 22.10 · la file règle seule ce qu'elle retenait derrière un
     W.fremdSchreibt(K, { km: 1100, farbe: "blau" }, new Date(Date.now() + 60_000).toISOString());   // 08h30, au bureau
     expect((await S.ausstandSenden()).gesendet, "réglée sans geste").toBe(1);
     expect(W.wert(K), "la décision la plus récente tient le champ ; la couleur aussi").toEqual({ km: 1100, farbe: "blau" });
-    const u = S.ueberschriebeneWerte()[K];
+    const u = S.ueberschriebeneWerte()[K].at(-1);
     expect(u.seite).toBe("meins");
     expect(JSON.parse(u.json), "ta saisie n'est pas perdue").toEqual({ km: 1250, farbe: "weiss" });
     expect(u.pfade).toEqual(["km"]);
@@ -139,7 +139,7 @@ describe("urgence 22.10 · la file règle seule ce qu'elle retenait derrière un
     const r = await S.ausstandSenden();
     expect(r.gesendet).toBe(1);
     expect(W.wert(K).km).toBe(1300);
-    const u = S.ueberschriebeneWerte()[K];
+    const u = S.ueberschriebeneWerte()[K].at(-1);
     expect(JSON.parse(u.json).km, "ce que l'autre avait enregistré est gardé").toBe(1100);
     expect(u.pfade).toEqual(["(ganz, ohne Ausgangsstand)"]);
   });
@@ -196,5 +196,85 @@ describe("urgence 22.10 · le bandeau", () => {
     expect(LEISTE).not.toContain("if (online && !wartend && !nichtGesendet && !fremd.length) return null;");
     expect(LEISTE).toContain("background: online ? C.amber : C.slate");
     expect(LEISTE, "le bouton n'existe qu'en ligne, donc plus jamais").toContain("{online && wartend > 0 &&");
+  });
+});
+
+// ============================================================
+//  22.10.2026, relu AVANT la production (question de la fenêtre CPU : « y a-t-il
+//  un cas où le côté perdant n'est PAS retenu ? »). Quatre trous refermés, joués
+//  ici avec un Verlauf qu'on peut couper et un disque qu'on peut remplir :
+//   ⑧ deux collisions de suite sur la même clé : les DEUX valeurs perdantes restent ;
+//   ⑨ ni disque ni Verlauf : rien ne part, la saisie attend le tour suivant ;
+//   ⑩ Verlauf coupé seul : la ligne attend et repart, ENTIÈRE (pas 400 signes).
+// ============================================================
+describe("urgence 22.10 · le côté perdant est TOUJOURS retenu", () => {
+  let zeilen, journalAus, platteVoll;
+  beforeEach(async () => {
+    zeilen = []; journalAus = false; platteVoll = false;
+    const m = new Map();
+    vi.stubGlobal("localStorage", {
+      getItem: (k) => (m.has(k) ? m.get(k) : null),
+      setItem: (k, v) => { if (platteVoll && k === "ausstand:ueberschrieben") throw new Error("QuotaExceededError"); m.set(k, String(v)); },
+      removeItem: (k) => m.delete(k),
+    });
+    vi.resetModules();
+    vi.doMock("../lib/verlauf.js", () => ({
+      logEreignis: async (z) => { if (journalAus) throw new Error("Verlauf nicht erreichbar"); zeilen.push(z); },
+    }));
+    S = await import("../lib/storage.js");
+    S.setDemo(false);
+    window.storage = W.teamSpeicher;
+  });
+  afterEach(() => { vi.doUnmock("../lib/verlauf.js"); });
+
+  const kollision = async (vorher, meins, fremd) => {
+    W.wirf(NETZ());
+    await S.sSet(K, meins);
+    W.heile();
+    W.fremdSchreibt(K, fremd);
+    return S.ausstandSenden();
+  };
+
+  it("⑧ deux collisions de suite sur la même clé : les deux valeurs perdantes restent", async () => {
+    W.legeAn(K, { km: 1000 });
+    await S.sGet(K, null);
+    await kollision(null, { km: 1250 }, { km: 1100 });
+    await S.sGet(K, null);
+    await kollision(null, { km: 1300 }, { km: 1150 });
+    expect(W.wert(K)).toEqual({ km: 1300 });
+    const liste = S.ueberschriebeneWerte()[K];
+    expect(liste.map((x) => JSON.parse(x.json).km), "la première n'est plus effacée par la seconde").toEqual([1100, 1150]);
+  });
+
+  it("⑨ ni disque ni Verlauf : la fusion ne part PAS, la saisie attend ; tout revenu, elle part", async () => {
+    W.legeAn(K, { km: 1000 });
+    await S.sGet(K, null);
+    platteVoll = true; journalAus = true;
+    const r = await kollision(null, { km: 1250 }, { km: 1100 });
+    expect(r.gesendet, "aucune trace possible : rien n'est remplacé").toBe(0);
+    expect(W.wert(K), "le serveur n'a pas bougé").toEqual({ km: 1100 });
+    expect(S.ausstehendeSchreibungen().map((x) => x.key), "la saisie attend, entière").toEqual([K]);
+    platteVoll = false; journalAus = false;
+    expect((await S.ausstandSenden()).gesendet, "au tour suivant, elle part").toBe(1);
+    expect(W.wert(K)).toEqual({ km: 1250 });
+  });
+
+  it("⑩ Verlauf coupé seul : la fusion part (l'appareil a la trace), la ligne attend et repart ENTIÈRE", async () => {
+    const lang = "x".repeat(1000);
+    W.legeAn(K, { km: 1000, notiz: "a" });
+    await S.sGet(K, null);
+    journalAus = true;
+    const r = await kollision(null, { km: 1000, notiz: lang }, { km: 1000, notiz: "vom Büro" });
+    expect(r.gesendet).toBe(1);
+    expect(zeilen, "rien n'a pu s'écrire au Verlauf").toHaveLength(0);
+    journalAus = false;
+    expect(await S.spurNachholen(), "la ligne en attente repart").toBe(1);
+    const z = zeilen.find((x) => x.aktion === "ausstand_automatisch_zusammengefuehrt");
+    expect(z, "elle est au Verlauf").toBeTruthy();
+    const u = z.details.ueberschrieben[0];
+    expect(u.pfad).toBe("notiz");
+    expect(JSON.parse(u.vorher), "la valeur perdante, lisible par le collègue").toBe("vom Büro");
+    expect(JSON.parse(u.nachher).length, "et la gagnante ENTIÈRE, pas 400 signes").toBe(1000);
+    expect(await S.spurNachholen(), "plus rien n'attend").toBe(0);
   });
 });
