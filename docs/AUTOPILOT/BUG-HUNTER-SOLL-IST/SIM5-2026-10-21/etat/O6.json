@@ -1,4 +1,23 @@
 {
+  "FILE_O6": "VIDE",
+  "file_vide_depuis": "2026-10-23T01:50:00+02:00",
+  "file_vide_tete_de_branche": "7c16de720 (sim5/korrektur-o6, poussee)",
+  "file_vide_ce_qui_a_ete_livre_ce_soir": [
+    "7e9578049 — Kraftstoff regle ③ TREFFPUNKT : propose, n'impose jamais (banc 13/13, 4 sondes)",
+    "6035a8bcf — Kraftstoff regle ① ZWEITBELEG : le resume perdait une piece (rouge 6/11 -> 11/11, 5 sondes, 2 lignes neutres)",
+    "b4094dfe3 — Kraftstoff regle ② FREIGABE : aucun defaut, mais un garde que personne ne gardait (banc 12/12 vert a sa naissance, 5 sondes)",
+    "7c16de720 — tagSetzen : le verrou du mois manquait a la colonne du plan (rouge 7/10 -> 10/10, 5 sondes, 2 lignes neutres, 373 citations relues 0 ecart)"
+  ],
+  "file_vide_rien_ne_m_appartient_plus": "Les QUATRE regles Kraftstoff de Wilfrid sont traitees (④ ③ ① construites, ② mesuree sans defaut et desormais gardee) et le dernier point ouvert qui m'appartenait — le verrou de mois absent de tagSetzen — est construit. Aucun ecart ne m'est plus assigne. Le train 3 peut regenerer la chaine sans m'attendre.",
+  "file_vide_ce_qui_reste_est_chez_d_autres": [
+    "Les regles ① et ② Kraftstoff A L'ECRAN : train Kraftstoff. La source primaire (CONSIGNES-SIM5.md l.318) le prescrit AVANT ma part, et la preuve a l'ecran m'est interdite (aucun compte staging, aucun navigateur).",
+    "MONATSSPERRE-BORNES-OU-ETENDUES-01 : QUESTION DE REGLE pour Wilfrid, pas defaut. Porte sur une vingtaine d'appels ; je ne tranche pas seul, et je peux l'ecrire sur un mot.",
+    "ABW-PLAN-VERROU-MOIS-ECRAN-01 : App.jsx:10920 gagnerait a prevenir AVANT le clic. Le depot le refuse desormais, l'argent est garde. App.jsx m'est interdit.",
+    "AUDIT-SCHIRM-ZEITUMSTELLUNG-01 : poseur / ligne schale. Anteriorite mesuree, hors de mes cinq modules.",
+    "La chaine LAUF-4 (liens ④⑧⑩, kontrollen ①) : poseur, train 3 — elle se regenere en UN passage ou pas du tout (le poseur le dit lui-meme : scripts/v10/lauf4/liens.mjs:6520-6522).",
+    "App.jsx:15020 et darfEntscheiden : O1. ABW-PLAN-UNTERKUNFT-KASTEN-01 : O1.",
+    "RESERVE PERMANENTE : tr/pl/ro meritent un oeil natif, pas le mien."
+  ],
   "schema": "sim5-etat-ligne-v1",
   "ligne": "O6",
   "role": "correction (Opus 5) — les moyens",
