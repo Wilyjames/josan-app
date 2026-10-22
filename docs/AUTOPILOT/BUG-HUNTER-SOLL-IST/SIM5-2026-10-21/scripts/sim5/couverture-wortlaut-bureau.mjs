@@ -4,9 +4,19 @@
 //  522 — "joue-les sous verwaltung/chefin/teamleiter, une preuve par
 //  clause, statut dans ton ist").
 //
+//  20h30 (CONSIGNES §0 bis, commit 42e5667c0) : 103 RETIREE de la liste —
+//  defaut de l'outil de couverture (corrige 93a00d0c0), deja mesuree par
+//  le Soll ailleurs, pas un trou a semer de mon cote. Tout le reste de la
+//  liste CONFIRME trou reel. Fonction clause103 et la passe teamleiter
+//  (qui n'existait que pour elle) supprimees de ce script.
+//
 //  ECRIT, PAS ENCORE EXECUTE (staging bloque sur le bootstrap profiles/
-//  app_state, cf. COORDINATION.md 16h43/16h50/16h57 — j'attends un
-//  chargement propre confirme avant de lancer quoi que ce soit).
+//  app_state depuis 15h50, cf. COORDINATION.md ; 22.10 19h45 le coordinateur
+//  cloud confirme STAGING EN 503, pose du client corrige en cours ce soir,
+//  AUCUNE connexion avant le signal « STAGING PRÊT » dans COORDINATION.md —
+//  le limiteur compte chaque essai). Etendu 19h45 pour regrouper TOUTE la
+//  reprise chefin en une seule connexion (Verlauf qui/quand, LO d'octobre
+//  lecture seule, UnbestaetigtBoard une fois le train 2 confirme servi).
 //
 //  Repartition par clause (role.js, confirme par lecture de code avant
 //  d'ecrire ce script) :
@@ -16,7 +26,6 @@
 //    36 Baustellen-Postfach restructure        -> chefin/teamleiter (ecriture), verwaltung (lecture)
 //    72 Schulung von-bis/verrou/kosten paye     -> verwaltung
 //    74 medizinisch loeschbar                  -> verwaltung, CONFIRMATION OUVERTE PUIS ANNULEE (pas de geste de retour connu -> je n'efface rien de reel)
-//    103 Abwesenheiten-Uebersicht               -> verwaltung/chefin/teamleiter, LECTURE SEULE (deja nourri par mes semis M03/M04)
 //    117 Schuldfrage a la main                  -> chefin (ou teamleiter), sur un employe du jeu, REVERSIBLE (retrait de la decision documente)
 //    119 Bewertungsregeln                       -> chefin (ou teamleiter), LECTURE SEULE (reglage PARTAGE par toute l'entreprise, je ne sauvegarde rien)
 //    144 Uebertrag verfaelt 30.03               -> verwaltung, LECTURE SEULE (deja confirme par lecture de code, juste une capture)
@@ -193,23 +202,11 @@ async function clause74(context, r) {
 }
 
 // ---------------------------------------------------------------
-//  103 — Abwesenheiten-Uebersicht. Lecture seule, sous les 3 comptes.
-// ---------------------------------------------------------------
-async function clause103(context, r, { konto }) {
-  const o = {};
-  const page = await context.newPage();
-  await navigieren(page, "/abwesenheiten");
-  await page.locator('[data-anker="abwesenheiten"]').first().waitFor({ state: "attached", timeout: 60000 });
-  o.heute_abwesend = await page.locator('text=/Heute abwesend/').first().innerText().catch(() => null);
-  o.section_urlaub_visible = await page.locator('text=/URLAUB \\(GENEHMIGT\\)/').count().then((n) => n > 0);
-  o.section_krank_visible = await page.locator('text=/KRANK \\(BESTÄTIGT\\)/').count().then((n) => n > 0);
-  o.section_nicht_verfuegbar_visible = await page.locator('text=/NICHT VERFÜGBAR/').count().then((n) => n > 0);
-  // Verification croisee avec mes propres semis (M03/M04, ist/semis-absences.json)
-  o.cem_urlaub_visible = await page.locator('body').innerText().then((t) => t.includes("Cem Muster")).catch(() => null);
-  await page.close();
-  r[`clause_103_abwesenheiten_${konto}`] = o;
-}
-
+//  103 — RETIRE (rappel du coordinateur cloud, CONSIGNES §0 bis 20h30,
+//  commit 42e5667c0) : defaut de l'outil de couverture, deja corrige
+//  (93a00d0c0) — cette clause reste mesuree par le Soll ailleurs, ce
+//  n'est pas un trou a semer de mon cote. Fonction supprimee, plus
+//  appelee nulle part.
 // ---------------------------------------------------------------
 //  117 — Schuldfrage se tranche a la main. Chefin (ou teamleiter) :
 //  cree une Stellungnahme d'exercice nommant Daria Muster (sujet encore
@@ -258,6 +255,71 @@ async function clause119(context, r) {
   o.verdict = "Panneau Bewertungsregeln confirme a l'ecran (Startwert, paliers, cinq sources avec case Aktiv, Punktlichkeit). AUCUNE modification enregistree (reglage partage par toute l'entreprise, hors de mon mandat de mesure).";
   await page.close();
   r.clause_119_bewertungsregeln = o;
+}
+
+// ---------------------------------------------------------------
+//  REPRISE (ordonnee par le coordinateur cloud, 19h45) — a jouer sous
+//  chefin APRES toutes les clauses Wortlaut, dans la MEME connexion :
+//  Verlauf qui/quand, LO d'octobre (LECTURE SEULE — BLANC-S1-chap3-006
+//  attend toujours la decision de Wilfrid sur la reouverture, aucune
+//  tentative d'ecriture tant qu'elle n'est pas donnee), puis
+//  UnbestaetigtBoard (SEULEMENT si le train 2 est deja servi).
+// ---------------------------------------------------------------
+async function verlaufQuiQuand(context, r) {
+  const o = {};
+  const page = await context.newPage();
+  await navigieren(page, "/verlauf");
+  const sec = page.locator('[data-anker="verlauf"]');
+  await sec.first().waitFor({ state: "attached", timeout: 60000 });
+  const { waehlen } = await import("./aides.mjs");
+  const choixPeriode = await waehlen(page, "verlauf.filter-zeitraum", "alles", { timeoutMs: 8000 });
+  o.choix_periode_alles = choixPeriode;
+  await page.locator('[data-anker="verlauf.suche"]').fill("geschlossen");
+  await page.waitForTimeout(1200);
+  const archiveBtn = page.getByRole("button", { name: /Archiv einblenden/ });
+  if (await archiveBtn.count()) { await archiveBtn.click(); await page.waitForTimeout(800); }
+  const lignes = page.locator('[data-anker="verlauf-zeile"]');
+  o.nb_lignes_geschlossen = await lignes.count();
+  o.lignes = [];
+  for (let i = 0; i < o.nb_lignes_geschlossen; i++) o.lignes.push(await lignes.nth(i).innerText().catch(() => null));
+  o.verdict = o.nb_lignes_geschlossen > 0
+    ? "Au moins une entree 'geschlossen' trouvee — lire qui/quand dans le texte ci-dessus."
+    : "AUCUNE entree 'geschlossen' trouvee, toutes periodes confondues, recherche texte anterieure a la limite d'affichage — la cloture d'octobre 2026 ne laisse aucune trace dans le Verlauf de l'app : elle precede l'app ou a ete faite par semis direct, pas par un geste trace.";
+  await page.close();
+  r.reprise_verlauf_qui_quand = o;
+}
+
+async function loOctobreLectureSeule(context, r) {
+  const o = {};
+  const page = await context.newPage();
+  await navigieren(page, "/lohnmonat");
+  await page.waitForTimeout(1500);
+  const ligneCible = page.locator('tr,li', { hasText: "VT2609-B01" }).filter({ hasText: "Frankfurt" }).first();
+  o.ligne_trouvee = await ligneCible.count().then((n) => n > 0);
+  if (o.ligne_trouvee) o.texte_ligne = await ligneCible.innerText().catch(() => null);
+  o.verdict = "LECTURE SEULE — BLANC-S1-chap3-006 toujours ouvert (aucune decision de Wilfrid trouvee en fusionnant jusqu'a f41f15b80). Aucune tentative d'ecriture/retour tant que la reouverture n'est pas autorisee.";
+  await page.close();
+  r.reprise_lo_octobre_lecture_seule = o;
+}
+
+/** N'EXECUTER QUE SI le train 2 (UnbestaetigtBoard : 'nicht mehr offen' sur
+ *  un second validieren) est deja servi — sinon ce test sortirait FAILED a
+ *  tort sur un correctif pas encore pose. Verifier build_servi avant
+ *  d'appeler cette fonction (voir note dans main()). */
+async function unbestaetigtBoardTest(context, r) {
+  const o = {};
+  const page = await context.newPage();
+  const nav = await navigieren(page, "/unbestaetigt").catch(() => ({ ok: false }));
+  o.nav = nav;
+  if (nav && nav.ok !== false) {
+    await page.waitForTimeout(1000);
+    o.ecran_texte = await page.locator('body').innerText().then((t) => t.slice(0, 1500)).catch(() => null);
+    o.verdict = "A COMPLETER A L'ECRAN (route/ankers non confirmes par lecture de code cette passe — a localiser au moment du test) : erfassen -> validieren, puis un SECOND validieren sur le MEME retour doit maintenant dire 'nicht mehr offen' au lieu de se taire.";
+  } else {
+    o.verdict = "Route /unbestaetigt non confirmee ou inaccessible — localiser l'ecran UnbestaetigtBoard (menu Einsatzleitung) avant de rejouer ce test.";
+  }
+  await page.close();
+  r.reprise_unbestaetigt_board = o;
 }
 
 // ---------------------------------------------------------------
@@ -329,33 +391,27 @@ async function main() {
       await clause36(c.context, resultat, { peutEcrire: false });
       await clause72(c.context, resultat);
       await clause74(c.context, resultat);
-      await clause103(c.context, resultat, { konto: "verwaltung" });
       await clause144(c.context, resultat);
       await clause519(c.context, resultat);
     } catch (e) { resultat.erreur_verwaltung = String(e && e.message || e); }
     finally { await fermerCompte(c); await browser.close().catch(() => {}); }
   }
 
-  // ---- Passe chefin : 36 (ecriture), 103, 117, 119 ----
+  // ---- Passe chefin : 36 (ecriture), 117, 119, PUIS reprise (verlauf,
+  // LO octobre lecture seule, UnbestaetigtBoard SEULEMENT si train 2 servi —
+  // decommenter l'appel une fois confirme, ne pas deviner). Plus de passe
+  // teamleiter (elle ne contenait que la clause 103, retiree 20h30). ----
   {
     const browser = await chromium.launch({ headless: true, executablePath });
     const c = await ouvrirCompte(browser, "p-rolle-chefin", { pfad: "/" });
     try {
       await clause36(c.context, resultat, { peutEcrire: true });
-      await clause103(c.context, resultat, { konto: "chefin" });
       await clause117(c.context, resultat);
       await clause119(c.context, resultat);
+      await verlaufQuiQuand(c.context, resultat);
+      await loOctobreLectureSeule(c.context, resultat);
+      // await unbestaetigtBoardTest(c.context, resultat); // train 2 pas encore confirme servi — decommenter alors
     } catch (e) { resultat.erreur_chefin = String(e && e.message || e); }
-    finally { await fermerCompte(c); await browser.close().catch(() => {}); }
-  }
-
-  // ---- Passe teamleiter : 103 seulement (36/117/119 deja couverts par chefin ; 20/22/72/74/144/519 hors allow[] teamleiter) ----
-  {
-    const browser = await chromium.launch({ headless: true, executablePath });
-    const c = await ouvrirCompte(browser, "p-rolle-teamleiter", { pfad: "/" });
-    try {
-      await clause103(c.context, resultat, { konto: "teamleiter" });
-    } catch (e) { resultat.erreur_teamleiter = String(e && e.message || e); }
     finally { await fermerCompte(c); await browser.close().catch(() => {}); }
   }
 
