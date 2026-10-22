@@ -882,12 +882,20 @@ export async function fensterSchliessen(page, { timeoutMs = 4000 } = {}) {
   return { geschlossen: reste < lage.anzahl, grund: reste < lage.anzahl ? `fenêtre « ${lage.titel} » refermée par son « × »` : `le « × » de « ${lage.titel} » a été cliqué, la fenêtre est toujours là` };
 }
 
-export async function navigieren(page, pfad, { haltenMs = 2000, warten = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+export async function navigieren(page, pfad, { haltenMs = 2000, trocken = false, warten = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
   // Ce qui est ouvert par-dessus l'écran mange les clics : on le referme avant
   // de demander une adresse, sinon le menu est inatteignable (fensterSchliessen).
   const zu = await fensterSchliessen(page).catch(() => ({ geschlossen: false, grund: "fermeture non tentée" }));
-  const art = await page.evaluate(geheInDerSeite, pfad);
   const vorher = zu.geschlossen ? `${zu.grund} ; ` : "";
+  // LA COQUE DU SALARIÉ NE SE NAVIGUE PAS PAR L'ADRESSE — SIM5,
+  // BLANC-S1-chap3-001. Ses sept onglets sont commutés par l'état de React
+  // (App.jsx:19978, `onClick={()=>setTab(id)}`) et rien n'y lit l'adresse :
+  // un `pushState` y « réussit » toujours, et l'écran ne bouge jamais. Juger
+  // l'adresse ici rendait donc un VERT SILENCIEUX, et quinze lectures de S012
+  // échouaient derrière lui. La coque se demande donc AVANT l'adresse.
+  const reiter = await page.evaluate(maReiterInDerSeite, pfad).catch(() => null);
+  if (reiter && reiter.coque) return maReiterOeffnen(page, pfad, reiter, vorher, trocken);
+  const art = await page.evaluate(geheInDerSeite, pfad);
   if (art === "schon") return { ok: true, grund: `${vorher}déjà sur ${pfad}` };
   await warten(haltenMs);
   const jetzt = await page.evaluate(() => location.pathname);
@@ -895,6 +903,80 @@ export async function navigieren(page, pfad, { haltenMs = 2000, warten = (ms) =>
   const refus = await refusGelesen(page);
   return { ok: false, ursache: "schirm", grund: `${vorher}l'adresse ${pfad} n'a pas tenu (l'app est sur ${jetzt})${refus ? ` : « ${refus} »` : ""}`
     + (!zu.geschlossen && /par-dessus l'écran/.test(zu.grund) ? ` — ${zu.grund}` : "") };
+}
+
+/**
+ * Autonome : la page est-elle la coque du Mitarbeiter, et que vaut l'onglet
+ * que `pfad` nomme ? Ne clique rien, ne décide rien — elle MESURE.
+ *
+ * L'identifiant se prend au chemin, sous les deux graphies que la campagne
+ * écrit déjà : « /profil » et « ma/profil » (la seconde est celle de
+ * `menueHatInDerSeite` et de `schirmForm`). Rien n'est deviné : l'onglet
+ * existe si la page porte son ancre, et il est ouvert s'il porte la classe
+ * que la coque pose sur l'actif (App.jsx:19978, `className={tab===id?"on":""}`).
+ */
+export function maReiterInDerSeite(pfad) {
+  const maapp = !!document.querySelector(".maapp");
+  const reiter = Array.from(document.querySelectorAll('[data-anker^="ma-tab-"]'));
+  const id = String(pfad || "").replace(/^\/+/, "").replace(/^ma\//, "");
+  const anker = `ma-tab-${id}`;
+  const el = id ? document.querySelector(`[data-anker="${anker}"]`) : null;
+  return {
+    // UNE COQUE QUI N'EXPOSE AUCUN ONGLET N'EST PAS CELLE QU'ON SAIT
+    // CONDUIRE : on ne prend la barre d'onglets que si la page la porte
+    // vraiment. Sinon on laisse l'adresse faire, comme avant ce lot.
+    coque: maapp && reiter.length > 0,
+    id, anker,
+    gefunden: !!el,
+    aktiv: !!(el && el.classList.contains("on")),
+    // LA PAGE DIT-ELLE SEULEMENT QUEL ONGLET EST OUVERT ? L'app le dit
+    // (App.jsx:19978, `className={tab===id?"on":""}`), et c'est alors la
+    // preuve exigee. Une page qui ne le dit d'aucun onglet ne peut pas se
+    // voir reprocher de ne pas le dire du notre.
+    druecktAktiv: reiter.some((r) => r.classList.contains("on")),
+  };
+}
+
+/**
+ * Ouvrir un écran DANS la coque du Mitarbeiter, et ne jamais rendre un succès
+ * qu'on n'a pas lu.
+ *
+ * Les deux moitiés de la règle sont ici. (a) On prend le bon chemin : l'onglet
+ * se CLIQUE, puisque c'est ainsi que cette coque change d'écran. (b) On relit
+ * APRÈS le clic, et c'est l'ancre qui tranche : tant que l'onglet visé n'est
+ * pas devenu l'actif, il n'y a pas de succès à rendre, quoi qu'ait fait
+ * l'adresse. Un onglet que la coque n'offre pas est un refus NOMMÉ, jamais un
+ * repli silencieux sur l'adresse — c'est précisément le repli qui fabriquait
+ * le faux vert.
+ */
+async function maReiterOeffnen(page, pfad, erste, vorher, trocken = false) {
+  const { anker } = erste;
+  if (!erste.gefunden) {
+    return { ok: false, ursache: "schirm",
+      grund: `${vorher}la coque du Mitarbeiter n'offre pas l'onglet ${anker} : « ${pfad} » n'y est pas un écran atteignable (cette coque commute ses onglets, elle ne suit pas l'adresse)` };
+  }
+  if (erste.aktiv) return { ok: true, grund: `${vorher}déjà sur l'onglet ${anker}` };
+  // À BLANC ON NE TOUCHE RIEN, ET C'EST LA LOI DU JOUEUR (spielen.mjs, en-tête :
+  // « aucun clic qui agit ») : le passage à blanc LIT chaque ancre et n'en
+  // presse aucune. L'ancre trouvée est donc tout ce qu'il y a à rendre ici —
+  // et c'est déjà la bonne réponse à la question qu'il pose : cet écran
+  // est-il atteignable pour ce profil ?
+  if (trocken) return { ok: true, grund: `${vorher}à blanc : l'onglet ${anker} est là, il n'est pas pressé` };
+  const k = await klicken(page, anker);
+  if (!k.ok) return { ok: false, ursache: "schirm", grund: `${vorher}l'onglet ${anker} n'a pas pris le clic : ${k.grund}` };
+  const nach = await page.evaluate(maReiterInDerSeite, pfad);
+  if (nach.aktiv) return { ok: true, grund: `${vorher}écran ${pfad} par l'onglet ${anker}` };
+  // LA PREUVE SE PREND A CE QUE LA PAGE SAIT DIRE. Quand la barre marque son
+  // onglet ouvert — c'est le cas de l'app — l'actif EST la preuve, et ne pas
+  // l'avoir est un refus. Quand aucun onglet n'est marque, la page ne dit pas
+  // d'ou elle part ni ou elle va : exiger une marque qu'elle n'ecrit nulle
+  // part refuserait un ecran parfaitement ouvert. On rend alors l'ancre
+  // cliquee pour ce qu'elle est, et le motif le DIT, pour qu'une lecture ne
+  // prenne jamais cette preuve-la pour l'autre.
+  if (!nach.druecktAktiv) return { ok: true, grund: `${vorher}onglet ${anker} cliqué (cette page ne marque aucun onglet actif : la preuve est l'ancre, pas la marque)` };
+  const refus = await refusGelesen(page);
+  return { ok: false, ursache: "schirm",
+    grund: `${vorher}l'onglet ${anker} a été cliqué mais n'est pas devenu l'écran actif${refus ? ` : « ${refus} »` : ""}` };
 }
 
 /** Autonome : ce profil voit-il cette entrée de menu ? (les entrées sont toujours dans le DOM, repliées ou non) */
