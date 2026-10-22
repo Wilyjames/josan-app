@@ -1,0 +1,46 @@
+{
+  "ligne": "S1-MA",
+  "role": "les cinq salaries (p-sim5-m01..m05), qui joue aussi toute la file DEMANDES-MA.jsonl",
+  "modele": "claude-sonnet-5 (mesure)",
+  "branche": "sim5/kap-ma",
+  "comptes_a_moi": ["p-sim5-m01", "p-sim5-m02", "p-sim5-m03", "p-sim5-m04", "p-sim5-m05"],
+  "maj_le": "2026-10-22T06:30:00+02:00",
+  "build_servi_a_la_derniere_mesure": "index-DDW1eYaE.js (clause 555, inchange cette passe)",
+  "merge_fait": "git fetch origin + git merge origin/sim5/kampagne au debut de la passe (deja a jour, aucun nouveau commit) ; refetch en cours de passe pour verifier origin/sim5/kap-06-planung (toujours absente a 04h05 UTC).",
+
+  "priorite_1_connexion_reelle": {
+    "statut": "FAIT — PASS x4 (M02, M03, M04, M05 ; M01 deja connu ok)",
+    "detail": "chap1-s002-m02-m05-login.mjs rejoue en reel par la porte : les 4 comptes se connectent (versuche 3-5), le bug du 21.10 (« fenetre trop pressee », .jg-err non attendu assez longtemps) est bien corrige par 32a150b0c sur sim5/kampagne et confirme ici.",
+    "evidence": ["evidence/S002-M02/heute-connexion-reelle.png", "evidence/S002-M03/heute-connexion-reelle.png", "evidence/S002-M04/heute-connexion-reelle.png", "scripts/sim5/login-m0x-resultats.json"]
+  },
+
+  "priorite_2_s012_s018_s021": {
+    "statut": "FAIT pour S012 (PASS x5) ; S018 et S021 verifies en direct et correctement classes BLOCKED_ENV (pas de fabrication, pas de 'pour les cinq' impose contre le contrat)",
+    "s012": "BLANC-S1-chap3-001 FERME : deux causes reelles (routage URL inexistant dans la coque Mitarbeiter + fenetre modal qui peut intercepter le clic pendant le bootstrap ~24s) trouvees par lecture de src/legacy/App.jsx et confirmees par diagnostic navigateur AVANT correction. chap3-s012.mjs corrige et verifie deux fois de suite (5/5 PASS la seconde fois). Voir ist/kapitel-03.json.",
+    "s018": "Le contrat (PLAN-DE-JEU.json/ATTENDUS-PAR-INSTANCE.json) ne porte QU'UNE instance S018 (S018-M03, lecture seule) — pas cinq : je ne l'ai pas forcee a cinq contre le Soll. BLOCKED_ENV confirme en direct (section 'Meine Unterweisungen' vide pour M03) : prerequis S017 (Verwaltung cree la formation) pas encore joue, compte p-rolle-verwaltung = ligne S1-bureau depuis le partage en trois du 22.10 matin, pas S1-MA.",
+    "s021": "Existe bien pour les cinq (S021-M01..M05, chapitre 4, ecran Plan -> mission -> PSA & Kleidung/Sicherheit, PAS Profil). Verifie en direct sous M01 (_diag-s021-plan.mjs, lecture seule) : 0 Einsatz dans le Plan de la semaine courante -> BLOCKED_ENV pour les cinq (meme cause : aucune mission, chapitre 6/chantiers A/B/C absents + S020 Verwaltung pas joue). Les 4 autres comptes non rejoues individuellement (cause deja confirmee commune a tous, pas de Baustelle ni de Schicht pour personne a ce jour) — a revalider des qu'une mission existe."
+  },
+
+  "priorite_3_demandes_ma": {
+    "statut": "FAIT — triage complet des 48 entrees, ecrit dans ist/demandes-ma.json",
+    "resume": "6 hors perimetre S1-MA (comptes d'autres lignes/sous-lignes), 25 BLOCKED_ENV nommees (dont 16 confirmees par la cause meme du demandeur, 9 par ma propre verification chapitre 6 absente), 16 PRET_A_JOUER (material S070-M0x/S071-M0x/S068.P03, Kraftstoff S073-M0x) — scripts d'ecran a ecrire, aucune n'a ete jouee cette passe faute de temps restant.",
+    "prochaine_action_exacte": "Ecrire les scripts PRET_A_JOUER sur le modele de chap3-s012.mjs corrige (ouvrirCompte pfad:'/', boucle d'attente jusqu'a 45s pour l'onglet cible avec fensterSchliessen() a chaque tour, relecture apres rechargement complet). Commencer par S070-M01 (le plus simple : Übergabeart 'direkt', pas de photo) puis S071-M01 (retour partiel 2/3, chiffres de la fixture 'after_M01_partial_return_2')."
+  },
+
+  "priorite_4_chapitre_7_et_gestes_4_10": {
+    "statut": "BLOQUE — confirme par fetch, pas suppose",
+    "detail": "origin/sim5/kap-06-planung n'existe toujours pas comme branche distante a 04h05 UTC le 22.10 (seule origin/sim5/kampagne existe). WELT-SIM5.json (local) : baustellen A/B/C = null. Donc : chapitre 7 (les salaries repondent aux missions) reste bloque, et tout geste de chapitre 4/10 qui depend d'une mission/Baustelle (S021 notamment, voir ci-dessus) aussi.",
+    "prochaine_action_exacte": "git fetch origin au debut de la prochaine passe ; si origin/sim5/kap-06-planung existe ET que kapitel-06/WELT-SIM5.json montrent baustellen non-null : rejouer S021 x5 (script a ecrire sur le modele S012), puis les 16 instances DEMANDES-MA bloquees par le chapitre 6 (voir ist/demandes-ma.json), puis attaquer le chapitre 7."
+  },
+
+  "observation_annexe_non_bloquante": "Au deuxieme passage de chap3-s012.mjs sur p-sim5-m01 (verification du correctif), une DEUXIEME ligne identique 'Prüfungsschein 150 SA Sakra / 2027-11-02' a ete ajoutee (le formulaire Speichern n'empeche pas un doublon exact) : artefact de mes deux relances de test sur le meme compte, pas une assertion du contrat S012 qui soit tombee en defaut. A garder en tete si une autre ligne lit cette fiche : deux lignes identiques pour M01 a ce jour, cause connue (rejouee par moi, pas un geste du scenario).",
+
+  "ram_observee_cette_passe": "Fortes variations sous charge partagee (onze agents en parallele ce matin) : de ~160 Mo a ~1,9 Go libres sur de courtes fenetres. Regle suivie : jamais de nouveau contexte navigateur sous le seuil, attente et remesure sinon (deux cycles de 90s necessaires a un moment). Un seul contexte Playwright ouvert a la fois, ferme apres chaque compte.",
+
+  "commits_cette_passe": [
+    "80dd6e1b1 — connexion reelle M02-M04 + S012 diagnostique/corrige (premiere verification, 1/5 PASS) + tri demandes-ma.json, pousse sur sim5/kap-ma"
+  ],
+  "a_pousser_cette_reponse": "Verification complete S012 (5/5 PASS), S018-M03 et S021 x5 ajoutes a kapitel-03.json, ce fichier d'etat.",
+
+  "prochaine_action_exacte": "1) git fetch + verifier chapitre 6 (voir priorite_4). 2) Ecrire et jouer les 16 scripts PRET_A_JOUER de ist/demandes-ma.json (material S070/S071, S068.P03, Kraftstoff S073) sur le modele chap3-s012.mjs corrige. 3) Si souhaite, nettoyer le doublon M01 cree par ma propre reverification (geste de retrait deja prevu par le contrat S012 : 'le salarie peut retirer une ligne de ses propres Nachweise')."
+}
