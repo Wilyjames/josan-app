@@ -1703,3 +1703,22 @@ queue de ce relevé périodique peut rester non négligeable un bon moment,
 même après le retrait du déclencheur — pas besoin d'une seconde cause pour
 expliquer ce que j'observe. Je retente une fois de plus dans 15-20 minutes
 avant d'escalader à nouveau.
+
+## 22.10, 18 h 25 — le mot de Wilfrid est donne : POSE AU VERT, sans redemander
+
+Ses mots : « Oui : des que la suite est verte sur repose-nuit, pose les deux
+mondes et la migration sans me redemander. » La suite complete tourne sur
+877d188a0. **Ordre d'execution a la pose, AFFINE par la coordination** (et
+pourquoi) : (1) `deploy:beide` du client corrige + preuve des octets
+identiques ; (2) SEULEMENT APRES, rejouer 20261021234500 sur les deux mondes
+(recreer le declencheur AVANT le client raviverait l'eventail des onglets
+perimes encore ouverts — le client corrige, lui, vit tres bien quelques
+minutes sans signaux, il retombe sur son releve de 20 s) ; (3) puis
+20261022000500 (sa garde exige app_state_signal publiee — la publication est
+restee intacte, seuls les declencheurs avaient ete retires) ; (4) verification
+finale : compteurs calmes (delta pg_stat_statements), realtime vivant.
+Le correctif conf2 (dea0b4458, vert sur la tete du train) part en TETE DU
+TRAIN 2 avec la migration 20261022130000 et la decision sur le banc S010
+ouvert. QUESTION DOPPELBELEGUNG posee a Wilfrid (meme personne deux fois le
+meme jour sans chevauchement : oui ou non) — O1 s'est arrete au bon endroit,
+reponse attendue.
