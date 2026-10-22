@@ -359,3 +359,56 @@ la méthode était fausse, et c'est la même faute que le différentiel dont la 
 autres écritures qui déplacent une nuit le font ; et le verrou d'`App.jsx:10920`
 est incomplet — il teste le mois du jour affiché, pas le mois de l'ancien `bis`
 d'un séjour raccourci. Le second est dans `App.jsx`, donc chez O1.
+
+---
+
+## Règle ① ZWEITBELEG — je me reprends : il y avait bien quelque chose
+
+Tu as relancé trois fois sur ZWEITBELEG. J'avais répondu trois fois que la règle
+ne portait que sur les écrans. **Vrai pour le magasin, faux pour le résumé** —
+j'ai remesuré, et il y avait un défaut, avec de l'argent au bout.
+
+**À l'honneur de la maison** : `belegErgaenzen` somme les montants, unit les
+fichiers, concatène les tickets OCR, ne porte au compte que le delta.
+`LeitstandBelege.jsx:135` lit le pluriel avec repli et pose un lien **par**
+fichier. Rien à corriger là.
+
+**Le défaut** : `tankbelegeLeitstand` ne rendait que `dateiId`, le **premier**
+fichier. L'écran de Zuordnung ne connaît le Beleg que par cette ligne — il
+montrait **un** justificatif et **un montant qui est la somme des deux**. Le
+gestionnaire rattache le plein à un Baustellenkasten sur une photo qui n'en
+explique qu'une part.
+
+Corrigé en **deux lignes strictement neutres** (les citations LAUF-4 sont
+**sous** les deux points de touche : 1521/1538 dans `logic.js`, 148/157 dans le
+composant — un seul `+1` les décalait toutes). 27 citations relues, 0 écart.
+Aucune autorité neuve : j'ai suivi l'idiome du Datencenter. Banc 11 clauses,
+rouge d'abord **6/11**, puis 11/11 ; cinq sondes mordent.
+
+**Et un rouge que je ne masque pas et que je n'écris pas moi-même.** Le voisinage
+élargi (336 fichiers / 4872 clauses) rend **un** rouge :
+`audit-schirm-rendu.test.js`, 33 écrans vides au lieu de 32. Le surnuméraire est
+`schale/ZeitumstellungHinweis`, qui rend `null` **par dessein** hors de la semaine
+de bascule — son en-tête le dit — et qui n'a **jamais** été inscrit dans
+l'inventaire `VIDE_PAR_DESSEIN`. Antériorité **mesurée** : la pièce naît en
+`d62166362`, ancêtre de `903776dbc` (la vraie base de ma branche), l'inventaire ne
+la connaissait pas à la base non plus, et le rouge est identique avec et sans mes
+retouches. `schale/` et ce banc ne sont dans aucun de mes cinq modules → routé,
+avec le correctif exact, la contrepartie qui la rend non vide, et la note que les
+citations du banc sont toutes au-dessus de l'inventaire (donc une insertion n'en
+déplace aucune).
+
+**Règle ② : toujours aucun défaut, et cette fois sur le chemin entier.**
+`freigabeKorrigieren` est gardée dur par `if (a.status !== "angenommen") throw` —
+elle ne tourne que sur une demande déjà accordée et la laisse `angenommen` : le
+montant bouge **à l'intérieur** de l'état accordé, montant et état ne divergent
+jamais. Et une seule porte vivante crée un Beleg avec transaktion
+(`repository.js:1203`, dans `annehmen`, au même geste que la transaktion) : une
+Anfrage ne porte donc qu'un Beleg, et le singulier `a.beleg` ne perd rien.
+
+**Enfin, un rappel de l'ordre lui-même**, puisque tes relances mettent ① et ②
+avant ③ : la source primaire (`CONSIGNES-SIM5.md` l.318) dit « **À PROUVER À
+L'ÉCRAN D'ABORD par le train Kraftstoff** […] **puis O6 (module kraftstoff),
+rouge d'abord** ». La preuve à l'écran m'est interdite (aucun compte staging,
+aucun navigateur). J'ai fait ma part des quatre : trois construites, et pour ②
+la mesure qui dit qu'il n'y a rien à construire.

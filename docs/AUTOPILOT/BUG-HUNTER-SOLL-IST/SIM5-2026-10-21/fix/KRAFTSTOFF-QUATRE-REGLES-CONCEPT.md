@@ -381,3 +381,76 @@ l'index.
 remplace par `transaktionId`, et c'est juste) — la règle porte sur les écrans qui
 résument, routée au train Kraftstoff. ② FREIGABE : **aucun défaut de code**, je
 l'ai corrigé au concept et deux fois à Wilfrid — question d'écran, routée.
+
+---
+
+## Addendum 4 — règle ① ZWEITBELEG : le magasin ne masque rien, le résumé perdait une pièce
+
+Je me reprends sur une phrase que j'ai écrite trois fois. J'avais conclu que la
+règle ① ne portait **que** sur les écrans et n'avait rien à faire dans le module.
+C'était vrai pour le magasin, et faux pour le résumé. Le relais du coordinateur
+insistait ; j'ai remesuré ; il y avait quelque chose.
+
+**Ce qui est juste, et c'est à l'honneur de la maison.** `belegErgaenzen`
+(`repository.js:1301`) est la porte du second Tankbeleg, et elle est soigneuse :
+elle **somme** les montants, **unit** les fichiers, **concatène** les tickets OCR,
+ne porte au compte que le **delta**, et prend un soin explicite à ne pas perdre un
+doute (tout le bloc `ocrNichtGelesen` existe parce qu'un garde-fou naïf avait
+fait disparaître `P-T55-beleg-C-unleserlich.pdf` d'un avertissement). Côté
+affichage, `LeitstandBelege.jsx:135` lit le **pluriel avec repli sur le
+singulier** et pose un lien **par** fichier, et `:153` affiche chaque ticket.
+Rien à corriger là.
+
+**Ce qui perdait une pièce.** `tankbelegeLeitstand` (`logic.js:1402`) ne rendait
+que `dateiId` — le **premier** fichier. L'écran de Zuordnung
+(`LeitstandZuordnung.jsx:144`) ne connaît le Beleg que par cette ligne : il
+montrait donc **un** justificatif et **un montant qui est la somme des deux**. Le
+gestionnaire rattache le plein à un Baustellenkasten sur une photo qui n'en
+explique qu'une part. Le chiffre et la pièce ne se répondent plus, et c'est de
+l'argent — toujours dans le même sens.
+
+C'est mot pour mot ce que la consigne interdit : « TOUS les Belege restent
+visibles dans la liste **et dans tout écran qui les résume** (aucun masque,
+remplacé ni agrégé en silence) ».
+
+**Aucune autorité neuve.** La maison a déjà l'idiome exact pour cet objet, chez
+le Datencenter (`datencenter/logic.js:331`) : le pluriel, avec repli sur le
+singulier. Je l'ai suivi, pas réécrit.
+
+**Deux retouches, strictement neutres en lignes** — `logic.js` porte des
+citations LAUF-4 en 1521 et 1538, `LeitstandZuordnung.jsx` en 148 et 157, toutes
+**sous** mes points de touche : un seul `+1` les aurait toutes décalées.
+`logic.js` 1733 → 1733, `LeitstandZuordnung.jsx` 224 → 224, **27 citations
+relues, 0 écart**.
+
+Les deux liens sont **numérotés** quand il y en a plusieurs : deux « Beleg-Foto »
+identiques ne se cliquent pas à bon escient, et le gestionnaire ne saurait pas
+lequel il a déjà ouvert. Un seul fichier garde son libellé nu — aucune clef i18n
+neuve, donc `i18n.js` n'est pas touché pour ce lot.
+
+**Verdict.** Banc `sim5-zweitbeleg-tous-les-pleins-restent-visibles.test.js`
+(11 clauses) : rouge d'abord **6/11**, sur ①②③⑤ (la ligne qui perd le pluriel) et
+⑥⑨ (l'écran qui n'offre qu'un lien) ; ④⑦⑧⑩⑪ verts d'emblée, c'est-à-dire aucune
+régression sur l'existant. Après les deux retouches : **11/11**.
+
+**Cinq sondes**, chacune avec son assertion d'applicabilité : reperdre le pluriel
+→ ① ; le pluriel sans repli → ② ; retirer le `filter(Boolean)` → ③ ; l'écran ne
+prend que le premier → ⑥ ; les liens perdent leur numéro → ⑨. Les cinq mordent.
+
+**Voisinage élargi sous la serrure** — j'y ai ajouté les deux bancs hors module
+qui rendent cette ligne (`ln/agenten-bauD-tore-und-kacheln`,
+`__tests__/audit-schirm-rendu`) : **336 fichiers / 4872 clauses**, dont **un seul
+rouge**, et il n'est pas de ce lot.
+
+**Ce rouge, et pourquoi je ne l'écris pas moi-même.**
+`audit-schirm-rendu.test.js` compte 33 écrans vides au lieu de 32 ; le surnuméraire
+est `schale/ZeitumstellungHinweis`, qui rend `null` **par dessein** hors de la
+semaine de bascule — son propre en-tête le dit — et qui n'a **jamais** été inscrit
+dans l'inventaire `VIDE_PAR_DESSEIN` (`git log -S` sur le banc ne rend aucun
+commit). Antériorité **mesurée** : la pièce naît en `d62166362`, ancêtre de
+`903776dbc`, la vraie base de ma branche, et l'inventaire ne la connaissait pas à
+la base non plus ; le rouge est identique avec et sans mes retouches de ce soir.
+`src/modules/schale/` et ce banc d'audit ne sont dans aucun de mes cinq modules,
+donc je route — avec le correctif exact, la contrepartie qui la rend non vide, et
+la note que les citations du banc (7/232/236/379/411/430) sont toutes au-dessus de
+l'inventaire, de sorte qu'une insertion n'en déplace aucune.
