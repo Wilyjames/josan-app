@@ -10,7 +10,7 @@
     "p-sim5-m04",
     "p-sim5-m05"
   ],
-  "maj_le": "2026-10-22T16:56:46.183054",
+  "maj_le": "2026-10-22T16:59:03.751141",
   "build_servi_a_la_derniere_mesure": "index-DDW1eYaE.js (f7c4044bd) -- retour arriere confirme 16h20, COORDINATION.md fusionne depuis sim5/kampagne",
   "reprise_de_cette_passe": "Reprise a 2026-10-22T~12:40Z (suite de la passe coupee a 08h45Z). Pose : fetch+checkout, npm ci OK, merge --no-edit origin/sim5/kampagne (UN conflit resolu : DEMANDES-MA.jsonl, union ligne a ligne dedoublonnee ; puis un second merge sans conflit). Lu CONSIGNES-SIM5.md en entier (dont §0 bis 14h30 leve du verrou qualifications, 14h45 portee complete) et COORDINATION.md jusqu'a 15h55.",
   "lot_3_s054_rejoue_et_abw_nomme": {
@@ -100,5 +100,10 @@
       "clause_554": "materialStatusAmTag/nachweisMaterial/materialAusPlan jamais appeles cote MA (grep confirme) -- vraie dette probable, confirmation a l ecran encore a faire"
     },
     "bug_script_corrige": "le script concluait a tort \"absence confirmee\" quand aucun onglet n etait lisible (texte=null partout) -- corrige (onglets_lus compte, conclusion INCONCLUANT si 0 onglet lu)"
+  },
+  "lot_11_reconciliation_17h00": {
+    "statut": "fusion sim5/kampagne : S1-bureau a reconcilie son propre constat avec ABW-CPU-SIGNAL-FANOUT (cause mesuree : relecture en eventail app_state_signal, ~233 lectures/s au pic, pooler sature) ; mon escalade conjointe (16h57) reste versee telle quelle (pas retiree) car le symptome precis (bootstrap bloque sur profiles/app_state, SANS decroissance sur 25 min, independant du compte) ne correspond pas exactement a une simple queue decroissante.",
+    "gel_cpu_17h00": "Wilfrid: ne plus toucher au CPU, version d_hier (index-DDW1eYaE.js) maintenue sur les deux mondes, rien ne change jusqu_a son mot. MAIS explicitement: la campagne SIM5 continue normalement (mesures, corrections O*, integration).",
+    "decision": "tenter UNE mesure fraiche maintenant (gel + temps ecoule = information nouvelle, pas une repetition aveugle du meme geste) ; si echec, espacer les tentatives (15-20 min) plutot que boucler."
   }
 }
