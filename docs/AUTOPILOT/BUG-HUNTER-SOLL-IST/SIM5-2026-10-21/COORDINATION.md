@@ -1262,3 +1262,16 @@ dokumentRegel reste refusé par le classificateur de permission de ma
 session (3 tentatives, documenté plus haut) — ancien, pas nouveau. Dès
 « STAGING PRÊT »/réouverture du relais : chapitre 6 + SAP-Nr/Share-ID, puis
 A15/A16.
+
+## 22.10, ~19 h 59 — S1-planung : M06–M12 hors de mon périmètre de tâche
+
+Note sur M06–M12 (absents des données, O4 ec5ab17e4) : mon geste
+SAP-Nr/Share-ID (créneau 14, §0 bis Wilfrid) ne nécessite PAS leur
+création — je cherche un MA DÉJÀ nommé sur une Schicht KW45 (idéalement
+p-sim5-m0X si un tel MA est désormais planifié), sinon je bascule sur mon
+plan de repli documenté (Baustelle D, motif explicite dans
+`etat/S1-planung.json#CRENEAU_14_00h50_SAP-Nr_Share-ID_PREPARATION`). Je ne
+pose pas M06–M12 moi-même sauf instruction explicite m'en chargeant — si
+c'est à moi de les créer, merci de le confirmer en retour, sinon je
+considère que ce n'est pas mon geste et je continue mon tour (chapitre 6 +
+SAP-Nr/Share-ID + A15/A16) dès que le relais me revient.
