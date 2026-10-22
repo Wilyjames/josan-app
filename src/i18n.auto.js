@@ -13759,6 +13759,8 @@ export default {
     "Name und Artikel widersprechen sich": "Le nom et l'article se contredisent",
     "Name passt zu": "le nom correspond à",
     "Lager-Abgleich": "Rapprochement de l'entrepôt",
+    "Diese Rückmeldung ist nicht mehr offen — es wurde nichts übernommen": "Ce retour n'est plus ouvert — rien n'a été repris",
+    "Diese Entscheidung ist nicht mehr gültig — es wurde nichts zurückgenommen": "Cette décision n'est plus en vigueur — rien n'a été annulé",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27498,6 +27500,8 @@ export default {
     "Name und Artikel widersprechen sich": "Name and article contradict each other",
     "Name passt zu": "name matches",
     "Lager-Abgleich": "Warehouse reconciliation",
+    "Diese Rückmeldung ist nicht mehr offen — es wurde nichts übernommen": "This reply is no longer open — nothing was applied",
+    "Diese Entscheidung ist nicht mehr gültig — es wurde nichts zurückgenommen": "This decision is no longer in force — nothing was reverted",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41237,6 +41241,8 @@ export default {
     "Name und Artikel widersprechen sich": "Ad ve ürün birbiriyle çelişiyor",
     "Name passt zu": "ad şununla eşleşiyor:",
     "Lager-Abgleich": "Depo karşılaştırması",
+    "Diese Rückmeldung ist nicht mehr offen — es wurde nichts übernommen": "Bu geri bildirim artık açık değil — hiçbir şey uygulanmadı",
+    "Diese Entscheidung ist nicht mehr gültig — es wurde nichts zurückgenommen": "Bu karar artık geçerli değil — hiçbir şey geri alınmadı",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -54982,6 +54988,8 @@ export default {
     "Name und Artikel widersprechen sich": "Nazwa i artykuł są ze sobą sprzeczne",
     "Name passt zu": "nazwa pasuje do",
     "Lager-Abgleich": "Uzgodnienie magazynu",
+    "Diese Rückmeldung ist nicht mehr offen — es wurde nichts übernommen": "Ta odpowiedź nie jest już otwarta — nic nie zostało przejęte",
+    "Diese Entscheidung ist nicht mehr gültig — es wurde nichts zurückgenommen": "Ta decyzja już nie obowiązuje — nic nie zostało cofnięte",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -68722,5 +68730,7 @@ export default {
     "Name und Artikel widersprechen sich": "Denumirea și articolul se contrazic",
     "Name passt zu": "denumirea corespunde cu",
     "Lager-Abgleich": "Reconcilierea depozitului",
+    "Diese Rückmeldung ist nicht mehr offen — es wurde nichts übernommen": "Acest răspuns nu mai este deschis — nu s-a preluat nimic",
+    "Diese Entscheidung ist nicht mehr gültig — es wurde nichts zurückgenommen": "Această decizie nu mai este valabilă — nu s-a anulat nimic",
   }
 };
