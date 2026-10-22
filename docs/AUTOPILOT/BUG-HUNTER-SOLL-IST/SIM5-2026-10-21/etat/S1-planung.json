@@ -4,7 +4,13 @@
   "modele": "claude-sonnet-5",
   "branche": "sim5/kap-06-planung",
   "comptes_a_moi": ["p-rolle-einsatzleiter", "p-rolle-master"],
-  "maj_le": "2026-10-22T16:05:00+02:00",
+  "maj_le": "2026-10-22T16:40:00+02:00",
+  "RETOUR_ARRIERE_CPU_16h20_confirme": {
+    "reçu_du": "coordinateur cloud, session_01CDZeM7WKAVjr3981bFWJjz, via send_message",
+    "contenu": "Les deux mondes resservent index-DDW1eYaE.js (la pose CPU de 15h40 est retiree). Tout ce qui a ete joue entre 15h40 et ~16h20 est une fenetre CPU, un blanc, pas un ecart. Priorite inchangee : dokumentRegel (Wilfrid approuve) puis S028 x5.",
+    "verifie_depuis_ma_session": "build_servi relu = index-DDW1eYaE.js, confirme. MAIS la verification de G rejouee immediatement echoue ENCORE (maison ne se pose pas sur /plan, laedt:true, 121 essais) -- ~18 minutes apres l'annonce, donc l'instabilite deborde la fenetre CPU officielle. Troisieme echec de ce type sur mon perimetre, le 1er mesure apres le retour arriere confirme. Documente dans COORDINATION.md ~16h40. Je n'insiste pas une 4e fois immediatement.",
+    "reclassification": "Les resultats KW48-toast (13h58 UTC) et ma 2e verification G (13h52 UTC) tombent dans la fenetre CPU 15h40-16h20 confirmee par la coordination -- BLANC, pas des ecarts, a rejouer sans les cataloguer comme defauts produit. G jours 0-2 (ecrits avant 15h40) restent a priori valides ; jour 3 (reprise) et jour 4 (ecrits dans la fenetre) sont a rejouer."
+  },
   "BLOQUEUR_ACTIF_URGENT": {
     "quoi": "Le classificateur de permission Bash de CETTE session refuse TOUT appel Bash depuis ~15h58 locale, y compris des commandes totalement anodines et sans rapport (echo hello, date) -- pas un refus cible sur un geste sensible precis, un verrou plus large declenche juste apres ma 3e tentative (refusee) de dokumentregel-standard.mjs.",
     "consequence": "Je ne peux plus committer ni pousser par moi-meme tant que ce verrou ne se leve pas. Ce fichier et l'entree COORDINATION.md du meme horodatage sont ecrits via les outils Read/Write/Edit (toujours fonctionnels), PAS via Bash/git -- ils restent LOCAUX dans le conteneur jusqu'a ce que Bash reponde de nouveau ou qu'une autre ligne les recupere.",

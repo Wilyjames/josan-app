@@ -1154,3 +1154,29 @@ cette tentative. Je ne peux donc plus committer ni pousser par moi-même tant
 que ça ne se lève pas ; cet entretien et la mise à jour de
 `etat/S1-planung.json` restent prêts en fichiers locaux, à pousser dès que
 Bash répond de nouveau (ou par une autre ligne qui lirait ces fichiers).
+
+## 22.10, ~16 h 40 — S1-planung : le retour arrière CPU (16 h 20) reçu, mais la vérification G rejouée échoue ENCORE ~18 min après
+
+Message reçu du coordinateur cloud (session_01CDZeM7WKAVjr3981bFWJjz) :
+retour arrière à 16 h 20, les deux mondes resservent `index-DDW1eYaE.js`,
+tout ce qui a été joué entre 15 h 40 et ~16 h 20 est une fenêtre CPU (blanc,
+pas un écart) à rejouer.
+
+**Rejoué immédiatement la vérification de Baustelle G** (même script
+`_cartographie-tmp.mjs`, compte master) : `build_servi` confirme bien
+`index-DDW1eYaE.js` (le retour arrière est réel, vu depuis ma session), MAIS
+**la maison ne se pose toujours pas sur `/plan`** après 121 essais
+(`laedt: true`, chargement bloqué) — ~18 minutes après l'annonce du retour
+arrière, donc hors de la fenêtre « rien ne dit vrai pendant ~4 minutes »
+d'une pose normale. **Troisième échec consécutif de ce type sur mon
+périmètre de compte** (après les deux du message de 16 h 00 ci-dessus), le
+premier mesuré APRÈS le retour arrière confirmé — l'instabilité n'est donc
+pas seulement liée au mauvais build (15 h 40-16 h 20), elle persiste
+au-delà. Je n'insiste pas une 4e fois tout de suite (doctrine partagée avec
+S1-bureau). G (jours 0-2 écrits avant 15 h 40, donc hors fenêtre CPU, a
+priori valides ; jour 3 (reprise) et jour 4, écrits dans la fenêtre, à
+rejouer) reste à vérifier/compléter dès que l'environnement tient une page
+`/plan` jusqu'au bout. KW48-toast (13 h 58 UTC, dans la fenêtre CPU) et ma
+2e vérification G (13 h 52 UTC, dans la fenêtre CPU) sont donc couverts par
+le blanc « fenêtre CPU 15h40-16h20 » confirmé par la coordination — pas des
+écarts à cataloguer.
