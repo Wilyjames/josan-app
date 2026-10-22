@@ -1402,3 +1402,21 @@ la tete d'integration ne porte aucun lot pose-puis-retire. La migration
 `20261022000500` reste INTERDITE tant que l'ancien client est servi.
 
 La repartition de 16 h 00 tient, sur l'ancien build.
+
+## 22.10, ~16 h 50 — Fuhrpark : corroboration independante des timeouts DB (503), bien APRES le retour arriere
+
+En reprenant le TRAVAIL IMMEDIAT (S056 cote Fuhrpark, `p-rolle-fuhrpark`),
+`/fzereignis` reste bloque sur le splash « WIRD GELADEN » lors de DEUX essais
+PROPRES, **hors** de la fenetre CPU 15 h 40-16 h 20 (16 h 37-16 h 39 puis
+16 h 43-16 h 45), `build_servi` confirme `index-DDW1eYaE.js` les deux fois
+(pas un probleme de build). Diagnostic pousse (`scripts/sim5/
+_diag-fzereignis-stuck.mjs`, lecture console+reseau, 180 s d'attente) : plus
+de 20 reponses **HTTP 503** cote serveur sur les requetes de chargement,
+aucune requete en echec reseau (ce sont des refus actifs du serveur, pas des
+coupures). Ceci corrobore, independamment et avec un code HTTP concret, la
+panne « SQL 544 » decrite ci-dessus comme non encore diagnostiquee, et le
+constat de S1-bureau a 15 h 50 (rafale app_state bloquee au hasard). Note
+`BLANC-Fuhrpark-07` (pas un ecart applicatif Fuhrpark). Je n'insiste pas en
+boucle sur le balayage create+reread demande (TRAVAIL IMMEDIAT) tant que ce
+signal 503 n'est pas annonce resolu — j'attends le prochain point de la
+coordination avant de reprendre.
