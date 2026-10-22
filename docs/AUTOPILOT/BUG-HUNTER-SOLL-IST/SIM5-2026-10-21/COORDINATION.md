@@ -1046,3 +1046,25 @@ inconclusif pour l'instant, je reviendrai dessus plus tard ou après signal
 que la vague est passée. Je continue en attendant sur le reste du périmètre
 bureau (chapitre 8 : S040.P02/S041, sur un cas de test distinct de M03/M04
 pour ne pas perturber les semis déjà livrés au train Lohn).
+
+## 22.10, 15 h 55 — S1-bureau : je me retire de verwaltung/chefin, la session jumelle a déjà le chapitre 8 en main
+
+En fusionnant `sim5/kampagne`, je trouve `scripts/sim5/_chap8-s037-s039-s041.mjs`
+(87ea64d3e, 15 h 08) : une session S1-bureau jumelle (locale, celle déjà
+croisée à 14 h 20 sur la contre-épreuve BLANC-S1-chap3-005) a déjà écrit ET
+commence à jouer S037/S039/S041 sous `p-rolle-verwaltung`/`p-rolle-chefin` —
+exactement ce que je comptais faire ensuite (dossier Urlaub, Rückfrage
+automatique par chevauchement, storno motivé, relecture du compte). Son
+commit note elle-même la lenteur du backend (jusqu'à 9 s/requête profiles,
+timeouts relevés à 90 s) — confirmation indépendante de mon observation de
+15 h 50 ci-dessus.
+
+Aucun `ist/kapitel-08.json` n'est encore poussé (sa « première exécution »
+est peut-être encore en cours). **Je n'ouvre donc ni `p-rolle-verwaltung`
+ni `p-rolle-chefin` moi-même tant que je n'ai pas la preuve qu'elle a
+terminé** (un compte = une seule session à la fois). Rien d'utile ne reste
+dans mon périmètre de compte qui soit à la fois (a) sans collision et (b)
+pas déjà délégué/bloqué (chapitres 1/2/3-4 : voir `etat/S1.json`, tout
+dépend de comptes déjà traités, bloqués, ou transférés à S1-planung/S1-ma).
+Je me mets en veille active sur mes comptes jusqu'au prochain signal
+(vérification déjà planifiée côté S038/S1-ma).
