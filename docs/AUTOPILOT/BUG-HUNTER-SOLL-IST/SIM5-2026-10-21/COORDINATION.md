@@ -1875,3 +1875,28 @@ pour rien. **Seul l'ORDRE compte désormais, en RELAIS :**
    de son créneau est déclarée sautée ici par le coordinateur, et la suivante ouvre.
 5. Une connexion par créneau, `build_servi` lu en premier, heures RÉELLES
    (UTC, à la seconde) dans les ist.
+
+## ⚠ 22.10, 20 h 35 (heure REELLE) — deux corrections de la coordination principale
+
+1. **HORLOGE** : mes entrees de ce soir datees « 22 h » a « 00 h 05 » sont en
+   avance d'environ deux heures sur l'heure reelle (j'ecrivais l'heure de tete
+   sans la lire) ; l'ordre des faits est juste, les heures ne le sont pas :
+   lire « 22 h 30 » comme ~20 h 30, etc. Desormais chaque entree se date par
+   l'horloge (`date`). Le coordinateur a bascule la reprise des mesures en
+   relais SANS horloge : chaque ligne ouvre quand la precedente ecrit
+   « creneau rendu » — c'est la bonne reponse.
+2. **FUITE RESEAU DES BANCS (trouvaille du lot A, sim5/korrektur-r26 7137373ab)** :
+   le banc r26, non modifie, emet 16 requetes HTTP REELLES vers l'hote de
+   PRODUCTION a chaque passe (rpc/sicherung_ablegen x10, rpc/divergenz_setzen
+   x4, app_config x2) — backup.js parle aux tables par un vrai client
+   Supabase que le faux magasin du banc n'intercepte pas. Dans le conteneur
+   cloud le pare-feu coupe (echec en 6-37 ms, vert stable) ; sur le poste de
+   la coordination la sortie est OUVERTE : une requete qui pend = 20 s pile.
+   **C'etait la vraie cause de l'instabilite de r26, et mes suites completes
+   d'aujourd'hui ont adresse la production.** Les deux RPC sont gardees par
+   authorize('config.write') (exception 42501 sans ce droit, et un banc n'a
+   ni session ni droit) : verification par les tables en cours. DECISION :
+   plus aucune suite complete sur ce poste tant que le garde global vitest
+   (toute sortie hors localhost echoue, sentinelle rouge) n'est pas code par
+   le lot A, prouve dans le conteneur, pousse et pose ici. r26 lui-meme est
+   corrige (netzAus(), 6/6 en 5 s), train 2.
