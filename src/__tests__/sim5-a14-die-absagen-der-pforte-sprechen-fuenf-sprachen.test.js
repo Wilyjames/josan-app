@@ -88,7 +88,7 @@ describe("A14 · les absages de la porte parlent cinq langues", () => {
     expect(constantes.length + interpolees.length).toBe(fabriques().length);
   });
 
-  it("④ cliquet : pas un refus en ligne non traduit DE PLUS que les onze mesurés le 22.10", () => {
+  it("④ cliquet, resserré sur l'état réparé : AUCUN refus en ligne ne reste muet", () => {
     const re = /throw new Error\(\s*"((?:[^"\\\\]|\\\\.)*)"\s*\)/g;
     const muets = [];
     let m;
@@ -102,10 +102,16 @@ describe("A14 · les absages de la porte parlent cinq langues", () => {
     // 18 `throw new Error(…)`, dont 13 à phrase constante — et ONZE d'entre
     // eux (sept phrases distinctes, « Projekt nicht gefunden » quatre fois)
     // ne sont dans AUCUNE des cinq langues. Deux seulement le sont.
-    // Ce n'est pas mon lot et je ne le masque pas : la mesure part à la
-    // coordination. Le cliquet interdit le DOUZIÈME et reste vert quand on
-    // répare les onze.
-    expect(muets.length, "refus en ligne sans leurs cinq langues : " + JSON.stringify(muets)).toBeLessThanOrEqual(11);
+    // POSÉES LE 23.10 sur ordre de la coordination : les HUIT phrases
+    // distinctes (onze occurrences) ont désormais leurs cinq langues, dans le
+    // vocabulaire déjà choisi par la maison — « X nicht gefunden » → « X
+    // introuvable », « … angeben » → « Indiquer … », « LN fehlt » → « LN
+    // manquant », Nachtrag → avenant, Variante → variante, Betreff → objet.
+    // Le cliquet est donc resserré de onze à ZÉRO. S'il rougit, c'est qu'un
+    // refus constant est né sans ses clés : son texte est dans le message
+    // d'échec, et le poser coûte une ligne par langue, en fin de bloc dans
+    // src/i18n.auto.js (périmètre i18n).
+    expect(muets.length, "refus en ligne sans leurs cinq langues : " + JSON.stringify(muets)).toBe(0);
   });
 
   it("⑤ le refus que le lot C a posé lui-même tient aussi ses cinq langues, QUAND il est là", () => {

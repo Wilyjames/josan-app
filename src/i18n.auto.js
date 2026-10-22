@@ -13767,7 +13767,15 @@ export default {
     "Version nicht geprüft": "Version non vérifiée",
     "Der Plan dieser Woche liegt diesem Reiter nicht vor.": "Le plan de cette semaine n'est pas disponible dans cet onglet.",
     "Keine Berechtigung: einen Punkt der Checkliste zeichnet nur ab, wer Projekte schreiben darf.": "Pas d'autorisation : un point de la checklist n'est visé que par qui a le droit d'écrire les projets.",
-    "Dieser Punkt hat keinen Schlüssel: ohne ihn wüsste niemand, was abgezeichnet wurde.": "Ce point n'a pas de clé : sans elle, personne ne saurait ce qui a été visé."
+    "Dieser Punkt hat keinen Schlüssel: ohne ihn wüsste niemand, was abgezeichnet wurde.": "Ce point n'a pas de clé : sans elle, personne ne saurait ce qui a été visé.",
+    "Titel oder Projekt-Nr angeben": "Indiquer un titre ou un n° de projet",
+    "Projekt nicht gefunden": "Projet introuvable",
+    "Grund angeben — die Löschung wird protokolliert": "Indiquer un motif — la suppression est consignée",
+    "Variante nicht gefunden": "Variante introuvable",
+    "Kunde angeben": "Indiquer le client",
+    "Projekt fehlt": "Projet manquant",
+    "Betreff angeben": "Indiquer l'objet",
+    "Nachtrag nicht gefunden": "Avenant introuvable"
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27515,7 +27523,15 @@ export default {
     "Version nicht geprüft": "Version not checked",
     "Der Plan dieser Woche liegt diesem Reiter nicht vor.": "The plan for this week is not available in this tab.",
     "Keine Berechtigung: einen Punkt der Checkliste zeichnet nur ab, wer Projekte schreiben darf.": "No permission: a checklist point is only signed off by someone allowed to write projects.",
-    "Dieser Punkt hat keinen Schlüssel: ohne ihn wüsste niemand, was abgezeichnet wurde.": "This point has no key: without it, nobody would know what was signed off."
+    "Dieser Punkt hat keinen Schlüssel: ohne ihn wüsste niemand, was abgezeichnet wurde.": "This point has no key: without it, nobody would know what was signed off.",
+    "Titel oder Projekt-Nr angeben": "Give a title or a project no.",
+    "Projekt nicht gefunden": "Project not found",
+    "Grund angeben — die Löschung wird protokolliert": "Give a reason — the deletion is logged",
+    "Variante nicht gefunden": "Variant not found",
+    "Kunde angeben": "Give a customer",
+    "Projekt fehlt": "Project missing",
+    "Betreff angeben": "Give a subject",
+    "Nachtrag nicht gefunden": "Addendum not found"
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41263,7 +41279,15 @@ export default {
     "Version nicht geprüft": "Sürüm doğrulanmadı",
     "Der Plan dieser Woche liegt diesem Reiter nicht vor.": "Bu haftanın planı bu sekmede mevcut değil.",
     "Keine Berechtigung: einen Punkt der Checkliste zeichnet nur ab, wer Projekte schreiben darf.": "Yetki yok: kontrol listesindeki bir nokta yalnızca projeleri yazma yetkisi olan biri tarafından onaylanır.",
-    "Dieser Punkt hat keinen Schlüssel: ohne ihn wüsste niemand, was abgezeichnet wurde.": "Bu noktanın anahtarı yok: onsuz kimse neyin onaylandığını bilemez."
+    "Dieser Punkt hat keinen Schlüssel: ohne ihn wüsste niemand, was abgezeichnet wurde.": "Bu noktanın anahtarı yok: onsuz kimse neyin onaylandığını bilemez.",
+    "Titel oder Projekt-Nr angeben": "Bir başlık veya proje no. belirtin",
+    "Projekt nicht gefunden": "Proje bulunamadı",
+    "Grund angeben — die Löschung wird protokolliert": "Bir gerekçe belirtin — silme kaydedilir",
+    "Variante nicht gefunden": "Varyant bulunamadı",
+    "Kunde angeben": "Müşteri belirtin",
+    "Projekt fehlt": "Proje eksik",
+    "Betreff angeben": "Konu belirtin",
+    "Nachtrag nicht gefunden": "Ek bulunamadı"
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55017,7 +55041,15 @@ export default {
     "Version nicht geprüft": "Wersja niesprawdzona",
     "Der Plan dieser Woche liegt diesem Reiter nicht vor.": "Plan tego tygodnia nie jest dostępny w tej zakładce.",
     "Keine Berechtigung: einen Punkt der Checkliste zeichnet nur ab, wer Projekte schreiben darf.": "Brak uprawnień: punkt listy kontrolnej zatwierdza tylko ten, kto może zapisywać projekty.",
-    "Dieser Punkt hat keinen Schlüssel: ohne ihn wüsste niemand, was abgezeichnet wurde.": "Ten punkt nie ma klucza: bez niego nikt nie wiedziałby, co zostało zatwierdzone."
+    "Dieser Punkt hat keinen Schlüssel: ohne ihn wüsste niemand, was abgezeichnet wurde.": "Ten punkt nie ma klucza: bez niego nikt nie wiedziałby, co zostało zatwierdzone.",
+    "Titel oder Projekt-Nr angeben": "Podaj tytuł lub nr projektu",
+    "Projekt nicht gefunden": "Nie znaleziono projektu",
+    "Grund angeben — die Löschung wird protokolliert": "Podaj powód — usunięcie zostanie zapisane",
+    "Variante nicht gefunden": "Nie znaleziono wariantu",
+    "Kunde angeben": "Podaj klienta",
+    "Projekt fehlt": "Brak projektu",
+    "Betreff angeben": "Podaj temat",
+    "Nachtrag nicht gefunden": "Nie znaleziono aneksu"
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -68766,6 +68798,14 @@ export default {
     "Version nicht geprüft": "Versiune neverificată",
     "Der Plan dieser Woche liegt diesem Reiter nicht vor.": "Planul acestei săptămâni nu este disponibil în această filă.",
     "Keine Berechtigung: einen Punkt der Checkliste zeichnet nur ab, wer Projekte schreiben darf.": "Fără permisiune: un punct din lista de verificare este avizat doar de cine are dreptul să scrie proiecte.",
-    "Dieser Punkt hat keinen Schlüssel: ohne ihn wüsste niemand, was abgezeichnet wurde.": "Acest punct nu are cheie: fără ea, nimeni nu ar ști ce a fost avizat."
+    "Dieser Punkt hat keinen Schlüssel: ohne ihn wüsste niemand, was abgezeichnet wurde.": "Acest punct nu are cheie: fără ea, nimeni nu ar ști ce a fost avizat.",
+    "Titel oder Projekt-Nr angeben": "Indică un titlu sau un nr. de proiect",
+    "Projekt nicht gefunden": "Proiect negăsit",
+    "Grund angeben — die Löschung wird protokolliert": "Indică un motiv — ștergerea este consemnată",
+    "Variante nicht gefunden": "Variantă negăsită",
+    "Kunde angeben": "Indică clientul",
+    "Projekt fehlt": "Proiect lipsă",
+    "Betreff angeben": "Indică subiectul",
+    "Nachtrag nicht gefunden": "Act adițional negăsit"
   }
 };

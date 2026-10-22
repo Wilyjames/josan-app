@@ -2057,3 +2057,54 @@ d'autres bancs citent. **Mais ce n'est pas trois, c'est onze**, et le dire
 faux était pire que de ne rien dire. À la coordination d'en faire un ABW :
 `ABW-PROJEKTE-REFUS-MUETS` (onze jets sans leurs cinq langues) et
 `ABW-PROJEKTE-REFUS-INTERPOLES` (quatre refus qu'aucune clé ne peut attraper).
+
+---
+
+## 23.10.2026 · les huit clés des refus de `projekte/repository.js` — posées
+
+L'ordre est donné. Les **onze** occurrences muettes se ramènent à **huit phrases
+distinctes** (`Projekt nicht gefunden` revient quatre fois) : ce sont donc huit
+clés, et non onze, que j'ai posées en fin de chacun des cinq blocs.
+
+**Le vocabulaire n'est pas inventé : il est relevé dans le dictionnaire.**
+`X nicht gefunden` → « X introuvable / not found / bulunamadı / Nie znaleziono X
+/ X negăsit » (d'après `Dokument nicht gefunden`). `… angeben` → « Indiquer … /
+Give … / Podaj … / Indică … / … belirtin » (d'après `Grund und Schicht
+angeben`). `Projekt fehlt` suit `LN fehlt` → « Projet manquant / Project missing
+/ Brak projektu / Proiect lipsă / Proje eksik ». Et les noms suivent ceux que la
+maison a déjà choisis : `Nachtrag` → **avenant / addendum / aneks / act
+adițional / ek**, `Variante` → **variante / variant / wariant / variantă /
+varyant**, `Betreff` → **objet / subject / temat / subiect / konu**, `Kunde` →
+**client / customer / klient / client / müşteri**.
+
+Les phrases allemandes sont **prises dans le code**, pas retapées : le tiret
+cadratin de `Grund angeben — die Löschung wird protokolliert` et le point de
+`Projekt-Nr` survivent ainsi tels quels.
+
+**Mesure après le geste : `MUETS QUI RESTENT : 0`** sur les treize refus en
+ligne du fichier. 13222 clés dans chacune des cinq langues — aucune en retard.
+Gardes rejouées une à la fois : `i18n.coverage` 10/10, `i18n.doublons` 5/5,
+`i18n.logik` 7/7, `audit-sprache-schluessel` 4/4. Les deux bancs qui citent ces
+phrases allemandes : `banc-spielen` **164/164**, `lauf500.familie15` **46/46** —
+normal, je n'ai **touché aucun mot allemand**, seulement ajouté leurs
+traductions. Gate Sweep **4206 · 0 · 3197 · 68**.
+
+**Le cliquet est resserré de onze à ZÉRO** (clause ④ de
+`sim5-a14-die-absagen-der-pforte-sprechen-fuenf-sprachen`, 6/6). Un cliquet
+laissé à onze aurait laissé passer un douzième refus muet. S'il rougit, le texte
+fautif est dans le message d'échec et le poser coûte une ligne par langue.
+
+### Et je corrige encore un chiffre de ma main
+
+J'ai écrit **« sept phrases distinctes »** — dans `COORDINATION.md`, dans le
+message du commit `7508a929a` et dans la ligne `ABW-PROJEKTE-REFUS-MUETS` de
+`ROUTAGE.jsonl`. **C'est huit.** J'avais compté la liste à l'œil au lieu de la
+faire compter. Onze occurrences, **huit** distinctes. Deux chiffres faux de ma
+main en une nuit sur la même famille : les deux fois parce que j'ai lu une liste
+au lieu de la mesurer. La leçon est écrite ici pour que la troisième n'arrive
+pas — **une liste se compte avec `new Set`, pas avec les yeux.**
+
+Ce qui n'est **pas** fait, et reste nommé : `ABW-PROJEKTE-REFUS-INTERPOLES`, les
+quatre refus qui portent leur `drole` **dans** le texte. Aucune clé ne peut les
+attraper, et les corriger change le message de quatre portes existantes : c'est
+au lot projekte de le décider. Le cliquet ⑥ en tient le compte à quatre.
