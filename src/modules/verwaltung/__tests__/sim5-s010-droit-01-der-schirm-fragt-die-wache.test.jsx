@@ -86,6 +86,17 @@ const ACTIONS = {
 
 const actionsVues = (m) => Object.keys(ACTIONS).filter((k) => ACTIONS[k](m));
 
+/** LES MOTS DE L'ECRAN, pas sa graphie de balises. Le libelle du domaine
+ *  s'ecrit « Personalakte & Verwaltung » : HTML l'ecrit « &amp; », et une
+ *  comparaison faite sur le markup brut dirait « le mot manque » alors qu'il
+ *  est la, lettre pour lettre, sous les yeux. On relit donc le markup comme
+ *  un navigateur le rend. Aucune assertion n'est affaiblie : c'est la MEME
+ *  phrase, cherchee la ou elle se lit. */
+const worte = (m) => String(m)
+  .replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+  .replace(/&quot;/g, '"').replace(/&#x27;/g, "'")
+  .replace(/&amp;/g, "&");
+
 /** Le mot EXACT de la garde, pour la session posee a l'instant. */
 const wortDerWache = () => torWache("verwaltung")(PORTE);
 
@@ -120,12 +131,21 @@ describe("SIM5 · S010-DROIT-01 — l'ecran du registre interroge la garde qu'il
 
     const m = schirm();
     // LE MOT EXACT DE LA GARDE, dans l'ecran, avant le clic.
-    expect(m, "le refus s'affiche A DEMEURE, en toutes lettres").toContain(refus);
+    expect(worte(m), "le refus s'affiche A DEMEURE, en toutes lettres").toContain(refus);
     // …ET AUCUN des quatre gestes. « Speichern » n'a pas de ligne propre ici :
     // il ne vit que dans le formulaire, et les DEUX seules portes qui
     // l'ouvrent (« ＋ Typ » et « ✎ ») sont fermees.
     expect(actionsVues(m), "aucun geste d'ecriture offert").toEqual([]);
     expect(m, "pas de bouton « Speichern » non plus").not.toContain("btn-prim fp-einst-btn");
+    // A DEMEURE veut dire DEUX choses, et les deux se mesurent : la phrase est
+    // posee dans le corps de la section, AVANT le registre (pas un toast qui
+    // passe), et elle porte une graphie que la maison PEINT deja
+    // (`.hint.orange`, styles.js:5240, les deux themes) — pas une classe
+    // inventee ici, que personne ne verrait.
+    expect(m, "le refus porte son ancre de sonde").toContain('data-testid="verwaltung-schreibwache-refus"');
+    expect(m, "…et la graphie d'avertissement de la maison").toContain('class="hint orange"');
+    expect(m.indexOf('data-testid="verwaltung-schreibwache-refus"'),
+      "le refus se lit AVANT le registre, pas apres").toBeLessThan(m.indexOf("<table"));
   });
 
   it("③ HORS SESSION, l'ecran se tait exactement comme la garde (torwache.js:70-78)", () => {
@@ -154,7 +174,7 @@ describe("SIM5 · S010-DROIT-01 — l'ecran du registre interroge la garde qu'il
       const refus = wortDerWache();
       expect(refus, `la garde refuse ${r}`).toBeTruthy();
       const m = schirm();
-      expect(m, `l'ecran dit le mot de la garde pour ${r}`).toContain(refus);
+      expect(worte(m), `l'ecran dit le mot de la garde pour ${r}`).toContain(refus);
       expect(actionsVues(m), `aucun geste d'ecriture pour ${r}`).toEqual([]);
     }
   });
@@ -170,7 +190,7 @@ describe("SIM5 · S010-DROIT-01 — l'ecran du registre interroge la garde qu'il
     expect(refus, "la garde suit la surcharge").toBeTruthy();
 
     const m = schirm();
-    expect(m, "l'ecran suit la garde, pas la matrice figee").toContain(refus);
+    expect(worte(m), "l'ecran suit la garde, pas la matrice figee").toContain(refus);
     expect(actionsVues(m)).toEqual([]);
 
     // …et la surcharge levee, l'ecran revient tel quel.
