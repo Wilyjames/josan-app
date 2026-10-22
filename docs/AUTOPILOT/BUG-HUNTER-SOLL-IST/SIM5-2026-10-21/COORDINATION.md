@@ -429,3 +429,22 @@ fin de fichier + remplacements ligne pour ligne — O2 y a ajouté
 en place ; neuf bancs recalés et `LIENS-PLAN.json` régénéré. À l'intégration
 de ce lot, la coordination relira les neuf bancs recalés contre la règle « on
 ne masque jamais un rouge ».
+
+**22.10, 07 h 05 — une faute de la coordination, réparée en dix minutes.**
+La vague 2 était partie avec « KW48 » dans son brief, avant que la fixture ne
+tranche pour la KW45. J'ai voulu corriger les cinq trains en vol par message :
+un agent de Workflow n'a pas de boîte aux lettres, et chaque message a
+**démarré un double** du train sur le même compte. Les doubles arrêtés aussitôt,
+les originaux tombés avec eux (transcripts muets depuis 07:00:39), le Workflow
+arrêté et relancé avec le brief corrigé. Aucune trace d'écran à reprendre :
+les trains n'avaient que trois minutes, en lecture. **Règle** : on ne parle
+jamais à un agent de Workflow en cours ; on arrête, on corrige, on relance —
+et un fait qui peut changer s'écrit dans la loi que l'agent relit, pas dans son
+brief.
+
+**07 h 10 — dix lignes de mesure en cours** : vague 2 (Unterkunft,
+Fahrgemeinschaft, Material, Kraftstoff, QM) sur la KW45 ; S1-planung (A/B/C
+reportés sur la KW45, catalogue, équipes) ; S1-bureau (X04 sur l'octobre clos,
+puis le diagnostic S010 sur la bonne ancre) ; S1-ma (la file des salariés,
+S073 d'abord) ; trains LN et Fuhrpark. Correcteurs : O1 (cloisonnement dans la
+coque), O4 (règle d'écran S010), O5 (l'ancre de MachbarkeitPanel).
