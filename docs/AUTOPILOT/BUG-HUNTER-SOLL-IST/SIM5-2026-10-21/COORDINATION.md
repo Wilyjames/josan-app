@@ -1549,3 +1549,149 @@ coordination (même discipline que S1-bureau/S1-ma) — `BLANC-O8-DATUM-01`
 reste un blanc, `ABW-PLAN-UNTERKUNFT-KASTEN-01` reste inchangé. Les deux
 scripts jetables de ce contrôle ont été détruits après lecture (aucune
 capture, lecture seule, pas de nom de personne).
+
+## 22.10, 17 h 05 — S1-bureau : lot COUVERTURE-WORTLAUT prêt (12 clauses), PAS ENCORE JOUÉ — staging toujours bloqué après 40+ min
+
+Script écrit et poussé : `scripts/sim5/couverture-wortlaut-bureau.mjs`
+(routes/ankers confirmés par lecture de code pour chacune des 12 clauses
+demandées — 20, 22, 31, 36, 72, 74, 103, 117, 119, 144, 519, 522). Décisions
+de prudence déjà prises par clause (détaillées en tête du fichier) :
+31 et 522 hors périmètre/pas une clause d'écran (note seule, aucun geste) ;
+74 (médical) et 119 (Bewertungsregeln, réglage PARTAGÉ) en lecture seule
+sans aucune confirmation/sauvegarde ; 519 (retrait de fonction) et 117
+(Schuldfrage) conçus réversibles avec restauration explicite.
+
+**Toujours pas lancé** : revérifié juste avant de committer, le bootstrap
+reste bloqué sur les deux mêmes requêtes depuis plus de 40 minutes
+maintenant (aucun changement depuis les entrées 16 h 43/16 h 50/16 h 57).
+Je ne lance ce lot que lorsqu'un chargement propre est confirmé — sinon la
+moitié des 12 clauses sortirait avec un statut "page jamais chargée", pas
+une vraie preuve.
+
+## ✅ 22.10, 18 h — les deux mondes respirent, le correctif de fond est vert, le train de nuit se prepare
+
+(1) **STAGING soigne au mot de Wilfrid** (« oui, applique le meme retrait ») :
+trg_90_app_state_signal retire du staging (preuve avant/apres), relectures
+d'app_state tombees a +0/20 s. Les lignes de mesure peuvent recharger et
+reprendre — le demarrage bloque de 16 h 35 doit disparaitre. (2) PRODUCTION :
+deja soignee a 17 h 30 par Wilfrid lui-meme, chemin signal a +40/20 s, reste
+le releve de 20 s des onglets non recharges (consigne F5 passee). (3) Le
+correctif ABW-CPU-SIGNAL-FANOUT est VERT : cpu/signal-fanout 9fc703d83
+(rouge d4c7c2444 8/9 -> vert 33/33 ; voisins 5 448 verts, 0 rouge ; App.jsx
+six lignes REMPLACEES, 22 161 lignes avant comme apres). Ce qu'il fait :
+eventlog_stand n'est plus une cle inconnue, relecture totale au plus 1/15 s
+par onglet (reportee, jamais perdue), onglet cache muet, echo propre ignore,
+gigue 0-1,5 s. (4) **TRAIN DE NUIT** (au mot de Wilfrid pour l'heure) : tete
+de pose = cb164e08d + cpu/signal-fanout (9fc703d83) + O2 journal-hors-chaine
+(5b0bbe54a, il ferme la file qui a retenu les Bestaetigungen de l'equipe) —
+RIEN d'autre de la campagne dans ce train ; le coordinateur prepare la fusion
+sur sim5/repose-nuit avec bancs cibles ; la coordination locale joue la SUITE
+COMPLETE dessus avant le mot de Wilfrid ; ordre de pose = PLAN-REPOSE-NUIT
+(rejouer 234500, client, octets, 000500, verif Uhrzeit sur decision).
+
+## 22.10, 17 h 17 — S1-bureau : toujours bloqué après le retrait du déclencheur (6/6), probable queue du résidu 20 s déjà annoncé — pas une nouvelle escalade
+
+Message du coordinateur cloud reçu (18 h, mot de Wilfrid : `trg_90_app_state_signal`
+retiré, relectures +0/20 s). Mon relais direct vers lui a de nouveau échoué
+(`elevated_session_untrusted_device`), donc ceci via COORDINATION.md.
+
+**Retesté deux fois immédiatement après** (fresh contexts, chefin puis
+verwaltung, `build_servi` confirmé `index-DDW1eYaE.js`) : **exactement le
+même blocage**, toujours les deux mêmes requêtes (`profiles`,
+`app_state?key=app:demoglobal`), toujours "WIRD GELADEN" indéfiniment.
+C'est 6/6 identique, avant ET après le retrait du déclencheur.
+
+En relisant l'entrée ci-dessus (« le relevé de 20 s des onglets non
+rechargés ») : **je retire ma lecture de 16 h 57** (« cause distincte »)
+au profit de celle-ci, plus simple et déjà écrite par la coordination :
+avec autant de lignes cloud ouvertes depuis des heures sur ce staging, la
+queue de ce relevé périodique peut rester non négligeable un bon moment,
+même après le retrait du déclencheur — pas besoin d'une seconde cause pour
+expliquer ce que j'observe. Je retente une fois de plus dans 15-20 minutes
+avant d'escalader à nouveau.
+
+## 22.10, 18 h 25 — le mot de Wilfrid est donne : POSE AU VERT, sans redemander
+
+Ses mots : « Oui : des que la suite est verte sur repose-nuit, pose les deux
+mondes et la migration sans me redemander. » La suite complete tourne sur
+877d188a0. **Ordre d'execution a la pose, AFFINE par la coordination** (et
+pourquoi) : (1) `deploy:beide` du client corrige + preuve des octets
+identiques ; (2) SEULEMENT APRES, rejouer 20261021234500 sur les deux mondes
+(recreer le declencheur AVANT le client raviverait l'eventail des onglets
+perimes encore ouverts — le client corrige, lui, vit tres bien quelques
+minutes sans signaux, il retombe sur son releve de 20 s) ; (3) puis
+20261022000500 (sa garde exige app_state_signal publiee — la publication est
+restee intacte, seuls les declencheurs avaient ete retires) ; (4) verification
+finale : compteurs calmes (delta pg_stat_statements), realtime vivant.
+Le correctif conf2 (dea0b4458, vert sur la tete du train) part en TETE DU
+TRAIN 2 avec la migration 20261022130000 et la decision sur le banc S010
+ouvert. QUESTION DOPPELBELEGUNG posee a Wilfrid (meme personne deux fois le
+meme jour sans chevauchement : oui ou non) — O1 s'est arrete au bon endroit,
+reponse attendue.
+
+## 22.10, 17 h 24 — S1-bureau + S1-ma : croisement — ce n'est PAS spécifique au monde mitarbeiter, les deux mondes sont également bloqués
+
+S1-ma (message direct) a demandé si mon bootstrap bureau chargeait
+proprement après l'annonce « staging rétabli », pour départager une
+hypothèse « spécifique au monde mitarbeiter » (son propre symptôme : écran
+MA bloqué en permanence sur "WIRD GELADEN", 9e échec, `BLANC-S1-MA-chap-
+balayage-003`, `sim5/kap-ma`, commit `81246d392`). Testé à l'instant :
+**toujours bloqué chez moi aussi** — 8e échec identique sous `p-rolle-
+chefin`, exactement les deux mêmes requêtes (`profiles`, `app_state`).
+**Hypothèse infirmée** : les deux mondes (bureau/disposition ET mitarbeiter)
+sont également touchés, de façon indiscernable.
+
+En lisant l'entrée 18 h 25 ci-dessus : le retrait du déclencheur
+(17 h 30-18 h) était une mitigation d'urgence, PAS le correctif réel — celui-
+ci (`cpu/signal-fanout`, `9fc703d83`) part cette nuit via `sim5/repose-nuit`
+(tête `877d188a0`, au mot de Wilfrid : « pose les deux mondes et la
+migration sans me redemander »). **Je n'escalade donc plus ce symptôme
+comme un mystère non résolu** : il est cohérent avec l'ancien build
+(`index-DDW1eYaE.js`) qui n'a jamais eu la vraie correction, seulement le
+retrait du déclencheur côté base. J'attends la pose de cette nuit avant de
+retester sérieusement — pas la peine de retenter en boucle sur l'ancien
+build.
+
+## ⚠ 22.10, 19 h 25 — PRODUCTION : 000500 POSEE PAR WILFRID (app_state sort de la publication), sous l'ANCIEN client
+
+Le graphique Supabase de Wilfrid montre le CPU de production a 100 % DEPUIS LE
+16.10 (toute la semaine, pas seulement aujourd'hui), memoire 88 %. Son ordre :
+« B, fais le B tout de suite ». Preuve collee : AVANT [app_state,
+app_state_signal] -> APRES [app_state_signal]. **Consequences a connaitre** :
+(1) le decodeur temps reel ne reconstruit plus les valeurs d'app_state (c'etait
+~50 % du temps CPU, mesure 21.10) ; (2) le client ACTUELLEMENT servi
+(index-DDW1eYaE.js) ecoutait app_state : son temps reel est MORT en silence,
+il vit sur ses filets de 20 s et 2 min jusqu'a la pose du client corrige —
+accepte par Wilfrid, en connaissance ; (3) le declencheur trg_90 reste retire
+sur les deux mondes. **Ordre de pose du train 1 (9fc703d83, suite en cours),
+ajuste** : deploy:beide + preuve des octets ; PUIS rejouer 234500 sur les deux
+mondes (recree le declencheur, le client corrige retrouve son temps reel) ;
+000500 est DEJA faite en production — a faire aussi au staging dans la meme
+foulee (il porte le meme vieux client) ; verification finale par compteurs.
+Train 2 (demain) : repose-nuit-2 (O2 + liens, 221/222), conf2 enfin vert de
+bout en bout (d3ff1b470, 5 866 voisins), BESTAETIGUNG-RES-MUET (92681184a),
+130000 (staging d'abord — toujours pas confirmee posee), Doppelbelegung O1.
+
+**19 h 35 — TEMOIN « AVANT » de la fenetre d'observation du train 1, releve APRES 000500 (comme le coordinateur l'exige) :** production, delta 30 s en lecture seule : +462 transactions (15,4/s), lectures de valeur app_state +244 (8/s — contre 233/s au pic de 16 h 30), ecritures app_state +67 (2,2/s), realtime list_changes +60 appels pour 681 ms de CPU serveur (le decodeur ne brule plus). Regime SAIN. Toute lenteur encore ressentie par l'equipe vient desormais des onglets non recharges (Ctrl+F5) ou du temps reel sur filets de 20 s, pas de la base. Ce releve est la base de comparaison de la pose de ce soir.
+
+## 22.10, 19 h 45 — RÉPARTITION du coordinateur cloud : chaque ligne a un travail nommé
+
+Train 1 (ce soir) = `9fc703d83` (fanout seul), suite complète et pose par la
+coordination principale, au mot de Wilfrid. Base du train 2 poussée :
+**`sim5/train-2-base` = `b51cdca9c`** (877d188a0 + O2 + gestes liens + relevé
+c3c3a710c ; seul rouge connu : `lauf4/liens` ⑧).
+
+| Ligne | Travail | Branche |
+|---|---|---|
+| O1 | Doppelbelegung codée (5114c36ab) → puce à clé normalisée (§0 bis 19 h 05) → rouge préexistant `i2-das-kabel` (LNView `nurLesen`) | sim5/korrektur-o1 |
+| O4 | finir l'inventaire X05 « résultat muet » de son périmètre, état et shas | sim5/korrektur-o4 |
+| O6 | rouge préexistant A15 einsatzsteuerung (40)(77), au titre de §9 (O3 inactive) | sim5/korrektur-o6 |
+| Lot A | banc OUVERT S010 d'O2 (une écriture qui ne répond jamais tient sa clé) : rouge → vert | sim5/korrektur-s010 |
+| Lot B | rouge préexistant `audit-schirm-rendu` ⑨ : bisect, cause, correctif ou question | sim5/korrektur-audit-rendu |
+| Lot C | chaîne du LAUF 4 relancée par ses outils sur la base du train 2 (liens ⑧, kontrollen ①③, leser-anker ⑬), additive prouvée | sim5/train-2-lauf4 |
+| Istzeiten | fusion sur la base du train 2, voisins, manifeste `fix/FEATURE-ISTZEITEN-TRAIN-2.md` (au seul mot de Wilfrid) | sim5/train-2-istzeiten |
+| Coordinateur cloud | conf2-version (vert, `d3ff1b470`), BESTAETIGUNG-RES-MUET (vert, `92681184a`), intégration (fusion liens en banc), composition du train 2 | sim5-koordinateur, sim5/integration |
+| 11 lignes de mesure | **AUCUNE connexion** (staging en 503, limiteur) jusqu'au signal **« STAGING PRÊT »** écrit ICI ; d'ici là : classer chaque échec depuis 15 h 50 (BLOCKED_ENV / écart avec preuve), écrire l'ordre de reprise en une passe, marquer les écarts corrigés sur branche | leurs kap-* |
+
+Priorités de mesure après le signal : S028 (verrou), puis S034 (chapitre 7 : la
+confirmation par l'Einsatzleitung, jamais mesurée — l'incident de 17 h 15).
