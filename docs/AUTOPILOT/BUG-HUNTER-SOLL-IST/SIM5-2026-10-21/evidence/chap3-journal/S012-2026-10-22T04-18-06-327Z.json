@@ -1,0 +1,450 @@
+{
+  "quand": "2026-10-22T04:15:42.133Z",
+  "S012": {
+    "p-sim5-m01": {
+      "ma": "p-sim5-m01",
+      "nom": "Alice Muster",
+      "type": "Prüfungsschein 150 SA Sakra",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": true,
+        "grund": "clic sur [data-anker=ma-tab-profil]",
+        "onboarding_ferme_pendant_attente": false,
+        "fenetres_fermees": [],
+        "attente_ms": 6311
+      },
+      "onboarding_vu": false,
+      "attente_pose": {
+        "ok": true,
+        "n": 1,
+        "versuche": 1
+      },
+      "avant": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "toast": "Nachweis gespeichert",
+      "apres_sans_reload": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "ligne_visible_sans_reload": true,
+      "nav_apres_reload": {
+        "ok": true,
+        "grund": "clic sur [data-anker=ma-tab-profil]",
+        "onboarding_ferme_pendant_attente": false,
+        "fenetres_fermees": [],
+        "attente_ms": 3980
+      },
+      "apres_reload": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "ligne_persiste_apres_reload": true,
+      "unterweisungen_texte": "🛡\nMEINE UNTERWEISUNGEN & SCHULUNGEN\nWas die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12).\nNoch keine Unterweisung eingetragen.",
+      "ecritures": [
+        {
+          "horodatage": "2026-10-22T04:15:51.664Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:15:51.699Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:15:52.748Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:15:58.090Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:15:58.150Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        }
+      ]
+    },
+    "p-sim5-m02": {
+      "ma": "p-sim5-m02",
+      "nom": "Benoit Muster",
+      "type": "Prüfungsschein 100 SI Sicherungsposten",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": true,
+        "grund": "clic sur [data-anker=ma-tab-profil]",
+        "onboarding_ferme_pendant_attente": true,
+        "fenetres_fermees": [],
+        "attente_ms": 10496
+      },
+      "onboarding_vu": true,
+      "attente_pose": {
+        "ok": true,
+        "n": 1,
+        "versuche": 1
+      },
+      "avant": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nNoch keine Nachweise hinterlegt.\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "toast": "Nachweis gespeichert",
+      "apres_sans_reload": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 100 SI Sicherungsposten\n2027-11-02\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "ligne_visible_sans_reload": true,
+      "nav_apres_reload": {
+        "ok": true,
+        "grund": "clic sur [data-anker=ma-tab-profil]",
+        "onboarding_ferme_pendant_attente": false,
+        "fenetres_fermees": [],
+        "attente_ms": 4924
+      },
+      "apres_reload": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 100 SI Sicherungsposten\n2027-11-02\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "ligne_persiste_apres_reload": true,
+      "unterweisungen_texte": "🛡\nMEINE UNTERWEISUNGEN & SCHULUNGEN\nWas die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12).\nNoch keine Unterweisung eingetragen.",
+      "ecritures": [
+        {
+          "horodatage": "2026-10-22T04:16:06.333Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:06.349Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:06.367Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:06.369Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:06.393Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:06.399Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:06.404Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:06.406Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:06.411Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:13.602Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/stammdaten_fichen_lesen",
+          "statut": 403
+        },
+        {
+          "horodatage": "2026-10-22T04:16:13.722Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:14.173Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:14.229Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:15.160Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:20.040Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:20.056Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:20.064Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:20.086Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:20.087Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:20.090Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:20.090Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:20.090Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:20.099Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:21.733Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:21.738Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        }
+      ]
+    },
+    "p-sim5-m03": {
+      "ma": "p-sim5-m03",
+      "nom": "Cem Muster",
+      "type": "Prüfungsschein 150 SA Sakra",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": true,
+        "grund": "clic sur [data-anker=ma-tab-profil]",
+        "onboarding_ferme_pendant_attente": true,
+        "fenetres_fermees": [],
+        "attente_ms": 10037
+      },
+      "onboarding_vu": true,
+      "attente_pose": {
+        "ok": true,
+        "n": 1,
+        "versuche": 1
+      },
+      "avant": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nNoch keine Nachweise hinterlegt.\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "toast": "Nachweis gespeichert",
+      "apres_sans_reload": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "ligne_visible_sans_reload": true,
+      "nav_apres_reload": {
+        "ok": true,
+        "grund": "clic sur [data-anker=ma-tab-profil]",
+        "onboarding_ferme_pendant_attente": false,
+        "fenetres_fermees": [],
+        "attente_ms": 4925
+      },
+      "apres_reload": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "ligne_persiste_apres_reload": true,
+      "unterweisungen_texte": "🛡\nMEINE UNTERWEISUNGEN & SCHULUNGEN\nWas die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12).\nNoch keine Unterweisung eingetragen.",
+      "ecritures": [
+        {
+          "horodatage": "2026-10-22T04:16:40.432Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/stammdaten_fichen_lesen",
+          "statut": 403
+        },
+        {
+          "horodatage": "2026-10-22T04:16:41.086Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:41.087Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:41.201Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:42.171Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:49.236Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:16:49.286Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        }
+      ]
+    },
+    "p-sim5-m04": {
+      "ma": "p-sim5-m04",
+      "nom": "Daria Muster",
+      "type": "Prüfungsschein 100 SI Sicherungsposten",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": true,
+        "grund": "clic sur [data-anker=ma-tab-profil]",
+        "onboarding_ferme_pendant_attente": true,
+        "fenetres_fermees": [],
+        "attente_ms": 9974
+      },
+      "onboarding_vu": true,
+      "attente_pose": {
+        "ok": true,
+        "n": 1,
+        "versuche": 1
+      },
+      "avant": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nNoch keine Nachweise hinterlegt.\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "toast": "Nachweis gespeichert",
+      "apres_sans_reload": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 100 SI Sicherungsposten\n2027-11-02\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "ligne_visible_sans_reload": true,
+      "nav_apres_reload": {
+        "ok": true,
+        "grund": "clic sur [data-anker=ma-tab-profil]",
+        "onboarding_ferme_pendant_attente": false,
+        "fenetres_fermees": [],
+        "attente_ms": 12860
+      },
+      "apres_reload": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 100 SI Sicherungsposten\n2027-11-02\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "ligne_persiste_apres_reload": true,
+      "unterweisungen_texte": "🛡\nMEINE UNTERWEISUNGEN & SCHULUNGEN\nWas die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12).\nwird geladen …",
+      "ecritures": [
+        {
+          "horodatage": "2026-10-22T04:17:07.961Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/stammdaten_fichen_lesen",
+          "statut": 403
+        }
+      ]
+    },
+    "p-sim5-m05": {
+      "ma": "p-sim5-m05",
+      "nom": "Elena Beispiel",
+      "type": "Prüfungsschein 150 SA Sakra",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": true,
+        "grund": "clic sur [data-anker=ma-tab-profil]",
+        "onboarding_ferme_pendant_attente": true,
+        "fenetres_fermees": [],
+        "attente_ms": 16900
+      },
+      "onboarding_vu": true,
+      "attente_pose": {
+        "ok": true,
+        "n": 1,
+        "versuche": 1
+      },
+      "avant": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nNoch keine Nachweise hinterlegt.\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "toast": "Nachweis gespeichert",
+      "apres_sans_reload": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "ligne_visible_sans_reload": true,
+      "nav_apres_reload": {
+        "ok": true,
+        "grund": "clic sur [data-anker=ma-tab-profil]",
+        "onboarding_ferme_pendant_attente": false,
+        "fenetres_fermees": [],
+        "attente_ms": 4564
+      },
+      "apres_reload": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "ligne_persiste_apres_reload": true,
+      "unterweisungen_texte": "🛡\nMEINE UNTERWEISUNGEN & SCHULUNGEN\nWas die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12).\nNoch keine Unterweisung eingetragen.",
+      "ecritures": [
+        {
+          "horodatage": "2026-10-22T04:17:52.073Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/stammdaten_fichen_lesen",
+          "statut": 403
+        },
+        {
+          "horodatage": "2026-10-22T04:17:52.105Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:17:52.105Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:17:52.556Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:17:54.080Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:18:01.373Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T04:18:01.447Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        }
+      ]
+    }
+  }
+}
