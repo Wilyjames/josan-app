@@ -57,7 +57,7 @@ async function telefonischErfassen(page, { nom, typ, von, bis, notiz }) {
   const o = {};
   await navigieren(page, "/antr");
   const sec = page.locator('[data-anker="verwaltung-abwesenheit-telefonisch"]');
-  await sec.first().waitFor({ state: "attached", timeout: 90000 });
+  await sec.first().waitFor({ state: "attached", timeout: 150000 });
   const bouton = sec.getByRole("button", { name: /Abwesenheit erfassen/ });
   if (await bouton.count()) await bouton.click();
   await page.waitForTimeout(400);
@@ -87,7 +87,18 @@ async function s037(page, r) {
   const nav = await navigieren(page, "/urlaubverw");
   o.nav = nav;
   if (!nav.ok) { r.S037 = o; return; }
-  await page.locator('table.tbl.vw-tbl tbody tr').first().waitFor({ state: "attached", timeout: 90000 });
+  // Deux passes anterieures ont bloque EXACTEMENT sur cette table (150s
+  // chacune) — saturation suspectee (COORDINATION.md 15h50), pas forcement
+  // permanente : UN reload (qui repaie le cout mais peut tomber sur un
+  // lot de requetes moins sature) avant d'abandonner pour de bon.
+  const tbl = page.locator('table.tbl.vw-tbl tbody tr').first();
+  const premierEssai = await tbl.waitFor({ state: "attached", timeout: 150000 }).then(() => true).catch(() => false);
+  o.premier_essai_table_ok = premierEssai;
+  if (!premierEssai) {
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await navigieren(page, "/urlaubverw");
+    await tbl.waitFor({ state: "attached", timeout: 150000 });
+  }
 
   // P01 — le dossier PAR MITARBEITER distingue droit/pris/report : relevé
   // des cinq, par le sélecteur du dossier individuel (data-anker direct sur
@@ -132,7 +143,7 @@ async function s037(page, r) {
   }
   await page.reload({ waitUntil: "domcontentloaded" });
   await navigieren(page, "/urlaubverw");
-  await page.locator('table.tbl.vw-tbl tbody tr').first().waitFor({ state: "attached", timeout: 90000 });
+  await page.locator('table.tbl.vw-tbl tbody tr').first().waitFor({ state: "attached", timeout: 150000 });
   const ligneAliceApres = page.locator("tr", { hasText: "Alice Muster" }).first();
   o.alice_apres_reload = {
     anspruch: await ligneAliceApres.locator('td[data-lbl]').nth(1).innerText().catch(() => null),
@@ -185,8 +196,14 @@ async function s039Verwaltung(page, r) {
 // ---------------------------------------------------------------
 async function decisionsChefin(page, r) {
   const o = {};
+  // Mesure du 22.10 (ce passage) : le premier chargement complet de l'app
+  // (tous les `app_state` depuis ce conteneur cloud) prend jusqu'a 90-95 s.
+  // UN `page.reload()` repaie ce cout EN ENTIER — donc UN SEUL en fin de
+  // passage (persistance vraie), jamais entre deux decisions : entre deux
+  // gestes de la MEME session, l'etat React deja mis a jour par `setStatus`
+  // suffit a lire ce que l'ecran affiche reellement, sans repayer la charge.
   await navigieren(page, "/antr");
-  await page.locator('[data-anker="antr"]').first().waitFor({ state: "attached", timeout: 90000 });
+  await page.locator('[data-anker="antr"]').first().waitFor({ state: "attached", timeout: 150000 });
 
   // --- Elena : in Pruefung, PUIS Ablehnen motive (S039.P02, P05) ---
   const ligneElena = trouverLigne(page, { nom: "Elena Beispiel", typ: "urlaub" });
@@ -195,9 +212,6 @@ async function decisionsChefin(page, r) {
     await ligneElena.getByRole("button", { name: /in Prüfung/ }).click().catch(() => {});
     await page.waitForTimeout(3000);
     o.elena_toast_in_pruefung = await toastDe(page);
-    await page.reload({ waitUntil: "domcontentloaded" });
-    await navigieren(page, "/antr");
-    await page.locator('[data-anker="antr"]').first().waitFor({ state: "attached", timeout: 90000 });
     const ligneElenaReprise = trouverLigne(page, { nom: "Elena Beispiel", typ: "urlaub" });
     o.elena_statut_apres_in_pruefung = await ligneElenaReprise.innerText().catch(() => null);
     // Le refus : la boite `frage()` s'ouvre au clic "Ablehnen" (antragAblehnen,
@@ -215,11 +229,8 @@ async function decisionsChefin(page, r) {
       o.elena_toast_ablehnen = await toastDe(page);
     }
   }
-  await page.reload({ waitUntil: "domcontentloaded" });
-  await navigieren(page, "/antr");
-  await page.locator('[data-anker="antr"]').first().waitFor({ state: "attached", timeout: 90000 });
-  const ligneElenaFinale = trouverLigne(page, { nom: "Elena Beispiel", typ: "urlaub" });
-  o.elena_statut_final_apres_reload = await ligneElenaFinale.innerText().catch(() => null);
+  const ligneElenaApres = trouverLigne(page, { nom: "Elena Beispiel", typ: "urlaub" });
+  o.elena_statut_apres_decision = await ligneElenaApres.innerText().catch(() => null);
 
   // --- Cem (chevauchement) : Genehmigen -> doit tomber en Rueckfrage ---
   const ligneCem2 = page.locator('[data-anker="teamleiter-antrag-urlaub"][data-typ="urlaub"]', { hasText: "Cem Muster" });
@@ -240,13 +251,10 @@ async function decisionsChefin(page, r) {
     }
   }
   o.cem_decision_tentee = decide;
-  await page.reload({ waitUntil: "domcontentloaded" });
-  await navigieren(page, "/antr");
-  await page.locator('[data-anker="antr"]').first().waitFor({ state: "attached", timeout: 90000 });
   const lignesCemApres = page.locator('[data-anker="teamleiter-antrag-urlaub"][data-typ="urlaub"]', { hasText: "Cem Muster" });
   const nCemApres = await lignesCemApres.count();
-  o.cem_lignes_apres_reload = [];
-  for (let i = 0; i < nCemApres; i++) o.cem_lignes_apres_reload.push(await lignesCemApres.nth(i).innerText().catch(() => null));
+  o.cem_lignes_apres_decision = [];
+  for (let i = 0; i < nCemApres; i++) o.cem_lignes_apres_decision.push(await lignesCemApres.nth(i).innerText().catch(() => null));
 
   // --- Benoit : Genehmigen PUIS Storno motive (S041) ---
   const ligneBenoit = trouverLigne(page, { nom: "Benoit Muster", typ: "urlaub" });
@@ -255,9 +263,6 @@ async function decisionsChefin(page, r) {
     const btnGen = ligneBenoit.getByRole("button", { name: /^Genehmigen$/ });
     if (await btnGen.count()) { await btnGen.click(); await page.waitForTimeout(4000); o.benoit_toast_genehmigen = await toastDe(page); }
   }
-  await page.reload({ waitUntil: "domcontentloaded" });
-  await navigieren(page, "/antr");
-  await page.locator('[data-anker="antr"]').first().waitFor({ state: "attached", timeout: 90000 });
   const ligneBenoitApres = trouverLigne(page, { nom: "Benoit Muster", typ: "urlaub" });
   o.benoit_statut_apres_genehmigen = await ligneBenoitApres.innerText().catch(() => null);
   // → stornieren (App.jsx:13656) : okLabel "Ja, stornieren", motif en
@@ -274,12 +279,20 @@ async function decisionsChefin(page, r) {
     await page.waitForTimeout(4000);
     o.benoit_toast_storno = await toastDe(page);
   }
-  await page.screenshot({ path: join(DIR, "antr-apres-toutes-decisions.png"), fullPage: true }).catch(() => {});
+  await page.screenshot({ path: join(DIR, "antr-avant-reload.png"), fullPage: true }).catch(() => {});
+
+  // UN SEUL reload, a la toute fin : la vraie preuve de persistance porte sur
+  // les TROIS decisions a la fois (Elena/Cem/Benoit), pas sur chacune.
   await page.reload({ waitUntil: "domcontentloaded" });
   await navigieren(page, "/antr");
-  await page.locator('[data-anker="antr"]').first().waitFor({ state: "attached", timeout: 90000 });
-  const ligneBenoitFinale = trouverLigne(page, { nom: "Benoit Muster", typ: "urlaub" });
-  o.benoit_statut_final_apres_reload = await ligneBenoitFinale.innerText().catch(() => null);
+  await page.locator('[data-anker="antr"]').first().waitFor({ state: "attached", timeout: 150000 });
+  await page.screenshot({ path: join(DIR, "antr-apres-reload.png"), fullPage: true }).catch(() => {});
+  o.elena_statut_final_apres_reload = await trouverLigne(page, { nom: "Elena Beispiel", typ: "urlaub" }).innerText().catch(() => null);
+  const lignesCemFinal = page.locator('[data-anker="teamleiter-antrag-urlaub"][data-typ="urlaub"]', { hasText: "Cem Muster" });
+  const nCemFinal = await lignesCemFinal.count();
+  o.cem_lignes_finales_apres_reload = [];
+  for (let i = 0; i < nCemFinal; i++) o.cem_lignes_finales_apres_reload.push(await lignesCemFinal.nth(i).innerText().catch(() => null));
+  o.benoit_statut_final_apres_reload = await trouverLigne(page, { nom: "Benoit Muster", typ: "urlaub" }).innerText().catch(() => null);
 
   r.decisions_chefin = o;
 }
@@ -289,7 +302,14 @@ async function decisionsChefin(page, r) {
 async function s041ReleveCompte(page, r) {
   const o = {};
   await navigieren(page, "/urlaubverw");
-  await page.locator('table.tbl.vw-tbl tbody tr').first().waitFor({ state: "attached", timeout: 90000 });
+  const tbl = page.locator('table.tbl.vw-tbl tbody tr').first();
+  const premierEssai = await tbl.waitFor({ state: "attached", timeout: 150000 }).then(() => true).catch(() => false);
+  o.premier_essai_table_ok = premierEssai;
+  if (!premierEssai) {
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await navigieren(page, "/urlaubverw");
+    await tbl.waitFor({ state: "attached", timeout: 150000 });
+  }
   const ligne = page.locator("tr", { hasText: "Benoit Muster" }).first();
   o.benoit_compte_apres_storno = {
     genommen: await ligne.locator('td[data-lbl]').nth(2).innerText().catch(() => null),
@@ -314,10 +334,13 @@ async function main() {
         const i = s.find((x) => /index-.*\.js/.test(x || ""));
         return i ? i.replace(/^.*\//, "") : null;
       }).catch(() => null);
-      await s037(c.page, resultat);
-      await s039Verwaltung(c.page, resultat);
-    } catch (e) { resultat.erreur_verwaltung = String(e && e.message || e); }
-    finally { await fermerCompte(c); await browser.close().catch(() => {}); }
+      // Chaque sous-pas est capture independamment : un timeout sur la table
+      // de /urlaubverw (mesure du 22.10, pass precedente : saturation
+      // backend suspectee, cf COORDINATION.md 15h50) ne doit pas empecher
+      // la saisie telefonisch de S039, qui ne depend pas de cet ecran.
+      try { await s037(c.page, resultat); } catch (e) { resultat.erreur_s037 = String(e && e.message || e); }
+      try { await s039Verwaltung(c.page, resultat); } catch (e) { resultat.erreur_s039_verwaltung = String(e && e.message || e); }
+    } finally { await fermerCompte(c); await browser.close().catch(() => {}); }
   }
 
   // ---- Passe 2 : p-rolle-chefin (decisions) ----

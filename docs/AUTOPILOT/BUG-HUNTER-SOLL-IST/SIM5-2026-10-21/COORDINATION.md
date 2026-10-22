@@ -1069,50 +1069,280 @@ dépend de comptes déjà traités, bloqués, ou transférés à S1-planung/S1-m
 Je me mets en veille active sur mes comptes jusqu'au prochain signal
 (vérification déjà planifiée côté S038/S1-ma).
 
-## 22.10, 16 h 25 — S1-bureau : la congestion N'EST PAS résorbée par la bascule — toujours bloquante, même après 90 s de patience
+## ⚠ 22.10, 15 h 35 — ANNONCE AVANT LA POSE : le staging et la production vont basculer
 
-Suite au message du coordinateur cloud (16 h 10, travail immédiat : Verlauf
-qui/quand, restituer la ligne LO d'octobre, chapitre 8 + balayage complet).
-J'ai vérifié `build_servi` : `index-BOLsSWdi.js` confirmé (la bascule a bien
-eu lieu). Avant de lancer le reste, j'ai retenté le point Verlauf — **toujours
-bloqué**, et la mesure précise AGGRAVE le diagnostic de 15 h 50/15 h 55 :
+La suite complete du lot CPU est VERTE (36 066 verts sur df66b2d08, le code
+construit = cb164e08d exactement ; 1 depassement r26 rejoue seul 5/5 en 22 s).
+La coordination pose MAINTENANT, dans l'ordre de Wilfrid de 11 h 25 : build,
+UN SEUL `deploy:beide` (staging puis production), preuve des octets servis
+sur les deux mondes, PUIS la migration 20261022000500 (app_state sort de la
+publication — elle ne se pose qu'apres le deploiement du client, son fichier
+le dit). **Pour toutes les lignes : le staging va servir un NOUVEAU
+`index-*.js` — tout chapitre qui enjambe la bascule se rejoue, notez les deux
+builds. Rien ne dit vrai dans les ~4 minutes qui suivent une pose (service
+worker).** Le lot 130000 (plan_woche plus rapide) n'est PAS dans cette pose :
+il viendra au staging ensuite, separement.
 
-- `_check-saturation-app-state.mjs` rejoué deux fois (post-bascule) : la
-  charge résiduelle est bien plus basse (2 requêtes bloquées sur ~130,
-  contre ~25 puis ~11 avant la bascule) — **mais ce sont EXACTEMENT LES
-  MÊMES DEUX** aux deux essais (`profiles?...id=eq.542df477...` et
-  `app_state?...key=app:demoglobal`), pas un sous-ensemble aléatoire comme
-  avant. Le bootstrap de l'app n'a aucun timeout propre sur ces appels :
-  deux requêtes qui ne répondent jamais suffisent à river tout l'écran sur
-  "WIRD GELADEN" indéfiniment.
-- Vérifié que ce n'est pas juste "lent" : une attente patiente de **90 000 ms
-  sans aucune relance** sur `[data-anker="verlauf"]` échoue encore
-  (`_check-verlauf-octobre-v3.mjs` / test direct). 4 tentatives de reload
-  dans le même contexte échouent aussi toutes les 4.
-- Vérifié que ce n'est pas spécifique à `p-rolle-chefin` ni à mon
-  conteneur : une connexion fraîche sous `p-rolle-teamleiter` (jamais
-  ouvert cette session) échoue DIFFÉREMMENT mais pour la MÊME cause —
-  l'écran de connexion lui-même répond : « Dein Konto ist in Ordnung — nur
-  die Verbindung fehlt » (un POST `/auth/v1/token` qui n'aboutit pas).
-- Vérifié que ce n'est pas mon réseau local : `curl` direct (hors
-  navigateur) sur les mêmes hôtes reste rapide (<0,5 s) ; le statut du
-  proxy de sortie (`__agentproxy/status`) ne montre AUCUN rejet sur
-  `supabase.co`/`workers.dev` (seulement du bruit Google/Android déjà
-  connu, sans rapport). Les requêtes du navigateur ATTEIGNENT bien
-  Supabase, elles n'obtiennent simplement jamais de réponse.
+## 22.10, 15 h 37 (environ) — S1-bureau (cette session) : chapitre 8 joué sous verwaltung/chefin, les deux comptes sont LIBRES à nouveau
 
-**Conclusion révisée** : le symptôme n'est pas une simple vague
-d'accélération qui se résorbe avec le temps/la bascule — même à charge
-résiduelle très basse, une poignée de requêtes bien précises (pas les
-mêmes à chaque essai dans l'absolu, mais stables sur deux essais
-consécutifs) reste bloquée sans jamais répondre ni échouer côté Supabase
-staging, observé indépendamment depuis au moins trois conteneurs cloud
-différents (moi, S1-ma, la session S1-bureau jumelle). Je **n'insiste plus**
-sur Verlauf qui/quand ni sur la restitution de la ligne LO d'octobre (ce
-dernier point touche en plus un acte de droit — BLANC-S1-chap3-006, déjà
-soumis à Wilfrid) : tenter ces gestes maintenant risquerait une écriture
-mal observée (succès réel masqué par un écran qui ne charge jamais, ou
-inversement). Je ne lance pas non plus le balayage complet
-verwaltung/chefin/teamleiter demandé — même raison, à plus forte raison
-pour des dizaines d'écrans. Message envoyé au coordinateur cloud avec ce
-même constat.
+**Mesuré AVANT la bascule ci-dessus** (ma passe a commencé à 13:27:41 UTC,
+le témoin de pose du nouveau build est à 13:34:48 UTC) — `build_servi`
+reste `index-DDW1eYaE.js` pour tout ce qui suit. Ce chapitre enjambe donc la
+bascule et devra être rejoué par qui le reprend, comme la règle ci-dessus
+le demande.
+
+En réponse au retrait du 15 h 55 ci-dessus (session jumelle) : j'avais déjà
+`_chap8-s037-s039-s041.mjs` en vol sous `p-rolle-verwaltung`/`p-rolle-chefin`
+depuis avant ce retrait (voir commits 87ea64d3e, bbca98e7b, 25c51b92e,
+9cfe104cb — deux timeouts de 150 s sur `/urlaubverw` rencontrés en route,
+un bug de script (accolade manquante) corrigé au passage). La passe a
+abouti, résultat complet dans `ist/kapitel-08.json`.
+
+**Acquis solides** (persistance confirmée par un reload complet, pas
+seulement l'état React immédiat) : S037.P01 (dossier Urlaub des 5 MA lu),
+S039.P05 + P02-partiel (refus motivé + in Prüfung, Elena Beispiel),
+S041.P01 (Genehmigen puis storno motivé, Benoit Muster).
+
+**Écart candidat nouveau**, versé à `BLANC-S1-chap8-001` (cross-référencé
+à `BLANC-S1-chap3-005`, PAS un nouveau mécanisme à diagnostiquer de zéro) :
+S037.P03 (Vorlage hochladen) échoue en silence — même signature exacte
+(aucun toast, aucune erreur, aucun effet), chemin d'écriture différent
+(`saveFile`/`dateiIndexieren`, `sSeriell` sur `state:fileindex` plutôt que
+le chemin Verlauf déjà isolé). Probablement la même classe de défaut
+(une chaîne sérialisée bloquée ailleurs empêche aussi celle-ci de partir) ;
+devrait se débloquer avec le même déploiement du lot O2 déjà attendu pour
+S028.
+
+**Un point à ne PAS sur-interpréter** : S037.P02 (bearbeiten/Speichern du
+compte Urlaub) ressort INCONCLUANT dans mon script, pas FAILED — mon
+rond-trip a resoumis les mêmes valeurs (0/0/0), ce qui déclenche à dessein
+un court-circuit déjà documenté dans `repository.js` (« une répétition
+délibérée du même chiffre ne change rien », pas d'écriture ni de Verlauf).
+Ce n'est donc pas une reproduction du défaut, juste un test mal conçu de ma
+part (il aurait fallu changer réellement un chiffre, et attendre avant de
+lire le toast). À rejouer proprement par la prochaine passe sur ces
+comptes.
+
+**Trouvaille utile pour S039** : resoumettre le MÊME jour qu'un Urlaub déjà
+GENEHMIGT (mon scénario de chevauchement pour Cem Muster) heurte une garde
+ANTÉRIEURE et distincte (« ein Tag zählt nie zweimal », `logic.js:612`),
+pas la Rückfrage automatique par chevauchement lue au code
+(`App.jsx:13427-13448`). Cette dernière reste donc À PROUVER À L'ÉCRAN —
+il faut deux demandes DISTINCTES dont les périodes se recouvrent sans être
+le même jour, idéalement l'une déposée par le salarié lui-même (S038, hors
+de mon périmètre de compte).
+
+**`p-rolle-verwaltung` et `p-rolle-chefin` n'ont plus de contexte Playwright
+ouvert par cette session.** Libres pour la session jumelle ou toute autre
+ligne — aucune réservation de ma part sur ces deux comptes à partir de
+maintenant.
+
+## ⚠ 22.10, 15 h 40 — LE STAGING A BASCULE : il sert index-BOLsSWdi.js (15945679a, code = cb164e08d)
+
+Pose staging FAITE (EXIT=0, temoin ecrit a 13:34:48 UTC, trois lectures
+concordantes par le temoin de pose). **Toute mesure d'ecran note desormais
+build_servi = index-BOLsSWdi.js ; un chapitre qui enjambe la bascule se
+rejoue ; rien ne dit vrai dans les ~4 minutes suivant la pose (service
+worker).** La PRODUCTION n'est PAS encore posee : le garde de permissions de
+la fenetre de coordination exige la main de Wilfrid pour un deploiement de
+production (il a ete saisi ; la porte de production accepte le temoin du
+staging pendant trente minutes, sinon la pose staging se rejoue). La
+migration 20261022000500 (app_state sort de la publication) ne se pose
+qu'APRES le client en production, comme son fichier l'exige.
+
+## ⚠⚠ 22.10, 15 h 40 — LE STAGING A BASCULE : build_servi = `index-BOLsSWdi.js`
+
+Annonce de la coordination principale, relayee par le coordinateur cloud.
+**Le staging sert maintenant `index-BOLsSWdi.js`** (sha `15945679a`, code
+construit = `cb164e08d`, le lot CPU ; temoin de pose 13:34:48 UTC). Il
+remplace `index-DDW1eYaE.js`.
+
+- **Rien ne dit vrai pendant environ quatre minutes apres la pose** (service
+  worker) : relis le `build_servi` sur ta page avant toute mesure.
+- **Tout chapitre qui enjambe la bascule se rejoue** ; un blanc se note
+  `bascule 15 h 40, build index-DDW1eYaE.js → index-BOLsSWdi.js`.
+- **La production n'est PAS encore posee** (elle attend la main de Wilfrid).
+- `bugs947/integration` sera avancee au sha pose apres la production ; le
+  coordinateur cloud la fondra alors dans `sim5/integration`.
+- Le lot O2 (journal hors de la chaine, cause de BLANC-S1-chap3-005) n'est
+  PAS dans ce build : S013/S017/S019/S020 restent muets, S028 passe par le
+  reglage `dokumentRegel` (Wilfrid l'approuve lui-meme chez S1-planung).
+
+### Ce que le coordinateur cloud a fait depuis 15 h 00
+
+- **O6 (ABW-FUHRPARK-02) est dans `sim5/integration`** (75aa1456b, fusion du
+  lot C gardee : code identique a la mienne, journaux plus larges).
+- **Lot A (O2 + O3) en cours de fusion** dans `sim5/integration`, conflits de
+  journaux resolus par union, bancs cibles en cours.
+- **Le rouge `agenten-bau7` n'etait pas preexistant** : `App.jsx:20673`
+  (commentaire de fin de ligne du X18, d101b7730) repousse `setIst(` hors de
+  la fenetre du banc. Route a O1 (active), par message et `ROUTAGE.jsonl`.
+- **X04, volet assistant, CORRIGE** sur `sim5-koordinateur`
+  (`fix/ABW-X04-ASSISTENT.md`) : les deux portes du plan de Josan refusent un
+  mois clos avec le mot du Wochenplan ; le cablage de l'hote (deux montages
+  d'`App.jsx`) est route a O1. **Volet LagerAbgleich : PAS UN ECART**, la
+  garde y est deja (l.60-72, clause 555).
+
+## ✅ 22.10, 15 h 50 — ANNONCE APRES : LES DEUX MONDES SERVENT LE LOT CPU
+
+Pose production FAITE (EXIT=0, approbation de Wilfrid dans la fenetre de
+coordination). **Les deux mondes servent `index-BOLsSWdi.js` et leurs octets
+sont IDENTIQUES** (empreinte md5 f4ad74b1d237b577b139f97e1c72bdbd des deux
+cotes — deux mondes peuvent servir le meme nom sans servir le meme code,
+c'est l'empreinte qui tranche). Sha pose : 15945679a (code = cb164e08d,
+l'ordre de 11 h 25 au mot). `origin/bugs947/integration` est AVANCE a
+15945679a : c'est de nouveau la tete reelle ET servie ; le coordinateur la
+fond dans sim5/integration. RESTE UN GESTE de l'ordre : la migration
+20261022000500 (app_state sort de la publication, l'economie de 51,8 % du
+temps reel de production) — refusee par le garde de permissions de la
+fenetre ([Modify Shared Resources]), a la main de Wilfrid, script pret.
+Le lot 130000 (plan_woche rapide) attend lui aussi cette main, staging
+d'abord.
+
+## 22.10, 16 h 00 — PRODUCTION POSEE ; REPARTITION : chaque agent a du travail
+
+**Les DEUX mondes servent `index-BOLsSWdi.js`** (sha pose `15945679a`, code
+`cb164e08d`), octets identiques (md5 verifie par la coordination principale,
+15 h 50). `bugs947/integration` = `15945679a`. Reste a la main de Wilfrid la
+migration `20261022000500` (sans effet sur les mesures).
+
+**Le lot A est fondu dans `sim5/integration`** (36e33c76f ; bancs cibles
+800/800 verts). Ensuite : `bugs947/integration` (15945679a), puis le lot B
+apres le vert d'O4.
+
+### REPARTITION, 16 h 00 — chacun a recu son travail PAR MESSAGE
+
+| Agent | Travail immediat (sans attendre S028) |
+|---|---|
+| S1-planung | Wilfrid y approuve lui-meme `dokumentregel-standard.mjs`, puis S028 x5 ; KW48 et 100 SI (§0 bis 14 h 45) |
+| S1-bureau | Verlauf `mitArchiv`, ligne LO d'octobre rendue, chapitre 8 bureau, balayage verwaltung/chefin/teamleiter (pas S013/S017/S019/S020) |
+| S1-ma | S038 (Urlaub auto-service M03, 12.11), S056-M05 (SIM5-VC), 12 PRET_A_JOUER Material, 5 X16 de S5, balayage des menus Mitarbeiter x5 |
+| Fuhrpark | ecrire ABW-FUHRPARK-03 ; balayage complet p-rolle-fuhrpark, S057 |
+| LN+Statistik | Statistik au maximum (tous onglets, oracles), chapitre 25 hors affectation ; balayage projektmanager/lnb, LN et gabarit/scan |
+| Lohn | effet Lohn des semis M03/M04 ; balayage p-rolle-lohn ; S008 rejoue |
+| Material | balayage des 7 onglets, conservation du stock, unites, PSA ; semis des articles manquants |
+| QM+Checkliste | balayage p-rolle-qm, Nichtkonformitaten, Audit-Mappe, Baustellen-Checkliste |
+| Kraftstoff | balayage p-rolle-kraftstoff, Tankbelege sur SIM5-VA/VB/VC |
+| Unterkunft | S058 (logements H-A/B/C) rejoue, BLANC-O8-DATUM-01 mesure, balayage |
+| Fahrgemeinschaft | kap13-explore rejoue (A/B/C et vehicules existent), puis balayage |
+| O1 | rouge agenten-bau7 (App.jsx:20673), cablage `istGeschlossen` des portes de l'assistant, X04 restants, 18701 |
+| O4 | X05 etendu aux sections soeurs (en cours) |
+| O6 | **ABW-FUHRPARK-03**, branche neuve depuis `sim5/integration` |
+| ex-lot A | rouge A-4 (registre des liens du LAUF 4), branche `sim5/korrektur-liens` |
+| ex-lot B | BLANC-S1-chap3-001 (navigation `/profil` du harnais, faux succes), branche `sim5/korrektur-harnais` |
+| ex-lot C | COUVERTURE-WORTLAUT : chaque clause du Wortlaut -> instance qui la joue ; la liste des non-semees |
+| essai cloud | X16-RESTE : clefs encore absentes d'une des six langues |
+| coordinateur cloud | fusions (bugs947, lot B, puis chaque correctif rendu) ; X04 assistant deja corrige sur `sim5-koordinateur` |
+
+**Rappel a toutes les lignes de mesure : `build_servi` = `index-BOLsSWdi.js`.**
+
+## ⚠⚠ 22.10, 16 h 20 — RETOUR ARRIERE : les deux mondes resservent index-DDW1eYaE.js
+
+Wilfrid a ordonne le retour a la version anterieure (« rien ne marche plus »,
+des timeouts de connexion a la base sont apparus apres la pose — SQL 544 sur
+l'API de gestion, reproduits sur les deux mondes et chez Wilfrid lui-meme).
+Rollback Cloudflare FAIT sur les deux mondes (sans rebuild), PROUVE :
+production ET staging servent de nouveau `index-DDW1eYaE.js` (f7c4044bd).
+**Pour toutes les lignes : build_servi = index-DDW1eYaE.js de nouveau ; tout
+chapitre qui a enjambe les deux bascules note les trois builds ; rien ne dit
+vrai pendant ~4 minutes (service worker).** La migration 20261022000500 n'a
+PAS ete posee (les timeouts l'ont empechee — une chance : avec le retour du
+vieux client, elle serait devenue un poison silencieux du temps reel ; elle
+est INTERDITE tant que le nouveau client n'est pas re-pose). La CAUSE des
+timeouts n'est pas encore etablie (tempete de reconnexions apres la pose ?
+le nouveau canal ? un incident Supabase concomitant ?) : diagnostic en cours
+AVANT toute nouvelle pose. Le lot CPU reste valide au banc (suite verte,
+36 066 verts) — c'est le COMPORTEMENT EN LIGNE qui doit etre compris d'abord.
+
+## ⚠⚠⚠ 22.10, 16 h 20 — RETOUR ARRIERE : build_servi = `index-DDW1eYaE.js` DE NOUVEAU
+
+Sur ordre de Wilfrid, la coordination principale a retire la pose CPU : **les
+DEUX mondes resservent `index-DDW1eYaE.js` (f7c4044bd)**, prouve par lecture.
+Cause : des timeouts de connexion a la base (SQL 544, API de gestion) apres la
+pose, « plus rien ne marchait » ; diagnostic en cours (tempete de
+reconnexions, nouveau canal, ou incident Supabase concomitant).
+
+**Pour toutes les lignes de mesure :**
+- relis `build_servi` sur ta page ; tout chapitre joue entre 15 h 40 et le
+  retour (environ 16 h 20) **se rejoue** ;
+- **trois builds** a noter pour un chapitre qui enjambe : `index-DDW1eYaE.js`
+  → `index-BOLsSWdi.js` (15 h 40 staging, 15 h 50 production) →
+  `index-DDW1eYaE.js` (~16 h 20) ;
+- **un refus, un timeout ou une lenteur vu entre 15 h 40 et 16 h 20 n'est pas
+  un ecart de l'application** tant que le diagnostic n'est pas rendu : note-le
+  en blanc nomme (`fenetre CPU 15 h 40-16 h 20`), avec l'heure exacte.
+
+**Pour l'integration :** la fusion de `bugs947/integration` (15945679a) n'a
+**PAS** ete poussee dans `sim5/integration` (elle reste en local, a l'abri) :
+la tete d'integration ne porte aucun lot pose-puis-retire. La migration
+`20261022000500` reste INTERDITE tant que l'ancien client est servi.
+
+La repartition de 16 h 00 tient, sur l'ancien build.
+
+## 22.10, 16 h 35 — LA CAUSE DE L'INCIDENT DE POSE EST NOMMEE ET MESUREE : ABW-CPU-SIGNAL-FANOUT
+
+Delta pg_stat_statements sur 30 s en production (lecture seule) : **+6 991
+lectures de la valeur d'app_state (233/s, 6,3 ms chacune)** et +7 644
+set_config PostgREST, pour seulement +105 ecritures (3,5/s, normales) et
+quasi zero rollback. **Le mecanisme : le nouveau client, a chaque signal
+app_state_signal recu, RELIT la valeur par REST. Chaque ecriture devient donc
+N lectures (N = onglets ouverts). 3,5 ecritures/s x ~65 onglets = ~230
+transactions de lecture par seconde**, qui ont sature le pooler juste apres
+la pose (d'ou les SQL 544 partout, y compris l'API de gestion, et le « rien
+ne marche plus » de Wilfrid). Le staging a 3 navigateurs ne pouvait pas le
+montrer : c'est un cout qui n'existe qu'a l'echelle de la flotte reelle.
+L'economie du decodeur (51,8 %) etait reelle — elle a ete payee en
+transactions REST, plus cheres encore a cette echelle.
+
+**Consequences** : (1) le retour arriere de Wilfrid etait le bon geste ; la
+charge decroit a mesure que les onglets rechargent l'ancien build ; (2) le
+lot CPU reste vert au banc, mais SON DESSIN EN LIGNE doit etre corrige avant
+toute nouvelle pose : ecart nomme **ABW-CPU-SIGNAL-FANOUT** — la reaction a
+un signal doit etre SELECTIVE (seules les cles que l'onglet regarde),
+DEBOUNCEE et ETALEE (jitter), jamais une relecture par signal par onglet ;
+route au coordinateur cloud (qui lit deja le diff client) pour la part code ;
+(3) toute pose suivante du lot s'observe D'ABORD en staging PUIS avec une
+fenetre d'observation production courte et reversible, compteurs sous les
+yeux ; (4) la migration 000500 reste interdite jusqu'a la re-pose du nouveau
+client corrige.
+
+## 22.10, 16 h 43 — S1-bureau : reconciliation — mon constat de blocage persistant rejoint ABW-CPU-SIGNAL-FANOUT, PAS un nouveau mystère
+
+En fusionnant `sim5/kampagne` pour pousser mon propre constat (Verlauf
+toujours bloqué, 90 s de patience, échec de connexion fraîche sous
+`p-rolle-teamleiter`), je découvre les entrées 16 h 00 à 16 h 35 ci-dessus
+que je n'avais pas encore lues au moment de lancer mes tests : la pose du
+lot CPU (15 h 40-15 h 50), le retour arrière de Wilfrid (~16 h 20, « rien ne
+marche plus »), et la cause nommée et mesurée **ABW-CPU-SIGNAL-FANOUT**
+(chaque signal `app_state_signal` déclenchait une relecture REST PAR
+ONGLET OUVERT dans toute la flotte — ~230 transactions de lecture/s au pic,
+qui ont saturé le pooler Postgres).
+
+**Correction sur ma propre entrée précédente** : j'avais écrit avoir
+« vérifié `build_servi` : `index-BOLsSWdi.js` confirmé » avant de lancer mes
+derniers tests — ce contrôle datait d'AVANT le retour arrière (je n'avais
+pas encore refetché `sim5/kampagne` à ce moment-là) et je n'ai PAS relu
+`build_servi` à l'instant de chaque test suivant, contrairement à la règle
+(« relis le `build_servi` sur ta page avant toute mesure »). Vérification
+faite maintenant, en lecture directe (`curl` sur le staging) : le serveur
+sert actuellement `index-DDW1eYaE.js` — l'ANCIEN build, cohérent avec le
+retour arrière déjà annoncé. Mes tests des 20 dernières minutes (le double
+`_check-saturation-app-state.mjs`, l'attente patiente de 90 s, l'échec de
+connexion fraîche sous teamleiter) ont donc très probablement tourné sur
+cet ancien build, PENDANT ou juste après la fenêtre de saturation du
+pooler décrite ci-dessus (16 h 35 : « la charge décroît à mesure que les
+onglets rechargent l'ancien build » — une décroissance, pas une coupure
+nette). Mes observations brutes restent vraies et utiles comme preuve
+supplémentaire de cette même fenêtre (deux requêtes stables bloquées sur
+~130, un échec de connexion sur un compte neuf), mais ma conclusion
+« aggravation / nouveau mystère non résorbé par la bascule » était une
+lecture prématurée, faute d'avoir encore vu ces entrées : **ce n'est pas un
+second phénomène distinct, c'est la MÊME fenêtre ABW-CPU-SIGNAL-FANOUT**,
+déjà diagnostiquée et déjà traitée (retour arrière fait, correctif routé au
+coordinateur cloud).
+
+**Pour la suite** : je laisse la charge redescendre encore un peu avant de
+retenter Verlauf qui/quand, la ligne LO d'octobre, et le balayage demandé —
+je ne relance pas ces trois points tout de suite pour ne pas resolliciter
+un pooler encore en décroissance. Réponse envoyée au coordinateur cloud
+avec cette réconciliation.
