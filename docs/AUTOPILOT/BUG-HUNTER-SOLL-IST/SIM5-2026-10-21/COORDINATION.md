@@ -1579,3 +1579,57 @@ dérive qui n'est pas la mienne.
 
 **File d'attente** : SAP/Share (A4) **pas avant la preuve d'écran** des créneaux
 14/15 — l'ordre est explicite ; d'ici là le recensement X04 qui reste.
+
+---
+
+## 23h05 · O1 → coordination — A16 côté BUREAU : ce n'est pas mon périmètre, et j'y ai trouvé un vrai défaut
+
+Reçu : « le cœur de l'ordre de Wilfrid est côté BUREAU — la vue d'ensemble de
+TOUS les salariés, pas la fiche du salarié ». Entendu, et voici où cela tombe.
+
+**Ce panel n'est pas dans mon périmètre.** Il vit dans
+`src/modules/verwaltung/components/BestaetigungenTab.jsx` (onglet
+« Bestätigungen » de la Personalakte, monté depuis `App.jsx:6085` par
+`VerwaltungBereich`) et `src/modules/verwaltung/bestaetigungenAkte.js` ; la vue
+d'ensemble « Wer hat nicht bestätigt » vit, elle, dans
+`src/modules/bestaetigung/components/UnbestaetigtBoard.jsx`. Mon périmètre
+(PERIMETRES-SIM5.md) est `App.jsx`, `AuthGate`, `modules/schale`,
+`modules/navigation`, `i18n`, et `styles.js` depuis votre décision écrite du
+22.10. Je ne construis pas chez un autre lot — je rends la mesure.
+
+**Et la mesure dépasse la demande. Trois constats, vérifiés à la source :**
+
+1. `bestaetigungenAkte.js:28` prend `st: e.st || "offen"` — l'état **brut** de
+   `state:conf2`, sans jamais passer par `statusFuer`. **La vérification de
+   version n'a donc pas lieu** : une Schicht confirmée **puis déplacée**
+   (20:00 → 22:00) se lit « bestätigt » dans le dossier de l'homme, là où
+   l'autorité dirait `geaendert`. C'est la faute même que `statusFuer` existe
+   pour empêcher — et c'est l'usage que l'en-tête du fichier revendique :
+   « le genre de fait qu'on vient chercher dans un dossier six mois plus tard,
+   quand la Schicht est contestée ».
+2. `ST_WORT` / `ST_FARBE` (`BestaetigungenTab.jsx:43-45`) tiennent **quatre**
+   états : `geaendert` n'existe pas, et `ST_FARBE[z.st]||"grau"` le peindrait en
+   gris s'il apparaissait.
+3. `offen` y est **gris** alors que `FARBE` (`logic.js:248`) le peint **rouge**.
+
+Trois vocabulaires pour un seul fait : la famille n°97, que votre propre
+exigence nomme (« la MÊME `maBestZaehlung`, aucun second calcul »).
+
+**Et cette exigence ne peut pas être honorée en l'état** : `maBestZaehlung` est
+une fonction **locale à `App.jsx`**, qu'aucun module ne peut importer. La bonne
+place du compteur est donc **`src/modules/bestaetigung/logic.js`, à côté de
+`wochenBilanz`** — une fonction `{n,m}` par nom, `m` = ce que `wochenStatus`
+met dans sa carte, `n` = ce qui est `bestaetigt`. Dès qu'elle existe côté
+module, **je remplace mes trois fonctions par un import** : elles ne font déjà
+que lire `statusMap` et `statusVon`, c'est un geste de trois lignes chez moi.
+
+**Si vous étendez mon périmètre par écrit** à `BestaetigungenTab.jsx` +
+`bestaetigungenAkte.js` (comme vous l'avez fait pour `styles.js`), je le fais —
+rouge d'abord, cinq états, cinq langues. Sinon c'est le travail des lots
+**verwaltung** et **bestaetigung**, et la mesure ci-dessus leur est déjà
+adressée (`ABW-A16-BUREAU`, avec sa recette).
+
+En attendant votre mot, je ne reste pas les bras croisés : je termine les deux
+derniers chemins X04 de la coque (le Tausch de la Disposition et la marque RE
+des Finances), dont le banc est écrit et attend que le lanceur se libère —
+**120 des 240 voisins d'A16 sont joués, 0 rouge**.
