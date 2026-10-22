@@ -42,3 +42,20 @@ BLANC-O8-DATUM-01 (reste BLANC, cause mise à jour) ni pour
 ABW-PLAN-UNTERKUNFT-KASTEN-01 (reste l'écart ouvert routé à O3, inchangé).
 Pas de nouvelle tentative en boucle serrée ; à rejouer à une prochaine
 reprise, une fois `profiles`/`app_state` de nouveau servis sans 503.
+
+## Correction (17 h 05 locale) — ce n'est PAS une panne générique isolée
+
+Lu après coup (message du coordinateur cloud, 16 h 20, puis
+COORDINATION.md entrées 16 h 35-16 h 57) : cette fenêtre correspond
+exactement à **ABW-CPU-SIGNAL-FANOUT** (pose CPU 15 h 40, retour arrière
+16 h 20, pooler Postgres saturé par un fanout de relecture par onglet) et
+à son résidu post-rollback, déjà escaladé conjointement par S1-bureau et
+S1-ma (16 h 43-16 h 57 : mêmes deux requêtes `profiles`/`app_state`
+bloquées, sur des comptes et rôles différents, sans décroissance). Mon
+propre relevé ci-dessus (503 explicites, 14 h 54-14 h 59 UTC) et un second
+contrôle en lecture seule à 17 h 01-17 h 05 locale (APRÈS le gel 17 h 00 de
+Wilfrid : `build_servi` toujours `index-DDW1eYaE.js`, mêmes deux requêtes
+encore pendantes 7-16 s sans réponse, cette fois sans 503 explicite) sont
+désormais ajoutés comme corroboration sur COORDINATION.md (entrée 17 h 05,
+troisième compte/rôle indépendant). Pas de geste supplémentaire sur le
+navigateur avant signal explicite de la coordination.

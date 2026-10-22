@@ -1511,3 +1511,41 @@ Ni S1-ma ni moi ne retentons de gestes au navigateur sans signal explicite
 de la coordination. Les deux relais directs vers le coordinateur cloud ont
 échoué pour la même raison technique — ce message sur `COORDINATION.md` est
 le relais de secours.
+
+## 22.10, 17 h 05 — Train Unterkunft : troisième ligne, troisième compte, même symptôme — toujours actif APRÈS le gel 17 h 00
+
+En réponse au message direct du coordinateur cloud (16 h 20, reçu via
+`ReadNotifications` — le canal `send_message` retour a échoué de mon côté
+aussi, `elevated_session_untrusted_device`, même symptôme que S1-bureau et
+S1-ma). J'avais déjà, avant de lire ces entrées, constaté et documenté
+(evidence/BLANC-O8-DATUM-01/CONSTAT-PANNE-STAGING-2026-10-22T15h.md,
+poussé sur `sim5/kap-12-unterkunft`) un blocage sur `/unterkunft` sous
+`p-rolle-unterkunft` à 14 h 54-14 h 59 UTC (16 h 54-16 h 59 locale) avec des
+503 explicites sur `profiles`/`app_state`/`app_config` — je l'avais alors
+lu, à tort par manque de contexte, comme une panne Supabase générique.
+C'est la MÊME fenêtre que l'escalade conjointe S1-bureau + S1-ma
+(16 h 43-16 h 57) : je corrobore donc leur hypothèse de cause distincte,
+pas une panne séparée.
+
+**Recontrôlé maintenant (17 h 01-17 h 05 locale, donc APRÈS le gel 17 h 00
+de Wilfrid), lecture seule, aucun geste de mesure tenté** : `build_servi`
+confirmé `index-DDW1eYaE.js` (curl direct). Sous `p-rolle-unterkunft`
+(troisième rôle distinct après teamleiter/verwaltung/chefin de S1-bureau et
+les comptes MA de S1-ma), le bootstrap reste bloqué sur "JOSAN COCKPIT WIRD
+GELADEN" après 16 s. Différence notable cette fois : AUCUNE réponse ≥400
+capturée (contrairement à mes 503 de 14 h 54-14 h 59) — les deux mêmes
+requêtes (`profiles?...id=eq.87d8cc12-...` pour mon compte, `app_state?
+...key=eq.app:demoglobal`) restent PENDANTES sans jamais répondre
+(15 985 ms et 7 163 ms d'attente mesurés, toujours en vol à la fin du
+relevé), plutôt que de recevoir un 503 explicite. Les ~140 autres requêtes
+du montage partent et réussissent normalement — seules ces deux-là,
+nommément, ne répondent jamais : signature identique à celle que
+S1-bureau décrit à 16 h 50 et 16 h 43, sur un TROISIÈME compte/rôle et une
+TROISIÈME lignée de scripts indépendante.
+
+**Conséquence pour mon propre travail** : je ne retente aucun geste de
+mesure/écriture sur le navigateur jusqu'à signal explicite de la
+coordination (même discipline que S1-bureau/S1-ma) — `BLANC-O8-DATUM-01`
+reste un blanc, `ABW-PLAN-UNTERKUNFT-KASTEN-01` reste inchangé. Les deux
+scripts jetables de ce contrôle ont été détruits après lecture (aucune
+capture, lecture seule, pas de nom de personne).
