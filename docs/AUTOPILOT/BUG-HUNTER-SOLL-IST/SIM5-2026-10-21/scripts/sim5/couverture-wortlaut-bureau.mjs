@@ -4,6 +4,12 @@
 //  522 — "joue-les sous verwaltung/chefin/teamleiter, une preuve par
 //  clause, statut dans ton ist").
 //
+//  20h30 (CONSIGNES §0 bis, commit 42e5667c0) : 103 RETIREE de la liste —
+//  defaut de l'outil de couverture (corrige 93a00d0c0), deja mesuree par
+//  le Soll ailleurs, pas un trou a semer de mon cote. Tout le reste de la
+//  liste CONFIRME trou reel. Fonction clause103 et la passe teamleiter
+//  (qui n'existait que pour elle) supprimees de ce script.
+//
 //  ECRIT, PAS ENCORE EXECUTE (staging bloque sur le bootstrap profiles/
 //  app_state depuis 15h50, cf. COORDINATION.md ; 22.10 19h45 le coordinateur
 //  cloud confirme STAGING EN 503, pose du client corrige en cours ce soir,
@@ -20,7 +26,6 @@
 //    36 Baustellen-Postfach restructure        -> chefin/teamleiter (ecriture), verwaltung (lecture)
 //    72 Schulung von-bis/verrou/kosten paye     -> verwaltung
 //    74 medizinisch loeschbar                  -> verwaltung, CONFIRMATION OUVERTE PUIS ANNULEE (pas de geste de retour connu -> je n'efface rien de reel)
-//    103 Abwesenheiten-Uebersicht               -> verwaltung/chefin/teamleiter, LECTURE SEULE (deja nourri par mes semis M03/M04)
 //    117 Schuldfrage a la main                  -> chefin (ou teamleiter), sur un employe du jeu, REVERSIBLE (retrait de la decision documente)
 //    119 Bewertungsregeln                       -> chefin (ou teamleiter), LECTURE SEULE (reglage PARTAGE par toute l'entreprise, je ne sauvegarde rien)
 //    144 Uebertrag verfaelt 30.03               -> verwaltung, LECTURE SEULE (deja confirme par lecture de code, juste une capture)
@@ -197,23 +202,11 @@ async function clause74(context, r) {
 }
 
 // ---------------------------------------------------------------
-//  103 — Abwesenheiten-Uebersicht. Lecture seule, sous les 3 comptes.
-// ---------------------------------------------------------------
-async function clause103(context, r, { konto }) {
-  const o = {};
-  const page = await context.newPage();
-  await navigieren(page, "/abwesenheiten");
-  await page.locator('[data-anker="abwesenheiten"]').first().waitFor({ state: "attached", timeout: 60000 });
-  o.heute_abwesend = await page.locator('text=/Heute abwesend/').first().innerText().catch(() => null);
-  o.section_urlaub_visible = await page.locator('text=/URLAUB \\(GENEHMIGT\\)/').count().then((n) => n > 0);
-  o.section_krank_visible = await page.locator('text=/KRANK \\(BESTÄTIGT\\)/').count().then((n) => n > 0);
-  o.section_nicht_verfuegbar_visible = await page.locator('text=/NICHT VERFÜGBAR/').count().then((n) => n > 0);
-  // Verification croisee avec mes propres semis (M03/M04, ist/semis-absences.json)
-  o.cem_urlaub_visible = await page.locator('body').innerText().then((t) => t.includes("Cem Muster")).catch(() => null);
-  await page.close();
-  r[`clause_103_abwesenheiten_${konto}`] = o;
-}
-
+//  103 — RETIRE (rappel du coordinateur cloud, CONSIGNES §0 bis 20h30,
+//  commit 42e5667c0) : defaut de l'outil de couverture, deja corrige
+//  (93a00d0c0) — cette clause reste mesuree par le Soll ailleurs, ce
+//  n'est pas un trou a semer de mon cote. Fonction supprimee, plus
+//  appelee nulle part.
 // ---------------------------------------------------------------
 //  117 — Schuldfrage se tranche a la main. Chefin (ou teamleiter) :
 //  cree une Stellungnahme d'exercice nommant Daria Muster (sujet encore
@@ -398,38 +391,27 @@ async function main() {
       await clause36(c.context, resultat, { peutEcrire: false });
       await clause72(c.context, resultat);
       await clause74(c.context, resultat);
-      await clause103(c.context, resultat, { konto: "verwaltung" });
       await clause144(c.context, resultat);
       await clause519(c.context, resultat);
     } catch (e) { resultat.erreur_verwaltung = String(e && e.message || e); }
     finally { await fermerCompte(c); await browser.close().catch(() => {}); }
   }
 
-  // ---- Passe chefin : 36 (ecriture), 103, 117, 119, PUIS reprise (verlauf,
+  // ---- Passe chefin : 36 (ecriture), 117, 119, PUIS reprise (verlauf,
   // LO octobre lecture seule, UnbestaetigtBoard SEULEMENT si train 2 servi —
-  // decommenter l'appel une fois confirme, ne pas deviner) ----
+  // decommenter l'appel une fois confirme, ne pas deviner). Plus de passe
+  // teamleiter (elle ne contenait que la clause 103, retiree 20h30). ----
   {
     const browser = await chromium.launch({ headless: true, executablePath });
     const c = await ouvrirCompte(browser, "p-rolle-chefin", { pfad: "/" });
     try {
       await clause36(c.context, resultat, { peutEcrire: true });
-      await clause103(c.context, resultat, { konto: "chefin" });
       await clause117(c.context, resultat);
       await clause119(c.context, resultat);
       await verlaufQuiQuand(c.context, resultat);
       await loOctobreLectureSeule(c.context, resultat);
       // await unbestaetigtBoardTest(c.context, resultat); // train 2 pas encore confirme servi — decommenter alors
     } catch (e) { resultat.erreur_chefin = String(e && e.message || e); }
-    finally { await fermerCompte(c); await browser.close().catch(() => {}); }
-  }
-
-  // ---- Passe teamleiter : 103 seulement (36/117/119 deja couverts par chefin ; 20/22/72/74/144/519 hors allow[] teamleiter) ----
-  {
-    const browser = await chromium.launch({ headless: true, executablePath });
-    const c = await ouvrirCompte(browser, "p-rolle-teamleiter", { pfad: "/" });
-    try {
-      await clause103(c.context, resultat, { konto: "teamleiter" });
-    } catch (e) { resultat.erreur_teamleiter = String(e && e.message || e); }
     finally { await fermerCompte(c); await browser.close().catch(() => {}); }
   }
 
