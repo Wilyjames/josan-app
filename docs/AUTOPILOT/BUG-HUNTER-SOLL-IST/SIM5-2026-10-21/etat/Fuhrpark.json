@@ -5,7 +5,7 @@
   "modele": "claude-sonnet-5",
   "branche": "sim5/kap-11-fuhrpark",
   "comptes": ["p-rolle-fuhrpark"],
-  "maj_le": "2026-10-22T06:15:00+02:00",
+  "maj_le": "2026-10-22T11:00:00+02:00",
   "reprise": "Session reprenant une passe de la nuit coupée par la limite de dépense AVANT tout rendu : le travail à l'écran (chap11-explore/outils/s052..s057.mjs, journaux evidence/chap11-journal/*) existait déjà dans le worktree mais rien n'avait été poussé, ni ist/kapitel-11.json ni etat/Fuhrpark.json écrits. Repris depuis zéro sur ces journaux : fusionné origin/sim5/kampagne (3 commits neufs, fusion propre), relu CONSIGNES-SIM5.md en entier + COORDINATION.md (dernière entrée : onze agents ce matin, Fuhrpark = un des six Sonnet 5 de mesure) + PLAN-DE-JEU.json/ATTENDUS-PAR-INSTANCE.json filtrés sur p-rolle-fuhrpark (13 instances jouables : S052, S053-M01..M05, S054-M01..M05, S055, S057 ; S056-M01..M05 hors périmètre dès le premier geste salarié).",
   "fait": [
     {
@@ -31,13 +31,25 @@
     {
       "quoi": "kapitel-11.json écrit (schema sim5-kapitel-ist-v1) : 13 instances jouables (8 PASS, 1 FAILED [S054-M01, restitution de VA non confirmée], 4 NOT_RUN honnêtes [M02/M04 passagers, blancs nommés]) + 5 instances S056 hors périmètre d'entrée. Onze lignes ajoutées à DEMANDES-MA.jsonl (S054 volet salarié x5, S057.P05 Verwaltung, S056 x5). Quatre blancs nommés ajoutés à BLANCS.jsonl (chantiers A/B/C absents, restitution VA non cernée, passagers M02/M04, S056 hors périmètre).",
       "preuve": "ist/kapitel-11.json ; DEMANDES-MA.jsonl (11 dernières lignes) ; BLANCS.jsonl (BLANC-Fuhrpark-01..04)."
+    },
+    {
+      "quoi": "REPRISE 22.10 ~11h (passe coupée vers 07h15 par la limite de dépense, AVANT tout rendu — travail non commité trouvé dans l'arbre : un seul fichier, scripts/sim5/chap11-s054-rueckgabe-dom-first.mjs, complet et pas encore exécuté ; vérifié puis exécuté tel quel, rien à refaire). BLANC-Fuhrpark-02 FERMÉ, promu ABW-FUHRPARK-02 : trois sondes successives (DOM lu avant remplissage, puis instrumentée console/réseau/captures, puis purement géométrique SANS AUCUNE écriture tentée) ont cerné la cause exacte de la perte silencieuse de la Rückgabe — le volet (.modal.ma-mat-sheet, overflow-y:auto) a un contenu de 1121px pour une fenêtre visible de 828px ; le canevas de signature déborde cette fenêtre ; un geste de signature centré dessus fait tomber le mousedown sur .modal-bg (onClick=onClose) hors de la zone visible, et le clic résultant cible l'ancêtre commun des deux points (.modal-bg) que le stopPropagation() du volet ne peut pas intercepter. Routé à O6 (COORDINATION.md, ~11h).",
+      "preuve": "ist/kapitel-11.json#ecarts[1] ; evidence/chap11-journal/s054-rueckgabe-dom-first.json, s054-rueckgabe-dom-first-v2.json, s054-rueckgabe-forensique-v3.json ; BLANCS.jsonl (entrée de fermeture BLANC-Fuhrpark-02) ; COORDINATION.md (~11h)."
+    },
+    {
+      "quoi": "Chantiers A/B/C (dépendance de S028) : origin/sim5/kap-06-planung EXISTE désormais (fusionnée, 89d30fae0) — contrairement à la passe précédente. Mais le rattachement reste BLOCKED_ENV pour une raison PRÉCISE et nouvelle : à cette tête, A/B/C sont encore sur KW48 (pas repositionnés sur la KW45 malgré la décision de 07h30), et S028 (affectation des personnes avec « mit Auto », chapitre 6, seul mécanisme qui relie un véhicule à un chantier via logic.js#fahrtenJeFahrzeug) est encore NOT_RUN. Vérifié en DIRECT et en LECTURE SEULE sous p-rolle-fuhrpark : /fzfahrten (Fahrten je Fahrzeug) affiche 0 trajet pour SIM5-VA/VB/VC. Rien à faire côté Fuhrpark tant que S1-planung n'a pas livré ces deux points — le rattachement est automatique, pas un geste séparé.",
+      "preuve": "ist/kapitel-11.json#chantiers_abc ; evidence/chap11-journal/s057-fahrten-kw45-verif.json ; evidence/S057-fahrten-kw45/01-defaut.png."
+    },
+    {
+      "quoi": "DEMANDES-MA.jsonl relu intégralement : aucune des demandes déléguées par ce train (S054-M02/M04 passagers, S056-M01..M05, S057.P05 Verwaltung) n'a encore de réponse de S1-ma ou S1-bureau. Rien de nouveau à fermer cette passe ; S056 reste confirmé hors périmètre pour p-rolle-fuhrpark (aucun signalement salarié n'existe encore).",
+      "preuve": "DEMANDES-MA.jsonl (12 entrées « Fuhrpark (chap. 11) », aucune marquée répondue)."
     }
   ],
   "non_joue_cette_passe": [
-    "Rattachement des véhicules aux chantiers A/B/C : BLOCKED_ENV, origin/sim5/kap-06-planung n'existe pas (vérifié par fetch au début ET en fin de passe).",
-    "S054.P04 sur SIM5-VB et SIM5-VC (restitution) : non tenté, seule SIM5-VA a été essayée (et reste un blanc, voir ci-dessus).",
-    "S056 (panne de B), les 5 instances : non jouables sous ce compte, déléguées."
+    "Rattachement des véhicules aux chantiers A/B/C : toujours BLOCKED_ENV (nouvelle raison précise : KW45 pas encore posé, S028 pas encore joué — voir ci-dessus), vérifié en direct sur /fzfahrten.",
+    "S054.P04 sur SIM5-VB et SIM5-VC (restitution) : non tenté cette passe non plus (le risque décrit dans ABW-FUHRPARK-02 s'applique probablement aux deux, mais n'a pas été mesuré directement dessus).",
+    "S056 (panne de B), les 5 instances : toujours non jouables sous ce compte, toujours déléguées, toujours sans réponse."
   ],
-  "prochaine_action_exacte": "1) Vérifier si origin/sim5/kap-06-planung existe (git fetch) ; si oui, fusionner et jouer le rattachement des 3 véhicules aux chantiers A/B/C (dépendance S028 de S052). 2) Reprendre proprement BLANC-Fuhrpark-02 (Rückgabe de SIM5-VA) : lire le DOM du sheet en mode Rückgabe AVANT tout remplissage (scripts/sim5/chap11-recap-final.mjs en porte une version instrumentée, section 2) pour trouver pourquoi le bouton de signature ne s'affiche pas lors d'un essai propre. 3) Si S1 a répondu aux demandes DELEGUE_MA (S054-M02/M04 passagers, S056), en tenir compte et fermer les blancs correspondants.",
+  "prochaine_action_exacte": "1) Suivre ABW-FUHRPARK-02 jusqu'à son passage en correction (O6) puis rejouer S054-M01 (Rückgabe SIM5-VA) une fois le correctif en ligne, en défilant le volet avant de signer pour confirmer que le mécanisme de base marche indépendamment du bug. 2) Re-vérifier périodiquement /fzfahrten (lecture seule) une fois que S1-planung aura pu poser KW45 + S028 : dès qu'un trajet apparaît pour SIM5-VA/VB/VC, le rattachement est confirmé sans geste supplémentaire côté Fuhrpark. 3) Si S1 répond enfin aux demandes DELEGUE_MA (S054-M02/M04, S056, S057.P05), en tenir compte et fermer les blancs correspondants. 4) Envisager de mesurer le même risque de signature (ABW-FUHRPARK-02) sur l'Übernahme, pas seulement la Rückgabe (champs supplémentaires, canevas encore plus bas).",
   "branche_poussee": "sim5/kap-11-fuhrpark"
 }
