@@ -77,8 +77,9 @@ function fichiersSource(dir) {
   });
 }
 
-function clesDuFichier(file) {
-  const cles = new Set();
+/** Rend une Map cle -> Set(numero de ligne), ou { erreur } si le parse echoue. */
+function clesDuFichierAvecLignes(file) {
+  const cles = new Map();
   let code;
   try { code = fs.readFileSync(file, "utf8"); } catch { return cles; }
   let ast;
@@ -91,25 +92,67 @@ function clesDuFichier(file) {
     CallExpression(p) {
       const callee = p.node.callee;
       if (callee.type === "Identifier" && callee.name === "tt" && p.node.arguments[0]?.type === "StringLiteral") {
-        cles.add(p.node.arguments[0].value);
+        const cle = p.node.arguments[0].value;
+        if (!cles.has(cle)) cles.set(cle, new Set());
+        cles.get(cle).add(p.node.loc ? p.node.loc.start.line : null);
       }
     },
   });
   return cles;
 }
+function clesDuFichier(file) {
+  const r = clesDuFichierAvecLignes(file);
+  if (r && r.erreur) return r;
+  return new Set(r.keys());
+}
+
+// Reference de routage (PERIMETRES-SIM5.md lignes 16-20) : quelle ligne de
+// MESURE (S1-S5) ouvre quels comptes — utile pour dire, pour un module
+// touche hors de O1-O8, QUI peut le relever reellement a l'ecran. Un module
+// partage (ex. lib/*, modules/gemeinsam) n'a souvent AUCUNE ligne unique :
+// c'est note tel quel, pas force vers une seule.
+const LIGNES_MESURE_S1_S5 = [
+  { ligne: "S1", branche: "sim5/kampagne", comptes: "p-rolle-master, chefin, teamleiter, einsatzleiter, verwaltung, p-sim5-m01..m05", porte: "les 144 etapes des 29 chapitres ; SEULE ligne a ouvrir un compte salarie (X16 volet salarie lui revient explicitement)" },
+  { ligne: "S2", branche: "sim5/mesure-s2", comptes: "p-rolle-lohn, lnb, qm", porte: "contre-epreuve independante des ecarts des autres lignes" },
+  { ligne: "S3", branche: "sim5/mesure-s3", comptes: "p-rolle-projektmanager, statistiker, kraftstoff", porte: "les 80 controles profil x salarie ; X01/X02/X03" },
+  { ligne: "S4", branche: "sim5/mesure-s4", comptes: "p-rolle-fuhrpark, material", porte: "les 56 oracles numeriques ; X17/X19/X04" },
+  { ligne: "S5", branche: "sim5/mesure-s5", comptes: "p-rolle-unterkunft, fahrgemeinschaft", porte: "X16 langues et 375 px (sur SES DEUX comptes), X12/X14/X18/X15, chapitre 29" },
+];
 
 function main() {
   const tousFichiers = fichiersSource(SRC);
   const parProprietaire = {};
   for (const id of PROPRIETAIRES_X16) parProprietaire[id] = { fichiers_js: 0, fichiers_jsx: 0, cles: new Map() /* cle -> Set(fichiers) */, erreurs_parse: [] };
-  let fichiersHorsPerimetre = 0;
+  // Hors-perimetre : groupe par MODULE (les deux premiers segments du chemin
+  // sous src/), cle -> Set("fichier:ligne"), pour router vers une ligne de
+  // mesure si jamais un manque y apparaissait.
+  const horsPerimetreParModule = new Map();
+  let fichiersHorsPerimetreCount = 0;
+  let fichiersHorsPerimetreJs = 0, fichiersHorsPerimetreJsx = 0;
+  const horsPerimetreErreurs = [];
   let totalFichiersJs = 0;
 
   for (const file of tousFichiers) {
     const rel = path.relative(SRC, file);
     const owner = proprietaireDe(rel);
-    if (!owner || !PROPRIETAIRES_X16.includes(owner)) { fichiersHorsPerimetre++; continue; }
     const estJs = file.endsWith(".js") && !file.endsWith(".jsx");
+
+    if (!owner || !PROPRIETAIRES_X16.includes(owner)) {
+      fichiersHorsPerimetreCount++;
+      const module = rel.split(path.sep).slice(0, 2).join("/");
+      const res = clesDuFichierAvecLignes(file);
+      if (res && res.erreur) { horsPerimetreErreurs.push(`${rel} : ${res.erreur}`); continue; }
+      if (estJs) fichiersHorsPerimetreJs++; else fichiersHorsPerimetreJsx++;
+      if (!horsPerimetreParModule.has(module)) horsPerimetreParModule.set(module, new Map());
+      const parModule = horsPerimetreParModule.get(module);
+      for (const [cle, lignesNum] of res) {
+        if (!/[A-Za-zÀ-ž]/.test(cle) || TERMES_INTERNATIONAUX.has(cle)) continue;
+        if (!parModule.has(cle)) parModule.set(cle, new Set());
+        for (const n of lignesNum) parModule.get(cle).add(`${rel}:${n ?? "?"}`);
+      }
+      continue;
+    }
+
     if (estJs) totalFichiersJs++;
     const res = clesDuFichier(file);
     if (res && res.erreur) { parProprietaire[owner].erreurs_parse.push(`${rel} : ${res.erreur}`); continue; }
@@ -121,7 +164,7 @@ function main() {
     }
   }
 
-  // ---- Verification des cinq dictionnaires ----
+  // ---- Verification des cinq dictionnaires (proprietaires O1-O8) ----
   const manquesParProprietaire = {};
   let totalClesVerifiees = 0;
   let totalManques = 0;
@@ -138,7 +181,33 @@ function main() {
     manquesParProprietaire[id] = manques.sort((a, b) => a.cle.localeCompare(b.cle));
   }
 
-  return { parProprietaire, manquesParProprietaire, fichiersHorsPerimetre, totalFichiersJs, totalClesVerifiees, totalManques, tousFichiersCount: tousFichiers.length };
+  // ---- Verification des cinq dictionnaires (hors perimetre, par module) ----
+  const manquesHorsPerimetreParModule = new Map();
+  let totalClesHorsPerimetre = 0;
+  let totalManquesHorsPerimetre = 0;
+  for (const [module, cles] of horsPerimetreParModule) {
+    const manques = [];
+    for (const [cle, emplacements] of cles) {
+      totalClesHorsPerimetre++;
+      const manqueDans = LANGUES.filter((l) => !Object.prototype.hasOwnProperty.call(auto[l] || {}, cle));
+      if (manqueDans.length) {
+        manques.push({ cle, manque_dans: manqueDans, emplacements: [...emplacements].sort() });
+        totalManquesHorsPerimetre++;
+      }
+    }
+    if (manques.length) manquesHorsPerimetreParModule.set(module, manques.sort((a, b) => a.cle.localeCompare(b.cle)));
+  }
+
+  return {
+    parProprietaire, manquesParProprietaire, totalFichiersJs, totalClesVerifiees, totalManques,
+    tousFichiersCount: tousFichiers.length,
+    horsPerimetre: {
+      fichiersCount: fichiersHorsPerimetreCount, fichiersJs: fichiersHorsPerimetreJs, fichiersJsx: fichiersHorsPerimetreJsx,
+      modulesCount: horsPerimetreParModule.size, erreurs: horsPerimetreErreurs,
+      totalCles: totalClesHorsPerimetre, totalManques: totalManquesHorsPerimetre,
+      manquesParModule: manquesHorsPerimetreParModule,
+    },
+  };
 }
 
 const r = main();
@@ -152,7 +221,11 @@ lignes.push("**Portee** : les sept proprietaires effectivement cites par un ecar
 lignes.push("");
 lignes.push(`**Ce que le banc officiel \`src/__tests__/i18n.coverage.test.js\` couvre deja** : tous les \`tt()\` des fichiers \`.jsx\` de \`src/\` — VERT au 22.10 (10/10 tests rejoues avant cette passe, avec les quatre autres bancs i18n : \`i18n.doublons\`, \`i18n.logik\`, \`i18n.material-antraege\`, \`i18n-tardif-les-841-ko-ne-partent-plus-au-demarrage\` — 38/38 tests verts au total). **Ce que ce script ajoute** : les \`tt()\` ecrits dans des fichiers \`.js\` (logic.js, repository.js, etc.), que le banc officiel ne parcourt pas (son \`fichiersJsx()\` ne lit que \`.jsx\`).`);
 lignes.push("");
-lignes.push(`Fichiers source scannes au total : ${r.tousFichiersCount} (dont ${r.fichiersHorsPerimetre} hors des huit perimetres nommes par PERIMETRES-SIM5.md — non releves ici, ni a O1-O8 ni a personne d'autre). Clefs \`tt()\` distinctes verifiees dans les sept perimetres X16 : ${r.totalClesVerifiees}. **Clefs manquantes dans au moins une langue : ${r.totalManques}.**`);
+lignes.push(`Fichiers source scannes au total : ${r.tousFichiersCount} (dont ${r.horsPerimetre.fichiersCount} hors des huit perimetres O1-O8, voir plus bas). Clefs \`tt()\` distinctes verifiees dans les sept perimetres X16 : ${r.totalClesVerifiees}. **Clefs manquantes dans au moins une langue (O1-O8) : ${r.totalManques}.**`);
+lignes.push("");
+lignes.push(`**Suite du 22.10 15h11 (coordinateur cloud)** : meme verification etendue aux ${r.horsPerimetre.fichiersCount} fichiers HORS des huit perimetres (${r.horsPerimetre.fichiersJsx} \`.jsx\` + ${r.horsPerimetre.fichiersJs} \`.js\`, repartis sur ${r.horsPerimetre.modulesCount} regroupements de module — les deux premiers segments du chemin sous \`src/\`). Clefs \`tt()\` distinctes verifiees hors perimetre : ${r.horsPerimetre.totalCles}. **Clefs manquantes dans au moins une langue (hors perimetre) : ${r.horsPerimetre.totalManques}.**`);
+lignes.push("");
+lignes.push(`**TOTAL GENERAL (O1-O8 + hors perimetre) : ${r.totalClesVerifiees + r.horsPerimetre.totalCles} clefs tt() verifiees sur ${r.tousFichiersCount} fichiers, ${r.totalManques + r.horsPerimetre.totalManques} manquante(s).**`);
 lignes.push("");
 
 for (const id of ["O1", "O3", "O4", "O5", "O6", "O7", "O8"]) {
@@ -179,13 +252,48 @@ for (const id of ["O1", "O3", "O4", "O5", "O6", "O7", "O8"]) {
   lignes.push("");
 }
 
+lignes.push("## Hors des huit périmètres O1-O8");
+lignes.push("");
+lignes.push(`${r.horsPerimetre.fichiersCount} fichiers (${r.horsPerimetre.fichiersJsx} \`.jsx\` + ${r.horsPerimetre.fichiersJs} \`.js\`), ${r.horsPerimetre.modulesCount} regroupements de module (\`src/lib/*\` en grande majorite — dont beaucoup de « voisins » d'O2 jamais nommes un par un dans PERIMETRES-SIM5.md, plus \`src/modules/gemeinsam\`, \`src/modules/diagnose\`, \`src/modules/tutorial\`, \`src/data/*\` hors des deux fichiers cites, \`src/i18n.js\`/\`src/i18n.auto.js\` eux-memes).`);
+lignes.push("");
+if (r.horsPerimetre.erreurs.length) {
+  lignes.push(`⚠ ${r.horsPerimetre.erreurs.length} fichier(s) non analyse(s) (erreur de parsing Babel) :`);
+  for (const e of r.horsPerimetre.erreurs) lignes.push(`- ${e}`);
+  lignes.push("");
+}
+if (!r.horsPerimetre.manquesParModule.size) {
+  lignes.push("**Aucune clef manquante relevee, dans aucun des modules hors perimetre.**");
+  lignes.push("");
+  lignes.push("Consequence directe : rien a router vers une ligne de mesure pour CETTE sous-question precise de X16 (clef tt() sans traduction) — il n'existe aucune instance a l'ecran a demander a qui que ce soit. Le tableau de reference ci-dessous reste utile pour la PROCHAINE fois qu'un ecart de ce type apparaitrait ici (ou pour les autres sous-questions de X16 — depassement 375 px, troncature — qui, elles, restent ouvertes et deja routees au fil de `ROUTAGE.jsonl`).");
+} else {
+  lignes.push("| Module (`src/...`) | Clef (texte allemand) | Manque dans | Emplacement(s) (fichier:ligne) |");
+  lignes.push("|---|---|---|---|");
+  for (const [module, manques] of r.horsPerimetre.manquesParModule) {
+    for (const m of manques) {
+      lignes.push(`| \`${module}\` | \`${m.cle.replace(/\|/g, "\\|")}\` | ${m.manque_dans.join(", ")} | ${m.emplacements.map((e) => "`" + e + "`").join(", ")} |`);
+    }
+  }
+}
+lignes.push("");
+
+lignes.push("## Reference — quelle ligne SIM5 peut relever un module à l'écran");
+lignes.push("");
+lignes.push("X16 ne se ferme qu'à l'écran (mesure réelle sous un compte), jamais par ce script seul. Pour un module HORS des huit périmètres O1-O8, aucun correcteur n'est nommé — mais une mesure peut encore s'y faire si une des cinq lignes S1-S5 ouvre un compte dont un écran charge ce module. Table de référence (PERIMETRES-SIM5.md) :");
+lignes.push("");
+lignes.push("| Ligne | Branche | Ses comptes | Ce qu'elle mesure |");
+lignes.push("|---|---|---|---|");
+for (const l of LIGNES_MESURE_S1_S5) lignes.push(`| ${l.ligne} | \`${l.branche}\` | ${l.comptes} | ${l.porte} |`);
+lignes.push("");
+lignes.push("**Un module de `src/lib/*` (la grande majorité du hors-périmètre) n'appartient à AUCUNE ligne de mesure en particulier** : ce sont des utilitaires partagés, importés par des écrans de plusieurs comptes à la fois (ex. `lib/dokument` est lu par la Verwaltung — S1 — ET par chaque salarié — aussi S1 — mais potentiellement par d'autres écrans selon le fichier). Router un module partagé vers UNE seule ligne forcerait une fausse précision. **Avec zéro manque relevé cette passe, la question ne se pose pas concrètement** : si un manque apparaissait un jour dans un de ces fichiers, la bonne marche serait de lire QUEL écran l'importe réellement (`grep -rl` sur le nom du module depuis les composants d'écran) avant de router, plutôt que de router par dossier seul.");
+lignes.push("");
+
 lignes.push("## Note de methode");
 lignes.push("");
-lignes.push("Memes exclusions que le banc officiel (`TERMES_INTERNATIONAUX` — noms de maison, sigles, unites deja juges non traduisibles). Un fichier hors des huit perimetres nommes (ex. `src/data/repositories/*` autres que les deux cites, `src/i18n*.js` lui-meme, `src/App.jsx` racine s'il existe) n'est rattache a AUCUN proprietaire par ce script et n'apparait donc dans aucune section ci-dessus — ce n'est pas une absence de dette, c'est un angle mort de perimetre, a signaler separement si des `tt()` non couverts s'y trouvent.");
+lignes.push("Memes exclusions que le banc officiel (`TERMES_INTERNATIONAUX` — noms de maison, sigles, unites deja juges non traduisibles). Un fichier hors des huit perimetres nommes (ex. `src/data/repositories/*` autres que les deux cites, `src/i18n*.js` lui-meme, `src/App.jsx` racine s'il existe) n'est rattache a AUCUN proprietaire nomme par PERIMETRES-SIM5.md — regroupe par MODULE (section « Hors des huit perimetres » ci-dessus) plutot que par ligne de correction, puisqu'aucune n'est designee pour lui.");
 lignes.push("");
 lignes.push("**⚠ Ce que ce script NE mesure PAS** : il ne verifie que les clefs DEJA passees a `tt(\"...\")`. Les textes ecrits en dur, JAMAIS passes par `tt()`, sont une famille de defaut DIFFERENTE et DEJA TRACEE ailleurs — ex. `ROUTAGE.jsonl` (`ABW-X16-LANG-01/04/07/10/13` etc.), ou `src/modules/datencenter/logic.js` porte `AUTO_NAME.anfrage` (« Anhang Anfrage ») en constante brute, jamais passee a `tt()`. Verifie sur cette passe (grep cible) : **aucun `tt()` n'existe dans `logic.js`** (0 occurrence), donc ce fichier precis ne pouvait de toute facon pas apparaitre dans les tableaux ci-dessus — sa dette reste entierement dans `ROUTAGE.jsonl`, pas ici. Un recensement des textes hors `tt()` demanderait un script distinct (et un risque de faux positifs plus eleve : texte technique, log, nom de variable).");
 lignes.push("");
 
 fs.writeFileSync(path.join(RACINE, "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/X16-RESTE.md"), lignes.join("\n") + "\n");
 console.log("ECRIT : docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/X16-RESTE.md");
-console.log(`fichiers scannes=${r.tousFichiersCount} hors_perimetre=${r.fichiersHorsPerimetre} cles_verifiees=${r.totalClesVerifiees} manques=${r.totalManques}`);
+console.log(`fichiers scannes=${r.tousFichiersCount} hors_perimetre=${r.horsPerimetre.fichiersCount} cles_O1-O8=${r.totalClesVerifiees} manques_O1-O8=${r.totalManques} cles_hors_perimetre=${r.horsPerimetre.totalCles} manques_hors_perimetre=${r.horsPerimetre.totalManques}`);
