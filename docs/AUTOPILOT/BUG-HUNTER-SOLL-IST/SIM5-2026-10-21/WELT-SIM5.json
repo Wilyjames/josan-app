@@ -1,15 +1,15 @@
 {
   "schema": "sim5-welt-v1",
   "run_id": "SIM5-2026-10-21",
-  "maj_le": "2026-10-21T21:15:00+02:00",
-  "etat": "Chapitre 2 joue (S1), chapitre 1 toujours partiel : les cinq fiches Mitarbeiter existent (stable, revérifié par recherche filtrée) ; deux connexions reelles abouties (M01, M05), trois en attente (M02-M04, BLOCKED_ENV, machine chargee, a reprendre). Chapitre 2 : le client KUNDE-MUSTER N'EXISTAIT PAS ENCORE sur le staging — CREE dans cette passe (type LNW = FWD, periodicite = regle standard de la maison), persistance verifiee. Combinaison 302 (SAS/BAE, pour le double-metier de C) confirmee active. S008 (Lohnbuchhaltung) non joue : compte p-rolle-lohn appartient a S2.",
+  "maj_le": "2026-10-22T06:50:00+02:00",
+  "etat": "Chapitre 2 joue (S1), chapitre 1 toujours partiel : les cinq fiches Mitarbeiter existent (stable, revérifié par recherche filtrée) ; deux connexions reelles abouties (M01, M05), trois en attente (M02-M04, BLOCKED_ENV, machine chargee, a reprendre). Chapitre 2 : le client KUNDE-MUSTER N'EXISTAIT PAS ENCORE sur le staging — CREE dans cette passe (type LNW = FWD, periodicite = regle standard de la maison), persistance verifiee. Combinaison 302 (SAS/BAE, pour le double-metier de C) confirmee active. S008 (Lohnbuchhaltung) non joue : compte p-rolle-lohn appartient a S2. CHAPITRE 6 (22.10, S1-planung) : les chantiers A/B/C CREES et verifies persistants (voir baustellen ci-dessous) -- la clef de voute attendue par cinq trains est posee. Fait majeur decouvert en cours de route : OCTOBRE 2026 EST CLOS sur ce staging partage (fait d'environnement, pas un defaut Josan) -- voir ist/kapitel-06.json#constat_octobre_clos, ca concerne toute ligne qui daterait un geste d'octobre.",
   "comptes": {
     "bureau_p_rolle": [
       { "compte": "p-rolle-master", "etat": "ouvert et verifie (session S1)" },
       { "compte": "p-rolle-verwaltung", "etat": "ouvert et verifie (session S1)" },
       { "compte": "p-rolle-chefin", "etat": "ouvert et verifie (preuve du 21.10 matin, meme campagne)" },
       { "compte": "p-rolle-teamleiter", "etat": "ouvert et verifie (preuve du 21.10 matin, meme campagne)" },
-      { "compte": "p-rolle-einsatzleiter", "etat": "instable : connexion reussie une fois sur quatre essais relevés ce jour, cause distinguée « Keine Verbindung zum Server » — constat ouvert, non bloquant pour les chapitres 1-2 (COORDINATION.md)" }
+      { "compte": "p-rolle-einsatzleiter", "etat": "RECONNECTE ET STABLE le 22.10 (S1-planung) : une tentative a froid (etat de session absent), puis une dizaine de connexions reussies de suite ce jour, 0 echec, aucun bandeau d'erreur. Le constat BLANC-S1bis-002 (kein_netz) ne s'est pas reproduit cette fois — ferme a titre provisoire, reste a contre-verifier par une ligne distincte avant fermeture definitive (CONSIGNES-SIM5.md §8)." }
     ],
     "mitarbeiter_p_sim5_m0x": [
       { "compte": "p-sim5-m01@josan-test.invalid", "etat": "invite, mot de passe pose, email confirme, CONNEXION REELLE ABOUTIE", "fiche": "Alice Muster" },
@@ -20,7 +20,12 @@
     ],
     "note": "Les 15 p-rolle-* existent deja cote Supabase staging (poses par une campagne anterieure, rollen-konten.mjs). Les 5 p-sim5-m0x sont NES dans cette passe (S002, chapitre 1), par invitation depuis leur fiche (Stammdaten), jamais crees directement par un script."
   },
-  "baustellen": { "A": null, "B": null, "C": null, "note": "Non creees : chapitre 5-6 (S023-S031) pas encore joue." },
+  "baustellen": {
+    "A": { "nom": "Musterstadt A - déroulement nominal", "ref": "SIM-A", "kunde": "KUNDE-MUSTER", "uhrzeit": "08:00-16:30", "projekt_nr": "SIM-A", "adresse": "Musterstadt", "semaine": "KW48 (23-29.11.2026), jour actif = Lundi", "cree_le": "2026-10-22 (S1-planung, p-rolle-einsatzleiter)", "a_nummer": null, "treffpunkt": null, "ansprechpartner": null },
+    "B": { "nom": "Musterstadt B - imprévus", "ref": "SIM-B", "kunde": "KUNDE-MUSTER", "uhrzeit": "08:00-16:30", "projekt_nr": "SIM-B", "adresse": "Musterstadt", "semaine": "KW48 (23-29.11.2026), jour actif = Lundi", "cree_le": "2026-10-22 (S1-planung, p-rolle-einsatzleiter)", "a_nummer": null, "treffpunkt": null, "ansprechpartner": null },
+    "C": { "nom": "Musterstadt C - évolution de commande", "ref": "SIM-C", "kunde": "KUNDE-MUSTER", "uhrzeit": "08:00-16:30", "projekt_nr": "SIM-C", "adresse": "Musterstadt", "semaine": "KW48 (23-29.11.2026), jour actif = Lundi", "cree_le": "2026-10-22 (S1-planung, p-rolle-einsatzleiter)", "a_nummer": null, "treffpunkt": null, "ansprechpartner": null },
+    "note": "Creees S027 (chapitre 6, 2026-10-22). A-Nummer/Treffpunkt/Ansprechpartner VIDES : la fixture ne les nomme pas, rien invente. ATTENTION : pas sur la semaine courante (KW43) mais sur KW48 -- octobre 2026 est un mois CLOTURE sur ce staging (fait d'environnement, pas un defaut Josan, voir ist/kapitel-06.json#constat_octobre_clos). Toute mesure qui cherche A/B/C doit regarder KW48, pas la semaine en cours. Un Kasten '(ohne Namen)' orphelin subsiste sur KW48 (tentative de nettoyage faite, non aboutie) -- sans nom ni Kunde, a ignorer/nettoyer plus tard."
+  },
   "kunden": [
     {
       "nom": "KUNDE-MUSTER",
@@ -91,6 +96,24 @@
       "compte_createur": "p-rolle-master",
       "champs_poses": { "lnwTyp": "FWD" },
       "note": "Objet absent du staging avant cette passe (semeur) ; voir « kunden » ci-dessus pour le detail des champs et le choix assume du type."
+    },
+    {
+      "type": "baustelle", "id": "A", "nom": "Musterstadt A - déroulement nominal",
+      "cree_le": "2026-10-22 (chapitre 6, S1-planung)", "compte_createur": "p-rolle-einsatzleiter",
+      "champs_poses": { "kunde": "KUNDE-MUSTER", "uhrzeit": "08:00-16:30", "projekt_nr": "SIM-A", "adresse": "Musterstadt" },
+      "note": "Voir baustellen.A ci-dessus pour les champs restes vides et le fait d'environnement (octobre clos) qui a impose la semaine KW48."
+    },
+    {
+      "type": "baustelle", "id": "B", "nom": "Musterstadt B - imprévus",
+      "cree_le": "2026-10-22 (chapitre 6, S1-planung)", "compte_createur": "p-rolle-einsatzleiter",
+      "champs_poses": { "kunde": "KUNDE-MUSTER", "uhrzeit": "08:00-16:30", "projekt_nr": "SIM-B", "adresse": "Musterstadt" },
+      "note": "Voir baustellen.B ci-dessus."
+    },
+    {
+      "type": "baustelle", "id": "C", "nom": "Musterstadt C - évolution de commande",
+      "cree_le": "2026-10-22 (chapitre 6, S1-planung)", "compte_createur": "p-rolle-einsatzleiter",
+      "champs_poses": { "kunde": "KUNDE-MUSTER", "uhrzeit": "08:00-16:30", "projekt_nr": "SIM-C", "adresse": "Musterstadt" },
+      "note": "Voir baustellen.C ci-dessus."
     }
   ],
   "note_generale": "Ce fichier sera rempli au fil des chapitres. Chaque objet cree (Baustelle, Schicht, document, Lohnsatz...) y portera son id, son nom, ses dates et le compte qui l'a cree. Trois autres lignes (S2 contre-epreuve notamment) attendent ce fichier et RUN/ist/kapitel-01.json pour savoir ce qui existe deja."
