@@ -2218,3 +2218,61 @@ cas où la réponse devait être « oui ».
 un `head` dans une mesure est un résultat partiel, jamais un compte ; et un
 balayage qui rend « rien » doit d'abord démontrer qu'il sait rendre « quelque
 chose ».
+
+---
+
+## 23.10.2026 · pour O4 : `planung.js:804` est la bonne ligne, mais l'écriture n'est pas ce qui vide l'écran
+
+La citation `planung.js:804` est **exacte** — vérifiée sur l'acte et non sur le
+numéro : `src/data/repositories/planung.js:804`, dans `readWeek`, dit
+`const raus = w ? await tabellenAbgleichen(tag, w, ausKv) : ausKv;`, et
+`tabellenAbgleichen` (`:510`) appelle bien `tabellenSchreiben` (`:513`), une
+**écriture sur un chemin de lecture**. Jusque-là, l'écart est bien là où on le
+dit.
+
+**Mais cette écriture ne peut pas, à elle seule, vider l'écran.** Trois faits
+lus dans le fichier :
+
+1. `:511` — l'écriture ne part **que si** `ausKv` existe **et** diffère des
+   tables. Si la copie KV est vide, la fonction rend `ausTabellen` : les 31
+   blocs.
+2. `:519-522` — un échec de l'écriture est **attrapé** : `logSyncFehler`, puis
+   `return ausKv`. Un 403 rend donc la semaine du KV, pas rien.
+3. `:430-435` — c'est **voulu**, et c'est même la correction d'`urgence-1410`
+   (« der Mitarbeiter las keine Woche mehr ») : « un refus de DROIT du serveur
+   vaut *pas de semaine dans les tables*, et `readWeek` rend la copie KV ».
+
+### Les deux chemins qui, eux, videraient l'écran
+
+**(a) Les DEUX sources refusées.** `tabellenLesen:448` —
+`if (istRechtRefus(error)) { _gelesen.delete(tag); return null; }` — fait
+qu'un refus de droit sur la **lecture** sort par la **même porte** que « cette
+semaine n'est pas encore dans les tables » (`:450`). `istRechtRefus` (`:436`)
+accepte le code `42501` ou tout message contenant `Keine Berechtigung`. Alors
+`:804` prend `ausKv` ; et si la clé KV est **aussi** refusée à ce rôle par
+`app_state_lesbar`, l'écran reçoit **rien** pendant que les tables tiennent 31
+blocs. **Ce que ce chemin exige d'être vérifié :** pour le rôle `unterkunft`,
+`plan_woche_lesen` **et** la clé KV refusent-ils tous les deux ? Si la capture
+des 31 blocs a été faite **avec le même compte**, alors `tabellenLesen` n'a
+PAS refusé et ce chemin est **exclu**.
+
+**(b) L'écriture qui RÉUSSIT — et celui-là est plus grave que l'écart
+signalé.** Si `tabellenSchreiben` passe, `tabellenAbgleichen` rend `neu`,
+c'est-à-dire la semaine **relue après avoir écrit la copie KV par-dessus les
+tables**. Une copie KV pauvre écraserait alors 31 blocs **sur un chemin de
+lecture**, et l'écran montrerait fidèlement le résultat. Ce n'est plus un
+défaut d'affichage mais une **perte de données en lecture** — et l'écart voisin
+`ABW-PLAN-CHAMPS-PERDUS-01`, que le train situe dans **la même fonction**,
+ressemble beaucoup à cela. **À vérifier avant tout correctif :** dans les
+captures, `plan_tabellen_nachgezogen` (le journal de `:515`) apparaît-il pour
+le tag KW45 ? S'il y est, l'écriture a **réussi** et c'est le chemin (b).
+
+### Ce que je ne fais pas
+
+`src/data/repositories/planung.js` n'est pas mon fichier et je n'y touche pas.
+Je n'ai ni navigateur ni compte staging : je ne tranche donc pas entre (a) et
+(b), je nomme les deux et je donne à chacun **la mesure qui le départage** —
+l'une tient dans une question (le même compte lisait-il les 31 blocs ?),
+l'autre dans une recherche de ligne de journal. Et je redis que le chiffre
+`bcard_count` ne départage rien : il vaut 0 dans toute semaine sans Kasten
+ouvert.
