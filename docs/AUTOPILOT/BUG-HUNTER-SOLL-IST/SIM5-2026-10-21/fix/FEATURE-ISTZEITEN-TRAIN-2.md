@@ -159,6 +159,53 @@ Voisins rejoués après corrections : lauf4 (hors les 5 artefacts ci-dessus),
 gate-sweep 38, src/lib/__tests__ 3 847, lohn 1 757 (162 fichiers),
 zeitbefund 336 — tous verts, --maxWorkers=1, lint zéro.
 
+## VERDICT AZK (demandé par la coordination, 20 h 45 ligne 6) : PARTIEL
+
+`NachweisTab.jsx:137-177` (integration) porte bien une correction à la main —
+mais c'est la correction du **VORMONAT** (l'ANCRE de la chaîne,
+`azkMerkSchreiben` → `state:nachweis`) : elle REMPLACE le solde d'ouverture
+et arrête la remontée automatique. Verlauf `azk_korrektur` avec auteur et
+date : OUI. Ce qui MANQUAIT à l'ordre de Wilfrid (23 h) :
+1. **le motif** — grund facultatif sur le geste existant ;
+2. **le droit** — l'écriture part en `sSet` nu depuis l'écran, aucune
+   `torWache`, aucun refus de mois clos ;
+3. **le mouvement** — l'ordre demande une CORRECTION du compte (une ligne
+   signée qui entre au solde du mois : solde = Istzeiten + corrections),
+   pas un écrasement de l'ancre ; l'ancre ne laisse pas d'histoire ligne à
+   ligne (la valeur se remplace sur place).
+
+Construit en conséquence (PAS une seconde source) : la ligne de correction
+(`azkKorrekturRepository`, `state:azkkorrektur`, motivée, gardée
+torWache("lohn"), mois clos refusé, append-only) entre au solde par le MÊME
+pli que tout le reste — `nachweisMonat`, que l'ancre Vormonat traverse déjà ;
+chaîne, journal (qui distingue « korrektur » = ancre posée et
+« korrektur-zeile » = mouvement) et série PDF relisent ce pli unique. Le
+geste Vormonat reste ce qu'il est (poser un solde d'ouverture) ; il n'est ni
+dupliqué ni remplacé. **Question ouverte à la coordination** : faut-il durcir
+l'ANCIEN geste (grund PFLICHT + torWache + mois clos sur le Vormonat) ? Cela
+touche `azkMerkSchreiben` (nachweis.js:869, cité) et la famille de bancs
+n°228 — je ne l'ai pas fait de mon chef.
+
+Détail complet : `fix/FEATURE-ISTZEITEN-AZK-MANUELL.md`.
+
+**Gate Sweep** (relance de la coordination) : le rouge
+`sonderfallRepository.aufheben` est fermé depuis `1fb8e5c04` — registre
+réécrit PAR LE BANC, « rot » : 0 (re-vérifié après les portes azk : 679
+portes, rot 0, les trois portes azk au registre, IDEMPOTENCE gruen par la
+garde de contenu du train 4).
+
+## ORDRE 1 du 22.10, 23 h (après les corrections ci-dessus)
+
+Le réglage manuel de l'AZK par le Lohnmanager est construit sur cette
+branche — porte `azkKorrekturRepository` (azk.js), pli unique dans
+`nachweisMonat`/chaîne/journal/série, écran Nachweis, fiches FAKTEN,
+registre « rot » : 0. Détail, décisions et preuves :
+`fix/FEATURE-ISTZEITEN-AZK-MANUELL.md`. Dans la foulée, DEUX rattrapages de
+voisins du volet 4 que mes boucles n'avaient pas couverts : l'arbre vt-lns
+(12 clauses + les deux oracles — le plancher d'octobre) et k1676 ②
+(labels `lohn_sonderfall_*`). Si le train 2 est refondu, il prend ces
+commits avec le reste de la branche.
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :

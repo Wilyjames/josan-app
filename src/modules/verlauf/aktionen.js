@@ -241,6 +241,10 @@ export const AKTION_LABEL = {
   ausgangsdokument_archiviert: "Leistungsnachweis archiviert",
   ausgestiegen: "Aus der Fahrgemeinschaft ausgestiegen",
   azk_korrektur: "Arbeitszeitkonto korrigiert",
+  // 22.10.2026, ordre de Wilfrid (23 h) : la LIGNE de correction manuelle du
+  // Lohnmanager a ses deux codes — poser et reprendre se lisent sous leur nom.
+  azk_korrektur_gesetzt: "AZK-Korrektur gebucht",
+  azk_korrektur_zurueckgenommen: "AZK-Korrektur zurückgenommen",
   backup_wiederhergestellt: "Sicherung wiederhergestellt",
   backup_wiederherstellung_abgebrochen: "Wiederherstellung abgebrochen",
   // 25.09.2026 — LE FILET QUI N A PAS PU ETRE POSE. Une restauration ecrit
@@ -608,6 +612,10 @@ export const AKTION_LABEL = {
   lohn_konfig_geaendert: "Lohn-Einstellungen geändert",
   lohn_monat_geschlossen: "Lohnmonat geschlossen",
   lohn_monat_wieder_geoeffnet: "Lohnmonat wieder geöffnet",
+  // 22.10.2026, ordre de Wilfrid (plancher 8 h) : le Sonderfall du mois a ses
+  // deux codes — poser et lever se lisent sous leur nom (sonderfall.js).
+  lohn_sonderfall_gesetzt: "Lohn-Sonderfall gesetzt",
+  lohn_sonderfall_aufgehoben: "Lohn-Sonderfall aufgehoben",
   lohnabzug_abgelehnt: "Lohnabzug abgelehnt",
   lohnabzug_bestaetigt: "Lohnabzug bestätigt",
   lohnabzug_vorgeschlagen: "Lohnabzug vorgeschlagen",

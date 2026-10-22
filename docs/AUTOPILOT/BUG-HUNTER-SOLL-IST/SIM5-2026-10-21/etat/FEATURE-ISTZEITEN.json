@@ -76,6 +76,16 @@
   "lint": "zero sur tous les fichiers touches par ce chantier. NOTE : 10 erreurs no-unused-vars/no-undef preexistent sur origin/sim5/integration (ecran-p5, train4-*, push-kette-notify-tor, sim5-o8-feuille, v10.der-hausstandard, antraege/repository.js, dateien/repository.js, n217) — aucun de ces fichiers n'est dans le diff de cette branche ; les corriger serait toucher le perimetre d'autres lignes.",
   "i18n": "volet 4 : 4 cles JSX + 4 cles nachtraege ; volet 3 : 1 cle JSX (sous-titre VERLAUF) — toutes en FIN de bloc, cinq langues (fr, en, tr, pl, ro), coverage et doublons verts.",
   "contraintes_tenues": "REMPLACER JAMAIS INSERER : App.jsx a nombre de lignes constant (volet 4 : 15+/15- ; volet 3 : 24+/24-, chaque hunk 1:1) ; woche.js/versionierung.js/logic.js/lohn.js/nachweis.js/LnwTab/LnwVorbereitung/LnManagementView : lignes citees realignees ou memes-lignes ; lnw.js et spiegel.js/sonderfall.js hors citation. Aucune dependance ajoutee. Aucune migration SQL necessaire (aucun schema touche — les magasins existants portent tout). Vitest cible --maxWorkers=1, jamais la suite complete.",
-  "commits": ["7449bebc4 (concept)", "6772dc9c9 (volet 5)", "5e1e25bc6 (volet 4)", "a868d89f2 (volet 3)", "70d39954a (volets 1-2)"],
-  "reste": "rien sur les cinq volets. Ouvert pour la coordination : debrancher une a une les lectures brutes ist[e.id] (transition ALTE_LESER, chantier Z4) ; attribution de l'Aufstockung par Baustelle si Wilfrid la veut un jour (Statistik volontairement au reel)."
+  "ordre_1_azk_manuell_22_10_23h": {
+    "statut": "FAIT",
+    "ordre": "Wilfrid, 22.10 23 h (CONSIGNES-SIM5.md:290-295, origin/sim5/kampagne 92f40c023) : « le lohnmanager peut pouvoir einstellen le Azk manuellement »",
+    "resume": "Porte azkKorrekturRepository (modules/lohn/azk.js, magasin state:azkkorrektur append-only, torWache(lohn), grund PFLICHT dans les deux sens, mois clos refuse, borne ±744 h, garde de contenu du train 4 contre le double clic) ; pli UNIQUE dans nachweisMonat (azk.korrektur, neu etendu, azkKette etendu) relu par la chaine, le journal (mouvements korrektur-zeile, Bloc 12) et la serie PDF ; ecran Nachweis : panneau AZK-Korrektur (Hand), pose + reprise motivee par frage(), ancre lohn-nachweis-azk-korrektur ; Verlauf azk_korrektur_gesetzt/_zurueckgenommen + i18n x5 ; deux fiches FAKTEN, generateur 3212 gestes, registre gate-sweep rot:0.",
+    "banc": "src/modules/lohn/__tests__/sim5-azk-manuelle-korrektur.test.js (9, rouge d'abord — evidence azk-manuell/fix/rouge.txt puis vert.txt)",
+    "fix_doc": "fix/FEATURE-ISTZEITEN-AZK-MANUELL.md",
+    "rattrapages_volet_4": "vt-lns (12 clauses, 5 fichiers + ORAKEL.json/ORAKEL-LOHN.json — le plancher d'octobre, commit f01cc46de) ; k1676 ② (labels lohn_sonderfall_gesetzt/aufgehoben + i18n x5). Cause : arbres hors de mes boucles de voisins du volet 4 ; verifies verts sur la base, rouges sur ma tete — donc a moi.",
+    "ordre_2": "ÜZ au-dela de 8 h : ATTEND la preuve d'ecran de la ligne Lohn — pas touche.",
+    "ordre_3": "pourcentages 1 decimale tronquee : fonction unique d'O4 — mes lecteurs se rebrancheront APRES, jamais recopiee."
+  },
+  "commits": ["7449bebc4 (concept)", "6772dc9c9 (volet 5)", "5e1e25bc6 (volet 4)", "a868d89f2 (volet 3)", "70d39954a (volets 1-2)", "1fb8e5c04 (corrections revue train 2)", "aeebfe66a (fiches FAKTEN sonderfall)", "f01cc46de (vt-lns plancher)", "ORDRE 1 : voir git log"],
+  "reste": "ORDRE 2 en attente de la preuve d'ecran de la ligne Lohn ; rebranchement ORDRE 3 quand la fonction d'O4 existe. Ouvert pour la coordination : debrancher une a une les lectures brutes ist[e.id] (transition ALTE_LESER, chantier Z4) ; attribution de l'Aufstockung par Baustelle si Wilfrid la veut un jour (Statistik volontairement au reel)."
 }
