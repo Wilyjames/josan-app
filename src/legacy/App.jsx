@@ -287,7 +287,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname } from "../lib/export/brand.js";
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js";
-import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, gueltigAbVon, regelGiltAm } from "../lib/lohn.js";
+import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
 import { mitarbeiterEntfernen } from "../lib/stammdaten.js";
@@ -529,7 +529,7 @@ import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
 import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repository.js";
 import { seedeDemoBuero } from "../modules/lohn/buero.js";
 import { vmaRegel, kategorienAusDaten, kategorienVerlauf } from "../modules/lohn/nachweis.js";
-import { KATEGORIE_LOHNART, normLohnKonfig, NACHTRAG_SPALTE } from "../modules/lohn/logic.js";
+import { KATEGORIE_LOHNART, normLohnKonfig, NACHTRAG_SPALTE, mindestJeTag } from "../modules/lohn/logic.js";
 // ------------------------------------------------------------
 //  01.10.2026 · I1 (update 10, Wortlaut 219) — L'AGRÉGATEUR UNIQUE DU MOIS.
 //
@@ -542,7 +542,7 @@ import { KATEGORIE_LOHNART, normLohnKonfig, NACHTRAG_SPALTE } from "../modules/l
 //  dans le morceau de démarrage (rapport E2, « ce qui reste ouvert » n°6).
 // ------------------------------------------------------------
 import { LOHN_EINGAENGE, lohnMonatEinheitlich } from "../modules/lohn/einheit.js";
-import { useLohnKonfig } from "../modules/lohn/hooks.js";
+import { useLohnKonfig, useLohnSonderfaelle } from "../modules/lohn/hooks.js";
 import { LOHN_KONFIG_KEY, LOHN_KONDITIONEN_KEY } from "../modules/lohn/repository.js";
 import { konditionenAnwenden } from "../modules/lohn/konditionen.js";
 import { saetzeCentAm } from "../modules/zeitbefund/zeiterfassung.js";
@@ -16205,7 +16205,7 @@ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null){
   for(const k of Object.keys(zuAgg))zuAgg[k]=geldLinie(zuAgg[k]);
   grund=geldLinie(grund);
   zusum=geldLinie(Object.values(zuAgg).reduce((s,v)=>s+v,0));
-  brutto=geldLinie(grund+zusum);
+  brutto=geldLinie(grund+zusum);const mi8=mindestJeTag(all.map(e=>({date:e.date,L:lohnVoll(sd,e,e.date,bef.istFuer(e))})),{name});const mindest8=geldLinie(mi8.eur); // 22.10, ordre de Wilfrid : le plancher de 8 h, par journée — la carte des Sonderfaelle répond par le drapeau de module
   const zuBreak=Object.entries(zuAgg).map(([n,v])=>"<div class=srow><span>"+n+"</span><span>"+eF(v)+"</span></div>").join("");
   const now=new Date().toLocaleDateString(activeLocale());
   const html="<!doctype html><html lang=de><head><meta charset=utf-8><title>Lohnabrechnung "+name+" "+mk+"</title><style>"
@@ -16225,10 +16225,10 @@ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null){
     +"<table><thead><tr><th>Datum · Baustelle</th><th>Funktion</th><th class=r>Uhrzeit</th><th class=r>Netto h</th><th class=r>Satz</th><th class=r>Grundlohn</th><th class=r>Zuschläge</th><th class=r>Gesamt</th></tr></thead><tbody>"
     +trs+"<tr class=tot><td colspan=5>Summe "+monthLabel(mk)+"</td><td class=r>"+eF(grund)+"</td><td class=r>"+eF(zusum)+"</td><td class=r>"+eF(brutto)+"</td></tr></tbody></table>"
     +"<div class=sum><div class='srow h'><span>Abrechnung</span><span></span></div><div class=srow><span>Grundlohn</span><span>"+eF(grund)+"</span></div>"+zuBreak+"<div class=srow><span><b>Zuschläge gesamt</b></span><span><b>"+eF(zusum)+"</b></span></div>"
-    // n°225 : une ligne par catégorie PAYÉE (heures × Grundlohn nu) — le
-    // « Brutto gesamt » redevient la somme de ce que la boîte énumère.
+    // n°225 : une ligne par catégorie PAYÉE (heures × Grundlohn nu) — le « Brutto gesamt » redevient la somme de ce que la boîte énumère (le plancher de 8 h y entre aussi, 22.10).
     +(kl?Object.values(kl.je).filter(k=>k.summe>0).map(k=>"<div class=srow><span>"+k.kuerzel+" "+hF(k.stunden*60)+" h</span><span>"+eF(k.summe)+"</span></div>").join(""):"")
-    +"<div class='srow big'><span>Brutto gesamt</span><span>"+eF(brutto+katSum)+"</span></div></div>"
+    +(mindest8?"<div class=srow><span>Mindestvergütung 8 h (Aufstockung) "+hF(mi8.minuten)+" h</span><span>"+eF(mindest8)+"</span></div>":"")
+    +"<div class='srow big'><span>Brutto gesamt</span><span>"+eF(geldLinie(brutto+katSum+mindest8))+"</span></div></div>"
     // UPDATE 1 · 29.09.2026 (clause 219) : « La règle de paie de la fonction
     // primaire reste jusqu'à décision explicite ; elle s'affiche sur le
     // bulletin et le Nachweis. » Sans combinaison en vigueur, `kombiLohnHinweis`
@@ -16458,7 +16458,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   //  `namensSchluessel`, comme `LohnBereich.jsx:346` — le n°321 veut la clé
   //  des deux côtés du pont.
   // ============================================================
-  const kf=useLohnKonfig();
+  const kf=useLohnKonfig();const sfall=useLohnSonderfaelle(); // 22.10 : la carte des Sonderfaelle du plancher de 8 h, lue par la porte
   const kfg=useMemo(()=>normLohnKonfig(kf.konfig),[kf.konfig]);
   const katsJeMa=useMemo(()=>{
     const map=new Map();
@@ -16471,8 +16471,8 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     return map;
   },[sd,mk,antraege,vwLohn,all]);
   const einheit=useMemo(()=>lohnMonatEinheitlich({einsaetze:list,sd,konfig:kfg,ist,
-    monat:mk,statusMap:null,kategorienJeMa:katsJeMa,befund}),
-    [list,sd,kfg,ist,mk,katsJeMa,befund]);
+    monat:mk,statusMap:null,kategorienJeMa:katsJeMa,befund,sonderfaelle:sfall.karte}),
+    [list,sd,kfg,ist,mk,katsJeMa,befund,sfall.karte]);
   const rows=einheit.karte;
   // 01.10.2026 · I1 (update 10) — LE TOTAL EST LU, PLUS RECOMPOSÉ. Il venait
   // d'un `reduce` sur la carte : une seconde addition des mêmes lignes, qui
@@ -16634,7 +16634,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     const L=lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e));const o=m[t]=m[t]||{net:0,brutto:0,zu:0,n:0};
     // n°195 : meme regle pour le Verlauf par mois — les heures suivent ce qui
     // est paye, pas ce qui etait prevu.
-    o.n++;o.net+=L.net;o.brutto+=L.total;o.zu+=L.zu.sum;});
+    o.n++;o.net+=L.net;o.brutto+=L.total;o.zu+=L.zu.sum;(o.r8||(o.r8=[])).push({date:e.date,L});});Object.values(m).forEach(o=>{const mi=mindestJeTag(o.r8,{name:selMa,sonderfaelle:sfall.karte});if(mi.tage.length){o.mindest=mi.eur;o.brutto+=mi.eur;}delete o.r8;}); // 22.10, ordre de Wilfrid : le plancher de 8 h par journée — la semaine porte sa ligne
     // n°225 (TEST 45) : les catégories PAYÉES (UP/Krank/Urlaub/Feiertag)
     // entrent AUSSI dans ce Wochen-Verlauf — même pont (kategorienVerlauf →
     // kategorienAusDaten) et même moteur (kategorienLohn) que le Lohn-Monat
@@ -16659,7 +16659,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
         if(!kl.stunden&&!Object.keys(kl.je).length)continue;
         const o=m[t]=m[t]||{net:0,brutto:0,zu:0,n:0};
         o.katStunden=kl.stunden;o.katBetrag=kl.betrag;o.brutto+=kl.betrag;}}
-    return m;},[maAll,sd,selMa,antraege,vwLohn,all,data.weeks]);
+    return m;},[maAll,sd,selMa,antraege,vwLohn,all,data.weeks,sfall.karte]);
   const maMonat=maAll.filter(e=>monthKey(e.date)===mk);
   // 05.09.2026 · DÉCISION 3 — les colonnes du mois sont les règles EN VIGUEUR
   // ce mois-là. Une règle datée du 01.10 n'ouvre pas une colonne vide dans le
@@ -16927,7 +16927,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
           {zuNames.map(z=><th key={z} className="r">{z.split(" ")[0]}</th>)}<th className="r">{tt("Gesamt")}</th></tr></thead>
         <tbody>{maMonat.sort((a,b)=>a.date-b.date).map((e,i)=>{const L=lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e));
           const zMap={};L.zu.list.forEach(z=>{zMap[z.name]=z;});
-          return(<tr key={i}><td className="b">{tt(DAYS_S[e.tag])} {dateLabel(e.date)} · <span className="fns">{e.baustelle}</span>{e.wirk.label&&<span className="wchip amber" style={{marginLeft:6}}>{tt(e.wirk.label)}</span>}</td>
+          return(<tr key={i}><td className="b">{tt(DAYS_S[e.tag])} {dateLabel(e.date)} · <span className="fns">{e.baustelle}</span>{e.wirk.label&&<span className="wchip amber" style={{marginLeft:6}}>{tt(e.wirk.label)}</span>}{(()=>{const tag8=isoDay(e.date);if(tag8<MINDEST_PFLICHT_AB)return null;const sf8=sfall.karte&&sfall.karte[`${namensSchluessel(selMa)}|${tag8}`];const darf8=darfSchreiben("lohn",drole||"",(sd&&sd.schreibrechte)||null);return(<>{sf8&&<span className="wchip amber" style={{marginLeft:6}} title={sf8.grund}>{tt("Sonderfall")}</span>}{darf8&&<button className="linkbtn" style={{marginLeft:6}} title={sf8?tt("Sonderfall aufheben"):tt("Sonderfall setzen")} onClick={async()=>{try{if(sf8){await sfall.aufheben({name:selMa,datum:tag8,grund:""});}else{const a8=await frage({titel:tt("Sonderfall setzen"),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true},okLabel:tt("Sonderfall setzen")});if(!a8.ok)return;await sfall.setzen({name:selMa,maId:maByName(sd,selMa)?.id||null,datum:tag8,grund:a8.text||""});}}catch(f8){toast(String((f8&&f8.message)||f8),"err");}}}>{sf8?"⚑":"⚐"}</button>}</>);})()}</td>
             {/* n°195 : « JEDER EINSATZ MIT ZUSCHLAEGEN » — les heures d une
                 ligne de paie sont celles qui la paient. */}
             <td>{funktionAnzeige(e.funktion,e.zweitfunktion)||"—"}</td><td className="r mono">{(L.ist&&L.von&&L.bis)?`${L.von}-${L.bis}`:(e.uhrzeit||"—")} · {fmtH(L.net)}</td>
@@ -16939,9 +16939,9 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
         <tr className="totrow2"><td className="b" colSpan="4">{tt("Summe")} {monthLabel(mk)}</td>
           <td className="r b">{euro(geldLinie(maMonat.reduce((s,e)=>s+lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e)).grund,0)))}</td>
           {zuNames.map(z=><td key={z} className="r b">{(()=>{const s=maMonat.reduce((t,e)=>{const zz=lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e)).zu.list.find(x=>x.name===z);return t+(zz?geldLinie(zz.eur):0);},0);return s?euro(s):"–";})()}</td>)}
-          {/* n°230 : la Summe du mois additionne les TOTAUX AFFICHES de ses
-              lignes — sinon la derniere case contredit la colonne au-dessus. */}
+          {/* n°230 : la Summe du mois additionne les TOTAUX AFFICHES de ses lignes — la ligne du plancher (22.10) s'ajoute dessous, à part. */}
           <td className="r pet">{euro(maMonat.reduce((s,e)=>s+einsatzAnzeigeTotal(lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e))),0))}</td></tr>
+        {(()=>{const mi8=mindestJeTag(maMonat.map(e=>({date:e.date,L:lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e))})),{name:selMa,sonderfaelle:sfall.karte});return(mi8.tage.length||mi8.sonder)?<tr className="totrow2"><td className="b" colSpan={5+zuNames.length}>⚐ {tt("Mindestvergütung 8 h (Aufstockung)")} · {fmtH(mi8.minuten)}{mi8.sonder?` · ${mi8.sonder}× ${tt("Sonderfall")}`:""}</td><td className="r pet">{euro(geldLinie(mi8.eur))}</td></tr>:null;})()}
         </tbody></table></div>:<Empty>{tt("In diesem Monat keine Einsätze für")} {selMa}.</Empty>}
     </Sec></>}
     {seg==="regeln"&&<ZuschlagConfig sd={sd} setStammdaten={setStammdaten}/>}

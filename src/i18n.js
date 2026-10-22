@@ -3413,6 +3413,43 @@ Object.assign(I18N.en,{[L06_FOND_OFFEN]:"The protocol is not signed yet — your
 Object.assign(I18N.tr,{[L06_FOND_OFFEN]:"Tutanak henüz imzalanmadı — girdiğin veriler ekranda kalıyor. Çıkmak için „İptal“ düğmesine bas."});
 Object.assign(I18N.pl,{[L06_FOND_OFFEN]:"Protokół nie jest jeszcze podpisany — twój wpis pozostaje na ekranie. Aby wyjść, naciśnij „Anuluj”."});
 Object.assign(I18N.ro,{[L06_FOND_OFFEN]:"Procesul-verbal nu este încă semnat — ce ai introdus rămâne pe ecran. Pentru a ieși, apasă „Anulează”."});
+// ------------------------------------------------------------
+//  SIM5 · CHANTIER ISTZEITEN (22.10.2026, ordre de Wilfrid 15 h 05) — LE
+//  PLANCHER DE PAIE DE 8 H ET SES SONDERFAELLE. Les clefs des portes .js
+//  (sonderfall.js : la cloche au Mitarbeiter) et des lignes d ecran de la
+//  paie. Posees en fin de `nachtraege()`, apres les clefs d autrui : aucune
+//  citation du LAUF 4 ne se decale.
+// ------------------------------------------------------------
+Object.assign(I18N.fr,{
+  "Sonderfall Lohn":"Cas particulier (paie)",
+  "Tag ohne 8-Stunden-Aufstockung (Sonderfall)":"journée sans complément à 8 h (cas particulier)",
+  "Mindestvergütung 8 h (Aufstockung)":"Rémunération minimale 8 h (complément)",
+  "Sonderfall":"Cas particulier",
+});
+Object.assign(I18N.en,{
+  "Sonderfall Lohn":"Special case (payroll)",
+  "Tag ohne 8-Stunden-Aufstockung (Sonderfall)":"day without top-up to 8 h (special case)",
+  "Mindestvergütung 8 h (Aufstockung)":"Minimum pay 8 h (top-up)",
+  "Sonderfall":"Special case",
+});
+Object.assign(I18N.tr,{
+  "Sonderfall Lohn":"Özel durum (maaş)",
+  "Tag ohne 8-Stunden-Aufstockung (Sonderfall)":"8 saate tamamlama olmayan gün (özel durum)",
+  "Mindestvergütung 8 h (Aufstockung)":"Asgari ücret 8 saat (tamamlama)",
+  "Sonderfall":"Özel durum",
+});
+Object.assign(I18N.pl,{
+  "Sonderfall Lohn":"Przypadek szczególny (płace)",
+  "Tag ohne 8-Stunden-Aufstockung (Sonderfall)":"dzień bez uzupełnienia do 8 h (przypadek szczególny)",
+  "Mindestvergütung 8 h (Aufstockung)":"Wynagrodzenie minimalne 8 h (uzupełnienie)",
+  "Sonderfall":"Przypadek szczególny",
+});
+Object.assign(I18N.ro,{
+  "Sonderfall Lohn":"Caz special (salarizare)",
+  "Tag ohne 8-Stunden-Aufstockung (Sonderfall)":"zi fără completare la 8 h (caz special)",
+  "Mindestvergütung 8 h (Aufstockung)":"Remunerație minimă 8 h (completare)",
+  "Sonderfall":"Caz special",
+});
 }
 
 // Les corrections curées s'appliquent TOUT DE SUITE : un poste allemand ne

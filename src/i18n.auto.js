@@ -13759,6 +13759,10 @@ export default {
     "Name und Artikel widersprechen sich": "Le nom et l'article se contredisent",
     "Name passt zu": "le nom correspond à",
     "Lager-Abgleich": "Rapprochement de l'entrepôt",
+    "Sonderfall": "Cas particulier",
+    "Sonderfall aufheben": "Lever le cas particulier",
+    "Sonderfall setzen": "Marquer un cas particulier",
+    "Mindestvergütung 8 h (Aufstockung)": "Rémunération minimale 8 h (complément)",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27498,6 +27502,10 @@ export default {
     "Name und Artikel widersprechen sich": "Name and article contradict each other",
     "Name passt zu": "name matches",
     "Lager-Abgleich": "Warehouse reconciliation",
+    "Sonderfall": "Special case",
+    "Sonderfall aufheben": "Remove special case",
+    "Sonderfall setzen": "Mark special case",
+    "Mindestvergütung 8 h (Aufstockung)": "Minimum pay 8 h (top-up)",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41237,6 +41245,10 @@ export default {
     "Name und Artikel widersprechen sich": "Ad ve ürün birbiriyle çelişiyor",
     "Name passt zu": "ad şununla eşleşiyor:",
     "Lager-Abgleich": "Depo karşılaştırması",
+    "Sonderfall": "Özel durum",
+    "Sonderfall aufheben": "Özel durumu kaldır",
+    "Sonderfall setzen": "Özel durum işaretle",
+    "Mindestvergütung 8 h (Aufstockung)": "Asgari ücret 8 saat (tamamlama)",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -54982,6 +54994,10 @@ export default {
     "Name und Artikel widersprechen sich": "Nazwa i artykuł są ze sobą sprzeczne",
     "Name passt zu": "nazwa pasuje do",
     "Lager-Abgleich": "Uzgodnienie magazynu",
+    "Sonderfall": "Przypadek szczególny",
+    "Sonderfall aufheben": "Usuń przypadek szczególny",
+    "Sonderfall setzen": "Oznacz przypadek szczególny",
+    "Mindestvergütung 8 h (Aufstockung)": "Wynagrodzenie minimalne 8 h (uzupełnienie)",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -68722,5 +68738,9 @@ export default {
     "Name und Artikel widersprechen sich": "Denumirea și articolul se contrazic",
     "Name passt zu": "denumirea corespunde cu",
     "Lager-Abgleich": "Reconcilierea depozitului",
+    "Sonderfall": "Caz special",
+    "Sonderfall aufheben": "Elimină cazul special",
+    "Sonderfall setzen": "Marchează caz special",
+    "Mindestvergütung 8 h (Aufstockung)": "Remunerație minimă 8 h (completare)",
   }
 };

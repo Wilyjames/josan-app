@@ -1229,3 +1229,53 @@ export function gelebteMinuten(base,a,b0,brut){
   for(let i=von;i<bis;i++){const p=new Date(nullpunkt.getTime()+i*60000);
     out.push({t:p.getHours()*60+p.getMinutes(),d:p});}
   return out;}
+// ============================================================
+//  22.10.2026 · ORDRE DE WILFRID (15 h 05, chantier Istzeiten) — LE PLANCHER
+//  DE PAIE DE 8 HEURES. Ses mots : « on bezahlt tjr 8 stunden (pour toutes
+//  les stunden inferieur ou egale a 8 stunden).. donc pour le payement les
+//  stunden qui sont inferieur a 8 doivent etre majorer automatiquement a
+//  8.. mais on doit avoir un reglage manuel pour manuellement parametrer
+//  les sonderfall ».
+//
+//  L'ARITHMETIQUE VIT ICI, comme celle du VMA (`vmaTagesSatz`) : UNE regle,
+//  demandee par l'agregat du mois, le Verlauf, les exports — jamais recopiee.
+//  Elle juge une JOURNEE (toutes les lignes payees d'UN homme et d'UN jour,
+//  deja filtrees par `zaehltMit`) et rend ce qui MANQUE jusqu'a 8 h :
+//   · 7 h  → 60 min a ajouter ;  8 h → rien ;  9 h 30 → rien (le reel) ;
+//   · deux Einsaetze de 5 h + 4 h le MEME jour font 9 h — rien ;
+//   · un jour marque SONDERFALL echappe au plancher (reglage manuel,
+//     motive, visible — il vit dans `state:lohnsonderfall`, porte
+//     `sonderfallRepository`, et la carte arrive par l'appelant) ;
+//   · sans taux (rate 0), pas un centime invente : la ligne « ohne Satz »
+//     du mois dit deja ce qui manque — un montant fabrique le cacherait.
+//  [decision du chantier, deleguee 22.10 10 h 20] : le taux de l'Aufstockung
+//  est LE PLUS HAUT applique ce jour-la (favorable au salarie, explicable en
+//  un mot) ; l'Ausfall bezahlt compte (la journee etait reservee) ; les
+//  categories (Urlaub/Krank) et le Buero n'entrent pas — elles se paient a
+//  leur propre regle. L'Aufstockung est une LIGNE d'argent, jamais une
+//  retouche des minutes reelles.
+// ============================================================
+export const MINDEST_TAG_MINUTEN = 480;
+/** L'Aufstockung d'une journee : `tagZeilen` = [{netMin, rate}] les lignes
+ *  payees d'UN homme ce jour-la. Rend { minuten, satz, eur } ou `null`
+ *  (journee pleine, vide, Sonderfall, ou sans taux). */
+export function mindestAufstockung(tagZeilen, { sonderfall = false, mindestMin = MINDEST_TAG_MINUTEN } = {}) {
+  if (sonderfall) return null;
+  const zeilen = (Array.isArray(tagZeilen) ? tagZeilen : [])
+    .map((z) => ({ netMin: +((z && z.netMin)) || 0, rate: +((z && z.rate)) || 0 }))
+    .filter((z) => z.netMin > 0);
+  if (!zeilen.length) return null;
+  const netMin = zeilen.reduce((s, z) => s + z.netMin, 0);
+  if (netMin >= mindestMin) return null;
+  const satz = Math.max(...zeilen.map((z) => z.rate));
+  if (!(satz > 0)) return null;
+  const minuten = mindestMin - netMin;
+  return { minuten, satz, eur: minuten / 60 * satz };
+}
+//  LE PLANCHER EST DATÉ, comme toute règle d'argent de cette maison (E2b :
+//  « le barème du JOUR DE LA SCHICHT, jamais celui du jour du calcul » ;
+//  même motif que BESTAETIGUNG_PFLICHT_AB et ISTZEIT_PFLICHT_AB) : il vaut
+//  pour les journées À PARTIR du jour de l'ordre de Wilfrid, le 22.10.2026.
+//  Une journée d'avant garde la paie d'avant — un mois déjà payé ne se
+//  réécrit pas parce qu'une règle est née après lui.
+export const MINDEST_PFLICHT_AB = "2026-10-22";
