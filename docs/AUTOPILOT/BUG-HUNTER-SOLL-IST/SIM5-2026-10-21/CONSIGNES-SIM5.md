@@ -269,6 +269,218 @@ origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
 
 ## 0 bis. Les décisions de Wilfrid, déjà tranchées
 
+**22.10, 10 h 45 — S010 est diagnostiqué : la garde refuse, et elle le fait EN
+SILENCE. Tranché par la coordination.** La mesure de S1-bureau
+(`ist/diag-s010.json`, toast lu sur la bonne ancre, réseau en URL complète) :
+pour S010 comme pour S013, seuls `state:notifv2`, `state:eventlog` et
+`state:eventlog_stand` sont écrits, jamais `state:verwaltung`, et AUCUN toast —
+c'est la signature exacte d'un refus de `torWache('verwaltung')`
+(`src/lib/torwache.js:66-86` : la garde écrit le journal et RENVOIE le texte
+du refus, elle ne lève pas). Ni le mois clos (aucune date d'octobre en jeu), ni
+la validation. Deux causes, deux gestes :
+
+1. **Le code : un refus ne se tait jamais.** La garde rend « Keine
+   Berechtigung: Rolle „Verwaltung“ darf im Bereich „Verwaltung“ nicht
+   schreiben », et quelque part entre la garde et l'écran ce texte se perd.
+   C'est un écart X05 MISSING REASON, à corriger à la CAUSE : le chemin
+   d'écriture de la Verwaltung doit porter le refus jusqu'à l'écran (toast
+   d'erreur avec le texte exact), en plus de la règle d'écran déjà tranchée
+   (l'écran demande la garde avant le clic). → O4 (et O2 si la perte est dans
+   `src/lib`).
+2. **La donnée du monde de test : la surcharge des droits du staging retire à
+   la Verwaltung l'écriture dans son propre domaine.** La règle standard de la
+   maison (`roles.js`) l'accorde, le contrat l'exige (S010, S013, S017, S019,
+   S020 sont des gestes Verwaltung), et O4 a établi que seuls master et chefin
+   sont indécochables : une surcharge enregistrée sur le staging — reste
+   probable d'une campagne antérieure, comme l'octobre clos — l'a décochée.
+   **Décision** : S1-bureau LIT d'abord le motif exact dans le Verlauf (la
+   dernière entrée « Zugriff verweigert ») et la matrice des droits ; si c'est
+   bien la surcharge, elle remet sur le STAGING la règle STANDARD de la maison
+   pour la Verwaltung dans son domaine, sous chefin, en notant l'avant/après
+   (pour pouvoir la rendre), puis rejoue S010, S013, S017, S019, S020.
+   **Pourquoi ce n'est pas la réserve « droit » de Wilfrid** : la règle du
+   produit ne bouge pas (elle accorde déjà ce droit) ; on réaligne une donnée
+   de test du staging sur la règle standard, exactement comme le catalogue
+   des fonctions ce matin. La production n'est pas touchée.
+
+**22.10, 10 h 20 — Wilfrid, une troisième fois : « corrige tout, tranche tout
+selon ton vorschlag ».** La délégation est donc complète et durable pour cette
+campagne : toute question de Soll, d'écran, de donnée de jeu ou de règle que
+le texte ne tranche pas est tranchée par la coordination selon sa
+recommandation, écrite ici, et appliquée sans attendre. **Trois réserves
+restent au mot de Wilfrid, parce qu'il les a posées lui-même** : un droit qu'on
+retire ou qu'on donne à un profil, une écriture en production, un déploiement
+de production. Tout le reste avance. Et « corrige tout » veut dire : chaque
+écart prouvé à l'écran reçoit un correctif, un verdict « pas un écart »
+motivé, ou un SOLL tranché — aucun ne reste sans verdict à la fin.
+
+**Et l'intégration commence maintenant, en parallèle des lignes** : une
+branche `sim5/integration` fond au fil de l'eau les branches de correction
+rendues, résout les conflits (`i18n.js` par union des blocs ajoutés, journaux
+par union ligne à ligne), rejoue les bancs nommés par chaque correctif. La
+suite complète se joue dans un créneau annoncé, quand les navigateurs se
+taisent.
+
+**22.10, 07 h 30 — trois décisions de la coordination (délégation de
+Wilfrid), sur trois faits que les lignes ont rendus ce matin.**
+
+1. **Le calendrier est celui de la fixture, figé : personne ne le
+   choisit.** `paket/03-FIXTURE-5-MA.json#calendar` : semaine financière du
+   **lundi 2 au vendredi 6 novembre 2026 (KW45)**, missions A/B/C de 08:00 à
+   16:30 ; semaine des absences à partir du lundi 9 novembre (congé de M03 le
+   10, maladie de M04 le 11) ; clôture mensuelle possible à partir du
+   30 novembre ; la piste DAY-A/B/C du jour T0 (21.10) est un point de
+   contrôle À PART. Les chantiers posés ce matin sur la KW48 (23-29.11) l'ont
+   été à tort : ils compteraient en trop dans les totaux de novembre. S1-planung
+   les repose sur la KW45, du lundi au vendredi, et retire les jours KW48
+   qu'elle a créés (objets du jeu, retrait motivé et noté). Les affectations de
+   véhicules du train Fuhrpark (02.11, 03.11, 04-05.11) étaient déjà justes.
+2. **Le catalogue global des fonctions se règle sur la fixture.** Le train
+   Lohn a prouvé à l'écran que le staging porte +1,20 € pour 150 SA et +0 €
+   pour 100 SI ; la fixture dit « global 150 SA +2 EUR et 100 SI +1 EUR ;
+   M05 surcharge individuelle 150 SA +3 EUR ». C'est une donnée du monde de
+   jeu, pas un défaut de Josan : S1-planung la règle sous `p-rolle-master`
+   dans Stammdaten → Kombinationen, en NOTANT les anciennes valeurs (+1,20 et
+   +0) pour pouvoir les rendre, puis le train Lohn rejoue S008.
+3. **Octobre 2026 est clos sur le staging, reste d'une campagne antérieure.**
+   On s'en sert AVANT d'y toucher : S1-bureau mesure d'abord X04 CLOSED MONTH
+   dessus (une écriture dans le mois clos doit être refusée avec son motif, la
+   lecture doit rester possible), puis remesure S010 en lisant le toast sur
+   `[data-testid="toast"]`. **Si et seulement si** le refus vient du mois
+   clos, S1-bureau rouvre octobre par le geste de l'application, avec le motif
+   « reste d'une campagne antérieure, la simulation SIM5 joue en temps réel le
+   22.10 — décision de la coordination », et rejoue S010, S013, S017, S019,
+   S020. Si le refus est un refus de droit, on ne touche à AUCUN droit : la
+   mesure est poussée et la coordination tranche.
+
+**22.10, 07 h — `SOLL-TO-DECIDE-S010-DROIT-01` tranché par la coordination
+selon la recommandation d'O4** (délégation de Wilfrid : « si il y a quelque
+chose tu décides selon ton vorschlag »). **Aucun droit ne bouge** : créer un
+Dokumenttyp reste à master, chefin et verwaltung, comme aujourd'hui — la
+décision ne retire ni n'accorde rien à personne, ce qui la garde hors de la
+réserve « droit » de Wilfrid. Ce qui change est l'ÉCRAN : (b)
+`VerwaltungBereich` interroge lui-même la garde qu'il pousse
+(`torWache('verwaltung')`) au lieu d'offrir « + Typ » et « Speichern » à
+tout profil qui voit l'écran, et un refus s'affiche **à demeure, en toutes
+lettres**, au lieu d'un toast qui passe ; (c) l'écran se tait hors session et
+pour un non-profil, exactement comme la garde. Une porte qu'on ne peut pas
+satisfaire est un mur : l'écran doit le dire avant le clic, pas après.
+
+**Et le fait S010 lui-même n'est pas acquis** : la mesure a lu les toasts sur
+le sélecteur piège que la maison documente (App.jsx:3315-3322). S1-bureau le
+remesure sur `[data-testid="toast"]` avant que quiconque corrige la cause :
+les trois refus possibles portent chacun un mot exact, un seul relevé dira
+lequel a joué.
+
+**22.10 au matin — Wilfrid : « decide tt selon tn vorschlag », « va y jusqu'à
+la fin », « s'il y a des écrans manquants tu corriges et construis »,
+« maximise les agents Sonnet 5 pour mesure et Opus 5 pour correction ».**
+La coordination tranche donc selon sa recommandation — sauf production, droit
+et déploiement, qui restent au mot de Wilfrid. Tranché ce matin :
+
+1. **Le monde se bâtit en trois lignes, plus en une.** Les dix comptes de S1
+   se partagent, chaque compte à une seule ligne : **S1-bureau** (verwaltung,
+   chefin, teamleiter — branche `sim5/kampagne`), **S1-planung**
+   (einsatzleiter, master — `sim5/kap-06-planung`), **S1-ma** (les cinq
+   `p-sim5-m0*` — `sim5/kap-ma`, qui joue aussi toute la file
+   `DEMANDES-MA.jsonl`).
+2. **Le chapitre 6 d'abord.** Les chantiers A/B/C n'existent pas, et cinq
+   trains l'ont prouvé à l'écran : c'est la clef de voûte. S1-planung le joue
+   en premier sous `p-rolle-einsatzleiter`, après UNE tentative à froid. Si
+   le compte refuse encore la connexion, **S027-S031 se jouent sous
+   `p-rolle-master` en acteur de substitution, écrit dans chaque instance**
+   (comme S007/S009 hier), et le refus d'einsatzleiter devient un écart
+   `bloquant`, porté à la correction. On ne laisse pas toute l'histoire
+   arrêtée derrière un compte.
+3. **Un écran ou une fonction manquants se construisent.** Une instance qui
+   échoue parce que l'écran, le bouton ou la fonction que le contrat décrit
+   n'existe pas n'est plus seulement classée NON-IMPLÉMENTATION : la ligne de
+   correction du périmètre la CONSTRUIT, au plus petit, dans le vocabulaire et
+   les composants de la maison, depuis le texte du contrat — rouge d'abord
+   comme pour tout correctif. Une règle d'argent ou de droit qu'aucun texte ne
+   tranche reste un SOLL_TO_DECIDE, que la coordination tranche désormais
+   selon sa recommandation et écrit ici.
+4. **Les mesures faites sur des substituts se rejouent.** Le train Material a
+   joué ses sorties sur trois Baustellen réelles faute de A/B/C : ses PASS
+   valent pour le mécanisme, pas pour l'histoire ; le chapitre 14 se rejoue
+   sur A/B/C dès qu'ils existent.
+5. **S2 a cassé deux PASS du chapitre 1** (S002-M01 et S002-M05, non portés
+   par leurs preuves) : S1-bureau corrige `kapitel-01.json` selon
+   `ist/gegenprobe-kapitel-01.json`. La contre-épreuve fait son travail.
+6. **`src/styles.js` passe à O8, « la feuille », pour le lot de ce matin**,
+   O1 gardant `App.jsx`, `AuthGate.jsx`, `schale`, `navigation` : deux
+   écrivains, deux fichiers. La règle du gabarit vaut pour O8 mot pour mot.
+7. **Le cloisonnement par compte de `josan:anzeige` et `josan:navigation`**
+   (décision (c) d'hier) vit dans `src/lib` : il est à O2.
+8. **Trois verdicts « pas un écart » d'O7 sont confirmés** : le fil de
+   discussion au téléphone est un maître-détail (le Soll dit atteignable, pas
+   visible) ; le défileur horizontal des filtres de tâches est une forme
+   voulue ; la coupure d'un titre saisi par un humain dans une liste est
+   acceptée quand le texte entier est atteignable (attribut `title` et
+   panneau de détail). Le sélecteur fermé `jw-wert` suit la même règle : il
+   peut couper une DONNÉE si la liste ouverte la montre entière.
+
+**21.10, 22 h 20 — Wilfrid délègue : « decide tt selon tn vorschlag ». Deux
+décisions tombent, selon les recommandations qui lui étaient posées :**
+
+1. **La boucle du Wortlaut 455 se réécrit** (`src/lib/lohn.js:655-667`) pour
+   parcourir les minutes réellement écoulées : les majorations de la nuit de
+   25 h se comptent EXACTES (8,250 h de nuit réelle cette nuit-là, et le sens
+   de mars pareil), et **l'attribution du JOUR ne change pas** — le texte du
+   455 reste la loi de l'attribution. Le blanc `BLANC-O2-X18-ZUSCHLAG-01` se
+   ferme par ce geste. O2 le porte, rouge d'abord.
+2. **La langue d'un profil de bureau : lecture (c)** — `josan:anzeige` se
+   cloisonne **par compte, sur l'appareil**. Chacun retrouve SON choix sur CE
+   poste ; le compte suivant n'hérite plus de rien. Wortlaut 208 tient (« la
+   langue se change aussi localement ») : X14-ACCOUNT-02 se corrige ainsi, et
+   X12-PERSIST-01 se ferme « c'est la règle, pas un défaut » pour le volet
+   inter-appareils. `josan:navigation` (récents, favoris), versée au même
+   dossier par O1, suit le même cloisonnement : un choix par personne et par
+   poste. Le blanc `BLANC-O1-01` se ferme par ce geste. O1 le porte dans son
+   lot groupé.
+
+Et les traductions marquées douteuses (turc posé sans locuteur, pluriel
+polonais à marque unique) restent posées telles quelles, le doute écrit dans
+les fix : une relecture par locuteur est un blanc nommé, pas un bloqueur.
+
+**La nuit du changement d'heure se compte en heures ÉCOULÉES — tranché par
+Wilfrid le 21.10 au soir.** Son mot : « Tranche en heures écoulées : la nuit du
+25.10 compte le temps réellement écoulé (la nuit fait 9 h de présence réelle),
+pour le repos et la paie. Écris-le au Soll et fais faire les trois gestes. »
+Cela ferme `SOLL-TO-DECIDE-X18-DST-01` (le dossier complet — les deux lectures
+chiffrées, les six lieux dans le code, le banc G2 qui ne voyait rien — est dans
+`BLANCS.jsonl` de la branche `sim5/korrektur-o3`, preuves
+`evidence/ABW-X18-DST-01/`).
+
+Le Soll, désormais : **une vacation et un repos qui enjambent un changement
+d'heure se comptent en temps réellement écoulé.** La nuit du 24 au 25.10.2026 :
+la vacation 22:00–06:00 vaut 9 h brutes (540 min ; 495 nettes avec la pause de
+la maison), et le repos sa 22:00 → di 08:30 vaut 11:30 h, donc AUCUN constat
+« <11h Ruhe ». Fin mars, la nuit de 23 heures suit la même règle, en sens
+inverse. La lecture déjà écrite dans `ruheVerstoesse`
+(`src/lib/woche.js:1101-1139`) devient la loi de la maison ; les jumelles à
+l'horloge (`arbzgMessung`, `arbzgMap`, `netMinutes`) s'alignent sur elle.
+
+Les trois gestes, dans cet ordre :
+
+- **① O2, lancé** : aligner les lectures dans `src/lib` (`arbzg.js`,
+  `planungsAssistent.js`, `lohn.js`/`netMinutes` pour la paie), rouge d'abord,
+  et étendre le banc G2 pour qu'il croise AUSSI `ruheVerstoesse` — ajouter une
+  garde est permis, l'affaiblir jamais. Causes hors `src/lib`
+  (`durchfuehrung/differenz.js`, `zeitbefund/abrechnung.js` et son
+  `MINUTEN_MAX = 1440`) → `ROUTAGE.jsonl` vers O3.
+- **② O1, en file** : écrire la règle en toutes lettres sur `/plan` quand la
+  semaine affichée porte un changement d'heure (`App.jsx`, remplacer jamais
+  insérer). Part quand la ligne O1 a rendu son lot X12/X14 en cours.
+- **③ O6, en file** : les clefs et leurs six textes dans `src/i18n.js`, le
+  nombre interpolé, jamais dans la clef. Part quand la ligne O6 a rendu son
+  lot X16.
+
+⚠ Et une conséquence à vérifier : si un oracle du Soll porte une vacation qui
+enjambe cette nuit-là, il suit la décision — le recalcul du Soll (S4,
+coordination) se rejoue après ①, et un oracle qui bouge pour cette raison n'est
+pas un écart, c'est la décision qui s'applique.
+
 **Tout doit être simulé, les coûts compris — 21.10 au soir.** Son mot : « dans
 le jeu il doit avoir les coûts, tout doit être simulé ». Les montants de la
 fixture ne sont pas un tableau de référence à comparer de loin : ils se
