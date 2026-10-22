@@ -380,13 +380,43 @@ describe("ABW-PLAN-CHAMPS-PERDUS-01 ⑥ « unveraendert » conclu sur une lectur
     expect(relu.blocks[0].days[1].pnr, "la lecture rend bien la semaine du KV").toBe("SIM-B");
 
     // L'ecran enregistre cette semaine-la : c'est le geste suivant du planificateur.
+    // LE SOLL, et il n'a que deux branches : OU l'ecriture part et la verite de
+    // ce backend porte la saisie, OU le refus atteint l'appelant avec son motif.
+    // JAMAIS un silence qui a l'air d'un enregistrement.
+    let refus = null, r = null;
+    try { r = await A.repo.writeWeekZusammengefuehrt(TAG, relu); } catch (e) { refus = e; }
+
+    if (!refus) {
+      expect(r.unveraendert,
+        "une lecture qui n'a PAS pu etre rapprochee ne prouve pas que rien n'a change")
+        .not.toBe(true);
+      expect(t.lies().blocks[0].d[1][10] || "", "les tables portent la saisie").toBe("SIM-B");
+    } else {
+      expect(String(refus.message), "le refus porte son motif").toMatch(/plan_woche_schreiben/);
+      expect(String(refus.message)).toMatch(/statement timeout/);
+    }
+  });
+
+  it("et des que le serveur repond, la saisie part VRAIMENT aux tables", async () => {
+    const W0 = await import("../../../lib/woche.js");
+    const alt = W0.packWeek(SEMAINE);
+    const neu = JSON.parse(JSON.stringify(alt));
+    neu.blocks[0].d[1][10] = "SIM-B";
+    t.saeen(alt);
+    w.saeen(KEY, neu);
+    t.rpcTot("plan_woche_schreiben");
+
+    const A = await seite();
+    const relu = await A.repo.readWeek(TAG);       // rapprochement impossible : tag NOMME
+    t.rpcTot(null);                                // le serveur revient, comme au staging
     const r = await A.repo.writeWeekZusammengefuehrt(TAG, relu);
 
-    expect(r.unveraendert,
-      "une lecture qui n'a PAS pu etre rapprochee ne prouve pas que rien n'a change")
-      .not.toBe(true);
-    expect(t.lies().blocks[0].d[1][10] || "",
-      "la verite de ce backend — les tables — doit finir par porter la saisie, ou le refus doit se dire")
-      .toBe("SIM-B");
+    // Le raccourci `unveraendert` redevient LEGITIME ici, et seulement ici : la
+    // lecture de ce geste-ci a RAPPROCHE les deux magasins, donc « rien n'a
+    // change » est un fait mesure, plus une supposition faite sur un echec tu.
+    expect(r.gespeichert === true || r.unveraendert === true, "le geste a un verdict").toBe(true);
+    expect(t.lies().blocks[0].d[1][10], "la Projekt-Nr. est dans les tables").toBe("SIM-B");
+    const B = await seite();
+    expect((await B.repo.readWeek(TAG)).blocks[0].days[1].pnr, "et elle y reste").toBe("SIM-B");
   });
 });
