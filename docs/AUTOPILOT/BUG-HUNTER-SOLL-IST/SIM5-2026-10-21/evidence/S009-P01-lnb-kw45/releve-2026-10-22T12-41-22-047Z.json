@@ -1,0 +1,63 @@
+{
+  "konto": "p-rolle-lnb",
+  "maison": {
+    "haus": true,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/ln"
+  },
+  "build_servi": "index-DDW1eYaE.js",
+  "semaine_avant": "KW 43 · 19.10-25.10.26",
+  "semaine_choix": {
+    "ok": true,
+    "art": "hauswahl",
+    "treffer": "enthalten-alle",
+    "text": "KW 45 · 02.11-08.11.26",
+    "wert": "7"
+  },
+  "semaine_apres": "KW 45 · 02.11-08.11.26",
+  "bouton_lnw_present": 1,
+  "lnw_schirm_present": 1,
+  "baustelle_select_present": 1,
+  "feuille_presente": 1,
+  "options_baustelle": [
+    "— Baustelle wählen —✓",
+    "Baustelle 16 · KUNDE-NORD (assume) · 02.11.26",
+    "Musterstadt A - déroulement nominal · KUNDE-MUSTER · 02.11.26",
+    "Musterstadt B - imprévus · KUNDE-MUSTER · 02.11.26",
+    "Musterstadt C - évolution de commande · KUNDE-MUSTER · 02.11.26",
+    "Musterstadt D - essai reseau · KUNDE-NORD (assume) · 02.11.26",
+    "Musterstadt A - déroulement nominal · KUNDE-MUSTER · 03.11.26",
+    "Musterstadt B - imprévus · KUNDE-MUSTER · 03.11.26",
+    "Musterstadt C - évolution de commande · KUNDE-MUSTER · 03.11.26",
+    "Musterstadt D - essai reseau · KUNDE-NORD (assume) · 03.11.26",
+    "Baustelle 18 · 04.11.26",
+    "Musterstadt A - déroulement nominal · KUNDE-MUSTER · 04.11.26",
+    "Musterstadt B - imprévus · KUNDE-MUSTER · 04.11.26",
+    "Musterstadt C - évolution de commande · KUNDE-MUSTER · 04.11.26",
+    "Musterstadt D - essai reseau · KUNDE-NORD (assume) · 04.11.26",
+    "Baustelle 21 · KUNDE-NORD (assume) · 05.11.26",
+    "Musterstadt A - déroulement nominal · KUNDE-MUSTER · 05.11.26",
+    "Musterstadt B - imprévus · 05.11.26",
+    "Musterstadt C - évolution de commande · 05.11.26",
+    "Musterstadt A - déroulement nominal · KUNDE-MUSTER · 06.11.26",
+    "Musterstadt B - imprévus · KUNDE-MUSTER · 06.11.26",
+    "Musterstadt C - évolution de commande · KUNDE-MUSTER · 06.11.26",
+    "Musterstadt D - essai reseau · KUNDE-NORD (assume) · 06.11.26"
+  ],
+  "feuille_texte_vide": null,
+  "kunde_muster_dans_les_options": true,
+  "leer_message": "Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.\nDie Vorbereitung deckt danach die ganze Akte ab, nicht nur diese Woche.",
+  "choix_baustelle": {
+    "ok": true,
+    "art": "hauswahl",
+    "treffer": "enthalten-alle",
+    "text": "Musterstadt A - déroulement nominal · KUNDE-MUSTER · 02.11.26",
+    "wert": "02.11-08.11.26|0"
+  },
+  "perioden_presentes": 0,
+  "empfaenger": null,
+  "refus": null
+}
