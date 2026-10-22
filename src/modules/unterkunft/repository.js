@@ -13,7 +13,7 @@ import { isoDay, heuteIso, monthKey, revDate } from "../../lib/dates.js";
 // F2 (update 13, Wortlaut 219) : la règle de validité et le mois touché par
 // une décision d'Unterkunft vivent dans la logique pure, jamais dans la porte.
 import { entscheidungFehler, entscheidungMonat, parameterMitStandard, bestaetigerPruefen,
-  FAHRT_REGELN, UNTERKUNFT_SCHRITTE, schrittFehler, kandidatFehler, SCHRITT_TEXT,
+  FAHRT_REGELN, UNTERKUNFT_SCHRITTE, schrittFehler, kandidatFehler, SCHRITT_TEXT, schrittVon,
   KANDIDAT_VERKNUEPFUNGEN, AUSWAHL_GRUENDE } from "./entscheidung.js";
 import { TANK_PRUEFUNG_FELDER } from "./tankgeld.js";
 // CONCEPT §8 : les deux valeurs que la mobilite peut prendre, d une seule source.
@@ -1996,8 +1996,8 @@ const _entscheidungen = {
       // Wortlaut 271 ⑤ : la PRÉVISION du moment du choix, gardée telle
       // quelle pour être comparée au réel après le séjour.
       prognose: prognoseSauber(daten.prognose),
-      schritt: clean(daten.wahl) === "unterkunft"
-        ? (UNTERKUNFT_SCHRITTE.includes(clean(daten.schritt)) ? clean(daten.schritt) : "gewaehlt") : null,
+      // A15 : UNE SEULE AUTORITE pour ce defaut — `schrittVon` (entscheidung.js),
+      schritt: clean(daten.wahl) === "unterkunft" ? schrittVon(daten) : null,  // que `entscheidungFehler` lit aussi.
       schritte: [],
       zurueckgenommen: false,
       ts: jetztIso,

@@ -14,60 +14,60 @@
  },
  "umgebung": {
   "ort": "vitest-node",
-  "node": "v24.18.0",
-  "plattform": "win32",
+  "node": "v22.22.0",
+  "plattform": "linux",
   "hinweis": "Ein Banc ist kein Browser : kein Telefon, kein Netz, kein Worker."
  },
  "gemessen": {
   "erste_seite": {
-   "kaltMs": 0.64,
-   "warmMs": 0.22
+   "kaltMs": 0.76,
+   "warmMs": 0.37
   },
   "dossier_oeffnen": {
-   "kaltMs": 0.87,
-   "warmMs": 0.32
+   "kaltMs": 0.81,
+   "warmMs": 0.56
   },
   "suche_exakt": {
    "vorher": {
-    "kaltMs": 3.8,
-    "warmMs": 2.42
+    "kaltMs": 8.06,
+    "warmMs": 2.36
    },
    "nachher": {
-    "kaltMs": 15.05,
-    "warmMs": 8.46
+    "kaltMs": 9.84,
+    "warmMs": 8.32
    },
-   "verhaeltnisWarm": 3.5,
+   "verhaeltnisWarm": 3.53,
    "trefferVorher": 21,
    "trefferNachher": 21
   },
   "index_aufbau": {
-   "ms": 2.46
+   "ms": 4.42
   },
   "index_speicher": {
-   "heapDeltaKB": 1178,
+   "heapDeltaKB": 1163,
    "dateien": 2000
   },
   "suche_text": {
    "nachher": {
-    "kaltMs": 10.98,
-    "warmMs": 9.7
+    "kaltMs": 14.79,
+    "warmMs": 8.12
    },
    "vorher": {
-    "kaltMs": 1.81,
-    "warmMs": 1.63
+    "kaltMs": 1.41,
+    "warmMs": 1.28
    }
   },
   "deckung_neu_berechnen": {
-   "kaltMs": 61.02,
-   "warmMs": 48.57
+   "kaltMs": 50.84,
+   "warmMs": 57.59
   },
   "veille": {
-   "kaltMs": 8.03,
-   "warmMs": 4.93
+   "kaltMs": 6.14,
+   "warmMs": 3.64
   },
   "vorschlaege": {
-   "kaltMs": 101.4,
-   "warmMs": 76.78
+   "kaltMs": 72.25,
+   "warmMs": 66.29
   }
  },
  "nichtGemessen": {
