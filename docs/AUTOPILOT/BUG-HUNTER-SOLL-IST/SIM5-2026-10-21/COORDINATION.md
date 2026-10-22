@@ -372,3 +372,105 @@ sur une clé de sonde que rien ne lit (`app:cpu2110_schreibprobe`), créée et
 effacée en une demi-seconde : upsert 201, update 200, signal porté, delete
 204, puis 0 ligne de sonde relue partout. Suite complète en cours
 (`--maxWorkers=1`, worktree détaché `Temp/josan-cpu2110`, sha 7879a7eff).
+
+**22.10, 06 h 25 — essai de fusion à blanc des six branches de correction**
+(`git merge-tree`, aucun arbre touché), sur la tête servie f7c4044bd :
+O2 → O3 → O6 → O4 → O7 → O1. **Un seul conflit de code : `src/i18n.js`**,
+attendu (O4 et O1 ajoutent leurs clefs au même endroit) ; il se résout à
+l'intégration par l'union des blocs ajoutés, aucune clef d'autrui n'ayant été
+retouchée. Le reste : des conflits de journaux (`BLANCS.jsonl`,
+`ROUTAGE.jsonl`, `etat/*`), résolus par union ligne à ligne. Les lignes encore
+au travail (O1, O2, O4, O5, O6, O8) repasseront dans le même essai avant
+l'intégration réelle. Et une précaution pour le jour de l'intégration : la
+fenêtre « CPU prod » déploie 7879a7eff (`src/supabase.js` une ligne,
+`lohnsaetze.js`, `recht-gedaechtnis.js`, `stammdatenTabellen.js`) — la base
+d'intégration sera SA tête déployée, pas f7c4044bd.
+
+
+## 22.10, 07 h — les cinq correcteurs du matin ont rendu
+
+- **O1** : X14-01 CORRIGÉ (spiegelVergessen appelé après signOut, AuthGate
+  2 lignes pour 2) ; « Allgemein »/« Problem » CORRIGÉ aux huit endroits,
+  phrases à thème traduites ENTIÈRES ; titres bilanz/mois CORRIGÉS (la cause
+  était des entrées absentes, pas du code) ; volet DST d'App.jsx CORRIGÉ (le
+  piège écrit au banc : l'écart naît quand UN SEUL du plan et du réel enjambe
+  la nuit) ; fil de navigation : 3 écrans CORRIGÉS, 14 « pas un écart » (le
+  relevé comptait des ancres, le Soll parle d'actions). App.jsx toujours
+  remplacé ligne pour ligne.
+- **O8** : `.datum-feld.inp` CORRIGÉ d'un caractère (la règle citée par le
+  routage NE GAGNAIT PAS la cascade : le résolveur a trouvé la vraie) ; cinq
+  « pas un écart » prouvés au résolveur — matrice du trimestre, bilanz,
+  Wochenplan, datencenter polonais vivent dans des DÉFILEURS assumés ; le
+  `.jw-wert` sous la décision n°8. Un banc qu'O8 avait écrit puis RETIRÉ
+  parce qu'il était rouge pour une mauvaise raison : c'est le bon geste.
+- **O5** : son seul lot vit dans App.jsx et la feuille ; tranché par O8.
+- **O2** : cloisonnement par compte de `josan:anzeige` posé de bout en bout
+  (`geraete-konto.js`, seule autorité), migration de l'existant selon la
+  coordination, le piège de `main.jsx:126` évité ; `josan:navigation` écrit
+  et vert, son branchement est à O1 (deux routages). Citations LAUF 4 tenues.
+- **O4** : S010 NON reproduit au moteur, porte prouvée saine ; deux candidats
+  restent dans `src/lib` (la garde `torwache` ou la file de `storage`) ; le
+  relevé « aucun toast » est à refaire sur la bonne ancre ; règle d'écran
+  tranchée ci-dessus.
+
+**Lancés maintenant** : O1 (les deux routages d'O2), O4 (la règle d'écran
+S010). **En attente d'une mesure** : la cause de S010 (O2), après le relevé de
+S1-bureau sur la bonne ancre.
+
+**22.10, 07 h 10 — carte de fusion reçue de « Problème CPU Supabase »** (son
+lot local, non commité, pour une pose ultérieure) : AUCUNE ligne de
+`VerwaltungBereich.jsx` (O4 a le champ libre) ; `kollisionsText.js` l.126 et
+l.187 (un refus de droit est de nouveau annoncé par la Verwaltung) ; le banc
+`verwaltung/__tests__/agenten-konf2-S41-das-wort-der-verwaltung.test.js`
+(+5/-2) — **point de croisement possible avec O4** ; `storage.js` (ajout en
+fin de fichier + remplacements ligne pour ligne — O2 y a ajouté
+`spiegelVergessen` en fin de fichier lui aussi : fusion à surveiller) ;
+`OfflineLeiste.jsx` 11/11 ; `App.jsx` l.3931 seule ; `i18n.auto.js` 10 lignes
+en place ; neuf bancs recalés et `LIENS-PLAN.json` régénéré. À l'intégration
+de ce lot, la coordination relira les neuf bancs recalés contre la règle « on
+ne masque jamais un rouge ».
+
+**22.10, 07 h 05 — une faute de la coordination, réparée en dix minutes.**
+La vague 2 était partie avec « KW48 » dans son brief, avant que la fixture ne
+tranche pour la KW45. J'ai voulu corriger les cinq trains en vol par message :
+un agent de Workflow n'a pas de boîte aux lettres, et chaque message a
+**démarré un double** du train sur le même compte. Les doubles arrêtés aussitôt,
+les originaux tombés avec eux (transcripts muets depuis 07:00:39), le Workflow
+arrêté et relancé avec le brief corrigé. Aucune trace d'écran à reprendre :
+les trains n'avaient que trois minutes, en lecture. **Règle** : on ne parle
+jamais à un agent de Workflow en cours ; on arrête, on corrige, on relance —
+et un fait qui peut changer s'écrit dans la loi que l'agent relit, pas dans son
+brief.
+
+**07 h 10 — dix lignes de mesure en cours** : vague 2 (Unterkunft,
+Fahrgemeinschaft, Material, Kraftstoff, QM) sur la KW45 ; S1-planung (A/B/C
+reportés sur la KW45, catalogue, équipes) ; S1-bureau (X04 sur l'octobre clos,
+puis le diagnostic S010 sur la bonne ancre) ; S1-ma (la file des salariés,
+S073 d'abord) ; trains LN et Fuhrpark. Correcteurs : O1 (cloisonnement dans la
+coque), O4 (règle d'écran S010), O5 (l'ancre de MachbarkeitPanel).
+
+## 22.10, 10 h 40 — X04 mesuré sur l'octobre clos : une porte passe à côté du verrou
+
+S1-bureau a mesuré X04 CLOSED MONTH à l'écran (`ist/x04-mois-clos-ecran.json`) :
+sous chefin, le bouton « LO setzen ✓ » de `/lohnmonat` ÉCRIT dans octobre 2026
+(plan_woche_schreiben 200), sans refus ni motif, alors que le Wochenplan refuse
+le même mois (`monatSperrt`, prouvé ce matin par S1-planung). **Lecture de la
+coordination, au source** : `App.jsx:16891` ne consulte que le verrou de la
+PAIE (`lohnAb[mk].zu`), jamais la clôture CENTRALE du mois
+(`abschlussRepository.istGeschlossen`) que le Wochenplan consulte ; et il écrit
+par `updateWeek`, qui ne garde rien lui-même. Deux verrous pour un même fait, et
+la porte n'en lit qu'un : c'est la famille « une garde qui surveille un nom se
+contourne ».
+
+**Tranché** : c'est un écart (une écriture dans un mois clos doit être
+refusée, avec son motif — RECETTES X04), routé vers **O1** (App.jsx) au retour
+de son lot en cours. Sa consigne : rouge d'abord ; corriger la CAUSE, pas ce
+seul bouton — chercher tous les chemins qui appellent `updateWeek` pour un jour
+d'un mois clos sans consulter la clôture centrale, et les faire passer par une
+seule garde ; un refus dit son motif à l'écran.
+
+**Effet de bord de la mesure, à réparer** : le clic a réellement coché « LO »
+sur une ligne d'octobre que la mesure n'a pas nommée (capture
+`evidence/X04-mois-clos/lohnmonat-tentative-p-rolle-chefin.png`). Le staging
+porte des dossiers réels : S1-bureau identifie la ligne à sa prochaine passe et
+rend son état d'avant, par le geste de l'application, motif écrit.
