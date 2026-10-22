@@ -4,9 +4,9 @@
   "role": "correction — paie et administration (Opus 5, CLOUD)",
   "branche": "sim5/korrektur-o4",
   "base": "origin/sim5/kampagne, fondue au depart de ce tour (merge 'ort', sans conflit)",
-  "maj": "2026-10-22 (nuit) — ORDRE PAIE n°3 rendu : les prozent a un chiffre, TRONQUES",
+  "maj": "2026-10-22 (nuit) — ORDRE PAIE n°4 mesure : la paie au centime, 20 oracles, 0 ecart",
   "tz": "Europe/Berlin",
-  "statut": "ORDRE PAIE n°3 RENDU et pousse. « le calcul des prozent doit etre a 1 chiffre apres la virgule — 6,59 = 6,5 » (Wilfrid, CONSIGNES-SIM5.md:279, relaye par §0 bis du 23 h 20, commit a5339c116, qui etend mon perimetre pour ce seul ordre a src/lib/lohn.js, src/lib/lohnarten.js, src/lib/lnw.js et aux generateurs PDF/export qui lisent un pourcentage de paie). La regle est en UNE fonction a UNE source — prozentSatz, lib/lohn.js:142, sur une ligne BLANCHE remplacee. Tronquee vers zero, jamais arrondie, avec toPrecision(12) d abord : sans lui 29/100*100 vaut 28.999999999999996 et vingt-neuf pour cent s afficherait 28,9 % (mesure en force brute : 65 cas sur ~80 000). LE POINT 3 DE L ORDRE EST TENU — un MONTANT change, et il est chiffre dans le fix : sur une vacation de 5,625 h a 18,00 EUR, un Sonntagszuschlag saisi a 6,59 % versait 6,672375 EUR, il verse 6,58125 EUR, ecart -0,091125 EUR. Tenu par la clause ⑦ a 1e-9. Six remplacements, jamais une insertion (lohn.js 3/3, nachweis.js 3/3, tous les hunks @@ -N +N @@, longueurs identiques a HEAD, les quatre lignes citees de lohn.js intactes). 9 clauses vertes, voisinage lohn 162 fichiers / 1760 clauses, LNW 62/989, dokumentation 8/168, i18n 22, les deux bancs qui citent lohn.js par ligne 2/61, Gate Sweep 673/4206/0/3197/69 identique. La loi n°65 (« l euro est la matiere, il ne s arrondit pas ») tient : seul le TAUX est tronque, avant la multiplication. Aucun droit touche, aucune dependance.",
+  "statut": "ORDRE PAIE n°3 (prozent a un chiffre, tronques) RENDU et pousse — sha a5e2e71c6. ORDRE PAIE n°4 (« le calcul du lohn doit etre precis », regle de Wilfrid du 22.10 22 h 15, verifiee a la source : §0 bis l.272, commit 59a1a0f5c) MESURE et pousse : VERDICT AUCUN ECART sur les VINGT oracles de paie que la campagne porte (SHIFT-GROSS-M01..M05, UP-M03, BUERO-M05, les cinq MONTH-GROSS, GROSS-ALL, PAID-MINUTES, NIGHT-NET, RATE-AFTER, AZK-CLOSING, les trois FINAL-*, ADVANCE-REMAINDER, ADVANCE-AFTER-STORNO) — identiques au centime a leur recalcul a la main. Aucune source modifiee par ce lot : il n y avait rien a corriger sur ces montants, et le lot livre donc une MESURE qui tient toute seule. Le banc LIT les oracles dans SOLL-RECALCUL.json et la fixture dans paket/03-FIXTURE-5-MA.json au lieu de les recopier, compare en centimes sur l euro EXACT (x100 a 1e-9, pas sur l euro arrondi) et n ecrit AUCUNE regle de paie : il appelle lohnVoll, rateFor, zusatzFuer, grundlohnAm, netMinutes, geldLinie, bueroLohnMonat, abzuegeJeMitarbeiter, azkMonat/azkKette — les adaptateurs que la fixture nomme elle-meme. CINQ mutations jetables prouvent que le banc mord, dont la seule qui compte : UN SEUL CENTIME de trop dans le brut d une Schicht fait rougir SEIZE clauses sur trente. 30 clauses vertes, voisinage lohn 163 fichiers / 1790 clauses, LNW 62/989, eslint muet, Gate Sweep 673/4206/0/3197/69 identique.",
   "lots_rendus": [
     {
       "lot": "X16-LANG (21.10)",
@@ -196,6 +196,21 @@
         "Le seuil : tout taux sous 0,1 % tronque a 0, donc ne verse plus rien et sa ligne disparait du decompte. MESURE, pas deduite — je l avais d abord ecrit « sous 0,05 % » de tete, c etait faux d un facteur deux, et corrige dans le code comme dans le fix. 0,09 % versait 9 centimes sur 101,25 EUR ; il verse 0,00 EUR. Minuscule et borne (au plus 0,10 EUR pour 100 EUR de base) mais reel. S il veut que ces centimes survivent, il faut un plancher, pas une troncature — un mot de lui.",
         "La SAISIE n est pas bridee, a dessein. LohnBereich.jsx:2378-2380 accepte et stocke toujours un 6,59 tape, tandis que tous les lecteurs appliquent 6,5 : la valeur enregistree et la valeur appliquee divergent d une decimale. Brider le champ ajoute une question que l ordre ne tranche pas — refuser la frappe (le Lohnmanager ne comprend pas pourquoi sa touche ne repond pas) ou la reecrire sous ses doigts (son 6,59 devient 6,5 sans qu on le lui dise, c est-a-dire un refus muet, le defaut meme que X05 me charge de poursuivre). C est un choix de produit, il reste chez Wilfrid. Ma recommandation : accepter la frappe et DIRE sous le champ « applique : 6,5 % »."
       ]
+    },
+    {
+      "lot": "ORDRE PAIE n°4 — la paie exacte au centime (22.10 nuit, cloud)",
+      "statut": "MESURE RENDUE — AUCUN ECART",
+      "resume": "20 oracles de paie recalcules a la main et compares au centime a ce que les fonctions de la maison rendent : tous identiques. Les cinq bruts (176,00 / 152,00 / 168,00 / 144,00 / 184,00 EUR), l UP au Grundlohn SEUL (76,00 et non 84,00 — le piege est tenu par une clause), le Buero au Grundlohn du jour (80,00, et une ecriture non validee paie zero), les cinq mois, GROSS-ALL 980,00, le taux DATE (176,00 la veille, 192,00 le jour dit, ecart 16,00), le Nachtrag C (46,00), les totaux finaux (310,00 et 1026,00), l AZK (360 min) et la RETENUE de paie (40,00 d avance, 15,00 coupes, 25,00 de solde ; 40,00 apres annulation).",
+      "fix": "fix/ORDRE-PAIE-4-PAIE-AU-CENTIME.md",
+      "preuves": "evidence/ORDRE-PAIE-4-CENTIME/mesure.txt",
+      "banc": "src/modules/lohn/__tests__/sim5-ordre-paie-4-paie-au-centime.test.js",
+      "ce_qui_n_est_pas_a_moi": "les oracles WAGES/COST/REVENUE/RESULT/PROJECT/COMPANY sont l exigence (2) de la meme entree (« tous les couts remontent »), dont cette entree nomme elle-meme la ligne de correction : O5 (statistik/ln). Ce banc ne les regarde pas.",
+      "non_mesurable_faute_d_oracle": [
+        "M06-M12 : ils n existent NULLE PART — ni dans la fixture (5 salaries), ni dans les 56 lignes de SOLL-RECALCUL.json, ni ailleurs sur sim5/kampagne. L entree du 14 h 45 les confie aux semis de S1-planung. Je ne fabrique pas leurs oracles : un oracle que j ecris moi-meme confirme ce que le code fait deja, donc ne mesure rien.",
+        "absences (Urlaub/Krankheit, regles de maintien) : V-ABSENCE, V-B-LEAVE et V-B-SICK existent mais leurs attendus sont des COMPTEURS DE JOURS et des disponibilites, aucun montant.",
+        "plancher 8 h et Sonderfaelle : DEJA tenus par la branche Istzeiten (sim5-mindestlohn-8h-plancher.test.js, sim5-sonderfall-reglage-manuel.test.js). Les dupliquer ferait deux lois pour un plancher.",
+        "Tankgeld/Unterkunft (clause 269) : la fixture pose baseline_advance_and_withholding_cents = 0 et ne seme aucun Tankgeld dans la paie ; FUEL-PROPOSAL et FUEL-BALANCE sont des soldes kraftstoff (O6). Le pont « une difference carburant confirmee devient une retenue de paie » existe chez moi (abzuegeJeMitarbeiter lit kraftstoff) — seul l oracle manque."
+      ]
     }
   ],
   "x05_missing_reason": {
@@ -316,6 +331,14 @@
       "pourquoi_pas_ferme": "C est la consequence directe et litterale de l ordre (« a 1 chiffre apres la virgule »), poussee a son bout, donc je l applique ; mais c est une perte d argent, petite et bornee (au plus 0,10 EUR pour 100 EUR de base) et reelle. Elle ne doit pas etre decouverte par surprise.",
       "ma_recommandation": "si ces centimes doivent survivre, il faut un PLANCHER pour les taux sous 0,1 %, pas une troncature. Un mot de Wilfrid suffit ; la clause ⑨ du banc epingle le comportement actuel, donc tout changement sera visible.",
       "ferme_quand": "Wilfrid tranche, ou confirme que le comportement actuel est bien celui qu il veut."
+    },
+    {
+      "id": "BLANC-O4-PAIE-03",
+      "quoi": "La branche sim5/feature-istzeiten-zentral REECRIT zuschlaegeFuer (src/lib/lohn.js), la fonction meme ou l ORDRE PAIE n°3 vient de poser la troncature des pourcentages.",
+      "mesure": "Moins grave qu il n y parait, verifie et non deduit : leurs lignes 651 et 669 sont MOT POUR MOT celles de kampagne ; leur reecriture porte sur 653-667 (la boucle gelebteMinuten, pour la nuit du changement d heure). Pas de conflit de texte sur mes deux lignes. Et si une resolution les ecrasait, CINQ clauses du banc PAIE n°3 rougiraient (⑤⑥⑦⑧⑨) : la troncature est gardee par un banc, pas par la vigilance de quelqu un.",
+      "pourquoi_pas_ferme": "la fusion des deux branches n est pas mon lot, et je ne touche pas a la branche d une autre ligne.",
+      "resolution_juste_si_git_demande": "garder LEUR boucle sur les minutes vecues ET MA troncature du taux (prozentSatz(r.proz) a la garde :651 et avant l euro :669). Les deux changements sont orthogonaux : l un compte les minutes, l autre tronque le taux.",
+      "ferme_quand": "la coordination fond les deux branches et le banc PAIE n°3 reste vert sur la tete fondue."
     }
   ],
   "interdits_respectes": [
@@ -331,7 +354,7 @@
     "jamais la suite complete : bancs cibles, --maxWorkers=1, un lancement a la fois",
     "commit et push apres chaque geste utile : le rouge a ete pousse AVANT que le correctif existe"
   ],
-  "prochaine_action_exacte": "ORDRE PAIE n°2 (UZ) : NE PAS COMMENCER. L ordre dit « Aucune correction avant la preuve » — l ecran lohn ne m appartient qu APRES la preuve a l ecran de la ligne de mesure Lohn, qui n est pas encore venue. En attente, et c est volontaire : ce n est pas un oubli.",
+  "prochaine_action_exacte": "ORDRE PAIE n°2 (UZ) : NE PAS COMMENCER — « Aucune correction avant la preuve », l ecran lohn ne m appartient qu APRES la preuve a l ecran de la ligne de mesure Lohn, qui n est pas venue. Pour PAIE n°4, ce qui reste n est pas de moi : il manque des ORACLES (M06-M12, maintien de salaire, pont Tankgeld->retenue). Des qu ils arrivent, les clauses de taux et de brut les prennent sans reecriture ; celles du mois demandent une ligne par nouveau salarie.",
   "blancs_fermes_par_ce_lot": [
     {
       "id": "BLANC-O4-X05-01",

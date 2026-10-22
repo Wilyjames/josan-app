@@ -1,0 +1,71 @@
+# ORDRE PAIE n°4 — « le calcul du lohn doit etre precis » — LA MESURE
+# date : 2026-10-22   branche : sim5/korrektur-o4   O4
+# oracles : SOLL-RECALCUL.json (lu par le banc, non recopie)
+
+## 1. Le banc
+
+ RUN  v4.1.11 /home/user/josan-app
+
+
+ Test Files  1 passed (1)
+      Tests  30 passed (30)
+   Start at  21:30:42
+   Duration  6.29s (transform 5.29s, setup 3.81s, import 2.25s, tests 34ms, environment 0ms)
+
+
+## 2. LES VINGT ORACLES DE PAIE, RECALCULES A LA MAIN
+
+   oracle                     calcul a la main                        centimes   app
+   -------------------------  --------------------------------------  --------  --------
+   SHIFT-GROSS-M01            (20,00 + 2,00 global 150) x 8 h           17 600  IDENTIQUE
+   SHIFT-GROSS-M02            (18,00 + 1,00 global 100) x 8 h           15 200  IDENTIQUE
+   SHIFT-GROSS-M03            (19,00 + 2,00 global 150) x 8 h           16 800  IDENTIQUE
+   SHIFT-GROSS-M04            (17,00 + 1,00 global 100) x 8 h           14 400  IDENTIQUE
+   SHIFT-GROSS-M05            (20,00 + 3,00 INDIVIDUEL)  x 8 h          18 400  IDENTIQUE
+   UP-M03                     19,00 x 4 h  (Grundlohn SEUL)              7 600  IDENTIQUE
+   BUERO-M05                  20,00 x 4 h  (Grundlohn du jour)           8 000  IDENTIQUE
+   MONTH-GROSS-M01                                    17 600            17 600  IDENTIQUE
+   MONTH-GROSS-M02                                    15 200            15 200  IDENTIQUE
+   MONTH-GROSS-M03            16 800 + 7 600 (son UP)                   24 400  IDENTIQUE
+   MONTH-GROSS-M04                                    14 400            14 400  IDENTIQUE
+   MONTH-GROSS-M05            18 400 + 8 000 (son Buero)                26 400  IDENTIQUE
+   GROSS-ALL                  82 400 + 7 600 + 8 000                    98 000  IDENTIQUE
+   PAID-MINUTES               5 x 480 + 240 + 240                   2 880 min   IDENTIQUE
+   NIGHT-NET                  22:00-06:00 = 480 - 30 de pause         450 min   IDENTIQUE
+   RATE-AFTER                 (22,00 + 2,00) x 8 h, des le 04.11        19 200  IDENTIQUE
+   AZK-CLOSING                300 + 120 - 60                          360 min   IDENTIQUE
+   FINAL-MONTH-GROSS-M05      26 400 + 4 600 (Nachtrag 23,00 x 2 h)     31 000  IDENTIQUE
+   FINAL-GROSS-ALL            98 000 + 4 600                           102 600  IDENTIQUE
+   FINAL-PAID-MINUTES         2 880 + 120                            3 000 min  IDENTIQUE
+   ADVANCE-REMAINDER          4 000 - 1 500 coupes                       2 500  IDENTIQUE
+   ADVANCE-AFTER-STORNO       4 000 - 0 (coupe annulee)                  4 000  IDENTIQUE
+
+   VERDICT : 0 ECART. Aucune source n a ete modifiee par ce lot — il n y avait
+   rien a corriger sur ces montants. Le banc est la preuve, pas le correctif.
+
+## 3. LA PREUVE QUE LE BANC MORD  (mutations JETABLES, jamais commises)
+
+   Les cinq comptes sont mesures sur LE MEME banc a 30 clauses.
+
+   A  rateFor oublie le Funktionszusatz  (return std)
+        17 rouges / 13 verts (30)   -- tous les bruts, tous les mois, le final
+   B  la surcharge INDIVIDUELLE perd contre le bareme global
+         6 rouges / 24 verts        -- M05 seul, exactement la ou le piege est
+   C  bueroLohnMonat paie une ecriture NON validee
+         1 rouge  / 29 verts        -- la clause de la revue, seule
+   D  UN SEUL CENTIME de trop dans le brut  (eff.net/60*rate + 0.01)
+        16 rouges / 14 verts        -- LE COEUR DE LA REGLE DE WILFRID :
+                                      un centime ne passe pas
+   E  abzuegeJeMitarbeiter oublie le filtre du MOIS
+         1 rouge  / 29 verts        -- la retenue d un autre mois, seule
+
+   src/lib/lohn.js, src/modules/lohn/buero.js et src/modules/lohn/logic.js
+   restaures a l identique apres chaque mutation (git diff vide).
+
+## 4. Voisins et portes
+
+   src/modules/lohn/__tests__ ..... 163 fichiers / 1790 clauses   PASS
+   src/modules/ln/__tests__ (LNW) .  62 fichiers /  989 clauses   PASS
+   npx eslint (le banc) ........... aucune remarque
+   Gate Sweep ..................... 673 / 4206 / 0 rouge / 3197 / 69
+                                    identique a l avant-lot.
