@@ -8,6 +8,13 @@
 --  un role. La fonction garde sa signature, sa volatilite, son
 --  `security definer` et son `search_path` ; son corps est DERIVE de sa source.
 --
+--  SA SOURCE, NOMMEE : la DERNIERE definition de notification_upsert avant
+--  celle-ci est dans 20260925090000_push_kette_zustellung.sql (l.172 — c est
+--  celle qui porte `p_vor_start` ; une plus ancienne existe dans
+--  20260724100000_p9a_notifications_ziel_quelle.sql, et ce n est PAS celle-la).
+--  Derive de la source, pas recopie : seules la regle de longueur et la branche
+--  `p_quelle_id is null` changent.
+--
 --  LE SIGNALEMENT, ET SON STATUT. Relaye par la coordination (staging,
 --  21 h 20 UTC) : les rappels `fz_tuev` s ecriraient QUATRE fois a la meme
 --  seconde, 16 lignes pour 4 couples destinataire x texte, et « un navigateur
