@@ -516,3 +516,16 @@ reels de la fusion a trois voies. » Transmis mot pour mot aux deux fenêtres :
 « CPU prod » refait une suite complète sur cb164e08d seul, puis pose ;
 « Problème CPU » prépare son essai à deux navigateurs sur le staging, avec des
 comptes que la coordination lui réservera (un compte, une session).
+
+**11 h 35 — la pose part SANS 99af3856b, et c'était juste.** L'auteure du lot
+« rien n'attend plus un OK » a relu son propre code et rendu un non net, avec
+cinq trous qu'elle a trouvés elle-même : `ausstand:ueberschrieben` ne garde
+qu'une entrée par clé (une seconde collision efface la valeur perdante de la
+première) ; le collègue dont la saisie perd n'a rien sur SON appareil ; le
+Verlauf tronque à 400 caractères et 20 chemins, en écriture « au mieux » ;
+disque plein, la mémorisation rend faux en silence ; l'heure compare l'horloge
+de l'appareil à un `updated_at` par clé, pas par champ. Ses 641 verts étaient
+des doublures, jamais deux navigateurs. Ces cinq trous sont le cahier de
+l'essai à deux navigateurs exigé par Wilfrid avant la pose suivante. Suite
+complète relancée sur `cb164e08d` seul ; le port 4173 et la machine restent à
+« CPU prod » jusqu'à « suite finie ».
