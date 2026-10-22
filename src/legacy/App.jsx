@@ -22499,6 +22499,13 @@ async function planMonatsStopp(weeks,refs){
  *  enregistrée À MOITIÉ se lisait donc comme une semaine enregistrée :
  *  « confirmé sans erreur », vide après rechargement.
  *
+ *  LE MOT EST CELUI DE LA MAISON, PAS LE MIEN. `kv_kopie_misslungen` dit que
+ *  le plan n'a pas été NACHGEZOGEN dans les tables — et « Plan in die
+ *  Tabellen nachgezogen » est déjà au dictionnaire, dans les cinq langues.
+ *  On nomme la chose comme la maison la nomme : « Schnellspeicher », mon
+ *  premier mot, n'avait aucun précédent et m'aurait fait inventer un terme
+ *  cinq fois.
+ *
  *  LA GRAVITÉ EST CELLE D'UNE PERTE, PAS CELLE D'UN AVERTISSEMENT. Deux
  *  lignes plus haut, `aufFehler` de cette MÊME porte dit son refus en
  *  « err ». Un demi-enregistrement ne mérite pas moins : même chemin.
@@ -22516,7 +22523,7 @@ async function planMonatsStopp(weeks,refs){
 function planHinweisSatz(code){
   const c=String(code||"");
   if(c==="kv_kopie_misslungen")
-    return tt("Die Woche ist nur zur Hälfte gespeichert: Schnellspeicher und Tabellen stimmen nicht überein. Bitte noch einmal speichern.");
+    return tt("Die Woche ist nur zur Hälfte gespeichert: der Plan wurde nicht in die Tabellen nachgezogen. Bitte noch einmal speichern.");
   return tt("Die Woche ist nur zur Hälfte gespeichert — bitte noch einmal speichern.")+" ("+c+")";
 }
 function planHinweiseMelden(hinweise,tag,toast){

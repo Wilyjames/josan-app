@@ -13760,6 +13760,8 @@ export default {
     "Name passt zu": "le nom correspond à",
     "Lager-Abgleich": "Rapprochement de l'entrepôt",
     "Archiv unvollständig — Inhaltsverzeichnis fehlt": "Archive incomplète — le sommaire est manquant",
+    "Die Woche ist nur zur Hälfte gespeichert: der Plan wurde nicht in die Tabellen nachgezogen. Bitte noch einmal speichern.": "La semaine n'est enregistrée qu'à moitié : le plan n'a pas été recopié dans les tables. Merci d'enregistrer à nouveau.",
+    "Die Woche ist nur zur Hälfte gespeichert — bitte noch einmal speichern.": "La semaine n'est enregistrée qu'à moitié — merci d'enregistrer à nouveau.",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27500,6 +27502,8 @@ export default {
     "Name passt zu": "name matches",
     "Lager-Abgleich": "Warehouse reconciliation",
     "Archiv unvollständig — Inhaltsverzeichnis fehlt": "Archive incomplete — table of contents missing",
+    "Die Woche ist nur zur Hälfte gespeichert: der Plan wurde nicht in die Tabellen nachgezogen. Bitte noch einmal speichern.": "The week is only half saved: the plan was not copied into the tables. Please save again.",
+    "Die Woche ist nur zur Hälfte gespeichert — bitte noch einmal speichern.": "The week is only half saved — please save again.",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41240,6 +41244,8 @@ export default {
     "Name passt zu": "ad şununla eşleşiyor:",
     "Lager-Abgleich": "Depo karşılaştırması",
     "Archiv unvollständig — Inhaltsverzeichnis fehlt": "Arşiv eksik — içindekiler tablosu yok",
+    "Die Woche ist nur zur Hälfte gespeichert: der Plan wurde nicht in die Tabellen nachgezogen. Bitte noch einmal speichern.": "Hafta yalnızca yarı yarıya kaydedildi: plan tablolara aktarılmadı. Lütfen yeniden kaydedin.",
+    "Die Woche ist nur zur Hälfte gespeichert — bitte noch einmal speichern.": "Hafta yalnızca yarı yarıya kaydedildi — lütfen yeniden kaydedin.",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -54986,6 +54992,8 @@ export default {
     "Name passt zu": "nazwa pasuje do",
     "Lager-Abgleich": "Uzgodnienie magazynu",
     "Archiv unvollständig — Inhaltsverzeichnis fehlt": "Archiwum niekompletne — brak spisu treści",
+    "Die Woche ist nur zur Hälfte gespeichert: der Plan wurde nicht in die Tabellen nachgezogen. Bitte noch einmal speichern.": "Tydzień zapisano tylko połowicznie: planu nie przeniesiono do tabel. Zapisz ponownie.",
+    "Die Woche ist nur zur Hälfte gespeichert — bitte noch einmal speichern.": "Tydzień zapisano tylko połowicznie — zapisz ponownie.",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -68727,5 +68735,7 @@ export default {
     "Name passt zu": "denumirea corespunde cu",
     "Lager-Abgleich": "Reconcilierea depozitului",
     "Archiv unvollständig — Inhaltsverzeichnis fehlt": "Arhivă incompletă — lipsește cuprinsul",
+    "Die Woche ist nur zur Hälfte gespeichert: der Plan wurde nicht in die Tabellen nachgezogen. Bitte noch einmal speichern.": "Săptămâna este salvată doar pe jumătate: planul nu a fost copiat în tabele. Salvați din nou.",
+    "Die Woche ist nur zur Hälfte gespeichert — bitte noch einmal speichern.": "Săptămâna este salvată doar pe jumătate — salvați din nou.",
   }
 };

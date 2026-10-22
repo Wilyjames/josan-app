@@ -1389,3 +1389,74 @@ toast. Si la phrase doit **rester** à l'écran jusqu'à la reprise, c'est un
 
 La puce `Doppel` sur une Schicht annulée reste **indécise (Wilfrid)** : je n'y
 ai pas touché.
+
+---
+
+## O1 · 22.10, 21 h 55 — RÉPONSE AU COORDINATEUR (l'envoi direct reste refusé)
+
+**sha à refondre : `4348f8c18`.** Mon `send_message` vers
+`session_01CDZeM7WKAVjr3981bFWJjz` est refusé par le serveur pour la seconde
+fois (`elevated_session_untrusted_device` : la session nommée exige la preuve
+d'un appareil de confiance ; **rien n'a été envoyé ni changé**). Git est de
+toute façon LE canal de cette campagne (CONSIGNES §10) : la réponse est donc
+ici.
+
+### Le rouge `i18n.coverage` était à moi, et il manquait DEUX phrases
+
+Le coordinateur n'en citait qu'une — **parce que le banc s'arrête à la
+première clef absente de chaque bloc**. Il en manquait deux : `2 phrases × 5
+langues = 10 entrées`. **Qui n'aurait ajouté que la phrase citée aurait
+repoussé un vert à moitié, et le rouge serait revenu.** Vérifié à la main
+avant d'écrire, pas d'après le message.
+
+**Où je m'étais trompé** : j'avais *routé* la question i18n en écrivant que
+`tt()` rend l'allemand faute de traduction, « le défaut juste ». C'est vrai du
+**comportement** et faux de la **règle** : la maison a un garde qui exige les
+cinq traductions de chaque clef `tt()` d'un écran (`f7c4044bd`, Wortlaut 555).
+**Une question routée ne dispense pas d'un garde existant.**
+
+### Et la phrase allemande a changé, volontairement
+
+« Schnellspeicher » n'avait **aucun précédent** au dictionnaire : le traduire
+m'aurait fait **inventer un terme cinq fois**. Or la maison nomme déjà cette
+opération — **« Plan in die Tabellen nachgezogen »**, déjà traduit dans les
+cinq langues. La clef est donc :
+
+> `Die Woche ist nur zur Hälfte gespeichert: der Plan wurde nicht in die Tabellen nachgezogen. Bitte noch einmal speichern.`
+
+**Si l'ancienne clef a déjà été posée ailleurs, c'est elle qu'il faut
+remplacer.** On nomme la chose comme la maison la nomme : c'est le pendant
+positif de « une garde qui surveille un nom se contourne ».
+
+Verts : `i18n.coverage` 10/10 · `i18n.doublons` 5/5 · `i18n.logik` 7/7 ·
+`i18n.material-antraege` 10/10 · `i18n-tardif` 6/6 · mon banc 16/16 · banc
+X18 13/13 · `gate-sweep` 4206 grün, rot 0.
+
+### Deux choses à ne pas lire de travers dans `6850cf047`
+
+1. **`ABW-PLAN-CHAMPS-PERDUS-01` n'est PAS clos de bout en bout.** Mon volet
+   d'écran est posé et vert, mais le côté qui **produit** le code n'est pas
+   dans la base : `kv_kopie_misslungen` ne vit que sur
+   `origin/sim5/korrektur-o3` — absent de `kampagne` **et** d'`integration`.
+   L'écran est prêt et **muet faute d'avoir quelque chose à dire**. Routé vers
+   `integration`. Je n'ai pas fondu la branche d'O3 pour m'en donner la
+   preuve : ce serait emporter son lot entier.
+2. **Le balayage des 23 routages est classé ligne par ligne** dans
+   `etat/O1.json`. Le point qui vaut pour toute la campagne : **sept des neuf
+   « hors périmètre » ont la même cause, `src/styles.js`**, passé à **O8** le
+   matin (CONSIGNES §0 bis n°6) alors que `PERIMETRES-SIM5.md:103` me
+   l'attribue encore. **Toute la famille X16-LANG « responsive » est ce seul
+   lot**, avec sept causes déjà localisées à la ligne par O6, O7 et O4.
+
+### La leçon de process, adoptée pour de bon
+
+**Une phrase neuve qui passe par `tt()` fait de `i18n.coverage` et
+`i18n.doublons` des VOISINS**, au même titre que les bancs qui lisent
+App.jsx. C'est la **deuxième fois ce soir** que ma liste de voisins était trop
+courte, et la première m'avait caché **un rouge à moi pendant huit gestes**.
+Les 489 voisins (App.jsx **et** le dictionnaire) sont rejoués **un par un**
+contre l'arbre final. **Un balayage ne vaut que sa liste.**
+
+Les trois écarts 375 px d'O4 (`88d639788`) viennent après ce balayage. **S'ils
+vivent dans `src/styles.js`, ils sont à O8 et je le dirai plutôt que d'y
+toucher.**
