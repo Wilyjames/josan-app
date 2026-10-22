@@ -70,6 +70,35 @@ async function main() {
       return;
     }
 
+    // ---- Clause 143 (a) : le taux Büro de M05 (Elena Beispiel, buero_rate_cents
+    // = 2000 = 20 EUR/h dans la fixture) est-il visible sur /loehne ? Lecture
+    // seule, ligne d'Elena uniquement (filtre avant lecture/capture, regle §7). ----
+    r.clause143_buero_elena = null;
+    try {
+      await navigieren(c.page, "/loehne");
+      const tableOk = await wiederholtPruefen(async () => (
+        { ok: (await c.page.locator("table").count().catch(() => 0)) > 0 }
+      ), { timeoutMs: 30000, taktMs: 1000 });
+      if (!tableOk.ok) {
+        r.clause143_buero_elena = { ok: false, requete_pendante: true, note: "aucune table rendue sous 30 s sur /loehne -- BLOCKED_ENV, pas d'insistance" };
+      } else {
+        const ligneElena = c.page.locator("tr", { hasText: "Elena Beispiel" }).first();
+        const compte = await ligneElena.count().catch(() => 0);
+        if (!compte) {
+          r.clause143_buero_elena = { ok: false, note: "ligne Elena Beispiel introuvable sur /loehne a cet instant" };
+        } else {
+          const texte = (await ligneElena.textContent().catch(() => null) || "").replace(/\s+/g, " ").trim();
+          r.clause143_buero_elena = { ok: true, ligne: texte };
+          const boite = await ligneElena.boundingBox().catch(() => null);
+          if (boite) {
+            await c.page.screenshot({ path: join(dir, "preuve-clause143-Elena-Beispiel.png"), clip: boite }).catch(() => {});
+          }
+        }
+      }
+    } catch (e) {
+      r.clause143_buero_elena = { ok: false, erreur: e.message };
+    }
+
     r.navigation = await navigieren(c.page, "/lohnauto").catch((e) => ({ erreur: e.message }));
     await wiederholtPruefen(async () => {
       const n = await c.page.locator("button", { hasText: "Nachweis" }).count().catch(() => 0);

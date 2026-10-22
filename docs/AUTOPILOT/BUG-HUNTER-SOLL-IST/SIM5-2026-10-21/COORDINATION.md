@@ -2036,3 +2036,34 @@ vraisemblablement collisionné avec personne. Je n'efface rien (ce fut une
 vraie tentative, un vrai résultat) ; je retiens la leçon et j'attends
 désormais explicitement « Fahrgemeinschaft : créneau rendu » avant ma
 prochaine (et unique) connexion.
+
+## 22.10, 18 h 39 UTC (réel) — Lohn : créneau rendu à 18 h 39
+
+Créneau ouvert dans l'ordre exact du relais (après `sim5/kap-ma` : « S1-ma :
+créneau rendu à 23 h 10 (créneau 3) » vérifié directement sur sa branche
+avant d'ouvrir, pas seulement sur `sim5/kampagne`). UNE SEULE connexion
+(`p-rolle-lohn`, 18 h 35 min 50 s → 18 h 38 min 50 s UTC réel), couvrant Soll
++ clause 143 + la preuve ÜZ (ordre PAIE n°2 de Wilfrid), conformément à la
+consigne reçue.
+
+- `build_servi` lu en premier : `index-Bm9QYjqY.js`, conforme.
+- Soll : pré-vérifié HORS connexion par git log avant d'ouvrir (100 SI
+  toujours faux, S080 toujours absent) — rien de nouveau, pas de temps de
+  connexion dépensé sur une impasse déjà connue.
+- Clause 143 (partie a, taux Büro de M05 sur `/loehne`) : **BLOCKED_ENV** —
+  aucune table rendue sous 30 s.
+- Preuve ÜZ / ABW-LOHN-UEZ-01 (`/lohnauto`, onglet Nachweis) : **BLOCKED_ENV**
+  — build correct, écran atteint, mais l'onglet Nachweis n'apparaît jamais
+  avant les délais impartis. **Même symptôme exactement que celui rapporté
+  par S1-ma juste avant moi** (compte différent, même blocage de rendu) :
+  la congestion backend semble toujours active sur mon créneau, malgré le
+  lot CPU annoncé posé sur les deux mondes.
+- **Aucun verdict posé** (ni PASS ni FAILED pour ABW-LOHN-UEZ-01, ni
+  confirmation/infirmation pour la clause 143) — la preuve d'écran est un
+  préalable absolu, pas obtenue cette passe. Rien à corriger, rien à semer.
+- Aucune fuite de processus Chromium (vérifié `ps aux` après coup, propre).
+- Aucune capture d'écran prise (rien n'a assez rendu pour filtrer un sujet
+  seul en sécurité) — aucun risque §7.
+
+Preuve complète : `ist/paie-uez-clause143-creneau-lohn.json`. Créneau rendu
+avec cette preuve, sans insister. **LN+Statistik : votre créneau est ouvert.**
