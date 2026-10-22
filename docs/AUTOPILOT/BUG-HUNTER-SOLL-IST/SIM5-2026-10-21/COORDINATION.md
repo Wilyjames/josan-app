@@ -416,3 +416,16 @@ d'intégration sera SA tête déployée, pas f7c4044bd.
 **Lancés maintenant** : O1 (les deux routages d'O2), O4 (la règle d'écran
 S010). **En attente d'une mesure** : la cause de S010 (O2), après le relevé de
 S1-bureau sur la bonne ancre.
+
+**22.10, 07 h 10 — carte de fusion reçue de « Problème CPU Supabase »** (son
+lot local, non commité, pour une pose ultérieure) : AUCUNE ligne de
+`VerwaltungBereich.jsx` (O4 a le champ libre) ; `kollisionsText.js` l.126 et
+l.187 (un refus de droit est de nouveau annoncé par la Verwaltung) ; le banc
+`verwaltung/__tests__/agenten-konf2-S41-das-wort-der-verwaltung.test.js`
+(+5/-2) — **point de croisement possible avec O4** ; `storage.js` (ajout en
+fin de fichier + remplacements ligne pour ligne — O2 y a ajouté
+`spiegelVergessen` en fin de fichier lui aussi : fusion à surveiller) ;
+`OfflineLeiste.jsx` 11/11 ; `App.jsx` l.3931 seule ; `i18n.auto.js` 10 lignes
+en place ; neuf bancs recalés et `LIENS-PLAN.json` régénéré. À l'intégration
+de ce lot, la coordination relira les neuf bancs recalés contre la règle « on
+ne masque jamais un rouge ».
