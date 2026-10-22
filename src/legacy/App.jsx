@@ -7616,7 +7616,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     (async()=>{
       if(!week||!week.monday)return;
       const monate=[...new Set([0,1,2,3,4,5,6].map(d=>{const dd=dayDate(week.monday,d);return dd?monthKey(dd):null;}).filter(Boolean))];
-      const stand={};
+      const dd7=dayDate(week.monday,7);const mk7=dd7?monthKey(dd7):null;if(mk7&&!monate.includes(mk7))monate.push(mk7);const stand={};
       for(const m of monate){
         try{stand[m]=!!(await abschlussRepository.istGeschlossen(m));}
         catch(e){console.warn("[plan] Abschluss-Stand",e);stand[m]=false;}
@@ -8259,7 +8259,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const {bi,von,teile}=bogen;
     const alleZiele=bogen.ziele.filter(d=>bogen.modi[d]&&bogen.modi[d]!=="ueberspringen");
     const ziele=alleZiele.filter(d=>d<7&&!monatSperrt(d));
-    const inNaechste=alleZiele.includes(7);
+    const inNaechste=alleZiele.includes(7)&&!monatSperrt(7);
     if(!ziele.length&&!inNaechste){setDupBogen(null);return;}
     const vorher=JSON.parse(JSON.stringify(week.blocks[bi]));
     let raus=[];let bericht={personen:0,material:0};let nachher=null;let personenIds=new Map();
@@ -12132,11 +12132,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 const zb=nw.fehlt?-1:zeileInWoche(nw.woche,b);const zk=zb>=0?nw.woche.blocks[zb]:null;
                 const an=bg.ziele.includes(7);const belegt=!!(zk&&zielBelegt(zk,0));const zs=zk?zielAnsicht(zk,0):null;
                 return(<div className={"dup-tag"+(an?" an":"")+(belegt?" belegt":"")} data-anker="wochenplan.duplizieren-naechste">
-                  <label className="dup-tag-wahl"><input type="checkbox" checked={an} disabled={!!nw.fehlt}
+                  <label className="dup-tag-wahl"><input type="checkbox" checked={an} disabled={!!nw.fehlt||!!monatUrteil(7)}
                     onChange={e=>setDupBogen(x=>({...x,ziele:e.target.checked?[...x.ziele,7]:x.ziele.filter(y=>y!==7),
                       modi:{...x.modi,[7]:x.modi[7]!==undefined?x.modi[7]:(belegt?"":DUP_MODUS.UEBERSCHREIBEN)}}))}/>
                     <b>{tt(DAYS[0])} · {tt("nächste Woche")}</b>
-                    <span className="dup-tag-stand">{nw.fehlt?tt("Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“.")
+                    <span className="dup-tag-stand">{nw.fehlt?tt("Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“."):monatUrteil(7)?monatUrteil(7)
                       :belegt?[zs.uhrzeit||tt("ohne Uhrzeit"),zs.personen+" "+tt("Personen"),zs.material+" "+tt("Material")].join(" · ")
                       :zk?tt("frei"):tt("die Zeile wird in der nächsten Woche angelegt")}</span></label>
                   {an&&belegt&&<span className="dup-modus" role="group" aria-label={tt("Der Tag ist schon belegt")}>

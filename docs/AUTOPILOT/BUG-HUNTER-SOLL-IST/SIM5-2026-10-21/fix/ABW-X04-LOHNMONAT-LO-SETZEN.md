@@ -191,7 +191,7 @@ l'écran à ce jour :
 |---|---|---|
 | ~~`14426, 14569, 14575, 14583, 14611, 14662`~~ | ~~`LNView`~~ | **FERMÉ, geste B ci-dessous** |
 | ~~`8650→8723`~~ | ~~`delB`~~ | **FERMÉ, geste C ci-dessous** |
-| `8261→8309` | `dupAusfuehren`, volet « semaine SUIVANTE » | jour 0 d'une **autre** semaine (`nw.wi2`) : l.8261 ne filtre `!monatSperrt(d)` que pour `d<7`, et `monatZu` ne connaît que les mois de la semaine **affichée** |
+| ~~`8261→8309`~~ | ~~`dupAusfuehren`, volet « semaine SUIVANTE »~~ | **FERMÉ, geste H ci-dessous** |
 | `12201` | `PlanKonflikte.onWahl` | `Object.assign(w, r.woche)` |
 | `12254` | `ErsatzKette.onWoche` | remplace **tous** les blocs de la semaine |
 | `5233` | `Dispo` → `tauschImPlan` | une personne sur une Schicht — zéro `istGeschlossen` dans 4004-6244 |
@@ -793,3 +793,80 @@ qu'un rouge le dise d'abord.
 `node scripts/v10/gardes/gate-sweep.mjs` : **4206 gruen · rot:0 · ohne:3197 ·
 ohneTor:68** — identique à la ligne de base des sept gestes. Attendu : aucune
 porte de dépôt n'a changé. ESLint sur `App.jsx` et sur le banc : propre.
+
+---
+
+## Geste H — le lundi de la semaine suivante est aussi un mois
+
+Banc : `src/__tests__/sim5-x04-der-montag-der-naechsten-woche-ist-auch-ein-monat.test.js`
+(17 clauses) · **rouge d'abord 5/12, puis 17 verts.**
+
+### L'asymétrie était dans UNE SEULE fonction
+
+`dupAusfuehren` (l.8259) duplique un jour du Kasten vers d'autres jours. Pour la
+semaine **affichée**, elle demande la clôture centrale sans détour :
+
+```js
+const ziele=alleZiele.filter(d=>d<7&&!monatSperrt(d));
+```
+
+Puis, pour le lundi de la semaine **suivante** — que le code nomme `7` — elle
+écrivait `updateWeek(nw.wi2, …)` (l.8309) sans **aucune** lecture du mois. Le
+même geste, le même acte, gardé d'un côté et pas de l'autre. C'est le miroir
+exact du geste E, et `grep nw.wi2` le confirme : **un seul** chemin d'écriture
+vers l'autre semaine, donc ce lot est exactement d'un trou.
+
+### Et la cause n'est pas un oubli de garde — c'est une question jamais posée
+
+La carte `monatZu` de cet écran se remplit sur les jours `[0…6]` de la semaine
+affichée. `tagGesperrt(7)` lisait donc `monatZu[<mois du lundi suivant>]`, une
+clef **absente**, et rendait `false` — « rien ne s'y oppose », pour la bonne
+raison de la maison : *on ne refuse jamais sur une ignorance*. **La garde était
+juste ; personne ne lui avait demandé ce jour-là.** Même famille que le geste F,
+prise à sa source. Le bloc ② du banc joue les deux états de la carte et le
+montre : avec sept jours, le mois du lundi suivant n'est pas même **dans** la
+carte ; avec le huitième, le refus tombe.
+
+Le cas n'est pas rare et le banc ne le devine pas : il **cherche** dans le
+calendrier le premier lundi dont le jour `7` tombe dans un mois absent des sept
+jours affichés (c'est-à-dire tout lundi dont le dimanche clôt un mois).
+
+### Le remède n'ajoute aucune autorité
+
+`dayDate(week.monday,7)` **EST** le lundi suivant — le code appelle déjà ce jour
+`7` dans la feuille de duplication. Il suffisait donc d'ajouter son mois à la
+liste que l'effet interroge : `monatVonTag(7)`, `tagGesperrt(7)`,
+`monatSperrt(7)` et `monatUrteil(7)` fonctionnent alors **tels quels**. Aucune
+seconde liste, aucune fonction neuve, aucune ligne ajoutée.
+
+### Pourquoi pas `[0…7]`, qui aurait été plus court
+
+Parce que `agenten-bau7-app-monatsschloss-und-rueckwege` **épingle le littéral**
+`[0,1,2,3,4,5,6]` de cette ligne, et que ce banc **n'est pas le mien** : je n'ai
+aucune autorisation écrite de reformuler son assertion — celle du 19 h 05 ne
+couvrait que les trois regex de la puce. Le littéral reste donc intact et le
+lundi suivant s'ajoute à la liste **sans doublon**, ce qui tient aussi la
+propriété que bau7 énonce (« une seule question par mois touché »). C'est le
+même banc que j'ai cassé ce matin et réparé : la deuxième fois, je l'ai mesuré
+**avant** d'écrire.
+
+*Et une erreur à moi, corrigée dans la minute* : ma première version ajoutait
+une **ligne** au corps d'`App.jsx` — ce que la loi du LAUF 4 interdit, et qui
+aurait décalé des milliers de citations. Tout tient désormais sur la ligne
+existante ; `22490` lignes avant comme après.
+
+### Le refus se dit aux DEUX bouts
+
+* **avant le clic** : la case « Montag · nächste Woche » est désactivée et **dit
+  pourquoi**. Ce n'est pas une invention : elle porte déjà `disabled={!!nw.fehlt}`
+  et une phrase pour le cas « la semaine suivante n'existe pas encore ». Le mois
+  clos prend le **même** chemin, avec `monatUrteil(7)` — le mot du Wochenplan ;
+* **à l'exécution** : `const inNaechste=alleZiele.includes(7)&&!monatSperrt(7);`
+  — strictement symétrique du filtre des jours affichés, et le banc vérifie que
+  le refus arrive **avant** `updateWeek(nw.wi2`.
+
+### Voisins
+
+34 fichiers rejoués, **zéro rouge** (dont `agenten-bau7` 27 verts, et les neuf
+bancs X04). Gate Sweep **4206 gruen · rot:0**, inchangé pour la dixième fois.
+ESLint propre. Quatre remplacements 1:1, **aucune ligne ajoutée**.
