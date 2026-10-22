@@ -1,83 +1,111 @@
-# LAUF 4 · ARRÊT AVANT D'ÉCRIRE — le remède prescrit ne soigne pas ⑧ et raturerait 8 liens
+# LAUF 4 · lot C — diagnostic sur `sim5/train-2` (53eac866b), tout en lecture
 
-**Je m'arrête et je l'écris, comme la consigne du coordinateur le demande** :
-« tu t'arrêtes et tu me le dis si un lien ou un contrôle disparaît. » Un lien
-disparaîtrait. Aucun générateur n'a tourné en mode écriture ; **rien n'a été
-écrit** (`git status` propre après chaque mesure).
+**Rien n'a été écrit.** Tout passe par `--zeige`, `--plan --controle` et les
+bancs (vérifiés sans `writeFileSync`). `git status` propre après chaque mesure.
 
-Diagnostic fait entièrement par les modes de contrôle (`liens.mjs --zeige`),
-qui n'écrivent rien.
+---
 
-## Ce que ⑧ compare réellement
+## ⚠ Je corrige d'abord MON propre constat précédent
 
-`src/__tests__/lauf4/liens.test.js:219` :
+Dans `eb4795342` j'écrivais : « ce sont les LECTEURS qui manquent à
+train-2-base ». **C'était faux.** Je l'avais inféré du fait que la porte est
+identique sur les deux arbres, au lieu de le mesurer. Mesuré maintenant :
 
-```js
-const ids = new Set(erste.liens.map((l) => l.id));   // erste = await liensBerechnen(RACINE)
-const connu = (x) => ids.has(x) || (rayes.has(x) && …);
-… else if (!connu(d.slice(5))) fehler.push(`${g.id} : lien inconnu ${d}`);
+`node scripts/v10/lauf4/liens.mjs --zeige planungRepository.writeWeekZusammengefuehrt`,
+champ `porte.fakten` :
+
+| arbre | faits attribués à la porte |
+|---|---|
+| `sim5/train-2` | **3** : `kv:state:eventlog`, `kv:state:eventlog_stand`, `lokal:verlauf:offen` |
+| `sim5/integration` | **16** : les 3 ci-dessus + `lokal:v2:planung:sync_fehler` + **12 `tabelle:*`** (`agg_ma_stunden`, `baustellen`, `erinnerungen`, `event_log`, `konversationen`, `notifications`, `plan_bloecke`, `plan_wochen`, `schicht_zeilen`, `schichten`, `tankbelege`, `zuweisungen`) |
+
+Le champ `offen` est **identique** sur les deux (`src/lib/verlauf.js:367`) : le
+relevé ne bute sur rien de plus ici, il voit simplement un écrivain différent.
+
+**La différence est donc dans la détection de l'ÉCRIVAIN, pas des lecteurs.**
+Les 104 lecteurs distincts que le relevé nomme pour ces faits (chat,
+notifications, antraege, dokumentation, legacy, components…) existent des deux
+côtés : ce n'est pas eux qui manquent.
+
+## (1) Ce qui manque à `train-2`, et par quels commits
+
+Deux commits touchent `src/data/repositories/planung.js` dans l'intégration et
+pas dans `train-2` :
+
+| commit | sujet |
+|---|---|
+| `90ce1dd07` | ABW-PLAN-CHAMPS-PERDUS-01 corrigé à la cause — une lecture non rapprochée ne passe plus pour l'état du serveur (O3) |
+| `cdd5fc36c` | **SIM5 integration lot A : planung.js garde sa citation du LAUF 4 sur sa ligne** |
+
+**Sont-ils autonomes ?** Oui du côté de leur dépendance : la version
+d'intégration importe `ausstehendeSchreibungen` de `src/lib/storage.js`, et
+`train-2` l'exporte déjà — **même fichier, même ligne 1245**. Rien à composer de
+`storage.js` pour eux.
+
+### Et `cdd5fc36c` mérite d'être lu avant toute décision
+
+Le lot A a rencontré CE problème et l'a résolu sans régénérer. Son commentaire,
+posé dans `planung.js` même :
+
+> « ⚠ LA LECTURE DE `plan:week:` CI-DESSUS TIENT SA LIGNE À DESSEIN (l.488). Le
+> registre des liens du LAUF 4 (`LIENS-LAUF-4.json`) cite cette ligne comme LE
+> lecteur de `kv:plan:week:*` pour la cascade des Baustellen. Le relevé du
+> registre datant du 18.10, **le régénérer ici emporterait quatre jours de
+> travail d'autres lignes** : c'est le CODE qui garde sa citation juste. »
+
+C'est la même conclusion que la mienne, écrite avant moi par une autre ligne.
+
+## (2) `kontrollen` ①③ et `leser-anker` ⑬ sur 53eac866b
+
+```
+npx vitest run src/__tests__/lauf4/kontrollen.test.js \
+               src/__tests__/lauf4/leser-anker-poser.test.js --maxWorkers=1
+→ 2 fichiers, 30 tests, TOUS VERTS
 ```
 
-`ids` vient du **RECALCUL sur l'arbre courant**, jamais du registre écrit. ⑧
-mesure donc le drehbuch contre le code d'aujourd'hui, pas contre le fichier.
+**Il n'y a rien à faire sur ces deux-là.** Ils étaient rouges sur la base de
+campagne ; ils ne le sont plus sur le train. Aucun écart, donc aucune question
+d'additivité. Cela concorde avec ton propre compte (598/600, seuls ⑧⑨ rouges).
 
-## La mesure, même outil, les deux arbres
+## ⑧ et ⑨ ne sont PAS la même maladie, et c'est le point utile
 
-`node scripts/v10/lauf4/liens.mjs --zeige planungRepository.writeWeekZusammengefuehrt`
+### ⑧ — pas réparable par la chaîne, et l'écriture raturerait
 
-| arbre | liens recalculés pour la porte |
-|---|---|
-| `origin/sim5/integration` | **10** — dont les 8 `tabelle:*` que le drehbuch cite |
-| `origin/sim5/train-2-base` | **2** — `kv:state:eventlog` et `lokal:verlauf:offen` seulement |
+Inchangé depuis `eb4795342`, et la cause est maintenant nommée exactement : la
+porte n'écrit que 3 faits sur cet arbre, 16 sur l'intégration. ⑧ compare le
+Drehbuch au **recalcul** (`ids` ← `liensBerechnen`), jamais au fichier. Donc :
+régénérer ne le corrige pas, et écrire le registre le réécrirait depuis 3 faits
+au lieu de 16 — **12 faits et 8 liens raturés**.
 
-Et le registre écrit (`LIENS-LAUF-4.json`) est **identique au bit sur les deux
-têtes** (empreinte `737c1d1650ac5dfc`, `erzeugtAm` 2026-10-22T15:18:29.579Z,
-2117 liens, 10 pour cette porte) : il a été produit sur l'intégration et
-committé tel quel des deux côtés.
+### ⑨ — réparable SANS risque, par la table SEULE
 
-Donc **l'artefact est EN AVANCE sur le code de `train-2-base`**, pas en retard.
-C'est l'inverse du diagnostic « les artefacts ne sont pas au niveau du code ».
+Mesuré par `node scripts/v10/lauf4/liens.mjs --plan --controle` (lecture seule) :
 
-## Les deux conséquences, et c'est pour elles que je m'arrête
+> « même arbre et même relevé, et pourtant un écart : la table est périmée.
+> Gestes nommés qui n'existent plus : **0** ; gestes d'ici qui lui manquent :
+> **0**. Chiffres qui bougent : **aucun**. Champs en écart :
+> **`portesCiteesInconnues`** (47754 octets posés contre 47743). »
 
-1. **Régénérer ne peut PAS corriger ⑧.** ⑧ ne lit jamais le fichier pour
-   construire `ids`. Relancer `liens.mjs` sur cette tête laisserait le rouge
-   exactement où il est.
-2. **Écrire raturerait 8 liens.** En mode écriture, `liens.mjs` réécrit le
-   registre depuis le recalcul — donc depuis 2 liens au lieu de 10. Les 8
-   `tabelle:konversationen, notifications, plan_bloecke, plan_wochen,
-   schicht_zeilen, schichten, tankbelege, zuweisungen` disparaîtraient du
-   registre. C'est une rature, et elle est interdite.
+**Onze octets, sur un seul champ, zéro geste et zéro chiffre déplacés.** Et
+`--plan` n'écrit QUE `LIENS-PLAN.json`, « depuis le registre déjà écrit (aucun
+balayage) » (`liens.mjs:6514`, écriture unique l.6545) : **il ne touche pas au
+registre**, donc il ne peut pas raturer les 8 liens.
 
-## Le remède qui marche
+⚠ **MAIS PAS LA CHAÎNE COMPLÈTE.** Le message de l'outil conseille
+`liens.mjs && liens.mjs --plan`. Le premier terme est précisément celui qui
+raturerait. Sur cette tête, **`--plan` SEUL**, jamais la chaîne.
 
-Composer dans `sim5/train-2` le code qui **produit** ces liens. Un lien exige un
-fait écrit par une porte **et lu par un autre module** : la porte est identique
-sur les deux arbres (`planung.js:836`, et le diff n'est qu'un remplacement 36/36),
-donc ce sont les **LECTEURS** qui manquent à `train-2-base`. C'est exactement
-le remède que le banc ⑨ documente lui-même : « rouge si l'arbre n'est pas celui
-qui l'a faite, puisque cela se répare **en fusionnant le socle** ».
+Je ne l'ai pas lancé : tu as demandé cette passe « toujours en lecture, jamais
+l'écriture ». Dis-le et je le joue, en montrant le `git diff` du seul fichier
+touché.
 
-Deux chemins possibles, au choix du coordinateur :
+## Ce que je recommande
 
-- composer dans `train-2` les commits d'intégration qui portent ces lecteurs,
-  puis relancer la chaîne — elle sera alors additive, et je la joue ;
-- ou, si ces 8 liens sont volontairement hors de `train-2`, les faire **rayer
-  par décision signée** : le banc prévoit ce cas nommément (`rayesSignes`, état
-  « rayé du registre »), et un lien rayé n'est pas un lien inconnu. Ce n'est pas
-  à moi de signer cette décision.
-
-## Une correction au diagnostic relayé
-
-« 20 liens » n'est pas un nombre de liens : c'est le **plafond d'affichage du
-banc** — `expect(fehler.slice(0, 20)).toEqual([])`. Le nombre réel d'erreurs
-peut être plus élevé ; les 20 montrées sont 8 faits × 3 gestes du 2026-11-26
-(`ohne-r2`, `ohne-s3`, `passage`), tronquées.
-
-## Ce qui n'a pas été diagnostiqué
-
-`kontrollen.test.js` ①③ et `leser-anker-poser.test.js` ⑬ ne sont pas examinés
-ici : la même question se pose pour eux (artefact en avance ou en retard ?) et
-elle se tranche de la même façon, par leur mode de contrôle, sur la tête
-`sim5/train-2` quand elle existera. Je ne les ai pas joués sur une base dont je
-sais déjà qu'elle n'est pas celle du train.
+1. **⑨** : `liens.mjs --plan` seul, sur `sim5/train-2`. Sûr, prescrit par le
+   banc, 11 octets, aucune rature possible.
+2. **⑧** : composer `90ce1dd07` + `cdd5fc36c` dans `train-2` (autonomes du côté
+   `storage.js`), puis **seulement ensuite** relancer la chaîne complète — elle
+   sera alors additive, puisque l'arbre portera les 16 faits. Ou reporter ⑧ au
+   train 3 avec son Drehbuch, comme tu l'envisageais.
+3. Ne jamais faire rayer ces 8 liens : tu l'as déjà refusé, et le lot A l'avait
+   refusé avant nous.
