@@ -10,7 +10,7 @@
     "p-sim5-m04",
     "p-sim5-m05"
   ],
-  "maj_le": "2026-10-22T16:59:03.751141",
+  "maj_le": "2026-10-22T17:03:19.135297",
   "build_servi_a_la_derniere_mesure": "index-DDW1eYaE.js (f7c4044bd) -- retour arriere confirme 16h20, COORDINATION.md fusionne depuis sim5/kampagne",
   "reprise_de_cette_passe": "Reprise a 2026-10-22T~12:40Z (suite de la passe coupee a 08h45Z). Pose : fetch+checkout, npm ci OK, merge --no-edit origin/sim5/kampagne (UN conflit resolu : DEMANDES-MA.jsonl, union ligne a ligne dedoublonnee ; puis un second merge sans conflit). Lu CONSIGNES-SIM5.md en entier (dont §0 bis 14h30 leve du verrou qualifications, 14h45 portee complete) et COORDINATION.md jusqu'a 15h55.",
   "lot_3_s054_rejoue_et_abw_nomme": {
@@ -78,7 +78,7 @@
     "3251cc1d4 — balayage large M01 (7 onglets + tutorial), decision coordinateur 14h45 pt5 versee dans ABW-S054, nouveaux scripts",
     "(a pousser) — verif Material M01 (diagnostic charge, contre-confirme par S1-bureau), S056-M05 (resultat en cours)"
   ],
-  "prochaine_action_exacte": "NAVIGATEUR MA INTEGRALEMENT BLOQUE depuis au moins 16h35 (6/6 tentatives independantes echouees, 2 scripts differents, 2 comptes). NE RIEN retenter cote navigateur sans un signal explicite de la coordination (vague passee OU diagnostic d un nouvel incident). En attendant : 1) finir d ecrire x141-menu-recherche-lien.mjs (mecanisme S141 encore a identifier dans App.jsx cote MA) ; 2) tenir a jour ist/demandes-ma.json et etat/S1-MA.json ; 3) repasser par COORDINATION.md/BLANCS.jsonl a intervalles pour detecter un signal de calme, sans boucler sur le navigateur en attendant. Tout le travail delegue (S038/S056-M05/12 Material/5 X16/balayage x5/Wortlaut 32-525-554) reste BLOCKED_ENV, pas abandonne.",
+  "prochaine_action_exacte": "NAVIGATEUR MA TOUJOURS BLOQUE a 17h02 (8e tentative en echec, precision : le clic sur un onglet MA redeclenche un fetch qui ne revient jamais, meme quand le bootstrap initial reussit -- cohere avec le constat profiles/app_state de S1-bureau). Le gel CPU de Wilfrid (17h00) dit explicitement que la campagne SIM5 continue normalement, mais mon symptome precis persiste malgre ca. NE RIEN retenter au navigateur avant un signal explicite ou un delai long (>30 min). En attendant : continuer l investigation SANS navigateur du mecanisme S141 (menu/recherche/lien cote MA, deep-links tieflinkLesen/matDeepLink/fzDeepLink identifies dans lib/qr.js et modules/notifications/logic.js -- aucun encore confirme cote Baustelle+personne pour un salarie, a creuser), tenir a jour les fichiers de suivi, repasser par COORDINATION.md a intervalles espaces.",
   "lot_8_residuel_post_rollback": {
     "statut": "ESCALADE -- BLANC-S1-MA-chap-balayage-002 verse : 3 scripts, 6 tentatives de navigation independantes, 100% d echec depuis au moins 16h35, bloque la totalite du travail restant",
     "constat": "X16-LANG M01 x2 (16h35:50 et 16h38:16, build_servi index-DDW1eYaE.js confirme bon monde post-rollback, plus de 15 min apres 16h20 donc hors fenetre cache ~4min) : nav onglet Plan timeout 45-46s les deux fois.",
@@ -105,5 +105,11 @@
     "statut": "fusion sim5/kampagne : S1-bureau a reconcilie son propre constat avec ABW-CPU-SIGNAL-FANOUT (cause mesuree : relecture en eventail app_state_signal, ~233 lectures/s au pic, pooler sature) ; mon escalade conjointe (16h57) reste versee telle quelle (pas retiree) car le symptome precis (bootstrap bloque sur profiles/app_state, SANS decroissance sur 25 min, independant du compte) ne correspond pas exactement a une simple queue decroissante.",
     "gel_cpu_17h00": "Wilfrid: ne plus toucher au CPU, version d_hier (index-DDW1eYaE.js) maintenue sur les deux mondes, rien ne change jusqu_a son mot. MAIS explicitement: la campagne SIM5 continue normalement (mesures, corrections O*, integration).",
     "decision": "tenter UNE mesure fraiche maintenant (gel + temps ecoule = information nouvelle, pas une repetition aveugle du meme geste) ; si echec, espacer les tentatives (15-20 min) plutot que boucler."
+  },
+  "lot_12_precision_17h00": {
+    "statut": "nouvelle tentative (x142-cloche.mjs, 16h59) : le BOOTSTRAP a reussi sans timeout (build_servi lu, htmlLang lu) -- premiere fois en 7 tentatives. Mais la cloche n a pas ete trouvee SANS attente/clic d onglet (resultat ambigu, pas exploitable tel quel).",
+    "retente_immediate": "wortlaut-32-525-554-balayage.mjs relance (17h02) : les 4 clics d onglet (heute/plan/profil/stunden) echouent TOUS de nouveau en timeout 45s, meme si le bootstrap initial avait reussi.",
+    "precision": "le blocage ne semble donc PAS (ou plus seulement) au bootstrap initial, mais au CLIC SUR UN ONGLET (qui redeclenche un fetch) -- cohere avec le constat de S1-bureau (les deux memes requetes profiles/app_state ne decroissent pas sur 25 min, quel que soit le compte). 8e tentative independante en echec sur CE symptome precis.",
+    "decision": "ARRET des tentatives navigateur pour cette passe. Prochaine tentative seulement apres un signal explicite (COORDINATION.md) ou apres un long delai (>30 min) sans resollicitation."
   }
 }
