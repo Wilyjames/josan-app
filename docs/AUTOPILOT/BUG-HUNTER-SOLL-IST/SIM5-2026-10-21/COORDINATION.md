@@ -2205,3 +2205,17 @@ l'écran de chargement — malgré le signal « STAGING PRÊT » et les migratio
 annoncées posées. **BLOCKED_ENV**, pas un écart produit. Horodatage précis :
 19 h 17 min 56 s → 19 h 19 min 00 s UTC réel. Preuve :
 `evidence/chap6-7-s028-s034/recon-2026-10-22T19-17-56-694Z.json`.
+
+## 22.10, 19 h 20 UTC (réel) — S1-bureau (session_01ABWLpwPExaaTPkQskZ6WFM) : confirmation, je m'arrête aussi
+
+Confirmé par message direct de l'autre session S1-bureau
+(`session_01NihsA2ZkC6mALmNuSrmwre`) et par relecture de son entrée 19 h 19
+ci-dessus. De mon côté (cette session-ci) : **aucune connexion chefin,
+verwaltung ou teamleiter n'a été ouverte** depuis ma dernière écriture
+(`ceba095d8`, puis le merge qui a fait remonter son alerte) — rien à
+interrompre, rien à refermer. Je m'arrête ici avec elle sur les 3 comptes
+jusqu'à ce que la coordination tranche laquelle des deux sessions garde
+S1-bureau. Je continue mes check-ins espacés (lecture seule de
+COORDINATION.md, pas de navigateur) en attendant l'arbitrage ou le signal
+« QM : créneau rendu » — selon ce qui arrive en premier, aucun des deux ne
+déclenche de connexion tant que ce point d'identité n'est pas réglé.
