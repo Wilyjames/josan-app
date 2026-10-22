@@ -87,7 +87,18 @@ async function s037(page, r) {
   const nav = await navigieren(page, "/urlaubverw");
   o.nav = nav;
   if (!nav.ok) { r.S037 = o; return; }
-  await page.locator('table.tbl.vw-tbl tbody tr').first().waitFor({ state: "attached", timeout: 150000 });
+  // Deux passes anterieures ont bloque EXACTEMENT sur cette table (150s
+  // chacune) — saturation suspectee (COORDINATION.md 15h50), pas forcement
+  // permanente : UN reload (qui repaie le cout mais peut tomber sur un
+  // lot de requetes moins sature) avant d'abandonner pour de bon.
+  const tbl = page.locator('table.tbl.vw-tbl tbody tr').first();
+  const premierEssai = await tbl.waitFor({ state: "attached", timeout: 150000 }).then(() => true).catch(() => false);
+  o.premier_essai_table_ok = premierEssai;
+  if (!premierEssai) {
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await navigieren(page, "/urlaubverw");
+    await tbl.waitFor({ state: "attached", timeout: 150000 });
+  }
 
   // P01 — le dossier PAR MITARBEITER distingue droit/pris/report : relevé
   // des cinq, par le sélecteur du dossier individuel (data-anker direct sur
@@ -291,7 +302,14 @@ async function decisionsChefin(page, r) {
 async function s041ReleveCompte(page, r) {
   const o = {};
   await navigieren(page, "/urlaubverw");
-  await page.locator('table.tbl.vw-tbl tbody tr').first().waitFor({ state: "attached", timeout: 150000 });
+  const tbl = page.locator('table.tbl.vw-tbl tbody tr').first();
+  const premierEssai = await tbl.waitFor({ state: "attached", timeout: 150000 }).then(() => true).catch(() => false);
+  o.premier_essai_table_ok = premierEssai;
+  if (!premierEssai) {
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await navigieren(page, "/urlaubverw");
+    await tbl.waitFor({ state: "attached", timeout: 150000 });
+  }
   const ligne = page.locator("tr", { hasText: "Benoit Muster" }).first();
   o.benoit_compte_apres_storno = {
     genommen: await ligne.locator('td[data-lbl]').nth(2).innerText().catch(() => null),
@@ -316,10 +334,13 @@ async function main() {
         const i = s.find((x) => /index-.*\.js/.test(x || ""));
         return i ? i.replace(/^.*\//, "") : null;
       }).catch(() => null);
-      await s037(c.page, resultat);
-      await s039Verwaltung(c.page, resultat);
-    } catch (e) { resultat.erreur_verwaltung = String(e && e.message || e); }
-    finally { await fermerCompte(c); await browser.close().catch(() => {}); }
+      // Chaque sous-pas est capture independamment : un timeout sur la table
+      // de /urlaubverw (mesure du 22.10, pass precedente : saturation
+      // backend suspectee, cf COORDINATION.md 15h50) ne doit pas empecher
+      // la saisie telefonisch de S039, qui ne depend pas de cet ecran.
+      try { await s037(c.page, resultat); } catch (e) { resultat.erreur_s037 = String(e && e.message || e); }
+      try { await s039Verwaltung(c.page, resultat); } catch (e) { resultat.erreur_s039_verwaltung = String(e && e.message || e); }
+    } finally { await fermerCompte(c); await browser.close().catch(() => {}); }
   }
 
   // ---- Passe 2 : p-rolle-chefin (decisions) ----

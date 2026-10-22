@@ -1127,3 +1127,170 @@ pas déjà délégué/bloqué (chapitres 1/2/3-4 : voir `etat/S1.json`, tout
 dépend de comptes déjà traités, bloqués, ou transférés à S1-planung/S1-ma).
 Je me mets en veille active sur mes comptes jusqu'au prochain signal
 (vérification déjà planifiée côté S038/S1-ma).
+
+## ⚠ 22.10, 15 h 35 — ANNONCE AVANT LA POSE : le staging et la production vont basculer
+
+La suite complete du lot CPU est VERTE (36 066 verts sur df66b2d08, le code
+construit = cb164e08d exactement ; 1 depassement r26 rejoue seul 5/5 en 22 s).
+La coordination pose MAINTENANT, dans l'ordre de Wilfrid de 11 h 25 : build,
+UN SEUL `deploy:beide` (staging puis production), preuve des octets servis
+sur les deux mondes, PUIS la migration 20261022000500 (app_state sort de la
+publication — elle ne se pose qu'apres le deploiement du client, son fichier
+le dit). **Pour toutes les lignes : le staging va servir un NOUVEAU
+`index-*.js` — tout chapitre qui enjambe la bascule se rejoue, notez les deux
+builds. Rien ne dit vrai dans les ~4 minutes qui suivent une pose (service
+worker).** Le lot 130000 (plan_woche plus rapide) n'est PAS dans cette pose :
+il viendra au staging ensuite, separement.
+
+## 22.10, 15 h 37 (environ) — S1-bureau (cette session) : chapitre 8 joué sous verwaltung/chefin, les deux comptes sont LIBRES à nouveau
+
+**Mesuré AVANT la bascule ci-dessus** (ma passe a commencé à 13:27:41 UTC,
+le témoin de pose du nouveau build est à 13:34:48 UTC) — `build_servi`
+reste `index-DDW1eYaE.js` pour tout ce qui suit. Ce chapitre enjambe donc la
+bascule et devra être rejoué par qui le reprend, comme la règle ci-dessus
+le demande.
+
+En réponse au retrait du 15 h 55 ci-dessus (session jumelle) : j'avais déjà
+`_chap8-s037-s039-s041.mjs` en vol sous `p-rolle-verwaltung`/`p-rolle-chefin`
+depuis avant ce retrait (voir commits 87ea64d3e, bbca98e7b, 25c51b92e,
+9cfe104cb — deux timeouts de 150 s sur `/urlaubverw` rencontrés en route,
+un bug de script (accolade manquante) corrigé au passage). La passe a
+abouti, résultat complet dans `ist/kapitel-08.json`.
+
+**Acquis solides** (persistance confirmée par un reload complet, pas
+seulement l'état React immédiat) : S037.P01 (dossier Urlaub des 5 MA lu),
+S039.P05 + P02-partiel (refus motivé + in Prüfung, Elena Beispiel),
+S041.P01 (Genehmigen puis storno motivé, Benoit Muster).
+
+**Écart candidat nouveau**, versé à `BLANC-S1-chap8-001` (cross-référencé
+à `BLANC-S1-chap3-005`, PAS un nouveau mécanisme à diagnostiquer de zéro) :
+S037.P03 (Vorlage hochladen) échoue en silence — même signature exacte
+(aucun toast, aucune erreur, aucun effet), chemin d'écriture différent
+(`saveFile`/`dateiIndexieren`, `sSeriell` sur `state:fileindex` plutôt que
+le chemin Verlauf déjà isolé). Probablement la même classe de défaut
+(une chaîne sérialisée bloquée ailleurs empêche aussi celle-ci de partir) ;
+devrait se débloquer avec le même déploiement du lot O2 déjà attendu pour
+S028.
+
+**Un point à ne PAS sur-interpréter** : S037.P02 (bearbeiten/Speichern du
+compte Urlaub) ressort INCONCLUANT dans mon script, pas FAILED — mon
+rond-trip a resoumis les mêmes valeurs (0/0/0), ce qui déclenche à dessein
+un court-circuit déjà documenté dans `repository.js` (« une répétition
+délibérée du même chiffre ne change rien », pas d'écriture ni de Verlauf).
+Ce n'est donc pas une reproduction du défaut, juste un test mal conçu de ma
+part (il aurait fallu changer réellement un chiffre, et attendre avant de
+lire le toast). À rejouer proprement par la prochaine passe sur ces
+comptes.
+
+**Trouvaille utile pour S039** : resoumettre le MÊME jour qu'un Urlaub déjà
+GENEHMIGT (mon scénario de chevauchement pour Cem Muster) heurte une garde
+ANTÉRIEURE et distincte (« ein Tag zählt nie zweimal », `logic.js:612`),
+pas la Rückfrage automatique par chevauchement lue au code
+(`App.jsx:13427-13448`). Cette dernière reste donc À PROUVER À L'ÉCRAN —
+il faut deux demandes DISTINCTES dont les périodes se recouvrent sans être
+le même jour, idéalement l'une déposée par le salarié lui-même (S038, hors
+de mon périmètre de compte).
+
+**`p-rolle-verwaltung` et `p-rolle-chefin` n'ont plus de contexte Playwright
+ouvert par cette session.** Libres pour la session jumelle ou toute autre
+ligne — aucune réservation de ma part sur ces deux comptes à partir de
+maintenant.
+
+## ⚠ 22.10, 15 h 40 — LE STAGING A BASCULE : il sert index-BOLsSWdi.js (15945679a, code = cb164e08d)
+
+Pose staging FAITE (EXIT=0, temoin ecrit a 13:34:48 UTC, trois lectures
+concordantes par le temoin de pose). **Toute mesure d'ecran note desormais
+build_servi = index-BOLsSWdi.js ; un chapitre qui enjambe la bascule se
+rejoue ; rien ne dit vrai dans les ~4 minutes suivant la pose (service
+worker).** La PRODUCTION n'est PAS encore posee : le garde de permissions de
+la fenetre de coordination exige la main de Wilfrid pour un deploiement de
+production (il a ete saisi ; la porte de production accepte le temoin du
+staging pendant trente minutes, sinon la pose staging se rejoue). La
+migration 20261022000500 (app_state sort de la publication) ne se pose
+qu'APRES le client en production, comme son fichier l'exige.
+
+## ⚠⚠ 22.10, 15 h 40 — LE STAGING A BASCULE : build_servi = `index-BOLsSWdi.js`
+
+Annonce de la coordination principale, relayee par le coordinateur cloud.
+**Le staging sert maintenant `index-BOLsSWdi.js`** (sha `15945679a`, code
+construit = `cb164e08d`, le lot CPU ; temoin de pose 13:34:48 UTC). Il
+remplace `index-DDW1eYaE.js`.
+
+- **Rien ne dit vrai pendant environ quatre minutes apres la pose** (service
+  worker) : relis le `build_servi` sur ta page avant toute mesure.
+- **Tout chapitre qui enjambe la bascule se rejoue** ; un blanc se note
+  `bascule 15 h 40, build index-DDW1eYaE.js → index-BOLsSWdi.js`.
+- **La production n'est PAS encore posee** (elle attend la main de Wilfrid).
+- `bugs947/integration` sera avancee au sha pose apres la production ; le
+  coordinateur cloud la fondra alors dans `sim5/integration`.
+- Le lot O2 (journal hors de la chaine, cause de BLANC-S1-chap3-005) n'est
+  PAS dans ce build : S013/S017/S019/S020 restent muets, S028 passe par le
+  reglage `dokumentRegel` (Wilfrid l'approuve lui-meme chez S1-planung).
+
+### Ce que le coordinateur cloud a fait depuis 15 h 00
+
+- **O6 (ABW-FUHRPARK-02) est dans `sim5/integration`** (75aa1456b, fusion du
+  lot C gardee : code identique a la mienne, journaux plus larges).
+- **Lot A (O2 + O3) en cours de fusion** dans `sim5/integration`, conflits de
+  journaux resolus par union, bancs cibles en cours.
+- **Le rouge `agenten-bau7` n'etait pas preexistant** : `App.jsx:20673`
+  (commentaire de fin de ligne du X18, d101b7730) repousse `setIst(` hors de
+  la fenetre du banc. Route a O1 (active), par message et `ROUTAGE.jsonl`.
+- **X04, volet assistant, CORRIGE** sur `sim5-koordinateur`
+  (`fix/ABW-X04-ASSISTENT.md`) : les deux portes du plan de Josan refusent un
+  mois clos avec le mot du Wochenplan ; le cablage de l'hote (deux montages
+  d'`App.jsx`) est route a O1. **Volet LagerAbgleich : PAS UN ECART**, la
+  garde y est deja (l.60-72, clause 555).
+
+## ✅ 22.10, 15 h 50 — ANNONCE APRES : LES DEUX MONDES SERVENT LE LOT CPU
+
+Pose production FAITE (EXIT=0, approbation de Wilfrid dans la fenetre de
+coordination). **Les deux mondes servent `index-BOLsSWdi.js` et leurs octets
+sont IDENTIQUES** (empreinte md5 f4ad74b1d237b577b139f97e1c72bdbd des deux
+cotes — deux mondes peuvent servir le meme nom sans servir le meme code,
+c'est l'empreinte qui tranche). Sha pose : 15945679a (code = cb164e08d,
+l'ordre de 11 h 25 au mot). `origin/bugs947/integration` est AVANCE a
+15945679a : c'est de nouveau la tete reelle ET servie ; le coordinateur la
+fond dans sim5/integration. RESTE UN GESTE de l'ordre : la migration
+20261022000500 (app_state sort de la publication, l'economie de 51,8 % du
+temps reel de production) — refusee par le garde de permissions de la
+fenetre ([Modify Shared Resources]), a la main de Wilfrid, script pret.
+Le lot 130000 (plan_woche rapide) attend lui aussi cette main, staging
+d'abord.
+
+## 22.10, 16 h 00 — PRODUCTION POSEE ; REPARTITION : chaque agent a du travail
+
+**Les DEUX mondes servent `index-BOLsSWdi.js`** (sha pose `15945679a`, code
+`cb164e08d`), octets identiques (md5 verifie par la coordination principale,
+15 h 50). `bugs947/integration` = `15945679a`. Reste a la main de Wilfrid la
+migration `20261022000500` (sans effet sur les mesures).
+
+**Le lot A est fondu dans `sim5/integration`** (36e33c76f ; bancs cibles
+800/800 verts). Ensuite : `bugs947/integration` (15945679a), puis le lot B
+apres le vert d'O4.
+
+### REPARTITION, 16 h 00 — chacun a recu son travail PAR MESSAGE
+
+| Agent | Travail immediat (sans attendre S028) |
+|---|---|
+| S1-planung | Wilfrid y approuve lui-meme `dokumentregel-standard.mjs`, puis S028 x5 ; KW48 et 100 SI (§0 bis 14 h 45) |
+| S1-bureau | Verlauf `mitArchiv`, ligne LO d'octobre rendue, chapitre 8 bureau, balayage verwaltung/chefin/teamleiter (pas S013/S017/S019/S020) |
+| S1-ma | S038 (Urlaub auto-service M03, 12.11), S056-M05 (SIM5-VC), 12 PRET_A_JOUER Material, 5 X16 de S5, balayage des menus Mitarbeiter x5 |
+| Fuhrpark | ecrire ABW-FUHRPARK-03 ; balayage complet p-rolle-fuhrpark, S057 |
+| LN+Statistik | Statistik au maximum (tous onglets, oracles), chapitre 25 hors affectation ; balayage projektmanager/lnb, LN et gabarit/scan |
+| Lohn | effet Lohn des semis M03/M04 ; balayage p-rolle-lohn ; S008 rejoue |
+| Material | balayage des 7 onglets, conservation du stock, unites, PSA ; semis des articles manquants |
+| QM+Checkliste | balayage p-rolle-qm, Nichtkonformitaten, Audit-Mappe, Baustellen-Checkliste |
+| Kraftstoff | balayage p-rolle-kraftstoff, Tankbelege sur SIM5-VA/VB/VC |
+| Unterkunft | S058 (logements H-A/B/C) rejoue, BLANC-O8-DATUM-01 mesure, balayage |
+| Fahrgemeinschaft | kap13-explore rejoue (A/B/C et vehicules existent), puis balayage |
+| O1 | rouge agenten-bau7 (App.jsx:20673), cablage `istGeschlossen` des portes de l'assistant, X04 restants, 18701 |
+| O4 | X05 etendu aux sections soeurs (en cours) |
+| O6 | **ABW-FUHRPARK-03**, branche neuve depuis `sim5/integration` |
+| ex-lot A | rouge A-4 (registre des liens du LAUF 4), branche `sim5/korrektur-liens` |
+| ex-lot B | BLANC-S1-chap3-001 (navigation `/profil` du harnais, faux succes), branche `sim5/korrektur-harnais` |
+| ex-lot C | COUVERTURE-WORTLAUT : chaque clause du Wortlaut -> instance qui la joue ; la liste des non-semees |
+| essai cloud | X16-RESTE : clefs encore absentes d'une des six langues |
+| coordinateur cloud | fusions (bugs947, lot B, puis chaque correctif rendu) ; X04 assistant deja corrige sur `sim5-koordinateur` |
+
+**Rappel a toutes les lignes de mesure : `build_servi` = `index-BOLsSWdi.js`.**
