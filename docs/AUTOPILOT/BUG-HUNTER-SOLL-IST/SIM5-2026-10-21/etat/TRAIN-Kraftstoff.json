@@ -6,8 +6,8 @@
   "comptes_a_moi": [
     "p-rolle-kraftstoff"
   ],
-  "maj_le": "2026-10-22T20:16:00Z (reel)",
-  "statut_global": "Fuhrpark a rendu a 20h08 UTC. Fahrgemeinschaft OUVERT, rendu attendu avant 20h54 UTC, Soll, build_servi d'abord. KRAFTSTOFF ENSUITE (confirme explicitement par le coordinateur). Script kap15-creneau9-passe-unique.mjs pret, inchange, a lancer DES QUE 'Fahrgemeinschaft : creneau rendu' apparait.",
+  "maj_le": "2026-10-22T20:26:00Z (reel)",
+  "statut_global": "CRENEAU 9 RENDU (20h25-20h25 UTC) : connexion reussie cette fois (login OK, build_servi LU et CONFORME index-Bm9QYjqY.js -- progres par rapport aux 3 tentatives precedentes), MAIS page restee bloquee sur 'Profil wird geladen...' indefiniment, puis 101 ecritures spontanees arretees par la garde (profiles/app_state/app_config/plan_woche_lesen/user/glocke_senden). Classe BLOCKED_ENV (BLANC-S1bis-002-CONTREVERIF-KRAFTSTOFF-4), preuve capture evidence/kap15-creneau9-passe-unique/00-racine-build.png. AUCUN des 4 ecrans/regles testable (profil jamais charge). Rendu le creneau SANS INSISTER.",
   "pose_du_debut_de_passe": [
     "git fetch origin && git checkout sim5/kap-15-kraftstoff",
     "npm ci (452 paquets, OK)",
@@ -173,5 +173,14 @@
     "constat": "Redemarrage du projet staging par le terminal de Wilfrid (21h38m55s, POST restart), tout vert a 21h43m42s (auth/rest/db/realtime ACTIVE_HEALTHY), preuves 6/6 sur deux sondes independantes. Le relais de mesure peut reprendre : Material d'abord (ses 40 min gelees reprennent).",
     "position_verifiee_sur_les_branches": "Material A DEJA RENDU son creneau -- 'Material : creneau rendu a 19h20' trouve DIRECTEMENT sur sa branche sim5/kap-14-material (commit 654b2f3a2), ANTERIEUR a la suspension elle-meme (19h27) -- pas encore fusionne dans kampagne. Fuhrpark (sim5/kap-11-fuhrpark) n'a PAS encore rendu (dernier commit = simple merge de kampagne, 21h45, aucune ligne 'creneau rendu'). Fahrgemeinschaft (sim5/kap-13-fahrgemeinschaft) attend toujours explicitement Material PUIS Fuhrpark (dernier commit 20h31, n'a pas encore vu le rendu de Material).",
     "consequence": "Toujours PAS mon tour : Fuhrpark doit rendre, PUIS Fahrgemeinschaft doit rendre, avant moi. Surveillance resserree car le staging vient de revenir sain -- les lignes vont probablement s'enchainer vite maintenant."
+  },
+  "creneau_9_tentative_4_resultat": {
+    "quand": "2026-10-22T20:25:18Z a 2026-10-22T20:25:42Z (24s)",
+    "progres_vs_tentatives_precedentes": "Login REUSSI pour la premiere fois cette passe (apres redimensionnement staging en Small), build_servi LU et CONFORME (index-Bm9QYjqY.js).",
+    "blocage": "Page bloquee sur 'Profil wird geladen ...' (ecran de chargement du profil utilisateur), puis 101 ecritures spontanees arretees par la garde (POST /auth/v1/token, GET /rest/v1/profiles, GET /rest/v1/app_state, GET /rest/v1/app_config, POST /rest/v1/rpc/plan_woche_lesen, GET /auth/v1/user, POST /rest/v1/rpc/glocke_senden) -- coherent avec une boucle de reessai contre un backend qui ne repond pas au chargement du profil.",
+    "classement": "BLOQUE_ENV (BLANC-S1bis-002-CONTREVERIF-KRAFTSTOFF-4, 4e contre-verification independante de la meme famille)",
+    "4_regles_wilfrid": "AUCUNE testee (profil jamais charge, aucun menu Kraftstoff accessible).",
+    "523_verbrauch": "NON teste (meme cause).",
+    "a_refaire_au_prochain_tour": "Script inchange, relancer UNE SEULE fois au prochain tour -- surveiller si 'Profil wird geladen' persiste (signe d'un probleme specifique au chargement du profil, distinct des 503 deja vus ailleurs)."
   }
 }
