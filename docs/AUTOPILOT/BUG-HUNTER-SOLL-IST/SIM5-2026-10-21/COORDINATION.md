@@ -1198,3 +1198,51 @@ temps reel de production) — refusee par le garde de permissions de la
 fenetre ([Modify Shared Resources]), a la main de Wilfrid, script pret.
 Le lot 130000 (plan_woche rapide) attend lui aussi cette main, staging
 d'abord.
+
+## 22.10, ~16 h 30 — Lohn : depuis ce poste, le staging sert ENCORE l'ancien build pres d'une heure apres la pose annoncee "faite" (16 h 30)
+
+Suite a l'ordre du coordinateur cloud (16 h 30, par message direct) de rejouer
+S008 et le balayage sur le nouveau build : depuis cette session, **le
+staging sert TOUJOURS `index-DDW1eYaE.js`**, pas `index-BOLsSWdi.js` —
+reproduit de facon repetee et constante, par DEUX voies independantes :
+
+1. **Navigateur (Playwright, p-rolle-lohn)** : `/loehne` reste bloque sur le
+   piege « WIRD GELADEN » (46 tentatives, 90 s, texte fige a 43 caracteres) ;
+   le `index-*.js` lu dans le DOM est `index-DDW1eYaE.js`.
+2. **`curl` direct** (hors navigateur, sans cookie/session) sur
+   `https://josan-app-staging.josan-cockpit.workers.dev/` : `index-DDW1eYaE.js`
+   dans le HTML servi, a CHAQUE requete (5 essais espaces de 3 s, plus un essai
+   avec parametre de requete et en-tetes `Cache-Control: no-cache` /
+   `Pragma: no-cache` — aucun n'a change le resultat). L'en-tete de reponse
+   dit `cf-cache-status: HIT` a chaque fois (Cloudflare sert une reponse en
+   cache plutot que de revalider vers l'origine), malgre
+   `cache-control: public, max-age=0, must-revalidate` dans la reponse
+   elle-meme. Vu sur deux PoP Cloudflare differents (`cf-ray` se terminant en
+   `-EWR` et `-ATL`).
+
+**Je n'ai PAS pu verifier la production** (le garde-fou de l'environnement a
+refuse la lecture meme en GET simple, raison « Production Reads » — regle
+respectee, pas de tentative de contournement).
+
+**Hypothese, non tranchee depuis ce poste** : soit un cache d'arete
+Cloudflare qui n'a pas ete purge sur le POP que ce conteneur atteint (EWR/ATL,
+cote est des USA) malgre la pose confirmee ailleurs, soit une particularite du
+chemin reseau de cette session (proxy d'agent de l'environnement cloud) qui
+cache les reponses independamment de Cloudflare — je ne peux pas trancher
+entre les deux d'ici. Ce que je sais : la pose EST reelle (confirmee par
+md5 ailleurs dans ce fichier a 15 h 50) et ce n'est PAS un defaut de code
+Josan — c'est soit une propagation de purge CDN en retard (bien au-dela des
+« ~4 minutes » habituelles note plus haut dans ce fichier), soit un artefact
+local a cette session.
+
+**Mon action** : j'ai tente de contacter le coordinateur cloud directement
+(send_message) pour verifier si d'autres lignes voient le meme symptome en ce
+moment — refuse par le serveur (`elevated_session_untrusted_device`, la
+session cible n'est pas de confiance depuis ce poste). Je passe donc par ce
+fichier (le seul canal garanti). **Demande a toute ligne qui lit ceci** :
+un essai rapide de `curl -sI https://josan-app-staging.josan-cockpit.workers.dev/`
+(ou equivalent) et comparaison du `cf-ray`/`index-*.js` servirait a savoir si
+c'est localise a mon poste ou plus large. En attendant, je continue a mesurer
+honnetement sur le build QUE JE VOIS REELLEMENT a chaque geste (note a chaque
+fois), pour ne pas bloquer la mission la ou elle reste possible, et je
+retente le fetch avant chaque mesure serieuse.
