@@ -1,0 +1,272 @@
+{
+ "aufg-filter (la rangee des six filtres)": {
+  "375px": {
+   "flex-wrap": {
+    "wert": "nowrap",
+    "durch": ".aufg-filter"
+   },
+   "overflow-x": {
+    "wert": "auto",
+    "durch": ".aufg-filter"
+   },
+   "display": {
+    "wert": "flex",
+    "durch": ".aufg-filter"
+   },
+   "gap": {
+    "wert": "8px",
+    "durch": ".aufg-filter"
+   }
+  },
+  "1440px": {
+   "flex-wrap": {
+    "wert": "wrap",
+    "durch": ".aufg-filter"
+   },
+   "overflow-x": {
+    "wert": null,
+    "durch": null
+   },
+   "display": {
+    "wert": "flex",
+    "durch": ".aufg-filter"
+   },
+   "gap": {
+    "wert": "8px",
+    "durch": ".aufg-filter"
+   }
+  }
+ },
+ "aufg-tf (un filtre qui se tape)": {
+  "375px": {
+   "flex": {
+    "wert": "none",
+    "durch": ".aufg-tf"
+   },
+   "min-width": {
+    "wert": "0",
+    "durch": ".aufg-tf"
+   },
+   "display": {
+    "wert": "flex",
+    "durch": ".aufg-tf"
+   }
+  },
+  "1440px": {
+   "flex": {
+    "wert": null,
+    "durch": null
+   },
+   "min-width": {
+    "wert": "0",
+    "durch": ".aufg-tf"
+   },
+   "display": {
+    "wert": "flex",
+    "durch": ".aufg-tf"
+   }
+  }
+ },
+ "aufg-tf .lbl (son libelle)": {
+  "375px": {
+   "white-space": {
+    "wert": "nowrap",
+    "durch": ".aufg-tf .lbl"
+   },
+   "overflow": {
+    "wert": null,
+    "durch": null
+   },
+   "text-overflow": {
+    "wert": null,
+    "durch": null
+   }
+  },
+  "1440px": {
+   "white-space": {
+    "wert": "nowrap",
+    "durch": ".aufg-tf .lbl"
+   },
+   "overflow": {
+    "wert": null,
+    "durch": null
+   },
+   "text-overflow": {
+    "wert": null,
+    "durch": null
+   }
+  }
+ },
+ "aufg-tf .inp (son champ)": {
+  "375px": {
+   "width": {
+    "wert": "120px",
+    "durch": ".aufg-tf .inp"
+   },
+   "flex": {
+    "wert": null,
+    "durch": null
+   }
+  },
+  "1440px": {
+   "width": {
+    "wert": "150px",
+    "durch": ".aufg-tf .inp"
+   },
+   "flex": {
+    "wert": null,
+    "durch": null
+   }
+  }
+ },
+ "aufg-z-titel (le titre d une ligne todo)": {
+  "375px": {
+   "overflow": {
+    "wert": null,
+    "durch": null
+   },
+   "text-overflow": {
+    "wert": "ellipsis",
+    "durch": ".aufg-z-titel"
+   },
+   "white-space": {
+    "wert": "nowrap",
+    "durch": ".aufg-z-titel"
+   },
+   "min-width": {
+    "wert": "0",
+    "durch": ".aufg-z-titel"
+   },
+   "flex": {
+    "wert": "1",
+    "durch": ".aufg-z-titel"
+   }
+  },
+  "1440px": {
+   "overflow": {
+    "wert": null,
+    "durch": null
+   },
+   "text-overflow": {
+    "wert": "ellipsis",
+    "durch": ".aufg-z-titel"
+   },
+   "white-space": {
+    "wert": "nowrap",
+    "durch": ".aufg-z-titel"
+   },
+   "min-width": {
+    "wert": "0",
+    "durch": ".aufg-z-titel"
+   },
+   "flex": {
+    "wert": "1",
+    "durch": ".aufg-z-titel"
+   }
+  }
+ },
+ "msg-thread sous msgs-layout.m-list (le fil, ecran msgs)": {
+  "375px": {
+   "display": {
+    "wert": "none",
+    "durch": ".msgs-layout.m-list .msg-thread"
+   }
+  },
+  "1440px": {
+   "display": {
+    "wert": "flex",
+    "durch": ".msg-thread"
+   }
+  }
+ },
+ "msg-thread sous msgs-layout.m-thread": {
+  "375px": {
+   "display": {
+    "wert": "flex",
+    "durch": ".msg-thread"
+   }
+  },
+  "1440px": {
+   "display": {
+    "wert": "flex",
+    "durch": ".msg-thread"
+   }
+  }
+ },
+ "mi-body em (l apercu d un fil, ecran msgs)": {
+  "375px": {
+   "overflow": {
+    "wert": null,
+    "durch": null
+   },
+   "text-overflow": {
+    "wert": "ellipsis",
+    "durch": ".mi-body em"
+   },
+   "white-space": {
+    "wert": "nowrap",
+    "durch": ".mi-body em"
+   }
+  },
+  "1440px": {
+   "overflow": {
+    "wert": null,
+    "durch": null
+   },
+   "text-overflow": {
+    "wert": "ellipsis",
+    "durch": ".mi-body em"
+   },
+   "white-space": {
+    "wert": "nowrap",
+    "durch": ".mi-body em"
+   }
+  }
+ },
+ "nbell-ruf (la carte d arrivee de la cloche)": {
+  "375px": {
+   "position": {
+    "wert": "fixed",
+    "durch": ".nbell-ruf"
+   },
+   "display": {
+    "wert": "flex",
+    "durch": ".nbell-ruf"
+   },
+   "left": {
+    "wert": "10px",
+    "durch": ".nbell-ruf"
+   },
+   "right": {
+    "wert": "10px",
+    "durch": ".nbell-ruf"
+   },
+   "width": {
+    "wert": "auto",
+    "durch": ".nbell-ruf"
+   }
+  },
+  "1440px": {
+   "position": {
+    "wert": "absolute",
+    "durch": ".nbell-ruf"
+   },
+   "display": {
+    "wert": "flex",
+    "durch": ".nbell-ruf"
+   },
+   "left": {
+    "wert": null,
+    "durch": null
+   },
+   "right": {
+    "wert": "0",
+    "durch": ".nbell-ruf"
+   },
+   "width": {
+    "wert": "300px",
+    "durch": ".nbell-ruf"
+   }
+  }
+ }
+}
