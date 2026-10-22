@@ -1961,3 +1961,35 @@ Relayé comme point (5), faible priorité. Je l'ai cherché : il n'existe **null
 part** dans les documents de la campagne — ni dans `BUG-REPORT.md`, ni dans
 `ROUTAGE.jsonl`, ni dans `BLANCS.jsonl`. C'est une étiquette sans contenu. Je
 ne l'ouvre donc pas, et je préfère le dire que de deviner ce qu'elle désigne.
+
+---
+
+## 22.10.2026 · le compte final du balayage des 239 voisins de la Bilanz
+
+Le balayage est **fini** : **239/239 rendus · 238 verts · 1 rouge**, et ce rouge
+unique est `src/__tests__/bugs947/l01/S030-3.test.js` — celui que le balayage a
+lu **avant** ma remise, pas après.
+
+**Rejoué seul, après le balayage : 4/4.** Le rouge était donc daté, pas vivant ;
+il n'en reste aucun.
+
+Et l'invariant que je vérifie après chaque geste depuis ce matin est intact,
+chiffre pour chiffre : **Gate Sweep 4206 grün · rot 0 · ohne 3197 · ohneTor 68**.
+
+Ce que cela règle : les 239 voisins de la famille `fuel`/Bilanz ont parlé
+**sous la serrure du réseau**, donc sans une seule requête vers l'hôte que
+`src/supabase.js:40` nomme PRODUKTION. Mon geste `App.jsx:4376` — la Bilanz qui
+lit la matrice au lieu de recopier une liste de profils — ne casse **rien** chez
+les 238 autres.
+
+### Ce qui reste ouvert, et pourquoi, en une ligne chacun
+
+* **A14** : porte et geste routés (`ABW-A14-PORTE`, `ABW-A14-GESTE`), garde posée
+  (6/6), mots proposés (`ABW-A14-REFUS-I18N`). J'attends que le lot nomme les
+  trois refus pour poser les cinq langues le jour même. Rien d'autre n'est à moi.
+* **SAP/Share (A4)** : **fermé** jusqu'à la preuve d'écran (S1-planung slot 14,
+  S1-ma slot 15). Elle n'est pas arrivée ; l'ordre est explicite et je ne
+  l'ouvre pas de moi-même.
+* **`KASTEN-01`** : introuvable dans toute la campagne. Étiquette sans contenu.
+* **Le papier d'A14** (le PDF qui imprime le carré vide) : décision que le lot C
+  n'a pas prise, et que je ne prends pas à sa place.
