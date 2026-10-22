@@ -58,6 +58,25 @@ const aktenRechtFehlt = (drole) => new Error(
   "Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (" + String(drole || "ohne Rolle") + ")");
 const akteAnlegenRechtFehlt = (drole) => new Error(
   "Keine Berechtigung: das Anlegen einer Akte ist für dieses Profil nicht freigegeben (" + String(drole || "ohne Rolle") + ")");
+
+// ---------------------------------------------------------------------------
+//  A14 · 22.10.2026 — LES TROIS REFUS DE LA PORTE QUI ABZEICHNET UN PUNKT.
+//
+//  Ce sont des phrases CONSTANTES, et c'est voulu. L'écran passe le refus par
+//  `geste()` / `schreibFehlerText(e)`, qui livrent `e.message` à `tt()` : un
+//  message interpolé n'est la clé d'aucun dictionnaire et sortirait en
+//  allemand nu devant celui qui ne le lit pas. Les deux refus plus haut
+//  portent leur `drole` dans le texte — ils ont le défaut que ces trois-ci
+//  n'ont pas ; ce n'est pas le sujet d'A14, mais c'est mesuré et dit.
+//  Les clés des cinq langues sont du périmètre i18n (O1) : la liste part dans
+//  le document de correction.
+// ---------------------------------------------------------------------------
+const punktRechtFehlt = () => new Error(
+  "Keine Berechtigung: einen Punkt der Checkliste zeichnet nur ab, wer Projekte schreiben darf.");
+const punktOhneAkte = () => new Error(
+  "Für diese Baustelle gibt es keine Akte: ein Punkt wird erst nach dem Anlegen der Akte abgezeichnet.");
+const punktOhneSchluessel = () => new Error(
+  "Dieser Punkt hat keinen Schlüssel: ohne ihn wüsste niemand, was abgezeichnet wurde.");
 const zaehlEintraege = (r) => normAktenRegister(r).eintraege.length;
 
 /** Le compteur des AKTE, AU CARNET. Relit le carnet dans la file de sa clé,
@@ -142,6 +161,80 @@ export const aktenRepository = {
     });
     await logEreignis({ domaene: "projekte", aktion: "akten_register_gesetzt", akteur,
       grund: clean(grund), vorher: String(zaehlEintraege(alt)), nachher: String(neu.eintraege.length) });
+    try { queryClient.invalidateQueries({ queryKey: ["akten"] }); } catch { /* hors app */ }
+    return neu;
+  },
+  /** A14 · 22.10.2026 — UN PUNKT DE LA BAUSTELLEN-CHECKLISTE, ABGEZEICHNET
+   *  PAR LA PERSONNE QUI A CONTRÔLÉ. Note 29 du Wortlaut, amendée sur la
+   *  parole de Wilfrid : « oui, la personne qui a contrôlé peut cocher
+   *  elle-même dans l'app avec son nom et l'heure ».
+   *
+   *  L'HEURE EST PRISE ICI, ET NULLE PART AILLEURS. L'écran s'interdit
+   *  `new Date(` — son banc le lui refuse, parce qu'une vue qui s'horodate
+   *  fabrique une attestation. Si cette porte ne pose pas l'heure, l'heure
+   *  n'existe nulle part et la note 29 n'est pas tenue. Le nom et le rôle
+   *  viennent de la SESSION pour la même raison : un nom passé par la vue
+   *  serait un nom qu'un appelant peut choisir.
+   *
+   *  `punkt` EST LA CLÉ STABLE, jamais le numéro affiché. Le `nr` d'une ligne
+   *  de matériel est une POSITION dans le plan (`lib/checkliste.js`, où la clé
+   *  est calculée) : rangée sous « A.4.3 », une coche migrerait sur un autre
+   *  article au premier changement de plan.
+   *
+   *  UNE REPRISE N'EFFACE PAS L'ALLER : `geprueftVon` et `geprueftAm` restent,
+   *  `zurueckVon` et `zurueckAm` s'ajoutent. Décocher dit ce qui s'est passé,
+   *  il ne nettoie pas.
+   *
+   *  IDEMPOTENTE : rappelée avec l'état qu'elle a déjà, elle n'écrit rien et
+   *  ne journalise rien — deux clics qui se croisent ne font pas deux heures
+   *  ni deux lignes de journal.
+   *
+   *  La signature tient sur UNE ligne : le Gate Sweep découpe la porte à
+   *  partir d'elle (voir `konsolidieren`, juste en dessous).
+   *
+   *  ELLE NE SONNE PAS, ET C'EST LE LECTEUR QUI LE JUSTIFIE. Le balayeur la
+   *  lit « décidante » (son nom porte `pruef`) et réclamait un avis : N1,
+   *  « das Tor entscheidet und benachrichtigt niemanden ». Or personne
+   *  n'attend d'être prévenu qu'un point a été coché — celui qui coche est
+   *  celui qui vient de contrôler, et une cloche par case (vingt-neuf et plus
+   *  par feuille) serait exactement ce que N7 nomme : « Lärm ohne benannten
+   *  Empfänger ». Le résultat se LIT, là où il sert : l'hôte de la phase C
+   *  relit le registre par le lecteur de la maison et le passe à l'écran.
+   *  @leser aktenRegisterAus src/modules/phasec/PhaseCSchirme.jsx */
+  async punktGeprueft(akteNr, punkt, geprueft, { drole = null, schreibRechte = undefined, akteur = null, grund = "" } = {}) {
+    const wer = aktenRolle(drole);
+    if (!darfSchreiben("projekte", wer, schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte)) throw punktRechtFehlt();
+    const schluessel = clean(punkt);
+    if (!schluessel) throw punktOhneSchluessel();
+    const nummer = clean(akteNr);
+    if (!nummer) throw punktOhneAkte();
+    const jetzt = new Date().toISOString();
+    const sitzung = verlaufAkteur();
+    const person = akteurPerson(sitzung) || akteurPerson(akteur);
+    const rolle = (sitzung && (sitzung.rolle || sitzung.drole)) || null;
+    const { alt, neu, schon } = await sSeriell(AKTEN_KEY, async () => {
+      const register = normAktenRegister(await sGet(AKTEN_KEY, null));
+      const i = register.eintraege.findIndex((e) => e && clean(e.nummer) === nummer);
+      if (i < 0) throw punktOhneAkte();
+      const vorher = (register.eintraege[i].pruefungen || {})[schluessel] || null;
+      // IDEMPOTENCE : l'appelant passe l'état VOULU, pas un ordre de bascule.
+      if (!!(vorher && vorher.geprueft) === !!geprueft) return { schon: true, alt: vorher, neu: vorher };
+      const nachher = geprueft
+        ? { geprueft: true, geprueftVon: person, geprueftAm: jetzt, rolle }
+        : { geprueft: false,
+          geprueftVon: (vorher && vorher.geprueftVon) || null,
+          geprueftAm: (vorher && vorher.geprueftAm) || null,
+          rolle: (vorher && vorher.rolle) || null,
+          zurueckVon: person, zurueckAm: jetzt };
+      const eintraege = register.eintraege.slice();
+      eintraege[i] = { ...eintraege[i], pruefungen: { ...(eintraege[i].pruefungen || {}), [schluessel]: nachher } };
+      await sSet(AKTEN_KEY, { eintraege });
+      return { schon: false, alt: vorher, neu: nachher };
+    });
+    if (schon) return neu;
+    await logEreignis({ domaene: "projekte", aktion: "checkliste_punkt_geprueft", akteur: person || akteur,
+      rolle, ref: nummer, details: { punkt: schluessel, geprueft: !!geprueft },
+      vorher: alt ? JSON.stringify(alt) : null, nachher: JSON.stringify(neu), grund: clean(grund) });
     try { queryClient.invalidateQueries({ queryKey: ["akten"] }); } catch { /* hors app */ }
     return neu;
   },

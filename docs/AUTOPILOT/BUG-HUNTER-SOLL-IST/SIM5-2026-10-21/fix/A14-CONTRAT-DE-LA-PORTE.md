@@ -1,4 +1,35 @@
-# A14 — LE CONTRAT DE LA PORTE, pour O1
+# A14 — LE CONTRAT DE LA PORTE
+
+> **AMENDÉ LE 22.10.2026, APRÈS AVOIR POSÉ LA PORTE.** Ce document a d'abord
+> été écrit *pour O1*, avant la porte. La coordination m'a ensuite rendu A14
+> en entier ; en l'implémentant, **deux choses que ce contrat affirmait se
+> sont révélées fausses**, et elles sont corrigées sur place, marquées
+> « CORRIGÉ ». Le reste a tenu tel quel. La porte livrée est
+> `aktenRepository.punktGeprueft` ; son banc est
+> `src/modules/projekte/__tests__/sim5-a14-die-pforte-zeichnet-ab.test.js`.
+>
+> **① LA CLÉ DE `pruefungen` N'EST PAS LE NUMÉRO.** Le contrat disait « clé =
+> le numéro du point » puis, deux sections plus bas, que ranger sur le numéro
+> était faux pour les `.4.x` : il se contredisait. C'est la **clé stable** qui
+> range, partout, et l'écran la reçoit sur la ligne (`z.schluessel`, avec
+> repli sur `nr` pour les seize points fixes, dont le numéro EST stable).
+> C'est l'option (a) du §3 ①, pas la (b) : une ligne dans l'écran, et la
+> clé ne quitte jamais la couche des données.
+>
+> **② LA FORME `_<repo>Roh` N'EST PAS CE QUE LE BALAYEUR EXIGE.** Mesuré :
+> `aktenRepository` est un objet exporté nu — ni `mitWache`, ni suffixe
+> `Roh` — et ses quatre méthodes sont bel et bien dans `gate-sweep.json`. Ce
+> que le balayeur résout, c'est `<repoExporté>.<méthode>` ; ce qu'il perd,
+> c'est une écriture **sortie** de la méthode. Mon piège ③ disait la forme là
+> où la règle est le **lieu**. La leçon d'ABW-CHAT-203-01 reste entière, elle
+> était juste mal énoncée.
+>
+> **ET UNE CHOSE QUE LE CONTRAT NE PRÉVOYAIT PAS :** le balayeur lit cette
+> porte comme « décidante » (son nom porte `pruef`) et réclamait un avis
+> (N1). Une cloche par case serait le bruit que le balayeur nomme lui-même.
+> Le lecteur est donc **déclaré et vérifié** par le moteur :
+> `@leser aktenRegisterAus src/modules/phasec/PhaseCSchirme.jsx` → N7.
+
 
 *Écrit à la demande du coordinateur cloud (22.10.2026, 21 h 14 UTC) : « écris
 dans fix/ le contrat exact de la porte (signature, champs, qui horodate), sans
@@ -17,7 +48,13 @@ les trois pièges que j'ai mesurés en le construisant.
 <Checkliste … pruefungen={…} onPunktGeprueft={…} />
 ```
 
-### `pruefungen` — un objet, clé = le numéro du point
+### `pruefungen` — un objet, clé = LA CLÉ STABLE DU POINT
+
+> **CORRIGÉ le 22.10 :** cette section disait « clé = le numéro du point ».
+> C'est la clé stable (`z.schluessel`, repli `z.nr`). Les exemples ci-dessous
+> gardent des numéros pour rester lisibles : pour les seize points des
+> sections 1 à 3, la clé EST le numéro ; pour une ligne de matériel, lire
+> `"a:std-sh2-scheibe"` là où l'exemple montre `"A.3.2"`.
 
 ```js
 pruefungen = {
@@ -148,7 +185,11 @@ une case (`okKaestenAnzahl` la compte). **La porte devrait refuser une coche
 sur une ligne `entfaellt`** : cocher une position qui ne s'applique pas ne veut
 rien dire. Refus parlant, et traduit (cf. §1).
 
-### ③ GATE SWEEP NE VOIT QUE `_<repo>Roh.<méthode>`
+### ③ GATE SWEEP NE VOIT QUE CE QUI RESTE DANS LA MÉTHODE D'UN REPOSITORY EXPORTÉ
+
+> **CORRIGÉ le 22.10 :** le titre disait `_<repo>Roh.<méthode>`. Faux :
+> `aktenRepository` n'a ni `mitWache` ni suffixe `Roh`, et ses méthodes sont
+> balayées. Le lieu compte, pas la forme du nom.
 
 Mesuré à mes dépens sur ABW-CHAT-203-01 : j'avais extrait l'écriture dans une
 fonction de module, et **sept contrôles sont passés `gruen → ohne`** avec le

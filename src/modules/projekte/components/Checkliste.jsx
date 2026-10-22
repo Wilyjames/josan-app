@@ -153,8 +153,14 @@ function Wert({ v, fett = false }) {
  *  pas l'heure non plus — nom, heure et rôle sont ceux que la porte a écrits.
  *  Sans le droit d'écrire, la case redevient l'image qu'elle était : c'est ce
  *  que voit une lecture seule, et ce qui part au papier. */
-function OkKasten({ nr, ok = null }) {
-  const p = (ok && ok.pruefungen && ok.pruefungen[nr]) || null;
+function OkKasten({ nr, schluessel, ok = null }) {
+  // LA CLÉ, PAS LE NUMÉRO. `nr` est ce que l'œil lit (« A.4.3 ») ; `schluessel`
+  // est ce sous quoi le contrôle se range. Pour les lignes de matériel les
+  // deux diffèrent : le numéro est une POSITION dans le plan, et une coche
+  // rangée dessus migrerait sur un autre article au premier changement de
+  // plan. Les seize points des sections 1 à 3 n'ont pas de clé propre — leur
+  // numéro vient d'une table fixe, il EST stable, d'où le repli.
+  const p = (ok && ok.pruefungen && ok.pruefungen[schluessel || nr]) || null;
   const geprueft = !!(p && p.geprueft);
   const darf = !!(ok && ok.darfSchreiben && ok.onPunktGeprueft);
   // Qui a contrôlé, quand, à quel titre : trois faits LUS, aucun fabriqué.
@@ -191,7 +197,7 @@ function OkKasten({ nr, ok = null }) {
         title={geprueft
           ? tt("Prüfung zurücknehmen — der Eintrag bleibt sichtbar")
           : tt("Ich habe diesen Punkt vor Ort geprüft")}
-        onClick={() => ok.geste(() => ok.onPunktGeprueft(nr, !geprueft))}>
+        onClick={() => ok.geste(() => ok.onPunktGeprueft(schluessel || nr, !geprueft))}>
         <span className={"ckl-box" + (geprueft ? " ckl-box-ok" : "")} aria-hidden="true">
           {geprueft ? "✓" : ""}
         </span>
@@ -244,7 +250,7 @@ function Kontrolltabelle({ titel, zeilen, wertLabel, mitSollIst = false, leer = 
                     <td className="ckl-num"><Wert v={z.ist} /></td></>)
                   : <td><Wert v={z.angabe}
                     fett={Array.isArray(z.hervorheben) && z.hervorheben.includes("angabe")} /></td>}
-                <td className="ckl-ok-sp"><OkKasten nr={z.nr} ok={ok} /></td>
+                <td className="ckl-ok-sp"><OkKasten nr={z.nr} schluessel={z.schluessel} ok={ok} /></td>
               </tr>
             ))}
           </tbody>
