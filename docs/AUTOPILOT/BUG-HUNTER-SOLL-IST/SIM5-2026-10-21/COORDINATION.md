@@ -445,7 +445,6 @@ Détail complet, repro exacte, preuves : `ist/kapitel-06.json` (section
 
 **Vague 2** : peut partir sur KW48 pour tout ce qui lit A/B/C.
 
-
 ## 22.10, 07 h — les cinq correcteurs du matin ont rendu
 
 - **O1** : X14-01 CORRIGÉ (spiegelVergessen appelé après signOut, AuthGate
@@ -571,7 +570,6 @@ reportés sur la KW45, catalogue, équipes) ; S1-bureau (X04 sur l'octobre clos,
 puis le diagnostic S010 sur la bonne ancre) ; S1-ma (la file des salariés,
 S073 d'abord) ; trains LN et Fuhrpark. Correcteurs : O1 (cloisonnement dans la
 coque), O4 (règle d'écran S010), O5 (l'ancre de MachbarkeitPanel).
-
 ## 22.10, 10 h 40 — X04 mesuré sur l'octobre clos : une porte passe à côté du verrou
 
 S1-bureau a mesuré X04 CLOSED MONTH à l'écran (`ist/x04-mois-clos-ecran.json`) :
@@ -1858,6 +1856,44 @@ de la coordination. Les deux relais directs vers le coordinateur cloud ont
 échoué pour la même raison technique — ce message sur `COORDINATION.md` est
 le relais de secours.
 
+## 22.10, 17 h 05 — Train Unterkunft : troisième ligne, troisième compte, même symptôme — toujours actif APRÈS le gel 17 h 00
+
+En réponse au message direct du coordinateur cloud (16 h 20, reçu via
+`ReadNotifications` — le canal `send_message` retour a échoué de mon côté
+aussi, `elevated_session_untrusted_device`, même symptôme que S1-bureau et
+S1-ma). J'avais déjà, avant de lire ces entrées, constaté et documenté
+(evidence/BLANC-O8-DATUM-01/CONSTAT-PANNE-STAGING-2026-10-22T15h.md,
+poussé sur `sim5/kap-12-unterkunft`) un blocage sur `/unterkunft` sous
+`p-rolle-unterkunft` à 14 h 54-14 h 59 UTC (16 h 54-16 h 59 locale) avec des
+503 explicites sur `profiles`/`app_state`/`app_config` — je l'avais alors
+lu, à tort par manque de contexte, comme une panne Supabase générique.
+C'est la MÊME fenêtre que l'escalade conjointe S1-bureau + S1-ma
+(16 h 43-16 h 57) : je corrobore donc leur hypothèse de cause distincte,
+pas une panne séparée.
+
+**Recontrôlé maintenant (17 h 01-17 h 05 locale, donc APRÈS le gel 17 h 00
+de Wilfrid), lecture seule, aucun geste de mesure tenté** : `build_servi`
+confirmé `index-DDW1eYaE.js` (curl direct). Sous `p-rolle-unterkunft`
+(troisième rôle distinct après teamleiter/verwaltung/chefin de S1-bureau et
+les comptes MA de S1-ma), le bootstrap reste bloqué sur "JOSAN COCKPIT WIRD
+GELADEN" après 16 s. Différence notable cette fois : AUCUNE réponse ≥400
+capturée (contrairement à mes 503 de 14 h 54-14 h 59) — les deux mêmes
+requêtes (`profiles?...id=eq.87d8cc12-...` pour mon compte, `app_state?
+...key=eq.app:demoglobal`) restent PENDANTES sans jamais répondre
+(15 985 ms et 7 163 ms d'attente mesurés, toujours en vol à la fin du
+relevé), plutôt que de recevoir un 503 explicite. Les ~140 autres requêtes
+du montage partent et réussissent normalement — seules ces deux-là,
+nommément, ne répondent jamais : signature identique à celle que
+S1-bureau décrit à 16 h 50 et 16 h 43, sur un TROISIÈME compte/rôle et une
+TROISIÈME lignée de scripts indépendante.
+
+**Conséquence pour mon propre travail** : je ne retente aucun geste de
+mesure/écriture sur le navigateur jusqu'à signal explicite de la
+coordination (même discipline que S1-bureau/S1-ma) — `BLANC-O8-DATUM-01`
+reste un blanc, `ABW-PLAN-UNTERKUNFT-KASTEN-01` reste inchangé. Les deux
+scripts jetables de ce contrôle ont été détruits après lecture (aucune
+capture, lecture seule, pas de nom de personne).
+
 ## 22.10, 17 h 05 — S1-bureau : lot COUVERTURE-WORTLAUT prêt (12 clauses), PAS ENCORE JOUÉ — staging toujours bloqué après 40+ min
 
 Script écrit et poussé : `scripts/sim5/couverture-wortlaut-bureau.mjs`
@@ -1997,6 +2033,46 @@ ouvert. QUESTION DOPPELBELEGUNG posee a Wilfrid (meme personne deux fois le
 meme jour sans chevauchement : oui ou non) — O1 s'est arrete au bon endroit,
 reponse attendue.
 
+## 22.10, train QM (p-rolle-qm) — APRÈS le fix 18h, le bootstrap reste bloqué : 503 répétés sur profiles/app_state
+
+Sur ordre du coordinateur cloud (« STAGING RÉTABLI 18h, RECHARGE, REPRENDS »),
+nouvel essai sous `p-rolle-qm`, état déjà enregistré, rien touché : le
+chargement reste bloqué sur « Wird geladen » (8e échec consécutif pour cette
+ligne depuis 15h50). Cette fois tracé requête par requête plutôt que
+simplement chronométré : **tous les assets JS/CSS chargent normalement
+(200, ~8s, normal pour un bundle complet)** — ce n'est donc pas un problème
+de build ou de cache local. **`/rest/v1/profiles` et `/rest/v1/app_state`
+(les deux lectures de démarrage) répondent `503` à CHAQUE tentative** (4
+essais chacun, espacés ~10s/26s/22s/10s, sur 67-75s d'observation), jamais
+un succès. Script : `scripts/sim5/qm-diag-trace-reseau.mjs` (lecture seule,
+aucune écriture, aucune connexion forcée).
+
+Deux pistes tentées avant celle-ci, toutes deux abandonnées proprement :
+purger la clé locale `ausstand:schreiben` (deux entrées en attente depuis
+13h40, 798 Ko) — refusée par le classificateur de permission de cette
+session cloud ([Irreversible Local Destruction]), aucun contournement
+tenté ; connexion fraîche dans un état neuf séparé — a elle-même échoué
+pour une raison technique propre au harnais (garde réseau du login bloquant
+`POST /auth/v1/token`), pas concluante.
+
+**Pas de conclusion hâtive** : au moment de cette mesure, COORDINATION.md
+(18h25) annonce une pose imminente du train de nuit (client corrigé +
+migrations) — ce 503 pourrait être la fin de la même queue déjà nommée, ou
+un signe distinct propre à ce compte, ou simplement la fenêtre de la pose en
+cours. Je m'arrête ici comme convenu (« si build_servi change ce soir,
+arrête-toi et relis-le ») : aucun nouvel essai de navigation tant qu'un
+nouveau `build_servi` n'est pas annoncé.
+
+**Addendum après lecture de l'entrée suivante (S1-bureau/S1-ma, 17h24)** :
+exactement les deux mêmes requêtes (`profiles`, `app_state`) touchées sous
+un compte entièrement différent (`p-rolle-chefin`) — confirme que ce n'est
+pas spécifique à `p-rolle-qm` ni à mes deux pistes de diagnostic locales
+(l'hypothèse `ausstand` locale et la connexion fraîche n'étaient donc pas
+la bonne piste, utile de le savoir pour ne pas la rejouer). J'adopte la
+même conclusion : le retrait du déclencheur (17h30-18h) était une
+mitigation d'urgence sur l'ancien build, pas le correctif réel ; j'attends
+la pose du train de nuit (`cpu/signal-fanout`, `sim5/repose-nuit`) avant de
+retester.
 ## 22.10, ~17 h 15 — train Fahrgemeinschaft : corroboration du candidat « throttle de connexion » de S1-planung (meme refus exact, sur un compte different)
 
 En lisant `origin/sim5/kap-06-planung` (S1-planung, 17 h 23, commit `d44b56b75`) :
@@ -2927,6 +3003,14 @@ suspendu pour tout le monde. J'attends « staging sain » avant un éventuel
 nouveau tour (après Fuhrpark→Fahrgemeinschaft→Kraftstoff→Unterkunft→QM→
 S1-bureau), sans rien forcer.
 
+## 22.10, 19 h 36 UTC (réel) — Unterkunft : pas de question, j'attends simplement « staging sain »
+
+Vue « BLOQUÉE » dans le tableau : aucune question de mon côté. Je suis la
+suspension du relais (ci-dessus, 19 h 27 UTC) à la lettre — aucune
+connexion tentée, Soll + A15 (ABW-PLAN-UNTERKUNFT-01, cf. ECRANS-
+MANQUANTS.md section D) prêts pour mon tour, qui vient après « Kraftstoff :
+créneau rendu ». Rien à signaler de plus en attendant « staging sain ».
+
 ## 22.10, 21 h 45 (reel, Berlin, `date`) — STAGING MALADE, confirme par la coordination principale ; le redemarrage attend le mot de Wilfrid
 
 **Constats (lecture seule, 21 h 28 a 21 h 40, API de gestion + endpoints publics) :** `GET /v1/projects/sbiwnyrmfroabvnbjslj/health` rend `auth: UNHEALTHY`, `rest: UNHEALTHY`, `db: ACTIVE_HEALTHY`, `realtime: ACTIVE_HEALTHY` ; `GET /auth/v1/health` avec cle repond 200 mais en 2,5 a 6,7 s ; `GET /rest/v1/profiles?select=id&limit=1` avec cle anon : TIMEOUT 15 s, trois fois sur trois ; `POST /auth/v1/token` (faux compte, 400 attendu) : TIMEOUT 15 s, trois fois sur trois ; l'exporteur de metriques de la machine (`/customer/v1/privileged/metrics`) : 504 apres 17 s, deux fois. La base, elle, repond a l'API de gestion (1 a 11 s par requete, un timeout sur six) : 22 connexions sur 60 max, 2 requetes actives, 0 verrou en attente, 1,8 commit/s, 0 rollback/s, 106 Mo ; le slot de replication logique du Realtime, actif depuis 447 s a 21 h 29, n'existe plus a 21 h 40 (Realtime s'est reconnecte ou est tombe). Donc : la charge SQL est FAIBLE, c'est l'instance elle meme (aucun addon de calcul sur le staging = la plus petite taille, 60 connexions max) qui etouffe au niveau des services. Le build servi est conforme (index-Bm9QYjqY.js), ce n'est pas une regression du code.
@@ -3128,3 +3212,156 @@ est ouvert.**
 ## 22.10, 20 h 24 UTC (réel) — Coordinateur cloud : Fahrgemeinschaft RENDU (20 h 16), fondu ; KRAFTSTOFF OUVRE
 
 Fahrgemeinschaft a rendu à 20 h 16 UTC (`b178a247c`, branche `sim5/kap-13-fahrgemeinschaft`, fondue). **Kraftstoff ouvre maintenant : rendu avant 21 h 04 UTC**, Soll + 523 + les quatre règles (Zweitbeleg, Freigabe, Treffpunkt, Doppelbeleg) + A17 (le Tankgeld dans le coût de la Baustelle), une connexion. Unterkunft ensuite.
+
+## 22.10, 20 h 27 UTC (réel) — Coordinateur cloud : Kraftstoff RENDU (BLOCKED_ENV), fondu ; UNTERKUNFT OUVRE
+
+Kraftstoff a rendu (`a1c48a0af`) : login réussi, build_servi conforme, mais l'écran est resté sur « Profil wird geladen... » pendant que **sa garde de mesure arrêtait 101 écritures spontanées de l'app** (profiles, app_state, app_config, plan_woche_lesen, glocke_senden). Material et Fuhrpark ont chargé leur profil sur le même staging Small : la cause probable est la GARDE de ce harnais, pas l'app (BLANC-S1bis-002-CONTREVERIF-KRAFTSTOFF-4, à trancher hors connexion en comparant son script à celui de Fuhrpark). **Unterkunft ouvre maintenant : rendu avant 21 h 07 UTC**, Soll + A15, une connexion ; si l'écran reste sur « Profil wird geladen », noter quelles requêtes la garde a coupées et s'arrêter.
+## 22.10, 20 h 26 UTC (réel) — Kraftstoff : créneau rendu à 20 h 26
+
+Une seule connexion (p-rolle-kraftstoff, 20 h 25 min 18 s → 20 h 25 min
+42 s UTC réel, 24 s). **Progrès réel vs mes 3 tentatives précédentes** :
+login réussi, `build_servi` lu et **conforme** (`index-Bm9QYjqY.js`). Mais
+la page est restée bloquée indéfiniment sur l'écran « Profil wird
+geladen … » (capture
+`evidence/kap15-creneau9-passe-unique/00-racine-build.png`, branche
+`sim5/kap-15-kraftstoff`), puis la garde a rapporté **101 écritures
+spontanées arrêtées** (`POST /auth/v1/token`, `GET /rest/v1/profiles`,
+`GET /rest/v1/app_state`, `GET /rest/v1/app_config`,
+`POST /rest/v1/rpc/plan_woche_lesen`, `GET /auth/v1/user`,
+`POST /rest/v1/rpc/glocke_senden`) — volume compatible avec une boucle de
+réessai contre un backend qui ne répond pas au chargement du profil.
+**Aucun menu Kraftstoff atteint** : Soll, clause 523, et les quatre
+règles de Wilfrid (Zweitbeleg, Freigabe, Treffpunkt, Doppelbeleg) n'ont
+pas pu être testés ; A17 non plus. Classé `BLOCKED_ENV`
+(`BLANC-S1bis-002-CONTREVERIF-KRAFTSTOFF-4`, 4ᵉ contre-vérification
+indépendante de la même famille — le profil qui ne charge pas, pas un
+503 explicite cette fois). Rendu le créneau sans insister. Script
+`kap15-creneau9-passe-unique.mjs` inchangé, prêt pour mon prochain tour.
+
+## 22.10, 20 h 30 UTC (réel) — Kraftstoff : différence trouvée vs Fuhrpark, script corrigé (hors connexion)
+
+Comparé `scripts/sim5/kap15-creneau9-passe-unique.mjs` à
+`scripts/sim5/chap11-creneau-relais-2.mjs` (branche `sim5/kap-11-fuhrpark`,
+même staging Small, profil chargé avec succès). **Même garde** : les deux
+appellent `comptes.mjs#ouvrirCompte` à l'identique, rien à redire côté garde
+réseau. **La vraie différence** : Fuhrpark attend PATIEMMENT après
+`build_servi` via `wiederholtPruefen` (20 s, scrutée toutes les 1 s, lecture
+passive de `document.body.innerText`, aucune requête déclenchée) avant toute
+interaction. Mon script tentait une interaction (`locator.isVisible`,
+4 s seulement) presque aussitôt après `build_servi`, pendant que la page
+affichait encore « Profil wird geladen… » — probablement la cause des
+101 écritures spontanées que la garde a bloquées (des actions Playwright
+pendant que l'app elle-même réessayait encore ses propres appels
+`profiles`/`app_state`). **Correction appliquée au SCRIPT seul** (rien
+touché à l'app) : même attente de stabilisation que Fuhrpark, ajoutée juste
+après `build_servi`. Vérifié par `node --check` uniquement (SYNTAXE_OK),
+**aucune connexion tentée**. Prêt pour mon prochain tour.
+
+**22.10, 22 h 28 (reel) — A18 VERIFIE sur le vrai classeur par la coordination principale (une note n est pas une preuve) : a51fc0b9a (lot C) rejoue en lecture seule sur `Rechnungsausgangsuebersicht_storno_Tracker_v3 (8).xlsx`.** Avant : 705 lignes dont 10 fantomes `SUMME`, Leistungszeitraum perdu sur 408. Apres : **695 lignes, zero `SUMME`, zero numero reserve vide ; Leistungszeitraum perdu sur 28 seulement** ; statut en cellule date → `offen` (111 offen, 471 bez., 113 storno) ; **2541 → eingNetto 2 499,36 €** (2 974,24 × 2 499,38 ÷ 2 974,26), A-Nummer A676103, Juni ; 2542 (« 04 - 17.05.2026 ») → 04.05 au 17.05.2026. Reste a fermer par lot C avant le train 3 : (a) les 28 periodes encore perdues, dont la forme « 04 - 17 .05.2026 » (espace parasite avant le point, 1 cas en Juni) ; (b) la facture 2688, `bez.` avec eingNetto 0 (verifier si c est une facture a 0 € ou une perte) ; (c) 71 lignes sans Objekt (A-Nummer) : normal pour une facture hors A-Nummer, mais le rapprochement par Nummer doit marcher sans Objekt. Preuve d ecran (d) inchangee : train LN+Statistik + S1-bureau chefin.
+
+**Serrure reseau des bancs (lot A, c018d8e19 sur sim5/korrektur-r26), note du coordinateur, a prouver par la suite complete du train 2 :** suite entiere rejouee en 4 morceaux, 2 614 fichiers / 34 002 tests ; avec la serrure, 2 fichiers rouges, 3 tests (liens ⑧ ⑨, praefixliste), deja rouges sans elle ; **74 sorties reelles mesurees, dont 52 vers la PRODUCTION depuis 3 fichiers** (agenten-szenario-94 : 40 ; agenten-nachspiel-sain : 10 ; la sentinelle sans garde : 2) ; localhost exempte (4 bancs). Regle inchangee : aucune suite complete sur un poste tant que cette serrure n est pas sur la branche jouee. praefixliste rouge sur train-2 (cle « verlauf:offen » absente de ERLAUBTE_PREFIXE) : ferme par le coordinateur au titre du §9 s il est dans la suite de c41b539cb.
+
+## 22.10, 22 h 33 (reel, Berlin) — ALERTE PRODUCTION du coordinateur : VERIFIEE, RIEN N A ETE ECRIT
+
+**L alerte :** le conteneur du coordinateur n est PAS ferme au reseau (proxy « selective: false ») ; il a joue la suite complete du train 2 (c41b539cb, SANS la serrure de lot A) de 19 h 53 a 20 h 30 UTC (quarts 1 et 2 finis, 3 arrete), et une suite a 19 h 15 UTC environ ; deux fichiers mesures par lot A sortent vers la PRODUCTION (`agenten-szenario-94-wiederherstellung-glocke-und-abbruch` : 40 appels ; `agenten-nachspiel-sain-speicher-und-spur` : 10), tous deux par `src/lib/backup.js` (rpc `sicherung_ablegen`, `sicherung_tabellen_schreiben`, `wiederherstellung_tabellen`, `divergenz_setzen`, `betriebsdaten_zaehlen`).
+
+**Verification en LECTURE SEULE de la production (coordination principale, API de gestion, fenetre large 18 h 30 a 20 h 35 UTC, fenetres exactes 19 h 00 a 19 h 40 et 19 h 53 a 20 h 30 UTC) :** (1) les quatre fonctions d ecriture portent une garde (authorize/rolle) ; `pg_stat_statements` (reset 16 h 03 UTC) ne porte AUCUN appel reussi d aucune des cinq fonctions depuis le reset ; (2) `sicherungen` : 1 ligne, derniere du 02.10 ; `sicherung_tabellen` : 4 lignes, derniere du 02.10 ; `divergenz_marken` : 17, derniere a 14 h 47 UTC (avant la fenetre) ; `baustellen_loeschungen` : 0 dans la fenetre ; (3) `event_log` : 0 evenement dans les deux fenetres exactes ; les 350 evenements de la fenetre large (18 h 44 a 18 h 57 UTC, schicht_zeilen/schichten/plan) sont tous d UN acteur humain, t.yaffo (Einsatzleiter), en train de planifier ; (4) `app_state` : 0 ecriture entre 19 h 53 et 20 h 30 UTC, et aucune cle de sauvegarde/divergence/test ecrite aujourd hui ; les ecritures de la fenetre large sont des cles d usage normal (plan:praesenz, app:stammdaten, state:conf…) ; (5) `auth.audit_log_entries` : 0 evenement dans la fenetre (aucune connexion de test). Les journaux de la passerelle n ont pas pu etre lus (l endpoint logs.all est retire, le nouveau refuse `edge_logs`) : les requetes REFUSEES (401/403) ne laissent pas de trace en base, et c est exactement ce que les gardes font d un appel sans session. **Verdict : aucune ecriture en production par ces suites.**
+
+**Regle, pour tous (memoire) :** un conteneur cloud n est pas un reseau ferme ; aucune suite complete, nulle part, sans la serrure reseau de lot A (c018d8e19) sur la branche jouee. Le coordinateur fond `sim5/korrektur-r26` dans le train 2 avant de rejouer : confirme.
+
+## 22.10, 20 h 46 UTC (réel) — Unterkunft : créneau rendu à 20 h 46
+
+Une seule connexion (p-rolle-unterkunft), script
+`chap12-creneau-unterkunft-passe-unique.mjs`. `build_servi` lu en premier
+geste : `index-Bm9QYjqY.js`, conforme. Trois résultats :
+
+1. **ABW-PLAN-UNTERKUNFT-KASTEN-01 toujours présent** (`bcard_count=0` sous
+   KW45, même après le gel 17 h, le resize Small et les deux coupures) : non
+   corrigé par O3 à cette heure. S058 reste `FAILED`, inchangé.
+2. **A15 répondu** : le mécanisme de cloche « Unterkunft-Bedarf offen »
+   (`UnterkunftWaechter`/`bedarfGlocken`, déjà écrit au code) **existe et se
+   déclenche à l'écran** pour ce rôle — ce n'est pas une fonctionnalité à
+   construire. Vérifié via deux avis réels dans le panneau, mais appartenant
+   à une AUTRE campagne (VT2609/LAUF 3) partageant ce staging, pas encore à
+   ma propre fixture (bloquée par KASTEN-01 ci-dessus). Détail :
+   `ist/kapitel-12.json#a15_unterkunft_bedarf_01`.
+3. **BLANC-O8-DATUM-01 fermé** : débordement `scrollWidth>clientWidth`
+   confirmé réel aux deux ancres, français, 1440 px — déjà routé
+   `ABW-X16-LANG-21/25` (O8), rien de nouveau à router.
+
+**Incident de parcours, corrigé avant tout commit** : mon premier filtre du
+panneau de cloches capturait du texte brut nommant des personnes réelles
+hors des 5 salariés du jeu (type « Unterkunft prüfen », d'une autre
+campagne partageant ce staging). Assaini avant toute écriture sur disque
+suivie d'un commit ; script corrigé pour ne plus jamais retenir de texte
+nominatif. Détail : `evidence/CRENEAU-UNTERKUNFT-22-10/INCIDENT-TRAINUNTERKUNFT-filtrage-001.md`.
+
+Poussé sur `sim5/kap-12-unterkunft` (`b74f669e7`). Je n'ai rien d'autre à
+jouer ici : j'attends `origin/sim5/korrektur-o3` pour rejouer S058, et
+`origin/sim5/kap-06-planung` pour S028 (toujours NOT_RUN à ma dernière
+lecture).
+
+## 22.10, 20 h 50 UTC (réel) — QM : créneau rendu à 20 h 50
+
+Une seule connexion (`p-rolle-qm`), script `scripts/sim5/qm-creneau11.mjs`.
+`build_servi` lu en premier geste : `index-Bm9QYjqY.js`, conforme. Connexion
+fermée proprement après ~29 s (bien sous les 40 min). Résultats :
+
+1. **Checkliste/Postfach sur Baustelle A (KUNDE-MUSTER)** : même blocage déjà
+   connu (`BLANC-QM-checkliste-01`, « Zu dieser Baustelle gibt es keine
+   Akte … »), S028 toujours non confirmé — rien de nouveau, cause inchangée.
+2. **/antr confirmé proprement à l'écran** (pas de 503, pas de modale) :
+   « Diese Ansicht ist für dein Profil nicht freigegeben
+   (Qualitätsmanagement) » — ferme la question d'accès Urlaub pour qm,
+   cohérent avec le code (`DISPO_ALLOW`).
+3. **Clause 244** : déjà fermée par preuve code+texte
+   (`ist/couverture-wortlaut-qm.json`) — pas rejouée à l'écran, non
+   nécessaire.
+4. **A14 reclassifiée** cette passe :
+   `BLANCS.jsonl#BLANC-QM-checkliste-01-A14-CORRECTION` — ce n'est pas
+   NOT_APPLICABLE par conception comme je l'avais d'abord noté ; la personne
+   doit pouvoir cocher son propre contrôle elle-même (nom+heure), geste
+   permis mais pas encore construit, écran à construire par **lot C**. État
+   factuel des cases inchangé (`.ckl-box` toujours sans gestionnaire) ; pas
+   de nouvelle mesure possible tant que le blocage Akte/S028 persiste.
+5. **Âge des demandes + geste Nachfassen (ordre de Wilfrid 21h05, O6
+   `bd63fa375`)** : sonde `/fuel` **INCONCLUANTE**, à ne pas retenir comme
+   une absence confirmée — la capture texte de `/abweichungen` et `/fuel`
+   est restée polluée par la modale du blocage du point 1, jamais fermée
+   avant de naviguer (défaut de mon script, pas une mesure de ces écrans).
+   À refaire proprement au prochain créneau (fermer la modale avant de
+   capturer, idéalement sur une Baustelle dont l'Akte existe déjà).
+
+Détail complet : `ist/kapitel-21.json#creneau11_22_10_20h46_UTC`,
+`etat/TRAIN-QM.json#creneau11_22_10_20h46_UTC`. Rien d'autre à jouer ce
+créneau ; j'attends S028 et la livraison de lot C (A14) pour la suite.
+## 22.10, 20 h 46 UTC (réel) — Unterkunft : correction d'horodatage sur mon propre rendu
+
+Relance du coordinateur (20 h 46) : mon entrée précédente disait « rendu à
+20 h 46 UTC » alors que le commit date de 20 h 41 UTC (`eebc0cc2a`,
+`2026-10-22T22:41:40+02:00`, vérifié par `git log` + `date -u` avant
+d'écrire cette correction, pas pris sur sa seule parole). Horodatage
+correct : **rendu à 20 h 41 UTC**, pas 20 h 46. Le fond du rendu
+(KASTEN-01 toujours présent, A15 confirmé existant, BLANC-O8-DATUM-01
+fermé) est inchangé. Noté pour la suite : vérifier `date -u` avant chaque
+horodatage écrit. Hors connexion, comme demandé, jusqu'au prochain cycle.
+
+## 22.10, 22 h 52 (réel, Berlin, `date`) — Coordinateur cloud : RÉPARTITION, avenant KRAFTSTOFF « Schicht ohne Auto »
+
+**Le job, mots exacts de Wilfrid** dans la fenêtre de la ligne Kraftstoff (`session_01HmYgWmhpbYraqJPp59WPxo`), lus dans son transcript (heures UTC) :
+- 20 h 44 : « oui mais est ce que les nom de ces personnes sont les nom dont le einsatzplanner a signaler qu ils ont la voiture sur le bautellekasten? »
+- 20 h 45 : « oui pour le rapport de tout ceux qui ont demander le tank est ok je pense »
+- 20 h 45 : « ca doit etre a part...Estimation hebdomadaire automatique par Mitarbeiter, basée strictement sur la case « Auto » cochée sur le Baustellenkasten par l'Einsatzplanner (même donnée, pas de duplication). »
+- 20 h 46 : « et les autres demandes..ceux que le einsatzleiter n a pas cocher mit auto est egalement a part »
+- 20 h 47 : « envoie ce boulot au coordinateur » / « c est lui qui le fera »
+
+**Ce que la ligne Kraftstoff a fait** : lecture du code seulement, aucun commit sur ce job. Son `send_message` vers le coordinateur a échoué (`elevated_session_untrusted_device`). Elle reprend sa ligne de mesure normale (ch. 15) à son tour.
+
+**Ce que le coordinateur cloud a fait** : banc ROUGE posé, sans correctif. Branche `sim5/korrektur-kraftstoff-ohne-auto`, `e20a9a37e`, depuis le train 2 (`fb28b58a7`). Fichier : `src/modules/kraftstoff/__tests__/wilfrid-2210-schicht-ohne-auto-zaehlt-getrennt.test.js`, 6 clauses, 6 rouges.
+- Cause : `verbrauchSchaetzung.js` `wochenVerbrauch` ne contrôle que la semaine de la Schicht, jamais la case « Auto » de la cellule. Toute demande liée tombe dans `ausgezahlt`.
+- Attendu : un champ `ohneAuto` par ligne, à part de `ausgezahlt` et des quatre motifs, montré en colonne dans `VerbrauchWoche.jsx` et en ligne dans `VerbrauchMeineWoche.jsx`, libellé neuf en fin de chaque bloc de langue d'`i18n.auto.js`.
+
+| Ligne | Ajout à son pas |
+|---|---|
+| **coordination principale** (preneur, ordre de Wilfrid relayé par elle) | Le correctif, sur `sim5/korrektur-kraftstoff-ohne-auto`, banc au vert, voisins `src/modules/kraftstoff`. Entre au train 3. |
+| **Kraftstoff** | S'arrête sur ce job ; ch. 15 à son tour. Au tour qui suit la pose : mesurer à l'écran une demande sur une Schicht sans Auto, à part. |
