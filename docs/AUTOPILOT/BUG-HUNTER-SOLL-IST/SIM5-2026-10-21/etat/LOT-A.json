@@ -1,77 +1,33 @@
 {
- "ligne": "LOT A (cloud, Opus 5) — S010/S013 : la file d'une clef est bornee",
- "branche": "sim5/korrektur-s010",
+ "ligne": "LOT A (cloud, Opus 5) — R26 ⒣ instable sous charge",
+ "branche": "sim5/korrektur-r26",
  "base": "origin/sim5/train-2-base = b51cdca9c",
- "le_22_10": "19 h, conteneur cloud",
- "verdict": "RENDU — le banc OUVERT d'O2 est VERT, et la suite que la borne rendait atteignable est fermee avec son propre banc.",
- "ce_qui_est_fait": {
-  "1_le_rouge_d_abord": "Banc d'O2 `src/__tests__/sim5-s010-eine-schreibung-die-nie-antwortet-haelt-den-schluessel.test.js` cueilli de 9bcfe7d7f (commit e1513dff8) et JOUE AVANT tout correctif : 3 rouges | 3 verts. ① le geste mesure a l'ecran reste muet ; ② `sSet` seul : « expected 'stumm' not to be 'stumm' » ; ③ « expected 'stumm' to be 'erfuellt' » — la clef n'est jamais liberee. Les trois temoins ④⑤⑥ passaient deja : le defaut est bien celui que le fix nomme, et rien de plus large. Piece : evidence/SSERIELL-CLE-TENUE/fix/rouge.txt",
-  "2_la_borne": "`mitSchreibFrist(fn(),key)` posee DANS `seriellSchreiben` — le plus petit endroit qui tient les quatre exigences : les DEUX appelants en heritent (`sSet` l.711 et le renvoi d'`ausstandSenden` l.1366, lui aussi muet jusqu'ici), l'appelant recoit une erreur qu'un ecran sait montrer, la clef est LIBEREE, et la saisie n'est jamais lachee. 30 000 ms, soit ~4x le budget serveur de 8 s (7,46 s mesurees au staging) : une ecriture lente mais REELLE n'est jamais coupee. Commit 37aaf2a58. Banc : 6/6. Piece : fix/vert.txt",
-  "3_la_suite_que_la_borne_rend_atteignable": "La borne rend la clef, donc une SECONDE ecriture devient possible ; or le corps de la premiere, s'il repond APRES sa borne, terminait par `ausstandErledigt(key)` INCONDITIONNEL et effacait la saisie de la seconde — celle que personne n'a jamais envoyee. Rouge mesure par mon banc `sim5-s010-die-spaete-antwort-nimmt-der-zweiten-saisie-ihren-platz.test.js` (« la saisie que personne n'a envoyee attend TOUJOURS : expected null to be truthy »), ferme par UN SEUL MOT : `ausstandErledigt(key,json)`, dont le garde existait deja dans la maison (l.1186, S085-4). Commit 5a23574d8. Banc : 2/2, dont le temoin ② qui epingle que le chemin normal ne change pas d'un pouce. Pieces : fix/rouge-spaete-antwort.txt, fix/vert-spaete-antwort.txt"
+ "le_22_10": "20 h, conteneur cloud",
+ "⚠_a_fusionner_en_UNION": "Ce fichier existe AUSSI sur `sim5/korrektur-s010` (la ligne S010 + le temoin S10). Les deux sont des etats de lignes distinctes du meme lot : a fusionner par UNION des clefs, jamais en choisissant un cote.",
+ "verdict": "RENDU — et la cause n'est pas celle qui etait supposee. Ce n'est NI une horloge non feinte, NI la logique du banc : DES BANCS SORTENT SUR LE RESEAU.",
+ "ce_qui_a_ete_mesure": {
+  "1_les_requetes": "Sonde sur `fetch` et `setTimeout`, banc NON modifie : une passe du seul banc r26 emettait SEIZE requetes HTTP REELLES vers l'hote que `src/supabase.js` l.40 nomme PRODUKTION — 10 x `rpc/sicherung_ablegen` (la photo-filet de `backupWiederherstellen`), 4 x `rpc/divergenz_setzen`, 2 x `app_config?key=eq.read_from` (`backendFlag.js` l.57, qui repart ensuite toutes les 5 min par `setInterval`).",
+  "2_le_mecanisme": "Le magasin de papier du banc intercepte `window.storage`, donc le KV — mais PAS l'etage des tables, que `backup.js` appelle par `sb()`, c'est-a-dire par un `import()` du client Supabase et un vrai socket.",
+  "3_la_chaine_latence_duree": "Banc non touche, seule la latence varie : echec immediat -> corps des tests 0,62 s ; 300 ms/requete -> 2,69 s ; 800 ms/requete -> 6,15 s. Dependance lineaire.",
+  "4_le_symptome_reproduit": "Une requete qui PEND (hote joignable mais muet : un pare-feu de sortie qui jette les paquets au lieu de refuser la connexion) rend EXACTEMENT ce qui etait rapporte : « Test timed out in 20000ms », LES CINQ tests morts a 20 00x ms, fichier a 104,96 s. « A 20 s pile » et « victime tiree au sort » sont la signature d'une attente NON BORNEE, pas d'une lenteur.",
+  "5_pourquoi_cela_paraissait_sain": "Dans mon conteneur, la sortie vers cet hote est REFUSEE : chaque requete echoue en 6 a 37 ms et le banc tient en 8 s, premier test ~600 ms, les autres 20-30 ms — les chiffres memes de la coordination. LA STABILITE VENAIT DU PARE-FEU, PAS DU BANC.",
+  "6_les_horloges_disculpees": "Les 13 vrais minuteurs armes sont : 1 x 499 ms (undici — donc la pile reseau elle-meme), 1 x 1000 ms (`backendFlag.js` l.58) et 10 x 60 000 ms (`verlauf.js` l.993, `verlaufBeobachten`, que RIEN n'attend). Et `mitWiederholung` avec son recul reel n'est JAMAIS atteint ici : la restauration ecrit par `await sSet` direct — `backup.js` l.1856 le dit lui-meme. Feindre des horloges n'aurait rien reglé."
  },
- "la_cause_pas_le_symptome": "`seriellSchreiben` chaine chaque ecriture d'une meme clef sur `vorher.then(fn,fn)`. Un ECHEC ne bloque jamais la file — c'est voulu, c'est ecrit, un banc voisin l'epingle. Mais une promesse qui ne se tient JAMAIS n'est ni un succes ni un echec : `then` n'est pas appele, le maillon reste en cours pour toujours, et le maillon suivant — le clic sur Speichern — attend un achevement qui ne viendra pas. D'ou le geste mesure a l'ecran : aucun toast, aucune ligne, aucune requete vers `state:verwaltung`.",
- "la_semantique_de_collision_ne_bouge_pas_d_un_mot": "`istKollision`, `mitWiederholung`, `KOLLISION_VERSUCHE`, `nachKollision`, `versionen` et les chemins `kollision`/`sitzung`/`verweigert` sont intacts a la lettre. `status: 408` n'est ni une collision (`istKollision` ne lit que le drapeau `kollision`), ni une session morte, ni un refus : `istVerweigert` EXCLUT NOMMEMENT 408 — « un 408/429 reste un reessaie, donc un tunnel ».",
- "doctrine_B_tenue": "La saisie attend deja dans `ausstand:*` quand la borne tombe : le depot de `sSet` est fait AVANT la requete (l.711, doctrine B d'O2). C'est pourquoi le temoin ④ du banc d'O2 passait deja avant mon correctif, et il passe encore.",
- "remplacer_jamais_inserer": {
-  "corps": "1646 lignes AVANT et APRES — aucune citation du LAUF 4 ne glisse.",
-  "lignes_remplacees_sur_place": [
-   "l.676 (`seriellSchreiben` : la borne est appelee)",
-   "l.726 (`ausstandErledigt(key,json)`)"
-  ],
-  "ajoute": "70 lignes APRES la derniere ligne du corps (apres `zeilenZuerst()`) : `SCHREIB_FRIST_MS`, `SCHREIB_FRIST_TEXT`, `mitSchreibFrist`. Fichier 1646 -> 1716.",
-  "lignes_epinglees_verifiees": "l.720 `try{const r=await window.storage.set(key,json,versionen.get(key));` et l.736 `if(istKollision(e)){versionen.delete(key);nachKollision.add(key);throw e;}` — intactes MOT POUR MOT."
- },
- "gate_sweep": {
-  "avant": "673 portes, gruen 4206, rot 0, ohne 3197, ohneTor 69 (joue sur une worktree de b51cdca9c)",
-  "apres": "673 portes, gruen 4206, rot 0, ohne 3197, ohneTor 69",
-  "verdict": "IDENTIQUE, au caractere pres (`diff` sans sortie).",
-  "registre": "`src/diagnose/gate-sweep.json` n'a pas bouge — jamais touche a la main.",
-  "pieces": [
-   "evidence/SSERIELL-CLE-TENUE/fix/sweep-avant.txt",
-   "evidence/SSERIELL-CLE-TENUE/fix/sweep-apres.txt"
-  ]
- },
- "voisins_joues": {
-  "perimetre": "src/lib/__tests__ + agenten-speicher-kollision-und-wiederherstellung + agenten-speicher-warteschlange-und-kanal + agenten-nachspiel-sain-speicher-und-spur + bugs947/l10 + les quatre bancs gate-sweep + src/__tests__/lauf4 + LES 64 FICHIERS konf2 DE TOUT L'ARBRE (pas seulement ceux de src/__tests__ : c'est la lecon de ma propre erreur du lot A, ou verwaltung/S41 et dokumentation/f1 m'avaient echappe). --maxWorkers=1.",
-  "resultat": "522 fichiers — 520 verts, 2 rouges. 6560 tests — 6556 verts, 2 sautes, 2 rouges.",
-  "piece": "evidence/SSERIELL-CLE-TENUE/fix/voisins.txt"
- },
- "les_deux_rouges_ne_sont_pas_les_miens_et_c_est_prouve": [
-  {
-   "banc": "src/__tests__/lauf4/liens.test.js ⑧ « la table de jeu ne nomme que des liens du registre et des gestes qui existent »",
-   "statut": "PREEXISTANT sur cette base, et NOMME PAR LA COORDINATION elle-meme quand elle m'a confie la ligne. Rien de ce que je touche n'approche la table de jeu."
-  },
-  {
-   "banc": "src/data/__tests__/agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js « LE DEFAUT — file d'avant (sans notaire) : apres le rechargement, la cellule est VIDE »",
-   "statut": "PREEXISTANT, et MESURE SUR LA BASE NUE pour ne pas le supposer : worktree sur b51cdca9c, meme banc, MEME assertion, MEMES valeurs — « expected 'P-R01-VOLLZEIT' to be '' ». C'est un TEMOIN du defaut d'AVANT qui ne reproduit plus le defaut : un correctif anterieur a cette base fait que la file d'avant garde desormais la saisie. Le temoin est donc perime, pas la maison cassee — mais ce n'est pas a moi de le trancher, et je ne l'ai pas touche. Piece : evidence/SSERIELL-CLE-TENUE/fix/voisins-base-temoin.txt",
-   "porte_a": "la coordination (ce banc n'etait pas dans la liste des voisins qu'elle m'a nommee)"
-  }
+ "le_remede_et_sa_retenue": "La sortie reseau est coupee DANS le banc, en reproduisant MOT POUR MOT l'echec que la machine de mesure produisait deja (`TypeError: fetch failed`). Les memes branches de rattrapage de `backup.js` sont parcourues, les memes assertions tiennent. AUCUN delai releve, AUCUN cas saute, AUCUNE assertion affaiblie — un cas AJOUTE. 208 -> 304 lignes. Aucun code de production touche.",
+ "la_sentinelle_et_sa_chute": "Le cas ajoute exige que l'etage des tables soit bien TENTE et bien INTERCEPTE : si quelqu'un retire `netzAus()`, le compte retombe a zero et le cas ROUGIT au lieu de laisser seize requetes repartir en silence. Prouve dans une worktree jetable : « expected 0 to be greater than 0 ». Et prouve SANS envoyer une seule requete a l'hote — `fetch` echoue depuis la CONFIGURATION, hors du banc.",
+ "avant_apres": "La MEME experience (requete qui pend) qui tuait les cinq tests a 20 s pile rend desormais 6/6 en 5,13 s. Corps des tests : 758 ms -> 466 ms.",
+ "voisins": "src/__tests__ + src/lib/__tests__ + src/data/__tests__, --maxWorkers=1 : 1366 fichiers, 17 984 tests — 2 rouges SEULEMENT, tous deux preexistants sur cette base : (a) `lauf4/liens.test.js` ⑧, nomme par la coordination ; (b) le temoin `agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js`, dont l'INVERSION tranchee par §0 bis vit sur `sim5/korrektur-s010` et n'est pas encore fusionnee dans `train-2-base`. Piece : evidence/R26-INSTABLE/voisins.txt",
+ "etendue_nommee_non_traitee": "Des 30 fichiers de bancs qui appellent `backupWiederherstellen`/`sammleBackup`, joues en une passe avec une sonde qui compte par fichier, DEUX sortent encore, pour 25 requetes reelles : `src/lib/__tests__/agenten-szenario-94-wiederherstellung-glocke-und-abbruch.test.js` (20) et `src/__tests__/agenten-nachspiel-sain-speicher-und-spur.test.js` (5). Le premier est l'un des bancs voisins rejoues a chaque train. Meme defaut, meme exposition, meme remede de six lignes deja ecrit et prouve. JE NE LES AI PAS TOUCHES : ils ne sont pas sur ma ligne. Portes au ROUTAGE — un mot suffit pour que je pose le meme bouchon.",
+ "interdit_de_campagne_a_signaler": "« Jamais la production » est un interdit de la campagne, et la suite envoyait des `rpc/sicherung_ablegen` et `rpc/divergenz_setzen` a l'URL de PRODUKTION a chaque passe. Non authentifiees, donc vraisemblablement refusees — mais elles PARTAIENT. Aucune de mes experiences n'en a envoye une seule.",
+ "interdits_tenus": "Aucun rouge masque (les deux rouges sont nommes et attribues). Aucun timeout releve — c'est l'interdit explicite de la ligne, et le remede ne touche pas `testTimeout`. Aucun cas saute, aucune assertion affaiblie. Aucun compte staging, aucun navigateur, aucun deploiement, jamais la production (verifie : mes experiences coupent `fetch` hors du banc), jamais le coffre. Aucune dependance ajoutee. Jamais `scripts/v10/*` avec `--help`. `npx playwright install` jamais lance. Les sondes et configurations de mesure vivent dans le scratchpad, hors du depot ; les worktrees jetables sont retirees.",
+ "pieces": [
+  "evidence/R26-INSTABLE/charge.txt",
+  "evidence/R26-INSTABLE/experience-reseau-lent.txt",
+  "evidence/R26-INSTABLE/experience-reseau-pend.txt",
+  "evidence/R26-INSTABLE/apres-remede-reseau-pend.txt",
+  "evidence/R26-INSTABLE/epreuve-sentinelle.txt",
+  "evidence/R26-INSTABLE/etendue-fuite-reseau.txt",
+  "evidence/R26-INSTABLE/voisins.txt"
  ],
- "nomme_non_traite": "La meme reponse tardive pose aussi `versionen` et le miroir sur une valeur perimee (l.721-726). AUCUNE SAISIE NE SE PERD — la collision suivante la retient sous doctrine B et `sSeriell` rejoue la mutation sur l'etat frais, la relecture corrige le miroir — mais l'ecran peut montrer brievement l'avant-dernier etat apres un tunnel de plus de trente secondes suivi d'une resaisie. Le corriger demande de toucher la zone citee par ligne (l.720 et l.736 epinglees) ou de faire rendre un drapeau par la borne : c'est l'arbitrage d'O2, auteur de la doctrine et du fix. PORTE AU ROUTAGE.jsonl, avec le correctif attendu ecrit en entier.",
- "interdits_tenus": "Aucun rouge masque (les deux rouges sont nommes, et le second est MESURE sur la base nue au lieu d'etre suppose). Aucun timeout de banc hausse — la montre des bancs est truquee, aucun delai reel n'est attendu ; la seule duree introduite est la BORNE DU PRODUIT, qui est l'objet meme de la ligne. Aucun compte staging, aucun navigateur, aucun deploiement, jamais la production, jamais le coffre. Aucune dependance ajoutee. Jamais `scripts/v10/*` avec `--help`. `npx playwright install` jamais lance. `src/diagnose/gate-sweep.json` jamais touche a la main.",
- "commits": [
-  "e1513dff8 — le banc d'O2 cueilli (rouge a jouer)",
-  "618ed3e6e — le rouge mesure, avant tout correctif",
-  "37aaf2a58 — la borne de la file",
-  "5a23574d8 — la reponse tardive ne prend plus la place de la saisie suivante"
- ],
- "prochaine_action_exacte": "Rien de ma part : la ligne S010 est rendue, le verdict du temoin est ecrit avec sa preuve, et le geste tranche par §0 bis est fait avec sa preuve de sentinelle. A la coordination de fusionner `sim5/korrektur-s010` dans le train 2. Reste au train 3 / O2 le point `versionen`+miroir apres une reponse tardive, porte au ROUTAGE.",
- "suite_temoin_S10_tranchee": {
-  "demande": "la coordination (apres reception de 600f89333) : trouver QUEL commit a fait basculer le temoin, lire ce qu'il simule, ecrire le verdict avec la preuve — et NE PAS ecrire le banc.",
-  "verdict": "TEMOIN PERIME. Le banc appelle la VRAIE storage.js : c'est un correctif qui a rendu le defaut impossible, pas un artefact de banc.",
-  "commit_coupable": "d643574d4e940b0557a003d38451cb5486a94f89 — « SIM5 O2 — VERT : aucune porte metier n'attend sa ligne de Verlauf dans la chaine de sa clef ». Bisect sur le SEUL cas ① entre f7c4044bd (vert) et b51cdca9c (rouge), 15 commits, 4 pas, 125 quand le banc n'existait pas.",
-  "la_cause_isolee_par_experience": "Ce commit porte DEUX choses et son titre n'en nomme qu'une. Au commit coupable, en ne defaisant QUE la ligne du depot (`ausstandMerken`/`ausstandErwartungMerken`, l.711) et en laissant verlauf.js (+202 l., `ohneWarten`) et les 19 fichiers spure INTACTS, le temoin redevient VERT. La cause est le DEPOT de la doctrine B, pas le decouplage du Verlauf.",
-  "pourquoi": "`sSet` depose la saisie dans `ausstand:*` AVANT de lancer la requete, et `localStorage` est synchrone : la frappe est deja sur le disque quand la page meurt, sans notaire. Mesure : {\"cellule\":\"P-R01-VOLLZEIT\",\"ausstand\":[{\"key\":\"plan:week:07.09-13.09.26\",\"grund\":\"netz\",\"nurImSpeicher\":false}]} — `nurImSpeicher:false` est le mot decisif. La frappe est RETARDEE, pas perdue : l'exact inverse des DEUX assertions du temoin.",
-  "ce_que_ca_ne_dit_pas": "Le notaire n'est pas mort : les cas ② et ③ du meme banc passent toujours. Seul ① est perime. Il y a desormais DEUX filets au lieu d'un.",
-  "mise_en_garde_pour_§0_bis": "① est aujourd'hui le SEUL endroit de la maison qui mesure que la frappe survit a un rechargement immediat SANS notaire. Efface sechement, plus rien ne verrait quelqu'un retirer le depot de la l.711. La forme qui garde la mesure en disant la verite serait d'INVERSER le cas plutot que de le supprimer. Ce n'est pas mon geste, et je ne l'ai pas fait.",
-  "le_banc_n_est_pas_touche": "Aucune ligne de `src/data/__tests__/agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js` modifiee sur aucune branche. Les deux experiences ont vecu dans une worktree detachee, retiree depuis.",
-  "verdict_ecrit_dans": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/S10-TEMOIN-PERIME.md",
-  "geste_fait_apres_arbitrage": {
-   "arbitrage": "CONSIGNES §0 bis, 22.10 20 h 30, sim5/kampagne 42e5667c0 — ① INVERSE, pas efface. Ma forme retenue.",
-   "ce_qui_est_ecrit": "Le titre garde le defaut d'origine comme HISTOIRE ; les deux assertions sont RETOURNEES et deviennent la GARDE : la cellule porte ZEUGE des le rechargement, et l'ausstand porte `plan:week:07.09-13.09.26` avec grund:'netz' et nurImSpeicher:false (la frappe attend SUR LE DISQUE, pas dans un reste de memoire). L'en-tete du fichier est reprise pour que sa prose ne promette plus ce qu'il ne mesure plus. ② et ③ intacts a la ligne pres. 272 -> 312 lignes.",
-   "preuve_de_sentinelle_posee_en_condition": "Une garde qui ne tombe jamais ne garde rien. Worktree jetable sur HEAD, banc inverse en place, SEULE la l.711 defaite : le ① inverse TOMBE — « expected '' to be 'P-R01-VOLLZEIT' » — et ② ③ ne bougent pas (1 failed | 6 passed). Piece : evidence/S10-TEMOIN-PERIME/preuve-sentinelle.txt",
-   "voisins": "src/data/__tests__ + src/lib/__tests__ + les deux bancs S010, --maxWorkers=1 : 276 fichiers, 3937 tests, TOUT VERT. Piece : evidence/S10-TEMOIN-PERIME/voisins-apres-inversion.txt",
-   "banc_7_sur_7": "src/data/__tests__/agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js : 7 passed (7)."
-  }
- }
+ "prochaine_action_exacte": "A la coordination : fusionner `sim5/korrektur-r26` dans le train 2 (en UNION avec `etat/LOT-A.json` de `sim5/korrektur-s010`), et dire si je pose le meme bouchon sur les deux bancs qui fuient encore — ou si une autre ligne s'en charge."
 }
