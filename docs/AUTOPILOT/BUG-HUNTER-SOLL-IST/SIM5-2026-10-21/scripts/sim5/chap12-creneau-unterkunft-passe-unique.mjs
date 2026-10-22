@@ -86,12 +86,27 @@ async function main() {
       await c.page.waitForTimeout(600);
       const panel = c.page.locator('[data-anker="schale-glocke-panel"]').first();
       const avisTextes = await panel.locator("*").allTextContents().catch(() => []);
-      const pertinents = avisTextes.filter((t) => /Unterkunft-Bedarf|Unterkunft prüfen|Leerstand/i.test(t || ""));
+      // INCIDENT-TRAINUNTERKUNFT-filtrage-001 : "Unterkunft prüfen" nomme la personne
+      // (k.mitarbeiterName, voir src/modules/unterkunft/glocken.js) -- JAMAIS garder son
+      // texte verbatim sur un staging partage. Seul "Unterkunft-Bedarf offen" est sans
+      // nom par construction (Baustelle + chiffres). Les autres types ne comptent QUE
+      // par occurrence, jamais par texte.
+      const TYPES_CONNUS = [
+        "Unterkunft-Bedarf offen", "Unterkunft prüfen", "Leerstand: Haus ohne Belegung",
+        "Leerstand: Haus kaum belegt", "Unterkunft-Vertrag", "Unterkunft-Zuordnung",
+        "Unterkunft zugeordnet", "Unterkunft-Problem",
+      ];
+      const plusLong = avisTextes.reduce((a, b) => (b.length > a.length ? b : a), "");
+      const comptesParType = Object.fromEntries(TYPES_CONNUS.map((t) => [t, plusLong.split(t).length - 1]));
+      const lignesSureteBedarfOffen = [...new Set(
+        [...plusLong.matchAll(/Unterkunft-Bedarf offen(VT[\w-]* [^:]+: \d+ Personen mit Bedarf, \d+ Plätze vorgesehen — \d+ ohne Unterkunft)/g)]
+          .map((m) => m[1])
+      )];
       out.etapes.a15_cloche_bedarf = {
         badge_texte: ruf,
         panel_trouve: await panel.count().catch(() => 0) > 0,
-        avis_unterkunft_trouves: pertinents.length,
-        avis_unterkunft_textes: [...new Set(pertinents)].slice(0, 10),
+        comptes_par_type_dans_le_panneau: comptesParType,
+        lignes_surete_bedarf_offen_seulement: lignesSureteBedarfOffen,
       };
       await panel.screenshot({ path: join(dir, "02-glocke-panel.png") }).catch((e) => { out.etapes.a15_cloche_bedarf.capture_erreur = e.message; });
     } catch (e) {
