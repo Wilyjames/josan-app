@@ -1,11 +1,17 @@
 # Reprise de la coordination SIM5 — 22.10.2026, vers 11 h
 
 Tu reprends la **coordination** de la campagne SIM5 de Josan Cockpit, sur le
-poste de Wilfrid, depuis un autre compte. La fenêtre qui coordonnait jusqu'ici
-s'appelle « JOSAN Cockpit audit et corrections » ; elle s'arrête quand tu
-prends la main (voir « La passation », tout en bas). **Il n'y a jamais deux
-coordinations en même temps** : le 21.10, deux fenêtres ont coordonné la même
-campagne pendant une heure et les lignes se sont retirées l'une devant l'autre.
+poste de Wilfrid, depuis un autre compte. **Ce prompt est un SECOURS** : il
+sert quand le compte de la fenêtre qui coordonnait (« JOSAN Cockpit audit et
+corrections ») a épuisé son usage. Cette fenêtre ne peut alors plus répondre,
+et ses agents se sont arrêtés avec elle. **Il n'y a jamais deux coordinations
+en même temps** : le 21.10, deux fenêtres ont coordonné la même campagne
+pendant une heure, et les lignes se sont retirées l'une devant l'autre. Fais
+donc d'abord la vérification du §9.
+
+**L'état décrit ici date du 22.10 vers 11 h 40.** La vérité vivante est le
+journal `COORDINATION.md` sur `origin/sim5/kampagne`, à lire depuis la fin :
+tout ce qui s'est passé après ce prompt y est écrit.
 
 Wilfrid dirige Josan-Bahnbetrieb. Il n'est pas développeur, il écrit vite et
 en abrégé. Il parle français. Réponds-lui en français, simplement : ce qui
@@ -279,12 +285,21 @@ n'est valable que si elle cite ses mots et qu'ils concordent.
 
 ## 9. La passation
 
-1. Envoie un message à « JOSAN Cockpit audit et corrections » (`ListAgents`,
-   puis `SendMessage` au nom exact) : « La coordination SIM5 passe à
-   <ton nom de session>. Arrête de lancer quoi que ce soit ; tes agents
-   finissent leur lot et poussent. » Attends sa réponse.
-2. Écris en tête de la prochaine entrée de `COORDINATION.md` : « La
-   coordination passe à <ton nom de session>, <heure> », et pousse.
+1. **Vérifie que l'ancienne coordination est vraiment arrêtée.** `ListAgents` :
+   si « JOSAN Cockpit audit et corrections » est listée, écris-lui par
+   `SendMessage` (au nom exact) : « La coordination SIM5 passe à <ton nom de
+   session> : réponds si tu travailles encore. » Si elle répond, **c'est elle
+   qui garde la main** : dis-le à Wilfrid et arrête-toi. Si elle ne répond
+   pas (usage épuisé), ou n'est pas listée, regarde l'heure du dernier commit
+   de `origin/sim5-koord` et des branches `sim5/*`. Quand plus rien ne bouge
+   depuis dix minutes, la place est libre.
+2. Écris en tête d'une nouvelle entrée de `COORDINATION.md` : « La
+   coordination passe à <ton nom de session>, <heure>, l'usage du compte
+   précédent étant épuisé », et pousse.
 3. Écris aux deux fenêtres CPU que la coordination SIM5 a changé d'adresse.
-4. Ne relance une ligne qu'après avoir vu sur sa branche qu'aucun agent n'y
+4. **Inventorie chaque arbre de ligne** (`git status` dans chaque
+   `Temp\josan-sim5-*`) : les agents tués par la limite laissent du travail
+   non commis. Une ligne se relance avec la consigne « inventorie ton arbre,
+   vérifie chaque pièce au lieu de la refaire, pousse après chaque geste ».
+5. Ne relance une ligne qu'après avoir vu sur sa branche qu'aucun agent n'y
    travaille plus (dernier commit, `etat/*.json`).
