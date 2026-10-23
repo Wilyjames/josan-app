@@ -1465,8 +1465,8 @@ const _dokumentationRepositoryRoh = {
     let verzeichnisFehlt = null;   // SIM5 X05 — le `if (roh)` d'ici etait MORT : `pdfBytes` rend
     try {                          // toujours un Uint8Array (pdf.js:362-365) ou LEVE. La silence
       const { pdfBytes } = await import("../../lib/export/pdf.js");   // etait dans le catch.
-      dateien["000_Inhaltsverzeichnis.pdf"] = await pdfBytes(verzeichnis);
-    } catch (e) { verzeichnisFehlt = clean(e && e.message) || "unbekannt"; dateien["000_" + VERZEICHNIS_FEHLT_DATEI] = verzeichnisFehltBytes(verzeichnisFehlt, jetzt); console.warn("[dokumentation] Verzeichnis-PDF", e); }
+      dateien[archivName("Inhaltsverzeichnis.pdf", 0, gesehen)] = await pdfBytes(verzeichnis);
+    } catch (e) { verzeichnisFehlt = clean(e && e.message) || "unbekannt"; dateien[archivName(VERZEICHNIS_FEHLT_DATEI, 0, gesehen)] = verzeichnisFehltBytes(verzeichnisFehlt, jetzt); console.warn("[dokumentation] Verzeichnis-PDF", e); }
 
     const { daten, motor } = await zipBauen(dateien, jetzt);
     const name = `Josan_Postfach_${art === "fahrzeug" ? "Fahrzeug" : "Baustelle"}_`
