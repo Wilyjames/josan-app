@@ -79,7 +79,9 @@ function corps(nom) {
 const LN = corps("LNView");
 const STOP = (LN.split("\n").find((z) => z.includes("const nurLesenStop=")) || "");
 /** Les sept écritures du haken du jour, telles que la source les porte. */
-const LN_SCHREIBT = LN.split("\n").filter((z) => /updateWeek\(wi,w=>\{w\.blocks\[/.test(z));
+// SIM5 T4 : depuis O1 52df8f6bb l'écriture vise la semaine par son TAG (`updateWeek(weekTag,…)`),
+// plus par un indice — même geste, même écriture ; la regex suit la source, sans s'élargir.
+const LN_SCHREIBT = LN.split("\n").filter((z) => /updateWeek\(weekTag,w=>\{w\.blocks\[/.test(z));
 
 const WOCHENPLAN_SATZ = "Monat abgeschlossen: keine Änderung mehr möglich.";
 
@@ -137,7 +139,7 @@ describe("SIM5 · X04/LNView — un Nachweis d'un mois clos ne bouge plus", () =
       // MÊME autorité centrale (`abschlussRepository.istGeschlossen`) et dont
       // le message remonte tel quel au toast ; son `updateWeek` n'arrive
       // qu'après que la porte a dit oui.
-      const gesten = LN.split(/\n(?=\s{2}const \w+=)/).filter((g) => /updateWeek\(wi,w=>\{w\.blocks\[/.test(g));
+      const gesten = LN.split(/\n(?=\s{2}const \w+=)/).filter((g) => /updateWeek\(weekTag,w=>\{w\.blocks\[/.test(g));   // SIM5 T4 : la source vise par TAG (O1 52df8f6bb)
       expect(gesten.length).toBeGreaterThanOrEqual(5);
       for (const g of gesten) {
         expect(g).toMatch(/nurLesenStop\(|lnManagementRepository\.akzeptanzZuruecknehmen\(/);

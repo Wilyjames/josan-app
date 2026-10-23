@@ -79,7 +79,9 @@ describe("I2 · E3 — le LN-Dossier est monté, et Klassisch est devenu une vue
       expect(NU, `l'écriture ${fn} de Klassisch n'est pas fermée`)
         .toMatch(new RegExp(`\\b${fn}\\b`));
     // `nurLesenStop` est le refus commun ; il TOASTE le motif au lieu de se taire.
-    expect(NU).toMatch(/const nurLesenStop=\(r\)=>\{if\(!nurLesen\)return false;toast\(tt\(lesegrund\(r\)\)/);
+    // SIM5 T4 : depuis O1 940dfed1a, hors lecture seule le refus DÉLÈGUE au mois
+    // (`return lnMonatStop(r)`) au lieu de `return false` ; en lecture seule, rien ne change.
+    expect(NU).toMatch(/const nurLesenStop=\(r\)=>\{if\(!nurLesen\)return lnMonatStop\(r\);toast\(tt\(lesegrund\(r\)\)/);
   });
 
   it("`lnKey` n'est plus écrit une seconde fois dans l'hôte", () => {
