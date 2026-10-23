@@ -28,6 +28,44 @@
 //
 //  BUILD_ATTENDU EN PARAMETRE (argv[2]) : le train 4 n'est pas encore
 //  compose au moment d'ecrire ce script.
+//
+//  ALIGNEMENT SUR LA RELECTURE "LOT B" (sim5/integration-batch-b, 9566e33a9,
+//  lecture seule, lue en entier -- pas prise sur la seule annonce) : trois
+//  trouvailles, dont deux changent ce que ce script doit dire de ses propres
+//  mesures, et une que ce script NE PEUT PAS mesurer depuis ce seul compte :
+//
+//    1. REGRESSION I18N (i18n.coverage.test.js, 10/10 -> 5 echecs/5 langues) :
+//       le titre "UNTERKUNFT SUCHEN", l'explication et la pastille "suchen"
+//       ne sont QUE dans le dictionnaire allemand (15 entrees manquantes).
+//       Consequence pour ce script : out.titre_section et le texte de chaque
+//       ligne sont attendus EN ALLEMAND, meme si le compte p-rolle-unterkunft
+//       lui-meme est un role germanophone dans la fixture -- ce n'est donc
+//       pas un ecart NOUVEAU que CE script pourrait demontrer seul ; l'ecart
+//       est deja route (ROUTAGE.jsonl, RELECTURE-O6-A15-01, trouvaille 1) et
+//       releve d'un banc de bench (i18n.coverage.test.js), pas d'une capture
+//       BROWSER_STAGING sous ce compte.
+//
+//    2. AVIS "FREIGEGEBEN" AU MA : confirme par lot B (planFreigaben().hinweise
+//       calcule, jamais lu par UnterkunftBereich.jsx:327, UK_FREIGABE_TYP
+//       emis par AUCUN Waechter) -- deja connu/coherent avec mon propre
+//       constat A15 precedent. Ce script NE CHERCHE PAS cet avis (il n'a
+//       jamais pretendu le faire : voir "CE QUI N'EST PAS ENCORE A L'ECRAN"
+//       ci-dessus) et ne doit pas commencer a le chercher ici.
+//
+//    3. PAS DE GARDE DE PROFIL SUR LE PANNEAU (UK_SUCHE_LESER=["unterkunft"]
+//       declare, 0 garde cablee -- panneau visible, par construction du code,
+//       aux 8 profils qui tiennent la vue "unterkunft" : master, chefin,
+//       teamleiter, einsatzleiter, unterkunft, fahrgemeinschaft, verwaltung,
+//       qm). CECI NE PEUT PAS ETRE MESURE PAR CE SCRIPT : la ligne Unterkunft
+//       n'a qu'un seul compte assigne, p-rolle-unterkunft, et la regle de
+//       campagne interdit d'en ouvrir un autre, meme un instant, pour
+//       quelque mesure que ce soit. Ce script continue donc a mesurer
+//       UNIQUEMENT le contenu du panneau sous p-rolle-unterkunft
+//       (out.panneau_suche_present / out.lignes) ; il ne peut ni confirmer ni
+//       infirmer que les 7 autres profils voient la meme chose, et ne doit
+//       jamais pretendre l'avoir fait. La verification des 7 autres profils
+//       (le meme garde-fou applique a chacune de leurs lignes) est a router
+//       vers les lignes qui tiennent ces comptes -- voir COORDINATION.md.
 // ============================================================
 import { chromium } from "@playwright/test";
 import { writeFileSync } from "node:fs";
@@ -67,7 +105,14 @@ async function main() {
   const executablePath = resoudreCheminChromium();
   const browser = await chromium.launch(executablePath ? { headless: true, executablePath } : { headless: true, channel: "chrome" });
   const hotes = supabaseHosts();
-  const out = { quand: new Date().toISOString(), konto: "p-rolle-unterkunft", staging: true };
+  const out = {
+    quand: new Date().toISOString(),
+    konto: "p-rolle-unterkunft",
+    staging: true,
+    portee_profil: "mesure sous p-rolle-unterkunft SEUL (regle campagne : jamais un autre compte). " +
+      "Ne demontre donc rien sur les 7 autres profils qui tiennent aussi la vue \"unterkunft\" " +
+      "(lot B, RELECTURE-O6-A15-01, trouvaille 3) -- a router vers les lignes qui tiennent ces comptes.",
+  };
   let c;
   try {
     c = await ouvrirCompte(browser, "p-rolle-unterkunft", { pfad: "/unterkunft" });
@@ -99,6 +144,9 @@ async function main() {
 
     if (panneauPresent) {
       out.titre_section = await section.textContent().catch(() => null);
+      out.titre_attendu_en_allemand_meme_hors_de = "lot B (RELECTURE-O6-A15-01, trouvaille 1) : titre/explication/pastille " +
+        "absents des dictionnaires fr/en/tr/pl/ro -- allemand attendu ici quelle que soit la langue du compte ; " +
+        "ecart deja route, pas une nouvelle preuve a batir depuis ce champ.";
       const lignes = c.page.locator('[data-anker="unterkunft.uebersicht.suche.zeile"]');
       const n = await lignes.count().catch(() => 0);
       out.lignes_count = n;
