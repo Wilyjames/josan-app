@@ -5732,3 +5732,49 @@ simplement AUCUNE case où poser le geste.
 Schicht possible le 23.10.2026 sur un chantier existant de KW43 (Mo/
 Di/Mi seulement) ; rien inventé ; décision d'ouvrir un jour laissée à
 la coordination.**
+
+## 23.10, 05 h 15 UTC (réel) — Fuhrpark : balayage scripts — 23 confirmés + 21 plausibles à borner
+
+Travail sans connexion, lecture seule, sur consigne du coordinateur.
+Balayé `scripts/sim5/*.mjs` sur `origin/sim5/kampagne` (114 occurrences
+brutes de `fullPage: true`), trié par écran réellement navigué avant la
+capture. **Rien corrigé chez les autres lignes**, rapport seulement.
+
+**CONFIANCE HAUTE — écran de liste de personnes confirmé :**
+- Volet Unbestätigt (la source de l'incident Andrei Popescu) :
+  `_restaure-andrei-popescu.mjs:54`, `_restaure-andrei-v2.mjs:37,45,54,63`,
+  `_verif-urgence-andrei-popescu.mjs:67`, `_recon-s028-s034.mjs:84`,
+  `creneau-chefin-s028-s034-ch25.mjs:81,106,125`
+- Liste Anträge (`/antr`, multi-salariés) : `_chap8-s037-s039-s041.mjs:282,289`,
+  `chap2-absences-impact-paie.mjs:64`, `qm-minicreneau-a-urlaub.mjs:67`,
+  `qm-creneau11.mjs:102`, `chap8-9-semis-absences.mjs:145`
+- Liste Abwesenheiten : `chap2-absences-impact-paie.mjs:75`
+- Matrices paie multi-salariés : `chap2-absences-impact-paie.mjs:125,135`,
+  `chap2-absences-impact-paie-v2.mjs:119`
+- Tableau Urlaubsverwaltung (`table.tbl.vw-tbl tbody tr`, une ligne par
+  salarié, vérifié au marquage) : `couverture-wortlaut-bureau.mjs:337`
+- File Tankanfragen/fuel multi-salariés : `qm-minicreneau-a-urlaub.mjs:76`,
+  `qm-creneau11.mjs:93`
+
+**PLAUSIBLE, NON CONFIRMÉ** (tableau Wochenplan : les lignes du tableau
+sont des noms de Baustelle, pas de salarié, d'après le marquage vérifié —
+mais un Kasten ouvert peut révéler le personnel affecté) :
+`_cartographie-tmp.mjs:52`, `_mesure-b-e-tmp.mjs:120`,
+`_recon-s028-s034.mjs:65`, `_relais-combine-tmp.mjs:235`,
+`creneau-chefin-s028-s034-ch25.mjs:71`,
+`chap14-fa-ambigu-lager-abgleich.mjs:82` (rapprochement par nom),
+`qm-sweep-coordinateur.mjs:61,214` (registre Abweichungen, champ
+« erfasst von » possible), `balayage-s1ma-ecrans.mjs:71` (balayage
+générique de tout le menu MA, risque diffus) ; et le groupe Wochenplan
+chap6 (même motif de tableau, 8 fichiers) :
+`chap6-def-g-creer-baustelle.mjs:83`, `chap6-kw48-retrait-complet.mjs:57,70`,
+`chap6-kw48-toast.mjs:60`, `chap6-nettoyer-orphelin.mjs:27,51`,
+`chap6-s027-bis-repose-kw45.mjs:123`,
+`chap6-s027-creer-baustellen.mjs:85,114,234`,
+`chap6-test-bouton-haut.mjs:33`, `chap6-verif-kw48.mjs:28`.
+
+**Écarté** (vue mono-sujet, réglages, graphiques coûts, déjà scopé) :
+`/profil`, `ma-tab-plan`, diagnostics `/material`, checklist/contrôle QM
+Bau-Postfach, réglages `/stamm` dokumentregel, graphiques coûts (ch25).
+
+**Fuhrpark : balayage scripts — 23 confirmés + 21 plausibles à borner.**
