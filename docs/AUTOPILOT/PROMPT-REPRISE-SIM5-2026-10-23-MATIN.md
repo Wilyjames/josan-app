@@ -1,4 +1,4 @@
-# PROMPT DE REPRISE — SIM5, 23.10.2026 (à jour 10 h 55 Berlin : trains 2 et 3 EN PRODUCTION ; suite du train 4 ROUGE, 50 tests — §13 l_état, §14 le triage et les décisions)
+# PROMPT DE REPRISE — SIM5, 23.10.2026 (à jour 10 h 55 Berlin : trains 2 et 3 EN PRODUCTION ; suite du train 4 ROUGE, 50 tests — §13 l'état, §14 le triage et les décisions)
 
 > **Colle ce fichier entier comme premier message dans la nouvelle fenêtre** (autre compte).
 > Il est écrit pour être exécuté tel quel : il dit l'état, les règles, et le prochain geste.
@@ -597,7 +597,7 @@ Les 50 tests, nommés (fichier > describe > test) :
      - 030000 : sans `concurrently` ;
      - 040000.
   5. Alors seulement, la coordination principale pose (staging, puis production). Le coordinateur ne pose jamais.
-- Le coordinateur de l'ancien compte n'a PAS commencé ces réparations, pour économiser l'usage de Wilfrid. Tout part du §13 et de ce paragraphe.
+- Le coordinateur de l'ancien compte n'a PAS commencé ces réparations, pour économiser l'usage de Wilfrid. Tout part du §13 (l'état), du §14 (le triage et les décisions) et de ce paragraphe.
 
 ---
 
