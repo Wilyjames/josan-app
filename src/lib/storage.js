@@ -1790,7 +1790,7 @@ export function spiegelVergessen(){
 //  refusée POUR DE BON. Un refus définitif se dit à l'appelant. »
 //
 //  ET LA MAISON SAVAIT DÉJÀ LE RECONNAÎTRE : `istRechtRefus`
-//  (`src/data/repositories/planung.js:436-441`) le fait par `42501` OU
+//  (`src/data/repositories/planung.js:506-511`) le fait par `42501` OU
 //  « Keine Berechtigung ». Deux prédicats pour un même refus, et c'était le
 //  plus permissif qui gardait la saisie en otage. Ils disent maintenant la
 //  même chose — le banc le vérifie cas par cas, les deux côte à côte.

@@ -11,7 +11,7 @@
 //  relayée — je n'ai pas accès au staging).
 //
 //  CE QUI EST DÉJÀ ÉTABLI, ET QUE JE NE REFAIS PAS. La note d'O1
-//  (9d317842b) a vérifié SUR L'ACTE que `planung.js:804` est bien la ligne
+//  (9d317842b) a vérifié SUR L'ACTE que `planung.js:876` est bien la ligne
 //  (`readWeek` → `tabellenAbgleichen:510` → `tabellenSchreiben:513`, une
 //  écriture sur un chemin de LECTURE) et que cette écriture ne peut pas, à
 //  elle seule, vider l'écran : `:511` ne part que si le KV diffère, `:519-522`

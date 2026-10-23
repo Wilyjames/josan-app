@@ -134,7 +134,7 @@
 //
 //  ET AUCUN VERDICT NE SE PREND PLUS SUR UN TOAST TRADUIT (17.09.2026).
 //  Trois ancres de ce lot jugeaient sur le texte d un toast qui passe par
-//  `tt()` : « Erinnerung gesendet » (UnbestaetigtBoard.jsx:190), « Rückmeldung
+//  `tt()` : « Erinnerung gesendet » (UnbestaetigtBoard.jsx:201), « Rückmeldung
 //  erfasst — wartet auf Validierung … » (l.212) et « Schichten übernommen »
 //  (l.249). Sous un compte rendu en turc, en polonais ou en roumain, les
 //  trois rendaient un rouge faux, et l en-tete de ce fichier promettait le
@@ -1716,7 +1716,7 @@ const boardLesen = (page) => page.evaluate(() => {
       chips: [...r.querySelectorAll(".ub-name .ub-chip")].map(n),
       // Le nombre d ATTENTES de la ligne, lu par la CLASSE des puces et leur
       // chiffre : `rot` = offen, `orange` = unsicher / neu zu bestätigen
-      // (UnbestaetigtBoard.jsx:313-316). `rot2` (abgelehnt) n est pas une
+      // (UnbestaetigtBoard.jsx:324-316). `rot2` (abgelehnt) n est pas une
       // attente, `blau` (neu seit Bestätigung) redit une des autres. Le mot
       // est traduit, la classe et le chiffre ne le sont pas.
       wartend: [...r.querySelectorAll(".ub-name .ub-chip")]
@@ -3966,7 +3966,7 @@ export const GESTE = {
   //  S30 · Bestätigungen — « ⏰ Alle erinnern »
   //
   //  LE GESTE PASSE PAR UNE QUESTION : `frage()` nomme tous les
-  //  destinataires (UnbestaetigtBoard.jsx:176-181). Un clic qui ouvre une
+  //  destinataires (UnbestaetigtBoard.jsx:187-192). Un clic qui ouvre une
   //  boite ne rend ni erreur ni compte : on CONFIRME, puis on relit.
   //
   //  CE QU ON RELIT, ET POURQUOI C EST LE COMPTE (17.09.2026). La `stufe`
@@ -3974,24 +3974,24 @@ export const GESTE = {
   //  Des le troisieme rappel la classe reste `ub-stufe s3` et ne bouge plus.
   //  Le second temoin — la simple presence du mot « erinnert » — ne detectait
   //  que le passage de « aucun rappel » a « au moins un », et ce mot passe
-  //  par `tt()` (UnbestaetigtBoard.jsx:339). Sur un board deja relance deux
+  //  par `tt()` (UnbestaetigtBoard.jsx:350). Sur un board deja relance deux
   //  fois — le cas du rejeu de cette ancre seule sur la meme semaine de
   //  travail, que l en-tete du lot annonce comme permis — un quatrieme
   //  rappel bel et bien enregistre ne changeait ni la classe ni le mot, et
   //  l ancre rendait FAIL « aucune ligne ne voit sa stufe monter ».
   //  ON LIT DONC LE NOMBRE : le jeton rend « Stufe 3 · 4× erinnert »
-  //  (UnbestaetigtBoard.jsx:338-340) et le `4` vient de
+  //  (UnbestaetigtBoard.jsx:349-351) et le `4` vient de
   //  `z.erinnerungen.length`, qui ne plafonne pas. Le « × » est litteral dans
   //  le gabarit : aucune langue ne le traduit. La classe reste un temoin
   //  valable pour les stufes 1 et 2, et l un OU l autre suffit.
   //
   //  LE TOAST NE JUGE PLUS. « Erinnerung gesendet » passe par `tt()`
-  //  (UnbestaetigtBoard.jsx:190) : sous un compte rendu en turc, en polonais
+  //  (UnbestaetigtBoard.jsx:201) : sous un compte rendu en turc, en polonais
   //  ou en roumain, le motif ecrit en dur rendait un rouge faux. Il est
   //  releve dans `lu`, il ne pese plus dans le verdict.
   //
   //  LES ONGLETS wa.me. Pour chaque homme JOIGNABLE, l app ouvre un lien
-  //  wa.me pre-rempli dans un onglet (UnbestaetigtBoard.jsx:192-193). On
+  //  wa.me pre-rempli dans un onglet (UnbestaetigtBoard.jsx:203-204). On
   //  remplace `window.open` par un compteur AVANT le clic : on mesure alors
   //  exactement ce que la fonction demande d ouvrir, sans laisser quinze
   //  onglets derriere nous. Le monde VT2609 ne pose aucun telephone sur ses
@@ -4034,16 +4034,16 @@ export const GESTE = {
     const vorher = wart.board;
     if (imFenster && (!vorher || !(vorher.zeilen || []).length)) {
       return { statut: "BLOCKED", lu: { woche: w, board: vorher, schluss: true },
-        grund: `sequence finale : le board de la semaine affichee ne porte aucune ligne en attente en ${wart.gewartet_s} s : « ⏰ Alle erinnern » n apparait que s il reste des gens a relancer (zuErinnern.length > 0, UnbestaetigtBoard.jsx:296)` };
+        grund: `sequence finale : le board de la semaine affichee ne porte aucune ligne en attente en ${wart.gewartet_s} s : « ⏰ Alle erinnern » n apparait que s il reste des gens a relancer (zuErinnern.length > 0, UnbestaetigtBoard.jsx:307)` };
     }
     if (!imFenster && (!vorher || !vorher.zeilen.some((z) => istBeName(z.name)))) {
       return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen, offen: k.offen }, board: vorher },
-        grund: `aucun homme du Kasten du lot (${JSON.stringify(k.namen)}) n est en attente sur le board de la semaine affichee en ${wart.gewartet_s} s, alors que sa carte en compte ${k.offen} : le bouton « ⏰ Alle erinnern » n apparait que s il reste des gens a relancer (zuErinnern.length > 0, UnbestaetigtBoard.jsx:296)` };
+        grund: `aucun homme du Kasten du lot (${JSON.stringify(k.namen)}) n est en attente sur le board de la semaine affichee en ${wart.gewartet_s} s, alors que sa carte en compte ${k.offen} : le bouton « ⏰ Alle erinnern » n apparait que s il reste des gens a relancer (zuErinnern.length > 0, UnbestaetigtBoard.jsx:307)` };
     }
     const fremde = imFenster ? [] : fremdeZeilen(vorher);
     if (fremde.length) {
       return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen }, unsere: vorher.zeilen.filter((z) => istBeName(z.name)).map((z) => z.name), fremde },
-        grund: `« ⏰ Alle erinnern » relance TOUT le board d un seul clic (alleErinnern, UnbestaetigtBoard.jsx:167-198) ; sur cette semaine ${fremde.length} homme(s) qui ne sont pas du lot attendent encore (${JSON.stringify(fremde.slice(0, 6))}) et recevraient un cran d escalade et une Mitteilung. Regle du 13.09 : on ne touche pas un objet de la campagne ; le geste n est pas joue.` };
+        grund: `« ⏰ Alle erinnern » relance TOUT le board d un seul clic (alleErinnern, UnbestaetigtBoard.jsx:178-209) ; sur cette semaine ${fremde.length} homme(s) qui ne sont pas du lot attendent encore (${JSON.stringify(fremde.slice(0, 6))}) et recevraient un cran d escalade et une Mitteilung. Regle du 13.09 : on ne touche pas un objet de la campagne ; le geste n est pas joue.` };
     }
     // 24.09.2026 — UN HOMME DU LOT PEUT ETRE AUSSI UN HOMME DE LA CAMPAGNE.
     // La relance vaut pour l HOMME ENTIER : le message liste toutes ses
@@ -4061,7 +4061,7 @@ export const GESTE = {
       return { statut: "BLOCKED", lu: { woche: w, kasten: { titel: k.titel, namen: k.namen }, unsere: vorher.zeilen.filter((z) => istBeName(z.name)).map((z) => z.name), gemischt, fremd_offen: ZUSTAND.fremdOffen ? [...ZUSTAND.fremdOffen] : null },
         grund: ZUSTAND.fremdOffen === null
           ? "« ⏰ Alle erinnern » relance l homme entier ; l etat de confirmation des cartes de la campagne de cette semaine ne se lit pas sur le plan (aucun nom vert bst-nm-gruen en 15 s : les confirmations ne sont pas chargees, tout y est encore rouge) : on ne peut pas prouver qu aucun homme du lot n attend aussi une Schicht de la campagne, le geste n est pas joue"
-          : `« ⏰ Alle erinnern » relance l homme entier (erinnerText et rueckRepository.erinnern, UnbestaetigtBoard.jsx:164-168, 224) ; ${JSON.stringify(gemischt)} sont sur le Kasten du lot MAIS attendent aussi une Schicht de la campagne sur cette semaine (nom en rouge ou orange sur une autre carte du plan) : la relance porterait sur cette Schicht-la et monterait leur cran. Regle du 13.09 : le geste n est pas joue.` };
+          : `« ⏰ Alle erinnern » relance l homme entier (erinnerText et rueckRepository.erinnern, UnbestaetigtBoard.jsx:175-179, 224) ; ${JSON.stringify(gemischt)} sont sur le Kasten du lot MAIS attendent aussi une Schicht de la campagne sur cette semaine (nom en rouge ou orange sur une autre carte du plan) : la relance porterait sur cette Schicht-la et monterait leur cran. Regle du 13.09 : le geste n est pas joue.` };
     }
 
     // Le compteur d onglets wa.me, pose AVANT le clic.
@@ -4109,7 +4109,7 @@ export const GESTE = {
     });
 
     // LE COMPTE DE RAPPELS D UNE LIGNE : « Stufe 3 · 4× erinnert » → 4. Le
-    // « × » est litteral dans le gabarit (UnbestaetigtBoard.jsx:339), le mot
+    // « × » est litteral dans le gabarit (UnbestaetigtBoard.jsx:350), le mot
     // qui le suit est traduit — on ne lit donc que le chiffre. Une ligne sans
     // rappel ne porte pas la mention du tout : c est zero, pas « inconnu ».
     const erinnerZahl = (txt) => { const m = /(\d+)\s*×/.exec(String(txt || "")); return m ? +m[1] : 0; };
@@ -4150,7 +4150,7 @@ export const GESTE = {
         nachher: nachher ? stufeVon(nachher, vorher.zeilen[0].name) : null,
         nachher_erinnert: nachher ? zahlVon(nachher, vorher.zeilen[0].name) : null,
       } : null,
-      toast_nicht_beweiskraeftig: "« Erinnerung gesendet » passe par tt() (UnbestaetigtBoard.jsx:190) : le toast est releve ici, il ne pese pas dans le verdict. La preuve est la montee du COMPTE de rappels, qui ne plafonne pas.",
+      toast_nicht_beweiskraeftig: "« Erinnerung gesendet » passe par tt() (UnbestaetigtBoard.jsx:201) : le toast est releve ici, il ne pese pas dans le verdict. La preuve est la montee du COMPTE de rappels, qui ne plafonne pas.",
       andere_seite: "chaque homme recoit une App-Mitteilung dans SA langue (ttFor) ; ce lauf ne joue pas les comptes Mitarbeiter, le fait est prouve ici par la montee du compte de rappels",
     };
 
@@ -4174,7 +4174,7 @@ export const GESTE = {
   //  « erfasst von ».
   //
   //  ET LE TOAST NE JUGE PAS. « Rückmeldung erfasst — wartet auf Validierung
-  //  durch die Einsatzleitung » passe par `tt()` (UnbestaetigtBoard.jsx:212) :
+  //  durch die Einsatzleitung » passe par `tt()` (UnbestaetigtBoard.jsx:223) :
   //  il est releve dans `lu`. Le verdict tient a l entree neuve dans `.ub-rk`,
   //  a sa pastille verte et au motif qui s y relit.
   //
@@ -4252,7 +4252,7 @@ export const GESTE = {
       zeile_bleibt_offen: nachher ? (nachher.zeilen || []).some((z) => z.name === name) : null,
       gewartet_s: nach.gewartet_s,
       nichts_angewendet: "l erfassen n applique RIEN au plan : la reponse attend la validation (befehle.js, rueckmeldungErfassen)",
-      toast_nicht_beweiskraeftig: "« Rückmeldung erfasst — wartet auf Validierung … » passe par tt() (UnbestaetigtBoard.jsx:212) : le toast est releve ici, il ne pese pas dans le verdict. La preuve est l entree neuve dans la file .ub-rk, sa pastille verte et le motif qui s y relit.",
+      toast_nicht_beweiskraeftig: "« Rückmeldung erfasst — wartet auf Validierung … » passe par tt() (UnbestaetigtBoard.jsx:223) : le toast est releve ici, il ne pese pas dans le verdict. La preuve est l entree neuve dans la file .ub-rk, sa pastille verte et le motif qui s y relit.",
       verlauf_whatsapp_rueckmeldung_erfasst: "la ligne est ecrite par le repository ; l ecran Verlauf n est pas dans le menu de ce profil",
     };
 
@@ -4282,7 +4282,7 @@ export const GESTE = {
   //  Le troisieme est le seul qui prouve que la reponse a ete APPLIQUEE au
   //  plan ; les deux premiers ne prouveraient qu un changement d etat de la
   //  file. Le toast « N Schichten übernommen » passe par `tt()`
-  //  (UnbestaetigtBoard.jsx:249) : il est releve dans `lu`, il ne juge pas —
+  //  (UnbestaetigtBoard.jsx:260) : il est releve dans `lu`, il ne juge pas —
   //  sinon un compte rendu en turc ou en polonais rendrait un rouge faux.
   // ----------------------------------------------------------
   "einsatzleiter-unbest-valider": async (page, o, g) => {
@@ -4461,8 +4461,8 @@ export const GESTE = {
       noch_unbestaetigt: nochImBoard,
       gewartet_s: nach.gewartet_s,
       andere_seite: "le statut de confirmation de l homme passe vert dans le plan, comme s il avait repondu lui-meme ; la preuve prise ici est sa couleur sur la place visee et sa SORTIE (ou le compte qui baisse) au board des non confirmes",
-      letzte_entscheidung_gilt: "un Mitarbeiter peut toujours repondre lui-meme apres coup et ecraser cette validation (UnbestaetigtBoard.jsx:502)",
-      toast_nicht_beweiskraeftig: "« N Schichten übernommen » passe par tt() (UnbestaetigtBoard.jsx:249) : le toast est releve ici, il ne pese pas dans le verdict. La preuve de l application au plan est la couleur de la place, la SORTIE de l homme du board des non confirmes (ou son compte qui baisse), celle de l entree hors de la file par son motif, et sa classe « validiert » a l historique.",
+      letzte_entscheidung_gilt: "un Mitarbeiter peut toujours repondre lui-meme apres coup et ecraser cette validation (UnbestaetigtBoard.jsx:513)",
+      toast_nicht_beweiskraeftig: "« N Schichten übernommen » passe par tt() (UnbestaetigtBoard.jsx:260) : le toast est releve ici, il ne pese pas dans le verdict. La preuve de l application au plan est la couleur de la place, la SORTIE de l homme du board des non confirmes (ou son compte qui baisse), celle de l entree hors de la file par son motif, et sa classe « validiert » a l historique.",
     };
 
     const fehler = [];
@@ -4607,7 +4607,7 @@ export const GESTE = {
       historie,
       noch_unbestaetigt: nochImBoard,
       gewartet_s: nach.gewartet_s,
-      kein_rueckweg: "aucune porte de retour pour un Verwerfen : la file ne repropose jamais l entree, la reponse doit etre ressaisie (UnbestaetigtBoard.jsx:255-282)",
+      kein_rueckweg: "aucune porte de retour pour un Verwerfen : la file ne repropose jamais l entree, la reponse doit etre ressaisie (UnbestaetigtBoard.jsx:266-293)",
     };
 
     const fehler = [];

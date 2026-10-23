@@ -1550,7 +1550,7 @@ export const GESTE = {
         lu: { ...vorher, woche: w.spanne },
         grund: `le Planungs-Fall « ${ziel.kopf} » est affiché mais ne porte aucun bouton : `
           + "« ✓ Als entschieden markieren » ne se rend que sous `darf` (droit d'écriture du domaine "
-          + "« bestaetigung », UnbestaetigtBoard.jsx:544). Le compte joué n'a donc pas ce domaine.",
+          + "« bestaetigung », UnbestaetigtBoard.jsx:558). Le compte joué n'a donc pas ce domaine.",
       };
     }
 

@@ -17,11 +17,11 @@
 //   App.jsx:9810  `setP` -> `mut(w=>Object.assign(w.blocks[bi].pers[pi].perDay[d], e.patch))`
 //   App.jsx:2421  `updateWeek` -> `saveWeekDebounced(w)`
 //   App.jsx:2377  `saveT.plane` -> `planungRepository.writeWeekZusammengefuehrt`
-//   planung.js:836 `writeWeekZusammengefuehrt`, et c est la que tout se joue.
+//   planung.js:908 `writeWeekZusammengefuehrt`, et c est la que tout se joue.
 //
 //  TROIS SORTIES, ET UNE SEULE N ECRIT RIEN DU TOUT :
 //   ① `planBasis` absent -> `wocheSchreiben` (ecrit).
-//   ② `unveraendert` (planung.js:860) -> `return { gespeichert: false }`
+//   ② `unveraendert` (planung.js:932) -> `return { gespeichert: false }`
 //      SANS appeler `wocheSchreiben`. Ni table, NI KV.
 //   ③ le chemin normal -> `wocheSchreiben` (ecrit).
 //  La sortie ② est la SEULE qui explique les DEUX faits a la fois : zero
@@ -31,7 +31,7 @@
 //  revenu. Il n est pas revenu.
 //
 //  ET LA GARDE DE CETTE SORTIE NE COUVRE PAS CE CAS-LA. `!_kvOffen.has(tag)`
-//  vient du correctif d O3 du 22.10 sur CE MEME ecart (planung.js:485) : il
+//  vient du correctif d O3 du 22.10 sur CE MEME ecart (planung.js:555) : il
 //  marque le tag quand l ecriture KV ATTEND ENCORE dans la file hors-ligne.
 //  Mesure : sur un succes, `quittung()` fait `_kvOffen.delete(tag)`. Donc la
 //  garde protege d une ecriture KV EN ATTENTE ou RATEE, jamais d une

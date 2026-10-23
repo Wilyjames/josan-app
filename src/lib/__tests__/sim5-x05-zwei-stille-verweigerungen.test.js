@@ -53,7 +53,7 @@
 //  serveur a dit NON.
 //
 //  Et la maison sait deja le reconnaitre : `istRechtRefus`
-//  (planung.js:436-441) le fait par `42501` OU « Keine Berechtigung ». DEUX
+//  (planung.js:506-511) le fait par `42501` OU « Keine Berechtigung ». DEUX
 //  PREDICATS POUR UN MEME REFUS, et c est le plus permissif qui garde la
 //  saisie en otage.
 // ============================================================

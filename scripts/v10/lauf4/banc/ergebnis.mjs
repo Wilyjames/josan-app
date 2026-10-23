@@ -189,7 +189,7 @@ export async function aufrufen(fn, args) {
 //  (insécable, fine, tabulation) ramenés à une espace simple, les guillemets
 //  de toute famille („ " « » ‚ ' ' ") ramenés au guillemet droit, et les
 //  références de source collées dans le texte (« (src/modules/x.js:12) »,
-//  « [planung.js:845] ») retirées, parce qu'un numéro de ligne appartient à un
+//  « [planung.js:917] ») retirées, parce qu'un numéro de ligne appartient à un
 //  arbre et pas au message.
 const TIRETS = /[\u2010-\u2015\u2212\u2043-]/g;
 const ESPACES = /[\s\u00a0\u2000-\u200b\u202f\u205f\u3000]+/g;

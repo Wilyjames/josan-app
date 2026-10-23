@@ -9,8 +9,8 @@
 //  LE MAGASIN NE MASQUE RIEN — c'est mesure, et c'est a son honneur.
 //  `belegErgaenzen` (repository.js:1301) SOMME les montants, UNIT les
 //  fichiers, CONCATENE les tickets OCR et ne porte au compte que le delta ;
-//  `LeitstandBelege.jsx:135` lit le PLURIEL avec repli sur le singulier et
-//  pose un lien PAR fichier ; `LeitstandBelege.jsx:153` affiche chaque
+//  `LeitstandBelege.jsx:159` lit le PLURIEL avec repli sur le singulier et
+//  pose un lien PAR fichier ; `LeitstandBelege.jsx:177` affiche chaque
 //  ticket. Rien a corriger de ce cote.
 //
 //  LE RESUME, LUI, PERD UNE PIECE. `tankbelegeLeitstand` (logic.js:1402)

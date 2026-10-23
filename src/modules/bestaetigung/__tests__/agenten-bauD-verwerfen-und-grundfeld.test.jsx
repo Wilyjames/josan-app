@@ -2,7 +2,7 @@
 //  RONDE DES AUDITS · 04.09.2026 — CONSTRUCTION D (bestaetigung).
 //
 //  A1-20 (`audit-bestaetigung-kacheln-2026-09-04.md`) :
-//    `UnbestaetigtBoard.jsx:179` — « ✕ Verwerfen » appelait
+//    `UnbestaetigtBoard.jsx:190` — « ✕ Verwerfen » appelait
 //    `rueckRepository.verwerfen({id, entschiedenVon})` SANS RIEN DEMANDER.
 //    Ce qui part est la réponse d'un Mitarbeiter, recueillie au téléphone ou
 //    par WhatsApp — souvent la seule trace de ce qu'il a dit. Le registre la
@@ -10,12 +10,12 @@
 //    corbeille (§0.3 de l'audit).
 //
 //  Audit des champs, territoire 6 :
-//    `UnbestaetigtBoard.jsx:290-294` et `SchichtBestaetigung.jsx:93-95` — le
+//    `UnbestaetigtBoard.jsx:301-305` et `SchichtBestaetigung.jsx:93-95` — le
 //    MÊME champ, écrit deux fois : un `<input>` mono-ligne `maxLength=140`
 //    pour un motif, avec le placeholder pour seule étiquette.
 //
 //  Audit des cadres, § confort :
-//    `UnbestaetigtBoard.jsx:253-257` — un `.kf-chip` portant une phrase de
+//    `UnbestaetigtBoard.jsx:264-268` — un `.kf-chip` portant une phrase de
 //    relance de ~140 caractères en majuscules. Un jeton porte un ÉTAT.
 //
 //  CE QUE CE BANC RENDD VRAIMENT. `SchichtBestaetigung` ne dépend que de ses

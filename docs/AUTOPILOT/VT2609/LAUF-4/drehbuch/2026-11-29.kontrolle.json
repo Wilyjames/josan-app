@@ -24668,7 +24668,7 @@
      "grund": "G5",
      "bedeutung": "Der Grund wird AM BILDSCHIRM verlangt (Knopf tot, solange das Feld leer ist — im Tor nachgeprüft): das Tor schreibt ihn mit, schweigt aber nicht, wenn das Wort fehlt — sonst erführe der Betroffene die Entscheidung nie (n°237)",
      "ergebnis": "ok",
-     "erwartung": "G5 : l'écran exige le motif (frage avec eingabe pflicht, bouton OK mort tant que le champ est vide, src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:364), la porte écrit quand même sans : entscheid_grund vaut null"
+     "erwartung": "G5 : l'écran exige le motif (frage avec eingabe pflicht, bouton OK mort tant que le champ est vide, src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:375), la porte écrit quand même sans : entscheid_grund vaut null"
     }
    ],
    "deckt": [
@@ -24681,7 +24681,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "MISSING REASON (G5) de rueckRepository.verwerfen : G5 : l'écran exige le motif (frage avec eingabe pflicht, bouton OK mort tant que le champ est vide, src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:364), la porte écrit quand même sans : entscheid_grund vaut null",
+   "text": "MISSING REASON (G5) de rueckRepository.verwerfen : G5 : l'écran exige le motif (frage avec eingabe pflicht, bouton OK mort tant que le champ est vide, src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:375), la porte écrit quand même sans : entscheid_grund vaut null",
    "rezept": {
     "schirm": "unbest",
     "ankerVorschlag": [

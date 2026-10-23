@@ -25,7 +25,7 @@
 //    juste : on n'y touche pas.
 //
 //  Audit des cadres, points 5 et 6 :
-//    `AdressenErfassen.jsx:99` et `:116` — 190 px FIXES sur un nom de
+//    `AdressenErfassen.jsx:168` et `:185` — 190 px FIXES sur un nom de
 //    chantier / de personne, dans un `<label>` flex SANS repli.
 // ============================================================
 import { describe, it, expect } from "vitest";
