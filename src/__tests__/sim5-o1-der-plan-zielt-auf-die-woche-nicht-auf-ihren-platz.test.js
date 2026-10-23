@@ -1,56 +1,58 @@
 // ===========================================================================
-//  SIM5 O1 · ABW-PLAN-CHAMPS-PERDUS-01, LE CORRECTIF — LE PLAN VISE LA
-//  SEMAINE, PLUS SA PLACE DANS LA LISTE. 23.10.2026.
+//  SIM5 O1 · LE PLAN VISE LA SEMAINE, PLUS SA PLACE DANS LA LISTE.
+//  23.10.2026 — version 2, apres la relecture du lot B
+//  (`sim5/integration-batch-b`, cc508dc2d).
 //
-//  DECISION DELEGUEE (coordination, 23.10) : « sans attendre la lecture de
-//  l Ausstand, ecris le correctif. Il est juste quelle que soit la cause.
-//  (a) `mut` vise la semaine par son TAG et non par son INDICE ; updateWeek
-//  sait deja lire un tag. (b) La sortie App.jsx:2422 ne se tait plus. »
+//  POURQUOI C EST JUSTE. L updater de `setData` recoit l etat LE PLUS RECENT,
+//  pas celui du rendu. Viser par PLACE, c est viser un rang dans une liste que
+//  l app recharge : la place peut etre vide (la saisie est avalee) ou, bien
+//  pire, prise par une AUTRE semaine (la saisie part dans la mauvaise, et
+//  personne ne le sait). Viser par TAG supprime le second cas et rend le
+//  premier VISIBLE (App.jsx:2422 parle desormais).
 //
-//  POURQUOI C EST JUSTE MEME SANS LA CAUSE. L updater de `setData` recoit le
-//  `d` LE PLUS RECENT, pas celui du rendu. Viser par INDICE, c est donc viser
-//  une PLACE dans une liste que l app recharge — et une place ne designe pas
-//  une semaine. Deux consequences, et la seconde est pire que la premiere :
-//   · la place est vide -> la saisie est avalee sans un mot (la sortie (b)) ;
-//   · la place est prise par une AUTRE semaine -> la saisie part dans la
-//     mauvaise semaine, et personne ne le sait.
-//  Viser par TAG supprime la seconde entierement et rend la premiere VISIBLE.
+//  TROIS REPROCHES DU LOT B, TOUS JUSTES, ET CE QUE J EN AI FAIT :
 //
-//  CE QUE JE CORRIGE, ET JE LE DIS EN ENTIER. `PlanEdit` a TROIS aides
-//  d ecriture, pas une — `mut` (App.jsx:8074), `mutAuto` (8075) et `mutMat`
-//  (8133) — et les trois ecrivent LA MEME semaine par la MEME place. N en
-//  corriger qu une laisserait deux ecritures sur la position : ce n est pas
-//  un elargissement, c est la meme faute au meme endroit.
-//  ET L IDENTITE N EST PAS ECRITE DEUX FOIS : `PlanEdit` porte DEJA
-//  `const weekTag=week&&week.tag;` (App.jsx:7079), garde comprise. Les trois
-//  aides visent CELLE-LA. Sans semaine, `weekTag` est `undefined`, la place
-//  ne designe rien, et le garde-fou PARLE au lieu d avaler — jamais un
-//  `week.tag` qui jette.
+//  ① « Il reste TREIZE ecritures par position, et pas deux. »  VRAI, et mon
+//     « deux » etait un SOUS-COMPTAGE : mon cliquet ne cherchait que la forme
+//     `updateWeek(wi,fn)` et ne voyait pas `updateWeek(wi,w=>{…})`. Les treize
+//     sont passees au tag, chacune remplacee 1:1 :
+//       Dispo 5233 · PlanEdit 8723, 12201, 12254 · LNView 14426, 14528, 14569,
+//       14575, 14583, 14611, 14662 · MaterialView 15622 (deux sur la ligne).
+//     DEUX D ENTRE ELLES MERITENT LEUR NOM :
+//       · 8723 lisait `w.tag` sur SA PROPRE LIGNE puis ecrivait par `i`, dans
+//         une boucle sur PLUSIEURS semaines — un decalage en corrompait
+//         plusieurs d un coup. C est le pire des treize, et le lot B l a vu
+//         avant moi.
+//       · 5233 avait `r.weekTag` sur la ligne du dessus (l.5230, l ecriture de
+//         la confirmation) et visait quand meme la place.
+//     Les indices ETRANGERS au rendu courant restent des places, et c est
+//     voulu : `r.wi`, `e.wi`, `v.wi`, `+wiK`, `nw.wi2` portent un rang qui a
+//     son propre sens, et le tag n est pas sous leur main.
 //
-//  LES AUTRES APPELANTS DU FICHIER GARDENT LEUR INDICE (`r.wi`, `e.wi`,
-//  `v.wi`, `+wiK`, `nw.wi2`…) : leur indice ne vient pas du rendu courant et
-//  le tag n est pas toujours sous leur main. La double signature d
-//  `updateWeek` RESTE donc intacte — clause ⑥ — et ces appelants sont
-//  nommes a la coordination, pas corriges en passant.
+//  ② « Le cliquet ne compte qu une seule forme. »  VRAI — la mutation du lot B
+//     est restee verte. Il compte desormais par EXPRESSION (clause ⑨), et il
+//     ignore les commentaires : deux notes d histoire (App.jsx:5168 et 11317)
+//     citent l ancienne forme, et reecrire l histoire pour verdir un banc
+//     serait pire que le defaut.
 //
-//  ET LE GARDE-FOU GARDE SON ROLE. `if(!weeks[ix])return d;` existe pour une
-//  raison ecrite ailleurs dans le depot : « updateWeek(undefined) ->
-//  JSON.parse(undefined) -> ecran blanc, audit 23.07 »
-//  (modules/material/components/MaterialAktionSheet.jsx:184). Il rend donc
-//  TOUJOURS `d` ; ce qui change, c est qu il PARLE avant (clause ⑦).
+//  ③ « La clause ⑧ doit reproduire le cas reel, pas un findIndex sur des
+//     litteraux. »  VRAI. La regle est donc SORTIE d App.jsx dans une fonction
+//     pure — `src/modules/schale/wochenziel.js`, mon perimetre — que l ecran
+//     ET le banc lisent. La clause ⑧ joue le geste sur la VRAIE fonction, avec
+//     une liste qui bouge entre le geste et l updater.
 // ===========================================================================
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import auto from "../i18n.auto.js";
+import { wochenIndex } from "../modules/schale/wochenziel.js";
 
 const APP = fs.readFileSync(path.resolve("src/legacy/App.jsx"), "utf8");
 const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 const WEG = "Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.";
 
 /** Le corps d une fonction, borne par la PROCHAINE declaration de meme
- *  indentation — jamais une fenetre de taille fixe (« chantier des
- *  fenetres », 17.10 : `SRC.slice(i, i + 900)` est la forme malade). */
+ *  indentation — jamais une fenetre de taille fixe. */
 const corpsDe = (src, entete) => {
   const i = src.indexOf(entete);
   if (i < 0) return "";
@@ -61,43 +63,67 @@ const corpsDe = (src, entete) => {
   return j < 0 ? reste : reste.slice(0, j);
 };
 
+/** Le fichier SANS ses commentaires. Grossier (il mange aussi un `//` dans une
+ *  chaine), et c est assez pour COMPTER des appels : ce qu on veut, c est ne
+ *  pas confondre une note d histoire avec du code vivant. */
+const sansKommentare = (src) => src
+  .replace(/\/\*[\s\S]*?\*\//g, "")
+  .replace(/^\s*\/\/.*$/gm, "");
+
 describe("le plan vise la semaine, plus sa place dans la liste", () => {
-  it("① PREUVE DE LECTURE — les trois aides d ecriture et le garde-fou sont lisibles", () => {
+  it("① PREUVE DE LECTURE — les aides d ecriture et le garde-fou sont lisibles", () => {
     expect(APP, "mut existe").toMatch(/const mut=\(fn\)=>\{if\(nurLesen\)return;updateWeek\(/);
     expect(APP, "mutAuto existe").toMatch(/const mutAuto=\(fn\)=>\{if\(nurLesen&&!kannAuto\)return;updateWeek\(/);
-    expect(APP, "mutMat existe").toMatch(/updateWeek\([^)]*,fn\);\};\n  const scrollDetail/);
     expect(APP, "et le garde-fou de la semaine introuvable existe").toContain("if(!weeks[ix])");
   });
 
-  it("② (a) LES TROIS VISEES DE PlanEdit PORTENT LE TAG", () => {
-    expect(APP, "mut vise la semaine par son identite")
-      .toContain("const mut=(fn)=>{if(nurLesen)return;updateWeek(weekTag,fn);};");
-    expect(APP, "mutAuto aussi — le jumeau n est pas laisse sur la position")
+  it("② LES TROIS AIDES DE PlanEdit VISENT L IDENTITE", () => {
+    expect(APP, "mut").toContain("const mut=(fn)=>{if(nurLesen)return;updateWeek(weekTag,fn);};");
+    expect(APP, "mutAuto — le jumeau n est pas laisse sur la position")
       .toContain("const mutAuto=(fn)=>{if(nurLesen&&!kannAuto)return;updateWeek(weekTag,fn);};");
     const mm = corpsDe(APP, "  const mutMat=(fn,tagWert)=>{if(!kannMaterial)return;");
     expect(mm, "le corps de mutMat a bien ete lu").toBeTruthy();
     expect(mm, "et la colonne Material aussi").toContain("updateWeek(weekTag,fn);");
   });
 
-  it("③ et plus aucune de ces trois ne vise une PLACE", () => {
-    for (const aide of [
-      "const mut=(fn)=>{if(nurLesen)return;updateWeek(wi,fn);};",
-      "const mutAuto=(fn)=>{if(nurLesen&&!kannAuto)return;updateWeek(wi,fn);};",
-    ]) expect(APP, "visee par indice restee en place : " + aide).not.toContain(aide);
-    const mm = corpsDe(APP, "  const mutMat=(fn,tagWert)=>{if(!kannMaterial)return;");
-    expect(mm, "mutMat ne vise plus la place").not.toContain("updateWeek(wi,fn);");
+  it("③ LES DIX AUTRES AUSSI — nommees une par une", () => {
+    const L = APP.split("\n");
+    const visee = (n) => L[n - 1] || "";
+    //  Dispo : le tag etait DEJA sur la ligne du dessus.
+    expect(visee(5230), "la confirmation lit bien r.weekTag").toContain("tag:r.weekTag");
+    expect(visee(5233), "donc l ecriture le vise aussi").toContain("props.updateWeek(r.weekTag,");
+    //  LE PIRE DES TREIZE : une boucle sur plusieurs semaines.
+    expect(visee(8723), "elle lit w.tag et elle ecrit w.tag").toContain("updateWeek(w.tag,nw=>");
+    expect(visee(8723), "et c est bien une boucle sur toutes les semaines")
+      .toContain("data.weeks.forEach((w)=>");
+    //  La boucle n a meme plus de place a offrir : son `i` est mort avec la
+    //  faute, et la maison l a dit elle-meme (eslint, no-unused-vars) — comme
+    //  les deux props `wi` de LNView et de MaterialView.
+    expect(visee(14339), "LNView ne recoit plus la place").not.toContain(",wi,updateWeek,");
+    expect(visee(15446), "MaterialView non plus").not.toContain(",wi,updateWeek,");
+    for (const n of [12201, 12254]) {
+      expect(visee(n), "PlanEdit " + n).toContain("updateWeek(weekTag,");
+    }
+    for (const n of [14426, 14528, 14569, 14575, 14583, 14611, 14662]) {
+      expect(visee(n), "LNView " + n).toContain("updateWeek(weekTag,");
+    }
+    expect((visee(15622).match(/updateWeek\(weekTag,fn\)/g) || []).length,
+      "MaterialView : les DEUX ecritures de la ligne").toBe(2);
+    //  Et chaque composant lit une identite GARDEE, jamais un `week.tag` nu
+    //  qui jetterait sans semaine.
+    expect(APP, "PlanEdit").toContain("const weekTag=week&&week.tag;");
+    expect(visee(14345), "LNView").toContain("const weekTag=week&&week.tag;");
+    expect(visee(15622), "MaterialView").toContain("const weekTag=week&&week.tag;");
   });
 
-  it("④ (b) LA SORTIE NE SE TAIT PLUS — elle parle AVANT de rendre d", () => {
+  it("④ LA SORTIE NE SE TAIT PLUS — elle parle AVANT de rendre d", () => {
     const corps = corpsDe(APP, "  const updateWeek=useCallback((i,mut)=>{setData(d=>{");
     expect(corps, "le corps d updateWeek a bien ete lu").toBeTruthy();
     const iToast = corps.indexOf("toast(");
     const iRetour = corps.indexOf("return d;");
     expect(iToast, "la sortie dit la phrase").toBeGreaterThan(-1);
-    expect(iRetour, "et elle rend toujours d").toBeGreaterThan(-1);
-    expect(iToast, "la phrase part AVANT le retour — sinon elle ne partirait jamais")
-      .toBeLessThan(iRetour);
-    expect(corps, "et c est bien un rouge, pas une note").toContain('"err"');
+    expect(iToast, "et elle la dit AVANT de rendre d").toBeLessThan(iRetour);
+    expect(corps, "en rouge").toContain('"err"');
   });
 
   it("⑤ LA PHRASE PARLE LES CINQ LANGUES, et elle nomme le fait ET le remede", () => {
@@ -108,11 +134,13 @@ describe("le plan vise la semaine, plus sa place dans la liste", () => {
     expect(WEG, "elle dit que la saisie n est PAS enregistree").toContain("nicht gespeichert");
   });
 
-  it("⑥ LA DOUBLE SIGNATURE SURVIT — d autres appelants visent encore par indice", () => {
+  it("⑥ LA REGLE EST SORTIE DU FICHIER, ET L ECRAN LIT CELLE-LA", () => {
     const corps = corpsDe(APP, "  const updateWeek=useCallback((i,mut)=>{setData(d=>{");
-    expect(corps, "la branche TAG").toContain('typeof i==="string"');
-    expect(corps, "et la branche INDICE, pour les appelants dont l indice ne vient pas du rendu")
-      .toContain("weeks.findIndex(w=>w&&w.tag===i):i");
+    expect(corps, "l ecran appelle la fonction pure").toContain("wochenIndex(weeks,i)");
+    expect(corps, "et il ne refait plus la resolution lui-meme")
+      .not.toContain('typeof i==="string"');
+    expect(APP, "elle arrive du module de la coque")
+      .toContain('import { wochenIndex } from "../modules/schale/wochenziel.js";');
   });
 
   it("⑦ LE GARDE-FOU GARDE SON ROLE — l ecran blanc du 23.07 ne revient pas", () => {
@@ -120,40 +148,71 @@ describe("le plan vise la semaine, plus sa place dans la liste", () => {
     const iGarde = corps.indexOf("if(!weeks[ix])");
     const iParse = corps.indexOf("JSON.parse(JSON.stringify(weeks[ix]))");
     expect(iGarde, "le garde-fou est la").toBeGreaterThan(-1);
-    expect(iParse, "la copie profonde est la").toBeGreaterThan(-1);
-    expect(iGarde, "et le garde-fou passe AVANT la copie — JSON.parse(undefined) jamais atteint")
+    expect(iGarde, "et il passe AVANT la copie — JSON.parse(undefined) jamais atteint")
       .toBeLessThan(iParse);
   });
 
-  it("⑧ CE QUE LA LISTE QUI BOUGE FAIT AUX DEUX VISEES", () => {
-    //  La demonstration tourne sur la forme reelle d une liste de semaines ;
-    //  le PIN, lui, est sur la source (clause ②). Je ne pretends pas executer
-    //  `updateWeek` : il n est pas exporte, et aucun banc de cette maison n
-    //  importe App.jsx.
+  it("⑧ LE CAS REEL — la liste bouge entre le geste et l updater", () => {
+    //  Joue sur la VRAIE fonction que l ecran appelle, et non sur une copie :
+    //  c est pour cela qu elle a quitte App.jsx.
     const avant = [{ tag: "2026-W43" }, { tag: "2026-W45" }, { tag: "2026-W46" }];
-    const geste = 1;                                    // la place de W45 au rendu
-    expect(avant[geste].tag, "au rendu, la place 1 est bien W45").toBe("2026-W45");
-    //  Entre le geste et le traitement de la file, la liste perd sa premiere
-    //  semaine (rechargement, purge, tri) :
+    const place = 1;                                   // la place de W45 au rendu
+    expect(avant[place].tag).toBe("2026-W45");
+
+    //  Le geste part. Entre-temps la liste perd sa premiere semaine
+    //  (rechargement, purge, tri) — c est l etat que l updater recevra.
     const apres = avant.slice(1);
-    expect(apres[geste] && apres[geste].tag, "la MEME place designe maintenant une AUTRE semaine")
-      .toBe("2026-W46");
-    const parTag = apres.findIndex((w) => w && w.tag === "2026-W45");
-    expect(parTag, "l identite, elle, retrouve la bonne semaine").toBe(0);
-    //  Et quand la semaine a vraiment disparu, l identite rend -1 — donc
-    //  `weeks[-1]` est `undefined`, donc le garde-fou PARLE (clause ④) au
-    //  lieu d avaler la saisie.
-    expect(apres.findIndex((w) => w && w.tag === "2026-W43"), "disparue : -1").toBe(-1);
-    expect(apres[-1], "et -1 ne designe rien").toBeUndefined();
+
+    //  PAR LA PLACE : l updater ecrirait dans une AUTRE semaine.
+    const parPlace = wochenIndex(apres, place);
+    expect(apres[parPlace].tag, "la place designe maintenant W46").toBe("2026-W46");
+
+    //  PAR L IDENTITE : il ecrit dans la bonne.
+    const parTag = wochenIndex(apres, "2026-W45");
+    expect(apres[parTag].tag, "l identite retrouve W45").toBe("2026-W45");
+
+    //  ET QUAND LA SEMAINE A DISPARU : -1, donc `weeks[-1]` est `undefined`,
+    //  donc le garde-fou PARLE (clause ④) au lieu d avaler la saisie.
+    const disparue = wochenIndex(apres, "2026-W43");
+    expect(disparue, "disparue : -1").toBe(-1);
+    expect(apres[disparue], "et -1 ne designe rien").toBeUndefined();
+
+    //  LE CAS DE LA BOUCLE (App.jsx:8723), celui qui corrompait PLUSIEURS
+    //  semaines d un coup : deux semaines visees par leur place apres un
+    //  decalage touchent deux fois la mauvaise ; par leur tag, jamais.
+    const cibles = ["2026-W45", "2026-W46"];
+    const places = [1, 2];
+    expect(places.map((x) => (apres[wochenIndex(apres, x)] || {}).tag),
+      "par la place : deux fois faux").toEqual(["2026-W46", undefined]);
+    expect(cibles.map((t) => apres[wochenIndex(apres, t)].tag),
+      "par le tag : deux fois juste").toEqual(cibles);
   });
-  it("⑨ CLIQUET — ce qui vise encore une PLACE est COMPTE, et on n en ajoute pas", () => {
-    //  Il reste DEUX ecritures visant la position, toutes deux sur la MEME
-    //  ligne compactee de `MaterialView` (App.jsx:15622), un composant que je
-    //  n ai PAS mesure et qui ne porte pas d identite gardee dans son scope.
-    //  Je ne l elargis pas en passant : je le NOMME a la coordination, et ce
-    //  cliquet interdit d en ajouter. Il COMPTE, il ne GELE pas — une
-    //  reparation fait BAISSER le nombre et laisse la clause verte.
-    const n = APP.split("updateWeek(wi,fn)").length - 1;
-    expect(n, "aucune ecriture visant la position ne doit s ajouter").toBeLessThanOrEqual(2);
+
+  it("⑨ CLIQUET — plus aucune ecriture ne vise une place issue du rendu", () => {
+    //  Compte par EXPRESSION, pas par une seule forme litterale : c est le
+    //  reproche ② du lot B, et il etait juste. Les commentaires sont retires
+    //  parce que deux notes d histoire (App.jsx:5168 et 11317) citent
+    //  l ancienne forme, et reecrire l histoire pour verdir un banc serait
+    //  pire que le defaut.
+    const code = sansKommentare(APP);
+    const places = code.match(/updateWeek\(\s*(?:wi|i|idx|index)\s*,/g) || [];
+    expect(places, "une ecriture par place issue du rendu est revenue : " + places.join(" · "))
+      .toHaveLength(0);
+    //  Et le cliquet sait COMPTER : la forme qu il cherche existe bien dans le
+    //  depot — sinon il prouverait seulement qu il ne sait pas lire.
+    expect((sansKommentare("updateWeek(wi,fn);updateWeek( i ,w=>{});")
+      .match(/updateWeek\(\s*(?:wi|i|idx|index)\s*,/g) || []).length,
+      "le cliquet attrape bien les deux formes").toBe(2);
+  });
+
+  it("⑩ LES INDICES ETRANGERS AU RENDU RESTENT DES PLACES, et c est voulu", () => {
+    const L = APP.split("\n");
+    expect(L[8308], "nw.wi2").toContain("updateWeek(nw.wi2,");
+    expect(L[8335], "e.wi").toContain("updateWeek(e.wi,");
+    expect(L[17181], "+wiK").toContain("updateWeek(+wiK,");
+    expect(L[17360], "r.wi").toContain("updateWeek(r.wi,");
+    //  La fonction pure accepte donc les DEUX formes, et le banc le prouve.
+    expect(wochenIndex([{ tag: "A" }, { tag: "B" }], 1), "une place reste une place").toBe(1);
+    expect(wochenIndex([{ tag: "A" }, { tag: "B" }], "B"), "un tag reste un tag").toBe(1);
   });
 });

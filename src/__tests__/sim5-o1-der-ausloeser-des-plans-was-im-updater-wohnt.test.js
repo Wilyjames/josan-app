@@ -57,6 +57,7 @@
 // ===========================================================================
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
+import { wochenIndex } from "../modules/schale/wochenziel.js";
 import path from "node:path";
 import { schreibFile } from "../lib/schreibfile.js";
 
@@ -129,8 +130,8 @@ describe("ABW-PLAN-CHAMPS-PERDUS-01 · le declencheur", () => {
 
   it("⑤ LA CIBLE DE L ECRITURE EST UN INDICE, QUAND LA PORTE SAIT LIRE UNE IDENTITE", () => {
     const corps = corpsDe(APP, "  const updateWeek=useCallback((i,mut)=>{setData(d=>{");
-    expect(corps, "updateWeek sait viser par TAG")
-      .toContain('typeof i==="string"?weeks.findIndex(w=>w&&w.tag===i):i');
+    expect(corps, "updateWeek sait viser par TAG").toContain("wochenIndex(weeks,i)");
+    expect(wochenIndex([{ tag: "2026-W45" }], "2026-W45"), "et la regle lit bien un tag").toBe(0);
     //  Mais l appelant du plan passe l indice, le MEME que celui du rendu
     //  (`const week=data.weeks[wi]`) — donc une liste qui bouge entre le
     //  geste et le traitement de la file deplace la cible.

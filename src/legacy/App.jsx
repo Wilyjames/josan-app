@@ -522,7 +522,7 @@ import GeoLauf from "../modules/einsatzsteuerung/components/GeoLauf.jsx";
 // de la Dispo apres elle, replies en une rangee de depliants.
 import { DispoFalte, DispoFalten } from "../modules/einsatzsteuerung/components/DispoFalten.jsx";
 import { useTelefonHoch } from "../modules/einsatzsteuerung/useTelefonHoch.js";
-import { blockReihenfolge, bandInDerReihe } from "../lib/planung/dispoReihenfolge.js"; import ZeitumstellungHinweis from "../modules/schale/components/ZeitumstellungHinweis.jsx"; import { themenSatz, INVITE_AN_MITARBEITER, INVITE_AN_DISPOSITION, GESENDET_AN_STELLE } from "../modules/schale/mitteilung-themen.js"; // SIM5 X18 puis X16 : les pieces de la coque, posees sur la meme ligne — ce fichier est cite par ligne par le LAUF 4, il ne gagne aucune ligne.
+import { blockReihenfolge, bandInDerReihe } from "../lib/planung/dispoReihenfolge.js"; import { wochenIndex } from "../modules/schale/wochenziel.js"; import ZeitumstellungHinweis from "../modules/schale/components/ZeitumstellungHinweis.jsx"; import { themenSatz, INVITE_AN_MITARBEITER, INVITE_AN_DISPOSITION, GESENDET_AN_STELLE } from "../modules/schale/mitteilung-themen.js"; // SIM5 X18 puis X16 : les pieces de la coque, posees sur la meme ligne — ce fichier est cite par ligne par le LAUF 4, il ne gagne aucune ligne.
 import BaremEditor from "../modules/einsatzsteuerung/components/BaremEditor.jsx";
 import AdressenErfassen from "../modules/einsatzsteuerung/components/AdressenErfassen.jsx";
 import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
@@ -2418,7 +2418,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       spuelen(false);};
   },[]);
 
-  const updateWeek=useCallback((i,mut)=>{setData(d=>{const weeks=d.weeks.slice();const ix=typeof i==="string"?weeks.findIndex(w=>w&&w.tag===i):i;
+  const updateWeek=useCallback((i,mut)=>{setData(d=>{const weeks=d.weeks.slice();const ix=wochenIndex(weeks,i);
     if(!weeks[ix]){toast("Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.","err");return d;}const w=JSON.parse(JSON.stringify(weeks[ix]));mut(w);weeks[ix]=w;saveWeekDebounced(w);
     return{...d,weeks};});},[toast]);
   // n°370 — l'écran garde l'objet COMPLET (les 109 lecteurs de `sd.loehne`
@@ -5230,7 +5230,7 @@ function Dispo(props){
       tag:r.weekTag, name:ma.name, schichtKey:bstKey({block:r.block,tag:r.tag,pi:r.pi}),
       status:"bestaetigt", snap:verdikt.snap, quelle:"tausch",
       grund:tauschGrund, stellvertretend:true, erfasstVon:tauschErfasstVon,
-    });props.updateWeek(i,w=>{tauschImPlan(w,r,ma.name);});};
+    });props.updateWeek(r.weekTag,w=>{tauschImPlan(w,r,ma.name);});};
   // Wortlaut 474 : le Beifahrer de la bande, lu une fois ; la coque le montre
   // en tête d écran, ou le passe au Wochenplan au téléphone (`bandUnten`).
   const bandUnten=bandInDerReihe(telefonHoch,view);
@@ -8720,7 +8720,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       const werLoescht=verlaufAkteur()?.name||drole||"Disposition";
       const erg=await baustelleSidecarsLoeschen(plan,{wer:werLoescht,grund:"Baustelle im Einsatzplan gelöscht"});
       const proWoche={};plan.refs.forEach(r=>(proWoche[r.weekTag]||(proWoche[r.weekTag]=new Set())).add(r.bi));
-      data.weeks.forEach((w,i)=>{const ids=proWoche[w.tag];if(ids)updateWeek(i,nw=>{nw.blocks=nw.blocks.filter((_,idx)=>!ids.has(idx));});});
+      data.weeks.forEach((w)=>{const ids=proWoche[w.tag];if(ids)updateWeek(w.tag,nw=>{nw.blocks=nw.blocks.filter((_,idx)=>!ids.has(idx));});});
       // 01.10.2026 · Wortlaut 334 (semoir lnb-boxen, 23 h 09) — LE DETAIL OUVERT
       // SUIT SON KASTEN QUAND LES POSITIONS SE DECALENT. `openBi` est une
       // POSITION dans la semaine. Un Kasten pose pendant que la cascade
@@ -12198,7 +12198,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     {planKonflikte&&planKonflikte.tag===week.tag&&<div data-anker="plan-konflikte-tuer"><PlanKonflikte konflikte={planKonflikte.liste} woche={week}
       praesenz={planPraesenz}
       onWahl={(pfad,wahl,grund)=>planungRepository.planKonfliktWahlSetzen(week.tag,pfad,wahl,grund).then(r=>{
-        if(r&&r.woche)updateWeek(wi,w=>{Object.assign(w,r.woche);});
+        if(r&&r.woche)updateWeek(weekTag,w=>{Object.assign(w,r.woche);});
         setPlanKonflikte&&setPlanKonflikte(r&&r.offen&&r.offen.length?{tag:week.tag,liste:r.offen}:null);
         if(r&&r.gesetzt===false&&r.grund)throw new Error(r.grund);})}
       onSchliessen={()=>setPlanKonflikte&&setPlanKonflikte(null)}/></div>}
@@ -12251,7 +12251,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         <div className="modal modal-weit"><div className="modal-b">
           <ErsatzKetteHost kontext={kontext} woche={week} befund={befundFor(ersatzKette.bi,ersatzKette.d,b.addr)}
             drole={drole} darfEingeplant={darfEingeplant} toast={toast}
-            onWoche={(wo)=>updateWeek(wi,(w)=>{w.blocks=JSON.parse(JSON.stringify(wo.blocks));})}
+            onWoche={(wo)=>updateWeek(weekTag,(w)=>{w.blocks=JSON.parse(JSON.stringify(wo.blocks));})}
             onSchliessen={()=>setErsatzKette(null)}/>
         </div></div></div>);})()}
     {zDetail&&(()=>{const b=week.blocks[zDetail.bi];const D=b&&b.days&&b.days[zDetail.d];
@@ -14336,13 +14336,13 @@ function lnName(baustelle,dd,fname){
 //  `nurLesen` vaut `false` par défaut : un appelant qui ne le passe pas
 //  retrouve EXACTEMENT l'écran d'hier. Le montage de la vue `ln` le passe.
 // ============================================================
-function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drole,nurLesen=false,onDossier=null}){
+function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drole,nurLesen=false,onDossier=null}){
   const[seg,setSeg]=useState("woche");
   const[seen,setSeen]=useState(new Set());const lnMonatZu=useZentraleMonatssperre(wochenMonate(week&&week.monday));const lnMonatVonTag=(d)=>{const dd=(week&&week.monday&&d!=null)?dayDate(week.monday,d):null;return dd?monthKey(dd):"";};
   // Le motif de la lecture seule, pour CETTE ligne. `ungelesen` n'est pas
   // deviné ici : la phrase courte suffit tant que la pièce n'a pas été
   // comptée, et le dossier, lui, compte pour de bon.
-  const lesegrund=(r)=>klassischNurLesen({weekTag:week&&week.tag,bi:r&&r.bi,d:r&&r.d,ungelesen:0}).grund;
+  const weekTag=week&&week.tag;const lesegrund=(r)=>klassischNurLesen({weekTag:week&&week.tag,bi:r&&r.bi,d:r&&r.d,ungelesen:0}).grund;
   // Le refus qui parle, posé en tête de chacune des sept écritures.
   const nurLesenStop=(r)=>{if(!nurLesen)return false;toast(tt(lesegrund(r)),"warn");return true;};const lnMonatStop=(r)=>{const motiv=zentralesMonatsUrteil(lnMonatVonTag(r&&r.d),lnMonatZu);if(motiv){toast(motiv,"err");return true;}return false;};
   // Le lien vers le dossier : `klassischNurLesen().ziel` porte la vue, la
@@ -14423,7 +14423,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
   // ÉCRITURE ② — « per WhatsApp erhalten ».
   const waErhalten=(r)=>{if(lnMonatStop(r))return;if(nurLesenStop(r))return;
     setRec(r.bi,r.d,{st:"whatsapp",wer:(r.rec&&r.rec.wer)||"",ts:new Date().toISOString()});
-    updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln="X";});
+    updateWeek(weekTag,w=>{w.blocks[r.bi].days[r.d].ln="X";});
     lnNotify(r,true);
     lnLog(r,"ln_erhalten");
     toast(tt("LN als per WhatsApp erhalten markiert ✓"));};
@@ -14525,7 +14525,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
         sprache:(m&&m.sprache)||"de"});
       if(res&&res.ln)setLnState(res.ln);
       // Le crochet du jour retombe : le LN n'est plus acquis.
-      updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln="";});
+      updateWeek(weekTag,w=>{w.blocks[r.bi].days[r.d].ln="";});
       toast(tt("Akzeptanz zurückgenommen — der LN ist wieder zu prüfen."));
     }catch(err){toast(err&&err.message?err.message:schreibFehlerText(err),"err");}};
   const setStatus=(r,st)=>{
@@ -14566,13 +14566,13 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     // ============================================================
     if(st==="abgelehnt"){ablehnen(r).catch(e=>console.warn("[ln] ablehnen",e));return;}if(lnMonatStop({bi:r.bi,d:r.d}))return;
     if(!st){if(nurLesenStop({bi:r.bi,d:r.d}))return;lnLog(r,"ln_entfernt");setLnState(p=>{const n={...(p||{})};delete n[lnKey(week.tag,r.bi,r.d)];return n;});
-      updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln="";});toast(tt("Status gesetzt: fehlt"));return;}
+      updateWeek(weekTag,w=>{w.blocks[r.bi].days[r.d].ln="";});toast(tt("Status gesetzt: fehlt"));return;}
     const rec={...(r.rec&&r.rec.st!=="excel"?r.rec:{}),st,wer:(r.rec&&r.rec.wer)||"",
       ts:new Date().toISOString(),pruefer:DROLE_LABEL[drole]||"LN"};
     // « abgelehnt » ne passe plus ici (voir le bloc S06 ci-dessus) : le motif
     // inventé et ses trois branches sont partis avec le chemin muet.
     setRec(r.bi,r.d,rec);
-    updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln=(st==="geprueft"||st==="whatsapp")?"X":"";});
+    updateWeek(weekTag,w=>{w.blocks[r.bi].days[r.d].ln=(st==="geprueft"||st==="whatsapp")?"X":"";});
     if(st==="geprueft"||st==="whatsapp")lnNotify(r,true);
     if(st==="geprueft")lnLog(r,"ln_akzeptiert");
     else if(st==="whatsapp")lnLog(r,"ln_erhalten");
@@ -14580,7 +14580,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
   // ÉCRITURE ④ — « ✓ geprüft ».
   const pruefen=(r)=>{if(lnMonatStop(r))return;if(nurLesenStop(r))return;
     if(lnMustRead(r))return toast("Bitte zuerst den Nachweis öffnen","warn");setRec(r.bi,r.d,{...(r.rec||{}),st:"geprueft",pruefTs:new Date().toISOString(),pruefer:DROLE_LABEL[drole]||"LN"});
-    updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln="X";});
+    updateWeek(weekTag,w=>{w.blocks[r.bi].days[r.d].ln="X";});
     lnNotify(r,true);
     lnLog(r,"ln_akzeptiert");
     toast(tt("LN geprüft — LN-Haken gesetzt"));};
@@ -14608,7 +14608,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     const motiv=a.text;
     const anzahl=lnAblehnungZaehlen(r,motiv);
     setRec(r.bi,r.d,{...(r.rec||{}),st:"abgelehnt",motiv,anzahlAblehnungen:anzahl,pruefTs:new Date().toISOString()});
-    updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln="";});
+    updateWeek(weekTag,w=>{w.blocks[r.bi].days[r.d].ln="";});
     lnNotify(r,false,motiv);
     lnLog(r,"ln_abgelehnt",motiv);
     toast(tt("Abgelehnt — Uploader informiert"));};
@@ -14659,7 +14659,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
   // touchent le PLAN, pas `state:ln` : le motif reste le même, et la ligne
   // vient de `b.block`/`b.tag` (les `BD` ne portent ni `bi` ni `d`).
   const setFlag=(b,flag,val)=>{if(lnMonatStop({bi:b&&b.block,d:b&&b.tag}))return;if(nurLesenStop({bi:b&&b.block,d:b&&b.tag}))return;
-    updateWeek(wi,w=>{w.blocks[b.block].days[b.tag][flag]=val?"X":"";});};
+    updateWeek(weekTag,w=>{w.blocks[b.block].days[b.tag][flag]=val?"X":"";});};
   return(<div>
     <div className="plan-toolbar no-print">
       <div className="seg2">
@@ -15443,7 +15443,7 @@ function MatVerfolgungStandalone({data,toast,account,dispoProfiles,drole,matDeep
     drole={drole} darfStorno={darfSchreiben("material",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null)}
     onPlanMengeAendern={async(v,menge)=>{if(!updateWeek||v?.wi==null)return;const motiv=await zentralerMonatsStopp(matMonatVonRef(data.weeks,v.wi,v.bi,v.mi));if(motiv){toast(motiv,"err");return;}updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>;
 }
-function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoProfiles,drole,matDeepId,matDeepUnit,onMatDeepConsumed}){
+function MaterialView({data,week,updateWeek,msgs,setMsgs,toast,account,dispoProfiles,drole,matDeepId,matDeepUnit,onMatDeepConsumed}){
   const[seg,setSeg]=useState(matDeepId?"verfolgung":"woche");
   // Deep-link ?mat=<id> : bascule sur l'onglet Verfolgung dès l'arrivée.
   useEffect(()=>{if(matDeepId)setSeg("verfolgung");},[matDeepId]);
@@ -15619,7 +15619,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     try{const f=await getFile(v.fotoId);if(!f||!f.data)return toast(tt("Datei nicht gefunden"),"err");
       setMatVorschau({...f,name:f.name||v.fotoName||"Material-Rueckgabe"});}
     catch{toast(tt("Datei konnte nicht geöffnet werden"),"err");}};
-  const matMonatZu=useZentraleMonatssperre(wochenMonate(week&&week.monday));const matTagVon=(bi,mi)=>{const z=week&&week.blocks&&week.blocks[bi]&&week.blocks[bi].mat&&week.blocks[bi].mat[mi];return z?(z.tag??0):null;};const matMonatUrteil=(tage)=>{for(const t of (Array.isArray(tage)?tage:[tage])){const dd=(week&&week.monday&&t!=null)?dayDate(week.monday,t):null;const u=dd?zentralesMonatsUrteil(monthKey(dd),matMonatZu):"";if(u)return u;}return"";};const mutStumm=(fn,...tage)=>{if(matMonatUrteil(tage))return;updateWeek(wi,fn);};const mut=(fn,...tage)=>{const motiv=matMonatUrteil(tage);if(motiv){toast(motiv,"err");return;}updateWeek(wi,fn);};
+  const weekTag=week&&week.tag;const matMonatZu=useZentraleMonatssperre(wochenMonate(week&&week.monday));const matTagVon=(bi,mi)=>{const z=week&&week.blocks&&week.blocks[bi]&&week.blocks[bi].mat&&week.blocks[bi].mat[mi];return z?(z.tag??0):null;};const matMonatUrteil=(tage)=>{for(const t of (Array.isArray(tage)?tage:[tage])){const dd=(week&&week.monday&&t!=null)?dayDate(week.monday,t):null;const u=dd?zentralesMonatsUrteil(monthKey(dd),matMonatZu):"";if(u)return u;}return"";};const mutStumm=(fn,...tage)=>{if(matMonatUrteil(tage))return;updateWeek(weekTag,fn);};const mut=(fn,...tage)=>{const motiv=matMonatUrteil(tage);if(motiv){toast(motiv,"err");return;}updateWeek(weekTag,fn);};
   const setPlanMaterial=(bi,mi,f,v)=>mutStumm(w=>{const m=w.blocks[bi].mat[mi];m[f]=v;
     if(f==="name"){const a=mat.inventar.find(x=>clean(x.name).toLowerCase()===clean(v).toLowerCase());m.artikelId=a?a.id:"";}
     // ============================================================
