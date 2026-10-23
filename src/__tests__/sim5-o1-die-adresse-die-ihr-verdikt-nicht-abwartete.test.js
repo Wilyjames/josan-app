@@ -55,8 +55,8 @@ describe("l adresse attend son verdict", () => {
       "et il n y en a qu UN — sinon ce banc lirait peut-etre l autre").toBe(1);
     const g = gesteDerAdressen();
     expect(g, "le gestionnaire a bien ete borne").toBeTruthy();
-    expect(g, "et c est bien celui des deux comptes")
-      .toContain('tt("Baustellen-Adressen")');
+    expect(g, "et c est bien celui des deux comptes") // train 5 (remede O1 940dfed1a, S1-bureau 3c689166f) : la moitie chantiers se dit desormais « unterwegs »
+      .toContain('tt("Baustellen-Adressen unterwegs")');
     expect(g.length, "borne, pas tout le fichier").toBeLessThan(3000);
   });
 
