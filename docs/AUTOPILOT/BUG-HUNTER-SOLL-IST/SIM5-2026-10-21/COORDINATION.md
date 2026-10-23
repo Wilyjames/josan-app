@@ -1750,3 +1750,59 @@ Preuve : `evidence/M01-SCHICHT-FROID/m01-froid-2026-10-23T03-31-19-932Z.json`
 horodatages précis). Rien effacé des preuves précédentes.
 
 **S1-planung : perte à froid — reproduite.**
+
+## 23.10, 03h40 UTC — S1-planung : lectures demandées (console complète, backend, config) + conclusion resserrée
+
+**Faille de mon propre instrument (corrigée)** : mes deux essais
+précédents n'écoutaient que `msg.type()==="error"` — jamais
+`"warning"`. Refait avec TOUS les types de console capturés.
+
+**Lecture au chargement** :
+- `localStorage.getItem("v2:read_from")` = **null** (pas de
+  surcharge locale).
+- `GET /rest/v1/app_config?key=eq.read_from` **a bien répondu** (pas
+  de TypeError au chargement cette fois) : `value.planung = "tables"`.
+  Donc `planungBackend()` = **"tables"**, chargé et disponible
+  AVANT mon geste (deux lectures réussies à 03h36:46 et 03h36:48,
+  mon clic sur le nom à 03h36:57 — pas de course).
+
+**Dans la fenêtre du geste (clic → fermeture, 03h36:57 à 03h36:59),
+console TOUS types** : AUCUN `console.warn("[plan] Woche nicht
+gespeichert", ...)` (le message que `App.jsx:2395` aurait émis si
+`writeWeekZusammengefuehrt` avait rejeté). Cinq `console.warn`
+« [storage] … » sont apparus, mais SEULEMENT pour des clés sans
+rapport (`plan:praesenz:*`, `state:eventlog*`) — aucun pour une clé
+« plan:woche » ou « Kasten ». Code source de ce mécanisme :
+`src/lib/storage.js:755-773` (sSet : session morte / refus serveur /
+sinon « hors ligne — mis en attente »), qui AURAIT pu avaler
+silencieusement un TypeError de type `_useSession` — mais il ne s'est
+PAS déclenché pour le champ gemeldet cette fois.
+
+**Dans cette même fenêtre, AUCUNE requête `plan_woche_lesen` n'est
+partie** — alors que `writeWeekZusammengefuehrt` (planung.js:836-884)
+commence TOUJOURS par relire le serveur (`this.readWeek(tag)`,
+l.855) avant même de comparer/fusionner. Son absence totale veut dire
+que **la fonction n'a probablement jamais été appelée du tout** pour
+ce geste — la panne n'est donc pas dans sa logique de comparaison
+(`unveraendert`, l.860-862) mais plus HAUT dans la chaîne :
+`setP` (App.jsx:9810) → `updateWeek` (App.jsx:2421-2422) →
+`saveWeekDebounced` → `saveT.current.plane` (`schreibFile`,
+App.jsx:2376-2399 / `src/lib/schreibfile.js`). Le déclenchement du
+`schreiben` après les 400 ms ne semble jamais partir pour cette
+écriture précise.
+
+**Confirmation indépendante** : `plan_woche_lesen` est bien PARTI 11
+fois au chargement initial (03h36:46-47) et 11 fois de plus après mon
+rechargement complet (03h37:01-02) — la RPC fonctionne normalement,
+ce n'est pas un problème de droit ou de réseau général. Seule la
+fenêtre précise du geste en est privée.
+
+Preuve : `evidence/M01-SCHICHT-FROID-V2/m01-froid-v2-2026-10-23T03-37-10-151Z.json`
+(497 requêtes, corps requête+réponse, console complet).
+
+**S1-planung : perte à froid — reproduite** (confirmé une 2e fois,
+sans TypeError cette fois). Piste resserrée pour O1 :
+`saveT.current.plane`/`schreibfile.js` ne semble jamais invoquer
+`writeWeekZusammengefuehrt` pour ce champ — `this.readWeek(tag)`,
+qui ouvre TOUJOURS cette fonction, n'apparaît jamais dans la fenêtre
+du geste.

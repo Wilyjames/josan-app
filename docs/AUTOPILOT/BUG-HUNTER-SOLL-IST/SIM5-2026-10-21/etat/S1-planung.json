@@ -349,5 +349,28 @@
       "evidence/M01-SCHICHT-FROID/m01-froid-2026-10-23T03-31-19-932Z.json"
     ],
     "rendu": "S1-planung : perte a froid -- reproduite"
+  },
+  "CRENEAU_03h26_UTC_23_10_lectures_demandees_backend_console_complet": {
+    "faille_corrigee": "les deux essais precedents n ecoutaient que console.error, jamais console.warning -- refait avec tous les types",
+    "localStorage_v2_read_from": null,
+    "app_config_read_from_planung": "tables",
+    "config_chargee_avant_le_geste": true,
+    "console_warn_plan_nicht_gespeichert_vu": false,
+    "console_warn_storage_vu_mais_cles_sans_rapport": [
+      "plan:praesenz:02.11-08.11.26",
+      "plan:praesenz:19.10-25.10.26",
+      "state:eventlog_stand",
+      "state:eventlog"
+    ],
+    "plan_woche_lesen_dans_la_fenetre_du_geste": false,
+    "plan_woche_lesen_au_chargement_et_apres_reload": "11 + 11, RPC fonctionnelle, seule la fenetre du geste en est privee",
+    "typeerror_useSession_reproduit_cette_fois": false,
+    "perte_a_froid_reproduite_2e_fois": true,
+    "piste_resserree": "writeWeekZusammengefuehrt (planung.js:836-884) n a probablement jamais ete appelee pour ce geste -- son premier appel (this.readWeek, l.855) est absent, alors que la RPC marche normalement ailleurs dans la session. Le point de rupture est plus haut : schreibFile/saveT.current.plane (App.jsx:2376-2400, src/lib/schreibfile.js).",
+    "route": "ROUTAGE.jsonl, ABW-PLAN-CHAMPS-PERDUS-01 (piste resserree), vers O1",
+    "preuves": [
+      "evidence/M01-SCHICHT-FROID-V2/m01-froid-v2-2026-10-23T03-37-10-151Z.json"
+    ],
+    "rendu": "S1-planung : perte a froid -- reproduite (2e confirmation, sans TypeError)"
   }
 }
