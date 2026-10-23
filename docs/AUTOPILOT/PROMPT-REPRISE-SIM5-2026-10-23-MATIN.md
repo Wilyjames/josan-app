@@ -494,9 +494,9 @@ Suite complète sous la serrure c018d8e19, 4 shards `--maxWorkers=1` :
 | 1/4 | 7 | 12 |
 | 2/4 | 7 | 15 |
 | 3/4 | 6 | 18 |
-| 4/4 | en cours au moment du relevé | — |
+| 4/4 | 3 | 5 |
 
-**45 tests rouges sur les shards 1–3. Le train 4 N'EST PAS VERT. Ne pas poser 03b2d725e en l'état.**
+**50 tests rouges au total (45 sur les shards 1–3 + 5 sur le shard 4, fin 08:32:49 UTC). Le train 4 N'EST PAS VERT. Ne pas poser 03b2d725e en l'état.**
 
 Pistes (NON vérifiées — à confronter d'abord à `BEFUNDE-M4*.jsonl` et à la base du train 3
 46f89d200 : le fichier était-il vert là-bas ?) :
@@ -506,12 +506,13 @@ Pistes (NON vérifiées — à confronter d'abord à `BEFUNDE-M4*.jsonl` et à l
 - union i18n : x05 paie tr/pl/ro (3) — la phrase retombe en allemand ⇒ clef perdue/doublée à l'union.
 - fusion des queues storage.js / verlauf.js : x05 zwei-stille-verweigerungen, n461.
 - inventaires d'écran : audit-schirm-rendu (2), design.klassen-existieren, audit-gesten-und-gardes.
+- shard 4 : S38-prokura-des-tauschs (3, ordre verdict→porte→plan : même famille que S028-5/ancres-cassees), i2-kabel-in-app-jsx (LNView `nurLesen`), schirme-nach-abbildung (ancre d'écran).
 - divers : x04 LNView, x04 Material, v10 semoirs-310, n140, konf2-s02, agenten-06-09, smart-s6.
 
 Règle : réparer 1:1 ou par l'outil seulement, ne jamais masquer un rouge, ne jamais régénérer un
 oracle dans un fix ; puis rejouer gate-sweep → kontrollen → chaîne → portes → banc → suite complète.
 
-Les 45 tests, nommés (fichier > describe > test) :
+Les 50 tests, nommés (fichier > describe > test) :
 
 - shard 1 · src/__tests__/audit-gesten-und-gardes.test.js > AUDIT · aucun garde-fou ne cache un manque > ③ tout champ replié sur {} ou [] est écrit quelque part
 - shard 1 · src/__tests__/sim5-x04-ein-nachweis-eines-abgeschlossenen-monats-bleibt-stehen.test.js > SIM5 · X04/LNView — un Nachweis d'un mois clos ne bouge plus > ③ la garde est posée là où une HUITIÈME écriture l'héritera > aucune écriture du haken ne reste sans garde du mois
@@ -558,3 +559,8 @@ Les 45 tests, nommés (fichier > describe > test) :
 - shard 3 · src/modules/ketten/__tests__/smart-s6-ersatz-kette-host.test.js > SMART §6 · l hôte de la chaîne de remplacement > l hôte reçoit les candidats et la porte du Kasten, il ne les recalcule pas
 - shard 3 · src/__tests__/bugs947/l01/S028-5.test.js > S028-5 · le plan changeait de main avant que la confirmation soit ecrite > il change APRES l ecriture, sur la meme instruction qui l attend
 - shard 3 · src/__tests__/bugs947/l01/S028-5.test.js > S028-5 · le plan changeait de main avant que la confirmation soit ecrite > l ordre reel dans le texte : antwort d abord, updateWeek ensuite
+- shard 4 · src/__tests__/agenten-konf2-S38-die-prokura-des-tauschs.test.js > S38-KONF2 ⑤ `tauschAnwenden` juge avant d'écrire le plan > les quatre repères existent, une seule fois chacun
+- shard 4 · src/__tests__/agenten-konf2-S38-die-prokura-des-tauschs.test.js > S38-KONF2 ⑤ `tauschAnwenden` juge avant d'écrire le plan > l'ordre est : verdict (pur) → porte → plan, et le plan attend le magasin
+- shard 4 · src/__tests__/agenten-konf2-S38-die-prokura-des-tauschs.test.js > S38-KONF2 ⑤ `tauschAnwenden` juge avant d'écrire le plan > le `throw` du refus est bien AVANT le plan (juger ne suffit pas, il faut sortir)
+- shard 4 · src/__tests__/i2-das-kabel-in-app-jsx-e3-f1-w7.test.js > I2 · E3 — le LN-Dossier est monté, et Klassisch est devenu une vue de lecture > LNView reçoit `nurLesen` : les SEPT écritures de Klassisch sont fermées
+- shard 4 · src/__tests__/schirme-nach-abbildung.test.js > REGISTRE DES ÉCRANS NÉS APRÈS L'ABBILDUNG · les ancres EXISTENT > chaque ancre littérale est POSÉE dans le fichier de son écran
