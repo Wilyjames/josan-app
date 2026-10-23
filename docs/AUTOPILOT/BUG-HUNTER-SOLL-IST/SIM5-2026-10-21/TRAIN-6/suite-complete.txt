@@ -1,0 +1,222 @@
+SIM5 · TRAIN 6 · SUITE COMPLÈTE SOUS SERRURE — PREUVE
+=====================================================
+Session de vérification (claude.ai/code/session_017Cp6E7vJLCpQsCMrS1g6WL)
+Rédigée le 2026-10-23, heures en UTC.
+
+TÊTE MESURÉE (celle que porte cette preuve)
+-------------------------------------------
+  9c068b624e94c9fa94dbc3c1672728d96cd36447  (train6-compo)
+  « VT2609 · mise à jour DÉLIBÉRÉE des oracles intermédiaires par leur outil »
+  Arbre propre au départ : git status --porcelain → 0 ligne.
+  SERRURE : grep -c setup-netzsperre vite.config.js → 1  (jamais touchée)
+
+  Cette tête N'EST PAS celle du mandat initial (faffcf2a2). La coordination SIM5
+  l'a corrigée DEUX FOIS pendant le travail (détail en INCIDENTS 1 et 2) :
+      faffcf2a2  →  422a67459  →  9c068b624
+  Le premier passage, joué intégralement sur faffcf2a2, est conservé plus bas
+  (PREMIER PASSAGE) : c'est lui qui a attrapé le vrai rouge k1676.
+
+ORDRE STRICT §13.1 — PASSAGE DE RÉFÉRENCE SUR 9c068b624
+-------------------------------------------------------
+début 17:47:19Z · fin 19:03:22Z · TZ=Europe/Berlin
+
+a. npx vitest run src/__tests__/gate-sweep.test.js            (17:47:19Z)
+     rc=0 — 1 fichier, 38 verts / 38
+     (joué AVANT kontrollen : il réécrit gate-sweep.json)
+
+b. node scripts/v10/lauf4/kontrollen.mjs — BOUCLE AU POINT FIXE (17:47:46Z)
+     passe 1  rc=0  empreinte fab90be24ded3600…10c17db
+     passe 2  rc=0  empreinte fab90be24ded3600…10c17db
+     POINT FIXE APRÈS 2 PASSES (empreinte = sha256 des *.kontrolle.json triés)
+     Même nombre de passes et même empreinte qu'au premier passage : la
+     non-idempotence R38 se referme ici en deux passes, pas trois.
+
+c. LA CHAÎNE — 11 commandes, chacune au code nu                (17:47:52Z)
+     c1  liens.mjs                                   rc=0
+     c2  liens.mjs --plan                             rc=0
+     c3  liens.mjs --tabellen                         rc=0
+     c4  liens.mjs --ancres                           rc=0
+     c5  profil-tage.mjs                              rc=0
+     c6  joubar.mjs                                   rc=0
+     c7  ecran/leseplan.mjs                           rc=0
+     c8  leser-anker.mjs --tabelle                    rc=0
+     c9  leser-anker.mjs --lots v3 --tabelle          rc=0
+     c10 leser-anker.mjs --lots kontrolle --tabelle   rc=0
+     c11 leser-anker-poser.mjs                        rc=0
+     11/11 à rc=0. Aucune sentinelle (502/513) n'a mordu.
+
+d. LES DEUX PORTES, lues en clair                               (17:49:23Z)
+     node scripts/v10/lauf4/liens.mjs --plan --controle   rc=0
+     node scripts/v10/lauf4/refus-motif-leer.mjs          rc=0
+
+e. LE BANC LAUF-4 (12 fichiers lauf4 + gate-sweep)              (17:49:30Z)
+     rc=0 — 13 fichiers, 192 verts / 192, 0 rouge, 0 sauté
+     Composition exacte : ecran-schirmnamen, kontrollen, kontrollen-motif,
+     liens, ecran-befehle, invarianten-register, code-anker-register,
+     leser-anker, leser-anker-tragen, leser-anker-uebertragen,
+     leser-anker-poser, ecran-p5, gate-sweep.
+     (Joué APRÈS l'étape c, comme la règle l'exige : un banc de lot qui lit un
+     artefact fabriqué ne mesure rien avant la chaîne.)
+
+f. npx vitest run src/__tests__/netzsperre.test.js              (17:51:51Z)
+     rc=0 — 5 verts / 5  (la serrure répond)
+
+g. npm run build                                                (17:51:55Z)
+     rc=0
+     BUNDLE : dist/assets/index-bew_vkZh.js
+     (le bundle du premier passage, sur faffcf2a2, était index-8OZVAcgT.js ;
+      l'écart vient des trois commits de tête, pas d'un aléa de build)
+
+h. LES 4 SHARDS — npx vitest run --shard=n/4 --maxWorkers=1
+     shard 1/4  début 17:52:00Z  rc=0   730 fichiers verts, 1 sauté (731)
+                                        9006 verts,    0 rouge,  2 sautés (9008)
+     shard 2/4  début 18:10:56Z  rc=0   731 fichiers verts (731)
+                                        9523 verts,    0 rouge,  2 sautés (9525)
+     shard 3/4  début 18:26:48Z  rc=0   731 fichiers verts (731)
+                                        9569 verts,    0 rouge,  4 sautés (9573)
+     shard 4/4  début 18:46:34Z  rc=0   731 fichiers verts (731)
+                                        9784 verts,    0 rouge,  2 sautés (9786)
+
+TOTAUX DU PASSAGE DE RÉFÉRENCE (somme des 4 shards)
+---------------------------------------------------
+     VERTS   37 882
+     ROUGES        0
+     SAUTÉS       10   (2 + 2 + 4 + 2 ; + 1 fichier sauté au shard 1)
+     fichiers de test  2 923 verts, 1 sauté
+     Les 4 shards à rc=0 : aucun test n'a été modifié, désactivé ni sauté par
+     cette session, et aucun rouge n'a été contourné.
+
+THERMOMÈTRE
+-----------
+     JOUBAR 4383/7345 (59,7 %) ; tête : 9c068b624 (socle mesuré
+     76b259d1cbd9d25d210e6d4c9e5634bb7bf0123d) ;
+     instrument scripts/v10/lauf4/joubar.mjs
+     (à blanc 439 de plus, écartés 1394, fautifs 1568, fautes de schéma 0,
+      fautes d'ordre 0, sur 28 jours ; trois plus gros obstacles : aucune
+      recette 14j/965, essai interdit sans ancre 13j/539, basis fautif 9j/68)
+
+=====================================================================
+PREMIER PASSAGE — SUR LA TÊTE DU MANDAT INITIAL faffcf2a2
+=====================================================================
+Joué intégralement avant la correction de tête. Conservé parce qu'il porte le
+seul VRAI rouge de la journée, et parce que ses 74 autres rouges documentent un
+défaut d'environnement qui aurait pu être pris pour un défaut de code.
+
+  Tête : faffcf2a2f6b7b19828896aed37b8818b973a124 (arbre propre, serrure=1)
+  Sources identiques sous 6cbd5bc5 (mon commit des sorties d'outils).
+  a. gate-sweep            16:25Z  rc=0   38/38
+  b. kontrollen            16:26Z  rc=0   POINT FIXE après 2 passes
+                                          (empreinte fab90be24ded3600…, la même)
+  c. chaîne 11 commandes   16:27Z  11/11 à rc=0
+  d. deux portes           16:29Z  rc=0 / rc=0
+  e. banc LAUF-4           16:29Z  rc=0   13 fichiers, 192/192
+  f. netzsperre            16:30Z  rc=0   5/5
+  g. build                 16:30Z  rc=0   bundle dist/assets/index-8OZVAcgT.js
+  h. shards (16:31Z → 17:41Z, --maxWorkers=1) :
+       shard 1  rc=1   19 rouges / 8987 verts / 2 sautés   (4 fichiers rouges)
+       shard 2  rc=1   20 rouges / 9503 verts / 2 sautés   (7 fichiers rouges)
+       shard 3  rc=1   26 rouges / 9543 verts / 4 sautés   (6 fichiers rouges)
+       shard 4  rc=1   10 rouges / 9774 verts / 2 sautés   (2 fichiers rouges)
+     TOTAUX : 75 rouges, 37 807 verts, 10 sautés.
+
+  LES 75 ROUGES, TOUS CLASSÉS — AUCUN N'EST RESTÉ SANS CAUSE :
+   · 74 rouges = CLONE SUPERFICIEL (incident 3), répartis sur 18 fichiers qui
+     lisent des révisions historiques :
+       harmonie-instrument (6), harmonie-sombre-wochenplan (5),
+       harmonie-pet-ef (5), harmonie-auf-akzent (3), harmonie-tc-pont (3),
+       harmonie-kalender (6), harmonie-sombre-sec-sub (4),
+       harmonie-planung (4), harmonie-kontur (6), harmonie-sombre-statut (6),
+       harmonie-coque-menu (5), harmonie-sombre-vague1 (3),
+       harmonie-mobbar (5), harmonie-sombre-illisibles (5),
+       harmonie-sombre-lnp (5), imports-pass ① (1), compteurs-neufs ① (1),
+       modelle-im-journal (1).
+     Messages témoins, cités tels quels :
+       « Error: la feuille d'avant est introuvable à "09568e50a" »
+          (src/__tests__/lauf4/_harmonie.js:145, avantApres)
+       « fatal: invalid object name 'ab3ce97d6' »  (imports-pass.test.js:87)
+       « fatal: invalid object name 'c9a0a2310' »  (compteurs-neufs.test.js:50)
+       « le commit « Wortlaut 548 » doit se trouver au journal:
+          expected null to be truthy »  (modelle-im-journal.test.js:46)
+     Ce ne sont pas des rouges de code : les objets git cités n'existaient pas
+     dans un clone tronqué. PREUVE PAR LE REJEU : après dé-superficialisation
+     et sur la tête finale, ces 18 fichiers rejoués ENSEMBLE ET SEULS rendent
+     rc=0, 19 fichiers / 146 verts (le 19e étant k1676, voir ci-dessous).
+   · 1 rouge = VRAI DÉFAUT, k1676 clause ② :
+       src/modules/verlauf/__tests__/k1676-aktionen-sprechen-sechs-sprachen.test.js
+       (shard 2, 1 rouge sur 9 tests). L'action Verlauf
+       « dokumenttypen_hausfunktion_angelegt » du lot Scheibensteller partait
+       SANS libellé. Ce rouge a été trouvé par ce passage et signalé ; il est
+       corrigé par la coordination dans 422a67459 (libellé dans AKTION_LABEL +
+       cinq traductions, src/modules/verlauf/aktionen.js et src/i18n.auto.js,
+       9 lignes ajoutées). Il est VERT sur la tête de cette preuve.
+
+INCIDENTS, DANS L'ORDRE OÙ ILS SONT TOMBÉS
+------------------------------------------
+1. CORRECTION DE TÊTE n°1 (reçue 17:00Z, coordination SIM5).
+   Le mandat portait faffcf2a2. La vérification du train 5 avait trouvé le même
+   défaut k1676 que mon shard 2 ; le correctif a été poussé sur train6-compo et
+   la tête de rejeu est devenue 422a67459. Consigne appliquée : finir proprement
+   le passage en cours, ne pas committer d'oracle déplacé, puis tout rejouer.
+
+2. CORRECTION DE TÊTE n°2 (reçue 17:16Z, coordination SIM5).
+   Tête finale 9c068b624 : elle porte la mise à jour DÉLIBÉRÉE des oracles
+   intermédiaires VT2609 par leur outil (_orakel-zwischenstand, VT2609_BIS=alle),
+   la dérive de +4,5 % étant tranchée — plancher de paie de 8 h ordonné le 22.10,
+   ORAKEL-2026-11-30 périmé depuis 56874f503. C'est cette tête que porte la
+   présente preuve, et c'est sur elle qu'a tourné le passage de référence.
+
+3. CLONE SUPERFICIEL (.git/shallow présent) — cause des 74 rouges ci-dessus.
+   Constaté 17:00Z, confirmé par les messages d'erreur git. Réparé APRÈS les
+   shards du premier passage, comme demandé : git fetch --unshallow origin,
+   rc=0, .git/shallow disparu. AUCUNE SOURCE, AUCUN TEST TOUCHÉ : la réparation
+   porte sur l'historique du clone, pas sur l'arbre de travail.
+   Vérification d'effet : rejeu des 18 fichiers + k1676 ENSEMBLE ET SEULS sur
+   9c068b624 → rc=0, 19 fichiers, 146 verts / 146. Puis la suite entière →
+   0 rouge. Les deux mesures concordent.
+
+4. DÉRIVE D'ORACLE PENDANT LE PREMIER PASSAGE.
+   docs/AUTOPILOT/VT2609/ORAKEL-2026-11-30.json a bougé pendant les shards joués
+   sur faffcf2a2. Conformément à la consigne : NON COMMITTÉ, arbre remis à
+   l'état de la tête (git checkout --), diff conservé HORS DÉPÔT dans
+   le scratchpad de session (derive-pendant-shards-sur-6cbd5bc5.diff, 569 lignes).
+   SUR LA TÊTE FINALE, LE CONTRÔLE EST NÉGATIF : après la suite entière,
+   git status sur docs/AUTOPILOT/VT2609/ORAKEL-*.json → 0 ligne (7 oracles
+   présents, aucun modifié). La dérive ne s'est pas reproduite : c'est le
+   comportement annoncé pour 9c068b624.
+
+5. QUATRE ARTEFACTS RÉÉCRITS PAR LA SUITE ELLE-MÊME (hors chaîne), à la fin du
+   passage de référence. Ils ne sont PAS des sorties de la chaîne §13.1 et leur
+   contenu dépend de la machine et de l'instant, donc ils NE SONT PAS COMMITTÉS ;
+   leur diff est gardé hors dépôt (artefacts-hors-chaine-9c068b624.diff,
+   435 lignes), et l'arbre a été remis à l'état de la tête.
+     docs/AUTOPILOT/REPRISE-2026-10-01/mesures/k3-datencenter-messung.json
+        21+/21− : uniquement des durées (kaltMs 0,79→1,17 ; warmMs 0,39→0,64).
+        Mesure de charge machine, sans valeur de vérité hors de sa course.
+     docs/AUTOPILOT/VT10F/WELT-DUMP.json
+        128+/128− : horodatage + identifiants UUID tirés au hasard à chaque
+        course.
+     docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md
+        3+/3− : horodatage de compilation + un compte de citations 2→3 (n°190).
+     src/diagnose/flex-zeilen.json
+        2+/2− : horodatage + « gelesene » 222→225.
+   Les deux derniers portent un écart de FOND et non de seul horodatage ; je les
+   signale sans les trancher, parce que leur propriétaire n'est pas cette session
+   de vérification et qu'un artefact n'est cohérent qu'à la tête depuis laquelle
+   il a été engendré.
+
+6. AUCUN TIMEOUT, AUCUN ROUGE ISOLÉ SOUS CHARGE sur le passage de référence :
+   la clause §5 « rejoue ce fichier seul » n'a pas eu à s'appliquer, les 4 shards
+   étant à rc=0. Elle a servi pour les 18 fichiers du premier passage, et le
+   rejeu les a tous rendus verts (incident 3).
+
+CE QUI EST COMMITTÉ AVEC CETTE PREUVE
+-------------------------------------
+Les 10 tables de docs/AUTOPILOT/VT2609/LAUF-4/, régénérées PAR LES OUTILS de la
+chaîne (étape c), jamais à la main — 13+/13− au total :
+  ANCRES-PAR-VUE-LAUF-4.json, ANKER-LECTEUR-K7-TABLE.json,
+  ANKER-LECTEUR-KONTROLLE-TABLE.json, ANKER-LECTEUR-V3-TABLE.json,
+  JOUBAR-TABELLE.json, LESEPLAN-P5.json, LIENS-LAUF-4.json, LIENS-PLAN.json,
+  PORTES-TABLES-LAUF-4.json, PROFIL-TAGE.json
+Aucune source, aucun test, aucun oracle, aucun réglage de serrure.
+
+PRODUCTION : au guichet, sur l'ordre de Wilfrid seul.
