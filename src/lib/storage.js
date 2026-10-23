@@ -1694,3 +1694,57 @@ export function zeilenZuerst(){
 //
 //  Banc : src/lib/__tests__/sim5-x05-zwei-stille-verweigerungen.test.js
 // ============================================================
+
+// ============================================================
+//  SIM5 · OPT-01 (23.10.2026, O4) — LIRE UNE FAMILLE DE TRANCHES SUR UNE
+//  PLAGE, ET NON EN ENTIER.
+//
+//  `sGetPraefix` (l.468) ramène TOUTE la famille. Pour les deux familles du
+//  journal — une tranche par jour, depuis le 08.10 — cela veut dire relire
+//  des centaines de jours pour en montrer un mois. La requête correspondante
+//  est la seule de l'app au-dessus de 100 ms au staging (`select key, value
+//  from app_state where key like $1`, 213 appels, 274 ms de moyenne, 737 ms
+//  au pire, relevée par la coordination principale dans pg_stat_statements).
+//
+//  CETTE PORTE EST UNE BORNE, PAS UN FILTRE QUI ARRIVE TROP TARD : quand le
+//  backend sait la servir, les octets des jours non demandés NE PARTENT PAS
+//  de la base. C'est ce que le banc OPT-01 compte.
+//
+//  LE REPLI EST COMPLET ET IL EST VOULU — trois cas y tombent, et dans aucun
+//  rien ne se perd : le monde de DÉMONSTRATION, le poste en localStorage, et
+//  le backend qui ne connaît pas encore la porte (un bundle antérieur, une
+//  doublure de banc partielle). Dans ces trois cas on relit par préfixe, puis
+//  on applique EXACTEMENT la même borne en mémoire : plus lent, jamais faux.
+//  C'est le même choix que `sGetPraefix` fait à sa ligne 495, et pour la même
+//  raison : « on le DIT, et l'appelant retombe sur ce qu'il sait faire ».
+//
+//  LES BORNES SE COMPARENT SUR LA QUEUE DE LA CLEF, c'est-à-dire sur ce qui
+//  suit le préfixe — le jour. En monde DÉMO, `echteKey` préfixe tout par
+//  `demo:` ; c'est `sGetPraefix` qui le retire déjà dans les clefs qu'il rend,
+//  donc la queue se lit de la même façon des deux côtés du repli.
+// ============================================================
+export async function sGetBereich(rohPraefix, von, bis) {
+  const a = String(von == null ? "" : von), b = String(bis == null ? "" : bis);
+  if (!a || !b || a > b) {
+    throw new Error("sGetBereich : bornes absentes ou inversées : " + a + " … " + b);
+  }
+  const queue = (k) => String(k).slice(String(rohPraefix).length);
+  const imBereich = (k) => { const t = queue(k); return t >= a && t <= b; };
+  if (!DEMO && istTeamModus() && typeof window.storage.getBereich === "function") {
+    const r = await window.storage.getBereich(echteKey(rohPraefix), a, b);
+    sitzungWiederDa();
+    const praefix = echteKey(rohPraefix);
+    const zusatz = praefix.length - String(rohPraefix).length;
+    const zeilen = [];
+    for (const z of (r && Array.isArray(r.zeilen) ? r.zeilen : [])) {
+      if (!z || typeof z.key !== "string" || z.value == null) continue;
+      try {
+        zeilen.push({ key: zusatz ? z.key.slice(zusatz) : z.key,
+          wert: typeof z.value === "string" ? JSON.parse(z.value) : z.value });
+      } catch { /* idem `sGetPraefix` : une tranche abîmée n'emporte pas la lecture */ }
+    }
+    return { zeilen, abgeschnitten: !!(r && r.abgeschnitten) };
+  }
+  const r = await sGetPraefix(rohPraefix);
+  return { zeilen: r.zeilen.filter((z) => imBereich(z.key)), abgeschnitten: r.abgeschnitten };
+}
