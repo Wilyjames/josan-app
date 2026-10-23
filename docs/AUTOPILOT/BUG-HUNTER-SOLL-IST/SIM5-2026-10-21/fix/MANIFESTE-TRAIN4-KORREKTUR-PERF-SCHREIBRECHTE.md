@@ -1,9 +1,11 @@
 # MANIFESTE — ligne korrektur-perf, pour le train 4
 
 **korrektur-perf · branche `sim5/korrektur-perf` · 23.10.2026**
-Banc : `src/__tests__/sim5-korrektur-perf/schreibrechte-garde-escalade-pglite.test.js` — **8 / 8**.
-Non-régression vérifiée (voir §4) : **20 / 20** (ce banc + le banc d'origine
-de la matrice) et **22 / 22** sur tout le dossier `sim5-korrektur-perf/`.
+Banc : `src/__tests__/sim5-korrektur-perf/schreibrechte-garde-escalade-pglite.test.js` — **12 / 12**
+(8 d'origine + T1/T2/T3, §9).
+Non-régression vérifiée (voir §5) : **43 / 43** (ce banc + le banc d'origine
+de la matrice), **31 / 31** sur tout le dossier `sim5-korrektur-perf/`,
+**32 / 32** sur les trois autres bancs du dépôt qui écrivent `app:stammdaten`.
 
 > **Rien n'est appliqué. Ni staging, ni production ne sont contactés.** Ce
 > manifeste décrit ce que le fichier FERAIT, mesuré sur PGlite.
@@ -47,11 +49,12 @@ insensible à l'ordre des clés) entre l'ancien et le nouveau
   script serveur, SQL direct) → **passe aussi** (voir §4 — c'est la
   correction que ce banc m'a imposée).
 
-Aucun GRANT ni aucune policy ne change : le prédicat RLS existant
-(`app_state_schreibbar`) continue de juger SI le domaine `plan` peut écrire
-la clé — ce qui reste vrai. Cette migration ajoute une garde orthogonale
-sur le CONTENU d'une écriture déjà autorisée par la première : elle
-resserre, elle n'ouvre rien.
+Aucun GRANT sur une table ni aucune policy ne change : le prédicat RLS
+existant (`app_state_schreibbar`) continue de juger SI le domaine `plan`
+peut écrire la clé — ce qui reste vrai. Cette migration ajoute une garde
+orthogonale sur le CONTENU d'une écriture déjà autorisée par la première :
+elle resserre, elle n'ouvre rien. (Une première version contenait aussi un
+`grant execute` sur sa propre fonction, superflu — retiré, voir §8/T2.)
 
 ## 4. Une régression trouvée par le banc, pas par moi — et corrigée avant livraison
 
@@ -81,19 +84,20 @@ corrigée avant d'être livrée, documentée au lieu d'être masquée.
 
 ```
 npx vitest run \
-  src/__tests__/sim5-korrektur-perf/schreibrechte-garde-escalade-pglite.test.js \
+  src/__tests__/sim5-korrektur-perf/ \
   src/__tests__/bugs947/l15/josan-v2-001-app-state-rechte-serverseitig.test.js \
   --maxWorkers=1
-  → 20 / 20
+  → 43 / 43  (31 sur les 5 fichiers du dossier korrektur-perf + 12 sur le
+    banc d'origine de la matrice, non-régression croisée)
+
+npx vitest run src/__tests__/sim5-korrektur-perf/ --maxWorkers=1
+  → 31 / 31 (tout le dossier de la ligne korrektur-perf, seul)
 
 npx vitest run src/__tests__/agenten-rollen-geerbte-rolle.test.js \
   src/__tests__/bugs947/l15/t2-app-state-lesen-sensible-schluessel.test.js \
   src/__tests__/wortlaut-532-stammdaten-fiche-pglite.test.js --maxWorkers=1
   → 32 / 32 (les trois autres bancs du dépôt qui écrivent app:stammdaten
     sous role authenticated — cherchés par grep, pas supposés absents)
-
-npx vitest run src/__tests__/sim5-korrektur-perf/ --maxWorkers=1
-  → 22 / 22 (tout le dossier de la ligne korrektur-perf)
 ```
 
 ## 6. Idempotence
@@ -122,7 +126,56 @@ drop function if exists public.app_state_schreibrechte_garde();
 avant cette migration — le retour en arrière restaure exactement le trou
 décrit au §2, rien de plus, rien de moins.
 
-## 8. Ce que ce manifeste ne couvre pas
+## 8. Trois décisions déléguées par Istzeiten, après relecture de la garde
+
+**Istzeiten** a relu cette garde (depuis `sim5/feature-istzeiten-zentral`,
+commit `8dbeede65`) et trouvé trois choses à corriger avant le train.
+Toutes les trois sont faites, avant cette livraison, pas en suivi :
+
+**T1 — schreibrechte RETIRÉ ou mis à `null` par un einsatzleiter.** Le code
+le refusait déjà SANS LE PROUVER : `is distinct from` compare
+`v_recht_neu` à `v_recht_alt`, et une clef absente du JSON (→ SQL NULL) ou
+posée explicitement à `null` (→ un NULL JSONB, distinct du SQL NULL) sont
+deux valeurs "différentes" d'un ancien objet non vide — donc déjà
+refusées. Manquait la preuve. **Ajoutée** : cas ③bis (clef absente) et
+③ter (`schreibrechte: null` explicite) du banc, tous deux verts, tous deux
+vérifient en plus que RIEN n'a été écrit (le refus annule toute la ligne).
+
+**T2 — l'en-tête disait « aucun GRANT ne change », et le fichier se
+clôturait par un `grant execute`.** Vrai constat : c'était écrit, pas
+caché, mais faux à la lettre — exactement la faute que le manifeste d'O4
+(train 3, §4b) avait lui-même nommée sur son propre `revoke`. Vérifié à la
+source : `app_state_override_uebernehmen`, le déclencheur-précédent de ce
+même fichier de départ, n'a **jamais** eu de `grant execute` — une
+fonction de déclencheur n'en a pas besoin, Postgres l'invoque pour son
+propre compte, pas par un appel direct du rôle qui écrit la ligne. Le
+`grant` était donc, en plus d'être faux dans la phrase, superflu.
+**Retiré** (pas reformulé) : la migration ne contient plus aucun `grant`,
+`revoke` ni `policy`. **Prouvé sur le FICHIER** par le cas ⑨ du banc —
+pas sur `information_schema.routine_privileges`, qui montrerait toujours
+une ligne `PUBLIC`/`EXECUTE` pour n'importe quelle fonction neuve (le
+privilège par défaut de Postgres, déjà nommé par O4) : mesurer la base
+aurait prouvé le défaut de Postgres, pas ce que cette migration a écrit.
+
+**T3 — le motif devient traduisible.** Cas typique nommé par Istzeiten :
+une adresse enregistrée par `AdressenErfassen` alors que `schreibrechte`
+dans le blob est périmé peut, selon comment l'écran reconstruit le JSON
+avant l'envoi, déclencher ce 42501 sur un geste sans rapport avec les
+droits — et le motif allemand ne parlerait alors qu'à moitié à qui ne le
+lit pas. La clef `"Schreibrechte ändert nur Geschäftsführung oder
+Administrator"` (mot pour mot le texte du `raise exception`) est ajoutée à
+`src/i18n.auto.js`, en fin de CHACUN des cinq blocs de langue (fr/en/tr/pl/
+ro). **Prouvée présente dans les cinq** par le cas ⑩ du banc. Câbler
+l'écran qui attrape ce 42501 n'est pas de cette ligne (perf/SQL) — la clef
+existe, prête à être consommée par celui qui le fera. Ce que CETTE garde
+promet déjà tient, et le cas ④ du banc le prouve : `AdressenErfassen` ne
+déclenche ce refus QUE s'il modifie réellement `schreibrechte`, jamais
+pour une adresse seule — le cas typique nommé par Istzeiten reste donc une
+alerte sur une matrice périmée à régler ailleurs (côté écran, en
+construisant le JSON sans reposer un `schreibrechte` qu'il ne modifie pas),
+pas un défaut de cette garde.
+
+## 9. Ce que ce manifeste ne couvre pas
 
 - **Le staging et la production.** Le banc tourne sur PGlite : il prouve
   que la migration se rejoue et que le refus/l'abstention sont corrects

@@ -29,10 +29,21 @@
 //      (la garde se tait, comme app_state_matrix_urteil — sinon ce banc
 //      cassait src/__tests__/bugs947/l15/josan-v2-001-app-state-rechte-serverseitig.test.js)
 //
+//  DÉCISIONS DÉLÉGUÉES PAR ISTZEITEN, APRÈS RELECTURE DE LA GARDE :
+//    T1 : schreibrechte RETIRÉ (clef absente) ou mis à `null` par un
+//         einsatzleiter — déjà refusé par le code (comparaison `jsonb`),
+//         désormais PROUVÉ par les cas ③bis/③ter, pas seulement déduit.
+//    T2 : la migration avait un `grant execute` superflu, qui contredisait
+//         sa propre phrase « aucun grant ne change » — retiré (voir
+//         l'en-tête de la migration) ; prouvé absent par le cas ⑨ ci-dessous.
+//    T3 : le motif du refus est traduit dans `src/i18n.auto.js`, cinq
+//         langues, fin de chaque bloc — prouvé présent par le cas ⑩.
+//
 //  ÉCRIT, JAMAIS APPLIQUÉ — ni au staging ni en production, qui ne sont
 //  jamais contactés par ce banc PGlite.
 // ============================================================
 import { describe, it, expect, beforeAll } from "vitest";
+import i18n from "../../i18n.auto.js";
 import { chargerBase, spielen, migrationsListe } from "./_explain.js";
 
 const MIGRATION = "20261023040000_sim5_schreibrechte_garde_escalade.sql";
@@ -147,6 +158,41 @@ describe("garde escalade schreibrechte — VERT (avec la migration neuve)", () =
     expect(r.rows[0].lohn, "rien n'a été écrit : le refus a annulé toute la ligne").toBeNull();
   });
 
+  it("③bis einsatzleiter qui RETIRE schreibrechte (clef absente du JSON) est REFUSÉ en 42501 — décision T1 (Istzeiten)", async () => {
+    await db.exec("reset role");
+    await poserBlobAncien(db);
+    // la clef schreibrechte n'existe plus du tout : v_recht_neu devient NULL
+    // (jsonb -> sur une clef absente), distinct de l'ancien schreibrechte non vide.
+    const neuf = JSON.stringify({ adresse: { strasse: "Alte Straße 1" } });
+    await expect(ecrireBlob(db, EINSATZLEITER, "einsatzleiter", neuf)).rejects.toMatchObject({
+      code: "42501",
+      message: expect.stringMatching(/Schreibrechte ändert nur/),
+    });
+    await db.exec("reset role");
+    const r = await db.query(
+      `select value::jsonb ? 'schreibrechte' as present from public.app_state where key = 'app:stammdaten'`
+    );
+    expect(r.rows[0].present, "le retrait n'a pas été écrit : schreibrechte est toujours là").toBe(true);
+  });
+
+  it("③ter einsatzleiter qui met schreibrechte à `null` (JSON) est REFUSÉ en 42501 — décision T1 (Istzeiten)", async () => {
+    await db.exec("reset role");
+    await poserBlobAncien(db);
+    // schreibrechte: null est un NULL JSONB (present, typeof 'null'), distinct
+    // du SQL NULL ET de l'ancien objet non vide : les deux comptent comme un
+    // changement, pas seulement l'absence de clef testée en ③bis.
+    const neuf = JSON.stringify({ schreibrechte: null, adresse: { strasse: "Alte Straße 1" } });
+    await expect(ecrireBlob(db, EINSATZLEITER, "einsatzleiter", neuf)).rejects.toMatchObject({
+      code: "42501",
+      message: expect.stringMatching(/Schreibrechte ändert nur/),
+    });
+    await db.exec("reset role");
+    const r = await db.query(
+      `select value::jsonb -> 'schreibrechte' as sr from public.app_state where key = 'app:stammdaten'`
+    );
+    expect(r.rows[0].sr, "le passage à null n'a pas été écrit").not.toBeNull();
+  });
+
   it("④ einsatzleiter qui écrit le blob SANS toucher schreibrechte PASSE toujours (AdressenErfassen)", async () => {
     await db.exec("reset role");
     await poserBlobAncien(db);
@@ -219,5 +265,33 @@ describe("garde escalade schreibrechte — VERT (avec la migration neuve)", () =
       `select value::jsonb -> 'schreibrechte' -> 'lohn' as lohn from public.app_state where key = 'app:stammdaten'`
     );
     expect(r.rows[0].lohn).toEqual(["kraftstoff"]);
+  });
+
+  it("⑨ AUCUN `grant`/`revoke`/`policy` dans le FICHIER de la migration — décision T2 (Istzeiten) : prouvé sur le texte, pas sur les privilèges par défaut", async () => {
+    // `information_schema.routine_privileges` montrerait toujours une ligne
+    // PUBLIC/EXECUTE pour cette fonction, GRANT ou pas : c'est le privilège
+    // par défaut que Postgres pose sur TOUTE fonction neuve (le manifeste
+    // d'O4 pour le train 3, §4a, le nomme deja) — mesurer la base ici
+    // prouverait le defaut de Postgres, pas ce que CETTE migration a écrit.
+    // La preuve qui compte est sur le FICHIER : la phrase de l'en-tête
+    // ("aucun grant sur une table ni aucune policy ne change ici") doit
+    // être vraie à la lettre.
+    const fs = await import("node:fs");
+    const texte = fs.readFileSync(
+      new URL("../../../supabase/migrations/" + MIGRATION, import.meta.url),
+      "utf8"
+    );
+    const corps = texte.replace(/--.*$/gm, ""); // les commentaires PEUVENT nommer "grant" en le racontant
+    expect(corps, "aucun grant dans le corps SQL").not.toMatch(/\bgrant\b/i);
+    expect(corps, "aucun revoke dans le corps SQL").not.toMatch(/\brevoke\b/i);
+    expect(corps, "aucune policy dans le corps SQL").not.toMatch(/\bpolicy\b/i);
+  });
+
+  it("⑩ le motif du refus a sa traduction dans i18n.auto.js, dans les cinq langues — décision T3 (Istzeiten)", async () => {
+    const MOTIF = "Schreibrechte ändert nur Geschäftsführung oder Administrator";
+    for (const langue of ["fr", "en", "tr", "pl", "ro"]) {
+      expect(i18n[langue], `le bloc ${langue} existe`).toBeTruthy();
+      expect(i18n[langue][MOTIF], `traduction ${langue} absente`).toBeTruthy();
+    }
   });
 });

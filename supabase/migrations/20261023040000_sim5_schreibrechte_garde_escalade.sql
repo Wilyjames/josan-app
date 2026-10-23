@@ -55,18 +55,58 @@
 --  champs qui n'ont rien à voir avec la matrice des droits, et la
 --  construction de ce déclencheur ne doit RIEN lui retirer.
 --
---  AUCUN GRANT NI AUCUNE POLICY NE CHANGE ICI. Le prédicat RLS existant
---  (`app_state_schreibbar`, via la policy d'`app_state`) continue de juger
---  SI le domaine « plan » peut écrire la clé — ce qui reste vrai, et doit
---  rester vrai pour `AdressenErfassen`. Cette migration ajoute une SECONDE
---  garde, orthogonale, sur le CONTENU d'une écriture déjà autorisée par la
---  première : elle resserre, elle n'ouvre rien.
+--  AUCUN GRANT SUR UNE TABLE NI AUCUNE POLICY NE CHANGE ICI — PRÉCISION
+--  FAITE PAR ISTZEITEN (T2), QUI A EU RAISON : la phrase disait d'abord
+--  « aucun GRANT ne change », point, alors que le fichier se CLÔT par un
+--  `grant execute` sur sa propre fonction. C'était écrit, pas caché — mais
+--  faux à la lettre, exactement la même faute que celle que O4 a nommée
+--  sur son propre `revoke` (manifeste train 3, §4b). Vérifié : le
+--  déclencheur-précédent de ce même fichier, `app_state_override_uebernehmen`
+--  (20261016090000/20261016170000), N'A JAMAIS eu de `grant execute` — une
+--  fonction d'un DÉCLENCHEUR n'en a pas besoin, Postgres l'invoque pour son
+--  propre compte, jamais par un appel direct du rôle qui écrit la ligne. Le
+--  `grant` était donc en plus SUPERFLU. **Retiré** (pas seulement reformulé) :
+--  cette migration ne contient plus aucun `grant`, aucun `revoke`, aucune
+--  policy — la phrase est maintenant vraie à la lettre, pas seulement dans
+--  l'esprit. Le prédicat RLS existant (`app_state_schreibbar`, via la policy
+--  d'`app_state`) continue seul de juger SI le domaine « plan » peut écrire
+--  la clé — ce qui reste vrai, et doit rester vrai pour `AdressenErfassen`.
+--  Cette migration ajoute une SECONDE garde, orthogonale, sur le CONTENU
+--  d'une écriture déjà autorisée par la première : elle resserre, elle
+--  n'ouvre rien.
+--
+--  T1 (ISTZEITEN) — RETIRER OU ANNULER schreibrechte EST UN CHANGEMENT,
+--  DONC GARDÉ AUSSI. Le code le faisait déjà SANS LE DIRE (`is distinct
+--  from` compare `v_recht_neu` à `v_recht_alt`, et une clef absente ou
+--  posée à `null` rend `v_recht_neu` différent d'un objet non vide) ;
+--  deux cas étaient simplement non prouvés par le banc. Prouvés maintenant,
+--  nommément : la clef retirée du JSON (`v_recht_neu` devient SQL NULL par
+--  `jsonb -> clef absente`) et `schreibrechte: null` posé explicitement
+--  (un NULL JSONB, distinct du SQL NULL ET de l'ancien objet) — les deux
+--  refusés en 42501 pour un einsatzleiter, les deux VÉRIFIÉS par le banc,
+--  pas seulement déduits de la lecture du code.
+--
+--  T3 (ISTZEITEN) — LE MOTIF DEVIENT TRADUISIBLE. Le cas typique nommé :
+--  une adresse enregistrée (`AdressenErfassen`) alors que la matrice
+--  `schreibrechte` du blob est PÉRIMÉE (un ancien domaine disparu, par
+--  exemple) peut, selon comment l'écran reconstruit le JSON avant de
+--  l'envoyer, déclencher CE 42501 sur un geste qui n'a rien à voir avec les
+--  droits — et le motif allemand ne parlerait alors qu'à moitié à qui ne
+--  le lit pas. La clef `"Schreibrechte ändert nur Geschäftsführung oder
+--  Administrator"` est donc ajoutée à `src/i18n.auto.js`, en fin de
+--  CHACUN des cinq blocs de langue (fr/en/tr/pl/ro), mot pour mot le texte
+--  du `raise exception` ci-dessous — pour que l'écran qui attrape ce
+--  42501 puisse le traduire au lieu de l'afficher brut. Câbler l'écran qui
+--  l'attrape n'est pas de cette ligne (le motif existe, prêt à être
+--  consommé) ; ce que CETTE garde promet déjà tient : AdressenErfassen ne
+--  déclenche ce refus QUE s'il modifie réellement `schreibrechte`, jamais
+--  pour une adresse seule (cas ④ du banc).
 --
 --  BANC : rouge d'abord (sans cette migration, un einsatzleiter changeant
---  `schreibrechte` passe), puis vert (il est refusé en 42501 ; chefin et
---  master passent toujours ; une écriture sans `schreibrechte` passe
---  toujours ; une écriture hors session Dispo passe aussi, voir plus haut).
---  Huit cas, dans
+--  `schreibrechte` passe), puis vert (il est refusé en 42501 — y compris en
+--  le retirant ou en le mettant à `null`, T1 — ; chefin et master passent
+--  toujours ; une écriture sans `schreibrechte` passe toujours ; une
+--  écriture hors session Dispo passe aussi, voir plus haut). Dix cas, dans
 --  `src/__tests__/sim5-korrektur-perf/schreibrechte-garde-escalade-pglite.test.js`.
 --  Rejouable (au moins) trois fois de suite (`create or replace function`,
 --  `drop trigger if exists` avant `create trigger` — les deux formes
@@ -136,4 +176,10 @@ create trigger app_state_schreibrechte_garde_trg
   before insert or update on public.app_state
   for each row execute function public.app_state_schreibrechte_garde();
 
-grant execute on function public.app_state_schreibrechte_garde() to authenticated, service_role;
+-- AUCUN `grant` ICI (T2, Istzeiten) : une fonction de DÉCLENCHEUR n'en a pas
+-- besoin — Postgres l'invoque pour son propre compte, pas par appel direct
+-- du rôle qui écrit la ligne. `app_state_override_uebernehmen`, le
+-- déclencheur-précédent de ce même fichier (20261016090000/20261016170000),
+-- n'en a jamais eu non plus. Une première version de CETTE migration en
+-- posait un ; il était superflu, et contredisait la phrase « aucun grant ne
+-- change » plus haut dans l'en-tête. Retiré, pas reformulé.
