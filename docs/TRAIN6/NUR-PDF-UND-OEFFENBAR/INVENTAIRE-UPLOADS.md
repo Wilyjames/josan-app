@@ -166,17 +166,13 @@ supposer. Ce qui est **mesuré** :
 
 1. **Le droit de lecture sur `file:<id>`** — §4.4 ci-dessus. Aucun changement
    dans ce train.
-2. **Les deux téléversements de Leistungsnachweis qui ne sont PAS ceux d'un
-   Sakra** gardent `accept="application/pdf,image/*"`, parce que le Wortlaut de
-   l'exigence 1 nomme les Sakra et eux seuls :
-   * `LnManagementView` → `mgmt.lnSelbstHochladen` — le LN-Manager dépose
-     lui-même (« source c, §92 ») ;
-   * `LnPostfach` → « Papier-Leistungsnachweis erfassen » — le **scan** d'un LN
-     papier, que la maison accepte en image à dessein.
-
-   **Question pour Wilfrid** : « uniquement et exclusivement en pdf » vaut-il
-   aussi pour ces deux dépôts du LN-Management, ou seulement pour ceux des
-   Sakra ? Je n'ai pas tranché à sa place.
+2. ~~Les deux téléversements de Leistungsnachweis du LN-Management~~ —
+   **TRANCHÉ par Wilfrid le 23.10** : « oui tout ce qui est LN uniquement en
+   pdf ». `mgmt.lnSelbstHochladen` et le « Papier-Leistungsnachweis erfassen »
+   du `LnPostfach` sont fermés eux aussi. **Ce que cela coûte, et il faut le
+   savoir avant la pose** : un Nachweis papier arrivait par scanner ou par photo
+   de téléphone, et l'image était le format naturel de ce geste. Désormais celui
+   qui range un papier le **convertit en PDF d'abord**, et l'écran le dit.
 3. **Les trente-neuf autres sélecteurs de fichier** (hors imports de tableur)
    déposent des photos et des justificatifs dont la lecture passe par l'un des
    écrans de §3.1 ou de §3.3. Aucun point de dépôt n'a été trouvé **sans**
@@ -218,12 +214,26 @@ passe 5/5) : **2 920 fichiers, 37 891 clauses, 2 234 s**. Elle a rendu
 **14 fichiers rouges**, et le travail utile a été de les trier, parce qu'un
 rouge n'est à soi que si on le PROUVE.
 
-| ce que le tri a donné | combien | |
-|---|---|---|
-| rouges de CHARGE (verts rejoués seuls) | 5 | la suite tournait à 4 workers ; rejoués à `--maxWorkers=1`, ils passent |
-| gardes qui épinglaient la FORME d'un correctif passé | 3 | réécrites en **critère** (commit séparé) |
-| gardes de COMPTE DE LIGNES, et elles avaient raison | 3 + 1 | `VerwaltungBereich.jsx` (6 291 citations) et les 4 portes citées de `ln/repository.js` / `ln/hooks.js` : mes gestes y sont **reposés à compte constant** |
-| **rouges PRÉEXISTANTS de la branche** | **6** | pas à moi, et c'est **mesuré** |
+| ce que le tri a donné | combien |
+|---|---|
+| rouges de la **base** | **6** |
+| rouges **à moi**, les six réparées à la cause | **6** |
+| clauses **instables**, symétriques des deux côtés (2 timeouts à 20 s pile, 3 non déterministes) | **5** |
+
+6 + 6 + 5 = 17.
+
+> **⚠ UN COMPTE FAUX, CORRIGÉ.** Une première version de ce document et le
+> commit `51c62e913` annonçaient « 5 rouges de CHARGE ». **Deux de ces cinq
+> étaient à moi** (`S145-S150` et `n303`) : je les avais rangées dans la charge
+> parce qu'elles passaient à la reprise, en oubliant que c'est mon propre
+> correctif de banc qui les avait rendues vertes entre les deux courses. La
+> session de POSE du train 4 l'a relevé, et elle avait raison : un compte de
+> rouges tranché par contrefactuel partiel est un **minorant**.
+>
+> **L'attribution des 17 clauses, une par une, avec la mesure des deux côtés :
+> [LES-17-ROUGES-ATTRIBUES.md](LES-17-ROUGES-ATTRIBUES.md).** Elle contient
+> aussi la clause qui m'a fait écrire une attribution fausse en chemin
+> (`befunde-01` ③, qui bascule d'une passe à l'autre sur un arbre inchangé).
 
 **LA MESURE QUI TRANCHE, et elle est jouée des DEUX côtés avec le même jeu de
 fichiers et `--maxWorkers=1`** — une fois sur `c76f70b69` (la base, sans mon
