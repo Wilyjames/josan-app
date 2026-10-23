@@ -1,0 +1,6 @@
+# VERT SUR LA TETE FINALE — 550406db7f31d5fe47fefcce1b7b5ed70c925609
+# arbre propre, rien en attente : la mesure porte exactement sur ce qui est pousse.
+
+ Test Files  239 passed (239)
+      Tests  2677 passed (2677)
+   Duration  208.80s (transform 19.94s, setup 83.44s, import 44.41s, tests 44.13s, environment 23ms)

@@ -243,7 +243,7 @@ describe("⑦ la migration des paires historiques : un RATTACHEMENT, pas une con
   it("la paire SAS + BE se rattache à 302 ; les cinq autres restent listées telles quelles", () => {
     const { zuordnung, offen } = kombinationenMigrieren(null, JOUR);
     expect(zuordnung).toEqual([{ erste: "300", zweite: "250", code: "302", kuerzel: "SAS/BAE" }]);
-    expect(offen.map((o) => o.kurz)).toEqual(["SA/BAE", "SI/BAE", "HIB/SI", "SA/ATWS BED", "ARB/BAE"]);
+    expect(offen.map((o) => o.kurz)).toEqual(["SA/BAE", "SI/BAE", "HIB/SI", "SA/ATWS BED", "HELFER/BAE"]); // Wortlaut 552 : 200 HELFER
     for (const o of offen) expect(o.grund).toBe("kein_code");
   });
   it("une paire que DEUX entrées actives nomment reste ouverte : l'ambiguïté ne se tranche pas seule", () => {

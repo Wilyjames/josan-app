@@ -131,9 +131,22 @@ const _funktionenRepositoryRoh = {
     // LA ZUORDNUNG REMISE EN PHASE — cascade, même domaine, droit déjà jugé.
     // Sans elle, `funktionenVon` continuerait de rendre l'ancienne liste et
     // la planification ne verrait jamais ce que l'écran vient d'écrire.
+    // BUGS-947 · S203-4 — LA CASCADE POUVAIT ÉCHOUER EN SILENCE. Sans la
+    // Zuordnung, `funktionenVon` continue de rendre l'ANCIENNE liste : la
+    // planification ne voit pas ce que l'écran vient d'écrire, et pose (ou
+    // refuse) un homme sur une classification périmée. L'échec n'était que
+    // `console.warn` et le Verlauf le notait seul
+    // (`zuordnungNachgezogen:false`) : la porte rendait un succès plein et
+    // l'écran disait « Funktion übernommen ». On ne lÈVE PAS — les
+    // Stammdaten sont déjà écrites, et faire échouer l'appel ferait croire
+    // que rien n'a été posé : on RAPPORTE, et l'écran le montre.
     let zuordnung = null;
+    let zuordnungFehler = null;
     try { zuordnung = await verwaltungRepository.funktionenSetzen(id, neu, von || null); }
-    catch (e) { console.warn("[funktionen] Zuordnung nicht nachgezogen", e && e.message); }
+    catch (e) {
+      zuordnungFehler = (e && e.message) || "Zuordnung nicht nachgezogen";
+      console.warn("[funktionen] Zuordnung nicht nachgezogen", zuordnungFehler);
+    }
 
     await logEreignis({ domaene: "verwaltung", aktion: "funktionen_bestaetigt",
       akteur: von || null, ref: { mitarbeiterId: id },
@@ -155,7 +168,8 @@ const _funktionenRepositoryRoh = {
     } catch (e) { console.warn("[funktionen] Glocke", e && e.message); }
 
     invalidate();
-    return { maId: id, funktionen: neu, vorher: alt, geaendert: true, stammdaten: sdNeu };
+    return { maId: id, funktionen: neu, vorher: alt, geaendert: true, stammdaten: sdNeu,
+      zuordnungFehler };
   },
 
   /** LE CHEMIN DE RETOUR — et il exige son motif. Retirer « 150 SA » à un
@@ -185,9 +199,16 @@ const _funktionenRepositoryRoh = {
     const sdNeu = { ...(blob || {}), mitarbeiter };
     await sSet(STAMMDATEN_KEY, sdNeu);
 
+    // BUGS-947 · S203-4 — même rapport sur le chemin de RETOUR : une
+    // classification retirée que la Zuordnung n'a pas suivie laisse l'homme
+    // planifiable sur une fonction qu'on vient de lui ôter.
     let zuordnung = null;
+    let zuordnungFehler = null;
     try { zuordnung = await verwaltungRepository.funktionenSetzen(id, neu, von || null); }
-    catch (e) { console.warn("[funktionen] Zuordnung nicht nachgezogen", e && e.message); }
+    catch (e) {
+      zuordnungFehler = (e && e.message) || "Zuordnung nicht nachgezogen";
+      console.warn("[funktionen] Zuordnung nicht nachgezogen", zuordnungFehler);
+    }
 
     await logEreignis({ domaene: "verwaltung", aktion: "funktionen_zurueckgenommen",
       akteur: von || null, ref: { mitarbeiterId: id }, grund: clean(grund),
@@ -209,7 +230,8 @@ const _funktionenRepositoryRoh = {
     } catch (e) { console.warn("[funktionen] Glocke zurück", e && e.message); }
 
     invalidate();
-    return { maId: id, funktionen: neu, vorher: alt, geaendert: true, stammdaten: sdNeu };
+    return { maId: id, funktionen: neu, vorher: alt, geaendert: true, stammdaten: sdNeu,
+      zuordnungFehler };
   },
 };
 

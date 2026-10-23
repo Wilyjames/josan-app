@@ -72,7 +72,24 @@ describe("n°139 · le contrat de stockage est celui des Belege", () => {
   });
 
   it("⑧ …et `dateiIds` porte la liste complète", () => {
-    expect(ANFRAGE).toMatch(/for \(const d of dateien\) \{ const id = uid\(\); await saveFile\(id, d\); dateiIds\.push\(id\); \}/);
+    // BUGS-947 S145-8 (16.10.2026) — LA FORME A CHANGE, L INTENTION EST
+    // RENFORCEE. Cette clause visait la boucle AU MOT :
+    //   for (const d of dateien) { const id = uid(); await saveFile(id, d); … }
+    // Or ce `uid()` par document etait frappe NEUF a chaque tentative, et les
+    // octets partaient AVANT `einreichen` : un envoi refuse suivi d un second
+    // clic laissait la premiere serie dans le magasin, sans demande qui la
+    // nomme. Les ids DERIVENT maintenant de la clef du brouillon — qui vit
+    // dans localStorage et ne change qu une fois la demande vraiment partie —
+    // donc le second essai reecrit les MEMES octets au MEME endroit, F5
+    // compris. La clause exige toujours que CHAQUE document soit depose et
+    // que la liste complete voyage ; elle exige en plus, maintenant, que
+    // l identifiant soit REJOUABLE.
+    expect(ANFRAGE, "chaque document est depose, sous l id de sa place dans la liste")
+      .toMatch(/for \(let i = 0; i < dateien\.length; i\+\+\) await saveFile\(dateiIds\[i\], dateien\[i\]\);/);
+    expect(ANFRAGE, "et cet id derive de la clef du brouillon — donc il se rejoue")
+      .toMatch(/const dateiIds = dateien\.map\(\(_, i\) => `file-\$\{ruf\}-\$\{i\}`\);/);
+    expect(ANFRAGE, "un id neuf par document et par essai laissait des octets orphelins")
+      .not.toMatch(/for \(const d of dateien\) \{ const id = uid\(\);/);
     expect(ANFRAGE).toMatch(/dateiId, dateiIds,/);
   });
 

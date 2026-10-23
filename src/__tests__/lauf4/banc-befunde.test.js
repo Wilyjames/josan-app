@@ -95,27 +95,32 @@ describe("LAUF 4 · constat K6 ① · l'Auszug après la clôture du mois", () =
     expect(kon(R.zeilen[0], "GOOD ACTOR").verdict).toBe("PASS");
   });
 
-  it("② MESURE : novembre clos, la porte de sortie écrit encore une date de novembre", () => {
+  it("② MESURE : novembre clos, la porte de sortie REFUSE la date de novembre — le constat est mort par réparation", () => {
+    // 18.10.2026 · train 4, ordre de Wilfrid (« répare les 5 verrous du mois
+    // troués ») : `freigeben` garde désormais le mois de la nouvelle fin ET
+    // celui de l'ancienne. Ce banc bascule de constat du trou en témoin du
+    // verrou ; befunde-01 porte les clauses détaillées.
     const k = kon(R.zeilen[0], "CLOSED MONTH");
-    expect(k.verdict).toBe("FAIL");
-    expect(k.motif).toMatch(/2026-11 clos, l'écriture datée de 2026-11 passe/);
-    expect(k.mesure).toMatchObject({ monat: "2026-11", ergebnis: "ok" });
-    // Le registre affirme le contraire, et sa preuve est la DÉFINITION du verrou.
+    expect(k.verdict).toBe("PASS");
+    expect(k.mesure.ergebnis).toBe("refus");
+    expect(k.mesure.motif).toMatch(/Monat 2026-11 ist geschlossen/);
+    // Et le registre le prouve sur l'APPEL dans le corps, plus sur la définition.
     const reg = torZeile("unterkunftRepository.freigeben").kontrollen["CLOSED MONTH"];
     expect(reg.stand).toBe("gruen");
-    expect(reg.zeile).toBe(56);
-    expect(reg.beleg).toMatch(/async function monatSperrePruefen/);
+    expect(reg.zeile).toBeGreaterThan(torZeile("unterkunftRepository.freigeben").zeile);
+    expect(reg.beleg).toMatch(/await monatSperrePruefen/);
   });
 
-  it("③ TÉMOIN CONTRAIRE : le Rückweg de la même porte, lui, refuse le mois clos", () => {
+  it("③ TÉMOIN : le Rückweg de la même porte refuse aussi le mois clos, comme avant", () => {
     const k = kon(R.zeilen[1], "CLOSED MONTH");
     expect(k.verdict).toBe("PASS");
     expect(k.mesure.ergebnis).toBe("refus");
     expect(k.mesure.motif).toMatch(/Monat 2026-11 ist geschlossen/);
-    // Le verrou existe donc, il agit, et il est demandé par la porte voisine
-    // (repository.js:587) : c'est bien la porte de SORTIE qui ne le demande pas.
-    const reg = torZeile("unterkunftRepository.belegungWiederOeffnen").kontrollen["CLOSED MONTH"];
-    expect(reg.zeile).toBe(587);
+    // Le verrou agit des deux côtés désormais. Les positions se dérivent du
+    // registre, jamais d'un littéral — un numéro cité appartient à une branche.
+    const tw = torZeile("unterkunftRepository.belegungWiederOeffnen");
+    const reg = tw.kontrollen["CLOSED MONTH"];
+    expect(reg.zeile).toBeGreaterThan(tw.zeile);
     expect(reg.beleg).toMatch(/await monatSperrePruefen/);
   });
 });
@@ -195,6 +200,6 @@ describe("LAUF 4 · constat K6 ② · le rattachement d'une facture stornée", (
     expect(k.mesure.ergebnis).toBe("refus");
     expect(k.mesure.motif).toMatch(/geschlossen|abgeschlossen/);
     // Le registre a raison sur ce contrôle, et sa preuve est un vrai appel.
-    expect(torZeile("rechnungRepository.bestaetigen").kontrollen["CLOSED MONTH"].zeile).toBe(83);
+    expect(torZeile("rechnungRepository.bestaetigen").kontrollen["CLOSED MONTH"].zeile).toBe(85);
   });
 });

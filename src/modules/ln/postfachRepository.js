@@ -70,8 +70,8 @@ const invalidate = () => {
  *  plusieurs écrans, on ne lui ajoute pas d'arête statique vers lib/. */
 async function spure(e) {
   try {
-    const { logEreignis } = await import("../../lib/verlauf.js");
-    await logEreignis({ domaene: "ln", ...e });
+    const { logEreignis, ohneWarten } = await import("../../lib/verlauf.js");
+    const lauf = logEreignis({ domaene: "ln", ...e }); await ohneWarten(lauf);
   } catch (err) { console.warn("[ln-postfach] Verlauf", err); }
 }
 
@@ -177,7 +177,12 @@ const _lnPostfachRepositoryRoh = {
   async kwSchliessen({ kw, offen = null, ausnahmen = [], von = null, grund = "" } = {}) {
     const k = txt(kw);
     if (!KW_MUSTER.test(k)) return { refus: refus("keine_kalenderwoche", { kw: k || null }) };
-    if (offen == null || !Number.isInteger(Number(offen))) {
+    // 16.10.2026 (BUGS-947 S160-6) — LE NOMBRE DOIT ETRE UN NOMBRE.
+    // `Number("")`, `Number(false)` et `Number([])` valent tous 0, et 0 est
+    // entier : la garde passait, `Number(offen) > 0` etait faux, et la
+    // semaine se fermait sur une mesure qui n'existait pas. « null = pas
+    // mesure » ne protege que si tout le reste est un vrai nombre.
+    if (typeof offen !== "number" || !Number.isInteger(offen)) {
       return { refus: refus("deckung_nicht_gemessen", { kw: k }) };
     }
     const gepruefte = ausnahmenPruefen(ausnahmen);
@@ -247,6 +252,11 @@ const _lnPostfachRepositoryRoh = {
     // Une semaine qui n'est PAS close ne se rouvre pas, et un second clic sur
     // la réouverture ne trouve plus rien à rouvrir : le refus le dit.
     const offen = liste.find((a) => a && a.kw === k && !a.wiedereroeffnetAm);
+    // 17.10.2026 (BUGS-947 · train 4, D1) — le second clic se dit par l'ETAT
+    // que le premier a pose : la semaine est deja rouverte, et le refus le
+    // nomme au lieu de confondre « jamais close » et « deja rouverte ».
+    const schonOffen = liste.find((a) => a && a.kw === k && a.wiedereroeffnetAm);
+    if (!offen && schonOffen) return { refus: refus("woche_nicht_abgeschlossen", { kw: k }), schon: true };
     if (!offen) return { refus: refus("woche_nicht_abgeschlossen", { kw: k }) };
     const jetzt = new Date().toISOString();
     const neu = liste.map((a) => (a === offen
@@ -348,6 +358,9 @@ const _lnPostfachRepositoryRoh = {
     invalidate();
     await spure({
       aktion: "ln_erwartung_zurueckgenommen", akteur: eintrag.von, ref: eintrag.id,
+      // 18.10.2026 · train 4 — le motif vivait dans details, invisible à la
+      // colonne Grund du Verlauf : il monte au premier étage.
+      grund: eintrag.grund,
       vorher: "bestätigt", nachher: "zu bestätigen",
       details: { sid: s, grund: eintrag.grund, bestaetigtAm: zuletzt.am },
     });
@@ -405,6 +418,11 @@ const _lnPostfachRepositoryRoh = {
     const roh = rohAus(gelesen);
     const liste = ausnahmenAus(gelesen);
     const offen = liste.find((a) => a && a.sid === s && !a.zurueckgenommenAm);
+    // 17.10.2026 (BUGS-947 · train 4, D1) — meme regle que kwOeffnen : le
+    // second clic trouve l'exception deja retiree, et le refus nomme cet
+    // etat-la au lieu de confondre « jamais posee » et « deja retiree ».
+    const schonZurueck = liste.find((a) => a && a.sid === s && a.zurueckgenommenAm);
+    if (!offen && schonZurueck) return { refus: refus("ausnahme_nicht_gesetzt", { sid: s }), schon: true };
     if (!offen) return { refus: refus("ausnahme_nicht_gesetzt", { sid: s }) };
     const jetzt = new Date().toISOString();
     const neu = liste.map((a) => (a === offen
@@ -414,6 +432,8 @@ const _lnPostfachRepositoryRoh = {
     invalidate();
     await spure({
       aktion: "ln_ausnahme_zurueckgenommen", akteur: txt(von) || null, ref: offen.id,
+      // 18.10.2026 · train 4 — même montée du motif que sa sœur d'au-dessus.
+      grund: txt(grund),
       vorher: "Ausnahme", nachher: "offen",
       details: { sid: s, grund: txt(grund), gesetztAm: offen.am },
     });

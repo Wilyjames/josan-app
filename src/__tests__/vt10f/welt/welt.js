@@ -255,7 +255,7 @@ export async function weltBauen() {
   //    calendrier, pas ici.
   await alsAkteur(AKTEURE.material, async () => {
     for (const a of DATENSATZ.material.artikel) {
-      const art = await materialRepository.inventarSpeichern({ ...a });
+      const art = await materialRepository.inventarSpeichern({ rolle: "material", ...a });
       ids.artikel[a.id] = art.id;
     }
   });

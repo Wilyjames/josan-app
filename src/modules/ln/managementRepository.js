@@ -15,13 +15,16 @@
 //  Mode DÉMO : backend 'kv' en mémoire — le banc de recette exerce le code réel.
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
-import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell, seriellesRepository, dualSchreiben } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis as logEreignisLib, verlaufListe, EVENTLOG_KEY } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
-import { LN_KEY } from "./repository.js";
+// 16.10.2026 · BUGS-947 R1-8 / R1-9 — les deux portes du monde « tables »
+// vivent dans `ln/repository.js` : la résolution de l'uuid depuis la clé v1 et
+// le miroir du sidecar v2kv. Ce module les ignorait toutes les deux.
+import { LN_KEY, lnIdFinden, spiegleLnRec } from "./repository.js";
 import { grundLabel, boxKey, kaestenDerWoche } from "./management.js";
-import { lnRecAkzeptiert } from "./logic.js";
+import { lnRecAkzeptiert, lnMonatAusKey, monateImZeitraum } from "./logic.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
 import { clean as sauber } from "../../lib/format.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -98,7 +101,36 @@ async function setRec(key, rec) {
   const ln = await sGet(LN_KEY, {});
   const neu = { ...ln, [key]: rec };
   await sSet(LN_KEY, neu);
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 R1-9 — LA DÉCISION N'ARRIVAIT PAS AU MIROIR.
+  //
+  //  Toutes les portes de ce magasin écrivent par ici, et ici on n'écrivait
+  //  que le KV. `ln/repository.js` appelle `spiegleLnRec` après CHACUNE de ses
+  //  écritures (dépôt l.283, retrait l.296) précisément parce que, sous le
+  //  backend « tables », `listeAusTabellen` sert le sidecar `v2kv` : laissé
+  //  périmé, il rendait l'état d'AVANT la décision — une acceptation ou un
+  //  refus du LN-Management disparaissait des lectures, et le Nachweis
+  //  réapparaissait « à prüfen » comme si personne ne l'avait jugé.
+  //
+  //  Le miroir porte son propre `.catch` : l'attendre ne peut pas faire
+  //  échouer la décision, et il ne coûte rien quand le double écriture est
+  //  éteinte (le cas de la production aujourd'hui).
+  // ------------------------------------------------------------
+  if (dualSchreiben()) await spiegleLnRec(key, rec);
   return neu;
+}
+
+/** 16.10.2026 · BUGS-947 R1-8 — L'UUID DU LN POUR LES RPC P4.
+ *
+ *  `rpcPruefen` était appelée avec `rec.lnId`, et AUCUN code de la maison
+ *  n'écrit ce champ : l'id était donc toujours absent, `rpcPruefen` sortait
+ *  sur son garde-fou (« ln_id fehlt ») et `ln_pruefen` ne partait jamais. Le
+ *  rec de l'écran garde la priorité s'il porte un id un jour ; sinon on le
+ *  résout depuis la clé, exactement comme `einreichen` le fait déjà. */
+export async function lnIdFuer(key, rec) {
+  const ausRec = rec && rec.lnId;
+  if (ausRec) return ausRec;
+  return lnIdFinden(key);
 }
 
 // ---- RPC P4 best-effort (skip tant que l'id table n'est pas mappé) ----
@@ -172,6 +204,41 @@ const lnMonatVerriegelt = async (monat) => {
   if (!m) return null;
   const zu = await abschlussRepository.istGeschlossen(m);
   return zu ? `${ttFor("de", "Der Monat")} ${m} ${ttFor("de", "ist geschlossen.")} ${ttFor("de", "Monat wieder öffnen")}` : null;
+};
+
+// ------------------------------------------------------------
+//  16.10.2026 · BUGS-947 S159-1 — LE VERROU DU MOIS CLOS ÉTAIT POSÉ SUR LA
+//  MOITIÉ DES PORTES.
+//
+//  `ablehnen`, `neuZuordnen`, `boxNeuZuordnen`, `akzeptanzZuruecknehmen` et
+//  `boxZuordnungAufheben` demandaient le mois ; `akzeptieren`, `alsErhalten`,
+//  `boxAkzeptieren`, `boxManuellZuordnen`, `zeitraumAlleZuordnen` et
+//  `lnHochladen` ne le demandaient pas. Or c'est le COMMENTAIRE de
+//  `neuZuordnen` qui dit pourquoi il faut : « poser une preuve dans un mois
+//  clos, c'est fabriquer une preuve que la clôture n'a jamais vue ». Accepter
+//  un LN pose le haken sur la Baustelle et rend le chantier facturable ;
+//  confirmer un Leistungszeitraum le fait sur une semaine entière d'un coup.
+//
+//  Le mois vient du paramètre quand l'appelant le connaît (les box, qui
+//  portent leur période) et, à défaut, de la CLÉ elle-même — `lnMonatAusKey`,
+//  qui lit le jour exact et l'année du dimanche. Aucun appelant n'a donc
+//  besoin d'être retouché pour que la porte tienne.
+//
+//  LE DOUTE NE REFUSE JAMAIS : une clé illisible et un mois absent rendent
+//  `null`, exactement comme `lnMonatVerriegelt` le fait déjà.
+// ------------------------------------------------------------
+const lnMonatVerriegeltFuer = async (monat, key) => {
+  const m = String(monat || "").trim() || lnMonatAusKey(key);
+  return lnMonatVerriegelt(m);
+};
+
+/** Le premier mois clos d'une période (bornes comprises), ou null. */
+const lnZeitraumVerriegelt = async (von, bis) => {
+  for (const m of monateImZeitraum(von, bis)) {
+    const zu = await lnMonatVerriegelt(m);
+    if (zu) return zu;
+  }
+  return null;
 };
 
 // ============================================================
@@ -253,11 +320,14 @@ const _lnManagementRepositoryRoh = {
 
   /** Akzeptieren : coche le LN (le haken est posé par le hook via updateWeek).
    *  Écrit le rec v1 'geprueft' — le LNView v1 le relit à l'identique. */
-  async akzeptieren({ key, rec, akteur, baustelle, wer }) {
+  async akzeptieren({ key, rec, akteur, baustelle, wer, monat = null }) {
     const schonGeprueft = await schonSo(key, { st: "geprueft" });
     if (schonGeprueft) return { ln: schonGeprueft.ln, rec: schonGeprueft.rec };
+    // BUGS-947 S159-1 : accepter pose le haken et rend le chantier facturable.
+    const mv = await lnMonatVerriegeltFuer(monat, key);
+    if (mv) throw new Error(mv);
     if (tablesAktiv())
-      await rpcPruefen({ lnId: rec && rec.lnId, akzeptiert: true }).catch((e) => console.error("[ln-mgmt] RPC", e));
+      await rpcPruefen({ lnId: await lnIdFuer(key, rec), akzeptiert: true }).catch((e) => console.error("[ln-mgmt] RPC", e));
     const neuRec = {
       ...(rec && rec.st !== "excel" ? rec : {}),
       st: "geprueft",
@@ -436,8 +506,25 @@ const _lnManagementRepositoryRoh = {
         < ((schonAbgelehnt.rec || {}).anzahlAblehnungen || 0));
     if (veraltet) return { ln: schonAbgelehnt.ln, rec: schonAbgelehnt.rec, eskalation: false };
     if (tablesAktiv())
-      await rpcPruefen({ lnId: rec && rec.lnId, akzeptiert: false, grundId, note }).catch((e) => console.error("[ln-mgmt] RPC", e));
-    const anzahl = ((rec && rec.anzahlAblehnungen) || 0) + 1;
+      await rpcPruefen({ lnId: await lnIdFuer(key, rec), akzeptiert: false, grundId, note }).catch((e) => console.error("[ln-mgmt] RPC", e));
+    // ------------------------------------------------------------
+    //  16.10.2026 · BUGS-947 S159-2 — LE COMPTEUR DE REFUS SE LISAIT À
+    //  L'ÉCRAN.
+    //
+    //  `anzahl` partait du `rec` que l'APPELANT a vu. La garde du dessus
+    //  (`veraltet`) n'arrête un écran périmé que si le motif ET la note sont
+    //  les MÊMES : un second refus avec un autre motif, décidé depuis un
+    //  écran qui n'avait pas été rafraîchi, écrivait donc 1 par-dessus un 2
+    //  déjà stocké. C'est le seuil d'escalade Teamleiter
+    //  (LN_ESKALATION_SCHWELLE) qui se perdait là — le n°211 (« le refus ne se
+    //  comptait pas ») sous une autre forme. On prend le PLUS GRAND des deux :
+    //  l'écran peut être en retard, il n'est jamais en avance.
+    // ------------------------------------------------------------
+    const gespeichert = (await sGet(LN_KEY, {}))[key] || null;
+    const anzahl = Math.max(
+      (gespeichert && Number(gespeichert.anzahlAblehnungen)) || 0,
+      (rec && Number(rec.anzahlAblehnungen)) || 0,
+    ) + 1;
     const neuRec = {
       ...(rec && rec.st !== "excel" ? rec : {}),
       st: "abgelehnt",
@@ -571,10 +658,15 @@ const _lnManagementRepositoryRoh = {
    *  sont posés par le hook via updateWeek). Écrit la box rec `${tag}|${bi}|box`
    *  (inerte pour les lecteurs v1) + Verlauf. En 'tables' : RPC best-effort. */
   /** @rueckweg akzeptanzZuruecknehmen — une acceptation se reprend. */
-  async boxAkzeptieren({ tag, bi, von, bis, vonD, bisD, tage, baustelle, akteur, lnId }) {
+  async boxAkzeptieren({ tag, bi, von, bis, vonD, bisD, tage, baustelle, akteur, lnId, monat = null }) {
     const schonBox = await schonSo(boxKey(tag, bi),
       { typ: "vorschlag", bestaetigt: true, von: von || null, bis: bis || null });
     if (schonBox) return { ln: schonBox.ln, rec: schonBox.rec };
+    // BUGS-947 S159-1 : la confirmation couvre TOUTE la période — chacun de
+    // ses mois doit être ouvert, pas seulement celui du premier jour.
+    const mv = (await lnZeitraumVerriegelt(von, bis))
+      || (await lnMonatVerriegeltFuer(monat, boxKey(tag, bi)));
+    if (mv) throw new Error(mv);
     if (tablesAktiv())
       await rpcZeitraumBestaetigen({ lnId }).catch((e) => console.error("[ln-mgmt] RPC", e));
     const rec = {
@@ -592,10 +684,14 @@ const _lnManagementRepositoryRoh = {
    *  tables, la Baustelle) est ajustée par le LN-Manager puis confirmée d'emblée.
    *  Les jours retenus sont cochés, les autres décochés (par le hook). */
   /** @rueckweg boxZuordnungAufheben — une affectation manuelle se défait. */
-  async boxManuellZuordnen({ tag, bi, von, bis, vonD, bisD, tage, baustelle, baustelleId, akteur, lnId }) {
+  async boxManuellZuordnen({ tag, bi, von, bis, vonD, bisD, tage, baustelle, baustelleId, akteur, lnId, monat = null }) {
     const schonManuell = await schonSo(boxKey(tag, bi),
       { typ: "manuell", bestaetigt: true, von: von || null, bis: bis || null });
     if (schonManuell) return { ln: schonManuell.ln, rec: schonManuell.rec };
+    // BUGS-947 S159-1 : même règle que `boxAkzeptieren`, même geste.
+    const mv = (await lnZeitraumVerriegelt(von, bis))
+      || (await lnMonatVerriegeltFuer(monat, boxKey(tag, bi)));
+    if (mv) throw new Error(mv);
     if (tablesAktiv())
       await rpcZeitraumManuell({ lnId, baustelleId, von, bis }).catch((e) => console.error("[ln-mgmt] RPC", e));
     const rec = {
@@ -617,6 +713,10 @@ const _lnManagementRepositoryRoh = {
    *  RPC ln_zeitraum_zuordnen. */
   /** @rueckweg boxZuordnungAufheben — ce qu'une période a rattaché en bloc se défait pièce par pièce. */
   async zeitraumAlleZuordnen({ tag, von, bis, boxRecs = [], baustellen = [], anzahlTage = 0, akteur, anr = null }) {
+    // BUGS-947 S159-1 : cette porte rattache une période à TOUS les chantiers
+    // qu'elle couvre, d'un seul geste. Chacun de ses mois doit être ouvert.
+    const mv = await lnZeitraumVerriegelt(von, bis);
+    if (mv) throw new Error(mv);
     const ln = await sGet(LN_KEY, {});
     // 17.09.2026 (Gate Sweep ⑦) — le même bloc, deux fois, n'est pas deux
     // rattachements : si chaque box porte déjà son rec, rien n'est réécrit et
@@ -699,10 +799,28 @@ const _lnManagementRepositoryRoh = {
     if (mvVon) throw new Error(mvVon);
     const mvZiel = await lnMonatVerriegelt(zielMonat);
     if (mvZiel) throw new Error(mvZiel);
+    // ------------------------------------------------------------
+    //  16.10.2026 · BUGS-947 S159-4 — UNE BOX SANS RATTACHEMENT SE
+    //  RÉAFFECTAIT, ET COUVRAIT ALORS TOUS LES JOURS.
+    //
+    //  L'écran propose la réaffectation pour toute box `!needsLn`, et une box
+    //  peut être couverte sans AUCUN box rec (ses jours portent leur propre
+    //  Nachweis). `rec` arrivait alors `null`, `moved` valait
+    //  `{ typ:"manuell", bestaetigt:true }` — sans `tage` — et `boxDeckt` lit
+    //  un tableau `tage` absent comme « couvre TOUS les jours ». La
+    //  réaffectation fabriquait donc, sur le chantier cible, une couverture
+    //  totale que personne n'avait accordée.
+    //
+    //  Rien à déplacer : on le dit, au lieu d'inventer un rattachement. Et
+    //  `tage` est TOUJOURS un tableau — jamais absent.
+    // ------------------------------------------------------------
+    if (!rec || !rec.bestaetigt)
+      throw new Error(ttFor("de", "Für diese Baustelle ist kein Leistungszeitraum bestätigt"));
     const ln = await sGet(LN_KEY, {});
     const neu = { ...ln };
     const moved = {
       ...(rec || {}), typ: "manuell", bestaetigt: true,
+      tage: Array.isArray(rec.tage) ? rec.tage : [],
       umgehaengtVon: vonBoxKey, umgehaengtVonBaustelle: vonBaustelle || "",
       umgehaengtAm: new Date().toISOString(), akteur: akteur || "LN-Management",
     };
@@ -720,7 +838,12 @@ const _lnManagementRepositoryRoh = {
    *  box) ; le Leistungszeitraum est ensuite posé via boxManuellZuordnen /
    *  boxAkzeptieren. Reste 'hochgeladen' (à prüfen/zuordnen). */
   /** @rueckweg dateiLoeschen — un dépôt se retire (corbeille, puis dateiWiederherstellen). */
-  async lnHochladen({ key, fileId, fname, akteur, baustelle, von, bis, tage, clientRequestId = null }) {
+  async lnHochladen({ key, fileId, fname, akteur, baustelle, von, bis, tage, clientRequestId = null, monat = null }) {
+    // BUGS-947 S159-1 : déposer une preuve dans un mois clos, c'est fabriquer
+    // une preuve que la clôture n'a jamais vue — `einreichen`
+    // (ln/repository.js) refuse déjà, par la même question.
+    const mvUp = await lnMonatVerriegeltFuer(monat, key);
+    if (mvUp) throw new Error(mvUp);
     const jetzt = new Date().toISOString();
     // ----------------------------------------------------------
     //  Cette porte était la SEULE de ce magasin à écrire un rec NEUF : toutes
@@ -786,9 +909,12 @@ const _lnManagementRepositoryRoh = {
   /** « per WhatsApp / analog erhalten » : LN reçu hors app → rec 'whatsapp',
    *  le haken est posé par le hook (comme LNView v1). */
   /** @rueckweg akzeptanzZuruecknehmen — la réception se défait avec l'acceptation qu'elle prépare. */
-  async alsErhalten({ key, rec, akteur, baustelle, wer }) {
+  async alsErhalten({ key, rec, akteur, baustelle, wer, monat = null }) {
     const schonErhalten = await schonSo(key, { st: "whatsapp" });
     if (schonErhalten) return { ln: schonErhalten.ln, rec: schonErhalten.rec };
+    // BUGS-947 S159-1 : « erhalten » pose le haken, comme l'acceptation.
+    const mv = await lnMonatVerriegeltFuer(monat, key);
+    if (mv) throw new Error(mv);
     const neuRec = {
       ...(rec && rec.st !== "excel" ? rec : {}),
       st: "whatsapp", wer: (rec && rec.wer) || wer || "",
@@ -838,7 +964,13 @@ const _lnManagementRepositoryRoh = {
     if (schonWeg && schonWeg.rec.dateiPapierkorb)
       return { ln: schonWeg.ln, rec: schonWeg.rec };
     const jetzt = new Date().toISOString();
-    const alt = rec || {};
+    // 16.10.2026 · BUGS-947 S159-5 — L'ÉTAT D'AVANT SE LIT AU MAGASIN. `neuRec`
+    // se bâtissait sur le seul `rec` de l'appelant : un écran en retard
+    // réécrivait par-dessus des champs plus récents (statut, pruefer, compteur
+    // de refus, billet de corbeille). Toutes les autres portes de ce magasin
+    // relisent (`schonSo`, `ln0[key]`) ; celle-ci ne le faisait pas.
+    const gespeichert = (await sGet(LN_KEY, {}))[key] || null;
+    const alt = gespeichert || rec || {};
     const neuRec = { ...alt, fileId: null, freigegeben: true, freiTs: jetzt,
       ...(alt.fileId
         ? { dateiPapierkorb: { fileId: alt.fileId, fname: alt.fname || "",
@@ -934,12 +1066,24 @@ const _lnManagementRepositoryRoh = {
         ...(schon || !fileId ? {} : { dateiPapierkorb: { fileId, fname: b.dateiName || b.fname || "",
           von: akteur || "LN-Management", ts: jetzt, grund: sauber(grund) || null } }) };
     };
+    // ------------------------------------------------------------
+    //  16.10.2026 · BUGS-947 S159-6 — « ok: true » POUR UN BELEG QUI N'EXISTE
+    //  PAS. Si `state:fuelreq` manque, ou si aucun Beleg ne porte `belegId`,
+    //  le bloc sortait sans rien écrire — et la porte journalisait quand même
+    //  `datei_geloescht` puis rendait `{ ok: true, papierkorb: true }`. Le
+    //  registre affirmait un retrait qui n'a pas eu lieu, et l'écran
+    //  l'annonçait. Ce qui n'a pas été trouvé se dit.
+    // ------------------------------------------------------------
+    let gefunden = false;
     await sSeriell(FUELREQ_KEY_LN, async () => {
       const S = await sGet(FUELREQ_KEY_LN, null);
       if (!S || !Array.isArray(S.belege)) return;
+      if (!S.belege.some((b) => b && b.id === belegId)) return;
+      gefunden = true;
       await sSet(FUELREQ_KEY_LN, { ...S,
         belege: S.belege.map((b) => (b.id === belegId ? entnehmen(b) : b)) });
     });
+    if (!gefunden) throw new Error(ttFor("de", "Beleg nicht gefunden"));
     await logEreignis({ aktion: "datei_geloescht", akteur, ref: belegId,
       grund: sauber(grund) || undefined,
       dateien: dateiId ? [dateiId] : undefined,
@@ -964,8 +1108,15 @@ const _lnManagementRepositoryRoh = {
     const alt = (z || {})[belegId];
     if (!alt) throw new Error("Zuordnung nicht gefunden");
     if (!alt.automatisch || alt.status === "freigegeben") return alt;   // déjà humaine
+    // 16.10.2026 · BUGS-947 S159-7 — LA NOTE DU RATTACHEMENT N'EST PAS UN
+    // STATUT. `note: "Freigegeben"` écrasait le texte que la Zuordnung
+    // automatique avait écrit pour EXPLIQUER son choix (§94 : « plusieurs
+    // Tankbelege → un même Kasten, chacun avec une note »). La libération est
+    // déjà dite par `status`, `freigegebenVon` et `freigegebenAm` : la note
+    // reste celle qui explique, et le texte d'avant est gardé s'il existait.
     const rec = { ...alt, status: "freigegeben",
-      note: "Freigegeben", freigegebenVon: akteur || null, freigegebenAm: new Date().toISOString() };
+      ...(sauber(alt.note) ? { noteVorher: alt.note } : {}),
+      freigegebenVon: akteur || null, freigegebenAm: new Date().toISOString() };
     await sSet(TANKBELEG_ZUORDNUNG_KEY, { ...(z || {}), [belegId]: rec });
     await logEreignis({ aktion: "tankbeleg_zuordnung_freigegeben", akteur, ref: belegId,
       details: { baustelle: alt.baustelle, art: "tankbeleg" } });
@@ -1213,7 +1364,23 @@ export function seedeDemoLnManagement(weeks, basis = {}) {
   // Tankbelege : 2 Tankbelege sur un MÊME Baustellenkasten, chacun avec une note.
   seedTankbelegDemoEinmal(week);
 
-  sSet(LN_KEY, merged);
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 S158-8 — L'ÉCRITURE DU SEMIS ÉTAIT MUETTE.
+  //
+  //  Les cinq aides de semis portent chacune son `try/catch` et disent ce qui
+  //  rate ; celle-ci, non : `sSet` était appelée sans `await` NI `.catch`, donc
+  //  un échec partait en rejet de promesse non capté — la démonstration
+  //  s'ouvrait sur un LN-Management vide et personne ne savait pourquoi.
+  //
+  //  La fonction reste SYNCHRONE à dessein. La rendre `async` (la forme que le
+  //  rapport propose) ferait entrer une promesse dans l'état React de ses deux
+  //  appelants historiques — `setLnStateS(seedeDemoLnManagement(…))`,
+  //  src/legacy/App.jsx l.1476 et l.3016 — qui appartient au lot L01. C'est
+  //  noté au rapport pour la coordination ; ici, ce qui ratait en silence
+  //  parle.
+  // ------------------------------------------------------------
+  Promise.resolve(sSet(LN_KEY, merged))
+    .catch((e) => console.warn("[ln-mgmt] seed state:ln", e));
   try { queryClient.invalidateQueries({ queryKey: ["ln"] }); } catch { /* hors React */ }
   return merged;
 }

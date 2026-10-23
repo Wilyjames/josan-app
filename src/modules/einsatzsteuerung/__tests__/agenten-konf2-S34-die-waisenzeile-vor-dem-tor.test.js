@@ -230,7 +230,7 @@ describe("S34 · ④ l'écran le dit — avant le clic, et après", () => {
   it("la ligne de Verlauf `mitarbeiter_entfernt` porte le compte à côté de la date de sortie", () => {
     const i = APP.indexOf('aktion:"mitarbeiter_entfernt"');
     expect(i).toBeGreaterThan(-1);
-    const bloc = APP.slice(i, i + 1400);
+    const bloc = APP.slice(i, APP.indexOf("});", i) + 3);
     expect(bloc).toContain("austritt:heuteIso()");
     expect(bloc).toContain("unbestaetigt:offeneZusagen.length");
   });

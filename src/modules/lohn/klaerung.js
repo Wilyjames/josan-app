@@ -508,7 +508,9 @@ const _roh = {
       von: akteur || "Lohn", createdAt: new Date().toISOString() };
     await sSet(LOHN_KLAERUNG_KEY, [...alt, f]);
     await klaerungSpur("lohnklaerung_angelegt", f,
-      { akteur: f.von, details: { grund: f.grund, frist: f.frist || null } });
+      // 18.10.2026 · train 4 — le motif exigé (l.480) voyage au premier étage
+      // de la ligne (l'enveloppe le porte déjà, l.363) ; details le garde.
+      { akteur: f.von, grund: f.grund, details: { grund: f.grund, frist: f.frist || null } });
     invalidiere();
     return f;
   },
@@ -524,7 +526,13 @@ const _roh = {
       status: "Frage gesendet" };
     await sSet(LOHN_KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));
     await klaerungSpur("lohnklaerung_gefragt", neu, { akteur, vorher: f.status, details: { frage: neu.frage } });
-    await melde({ an: "dispo:einsatzleiter", typ: "lohn_klaerung", prioritaet: "wichtig",
+    // 18.10.2026 · train 4 — id DÉTERMINISTE (règle 19 des notifications) : la
+    // question rejouée (double clic, F5) REMPLACE sa cloche au lieu d'en
+    // empiler une seconde chez l'Einsatzleitung. Mesuré au banc : 625 → 626
+    // avis sur un rejeu à l'identique. Une question corrigée garde le même id
+    // et remplace aussi : la cloche montre la dernière version, c'est le sens.
+    await melde({ id: "lohn-klaerung-frage:" + neu.id,
+      an: "dispo:einsatzleiter", typ: "lohn_klaerung", prioritaet: "wichtig",
       // 05.09.2026 (26b) — LE NUMÉRO EN TÊTE DE LA CLOCHE. C'est par lui que le
       // cas se nomme au téléphone : l'Einsatzleitung doit pouvoir répondre
       // « K-2026-09-014 » sans lire un UUID. Le numéro n'est pas un mot : il
@@ -532,7 +540,13 @@ const _roh = {
       // traduit chez le lecteur (`tt()`).
       titel: nummerVorne(neu, "Lohn-Klärung: " + neu.name
         + (neu.schicht ? " · " + neu.schicht : "")),
-      text: neu.frage, ziel: { view: "plan" } });
+      // BUGS-947 · R1-5 — LA CLOCHE MENAIT AU PLAN, LA RÉPONSE S'ÉCRIT
+      // AILLEURS. La question de la Klärung se répond dans la Durchführung
+      // (DurchfuehrungBoard) ; le Wochenplan ne montre ni le cas ni le champ
+      // où répondre. On envoyait donc l'Einsatzleitung sur un écran qui ne
+      // porte pas le geste qu'on lui demande. Même cible que les cloches
+      // jumelles de `modules/ln/klaerung.js`, qui visent cet écran-là.
+      text: neu.frage, ziel: { view: "durchfuehrung" } });
     invalidiere();
     return neu;
   },
@@ -564,6 +578,20 @@ const _roh = {
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fall nicht gefunden");
     if (f.status === FREI) throw new Error("Bereits für Lohn freigegeben");
+    // BUGS-947 · S166-7 — UN CAS ÉCARTÉ N'EST PAS UN CAS OUVERT. `verwerfen`
+    // est la fin de l'autre côté : le cas sort de `offeneFaelle` et ne retient
+    // plus la clôture du mois. Rien ici ne regardait ce drapeau : on pouvait
+    // déclarer « geklärt » un cas écarté, puis le libérer (ce qui rejoue
+    // `monatFreigeraeumt` et sonne pour un mois déjà dégagé), et le dossier
+    // portait alors DEUX fins contradictoires avec deux lignes de Verlauf qui
+    // se démentent. Un cas écarté se ROUVRE d'abord, par la reprise motivée
+    // (`verwerfenZuruecknehmen`, juste en bas) — jamais en passant par-dessus.
+    // BUGS-947 (S166-7) — LE MOT EST UNE CLEF QUI EXISTE. « Fall verworfen »
+    // (« Cas écarté ») porte déjà ses cinq traductions ; ses deux soeurs de ce
+    // fichier (« Der Fall ist bereits verworfen », « … ist nicht verworfen »)
+    // disent autre chose. Inventer une phrase neuve qui redit ce qu'une clef
+    // traduite dit déjà serait une dette inutile.
+    if (f.verworfen) throw new Error(tt("Fall verworfen"));
     const neu = { ...f, entscheidung: clean(entscheidung),
       geklaertVon: akteur || "Lohn", geklaertTs: new Date().toISOString(),
       status: "geklärt" };
@@ -579,6 +607,7 @@ const _roh = {
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fall nicht gefunden");
     if (f.status !== "geklärt") throw new Error("Erst klären, dann freigeben");
+    if (f.verworfen) throw new Error(tt("Fall verworfen"));   // S166-7
     const neu = { ...f, freigegebenVon: akteur || "Lohn",
       freigabeTs: new Date().toISOString(), status: FREI };
     const liste = alt.map((x) => (x.id === id ? neu : x));
@@ -679,7 +708,7 @@ const _roh = {
     await melde({ an: "dispo:einsatzleiter", typ: "lohn_klaerung", prioritaet: "normal",
       id: `lohnklaerung-verworfen:${f.id}`,
       titel: nummerVorne(neu, tt("Fall verworfen") + " — " + neu.name),
-      text: neu.verwerfGrund, ziel: { view: "plan" } });
+      text: neu.verwerfGrund, ziel: { view: "durchfuehrung" } });   // R1-5 : idem
     invalidiere();
     return neu;
   },

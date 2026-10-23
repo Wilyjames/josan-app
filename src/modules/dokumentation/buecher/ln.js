@@ -13,7 +13,7 @@ import { isoDay } from "../../../lib/dates.js";
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, jaNein,
-  korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat,
+  korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, schwelle,
 } from "./_gemeinsam.js";
 
 export const LN_DOMAENEN = ["ln", "lnanfrage", "lnklaerung", "sakra", "rechnung"];
@@ -30,11 +30,22 @@ export function lnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new D
   const anfragen = (welt.anfragen || []).filter(Boolean);
   const klaerung = (welt.klaerung || []).filter(Boolean);
   const zuordnung = welt.rechnungZuordnung || {};
-  const lnTage = Number(schwellen.lnTage) || 7;
-  const problemTage = Number(schwellen.problemTage) || 7;
+  const lnTage = schwelle(schwellen.lnTage, 7);
+  const problemTage = schwelle(schwellen.problemTage, 7);
 
   // ---- par chantier : les jours de la période, LN et RE ----
   const jeBs = new Map();
+  // 16.10.2026 · BUGS-947 JOSAN-V2-F11 — L'OUVERTURE VALAIT TOUJOURS ZERO.
+  // `jeBs` ne porte QUE les jours DE la période (le filtre `imZeitraum` juste
+  // dessous) : un compte des jours « <= von » moins les jours « == von » ne
+  // pouvait donc JAMAIS atteindre un jour d'avant. Le livre annonçait « 0
+  // Leistungsnachweise fehlend » à l'ouverture de n'importe quelle période,
+  // même avec deux cents nachweis manquants derrière elle.
+  // On compte donc les jours d'AVANT au passage, là où on les voit encore —
+  // et seulement jusqu'au jour de production, comme le fait la clôture
+  // (`ende` plafonne à `stichtag`) : une Schicht qui n'a pas eu lieu ne porte
+  // pas un nachweis manquant.
+  let vorher = 0;
   for (const week of welt.weeks || []) {
     if (!week || !Array.isArray(week.blocks)) continue;
     week.blocks.forEach((b, bi) => {
@@ -45,6 +56,9 @@ export function lnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new D
       try { volet = postfachLn(week, bi, lnState); } catch { return; }
       for (const t of volet.tage || []) {
         const iso = t.dd ? isoDay(t.dd) : "";
+        // JOSAN-V2-F11 : le fokus est déjà tranché pour ce bloc (plus haut),
+        // donc ce compte porte exactement le même périmètre que le livre.
+        if (iso && iso < spanne.von && iso <= stichtag && !t.storniert && !t.ln) vorher++;
         if (!imZeitraum(iso, spanne)) continue;
         const key = `${week.tag}|${bi}|${t.d}`;
         const rec = lnState[key] || null;
@@ -115,7 +129,20 @@ export function lnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new D
     { label: "Klärungsfälle offen", wert: klaerung.filter((k) => !/abgeschlossen|erledigt/i.test(String(k.status))).length },
   ];
   const fehlendAm = (tag) => [...jeBs.values()].flatMap((B) => B.tage).filter((t) => !t.storniert && !t.ln && t.datum <= tag).length;
-  buch.eroeffnung = [{ posten: "Leistungsnachweise fehlend (bis dahin)", anfang: fehlendAm(tagVon(spanne.von) < spanne.von ? spanne.von : spanne.von) - [...jeBs.values()].flatMap((B) => B.tage).filter((t) => !t.storniert && !t.ln && t.datum === spanne.von).length, ende: fehlendAm(spanne.bis <= stichtag ? spanne.bis : stichtag) }];
+  // JOSAN-V2-F11 : `anfang` est le compte des jours d'AVANT la période, tenu
+  // au passage dans la boucle ci-dessus. L'ancienne expression soustrayait
+  // deux comptes du MÊME ensemble (et son test `tagVon(spanne.von) <
+  // spanne.von ? spanne.von : spanne.von` rendait spanne.von des deux côtés) :
+  // le résultat était 0 par construction, jamais par mesure.
+  // JOSAN-V2-F11 : les DEUX bornes de ce poste sont cumulatives — son libellé
+  // dit « bis dahin ». `fehlendAm` ne lit que `jeBs`, donc la clôture ignorait
+  // elle aussi tout ce qui manquait avant la période : avec l'ouverture
+  // réparée seule, le livre aurait dit « 2 à l'ouverture, 2 à la clôture »
+  // alors que deux nachweis de plus manquent entre les deux. Les jours d'avant
+  // (`vorher`, déjà plafonnés au jour de production) s'ajoutent donc des deux
+  // côtés, et l'écart entre les deux bornes redevient ce que la période a
+  // vraiment ajouté.
+  buch.eroeffnung = [{ posten: "Leistungsnachweise fehlend (bis dahin)", anfang: vorher, ende: vorher + fehlendAm(spanne.bis <= stichtag ? spanne.bis : stichtag) }];
   buch.auffaelligkeiten = auff;
   buch.offen = offen;
   buch.korrekturen = korrekturenAus(welt.verlauf || [], spanne, { nurDomaenen: LN_DOMAENEN, aktionName });

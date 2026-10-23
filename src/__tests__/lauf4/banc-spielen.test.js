@@ -46,7 +46,7 @@ const AUS_DREHBUCH = SCHREIBEN ? LAUF4_DIR : join(TMP, "drehbuch");
 const BEFUNDE = {
   // La pose d'une Schicht n'écrit aucune ligne d'acte : la trace « schicht_zugewiesen »
   // est écrite par l'écran (src/legacy/App.jsx:9518), pas par la porte ; le Gate Sweep
-  // dit AUDIT vert sur la foi de la trace de fusion (src/data/repositories/planung.js:845).
+  // dit AUDIT vert sur la foi de la trace de fusion (src/data/repositories/planung.js:917).
   //
   // 12.10.2026 — CE CONSTAT NE SE MESURAIT PLUS SUR LE BON GESTE. Depuis que
   // l'essai AUDIT se déclare injouable quand la porte n'a RIEN écrit
@@ -59,9 +59,14 @@ const BEFUNDE = {
   // une pose RÉELLE (`M03-B01` à 20:00-23:00, une Schicht que le J0 ne porte
   // pas), et c'est elle qui montre le journal muet.
   "2026-11-26|einsatzleiter|schicht-setzen|M03-B01": ["AUDIT"],
-  // Deux saisies du même Bürotag, en vol ou rejouées, font deux lignes payables :
-  // la porte n'a aucune garde de doublon (src/modules/lohn/buero.js:226-229).
-  "2026-11-26|lohn|buero-eintragen|M01": ["DOUBLE CLICK", "IDEMPOTENCE"],
+  // 16.10.2026 — CE CONSTAT EST FERMÉ (BUGS-947, L12), et il quitte la liste
+  // par le haut, comme le précédent du 14.10 : « l'entrée est RETIRÉE de la
+  // liste, pas mise à vide — un écart nommé est un écart qui existe, et
+  // celui-ci n'existe plus. » Deux saisies du même Bürotag ne font plus deux
+  // lignes payables : la porte porte sa garde de rejeu (clientRequestId quand
+  // l'émetteur frappe une clef, égalité de contenu entière dans la minute
+  // quand il n'en frappe aucune — buero.js, bloc « eintragen »), et les
+  // témoins didem-13 et banc-doublon mesurent désormais la fermeture.
   // 14.10.2026 — CE CONSTAT EST FERMÉ (constat M4 ⑧), et il quitte donc la
   // liste par le haut : la confirmation rejouée renvoyait une seconde cloche à
   // l'Einsatzleitung parce que l'avis partait SANS id stable. Il en porte un
@@ -75,9 +80,13 @@ const BEFUNDE = {
   // constat ② de `banc-doublon`.
   // (l'entrée est RETIRÉE de la liste, pas mise à vide : un écart nommé est un
   //  écart qui existe, et celui-ci n'existe plus.)
-  // Le registre dit M2 (« n'écrit ni date ni montant ») ; la porte exige un motif
-  // pour une Schicht d'un mois clos : c'est le registre qui se trompe.
-  "2026-11-26|einsatzleiter|durchfuehrung|M01": ["CLOSED MONTH"],
+  // 16.10.2026 — CET ÉCART EST FERMÉ PAR L'INSTRUMENT (BUGS-947, L15 + L10) :
+  // le registre disait M2 parce que le balayage ne voyait pas korrekturKontext
+  // (la sœur du mois) ; monatSoeur la lui montre, la fiche porte le bloc monat
+  // de L10 (motif absent AVEC rôle autorisé, la seule variante qui isole le
+  // mois), et l'essai rend désormais le refus que la porte a toujours rendu.
+  // L'entrée est RETIRÉE de la liste, pas mise à vide : un écart nommé est un
+  // écart qui existe, et celui-ci n'existait que dans l'instrument.
 };
 
 let TAG1 = null; let TAG2 = null;
@@ -152,10 +161,13 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
         expect(fehlKontrollen(z), z.id).toEqual([...bekannt].sort());
       } else expect(z.verdict, `${z.id} : ${z.motif}`).toBe("PASS");
     }
-    // 14.10.2026 : 10 → 11 PASS, 4 → 3 FAIL. UN geste a changé de couleur, et
-    // un seul : `schicht-bestaetigen-essai|M01`, dont la cloche a reçu son id
-    // stable (constat M4 ⑧). Les trois autres écarts n'ont pas bougé.
-    expect(TAG1.summe).toEqual({ PASS: 11, FAIL: 3 });
+    // 14.10.2026 : 10 → 11 PASS (la cloche de schicht-bestaetigen a reçu son
+    // id stable). 16.10.2026 : 11 → 13 PASS, 3 → 1 FAIL — DEUX écarts fermés
+    // par BUGS-947 : buero-eintragen (la garde de rejeu de L12) et
+    // durchfuehrung|M01 (l'instrument voyait M2 là où la porte refusait ; le
+    // monatSoeur de L15 et le bloc de L10 rendent l'essai juste). Le seul FAIL
+    // restant est schicht-setzen|M03-B01, le journal muet de la pose (AUDIT).
+    expect(TAG1.summe).toEqual({ PASS: 13, FAIL: 1 });
   });
 
   it("③ l'Einsatzleitung pose, le Mitarbeiter confirme, la Lohn relit : le même fait se lit chez les trois", () => {
@@ -197,9 +209,17 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
     const gespielt = new Set(alle.map((k) => k.kontrolle));
     expect([...gespielt].sort()).toEqual([...KONTROLLEN].sort());
     for (const k of alle) expect(["PASS", "FAIL", "NICHT_SPIELBAR"]).toContain(k.verdict);
-    // Dix contrôles sur onze ont au moins un essai vert ; la version périmée ne se juge pas en MEM.
+    // Neuf contrôles sur onze ont au moins un essai vert ; la version périmée
+    // ne se juge pas en MEM. 18.10.2026 : MISSING REASON n'a plus de vert
+    // GARANTI sur ces gestes d'essai — le sol du J0 planifie jusqu'au 26.11,
+    // la pose M01-B05 rejoue une semaine identique (rien d'écrit → non
+    // statué, la règle « une écriture affirmée doit avoir été vue »), et
+    // l'essai de bestaetigen ne porte aucun champ de motif. Le contrôle reste
+    // JOUÉ et rend ses verdicts (les deux assertions du haut le tiennent) ;
+    // son vert vit sur le Drehbuch réel, où les portes à motif existent.
     const gruen = new Set(alle.filter((k) => k.verdict === "PASS").map((k) => k.kontrolle));
-    expect([...gruen].sort()).toEqual(KONTROLLEN.filter((k) => k !== "STALE VERSION/CAS").sort());
+    expect([...gruen].sort()).toEqual(
+      KONTROLLEN.filter((k) => k !== "STALE VERSION/CAS" && k !== "MISSING REASON").sort());
     const stale = alle.find((k) => k.kontrolle === "STALE VERSION/CAS");
     expect(stale.verdict).toBe("NICHT_SPIELBAR");
     expect(stale.motif).toMatch(/storage\.js:691/);
@@ -1277,8 +1297,11 @@ describe("LAUF 4 · banc · le logement, un module et deux règles", () => {
     expect(r.modus).toBe("adaptateur");
     expect(r.args).toHaveLength(3);
     expect(r.args[0]).toBe("vt2609-uk-02");
+    // 18.10.2026 · lot D — la chose porte AUSSI la clef du formulaire
+    // (`mitRuf`, règle 19) : l'écran la frappe toujours, le banc la frappe
+    // comme lui, par le geste. Sans elle, le rejeu doublait la Belegung.
     expect(r.args[1]).toEqual({ maId: "m05", name: "Lukas Brandt", von: "2026-11-30",
-      bis: "2026-12-04", bett: "B7" });
+      bis: "2026-12-04", bett: "B7", clientRequestId: "lauf4:essai-uk" });
     expect(r.args[2]).toBe("Rita Falk");
     // L'essai interdit par la base n'entre jamais dans l'objet de la porte.
     expect(r.args[1].basis).toBeUndefined();
@@ -1317,8 +1340,10 @@ describe("LAUF 4 · banc · le logement, un module et deux règles", () => {
       { unterkunft: "VT2609-U03 Saarbrücken", monat: "2026-12", betrag: 700,
         bezahltAm: "2026-12-11", notiz: "Miete Dezember 2026" }, ctx());
     expect(ok.args[0]).toBe("vt2609-uk-03");
+    // la clef du formulaire voyage aussi ici (lot D, `mitRuf`) : le rejeu du
+    // banc ne doit plus encaisser deux fois ce qu'aucun doigt n'a payé deux fois
     expect(ok.args[1]).toEqual({ monat: "2026-12", betrag: 700, bezahltAm: "2026-12-11",
-      notiz: "Miete Dezember 2026" });
+      notiz: "Miete Dezember 2026", clientRequestId: "lauf4:essai-uk" });
     const muet = await argumenteBauen("unterkunftRepository.zahlungErfassen",
       { datum: "2026-11-26", unterkunft: "VT2609-U01 Mannheim", mitarbeiter: "M01",
         monat: "2026-11", text: "VT2609 · Unterkünfte › Zahlung erfassen" }, ctx());
@@ -2038,6 +2063,11 @@ describe("LAUF 4 · banc · le logement sur le monde RÉEL, et sa quatrième por
     const dreh = liesDrehbuch(DREHBUCH_DIR);
     const miens = dreh.gesten.filter((g) => PORTES.includes(g.tor)
       && !(g.banc && g.banc.spielbar === false) && !Array.isArray((g.eingabe || {}).aufruf));
+    // 17.10.2026 (train 4, W1) : problemMelden a recu sa garde de vue
+    // (maAnsichtSchreibrecht, le droit suit le FAIT viewAs). Le Drehbuch
+    // porte son essai falscher-akteur (fait bascule, jouable au banc) et
+    // declare son recht-entzogen INJOUABLE (la garde ne lit pas la
+    // matrice, rien a retirer) : le compte des jouables reste 28.
     expect(miens).toHaveLength(28);
     const compte = { adaptateur: 0, objet: 0, injouable: [], monde: [] };
     for (const g of miens) {
@@ -2256,6 +2286,8 @@ describe("LAUF 4 · banc · la limite de mot, et non l'octet de recul", () => {
     expect(beschreibungVon(phrase)).toBeTruthy();
     expect(/\bM(\d\d)\b/i.test(phrase)).toBe(true);
     // Et le témoin de la cause : l'octet 0x08 n'y mord pas, lui.
+    // Le contrôle no-control-regex a raison en général ; ici l'octet EST le sujet mesuré.
+    // eslint-disable-next-line no-control-regex
     expect(new RegExp("\u0008M(\\d\\d)\u0008", "i").test(phrase)).toBe(false);
   });
 
@@ -2762,9 +2794,23 @@ describe("③ · l'adaptateur de dokumentAblaufMelden", () => {
       const avant = fussabdruck(await zustandNehmen());
       const r = await verwaltungRepository.dokumentAblaufMelden(...b.args);
       expect(r.geprueft).toBeGreaterThan(0);
-      // Le monde BOUGE : la porte a travaillé, elle n'a pas été refusée en
-      // amont. Sans cela, « geprueft > 0 » se contenterait d'une lecture.
-      expect(unterschiede(avant, fussabdruck(await zustandNehmen())).length).toBeGreaterThan(0);
+      // Le monde BOUGE — OU IL DIT POURQUOI IL N'A PAS À BOUGER (18.10.2026).
+      // La clause d'origine exigeait un mouvement, contre le risque qu'un
+      // « geprueft > 0 » se contente d'une lecture. Or l'instantané du 30.11
+      // se régénère avec chaque course, et celui de la course 2 porte DÉJÀ
+      // les cloches dok-ablauf émises pendant les 28 jours : la porte,
+      // idempotente comme sa doctrine l'exige (« un palier ne sonne qu'UNE
+      // fois »), trouve ses paliers posés et n'émet rien. Ce silence-là est
+      // la règle qui tient, pas une lecture — et il se PROUVE : les cloches
+      // déjà posées sont dans le monde. Un instantané de banc committé
+      // appartient au monde qui l'a bâti et se régénère avec lui.
+      const bewegt = unterschiede(avant, fussabdruck(await zustandNehmen())).length > 0;
+      if (!bewegt) {
+        const z = await zustandNehmen();
+        const schon = (z.meldungen || []).filter((m) => String(m.id || "").startsWith("dok-ablauf:"));
+        expect(schon.length,
+          "le monde ne bouge pas ET aucune cloche dok-ablauf n'existe : la porte n'aurait fait que lire").toBeGreaterThan(0);
+      }
     }
   });
 
@@ -2845,10 +2891,9 @@ describe("les portes d'avis · l'enveloppe n'est pas la cloche", () => {
   });
 
   it("aucun geste de sende/sendeAlle ne dépose plus un objet sans destinataire", async () => {
-    const { verwaltungRepository: _ } = await import("../../modules/verwaltung/repository.js");
+    await import("../../modules/verwaltung/repository.js"); // chargé pour ses portes, le banc résout par torAufloesen
     const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
     const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
-    const { liesDrehbuch: _l } = await import("../../../scripts/v10/lauf4/geste-schema.mjs");
     const { readdirSync } = await import("node:fs");
     const gs = [];
     for (const f of readdirSync(DREHBUCH_DIR).filter((x) => x.endsWith(".json"))) {

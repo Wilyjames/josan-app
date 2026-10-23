@@ -360,6 +360,15 @@ export function kw41Loeschplan({ tag = "05.10-11.10.26", werte = {}, unpack = nu
       const neu = {}; let entfernt = 0;
       for (const [id, z] of Object.entries(Z)) { if (nennt(z)) entfernt += 1; else neu[id] = z; }
       familien.push(familie("state:zeitbefunde", entfernt ? "entfernen" : "unveraendert", { vorher: anzahl(Z), entfernt, bleibt: anzahl(Z) - entfernt, neu: entfernt ? neu : undefined, motiv: "Zeitbefunde des Schichten de la semaine (sid ou ort.weekTag)" }));
+    } else {
+      // S049-2 (BUGS-947) : la clef PRESENTE mais d une forme inattendue (ni
+      //  liste, ni objet) ne poussait AUCUNE ligne de famille. Rien n etait
+      //  efface a tort, mais le plan de suppression se taisait sur une clef
+      //  qu il avait bel et bien lue : celui qui le relit ne pouvait pas
+      //  distinguer « rien a faire » de « je n ai pas su quoi faire ». Un plan
+      //  muet sur une clef est pire qu un plan qui dit son ignorance.
+      familien.push(familie("state:zeitbefunde", "unveraendert",
+        { vorhanden: true, motiv: "forme inattendue : ni liste ni objet — rien n est touche" }));
     }
   } else fehlt("state:zeitbefunde", "behalten", "absente de ce monde");
 
@@ -426,6 +435,12 @@ export function kw41Loeschplan({ tag = "05.10-11.10.26", werte = {}, unpack = nu
       neu[empf] = rest;
     }
     familien.push(familie("state:notifstatus", entfernt ? "entfernen" : "unveraendert", { vorher, entfernt, bleibt: vorher - entfernt, neu: entfernt ? neu : undefined, motiv: "statuts de lecture des cloches retirées" }));
+  } else if (cloches) {
+    // S049-2 ⒝ : des cloches partent, et le registre de leur statut de lecture
+    //  est absent ou d une autre forme. Rien a faire, mais le plan le DIT —
+    //  sinon la clef manque au plan sans qu on sache pourquoi.
+    fehlt("state:notifstatus", "behalten",
+      hat("state:notifstatus") ? "forme inattendue : rien n est touche" : "absente de ce monde");
   }
 
   //  ④ CE QUI EST GARDÉ, ET LE MOTIF ÉCRIT.

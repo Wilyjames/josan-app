@@ -45,6 +45,19 @@ const ECRIT_AU_MONTAGE = new Set(["kontrolle-vorbereiten"]);
  *  Publie le 13.10 ; en vigueur pour les courses du 14.10 et apres. */
 const CONTRAT_EN_VIGUEUR_LE = "2026-10-14";
 const FORMES = new Set(["OUVERT_PAR_LE_PAS", "OUVERT_PAR_NAVIGATION", "OUVERTE_A_L_ARRIVEE"]);
+//  TRAIN 3 (17.10.2026) : ce conseil imprimait App.jsx:4552, une adresse
+//  stockee qui n a JAMAIS ete juste (faux de 55, puis de 61 — ROUTAGE-
+//  DEPUIS-L11 §17). Le remede de la cloche (2da42ab5f) : la ligne se DERIVE
+//  du texte cite, unique dans App.jsx, au moment ou le conseil s imprime ;
+//  texte disparu = on le DIT (seizieme forme), jamais un numero stocke.
+function bilanzZeile() {
+  try {
+    const quelle = readFileSync(join(W, "src/legacy/App.jsx"), "utf8");
+    const i = quelle.indexOf("const bilanzSichtbar=aufLage");
+    if (i < 0) return "le texte const bilanzSichtbar=aufLage a disparu de App.jsx";
+    return "App.jsx:" + quelle.slice(0, i).split("\n").length;
+  } catch { return "App.jsx illisible d ici"; }
+}
 
 // ============================================================
 //  LE JUGE SE DATE, SA SOURCE AUSSI, ET IL DIT LEQUEL A BOUGÉ.
@@ -356,7 +369,7 @@ export function juger(donnees, registreBrut, herkunftInjecte = null) {
     if (s.id === "bilanz-listen" && !vues.some((a) => propresDuRegistre.has(a))) {
       dit("A_LIRE", s.id, "BILANZ_SANS_SES_ANCRES",
         `la preuve ne porte aucune ancre de BilanzSchirm (${[...propresDuRegistre].slice(0, 3).join(", ")}…), qui est pourtant monte SANS CONDITION par BilanzWoche (BilanzWoche.jsx:55)`,
-        "regarder le PROFIL avant l ancre : bilanzSichtbar = aufLage && BILANZ_PROFILE.includes(drole) (App.jsx:4552), et BILANZ_PROFILE vaut master, chefin, teamleiter, qm. Sous einsatzleiter rien ne se monte, et la cause est le profil, pas la porte.");
+        "regarder le PROFIL avant l ancre : bilanzSichtbar = aufLage && BILANZ_PROFILE.includes(drole) (" + bilanzZeile() + "), et BILANZ_PROFILE vaut master, chefin, teamleiter, qm. Sous einsatzleiter rien ne se monte, et la cause est le profil, pas la porte.");
     }
   }
 

@@ -23,6 +23,7 @@
 //  réparé le 04.09 ; le bas de ce fichier le tient.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import {
   SCHREIB_BEREICHE, DARF_RECHTE_AENDERN, DISPO_PLAN_SCHREIBT,
@@ -121,7 +122,7 @@ describe("S31 ⑤ 14 h 20 — la restitution, et le F5 qui n'est qu'une relectur
 // ------------------------------------------------------------
 describe("S31 ⑥ Notifications — le profil TOUCHÉ est prévenu, pas seulement la maison", () => {
   const i = APP.indexOf('aktion:"schreibrechte_geaendert"');
-  const bloc = APP.slice(i, i + 5200);
+  const bloc = APP.slice(i, APP.indexOf("const rechteStandard", i));
 
   it("la porte existe et garde sa cloche S83 (master + chefin) intacte", () => {
     expect(i).toBeGreaterThan(-1);
@@ -153,6 +154,6 @@ describe("S31 ⑥ Notifications — le profil TOUCHÉ est prévenu, pas seulemen
   it("le journal ne dit toujours pas le rien — aucune cloche sur un non-changement", () => {
     const j = APP.indexOf("const rechteSpur=(bereich,vorher,nachher)=>{");
     expect(j).toBeGreaterThan(-1);
-    expect(APP.slice(j, j + 200)).toMatch(/if\(vorher===nachher\)return;/);
+    expect(koerperAb(APP, j)).toMatch(/if\(vorher===nachher\)return;/);
   });
 });

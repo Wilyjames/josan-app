@@ -65,15 +65,23 @@ function ausMenue(nav, id) {
   return null;
 }
 
+/** Les écrans que CE menu porte, et eux seuls. `nav` est le menu DÉJÀ filtré
+ *  par les droits (la forme de `NAV` dans la coque) : ce qui n'y est pas est
+ *  hors de portée de cette personne, et ne compte nulle part. */
+function navAnsichten(nav) {
+  const aus = new Set();
+  for (const [, eintraege] of Array.isArray(nav) ? nav : []) {
+    for (const e of eintraege || []) if (Array.isArray(e)) aus.add(e[0]);
+  }
+  return aus;
+}
+
 /** Les quatre identifiants de vue de ce profil, dans l'ordre, sans doublon.
  *  `nav` est le menu DÉJÀ filtré par les droits (la forme de `NAV` dans la
  *  coque) : ce qui n'y est pas ne peut pas entrer dans la barre. */
 export function mobbarAnsichten(drole, nav) {
   const erklaert = Object.prototype.hasOwnProperty.call(MOBBAR_ERKLAERT, drole) ? MOBBAR_ERKLAERT[drole] : null;
-  const imMenue = new Set();
-  for (const [, eintraege] of Array.isArray(nav) ? nav : []) {
-    for (const e of eintraege || []) if (Array.isArray(e)) imMenue.add(e[0]);
-  }
+  const imMenue = navAnsichten(nav);
   const aus = [];
   const nimm = (id) => {
     if (typeof id !== "string" || !id) return;
@@ -117,15 +125,38 @@ export function mobbarBauen({ drole, nav, file, view } = {}) {
   if (file === null || file === undefined || !Array.isArray(file)) {
     rest = { wert: null, grund: "Die Entscheidungsliste konnte nicht gelesen werden." };
   } else {
-    const vus = new Set();
+    // BUGS-947 · S187-3 — « MEHR » PROMETTAIT CE QUI N'EST DERRIÈRE AUCUNE
+    // PORTE, ET COMPTAIT DEUX FOIS LE MÊME FAIT.
+    //
+    // ① Un fait rangé sous un écran ABSENT DU MENU était compté. Or `nav` est
+    //    déjà filtré par les droits : un écran qui n'y est pas n'existe pas
+    //    pour cette personne. La pastille annonçait donc une décision que
+    //    « Mehr » ne peut pas ouvrir — on touche, on cherche, et il n'y a
+    //    rien. Un compteur qu'aucun geste ne peut vider apprend à ignorer
+    //    tous les compteurs.
+    // ② Un MÊME identifiant de fait peut être rangé sous deux écrans — un
+    //    des quatre, et un autre. Il était alors compté dans la pastille de
+    //    l'un des quatre ET dans « Mehr » : deux fois à l'écran pour une
+    //    seule décision à prendre. Or l'en-tête de ce bloc le dit lui-même,
+    //    « un fait compté dans les quatre n'y est pas compté deux fois ».
+    //
+    // On passe donc la file UNE fois en séparant les deux côtés, puis on
+    // retire de « Mehr » tout ce qui est déjà visible dans les quatre.
+    const imMenue = navAnsichten(nav);
+    const kennung = (f, rang) => (f.id != null ? String(f.id) : `#ohne-id-${rang}`);
+    const anderswo = new Set();   // ce qui attend derrière « Mehr »
+    const obenSchon = new Set();  // ce que les quatre montrent déjà
     let rang = 0;
     for (const f of file) {
       rang++;
       if (!f || typeof f !== "object" || typeof f.ansicht !== "string") continue;
-      if (gezeigt.has(f.ansicht)) continue;
-      vus.add(f.id != null ? String(f.id) : `#ohne-id-${rang}`);
+      if (!imMenue.has(f.ansicht)) continue;
+      const k = kennung(f, rang);
+      if (gezeigt.has(f.ansicht)) obenSchon.add(k);
+      else anderswo.add(k);
     }
-    rest = { wert: vus.size, grund: null };
+    for (const k of obenSchon) anderswo.delete(k);
+    rest = { wert: anderswo.size, grund: null };
   }
   return {
     eintraege,

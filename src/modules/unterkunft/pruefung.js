@@ -176,7 +176,36 @@ export function faelleAusPlan({
     // 01.10.2026 — LE LIT SE LIT AVEC SA BAUSTELLE (clause 269) : un lit sur
     // un AUTRE chantier n'est pas un lit ici, et le dossier sortait sinon en
     // « Unterkunft vorhanden » sans qu'aucune comparaison ait lieu.
-    const bett = bettFuerBaustelle(haeuser, (ma && ma.id) || e.name, tage[0] || tag, e.baustelle);
+    // ============================================================
+    //  BUGS-947 · S199-1 — UN SEUL JOUR JUGEAIT TOUT LE SÉJOUR.
+    //
+    //  Le lit se sondait au PREMIER jour (`tage[0]`), et cette réponse
+    //  valait pour la mission entière. Un lit qui commence le mercredi d'un
+    //  séjour lundi→vendredi laissait donc le dossier en « il n'a rien »
+    //  (deux nuits de trop à payer en route), et un lit qui s'arrête le
+    //  mercredi l'éteignait pour toute la semaine : « Unterkunft vorhanden »
+    //  sur un homme qui dort dehors jeudi et vendredi. Dans les deux sens,
+    //  la question était tranchée par un jour qui ne la représentait pas.
+    //
+    //  LE LIT SE LIT CHAQUE JOUR. « hier » n'éteint la question que s'il
+    //  couvre TOUS les jours du séjour ; une couverture partielle laisse la
+    //  question ouverte et SE DIT (`tageOhneBett`), parce qu'un homme logé
+    //  trois nuits sur cinq n'est ni logé ni non logé. « andere » — le lit
+    //  qu'il a ailleurs, d'où part sa route — se prend au premier jour qui
+    //  en porte un : c'est de là qu'il partira.
+    // ============================================================
+    const bettTage = (tage.length ? tage : [tag])
+      .map((t) => bettFuerBaustelle(haeuser, (ma && ma.id) || e.name, t, e.baustelle));
+    const mitBett = bettTage.filter((x) => x && x.hier).length;
+    const vollHier = bettTage.length > 0 && mitBett === bettTage.length;
+    const ersterAndere = bettTage.find((x) => x && x.andere) || null;
+    const bett = vollHier
+      ? { ...bettTage[0], tageMitBett: mitBett, tageOhneBett: 0 }
+      : { hier: null,
+        andere: ersterAndere ? ersterAndere.andere : null,
+        belegung: (ersterAndere || bettTage[0] || {}).belegung || null,
+        eigeneBaustelle: ersterAndere ? ersterAndere.eigeneBaustelle : "",
+        tageMitBett: mitBett, tageOhneBett: bettTage.length - mitBett };
     // LE POINT DE DÉPART SUIT L'HOMME, PAS SA FICHE. S'il dort déjà dans un
     // logement pour un autre chantier, sa route quotidienne part de là.
     const startQuelle = bett.andere && clean(bett.andere.adresse) ? "unterkunft" : "wohnort";
@@ -407,6 +436,18 @@ export function kandidatSchluessel({ mitarbeiterName, baustelle, von } = {}) {
   return `${clean(mitarbeiterName).toLowerCase()}|${clean(baustelle).toLowerCase()}|${clean(von).slice(0, 10)}`;
 }
 
+/** Deux périodes de jours ISO se touchent-elles ? Un `bis` vide ne vaut pas
+ *  « sans fin » ici : un candidat sans fin dite tient sur son seul premier
+ *  jour, comme partout ailleurs dans ce module. */
+function periodenUeberlappen(a, b) {
+  const aVon = clean(a && a.von).slice(0, 10);
+  const bVon = clean(b && b.von).slice(0, 10);
+  if (!aVon || !bVon) return false;
+  const aBis = clean(a.bis).slice(0, 10) || aVon;
+  const bBis = clean(b.bis).slice(0, 10) || bVon;
+  return aVon <= bBis && bVon <= aBis;
+}
+
 /** Le motif d'un dossier, écrit pour être LU.
  *
  *  `motiv` est une LISTE de raisons (`orientierungVon` la rend ainsi, et
@@ -470,11 +511,60 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
   // ④ Un tour qui n'a pas lu le plan ne conclut rien, et surtout n'efface rien.
   if (!prem.tragfaehig)
     return { anlegen: [], entfernen: [], uebergangen: [], bericht: [], grund: "nicht gelesen" };
+  // ============================================================
+  //  BUGS-947 · S199-2 — ET IL N'EFFACE PAS DAVANTAGE SUR UNE LECTURE
+  //  PARTIELLE.
+  //
+  //  `tragfaehig` ne pèse que le plan et les règles, et c'est juste : ce sont
+  //  les deux sans lesquelles la Prüfung ne calcule rien. Mais le carnet
+  //  d'adresses, les Mitarbeiter et la matrice des distances décident, eux,
+  //  de l'ORIENTATION : sans eux chaque dossier tombe sur
+  //  « angaben_fehlen », donc aucun cas n'est choisi — et la boucle ⑤
+  //  ci-dessous retirait alors TOUS les candidats automatiques avec le motif
+  //  « Nicht mehr im Plan: der Einsatz ist weg ». Le chantier était toujours
+  //  là ; c'est la lecture qui avait raté.
+  //
+  //  Un retrait est un geste irréversible pour la machine (① : un candidat
+  //  retiré ne revient pas tout seul). Donc : tant que les prémisses sont
+  //  INCOMPLÈTES, le tour peut encore INSCRIRE ce qu'il a trouvé, mais il ne
+  //  retire plus rien. On ne touche pas à `tragfaehig`, lu par d'autres : le
+  //  silence porte ici, sur le seul geste destructeur.
+  //
+  //  `praemissen` absent = aucune prétention sur la lecture (les bancs
+  //  purs) : le comportement d'avant tient, mot pour mot.
+  // ============================================================
+  const unvollstaendig = !!praemissen && praemissen.vollstaendig === false;
 
   const vorhanden = new Map();
+  // ============================================================
+  //  BUGS-947 · S199-3 — UN RETRAIT HUMAIN SURVIT AU DÉCALAGE DU PLAN.
+  //
+  //  La clé d'un candidat est nom|Baustelle|PREMIER JOUR. Quand le plan
+  //  décale son premier jour — le chantier démarre le mardi et non le lundi,
+  //  ou l'homme arrive la veille — la clé change. Le candidat qu'une main
+  //  avait écarté ne correspond plus à rien : le tour suivant réinscrit la
+  //  même personne sur le même chantier pour le même séjour, et le geste de
+  //  l'homme est perdu. Il devra l'écarter une seconde fois, puis une
+  //  troisième, à chaque décalage — et c'est très exactement ce que ①
+  //  interdit.
+  //
+  //  Donc, avant d'inscrire : un candidat ÉCARTÉ PAR UNE MAIN pour la même
+  //  personne et le même chantier, dont la période CHEVAUCHE la nouvelle,
+  //  vaut le même candidat. Il ne revient pas.
+  //
+  //  Les retraits de la MACHINE restent hors de cette tolérance, et sur leur
+  //  seule clé exacte comme avant : `entferntVon === PRUEFUNG_AKTEUR` dit
+  //  « le cas a disparu du plan », pas « on n'en veut pas ». Si le cas revient
+  //  décalé, c'est un besoin réel qui doit se revoir, et la machine n'a aucune
+  //  décision à faire survivre. Un `entferntVon` absent (données d'avant la
+  //  trace de l'acteur) est tenu pour humain : le sens de ① est de ne pas
+  //  ressusciter.
+  // ============================================================
+  const wegVonHand = [];
   for (const k of kandidaten || []) {
     if (!k) continue;
     vorhanden.set(kandidatSchluessel(k), k);
+    if (k.entfernt && clean(k.entferntVon) !== PRUEFUNG_AKTEUR) wegVonHand.push(k);
   }
 
   const anlegen = [];
@@ -503,6 +593,25 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
     if (f.orientierung === "angaben_fehlen") {
       uebergangen.push({ mitarbeiterName: clean(f.mitarbeiterName),
         baustelle: clean(f.baustelle), grund: "nicht_beurteilbar" });
+      // ============================================================
+      //  BUGS-947 · S199-4 — UN DOSSIER ILLISIBLE FAISAIT RETIRER SON
+      //  CANDIDAT.
+      //
+      //  Ce `continue` sortait sans rien marquer : la clé du cas n'entrait ni
+      //  dans `gewaehlt` ni dans `durchRegel`. La boucle ② en tirait donc la
+      //  seule conclusion qui lui restait — « plus au plan » — et retirait le
+      //  candidat automatique avec le motif « der Einsatz ist weg », alors
+      //  que l'Einsatz est TOUJOURS planifié : c'est la distance ou l'adresse
+      //  qui manquait. Puis les données revenaient, et le candidat était
+      //  réinscrit : l'homme voyait une ligne disparaître et revenir sans
+      //  qu'aucun fait n'ait bougé, et son retrait motivé à lui ne tenait
+      //  plus la clé.
+      //
+      //  Un cas qu'on ne peut pas JUGER n'est pas un cas qui a DISPARU. On
+      //  garde donc le candidat (`gewaehlt`), et le compte rendu continue de
+      //  nommer le dossier comme « nicht beurteilbar » — ce qu'il est.
+      // ============================================================
+      gewaehlt.add(kandidatSchluessel(periodeVon(f)));
       continue;
     }
     if (f.orientierung !== "unterkunft_pruefen") continue;
@@ -612,12 +721,16 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
     const da = vorhanden.get(s);
     // ③ Déjà inscrit : rien à faire. ① Écarté par un homme : il ne revient pas.
     if (da) continue;
+    // BUGS-947 · S199-3 — et ① vaut aussi quand le plan a décalé le premier
+    // jour : le séjour qui chevauche celui qu'une main a écarté est le même.
+    if (wegVonHand.some((k) => gleicherName(k.mitarbeiterName, neu.mitarbeiterName)
+      && gleicherName(k.baustelle, neu.baustelle) && periodenUeberlappen(k, neu))) continue;
     anlegen.push(neu);
   }
 
   // ② Ce que le tour retire : SES propres inscriptions dont le cas a disparu.
   const entfernen = [];
-  for (const [s, k] of vorhanden) {
+  for (const [s, k] of (unvollstaendig ? [] : vorhanden)) {
     if (k.entfernt) continue;
     if (clean(k.quelle) !== "automatisch") continue;
     if (gewaehlt.has(s)) continue;
@@ -637,7 +750,9 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
     bericht[u.grund] = b;
   }
   return { anlegen, entfernen, uebergangen,
-    bericht: Object.values(bericht).sort((a, b) => b.anzahl - a.anzahl), grund: "" };
+    bericht: Object.values(bericht).sort((a, b) => b.anzahl - a.anzahl),
+    // S199-2 : le compte rendu DIT pourquoi rien n'a été retiré.
+    grund: unvollstaendig ? "unvollstaendig gelesen" : "" };
 }
 
 // ------------------------------------------------------------

@@ -42,6 +42,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { netMinutes } from "../../lib/lohn.js";
+import { minutenSeitBasis } from "../../lib/dates.js";
 import { GESEHEN_ROLLEN, KORREKTUR_KATEGORIEN } from "./logic.js";
 
 // ------------------------------------------------------------
@@ -274,15 +275,54 @@ export function blickRolleFehler(rolle) {
 //  dire « le Lohn-Manager n'a pas encore dit », un zéro veut dire « il retire
 //  toutes les heures » — et la clause 223 lui en donne le droit. Les deux ne
 //  se confondent jamais : c'est la moitié de cette fonction.
+//
+//  21.10.2026 · SOLL-X18-DST — CE PLAFOND N'EST PAS HAUSSÉ, IL EST CALCULÉ.
+//
+//  Décision de Wilfrid (CONSIGNES-SIM5.md §0 bis) : « la nuit du 25.10
+//  compte le temps réellement écoulé, pour le repos et la paie ».
+//
+//  CE QUE LE PLAFOND PROTÈGE, et qui ne bouge pas d'un cran : une saisie
+//  absurde (9999), un négatif, un non-entier, un champ d'espaces. Un jour
+//  décompté ne peut pas dépasser la journée. Ce n'est PAS une digue de
+//  banc — c'est une borne de DOMAINE, et elle reste.
+//
+//  CE QUI ÉTAIT FAUX : la journée ne dure pas toujours 1440 minutes. Le
+//  dimanche 25.10.2026 en dure 1500, et la maison le sait déjà ailleurs
+//  (Wortlaut 455, lib/lohn.js, nomme ce jour-là comme jour de 25 h). Un
+//  service réellement de 25 h ce jour-là était rejeté — et pas avec un
+//  refus visible : `minutenZahl` rendait `null`, c'est-à-dire « le
+//  Lohn-Manager n'a pas encore dit ». Un chiffre saisi devenait une
+//  absence de décision, en silence. C'est la moitié de cette fonction qui
+//  se cassait.
+//
+//  LE PLUS PETIT CHANGEMENT COHÉRENT : le plafond suit la longueur RÉELLE
+//  du jour (`minutenSeitBasis(datum, 1, 0)`), jamais une constante haussée.
+//  LA PREUVE QUE CE N'EST PAS UNE HAUSSE : il DESCEND à 1380 le
+//  29.03.2026, où la journée ne dure que 23 h. Un plafond qu'on hausse pour
+//  faire passer un rouge ne descend jamais. Et `datum` est FACULTATIF :
+//  sans jour lisible, `MINUTEN_MAX` tient, intact.
 // ------------------------------------------------------------
 export const MINUTEN_MAX = 1440;
 
-export function minutenZahl(v) {
-  if (v == null || v === "") return null;
+/** Le plafond d'UN jour : sa longueur réelle, `MINUTEN_MAX` s'il est inconnu.
+ *  Fin octobre 1500, fin mars 1380, tous les autres jours 1440. */
+export function tagesMinutenMax(datum) {
+  const m = datum ? minutenSeitBasis(datum, 1, 0) : null;
+  return (m != null && m > 0) ? m : MINUTEN_MAX;
+}
+
+export function minutenZahl(v, datum = null) {
+  // 16.10.2026 (BUGS-947 S205-5) — UN CHAMP D'ESPACES N'EST PAS UN ZERO.
+  // `Number(" ")` et `Number("\t")` valent 0 : un champ qu'on croit vide
+  // rendait donc 0, et `abrechnungFehler` ne refusait que la chaine
+  // EXACTEMENT vide. « Zero minute » et « pas decide » sont deux choses que
+  // cette fonction separe sur toute sa longueur — « enlever toutes les
+  // heures » est un droit de la clause 223, pas un champ qu'on a laisse.
+  if (v == null || String(v).trim() === "") return null;
   const n = typeof v === "number" ? v : Number(String(v).replace(",", "."));
   if (!Number.isFinite(n)) return null;
   if (!Number.isInteger(n)) return null;
-  if (n < 0 || n > MINUTEN_MAX) return null;
+  if (n < 0 || n > tagesMinutenMax(datum)) return null;
   return n;
 }
 
@@ -290,13 +330,14 @@ export function minutenZahl(v) {
  *  La garde du MOIS CLOS n'est pas ici : elle vit dans `korrekturPruefen`
  *  (durchfuehrung/abschluss.js) et la porte l'appelle. Deux verrous pour une
  *  seule serrure finissent toujours par se contredire. */
-export function abrechnungFehler({ kategorie = "", text = "", minuten = null } = {}) {
+export function abrechnungFehler({ kategorie = "", text = "", minuten = null,
+  datum = null } = {}) {
   const k = clean(kategorie);
   if (!k) return ABRECHNUNG_OHNE_KATEGORIE;
   if (!ABRECHNUNG_KATEGORIE_IDS.includes(k)) return ABRECHNUNG_KATEGORIE_UNBEKANNT;
   if (!clean(text)) return ABRECHNUNG_OHNE_TEXT;
   if (minuten == null || minuten === "") return ABRECHNUNG_OHNE_MINUTEN;
-  if (minutenZahl(minuten) == null) return ABRECHNUNG_MINUTEN_UNGUELTIG;
+  if (minutenZahl(minuten, datum) == null) return ABRECHNUNG_MINUTEN_UNGUELTIG;
   return "";
 }
 
@@ -327,16 +368,20 @@ const istMarke = (r) => clean(r && r.abgleich != null ? r.abgleich : (r ? r.st :
 export function vorschlagVon(zb) {
   const leer = { minuten: null, herkunft: null, von: null, bis: null };
   if (!zb) return leer;
+  // SOLL-X18-DST — le jour de la Schicht va à `netMinutes` (3e argument
+  // facultatif, posé par O2) : la nuit du changement d'heure se compte alors
+  // en minutes réellement écoulées. Sans `tag`, la lecture d'avant tient.
+  const tag = clean(zb.tag) || null;
   const ist = zb.ist || null;
   if (ist && istMarke(ist) === IST_MARKE_OK && clean(ist.von) && clean(ist.bis)) {
-    const n = netMinutes(ist.von, ist.bis);
+    const n = netMinutes(ist.von, ist.bis, tag);
     if (n > 0) {
       return { minuten: n, herkunft: "ist",
         von: clean(ist.von), bis: clean(ist.bis) };
     }
   }
   const plan = zb.plan || null;
-  const planMin = plan ? minutenZahl(plan.netto) : null;
+  const planMin = plan ? minutenZahl(plan.netto, tag) : null;
   if (plan && planMin != null && planMin > 0) {
     return { minuten: planMin, herkunft: "plan",
       von: clean(plan.von) || null, bis: clean(plan.bis) || null };
@@ -373,7 +418,13 @@ export function abweichungVon({ vorschlagMinuten = null, abrechnungMinuten = nul
     vorschlagFehlt: vor == null,
     richtung: minuten > 0 ? "mehr" : (minuten < 0 ? "weniger" : "gleich"),
     satzBekannt: satz != null,
-    euroCent: satz == null ? null : Math.round((minuten * satz) / 60),
+    // 16.10.2026 (BUGS-947 S205-6) — L'ARRONDI SYMETRIQUE. `Math.round`
+    // arrondit le demi vers +infini : -1,5 rend -1 et +1,5 rend +2. Un ecart
+    // negatif qui tombe pile sur un demi-cent valait donc un cent de moins
+    // que le positif de meme taille — la maison ne rend pas deux reponses
+    // differentes a la meme question selon son signe.
+    euroCent: satz == null ? null
+      : Math.sign(minuten * satz) * Math.round(Math.abs((minuten * satz) / 60)),
   };
 }
 
@@ -412,9 +463,13 @@ export function letzteAbrechnung(korrekturen) {
 export function abrechnungVon(zb) {
   const e = letzteAbrechnung(zb && zb.korrekturen);
   if (!e) return null;
+  // SOLL-X18-DST — le MÊME plafond qu'à l'écriture. Sans ce jour, un décompte
+  // de 1500 minutes posé le 25.10 se relirait `null`, c'est-à-dire « pas
+  // décidé » : la porte l'aurait accepté et le lecteur l'aurait perdu.
+  const tag = clean(zb && zb.tag) || null;
   return {
     id: e.id || null,
-    minuten: minutenZahl(e.minuten),
+    minuten: minutenZahl(e.minuten, tag),
     kategorie: clean(e.kategorie) || null,
     label: abrechnungKategorieLabel(e.kategorie) || null,
     text: clean(e.text) || null,
@@ -423,7 +478,7 @@ export function abrechnungVon(zb) {
     rolle: clean(e.rolle) || null,
     ts: clean(e.ts) || null,
     version: Number.isInteger(e.version) ? e.version : null,
-    vorschlagMinuten: minutenZahl(e.vorschlagMinuten),
+    vorschlagMinuten: minutenZahl(e.vorschlagMinuten, tag),
     satzCentProStunde: (typeof e.satzCentProStunde === "number"
       && Number.isFinite(e.satzCentProStunde)) ? e.satzCentProStunde : null,
     gesehenVon: e.gesehenVon && typeof e.gesehenVon === "object" ? e.gesehenVon : null,
@@ -625,8 +680,10 @@ export function istAbweichungFuerLohn(zeitbefunde, { toleranz = null } = {}) {
     if (!zb || !zb.id) continue;
     const ist = zb.ist || null;
     if (!ist || istMarke(ist) !== IST_MARKE_OK || !clean(ist.von) || !clean(ist.bis)) continue;
-    const istMin = netMinutes(ist.von, ist.bis);
-    const planMin = minutenZahl(zb.plan && zb.plan.netto != null ? zb.plan.netto : ist.planNetto);
+    // SOLL-X18-DST — le jour de la Schicht, quand il est là.
+    const tag = clean(zb.tag) || null;
+    const istMin = netMinutes(ist.von, ist.bis, tag);
+    const planMin = minutenZahl(zb.plan && zb.plan.netto != null ? zb.plan.netto : ist.planNetto, tag);
     if (!(istMin > 0) || planMin == null) continue;
     const d = istMin - planMin;
     if (Math.abs(d) <= tol) continue;

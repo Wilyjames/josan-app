@@ -28,7 +28,7 @@ function useFormularSichtbar(offen) {
   }, [offen]);
   return ref;
 }
-import { tt } from "../../../i18n.js";
+import { tt, ttSatz } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -80,7 +80,26 @@ import { PostfachDownload } from "../../dokumentation/components/DokumentationBe
 
 const lKm = (v) => `${String(v).replace(".", ",")} l/100 km`;
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
-const zahl = (s) => (clean(String(s)) === "" ? null : parseFloat(String(s).replace(",", ".")));
+// ============================================================
+//  BUGS-947 S136-7 — UN POINT MILLIER N EST PAS UN POINT DECIMAL.
+//
+//  Mesure : `zahl("1.234,56")` rendait 1.234 — `replace(",", ".")` fabriquait
+//  « 1.234.56 », et `parseFloat` s arrete au second point. Le montant FAUX
+//  partait en magasin sans un mot : beitrag d une Versicherung, betrag d un
+//  Kfz-Kosten, kosten d un Ereignis — mille deux cent trente-quatre euros
+//  devenaient un euro vingt-trois.
+//
+//  Trois formes arrivent du clavier, et la maison est allemande : « 1234,56 »,
+//  « 1.234,56 » et — pave numerique — « 1234.56 ». La virgule, quand elle est
+//  la, EST la decimale : tout point qui la precede est donc un millier. Sans
+//  virgule, le point reste la decimale, exactement comme avant (« 12.5 » vaut
+//  toujours douze et demi).
+// ============================================================
+const zahl = (s) => {
+  const t = clean(String(s));
+  if (t === "") return null;
+  return parseFloat((t.includes(",") ? t.replace(/\./g, "") : t).replace(",", "."));
+};
 
 const LEERES_FORMULAR = {
   id: null, kennzeichen: "", name: "", typ: "auto",
@@ -158,7 +177,7 @@ export function FahrzeugEffizienz({ e }) {
       <div className="kf-item-z">
         <span className={"kf-chip " + (EFFIZIENZ_FARBE[e.stufe] || "grau")}>{tt("Effizienz")}: {tt(e.wort)}</span>
         <span className="fns mono">{e.summe} {tt("Punkte")}</span>
-        {(e.punkte || []).map((pk, i) => <span key={i} className="fns">{pk.grund}</span>)}
+        {(e.punkte || []).map((pk, i) => <span key={i} className="fns">{ttSatz(pk.grund)}</span>)}
       </div>
       {e.luecken.length > 0 &&
         <div className="fns" data-anker="fp.effizienz-luecken">
@@ -218,6 +237,22 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
 function FahrzeugFormular({ start, speichern, schliessen, toast }) {
   const [f, setF] = useState(start);
   const [busy, setBusy] = useState(false);
+  // ============================================================
+  //  BUGS-947 S136-1 — LE FORMULAIRE QUI FERMAIT CELUI DU VOISIN.
+  //
+  //  Passe la Frist de 6 s, « Abbrechen » revit et rend l ecran a l homme
+  //  (S46/KONF2) — mais `tuSpeichern` CONTINUE. Quand l ecriture revenait, elle
+  //  appelait encore `schliessen()`, c est-a-dire `setForm(null)` chez le
+  //  parent : le formulaire ALORS ouvert — un autre vehicule, deja a moitie
+  //  rempli — se fermait tout seul, et sa saisie etait perdue. Et le toast
+  //  « Fahrzeug gespeichert » parlait d un geste que l homme avait abandonne.
+  //
+  //  Une fois parti, il est parti : ce formulaire-ci ne ferme plus rien et ne
+  //  dit plus rien. La phrase deja affichee tient sa promesse — ce qui est
+  //  arrive, c est la LISTE qui le dira.
+  // ============================================================
+  const verlassen = useRef(false);
+  const verlassenUndSchliessen = () => { verlassen.current = true; schliessen(); };
   // 05.09.2026, S11 — LE REFUS QUE PERSONNE NE LISAIT. Le mesureur a tenté
   // DEUX fois de semer `H-JS 412` par ce formulaire ; il a rendu « n'ont pas
   // persisté » sans pouvoir dire pourquoi, parce que le seul mot que la porte
@@ -277,22 +312,34 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
       await speichern({
         ...f,
         kennzeichen: clean(f.kennzeichen), name: clean(f.name) || null,
-        verbrauch: clean(String(f.verbrauch)) === "" ? null : parseFloat(String(f.verbrauch).replace(",", ".")),
+        // BUGS-947 S136-7 : la MEME lecture que partout ailleurs dans cet
+        // ecran — une consommation tapee « 8,5 » ou « 8.5 » se lit pareil.
+        verbrauch: zahl(f.verbrauch),
         tuevBis: f.tuevBis || null, notiz: clean(f.notiz) || null,
       });
+      // BUGS-947 S136-1 : l homme a ferme — on ne touche plus a l ecran.
+      if (verlassen.current) return;
       toast && toast("✓ " + tt("Fahrzeug gespeichert"));
       schliessen();
     } catch (e) {
+      if (verlassen.current) return;
       // Le formulaire NE SE FERME PAS et garde la saisie : l'homme corrige ce
       // qu'on vient de lui nommer, il ne retape pas huit champs.
       setFehler(tt(e && e.message ? e.message : "Fahrzeug nicht gespeichert"));
-      toast && toast(tt(e.message), "err");
+      // BUGS-947 S136-2 : `tt(undefined)` rend undefined — un rejet qui porte
+      // une chaine nue (ou null) donnait un toast VIDE, et `e.message` sur un
+      // rejet `null` jetait DANS le catch, laissant `busy` accroche. Le toast
+      // dit la meme phrase de repli que le champ juste au-dessus.
+      toast && toast(tt(e && e.message ? e.message : "Fahrzeug nicht gespeichert"), "err");
+    } finally {
+      // La réponse est là (bonne ou mauvaise) : l'attente s'éteint AVANT que le
+      // bouton se rende, sinon un envoi lent laisserait sa phrase derrière lui.
+      // Dans un `finally` depuis S136-1 : les deux sorties ci-dessus rendent
+      // la main, et l horloge ne doit pas leur survivre.
+      if (wartUhr.current) { clearTimeout(wartUhr.current); wartUhr.current = null; }
+      setWartet(false);
+      setBusy(false);
     }
-    // La réponse est là (bonne ou mauvaise) : l'attente s'éteint AVANT que le
-    // bouton se rende, sinon un envoi lent laisserait sa phrase derrière lui.
-    if (wartUhr.current) { clearTimeout(wartUhr.current); wartUhr.current = null; }
-    setWartet(false);
-    setBusy(false);
   };
   return (
     <div className="kf-item blau" data-anker="fuhrpark-fahrzeug-anlegen">
@@ -376,7 +423,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
         {/* S46/KONF2 : `busy && !wartet` et non `busy`. Tant que la réponse peut
             encore venir vite, on ne laisse pas partir au milieu d'un envoi ;
             passé la Frist, l'homme n'est plus l'otage d'une promesse pendante. */}
-        <button className="btn-ghost sm" disabled={busy && !wartet} onClick={schliessen}>{tt("Abbrechen")}</button>
+        <button className="btn-ghost sm" disabled={busy && !wartet} onClick={verlassenUndSchliessen}>{tt("Abbrechen")}</button>
       </div>
     </div>
   );
@@ -426,10 +473,15 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
   // Konzept Optimierung 08.08 §4.1 — ce qui coûte pour rien dans le parc.
   // Les chiffres viennent des sources OFFICIELLES du Fuhrpark : Ereignisse
   // (pannes, coûts) et Kfz-Kosten. Ce qui n'est pas connu se tait.
+  // BUGS-947 S136-3 : le mois etait frappe DANS le memo et absent de ses
+  // dependances — une session laissee ouverte par-dessus le 1er du mois gardait
+  // les chiffres de l ancien mois jusqu a ce qu une autre source bouge. Le mois
+  // est calcule dehors (en heure de Berlin, n°252) et compte dans les deps.
+  const effizienzMonat = monthKey(new Date());
   const effizienzDaten = useMemo(() => effizienzDatenJeFahrzeug({
     fahrzeuge: fp.fahrzeuge, ereignisse: fp.ereignisse, kfzKosten: fp.kfzKosten,
-    zuordnungen: fp.zuordnungen, monat: monthKey(new Date()) }),
-  [fp.fahrzeuge, fp.ereignisse, fp.kfzKosten, fp.zuordnungen]);
+    zuordnungen: fp.zuordnungen, monat: effizienzMonat }),
+  [fp.fahrzeuge, fp.ereignisse, fp.kfzKosten, fp.zuordnungen, effizienzMonat]);
   // Lot G du 455 (OPTIMIERUNG §4.1) : le SCORE de chaque véhicule, lu ici et
   // nulle part ailleurs auparavant. Ce que le Fuhrpark ne mesure pas (km,
   // consommation réelle, places occupées) est dit « nicht gemessen », jamais 0.
@@ -1001,7 +1053,7 @@ function LeseKnopf({ className = "", onClick, title, children, style, ...rest })
 
 function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) {
   const [art, setArt] = useState(artStart || "uebergabeprotokoll");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false); const fondGeste = useRef(false);   // ABW-FUHRPARK-02, meme famille : les DEUX bouts du geste, l.1133
   const [vorschau, setVorschau] = useState(null);
   const fileRef = useRef(null);
   const dokumente = (fp.dokumente || []).filter((d) => d.fahrzeugId === f.id)
@@ -1017,6 +1069,18 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
   const dokRufRef = useRef(null);
   const dokRuf = () => (dokRufRef.current = dokRufRef.current
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+  // BUGS-947 S134-1 — LE BLOB QUE PERSONNE NE RECLAMAIT PLUS. `saveFile` posait
+  // l octet sous un dateiId FRAPPE NEUF a chaque essai, AVANT la ligne de
+  // metadonnees. Si la porte refusait la ligne (droit retire, mois ferme,
+  // reseau), l homme recliquait : un second octet partait sous un second id, et
+  // le premier restait dans le magasin sans une ligne qui le nomme — invisible,
+  // impossible a retrouver, impossible a effacer. L id suit donc la MEME regle
+  // que la clef d envoi juste au-dessus : frappe au premier essai, GARDE tant
+  // que l envoi n a pas abouti, repose apres un succes. Le second essai reecrit
+  // le meme octet au meme endroit au lieu d en abandonner un derriere lui.
+  const dokDateiRef = useRef(null);
+  const dokDatei = () => (dokDateiRef.current = dokDateiRef.current
+    || ("file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8)));
   const upload = async (e) => {
     const file = e.target.files && e.target.files[0];
     e.target.value = "";
@@ -1024,19 +1088,25 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
     setBusy(true);
     try {
       const prep = await prepFile(file);
-      const dateiId = "file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+      const dateiId = dokDatei();
       await saveFile(dateiId, prep);
-      await fp.fahrzeugDokumentAnlegen({ fahrzeugId: f.id, art, titel: prep.name, dateiId, dateiName: prep.name, wer,
+      await fp.fahrzeugDokumentAnlegen({ fahrzeugId: f.id, art, titel: prep.name, dateiId, dateiName: prep.name, wer, maId: f.mitarbeiterId || null,
         clientRequestId: dokRuf() });
       dokRufRef.current = null;
+      dokDateiRef.current = null;
       toast && toast("✓ " + tt(dokArtLabel(art)) + " " + tt("im Fahrzeugpostfach abgelegt"));
     } catch (err) { toast && toast(tt(err.message), "err"); }
     setBusy(false);
   };
   const oeffnen = async (d) => {
-    const file = await getFile(d.dateiId);
-    if (file && file.data) setVorschau({ ...file, name: d.titel || d.dateiName });
-    else toast && toast(tt("Datei nicht gefunden"), "err");
+    // BUGS-947 S134-2 : le magasin peut refuser la lecture (hors ligne, droit
+    // retire). Sans `catch`, le rejet partait dans le vide et l ecran ne disait
+    // RIEN — ni la piece, ni le refus. Meme geste que partout ailleurs ici.
+    try {
+      const file = await getFile(d.dateiId);
+      if (file && file.data) setVorschau({ ...file, name: d.titel || d.dateiName });
+      else toast && toast(tt("Datei nicht gefunden"), "err");
+    } catch (err) { toast && toast(tt(err && err.message ? err.message : "Datei nicht gefunden"), "err"); }
   };
   const loeschen = async (d) => {
     // 04.09.2026 (règle 1) — audit A2-30 : la boîte ne nommait NI le document
@@ -1052,11 +1122,15 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
     });
     if (!a || !a.ok) return;
-    await fp.fahrzeugDokumentLoeschen({ id: d.id, grund: String(a.text || "").trim() });
-    toast && toast(tt("Dokument entfernt"));
+    // BUGS-947 S134-3 : un refus MUET laissait le document en place et l homme
+    // croyait l avoir retire. La porte se nomme, comme pour `fp.loeschen`.
+    try {
+      await fp.fahrzeugDokumentLoeschen({ id: d.id, grund: String(a.text || "").trim() });
+      toast && toast(tt("Dokument entfernt"));
+    } catch (err) { toast && toast(tt(err && err.message ? err.message : "Dokument nicht entfernt"), "err"); }
   };
   return (
-    <div className="modal-bg" onClick={onClose}>
+    <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) onClose(); }}>
       <div className="modal ma-mat-sheet" onClick={(e) => e.stopPropagation()}>
         <div className="modal-h"><b>📮 {tt("Fahrzeugpostfach")} · {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
           {/* n°406 : refermer n'écrit rien — un rôle en lecture seule doit
@@ -1133,9 +1207,12 @@ function ProtokollListe({ fp, toast, drole = "", schreibRechte = null, akteur = 
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const oeffnen = async (p) => {
-    const f = await getFile(p.unterschriftId);
-    if (f && f.data) setVorschau({ ...f, name: `Unterschrift · ${p.kennzeichen} · ${p.maName}` });
-    else toast && toast(tt("Unterschrift nicht gefunden"), "err");
+    // BUGS-947 S134-2 (second site) : meme trou que dans le Fahrzeugpostfach.
+    try {
+      const f = await getFile(p.unterschriftId);
+      if (f && f.data) setVorschau({ ...f, name: `Unterschrift · ${p.kennzeichen} · ${p.maName}` });
+      else toast && toast(tt("Unterschrift nicht gefunden"), "err");
+    } catch (err) { toast && toast(tt(err && err.message ? err.message : "Unterschrift nicht gefunden"), "err"); }
   };
   const liste = [...(fp.protokolle || [])].sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, 60);
   if (!liste.length) return null;
@@ -1596,8 +1673,12 @@ function EreignisseTab({ fp, toast }) {
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
     });
     if (!antwortEr || !antwortEr.ok) return;
-    await fp.ereignisLoeschen({ id: e.id, grund: String(antwortEr.text || "").trim() });
-    toast && toast(tt("Ereignis entfernt"));
+    // BUGS-947 S135-1 : `hooks.js#aktion` laisse passer l erreur telle quelle.
+    // Sans `catch`, un effacement refuse ne disait rien du tout.
+    try {
+      await fp.ereignisLoeschen({ id: e.id, grund: String(antwortEr.text || "").trim() });
+      toast && toast(tt("Ereignis entfernt"));
+    } catch (err) { toast && toast(tt(err && err.message ? err.message : "Ereignis nicht entfernt"), "err"); }
   };
   const filePick = () => fileRef.current && fileRef.current.click();
   const onFile = async (e) => {
@@ -1609,15 +1690,25 @@ function EreignisseTab({ fp, toast }) {
       const prep = await prepFile(f);
       const dateiId = "file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
       await saveFile(dateiId, prep);
-      setForm({ ...form, dateiId, fname: prep.name });
+      // BUGS-947 S135-2 : `form` etait capture AVANT les deux attentes ; tout ce
+      // que l homme tapait pendant la compression et le depot etait reecrit par
+      // l ancienne copie. On n ajoute que les deux champs du fichier, sur l etat
+      // COURANT.
+      setForm((prev) => ({ ...(prev || {}), dateiId, fname: prep.name }));
       toast && toast("✓ " + tt("Datei angehängt") + ": " + prep.name);
     } catch (err) { toast && toast(tt(err.message), "err"); }
     setBusy(false);
   };
   const anhangOeffnen = async (e) => {
     if (!e.dateiId) return;
-    const f = await getFile(e.dateiId);
-    if (f && f.data) downloadDataUrl(e.fname || f.name || "anhang", f.data);
+    // BUGS-947 S134-2 (etendu, hors liste) : les deux sites nommes par l audit
+    // n etaient pas les seuls lecteurs d octet nus de cet ecran. Celui-ci se
+    // taisait DEUX FOIS : au refus du magasin, et quand la piece est absente.
+    try {
+      const f = await getFile(e.dateiId);
+      if (f && f.data) downloadDataUrl(e.fname || f.name || "anhang", f.data);
+      else toast && toast(tt("Datei nicht gefunden"), "err");
+    } catch (err) { toast && toast(tt(err && err.message ? err.message : "Datei nicht gefunden"), "err"); }
   };
   // ---- Wortlaut 23.07 : cycle Panne (schätzen → Rechnung an Leitung) ----
   const [schaetzung, setSchaetzung] = useState({});
@@ -1628,14 +1719,29 @@ function EreignisseTab({ fp, toast }) {
   // soumet. Le bouton ne servait qu'a la remplacer.
   const [rgVorschau, setRgVorschau] = useState(null);
   const rechnungOeffnen = async (e) => {
-    const f = await getFile(e.rechnungDateiId);
-    if (f && f.data) setRgVorschau({ ...f, name: e.rechnungDateiName || "Rechnung" });
-    else toast && toast(tt("Datei nicht gefunden"), "err");
+    // BUGS-947 S134-2 (etendu, hors liste) : quatrieme lecteur d octet nu.
+    try {
+      const f = await getFile(e.rechnungDateiId);
+      if (f && f.data) setRgVorschau({ ...f, name: e.rechnungDateiName || "Rechnung" });
+      else toast && toast(tt("Datei nicht gefunden"), "err");
+    } catch (err) { toast && toast(tt(err && err.message ? err.message : "Datei nicht gefunden"), "err"); }
   };
+  // BUGS-947 S135-4 — « KOSTEN SCHATZEN » SUR UN CHAMP VIDE. `zahl(undefined)`
+  // lisait la chaine « undefined » et rendait NaN ; un champ vide rendait null.
+  // Dans les deux cas la panne passait en « geschaetzt » SANS chiffre, et le
+  // cycle du Wortlaut 23.07 avancait sur une estimation qui n existe pas. Le
+  // montant est lu AVANT, et l ecran dit ce qu il attend.
   const panneAktion = async (id, patch) => {
     try { await fp.panneStatusSetzen({ id, ...patch });
       toast && toast("✓ " + (patch.panneStatus === "an_leitung" ? tt("Rechnung an die Leitung gesendet — sie wurde benachrichtigt") : tt("Gespeichert")));
     } catch (err) { toast && toast(tt(err.message), "err"); }
+  };
+  // La phrase est celle que la maison dit deja ailleurs (`i18n.js` :
+  // « Bitte Betrag angeben. ») — aucune clef neuve hors du lot L02.
+  const panneSchaetzen = (e) => {
+    const k = zahl(schaetzung[e.id]);
+    if (!Number.isFinite(k) || k < 0) { toast && toast(tt("Bitte Betrag angeben."), "err"); return; }
+    return panneAktion(e.id, { panneStatus: "geschaetzt", kosten: k });
   };
   const rechnungAnhaengen = async (e) => {
     const input = document.createElement("input");
@@ -1738,7 +1844,7 @@ function EreignisseTab({ fp, toast }) {
                         <input className="inp w-betrag" type="number" min="0" step="0.01" placeholder={tt("Kosten €")}
                           value={schaetzung[e.id] ?? ""} onChange={(ev) => setSchaetzung({ ...schaetzung, [e.id]: ev.target.value })} />
                       </label>
-                      <button className="btn-ghost sm" data-anker="fuhrpark-panne-schaetzen" data-id={e.id} onClick={() => panneAktion(e.id, { panneStatus: "geschaetzt", kosten: zahl(schaetzung[e.id]) })}>
+                      <button className="btn-ghost sm" data-anker="fuhrpark-panne-schaetzen" data-id={e.id} onClick={() => panneSchaetzen(e)}>
                         💶 {tt("Kosten schätzen")}</button></>}
                     {e.panneStatus === "geschaetzt" && <>
                       <button className="btn-ghost sm" disabled={busy} onClick={() => rechnungAnhaengen(e)}>📎 {e.rechnungDateiName || tt("Rechnung anhängen")}</button>
@@ -1903,7 +2009,10 @@ function VersicherungTab({ fp, toast }) {
       eingabe:{label:tt("Grund (Pflicht)"),pflicht:true},
     });
     if(!a||!a.ok)return;
-    await fp.versicherungLoeschen({id:v.id,grund:String(a.text||"").trim()});toast&&toast(tt("Versicherung gelöscht"));};
+    // BUGS-947 S135-1 (second site) : un refus MUET laissait le contrat en
+    // place sans un mot. La porte se nomme, comme `speichern` juste au-dessus.
+    try{await fp.versicherungLoeschen({id:v.id,grund:String(a.text||"").trim()});toast&&toast(tt("Versicherung gelöscht"));}
+    catch(err){toast&&toast(tt(err&&err.message?err.message:"Versicherung nicht gelöscht"),"err");}};
   return <section className="sec" data-anker="fzversicherung">
     <div className="sec-h"><span className="sec-n">🛡️</span><span className="sec-t">{tt("FAHRZEUGVERSICHERUNG")} ({rows.length})</span><span className="grow"/>
       {!form&&<button className="btn-ghost sm no-print" style={{margin:"0 12px"}} onClick={()=>setForm({fahrzeugId:fp.fahrzeuge[0]?.id||"",kennzeichen:fp.fahrzeuge[0]?.kennzeichen||"",versicherungsnummer:"",von:"",bis:"",beitrag:"",status:"aktiv",beitragBisJanuar:"",statusBisJanuar:""})}>＋ {tt("Versicherung")}</button>}</div>
@@ -1971,8 +2080,12 @@ function KfzKostenTab({ fp, toast }) {
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
     });
     if (!a || !a.ok) return;
-    await fp.kfzKostenLoeschen({ id: p.id, grund: String(a.text || "").trim() });
-    toast && toast(tt("Kostenposition entfernt"));
+    // BUGS-947 S135-1 (troisieme site) : meme trou — la ligne de cout restait
+    // et l ecran se taisait.
+    try {
+      await fp.kfzKostenLoeschen({ id: p.id, grund: String(a.text || "").trim() });
+      toast && toast(tt("Kostenposition entfernt"));
+    } catch (err) { toast && toast(tt(err && err.message ? err.message : "Kostenposition nicht entfernt"), "err"); }
   };
 
   return (
@@ -2118,6 +2231,18 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
       fahrzeugDokumentAnlegen: (a) => fpRoh.fahrzeugDokumentAnlegen({ ...a, ...recht }),
       fahrzeugDokumentLoeschen: (a) => fpRoh.fahrzeugDokumentLoeschen(mitRecht(a, recht)),
       fahrzeugAnfrageErledigen: (a) => fpRoh.fahrzeugAnfrageErledigen({ ...a, ...recht }),
+      // BUGS-947 S138-2 (16.10.2026) — ET LA ONZIEME. La porte
+      // `panneStatusSetzen` demande le droit en parametre depuis le paquet
+      // `1c5d23f60` — elle etait la seule porte d argent de ce depot sans
+      // serrure de parametre, ses trois voisines en ont une. Mais elle
+      // n entrait PAS dans cette injection : le dépôt lisait
+      // `patch?.rolle`, l ecran ne le posait jamais, et
+      // `fuhrparkRechtFehler(null, …)` rend `null` — donc la serrure ne
+      // fermait rien depuis l ecran. C est exactement le trou que ce bloc
+      // existe pour boucher (« l'écran injecte, la porte refuse »), et ce
+      // n est pas un geste du Mitarbeiter : chiffrer une reparation et
+      // envoyer la facture a la Leitung, c est le Fuhrpark-Manager.
+      panneStatusSetzen: (a) => fpRoh.panneStatusSetzen({ ...a, ...recht }),
       // `fahrzeugAnfrageStellen` et `panneMelden` restent SANS droit : ce sont
       // les deux gestes du Mitarbeiter, et il n'a aucun droit d'écriture ici.
     };

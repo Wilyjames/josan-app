@@ -6,7 +6,7 @@
 //    · Zurücknehmen : Baustelle → Lager (retour)
 //  Chaque mouvement est tracé (qui/quand). Objectif : que tout revienne au Lager.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -29,7 +29,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
   const [notiz, setNotiz] = useState("");
   // 04.09.2026, constructeur B — la date à laquelle cette Ausgabe est destinée.
   const [geplantFuer, setGeplantFuer] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false); const fondGeste = useRef(false);   // ABW-FUHRPARK-02, meme famille : les DEUX bouts du geste, l.199
 
   const stand = useMemo(() => artikelStand(artikel, bewegungen), [artikel, bewegungen]);
   const mengeNum = +String(menge).replace(",", ".");
@@ -196,7 +196,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
   };
 
   return (
-    <div className="modal-bg" onClick={onClose}>
+    <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) onClose(); }}>
       <div className="modal mat-aktion-sheet" onClick={(e) => e.stopPropagation()}>
         <div className="modal-h">
           <b>📦 {artikel.name}{einheitNr ? ` · ${tt("Einheit")} ${einheitNr}` : ""}</b>
@@ -325,8 +325,15 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
                   jour elle est prévue. Facultative — une sortie sans date est
                   simplement une sortie d'aujourd'hui. */}
               <label className="lbl">{tt("Geplant für (optional)")}
+                {/* BUGS-947 · S170-5 et S170-6 — LE JOUR MINIMUM EST CELUI DE
+                    BERLIN. `toISOString().slice(0,10)` rend le jour UTC : entre
+                    minuit et 01:00 (02:00 l'ete) a Berlin, c'est encore la
+                    VEILLE, et le selecteur laissait donc choisir un jour deja
+                    passe — que la porte refuse ensuite (`bewegungBuchen`). Le
+                    fuseau est NOMME : « sv-SE » rend la forme AAAA-MM-JJ que
+                    l'attribut `min` attend. */}
                 <DatumFeld className="inp" value={geplantFuer}
-                  min={new Date().toISOString().slice(0, 10)}
+                  min={new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" })}
                   onChange={(e)=>setGeplantFuer(e.target.value)} /></label>
               <label className="lbl">{tt("Dokumentation / Notiz")}
                 <input className="inp" value={notiz} onChange={(e)=>setNotiz(e.target.value)} placeholder={tt("Zustand, Zubehör, Besonderheiten")}/></label>

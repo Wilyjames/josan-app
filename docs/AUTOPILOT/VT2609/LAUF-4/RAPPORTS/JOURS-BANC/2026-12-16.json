@@ -18,19 +18,19 @@
   "gespielt": 132,
   "summe": {
     "MONDE": 62,
-    "NICHT_SPIELBAR": 5,
+    "NICHT_SPIELBAR": 6,
     "FAIL": 28,
-    "PASS": 36,
+    "PASS": 35,
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 576,
-    "gesten_ms": 92532,
-    "gesamt_ms": 93107
+    "aufbau_ms": 386,
+    "gesten_ms": 23255,
+    "gesamt_ms": 23641
   },
   "klassen": {
     "MONDE": 62,
-    "NICHT_SPIELBAR": 5,
+    "NICHT_SPIELBAR": 6,
     "FAIL": 28,
     "FEHLER": 1
   },
@@ -47,7 +47,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "801 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : gelesen, ungelesen) ; 94 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : gelesen, ungelesen)"
+      "zitat": "813 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : gelesen, ungelesen) ; 88 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-16|mitarbeiter|chat-lohn|M01#woche3",
@@ -68,7 +68,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "10 ligne(s) au parc des véhicules, aucune ne porte « KA-VT 2603 en service sur B08 » (états vus : verfuegbar) ; 0 ligne(s) au registre des affectations, aucune ne porte « période B08 ouverte depuis le 14.12 » ; 0 ligne(s) au journal des événements du parc, aucune ne porte « 180 € » (aucun montant sur ces lignes) ; 10 ligne(s) au parc des véhicules, aucune ne porte « KA-VT 2603 disponible pour B08 » (états vus : verfuegbar) ; 10 ligne(s) au parc des véhicules, aucune ne porte « lecture seule » (états vus : verfuegbar)"
+      "zitat": "9 ligne(s) au parc des véhicules, aucune ne porte « KA-VT 2603 en service sur B08 » (états vus : verfuegbar) ; 0 ligne(s) au registre des affectations, aucune ne porte « période B08 ouverte depuis le 14.12 » ; 0 ligne(s) au journal des événements du parc, aucune ne porte « 180 € » (aucun montant sur ces lignes) ; 9 ligne(s) au parc des véhicules, aucune ne porte « KA-VT 2603 disponible pour B08 » (états vus : verfuegbar) ; 9 ligne(s) au parc des véhicules, aucune ne porte « lecture seule » (états vus : verfuegbar)"
     },
     {
       "id": "2026-12-16|kraftstoff|leitstand|B08#woche3",
@@ -96,7 +96,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "31 ligne(s) au inventaire du matériel, aucune ne porte « 8 pièces unterwegs sur B08 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal du suivi QR, aucune ne porte « aucun mouvement neuf depuis le 14.12 » ; 0 ligne(s) au journal du suivi QR, aucune ne porte « retour de B08 attendu le 18.12 » ; 31 ligne(s) au inventaire du matériel, aucune ne porte « M09 : 8 pièces réservées au Kasten du 04.01 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)"
+      "zitat": "34 ligne(s) au inventaire du matériel, aucune ne porte « 8 pièces unterwegs sur B08 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal du suivi QR, aucune ne porte « aucun mouvement neuf depuis le 14.12 » ; 0 ligne(s) au journal du suivi QR, aucune ne porte « retour de B08 attendu le 18.12 » ; 34 ligne(s) au inventaire du matériel, aucune ne porte « M09 : 8 pièces réservées au Kasten du 04.01 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)"
     },
     {
       "id": "2026-12-16|lohn|pruefassistent|2026-12#woche3",
@@ -159,14 +159,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B08 : attente de la KW01 2027 » (états vus : offen) ; 7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 couvert jusqu'au 10.12 » (états vus : offen) ; 7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « même tri » (états vus : offen) ; 7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « aucun LN manquant pour B03 » (états vus : offen)"
+      "zitat": "3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B08 : attente de la KW01 2027 » (états vus : offen) ; 3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 couvert jusqu'au 10.12 » (états vus : offen) ; 3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « même tri » (états vus : offen) ; 3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « aucun LN manquant pour B03 » (états vus : offen)"
     },
     {
       "id": "2026-12-16|master|verlauf-lesen|recht-kosten#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "471 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : zugriff_verweigert, fahrer_entfallen, fahrzeug_zuordnungen_beendet, fahrzeug_freigegeben, antrag_archiviert, einsatz_freigabe_entfallen)"
+      "zitat": "476 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : zugriff_verweigert, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet, fahrzeug_freigegeben, antrag_archiviert)"
     },
     {
       "id": "2026-12-16|verwaltung|radare|dokumente#woche3",
@@ -180,7 +180,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "2 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes) ; 2 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes) ; 2 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes) ; 2 ligne(s) au registre des projets, aucune ne porte « conditions de l'acceptation lisibles » (états vus : offen) ; 2 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes)"
+      "zitat": "3 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes) ; 3 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes) ; 3 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes) ; 3 ligne(s) au registre des projets, aucune ne porte « conditions de l'acceptation lisibles » (états vus : offen) ; 3 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes)"
     },
     {
       "id": "2026-12-16|master|schreibrecht-standard|kosten#stoerung",
@@ -208,7 +208,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "471 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : zugriff_verweigert, fahrer_entfallen, fahrzeug_zuordnungen_beendet, fahrzeug_freigegeben, antrag_archiviert, einsatz_freigabe_entfallen)"
+      "zitat": "476 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : zugriff_verweigert, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet, fahrzeug_freigegeben, antrag_archiviert)"
     },
     {
       "id": "2026-12-16|qm|nk-register|B03-matin#woche3",
@@ -229,7 +229,7 @@
       "tor": "befundRepository.befundAnlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : defizit › wirtschaft (7 ligne(s) au chantiers en déficit, aucune ne porte « 1 Befund offen sur B08 » (états vus : Defizit)) ; lage › lage (403 ligne(s) au cloche, aucune ne porte « cloche « Befund VT2609-B08 Ludwigshafen » » (états vus : gelesen, ungelesen)) ; defizit › wirtschaft (7 ligne(s) au chantiers en déficit, aucune ne porte « Hypothese, Frist 18.12 » (états vus : Defizit))"
+      "zitat": "relecture en échec : defizit › wirtschaft (7 ligne(s) au chantiers en déficit, aucune ne porte « 1 Befund offen sur B08 » (états vus : Defizit)) ; lage › lage (405 ligne(s) au cloche, aucune ne porte « cloche « Befund VT2609-B08 Ludwigshafen » » (états vus : gelesen, ungelesen)) ; defizit › wirtschaft (7 ligne(s) au chantiers en déficit, aucune ne porte « Hypothese, Frist 18.12 » (états vus : Defizit))"
     },
     {
       "id": "2026-12-16|lohn|datev-dezember|B03#woche3",
@@ -243,7 +243,7 @@
       "tor": "bueroRepository.eintragen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : lohnauto › buero-kalender (0 ligne(s) au registre des Abzüge, aucune ne porte « refus nommé, rien écrit ») ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « novembre clos, Büro de M12 inchangé ») ; verlauf (474 ligne(s) au journal, aucune ne porte « aucune ligne buero_erfasst au 30.11 » (états vus : lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, fahrer_entfallen, fahrzeug_zuordnungen_beendet, fahrzeug_freigegeben))"
+      "zitat": "relecture en échec : lohnauto › buero-kalender (0 ligne(s) au registre des Abzüge, aucune ne porte « refus nommé, rien écrit ») ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « novembre clos, Büro de M12 inchangé ») ; verlauf (479 ligne(s) au journal, aucune ne porte « aucune ligne buero_erfasst au 30.11 » (états vus : lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet))"
     },
     {
       "id": "2026-12-16|lohn|stundenzettel-november|M14#woche3",
@@ -257,14 +257,14 @@
       "tor": "abschlussRepository.oeffnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober nie geschlossen, November geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober offen ») ; verlauf (474 ligne(s) au journal, aucune ne porte « aucune ligne monat_geoeffnet 2026-10 » (états vus : lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, fahrer_entfallen, fahrzeug_zuordnungen_beendet, fahrzeug_freigegeben))"
+      "zitat": "relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober nie geschlossen, November geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober offen ») ; verlauf (479 ligne(s) au journal, aucune ne porte « aucune ligne monat_geoeffnet 2026-10 » (états vus : lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, mitarbeiter_entfernt, fahrer_entfallen, fahrzeug_zuordnungen_beendet))"
     },
     {
       "id": "2026-12-16|lnb|rechnung-zeitraum-ueber-abschluss|B05-RE-9005#woche3",
       "tor": "rechnungRepository.bestaetigen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 28.10.2026 au 30.11.2026 » (états vus : Defizit)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 21 000,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « la ligne de B05 porte la Rechnung » (états vus : Defizit)) ; ln (7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9005 · 21 000,00 € » (états vus : offen)) ; verlauf (475 ligne(s) au journal, aucune ne porte « rechnung_manuell_zugeordnet avec von 2026-10-28 et bis 2026-11-30 » (états vus : rechnung_manuell_zugeordnet, lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, fahrer_entfallen, fahrzeug_zuordnungen_beendet))"
+      "zitat": "relecture en échec : rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 28.10.2026 au 30.11.2026 » (états vus : Defizit)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 21 000,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « la ligne de B05 porte la Rechnung » (états vus : Defizit)) ; ln (3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9005 · 21 000,00 € » (états vus : offen)) ; verlauf (480 ligne(s) au journal, aucune ne porte « rechnung_manuell_zugeordnet avec von 2026-10-28 et bis 2026-11-30 » (états vus : rechnung_manuell_zugeordnet, lohn_export_abgelegt, zugriff_verweigert, befund_angelegt, mitarbeiter_entfernt, fahrer_entfallen))"
     },
     {
       "id": "2026-12-16|lohn|chat-antwort|M01#woche3",
@@ -278,7 +278,7 @@
       "tor": "rechnungRepository.aufheben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « la ligne de B05 ne porte plus cette Zuordnung » (états vus : Defizit)) ; ln (7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « sans Zuordnung » (états vus : offen))"
+      "zitat": "relecture en échec : rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « la ligne de B05 ne porte plus cette Zuordnung » (états vus : Defizit)) ; ln (3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « sans Zuordnung » (états vus : offen))"
     },
     {
       "id": "2026-12-16|verwaltung|akte-m16|M16#woche3",
@@ -292,7 +292,7 @@
       "tor": "abschlussRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober geschlossen ») ; verlauf (495 ligne(s) au journal, aucune ne porte « monat_geschlossen 2026-10 » (états vus : dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, zugriff_verweigert, rechnung_zuordnung_aufgehoben, nachricht_gesendet))"
+      "zitat": "relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober geschlossen ») ; verlauf (450 ligne(s) au journal, aucune ne porte « monat_geschlossen 2026-10 » (états vus : dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, zugriff_verweigert, rechnung_zuordnung_aufgehoben, nachricht_gesendet))"
     },
     {
       "id": "2026-12-16|verwaltung|aufgabe-erledigt|M16#woche3",
@@ -339,9 +339,9 @@
     {
       "id": "2026-12-16|material|team-mitteilung|B08-2027-01-08#woche3",
       "tor": "notificationsRepository.sendeAlle",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "relecture en échec : ma:chat (16 ligne(s) au fils de chat, aucune ne porte « M09 : message Material du 08.01.2027 » (états vus : gesendet)) ; ma:chat (16 ligne(s) au fils de chat, aucune ne porte « M09 : message Material du 08.01.2027 » (états vus : gesendet)) ; ma:chat (16 ligne(s) au fils de chat, aucune ne porte « M09 : message Material du 08.01.2027 » (états vus : gesendet)) ; ma:plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; ma:plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; ma:plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; msgs (16 ligne(s) au fils de chat, aucune ne porte « message au fil Material » (états vus : gesendet))"
+      "zitat": "le geste nomme une porte d'avis mais ne porte pas d'avis sous « liste » : il porte « baustelle », « tag », « team », « text ». Le banc ne fabrique pas une cloche à partir du formulaire d'une autre porte."
     },
     {
       "id": "2026-12-16|lohn|vorschuss-abziehen|M09#woche3",
@@ -474,7 +474,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 455 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)"
+      "zitat": "0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 460 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)"
     },
     {
       "id": "2026-12-16|verwaltung|vorschuss-abziehen-refus|M09#woche3",
@@ -509,7 +509,7 @@
       "tor": "kanalRepository.senden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Kanal))"
     },
     {
       "id": "2026-12-16|master|diagnose-baustelle-zu|B03#woche3",
@@ -537,7 +537,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "458 ligne(s) au journal, aucune ne porte « journal entier du jour » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 458 ligne(s) au journal, aucune ne porte « 16.12 » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet) ; 458 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, nachricht_gesendet)"
+      "zitat": "463 ligne(s) au journal, aucune ne porte « journal entier du jour » (états vus : zugriff_verweigert, sakra_nachricht, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben) ; 463 ligne(s) au journal, aucune ne porte « 16.12 » (états vus : zugriff_verweigert, sakra_nachricht, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben) ; 463 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, sakra_nachricht, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben)"
     },
     {
       "id": "2026-12-16|statistiker|unterkunft-dezember|B03-B08#woche3",
@@ -558,7 +558,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 14 500 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 2 600 € » (aucun montant sur ces lignes) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 14 500 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €)"
+      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 14 500 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 2 600 € » (aucun montant sur ces lignes) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 14 500 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €)"
+    },
+    {
+      "id": "2026-12-16|k10-lnb-refus-projekte#deckung",
+      "tor": "aktenRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (lnb) »"
     },
     {
       "id": "2026-12-16|einsatzleiter|bautagebuch|B08#woche3",
@@ -586,49 +593,49 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "40 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+      "zitat": "58 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
     },
     {
       "id": "2026-12-16|einsatzleiter|zu-erledigen|abend#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "403 ligne(s) au cloche, aucune ne porte « Befund B08, motif : Frist 18.12 ; Maßnahme du QM sur B03 pour le 17.12 » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt) ; 403 ligne(s) au cloche, aucune ne porte « cloche Befund B08 ouverte sur Wirtschaft » (états vus : gelesen, ungelesen)"
+      "zitat": "405 ligne(s) au cloche, aucune ne porte « Befund B08, motif : Frist 18.12 ; Maßnahme du QM sur B03 pour le 17.12 » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt) ; 405 ligne(s) au cloche, aucune ne porte « cloche Befund B08 ouverte sur Wirtschaft » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-16|gf|zu-erledigen|abend#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "96 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+      "zitat": "90 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
     },
     {
       "id": "2026-12-16|teamleiter|zu-erledigen|abend#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "62 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+      "zitat": "67 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
     },
     {
       "id": "2026-12-16|fuhrpark|zu-erledigen|abend#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "19 ligne(s) au cloche, aucune ne porte « KA-VT 2603 sans conducteur depuis le 10.12, motif : les sept chantiers sont finis » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+      "zitat": "15 ligne(s) au cloche, aucune ne porte « KA-VT 2603 sans conducteur depuis le 10.12, motif : les sept chantiers sont finis » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
     },
     {
       "id": "2026-12-16|kraftstoff|zu-erledigen|abend#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "53 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+      "zitat": "55 ligne(s) au cloche, aucune ne porte « rien » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
     },
     {
       "id": "2026-12-16|unterkunft|zu-erledigen|abend#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "29 ligne(s) au cloche, aucune ne porte « Vertrag de VT2609-U03 jusqu'au 31.12, motif : échéance décidée le 12.12 » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+      "zitat": "27 ligne(s) au cloche, aucune ne porte « Vertrag de VT2609-U03 jusqu'au 31.12, motif : échéance décidée le 12.12 » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
     },
     {
       "id": "2026-12-16|fahrgemeinschaft|zu-erledigen|abend#woche3",
@@ -642,14 +649,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "39 ligne(s) au cloche, aucune ne porte « Befund B08 offen, motif : porté par l'Einsatzleitung jusqu'au 18.12 » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+      "zitat": "37 ligne(s) au cloche, aucune ne porte « Befund B08 offen, motif : porté par l'Einsatzleitung jusqu'au 18.12 » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
     },
     {
       "id": "2026-12-16|lnb|zu-erledigen|abend#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "24 ligne(s) au cloche, aucune ne porte « LN InfraGO de la KW01 2027, motif : dû après le 08.01.2027 » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+      "zitat": "25 ligne(s) au cloche, aucune ne porte « LN InfraGO de la KW01 2027, motif : dû après le 08.01.2027 » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
     },
     {
       "id": "2026-12-16|projektmanager|zu-erledigen|abend#woche3",
@@ -677,7 +684,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "805 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+      "zitat": "817 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : gelesen, ungelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
     },
     {
       "id": "2026-12-16|mitarbeiter|abend|M08#woche3",
@@ -705,7 +712,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "31 ligne(s) au inventaire du matériel, aucune ne porte « 8 pièces » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 16 ligne(s) au fils de chat, aucune ne porte « message Material lu » (états vus : gesendet)"
+      "zitat": "34 ligne(s) au inventaire du matériel, aucune ne porte « 8 pièces » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 16 ligne(s) au fils de chat, aucune ne porte « message Material lu » (états vus : gesendet)"
     }
   ],
   "injouables": {
@@ -720,10 +727,10 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 27,
+    "A": 26,
     "B": 0,
     "C": 0,
-    "K": 1,
+    "K": 2,
     "I": 1,
     "M": 62,
     "OFFEN": 42

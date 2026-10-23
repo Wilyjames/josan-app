@@ -11,6 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, expect, it } from "vitest";
+import { bisNaechsteMethode } from "../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { nachZeilenLoeschungReindexieren, DUPLIKATION_SCHICHT_SPEICHER } from "../schichtSpeicher.js";
 import { DUPLIKATION_SCHICHT_SPEICHER as AUS_DER_KASKADE } from "../baustelleCascade.js";
 
@@ -82,7 +83,7 @@ describe("CÂBLAGE · le geste et la porte", () => {
     const R = lis("src/modules/bestaetigung/repository.js");
     const j = R.indexOf("async zeileEntfernt(tag, bi, pi, grund");
     expect(j).toBeGreaterThan(0);
-    const k = R.slice(j, j + 1200);
+    const k = bisNaechsteMethode(R, j);
     expect(k).toContain("nachZeilenLoeschungReindexieren");
     expect(k).toContain('aktion: "bestaetigungen_verschoben"');
   });

@@ -40,7 +40,7 @@
 //  K4 (v2-socle 1f287c523), il tombe d'accord 319 fois, se taît 70 fois, et se
 //  trompe 2 fois : `lohnRepository.konditionenSetzen` et
 //  `planungRepository.writeWeek` passent par une rpc appelée dans un AUTRE
-//  corps que le leur (stammdatenTabellen.js:760, planung.js:436), que la garde
+//  corps que le leur (stammdatenTabellen.js:760, planung.js:506), que la garde
 //  rpc de ce module ne voit donc pas ; il y nomme le miroir au lieu de l'appel.
 //  Il résout en échange 57 des 121 portes que le relevé à la main n'a pas
 //  encore atteintes. CE RELEVÉ-LÀ RESTE L'AUTORITÉ : ce module ne remplit que

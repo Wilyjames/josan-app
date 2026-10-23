@@ -288,8 +288,9 @@ export function stimmeFuer(sprache, w = fenster()) {
 
 /** Lit un texte à voix haute, localement. Rend `false` quand la lecture ne
  *  peut pas partir, et `onFehler` reçoit alors la raison nommée ; `true` si
- *  elle est partie, ou si elle part dès que les voix du système arrivent. */
-export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null } = {}) {
+ *  elle est partie, ou si elle part dès que les voix du système arrivent.
+ *  `onEnde` est appelé quand la lecture s'achève D'ELLE-MÊME (S092-8). */
+export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null, onEnde = null } = {}) {
   const sag = (grund) => {
     if (onFehler) { try { onFehler(grund); } catch { /* l'appelant ne casse pas la voix */ } }
     return false;
@@ -305,7 +306,23 @@ export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null 
       u.lang = bcp47(sprache);
       const v = stimmeFuer(sprache, w);
       if (v) u.voice = v;
-      u.onerror = () => sag(STIMME_GRUND.FEHLER);
+      //  BUGS-947/S092-7 — UNE ERREUR QUI N'EN ÉTAIT PAS UNE. `cancel()` juste
+      //  au-dessus fait tomber la lecture en cours, et le moteur signale cette
+      //  interruption sur l'ANCIENNE utterance avec `error: "interrupted"` ou
+      //  `"canceled"`. Le gestionnaire ignorait `event.error` : lire une
+      //  réponse B pendant que A parlait affichait donc « abgebrochen » comme
+      //  une panne, et éteignait l'indicateur de B qui venait de commencer.
+      //  Une interruption qu'on a soi-même demandée n'est pas une erreur.
+      u.onerror = (e) => {
+        const grund = e && typeof e.error === "string" ? e.error : "";
+        if (grund === "interrupted" || grund === "canceled") return;
+        sag(STIMME_GRUND.FEHLER);
+      };
+      //  BUGS-947/S092-8 — LA FIN DE LA LECTURE NE SE DISAIT PAS. Il n'y avait
+      //  aucun `onend` : l'appelant n'apprenait l'arrêt que par un `stop` ou
+      //  une erreur, et le bouton « arrêter » restait affiché après la dernière
+      //  syllabe, sur une voix qui ne parlait plus.
+      u.onend = () => { if (onEnde) { try { onEnde(); } catch { /* l'appelant ne casse pas la voix */ } } };
       w.speechSynthesis.speak(u);
       return true;
     } catch { return sag(STIMME_GRUND.FEHLER); }

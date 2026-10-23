@@ -172,8 +172,29 @@ describe("S26 · KETTE — la porte, le routeur, l'écran de repli", () => {
     expect(bloc).toMatch(/if\(ziel\.ziel!=="ma"\)return;/);
     const nachRueckgabe = bloc.slice(bloc.indexOf('if(ziel.ziel!=="ma")return;'));
     expect(nachRueckgabe).toMatch(/routedRef\.current=true/);
-    expect(bloc.slice(0, bloc.indexOf('if(ziel.ziel!=="ma")return;')))
+    // 16.10.2026 · BUGS-947 · L01 — LA SECONDE MOITIE DE CETTE MESURE ETAIT
+    // UN RACCOURCI : « aucun routedRef avant le retour ». C'etait un PROXY
+    // du vrai fait — « ne pas refermer le routage tant qu'une fiche peut
+    // encore arriver » — et le proxy interdisait plus que le fait.
+    // S013-6 pose maintenant `routedRef.current=true` dans la garde de
+    // MONDE, tout en haut : un compte Mitarbeiter dans le monde de la
+    // Disposition est un refus DEFINITIF (aucune fiche rattachee plus tard
+    // n'y changera rien), et sans cette marque le refus repartait a CHAQUE
+    // passage des donnees — c'est le defaut S013-6 de mon lot.
+    // On DERIVE donc le fait exact : c'est le chemin « pas encore de
+    // fiche » qui ne doit rien refermer. On mesure la fenetre qui le porte,
+    // depuis la recherche de la fiche jusqu'a son retour.
+    const iSuche = bloc.indexOf("const ziel=maStartZiel(");
+    const iRetour = bloc.indexOf('if(ziel.ziel!=="ma")return;');
+    expect(iSuche, "la recherche de la fiche a disparu").toBeGreaterThan(-1);
+    expect(iSuche, "le retour ne suit plus la recherche").toBeLessThan(iRetour);
+    expect(bloc.slice(iSuche, iRetour),
+      "le routage se referme alors qu'une fiche peut encore arriver")
       .not.toMatch(/routedRef\.current=true/);
+    // Et la garde de monde, elle, DOIT se refermer : son refus est definitif.
+    expect(bloc.slice(0, iSuche),
+      "le refus de monde repartirait a chaque passage des donnees")
+      .toMatch(/if\(kontoWelt!==WELT_MA\)\{routedRef\.current=true;/);
   });
 });
 

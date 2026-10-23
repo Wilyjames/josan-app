@@ -9,7 +9,10 @@
 //  porte de chacun (`src/diagnose/schirme-nach-abbildung.json`).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { inventarLesen, p5TuerenLesen, p5Tuer, istP5, UEBERALL } from "../../../scripts/v10/lauf4/ecran/p5.mjs";
+import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { inventarLesen, p5TuerenLesen, p5Tuer, istP5, UEBERALL, clocheZeile } from "../../../scripts/v10/lauf4/ecran/p5.mjs";
 import { schirmAdresse } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { pruefeGesteAmSchirm } from "../../../scripts/v10/lauf4/ecran/pruefen.mjs";
 
@@ -84,9 +87,55 @@ describe("LAUF 4 · K9 · les écrans P5 et leur porte", () => {
 
   it("⑤ la cloche est sur chaque écran, et sa ligne porte sa preuve", () => {
     expect(Object.keys(UEBERALL)).toEqual(["cloche"]);
-    expect(UEBERALL.cloche.weg).toMatch(/App\.jsx:5536/);
+    // 15.10.2026 — CE NUMÉRO SE DÉRIVE, IL NE SE RECOPIE PAS. Jusqu'ici ce banc
+    // comparait la citation de `p5.mjs` à un numéro écrit ICI : les deux disaient
+    // 5536 pendant que la cloche de la coque vivait 63 lignes plus bas. Vert, et
+    // faux. Un numéro qui n'est pas dérivé du contenu ne CASSE pas quand le code
+    // bouge, il MENT. On relit donc App.jsx et on exige que la ligne citée porte
+    // vraiment la cloche : si elle bouge, ce banc rougit en nommant les deux
+    // numéros, au lieu de se taire.
+    const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8").split("\n");
+    const echt = app.findIndex((l) => l.includes("<NotificationBell who={glockeWer}")) + 1;
+    expect(echt, "la cloche de la coque n'est plus dans App.jsx sous ce texte").toBeGreaterThan(0);
+    const zitiert = Number((/App\.jsx:(\d+)/.exec(UEBERALL.cloche.weg) || [])[1]);
+    expect(zitiert, `p5.mjs cite App.jsx:${zitiert}, la cloche est à la ligne ${echt}`).toBe(echt);
+    // et le numéro n'est PLUS un littéral dans l'instrument : il n'y a donc rien
+    // à recaler après une fonte, et aucun arbre ne peut le rendre faux.
+    expect(readFileSync(new URL("../../../scripts/v10/lauf4/ecran/p5.mjs", import.meta.url), "utf8"))
+      .not.toMatch(/App\.jsx:\d/);
+    expect(app[echt - 1]).toContain("NotificationBell");
     const c = schirmAdresse("cloche", "2026-11-26");
     expect(c).toMatchObject({ pfad: null, p5: "cloche", voletAnker: ["schale-glocke-knopf"] });
+  });
+
+  it("⑤bis la ligne de la cloche distingue « le texte a disparu » de « la mesure n'a pas eu lieu »", () => {
+    // 15.10.2026 — TROIS ÉTATS, PAS DEUX. La première version de `clocheZeile`
+    // rendait `null` pour deux causes : App.jsx lu mais sans la cloche (le vrai
+    // signal) et App.jsx illisible (la mesure n'a pas eu lieu). Confondues, la
+    // seconde se rend comme la première, et on irait chercher une cloche
+    // disparue alors que c'est la LECTURE qui a manqué. Le motif voyage donc
+    // avec l'échec, et ce banc garde les trois états séparés.
+    const vrai = clocheZeile();
+    expect(vrai.grund).toBe("gefunden");
+    expect(vrai.zeile).toBeGreaterThan(0);
+    expect(vrai.motif).toBe("");
+
+    const nulpart = clocheZeile(join(tmpdir(), `p5-cloche-inexistant-${process.pid}`));
+    expect(nulpart.grund, "un App.jsx illisible n'est PAS une cloche absente").toBe("ungelesen");
+    expect(nulpart.zeile).toBe(null);
+    expect(nulpart.motif, "la cause de l'échec doit voyager avec lui").toMatch(/nicht lesbar/);
+
+    const faux = mkdtempSync(join(tmpdir(), "p5-cloche-sans-"));
+    try {
+      mkdirSync(join(faux, "src", "legacy"), { recursive: true });
+      writeFileSync(join(faux, "src", "legacy", "App.jsx"), "const x = 1;\n");
+      const sans = clocheZeile(faux);
+      expect(sans.grund, "App.jsx LU et sans la cloche : c'est le vrai signal").toBe("fehlt");
+      expect(sans.zeile).toBe(null);
+      expect(sans.motif).toMatch(/NotificationBell/);
+    } finally {
+      rmSync(faux, { recursive: true, force: true });
+    }
   });
 
   it("⑥ le juge ne tient plus un P5 pour une faute, et nomme celle qui reste", () => {

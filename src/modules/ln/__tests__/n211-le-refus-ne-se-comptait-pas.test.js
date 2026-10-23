@@ -173,7 +173,27 @@ describe("n211 — KETTE : l escalade parle a la coordination, pas au salarie", 
   // et le seuil n est jamais atteint par personne.
   it("le champ compte est celui que le module relit", () => {
     expect(mod).toMatch(/anzahlAblehnungen:\s*anzahl/);
-    expect(mod).toMatch(/rec\.anzahlAblehnungen\)\s*\|\|\s*0\)\s*\+\s*1/);
+    // 16.10.2026 · BUGS-947 S159-2 — CE QUE CETTE MESURE GARDE, ET CE QUI A
+    // CHANGÉ SOUS ELLE.
+    //
+    // Elle citait la formule du module au caractère près :
+    // `((rec && rec.anzahlAblehnungen) || 0) + 1`. Ce qu'elle veut dire est
+    // « même nom de champ des deux côtés, et le compteur monte de 1 par
+    // refus ». Le défaut S159-2 a montré que cette formule-là lisait l'état
+    // de l'ÉCRAN : un second refus décidé depuis un écran périmé écrivait 1
+    // par-dessus un 2 stocké, et le seuil d'escalade se perdait. Le module
+    // prend désormais le PLUS GRAND du stocké et du reçu, puis ajoute 1.
+    //
+    // La mesure garde donc les deux choses qu'elle gardait — le champ
+    // `anzahlAblehnungen` lu du rec, et le `+ 1` — et elle EXIGE en plus que
+    // le magasin soit relu, ce qui est la seule façon d'assurer ce qu'elle
+    // promet (« le compteur écrit par le legacy est celui que le module
+    // relira »). La chaîne complète est jouée en aval, au banc
+    // src/__tests__/bugs947/l09/S159-managementRepository.test.js.
+    expect(mod).toMatch(/rec\.anzahlAblehnungen\)/);
+    expect(mod).toMatch(/const anzahl = Math\.max\(/);
+    expect(mod).toMatch(/\)\s*\+\s*1;/);
+    expect(mod).toMatch(/const gespeichert = \(await sGet\(LN_KEY, \{\}\)\)\[key\]/);
 
     const corps = corpsDe(leg, "lnAblehnungZaehlen");
     expect(corps).toMatch(/anzahlAblehnungen/);

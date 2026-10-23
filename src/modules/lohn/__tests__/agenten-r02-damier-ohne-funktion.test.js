@@ -47,6 +47,7 @@
 //  d'erreur qui dit ce qu'il faut réparer.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { normSd, statusWirkung } from "../../../lib/lohn.js";
 import { funktionsCode } from "../../../lib/funktionen.js";
@@ -117,14 +118,14 @@ describe("R02 · une Schicht sans fonction garde ses heures au damier du gabarit
 
     const i = VUE.indexOf("{!n.kontrollen.zeilenGleichZaehler &&");
     expect(i, "la cause « Zeilen/Zähler » a son propre message").toBeGreaterThan(0);
-    const bloc = VUE.slice(i, i + 500);
+    const bloc = koerperAb(VUE, i);
     expect(bloc, "il compare les deux sommes").toContain("n.kontrollen.summeZeilen");
     expect(bloc, "…l'une contre l'autre").toContain("n.kontrollen.summeZaehler");
     expect(bloc, "…et nomme les jours sans compteur").toContain("n.kontrollen.ohneZaehler");
 
     const j = VUE.indexOf("{!n.kontrollen.azkKette &&");
     expect(j, "la cause « AZK-Kette » a le sien").toBeGreaterThan(0);
-    expect(VUE.slice(j, j + 400), "avec l'arithmétique de la chaîne, chiffrée")
+    expect(koerperAb(VUE, j), "avec l'arithmétique de la chaîne, chiffrée")
       .toContain("n.azk.vormonat");
   });
 

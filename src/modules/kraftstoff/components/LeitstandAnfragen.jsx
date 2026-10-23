@@ -9,9 +9,9 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, clean, tsLabel } from "../../../lib/format.js";
-import { monthKey } from "../../../lib/dates.js";
+import { monthKey, berlinTag } from "../../../lib/dates.js";
 import { statusInfo, leitstandSortiert, routenPunkte, gegenstandslosIndex,
-  genehmigteDesMonats } from "../logic.js";
+  genehmigteDesMonats, korrekturBrauchtHand } from "../logic.js";
 import { tuevInfo } from "../../fuhrpark/logic.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 // 04.09.2026 (§F de l'audit) — les deux décisions d'ARGENT de cet écran
@@ -28,6 +28,13 @@ import { tankUnterkunftPruefung, tankTagIso, tankBaustelle, PRUEFUNG_ERGEBNISSE,
   pruefungNotiz, pruefungFehlt, pruefungLabel } from "../../unterkunft/tankgeld.js";
 import { bettFuerBaustelle } from "../../unterkunft/logic.js";
 import { gleicherName } from "../../../lib/format.js";
+// TRAIN 5 (23.10.2026) — ordre de Wilfrid : le QM « lit les Tankanfragen et
+// ne decide RIEN, il POINTE ce qui traine ». Le pointage est un fait A LUI
+// (`state:nachfassen`, domaine `nachfassen`) : ce fichier ne l ecrit jamais
+// dans la demande, il le LIT pour le decideur et l OFFRE a qui pointe.
+import { nachfassenRepository, nachfassGlockeLaeuten } from "../../audit/nachfassenRepository.js";
+import NachfassMarke, { useNachfassRegarde } from "../../audit/components/NachfassMarke.jsx";
+import { antwortLage } from "../../../lib/antwortzeit.js";
 
 function fahrzeugLabel(a, fahrzeuge) {
   const f = (fahrzeuge || []).find((x) => x.id === a.fahrzeugId);
@@ -57,7 +64,8 @@ function tuevHinweis(a, fahrzeuge) {
 
 function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = [], entfaellt = null,
   wiederOeffnen = null, korrigieren = null, darfRevidieren = false, darfEntscheiden = true,
-  pruefung = null }) {
+  pruefung = null, schwelleProzent = null, schwelleBereit = true,
+  nachgefasst = null, onNachfassen = null, nachfassVerweigert = false }) {
   const st = statusInfo(a.status);
   const offen = a.status === "eingereicht";
   // 04.09.2026 — LA CARTE TRANCHÉE N'AVAIT PLUS UN SEUL BOUTON (Wilfrid,
@@ -135,6 +143,16 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       gefahr: true,
       okLabel: tt("Ja, freigeben"),
     })) return;
+    // BUGS-947 S146-5 — ZERO BAUSTELLE COCHEE N EST PAS UNE LIBERATION. Quand
+    // la demande sert PLUSIEURS chantiers, l ecran offre de restreindre ; tout
+    // decocher envoyait `freigegebenFuer: []`, et rien dans `tuAnnehmen` ne le
+    // lisait. L argent partait donc libere POUR AUCUN chantier — une depense
+    // qui ne se rattache a rien et que la rentabilite ne retrouve nulle part.
+    // Ne pas restreindre se dit en cochant tout, jamais en ne cochant rien.
+    if ((a.baustellen?.length || 0) > 1 && nurFuer.size === 0) {
+      toast && toast(tt("Aufteilung: mindestens eine Baustelle wählen"), "warn");
+      return;
+    }
     setBusy(true);
     try {
       const r = await annehmen({ anfrageId: a.id, betragFreigegeben: b, notiz: notizMitPruefung,
@@ -190,7 +208,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
   const tuKorrigieren = async () => {
     const b = parseFloat(String(revBetrag).replace(",", "."));
     if (!(b >= 0)) { toast && toast(tt("Freigegebenen Betrag angeben"), "warn"); return; }
-    if (!clean(revGrund)) { toast && toast(tt("Grund ist Pflicht"), "warn"); return; }
+    if (!clean(revGrund)) { toast && toast(tt("Grund ist Pflicht"), "warn"); return; } if (!(await korrekturKonfirmierung({ a, b, revGrund, wer, schichtLabel, schwelleProzent, schwelleBereit }))) return; // RELECTURE LOT C : collee a la ligne existante, rien ne bouge
     setBusy(true);
     try {
       const r = await korrigieren({ anfrageId: a.id, betragNeu: b, grund: revGrund });
@@ -431,6 +449,35 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
           <span className="kf-chip rot">🔒 {tt("Kein Schreibrecht „Kraftstoff“ — Freigabe und Ablehnung sind entzogen.")}</span>
         </div>
       )}
+      {/* TRAIN 5 — LE NACHFASSEN, LA OU LA DEMANDE ATTEND.
+          · le DECIDEUR voit le dernier regard : quand, et qui, a pointe ;
+          · qui PEUT pointer sans pouvoir decider (le QM) recoit le bouton —
+            et rien d autre : la decision reste au domaine `kraftstoff` ;
+          · qui ne peut NI decider NI pointer lit le motif, une phrase
+            constante qui nomme le droit (meme cle que la QM-Uebersicht).
+          Le decideur ne se voit pas offrir de se relancer lui-meme. */}
+      {offen && (nachgefasst || onNachfassen || nachfassVerweigert) && (
+        <div className="kf-lt-akt" data-anker="kraftstoff.anfrage.nachfassen-zone">
+          <NachfassMarke eintrag={nachgefasst} anker="kraftstoff.anfrage.nachgefasst" />
+          {onNachfassen && <>
+            <button type="button" className="btn-ghost sm no-print" disabled={busy}
+              data-anker="kraftstoff.anfrage.nachfassen" data-anfrage={a.id}
+              onClick={async () => {
+                setBusy(true);
+                try {
+                  const r = await onNachfassen(a);
+                  toast && toast(tt(r && r.wiederholung ? "Schon nachgefasst — nichts Neues geschickt."
+                    : r && r.gelaeutet ? "Nachgefasst ✓" : "Nachgefasst — die Erinnerung ist nicht zugestellt."));
+                } catch (e) { toast && toast(tt((e && e.message) || "Nachfassen fehlgeschlagen"), "err"); }
+                setBusy(false);
+              }}>🔔 {tt("Nachfassen")}</button>
+            <span className="fns">{tt("Nachfassen erinnert — es entscheidet nicht.")}</span>
+          </>}
+          {nachfassVerweigert &&
+            <span className="kf-chip" data-anker="kraftstoff.anfrage.nachfassen-verweigert">
+              {tt("Keine Berechtigung: eine Erinnerung schickt nur, wer das Nachfassen schreiben darf.")}</span>}
+        </div>
+      )}
       {offen && darfEntscheiden && (
         <div className="kf-lt-akt no-print">
           {modus === null && <>
@@ -516,7 +563,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
 }
 
 export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], drole = null,
-  schreibRechte = null, unterkunftKontext = null }) {
+  schreibRechte = null, unterkunftKontext = null, schwelleProzent = null, schwelleBereit = true }) {
   // 04.09.2026 — le droit se lit dans la matrice, jamais dans une liste
   // recopiée à l'écran : c'est le domaine `kraftstoff` qui décide des
   // Anfragen, donc c'est lui qui décide de les rouvrir. Le magasin refuse de
@@ -533,6 +580,22 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
   const rechte = schreibRechte || (lt && lt.schreibRechte) || null;
   const darfEntscheiden = darfSchreiben("kraftstoff", drole, rechte);
   const darfRevidieren = darfEntscheiden;
+  // TRAIN 5 — LE DROIT DE POINTER se demande a la MEME matrice, avec la MEME
+  // surcharge : c est ce que `torWache("nachfassen")` jugera a la porte.
+  // On l offre a qui pointe SANS decider ; le decideur, lui, decide.
+  const darfNachfassen = darfSchreiben("nachfassen", drole, rechte);
+  const [nachfassStand, setNachfassStand] = useState(0);
+  const regarde = useNachfassRegarde("tankanfrage", nachfassStand) || {};
+  const nachfassenFuer = async (a) => {
+    // L age part du DERNIER regard ecrit par la porte, jusqu a maintenant.
+    const lage = antwortLage({ art: "tankanfrage", status: a.status, ts: a.createdAt,
+      nachgefasstAm: (regarde[String(a.id)] || {}).ts || null }, { jetzt: new Date() });
+    const r = await nachfassenRepository.nachfassen({
+      art: "tankanfrage", refId: a.id, werkstunden: lage.werkstunden });
+    const gelaeutet = await nachfassGlockeLaeuten(r);
+    setNachfassStand((n) => n + 1);
+    return { ...r, gelaeutet };
+  };
   const sortiert = leitstandSortiert(lt.anfragen);
   const offen = sortiert.filter((a) => a.status === "eingereicht").length;
   const offeneListe = sortiert.filter((a) => a.status === "eingereicht");
@@ -543,6 +606,10 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
   const uk = unterkunftKontext || {};
   const pruefungVon = (a) => {
     if (!a || a.status !== "eingereicht") return null;
+    // BUGS-947 S146-6 — « PAS ENCORE LU » N EST PAS « RIEN ». KraftstoffLeitstand
+    // passe `null` a dessein tant que les listes ne sont pas lues (ou apres un
+    // echec de lecture) ; ici `uk.unterkuenfte` null donne un lit ABSENT, et la
+    // carte pouvait en CONCLURE quelque chose — un reproche affirme sur un trou.
     const tag = tankTagIso(a, weeks);
     const bsRoh = tankBaustelle(a);
     const bs = bsRoh.toLowerCase();
@@ -561,22 +628,75 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
         : gleicherName(e.mitarbeiterName, a.name))
       && clean(e.von).slice(0, 10) <= tag
       && (!clean(e.bis) || tag <= clean(e.bis).slice(0, 10))) || null;
-    return tankUnterkunftPruefung({ anfrage: a, anfragen: sortiert, weeks,
+    const p = tankUnterkunftPruefung({ anfrage: a, anfragen: sortiert, weeks,
       unterkunftVorhanden: bett.hier, unterkunftAndereBaustelle: bett.andere,
       entscheidung: ent, regeln: uk.regeln || null });
+    // ------------------------------------------------------------
+    //  16.10.2026, SECOND TOUR — MON PREMIER CORRECTIF DU S146-6 ETEIGNAIT
+    //  TOUTE LA CARTE, et le lot L13 l a mesure sur l arbre d integration : le
+    //  banc `w269-tankgeld-oder-unterkunft` ⑰ — dix-neuf clauses, VERT sur la
+    //  base — perdait l ancre `kraftstoff.anfrage.unterkunft-pruefung`.
+    //
+    //  J avais ecrit `if (!Array.isArray(uk.unterkuenfte) ||
+    //  !Array.isArray(uk.entscheidungen)) return null;`. Le releve avait raison
+    //  sur le fond ; j en ai tire une consequence trop large. Le signal
+    //  principal de cette Prüfung — le SEUIL sur le Tank de la semaine — ne
+    //  doit RIEN a ces deux listes : il se lit dans les demandes et dans le
+    //  plan, que cet ecran tient deja dans la main. Mon garde-fou faisait donc
+    //  disparaitre « il faut verifier ou part l argent » exactement pendant que
+    //  l ecran charge ses listes. UN SILENCE EST UN PLUS GROS MENSONGE QUE LE
+    //  REPROCHE QUE JE VOULAIS ETEINDRE.
+    //
+    //  Et le reproche, verifie dans `tankgeld.js`, ne pouvait pas naitre d une
+    //  liste non lue : `widerspruch` exige un lit CONNU (`!!vorhanden`), et
+    //  `geprueft` ne s affiche que s il existe — une liste de decisions non lue
+    //  n ecrit donc rien, elle se tait. La SEULE conclusion qu un lit non lu
+    //  pouvait porter est la raison de REPOS (`ruhe.hinweis`, batie sur
+    //  `!unterkunftVorhanden`) : « il n a pas de lit, donc verifier son repos ».
+    //  C est elle, et elle seule, qui se tait quand le lit n est pas lu.
+    //
+    //  Le niveau (`stufe`) n est pas touche : c est une PRIORITE, pas une
+    //  affirmation sur l homme — le garder haut penche vers l attention, jamais
+    //  vers l accusation. Et si cette raison etait la SEULE, la carte ne se
+    //  montre pas : une carte sans raison n apprend rien.
+    //
+    //  Le troisieme etat qui manque — « lit INCONNU », distinct de « pas de
+    //  lit » — appartient a `src/modules/unterkunft/tankgeld.js`, hors de mon
+    //  perimetre. Il est route dans mon rapport.
+    // ------------------------------------------------------------
+    if (!p || !p.aktiv || Array.isArray(uk.unterkuenfte)) return p;
+    if (!(p.ruhe && p.ruhe.hinweis)) return p;
+    const gruende = p.gruende.filter((g) => g !== p.ruhe.text);
+    if (!gruende.length) return null;
+    return { ...p, gruende, ruhe: { ...p.ruhe, hinweis: false } };
   };
   const ukHinweise = offeneListe.filter((a) => { const p = pruefungVon(a); return p && p.aktiv; }).length;
   // §4.3 — LE TRAITEMENT GROUPÉ : ce qui va ensemble se traite d'un bloc.
   const gruppen = gruppierbar(offeneListe);
   // §4.3 — LA PRÉVISION du mois : coût probable, dépassement, véhicules et
   // Baustellen les plus chers, et ce qu'une Fahrgemeinschaft aurait évité.
-  const heute = new Date();
+  // ============================================================
+  //  BUGS-947 S146-7 — LE MOIS ET LE JOUR SONT CEUX DE BERLIN.
+  //
+  //  Le mois de la prevision, le jour ecoule et la longueur du mois venaient
+  //  tous du `new Date()` LOCAL du navigateur. Un gestionnaire hors d Allemagne
+  //  — ou simplement un poste mal regle — lisait, la nuit du changement de
+  //  mois, la prevision du MAUVAIS MOIS : population d un mois, jour de
+  //  l autre, et un « depassement » annonce sur une division par un jour qui
+  //  n est pas le bon. L entreprise decide, pas le navigateur (etalon n°252) :
+  //  on prend le jour calendaire de Berlin, par `berlinTag` (Intl, jamais un
+  //  decalage ecrit a la main — l heure d ete se deplace).
+  // ============================================================
+  const berlinHeute = berlinTag(new Date()) || "";
+  const monatBerlin = berlinHeute.slice(0, 7) || monthKey(new Date());
+  const tagImMonat = +berlinHeute.slice(8, 10) || new Date().getDate();
+  const tageImMonat = /^\d{4}-\d{2}/.test(monatBerlin)
+    ? new Date(Date.UTC(+monatBerlin.slice(0, 4), +monatBerlin.slice(5, 7), 0)).getUTCDate()
+    : 30;
   // DEFAUT n267 : la population est ce que le mois a ENGAGÉ — le Tankbeleg
   // qui rentre ne fait pas rentrer l'argent parti (voir logic.js).
-  const monatAnfragen = genehmigteDesMonats(sortiert, monthKey(heute));
-  const prognose = kraftstoffPrognose(monatAnfragen, {
-    tagImMonat: heute.getDate(),
-    tageImMonat: new Date(heute.getFullYear(), heute.getMonth() + 1, 0).getDate() });
+  const monatAnfragen = genehmigteDesMonats(sortiert, monatBerlin);
+  const prognose = kraftstoffPrognose(monatAnfragen, { tagImMonat, tageImMonat });
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">⛽</span>
@@ -641,17 +761,64 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
         {!lt.laedt && !sortiert.length && <div className="empty">
           <span className="empty-ic">⛽</span>{tt("Keine Kraftstoff-Anfragen.")}</div>}
         <div className="kf-liste">
+          {/* BUGS-947 S146-8 — LA CARTE NE SE REMONTAIT JAMAIS. Sa clef etait
+              `a.id` seul : `betrag`, `revBetrag`, `notiz` et `ukErgebnis` sont
+              des etats initialises DEPUIS la demande, et ils gardaient la
+              valeur du premier montage ou de la derniere frappe. Apres une
+              decision, le formulaire de revision s ouvrait sur l ancien
+              montant PROPOSE au lieu du montant LIBERE. La clef porte donc ce
+              qui change ces valeurs : le statut et le montant libere. */}
           {sortiert.map((a) => (
-            <AnfrageKarte key={a.id} a={a} fahrzeuge={fahrzeuge} alleAnfragen={sortiert}
+            <AnfrageKarte key={`${a.id}:${a.status}:${a.betragFreigegeben == null ? "-" : a.betragFreigegeben}`}
+              a={a} fahrzeuge={fahrzeuge} alleAnfragen={sortiert}
               entfaellt={entfallen.get(a.id) || null}
               annehmen={lt.annehmen} ablehnen={lt.ablehnen} toast={toast}
               wiederOeffnen={lt.anfrageWiederOeffnen} korrigieren={lt.freigabeKorrigieren}
               darfRevidieren={darfRevidieren} darfEntscheiden={darfEntscheiden}
-              pruefung={pruefungVon(a)} />
+              nachgefasst={regarde[String(a.id)] || null}
+              onNachfassen={darfNachfassen && !darfEntscheiden ? nachfassenFuer : null}
+              nachfassVerweigert={!darfNachfassen && !darfEntscheiden}
+              pruefung={pruefungVon(a)} schwelleProzent={schwelleProzent} schwelleBereit={schwelleBereit} />
           ))}
         </div>
         <div className="hint">{tt("Reihenfolge: älteste offene Anfrage zuerst. Beide Beträge bleiben dauerhaft gespeichert — der Vorschlag ist eine Rechenhilfe, freigegeben wird, was du einträgst.")}</div>
       </div>
     </section>
   );
+}
+
+// RELECTURE LOT C (23.10) : une fonction neuve se pose APRES la derniere
+// ligne — rien, avant cette ligne, ne change de numero.
+
+/** ORDRE DE WILFRID (23.10 05h05, §0 bis) : « dans la tolerance, liberee
+ *  SEULE ; hors tolerance, elle attend une main. » Dans la tolerance :
+ *  AUCUN geste de plus (comme avant ce correctif). Hors tolerance : la
+ *  MEME question que tuAnnehmen/tuAblehnen demandent deja (frage()).
+ *  RELECTURE LOT C ① : sans estimation (betragVorschlag absent/≤0),
+ *  korrekturBrauchtHand rend deja TRUE (logic.js) — ici, seul le LIBELLE
+ *  change pour dire pourquoi une main est demandee, sans inventer de
+ *  nouvelle autorite.
+ *  RELECTURE LOT C ⑥ (routee a part, 23.10) : KraftstoffLeitstand.jsx lit
+ *  qRegeln.data ? … : null -- PENDANT le chargement (ou un echec), ce
+ *  null retombe sur VERBRAUCH_SCHWELLE_STANDARD (20 %) dans logic.js, pas
+ *  sur la tolerance reellement reglee : si le manager a mis plus strict
+ *  (1-19 %), la Freigabe est PERMISSIVE le temps du chargement.
+ *  `schwelleBereit` (qRegeln.isSuccess, cable depuis KraftstoffLeitstand)
+ *  distingue desormais « pas encore charge/echec » de « charge, defaut
+ *  de la maison » -- le defaut reste prudent, jamais permissif. */
+async function korrekturKonfirmierung({ a, b, revGrund, wer, schichtLabel, schwelleProzent, schwelleBereit }) {
+  if (!korrekturBrauchtHand({ betragVorschlag: a.betragVorschlag, betragNeu: b, schwelleProzent, schwelleBereit })) return true;
+  const sansEstimation = !(a.betragVorschlag > 0);
+  const nichtGeladen = schwelleBereit === false;
+  return await frage({
+    titel: nichtGeladen ? tt("Toleranz wird geladen — Freigabe von Hand")
+      : sansEstimation ? tt("Keine Schätzung — Freigabe von Hand") : tt("Betrag weit von der Schätzung entfernt — trotzdem freigeben?"),
+    text: `${wer} · ${schichtLabel} · ${euro(b)}`,
+    details: [
+      a.betragVorschlag != null ? `${tt("Schätzung")}: ${euro(a.betragVorschlag)} → ${euro(b)}` : "",
+      `${tt("Grund")}: „${clean(revGrund)}“`,
+    ].filter(Boolean).join("\n"),
+    gefahr: true,
+    okLabel: tt("Ja, freigeben"),
+  });
 }

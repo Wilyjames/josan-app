@@ -246,19 +246,27 @@ describe("R17 · A10 — le fait annule et sa notification", () => {
     // (`mitWache`, lib/torwache.js). Ce que ce banc lit — les trois méthodes
     // et leur routage vers le sidecar KV — n'a pas bougé d'une ligne.
     const FASSADE = REPO.slice(REPO.indexOf("const _notificationsRepositoryRoh"));
+    // TRAIN 3 wagon 4 (17.10.2026) : les fenêtres de 400 caractères étaient
+    // des largeurs figées — du code intercalé les aurait rougies sans que
+    // personne ne casse la règle. La borne se DÉRIVE : le corps d'une
+    // méthode de la façade court jusqu'à la tête de la suivante.
+    const methodeKoerper = (nom) => {
+      const debut = FASSADE.indexOf(nom);
+      if (debut < 0) return "";
+      const fin = FASSADE.indexOf("\n  async ", debut + nom.length);
+      return fin < 0 ? FASSADE.slice(debut) : FASSADE.slice(debut, fin);
+    };
     // 10.10.2026 · Wortlaut 532 : en mode `tables`, le retrait part à la table
     // PUIS à la copie du magasin ; la relecture de la sentinelle reste au KV.
     for (const [nom, kopie] of [["async zurueckziehen(id)", "kv.zurueckziehen(id)"],
       ["async zurueckziehenAlle(ids)", "kv.zurueckziehenAlle(ids)"]]) {
-      const debut = FASSADE.indexOf(nom);
-      expect(debut, `${nom} existe bien sur la facade`).toBeGreaterThan(-1);
-      const corps = FASSADE.slice(debut, debut + 400);
+      expect(FASSADE.indexOf(nom), `${nom} existe bien sur la facade`).toBeGreaterThan(-1);
+      const corps = methodeKoerper(nom);
       expect(corps, `${nom} retire d'abord dans la table`).toContain("tables.tabelleZurueckziehen(");
       expect(corps.indexOf(kopie), `${nom} retire ensuite la copie KV`)
         .toBeGreaterThan(corps.indexOf("tables.tabelleZurueckziehen("));
     }
-    const vom = FASSADE.indexOf("async meldungenVomTyp(typen)");
-    expect(FASSADE.slice(vom, vom + 400)).toContain('be === "tables" ? "kv" : be');
+    expect(methodeKoerper("async meldungenVomTyp(typen)")).toContain('be === "tables" ? "kv" : be');
   });
 
   it("A10 ⑤ — un avis dont la vue n'est pas ouvrable ne fait pas un clic mort", () => {

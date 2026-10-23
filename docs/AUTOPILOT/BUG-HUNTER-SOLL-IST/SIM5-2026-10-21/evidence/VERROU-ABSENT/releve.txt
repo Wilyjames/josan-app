@@ -1,0 +1,10 @@
+--- aout 2026 est CLOS ---
+PASSE   : belegen : un sejour 01.07 -> 30.09 A TRAVERS aout clos
+PASSE   : belegen : un sejour ENTIEREMENT dans aout clos
+PASSE   : zuordnung.anlegen : 01.07 -> 30.09 a travers aout
+PASSE   : vertrag.anlegen : 01.07 -> 30.09 a travers aout
+PASSE   : zuordnung.aendern : bis 30.09 -> 05.07 (vide aout)
+PASSE   : zuordnung.beenden : fin au 05.07 (vide aout)
+PASSE   : vertrag.aendern : bis 30.09 -> 05.07 (eteint aout)
+PASSE   : vertrag.beenden : fin au 05.07 (eteint aout)
+--- occupations ecrites : 2026-07-01->2026-09-30 | 2026-08-05->2026-08-20

@@ -19,7 +19,7 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast 
   // reste dans la fenêtre (un toast s'efface en 7 s, le chemin a six étapes).
   const [kameraFehler, setKameraFehler] = useState(null);
   const videoRef = useRef(null);
-  const streamRef = useRef(null);
+  const streamRef = useRef(null); const fondGeste = useRef(false);   // ABW-FUHRPARK-02, meme famille : les DEUX bouts du geste, l.103
   const hatDetector = typeof window !== "undefined" && "BarcodeDetector" in window
     && typeof navigator !== "undefined" && navigator.mediaDevices;
 
@@ -62,6 +62,14 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast 
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
         zugriff = false;
+        // BUGS-947 · S172-1 — LA CAMERA RESTE ALLUMEE SI LE NETTOYAGE A DEJA
+        // COURU. L'autorisation est asynchrone : l'ecran peut etre demonte (ou
+        // la camera refermee) PENDANT l'attente. Au retour, le flux etait
+        // range dans `streamRef` sans que personne ne regarde `stop` — et le
+        // nettoyage, lui, avait deja fini son travail sur un `streamRef` vide.
+        // Plus rien n'eteignait les pistes : la LED du telephone restait
+        // allumee, et le micro-casque de la camera avec elle.
+        if (stop) { stream.getTracks().forEach((t) => t.stop()); return; }
         streamRef.current = stream;
         if (videoRef.current) { videoRef.current.srcObject = stream; await videoRef.current.play(); }
         const tick = async () => {
@@ -92,7 +100,7 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast 
   const manuell = () => { if (treffer(code)) setCode(""); };
 
   return (
-    <div className="modal-bg" onClick={() => { stopKamera(); onClose(); }}>
+    <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) { stopKamera(); onClose(); } }}>
       <div className="modal schmal" onClick={(e) => e.stopPropagation()}>
         <div className="modal-h"><b>📷 {tt("Material scannen")}</b>
           <button className="m-x" aria-label="Schließen" onClick={() => { stopKamera(); onClose(); }}>{tt("×")}</button></div>

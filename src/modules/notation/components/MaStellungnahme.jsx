@@ -69,9 +69,15 @@ function Karte({ s, onAntwort, nurLesen }) {
               vide clôrait la demande sans rien apporter au dossier — la même
               garde que la porte (`stellungnahmeAntwortFehler`), l'écran n'en
               étant que la politesse. */}
+          {/* BUGS-947 · S179-1 — LE CHAMP SE VIDAIT AVANT DE SAVOIR.
+              `onAntwort` n'était pas attendu : l'enregistrement pouvait
+              échouer (réseau, porte qui refuse) et le texte tapé par l'homme
+              était DÉJÀ parti, pendant qu'un toast rouge lui annonçait
+              l'échec. On attend la réponse, et on ne vide que sur un vrai
+              succès — l'homme retrouve ses mots et peut réessayer. */}
           <button className="btn-ghost sm" disabled={nurLesen || !clean(text)}
             title={clean(text) ? "" : tt("Antworttext ist Pflicht")}
-            onClick={() => { onAntwort(s.id, text); setText(""); }}>
+            onClick={async () => { if (await onAntwort(s.id, text)) setText(""); }}>
             ✓ {tt("Antwort speichern")}</button>
         </div>
       </div>}
@@ -84,12 +90,15 @@ export default function MaStellungnahme({ me, toast, nurLesen = false }) {
   // Rien à dire ⇒ rien à l'écran. Un panneau vide sur le téléphone d'un homme
   // qui n'a aucune affaire lui apprendrait seulement que la maison en tient.
   if (st.laedt || !st.liste.length) return null;
+  // S179-1 : la carte attend le verdict. `true` = écrit, le champ peut se
+  // vider ; `false` = rien n'est parti, le texte reste.
   const antworten = async (id, text) => {
     try {
       await st.antworten({ id, mitarbeiterId: me.id, text, sprache: LANG,
         wer: me.id });
       toast && toast("✓ " + tt("Stellungnahme beantwortet"));
-    } catch (e) { toast && toast(tt(e.message), "err"); }
+      return true;
+    } catch (e) { toast && toast(tt(e.message), "err"); return false; }
   };
   return (
     <section className="sec">

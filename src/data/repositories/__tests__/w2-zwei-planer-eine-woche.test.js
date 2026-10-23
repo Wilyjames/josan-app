@@ -134,6 +134,15 @@ let w, spiegel;
 beforeEach(() => {
   w = welt();
   spiegel = stubLocalStorage();
+  // SIM5 T4 · PRÉMISSE RÉÉCRITE AVEC SA SOURCE — 9d0963d99
+  // (ABW-PLAN-MAGAZIN-STANDARD-01) : en mode équipe (`window.storage` posé,
+  // comme ici), le magasin du plan SANS drapeau n'est plus « kv » mais
+  // « tables », et `readWeek` / `wocheAblage.ablegen` attendent la décision
+  // d'équipe (`planungBackendBereit`). Ce banc mesure la chaîne du KV avec le
+  // compare-and-swap du n°428 (le monde `welt()` ci-dessus) : il la choisit donc
+  // EXPLICITEMENT par le drapeau local de recette, comme 9d0963d99 l'a fait pour
+  // agenten-konf2-S10. Sans cela, la session part aux tables (fetch réel).
+  spiegel.setItem("v2:read_from", "kv");
   vi.stubGlobal("window", {});
   vi.stubGlobal("localStorage", spiegel);
   vi.resetModules();

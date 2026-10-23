@@ -11,14 +11,29 @@
 //  c'est le genre de blocage silencieux que ce test a passé sa journée à
 //  débusquer ailleurs.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Bestaetigen from "./Bestaetigen.jsx";
 import { frageHostSetzen } from "../lib/frage.js";
+import { einmalAufloesen, warteschlangeOhne } from "./frageHostWarteschlange.js";
 
 export default function FrageHost() {
   const [liste, setListe] = useState([]);
+  // BUGS-947 · S007-3 / S008-4 — LE NUMÉRO DE LA QUESTION, POUR SA `key`.
+  // `lib/frage.js` ne donne pas d'identifiant à ses entrées : il rend
+  // `{ ...optionen, aufloesen }`. Sans `key`, React REMONTE la question
+  // suivante dans la MÊME instance de `Bestaetigen`, qui garde alors son
+  // `freitext` et son `wortEingabe` en état : le texte tapé pour la première
+  // question partait avec le « OK » de la seconde, et le mot de sécurité
+  // déjà saisi laissait son bouton rouge ACTIF d'entrée de jeu quand les
+  // deux questions demandaient le même mot. Le compteur est posé ici, à
+  // l'arrivée, une fois pour chaque question — et jamais pendant un rendu.
+  const nummer = useRef(0);
 
-  useEffect(() => frageHostSetzen((eintrag) => setListe((l) => [...l, eintrag])), []);
+  useEffect(() => frageHostSetzen((eintrag) => {
+    nummer.current += 1;
+    const mitNummer = { ...eintrag, __nr: nummer.current };
+    setListe((l) => [...l, mitNummer]);
+  }), []);
 
   const aktuelle = liste[0];
   if (!aktuelle) return null;
@@ -27,13 +42,23 @@ export default function FrageHost() {
   // La forme de la réponse ({ ok, text } ou booléen) est décidée par
   // `lib/frage.js`, qui définit le contrat — pas par le composant qui rend la
   // boîte. Sinon le même appel rendrait autre chose selon l'hôte monté.
+  //
+  // BUGS-947 · JOSAN-V2-F22 — DEUX GESTES COUP SUR COUP NE MANGENT PLUS LA
+  // QUESTION SUIVANTE. `l.slice(1)` retirait la tête à CHAQUE appel : un
+  // double clic sur « OK » appelait `antworten` deux fois avec la même
+  // `aktuelle` (React n'a pas encore rendu) et retirait DEUX entrées — la
+  // seconde question disparaissait sans être lue, et sa promesse n'était
+  // jamais résolue. On retire donc par IDENTITÉ, et on ne répond qu'une
+  // fois. La règle vit dans `frageHostWarteschlange.js` : ce dépôt n'a ni
+  // jsdom ni testing-library, et une règle laissée ici serait injouable.
   const antworten = (ja, freitext) => {
-    setListe((l) => l.slice(1));
-    try { aktuelle.aufloesen(ja, freitext); } catch { /* l'appelant a disparu — rien à faire */ }
+    setListe((l) => warteschlangeOhne(l, aktuelle));
+    einmalAufloesen(aktuelle, ja, freitext);
   };
 
   return (
     <Bestaetigen
+      key={aktuelle.__nr}
       titel={aktuelle.titel}
       text={aktuelle.text}
       details={aktuelle.details}

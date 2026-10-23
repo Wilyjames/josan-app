@@ -53,7 +53,7 @@ import { abschlussRepository, abschlussVermerk } from "../../abschluss/index.js"
 // `export_<art>` (souligné — R01/A13), `ref` qui NOMME le fichier. Le journal
 // n'est pas une porte : le `catch` est vide, un témoin qui échoue ne retient
 // jamais un fichier déjà parti.
-import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js";
+import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import { werWort } from "../../datencenter/hausWorte.js";
 
 const fh = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
 
@@ -346,19 +346,70 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   const buero = useMemo(() => bueroLohnMonat(liste, sd, monat, bkonfig), [liste, sd, monat, bkonfig]);
   const erfasst = useMemo(() => bueroMonat(liste, sd, monat), [liste, sd, monat]);
 
+  // ============================================================
+  //  16.10.2026 · BUGS-947 (S162-3) — LE RÉCAPITULATIF PERDAIT DEUX HOMMES
+  //  SUR TROIS CHEMINS.
+  //
+  //  (a) CELUI QUI N'A QUE DES HEURES NON VALIDÉES N'AVAIT PAS DE LIGNE.
+  //  La boucle parcourait `buero` — le calcul FOI, c'est-à-dire les heures
+  //  VALIDÉES (Bloc 15). `erfasst` ne venait qu'Être LU à l'intérieur, pour
+  //  le jeton rouge « +x » (« erfasst, aber noch nicht validiert »). Un
+  //  homme dont TOUTES les heures du mois attendent encore la validation
+  //  n'entrait donc dans aucune des deux boucles : pas de ligne, pas de
+  //  jeton, et le seul écran qui réclame cette validation ne la réclamait
+  //  pas. C'est le cas le plus courant du début de mois, et celui qui coûte :
+  //  des heures saisies qui ne seront jamais payées parce que personne ne
+  //  sait qu'elles attendent.
+  //
+  //  (b) UNE LIGNE DE CHANTIER SANS `maId` NE SE RETROUVAIT JAMAIS.
+  //  Elle est rangée sous `r.maId || r.name` — donc sous un NOM quand
+  //  l'identifiant manque (le cas de l'homme sorti du registre, déjà nommé
+  //  par le jeton « Nicht mehr in den Stammdaten » de cet écran) — et la
+  //  seconde boucle demandait `je.get(maId)`. Elle ne trouvait rien, ouvrait
+  //  une DEUXIÈME ligne pour le même homme, et le total du mois le comptait
+  //  deux fois : une fois son chantier, une fois son bureau, côte à côte,
+  //  comme deux personnes.
+  //
+  //  LE NOM NE SERT QUE LÀ OÜ IL N'Y A PAS D'IDENTIFIANT. C'est la même
+  //  discipline que `lohnZeilenVon` (repository.js, S168-3) : l'index par nom
+  //  ne contient QUE les lignes orphelines, donc un homonyme ne peut pas
+  //  attraper la ligne de l'autre — deux « Müller » identifiés restent deux
+  //  lignes.
+  // ============================================================
   const zeilen = useMemo(() => {
     const je = new Map();
-    for (const r of baustelle.rows) je.set(r.maId || r.name, { name: r.name, maId: r.maId,
-      bst: { stunden: r.netMin / 60, betrag: r.brutto } });
-    for (const [maId, b] of Object.entries(buero)) {
+    // L'index des lignes de chantier ORPHELINES, par nom : la seule
+    // population où le nom a encore autorité.
+    const ohneId = new Map();
+    for (const r of baustelle.rows) {
+      const schluessel = r.maId || r.name;
+      je.set(schluessel, { name: r.name, maId: r.maId,
+        bst: { stunden: r.netMin / 60, betrag: r.brutto } });
+      if (!r.maId && r.name) ohneId.set(r.name, schluessel);
+    }
+    // (a) les deux mondes du Büro : ce qui est VALIDÉ et ce qui est seulement
+    // SAISI. L'union, pour qu'aucun des deux ne fasse disparaître un homme.
+    for (const maId of new Set([...Object.keys(buero), ...Object.keys(erfasst)])) {
+      const b = buero[maId] || { stunden: 0, betrag: 0, fix: undefined };
       const m = (sd.mitarbeiter || []).find((x) => x.id === maId);
+      // (b) la ligne de chantier se cherche par l'identifiant, puis — à défaut
+      // seulement — par le nom des lignes qui n'en portent pas.
+      const name = (m && m.name) || maId;
+      const vorhanden = je.get(maId)
+        || (m && m.name && ohneId.has(m.name) ? je.get(ohneId.get(m.name)) : null);
       // n°137 : un Mitarbeiter absent des Stammdaten laissait son ID passer
       // pour un nom dans le récapitulatif aussi. `unbekannt` porte le doute
       // jusqu'à l'affichage, au lieu de le dissoudre dans une chaîne.
-      const k = je.get(maId) || { name: (m && m.name) || maId, unbekannt: !m, maId,
-        bst: { stunden: 0, betrag: 0 } };
+      const k = vorhanden || { name, unbekannt: !m, maId, bst: { stunden: 0, betrag: 0 } };
+      // La ligne retrouvée par le nom n'avait pas d'identifiant : elle le
+      // reçoit, sinon le reste de l'écran (freigabe, jetons) ne saurait
+      // toujours pas de qui il parle.
+      if (!k.maId) k.maId = maId;
       k.buero = { stunden: b.stunden, betrag: b.betrag };
       k.fix = b.fix; k.erfasst = (erfasst[maId] || {}).stunden || 0;
+      // La ligne orpheline qu'on vient de rattacher change de clef : sans
+      // cela elle resterait aussi sous son nom, et se compterait deux fois.
+      if (m && m.name && ohneId.has(m.name)) je.delete(ohneId.get(m.name));
       je.set(maId, k);
     }
     return [...je.values()].map((x) => ({ ...x, v: ventilation(x.bst, x.buero) }))
@@ -621,7 +672,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                       : <span className="wchip warn" title={tt("Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.")}>
                           ⚠ {tt("Unbekannt")} · {e.maId}</span>}</td>
                     <td className="r tnum" data-lbl={tt("Std.")}>{fh(e.stunden)}</td><td data-lbl={tt("Notiz")}>{e.notiz || "—"}</td>
-                    <td className="fns" data-lbl={tt("Erfasst von")}>{e.akteur}</td>
+                    <td className="fns" data-lbl={tt("Erfasst von")}>{werWort(e.akteur)}</td>
                     {/* ============================================================
                         04.09.2026 — LE HAKEN VERT N'ÉTAIT PLUS UN CLIC.
                         « Seules les heures VALIDÉES font foi » (en-tête) : une
@@ -657,7 +708,12 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                         </>
                       : darfBuchen && !geschlossen
                         ? <button className="btn-mini" data-anker="lohn.buero.pruefen" data-buero-key={e.id} onClick={async () => {
-                            try { await bueroRepository.pruefen(e.id, wer); toast && toast(tt("Validiert ✓")); }
+                            // BUGS-947 · S161-8 : la validation NOMME son profil,
+                            // comme `pruefungAufheben` juste au-dessus. La porte
+                            // juge quand l'ecran le nomme ; sans ce mot, elle se
+                            // taisait, et des heures d'un mois libere pouvaient
+                            // encore passer au vert.
+                            try { await bueroRepository.pruefen(e.id, wer, drole || null, schreibRechte); toast && toast(tt("Validiert ✓")); }
                             catch (err) { toast && toast(err.message, "err"); }
                           }}>{tt("Validieren")}</button>
                         : <span className="wchip red">{tt("offen")}</span>}</td>

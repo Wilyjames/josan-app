@@ -1,0 +1,105 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o2
+
+ ❯ src/lib/__tests__/sim5-x14-spiegel-vergessen.test.js (6 tests | 6 failed) 27ms
+     × ① plus aucune clef du miroir ne reste 10ms
+     × ② `ausstand:*` reste intact — doctrine B, une écriture échouée ne s'oublie pas 1ms
+     × ② bis les décisions propres à l'appareil ne sont pas du miroir 1ms
+     × ③ le balayage tient sur un magasin qui se décale pendant qu'on retire 1ms
+     × ④ sans disque, elle ne lève pas — un appareil sans localStorage se déconnecte quand même 7ms
+     × ⑤ un magasin vide ne fabrique rien 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/__tests__/sim5-x14-spiegel-vergessen.test.js > X14 · spiegelVergessen() oublie le miroir, et rien d'autre > ① plus aucune clef du miroir ne reste
+TypeError: spiegelVergessen is not a function
+ ❯ src/lib/__tests__/sim5-x14-spiegel-vergessen.test.js:63:5
+     61|
+     62|   it("① plus aucune clef du miroir ne reste", () => {
+     63|     spiegelVergessen();
+       |     ^
+     64|     const reste = [...platte.keys()].filter((k) => k.startsWith("spieg…
+     65|     expect(reste, "le miroir du compte précédent est parti en entier")…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/lib/__tests__/sim5-x14-spiegel-vergessen.test.js > X14 · spiegelVergessen() oublie le miroir, et rien d'autre > ② `ausstand:*` reste intact — doctrine B, une écriture échouée ne s'oublie pas
+TypeError: spiegelVergessen is not a function
+ ❯ src/lib/__tests__/sim5-x14-spiegel-vergessen.test.js:69:5
+     67|
+     68|   it("② `ausstand:*` reste intact — doctrine B, une écriture échouée n…
+     69|     spiegelVergessen();
+       |     ^
+     70|     expect(platte.get("ausstand:schreiben")).toBe('[{"key":"state:lohn…
+     71|     expect(platte.get("ausstand:fremd")).toBe("{}");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/lib/__tests__/sim5-x14-spiegel-vergessen.test.js > X14 · spiegelVergessen() oublie le miroir, et rien d'autre > ② bis les décisions propres à l'appareil ne sont pas du miroir
+TypeError: spiegelVergessen is not a function
+ ❯ src/lib/__tests__/sim5-x14-spiegel-vergessen.test.js:76:5
+     74|
+     75|   it("② bis les décisions propres à l'appareil ne sont pas du miroir",…
+     76|     spiegelVergessen();
+       |     ^
+     77|     expect(platte.get("v2:write_to"), "le drapeau d'écriture appartien…
+     78|     expect(platte.get("jg:nur-dieses-geraet")).toBe("1");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/lib/__tests__/sim5-x14-spiegel-vergessen.test.js > X14 · spiegelVergessen() oublie le miroir, et rien d'autre > ③ le balayage tient sur un magasin qui se décale pendant qu'on retire
+TypeError: spiegelVergessen is not a function
+ ❯ src/lib/__tests__/sim5-x14-spiegel-vergessen.test.js:89:5
+     87|       ["ausstand:schreiben", "[]"],
+     88|     ]));
+     89|     spiegelVergessen();
+       |     ^
+     90|     expect([...platte.keys()], "il ne doit rester QUE la file").toEqua…
+     91|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/lib/__tests__/sim5-x14-spiegel-vergessen.test.js > X14 · spiegelVergessen() oublie le miroir, et rien d'autre > ④ sans disque, elle ne lève pas — un appareil sans localStorage se déconnecte quand même
+AssertionError: expected [Function] to not throw an error but 'TypeError: (0 , __vite_ssr_import_1__…' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"TypeError: (0 , __vite_ssr_import_1__.spiegelVergessen) is not a function"
+
+ ❯ src/lib/__tests__/sim5-x14-spiegel-vergessen.test.js:96:42
+     94|     vi.unstubAllGlobals();
+     95|     vi.stubGlobal("localStorage", undefined);
+     96|     expect(() => spiegelVergessen()).not.toThrow();
+       |                                          ^
+     97|   });
+     98|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/lib/__tests__/sim5-x14-spiegel-vergessen.test.js > X14 · spiegelVergessen() oublie le miroir, et rien d'autre > ⑤ un magasin vide ne fabrique rien
+AssertionError: expected [Function] to not throw an error but 'TypeError: (0 , __vite_ssr_import_1__…' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"TypeError: (0 , __vite_ssr_import_1__.spiegelVergessen) is not a function"
+
+ ❯ src/lib/__tests__/sim5-x14-spiegel-vergessen.test.js:101:42
+     99|   it("⑤ un magasin vide ne fabrique rien", () => {
+    100|     platte = platteMit({});
+    101|     expect(() => spiegelVergessen()).not.toThrow();
+       |                                          ^
+    102|     expect([...platte.keys()]).toEqual([]);
+    103|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  21:10:31
+   Duration  5.39s (transform 4.20s, setup 4.78s, import 185ms, tests 27ms, environment 0ms)
+

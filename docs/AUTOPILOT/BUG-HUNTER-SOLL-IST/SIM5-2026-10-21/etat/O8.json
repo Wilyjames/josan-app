@@ -1,0 +1,48 @@
+{
+  "ligne": "O8",
+  "role": "la feuille — src/styles.js et lui seul",
+  "arbre": "C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o8",
+  "branche": "sim5/korrektur-o8",
+  "ouverte_le": "2026-10-22T05:30+02:00",
+  "rendue_le": "2026-10-22T06:10+02:00",
+  "statut": "TERMINE",
+  "lot": "les causes CSS de X16-LANG routees vers O1 le 21.10 au soir (ROUTAGE de korrektur-o4, -o6, -o7), plus la decision jw-wert",
+  "resultat": "6 points recus, 1 vrai ecart corrige, 5 verdicts PAS UN ECART demontres au resolveur de cascade",
+  "verdicts": [
+    {
+      "point": "1 — .datum-anzeige / .datum-feld.inp",
+      "verdict": "ECART, CORRIGE",
+      "cause": "src/styles.js:5182 — width:calc(16ch + 44px) alors que le chrome gagnant du calque vaut 11+34=45 px : le champ promettait 16ch au texte et lui en donnait 16ch moins 1 px",
+      "correctif": "calc(16ch + 44px) -> calc(16ch + 45px), remplacement ligne pour ligne",
+      "note": "le routage citait styles.js:5058 (left:12px;right:40px) — cette regle NE GAGNE PAS : styles.js:5186 l emporte avec 11/34. Blanc ouvert : BLANC-O8-DATUM-01"
+    },
+    { "point": "2 — .linkbtn / .dc-zahl dans .kf-lt-akt", "verdict": "PAS UN ECART", "preuve": "la table du datencenter est rendue dans div.table-scroll.tbl-karten (defileur, styles.js:434 sans condition) ; sous 620 px elle devient des cartes qui portent deja white-space:normal et overflow-wrap:break-word (5384)" },
+    { "point": "3 — .kwcol, matrice du trimestre", "verdict": "PAS UN ECART", "preuve": "div.matrix-scroll{overflow:auto} a 375 ET 1440 (styles.js:749, 3529) ; colonnes bordieres position:sticky — une colonne ne se fige que dans un defileur" },
+    { "point": "4 — les th de bilanz", "verdict": "PAS UN ECART", "preuve": "div.table-scroll.ts-karten{overflow:auto} (5244), overflow-x:auto explicite sous 620 px (5253)" },
+    { "point": "5 — Wochenplan (en-tete du raster et coupures)", "verdict": "PAS UN ECART", "preuve": "a 375 px .wm-grid rend repeat(7,270px) + min-width:max-content = 1890 px de piste dans un cadre de 375, avec scroll-snap-align : le 955 px attribue a span.wm-d (texte « Do », deux lettres, six langues) est la largeur de la piste. Les coupures : a 375 px .wm-linien .wm-mat rend white-space:normal et overflow-x:visible — elle RENVOIE A LA LIGNE, rien n y est coupe ; em.wm-fn porte son title (App.jsx:6744)" },
+    { "point": "6 — .jw-wert (decision de la coordination)", "verdict": "PAS UN ECART", "preuve": "la liste ouverte est PLUS LARGE que le bouton ferme (a 375 px .jw-blatt passe position:fixed;left:0;right:0, styles.js:19421) et JosanWahl.jsx:218 pose title={o.text} sur CHAQUE ligne ouverte, :239 sur la valeur fermee" }
+  ],
+  "ligne_de_partage": "l oracle de la mesure (scripts/sim5/s5-formes.mjs) calcule sortDeLEcran = r.right > vp.w + 1 SANS regarder aucun ancetre, et sortDuParent n interroge que le parent DIRECT : tout element pose dans un defileur horizontal voulu est donc compte comme sorti de l ecran, avec pour valeur la largeur de la piste moins celle du cadre. Le signe qui tranche : un chiffre IDENTIQUE DANS LES SIX LANGUES, allemand compris, ne vient pas de la traduction et n appartient donc pas au crosscut X16-LANG.",
+  "fichiers_modifies": ["src/styles.js (1 ligne remplacee par 1 ligne)"],
+  "fichiers_ajoutes": [
+    "src/__tests__/sim5-o8-feuille-six-langues.test.js",
+    "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/ABW-X16-LANG-O8.md",
+    "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/ABW-X16-LANG-O8/fix/rouge.txt",
+    "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/ABW-X16-LANG-O8/fix/vert.txt",
+    "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/ROUTAGE.jsonl"
+  ],
+  "bancs_rejoues": {
+    "sim5-o8-feuille-six-langues (neuf)": "14/14",
+    "agenten-datumfeld + h3-telefon-474-reste + wortlaut-474-portrait + p3.coque": "123/123",
+    "agenten-responsive-browser-defauts + bugs947/l02/S007-5-S007-6 + lauf4/harmonie-planung": "22/22",
+    "src/__tests__/gate-sweep": "55/55",
+    "gate-sweep.mjs (moteur)": "673 portes, 4206 verts, 0 rouge",
+    "feuille-baut-sich.mjs": "CSS OK — 1428014 caracteres, 21195 lignes, code 0"
+  },
+  "gabarit_verifie": "css.length = 1428014 apres ecriture, inchange (44 et 45 font deux signes chacun) ; aucun accent grave ni interpolation introduits",
+  "lauf4": "styles.js est cite par numero de ligne par le LAUF 4 (28 citations). Aucune ne porte sur 5182, et le compte de lignes est inchange : aucune citation n a bouge.",
+  "blancs_ouverts": ["BLANC-O8-DATUM-01"],
+  "routages_poses": ["ABW-X16-LANG-21/25 part structurelle -> coordination (src/components/DatumFeld.jsx, fichier non attribue)"],
+  "prochaine_action_exacte": "RIEN DE MA PART — le lot est rendu et pousse. Pour la coordination : (1) faire relever par une ligne de mesure, a 1440 px sur l ecran unterkunft en francais, le scrollWidth et le clientWidth de span.datum-anzeige aux deux ancres nommees dans BLANC-O8-DATUM-01 — c est l unique geste qui ferme ce blanc ; (2) attribuer src/components/DatumFeld.jsx a une ligne si le remede de fond est voulu ; (3) trancher, si elle le souhaite, la question de dessein nommee en fin de fix/ABW-X16-LANG-O8.md — un plan de sept jours doit-il defiler sur 1890 px au telephone ? Le raster vit dans App.jsx (O1) et je n ai pose aucun routage, ne croyant pas a un defaut.",
+  "interdits_respectes": "aucun compte staging, aucun navigateur, aucun deploiement, aucune production, aucune dependance ajoutee, aucun src/diagnose/*.json ecrit, aucun plafond releve, aucune garde affaiblie, aucun oracle ni snapshot regenere, aucun skip/todo/it.fails, josan-pose jamais approche"
+}

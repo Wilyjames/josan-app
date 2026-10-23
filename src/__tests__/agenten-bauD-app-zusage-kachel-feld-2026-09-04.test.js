@@ -133,7 +133,17 @@ describe("règle (1) — les gestes qui n'avaient AUCUNE question en ont une", (
     //  change : la question, son motif obligatoire, puis l ecriture.
     const st = fenster(APP, 'titel:tt("Genehmigten Antrag stornieren?")', 1400);
     expect(st).toContain('eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}');
-    expect(st).toContain('setStatus(a.id,"storniert")');
+    // 16.10.2026 · BUGS-947 · L01 — CETTE ANCRE EPINGLAIT UNE LISTE
+    // D'ARGUMENTS FERMEE. L'ecriture a gagne un TROISIEME argument, le motif
+    // que la question rend obligatoire juste au-dessus : `setStatus(a.id,
+    // "storniert",(r.text||"").trim())`. Exiger `setStatus(a.id,"storniert")`
+    // mot pour mot revenait donc a interdire que le motif saisi arrive a
+    // destination — l'inverse de ce que ce banc veut.
+    // Le FAIT garde : apres la question et son motif obligatoire, le statut
+    // storniert est ecrit. On le derive des DEUX PREMIERS arguments, et on
+    // laisse la porte en ajouter d'autres.
+    expect(st, "le statut storniert n'est plus ecrit apres la question")
+      .toMatch(/setStatus\(a\.id,"storniert"[,)]/);
     const ge = fenster(APP, 'titel:tt("Antrag genehmigen?")', 1400);
     expect(ge, "décision importante mais révisable : pas de mot d'irréversibilité")
       .not.toMatch(IRREVERSIBEL);

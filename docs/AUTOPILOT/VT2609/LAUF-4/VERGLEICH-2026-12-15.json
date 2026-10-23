@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "74fdce5d3487c7414d82a2c275ce033679ce5fd3",
-    "kopfKurz": "74fdce5d3",
+    "kopf": "f03beec06a3872e01fa5f5c1d361518f900c6e04",
+    "kopfKurz": "f03beec06",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -11,10 +11,10 @@
   "tag": "2026-12-15",
   "erzeugt": "2026-12-15T22:59:00.000Z",
   "quellen": {
-    "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
-    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-15.jsonl",
-    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
-    "orakel": "src/__tests__/vt2609/welt/orakel.json"
+    "drehbuch": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\drehbuch",
+    "banc": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\BEWEIS-BANC-2026-12-15.jsonl",
+    "ecran": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\RAPPORTS\\JOURS-BANC\\_sans-ecran.jsonl",
+    "orakel": "src\\__tests__\\vt2609\\welt\\orakel.json"
   },
   "klassen": {
     "PASS": "Oracle, banc et écran égaux",
@@ -27,15 +27,15 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 28,
+    "A": 30,
     "B": 0,
     "C": 0,
-    "K": 1,
+    "K": 0,
     "I": 0,
     "M": 40,
-    "OFFEN": 48
+    "OFFEN": 47
   },
-  "offen": 69,
+  "offen": 70,
   "ohneGeste": [],
   "gesten": [
     {
@@ -416,11 +416,11 @@
       "id": "2026-12-15|material|materiallage|B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 31 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück im Lager, am Kasten vom 04.01.2027 reserviert » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 31 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück noch bei mir » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; la semaine 14.12-20.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : 34 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück im Lager, am Kasten vom 04.01.2027 reserviert » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 34 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück noch bei mir » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; la semaine 14.12-20.12.26 n'existe pas au plan",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "31 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück im Lager, am Kasten vom 04.01.2027 reserviert » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 31 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück noch bei mir » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; la semaine 14.12-20.12.26 n'existe pas au plan"
+        "motif": "34 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück im Lager, am Kasten vom 04.01.2027 reserviert » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 34 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück noch bei mir » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; la semaine 14.12-20.12.26 n'existe pas au plan"
       },
       "ecran": null,
       "orakel": {
@@ -485,11 +485,11 @@
       "id": "2026-12-15|material|rueckgabe-radar|B03-B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 31 ligne(s) au inventaire du matériel, aucune ne porte « 0 überfällig » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « kein Material-Rückstand »",
+      "motif": "le monde ne porte pas l'objet du geste : 34 ligne(s) au inventaire du matériel, aucune ne porte « 0 überfällig » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « kein Material-Rückstand »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "31 ligne(s) au inventaire du matériel, aucune ne porte « 0 überfällig » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « kein Material-Rückstand »"
+        "motif": "34 ligne(s) au inventaire du matériel, aucune ne porte « 0 überfällig » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « kein Material-Rückstand »"
       },
       "ecran": null,
       "orakel": {
@@ -630,11 +630,11 @@
       "id": "2026-12-15|master|verlauf-lesen|U310-B-M16#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 493 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 493 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)",
+      "motif": "le monde ne porte pas l'objet du geste : 494 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet) ; 494 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "493 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 493 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
+        "motif": "494 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet) ; 494 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
       },
       "ecran": null,
       "orakel": {
@@ -1090,11 +1090,11 @@
       "id": "2026-12-15|lnb|lnw-vorbereitung|B08-KW01-2027#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « InfraGO 2.1 » (états vus : offen) ; 7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « Stand genannt » (états vus : offen) ; la semaine 14.12-20.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : 3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « InfraGO 2.1 » (états vus : offen) ; 3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « Stand genannt » (états vus : offen) ; la semaine 14.12-20.12.26 n'existe pas au plan",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « InfraGO 2.1 » (états vus : offen) ; 7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « Stand genannt » (états vus : offen) ; la semaine 14.12-20.12.26 n'existe pas au plan"
+        "motif": "3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « InfraGO 2.1 » (états vus : offen) ; 3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « Stand genannt » (états vus : offen) ; la semaine 14.12-20.12.26 n'existe pas au plan"
       },
       "ecran": null,
       "orakel": {
@@ -1716,13 +1716,13 @@
     },
     {
       "id": "2026-12-15|projektmanager|aushang|B08#woche3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT, DOUBLE CLICK",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « neu, zu bestätigen » (états vus : gesendet)) ; ma:chat (15 ligne(s) au fils de chat, aucune ne porte « neu, zu bestätigen » (états vus : gesendet)) ; ma:chat (15 ligne(s) au fils de chat, aucune ne porte « neu, zu bestätigen » (états vus : gesendet)) ; msgs (15 ligne(s) au fils de chat, aucune ne porte « 0 gelesen » (états vus : gesendet)) ; ma:heute (aucun maId dans le geste : le monde ne peut pas etre interroge) ; ma:heute (aucun maId dans le geste : le monde ne peut pas etre interroge) ; ma:heute (aucun maId dans le geste : le monde ne peut pas etre interroge)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au journal) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-31\",\"text\":\"Urlaubsanträ → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-31\",\"text\":\"Urlaubsanträ)"
+        "motif": "relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « neu, zu bestätigen » (états vus : gesendet)) ; ma:chat (15 ligne(s) au fils de chat, aucune ne porte « neu, zu bestätigen » (états vus : gesendet)) ; ma:chat (15 ligne(s) au fils de chat, aucune ne porte « neu, zu bestätigen » (états vus : gesendet)) ; msgs (15 ligne(s) au fils de chat, aucune ne porte « 0 gelesen » (états vus : gesendet)) ; ma:heute (aucun maId dans le geste : le monde ne peut pas etre interroge) ; ma:heute (aucun maId dans le geste : le monde ne peut pas etre interroge) ; ma:heute (aucun maId dans le geste : le monde ne peut pas etre interroge)"
       },
       "ecran": null,
       "orakel": {
@@ -1743,11 +1743,7 @@
             "soll": "Team B08"
           }
         ]
-      },
-      "kontrollen": [
-        "AUDIT",
-        "DOUBLE CLICK"
-      ]
+      }
     },
     {
       "id": "2026-12-15|k10-unterkunft-showroom#deckung",
@@ -2044,11 +2040,11 @@
       "id": "2026-12-15|einsatzleiter|sofortmassnahme|B03#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben · keine_berechtigung)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Nichtkonformität steht nicht im Register. · unbekannt)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben · keine_berechtigung"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
       },
       "ecran": null,
       "orakel": {
@@ -2116,11 +2112,11 @@
       "id": "2026-12-15|lnb|sakra-kanal|B08#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ln (3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « gesendet » (états vus : offen)) ; ma:heute (aucun maId dans le geste : le monde ne peut pas etre interroge) ; wa (15 ligne(s) au fils de chat, aucune ne porte « lesbar » (états vus : gesendet))",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben"
+        "ergebnis": "ok",
+        "motif": "relecture en échec : ln (3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « gesendet » (états vus : offen)) ; ma:heute (aucun maId dans le geste : le monde ne peut pas etre interroge) ; wa (15 ligne(s) au fils de chat, aucune ne porte « lesbar » (états vus : gesendet))"
       },
       "ecran": null,
       "orakel": {
@@ -2340,20 +2336,19 @@
     },
     {
       "id": "2026-12-15|k10-unterkunft-refus-projekte#deckung",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (unterkunft) »",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "vert"
+        "motif": "refus attendu pour « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (unterkunft) »"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "ecran"
+      }
     },
     {
       "id": "2026-12-15|qm|nk-bewerten|B03#woche3",

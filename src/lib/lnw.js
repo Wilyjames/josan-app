@@ -476,7 +476,14 @@ export function sakraDesTages(einsaetzeDesTages, benannt = "") {
   const b = txt(benannt);
   const liste = Array.isArray(einsaetzeDesTages) ? einsaetzeDesTages : [];
   if (b && liste.some((e) => txt(e && e.name) === b)) return b;
-  if (b) return b;
+  // DEFAUT S070-4 — UNE SAKRA NOMMEE QUI NE TRAVAILLE PAS CE JOUR-LA N EST
+  // PAS LA SAKRA DU JOUR. La ligne `if (b) return b;` rendait le nom quand
+  // meme : un nom perime ou renomme dans `z.lnw.sakra`, et plus AUCUNE ligne
+  // de la feuille ne portait `sakra: true`. Les colonnes de materiel et la
+  // remarque restaient vides, le jour n entrait pas dans la liste « zu
+  // ergänzen » et rien ne bloquait l envoi — une feuille fausse qui part au
+  // donneur d ordre. Sans sa presence, on retombe sur la premiere fonction
+  // 150/300 du jour, et a defaut sur "" — qui signale et bloque.
   for (const code of ["150", "300"]) {
     const t = liste.find((e) => funktionsCode(e && e.funktion) === code);
     if (t) return txt(t.name);
@@ -535,13 +542,36 @@ export function lnwZeilen(einsaetze, opt = {}) {
       const sb = txt(b && b.name) === sakra ? 0 : 1;
       return sa - sb || txt(a && a.name).localeCompare(txt(b && b.name));
     });
+    let gedruckt = 0;
+    let sakraZeileGedruckt = false;
     for (const e of sortiert) {
       const r = lnwZeile(e, { ...opt, sakraName: sakra });
       if (r.blockiert) blockiert = true;
       // Un même code de fonction manquant ne se répète pas soixante fois : la
       // liste « zu ergänzen » doit se LIRE, pas se subir.
       for (const o of r.offen) merke(o);
-      if (r.zeile.aufnehmen) zeilen.push(r.zeile);
+      if (r.zeile.aufnehmen) {
+        zeilen.push(r.zeile);
+        gedruckt += 1;
+        if (r.zeile.sakra) sakraZeileGedruckt = true;
+      }
+    }
+    // DEFAUT S070-5 — LA SAKRA EST NOMMEE, MAIS SA LIGNE NE S IMPRIME PAS.
+    // `sakraDesTages` lit TOUS les Einsaetze du jour, Storniert et Ausfall
+    // compris, et un Helfer est ecarte du papier (`aufnehmen: false`). Quand
+    // la ligne de la Sakra retenue est l une de celles-la, elle est jetee
+    // apres coup : plus aucune ligne IMPRIMEE ne porte le materiel ni la
+    // remarque, et le jour n etait ni signale ni bloque. On le constate ici,
+    // sur ce qui a VRAIMENT ete pousse, et le motif est celui de la Sakra
+    // manquante — la consequence est la meme, mot pour mot.
+    if (sakra && gedruckt > 0 && !sakraZeileGedruckt) {
+      merke(zuErgaenzenEintrag({
+        feld: `sakra_zeile_${tag}`, label: `Sakra — ${datumDeutsch(tag)}`, pflicht: materialVorhanden,
+        grund: materialVorhanden
+          ? "Für diesen Tag ist keine Sakra benannt; ohne sie trägt keine Zeile das Material und die Bemerkung der Baustelle."
+          : "Für diesen Tag ist keine Sakra benannt. Ohne Material der Baustelle bleibt dadurch keine Spalte leer.",
+      }));
+      if (materialVorhanden) blockiert = true;
     }
   }
   return { zeilen, offen, blockiert, sakren };
@@ -618,10 +648,16 @@ function materialAnhang(material) {
  *  Wochenplan, `befund` pour une Ist-Zeit tranchée). Une valeur sans couche ne
  *  vaut pas preuve, et `feldSetzen` refuserait une couche inconnue.
  */
+// 22.10.2026 · ordre de Wilfrid (15 h 05, volet 1 — CENTRALISER) : `befund`
+// (la carte des Befunds) traverse jusqu'à `lnwZeile`, qui la consommait déjà
+// (Z3) sans jamais la recevoir d'ici. Le décompte du Lohn-Manager atteint
+// ainsi la feuille LNW — « le décompte commande … la feuille LNW … par
+// construction » (update 16, leser.js). `null` = pas de carte : le chemin
+// d'hier (magasin brut `ist`) tient, nommé par `karteOder`.
 export function lnwEntwurf({
   kunde, periode, einsaetze, ist = null, personalnummern = null, material = null,
   gemeldetProTag = null, bemerkungProTag = null, sakraProTag = null,
-  akte = null, baustelleKey = null, kopf = {},
+  akte = null, baustelleKey = null, kopf = {}, befund = null,
 } = {}) {
   const typ = txt(kunde && kunde.lnwTyp);
   if (!istMusterTyp(typ)) return { refus: refusKunde("kein_muster", { lnwTyp: typ || null }) };
@@ -629,7 +665,7 @@ export function lnwEntwurf({
 
   const materialVorhanden = Array.isArray(material) && material.length > 0;
   const { zeilen, offen, blockiert, sakren } = lnwZeilen(einsaetze, {
-    kunde, ist, personalnummern, sakraProTag, materialVorhanden,
+    kunde, ist, befund, personalnummern, sakraProTag, materialVorhanden,
   });
   const blaetter = lnwBlaetter(typ, zeilen);
   const g = lnwGabarit(typ, {
@@ -859,6 +895,7 @@ export function lnwVorbereiten({
   kunde, einsaetze, ist = null, personalnummern = null, material = null,
   gemeldetProTag = null, bemerkungProTag = null, sakraProTag = null,
   akte = null, baustelleKey = null, kopf = {}, von = null, bis = null,
+  befund = null, // 22.10, volet 1 : la carte des Befunds, jusqu'à la feuille
 } = {}) {
   const typ = txt(kunde && kunde.lnwTyp);
   if (!istMusterTyp(typ)) return { vorbereitungen: [], perioden: [], refus: refusKunde("kein_muster", { lnwTyp: typ || null }) };
@@ -883,7 +920,7 @@ export function lnwVorbereiten({
     });
     if (!drin.length) continue;
     const r = lnwEntwurf({
-      kunde, periode: p, einsaetze: drin, ist, personalnummern, material,
+      kunde, periode: p, einsaetze: drin, ist, befund, personalnummern, material,
       gemeldetProTag, bemerkungProTag, sakraProTag, akte, baustelleKey, kopf,
     });
     if (r.refus) return { vorbereitungen: [], perioden, periodizitaet, refus: r.refus };

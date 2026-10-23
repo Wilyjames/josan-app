@@ -28,8 +28,13 @@
 //  Rechnung, depuis l'écriture de cette porte.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+// 16.10.2026 · BUGS-947 — `process` n'est pas un global de l'environnement
+// lint de ce dépôt (eslint le relevait, no-undef, sur la base) : il s'importe,
+// comme les autres bancs du dépôt le font déjà.
+import process from "node:process";
 import { emptyBlock } from "../../../lib/woche.js";
 import { clean } from "../../../lib/format.js";
 import { baustellenDerWoche } from "../rechnung.js";
@@ -68,7 +73,7 @@ describe("l'ancre : la source d'aujourd'hui porte bien l'expression que ce banc 
     const source = readFileSync(HOOKS_JS, "utf8");
     const debut = source.indexOf("const reAufGleicheBaustellen = (e) => {");
     expect(debut, "la porte a changé de nom ou disparu — ce banc teste sa forme, à reprendre").toBeGreaterThan(-1);
-    const corps = source.slice(debut, debut + 400);
+    const corps = koerperAb(source, debut);
     expect(corps).toContain("const anr = clean(e && (e.anrs || [])[0]);");
     expect(corps).not.toContain("e.anr ||"); // l'ancienne lecture ne doit plus y être
   });

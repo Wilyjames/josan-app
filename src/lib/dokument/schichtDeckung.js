@@ -56,6 +56,15 @@ function teilErgebnis(e, dossierVon) {
     fehlend: [{ art: "beleg", text: "Ausnahme genehmigt: der Nachweis fehlt trotzdem" }] };
   if (e.deckende.length > 1) return { ergebnis: DECKUNG.KONFLIKT,
     fehlend: [{ art: "konflikt", text: "Zwei Nachweise beanspruchen dieselbe Leistung" }] };
+  // 16.10.2026 · BUGS-947 (L05, cause S159-8 chez L09) — UN REFUS TRANCHE N'EST
+  // PAS UNE ABSENCE. Depuis que le Postfach sort les refus de `deckende` et
+  // les nomme dans `abgelehnte` (postfach.js), le lecteur doit les lire la :
+  // `fehlt` dit « on ne sait pas », `abgelehnt` dit « quelqu'un a decide ».
+  // La garde `!e.deckende.length` n'est pas decorative : un refus A COTE d'un
+  // Nachweis valable ne doit pas faire dire « refuse » a une prestation couverte.
+  if (!e.deckende.length && e.abgelehnte && e.abgelehnte.length) {
+    return { ergebnis: DECKUNG.ABGELEHNT, fehlend: [{ art: "annahme", text: "Vom LN-Management abgelehnt" }] };
+  }
   switch (e.stand) {
     case ERWARTUNG_STAND.GEDECKT: return { ergebnis: DECKUNG.GEDECKT, fehlend: [] };
     case ERWARTUNG_STAND.PRUEFUNG_ERWARTET: {
@@ -131,14 +140,44 @@ export function schichtDeckung({ erwartungen = null, dossiers = null, zeiger = n
     else if (t > grenze) spaeter.push(d);
     else bekannt.push(d);
   }
+  //  BUGS-947/S056-2 — UN LIEN FERME APRES LE STICHTAG ETAIT VALABLE CE
+  //  JOUR-LA. Le filtre ne retenait que la date de POSE ; le Zeiger gardait
+  //  son `geschlossenAm`, et `postfach.deckung` l'ecartait ensuite par
+  //  `zeigerOffen`. Un rattachement pose avant le Stichtag et ferme apres
+  //  disparaissait donc de la lecture « ce qui etait connu ce jour-la », et la
+  //  couverture a cette date sortait SOUS-ESTIMEE. La fermeture posterieure
+  //  est donc retiree pour cette lecture-la, et pour elle seule : `mitSpaeter`
+  //  continue de voir les Zeiger tels qu'ils sont aujourd'hui.
   const zeigerDamals = zeiger == null ? null : (Array.isArray(zeiger) ? zeiger : []).map(normZeiger).filter(Boolean)
-    .filter((z) => grenze == null || !z.gesetztAm || new Date(z.gesetztAm).getTime() <= grenze);
+    .filter((z) => grenze == null || !z.gesetztAm || new Date(z.gesetztAm).getTime() <= grenze)
+    .map((z) => {
+      if (grenze == null || !z.geschlossenAm) return z;
+      const zu = new Date(z.geschlossenAm).getTime();
+      return Number.isNaN(zu) || zu <= grenze ? z : { ...z, geschlossenAm: null };
+    });
 
   // Le Postfach juge ; on lui demande trois fois quand la date compte : ce
   // qui était connu, ce qui l'aurait été si la réception inconnue avait été
   // à temps, et ce qui est arrivé ensuite (pour le NOMMER, jamais le compter).
+  //  BUGS-947/S056-4 — UN LIEN SANS DATE DE POSE N'EST PAS UN LIEN QUI
+  //  EXISTAIT. Le filtre laissait passer `!z.gesetztAm` comme s'il avait ete
+  //  pose avant le Stichtag. Or la maison traite l'inconnu autrement partout
+  //  ailleurs : un dossier dont la reception est inconnue rend
+  //  « nicht bewertet » et NE COMPTE PAS comme present. Les deux cas se
+  //  jugeaient donc differemment pour une seule et meme ignorance. Les Zeiger
+  //  sans date forment donc un groupe « incertain », et une Schicht qu'eux
+  //  seuls couvrent sort « nicht bewertet », comme pour un dossier.
+  const zeigerSicher = zeigerDamals == null ? null
+    : zeigerDamals.filter((z) => grenze == null || z.gesetztAm);
+  const zeigerUnklar = zeigerDamals == null ? []
+    : zeigerDamals.filter((z) => grenze != null && !z.gesetztAm);
+
   const jetzt = postfachDeckung(erwartungen, [...bekannt, ...unbekannt], { ausnahmen, zeiger: zeigerDamals });
   const nurBekannt = grenze == null ? jetzt : postfachDeckung(erwartungen, bekannt, { ausnahmen, zeiger: zeigerDamals });
+  //  La meme lecture SANS les liens incertains : c'est l'ecart entre les deux
+  //  qui dit « on ne sait pas », et rien d'autre.
+  const ohneUnklare = grenze == null || !zeigerUnklar.length
+    ? nurBekannt : postfachDeckung(erwartungen, bekannt, { ausnahmen, zeiger: zeigerSicher });
   const mitSpaeter = grenze == null ? null : postfachDeckung(erwartungen, [...bekannt, ...unbekannt, ...spaeter], { ausnahmen, zeiger });
   const dossierVon = new Map(dossiers.filter(Boolean).map((d) => [d.id, d]));
   const unbekanntIds = new Set(unbekannt.map((d) => d.id));
@@ -151,6 +190,14 @@ export function schichtDeckung({ erwartungen = null, dossiers = null, zeiger = n
     if (grenze != null && nurUnbekannt.length && teil.ergebnis !== DECKUNG.GEDECKT) {
       teil = { ergebnis: DECKUNG.NICHT_BEWERTET,
         fehlend: [{ art: "eingang", text: "Eingangsdatum unbekannt: ob der Nachweis damals vorlag, ist nicht bekannt" }] };
+    }
+    //  BUGS-947/S056-4 — l'ecart cause par un lien sans date de pose.
+    if (grenze != null && zeigerUnklar.length && teil.ergebnis !== DECKUNG.NICHT_BEWERTET) {
+      const ohne = teilErgebnis(ohneUnklare.erwartungen[i], dossierVon);
+      if (ohne.ergebnis !== teil.ergebnis) {
+        teil = { ergebnis: DECKUNG.NICHT_BEWERTET,
+          fehlend: [{ art: "zeiger", text: "Zuordnung ohne Datum: ob sie zum Stichtag schon bestand, ist nicht bekannt" }] };
+      }
     }
     const spaeterDeckend = mitSpaeter
       ? mitSpaeter.erwartungen[i].deckende.filter((id) => spaeter.some((d) => d.id === id)) : [];
@@ -180,8 +227,17 @@ export function schichtDeckung({ erwartungen = null, dossiers = null, zeiger = n
   else if (zaehle(DECKUNG.KONFLIKT)) gesamt = DECKUNG.KONFLIKT;
   else if (gedeckt === ergebnisse.length) gesamt = DECKUNG.GEDECKT;
   else if (gedeckt === 0) {
+    //  BUGS-947/S056-3 — ZERO COUVERT NE VEUT PAS DIRE « IL MANQUE TOUT ».
+    //  Avec plusieurs sortes de resultats (par exemple une Schicht en
+    //  `pruefung` et une en `teilweise`), le verdict tombait sur FEHLT, qui
+    //  CACHE qu'une preuve existe ou qu'elle est en cours d'examen. L'ordre va
+    //  du plus informe au moins informe, et FEHLT ne reste que quand rien de
+    //  mieux ne s'applique.
     const arten = [...new Set(ergebnisse.map((r) => r.ergebnis))];
-    gesamt = arten.length === 1 ? arten[0] : DECKUNG.FEHLT;
+    gesamt = arten.length === 1 ? arten[0]
+      : arten.includes(DECKUNG.TEILWEISE) ? DECKUNG.TEILWEISE
+        : arten.includes(DECKUNG.PRUEFUNG) ? DECKUNG.PRUEFUNG
+          : DECKUNG.FEHLT;
   } else gesamt = DECKUNG.TEILWEISE;
 
   return {

@@ -15,6 +15,7 @@
 //  PAS. Une correction crée un nouvel événement qui pointe l'ancien.
 // ============================================================
 import { clean, euro } from "../lib/format.js";
+import { berlinTag } from "../lib/dates.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -37,7 +38,12 @@ export function konsequenzen(wirkung = {}) {
     P("kraftstoff", `Kraftstoff neu berechnet (${euro(R2(+w.kraftstoffCt / 100))})`);
   if (w.unterkunft) P("unterkunft", "Unterkunft betroffen");
   if (+w.material > 0) P("material", `${w.material} Material-Position(en) betroffen`);
-  if (w.lohnStunden != null && +w.lohnStunden !== 0)
+  // DEFAUT S068-2 — LA GARDE ET LE TEXTE NE LISAIENT PAS LE MEME NOMBRE.
+  // La condition testait la valeur EXACTE, le texte l arrondissait a deux
+  // decimales : 0,004 h passait la garde et s imprimait « 0 h im Lohn », un
+  // point de consequence qui annonce qu il n y a pas de consequence. Les deux
+  // lisent desormais le nombre arrondi.
+  if (w.lohnStunden != null && R2(+w.lohnStunden) !== 0)
     P("lohn", `${R2(w.lohnStunden) > 0 ? "+" : ""}${R2(w.lohnStunden)} h im Lohn`);
   if (w.statistik) P("statistik", "Statistik neu gerechnet");
   if (+w.ln > 0) P("ln", `${w.ln} Leistungsnachweis(e) betroffen`);
@@ -180,7 +186,18 @@ export function bezugText(ereignis) {
  */
 export function verlaufSuchen(eintraege = [], { akteur, bereich, von, bis, text, betrifft } = {}) {
   const n = (s) => clean(s).toLowerCase();
-  const tag = (d) => String(d || "").slice(0, 10);
+  // DEFAUTS S068-1 et S068-3 — DIX CARACTERES D UN HORODATAGE UTC NE SONT PAS
+  // UN JOUR. `e.ts` est un horodatage ISO en UTC : une entree de 01:30 a
+  // Berlin le 05.10 s ecrit « 2026-10-04T23:30… », et le decoupage a dix
+  // rendait le 04. Une recherche « du 05 au 05 » ne la trouvait donc pas, et
+  // une recherche qui ne trouve pas fait conclure que le fait n existe pas.
+  // Un horodatage se traduit en JOUR DE BERLIN (par Intl, jamais un decalage
+  // ecrit a la main) ; un jour deja ecrit en clair se garde tel quel.
+  const tag = (d) => {
+    const t = String(d == null ? "" : d).trim();
+    if (!t) return "";
+    return t.length > 10 ? (berlinTag(t) || t.slice(0, 10)) : t.slice(0, 10);
+  };
   return (eintraege || []).filter((e) => {
     if (!e) return false;
     if (akteur && !n(e.akteur).includes(n(akteur))) return false;

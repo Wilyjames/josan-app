@@ -18,8 +18,11 @@ const TYP_WORT = {
 };
 
 export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toast, akteur,
-  drole = "einsatzleiter" }) {
-  const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole);
+  drole = "einsatzleiter", schreibRechte = null }) {
+  // BUGS-947 S131-5 / S131-7 : le droit se juge avec la SURCHARGE, comme chez
+  // le parent. Sans `schreibRechte`, un droit retire dans les Stammdaten
+  // laissait l ecran ouvrir et rouvrir des cas.
+  const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole, schreibRechte);
   const offen = probleme.filter((p) => p.status === "offen");
   const geklaert = probleme.filter((p) => p.status !== "offen");
   const fgVon = (id) => fahrgemeinschaften.find((f) => f.id === id);
@@ -69,7 +72,13 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
               <span className="w150 dchip"><span className="wchip red">{tt(TYP_WORT[p.typ] || p.typ)}</span></span>
               <span className="grow">{p.text}
                 {fg ? <span className="fns drow-sub">🚗 {fg.baustelle} {tt("am")} {fg.datum}</span> : null}</span>
-              <button className="linkbtn no-print" data-anker="fg-problem-klaeren" data-id={p.id} onClick={() => klaeren(p)}>✓ {tt("klären")}</button>
+              {/* BUGS-947 S131-7 : « klären » n avait AUCUN controle de droit,
+                  alors que « wieder öffnen » en avait un. Clarifier un cas est
+                  une ecriture, et la porte `fgProblemRepository` la refuse deja
+                  (torWache) : l ecran ne doit pas offrir un geste qui sera
+                  refuse. */}
+              {darfIchSchreiben &&
+                <button className="linkbtn no-print" data-anker="fg-problem-klaeren" data-id={p.id} onClick={() => klaeren(p)}>✓ {tt("klären")}</button>}
             </div>);
         })}
         {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}

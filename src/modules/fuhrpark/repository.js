@@ -63,8 +63,8 @@ const fpMelden = (n) => notificationsRepository.sende(n)
 /** Trace best-effort : un journal muet ne fait jamais échouer l'action. */
 async function spure(e) {
   try {
-    const { logEreignis } = await import("../../lib/verlauf.js");
-    await logEreignis({ domaene: "fuhrpark", ...e });
+    const { logEreignis, ohneWarten } = await import("../../lib/verlauf.js");
+    const lauf = logEreignis({ domaene: "fuhrpark", ...e }); await ohneWarten(lauf);
   } catch (err) { console.warn("[fuhrpark] Verlauf", err); }
 }
 
@@ -416,13 +416,18 @@ const kv = {
     // Seule une période OUVERTE déplace le conducteur courant (voir plus bas) :
     // une période bornée est de l'historique, elle ne retire la voiture à
     // personne — on ne prévient donc que dans le premier cas.
-    await meldeZuordnung({ fahrzeug: f, mitarbeiterId,
-      alterMaId: bisIso ? null : (f.mitarbeiterId || null),
-      akteur, von: vonIso, bis: bisIso });
     // Nur eine OFFENE Periode (bis leer) verschiebt den aktuellen Fahrer.
     const fahrzeuge = bisIso ? S.fahrzeuge
       : S.fahrzeuge.map((x) => x.id === fahrzeugId ? { ...x, mitarbeiterId: mitarbeiterId || null } : x);
     await sSet(FUHRPARK_KEY, { ...S, fahrzeuge, zuordnungen });
+    // BUGS-947 S138-4 — LA CLOCHE SONNE APRES L ECRITURE. Elle partait AVANT
+    // `sSet` : si l ecriture echouait, deux hommes avaient deja appris un
+    // changement de conducteur qui n avait pas eu lieu — l un croyait avoir
+    // rendu la voiture, l autre l attendait. Un avis ne precede jamais le fait
+    // qu il annonce.
+    await meldeZuordnung({ fahrzeug: f, mitarbeiterId,
+      alterMaId: bisIso ? null : (f.mitarbeiterId || null),
+      akteur, von: vonIso, bis: bisIso });
     // 03.09.2026 — dette des écritures muettes (n°158). Le §126 veut la
     // Zuordnung PAR PÉRIODE ; c'est elle qui dit qui roulait le jour d'une
     // amende ou d'un sinistre. Le motif (`grund`, exigé au chevauchement,
@@ -590,6 +595,11 @@ const kv = {
       fname: ereignis.fname || null,
     };
     const alt = ereignis.id && S.ereignisse.find((e) => e.id === ereignis.id);
+    // BUGS-947 S138-6 — ET LE MOIS D OU IL VIENT. La garde ne lisait que la
+    // date NEUVE : un evenement et ses frais pouvaient donc etre modifies dans
+    // un mois arrete, ou en SORTIR vers un mois ouvert — le mois clos ne
+    // disait plus ce qu il avait dit. Les deux bouts se jugent.
+    if (alt) await monatsWache(alt.datum || alt.ts, "Ereignis aus diesem Monat ändern");
     // ============================================================
     //  13.09.2026 — UNE PANNE EST UNE PANNE, QUI QUE SOIT CELUI QUI L'ECRIT.
     //
@@ -664,6 +674,8 @@ const kv = {
     await monatsWache(alt.datum || alt.ts, "Ereignis loeschen");
     await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.filter((e) => e.id !== id) });
     await spure({ aktion: "fahrzeug_ereignis_geloescht", ref: id,
+      // 18.10.2026 · train 4 — le motif exigé (l.669) traverse jusqu'à la ligne.
+      grund: clean(a.grund),
       vorher: alt ? (alt.art || alt.typ || alt.titel || null) : null, nachher: null,
       details: alt ? { fahrzeugId: alt.fahrzeugId || null, art: alt.art || alt.typ || null,
         datum: alt.datum || alt.ts || null, notiz: alt.beschreibung || alt.notiz || alt.text || null } /* 03.09 : l evenement s ecrit `beschreibung` */ : { unbekannt: true } });
@@ -696,6 +708,10 @@ const kv = {
       ereignisId: k.ereignisId || null,
     };
     const alt = k.id && S.kfzKosten.find((x) => x.id === k.id);
+    // BUGS-947 S138-6 — ET LE MOIS D OU ELLE VIENT. Meme reproche que pour
+    // l Ereignis : une ligne d argent d un mois arrete se laissait corriger,
+    // ou deplacer hors de lui.
+    if (alt) await monatsWache(alt.datum, "Kfz-Kosten aus diesem Monat ändern");
     // 17.09.2026 (Gate Sweep (7)) — la meme ligne de cout, reposee telle
     // quelle, n'est pas un second cout : ni ecriture, ni ligne de Verlauf.
     if (alt && JSON.stringify({ ...alt, ...felder }) === JSON.stringify(alt)) return alt;
@@ -745,6 +761,8 @@ const kv = {
     await monatsWache(alt.datum, "Kfz-Kosten loeschen");
     await sSet(FUHRPARK_KEY, { ...S, kfzKosten: S.kfzKosten.filter((x) => x.id !== id) });
     await spure({ aktion: "kfz_kosten_geloescht", ref: id,
+      // 18.10.2026 · train 4 — le motif exigé (l.754) traverse jusqu'à la ligne.
+      grund: clean(a.grund),
       // `kfzKostenSpeichern` écrit `bezeichnung`, jamais `titel` : le seul
       // libellé lisible par un homme manquait des deux côtés de la ligne, et
       // « VT2609-BE-FP4 Loeschprobe » se relisait « sonstiges ». Même forme
@@ -758,13 +776,18 @@ const kv = {
   },
 
   async versicherungSpeichern(v) {
+    // K035 : la couverture d'un véhicule et sa prime. `felder` recopie champ
+    // par champ ; le droit n'entre pas dans la police.
+    // BUGS-947 S138-7 : le droit passe DEVANT la garde du mois, comme chez
+    // `ereignisSpeichern` et `kfzKostenSpeichern`. Dans l autre ordre, un
+    // appelant sans droit apprenait d abord qu un mois est ferme — une
+    // information de la maison rendue a qui n a rien a y ecrire. Rien n etait
+    // ecrit pour autant : seul le mot du refus etait le mauvais.
+    const rfV = fuhrparkRechtFehler(v && v.rolle, v && v.schreibRechte);
+    if (rfV) throw new Error(rfV);
     // La prime court sur une periode : c'est son DEBUT qui la range dans un
     // mois, comme la Statistik la lit.
     await monatsWache(v && (v.von || v.datum), "Versicherung speichern");
-    // K035 : la couverture d'un véhicule et sa prime. `felder` recopie champ
-    // par champ ; le droit n'entre pas dans la police.
-    const rfV = fuhrparkRechtFehler(v && v.rolle, v && v.schreibRechte);
-    if (rfV) throw new Error(rfV);
     const S = norm(await sGet(FUHRPARK_KEY, null));
     if (!v.fahrzeugId || !S.fahrzeuge.some((f)=>f.id===v.fahrzeugId)) throw new Error("Fahrzeug wählen");
     if (!clean(v.versicherungsnummer)) throw new Error("Versicherungsnummer ist Pflicht");
@@ -914,6 +937,10 @@ const kv = {
       const { logEreignis } = await import("../../lib/verlauf.js");
       await logEreignis({ domaene: "fuhrpark", aktion: "fahrzeug_geloescht",
         akteur: (typeof akteur === "string" ? akteur : null) || null, ref: id,
+        // 18.10.2026 · train 4 — le motif est Pflicht à la porte (l.888) : il
+        // TRAVERSE jusqu'à la ligne, sinon le Verlauf montre une suppression
+        // de véhicule sans son pourquoi (mesuré par le banc des 28 jours).
+        grund: clean(grund),
         vorher: fz.kennzeichen || null, nachher: null, details: { geloescht } });
     } catch { /* le journal ne bloque jamais la suppression */ }
     return { id, geloescht };
@@ -974,6 +1001,8 @@ const kv = {
     if (!alt) return { id, schon: true };
     await sSet(FUHRPARK_KEY,{...S,versicherungen:(S.versicherungen||[]).filter((x)=>x.id!==id)});
     await spure({ aktion: "versicherung_geloescht", ref: id,
+      // 18.10.2026 · train 4 — le motif exigé (l.988) traverse jusqu'à la ligne.
+      grund: clean(a.grund),
       // `versicherungSpeichern` écrit `versicherungsnummer`, `von` et `bis` —
       // jamais `gesellschaft`/`nummer`/`gueltigBis`, que seuls d'anciens
       // enregistrements importés portent. La ligne sortait donc vide : on
@@ -1035,7 +1064,7 @@ const kv = {
   // ---------- Wortlaut 23.07 (6)+(7) : FAHRZEUGPOSTFACH ----------
   //  Chaque voiture a son Postfach : TOUS ses documents uploadés (Übergabe-
   //  protokoll scanné, Fahrzeugschein, Versicherung, TÜV, Rechnungen …).
-  async fahrzeugDokumentAnlegen({ fahrzeugId, art, titel, dateiId, dateiName, wer,
+  async fahrzeugDokumentAnlegen({ fahrzeugId, art, titel, dateiId, dateiName, wer, maId = null, maName = null,
     rolle = null, schreibRechte = null, clientRequestId = null }) {
     const rfD = fuhrparkRechtFehler(rolle, schreibRechte); // K035
     if (rfD) throw new Error(rfD);
@@ -1056,7 +1085,7 @@ const kv = {
     const neu = { id: uid(), fahrzeugId, art: clean(art) || "sonstiges",
       titel: clean(titel) || clean(dateiName) || "Dokument",
       dateiId, dateiName: clean(dateiName) || null, clientRequestId: ruf,
-      wer: clean(wer) || null, ts: new Date().toISOString() };
+      wer: clean(wer) || null, maId: clean(maId) || null, maName: clean(maName) || null, ts: new Date().toISOString() };
     await sSet(FUHRPARK_KEY, { ...S, dokumente: [...(S.dokumente || []), neu] });
     // 03.09.2026 — dette des écritures muettes (n°158) : `fahrzeugDokument-
     // Loeschen` traçait déjà le retrait d'une pièce (A10) ; son DÉPÔT non. Le
@@ -1148,6 +1177,12 @@ const kv = {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const alt = (S.fahrzeugAnfragen || []).find((a) => a.id === id);
     if (!alt) throw new Error("Anfrage nicht gefunden");
+    // 17.10.2026 (BUGS-947 · train 4, D1) — LA MEME REPONSE REPOSEE N'EST PAS
+    // UNE SECONDE DECISION : la demande est deja close avec ce mot-la, le
+    // second clic la rend telle quelle (pas de nouveau erledigtAm, pas de
+    // seconde ligne, pas de seconde cloche chez l'homme). Une AUTRE reponse
+    // sur une demande close reste une vraie correction et passe.
+    if (alt.status === "erledigt" && (alt.antwort || null) === (clean(antwort) || null)) return alt;
     const neu = { ...alt, status: "erledigt", antwort: clean(antwort) || null, erledigtAm: new Date().toISOString() };
     await sSet(FUHRPARK_KEY, { ...S, fahrzeugAnfragen: S.fahrzeugAnfragen.map((a) => (a.id === id ? neu : a)) });
     // 03.09.2026 — dette des écritures muettes (n°158) : clore la demande d'un
@@ -1374,22 +1409,26 @@ const kv = {
     // signalee par l'homme qui est devant la voiture ; le Fuhrpark, lui, la
     // decouvrait en ouvrant son ecran. Identifiant determine par l'evenement :
     // une cloche par panne, jamais deux.
-    try {
-      await notificationsRepository.sende({
-        id: `panne:${neu.id}`, an: "dispo:fuhrpark", typ: "fahrzeug_panne",
-        prioritaet: "wichtig", titel: "Panne gemeldet",
-        text: `${fz.kennzeichen || "—"} · ${clean(beschreibung)}`
-          + (neu.meldungVon ? ` — ${neu.meldungVon}` : ""),
-        ziel: { view: "fzereignis" },
-      });
-    } catch (e) { console.warn("[fuhrpark] Glocke Panne", e); }
+    // BUGS-947 R1-27 — UNE PANNE, UNE CLOCHE. Deux envois partaient vers
+    // `dispo:fuhrpark` pour le MEME fait : `sende` sous l id `panne:<id>` et
+    // `typ: "fahrzeug_panne"`, puis `fpMelden` sous `fz-panne:<id>` et
+    // `typ: "fz_panne"` — deux cles, donc deux lignes dans la file, qui ne se
+    // remplacent jamais l une l autre. Le Fuhrpark lisait la meme panne deux
+    // fois, et l id determinise ne protegeait plus de rien.
+    //
+    // Celle qui reste est `fz_panne` : c est le type de TOUT le cycle de la
+    // panne (geschaetzt, an_leitung, erledigt, et l avis au Mitarbeiter), donc
+    // la seule qu une file par cle peut suivre d un bout a l autre.
+    // `fahrzeug_panne` n existait que pour cet envoi-ci. Elle est ATTENDUE :
+    // `fpMelden` avale ses propres erreurs, donc l attendre ne peut pas faire
+    // echouer la panne, et la cloche est partie avant que la porte rende.
     await spure({ aktion: "panne_gemeldet", ref: neu.id, akteur: neu.meldungVon || null,
       vorher: null, nachher: neu.panneStatus,
       dateien: neu.fotoId ? [neu.fotoId] : undefined,
       details: { fahrzeugId: neu.fahrzeugId, kennzeichen: fz.kennzeichen, datum: neu.datum,
         beschreibung: neu.beschreibung, meldungVon: neu.meldungVon,
         meldungMaId: neu.meldungMaId } });
-    fpMelden({ an: "dispo:fuhrpark", typ: "fz_panne", prioritaet: "hoch",
+    await fpMelden({ an: "dispo:fuhrpark", typ: "fz_panne", prioritaet: "hoch",
       titel: "Panne gemeldet", text: `${fz.kennzeichen} · ${clean(maName) || "—"} — ${clean(beschreibung).slice(0, 90)}`,
       id: `fz-panne:${neu.id}`, ziel: { view: "fzereignis" } });
     return neu;
@@ -1397,6 +1436,18 @@ const kv = {
 
   /** Étapes du cycle : geschaetzt (kosten) → an_leitung (rechnungDateiId) → erledigt. */
   async panneStatusSetzen(id, patch) {
+    // ============================================================
+    //  BUGS-947 S138-2 — LE DROIT DEVANT LE MAGASIN, ICI AUSSI (K035).
+    //  `ereignisSpeichern`, `kfzKostenSpeichern` et `versicherungSpeichern`
+    //  portent toutes la serrure du parametre ; celle-ci, qui pose une
+    //  ESTIMATION et envoie une facture a la Leitung, n en avait aucune. La
+    //  garde de porte (`torWache("fuhrpark")`) juge la session, mais pas le
+    //  role qu un appelant NOMME — un rejeu d outbox, un chemin d ecran
+    //  perime. Comme partout : sans `rolle`, rien n est juge (le banc, le
+    //  semis et le Mitarbeiter passent comme avant).
+    // ============================================================
+    const rfP = fuhrparkRechtFehler(patch && patch.rolle, patch && patch.schreibRechte);
+    if (rfP) throw new Error(rfP);
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const alt = S.ereignisse.find((e) => e.id === id);
     if (!alt) throw new Error("Ereignis nicht gefunden");
@@ -1419,10 +1470,19 @@ const kv = {
     // AUDIT 24.07 : `+null` vaut 0, donc une panne SANS chiffrage passait pour
     // « estimée à 0 € » et pouvait être remontée à la direction telle quelle.
     // On exige une valeur réellement saisie.
-    const kostenJetzt = patch && patch.kosten != null ? patch.kosten : alt.kosten;
-    if (status === "an_leitung" && !(kostenJetzt != null && +kostenJetzt >= 0))
+    // BUGS-947 S138-3 — ET LA CHAINE VIDE NON PLUS. Le n°34 a ferme `+null`
+    // et `+""` pour `geschaetzt` (deux lignes plus haut) et a laisse la MEME
+    // porte ouverte pour `an_leitung` : avec `kosten: ""`, `kostenJetzt` vaut
+    // "" — qui n est pas `null` — et `+"" >= 0` passe. La facture partait a la
+    // Leitung pour une panne sans chiffrage, et `kosten: +""` y ecrivait 0 €.
+    // Un patch `kosten: null` ecrivait 0 pour la meme raison (`"kosten" in
+    // patch` est vrai). Un champ vide n est pas un montant : on n ecrit la
+    // valeur que si elle en est une.
+    const leer = (v) => v == null || v === "";
+    const kostenJetzt = patch && !leer(patch.kosten) ? patch.kosten : alt.kosten;
+    if (status === "an_leitung" && !(!leer(kostenJetzt) && +kostenJetzt >= 0))
       throw new Error("Zuerst die Kosten schätzen");
-    const neu = { ...alt, ...("kosten" in (patch || {}) ? { kosten: +patch.kosten } : {}),
+    const neu = { ...alt, ...("kosten" in (patch || {}) && !leer(patch.kosten) ? { kosten: +patch.kosten } : {}),
       ...(patch?.rechnungDateiId ? { rechnungDateiId: patch.rechnungDateiId, rechnungDateiName: patch.rechnungDateiName || null } : {}),
       ...(status ? { panneStatus: status } : {}) };
     await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.map((e) => (e.id === id ? neu : e)) });

@@ -72,8 +72,8 @@ describe("R26 · A1 — LES DROITS DU LIEU", () => {
     }
     expect(await sGet("state:wa", null), "un refus n'écrit rien").toEqual({ "KW33|0|0": { gemeldet: "Anna" } });
     for (const grund of [undefined, "", "   ", null]) {
-      await expect(dashboardsZuruecksetzen({ wer: "Wilfrid", grund })).rejects.toThrow(/Grund ist Pflicht/);
-      await expect(adminProtokolleLoeschen({ wer: "Wilfrid", grund })).rejects.toThrow(/Grund ist Pflicht/);
+      await expect(dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund })).rejects.toThrow(/Grund ist Pflicht/);
+      await expect(adminProtokolleLoeschen({ rolle: "master",  wer: "Wilfrid", grund })).rejects.toThrow(/Grund ist Pflicht/);
     }
     expect(await dashboardResetAudit(), "et aucune trace d'un acte qui n'a pas eu lieu").toEqual([]);
     expect(await sGet(EVENTLOG_KEY, null), "le journal est intact").toHaveLength(1);
@@ -97,14 +97,14 @@ describe("R26 · A2 — UN CHIFFRE SUIVI DE BOUT EN BOUT", () => {
     expect(photo.version).toBe(2);
     expect(photo.erstelltAm, "et sa date").toBeTruthy();
 
-    await dashboardsZuruecksetzen({ wer: "Wilfrid", grund: "fin de recette" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "fin de recette" });
     const apres = await lire();
     expect(apres.anspruch, "le DROIT se paramètre : il reste").toBe(30);
     expect(apres.uebertrag).toBe(5);
     expect(apres.genommen, "ce qui a été CONSOMMÉ part").toBe(0);
 
     expect(backupPruefen(photo)).toBe(null);
-    await backupWiederherstellen(photo);
+    await backupWiederherstellen(photo, { rolle: "master" });
     expect(await lire(), "et la photo le rend au jour près").toEqual({ jahr: 2026, anspruch: 30, uebertrag: 5, genommen: 12 });
   });
 
@@ -126,7 +126,7 @@ describe("R26 · A3 — LE CYCLE DE VIE D'UNE PHOTO", () => {
     expect(backupDateiname(bk.erstelltAm), "son nom porte sa date").toMatch(/^josan-backup_\d{4}-\d{2}-\d{2}_\d{4}\.json$/);
     expect(backupPruefen(bk), "elle passe la porte").toBe(null);
     await sSet("state:wa", {});
-    await backupWiederherstellen(bk);
+    await backupWiederherstellen(bk, { rolle: "master" });
     expect(await sGet("state:wa", null), "elle rend l'état").toEqual({ "KW33|0|0": { gemeldet: "Anna" } });
     // PÉRIMÉE : le même fichier, un autre format de la maison.
     expect(backupPruefen({ ...bk, version: 1 })).toMatch(/Backup-Version 1, erwartet 2/);
@@ -150,7 +150,7 @@ describe("R26 · A4 — LES DÉCLENCHEURS", () => {
   it("⑦ …et les trois gestes n'écrivent QUE sur demande explicite, chacun avec sa trace", async () => {
     const ecrits = [];
     setzeSchreibBeobachter((k) => ecrits.push(k));
-    await dashboardsZuruecksetzen({ wer: "Wilfrid", grund: "fin de recette" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "fin de recette" });
     expect(ecrits, "la photo de sécurité passe AVANT le ménage").toContain(AUTO_RESET_BACKUP_KEY);
     expect(ecrits.indexOf(AUTO_RESET_BACKUP_KEY)).toBeLessThan(ecrits.indexOf("state:admin_reset_audit"));
   });
@@ -163,9 +163,9 @@ describe("R26 · A6 — LA RÉPÉTITION", () => {
     const b = await sammleBackup();
     expect(b.keys, "deux photos du même instant portent la même chose").toEqual(a.keys);
 
-    const r1 = await backupWiederherstellen(a);
+    const r1 = await backupWiederherstellen(a, { rolle: "master" });
     const etat1 = await sGet("state:verwaltung", null);
-    const r2 = await backupWiederherstellen(a);
+    const r2 = await backupWiederherstellen(a, { rolle: "master" });
     // 12.10.2026 · n°484 — CE QUI DOIT ÊTRE IDEMPOTENT EST LE MONDE RENDU, et
     // il l'est (la ligne suivante le mesure au contenu). Le seul nombre qui
     // peut bouger d'une unité est le COMPTE DE CLEFS TOUCHÉES, et sa cause est
@@ -181,9 +181,9 @@ describe("R26 · A6 — LA RÉPÉTITION", () => {
     expect(Math.abs(g2 - g1), "au plus une tranche de journal née entre les deux").toBeLessThanOrEqual(1);
     expect(await sGet("state:verwaltung", null), "et l'état ne bouge plus").toEqual(etat1);
 
-    await dashboardsZuruecksetzen({ wer: "Wilfrid", grund: "un" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "un" });
     const filet = await sGet(AUTO_RESET_BACKUP_KEY, null);
-    await dashboardsZuruecksetzen({ wer: "Wilfrid", grund: "deux, je refais pour être sûr" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "deux, je refais pour être sûr" });
     const filet2 = await sGet(AUTO_RESET_BACKUP_KEY, null);
     expect(filet2.erstelltAm, "R26 ⒜ : la photo PLEINE reste, le second clic ne l'écrase pas").toBe(filet.erstelltAm);
     expect(filet2.keys["state:wa"], "…et elle porte encore la vraie vie").toEqual({ "KW33|0|0": { gemeldet: "Anna" } });
@@ -210,7 +210,7 @@ describe("R26 · A10 — ORPHELINS ET CASCADES", () => {
     const photo = await sammleBackup();
     await sSet("plan:index", ["KW33", "KW40"]);
     await sSet("plan:week:KW40", { tag: "KW40", monday: "2026-09-28", blocks: [{ id: "b9" }] });
-    const r = await backupWiederherstellen(photo);
+    const r = await backupWiederherstellen(photo, { rolle: "master" });
     expect(await sGet("plan:index", null)).toEqual(["KW33"]);
     expect(await sGet("plan:week:KW40", null), "elle ne survit pas hors de son index").toBe(null);
     expect(r.entfernteWochen, "…et la restauration DIT combien elle a retirées").toBe(1);
@@ -242,7 +242,7 @@ describe("R26 · A10 — ORPHELINS ET CASCADES", () => {
   });
 
   it("⑫ …et rien n'est laissé à `null` : chaque clé du périmètre porte une forme que les vues savent lire", async () => {
-    await dashboardsZuruecksetzen({ wer: "Wilfrid", grund: "recette finie" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "recette finie" });
     for (const k of STATE_KEYS) {
       const v = await sGet(k, null);
       expect(v, `${k} ne doit jamais être null après une remise à zéro`).not.toBe(null);
@@ -260,13 +260,13 @@ describe("R26 · A11 — L'ARGENT", () => {
     expect(ZUSATZ_BACKUP_KEYS, "…et ils sont hors de la portée d'un reset").toContain("state:lohnsaetze");
     expect(STATE_KEYS).not.toContain("state:lohnsaetze");
 
-    await dashboardsZuruecksetzen({ wer: "Wilfrid", grund: "recette" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "recette" });
     expect(await sGet("state:lohnsaetze", null), "le bouton « tableaux » ne les touche pas").toEqual(taux);
     await werksReset("Wilfrid", "master");
     expect(await sGet("state:lohnsaetze", null), "la sortie d'usine non plus").toEqual(taux);
 
     await sSet("state:lohnsaetze", { loehne: { m1: 0.01 } });
-    await backupWiederherstellen(photo);
+    await backupWiederherstellen(photo, { rolle: "master" });
     expect(await sGet("state:lohnsaetze", null), "et la photo les rend au centime").toEqual(taux);
   });
 
@@ -283,7 +283,7 @@ describe("R26 · A12 — LE TEMPS", () => {
     for (const k of Object.keys(MEM)) delete MEM[k];
     const ordre = [];
     setzeSchreibBeobachter((k) => ordre.push(k));
-    await backupWiederherstellen(photo);
+    await backupWiederherstellen(photo, { rolle: "master" });
     const pos = (k) => ordre.indexOf(k);
     expect(pos("file:f1"), "le blob avant son index").toBeLessThan(pos("state:fileindex"));
     expect(pos("chat:konv:k1"), "la conversation avant le sien").toBeLessThan(pos("state:chatindex"));
@@ -315,7 +315,7 @@ describe("R26 · A12 — LE TEMPS", () => {
     await sSet("state:antraege", [{ id: "a1" }, { id: "a2-daujourdhui" }]);
     await sSet("plan:index", ["KW33", "KW44"]);
     await sSet("plan:week:KW44", { tag: "KW44" });
-    const r = await backupWiederherstellen(passe);
+    const r = await backupWiederherstellen(passe, { rolle: "master" });
     expect(await sGet("state:antraege", null), "le présent cède : c'est l'état de la photo").toEqual([{ id: "a1", maId: "m1", tage: 3 }]);
     expect(r.wochen).toBe(1);
     expect(r.entfernteWochen, "et le compte rendu dit ce qu'il a retiré").toBe(1);
@@ -326,7 +326,7 @@ describe("R26 · A12 — LE TEMPS", () => {
 // ------------------------------------------------------------
 describe("R26 · A13 — LA TRACE", () => {
   it("⑰ chaque geste laisse QUI, QUAND et sa PORTÉE ; le journal survit à ce qui le vide", async () => {
-    await dashboardsZuruecksetzen({ wer: "Wilfrid Nya", grund: "recette terminée" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid Nya", grund: "recette terminée" });
     const a1 = await dashboardResetAudit();
     expect(a1).toHaveLength(1);
     expect(a1[0]).toMatchObject({ aktion: "dashboards_zurueckgesetzt", wer: "Wilfrid Nya", grund: "recette terminée" });
@@ -334,7 +334,7 @@ describe("R26 · A13 — LA TRACE", () => {
     expect(a1[0].bereiche, "portée : combien de magasins").toBeGreaterThan(0);
     expect(a1[0].backupAm, "et la photo à laquelle revenir").toBeTruthy();
 
-    await adminProtokolleLoeschen({ wer: "Wilfrid Nya", grund: "purge annuelle" });
+    await adminProtokolleLoeschen({ rolle: "master",  wer: "Wilfrid Nya", grund: "purge annuelle" });
     const a2 = await dashboardResetAudit();
     expect(a2, "l'audit des remises à zéro SURVIT à l'effacement des protocoles (Q48)").toHaveLength(2);
     const journal = await sGet(EVENTLOG_KEY, []);
@@ -345,7 +345,7 @@ describe("R26 · A13 — LA TRACE", () => {
   it("⑱ la restauration laisse sa trace, avec ce qu'elle a écrit et d'où venait la photo", async () => {
     const photo = await sammleBackup();
     await sSet(EVENTLOG_KEY, []);
-    const r = await backupWiederherstellen(photo);
+    const r = await backupWiederherstellen(photo, { rolle: "master" });
     const journal = await sGet(EVENTLOG_KEY, []);
     const spur = journal.find((e) => e.aktion === "backup_wiederhergestellt");
     expect(spur, "n158 : aucune décision sans trace").toBeTruthy();
@@ -358,12 +358,12 @@ describe("R26 · A13 — LA TRACE", () => {
     const retour = await letztesResetBackup();
     expect(retour, "la photo se retrouve").toBeTruthy();
     expect(retour.quelle, "…et elle dit d'où elle vient").toBe(WERKSRESET_BACKUP_KEY);
-    await letztesResetBackupWiederherstellen();
+    await letztesResetBackupWiederherstellen({ rolle: "master" });
     expect(await sGet("plan:index", null), "le monde d'avant revient").toEqual(["KW33"]);
     // Aucune photo nulle part : le refus dit la vérité, il ne nomme pas une seule clé.
     await sSet(WERKSRESET_BACKUP_KEY, null); await sSet(AUTO_RESET_BACKUP_KEY, null);
     expect(await letztesResetBackup()).toBe(null);
-    await expect(letztesResetBackupWiederherstellen()).rejects.toThrow(/weder von einer Zurücksetzung noch vom Werksreset/);
+    await expect(letztesResetBackupWiederherstellen({ rolle: "master" })).rejects.toThrow(/weder von einer Zurücksetzung noch vom Werksreset/);
   });
 });
 
@@ -386,7 +386,7 @@ describe("R26 · A14 — LE POIDS", () => {
     expect(dauer, `la photo complète en ${dauer} ms`).toBeLessThan(8000);
     // …et elle se relit entière.
     for (const k of Object.keys(MEM)) delete MEM[k];
-    const r = await backupWiederherstellen(bk);
+    const r = await backupWiederherstellen(bk, { rolle: "master" });
     expect(r.wochen).toBe(40);
     expect((await sGet("file:f60", null)).data.length).toBe(4096);
   }, 30000);
@@ -434,7 +434,7 @@ describe("R26 · A15 — SES CLAUSES DU WORTLAUT, UNE PAR UNE", () => {
         configurable: true, enumerable: true,
         get: () => undefined, set: () => { throw new Error("Quota überschritten"); },
       });
-      await backupWiederherstellen(photo);
+      await backupWiederherstellen(photo, { rolle: "master" });
     } catch (e) { err = e; }
     finally { delete MEM["state:fileindex"]; }
     expect(err, "la restauration coupée JETTE").toBeTruthy();
@@ -493,7 +493,7 @@ describe("R26 · TRANSVERSAL — concurrence, intégrité, panne, répétition, 
           configurable: true, enumerable: true,
           get: () => undefined, set: () => { throw new Error("Netz weg"); },
         });
-        await backupWiederherstellen(photo);
+        await backupWiederherstellen(photo, { rolle: "master" });
       } catch (e) { err = e; }
       finally { delete MEM[cible]; }
       expect(err, `${cible} : la coupure se dit`).toBeTruthy();
@@ -521,7 +521,7 @@ describe("R26 · TRANSVERSAL — concurrence, intégrité, panne, répétition, 
     const verrou = { "2026-07": { gesperrt: true, wer: "Wilfrid" } };
     expect(ZUSATZ_BACKUP_KEYS, "il est photographié…").toContain("state:monatsabschluss");
     expect(STATE_KEYS, "…et hors de la portée d'un reset").not.toContain("state:monatsabschluss");
-    await dashboardsZuruecksetzen({ wer: "Wilfrid", grund: "recette" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "recette" });
     expect(await sGet("state:monatsabschluss", null), "le verrou survit au bouton « tableaux »").toEqual(verrou);
     // TRANCHÉ LE 03.09.2026 — LA FRONTIÈRE, PROUVÉE DES DEUX CÔTÉS. Le second
     // bouton de la même carte, lui, l'emporte : `state:monatsabschluss` figure
@@ -541,7 +541,7 @@ describe("R26 · TRANSVERSAL — concurrence, intégrité, panne, répétition, 
     expect(await sGet("state:monatsabschluss", null),
       "doctrine tranchée le 03.09 : une clôture est une SAISIE, la sortie d'usine l'emporte").toEqual({});
     // Et l'acte reste réversible : la photo prise juste avant le rend.
-    await backupWiederherstellen(photo);
+    await backupWiederherstellen(photo, { rolle: "master" });
     expect(await sGet("state:monatsabschluss", null), "le filet du Werksreset le rend").toEqual(verrou);
   });
 
@@ -550,7 +550,7 @@ describe("R26 · TRANSVERSAL — concurrence, intégrité, panne, répétition, 
     await werksReset("Wilfrid", "master");
     expect(await sGet("state:notifv2", null), "les notifications de test partent").toEqual([]);
     expect(await sGet("state:notifstatus", null)).toEqual({});
-    await backupWiederherstellen(photo);
+    await backupWiederherstellen(photo, { rolle: "master" });
     expect(await sGet("state:notifv2", null), "et la photo les rend").toEqual([{ id: "n1", text: "Schicht morgen" }]);
   });
 });

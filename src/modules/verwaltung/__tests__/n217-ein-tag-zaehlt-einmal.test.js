@@ -21,6 +21,7 @@
 //  compte plus nulle part. Les deux sens sont gelés ici.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { koerperAb } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { verwaltungRepository } from "../repository.js";
@@ -166,7 +167,9 @@ describe("n217 · KETTE — approbation → compte → solde, aller et retour", 
       .replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
     const i = src.indexOf("urlaubVerbuchen({maId:m.id");
     expect(i, "la porte d'approbation existe").toBeGreaterThan(0);
-    const bloc = src.slice(i, i + 600);
+    // La chaine .then/.catch porte les claims APRES l objet d arguments :
+    // la fenetre court jusqu a la fermeture du gestionnaire.
+    const bloc = src.slice(i, src.indexOf("};", i) + 2);
     expect(bloc, "le cas zéro-jour est distingué").toMatch(/schonGedeckt/);
     expect(bloc, "et il se dit à l'écran, dans la langue du profil")
       .toMatch(/Tage schon durch anderen Urlaub gezählt — 0 abgezogen/);

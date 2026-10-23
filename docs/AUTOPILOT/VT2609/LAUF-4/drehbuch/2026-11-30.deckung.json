@@ -571,7 +571,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben"
+    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben"
    },
    "deckt": [
     "ansicht:abweichungen",
@@ -580,7 +580,7 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Lohnbuchhaltung essaie nichtkonformitaetenRepository.massnahmeHinzufuegen depuis « Abweichungen & Maßnahmen » : refusé.",
+   "text": "Lohnbuchhaltung essaie nichtkonformitaetenRepository.massnahmeHinzufuegen depuis « Abweichungen & Maßnahmen » : refusé. (18.10.2026 : la porte vit dans le domaine « Maßnahmen zu Nichtkonformitäten erfassen & melden », decision Q4/train 4 ; le refus porte son label)",
    "rezept": {
     "anker": [
      "nk.geste.massnahme"

@@ -138,7 +138,9 @@ describe("KONF2 · S08 ② SOURCE — les DEUX écrans du Lohn-Monat disent la m
       expect(A, `l'écran legacy a perdu ${wort}`).toContain(ohneRaum(wort));
     }
     // Les deux rendent le TOTAL d'abord, sa composition ensuite.
-    expect(BEREICH).toMatch(/\{eur\(h\.satz\)\}\/h/);
+    // 16.10.2026 : la machine i18n (complete-i18n.cjs) a enrôlé le « /h » nu
+    // du module en tt("/h") — les MOTS affichés ne bougent pas, la source si.
+    expect(BEREICH).toMatch(/\{eur\(h\.satz\)\}\{tt\("\/h"\)\}/);
     expect(APP).toMatch(/\{eurKurz\(h\.satz\)\} €\/h/);
   });
 

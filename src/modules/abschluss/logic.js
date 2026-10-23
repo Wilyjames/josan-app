@@ -523,3 +523,22 @@ export function abschlussFehlerText(e) {
   const roh = e && e.message ? e.message : String(e == null ? "" : e);
   return tt(roh);
 }
+
+// ============================================================
+//  16.10.2026 · BUGS-947 S089-2 — UNE HEURE DE TROP DANS LE NEGATIF.
+//
+//  L'écart du mois (« lohn.netMin » du Schnappschuss) s'écrivait, à l'écran,
+//  `Math.floor(min / 60)` d'un côté et `Math.abs(min) % 60` de l'autre.
+//  `Math.floor(-30 / 60)` vaut -1 : une demi-heure en moins se lisait donc
+//  « -1:30 », une heure et demie en moins, et -90 min se lisait « -2:30 ».
+//  C'est le chiffre qui est juste au-dessus du bouton qui ferme le mois.
+//
+//  Le signe se pose à part, la grandeur se divise : le négatif devient le
+//  miroir exact du positif. La règle vit en logique pure et non dans le JSX —
+//  un format d'heures est une règle, et l'écran n'est pas un endroit où un
+//  banc peut l'épingler.
+// ============================================================
+export function stundenText(min) {
+  const m = Number(min) || 0, a = Math.abs(m);
+  return `${m < 0 ? "-" : ""}${Math.floor(a / 60)}:${String(a % 60).padStart(2, "0")}`;
+}

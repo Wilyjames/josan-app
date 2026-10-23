@@ -48,11 +48,31 @@ export function leserModus(modus, fenster, pdfBreite, pdfHoehe) {
 }
 
 /** Les bornes du pinçage : jamais plus petit que la feuille entière (on ne
- *  perd pas la feuille dans un coin), jamais plus que `LESER_MAX_SKALA`. */
+ *  perd pas la feuille dans un coin), jamais plus que `LESER_MAX_SKALA` — SAUF
+ *  si l'un des zooms d'ouverture va déjà plus loin, car le pinçage ne doit
+ *  jamais rabattre ce que le lecteur vient de montrer tout seul.
+ *
+ *  BUGS-947 · S032-1 — LE PLAFOND OUBLIAIT LE ZOOM `HOEHE`. Il comptait
+ *  `LESER_MAX_SKALA` et l'échelle `BREITE`, pas celle de `HOEHE` — qui est
+ *  pourtant l'ouverture que `AUTO` choisit pour une feuille COUCHÉE sur un
+ *  appareil DEBOUT (`leserModus`). Quand `h / H` dépassait le plafond, le
+ *  lecteur s'ouvrait donc au-dessus de `max`, et le PREMIER pinçage de
+ *  l'utilisateur rabattait la feuille d'un coup — mesuré sur une feuille de
+ *  200 × 100 points à 375 × 812 px : ouverture 8,12, plafond 6, saut de 2,12
+ *  au premier doigt posé. Il faut un rapport fenêtre/page extrême pour le
+ *  voir, mais le geste est alors franchement cassé : on pince pour agrandir
+ *  et la feuille RÉTRÉCIT.
+ *
+ *  CE N'EST PAS UNE DIGUE QUI MONTE. `LESER_MAX_SKALA` vaut toujours 6, et
+ *  rien ne permet de pincer plus loin qu'avant. La ligne d'origine accordait
+ *  déjà ce même égard à `BREITE` : l'oubli portait sur `HOEHE` seule, et le
+ *  plafond redevient simplement cohérent avec les échelles que le lecteur
+ *  emploie lui-même pour ouvrir. */
 export function leserGrenzen(fenster, pdfBreite, pdfHoehe) {
   const min = leserSkala(LESER_ZOOM.SEITE, fenster, pdfBreite, pdfHoehe);
   const breite = leserSkala(LESER_ZOOM.BREITE, fenster, pdfBreite, pdfHoehe);
-  return { min, max: Math.max(LESER_MAX_SKALA, breite) };
+  const hoehe = leserSkala(LESER_ZOOM.HOEHE, fenster, pdfBreite, pdfHoehe);
+  return { min, max: Math.max(LESER_MAX_SKALA, breite, hoehe) };
 }
 
 export function leserBegrenzen(s, grenzen) {
@@ -90,4 +110,28 @@ export function leserAnsicht(modus, fenster, pdfBreite, pdfHoehe) {
  *  sur un téléphone en portrait, il se lit mieux l'appareil couché. */
 export function leserQuer(pdfBreite, pdfHoehe) {
   return num(pdfBreite) > num(pdfHoehe);
+}
+
+/** BUGS-947 · JOSAN-V2-F23 — L'INDEX DE PAGE, RAMENÉ DANS LA LISTE.
+ *
+ *  `DokumentLeser` garde la page courante dans un `useState`, borné À
+ *  L'INITIALISATION seulement. Quand l'hôte repasse une liste de pages PLUS
+ *  COURTE — une version relue du document, un aperçu qui se vide, le passage
+ *  d'un Leistungsnachweis de trois feuilles à un d'une seule — l'index reste
+ *  celui d'avant. `liste[idx]` rend alors `undefined`, la feuille devient
+ *  `null`, et `seite.bild` lève au rendu : le lecteur plein écran disparaît
+ *  sur un écran blanc, au moment précis où quelqu'un allait signer.
+ *
+ *  La borne se pose donc À L'USAGE, pas seulement à la naissance. Une liste
+ *  vide rend 0 — le lecteur a sa propre porte pour ce cas (il DIT que
+ *  l'original manque, clause 449), et un index négatif ne doit jamais
+ *  voyager. Un index absurde (NaN, négatif, non entier) retombe sur la
+ *  première page : on montre la première feuille, jamais rien.
+ */
+export function leserSeiteSicher(idx, laenge) {
+  const n = Math.max(0, Math.floor(num(laenge)));
+  const letzte = Math.max(0, n - 1);
+  const i = Math.floor(num(idx));
+  if (!(i > 0)) return 0;
+  return Math.min(i, letzte);
 }

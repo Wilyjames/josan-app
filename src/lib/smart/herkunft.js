@@ -120,9 +120,21 @@ function vonLageDimension(d) {
   const dim = d && d.dimension ? d.dimension : null;
   if (!dim) return null;
   const file = d.lage && typeof d.lage.gelesen === "boolean" ? d.lage.gelesen : null;
-  const ausFile = [DIMENSION.KOMPASS, DIMENSION.VORSCHAU, DIMENSION.RADAR, DIMENSION.KETTE].includes(dim.id);
+  //  BUGS-947/S083-4 — LA KETTE A SA PROPRE SOURCE, ET LA FENÊTRE L'IGNORAIT.
+  //  `lageFuer` compte la Kette dans `q.ketten` dès que l'hôte la donne
+  //  (lage.js l.141), et retombe sur la file à défaut. La fenêtre « d'où vient
+  //  ce nombre » nommait toujours la file, avec le `gelesen` de la file : avec
+  //  les chaînes lues mais la file non lue, elle annonçait « nicht gemessen »
+  //  et une valeur vide, pendant que la dimension affichait son compte juste à
+  //  côté. Un écran qui se contredit lui-même ne s'explique pas.
+  const ausFile = [DIMENSION.KOMPASS, DIMENSION.VORSCHAU, DIMENSION.RADAR].includes(dim.id);
   const quellen = [];
   if (ausFile) quellen.push(quelle("Gemeinsame Warteschlange", file, { zahl: dim.zahl }));
+  if (dim.id === DIMENSION.KETTE) {
+    //  Le mot est celui de la dimension elle-même (`dimensionen.js`), déjà
+    //  traduit dans les six langues : aucune clé neuve en dette.
+    quellen.push(quelle("Kette", dim.zahl != null, { zahl: dim.zahl }));
+  }
   if (dim.id === DIMENSION.ASSISTENT) {
     quellen.push(quelle("Auftragsliste dieses Geräts", dim.zahl != null, { zahl: dim.zahl }));
   }
@@ -153,7 +165,13 @@ function vonLageHorizont(d) {
       schritt(HORIZONT_WORT[h] || "Ohne Datum", zahl),
       schritt("Eine überfällige Aufgabe zählt zu heute", null),
     ],
-    grund: gelesen ? null : OHNE_ZAHL.FILE_NICHT_GELESEN,
+    //  BUGS-947/S082-7 — UNE VALEUR ABSENTE SANS UN MOT. La file lue mais
+    //  l'horizon sans nombre (`horizontZahlen` ne le porte pas, ou il n'est pas
+    //  fini) donnait `wert: null` ET `grund: null` : la fenêtre montrait un
+    //  vide sans dire pourquoi, alors que tout ce fichier existe pour nommer
+    //  l'origine d'un nombre. Un nombre qu'on n'a pas porte son motif.
+    grund: !gelesen ? OHNE_ZAHL.FILE_NICHT_GELESEN
+      : (zahl == null ? OHNE_ZAHL.KEINE_QUELLE : null),
   });
 }
 

@@ -31,6 +31,7 @@
 //  déjà pour App.jsx) : rien n'est rendu, rien n'est cliqué, aucun navigateur.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -43,7 +44,7 @@ const traduit = (mot) => LANGUES.every((l) => Object.prototype.hasOwnProperty.ca
 describe("S06 — le dialogue de refus NOMME le Nachweis qu'il va refuser", () => {
   const ABLEHNEN = (() => {
     const i = APP.indexOf('frage({titel:tt("Leistungsnachweis ablehnen?")');
-    return i > 0 ? APP.slice(i, i + 1400) : "";
+    return i > 0 ? koerperAb(APP, i) : "";
   })();
 
   it("LE DÉFAUT NE PEUT PAS REVENIR : les deux champs fantômes ont quitté CE dialogue", () => {
@@ -102,7 +103,7 @@ describe("S35 — changer le régime documentaire est une DÉCISION, pas un clic
   const bloc = () => {
     const i = APP.indexOf("const dokRegelWechseln=async(r)=>{");
     expect(i, "dokRegelWechseln doit exister").toBeGreaterThan(0);
-    return APP.slice(i, i + 1400);
+    return koerperAb(APP, i);
   };
 
   it("la bascule passe par frage() AVANT tout appel de la porte", () => {

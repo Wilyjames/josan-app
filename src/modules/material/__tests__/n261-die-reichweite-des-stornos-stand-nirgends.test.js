@@ -172,7 +172,7 @@ describe("n261 KETTE — repository → règle → repository", () => {
     let rest = zeile.menge;
     for (const b of stornoReichweite(u.bewegungen, zeile).kandidaten) {
       if (rest <= 0) break;
-      const r = await materialRepository.ausgabeStornieren(b.id, "Kampagne", "P-N261 Reichweite");
+      const r = await materialRepository.ausgabeStornieren(b.id, "Kampagne", "P-N261 Reichweite", { rolle: "material" });
       rest -= Number((r && r.rueck && r.rueck.menge) || 0);
     }
 
@@ -192,7 +192,7 @@ describe("n261 KETTE — repository → règle → repository", () => {
   it("⑨ CONTRE-ÉPREUVE — storner UNE remise ne touche pas l'autre, et l'annonce le sait", async () => {
     const u = await zweiAusgaben();
     const chris = u.bewegungen.find((b) => b.empfaenger === "Chris Tekoh");
-    await materialRepository.ausgabeStornieren(chris.id, "Kampagne", "P-N261 une seule remise");
+    await materialRepository.ausgabeStornieren(chris.id, "Kampagne", "P-N261 une seule remise", { rolle: "material" });
 
     const nach = await materialRepository.uebersicht();
     expect(nach.bewegungen.find((b) => b.empfaenger === "Bertil Bornemann").storniert,

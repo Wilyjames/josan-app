@@ -2,7 +2,7 @@
   "tag": "2026-12-01",
   "kopf": null,
   "gemessenAm": "2026-12-01T22:59:00.000Z",
-  "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-30.json (veille nommée : le calendrier n'en a pas)",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-30.json",
   "banc": {
     "gesamt": 217,
     "spielbar": 212,
@@ -29,9 +29,9 @@
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 44,
-    "gesten_ms": 34681,
-    "gesamt_ms": 34725
+    "aufbau_ms": 80,
+    "gesten_ms": 22982,
+    "gesamt_ms": 23062
   },
   "klassen": {
     "FAIL": 80,
@@ -241,21 +241,21 @@
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B02 · Anfrage 7 · OCR erroné, montant saisi prioritaire » n'est pas au journal)"
     },
     {
       "id": "2026-12-01|mitarbeiter|kraftstoff-anfrage|nr11#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B03 · Anfrage 11 · Beleg supérieur puis Betrag corrigé » n'est pas au journal)"
     },
     {
       "id": "2026-12-01|mitarbeiter|kraftstoff-anfrage|nr26#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B07 · Anfrage 26 · exact » n'est pas au journal)"
     },
     {
       "id": "2026-12-01|mitarbeiter|krank-und-checkin|M05#v3",
@@ -370,13 +370,6 @@
       "zitat": "refus attendu pour « Der Monat 2026-10 ist geschlossen. Monat wieder öffnen », obtenu « Mitarbeiter ist Pflicht »"
     },
     {
-      "id": "2026-12-01|fuhrpark|ereignis|N-VT2606-panne#v3",
-      "tor": "fuhrparkRepository.ereignisSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.ereignisse : [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"dateiId\":null,\"datu → [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"dateiId\":null,\"datu) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.ereignisse : [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"dateiId\":null,\"datu → [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"dateiId\":null,\"datu)"
-    },
-    {
       "id": "2026-12-01|teamleiter|aufgabe-blockiert|material-rueckgaben#v3",
       "tor": "koordinationRepository.todoStatus",
       "verdict": "MONDE",
@@ -402,70 +395,70 @@
       "tor": "fuhrparkRepository.kfzKostenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+      "zitat": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|KA-VT2603-versicherung#v3",
       "tor": "fuhrparkRepository.kfzKostenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+      "zitat": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|DA-VT2605-leasing#v3",
       "tor": "fuhrparkRepository.kfzKostenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+      "zitat": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|DA-VT2605-sonstiges#v3",
       "tor": "fuhrparkRepository.kfzKostenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+      "zitat": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|F-VT2601-leasing#v3",
       "tor": "fuhrparkRepository.kfzKostenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+      "zitat": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|MA-VT2602-versicherung#v3",
       "tor": "fuhrparkRepository.kfzKostenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+      "zitat": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|KL-VT2607-versicherung#v3",
       "tor": "fuhrparkRepository.kfzKostenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+      "zitat": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|AB-VT2608-versicherung#v3",
       "tor": "fuhrparkRepository.kfzKostenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+      "zitat": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|F-VT2601-versicherung#v3",
       "tor": "fuhrparkRepository.kfzKostenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+      "zitat": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|DA-VT2605-versicherung#v3",
       "tor": "fuhrparkRepository.kfzKostenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+      "zitat": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
     },
     {
       "id": "2026-12-01|teamleiter|organisation-zuruecknehmen|einsatzleiter#v3",
@@ -493,14 +486,14 @@
       "tor": "fuhrparkRepository.kfzKostenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+      "zitat": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|N-VT2606-versicherung#v3",
       "tor": "fuhrparkRepository.kfzKostenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+      "zitat": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
     },
     {
       "id": "2026-12-01|teamleiter|pruefung-aufheben|einsatzleiter#v3",
@@ -592,6 +585,13 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Lohnabzug nicht gefunden"
+    },
+    {
+      "id": "2026-12-01|k10-verwaltung-refus-projekte#deckung",
+      "tor": "aktenRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (verwaltung) »"
     },
     {
       "id": "2026-12-01|statistiker|kosten-zuordnen|B03-1#v3",
@@ -752,7 +752,7 @@
       "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Es fehlt die Angabe, ob die Abweichung im Sinne des Auftraggebers wesentlich ist. · ohne_wesentlich"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Wirksamkeit nicht geprüft · ohne_wirksam"
     },
     {
       "id": "2026-12-01|mitarbeiter|baustellen-problem|M10#v3",
@@ -804,11 +804,11 @@
       "zitat": "relecture en échec : glocke (21 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
-      "id": "2026-12-01|unterkunft|ohne-g0|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
+      "id": "2026-12-01|unterkunft|ohne-grund|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
       "tor": "unterkunftEntscheidungRepository.schrittSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Ein Schritt zurück braucht einen Grund. », obtenu « Diese Entscheidung wurde zurückgenommen. »"
+      "zitat": "refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Diese Entscheidung wurde zurückgenommen. »"
     },
     {
       "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
@@ -843,7 +843,7 @@
       "tor": "zeitbefundRepository.abwesenheitEintragen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:antraege : [{\"bis\":\"2026-11-30\",\"entschieden\":\"<zeit>\",\"grund\":\"Krankmeldung mit AU\",\"mitar → [{\"bis\":\"2026-11-30\",\"entschieden\":\"<zeit>\",\"grund\":\"Krankmeldung mit AU\",\"mitar) ; IDEMPOTENCE (le geste rejoué change le monde : state:antraege : [{\"bis\":\"2026-11-30\",\"entschieden\":\"<zeit>\",\"grund\":\"Krankmeldung mit AU\",\"mitar → [{\"bis\":\"2026-11-30\",\"entschieden\":\"<zeit>\",\"grund\":\"Krankmeldung mit AU\",\"mitar)"
+      "zitat": "relecture en échec : glocke (198 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-01|einsatzleiter|durchfuehrung-feststellen|M01-B05-0600#v3",
@@ -997,10 +997,10 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 58,
+    "A": 69,
     "B": 0,
     "C": 0,
-    "K": 22,
+    "K": 11,
     "I": 1,
     "M": 12,
     "OFFEN": 124

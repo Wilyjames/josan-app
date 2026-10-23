@@ -147,7 +147,7 @@ describe("15A — le doublon : réseau capricieux, bouton cliqué deux fois", ()
     expect(n[0].text, "…et c'est la dernière version").toContain("Versuch 4");
 
     // ⑦ le retour de matériel validé deux fois ne rentre qu'une fois
-    const art = await materialRepository.inventarSpeichern({ name: "Lampe", bestand: 10, kategorie: "L" });
+    const art = await materialRepository.inventarSpeichern({ rolle: "material", name: "Lampe", bestand: 10, kategorie: "L" });
     await materialRepository.bewegungBuchen({
       artikelId: art.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 3,
       wer: "M", empfaenger: ANNA.name, empfaengerId: ANNA.id,
@@ -156,8 +156,8 @@ describe("15A — le doublon : réseau capricieux, bouton cliqué deux fois", ()
       artikelId: art.id, baustelle: "Speyer Bf", menge: 2,
       maId: ANNA.id, maName: ANNA.name, fotoId: "f",
     });
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "M" });
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "M" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "M" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "M" });
     const mat = await materialRepository.uebersicht();
     expect(mat.bewegungen.filter((b) => b.artikelId === art.id && b.typ === "rueckgabe"),
       "⑦ une seule reprise").toHaveLength(1);
@@ -187,19 +187,28 @@ describe("15B — l'ordre : ce qui arrive après, et qui change tout", () => {
     let st = wochenStatus(week, d2.conf, d2.conf2);
     expect(st.get(mo.id).st, "① le dernier mot").toBe("abgelehnt");
 
-    // ② une modification du Schicht APRÈS confirmation invalide la promesse
+    // ② une modification du Schicht APRÈS confirmation invalide la promesse —
+    // SAUF l'heure seule : depuis l'ordre de Wilfrid du 22.10 (15 h 12,
+    // famille clause 553, volet 5 Istzeiten), l'Uhrzeit ne périme plus une
+    // Bestätigung. L'empreinte la garde, la comparaison l'ignore ; la
+    // Baustelle, elle, invalide toujours.
     await bestaetigungRepository.antwort({
       tag: TAG, name: ANNA.name, schichtKey: sKey(mo), status: "bestaetigt",
       snap: schnappschuss(mo, week.monday), quelle: "app", alleSchichten: [],
     });
     const alt = fingerprint(schnappschuss(mo, week.monday));
     week.blocks[0].days[0].uhrzeit = "05:30-13:30";
-    const moNeu = weekEinsaetze(week).find((e) => e.tag === 0);
+    let moNeu = weekEinsaetze(week).find((e) => e.tag === 0);
     expect(fingerprint(schnappschuss(moNeu, week.monday)),
-      "② l'empreinte change").not.toBe(alt);
+      "② l'empreinte garde l'heure").not.toBe(alt);
     d2 = await bestaetigungRepository.list(TAG);
     st = wochenStatus(week, d2.conf, d2.conf2);
-    expect(st.get(moNeu.id).st, "…et la promesse ne vaut plus").not.toBe("bestaetigt");
+    expect(st.get(moNeu.id).st, "…mais la promesse TIENT (ordre du 22.10)").toBe("bestaetigt");
+    week.blocks[0].titles[0] = "Worms Hbf";
+    moNeu = weekEinsaetze(week).find((e) => e.tag === 0);
+    d2 = await bestaetigungRepository.list(TAG);
+    st = wochenStatus(week, d2.conf, d2.conf2);
+    expect(st.get(moNeu.id).st, "…un autre lieu, lui, ne vaut plus").not.toBe("bestaetigt");
 
     // ③ constat, annulation, re-constat : chaque état est net
     const key = sKey(moNeu);
@@ -323,7 +332,7 @@ describe("15C — les valeurs limites : zéro, vide, énorme, accentué", () => 
     await expect(verwaltungRepository.urlaubSpeichern(ANNA.id, { anspruch: -1 }))
       .rejects.toThrow(/negativ/);
     // quantité de matériel nulle ou négative
-    const art = await materialRepository.inventarSpeichern({ name: "X", bestand: 5, kategorie: "K" });
+    const art = await materialRepository.inventarSpeichern({ rolle: "material", name: "X", bestand: 5, kategorie: "K" });
     for (const menge of [0, -3]) {
       await expect(materialRepository.bewegungBuchen({
         artikelId: art.id, typ: "ausgabe", baustelle: "Speyer Bf", menge,

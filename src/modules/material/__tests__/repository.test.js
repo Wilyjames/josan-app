@@ -21,13 +21,13 @@ describe("sélection de backend", () => {
 
 describe("inventaire — CRUD", () => {
   it("ajoute un article, valide, édite, supprime", async () => {
-    const a = await materialRepository.inventarSpeichern({ name: "Leitkegel 75 cm", kategorie: "absperrung", bestand: 20, mindest: 40, preis: 14 });
+    const a = await materialRepository.inventarSpeichern({ rolle: "material", name: "Leitkegel 75 cm", kategorie: "absperrung", bestand: 20, mindest: 40, preis: 14 });
     expect(a.id).toBeTruthy();
     expect(a.bestand).toBe(20);
     expect(a.einheit).toBe("Stück"); // défaut
-    await expect(materialRepository.inventarSpeichern({ name: "", bestand: 5 })).rejects.toThrow(/Name/);
-    await expect(materialRepository.inventarSpeichern({ name: "X", bestand: -1 })).rejects.toThrow(/negativ/);
-    const a2 = await materialRepository.inventarSpeichern({ id: a.id, name: "Leitkegel 75 cm", kategorie: "absperrung", bestand: 45, mindest: 40, preis: 14 });
+    await expect(materialRepository.inventarSpeichern({ rolle: "material", name: "", bestand: 5 })).rejects.toThrow(/Name/);
+    await expect(materialRepository.inventarSpeichern({ rolle: "material", name: "X", bestand: -1 })).rejects.toThrow(/negativ/);
+    const a2 = await materialRepository.inventarSpeichern({ rolle: "material", id: a.id, name: "Leitkegel 75 cm", kategorie: "absperrung", bestand: 45, mindest: 40, preis: 14 });
     expect(a2.bestand).toBe(45);
     let u = await materialRepository.uebersicht();
     expect(u.inventar).toHaveLength(MATERIAL_STAMMDATEN.length + 1);
@@ -37,7 +37,7 @@ describe("inventaire — CRUD", () => {
   });
 
   it("édition rapide d'un champ (bestand/mindest/preis)", async () => {
-    const a = await materialRepository.inventarSpeichern({ name: "Signalhorn", bestand: 6, mindest: 4, preis: 65 });
+    const a = await materialRepository.inventarSpeichern({ rolle: "material", name: "Signalhorn", bestand: 6, mindest: 4, preis: 65 });
     const b = await materialRepository.inventarFeld(a.id, "bestand", "2");
     expect(b.bestand).toBe(2);
     await expect(materialRepository.inventarFeld(a.id, "bestand", "-3")).rejects.toThrow(/negativ/);
@@ -61,8 +61,8 @@ describe("Rückgabe mit Foto und Prüfung", () => {
     expect(u.bewegungen.filter((b) => b.typ === "rueckgabe")).toHaveLength(0);
     expect(meinMaterial(u.inventar, u.bewegungen, "Dorian Hellmann")[0].menge).toBe(1);
 
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "Material Manager" });
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "Material Manager" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "Material Manager" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "Material Manager" });
     u = await materialRepository.uebersicht();
     expect(u.bewegungen.filter((b) => b.rueckgabeId === r.id)).toHaveLength(1);
     expect(u.bewegungen.find((b) => b.rueckgabeId === r.id)).toMatchObject({zustand:"beschaedigt",notiz:"Kabel prüfen",
@@ -156,7 +156,7 @@ import { artikelStand } from "../logic.js";
 
 describe("Transfert Baustelle → Baustelle — deux noms, un motif, deux mouvements liés", () => {
   it("le matériel change de chantier en UNE opération, tracée de bout en bout", async () => {
-    const a = await materialRepository.inventarSpeichern({ name: "ATWS", kategorie: "atws", bestand: 4, preis: 3200 });
+    const a = await materialRepository.inventarSpeichern({ rolle: "material", name: "ATWS", kategorie: "atws", bestand: 4, preis: 3200 });
     await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 2, wer: "Lager", empfaenger: "Bogdan" });
     const t = await materialRepository.transferBuchen({
       artikelId: a.id, vonBaustelle: "Speyer Bf", nachBaustelle: "Mannheim Hbf",
@@ -181,7 +181,7 @@ describe("Transfert Baustelle → Baustelle — deux noms, un motif, deux mouvem
   });
 
   it("les garde-fous : sans motif, sans stock sur place, même chantier — refusé", async () => {
-    const a = await materialRepository.inventarSpeichern({ name: "Kegel", kategorie: "absperrung", bestand: 10 });
+    const a = await materialRepository.inventarSpeichern({ rolle: "material", name: "Kegel", kategorie: "absperrung", bestand: 10 });
     await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "A", menge: 2, wer: "L", empfaenger: "Tom" });
     await expect(materialRepository.transferBuchen({ artikelId: a.id, vonBaustelle: "A", nachBaustelle: "B", menge: 1, wer: "M" }))
       .rejects.toThrow(/Grund/);
@@ -192,7 +192,7 @@ describe("Transfert Baustelle → Baustelle — deux noms, un motif, deux mouvem
   });
 
   it("Bloc 20 : Empfänger Pflicht — nicht Eingeplanter nur mit Grund", async () => {
-    const a = await materialRepository.inventarSpeichern({ name: "Funkgerät X", kategorie: "atws", bestand: 4 });
+    const a = await materialRepository.inventarSpeichern({ rolle: "material", name: "Funkgerät X", kategorie: "atws", bestand: 4 });
     await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "A", menge: 2, wer: "L", empfaenger: "Tom" });
     await expect(materialRepository.transferBuchen({ artikelId: a.id, vonBaustelle: "A", nachBaustelle: "B",
       menge: 1, wer: "M", grund: "Bedarf B" }),
@@ -214,29 +214,29 @@ describe("Transfert Baustelle → Baustelle — deux noms, un motif, deux mouvem
 
 describe("Storno d'une Ausgabe — retour au stock, l'écriture RESTE", () => {
   it("annule avec motif : le Lager récupère, l'origine est marquée storniert", async () => {
-    const a = await materialRepository.inventarSpeichern({ name: "Lampe", kategorie: "signalmittel", bestand: 5 });
+    const a = await materialRepository.inventarSpeichern({ rolle: "material", name: "Lampe", kategorie: "signalmittel", bestand: 5 });
     const aus = await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 3, wer: "Lager", empfaenger: "Anna" });
-    const r = await materialRepository.ausgabeStornieren(aus.id, "Material-Manager", "Falsch gebucht");
+    const r = await materialRepository.ausgabeStornieren(aus.id, "Material-Manager", "Falsch gebucht", { rolle: "material" });
     expect(r.storniert.storniert, "① l'écriture d'origine reste, marquée").toBe(true);
     expect(r.rueck.menge, "② tout revient").toBe(3);
     const S = await materialRepository.uebersicht();
     expect(artikelStand(S.inventar[0], S.bewegungen).imLager, "③ le Lager est rétabli").toBe(5);
     expect(S.bewegungen.find((b) => b.id === aus.id), "④ rien n'est effacé").toBeTruthy();
-    await expect(materialRepository.ausgabeStornieren(aus.id, "M", "encore")).resolves.toBeTruthy(); // idempotent
+    await expect(materialRepository.ausgabeStornieren(aus.id, "M", "encore", { rolle: "material" })).resolves.toBeTruthy(); // idempotent
     const v = await verlaufListe("material");
     expect(v.some((x) => x.aktion === "ausgabe_storniert" && x.grund === "Falsch gebucht")).toBe(true);
   });
 
   it("sans motif : refusé — un storno muet ne se défend pas devant un contrôleur", async () => {
-    const a = await materialRepository.inventarSpeichern({ name: "Y", kategorie: "werkzeug", bestand: 2 });
+    const a = await materialRepository.inventarSpeichern({ rolle: "material", name: "Y", kategorie: "werkzeug", bestand: 2 });
     const aus = await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "A", menge: 1, wer: "L", empfaenger: "Anna" });
-    await expect(materialRepository.ausgabeStornieren(aus.id, "M")).rejects.toThrow(/Pflicht/);
+    await expect(materialRepository.ausgabeStornieren(aus.id, "M", undefined, { rolle: "material" })).rejects.toThrow(/Pflicht/);
   });
 });
 
 describe("Réception à la remise — totale, PARTIELLE ou refusée, documentée", () => {
   const depotAusgabe = async () => {
-    const a = await materialRepository.inventarSpeichern({ name: "Klemmen", kategorie: "werkzeug", bestand: 10 });
+    const a = await materialRepository.inventarSpeichern({ rolle: "material", name: "Klemmen", kategorie: "werkzeug", bestand: 10 });
     const aus = await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "Speyer Bf",
       menge: 6, wer: "Lager", empfaenger: "Anna", uebergabeArt: "depot" });
     return { a, aus };
@@ -278,7 +278,7 @@ describe("Réception à la remise — totale, PARTIELLE ou refusée, documentée
 // ============================================================
 describe("Bloc 21 — l'annahme documente tout", () => {
   const depotAusgabe = async () => {
-    const a = await materialRepository.inventarSpeichern({ name: "Kabelbrücke", kategorie: "absperrung", bestand: 8 });
+    const a = await materialRepository.inventarSpeichern({ rolle: "material", name: "Kabelbrücke", kategorie: "absperrung", bestand: 8 });
     const aus = await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe",
       baustelle: "Speyer Bf", menge: 6, wer: "Lager", empfaenger: "Anna", uebergabeArt: "depot" });
     return { a, aus };
@@ -318,7 +318,7 @@ import { fehlgeschlageneKandidaten } from "../logic.js";
 
 describe("Bloc 22 — fehlschlagVerbuchen et candidats automatiques", () => {
   it("échec : matériel de retour au Lager, tout documenté, l'Ausgabe visible, idempotent", async () => {
-    const a = await materialRepository.inventarSpeichern({ name: "Blitzleuchte", kategorie: "absperrung", bestand: 5 });
+    const a = await materialRepository.inventarSpeichern({ rolle: "material", name: "Blitzleuchte", kategorie: "absperrung", bestand: 5 });
     const aus = await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe",
       baustelle: "Speyer Bf", menge: 3, wer: "Lager", empfaenger: "Timon", uebergabeArt: "depot" });
     await expect(materialRepository.fehlschlagVerbuchen(aus.id, "MM", ""),
@@ -368,7 +368,7 @@ describe("Bloc 22 — fehlschlagVerbuchen et candidats automatiques", () => {
 // ============================================================
 describe("Bloc 19 — anti-double-scan à la réservation", () => {
   it("la MÊME Ausgabe immédiatement re-soumise est refusée ; une différente passe", async () => {
-    const a = await materialRepository.inventarSpeichern({ name: "Funkgerät", bestand: 10, mindest: 2, preis: 120 });
+    const a = await materialRepository.inventarSpeichern({ rolle: "material", name: "Funkgerät", bestand: 10, mindest: 2, preis: 120 });
     await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe",
       baustelle: "Speyer Bf", menge: 2, wer: "Lager", empfaenger: "Timon" });
     await expect(materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe",

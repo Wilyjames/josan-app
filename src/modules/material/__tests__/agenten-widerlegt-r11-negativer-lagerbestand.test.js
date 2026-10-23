@@ -41,7 +41,7 @@ const leereDenSpeicher = () => { for (const k of Object.keys(MEM)) delete MEM[k]
 
 /** La sequence, jouee par les portes — jamais un objet ecrit a la main. */
 async function lagerMitLuecke() {
-  const a = await materialRepository.inventarSpeichern({
+  const a = await materialRepository.inventarSpeichern({ rolle: "material",
     name: "P-R11-HELM", kategorie: "psa", einheit: "Stück",
     bestand: 10, mindest: 5, preis: 20 });
   await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe",

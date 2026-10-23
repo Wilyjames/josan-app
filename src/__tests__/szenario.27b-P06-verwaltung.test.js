@@ -376,7 +376,7 @@ describe("G · interconnexion & synchro (n°85)", () => {
     await repo.funktionenSetzen(ANNA.id, ["200 ARB"]); // aucune Funktion ne sauve d'un Pflicht
     expect(await gesperrtIds(ANNA)).toContain(ANNA.id);
     const vw = await repo.uebersicht();
-    expect(vw.maFunktionen[ANNA.id]).toEqual(["200 ARB"]); // le mapping Verwaltung fait foi
+    expect(vw.maFunktionen[ANNA.id]).toEqual(["200 HELFER"]); // le mapping Verwaltung fait foi (Wortlaut 552 : 200 HELFER)
 
     // …et le même dossier, avec un type qui NOMME une autre fonction, la laisse travailler.
     await repo.dokumentLoeschen((await repo.uebersicht()).maDokumente.find((d) => d.typId === pflicht.id).id, { grund: "Banc: geprüfte Löschung" });

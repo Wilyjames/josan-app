@@ -63,13 +63,16 @@
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt, ttSatz } from "../../../i18n.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 // 01.10.2026 : aucun écran ne rend un champ de date natif nu (banc
 // agenten-datumfeld) — l'ouvrier lirait « tt.mm.jjjj » ; DatumFeld garde la
 // même `value` ISO et le même `onChange(e)`.
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import { euro, clean } from "../../../lib/format.js";
+// BUGS-947 · S196-3, puis L13 : l'analyseur de nombres allemands. Un prix
+// tapé « 1.200,50 » doit valoir 1200,50 €, ici comme partout ailleurs — et
+// « partout » est devenu un seul endroit, `lib/format.js`.
+import { euro, clean, zahlAusDe } from "../../../lib/format.js";
 import {
   unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository,
   unterkunftZuordnungRepository,
@@ -81,6 +84,9 @@ import {
   suchLinks, suchFiche, aufenthaltDaten, fahrLast, SCHRITT_TEXT, UNTERKUNFT_SCHRITTE,
   kandidatFehler, regelMitKraftstoff, wirtschaftlichkeitsGrenze,
   bestaetigerPruefen, bestaetigungStand, bestaetigungPatch,
+  // BUGS-947 · S196-4 : les nuits se comptent par LEUR autorité, et la carte
+  // comme le dossier la lisent — deux diviseurs faisaient deux prix.
+  naechteRechnen, tageInFolge,
 } from "../entscheidung.js";
 // WORTLAUT 269 : le Tank réellement demandé, lu avant le Plan.
 import { tankParameterMarken, TANK_PARAM_TEXT } from "../tankgeld.js";
@@ -166,10 +172,13 @@ const geldOder = (betrag, wort) => (betrag == null ? tt(wort) : euro(betrag));
 /** Un nombre saisi, ou `null`. Un champ vide reste vide : il ne devient pas
  *  zéro par un `+""` (la leçon du GeduldigesFeld). */
 function zahlOderNull(v) {
-  const s = clean(v).replace(",", ".");
-  if (!s) return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
+  // BUGS-947 · S196-3 — « 1.200 » DEVENAIT 1,2 €, ET SANS UN MOT. L'échange
+  // de la seule virgule laissait les points en place : « 1.200 » passait pour
+  // mille deux cents millièmes et « 1.200,50 » devenait « 1.200.50 », donc
+  // `null`. Tout prix tapé avec son séparateur de milliers sortait faux ou
+  // disparaissait, et c'est ce prix-là qui devient le `kostenEuro` d'une
+  // décision. `zahlAusDe` est l'autorité du module pour cette lecture.
+  return zahlAusDe(v);
 }
 
 /** Le prix par nuit de l'offre : saisi tel quel, ou tiré du PRIX TOTAL
@@ -304,7 +313,27 @@ export default function UnterkunftEntscheidung({
         routeKm: f.routeKm, routeMinuten: f.routeMinuten, plzStufe: f.plzStufe,
         fahrtenProWoche: f.fahrtenProWoche,
         angebot: {
-          preisProNachtEuro: preisJeNacht(ang, (f.tage || []).length, f.nachtSchicht === true),
+          // ============================================================
+          //  BUGS-947 · S196-4 — LA CARTE ET LE DOSSIER NE DIVISAIENT PAS
+          //  PAR LES MÊMES NUITS.
+          //
+          //  Un prix saisi en TOTAL se ramène à la nuit en divisant par les
+          //  nuits. La carte divise par `naechte.naechte`, qui compte les
+          //  nuits supplémentaires de l'arrivée la veille et du départ le
+          //  lendemain ; ici, sans quatrième argument, `preisJeNacht`
+          //  retombait sur `tage − 1`. Deux diviseurs, deux prix par nuit —
+          //  et c'est le `d.unterkunft.betrag` du DOSSIER qui part en
+          //  `kostenEuro` quand on tranche. Le coût enregistré n'était donc
+          //  pas celui que l'homme avait lu avant de décider.
+          //
+          //  Les nuits se comptent une seule fois, par la porte qui en est
+          //  l'autorité (`naechteRechnen`), et les deux côtés la lisent.
+          // ============================================================
+          preisProNachtEuro: preisJeNacht(ang, (f.tage || []).length, f.nachtSchicht === true,
+            naechteRechnen({ tage: tageInFolge(f.tage).laenge,
+              nachtSchicht: f.nachtSchicht === true,
+              anreiseVorabend: !!f.anreiseVorabend,
+              abreiseFolgetag: !!f.abreiseFolgetag }).naechte),
           fixkostenEuro: zahlOderNull(ang.fix) || 0,
           lokaleFahrtenEuro: zahlOderNull(ang.lokal) || 0,
           stornoEuro: zahlOderNull(ang.storno) || 0,
@@ -714,7 +743,7 @@ export default function UnterkunftEntscheidung({
           const bed = beduerfnisse[k] || {};
           const fiche = suchFiche({ ort: d.ziel, anreise: aufenthalt.anreise, abreise: aufenthalt.abreise,
             naechte: d.naechte.naechte, budgetEuro: budgetVon(d),
-            beduerfnisse: BEDUERFNISSE.filter((b) => bed[b]).map((b) => tt(b)) });
+            beduerfnisse: BEDUERFNISSE.filter((b) => bed[b]).map((b) => tt(b)) }).split("\n").map((z) => ttSatz(z)).join("\n");
           const last = fahrLast({ kmEinfach: d.entfernung.km.bekannt ? d.entfernung.km.wert : null,
             minutenEinfach: d.entfernung.minuten.bekannt ? d.entfernung.minuten.wert : null,
             planTage: d.tageInFolge.laenge });
@@ -748,7 +777,7 @@ export default function UnterkunftEntscheidung({
               </header>
               {d.motiv && d.motiv.length > 0 && (
                 <ul className="uke-motiv" data-anker="unterkunft-entscheidung.fall.motiv">
-                  {d.motiv.map((m) => <li key={m}>{m}</li>)}
+                  {d.motiv.map((m) => <li key={m}>{ttSatz(m)}</li>)}
                 </ul>
               )}
               {d.naechsteAktion && d.naechsteAktion !== "keine" && (
@@ -831,7 +860,7 @@ export default function UnterkunftEntscheidung({
                   <dt>{tt("Nächte")}</dt>
                   <dd>
                     {d.naechte.bekannt ? d.naechte.naechte : tt("unbekannt")}
-                    <span className="uke-formel">{d.naechte.formel}</span>
+                    <span className="uke-formel">{ttSatz(d.naechte.formel)}</span>
                     <span className="hint">
                       {`${tt("Tage in Folge")}: ${d.tageInFolge.laenge}`}
                       {d.tageInFolge.von ? ` (${tag(d.tageInFolge.von)} → ${tag(d.tageInFolge.bis)})` : ""}
@@ -843,9 +872,9 @@ export default function UnterkunftEntscheidung({
                   <dd>
                     <span className="num">{geldOder(d.fahrt && d.fahrt.betrag,
                       d.fahrt && d.fahrt.grund === "regel_fehlt" ? "Regel fehlt" : "prüfen")}</span>
-                    <span className="uke-formel">{(d.fahrt && d.fahrt.formel) || tt("Regel fehlt")}</span>
+                    <span className="uke-formel">{ttSatz((d.fahrt && d.fahrt.formel)) || tt("Regel fehlt")}</span>
                     {(d.fahrt && d.fahrt.annahmen || []).map((a) => (
-                      <span className="hint" key={a}>{a}</span>
+                      <span className="hint" key={a}>{ttSatz(a)}</span>
                     ))}
                   </dd>
                 </div>
@@ -857,7 +886,7 @@ export default function UnterkunftEntscheidung({
                     {d.tank && d.tank.bekannt
                       ? <>
                         <span className="num">{euro(d.tank.pendelnEuro)}</span>
-                        <span className="uke-formel">{d.tank.formel}</span>
+                        <span className="uke-formel">{ttSatz(d.tank.formel)}</span>
                         {d.tank.lohntBisEuro > 0 && (
                           <span className="hint">
                             {`${tt("Unterkunft lohnt sich bis")} ${euro(d.tank.lohntBisEuro)}`}
@@ -878,7 +907,7 @@ export default function UnterkunftEntscheidung({
                   <dt>{tt("Unterkunft")}</dt>
                   <dd>
                     <span className="num">{geldOder(ukNeu.betrag, "prüfen")}</span>
-                    <span className="uke-formel">{ukNeu.formel}</span>
+                    <span className="uke-formel">{ttSatz(ukNeu.formel)}</span>
                     {/* TROIS ÉTATS, et jamais un quatrième par défaut : sans
                         plafond fixé (clause 224 ⑥) on le DIT, et sans prix à
                         comparer on ne prétend pas être dans la limite. */}
@@ -904,7 +933,7 @@ export default function UnterkunftEntscheidung({
                   <dt>{tt("Ersparnis")}</dt>
                   <dd>
                     <span className="num">{geldOder(ers.ersparnisEuro, "prüfen")}</span>
-                    <span className="uke-formel">{ers.formel}</span>
+                    <span className="uke-formel">{ttSatz(ers.formel)}</span>
                     <span className="hint">
                       {ers.schwelleProzent == null ? tt("Schwelle fehlt")
                         : `${tt("Schwelle")}: ${ers.schwelleProzent} %`}
@@ -917,7 +946,7 @@ export default function UnterkunftEntscheidung({
                     <span className={"wchip " + (DRING_CHIP[d.dringlichkeit.stufe] || "slate")}>
                       {tt(DRING_TEXT[d.dringlichkeit.stufe] || d.dringlichkeit.stufe)}
                     </span>
-                    {d.dringlichkeit.gruende.map((g) => <span className="hint" key={g}>{g}</span>)}
+                    {d.dringlichkeit.gruende.map((g) => <span className="hint" key={g}>{ttSatz(g)}</span>)}
                     <span className="hint">
                       {d.dringlichkeit.entscheidenBis
                         ? `${tt("Entscheiden bis")}: ${tag(d.dringlichkeit.entscheidenBis)}`
@@ -970,13 +999,56 @@ export default function UnterkunftEntscheidung({
                       taille de la cible, pas un changement d'allure. */}
                   <summary className="uke-fiche-auf">{tt("Suchfiche")}</summary>
                   <pre className="uke-fiche">{fiche}</pre>
+                  {/* ============================================================
+                      BUGS-947 · n 437 — LE SUCCES ET L'ECHEC DU MEME BOUTON
+                      SE RESSEMBLAIENT, DE DEUX FACONS MESUREES.
+
+                      Les deux chemins d'echec de ce bouton peignaient
+                      « Kopieren nicht möglich » SANS le type. Ce que cela
+                      coute, aux deux endroits ou la maison l'a ecrit :
+
+                        src/styles.js — la propriete qui decide (`.toast`
+                        + `background`) rend TROIS regles, pas une de plus :
+                          :172   .toast{background:${C.shell};color:#fff;…}
+                          :173   .toast.err{background:${C.red}}  ← #A2332F
+                          :1307  .toast{background:rgba(19,26,38,.92);…}
+                        src/legacy/App.jsx:1209 · :1211 · :3734
+                          const toast=useCallback((msg,type="ok")=>…
+                          setTimeout(…, TOAST_MS[type] || TOAST_MS.ok)
+                          TOAST_MS={ok:2600,warn:7000,err:9000}
+
+                      16.10.2026 — CORRECTION : ce bloc disait « sans type,
+                      le fond neutre de la coque ». Les deux moities etaient
+                      fausses. `type` a une VALEUR PAR DEFAUT, donc il
+                      n'existe pas d'appel sans type : un appel nu arrive
+                      TYPE « ok », classe `toast ok`, et `.toast.ok` n'a
+                      aucune regle. Et le fond n'est pas celui de la coque :
+                      `.toast` est ecrit deux fois a specificite EGALE
+                      (0,1,0), donc :1307 gagne par l'ordre de source et
+                      ecrase la l.172.
+
+                      DONC L'ECHEC N'ETAIT PAS NON PEINT, IL ETAIT PEINT EN
+                      SUCCES : meme fond et memes 2600 ms qu'une
+                      confirmation, par la meme porte et le meme type. Avec
+                      « err », `.toast.err` (0,2,0) bat les deux `.toast` :
+                      rouge, et 9000 ms.
+                      Le banc S98 de ce module mesure deja les trois durees
+                      (« la duree n'est plus la meme pour tous ») : la moitie
+                      duree etait nommee par la maison avant nous.
+
+                      LES DEUX CHEMINS, PAS UN : le `.catch` de la promesse
+                      (navigateur qui refuse l'acces au presse-papier) et le
+                      `catch` du bloc (pas de `navigator.clipboard` du tout).
+                      N'en peindre qu'un laisserait la moitie des echecs
+                      ressembler a un succes.
+                      ============================================================ */}
                   <button type="button" className="btn-ghost"
                     onClick={() => {
                       try {
                         navigator.clipboard.writeText(fiche)
                           .then(() => toast && toast(tt("Suchfiche kopiert.")))
-                          .catch(() => toast && toast(tt("Kopieren nicht möglich — bitte markieren und kopieren.")));
-                      } catch { if (toast) toast(tt("Kopieren nicht möglich — bitte markieren und kopieren.")); }
+                          .catch(() => toast && toast(tt("Kopieren nicht möglich — bitte markieren und kopieren."), "err"));
+                      } catch { if (toast) toast(tt("Kopieren nicht möglich — bitte markieren und kopieren."), "err"); }
                     }}>{tt("Suchfiche kopieren")}</button>
                 </details>
               </div>

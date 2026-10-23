@@ -107,7 +107,7 @@ describe("CHAÎNE · le vrai magasin du Material jusqu'à la pastille", () => {
     .filter((e) => e.regel === "material_nicht_bereit" && !e.nichtGemessen);
 
   it("le plan dépasse le Lager, la pastille s'allume ; le Lager complété l'éteint, « erledigt »", async () => {
-    await materialRepository.inventarSpeichern({ id: "inv-p305", name: ARTIKEL,
+    await materialRepository.inventarSpeichern({ rolle: "material", id: "inv-p305", name: ARTIKEL,
       kategorie: "werkzeug", einheit: "Stück", bestand: 4, mindest: 0, preis: 10 });
     let w = await weltAus();
     expect(fakten(w).map((e) => e.id)).toEqual(["material_nicht_bereit:engpass|musterleuchte p-305|bf muster"]);
@@ -121,7 +121,7 @@ describe("CHAÎNE · le vrai magasin du Material jusqu'à la pastille", () => {
   });
 
   it("un « nicht erhalten » de la voie s'ajoute au compte, sous la clé de la porte", async () => {
-    await materialRepository.inventarSpeichern({ id: "inv-p305", name: ARTIKEL,
+    await materialRepository.inventarSpeichern({ rolle: "material", id: "inv-p305", name: ARTIKEL,
       kategorie: "werkzeug", einheit: "Stück", bestand: 10, mindest: 0, preis: 10 });
     setVerlaufAkteur({ name: "Erika Muster", drole: "mitarbeiter" });
     const m = await materialRepository.nichtErhaltenMelden({

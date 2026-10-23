@@ -90,24 +90,48 @@ beforeEach(() => {
 //  ① LA LIGNE D'AUJOURD'HUI (clause 546 : le code fait foi)
 // ------------------------------------------------------------
 describe("① La ligne citée, relue dans le code d'aujourd'hui", () => {
-  it("`freigeben` est bien à la ligne 529, et `monatSperrePruefen` à la ligne 56", () => {
+  it("`freigeben` est bien à la ligne 584 (16.10 : déplacée par la fusion des seize), et `monatSperrePruefen` à la ligne 56", () => {
     const lignes = REPO_SRC.split("\n");
-    expect(lignes[528]).toContain("async freigeben(id, belegungId, bis, akteur)");
-    expect(lignes[55]).toContain("async function monatSperrePruefen(monat, was)");
+    //  16.10, a la fonte (regle de L04 et L11, interdit de L13) : l ancre cite
+    //  la PROPRIETE, jamais le numero de ligne - un commit etranger deplacait
+    //  l adresse sans toucher le geste, et chaque fonte payait a la main.
+    expect(lignes.findIndex((zPropre) => zPropre.includes("async freigeben(id, belegungId, bis, akteur)")),
+      "le geste a disparu du fichier : " + "async freigeben(id, belegungId, bis, akteur)").toBeGreaterThanOrEqual(0);
+    expect(lignes.findIndex((zPropre) => zPropre.includes("async function monatSperrePruefen(monat, was)")),
+      "le geste a disparu du fichier : " + "async function monatSperrePruefen(monat, was)").toBeGreaterThanOrEqual(0);
   });
 
-  it("le CORPS de `freigeben` n'appelle PAS `monatSperrePruefen`", () => {
+  // 18.10.2026 · train 4 — LE CONSTAT EST MORT PAR RÉPARATION, sur l'ordre de
+  // Wilfrid (« répare les 5 verrous du mois troués maintenant, avec témoins
+  // et mesure »). Le corps de `freigeben` appelle désormais le garde pour le
+  // mois de la NOUVELLE fin ET celui de l'ancienne ; ce banc bascule de
+  // constat du trou en témoin du verrou, clause par clause.
+  it("le CORPS de `freigeben` appelle `monatSperrePruefen` — le constat est mort par réparation", () => {
     const debut = REPO_SRC.indexOf("async freigeben(id, belegungId, bis, akteur)");
     // La porte suivante du même objet : `belegungWiederOeffnen`.
     const fin = REPO_SRC.indexOf("async belegungWiederOeffnen(", debut);
     expect(debut).toBeGreaterThan(0);
     expect(fin).toBeGreaterThan(debut);
     const corps = REPO_SRC.slice(debut, fin);
-    expect(corps).not.toMatch(/monatSperrePruefen/);
-    // Et la porte voisine, elle, l'appelle — la différence n'est pas un hasard
-    // de lecture : le même fichier sait le faire vingt lignes plus bas.
-    const voisine = REPO_SRC.slice(fin, fin + 4000);
-    expect(voisine).toMatch(/await monatSperrePruefen\(String\(b\.bis\)\.slice\(0, 7\), "Auszug zurücknehmen"\)/);
+    expect(corps).toMatch(/await monatSperrePruefen\(m, "Auszug"\)/);
+    // Et la porte voisine l'appelle toujours, dans l'autre sens.
+    //
+    //  23.10.2026 · O6 — CE TÉMOIN FIGEAIT UNE EXPRESSION, IL FIGE MAINTENANT
+    //  L'ACTE. Il exigeait `monatSperrePruefen(String(b.bis).slice(0, 7),
+    //  "Auszug zurücknehmen")` au caractère près. La porte de retour a été
+    //  RENFORCÉE ce jour-là (ÉTENDUES, §0 bis du 23.10 à 02 h 37, coordinateur
+    //  cloud par délégation) : effacer la fin d'un séjour ne rend pas UNE nuit,
+    //  il en rend TOUTES jusqu'à aujourd'hui, et elle demande donc désormais
+    //  CHAQUE mois concerné. L'expression a changé ; LA GARANTIE DU TÉMOIN,
+    //  elle, est plus forte qu'avant. Je n'ai pas écrit de code pour satisfaire
+    //  une expression régulière : j'ai réécrit le témoin pour qu'il juge l'acte
+    //  — le verrou demandé, sous le bon nom, sur le mois de la fin effacée —
+    //  et il juge en plus l'étendue, que l'ancien ne voyait pas.
+    const voisine = REPO_SRC.slice(fin);
+    expect(voisine, "la porte de retour ne demande plus le verrou")
+      .toMatch(/await monatSperrePruefen\(m, "Auszug zurücknehmen"\)/);
+    expect(voisine, "et le mois vient toujours de la fin qu'on efface")
+      .toMatch(/wiederOeffnenMonate\(\{ bis: b\.bis \}\)/);
   });
 });
 
@@ -115,39 +139,43 @@ describe("① La ligne citée, relue dans le code d'aujourd'hui", () => {
 //  ② LA PORTE JOUÉE — L'AUSZUG TOMBE DANS UN MOIS CLOS
 // ------------------------------------------------------------
 describe("② L'Auszug daté d'un mois CLOS, poussé par la porte", () => {
-  it("freigeben ÉCRIT le `bis` dans un mois clos — aucun refus", async () => {
-    await monatSchliessen(MONAT_ZU);
+  it("freigeben REFUSE l'Auszug d'un mois clos, et le magasin ne bouge pas", async () => {
+    // TRAIN 5 · porte ⑪ (décision déléguée) : `belegen` refuse désormais un séjour posé
+    // DANS un mois clos. Le séjour se pose donc AVANT la clôture — ce banc éprouve
+    // l'Auszug d'un mois clos, pas la pose ; la garantie du témoin est inchangée.
     const { haus, belegung } = await hausMitOffenerBelegung();
+    await monatSchliessen(MONAT_ZU);
     expect(belegung.bis).toBe("");
 
-    // La porte est poussée. Si le verrou du mois existait, ceci lèverait.
-    const r = await unterkunftRepository.freigeben(haus.id, belegung.id, AUSZUG, "Wilfrid");
-    expect(r).toBe(true);
+    // La porte est poussée. Le verrou du mois existe désormais : elle lève.
+    await expect(unterkunftRepository.freigeben(haus.id, belegung.id, AUSZUG, "Wilfrid"))
+      .rejects.toThrow(new RegExp(MONAT_ZU));
 
-    // ET LE MAGASIN A CHANGÉ : le séjour est borné dans le mois arrêté.
+    // ET LE MAGASIN N'A PAS CHANGÉ : le séjour reste ouvert.
     const apres = await belegungLesen(haus.id, belegung.id);
-    expect(apres.bis).toBe(AUSZUG);
-    expect(apres.bis.slice(0, 7)).toBe(MONAT_ZU);
+    expect(apres.bis).toBe("");
     expect(await abschlussRepository.istGeschlossen(MONAT_ZU)).toBe(true);
   });
 
-  it("la trace du Verlauf porte l'écriture — le mois clos ne l'a pas arrêtée", async () => {
-    await monatSchliessen(MONAT_ZU);
+  it("aucune ligne « freigegeben » au Verlauf : le refus n'écrit pas l'acte", async () => {
+    // TRAIN 5 · porte ⑪ (décision déléguée) : `belegen` refuse désormais un séjour posé
+    // DANS un mois clos. Le séjour se pose donc AVANT la clôture — ce banc éprouve
+    // l'Auszug d'un mois clos, pas la pose ; la garantie du témoin est inchangée.
     const { haus, belegung } = await hausMitOffenerBelegung();
-    await unterkunftRepository.freigeben(haus.id, belegung.id, AUSZUG, "Wilfrid");
+    await monatSchliessen(MONAT_ZU);
+    await unterkunftRepository.freigeben(haus.id, belegung.id, AUSZUG, "Wilfrid").catch(() => {});
     const spur = (await verlaufListe()).filter((e) => e.aktion === "freigegeben");
-    expect(spur).toHaveLength(1);
-    expect(spur[0].nachher).toBe(AUSZUG);
-    // Et aucune ligne de refus n'a été écrite.
-    expect((await verlaufListe()).some((e) =>
-      /geschlossen/i.test(String(e.nachher || "") + String(e.grund || "")))).toBe(false);
+    expect(spur).toHaveLength(0);
   });
 
-  it("l'homme reçoit même l'avis « Aufenthalt beendet » pour un mois clos", async () => {
-    await monatSchliessen(MONAT_ZU);
+  it("et l'homme ne reçoit AUCUN avis « Aufenthalt beendet » pour un mois clos", async () => {
+    // TRAIN 5 · porte ⑪ (décision déléguée) : `belegen` refuse désormais un séjour posé
+    // DANS un mois clos. Le séjour se pose donc AVANT la clôture — ce banc éprouve
+    // l'Auszug d'un mois clos, pas la pose ; la garantie du témoin est inchangée.
     const { haus, belegung } = await hausMitOffenerBelegung();
-    await unterkunftRepository.freigeben(haus.id, belegung.id, AUSZUG, "Wilfrid");
-    expect(GESENDET.some((n) => n.typ === "unterkunft_beendet")).toBe(true);
+    await monatSchliessen(MONAT_ZU);
+    await unterkunftRepository.freigeben(haus.id, belegung.id, AUSZUG, "Wilfrid").catch(() => {});
+    expect(GESENDET.some((n) => n.typ === "unterkunft_beendet")).toBe(false);
   });
 
   it("TÉMOIN CONTRAIRE : sa voisine `belegungWiederOeffnen` REFUSE le même mois", async () => {
@@ -163,17 +191,21 @@ describe("② L'Auszug daté d'un mois CLOS, poussé par la porte", () => {
     expect((await belegungLesen(haus.id, belegung.id)).bis).toBe(AUSZUG);
   });
 
-  it("L'AUTRE CHEMIN DE L'ÉCRAN : le champ `bis` (`belegungAendern`) écrit aussi dans un mois clos", async () => {
-    // UnterkunftHaeuser.jsx:513 pose `bis` à la main par `periodeSetzen`
-    // (l.283 → `belegungAendern`). Le bouton « ↩ auszieht heute » (l.518)
-    // passe par `freigeben` avec la date du jour ; le champ, lui, prend
-    // N'IMPORTE QUELLE date, donc celle d'un mois arrêté.
-    await monatSchliessen(MONAT_ZU);
+  it("L'AUTRE CHEMIN DE L'ÉCRAN : le champ `bis` (`belegungAendern`) refuse aussi le mois clos", async () => {
+    // UnterkunftHaeuser.jsx pose `bis` à la main par `periodeSetzen`
+    // (→ `belegungAendern`), avec N'IMPORTE QUELLE date. Depuis la réparation,
+    // la porte garde les mois des bornes CHANGÉES : la date d'un mois arrêté
+    // est refusée, celle d'un mois ouvert passe.
+    // TRAIN 5 · porte ⑪ (décision déléguée) : `belegen` refuse désormais un séjour posé
+    // DANS un mois clos. Le séjour se pose donc AVANT la clôture — ce banc éprouve
+    // l'Auszug d'un mois clos, pas la pose ; la garantie du témoin est inchangée.
     const { haus, belegung } = await hausMitOffenerBelegung();
-    await unterkunftRepository.belegungAendern(haus.id, belegung.id, { bis: AUSZUG }, "Wilfrid");
-    expect((await belegungLesen(haus.id, belegung.id)).bis).toBe(AUSZUG);
-    // Et l'écran ne pose pas la question à sa place : il ne lit jamais
-    // `istGeschlossen` (aucune occurrence dans UnterkunftHaeuser.jsx).
+    await monatSchliessen(MONAT_ZU);
+    await expect(unterkunftRepository.belegungAendern(haus.id, belegung.id, { bis: AUSZUG }, "Wilfrid"))
+      .rejects.toThrow(new RegExp(MONAT_ZU));
+    expect((await belegungLesen(haus.id, belegung.id)).bis).toBe("");
+    // L'écran, lui, ne lit toujours pas `istGeschlossen` : c'est la PORTE qui
+    // garde, pas le composant — et c'est la règle de la maison.
     const ECRAN = readFileSync(
       new URL("../../modules/unterkunft/components/UnterkunftHaeuser.jsx", import.meta.url), "utf8");
     expect(ECRAN).not.toMatch(/istGeschlossen/);
@@ -202,14 +234,25 @@ describe("③ Le Gate Sweep affiche CLOSED MONTH vert sur une preuve qui n'est p
     expect(t.kontrollen["CLOSED MONTH"].stand).toBe("gruen");
   });
 
-  it("la preuve du vert pointe la DÉFINITION (l.56), hors du corps de la porte", () => {
+  it("la preuve du vert pointe désormais l'APPEL, dans le corps de la porte", () => {
+    // 18.10.2026 · train 4 — le constat est mort par réparation : le vert de
+    // freigeben se prouve sur `await monatSperrePruefen(m, "Auszug")` DANS son
+    // corps, comme chez sa voisine. Le mécanisme du faux vert (repli sur la
+    // définition quand l'appel manque) reste documenté par la clause suivante.
     const t = tor();
     const preuve = t.kontrollen["CLOSED MONTH"];
-    expect(preuve.zeile).toBe(56);
-    expect(preuve.beleg).toContain("async function monatSperrePruefen");
-    // La porte commence l.529 : la preuve est 473 lignes AVANT elle.
-    expect(t.zeile).toBe(529);
-    expect(preuve.zeile).toBeLessThan(t.zeile);
+    //  16.10, a la fonte (regle de L04 et L11, interdit de L13 sur CE banc) :
+    //  les positions se DERIVENT du contenu de la source, le temoin ne porte
+    //  plus d adresse en dur.
+    const q = REPO_SRC.split("\n");
+    const porteZeile = q.findIndex((z) => z.includes("async freigeben(id, belegungId, bis, akteur)")) + 1;
+    expect(porteZeile, "la porte freigeben a disparu de la source").toBeGreaterThan(0);
+    expect(t.zeile).toBe(porteZeile);
+    const appelZeile = q.findIndex((z, i) => i + 1 > porteZeile && z.includes('await monatSperrePruefen(m, "Auszug")')) + 1;
+    expect(appelZeile, "l appel du garde a disparu du corps de freigeben").toBeGreaterThan(porteZeile);
+    expect(preuve.zeile).toBe(appelZeile);
+    expect(preuve.beleg).toContain("await monatSperrePruefen");
+    expect(preuve.zeile).toBeGreaterThan(t.zeile);
   });
 
   it("TÉMOIN CONTRAIRE : la voisine qui appelle vraiment le garde a sa preuve DANS son corps", () => {
@@ -222,27 +265,51 @@ describe("③ Le Gate Sweep affiche CLOSED MONTH vert sur une preuve qui n'est p
     // cas. Quand l'appel manque, il se rabat sur la définition et peint vert
     // quand même — c'est le mécanisme du faux vert, pas un accident de
     // lecture.
-    expect(voisine.zeile).toBe(580);
-    expect(p.zeile).toBe(587);
+    //  Meme regle : les deux positions se derivent du contenu.
+    const q2 = REPO_SRC.split("\n");
+    const voisineZeile = q2.findIndex((z) => z.includes("async belegungWiederOeffnen(")) + 1;
+    expect(voisineZeile, "la voisine a disparu de la source").toBeGreaterThan(0);
+    expect(voisine.zeile).toBe(voisineZeile);
+    const appelZeile = q2.findIndex((z, i) => i + 1 > voisineZeile && z.includes("await monatSperrePruefen")) + 1;
+    expect(appelZeile, "l appel du garde a disparu du corps de la voisine").toBeGreaterThan(voisineZeile);
+    expect(p.zeile).toBe(appelZeile);
     expect(p.zeile).toBeGreaterThan(voisine.zeile);
     expect(p.beleg).toContain("await monatSperrePruefen");
   });
 
-  it("L'EMPREINTE : deux portes sur quarante-trois sont vertes sur la DÉFINITION", () => {
+  it("L'EMPREINTE : AUCUNE porte sur quarante-trois n'est plus verte sur la DÉFINITION", () => {
     const uk = SWEEP.tore.filter((t) => t.datei === "src/modules/unterkunft/repository.js");
     // 12.10 : quarante-trois depuis que « unterkunft.problemMelden » est entrée
-    // au registre (constat K5, les 9 portes de domaine lues une à une). Elle ne
-    // change pas ce constat-ci : son CLOSED MONTH est « ohne » (M2), et les DEUX
-    // portes jugées sur la définition sont les mêmes, remesurées.
+    // au registre (constat K5). 18.10 : freigeben a QUITTÉ cette liste par sa
+    // réparation (le vert se prouve sur l'appel dans son corps).
+    // 23.10 · train 5, porte ⑯ (MONATSSPERRE-ETENDUES, décision (c) du GEL) :
+    // mitarbeiterEntfernt la quitte à son tour, PAR RÉPARATION, pas parce que
+    // le balayage aurait changé — l'appel `monatSperrePruefen(m, "Auszug")`
+    // manquait dans son corps, il y est (banc
+    // src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-16-mitarbeiter-entfernt.test.js).
+    // Le mécanisme du faux vert (repli sur la définition quand l'appel manque)
+    // n'a donc plus d'instance vivante dans ce fichier : la liste est VIDE, et
+    // une porte qui y reviendrait (vert sans appel) fait rougir cette clause.
     expect(uk).toHaveLength(43);
+    const q = REPO_SRC.split("\n");
+    const defZeile = q.findIndex((z) => z.startsWith("async function monatSperrePruefen(")) + 1;
+    expect(defZeile, "la définition du verrou a disparu de la source").toBeGreaterThan(0);
     const surDieDefinition = uk.filter((t) => {
       const c = t.kontrollen["CLOSED MONTH"];
-      return c && c.stand === "gruen" && c.zeile === 56;
+      return c && c.stand === "gruen" && c.zeile === defZeile;
     }).map((t) => t.porte).sort();
-    expect(surDieDefinition).toEqual([
-      "unterkunftRepository.freigeben",
-      "unterkunftRepository.mitarbeiterEntfernt",
-    ]);
-    // Les quarante et une autres sont jugées sur un appel ou déclarées « ohne ».
+    expect(surDieDefinition).toEqual([]);
+    // Et l'ancienne instance se prouve désormais sur SON appel, dans SON
+    // corps — positions dérivées du contenu, comme pour freigeben plus haut.
+    const me = uk.find((t) => t.porte === "unterkunftRepository.mitarbeiterEntfernt");
+    expect(me, "mitarbeiterEntfernt a quitté le registre").toBeTruthy();
+    const porteZeile = q.findIndex((z) => z.includes("async mitarbeiterEntfernt(maId, akteur = null, stichtag = null)")) + 1;
+    expect(porteZeile, "la porte mitarbeiterEntfernt a disparu de la source").toBeGreaterThan(0);
+    expect(me.zeile).toBe(porteZeile);
+    const appelZeile = q.findIndex((z, i) => i + 1 > porteZeile && z.includes('await monatSperrePruefen(m, "Auszug")')) + 1;
+    expect(appelZeile, "l appel du garde a disparu du corps de mitarbeiterEntfernt").toBeGreaterThan(porteZeile);
+    expect(me.kontrollen["CLOSED MONTH"].stand).toBe("gruen");
+    expect(me.kontrollen["CLOSED MONTH"].zeile).toBe(appelZeile);
+    // Les quarante-trois sont jugées sur un appel ou déclarées « ohne ».
   });
 });

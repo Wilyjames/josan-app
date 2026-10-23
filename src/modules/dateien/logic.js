@@ -87,8 +87,26 @@ export function zielBefund(weeks, { name, anr, vonISO, bisISO }) {
       const tage = []; let storniertImZeitraum = 0;
       for (let d = 0; d < 7; d++) {
         const D = b.days && b.days[d];
-        if (!D || !(clean(D.uhrzeit) || clean(D.kunde) || clean(D.anr))) continue;
-        if (von && bis && monday) { const dd = dayDate(monday, d); if (!dd || dd < von || dd > bis) continue; }
+        // 16.10.2026 · BUGS-947 S101-4 — CETTE LIGNE AVAIT SA PROPRE
+        // DEFINITION DU JOUR PLANIFIE. Elle testait `uhrzeit // kunde // anr`
+        // a la main, quand tout le reste de ce fichier (l.165, l.202, l.353)
+        // demande `tagGeplant`, qui accepte AUSSI la marque `marken.geplant`.
+        // Un jour planifie par la seule marque — sans heure, sans client, sans
+        // ANR — n'obtenait donc aucune cible ici : le depot d'un LN, d'une
+        // Rechnung ou d'un Tankbeleg repondait « Keine Baustelle im Zeitraum »
+        // devant un chantier qui est bien au plan. C'est exactement la
+        // divergence qui avait fait le n°262, et le commentaire de
+        // `postfachLn` la nomme dix lignes plus bas.
+        if (!D || !tagGeplant(D)) continue;
+        // 16.10.2026 · BUGS-947 S101-5 — UNE SEULE BORNE DESARMAIT LE FILTRE
+        // ENTIER. `von && bis && monday` : avec un `von` sans `bis` (ou
+        // l'inverse), la periode ne filtrait RIEN et tous les jours du
+        // chantier entraient dans les cibles. Chaque borne garde desormais sa
+        // moitie, et une borne absente reste simplement ouverte.
+        if (monday && (von || bis)) {
+          const dd = dayDate(monday, d);
+          if (!dd || (von && dd < von) || (bis && dd > bis)) continue;
+        }
         // n°262 : le jour annulé ne reçoit rien — même règle que le dossier.
         if (tagStorniert(D)) { storniertImZeitraum++; continue; }
         tage.push(d);
@@ -334,6 +352,9 @@ export function postfachMaterial(week, bi, { inventar = [], bewegungen = [], rue
         // fourni par une autre société et Sh2 fourni par JOSAN »). Sans lui,
         // le rangement retombait sur le nom, donc sur une graphie.
         artikelId: clean(m.artikelId) || "",
+        //  16.10.2026 (ordre de Wilfrid) : la regle de la ligne voyage avec la
+        //  position — planBedarf ne doit pas deviner ce que l'Einsatzleiter a dit.
+        regel: m.regel === "taeglich" ? "taeglich" : "",
         dayStatus, ohneAusgang,
         status: ohneAusgang ? dayStatus : (m.status || (auto ? auto.status : "")),
         standort: m.standort || (auto ? auto.standort : ""),

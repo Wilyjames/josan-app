@@ -12,6 +12,7 @@
 //  vraiment, il clique sans lire.
 // ============================================================
 import { clean } from "../../lib/format.js";
+import { dayDate } from "../../lib/dates.js";
 // La normalisation et la comparaison d'empreintes vivent DANS lib/woche.js,
 // à côté de `schnappschuss`/`fingerprint` : la porte de confirmation (« sans
 // confirmation, rien ne remonte ») doit juger une empreinte au même endroit
@@ -41,7 +42,7 @@ export function bestaetigungErneutNoetig({ alt, neu } = {}) {
     // « geändert » — pour un champ que personne n'avait jamais confirmé.
     if (a === undefined) continue;
     if (String(a ?? "") === String(n ?? "")) continue;
-    if (normFeld(feld, a) === normFeld(feld, n)) { unwesentlich.push(FELD_WORT[feld]); continue; }
+    if (feld === "u" || normFeld(feld, a) === normFeld(feld, n)) { unwesentlich.push(FELD_WORT[feld]); continue; } // 22.10.2026, ordre de Wilfrid (15 h 12) : l'Uhrzeit qui change se DIT, mais ne se re-signe pas (famille clause 553).
     gruende.push({ feld, wort: FELD_WORT[feld], alt: a ?? "", neu: n ?? "" });
   }
   return { noetig: gruende.length > 0, gruende, unwesentlich };
@@ -99,6 +100,40 @@ export const RELANCE_REGELN_STANDARD = {
   ersatzAb: 8,       // imminente : on ne relance plus, on remplace
 };
 export const relanceRegelnMitStandard = (r) => ({ ...RELANCE_REGELN_STANDARD, ...(r || {}) });
+
+// §3.4 (Konzept Optimierung 08.08) — L'ESCALADE SUIT LE TEMPS QUI RESTE,
+// pas le nombre de rappels déjà envoyés. À six heures du départ, un premier
+// silence est plus grave que trois silences à deux semaines. On cherche donc
+// la Schicht non confirmée la PLUS PROCHE, et c'est elle qui commande.
+// 16.10.2026 · BUGS-947 (apres-train) — L'INSTANT ARRIVE PAR LA PORTE.
+// Cette fonction lisait `new Date()` elle-meme, et le rendu l'appelle : deux
+// rendus de la MEME semaine rendaient deux bareme d'escalade, et rien ne la
+// rappelait quand l'heure passait. Elle recoit maintenant son instant, comme
+// `auMahnungen` et les autres regles de la maison (`jetzt = new Date()`), et
+// l'ecran lui en donne UN SEUL par passe. Exportee pour etre mesurable sans
+// monter l'ecran.
+export const stundenBisNaechste = (z, monday, jetzt = new Date()) => {
+  if (!monday) return null;
+  const alle = [...(z.offen || []), ...(z.pendeln || []), ...(z.geaendert || [])];
+  let min = null;
+  for (const e of alle) {
+    const d = dayDate(monday, e.tag);
+    if (!d) continue;
+    const m = String(e.uhrzeit || "").match(/^\s*(\d{1,2})[:.](\d{2})/);
+    const start = new Date(d);
+    start.setHours(m ? +m[1] : 0, m ? +m[2] : 0, 0, 0);
+    const h = (start - jetzt) / 3600000;
+    // « Une durée illisible (NaN) fait dire "noch früh genug" à l'escalade »
+    // (02.09.2026, agents) — la SOURCE du NaN est ici : une date de jour
+    // illisible et le calcul n'aboutit pas, sans que rien ne le vérifie. Une
+    // durée qu'on n'a pas su calculer ne commande pas le barème : on l'écarte
+    // du minimum (le garde-fou de `relanceStufe` la lit désormais comme
+    // « durée inconnue », pas comme « encore le temps »).
+    if (!Number.isFinite(h)) continue;
+    if (min == null || h < min) min = h;
+  }
+  return min == null ? null : Math.round(min * 10) / 10;
+};
 
 /**
  * §3.4 — l'escalade. Elle ne dépend PAS du nombre de rappels déjà

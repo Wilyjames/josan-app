@@ -37,7 +37,13 @@ describe("① le radar rend des faits, pas seulement une phrase", () => {
   it("les trois radars portent chacun leurs fakten à côté de titel/detail", () => {
     expect(LOGIC).toContain('fakten: [["Baustelle", o.baustelle || "—"], ["Menge", faellig], ["Draußen seit"');
     expect(LOGIC).toContain('fakten: [["Im Lager", st.imLager], ["Mindestbestand", mindest], ["Fehlmenge"');
-    expect(LOGIC).toContain('fakten: [["Baustelle", g.baustelle], ["Im Plan", g.menge], ["Per QR ausgegeben", draussenHier], ["Noch auszugeben", fehlt]]');
+    //  16.10.2026 (ordre de Wilfrid, les Einheiten) — RETOURNÉ : les fakten du
+    //  radar planifié portent désormais L'UNITÉ à côté de chaque nombre, et la
+    //  ligne « Artikel-Einheit » dit celle du Lager. Ce témoin exigeait la
+    //  forme nue ; la forme neuve dit PLUS, il garde donc ses trois ancres.
+    expect(LOGIC).toContain('fakten: [["Baustelle", g.baustelle], ["Im Plan", `${g.menge} ');
+    expect(LOGIC).toContain('["Artikel-Einheit", artEinheit]');
+    expect(LOGIC).toContain('["Noch auszugeben", `${fehlt} ${artEinheit}`]');
     // la phrase d'avant est toujours là, pour ceux qui la lisent
     expect(LOGIC).toContain("titel: `Nachbestellen: ${a.name}`");
     expect(typeof materialVorschlaege).toBe("function");

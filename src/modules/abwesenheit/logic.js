@@ -15,7 +15,7 @@
 // 05.09.2026 · S23 (confirmation KONF2) — `istTagesDatum` est LE juge de forme
 // des jours de la maison ; la porte des absences ne s'en écrit pas un second,
 // elle l'appelle.
-import { isoDay, dateLabel, istTagesDatum, berlinDatum } from "../../lib/dates.js";
+import { isoDay, dateLabel, istTagesDatum, berlinDatum, berlinTag, berlinTageDiff } from "../../lib/dates.js";
 // 02.09.2026, agents — « Le bandeau des absences dit “Urlaub” là où la paie dit
 // “Krank” » : le barème « un jour porte UNE catégorie » existe déjà, et il ne
 // doit en exister QU'UN — celui du Nachweis (n°111, n°235, « Krank statt
@@ -71,7 +71,15 @@ export function verfPerioden(tage) {
  *  n'agit encore nulle part) ; verf : { maId: { iso: "ja"|"nein" } } ;
  *  mitarbeiter : les Stammdaten (pour nommer les maId de verf). */
 export function abwesenheitsListe({ antraege = [], verf = {}, mitarbeiter = [], heute } = {}) {
-  const heuteIso = tag(heute || "");
+  // 16.10.2026 · BUGS-947 JOSAN-V2-R19 — AUJOURD'HUI EST UN JOUR DE BERLIN.
+  // `tag()` coupait l'instant reçu aux dix premiers caractères : sur un
+  // horodatage ISO (ce que l'écran passait, `new Date().toISOString()`) cela
+  // rend le jour UTC. Entre minuit et 01h/02h de Berlin, l'écran tenait donc
+  // la veille pour aujourd'hui — un Urlaub commencé ce matin s'affichait
+  // encore « zukünftig ». `berlinTag` lit le jour CALENDAIRE de Berlin d'un
+  // instant ; le repli `tag()` garde les chaînes qu'aucune horloge ne lit.
+  const roh = heute || new Date();
+  const heuteIso = berlinTag(roh) || tag(roh);
   const mach = (a, art) => ({
     name: a.name, art, von: tag(a.von), bis: tag(a.bis || a.von),
     status: periodenStatus(a.von, a.bis, heuteIso),
@@ -292,13 +300,27 @@ export function krankOhneAU(antraege, heute = new Date()) {
   return (antraege || [])
     .filter((a) => a && a.typ === "krank" && antragInKraft(a) && !a.fileId && a.von)   // Z3
     .map((a) => {
-      const ab = new Date(tag(a.von) + "T00:00:00");
-      const tage = isNaN(ab) ? 0 : Math.max(0, Math.floor((h - ab) / 86400000));
-      const stufe = [...AU_MAHN_STUFEN].reverse().find((s) => tage >= s.tage) || null;
+      // 16.10.2026 · BUGS-947 S089-7 — DES JOURS DE CALENDRIER, PAS DES
+      // TRANCHES DE 24 HEURES. La soustraction de millisecondes divisée par
+      // 86 400 000 compte des tranches : la nuit de bascule de l'heure d'été
+      // dure 23 heures, et `Math.floor` RETRANCHE alors un jour entier
+      // pendant la première heure qui suit minuit. Mesure : `von` au
+      // 20.03.2026, l'instant au 03.04 à 00h30 de Berlin — 13 jours au lieu
+      // de 14, donc l'étage de relance des 14 jours (celui qui prévient la
+      // Verwaltung et le Lohn : « passé deux semaines ce n'est plus un
+      // oubli ») attendait un jour de plus. `berlinTageDiff` est LA porte de
+      // la maison pour cet écart, et elle nomme Europe/Berlin explicitement.
       const bis = tag(a.bis || a.von);
-      const ende = new Date(bis + "T00:00:00");
+      // Un jour illisible rend `null` ou `NaN` : un écart inconnu n'est pas un
+      // écart de zéro, mais une relance ne se déclenche pas sur une ignorance.
+      const tageDiff = (von, bis) => {
+        const d = berlinTageDiff(von, bis);
+        return Number.isFinite(d) ? d : 0;
+      };
+      const tage = Math.max(0, tageDiff(tag(a.von), h));
+      const stufe = [...AU_MAHN_STUFEN].reverse().find((s) => tage >= s.tage) || null;
       // Tant que l'arrêt court (ou finit aujourd'hui), rien n'est clos.
-      const tageNachEnde = isNaN(ende) ? 0 : Math.floor((h - ende) / 86400000);
+      const tageNachEnde = tageDiff(bis, h);
       const abgeschlossen = tageNachEnde > AU_ABSCHLUSS_TAGE;
       return { id: a.id, name: a.name, von: tag(a.von), bis, tage, stufe,
         tageNachEnde, abgeschlossen, grund: abgeschlossen ? AU_ABSCHLUSS_GRUND : null };
@@ -547,6 +569,14 @@ const ABW_IN_KRAFT = ["genehmigt"];
 const ABW_OFFEN = ["eingereicht", "in_pruefung", "beantragt", "pruefung",
   "rueckfrage", "kollege"];
 
+/** TRAIN 5 (23.10.2026) — « personne n'a encore tranché », DEMANDÉ ici et
+ *  non recopié ailleurs. Le QM pointe les Urlaub NON DÉCIDÉS ; or
+ *  `antragOffen` (antraege/logic.js) tient un `genehmigt` pour ouvert — à
+ *  juste titre pour un Vorschuss qui attend sa retenue, à tort pour un congé
+ *  déjà accordé. La liste qui répond à CETTE question existe : c'est
+ *  `ABW_OFFEN`, et on l'expose au lieu d'en écrire une seconde. */
+export const abwesenheitUnentschieden = (status) => ABW_OFFEN.includes(String(status || "").trim());
+
 /**
  * La premiere absence DU MEME HOMME et DU MEME TYPE dont la periode
  * chevauche celle qu'on veut ecrire.
@@ -655,6 +685,16 @@ export function abwesenheitDatumFehler(neu) {
     const roh = neu[feld];
     if (roh == null || String(roh).trim() === "") continue;
     if (!istTagesDatum(roh)) return { feld, wert: String(roh) };
+  }
+  // 16.10.2026 · BUGS-947 S089-8 — UNE PERIODE A L'ENVERS N'EST PAS UNE
+  // PERIODE. La garde ne jugeait que la FORME des deux jours ; « von le 20,
+  // bis le 10 » passait donc, et le test de chevauchement
+  // (`bis < aVon || von > aBis`) ne touche alors plus rien : la maison
+  // ecrivait un conge que rien ne decompte et qu'aucun conflit ne voit.
+  // Les autres modules (ln, unterkunft) refusaient deja `bis < von` ; les
+  // chemins des absences etaient les seuls sans ce verrou.
+  if (neu.von && neu.bis && tag(neu.bis) < tag(neu.von)) {
+    return { feld: "bis", wert: String(neu.bis) };
   }
   return null;
 }

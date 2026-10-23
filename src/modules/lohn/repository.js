@@ -292,8 +292,29 @@ export const lohnOhneSatzSperrText = (namen, anzahl) =>
  *  parce qu'une ligne orpheline (n°S34) n'a pas de `maId`. */
 export const lohnZeilenVon = (lohnRes, mitarbeiterId, name = null) => {
   const id = clean(mitarbeiterId);
-  return ((lohnRes && lohnRes.rows) || []).filter((r) => r
-    && ((id && clean(r.maId) === id) || (clean(name) && gleicherName(r.name, name))));
+  // BUGS-947 · S168-3 — LE NOM ÉTAIT UN « OU » INCONDITIONNEL, DONC IL
+  // ATTIRAIT LES HOMONYMES. Le commentaire au-dessus dit la règle : « deux
+  // Müller ne partagent pas une Freigabe (décision 27), le nom ne sert que
+  // pour la ligne ORPHELINE (n°S34), celle qui n'a pas de `maId` ». Le code
+  // disait autre chose : une ligne portant un AUTRE `maId` mais le même nom
+  // entrait quand même. La Freigabe d'un Müller emportait donc les lignes de
+  // l'autre, et le verrou « Schicht ohne Stundensatz » bloquait un homme pour
+  // les vacations de son homonyme. Le nom ne parle plus que des orphelines —
+  // la règle écrite, enfin tenue par le code.
+  const nom = clean(name);
+  return ((lohnRes && lohnRes.rows) || []).filter((r) => {
+    if (!r) return false;
+    if (id && clean(r.maId) === id) return true;        // son identite
+    if (!nom || !gleicherName(r.name, nom)) return false;
+    // SANS identite donnee, le nom reste la seule autorite : c'est le contrat
+    // d'hier, et des lectures de la maison appellent ainsi.
+    if (!id) return true;
+    // AVEC une identite, le nom n'atteint plus que la ligne ORPHELINE —
+    // celle qui ne SAIT pas de qui elle parle (n°S34). C'est tout le défaut
+    // S168-3 : une ligne portant un AUTRE maId entrait par le nom, et la
+    // Freigabe d'un Müller emportait les lignes de l'autre.
+    return !clean(r.maId);
+  });
 };
 
 /** 11.09.2026 — LES FONCTIONS RÉELLEMENT EXERCÉES DANS LE MOIS, DATÉES.
@@ -694,6 +715,13 @@ const _lohnRepositoryRoh = {
     if (!darfLohnsaetze(drole)) throw new Error(vmaRechtText());
     const ls = (await sGet(LOHNSAETZE_KEY, null)) || {};
     const neu = normVmaRegel({ ...(ls.vma || {}), ...(regel || {}) });
+    // 18.10.2026 · train 4 (famille Q20, reconnue avant le verrou — n°465) —
+    // LA MÊME RÈGLE REPOSÉE N'EST PAS UNE DÉCISION : le rejeu réécrivait le
+    // même régime, journalisait « X → X » et re-sonnait chefin et lohn avec un
+    // contraste qui ment (l'ancien affiché était déjà le nouveau). La pièce
+    // se rend telle qu'elle est.
+    if (ls.vma && JSON.stringify(normVmaRegel(ls.vma)) === JSON.stringify(neu))
+      return { ...neu, unveraendert: true };
     // ② la date d'effet ne se pose pas dans un mois déjà arrêté.
     const zu = await monatZu(String(neu.gueltigAb || "").slice(0, 7));
     if (zu) throw new Error(zu);
@@ -809,6 +837,11 @@ const _lohnRepositoryRoh = {
     const alt = konditionAm(alle, schluessel, neu.gueltigAb);
     if (alt && alt.gueltigAb === neu.gueltigAb && alt.wert === neu.wert) return alt;
     const rec = { ...neu,
+      // 17.10.2026 (train 4) — L'ADRESSE STABLE, VISIBLE AU POINT D'ECRITURE.
+      // Elle naissait dans `normKondition` (serie + jour, jamais une horloge) ;
+      // la ligne du filter juste dessous REMPLACE a cette adresse. Le rejeu
+      // repose la meme version au meme endroit — rien ne s'empile.
+      id: neu.id,
       gesetztVon: akteurPerson(verlaufAkteur()) || akteurPerson(akteur) || tt("Lohnbuchhaltung"),
       gesetztAm: new Date().toISOString() };
     const neuListe = [...alle.filter((k) => k && k.id !== rec.id), rec];

@@ -124,7 +124,7 @@ export const STATE_KEYS = [
   // paramétré : une maison remise à zéro n'hérite pas des manquements d'une
   // autre, et une restauration qui ne le rendrait pas laisserait des dossiers
   // déclarés fermés par des preuves disparues.
-  "state:nichtkonformitaeten",
+  "state:nichtkonformitaeten", "state:nachfassen",  // 22.10.2026 · SIM5 (§0 bis l.280) — LA RELANCE DU QM. Le geste « Nachfassen » porte son auteur et son heure : c est du SAISI, pas du parametre. Sa place est donc ICI, dans les DEUX portees — un banc de la maison me l a appris en rougissant (« magasin jamais photographie -> module vide en demo globale ») et la regle est ecrite dix lignes plus haut : une photo qu on ne sauvegarde pas se perd sans bruit, la restauration laisse l ancien. Ajoute EN FIN DE LIGNE : backup.js porte des centaines de citations LAUF-4 par ligne, une insertion les aurait toutes decalees.
   // 08.10.2026 · clause 396 — LES AUDIT-MAPPEN (`data/repositories/auditMappe.js`).
   // Un périmètre tiré avec sa graine, des constats à la main avec leur auteur,
   // la Gleissicherung saisie pour la préparation : c'est du SAISI. Il se
@@ -262,13 +262,13 @@ export const ZUSATZ_BACKUP_KEYS = [
   // a DÉJÀ été relancé, une ligne par tâche et par jour, et c'est la seule
   // chose qui empêche une relance de repartir à chaque ouverture d'écran.
   // Perdre cette clé, ce serait rendre toutes les relances neuves d'un coup :
-  // chaque porteur recevrait, le lendemain d'une restauration, la cloche de
-  // toutes ses tâches en retard. Elle rejoint donc la sauvegarde — et la
-  // sauvegarde SEULE : un Werksreset a le droit de repartir de zéro, puisque
-  // les tâches, elles, partent avec lui.
+  // chaque porteur recevrait, le lendemain d'une restauration, la cloche de toutes
+  // ses tâches en retard. Sauvegarde SEULE : au Werksreset, les tâches partent.
   "state:aufgabenerinnerung",
   "state:lnklaerung", "state:lnanfragen", "state:buero", "state:nachweis",
   "state:buerokonfig", "state:bueroabschluss", "state:lohnklaerung",
+  // 22.10.2026 — ISTZEITEN, sœurs de lohnklaerung : corrections AZK (ordre 1, 23 h) et Sonderfälle du plancher 8 h (volet 4, 15 h 05) — perdues à la restauration, des soldes AZK et des paies se réécriraient en silence.
+  "state:azkkorrektur", "state:lohnsonderfall",
   "state:fahrgemeinschaft", "state:unterkunft", "state:distanzmatrix", "state:bareme", "state:steuerfaelle",
   // Konzept 07.08 : les quatre clés sœurs du module Unterkunft…
   "state:unterkunft_zuordnungen", "state:unterkunft_vertraege",
@@ -427,6 +427,20 @@ const VOR_WH_TEIL = (k) => `backup:vor_wiederherstellung:t:${k}`;
 async function vorWiederherstellungAblegen(bk) {
   const keys = (bk && bk.keys) || {};
   const noms = Object.keys(keys);
+  // S041-8 — L INDEX D AVANT NOMMAIT UN FILET MELANGE. Les morceaux portent
+  // des noms FIXES (`VOR_WH_TEIL(k)`) : ils ECRASENT ceux du filet precedent.
+  // Si une ecriture tombait au milieu, l ancien index restait debout et
+  // nommait desormais un melange — des morceaux neufs pour les clefs deja
+  // reecrites, les anciens pour le reste — et `vorWiederherstellungVoll`
+  // rendait ce melange comme un etat coherent de la maison. C est le contraire
+  // exact de ce que la note du dessus promet (« un filet coupe au milieu n a
+  // pas d index, donc il se lit comme ABSENT »).
+  //
+  // L index part donc EN PREMIER. Pendant l ecriture des morceaux il n y a
+  // plus de chemin de retour, et c est la verite ; l appelant qui echoue le
+  // DIT (`rueckwegVerloren`, backupWiederherstellen l.1588ff) au lieu de
+  // montrer un retour qui mentirait.
+  await sSet(VOR_WIEDERHERSTELLUNG_KEY, null);
   for (const k of noms) await sSet(VOR_WH_TEIL(k), keys[k] === undefined ? null : keys[k]);
   const kopf = { ...(bk || {}) }; delete kopf.keys;   // l index ne porte pas la maison
   await sSet(VOR_WIEDERHERSTELLUNG_KEY, { ...kopf, teile: noms });
@@ -1014,9 +1028,36 @@ export async function sicherungAblegen(key, neu) {
  * Le matériel conserve son inventaire et ses réglages QR, mais son activité est
  * vidée. Chaque opération est écrite dans un audit séparé qui n'est jamais
  * effacé par cette fonction. */
-export async function dashboardsZuruecksetzen({ wer, grund } = {}) {
+// ============================================================
+//  17.10.2026 (BUGS-947 · train 4, W1) — LE DROIT SE DEMANDE A LA PORTE.
+//  Les trois pouvoirs d'admin de ce fichier (remise a zero des tableaux,
+//  effacement des protocoles, restauration d'une photo qui ecrase tout)
+//  n'etaient gardes que par l'ECRAN : App.jsx n'ouvre DiagnoseView qu'au
+//  master (l.5967). « Le bouton peut se cacher, le magasin doit refuser » —
+//  la porte demande desormais le role a CHAQUE appel, comme `nurMaster` du
+//  monde demo (demo/global.js). L'acteur (`wer`) reste la PERSONNE pour la
+//  trace (n°159) ; `rolle` est le DROIT, et les deux ne se confondent pas.
+// ============================================================
+const nurMaster = (rolle) => {
+  if (rolle !== "master") throw new Error("Nur der Administrator (Master) darf das.");
+};
+
+export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, clientRequestId = null } = {}) {
+  nurMaster(rolle);
   const g = String(grund || "").trim();
   if (!g) throw new Error("Grund ist Pflicht");
+  // 18.10.2026 · train 4 — LE MÊME RESET NE S'AUDITE PAS DEUX FOIS (même
+  // clef de formulaire que `adminProtokolleLoeschen` dessous, règle 19) : le
+  // rejeu du même geste repassait toute la purge et posait une seconde entrée
+  // d'audit pour un seul acte humain. La même clef sur la dernière entrée est
+  // le même geste ; un appelant sans clef garde le comportement d'hier.
+  const ruf = String(clientRequestId || "").trim() || null;
+  if (ruf) {
+    const audit = await dashboardResetAudit();
+    const letzte = audit[audit.length - 1];
+    if (letzte && letzte.ruf === ruf && letzte.aktion === "dashboards_zurueckgesetzt")
+      return { ...letzte, unveraendert: true }; // la porte rend l'entrée, comme à la fin
+  }
   // La photo automatique permet à l'admin de revenir exactement à l'état
   // précédent, même si aucun fichier n'a été téléchargé manuellement — et
   // depuis le 02.09, un second clic ne l'écrase plus avec une photo du vide.
@@ -1028,6 +1069,15 @@ export async function dashboardsZuruecksetzen({ wer, grund } = {}) {
   });
   const kvFoto = await sammleBackup();
   if (tabellenFoto && tabellenFoto.sicherungId) kvFoto.tabellenSicherungId = tabellenFoto.sicherungId;
+  // S041-2 — L ECHEC DU PREMIER ETAGE NE SE DISAIT NULLE PART.
+  // `tabellenFotografieren` REND son echec au lieu de lever (contrat du
+  // fichier) ; on continuait donc avec la seule photo du magasin, sans un mot.
+  // Une annulation de ce reset rendra le magasin et PAS les tables, et la
+  // marque de divergence ne tombera qu a ce moment-la — bien trop tard pour
+  // celui qui a appuye. Le motif voyage donc avec la photo ET dans l audit.
+  const tabellenFehler = (tabellenFoto && !tabellenFoto.sicherungId && tabellenFoto.fehler)
+    ? String(tabellenFoto.fehler) : null;
+  if (tabellenFehler) kvFoto.tabellenFehler = tabellenFehler;
   const { backup, behalten } = await sicherungAblegen(AUTO_RESET_BACKUP_KEY, kvFoto);
   // Bloc 27b (audit P12) : l'HISTORIQUE des resets précédents doit survivre —
   // on le lit AVANT le vidage, sinon chaque reset effaçait la trace du
@@ -1097,7 +1147,9 @@ export async function dashboardsZuruecksetzen({ wer, grund } = {}) {
   }
   const eintrag = { id: "admin-reset-" + Date.now(), aktion: "dashboards_zurueckgesetzt", wer: String(wer || "Administrator"),
     grund: g, ts: new Date().toISOString(), bereiche: anzahl, backupAm: backup.erstelltAm,
-    ...(behalten ? { backupBehalten: true } : {}) };
+    ...(ruf ? { ruf } : {}),
+    ...(behalten ? { backupBehalten: true } : {}),
+    ...(tabellenFehler ? { tabellenFehler } : {}) };   // S041-2
   // Les protocoles font partie des contenus opérationnels demandés à vider —
   // MAIS la trace de CETTE remise à zéro doit survivre : sinon l'écran d'audit
   // reste vide et plus personne ne peut dire qui a effacé quoi, ni pourquoi.
@@ -1124,7 +1176,8 @@ export async function dashboardsZuruecksetzen({ wer, grund } = {}) {
       grund: eintrag.grund, ref: ADMIN_RESET_AUDIT_KEY,
       vorher: anzahl + " Bereiche mit Daten", nachher: "zurückgesetzt",
       details: { bereiche: anzahl, backup: AUTO_RESET_BACKUP_KEY,
-        backupAm: backup.erstelltAm, backupBehalten: !!behalten } });
+        backupAm: backup.erstelltAm, backupBehalten: !!behalten,
+        ...(tabellenFehler ? { tabellenFehler } : {}) } });
   } catch { /* best effort — l'entrée d'audit ci-dessus reste la preuve */ }
   // 05.09.2026, S95 (« Der Knopf »Tabellen«: was er nimmt, was er niemals
   //  nimmt ») — LA REMISE À ZÉRO DES TABLEAUX NE SONNAIT CHEZ PERSONNE.
@@ -1232,14 +1285,19 @@ export async function vorMonatOeffnenBackup() {
  *  Elle re-photographie avant de remonter (`schnappschuss` reste vrai) : le
  *  geste est donc une BASCULE — on peut revenir sur son annulation. Ce qui ne
  *  se perd jamais, c'est l'un des deux états. */
-export async function letzteWiederherstellungRueckgaengig({ wer, grund } = {}) {
+export async function letzteWiederherstellungRueckgaengig({ wer, grund, rolle = null } = {}) {
   const g = String(grund || "").trim();
   if (!g) throw new Error("Grund ist Pflicht");
   // Le RETOUR prend le filet ENTIER (index plus morceaux), là où la carte se
   // contente de l index : c est ici, et ici seulement, qu on paie la maison.
   const backup = await vorWiederherstellungVoll();
   if (!backup) throw new Error("Kein Stand vor einer Wiederherstellung vorhanden — es gibt nichts rückgängig zu machen.");
-  const r = await backupWiederherstellen(backup);
+  // S041-4 — LE RETOUR ETAIT ANONYME. `backupWiederherstellen` prend `wer` et
+  // s en sert pour le journal, pour la memoire du chemin de retour perdu
+  // (`RUECKWEG_VERLOREN_KEY`) et pour les marques de divergence ; appele sans
+  // lui, ces trois traces portaient `null` ou le repli « Wiederherstellung »,
+  // alors que l appelant connait la personne.
+  const r = await backupWiederherstellen(backup, { wer, rolle });
   try {
     await logEreignis({ domaene: "system", aktion: "backup_wiederherstellung_rueckgaengig",
       akteur: String(wer || "").trim() || null, grund: g,
@@ -1249,10 +1307,10 @@ export async function letzteWiederherstellungRueckgaengig({ wer, grund } = {}) {
   return r;
 }
 
-export async function letztesResetBackupWiederherstellen() {
+export async function letztesResetBackupWiederherstellen({ rolle = null } = {}) {
   const backup = await letztesResetBackup();
   if (!backup) throw new Error("Keine automatische Sicherung vorhanden — weder von einer Zurücksetzung noch vom Werksreset.");
-  return backupWiederherstellen(backup);
+  return backupWiederherstellen(backup, { rolle });
 }
 
 /** Pouvoir admin explicite : efface les journaux/protocoles sans toucher aux
@@ -1264,7 +1322,10 @@ export async function letztesResetBackupWiederherstellen() {
  * une entrée d'audit, la seule qui reste après le vidage.
  * R26 ⒬ (03.09) : …et l'acte d'effacement OUVRE le journal neuf, comme le
  * Werksreset ouvre le sien (modules/demo/global.js, « l'acte fondateur »). */
-export async function adminProtokolleLoeschen({ wer, grund } = {}) {
+export async function adminProtokolleLoeschen({ wer, grund, rolle = null, clientRequestId = null } = {}) {
+  // 17.10.2026 (train 4, W1) — le droit AVANT le motif : un appelant sans
+  // droit n'apprend pas ce que la porte exige (meme garde que ses voisines).
+  nurMaster(rolle);
   // 03.09.2026 — WILFRID TRANCHE (Q3) : LE MOTIF EST OBLIGATOIRE, BLANCS
   // COMPRIS, comme chez le voisin `dashboardsZuruecksetzen` (l.288-289).
   // Ce qui est remplacé : `grund: String(grund || "").trim() || null` — le
@@ -1275,6 +1336,20 @@ export async function adminProtokolleLoeschen({ wer, grund } = {}) {
   // Le refus est jeté AVANT la photo : un geste refusé ne bouge rien.
   const g = String(grund || "").trim();
   if (!g) throw new Error("Grund ist Pflicht");
+  // 18.10.2026 · train 4 — LE MÊME EFFACEMENT NE S'AUDITE PAS DEUX FOIS. Le
+  // rejeu (double clic, F5) du même geste repassait toute la purge et posait
+  // une SECONDE entrée d'audit « protokolle_geloescht » pour un seul acte
+  // humain (mesuré au banc : state:admin_reset_audit grandit au rejeu). La
+  // clef du formulaire tranche (l'idiome de la maison, règle 19) : la même
+  // clef sur la dernière entrée est le même geste, on rend l'acte déjà fait.
+  // Un appelant sans clef garde le comportement d'hier.
+  const ruf = String(clientRequestId || "").trim() || null;
+  if (ruf) {
+    const audit = await dashboardResetAudit();
+    const letzte = audit[audit.length - 1];
+    if (letzte && letzte.ruf === ruf && letzte.aktion === "protokolle_geloescht")
+      return { geloescht: true, eintrag: letzte, unveraendert: true };
+  }
   // 03.09.2026 — WILFRID TRANCHE (Q3) : L'AUDIT NOMME LA PERSONNE, JAMAIS
   // « Administrator » PAR DÉFAUT. Ce qui est remplacé : `String(wer ||
   // "Administrator")`. « Administrator » est un RÔLE — le n°159 l'a compté
@@ -1299,6 +1374,26 @@ export async function adminProtokolleLoeschen({ wer, grund } = {}) {
   // fait survivre au vidage dans `dashboardsZuruecksetzen` (l.245-248), et
   // RESET-SEPTEMBER.md le dit : « un journal qu'on efface ne prouve plus rien ».
   const auditVorher = await dashboardResetAudit();
+  // JOSAN-V2-R11 — LA GARDE PARLAIT APRES LE MENAGE.
+  // Les deux refus « journal a moitie vide » vivaient APRES le vidage de
+  // `state:eventlog` et `state:eventlog_archiv` : quand ils partaient, une
+  // partie du journal etait deja effacee, et le `throw` emportait en plus
+  // l'entree d'audit et la ligne de Verlauf. Un refus qui a deja detruit n'est
+  // pas un refus. Les deux lectures et les deux controles passent donc AVANT
+  // la premiere ecriture : ou tout part, ou rien ne part.
+  const archiv = await archivScheiben();
+  if (archiv.abgeschnitten) {
+    throw new Error("effacement refusé : les tranches du journal archivé "
+      + "dépassent le plafond de lecture du serveur (" + archiv.zeilen.length + " lues) ; "
+      + "en effacer une partie laisserait un journal à moitié vide sans le dire");
+  }
+  const live = await liveScheiben();
+  if (live.abgeschnitten) {
+    throw new Error("effacement refusé : les tranches de la fenêtre vive du "
+      + "journal dépassent le plafond de lecture du serveur ("
+      + live.zeilen.length + " lues) ; en effacer une partie laisserait un "
+      + "journal à moitié vide sans le dire");
+  }
   await sSet("state:eventlog", []);
   await sSet("state:eventlog_archiv", []);
   // 08.10.2026 · clause 480 — ET LES TRANCHES DE JOUR, SINON L'EFFACEMENT
@@ -1311,24 +1406,11 @@ export async function adminProtokolleLoeschen({ wer, grund } = {}) {
   // administrateur, avec son motif, après une sauvegarde, et tracé juste en
   // dessous. Ce n'est pas une purge d'ancienneté — la maison n'en fait pas.
   {
-    const { zeilen, abgeschnitten } = await archivScheiben();
-    if (abgeschnitten) {
-      throw new Error("effacement refusé : les tranches du journal archivé "
-        + "dépassent le plafond de lecture du serveur (" + zeilen.length + " lues) ; "
-        + "en effacer une partie laisserait un journal à moitié vide sans le dire");
-    }
-    for (const z of zeilen) await sSet(z.key, []);
+    for (const z of archiv.zeilen) await sSet(z.key, []);
     await sSet(EVENTLOG_ARCHIV_STAND_KEY, { anzahl: 0, stand: new Date().toISOString() });
     // n°484 — ET LES TRANCHES DE LA FENÊTRE VIVE, sinon l'effacement ment de
     // la même façon : l'écran d'historique se rouvrirait plein après un geste
     // qui promet le vide. Le compteur repart à zéro avec elles.
-    const live = await liveScheiben();
-    if (live.abgeschnitten) {
-      throw new Error("effacement refusé : les tranches de la fenêtre vive du "
-        + "journal dépassent le plafond de lecture du serveur ("
-        + live.zeilen.length + " lues) ; en effacer une partie laisserait un "
-        + "journal à moitié vide sans le dire");
-    }
     for (const z of live.zeilen) await sSet(z.key, []);
     await sSet(EVENTLOG_STAND_KEY, { anzahl: 0, stand: new Date().toISOString() });
   }
@@ -1336,6 +1418,7 @@ export async function adminProtokolleLoeschen({ wer, grund } = {}) {
   await sSet("state:material", { ...(m || {}), audit: [] });
   const eintrag = { id: "admin-protokolle-" + Date.now(), aktion: "protokolle_geloescht", wer: person || "System",
     grund: g, ts: new Date().toISOString(), backupAm: backup.erstelltAm,
+    ...(ruf ? { ruf } : {}),
     ...(behalten ? { backupBehalten: true } : {}) };
   await sSet(ADMIN_RESET_AUDIT_KEY, [...auditVorher, eintrag]);
   // R26 ⒬ · 03.09.2026, agents — L'EFFACEMENT DU JOURNAL ÉTAIT MUET.
@@ -1567,7 +1650,10 @@ const schreibOrdnung = (k) => {
 const MOTIF_PHOTO_SANS_TABLES = "La photographie ne portait aucune table : le magasin est revenu a l instant de la photo, les tables sont restees a l instant d apres.";
 const MOTIF_TABLES_REFUSEES = "La restauration n a pas atteint les tables : ";
 
-export async function backupWiederherstellen(obj, { schnappschuss = true, wer = null } = {}) {
+export async function backupWiederherstellen(obj, { schnappschuss = true, wer = null, rolle = null } = {}) {
+  // 17.10.2026 (train 4, W1) — le geste le plus lourd du fichier demande le
+  // droit a chaque appel, avant meme de juger la photo.
+  nurMaster(rolle);
   const fehler = backupPruefen(obj);
   if (fehler) throw new Error(fehler);
   // 04.09.2026, agents (audit ENTSCHEIDUNGEN — « seul recours = backup global,
@@ -1585,7 +1671,20 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   let rueckwegVerloren = null;
   if (schnappschuss) {
     try {
-      await vorWiederherstellungAblegen(await sammleBackup());
+      // S041-5 — LE FILET NE PORTAIT QUE LE MAGASIN. Sans
+      // `tabellenSicherungId`, `letzteWiederherstellungRueckgaengig` rend le
+      // magasin d avant devant les tables d apres — le monde a deux etages
+      // contradictoires que la note du dessous decrit, et la marque de
+      // divergence tombe (l.1883ff) sans que rien n ait pu l eviter. Le geste
+      // le plus lourd de la maison photographie donc les DEUX etages, comme
+      // `dashboardsZuruecksetzen` le fait depuis le 12.09.
+      const filet = await sammleBackup();
+      const fotoVor = await tabellenFotografieren({
+        art: "vor_wiederherstellung", wer, quelle: "backup_wiederherstellen",
+      });
+      if (fotoVor && fotoVor.sicherungId) filet.tabellenSicherungId = fotoVor.sicherungId;
+      else if (fotoVor && fotoVor.fehler) filet.tabellenFehler = String(fotoVor.fehler);
+      await vorWiederherstellungAblegen(filet);
       // Le filet est posé : un motif d'échec d'avant n'a plus rien à dire. On
       // n'écrit que s'il y en avait un (même retenue que la coupure S94).
       try { if (await sGet(RUECKWEG_VERLOREN_KEY, null)) await sSet(RUECKWEG_VERLOREN_KEY, null); }
@@ -1699,11 +1798,21 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   //  photo porte est écrite, jamais effacée.
   // ============================================================
   const totBlobs = [];
-  const blobsDerFamilie = (aktuell, ausDerPhoto, praefix) => {
+  // S041-7 — UNE PHOTO DE PROFIL NEE APRES LA PHOTO SURVIVAIT.
+  // `soll` est la liste des PORTEURS (ids de Mitarbeiter, acces Disposition) ;
+  // pour les fichiers et les conversations c est la bonne question, parce que
+  // l index de la photo nomme les blobs eux-memes. Pour `foto:` non : le
+  // porteur existait DEJA dans la photo, seule l IMAGE est nee depuis. Elle
+  // passait donc la garde et restait debout apres un retour dans le temps.
+  // `sammleBackup` (l.809) ecrit `foto:<id>` des que l image existe : pour
+  // cette famille, « la photo porte la clef » est la question exacte et
+  // complete, et `nurKeys` la pose.
+  const blobsDerFamilie = (aktuell, ausDerPhoto, praefix, nurKeys = false) => {
     const soll = new Set((Array.isArray(ausDerPhoto) ? ausDerPhoto : []).map(String));
     for (const id of (Array.isArray(aktuell) ? aktuell : [])) {
       const k = praefix + id;
-      if (soll.has(String(id)) || k in keys) continue;
+      if (k in keys) continue;
+      if (!nurKeys && soll.has(String(id))) continue;
       totBlobs.push(k);
     }
   };
@@ -1714,12 +1823,12 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   if ("app:stammdaten" in keys) {
     const jetzt = ((await sGet("app:stammdaten", null) || {}).mitarbeiter || []).map((m) => m && m.id).filter(Boolean);
     const dann = (((keys["app:stammdaten"] || {}).mitarbeiter) || []).map((m) => m && m.id).filter(Boolean);
-    blobsDerFamilie(jetzt, dann, "foto:");
+    blobsDerFamilie(jetzt, dann, "foto:", true);
   }
   if ("state:dispoprofiles" in keys) {
     const jetzt = Object.keys(await sGet("state:dispoprofiles", {}) || {}).map((em) => dpAvatarId(em));
     const dann = Object.keys(keys["state:dispoprofiles"] || {}).map((em) => dpAvatarId(em));
-    blobsDerFamilie(jetzt, dann, "foto:");
+    blobsDerFamilie(jetzt, dann, "foto:", true);
   }
   if (totBlobs.length) {
     const erstePlanKlasse = plan.findIndex(([k]) => schreibOrdnung(k) >= 3);
@@ -1920,13 +2029,57 @@ export async function verlorenerRueckweg() {
 
 export async function abgebrocheneWiederherstellung() {
   const a = await sGet(WIEDERHERSTELLUNG_ABBRUCH_KEY, null);
-  return (a && typeof a === "object") ? a : null;
+  // ANNEXE 014 : une coupure LUE n est plus un bandeau. Elle reste ecrite
+  // (`quittierterAbbruch`), elle ne reclame plus l ecran.
+  return (a && typeof a === "object" && !a.quittiert) ? a : null;
 }
 
 /** L'administrateur a lu la coupure et fait le nécessaire : le bandeau part.
  *  Ce n'est PAS une réparation — la maison reste dans l'état où la coupure
- *  l'a laissée ; c'est l'accusé de lecture, et rien d'autre. */
-export async function wiederherstellungAbbruchQuittieren() {
-  await sSet(WIEDERHERSTELLUNG_ABBRUCH_KEY, null);
+ *  l'a laissée ; c'est l'accusé de lecture, et rien d'autre.
+ *
+ *  ANNEXE 014 — L ACCUSE DE LECTURE EFFACAIT CE QU IL ACCUSAIT, SANS CONTROLE
+ *  ET SANS SIGNATURE.
+ *
+ *  Il posait `null` sur la clef : apres lui, plus rien dans la maison ne
+ *  disait qu une restauration s etait coupee au milieu, ni quand, ni sur
+ *  quelle clef, ni qui l avait lu. C etait le seul geste de ce fichier a ne
+ *  porter ni acteur ni trace, quand ses trois voisins (effacement des
+ *  protocoles, remise a zero, annulation d une restauration) en portent deux.
+ *  Un fait grave ne s efface pas PARCE QU ON L A LU.
+ *
+ *  IL NE DEVIENT PAS UNE GARDE, ET NE RECLAME TOUJOURS AUCUN MOTIF : ce n est
+ *  pas une reparation, c est une lecture. Mais la lecture se SIGNE et la
+ *  coupure SURVIT, marquee `quittiert: {am, wer}`. Le bandeau part — c est le
+ *  travail du geste, et `abgebrocheneWiederherstellung` le tient en rendant
+ *  `null` pour une coupure quittancee. La sauvegarde et la Diagnose, elles,
+ *  gardent le fait et son accuse de lecture.
+ *
+ *  LE LECTEUR EXISTE AVANT L ECRITURE (piege du lot L04) :
+ *  `abgebrocheneWiederherstellung` ci-dessous lit `quittiert`, et
+ *  `quittierterAbbruch` le rend a qui veut le fait entier. */
+export async function wiederherstellungAbbruchQuittieren({ wer } = {}) {
+  const vorher = await sGet(WIEDERHERSTELLUNG_ABBRUCH_KEY, null);
+  if (!vorher || typeof vorher !== "object") {
+    // Rien d ouvert : on ne fabrique pas un accuse de lecture pour une coupure
+    // qui n existe pas (F2 : aucune valeur inventee).
+    await sSet(WIEDERHERSTELLUNG_ABBRUCH_KEY, null);
+    return true;
+  }
+  await sSet(WIEDERHERSTELLUNG_ABBRUCH_KEY, {
+    ...vorher,
+    quittiert: { am: new Date().toISOString(),
+      wer: akteurPerson(wer) || akteurPerson(verlaufAkteur()) || null },
+  });
   return true;
 }
+
+/** La coupure quittancee, avec son accuse de lecture — ou `null`. Soeur de
+ *  `abgebrocheneWiederherstellung`, qui ne rend que ce qui est ENCORE ouvert :
+ *  ici on rend le fait qu une restauration s est coupee ET qu un
+ *  administrateur l a lu, pour la Diagnose et pour la sauvegarde. */
+export async function quittierterAbbruch() {
+  const a = await sGet(WIEDERHERSTELLUNG_ABBRUCH_KEY, null);
+  return (a && typeof a === "object" && a.quittiert) ? a : null;
+}
+

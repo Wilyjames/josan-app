@@ -1,0 +1,998 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/__tests__/sim5-x04-ein-nachweis-eines-abgeschlossenen-monats-bleibt-stehen.test.js (13 tests | 4 failed) 21ms
+       × LNView demande la garde, pour les mois de SA semaine 5ms
+       × et il juge CHAQUE JOUR par son propre mois, jamais la semaine en bloc 1ms
+       × le refus que les sept portent en tête juge aussi le mois 3ms
+       × et il le dit en ERREUR, pas en avertissement 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/sim5-x04-ein-nachweis-eines-abgeschlossenen-monats-bleibt-stehen.test.js > SIM5 · X04/LNView — un Nachweis d'un mois clos ne bouge plus > ② l'écran lit la clôture CENTRALE, et par l'autorité unique > LNView demande la garde, pour les mois de SA semaine
+AssertionError: expected 'unction LNView({data,week,wi,updateWe…' to match /useZentraleMonatssperre\(wochenMonate…/
+
+- Expected:
+/useZentraleMonatssperre\(wochenMonate\(/
+
++ Received:
+"unction LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drole,nurLesen=false,onDossier=null}){
+  const[seg,setSeg]=useState(\"woche\");
+  const[seen,setSeen]=useState(new Set());
+
+
+
+  const lesegrund=(r)=>klassischNurLesen({weekTag:week&&week.tag,bi:r&&r.bi,d:r&&r.d,ungelesen:0}).grund;
+
+  const nurLesenStop=(r)=>{if(!nurLesen)return false;toast(tt(lesegrund(r)),\"warn\");return true;};
+
+
+
+  const dossierOeffnen=(r)=>{if(typeof onDossier!==\"function\")return;
+    onDossier(klassischNurLesen({weekTag:week&&week.tag,bi:r&&r.bi,d:r&&r.d}).ziel);};
+  if(!week&&seg===\"woche\")return<Empty>{tt(\"Keine Woche vorhanden.\")}</Empty>;
+  const E=week?weekEinsaetze(week):[];
+  const rows=[];
+  if(week)week.blocks.forEach((b,bi)=>{const title=b.titles.find(Boolean)||(\"Baustelle \"+(bi+1));
+    for(let d=0;d<7;d++){const D=b.days[d];
+      if(!(tagGeplant(D)))continue;
+      const team=E.filter(e=>e.block===bi&&e.tag===d);
+      const rec0=lnState[lnKey(week.tag,bi,d)];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      if(!team.length&&!rec0&&!isX(D.ln))continue;
+      const sak=team.find(e=>isSakraEinsatz(e));
+
+
+
+
+
+
+
+
+
+
+
+
+
+      const boxRec=lnState[boxKey(week.tag,bi)]||null;
+      const boxDeckt=!!(boxRec&&boxRec.bestaetigt&&(!Array.isArray(boxRec.tage)||boxRec.tage.includes(d)));
+      const boxNeuer=boxDeckt&&String(boxRec.ts||\"\")>String((rec0&&rec0.ts)||\"\");
+      const recEff=boxNeuer?{...(rec0||{}),st:\"geprueft\",ts:boxRec.ts,wer:(rec0&&rec0.wer)||\"\"}:rec0;
+      rows.push({bi,d,title,dd:dayDate(week.monday,d),team,sak:sak?sak.name:\"\",D,
+        rec:recEff||(isX(D.ln)?{st:\"excel\"}:null)});}});
+
+
+
+  const setRec=(bi,d,rec)=>{if(nurLesenStop({bi,d}))return;
+    setLnState({...lnState,[lnKey(week.tag,bi,d)]:rec});};
+  const lnNotify=(r,ok,motiv)=>{const wer=(r.rec&&r.rec.wer)||r.sak||(r.team[0]&&r.team[0].name);
+    const m=wer&&maByName(data.stammdaten,wer);if(!m)return;
+    const L=m.sprache||\"de\";
+    const wo=`${r.title} · ${ttFor(L,DAYS[r.d])}${r.dd?\" \"+dateLabel(r.dd):\"\"}`;
+    const text=ok?`✅ ${ttFor(L,\"Dein Leistungsnachweis wurde geprüft und akzeptiert\")} · ${wo} — ${ttFor(L,\"danke!\")}`
+                 :`❌ ${ttFor(L,\"Dein Leistungsnachweis wurde abgelehnt\")} · ${wo}${motiv?`: ${motiv}`:\"\"} — ${ttFor(L,\"bitte neu hochladen.\")}`;
+    setMsgs([...msgs,{id:uid(),maId:m.id,name:m.name,from:\"dispo\",von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||\"LN-Management\",topic:\"ln\",
+      text,ts:new Date().toISOString(),rd:true,rm:false}]);};
+
+  const waErhalten=(r)=>{if(nurLesenStop(r))return;
+    setRec(r.bi,r.d,{st:\"whatsapp\",wer:(r.rec&&r.rec.wer)||\"\",ts:new Date().toISOString()});
+    updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln=\"X\";});
+    lnNotify(r,true);
+    lnLog(r,\"ln_erhalten\");
+    toast(tt(\"LN als per WhatsApp erhalten markiert ✓\"));};
+  const sakraAn=(title,dd,team,sakName)=>{const ziel=sakName?team.filter(e=>e.name===sakName):team;
+    const now=new Date().toISOString();const add=[];
+    ziel.forEach(e=>{const m=maByName(data.stammdaten,e.name);if(!m)return;
+      add.push({id:uid(),maId:m.id,name:e.name,from:\"dispo\",topic:\"ln\",
+        text:`📄 LN fehlt: ${title} · ${dd?dateLabel(dd):\"\"} — bitte den Leistungsnachweis in der App hochladen oder ein Foto an die Disposition senden. Danke!`,ts:now,rd:true,rm:false});});
+    if(add.length){setMsgs([...(msgs||[]),...add]);toast(`Nachricht an ${sakName||add.length+\" Teammitglieder\"} gesendet`);}
+    else toast(tt(\"Kein Mitarbeiter gefunden\"),\"warn\");};
+  const sakraMsg=(r)=>sakraAn(r.title,r.dd,r.team,r.sak);
+
+
+
+
+
+
+
+
+
+
+  const lnRechte=(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null;
+  const lnDarf=darfSchreiben(\"ln\",drole,lnRechte);
+  const lnMustRead=(r)=>r.rec&&r.rec.fileId&&!seen.has(lnKey(week.tag,r.bi,r.d));
+  const lnAblehnungZaehlen=(r,motiv)=>{
+    const anzahl=((r.rec&&r.rec.anzahlAblehnungen)||0)+1;
+    if(anzahl>=LN_ESKALATION_SCHWELLE)
+      notificationsRepository.sende({an:\"dispo:teamleiter\",typ:\"ln_eskalation\",
+        prioritaet:\"kritisch\",id:`ln-eskalation:${lnKey(week.tag,r.bi,r.d)}`,
+        titel:`LN ${anzahl}× abgelehnt — Eskalation`,
+        text:`${r.title||\"Baustelle\"}${((r.rec&&r.rec.wer)||r.sak)?\" · \"+((r.rec&&r.rec.wer)||r.sak):\"\"}${motiv?\" — \"+motiv:\"\"}.`,
+        ziel:{view:\"ln\"}}).catch(e=>console.warn(\"[ln] eskalation\",e));
+
+
+
+
+
+
+    lnAblehnungEskalieren({key:lnKey(week.tag,r.bi,r.d),baustelle:r.title||\"\",
+      wer:(r.rec&&r.rec.wer)||r.sak||\"\",motiv:motiv||\"\",anzahl,
+      akteur:lnAkteur(),datum:r.dd?dateLabel(r.dd):null})
+      .catch(e=>console.warn(\"[ln] eskalation-koordination\",e));
+    return anzahl;
+  };
+  const lnLog=(r,aktion,grund)=>{
+    try{
+
+
+
+
+
+
+
+      logEreignis({aktion,domaene:\"ln\",ref:lnKey(week.tag,r.bi,r.d),
+        ...(grund?{grund}:{}),
+        details:{baustelle:r.title||null,wer:(r.rec&&r.rec.wer)||r.sak||null,
+          tag:r.dd||null,quelle:\"wochentabelle\"}})
+        .catch(e=>console.warn(\"[ln] verlauf\",e));
+    }catch(e){console.warn(\"[ln] verlauf\",e);}
+  };
+  const LN_STATI=[[\"\",\"fehlt\"],[\"hochgeladen\",\"hochgeladen\"],[\"digital\",\"digital erfasst\"],[\"whatsapp\",\"per WhatsApp erhalten\"],[\"geprueft\",\"geprüft ✓\"],[\"abgelehnt\",\"abgelehnt\"]];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  const lnAkteur=()=>{const a=verlaufAkteur();return (a&&a.name)||DROLE_LABEL[drole]||\"LN-Management\";};
+  const akzeptanzZurueck=async(r)=>{
+    const key=lnKey(week.tag,r.bi,r.d);
+    const wer=(r.rec&&r.rec.wer)||r.sak||(r.team[0]&&r.team[0].name)||null;
+    const m=wer&&maByName(data.stammdaten,wer);
+    const a=await frage({titel:tt(\"Akzeptanz dieses LN zurücknehmen?\"),gefahr:false,
+      text:`${r.title||\"—\"}${r.dd?\" · \"+dateLabel(r.dd):\"\"}`,
+      details:tt(\"Der Nachweis geht zurück auf « eingereicht ». Nichts wird gelöscht — wer akzeptiert hatte, bleibt im Verlauf.\"),
+      eingabe:{label:tt(\"Grund (Pflicht)\"),pflicht:true,mehrzeilig:true},
+      okLabel:tt(\"Zurücknehmen\")});
+    if(!a||!a.ok)return;
+    try{
+      const res=await lnManagementRepository.akzeptanzZuruecknehmen({key,rec:r.rec,grund:a.text,
+        akteur:lnAkteur(),rolle:drole,
+        schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null,
+        monat:r.dd?monthKey(r.dd):null,baustelle:r.title,wer,maId:(m&&m.id)||null,
+        sprache:(m&&m.sprache)||\"de\"});
+      if(res&&res.ln)setLnState(res.ln);
+
+      updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln=\"\";});
+      toast(tt(\"Akzeptanz zurückgenommen — der LN ist wieder zu prüfen.\"));
+    }catch(err){toast(err&&err.message?err.message:schreibFehlerText(err),\"err\");}};
+  const setStatus=(r,st)=>{
+
+
+
+    if(nurLesenStop(r))return;
+
+
+    if(r.rec&&r.rec.st===\"geprueft\"&&st!==\"geprueft\"){
+      akzeptanzZurueck(r).catch(e=>console.warn(\"[ln] akzeptanz-zurueck\",e));return;}
+
+
+
+
+
+    if(r.rec&&(r.rec.st===\"whatsapp\"||r.rec.st===\"excel\")&&(!st||st===\"hochgeladen\"||st===\"digital\")){
+      akzeptanzZurueck(r).catch(e=>console.warn(\"[ln] akzeptanz-zurueck\",e));return;}
+    if((st===\"geprueft\"||st===\"abgelehnt\")&&lnMustRead(r))return toast(\"Bitte zuerst den Nachweis öffnen\",\"warn\");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    if(st===\"abgelehnt\"){ablehnen(r).catch(e=>console.warn(\"[ln] ablehnen\",e));return;}
+    if(!st){if(nurLesenStop({bi:r.bi,d:r.d}))return;lnLog(r,\"ln_entfernt\");setLnState(p=>{const n={...(p||{})};delete n[lnKey(week.tag,r.bi,r.d)];return n;});
+      updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln=\"\";});toast(tt(\"Status gesetzt: fehlt\"));return;}
+    const rec={...(r.rec&&r.rec.st!==\"excel\"?r.rec:{}),st,wer:(r.rec&&r.rec.wer)||\"\",
+      ts:new Date().toISOString(),pruefer:DROLE_LABEL[drole]||\"LN\"};
+
+
+    setRec(r.bi,r.d,rec);
+    updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln=(st===\"geprueft\"||st===\"whatsapp\")?\"X\":\"\";});
+    if(st===\"geprueft\"||st===\"whatsapp\")lnNotify(r,true);
+    if(st===\"geprueft\")lnLog(r,\"ln_akzeptiert\");
+    else if(st===\"whatsapp\")lnLog(r,\"ln_erhalten\");
+    toast(tt(\"LN-Status gespeichert\"));};
+
+  const pruefen=(r)=>{if(nurLesenStop(r))return;
+    if(lnMustRead(r))return toast(\"Bitte zuerst den Nachweis öffnen\",\"warn\");setRec(r.bi,r.d,{...(r.rec||{}),st:\"geprueft\",pruefTs:new Date().toISOString(),pruefer:DROLE_LABEL[drole]||\"LN\"});
+    updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln=\"X\";});
+    lnNotify(r,true);
+    lnLog(r,\"ln_akzeptiert\");
+    toast(tt(\"LN geprüft — LN-Haken gesetzt\"));};
+
+
+  const ablehnen=async(r)=>{if(nurLesenStop(r))return;
+    if(lnMustRead(r))return toast(\"Bitte zuerst den Nachweis öffnen\",\"warn\");
+
+
+
+
+    const a=await frage({titel:tt(\"Leistungsnachweis ablehnen?\"),
+
+
+
+
+
+
+      text:`${r.title||\"—\"}${r.dd?\" · \"+dateLabel(r.dd):\"\"}`,
+      details:((r.rec&&r.rec.wer)||r.sak)||undefined,
+      eingabe:{label:\"Grund der Ablehnung (geht an den Uploader)\",pflicht:true,mehrzeilig:true,
+        platzhalter:tt(\"z. B. unleserlich, unvollständig …\")},
+      okLabel:tt(\"Ablehnen\")});
+    if(!a||!a.ok)return;
+    const motiv=a.text;
+    const anzahl=lnAblehnungZaehlen(r,motiv);
+    setRec(r.bi,r.d,{...(r.rec||{}),st:\"abgelehnt\",motiv,anzahlAblehnungen:anzahl,pruefTs:new Date().toISOString()});
+    updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln=\"\";});
+    lnNotify(r,false,motiv);
+    lnLog(r,\"ln_abgelehnt\",motiv);
+    toast(tt(\"Abgelehnt — Uploader informiert\"));};
+  const download=async(r)=>{if(!r.rec||!r.rec.fileId)return;
+    const f=await getFile(r.rec.fileId);
+    if(!f)return toast(tt(\"Datei nicht gefunden (evtl. freigegeben)\"),\"err\");setSeen(s=>new Set(s).add(lnKey(week.tag,r.bi,r.d)));
+    downloadDataUrl(lnName(r.title,r.dd,f.name),f.data);};
+
+
+
+
+
+
+
+  const anmahnen=async()=>{if(nurLesen)return toast(tt(lesegrund(rows[0]||{})),\"warn\");
+    const off=rows.filter(r=>(!r.rec||r.rec.st===\"abgelehnt\")&&(r.sak||r.team.length));
+    if(!off.length)return toast(tt(\"Nichts anzumahnen\"),\"warn\");
+    if(!await frage({titel:tt(\"Fehlende LN anmahnen?\"),gefahr:false,
+      text:`${off.length} ${tt(\"Erinnerung(en) gehen per App-Mitteilung an Sakra bzw. Team.\")}`,
+      details:[...new Set(off.map(r=>r.title).filter(Boolean))].join(\", \")||undefined,
+      okLabel:tt(\"Anmahnen\")}))return;
+    const now=new Date().toISOString();const add=[];
+    off.forEach(r=>{const ziele=r.sak?[r.sak]:[...new Set(r.team.map(e=>e.name))];
+      ziele.forEach(n=>{const m=maByName(data.stammdaten,n);if(!m)return;
+        add.push({id:uid(),maId:m.id,name:n,from:\"dispo\",topic:\"ln\",
+          text:`📄 LN fehlt · ${r.title} · ${tt(DAYS[r.d])}${r.dd?\" \"+dateLabel(r.dd):\"\"} — bitte hochladen oder „digital erfasst“ markieren.`,ts:now,rd:true,rm:false});});});
+    setMsgs([...msgs,...add]);toast(`${add.length} Erinnerung(en) gesendet`);};
+
+
+
+
+
+  const stChip=(rec)=>{if(!rec||!rec.st)return<span className=\"wchip red\">{tt(\"fehlt\")}</span>;
+    if(rec.st===\"geprueft\")return<span className=\"wchip green\">{tt(\"✓ geprüft\")}{rec.fileId?\"\":tt(\"· digital\")}</span>;
+    if(rec.st===\"abgelehnt\")return<span className=\"wchip red\">{tt(\"abgelehnt\")}</span>;
+    if(rec.st===\"digital\")return<span className=\"wchip blue\">{tt(\"digital erfasst\")}</span>;
+    if(rec.st===\"whatsapp\")return<span className=\"wchip green\">{tt(\"✓ per WhatsApp erhalten\")}</span>;
+    if(rec.st===\"excel\")return<span className=\"wchip green\">{tt(\"✓ liegt vor (Excel/WhatsApp)\")}</span>;
+    return<span className=\"wchip amber\">{tt(\"hochgeladen\")}</span>;};
+
+  const verlauf=[];
+  data.weeks.forEach((w,i)=>{w.blocks.forEach((b,bi)=>{const title=b.titles.find(Boolean)||(\"Baustelle \"+(bi+1));
+    for(let d=0;d<7;d++){const rec=lnState[lnKey(w.tag,bi,d)];
+      if(rec)verlauf.push({tag:w.tag,wi:i,bi,d,title,dd:dayDate(w.monday,d),rec});}});});
+
+  const BD=week?blockDays(week):[];
+
+
+
+  const setFlag=(b,flag,val)=>{if(nurLesenStop({bi:b&&b.block,d:b&&b.tag}))return;
+    updateWeek(wi,w=>{w.blocks[b.block].days[b.tag][flag]=val?\"X\":\"\";});};
+  return(<div>
+    <div className=\"plan-toolbar no-print\">
+      <div className=\"seg2\">
+        <button className={seg===\"woche\"?\"on\":\"\"} onClick={()=>setSeg(\"woche\")}>{tt(\"Woche\")}</button>
+        <button className={seg===\"verlauf\"?\"on\":\"\"} onClick={()=>setSeg(\"verlauf\")}>{tt(\"Verlauf\")}</button></div>
+      {}
+      {seg===\"woche\"&&<button className=\"btn-dark\" onClick={anmahnen} disabled={nurLesen}
+        title={nurLesen?tt(lesegrund(rows[0]||{})):undefined}>{tt(\"⏰ Fehlende anmahnen\")}</button>}
+      {seg===\"woche\"&&<div className=\"conf-pill\">{rows.filter(r=>r.rec&&(r.rec.st===\"geprueft\")).length}/{rows.length} {tt(\"geprüft\")}</div>}
+    </div>
+    {seg===\"woche\"&&<>
+    <Sec n=\"LN\" t={`LEISTUNGSNACHWEISE · ${week.tag}`}
+      sub=\"Upload durch den Sakra der Schicht (ohne Sakra: das ganze Team). „Geprüft“ setzt automatisch den LN-Haken des Tages. Dateiname beim Download: LN_Baustelle_Datum.\">
+      <div className=\"table-scroll\"><table className=\"tbl\">
+        <thead><tr><th>{tt(\"Tag\")}</th><th>{tt(\"Baustelle\")}</th><th>{tt(\"Sakra / Team\")}</th><th>{tt(\"Status\")}</th><th>{tt(\"von\")}</th><th/></tr></thead>
+        <tbody>{rows.map((r,i)=>(<tr key={i}>
+          <td style={{whiteSpace:\"nowrap\"}}>{tt(DAYS_S[r.d])} {r.dd?dateLabel(r.dd):\"\"}</td>
+          <td className=\"b\">{r.title}</td>
+          {}
+          <td className=\"fns\">{r.sak?(\"⭐ \"+r.sak):(r.team.length?r.team.map(e=>e.name.split(\" \")[0]).join(\", \")
+            :<span style={{color:C.amber}}>{tt(\"ohne Schicht\")}</span>)}</td>
+          <td>{stChip(r.rec)}{r.rec&&r.rec.st===\"abgelehnt\"&&r.rec.motiv&&<span className=\"fns\" style={{marginLeft:6}}>({r.rec.motiv})</span>}</td>
+          <td className=\"fns\">{r.rec?`${r.rec.wer||\"\"} · ${r.rec.ts?new Date(r.rec.ts).toLocaleDateString(activeLocale()):\"\"}`:\"—\"}</td>
+          <td className=\"r\" style={{whiteSpace:\"nowrap\"}}>
+            {r.rec&&r.rec.fileId&&<button className=\"linkbtn\" onClick={()=>download(r)}>⬇ {lnName(r.title,r.dd,r.rec.fname)}</button>}
+            {}
+            {lnDarf&&
+              <JosanWahl className=\"inp cell ln-st\" style={{width:\"auto\",marginRight:6}} value={r.rec&&r.rec.st!==\"excel\"?r.rec.st:(r.rec?\"whatsapp\":\"\")}
+                onChange={e=>setStatus(r,e.target.value)} disabled={nurLesen}
+                title={nurLesen?tt(lesegrund(r)):tt(\"Status wählen\")}>
+                {LN_STATI.map(([v,l])=><option key={v} value={v}>{tt(l)}</option>)}</JosanWahl>}
+            {}
+            {(!r.rec||[\"hochgeladen\",\"digital\",\"abgelehnt\"].includes(r.rec.st))&&lnDarf&&
+              <button className=\"linkbtn\" style={{marginLeft:4,color:C.green}} disabled={nurLesen}
+                title={nurLesen?tt(lesegrund(r)):undefined}
+                onClick={()=>waErhalten(r)}>{tt(\"📱 per WhatsApp erhalten ✓\")}</button>}
+            {}
+            {lnMustRead(r)&&<span className=\"fns\" style={{color:C.amber,marginLeft:8}}>· {tt(\"zuerst öffnen\")}</span>}
+            {}
+            {}
+            {r.rec&&r.rec.st&&![\"geprueft\",\"excel\",\"whatsapp\"].includes(r.rec.st)&&<button className=\"linkbtn\" style={{marginLeft:8}} disabled={nurLesen||lnMustRead(r)} title={nurLesen?tt(lesegrund(r)):(lnMustRead(r)?tt(\"Bitte zuerst den Nachweis öffnen\"):undefined)} onClick={()=>pruefen(r)}>{tt(\"✓ geprüft\")}</button>}
+            {(!r.rec||[\"hochgeladen\",\"digital\",\"abgelehnt\"].includes(r.rec.st))&&r.team.length>0&&
+              <button className=\"linkbtn\" style={{marginLeft:8}} onClick={()=>sakraMsg(r)}>📨 {r.sak?tt(\"Sakra anschreiben\"):tt(\"Team anschreiben\")}</button>}
+            {}
+            {r.rec&&![\"abgelehnt\",\"excel\"].includes(r.rec.st)&&<button className=\"linkbtn\" style={{marginLeft:8,color:C.red}} disabled={nurLesen||lnMustRead(r)} title={nurLesen?tt(lesegrund(r)):(lnMustRead(r)?tt(\"Bitte zuerst den Nachweis öffnen\"):undefined)} onClick={()=>ablehnen(r)}>{tt(\"ablehnen\")}</button>}
+            {}
+            {typeof onDossier===\"function\"&&
+              <button className=\"linkbtn\" style={{marginLeft:8}} data-anker=\"ln-klassisch-dossier\"
+                onClick={()=>dossierOeffnen(r)}>{tt(\"Im Dossier öffnen\")}</button>}
+          </td></tr>))}
+        </tbody></table></div>
+      {!rows.length&&<Empty>{tt(\"Keine Einsätze in dieser Woche.\")}</Empty>}
+    </Sec>
+    <div className=\"cock-cols\">
+    <Sec n=\"07\" t=\"OHNE LN — DIREKT BEARBEITEN\" sub=\"Je Baustelle: Haken setzen (z. B. per WhatsApp erhalten) oder direkt den Sakra der Schicht anschreiben.\">
+      {BD.filter(x=>!x.ln).length?BD.filter(x=>!x.ln).map((b,i)=>{
+        const team=E.filter(e=>e.block===b.block&&e.tag===b.tag);
+        const sak=team.find(e=>isSakraEinsatz(e));
+        return(<div key={i} className=\"drow\"><span className=\"b w150\">{b.name}</span><span>{tt(DAYS_S[b.tag])}</span>
+          <span className=\"grow fns\">{b.kunde}{sak?` · ⭐ ${sak.name}`:\"\"}</span>
+          {team.length>0&&<button className=\"linkbtn\" onClick={()=>sakraAn(b.name,dayDate(week.monday,b.tag),team,sak?sak.name:\"\")}>📨 {sak?tt(\"Sakra anschreiben\"):tt(\"Team anschreiben\")}</button>}
+          {}
+          <button className=\"linkbtn\" disabled={nurLesen}
+            title={nurLesen?tt(lesegrund({bi:b.block,d:b.tag})):undefined}
+            onClick={()=>setFlag(b,\"ln\",true)}>{tt(\"LN setzen ✓\")}</button></div>);})
+        :<div className=\"okrow\">{I.check}<span>{tt(\"Alle LN vollständig.\")}</span></div>}</Sec>
+    <Sec n=\"08\" t=\"OHNE RE (RECHNUNGSFREIGABE) — DIREKT BEARBEITEN\">
+      {BD.filter(x=>!x.re).length?BD.filter(x=>!x.re).map((b,i)=>(
+        <div key={i} className=\"drow\"><span className=\"b w150\">{b.name}</span><span>{tt(DAYS_S[b.tag])}</span>
+          <span className=\"grow fns\">{b.kunde}</span>
+          {}
+          <button className=\"linkbtn\" disabled={nurLesen}
+            title={nurLesen?tt(lesegrund({bi:b.block,d:b.tag})):undefined}
+            onClick={()=>setFlag(b,\"re\",true)}>{tt(\"RE setzen ✓\")}</button></div>))
+        :<div className=\"okrow\">{I.check}<span>{tt(\"Alle RE gesetzt.\")}</span></div>}</Sec>
+    </div></>}
+    {seg===\"verlauf\"&&<Sec n=\"⟲\" t={`LN-VERLAUF — ALLE WOCHEN (${verlauf.length})`}>
+      {verlauf.length?<div className=\"table-scroll\"><table className=\"tbl\">
+        <thead><tr><th>{tt(\"Woche\")}</th><th>{tt(\"Tag\")}</th><th>{tt(\"Baustelle\")}</th><th>{tt(\"Status\")}</th><th>{tt(\"von\")}</th><th/></tr></thead>
+        <tbody>{verlauf.slice().sort((a,b)=>String(montagVonWeekTag(b.tag)||b.tag).localeCompare(String(montagVonWeekTag(a.tag)||a.tag))).map((v,i)=>(<tr key={i}>
+          <td className=\"mono\">{v.tag}</td><td>{tt(DAYS_S[v.d])} {v.dd?dateLabel(v.dd):\"\"}</td>
+          <td className=\"b\">{v.title}</td><td>{stChip(v.rec)}</td>
+          <td className=\"fns\">{v.rec.wer||\"\"}</td>
+          <td className=\"r\">{v.rec.fileId&&!v.rec.freigegeben&&<button className=\"linkbtn\" onClick={async()=>{
+            const f=await getFile(v.rec.fileId);if(!f)return toast(tt(\"Datei nicht gefunden\"),\"err\");
+            downloadDataUrl(lnName(v.title,v.dd,f.name),f.data);}}>{tt(\"⬇ herunterladen\")}</button>}
+            {v.rec.freigegeben&&<span className=\"fns\">{tt(\"Datei freigegeben\")}</span>}
+            {}
+            {typeof onDossier===\"function\"&&
+              <button className=\"linkbtn\" style={{marginLeft:8}} data-anker=\"ln-verlauf-dossier\"
+                onClick={()=>onDossier(klassischNurLesen({weekTag:v.tag,bi:v.bi,d:v.d}).ziel)}>{tt(\"Im Dossier öffnen\")}</button>}</td></tr>))}
+        </tbody></table></div>:<Empty>{tt(\"Noch keine LN erfasst.\")}</Empty>}
+    </Sec>}
+  </div>);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+"
+
+ ❯ src/__tests__/sim5-x04-ein-nachweis-eines-abgeschlossenen-monats-bleibt-stehen.test.js:108:18
+    106|   describe("② l'écran lit la clôture CENTRALE, et par l'autorité uniqu…
+    107|     it("LNView demande la garde, pour les mois de SA semaine", () => {
+    108|       expect(LN).toMatch(/useZentraleMonatssperre\(wochenMonate\(/);
+       |                  ^
+    109|     });
+    110|     it("et il juge CHAQUE JOUR par son propre mois, jamais la semaine …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/__tests__/sim5-x04-ein-nachweis-eines-abgeschlossenen-monats-bleibt-stehen.test.js > SIM5 · X04/LNView — un Nachweis d'un mois clos ne bouge plus > ② l'écran lit la clôture CENTRALE, et par l'autorité unique > et il juge CHAQUE JOUR par son propre mois, jamais la semaine en bloc
+AssertionError: expected 'unction LNView({data,week,wi,updateWe…' to match /lnMonatVonTag\s*=/
+
+- Expected:
+/lnMonatVonTag\s*=/
+
++ Received:
+"unction LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drole,nurLesen=false,onDossier=null}){
+  const[seg,setSeg]=useState(\"woche\");
+  const[seen,setSeen]=useState(new Set());
+
+
+
+  const lesegrund=(r)=>klassischNurLesen({weekTag:week&&week.tag,bi:r&&r.bi,d:r&&r.d,ungelesen:0}).grund;
+
+  const nurLesenStop=(r)=>{if(!nurLesen)return false;toast(tt(lesegrund(r)),\"warn\");return true;};
+
+
+
+  const dossierOeffnen=(r)=>{if(typeof onDossier!==\"function\")return;
+    onDossier(klassischNurLesen({weekTag:week&&week.tag,bi:r&&r.bi,d:r&&r.d}).ziel);};
+  if(!week&&seg===\"woche\")return<Empty>{tt(\"Keine Woche vorhanden.\")}</Empty>;
+  const E=week?weekEinsaetze(week):[];
+  const rows=[];
+  if(week)week.blocks.forEach((b,bi)=>{const title=b.titles.find(Boolean)||(\"Baustelle \"+(bi+1));
+    for(let d=0;d<7;d++){const D=b.days[d];
+      if(!(tagGeplant(D)))continue;
+      const team=E.filter(e=>e.block===bi&&e.tag===d);
+      const rec0=lnState[lnKey(week.tag,bi,d)];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      if(!team.length&&!rec0&&!isX(D.ln))continue;
+      const sak=team.find(e=>isSakraEinsatz(e));
+
+
+
+
+
+
+
+
+
+
+
+
+
+      const boxRec=lnState[boxKey(week.tag,bi)]||null;
+      const boxDeckt=!!(boxRec&&boxRec.bestaetigt&&(!Array.isArray(boxRec.tage)||boxRec.tage.includes(d)));
+      const boxNeuer=boxDeckt&&String(boxRec.ts||\"\")>String((rec0&&rec0.ts)||\"\");
+      const recEff=boxNeuer?{...(rec0||{}),st:\"geprueft\",ts:boxRec.ts,wer:(rec0&&rec0.wer)||\"\"}:rec0;
+      rows.push({bi,d,title,dd:dayDate(week.monday,d),team,sak:sak?sak.name:\"\",D,
+        rec:recEff||(isX(D.ln)?{st:\"excel\"}:null)});}});
+
+
+
+  const setRec=(bi,d,rec)=>{if(nurLesenStop({bi,d}))return;
+    setLnState({...lnState,[lnKey(week.tag,bi,d)]:rec});};
+  const lnNotify=(r,ok,motiv)=>{const wer=(r.rec&&r.rec.wer)||r.sak||(r.team[0]&&r.team[0].name);
+    const m=wer&&maByName(data.stammdaten,wer);if(!m)return;
+    const L=m.sprache||\"de\";
+    const wo=`${r.title} · ${ttFor(L,DAYS[r.d])}${r.dd?\" \"+dateLabel(r.dd):\"\"}`;
+    const text=ok?`✅ ${ttFor(L,\"Dein Leistungsnachweis wurde geprüft und akzeptiert\")} · ${wo} — ${ttFor(L,\"danke!\")}`
+                 :`❌ ${ttFor(L,\"Dein Leistungsnachweis wurde abgelehnt\")} · ${wo}${motiv?`: ${motiv}`:\"\"} — ${ttFor(L,\"bitte neu hochladen.\")}`;
+    setMsgs([...msgs,{id:uid(),maId:m.id,name:m.name,from:\"dispo\",von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||\"LN-Management\",topic:\"ln\",
+      text,ts:new Date().toISOString(),rd:true,rm:false}]);};
+
+  const waErhalten=(r)=>{if(nurLesenStop(r))return;
+    setRec(r.bi,r.d,{st:\"whatsapp\",wer:(r.rec&&r.rec.wer)||\"\",ts:new Date().toISOString()});
+    updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln=\"X\";});
+    lnNotify(r,true);
+    lnLog(r,\"ln_erhalten\");
+    toast(tt(\"LN als per WhatsApp erhalten markiert ✓\"));};
+  const sakraAn=(title,dd,team,sakName)=>{const ziel=sakName?team.filter(e=>e.name===sakName):team;
+    const now=new Date().toISOString();const add=[];
+    ziel.forEach(e=>{const m=maByName(data.stammdaten,e.name);if(!m)return;
+      add.push({id:uid(),maId:m.id,name:e.name,from:\"dispo\",topic:\"ln\",
+        text:`📄 LN fehlt: ${title} · ${dd?dateLabel(dd):\"\"} — bitte den Leistungsnachweis in der App hochladen oder ein Foto an die Disposition senden. Danke!`,ts:now,rd:true,rm:false});});
+    if(add.length){setMsgs([...(msgs||[]),...add]);toast(`Nachricht an ${sakName||add.length+\" Teammitglieder\"} gesendet`);}
+    else toast(tt(\"Kein Mitarbeiter gefunden\"),\"warn\");};
+  const sakraMsg=(r)=>sakraAn(r.title,r.dd,r.team,r.sak);
+
+
+
+
+
+
+
+
+
+
+  const lnRechte=(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null;
+  const lnDarf=darfSchreiben(\"ln\",drole,lnRechte);
+  const lnMustRead=(r)=>r.rec&&r.rec.fileId&&!seen.has(lnKey(week.tag,r.bi,r.d));
+  const lnAblehnungZaehlen=(r,motiv)=>{
+    const anzahl=((r.rec&&r.rec.anzahlAblehnungen)||0)+1;
+    if(anzahl>=LN_ESKALATION_SCHWELLE)
+      notificationsRepository.sende({an:\"dispo:teamleiter\",typ:\"ln_eskalation\",
+        prioritaet:\"kritisch\",id:`ln-eskalation:${lnKey(week.tag,r.bi,r.d)}`,
+        titel:`LN ${anzahl}× abgelehnt — Eskalation`,
+        text:`${r.title||\"Baustelle\"}${((r.rec&&r.rec.wer)||r.sak)?\" · \"+((r.rec&&r.rec.wer)||r.sak):\"\"}${motiv?\" — \"+motiv:\"\"}.`,
+        ziel:{view:\"ln\"}}).catch(e=>console.warn(\"[ln] eskalation\",e));
+
+
+
+
+
+
+    lnAblehnungEskalieren({key:lnKey(week.tag,r.bi,r.d),baustelle:r.title||\"\",
+      wer:(r.rec&&r.rec.wer)||r.sak||\"\",motiv:motiv||\"\",anzahl,
+      akteur:lnAkteur(),datum:r.dd?dateLabel(r.dd):null})
+      .catch(e=>console.warn(\"[ln] eskalation-koordination\",e));
+    return anzahl;
+  };
+  const lnLog=(r,aktion,grund)=>{
+    try{
+
+
+
+
+
+
+
+      logEreignis({aktion,domaene:\"ln\",ref:lnKey(week.tag,r.bi,r.d),
+        ...(grund?{grund}:{}),
+        details:{baustelle:r.title||null,wer:(r.rec&&r.rec.wer)||r.sak||null,
+          tag:r.dd||null,quelle:\"wochentabelle\"}})
+        .catch(e=>console.warn(\"[ln] verlauf\",e));
+    }catch(e){console.warn(\"[ln] verlauf\",e);}
+  };
+  const LN_STATI=[[\"\",\"fehlt\"],[\"hochgeladen\",\"hochgeladen\"],[\"digital\",\"digital erfasst\"],[\"whatsapp\",\"per WhatsApp erhalten\"],[\"geprueft\",\"geprüft ✓\"],[\"abgelehnt\",\"abgelehnt\"]];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  const lnAkteur=()=>{const a=verlaufAkteur();return (a&&a.name)||DROLE_LABEL[drole]||\"LN-Management\";};
+  const akzeptanzZurueck=async(r)=>{
+    const key=lnKey(week.tag,r.bi,r.d);
+    const wer=(r.rec&&r.rec.wer)||r.sak||(r.team[0]&&r.team[0].name)||null;
+    const m=wer&&maByName(data.stammdaten,wer);
+    const a=await frage({titel:tt(\"Akzeptanz dieses LN zurücknehmen?\"),gefahr:false,
+      text:`${r.title||\"—\"}${r.dd?\" · \"+dateLabel(r.dd):\"\"}`,
+      details:tt(\"Der Nachweis geht zurück auf « eingereicht ». Nichts wird gelöscht — wer akzeptiert hatte, bleibt im Verlauf.\"),
+      eingabe:{label:tt(\"Grund (Pflicht)\"),pflicht:true,mehrzeilig:true},
+      okLabel:tt(\"Zurücknehmen\")});
+    if(!a||!a.ok)return;
+    try{
+      const res=await lnManagementRepository.akzeptanzZuruecknehmen({key,rec:r.rec,grund:a.text,
+        akteur:lnAkteur(),rolle:drole,
+        schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null,
+        monat:r.dd?monthKey(r.dd):null,baustelle:r.title,wer,maId:(m&&m.id)||null,
+        sprache:(m&&m.sprache)||\"de\"});
+      if(res&&res.ln)setLnState(res.ln);
+
+      updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln=\"\";});
+      toast(tt(\"Akzeptanz zurückgenommen — der LN ist wieder zu prüfen.\"));
+    }catch(err){toast(err&&err.message?err.message:schreibFehlerText(err),\"err\");}};
+  const setStatus=(r,st)=>{
+
+
+
+    if(nurLesenStop(r))return;
+
+
+    if(r.rec&&r.rec.st===\"geprueft\"&&st!==\"geprueft\"){
+      akzeptanzZurueck(r).catch(e=>console.warn(\"[ln] akzeptanz-zurueck\",e));return;}
+
+
+
+
+
+    if(r.rec&&(r.rec.st===\"whatsapp\"||r.rec.st===\"excel\")&&(!st||st===\"hochgeladen\"||st===\"digital\")){
+      akzeptanzZurueck(r).catch(e=>console.warn(\"[ln] akzeptanz-zurueck\",e));return;}
+    if((st===\"geprueft\"||st===\"abgelehnt\")&&lnMustRead(r))return toast(\"Bitte zuerst den Nachweis öffnen\",\"warn\");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    if(st===\"abgelehnt\"){ablehnen(r).catch(e=>console.warn(\"[ln] ablehnen\",e));return;}
+    if(!st){if(nurLesenStop({bi:r.bi,d:r.d}))return;lnLog(r,\"ln_entfernt\");setLnState(p=>{const n={...(p||{})};delete n[lnKey(week.tag,r.bi,r.d)];return n;});
+      updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln=\"\";});toast(tt(\"Status gesetzt: fehlt\"));return;}
+    const rec={...(r.rec&&r.rec.st!==\"excel\"?r.rec:{}),st,wer:(r.rec&&r.rec.wer)||\"\",
+      ts:new Date().toISOString(),pruefer:DROLE_LABEL[drole]||\"LN\"};
+
+
+    setRec(r.bi,r.d,rec);
+    updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln=(st===\"geprueft\"||st===\"whatsapp\")?\"X\":\"\";});
+    if(st===\"geprueft\"||st===\"whatsapp\")lnNotify(r,true);
+    if(st===\"geprueft\")lnLog(r,\"ln_akzeptiert\");
+    else if(st===\"whatsapp\")lnLog(r,\"ln_erhalten\");
+    toast(tt(\"LN-Status gespeichert\"));};
+
+  const pruefen=(r)=>{if(nurLesenStop(r))return;
+    if(lnMustRead(r))return toast(\"Bitte zuerst den Nachweis öffnen\",\"warn\");setRec(r.bi,r.d,{...(r.rec||{}),st:\"geprueft\",pruefTs:new Date().toISOString(),pruefer:DROLE_LABEL[drole]||\"LN\"});
+    updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln=\"X\";});
+    lnNotify(r,true);
+    lnLog(r,\"ln_akzeptiert\");
+    toast(tt(\"LN geprüft — LN-Haken gesetzt\"));};
+
+
+  const ablehnen=async(r)=>{if(nurLesenStop(r))return;
+    if(lnMustRead(r))return toast(\"Bitte zuerst den Nachweis öffnen\",\"warn\");
+
+
+
+
+    const a=await frage({titel:tt(\"Leistungsnachweis ablehnen?\"),
+
+
+
+
+
+
+      text:`${r.title||\"—\"}${r.dd?\" · \"+dateLabel(r.dd):\"\"}`,
+      details:((r.rec&&r.rec.wer)||r.sak)||undefined,
+      eingabe:{label:\"Grund der Ablehnung (geht an den Uploader)\",pflicht:true,mehrzeilig:true,
+        platzhalter:tt(\"z. B. unleserlich, unvollständig …\")},
+      okLabel:tt(\"Ablehnen\")});
+    if(!a||!a.ok)return;
+    const motiv=a.text;
+    const anzahl=lnAblehnungZaehlen(r,motiv);
+    setRec(r.bi,r.d,{...(r.rec||{}),st:\"abgelehnt\",motiv,anzahlAblehnungen:anzahl,pruefTs:new Date().toISOString()});
+    updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln=\"\";});
+    lnNotify(r,false,motiv);
+    lnLog(r,\"ln_abgelehnt\",motiv);
+    toast(tt(\"Abgelehnt — Uploader informiert\"));};
+  const download=async(r)=>{if(!r.rec||!r.rec.fileId)return;
+    const f=await getFile(r.rec.fileId);
+    if(!f)return toast(tt(\"Datei nicht gefunden (evtl. freigegeben)\"),\"err\");setSeen(s=>new Set(s).add(lnKey(week.tag,r.bi,r.d)));
+    downloadDataUrl(lnName(r.title,r.dd,f.name),f.data);};
+
+
+
+
+
+
+
+  const anmahnen=async()=>{if(nurLesen)return toast(tt(lesegrund(rows[0]||{})),\"warn\");
+    const off=rows.filter(r=>(!r.rec||r.rec.st===\"abgelehnt\")&&(r.sak||r.team.length));
+    if(!off.length)return toast(tt(\"Nichts anzumahnen\"),\"warn\");
+    if(!await frage({titel:tt(\"Fehlende LN anmahnen?\"),gefahr:false,
+      text:`${off.length} ${tt(\"Erinnerung(en) gehen per App-Mitteilung an Sakra bzw. Team.\")}`,
+      details:[...new Set(off.map(r=>r.title).filter(Boolean))].join(\", \")||undefined,
+      okLabel:tt(\"Anmahnen\")}))return;
+    const now=new Date().toISOString();const add=[];
+    off.forEach(r=>{const ziele=r.sak?[r.sak]:[...new Set(r.team.map(e=>e.name))];
+      ziele.forEach(n=>{const m=maByName(data.stammdaten,n);if(!m)return;
+        add.push({id:uid(),maId:m.id,name:n,from:\"dispo\",topic:\"ln\",
+          text:`📄 LN fehlt · ${r.title} · ${tt(DAYS[r.d])}${r.dd?\" \"+dateLabel(r.dd):\"\"} — bitte hochladen oder „digital erfasst“ markieren.`,ts:now,rd:true,rm:false});});});
+    setMsgs([...msgs,...add]);toast(`${add.length} Erinnerung(en) gesendet`);};
+
+
+
+
+
+  const stChip=(rec)=>{if(!rec||!rec.st)return<span className=\"wchip red\">{tt(\"fehlt\")}</span>;
+    if(rec.st===\"geprueft\")return<span className=\"wchip green\">{tt(\"✓ geprüft\")}{rec.fileId?\"\":tt(\"· digital\")}</span>;
+    if(rec.st===\"abgelehnt\")return<span className=\"wchip red\">{tt(\"abgelehnt\")}</span>;
+    if(rec.st===\"digital\")return<span className=\"wchip blue\">{tt(\"digital erfasst\")}</span>;
+    if(rec.st===\"whatsapp\")return<span className=\"wchip green\">{tt(\"✓ per WhatsApp erhalten\")}</span>;
+    if(rec.st===\"excel\")return<span className=\"wchip green\">{tt(\"✓ liegt vor (Excel/WhatsApp)\")}</span>;
+    return<span className=\"wchip amber\">{tt(\"hochgeladen\")}</span>;};
+
+  const verlauf=[];
+  data.weeks.forEach((w,i)=>{w.blocks.forEach((b,bi)=>{const title=b.titles.find(Boolean)||(\"Baustelle \"+(bi+1));
+    for(let d=0;d<7;d++){const rec=lnState[lnKey(w.tag,bi,d)];
+      if(rec)verlauf.push({tag:w.tag,wi:i,bi,d,title,dd:dayDate(w.monday,d),rec});}});});
+
+  const BD=week?blockDays(week):[];
+
+
+
+  const setFlag=(b,flag,val)=>{if(nurLesenStop({bi:b&&b.block,d:b&&b.tag}))return;
+    updateWeek(wi,w=>{w.blocks[b.block].days[b.tag][flag]=val?\"X\":\"\";});};
+  return(<div>
+    <div className=\"plan-toolbar no-print\">
+      <div className=\"seg2\">
+        <button className={seg===\"woche\"?\"on\":\"\"} onClick={()=>setSeg(\"woche\")}>{tt(\"Woche\")}</button>
+        <button className={seg===\"verlauf\"?\"on\":\"\"} onClick={()=>setSeg(\"verlauf\")}>{tt(\"Verlauf\")}</button></div>
+      {}
+      {seg===\"woche\"&&<button className=\"btn-dark\" onClick={anmahnen} disabled={nurLesen}
+        title={nurLesen?tt(lesegrund(rows[0]||{})):undefined}>{tt(\"⏰ Fehlende anmahnen\")}</button>}
+      {seg===\"woche\"&&<div className=\"conf-pill\">{rows.filter(r=>r.rec&&(r.rec.st===\"geprueft\")).length}/{rows.length} {tt(\"geprüft\")}</div>}
+    </div>
+    {seg===\"woche\"&&<>
+    <Sec n=\"LN\" t={`LEISTUNGSNACHWEISE · ${week.tag}`}
+      sub=\"Upload durch den Sakra der Schicht (ohne Sakra: das ganze Team). „Geprüft“ setzt automatisch den LN-Haken des Tages. Dateiname beim Download: LN_Baustelle_Datum.\">
+      <div className=\"table-scroll\"><table className=\"tbl\">
+        <thead><tr><th>{tt(\"Tag\")}</th><th>{tt(\"Baustelle\")}</th><th>{tt(\"Sakra / Team\")}</th><th>{tt(\"Status\")}</th><th>{tt(\"von\")}</th><th/></tr></thead>
+        <tbody>{rows.map((r,i)=>(<tr key={i}>
+          <td style={{whiteSpace:\"nowrap\"}}>{tt(DAYS_S[r.d])} {r.dd?dateLabel(r.dd):\"\"}</td>
+          <td className=\"b\">{r.title}</td>
+          {}
+          <td className=\"fns\">{r.sak?(\"⭐ \"+r.sak):(r.team.length?r.team.map(e=>e.name.split(\" \")[0]).join(\", \")
+            :<span style={{color:C.amber}}>{tt(\"ohne Schicht\")}</span>)}</td>
+          <td>{stChip(r.rec)}{r.rec&&r.rec.st===\"abgelehnt\"&&r.rec.motiv&&<span className=\"fns\" style={{marginLeft:6}}>({r.rec.motiv})</span>}</td>
+          <td className=\"fns\">{r.rec?`${r.rec.wer||\"\"} · ${r.rec.ts?new Date(r.rec.ts).toLocaleDateString(activeLocale()):\"\"}`:\"—\"}</td>
+          <td className=\"r\" style={{whiteSpace:\"nowrap\"}}>
+            {r.rec&&r.rec.fileId&&<button className=\"linkbtn\" onClick={()=>download(r)}>⬇ {lnName(r.title,r.dd,r.rec.fname)}</button>}
+            {}
+            {lnDarf&&
+              <JosanWahl className=\"inp cell ln-st\" style={{width:\"auto\",marginRight:6}} value={r.rec&&r.rec.st!==\"excel\"?r.rec.st:(r.rec?\"whatsapp\":\"\")}
+                onChange={e=>setStatus(r,e.target.value)} disabled={nurLesen}
+                title={nurLesen?tt(lesegrund(r)):tt(\"Status wählen\")}>
+                {LN_STATI.map(([v,l])=><option key={v} value={v}>{tt(l)}</option>)}</JosanWahl>}
+            {}
+            {(!r.rec||[\"hochgeladen\",\"digital\",\"abgelehnt\"].includes(r.rec.st))&&lnDarf&&
+              <button className=\"linkbtn\" style={{marginLeft:4,color:C.green}} disabled={nurLesen}
+                title={nurLesen?tt(lesegrund(r)):undefined}
+                onClick={()=>waErhalten(r)}>{tt(\"📱 per WhatsApp erhalten ✓\")}</button>}
+            {}
+            {lnMustRead(r)&&<span className=\"fns\" style={{color:C.amber,marginLeft:8}}>· {tt(\"zuerst öffnen\")}</span>}
+            {}
+            {}
+            {r.rec&&r.rec.st&&![\"geprueft\",\"excel\",\"whatsapp\"].includes(r.rec.st)&&<button className=\"linkbtn\" style={{marginLeft:8}} disabled={nurLesen||lnMustRead(r)} title={nurLesen?tt(lesegrund(r)):(lnMustRead(r)?tt(\"Bitte zuerst den Nachweis öffnen\"):undefined)} onClick={()=>pruefen(r)}>{tt(\"✓ geprüft\")}</button>}
+            {(!r.rec||[\"hochgeladen\",\"digital\",\"abgelehnt\"].includes(r.rec.st))&&r.team.length>0&&
+              <button className=\"linkbtn\" style={{marginLeft:8}} onClick={()=>sakraMsg(r)}>📨 {r.sak?tt(\"Sakra anschreiben\"):tt(\"Team anschreiben\")}</button>}
+            {}
+            {r.rec&&![\"abgelehnt\",\"excel\"].includes(r.rec.st)&&<button className=\"linkbtn\" style={{marginLeft:8,color:C.red}} disabled={nurLesen||lnMustRead(r)} title={nurLesen?tt(lesegrund(r)):(lnMustRead(r)?tt(\"Bitte zuerst den Nachweis öffnen\"):undefined)} onClick={()=>ablehnen(r)}>{tt(\"ablehnen\")}</button>}
+            {}
+            {typeof onDossier===\"function\"&&
+              <button className=\"linkbtn\" style={{marginLeft:8}} data-anker=\"ln-klassisch-dossier\"
+                onClick={()=>dossierOeffnen(r)}>{tt(\"Im Dossier öffnen\")}</button>}
+          </td></tr>))}
+        </tbody></table></div>
+      {!rows.length&&<Empty>{tt(\"Keine Einsätze in dieser Woche.\")}</Empty>}
+    </Sec>
+    <div className=\"cock-cols\">
+    <Sec n=\"07\" t=\"OHNE LN — DIREKT BEARBEITEN\" sub=\"Je Baustelle: Haken setzen (z. B. per WhatsApp erhalten) oder direkt den Sakra der Schicht anschreiben.\">
+      {BD.filter(x=>!x.ln).length?BD.filter(x=>!x.ln).map((b,i)=>{
+        const team=E.filter(e=>e.block===b.block&&e.tag===b.tag);
+        const sak=team.find(e=>isSakraEinsatz(e));
+        return(<div key={i} className=\"drow\"><span className=\"b w150\">{b.name}</span><span>{tt(DAYS_S[b.tag])}</span>
+          <span className=\"grow fns\">{b.kunde}{sak?` · ⭐ ${sak.name}`:\"\"}</span>
+          {team.length>0&&<button className=\"linkbtn\" onClick={()=>sakraAn(b.name,dayDate(week.monday,b.tag),team,sak?sak.name:\"\")}>📨 {sak?tt(\"Sakra anschreiben\"):tt(\"Team anschreiben\")}</button>}
+          {}
+          <button className=\"linkbtn\" disabled={nurLesen}
+            title={nurLesen?tt(lesegrund({bi:b.block,d:b.tag})):undefined}
+            onClick={()=>setFlag(b,\"ln\",true)}>{tt(\"LN setzen ✓\")}</button></div>);})
+        :<div className=\"okrow\">{I.check}<span>{tt(\"Alle LN vollständig.\")}</span></div>}</Sec>
+    <Sec n=\"08\" t=\"OHNE RE (RECHNUNGSFREIGABE) — DIREKT BEARBEITEN\">
+      {BD.filter(x=>!x.re).length?BD.filter(x=>!x.re).map((b,i)=>(
+        <div key={i} className=\"drow\"><span className=\"b w150\">{b.name}</span><span>{tt(DAYS_S[b.tag])}</span>
+          <span className=\"grow fns\">{b.kunde}</span>
+          {}
+          <button className=\"linkbtn\" disabled={nurLesen}
+            title={nurLesen?tt(lesegrund({bi:b.block,d:b.tag})):undefined}
+            onClick={()=>setFlag(b,\"re\",true)}>{tt(\"RE setzen ✓\")}</button></div>))
+        :<div className=\"okrow\">{I.check}<span>{tt(\"Alle RE gesetzt.\")}</span></div>}</Sec>
+    </div></>}
+    {seg===\"verlauf\"&&<Sec n=\"⟲\" t={`LN-VERLAUF — ALLE WOCHEN (${verlauf.length})`}>
+      {verlauf.length?<div className=\"table-scroll\"><table className=\"tbl\">
+        <thead><tr><th>{tt(\"Woche\")}</th><th>{tt(\"Tag\")}</th><th>{tt(\"Baustelle\")}</th><th>{tt(\"Status\")}</th><th>{tt(\"von\")}</th><th/></tr></thead>
+        <tbody>{verlauf.slice().sort((a,b)=>String(montagVonWeekTag(b.tag)||b.tag).localeCompare(String(montagVonWeekTag(a.tag)||a.tag))).map((v,i)=>(<tr key={i}>
+          <td className=\"mono\">{v.tag}</td><td>{tt(DAYS_S[v.d])} {v.dd?dateLabel(v.dd):\"\"}</td>
+          <td className=\"b\">{v.title}</td><td>{stChip(v.rec)}</td>
+          <td className=\"fns\">{v.rec.wer||\"\"}</td>
+          <td className=\"r\">{v.rec.fileId&&!v.rec.freigegeben&&<button className=\"linkbtn\" onClick={async()=>{
+            const f=await getFile(v.rec.fileId);if(!f)return toast(tt(\"Datei nicht gefunden\"),\"err\");
+            downloadDataUrl(lnName(v.title,v.dd,f.name),f.data);}}>{tt(\"⬇ herunterladen\")}</button>}
+            {v.rec.freigegeben&&<span className=\"fns\">{tt(\"Datei freigegeben\")}</span>}
+            {}
+            {typeof onDossier===\"function\"&&
+              <button className=\"linkbtn\" style={{marginLeft:8}} data-anker=\"ln-verlauf-dossier\"
+                onClick={()=>onDossier(klassischNurLesen({weekTag:v.tag,bi:v.bi,d:v.d}).ziel)}>{tt(\"Im Dossier öffnen\")}</button>}</td></tr>))}
+        </tbody></table></div>:<Empty>{tt(\"Noch keine LN erfasst.\")}</Empty>}
+    </Sec>}
+  </div>);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+"
+
+ ❯ src/__tests__/sim5-x04-ein-nachweis-eines-abgeschlossenen-monats-bleibt-stehen.test.js:111:18
+    109|     });
+    110|     it("et il juge CHAQUE JOUR par son propre mois, jamais la semaine …
+    111|       expect(LN).toMatch(/lnMonatVonTag\s*=/);
+       |                  ^
+    112|       expect(LN).toContain("zentralesMonatsUrteil(lnMonatVonTag(");
+    113|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/__tests__/sim5-x04-ein-nachweis-eines-abgeschlossenen-monats-bleibt-stehen.test.js > SIM5 · X04/LNView — un Nachweis d'un mois clos ne bouge plus > ③ la garde est posée là où une HUITIÈME écriture l'héritera > le refus que les sept portent en tête juge aussi le mois
+AssertionError: expected '  const nurLesenStop=(r)=>{if(!nurLes…' to contain 'zentralesMonatsUrteil'
+
+Expected: "zentralesMonatsUrteil"
+Received: "  const nurLesenStop=(r)=>{if(!nurLesen)return false;toast(tt(lesegrund(r)),"warn");return true;};"
+
+ ❯ src/__tests__/sim5-x04-ein-nachweis-eines-abgeschlossenen-monats-bleibt-stehen.test.js:123:20
+    121|   describe("③ la garde est posée là où une HUITIÈME écriture l'hériter…
+    122|     it("le refus que les sept portent en tête juge aussi le mois", () …
+    123|       expect(STOP).toContain("zentralesMonatsUrteil");
+       |                    ^
+    124|     });
+    125|     it("et il le dit en ERREUR, pas en avertissement", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/__tests__/sim5-x04-ein-nachweis-eines-abgeschlossenen-monats-bleibt-stehen.test.js > SIM5 · X04/LNView — un Nachweis d'un mois clos ne bouge plus > ③ la garde est posée là où une HUITIÈME écriture l'héritera > et il le dit en ERREUR, pas en avertissement
+AssertionError: expected '  const nurLesenStop=(r)=>{if(!nurLes…' to match /toast\([A-Za-z]+,"err"\)/
+
+- Expected:
+/toast\([A-Za-z]+,"err"\)/
+
++ Received:
+"  const nurLesenStop=(r)=>{if(!nurLesen)return false;toast(tt(lesegrund(r)),\"warn\");return true;};"
+
+ ❯ src/__tests__/sim5-x04-ein-nachweis-eines-abgeschlossenen-monats-bleibt-stehen.test.js:126:20
+    124|     });
+    125|     it("et il le dit en ERREUR, pas en avertissement", () => {
+    126|       expect(STOP).toMatch(/toast\([A-Za-z]+,"err"\)/);
+       |                    ^
+    127|     });
+    128|     it("aucune écriture du haken ne reste sans garde du mois", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 9 passed (13)
+   Start at  13:58:23
+   Duration  4.25s (transform 3.61s, setup 3.89s, import 103ms, tests 21ms, environment 0ms)
+

@@ -1,5 +1,5 @@
 import { clean, gleicherName, namensSchluessel, isX, splitUhrzeit, parseHM, slug } from "./format.js";
-import { revDate, dayDate, isoDay, berlinTag, berlinTagPlus } from "./dates.js";
+import { revDate, dayDate, isoDay, berlinTag, berlinTagPlus, tagStart } from "./dates.js";
 import { netMinutes, statusWirkung, maByName, isSakraFn } from "./lohn.js";
 import { psaFor, safeFor } from "./psa.js";
 // F1 (28.09.2026) : l'identité d'une Schicht, et update 15 : les Box d'un ATWS.
@@ -95,7 +95,7 @@ export function normZeit(v){return String(v??"").replace(/\s+/g,"").replace(/[.]
 export function normOrt(v){return clean(v).replace(/\s+/g," ").toLowerCase();}
 export function normFeld(feld,wert){
   if(feld==="u")return normZeit(wert);
-  if(feld==="b"||feld==="t"||feld==="f")return normOrt(wert);
+  if(feld==="f")return funktionsSchluessel(wert);if(feld==="b"||feld==="t")return normOrt(wert);
   return clean(wert).toLowerCase();}
 /** Deux empreintes désignent-elles la MÊME Schicht ? La comparaison passe des
  *  deux côtés par la normalisation — les empreintes déjà enregistrées restent
@@ -106,7 +106,7 @@ export function normFeld(feld,wert){
 export function gleicherFingerprint(a,b){
   const A=String(a??"").split("|"),B=String(b??"").split("|");
   const gleich=(i,feld)=>normFeld(feld,A[i])===normFeld(feld,B[i]);
-  if(!(gleich(0,"d")&&gleich(1,"u")&&gleich(2,"b")&&gleich(3,"t")))return false;
+  if(!(gleich(0,"d")&&gleich(2,"b")&&gleich(3,"t")))return false; // 22.10.2026, ordre de Wilfrid (15 h 12, famille clause 553) : l'Uhrzeit (champ u, index 1) ne périme plus une confirmation — l'empreinte stockée la garde, la comparaison l'ignore.
   if(A.length<5||B.length<5)return true; // fonction inconnue d'un côté
   return gleich(4,"f");}
 const NICHT_BESTAETIGT={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Nicht bestätigt"};
@@ -196,7 +196,7 @@ export { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES,
   eigeneFunktionPruefen, eigeneFunktionen, setEigeneFunktionen,
   funktionAnzeige, funktionenTeilen, funktionKurz, funktionsLabel, funktionsCode, funktionsKuerzel,
   DOPPELFUNKTIONEN_STANDARD, doppelfunktionenVon, doppelfunktionOptionen, normDoppelfunktionen } from "./funktionen.js";
-import { normFunktion } from "./funktionen.js";
+import { normFunktion, volleSchichtInfo, funktionsSchluessel } from "./funktionen.js";
 export const STATUS=["","Erfolgreich","Ausfallschicht bezahlt","Ausfallschicht unbezahlt","Storniert","Problem"];
 // ------------------------------------------------------------
 //  Libellé court d'un statut, pour les pastilles du Wochenplan.
@@ -493,9 +493,16 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
       const bx=istAtws(m)?boxenZahl(m.boxen):null;
       // n°109 : l'UNITÉ (index 8) — les index 5-7 sont posés dès qu'un
       // champ au-delà existe, pour que la position reste stable.
-      if(m.artikelId||m.empfaengerId||m.empfaenger||m.einheit||bx!=null)a.push(m.artikelId||"",m.empfaengerId||"",m.empfaenger||"");
-      if(m.einheit||bx!=null)a.push(m.einheit||"");
-      if(bx!=null)a.push(bx);return a;}),
+      //  16.10.2026, ordre de Wilfrid : index 10 = `regel` — « le einsatzleiter
+      //  doit pouvoir dire que c'est le meme materiel qui laufen sur le reste
+      //  du chantier ou pas ». SEUL « taeglich » s'ecrit : l'absence EST la
+      //  regle du concept (Vorhaltung, le sejour), et une semaine ancienne
+      //  garde exactement son volume. Meme doctrine que `boxen`.
+      const rg=m.regel==="taeglich"?"taeglich":null;
+      if(m.artikelId||m.empfaengerId||m.empfaenger||m.einheit||bx!=null||rg)a.push(m.artikelId||"",m.empfaengerId||"",m.empfaenger||"");
+      if(m.einheit||bx!=null||rg)a.push(m.einheit||"");
+      if(bx!=null||rg)a.push(bx!=null?bx:"");
+      if(rg)a.push(rg);return a;}),
     // S1 (29.09.2026, clause 231) — LE NACHWEIS DU KASTEN, clé `n`.
     //
     // POURQUOI UNE CLÉ ET PAS UN INDEX. Le bloc compact est un OBJET
@@ -617,6 +624,10 @@ export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
       // n'était pas dans le stockage (invariant « aller-retour sans perte »).
       const bx=a.length>9?boxenZahl(a[9]):null;
       if(bx!=null&&istAtws(m))m.boxen=bx;
+      //  16.10.2026 : la regle n'est RESTITUEE que si elle a ete enregistree,
+      //  et seul « taeglich » existe au stockage — l'absence est la Vorhaltung
+      //  du concept, pas un champ.
+      if(a.length>10&&a[10]==="taeglich")m.regel="taeglich";
       return m;}),
     // S1 : le Nachweis du Kasten n'est RESTITUÉ que s'il a été enregistré. Un
     // Kasten ancien n'a donc pas de champ `nachweis` du tout, et se lit « zu
@@ -802,7 +813,7 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
         // 17.09.2026 : la seconde fonction voyage avec l'Einsatz pour l'ÉCRAN et
         // le Nachweis ; la paie (`rateFor`, compteurs par code) ne lit que `funktion`.
         zweitfunktion:normFunktion(pd.zweitfunktion),von,bis,
-        net:(von&&bis)?netMinutes(von,bis):0,
+        net:(von&&bis)?netMinutes(von,bis,dayDate(week.monday,d)):0,
         // même garde qu'au-dessus : un bloc peut porter des jours SANS titres
         // (le titre se saisit après l'horaire) — le chantier s'appelle alors « — ».
         baustelle:((b.titles&&(b.titles[d]||b.titles.find(Boolean)))||"—"),
@@ -1107,10 +1118,28 @@ export function ruheVerstoesse(data,fromD,toD){
   // n°345 : la clé (`namensSchluessel`) est INTERNE — ce qui sort porte le
   // nom d'ORIGINE de l'Einsatz, jamais la clé abaissée. Les lecteurs qui
   // regroupent re-passent par l'autorité de leur côté.
+  // ============================================================
+  //  BUGS-947 · A.2 LL635-643 (route par L16) — UN REPOS NEGATIF SORTAIT DU
+  //  RADAR EN SILENCE.
+  //
+  //  `gap>=0` ecartait tout chevauchement : deux postes 06-14 et 10-18 le meme
+  //  jour pour le MEME homme rendaient une liste VIDE — pas « zero heure de
+  //  repos », mais « aucune violation ». Or un double engagement est le cas le
+  //  plus grave de la famille : l'homme ne peut pas etre aux deux endroits, et
+  //  les onze heures de l'ArbZG ne sont pas seulement rognees, elles sont
+  //  impossibles. La borne haute `<11` tient toujours ; la borne basse etait un
+  //  filtre de trop (famille (i) : une porte plus stricte que le fait).
+  //
+  //  Le chevauchement se NOMME, pour que celui qui lit ne prenne pas un
+  //  « -4 h » pour un defaut de calcul : `ueberschneidung` est vrai, et `gap`
+  //  reste la mesure telle quelle — jamais ramenee a zero, ce qui effacerait
+  //  l'ampleur du recoupement.
+  // ============================================================
   Object.values(byName).forEach((list)=>{list.sort((x,y)=>x.s-y.s);
     for(let i=1;i<list.length;i++){const gap=(list[i].s-list[i-1].en)/36e5;
-      if(gap>=0&&gap<11&&(!fromD||list[i].s>=fromD)&&(!toD||list[i].s<=toD))
-        out.push({name:list[i].e.name,gap,vonE:list[i-1].e,zuE:list[i].e});}});
+      if(gap<11&&(!fromD||list[i].s>=fromD)&&(!toD||list[i].s<=toD))
+        out.push({name:list[i].e.name,gap,ueberschneidung:gap<0,
+          vonE:list[i-1].e,zuE:list[i].e});}});
   return out;}
 
 // ---------- Abwesenheiten (Urlaub + Krankmeldung, genehmigt) ----------
@@ -1137,9 +1166,17 @@ export function ruheVerstoesse(data,fromD,toD){
 //  ni casse, ni accents.
 // ============================================================
 const absKey=(name,d)=>`${clean(name)}|${isoDay(d)}`;
+// JOSAN-V2-L03 — L'HEURE D'HIVER MANGEAIT LE DERNIER JOUR DE L'ABSENCE.
+// `new Date("2026-10-27")` rend minuit UTC, soit 02:00 locale ; la boucle
+// avance ensuite en heure LOCALE, en gardant 02:00. Au passage a l'heure
+// d'hiver ce 02:00 recule d'une heure de MOINS que la borne `bis`, et le
+// dernier jour tombait hors du `d<=e` : la personne malade etait comptee
+// presente. Les deux bornes se lisent donc en jour LOCAL (`tagStart`), comme
+// partout ailleurs dans la maison, et la boucle marche de minuit a minuit.
 export function buildAbsences(antraege){const map=new Map();
   antraege.filter(a=>(a.typ==="urlaub"||a.typ==="krank")&&a.status==="genehmigt"&&a.von).forEach(a=>{
-    const s=new Date(a.von),e=new Date(a.bis||a.von);
+    const s=tagStart(a.von),e=tagStart(a.bis||a.von);
+    if(!s||!e)return;
     for(let d=new Date(s);d<=e;d.setDate(d.getDate()+1))map.set(absKey(a.name,d),a.typ==="krank"?"Krank":(a.art||"Abwesend"));});
   return map;}
 export const isAbsent=(abs,name,date)=>date?abs.get(absKey(name,date)):null;
@@ -1236,9 +1273,22 @@ export function teamHatSakra(team,d,{abs=null,datum=null}={}){
 export function nextShifts(data,name,now=new Date()){
   // Le MA doit VOIR ses Schichten planifiées même avant de les confirmer —
   // sinon il ne saurait pas quoi confirmer. Seule la PAIE attend la porte.
+  // BUGS-947 · A.2 LL657-659 (route par L16) — UN LUNDI ILLISIBLE POSAIT UN
+  // RENDEZ-VOUS EN 1970. `dayDate` rend `null` quand le lundi ou le jour ne se
+  // lisent pas, `new Date(null)` vaut l'epoque UTC, et `buildICS` interroge
+  // avec `now = new Date(0)` : la Schicht fantome passait donc le filtre et
+  // entrait dans le fichier de calendrier du salarie, avec ses rappels. Un
+  // jour qu'on ne sait pas lire n'est pas le 1er janvier 1970 : il n'est pas
+  // une Schicht, et il se tait (meme regle que `dayDate` lui-meme, qui refuse
+  // plutot que de fabriquer une Date invalide).
   return allEinsaetze(data).filter(e=>gleicherName(e.name,name)&&e.monday&&geplanteSchicht(e)).map(e=>{
-    const d=dayDate(e.monday,e.tag);const[von]=splitUhrzeit(e.uhrzeit);const t=parseHM(von||"07:00");
+    const d=dayDate(e.monday,e.tag);if(!d)return null;
+    const[von]=splitUhrzeit(e.uhrzeit);const t=parseHM(von||"07:00");
     const start=new Date(d);start.setHours(Math.floor(t/60),t%60,0,0);return{...e,start};})
+    // Les jours illisibles partent ICI, et pas dans la fenetre des six heures :
+    // le banc `agenten-zeit-anzeige-der-zeit.test.js` ① lit cette phrase-la
+    // dans le texte du fichier, et effacer une mesure n'est pas reparer.
+    .filter(Boolean)
     .filter(e=>e.start>=new Date(now.getTime()-6*36e5)).sort((a,b)=>a.start-b.start);}
 export function icsStamp(d){const p=n=>String(n).padStart(2,"0");return`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;}
 export function buildICS(name,data,hinweise){
@@ -1261,8 +1311,13 @@ export function buildICS(name,data,hinweise){
       const grund=(e.wirk&&e.wirk.label)||e.status||"Ausfall";
       ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${i}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(s)}\r\nDTEND:${icsStamp(en)}\r\nSTATUS:CANCELLED\r\nSUMMARY:ENTFÄLLT: ${e.baustelle}\r\nDESCRIPTION:${grund} — bitte nicht anreisen.\r\nEND:VEVENT\r\n`;
       return;}
-    const desc=[`Funktion: ${e.funktion}`,e.tp?`Treffpunkt: ${e.tp}`:"",e.ap?`Ansprechpartner: ${e.ap}`:"",
-      `Kunde: ${e.kunde||"-"}${e.anr?` · A-Nr. ${e.anr}`:""}`,hw?`HINWEIS: ${hw}`:"","",
+    // 21.10.2026, Wortlaut 552 : le calendrier est le troisième document que
+    // le salarié reçoit de son app. Ansprechpartner, client et Hinweis de la
+    // Dispo n'y entrent que pour Sakra, SAS et BÜP (`volleSchichtInfo`) ; la
+    // fonction, le Treffpunkt, la PSA et les consignes restent chez tous.
+    const voll=volleSchichtInfo(e.funktion,e.zweitfunktion);
+    const desc=[`Funktion: ${e.funktion}`,e.tp?`Treffpunkt: ${e.tp}`:"",voll&&e.ap?`Ansprechpartner: ${e.ap}`:"",
+      voll?`Kunde: ${e.kunde||"-"}${e.anr?` · A-Nr. ${e.anr}`:""}`:"",voll&&hw?`HINWEIS: ${hw}`:"","",
       "PSA:",...psaFor(data.stammdaten,e.funktion).map(x=>"• "+x),"","SICHERHEIT:",...safeFor(data.stammdaten,e.funktion).slice(0,4).map(x=>"• "+x)]
       .filter(Boolean).join("\\n");
     ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${i}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(s)}\r\nDTEND:${icsStamp(en)}\r\nSUMMARY:Schicht ${e.baustelle} (${e.funktion})\r\nLOCATION:${(e.tp||e.baustelle).replace(/[,;]/g," ")}\r\nDESCRIPTION:${desc}\r\n`;

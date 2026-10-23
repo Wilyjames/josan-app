@@ -97,13 +97,20 @@ describe("zuordnungPeriode — Zuordnung par période précise (Wortlaut §126)"
       await fuhrparkRepository.fuehrerscheinSetzen(id,
         { nummer: "B-" + id, klassen: "B", gueltigBis: "2030-12-31" });
   };
+  // BUGS-947 S137-8 : la releve part du jour de la passation, pas d une date
+  // ANTERIEURE a l ouverture de la periode courante. `zuordnen` horodate m1 a
+  // MAINTENANT ; un `von` fixe au 01.08.2026 faisait donc remonter m2 avant le
+  // debut de m1 — l ancienne periode etait alors fermee a son propre `von` et
+  // les deux se recouvraient sur ce jour-la. La porte demande maintenant un
+  // motif pour une correction d historique ; la releve ordinaire, qui est tout
+  // l objet de cette clause, se mesure sur une date qui suit.
   it("période OUVERTE : ferme la courante, devient le conducteur courant", async () => {
     await mitSchein("m1", "m2");
     const f = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 20", typ: "auto" });
     await fuhrparkRepository.fuehrerscheinSetzen("m1", { nummer: "B-" + String("m1"), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "M1" });
     await fuhrparkRepository.fuehrerscheinSetzen("m2", { nummer: "B-" + String("m2"), klassen: "B", gueltigBis: "2030-12-31" });
-    await fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: f.id, mitarbeiterId: "m2", mitarbeiterName: "M2", von: "2026-08-01", bis: null });
+    await fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: f.id, mitarbeiterId: "m2", mitarbeiterName: "M2", von: new Date().toISOString().slice(0, 10), bis: null });
     const u = await fuhrparkRepository.uebersicht();
     expect(u.fahrzeuge[0].mitarbeiterId).toBe("m2");        // nouveau courant
     expect(u.zuordnungen.filter((z) => !z.bis)).toHaveLength(1);

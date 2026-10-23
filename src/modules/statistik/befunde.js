@@ -272,8 +272,14 @@ const _befunde = {
       zugewiesenVon: akteur || null });
     const neu = { ...b, status: "in_arbeit",
       aufgabeId: (aufgabe && aufgabe.id) || null,
+      // 18.10.2026 · train 4 — L'ID SORT DE LA PROSE. « Aufgabe verknüpft
+      // (s1-mwx…) » rangeait un identifiant engendré DANS le texte de la
+      // chronique : illisible pour un humain, intraduisible, et aucun rejeu
+      // ne peut reproduire le même — le banc voyait deux mondes différents
+      // pour le même geste. L'id vit dans son champ, comme partout.
       verlauf: [...(b.verlauf || []), { status: "in_arbeit", ts: new Date().toISOString(),
-        von: akteur || null, notiz: `Aufgabe verknüpft (${(aufgabe && aufgabe.id) || "?"})` }] };
+        von: akteur || null, notiz: "Aufgabe verknüpft",
+        aufgabeId: (aufgabe && aufgabe.id) || null }] };
     await sSet(BEFUND_KEY, { befunde: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "statistik", aktion: "befund_aufgabe_verknuepft", akteur,
       ref: id, nachher: neu.aufgabeId || "",

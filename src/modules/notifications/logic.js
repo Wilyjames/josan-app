@@ -341,7 +341,22 @@ export function schichtVergangen(n, now = new Date()) {
   if (!n || !FRIST_TYPEN.includes(n.typ)) return false;
   const z = n.ziel || {};
   const mo = montagVonWeekTag(z.weekTag);
-  const tag = Number(z.tag);
+  // ------------------------------------------------------------
+  //  BUGS-947 S180-8 — `Number(null)` ET `Number("")` VALENT ZERO, ET ZERO
+  //  EST UN LUNDI.
+  //
+  //  La garde juste au-dessous veut dire « sans jour lisible, on ne desarme
+  //  rien » (l'en-tete : « on ne desarme jamais sur une supposition »). Elle
+  //  le tenait pour `undefined` (`NaN`, refuse) et pour un mot (`NaN` aussi),
+  //  mais pas pour `null`, `""` ni `false` : `Number` les rend tous ZERO, un
+  //  entier dans [0..6] — le LUNDI de la semaine. Un avis dont le ciblage ne
+  //  porte pas de jour perdait donc ses boutons Bestaetigen/Ablehnen des le
+  //  mardi, comme si la Schicht avait eu lieu lundi.
+  //  On nomme les trois formes vides AVANT la conversion : ce qui n'est pas un
+  //  jour n'en devient pas un en passant par `Number`.
+  // ------------------------------------------------------------
+  const tag = (z.tag === null || z.tag === "" || typeof z.tag === "boolean")
+    ? NaN : Number(z.tag);
   if (!mo || !Number.isInteger(tag) || tag < 0 || tag > 6) return false;
   const d = new Date(mo); d.setDate(d.getDate() + tag); d.setHours(0, 0, 0, 0);
   const heute = new Date(now); heute.setHours(0, 0, 0, 0);
@@ -486,8 +501,30 @@ export function hinweiseZuNotifications(hinweise, weeks) {
     });
   }
   // Semaine la plus récente d'abord, puis ordre des blocs.
-  out.sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || ""))
-    || String(a.id).localeCompare(String(b.id)));
+  // ------------------------------------------------------------
+  //  BUGS-947 S181-2 — « ORDRE DES BLOCS » SE LISAIT EN ALPHABET.
+  //
+  //  Le depart d'egalite etait `String(a.id).localeCompare(b.id)` sur des ids
+  //  de la forme `hinweis:<wi>_<block>` : « hinweis:0_10 » passe donc AVANT
+  //  « hinweis:0_2 », et le Baustellen-Hinweis du onzieme Kasten s'affiche
+  //  entre le premier et le troisieme. Un numero se compare en NOMBRE.
+  //  Le `localeCompare` reste en dernier recours : une clef qui ne se lit pas
+  //  en deux entiers garde un ordre stable au lieu de flotter.
+  // ------------------------------------------------------------
+  const blockOrdnung = (id) => {
+    const [wi, block] = String(id || "").split(":").pop().split("_").map(Number);
+    return {
+      wi: Number.isInteger(wi) ? wi : Number.MAX_SAFE_INTEGER,
+      block: Number.isInteger(block) ? block : Number.MAX_SAFE_INTEGER,
+    };
+  };
+  out.sort((a, b) => {
+    const woche = String(b.created_at || "").localeCompare(String(a.created_at || ""));
+    if (woche) return woche;
+    const oa = blockOrdnung(a.id); const ob = blockOrdnung(b.id);
+    return (oa.wi - ob.wi) || (oa.block - ob.block)
+      || String(a.id).localeCompare(String(b.id));
+  });
   return out;
 }
 

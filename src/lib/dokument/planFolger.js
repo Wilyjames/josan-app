@@ -176,7 +176,14 @@ export function planAbleiten(data, gruppe) {
   const anrs = Array.isArray(bund.anrs) ? bund.anrs : [];
   const r = lnwVorbereiten({
     kunde: kp.kunde, einsaetze, baustelleKey: schluessel[0],
-    kopf: { auftraggeber: kundeName, baustelle: gruppe.baustelle || "", anr: anrs.length === 1 ? anrs[0] : "" },
+    //  BUGS-947/S055-5 — L'EN-TÊTE PORTAIT LE NOM ÉCRIT DANS LE PLAN, PAS
+    //  CELUI DE LA FICHE. `kundeName` est la cellule du Wochenplan, saisie à la
+    //  main ; `kp.kunde.name` est l'orthographe des Stammdaten, celle que le
+    //  client lit sur ses autres papiers. Deux orthographes du même client sur
+    //  deux documents du même chantier se remarquent. La fiche décide quand
+    //  elle a été retrouvée ; sinon le nom du plan reste, faute de mieux.
+    kopf: { auftraggeber: txt(kp && kp.kunde && kp.kunde.name) || kundeName,
+      baustelle: gruppe.baustelle || "", anr: anrs.length === 1 ? anrs[0] : "" },
   });
   if (r && r.refus) out.uebersprungen.push("lnw_" + (r.refus.code || "refus"));
   for (const v of (r && Array.isArray(r.vorbereitungen) ? r.vorbereitungen : [])) {

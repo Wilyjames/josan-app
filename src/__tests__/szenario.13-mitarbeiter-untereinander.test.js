@@ -313,7 +313,7 @@ describe("Szenario 13C — entre Mitarbeiter : les cloisons", () => {
     expect((await kraftstoffRepository.uebersicht(BERND.id)).saldo, "…Bernd ne doit rien").toBe(0);
 
     // ③ le matériel : chacun répond du sien
-    const art = await materialRepository.inventarSpeichern({
+    const art = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "Handlampe", bestand: 10, kategorie: "Licht",
     });
     await materialRepository.bewegungBuchen({

@@ -142,13 +142,30 @@ export default function FunktionsListe({
         // Aucun chemin d'écriture branché : on le DIT, on ne fait pas
         // semblant d'avoir écrit (« un PASS qui commente le désastre »).
         setRefusText(tt("Dieser Schirm ist noch nicht mit der Tür verbunden — nichts wurde geschrieben."));
-        return;
+        return false;      // S201-1 : rien écrit, donc rien à vider
       }
-      await f(args);
+      const r = await f(args);
       if (was === "zurueck") { setOffenerRueckweg(null); setGrund(""); }
       toast && toast(`✓ ${tt(was === "zurueck" ? "Funktionen zurückgenommen" : "Funktion übernommen")}`);
+      // BUGS-947 · S203-4 — LA CASCADE QUI N'A PAS SUIVI SE DIT ICI. La porte
+      // `funktionenBestaetigen` écrit les Stammdaten PUIS remet la Zuordnung
+      // en phase ; quand la seconde échppe, la liste est posée mais la
+      // planification lit encore l'ancienne. Le dépôt le rapporte désormais
+      // (`zuordnungFehler`) au lieu de le garder pour la console : l'écran le
+      // montre, et la personne sait qu'il reste un geste à refaire.
+      if (r && r.zuordnungFehler)
+        setRefusText(`${tt("Zuordnung fehlt")} — ${tt(r.zuordnungFehler)}`);
+      // BUGS-947 · S201-1 — CETTE PORTE AVALE SON PROPRE REFUS, DONC ELLE DOIT
+      // LE DIRE À SON APPELANT. `rufen` attrape l'erreur (c'est voulu : le
+      // refus s'affiche en clair, il ne remonte pas en rejet non capturé) et
+      // RENTRAIT NORMALEMENT. `vonHand` enchainait donc toujours sur
+      // `setWahl(... [])` : après un refus, les codes cochés à la main — trois
+      // ou quatre, choisis un par un dans le catalogue — étaient effacés, et
+      // tout était à refaire sous un message d'erreur. On rend donc le verdict.
+      return true;
     } catch (e) {
       setRefusText(tt((e && e.message) || "Nicht möglich"));
+      return false;
     } finally {
       setLaeuft("");
     }
@@ -180,12 +197,13 @@ export default function FunktionsListe({
   const vonHand = async (z) => {
     const codes = gewaehlte(z).filter(Boolean);
     if (!codes.length) return;
-    await rufen("uebernehmen", {
+    const ok = await rufen("uebernehmen", {
       maId: z.maId,
       codes: [...z.bestaetigt, ...codes],
       grund: codes.length > 1 ? "Von Hand zugeordnet (mehrere)" : "Von Hand zugeordnet",
     });
-    setWahl((w) => ({ ...w, [z.maId]: [] }));
+    // S201-1 : la main ne se vide QUE si la maison a pris ce qu'elle tenait.
+    if (ok) setWahl((w) => ({ ...w, [z.maId]: [] }));
   };
   // Le catalogue moins ce que la personne porte déjà (comparé par la forme
   // normalisée : « 150 SA » et « 150 » sont la même fonction).

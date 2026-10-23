@@ -49,6 +49,13 @@ import { zustandSetzen, zustandNehmen, neueMeldungen } from "../../../scripts/v1
 import { torZeile } from "../../../scripts/v10/lauf4/banc/tore.mjs";
 import { bueroMonatJeMitarbeiter } from "../vt2609/welt/messung.js";
 import { weltLesen } from "../../../scripts/v10/lauf4/banc/leser.mjs";
+import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+/** Les lignes d un fichier du depot, lues depuis la racine (le temoin epingle par CONTENU). */
+const RACINE_DEPOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+const zeilenVon = (f) => readFileSync(join(RACINE_DEPOT, f), "utf8").split(String.fromCharCode(10));
 import { maVon } from "../vt2609/welt/welt.js";
 
 const TAG = "2026-11-26";
@@ -91,36 +98,71 @@ describe("LAUF 4 · constat ① · deux saisies du même Bürotag font deux jour
     lignes = (await bueroRepository.alle()).filter((e) => e.maId === ma.id && e.datum === TAG && !e.geloescht);
   }, 300000);
 
-  it("① le registre du Gate Sweep déclare cette porte verte sur les deux contrôles", () => {
+  it("① le registre du Gate Sweep NE DÉCLARE PLUS cette porte verte : il dit ce que ② et ③ mesurent", () => {
+    // ============================================================
+    //  16.10.2026 · BUGS-947 · L15 — CETTE CLAUSE EXIGEAIT « gruen », ET
+    //  C'ÉTAIT LE NŒUD DU CONSTAT : le registre déclarait verte une porte que
+    //  les clauses ② et ③ mesurent fausse, et le constat valait exactement par
+    //  cet écart. L'écart est fermé — non pas du côté de la porte (elle pose
+    //  toujours deux lignes, et ③ le mesure encore), mais du côté de
+    //  l'instrument : une garde d'EXISTENCE (`if (!dok) …`) ne compte plus
+    //  comme garde de second clic, et une identité frappée à l'écriture ne
+    //  compte plus comme idempotence.
+    //
+    //  LA CLAUSE GARDE SA PLACE, retournée : elle veillait à ce que l'écart
+    //  soit nommé, elle veille maintenant à ce qu'il ne se rouvre pas. Un
+    //  rouge porte toujours son motif, sans quoi l'écran n'aurait rien à
+    //  montrer et « rouge » vaudrait « inconnu ».
+    // ============================================================
     const k = torZeile("bueroRepository.eintragen").kontrollen;
-    expect(k["DOUBLE CLICK"].stand).toBe("gruen");
-    expect(k.IDEMPOTENCE.stand).toBe("gruen");
+    // 17.10.2026 (train 4) — RETOURNÉE UNE SECONDE FOIS, et c'est le jour que
+    // l'en-tête de ce banc annonçait (« il tombe le jour où la maison le
+    // ferme — c'est alors qu'il faudra le relire »). ② et ③ ne mesurent plus
+    // le doublon depuis le 16.10 (la garde de contenu de buero, L12) ; le
+    // registre dit désormais la même chose qu'eux : l'instrument reconnaît
+    // la garde `gleicherInhalt` (recherche au contenu entier puis retour de
+    // la pièce écrite) comme adresse de rejeu. didem-13 ① porte la même
+    // bascule, datée du même jour.
+    expect(k.IDEMPOTENCE.stand, "le registre doit dire ce que ② et ③ mesurent : la porte est fermée").toBe("gruen");
+    // ET LE VERT QUI RESTE EST NOMMÉ, parce qu'il est FAUX et qu'on sait le
+    // dire : DOUBLE CLICK cite `if (sperre) throw new Error(sperre)`
+    // (buero.js:222), c'est-à-dire le verrou de la FREIGABE de la paie — qui
+    // rend la même chose au premier et au second clic. La vraie garde de cette
+    // porte vit trente lignes plus bas (`if (gleicherRuf) return gleicherRuf`,
+    // :251, posée le 14.10) et ne protège QUE l'appelant qui frappe sa clef ;
+    // ② et ③ appellent sans clef, et mesurent les deux lignes. Trois règles de
+    // lecture ont été essayées pour écarter ce vert : chacune faisait perdre
+    // des gardes bien réelles ailleurs (mesure en tête de ⑦ dans
+    // gate-sweep.mjs, et RAPPORT-L15). Le vert reste donc, NOMMÉ ici : une
+    // clause qui le passe sous silence le rendrait invisible.
+    expect(k["DOUBLE CLICK"].stand, "le vert faux a bougé : relire la mesure en tête de ⑦").toBe("gruen");
+    // 16.10.2026 — L'ÉPINGLE SE DIT PAR LE CONTENU, PLUS PAR UN NUMÉRO : la
+    // fusion des seize a déplacé la ligne (222 → 233) sans changer d'un mot ce
+    // qu'elle est. On lit la ligne que le registre cite et on exige qu'elle
+    // SOIT le verrou de la Freigabe — le numéro peut dériver, le fait non.
+    const zitat = zeilenVon("src/modules/lohn/buero.js")[k["DOUBLE CLICK"].zeile - 1] || "";
+    expect(zitat, "le vert faux ne cite plus le verrou de la Freigabe").toMatch(/if \(sperre\) throw new Error\(sperre\)/);
   });
 
-  it("② MESURE : deux appels en vol posent DEUX lignes, chacune son id", () => {
-    expect(lignes).toHaveLength(2);
-    expect(lignes[0].id).not.toBe(lignes[1].id);
-    // Les deux lignes sont le même travail : même homme, même jour, mêmes heures.
-    expect(lignes[0].stunden).toBe(lignes[1].stunden);
-    expect(lignes[0].von).toBe(lignes[1].von);
-    expect(lignes[0].bis).toBe(lignes[1].bis);
+  it("② MESURE RETOURNÉE (16.10.2026, BUGS-947 L12) : deux appels en vol ne posent plus qu'UNE ligne", () => {
+    // Le constat d'origine mesurait DEUX lignes pour deux envois sans clef.
+    // La porte porte désormais la garde des envois SANS clef : égalité de
+    // contenu entière dans la minute (des instants absolus, donc sans fuseau).
+    // Deux appels en vol du même contenu rendent la même ligne — et didem-13 ⑥
+    // garde l'autre moitié : deux CLEFS distinctes restent deux lignes.
+    expect(lignes).toHaveLength(1);
   });
 
-  it("③ CE QUE LE DOUBLON COÛTE : le mois compte la matinée deux fois, et la paie suit", async () => {
+  it("③ RETOURNÉE : le mois ne compte la matinée qu'UNE fois, et la paie suit la fermeture", async () => {
     const uneFois = lignes[0].stunden;
     expect(uneFois).toBeGreaterThan(0);
-    // 08:00-12:00 : la règle des pauses de la maison décide du net ; on ne
-    // l'écrit pas ici, on la LIT sur la ligne que la porte a posée.
-    // ① CE QUI EST SAISI double immédiatement.
-    expect(apres.erfasst - avant.erfasst).toBeCloseTo(uneFois * 2, 2);
-    // ② CE QUI EST PAYABLE ne compte que les lignes CONTRÔLÉES : au moment du
-    // double clic il vaut encore zéro, et c'est la seule chose qui retient la
-    // paie. Mais rien ne retient le contrôle : les DEUX lignes se laissent
-    // contrôler, et la journée devient payable deux fois.
+    // 16.10.2026 — le coût mesuré par ce témoin (matinée saisie deux fois,
+    // payée deux fois) n'existe plus : une seule ligne est entrée.
+    expect(apres.erfasst - avant.erfasst).toBeCloseTo(uneFois, 2);
     expect(apres.stunden).toBe(0);
     for (const e of lignes) await bueroRepository.pruefen(e.id, "VT2609 Lohn · Sabine Krug");
     const m = bueroMonatJeMitarbeiter(await weltLesen(), MONAT)[maVon(MA).id];
-    expect(m.stunden).toBeCloseTo(uneFois * 2, 2);
+    expect(m.stunden).toBeCloseTo(uneFois, 2);
   }, 300000);
 });
 

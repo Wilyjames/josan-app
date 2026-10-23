@@ -1,0 +1,93 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/modules/unterkunft/__tests__/sim5-a15-la-tache-du-manager-se-voit-a-l-ecran.test.js (5 tests | 4 failed) 21ms
+     × ① l'ECRAN du module monte la tache — aujourd'hui il ne montre rien 7ms
+     × ② le panneau existe et rend la tache avec son ancre 6ms
+     × ③ le panneau se TAIT quand il n'y a rien a chercher — pas de section vide 3ms
+     × ④ un dossier DEJA reserve ne demande plus de chercher 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-a15-la-tache-du-manager-se-voit-a-l-ecran.test.js > SIM5 O6 — A15 ② : le Unterkunft-Manager voit qu'il doit chercher le logement > ① l'ECRAN du module monte la tache — aujourd'hui il ne montre rien
+AssertionError: UnterkunftUebersicht.jsx ne monte aucune tache « chercher le logement »: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/modules/unterkunft/__tests__/sim5-a15-la-tache-du-manager-se-voit-a-l-ecran.test.js:67:82
+     65|     const src = readFileSync(SCHIRM, "utf8");
+     66|     expect(src.includes("UnterkunftSucheAufgaben"),
+     67|       "UnterkunftUebersicht.jsx ne monte aucune tache « chercher le lo…
+       |                                                                                  ^
+     68|   });
+     69|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-a15-la-tache-du-manager-se-voit-a-l-ecran.test.js > SIM5 O6 — A15 ② : le Unterkunft-Manager voit qu'il doit chercher le logement > ② le panneau existe et rend la tache avec son ancre
+AssertionError: le panneau UnterkunftSucheAufgaben.jsx n'existe pas encore: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ src/modules/unterkunft/__tests__/sim5-a15-la-tache-du-manager-se-voit-a-l-ecran.test.js:72:77
+     70|   it("② le panneau existe et rend la tache avec son ancre", async () =…
+     71|     const m = await panneau();
+     72|     expect(m, "le panneau UnterkunftSucheAufgaben.jsx n'existe pas enc…
+       |                                                                             ^
+     73|     const aufgaben = planFreigaben({ entscheidungen: [vomPlan()] });
+     74|     expect(aufgaben.aufgaben.length, "un dossier decide depuis le plan…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-a15-la-tache-du-manager-se-voit-a-l-ecran.test.js > SIM5 O6 — A15 ② : le Unterkunft-Manager voit qu'il doit chercher le logement > ③ le panneau se TAIT quand il n'y a rien a chercher — pas de section vide
+AssertionError: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ src/modules/unterkunft/__tests__/sim5-a15-la-tache-du-manager-se-voit-a-l-ecran.test.js:83:15
+     81|   it("③ le panneau se TAIT quand il n'y a rien a chercher — pas de sec…
+     82|     const m = await panneau();
+     83|     expect(m).toBeTruthy();
+       |               ^
+     84|     const html = renderToStaticMarkup(createElement(m.SucheAufgabenTaf…
+     85|     expect(html, "une section vide dit « il y a du travail » quand il …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-a15-la-tache-du-manager-se-voit-a-l-ecran.test.js > SIM5 O6 — A15 ② : le Unterkunft-Manager voit qu'il doit chercher le logement > ④ un dossier DEJA reserve ne demande plus de chercher
+AssertionError: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ src/modules/unterkunft/__tests__/sim5-a15-la-tache-du-manager-se-voit-a-l-ecran.test.js:90:15
+     88|   it("④ un dossier DEJA reserve ne demande plus de chercher", async ()…
+     89|     const m = await panneau();
+     90|     expect(m).toBeTruthy();
+       |               ^
+     91|     const r = planFreigaben({ entscheidungen: [vomPlan({ gebucht: true…
+     92|     expect(r.aufgaben.length, "gebucht : la recherche est finie").toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  04:52:35
+   Duration  4.13s (transform 3.50s, setup 3.32s, import 633ms, tests 21ms, environment 0ms)
+

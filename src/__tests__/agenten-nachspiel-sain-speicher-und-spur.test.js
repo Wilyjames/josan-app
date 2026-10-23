@@ -225,7 +225,7 @@ describe("SPEICHER · rejeu FONCTIONNEL — la restauration coupée en deux", ()
       "state:antraege": [{ id: "a1" }], "plan:index": ["03.08-09.08.26"] });
 
     let err = null;
-    try { await backupWiederherstellen(p); } catch (e) { err = e; }
+    try { await backupWiederherstellen(p, { rolle: "master" }); } catch (e) { err = e; }
     expect(err, "elle jette : elle ne se tait pas").toBeTruthy();
     expect(err.geschrieben, "0 clé posée avant la coupure").toBe(0);
     expect(err.fehlgeschlagen, "et elle NOMME la clé qui a cassé").toBe("file:F1");
@@ -245,7 +245,7 @@ describe("SPEICHER · rejeu FONCTIONNEL — la restauration coupée en deux", ()
       "state:fileindex": [{ id: "F1" }] });
 
     let err = null;
-    try { await backupWiederherstellen(p); } catch (e) { err = e; }
+    try { await backupWiederherstellen(p, { rolle: "master" }); } catch (e) { err = e; }
     expect(err).toBeTruthy();
     expect(err.geschrieben).toBe(1);
     expect(err.keys).toEqual(["file:F1"]);
@@ -266,7 +266,7 @@ describe("SPEICHER · rejeu FONCTIONNEL — la restauration coupée en deux", ()
     const p = photo({ "plan:week:neu": { tag: "neu" }, "plan:index": ["neu"] });
 
     let err = null;
-    try { await backupWiederherstellen(p); } catch (e) { err = e; }
+    try { await backupWiederherstellen(p, { rolle: "master" }); } catch (e) { err = e; }
     expect(err, "elle jette encore").toBeTruthy();
     expect(err.fehlgeschlagen).toBe("plan:index");
     expect(err.geschrieben, "les semaines, elles, sont passées").toBeGreaterThan(0);
@@ -297,7 +297,7 @@ describe("SPEICHER · rejeu FONCTIONNEL — la restauration coupée en deux", ()
       if (v !== undefined) p.version = v;
       expect(backupPruefen(p), `version ${String(v)} : la porte a un motif`).toMatch(motif);
       let err = null;
-      try { await backupWiederherstellen(p); } catch (e) { err = e; }
+      try { await backupWiederherstellen(p, { rolle: "master" }); } catch (e) { err = e; }
       expect(err, `version ${String(v)} : le refus est JETÉ, pas avalé`).toBeTruthy();
       expect(String(err.message)).toMatch(motif);
       expect(U.lies("state:wa"), "et le magasin n'a pas bougé d'une clé")
@@ -308,7 +308,7 @@ describe("SPEICHER · rejeu FONCTIONNEL — la restauration coupée en deux", ()
     const bonne = { app: "josan-cockpit", typ: "backup", version: 2,
       keys: { "state:wa": { nach: true } } };
     expect(backupPruefen(bonne)).toBe(null);
-    const r = await backupWiederherstellen(bonne);
+    const r = await backupWiederherstellen(bonne, { rolle: "master" });
     expect(r.geschrieben).toBe(1);
     expect(U.lies("state:wa")).toEqual({ nach: true });
   });

@@ -906,7 +906,7 @@ describe("KETTE · l ecran Import-Vorschau garde toutes ses classes declarees", 
   it("son tableau vit bien dans une enveloppe qui defile, donc l en-tete colle", () => {
     const i = JSX.indexOf('className="tbl-wrap');
     expect(i, "l enveloppe .tbl-wrap a disparu de l ecran").toBeGreaterThan(-1);
-    expect(JSX.slice(i, i + 400)).toMatch(/<table className="tbl/);
+    expect(JSX.slice(i, JSX.indexOf("</table>", i))).toMatch(/<table className="tbl/);
   });
 });
 
@@ -916,7 +916,7 @@ describe("KETTE · l onglet LNW porte bien la chaine que P0 vient de declarer", 
   it(".lnw-wahl vit bien SOUS .lnw-tab, et porte le libelle puis la selection", () => {
     const i = JSX.indexOf('className="lnw-tab"');
     expect(i, "la section .lnw-tab a disparu").toBeGreaterThan(-1);
-    const bloc = JSX.slice(i, i + 900);
+    const bloc = JSX.slice(i, JSX.indexOf('className="inp"', i) + 16);
     expect(bloc).toMatch(/className="lnw-wahl"/);
     expect(bloc).toMatch(/className="lbl"/);
     expect(bloc).toMatch(/className="inp"/);

@@ -21,8 +21,20 @@ const QR = readFileSync(new URL("../modules/material/components/MaterialVerfolgu
 
 describe("n°419 — une seule horloge pour le Rückgabe-Radar", () => {
   it("① KETTE — Bestand & Radar ne fige plus « heute » à minuit", () => {
+    // 16.10.2026 · BUGS-947 · L01 — L'ANCRE CITAIT LA LISTE DE DEPENDANCES
+    // FERMEE, DONC ELLE INTERDISAIT D'EN AJOUTER UNE. Or le defaut que ce cas
+    // nomme — « heute figé » — n'etait qu'a moitie reparé par ces trois deps :
+    // elles ne bougent pas toutes seules, et une session ouverte sans
+    // toucher au materiel gardait son `heute` d'avant minuit. Le memo a donc
+    // gagne un battement de minute (`uhrTick`). Le FAIT garde, et mieux tenu :
+    // UNE seule horloge, et elle ne se fige pas. On le derive.
     expect(APP, "le memo d'avant, minuit figé pour la session").not.toContain("const heute=useMemo(()=>today0(),[]);");
-    expect(APP).toContain("const heute=useMemo(()=>new Date(),[mat.inventar,mat.bewegungen,data.weeks]);");
+    const l = (APP.match(/^.*const heute=useMemo\(\(\)=>new Date\(\).*$/m) || [""])[0];
+    expect(APP.split("const heute=useMemo(()=>new Date()").length - 1,
+      "il y a plus d'une horloge").toBe(1);
+    for (const dep of ["mat.inventar", "mat.bewegungen", "data.weeks"])
+      expect(l, `la dep ${dep} a disparu`).toContain(dep);
+    expect(l, "rien ne fait plus avancer l'horloge toute seule").toContain("uhrTick");
     expect(APP, "le radar lit cette horloge").toContain("offeneRueckgaben(mat.inventar,mat.bewegungen,data.weeks,heute)");
   });
 

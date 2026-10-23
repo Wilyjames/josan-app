@@ -1,0 +1,15 @@
+=== SONDE A : le verrou entier retire (l'etat d'avant) ===
+sonde A appliquee
+     × ① RACCOURCIR : un AOÛT clos refuse la clôture, et le refus nomme août 6518ms
+     × ② et RIEN n'est écrit : le bail est toujours « Aktiv » et son terme n'a pas bougé 346ms
+     × ③ ALLONGER : un AOÛT clos refuse aussi — la clôture peut faire NAÎTRE du loyer 398ms
+     × ④ LE TERME OUVERT : l'extinction va jusqu'à MAINTENANT, et un AOÛT clos refuse 330ms
+      Tests  4 failed | 2 passed (6)
+
+=== SONDE B : le verrou place AVANT le garde de forme ===
+sonde B appliquee : le verrou passe devant
+     × ⑥ L'AUTRE BORD : L'ORDRE DES REFUS — une fin avant le début dit sa propre faute 314ms
+      Tests  1 failed | 5 passed (6)
+
+=== RENDU A SON ETAT ===
+      Tests  6 passed (6)

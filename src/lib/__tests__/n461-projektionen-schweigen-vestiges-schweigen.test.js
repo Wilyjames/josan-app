@@ -267,12 +267,18 @@ describe("n°461 ÉCRAN — le câblage est dans App.jsx, pas dans ce banc", () 
     // L'ordre compte : le test de projection est AVANT le toast, sinon la
     // personne verrait quand même la phrase.
     const fang = APP.slice(APP.indexOf("const spiegelSchreiben=useCallback"));
+    // PRÉMISSE RÉÉCRITE AVEC SA SOURCE (train 4) : depuis 2b34c7817 (O1,
+    // App.jsx:1928) le miroir porte DEUX toasts `kollisionsMeldung` — celui
+    // du refus hors collision, puis celui de la collision. Ce banc mesure la
+    // collision : l'ancre est donc SA phrase, et non plus le premier toast.
     const iProj = fang.indexOf("istProjektion(key)");
-    const iToast = fang.indexOf("toast(kollisionsMeldung(key");
+    const iToast = fang.indexOf('toast(kollisionsMeldung(key,tt("Ein anderes Gerät war schneller');
     expect(iProj, "la porte des projections existe").toBeGreaterThan(-1);
     expect(iToast, "le toast nomme la donnée").toBeGreaterThan(-1);
     expect(iProj, "la projection sort AVANT le toast").toBeLessThan(iToast);
     expect(fang.slice(0, iToast)).toMatch(/projektionStillNeuLegen\(key,v,opt\)\.catch\(/);
+    // …et le toast hors collision (2b34c7817) est lui aussi fermé aux projections.
+    expect(fang.slice(0, iToast)).toContain("if(!istProjektion(key)&&!e?.bereitsGemeldet)toast(kollisionsMeldung(key,");
   });
 
   it("⑪ la réparation silencieuse relit, recalcule, redépose — et ne pose aucun toast", () => {
@@ -289,7 +295,21 @@ describe("n°461 ÉCRAN — le câblage est dans App.jsx, pas dans ce banc", () 
   });
 
   it("⑫ les deux projections passent leur base et leur façon de s'afficher", () => {
-    expect(APP).toMatch(/spiegelSchreiben\("state:conf",v,\{vorher:conf,anwenden:confAnwenden\}\)/);
+    // 16.10.2026 (BUGS-947 L01) — `setConf` accepte desormais une mise a jour
+    // FONCTIONNELLE : la valeur est resolue par `frischerWert` AVANT l'ecriture du
+    // miroir (sinon c'etait la FONCTION qui partait dans le magasin), et la base
+    // est la valeur FRAICHE au lieu de la fermeture du rendu. Les deux noms ont
+    // donc change. CE QUE LA NOUVELLE FORME GARDE est exactement ce que ce cas
+    // protege, en plus solide : la projection part avec SA BASE et SA FACON DE
+    // S'AFFICHER. On le derive au lieu de l'epingler.
+    const CONF = APP.slice(APP.indexOf("const setConf=("), APP.indexOf("const setWaState=("));
+    const appel = CONF.match(/spiegelSchreiben\("state:conf",(\w+),\{vorher:(\w+),anwenden:(\w+)\}\)/);
+    expect(appel, "la projection conf ne passe plus sa base et son anwenden").not.toBeNull();
+    expect(appel[3], "la facon de s'afficher n'est plus confAnwenden").toBe("confAnwenden");
+    expect(appel[1], "la valeur ecrite et la base sont devenues la meme chose").not.toBe(appel[2]);
+    expect(CONF, "la base n'est plus declaree dans ce corps-ci").toContain(`const ${appel[2]}=`);
+    expect(CONF, "la valeur ecrite ne passe plus par frischerWert")
+      .toContain(`const ${appel[1]}=frischerWert(frisch,"conf",`);
     expect(APP).toMatch(/spiegelSchreiben\("state:fuelwk",v,\{vorher:fuelwk,anwenden:setFuelwkS\}\)/);
   });
 

@@ -268,7 +268,7 @@ export const KATALOG = [
   { code: "100", kuerzel: "SI", name: "Sicherungsposten" },
   { code: "150", kuerzel: "SA", name: "Sakra" },
   { code: "175", kuerzel: "SA W", name: "Sakra Weiche" },
-  { code: "200", kuerzel: "ARB", name: "Arbeiter" },
+  { code: "200", kuerzel: "HELFER", name: "Helfer" },   // 21.10.2026, Wortlaut 552 : « 200 Arb » devient « 200 Helfer »
   { code: "225", kuerzel: "ARB W", name: "Arbeiter Weiche" },
   { code: "250", kuerzel: "BAE", name: "Bahnerder" },
   { code: "275", kuerzel: "MO LF", name: "Monteur / Lokführer" },

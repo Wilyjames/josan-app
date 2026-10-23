@@ -268,7 +268,7 @@ describe("(e) les tableaux que les sondes mesurent gardent leur cadre", () => {
     const src = lire("modules/verwaltung/components/VerwaltungBereich.jsx");
     const i = src.indexOf("ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN");
     expect(i, "la matrice existe").toBeGreaterThan(0);
-    const bloc = src.slice(i, i + 900);
+    const bloc = src.slice(i, src.indexOf("</table>", i) + 9);
     expect(bloc, "la matrice reste dans .table-scroll").toMatch(CADRE);
     expect(bloc, "la matrice n'est PAS repliee en cartes (ses colonnes sont variables)")
       .not.toContain('className="tbl tbl-karten"');
@@ -280,7 +280,7 @@ describe("(e) les tableaux que les sondes mesurent gardent leur cadre", () => {
     expect(i, "la table st-rent existe").toBeGreaterThan(0);
     expect(src.slice(i - 200, i), "elle vit dans son cadre").toMatch(CADRE);
     // les montants restent tabulaires et a droite (la sonde lit `tbody td`)
-    expect(src.slice(i, i + 3200)).toContain('className="r tnum"');
+    expect(src.slice(i, src.indexOf("</table>", i) + 9)).toContain('className="r tnum"');
   });
 
   it("a9-r01 — la paie du mois garde son cadre .tbl-wrap et ses colonnes", () => {

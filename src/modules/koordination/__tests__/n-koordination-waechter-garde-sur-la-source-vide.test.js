@@ -38,14 +38,19 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { notificationsRepository, _resetDemo as resetNotifications } from "../../notifications/repository.js";
 import { aufgabeEskalationNotifikationen, AUFGABE_ESKALATION_PRAEFIX, AUFGABE_ESKALATION_TYP }
   from "../../notifications/ereignisse.js";
 import { eskalationsFaelligeAufgaben, aufgabePoseur } from "../logic.js";
 
-const FICHIER = join(process.cwd(), "src", "modules", "koordination", "components", "KoordinationWaechter.jsx");
+// BUGS-947 — `process.cwd()` n'existe pas dans les globals de ce depot (eslint
+// ne donne que ceux du navigateur : `no-undef`, la seule ligne rouge du
+// perimetre L11 sur la base). Le chemin se prend par l'idiome que les autres
+// bancs de la maison tiennent deja — relatif a CE fichier, donc juste meme si
+// la suite est lancee d'ailleurs.
+const FICHIER = new URL("../components/KoordinationWaechter.jsx", import.meta.url)
+  .pathname.replace(/^\/([A-Za-z]:)/, "$1");
 const JETZT = new Date("2026-09-29T09:30:00.000Z");
 
 /** Les deux gardes, mot pour mot, telles qu'elles vivent (ou ont vécu) dans

@@ -107,7 +107,7 @@ describe("Audit §B · 🗑 Fahrt : une corbeille cesse d'être gardée comme du
   const boite = (() => {
     const i = BEREICH.indexOf('titel: tt("Fahrt wirklich löschen?")');
     expect(i, "la boîte de suppression d'une Fahrt a disparu").toBeGreaterThan(0);
-    return BEREICH.slice(i, i + 1800);
+    return BEREICH.slice(i, BEREICH.indexOf("});", i) + 3);
   })();
 
   it("elle DIT que la Fahrt se récupère — c'est ce qu'elle taisait", () => {

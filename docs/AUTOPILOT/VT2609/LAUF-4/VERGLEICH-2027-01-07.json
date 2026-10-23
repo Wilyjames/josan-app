@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "74fdce5d3487c7414d82a2c275ce033679ce5fd3",
-    "kopfKurz": "74fdce5d3",
+    "kopf": "f03beec06a3872e01fa5f5c1d361518f900c6e04",
+    "kopfKurz": "f03beec06",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -11,10 +11,10 @@
   "tag": "2027-01-07",
   "erzeugt": "2027-01-07T22:59:00.000Z",
   "quellen": {
-    "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
-    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2027-01-07.jsonl",
-    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
-    "orakel": "src/__tests__/vt2609/welt/orakel.json"
+    "drehbuch": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\drehbuch",
+    "banc": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\BEWEIS-BANC-2027-01-07.jsonl",
+    "ecran": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\RAPPORTS\\JOURS-BANC\\_sans-ecran.jsonl",
+    "orakel": "src\\__tests__\\vt2609\\welt\\orakel.json"
   },
   "klassen": {
     "PASS": "Oracle, banc et écran égaux",
@@ -203,13 +203,6 @@
             "orakel": null,
             "orakelDokument": null,
             "soll": 1
-          },
-          {
-            "was": "écritures après la répétition du geste",
-            "wert": 1,
-            "orakel": null,
-            "orakelDokument": null,
-            "soll": 1
           }
         ]
       },
@@ -301,13 +294,6 @@
             "orakel": null,
             "orakelDokument": null,
             "soll": 1
-          },
-          {
-            "was": "écritures après la répétition du geste",
-            "wert": 1,
-            "orakel": null,
-            "orakelDokument": null,
-            "soll": 1
           }
         ]
       },
@@ -371,15 +357,7 @@
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "écritures après la répétition du geste",
-            "wert": 1,
-            "orakel": null,
-            "orakelDokument": null,
-            "soll": 1
-          }
-        ]
+        "werte": []
       },
       "fehlt": "banc"
     },

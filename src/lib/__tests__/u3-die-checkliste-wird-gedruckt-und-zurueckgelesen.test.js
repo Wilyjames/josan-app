@@ -202,7 +202,7 @@ describe("U3 chaîne · le PDF relu par pdfjs-dist", () => {
     expect(lu.text).toContain("AKTE-2026-0001");
     expect(lu.text).toContain("03.08.2026 - 25.08.2026");
     expect(lu.text).toContain(`${KUNDE} ${ANR}`);
-    expect(lu.text, "trois personnes, comptées au maximum d'un jour").toContain("200 ARB (2)");
+    expect(lu.text, "trois personnes, comptées au maximum d'un jour").toContain("200 HELFER (2)");
     expect(lu.text).toContain(NAME);
   });
 
@@ -269,7 +269,7 @@ describe("U3 chaîne · le PDF relu par pdfjs-dist", () => {
     for (const p of LEUTE) expect(lu.text, p.name).toContain(p.name);
     expect(lu.text, "les trois plages, le trou respecté")
       .toContain("03.08. - 05.08., 10.08. - 14.08., 24.08. - 25.08.");
-    expect(lu.text, "la Zweitfunktion se voit ici, pas au compte").toContain("200 ARB / 250 BAE");
+    expect(lu.text, "la Zweitfunktion se voit ici, pas au compte").toContain("200 HELFER / 250 BAE");
     expect(lu.text).toContain("07:00 - 19:00");
   });
 
@@ -307,7 +307,7 @@ describe("U3 chaîne · le PDF relu par pdfjs-dist", () => {
 
     const lu = await pdfLesen(await dokumentPdfBytes(gabarit, dok));
     for (const p of viele) expect(lu.text, p.name).toContain(p.name);
-    expect(lu.text).toContain("200 ARB (60)");
+    expect(lu.text).toContain("200 HELFER (60)");
     expect(lu.text).toContain("14.09. - 18.09.");
   });
 

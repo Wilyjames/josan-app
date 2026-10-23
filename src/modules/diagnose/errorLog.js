@@ -38,8 +38,18 @@ function persist() {
   try { s.setItem(DIAG_KEY, JSON.stringify(_buffer.slice(0, DIAG_MAX))); } catch { /* Quota / privé */ }
 }
 
-/** Recharge le journal depuis localStorage (idempotent). */
+/** Recharge le journal depuis localStorage (idempotent).
+ *
+ *  S108-7 (BUGS-947) — LA DEMO MONTRAIT LE JOURNAL D ERREURS DE LA PRODUCTION.
+ *  `persist` et `pushFehler` ne touchent PAS le vrai `localStorage` en demo
+ *  (`if (DEMO) return`, deux fois au-dessus) : la demo n ecrit donc rien. Mais
+ *  cette lecture-ci, elle, allait chercher la clef reelle `diag:errors` : une
+ *  session de demonstration affichait les erreurs REELLES de la maison, et le
+ *  monde de demonstration cessait d etre un monde a part. La demo lit donc ce
+ *  qu elle a elle-meme en memoire, rien d autre — le pendant exact des deux
+ *  gardes d ecriture. */
 export function ladeDiagnose() {
+  if (DEMO) return _buffer;
   const s = ls();
   if (!s) return _buffer;
   try {
@@ -66,7 +76,29 @@ export function pushFehler({ typ = "fehler", kategorie = "manuell", message = ""
   _buffer.unshift(eintrag);
   if (_buffer.length > DIAG_MAX) _buffer.length = DIAG_MAX;
   persist();
+  sageEs();
   return eintrag;
+}
+
+// ------------------------------------------------------------
+//  S108-4 (BUGS-947) — QUI LIT CE JOURNAL NE SAVAIT PAS QU IL AVAIT BOUGE.
+//  L ecran de diagnostic le relisait sur un compteur qu il fait monter
+//  lui-meme (« neu pruefen ») : une erreur capturee PENDANT qu il est ouvert
+//  restait invisible, alors que c est l ecran qu on ouvre pour la voir, en
+//  reproduisant la panne. Le journal nomme donc ses lecteurs et les previent.
+//  Un abonne qui leve n emporte pas l ecriture : le journal est deja ecrit.
+// ------------------------------------------------------------
+const horcher = new Set();
+/** S abonner aux arrivees du journal. Rend la fonction de retrait. */
+export function aufFehler(fn) {
+  if (typeof fn !== "function") return () => {};
+  horcher.add(fn);
+  return () => horcher.delete(fn);
+}
+function sageEs() {
+  for (const fn of [...horcher]) {
+    try { fn(); } catch { /* un lecteur casse n emporte pas le journal */ }
+  }
 }
 
 /** Journal courant (le plus récent d'abord). */
@@ -77,6 +109,7 @@ export function getFehler() {
 /** Vide le journal (mémoire + miroir). */
 export function clearFehler() {
   _buffer = [];
+  sageEs();
   if (DEMO) return; // démo : ne touche pas le vrai localStorage
   const s = ls();
   if (s) { try { s.removeItem(DIAG_KEY); } catch { /* ignore */ } }

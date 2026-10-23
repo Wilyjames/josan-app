@@ -161,6 +161,7 @@ const ETRANGERS = new Set([
   "files",          // ev.target.files — FileList du navigateur
   "properties",     // GeoJSON du géocodeur photon
   "features",       // GeoJSON du géocodeur photon
+  "address",        // réponse Nominatim `addressdetails=1` (lib/geo.js#adresseAusNominatim, ced4a6a73)
   "user_metadata",  // session Supabase
 ]);
 

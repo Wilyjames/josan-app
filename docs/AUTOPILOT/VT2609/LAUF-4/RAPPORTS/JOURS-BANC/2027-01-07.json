@@ -10,11 +10,11 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 1,
+    "spielbar": 5,
     "ausgeschlossen": 0,
-    "fehlerhaft": 14,
+    "fehlerhaft": 10,
     "ursachen": {
-      "aucune recette": 14
+      "aucune recette": 10
     }
   },
   "gespielt": 1,
@@ -22,9 +22,9 @@
     "FAIL": 1
   },
   "dauer": {
-    "aufbau_ms": 653,
-    "gesten_ms": 3893,
-    "gesamt_ms": 4545
+    "aufbau_ms": 419,
+    "gesten_ms": 2243,
+    "gesamt_ms": 2662
   },
   "klassen": {
     "FAIL": 1

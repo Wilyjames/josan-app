@@ -32,6 +32,7 @@
 //  bande du composant (comme S58/S77) ; ② se joue sur la VRAIE porte.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { koerperAb } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -81,7 +82,20 @@ describe("S11 · ① le formulaire du vehicule NOMME ce qu'il refuse", () => {
     expect(b, "le motif ne s'affiche nulle part").toMatch(/hint rot/);
     // Le motif AFFICHE est celui que la porte a rendu, jamais une phrase inventee.
     expect(b, "le message de la porte n'atteint pas l'ecran").toMatch(/setFehler\(/);
-    expect(b, "le toast reste — il alerte, il ne remplace pas l'ecrit").toMatch(/toast\(tt\(e\.message\), "err"\)/);
+    // BUGS-947 S136-2 (16.10.2026) — LA FORME A CHANGE, L INTENTION EST
+    // RENFORCEE. Cette clause visait `toast(tt(e.message), "err")` au mot.
+    // Or `tt(undefined)` rend undefined : un rejet portant une chaine nue
+    // donnait un toast VIDE, et `e.message` sur un rejet `null` jetait DANS
+    // le catch, laissant `busy` accroche — le formulaire se figeait sans un
+    // mot, ce que cette clause-la est precisement ecrite pour interdire. Le
+    // toast lit donc le motif de la MEME maniere gardee que `setFehler` juste
+    // au-dessus. La clause continue d exiger qu un toast d erreur parte, ET
+    // qu il porte le motif de la porte — elle exige en plus, maintenant, que
+    // ce motif soit lu sans jamais jeter.
+    expect(b, "le toast reste — il alerte, il ne remplace pas l'ecrit")
+      .toMatch(/toast && toast\(tt\(e && e\.message \? e\.message : "Fahrzeug nicht gespeichert"\), "err"\)/);
+    expect(b, "le toast ne doit pas crier dans le vide sur un rejet sans message")
+      .not.toMatch(/toast\(tt\(e\.message\), "err"\)/);
   });
 
   it("un refus NE FERME PAS le formulaire — la saisie ne se retape pas", () => {
@@ -158,7 +172,7 @@ describe("S11 · ② le retrait d'un PV signe atteint enfin sa porte", () => {
     // le point d'appel, et l'ancre y tomberait la premiere).
     const i = HOOKS.indexOf("protokollWiderrufen:");
     expect(i, "le geste a disparu du hook").toBeGreaterThan(-1);
-    const bande = HOOKS.slice(i, i + 320);
+    const bande = koerperAb(HOOKS, i);
     expect(bande, "`aktion` ne porte QU'UN argument — il ne doit plus toucher ce geste")
       .not.toMatch(/protokollWiderrufen:\s*aktion\(/);
     expect(bande, "les quatre arguments doivent voyager ensemble")

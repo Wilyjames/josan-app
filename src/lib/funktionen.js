@@ -61,12 +61,17 @@ const gross = (s) => clean(s).toUpperCase().replace(/\s+/g, " ");
  *  ATWS -B doit etre ATWS -BED ». Les CODES ne bougent pas (250, 400) : c'est
  *  le code qui porte la paie, les taux et le Nachweis ; seul le sigle change.
  *  Les anciens sigles restent lus (`ALTE_SCHREIBWEISEN`), et `normSd` réécrit
- *  à la lecture les clés déjà enregistrées (« 250 BE » → « 250 BAE »). */
+ *  à la lecture les clés déjà enregistrées (« 250 BE » → « 250 BAE »).
+ *  21.10.2026, Wortlaut 552 : « la fonction 200 Arb tu la remplace par 200
+ *  Helfer ». Même geste : le code 200 reste, le sigle devient HELFER, en
+ *  capitales comme les douze autres et comme la Dispo l'écrit
+ *  (« HELFER/BAE ») ; « ARB » et « ARBEITER » restent lus. Le 225 ARB W n'est
+ *  pas nommé par la dictée et ne bouge pas. */
 const EINGEBAUT = Object.freeze([
   { code: "100", kuerzel: "SI",      name: "Sicherungsposten" },
   { code: "150", kuerzel: "SA",      name: "Sakra" },
   { code: "175", kuerzel: "SA W",    name: "Sakra Weiche" },
-  { code: "200", kuerzel: "ARB",     name: "Arbeiter" },
+  { code: "200", kuerzel: "HELFER",  name: "Helfer" },
   { code: "225", kuerzel: "ARB W",   name: "Arbeiter Weiche" },
   { code: "250", kuerzel: "BAE",     name: "Bahnerder" },
   { code: "275", kuerzel: "MO LF",   name: "Monteur / Lokführer" },
@@ -82,8 +87,18 @@ const EINGEBAUT = Object.freeze([
  *  encore (`ALTE_SCHREIBWEISEN`) ; ceux qui cherchent un sigle dans une PHRASE
  *  (l'assistant) les lisent aussi, parce que les gens diront « BE » longtemps. */
 export const FRUEHERE_KUERZEL = Object.freeze({
+  "200": Object.freeze(["ARB"]),
   "250": Object.freeze(["BE"]),
   "400": Object.freeze(["ATWS B"]),
+});
+
+/** Les NOMS complets d'avant un renommage, par code. 21.10.2026 (Wortlaut
+ *  552) : avec le sigle ARB, le nom « Arbeiter » devient « Helfer ». Ceux qui
+ *  fabriquent un nom de papier à partir du catalogue (le Prüfungsschein,
+ *  « Prüfungsschein 200 ARB Arbeiter ») les relisent : un registre semé sous
+ *  l'ancien nom doit se retrouver sous le nouveau. */
+export const FRUEHERE_NAMEN = Object.freeze({
+  "200": Object.freeze(["Arbeiter"]),
 });
 
 /** Les codes qu'on ne peut ni renommer ni retirer depuis l'écran. */
@@ -303,6 +318,38 @@ export function funktionsCode(fn) {
   // Dernier recours : le texte APRÈS un éventuel code inconnu.
   const ohneZahl = s.replace(/^\d+\s*/, "");
   return ALTE_SCHREIBWEISEN[ohneZahl] || EIGENE_SCHREIBWEISEN[ohneZahl] || null;
+}
+
+// ============================================================
+//  21.10.2026 — CE QUI A ÉTÉ BESTÄTIGT RESTE BESTÄTIGT QUAND UN SIGLE CHANGE.
+//
+//  Wilfrid, mot pour mot : « le änderung qui a ete fait ne doit pas pousser
+//  les mitarbeiter a neue bestätigen...tt ce qui AVAI ETE BESTÄTIG T DOIS
+//  RESTER BESTÄTIGT », puis « LA ENCE MOMENT LA NOTIFICATION A ENVOYER AU
+//  MITARBEITER DE NEUE BESTÄTIGEN A CAUSE U CHANGEMNT ARB -> HELFER ».
+//
+//  LA CAUSE, MESURÉE. La confirmation d'une Schicht garde l'empreinte de ce
+//  qui a été confirmé, et la fonction y entre par son LIBELLÉ (`snap.f`,
+//  woche.js `schnappschuss`). `normFeld` comparait ce libellé en minuscules :
+//  « 200 arb » n'était plus « 200 helfer », toute Schicht Helfer confirmée se
+//  lisait « geändert », la cloche « neu bestätigen » partait, et la porte
+//  « sans confirmation, rien ne compte » retirait ses heures de la paie. Le
+//  renommage du 07.10 (BE → BAE, ATWS B → ATWS BED) portait le même défaut.
+//
+//  LA RÈGLE : deux écritures de fonction se comparent par leur CODE, comme
+//  la paie les lit. Un sigle renommé n'est pas un changement de Schicht ; un
+//  vrai changement de fonction (100 SI → 325 BÜP) en reste un. Une écriture
+//  sans code se compare comme avant, pliée.
+// ============================================================
+/** La clef de comparaison d'une écriture de fonction : ses codes (« 200 »,
+ *  « 300/250 » pour une paire ou une combinaison), sinon le texte plié. */
+export function funktionsSchluessel(wert) {
+  const s = clean(wert).replace(/\s+/g, " ");
+  if (!s) return "";
+  const kombi = kombiAusText(s);
+  if (kombi) return `${kombi.erste}/${kombi.zweite}`;
+  const codes = s.split("/").map((x) => funktionsCode(x));
+  return codes.every(Boolean) ? codes.join("/") : s.toLowerCase();
 }
 
 /** L'écriture officielle d'une fonction quelconque. Une chaîne sans code est
@@ -708,6 +755,46 @@ export const kombinationKollisionEreignis = (g) => ({
 export function istSakra(fn) {
   const c = funktionsCode(fn);
   return c === "150" || c === "175" || c === "300";
+}
+
+// ============================================================
+//  21.10.2026 — WORTLAUT 552 : QUI REÇOIT TOUTE LA SCHICHT.
+//
+//  Wilfrid, mot pour mot : « ce n est que le Sakra , le SAS , et le Büp qui
+//  recoit tout les infos avec les ansprechpartner et tout les autres infos.
+//  mais tout les autres fonctions ne recois que sa fonctions dans le
+//  baustelle avec juste les noms des collegues ( et leur fnction) ».
+//
+//  LE SAKRA est celui que le plan reconnaît déjà comme tel quand il cherche
+//  le Sakra d'une équipe (`isSakraFn`, lohn.js, lu par `sakraOf`) : 150 SA et
+//  175 SA W. Le SAS est le 300, le BÜP le 325. Le 350 HBÜP n'est pas le BÜP,
+//  c'est son aide, et la dictée ne le nomme pas : il reçoit la Schicht
+//  courte, comme le SI ou le HELFER.
+//
+//  UNE PAIRE COMPTE PAR SES DEUX MOITIÉS. Un « SA/BAE » tient le poste de
+//  Sakra ce jour-là : il reçoit tout. Un code de combinaison (« 302 SAS/BAE »)
+//  se lit par ses deux fonctions, comme partout ailleurs dans ce fichier.
+//  Une cellule sans fonction lisible ne reçoit pas tout : on n'ouvre pas les
+//  contacts du client sur une ignorance.
+// ============================================================
+/** Les codes qui reçoivent la Schicht entière. */
+export const VOLLE_SCHICHT_CODES = Object.freeze(["150", "175", "300", "325"]);
+
+/** Les codes que porte une cellule, paire et combinaison dépliées. */
+function zellenCodes(funktion, zweitfunktion) {
+  const raus = [];
+  for (const f of [funktion, zweitfunktion]) {
+    const k = kombiAusText(f);
+    if (k) { raus.push(k.erste, k.zweite); continue; }
+    const t = funktionenTeilen(f);
+    raus.push(funktionsCode(t.funktion), funktionsCode(t.zweitfunktion));
+  }
+  return raus.filter(Boolean);
+}
+
+/** Cette cellule reçoit-elle TOUTES les informations de la Schicht ? */
+export function volleSchichtInfo(funktion, zweitfunktion = "") {
+  return zellenCodes(funktion, zweitfunktion).some((c) => VOLLE_SCHICHT_CODES.includes(c));
 }
 
 /** Le catalogue enrichi du Zusatz réglé pour chaque fonction (chapitre 6).

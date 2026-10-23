@@ -16,7 +16,7 @@ import { istGenehmigt } from "../../kraftstoff/logic.js";
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, summe,
-  korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, personName, monatVon,
+  korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, personName, monatVon, schwelle,
 } from "./_gemeinsam.js";
 
 export const FP_DOMAENEN = ["fuhrpark"];
@@ -44,8 +44,15 @@ export function fahrzeugakte(welt, { spanne, schwellen = {}, fokus = "", jetzt =
   const belege = ((welt.fuelreq && welt.fuelreq.belege) || []).filter((b) => b && !b.geloescht);
   const txVon = new Map(((welt.fuelreq && welt.fuelreq.transaktionen) || []).map((t) => [t.anfrageId, t]));
   const fahrten = (welt.fahrten || []).filter(Boolean);
-  const tuevTage = Number(schwellen.tuevTage) || 30;
-  const panneTage = Number(schwellen.panneTage) || 3;
+  const tuevTage = schwelle(schwellen.tuevTage, 30);
+  // 16.10.2026 · BUGS-947 S111-7 — L'ADAC N'AVAIT PAS DE SEUIL. Son échéance
+  // « fällig » se mesurait contre `tuevTage`, le seuil du TÜV : régler l'un
+  // déplaçait l'autre, et le catalogue des seuils (regeln.js#SCHWELLEN) ne
+  // porte pas `adacTage`. Le seuil du TÜV reste donc son REPLI nommé — un
+  // seuil réglable neuf est une décision de la Geschäftsführung, pas d'un
+  // livre — mais le livre lit `adacTage` dès que ce réglage existera.
+  const adacTage = schwelle(schwellen.adacTage, tuevTage);
+  const panneTage = schwelle(schwellen.panneTage, 3);
 
   const auff = [];
   const offen = [];
@@ -66,7 +73,13 @@ export function fahrzeugakte(welt, { spanne, schwellen = {}, fokus = "", jetzt =
     const aktivitaet = zu.length + pr.length + er.length + ko.length + dok.length + an.length + tk.length + fa.length;
     if (!aktivitaet && fz.status === "stillgelegt") continue;
     aktiv += 1;
-    const kms = pr.map((p) => Number(p.km)).filter((k) => Number.isFinite(k));
+    // 16.10.2026 · BUGS-947 S112-3 — UN RELEVE REVOQUE FAUSSAIT LE KILOMETRAGE.
+    // `kms` prenait TOUS les protocoles de `pr`, les `widerrufen` compris. Un
+    // seul releve errone, revoque precisement PARCE QU'il etait faux, suffisait
+    // a tirer `Math.max - Math.min` et donc le « Kosten je km » du vehicule.
+    // Un protocole revoque n'est plus une mesure : il ne mesure plus rien.
+    const prGueltig = pr.filter((p) => !p.widerrufen);
+    const kms = prGueltig.map((p) => Number(p.km)).filter((k) => Number.isFinite(k));
     const km = kms.length >= 2 ? Math.max(0, Math.max(...kms) - Math.min(...kms)) : null;
     if (km != null) kmGesamt += km;
     const kfz = summe(ko, (k) => k.betrag), erK = summe(er, (e) => e.kosten);
@@ -82,7 +95,9 @@ export function fahrzeugakte(welt, { spanne, schwellen = {}, fokus = "", jetzt =
       const alleDatiert = [...pr.map((p) => ({ m: monatVon(dat(p, "ts")), art: "p", p })), ...er.map((e) => ({ m: monatVon(dat(e, "datum", "ts")), art: "e", e })),
         ...ko.map((k) => ({ m: monatVon(dat(k, "datum", "ts")), art: "k", k })), ...tk.map((a) => ({ m: monatVon(dat(a, "ts", "createdAt")), art: "t", a }))];
       const monate = nachMonat(alleDatiert, (x) => x.m + "-01").map(([mo, l]) => {
-        const p = l.filter((x) => x.art === "p").map((x) => Number(x.p.km)).filter(Number.isFinite);
+        // S112-3, meme garde dans le tableau annuel : le km du mois se mesure
+        // sur les protocoles qui valent encore.
+        const p = l.filter((x) => x.art === "p" && !x.p.widerrufen).map((x) => Number(x.p.km)).filter(Number.isFinite);
         return { monat: monatLabelDe(mo), km: p.length >= 2 ? Math.max(...p) - Math.min(...p) : null, protokolle: l.filter((x) => x.art === "p").length,
           ereignisse: l.filter((x) => x.art === "e").length, kosten: summe(l.filter((x) => x.art === "k"), (x) => x.k.betrag) + summe(l.filter((x) => x.art === "e"), (x) => x.e.kosten),
           kraftstoff: summe(l.filter((x) => x.art === "t"), (x) => x.a.betragFreigegeben != null ? x.a.betragFreigegeben : x.a.betrag) };
@@ -117,12 +132,19 @@ export function fahrzeugakte(welt, { spanne, schwellen = {}, fokus = "", jetzt =
       if (tuevTageBis != null && tuevTageBis < 0) { auff.push(auffaelligkeit({ regel: "TÜV überfällig", objekt: bez, tag: tagVon(fz.tuevBis), seit: tagVon(fz.tuevBis), text: `TÜV seit ${-tuevTageBis} Tagen abgelaufen (${tuev.label || tagLabel(tagVon(fz.tuevBis))}).` })); termineN += 1; offen.push({ was: "TÜV überfällig", objekt: bez, seit: tagVon(fz.tuevBis), wer: "Fuhrpark" }); }
       else if (tuevTageBis != null && tuevTageBis <= tuevTage) { auff.push(auffaelligkeit({ regel: "TÜV fällig", objekt: bez, tag: stichtag, seit: stichtag, text: `TÜV fällig in ${tuevTageBis} Tagen (Schwelle ${tuevTage}).` })); termineN += 1; offen.push({ was: "TÜV fällig", objekt: bez, seit: stichtag, wer: "Fuhrpark" }); }
       if (adacTageBis != null && adacTageBis < 0) { auff.push(auffaelligkeit({ regel: "ADAC abgelaufen", objekt: bez, tag: tagVon(fz.adacBis), seit: tagVon(fz.adacBis), text: `ADAC seit ${-adacTageBis} Tagen abgelaufen.` })); termineN += 1; }
-      else if (adacTageBis != null && adacTageBis <= tuevTage) { auff.push(auffaelligkeit({ regel: "ADAC fällig", objekt: bez, tag: stichtag, seit: stichtag, text: `ADAC fällig in ${adacTageBis} Tagen.` })); termineN += 1; }
+      else if (adacTageBis != null && adacTageBis <= adacTage) { auff.push(auffaelligkeit({ regel: "ADAC fällig", objekt: bez, tag: stichtag, seit: stichtag, text: `ADAC fällig in ${adacTageBis} Tagen (Schwelle ${adacTage}).` })); termineN += 1; }
     }
     for (const z of zu) {
       const von = tagVon(z.von);
       if (!imZeitraum(von, spanne)) continue;
-      const hat = protokolle.some((p) => p.fahrzeugId === fz.id && /uebernahme|übernahme|uebergabe|übergabe/i.test(String(p.art)) && !p.widerrufen && tagVon(dat(p, "ts")) >= von && (tageZwischen(von, tagVon(dat(p, "ts"))) || 0) <= 3);
+      // 16.10.2026 · BUGS-947 S111-8 — UN PROTOCOLE SANS `ts` NE COMPTAIT
+      // PAS. Ce test lisait `dat(p, "ts")` seul, alors que le reste du
+      // fichier lit partout `dat(p, "ts", "datum", "createdAt")` : un
+      // protocole de remise n'ayant que `datum` rendait "" , échouait le
+      // `>= von`, et le livre reprochait « Zuordnung ohne
+      // Übergabeprotokoll » alors que le protocole était là.
+      const pTag = (p) => dat(p, "ts", "datum", "createdAt");
+      const hat = protokolle.some((p) => p.fahrzeugId === fz.id && /uebernahme|übernahme|uebergabe|übergabe/i.test(String(p.art)) && !p.widerrufen && pTag(p) >= von && (tageZwischen(von, pTag(p)) || 0) <= 3);
       if (!hat) auff.push(auffaelligkeit({ regel: "Zuordnung ohne Übergabeprotokoll", objekt: `${bez} · ${personName(z) || z.mitarbeiterId}`, tag: von, seit: von, text: "Fahrzeug zugeordnet, aber kein Übergabeprotokoll binnen drei Tagen." }));
     }
     for (const p of pr) if (p.widerrufen) auff.push(auffaelligkeit({ regel: "Protokoll widerrufen", objekt: `${bez} · ${p.maName || "—"}`, tag: dat(p, "ts"), seit: dat(p, "ts"), text: `${p.art || "Protokoll"} widerrufen${p.widerrufGrund ? ": " + clean(p.widerrufGrund) : ""}.` }));
@@ -156,8 +178,16 @@ export function fahrzeugakte(welt, { spanne, schwellen = {}, fokus = "", jetzt =
     { label: "Protokolle", wert: protokolleN },
     { label: "Termine fällig", wert: termineN },
   ];
-  const zugeordnetAm = (tag) => zuordnungen.filter((z) => tagVon(z.von) <= tag && (!z.bis || tagVon(z.bis) >= tag)).map((z) => z.fahrzeugId);
-  const tuevUeberfaelligAm = (tag) => fahrzeuge.filter((f) => f.status !== "stillgelegt" && f.tuevBis && tagVon(f.tuevBis) < tag).length;
+  // 16.10.2026 · BUGS-947 S112-2 — LE COMPTE D'OUVERTURE DÉBORDAIT DU LIVRE.
+  // `zugeordnetAm` ne filtrait que sur la date : il comptait les Zuordnungen
+  // de véhicules que ce livre ne MONTRE PAS — ceux écartés par le Fokus, et
+  // celles dont le `fahrzeugId` ne désigne plus aucun véhicule du parc. Sous
+  // un Fokus sur UNE plaque, « Fahrzeuge zugeordnet: 7 → 7 » s'affichait
+  // au-dessus d'une seule page. Le compte porte sur ce qui est montré : les
+  // objets de ce livre (`objekte`), c'est-à-dire les véhicules retenus.
+  const gezeigteIds = new Set(objekte.map((o) => o.id));
+  const zugeordnetAm = (tag) => zuordnungen.filter((z) => gezeigteIds.has(z.fahrzeugId) && tagVon(z.von) <= tag && (!z.bis || tagVon(z.bis) >= tag)).map((z) => z.fahrzeugId);
+  const tuevUeberfaelligAm = (tag) => fahrzeuge.filter((f) => gezeigteIds.has(f.id) && f.status !== "stillgelegt" && f.tuevBis && tagVon(f.tuevBis) < tag).length;
   buch.eroeffnung = [
     { posten: "Fahrzeuge zugeordnet", anfang: new Set(zugeordnetAm(spanne.von)).size, ende: new Set(zugeordnetAm(spanne.bis)).size },
     { posten: "TÜV überfällig", anfang: tuevUeberfaelligAm(spanne.von), ende: tuevUeberfaelligAm(spanne.bis) },

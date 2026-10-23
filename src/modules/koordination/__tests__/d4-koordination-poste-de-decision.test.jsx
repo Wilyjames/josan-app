@@ -27,6 +27,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createElement } from "react";
 import { describe, it, expect, beforeEach } from "vitest";
+import { koerperAb } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
@@ -347,7 +348,7 @@ describe("② chaque entrée rendue porte les sept choses que le concept exige",
     // et l'écran la monte bien sous ce nom, dans le bloc du radar
     const i = TL.indexOf('tt("ESKALATIONEN & RADAR")');
     expect(i, "le bloc ESKALATIONEN & RADAR a disparu").toBeGreaterThan(0);
-    const bloc = TL.slice(i, i + 1600);
+    const bloc = TL.slice(i, TL.indexOf("/>", TL.indexOf("<EntscheidungsSicht", i)) + 2);
     expect(bloc).toContain("<EntscheidungsSicht");
     expect(bloc).toContain('listenKlasse="kf-liste esk-liste"');
   });
@@ -611,7 +612,7 @@ describe("la décision nommée ferme le fait, et elle se reprend", () => {
     const EF = fs.readFileSync(path.join(ici, "..", "components", "Entscheidungsfeld.jsx"), "utf8");
     const i = EF.indexOf("onEntscheidungSchliessen(");
     expect(i).toBeGreaterThan(0);
-    expect(EF.slice(i, i + 700), "deux lignes au journal pour un seul geste")
+    expect(koerperAb(EF, i), "deux lignes au journal pour un seul geste")
       .not.toContain('aktion: "entscheidung_geschlossen"');
   });
 

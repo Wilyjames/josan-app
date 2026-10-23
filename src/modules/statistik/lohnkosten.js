@@ -89,14 +89,67 @@ export function normLohnkosten(roh) {
   return out;
 }
 
+// ============================================================
+//  22.10.2026 · A17 — CE QUI EST PAYÉ SANS CHANTIER VOYAGE AUSSI, SOUS SON NOM.
+//
+//  MESURÉ (banc `statistik/__tests__/sim5-a17-kosten-rapprochement.test.js`,
+//  fixture de campagne et oracles SOLL-RECALCUL) : 48 400 ct présentés au
+//  transport, 32 800 ct arrivés. 15 600 ct perdus en route — exactement les
+//  deux journées payées SANS chantier de la fixture (une formation UP et un
+//  jour de Büro que la fixture marque `allocation: "CENTRAL"`).
+//
+//  LA CAUSE ÉTAIT CETTE FONCTION, et elle tenait en une ligne : l'agrégat est
+//  indexé PAR CHANTIER, et `if (!b) continue` jetait toute ligne qui n'en
+//  porte pas. Or le calcul central (`lohnkostenJeBaustelle`, lohn/logic.js)
+//  rend À DESSEIN dans des SEAUX NOMMÉS tout ce qui n'a pas de chantier : les
+//  absences payées (décision 29 / n°277 — une absence n'a pas de Baustelle) et
+//  le plancher 8 h (volet 4 : l'Aufstockung n'est PAS attribuée par chantier
+//  tant que Wilfrid n'a pas tranché). Un seau n'a pas de chantier. Il ne
+//  montait donc pas, et le coût de l'entreprise était faux de son montant.
+//
+//  CE QUI A ÉTÉ TRANCHÉ (CONSIGNES §0 bis, 22.10 22 h 38) : les seaux sont
+//  TRANSPORTÉS et MONTRÉS en lignes visibles chez le statistiker, une par
+//  seau, comptées dans le total de l'entreprise et dans AUCUNE marge de
+//  chantier. Jamais au prorata — ce serait inventer une attribution que deux
+//  décisions interdisent. Jamais une clé invisible seule — un chiffre que
+//  personne ne voit n'est pas remonté, il est caché.
+//
+//  LA FORME : une clé RÉSERVÉE par seau, préfixée `#ohneBaustelle:`. Elle ne
+//  peut pas collisionner avec un nom de chantier (aucun n'en porte le dièse),
+//  elle survit à `normLohnkosten` sans qu'il ait à la connaître, et
+//  `mitLohnkosten` ne la posera sur aucune ligne — elle n'est le `baustelle`
+//  d'aucune d'elles.
+// ============================================================
+const SEAU = "#ohneBaustelle:";
+/** Les seaux d'un agrégat, dépliés : `[{ schluessel, art, betrag }]` (euros). */
+export function seaueVon(agregat) {
+  return Object.entries(agregat || {})
+    .filter(([k]) => k.startsWith(SEAU))
+    .map(([k, v]) => ({ schluessel: k, art: k.slice(SEAU.length), betrag: eur2(v) }))
+    .sort((a, b) => a.art.localeCompare(b.art));
+}
+/** Un chantier, ou un seau ? Les écrans en ont besoin pour ne pas afficher une
+ *  clé réservée comme si c'était un chantier. */
+export const istSeau = (schluessel) => String(schluessel || "").startsWith(SEAU);
+
 /** L'agrégat d'une période, tel que la rentabilité vient de le calculer.
- *  `zeilen` sont les lignes de `rentabilitaetJeBaustelle` (en euros). */
-export function agregatVon(zeilen) {
+ *  `zeilen` sont les lignes de `rentabilitaetJeBaustelle` (en euros).
+ *  `seaue` est ce que le calcul central tient HORS chantier — `ohneBaustelle`
+ *  de `lohnkostenJeBaustelle`, en euros : `{ kategorien, mindest }`. Passé
+ *  vide, rien ne change pour les appelants d'avant. */
+export function agregatVon(zeilen, seaue = null) {
   const out = {};
   for (const z of zeilen || []) {
     const b = clean(z && z.baustelle);
     if (!b) continue;
     out[b] = (out[b] || 0) + ct(z.lohn);
+  }
+  // Un seau à zéro ne se transporte pas : il n'y a rien à montrer, et une
+  // ligne vide à l'écran serait du bruit, pas une information.
+  for (const [art, eur] of Object.entries(seaue || {})) {
+    const c = ct(eur);
+    if (!c) continue;
+    out[SEAU + art] = (out[SEAU + art] || 0) + c;
   }
   return out;
 }
@@ -175,6 +228,23 @@ export function mitLohnkosten(res, agregat) {
       lohn: eur2(lohnCt), kosten: eur2(kostenCt), gewinn: eur2(gewinnCt),
       marge: c.erloes > 0 ? Math.round((gewinnCt / c.erloes) * 1000) / 10 : null,
       defizit: c.erloes > 0 && gewinnCt < 0,
+      // ============================================================
+      //  BUGS-947 · S192-1 — `erloesFehlt` SURVIVAIT À SON PROPRE CALCUL.
+      //
+      //  Cette fonction recalcule `kosten`, `gewinn`, `marge` et `defizit`
+      //  après avoir posé le vrai Lohn — mais recopiait `erloesFehlt` tel
+      //  quel. Or ce drapeau dit « ce chantier a des coûts et AUCUN Erlös »
+      //  (`logic.js` : `erloesCt === 0 && kostenCt > 0`). Un chantier dont
+      //  les SEULS coûts arrivent par le Lohn (agrégat du serveur) en avait
+      //  zéro au premier calcul : `erloesFehlt` valait false, et il le
+      //  restait après qu'on lui ait ajouté sa masse salariale. L'écran ne
+      //  signalait donc pas la facture manquante du chantier le plus
+      //  coûteux — exactement celui qu'il faut voir.
+      //
+      //  Même formule, même autorité qu'en amont : on la relit, on ne
+      //  l'invente pas.
+      // ============================================================
+      erloesFehlt: (c.erloes || 0) === 0 && kostenCt > 0,
       _ct: { ...c, lohn: lohnCt, kosten: kostenCt, gewinn: gewinnCt } };
   });
   const s = zeilen.reduce((a, z) => {
@@ -182,12 +252,33 @@ export function mitLohnkosten(res, agregat) {
     return { lohn: a.lohn + (c.lohn || 0), kosten: a.kosten + (c.kosten || 0),
       erloes: a.erloes + (c.erloes || 0), gewinn: a.gewinn + (c.gewinn || 0) };
   }, { lohn: 0, kosten: 0, erloes: 0, gewinn: 0 });
+  // ------------------------------------------------------------
+  //  A17 — LES SEAUX ENTRENT DANS LE TOTAL DE L'ENTREPRISE, ET SUR AUCUNE
+  //  LIGNE DE CHANTIER. C'est la décision du §0 bis, mot pour mot : « dans le
+  //  total entreprise et dans AUCUNE marge de chantier ».
+  //  Ils ne touchent donc ni `zeilen` (aucune n'a pour `baustelle` une clé
+  //  réservée) ni les marges par chantier ; ils s'ajoutent au coût et se
+  //  retranchent du résultat de la maison, et `summe.seaue` les NOMME pour
+  //  que l'écran les montre un par un.
+  // ------------------------------------------------------------
+  const seaue = seaueVon(agregat);
+  const seauCt = seaue.reduce((a, x) => a + ct(x.betrag), 0);
+  // S192-1 : et le COMPTE du bandeau se recompte, comme `defizitaer` juste
+  // en dessous. `res.summe.erloesFehlt` restait celui d'avant le Lohn.
+  const erloesFehlt = zeilen.filter((z) => z.erloesFehlt).length;
   return {
     res: { ...res, zeilen,
       summe: { ...res.summe,
-        lohn: eur2(s.lohn), kosten: eur2(s.kosten), gewinn: eur2(s.gewinn),
-        marge: s.erloes > 0 ? Math.round((s.gewinn / s.erloes) * 1000) / 10 : null,
-        defizitaer: zeilen.filter((z) => z.defizit).length } },
-    ergaenzt, fehlend,
+        lohn: eur2(s.lohn + seauCt), kosten: eur2(s.kosten + seauCt),
+        gewinn: eur2(s.gewinn - seauCt),
+        marge: s.erloes > 0 ? Math.round(((s.gewinn - seauCt) / s.erloes) * 1000) / 10 : null,
+        defizitaer: zeilen.filter((z) => z.defizit).length,
+        erloesFehlt,
+        // Les seaux, nommés, pour que l'écran en fasse une ligne chacun.
+        seaue, seaueSumme: eur2(seauCt),
+        // Σ par chantier SEULE, sans les seaux : le rapprochement a besoin des
+        // deux nombres, et un écran qui les additionne doit pouvoir les séparer.
+        kostenJeBaustelle: eur2(s.kosten) } },
+    ergaenzt, fehlend, seaue,
   };
 }

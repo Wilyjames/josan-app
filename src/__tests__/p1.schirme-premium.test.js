@@ -37,6 +37,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
+import { bisElementende } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 // FS_SKALA : l echelle typographique de la maison, en pixels. Le resolveur
 // hors ligne ne lit pas `:root` (il n a pas d element racine a quoi
 // l accrocher), donc `var(--fs-sm)` lui reste tel quel. Comparer deux
@@ -629,7 +630,7 @@ describe("UNIT · ecrans 4 et 5 — Material, ses Box, et la table des Kombinati
     }
     const app = lire("legacy/App.jsx");
     const i = app.indexOf('className="k2-strip k2-zusatz"');
-    const bande = app.slice(i, i + 1800);
+    const bande = app.slice(i, app.indexOf('className="k2-team k2-mat"', i));
     // LE STYLE EN LIGNE EST PARTI. Tant qu il etait la, la regle de telephone
     // n avait aucun effet : un style en ligne l emporte sur toute regle de
     // feuille qui ne crie pas, et ce bloc ne crie jamais.
@@ -641,7 +642,7 @@ describe("UNIT · ecrans 4 et 5 — Material, ses Box, et la table des Kombinati
     expect(bande).toContain('data-anker="wochenplan.zelle.zusatz.detail"');
     // La table de Material porte bien ses trois colonnes de nombres.
     const j = app.indexOf('className="k2-team k2-mat"');
-    const mat = app.slice(j, j + 2600);
+    const mat = app.slice(j, app.indexOf("</table>", j) + 9);
     expect(mat).toContain('<th className="num">{tt("Menge")}</th>');
     expect(mat).toContain('<th className="num">{tt("Einheit")}</th>');
     expect(mat).toContain('<th className="num">{tt("Box")}</th>');
@@ -760,7 +761,7 @@ describe("KETTE · les ecrans de ce lot portent vraiment les classes raffinees",
   it("la cellule du Wochenplan porte bien .k2-strip .k2-zusatz, avec son lien vers le panneau", () => {
     expect(APP).toContain('className="k2-strip k2-zusatz"');
     const i = APP.indexOf('className="k2-strip k2-zusatz"');
-    const bloc = APP.slice(i, i + 1800);
+    const bloc = APP.slice(i, APP.indexOf('className="k2-team k2-mat"', i));
     expect(bloc).toContain('className="linkbtn"');
     expect(bloc).toContain('className="k2-ic"');
     expect(bloc).toContain('className="fns"');
@@ -771,7 +772,7 @@ describe("KETTE · les ecrans de ce lot portent vraiment les classes raffinees",
 
   it("aucune pastille de cette bande ne dit un etat par la couleur d un BOUTON (4B.6)", () => {
     const i = APP.indexOf('className="k2-strip k2-zusatz"');
-    const bloc = APP.slice(i, i + 1800);
+    const bloc = APP.slice(i, APP.indexOf('className="k2-team k2-mat"', i));
     // Le seul bouton de la bande est le lien du panneau, et sa classe ne
     // porte aucun ton : les tons vivent sur les .wchip.
     const boutons = [...bloc.matchAll(/<button[^>]*className="([^"]*)"/g)].map((m) => m[1]);
@@ -787,7 +788,7 @@ describe("KETTE · les ecrans de ce lot portent vraiment les classes raffinees",
     }
     // La croix DIT ce qu elle fait, au title comme a l etiquette.
     const i = SD.indexOf('className="sd-x"');
-    expect(SD.slice(i, i + 200)).toContain("title=");
+    expect(bisElementende(SD, i)).toContain("title=");
   });
 
   it("l Import-Vorschau porte bien son pied, son avertissement et ses quatre colonnes de comptes", () => {
@@ -803,7 +804,7 @@ describe("KETTE · les ecrans de ce lot portent vraiment les classes raffinees",
 
   it("la porte de l Import-Vorschau dit POURQUOI elle refuse — le CSS ne peut pas poser ce title", () => {
     const i = IV.indexOf('className="btn-prim iv-ok"');
-    const bloc = IV.slice(i, i + 420);
+    const bloc = bisElementende(IV, i);
     expect(bloc).toContain("disabled={!bereit}");
     // 29.09.2026, reprise P1 — LE MOTIF A TROIS BRANCHES, ET C EST POUR CELA
     // QU IL A UN NOM. Ce cas exigeait la forme litterale
@@ -838,7 +839,10 @@ describe("KETTE · les ecrans de ce lot portent vraiment les classes raffinees",
     expect(APP).toContain('className="k2-team k2-mat"');
     expect(APP).toContain('className="k2-in cell mat-mg"');
     const i = APP.indexOf('className="k2-team k2-mat"');
-    const bloc = APP.slice(i, i + 5200);
+    // 16.10.2026 : la colonne « Woche » (Vorhaltung/taeglich) a allonge la
+    // table — une fenetre en chiffres (5200) est une dette ; la borne se
+    // derive du contenu : la fin de la table elle-meme.
+    const bloc = APP.slice(i, APP.indexOf("</table>", i) + "</table>".length);
     expect(bloc).toContain('boxWort:tt("Box")');
     expect(bloc).toContain('className="fns"');
     expect(bloc).toContain('className="edp-del"');
@@ -846,7 +850,10 @@ describe("KETTE · les ecrans de ce lot portent vraiment les classes raffinees",
 
   it("la Box reste vide hors ATWS — un zero grise serait un fait invente (n 450)", () => {
     const i = APP.indexOf('className="k2-team k2-mat"');
-    const bloc = APP.slice(i, i + 5200);
+    // 16.10.2026 : la colonne « Woche » (Vorhaltung/taeglich) a allonge la
+    // table — une fenetre en chiffres (5200) est une dette ; la borne se
+    // derive du contenu : la fin de la table elle-meme.
+    const bloc = APP.slice(i, APP.indexOf("</table>", i) + "</table>".length);
     // Le champ n EXISTE que pour un ATWS, et l alternative est null : ni un
     // zero grise, ni un tiret. Une absence est une question, pas un fait.
     //

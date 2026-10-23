@@ -1,0 +1,301 @@
+# SIM5 · X05 (sœurs) — LE VOISIN ROUGI, ET POURQUOI
+# Banc : src/modules/verwaltung/__tests__/agenten-format-kosten.test.jsx
+# Clause : « le formulaire garde ses etiquettes .lbl VISIBLES et ses champs .inp »
+#
+# MEME FAMILLE que la clause ⑩ du rezept P6 ce matin. La LOI est juste et ne
+# bouge pas d un mot : la rangee d actions du formulaire COMMENCE par le bouton
+# primaire. Elle la citait par sa GRAPHIE exacte, si bien qu une garde de plus
+# devant ce bouton la rougit.
+#
+# Resultat de ce rouge : 1 rouge sur 27, a la ligne 171, et c est le seul rouge
+# de tout le module verwaltung (77 fichiers sur 78 verts, 993 tests sur 994).
+# Tete : b02cb62da + le correctif de l arbre  ·  Date : 2026-10-22T14:35:14+02:00
+
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/modules/verwaltung/__tests__/agenten-format-kosten.test.jsx (27 tests | 1 failed) 225ms
+     × le formulaire garde ses étiquettes `.lbl` VISIBLES et ses champs `.inp` 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/verwaltung/__tests__/agenten-format-kosten.test.jsx > (c) les classes de la maison — aucune invention là où une famille existe > le formulaire garde ses étiquettes `.lbl` VISIBLES et ses champs `.inp`
+AssertionError: expected '\n\nexport function KostenTab({ vw, m…' to match /<div className="kf-lt-akt">\s*\n\s*<b…/
+
+- Expected:
+/<div className="kf-lt-akt">\s*\n\s*<button className="btn-prim/
+
++ Received:
+"
+
+export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = \"\", darfRueckweg = false }) {
+  const fp = useFuhrpark(); const wacheFehler = useSchreibWache(\"verwaltung\", \"kostenSpeichern\");
+  const [form, setForm] = useState(null);
+  const [vpf, setVpf] = useState({}); // Verpflegung je Baustelle : { baustelle: betrag }
+
+  const vpfSumme = useMemo(() => {
+    const m = {};
+    for (const k of (vw.kostenPositionen || []))
+      if (k.kategorie === \"verpflegung\" && k.baustelle) m[k.baustelle] = (m[k.baustelle] || 0) + (+k.betrag || 0);
+    return m;
+  }, [vw.kostenPositionen]);
+
+
+
+
+  const rufRef = useRef(null);
+  const ruf = () => (rufRef.current = rufRef.current
+    || neuerRuf());
+
+
+
+  const vpfRufRef = useRef({});
+  const vpfRuf = (b) => (vpfRufRef.current[b] = vpfRufRef.current[b]
+    || neuerRuf());
+  const vpfSpeichern = async (b) => {
+    const betrag = zahl(vpf[b]);
+    if (!(betrag >= 0)) { toast && toast(tt(\"Betrag angeben\")); return; }
+    try {
+      await vw.kostenSpeichern({ kategorie: \"verpflegung\", kategorieFrei: \"\", bezeichnung: \"Verpflegung \" + b,
+        betrag, datum: heuteIso(), baustelle: b, fahrzeugId: \"\", mitarbeiterId: \"\",
+        verteilungsregel: \"direkt\", clientRequestId: vpfRuf(b) });
+      delete vpfRufRef.current[b];
+      setVpf((x) => ({ ...x, [b]: \"\" }));
+      toast && toast(\"✓ \" + tt(\"Verpflegung gespeichert\"));
+    } catch (e) { toast && toast(tt(e.message), \"err\"); }
+  };
+  const summe = kostenSumme(vw.kostenPositionen);
+  const nachKat = useMemo(() => kostenNachKategorie(vw.kostenPositionen), [vw.kostenPositionen]);
+  const fahrzeugName = (id) => {
+    const f = (fp.fahrzeuge || []).find((x) => x.id === id);
+    return f ? (f.kennzeichen + (f.name ? \" · \" + f.name : \"\")) : (id || null);
+  };
+
+  const speichern = async () => {
+    try {
+      await vw.kostenSpeichern({ ...form, betrag: zahl(form.betrag), clientRequestId: ruf() });
+      toast && toast(\"✓ \" + tt(\"Kostenposition gespeichert\"));
+      rufRef.current = null;
+      setForm(null);
+    } catch (e) { toast && toast(tt(e.message), \"err\"); }
+  };
+  const loeschen = async (id) => {
+
+    const kp = (vw.kostenPositionen || []).find((x) => x.id === id) || {};
+
+
+
+    const a = await frage({ titel: tt(\"Kostenposition wirklich entfernen?\"),
+      text: [kp.bezeichnung, kp.betrag != null ? euro(kp.betrag) : \"\", tag(kp.datum)]
+        .filter(Boolean).join(\" · \"),
+      details: tt(\"Die Position wandert in den Papierkorb — Betrag und Zuordnung bleiben lesbar und können mit Grund zurückgeholt werden.\"),
+      eingabe: { label: tt(\"Grund (Pflicht)\"), pflicht: true, mehrzeilig: true },
+      okLabel: tt(\"Entfernen\") });
+    if (!a || !a.ok) return;
+
+
+
+
+
+    const vorher = stempelNehmen();
+    try { await vw.kostenLoeschen(id, { grund: (a.text || \"\").trim(), akteur }); }
+    catch (e) { toast && toast(tt(e.message), \"err\"); return; }
+    const wort = zurueckgehalten(vorher);
+    if (wort) { toast && toast(\"⛔ \" + wort, \"err\"); return; }
+    toast && toast(tt(\"Kostenposition entfernt\"));
+  };
+
+  const rows = [...vw.kostenPositionen].sort((a, b) => String(b.datum || \"\").localeCompare(String(a.datum || \"\")));
+
+  return (
+    <section className=\"sec kos-bereich\">
+      <div className=\"sec-h\"><span className=\"sec-n\">💶</span>
+        <span className=\"sec-t\">{tt(\"KOSTEN\")} ({vw.kostenPositionen.length})</span>
+        <span className=\"grow\" />
+        {!form && !wacheFehler && <button className=\"btn-ghost sm no-print kos-akt\"
+          onClick={() => setForm({ kategorie: \"steuern\", kategorieFrei: \"\", bezeichnung: \"\", betrag: \"\", datum: \"\", baustelle: \"\", fahrzeugId: \"\", mitarbeiterId: \"\", verteilungsregel: \"pro_kopf_tag\" })}>＋ {tt(\"Kostenposition\")}</button>}
+      </div>
+      {}
+      <div className=\"sec-b\">{wacheFehler && <div className=\"hint orange\" role=\"status\" data-testid=\"verwaltung-kosten-schreibwache-refus\">🔒 {wacheFehler}</div>}
+       <div className=\"kf-liste\">
+        <div className=\"hint\">{tt(\"Diese Kosten fließen automatisch in die Statistik (Statistiker) — pro Baustelle oder pauschal verteilt. Leasing-Fahrzeuge kommen aus dem Fuhrpark.\")}</div>
+
+        {}
+        <div className=\"kf-lt-betraege kos-summen\">
+          <div className=\"kf-lt-b frei\">
+            <span className=\"lbl\">{tt(\"Gesamt\")}</span>
+            <b className=\"tnum\">{euro(summe)}</b>
+            <span className=\"fns\">{rows.length} {tt(\"Einträge\")}</span>
+          </div>
+          {Object.entries(nachKat).map(([k, v]) => (
+            <div key={k} className=\"kf-lt-b\">
+              <span className=\"lbl\">{k.startsWith(\"frei:\") ? k.slice(5) : tt(kostenKategorieLabel(k))}</span>
+              <b className=\"tnum\">{euro(v)}</b>
+              <span className=\"fns\">{summe ? prozent((v / summe) * 100) : \"—\"} {tt(\"vom Gesamt\")}</span>
+            </div>
+          ))}
+        </div>
+
+        {baustellen.length > 0 && (
+          <div className=\"kf-item\">
+            <div className=\"kf-item-h\"><b className=\"kf-item-t\">🍽 {tt(\"VERPFLEGUNG JE BAUSTELLE\")}</b>
+              <span className=\"grow\" /><span className=\"fns\">{tt(\"direkt der Baustelle zugeordnet\")}</span></div>
+            <div className=\"kf-liste kos-vpf-liste\">
+              {baustellen.map((b) => (
+                <div key={b} className=\"kos-vpf-z\">
+                  {}
+                  <b title={b} className=\"kos-vpf-n\">{b}</b>
+                  {vpfSumme[b] > 0 && <span className=\"kf-chip gruen tnum\">{euro(vpfSumme[b])}</span>}
+                  {}
+                  <input className=\"inp w-betrag\" type=\"number\" step=\"0.01\" min=\"0\" inputMode=\"decimal\"
+                    aria-label={tt(\"Betrag (€)\")} title={tt(\"Betrag (€)\")}
+                    value={vpf[b] || \"\"} placeholder=\"€\" onChange={(e) => setVpf((x) => ({ ...x, [b]: e.target.value }))} />
+                  {!wacheFehler && <button className=\"btn-ghost sm\" title={tt(\"Speichern\")} onClick={() => vpfSpeichern(b)}>＋</button>}
+                </div>
+              ))}
+            </div>
+            <div className=\"hint\">{tt(\"Diese Verpflegungskosten sind der Baustelle DIREKT zugeordnet (nicht geteilt) und fließen beim Statistiker in deren Rentabilität.\")}</div>
+          </div>
+        )}
+
+        {form && (
+          <div className=\"kf-item blau\" data-anker=\"verwaltung-kosten-erfassen\">
+            <div className=\"kf-item-h\"><b className=\"kf-item-t\">💶 {tt(\"Kostenposition\")}</b>
+              <span className=\"grow\" /><span className=\"fns\">* {tt(\"Pflicht\")}</span></div>
+            <div className=\"fp-form\">
+              <label className=\"lbl\">{tt(\"Kategorie\")} *
+                <JosanWahl className=\"inp\" value={form.kategorie} onChange={(e) => setForm({ ...form, kategorie: e.target.value })}>
+                  {KOSTEN_KATEGORIEN.map((k) => <option key={k} value={k}>{tt(kostenKategorieLabel(k))}</option>)}
+                </JosanWahl></label>
+              {form.kategorie === \"frei\" && <label className=\"lbl\">{tt(\"Freie Kategorie\")} *
+                <input className=\"inp\" value={form.kategorieFrei} onChange={(e) => setForm({ ...form, kategorieFrei: e.target.value })} /></label>}
+              <label className=\"lbl\">{tt(\"Bezeichnung\")}
+                <input className=\"inp\" value={form.bezeichnung} onChange={(e) => setForm({ ...form, bezeichnung: e.target.value })} /></label>
+              <label className=\"lbl\">{tt(\"Betrag (€)\")} *
+                <input className=\"inp w-betrag kos-betrag\" type=\"number\" step=\"0.01\" min=\"0\" inputMode=\"decimal\" value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
+              <label className=\"lbl\">{tt(\"Datum\")}
+                <DatumFeld className=\"inp\" value={form.datum || \"\"} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
+              <label className=\"lbl\">{tt(\"Verteilung\")}
+                <JosanWahl className=\"inp\" value={form.verteilungsregel} onChange={(e) => setForm({ ...form, verteilungsregel: e.target.value })}>
+                  {KOSTEN_VERTEILUNG.map((v) => <option key={v} value={v}>{tt(verteilungLabel(v))}</option>)}
+                </JosanWahl></label>
+              <label className=\"lbl\">{tt(\"Baustelle (optional, für direkte Zuordnung)\")}
+                <JosanWahl className=\"inp\" value={form.baustelle || \"\"} onChange={(e) => setForm({ ...form, baustelle: e.target.value })}>
+                  <option value=\"\">{tt(\"— keine Baustelle —\")}</option>
+                  {form.baustelle && !baustellen.includes(form.baustelle) && <option value={form.baustelle}>{form.baustelle} · {tt(\"nicht mehr vorhanden\")}</option>}
+                  {baustellen.map((b)=><option key={b} value={b}>{b}</option>)}
+                </JosanWahl></label>
+              <label className=\"lbl\">{tt(\"Fahrzeug (Leasing/Versicherung — aus Fuhrpark)\")}
+                <JosanWahl className=\"inp\" value={form.fahrzeugId || \"\"} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
+                  <option value=\"\">{tt(\"— kein Fahrzeug —\")}</option>
+                  {(fp.fahrzeuge || []).map((f) => <option key={f.id} value={f.id}>{f.kennzeichen}{f.name ? \" · \" + f.name : \"\"}</option>)}
+                </JosanWahl></label>
+              {}
+              <label className=\"lbl\">{tt(\"Mitarbeiter (optional)\")}
+                <JosanWahl className=\"inp\" value={form.mitarbeiterId || \"\"} onChange={(e) => setForm({ ...form, mitarbeiterId: e.target.value })}>
+                  {}
+                  <option value=\"\">{`— ${tt(\"kein Mitarbeiter genannt\")} —`}</option>
+                  {form.mitarbeiterId && !mitarbeiter.some((m) => m.id === form.mitarbeiterId)
+                    && <option value={form.mitarbeiterId}>{form.mitarbeiterId} · {tt(\"nicht mehr vorhanden\")}</option>}
+                  {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+                </JosanWahl></label>
+            </div>
+            <div className=\"kf-lt-akt\">
+              {!wacheFehler && <button className=\"btn-prim fp-einst-btn\" onClick={speichern}>{tt(\"Speichern\")}</button>}
+              <button className=\"btn-ghost sm\" onClick={() => setForm(null)}>{tt(\"Abbrechen\")}</button>
+            </div>
+          </div>
+        )}
+
+        {!rows.length && <div className=\"empty vw-leer\"><span className=\"empty-ic\">💶</span>{tt(\"Noch keine Kostenpositionen.\")}</div>}
+        {!!rows.length && (
+        
+        <div className=\"table-scroll ts-karten\">
+          <table className=\"tbl tbl-karten vw-tbl\">
+            <thead><tr><th>{tt(\"Kategorie\")}</th><th>{tt(\"Bezeichnung\")}</th><th>{tt(\"Zuordnung\")}</th><th>{tt(\"Verteilung\")}</th><th>{tt(\"Datum\")}</th><th className=\"r\">{tt(\"Betrag\")}</th><th className=\"no-print\" /></tr></thead>
+            <tbody>
+              {rows.map((p) => (
+                <tr key={p.id}>
+                  <td data-lbl={tt(\"Kategorie\")}><span className=\"kf-chip grau\">{tt(kostenLabel(p))}</span></td>
+                  {}
+                  <td data-lbl={tt(\"Bezeichnung\")}>{p.bezeichnung || \"—\"}</td>
+                  {}
+                  <td className=\"kos-zuord\" data-lbl={tt(\"Zuordnung\")}>{p.fahrzeugId ? \"🚗 \" + fahrzeugName(p.fahrzeugId) : p.baustelle ? <span className={!baustellen.includes(p.baustelle)?\"neg\":\"\"}>🏗 {p.baustelle}{!baustellen.includes(p.baustelle)?\" · \"+tt(\"nicht mehr vorhanden\"):\"\"}</span> : p.mitarbeiterId ? \"👤 \" + (((mitarbeiter.find((m) => m.id === p.mitarbeiterId) || {}).name) || p.mitarbeiterId + \" · \" + tt(\"nicht mehr vorhanden\")) : tt(\"global\")}</td>
+                  <td className=\"fns\" data-lbl={tt(\"Verteilung\")}>{tt(verteilungLabel(p.verteilungsregel))}</td>
+                  <td className=\"kos-datum\" data-lbl={tt(\"Datum\")}>{tag(p.datum)}</td>
+                  <td className=\"r b tnum\" data-lbl={tt(\"Betrag\")}>{euro(p.betrag)}</td>
+                  <td className=\"no-print\"><span className=\"kos-tab-akt\">
+                    <button className=\"linkbtn\" title={tt(\"Bearbeiten\")} onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button>
+                    <button className=\"linkbtn\" title={tt(\"Entfernen\")} onClick={() => loeschen(p.id)} data-anker=\"verwaltung.verwaltung.kosten-loeschen\" data-verwaltung-key={p.id}>🗑</button>
+                  </span></td>
+                </tr>
+              ))}
+            </tbody>
+            {}
+            <tfoot><tr className=\"kos-sum\">
+              <td className=\"b\">{tt(\"Gesamt\")}</td>
+              <td className=\"fns\">{rows.length} {tt(\"Einträge\")}</td>
+              <td /><td /><td />
+              <td className=\"r b tnum\">{euro(summe)}</td>
+              <td className=\"no-print\" />
+            </tr></tfoot>
+          </table>
+        </div>)}
+
+        {}
+        {!!(vw.kostenPapierkorb || []).length && (
+          <details className=\"vw-archiv\">
+            <summary>🗑 {tt(\"Papierkorb — entfernte Kostenpositionen\")} ({(vw.kostenPapierkorb || []).length})</summary>
+            <div className=\"hint\">{tt(\"Nichts ist gelöscht: Betrag, Datum und Zuordnung bleiben lesbar und kommen mit Grund zurück.\")}</div>
+            <div className=\"kf-liste\">
+              {(vw.kostenPapierkorb || []).map((p) => (
+                <div key={p.id} className=\"kf-item grau\" data-papierkorb={p.id}>
+                  <div className=\"kf-item-h\">
+                    <b className=\"kf-item-t\">{p.bezeichnung || tt(\"Kostenposition\")}</b>
+                    <span className=\"kf-chip grau tnum\">{euro(p.betrag)}</span>
+                    <span className=\"kf-chip grau\">{tt(\"entfernt\")} · {berlinZeit(p.deletedAt)}</span>
+                    <span className=\"grow\" />
+                    <RueckwegKnopf darf={darfRueckweg} testId={\"kosten-zurueck-\" + p.id} anker=\"verwaltung-kosten-loeschen-retour\" datenId={p.id}
+                      label=\"↩ Wiederherstellen\"
+                      titel=\"Kostenposition wiederherstellen — Grund ist Pflicht\"
+                      text={[p.bezeichnung, euro(p.betrag), tag(p.datum)].filter(Boolean).join(\" · \")}
+                      details=\"Der Betrag zählt wieder in der Rentabilität, mit seiner Zuordnung. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf.\"
+                      okLabel=\"Wiederherstellen\"
+                      erfolg=\"Kostenposition wiederhergestellt — im Verlauf dokumentiert\"
+                      toast={toast}
+                      onGrund={(g) => vw.kostenWiederherstellen({ id: p.id, grund: g, akteur, drole: rolle })} />
+                  </div>
+                  <div className=\"kf-item-z\">
+                    <span>{tag(p.datum)}</span>
+                    {p.geloeschtGrund && <span>📝 {p.geloeschtGrund}</span>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </details>
+        )}
+       </div>
+      </div>
+    </section>
+  );
+}
+
+
+"
+
+ ❯ src/modules/verwaltung/__tests__/agenten-format-kosten.test.jsx:171:25
+    169|     expect(KOSTEN_CODE).toContain('className="inp w-betrag kos-betrag"…
+    170|     expect(KOSTEN_CODE).toContain('<DatumFeld className="inp"');
+    171|     expect(KOSTEN_CODE).toMatch(/<div className="kf-lt-akt">\s*\n\s*<b…
+       |                         ^
+    172|   });
+    173|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 26 passed (27)
+   Start at  14:35:15
+   Duration  11.54s (transform 9.64s, setup 4.46s, import 6.60s, tests 225ms, environment 0ms)
+

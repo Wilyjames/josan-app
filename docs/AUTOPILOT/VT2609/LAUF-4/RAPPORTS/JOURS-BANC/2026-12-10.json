@@ -17,18 +17,18 @@
   },
   "gespielt": 116,
   "summe": {
-    "FAIL": 39,
+    "FAIL": 40,
     "MONDE": 24,
-    "PASS": 48,
+    "PASS": 47,
     "NICHT_SPIELBAR": 5
   },
   "dauer": {
-    "aufbau_ms": 560,
-    "gesten_ms": 116223,
-    "gesamt_ms": 116784
+    "aufbau_ms": 378,
+    "gesten_ms": 28916,
+    "gesamt_ms": 29294
   },
   "klassen": {
-    "FAIL": 39,
+    "FAIL": 40,
     "MONDE": 24,
     "NICHT_SPIELBAR": 5
   },
@@ -59,14 +59,14 @@
       "tor": "bestaetigungRepository.zeileEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "relecture en échec : plan (1 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M10 » (états vus : offen))"
     },
     {
       "id": "2026-12-10|einsatzleiter|zeile-entfernen|B03-1012-M10#stoerung",
       "tor": "bestaetigungRepository.zeileEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (sans « grund », l'écriture passe)"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ohne_grund"
     },
     {
       "id": "2026-12-10|einsatzleiter|wochenplan-lesen|B03-1012#stoerung",
@@ -94,7 +94,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "10 ligne(s) au registre de l'entretien, aucune ne porte « SB-VT 2604 gesperrt » (états vus : verfuegbar) ; 10 ligne(s) au registre de l'entretien, aucune ne porte « KA-VT 2603 · TÜV 31.01.2027 » (états vus : verfuegbar)"
+      "zitat": "9 ligne(s) au registre de l'entretien, aucune ne porte « SB-VT 2604 gesperrt » (états vus : verfuegbar) ; 9 ligne(s) au registre de l'entretien, aucune ne porte « KA-VT 2603 · TÜV 31.01.2027 » (états vus : verfuegbar)"
     },
     {
       "id": "2026-12-10|gf|ziele-dezember|2026-12#woche3",
@@ -132,11 +132,18 @@
       "zitat": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « Dezember partiel »"
     },
     {
+      "id": "2026-12-10|k10-kraftstoff-refus-abweichungen-nichtkonformitaetenrepository-sofortmass#deckung",
+      "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »"
+    },
+    {
       "id": "2026-12-10|lnb|ln-postfach-lesen|B03#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "6 ligne(s) au registre des Leistungsnachweise, aucune ne porte « lacune 01.12 au 10.12 nommée » (états vus : offen)"
+      "zitat": "2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « lacune 01.12 au 10.12 nommée » (états vus : offen)"
     },
     {
       "id": "2026-12-10|verwaltung|radar-dokumente|dezember#woche3",
@@ -157,63 +164,63 @@
       "tor": "koordinationRepository.todoSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+      "zitat": "relecture en échec : todosall (2 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
     },
     {
       "id": "2026-12-10|teamleiter|onboarding-aufgabe|M16-lohn#woche3",
       "tor": "koordinationRepository.todoSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+      "zitat": "relecture en échec : todosall (3 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
     },
     {
       "id": "2026-12-10|teamleiter|onboarding-aufgabe|M16-einsatz#woche3",
       "tor": "koordinationRepository.todoSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+      "zitat": "relecture en échec : todosall (4 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
     },
     {
       "id": "2026-12-10|teamleiter|onboarding-aufgabe|KA-VT2603#woche3",
       "tor": "koordinationRepository.todoSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+      "zitat": "relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
     },
     {
       "id": "2026-12-10|projektmanager|kunde-lesen|InfraGO-Suedwest#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "120 ligne(s) au données de base, aucune ne porte « DB InfraGO · RB Südwest · InfraGO 2.1 · iso_woche » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « iso_woche » (états vus : vollzeit_168, stamm, teilzeit_100) ; 1 ligne(s) au registre des projets, aucune ne porte « aucun projet pour ce Kunde » (états vus : offen)"
+      "zitat": "120 ligne(s) au données de base, aucune ne porte « DB InfraGO · RB Südwest · InfraGO 2.1 · iso_woche » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « iso_woche » (états vus : vollzeit_168, stamm, teilzeit_100) ; 2 ligne(s) au registre des projets, aucune ne porte « aucun projet pour ce Kunde » (états vus : offen)"
     },
     {
       "id": "2026-12-10|projektmanager|katalog-preis|IGO-150#woche3",
       "tor": "projekteRepository.katalogSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : projekte (1 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes)) ; projekte (1 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes))"
+      "zitat": "relecture en échec : projekte (2 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes)) ; projekte (2 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes))"
     },
     {
       "id": "2026-12-10|projektmanager|katalog-preis|IGO-175#woche3",
       "tor": "projekteRepository.katalogSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : projekte (1 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes)) ; projekte (1 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes))"
+      "zitat": "relecture en échec : projekte (2 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes)) ; projekte (2 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes))"
     },
     {
       "id": "2026-12-10|projektmanager|katalog-preis|IGO-200#woche3",
       "tor": "projekteRepository.katalogSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : projekte (1 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes)) ; projekte (1 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes))"
+      "zitat": "relecture en échec : projekte (2 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes)) ; projekte (2 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes))"
     },
     {
       "id": "2026-12-10|projektmanager|projekt-anlegen|B08#woche3",
       "tor": "projekteRepository.anlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : projekte (2 ligne(s) au registre des projets, aucune ne porte « VT2609-B08 Ludwigshafen · 14 500,00 € » (états vus : offen)) ; projekte (2 ligne(s) au registre des projets, aucune ne porte « aucune Baustelle avant le Kasten du 11.12 » (états vus : offen)) ; projekte (2 ligne(s) au registre des projets, aucune ne porte « lecture seule » (états vus : offen))"
+      "zitat": "relecture en échec : projekte (3 ligne(s) au registre des projets, aucune ne porte « VT2609-B08 Ludwigshafen · 14 500,00 € » (états vus : offen)) ; projekte (3 ligne(s) au registre des projets, aucune ne porte « aucune Baustelle avant le Kasten du 11.12 » (états vus : offen)) ; projekte (3 ligne(s) au registre des projets, aucune ne porte « lecture seule » (états vus : offen))"
     },
     {
       "id": "2026-12-10|mitarbeiter|urlaub-antrag|M02#woche3",
@@ -234,7 +241,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "2 ligne(s) au registre des projets, aucune ne porte « 14 500,00 € » (aucun montant sur ces lignes) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 sans Ist » (états vus : Defizit)"
+      "zitat": "3 ligne(s) au registre des projets, aucune ne porte « 14 500,00 € » (aucun montant sur ces lignes) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 sans Ist » (états vus : Defizit)"
     },
     {
       "id": "2026-12-10|mitarbeiter|vorschuss-antrag|M09#woche3",
@@ -297,7 +304,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "2 ligne(s) au registre des projets, aucune ne porte « angenommen » (états vus : offen)"
+      "zitat": "3 ligne(s) au registre des projets, aucune ne porte « angenommen » (états vus : offen)"
     },
     {
       "id": "2026-12-10|statistiker|zuordnung-november|B03#woche3",
@@ -522,12 +529,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 34,
+    "A": 40,
     "B": 0,
     "C": 0,
-    "K": 5,
+    "K": 0,
     "I": 0,
     "M": 24,
-    "OFFEN": 54
+    "OFFEN": 53
   }
 }

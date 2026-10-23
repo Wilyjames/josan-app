@@ -24,13 +24,13 @@
 //  relève de la VERWALTUNG, pas d'ici. Material = matériel de chantier + Lager.
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
-import { revDate, dayDate, isoDay, BERLIN_TZ } from "../../lib/dates.js";
+import { revDate, dayDate, isoDay, berlinTeile, berlinInstant, monthKey, monthLabel } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { MAT_STATUS, niemandVorOrt } from "../../lib/woche.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
 // 01.10.2026 · décision 38 — la règle du Verbrauch par article (fichier pur, sans import).
-import { verbrauchSaldo, verbrauchsartVon, verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "./verbrauchsart.js";
+import { verbrauchSaldo, verbrauchsartVon, verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "./verbrauchsart.js"; import { lagerPositionen, lagerVerteilen, engpassZeilen } from "./lagerBedarf.js"; import { artikelFuerName, gleichesMaterial } from "./materialName.js"; import { tt } from "../../i18n.js"; import { ersterGesperrterMonat } from "../../lib/bugs947/monatsgarde.js";   // SIM5 ABW-X04 : la cloture du mois, demandee a l autorite unique
 export { periodenKey, periodenLabel };
 export { MAT_STATUS };
 
@@ -58,11 +58,16 @@ export const RADAR_TAGE = 7;
 //      jours calendaires, mais depuis 169 heures — le radar tirait un jour
 //      trop tôt, chaque automne, sur tout le matériel de la maison.
 //
-//  `src/lib/dates.js` est L'AUTORITÉ DES JOURS : `BERLIN_TZ` en vient et
-//  n'est pas recopié ici. Ce que dates.js n'expose pas encore, c'est
-//  l'ARITHMÉTIQUE de jours DANS ce fuseau (rendu dans `offen` avec sa
-//  signature) ; en attendant, les trois lecteurs ci-dessous vivent ici et
-//  NULLE PART AILLEURS dans le module — un seul juge du temps.
+//  `src/lib/dates.js` est L'AUTORITÉ DES JOURS, et depuis BUGS-947 (lot L04,
+//  16.10.2026) elle expose aussi L'HEURE MURALE : `berlinTeile` lit les six
+//  nombres de l'horloge de Berlin, `berlinInstant` rend l'instant qu'une
+//  heure murale désigne. Les trois lecteurs qui vivaient ICI — le formateur
+//  `Intl`, le décalage, et l'inverse à deux passes — ont été SUPPRIMÉS au
+//  profit de ces deux portes : c'était la même règle de fuseau écrite une
+//  deuxième fois. `berlinPlusTage` et `berlinTagEnde` ci-dessous ne changent
+//  pas d'un caractère ; le banc `bugs947/l04/berlinInstant.test.js` ③ mesure
+//  l'égalité des deux écritures, instant pour instant, sur les deux nuits de
+//  bascule — c'est lui qui a autorisé la substitution.
 //
 //  « älter als 7 Tage » garde exactement la frontière que la maison mesure
 //  déjà (n°305 ⑤ : sept jours pile ne sont pas « plus vieux que sept
@@ -70,32 +75,6 @@ export const RADAR_TAGE = 7;
 //  de jour, on avance l'horodatage de sortie de N jours CALENDAIRES à
 //  Berlin — même heure au mur — et on regarde s'il est déjà passé.
 // ============================================================
-const BERLIN_TEILE_FMT = new Intl.DateTimeFormat("en-CA", {
-  timeZone: BERLIN_TZ, hourCycle: "h23",
-  year: "numeric", month: "2-digit", day: "2-digit",
-  hour: "2-digit", minute: "2-digit", second: "2-digit",
-});
-/** Les six nombres de l'heure murale de Berlin pour un instant donné. */
-const berlinTeile = (d) => {
-  const p = {};
-  for (const t of BERLIN_TEILE_FMT.formatToParts(d)) if (t.type !== "literal") p[t.type] = t.value;
-  return { jahr: +p.year, monat: +p.month, tag: +p.day,
-    stunde: +p.hour % 24, minute: +p.minute, sekunde: +p.second };
-};
-/** Décalage Berlin↔UTC (ms) à un instant donné. */
-const berlinOffsetMs = (d) => {
-  const t = berlinTeile(d);
-  return Date.UTC(t.jahr, t.monat - 1, t.tag, t.stunde, t.minute, t.sekunde)
-    - Math.floor(d.getTime() / 1000) * 1000;
-};
-/** L'instant qu'une heure MURALE de Berlin désigne. Deux passes : la
- *  première suppose le décalage d'aujourd'hui, la seconde le corrige quand
- *  l'heure visée tombe de l'autre côté d'une bascule. */
-const berlinInstant = (jahr, monat, tag, stunde, minute, sekunde, ms = 0) => {
-  const naiv = Date.UTC(jahr, monat - 1, tag, stunde, minute, sekunde, ms);
-  const eins = naiv - berlinOffsetMs(new Date(naiv));
-  return new Date(naiv - berlinOffsetMs(new Date(eins)));
-};
 /** `x` avancé de `n` jours CALENDAIRES de Berlin, à la même heure murale.
  *  C'est la différence avec `+ n * 86400000` : la nuit de bascule compte
  *  pour un jour, qu'elle dure 23 h ou 25 h. */
@@ -120,10 +99,26 @@ export function aelterAlsTage(seit, now, tage) {
   return !!(grenze && jetzt && !isNaN(jetzt) && grenze.getTime() < jetzt.getTime());
 }
 
+/** BUGS-947 · S175-3 — LE POINT DES MILLIERS N'EST PAS UNE VIRGULE DECIMALE.
+ *
+ *  `replace(",", ".")` ne remplacait que la PREMIERE virgule et gardait les
+ *  points : « 1.250 » rendait 1,25 et « 1.250,5 » rendait 1,25 lui aussi. Un
+ *  millier saisi au clavier allemand etait donc lu mille fois trop petit, en
+ *  silence — et ce lecteur est celui de toutes les quantites ET des prix
+ *  (`repository.js#zahl`).
+ *
+ *  La regle est STRICTE, pour ne pas voler sa decimale a « 2.5 » : le point
+ *  ne tombe que devant un groupe de TROIS chiffres qui n'est pas suivi d'un
+ *  quatrieme. « 2.5 », « 14.50 » et « 1.2500 » gardent leur ancienne lecture.
+ *  C'est la meme regle que `bewegung.js#deZahlText`, qui lit la forme STRICTE
+ *  de la meme maison : une seule facon de lire un nombre allemand. */
+const DE_TAUSENDERPUNKT = /(\d)\.(?=\d{3}(?!\d))/g;
+
 /** Nombre en tête d'une quantité libre (« 2 Rollen » → 2 ; « » → null). */
 export function mengeZahl(menge) {
   if (menge == null || menge === "") return null;
-  const m = String(menge).replace(",", ".").match(/-?\d+(\.\d+)?/);
+  const m = String(menge).replace(DE_TAUSENDERPUNKT, "$1").replace(/,/g, ".")
+    .match(/-?\d+(\.\d+)?/);
   return m ? parseFloat(m[0]) : null;
 }
 
@@ -131,6 +126,16 @@ export function mengeZahl(menge) {
  *  minuscules, trim, espaces compactés. */
 export function normName(s) {
   return String(s == null ? "" : s).trim().toLowerCase().replace(/\s+/g, " ");
+}
+/** 16.10.2026 (ordre de Wilfrid) — l'unité se compare par sa famille, pas
+ *  par sa lettre : « m », « Meter », « meter » sont UNE unité ; « Stk »,
+ *  « Stück » aussi. Tout le reste se compare tel quel, en minuscules. */
+export function normEinheit(s) {
+  const e = String(s == null ? "" : s).trim().toLowerCase();
+  if (!e) return "";
+  if (["m", "meter", "mtr", "lfm"].includes(e)) return "meter";
+  if (["stk", "stück", "stueck", "st"].includes(e)) return "stück";
+  return e;
 }
 
 // ============================================================
@@ -221,13 +226,13 @@ export function matLagerIcon(l) { return l === "buero" ? "🏢" : "🏗"; }
 // übernommen und können anschließend wie jeder andere Artikel ergänzt werden.
 export const MATERIAL_STAMMDATEN = [
   ["std-erdungsgarnitur", "Erdungsgarnitur", "signalmittel", "Erdung"],
-  ["std-atws-zollner", "ATWS Zollner", "atws", "ATWS"],
-  ["std-atws-zollner-td", "ATWS Zollner TD", "atws", "ATWS"],
-  ["std-atws-se", "ATWS SE", "atws", "ATWS"],
-  ["std-atws-se-td", "ATWS SE TD", "atws", "ATWS"],
-  ["std-fa-normal", "FA Normal", "absperrung", "FA"],
-  ["std-fa-magnet", "FA Magnet", "absperrung", "FA"],
-  ["std-fa-weiche", "FA Weiche", "absperrung", "FA"],
+  ["std-atws-zollner", "ATWS Zollner", "atws", "ATWS", "Meter"],
+  ["std-atws-zollner-td", "ATWS Zollner TD", "atws", "ATWS", "Meter"],
+  ["std-atws-se", "ATWS SE", "atws", "ATWS", "Meter"],
+  ["std-atws-se-td", "ATWS SE TD", "atws", "ATWS", "Meter"],
+  ["std-fa-normal", "FA Normal", "absperrung", "FA", "Meter"],
+  ["std-fa-magnet", "FA Magnet", "absperrung", "FA", "Meter"],
+  ["std-fa-weiche", "FA Weiche", "absperrung", "FA", "Meter"],
   ["std-gleismagnet", "Gleismagnet bis 1000 Hz", "signalmittel", "Signalisierung"],
   ["std-el6-signal", "EL6 Signal", "signalmittel", "Signalisierung"],
   ["std-sh2-scheibe", "SH2 Scheibe", "signalmittel", "Signalisierung"],
@@ -244,8 +249,11 @@ export const MATERIAL_STAMMDATEN = [
   ["std-buero-stuhl", "Bürostuhl", "buero_moebel", "Möbel"],
   ["std-buero-tisch", "Besprechungstisch", "buero_moebel", "Möbel"],
   ["std-buero-schrank", "Aktenschrank", "buero_moebel", "Möbel"],
-].map(([id, name, kategorie, gruppe]) => ({
-  id, name, kategorie, gruppe, einheit: "Stück", bestand: 0, mindest: 0,
+].map(([id, name, kategorie, gruppe, einheit]) => ({
+  //  16.10.2026 (ordre de Wilfrid) : « les mêmes Einheiten doivent être dans
+  //  le Lager » — l'ATWS et la FA se planifient en METER (« FA 100 M »,
+  //  « ATWS 130 m »), leurs articles d'usine parlent donc Meter aussi.
+  id, name, kategorie, gruppe, einheit: einheit || "Stück", bestand: 0, mindest: 0,
   preis: 0, standort: kategorie.startsWith("buero_") ? "Büro" : "Lager", notiz: null, stammdatum: true,
 }));
 export function matKategorieLabel(k) {
@@ -306,14 +314,14 @@ export function materialVerlauf(weeks, { inventar = [], bewegungen = [], rueckga
     if (!w) return;
     (w.blocks || []).forEach((b, bi) => {
       if (!b) return;
-      const title = (b.titles || []).find(Boolean) || ("Baustelle " + (bi + 1));
+      const titel = (d) => clean((b.titles || [])[d]) || (b.titles || []).find(Boolean) || ("Baustelle " + (bi + 1)); // ABW-MATERIAL-LAGERABGLEICH-GMSR-CROSS-BAUSTELLE-01 : `titles` est un titre PAR JOUR (`emptyBlock`, woche.js:654) et l idiome de la maison lit celui DU JOUR d abord (woche.js:819) — le premier titre du bloc comptait le materiel de mercredi sur la Baustelle de lundi
       (b.mat || []).forEach((m, mi) => {
         if (!clean(m && m.name)) return; // keine leeren Platzhalter im Verlauf
         const dtag = m.tag ?? 0;
         const date = dayDate(w.monday, dtag);
-        const ableitung = materialPlanStatus(m, title, inventar, bewegungen, rueckgaben);
+        const ableitung = materialPlanStatus(m, titel(dtag), inventar, bewegungen, rueckgaben);
         out.push({
-          wi, bi, mi, tag: w.tag, monday: revDate(w.monday), baustelle: title,
+          wi, bi, mi, tag: w.tag, monday: revDate(w.monday), baustelle: titel(dtag),
           dtag, date, dateIso: date ? isoDay(date) : null,
           artikelId: m.artikelId || ableitung.artikelId || null,
           // AUDIT 06.08 (JOSAN-P1-027) — n°109(b) : « chaque ligne de materiel
@@ -321,6 +329,9 @@ export function materialVerlauf(weeks, { inventar = [], bewegungen = [], rueckga
           // se montre ». L'unite est saisie et serialisee, mais elle s'arretait
           // au Kasten : le Materialwirt lisait « 250 » sans savoir 250 quoi.
           name: m.name || "", menge: m.menge, einheit: clean(m.einheit) || "",
+          //  16.10.2026 (ordre de Wilfrid) : la regle de la ligne voyage —
+          //  « taeglich » fera compter la semaine par jour au lieu du sejour.
+          regel: m.regel === "taeglich" ? "taeglich" : "",
           status: m.status || ableitung.status,
           statusAutomatisch: ableitung.status,
           standort: m.standort || ableitung.standort,
@@ -577,14 +588,19 @@ export function lagerInventar(inventar, verlauf, { bewegungen = null, verbrauch 
   // calculs paralleles pour la meme notion : la casse retiree du disponible
   // dans l'un n'atteignait ni ce tableau ni le Nachbestell-Radar. On prend
   // desormais le stand complet, une seule fois, et on s'y tient.
+  // BUGS-947 · S175-8 — DEUX ARTICLES DU MEME NOM NE SE PARTAGENT PAS UN
+  // STAND. La table etait indexee par `normName(a.name)` : deux articles
+  // homonymes — le cas courant d'un doublon de catalogue — s'ecrasaient l'un
+  // l'autre, et les DEUX lignes affichaient le stand du DERNIER. L'id est
+  // unique par construction ; le nom ne l'est pas, et ne l'a jamais ete.
   const stand = Array.isArray(bewegungen)
-    ? Object.fromEntries((inventar || []).map((a) => [normName(a.name), artikelStand(a, bewegungen, { verbrauch })]))
+    ? Object.fromEntries((inventar || []).map((a) => [String(a.id), artikelStand(a, bewegungen, { verbrauch })]))
     : null;
   const draussen = stand ? null : mengeDraussen(verlauf);
   return (inventar || [])
     .map((a) => {
       const bestand = +a.bestand || 0;
-      const st = stand ? stand[normName(a.name)] : null;
+      const st = stand ? stand[String(a.id)] : null;
       const d = st ? st.draussen : (draussen[normName(a.name)] || 0);
       const defekt = st ? st.defekt || 0 : 0;
       // 02.09.2026 — decision de Wilfrid, les 245 : le disponible de ce
@@ -894,7 +910,7 @@ export function etikettenAnzahl(artikelListe, qrEinzelKategorien = {}) {
 export function geplanteAusgabe(artikel, weeks = [], bewegungen = [], now = new Date()) {
   if (!artikel) return null;
   const lignes = materialVerlauf(weeks).filter((v) => ((v.artikelId && v.artikelId === artikel.id)
-    || normName(v.name) === normName(artikel.name))
+    || gleichesMaterial(v.name, artikel.name))
     // Bloc 23 : un jour storniert/Ausfall ne pré-remplit aucune Ausgabe.
     && !(v.dayStatus && (() => { const w = statusWirkung(v.dayStatus);
       return !w.zaehlt || /Ausfall/.test(w.label || ""); })()));
@@ -905,7 +921,14 @@ export function geplanteAusgabe(artikel, weeks = [], bewegungen = [], now = new 
   const stand = artikelStand(artikel, bewegungen);
   const bs = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(futur.baustelle));
   const geplant = mengeZahl(futur.menge) || 0;
-  return { ...futur, menge: Math.max(0, Math.round((geplant - (bs ? stand.jeBaustelle[bs] : 0)) * 100) / 100) || geplant };
+  // BUGS-947 · S176-1 — ZERO RESTANT N'EST PAS « RIEN DE CALCULE ».
+  // Le repli `|| geplant` jouait sur la valeur 0 : les 8 pieces planifiees
+  // etaient DEJA dehors sur ce chantier, le reste valait 0, et le formulaire
+  // QR reproposait 8 — une seconde sortie entiere, en silence. Le repli ne
+  // sert plus que quand la Baustelle ne porte rien du tout.
+  return { ...futur, menge: bs
+    ? Math.max(0, Math.round((geplant - stand.jeBaustelle[bs]) * 100) / 100)
+    : geplant };
 }
 
 /** État courant d'un article d'après ses bewegungen : combien au Lager, dehors,
@@ -1102,8 +1125,20 @@ export function einheitSaldo(artikelId, einheitNr, bewegungen = []) {
   if (artikelId == null || einheitNr == null) return 0;
   const unit = Number(einheitNr);
   if (!(unit > 0)) return 0;
+  // BUGS-947 · S175-1 — TROIS TYPES SOLDENT UNE SORTIE, PAS UN SEUL.
+  //
+  // Le compte ajoutait +1 pour TOUT type autre que `rueckgabe` : un `verlust`
+  // et un `schaden` — qui sont les deux autres facons de SOLDER une sortie,
+  // nommees par `MAT_ABGANG` et lues ainsi par `artikelStand` juste en
+  // dessous — comptaient comme une seconde SORTIE. L'unite n° 7 perdue puis
+  // declaree perdue passait a +2 : l'ecran la disait « dehors » pour
+  // toujours, et aucune Rueckgabe ne pouvait plus la rendre.
+  //
+  // Et un mouvement STORNIERT ou FEHLGESCHLAGEN ne compte pas du tout : le
+  // reste du module l'ecarte partout, ce juge etait le seul a le compter.
   return (bewegungen || []).reduce((s, b) => (b && b.artikelId === artikelId
-    && Number(b.einheitNr) === unit) ? s + (b.typ === "rueckgabe" ? -1 : 1) : s, 0);
+    && Number(b.einheitNr) === unit && !b.storniert && !b.fehlgeschlagen)
+    ? s + (MAT_ABGANG.has(b.typ) ? -1 : 1) : s, 0);
 }
 export const einheitDraussen = (artikelId, einheitNr, bewegungen = []) =>
   einheitSaldo(artikelId, einheitNr, bewegungen) > 0;
@@ -1178,7 +1213,12 @@ export function einheitFehler({ artikel, artikelId, einheitNr, typ }, bewegungen
   if (einheitNr == null) return null;
   const id = artikelId != null ? artikelId : (artikel && artikel.id);
   const nr = Math.floor(Number(einheitNr));
-  if (artikel && nr > 0 && nr > Math.floor(Number(artikel.bestand) || 0))
+  // BUGS-947 · S175-2 — LE PLAFOND SE LIT AVEC LE LECTEUR DE LA MAISON.
+  // `Number("5,0")` est NaN, `NaN || 0` vaut 0 : un Bestand saisi a la
+  // virgule faisait tomber le plafond a ZERO et l'ecran refusait TOUTES les
+  // unites de l'article (« liegt außerhalb des Bestands » pour la n° 1 d'un
+  // article a cinq pieces). `mengeZahl` est le lecteur de nombres du module.
+  if (artikel && nr > 0 && nr > Math.floor(mengeZahl(artikel.bestand) || 0))
     return "QR-Einheit liegt außerhalb des Bestands";
   const draussen = einheitDraussen(id, einheitNr, bewegungen);
   if (typ === "ausgabe" && draussen) return "Diese QR-Einheit ist bereits ausgegeben";
@@ -1601,8 +1641,8 @@ export function offeneRueckgabeMenge(rueckgaben = [], { artikelId, baustelle, ma
 /** Automatischer Status einer Einsatzplan-Position. QR-Bewegungen sind die
  * Quelle; `m.status` bleibt nur ein expliziter manueller Override in der UI. */
 export function materialPlanStatus(m, baustelle, inventar = [], bewegungen = [], rueckgaben = []) {
-  const artikel = (inventar || []).find((a) => (m && m.artikelId && a.id === m.artikelId)
-    || normName(a.name) === normName(m && m.name));
+  // 21.10.2026 · Wortlaut 555 : l'identifiant d'abord, puis le nom par sa clé (« Sh2 Scheiben » = « SH2 Scheibe »), un seul article.
+  const artikel = artikelFuerName(m && m.name, inventar, m && m.artikelId);
   if (!artikel) return { artikelId: null, status: "nicht im Bestand", standort: "—", mengeDraussen: 0 };
   const bs = clean(baustelle) || "—";
   const pending = offeneRueckgabeMenge(rueckgaben, { artikelId: artikel.id, baustelle: bs });
@@ -1860,8 +1900,15 @@ export function offeneRueckgaben(inventar = [], bewegungen = [], weeks = [], now
   for (const a of inventar || []) {
     const st = artikelStand(a, bewegungen);
     for (const [baustelle, menge] of Object.entries(st.jeBaustelle)) {
+      // BUGS-947 · S175-4 — SEULE UNE AUSGABE DATE UNE SORTIE.
+      // Le filtre n'ecartait que `rueckgabe` : un `verlust` et un `schaden`
+      // entraient dans `seitFuerMenge` comme des sorties et consommaient le
+      // `rest`. La date « dehors depuis » pouvait donc etre celle d'une PERTE
+      // — et le radar des sept jours partait de la mauvaise date, voire se
+      // taisait. `verbrauch` non plus n'est pas une sortie de Lager.
       const ausg = (bewegungen || [])
-        .filter((b) => b.artikelId === a.id && b.typ !== "rueckgabe" && (clean(b.baustelle) || "—") === baustelle && b.ts);
+        .filter((b) => b.artikelId === a.id && b.typ === "ausgabe"
+          && (clean(b.baustelle) || "—") === baustelle && b.ts);
       const ende = baustelleEnde(weeks, baustelle);
       // Rückgaben déjà soumises à la Prüfung (photo envoyée, en attente de
       // Freigabe) : elles ne comptent plus comme « à réclamer » à 100 %.
@@ -2002,7 +2049,12 @@ export function stornoReichweite(bewegungen, position) {
   for (const b of kandidaten) {
     if (rest <= 0) break;
     ausgaben.push(b);
-    rest -= Math.max(0, Number(b.menge) || 0);
+    // BUGS-947 · S175-6 — LA MENGE EST UN TEXTE LIBRE, PAS UN `Number`.
+    // `menge` accepte « 2 Rollen » et « 1,5 » : `Number()` rendait NaN, donc
+    // 0, donc l'Ausgabe ne couvrait RIEN et la boucle annoncait des
+    // candidates supplementaires qu'elle n'allait jamais toucher. Le module a
+    // un lecteur pour ces quantites, et c'est `mengeZahl`.
+    rest -= Math.max(0, mengeZahl(b.menge) || 0);
   }
   return { menge, ausgaben, kandidaten };
 }
@@ -2379,6 +2431,16 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
 
   // 3) Ausgeben geplant — le plan prévoit du matériel non (assez) sorti en QR,
   //    pour une Baustelle dont l'Einsatz n'est pas encore terminé.
+  //  16.10.2026 · ORDRE DE WILFRID — « quand un même matériel est dans un même
+  //  chantier sur une semaine, le Materialmanager ne doit pas hochzählen :
+  //  10 Sh2 Scheibe à Frankfurt de lundi à vendredi, c'est 10, pas 50 —
+  //  ce sont les mêmes 10 qui restent au chantier ».
+  //  C'est la règle que planBedarf (bewegung.js) tient déjà : VORHALTUNG —
+  //  les répétitions d'un séjour ne valent pas sept sorties, la demande est
+  //  le MAXIMUM des jours, jamais la somme. Le radar additionnait encore :
+  //  on plie désormais PAR JOUR (deux Kästen du même chantier le même jour
+  //  s'additionnent — deux équipes, deux lots), puis le besoin de la
+  //  Baustelle est le plus gros jour.
   const geplant = {};
   for (const v of materialVerlauf(weeks)) {
     if (!v.name || !v.baustelle || v.status === "im Lager") continue;
@@ -2387,13 +2449,32 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
     // prestation qui ne s'exécute pas réellement.
     const w = v.dayStatus ? statusWirkung(v.dayStatus) : null;
     if (w && (!w.zaehlt || /Ausfall/.test(w.label || ""))) continue;
-    const k = `${normName(v.name)}|${normName(v.baustelle)}`;
-    if (!geplant[k]) geplant[k] = { name: v.name, baustelle: v.baustelle, menge: 0 };
-    geplant[k].menge += mengeZahl(v.menge) || 0;
+    const k = `${(artikelFuerName(v.name, inventar, v.artikelId) || { id: "n:" + normName(v.name) }).id}|${normName(v.baustelle)}`;
+    if (!geplant[k]) geplant[k] = { name: v.name, artikelId: v.artikelId || null, baustelle: v.baustelle, menge: 0, jeTag: {}, einheiten: new Set(), taeglich: false };
+    const tag = v.dateIso || `${v.wi || 0}|${v.d != null ? v.d : v.tag || "?"}`;
+    geplant[k].jeTag[tag] = (geplant[k].jeTag[tag] || 0) + (mengeZahl(v.menge) || 0);
+    //  16.10.2026, ordre de Wilfrid — « le einsatzleiter doit pouvoir dire que
+    //  c'est le meme materiel qui laufen sur le reste du chantier ou pas » :
+    //  une ligne marquee « taeglich » fait compter la semaine PAR JOUR (la
+    //  somme) ; sans la marque, c'est le sejour (Vorhaltung, le plus gros
+    //  jour). Meme hierarchie que planBedarf : la ligne parle, le concept
+    //  n'est que le silence.
+    if (v.regel === "taeglich") geplant[k].taeglich = true;
+    geplant[k].menge = geplant[k].taeglich
+      ? Object.values(geplant[k].jeTag).reduce((s, w2) => s + w2, 0)
+      : Math.max(...Object.values(geplant[k].jeTag));
+    //  16.10.2026 · ORDRE DE WILFRID — « les mêmes Einheiten doivent être
+    //  dans le Lager : 60 Meter ATWS au plan s'abgleicht avec 60 + Meter ».
+    //  L'unité du plan voyage avec la demande ; elle se comparera à celle de
+    //  l'article, et un désaccord SE DIT au lieu de comparer deux nombres
+    //  qui ne parlent pas de la même chose (doctrine de planBedarf : les
+    //  unités ne se mélangent pas).
+    const e1 = clean(v.einheit);
+    if (e1) geplant[k].einheiten.add(normEinheit(e1));
   }
   for (const g of Object.values(geplant)) {
     if (!(g.menge > 0)) continue;
-    const art = (inventar || []).find((a) => normName(a.name) === normName(g.name));
+    const art = artikelFuerName(g.name, inventar, g.artikelId);
     if (!art) continue;
     const ende = baustelleEnde(weeks, g.baustelle);
     if (ende && ende < now) continue; // Einsatz fini → pas d'ausgabe
@@ -2402,13 +2483,23 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
     const draussenHier = key ? st.jeBaustelle[key] : 0;
     const fehlt = Math.round((g.menge - draussenHier) * 100) / 100;
     if (fehlt <= 0) continue;
+    //  16.10.2026 (ordre de Wilfrid) : la demande parle avec SON unité, et un
+    //  plan qui parle Meter contre un article qui compte Stück ne rend pas un
+    //  chiffre nu — il nomme le désaccord, pour que le Lager se corrige
+    //  (le champ Einheit de l'article est libre) au lieu de comparer faux.
+    const artEinheit = clean(art.einheit) || "Stück";
+    const planEinheiten = [...(g.einheiten || [])].filter(Boolean);
+    const konflikt = planEinheiten.length > 0 && !planEinheiten.every((e2) => e2 === normEinheit(artEinheit));
     push({
       key: `ausgeben_geplant|${art.id}|${normName(g.baustelle)}`,
       typ: "ausgeben_geplant", prioritaet: "mittel",
       artikelId: art.id, artikelName: art.name, baustelle: g.baustelle, menge: fehlt,
+      einheit: artEinheit, einheitKonflikt: konflikt,
       titel: `${art.name} für „${g.baustelle}“ ausgeben`,
-      detail: `Im Plan ${g.menge} vorgesehen, per QR erst ${draussenHier} ausgegeben.`,
-      fakten: [["Baustelle", g.baustelle], ["Im Plan", g.menge], ["Per QR ausgegeben", draussenHier], ["Noch auszugeben", fehlt]],
+      detail: konflikt
+        ? `Im Plan ${g.menge} ${planEinheiten.join("/")} vorgesehen — der Artikel führt ${artEinheit}. Einheit angleichen, dann stimmt der Abgleich.`
+        : `Im Plan ${g.menge} ${artEinheit} vorgesehen, per QR erst ${draussenHier} ${artEinheit} ausgegeben.`,
+      fakten: [["Baustelle", g.baustelle], ["Im Plan", `${g.menge} ${konflikt ? planEinheiten.join("/") : artEinheit}`], ["Regel", g.taeglich ? "Täglich — jeden Tag neu" : "Vorhaltung — bleibt auf der Baustelle"], ["Artikel-Einheit", artEinheit], ["Per QR ausgegeben", draussenHier], ["Noch auszugeben", `${fehlt} ${artEinheit}`]],
       aktion: { typ: "ausgabe", artikelId: art.id, baustelle: g.baustelle, menge: fehlt },
     });
   }
@@ -2453,7 +2544,7 @@ export function baustellenMitMaterialbedarf(inventar = [], bewegungen = [], week
     const w = v.dayStatus ? statusWirkung(v.dayStatus) : null;
     if (w && (!w.zaehlt || /Ausfall/.test(w.label || ""))) continue; // n°260
     if (!(mengeZahl(v.menge) > 0)) continue;
-    if ((inventar || []).some((a) => normName(a.name) === normName(v.name))) continue;
+    if (artikelFuerName(v.name, inventar, v.artikelId)) continue;
     const ende = baustelleEnde(weeks, v.baustelle);
     if (ende && ende < now) continue;
     raus.add(normName(v.baustelle));
@@ -2613,72 +2704,72 @@ export function meinVerlauf(bewegungen, rueckgaben, { maId = null, maName = "", 
 //  « quand l'EZ-Planner programme un matériel qui n'est pas dans le Lager, une
 //  alerte lui dit qu'il n'y est pas ». Compare le plan (b.mat) à l'inventaire
 //  réel (imLager via bewegungen). Retour : lignes en manque (par Baustelle).
-export function materialEngpass(inventar, bewegungen, weeks, { now = new Date() } = {}) {
-  const geplant = {};
-  for (const v of materialVerlauf(weeks)) {
-    if (!v.name || !v.baustelle) continue;
-    // ============================================================
-    //  TEST 17 · DÉFAUT n°182 — LE BESOIN D'UNE SCHICHT ANNULÉE
-    //  ALARMAIT ENCORE SUR LE STOCK.
-    //
-    //  Mesuré en production le 16.08, écran Material, KW 34, avec la même
-    //  ligne dans les DEUX états de la Schicht `P-TEST17-STORNO` :
-    //
-    //      Schicht planifiée : « Lagerbestand reicht nicht … »
-    //                          P-TEST17-MATERIAL · geplant 3
-    //      Schicht STORNIERT : « Lagerbestand reicht nicht … »
-    //                          P-TEST17-MATERIAL · geplant 3   ← IDENTIQUE
-    //
-    //  Seul le compteur voisin bougeait (« MATERIAL-AUSGANG ANNULLIERT »
-    //  2 → 3). La pénurie, elle, réclamait du stock pour un chantier qui
-    //  n'a pas lieu — et c'est sur cette liste qu'on commande.
-    //
-    //  CAUSE, famille (ii) — une valeur que personne ne lit. `materialVerlauf`
-    //  pose `dayStatus` sur CHAQUE ligne, et la maison a même écrit la
-    //  fonction qui la juge : `keinMaterialAusgang` — « vaut pour TOUS les
-    //  Ausfall, y compris BEZAHLT : la Schicht est payée, mais personne n'est
-    //  allé sur le chantier, donc aucun matériel n'en sort ». Trois lecteurs
-    //  l'appliquaient déjà (stornoMaterial, la pré-saisie d'Ausgabe « Bloc
-    //  23 », le radar de sortie). Celui-ci, le quatrième, ne la lisait pas.
-    //
-    //  Troisième fois de la campagne que deux lecteurs de la MÊME donnée
-    //  divergent (n°177 ruheVerstoesse/arbzgMap, n°180 maPlanbar/laeuftAbListe).
-    // ============================================================
-    if (keinMaterialAusgang(v.dayStatus)) continue;
-    const ende = baustelleEnde(weeks, v.baustelle);
-    if (ende && ende < now) continue; // chantier passé → pas d'alerte
-    const k = `${normName(v.name)}|${normName(v.baustelle)}`;
-    if (!geplant[k]) geplant[k] = { name: v.name, artikelId: v.artikelId || null, baustelle: v.baustelle, menge: 0, dateIso: v.dateIso || "" };
-    geplant[k].menge += mengeZahl(v.menge) || 0;
-    if (v.dateIso && (!geplant[k].dateIso || v.dateIso < geplant[k].dateIso)) geplant[k].dateIso = v.dateIso;
-  }
-  const out = [];
-  const reserviert = {};
-  for (const g of Object.values(geplant).sort((a, b) => String(a.dateIso).localeCompare(String(b.dateIso)))) {
-    if (!(g.menge > 0)) continue;
-    const art = (inventar || []).find((a) => (g.artikelId && a.id === g.artikelId) || normName(a.name) === normName(g.name));
-    const stand = art ? artikelStand(art, bewegungen) : null;
-    const ortKey = stand && Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(g.baustelle));
-    const schonDort = ortKey ? stand.jeBaustelle[ortKey] : 0;
-    const nochNoetig = Math.max(0, g.menge - schonDort);
-    const vorherReserviert = art ? (reserviert[art.id] || 0) : 0;
-    const imLager = art ? Math.max(0, stand.imLager - vorherReserviert) : 0;
-    if (art) reserviert[art.id] = vorherReserviert + nochNoetig;
-    if (art && imLager >= nochNoetig) continue;
-    out.push({
-      name: g.name, baustelle: g.baustelle, benoetigt: g.menge,
-      imBestand: !!art, imLager: art ? imLager : 0,
-      reserviert: vorherReserviert, schonDort,
-      fehlt: Math.round((nochNoetig - (art ? imLager : 0)) * 100) / 100,
-      // 01.10.2026 · clause 305 : le PREMIER jour planifié du besoin, déjà
-      // calculé plus haut et jusqu'ici jeté. La file en tire le « départ
-      // proche » du fait (`nichterhalten.js#materialNichtBereitQuelle`).
-      artikelId: art ? art.id : (g.artikelId || null),
-      dateIso: g.dateIso || "",
-    });
-  }
-  return out.sort((a, b) => (a.imBestand - b.imBestand) || b.fehlt - a.fehlt);
+export function materialEngpass(inventar, bewegungen, weeks, { now = new Date(), alle = false } = {}) {
+  // 21.10.2026 · Wortlaut 555 : le besoin se compte dans `lagerBedarf.js`, par article et par
+  // Baustelle, dans l'unité de l'article, Vorhaltung = le plus gros jour ; le nom se rattache par
+  // `materialName.js`. Ce qui suit reste la loi du n°182, que `ohneAusgang` porte jusque là-bas.
+  // ============================================================
+  //  TEST 17 · DÉFAUT n°182 — LE BESOIN D'UNE SCHICHT ANNULÉE
+  //  ALARMAIT ENCORE SUR LE STOCK.
+  //
+  //  Mesuré en production le 16.08, écran Material, KW 34, avec la même
+  //  ligne dans les DEUX états de la Schicht `P-TEST17-STORNO` :
+  //
+  //      Schicht planifiée : « Lagerbestand reicht nicht … »
+  //                          P-TEST17-MATERIAL · geplant 3
+  //      Schicht STORNIERT : « Lagerbestand reicht nicht … »
+  //                          P-TEST17-MATERIAL · geplant 3   ← IDENTIQUE
+  //
+  //  Seul le compteur voisin bougeait (« MATERIAL-AUSGANG ANNULLIERT »
+  //  2 → 3). La pénurie, elle, réclamait du stock pour un chantier qui
+  //  n'a pas lieu — et c'est sur cette liste qu'on commande.
+  //
+  //  CAUSE, famille (ii) — une valeur que personne ne lit. `materialVerlauf`
+  //  pose `dayStatus` sur CHAQUE ligne, et la maison a même écrit la
+  //  fonction qui la juge : `keinMaterialAusgang` — « vaut pour TOUS les
+  //  Ausfall, y compris BEZAHLT : la Schicht est payée, mais personne n'est
+  //  allé sur le chantier, donc aucun matériel n'en sort ». Trois lecteurs
+  //  l'appliquaient déjà (stornoMaterial, la pré-saisie d'Ausgabe « Bloc
+  //  23 », le radar de sortie). Celui-ci, le quatrième, ne la lisait pas.
+  //
+  //  Troisième fois de la campagne que deux lecteurs de la MÊME donnée
+  //  divergent (n°177 ruheVerstoesse/arbzgMap, n°180 maPlanbar/laeuftAbListe).
+  // ============================================================
+  const positionen = lagerPositionen(materialVerlauf(weeks), inventar, {
+    weeks, now, ohneAusgang: keinMaterialAusgang, mengeZahl,
+    ende: (bs) => baustelleEnde(weeks, bs),
+  });
+  const verteilt = lagerVerteilen(positionen, { stand: (art) => artikelStand(art, bewegungen) });
+  // `alle` rend chaque position, servie ou non : c'est la matière de l'onglet « Lager-Abgleich ».
+  return alle ? verteilt : engpassZeilen(verteilt);
 }
+// ------------------------------------------------------------
+//  21.10.2026 · Wortlaut 555 — CE QUE L'ALERTE A CESSÉ DE FAIRE.
+//
+//  Jusqu'ici ce corps tenait son propre calcul, et il divergeait de ses
+//  deux voisins sur trois points :
+//   · il ADDITIONNAIT les jours (`menge += …`) : 130 m de FA en
+//     Vorhaltung sur trois jours alarmaient pour 390 m, quand `planBedarf`
+//     (clause 220) et le radar `materialVorschlaege` (16.10) disaient 130 ;
+//   · il comparait le nombre du plan au stock sans regarder l'unité : des
+//     Stück contre un article qui compte en Meter rendaient un manque faux ;
+//   · il rattachait l'article par l'égalité exacte du nom : « Sh2 Scheiben »
+//     tombait en « nicht im Lagerbestand angelegt » à côté de « SH2 Scheibe ».
+//  Les Box d'un ATWS, enfin, ne comptaient sur aucun article.
+//
+//  La forme rendue ne perd aucun champ (`name`, `baustelle`, `benoetigt`,
+//  `imBestand`, `imLager`, `reserviert`, `schonDort`, `fehlt`, `artikelId`,
+//  `dateIso`, que la file `material_nicht_bereit` lit) ; elle en gagne :
+//  `einheit` (l'unité de l'article), `einheitKonflikt` et `fremd` (ce que
+//  le plan écrit dans une autre unité, jamais additionné), `planNamen` (les
+//  écritures du plan rangées sous l'article) et `kandidaten` (les articles
+//  entre lesquels un nom hésite).
+//
+//  La réservation garde sa règle : le stock va d'abord au besoin le plus
+//  proche (`dateIso`), et ce qui est déjà sur le chantier (`schonDort`,
+//  `artikelStand`) n'est pas redemandé. Les mouvements ne sont ni lus
+//  autrement ni réécrits : seul le BESOIN change de calcul.
+// ------------------------------------------------------------
 
 // ---------- Bericht par chantier & Kalenderwoche (Teamleiter / GF) ----------
 //  Regroupe les bewegungen par Baustelle : sorti / rendu / encore dehors sur
@@ -2689,18 +2780,37 @@ export function materialWochenBericht(inventar, bewegungen, { vonIso = null, bis
   for (const b of bewegungen || []) {
     if (vonIso && b.ts < vonIso) continue;
     if (bisIso && b.ts > bisIso) continue;
+    // BUGS-947 · S175-7 — TOUT CE QUI N'EST PAS UNE RUECKGABE N'EST PAS UNE
+    // SORTIE. `verlust`, `schaden` et `verbrauch` tombaient dans le `else` et
+    // GROSSISSAIENT « ausgegeben » : le rapport par chantier comptait une
+    // perte comme une SECONDE sortie, et son `offen` heritait du double
+    // comptage. Seule une `ausgabe` sort du Lager.
+    //
+    // Et une PERTE n'est pas un RETOUR : la ranger dans `zurueck` aurait
+    // ecrit « rendu » sous un objet detruit. Elle a sa colonne — trois
+    // nombres, jamais confondus, comme les cinq de `schichtBilanz` — et
+    // `offen` les lit tous les trois. Le `verbrauch` n'est ni l'un ni
+    // l'autre : il a sa propre autorite (decision 38) et reste dehors des
+    // trois colonnes.
+    const sorte = b.typ === "ausgabe" ? "ausgegeben"
+      : (b.typ === "rueckgabe" ? "zurueck"
+        : (MAT_ABGANG.has(b.typ) ? "verloren" : null));
+    if (!sorte) continue;
     const bs = clean(b.baustelle) || "—";
-    const g = jeBaustelle[bs] || (jeBaustelle[bs] = { baustelle: bs, ausgegeben: 0, zurueck: 0, posten: {} });
+    const g = jeBaustelle[bs] || (jeBaustelle[bs] = { baustelle: bs, ausgegeben: 0, zurueck: 0, verloren: 0, posten: {} });
     const m = mengeZahl(b.menge) || 0;
-    if (b.typ === "rueckgabe") g.zurueck += m; else g.ausgegeben += m;
+    g[sorte] += m;
     const a = invById.get(b.artikelId);
     const pk = b.artikelId;
-    const p = g.posten[pk] || (g.posten[pk] = { artikelId: b.artikelId, name: a ? a.name : b.artikelId, ausgegeben: 0, zurueck: 0 });
-    if (b.typ === "rueckgabe") p.zurueck += m; else p.ausgegeben += m;
+    const p = g.posten[pk] || (g.posten[pk] = { artikelId: b.artikelId, name: a ? a.name : b.artikelId, ausgegeben: 0, zurueck: 0, verloren: 0 });
+    p[sorte] += m;
   }
+  // `offen` = ce qui est ENCORE dehors : sorti, moins rendu, moins perdu.
+  // Jamais negatif — un chantier ne tient pas une quantite negative.
+  const offenVon = (x) => Math.max(0, Math.round((x.ausgegeben - x.zurueck - x.verloren) * 100) / 100);
   return Object.values(jeBaustelle).map((g) => ({
-    ...g, offen: Math.round((g.ausgegeben - g.zurueck) * 100) / 100,
-    posten: Object.values(g.posten).map((p) => ({ ...p, offen: Math.round((p.ausgegeben - p.zurueck) * 100) / 100 })),
+    ...g, offen: offenVon(g),
+    posten: Object.values(g.posten).map((p) => ({ ...p, offen: offenVon(p) })),
   })).sort((a, b) => b.offen - a.offen || String(a.baustelle).localeCompare(String(b.baustelle)));
 }
 
@@ -2735,4 +2845,50 @@ export function materialKachel(weeks, { matmin = {}, inventar = null, bewegungen
     radar: planDraussenVorwochen(bestand, now).length,
     nachbestellen: hatInventar ? inventarRadar(inv).length : nachbestellRadar(bestand, matmin).length,
   };
+}
+
+// ---------- SIM5 · ABW-X04, QUATRIÈME SITE — LA PLANMENGE D'UN MOIS CLOS ----------
+//  Routé par O1 : `MaterialMaBereich.jsx:473` (`onPlanMengeAendern`) écrivait
+//  `updateWeek(v.wi, …)` sans AUCUNE lecture de la clôture du mois — le fichier
+//  entier n'en contenait pas une. C'est littéralement le même callback que les
+//  TROIS écritures jumelles de la coque (`App.jsx` l.15444, 15796, 15979), que
+//  O1 a fermées à son geste E. Un mois clos se rouvrait donc par la quantité
+//  planifiée d'un article, depuis le volet du salarié, en silence.
+//
+//  CE QUI EST PRIS À LA MAISON, ET CE QUI NE L'EST PAS. La coque a sa porte
+//  (`App.jsx:22273` `zentralerMonatsStopp`) et son MOT unique (`App.jsx:22226`
+//  `monatsSperrSatz`, doctrine n°326 : « une seule autorité de mot pour un
+//  seul fait »). Les deux vivent dans `App.jsx`, qui m'est interdit en écriture
+//  et qu'un module ne peut pas importer. Les morceaux, eux, sont les MÊMES :
+//  `dayDate` + `monthKey` + `monthLabel` (lib/dates.js), la clef de dictionnaire
+//  déjà traduite dans les cinq langues (i18n.auto.js), et `ersterGesperrterMonat`
+//  (lib/bugs947/monatsgarde.js) devant `abschlussRepository.istGeschlossen`.
+//  Même mot, mêmes pièces — pas une phrase recopiée à la main. Que la PORTE
+//  existe en deux endroits est une dette, et elle part au ROUTAGE vers O1 :
+//  `monatsSperrSatz` devrait vivre dans une lib que les deux importent.
+//
+//  Le lecteur de clôture arrive en ARGUMENT : cette logique reste pure, c'est
+//  l'écran qui apporte le dépôt (`abschlussRepository`). Et une lecture qui
+//  jette ne ferme rien — `ersterGesperrterMonat` avale déjà l'erreur, parce
+//  qu'un dossier illisible n'est pas un mois clos.
+
+/** Le mois d'une référence de matériel dans le plan — lu exactement comme la
+ *  coque le lit (`App.jsx:22261`). @returns "YYYY-M" ou "". */
+export function matMonatVonRef(weeks, wi, bi, mi) {
+  const w = Array.isArray(weeks) ? weeks[wi] : null;
+  const b = w && Array.isArray(w.blocks) ? w.blocks[bi] : null;
+  const z = b && Array.isArray(b.mat) ? b.mat[mi] : null;
+  const dd = (w && w.monday && z) ? dayDate(w.monday, z.tag ?? 0) : null;
+  return dd ? monthKey(dd) : "";
+}
+
+/** La porte d'un geste qui touche la Planmenge d'une semaine QUELCONQUE : elle
+ *  demande la clôture à l'autorité unique de la maison et rend le MOTIF du
+ *  refus, "" quand rien ne s'y oppose. Le mois y est NOMMÉ en toutes lettres,
+ *  jamais sa clef brute. @param ref {wi, bi, mi}. */
+export async function materialPlanMonatStopp(weeks, ref, istGeschlossen) {
+  const mk = ref ? matMonatVonRef(weeks, ref.wi, ref.bi, ref.mi) : "";
+  if (!mk) return "";
+  const zu = await ersterGesperrterMonat([mk], istGeschlossen);
+  return zu === mk ? `${monthLabel(mk)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}` : "";
 }

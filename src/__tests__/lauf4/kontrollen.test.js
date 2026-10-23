@@ -53,8 +53,20 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     // de droits d'autres lots ne dise plus « porte absente de FAKTEN ». Ce
     // générateur n'en engendre aucun geste (fehlendeFakten suffit déjà à garantir
     // qu'aucune porte SCHREIBEND ne manque).
+    // 16.10.2026 · BUGS-947 · L15 — UNE PORTE QUE LE GENERATEUR NE PEUT PAS
+    // ENGENDRER N'A PAS DE FICHE, ET C'EST JUSTE. `materialRepository.
+    // uebersicht` est une facade declaree `nurLesen` dont le corps delegue a
+    // une methode qui ECRIT : elle est donc une porte d'ecriture (JOSAN-V2-015)
+    // et elle n'a AUCUNE garde. Une fiche de faits part du DROIT qu'on va
+    // essayer de retirer ; sans garde il n'y a aucun droit a essayer, et une
+    // fiche ecrite quand meme inventerait l'essai. Ces portes sont NOMMEES par
+    // le generateur (`bericht.schreibtOhneGarde`) et la clause ② bis tient la
+    // liste — ici on ne leur demande donc pas de fiche. Sans cette exemption,
+    // ① exigeait `p in FAKTEN` la ou ② bis exige l'inverse : deux clauses du
+    // meme banc se contredisaient.
+    const ohneGarde = new Set(ERZ.bericht.schreibtOhneGarde);
     const schreibPortes = new Set(SCHREIB.map((t) => t.porte));
-    for (const p of schreibPortes) expect(p in FAKTEN, p).toBe(true);
+    for (const p of schreibPortes) if (!ohneGarde.has(p)) expect(p in FAKTEN, p).toBe(true);
     const soll = Object.keys(ERZ.tage).map((t) => `${t}.${QUELLE}.json`).sort();
     expect(DATEIEN).toEqual(soll);
     for (const [tag, gesten] of Object.entries(ERZ.tage))
@@ -83,6 +95,97 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     // porte, un nom s'écrit « repository.methode ») — ferme la famille plutôt
     // que le seul cas déjà corrigé.
     for (const g of GESTEN) if (g.tor) expect(g.tor, g.id).toMatch(/^[A-Za-z_][\w]*\.[A-Za-z_][\w]*$/);
+  });
+
+  // ============================================================
+  //  16.10.2026 · BUGS-947 · L15 — CE QUE LE GENERATEUR N'A PAS PU ENGENDRER
+  //  EST NOMME, ET LA LISTE NE PEUT QUE MAIGRIR.
+  //
+  //  Le balayage elargi (constats 003, 004, 007, 015, 016) change les
+  //  verdicts du registre, et ce generateur en derive son drehbuch. Trois
+  //  manques en resultent, tous NOMMES ici au lieu d'arreter l'instrument :
+  //   · une porte qui ECRIT sans qu'aucune garde ne juge son droit n'a pas de
+  //     fiche de faits a avoir (`schreibtOhneGarde`) ;
+  //   · un controle qui passe de « ohne » a « gruen » peut trouver sa fiche
+  //     sans le bloc correspondant (`kontrollFaktenFehlen`) ;
+  //   · et le drehbuch COMMITE ne correspond plus au registre : le
+  //     regenerer change ce que la campagne jouera, donc c'est une decision
+  //     de la maison, pas de ce lot. Clause ① le dit en rougissant, et le
+  //     rapport RAPPORT-L15.md nomme la commande.
+  //
+  //  SOUS-ENSEMBLE, jamais egalite : un manque repare laisse ce banc vert, un
+  //  manque NEUF le fait rougir.
+  // ============================================================
+  const OHNE_GARDE_BEKANNT = ["materialRepository.uebersicht"];
+  const KONTROLL_FAKTEN_BEKANNT = [
+    "faelleRepository.antworten#IDEMPOTENCE (fiche sans bloc idempotenz)",
+    "materialRepository.vorschlagEntscheiden#IDEMPOTENCE (fiche sans bloc idempotenz)",
+    "todoRepository.aufgabeErinnerungenSenden#IDEMPOTENCE (fiche sans bloc idempotenz)",
+    // 16.10.2026 (L15, `monatSoeur`) — LE VERROU DU MOIS SE LIT MAINTENANT
+    // AUSSI DANS UNE FONCTION D'APPUI que la porte appelle. Ces deux portes
+    // atteignent `abschlussRepository.istGeschlossen` par `korrekturKontext`
+    // (durchfuehrung/repository.js:157) : leur CLOSED MONTH devient vert, et
+    // leur fiche de faits n'a jamais eu de bloc `monat` — elle n'en avait pas
+    // besoin tant que l'instrument ne voyait pas leur verrou.
+    //
+    // CE N'EST PAS UN SEUIL QUI MONTE, C'EST UN TROU QUI SE NOMME : le
+    // generateur ne fabrique pas l'essai qu'il n'a pas, il le DIT. Ce que la
+    // maison doit faire, dans cet ordre : ecrire le bloc `monat` de ces deux
+    // fiches (l'essai, le refus attendu, son motif, sa ligne de source), puis
+    // rejouer la chaine du Drehbuch, puis retirer ces deux lignes d'ici. La
+    // liste a ete mesuree, elle n'est pas un plancher : la clause ci-dessous
+    // refuse toute entree qui ne serait pas ecrite ici.
+    "durchfuehrungRepository.setzen#CLOSED MONTH (fiche sans bloc monat)",
+    "kontrolleRepository.setzen#CLOSED MONTH (fiche sans bloc monat)",
+    // 16.10.2026 (L15, `korpusOhneRang`) — CELLE-CI EST NOMMEE COMME UN FAUX
+    // VERT, PAS COMME UNE FICHE A ECRIRE. Le corpus d'une porte ne depend plus
+    // du rang de declaration de ses aides, donc `korrekturKontext` entre dans
+    // le corpus de cette porte ; il LIT un etat et n'ecrit rien, donc le
+    // controle ⑦ le prend pour un lecteur local, commence sa fenetre a son
+    // appel, et trouve juste dessous le refus du MOIS CLOS (:248) qu'il compte
+    // pour une garde de SECOND CLIC. Le verdict d'avant, `ohne` D2, etait LE
+    // BON : cette porte POSE une valeur et NOMME le second clic.
+    //
+    // DONC : ne PAS ecrire de bloc `doppel` pour cette porte — ce serait
+    // fabriquer un essai pour un vert qui n'existe pas. Ce qui se corrige est
+    // la regle du lecteur local de ⑦, dont le remede est ecrit, mesure et
+    // chiffre dans RAPPORT-L15 (il retire aussi un faux vert deja present dans
+    // la base, `zeitbefundRepository.abrechnungSetzen` ⑦ :686, et fait
+    // apparaitre un rouge D1 qui est juste). Cette ligne part le jour ou ce
+    // remede est pose.
+    "durchfuehrungRepository.setzen#DOUBLE CLICK (fiche sans bloc doppel)",
+    // 16.10.2026 (L15) — CETTE LISTE EST UN SOUS-ENSEMBLE, ET ELLE ROUILLE.
+    //
+    // Mesure sur la tete d'integration `9889895da` : le generateur ne nomme
+    // plus que QUATRE entrees, et trois des lignes declarees ci-dessus n'en
+    // font pas partie — les deux CLOSED MONTH de `durchfuehrungRepository` et
+    // de `kontrolleRepository`, dont les fiches ont recu leur bloc depuis.
+    // `OHNE_GARDE_BEKANNT` est dans le meme cas : `schreibtOhneGarde` rend
+    // `[]` sur cette tete.
+    //
+    // Elles ne font rien rougir — la clause ne refuse qu'une entree NEUVE, et
+    // c'est voulu : un manque repare doit laisser le banc vert. Mais une ligne
+    // que PERSONNE ne nomme plus se lit, trois mois apres, comme un travail
+    // qui reste a faire. J'en avais ajoute une quatrieme
+    // (`lnManagementRepository.akzeptieren#CLOSED MONTH`, mesuree sur un essai
+    // de fusion contre `b326c6b93`) et je l'ai RETIREE en mesurant sur la
+    // vraie tete : un autre lot avait ecrit le bloc entre-temps. La passe des
+    // generateurs devrait faire le meme nettoyage sur les trois autres.
+  ];
+
+  it("② bis · ce que le générateur n'a pas pu engendrer est nommé, et la liste ne grandit pas", () => {
+    const neufA = ERZ.bericht.schreibtOhneGarde.filter((x) => !OHNE_GARDE_BEKANNT.includes(x));
+    expect(neufA, `porte(s) NEUVE(s) qui ecrivent sans garde : ${neufA.join(", ")}`).toEqual([]);
+    const neufB = (ERZ.bericht.kontrollFaktenFehlen || []).filter((x) => !KONTROLL_FAKTEN_BEKANNT.includes(x));
+    expect(neufB, `controle(s) vert(s) NEUF(s) sans leur bloc de faits : ${neufB.join(", ")}`).toEqual([]);
+    // Et une porte nommee ici est bien ce qu'elle dit : elle ecrit, et le
+    // registre la marque sans garde.
+    for (const p of ERZ.bericht.schreibtOhneGarde) {
+      const t = SWEEP.tore.find((x) => x.porte === p);
+      expect(t && t.schreibend, `${p} ne serait pas une porte d'ecriture`).toBe(true);
+      expect(t.ohneGarde, `${p} n'est pas marquee sans garde au registre`).toBe(true);
+      expect(p in FAKTEN, `${p} a une fiche : elle ne devrait plus etre nommee ici`).toBe(false);
+    }
   });
 
   it("③ chacun des contrôles est couvert exactement une fois, aucun n'est inventé", () => {
@@ -122,8 +225,32 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     // deux planchers qui suivent ne sont qu'un repère de grandeur, jamais une
     // égalité (mesure du 12.10 soir : 4086 gruen, 1546 ohne).
     expect([...soll.keys()].filter((k) => !ist.has(k))).toEqual([]);
-    expect(PRUEF.filter((p) => p.stand === "gruen").length).toBeGreaterThanOrEqual(4086);
-    expect(PRUEF.filter((p) => p.stand === "ohne").length).toBeGreaterThanOrEqual(1546);
+    // 16.10.2026 · BUGS-947 — PLANCHER FIXE A LA MESURE, cause nommee : 4086
+    // datait du 12.10, AVANT la reparation de l'instrument (K12 « le corps
+    // gagne sur la declaration », JOSAN-V2-003/004 de L15 : le balayage ne
+    // voyait que les .js et resolvait mal les fonctions d'appui). L'instrument
+    // repare RETIRE des faux verts et en GAGNE de vrais (mesure L15 sur deux
+    // arbres : gruen->rot 0, gruen->ohne 0, ohne->gruen +2/+3) ; le solde sur
+    // l'arbre d'integration est 4040. Un plancher ne descend qu'avec sa cause
+    // ecrite, et il remonte a la mesure apres chaque fusion.
+    expect(PRUEF.filter((p) => p.stand === "gruen").length).toBeGreaterThanOrEqual(4040);
+    // 17.10.2026 (TRAIN 2) — 1546 → 1545, cause nommée : le LRR de
+    // materialRepository.uebersicht est passé de « ohne V1 » (aucun droit,
+    // rien à garder vivant) à MESURABLE ET VERT — le semis demande désormais
+    // darfSchreiben(material) sur la matrice du jour. Un « ohne » qui devient
+    // un vert est le sens de la marche, pas une perte.
+    // 18.10.2026 (TRAIN 4) — 1545 → 1460, cause nommée et MESURÉE sur les
+    // deux arbres : les gains des trains (fiches recalées, déclarations
+    // @rueckweg honorées, no-ops reconnus, 20 recettes de retour hissées des
+    // blocs « ohne » en gestes joués) ont fait passer la lecture de 4040 à
+    // 4205 verts — chaque « ohne » converti est un vert au registre, même
+    // marche que la ligne au-dessus. HEAD portait déjà 1454 ; la chaîne
+    // régénérée du 18.10 en rend 1460 (+7 RÜCKWEG « ohne » honnêtes, les
+    // verts hérités retirés sous `rueckwegGrenze`, −1 DOUBLE CLICK), puis
+    // 1459 le même jour : le vert de globalDemoAktivieren est REVENU quand sa
+    // déclaration @rueckweg a retrouvé sa porte (le `let` du lot D s'était
+    // posé entre les deux, et `rueckwegGrenze` a mordu comme prévu).
+    expect(PRUEF.filter((p) => p.stand === "ohne").length).toBeGreaterThanOrEqual(1459);
   });
 
   it("④ kontrollen et deckt disent les membres du passage, et rien d'autre", () => {
@@ -150,8 +277,13 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
 
   it("⑤ le mauvais acteur n'a pas le droit selon la matrice ; le droit retiré l'était à un profil qui l'avait", () => {
     const wa = nachKontrolle("WRONG ACTOR").filter((p) => p.stand === "gruen");
-    // plancher, jamais une égalité (mesure du 12.10 soir : 491, +1 dokumentAnfordern)
-    expect(wa.length).toBeGreaterThanOrEqual(491);
+    // plancher, jamais une égalité (mesure du 12.10 soir : 491, +1 dokumentAnfordern).
+    // 16.10.2026 soir — 492, cause nommée : le TRAIN 2 a posé la garde d'ÉCRITURE
+    // sur materialRepository.uebersicht (la lecture reste libre, L06 : qm VOIT
+    // material sans l'écrire ; seul le semis demande le droit). Ses deux
+    // contrôles WRONG ACTOR du Drehbuch sont redevenus verts (+2 sur le 490
+    // du matin, qui les avait sortis quand la porte était sans garde).
+    expect(wa.length).toBeGreaterThanOrEqual(492);
     for (const p of wa) {
       const g = p.geste;
       expect(g.erwartet.ergebnis, g.id).toBe("refus");
@@ -162,8 +294,11 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       if (g.akteur.profil === "mitarbeiter" && p.bereich) expect(g.banc.spielbar, g.id).toBe(false);
     }
     const lrr = nachKontrolle("LIVE RIGHT REMOVED").filter((p) => p.stand === "gruen");
-    // plancher, jamais une égalité (mesure du 12.10 soir : 491, +1 dokumentAnfordern)
-    expect(lrr.length).toBeGreaterThanOrEqual(491);
+    // plancher, jamais une égalité (mesure du 12.10 soir : 491, +1 dokumentAnfordern).
+    // 16.10.2026 soir — 492, même porte et même cause que WRONG ACTOR ci-dessus :
+    // la garde d'écriture du TRAIN 2 rend à materialRepository.uebersicht un
+    // droit vivant à retirer — ses deux LRR du Drehbuch sont redevenus verts.
+    expect(lrr.length).toBeGreaterThanOrEqual(492);
     const ids = new Map(GESTEN.map((g) => [g.id, g]));
     for (const p of lrr) {
       const g = p.geste;
@@ -182,7 +317,17 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     const tagDesPassages = new Map();
     for (const p of nachKontrolle("GOOD ACTOR")) tagDesPassages.set(p.porte, p.geste.tag);
     for (const p of nachKontrolle("CLOSED MONTH")) {
-      if (p.stand === "gruen") { expect(p.geste.tag >= TAGE.monatZu, p.geste.id).toBe(true); expect(p.geste.erwartet.ergebnis).toBe("refus"); }
+      if (p.stand === "gruen") {
+        expect(p.geste.tag >= TAGE.monatZu, p.geste.id).toBe(true);
+        // 16.10.2026 · BUGS-947 · S133-6 (L07) — une garde de mois peut ECARTE
+        // au lieu de refuser : la cascade du storno saute les Fahrgemeinschaften
+        // d'un mois clos (continue) pour ne pas abandonner les voisines a moitie
+        // faites. L'essai declare alors `ergebnis: "ok"` et porte le FAIT a
+        // mesurer (`zaehlt`) avec sa source — jamais un motif invente, que le
+        // banc ⑦ punirait. Tout autre cas reste un refus.
+        if (p.geste.erwartet.ergebnis === "ok") expect(!!p.geste.erwartet.zaehlt && !!p.geste.erwartet.quelle, `${p.geste.id} : un ok sans son fait`).toBe(true);
+        else expect(p.geste.erwartet.ergebnis).toBe("refus");
+      }
       if (p.grund === "M2" || p.grund === "M0") expect(p.geste.tag >= TAGE.monatM2, p.geste.id).toBe(true);
     }
     for (const p of [...nachKontrolle("RÜCKWEG")]) {

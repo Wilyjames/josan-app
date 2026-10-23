@@ -63,7 +63,21 @@ export function bestandsLage(positionen = []) {
   const gebunden = MAT_LAGE.filter((l) => LAGE_GEBUNDEN[l]).reduce((s, l) => s + je[l], 0);
   const gesamt = MAT_LAGE.reduce((s, l) => s + je[l], 0);
   return { ...je, gebunden, gesamt,
-    frei: je.verfuegbar + je.zurueck,
+    // BUGS-947 · S168-5 — CE QUI N'EST PAS ENCORE RENTRE N'EST PAS LIBRE.
+    //
+    // `frei` valait `verfuegbar + zurueck`. Or la lage `zurueck` reunit
+    // TROIS statuts dont AUCUN ne remet la marchandise au comptoir :
+    // « in Rückgabe » (elle est en route), « Rückgabe in Prüfung » /
+    // « Rückgabe ausstehend » (elle attend une Freigabe), et surtout
+    // « Rückgabe abgelehnt » — un retour REFUSE, donc un objet qui est
+    // reste sur le chantier. L'ecran annoncait ces pieces comme du stock
+    // disponible, et on les promettait une seconde fois.
+    //
+    // `frei` ne compte donc QUE `verfuegbar` : la marchandise que le
+    // magasinier peut prendre en main maintenant. `zurueck` garde sa propre
+    // colonne a l'ecran (les neuf etats y sont tous listes), et c'est la
+    // qu'on lit ce qui doit encore rentrer.
+    frei: je.verfuegbar,
     text: MAT_LAGE.filter((l) => je[l] > 0).map((l) => `${LAGE_WORT[l]}: ${je[l]}`).join(" · ") };
 }
 

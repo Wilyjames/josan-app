@@ -20,6 +20,63 @@ export const cellV=(ws,a)=>ws[a]?(ws[a].v??ws[a].w??""):"";
 export const addr=(c,r)=>XLSX.utils.encode_cell({c:c-1,r:r-1});
 export const vv=(ws,c,r)=>clean(cellV(ws,addr(c,r)));
 export function sheetMaxRow(ws){const ref=ws["!ref"];if(!ref)return 520;return XLSX.utils.decode_range(ref).e.r+1;}
+// ------------------------------------------------------------
+//  S062-2 / S062-4 — UNE CELLULE TAPEE A LA MAIN VALAIT ZERO.
+//
+//  Le classeur rend un NOMBRE quand la cellule est numerique — le cas normal,
+//  et il ne change pas. Mais une colonne collee depuis un courriel, ou une
+//  cellule mise en « texte » par le comptable, rend la CHAINE « 1.234,56 ».
+//  `+"1.234,56"` vaut NaN, `NaN||0` vaut 0 : la facture entrait a zero euro,
+//  sans une ligne de journal. Meme chose pour la consommation et le prix du
+//  carburant en S7/S8 (« 8,5 » devenait NaN, donc l'ancienne valeur restait).
+//
+//  Un seul lecteur, ici : le point est un separateur de milliers quand il est
+//  suivi d'exactement trois chiffres, la virgule est la decimale. Ce qui ne se
+//  lit pas rend NaN, et l'appelant decide quoi en faire.
+// ------------------------------------------------------------
+export function zahlAusZelle(v){
+  if(typeof v==="number")return Number.isFinite(v)?v:NaN;
+  if(v instanceof Date)return NaN;
+  const t=clean(v==null?"":String(v)).replace(/\s/g,"").replace(/[€%]/g,"");
+  if(!t)return NaN;
+  if(/^[+-]?[1-9]\d{0,2}(?:\.\d{3})+(?:,\d+)?$/.test(t))return Number(t.replace(/\./g,"").replace(",","."));
+  if(!/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(t))return NaN;
+  return Number(t.replace(",","."));
+}
+/** Le meme lecteur, avec zero pour « illisible » — la forme que les colonnes
+ *  d'argent du registre employaient deja (`+g(...)||0`). */
+const geldAusZelle=(v)=>{const x=zahlAusZelle(v);return Number.isFinite(x)?x:0;};
+
+// ------------------------------------------------------------
+//  S062-8 — « 0000 » ETAIT UN MOT DE PASSE PUBLIC.
+//
+//  Le PIN de connexion d'un salarie importe valait les quatre derniers
+//  chiffres de son telephone — et « 0000 » quand aucun telephone n'etait
+//  donne. `legacy/App.jsx` l.3296 retombe de son cote sur le MEME « 0000 »
+//  pour une fiche sans PIN : un compte sans telephone s'ouvrait donc avec
+//  quatre zeros, pour qui connaissait un nom.
+//
+//  Un PIN qu'on ne devine pas prend sa place. Il est tire du generateur du
+//  navigateur quand il existe (`crypto.getRandomValues`), sinon de
+//  `Math.random` — ce second cas n'est PAS une garantie cryptographique, et
+//  c'est encore sans comparaison meilleur qu'une constante.
+//
+//  CE QUI RESTE A FAIRE, ET QUI N'EST PAS DANS CE FICHIER : retirer le repli
+//  « 0000 » de la porte de connexion (`legacy/App.jsx` l.3296) et exiger un
+//  changement a la premiere ouverture. Sans cela, une fiche posee par un autre
+//  chemin garde l'ancien trou. C'est signale a la coordination.
+// ------------------------------------------------------------
+export function neuePin(){
+  const c=globalThis.crypto;
+  if(c&&typeof c.getRandomValues==="function"){
+    const a=new Uint32Array(1);
+    // Le rejet des restes evite le biais du modulo : 2^32 n'est pas un
+    // multiple de 10 000, et les 1 296 premiers tirages seraient plus probables.
+    const grenze=Math.floor(4294967296/10000)*10000;
+    for(let i=0;i<64;i++){c.getRandomValues(a);if(a[0]<grenze)return String(a[0]%10000).padStart(4,"0");}
+  }
+  return String(Math.floor(Math.random()*10000)).padStart(4,"0");
+}
 export function pickVal(ws,b,r,label){
   let v=vv(ws,b+4,r);if(v&&v!==label)return v;
   for(let o=0;o<=8;o++){const x=vv(ws,b+o,r);if(x&&x!==label)return x;}
@@ -31,18 +88,24 @@ export function parseWorkbook(wb){
   // de la maison que par une valeur lue dans une cellule.
   const blatt={stammdaten:false,verbrauch:null,preis:null};
   const sd=wb.Sheets["Stammdaten"];
-  if(sd){for(let r=4;r<=220;r++){const name=clean(cellV(sd,`H${r}`));
+  // S062-3 / S062-6 — L'IMPORT S'ARRETAIT A LA LIGNE 220, L'EXPORT NON.
+  // `exportWorkbook` ecrit `4+i` sans plafond ; au-dela de 217 salaries, un
+  // aller-retour par le classeur en PERDAIT en silence. On lit donc jusqu'ou
+  // la feuille va vraiment, sans jamais descendre sous l'ancien plafond.
+  if(sd){const sdMax=Math.max(220,sheetMaxRow(sd));for(let r=4;r<=sdMax;r++){const name=clean(cellV(sd,`H${r}`));
     if(name){const tel=normTel(cellV(sd,`J${r}`));
       const gebRaw=cellV(sd,`T${r}`);
       const geb=gebRaw instanceof Date?isoDay(gebRaw):(typeof gebRaw==="number"?isoDay(excelDate(gebRaw)):clean(gebRaw));
-      stammdaten.mitarbeiter.push({id:slug(name),name,start:clean(cellV(sd,`I${r}`)),tel,pin:tel.slice(-4)||"0000",
+      stammdaten.mitarbeiter.push({id:slug(name),name,start:clean(cellV(sd,`I${r}`)),tel,pin:tel.slice(-4)||neuePin(),
         // 16.09.2026 : la langue reste VIDE quand la cellule l'est. Le « de » par
         // défaut se pose à la fusion, et seulement pour une fiche NOUVELLE —
         // sinon un classeur sans colonne U remettait chaque Mitarbeiter en allemand.
         geburtstag:geb||"",sprache:clean(cellV(sd,`U${r}`)).toLowerCase(),
         notfallName:clean(cellV(sd,`V${r}`)),notfallTel:normTel(cellV(sd,`W${r}`))});}}
-    const v=Number(cellV(sd,"S7")),p=Number(cellV(sd,"S8"));if(v)stammdaten.verbrauch=v;if(p)stammdaten.preis=p;
-    blatt.stammdaten=true;blatt.verbrauch=v||null;blatt.preis=p||null;}
+    // S062-4 : « 8,5 » tape a la main n'est plus NaN, donc plus ignore.
+    const v=zahlAusZelle(cellV(sd,"S7")),p=zahlAusZelle(cellV(sd,"S8"));
+    if(Number.isFinite(v)&&v)stammdaten.verbrauch=v;if(Number.isFinite(p)&&p)stammdaten.preis=p;
+    blatt.stammdaten=true;blatt.verbrauch=(Number.isFinite(v)&&v)||null;blatt.preis=(Number.isFinite(p)&&p)||null;}
   const names=wb.SheetNames.filter(n=>/^\d\d\.\d\d-\d\d\.\d\d\.\d\d$/.test(n));
   for(const wn of names){const ws=wb.Sheets[wn];
     let monday=cellV(ws,"C4");if(typeof monday==="number")monday=excelDate(monday);
@@ -250,12 +313,114 @@ export function exportWorkbook(data){
   XLSX.writeFile(wb,`Josan_Einsatzplanung_${heuteIso()}.xlsx`);}
 export function parseZeitraum(v){
   if(v instanceof Date)return{von:v,bis:v};
-  const s=clean(v);if(!s)return{von:null,bis:null};
-  const m=/^(\d{1,2})\.(\d{1,2})\.(\d{4})\s*[-\u2013]\s*(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s);
-  if(m)return{von:new Date(+m[3],+m[2]-1,+m[1]),bis:new Date(+m[6],+m[5]-1,+m[4])};
-  const m1=/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s);
-  if(m1){const d=new Date(+m1[3],+m1[2]-1,+m1[1]);return{von:d,bis:d};}
+  // SIM5 · A18 — LES ESPACES AUTOUR DES SEPARATEURS. Le classeur reel ecrit
+  // aussi « 04 - 17 .05.2026 » et « 12 - 15 .06.2026 » : une espace collee a un
+  // point ou a un tiret n'est pas une information, c'est de la frappe. On la
+  // retire UNE fois, avant toute lecture, au lieu de semer des `\s*` partout.
+  const s=clean(v).replace(/\s*([.\-–])\s*/g,"$1");if(!s)return{von:null,bis:null};
+  // SIM5 · A18 — UN SEUL LECTEUR POUR TOUTES LES FORMES, au lieu d'une pile de
+  // motifs qui grandit a chaque forme trouvee. Mesure de la coordination
+  // principale sur le vrai classeur : 25 chaines distinctes hors formes
+  // connues, en quatre familles. La regle qui les unit : LA FIN EST TOUJOURS
+  // COMPLETE, et le DEBUT ne porte que ce qui le distingue. Ce qui manque au
+  // debut se lit SUR LA FIN, jamais ailleurs et jamais invente.
+  //   « 11.10.-15.12.2025 »  jour.mois a point final, annee de la fin
+  //   « 19.6.-22.08.2025 »   mois a un chiffre
+  //   « 12.-15.12.2025 »     jour seul a point final, mois et annee de la fin
+  //   « 28.02-01.03.26 »     annee a DEUX chiffres -> 20xx
+  //   « 04-05.03.26 »        jour seul, sans point
+  //   « 16.11-31.12.25 »     deux mois : les deux bornes se gardent
+  // UNE ANNEE S'ECRIT SUR DEUX OU QUATRE CHIFFRES, jamais trois ni cinq. Les
+  // deux fautes de frappe mesurees (« 28.01.206 », « 27 -29.03.20226 ») restent
+  // donc ILLISIBLES : tronquer « 206 » en 2006 ou « 20226 » en 2022 serait
+  // fabriquer une periode, et une periode fausse se croit quand une periode
+  // vide se voit (c'est la lecon du 1er janvier, deux paragraphes plus bas).
+  const an=(y)=>y==null?null:(String(y).length===2?2000+Number(y):Number(y));
+  const PLAGE=/^(\d{1,2})(?:\.(\d{1,2}))?(?:\.(\d{2}|\d{4}))?\.?[-–](\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})\.?$/;
+  const SEUL=/^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})\.?$/;
+  const p=PLAGE.exec(s);
+  if(p){
+    const anFin=an(p[6]),moFin=Number(p[5]);
+    const anDeb=an(p[3])??anFin,moDeb=p[2]?Number(p[2]):moFin;
+    return{von:new Date(anDeb,moDeb-1,Number(p[1])),bis:new Date(anFin,moFin-1,Number(p[4]))};
+  }
+  const u=SEUL.exec(s);
+  if(u){const d=new Date(an(u[3]),Number(u[2])-1,Number(u[1]));return{von:d,bis:d};}
+  // SIM5 · A18 — UNE PERIODE FAUSSE EST PIRE QU'UNE PERIODE ABSENTE.
+  // `revDate` fait `new Date(<chaine>)`, et V8 est indulgent : « Mai 2026 » n'y
+  // lit que l'annee et rendait le 1er JANVIER 2026. Mesure : toute forme
+  // portant une annee nue devenait le 1er janvier, en silence — la facture de
+  // mai se rangeait en janvier chez le Statistiker et dans la Rentabilite, et
+  // rien ne le disait. On ne garde donc le repli que pour une forme QUE
+  // `revDate` lit sans deviner : la date ISO, jour compris.
+  if(!/^\d{4}-\d{1,2}-\d{1,2}(?:[T\s]|$)/.test(s))return{von:null,bis:null};
   const d=revDate(s);return d?{von:d,bis:d}:{von:null,bis:null};}
+// A.2/L536-540-② (route par L16, mesure du 16.10.2026) — `seen` ETAIT GLOBAL
+// AUX FEUILLES, ET UN NUMERO REUTILISE SUR UNE AUTRE FEUILLE ETAIT JETE EN
+// SILENCE. Un registre de factures se tient une feuille PAR ANNEE — la colonne
+// « Jahr » est la, et chaque ligne rendue porte deja son `blatt` : la maison
+// sait donc que les feuilles sont distinctes. Or la numerotation des factures
+// RECOMMENCE a chaque exercice. Mesure : deux feuilles « 2025 » et « 2026 »
+// portant chacune une « RE-0001 », la seconde de 2 500 EUR -> `parseRegister`
+// rendait UNE ligne. Pas d'erreur, pas de total faux affiche : une facture
+// simplement absente du registre lu.
+// La dedoublonnage INTRA-feuille, lui, sert (une ligne d'en-tete repetee, une
+// ligne doublee) : il est garde mot pour mot, la clef porte seulement le nom
+// de la feuille devant. Separateur `\u0000`, qu'aucun nom de feuille ni
+// numero de facture ne peut contenir.
+// SIM5 · A18, EXTENSION ÉCRITE DU 22.10 À 22 h 38 (CONSIGNES §0 bis, kampagne
+// 0aedeeca2, par délégation, signée « coordinateur cloud ») — LE LECTEUR
+// D'ARGENT DE CET IMPORT, ET DE LUI SEUL.
+//
+// La condition de l'extension est explicite : elle ne vaut que pour l'import
+// du Rechnungsausgang. `zahlAusZelle` et `geldAusZelle` gardent donc leur
+// valeur de retour pour tous leurs autres appelants, et ce lecteur-ci vit à
+// côté d'eux au lieu de les modifier.
+//
+// ① LE MOT D'UNE MONNAIE N'EST PAS UN CHIFFRE. « 2.974,24 EUR » ne se lisait
+//    pas : le nettoyage retirait l'espace, l'euro et le pourcent, pas le mot.
+//    Il se retire maintenant comme le signe, collé ou espacé.
+// ② UNE CELLULE PRÉSENTE QUI NE SE LIT PAS NE VAUT PLUS 0 EN SILENCE. C'était
+//    la question de la facture 2688 : « bez. » avec un encaissé de zéro, sans
+//    pouvoir distinguer une vraie facture à 0 € d'un montant illisible. La
+//    valeur reste 0 — on ne devine pas un montant — mais la ligne NOMME ce
+//    qu'elle n'a pas su lire : la colonne, la cellule, la ligne du classeur et
+//    le texte brut. Un zéro muet devient un zéro dit.
+//    Vide, en revanche, SE LIT : c'est zéro, et aucun drapeau ne se lève.
+function registerGeld(v){
+  if(v==null||v==="")return{wert:0,roh:null};
+  if(typeof v==="number")return Number.isFinite(v)?{wert:v,roh:null}:{wert:0,roh:String(v)};
+  const roh=clean(String(v));
+  if(!roh)return{wert:0,roh:null};
+  const x=zahlAusZelle(roh.replace(/eur/gi,""));
+  return Number.isFinite(x)?{wert:x,roh:null}:{wert:0,roh};
+}
+// SIM5 · ABW-RECHNUNGSAUSGANG-V3-IMPORT-01 — DEUX FAÇONS D'ENTRER UN FANTÔME.
+//
+// ① LA LIGNE DE TOTAL. Le v3 ferme chaque feuille par une ligne « SUMME » qui
+// porte un Netto, un Brutto et un encaissé : pour qui ne lit que les colonnes,
+// elle a tout l'air d'une facture, et elle entrait comme telle — un doublon de
+// la feuille entière, qui double le chiffre d'affaires lu. Le filtre d'avant ne
+// connaissait qu'une seule exception, `nr === "Nummer"`, et il la comparait
+// SENSIBLE À LA CASSE : une ligne d'en-tête répétée en « NUMMER » passait aussi.
+// La liste est donc nommée ici, en minuscules, et elle vaut pour les deux cas.
+const KEIN_RECHNUNGSNUMMER = new Set([
+  "nummer", "summe", "gesamt", "gesamtsumme", "zwischensumme", "total", "sum",
+]);
+// ③ LE STATUT ÉCRIT DANS UNE CELLULE DE DATE. Excel ne rend pas un mot : une
+// cellule formatée en date arrive comme NUMÉRO DE SÉRIE (mesuré : « 46162 »
+// pour le 20.05.2026). `status` valait donc ce numéro — un statut parasite qui
+// n'est ni « bez. » ni « offen », donc une facture qui n'est comptée nulle part
+// comme encaissée et nulle part comme ouverte. Un statut est un MOT ; un nombre
+// ou une date n'en est pas un, et une facture sans statut lisible est OUVERTE
+// (c'est la lecture de la campagne, avenant A18).
+function statusAusZelle(v) {
+  if (v instanceof Date) return "offen";
+  const t = clean(String(v ?? "")).toLowerCase();
+  if (!t) return "";
+  if (/^\d+([.,]\d+)?$/.test(t)) return "offen";
+  return t;
+}
 export function parseRegister(wb){
   const rows=[];const seen=new Set();
   wb.SheetNames.forEach(sn=>{const ws=wb.Sheets[sn];if(!ws||!ws["!ref"])return;
@@ -271,22 +436,52 @@ export function parseRegister(wb){
     for(let r=hr+1;r<=R.e.r;r++){
       const g=(name)=>{const c=map[name];if(c==null)return null;
         const cell=ws[XLSX.utils.encode_cell({r,c})];return cell?(cell.v??null):null;};
+      // Les colonnes d'argent passent par le lecteur de CET import, qui nomme
+      // ce qu'il n'a pas lu au lieu de rendre un zero muet.
+      const flaggen=[];
+      const geld=(name)=>{const c=map[name];
+        const {wert,roh}=registerGeld(g(name));
+        if(roh!=null)flaggen.push({spalte:name,zelle:c==null?null:XLSX.utils.encode_cell({r,c}),zeile:r+1,roh});
+        return wert;};
       const nr=clean(String(g("nummer")??""));
-      if(!nr||nr==="Nummer"||seen.has(nr))continue;
-      const netto=+g("netto")||0;
+      const vu=sn+"\u0000"+nr;
+      if(!nr||KEIN_RECHNUNGSNUMMER.has(nr.toLowerCase())||seen.has(vu))continue;
+      // S062-2 : l'argent passe par le lecteur de nombre, plus par `+`.
+      const netto=geld("netto");
       const bst=clean(String(g("baustelle")??""));
       if(!netto&&!bst)continue;
-      const brutto=+g("brutto")||0;
-      const eingB=+g("eingegangenes brutto")||0;
-      const status=clean(String(g("status")??"")).toLowerCase();
-      const eingNetto=brutto>0?Math.round(eingB*netto/brutto*100)/100:(status.startsWith("bez")?netto:0);
+      const brutto=geld("brutto");
+      const eingB=geld("eingegangenes brutto");
+      const status=statusAusZelle(g("status"));
+      // Defaut 51 de l'ancienne main (route par L16) — UNE FACTURE PAYEE
+      // ENTRAIT AVEC UN ENCAISSE DE ZERO. La regle testait `brutto>0` avant
+      // tout : avec un brut connu mais la colonne « eingegangenes brutto »
+      // VIDE, le calcul proportionnel rendait 0 et le repli sur le statut
+      // n'etait jamais atteint. Une facture « bez. » comptait donc pour zero
+      // euro encaisse. C'est l'ENCAISSE qui commande le calcul proportionnel ;
+      // sans lui, le statut tranche, comme il le faisait deja sans brut.
+      const eingNetto=eingB>0&&brutto>0
+        ?Math.round(eingB*netto/brutto*100)/100
+        :(status.startsWith("bez")?netto:0);
+      const zrRoh=clean(String(g("leistungszeitraum")??""));
       const z=parseZeitraum(g("leistungszeitraum"));
+      // SIM5 · A18, demande de la coordination principale — UNE PERIODE QU'ON
+      // NE SAIT PAS LIRE SE NOMME, comme une cellule d'argent non lue. Sans
+      // cela, les deux fautes de frappe d'annee du classeur disparaissent en
+      // silence : la facture entre sans bornes et personne ne sait laquelle
+      // aller corriger. La valeur reste VIDE — aucune date inventee.
+      const zrC=map["leistungszeitraum"];
+      const zrFlagge=(zrRoh&&!z.von)
+        ?{zelle:zrC==null?null:XLSX.utils.encode_cell({r,c:zrC}),zeile:r+1,roh:zrRoh}
+        :null;
       const dd=(v)=>{const d=v instanceof Date?v:revDate(v);return d&&!isNaN(d)?d.toISOString():null;};
-      seen.add(nr);
+      seen.add(vu);
       rows.push({nr,anr:clean(String(g("objekt")??"")),von:z.von?z.von.toISOString():null,bis:z.bis?z.bis.toISOString():null,
-        netto,brutto,eingB,eingNetto,offen:+g("offen")||0,status,
+        netto,brutto,eingB,eingNetto,offen:geld("offen"),status,
         kunde:clean(String(g("kunde")??"")),baustelle:bst,
-        datum:dd(g("datum")),faellig:dd(g("fälligkeit")),jahr:+g("jahr")||null,blatt:sn});}});
+        datum:dd(g("datum")),faellig:dd(g("fälligkeit")),jahr:+g("jahr")||null,blatt:sn,
+        ...(flaggen.length?{geldNichtGelesen:flaggen}:{}),
+        ...(zrFlagge?{zeitraumNichtGelesen:zrFlagge}:{})});}});
   return rows;}
 // Prestige-Export: Einsatzplan als formatiertes Excel (Baukasten-Format) via ExcelJS (dynamischer Import)
 export async function exportBaukastenExcel(data,toast){
@@ -326,3 +521,36 @@ export async function exportBaukastenExcel(data,toast){
     toast&&toast(tt("Excel (Baukasten-Format) erstellt"));
   }catch(err){toast&&toast("Excel-Export fehlgeschlagen: "+(err&&err.message||err),"err");}
 }
+
+// ============================================================
+//  SIM5 · A18 (point (14) de l'ordre du 23.10) — LES PERIODES QUE LA PORTE
+//  N'A PAS SU LIRE SE DISENT, ET ELLES SE DISENT ICI.
+//
+//  `parseZeitraum` refuse A DESSEIN les deux fautes de frappe d'annee du vrai
+//  classeur (« 28.01.206 », trois chiffres ; « 27 -29.03.20226 », cinq) : une
+//  annee s'ecrit sur deux ou quatre chiffres, et tronquer fabriquerait une
+//  periode. La porte nommait deja la cellule fautive (`zeitraumNichtGelesen`,
+//  l.484) et PERSONNE ne la lisait : celui qui importe le registre apprenait
+//  « 695 Rechnungen » et jamais « deux periodes non lues, cellules K8 et K14 ».
+//  Le drapeau existait pour qu'on aille corriger la cellule a la source ; sans
+//  lecteur, il ne servait a rien.
+//
+//  ET CE CALCUL VIT ICI, PAS DANS LA COQUE — lecon payee le 23.10. Ma premiere
+//  version INSERAIT douze lignes dans `src/legacy/App.jsx` (hunk 17260), le
+//  fichier le plus cite par ligne du depot : 12 139 renvois tombent apres cette
+//  ligne et auraient tous glisse d'un cran. « REMPLACER, JAMAIS INSERER » vaut
+//  pour lui plus que pour aucun autre. Le calcul est donc descendu dans le
+//  lecteur unique d'A18, pose APRES la derniere ligne de ce fichier (523 lignes,
+//  derniere citation 484 : rien ne bouge), et la coque ne garde que l'extension
+//  de deux lignes existantes, sur ces memes lignes.
+//
+//  Rend "" quand il n'y a rien a dire : l'ecran se tait alors, au lieu
+//  d'annoncer zero probleme. Et il NOMME la cellule plutot que de la compter —
+//  un compte sans cellule n'est pas corrigeable.
+// ============================================================
+export function zeitraumMeldung(rows,grenze=6){
+  const stumm=(rows||[]).filter(r=>r&&r.zeitraumNichtGelesen);
+  if(!stumm.length)return"";
+  return tt("Leistungszeiträume nicht gelesen — bitte in der Datei korrigieren")
+    +" ("+stumm.length+"): "+stumm.slice(0,grenze)
+      .map(r=>r.zeitraumNichtGelesen.zelle+" „"+r.zeitraumNichtGelesen.roh+"“").join(", ");}

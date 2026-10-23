@@ -36,23 +36,46 @@
 //  pas le lire comme un certificat.
 // ============================================================
 import { nachweisPaketDateiname } from "./nachweisPaket.js";
+import { BERLIN_TZ } from "../dates.js";
 import { neuesDokument, kpiBlock, tabelleBlock, textBlock, abschnittBlock, absatzBlock }
   from "../export/dokument.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const oder = (v, ersatz = "—") => (txt(v) ? txt(v) : ersatz);
 
-/** « 2026-10-07T01:12:33.000Z » → « 07.10.2026 01:12 ». Une date qu'on ne sait
- *  pas lire se rend TELLE QUELLE : un format qui ne colle pas se lit comme une
- *  absence, et ce document ne doit jamais faire disparaître une valeur. */
+/** « 2026-10-07T01:12:33.000Z » → « 07.10.2026 03:12 » (heure de Berlin). Une
+ *  date qu'on ne sait pas lire se rend TELLE QUELLE : un format qui ne colle
+ *  pas se lit comme une absence, et ce document ne doit jamais faire
+ *  disparaître une valeur.
+ *
+ *  BUGS-947/S052-4 — DEUX FAUTES DANS LA MÊME LIGNE.
+ *   ① Un JOUR NU (« 2026-10-07 ») n'a pas d'heure, et `revDate` en fait minuit
+ *     UTC : le document imprimait « 07.10.2026 02:00 » à Berlin et
+ *     « 06.10.2026 20:00 » à New York — une heure que personne n'a écrite, et
+ *     la VEILLE sur la moitié de la planète. Un jour nu se rend donc en jour,
+ *     sans heure inventée.
+ *   ② Les accesseurs étaient ceux de l'APPAREIL. Ce document est une PREUVE
+ *     qu'on remet à un client : l'heure y est celle de la maison
+ *     (Europe/Berlin, étalon n°252), pas celle du poste qui l'imprime. */
 export function paketDatum(iso) {
   const s = txt(iso);
   if (!s) return "—";
+  //  ① un jour nu reste un jour.
+  const nur = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if (nur) return `${nur[3]}.${nur[2]}.${nur[1]}`;
   const d = new Date(s);
   if (Number.isNaN(d.getTime())) return s;
-  const p = (n) => String(n).padStart(2, "0");
-  return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  //  ② l'heure murale de Berlin, par Intl — jamais un décalage écrit à la main,
+  //  parce que l'heure d'été se déplace.
+  const t = {};
+  for (const x of BERLIN_FMT.formatToParts(d)) if (x.type !== "literal") t[x.type] = x.value;
+  return `${t.day}.${t.month}.${t.year} ${t.hour}:${t.minute}`;
 }
+
+const BERLIN_FMT = new Intl.DateTimeFormat("en-GB", {
+  timeZone: BERLIN_TZ, year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", hour12: false,
+});
 
 /** Une empreinte complète ne tient pas dans une colonne. On en montre la tête
  *  ET la queue : deux fichiers différents peuvent partager un début, jamais

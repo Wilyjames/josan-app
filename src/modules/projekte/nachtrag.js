@@ -15,6 +15,11 @@
 //  L'ERLÖS N'EXISTE QUE SI C'EST GENEHMIGT.
 // ============================================================
 import { clean, euro } from "../../lib/format.js";
+// BUGS-947 · S185-5 : le jour de BERLIN d'un instant. `lib/dates.js` le rend
+// déjà par Intl (jamais un décalage écrit à la main — l'heure d'été se
+// déplace) ; ce fichier le recalculait en UTC et se trompait de jour entre
+// 00:00 et 02:00 à Berlin.
+import { berlinTag } from "../../lib/dates.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 const norm = (s) => clean(s).toLowerCase();
@@ -250,7 +255,13 @@ export function forecast({ budgetCt = 0, istKostenCt = 0, restKostenCt = 0,
 /** La vue d'ensemble d'une Baustelle : ce qui est acquis, ce qui est
  *  encore en jeu, et ce qui dort en Entwurf depuis trop longtemps. */
 export function nachtragUebersicht(nachtraege = [], { heute = new Date(), altAbTagen = 14 } = {}) {
-  const h = String(heute instanceof Date ? heute.toISOString() : heute).slice(0, 10);
+  // BUGS-947 · S185-5 — L'ÂGE D'UN ENTWURF SE COMPTAIT EN JOURS UTC. `h` est
+  // la borne « aujourd'hui » du compte des 14 jours ; `toISOString()` rend le
+  // jour UTC, et entre 00:00 et 02:00 à Berlin c'est celui de la VEILLE. Le
+  // dossier qui dort depuis quatorze jours n'était alors signalé que le
+  // lendemain. Même autorité que le reste de la maison : le jour de Berlin.
+  const h = heute instanceof Date ? berlinTag(heute)
+    : String(heute).slice(0, 10);
   const bekannt = Object.keys(NACHTRAG_UEBERGANG);
   const zaehler = Object.fromEntries(bekannt.map((s) => [s, 0]));
   let genehmigtCt = 0, offenCt = 0;

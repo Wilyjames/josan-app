@@ -100,7 +100,25 @@ describe("N3 · étage 2 : l'hôte", () => {
   });
 
   it("la chose trouvée s'ouvre, après que `go` a ouvert l'écran", () => {
-    expect(APP).toMatch(/if\(!go\(v\)\)return;/);
+    // 16.10.2026 (BUGS-947 L01) — CETTE ANCRE EPINGLAIT LA LIGNE, et la ligne a
+    // fusionne avec l'en-tete de `onNavigate` en se DURCISSANT : le gestionnaire
+    // refuse desormais aussi un `v` vide, AVANT d'appeler `go`. Le FAIT garde est
+    // le meme — un `go` qui echoue arrete tout, et rien ne s'ouvre apres lui — et
+    // il est mesure ici par POSITION dans le corps du gestionnaire, plus par le
+    // texte de sa premiere ligne.
+    const NAV = (() => {
+      const i = APP.indexOf("onNavigate={(v,z)=>{");
+      expect(i, "le gestionnaire onNavigate doit exister").toBeGreaterThan(0);
+      return APP.slice(i, APP.indexOf('<div className="content">', i));
+    })();
+    const iRefus = NAV.indexOf("return;");
+    expect(iRefus, "onNavigate ne refuse plus rien").toBeGreaterThan(0);
+    expect(NAV.slice(0, iRefus), "le refus ne juge plus `go`").toMatch(/!go\(v\)/);
+    // et le coeur du titre : ce qui s'ouvre s'ouvre APRES ce refus, jamais avant.
+    for (const ouverture of ['phaseCOeffnen({schirm:"akte"', "setSmartDossier(z.dossierId)"]) {
+      expect(NAV.indexOf(ouverture), `${ouverture} n'est plus apres le refus`)
+        .toBeGreaterThan(iRefus);
+    }
     expect(APP).toMatch(/if\(z&&z\.baustelleKey\)phaseCOeffnen\(\{schirm:"akte",baustelleKey:z\.baustelleKey\}\)/);
     expect(APP).toMatch(/if\(z&&z\.dossierId\)setSmartDossier\(z\.dossierId\)/);
     expect(APP).toMatch(/personZiel=\{personZiel\}/);

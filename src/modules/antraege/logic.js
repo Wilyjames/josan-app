@@ -18,6 +18,34 @@ import { isoDay, BERLIN_TZ } from "../../lib/dates.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
+// ============================================================
+//  16.10.2026 · BUGS-947 (S091-4) — « 249,50 » EST UN MONTANT.
+//
+//  `antragFehler` faisait `+x.betrag`, et la porte `antragStellen` aussi.
+//  Le champ du Vorschuss est un `<input inputMode="decimal">` (MaSonstige-
+//  Antraege l.213) : sur un clavier allemand la touche décimale POSE UNE
+//  VIRGULE. « 249,50 » donnait donc NaN, et l'écran répondait
+//  « Betrag angeben » à quelqu'un qui venait d'en donner un. Un montant
+//  décimal était tout simplement impossible à demander.
+//
+//  La virgule décide, comme chez `zahl` de la Verwaltung : AVEC elle, le
+//  point est le séparateur des milliers et tombe d'abord (« 1.234,50 ») ;
+//  SANS elle, le point est la décimale et reste (« 249.50 », la graphie
+//  canonique d'un champ numérique). Dépouiller les points sans condition
+//  lirait 24950 — la même panne, cent fois dans l'autre sens.
+//
+//  Elle rend un NOMBRE, fini ou non : c'est `antragFehler` qui juge (un
+//  `Number.isFinite` y garde déjà « 1e999 » depuis R18/A5-A11), pas la
+//  lecture. Un champ vide rend NaN, pas 0 : un Vorschuss de 0 € se refuse,
+//  il ne s'invente pas.
+// ============================================================
+export function betragZahl(x) {
+  if (typeof x === "number") return x;
+  const t = clean(String(x == null ? "" : x));
+  if (t === "") return NaN;
+  return +(t.includes(",") ? t.replace(/\./g, "").replace(",", ".") : t);
+}
+
 export const ANTRAG_TYP = ["tausch", "vorschuss"];
 // Réutilise presence_status (comme la table) : beantragt → genehmigt/abgelehnt.
 // n°115 : le Vorschuss accordé se COUPE au salaire du 15 — le circuit
@@ -347,14 +375,15 @@ export function antragFehler(a) {
   const x = a || {};
   if (!ANTRAG_TYP.includes(x.typ)) return "Art wählen (Tausch/Vorschuss)";
   if (x.typ === "vorschuss") {
-    const b = +x.betrag;
+    const b = betragZahl(x.betrag);
     // « Un Betrag infini entre dans la chaîne de l'argent » — 02.09.2026,
     // agents (R18/A5-A11). Trois portes gardaient ce champ, aucune ne
     // demandait si le nombre était FINI : `+"1e999"` vaut Infinity, qui est
     // truthy, non-NaN et strictement positif. Il entrait au magasin, puis
     // `vorschussRest` rendait un reste infini et `abzugKappung` écrêtait
     // contre un infini. `Number.isFinite` couvre NaN et l'infini d'un coup.
-    if (!x.betrag || !Number.isFinite(b) || b <= 0) return "Betrag angeben";
+    if (x.betrag === "" || x.betrag == null || !Number.isFinite(b) || b <= 0)
+      return "Betrag angeben";
   }
   // « Le Tausch avec soi-même est accepté et naît kollege » — 02.09.2026,
   // agents (R18/A5, « le Tausch avec soi-même (refusé) »). Personne ne
@@ -423,11 +452,71 @@ export function offeneAnzahl(antraege, drole) {
 export function schichtStartIso(tag, uhrzeit) {
   if (!tag) return null;
   const m = String(uhrzeit || "").match(/(\d{1,2}):(\d{2})/);
-  const d = new Date(tag);
-  if (Number.isNaN(d.getTime())) return null;
-  if (m) d.setHours(+m[1], +m[2], 0, 0);
-  else d.setHours(7, 0, 0, 0);
-  return d.toISOString();
+  // ============================================================
+  //  16.10.2026 · BUGS-947 (S091-5) — « 07:00 » EST SEPT HEURES À BERLIN.
+  //
+  //  `d.setHours(7, 0)` pose sept heures DANS LE FUSEAU DE L'APPAREIL. Le
+  //  plan, lui, écrit « 07:00-15:00 » comme heure de chantier, donc l'heure
+  //  murale allemande. Sur un téléphone qui n'est pas à Berlin — un congé à
+  //  l'étranger, un appareil mal réglé, le conteneur du CI en UTC — le début
+  //  planifié partait de une à plusieurs heures à côté. Et il n'alimente pas
+  //  un affichage : `puenktlichkeit` en tire les MINUTES de retard, qui
+  //  entrent dans la note du salarié (§2.6). Deux heures de décalage, et un
+  //  homme ponctuel est noté « spät » sans une erreur à l'écran.
+  //
+  //  Le jour se lit sur les champs de CALENDRIER de `tag` — `dayDate`
+  //  (l'unique appelant, MaSonstigeAntraege l.37) le construit par
+  //  `setDate` local, donc ce sont eux qui portent l'intention — ou sur la
+  //  chaîne telle quelle quand c'en est une. Puis l'heure murale est
+  //  convertie en instant par le décalage de Berlin CE JOUR-LÀ : il vaut
+  //  +01:00 en hiver et +02:00 en été, et le code le nomme au lieu de
+  //  l'hériter.
+  // ============================================================
+  const roh = String(tag == null ? "" : tag).trim();
+  const direkt = /^(\d{4})-(\d{2})-(\d{2})/.exec(roh);
+  let datum = direkt ? direkt[0].slice(0, 10) : "";
+  if (!datum) {
+    const d = new Date(tag);
+    if (Number.isNaN(d.getTime())) return null;
+    datum = isoDay(d);
+  }
+  if (!datum) return null;
+  const ms = berlinWandMs(datum, m ? +m[1] : 7, m ? +m[2] : 0);
+  return ms == null ? null : new Date(ms).toISOString();
+}
+
+// ------------------------------------------------------------
+//  L'heure murale de Berlin → l'instant.
+//
+//  Il n'existe pas de primitive de la maison pour ce sens-là (`lib/dates.js`
+//  sait lire un instant à Berlin, pas en fabriquer un), et `lib/` n'est pas
+//  de ce lot. Le procédé est le seul qui soit exact sans table des fuseaux :
+//  on devine l'instant en le présumant UTC, on demande à `Intl` l'heure
+//  BERLINOISE de cet instant, et l'écart des deux est le décalage. Deux
+//  passes, parce que le décalage à appliquer est celui de l'instant VISÉ :
+//  le dernier week-end de mars, la première passe répond encore +01:00.
+// ------------------------------------------------------------
+const BERLIN_TEILE = new Intl.DateTimeFormat("en-CA", { timeZone: BERLIN_TZ, hourCycle: "h23",
+  year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+
+function berlinVersatzMs(ms) {
+  const p = {};
+  for (const t of BERLIN_TEILE.formatToParts(new Date(ms))) p[t.type] = t.value;
+  const alsUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
+  // Les secondes ne sont pas demandées : on compare des minutes rondes, donc
+  // on les retire aussi du côté mesuré, sinon l'écart porte un reste.
+  return alsUtc - Math.floor(ms / 60000) * 60000;
+}
+
+export function berlinWandMs(tag, stunde = 0, minute = 0) {
+  const g = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(tag || "").trim());
+  if (!g) return null;
+  const h = +stunde, min = +minute;
+  if (!Number.isFinite(h) || !Number.isFinite(min)) return null;
+  const naiv = Date.UTC(+g[1], +g[2] - 1, +g[3], h, min);
+  if (!Number.isFinite(naiv)) return null;
+  const erst = naiv - berlinVersatzMs(naiv);
+  return naiv - berlinVersatzMs(erst);
 }
 
 /** Retard d'un check-in vs début planifié : { minuten, stufe }. minuten<0 =
@@ -628,7 +717,15 @@ export function tauschImPlan(week, ref, name) {
   // Écrire le seul `gemeldet` sur une Schicht déjà décomptée produirait un
   // échange INVISIBLE : accordé, écrit, sans effet à l'écran. On refuse.
   const ab = String(zelle.abgerechnet || "").trim();
-  if (ab && ab !== name) return { ok: false, grund: TAUSCH_REFUS.abgerechnet, wer: ab };
+  // 16.10.2026 · BUGS-947 (S091-6) — LE NOM SE COMPARE COMME PARTOUT AILLEURS.
+  //
+  //  `ab !== name` est une comparaison à l'octet, pendant que le doublon juste
+  //  en dessous passe par `schonEingeplantAmTag`, qui lit par `gleicherName`.
+  //  Deux autorités pour une seule question : « ce nom désigne-t-il le même
+  //  homme ? ». Un espace surnuméraire dans la cellule `abgerechnet` — champ
+  //  libre à datalist — refusait donc un échange EN FAVEUR de celui qui le
+  //  porte déjà, avec le motif « déjà décompté » et son propre nom en face.
+  if (ab && !gleicherName(ab, name)) return { ok: false, grund: TAUSCH_REFUS.abgerechnet, wer: ab };
   // 05.09.2026 · S03 — LE DOUBLON S'ARRÊTE AVANT L'ÉCRITURE, pas après.
   // Le verdict se prend sur un double du plan (App.jsx) : refuser ici, c'est
   // refuser sans avoir rien touché.

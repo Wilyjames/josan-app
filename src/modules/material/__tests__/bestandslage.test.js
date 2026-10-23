@@ -45,7 +45,12 @@ describe("§6.3 — les neuf états réels, lus par-dessus l'existant", () => {
       { menge: 1, status: "defekt" }]);
     expect(b.verfuegbar).toBe(10);
     expect(b.gebunden, "réservé + livré : promis à quelqu'un").toBe(7);
-    expect(b.frei, "libre + revenu").toBe(12);
+    // BUGS-947 · S168-5 — ce banc encodait le defaut : « Rückgabe in Prüfung »
+    // n'est PAS rentree, elle ne peut donc pas etre comptee libre. `frei` ne
+    // compte plus que `verfuegbar`, et les 2 en Prüfung se lisent dans leur
+    // propre colonne `zurueck`.
+    expect(b.frei, "libre = ce qui est VRAIMENT au comptoir").toBe(10);
+    expect(b.zurueck, "…et les 2 en Prüfung restent lisibles a part").toBe(2);
     expect(b.gesamt).toBe(20);
     expect(b.text).toContain("Verfügbar: 10");
   });

@@ -432,7 +432,15 @@ export function zurueckInAlteSchluessel(zb) {
   // ② LES HEURES RÉELLES. `abgleich` et `planNetto` repartent tels qu'ils sont
   //    venus : ce sont eux que la paie relit (`istEinsatz`, lib/lohn.js).
   const i = zb.ist || null;
-  const ist = !i || (!i.von && !i.bis)
+  // 16.10.2026 (BUGS-947 S205-8) — `wert: null` EFFACE LA CASE. Un `ist` qui
+  // porte un `abgleich`, un `planNetto` ou une `pause` mais pas d'horaire
+  // repartait donc en « retire la case », et le marqueur rangé là — celui que
+  // `istEinsatz` relit pour la paie — disparaissait. Aucune heure n'est
+  // perdue (une entrée sans von/bis n'en porte pas), mais une décision l'est.
+  // On n'efface que quand il n'y a VRAIMENT rien à ranger.
+  const istLeer = !i || (!i.von && !i.bis && !i.abgleich
+    && i.planNetto == null && i.pause == null);
+  const ist = istLeer
     ? { schluessel: k, wert: null }
     : { schluessel: k, wert: {
       ...(i.von ? { von: i.von } : {}), ...(i.bis ? { bis: i.bis } : {}),

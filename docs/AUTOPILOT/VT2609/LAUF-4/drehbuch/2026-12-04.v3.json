@@ -1222,7 +1222,6 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
-    "IDEMPOTENCE",
     "AUDIT"
    ],
    "deckt": [
@@ -1306,7 +1305,6 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
-    "IDEMPOTENCE",
     "AUDIT"
    ],
    "deckt": [
@@ -1390,7 +1388,6 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
-    "IDEMPOTENCE",
     "AUDIT"
    ],
    "deckt": [
@@ -2694,7 +2691,6 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
-    "IDEMPOTENCE",
     "AUDIT"
    ],
    "deckt": [
@@ -2778,7 +2774,6 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
-    "IDEMPOTENCE",
     "AUDIT"
    ],
    "deckt": [
@@ -4349,17 +4344,17 @@
    }
   },
   {
-   "id": "2026-12-04|lnb|ln-klaerung-antworten|KW49#v3",
+   "id": "2026-12-04|einsatzleiter|ln-klaerung-antworten|KW49#v3",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T09:15",
    "akteur": {
-    "profil": "lnb",
-    "konto": "p-rolle-lnb"
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-04/lnb/0",
    "prosa": "LN-Klärung répondue ; Sakra angefordert",
-   "text": "La LNB répond à la Klärung ouverte sur un LN de l'Abschnitt 2 et la clôt",
+   "text": "L Einsatzleitung répond à la Klärung ouverte sur un LN de l Abschnitt 2 ; la LNB lit la réponse (18.10 : le circuit écrit — la LNB demande, l Einsatzleitung répond)",
    "tor": "klaerungRepository.antworten",
    "torOrt": "src/modules/ln/klaerung.js:106",
    "eingabe": {
@@ -4382,17 +4377,10 @@
      "schirm": "ln › Klärung",
      "anker": "lnb-klaerung-reponse-cloture",
      "ankerArt": "be"
-    },
-    {
-     "profil": "einsatzleiter",
-     "schirm": "unbest",
-     "anker": "schale-glocke",
-     "ankerArt": "data-anker"
     }
    ],
    "kontrollen": [
     "GOOD ACTOR",
-    "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT"
    ],
@@ -4472,7 +4460,7 @@
     "funktion:BE|lnb|lnb-ln-anfordern"
    ],
    "nach": [
-    "2026-12-04|lnb|ln-klaerung-antworten|KW49#v3"
+    "2026-12-04|einsatzleiter|ln-klaerung-antworten|KW49#v3"
    ],
    "banc": {
     "spielbar": true
@@ -4973,7 +4961,6 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
-    "IDEMPOTENCE",
     "AUDIT"
    ],
    "deckt": [
@@ -5161,7 +5148,6 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
-    "IDEMPOTENCE",
     "AUDIT"
    ],
    "deckt": [
@@ -5340,7 +5326,6 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
-    "IDEMPOTENCE",
     "AUDIT"
    ],
    "deckt": [

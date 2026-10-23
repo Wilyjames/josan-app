@@ -1172,11 +1172,38 @@ export function rentabilitaetJeBaustelle({
   // n°86 : chaque part est un PRORATA. Plus aucune part égale — sauf
   // `gleichverteilung`, dont c'est justement le nom.
   let verteiltCt = 0;
+  // S191-6 : « active » = le chantier a tourné dans la période. C'est la même
+  // mesure que les trois autres clés emploient (`tage`, `anzahl`) — un
+  // chantier qui n'apparaît que par un coût n'a ni l'une ni l'autre.
+  const istAktiv = (r) => (+r.tage || 0) > 0 || (+r.anzahl || 0) > 0;
+  const aktivRows = rows.filter(istAktiv);
   rows.forEach((r) => {
     const tagePart = Math.round(tagePoolCt * sTage.anteil(r));
     const umsatzPart = Math.round(umsatzPoolCt * sUmsatz.anteil(r));
     const schichtenPart = Math.round(schichtenPoolCt * sSchichten.anteil(r));
-    const gleichPart = rows.length ? Math.round(gleichPoolCt / rows.length) : 0;
+    // ============================================================
+    //  BUGS-947 · S191-6 — LA PART ÉGALE ALLAIT AUSSI AUX SPECTATEURS.
+    //
+    //  `rows` ne contient pas que les chantiers qui ont tourné : la boucle du
+    //  matériel ci-dessus et `verteileKostenPositionen` y CRÉENT une ligne
+    //  pour un chantier qui n'existe dans la période que par un coût direct
+    //  ou par une part de Pauschale (chantier arrêté, Schicht stornierte).
+    //  Un tel chantier n'a ni jour ni Einsatz — donc aucune part de `tage`,
+    //  `umsatz` ni `schichten` — et il recevait pourtant une part ÉGALE
+    //  pleine, prise aux chantiers qui ont vraiment travaillé.
+    //
+    //  Le commentaire d'au-dessus porte déjà la règle, mot pour mot : « Un
+    //  chantier à part nulle reste à zéro, toujours », et « on le donne à
+    //  celui qui PORTE la charge, jamais à un spectateur ». `gleichPart`
+    //  était la seule des quatre à ne pas la suivre.
+    //
+    //  Le diviseur devient donc le nombre de lignes ACTIVES. Aucune active :
+    //  le pool égal ne se répartit sur personne, et `pauschal.gesamt`
+    //  continue de dire ce qui n'a pas trouvé preneur (même règle que le
+    //  résidu, dix lignes plus bas).
+    // ============================================================
+    const gleichPart = aktivRows.length && istAktiv(r)
+      ? Math.round(gleichPoolCt / aktivRows.length) : 0;
     r.pauschalCt = tagePart + umsatzPart + schichtenPart + gleichPart;
     verteiltCt += r.pauschalCt;
   });
@@ -1541,8 +1568,29 @@ export function expandRecurring(positionen, { maxSteps = 60 } = {}) {
     if (isNaN(start.getTime())) { out.push(kp); continue; }
     const bis = kp.guelltigBis ? new Date(kp.guelltigBis + "T23:59:59") : null;
     const isoLocal = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+    // ============================================================
+    //  BUGS-947 · JOSAN-V2-L01 (C-SUR) — LE 31 DÉBORDAIT SUR LE MOIS SUIVANT.
+    //
+    //  `new Date(an, mois + i, 31)` ne refuse pas un jour qui n'existe pas :
+    //  il DÉBORDE. Un coût mensuel daté du 31 janvier donnait donc, pour
+    //  i = 1, le « 31 février » — c'est-à-dire le 3 mars. Résultat, mesuré
+    //  sur le calendrier : février ne portait AUCUNE occurrence, mars en
+    //  portait DEUX (celle du 3 et celle du 31), et le décalage se
+    //  propageait. Un loyer payé douze fois se lisait onze fois, avec un
+    //  mois double et un mois vide — et c'est la marge mensuelle de deux
+    //  chantiers qui changeait.
+    //
+    //  Le jour se PLAFONNE au dernier jour du mois visé : le 31 devient le
+    //  28 (ou le 29), puis le 31 de nouveau là où le mois en a 31. La règle
+    //  est celle de toute échéance mensuelle, et c'est ce que `new Date(an,
+    //  mois + 1, 0)` donne sans table écrite à la main.
+    // ============================================================
+    const tagImMonat = start.getDate();
     for (let i = 0; i < maxSteps; i++) {
-      const d = new Date(start.getFullYear(), start.getMonth() + i * step, start.getDate(), 12);
+      const jahr = start.getFullYear();
+      const monat = start.getMonth() + i * step;
+      const letzter = new Date(jahr, monat + 1, 0, 12).getDate();
+      const d = new Date(jahr, monat, Math.min(tagImMonat, letzter), 12);
       if (bis && d > bis) break;
       // MÊME id que la ligne source → la décision de Zuordnung s'applique à
       // chaque occurrence (decisions[kp.id]). Seul le datum change.

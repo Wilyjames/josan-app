@@ -349,7 +349,12 @@ export function mobbarAnsichten(nav, nutzung, opt) {
   if (!alle.length) return [];
   const n = nutzung && typeof nutzung === "object" ? nutzung : { gemessen: false, jeAnsicht: {} };
   const je = (n.gemessen && n.jeAnsicht) || {};
-  const rang = new Map(alle.map((it, i) => [it[0], i]));
+  // S075-2 — UN MEME ECRAN DANS DEUX GROUPES PRENAIT SON RANG LE PLUS BAS.
+  // `new Map(...)` garde la DERNIERE occurrence : a usage egal, une vue
+  // presente deux fois se classait d'apres sa position la plus lointaine. Le
+  // rang est celui de sa PREMIERE place, celle que l'oeil trouve.
+  const rang = new Map();
+  alle.forEach((it, i) => { if (!rang.has(it[0])) rang.set(it[0], i); });
   const sortiert = n.gemessen
     ? alle.slice().sort((a, b) => ((je[b[0]] || 0) - (je[a[0]] || 0)) || (rang.get(a[0]) - rang.get(b[0])))
     : alle.slice();

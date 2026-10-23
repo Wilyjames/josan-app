@@ -277,8 +277,20 @@ describe("FORMAT · BAUSTELLEN-CHAT ④ — la logique est intacte", () => {
   });
 
   it("la même porte d'écriture, tenue par les mêmes trois conditions", () => {
+    // La liste des fils de chantier : le droit du plan, et `nurLesen`.
     expect(QUELLE).toContain("darfDispoChatSchreiben(drole, schreibRechte) && !nurLesen");
-    expect(QUELLE).toContain("darfDispoChatSchreiben(drole, schreibRechte) && !nurLesen && !faden.archiviert");
+    // BUGS-947 S099-2 — LE FIL OUVERT A DEUX FORMES, DONC DEUX DROITS, ET CE
+    // BANC MESURE LES TROIS CONDITIONS SANS FIGER L'EXPRESSION QUI LES PORTE.
+    // Ce composant sert le fil d'un CHANTIER (la matrice du plan tranche) et,
+    // depuis le 12.09, celui d'une ABTEILUNG — ou c'est le lien direct avec
+    // les hommes qui tranche (`darfAbteilungChat`, la porte le lit deja). Le
+    // banc exigeait la ligne mot pour mot et interdisait donc la seconde
+    // lecture ; il exige maintenant ce qu'il voulait dire : chaque forme lit
+    // SON droit, et `nurLesen` comme `archiviert` gardent le dernier mot.
+    expect(QUELLE).toContain("darfDispoChatSchreiben(drole, schreibRechte)");
+    expect(QUELLE, "le fil d'Abteilung lit le droit que la porte lit")
+      .toContain("darfAbteilungChat(drole, faden.abteilungId)");
+    expect(QUELLE).toContain("const darf = darfSchreibenHier && !nurLesen && !faden.archiviert;");
     expect(QUELLE).toContain("chatRepository.dispoSenden(faden.id");
     expect(QUELLE).toContain("neuerSendeSchluessel(faden.id, michId)");
     expect(QUELLE).toContain("sendeGelungen(r)");

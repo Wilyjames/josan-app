@@ -57,6 +57,7 @@
 //  `MEM` seuls. Le dump n'est pas modifié.
 // ============================================================
 import { describe, it, expect, vi } from "vitest";
+import { bisNaechsteFunktion } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -168,7 +169,7 @@ function propNamen(src) {
   let sig = src.slice(o + 1, j);
   if (sig.indexOf("{") < 0) {
     // `function X(props)` — la destructuration est dans le corps.
-    const m = /const\s*\{([\s\S]*?)\}\s*=\s*props/.exec(src.slice(j, j + 2500));
+    const m = /const\s*\{([\s\S]*?)\}\s*=\s*props/.exec(bisNaechsteFunktion(src, j));
     if (!m) return [];
     sig = "{" + m[1] + "}";
   }
@@ -210,7 +211,11 @@ const SAC = {
   zahlungen: [], vertraege: [], vorschuesse: [], bewegungen: [], positionen: [], bestand: [],
   artikel: [], inventar: [], kaesten: [], anfragen: [], chats: [], msgs: [], regeln: [],
   leer: [], doppel: [], zusammen: [], erkannt: [], konflikte: [], qualis: [],
-  statusMap: {}, matrix: {}, zuordnung: {}, einstellungen: {}, quittiert: {}, lnState: {},
+  // `statusMap` est une Map dans toute la maison : son seul producteur,
+  // `wochenStatus` (bestaetigung/logic.js:228), rend `new Map()`, et son
+  // premier écran-consommateur, BestaetigungsStand (5c5c524c2, fondu au train 4
+  // par 37d0a8c56), lit `.get`. Un `{}` n'était pas « la valeur du monde ».
+  statusMap: new Map(), matrix: {}, zuordnung: {}, einstellungen: {}, quittiert: {}, lnState: {},
   label: "Test", titel: "Test", text: "Test", details: "", okLabel: "OK",
   eingabeLabel: "", platzhalter: "", className: "", testId: "t", status: "offen",
   stunden: 8, anzahl: 1, stundensatz: 17, preisEurL: 1.75, vormonatBrutto: 0,
@@ -250,7 +255,7 @@ const HOTES = {
   "kraftstoff/LeitstandRueckzahlungen": ["lt", () => useLeitstand({ bearbeiter: "Wilfrid", rolle: "kraftstoff" })],
   "kraftstoff/LeitstandZuordnung": ["lt", () => useLeitstand({ bearbeiter: "Wilfrid", rolle: "kraftstoff" })],
   "material/MaterialVerfolgung": ["mat", () => useMaterial()],
-  "material/MaterialVorschlaege": ["mat", () => useMaterial()],
+  "material/MaterialVorschlaege": ["mat", () => useMaterial()], "material/LagerAbgleich": ["mat", () => useMaterial()],
   "statistik/KostenInventar": ["st", () => useStatistik()],
 };
 
@@ -498,6 +503,21 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // meuble qui ne mène nulle part. Elle peint dès qu'on lui passe `nav` ;
       // son banc de livraison la mesure ainsi (p3.coque, section 8).
       "schale/Mobbar",
+      // 22.10.2026 · SIM5/O1 — `if (!nacht) return null` (l. 39). La pièce
+      // qui énonce la règle du changement d'heure ne paraît que dans la
+      // SEMAINE qui porte la nuit de bascule : deux fois l'an. Un encart de
+      // règle affiché les cinquante autres semaines serait un avertissement
+      // sans objet, et la maison en a déjà payé le prix ailleurs. ELLE PEINT
+      // dès qu'on lui passe le lundi d'une telle semaine, et son banc de
+      // livraison la mesure ainsi, rendue par `renderToStaticMarkup`
+      // (modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel,
+      // bloc ③ : la phrase de règle, « 25 Stunden » et « 23 Stunden »).
+      // INSCRITE EN RETARD, ET C'EST MA DETTE : la pièce est née le 21.10 avec
+      // mon lot X18 et je ne l'avais pas déclarée ici, donc la clause ⑨
+      // comptait 33 écrans muets pour 32 inscrits. La liste reste EXHAUSTIVE
+      // et chaque entrée garde sa raison — c'est son contrat, pas un
+      // assouplissement.
+      "schale/ZeitumstellungHinweis",
       // 07.10.2026 · SMART v2 — les écrans de Josan ne peignent pas sans leur
       // objet : la bande sans `beifahrer` (la file pas lue par la coque), le
       // bouton sans porte `onOeffnen`, la Lage sans `lage`, la provenance sans
@@ -558,10 +578,51 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // statut, silence après démontage) :
       // modules/notifications/__tests__/lot522-notify-abweisung-gerendert.
       "notifications/NotifyAbweisung",
+      // 22.10.2026 · X18 (ABW-X18-DST-01), arrivé par la fusion d'intégration
+      // de la ligne Istzeiten — `if (!umstellungsNacht(montag)) return null` :
+      // la règle du changement d'heure ne parle que la semaine qui porte la
+      // bascule (« un écran qui l'annoncerait cinquante-deux fois par an
+      // n'apprendrait plus rien la semaine où il compte »). Sa contrepartie
+      // le rend NOURRI, les deux bascules et les cinq langues :
+      // modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.
+      "schale/ZeitumstellungHinweis",
+      // 23.10.2026 · SIM5 lot A — TROIS ECRANS A MOI, INSCRITS EN RETARD, ET
+      // C'EST MA DETTE : meme cas que la piece du lot X18 declaree plus haut
+      // (l.510-515), et je reprends ses mots parce qu'ils sont justes — « la
+      // liste reste EXHAUSTIVE et chaque entree garde sa raison, c'est son
+      // contrat, pas un assouplissement ».
+      //  · `lohn/IstzeitFehltHinweis` (456df84a0) : `tageOhneIstzeit` vide ->
+      //    rien a dire ; une phrase « toutes les Istzeiten sont la » serait une
+      //    affirmation que ce composant ne sait pas faire.
+      //  · `ln/IstNachAblageHinweis` (f6ab31974) : aucun releve arrive apres la
+      //    pose -> `istNachAblageHinweis` rend `null` a zero, par dessein.
+      //  · `verwaltung/SchulungOrtFeld` (ce lot) : `if (!form) return null` —
+      //    sans formulaire ouvert, un champ de lieu n'a rien a border.
+      // JE LES AI POUSSES SANS VOIR CE ROUGE. Les deux premiers manquaient
+      // DEJA a c042973c0 : la clause ⑨ comptait 35 ecrans muets pour 33
+      // inscrits, et je ne l'ai su qu'en jouant la suite COMPLETE — la suite
+      // voisine de chaque lot etait verte. Chacun PEINT des qu'on le nourrit,
+      // et son propre banc le mesure ainsi (le ⑭ de
+      // modules/verwaltung/__tests__/sim5-schulung-avis-ort-und-datum pour le
+      // troisieme).
+      "lohn/IstzeitFehltHinweis",
+      "ln/IstNachAblageHinweis",
+      "verwaltung/SchulungOrtFeld",
+      // 23.10.2026 · O6, A15 ② — le panneau des tâches « chercher le logement »
+      // du Unterkunft-Manager. `if (!liste.length) return null` : une section
+      // vide dirait « il y a du travail » là où il n'y en a pas, et la règle de
+      // l'écran voisin vaut ici (« `null` n'est pas `[]` »,
+      // UnterkunftEntscheidung.jsx l.236-238). Il est PUR : ses tâches arrivent
+      // en props, composées par le cockpit — le sac de ce banc ne porte pas
+      // `aufgaben`, donc il se tait ici PAR DESSEIN. Sa contrepartie le rend
+      // NOURRI (le nom en tête, le lieu, les nuits) :
+      // modules/unterkunft/__tests__/sim5-a15-la-tache-du-manager-se-voit-a-l-ecran.
+      "unterkunft/UnterkunftSucheAufgaben",
+      "verwaltung/SchulungOrtFeld", "audit/NachfassMarke", // TRAIN 5 (23.10) : `if (!eintrag || !eintrag.ts) return null` — sans relance posee, la carte du decideur n a rien a dire ; une marque vide affirmerait un pointage qui n a pas eu lieu. Elle PEINT des qu on lui passe un regard, et son banc le mesure ainsi (src/__tests__/t5a-qm-nachfassen-glocke-urlaub-leitstand, bloc ②). Posee sur la ligne de sa voisine : aucune ligne citee ne bouge.
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,
-      "un écran s'est éteint, ou l'un de ces vingt-cinq s'est rallumé").toEqual([...new Set(VIDE_PAR_DESSEIN)].sort());
+      "un écran s'est éteint, ou l'un de ces trente-sept s'est rallumé").toEqual([...new Set(VIDE_PAR_DESSEIN)].sort()); // 23.10 : le message disait « vingt-cinq » quand la liste en portait 33 — un compte perime egare le prochain lecteur du rouge. 36 avec mes trois. (Et `schale/ZeitumstellungHinweis` y est declare DEUX fois, l.516 et l.584, par deux lots qui ne se voyaient pas : le `Set` l'absorbe, je le nomme sans y toucher pour ne deplacer aucune ligne citee.)
   });
 
   it("⑩ la toile n'est pas blanche : soixante-seize écrans peints, huit cent mille caractères", () => {

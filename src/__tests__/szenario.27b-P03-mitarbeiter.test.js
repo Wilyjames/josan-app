@@ -148,15 +148,18 @@ describe("A · mes Schichten & la Bestätigung", () => {
     await antworte(week, doE, "bestaetigt");
     expect((await statusKarte(week)).get(doE.id).st).toBe("bestaetigt");
   });
-  it("A8 · l'heure change après mon vert → l'empreinte change, ma coche saute", async () => {
+  it("A8 · l'heure change après mon vert → l'empreinte la garde, ma coche TIENT (ordre de Wilfrid du 22.10, 15 h 12)", async () => {
+    // Avant le 22.10 la coche sautait. L'ordre (famille clause 553, volet 5
+    // Istzeiten) : l'empreinte stockée garde l'heure, la COMPARAISON l'ignore
+    // — je vois le nouvel horaire, rien à re-signer.
     const week = macheWoche();
     const mo = schichtVon(week, 0);
     const alt = fingerprint(schnappschuss(mo, week.monday));
     await antworte(week, mo, "bestaetigt");
     week.blocks[0].days[0].uhrzeit = "05:30-13:30";
     const neu = schichtVon(week, 0);
-    expect(fingerprint(schnappschuss(neu, week.monday))).not.toBe(alt);
-    expect((await statusKarte(week)).get(neu.id).st).not.toBe("bestaetigt");
+    expect(fingerprint(schnappschuss(neu, week.monday)), "l'empreinte garde l'heure").not.toBe(alt);
+    expect((await statusKarte(week)).get(neu.id).st, "et la coche tient").toBe("bestaetigt");
   });
 });
 
@@ -171,7 +174,7 @@ describe("B · le message de plan — heures oui, argent jamais", () => {
     expect(msg).toContain("Bahnhofstr. 1, Speyer");
     expect(msg).toContain("Parkplatz Süd");
     expect(msg).toContain("Du bist Sakra");
-    expect(msg).toContain("Bernd Klein (200 ARB · +4915199999)");
+    expect(msg).toContain("Bernd Klein (200 HELFER · +4915199999)"); // Wortlaut 552 : 200 HELFER
     expect(msg).toContain("ATWS-Signalgeber");
     expect(msg).toContain("Du fährst");
     expect(msg).toMatch(/h netto/);
@@ -488,7 +491,7 @@ describe("G · mes chats (Schicht, privé, pièces jointes, synchro)", () => {
 // ============================================================
 describe("H · matériel, Fuhrpark, photos, annonces, documents", () => {
   it("H1 · matériel remis au dépôt : MON accusé de réception engage ma responsabilité", async () => {
-    const art = await materialRepository.inventarSpeichern({ name: "ATWS-Signalgeber", bestand: 5, kategorie: "ATWS" });
+    const art = await materialRepository.inventarSpeichern({ rolle: "material", name: "ATWS-Signalgeber", bestand: 5, kategorie: "ATWS" });
     const bew = await materialRepository.bewegungBuchen({
       artikelId: art.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 2,
       wer: "Material", empfaenger: ANNA.name, empfaengerId: ANNA.id, uebergabeArt: "depot",
@@ -498,7 +501,7 @@ describe("H · matériel, Fuhrpark, photos, annonces, documents", () => {
     expect(mat.bewegungen.find((b) => b.id === bew.id).empfangBestaetigtTs).toBeTruthy();
   });
   it("H2 · « Mein Material » : je vois ce qui est sorti à MON nom", async () => {
-    const art = await materialRepository.inventarSpeichern({ name: "Funkgerät", bestand: 3, kategorie: "Funk" });
+    const art = await materialRepository.inventarSpeichern({ rolle: "material", name: "Funkgerät", bestand: 3, kategorie: "Funk" });
     await materialRepository.bewegungBuchen({
       artikelId: art.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 1,
       wer: "Material", empfaenger: ANNA.name, empfaengerId: ANNA.id, uebergabeArt: "depot",

@@ -289,7 +289,19 @@ export function letzterStandInhalt({ entwurf, zeilen = [], dokument = null, plan
     const s = schl(k.tabelle, alt);
     if (s) {
       ziel = neueZeilen.get(s) || null;
-    } else if (Array.isArray(tabellen[k.tabelle]) && tabellen[k.tabelle][k.zeile]) {
+    } else if (!istBlatt(k.tabelle)
+      && Array.isArray(tabellen[k.tabelle]) && tabellen[k.tabelle][k.zeile]) {
+      // DEFAUT S072-6 — UNE LIGNE DE FEUILLE SANS CLE NE SE RETROUVE PAS PAR
+      // SA POSITION. Les lignes d une feuille (`blatt1`, `blatt2`…) sont des
+      // PERSONNES a des JOURS, et leur clé vient de la ligne elle-meme. Quand
+      // elle manque — un nom vide, un jour vide, une ligne corrigee a la main
+      // — le code retombait sur le MEME INDEX dans le brouillon neuf. Or le
+      // plan deplace les lignes : un jour ajoute, une personne retiree, et la
+      // correction se reposait sur la ligne D UNE AUTRE PERSONNE, avec sa
+      // provenance et sa date. Une correction perdue se voit ; une correction
+      // posee chez le voisin se signe. Sans cle, la correction part donc dans
+      // `ohneZeile`, ou la coordination la retrouve. Les autres tables, qui
+      // n ont pas de clé par nature, gardent le repli par position.
       ziel = { t: k.tabelle, i: k.zeile };
     }
     const datum = tagVon(k.tabelle, alt) || null;
@@ -317,10 +329,17 @@ export function abgelegteVorbereitung(dokumente, periode, baustelleKey = null) {
   // Une Checkliste du même Zeitraum n'est pas une Vorbereitung, et un
   // Leistungsnachweis sur un modèle du système non plus (Wortlaut 449) :
   // seul un modèle qui sort sur l'original de Wilfrid concourt.
+  // DEFAUTS S072-7 et S072-8 — « PAS DE LISTE » N EST PAS « TOUTES LES
+  // BAUSTELLEN ». Le filtre tenait `!Array.isArray(d.baustellen)` pour un
+  // accord : un document ancien, sans tableau `baustellen`, concourait donc
+  // pour N IMPORTE QUELLE Baustelle, et avec une version plus haute il
+  // GAGNAIT. L etat depose d un chantier se lisait alors sur le document d un
+  // autre. Quand une Baustelle est demandee, le document doit la NOMMER.
   const passt = liste.filter((d) => d && d.zeitraum && periode
     && lnwOriginal(d.vorlage)
     && d.zeitraum.von === periode.von && d.zeitraum.bis === periode.bis
-    && (!baustelleKey || !Array.isArray(d.baustellen) || d.baustellen.includes(baustelleKey)));
+    && (!baustelleKey
+      || (Array.isArray(d.baustellen) && d.baustellen.includes(baustelleKey))));
   if (!passt.length) return null;
   return passt.reduce((best, d) => {
     const v = Number(d.version) || 1;

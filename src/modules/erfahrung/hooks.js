@@ -56,5 +56,13 @@ export function useErfahrungLageQuellen({ baustellen = null } = {}) {
   });
   // `q.data` vaut `undefined` tant que la requête n'a pas rendu, et `null`
   // quand le magasin s'est tu : les deux voyagent TELS QUELS jusqu'à la Lage.
-  return { lektionen: lektionenFuerLage(q.data, { baustellen: baustellen || [] }) };
+  //
+  // S131-2 (BUGS-947) : une requête EN ERREUR n'était ni l'un ni l'autre. Elle
+  //  laissait `q.data` à `undefined` (ou à la dernière bonne valeur, que
+  //  react-query conserve), et la Lage lisait « pas encore lu » — un état
+  //  d'attente qui se dissipe tout seul — là où le magasin s'était tu. Les deux
+  //  mots existent et ne disent pas la même chose : « j'attends » et « je n'ai
+  //  pas pu lire ». Une erreur rend donc `null`, « Speicher stumm ».
+  const daten = q.isError ? null : q.data;
+  return { lektionen: lektionenFuerLage(daten, { baustellen: baustellen || [] }) };
 }

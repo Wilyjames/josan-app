@@ -33,7 +33,7 @@
 //     (`glocke: false`), elle ne l'avale pas.
 // ============================================================
 import { clean } from "../format.js";
-import { dayDate, isoDay } from "../dates.js";
+import { dayDate, isoDay, berlinTag, monthKey, monthLabel } from "../dates.js"; import { ersterGesperrterMonat } from "../bugs947/monatsgarde.js";
 import { funktionsCode } from "../funktionen.js";
 import { niemandVorOrt } from "../woche.js";
 import { zellenEntscheidung, maSuchen } from "../../modules/einsatzsteuerung/logic.js";
@@ -60,6 +60,9 @@ export const PLAN_REFUS = Object.freeze({
   mehrere_zeilen: R("mehrere_zeilen", "Mehrere freie Zeilen passen; bitte die Funktion nennen."),
   doppelt: R("doppelt", "Die Person ist an diesem Tag schon eingeplant."),
   tuer_verweigert: R("tuer_verweigert", "Die Prüfung der Einplanung lässt diese Person nicht zu."),
+  //  BUGS-947/JOSAN-V2-R07 — la ligne a bougé entre l'aperçu et le oui. Le
+  //  mutateur ne pose rien, et ce silence se DISAIT « ok ».
+  zeile_belegt: R("zeile_belegt", "Die Zeile ist seitdem belegt; es wurde nichts geschrieben."),
 });
 
 /** Le code d'action de la trace : celui que le plan à la main écrit déjà. */
@@ -85,10 +88,25 @@ function tagFinden(weeks, anzeige, zeit, jetzt) {
   let isos;
   if (z.iso) isos = [clean(z.iso)];
   else if (z.datum && z.datum.tag && z.datum.monat) {
+    //  BUGS-947/S038-5 — « LE 5 MARS » SANS ANNÉE DÉSIGNAIT L'ANNÉE ÉCOULÉE.
+    //  Les candidats étaient essayés dans l'ordre [cette année, la suivante, la
+    //  précédente] : un jour déjà PASSÉ de cette année gagnait donc contre le
+    //  même jour de l'année qui vient, alors que c'est elle que la personne a
+    //  en tête quand elle planifie. Et l'année venait de `getFullYear()`,
+    //  l'horloge DE L'APPAREIL : la maison décide en Europe/Berlin (n°252), et
+    //  le code le NOMME.
+    //  On garde les trois candidats — un plan peut porter la semaine passée —
+    //  mais on essaie d'abord ceux qui tombent AUJOURD'HUI OU APRÈS, le plus
+    //  proche en tête.
     const p2 = (n) => String(n).padStart(2, "0");
-    const j0 = new Date(jetzt || Date.now()).getFullYear();
+    const heute = berlinTag(jetzt || new Date()) || berlinTag(new Date());
+    const j0 = Number(heute.slice(0, 4)) || new Date().getFullYear();
     const jahre = z.datum.jahr ? [Number(z.datum.jahr)] : [j0, j0 + 1, j0 - 1];
     isos = jahre.map((j) => `${j}-${p2(z.datum.monat)}-${p2(z.datum.tag)}`);
+    if (!z.datum.jahr && heute) {
+      isos = isos.slice().sort((a, b) => ((a >= heute ? 0 : 1) - (b >= heute ? 0 : 1))
+        || (a >= heute ? a.localeCompare(b) : b.localeCompare(a)));
+    }
   } else if (Number.isInteger(z.wochentag) && z.wochentag >= 0 && z.wochentag <= 6) {
     const w = liste[anzeige];
     const iso = w ? isoDay(dayDate(w.monday, z.wochentag)) : "";
@@ -229,16 +247,28 @@ export function planSchreibenTuer(h = {}) {
       jetzt: h.jetzt ? h.jetzt() : undefined,
     });
     if (!r.ok) wirf(r.refus);
+    //  SIM5 X04 — un jour d'un mois centralement clos ne reçoit personne : la
+    //  même autorité que le Wochenplan, et son mot (App.jsx:7634).
+    const zuM = await ersterGesperrterMonat([monthKey(r.datum)], h.istGeschlossen);
+    if (zuM) wirf(R("monat_geschlossen", `${monthLabel(zuM)} — Monat abgeschlossen: keine Änderung mehr möglich.`));
 
     //  L'écriture : par `updateWeek`, et rien que la cellule jugée. Le
     //  mutateur revérifie que la ligne est toujours libre (le plan a pu
     //  bouger entre l'aperçu et le oui) et ne pose alors rien d'autre.
+    //  BUGS-947/JOSAN-V2-R07 — CE QUI N'A PAS ETE ECRIT NE SE DIT PAS ECRIT.
+    //  Le mutateur sortait en silence quand la ligne n'etait plus libre, et la
+    //  porte continuait : trace schicht_zugewiesen, cloche « Neue Schicht
+    //  zugewiesen », ok:true avec un `geschrieben` mensonger. La personne
+    //  recevait un message pour un einsatz qui n'existait pas.
+    let gesetzt = false;
     h.updateWeek(r.wi, (w) => {
       const z = (((w.blocks || [])[r.bi] || {}).pers || [])[r.pi];
       const cell = z && z.perDay ? z.perDay[r.tag] : null;
       if (!cell || clean(cell.gemeldet) || clean(cell.abgerechnet)) return;
       Object.assign(cell, r.patch);
+      gesetzt = true;
     });
+    if (!gesetzt) wirf(PLAN_REFUS.zeile_belegt);
 
     let spur;
     try {

@@ -40,6 +40,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
+import { bisElementende } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { C } from "../../../styles.js";
 import { AMBER_LESBAR, FOND_JETON } from "../farben.js";
 
@@ -112,7 +113,7 @@ describe("R01 · A9 ③ — les quatre jetons nommes par la sonde portent cette 
     // le style en ligne du jeton se lit dans les 220 caracteres qui suivent
     // l'ouverture de la balise qui porte l'ancre
     const ouverture = jsx.lastIndexOf("<span", i);
-    return jsx.slice(ouverture, i + 220);
+    return bisElementende(jsx, ouverture);
   };
 
   it("« 1× OHNE SATZ » et « AUSFALL BEZ. » (LohnBereich, .wchip.amber)", () => {

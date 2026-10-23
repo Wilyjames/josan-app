@@ -28,7 +28,7 @@
 // ============================================================
 import process from "node:process";
 import { describe, it, expect, vi, afterAll } from "vitest";
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { FUNKTIONS_KATALOG, funktionsCode } from "../../../lib/funktionen.js";
@@ -355,4 +355,38 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     writeFileSync(ORAKEL_PFAD, JSON.stringify(o, null, 2) + "\n");
     console.log(`VT10F · orakel.json écrit (${ORAKEL_PFAD})`);
   }, 300000);
+});
+
+// ============================================================
+//  16.10.2026 · BUGS-947 · R1-3 — UN BANC GARDE PAR UNE VARIABLE D'ENVIRONNEMENT
+//  DOIT DIRE QU'IL A ETE SAUTE, ET DIRE COMMENT ON LE JOUE.
+//
+//  `describe.skipIf(...)` saute proprement, et vitest compte les clauses
+//  sautees — mais un lecteur du resume d'une suite de 680 fichiers lit
+//  « vert » et ne voit nulle part que CE banc-la n'a rien mesure. La clause
+//  ci-dessous tourne TOUJOURS : elle nomme la variable, elle nomme la
+//  commande, et elle verifie que l'etat du depot est coherent avec le mode
+//  dans lequel on se trouve. Un saut cesse d'etre un silence.
+//
+//  POURQUOI CES BANCS SONT GARDES, et c'est legitime : ils ECRIVENT dans
+//  l'arbre qu'ils mesurent. Ils ne doivent donc jamais partir avec la suite.
+// ============================================================
+describe("dérivation · ce que ce fichier n'a PAS mesuré, et comment on le lui demande", () => {
+  it("les deux dérivations sont gardées par ORAKEL_ABLEITEN, et le banc dit laquelle a tourné", () => {
+    expect(["", "ausgleich", "orakel"],
+      `ORAKEL_ABLEITEN="${MODUS}" n'est pas un mode connu de ce fichier`).toContain(MODUS);
+    if (!MODUS) {
+      // Les deux derivations ECRIVENT (orakel.json, AUSGLEICH-ABLEITUNG.json) :
+      // elles ne partent jamais avec la suite. Ce qui doit etre vrai alors,
+      // c'est que le contrat derive par une course PRECEDENTE est bien la —
+      // les autres bancs de VT10F le lisent.
+      //   ORAKEL_ABLEITEN=ausgleich npx vitest run src/__tests__/vt10f/welt/_orakel-ableiten.test.js
+      //   ORAKEL_ABLEITEN=orakel    npx vitest run src/__tests__/vt10f/welt/_orakel-ableiten.test.js
+      expect(existsSync(ORAKEL_PFAD),
+        "aucune derivation n'a tourne ET le contrat orakel.json manque : plus rien ne tient").toBe(true);
+      return;
+    }
+    if (MODUS === "orakel")
+      expect(existsSync(ORAKEL_PFAD), "le mode orakel a tourne sans ecrire son contrat").toBe(true);
+  });
 });

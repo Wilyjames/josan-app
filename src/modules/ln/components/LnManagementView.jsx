@@ -21,7 +21,8 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { C } from "../../../styles.js";
-import { DAYS_S, dateLabel } from "../../../lib/dates.js";
+// `isoDay` (BUGS-947 S154-5) : retrouver l'index du jour d'une période stockée.
+import { DAYS_S, dateLabel, isoDay } from "../../../lib/dates.js";
 import { getFile, downloadDataUrl } from "../../../lib/files.js";
 import { euroOderStrich } from "../../../lib/format.js";
 import { LN_STATUS_META, quelleMeta, lnFehltGesamt, lnRecAkzeptiert } from "../logic.js";
@@ -219,7 +220,26 @@ export default function LnManagementView(props) {
   // c'est justement la photo du LN qui rend l'ecart discutable.
   const [klaerDateien, setKlaerDateien] = useState([]);
   const [klaerDcOffen, setKlaerDcOffen] = useState(false);
-  const [entschTxt, setEntschTxt] = useState("");
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 S154-8 — UN SEUL CHAMP POUR TOUS LES FILS.
+  //
+  //  `entschTxt` était une chaîne unique : la Schicht pouvait porter
+  //  plusieurs Klärungen « beantwortet », chacune avec son champ « Finale
+  //  Entscheidung … », et taper dans l'un remplissait TOUS les autres.
+  //  « Abschließen » sur un voisin fermait alors ce fil-là avec le texte
+  //  destiné au premier — une décision écrite sur le mauvais dossier. Et
+  //  rien n'empêchait de clore avec un texte VIDE : `abschliessen` l'accepte,
+  //  et le fil restait sans décision lisible.
+  //
+  //  Le texte est donc rangé PAR FIL (`{ [k.id]: texte }`), et le bouton est
+  //  mort tant que CE fil-là n'a rien d'écrit.
+  // ------------------------------------------------------------
+  const [entschTxt, setEntschTxt] = useState({});
+  const entschVon = (id) => String((entschTxt && entschTxt[id]) || "");
+  const setzeEntsch = (id, v) => setEntschTxt((alt) => ({ ...(alt || {}), [id]: v }));
+  const loescheEntsch = (id) => setEntschTxt((alt) => {
+    const n = { ...(alt || {}) }; delete n[id]; return n;
+  });
   // 04.09.2026 — corriger une décision de Klärung déjà close (fil ciblé).
   const [korrKlaer, setKorrKlaer] = useState(null);
   const klaerQ = useQuery({ queryKey: KLAERUNG_QK, queryFn: () => klaerungRepository.liste() });
@@ -367,7 +387,13 @@ export default function LnManagementView(props) {
       gefahr: true,
       okLabel: tt("Ja, akzeptieren"),
     })) return;
-    await mgmt.akzeptieren(e);
+    // 16.10.2026 · BUGS-947 S155-1 — le refus de la porte se DIT, comme
+    // `zuordnenSenden` le fait depuis le 17.09. Le hook rend `null` quand il a
+    // déjà toasté ; la porte, elle, peut aussi jeter (mois clos depuis
+    // S159-1, droit d'écriture) et la promesse rejetée finissait en
+    // `unhandledrejection` : le clic ne faisait rien, sans un mot.
+    try { await mgmt.akzeptieren(e); }
+    catch (err) { return toast && toast(err.message, "err"); }
   };
   const ablehnenStart = (e) => { setAblehnZiel(e.key); setGrundId(ABLEHNUNG_GRUENDE[0].id); setNote(""); };
   const ablehnenSenden = async (e) => {
@@ -394,7 +420,10 @@ export default function LnManagementView(props) {
     // Sans `eingabe`, `frage` rend un BOOLÉEN ; avec, un `{ok,text}`. Lire la
     // mauvaise forme rendrait un refus muet « accepté » (lib/frage.js l. 43).
     if (schon ? !antwort : !(antwort && antwort.ok)) return;
-    await mgmt.ablehnen(e, grundId, schon || String((antwort && antwort.text) || "").trim());
+    // BUGS-947 S155-1 : le panneau reste ouvert sur un refus, et la saisie
+    // avec lui — ce que le bloc du 17.09 demande pour tous ces envois.
+    try { await mgmt.ablehnen(e, grundId, schon || String((antwort && antwort.text) || "").trim()); }
+    catch (err) { return toast && toast(err.message, "err"); }
     setAblehnZiel(null); setNote("");
   };
   const zuordnenStart = (e) => {
@@ -425,7 +454,11 @@ export default function LnManagementView(props) {
   // ou abgelehnt-à-corriger) — sans upload, il n'y a rien à proposer.
   const boxHatUpload = (box) => (box.tage || []).some((t) => ["eingereicht", "abgelehnt"].includes(t.lnStatus));
   const schreibenSenden = async (e) => {
-    await mgmt.sakraAnschreiben(e, schreibTxt.trim() || undefined);
+    // BUGS-947 S155-1 : idem — et ici le texte écrit se perdait avec le
+    // panneau refermé sur une erreur.
+    try { await mgmt.sakraAnschreiben(e, schreibTxt.trim() || undefined, drole || null,
+      (data && data.stammdaten && data.stammdaten.schreibrechte) || null); }
+    catch (err) { return toast && toast(err.message, "err"); }
     setSchreibZiel(null); setSchreibTxt("");
   };
   // P4-Korr : ouverture/validation du panneau « Manuell zuordnen » d'une box.
@@ -433,7 +466,9 @@ export default function LnManagementView(props) {
   const zeitraumManuellSenden = async (box) => {
     const von = mVon ?? box.vonD, bis = mBis ?? box.bisD;
     if (von > bis) return toast && toast(tt("Bitte einen gültigen Zeitraum wählen"), "warn");
-    await mgmt.boxManuellZuordnen(box, von, bis);
+    // BUGS-947 S155-1 : cette porte refuse un mois clos depuis S159-1.
+    try { await mgmt.boxManuellZuordnen(box, von, bis); }
+    catch (err) { return toast && toast(err.message, "err"); }
     setZeitraumZiel(null);
   };
   // « Leistungszeitraum auf alle Baustellen anwenden » (Wortlaut §86).
@@ -615,7 +650,15 @@ export default function LnManagementView(props) {
             <button className="linkbtn" style={{ color: C.green }} onClick={() => mgmt.reSetzen(e, true)}>€ {tt("RE setzen ✓")}</button>}
           <button className="linkbtn" title={tt("Frage an die Einsatzleitung — Antwort und Entscheidung bleiben an dieser Schicht")}
             data-anker="lnb-klaerung-fragen" data-id={e.key}
-            onClick={() => { setKlaerZiel(klaerZiel === e.key ? null : e.key); setKlaerTxt(""); }}>❓ {tt("Einsatzleitung fragen")}</button>
+            onClick={() => {
+              // 16.10.2026 · BUGS-947 S154-7 — LES PIÈCES JOINTES NE SUIVENT
+              // PLUS D'UNE SCHICHT À L'AUTRE. `klaerDateien` n'était vidé
+              // qu'après un envoi RÉUSSI : des fichiers choisis sur la
+              // Schicht A, puis le panneau refermé, repartaient avec la
+              // question de la Schicht B — la photo du MAUVAIS Nachweis
+              // comme pièce d'un écart.
+              setKlaerZiel(klaerZiel === e.key ? null : e.key); setKlaerTxt(""); setKlaerDateien([]);
+            }}>❓ {tt("Einsatzleitung fragen")}</button>
         </div>
 
         {/* Panneau : reprendre l'acceptation — motif obligatoire, comme partout */}
@@ -712,21 +755,25 @@ export default function LnManagementView(props) {
                   || (k.status === "abgeschlossen" && darfEntscheidungZurueck && korrKlaer === k.id)) &&
                   <div className="rowbtns no-print" style={{ marginTop: 4 }} data-anker="lnb-klaerung-reponse-cloture" data-id={k.id}>
                     <input className="inp w-text" placeholder={tt("Finale Entscheidung …")}
-                      value={entschTxt} onChange={(ev) => setEntschTxt(ev.target.value)} />
-                    <button className="btn-mini" onClick={async () => {
+                      value={entschVon(k.id)} onChange={(ev) => setzeEntsch(k.id, ev.target.value)} />
+                    <button className="btn-mini" disabled={!entschVon(k.id).trim()}
+                      title={entschVon(k.id).trim() ? "" : tt("Finale Entscheidung …")}
+                      onClick={async () => {
                       // n°159 — un fil se signe d'un NOM, pas d'une qualité. Le
                       // libellé de rôle passait dans `entschiedenVon` et dans
                       // la trace, et `tt()` l'aurait de plus traduit : sur un
                       // poste turc la décision aurait porté un mot turc. C'est
                       // la personne de la session (`akteur`) qui décide.
-                      try { await klaerungRepository.abschliessen(k.id, entschTxt, akteur); setEntschTxt(""); setKorrKlaer(null); toast(tt("Klärung abgeschlossen ✓")); }
+                      const txt = entschVon(k.id).trim();
+                      if (!txt) return;
+                      try { await klaerungRepository.abschliessen(k.id, txt, akteur); loescheEntsch(k.id); setKorrKlaer(null); toast(tt("Klärung abgeschlossen ✓")); }
                       catch (err) { toast(err.message, "err"); }
                     }}>{tt("Abschließen")}</button>
                     {korrKlaer === k.id &&
                       <button className="linkbtn" onClick={() => setKorrKlaer(null)}>{tt("Abbrechen")}</button>}
                   </div>}
                 {k.status === "abgeschlossen" && darfEntscheidungZurueck && korrKlaer !== k.id &&
-                  <button className="linkbtn no-print" onClick={() => { setKorrKlaer(k.id); setEntschTxt(k.entscheidung || ""); }}>
+                  <button className="linkbtn no-print" onClick={() => { setKorrKlaer(k.id); setzeEntsch(k.id, k.entscheidung || ""); }}>
                     ↩ {tt("Korrigieren")}</button>}
                 {k.status === "offen" && <span className="wchip amber">{tt("wartet auf die Einsatzleitung")}</span>}
               </div>))}
@@ -745,7 +792,8 @@ export default function LnManagementView(props) {
                     toast(tt("Frage gestellt — die Einsatzleitung ist benachrichtigt."));
                   } catch (err) { toast(err.message, "err"); }
                 }}>{tt("Fragen")}</button>
-                <button className="linkbtn" onClick={() => setKlaerZiel(null)}>{tt("Abbrechen")}</button>
+                {/* BUGS-947 S154-7 : Abbrechen vide aussi la liste des pièces. */}
+                <button className="linkbtn" onClick={() => { setKlaerZiel(null); setKlaerDateien([]); }}>{tt("Abbrechen")}</button>
               </div>}
           </div>);
         })()}
@@ -860,7 +908,8 @@ export default function LnManagementView(props) {
             <div className="rowbtns no-print">
               <button className="btn-mini" disabled={bNiemand}
                 title={bNiemand ? tt("Niemand ist für diese Baustelle eingeplant — es kann niemand angeschrieben werden.") : bEmpf}
-                onClick={() => mgmt.sakraAnschreiben(box)}>
+                onClick={() => mgmt.sakraAnschreiben(box, undefined, drole || null,
+                  (data && data.stammdaten && data.stammdaten.schreibrechte) || null).catch((err) => toast && toast(err.message, "err"))}>
                 {bz.anTeam ? `📨 ${tt("Team anschreiben")}` : `⭐ ${tt("Sakra anschreiben")}`}</button>
               {/* La réclamation formelle vivait dans la SEULE branche « un LN a
                   déjà été déposé » — elle manquait donc exactement là où elle
@@ -879,7 +928,12 @@ export default function LnManagementView(props) {
             <div className="ln-panel-t">🗓 {tt("Vorschlag Leistungszeitraum")}: <b>{zr}</b>{!einTag ? ` · ${box.anzahlTage} ${tt("Tage")}` : ""}</div>
             <div className="fns">{tt("Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren, Zeitraum manuell anpassen — oder einen Leistungszeitraum auf ALLE Baustellen der Periode anwenden.")}</div>
             <div className="rowbtns no-print">
-              <button className="btn-mini green" data-anker="lnb-box-akzeptieren" data-id={box.key} onClick={() => mgmt.boxAkzeptieren(box)}>✓ {tt("Vorschlag akzeptieren")}</button>
+              {/* BUGS-947 S155-1 : le hook toaste déjà son propre refus, mais
+                  la porte peut jeter avant lui — sans ce `.catch`, le rejet
+                  partait en `unhandledrejection`. */}
+              <button className="btn-mini green" data-anker="lnb-box-akzeptieren" data-id={box.key}
+                onClick={() => Promise.resolve(mgmt.boxAkzeptieren(box))
+                  .catch((err) => toast && toast(err.message, "err"))}>✓ {tt("Vorschlag akzeptieren")}</button>
               <button className="btn-mini" data-anker="lnb-box-manuell" data-id={box.key} onClick={() => zeitraumManuellStart(box)}>🗓 {tt("Manuell zuordnen")}</button>
               <button className="btn-mini" data-anker="lnb-zeitraum-multi" data-id={box.key} onClick={() => alleStart(box)}>🗓 {tt("Zeitraum auf alle Baustellen")}</button>
               <button className="btn-mini" onClick={() => anrStart(box)}>🔑 {tt("Nach A-Nummer")}</button>
@@ -1088,7 +1142,9 @@ export default function LnManagementView(props) {
       {/* §8.1 — PAR QUOI COMMENCER : la priorité (argent bloqué, ancienneté,
           refus), les différences des LN reçus, et ce qui a été fait sans
           être couvert. Ne s'affiche que s'il y a quelque chose à dire. */}
-      <LnPruefPanel liste={mgmt.liste || []} alleWochen={mgmt.liste || []} />
+      {/* BUGS-947 S154-4 : le Mehrerlöspotenzial lit TOUTES les semaines
+          connues, pas la seule semaine affichée. */}
+      <LnPruefPanel liste={mgmt.liste || []} alleWochen={mgmt.alleWochenListe || mgmt.liste || []} />
 
       {/* 09.10.2026 · Wortlaut 526 ① — « le LN-Manager ne reçoit pas le LN
           signé … il y a pas d'écran correspondant ». La cloche du retour mène
@@ -1185,7 +1241,7 @@ export default function LnManagementView(props) {
               le formulaire l'imprime « zu ergänzen » alors que la maison le
               sait. `null` tant que la lecture n'a pas eu lieu : un registre
               non lu n'est pas un registre vide. */}
-          <LnwTab data={data} week={week} ist={props.ist} akteur={akteur}
+          <LnwTab data={data} week={week} ist={props.ist} befund={props.befund} akteur={akteur}
             aktenRegister={aktenQ.data === undefined ? null : aktenRegisterAus(aktenQ.data, diensteQ.data)}
             projekte={projekteQ.data === undefined ? null : (projekteQ.data || [])}
             darfSchreiben={darfSchreiben("dateien", drole)}
@@ -1261,7 +1317,7 @@ export default function LnManagementView(props) {
               tient, et quatre silences donnent « nicht gemessen ».
               ============================================================ */}
           <div data-anker="ln-praesenz-zeit">
-            <Zeiterfassung week={week} sicht="ln" drole={drole}
+            <Zeiterfassung week={week} sicht="ln" heute={isoDay(new Date())} drole={drole}
               schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null}
               anwesen={props.anwesen != null ? props.anwesen : null}
               ist={props.ist != null ? props.ist : null}
@@ -1496,7 +1552,13 @@ export default function LnManagementView(props) {
           weeks={(props.data && props.data.weeks) || []}
           kategorie="ln"
           titel={`${tt("LN aus dem Datencenter zuordnen")} · ${dcBox.title}`}
-          onWaehlen={async (dok) => { await mgmt.lnAusDatencenter(dcBox, dok); setDcBox(null); }}
+          onWaehlen={async (dok) => {
+            // BUGS-947 S155-1 : sur un refus, la fenêtre du Datencenter
+            // restait ouverte sans un mot (et le rejet n'était pas capté).
+            try { await mgmt.lnAusDatencenter(dcBox, dok); }
+            catch (err) { return toast && toast(err.message, "err"); }
+            setDcBox(null);
+          }}
           onSchliessen={() => setDcBox(null)} />}
     </div>);
 }
@@ -1528,9 +1590,31 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
     setPickFor(b.belegId); setModus(b.modus === "anr" ? "anr" : b.modus === "zeitraum" ? "zeitraum" : "manuell");
     setPickKey(b.baustelleKey || (kaesten[0] ? kaesten[0].key : ""));
     setTbAnr(b.anr || (anrListe[0] ? anrListe[0].anr : ""));
-    setTbAnrImZeitraum(false);
-    setTbVon(wTage[0] ? wTage[0].d : null);
-    setTbBis(wTage.length ? wTage[wTage.length - 1].d : null);
+    // ------------------------------------------------------------
+    //  16.10.2026 · BUGS-947 S154-5 — RÉOUVRIR UN BELEG LUI REDONNAIT TOUTE
+    //  LA SEMAINE.
+    //
+    //  `start` posait toujours lundi→dimanche et IGNORAIT la période que
+    //  l'attribution porte déjà (`zrVon`/`zrBis`, écrits par
+    //  `tankbelegMehrfachZuordnen`). Ouvrir un Beleg pour corriger sa seule
+    //  NOTE, puis enregistrer, le réattribuait donc du lundi au dimanche —
+    //  un Tankbeleg d'un jour se retrouvait compté sur tous les chantiers de
+    //  la semaine, sans un avertissement.
+    //
+    //  La période stockée est un jour ISO ; les champs de l'écran sont des
+    //  INDEX de jour de la semaine. On retrouve l'index par le jour, et on ne
+    //  retombe sur la semaine entière que si le Beleg n'a pas de période.
+    // ------------------------------------------------------------
+    const indexVonIso = (iso) => {
+      const t = String(iso || "").slice(0, 10);
+      if (!t) return null;
+      const treffer = wTage.find((x) => x.dd instanceof Date && isoDay(x.dd) === t);
+      return treffer ? treffer.d : null;
+    };
+    const vonIdx = indexVonIso(b.zrVon), bisIdx = indexVonIso(b.zrBis);
+    setTbAnrImZeitraum(!!(b.modus === "anr" && (vonIdx != null || bisIdx != null)));
+    setTbVon(vonIdx != null ? vonIdx : (wTage[0] ? wTage[0].d : null));
+    setTbBis(bisIdx != null ? bisIdx : (wTage.length ? wTage[wTage.length - 1].d : null));
     setNote(b.note || "");
   };
   const senden = async (b) => {

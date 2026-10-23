@@ -30,7 +30,7 @@
 //      ne gagne aucune case.
 // ============================================================
 import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../lib/funktionen.js";
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { tageOhneIstzeit } from "./components/IstzeitFehltHinweis.jsx"; // T5 #13 : la MEME question que l'ecran (456df84a0), posee une fois — pose EN FIN DE LIGNE, ce fichier est cite par numero de ligne
 
 /** 05.09.2026 · BEFUND LNS-005 — L'ÉTIQUETTE DE LA LIGNE VMA DU PANNEAU.
  *  « Lohnkosten-VMA » quand elle est VERSÉE — le nom du gabarit, inchangé ;
@@ -262,5 +262,5 @@ export function nachweisVorlageDaten(n) {
     neu: n.azk.neu, unterdeckung: !!n.azk.unterdeckung };
 
   return { kopf, damier, tabelle: { spalten, zeilen, gesamt }, lohnkosten, azk,
-    kontrollen: n.kontrollen };
+    kontrollen: n.kontrollen, istzeitFehlt: tageOhneIstzeit(n) }; // T5 #13 : les journees payees sur le PLAN faute d'Istzeit — le feuillet remis le dit, comme l'ecran (doctrine Wilfrid 23.10 : « avec l'avertissement "Istzeit manquante" sur le Stundenzettel »)
 }

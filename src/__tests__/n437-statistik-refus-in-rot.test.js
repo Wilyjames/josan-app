@@ -44,9 +44,28 @@ describe("n°437 · un refus attrapé par un catch se peint en rouge", () => {
     expect(fautifs, "toast(String(e.message || e)) sans type « err »").toEqual([]);
   });
 
-  it("témoin positif : StatistikBereich.jsx porte la forme réparée, avec « err », au moins dix fois", () => {
+  //  16.10.2026, à la fonte (formule de L13 : « un témoin positif qui compte
+  //  une forme interdit de la rendre meilleure ») — LE COMPTE DEVIENT LA
+  //  PROPRIÉTÉ. Le « ≥ 10 » rougissait quand L13 remplaçait un try global
+  //  par un try par élément (10 → 9 littéraux, le refus TOUJOURS rouge et
+  //  dit). Ce que la clause n°437 exige n'est pas un nombre d'occurrences :
+  //  c'est qu'AUCUN catch de ce fichier ne peigne un échec en neutre. Le
+  //  témoin le mesure désormais directement, et la forme réparée reste
+  //  exigée PRÉSENTE (au moins une fois) pour que le fichier ne puisse pas
+  //  passer vert en perdant tous ses refus parlants.
+  it("témoin positif : StatistikBereich.jsx porte la forme réparée, et AUCUN catch n'y peint un échec en neutre", () => {
     const t = readFileSync(join(RACINE, "statistik", "components", "StatistikBereich.jsx"), "utf8");
-    const n = (t.match(/toast\(String\(e\.message \|\| e\), "err"\)/g) || []).length;
-    expect(n).toBeGreaterThanOrEqual(10);
+    expect((t.match(/toast\(String\(e\.message \|\| e\), "err"\)/g) || []).length,
+      "la forme réparée a disparu du fichier").toBeGreaterThanOrEqual(1);
+    //  Un toast à UN argument dans un catch = un échec peint comme un succès
+    //  (le paramètre par défaut le fait entrer type "ok" : même fond, 2600 ms).
+    const neutres = [];
+    const re = /catch[^\n]*\{(?:[^{}]|\{[^{}]*\})*?toast\(([^\n]*)/g;
+    let m;
+    while ((m = re.exec(t)) !== null) {
+      const args = m[1];
+      if (!/"(err|warn)"/.test(args)) neutres.push(args.slice(0, 60));
+    }
+    expect(neutres, "un catch peint un échec en neutre — ajouter \"err\"").toEqual([]);
   });
 });

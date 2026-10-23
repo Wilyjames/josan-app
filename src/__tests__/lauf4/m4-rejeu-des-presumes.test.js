@@ -30,7 +30,7 @@ import { RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { ecartLave } from "../../../docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/ecart.mjs";
 
 const LAUF4 = join(RACINE, "docs/AUTOPILOT/VT2609/LAUF-4");
-const SORTIE = process.env.M4_REJEU_SORTIE || null;
+const SORTIE = globalThis.process?.env?.M4_REJEU_SORTIE || null;
 
 /** Les 34 gestes qui portent les 55 causes présumées (un geste porte souvent
  *  DOUBLE CLICK **et** IDEMPOTENCE : 55 causes, 34 gestes, 26 portes). */
@@ -146,13 +146,25 @@ describe("M4 · le rendu du rejeu", () => {
     expect(new Set(ATTENDU.map((x) => x.id)).size).toBe(ENTETE.gestes);
     expect(new Set(ATTENDU.map((x) => x.tor)).size).toBe(ENTETE.portes);
     // Le vocabulaire est fermé, et l'en-tête compte ce que la file porte.
-    expect(ATTENDU.filter((x) => !["CONFIRMÉ", "INFIRMÉ"].includes(x.etat))).toEqual([]);
+    // 18.10.2026 (train 4) : « RÉPARÉ » est le troisième état — la cause était
+    // CONFIRMÉE au 15.10 et la maison a fermé la porte depuis ; le rejeu
+    // mesure PASS. La cause se classe, elle ne se supprime pas (son histoire
+    // reste dans `origine`), et elle dit sa réparation comme une infirmée dit
+    // son motif.
+    expect(ATTENDU.filter((x) => !["CONFIRMÉ", "INFIRMÉ", "RÉPARÉ"].includes(x.etat))).toEqual([]);
     expect(ATTENDU.filter((x) => x.etat === "CONFIRMÉ")).toHaveLength(ENTETE.confirmees);
     expect(ATTENDU.filter((x) => x.etat === "INFIRMÉ")).toHaveLength(ENTETE.infirmees);
+    expect(ATTENDU.filter((x) => x.etat === "RÉPARÉ")).toHaveLength(ENTETE.reparees || 0);
     // Une infirmée dit POURQUOI et depuis quand, sinon c'est un défaut effacé.
     for (const x of ATTENDU.filter((y) => y.etat === "INFIRMÉ")) {
       expect(x.rejeu, `${x.famille} sur ${x.id}`).toBe("PASS");
       expect(String((x.infirmee || {}).motif || "").length, `motif de ${x.id}`).toBeGreaterThan(60);
+    }
+    // Et une réparée pareil : rejouée PASS, sans écart, la réparation nommée.
+    for (const x of ATTENDU.filter((y) => y.etat === "RÉPARÉ")) {
+      expect(x.rejeu, `${x.famille} sur ${x.id}`).toBe("PASS");
+      expect(x.ecart, `écart de ${x.id}`).toEqual([]);
+      expect(String(x.repariert || "").length, `réparation de ${x.id}`).toBeGreaterThan(60);
     }
     // chaque cause attendue appartient à un cas rejoué, et chaque cas porte au
     // moins une cause : sans cela, le banc affirmerait moins qu'il ne prétend.
@@ -193,6 +205,20 @@ describe("M4 · rejeu des verdicts présumés, geste réel et monde du jour", ()
         // L'AFFIRMATION. Chaque cause présumée doit retomber telle que le rejeu
         // du 15.10 l'a mesurée : même verdict de contrôle, même écart LAVÉ.
         for (const att of CHAINE.includes(c.id) ? [] : attenduDe(c.id)) {
+          //  16.10.2026 · UNE FAMILLE PARTIE SE VÉRIFIE, ELLE NE S'AFFIRME PAS.
+          //  Quand D-IDEM a fermé la porte, le Drehbuch a cessé de déclarer la
+          //  famille sur ce geste (train 1) : le rejeu n'a plus d'instrument.
+          //  Le banc mesure alors l'ABSENCE (la famille a bien quitté le
+          //  Drehbuch ET le rejeu) et montre le gardien qui tient désormais la
+          //  loi — jamais un contrôle fantôme.
+          if (att.famille_partie) {
+            expect((gesteDe(c.id).kontrollen || []).includes(att.famille),
+              `${att.famille} est revenu au Drehbuch de ${c.id} — relire la file`).toBe(false);
+            expect(k(att.famille), `le rejeu mesure encore ${att.famille} sur ${c.id}`).toBeNull();
+            expect(existsSync(join(RACINE, att.famille_partie.gardien)),
+              `le gardien a disparu : ${att.famille_partie.gardien}`).toBe(true);
+            continue;
+          }
           const x = k(att.famille);
           expect(x, `contrôle ${att.famille} absent sur ${c.id}`).toBeTruthy();
           expect(x.verdict, `${att.famille} sur ${c.id}`).toBe(att.rejeu);

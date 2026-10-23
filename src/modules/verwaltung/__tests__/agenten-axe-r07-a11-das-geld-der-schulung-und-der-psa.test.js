@@ -50,7 +50,7 @@ describe("R07 · A11 — chaque cout a sa ligne", () => {
   });
 
   it("② un cout negatif est refuse aux DEUX portes (Schulung et kostenPosition)", async () => {
-    await expect(verwaltungRepository.schulungSpeichern({ thema: "P-A11-neg", kosten: -1 }))
+    await expect(verwaltungRepository.schulungSpeichern({ thema: "P-A11-neg", von: "2026-11-03", kosten: -1 })) // 23.10 : date ajoutee — la porte exige desormais une date (SIM5 lot A) et son refus passait AVANT celui du cout. Ce cas nomme le COUT NEGATIF : la date le laisse l'atteindre. Le refus sans date a son propre cas (sim5-schulung-avis-ort-und-datum ⑨).
       .rejects.toThrow(/negativ/i);
     expect(kostenFehler({ kategorie: "ausbildung", betrag: -5 })).toMatch(/negativ/i);
     expect(psaBestellungFehler({ artikelName: "P-A11-x", menge: 1, betrag: -3 })).toMatch(/negativ/i);

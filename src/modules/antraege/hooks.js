@@ -24,13 +24,13 @@ export function useSonstigeAntraege() {
   });
 
   return useMemo(() => {
-    const refresh = () => queryClient.invalidateQueries({ queryKey: ["sonstige_antraege"] });
-    const aktion = (fn) => async (...args) => {
-      const r = await fn(...args);
-      refresh();
-      queryClient.invalidateQueries({ queryKey: ["notation"] }); // check-in → note
-      return r;
-    };
+    // SIM5 FAMILLE-FUHRPARK-01 — LA RELECTURE EST ATTENDUE : l'écran enchaîne au
+    // RETOUR (`setOffen(false)`, `setF(LEER)`) et se repeignait sur l'état d'AVANT ;
+    // un refus de relecture ne fait jamais dire « échec » à une écriture passée.
+    const refresh = () => Promise.all([["sonstige_antraege"], ["notation"]] // check-in → note
+      .map((queryKey) => queryClient.invalidateQueries({ queryKey })))
+      .then(() => {}, (e) => console.warn("[antraege] Auffrischung", e));
+    const aktion = (fn) => async (...args) => { const r = await fn(...args); await refresh(); return r; };
     return {
       laedt: q.isLoading,
       antraege: daten.antraege || [],

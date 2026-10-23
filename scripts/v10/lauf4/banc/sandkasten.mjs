@@ -141,7 +141,7 @@ export async function zustandSetzen(z) {
   const gesaet = await notificationsRepository.meldungenVomTyp(null);
   await notificationsRepository.zurueckziehenAlle(gesaet.map((n) => n.id));
   if (z.meldungen && z.meldungen.length) await notificationsRepository.sendeAlle(kopie(z.meldungen));
-  // LA BASE DE LA FUSION DU PLAN vit hors de MEM (`_basis`, planung.js:640,
+  // LA BASE DE LA FUSION DU PLAN vit hors de MEM (`_basis`, planung.js:710,
   // sans remise à zéro exportée) : la semaine que CETTE page a lue en dernier.
   // Après un essai, elle garderait la semaine du bac à sable, et la fusion
   // suivante prendrait l'état rendu pour une suppression faite par un collègue
@@ -269,10 +269,27 @@ export function fussabdruck(z) {
   //  le chemin réaliste — poser ou remplacer une clef du monde — et le dit.
   if (z && typeof z === "object" && z.mem && typeof z.mem === "object") Object.freeze(z.mem);
   const out = {};
+  // 18.10.2026 · train 4 — LES CLEFS DE MAGASIN FRAPPÉES À L'EXÉCUTION se
+  // comparent par GROUPE, comme `kanonisch` le fait déjà pour les tables
+  // rangées par id. Un artefact (`file:doku-4cfhgqw`, `foto:…`) naît sous une
+  // clef tirée au sort : deux mondes au MÊME contenu portaient deux clefs
+  // différentes, et DOUBLE CLICK accusait six portes de dokumentation d'un
+  // doublon que personne ne pouvait voir (« file:doku-A : {…} → absent ;
+  // file:doku-B : absent → {…} »). Le groupe garde tout son tranchant : un
+  // fichier EN PLUS (vrai doublon) rend deux contenus contre un, un fichier
+  // CHANGÉ rend des contenus inégaux — seule la loterie du nom s'éteint.
+  const gruppen = new Map();
   for (const [k, v] of Object.entries(z.mem || {})) {
     if (JOURNAL.test(k)) continue;
+    const m = /^([a-z]+):(.+)$/i.exec(k);
+    if (m && istIdSchluessel(m[2])) {
+      if (!gruppen.has(m[1])) gruppen.set(m[1], []);
+      gruppen.get(m[1]).push(JSON.stringify(kanonisch(v)));
+      continue;
+    }
     out[k] = JSON.stringify(kanonisch(v));
   }
+  for (const [präfix, liste] of gruppen) out[`${präfix}:<ids>`] = JSON.stringify(liste.sort());
   out["<meldungen>"] = JSON.stringify((z.meldungen || []).map((n) => kanonisch(n)).map((n) => JSON.stringify(n)).sort());
   if (z && typeof z === "object") ABDRUECKE.set(z, { ...out });
   return out;
@@ -335,6 +352,21 @@ export function neueJournalEintraege(vor, nach) {
 /** Les avis apparus OU réémis entre deux états. Un avis réémis sous un id
  *  déjà présent porte `wieder: true` : la cloche a sonné, et le relevé dit
  *  laquelle des deux façons. */
+// 18.10.2026 · train 4 — LA MARQUE DU LECTEUR N'EST PAS UNE ÉMISSION. Mesuré
+// sur notificationsRepository.markAlleGelesen : « N0 affirmé, mais 66 avis
+// partent », tous `wieder: true` — c'étaient les 66 `gelesen_am` que `list()`
+// fond dans l'objet, posés par celui qui LIT, pas par une porte qui sonne.
+// `meldungUnveraendert` sert `sende` (garder ou remplacer une réémission) et
+// n'a jamais eu à trancher cette question-là ; ici on la tranche : les champs
+// du lecteur (gelesen_am, bestaetigt_am, erinnerung_am) sortent de la
+// comparaison. La `deadline`, elle, RESTE comparée : un rappel différé qui
+// ré-émerge non lu est une vraie réémission, et il continue de compter.
+const LESERMARKEN = ["gelesen_am", "bestaetigt_am", "erinnerung_am"];
+const ohneLesermarken = (n) => {
+  const o = { ...n };
+  for (const k of LESERMARKEN) delete o[k];
+  return o;
+};
 export function neueMeldungen(vor, nach) {
   const alt = new Map((vor.meldungen || []).filter(Boolean).map((n) => [n.id, n]));
   const raus = [];
@@ -342,7 +374,7 @@ export function neueMeldungen(vor, nach) {
     if (!n) continue;
     const avant = alt.get(n.id);
     if (avant === undefined) { raus.push(n); continue; }
-    if (!meldungUnveraendert(avant, n)) raus.push({ ...n, wieder: true });
+    if (!meldungUnveraendert(ohneLesermarken(avant), ohneLesermarken(n))) raus.push({ ...n, wieder: true });
   }
   return raus;
 }

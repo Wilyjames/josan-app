@@ -44,7 +44,7 @@ describe("② ce qui a été écrit avant se lit encore", () => {
       expect(funktionsCode(alt), alt).toBe("400");
       expect(normFunktion(alt), alt).toBe("400 ATWS BED");
     }
-    expect(FRUEHERE_KUERZEL).toEqual({ 250: ["BE"], 400: ["ATWS B"] });
+    expect(FRUEHERE_KUERZEL).toEqual({ 200: ["ARB"], 250: ["BE"], 400: ["ATWS B"] }); // 21.10.2026, Wortlaut 552 : ARB → HELFER
   });
   it("une paire d'avant s'écrit avec les sigles du jour", () => {
     expect(funktionKurz("300 SAS", "250 BE")).toBe("SAS/BAE");

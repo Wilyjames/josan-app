@@ -63,6 +63,7 @@ import { feldSeitenIndex } from "../lib/dokument/original/unterschriftFelder.js"
 import { feldInProzent } from "./vorlageFeld.js";
 import {
   LESER_ZOOM, leserModus, leserSkala, leserGrenzen, leserBegrenzen, leserQuer,
+  leserSeiteSicher,
 } from "./leserGeometrie.js";
 
 const MAL_PAUSE_MS = 180;
@@ -111,7 +112,16 @@ export default function DokumentLeser({
     const s = Number.isInteger(startSeite) ? startSeite : 0;
     return Math.min(Math.max(0, s), Math.max(0, liste.length - 1));
   });
-  const seite = liste[idx] || null;
+  // BUGS-947 · JOSAN-V2-F23 — LA BORNE SE POSE À L'USAGE, PAS SEULEMENT À LA
+  // NAISSANCE. `idx` n'était borné que dans l'initialiseur de `useState` :
+  // quand l'hôte repasse une liste de pages PLUS COURTE (une version relue,
+  // un aperçu qui se vide, un Leistungsnachweis de trois feuilles devenu
+  // d'une seule), l'index d'avant survit, `liste[idx]` rend `undefined`, et
+  // `seite.bild` LÈVE au rendu : le lecteur plein écran disparaît sur un
+  // écran blanc, au moment où quelqu'un allait signer. Tout ce qui suit lit
+  // `idxSicher` ; `idx` ne sert plus qu'à l'écrire.
+  const idxSicher = leserSeiteSicher(idx, liste.length);
+  const seite = liste[idxSicher] || null;
   const PB = seite ? Number(seite.pdfBreite) || Number(seite.breite) || 0 : 0;
   const PH = seite ? Number(seite.pdfHoehe) || Number(seite.hoehe) || 0 : 0;
 
@@ -154,7 +164,7 @@ export default function DokumentLeser({
   };
   // La peinture nette posée : sa page et sa largeur en pixels.
   const [scharfStand, setScharfStand] = useState({ seite: -1, breite: 0 });
-  const scharf = scharfStand.seite === idx ? scharfStand.breite : 0;
+  const scharf = scharfStand.seite === idxSicher ? scharfStand.breite : 0;
   const ansichtRef = useRef(ansicht);
   const lageRef = useRef({ fenster, PB, PH });
   const schliessenRef = useRef(onSchliessen);
@@ -196,8 +206,21 @@ export default function DokumentLeser({
     if (typeof window === "undefined") return undefined;
     const taste = (e) => {
       if (e.key === "Escape" && typeof schliessenRef.current === "function") schliessenRef.current();
-      else if (e.key === "PageDown") setIdx((i) => Math.min(i + 1, Math.max(0, liste.length - 1)));
-      else if (e.key === "PageUp") setIdx((i) => Math.max(0, i - 1));
+      // BUGS-947 · S008-2 — LES TOUCHES TOURNENT LA PAGE COMME LES BOUTONS.
+      // `setIdx` seul laissait le zoom où le pinçage l'avait mis : la page
+      // neuve s'ouvrait au milieu de la feuille précédente, agrandie, alors
+      // que les boutons (`blaettern`) la posent à la largeur de l'écran et
+      // en haut. Deux gestes pour le même acte, deux résultats.
+      // Et le PAS SE COMPTE DEPUIS LA PAGE MONTREE, pas depuis un `idx`
+      // perime. La borne du F23 protege la LECTURE ; sans elle ici, la
+      // touche partait encore de l'index d'avant : sur un `idx` de 5 devenu
+      // hors liste, PageUp donnait 4, que la borne ramenait a la meme page
+      // affichee — la touche avait l'air MORTE jusqu'a ce que l'index
+      // revienne dans la liste, alors que PageDown, lui, retombait tout de
+      // suite par son `Math.min`. Deux touches, deux comportements, pour le
+      // meme index abime.
+      else if (e.key === "PageDown") { setIdx((i) => Math.min(leserSeiteSicher(i, liste.length) + 1, Math.max(0, liste.length - 1))); setModus(LESER_ZOOM.AUTO); }
+      else if (e.key === "PageUp") { setIdx((i) => Math.max(0, leserSeiteSicher(i, liste.length) - 1)); setModus(LESER_ZOOM.AUTO); }
     };
     window.addEventListener("keydown", taste);
     return () => window.removeEventListener("keydown", taste);
@@ -258,16 +281,16 @@ export default function DokumentLeser({
     if (scharf && Math.abs(scharf - leserMalBreite(wunsch, PB, PH)) < 2) return undefined;
     let lebt = true;
     const id = setTimeout(() => {
-      l.malen(seite.nr || idx + 1, wunsch).then((c) => {
+      l.malen(seite.nr || idxSicher + 1, wunsch).then((c) => {
         const box = scharfRef.current;
         if (!lebt || !c || !box) return;
         c.className = "dle-canvas";
         box.replaceChildren(c);
-        setScharfStand({ seite: idx, breite: c.width });
+        setScharfStand({ seite: idxSicher, breite: c.width });
       }).catch(() => { /* l'image de l'aperçu reste */ });
     }, MAL_PAUSE_MS);
     return () => { lebt = false; clearTimeout(id); };
-  }, [pdf, seite, idx, ansicht.s, PB, PH, scharf]);
+  }, [pdf, seite, idxSicher, ansicht.s, PB, PH, scharf]);
 
   // ---- LE PINÇAGE À DEUX DOIGTS. Un doigt ne fait rien ici : le défileur
   // natif le prend (touch-action pan-x pan-y), avec son inertie. Deux
@@ -346,7 +369,7 @@ export default function DokumentLeser({
   const hochkant = fenster.w > 0 && fenster.h > fenster.w;
   const aktiv = leserModus(modus, fenster, PB, PH);
   const querVorschlag = seite && hochkant && leserQuer(PB, PH);
-  const feldHier = feld && idx === zoneIdx ? feldInProzent(seite, feld) : null;
+  const feldHier = feld && idxSicher === zoneIdx ? feldInProzent(seite, feld) : null;
 
   const kopf = (leiste = null) => (
     <header className="dle-kopf">
@@ -384,8 +407,8 @@ export default function DokumentLeser({
     <div className="dle-flaeche" ref={flaecheRef} data-anker="dokument.leser-flaeche"
       onPointerDown={runter} onPointerMove={bewegen} onPointerUp={hoch} onPointerCancel={hoch}>
       <div className="dle-blatt" style={blattStil} data-anker="dokument.leser-blatt">
-        <img className="dle-bild" src={seite.bild} alt={`${t("Seite")} ${idx + 1}`} draggable={false} />
-        <div className="dle-scharf" key={idx} ref={scharfRef} aria-hidden="true" />
+        <img className="dle-bild" src={seite.bild} alt={`${t("Seite")} ${idxSicher + 1}`} draggable={false} />
+        <div className="dle-scharf" key={idxSicher} ref={scharfRef} aria-hidden="true" />
         {feldHier &&
           <div className={"dle-feld" + (feldBild ? " dle-feld-voll" : "")} data-anker="dokument.leser-feld" aria-hidden="true"
             style={{ left: feldHier.left + "%", top: feldHier.top + "%", width: feldHier.width + "%", height: feldHier.height + "%" }}>
@@ -398,7 +421,7 @@ export default function DokumentLeser({
   return (
     <Portal>
       <div className="dle-voile" role="dialog" aria-modal="true" aria-label={t("Dokument lesen")}
-        data-anker="dokument.leser" data-seite={idx + 1} data-seiten={liste.length}
+        data-anker="dokument.leser" data-seite={idxSicher + 1} data-seiten={liste.length}
         data-skala={ansicht.s ? ansicht.s.toFixed(4) : "0"} data-zoom={aktiv} data-scharf={scharf}>
         <div className={"dle-rahmen" + (pad ? " dle-mit-pad" : "")}>
           {kopf(
@@ -421,13 +444,13 @@ export default function DokumentLeser({
             </div>
             {liste.length > 1 &&
               <div className="dle-seiten" data-anker="dokument.leser-seite">
-                <button type="button" className="dle-knopf" disabled={idx === 0}
-                  aria-label={t("Vorherige Seite")} title={idx === 0 ? t("Das ist die erste Seite.") : t("Vorherige Seite")}
-                  data-anker="dokument.leser-seite-zurueck" onClick={() => blaettern(Math.max(0, idx - 1))}>{"‹"}</button>
-                <span className="dle-seitenzahl">{t("Seite")} {idx + 1} / {liste.length}</span>
-                <button type="button" className="dle-knopf" disabled={idx >= liste.length - 1}
-                  aria-label={t("Nächste Seite")} title={idx >= liste.length - 1 ? t("Das ist die letzte Seite.") : t("Nächste Seite")}
-                  data-anker="dokument.leser-seite-vor" onClick={() => blaettern(Math.min(liste.length - 1, idx + 1))}>{"›"}</button>
+                <button type="button" className="dle-knopf" disabled={idxSicher === 0}
+                  aria-label={t("Vorherige Seite")} title={idxSicher === 0 ? t("Das ist die erste Seite.") : t("Vorherige Seite")}
+                  data-anker="dokument.leser-seite-zurueck" onClick={() => blaettern(Math.max(0, idxSicher - 1))}>{"‹"}</button>
+                <span className="dle-seitenzahl">{t("Seite")} {idxSicher + 1} / {liste.length}</span>
+                <button type="button" className="dle-knopf" disabled={idxSicher >= liste.length - 1}
+                  aria-label={t("Nächste Seite")} title={idxSicher >= liste.length - 1 ? t("Das ist die letzte Seite.") : t("Nächste Seite")}
+                  data-anker="dokument.leser-seite-vor" onClick={() => blaettern(Math.min(liste.length - 1, idxSicher + 1))}>{"›"}</button>
               </div>}
           </div>)}
           {querVorschlag &&

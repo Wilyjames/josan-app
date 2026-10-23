@@ -13,7 +13,7 @@
 //  rend `null`, une semaine hors de 1 à 53 n'est pas une semaine. Ce fichier
 //  ne connaît ni la maison, ni les droits, ni l'écran : il lit du texte.
 // ============================================================
-import { isoDay } from "../dates.js";
+import { isoDay, berlinTag, berlinTagPlus } from "../dates.js";
 
 /** Le texte, mis à plat : apostrophes unifiées, lettres turques et polonaises
  *  ramenées à leur base, signes retirés, minuscules. C'est la forme sur
@@ -33,37 +33,85 @@ export const RELATIV = Object.freeze([
   [/\b(heute|aujourd'?hui|today|bugun|dzis|dzisiaj|azi|astazi)\b/, 0],
 ]);
 
-/** Le jour relatif de la question, en ISO, ou `null`. `jetzt` vient de l'hôte
- *  (`welt.jetzt`) ; sans lui, l'heure de l'appareil. */
+/** BUGS-947/S037-6 — « MORGEN » EST DEMAIN ET C'EST AUSSI LE MATIN. Le motif
+ *  de demain était testé avant celui d'aujourd'hui et sans frontière de
+ *  salutation : « Guten Morgen, wer arbeitet heute? » rendait la date de
+ *  demain, et « heute morgen » — ce matin — aussi. L'assistant répondait sur
+ *  le mauvais jour, sans un mot d'erreur. On retire donc d'abord les deux
+ *  tournures où « morgen » ne nomme aucun lendemain. */
+const MORGEN_OHNE_TAG = [
+  [/\bguten\s+morgen\b/g, " "],
+  [/\b(heute|gestern)\s+morgen\b/g, "$1"],
+];
+
+/** Le jour relatif de la question, en ISO, ou `null`.
+ *
+ *  `jetzt` vient de l'hôte (`welt.jetzt`) ; sans lui, l'heure de l'appareil.
+ *
+ *  BUGS-947/S038-1 — DEUX CHOSES QUE CETTE FONCTION NE FAISAIT PAS.
+ *   ① Seul un `instanceof Date` était retenu pour `jetzt`, alors que les
+ *     appelants passent `welt.jetzt`, d'ordinaire une CHAÎNE ISO : elle était
+ *     jetée, et l'horloge de l'appareil décidait.
+ *   ② Le jour était calculé avec les accesseurs LOCAUX. Le même instant
+ *     donnait trois « aujourd'hui » selon le fuseau du poste. La maison décide
+ *     en Europe/Berlin (n°252), et le code le NOMME : `berlinTag`.
+ *  Un instant illisible ne fait pas une date fausse : l'horloge reprend la
+ *  main, comme avant. */
 export function relativesDatum(text, jetzt = null) {
-  const n = normalisieren(text);
+  let n = normalisieren(text);
+  for (const [re, ersatz] of MORGEN_OHNE_TAG) n = n.replace(re, ersatz);
   for (const [re, plus] of RELATIV) {
     if (re.test(n)) {
-      const d = jetzt instanceof Date && !isNaN(jetzt) ? new Date(jetzt) : new Date();
-      d.setHours(12, 0, 0, 0);
-      d.setDate(d.getDate() + plus);
-      return isoDay(d);
+      const heute = berlinTag(jetzt) || berlinTag(new Date());
+      return heute ? berlinTagPlus(heute, plus) : isoDay(new Date());
     }
   }
   return null;
 }
 
-/** Les mois, par RACINE, dans les six langues (texte normalisé). */
+/**  BUGS-947/S037-7 — LES MOIS SE NOMMENT EN MOTS ENTIERS.
+ *
+ *  Cette table portait des RACINES (« mar », « mai », « aug ») cherchées par
+ *  `startsWith`. N'importe quel mot qui commence comme un mois devenait donc ce
+ *  mois : « 5 Augen » rendait le 5 août, « 3 maine » le 3 mai, « 2 mardi » le
+ *  2 mars — une date que personne n'avait écrite. Et le même défaut servait
+ *  ailleurs : `ortAus` (faktenraum.js) écarte un lieu dont le nom est un mois,
+ *  ce qui jetait « Marburg ».
+ *
+ *  Chaque case liste donc les mots ENTIERS du mois dans les six langues de la
+ *  maison, avec les flexions qui arrivent vraiment : l'abréviation allemande
+ *  et anglaise, le génitif polonais (« października » → `pazdziernika`), le
+ *  nominatif polonais, et les formes roumaines. Le suffixe turc (« Ekim'de »)
+ *  est déjà détaché par le motif de `datumAus`, qui ne garde que `ekim`.
+ *
+ *  Texte NORMALISÉ (`normalisieren`) : minuscules, signes retirés, « ł » → `l`.
+ *  Le nom reste `MONATS_STAMM` : `faktenraum.js` le ré-exporte. */
 export const MONATS_STAMM = [
-  ["jan", "ocak", "stycz", "ian"], ["feb", "fev", "subat", "lut"],
-  ["mar"], ["apr", "avr", "nisan", "kwie"], ["mai", "may", "maj"],
-  ["jun", "juin", "haziran", "czerw", "iun"], ["jul", "juil", "temmuz", "lip", "iul"],
-  ["aug", "aou", "agust", "sierp"], ["sep", "eylul", "wrzes"],
-  ["okt", "oct", "ekim", "pazdz"], ["nov", "kasim", "listop", "noi"],
-  ["dez", "dec", "aralik", "grud"],
+  ["januar", "jan", "janner", "jaenner", "janvier", "january", "ocak", "styczen", "stycznia", "ianuarie"],
+  ["februar", "feb", "fevrier", "february", "subat", "luty", "lutego", "februarie"],
+  ["marz", "maerz", "mar", "mars", "march", "mart", "marzec", "marca", "martie"],
+  ["april", "apr", "avril", "nisan", "kwiecien", "kwietnia", "aprilie"],
+  ["mai", "may", "mayis", "maj", "maja"],
+  ["juni", "jun", "juin", "june", "haziran", "czerwiec", "czerwca", "iunie"],
+  ["juli", "jul", "juillet", "july", "temmuz", "lipiec", "lipca", "iulie"],
+  ["august", "aug", "aout", "agustos", "sierpien", "sierpnia", "augustie"],
+  ["september", "sep", "sept", "septembre", "eylul", "wrzesien", "wrzesnia", "septembrie"],
+  ["oktober", "okt", "oct", "octobre", "october", "ekim", "pazdziernik", "pazdziernika", "octombrie"],
+  ["november", "nov", "novembre", "kasim", "listopad", "listopada", "noiembrie"],
+  ["dezember", "dez", "dec", "decembre", "december", "aralik", "grudzien", "grudnia", "decembrie"],
 ];
 
-/** Le numéro du mois d'un mot, ou `null`. */
+/** L'index inverse : un mot entier → le numéro de son mois. */
+const MONATS_WORT = new Map();
+MONATS_STAMM.forEach((liste, i) => { for (const w of liste) MONATS_WORT.set(w, i + 1); });
+
+/** Le numéro du mois d'un mot, ou `null`. Le mot ENTIER décide ; un point
+ *  d'abréviation final (« Okt. ») ne compte pas pour une lettre. */
 export const monatVon = (wort) => {
-  const w = String(wort || "");
+  const w = String(wort || "").replace(/\.$/, "");
   if (w.length < 3) return null;
-  const i = MONATS_STAMM.findIndex((st) => st.some((s) => w.startsWith(s)));
-  return i < 0 ? null : i + 1;
+  const m = MONATS_WORT.get(w);
+  return m == null ? null : m;
 };
 
 const gueltigerTag = (j, m, t) => {
@@ -84,7 +132,10 @@ export function datumAus(text) {
   const n = normalisieren(text);
   let m = /\b(\d{4})-(\d{2})-(\d{2})\b/.exec(n);
   if (m && gueltigerTag(+m[1], +m[2], +m[3])) return { tag: +m[3], monat: +m[2], jahr: +m[1], roh: m[0] };
-  m = /\b(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?\b/.exec(n);
+  //  BUGS-947/S037-8 — UNE HEURE N'EST PAS UNE DATE. « Schicht um 6.10 Uhr »
+  //  etait lu comme le 6 octobre et la question changeait de jour sans un mot.
+  //  « 8.12 » nu reste une date : c'est ce qui SUIT qui tranche.
+  m = /\b(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?\b(?!\s*(?:uhr|h)\b)/.exec(n);
   if (m && gueltigerTag(vierstellig(m[3] ? +m[3] : null), +m[2], +m[1])) {
     return { tag: +m[1], monat: +m[2], jahr: m[3] ? vierstellig(+m[3]) : null, roh: m[0] };
   }

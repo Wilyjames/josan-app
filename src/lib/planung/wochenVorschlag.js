@@ -38,8 +38,11 @@ const STORNIERT = "Storniert";
 /** Combien de personnes suivantes le brouillon garde à portée de doigt. */
 export const ALTERNATIVEN = 3;
 
-/** Les jours d'un Kasten qui portent vraiment une Schicht. */
-const tagAktiv = (b, d) => {
+/** Les jours d'un Kasten qui portent vraiment une Schicht. Exporte depuis
+ *  BUGS-947 (S077-5) : `wochenLots.js` doit juger « ce jour porte-t-il une
+ *  Schicht ? » avec la MEME regle que `offenePosten`, sinon il compte des
+ *  postes que le brouillon n'a jamais regardes. */
+export const tagAktiv = (b, d) => {
   const D = (b && b.days && b.days[d]) || {};
   if (clean(D.status) === STORNIERT) return false;
   return !!(clean(D.uhrzeit) || clean(D.kunde) || clean(D.anr) || (b.titles && clean(b.titles[d])));

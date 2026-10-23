@@ -114,6 +114,14 @@ export function ohnePersonLesen(r) {
   if (!r || typeof r !== "object") return ungelesen(art, GRUND.NICHT_GELESEN);
   if (r.gemessen !== true) return ungelesen(art, txt(r.grund) || GRUND.NICHT_GELESEN);
 
+  //  BUGS-947/S038-8 — « RIEN À REPRENDRE » SE DISAIT D'UN POSTE NON LU.
+  //  `zahlOder0` rend ZÉRO pour un `posten` absent ou illisible, et zéro poste
+  //  mène tout droit à `NICHTS_ZU_VERTRETEN` : la phrase affirmait qu'il n'y
+  //  avait rien à reprendre alors qu'on ne savait pas ce qu'il y avait. Un
+  //  nombre qu'on n'a pas lu n'est pas zéro.
+  if (r.posten == null || !Number.isFinite(Number(r.posten))) {
+    return ungelesen(art, GRUND.NICHT_GELESEN);
+  }
   const posten = zahlOder0(r.posten);
   const z = (r && r.zahl) || null;
   // La porte du producteur rend toujours `zahl` quand il a mesuré. Si elle

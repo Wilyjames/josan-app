@@ -26,11 +26,13 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, sGet } from "../../../lib/storage.js";
-import { normSd } from "../../../lib/lohn.js";
 import { bueroRepository, BUERO_KEY } from "../buero.js";
 
+// BUGS-947 / L12 : le barème (`normSd(...)`) etait construit ici et LU PAR
+// PERSONNE — ce banc n'eprouve que la corbeille du Büro, jamais un euro. Il
+// laissait un `no-unused-vars` rouge sur la base. Retire avec son import :
+// aucune mesure ne disparait, puisque aucune ne le regardait.
 const MA_ID = "m1";
-const sd = normSd({ mitarbeiter: [{ id: MA_ID, name: "Lili Muster" }], loehne: { m1: { std: 15 } } });
 
 beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k]); });
 

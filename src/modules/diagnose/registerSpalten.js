@@ -95,6 +95,14 @@ export function torZustand(tor, spalte, kontrollen) {
     if (zs.includes("gruen")) return "gruen";
     return "ohne";
   }
+  // S109-2 (BUGS-947) — UNE COLONNE JOUEE ET VERTE SE DISAIT « OFFEN ».
+  //  Avec `zs = ["gruen", "ohne"]`, le `every` echouait, rien n etait `offen`
+  //  ni `blockiert`, et la derniere ligne retombait sur « offen » : un travail
+  //  fait passait pour un travail a faire, et le registre reclamait une porte
+  //  deja jouee. « ohne » veut dire « ce controle ne dit rien ici » — la
+  //  colonne `code`, juste au-dessus, le traite deja comme neutre ; les
+  //  colonnes jouees, non. Un vert au moins, et aucun rouge, c est vert.
+  if (zs.every((z) => z === "gruen" || z === "ohne") && zs.includes("gruen")) return "gruen";
   if (zs.every((z) => z === "gruen")) return "gruen";
   // Une porte dont il ne reste que des bloqués n'est pas « pas encore jouée » :
   // on a essayé, et le monde a refusé. Un seul contrôle encore à jouer suffit

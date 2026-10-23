@@ -133,20 +133,33 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
         if (p && p.start && koords[p.start] === null && !ungeo.some((x) => gleicherName(x.name, p.name)))
           ungeo.push({ ...p, grund: "Adresse nicht auffindbar — Adresse prüfen" });
       r.adressePruefen = [...r.adressePruefen, ...ungeo];
-      for (const p of r.adressePruefen) {
-        fgProblemRepository.melden({ typ: "adresse_pruefen",
-          text: `${p.name}: ${p.grund}` }, akteur, { still: true }).catch(() => {});
-      }
-      // Un LOT pour toutes les adresses douteuses — une seule lecture.
-      if (r.adressePruefen.length) notificationsRepository.sendeAlle(
-        r.adressePruefen.map((p) => ({ id: `fg-adr:${p.maId || p.name}`,
-          an: "dispo:verwaltung", typ: "fahrgemeinschaft_adresse_pruefen",
-          prioritaet: "info", titel: tt("Adresse prüfen") + `: ${p.name}`,
-          text: p.grund, ziel: { view: "stamm" } }))).catch(() => {});
+      // ============================================================
+      //  BUGS-947 S132-2 — UN ECHEC INVISIBLE N EST PAS UN BEST-EFFORT.
+      //
+      //  Les deux envois etaient lances sans attendre et leurs rejets avales
+      //  (`.catch(() => {})`), puis le ✓ s affichait de toute facon. Une
+      //  « Adresse prüfen » qui n atteint pas la Verwaltung n atteint
+      //  personne : l homme reste sans adresse utilisable et l ecran a dit que
+      //  tout allait bien. Ils restent best-effort — ils ne font pas echouer
+      //  l analyse — mais on les ATTEND, et le toast dit quand ils ont manque.
+      // ============================================================
+      const nebenwege = await Promise.allSettled([
+        ...r.adressePruefen.map((p) => fgProblemRepository.melden({ typ: "adresse_pruefen",
+          text: `${p.name}: ${p.grund}` }, akteur, { still: true })),
+        // Un LOT pour toutes les adresses douteuses — une seule lecture.
+        ...(r.adressePruefen.length ? [notificationsRepository.sendeAlle(
+          r.adressePruefen.map((p) => ({ id: `fg-adr:${p.maId || p.name}`,
+            an: "dispo:verwaltung", typ: "fahrgemeinschaft_adresse_pruefen",
+            prioritaet: "info", titel: tt("Adresse prüfen") + `: ${p.name}`,
+            text: p.grund, ziel: { view: "stamm" } })))] : []),
+      ]);
+      const stumm = nebenwege.filter((x) => x.status === "rejected").length;
       await fgVorschlagRepository.speichern({ datum, baustelle: gewaehlt,
         vorschlaege: r.vorschlaege }, akteur);
       setLetzteAnalyse(r);
-      toast && toast(tt("Analyse aktualisiert ✓") + ` — ${r.vorschlaege.length} ${tt("Vorschlag/Vorschläge")}`);
+      toast && toast(tt("Analyse aktualisiert ✓") + ` — ${r.vorschlaege.length} ${tt("Vorschlag/Vorschläge")}`
+        + (stumm ? ` · ⚠ ${stumm}× ${tt("Benachrichtigung nicht zugestellt")}` : ""),
+        stumm ? "warn" : undefined);
     } catch (e) { toast && toast(e.message, "err"); }
     setLaeuft(false);
   };
@@ -236,7 +249,13 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
         <div className="sec-b">
           <div className="hint">{tt("Die Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund.")}</div>
 
-          <FgSzenarien eingabeBauen={szenarienEingabe} regeln={regeln} gewaehlt={gewaehlt} />
+          {/* BUGS-947 S132-1 : FgSzenarien garde son resultat dans un
+              useState et etait monte SANS clef. Les scenarios du chantier A
+              restaient donc a l ecran apres un changement de chantier ou de
+              jour — lus comme ceux du chantier B. La clef remonte le
+              composant, donc remet son etat a zero. */}
+          <FgSzenarien key={(gewaehlt || "") + "|" + (datum || "")}
+            eingabeBauen={szenarienEingabe} regeln={regeln} gewaehlt={gewaehlt} />
 
           {tagesVorschlaege.map((v) => (
             <div key={v.id} className="uk-karte" data-anker="fg.vorschlag">
@@ -252,7 +271,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                     autrement. Texte allemand sans tt : aucune clef existante
                     ne le porte. */}
                 {v.abfahrtEmpfohlen && <span className="wchip slate" title={tt("empfohlene Abfahrt (Fahrzeit + 15 min Puffer)")}>🚪 {v.abfahrtEmpfohlen}
-                  {v.abfahrtVortag ? (v.abfahrtTageVorher > 1 ? ` (−${v.abfahrtTageVorher} Tage)` : " (Vortag)") : ""}</span>}
+                  {v.abfahrtVortag ? (v.abfahrtTageVorher > 1 ? ` (−${v.abfahrtTageVorher} Tage)` : tt("(Vortag)")) : ""}</span>}
                 {v.simulation && <span className="wchip amber" title={tt("enthält unbestätigte Schichten — Simulation, nicht bestätigbar (§4)")}>{tt("Simulation")}</span>}
                 <span className="wchip slate">{1 + (v.mitfahrer || []).length} 👥</span>
               </div>
@@ -496,6 +515,12 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                           okLabel: tt("Weiter") });
                         if (!n || !n.ok || !String(n.text).trim()) return;
                         const ma = mitarbeiter.find((x) => gleicherName(x.name, n.text));
+                        // BUGS-947 S132-3 : sans correspondance, `fahrerId` partait
+                        // a null — et `fuehrerscheinPruefen` rend null sans
+                        // `fahrerId`. Le controle du permis etait donc SAUTE et un
+                        // nom inconnu enregistre comme conducteur. La regle 7 du
+                        // module ne connait pas d exception : on refuse ici.
+                        if (!ma) { toast && toast(tt("Kein Mitarbeiter gefunden"), "err"); return; }
                         await mitGrund("Warum wechselt der Fahrer? (Pflicht)", "Fahrer wechseln",
                           async (grund) => {
                             await fahrgemeinschaftenRepository.fahrerWechseln(f.id,
@@ -528,8 +553,17 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                     <button className="btn-ghost sm" data-geste="durchgefuehrt" onClick={async () => {
                       try {
                         // §15 : le statut de la Schicht borne la réalité de l'économie.
-                        const e = tagEintraege.find((x) => String(x.baustelle || "").trim().toLowerCase()
-                          === String(f.baustelle || "").trim().toLowerCase() && x.status);
+                        // BUGS-947 S132-4 : le `find` prenait la PREMIERE ligne du
+                        // chantier avec un statut, qui que ce soit — et
+                        // `durchgefuehrtSetzen` accepte ou refuse l economie sur ce
+                        // statut-la. L economie d un covoiturage se juge sur la
+                        // Schicht de SON conducteur.
+                        const bsGleich = (x) => String(x.baustelle || "").trim().toLowerCase()
+                          === String(f.baustelle || "").trim().toLowerCase();
+                        const fahrerName = (f.fahrer && f.fahrer.name) || "";
+                        const e = tagEintraege.find((x) => bsGleich(x) && x.status
+                            && fahrerName && gleicherName(x.name, fahrerName))
+                          || tagEintraege.find((x) => bsGleich(x) && x.status && !fahrerName);
                         await fahrgemeinschaftenRepository.durchgefuehrtSetzen(f.id, true, akteur,
                           { schichtStatus: e ? e.status : null });
                         toast && toast(tt("Als durchgeführt markiert — Ersparnis zählt real"));
@@ -558,9 +592,17 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                         eingabe: { label: tt("Problem"), pflicht: true }, okLabel: tt("Melden") });
                       if (!a || !a.ok || !String(a.text).trim()) return;
                       const text = a.text;
+                      // BUGS-947 S132-5 : `melden` courait EN PREMIER, et il
+                      // pose un cas plus des cloches aux deux profils qui en
+                      // repondent. Si `statusSetzen` echouait ensuite — mois
+                      // arrete, droit retire — le signalement et ses cloches
+                      // existaient deja, pour une Fahrgemeinschaft restee
+                      // « Bestätigt », et le toast d erreur n en disait rien.
+                      // On change l etat d abord : rien n est annonce qui ne
+                      // soit acquis.
                       try {
-                        await fgProblemRepository.melden({ fgId: f.id, typ: "sonstiges", text }, akteur);
                         await fahrgemeinschaftenRepository.statusSetzen(f.id, "Problem", akteur, text);
+                        await fgProblemRepository.melden({ fgId: f.id, typ: "sonstiges", text }, akteur);
                         toast && toast(tt("Problem gemeldet"));
                       } catch (e) { toast && toast(e.message, "err"); }
                     }}>⚠ {tt("Problem melden")}</button>}

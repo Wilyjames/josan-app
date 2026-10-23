@@ -31,6 +31,7 @@
 //  ensemble, ce que `selektorVon` accepte déjà comme sélecteur.
 // ============================================================
 import { describe, expect, it } from "vitest";
+import { bisElementende } from "../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -110,7 +111,7 @@ describe("K16 · la prise du choix de fonction dans la grille du Wochenplan", ()
     // Kasten : le premier élément visible viserait une autre cellule.
     const i = APP.indexOf('data-anker="k2-funktion"');
     expect(i).toBeGreaterThan(0);
-    const balise = APP.slice(i, i + 360);
+    const balise = bisElementende(APP, i);
     // JOUR + CHAMP + LIGNE est le schéma exigé pour la grille, et les trois
     // premiers attributs le portent. L'homme et le chantier ne suffisent PAS :
     // deux lignes VIDES du même Kasten, le même jour, n'ont ni l'un ni l'autre,
@@ -129,7 +130,7 @@ describe("K16 · les deux colonnes de noms de la grille savent dire QUELLE cellu
     for (const col of ["gemeldet", "abgerechnet"]) {
       const i = APP.indexOf(`anker="k2-${col}"`);
       expect(i, `la colonne ${col} a disparu`).toBeGreaterThan(0);
-      const balise = APP.slice(i, i + 300);
+      const balise = bisElementende(APP, i);
       expect(balise.includes("kennung={{"), `la colonne ${col} ne dit pas quelle cellule elle est`).toBe(true);
       for (const attr of ['"data-tag"', '"data-kasten"', '"data-zeile"', '"data-ma"', '"data-baustelle"']) {
         expect(balise.includes(attr), `${attr} manque à la colonne ${col}`).toBe(true);
@@ -143,12 +144,12 @@ describe("K16 · les deux colonnes de noms de la grille savent dire QUELLE cellu
     // geste « poser une Schicht ». Seule la paire Kasten + ligne les sépare.
     for (const col of ["gemeldet", "abgerechnet"]) {
       const i = APP.indexOf(`anker="k2-${col}"`);
-      const balise = APP.slice(i, i + 300);
+      const balise = bisElementende(APP, i);
       expect(/"data-kasten":\s*bi/.test(balise), `la colonne ${col} ne dit pas son Kasten`).toBe(true);
       expect(/"data-zeile":\s*pi/.test(balise), `la colonne ${col} ne dit pas sa ligne`).toBe(true);
     }
     const f = APP.indexOf('data-anker="k2-funktion"');
-    const bf = APP.slice(f, f + 360);
+    const bf = bisElementende(APP, f);
     expect(bf.includes("data-kasten={bi}") && bf.includes("data-zeile={pi}"),
       "le choix de fonction ne dit pas sa cellule").toBe(true);
   });
@@ -182,7 +183,7 @@ describe("K16 · les cartes de Kraftstoff disent QUELLE demande et QUEL justific
   it("la carte d'une demande porte son identité, celle que la porte emploie", () => {
     const i = ANFRAGEN.indexOf('data-anker="kraftstoff.anfrage"');
     expect(i).toBeGreaterThan(0);
-    const balise = ANFRAGEN.slice(i, i + 160);
+    const balise = bisElementende(ANFRAGEN, i);
     expect(balise.includes("data-anfrage={a.id}"),
       "sans l'identité, le premier élément visible viserait une autre demande").toBe(true);
     // L'identité ne doit pas entrer dans l'ancre elle-même.
@@ -192,7 +193,7 @@ describe("K16 · les cartes de Kraftstoff disent QUELLE demande et QUEL justific
   it("la carte d'un justificatif porte la sienne, et son ancre de carte", () => {
     expect(BELEGE.includes('data-anker="kraftstoff.beleg-pruefung"'), "la carte de prüfung n'a pas d'ancre").toBe(true);
     const i = BELEGE.indexOf('data-anker="kraftstoff.beleg-pruefung"');
-    const balise = BELEGE.slice(i, i + 140);
+    const balise = bisElementende(BELEGE, i);
     expect(balise.includes("data-beleg={b && b.id}"), "la carte ne dit pas quel justificatif elle est").toBe(true);
   });
 

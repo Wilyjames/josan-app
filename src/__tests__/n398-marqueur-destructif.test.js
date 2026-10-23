@@ -31,7 +31,6 @@ import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import process from "node:process";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const PS1 = join(RACINE, "scripts", "marathon", "migration-supabase.ps1");
@@ -64,7 +63,7 @@ function refuseesAlle(jeux) {
       "Write-Output ('" + cle + "=' + ($dangereuses -join ','))",
       "}");
   }
-  const r = spawnSync("powershell.exe",
+  const r = spawnSync(PS_BIN,
     ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", morceaux.join("\n")],
     { encoding: "utf8" });
   if (r.status !== 0) throw new Error(`powershell a echoue : ${r.stderr || r.stdout}`);
@@ -94,8 +93,37 @@ const INOFFENSIVE_BAVARDE =
   "-- Elle ne DROP rien, ne TRUNCATE rien, aucun DELETE FROM.\n" +
   "update public.app_state set value = '{}' where key = 'x';\n";
 
+// ============================================================
+//  16.10.2026 · BUGS-947 · R1-3 — LE BINAIRE, PAS LA PLATEFORME ; ET UN SAUT
+//  SE DIT, IL NE SE COMPTE PAS COMME UN VERT.
+//
+//  DEUX CHOSES ETAIENT FAUSSES. ① Le saut se decidait sur
+//  `process.platform === "win32"`. Or `pwsh` (PowerShell Core) tourne sur
+//  Linux et macOS depuis 2016 : sur une machine qui l'a, la regle de la
+//  porte 4 POUVAIT se jouer et ce banc la sautait quand meme. Un saut decide
+//  par le nom de la plateforme perd une mesure qui etait disponible. On
+//  cherche donc le BINAIRE, et c'est lui qui decide.
+//  ② Quatre clauses sautees, une clause jouee, et le fichier se lisait
+//  « vert ». Un lecteur du resume n'avait aucun moyen de savoir que la regle
+//  elle-meme n'avait pas ete jouee. La derniere clause de ce fichier le DIT
+//  maintenant, et elle le dit dans les deux sens : sans PowerShell, elle
+//  exige qu'AUCUN verdict de la porte 4 n'ait ete rendu ; avec PowerShell,
+//  elle exige qu'il l'ait ete. Un saut cesse d'etre un silence.
+//
+//  MESURE DU 16.10 dans le conteneur de la campagne : ni `powershell.exe`,
+//  ni `pwsh`, ni `powershell`. Le saut est donc JUSTIFIE ici — et c'est
+//  verifie, plus suppose.
+// ============================================================
+/** Le premier PowerShell qui repond, ou null. */
+const PS_BIN = ["powershell.exe", "pwsh", "powershell"].find((b) => {
+  try {
+    return spawnSync(b, ["-NoProfile", "-NonInteractive", "-Command", "exit 0"],
+      { encoding: "utf8", timeout: 20000 }).status === 0;
+  } catch { return false; }
+}) || null;
+
 describe("n398 · la porte 4 des migrations : motifs et marqueur ne se lisent pas au meme endroit", () => {
-  const siWindows = process.platform === "win32" ? it : it.skip;
+  const siWindows = PS_BIN ? it : it.skip;
 
   // ----------------------------------------------------------------
   //  02.09 — CE BANC RENDAIT LA PORTE ROUGE SANS QU'UNE REGLE SOIT FAUSSE.
@@ -157,5 +185,24 @@ describe("n398 · la porte 4 des migrations : motifs et marqueur ne se lisent pa
     expect(s, "les motifs se cherchent dans le SQL depouille").toMatch(/\$sql -match \$motifs/);
     expect(s, "le marqueur se cherche dans le texte BRUT").toMatch(/\$roh -match 'MARATHON-OK-DESTRUCTIF'/);
     expect(s, "et jamais l'inverse").not.toMatch(/\$sql -match 'MARATHON-OK-DESTRUCTIF'/);
+  });
+
+  // R1-3 : la clause qui refuse qu'un saut passe pour un vert. Elle est la
+  // DERNIERE du fichier parce qu'elle lit ce que les quatre precedentes ont
+  // (ou n'ont pas) rendu.
+  it("un saut se DIT : sans PowerShell, la porte 4 n'a rendu aucun verdict ; avec, elle en a rendu", () => {
+    if (!PS_BIN) {
+      expect(ERG, "aucun PowerShell ici, et pourtant un verdict de la porte 4 a ete cache").toBe(null);
+      // Et le banc nomme ce qui reste DU : la regle n'est pas mesuree sur
+      // cette machine, seule sa FORME l'est (clause precedente).
+      expect(porte4Bloc().length, "le bloc reel de la porte 4 est introuvable").toBeGreaterThan(50);
+      return;
+    }
+    expect(ERG, "un PowerShell repond : les quatre clauses devaient jouer la regle").not.toBe(null);
+    //  16.10.2026, premiere course sur une machine AVEC PowerShell : le cache
+    //  joue QUATRE jeux (a, b, c et le jeu combine abc) — la liste ecrite dans
+    //  le conteneur sans PowerShell n en comptait que trois, et personne ne
+    //  l avait encore mesuree ici.
+    expect(Object.keys(ERG).sort(), "les quatre jeux de fixtures ont tous rendu").toEqual(["a", "abc", "b", "c"]);
   });
 });

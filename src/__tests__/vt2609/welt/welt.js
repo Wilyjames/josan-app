@@ -306,7 +306,7 @@ export async function weltBauen() {
   // ⑦ l'inventaire — huit articles, les mouvements sont au calendrier.
   await alsAkteur(AKTEURE.material, async () => {
     for (const a of DATENSATZ.material.artikel) {
-      const art = await materialRepository.inventarSpeichern({ ...a });
+      const art = await materialRepository.inventarSpeichern({ rolle: "material", ...a });
       ids.artikel[a.id] = art.id;
     }
   });

@@ -8,11 +8,11 @@
 //  le centre (pour garnir le Baustellen-Postfach). Il LIT le Datencenter —
 //  il n'écrit rien : c'est l'appelant qui décide quoi faire du choix.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { useDatencenter } from "../hooks.js";
-import { katMeta, KATEGORIEN } from "../logic.js";
+import { katMeta, KATEGORIEN, sichtbareKategorien } from "../logic.js";
 
 const datumLabel = (iso) => {
   if (!iso) return "—";
@@ -22,23 +22,47 @@ const datumLabel = (iso) => {
 };
 
 export default function DokumentWaehler({
-  weeks, titel, kategorie = null, nurMitDatei = true, onWaehlen, onSchliessen,
+  weeks, titel, kategorie = null, nurMitDatei = true, drole = "", onWaehlen, onSchliessen,
 }) {
-  const dz = useDatencenter(weeks || []);
+  // 16.10.2026 · BUGS-947 S103-7 — FUITE DE DONNEES PERSONNELLES. Ce selecteur
+  // appelait `useDatencenter(weeks)` SANS le profil et listait `dz.alle`, la
+  // liste brute : le voile de la sante et de la paie (`nurSichtbareKategorien`,
+  // n°468) ne s'appliquait pas ici. Les Krankmeldungen, les Personalunterlagen
+  // et les Lohnabrechnungen de toute la maison apparaissaient a n'importe quel
+  // profil qui ouvrait la boite — y compris depuis le Baustellen-Postfach.
+  // Le profil voyage donc jusqu'ici comme partout ailleurs dans ce centre, et
+  // l'ecran affiche la liste DEJA filtree par la coque (`dz.sichtbar`) au lieu
+  // d'en refabriquer une. Un appelant qui ne nomme pas son profil tombe sur
+  // `drole: ""`, le repli le plus etroit : il ne voit RIEN de confidentiel.
+  // Wortlaut 24.07 (21) « tout importer du datencenter » : la boite regarde
+  // TOUTE la maison des le premier rendu, pas le seul domaine du profil —
+  // comme le bouton « Ganzes Haus » de la coque. Un selecteur plus pauvre que
+  // la coque serait un defaut a son tour : la categorie « ln » qu'impose le
+  // Baustellen-Postfach n'appartient qu'au profil `lnb`, et « Mein Bereich »
+  // aurait rendu la boite VIDE pour tous les autres. Elargir la vue ne donne
+  // pas un droit : le voile tient des deux cotes (n°468).
+  const dz = useDatencenter(weeks || [], { drole, nurMeineStart: false });
   const [kat, setKat] = useState(kategorie);
-  const [q, setQ] = useState("");
+  const [q, setQ] = useState(""); const fondGeste = useRef(false);   // ABW-FUHRPARK-02 : les DEUX bouts du geste (l.65). Pas de n°83 ici : cette boite LIT, ses deux champs sont des FILTRES, pas une saisie.
+
+  // Le voile vaut AUSSI pour le choix des categories : une categorie proposee
+  // qui ne rendra jamais rien nomme a elle seule ce qu'elle cache.
+  const katListe = useMemo(() => {
+    const erlaubt = new Set(sichtbareKategorien(drole));
+    return KATEGORIEN.filter((k) => erlaubt.has(k.id));
+  }, [drole]);
 
   const liste = useMemo(() => {
     const s = q.trim().toLowerCase();
-    return dz.alle
+    return dz.sichtbar
       .filter((d) => (!kat || d.kategorie === kat))
       .filter((d) => (!nurMitDatei || d.dateiId))
       .filter((d) => !s || [d.name, d.bezug, d.wer].some((v) => String(v || "").toLowerCase().includes(s)))
       .sort((a, b) => String(b.datum || "").localeCompare(String(a.datum || "")));
-  }, [dz.alle, kat, q, nurMitDatei]);
+  }, [dz.sichtbar, kat, q, nurMitDatei]);
 
   return (
-    <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onSchliessen && onSchliessen()}>
+    <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) onSchliessen && onSchliessen(); }}>
       <div className="modal mittel">
         <div className="modal-h">
           <span className="antrag-ic blau">🗄</span>
@@ -59,7 +83,7 @@ export default function DokumentWaehler({
             <JosanWahl className="inp w-kurz" value={kat || ""}
               onChange={(e) => setKat(e.target.value || null)}>
               <option value="">{tt("Alle Kategorien")}</option>
-              {KATEGORIEN.map((k) => <option key={k.id} value={k.id}>{k.ic} {tt(k.label)}</option>)}
+              {katListe.map((k) => <option key={k.id} value={k.id}>{k.ic} {tt(k.label)}</option>)}
             </JosanWahl>
           </div>
 

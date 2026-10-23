@@ -18,7 +18,7 @@
 //  Il affiche son REGISTRE avant d'agir : ce qui sera créé, nommément. Un
 //  semis qu'on ne peut pas énumérer ne peut pas être nettoyé de bonne foi.
 // ============================================================
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { QUALIS_UNGELESEN_TEXT } from "../../../lib/qualisStand.js";
 import {
   P, SAAT_BAUSTELLE, SAAT_LEUTE, SAAT_UNTERKUNFT, SAAT_BEWOHNER,
@@ -47,6 +47,23 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
   ist, setIst, qualis, setQualis, toast }) {
   const [laeuft, setLaeuft] = useState("");
   const [bericht, setBericht] = useState([]);
+  // 16.10.2026 · BUGS-947 S125-7 — LE SEMIS ECRIT CE QUI EST, PAS CE QUI ETAIT
+  // AU CLIC. `setIst` et `setQualis` recevaient `{...ist}` / `qualisOhneSaat(
+  // qualis)` construits depuis les props CAPTUREES a l'entree du gestionnaire.
+  // Entre-temps la cascade attend une dizaine d'ecritures reseau (`await`), et
+  // tout ce qui a change pendant — un Schein ajoute dans Stammdaten, une heure
+  // reelle saisie dans la Disposition — etait ecrase par la version perimee.
+  // Les portes de l'hote n'acceptent PAS de fonction de mise a jour
+  // (`setQualis` refuse ce qui n'est pas un tableau, `setIst` ecrirait la
+  // fonction dans le miroir) : la forme possible ici est la RELECTURE de la
+  // derniere valeur rendue, comme `AbwesenheitenView` le fait pour ses
+  // demandes. Un `setIst`/`setQualis` qui accepterait une fonction demanderait
+  // `src/legacy/App.jsx` l.2000 et l.2066, hors de ce lot — route en
+  // coordination.
+  const istJetzt = useRef(ist);
+  const qualisJetzt = useRef(qualis);
+  useEffect(() => { istJetzt.current = ist; }, [ist]);
+  useEffect(() => { qualisJetzt.current = qualis; }, [qualis]);
   const sagen = (z) => setBericht((b) => [...b, z]);
 
   const bi = saatBlockIndex(week);
@@ -109,7 +126,7 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
       // 3. LES SCHEINE. Asymetriques a dessein : sans non-porteurs, le
       //    filtre par fonction n'aurait personne a ecarter et on croirait
       //    qu'il marche en regardant une liste qu'il n'a pas touchee.
-      setQualis(qualisMitSaat(qualis, new Date()));
+      setQualis(qualisMitSaat(qualisJetzt.current || qualis, new Date()));
       sagen(`${saatQualis().length} Scheine (SIPO / SAKRA, dont 1 abgelaufen)`);
 
       // 4. LES DISTANCES. Uniquement entre adresses du semis.
@@ -117,7 +134,7 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
       sagen(`${n} Strecken in der Matrix (route → gemessen)`);
 
       // 4. LES HEURES REELLES, avec leur biais volontaire.
-      setIst({ ...(ist || {}), ...saatIst(week.tag, neuBi) });
+      setIst({ ...(istJetzt.current || ist || {}), ...saatIst(week.tag, neuBi) });
       sagen(`${Object.keys(saatIst(week.tag, neuBi)).length} Ist-Zeiten (+20…45 min)`);
 
       // 5. LA CHAINE PERMIS -> VEHICULE -> AFFECTATION.
@@ -305,7 +322,7 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
       const akte = await personalaktePurgieren();
       sagen(`Personalakte: ${akte.verwaltung} Dokument(e) aus Verwaltung, ${akte.personalakte} aus der Personalakte entfernt`);
 
-      setQualis(qualisOhneSaat(qualis));
+      setQualis(qualisOhneSaat(qualisJetzt.current || qualis));
       sagen("Scheine entfernt");
 
       setStammdaten(stammdatenOhneSaat(data.stammdaten));
@@ -364,11 +381,11 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
       </button>
       <button className="linkbtn" disabled={!!laeuft} onClick={akteSaen}
         title={`${SAAT_AKTE.person} · ${SAAT_AKTE.fname}`}>
-        {laeuft === "akte" ? "…" : "Personalakte säen (P-)"}
+        {laeuft === "akte" ? "…" : tt("Personalakte säen (P-)")}
       </button>
       <button className="linkbtn" disabled={!!laeuft} onClick={aktePurgieren}
         title={`${SAAT_AKTE.person} · ${SAAT_AKTE.fname}`}>
-        {laeuft === "akte-purge" ? "…" : "Personalakte purgieren (P-)"}
+        {laeuft === "akte-purge" ? "…" : tt("Personalakte purgieren (P-)")}
       </button>
       <button className="linkbtn" disabled={!!laeuft} onClick={purgieren}>
         {laeuft === "purge" ? "…" : tt("Purgieren")}

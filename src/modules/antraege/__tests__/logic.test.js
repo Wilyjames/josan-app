@@ -122,13 +122,37 @@ describe("listes & compteurs", () => {
 });
 
 describe("check-in → Pünktlichkeit", () => {
-  it("schichtStartIso combine jour + Uhrzeit (heure locale)", () => {
-    const d = new Date(schichtStartIso(new Date("2026-07-20T00:00:00"), "07:30-15:30"));
-    expect(d.getHours()).toBe(7);
-    expect(d.getMinutes()).toBe(30);
+  // ============================================================
+  //  16.10.2026 · BUGS-947 / L12 (S091-5) — « HEURE LOCALE » ÉTAIT LA
+  //  MAUVAISE QUESTION, ET LA MESURE NE POUVAIT PAS LA VOIR.
+  //
+  //  Ces deux clauses écrivaient par `schichtStartIso` puis relisaient par
+  //  `getHours()`, donc dans LE MÊME fuseau ambiant que l'écriture : elles
+  //  étaient vertes sous n'importe quel fuseau, et aveugles à celui-là même
+  //  qu'elles prétendaient mesurer. C'est pour cela que le défaut a tenu : le
+  //  plan écrit « 07:00-15:00 » comme heure de CHANTIER, l'heure murale
+  //  allemande, et `setHours` la posait dans le fuseau de l'appareil. Sur un
+  //  téléphone hors d'Allemagne le début planifié partait de une à plusieurs
+  //  heures à côté — et `puenktlichkeit`, juste en dessous, en tire les
+  //  MINUTES qui descendent dans la note du salarié (§2.6).
+  //
+  //  LA PROMESSE EST TENUE, ET POUR LA PREMIÈRE FOIS VÉRIFIABLE : le jour et
+  //  l'heure se combinent toujours (c'est ce que les clauses gardaient), mais
+  //  la mesure porte désormais sur l'INSTANT, qui ne dépend d'aucun fuseau de
+  //  lecture. Le 20 juillet, 07:30 à Berlin est 05:30 UTC (CEST, +02:00) : le
+  //  banc rend le même verdict sous TZ=Europe/Berlin et sous TZ=UTC, ce qu'il
+  //  ne faisait pas avant.
+  // ============================================================
+  it("schichtStartIso combine jour + Uhrzeit — à l'heure murale de Berlin", () => {
+    expect(schichtStartIso(new Date("2026-07-20T00:00:00"), "07:30-15:30"))
+      .toBe("2026-07-20T05:30:00.000Z");
+    // Et en hiver, le même 07:30 vaut une heure de plus en UTC (CET, +01:00).
+    expect(schichtStartIso(new Date("2026-01-20T00:00:00"), "07:30-15:30"))
+      .toBe("2026-01-20T06:30:00.000Z");
   });
-  it("schichtStartIso défaut 07:00 si Uhrzeit illisible", () => {
-    expect(new Date(schichtStartIso(new Date("2026-07-20T00:00:00"), "")).getHours()).toBe(7);
+  it("schichtStartIso défaut 07:00 si Uhrzeit illisible — 07:00 de Berlin", () => {
+    expect(schichtStartIso(new Date("2026-07-20T00:00:00"), ""))
+      .toBe("2026-07-20T05:00:00.000Z");
   });
   it("écart & palier", () => {
     const start = "2026-07-20T07:00:00";

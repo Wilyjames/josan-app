@@ -132,7 +132,7 @@ describe("PRÄSENZ-KONTROLLE · A2-24 — la clôture dit enfin ce qu'elle ferme
   it("« Kontrolle abschließen? » porte la phrase — et elle est honnête", () => {
     const i = k.indexOf('titel: tt("Kontrolle abschließen?")');
     expect(i, "la boîte de clôture existe toujours").toBeGreaterThan(-1);
-    const boite = k.slice(i, i + 1400);
+    const boite = k.slice(i, k.indexOf("});", i) + 3);
     // L'un des trois mots de l'audit §0.2.
     expect(boite).toMatch(/endgültig/);
     // …mais sous condition : « ↩ wieder öffnen » existe dans le même écran.
@@ -145,21 +145,21 @@ describe("PRÄSENZ-KONTROLLE · A2-24 — la clôture dit enfin ce qu'elle ferme
 
   it("elle dit CE QUI EST VERROUILLÉ : les Ist-Zeiten qui partent au Lohn", () => {
     const i = k.indexOf('titel: tt("Kontrolle abschließen?")');
-    const boite = k.slice(i, i + 1400);
+    const boite = k.slice(i, k.indexOf("});", i) + 3);
     expect(boite).toContain("Ist-Zeiten");
     expect(boite).toContain("Lohn");
   });
 
   it("le `gefahr:false` explicite tombe — §0.1 : sur un acte qui ferme de l'argent, c'est un vrai manque", () => {
     const i = k.indexOf('titel: tt("Kontrolle abschließen?")');
-    const boite = k.slice(i, i + 200);
+    const boite = k.slice(i, k.indexOf("});", i) + 3);
     expect(boite).toContain("gefahr: true");
     expect(boite).not.toContain("gefahr: false");
   });
 
   it("et elle nomme son acte (n°145)", () => {
     const i = k.indexOf('titel: tt("Kontrolle abschließen?")');
-    expect(k.slice(i, i + 1400)).toMatch(/okLabel:\s*tt\("Kontrolle abschließen"\)/);
+    expect(k.slice(i, k.indexOf("});", i) + 3)).toMatch(/okLabel:\s*tt\("Kontrolle abschließen"\)/);
   });
 });
 

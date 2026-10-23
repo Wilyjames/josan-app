@@ -276,7 +276,18 @@ export default function NkRegister({
               <Dossier
                 key={n.id} n={n} drole={drole} schreibRechte={schreibRechte} busy={busy}
                 panel={panel && panel.id === n.id ? panel : null}
-                onPanel={(p) => { setRefus(null); setPanel(p ? { ...p, id: n.id } : null); }}
+                // S093-6 (BUGS-947) : fermer le panneau par « Abbrechen »
+                //  gardait la clef d envoi (`rufeRef`), que seul
+                //  `schliessenPanel` remet a zero. Apres un geste qui a LEVE
+                //  apres l ecriture, la mesure suivante, DIFFERENTE, repartait
+                //  avec la MEME clef : la porte la reconnaissait comme « deja
+                //  envoyee » (`unveraendert`) et la jetait en silence — une
+                //  mesure corrective perdue, avec son responsable et son
+                //  delai. Fermer, c est fermer : la clef part avec le panneau.
+                onPanel={(p) => {
+                  if (!p) { schliessenPanel(); return; }
+                  setRefus(null); setPanel({ ...p, id: n.id });
+                }}
                 onPorte={porte} mitarbeiter={mitarbeiter}
               />
             ))}
@@ -446,7 +457,18 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
             bereich={NK_BEREICH.massnahme} drole={drole} schreibRechte={schreibRechte} busy={busy}
             onClick={p("massnahme")} />
           : null}
-        {!geschlossen && !n.wirksamkeit && !offeneMassnahmen.length && massnahmen.length
+        {/* S093-7 (BUGS-947) — APRES UN « NON », LE BOUTON NE REVENAIT JAMAIS.
+            La porte exigeait `!n.wirksamkeit`, et AUCUN geste de cet ecran ne
+            remet ce champ a zero : une fois la verification concluant NON, le
+            dossier ne pouvait plus etre verifie DEPUIS CET ECRAN, et
+            `schliessen` refusait pour toujours (wirksamkeit_fehlgeschlagen).
+            Le magasin, lui, accepte une nouvelle verification : il n a jamais
+            refuse d ecraser un verdict (`wirksamkeitPruefen`). C etait donc
+            l ecran qui fermait la seule issue. Le bouton revient des que le
+            verdict n est pas « wirksam », et avec JOSAN-V2-R10 le dossier
+            reclame lui-meme ce second controle. */}
+        {!geschlossen && (!n.wirksamkeit || n.wirksamkeit.wirksam !== true)
+          && !offeneMassnahmen.length && massnahmen.length
           ? <Geste anker="nk.geste.wirksamkeit" wort="Wirksamkeit prüfen" stark
             titel={tt("Mit Nachweis festhalten, ob die Maßnahme gewirkt hat — sie kann auch NICHT gewirkt haben.")}
             bereich={NK_BEREICH.bearbeiten} drole={drole} schreibRechte={schreibRechte} busy={busy}
@@ -465,6 +487,14 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
 
       {panel
         ? <GestenPanel
+          /* S093-8 (BUGS-947) : sans clef, React reutilise le MEME element a la
+             meme place quand le geste ou la mesure change — avec ses
+             `useState` (le texte, le nachweis, la date). Celui qui annulait
+             « Korrektur melden » sur une mesure et ouvrait la meme porte sur
+             une AUTRE y retrouvait le texte de la premiere, et pouvait
+             l envoyer sans le relire. Une clef par (geste, mesure) : chaque
+             panneau s ouvre vide, comme il le promet. */
+          key={panel.geste + ":" + (panel.massnahmeId || "")}
           geste={panel.geste} massnahmeId={panel.massnahmeId || ""} n={n} busy={busy}
           mitarbeiter={mitarbeiter}
           onAbbrechen={() => onPanel(null)}
@@ -626,7 +656,14 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
   }
 
   if (geste === "erklaerung") {
-    const wahl = (mitarbeiter || []).find((m) => (m.name || m.id) === verantwortlich) || null;
+    // S094-1 (BUGS-947) : l option portait `m.name || m.id` et le `find`
+    //  rapprochait sur cette valeur. Deux salaries homonymes — frequent sur un
+    //  chantier, et la maison en a — faisaient toujours partir la question au
+    //  PREMIER des deux : un homme devait s expliquer sur l ecart d un autre,
+    //  et celui qu on voulait interroger n etait jamais prevenu. Les clefs
+    //  d option se percutaient par-dessus. L option porte donc l IDENTIFIANT,
+    //  qui est unique, et le nom reste ce qu on LIT.
+    const wahl = (mitarbeiter || []).find((m) => m && m.id === verantwortlich) || null;
     return (
       <PanelRahmen anker="nk.panel.erklaerung" titel="Erklärung anfordern" senden="Frage senden"
         busy={busy} onAbbrechen={onAbbrechen}
@@ -638,8 +675,8 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
         <Feld label="Person" anker="nk.panel.erklaerung-person">
           <JosanWahl className="nk-inp" value={verantwortlich} onChange={(e) => setVerantwortlich(e.target.value)}>
             <option value="">{tt("Person wählen")}</option>
-            {(mitarbeiter || []).map((m) => (
-              <option key={m.id || m.name} value={m.name || m.id}>{m.name || m.id}</option>))}
+            {(mitarbeiter || []).filter((m) => m && m.id).map((m) => (
+              <option key={m.id} value={m.id}>{m.name || m.id}</option>))}
           </JosanWahl>
         </Feld>
         <Feld label="Frage" anker="nk.panel.erklaerung-frage">
@@ -765,10 +802,17 @@ function ErfassenPanel({ baustellen, mitarbeiter, busy, onAbbrechen, onErfassen 
   const [titel, setTitel] = useState("");
   const [beschreibung, setBeschreibung] = useState("");
 
+  // S094-2 (BUGS-947) : `id: b.id || b.name` donnait le NOM comme identifiant
+  //  aux entrees qui n en ont pas. Deux chantiers sans identifiant et de meme
+  //  nom — donnee inhabituelle, mais le depot en porte — partageaient alors une
+  //  clef React et une valeur d option : l ecart partait sur l un des deux au
+  //  hasard, et le dossier visait un objet que personne ne pouvait retrouver.
+  //  On ne montre que ce qu on peut DESIGNER : les entrees sans identifiant
+  //  sont ecartees, plutot que de fabriquer un identifiant qui n en est pas un.
   const kandidaten = zielArt === "akte"
-    ? (baustellen || []).map((b) => ({ id: b.id || b.name, name: b.name || b.id }))
+    ? (baustellen || []).filter((b) => b && b.id).map((b) => ({ id: b.id, name: b.name || b.id }))
     : zielArt === "person"
-      ? (mitarbeiter || []).map((m) => ({ id: m.id || m.name, name: m.name || m.id }))
+      ? (mitarbeiter || []).filter((m) => m && m.id).map((m) => ({ id: m.id, name: m.name || m.id }))
       : [];
 
   const bezeichnung = (kandidaten.find((k) => k.id === zielId) || {}).name || zielId;

@@ -14,13 +14,17 @@
 import { useEffect, useState } from "react";
 import { tt } from "../i18n.js";
 import { C } from "../styles.js";
-import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, ausstehendeFremdeKonten, aufSchreiben, modus } from "../lib/storage.js";
-import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { haltGrundSatz } from "../lib/kollisionsText.js"; // 14.10.2026 : le bandeau dit POURQUOI une saisie attend (collision, refus) ; la session morte ne retient plus
+import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, ausstandVerwerfen, ausstehendeFremdeKonten, aufSchreiben, modus } from "../lib/storage.js";
+import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { haltGrundSatz, haltZeile, schluesselText } from "../lib/kollisionsText.js"; // 14.10.2026 : le bandeau dit POURQUOI une saisie attend (collision, refus) ; la session morte ne retient plus
 // 05.09.2026 · S33 bord (2) — la MÊME leçon que le n°166, un cran plus haut :
 // ce que la session précédente a laissé à moitié ne se rattrape que si
 // quelqu'un le rouvre. La file d'écritures a ce bandeau depuis le n°166 ; la
 // cascade de suppression, elle, n'avait personne. Voir `lib/kaskade-journal.js`.
 import { baustelleKaskadenWiederaufnehmen } from "../lib/baustelleCascade.js";
+// J-LOHN-BLOCK (23.10) — la boîte au motif obligatoire et le nom de qui jette :
+// les mêmes que le pied du tiroir (App.jsx, `WarteschlangeFuss`, S97).
+import { frage } from "../lib/frage.js";
+import { verlaufAkteur } from "../lib/verlauf.js";
 
 // 05.09 (a9-r06, ma-ansicht-serrure) : en VUE EMPRUNTÉE (la Disposition regarde
 // l'écran d'un Mitarbeiter, `viewAsMa`), aucune commande d'écriture n'est armée —
@@ -35,6 +39,16 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   // n°404-suite : ce qu'une session morte a refusé attend un OK explicite —
   // le bandeau le compte à part et le dit (K-0169 : la saisie repartait seule).
   const [wartend, setWartend] = useState(0); const [gruende, setGruende] = useState([]);
+  // J-LOHN-BLOCK — les entrées RETENUES elles-mêmes, pour leur offrir la sortie
+  // (voir `verwerfen` plus bas), et ce que le dernier geste a donné.
+  const [halt, setHalt] = useState([]); const [meldung, setMeldung] = useState("");
+  // Le mot du geste ne survit pas au fait (même règle que S41) : il se retire
+  // de lui-même, et le bandeau redevient muet s'il n'a plus rien à dire.
+  useEffect(() => {
+    if (!meldung) return undefined;
+    const t = setTimeout(() => setMeldung(""), 8000);
+    return () => clearTimeout(t);
+  }, [meldung]);
   // ============================================================
   //  04.09.2026 — S86 · CE QUI EST GARÉ AU COMPTE D'UN AUTRE SE DIT.
   //
@@ -101,7 +115,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     if (modus() !== "team") return undefined;
     const zaehlen = () => {
       setOffen(ausstehendeSchreibungen().length);   // des CLES, jamais des ecrans (n°429)
-      const w = ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung); setWartend(w.length); setGruende([...new Set(w.map((x) => x.grund))]);
+      const w = ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung); setWartend(w.length); setGruende([...new Set(w.map((x) => x.grund))]); setHalt(w);
       // Une lecture ratée ne doit pas faire disparaître le bandeau : on garde
       // ce qu'on a déjà su, plutôt que d'annoncer « rien » par ignorance.
       try { setFremd(ausstehendeFremdeKonten()); } catch { /* file illisible */ }
@@ -194,6 +208,19 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   // S86 : « rien à dire » inclut désormais la file d'un AUTRE compte — sinon
   // le bandeau se taisait précisément dans le cas qu'il vient d'apprendre.
   if (online && !offen && !fremd.length) return null;
+  // ============================================================
+  //  16.10.2026 · ORDRE DE WILFRID — « je ne veux plus voir cette ligne
+  //  jaune en haut de l'écran » et « Änderung wartet ne doit pas perturber
+  //  le CSS du navigateur ». EN LIGNE, une file PUREMENT AUTOMATIQUE n'a
+  //  rien à demander à personne : elle se renvoie seule (toutes les 10 s,
+  //  au démarrage, au retour du réseau) et le pied du tiroir la dit déjà,
+  //  lisiblement. Le bandeau ne se lève donc plus que lorsqu'il a une
+  //  RAISON : hors ligne (la lecture est du déjà-chargé), une saisie qui
+  //  attend TON OK, une session morte à annoncer, ou la file d'un autre
+  //  compte. Rien n'est caché : tout reste dans le tiroir, et chaque cas
+  //  qui exige un geste garde sa ligne ici.
+  // ============================================================
+  if (online && !wartend && !nichtGesendet && !fremd.length && !meldung) return null;
 
   // ============================================================
   //  05.09.2026 · S41 — CONFIRMATION KONF2 : LE MOT VISAIT LE MAUVAIS FAIT.
@@ -227,7 +254,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       for (const x of ausstehendeSchreibungen()) if (x.wartetAufBestaetigung) ausstandBestaetigen(x.key);
       const r = await ausstandSenden();
       setOffen(r.offen);
-      const w = ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung); setWartend(w.length); setGruende([...new Set(w.map((x) => x.grund))]);
+      const w = ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung); setWartend(w.length); setGruende([...new Set(w.map((x) => x.grund))]); setHalt(w);
       // S41 : la personne a RELU et dit oui. Si la session est encore morte,
       // elle doit l'apprendre ici — pas le découvrir à un chiffre qui n'a
       // pas bougé, ni sur l'écran de choix de profil où la session morte
@@ -237,6 +264,40 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       setNichtGesendet(sitzungTotBeimGeste(r));
     } catch { /* toujours coupé — le bandeau reste */ }
     setBusy(false);
+  };
+
+  // ============================================================
+  //  23.10.2026 · J-LOHN-BLOCK — UNE ÉCRITURE PARQUÉE CONDAMNÉE NE BLOQUE PAS
+  //  L'APP. Mesuré en production : un profil qui VOIT les Stundenlöhne sans
+  //  les ÉCRIRE (`qm`) gardait une saisie retenue (`kollision` — la policy
+  //  filtre la ligne et l'UPDATE conditionnel touche zéro ligne — ou
+  //  `verweigert`) ; ce bandeau n'offrait que « Prüfen & senden », qui la
+  //  renvoie et la fait refuser encore, et « prüfen » menait à un écran où ce
+  //  profil ne peut rien corriger. Un cul-de-sac.
+  //
+  //  LA SORTIE EXISTAIT (S97, `ausstandVerwerfen` : motif obligatoire, trace
+  //  au Verlauf d'abord, Papierkorb d'où elle revient) — au pied du tiroir de
+  //  menu, pas ici. On l'offre ici, PAR la même porte et la même boîte, à
+  //  chaque entrée retenue : aucune carte « clef → écran » n'est inventée pour
+  //  deviner si « prüfen » est atteignable. Le motif dit, la trace porte la
+  //  cause de la retenue (`vorher`), et rien ne se perd : le Papierkorb rend.
+  //  En vue empruntée, la sortie est désarmée comme l'envoi (a9-r06).
+  //  Banc : components/__tests__/sim5-j-lohn-block-2-band-verwerfen.test.js
+  // ============================================================
+  const wer = () => { const a = verlaufAkteur(); return (a && a.name) || null; };
+  const verwerfen = async (key) => {
+    const a = await frage({ titel: tt("Diese Eingabe verwerfen?"), gefahr: true, text: schluesselText(key).text,
+      details: tt("Sie wird nie gesendet. Sie geht in den Papierkorb der Warteschlange und kann von dort zurückgeholt werden."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
+      okLabel: tt("Verwerfen") });
+    if (!a || !a.ok) return;
+    setBusy(true);
+    try {
+      const r = await ausstandVerwerfen(key, a.text, wer());
+      setOffen(ausstehendeSchreibungen().length);
+      const w = ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung); setWartend(w.length); setGruende([...new Set(w.map((x) => x.grund))]); setHalt(w);
+      setMeldung(r && r.ok ? tt("Eingabe verworfen — sie liegt im Papierkorb.") : tt((r && r.fehler) || "Nichts wurde verworfen"));
+    } finally { setBusy(false); }
   };
 
   return (
@@ -283,6 +344,14 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       {online && wartend > 0 &&
         <button className="off-btn" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={bestaetigen}>
           {busy ? tt("Wird gesendet …") : tt("Prüfen & senden")}</button>}
+      {halt.map((x) => { const z = haltZeile(x); return (
+        <span key={x.key} className="off-halt">
+          <span title={z.roh}>{z.was}</span>{" "}
+          <button className="off-btn off-verwerfen" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : tt("Diese Eingabe verwerfen")}
+            onClick={() => { setMeldung(""); verwerfen(x.key).catch((e) => console.warn("[warteschlange] verwerfen", e)); }}>
+            ✕ {tt("Verwerfen")}</button>
+        </span>); })}
+      {meldung && <span className="off-wartend" role="status">{meldung}</span>}
     </div>
   );
 }

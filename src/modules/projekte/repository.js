@@ -18,13 +18,13 @@ import { uid, clean, euro } from "../../lib/format.js";
 //  Geschäftsführung » là où le Wortlaut 260 demande QUI a décidé, sur une
 //  décision d'argent. Les trois passent désormais par la même garde : une
 //  personne, ou `null` — jamais un rôle déguisé en nom.
-import { logEreignis, akteurPerson } from "../../lib/verlauf.js";
+import { logEreignis, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, naechsteNachtragNr } from "./logic.js";
 import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, akteKonsolidieren, normAktenRegister } from "../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
-import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
+import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
 import { nachtragUebergangFehler } from "./nachtrag.js";
 import { varianteBauen, varianteAnnehmenAnwenden, varianteText } from "../../lib/zwilling/variante.js";
 
@@ -58,6 +58,25 @@ const aktenRechtFehlt = (drole) => new Error(
   "Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (" + String(drole || "ohne Rolle") + ")");
 const akteAnlegenRechtFehlt = (drole) => new Error(
   "Keine Berechtigung: das Anlegen einer Akte ist für dieses Profil nicht freigegeben (" + String(drole || "ohne Rolle") + ")");
+
+// ---------------------------------------------------------------------------
+//  A14 · 22.10.2026 — LES TROIS REFUS DE LA PORTE QUI ABZEICHNET UN PUNKT.
+//
+//  Ce sont des phrases CONSTANTES, et c'est voulu. L'écran passe le refus par
+//  `geste()` / `schreibFehlerText(e)`, qui livrent `e.message` à `tt()` : un
+//  message interpolé n'est la clé d'aucun dictionnaire et sortirait en
+//  allemand nu devant celui qui ne le lit pas. Les deux refus plus haut
+//  portent leur `drole` dans le texte — ils ont le défaut que ces trois-ci
+//  n'ont pas ; ce n'est pas le sujet d'A14, mais c'est mesuré et dit.
+//  Les clés des cinq langues sont du périmètre i18n (O1) : la liste part dans
+//  le document de correction.
+// ---------------------------------------------------------------------------
+const punktRechtFehlt = () => new Error(
+  "Keine Berechtigung: einen Punkt der Checkliste zeichnet nur ab, wer Projekte schreiben darf.");
+const punktOhneAkte = () => new Error(
+  "Für diese Baustelle gibt es keine Akte: ein Punkt wird erst nach dem Anlegen der Akte abgezeichnet.");
+const punktOhneSchluessel = () => new Error(
+  "Dieser Punkt hat keinen Schlüssel: ohne ihn wüsste niemand, was abgezeichnet wurde.");
 const zaehlEintraege = (r) => normAktenRegister(r).eintraege.length;
 
 /** Le compteur des AKTE, AU CARNET. Relit le carnet dans la file de sa clé,
@@ -99,6 +118,15 @@ async function aktenRegisterSchreiben(register) {
   return { eintraege: R.eintraege, zaehler };
 }
 
+/** Le rôle que les deux gardes AKTE jugent : celui de la SESSION quand elle
+ *  porte un profil de la matrice, l'argument sinon (hors session, ou sous
+ *  « mitarbeiter », qui n'est pas un profil — torwache.js:70-77). */
+const aktenRolle = (drole) => {
+  const a = verlaufAkteur();
+  const s = a && a.drole ? String(a.drole).trim() : "";
+  return istProfil(s) ? s : drole;
+};
+
 export const aktenRepository = {
   async list() { return sGet(AKTEN_KEY, null); },
   /** Le registre recousu `{ eintraege, zaehler }`, tel que les écrans le
@@ -113,14 +141,100 @@ export const aktenRepository = {
    *  la Geschäftsführung (Schreibrechte) s'applique comme partout. Le
    *  compteur part au carnet, les entrées dans `state:akten` (voir plus haut) ;
    *  la porte rend le registre tel qu'il est désormais écrit. */
-  async setzen(register, { drole = null, schreibRechte = null, akteur = null, grund = "" } = {}) {
-    if (!darfSchreiben("projekte", drole, schreibRechte)) throw aktenRechtFehlt(drole);
+  // 18.10.2026 · train 4, colonne PRÜFSTAND — DEUX TROUS MESURÉS sur cette
+  // garde et sa sœur `konsolidieren`. ① `schreibRechte = null` par défaut :
+  // l'appelant qui ne passait rien faisait juger la matrice d'usine, et la
+  // surcharge vivante des Stammdaten (le droit RETIRÉ par la direction) était
+  // ignorée — alors que le commentaire de la porte promet « la surcharge de
+  // la Geschäftsführung s'applique comme partout ». L'idiome existe déjà dans
+  // ce fichier (varianteAnnehmen, l.392) : absent = l'ambiant, nommé = ce qui
+  // est nommé. ② L'acteur se déclarait lui-même : la garde jugeait le `drole`
+  // de l'appelant, pas celui de la SESSION — une session « qm » passait en
+  // portant l'eingabe d'un projektmanager. La session d'abord (même source
+  // que torwache.js), l'argument en repli hors session.
+  async setzen(register, { drole = null, schreibRechte = undefined, akteur = null, grund = "" } = {}) {
+    const wer = aktenRolle(drole);
+    if (!darfSchreiben("projekte", wer, schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte)) throw aktenRechtFehlt(wer);
     const { alt, neu } = await sSeriell(AKTEN_KEY, async () => {
       const vorher = await sGet(AKTEN_KEY, null);
       return { alt: vorher, neu: await aktenRegisterSchreiben(register) };
     });
     await logEreignis({ domaene: "projekte", aktion: "akten_register_gesetzt", akteur,
       grund: clean(grund), vorher: String(zaehlEintraege(alt)), nachher: String(neu.eintraege.length) });
+    try { queryClient.invalidateQueries({ queryKey: ["akten"] }); } catch { /* hors app */ }
+    return neu;
+  },
+  /** A14 · 22.10.2026 — UN PUNKT DE LA BAUSTELLEN-CHECKLISTE, ABGEZEICHNET
+   *  PAR LA PERSONNE QUI A CONTRÔLÉ. Note 29 du Wortlaut, amendée sur la
+   *  parole de Wilfrid : « oui, la personne qui a contrôlé peut cocher
+   *  elle-même dans l'app avec son nom et l'heure ».
+   *
+   *  L'HEURE EST PRISE ICI, ET NULLE PART AILLEURS. L'écran s'interdit
+   *  `new Date(` — son banc le lui refuse, parce qu'une vue qui s'horodate
+   *  fabrique une attestation. Si cette porte ne pose pas l'heure, l'heure
+   *  n'existe nulle part et la note 29 n'est pas tenue. Le nom et le rôle
+   *  viennent de la SESSION pour la même raison : un nom passé par la vue
+   *  serait un nom qu'un appelant peut choisir.
+   *
+   *  `punkt` EST LA CLÉ STABLE, jamais le numéro affiché. Le `nr` d'une ligne
+   *  de matériel est une POSITION dans le plan (`lib/checkliste.js`, où la clé
+   *  est calculée) : rangée sous « A.4.3 », une coche migrerait sur un autre
+   *  article au premier changement de plan.
+   *
+   *  UNE REPRISE N'EFFACE PAS L'ALLER : `geprueftVon` et `geprueftAm` restent,
+   *  `zurueckVon` et `zurueckAm` s'ajoutent. Décocher dit ce qui s'est passé,
+   *  il ne nettoie pas.
+   *
+   *  IDEMPOTENTE : rappelée avec l'état qu'elle a déjà, elle n'écrit rien et
+   *  ne journalise rien — deux clics qui se croisent ne font pas deux heures
+   *  ni deux lignes de journal.
+   *
+   *  La signature tient sur UNE ligne : le Gate Sweep découpe la porte à
+   *  partir d'elle (voir `konsolidieren`, juste en dessous).
+   *
+   *  ELLE NE SONNE PAS, ET C'EST LE LECTEUR QUI LE JUSTIFIE. Le balayeur la
+   *  lit « décidante » (son nom porte `pruef`) et réclamait un avis : N1,
+   *  « das Tor entscheidet und benachrichtigt niemanden ». Or personne
+   *  n'attend d'être prévenu qu'un point a été coché — celui qui coche est
+   *  celui qui vient de contrôler, et une cloche par case (vingt-neuf et plus
+   *  par feuille) serait exactement ce que N7 nomme : « Lärm ohne benannten
+   *  Empfänger ». Le résultat se LIT, là où il sert : l'hôte de la phase C
+   *  relit le registre par le lecteur de la maison et le passe à l'écran.
+   *  @leser aktenRegisterAus src/modules/phasec/PhaseCSchirme.jsx */
+  async punktGeprueft(akteNr, punkt, geprueft, { drole = null, schreibRechte = undefined, akteur = null, grund = "" } = {}) {
+    const wer = aktenRolle(drole);
+    if (!darfSchreiben("projekte", wer, schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte)) throw punktRechtFehlt();
+    const schluessel = clean(punkt);
+    if (!schluessel) throw punktOhneSchluessel();
+    const nummer = clean(akteNr);
+    if (!nummer) throw punktOhneAkte();
+    const jetzt = new Date().toISOString();
+    const sitzung = verlaufAkteur();
+    const person = akteurPerson(sitzung) || akteurPerson(akteur);
+    const rolle = (sitzung && (sitzung.rolle || sitzung.drole)) || null;
+    const { alt, neu, schon } = await sSeriell(AKTEN_KEY, async () => {
+      const register = normAktenRegister(await sGet(AKTEN_KEY, null));
+      const i = register.eintraege.findIndex((e) => e && clean(e.nummer) === nummer);
+      if (i < 0) throw punktOhneAkte();
+      const vorher = (register.eintraege[i].pruefungen || {})[schluessel] || null;
+      // IDEMPOTENCE : l'appelant passe l'état VOULU, pas un ordre de bascule.
+      if (!!(vorher && vorher.geprueft) === !!geprueft) return { schon: true, alt: vorher, neu: vorher };
+      const nachher = geprueft
+        ? { geprueft: true, geprueftVon: person, geprueftAm: jetzt, rolle }
+        : { geprueft: false,
+          geprueftVon: (vorher && vorher.geprueftVon) || null,
+          geprueftAm: (vorher && vorher.geprueftAm) || null,
+          rolle: (vorher && vorher.rolle) || null,
+          zurueckVon: person, zurueckAm: jetzt };
+      const eintraege = register.eintraege.slice();
+      eintraege[i] = { ...eintraege[i], pruefungen: { ...(eintraege[i].pruefungen || {}), [schluessel]: nachher } };
+      await sSet(AKTEN_KEY, { eintraege });
+      return { schon: false, alt: vorher, neu: nachher };
+    });
+    if (schon) return neu;
+    await logEreignis({ domaene: "projekte", aktion: "checkliste_punkt_geprueft", akteur: person || akteur,
+      rolle, ref: nummer, details: { punkt: schluessel, geprueft: !!geprueft },
+      vorher: alt ? JSON.stringify(alt) : null, nachher: JSON.stringify(neu), grund: clean(grund) });
     try { queryClient.invalidateQueries({ queryKey: ["akten"] }); } catch { /* hors app */ }
     return neu;
   },
@@ -136,8 +250,9 @@ export const aktenRepository = {
    *  classait alors la porte « nur Lesen », sans un contrôle).
    *  Le droit est le domaine `akte`, ouvert aux quatorze profils sur décision
    *  de Wilfrid du 29.09 (roles.js) ; `setzen`, plus haut, reste `projekte`. */
-  async konsolidieren({ gruppe, kunde = "", jahr = null, jetzt = new Date() } = {}, { drole = null, schreibRechte = null, akteur = null, grund = "" } = {}) {
-    if (!darfSchreiben("akte", drole, schreibRechte)) throw akteAnlegenRechtFehlt(drole);
+  async konsolidieren({ gruppe, kunde = "", jahr = null, jetzt = new Date() } = {}, { drole = null, schreibRechte = undefined, akteur = null, grund = "" } = {}) {
+    const wer = aktenRolle(drole);
+    if (!darfSchreiben("akte", wer, schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte)) throw akteAnlegenRechtFehlt(wer);
     const erg = await sSeriell(AKTEN_KEY, async () => {
       const vorher = aktenRegisterAus(await sGet(AKTEN_KEY, null), await sGet(DOKUMENTATIONEN_KEY, null));
       const k = akteKonsolidieren(vorher, { gruppe, kunde, jahr, jetzt });
@@ -169,6 +284,36 @@ export const NACHTRAG_ABRECHENBAR_EMPFAENGER = ["lnb", "projektmanager"];
 const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: ["projekte"] }); } catch { /* hors app */ } };
 const melde = (n) => notificationsRepository.sende(n).catch(() => {});
 
+/* ============================================================
+ *  BUGS-947 · S185-7 / S186-6 / S186-7 — LE DOUBLE CLIC ÉTAIT DEVENU UN
+ *  INTERDIT PERMANENT.
+ *
+ *  Les trois dédoublonnages du 23.09 (Gate Sweep ⑦) visaient UN SEUL cas :
+ *  le formulaire resté ouvert le temps de l'écriture, et le second clic qui
+ *  passe derrière le premier dans la file. Ils comparaient pourtant les
+ *  champs SANS BORNE DE TEMPS. Conséquence, mesurée en relisant le code :
+ *
+ *   · un second projet au même titre, avec une Projekt-Nr vide (et une
+ *     Projekt-Nr vide est « égale » à une autre), chez le même Kunde — deux
+ *     tronçons d'une même rue, deux semaines plus tard — ne se créait PAS.
+ *     `anlegen` rendait l'ancien, sans message, sans ligne de Verlauf :
+ *     l'écran ouvrait un projet de novembre en croyant ouvrir celui de
+ *     décembre ;
+ *   · un second Nachtrag voulu (même objet, même montant, le mois suivant)
+ *     rendait le premier tant qu'il n'avait pas quitté « erfasst ». Une
+ *     seule créance enregistrée pour deux.
+ *
+ *  LA BORNE : le double clic d'un homme vit en secondes, pas en semaines.
+ *  Au-delà, une saisie identique est une saisie VOULUE, et elle a droit à sa
+ *  propre ligne. `schonVorhanden: true` voyage avec l'objet rendu pour que
+ *  l'écran puisse enfin le DIRE, au lieu de faire comme si de rien n'était.
+ *
+ *  Une fiche sans `angelegt`/`ts` lisible (donnée d'avant) n'est jamais un
+ *  double clic : `NaN < DOPPELKLICK_MS` est faux, et c'est la bonne réponse.
+ * ========================================================== */
+const DOPPELKLICK_MS = 10000;
+const frischGeschrieben = (iso) => Date.now() - Date.parse(iso || "") < DOPPELKLICK_MS;
+
 const _projekteRepositoryRoh = {
   // ---------- Projekte ----------
   async liste() { return await sGet(PROJEKTE_KEY, []); },
@@ -188,8 +333,10 @@ const _projekteRepositoryRoh = {
       // second clic APRÈS le premier : il relit le magasin et y trouve le
       // projet qu'il allait créer — même titre, même Projekt-Nr, même Kunde.
       // C'est celui-là ; on le rend, sans seconde ligne au Verlauf.
+      // S185-7 / S186-6 : le même triplet ET une écriture de l'instant.
       schon = alle.find((p) => p && (p.titel || "") === clean(felder.titel)
-        && (p.pnr || "") === clean(felder.pnr) && (p.kunde || "") === clean(felder.kunde)) || null;
+        && (p.pnr || "") === clean(felder.pnr) && (p.kunde || "") === clean(felder.kunde)
+        && frischGeschrieben(p.angelegt)) || null;
       if (schon) return;
       neu = { id: uid(), titel: clean(felder.titel), kunde: clean(felder.kunde),
         pnr: clean(felder.pnr), shareId: clean(felder.shareId), sap: clean(felder.sap),
@@ -203,7 +350,9 @@ const _projekteRepositoryRoh = {
         anforderungen: clean(felder.anforderungen), angelegt: new Date().toISOString(), von_wem: akteurPerson(akteur) };
       await sSet(PROJEKTE_KEY, [...alle, neu]);
     });
-    if (schon) return schon;
+    // S185-7 : l'écran apprend que rien n'a été créé. Sans ce drapeau, il
+    // annonçait « Projekt angelegt ✓» sur un projet d'il y a quinze jours.
+    if (schon) return { ...schon, schonVorhanden: true };
     await logEreignis({ domaene: "projekte", aktion: "projekt_angelegt", akteur,
       ref: { projektId: neu.id, kunde: neu.kunde, pnr: neu.pnr }, nachher: neu.titel || neu.pnr });
     invalidiere();
@@ -224,14 +373,23 @@ const _projekteRepositoryRoh = {
   // objet simple reste admis pour un champ entier qui ne dépend de rien.
   async aendern(id, patch, akteur) {
     let teil = null;
+    let unveraendert = false;
     await sSeriell(PROJEKTE_KEY, async () => {
       const alle = await sGet(PROJEKTE_KEY, []);
       const i = alle.findIndex((p) => p.id === id);
       if (i < 0) throw new Error("Projekt nicht gefunden");
       teil = typeof patch === "function" ? (patch(alle[i]) || {}) : (patch || {});
+      // 17.10.2026 (BUGS-947 · train 4, D1) — LE MEME PATCH REPOSE NE CHANGE
+      // RIEN : chaque champ envoye porte deja sa valeur au magasin. Le second
+      // clic ne repousse pas `geaendert` et n'ecrit pas une seconde ligne qui
+      // raconterait un changement qui n'a pas eu lieu (K1690).
+      unveraendert = Object.keys(teil).length > 0
+        && Object.keys(teil).every((f) => JSON.stringify(alle[i][f]) === JSON.stringify(teil[f]));
+      if (unveraendert) return;
       alle[i] = { ...alle[i], ...teil, geaendert: new Date().toISOString() };
       await sSet(PROJEKTE_KEY, alle);
     });
+    if (unveraendert) return;
     await logEreignis({ domaene: "projekte", aktion: "projekt_geaendert", akteur,
       ref: { projektId: id, felder: Object.keys(teil || {}) } });
     invalidiere();
@@ -455,7 +613,10 @@ const _projekteRepositoryRoh = {
       // le circuit (Prüfung et au-delà), une nouvelle saisie est un acte neuf.
       schon = alle.find((x) => x && x.projektId === projektId && x.status === "erfasst"
         && (x.ref || null) === (ref || null) && x.typ === typ && x.betreff === clean(betreff)
-        && x.betrag === Math.round((+betrag || 0) * 100) / 100 && x.menge === (+menge || 0)) || null;
+        && x.betrag === Math.round((+betrag || 0) * 100) / 100 && x.menge === (+menge || 0)
+        // S186-7 : et saisi à l'instant. Au-delà, c'est une seconde créance
+        // VOULUE — le même objet se réclame deux fois dans deux mois.
+        && frischGeschrieben(x.ts)) || null;
       if (schon) return;
       neu = { id: uid(), projektId, nr: naechsteNachtragNr(alle, projektId),
         ref, typ, typLabel: NACHTRAG_TYP[typ] || typ, betreff: clean(betreff),
@@ -464,7 +625,7 @@ const _projekteRepositoryRoh = {
         status: "erfasst", erfasstVon: akteurPerson(akteur), ts: new Date().toISOString(), verlauf: [] };
       await sSet(NACHTRAG_KEY, [...alle, neu]);
     });
-    if (schon) return schon;
+    if (schon) return { ...schon, schonVorhanden: true };
     await logEreignis({ domaene: "projekte", aktion: "nachtrag_erfasst", akteur,
       ref: { projektId, nachtragId: neu.id, nr: neu.nr, typ }, nachher: neu.betreff });
     invalidiere();

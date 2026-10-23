@@ -403,9 +403,23 @@ function boxStatus(week, bi, zaehlendTage, aktiveTage, lnState, abgeleitete = nu
   const b = week.blocks[bi];
   const boxRec = lnState[boxKey(week.tag, bi)] || null;
   const alleGecoched = zaehlendTage.length > 0 && zaehlendTage.every((d) => isX((b.days[d] || {}).ln));
-  if ((boxRec && boxRec.bestaetigt) || alleGecoched)
-    return { lnStatus: "akzeptiert", boxRec, quelle: (boxRec && boxRec.quelle) || "" };
   const recs = aktiveTage.map((d) => lnState[lnKey(week.tag, bi, d)]).filter(Boolean);
+  // 16.10.2026 (BUGS-947 S158-7) — UN REFUS PLUS RECENT QUE LA BOX GAGNE.
+  // `boxRec.bestaetigt` suffisait a rendre « akzeptiert » sans jamais
+  // regarder les journees : apres le refus d'un jour (qui repose le haken a
+  // faux), la vue box restait verte pendant que la liste des jours disait
+  // « abgelehnt ». Un etat ne se lit pas a deux endroits avec deux reponses.
+  // Faute d'horodatage comparable, c'est le refus qui l'emporte : il est
+  // visible ailleurs, et la box peut toujours etre reconfirmee.
+  const boxTs = boxRec && boxRec.ts ? Date.parse(boxRec.ts) : NaN;
+  const spaeterAbgelehnt = recs.some((r) => {
+    if (r.st !== "abgelehnt") return false;
+    const rt = r.ts ? Date.parse(r.ts) : NaN;
+    if (!Number.isFinite(boxTs) || !Number.isFinite(rt)) return true;
+    return rt >= boxTs;
+  });
+  if (!spaeterAbgelehnt && ((boxRec && boxRec.bestaetigt) || alleGecoched))
+    return { lnStatus: "akzeptiert", boxRec, quelle: (boxRec && boxRec.quelle) || "" };
   // Provenance du LN de la box = celle du rec porteur du statut (§92 : 3 sources).
   const eing = recs.find((r) => mapStatus(r) === "eingereicht");
   if (eing) return { lnStatus: "eingereicht", boxRec, quelle: eing.quelle || "sakra" };
@@ -1057,7 +1071,13 @@ export function verantwortlicheDerBox(week, bi, sd) {
     if (!namen.has(e.name)) namen.set(e.name, e.funktion || "");
   }
   const alle = [...namen.entries()].map(([name, funktion]) => ({ name, funktion }));
-  const sakras = alle.filter((x) => isSakraFn(x.funktion));
+  // 16.10.2026 (BUGS-947 S158-6) — LA MEME REGLE QU'AILLEURS : `traegtLn`.
+  // Le commentaire au-dessus promet « miroir exact d'istLnZustaendig », mais
+  // le code lisait `isSakraFn` (150 / 175 seulement) la ou `sakraZiele` et
+  // `istLnZustaendig` lisent `traegtLn` (325 / 350 en plus). Une equipe avec
+  // un BUP et aucun Sakra recevait donc la reclamation de LN en entier,
+  // alors qu'une seule personne en repond.
+  const sakras = alle.filter((x) => traegtLn(x.funktion));
   const ziel = sakras.length ? sakras : alle;
   return {
     ganzesTeam: !sakras.length,

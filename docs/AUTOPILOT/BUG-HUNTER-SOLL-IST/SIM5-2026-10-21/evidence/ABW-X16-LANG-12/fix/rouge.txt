@@ -1,0 +1,360 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o6
+
+ ❯ src/modules/unterkunft/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx (9 tests | 8 failed) 95ms
+     × « Entfernung unbekannt » sort traduit, pas en allemand 21ms
+     × « Preis pro Nacht unbekannt » sort traduit, pas en allemand 7ms
+     × « 5 Tage − 1 = 4 Nächte » sort en francais, nombres compris 5ms
+     × « 5 Tage in Folge » sort en francais 3ms
+     × le motif du dossier, qui porte lui aussi un nombre, sort en francais 5ms
+     × la fiche de recherche ne garde pas « Budget gesamt: offen » 4ms
+     × « keine Panne » sort traduit 2ms
+     × « kaum genutzt (12 % der Tage) » sort traduit, son pourcentage garde 1ms
+ ❯ src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js (13 tests | 13 failed) 23ms
+     × « LEISTUNGSNACHWEISE & RECHNUNG » se dit dans les cinq langues 11ms
+     × « KRAFTSTOFF & TANKBELEGE » se dit dans les cinq langues 2ms
+     × « Genehmigte Kraftstoff-Anfragen dieser Baustelle  » se dit dans les cinq langues 1ms
+     × « Das vom Einsatzleiter je Tag geplante Material — » se dit dans les cinq langues 1ms
+     × « Entfernung unbekannt » se dit dans les cinq langues 1ms
+     × « Preis pro Nacht unbekannt » se dit dans les cinq langues 1ms
+     × « Fahrt oder Unterkunft unbekannt » se dit dans les cinq langues 1ms
+     × « Unterkunft bereits vorhanden » se dit dans les cinq langues 1ms
+     × « keine Panne » se dit dans les cinq langues 1ms
+     × fahrtKosten sans distance rend « Entfernung unbekannt », et c'est une clef 1ms
+     × unterkunftKosten sans prix rend « Preis pro Nacht unbekannt », et c'est une clef 1ms
+     × ersparnisRechnen sans les deux cotes rend sa phrase, et c'est une clef 1ms
+     × fahrzeugEffizienz sans panne rend « keine Panne », et c'est une clef 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 21 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx > SIM5 X16-LANG · la decision Unterkunft parle la langue choisie > « Entfernung unbekannt » sort traduit, pas en allemand
+AssertionError: le mot allemand est encore peint: expected '<div class="uke" data-anker="unterkun…' not to contain 'Entfernung unbekannt'
+
+- Expected
++ Received
+
+- Entfernung unbekannt
++ <div class="uke" data-anker="unterkunft-entscheidung"><div class="uke-kopf"><h3 class="uke-titel">Décision de logement</h3><span class="hint">Par salarié et mission planifiée : besoin, économie et urgence avec leur formule. Rien n&#x27;est réservé.</span></div><section class="uke-param" data … [HTML tronque]
++ Anreise: 2099-10-05 · Abreise: 2099-10-09 · 4 Nacht/Nächte
++ Personen: 1 · Zimmer: 1
++ Budget gesamt: offen
++ Bedürfnisse: keine angegeben</pre><button type="button" class="btn-ghost">Copier la fiche de recherche</button></details></div><div data-anker="erfahrung.wirt"><section class="kp" data-anker="erfahrung.karte"><h3 class="kp-h"><span>Expérience</span></h3><div class="sm-stumm" data-anker="erfahrun … [HTML tronque]
+
+ ❯ src/modules/unterkunft/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx:97:60
+     95|   ]) {
+     96|     it(`« ${allemand} » sort traduit, pas en allemand`, () => {
+     97|       expect(HTML, "le mot allemand est encore peint").not.toContain(a…
+       |                                                            ^
+     98|       expect(HTML, "la traduction n'arrive pas a l'ecran").toContain(f…
+     99|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/21]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx > SIM5 X16-LANG · la decision Unterkunft parle la langue choisie > « Preis pro Nacht unbekannt » sort traduit, pas en allemand
+AssertionError: le mot allemand est encore peint: expected '<div class="uke" data-anker="unterkun…' not to contain 'Preis pro Nacht unbekannt'
+
+- Expected
++ Received
+
+- Preis pro Nacht unbekannt
++ <div class="uke" data-anker="unterkunft-entscheidung"><div class="uke-kopf"><h3 class="uke-titel">Décision de logement</h3><span class="hint">Par salarié et mission planifiée : besoin, économie et urgence avec leur formule. Rien n&#x27;est réservé.</span></div><section class="uke-param" data … [HTML tronque]
++ Anreise: 2099-10-05 · Abreise: 2099-10-09 · 4 Nacht/Nächte
++ Personen: 1 · Zimmer: 1
++ Budget gesamt: offen
++ Bedürfnisse: keine angegeben</pre><button type="button" class="btn-ghost">Copier la fiche de recherche</button></details></div><div data-anker="erfahrung.wirt"><section class="kp" data-anker="erfahrung.karte"><h3 class="kp-h"><span>Expérience</span></h3><div class="sm-stumm" data-anker="erfahrun … [HTML tronque]
+
+ ❯ src/modules/unterkunft/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx:97:60
+     95|   ]) {
+     96|     it(`« ${allemand} » sort traduit, pas en allemand`, () => {
+     97|       expect(HTML, "le mot allemand est encore peint").not.toContain(a…
+       |                                                            ^
+     98|       expect(HTML, "la traduction n'arrive pas a l'ecran").toContain(f…
+     99|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/21]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx > SIM5 X16-LANG · la decision Unterkunft parle la langue choisie > « 5 Tage − 1 = 4 Nächte » sort en francais, nombres compris
+AssertionError: expected '<div class="uke" data-anker="unterkun…' not to contain '5 Tage − 1 = 4 Nächte'
+
+- Expected
++ Received
+
+- 5 Tage − 1 = 4 Nächte
++ <div class="uke" data-anker="unterkunft-entscheidung"><div class="uke-kopf"><h3 class="uke-titel">Décision de logement</h3><span class="hint">Par salarié et mission planifiée : besoin, économie et urgence avec leur formule. Rien n&#x27;est réservé.</span></div><section class="uke-param" data … [HTML tronque]
++ Anreise: 2099-10-05 · Abreise: 2099-10-09 · 4 Nacht/Nächte
++ Personen: 1 · Zimmer: 1
++ Budget gesamt: offen
++ Bedürfnisse: keine angegeben</pre><button type="button" class="btn-ghost">Copier la fiche de recherche</button></details></div><div data-anker="erfahrung.wirt"><section class="kp" data-anker="erfahrung.karte"><h3 class="kp-h"><span>Expérience</span></h3><div class="sm-stumm" data-anker="erfahrun … [HTML tronque]
+
+ ❯ src/modules/unterkunft/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx:105:22
+    103|   // gabarit NU est la clef, et les nombres reviennent apres la traduc…
+    104|   it("« 5 Tage − 1 = 4 Nächte » sort en francais, nombres compris", ()…
+    105|     expect(HTML).not.toContain("5 Tage − 1 = 4 Nächte");
+       |                      ^
+    106|     expect(HTML).toContain("5 jours − 1 = 4 nuits");
+    107|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/21]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx > SIM5 X16-LANG · la decision Unterkunft parle la langue choisie > « 5 Tage in Folge » sort en francais
+AssertionError: expected '<div class="uke" data-anker="unterkun…' not to contain '5 Tage in Folge'
+
+- Expected
++ Received
+
+- 5 Tage in Folge
++ <div class="uke" data-anker="unterkunft-entscheidung"><div class="uke-kopf"><h3 class="uke-titel">Décision de logement</h3><span class="hint">Par salarié et mission planifiée : besoin, économie et urgence avec leur formule. Rien n&#x27;est réservé.</span></div><section class="uke-param" data … [HTML tronque]
++ Anreise: 2099-10-05 · Abreise: 2099-10-09 · 4 Nacht/Nächte
++ Personen: 1 · Zimmer: 1
++ Budget gesamt: offen
++ Bedürfnisse: keine angegeben</pre><button type="button" class="btn-ghost">Copier la fiche de recherche</button></details></div><div data-anker="erfahrung.wirt"><section class="kp" data-anker="erfahrung.karte"><h3 class="kp-h"><span>Expérience</span></h3><div class="sm-stumm" data-anker="erfahrun … [HTML tronque]
+
+ ❯ src/modules/unterkunft/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx:110:22
+    108|
+    109|   it("« 5 Tage in Folge » sort en francais", () => {
+    110|     expect(HTML).not.toContain("5 Tage in Folge");
+       |                      ^
+    111|     expect(HTML).toContain("5 jours consécutifs");
+    112|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/21]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx > SIM5 X16-LANG · la decision Unterkunft parle la langue choisie > le motif du dossier, qui porte lui aussi un nombre, sort en francais
+AssertionError: expected '<div class="uke" data-anker="unterkun…' not to contain 'Tage in Folge täglich hin und zurück'
+
+- Expected
++ Received
+
+- Tage in Folge täglich hin und zurück
++ <div class="uke" data-anker="unterkunft-entscheidung"><div class="uke-kopf"><h3 class="uke-titel">Décision de logement</h3><span class="hint">Par salarié et mission planifiée : besoin, économie et urgence avec leur formule. Rien n&#x27;est réservé.</span></div><section class="uke-param" data … [HTML tronque]
++ Anreise: 2099-10-05 · Abreise: 2099-10-09 · 4 Nacht/Nächte
++ Personen: 1 · Zimmer: 1
++ Budget gesamt: offen
++ Bedürfnisse: keine angegeben</pre><button type="button" class="btn-ghost">Copier la fiche de recherche</button></details></div><div data-anker="erfahrung.wirt"><section class="kp" data-anker="erfahrung.karte"><h3 class="kp-h"><span>Expérience</span></h3><div class="sm-stumm" data-anker="erfahrun … [HTML tronque]
+
+ ❯ src/modules/unterkunft/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx:117:22
+    115|   // meme defaut, a un deuxieme endroit du meme ecran.
+    116|   it("le motif du dossier, qui porte lui aussi un nombre, sort en fran…
+    117|     expect(HTML).not.toContain("Tage in Folge täglich hin und zurück");
+       |                      ^
+    118|     // L'apostrophe sort echappee (`&#x27;`) : on lit un morceau qui n…
+    119|     // porte pas, plutot que de mesurer l'echappement de React.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/21]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx > SIM5 X16-LANG · la decision Unterkunft parle la langue choisie > la fiche de recherche ne garde pas « Budget gesamt: offen »
+AssertionError: expected '<div class="uke" data-anker="unterkun…' not to contain 'Budget gesamt: offen'
+
+- Expected
++ Received
+
++ <div class="uke" data-anker="unterkunft-entscheidung"><div class="uke-kopf"><h3 class="uke-titel">Décision de logement</h3><span class="hint">Par salarié et mission planifiée : besoin, économie et urgence avec leur formule. Rien n&#x27;est réservé.</span></div><section class="uke-param" data … [HTML tronque]
++ Anreise: 2099-10-05 · Abreise: 2099-10-09 · 4 Nacht/Nächte
++ Personen: 1 · Zimmer: 1
+  Budget gesamt: offen
++ Bedürfnisse: keine angegeben</pre><button type="button" class="btn-ghost">Copier la fiche de recherche</button></details></div><div data-anker="erfahrung.wirt"><section class="kp" data-anker="erfahrung.karte"><h3 class="kp-h"><span>Expérience</span></h3><div class="sm-stumm" data-anker="erfahrun … [HTML tronque]
+
+ ❯ src/modules/unterkunft/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx:127:22
+    125|   // est composee, pour que le texte lu et le texte copie soient le me…
+    126|   it("la fiche de recherche ne garde pas « Budget gesamt: offen »", ()…
+    127|     expect(HTML).not.toContain("Budget gesamt: offen");
+       |                      ^
+    128|     expect(HTML).toContain("Budget total : non fixé");
+    129|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/21]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx > SIM5 X16-LANG · l'efficacite Fuhrpark parle la langue choisie > « keine Panne » sort traduit
+AssertionError: expected '<div class="kf-item-g kf-effizienz" d…' not to contain 'keine Panne'
+
+Expected: "keine Panne"
+Received: "<div class="kf-item-g kf-effizienz" data-anker="fp.effizienz"><div class="kf-item-z"><span class="kf-chip orange">Efficacité: vérifier</span><span class="fns mono">-20 points</span><span class="fns">keine Panne</span><span class="fns">kaum genutzt (12 % der Tage)</span></div></div>"
+
+ ❯ src/modules/unterkunft/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx:134:25
+    132| describe("SIM5 X16-LANG · l'efficacite Fuhrpark parle la langue choisi…
+    133|   it("« keine Panne » sort traduit", () => {
+    134|     expect(HTML_FZ).not.toContain("keine Panne");
+       |                         ^
+    135|     expect(HTML_FZ).toContain("aucune panne");
+    136|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/21]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx > SIM5 X16-LANG · l'efficacite Fuhrpark parle la langue choisie > « kaum genutzt (12 % der Tage) » sort traduit, son pourcentage garde
+AssertionError: expected '<div class="kf-item-g kf-effizienz" d…' not to contain 'kaum genutzt'
+
+Expected: "kaum genutzt"
+Received: "<div class="kf-item-g kf-effizienz" data-anker="fp.effizienz"><div class="kf-item-z"><span class="kf-chip orange">Efficacité: vérifier</span><span class="fns mono">-20 points</span><span class="fns">keine Panne</span><span class="fns">kaum genutzt (12 % der Tage)</span></div></div>"
+
+ ❯ src/modules/unterkunft/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx:139:25
+    137|
+    138|   it("« kaum genutzt (12 % der Tage) » sort traduit, son pourcentage g…
+    139|     expect(HTML_FZ).not.toContain("kaum genutzt");
+       |                         ^
+    140|     expect(HTML_FZ).toContain("peu utilisé (12 % des jours)");
+    141|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/21]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js > SIM5 X16-LANG · le dictionnaire porte ce que l'ecran demande > « LEISTUNGSNACHWEISE & RECHNUNG » se dit dans les cinq langues
+ FAIL  src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js > SIM5 X16-LANG · le dictionnaire porte ce que l'ecran demande > « KRAFTSTOFF & TANKBELEGE » se dit dans les cinq langues
+ FAIL  src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js > SIM5 X16-LANG · le dictionnaire porte ce que l'ecran demande > « Genehmigte Kraftstoff-Anfragen dieser Baustelle  » se dit dans les cinq langues
+ FAIL  src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js > SIM5 X16-LANG · le dictionnaire porte ce que l'ecran demande > « Das vom Einsatzleiter je Tag geplante Material — » se dit dans les cinq langues
+AssertionError: langues sans entree au dictionnaire: expected [ 'en', 'tr', 'pl', 'ro' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "en",
++   "tr",
++   "pl",
++   "ro",
++ ]
+
+ ❯ src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js:55:72
+     53|   for (const wort of [...POSTFACH, ...MOYENS]) {
+     54|     it(`« ${wort.slice(0, 48)} » se dit dans les cinq langues`, () => {
+     55|       expect(ohneEintrag(wort), "langues sans entree au dictionnaire")…
+       |                                                                        ^
+     56|     });
+     57|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/21]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js > SIM5 X16-LANG · le dictionnaire porte ce que l'ecran demande > « Entfernung unbekannt » se dit dans les cinq langues
+ FAIL  src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js > SIM5 X16-LANG · le dictionnaire porte ce que l'ecran demande > « Preis pro Nacht unbekannt » se dit dans les cinq langues
+ FAIL  src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js > SIM5 X16-LANG · le dictionnaire porte ce que l'ecran demande > « Fahrt oder Unterkunft unbekannt » se dit dans les cinq langues
+ FAIL  src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js > SIM5 X16-LANG · le dictionnaire porte ce que l'ecran demande > « Unterkunft bereits vorhanden » se dit dans les cinq langues
+ FAIL  src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js > SIM5 X16-LANG · le dictionnaire porte ce que l'ecran demande > « keine Panne » se dit dans les cinq langues
+AssertionError: langues sans entree au dictionnaire: expected [ 'fr', 'en', 'tr', 'pl', 'ro' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "fr",
++   "en",
++   "tr",
++   "pl",
++   "ro",
++ ]
+
+ ❯ src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js:55:72
+     53|   for (const wort of [...POSTFACH, ...MOYENS]) {
+     54|     it(`« ${wort.slice(0, 48)} » se dit dans les cinq langues`, () => {
+     55|       expect(ohneEintrag(wort), "langues sans entree au dictionnaire")…
+       |                                                                        ^
+     56|     });
+     57|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/21]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js > SIM5 X16-LANG · la valeur peinte est une clef > fahrtKosten sans distance rend « Entfernung unbekannt », et c'est une clef
+AssertionError: expected [ 'fr', 'en', 'tr', 'pl', 'ro' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "fr",
++   "en",
++   "tr",
++   "pl",
++   "ro",
++ ]
+
+ ❯ src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js:74:35
+     72|       regeln: { fahrtRegel: "km_satz", kmSatzEuro: 0.3 } });
+     73|     expect(f.formel).toBe("Entfernung unbekannt");
+     74|     expect(ohneEintrag(f.formel)).toEqual([]);
+       |                                   ^
+     75|   });
+     76|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/21]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js > SIM5 X16-LANG · la valeur peinte est une clef > unterkunftKosten sans prix rend « Preis pro Nacht unbekannt », et c'est une clef
+AssertionError: expected [ 'fr', 'en', 'tr', 'pl', 'ro' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "fr",
++   "en",
++   "tr",
++   "pl",
++   "ro",
++ ]
+
+ ❯ src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js:80:35
+     78|     const u = unterkunftKosten({ naechte: 4, preisProNachtEuro: null }…
+     79|     expect(u.formel).toBe("Preis pro Nacht unbekannt");
+     80|     expect(ohneEintrag(u.formel)).toEqual([]);
+       |                                   ^
+     81|   });
+     82|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/21]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js > SIM5 X16-LANG · la valeur peinte est une clef > ersparnisRechnen sans les deux cotes rend sa phrase, et c'est une clef
+AssertionError: expected [ 'fr', 'en', 'tr', 'pl', 'ro' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "fr",
++   "en",
++   "tr",
++   "pl",
++   "ro",
++ ]
+
+ ❯ src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js:86:35
+     84|     const e = ersparnisRechnen({ fahrtEuro: null, unterkunftEuro: null…
+     85|     expect(e.formel).toBe("Fahrt oder Unterkunft unbekannt");
+     86|     expect(ohneEintrag(e.formel)).toEqual([]);
+       |                                   ^
+     87|   });
+     88|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/21]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js > SIM5 X16-LANG · la valeur peinte est une clef > fahrzeugEffizienz sans panne rend « keine Panne », et c'est une clef
+AssertionError: expected [ 'fr', 'en', 'tr', 'pl', 'ro' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "fr",
++   "en",
++   "tr",
++   "pl",
++   "ro",
++ ]
+
+ ❯ src/modules/unterkunft/__tests__/sim5-x16-lang-die-worte-ohne-eintrag.test.js:94:32
+     92|     const grund = e.punkte.map((p) => p.grund).find((g) => g === "kein…
+     93|     expect(grund, "le critere « aucune panne » n'est pas joue").toBe("…
+     94|     expect(ohneEintrag(grund)).toEqual([]);
+       |                                ^
+     95|   });
+     96| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/21]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  21 failed | 1 passed (22)
+   Start at  21:00:25
+   Duration  10.36s (transform 7.17s, setup 3.41s, import 6.15s, tests 118ms, environment 0ms)
+

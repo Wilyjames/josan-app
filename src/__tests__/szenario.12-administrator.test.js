@@ -138,12 +138,12 @@ describe("Szenario 12A — Administrator : la maintenance, seul", () => {
     // ⑬ remise à zéro des tableaux de bord — AVEC sauvegarde préalable
     const lnVorher = await lnRepository.list();
     expect(lnVorher[`${TAG}|0|0`], "avant : le LN est là").toBeTruthy();
-    await dashboardsZuruecksetzen({ wer: ADMIN, grund: "Jahreswechsel" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: ADMIN, grund: "Jahreswechsel" });
     const sicherung = await letztesResetBackup();
     expect(sicherung, "⑬ une sauvegarde a été prise AVANT d'effacer").toBeTruthy();
 
     // …et elle s'annule
-    await letztesResetBackupWiederherstellen();
+    await letztesResetBackupWiederherstellen({ rolle: "master" });
     const lnNachher = await lnRepository.list();
     expect(lnNachher[`${TAG}|0|0`], "…la remise à zéro est réversible").toBeTruthy();
 
@@ -166,7 +166,7 @@ describe("Szenario 12A — Administrator : la maintenance, seul", () => {
     // (blancs compris refusés) et le nom RÉEL de la personne, comme la remise
     // à zéro globale. Le scénario les fournit ; ce qu'il mesure ici — « la
     // purge n'emporte aucune donnée métier » — ne change pas.
-    await adminProtokolleLoeschen({ wer: "Romuald Wilfrid Nya", grund: "Ende der Abnahme" });
+    await adminProtokolleLoeschen({ rolle: "master",  wer: "Romuald Wilfrid Nya", grund: "Ende der Abnahme" });
     const lnNachPurge = await lnRepository.list();
     expect(lnNachPurge[`${TAG}|0|0`], "⑮ la purge n'emporte AUCUNE donnée métier").toBeTruthy();
     const wochen = await sGet(`plan:week:${TAG}`, null);
@@ -245,7 +245,7 @@ describe("Szenario 12B — Administrator × Mitarbeiter : réparer", () => {
     // ⑬ purge des binaires anciens — les données métier restent
     await sSet("file:alt-1", { data: "x", ts: "2020-01-01" });
     // Q3 (03.09) : motif obligatoire et nom réel — voir ⑮ plus haut.
-    await adminProtokolleLoeschen({ wer: "Romuald Wilfrid Nya", grund: "Ende der Abnahme" });
+    await adminProtokolleLoeschen({ rolle: "master",  wer: "Romuald Wilfrid Nya", grund: "Ende der Abnahme" });
     lnState = await lnRepository.list();
     expect(lnState[`${TAG}|0|1`].fileId, "⑬ la purge épargne le métier").toBe("f-ln-14");
 
@@ -255,7 +255,7 @@ describe("Szenario 12B — Administrator × Mitarbeiter : réparer", () => {
     expect(backupPruefen(backup), "⑭ elle est jugée valable").toBeNull();
 
     // …et elle se restaure vraiment
-    await backupWiederherstellen(backup);
+    await backupWiederherstellen(backup, { rolle: "master" });
     const nachRestore = await lnRepository.list();
     expect(nachRestore[`${TAG}|0|1`].fileId, "la restauration remet bien le LN").toBe("f-ln-14");
 

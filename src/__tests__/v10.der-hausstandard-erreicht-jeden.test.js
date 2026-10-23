@@ -29,6 +29,7 @@
 //  traverse la lecture, et un choix personnel ne peut pas voyager.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb, bisMarke } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -71,7 +72,7 @@ describe("② un choix personnel ne voyage pas", () => {
   it("setUi n'écrit plus dans le magasin partagé", () => {
     const i = APP.indexOf("const setUi=(v)=>{");
     expect(i, "la fonction setUi doit exister").toBeGreaterThan(0);
-    const corps = APP.slice(i, i + 200);
+    const corps = koerperAb(APP, i);
     expect(corps).toContain("lokaleAnzeigeSchreiben(v)");
     expect(corps, "un geste d'affichage personnel ne touche pas app:ui")
       .not.toContain('spiegelSchreiben("app:ui"');
@@ -82,7 +83,7 @@ describe("② un choix personnel ne voyage pas", () => {
     expect(ecritures, "une seule écriture de app:ui dans tout le fichier").toBe(1);
     const j = APP.indexOf("const setUiStandard=");
     expect(j).toBeGreaterThan(0);
-    expect(APP.slice(j, j + 260)).toContain('spiegelSchreiben("app:ui"');
+    expect(koerperAb(APP, j)).toContain('spiegelSchreiben("app:ui"');
   });
 
   it("le filtre retire bien les cinq champs d'affichage, et garde le standard", () => {

@@ -384,8 +384,18 @@ const objekt = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : nul
  *  n'est pas une quantite : il est refuse, pas rabote. */
 export function zahlVon(v) {
   if (v === true || v === false) return null;
-  const s = txt(v).replace(",", ".");
+  let s = txt(v);
   if (!s) return null;
+  // DEFAUTS S071-3, S071-4 et S075-4 — LE POINT DES MILLIERS.
+  // On ne remplacait que la PREMIERE virgule : « 1.234,5 » devenait
+  // « 1.234.5 », donc NaN, donc une quantite effacee sans un mot, et
+  // « 1.500 » se lisait 1,5. En allemand le point groupe les milliers par
+  // TROIS, et la virgule seule porte les decimales :
+  //   · une virgule presente → les points sont des milliers, on les ote ;
+  //   · sinon, un groupage strict (1.000, 1.234, 1.000.000) → milliers ;
+  //   · tout autre point (8.5, 0.1) reste une decimale.
+  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+  else if (/^-?\d{1,3}(?:\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
   const n = Number(s);
   return Number.isFinite(n) && n >= 0 ? n : null;
 }
@@ -738,10 +748,16 @@ export function gemeldetTabelle(gemeldet) {
     if (!o) continue;
     const artikel = txt(o.artikel).toLowerCase();
     if (!artikel) continue;
+    // DEFAUT S071-6 — `Map.set` ECRASE, IL N ADDITIONNE PAS. Deux lignes
+    // declarees pour le MEME article — deux releves de la Sakra, un ajout
+    // apres coup — ne gardaient que la DERNIERE : la quantite declaree
+    // passait de 4 + 2 a 2, et la remarque du Nachweis sous-declarait au
+    // donneur d ordre. Deux lignes du meme article sont deux quantites du
+    // meme article : elles s additionnent, pour `menge` comme pour `meter`.
     const m = zahlVon(o.menge);
-    if (m != null) mengen.set(artikel, m);
+    if (m != null) mengen.set(artikel, (mengen.get(artikel) || 0) + m);
     const mt = zahlVon(o.meter);
-    if (mt != null) meter.set(artikel, mt);
+    if (mt != null) meter.set(artikel, (meter.get(artikel) || 0) + mt);
   }
   return { mengen, meter };
 }
@@ -827,7 +843,10 @@ function mitZusatz(kern, m) {
  *     la ligne deborde dans la remarque (clause 239). Les deux quantites ne
  *     s'additionnent PAS : ce sont deux articles, et un total invente serait
  *     facture ;
- *   · `unbekannter_artikel` — l'article n'est pas au catalogue.
+ *   · `unbekannter_artikel` — l'article n'est pas au catalogue ;
+ *   · `ohne_menge` — l'article A une colonne dans ce gabarit, mais sa
+ *     quantite est inconnue (defaut S071-7 : ce cas portait « ohne_spalte »,
+ *     donc un motif qui accusait le formulaire au lieu de la quantite).
  */
 export function spaltenAmTag({ vorlage, material, tag, gemeldet } = {}) {
   const v = vorlageVon(vorlage);
@@ -860,10 +879,15 @@ export function spaltenAmTag({ vorlage, material, tag, gemeldet } = {}) {
       ziel.artikel = art.id;
       continue;
     }
+    // DEFAUT S071-7 — UN MOTIF QUI SE TROMPE DE MANQUE. Un article qui a
+    // BIEN une colonne dans ce gabarit mais dont la quantite est inconnue
+    // tombait ici avec le motif « ohne_spalte » : l ecran annoncait que le
+    // formulaire n a pas de case, alors que c est la quantite qui manque. Le
+    // motif nomme ce qui manque VRAIMENT.
     nurBemerkung.push({
       artikel: z.artikel,
-      grund: art ? "ohne_spalte" : "unbekannter_artikel",
-      spalte: null,
+      grund: ziel ? "ohne_menge" : (art ? "ohne_spalte" : "unbekannter_artikel"),
+      spalte: ziel ? ziel.id : null,
       text: postenText(z, { gemeldet: gem, gemeldetMeter: gemM, vorlage: v }),
     });
   }
@@ -917,13 +941,24 @@ export function bemerkungBefund({ vorlage, material, tag, gemeldet, freitext } =
   for (const roh of liste(material)) {
     const z = bestellungLesen(roh);
     if (!z) continue;
-    if (!z.von || !z.bis) {
-      offen.push({ feld: "material.zeitraum", artikel: z.artikel, grund: "Für diese Bestellung fehlt der Zeitraum" });
-      continue;
-    }
-    if (!z.modus) {
-      offen.push({ feld: "material.modus", artikel: z.artikel, grund: "Für diese Bestellung fehlt die Art: Aufenthalt oder täglich" });
-      continue;
+    // DEFAUTS S072-1 et S071-8 — LA REMARQUE ET LA COLONNE LISAIENT DEUX
+    // REGLES DIFFERENTES. `istAmTag` tient le materiel pour PRESENT des qu un
+    // statut est pose pour CE jour (`statusProTag[t]`), meme sans periode ni
+    // mode : `spaltenAmTag` remplissait donc la colonne. Ici, les gardes
+    // von/bis/modus passaient AVANT cette question, envoyaient la commande
+    // dans `offen` et ne l ecrivaient JAMAIS dans la remarque. Le document
+    // partait avec une colonne remplie et une remarque qui l ignorait, sur
+    // le meme materiel. Un statut pose pour le jour repond donc d abord.
+    const statusGesetzt = !!(z.statusProTag && z.statusProTag[t]);
+    if (!statusGesetzt) {
+      if (!z.von || !z.bis) {
+        offen.push({ feld: "material.zeitraum", artikel: z.artikel, grund: "Für diese Bestellung fehlt der Zeitraum" });
+        continue;
+      }
+      if (!z.modus) {
+        offen.push({ feld: "material.modus", artikel: z.artikel, grund: "Für diese Bestellung fehlt die Art: Aufenthalt oder täglich" });
+        continue;
+      }
     }
     // Hors periode : ce materiel n'est PAS la ce jour-la, et il ne s'ecrit pas.
     if (!istAmTag(z, t)) continue;
@@ -956,10 +991,19 @@ export function bemerkungBefund({ vorlage, material, tag, gemeldet, freitext } =
 
   if (!posten.length) return { text: "", posten: [], statusse: [], ausgelassen, offen };
   const ft = txt(freitext);
+  // DEFAUTS S072-2, S072-3 et S072-4 — UN STATUT ECRIT EN FIN SE LIT COMME
+  // COMMUN A TOUS. `statusse` n enregistre que les statuts NON VIDES : un
+  // « Aufbau » melange a des postes decides SANS statut (`OHNE_STATUS`)
+  // donnait `statusse.length === 1`, et le mot s imprimait UNE fois a la fin
+  // — « 1 x ATWS, 4 x Warnweste Aufbau » se lit comme si les deux etaient en
+  // Aufbau, contre la regle « un statut commun a tous s ecrit une fois en
+  // fin ». Il n est commun a tous que si TOUS les postes en portent un. Des
+  // qu un poste n en a pas, chaque statut s ecrit juste apres SA quantite.
+  const gemeinsam = statusse.length === 1 && postenStatus.every((x) => !!x);
   return {
-    text: (statusse.length > 1
-      ? [...posten.map((p, i) => (postenStatus[i] ? `${p} ${postenStatus[i]}` : p)), ...(ft ? [ft] : [])]
-      : [...posten, ...(ft ? [ft] : []), ...statusse]).join(", "),
+    text: (gemeinsam
+      ? [...posten, ...(ft ? [ft] : []), ...statusse]
+      : [...posten.map((p, i) => (postenStatus[i] ? `${p} ${postenStatus[i]}` : p)), ...(ft ? [ft] : [])]).join(", "),
     posten, statusse, ausgelassen, offen,
   };
 }
@@ -998,6 +1042,15 @@ export function pauseMinuten(von, bis) {
   const a = lire(von), b = lire(bis);
   if (a == null || b == null) return null;
   let dauer = b - a;
-  if (dauer <= 0) dauer += 24 * 60;
+  // DEFAUTS S071-1 et S071-2 — UNE FIN IDENTIQUE AU DEBUT N EST PAS UNE
+  // GARDE DE VINGT-QUATRE HEURES. `dauer <= 0` ajoutait un jour entier :
+  // « 07:00-07:00 », la faute de frappe courante, se lisait comme 24 h et
+  // rendait 60 minutes de pause. L en-tete de cette fonction promet `null`
+  // pour une duree inconnue, et c est ce que vaut une duree nulle : une
+  // pause supposee serait une heure de travail supposee. Le franchissement
+  // de minuit (fin STRICTEMENT avant le debut) reste traite comme avant —
+  // c est le cas courant du metier. Meme regle que `netMinutes` (lohn.js).
+  if (dauer === 0) return null;
+  if (dauer < 0) dauer += 24 * 60;
   return dauer > 10 * 60 ? 60 : 30;
 }

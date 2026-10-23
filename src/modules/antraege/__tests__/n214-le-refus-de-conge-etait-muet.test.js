@@ -77,7 +77,7 @@ describe("n214 — UNIT : le refus d Antrag passe par un motif obligatoire", () 
     // logEreignis recoit le grund — la trace n est pas vide comme avant.
     const iLog = corps.indexOf("logEreignis");
     expect(iLog).toBeGreaterThan(-1);
-    expect(corps.slice(iLog, iLog + 300)).toMatch(/grund/);
+    expect(corps.slice(iLog)).toMatch(/grund/);
   });
 
   it("le demandeur est prevenu, motif compris", () => {

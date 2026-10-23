@@ -222,7 +222,7 @@ describe("n°307 KETTE — deux sessions, le vrai magasin, les vrais lecteurs", 
     const a = sitzung("master"), b = sitzung("chefin");
     for (let i = 0; i < 6; i++) { await einTakt(a, REGEL_JETZT); await einTakt(b, REGEL_JETZT); }
     // Le VRAI Werksreset (backup.js) : l'annuaire fait partie de ce qu'il garde.
-    await dashboardsZuruecksetzen({ wer: "Banc n°307", grund: "preuve de chaîne" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Banc n°307", grund: "preuve de chaîne" });
     const fin = await sGet("state:dispoprofiles", null);
     expect(fin).not.toBeNull();
     // Les VRAIS lecteurs de roles.js, sur ce que le magasin rend :

@@ -83,9 +83,14 @@ describe("R12 — n°417 n'est repare que sur un des deux chemins", () => {
     for (const [id, nummer] of [["ma-anna", "B-A"], ["ma-bruno", "B-B"]])
       await fuhrparkRepository.fuehrerscheinSetzen(id, { nummer, klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "ma-anna", mitarbeiterName: "Anna", akteur: "Administrator" });
+    // BUGS-947 S137-8 : `zuordnen` horodate Anna a MAINTENANT, et la porte
+    // refuse desormais sans motif une releve qui commencerait AVANT ce
+    // jour-la (sans quoi la periode d Anna, fermee a son propre `von`, se
+    // recouvrait avec celle de Bruno). Ce que mesure la clause — l acteur de
+    // la FERMETURE — ne change pas : la releve part du jour meme.
     await fuhrparkRepository.zuordnungPeriodeSpeichern({
       fahrzeugId: f.id, mitarbeiterId: "ma-bruno", mitarbeiterName: "Bruno",
-      von: "2026-09-20", bis: "", akteur: "Einsatzleiter",
+      von: new Date().toISOString().slice(0, 10), bis: "", akteur: "Einsatzleiter",
     });
     const u = await fuhrparkRepository.uebersicht();
     const annas = u.zuordnungen.find((z) => z.fahrzeugId === f.id && z.mitarbeiterId === "ma-anna");

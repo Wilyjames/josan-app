@@ -108,6 +108,12 @@ const _roh = {
     const alt = await _roh.liste();
     const k = alt.find((x) => x.id === id);
     if (!k) throw new Error("Klärung nicht gefunden");
+    // 18.10.2026 · train 4 (famille Q20) — LA MÊME RÉPONSE REJOUÉE N'EST PAS
+    // UNE SECONDE RÉPONSE : le double clic réécrivait antwortTs, laissait une
+    // seconde ligne au journal et re-sonnait la LNB (mesuré par la course).
+    // Une AUTRE réponse, elle, reste une correction qui s'écrit.
+    if (k.status === "beantwortet" && clean(k.antwort) === clean(antwort))
+      return { ...k, unveraendert: true };
     const neu = { ...k, antwort: clean(antwort), antwortVon: akteur || "Einsatzleitung",
       antwortTs: new Date().toISOString(), status: "beantwortet" };
     await sSet(KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));

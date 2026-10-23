@@ -1,9 +1,9 @@
 {
- "erzeugtAm": "2026-10-14T23:02:50.938Z",
+ "erzeugtAm": "2026-10-23T10:39:32.585Z",
  "quelle": "scripts/v10/gardes/flex-zeilen-sweep.mjs",
  "vokabular": {
-  "reihen": 467,
-  "wachsend": 260,
+  "reihen": 469,
+  "wachsend": 261,
   "festeBreiten": 12
  },
  "summe": {
@@ -13,7 +13,7 @@
   "festeBreite": 0,
   "nichtGelesen": 7,
   "dateien": 1,
-  "gelesene": 214
+  "gelesene": 222
  },
  "proDatei": {
   "src/modules/smart/components/DossierSchirm.jsx": 1
@@ -22,7 +22,7 @@
   {
    "art": "ohne_boden",
    "datei": "src/modules/smart/components/DossierSchirm.jsx",
-   "zeile": 386,
+   "zeile": 407,
    "reihe": "ds-zeile",
    "spalte": "ds-text",
    "knoepfe": 1,

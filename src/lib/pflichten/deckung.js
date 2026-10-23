@@ -67,6 +67,7 @@
 //  CE FICHIER EST PUR : aucune I/O, aucun React, aucun `Date.now()` implicite.
 // ============================================================
 import { NICHT_GEMESSEN } from "../entscheidungen.js";
+import { berlinTag } from "../dates.js";
 import { PFLICHT_ART, FAELLIG_NACHHER } from "./registre.js";
 import { ERWARTUNG_STAND } from "../../modules/ln/postfach.js";
 
@@ -645,7 +646,19 @@ export function pflichtenQuellen(deckungen, { jetzt = null } = {}) {
     : (deckungen && Array.isArray(deckungen.liste)) ? deckungen.liste : null;
   if (liste === null) return { pflichtVorEinsatz: null };
   const moment = jetzt instanceof Date && !Number.isNaN(jetzt.getTime()) ? jetzt : new Date();
-  const heute = moment.toISOString().slice(0, 10);
+  // ------------------------------------------------------------
+  //  S076-1 (BUGS-947) — « AUJOURD HUI » ETAIT LE JOUR UTC.
+  //
+  //  `toISOString().slice(0, 10)` rend le jour de Greenwich. Entre 00:00 et
+  //  02:00 a Berlin, c est encore la veille : une periode commencee HIER
+  //  (von = 2026-10-07, releve le 08.10 a 00:30 a Berlin) n etait pas `< heute`
+  //  et restait dans `pflichtVorEinsatz` — la file d avant-depart reclamait une
+  //  preuve pour une affectation DEJA commencee, et le vrai manque du jour se
+  //  noyait dedans.
+  //  `berlinTag` nomme Europe/Berlin explicitement : la correction ne depend pas
+  //  du fuseau de la machine qui fait tourner le code.
+  // ------------------------------------------------------------
+  const heute = berlinTag(moment);
   const out = [];
   for (const x of liste) {
     const d = x && x.deckung ? x.deckung : null;

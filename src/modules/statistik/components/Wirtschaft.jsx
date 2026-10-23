@@ -36,7 +36,10 @@ import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { euro, clean, prozent } from "../../../lib/format.js";
+import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
+// BUGS-947 · S189-3 : le mois d'un instant À BERLIN. `lib/dates.js` le rend
+// par Intl (l'heure d'été se déplace, un décalage écrit à la main mentirait).
+import { berlinTag } from "../../../lib/dates.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { befundRepository } from "../befunde.js";
@@ -44,7 +47,7 @@ import {
   erloesStufenJeBaustelle, lueckenJeBaustelle, vollstaendigkeit, defizitUrteil,
   herkunft, betragWort, beitragsRangliste, vergleichsReferenz, VERGLEICH_NENNER,
   NENNER_WORT, reihen, REIHEN_ACHSEN, budgetAbweichung, szenarioRechnen,
-  ursacheArt, befundFehler, doppelVerdacht,
+  ursacheArt, befundFehler, doppelVerdacht, nennerWert,
 } from "../wirtschaft.js";
 
 /** Les profils qui peuvent PORTER un Befund (koordination/logic.js#KOORD_ROLLEN,
@@ -129,7 +132,7 @@ export default function Wirtschaft({ ctx }) {
 }
 
 function WirtschaftInhalt({ ctx }) {
-  const { rentab, toast, drole } = ctx;
+  const { rentab, toast, drole, anker } = ctx;
   const { geld, res } = rentab;
   // `Array.isArray` et non `res.zeilen || []` : un repli muet transforme une
   // absence de mesure en liste vide, et l'écran se met alors à dire « aucune
@@ -148,6 +151,22 @@ function WirtschaftInhalt({ ctx }) {
   const [nenner, setNenner] = useState("einsatztag");
   const [achse, setAchse] = useState("monat");
   const zeile = zeilen.find((r) => r.baustelle === sel) || zeilen[0] || null;
+  // ============================================================
+  //  BUGS-947 · S188-7 / S188-8 — L'ÉCRAN REGARDAIT DEUX BAUSTELLEN À LA FOIS.
+  //
+  //  `sel` est posé UNE SEULE FOIS, dans l'initialisateur de `useState` : au
+  //  tout premier rendu, quand `zeilen` peut encore être vide (la
+  //  Rentabilität n'a pas répondu) ou porter d'autres chantiers qu'après un
+  //  changement de période. `zeile`, lui, retombe sur `zeilen[0]`. Les deux
+  //  divergeaient alors, et tout ce qui filtrait par `sel` — les doublons,
+  //  les séries, la liste des Befunde — parlait d'une AUTRE Baustelle que les
+  //  chiffres affichés. Pire : `befundAnlegen` posait `baustelle: ''` (ou un
+  //  nom périmé) sur un constat dont le `vorherWert` venait de `zeile`.
+  //
+  //  Un écran, une Baustelle : celle que les chiffres montrent. `selEff` est
+  //  cette seule autorité, et `sel` ne sert plus qu'au choix de l'homme.
+  // ============================================================
+  const selEff = zeile ? zeile.baustelle : "";
 
   /* ---------- ③ LES TROIS NIVEAUX ---------- */
   const stufen = useMemo(
@@ -169,9 +188,9 @@ function WirtschaftInhalt({ ctx }) {
 
   /* ---------- ④ QUI PÈSE, SANS DOUBLE COMPTAGE ---------- */
   const doppelt = useMemo(() => {
-    const eigene = kostenPositionen.filter((k) => k && clean(k.baustelle) === clean(sel));
+    const eigene = kostenPositionen.filter((k) => k && clean(k.baustelle) === clean(selEff));
     return doppelVerdacht(eigene);
-  }, [kostenPositionen, sel]);
+  }, [kostenPositionen, selEff]);
 
   const beitraege = useMemo(() => {
     if (!zeile) return { rang: [], gedeckt: 0, ungedeckt: null, doppeltVermieden: 0 };
@@ -185,7 +204,16 @@ function WirtschaftInhalt({ ctx }) {
     }
     // Un écart au comparable est une HYPOTHÈSE, toujours (corrélation).
     if (vergleich && vergleich.vergleichbar && vergleich.abweichung > 0) {
-      const nennerW = zeile[nenner === "schicht" ? "anzahl" : "tage"] || 0;
+      // BUGS-947 · S189-1 — LE MONTANT MULTIPLIAIT TOUJOURS PAR DES JOURS.
+      // L'écart rendu par `vergleichsReferenz` est PAR UNITÉ DU NENNER choisi
+      // (par Einsatztag, par Schicht, par 100 € d'Erlös, ou absolu). Cette
+      // ligne reprenait `tage` dès que le nenner n'était pas « schicht » :
+      // sur « je 100 € Erlös », l'écart par centaine d'euros se multipliait
+      // par un nombre de JOURS, et sur « absolut » l'écart se multipliait
+      // aussi — le chiffre proposé au Befund était faux d'un facteur
+      // quelconque. `nennerWert` est l'autorité du dénominateur, la même que
+      // celle qui a calculé l'écart : on la lit au lieu de la deviner.
+      const nennerW = nennerWert(zeile, vergleich.nenner) || 0;
       liste.push({ key: "ueber_median", art: "hypothese", belege: [],
         label: `${tt("Kosten")} ${NENNER_WORT[vergleich.nenner]}: `
           + `${euro(vergleich.eigen)} ${tt("gegen Median")} ${euro(vergleich.median)}`,
@@ -200,7 +228,9 @@ function WirtschaftInhalt({ ctx }) {
           .map((p) => ({ art: p.art, id: p.id })),
         deckt: ["erloes_fehlt"] });
     return beitragsRangliste({ luecke: zeile.gewinn < 0 ? zeile.gewinn : null, beitraege: liste });
-  }, [zeile, doppelt, vergleich, nenner, stufen]);
+    // S189-1 : `nenner` n'est plus lu ici — le dénominateur vient de
+    // `vergleich.nenner`, qui est déjà dans les dépendances.
+  }, [zeile, doppelt, vergleich, stufen]);
 
   /* ---------- ⑥ SÉRIES ET BUDGET ---------- */
   const qPj = useQuery({ queryKey: ["statistik", "projekte-budget"],
@@ -212,16 +242,43 @@ function WirtschaftInhalt({ ctx }) {
 
   const serie = useMemo(() => {
     const bew = [];
-    for (const f of forderungen)
-      if (clean(f.baustelle) === clean(sel) && f.von)
-        bew.push({ datum: String(f.von).slice(0, 10), art: "erloes_fakturiert",
-          betrag: f.offen, id: f.nr, quelle: "rechnungsregister" });
+    // ============================================================
+    //  BUGS-947 · S189-2 — « FAKTURIERT » PORTAIT LE RESTE À PAYER.
+    //
+    //  `f.offen` est ce qui reste DÛ, pas ce qui a été FACTURÉ. Une facture
+    //  à moitié encaissée entrait donc dans la série pour sa moitié, et une
+    //  facture soldée pour zéro : la courbe du facturé racontait l'impayé.
+    //  Le montant facturé est le `netto` du registre (`betrag` pour une
+    //  ligne saisie à la main), et l'encaissé est son `eingNetto` — il a sa
+    //  propre série, au lieu d'être soustrait en douce de la première.
+    //
+    //  CE QUI RESTE INCOMPLET, ET IL FAUT LE SAVOIR : `geld.forderungen` ne
+    //  porte QUE les créances ouvertes (`lib/geld.js` : `if(r.offen>0.005)`).
+    //  Une facture entièrement payée n'y figure pas du tout, donc elle reste
+    //  absente de la série. La réparation complète demande le registre
+    //  entier, qui est hors du périmètre de ce lot — signalé au rapport.
+    // ============================================================
+    for (const f of forderungen) {
+      if (clean(f.baustelle) !== clean(selEff) || !f.von) continue;
+      const datum = String(f.von).slice(0, 10);
+      const fakturiert = f.netto != null ? +f.netto
+        : (f.betrag != null ? +f.betrag : +f.offen || 0);
+      if (fakturiert > 0)
+        bew.push({ datum, art: "erloes_fakturiert",
+          betrag: Math.round(fakturiert * 100) / 100, id: f.nr,
+          quelle: "rechnungsregister" });
+      const eingegangen = +f.eingNetto || 0;
+      if (eingegangen > 0)
+        bew.push({ datum, art: "erloes_eingegangen",
+          betrag: Math.round(eingegangen * 100) / 100, id: f.nr,
+          quelle: "rechnungsregister" });
+    }
     for (const k of kostenPositionen)
-      if (clean(k.baustelle) === clean(sel) && k.datum)
+      if (clean(k.baustelle) === clean(selEff) && k.datum)
         bew.push({ datum: String(k.datum).slice(0, 10), art: "kosten",
           betrag: k.betrag, id: k.id, quelle: "kostenposition" });
     return reihen({ bewegungen: bew, achse });
-  }, [forderungen, kostenPositionen, sel, achse]);
+  }, [forderungen, kostenPositionen, selEff, achse]);
 
   /* ---------- ⑦ LE SIMULATEUR ---------- */
   const [sz, setSz] = useState({ naechte: "", preisNacht: "", fahrten: "", kostenJeFahrt: "",
@@ -243,13 +300,13 @@ function WirtschaftInhalt({ ctx }) {
   /* ---------- ⑧ LES BEFUNDE ---------- */
   const qB = useQuery({ queryKey: ["statistik", "befunde"], queryFn: () => befundRepository.liste() });
   const befunde = useMemo(
-    () => (Array.isArray(qB.data) ? qB.data : []).filter((b) => clean(b.baustelle) === clean(sel)),
-    [qB.data, sel]);
+    () => (Array.isArray(qB.data) ? qB.data : []).filter((b) => clean(b.baustelle) === clean(selEff)),
+    [qB.data, selEff]);
   const [form, setForm] = useState({ titel: "", besitzerRolle: "verwaltung", frist: "",
     nachweis: "", ausVergleich: false, belege: [], betrag: null });
   const [nachher, setNachher] = useState({});
 
-  const formKandidat = { ...form, baustelle: sel, ursacheArt: form.ausVergleich ? "hypothese"
+  const formKandidat = { ...form, baustelle: selEff, ursacheArt: form.ausVergleich ? "hypothese"
     : ursacheArt({ belege: form.belege }).art };
   const formFehler = befundFehler(formKandidat);
 
@@ -263,9 +320,25 @@ function WirtschaftInhalt({ ctx }) {
 
   const anlegen = async () => {
     try {
-      await befundRepository.befundAnlegen({ ...form, baustelle: sel,
+      // ============================================================
+      //  BUGS-947 · S189-3 — LE VERROU DU MOIS CLOS SAUTAIT EN SILENCE.
+      //
+      //  `res.ankerKey` est la clé FORMATÉE de la période : « 2026-09 » en
+      //  vue mensuelle, mais « 2026-W40 » par semaine et « 2026 » par année.
+      //  `slice(0,7)` en tirait « 2026-W0 » ou « 2026 » — et `monatsTor`
+      //  commence par `if (!/^\d{4}-\d{2}$/.test(monat)) return`. Hors de la
+      //  vue mensuelle, la garde du mois clos ne gardait donc RIEN, et le
+      //  Befund partait avec un mois inventé, qui empêchait ensuite sa propre
+      //  clôture de se juger.
+      //
+      //  Le mois se prend sur la DATE d'ancrage, pas sur son étiquette — et
+      //  à Berlin, nommé, parce qu'un instant proche de minuit appartient à
+      //  un autre jour selon le fuseau du lecteur.
+      // ============================================================
+      await befundRepository.befundAnlegen({ ...form, baustelle: selEff,
         vorherWert: zeile ? zeile.gewinn : null,
-        monat: String(res.ankerKey || "").slice(0, 7) }, akteur);
+        monat: berlinTag(anker || new Date()).slice(0, 7)
+          || String(res.ankerKey || "").slice(0, 7) }, akteur);
       setForm({ titel: "", besitzerRolle: "verwaltung", frist: "", nachweis: "",
         ausVergleich: false, belege: [], betrag: null });
       qB.refetch();
@@ -297,7 +370,10 @@ function WirtschaftInhalt({ ctx }) {
           <h2 className="wis-titel">{tt("Wirtschaft")}</h2>
           <label className="wis-wahl">
             <span className="wis-wahl-w">{tt("Baustelle")}</span>
-            <JosanWahl className="inp" value={sel} onChange={(e) => setSel(e.target.value)}
+            {/* S188-7 : le menu montre la Baustelle DONT LES CHIFFRES SONT
+                À L'ÉCRAN. Avec `sel`, il affichait un nom absent de la liste
+                (ou rien) pendant que la page chiffrait le premier chantier. */}
+            <JosanWahl className="inp" value={selEff} onChange={(e) => setSel(e.target.value)}
               data-anker="wirtschaft.baustelle-wahl">
               {zeilen.map((z) => (
                 <option key={z.baustelle} value={z.baustelle}>{z.baustelle}</option>
@@ -613,13 +689,22 @@ function WirtschaftInhalt({ ctx }) {
                       value={nachher[b.id] == null ? "" : nachher[b.id]}
                       onChange={(e) => setNachher((n) => ({ ...n, [b.id]: e.target.value }))}
                       data-anker="wirtschaft.befund.nachher" />
+                    {/* BUGS-947 · S189-4 — LE CHAMP PART ANALYSÉ, OU IL NE
+                        PART PAS. Le texte brut filait à la porte, qui
+                        lisait « 1.150,50 » comme 0 et enregistrait ce zéro
+                        comme la mesure d'après. `zahlAusDe` lit le clavier
+                        allemand ; ce qui n'est pas un nombre rend `null` et
+                        le bouton reste fermé, avec sa raison dans le
+                        titre — on ne convertit pas une absence en zéro. */}
                     <button type="button" className="btn-ghost wis-knopf"
-                      disabled={!clean(nachher[b.id])}
+                      disabled={zahlAusDe(nachher[b.id]) == null}
                       title={!clean(nachher[b.id])
                         ? tt("Ohne Ergebnis nachher ist die Wirkung nicht messbar")
-                        : tt("Befund abschließen und Vorher/Nachher festhalten")}
+                        : zahlAusDe(nachher[b.id]) == null
+                          ? tt("Keine Zahl — bitte z. B. 1.150,50 eingeben")
+                          : tt("Befund abschließen und Vorher/Nachher festhalten")}
                       onClick={() => ruf(() => befundRepository.befundAbschliessen({ id: b.id,
-                        nachherWert: nachher[b.id],
+                        nachherWert: zahlAusDe(nachher[b.id]),
                         grund: tt("Korrektur nachgewiesen: ") + b.nachweis, akteur }),
                         "Befund abgeschlossen.")}
                       data-anker="wirtschaft.befund.abschliessen">{tt("Abschließen")}</button>

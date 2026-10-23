@@ -229,11 +229,33 @@ export function verlaufFuerProbe({ eintraege = null, refs = null, zeitraum = nul
   const out = [];
   for (const e of eintraege) {
     if (!e || typeof e !== "object") continue;
+    // ------------------------------------------------------------
+    //  S040-5 (BUGS-947) — LA SOUS-CHAINE FAISAIT PASSER DES ETRANGERS.
+    //
+    //  Le rapprochement se faisait dans les DEUX sens par `includes`. Mesure
+    //  faite sur une copie, avec refs = ['A-9001'] : l entree de ref 'A-900'
+    //  passait (`c.includes(ref)`), et celle de ref '1' aussi. La ligne
+    //  « Verlauf » de l Audit-Probe se lisait alors `gedeckt: true` alors
+    //  qu AUCUNE entree pertinente n existait — et une couverture inventee est
+    //  pire qu une couverture absente : elle ferme la question.
+    //
+    //  CE QUI COMPTE DESORMAIS : le meme identifiant, exactement. Plus le cas
+    //  qui motivait la souplesse : un ref COMPOSE par la maison, « <cle>:<quoi> »
+    //  (c est la forme que `einweisungFuerProbe` ecrit juste au-dessus), dont le
+    //  segment de tete est la cle. Un separateur nomme, jamais une sous-chaine
+    //  flottante.
+    // ------------------------------------------------------------
     const ref = clean(e.ref);
-    const touche = (ref && cles.has(ref))
-      || [...cles].some((c) => ref && (ref.includes(c) || c.includes(ref)));
+    if (!ref) continue;
+    const kopf = ref.includes(":") ? ref.slice(0, ref.indexOf(":")) : "";
+    const touche = cles.has(ref) || (!!kopf && cles.has(kopf));
     if (!touche) continue;
     const jour = clean(e.ts || e.am || e.zeit).slice(0, 10);
+    // S040-5 ⒝ : une entree SANS date traversait la periode sans etre jugee.
+    //  Elle ne peut pas prouver qu un geste a eu lieu dans la periode demandee :
+    //  on ne la compte pas quand une periode est demandee. Sans periode, tout
+    //  compte — c est ce que dit l en-tete, et cela ne change pas.
+    if ((von || bis) && !jour) continue;
     if (von && jour && jour < von) continue;
     if (bis && jour && jour > bis) continue;
     out.push({ id: clean(e.id) || ref, ref, aktion: clean(e.aktion) || null });

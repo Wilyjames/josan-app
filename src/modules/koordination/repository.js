@@ -56,6 +56,9 @@ import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS,
   // `aufgabeStatusFehler` (todo/aufgabe.js) qui les consulte, avec les trois
   // règles neuves, pour que l'écran et la porte lisent le MÊME juge.
   aufgabePoseur,
+  // BUGS-947 S144-4 — les deux predicats reviennent ICI, en gardes
+  // FACULTATIVES : voir `todoOrganisation` et `todoLoeschen`.
+  darfAufgabeMelden, darfAufgabePruefen,
   // 04.09.2026 (14 h 25 / 14 h 32) - la cloche des trois lecteurs, et
   // l archive d un rapport (qui a le droit, et ce que l archive change).
   berichtGemeldetNotifs, darfBerichtArchivieren,
@@ -82,7 +85,7 @@ import { aufgabeStatusFehler, urteilRolle, anlagenVerbot, erinnerungsId }
 // 03.09.2026 — Renvoi #13 : `verlaufAkteur()` rejoint les imports. C'est la
 // MÊME source de personne que `logEreignis` consulte en dernier recours
 // (n°159) : la cloche et le journal nomment donc le même auteur, ou personne.
-import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
+import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkzeptiertNotif,
   aufgabeGeloeschtNotif,
@@ -122,7 +125,7 @@ async function ziehZurueck(id) {
  *  ne laisse rien derrière elle n'a pas eu lieu) — sans jamais faire
  *  échouer l'action métier. */
 async function spure(e) {
-  try { await logEreignis({ domaene: "koordination", ...e }); }
+  try { const lauf = logEreignis({ domaene: "koordination", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[koordination] Verlauf", err); }
 }
 
@@ -266,8 +269,18 @@ const kv = {
         ? t.unteraufgaben.filter((u) => u && clean(u.titel))
             .map((u) => ({ id: u.id || uid(), titel: clean(u.titel), erledigt: !!u.erledigt }))
         : ((bisher && bisher.unteraufgaben) || []),
-      besitzerRolle: t.besitzerRolle || null,
-      besitzerId: t.besitzerId || null,
+      // BUGS-947 S144-3 — QUATRE CHAMPS CONTREDISAIENT LE COMMENTAIRE DE LA
+      // PORTE. La regle du module, ecrite plus haut, est « ce que l'appelant
+      // ne NOMME pas est conserve » — c'est ce que fait `uebernehmen`, et ce
+      // que `besitzerName` fait juste en dessous. `besitzerRolle`,
+      // `besitzerId`, `refTabelle` et `refId` lisaient `t.x || null` : un
+      // appelant partiel (une file hors-ligne, un script, une porte deleguee
+      // qui ne renvoie que le statut) EFFACAIT donc le service porteur, la
+      // personne porteuse et le lien vers le fait d'origine. Une tache qui
+      // perd son besitzerRolle sort de la vue de son Abteilung et ne revient
+      // par aucun ecran.
+      besitzerRolle: uebernehmen("besitzerRolle", null),
+      besitzerId: uebernehmen("besitzerId", null),
       // Bloc 26 : le RESPONSABLE — une personne nommée, en plus du service.
       besitzerName: t.besitzerName !== undefined
         ? (clean(t.besitzerName) || null)
@@ -288,8 +301,10 @@ const kv = {
       gesetztVon: uebernehmen("gesetztVon", null),
       organisationStatus: uebernehmen("organisationStatus", null),
       organisationDeadline: uebernehmen("organisationDeadline", null),
-      refTabelle: t.refTabelle || null,
-      refId: t.refId || null,
+      // BUGS-947 S144-3 (suite) — le lien vers le fait d'origine se conserve
+      // lui aussi : c'est par lui qu'un Bericht retrouve ses taches.
+      refTabelle: uebernehmen("refTabelle", null),
+      refId: uebernehmen("refId", null),
       // ------------------------------------------------------------
       //  29.09.2026 — MISSION D2 (F6), concept update 8. SIX CHAMPS QUE LA
       //  PORTE JETAIT EN SILENCE.
@@ -513,7 +528,7 @@ const kv = {
   },
 
   /** Le porteur propose une organisation (deadline) → retour au demandeur. */
-  async todoOrganisation({ id, organisationDeadline, wer }) {
+  async todoOrganisation({ id, organisationDeadline, wer, rolle }) {
     const S = norm(await sGet(KOORD_KEY, null));
     const t = S.todos.find((x) => x.id === id);
     if (!t) throw new Error("Aufgabe nicht gefunden");
@@ -524,6 +539,28 @@ const kv = {
     // du demandeur n'est pas au porteur de l'effacer.
     if (t.organisationStatus === "akzeptiert")
       throw new Error("Organisation bereits akzeptiert — erst zurückziehen");
+    // ------------------------------------------------------------
+    //  BUGS-947 S144-4 — UNE TACHE CLOSE NE PREND PLUS D'ENGAGEMENT, ET LE
+    //  PORTEUR EST LE SEUL A S'ENGAGER.
+    //
+    //  ① LE STATUT. Cette porte ne regardait pas l'etat de la tache : une
+    //  tache `erledigt`, `geprueft`, `storniert` ou `verworfen` acceptait une
+    //  proposition d'organisation. Et elle ne la prenait pas pour rien — le
+    //  `status` deux lignes plus bas la laisse telle quelle, mais
+    //  `organisationStatus` passe a « vorgeschlagen » et une cloche part au
+    //  demandeur pour une tache qu'il a DEJA close. S'engager sur ce qui est
+    //  fini n'est pas un engagement.
+    //
+    //  ② LE ROLE, quand l'appelant le nomme. S'engager sur une echeance est
+    //  l'acte du PORTEUR : c'est lui que la Frist opposera (decision 22).
+    //  La garde suit l'idiome de la maison (`zielStatus`, `todoStatus`) :
+    //  facultative, donc aucun appelant existant ne change, et des que
+    //  l'ecran nomme sa rolle, seul le porteur — ou plus haut — propose.
+    // ------------------------------------------------------------
+    if (["erledigt", "geprueft", "storniert", "verworfen"].includes(t.status))
+      throw new Error("Diese Aufgabe ist abgeschlossen — keine Organisation mehr");
+    if (rolle !== undefined && rolle !== null && rolle !== "" && !darfAufgabeMelden(t, rolle))
+      throw new Error("Nur die zuständige Abteilung kann sich auf eine Frist festlegen");
     const status = t.status === "offen" ? "in_arbeit" : t.status;
     // « Proposer une organisation change le statut SANS trace au Verlauf »
     // (02.09.2026, agents). `todoStatus` inscrit { von, nach, wer, ts } à
@@ -672,6 +709,17 @@ const kv = {
     const S = norm(await sGet(KOORD_KEY, null));
     const t = S.todos.find((x) => x.id === id);
     if (!t) throw new Error("Aufgabe nicht gefunden");
+    // BUGS-947 S144-5 — ON N'ACCEPTE PAS CE QUI N'A PAS ETE PROPOSE.
+    // Cette porte ecrivait « akzeptiert » sur N'IMPORTE QUELLE tache, sans
+    // regarder s'il y avait une proposition a accepter. Une tache sans
+    // organisation devenait donc « acceptee », avec sa date d'acceptation et
+    // sa cloche au porteur — et, par decision 22, son `organisationDeadline`
+    // (vide) devenait la Frist OPPOSABLE, celle que le retard et le tri
+    // lisent. Un etat qui n'existe pas dans le cycle, atteint par une seule
+    // ligne. Le rejeu idempotent reste JUSTE EN DESSOUS, pour qu'un second
+    // clic sur une acceptation deja posee rende la tache au lieu de ce refus.
+    if (t.organisationStatus !== "akzeptiert" && t.organisationStatus !== "vorgeschlagen")
+      throw new Error("Kein Vorschlag");
     // « Accepter deux fois la meme organisation : rejeu non idempotent,
     // deuxieme notification » (02.09.2026, agents). A6 : le même fait, UNE
     // entrée. L'acceptation porte désormais SA date, posée une seule fois ;
@@ -707,6 +755,15 @@ const kv = {
     const S = norm(await sGet(KOORD_KEY, null));
     const t = S.todos.find((x) => x.id === id);
     if (!t) throw new Error("Aufgabe nicht gefunden");
+    // 17.10.2026 (BUGS-947 · train 4, D1) — LE MEME MOT REPOSE N'EST PAS UNE
+    // SECONDE PAROLE (la forme du Sakra-Kanal) : le meme texte du meme auteur
+    // dans les quatre secondes est un doigt qui a glisse, pas un rappel. On
+    // rend le fil tel quel ; au-dela de quatre secondes, reposer le meme mot
+    // est une relance voulue et passe.
+    const zwilling = (t.nachrichten || []).find((n) => n && n.text === nachricht
+      && (n.von || null) === (von || null)
+      && Math.abs(Date.now() - Date.parse(n.ts || 0)) < 4000);
+    if (zwilling) return t;
     const eintrag = { id: uid(), von: von || null, text: nachricht, ts: jetzt() };
     const neu = { ...t, nachrichten: [...(t.nachrichten || []), eintrag], updatedAt: jetzt() };
     await sSet(KOORD_KEY, { ...S, todos: S.todos.map((x) => x.id === id ? neu : x) });
@@ -729,7 +786,7 @@ const kv = {
     return neu;
   },
 
-  async todoLoeschen(id, grund) {
+  async todoLoeschen(id, grund, { rolle } = {}) {
     const S = norm(await sGet(KOORD_KEY, null));
     // « Supprimer une Aufgabe qui n'existe pas repond "fait", et sans aucune
     // trace » (02.09.2026, agents). Les trois portes voisines (todoStatus,
@@ -744,6 +801,17 @@ const kv = {
     // jamais la raison — et le délégant, prévenu par la cloche du renvoi #13,
     // apprenait qu'on avait jeté sa tâche sans savoir pourquoi.
     if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht");
+    // BUGS-947 S144-4 — ET QUI EFFACE UNE DELEGATION EST CELUI QUI L'A POSEE.
+    // Cette porte n'avait AUCUNE garde de droit : seul l'ecran decidait qui
+    // voit la corbeille, et une porte qu'un seul ecran garde n'est pas gardee
+    // (Q30/A1 — la doctrine que ce fichier applique partout ailleurs). Jeter
+    // la tache de quelqu'un d'autre efface aussi son histoire et sa
+    // Ruckmeldung. Meme idiome facultatif que ci-dessus : aucun appelant
+    // existant ne change, et des que l'appelant nomme sa rolle, seul le
+    // poseur — ou plus haut — jette. `darfAufgabePruefen` est exactement ce
+    // juge-la (« celui qui a donne la tache, ou plus haut »).
+    if (rolle !== undefined && rolle !== null && rolle !== "" && !darfAufgabePruefen(t, rolle))
+      throw new Error("Nur wer die Aufgabe gegeben hat, kann sie löschen");
     // 03.09.2026 — RENVOI #13 : QUI SUPPRIME N'EST PAS QUI PORTAIT.
     // La trace nommait `t.besitzerName || t.besitzerRolle` — le PORTEUR de
     // la tâche, c'est-à-dire celui qui la SUBIT — dans la colonne « qui a
@@ -811,7 +879,33 @@ const kv = {
         ? (z[feld] || standard)
         : (alt && alt[feld] != null ? alt[feld] : standard));
     const felder = {
-      periode: z.periode, datum: z.datum, titel: clean(z.titel),
+      // ------------------------------------------------------------
+      //  BUGS-947 S144-6 — REJETE : LE DEFAUT N'EST PAS ATTEIGNABLE PAR CETTE
+      //  PORTE, ET LA LIGNE AU-DESSOUS EST INERTE. On la garde parce qu'elle
+      //  rend la liste blanche UNIFORME (tout y applique la meme regle), pas
+      //  parce qu'elle repare quoi que ce soit.
+      //
+      //  Le constat dit : « une edition partielle — un script, une file
+      //  hors-ligne, une porte qui ne renvoie que le titre — efface la periode
+      //  et la date, l'objectif sort de sa semaine et `zieleDerPeriode` ne le
+      //  rend plus ». La MESURE dit le contraire : `zielFehler` (logic.js
+      //  l.534-540), appelee en TETE de cette porte avant toute lecture du
+      //  magasin, exige les deux — « Periode wählen (Tag/Woche) » si
+      //  `periode` n'est pas exactement `tag` ou `woche`, « Datum ist Pflicht »
+      //  si `datum` manque. Une edition qui ne les nomme pas ne franchit donc
+      //  jamais la porte : elle leve avant. `z.periode` et `z.datum` sont
+      //  toujours definis et valides ici, `uebernehmen` rend donc exactement
+      //  ce que `z.x` rendait hier, a la valeur pres.
+      //  (Et c'est bien la difference avec S143-7 juste a cote, qui est REEL :
+      //  `berichtFehler` n'exige NI `periode` NI `datum` NI `autor` — elle les
+      //  refuse seulement s'ils sont ECRITS faux — et ces trois-la etaient
+      //  bien ecrases par un defaut. Deux portes voisines, deux validateurs
+      //  differents : c'est le validateur qui decide si le trou existe.)
+      //  La ligne redevient utile le jour ou `zielFehler` relache l'une des
+      //  deux exigences ; banc : MEDIUM-koordination-portes.test.js.
+      // ------------------------------------------------------------
+      periode: uebernehmen("periode", null), datum: uebernehmen("datum", null),
+      titel: clean(z.titel),
       beschreibung: z.beschreibung !== undefined
         ? (clean(z.beschreibung) || null)
         : ((alt && alt.beschreibung) || null),
@@ -959,6 +1053,20 @@ const kv = {
     const S = norm(await sGet(KOORD_KEY, null));
     const z = S.ziele.find((x) => x.id === id);
     if (!z) throw new Error("Ziel nicht gefunden");
+    // BUGS-947 S144-7 — REFUSE, PREUVE A L'APPUI, et la preuve est ici pour
+    // qui reprendra le sujet. Le rapport propose d'EXIGER `rolle`
+    // (« if (!rolle || !darfZielPruefen(...)) throw »). Essaye : 33 mesures
+    // tombent dans NEUF bancs (agenten-jede-abteilung-ziele,
+    // agenten-nachspiel-ziel-bleibt-erreicht, repository.test, …). Ce n'est
+    // pas une forme perimee, c'est une DECISION, ecrite en toutes lettres
+    // vingt lignes plus haut : « 03.09.2026 — WILFRID TRANCHE (toutes les
+    // corrections, A13) : `wer` est ACCEPTE ici, jamais exige » — et `rolle`
+    // a suivi la meme regle le 04.09 (« facultative comme `wer` l'est depuis
+    // le matin »). La garde s'applique des que l'ecran NOMME sa rolle, et les
+    // ecrans de la maison la nomment (`ZieleTab#setStatus` passe
+    // `rolle: akteur`). Rendre le champ obligatoire est un changement de
+    // politique, pas une correction de defaut : il appartient a Wilfrid, et
+    // il demande un balayage de tous les appelants.
     if (rolle !== undefined && rolle !== null && rolle !== "" && !darfZielPruefen(z, rolle))
       throw new Error("Nur wer das Ziel gesetzt hat, kann es prüfen");
     const nb = clean(nachbesserung);
@@ -1119,13 +1227,39 @@ const kv = {
     const behalten = (feld) => (b[feld] !== undefined
       ? (clean(b[feld]) || null)
       : (alt && alt[feld] != null ? alt[feld] : null));
+    // ------------------------------------------------------------
+    //  BUGS-947 S143-7 — QUATRE CHAMPS NE SUIVAIENT PAS LA REGLE DU MODULE.
+    //
+    //  Le commentaire ci-dessus la dit en toutes lettres : « ce que l'appelant
+    //  ne NOMME pas (undefined) est conserve ». `baustelle` et `sid`
+    //  l'appliquaient (`behalten`), et seulement eux. `abteilung`, `periode`,
+    //  `datum` et `autor` lisaient `b.x` directement, puis `{ ...alt,
+    //  ...felder }` ecrasait l'ancien avec cette lecture. Une edition
+    //  PARTIELLE — un ecran, un script, une file hors-ligne qui ne renvoie
+    //  que le titre — remettait donc `datum` A AUJOURD'HUI, `periode` a
+    //  « woche », et effacait `autor` et `abteilung`. Le rapport changeait de
+    //  semaine et perdait son auteur pour une faute de frappe corrigee.
+    //  (MEDIUM parce que les formulaires de la maison renvoient tout
+    //  l'enregistrement ; mais la regle est la regle, et elle est ecrite.)
+    //
+    //  `mitStandard` dit les deux choses ensemble : ce qui est NOMME gagne
+    //  (vide = on retombe sur le defaut, comme avant), ce qui est ABSENT
+    //  garde l'ancien, et une CREATION — qui n'a pas d'ancien — prend le
+    //  defaut, donc le jour du jour pour `datum`.
+    // ------------------------------------------------------------
+    const mitStandard = (feld, standard) => {
+      if (b[feld] !== undefined) return clean(b[feld]) || standard;
+      if (alt && clean(alt[feld])) return clean(alt[feld]);
+      return standard;
+    };
     const felder = {
-      abteilung: b.abteilung, titel: clean(b.titel),
+      abteilung: behalten("abteilung"), titel: clean(b.titel),
       // 29.09.2026 (D3) : `clean` ecrasait les retours a la ligne, donc les
       // PARAGRAPHES. `berichtText` fait le meme nettoyage, ligne par ligne.
       text: berichtText(b.text), kennzahlen: b.kennzahlen || null,
-      periode: b.periode || "woche", datum: b.datum || isoDay(new Date()),
-      autor: b.autor || null,
+      periode: mitStandard("periode", "woche"),
+      datum: mitStandard("datum", isoDay(new Date())),
+      autor: behalten("autor"),
       baustelle: behalten("baustelle"), sid: behalten("sid"),
     };
     // ------------------------------------------------------------
@@ -1247,6 +1381,11 @@ const kv = {
     const S = norm(await sGet(KOORD_KEY, null));
     const b = S.berichte.find((x) => x.id === id);
     if (!b) throw new Error("Bericht nicht gefunden");
+    // 17.10.2026 (BUGS-947 · train 4, D1) — UN RAPPORT DEJA ACTIF NE SE
+    // RESTAURE PAS : le premier clic l'a sorti de l'archive ; le second le
+    // rend tel quel, sans ligne « archiviert -> aktiv » qui mentirait sur
+    // l'etat d'avant.
+    if (!b.archiviert) return b;
     const neu = { ...b, archiviert: false, archiviertAm: null, archiviertVon: null,
       wiederhergestelltAm: jetzt(), wiederhergestelltGrund: g };
     await sSet(KOORD_KEY, { ...S, berichte: S.berichte.map((x) => x.id === id ? neu : x) });
@@ -1651,7 +1790,18 @@ const kv = {
     const liste = Array.isArray(S.entscheidungAufschuebe) ? S.entscheidungAufschuebe : [];
     const zeit = jetzt();
     const eintrag = {
-      lfd: `${kennung}|abgelehnt|${zeit}`,
+      // BUGS-947 S143-8 — LA PROMESSE ETAIT A LA MILLISECONDE, PAS A LA
+      // SECONDE. Le commentaire ci-dessous dit « deux clics dans la MEME
+      // SECONDE ne font pas deux refus : l'horodatage fait partie de
+      // l'identifiant de la ligne, et il ne change pas entre deux clics du
+      // meme instant ». Mais `jetzt()` rend un ISO AVEC ses millisecondes :
+      // deux clics a 3 ms d'intervalle rendent deux chaines differentes, donc
+      // deux `lfd` differents, donc DEUX refus ecrits et DEUX lignes de
+      // Verlauf — exactement ce que la garde annonce empecher. On coupe
+      // l'identifiant a la SECONDE (`slice(0, 19)`, « 2026-10-16T04:12:33 »),
+      // la granularite que la promesse nomme. Le champ `zeit` garde, lui, son
+      // instant complet : c'est l'heure du fait, pas sa clef.
+      lfd: `${kennung}|abgelehnt|${zeit.slice(0, 19)}`,
       id: kennung, art: "abgelehnt", bis: null, grund: clean(grund),
       wer: clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null,
       zeit,
@@ -1727,7 +1877,18 @@ const kv = {
     const mich = clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null;
     await sSet(KOORD_KEY, {
       ...S,
-      entscheidungen: S.entscheidungen.filter((x) => clean(x.id) !== kennung),
+      // BUGS-947 S144-1 — `clean(x.id)` SUR UNE ENTREE NULLE JETTE. Le `find`
+      // deux lignes plus haut se garde (`x && clean(x.id) === …`) ; ce filtre,
+      // non. Une entree nulle dans le registre — un magasin corrompu, un
+      // import a moitie, une migration interrompue — faisait donc lever ici
+      // APRES que la lecture ait reussi : le retour de decision tombait sur
+      // une TypeError au lieu de retirer ce qu'on lui demandait. Meme garde
+      // des deux cotes.
+      // CE QU'ON NE FAIT PAS : balayer les entrees nulles au passage. Ce geste
+      // retire UNE decision nommee ; nettoyer le registre par la meme
+      // occasion serait une seconde ecriture que personne n'a demandee, dans
+      // une porte qui n'est pas celle du menage.
+      entscheidungen: S.entscheidungen.filter((x) => !(x && clean(x.id) === kennung)),
     });
     await spure({ aktion: "entscheidung_wieder_geoeffnet", akteur: mich, ref: kennung,
       grund: clean(grund), vorher: "entschieden", nachher: "offen",
@@ -1760,7 +1921,8 @@ const _koordinationRepositoryRoh = {
   async todoOrganisationZurueckziehen(a) { return kv.todoOrganisationZurueckziehen(a); },
   async todoPruefungAufheben(a) { return kv.todoPruefungAufheben(a); },
   async todoNachricht(a) { return kv.todoNachricht(a); },
-  async todoLoeschen(id, grund) { return kv.todoLoeschen(id, grund); },
+  // BUGS-947 S144-4 — les options (dont `rolle`) traversent la facade.
+  async todoLoeschen(id, grund, opt) { return kv.todoLoeschen(id, grund, opt); },
   async zielSpeichern(a) { return kv.zielSpeichern(a); },
   // 04.09.2026 (19 h 55) — la Rückmeldung de l Abteilung, sa propre porte.
   async zielRueckmelden(a) { return kv.zielRueckmelden(a); },
@@ -1828,7 +1990,17 @@ export const koordinationRepository = seriellesRepository(KOORD_KEY, _koordinati
 //  atteint / un manqué / un ouvert) et rapports remontés par plusieurs
 //  Abteilungen. Cohérent avec le reste de la démo (rôles, escalades).
 // ============================================================
-export function seedeDemoKoordination(jetztD = new Date()) {
+// BUGS-947 S144-2 — `async`, PARCE QUE L'ECRITURE DOIT PRECEDER L'INVALIDATION.
+// `sSet` etait appele SANS `await` et son resultat jete : l'invalidation des
+// requetes partait donc AVANT que le magasin soit ecrit — React relisait
+// l'ancien monde — et une ecriture refusee devenait un rejet non capture.
+// Plusieurs appelants attendaient DEJA cette fonction (`await
+// seedeDemoKoordination(NOW)`), ce qui ne servait a rien tant qu'elle ne
+// rendait pas de promesse ; maintenant, si. Deux appelants hors de ce lot ne
+// l'attendent pas (src/legacy/App.jsx l.1485 et
+// src/__tests__/demo.integritaet.test.js l.69) : ils ne sont pas plus mal
+// qu'avant, et un `await` leur donnerait la meme garantie — signale au rapport.
+export async function seedeDemoKoordination(jetztD = new Date()) {
   const inTagen = (t) => new Date(jetztD.getTime() + t * 86400000).toISOString();
   const tag = (t) => isoDay(new Date(jetztD.getTime() + t * 86400000));
   const vor = (t) => new Date(jetztD.getTime() - t * 86400000).toISOString();
@@ -1905,7 +2077,7 @@ export function seedeDemoKoordination(jetztD = new Date()) {
       kennzahlen: { offen: 3, abgelehnt2x: 1 }, periode: "woche", datum: tag(-1), autor: "LN-Management", createdAt: vor(1) },
   ];
 
-  sSet(KOORD_KEY, { todos, ziele, berichte });
+  await sSet(KOORD_KEY, { todos, ziele, berichte });
 
   try {
     queryClient.invalidateQueries({ queryKey: ["koordination"] });

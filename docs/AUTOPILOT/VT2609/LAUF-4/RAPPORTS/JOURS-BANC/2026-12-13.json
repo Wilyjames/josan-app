@@ -23,9 +23,9 @@
     "NICHT_SPIELBAR": 2
   },
   "dauer": {
-    "aufbau_ms": 579,
-    "gesten_ms": 48119,
-    "gesamt_ms": 48698
+    "aufbau_ms": 364,
+    "gesten_ms": 10964,
+    "gesamt_ms": 11329
   },
   "klassen": {
     "MONDE": 24,
@@ -52,14 +52,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "93 ligne(s) au cloche, aucune ne porte « Woche : B08 planifié du 04.01 au 08.01.2027 » (états vus : gelesen, ungelesen) ; 93 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : gelesen, ungelesen)"
+      "zitat": "87 ligne(s) au cloche, aucune ne porte « Woche : B08 planifié du 04.01 au 08.01.2027 » (états vus : gelesen, ungelesen) ; 87 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-13|gf|bilanz-woche|KW50#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "93 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : gelesen, ungelesen) ; 93 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : gelesen, ungelesen) ; 93 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen)"
+      "zitat": "87 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : gelesen, ungelesen) ; 87 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : gelesen, ungelesen) ; 87 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-13|gf|digest|KW01-2027#woche3",
@@ -185,7 +185,7 @@
       "tor": "rueckRepository.erinnern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (473 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt))"
+      "zitat": "relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (472 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt))"
     },
     {
       "id": "2026-12-13|einsatzleiter|planen-vor-unterweisung|B08-0401-M16#stoerung",
@@ -206,7 +206,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « Nadia Schäfer · 3 Dokumente » ; 1 ligne(s) au registre des formations, aucune ne porte « keine Unterweisung » (états vus : geplant)"
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « Nadia Schäfer · 3 Dokumente »"
     },
     {
       "id": "2026-12-13|teamleiter|aufgabe-unterweisung|M16#stoerung",
@@ -290,7 +290,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "475 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 475 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)"
+      "zitat": "474 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 474 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)"
     }
   ],
   "injouables": {

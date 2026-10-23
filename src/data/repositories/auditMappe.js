@@ -48,7 +48,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
-import { logEreignis, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
+import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
 import { umfangWaehlen, istMaillon, MAILLON_STAND } from "../../lib/audit/auditMappe.js";
@@ -93,7 +93,7 @@ function handelnde(von) {
 }
 
 async function spure(e) {
-  try { await logEreignis({ domaene: "audit", ...e }); }
+  try { const lauf = logEreignis({ domaene: "audit", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[auditmappe] Verlauf", err); }
 }
 
@@ -145,6 +145,11 @@ async function schreiben({ id, basis = null, von = null, jetzt = null, geste, au
     art: r.art, mappe: mappeNormalisieren(neu),
     spur: {
       akteur: person, rolle: DROLE_LABEL[rolle] || rolle, ref: alt.id,
+      // 18.10.2026 · train 4 — un geste qui exige son motif le fait VOYAGER
+      // jusqu'à la ligne du Verlauf (colonne Grund), pas seulement dans
+      // `nachher` : le banc des 28 jours lisait « le motif n'est pas au
+      // journal » sur zurueckziehen, dont la garde refuse pourtant sans lui.
+      ...(r.grund ? { grund: r.grund } : {}),
       vorher: r.vorher == null ? null : r.vorher, nachher: r.nachher == null ? null : r.nachher,
       details: r.details || null,
     },
@@ -201,16 +206,35 @@ const _roh = {
       aNummer: txt(b.aNummer), name: txt(b.name || b.bezeichnung) || null,
       kunde: txt(b.kunde) || null, von: txt(b.von) || null, bis: txt(b.bis) || null,
     }));
+    const neueAuswahl = {
+      zeitraum: a.zeitraum && (a.zeitraum.von || a.zeitraum.bis)
+        ? { von: txt(a.zeitraum.von) || null, bis: txt(a.zeitraum.bis) || null } : null,
+      kunde: txt(a.kunde) || null,
+      stichprobe: Number(a.stichprobe) > 0 ? Math.floor(Number(a.stichprobe)) : null,
+      graine: txt(a.graine) || null,
+    };
+    // 18.10.2026 · train 4 — LE MÊME PÉRIMÈTRE REPOSÉ N'EST PAS UNE VERSION.
+    // Le tirage est déterministe (même graine, mêmes chantiers → même choix) ;
+    // le rejoué à l'identique (double clic, F5) empilait pourtant une entrée
+    // `versionen` de plus à chaque appel (mesuré au banc : le rejeu change
+    // `state:auditmappen[0].versionen`). Une Mappe qui porte déjà exactement
+    // cette auswahl, cet umfang et ces chantiers se rend telle quelle.
+    {
+      const alleM = nurListe(await sGet(AUDIT_MAPPE_KEY, null));
+      const altM = alleM.find((m) => txt(m.id) === txt(id));
+      if (altM && (basis == null || Number(basis) === mappeNormalisieren(altM).version)) {
+        const an = mappeNormalisieren(altM);
+        if (JSON.stringify(an.auswahl) === JSON.stringify(neueAuswahl)
+          && JSON.stringify(an.baustellen) === JSON.stringify(gewaehlt)
+          && JSON.stringify(an.umfang) === JSON.stringify(r.umfang))
+          return { art: "umfang", mappe: an, unveraendert: true };
+      }
+    }
     const r1 = await schreiben({ id, basis, von, jetzt, geste: "umfang" }, (alt) => ({
       neu: {
         ...alt,
-        auswahl: {
-          zeitraum: a.zeitraum && (a.zeitraum.von || a.zeitraum.bis)
-            ? { von: txt(a.zeitraum.von) || null, bis: txt(a.zeitraum.bis) || null } : null,
-          kunde: txt(a.kunde) || null,
-          stichprobe: Number(a.stichprobe) > 0 ? Math.floor(Number(a.stichprobe)) : null,
-          graine: txt(a.graine) || null,
-        },
+        // une seule autorité sur la forme : celle que le no-op ci-dessus compare
+        auswahl: neueAuswahl,
         umfang: r.umfang,
         baustellen: gewaehlt,
       },
@@ -309,7 +333,7 @@ const _roh = {
         ? amRefus("schon_zurueckgezogen")
         : {
           neu: { ...alt, zurueckgezogen: { am, von: person, grund: g } },
-          vorher: null, nachher: g, details: null, art: "zurueckgezogen",
+          vorher: null, nachher: g, grund: g, details: null, art: "zurueckgezogen",
         }));
     if (r1 && !r1.refus) await spure({ aktion: "auditmappe_zurueckgezogen", ...r1.spur });
     return ergebnis(r1);

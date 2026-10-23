@@ -306,7 +306,18 @@ export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], {
   if (!d) return refus("unbekanntes_dokument");
   if (!zone || !txt(zone.id)) return refus("zone_unbekannt");
   if (zone.papier) return refus("zone_nur_papier", { zone: zone.id });
-  if ([Z_UNTERSCHRIEBEN, Z_ARCHIVIERT, Z_ABGELEHNT].includes(d.zustand)) {
+  //  BUGS-947/S057-5 — UNE LIGNE NE SE SIGNAIT PLUS QUE SUR LE PAPIER.
+  //  `unterschriftenStand` le dit en toutes lettres : les zones de LIGNE
+  //  n'entrent pas dans le total digital, « une ligne se signe dans l'app OU
+  //  sur le papier, et le document ne se fige pas sur elles ». Mais dès que la
+  //  dernière zone du total était signée, le document passait à
+  //  UNTERSCHRIEBEN, et cette garde refusait TOUTES les zones — y compris les
+  //  lignes encore vierges, que plus rien ne pouvait signer dans l'app. Le
+  //  Mitarbeiter arrivé après devait sortir le papier. Un document signé
+  //  n'est donc fermé QUE pour les zones du total ; archivé ou refusé, il
+  //  l'est pour toutes, et cela ne change pas.
+  const nurZeile = !!(zone.zeile && d.zustand === Z_UNTERSCHRIEBEN);
+  if (!nurZeile && [Z_UNTERSCHRIEBEN, Z_ARCHIVIERT, Z_ABGELEHNT].includes(d.zustand)) {
     return refus("nicht_mehr_unterschreibbar", { zustand: d.zustand });
   }
   // 01.10.2026 · concept LN digital §6.3 — « Deux appareils ne peuvent pas

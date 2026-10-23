@@ -67,8 +67,14 @@ const medianVon = (tri) => {
  */
 export function reiheMessen(punkte, { mindestens = MINDEST_PUNKTE, schwelle = SCHWELLE } = {}) {
   const liste = Array.isArray(punkte) ? punkte : [];
+  //  BUGS-947/S033-2 — UN POINT TOMBAIT ENTRE LES DEUX LISTES. `gelesen` exige
+  //  `gemessen === true` ET une valeur que `zahl` sait lire ; `ungelesen` ne
+  //  regardait que `gemessen !== true`. Un point annoncé mesuré dont la valeur
+  //  est illisible n'était donc NI dans l'une NI dans l'autre : seul le total
+  //  `punkte` le comptait encore, et la série disait « 5 points, 4 lus » sans
+  //  jamais nommer le cinquième. Une valeur illisible est une valeur non lue.
   const gelesen = liste.filter((p) => p && p.gemessen === true && zahl(p.wert) !== null);
-  const ungelesen = liste.filter((p) => !p || p.gemessen !== true)
+  const ungelesen = liste.filter((p) => !p || p.gemessen !== true || zahl(p.wert) === null)
     .map((p) => ({ titel: txt(p && p.titel), grund: txt(p && p.grund) || null,
       quelle: txt(p && p.quelle) || null }));
 

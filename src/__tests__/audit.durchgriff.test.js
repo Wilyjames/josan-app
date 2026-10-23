@@ -208,7 +208,7 @@ describe("4) le matériel planifié et sorti doit se voir sur le chantier", () =
   });
 
   it("une sortie de matériel se retrouve dans l'inventaire ET chez le Mitarbeiter", async () => {
-    const art = await materialRepository.inventarSpeichern({ name: "Handlampe", bestand: 5, kategorie: "Licht" });
+    const art = await materialRepository.inventarSpeichern({ rolle: "material", name: "Handlampe", bestand: 5, kategorie: "Licht" });
     await materialRepository.bewegungBuchen({
       artikelId: art.id, typ: "ausgabe", baustelle: BAUSTELLE, menge: 2,
       wer: "Materialwirtschaft", empfaenger: MA.name, empfaengerId: MA.id,

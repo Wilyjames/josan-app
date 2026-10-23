@@ -29,6 +29,7 @@
 //  doit rester possible. **Ce verrou ferme la rafale, pas la porte.**
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
@@ -77,7 +78,7 @@ describe("n°118 · la rafale de clics ne laisse qu'une trace", () => {
 
   it("⑦ « Ganze Woche bestätigen » est protégé aussi", () => {
     const d = APP.indexOf("const wocheOk=async");
-    const w = APP.slice(d, d + 700);
+    const w = koerperAb(APP, d);
     expect(w, "trois clics feraient trois fois le tour de la semaine")
       .toMatch(/if\(bstLaufend\.current\.has\("woche"\)\)return/);
     expect(w).toMatch(/finally\{bstLaufend\.current\.delete\("woche"\)/);

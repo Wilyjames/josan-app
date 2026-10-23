@@ -1,0 +1,17 @@
+=== LE MODULE ENTIER ===
+ Test Files  92 passed (92)
+      Tests  1185 passed (1185)
+
+=== LES BANCS HORS MODULE QUI NOMMENT LA ZUORDNUNG (199) ===
+ Test Files  199 passed (199)
+      Tests  4089 passed (4089)
+
+=== GATE SWEEP (--tor unterkunftZuordnungRepository.aendern) ===
+  GOOD ACTOR          gruen  1338  wache: torWache("unterkunft"),
+  CLOSED MONTH        gruen  1231  if (anteilFehler) throw new Error(anteilFehler); for (const m of belegungPatchMonate({ alt
+  MISSING REASON      ohne         Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar
+  STALE VERSION/CAS   gruen  1233  await sSet(UNTERKUNFT_ZUORDNUNG_KEY, { zuordnungen: neu });
+  DOUBLE CLICK        gruen  1227  if (fehler) throw new Error(fehler);
+  IDEMPOTENCE         gruen  1223  const z = alt.find((x) => x.id === id);
+  AUDIT               gruen  1234  await logEreignis({ domaene: "unterkunft", aktion: "zuordnung_geaendert", akteur, ref: id,
+  -> CLOSED MONTH est NEUF a la l.1231 (la porte n'en avait aucun) ; la l.1230 CITEE n'a pas bouge.

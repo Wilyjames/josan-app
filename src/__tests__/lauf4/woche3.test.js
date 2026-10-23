@@ -83,14 +83,6 @@ const abdeckung = JSON.parse(readFileSync(join(RACINE, "src", "diagnose", "seite
 const FUNKTIONEN = new Set(abdeckung.zeilen.map((z) => z.szenario));
 const struktur = JSON.parse(readFileSync(join(RACINE, "docs", "AUTOPILOT", "VT2609", "APP-STRUKTUR-LAUF-3.json"), "utf8"));
 const ELEMENTE = new Set(struktur.elemente.map((e) => `${e.art}:${e.id}`));
-/** Les noms de porte SIGNÉS par la maison le 12.10, et l'écrivain réel de chacun. */
-const SIGNIERT = (() => {
-  try {
-    const n = JSON.parse(readFileSync(join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "TORE-AUSSER-REGISTER.json"), "utf8"));
-    return new Map(((n.namen_signiert || {}).namen || []).map((x) => [x.name, x.schreiber || null]));
-  } catch { return new Map(); }
-})();
-
 const SCHIRME = new Set([
   ...struktur.elemente.filter((e) => e.art === "ansicht" || e.art === "schirm-p5").map((e) => e.id),
   ...struktur.elemente.filter((e) => e.art === "ma-tab").map((e) => `ma:${e.id}`),

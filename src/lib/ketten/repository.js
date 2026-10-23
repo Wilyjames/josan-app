@@ -60,7 +60,7 @@
 import { sGet, sSet, seriellesRepository, aufSchreiben } from "../storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { torWache } from "../torwache.js";
-import { logEreignis, akteurPerson, verlaufAkteur } from "../verlauf.js";
+import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf.js";
 import { clean } from "../format.js";
 import { darfSchreiben, schreibRechteAktuell, schreibRollen, DROLE_LABEL, istProfil } from "../roles.js";
 import {
@@ -172,7 +172,7 @@ export function darfBereichFuer(drole) {
 
 /** Trace best-effort : un journal muet ne fait jamais échouer un geste. */
 async function spure(e) {
-  try { await logEreignis({ domaene: "kette", ...e }); }
+  try { const lauf = logEreignis({ domaene: "kette", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[kette] Verlauf", err); }
 }
 
@@ -813,6 +813,25 @@ const _kettenRoh = {
       vorbedingungen, frischeBasis, darfBereich: darfBereichFuer(rolle),
     });
     if (pruef.refus) {
+      // ------------------------------------------------------------
+      //  JOSAN-V2-R15 (BUGS-947) — DEUX REFUS NE DISENT PAS « BLOQUÉ », ET
+      //  L'ÉTAPE PERDAIT SON ÉTAT EN LES RECEVANT.
+      //
+      //  « blockiert » veut dire : l'étape ATTEND que la lage le permette, et
+      //  elle se reprend telle quelle. Deux refus ne sont pas cela.
+      //    `schon_erledigt`     — l'étape est FAITE. L'écrire « blockiert »
+      //      effaçait un état terminé : un second clic, ou le rejeu d'une file
+      //      hors-ligne, faisait reculer une étape réussie, et son résultat
+      //      (`ergebnis`) n'avait plus d'étape pour le porter.
+      //    `kette_abgebrochen`  — la CHAÎNE est interrompue. Interrompre
+      //      « n'efface rien » (§6) : écrire dans ses étapes après coup est
+      //      exactement ce que l'interruption promet de ne pas faire.
+      //  Dans les deux cas le refus se REND, avec le dossier tel qu'il est, et
+      //  rien n'est écrit ni tracé : il n'y a pas de fait neuf à tracer.
+      // ------------------------------------------------------------
+      if (pruef.refus.code === "schon_erledigt" || pruef.refus.code === "kette_abgebrochen") {
+        return { ...pruef, kette: { ...k, stand: ketteStand(k), zaehler: ketteZaehler(k) } };
+      }
       // UN REFUS N'EST PAS UN ÉCHEC D'EXÉCUTION, et l'écran doit les séparer :
       // l'étape passe à `blockiert` avec son motif, et elle se REPREND telle
       // quelle dès que la lage le permet — sans recréer le remplacement (§6).
@@ -912,9 +931,12 @@ const _kettenRoh = {
       const bericht = await planungRepository.writeWeekZusammengefuehrt(txt((k.kontext || {}).weekTag), zu.woche);
       if (!(bericht && (bericht.gespeichert || bericht.unveraendert)))
         return { art: "fehlgeschlagen", fehler: { code: "plan_nicht_gespeichert" } };
+      const zurueckWoche = (bericht && bericht.woche) || zu.woche;
       r = { ok: true, ergebnis: { tor: "planungRepository.writeWeekZusammengefuehrt",
         zurueck: true, vorher: zu.vorher, nachher: zu.nachher },
-        woche: (bericht && bericht.woche) || zu.woche };
+        woche: zurueckWoche,
+        // LA BASE SE REPOSE AUSSI AU RETOUR — voir le bloc du dessous.
+        neueBasis: basisSignatur(planLage(zurueckWoche, k.kontext || {})) };
     } else if (code === "bestaetigung_anfordern") {
       const { notificationsRepository } = await import("../../modules/notifications/repository.js");
       const nid = ausfuehrungsSchluessel(k.id, code);
@@ -940,16 +962,50 @@ const _kettenRoh = {
     const frisch = nurListe(await sGet(KETTEN_KEY, null));
     const kFrisch = findeK(frisch, id) || k;
     const rang = naechsterRang(kFrisch);
+    // ------------------------------------------------------------
+    //  16.10.2026 · BUGS-947 (constat L14, tranché par Wilfrid) — UNE ÉTAPE
+    //  DÉFAITE NE SE REJOUAIT PLUS JAMAIS DANS SON DOSSIER.
+    //
+    //  MESURÉ en écrivant le banc de S066-8. L'aller repose `kette.basis` sur
+    //  la lage d'APRÈS le geste (`fuehrePlanErsatz`, et c'était juste : la
+    //  garde reprochait sinon à l'accord un changement que l'accord avait
+    //  autorisé). Le RETOUR, lui, remet la cellule exactement comme elle était
+    //  — c'est sa promesse — mais ne touchait PAS `basis`. La signature
+    //  enregistrée décrivait donc un plan qui n'existe plus, et
+    //  `schrittAusfuehrbar` refusait `basis_veraendert` à chaque essai.
+    //  `vorbereiten` ne la repose pas non plus : dès que la chaîne est
+    //  commencée, elle garde sa base. Défaire puis refaire était donc
+    //  IMPOSSIBLE, et le motif affiché parlait d'un changement de lage alors
+    //  que la lage était revenue à son point de départ.
+    //
+    //  POURQUOI REPOSER LA BASE NE DESSERRE RIEN, ET C'EST TOUT LE POINT. La
+    //  reposer SEULE re-validerait la lage en silence : l'ancien accord
+    //  passerait. Mais l'étape repart à « zu_genehmigen » AVEC `freigabe: null`
+    //  (S066-8) : il faut donc un oui NEUF, donné sur la lage telle qu'elle est
+    //  maintenant. L'écran redemande l'accord — c'est la voie choisie contre
+    //  celle qui aurait affaibli la garde. Et la base reposée se LIT au
+    //  journal : sans cette ligne, un accord couvrirait une lage que personne
+    //  ne pourrait retrouver.
+    // ------------------------------------------------------------
+    const neueBasis = r && r.neueBasis ? r.neueBasis : null;
     const neu = {
       ...kFrisch, geaendertAm: am,
+      ...(neueBasis ? { basis: neueBasis } : null),
+      // S066-8 (BUGS-947) : l'étape repartait à « zu_genehmigen » en GARDANT son
+      //  ancien oui (`freigabe`). Or `schrittAusfuehrbar` ne demande qu'un
+      //  `freigabe` posé : une étape défaite se rejouait donc sans qu'on la
+      //  réapprouve, et l'état « à approuver » était un mot sans garde derrière.
+      //  Ce qui est défait redemande un oui ; l'ancien reste dans la trace.
       schritte: nurListe(kFrisch.schritte).map((s) => (s.code === code
-        ? { ...s, stand: "zu_genehmigen", rang, ergebnis: r.ergebnis, refus: null, am }
+        ? { ...s, stand: "zu_genehmigen", rang, ergebnis: r.ergebnis, refus: null, am,
+          freigabe: null }
         : s)),
     };
     await sSet(KETTEN_KEY, frisch.map((x) => (x.id === id ? neu : x)));
     await spure({ aktion: "kette_schritt_zurueckgezogen", akteur: person,
       rolle: DROLE_LABEL[rolle] || rolle, ref: id, vorher: "erledigt", nachher: "zu_genehmigen",
-      grund: txt(grund), details: { kette: kFrisch.kette, schritt: code, rang } });
+      grund: txt(grund), details: { kette: kFrisch.kette, schritt: code, rang,
+        ...(neueBasis ? { basis_neu: neueBasis } : null) } });
     return { art: "zurueckgezogen", schritt: code, ergebnis: r.ergebnis,
       ...(r.woche ? { woche: r.woche } : null),
       kette: { ...neu, stand: ketteStand(neu), zaehler: ketteZaehler(neu) } };

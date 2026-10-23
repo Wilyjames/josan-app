@@ -50,6 +50,7 @@
 //  worker ne la prend. Ici on cesse seulement de mentir.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { bisMarke } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { DISPO_ALLOW } from "../../../lib/roles.js";
 import { darfLohnsaetze } from "../../../lib/lohnsaetze.js";
@@ -102,7 +103,7 @@ describe("n°392 · la ventilation ne rend pas 0,00 € quand elle n'a pas le dr
   it("④ le motif nomme le DROIT, jamais un taux manquant (sinon second mensonge)", () => {
     const i = VUE.indexOf("const N392_HINWEIS");
     expect(i, "le motif existe et porte son numéro").toBeGreaterThan(-1);
-    const bloc = VUE.slice(i, i + 400);
+    const bloc = bisMarke(VUE, i, ";\n");
     // Q16 : le bandeau ne cite plus `lohn.select` — ce n'est plus lui qui
     // coupe. Il nomme ce qui reste réservé : les Stundensätze.
     expect(bloc).toContain("Stundensätze bleiben der Lohnbuchhaltung vorbehalten");

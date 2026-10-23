@@ -515,7 +515,12 @@ export function ablaufVorschau({
   const horizontJe = (horizontTage === null || horizontTage === undefined || horizontTage === "")
     ? vorschauHorizont(sd)
     : (Number.isFinite(Number(horizontTage))
-      ? Math.max(VORSCHAU_HORIZONT_MIN, Math.trunc(Number(horizontTage)))
+      // S088-2 — LE PLAFOND NE GARDAIT QUE LE REGLAGE, PAS L'APPEL. Le MIN
+      // s'appliquait aux deux, le MAX a la seule valeur rangee : un appelant
+      // pouvait demander dix mille jours et faire parcourir a la maison une
+      // fenetre que le reglage interdit. Meme borne des deux cotes.
+      ? Math.min(VORSCHAU_HORIZONT_MAX,
+        Math.max(VORSCHAU_HORIZONT_MIN, Math.trunc(Number(horizontTage))))
       : vorschauHorizont(sd));
   const f = fenster(jetzt, horizontJe);
   const fehlendeQuellen = [];

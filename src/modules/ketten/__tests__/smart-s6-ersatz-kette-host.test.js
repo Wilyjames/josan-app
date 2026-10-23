@@ -44,6 +44,8 @@ describe("SMART §6 · l hôte de la chaîne de remplacement", () => {
     const bloc = APP.slice(APP.indexOf("{ersatzKette&&(()=>{"), APP.indexOf("{zDetail&&(()=>{const b=week.blocks[zDetail.bi];"));
     expect(bloc).toContain("befund={befundFor(ersatzKette.bi,ersatzKette.d,b.addr)}");
     expect(bloc).toMatch(/tuer\(ma,dd,clean\(funktion\)\)\.erlaubt/);
-    expect(bloc, "la semaine écrite revient par la porte qui fusionne").toContain("updateWeek(wi,");
+    // PRÉMISSE RÉÉCRITE AVEC SA SOURCE (train 4) : 0c3febb74 (O1) — la porte
+    // qui fusionne vise l'IDENTITÉ de la semaine (`weekTag`), plus sa place.
+    expect(bloc, "la semaine écrite revient par la porte qui fusionne").toContain("updateWeek(weekTag,");
   });
 });

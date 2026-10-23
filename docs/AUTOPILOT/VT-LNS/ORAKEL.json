@@ -28,11 +28,11 @@
   },
 
   "lohn_brut_je_mitarbeiter": {
-    "_": "Le BRUTTO de la surface CHANTIER (`berechneLohnMonat` + `mitAbzuegen`) : Schichten + absences PAYÉES au Grundlohn nu. Le Büro a sa propre paie (décision 29) et n'y entre pas.",
+    "_": "Le BRUTTO de la surface CHANTIER (`berechneLohnMonat` + `mitAbzuegen`) : Schichten + absences PAYÉES au Grundlohn nu. Le Büro a sa propre paie (décision 29) et n'y entre pas. MIS À JOUR le 22.10.2026, ordre de Wilfrid (« il doit par jour travailler 8 heures au moins ») : depuis le Stichtag 22.10, les jours sous 8 h portent le plancher (Lohnart 1006) — octobre monte de +125,10 (NW02) et +198,10 (NW03), relus dans le moteur ; NW01 et septembre ne bougent pas.",
     "NW01": { "2026-09": 3817.2, "2026-10": 4262.8, "kumuliert": 8080.0 },
-    "NW02": { "2026-09": 3428.45, "2026-10": 3367.55, "kumuliert": 6796.0 },
-    "NW03": { "2026-09": 2877.8, "2026-10": 2908.6, "kumuliert": 5786.4 },
-    "summe_kumuliert": 20662.4
+    "NW02": { "2026-09": 3428.45, "2026-10": 3492.65, "kumuliert": 6921.1 },
+    "NW03": { "2026-09": 2877.8, "2026-10": 3106.7, "kumuliert": 5984.5 },
+    "summe_kumuliert": 20985.6
   },
 
   "absenzen_bezahlt": {
@@ -59,8 +59,8 @@
   "auszahlung": {
     "_": "Brutto − Abzüge, régime d'arrondi « none » : la ligne se referme sans Lohnart 2001. La somme des lignes du DATEV vaut l'Auszahlung au centime, pour les six (homme × mois).",
     "NW01": { "2026-09": 3492.2, "2026-10": 4262.8, "kumuliert": 7755.0 },
-    "NW02": { "2026-09": 3228.45, "2026-10": 3367.55, "kumuliert": 6596.0 },
-    "NW03": { "2026-09": 2837.8, "2026-10": 2908.6, "kumuliert": 5746.4 }
+    "NW02": { "2026-09": 3228.45, "2026-10": 3492.65, "kumuliert": 6721.1 },
+    "NW03": { "2026-09": 2837.8, "2026-10": 3106.7, "kumuliert": 5944.5 }
   },
 
   "zuschlaege_je_monat": {

@@ -46,6 +46,14 @@ describe("Kasten · tout s'affiche sous « Abgerechnet als », sauf le Doppel", 
     const c = gm.slice(gm.indexOf("chips={<>"), gm.indexOf("</>}", gm.indexOf("chips={<>")));
     expect(c).toMatch(/Doppel:/);
     expect(c).not.toMatch(/auslChip|Zert\. abgelaufen|Ersatz vorbereiten|\{a&&/);
-    expect(APP).toMatch(/dayCount\[pd\.gemeldet\+"\|"\+d\]/);
+    // 22.10, 19 h 05 — REFORMULEE PLUS ETROITE, par la decision §0 bis
+    // de la coordination (O1 : la clef de `dayCount` etait rangee
+    // `clean(...)` et relue BRUTE — n°321/n°393, la puce se taisait sur un
+    // nom a double espace). L'assertion exige EXACTEMENT la forme
+    // normalisee de la MEME colonne, et n'accepte aucune autre forme :
+    // `Gemeldet als` reste la colonne du Doppel (Wilfrid, 09.10).
+    expect(APP).toMatch(/dayCount\[namensSchluessel\(pd\.gemeldet\)\+"\|"\+d\]/);
+    expect(APP, "la concatenation brute n'est plus acceptee").not.toMatch(/dayCount\[pd\.gemeldet\+/);
+    expect(APP, "et le Doppel ne se lit jamais sur abgerechnet").not.toMatch(/dayCount\[[^\]]*abgerechnet/);
   });
 });

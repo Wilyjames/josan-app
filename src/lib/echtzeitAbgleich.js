@@ -66,7 +66,7 @@ export function abgleichNoetig({ kanal = null, versteckt = false } = {}) {
 }
 
 /** ② La mémoire du relevé : ce qu'on a déjà vu, et d'où repartir. */
-export function aenderungsAbgleich({ marge = ABGLEICH_MARGE_MS } = {}) {
+export function aenderungsAbgleich({ marge = ABGLEICH_MARGE_MS, jetztMs = () => Date.now() } = {}) {
   const gesehen = new Map();
   let curseur = null;     // la plus récente `updated_at` lue, en ms
   let erster = true;
@@ -87,8 +87,17 @@ export function aenderungsAbgleich({ marge = ABGLEICH_MARGE_MS } = {}) {
           if (!erster) geaendert.push(z.key);
           gesehen.set(z.key, s);
         }
+        // S060-2 — UNE HORLOGE EN AVANCE FAISAIT SAUTER DES ECRITURES.
+        // `updated_at` est pose par le NAVIGATEUR qui ecrit (supabase.js : pas
+        // de declencheur en base), et le curseur ne recule jamais. Un poste
+        // dont l'horloge avance de dix minutes posait donc un curseur dix
+        // minutes dans le futur, et tous les releves suivants demandaient au
+        // serveur « depuis ce futur » : les ecritures des autres postes, elles
+        // a l'heure, tombaient dans le trou jusqu'au relevE complet des deux
+        // minutes. Le curseur ne depasse plus MAINTENANT.
         const t = Date.parse(z.updated_at || "");
-        if (Number.isFinite(t) && (curseur == null || t > curseur)) curseur = t;
+        const begrenzt = Number.isFinite(t) ? Math.min(t, jetztMs()) : NaN;
+        if (Number.isFinite(begrenzt) && (curseur == null || begrenzt > curseur)) curseur = begrenzt;
       }
       erster = false;
       return geaendert;
@@ -132,18 +141,81 @@ export const ECHTZEIT_ZIELE = {
   "state:eventlog": [["eventlog"]],
   "state:notifv2": [["notifications"]],
   "state:notifstatus": [["notifications"]],
+  // 22.10 · ABW-CPU-SIGNAL-FANOUT : écrite à CHAQUE geste journalisé
+  // (verlauf.js), elle n'est pas couverte par le préfixe `state:eventlog_archiv`
+  // et passait pour inconnue — chaque geste relançait toutes les requêtes.
+  "state:eventlog_stand": [["eventlog"]],
 };
 
-/** ③ Ce qu'une rafale `{ tout, keys }` fait relancer : `{ alle }` ou `{ alle:false, queryKeys }`. */
-export function invalidierungFuer({ tout = false, keys = [] } = {}) {
-  if (tout) return { alle: true, queryKeys: [] };
+/** ③ Ce qu'une rafale `{ tout, keys }` fait relancer : `{ alle }` ou `{ alle:false, queryKeys }`.
+ *  Avec une `drossel` (`alleDrossel`), une relecture TOTALE due à une clé
+ *  inconnue ne part qu'une fois par intervalle : entre-temps on relance les
+ *  lecteurs connus et on rend `aufgeschoben: true`, à l'appelant de la
+ *  reporter (`drossel.nachholen`). Sans drossel, la règle d'avant, mot pour mot. */
+export function invalidierungFuer({ tout = false, keys = [] } = {}, drossel = null) {
+  if (tout) { if (drossel) drossel.merken(); return { alle: true, queryKeys: [] }; }
   const qk = new Map();
+  let unbekannt = false;
   for (const k of keys) {
-    if (typeof k !== "string" || !k) return { alle: true, queryKeys: [] };
+    if (typeof k !== "string" || !k) { unbekannt = true; continue; }
     if (ECHTZEIT_LEISE.some((p) => k.startsWith(p))) continue;
     const ziele = ECHTZEIT_ZIELE[k];
-    if (!ziele) return { alle: true, queryKeys: [] };   // inconnue : comme avant
+    if (!ziele) { unbekannt = true; continue; }   // inconnue : tout relire, comme avant
     for (const z of ziele) qk.set(JSON.stringify(z), z);
   }
+  if (unbekannt && (!drossel || drossel.darf())) return { alle: true, queryKeys: [] };
+  if (unbekannt) return { alle: false, queryKeys: [...qk.values()], aufgeschoben: true };
   return { alle: false, queryKeys: [...qk.values()] };
+}
+
+/** ③ bis — LE FREIN DE LA RELECTURE TOTALE, un par onglet.
+ *  `darf()` : oui au plus une fois par `abstandMs`. `nachholen(fn)` : reporte
+ *  UNE relecture totale à la fin de l'intervalle (les reports d'une même
+ *  fenêtre n'en font qu'un) ; elle n'est jamais perdue. */
+export function alleDrossel({ abstandMs = 15_000, jetztMs = () => Date.now(), setT = setTimeout } = {}) {
+  let letzte = -Infinity;
+  let geplant = false;
+  return {
+    merken() { letzte = jetztMs(); },
+    darf() {
+      if (jetztMs() - letzte < abstandMs) return false;
+      letzte = jetztMs();
+      return true;
+    },
+    nachholen(fn) {
+      if (geplant) return;
+      geplant = true;
+      setT(() => { geplant = false; letzte = jetztMs(); fn(); }, Math.max(0, letzte + abstandMs - jetztMs()));
+    },
+  };
+}
+
+/** ④ LE PLANIFICATEUR DES RELECTURES d'un onglet (22.10 · ABW-CPU-SIGNAL-FANOUT).
+ *  Une rafale regroupée relue après `ruheMs` plus une gigue propre à l'onglet,
+ *  au plus `maxMs` après le premier signal, rien dans un onglet caché (le retour
+ *  au premier plan relit tout), rien pour l'écho de sa propre écriture. */
+export function echtzeitPlaner({ rafale = echtzeitSammler(), aufnehmen = (c) => rafale.add(c), ausfuehren, versteckt = () => false, eigen = () => false,
+  zufall = Math.random, setT = setTimeout, clearT = clearTimeout, jetztMs = () => Date.now(),
+  ruheMs = 180, gigueMs = 1500, maxMs = 2000 } = {}) {
+  const gigue = Math.floor(Math.max(0, Math.min(1, Number(zufall()) || 0)) * gigueMs);
+  let timer = null;
+  let erstes = null;
+  const feuern = () => {
+    timer = null; erstes = null;
+    if (versteckt() || rafale.leer()) return;
+    ausfuehren(rafale);   // l'appelant prend la rafale entière (`rafale.nimm()`)
+  };
+  return {
+    planifie(change) {
+      const k = change && typeof change.key === "string" ? change.key : "";
+      if (k && eigen(k)) return;
+      aufnehmen(change);
+      if (versteckt()) return;
+      const jetzt = jetztMs();
+      if (erstes == null) erstes = jetzt;
+      if (timer) clearT(timer);
+      timer = setT(feuern, Math.max(0, Math.min(ruheMs + gigue, erstes + maxMs + gigue - jetzt)));
+    },
+    stop() { if (timer) clearT(timer); timer = null; erstes = null; },
+  };
 }

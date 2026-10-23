@@ -1,0 +1,21 @@
+=== SONDE A : le verrou de zuordnung.anlegen retire (l etat d avant) ===
+sonde appliquee : 1 remplacement(s)
+     × ① À TRAVERS un août clos : refus, qui nomme août et dit quoi faire 3473ms
+     × ② ENTIÈREMENT dans août : refus aussi 244ms
+     × ③ une fin OUVERTE court jusqu'à maintenant : elle traverse un août clos 298ms
+     × ④ et RIEN n'est écrit quand le verrou refuse 272ms
+      Tests  4 failed | 3 passed (7)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+=== SONDE B : le verrou place AVANT la forme (et Q24) ===
+sonde appliquee : 2 remplacement(s)
+     × ⑥ L'AUTRE BORD : L'ORDRE DES REFUS — une fin avant le début dit sa propre faute 375ms
+     × ⑦ L'AUTRE BORD : L'ORDRE DES REFUS — Q24 dit sa propre faute 429ms
+      Tests  2 failed | 5 passed (7)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+=== SONDE C : le verrou place apres la forme mais AVANT Q24 ===
+sonde appliquee : 2 remplacement(s)
+     × ⑦ L'AUTRE BORD : L'ORDRE DES REFUS — Q24 dit sa propre faute 358ms
+      Tests  1 failed | 6 passed (7)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+=== RENDU A SON ETAT ===
+      Tests  7 passed (7)

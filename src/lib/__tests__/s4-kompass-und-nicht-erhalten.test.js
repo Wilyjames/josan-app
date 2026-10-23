@@ -542,7 +542,7 @@ describe("S4 · chaîne — la porte du Material et celles du report", () => {
     // LA REMISE. Elle passe par la porte du module, comme n'importe quelle
     // sortie : le manque ne se ferme pas par un bouton « erledigt ».
     setVerlaufAkteur({ name: "Theo Muster", drole: "material" });
-    await materialRepository.inventarSpeichern({ id: "inv-gsmr", name: GERAET,
+    await materialRepository.inventarSpeichern({ rolle: "material", id: "inv-gsmr", name: GERAET,
       kategorie: "signalmittel", einheit: "Stück", bestand: 4, mindest: 1, preis: 100 });
     await materialRepository.bewegungBuchen({ artikelId: "inv-gsmr", typ: "ausgabe",
       menge: 1, baustelle: ORT, wer: "Theo Muster", empfaenger: SAKRA });

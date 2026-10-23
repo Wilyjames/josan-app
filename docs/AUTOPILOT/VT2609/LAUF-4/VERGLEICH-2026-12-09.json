@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "74fdce5d3487c7414d82a2c275ce033679ce5fd3",
-    "kopfKurz": "74fdce5d3",
+    "kopf": "f03beec06a3872e01fa5f5c1d361518f900c6e04",
+    "kopfKurz": "f03beec06",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -11,10 +11,10 @@
   "tag": "2026-12-09",
   "erzeugt": "2026-12-09T22:59:00.000Z",
   "quellen": {
-    "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
-    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-09.jsonl",
-    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
-    "orakel": "src/__tests__/vt2609/welt/orakel.json"
+    "drehbuch": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\drehbuch",
+    "banc": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\BEWEIS-BANC-2026-12-09.jsonl",
+    "ecran": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\RAPPORTS\\JOURS-BANC\\_sans-ecran.jsonl",
+    "orakel": "src\\__tests__\\vt2609\\welt\\orakel.json"
   },
   "klassen": {
     "PASS": "Oracle, banc et écran égaux",
@@ -27,15 +27,15 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 47,
+    "A": 49,
     "B": 0,
     "C": 0,
-    "K": 21,
+    "K": 20,
     "I": 0,
     "M": 9,
-    "OFFEN": 158
+    "OFFEN": 157
   },
-  "offen": 77,
+  "offen": 78,
   "ohneGeste": [],
   "gesten": [
     {
@@ -1717,20 +1717,19 @@
     },
     {
       "id": "2026-12-09|k10-fahrgemeinschaft-refus-projekte#deckung",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (fahrgemeinschaft) »",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "vert"
+        "motif": "refus attendu pour « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (fahrgemeinschaft) »"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "ecran"
+      }
     },
     {
       "id": "2026-12-09|lohn|vorschuss-abziehen|M01#v3",
@@ -2006,11 +2005,11 @@
       "id": "2026-12-09|lnb|ln-postfach-lesen|B07-november#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 6 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B07 novembre » (états vus : offen) ; 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »",
+      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B07 novembre » (états vus : offen) ; 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "6 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B07 novembre » (états vus : offen) ; 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »"
+        "motif": "2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B07 novembre » (états vus : offen) ; 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »"
       },
       "ecran": null,
       "orakel": {
@@ -6057,13 +6056,13 @@
     },
     {
       "id": "2026-12-09|qm|passage|auditMappeRepository.zurueckziehen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : tirage à refaire, la Mappe est retirée » n'est pas au journal)"
+        "motif": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -6084,10 +6083,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "AUDIT"
-      ]
+      }
     },
     {
       "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.zurueckziehen#kontrolle",

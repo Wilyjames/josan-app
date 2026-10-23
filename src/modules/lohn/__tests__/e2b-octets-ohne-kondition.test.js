@@ -22,6 +22,8 @@ import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { oktette, MA_A } from "./e2b-welt.js";
+// BUGS-947 / L12 : l'autorite de la maison sur « quel jour etait-ce a Berlin ».
+import { berlinTag, isoDay } from "../../../lib/dates.js";
 import { konditionenAnwenden } from "../konditionen.js";
 
 const HIER = JSON.parse(readFileSync(new URL("./e2b-octets-hier.json", import.meta.url), "utf8"));
@@ -35,6 +37,60 @@ const sha = (s) => createHash("sha256").update(s, "utf8").digest("hex");
 // exactement ceux d'aujourd'hui.
 const ROH = JSON.parse(readFileSync(new URL("./e2b-octets-hier.roh.json", import.meta.url), "utf8"));
 const nachSigleRegel = (s) => String(s).replace(/\b250 BE\b/g, "250 BAE").replace(/\bATWS B\b(?!ED)/g, "ATWS BED");
+// ============================================================
+//  16.10.2026 · BUGS-947 / L12 — CE BANC ÉTAIT ROUGE SUR LA BASE INTACTE
+//  SOUS TZ=UTC, ET VERT SOUS TZ=EUROPE/BERLIN.
+//
+//  CE QUI DIFFÉRAIT, exactement : deux octets sur quatorze sorties, et
+//  seulement dans `detail`. Les huit SEULS instants de toute la référence y
+//  vivent, et les huit portent la même heure — `22:00:00.000Z`, c'est-à-dire
+//  MINUIT À BERLIN. Ce sont les champs `monday` et `date` de la ligne de
+//  détail : des objets `Date` construits par le monde du banc
+//  (`e2b-welt.js`, par `new Date(2026, 8, 30)`), que `JSON.stringify` rend en
+//  ISO UTC. La référence a été capturée à Berlin, donc minuit local y vaut
+//  22:00Z la veille ; rejouée sous TZ=UTC, la même date rend 00:00Z du jour.
+//  Pas un euro, pas une minute, pas un libellé : le FUSEAU DU LANCEUR, encodé
+//  dans un marqueur de jour.
+//
+//  LA RÉFÉRENCE N'EST PAS RÉÉCRITE — ce serait faire taire le banc, et c'est
+//  justement ce qu'elle existe pour interdire. Le procédé est celui que la
+//  règle des sigles a établi le 07.10 : les OCTETS BRUTS d'hier passent par
+//  une règle NOMMÉE, et par elle seule. Celle-ci ramène un instant à son JOUR
+//  DE BERLIN, des deux côtés : `berlinTag` est l'autorité de la maison sur
+//  « quel jour était-ce à Berlin », elle nomme le fuseau au lieu de l'hériter,
+//  et c'est bien un jour que la ligne de détail veut dire.
+//
+//  LA RÈGLE EST ASYMÉTRIQUE, ET C'EST EXACTEMENT CE QUI EST VRAI. Chaque
+//  côté est relu dans le fuseau QUI L'A PRODUIT : la référence par
+//  `berlinTag`, puisqu'elle a été capturée à Berlin — ses huit instants sont
+//  à 22:00Z, la signature de minuit à Berlin —, et la sortie du jour par son
+//  jour LOCAL, puisque `e2b-welt.js` construit son monde avec `new Date(2026,
+//  8, 30)`, donc par champs de calendrier locaux. Les ramener tous deux par
+//  `berlinTag` ne suffirait pas : à l'est de Berlin (TZ=Pacific/Auckland),
+//  minuit local tombe la VEILLE à Berlin, et la comparaison rougirait pour la
+//  même raison, retournée. Les deux côtés nomment ainsi LE MÊME jour de
+//  calendrier, quel que soit le lanceur — vérifié sous Europe/Berlin, UTC,
+//  America/Los_Angeles et Pacific/Auckland.
+//
+//  CE QUE LA MESURE GARDE. Elle n'est consultée qu'en DERNIER, après
+//  l'empreinte et après la règle des sigles : aucune sortie qui passe
+//  aujourd'hui ne change de chemin. Et un jour qui bougerait VRAIMENT se voit
+//  toujours — un Einsatz déplacé au 29 rend « 2026-09-29 » des deux côtés
+//  d'une comparaison qui attend « 2026-09-28 ». Les treize autres sorties,
+//  dont les quatre CSV et les deux Stundenzettel, restent comparées octet
+//  pour octet : elles ne portent aucun instant, la règle ne peut rien y
+//  toucher.
+//
+//  LE VRAI REMÈDE est ailleurs et n'est pas de ce lot : que `e2b-welt.js`
+//  construise son monde sans hériter le fuseau. Il change les octets, donc il
+//  demande une référence regardée à neuf — et la référence est une pièce de
+//  campagne, prise à un commit nommé : la réécrire est une décision de la
+//  coordination, pas d'un correcteur. Signalé au rapport.
+// ============================================================
+const ISO_INSTANT = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z/g;
+const tageVonBerlin = (s) => String(s).replace(ISO_INSTANT, (g) => berlinTag(g) || g);
+const tageVonHier = (s) => String(s).replace(ISO_INSTANT,
+  (g) => { const d = new Date(g); return Number.isNaN(d.getTime()) ? g : isoDay(d); });
 const MONATE = ["2026-09", "2026-10"];
 
 const vergleichen = () => {
@@ -46,6 +102,9 @@ const vergleichen = () => {
       if (sha(o[k]) === ref.sha256 && o[k].length === ref.laenge) continue;
       const roh = ROH[monat] && ROH[monat][k];
       if (roh != null && nachSigleRegel(roh) === o[k]) continue;
+      // En dernier : le marqueur de jour, ramene a son jour de Berlin des deux
+      // cotes. Voir la note de `nachTagesRegel` ci-dessus.
+      if (roh != null && tageVonBerlin(nachSigleRegel(roh)) === tageVonHier(o[k])) continue;
       abweichend.push(`${monat} ${k}`);
     }
   }

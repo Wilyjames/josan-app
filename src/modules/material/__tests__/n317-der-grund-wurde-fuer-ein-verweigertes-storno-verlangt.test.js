@@ -162,7 +162,7 @@ const ecranOuvreFehlschlag = (bew, bewegungen) => plafondFehlschlag(bew, bewegun
 // refuse pour le PLAFOND, c'est-à-dire pour une raison que l'écran connaît
 // déjà avant de poser sa question.
 const porteAccepteStorno = async (id) => {
-  try { await materialRepository.ausgabeStornieren(id, "banc@josan", "P-N317 banc"); return true; }
+  try { await materialRepository.ausgabeStornieren(id, "banc@josan", "P-N317 banc", { rolle: "material" }); return true; }
   catch (e) { return e.message; }
 };
 const porteAccepteFehlschlag = async (id) => {
@@ -351,7 +351,7 @@ describe("n°317 · KETTE — l'écran et la VRAIE porte rendent le même verdic
   it("⑮ LE GESTE LÉGITIME PASSE ENCORE, ET BOOKE — le garde n'a rien fermé de vivant", async () => {
     const st0 = invariant(MEM[MATERIAL_KEY].bewegungen);
     expect(st0.imLager).toBe(5);
-    const r = await materialRepository.ausgabeStornieren("b-vivant-aus", "banc@josan", "Baustelle storniert");
+    const r = await materialRepository.ausgabeStornieren("b-vivant-aus", "banc@josan", "Baustelle storniert", { rolle: "material" });
     expect(r.rueck.menge).toBe(3);
     const st1 = invariant(MEM[MATERIAL_KEY].bewegungen);
     expect(st1.imLager).toBe(8);

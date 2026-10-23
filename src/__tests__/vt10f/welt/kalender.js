@@ -348,7 +348,7 @@ export async function kalenderSpielen(bisDatum = DATENSATZ.periode.bis) {
         fotoId: MATERIAL_FOTO, fotoName: "VT10F-Rueckgabe.jpg",
         notiz: "VT10F · Rückgabe", zustand: r.zustand,
       }));
-    await alsAkteur(AKTEURE.material, () => materialRepository.rueckgabeEntscheiden({
+    await alsAkteur(AKTEURE.material, () => materialRepository.rueckgabeEntscheiden({ rolle: "material",
       id: eingereicht.id, status: r.status, wer: AKTEURE.material.name,
       notiz: r.zustand === "defekt" ? "Gehäuse gebrochen — nicht einsatzbereit" : "geprüft, i. O.",
     }));

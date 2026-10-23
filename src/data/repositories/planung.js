@@ -22,8 +22,8 @@
 //  actuelle, aucune requête réseau).
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
-import { sGet, sSet, DEMO, dualSchreiben, schreibungVormerken, sSeriell, frischGelesen }
-  from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben, istTeamModus, schreibungVormerken, sSeriell, frischGelesen,
+  ausstehendeSchreibungen } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { packWeek, unpackWeek, emptyBlock, zusatzNormalisieren, markenNormalisieren } from "../../lib/woche.js";
 // S1 (29.09.2026, clause 231) : la porte unique du Nachweis de Kasten et la
@@ -56,8 +56,36 @@ import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 // ------------------------------------------------------------
 export const FLAG_KEY = "v2:read_from";
 const BACKENDS = ["kv", "dual", "tables"];
-let appConfigFlag = null;   // rempli (une fois, best-effort) depuis app_config
-let appConfigGeladen = false;
+let appConfigFlag = null;   // la décision d'ÉQUIPE (app_config read_from.planung), une fois lue
+let appConfigLaden = null;  // la lecture en cours, ou null
+let appConfigGrund = null;  // pourquoi la dernière lecture n'a rien rendu, ou null
+
+// ============================================================
+//  SIM5 · 23.10.2026 — ABW-PLAN-MAGAZIN-STANDARD-01 : UNE SAISIE PARTAIT AU
+//  SEUL KV ET LA LECTURE SUIVANTE ALLAIT AUX TABLES, QUI NE L'AVAIENT JAMAIS
+//  REÇUE. Mesuré à froid par S1-planung sur le build en production
+//  (index-6_SYAMZ3.js) : navigateur neuf, une Schicht inscrite, aucun
+//  `plan_woche_schreiben` de toute la fenêtre, aucune erreur, la valeur
+//  disparue au rechargement.
+//
+//  CE QU'IL Y AVAIT. La décision d'équipe (`app_config.read_from.planung`,
+//  « tables » sur les deux mondes depuis le 10.10) se lisait UNE fois, dans
+//  une promesse jamais attendue, et seulement si `window.storage` existait
+//  déjà ; en attendant, et pour toute la vie de l'onglet si la lecture
+//  tombait (session pas encore ouverte, réseau), le magasin valait « kv » EN
+//  SILENCE. Un navigateur sans drapeau local (tout appareil neuf) écrivait
+//  donc sa première semaine au KV ; les lecteurs suivants, drapeau arrivé,
+//  lisaient les tables. Famille « une supposition placée devant un fait lu ».
+//
+//  CE QUI CHANGE. (1) Le défaut d'équipe, quand la décision n'est pas lue,
+//  est « tables » : c'est le fait des deux mondes, pas une supposition de
+//  juillet ; la démo reste « kv », le drapeau local de recette garde sa
+//  priorité. (2) Une lecture tombée SE RETENTE au prochain appel et laisse
+//  son motif (console et `planungKonfigGrund`), jamais un silence. (3) Les
+//  portes qui lisent ou écrivent la semaine ATTENDENT la décision d'équipe
+//  une fois (`planungBackendBereit`, borné), au lieu de la deviner.
+// ============================================================
+const TEAM_STANDARD = "tables";
 
 export function planungBackend() {
   if (DEMO) return "kv"; // démo : toujours l'implémentation mémoire actuelle
@@ -65,27 +93,69 @@ export function planungBackend() {
     const v = typeof localStorage !== "undefined" ? localStorage.getItem(FLAG_KEY) : null;
     if (BACKENDS.includes(v)) return v;
   } catch { /* localStorage indisponible */ }
-  ladeAppConfigFlag(); // asynchrone, best-effort — le défaut reste 'kv' en attendant
+  // Hors mode équipe (pas de `window.storage` : poste sans backend, banc), le
+  // comportement historique reste : KV, ou « dual » sur demande locale.
+  if (!istTeamModus()) return dualSchreiben() ? "dual" : "kv";
+  ladeAppConfigFlag(); // asynchrone ; en attendant, le fait des deux mondes
   if (BACKENDS.includes(appConfigFlag)) return appConfigFlag;
-  // Bascule 24.07 : mode équipe sans flag → 'dual' (KV vérité + miroir tables
-  // best-effort). dualSchreiben() porte le kill-switch v2:write_to=kv.
-  return dualSchreiben() ? "dual" : "kv";
+  return TEAM_STANDARD;
 }
 
-function ladeAppConfigFlag() {
-  if (appConfigGeladen || DEMO || typeof window === "undefined" || !window.storage) return;
-  appConfigGeladen = true;
-  (async () => {
+/** Le motif pour lequel la décision d'équipe n'est pas lue, ou `null`. */
+export function planungKonfigGrund() { return appConfigGrund; }
+
+// Après une lecture tombée, l'appel SYNCHRONE (`planungBackend`) ne repose pas
+// la question avant cette pause : sans elle, chaque lecture d'écran relancerait
+// une requête pendant une panne. La porte qui ATTEND (`planungBackendBereit`)
+// repose la question tout de suite : c'est elle qui décide d'une écriture.
+const KONFIG_PAUSE_MS = 10000;
+let appConfigNaechsterVersuch = 0;
+
+function ladeAppConfigFlag({ erzwingen = false, frist = 3000 } = {}) {
+  if (DEMO || !istTeamModus()) return Promise.resolve(DEMO ? "kv" : null);
+  if (BACKENDS.includes(appConfigFlag)) return Promise.resolve(appConfigFlag);
+  if (appConfigLaden) return appConfigLaden;
+  if (!erzwingen && Date.now() < appConfigNaechsterVersuch) return Promise.resolve(null);
+  // La lecture elle-même : elle pose le drapeau dès qu'une réponse valide
+  // arrive, même après la borne d'attente (une réponse tardive n'est pas perdue).
+  const lesen = (async () => {
     try {
       const supabase = await sb();
       // Clé unique 'read_from' = objet par domaine (§6), seedée par seed.sql :
       // { "planung": "kv" | "dual" | "tables", ... }.
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from("app_config").select("value").eq("key", "read_from").maybeSingle();
       const v = data && data.value && data.value.planung;
-      if (BACKENDS.includes(v)) appConfigFlag = v;
-    } catch { /* app_config absente ou RLS : on reste sur 'kv' */ }
+      if (BACKENDS.includes(v)) { appConfigFlag = v; appConfigGrund = null; }
+      else appConfigGrund = error ? String(error.message || error) : "read_from.planung nicht gesetzt";
+    } catch (e) {
+      appConfigGrund = String((e && e.message) || e);
+    }
   })();
+  let abgelaufen = false;
+  appConfigLaden = Promise.race([lesen, new Promise((r) => setTimeout(() => { abgelaufen = true; r(); }, frist))])
+    .then(() => {
+      if (abgelaufen && !BACKENDS.includes(appConfigFlag)) appConfigGrund = appConfigGrund || "Zeitüberschreitung beim Lesen von app_config";
+      if (!BACKENDS.includes(appConfigFlag)) appConfigNaechsterVersuch = Date.now() + KONFIG_PAUSE_MS;
+      if (appConfigGrund) console.warn(`[planung] Team-Entscheidung nicht gelesen — Standard '${TEAM_STANDARD}' gilt:`, appConfigGrund);
+      appConfigLaden = null;   // une lecture tombée se retente (porte qui attend : tout de suite ; appel synchrone : après la pause)
+      return appConfigFlag;
+    });
+  return appConfigLaden;
+}
+
+/** Le magasin de la semaine, décidé sur la décision d'équipe LUE quand elle
+ *  peut l'être : la lecture est attendue une fois, au plus `frist` ms. Après
+ *  la borne, `planungBackend()` répond avec le fait des deux mondes. */
+export async function planungBackendBereit(frist = 3000) {
+  if (DEMO || !istTeamModus()) return planungBackend();
+  try {
+    const v = typeof localStorage !== "undefined" ? localStorage.getItem(FLAG_KEY) : null;
+    if (BACKENDS.includes(v)) return v;
+  } catch { /* localStorage indisponible */ }
+  if (BACKENDS.includes(appConfigFlag)) return appConfigFlag;
+  await ladeAppConfigFlag({ erzwingen: true, frist });
+  return planungBackend();
 }
 
 // Import paresseux du client Supabase : src/supabase.js a des side effects
@@ -482,44 +552,44 @@ async function tabellenSchreiben(tag, week) {
  *  la MÊME semaine, sans rien fusionner. Un second échec ne défait pas la
  *  saisie, enregistrée au serveur : il est dit au journal de réconciliation. */
 async function kvKopie(tag, week) {
-  try { await kv.writeWeek(tag, week); return; }
+  const quittung = () => { let wartet; try { wartet = ausstehendeSchreibungen().some((x) => x.key === "plan:week:" + tag); } catch { /* file illisible : on ne fabrique pas un doute */ } if (wartet) { _kvOffen.add(tag); return false; } _kvOffen.delete(tag); return true; };   // 22.10.2026 · ABW-PLAN-CHAMPS-PERDUS-01 (O3) — `sSet` NE LÈVE PAS quand l'écriture n'est pas partie : elle entre dans la file hors-ligne et le miroir et rend la main comme si le serveur avait pris. La copie n'est donc acquittée que si la clé n'attend plus dans la file.
+  try { await kv.writeWeek(tag, week); return quittung(); }
   catch { /* version périmée : on relit et on réécrit l'état du serveur */ }
-  try {
-    await sGet("plan:week:" + tag, null);
-    await kv.writeWeek(tag, week);
-  } catch (e) { logSyncFehler(tag, e); }
+  try { await sGet("plan:week:" + tag, null); await kv.writeWeek(tag, week); return quittung(); }
+  catch (e) { logSyncFehler(tag, e); _kvOffen.add(tag); return false; }
 }
-
-/** 10.10.2026 · Wortlaut 532 — LE KV ÉCRIT PAR UN AUTRE CHEMIN NE SE PERD PAS.
+// ⚠ LA LECTURE DE `plan:week:` CI-DESSUS TIENT SA LIGNE À DESSEIN (l.488). Le
+// registre des liens du LAUF 4 (LIENS-LAUF-4.json) cite cette ligne comme LE
+// lecteur de `kv:plan:week:*` pour la cascade des Baustellen. Le relevé du
+// registre datant du 18.10, le régénérer ici emporterait quatre jours de
+// travail d'autres lignes : c'est le CODE qui garde sa citation juste.
+/** Les tags dont le KV et les tables ne sont PAS rapprochés, et le fait DIT à
+ *  l'appelant : une saisie à moitié posée ne se lit jamais comme enregistrée. */
+const _kvOffen = new Set();
+const kvHinweise = (t) => (_kvOffen.has(t) ? ["kv_kopie_misslungen"] : []);
+/** 10.10.2026 · Wortlaut 532 — LE KV ÉCRIT PAR UN AUTRE CHEMIN NE SE PERD PAS,
+ *  ET UN RAPPROCHEMENT QUI A ÉCHOUÉ NE PASSE PAS POUR L'ÉTAT DU SERVEUR.
+ *  Mesuré à la première bascule de la production : l'interrupteur se lit AU
+ *  CHARGEMENT. Un navigateur ouvert avant écrit encore au seul KV, un outil
+ *  (`scripts/dispo/woche-ersetzen.mjs`) aussi, et la personne suivante recopiait
+ *  l'état périmé des tables par-dessus. D'où la règle, SANS HORLOGE : si les deux
+ *  divergent, le KV gagne et retourne dans les tables, sans jamais lever.
  *
- *  Mesuré à la première bascule de la production (et remise à « kv » la
- *  minute suivante) : l'interrupteur se lit AU CHARGEMENT. Un navigateur
- *  ouvert avant la bascule écrit encore la semaine au seul KV ; un outil
- *  (`scripts/dispo/woche-ersetzen.mjs`) aussi. Les tables ne le voient pas, et
- *  la personne suivante, partie des tables, recopiait leur état périmé au KV
- *  par-dessus ce geste.
- *
- *  LA RÈGLE, SANS HORLOGE (l'heure du KV est celle du navigateur qui écrit) :
- *  la copie KV est écrite juste APRÈS la table, avec exactement la semaine de
- *  la table. Si les deux divergent, quelqu'un a donc écrit le KV sans passer
- *  par la table : le KV gagne, et il est redéposé dans les tables (le seul
- *  autre cas, une copie KV qui a échoué deux fois, est déjà au journal de
- *  réconciliation). Une LECTURE ne lève jamais pour cela : sans droit
- *  d'écrire (Mitarbeiter, statistiker) ou en cas d'échec, elle rend la
- *  semaine du KV, et le dit au journal. */
+ *  22.10.2026 · ABW-PLAN-CHAMPS-PERDUS-01 — CE QUI MANQUAIT. Quand ce dépôt
+ *  ÉCHOUE (staging : `plan_woche_schreiben` à 7,46 s pour 8 s, 80 « statement
+ *  timeout » en une demi-heure), la semaine du KV était rendue QUAND MÊME et
+ *  retenue comme base : le geste suivant se comparait à lui-même, concluait
+ *  « rien n'a changé » et ne partait pas. Le tag reste donc NOMMÉ. */
 async function tabellenAbgleichen(tag, ausTabellen, ausKv) {
-  if (!ausKv || gleichwertig(ohneStand(ausTabellen), ohneStand(ausKv))) return ausTabellen;
+  if (!ausKv || gleichwertig(ohneStand(ausTabellen), ohneStand(ausKv))) { _kvOffen.delete(tag); return ausTabellen; } if (kvKopieIstAermer(tag, ausTabellen, ausKv)) return ausTabellen; // KASTEN-01 : voir en fin de fichier (la copie KV plus pauvre ne vide pas `_kvOffen` : elle EST la copie qui manque)
   try {
-    const neu = await tabellenSchreiben(tag, ausKv);
+    const neu = await tabellenSchreiben(tag, ausKv); _kvOffen.delete(tag);
     try {
       await logEreignis({ domaene: "plan", aktion: "plan_tabellen_nachgezogen", ref: tag,
         details: { tag, grund: "KV ausserhalb der Tabellen geschrieben" } });
     } catch { /* journal best-effort */ }
     return neu;
-  } catch (e) {
-    logSyncFehler(tag, e);
-    return ausKv;
-  }
+  } catch (e) { logSyncFehler(tag, e); _kvOffen.add(tag); return ausKv; }
 }
 
 /** Le miroir du mode 'dual' (le KV reste la vérité) : la semaine part aux
@@ -753,7 +823,9 @@ const wocheAblage = {
     const week = planStandStempeln(vorher, roh, {
       jetzt: new Date().toISOString(), von: akteurPerson(a && a.name),
     }).woche;
-    const backend = planungBackend();
+    // ABW-PLAN-MAGAZIN-STANDARD-01 : la décision d'équipe est ATTENDUE, pas
+    // devinée, avant la première écriture d'un onglet.
+    const backend = await planungBackendBereit();
     if (backend === "tables") {
       // Wortlaut 532 — LA TABLE FAIT FOI, LA LIGNE D'ABORD. Le serveur écrit
       // en une transaction les Kästen que ce geste change ; un refus (un
@@ -791,7 +863,7 @@ const _planungRepositoryRoh = {
   //  l'écran passe `{ basis: false }` ; l'écran qui adopte une semaine lue
   //  ainsi la retient par `planBasisUebernehmen`.
   async readWeek(tag, { basis = true } = {}) {
-    if (planungBackend() !== "tables") {
+    if ((await planungBackendBereit()) !== "tables") {
       const w = await kv.readWeek(tag);
       if (basis) basisMerken(tag, w);             // W2 : la base de la fusion
       return w;
@@ -802,7 +874,7 @@ const _planungRepositoryRoh = {
     const w = await tabellenLesen(tag);
     const ausKv = await kv.readWeek(tag);
     const raus = w ? await tabellenAbgleichen(tag, w, ausKv) : ausKv;
-    if (basis) basisMerken(tag, raus, { vomServer: !!w });
+    if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) });
     return raus;
   },
 
@@ -849,15 +921,15 @@ const _planungRepositoryRoh = {
     // réécrit pas sans condition — et la condition, c'est la base.
     if (!basis) {
       const geschrieben = await wocheSchreiben(tag, week);
-      return { gespeichert: true, zusammengefuehrt: false, woche: geschrieben || week, uebernommen: [], konflikte: [], hinweise: [] };
+      return { gespeichert: true, zusammengefuehrt: false, woche: geschrieben || week, uebernommen: [], konflikte: [], hinweise: kvHinweise(tag) };
     }
     return sSeriell("plan:week:" + tag, async () => {
       const server = await this.readWeek(tag);
       // Le second enregistrement qui ne change rien ne part pas : il ne ferait
       // que consommer une version et réveiller le CAS du voisin (K1690).
-      // Wortlaut 410 ① : les dates des Schichten ne sont pas une saisie. Elles
-      // sortent de la comparaison et de la fusion, et `writeWeek` les repose.
-      const unveraendert = gleichwertig(ohneStand(server), ohneStand(week));
+      // Wortlaut 410 ① : les dates des Schichten sortent de la comparaison.
+      // ABW-PLAN-CHAMPS-PERDUS-01 : une lecture NON rapprochée ne prouve rien.
+      const unveraendert = !_kvOffen.has(tag) && gleichwertig(ohneStand(server), ohneStand(week));
       if (unveraendert) {
         return { gespeichert: false, zusammengefuehrt: false, unveraendert: true, woche: server, uebernommen: [], konflikte: [], hinweise: [] };
       }
@@ -879,7 +951,7 @@ const _planungRepositoryRoh = {
       }
       return {
         gespeichert: true, zusammengefuehrt: true, woche: geschrieben || f.ergebnis,
-        uebernommen: f.uebernommen, konflikte: f.konflikte, hinweise: f.hinweise,
+        uebernommen: f.uebernommen, konflikte: f.konflikte, hinweise: [...f.hinweise, ...kvHinweise(tag)],
       };
     });
   },
@@ -1041,7 +1113,7 @@ const _planungRepositoryRoh = {
    *  plan:index fait foi, les semaines vues seulement côté tables sont
    *  ajoutées à la fin. */
   async listWeeks() {
-    if (planungBackend() !== "tables") return kv.listWeeks();
+    if ((await planungBackendBereit()) !== "tables") return kv.listWeeks();   // SIM5 T4 : la décision est attendue, pas devinée (relecture Kraftstoff eefdb78e9 ①)
     const [ausTabellen, ausKv] = await Promise.all([
       listWeeksTables().catch(() => null),
       kv.listWeeks().catch(() => null),
@@ -1077,3 +1149,56 @@ export const planungRepository = mitWache(_planungRepositoryRoh,
   torWache("plan", { ohneWache: ["writeWeek", "writeWeekZusammengefuehrt"] }),
   { nurLesen: ["readWeek", "listWeeks", "offeneKonflikte", "praesenzLesen"] });
 
+
+/** KASTEN-01 · UNE LECTURE N'APPAUVRIT PAS LES TABLES.  23.10.2026
+ *
+ *  Pourquoi cette fonction est appelee depuis `tabellenAbgleichen` (ligne 511)
+ *  et DEFINIE ICI, tout en bas : une quarantaine de lignes de ce fichier sont
+ *  citees par numero dans les documents de la campagne (`planung.js:460`,
+ *  `:530`, `:804`, `:1077`, ...). Inserer quoi que ce soit au milieu les
+ *  deplacerait toutes. La ligne 511 est donc REMPLACEE une pour une, et le
+ *  reste s'ajoute apres la derniere ligne, ou il ne bouscule rien. Une
+ *  declaration `function` est hissee : l'appel plus haut la trouve.
+ *
+ *  LE DEFAUT, MESURE (banc sim5-kasten-01-lesen-schreibt-nicht-aermer) :
+ *  31 blocs dans les tables, 1 dans la copie KV, et `readWeek` rendait 1 —
+ *  trente blocs detruits SUR UNE LECTURE. Un seul bloc de moins suffisait.
+ *
+ *  LA CAUSE N'EST PAS LA REGLE WORTLAUT 532, ELLE EST SON RAISONNEMENT.
+ *  La regle veut qu'un KV ecrit par un autre chemin (page ouverte avant la
+ *  bascule, `scripts/dispo/woche-ersetzen.mjs`) ne se perde pas : si les deux
+ *  divergent, « quelqu'un a donc ecrit le KV sans passer par la table ». Cette
+ *  deduction est FAUSSE dans un cas : quand la copie KV est simplement PLUS
+ *  PAUVRE. `tabellenAbgleichen` n'a ni version ni heure pour les distinguer —
+ *  son propre commentaire le dit (« SANS HORLOGE : l'heure du KV est celle du
+ *  navigateur qui ecrit »). Il lui manquait le seul signe disponible sans
+ *  horloge : le VOLUME.
+ *
+ *  CE QUE CETTE FONCTION NE FAIT PAS. Elle ne compare pas les contenus et ne
+ *  tranche aucun conflit : un KV aussi riche, ou plus riche, GAGNE comme
+ *  avant (clauses ④ et ⑤ du banc). Elle ne refuse que ce qui FAIT PERDRE des
+ *  Kaesten, et jamais sur une ecriture — `writeWeek` n'y passe pas. La regle
+ *  ne devient donc pas un verrou : elle cesse d'etre un couteau.
+ *
+ *  ET ELLE NE SE TAIT PAS. Le refus part au journal de reconciliation, celui
+ *  que `leseSyncFehler` rend — un refus silencieux serait le defaut suivant.
+ *
+ *  Un Kasten est « porte » quand sa forme EMBALLEE differe de celle d'un
+ *  `emptyBlock()` : on reutilise la serialisation de la maison plutot que
+ *  d'inventer une notion de vide, et `ohneStand` retire d'abord les
+ *  estampilles pour qu'une date de derniere modification ne compte pas pour
+ *  du contenu. */
+function getrageneKaesten(w) {
+  const leer = JSON.stringify(packWeek({ blocks: [emptyBlock()] }).blocks[0]);
+  return (((w && w.blocks) || []).filter(Boolean)).filter(
+    (b) => JSON.stringify(packWeek({ blocks: [b] }).blocks[0]) !== leer).length;
+}
+function kvKopieIstAermer(tag, ausTabellen, ausKv) {
+  const nTab = getrageneKaesten(ohneStand(ausTabellen));
+  const nKv = getrageneKaesten(ohneStand(ausKv));
+  if (nKv >= nTab) return false;
+  logSyncFehler(tag, new Error(
+    `KV-Kopie aermer als die Tabellen (${nKv} < ${nTab} getragene Kaesten): `
+    + "eine LESUNG schreibt sie nicht zurueck (KASTEN-01)."));
+  return true;
+}

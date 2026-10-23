@@ -32,7 +32,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository, frischGelesen } from "../storage.js";
 import { torWache } from "../torwache.js";
-import { logEreignis, akteurPerson, verlaufAkteur } from "../verlauf.js";
+import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf.js";
 import { clean } from "../format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { DROLE_LABEL, istProfil } from "../roles.js";
@@ -58,7 +58,7 @@ function handelnde(von, drole) {
 
 /** Trace best-effort : un journal muet ne fait jamais échouer un geste. */
 async function spure(e) {
-  try { await logEreignis({ domaene: "erfahrung", ...e }); }
+  try { const lauf = logEreignis({ domaene: "erfahrung", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[erfahrung] Verlauf", err); }
 }
 
@@ -134,7 +134,20 @@ const _lehrenRoh = {
     von = null, drole = null, jetzt = null } = {}) {
     const nein = lehrePruefen({ text, bereich, geltung, aktion, quelle });
     if (nein) return nein;
-    const alt = nurListe(await sGet(LEHREN_KEY, null));
+    // ------------------------------------------------------------
+    //  S061-5 (BUGS-947) — UNE LECTURE TOMBEE PASSAIT POUR UN MAGASIN VIDE.
+    //
+    //  `nurListe(sGet(..., null))` rend `[]` aussi bien pour « lu, aucune
+    //  lecon » que pour « la lecture n a pas abouti au serveur ». Dans le
+    //  second cas, `sSet(LEHREN_KEY, [...alt, neu])` partait avec `alt = []` :
+    //  TOUTES les lecons du depot etaient remplacees par la seule qu on venait
+    //  d ecrire. `liste()`, deux portes plus haut, fait deja cette distinction
+    //  (`frischGelesen`) ; les portes d ECRITURE, non — et c est la ou elle
+    //  coute le plus cher.
+    // ------------------------------------------------------------
+    const rohAlt = await sGet(LEHREN_KEY, null);
+    if (rohAlt == null && !frischGelesen(LEHREN_KEY)) return lehreRefus("speicher_stumm");
+    const alt = nurListe(rohAlt);
     const id = lehreId({ bereich, geltung, text });
     const da = findeL(alt, id);
     // LE SECOND CLIC — la même leçon existe déjà : rien ne s'écrit, et le
@@ -168,7 +181,13 @@ const _lehrenRoh = {
    */
   async lehreSchliessen({ id, grund = "", von = null, drole = null, jetzt = null } = {}) {
     if (!clean(grund)) return lehreRefus("ohne_grund");   // Grund ist Pflicht
-    const alt = nurListe(await sGet(LEHREN_KEY, null));
+    // S061-5 : sur une lecture tombee, la liste vide faisait rendre
+    //  « unbekannte_lehre » — « cette lecon n existe pas » — pour une lecon qui
+    //  existe et qu on n a pas pu lire. Rien n etait ecrit, mais le motif
+    //  mentait, et c est lui qui voyage jusqu a l ecran.
+    const rohAlt = await sGet(LEHREN_KEY, null);
+    if (rohAlt == null && !frischGelesen(LEHREN_KEY)) return lehreRefus("speicher_stumm");
+    const alt = nurListe(rohAlt);
     const l = findeL(alt, id);
     if (!l) return lehreRefus("unbekannte_lehre", { id: txt(id) || null });
     if (lehreStand(l) === "geschlossen") return lehreRefus("schon_geschlossen");
@@ -192,7 +211,13 @@ const _lehrenRoh = {
    */
   async lehreWiederoeffnen({ id, grund = "", von = null, drole = null, jetzt = null } = {}) {
     if (!clean(grund)) return lehreRefus("ohne_grund");   // Grund ist Pflicht
-    const alt = nurListe(await sGet(LEHREN_KEY, null));
+    // S061-5 : sur une lecture tombee, la liste vide faisait rendre
+    //  « unbekannte_lehre » — « cette lecon n existe pas » — pour une lecon qui
+    //  existe et qu on n a pas pu lire. Rien n etait ecrit, mais le motif
+    //  mentait, et c est lui qui voyage jusqu a l ecran.
+    const rohAlt = await sGet(LEHREN_KEY, null);
+    if (rohAlt == null && !frischGelesen(LEHREN_KEY)) return lehreRefus("speicher_stumm");
+    const alt = nurListe(rohAlt);
     const l = findeL(alt, id);
     if (!l) return lehreRefus("unbekannte_lehre", { id: txt(id) || null });
     if (lehreStand(l) !== "geschlossen") return lehreRefus("nicht_geschlossen");

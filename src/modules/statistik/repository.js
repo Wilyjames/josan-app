@@ -450,6 +450,16 @@ const kv = {
     // Les DEUX bornes : re-dater une facture DANS un mois clos y ferait entrer
     // de l'Erlös après la paie, re-dater HORS d'un mois clos l'en sortirait.
     await monatsWache(von); await monatsWache(bis);
+    // BUGS-947 · JOSAN-V2-L09 — ET LES DEUX BORNES DE L'ANCIENNE PÉRIODE. La
+    // phrase au-dessus annonçait les deux sens, le code n'en gardait qu'un :
+    // seule la période NEUVE était contrôlée. Re-dater une facture d'un mois
+    // CLOS vers un mois ouvert passait donc la porte, et le CA du mois payé
+    // baissait après la paie — exactement ce que « l'en sortirait » interdit.
+    // Une garde de mois clos se pose sur l'ANCIENNE valeur comme sur la
+    // nouvelle. Période inchangée : les bornes sont les mêmes qu'au-dessus,
+    // l'appel est un no-op ; `akzeptiert` qui retombe à false sort bien
+    // l'Erlös du mois, et c'est cette garde-ci qui le refuse.
+    if (vorher) { await monatsWache(vorher.von); await monatsWache(vorher.bis); }
     if (vorher && vorher.akzeptiert && !clean(grund))
       throw new Error("Einen übernommenen Leistungszeitraum zu ändern braucht einen Grund — er bleibt im Verlauf.");
     const zeit = (z) => (z && (z.von || z.bis) ? `${z.von || "—"} – ${z.bis || "—"}` : "—");
@@ -511,6 +521,11 @@ const kv = {
     try {
       const { notificationsRepository } = await import("../notifications/repository.js");
       await notificationsRepository.sende({
+        // 18.10.2026 · train 4 — id déterministe, comme la cloche jumelle de
+        // `rechnungZeitraumSetzen` plus haut (règle 19) : le retour rejoué
+        // (double clic, F5) remplace sa cloche au lieu d'en empiler une
+        // seconde chez le Statistiker (mesuré au banc : 634 → 635 avis).
+        id: `statistik-zeitraum-zurueck:${clean(nr)}`,
         an: "dispo:statistiker", typ: "statistik_zeitraum_zurueck", prioritaet: "info",
         titel: "Leistungszeitraum zurückgesetzt",
         text: `${clean(nr)} · ${zeit(vorher)} — ${clean(grund)}`,
@@ -780,7 +795,12 @@ async function tUpsert(table, row, konflikt = "source_key") {
 //  Aucun comportement ne change : une `function` déclarée est hissée, et rien
 //  ici ne lit la façade.
 // ============================================================
-export function seedeDemoStatistik(jetzt = new Date()) {
+/** BUGS-947 · S192-3 — `async`, parce que `sSet` l'est. L'écriture n'était
+ *  pas attendue : `invalidateQueries` repartait aussitôt, donc le refetch
+ *  pouvait relire le magasin d'AVANT le semis, et un échec d'écriture se
+ *  perdait sans un mot. Données de démo seulement — mais un semis à moitié
+ *  posé rend un écran de démo incohérent, et personne ne sait pourquoi. */
+export async function seedeDemoStatistik(jetzt = new Date()) {
   const inTagen = (t) => isoDay(new Date(jetzt.getTime() + t * 86400000));
   const zuordnungen = {
     "kp-6": { status: "bestaetigt", baustelle: null, ts: jetzt.toISOString() },
@@ -793,7 +813,7 @@ export function seedeDemoStatistik(jetzt = new Date()) {
       baustelle: "Güterbahnhof Karlsruhe", verteilungsregel: "direkt",
       erstelltRolle: "statistiker", eigen: true, createdAt: jetzt.toISOString() },
   ];
-  sSet(STATISTIK_KEY, { zuordnungen, eigeneKosten });
+  await sSet(STATISTIK_KEY, { zuordnungen, eigeneKosten });
   try { queryClient.invalidateQueries({ queryKey: ["statistik"] }); } catch { /* hors React */ }
 }
 

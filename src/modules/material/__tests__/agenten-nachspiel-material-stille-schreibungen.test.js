@@ -37,7 +37,7 @@ async function gespielt(fn) {
 describe("REJEU n°158 · material", () => {
   it("l'INVENTAIRE trace toujours — créer, corriger, supprimer", async () => {
     const a = (await gespielt(() => materialRepository.inventarSpeichern(
-      { name: "Nachspiel-Kegel", kategorie: "absperrung", bestand: 4 }))).res;
+      { rolle: "material", name: "Nachspiel-Kegel", kategorie: "absperrung", bestand: 4 }))).res;
     const f = await gespielt(() => materialRepository.inventarFeld(a.id, "bestand", "9"));
     const d = await gespielt(() => materialRepository.inventarLoeschen(a.id, "Artikel wird nicht mehr geführt"));
     expect(f.neu.length, "une correction de stock est passée en silence").toBeGreaterThan(0);
@@ -75,7 +75,7 @@ describe("REJEU n°158 · material", () => {
   // ============================================================
   it("une BEWEGUNG est dans les DEUX journaux : celui du module ET le Verlauf central", async () => {
     const a = await materialRepository.inventarSpeichern(
-      { name: "Nachspiel-Helm", kategorie: "psa", bestand: 10 });
+      { rolle: "material", name: "Nachspiel-Helm", kategorie: "psa", bestand: 10 });
     const { res, neu } = await gespielt(() => materialRepository.bewegungBuchen(
       { artikelId: a.id, typ: "ausgabe", baustelle: "B1", menge: 2,
         wer: "Wilfrid", empfaenger: "Anna", empfaengerId: "ma-1" }));
@@ -97,7 +97,7 @@ describe("REJEU n°158 · material", () => {
 
   it("un RETOUR de matériel porte son propre code — la sortie et le retour ne sont pas le même fait", async () => {
     const a = await materialRepository.inventarSpeichern(
-      { name: "Nachspiel-Kelle", kategorie: "sonstiges", bestand: 6 });
+      { rolle: "material", name: "Nachspiel-Kelle", kategorie: "sonstiges", bestand: 6 });
     await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe",
       baustelle: "B1", menge: 3, wer: "Wilfrid", empfaenger: "Anna", empfaengerId: "ma-1" });
     const { neu } = await gespielt(() => materialRepository.bewegungBuchen(
@@ -113,7 +113,7 @@ describe("REJEU n°158 · material", () => {
 
   it("une Rückgabe SANS photo est refusée à la porte — ni magasin, ni journal", async () => {
     const a = await materialRepository.inventarSpeichern(
-      { name: "Nachspiel-Weste", kategorie: "psa", bestand: 3 });
+      { rolle: "material", name: "Nachspiel-Weste", kategorie: "psa", bestand: 3 });
     const vor = (await verlaufListe()).length;
     await expect(materialRepository.rueckgabeEinreichen(
       { artikelId: a.id, baustelle: "B1", menge: 1, maId: "ma-1", maName: "Anna" })).rejects.toThrow();

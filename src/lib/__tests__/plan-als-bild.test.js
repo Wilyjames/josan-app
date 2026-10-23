@@ -36,7 +36,9 @@ function woche(statusMontag = "") {
       tp: "Parkplatz Nord", ap: "Herr Bauleiter", kritisch: "JA" };
   });
   b.days[MO].status = statusMontag;
-  b.pers = [mkPers("100 SI", "Ali Arbeiter"), mkPers("150 SA", "Sam Sakra")];
+  // 21.10.2026, Wortlaut 552 : seuls le Sakra, le SAS et le BÜP reçoivent TOUT. Ce
+  // banc juge que l image dit tout ce que dit le texte : son homme tient le BÜP.
+  b.pers = [mkPers("325 BÜP", "Ali Arbeiter"), mkPers("150 SA", "Sam Sakra")];
   b.mat = [{ tag: MO, name: "Warnkegel", menge: 3, standort: "LKW 7" }];
   return { tag: "17.08-23.08.26", monday: new Date(2026, 7, 17).toISOString(), blocks: [b] };
 }
@@ -80,7 +82,7 @@ describe("le plan en image dit tout ce que dit le texte", () => {
     // sa fonction à lui, sur chaque carte
     // la fonction est une pastille dorée : le mot « Funktion » ne se répète
     // plus, la valeur suffit (c'est ce que « premium » voulait dire)
-    for (const k of L.karten) expect(k.texte).toContain("100 SI");
+    for (const k of L.karten) expect(k.texte).toContain("325 BÜP");
   });
 
   it("l'état de la réponse se lit sur la carte (pastille et liseré)", () => {
@@ -124,10 +126,10 @@ describe("le plan en image dit tout ce que dit le texte", () => {
   // leur fonction ».
   it("chaque nom de l'équipe porte sa fonction, au texte comme à l'image", () => {
     const e = P.tage[0].einsaetze[0];
-    expect(e.team).toEqual([{ name: "Sam Sakra", tel: "49222", funktion: "150 SA" }]);
-    expect(teamText(e.team[0])).toBe("Sam Sakra (150 SA · +49222)");
-    expect(text).toContain("👥 Team: Sam Sakra (150 SA · +49222)");
-    expect(alles(e)).toContain("Team: Sam Sakra (150 SA · +49222)");
+    expect(e.team).toEqual([{ name: "Sam Sakra", tel: "49222", funktion: "150 SA", zweitfunktion: "", sakra: true, auto: false }]);
+    expect(teamText(e.team[0])).toBe("Sam Sakra ⭐ (150 SA · +49222)");
+    expect(text).toContain("👥 Team: Sam Sakra ⭐ (150 SA · +49222)");
+    expect(alles(e), "l image ne porte aucune émoticône : le Sakra a sa rubrique").toContain("Team: Sam Sakra (150 SA · +49222)");
     expect(teamText({ name: "Ohne Tel", tel: "", funktion: "100 SI" })).toBe("Ohne Tel (100 SI)");
     expect(teamText({ name: "Nur Name", tel: "", funktion: "" })).toBe("Nur Name");
   });

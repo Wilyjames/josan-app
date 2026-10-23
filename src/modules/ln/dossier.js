@@ -116,6 +116,10 @@ export const LN_DOSSIER_META = {
  *  les quatre neufs répondent `true` avant qu'une seule porte ne les pose. */
 export const statusBekannt = (s) => LN_DOSSIER_STATUS.includes(txt(s));
 
+/** Les phases qui decrivent un travail EN COURS, donc d'avant l'acceptation.
+ *  `archiviert` n'en fait pas partie : il vient apres (BUGS-947 S157-8). */
+export const PHASE_VOR_ANNAHME = ["entwurf", "in_korrektur", "rueckgabe_erhalten"];
+
 /** Le méta d'un état. Un état INCONNU ne retombe PAS sur « angefordert » :
  *  il se nomme comme inconnu. Un repli muet ferait passer un état futur pour
  *  un Nachweis réclamé, et la bannière relancerait le Sakra pour rien. */
@@ -204,7 +208,17 @@ export function uebergangErlaubt(von, nach) {
 export function dossierStatusVonRec(rec, { planX = false } = {}) {
   const r = rec && typeof rec === "object" ? rec : null;
   // La phase explicite gagne : c'est le champ que la porte future pose.
-  const phase = txt(r && r.phase);
+  // 16.10.2026 (BUGS-947 S157-8) — SAUF UNE PHASE PERIMEE CONTRE UNE
+  // ACCEPTATION. `phase` et `st` habitent le MEME rec de `state:ln`, et
+  // aucune porte d'ecriture n'efface `phase` : un `in_korrektur` pose avant
+  // la correction gagnait encore apres que le LN ait ete accepte. Le dossier
+  // n'etait alors jamais `akzeptiert`, et le pas suivant — akzeptiert vers
+  // archiviert — etait refuse par `uebergangErlaubt`. Les trois phases
+  // d'AVANT l'acceptation cedent donc devant un `st` accepte ; `archiviert`,
+  // qui vient APRES, garde la main.
+  const rohPhase = txt(r && r.phase);
+  const angenommen = !!r && LN_AKZEPTIERT_ST.includes(r.st);
+  const phase = angenommen && PHASE_VOR_ANNAHME.includes(rohPhase) ? "" : rohPhase;
   if (phase && statusBekannt(phase)) return phase;
   if (phase) return phase; // inconnu : rendu tel quel, `dossierMeta` le nomme
   if (!r || r.st == null || r.st === "") return planX ? "eingereicht" : "angefordert";
@@ -500,7 +514,13 @@ export function rechnungAbgleich({ anr, zeitraum } = {}, rechnungen) {
     // Une Sammelrechnung porte plusieurs A-Nummern : on compare chacune.
     const anrs = String(r.anr || "").split(/[,;/\s]+/).map((x) => clean(x).toLowerCase())
       .filter(Boolean);
-    if (a && anrs.length && !anrs.includes(a)) return false;
+    // 16.10.2026 (BUGS-947 S158-1) — UNE FACTURE SANS A-NUMMER NE SE COLLE
+    // PLUS A TOUT LE MONDE. `anrs.length` dans la condition faisait sauter la
+    // verification quand la ligne de registre n'en portait aucune : avec un
+    // Zeitraum pose, elle devenait alors la facture de CHAQUE dossier dont la
+    // periode chevauche la sienne. Une A-Nummer demandee et absente est une
+    // non-correspondance, pas un laissez-passer.
+    if (a && !anrs.includes(a)) return false;
     if (!von || !bis) return !!a && anrs.includes(a);
     const rv = clean(r.von) || clean(r.leistungVon);
     const rb = clean(r.bis) || clean(r.leistungBis);
@@ -512,7 +532,18 @@ export function rechnungAbgleich({ anr, zeitraum } = {}, rechnungen) {
       hinweis: "Keine Rechnung zugeordnet — Rechnung ausstehend, nicht 0 €." };
   }
   const nummern = [...new Set(treffer.map((r) => clean(r.nummer)).filter(Boolean))];
-  const mitBetrag = treffer.filter((r) => Number.isFinite(Number(r.betrag)));
+  // 16.10.2026 · BUGS-947 / partie C JOSAN-V2-L13 — UNE SOMME ABSENTE N'EST
+  // PAS ZERO EURO. `Number(null)` et `Number("")` valent 0, et 0 est fini :
+  // une facture sans montant passait donc pour une facture a 0 euro, le total
+  // s'affichait comme mesure, et l'avertissement « Betrag unbekannt » ne
+  // sortait jamais. Le fichier le dit lui-meme deux lignes plus haut :
+  // « jamais 0, qui se lirait comme une mesure ».
+  const hatBetrag = (r) => {
+    const v = r && r.betrag;
+    if (v == null || String(v).trim() === "") return false;
+    return Number.isFinite(Number(v));
+  };
+  const mitBetrag = treffer.filter(hatBetrag);
   const betrag = mitBetrag.length === treffer.length
     ? mitBetrag.reduce((s, r) => s + Number(r.betrag), 0) : null;
   const deckt = treffer.some((r) => {

@@ -3,7 +3,83 @@ import { activeLocale, tt } from "../i18n.js";
 export const DAYS=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];
 export const DAYS_S=["Mo","Di","Mi","Do","Fr","Sa","So"];
 export const MONATE=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
-export function isoWeek(d){const t=new Date(d);t.setHours(0,0,0,0);t.setDate(t.getDate()+3-((t.getDay()+6)%7));const w1=new Date(t.getFullYear(),0,4);return 1+Math.round(((t-w1)/86400000-3+((w1.getDay()+6)%7))/7);}
+// ============================================================
+//  BUGS-947 · isoWeek (defaut route par le lot L05, 16.10.2026) — LA SEMAINE
+//  SE COMPTAIT SUR L'HORLOGE DE LA MACHINE.
+//
+//  `t.setHours(0,0,0,0)` et `t.getDay()` sont les champs LOCAUX. La maison
+//  ecrit ses lundis en clair (« 2026-03-30 ») et les relit par `revDate`, qui
+//  en fait MINUIT UTC — un instant stable, exige par les deux etalons (voir
+//  l'en-tete du defaut 44, plus bas). Lu a l'OUEST de l'UTC, ce meme instant
+//  tombe la VEILLE, donc parfois dans la semaine PRECEDENTE : le numero de
+//  KW change de valeur selon la machine qui le calcule.
+//
+//  Le lot L05 a du le contourner chez l'appelant, en passant MIDI du jour
+//  voulu (`lib/dokument/suche.js` l.137 : `new Date(d + "T12:00:00")`). Lecon
+//  21 : quand l'appelant doit compenser, la faute n'est pas chez lui.
+//
+//  LA REPARATION NOMME LE FUSEAU, et elle ne calcule rien de neuf : le JOUR
+//  de Berlin vient de `berlinTag` (Intl, jamais un decalage ecrit a la main —
+//  l'heure d'ete se deplace), et l'arithmetique ISO se fait ensuite en UTC,
+//  ou aucun jour ne dure 23 ni 25 heures. C'est mot pour mot la technique de
+//  `berlinTagPlus`.
+//
+//  POURQUOI CELLE-CI SE REPARE ALORS QUE `isoDay` A ETE REFUSEE : `isoDay`
+//  sert aussi de FORMATEUR a des bornes construites en local (`tagStart`,
+//  `tagEnde`), et un banc de l'etalon n°252 l'epingle a ce titre. `isoWeek`
+//  ne formate rien : elle REPOND A UNE QUESTION DE CALENDRIER — « dans quelle
+//  semaine tombe cet instant ? » — et cette question n'a qu'une bonne reponse
+//  pour une entreprise de Thuringe.
+//
+//  MESURE DU 16.10.2026, cinq fuseaux. Sous Berlin, UTC et
+//  America/Los_Angeles : le MEME numero pour les deux formes d'entree, le
+//  jour nu relu par `revDate` comme la Date construite en local. A l'EST de
+//  Berlin (Tokyo, Auckland), une Date construite a MINUIT LOCAL designe un
+//  instant qui, a Berlin, appartient encore a la veille, et `isoWeek` rend
+//  alors la semaine de cette veille — la consequence assumee d'avoir UNE
+//  autorite, la meme que pour `isoDay`, et le depot suppose Europe/Berlin.
+//
+//  Une date illisible rend toujours `NaN`, comme avant.
+// ============================================================
+export function isoWeek(d){
+  const tag=berlinTag(d instanceof Date?d:new Date(d));
+  if(!tag)return NaN;
+  const[j,mo,t]=tag.split("-").map(Number);
+  const x=new Date(Date.UTC(j,mo-1,t));
+  x.setUTCDate(x.getUTCDate()+3-((x.getUTCDay()+6)%7));
+  const w1=new Date(Date.UTC(x.getUTCFullYear(),0,4));
+  return 1+Math.round(((x-w1)/86400000-3+((w1.getUTCDay()+6)%7))/7);}
+// ------------------------------------------------------------
+//  BUGS-947 · 16.10.2026 — `isoJahr`, LA JUMELLE QUE `isoWeek` N'AVAIT PAS.
+//
+//  Un numero de KW seul ne range rien : le 29.12.2025 est en KW 1, et de
+//  2026. L'annee d'un numero de semaine est celle de son JEUDI, jamais
+//  celle de sa date. La maison le sait et l'avait ecrit SIX FOIS, chaque
+//  fois sur les champs LOCAUX : `lib/lnw.js` l.209, `lib/bedarfsprognose.js`
+//  l.177, `lib/navigation/adresse.js` l.46, `lib/dokument/leser.js` l.109
+//  (dans `isoWochenSchluessel`), `lib/dokument/suche.js` l.137 (en clair,
+//  `dt.getFullYear()`), `modules/ln/postfach.js` l.132. Six ecritures d'une
+//  regle, et toutes avec le defaut que `isoWeek` vient de perdre : lu a
+//  l'ouest de l'UTC, un jour nu relu par `revDate` tombe la veille, donc
+//  parfois dans l'autre ANNEE ISO.
+//
+//  Elle se calcule ici exactement comme `isoWeek` — jour de Berlin par
+//  `berlinTag`, puis arithmetique en UTC — pour que les deux ne puissent
+//  pas se contredire. Une date illisible rend `NaN`, comme sa jumelle.
+//
+//  DEUX APPELANTS a ce jour (`dokument/leser.js`, `dokument/suche.js`). Les
+//  quatre autres copies privees sont signalees au rapport : elles sont dans
+//  des fichiers d'autres lots ou deja clos, et ne sont pas reecrites ici.
+// ------------------------------------------------------------
+/** L'annee ISO (annee de numerotation des semaines) d'un instant : celle du
+ *  JEUDI de sa semaine, lue sur le calendrier de Berlin. `NaN` si illisible. */
+export function isoJahr(d){
+  const tag=berlinTag(d instanceof Date?d:new Date(d));
+  if(!tag)return NaN;
+  const[j,mo,t]=tag.split("-").map(Number);
+  const x=new Date(Date.UTC(j,mo-1,t));
+  x.setUTCDate(x.getUTCDate()+3-((x.getUTCDay()+6)%7));
+  return x.getUTCFullYear();}
 export function excelDate(n){return new Date(Math.round((n-25569)*86400*1000));}
 const dateTagLabel=(d)=>d instanceof Date&&!isNaN(d)?`${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getFullYear()).slice(2)}`:"";
 export function dateLabel(d){return d instanceof Date&&!isNaN(d)?d.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit",year:"2-digit"}):"";}
@@ -12,6 +88,39 @@ export function dateLabel(d){return d instanceof Date&&!isNaN(d)?d.toLocaleDateS
 // CLÉ « NaN-NaN-NaN ». Ce n'est pas un formateur d'écran, c'est ce qui DATE ce que
 // la maison écrit (planung.js l.155, App.jsx l.6220) : même contrat que sa jumelle
 // `dateLabel` — une date illisible ne fait pas un jour.
+// ============================================================
+//  BUGS-947 · isoDay (defaut route par le lot L06, 16.10.2026) — REJETE, ET
+//  LA MESURE DU REFUS.
+//
+//  LE CONSTAT EST JUSTE : `getFullYear/getMonth/getDate` sont les champs
+//  LOCAUX. Sous `TZ=America/Los_Angeles`, `isoDay(revDate("2026-03-30"))`
+//  rend « 2026-03-29 » — la veille, parce que `revDate` rend minuit UTC.
+//
+//  CE QUI EST REFUSE, C'EST LA CORRECTION PROPOSEE : faire nommer
+//  « Europe/Berlin » a `isoDay` (c'est-a-dire le deleguer a `berlinTag`).
+//  MESURE DU 16.10.2026, la correction posee puis retiree, sous `TZ=UTC` :
+//    `src/lib/__tests__/agenten-zeit-datumsautoritaet.test.js`, « tagStart /
+//    tagEnde ramenent un jour ISO aux bornes LOCALES (11.08, pas 10.08
+//    22:00) » devient ROUGE : `isoDay(tagEnde("2026-08-11"))` rend alors
+//    « 2026-08-12 », parce que 23:59 UTC vaut 01:59 a Berlin le lendemain.
+//    Ce banc est celui de l'etalon n°252 que le constat invoque.
+//
+//  POURQUOI AUCUN DES DEUX CAMPS N'A TORT. `isoDay` sert DEUX familles
+//  d'entrees : des INSTANTS (`new Date()`, le minuit UTC de `revDate`) et des
+//  BORNES CONSTRUITES EN LOCAL (`tagStart`, `tagEnde`, `new Date(j,m,t)`,
+//  `dayDate`). Nommer Berlin est juste pour la premiere et faux pour la
+//  seconde ; lire en local est l'inverse. Une fonction ne peut pas nommer un
+//  fuseau pour les deux, et rien dans la valeur recue ne dit de laquelle il
+//  s'agit. Sous `TZ=Europe/Berlin` — le seul fuseau que le depot promet — les
+//  deux lectures coincident et les deux familles sont justes.
+//
+//  LA MAISON A DEJA TRANCHE OU METTRE LA REPARATION, et c'est ecrit dans
+//  l'en-tete de `berlinTag` (12.10.2026, LAUF 4) : comparer un jour ECRIT a
+//  un INSTANT se fait par `berlinTag` / `berlinTageDiff`, AU SITE D'APPEL.
+//  C'est la meme voix que le refus du defaut 44 ci-dessous. Le site d'appel
+//  que le lot L06 a mesure rouge est donc a corriger CHEZ LUI, avec
+//  `berlinTag` ; il est signale a la coordination.
+// ============================================================
 export function isoDay(d){return d instanceof Date&&!isNaN(d)?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`:"";}
 // 03.09 (banc zeit-datumsautoritaet ⑥) — `mon.getTime()` sans garde levait un
 // TypeError sur le `monday` que la maison stocke elle-même en CHAÎNE ISO
@@ -56,6 +165,60 @@ export function dayDate(mon,tag){const m=revDate(mon);if(!m)return null;const t=
 // ses appelants annoncent — « une Date valide ou null » — n'était donc tenu qu'à
 // moitié, et la moitié qui cédait alimentait `dayDate`, `weekLabel`, `tageBis` (NaN
 // au lieu de null), `berlinDatum` et `berlinZeit`.
+// ============================================================
+//  BUGS-947 · defaut 44 (route par L16) — REJETE, ET LA MAISON A DEJA TRANCHE.
+//
+//  LE CONSTAT EST JUSTE : `new Date("2026-03-30")` rend MINUIT UTC, et a
+//  l'ouest de l'UTC ce meme instant est encore le 29. CE QUI EST REFUSE, c'est
+//  la correction proposee — faire lire un jour nu en heure LOCALE.
+//
+//  LA MAISON L'A ESSAYEE ET DEUX ETALONS L'ONT REFUSEE, et c'est ecrit vingt
+//  lignes plus bas, dans l'en-tete de `berlinTag` (12.10.2026, LAUF 4) :
+//  « La reponse n'est pas de changer `revDate` — on l'a essaye, et les bancs
+//  du n°278 et de l'etalon n°252 l'ont refuse d'une meme voix : un jour nu
+//  doit rester un instant stable. »
+//
+//  MESURE DU 16.10.2026, REPRISE ET CORRIGEE le meme jour sur demande de L16
+//  (qui avait raison d'exiger les noms). Une premiere redaction de cette note
+//  nommait `agenten-zeit-datumsautoritaet.test.js` « ⑫ » : CE FICHIER N'A
+//  AUCUN TEST NUMEROTE, la reference etait fausse. Les vrais noms, releves en
+//  rejouant tout `src/lib/__tests__` sous TZ=Europe/Berlin, pour CHACUNE des
+//  deux formes que la correction peut prendre :
+//
+//  FORME A — un jour nu lu a MINUIT LOCAL (ce que la maison avait essaye).
+//  Deux bancs rouges, et c'est bien « deux etalons d'une meme voix » :
+//    · `wortlaut-541-k12-der-nackte-tag-liest-sich-in-berlin.test.js` ⑧
+//      « CE QUI NE CHANGE PAS — un jour nu reste l'instant stable que les deux
+//      etalons exigent » ;
+//    · `wortlaut-541-k14-die-latenten-paare-zaehlen-berliner-tage.test.js` ⑥
+//      « LES JOURS RESTANTS — le MEME INSTANT rend le meme compte sous tous
+//      les fuseaux (etalon n°252) ».
+//
+//  FORME B — un jour nu lu a MINUIT A BERLIN, par `berlinInstant`, que ce lot
+//  vient de poser. C'est la forme que L16 propose, et ELLE N'EST PAS LA MEME :
+//  l'instant devient STABLE (`2026-03-29T22:00:00.000Z` sous Berlin, UTC et
+//  Los Angeles). **K14 ⑥ PASSE** — son exigence est precisement celle-la.
+//  Un seul banc reste rouge, k12 ⑧, et par UNE SEULE de ses deux assertions :
+//      expect(revDate("2026-10-12").toISOString()).toBe("2026-10-12T00:00:00.000Z")
+//  L'etalon n'y epingle pas « un instant stable » mais MINUIT UTC, valeur
+//  litterale. Sa seconde assertion (le meme instant sous trois fuseaux) est
+//  satisfaite par la forme B.
+//
+//  DONC LE REFUS TIENT, MAIS IL NE TIENT PLUS QUE SUR UNE LIGNE, et cette
+//  ligne est un marqueur pose expres — son propre commentaire dit « pour que
+//  le prochain qui voudra reparer revDate trouve le refus ecrit ». Le lever
+//  est une decision qui DEFAIT un etalon : elle appartient a la maison, pas a
+//  un lot, et si elle est prise, k12 ⑧ est a retourner avec.
+//
+//  POURQUOI L'ETALON A RAISON : un jour ecrit (« 2026-03-30 ») doit rendre le
+//  MEME instant pour tous les lecteurs, sinon l'entreprise ne decide plus — le
+//  navigateur decide. La fin d'un Einsatz est 23:59:59 A BERLIN, jamais dans
+//  le fuseau du lecteur (etalon n°252).
+//
+//  ET LE VRAI DEFAUT EST AILLEURS, LA OU LA MAISON L'A MIS : comparer un jour
+//  ECRIT a l'INSTANT PRESENT se fait par `berlinTag` / `berlinTageDiff`, et
+//  `isoDay` juste au-dessus le nomme desormais aussi (defaut route par L06).
+// ============================================================
 export function revDate(x){if(x instanceof Date)return isNaN(x)?null:x;if(typeof x==="string"){const d=new Date(x);return isNaN(d)?null:d;}return null;}
 export const today0=()=>{const t=new Date();t.setHours(0,0,0,0);return t;};
 
@@ -80,11 +243,29 @@ export const today0=()=>{const t=new Date();t.setHours(0,0,0,0);return t;};
 //  recalcule dans son coin — c'est ainsi que ~30 sites avaient dérivé.
 // ------------------------------------------------------------
 
-/** Le jour courant, heure LOCALE, en `AAAA-MM-JJ`. */
-export const heuteIso=()=>isoDay(new Date());
+// ============================================================
+//  BUGS-947 · L04 (famille du defaut route par L06) — « AUJOURD HUI » NOMME
+//  SON FUSEAU.
+//
+//  Ces deux-la ne recoivent RIEN : elles lisent `new Date()`, donc toujours
+//  un INSTANT, jamais une borne construite en local. Le choix du fuseau n'a
+//  donc ici aucune des deux faces qui empechent `isoDay` de trancher (voir son
+//  en-tete) : le jour d'aujourd'hui pour l'entreprise est le jour de BERLIN,
+//  et c'est l'etalon n°252 mot pour mot.
+//
+//  MESURE : `src/lib/__tests__/agenten-zeit-datumsautoritaet.test.js`, « a
+//  00:30 le 1er septembre, le jour ET le mois sont ceux de Berlin, pas
+//  d'UTC » — rouge sur la base sous `TZ=UTC` et sous
+//  `TZ=America/Los_Angeles`, vert sous Berlin. Le banc disait vrai : le jour
+//  se lisait sur l'horloge de la MACHINE. Il est vert sous les trois fuseaux
+//  desormais, et le fuseau est NOMME, pas suppose.
+// ============================================================
 
-/** Le mois courant, heure LOCALE, en `AAAA-MM`. */
-export const heuteMonat=()=>monthKey(new Date());
+/** Le jour courant A BERLIN, en `AAAA-MM-JJ`. */
+export const heuteIso=()=>berlinTag(new Date());
+
+/** Le mois courant A BERLIN, en `AAAA-MM`. */
+export const heuteMonat=()=>berlinTag(new Date()).slice(0,7);
 
 // ------------------------------------------------------------
 //  11.08 — UN LEISTUNGSZEITRAUM DÉSIGNE DES JOURS, PAS DES INSTANTS.
@@ -204,6 +385,70 @@ export function berlinTag(x){const d=revDate(x);if(!d||isNaN(d))return "";
 export function berlinTagPlus(tag,n){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(tag||""));
   if(!m)return "";const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]+Number(n||0)));
   return isNaN(d)?"":d.toISOString().slice(0,10);}
+// ============================================================
+//  BUGS-947 · 16.10.2026 — FONDATION POSEE, PAS ENCORE ADOPTEE.
+//  `berlinTeile` / `berlinInstant` : les deux portes de l'heure MURALE.
+//
+//  Signale par le lot L05. Jusqu'ici dates.js savait rendre le JOUR de
+//  Berlin (`berlinTag`) et compter des jours (`berlinTagPlus`,
+//  `berlinTageDiff`), mais pas rendre L'INSTANT qu'une heure murale de
+//  Berlin designe — ni lire les six nombres de cette heure murale. Faute de
+//  cette porte, trois modules s'en sont fabrique une :
+//
+//    · `src/modules/material/logic.js` l.73-98 — `BERLIN_TEILE_FMT`,
+//      `berlinTeile`, `berlinOffsetMs` et un `berlinInstant` a deux passes,
+//      prives, avec dans son propre en-tete l'aveu de ce manque : « Ce que
+//      dates.js n'expose pas encore, c'est l'ARITHMETIQUE de jours DANS ce
+//      fuseau ».
+//    · `src/lib/dokument/leser.js` l.97 et `lib/dokument/suche.js` l.137 —
+//      l'EMPRUNT : `new Date(a + "T12:00:00")`, midi, pour que l'ecart de
+//      fuseau ne franchisse pas la frontiere du jour. Ca tient a Berlin et
+//      ca tient a Los Angeles ; ca ne dit pas quelle heure il est.
+//    · `src/lib/smart/dossierBestand.js` — compare des chaines de jour
+//      (`aufschub.bis <= now`), sans fuseau du tout.
+//
+//  Trois ecritures d'une seule regle de fuseau : une regle, une maison.
+//
+//  LA FONDATION EST POSEE ICI, AVEC SON BANC, ET ELLE N'A ENCORE AUCUN
+//  APPELANT. Les trois consommateurs appartiennent aux lots L05 et L06, qui
+//  ont fini : les reecrire depuis L04 serait sortir du perimetre. La
+//  coordination fera adopter (voir RAPPORT-L04.md, section « A ROUTER »).
+//  Tant que l'adoption n'est pas faite, ces deux exports ne reparent rien —
+//  ils rendent la reparation possible sans la recopier une quatrieme fois.
+//
+//  LA TECHNIQUE : `Intl`, jamais un decalage ecrit a la main, parce que
+//  l'heure d'ete se deplace et qu'un « +01:00 » en dur est faux la moitie de
+//  l'annee. L'inverse — d'une heure murale vers l'instant — demande DEUX
+//  passes : la premiere suppose le decalage du jour vise tel qu'on le
+//  devine, la seconde le corrige quand l'heure visee tombe de l'autre cote
+//  d'une bascule. Une seule passe se trompe d'une heure les deux nuits de
+//  bascule de chaque annee.
+//
+//  Une date illisible rend `null` : un instant inconnu n'est pas l'epoque.
+// ------------------------------------------------------------
+const BERLIN_TEILE_FMT=new Intl.DateTimeFormat("en-CA",{timeZone:BERLIN_TZ,hourCycle:"h23",
+  year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"});
+/** Les six nombres de l'heure MURALE de Berlin pour un instant donne, ou
+ *  `null` si l'instant est illisible. */
+export function berlinTeile(x){const d=revDate(x);if(!d||isNaN(d))return null;
+  const p={};for(const t of BERLIN_TEILE_FMT.formatToParts(d))if(t.type!=="literal")p[t.type]=t.value;
+  return {jahr:+p.year,monat:+p.month,tag:+p.day,stunde:+p.hour%24,minute:+p.minute,sekunde:+p.second};}
+/** Decalage Berlin <-> UTC, en millisecondes, a un instant donne. Prive :
+ *  les deux portes publiques sont la lecture et l'ecriture, pas le detour. */
+const berlinOffsetMs=(d)=>{const t=berlinTeile(d);if(!t)return 0;
+  return Date.UTC(t.jahr,t.monat-1,t.tag,t.stunde,t.minute,t.sekunde)-Math.floor(d.getTime()/1000)*1000;};
+/** L'INSTANT qu'une heure murale de Berlin designe. Les champs debordants
+ *  sont normalises comme chez `Date.UTC` (`tag` 32 passe au mois suivant),
+ *  ce qui permet d'avancer de N jours CALENDAIRES sans compter des tranches
+ *  de 24 h. Un champ non fini rend `null`. */
+export function berlinInstant(jahr,monat,tag,stunde=0,minute=0,sekunde=0,ms=0){
+  const n=[jahr,monat,tag,stunde,minute,sekunde,ms].map(Number);
+  if(!n.every(Number.isFinite))return null;
+  const naiv=Date.UTC(n[0],n[1]-1,n[2],n[3],n[4],n[5],n[6]);
+  if(!Number.isFinite(naiv))return null;
+  const eins=naiv-berlinOffsetMs(new Date(naiv));
+  const d=new Date(naiv-berlinOffsetMs(new Date(eins)));
+  return isNaN(d)?null:d;}
 // 13.10.2026, LAUF 4 (annexe des treize paires du relevé n°101) — COMBIEN DE
 // JOURS SÉPARENT DEUX INSTANTS. La soustraction de millisecondes divisée par
 // 86 400 000 ne compte pas des jours : elle compte des tranches de 24 h. Deux
@@ -254,7 +499,12 @@ export function quartalLabel(data){if(!data?.weeks?.length)return"";
   const arr=[...set].map(s=>s.split("|").map(Number)).sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
   if(!arr.length)return"";const f=arr[0],l=arr[arr.length-1];
   const ml=(m,y)=>new Date(y,m,1).toLocaleDateString(activeLocale(),{month:"short"}).replace(/\.$/,"");
-  return (f[0]===l[0]&&f[1]===l[1])?`${ml(f[0],f[1])} ${f[1]}`:`${ml(f[0],f[1])}–${ml(l[0],l[1])} ${l[1]}`;}
+  // S047-3 (= defaut 42 route par L16) — A CHEVAL SUR DEUX ANNEES, SEULE LA
+  // DERNIERE S'ECRIVAIT : « Dez–Jan 2027 » donnait un decembre 2027 qui n'est
+  // pas dans le plan. Quand les deux annees diffErent, chacune porte la sienne.
+  if(f[0]===l[0]&&f[1]===l[1])return`${ml(f[0],f[1])} ${f[1]}`;
+  if(f[1]!==l[1])return`${ml(f[0],f[1])} ${f[1]}–${ml(l[0],l[1])} ${l[1]}`;
+  return`${ml(f[0],f[1])}–${ml(l[0],l[1])} ${l[1]}`;}
 
 // ============================================================
 //  n°412 (K-0263, 29.08) — L'ANCRE DU FUTUR. La Wochen-Übersicht proposait ses
@@ -313,7 +563,13 @@ export function zukunftsWochen({ vorhandeneTags = [], ab = new Date(), anker = n
   //  un tag de semaine faux, donc une semaine créée sur le mauvais jour. On
   //  avance en JOURS de calendrier, comme `dayDate`.
   const woche = (k) => { const m = new Date(start); m.setDate(m.getDate() + k * 7); return { monday: m, tag: weekTagFor(m) }; };
-  const a = revDate(anker);
+  // S047-4 — `revDate` REND L'OBJET QU'ON LUI DONNE quand c'est deja une Date.
+  // `a.setHours(0,0,0,0)` remettait donc A MINUIT l'ancre DE L'APPELANT, chez
+  // lui, pour la suite de son calcul. Aucun appelant d'aujourd'hui ne s'en
+  // plaint (ils passent des Dates neuves), et c'est precisement pourquoi cela
+  // se repare maintenant : on travaille sur une COPIE.
+  const a0 = revDate(anker);
+  const a = a0 ? new Date(a0) : null;
   if (a) a.setHours(0, 0, 0, 0);
   const ankerK = a ? Math.max(0, Math.round((a.getTime() - start.getTime()) / (7 * 86400000))) : 0;
   // ① les trous : de la semaine où l'on vit jusqu'à l'ancre (incluse — quand
@@ -351,4 +607,47 @@ export function monatsLeiste(monateMitDaten = [], heute = new Date()) {
   const jetzt = monthKey(heute);
   const da = [...new Set((monateMitDaten || []).filter(Boolean))];
   return (!jetzt || da.includes(jetzt) ? da : [...da, jetzt]).sort();
+}
+
+// ============================================================
+//  21.10.2026 · DÉCISION DE WILFRID — UNE NUIT DE CHANGEMENT D'HEURE SE
+//  COMPTE EN TEMPS RÉELLEMENT ÉCOULÉ, POUR LE REPOS ET POUR LA PAIE.
+//
+//  « la nuit du 25.10 compte le temps réellement écoulé (la nuit fait 9 h de
+//  présence réelle) ». Ce qui est tranché, c'est la DURÉE ; l'attribution du
+//  JOUR des majorations reste celle du Wortlaut 455 (lohn.js), en jours du
+//  calendrier, et ne bouge pas.
+//
+//  LA MAISON AVAIT DÉJÀ LA BONNE LECTURE, ÉCRITE À UN SEUL ENDROIT :
+//  `ruheVerstoesse` (woche.js, « Ruhezeit-Radar V11 ») pose ses bornes sur de
+//  VRAIS instants et mesure des millisecondes écoulées. Trois jumelles
+//  comptaient encore à l'horloge — `netMinutes` (lohn.js), `arbzgMessung`
+//  (arbzg.js) et `arbzgMap` (planungsAssistent.js) — en additionnant
+//  `jour × 1440 + minutes`. Sur une nuit irrégulière les deux lectures
+//  divergent d'exactement une heure, DANS LES DEUX SENS : en octobre la
+//  lecture horloge paie une heure de moins et crie un faux « <11h Ruhe » ;
+//  en mars elle SE TAIT sur un repos qui n'a réellement duré que dix heures.
+//  Le second sens est le plus coûteux : le radar est muet pendant une
+//  violation réelle.
+//
+//  CE QUE CETTE FONCTION EST. Le repère commun des quatre lectures : les
+//  minutes RÉELLEMENT ÉCOULÉES entre le minuit local de `basis` et l'instant
+//  qui porte, `tage` jours plus loin, l'heure d'horloge `minuten`. Une heure
+//  de poste est une heure D'HORLOGE : elle se POSE sur le jour (`setMinutes`
+//  après minuit), elle ne s'AJOUTE pas au jour en millisecondes — c'est la
+//  leçon déjà écrite dans `ruheVerstoesse` l.1108-1110, et la même ici.
+//
+//  ELLE N'INVENTE RIEN QUAND ELLE NE SAIT PAS. Sans date lisible elle rend
+//  `null`, et chaque appelant retombe alors sur `tage * 1440 + minuten`,
+//  c'est-à-dire sur le comportement d'avant. Une semaine ordinaire rend
+//  exactement le même nombre qu'avant : seule une semaine qui porte un
+//  changement d'heure bouge, et c'est précisément là qu'elle doit bouger.
+// ============================================================
+export function minutenSeitBasis(basis, tage, minuten) {
+  const b = revDate(basis);
+  const t = Number(tage), m = Number(minuten);
+  if (!b || !Number.isFinite(t) || !Number.isFinite(m)) return null;
+  const nullpunkt = new Date(b); nullpunkt.setHours(0, 0, 0, 0);
+  const ziel = new Date(nullpunkt); ziel.setDate(ziel.getDate() + t); ziel.setMinutes(m);
+  return Math.round((ziel.getTime() - nullpunkt.getTime()) / 60000);
 }

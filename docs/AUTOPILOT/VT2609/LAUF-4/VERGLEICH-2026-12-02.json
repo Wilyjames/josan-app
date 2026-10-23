@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "edfeb1c1af766105b0564e76b98fda54da96952a",
-    "kopfKurz": "edfeb1c1a",
+    "kopf": "f03beec06a3872e01fa5f5c1d361518f900c6e04",
+    "kopfKurz": "f03beec06",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -11,10 +11,10 @@
   "tag": "2026-12-02",
   "erzeugt": "2026-12-02T22:59:00.000Z",
   "quellen": {
-    "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
-    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-02.jsonl",
-    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
-    "orakel": "src/__tests__/vt2609/welt/orakel.json"
+    "drehbuch": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\drehbuch",
+    "banc": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\BEWEIS-BANC-2026-12-02.jsonl",
+    "ecran": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\RAPPORTS\\JOURS-BANC\\_sans-ecran.jsonl",
+    "orakel": "src\\__tests__\\vt2609\\welt\\orakel.json"
   },
   "klassen": {
     "PASS": "Oracle, banc et écran égaux",
@@ -27,15 +27,15 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 72,
+    "A": 73,
     "B": 0,
     "C": 0,
-    "K": 7,
+    "K": 9,
     "I": 0,
     "M": 16,
-    "OFFEN": 111
+    "OFFEN": 108
   },
-  "offen": 95,
+  "offen": 98,
   "ohneGeste": [],
   "gesten": [
     {
@@ -778,11 +778,11 @@
       "id": "2026-12-02|einsatzleiter|lage-lesen|material-nicht-bereit#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 202 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 19 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 205 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 20 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "202 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 19 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)"
+        "motif": "205 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 20 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -868,13 +868,13 @@
     },
     {
       "id": "2026-12-02|mitarbeiter|kraftstoff-anfrage|nr28#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, beleg_erhalten))",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, beleg_erhalten))"
+        "motif": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B01 · Anfrage 28 · adresse invalide → refus » n'est pas au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -888,17 +888,20 @@
             "soll": "100,00 €"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-12-02|material|zurueckziehen-ohne-grund|B07-signal#stoerung",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : material (31 ligne(s) au inventaire du matériel, aucune ne porte « offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : material (33 ligne(s) au inventaire du matériel, aucune ne porte « offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : material (31 ligne(s) au inventaire du matériel, aucune ne porte « offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch))"
+        "motif": "relecture en échec : material (33 ligne(s) au inventaire du matériel, aucune ne porte « offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch))"
       },
       "ecran": null,
       "orakel": {
@@ -941,11 +944,11 @@
       "id": "2026-12-02|material|glocke-zurueck-lesen|nicht-erhalten-B07#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 19 ligne(s) au cloche, aucune ne porte « Meldung „Material nicht erhalten“ zurückgezogen » (états vus : gelesen, ungelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 20 ligne(s) au cloche, aucune ne porte « Meldung „Material nicht erhalten“ zurückgezogen » (états vus : gelesen, ungelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "19 ligne(s) au cloche, aucune ne porte « Meldung „Material nicht erhalten“ zurückgezogen » (états vus : gelesen, ungelesen)"
+        "motif": "20 ligne(s) au cloche, aucune ne porte « Meldung „Material nicht erhalten“ zurückgezogen » (états vus : gelesen, ungelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -965,11 +968,11 @@
       "id": "2026-12-02|einsatzleiter|lage-zurueck-lesen|material-nicht-bereit#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 202 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 205 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "202 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)"
+        "motif": "205 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -3269,11 +3272,11 @@
       "id": "2026-12-02|einsatzleiter|passage|kettenRepository.vorbereiten#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (204 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (207 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (204 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+        "motif": "relecture en échec : glocke (207 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -3669,20 +3672,19 @@
     },
     {
       "id": "2026-12-02|statistiker|falscher-akteur|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "vert"
+        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "ecran"
+      }
     },
     {
       "id": "2026-12-02|gf|veraltet|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
@@ -3788,11 +3790,11 @@
       "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.schrittWiederholen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben », obtenu « Diese Kette ist abgebrochen. · kette_abgebrochen »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben », obtenu « Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. · nichts_zu_wiederholen »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben », obtenu « Diese Kette ist abgebrochen. · kette_abgebrochen »"
+        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben », obtenu « Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. · nichts_zu_wiederholen »"
       },
       "ecran": null,
       "orakel": {
@@ -3804,11 +3806,11 @@
       "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.schrittZurueckziehen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben », obtenu « Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. · nichts_zu_wiederholen »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben », obtenu « Diese Kette ist abgebrochen. · kette_abgebrochen »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben », obtenu « Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. · nichts_zu_wiederholen »"
+        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben », obtenu « Diese Kette ist abgebrochen. · kette_abgebrochen »"
       },
       "ecran": null,
       "orakel": {
@@ -4023,11 +4025,11 @@
       "id": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittZurueckziehen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. · nichts_zu_wiederholen)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Kette ist abgebrochen. · kette_abgebrochen)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. · nichts_zu_wiederholen"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Kette ist abgebrochen. · kette_abgebrochen"
       },
       "ecran": null,
       "orakel": {
@@ -4069,13 +4071,13 @@
     },
     {
       "id": "2026-12-02|gf|veraltet|kettenRepository.schrittZurueckziehen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. », obtenu « Diese Kette ist abgebrochen. · kette_abgebrochen »",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
+        "motif": "refus attendu pour « Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. », obtenu « Diese Kette ist abgebrochen. · kette_abgebrochen »"
       },
       "ecran": null,
       "orakel": {
@@ -4096,12 +4098,7 @@
             "soll": "le dossier porte une seule marque de retrait (celle du premier onglet) ; le rejeu du second après la collision trouve l'étape déjà zu_genehmigen et refuse"
           }
         ]
-      },
-      "fehlt": "ecran",
-      "fuerEcran": [
-        "collision du magasin",
-        "état final"
-      ]
+      }
     },
     {
       "id": "2026-12-02|einsatzleiter|ohne-grund|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
@@ -4200,20 +4197,22 @@
     },
     {
       "id": "2026-12-02|qm|ohne-r2|nichtkonformitaetenRepository.bewerten#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
+        "motif": "contrôle(s) en échec : RÜCKWEG (nichtkonformitaetenRepository.bewerten ne remet pas ce que l'écran relit : abweichungen \"erfasst\" avant, \"bewertet\" après)"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "kontrollen": [
+        "RÜCKWEG"
+      ]
     },
     {
       "id": "2026-12-02|qm|ohne-r2|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
@@ -4223,7 +4222,7 @@
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -4252,11 +4251,11 @@
       "id": "2026-12-02|einsatzleiter|rueckweg|nichtkonformitaetenRepository.erfassen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben · keine_berechtigung)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Maßnahme steht nicht in diesem Dossier. · massnahme_unbekannt)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben · keine_berechtigung"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Maßnahme steht nicht in diesem Dossier. · massnahme_unbekannt"
       },
       "ecran": null,
       "orakel": {

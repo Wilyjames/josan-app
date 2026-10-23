@@ -101,7 +101,11 @@ export function useFahrzeuge() {
     queryKey: ["kraftstoff", "fahrzeuge"],
     queryFn: () => kraftstoffRepository.fahrzeuge(),
   });
-  return { fahrzeuge: q.data || [], laedt: q.isLoading, gelesen: q.isSuccess };
+  // BUGS-947 S150-5 : `fehler` manquait. `bereit` exige `gelesen`
+  // (`isSuccess`) ; une lecture du parc qui ECHOUE ne rend donc jamais
+  // `gelesen`, et le seul etat que l ecran savait dire etait « laedt ». La
+  // roue tournait pour toujours sur un echec, sans un mot a l homme.
+  return { fahrzeuge: q.data || [], laedt: q.isLoading, gelesen: q.isSuccess, fehler: q.isError };
 }
 
 // ============================================================
@@ -137,8 +141,10 @@ export function useVerbrauchsWochen({ weeks = [], mitarbeiter = [], preisEurL = 
     }));
   }, [bereit, weeks, mitarbeiter, ukQ.isSuccess, ukQ.data, distQ.data, fz.fahrzeuge, preisEurL, liste, schwelleProzent]);
   return {
+    // BUGS-947 S150-5 : l echec de la lecture du PARC compte comme les autres.
+    // Sans lui, `laedt` restait vrai sans fin et l ecran n avait rien a dire.
     wochen, laedt: !bereit,
-    fehler: distQ.isError || regelnQ.isError || ltQ.isError,
+    fehler: distQ.isError || regelnQ.isError || ltQ.isError || fz.fehler,
     regeln: regelnQ.data || null,
   };
 }
@@ -200,7 +206,23 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       rolle,
       anfrageWiederOeffnen: revision((a) => kraftstoffRepository.anfrageWiederOeffnen(a)),
       freigabeKorrigieren: revision((a) => kraftstoffRepository.freigabeKorrigieren(a)),
-      belegPruefen: aktion((a) => kraftstoffRepository.belegPruefen(a)),
+      // BUGS-947 S147-1 / S152-2 / S152-5 (16.10.2026) — UNE SERRURE QUE
+      // PERSONNE NE NOURRIT NE FERME RIEN. Ces trois portes d argent
+      // demandent le droit en parametre depuis les paquets `34ab96261` et
+      // `24043c70c`, et le dépôt refuse bien ce qu il recoit : les clauses le
+      // prouvent. Mais elles etaient servies par `aktion`, qui ne passe NI
+      // role NI surcharge — exactement la lecon pour laquelle `entscheidung`
+      // existe, ecrite vingt lignes plus haut (« un ecran qui cacherait le
+      // bouton ne suffit pas : le magasin doit refuser, et il ne peut refuser
+      // que ce qu il RECOIT »). Depuis l ecran, la serrure etait donc
+      // decorative. `entscheidung` porte le droit ; `...args` reste pose en
+      // DERNIER, donc un composant qui passe deja son propre `rolle`
+      // (`BelegPruefung`, depuis S147-1) garde la main.
+      //  · belegPruefen fixe LE montant qui compte pour la paie ;
+      //  · rueckzahlungAnfordern pose une creance sur un homme ;
+      //  · rueckzahlungErledigen en donne quittance.
+      // Trois decisions d argent : trois portes qui doivent pouvoir refuser.
+      belegPruefen: entscheidung((a) => kraftstoffRepository.belegPruefen(a)),
       // 04.09.2026 (ronde 7) — les portes de RETOUR du contrôle, de la dette
       // posée à la main, de la perte reconnue et de la quittance. Elles
       // portent le RÔLE jusqu'au magasin, comme les révisions d'Anfrage :
@@ -213,8 +235,8 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       erinnern: aktion((a) => kraftstoffRepository.erinnern(a)),
       chatSenden: aktion((a) => kraftstoffRepository.chatSenden(a)),
       rueckzahlungen: daten.rueckzahlungen || [],
-      rueckzahlungAnfordern: aktion((a) => kraftstoffRepository.rueckzahlungAnfordern(a)),
-      rueckzahlungErledigen: aktion((a) => kraftstoffRepository.rueckzahlungErledigen(a)),
+      rueckzahlungAnfordern: entscheidung((a) => kraftstoffRepository.rueckzahlungAnfordern(a)),
+      rueckzahlungErledigen: entscheidung((a) => kraftstoffRepository.rueckzahlungErledigen(a)),
       // Bloc 17 : « si elle n'est pas remboursée → argent manquant » — la
       // dette part au KONTO carburant du MA (jamais mélangée au salaire).
       vorschussFehlend: aktion(({ akteur, rolle, ...a }) => kraftstoffRepository.vorschussFehlend(a, akteur, rolle)),
@@ -336,6 +358,10 @@ export function useMeineSchichten(name, sd) {
             // l'étape — la semaine et le bloc du plan, pas seulement un id.
             weekTag: week.tag, block: e.block,
             zielAdresse: zielAdresseVon(week, e, sd),
+            // Ordre de Wilfrid, 23.10 (A3) : le Treffpunkt de la cellule de
+            // plan, lu ici (deja porte par weekEinsaetze), pour que
+            // KraftstoffAnfrage.jsx puisse le PROPOSER (treffpunktVorschlag).
+            tp: e.tp || "",
             // Bloc 17 : seule une Schicht CONFIRMÉE ouvre la Tank-Anfrage.
             bestaetigt: bst === "bestaetigt", bestaetigungSt: bst,
           });

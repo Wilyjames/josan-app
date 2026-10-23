@@ -8,6 +8,19 @@ import { LOGO_GOLD } from "./lib/logo.js";
 // S85 — le bandeau « Kein Netz » de la COQUILLE (avant que `App` existe).
 import NetzBand from "./components/NetzBand.jsx";
 import { tt, LANGS, setActiveLang } from "./i18n.js";
+
+// ============================================================
+//  16.10.2026 · URGENCE (Wilfrid) — LE LIEN D'INVITATION CONNECTE, ET L'ECRAN
+//  DU MOT DE PASSE NE VENAIT QUE PARFOIS. Le hash « type=invite » etait lu au
+//  MONTAGE de React, pendant que la librairie d'auth le consomme et l'efface :
+//  selon qui gagnait la course, la personne entrait dans l'app SANS poser de
+//  mot de passe — et au prochain login, « E-Mail und Passwort falsch », car il
+//  n'existe pas. On lit donc le hash AU CHARGEMENT DU MODULE, avant toute
+//  course, et on s'en souvient pour la session entiere de cette page.
+// ============================================================
+const ANKUNFT_MIT_EINLADUNG = typeof window !== "undefined"
+  && ((window.location.hash || "").includes("type=invite")
+    || (window.location.hash || "").includes("type=recovery"));
 // n°57 — la règle « échec ≠ absence de rôle » vit dans son module, sans import,
 // pour qu'un test la lise sans monter Supabase ni un DOM.
 // S57 (05.09.2026) — les deux règles du démarrage hors ligne vivent au même
@@ -19,7 +32,11 @@ import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js";
 import { LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY, ANMELDE_WELT_KEY } from "./lib/geraete-schluessel.js";
 // L6 · 01.10.2026 — module léger, sans portes ni PDF : la déconnexion efface la
 // Mappe du jour gardée pour unterwegs.
-import { mappeVerwerfen } from "./lib/unterwegs-mappe.js";
+import { mappeVerwerfen } from "./lib/unterwegs-mappe.js"; import { spiegelVergessen } from "./lib/storage.js";   // SIM5 X14 — l'oubli du miroir appartient à son écrivain ; sur une seule ligne car AuthGate.jsx est cité par numéro de ligne (LAUF 4, l.909)
+// BUGS-947 · L16 X9 — les deux clefs du monde d'exercice, LUES de leur
+// module et jamais recopiees : un nom en dur divergerait au premier
+// renommage, et la demonstration survivrait de nouveau en silence.
+import { DEMO_KEY, AUFTRAG_KEY } from "./lib/tutorial/welt.js";
 // 03.09.2026, R23 — la regle des motifs de refus a quitte ce composant pour
 // `lib/sessionMeldungen.js` : elle etait injouable ici (aucun DOM montable).
 import { anmeldeFehlerText } from "./lib/sessionMeldungen.js";
@@ -322,7 +339,8 @@ export default function AuthGate() {
   const [welt, setWelt] = useState(null);                // le monde de la session en cours, posé AVEC le profil
   const [recovery, setRecovery] = useState(() => {
     const hash = window.location.hash || "";
-    return hash.includes("type=invite") || hash.includes("type=recovery");
+    return ANKUNFT_MIT_EINLADUNG
+      || hash.includes("type=invite") || hash.includes("type=recovery");
   });                                                     // arrivé via un lien « mot de passe oublié »
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
@@ -376,6 +394,12 @@ export default function AuthGate() {
   // ============================================================
   const abmeldungGewollt = useRef(false);
   const sitzungWarDa = useRef(false);
+  // BUGS-947 · L16 #37 — POUR QUI LE PROFIL EN PLACE A-T-IL ETE LU.
+  // Le `user.id` de la derniere session pour laquelle l'effet de chargement
+  // est parti. Il distingue les deux evenements qui arrivent par la MEME
+  // porte : le renouvellement de jeton (meme personne, toutes les heures) et
+  // le changement de compte (une autre personne).
+  const profilFuer = useRef(null);
   // S70 — l echeance du veilleur de la porte d entree (voir `login`). Un
   // `ref` : elle traverse le rendu sans le declencher, et l ecran doit
   // pouvoir l eteindre depuis la meme passe synchrone que la reponse.
@@ -515,6 +539,69 @@ export default function AuthGate() {
   // Charge le profil (rôle) du compte connecté — SEULE source de vérité des droits
   useEffect(() => {
     if (!session) return;
+    // ============================================================
+    //  BUGS-947 · L16 #37 — L'APP TOURNAIT UN INSTANT AVEC LE PROFIL DE
+    //  L'HOMME D'AVANT.
+    //
+    //  Cet effet commence par `if (!session) return;` et ne posait AUCUN
+    //  `setProfile(undefined)` avant la lecture (il n'y en avait que sur les
+    //  chemins d'erreur). `zustandBeiNeuerSitzung` conserve `ok` a dessein.
+    //  Entre deux sessions — un autre compte se connecte dans le meme onglet,
+    //  un appareil partage change de main — l'app tournait donc avec le role,
+    //  les droits et le monde du PRECEDENT le temps d'un aller-retour serveur.
+    //  Sur une application qui porte des salaires, c'est une fuite de droits.
+    //
+    //  ET POURQUOI ON NE REMET PAS SIMPLEMENT `undefined`. Le renouvellement
+    //  de jeton passe par le MEME evenement, toutes les heures, en pleine
+    //  session. Remettre `undefined` a chaque fois demonterait l'app sous les
+    //  doigts de quelqu'un qui saisit — c'est le choix documente plus haut
+    //  (« Un profil DEJA lu, lui, reste : on ne demonte pas l'app toutes les
+    //  heures »), et il reste juste. On distingue donc les deux cas par le
+    //  `user.id` : la MEME personne garde son profil, une AUTRE ne le voit
+    //  jamais.
+    // ============================================================
+    //  ET ON NE TOUCHE PAS AU MONDE ICI — relecture de ma propre correction.
+    //  Un premier jet ajoutait `setWelt(null); weltRef.current = null;`, par
+    //  symetrie apparente avec les trois autres endroits qui oublient le
+    //  monde. C'etait faux deux fois.
+    //
+    //  ① C'etait inutile : `gemerkteWelt(roh, email)` (lib/profil-laden.js)
+    //     REFUSE deja un choix range sous un autre courriel. Le monde du
+    //     compte precedent ne pouvait donc pas atteindre le suivant.
+    //  ② Et c'etait NUISIBLE. Sur le chemin ordinaire d'un appareil partage —
+    //     A se deconnecte, B se connecte — `profilFuer.current` porte encore
+    //     l'identifiant de A, donc ce bloc part pour la session de B. Or la
+    //     porte vient d'y ranger le choix d'onglet de B (`weltRef.current =
+    //     merkbareWelt(email, mode)`, plus bas, AVANT l'appel d'auth). Le
+    //     mettre a `null` detruisait ce choix-la. Quand le stockage est
+    //     refuse — le cas meme pour lequel `weltRef` existe, c'est ecrit
+    //     l.124 — `weltErinnert` ne peut pas le rattraper : `sitzungsWelt`
+    //     retombait sur le monde du ROLE, et un compte qui avait choisi
+    //     « Disposition » sans en avoir le droit passait de REFUSE
+    //     (`kein_dispo`, decision du 14.10) a admis en « Mitarbeiter ».
+    //     Mesure a l'appui dans le banc : une digue qui tombe.
+    //
+    //  Le profil et l'etat suffisent : c'est eux, et eux seuls, que l'app lit
+    //  pour decider des droits.
+    const werJetzt = (session.user && session.user.id) || null;
+    if (profilFuer.current && werJetzt && profilFuer.current !== werJetzt) {
+      setProfile(undefined); setZustand("laedt");
+    }
+    //  ET ON NE RETIENT QU'UNE IDENTITE CONNUE — la forme que le lot L08
+    //  a fait circuler : « une garde de changement d'identite dont la
+    //  valeur VIDE du discriminant passe pour une nouvelle identite ».
+    //  Ici c'est l'autre bout du meme piege. `werJetzt` vaut `null` des que
+    //  `session.user.id` manque — ce code s'en defend deja, donc il tient le
+    //  cas pour possible. L'ecriture etait INCONDITIONNELLE : elle effacait
+    //  alors le souvenir de A, et la personne suivante (B) n'obtenait plus
+    //  son `setProfile(undefined)`, puisque la garde exige un `current`
+    //  connu. Le trou est LATENT, pas vivant : `if (!session) return;` passe
+    //  avant, donc une deconnexion ordinaire ne vient jamais ici. Mais la
+    //  regle est posee dans CET ecran pour ne pas dependre de ce que ses
+    //  appelants garantissent, et une session sans `user` la traversait.
+    //  Ce qui est mesure plus haut ne bouge pas d'un caractere : la remise a
+    //  `undefined` reste reservee a un AUTRE `user.id`.
+    if (werJetzt) profilFuer.current = werJetzt;
     let cancel = false;
     let erledigt = false;            // un fait est tombé — le veilleur peut dormir
     let durchDenNotausgang = false;  // on est entré par la mémoire de l'appareil
@@ -794,6 +881,49 @@ export default function AuthGate() {
     // signature que le serveur n'a pas vue ne se jette pas à la déconnexion
     // (doctrine B) ; elle porte son compte et ne repart que sous lui.
     mappeVerwerfen();
+    // ----------------------------------------------------------
+    //  BUGS-947 · L16 X9 — LA DEMONSTRATION SURVIVAIT A LA DECONNEXION.
+    //  Ce depart nettoyait la memoire hors ligne, le monde, la Mappe et tous
+    //  les `josan_drole*` — mais jamais `josan_demo`, que seul `setDemoMode`
+    //  (legacy/App.jsx) ecrit et efface. Le Mitarbeiter suivant, dans le MEME
+    //  onglet, arrivait donc en mode demonstration : il voyait des donnees
+    //  d'exercice en croyant voir les siennes, et ses gestes ne partaient
+    //  nulle part. Sur un appareil de chantier qui passe de main en main,
+    //  c'est la journee de quelqu'un qui disparait.
+    //
+    //  L'ORDRE DE MISSION PART AVEC ELLE. `auftragSetzen` ecrit les DEUX
+    //  clefs ensemble ; n'en effacer qu'une laisserait un ordre orphelin, relu
+    //  au prochain demarrage dans le vrai monde. `ANGEBOTEN_KEY`, lui, reste :
+    //  « le Tutorial a deja ete propose » est une memoire de l'APPAREIL, pas
+    //  de la session.
+    //
+    //  ET POURQUOI CES DEUX LIGNES SONT *ICI*, AVANT L'ARMEMENT DU DRAPEAU,
+    //  et non dans le `try` des `josan_drole*` plus bas — mesure du 16.10 :
+    //  le cas ⑧ de `n338-die-abgelaufene-sitzung-schwieg.test.js` (lot L01)
+    //  exige que l'armement du drapeau (la ligne qui le met a vrai — non
+    //  recopiee ici : les bancs R23 COMPTENT ce litteral dans le fichier,
+    //  et une explication qui le recopie devient un troisieme depart) tombe dans les **700
+    //  caracteres** qui precedent chaque sortie d'authentification. Sur la base
+    //  cet ecart valait **683** — 17 caracteres de marge. Mon premier jet
+    //  posait ces deux lignes et leur explication APRES l'armement : l'ecart
+    //  montait a 1865 et le banc d'un autre lot rougissait, alors que la
+    //  propriete qu'il garde — « tout depart voulu arme le drapeau » — etait
+    //  intacte. Les deux lignes sont donc passees AVANT l'armement : rien ne
+    //  change a l'execution (tout est synchrone, aucun `await` entre les
+    //  deux), et la fenetre du banc reste celle de la base.
+    //  LE BANC EST FRAGILE PAR SA FORME, et c'est route a son proprietaire :
+    //  une fenetre en CARACTERES casse au prochain commentaire ajoute la, par
+    //  n'importe quel lot. Ce qu'il veut dire est un ORDRE, pas une distance.
+    //  ET IL BALAIE LE TEXTE BRUT, commentaires compris : ce bloc-ci, en
+    //  citant d'abord l'appel mot pour mot, a fabrique un TROISIEME site
+    //  d'appel imaginaire et fait tomber son compte (« il doit y en avoir
+    //  deux »). D'ou la periphrase ci-dessus. Le garde `b3-qualis`, lui,
+    //  blanchit les commentaires avant de compter — c'est la bonne facon.
+    // ----------------------------------------------------------
+    try {
+      sessionStorage.removeItem(DEMO_KEY);
+      sessionStorage.removeItem(AUFTRAG_KEY);
+    } catch { /* sessionStorage indisponible : rien à nettoyer */ }
     abmeldungGewollt.current = true;   // n°338 — départ VOULU : l'écran n'annonce rien
     setProfile(undefined); setZustand("laedt"); setRecovery(false);
     // Multi-profils : oublier le profil choisi pour que la PAGE DE CHOIX
@@ -808,7 +938,7 @@ export default function AuthGate() {
     let abmeldeFehler;
     try { const r = await supabase.auth.signOut({ scope: "local" }); abmeldeFehler = (r && r.error) || null; }
     catch (e) { abmeldeFehler = e || new Error("Abmelden fehlgeschlagen"); }
-    if (abmeldeFehler) absichtFallenLassen(abmeldungGewollt);
+    if (abmeldeFehler) absichtFallenLassen(abmeldungGewollt); spiegelVergessen();   // SIM5 X14 — le miroir du serveur part avec son lecteur, APRÈS la sortie d'authentification : la fenêtre du n°338 (683/700) ne bouge pas
     // ----------------------------------------------------------
     //  05.09.2026 · S70 — ET LE DÉPART A VRAIMENT LIEU.
     //
@@ -840,7 +970,14 @@ export default function AuthGate() {
     // fonction ne peut pas repartir, et le doigt ne peut pas la rappeler.
     if (busy) return;
     if (!email.trim()) { setErr(tt("Bitte zuerst deine E-Mail eingeben.")); return; }
-    setErr(""); setBusy(true);
+    // BUGS-947 · S007-1 — LA PHRASE DE SUCCES SURVIVAIT A L ECHEC SUIVANT.
+    // `setErr("")` nettoyait l erreur, jamais `info`. Apres un premier envoi
+    // reussi (`setInfo(...)` plus bas), un second clic tombe sur le
+    // rate-limit d auth : l ecran montrait alors les DEUX phrases cote a cote
+    // — « une E-Mail a ete envoyee » et « trop de tentatives ». La personne
+    // qui attend son lien lit la premiere et ne sait plus laquelle est vraie.
+    // Les deux lignes se vident donc ENSEMBLE, avant la requete.
+    setErr(""); setInfo(""); setBusy(true);
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin });
     setBusy(false);
     if (error) setErr(anmeldeFehlerText(error));
@@ -893,7 +1030,21 @@ export default function AuthGate() {
     // dans l'application au lieu du formulaire.
     if (sortFehler) { sitzungOertlichSchliessen(); setSession(null); }
     setBusy(false);
-    setInfo(tt("Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an."));
+    // BUGS-947 · S007-2 — LA PHRASE DE SUCCES MENTAIT QUAND LA PORTE GLOBALE
+    // AVAIT ECHOUE. La sortie est GLOBALE a dessein (decision de Wilfrid du
+    // 24.09, ecrite plus haut) : qui reinitialise son mot de passe l a perdu,
+    // ou craint qu un autre le connaisse, donc TOUTE session ouverte avec
+    // l ancien mot de passe doit tomber avec lui. Quand `signOut({ scope:
+    // "global" })` est rejete — verrou de navigateur tenu par un autre
+    // onglet, reseau coupe, serveur muet — seules les lignes ci-dessus
+    // tombent, et elles ne ferment QUE CET APPAREIL. Les sessions des autres
+    // appareils restent ouvertes avec l ancien mot de passe, et l ecran
+    // disait quand meme « Passwort gesetzt » tout court : la personne repart
+    // en croyant avoir referme toutes les portes. Elle est desormais
+    // prevenue, et ce qui lui reste a faire est nomme.
+    setInfo(sortFehler
+      ? tt("Passwort gesetzt. Die Abmeldung auf anderen Geräten ließ sich nicht bestätigen: dort kann noch eine Sitzung mit dem alten Passwort offen sein.")
+      : tt("Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an."));
   };
 
   // ============================================================

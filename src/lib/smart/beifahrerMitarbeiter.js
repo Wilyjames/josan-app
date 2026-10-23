@@ -62,12 +62,27 @@ const satz = (dimension, text, namen, tab) =>
   ({ dimension, text, namen: Array.isArray(namen) ? namen.filter(Boolean) : [], aktion: { tab } });
 
 /** Les demandes de cette personne qui attendent encore une réponse. `null`
- *  quand la liste n'a pas été lue — et `null` n'est pas « aucune demande ». */
+ *  quand la liste n'a pas été lue — et `null` n'est pas « aucune demande ».
+ *
+ *  BUGS-947/S081-8 — DEUX HOMONYMES NE SONT PAS LA MÊME PERSONNE. Le filtre ne
+ *  comparait que le NOM, alors que l'Antrag porte `mitarbeiterId` et que la
+ *  coque passe `{ name, maId }` (App.jsx l.19537) : deux Mitarbeiter qui
+ *  s'appellent pareil lisaient chacun les demandes de l'autre dans leur bande.
+ *  L'identifiant tranche dès que les DEUX côtés en ont un ; le nom ne sert plus
+ *  que là où il manque (une demande ancienne sans `mitarbeiterId`, ou une
+ *  personne donnée sous forme de simple chaîne, comme au banc). */
 export function offeneAntraege(antraege, person) {
   if (!Array.isArray(antraege)) return null;
-  const name = nk(person && typeof person === "object" ? person.name : person);
-  if (!name) return [];
-  return antraege.filter((a) => a && nk(a.name) === name && antragOffen(a.status));
+  const istObjekt = person && typeof person === "object";
+  const id = txt(istObjekt ? (person.maId ?? person.id) : "");
+  const name = nk(istObjekt ? person.name : person);
+  if (!id && !name) return [];
+  return antraege.filter((a) => {
+    if (!a || !antragOffen(a.status)) return false;
+    const aId = txt(a.mitarbeiterId);
+    if (id && aId) return aId === id;
+    return !!name && nk(a.name) === name;
+  });
 }
 
 /**

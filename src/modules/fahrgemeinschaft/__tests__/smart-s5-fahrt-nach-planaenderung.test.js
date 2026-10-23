@@ -9,7 +9,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { fahrtNachPlanaenderungListe } from "../menue.js";
-import { isoDay, dayDate } from "../../../lib/dates.js";
+import { berlinTag, dayDate } from "../../../lib/dates.js";
 import { entscheidungen } from "../../../lib/entscheidungen.js";
 import { weltFuerKoordination } from "../../koordination/sichten.js";
 import { kompassFuerProfil, KOMPASS_HEIMAT, KOMPASS_SCHWERPUNKT } from "../../../lib/kompass.js";
@@ -18,7 +18,15 @@ import { morgenLage } from "../../../lib/assistent/morgen.js";
 
 const JETZT = "2026-09-29T08:00:00.000Z";
 const WEEK = { tag: "KW40", monday: "2026-09-28T00:00:00.000Z" };
-const D2 = isoDay(dayDate(WEEK.monday, 2));
+// BUGS-947 (16.10.2026) — LE JOUR DE CE BANC EST CELUI DE L ENTREPRISE. Il
+// venait d `isoDay`, qui lit l horloge du POSTE : sous
+// TZ=America/Los_Angeles, `D2` nommait le mardi au lieu du mercredi, et sept
+// clauses accusaient le module d avoir perdu un fait qu il rangeait
+// correctement. Le module lit le jour de Berlin, nomme (etalon n°252) ; la
+// fixture le nomme aussi. La promesse mesuree ne bouge pas d un mot — elle
+// vaut maintenant sous n importe quel fuseau. (La racine,
+// `lib/dates.js#isoDay`, est hors du perimetre de ce lot et routee.)
+const D2 = berlinTag(dayDate(WEEK.monday, 2));
 const ORT = "Musterstadt";
 const ein = (name, tag = 2, extra = {}) => ({ name, maId: "", baustelle: ORT, tag, status: "", ...extra });
 const fg = (extra = {}) => ({

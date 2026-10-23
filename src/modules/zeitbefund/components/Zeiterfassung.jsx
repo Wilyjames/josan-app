@@ -43,7 +43,7 @@ import { frage } from "../../../lib/frage.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 // 30.09.2026 : le jour d'un Kasten se lit « 30.09.2026 » (berlinDatum, comme au
 // Lohn) ; `tag` reste la clé ISO de toutes les portes du zeitbefund.
-import { isoDay, berlinDatum } from "../../../lib/dates.js";
+import { berlinDatum } from "../../../lib/dates.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { verlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { AUSFALL_GRUENDE, DURCH_STATUS, durchMeta } from "../../durchfuehrung/logic.js";
@@ -96,6 +96,20 @@ const feldWort = (f) => FELD_WORT[f] || String(f || "");
 const plage = (o) => (o && clean(o.von) && clean(o.bis))
   ? `${clean(o.von)}–${clean(o.bis)}` : null;
 
+// 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LA CLEF DE
+// L'ENVOI. Elle est frappee UNE FOIS PAR GESTE, et elle VOYAGE DANS LA
+// CHARGE : c'est ce qui la rend utile. Les trois gestes de cet ecran partent
+// derriere une boite (`frage`), donc un double clic n'arrive pas a la porte ;
+// ce qui y arrive deux fois, c'est LE MEME ENVOI REJOUE — la file hors-ligne
+// qui repart a la reconnexion renvoie la charge telle quelle, clef comprise,
+// et la porte rend alors l'ecriture deja faite.
+//  Elle n'est PAS gardee dans un ref : un geste neuf passe par une boite
+// neuve, et reutiliser la clef du precedent ferait avaler une vraie seconde
+// saisie (deux corrections voulues, deux absences voulues, deux Nachtraege
+// voulus restent deux ecritures — c'est ce que le banc didem-17 exige).
+const neuerRuf = () => "r-" + Math.random().toString(36).slice(2, 12)
+  + "-" + Date.now().toString(36);
+
 export default function Zeiterfassung({
   // La semaine, ou le mois : l'une des deux, jamais les deux à vide.
   week = null, wochen = null, monat = "",
@@ -144,10 +158,15 @@ export default function Zeiterfassung({
   const freigabeFehler = istFreigabeRolleFehler(drole);
   const darfFreigeben = darf && !freigabeFehler;
   const refusFreigeben = !darf ? refus : (freigabeFehler ? tt(freigabeFehler) : "");
-  // Le jour se fige à l'ouverture de l'écran : sans ce `useMemo`, chaque rendu
-  // appellerait `new Date()` et la vue du Sakra changerait de jour au milieu
-  // d'une saisie — à minuit, sous le doigt de quelqu'un.
-  const heuteIso = useMemo(() => clean(heute) || isoDay(new Date()), [heute]);
+  // 16.10.2026, verdict corrigé de la campagne : LE JOUR VIENT DE L'HÔTE.
+  // Le repli `isoDay(new Date())` rendait la garde SAKRA_OHNE_TAG
+  // inatteignable depuis la production — un jour toujours plein ne peut pas
+  // manquer, et une garde qui ne PEUT PAS rougir n'est pas une garde. La vue
+  // qui exige le jour (`nurHeute`) reçoit donc la prop, ou l'obstacle nommé.
+  // Le gel sous le doigt reste au bon endroit : l'hôte du Sakra passe un
+  // jour VALIDÉ (`sakraHeute.tag`), qui ne bascule pas à minuit au milieu
+  // d'une saisie ; les autres vues ignorent le jour dans la règle.
+  const heuteIso = useMemo(() => clean(heute), [heute]);
 
   // ---- l'état de l'écran ----
   const [marken, setMarken] = useState([]);
@@ -287,8 +306,12 @@ export default function Zeiterfassung({
   // neuve, et reutiliser la clef du precedent ferait avaler une vraie seconde
   // saisie (deux corrections voulues, deux absences voulues, deux Nachtraege
   // voulus restent deux ecritures — c'est ce que le banc didem-17 exige).
-  const neuerRuf = () => "r-" + Math.random().toString(36).slice(2, 12)
-    + "-" + Date.now().toString(36);
+  //  16.10.2026 · BUGS-947 — la frappe de la clef vit DESORMAIS AU NIVEAU DU
+  // MODULE (`neuerRuf`, en tete de fichier). Ecrite ici, `react-hooks/purity`
+  // la refusait : une fonction du corps du composant peut etre appelee pendant
+  // le rendu, et `Math.random()` / `Date.now()` y sont interdits. Elle ne lit
+  // rien du composant — le deplacement ne change pas un geste, et les deux
+  // erreurs de lint que la base portait disparaissent.
 
   const mitLauf = async (fn) => {
     setLaeuft(true);
@@ -415,7 +438,10 @@ export default function Zeiterfassung({
       // `satzFuer` lit la personne de la ligne exactement comme il lit celle
       // d'un Zeitbefund : une seule règle, deux appelants (doctrine S-072).
       satzCentProStunde: satzFuer(saetzeCent, z),
-      akteur, rolle: drole });
+      // 16.10.2026 · BUGS-947 — LA CLEF DE L'ENVOI, comme pour le Nachtrag
+      // juste au-dessus. Sans elle, un envoi rejoue ecrivait une SECONDE
+      // ligne de decompte : deux clics, deux lignes de paie.
+      akteur, rolle: drole, clientRequestId: neuerRuf() });
     sage(tt("Abrechnung eingetragen."));
   });
 
@@ -485,12 +511,27 @@ export default function Zeiterfassung({
     if (!await bestaetige(tt("Alle anwesend"),
       tt("Für diesen Kasten wird jede noch offene Zeile auf „anwesend“ gesetzt."),
       auftraege, uebersprungen, tt("Alle anwesend"))) return;
-    for (const a of auftraege) await zeitbefundRepository.qualifizieren(a);
-    // Ce qui part à la pile, ce sont les ORDRES PASSÉS — pas les lignes de
-    // l'écran. Les sautées n'y entrent donc jamais, et une annulation ne peut
-    // pas reprendre ce que ce geste n'a pas posé.
-    merkeRuecknahme({ art: "qualifizierung", zeilen: auftraege, label: tt("Alle anwesend") });
-    sage(`${tt("Gesetzt")}: ${auftraege.length}`);
+    // 16.10.2026 · BUGS-947 S206-2 — CE QUI A ETE POSE RESTE REPRENABLE, MEME
+    // SI LA BOUCLE CASSE EN CHEMIN. Un refus sur la troisieme ligne (mois
+    // clos, reseau) sautait `merkeRuecknahme` : les deux premieres etaient
+    // bien qualifiees, et la pile ne les connaissait pas — plus aucun moyen
+    // d'annuler depuis l'ecran. On note donc ce qui est VRAIMENT passe, et on
+    // le pose a la pile dans tous les cas.
+    const gelegt = [];
+    try {
+      for (const a of auftraege) {
+        await zeitbefundRepository.qualifizieren(a);
+        gelegt.push(a);
+      }
+    } finally {
+      // Ce qui part à la pile, ce sont les ORDRES PASSÉS — pas les lignes de
+      // l'écran. Les sautées n'y entrent donc jamais, et une annulation ne
+      // peut pas reprendre ce que ce geste n'a pas posé.
+      if (gelegt.length) {
+        merkeRuecknahme({ art: "qualifizierung", zeilen: gelegt, label: tt("Alle anwesend") });
+      }
+    }
+    sage(`${tt("Gesetzt")}: ${gelegt.length}`);
   });
 
   const kastenNachPlan = (k) => mitLauf(async () => {
@@ -1234,8 +1275,8 @@ const MIN_JE_STUNDE = 60;
 /** Les minutes en heures lisibles — « 7 h 30 », jamais « 7.5 ». Rend `null`
  *  quand il n'y a rien à lire : l'appelant écrit alors le mot de l'ignorance,
  *  et non un « 0 h 00 » qui se lirait « personne n'a travaillé ». */
-function stundenWort(min) {
-  const m = minutenZahl(min == null ? null : Math.abs(min));
+function stundenWort(min, datum = null) {
+  const m = minutenZahl(min == null ? null : Math.abs(min), datum);
   if (m == null) return null;
   const h = Math.floor(m / MIN_JE_STUNDE);
   const r = m % MIN_JE_STUNDE;
@@ -1304,7 +1345,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
   const nachtragZeigen = zu === true && !!(nachtrag && nachtrag.darf) && !ohneSchicht;
   // Ce que la PORTE refuserait de ce formulaire, posé par la même règle
   // pure : l'écran ne se donne pas raison à sa place.
-  const formFehler = abrechnungFehler({ kategorie, text, minuten })
+  const formFehler = abrechnungFehler({ kategorie, text, minuten, datum: z.tag })
     || (offen === "nachtrag" && !clean(nachtragGrund) ? NACHTRAG_OHNE_GRUND : "");
   // LE REGARD DÉJÀ POSÉ, CALCULÉ ICI ET PAS DANS L'ATTRIBUT. Une flèche
   // (`=>`) écrite dans un `disabled` coupe la balise en deux pour tout
@@ -1316,19 +1357,31 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
   const blickSperre = !darfSehen ? refusSehen
     : schonGesehen ? tt("Von diesem Profil bereits als gesehen markiert.") : "";
 
-  const speichern = () => {
+  // 16.10.2026 · BUGS-947 S206-1 — LA SAISIE N'EST VIDEE QU'APRES L'ECRITURE.
+  // `onAbrechnen` / `onNachtrag` partaient sans `await`, et les six champs
+  // etaient remis a zero dans la meme foulee : un refus de la porte (mois
+  // clos, droit d'ecriture, reseau) laissait la personne devant un formulaire
+  // vide, avec ses minutes, sa categorie, son texte et son motif a retaper.
+  // Rien n'etait ecrit de faux — mais une saisie se perdait.
+  const speichern = async () => {
     if (formFehler) return;
     // Décision 41 : la pièce est une RÉFÉRENCE au dépôt (id + nom), jamais un
     // fichier ; facultative — sans choix, `null`.
     const wahl = belegId && Array.isArray(belegListe)
       ? belegListe.find((b) => b.id === belegId) || null : null;
     const beleg = wahl ? { id: wahl.id, name: wahl.name } : null;
-    if (offen === "nachtrag") {
-      if (!nachtrag || !nachtrag.onNachtrag) return;
-      nachtrag.onNachtrag(z, { minuten, kategorie, text, grund: nachtragGrund, beleg });
-    } else {
-      if (!onAbrechnen) return;
-      onAbrechnen(z, { minuten, kategorie, text, beleg });
+    try {
+      if (offen === "nachtrag") {
+        if (!nachtrag || !nachtrag.onNachtrag) return;
+        await nachtrag.onNachtrag(z, { minuten, kategorie, text, grund: nachtragGrund, beleg });
+      } else {
+        if (!onAbrechnen) return;
+        await onAbrechnen(z, { minuten, kategorie, text, beleg });
+      }
+    } catch {
+      // Le motif est dit par la porte elle-meme (`mitLauf` toaste) : ici, on
+      // garde seulement la saisie a l'ecran.
+      return;
     }
     setOffen(""); setMinuten(""); setKategorie(""); setText("");
     setNachtragGrund(""); setBelegId("");
@@ -1339,10 +1392,10 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
       <div className="ze-abr-paar">
         <span className="ze-abr-vor" data-anker="ze-abr-vorschlag">
           <span className="ze-abr-l">{tt("Vorschlag")}</span>
-          {stundenWort(vor.minuten) === null
+          {stundenWort(vor.minuten, z.tag) === null
             ? <span className="ze-unbekannt" data-anker="ze-abr-ohne-vorschlag">
               {tt("nicht erfasst")}</span>
-            : <b>{stundenWort(vor.minuten)}</b>}
+            : <b>{stundenWort(vor.minuten, z.tag)}</b>}
           {vor.herkunft
             ? <span className="ze-abr-q">{tt(VORSCHLAG_WORT[vor.herkunft])}</span>
             : null}
@@ -1350,7 +1403,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
         <span className="ze-abr-end" data-anker="ze-abr-wert">
           <span className="ze-abr-l">{tt("Abrechnung")}</span>
           {abr && abr.minuten != null
-            ? <b data-anker="ze-abr-minuten">{stundenWort(abr.minuten)}</b>
+            ? <b data-anker="ze-abr-minuten">{stundenWort(abr.minuten, z.tag)}</b>
             : <span className="ze-unbekannt" data-anker="ze-abr-offen">
               {tt("noch nicht abgerechnet")}</span>}
         </span>
@@ -1360,7 +1413,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
         <div className="ze-abr-diff" data-anker="ze-abr-abweichung">
           <span className={`wchip ${abw.minuten === 0 ? "slate" : "amber"} ze-chip`}>
             {abw.minuten === 0 ? tt("keine Abweichung")
-              : `${abw.minuten > 0 ? "+" : "−"} ${stundenWort(abw.minuten)}`}
+              : `${abw.minuten > 0 ? "+" : "−"} ${stundenWort(abw.minuten, z.tag)}`}
           </span>
           {/* 30.09.2026 · I1 — L'EURO DIT SUR QUOI IL EST CALCULÉ.
               `satzFuer` n'indexe que par `maId` : UN taux par personne. Or le
@@ -1448,7 +1501,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
               className="inp ze-inp" inputMode="numeric"
               aria-label={tt("Abgerechnete Minuten")}
               placeholder={tt("Minuten")}
-              pruefen={(v) => (minutenZahl(v) == null
+              pruefen={(v) => (minutenZahl(v, z.tag) == null
                 ? "Abgerechnete Minuten müssen eine ganze Zahl zwischen 0 und 1440 sein" : "")}
               onCommit={setMinuten} />
           </label>

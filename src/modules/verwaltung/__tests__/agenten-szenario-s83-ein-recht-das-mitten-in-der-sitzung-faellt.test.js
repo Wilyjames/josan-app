@@ -47,6 +47,7 @@
 //  redouble pas ici, on vérifie seulement que le geste n'est pas muet.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { koerperAb } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { materialRepository, MATERIAL_KEY } from "../../material/repository.js";
@@ -381,7 +382,7 @@ describe("S83 ⑦ Verlauf et cloche — un droit ne change jamais en silence", (
     expect(APP).toContain('aktion:"schreibrechte_geaendert"');
     const i = APP.indexOf("const rechteSpur=(bereich,vorher,nachher)=>{");
     expect(i).toBeGreaterThan(-1);
-    expect(APP.slice(i, i + 200)).toMatch(/if\(vorher===nachher\)return;/);
+    expect(koerperAb(APP, i)).toMatch(/if\(vorher===nachher\)return;/);
   });
 
   it("la cloche part chez ceux qui répondent de la maison, ET chez le profil touché", () => {

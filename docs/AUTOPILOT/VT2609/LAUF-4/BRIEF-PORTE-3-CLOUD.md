@@ -244,7 +244,7 @@ existe, avec ses données.
 
 **`bilanz-listen` demande une attention** : forme attendue `OUVERTE_A_L_ARRIVEE`,
 car `bilanzSichtbar = aufLage && BILANZ_PROFILE.includes(drole)`
-(`App.jsx:4552`) — aucun pas à jouer. **Le profil décide** : `BILANZ_PROFILE`
+(unique dans `App.jsx`) — aucun pas à jouer. **Le profil décide** : `BILANZ_PROFILE`
 vaut `master`, `chefin`, `teamleiter`, `qm` (`bilanzRepository.js:29`), donc sous
 `einsatzleiter` il ne se monterait pas et l'échec serait dû au profil. Et un
 désaccord du registre est à **dire** s'il se confirme : il nomme

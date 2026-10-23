@@ -341,7 +341,7 @@ describe("n295 KETTE — magasin → répartition → carte du MA, aperçu, rada
   it("⑰ AMONT — un STORNO passé par la VRAIE porte ne décharge aucun vivant", async () => {
     const { beleg } = await alsGespielt();
     await pause();
-    await materialRepository.ausgabeStornieren(beleg.id, LAGER, "P-n295 Kontrollfall beendet");
+    await materialRepository.ausgabeStornieren(beleg.id, LAGER, "P-n295 Kontrollfall beendet", { rolle: "material" });
     const u = await materialRepository.uebersicht();
     const { o, traeger } = linie(u);
     expect(o.menge, "l'annulation rend la pièce au Lager").toBe(6);

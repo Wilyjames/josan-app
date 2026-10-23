@@ -35,7 +35,7 @@
 //  LÈVE, react-query le porte), `[]` lu et vide, liste lue.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
-import { logEreignis, zugriffVerweigert } from "../../lib/verlauf.js";
+import { logEreignis, ohneWarten, zugriffVerweigert } from "../../lib/verlauf.js";
 import { istProfil } from "../../lib/roles.js";
 import { clean } from "../../lib/format.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -76,7 +76,7 @@ async function melde(n) {
 /** La ligne au Verlauf de la maison : best-effort, un journal muet ne
  *  défait pas un dossier écrit. */
 async function spure(e) {
-  try { await logEreignis({ domaene: DOSSIER_DOMAENE, ...e }); }
+  try { const lauf = logEreignis({ domaene: DOSSIER_DOMAENE, ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[dossier] Verlauf", err); }
 }
 
@@ -227,6 +227,21 @@ const roh = {
           lfd: `${d.faktId}|vertagt|${d.aufschub.bis}`, grund: clean(grund), wer });
       }
     } catch (e) { if (!nichtGefunden(e)) return tuerRefus(e); }
+    // 17.10.2026 (BUGS-947 · train 4, N1) — ROUVRIR PREVIENT CELUI QUI AVAIT
+    // CLOS : sa decision ne tient plus, et il ne doit pas l'apprendre par
+    // hasard. Meme regle que `weitergeben` juste dessous : la cloche part
+    // d'abord, id deterministe (un rejeu remplace l'avis) ; on ne se sonne
+    // pas soi-meme (precedent qmFreigabe).
+    const klosRolle = clean(d.abschluss && d.abschluss.rolle) || "master";
+    if (klosRolle !== clean(rolle)) {
+      try {
+        await notificationsRepository.sende({ id: `dossier-wieder:${id}:v${probe.dossier.version}`,
+          an: `dispo:${klosRolle}`, typ: DOSSIER_MELDUNG_TYP, prioritaet: "wichtig",
+          titel: "Dossier wieder geöffnet",
+          text: [clean(d.fakt && d.fakt.text), clean(grund)].filter(Boolean).join(": "),
+          von: rolle || null, ziel: { view: "lage", dossierId: id } });
+      } catch (e) { return tuerRefus(e); }
+    }
     await sSet(DOSSIER_KEY, probe.liste);
     await spure({ aktion: "dossier_wieder_geoeffnet", akteur: wer, rolle, ref: id, grund: clean(grund),
       vorher: d.stand, nachher: DOSSIER_STAND.OFFEN, details: { faktId: d.faktId } });
@@ -261,6 +276,9 @@ const roh = {
     const alt = await roh.liste();
     const r = dossierKetteVermerken(alt, id, { ketteId, wer, rolle, jetzt: jetzt || new Date().toISOString() });
     if (r.refus) return r;
+    // 18.10.2026 — le rejeu reconnu (la chaîne déjà notée) n'écrit ni ne
+    // retrace : la pièce se rend telle quelle.
+    if (r.unveraendert) return r;
     await sSet(DOSSIER_KEY, r.liste);
     await spure({ aktion: "dossier_kette_geoeffnet", akteur: wer, rolle, ref: id,
       details: { ketteId: ketteId || null } });

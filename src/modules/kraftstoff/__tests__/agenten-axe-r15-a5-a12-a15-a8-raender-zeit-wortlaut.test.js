@@ -175,10 +175,21 @@ describe("R15 · A12 — le temps", () => {
   });
 
   it("le ZEITRAUM commence le BON jour : sa premiere journee EST dedans (etalon n251)", () => {
+    // BUGS-947 · periodenKey (16.10.2026) — LES INSTANTS DE CETTE CLAUSE SONT
+    // DESORMAIS DATES A BERLIN, ET C EST TOUT CE QUI CHANGE. Ils etaient
+    // construits par `new Date(2026, 8, 7, 8, 0)`, c est-a-dire « 8 h sur LA
+    // MACHINE » — ce qui ne vaut 8 h a Berlin que sur un poste a Berlin. La
+    // semaine dont parle cette clause est celle de l ENTREPRISE (etalon n°252),
+    // et `periodenKey` la nomme maintenant : sous TZ=America/Los_Angeles,
+    // « le 6 septembre a 20 h » locales EST deja le lundi 7 a Berlin, et la
+    // clause accusait le code d un rangement qui etait juste. Les trois
+    // instants portent donc leur decalage, +02:00 (heure d ete allemande) :
+    // la clause mesure enfin sa propre promesse sous N IMPORTE QUEL fuseau —
+    // Berlin, UTC et Los Angeles donnent le meme verdict.
     const key = periodenKey("2026-09-07T09:00:00.000Z", "woche");     // lundi
-    const lundi = { id: "mo", status: "angenommen", createdAt: new Date(2026, 8, 7, 8, 0).toISOString(), betragFreigegeben: 1 };
-    const dimanche = { id: "so", status: "angenommen", createdAt: new Date(2026, 8, 13, 20, 0).toISOString(), betragFreigegeben: 1 };
-    const veille = { id: "vor", status: "angenommen", createdAt: new Date(2026, 8, 6, 20, 0).toISOString(), betragFreigegeben: 1 };
+    const lundi = { id: "mo", status: "angenommen", createdAt: "2026-09-07T08:00:00+02:00", betragFreigegeben: 1 };
+    const dimanche = { id: "so", status: "angenommen", createdAt: "2026-09-13T20:00:00+02:00", betragFreigegeben: 1 };
+    const veille = { id: "vor", status: "angenommen", createdAt: "2026-09-06T20:00:00+02:00", betragFreigegeben: 1 };
     const drin = anfragenImZeitraum([lundi, dimanche, veille], "woche", key).map((x) => x.id);
     expect(drin, "le premier jour du zeitraum est dedans, la veille ne l est pas")
       .toEqual(expect.arrayContaining(["mo", "so"]));

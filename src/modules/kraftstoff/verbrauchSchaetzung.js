@@ -31,7 +31,7 @@
 //   . l argent           : `istGenehmigt` et `betragDerAnfrage`.
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
-import { dayDate, isoDay } from "../../lib/dates.js";
+import { dayDate, berlinTag } from "../../lib/dates.js";
 import { clean, gleicherName, euro } from "../../lib/format.js";
 import { planungsDistanz, MATRIX_ART, DISTANZ_GRUND } from "../einsatzsteuerung/logic.js";
 import { maUnterkunftAm } from "../unterkunft/logic.js";
@@ -96,10 +96,29 @@ export function motivFehler({ besonderheit, motiv, besonderheitGrund } = {}) {
 //  (`useMeineSchichten`), celle d aujourd hui ; une confirmee d abord. Le
 //  Mitarbeiter confirme, rien ne se choisit a sa place.
 // ------------------------------------------------------------
+// ------------------------------------------------------------
+//  BUGS-947 · periodenKey / isoDay (16.10.2026) — LE JOUR D UN INSTANT SE LIT
+//  A BERLIN, PAS SUR LA MACHINE.
+//
+//  LA RACINE N EST PAS ICI. `lib/dates.js#isoDay` lit `getFullYear`/
+//  `getMonth`/`getDate`, donc l horloge DU POSTE : un jour du plan, stocke a
+//  minuit UTC, se relit comme la VEILLE a l ouest de Greenwich. Mesure, sous
+//  TZ=America/Los_Angeles : `isoDay(dayDate("2026-08-31", 0))` rend
+//  « 2026-08-30 ». Le correctif d un seul mot vit dans `lib/dates.js`, qui
+//  n est pas dans le perimetre de ce lot — il est route a la coordination.
+//
+//  CE QUI EST FAIT ICI : les lectures de CE module nomment Europe/Berlin
+//  (`berlinTag`, deja exporte par `lib/dates.js`), de sorte que les jours du
+//  plan et les clefs de periode de ce module disent tous la meme chose sous
+//  n importe quel fuseau. C est ce qui rend vert, sous les trois fuseaux, le
+//  banc `w416-verbrauch-schaetzung` (« le depart suit le lit du soir ») —
+//  rouge sur la base sous Los Angeles — et les cinq clauses de
+//  `agenten-bauE-kachel-beleg-fehlt`.
+// ------------------------------------------------------------
 export function schichtDesTages(schichten = [], heuteIsoTag = "") {
   const h = String(heuteIsoTag || "").slice(0, 10);
   if (!h) return null;
-  const heute = (schichten || []).filter((s) => s && isoDay(s.datum instanceof Date ? s.datum : new Date(s.datum)) === h);
+  const heute = (schichten || []).filter((s) => s && berlinTag(s.datum instanceof Date ? s.datum : new Date(s.datum)) === h);
   if (!heute.length) return null;
   return heute.find((s) => s.bestaetigt) || heute[0];
 }
@@ -141,7 +160,7 @@ export function planFahrten({ week, mitarbeiter = [], unterkuenfte = null } = {}
     if (!e || !e.auto || !schichtWaehlbar(e)) continue;
     const m = (mitarbeiter || []).find((x) => x && ((e.maId && x.id === e.maId) || gleicherName(x.name, e.name))) || null;
     const datum = dayDate(week.monday, e.tag);
-    const datumIso = datum ? isoDay(datum) : "";
+    const datumIso = datum ? berlinTag(datum) : "";
     const b = (week.blocks || [])[e.block] || {};
     const bett = Array.isArray(unterkuenfte) && datumIso
       ? maUnterkunftAm(unterkuenfte, (m && m.id) || e.name, datumIso) : null;
@@ -178,18 +197,28 @@ export function fahrtSchaetzen(fahrt, { matrix = {}, verbrauch = null, preisEurL
 //  defalque. Hors planning dans la semaine : il compte a part, sous son
 //  motif. Une demande refusee ou encore a decider ne coute rien.
 // ------------------------------------------------------------
-const gleicheMa = (a, maId, name) =>
-  !!((maId && (a.maId === maId)) || gleicherName(a.name || a.maName, name));
+// BUGS-947 S153-5 — DEUX HOMMES, UN MEME NOM. Le OU laissait le nom
+// l emporter sur l identite : une demande portant un maId DIFFERENT mais le
+// meme nom se rangeait sous le premier homonyme rencontre, et son argent
+// changeait de proprietaire dans la semaine. Quand les DEUX cotes portent un
+// id, c est l id qui tranche — il est unique, le nom non. Le nom ne sert que
+// la ou il est seul : une piece sans id (import, saisie a la main) doit
+// continuer a trouver son homme, c est tout le propos de ce lecteur.
+const gleicheMa = (a, maId, name) => {
+  const aId = a && a.maId;
+  if (maId && aId) return aId === maId;
+  return !!gleicherName(a && (a.name || a.maName), name);
+};
 
 function tagDerAnfrage(a) {
   const d = new Date(a && a.createdAt);
-  return isNaN(d) ? "" : isoDay(d);
+  return isNaN(d) ? "" : berlinTag(d);
 }
 
 /** Les sept jours ISO d une semaine du plan, ou [] si la semaine n a pas de lundi. */
 export function wochenTage(week) {
   const out = [];
-  for (let t = 0; t < 7; t++) { const d = dayDate(week && week.monday, t); if (d) out.push(isoDay(d)); }
+  for (let t = 0; t < 7; t++) { const d = dayDate(week && week.monday, t); if (d) out.push(berlinTag(d)); }
   return out.length === 7 ? out : [];
 }
 
@@ -202,6 +231,7 @@ export function wochenTage(week) {
  *     tage: [7 x { km, liter, eur, fahrten, offen }],
  *     schaetzung: { km, liter, eur, offen, vollstaendig },
  *     ausgezahlt, rest, abweichungPz, ueberSchwelle,
+ *     ohneAuto (Tankgeld d une Schicht du plan sans la case « Auto », a part),
  *     ausserhalb: { materialabholung, werkstatt, buero, sonstiges, summe },
  *     fahrten: [...] }
  *  `rest` et `abweichungPz` sont `null` quand l estimation n est pas
@@ -222,6 +252,13 @@ export function wochenVerbrauch({ week, mitarbeiter = [], unterkuenfte = null, m
 
   // L argent : Schicht de CETTE semaine, ou hors planning date dans la semaine.
   const tagSet = new Set(tage);
+  // Ordre de Wilfrid, 22.10 : « ceux que le einsatzleiter n a pas cocher mit
+  // auto est egalement a part ». L estimation ne compte que les Schichten
+  // dont la case « Auto » du Baustellenkasten est cochee ; ce qui s en
+  // defalque doit etre de la meme espece. Les ids portent la meme forme que
+  // `schichtId` (tag_bi_d_pi), c est la MEME donnee, lue une seule fois.
+  const mitAuto = new Set();
+  for (const e of weekEinsaetze(week)) if (e && e.auto) mitAuto.add(e.id);
   for (const a of anfragen || []) {
     if (!a || !istGenehmigt(a.status)) continue;
     if (a.besonderheit) { if (!tagSet.has(tagDerAnfrage(a))) continue; }
@@ -257,14 +294,16 @@ export function wochenVerbrauch({ week, mitarbeiter = [], unterkuenfte = null, m
       grund: offen ? (fahrten.find((f) => f.grund) || {}).grund || SCHAETZ_WORT.nichtBerechnet : "",
     };
     const ausserhalb = { materialabholung: 0, werkstatt: 0, buero: 0, sonstiges: 0, summe: 0 };
-    let ausgezahltCt = 0;
+    let ausgezahltCt = 0, ohneAutoCt = 0;
     for (const a of z.anfragen) {
       const ct = Math.round(betragDerAnfrage(a) * 100);
       const motiv = motivDerAnfrage(a);
       if (motiv) { ausserhalb[motiv] = r2(ausserhalb[motiv] + ct / 100); ausserhalb.summe = r2(ausserhalb.summe + ct / 100); }
+      else if (!mitAuto.has(a.schichtId)) ohneAutoCt += ct;
       else ausgezahltCt += ct;
     }
     const ausgezahlt = ausgezahltCt / 100;
+    const ohneAuto = ohneAutoCt / 100;
     const vergleichbar = schaetzung.vollstaendig && fahrten.length > 0;
     const rest = vergleichbar ? r2(schaetzung.eur - ausgezahlt) : null;
     const abweichungPz = vergleichbar && schaetzung.eur > 0
@@ -272,6 +311,9 @@ export function wochenVerbrauch({ week, mitarbeiter = [], unterkuenfte = null, m
     return {
       maId: z.maId, name: z.name, verbrauch, tage: tagZeilen, schaetzung,
       ausgezahlt, rest, abweichungPz,
+      // Tankgeld d une Schicht du plan SANS la case « Auto » : a part, sous
+      // son propre nom, ni sur l estimation ni parmi les motifs hors plan.
+      ohneAuto,
       ueberSchwelle: abweichungPz != null && abweichungPz > schwelle,
       // Une Schicht payee sans aucune Schicht conduite au plan : l argent est
       // parti hors estimation. Ce n est pas un depassement chiffrable, c est

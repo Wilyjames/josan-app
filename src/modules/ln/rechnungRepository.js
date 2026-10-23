@@ -21,6 +21,8 @@ import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "./managementRepository.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { abschlussRepository } from "../abschluss/repository.js";
+// S161-1 / S161-2 : le lundi d'un weekTag — l'unique regle de la maison.
+import { montagVonWeekTag, isoDay } from "../../lib/dates.js";
 
 export const RECHNUNG_ZUORDNUNG_KEY = "state:rechnungzuordnung";
 export const RECHNUNG_QK = ["ln", "rechnungzuordnung"];
@@ -85,6 +87,34 @@ async function rechnungMonatVerriegelt(datum) {
   return zu ? `Monat ${m} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.` : null;
 }
 
+// ------------------------------------------------------------
+//  16.10.2026 · BUGS-947 S161-1 / S161-2 — LE MOIS D'UNE CLE DE ZUORDNUNG.
+//
+//  La cle porte la semaine (`29.12-04.01.27|2`). `ablehnen` la lisait par une
+//  regex qui prenait le MOIS du lundi (`wo[2]`) et l'ANNEE de la fin de
+//  semaine (`wo[3]`) : pour `29.12-04.01.27`, elle demandait « 2027-12 » au
+//  lieu de « 2026-12 », et un refus passait dans un decembre deja cloture.
+//  C'est la semaine a cheval sur deux annees — une par an, et c'est la seule
+//  ou le defaut se voit. `aufheben` et `vorschlagWiederherstellen`, elles,
+//  effacaient la cle SANS rien demander au verrou : l'argent d'un chantier
+//  changeait dans un mois clos.
+//
+//  Le lundi se trouve par `montagVonWeekTag` — la seule regle de calendrier
+//  de la maison, celle qui sait deja que l'annee d'un weekTag est celle du
+//  DIMANCHE. Rend `null` quand la cle ne se lit pas, et alors la porte laisse
+//  passer : une cle exotique n'est pas une faute prouvee.
+// ------------------------------------------------------------
+function tagVonKey(key) {
+  const montag = montagVonWeekTag(String(key || "").split("|")[0]);
+  return montag ? isoDay(montag) : null;
+}
+
+/** Le verrou du mois POUR UNE CLE de Zuordnung. */
+async function rechnungKeyVerriegelt(key) {
+  const tag = tagVonKey(key);
+  return tag ? rechnungMonatVerriegelt(tag) : null;
+}
+
 function invalidate() {
   try { queryClient.invalidateQueries({ queryKey: RECHNUNG_QK }); } catch { /* hors React */ }
 }
@@ -99,6 +129,11 @@ const _rechnungRepositoryRoh = {
    *  (Wortlaut §116 : Rechnung + Baustelle + Leistungszeitraum choisis ensemble) ;
    *  tracés dans l'audit + le Verlauf quand présents. Ne pas confondre avec `von`
    *  (= akteur, champ historique du sidecar). */
+  /** @rueckweg ablehnen — refuser le Vorschlag défait la Zuordnung confirmée :
+   *  la clé repasse `bestaetigt: false, abgelehnt: true` et plus rien n'est
+   *  attribué au Kasten. La paire était déjà écrite dans la fiche d'ablehnen
+   *  (« hin: rechnungRepository.bestaetigen ») ; elle se dit ici, à l'endroit
+   *  où l'instrument la lit et la vérifie. Posée le 18.10.2026. */
   async bestaetigen({ key, nr, betrag, akteur, baustelle, manuell = false, zrVon = null, zrBis = null }) {
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
     // 17.09.2026 (Gate Sweep ⑦) — la même facture, sur le même Kasten, pour le
@@ -155,9 +190,16 @@ const _rechnungRepositoryRoh = {
     // `bestaetigen` : un lot rejoué tel quel n'écrit rien, donc rien n'est à
     // geler. Un lot INCOMPLET (une seule Baustelle de plus) reste jugé par le
     // verrou, parce que celui-là écrit.
+    // 16.10.2026 (BUGS-947 S160-8) — ET LE MONTANT ENTRE DANS LA COMPARAISON.
+    // « Le lot est deja pose, a l'identique » ne se prouvait que par le
+    // NUMERO : reattribuer le meme numero avec un montant corrige sortait
+    // par ce retour, le nouveau chiffre n'etait jamais ecrit et aucune
+    // cloche ne partait. `bestaetigen`, la porte voisine, compare les deux
+    // depuis le 12.10 — une seule regle pour deux portes.
     const alleDa = keys.every((k) => {
       const a = (z || {})[k];
-      return a && a.bestaetigt && String(a.nr || "") === String(nr || "");
+      return a && a.bestaetigt && String(a.nr || "") === String(nr || "")
+        && String(a.betrag ?? "") === String(betrag ?? "");
     });
     if (alleDa) return { zuordnung: z };
     const zuZeitraum = await rechnungMonatVerriegelt(von);
@@ -206,8 +248,8 @@ const _rechnungRepositoryRoh = {
     // rien.
     const altAb = (z || {})[key];
     if (altAb && altAb.abgelehnt) return { zuordnung: z, rec: altAb };
-    const wo = /^(\d{2})\.(\d{2})-\d{2}\.\d{2}\.(\d{2})/.exec(String(key || ""));
-    const zuAb = wo ? await rechnungMonatVerriegelt(`20${wo[3]}-${wo[2]}-01`) : null;
+    // S161-1 : le mois du LUNDI, annee comprise (voir `tagVonKey`).
+    const zuAb = await rechnungKeyVerriegelt(key);
     if (zuAb) throw new Error(zuAb);
     const ts = new Date().toISOString();
     const rec = {
@@ -236,6 +278,12 @@ const _rechnungRepositoryRoh = {
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
     // 17.09.2026 (Gate Sweep ⑦) — rien à rétablir deux fois.
     if (!(z || {})[key]) return { zuordnung: z || {} };
+    // 16.10.2026 (BUGS-947 S161-2) — ET CELLE-CI ECRIT : elle passe donc
+    // devant le verrou du mois, comme les deux portes d'attribution et comme
+    // `ablehnen`. Effacer la cle d'un mois clos change l'argent compte sur ce
+    // chantier apres la cloture.
+    const zuWh = await rechnungKeyVerriegelt(key);
+    if (zuWh) throw new Error(zuWh);
     const neu = { ...(z || {}) };
     delete neu[key];
     await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);
@@ -256,6 +304,11 @@ const _rechnungRepositoryRoh = {
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
     // 17.09.2026 (Gate Sweep ⑦) — rien à détacher deux fois.
     if (!(z || {})[key]) return { zuordnung: z || {} };
+    // 16.10.2026 (BUGS-947 S161-2) — puis le verrou du mois : la Statistik
+    // cesse de compter cet argent sur ce chantier, et un mois clos ne change
+    // plus de chiffre.
+    const zuAuf = await rechnungKeyVerriegelt(key);
+    if (zuAuf) throw new Error(zuAuf);
     const neu = { ...(z || {}) };
     delete neu[key];
     await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);

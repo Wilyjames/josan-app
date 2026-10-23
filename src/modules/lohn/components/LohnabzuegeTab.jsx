@@ -359,7 +359,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
       // Il le nommait déjà à la porte de RETOUR (`abzugStornieren`, juste en
       // dessous) : la coupe elle-même partait anonyme, et le repository ne
       // pouvait donc refuser personne. Même domaine que le retour (« abschluss »).
-      await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: bearbeiter,
+      const gekuerzt = await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: bearbeiter,
         betrag: extra.betrag === "" || extra.betrag == null ? null : +extra.betrag,
         aenderungsGrund: extra.aenderungsGrund || "",
         // 05.09.2026 · S19 — le rôle NE SUFFIT PAS : la porte doit juger avec la
@@ -387,7 +387,27 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
       // Même racine que le domaine : la coupe se voit aussi chez le Mitarbeiter
       // et la Verwaltung, pas seulement dans cet onglet.
       queryClient.invalidateQueries({ queryKey: ["sonstige_antraege"] });
-      toast && toast(`✂ ${tt("Vom Lohn abgezogen")} — ${euro(a.betrag)}`);
+      // ============================================================
+      //  16.10.2026 · BUGS-947 (JOSAN-V2-L15) — LE TOAST DIT LE MONTANT
+      //  RÉELLEMENT RETENU, PAS LE TOTAL DE L'AVANCE.
+      //
+      //  Il lisait `a.betrag` : le Vorschuss ENTIER. Sur une coupe partielle
+      //  — celle que `extra.betrag` nomme, et que la boîte de confirmation
+      //  affiche juste au-dessus — la personne confirmait 200 € et lisait
+      //  « 800 € abgezogen ». Deux chiffres pour une seule écriture, et c'est
+      //  le faux qui restait à l'écran.
+      //
+      //  Et le montant juste n'est pas non plus celui qu'on a DEMANDÉ : la
+      //  porte le plafonne (`abzugKappung` sur `verfuegbar`, le Brutto du mois
+      //  qui va porter la retenue) avant d'écrire. Le seul chiffre qui soit
+      //  celui pris est donc celui que la porte REND — `abzugBetrag`, la ligne
+      //  qu'elle vient d'ajouter à `abzuege`. On le lit là, et `teil` ne sert
+      //  plus que de repli si une vieille réponse ne le porte pas.
+      // ============================================================
+      const wirklich = gekuerzt && gekuerzt.abzugBetrag != null
+        ? +gekuerzt.abzugBetrag
+        : (teil == null ? a.betrag : teil);
+      toast && toast(`✂ ${tt("Vom Lohn abgezogen")} — ${euro(wirklich)}`);
     } catch (e) { toast && toast(e.message, "err"); }
     setBusyId(null);
   };

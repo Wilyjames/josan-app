@@ -125,7 +125,16 @@ export function veille(eintraege, { objekte = null, ausgangsdokumente = null } =
   // ③ ④ LES ZEIGER : absents, ou vers rien.
   let nichtGeprueft = 0;
   for (const e of liste) {
-    if (e.zeiger == null) { nichtGeprueft += 1; continue; }
+    //  BUGS-947/S057-7 — UNE DONNÉE MALFORMÉE FAISAIT TOMBER TOUTE LA VEILLE.
+    //  La garde ne regardait que `null`, alors que la ligne d'en dessous
+    //  appelle `.filter` : un `zeiger` qui n'est PAS un tableau (une valeur
+    //  abîmée, un objet écrit par une version ancienne) levait un TypeError et
+    //  la veille entière s'arrêtait — toutes les anomalies des autres
+    //  documents avec elle. Plus loin, la même lecture se garde déjà par
+    //  `Array.isArray` (clause ⑤) : c'est le même contrat. Ce qu'on ne sait
+    //  pas lire est COMPTÉ comme non vérifié, jamais comme vérifié sans
+    //  anomalie.
+    if (!Array.isArray(e.zeiger)) { nichtGeprueft += 1; continue; }
     const offen = e.zeiger.filter((z) => z && !z.geschlossenAm);
     if (!offen.length) out.push(anomalie(AUFFAELLIGKEIT.OHNE_ZEIGER, e.wurzel, { wurzeln: [e.wurzel] }));
     for (const z of offen) {

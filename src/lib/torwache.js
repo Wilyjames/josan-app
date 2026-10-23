@@ -43,7 +43,7 @@
 //  exister et contenir l'appel) — une tolérance invérifiable est refusée.
 // ============================================================
 import { darfSchreiben, schreibRechteAktuell, DROLE_LABEL, SCHREIB_BEREICHE, istProfil } from "./roles.js";
-import { verlaufAkteur, zugriffVerweigert } from "./verlauf.js";
+import { verlaufAkteur, zugriffVerweigert } from "./verlauf.js"; import { tt } from "../i18n.js"; // (même ligne : les lignes 68-93 sont citées par LAUF-4, voir la note en fin de fichier)
 
 /** La garde d'un repository : rend le message de refus, ou `null`.
  *
@@ -77,8 +77,8 @@ export function torWache(bereich, { ohneWache = [], je = null } = {}) {
     if (!istProfil(drole)) return null;
     if (darfSchreiben(b, drole, schreibRechteAktuell())) return null;
     const label = (SCHREIB_BEREICHE[b] && SCHREIB_BEREICHE[b].label) || b;
-    const text = `Keine Berechtigung: Rolle „${DROLE_LABEL[drole] || drole}“`
-      + ` darf im Bereich „${label}“ nicht schreiben`;
+    const text = tt("Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben")
+      .replace("{rolle}", DROLE_LABEL[drole] || drole).replace("{bereich}", label);
     try { zugriffVerweigert({ domaene: b, porte, rolle: drole, grund: text }); }
     catch { /* une trace qui échoue ne change pas un refus */ }
     return text;
@@ -103,6 +103,31 @@ export function mitWache(repo, wache, { nurLesen = [] } = {}) {
     // banc du plan, deux clauses rouges pour un refus pourtant juste. On
     // rejette donc la promesse pour une porte async, et on lève pour une porte
     // synchrone, exactement comme le ferait son propre corps.
+    //
+    // 16.10.2026 · BUGS-947 · S086-3 — POURQUOI ON NE DEMANDE PAS A LA PORTE.
+    // Le constat est juste : `constructor.name` ne dit pas si une porte REND
+    // une promesse, seulement si elle est ECRITE `async`. Une fonction
+    // ordinaire qui rend une promesse recevrait donc une levee synchrone, et
+    // un `.catch()` pose sur son retour ne verrait jamais le refus.
+    //
+    // MAIS LA CORRECTION PROPOSEE PAR L'AUDIT — « appeler la methode
+    // d'origine dans un try, et si son resultat est un thenable, rendre
+    // Promise.reject » — EST REFUSEE, et c'est la seule reponse possible :
+    // appeler la porte pour deviner sa forme, c'est EXECUTER l'ecriture que
+    // le refus vient d'interdire. Une garde qui joue le geste qu'elle refuse
+    // n'est pas une garde. Mesure du 16.10 sur les quatre repositories
+    // construits par `mitWache` (notifications 22 portes, lohnkosten 2,
+    // dokumentation 11, projekte 12) : UNE SEULE porte n'est pas `async`,
+    // `dokumentation.fuerEmpfaenger`, elle est declaree `nurLesen` — donc
+    // elle n'atteint jamais ce chemin — et son corps est franchement
+    // synchrone (`return r.dok`), si bien que la levee est deja la bonne
+    // forme pour elle. Le defaut ne se reproduit sur aucune porte vivante.
+    //
+    // CE QUI RESTE EST UN PIEGE POUR PLUS TARD, et c'est lui qu'on ferme :
+    // le banc `src/__tests__/bugs947/l15/s086-3-wache-refus-forme.test.js`
+    // exige que toute porte gardee par `mitWache` soit `async` ou vraiment
+    // synchrone. Une porte ecrite demain `list: () => sGet(KEY, [])` fait
+    // rougir le banc au lieu de rendre un refus de la mauvaise forme.
     const istAsync = wert.constructor && wert.constructor.name === "AsyncFunction";
     raus[name] = (...a) => {
       const fehler = wache(name);
@@ -116,3 +141,16 @@ export function mitWache(repo, wache, { nurLesen = [] } = {}) {
   }
   return raus;
 }
+
+// ============================================================
+//  23.10.2026 — LE MOTIF SE TRADUIT SUR SON GABARIT (trouvaille d'O1,
+//  extension écrite du lot Istzeiten ; règle ③ de formulierung.js : « une
+//  phrase qui porte un nom n'est pas une clé »). Le CADRE passe par `tt()`
+//  comme clé de patron (`{rolle}`/`{bereich}`, i18n.auto.js ×5), les morceaux
+//  variables se posent APRÈS — en allemand, la clé EST le texte, donc le
+//  refus reste byte-identique à l'historique que la chaîne LAUF-4 cite mot
+//  pour mot (kontrollen.mjs:61, kontrollen.test.js fenêtre 77-83). L'import
+//  de `tt` partage la ligne 46 et ce commentaire vit en FIN de fichier pour
+//  ne décaler AUCUNE ligne citée (68, 77-81, 93).
+//  Banc : src/lib/__tests__/sim5-torwache-motif-uebersetzt.test.js.
+// ============================================================

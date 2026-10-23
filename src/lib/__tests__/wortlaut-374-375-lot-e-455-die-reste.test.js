@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, expect, it } from "vitest";
+import { koerperAb } from "../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import {
   zeilenOrdnen, zeileVerschieben, reihenfolgeVon, reihenfolgeFuerKopie,
   istTagDuplizierenTaste, vorwocheVon, zeilenIdsVergeben, VERSCHIEBEN_REFUS,
@@ -189,7 +190,7 @@ describe("CÂBLAGE · la grille et la porte (App.jsx)", () => {
   });
   it("la porte du déplacement : lecture seule, refus nommé, écriture par mut, trace", () => {
     const i = APP.indexOf("const zeileVerschiebenTun=(bi,richtung)=>{");
-    const k = APP.slice(i, i + 900);
+    const k = koerperAb(APP, i);
     expect(k).toContain("if(nurLesen)return;");
     expect(k).toContain('if(r.refus){toast(tt(r.refus.text),"warn");return;}');
     expect(k).toContain("mut(w=>");
@@ -197,7 +198,7 @@ describe("CÂBLAGE · la grille et la porte (App.jsx)", () => {
   });
   it("la copie de semaine donne leurs identifiants aux lignes et emporte l'ordre", () => {
     const i = APP.indexOf("const copyWeek=(srcI,tuerFuerNamen)=>");
-    const k = APP.slice(i, i + 5000);
+    const k = koerperAb(APP, i);
     expect(k).toContain("const ids=zeilenIdsVergeben(src0);");
     expect(k).toContain("...(rf?{reihenfolge:rf}:{})");
     expect(k).toContain("d.weeks.map((x,i)=>i===srcI?src:x)");

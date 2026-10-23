@@ -138,8 +138,8 @@ describe("R26 · le geste rejoué ne détruit plus son propre filet", () => {
   });
 
   it("⒝ RÉPARÉ — deux `dashboardsZuruecksetzen` de suite : le backup automatique tient", async () => {
-    await dashboardsZuruecksetzen({ wer: "Admin", grund: "fin de recette" });
-    await dashboardsZuruecksetzen({ wer: "Admin", grund: "je refais pour être sûr" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Admin", grund: "fin de recette" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Admin", grund: "je refais pour être sûr" });
     const bk = await letztesResetBackup();
     expect(bk.keys["state:wa"],
       "l'écran promet « le backup automatique est enregistré pour la "
@@ -149,9 +149,9 @@ describe("R26 · le geste rejoué ne détruit plus son propre filet", () => {
   });
 
   it("⒞ RÉPARÉ — et la restauration rend vraiment l'état d'avant, comme elle l'annonce", async () => {
-    await dashboardsZuruecksetzen({ wer: "Admin", grund: "un" });
-    await dashboardsZuruecksetzen({ wer: "Admin", grund: "deux" });
-    await letztesResetBackupWiederherstellen();
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Admin", grund: "un" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Admin", grund: "deux" });
+    await letztesResetBackupWiederherstellen({ rolle: "master" });
     expect(await sGet("state:wa", null),
       "« Stand vor der Zurücksetzung wiederhergestellt ✓ » s'affiche, et le "
       + "plan revient : le succès annoncé est vrai")
@@ -178,9 +178,9 @@ describe("R26 · le geste rejoué ne détruit plus son propre filet", () => {
   });
 
   it("SAIN · la trace DIT quand la photo en place a été gardée", async () => {
-    const e1 = await dashboardsZuruecksetzen({ wer: "Admin", grund: "un" });
+    const e1 = await dashboardsZuruecksetzen({ rolle: "master",  wer: "Admin", grund: "un" });
     expect(e1.backupBehalten, "le premier clic pose la photo").toBeUndefined();
-    const e2 = await dashboardsZuruecksetzen({ wer: "Admin", grund: "deux" });
+    const e2 = await dashboardsZuruecksetzen({ rolle: "master",  wer: "Admin", grund: "deux" });
     expect(e2.backupBehalten,
       "l'admin doit pouvoir lire, dans l'audit, que sa seconde photo n'a PAS "
       + "remplacé la première — sinon `backupAm` le trompe sur ce qu'il "
@@ -214,7 +214,7 @@ describe("R26 · la sauvegarde du Werksreset a désormais un chemin de retour", 
   it("⒠ RÉPARÉ — le refus ne ment plus : plus de « aucune sauvegarde » quand elle est en base", async () => {
     await werksReset("Administrator", "master");
     let motif = "";
-    try { await letztesResetBackupWiederherstellen(); } catch (e) { motif = e.message; }
+    try { await letztesResetBackupWiederherstellen({ rolle: "master" }); } catch (e) { motif = e.message; }
     expect(motif, "il n'y a plus de refus du tout : la photo est là et se restaure")
       .not.toMatch(/Kein automatisches Reset-Backup vorhanden/);
     expect(await sGet("state:projekte", null), "…et la restauration rend le projet d'avant")
@@ -250,7 +250,7 @@ describe("R26 · l'ordre des écritures : les blobs et leurs index", () => {
     const photo = await sammleBackup();
     for (const k of Object.keys(MEM)) delete MEM[k];
     const ordre = temoinDesEcritures();
-    await backupWiederherstellen(photo);
+    await backupWiederherstellen(photo, { rolle: "master" });
     expect(ordre.indexOf("file:f1"), "le blob doit précéder l'index qui le désigne : "
       + "la restauration écrivait `plan:index` d'abord puis parcourait les clés "
       + "dans l'ordre de `sammleBackup` — `state:fileindex` y arrivait AVANT "
@@ -274,7 +274,7 @@ describe("R26 · l'ordre des écritures : les blobs et leurs index", () => {
     const photo = await sammleBackup();
     for (const k of Object.keys(MEM)) delete MEM[k];
     const ordre = temoinDesEcritures();
-    await backupWiederherstellen(photo);
+    await backupWiederherstellen(photo, { rolle: "master" });
     setzeSchreibBeobachter(null);
 
     // La coupure (réseau, quota, 401) : on rejoue l'ordre RÉEL des écritures
@@ -308,7 +308,7 @@ describe("R26 · la restauration REND l'état de la photo", () => {
     const photo = await sammleBackup();               // l'index ne connaît que KW33
     await sSet("plan:index", ["KW33", "KW40"]);        // la vie continue
     await sSet("plan:week:KW40", { tag: "KW40", monday: "2026-09-28", blocks: [{ titles: ["Trier"] }] });
-    await backupWiederherstellen(photo);
+    await backupWiederherstellen(photo, { rolle: "master" });
     expect(await sGet("plan:index", []), "l'index revient à la photo").toEqual(["KW33"]);
     expect(await sGet("plan:week:KW40", null),
       "la semaine KW40 quittait l'index et restait en base : une orpheline "
@@ -321,7 +321,7 @@ describe("R26 · la restauration REND l'état de la photo", () => {
     await sSet("state:nachtraege", null);              // ce module n'existait pas
     const photo = await sammleBackup();
     await sSet("state:nachtraege", [{ id: "n1", betrag: 1200 }]);
-    await backupWiederherstellen(photo);
+    await backupWiederherstellen(photo, { rolle: "master" });
     expect(await sGet("state:nachtraege", null),
       "restaurer une photo doit RENDRE un état, pas le mélanger au présent : "
       + "sauter les clés nulles faisait cohabiter l'avenant d'aujourd'hui avec "
@@ -359,7 +359,7 @@ describe("R26 · deux resets, un seul verdict sur le même paramètre", () => {
   // (global.js:140) l'emporte : ce qui se PARAMÈTRE reste, comme pour le
   // droit à congé et les papiers (Q46, Q47).
   it("⒦ RÉPARÉ — `dashboardsZuruecksetzen` GARDE le catalogue des QUALIFICATIONS", async () => {
-    await dashboardsZuruecksetzen({ wer: "Admin", grund: "fin de recette" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Admin", grund: "fin de recette" });
     expect(await sGet("state:qualis", null),
       "`qualis` est nommé PARAMÈTRE par `global.js` et le Werksreset le garde ; "
       + "`backup.js:107` le remet à `[]` (il est dans STATE_KEYS et n'est "
@@ -369,7 +369,7 @@ describe("R26 · deux resets, un seul verdict sur le même paramètre", () => {
   });
 
   it("⒧ RÉPARÉ — `dashboardsZuruecksetzen` GARDE le DROIT à congé : un paramètre, pas une saisie", async () => {
-    await dashboardsZuruecksetzen({ wer: "Admin", grund: "fin de recette" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Admin", grund: "fin de recette" });
     const k = (await sGet("state:verwaltung", {})).urlaubKonto?.m1;
     expect(k?.anspruch,
       "la remise à zéro réécrivait `urlaubKonto: {}` : le droit annuel (30 jours) "
@@ -380,7 +380,7 @@ describe("R26 · deux resets, un seul verdict sur le même paramètre", () => {
   });
 
   it("⒨ RÉPARÉ — `dashboardsZuruecksetzen` GARDE les PAPIERS des Mitarbeiter", async () => {
-    await dashboardsZuruecksetzen({ wer: "Admin", grund: "fin de recette" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Admin", grund: "fin de recette" });
     expect((await sGet("state:verwaltung", {})).maDokumente,
       "la remise à zéro remettait `maDokumente: []`. Ce sont les Bahnarzt, "
       + "Arbeitserlaubnis et Prüfungsscheine — la référence que "
@@ -392,7 +392,7 @@ describe("R26 · deux resets, un seul verdict sur le même paramètre", () => {
   it("⒩ RÉPARÉ — `dashboardsZuruecksetzen` garde les champs INCONNUS des magasins mixtes", async () => {
     await sSet("state:material", { inventar: [{ id: "mat1" }], qrEinzelKategorien: { atws: true },
       lagerorte: [{ id: "L1", name: "Halle Nord" }], bewegungen: [{ id: "b1" }] });
-    await dashboardsZuruecksetzen({ wer: "Admin", grund: "fin de recette" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Admin", grund: "fin de recette" });
     expect((await sGet("state:material", {})).lagerorte,
       "la remise à zéro RECONSTRUISAIT l'objet champ par champ au lieu de "
       + "l'étendre (`...m`) comme le fait le Werksreset : tout champ ajouté au "
@@ -432,12 +432,12 @@ describe("R26 · deux resets, un seul verdict sur le même paramètre", () => {
 // ============================================================
 describe("R26 · l'effacement des protocoles laisse ce qu'il faut derrière lui", () => {
   it("⒪ RÉPARÉ — `adminProtokolleLoeschen` LAISSE l'audit des remises à zéro", async () => {
-    await dashboardsZuruecksetzen({ wer: "Admin", grund: "fin de recette" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Admin", grund: "fin de recette" });
     expect(await dashboardResetAudit(), "l'audit existe avant").toHaveLength(1);
     // 03.09.2026 — WILFRID TRANCHE (Q3) : l'appel nu n'existe plus, le motif
     // est obligatoire. Cette preuve-ci mesure la SURVIE de l'audit, pas la
     // porte ; elle passe donc le motif que la décision impose.
-    await adminProtokolleLoeschen({ wer: "Wilfrid", grund: "fin de recette" });
+    await adminProtokolleLoeschen({ rolle: "master",  wer: "Wilfrid", grund: "fin de recette" });
     expect((await dashboardResetAudit()).map((e) => e.aktion),
       "la remise à zéro reste nommée, et l'effacement des protocoles s'ajoute")
       .toEqual(["dashboards_zurueckgesetzt", "protokolle_geloescht"]);
@@ -445,7 +445,7 @@ describe("R26 · l'effacement des protocoles laisse ce qu'il faut derrière lui"
 
   it("⒫ RÉPARÉ — …et prend bien la sauvegarde préalable que son commentaire promet", async () => {
     // Q3 (03.09) : motif obligatoire — voir la preuve ⒭ plus bas.
-    await adminProtokolleLoeschen({ wer: "Wilfrid", grund: "fin de recette" });
+    await adminProtokolleLoeschen({ rolle: "master",  wer: "Wilfrid", grund: "fin de recette" });
     expect(await sGet(AUTO_RESET_BACKUP_KEY, null),
       "le commentaire disait « le backup préalable les garde » en effaçant "
       + "`state:eventlog_archiv`, mais décrivait la sauvegarde d'une AUTRE "
@@ -455,7 +455,7 @@ describe("R26 · l'effacement des protocoles laisse ce qu'il faut derrière lui"
   });
 
   it("⒬ RÉPARÉ — l'effacement du journal ouvre le journal neuf par son propre acte", async () => {
-    await adminProtokolleLoeschen({ wer: "Wilfrid", grund: "fin de recette" });
+    await adminProtokolleLoeschen({ rolle: "master",  wer: "Wilfrid", grund: "fin de recette" });
     const journal = await sGet("state:eventlog", []);
     expect(journal,
       "le Werksreset écrit son acte fondateur (`modules/demo/global.js`). Ici, "
@@ -469,9 +469,9 @@ describe("R26 · l'effacement des protocoles laisse ce qu'il faut derrière lui"
   });
 
   it("SAIN · un motif vide est refusé par la remise à zéro, blancs compris", async () => {
-    await expect(dashboardsZuruecksetzen({ wer: "A", grund: "" })).rejects.toThrow(/Grund/);
-    await expect(dashboardsZuruecksetzen({ wer: "A", grund: "   " })).rejects.toThrow(/Grund/);
-    await expect(dashboardsZuruecksetzen({ wer: "A" })).rejects.toThrow(/Grund/);
+    await expect(dashboardsZuruecksetzen({ rolle: "master",  wer: "A", grund: "" })).rejects.toThrow(/Grund/);
+    await expect(dashboardsZuruecksetzen({ rolle: "master",  wer: "A", grund: "   " })).rejects.toThrow(/Grund/);
+    await expect(dashboardsZuruecksetzen({ rolle: "master",  wer: "A" })).rejects.toThrow(/Grund/);
     expect(await sGet("state:wa", null), "aucune écriture avant le refus")
       .toEqual({ "KW33|0|0": { gemeldet: "Anna" } });
     expect(await sGet(ADMIN_RESET_AUDIT_KEY, []), "et aucune trace mensongère").toEqual([]);
@@ -489,10 +489,10 @@ describe("R26 · l'effacement des protocoles laisse ce qu'il faut derrière lui"
   //  l'audit nomme la PERSONNE.
   // --------------------------------------------------------
   it("⒭ Q3 — le motif est obligatoire, blancs compris, et un refus n'écrit RIEN", async () => {
-    await expect(adminProtokolleLoeschen({ wer: "Wilfrid", grund: "" })).rejects.toThrow(/Grund/);
-    await expect(adminProtokolleLoeschen({ wer: "Wilfrid", grund: "   " })).rejects.toThrow(/Grund/);
-    await expect(adminProtokolleLoeschen({ wer: "Wilfrid" })).rejects.toThrow(/Grund/);
-    await expect(adminProtokolleLoeschen()).rejects.toThrow(/Grund/);
+    await expect(adminProtokolleLoeschen({ rolle: "master",  wer: "Wilfrid", grund: "" })).rejects.toThrow(/Grund/);
+    await expect(adminProtokolleLoeschen({ rolle: "master",  wer: "Wilfrid", grund: "   " })).rejects.toThrow(/Grund/);
+    await expect(adminProtokolleLoeschen({ rolle: "master",  wer: "Wilfrid" })).rejects.toThrow(/Grund/);
+    await expect(adminProtokolleLoeschen({ rolle: "master" })).rejects.toThrow(/Grund/);
     expect(await sGet("state:eventlog", null),
       "le refus est jeté AVANT la photo et avant le vidage : le journal est intact")
       .toEqual([{ id: "ev1", aktion: "essai" }]);
@@ -502,7 +502,7 @@ describe("R26 · l'effacement des protocoles laisse ce qu'il faut derrière lui"
   });
 
   it("⒭ Q3 — l'audit nomme la PERSONNE, jamais « Administrator » par défaut", async () => {
-    const r = await adminProtokolleLoeschen({ wer: "Romuald Wilfrid Nya", grund: "fin de recette" });
+    const r = await adminProtokolleLoeschen({ rolle: "master",  wer: "Romuald Wilfrid Nya", grund: "fin de recette" });
     expect(r.eintrag.wer, "le nom réel voyage jusqu'à l'audit").toBe("Romuald Wilfrid Nya");
     expect(r.eintrag.grund, "…avec le motif exigé, débarrassé de ses blancs").toBe("fin de recette");
     const audit = await dashboardResetAudit();
@@ -512,7 +512,7 @@ describe("R26 · l'effacement des protocoles laisse ce qu'il faut derrière lui"
   });
 
   it("⒭ Q3 — un RÔLE passé dans la case « qui » ne devient pas quelqu'un", async () => {
-    const r = await adminProtokolleLoeschen({ wer: "Administrator", grund: "fin de recette" });
+    const r = await adminProtokolleLoeschen({ rolle: "master",  wer: "Administrator", grund: "fin de recette" });
     expect(r.eintrag.wer,
       "« Administrator » est un rôle (n°159) : il ne s'inscrit pas comme une "
       + "personne. Faute de nom, la case dit franchement qu'elle est vide")
@@ -578,7 +578,7 @@ describe("R26 · la porte de la restauration", () => {
       + "et l'écran annonçait « Wiederhergestellt ✓ (0 Einträge) » — un succès "
       + "pour une restauration qui n'avait rien rendu")
       .toMatch(/keys fehlt oder hat die falsche Form/);
-    await expect(backupWiederherstellen(faux),
+    await expect(backupWiederherstellen(faux, { rolle: "master" }),
       "la porte refuse AVANT d'écrire : plus aucun succès annoncé pour rien")
       .rejects.toThrow(/keys fehlt oder hat die falsche Form/);
     expect(await sGet("state:wa", null), "…et rien n'a bougé en base")
@@ -591,7 +591,7 @@ describe("R26 · la porte de la restauration", () => {
 // ============================================================
 describe("R26 · ce que la survie garantit déjà", () => {
   it("SAIN · chaque clé vidée par la remise à zéro a une forme vide EXPLOITABLE", async () => {
-    await dashboardsZuruecksetzen({ wer: "Admin", grund: "mesure des formes" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Admin", grund: "mesure des formes" });
     for (const k of STATE_KEYS) {
       const v = await sGet(k, null);
       expect(v, k + " ne doit jamais devenir null : les vues font .filter/.map dessus")
@@ -614,8 +614,8 @@ describe("R26 · ce que la survie garantit déjà", () => {
   });
 
   it("SAIN · l'historique des remises à zéro s'empile, il ne s'écrase pas", async () => {
-    await dashboardsZuruecksetzen({ wer: "A", grund: "un" });
-    await dashboardsZuruecksetzen({ wer: "B", grund: "deux" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "A", grund: "un" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "B", grund: "deux" });
     const audit = await dashboardResetAudit();
     expect(audit, "les deux actes").toHaveLength(2);
     expect(audit[0].grund).toBe("un");

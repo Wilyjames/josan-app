@@ -33,6 +33,11 @@ import { _resetDemo } from "../../notifications/repository.js";
 
 const AKTEUR = "P-R6-MATERIAL";
 const AUTOMAT = "System (automatisch)";
+// BUGS-947 · S176-7 — LA PORTE DE RETOUR DEMANDE MAINTENANT LE DROIT, comme
+// son frere jumeau `stornoAufheben` le fait depuis le 04.09. Le banc le lui
+// donne : il mesure le MEME geste, il le nomme simplement avec sa main.
+// `material` est le profil du Lager (roles.js#MATERIAL_SCHREIBT).
+const ROLLE = { rolle: "material" };
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -43,7 +48,7 @@ beforeEach(() => {
 
 async function ausgabeAnEinenMann() {
   const art = await materialRepository.inventarSpeichern(
-    { name: "Bohrhammer TE-30", kategorie: "Werkzeug", einheit: "Stück", bestand: 10 });
+    { rolle: "material", name: "Bohrhammer TE-30", kategorie: "Werkzeug", einheit: "Stück", bestand: 10 });
   const bew = await materialRepository.bewegungBuchen(
     { artikelId: art.id, typ: "ausgabe", menge: 2, baustelle: "T12-C",
       uebergabeArt: "depot", wer: "Lager", empfaenger: "Marek" });
@@ -68,7 +73,7 @@ describe("R6 · le Fehlschlag posé par l'automate se lève par un homme", () =>
     const vor = await stand(artId, bewId);
     expect(vor.ausgabe.fehlgeschlagen, "l'automate a bien marqué la ligne").toBe(true);
     expect(vor.gegenbuchung, "…et rebooké le matériel").toBeTruthy();
-    await expect(materialRepository.fehlschlagAufheben(bewId, AKTEUR, "  "))
+    await expect(materialRepository.fehlschlagAufheben(bewId, AKTEUR, "  ", ROLLE))
       .rejects.toThrow(/Grund/i);
   });
 
@@ -77,7 +82,7 @@ describe("R6 · le Fehlschlag posé par l'automate se lève par un homme", () =>
     await materialRepository.fehlschlagVerbuchen(bewId, AUTOMAT,
       "Übergabe seit 14 Tagen nicht bestätigt — automatisch zurück ins Lager");
     await materialRepository.fehlschlagAufheben(bewId, AKTEUR,
-      "Marek hat den Hammer bekommen — er hat nur nie am Bildschirm geantwortet");
+      "Marek hat den Hammer bekommen — er hat nur nie am Bildschirm geantwortet", ROLLE);
     const nach = await stand(artId, bewId);
     expect(nach.ausgabe, "l'écriture d'origine est toujours là").toBeTruthy();
     expect(nach.ausgabe.fehlgeschlagen, "elle n'accuse plus personne").toBeFalsy();
@@ -90,7 +95,7 @@ describe("R6 · le Fehlschlag posé par l'automate se lève par un homme", () =>
   it("LE VERLAUF garde les DEUX pas — l'accusation et son démenti", async () => {
     const { bewId } = await ausgabeAnEinenMann();
     await materialRepository.fehlschlagVerbuchen(bewId, AUTOMAT, "14 Tage ohne Antwort");
-    await materialRepository.fehlschlagAufheben(bewId, AKTEUR, "Irrtum des Automaten");
+    await materialRepository.fehlschlagAufheben(bewId, AKTEUR, "Irrtum des Automaten", ROLLE);
     const v = await verlaufListe("material");
     const hin = v.find((x) => x.aktion === "ausgabe_fehlgeschlagen");
     const zurueck = v.find((x) => x.aktion === "ausgabe_fehlschlag_aufgehoben");
@@ -105,7 +110,7 @@ describe("R6 · le Fehlschlag posé par l'automate se lève par un homme", () =>
   it("le JOURNAL du module garde lui aussi les deux lignes", async () => {
     const { artId, bewId } = await ausgabeAnEinenMann();
     await materialRepository.fehlschlagVerbuchen(bewId, AUTOMAT, "14 Tage ohne Antwort");
-    await materialRepository.fehlschlagAufheben(bewId, AKTEUR, "Irrtum des Automaten");
+    await materialRepository.fehlschlagAufheben(bewId, AKTEUR, "Irrtum des Automaten", ROLLE);
     const { audit } = await stand(artId, bewId);
     expect(audit.some((a) => a.aktion === "ausgabe_fehlgeschlagen")).toBe(true);
     const auf = audit.find((a) => a.aktion === "ausgabe_fehlschlag_aufgehoben");
@@ -118,14 +123,14 @@ describe("R6 · le Fehlschlag posé par l'automate se lève par un homme", () =>
     const { bewId } = await ausgabeAnEinenMann();
     // ① rien à lever sur une Ausgabe qui n'a pas échoué — pas de trace
     const avant = (await verlaufListe("material")).length;
-    await materialRepository.fehlschlagAufheben(bewId, AKTEUR, "sans objet");
+    await materialRepository.fehlschlagAufheben(bewId, AKTEUR, "sans objet", ROLLE);
     expect((await verlaufListe("material")).length, "un non-geste ne se journalise pas")
       .toBe(avant);
     // ② deux levées de suite : la seconde ne fabrique rien
     await materialRepository.fehlschlagVerbuchen(bewId, AUTOMAT, "14 Tage ohne Antwort");
-    await materialRepository.fehlschlagAufheben(bewId, AKTEUR, "Irrtum");
+    await materialRepository.fehlschlagAufheben(bewId, AKTEUR, "Irrtum", ROLLE);
     const n1 = (await verlaufListe("material")).length;
-    await materialRepository.fehlschlagAufheben(bewId, AKTEUR, "nochmal");
+    await materialRepository.fehlschlagAufheben(bewId, AKTEUR, "nochmal", ROLLE);
     expect((await verlaufListe("material")).length).toBe(n1);
   });
 });

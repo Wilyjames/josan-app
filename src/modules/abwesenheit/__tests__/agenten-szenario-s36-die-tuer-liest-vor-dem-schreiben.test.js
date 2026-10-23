@@ -339,7 +339,7 @@ describe("S36 ③ · l'écran prévient tôt, la porte tranche", () => {
   it("l'accord applique le verdict de la porte, et la Rückfrage part avec sa question", () => {
     const i = APP.indexOf("const tor=await abwesenheitTor.entscheiden(");
     expect(i, "l'accord passe par la porte").toBeGreaterThan(0);
-    const bloc = APP.slice(i, i + 700);
+    const bloc = APP.slice(i, APP.indexOf("const ok=tor.ok;", i));
     expect(bloc, "le statut suspendu vient du verdict PUR, il n'est pas réécrit ici")
       .toContain("tor.verdikt.status");
     expect(bloc, "la période en conflit est nommée").toContain("ueberschneidungZeitraum(tor.konflikt)");

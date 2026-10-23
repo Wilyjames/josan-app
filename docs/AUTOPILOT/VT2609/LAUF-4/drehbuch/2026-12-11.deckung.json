@@ -1241,8 +1241,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -1256,9 +1255,9 @@
     "tor:kanalRepository.alsGelesen"
    ],
    "kontrollen": [
-    "WRONG ACTOR"
+    "GOOD ACTOR"
    ],
-   "text": "LN-Management essaie kanalRepository.alsGelesen (domaine sakra) depuis « lage » : refusé.",
+   "text": "LN-Management joue kanalRepository.alsGelesen (domaine sakra) depuis « lage » : OUVERT depuis la decision de Wilfrid du 18.10.2026 (« AJOUTE lnb au domaine sakra — le canal Sakra est son metier ecrit », roles.js) ; la sonde de refus d hier mesure desormais le droit gagne.",
    "rezept": {
     "anker": [
      "lage"

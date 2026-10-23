@@ -8,12 +8,12 @@ import { allEinsaetze, weekEinsaetze } from "./woche.js";
 import { distanceKm } from "./geo.js";
 // R08 (02.09.2026, agents) : la SEULE porte autorisée vers une adresse de
 // chantier — elle rend "" quand l'adresse manque, jamais le nom du chantier.
-import { baustellenAdresse } from "./baustellen-adresse.js";
+import { baustellenAdresse } from "./baustellen-adresse.js"; import { normFunktion } from "./funktionen.js";
 
 export const AUSGABE_TYPEN=["Schulung/Fortbildung","Kraftstoff","Verpflegung","Ausrüstung/PSA","Unterkunft","Lohn/Gehalt","Versicherung","Sonstiges"];
-export const FIN_DEF={rechnungen:[],ausgaben:[],margeZiel:20,matpreise:{},kostenmodell:[],reglinks:{},regZeit:{}};
-export const normFin=(f)=>({...FIN_DEF,...(f||{}),rechnungen:(f&&f.rechnungen)||[],ausgaben:(f&&f.ausgaben)||[],
-  matpreise:(f&&f.matpreise)||{},kostenmodell:(f&&f.kostenmodell)||[],reglinks:(f&&f.reglinks)||{},regZeit:(f&&f.regZeit)||{}});
+export const FIN_DEF={rechnungen:[],ausgaben:[],margeZiel:20,matpreise:{},kostenmodell:[],reglinks:{},regZeit:{}};const fnLesen=(x)=>(x&&x.funktion?{...x,funktion:normFunktion(x.funktion)||x.funktion}:x); // 21.10.2026 (Wortlaut 553) : une Pauschale ou une Ausgabe « 200 ARB » vise le 200 HELFER des Schichten
+export const normFin=(f)=>({...FIN_DEF,...(f||{}),rechnungen:(f&&f.rechnungen)||[],ausgaben:((f&&f.ausgaben)||[]).map(fnLesen),
+  matpreise:(f&&f.matpreise)||{},kostenmodell:((f&&f.kostenmodell)||[]).map(fnLesen),reglinks:(f&&f.reglinks)||{},regZeit:(f&&f.regZeit)||{}});
 export const KM_EINHEIT={h:"€/Stunde",tag:"€/Einsatztag",monat_ma:"€/Monat je MA",jahr_ma:"€/Jahr je MA",auto_tag:"€/Auto-Einsatztag"};
 export const KM_KAT=["Ausbildung/Fortbildung","PSA/Kleidung","Schuhe","Sicherheitsausrüstung","Verpflegung","Fahrzeug (Leasing/Vers./Steuer)","Handy/Funk","Sonstiges"];
 // ---------- Geld-Motor (V12): Register (eingegangenes Netto) + A-Nummer + Rechnungs-Nr am Kasten ----------
@@ -214,9 +214,15 @@ export function buildGeld(data,fin,opts){
   reg.forEach(r=>{
     if(isRegStorno(r.status))return;
     const ov=F.regZeit[r.nr]||null;const hasOv=!!(ov&&(ov.von||ov.bis));
-    const von=ov&&ov.von?revDate(ov.von):(r.von?new Date(r.von):null),bis=ov&&ov.bis?revDate(ov.bis):(r.bis?new Date(r.bis):null);
-    const inZ=(e)=>{if(von&&e.date<new Date(von.getTime()-86399000))return false;
-      if(bis&&e.date>new Date(bis.getTime()+86399000))return false;return true;};
+    // JOSAN-V2-L02 — LA TOLERANCE D'UN JOUR DONNAIT DU CA AU LENDEMAIN.
+    // `revDate` rend minuit UTC, soit 02:00 locale en ete ; la tolerance de
+    // +-86399000 ms posee par-dessus faisait entrer le jour APRES `bis` (et la
+    // veille de `von`) dans le Leistungszeitraum. Meme regle que la boucle
+    // manuelle ci-dessous et que `kaestenFuerZeitraum` : les bornes sont les
+    // jours LOCAUX, du premier instant de `von` au dernier instant de `bis`.
+    const von=ov&&ov.von?tagStart(ov.von):(r.von?tagStart(r.von):null),bis=ov&&ov.bis?tagEnde(ov.bis):(r.bis?tagEnde(r.bis):null);
+    const inZ=(e)=>{if(von&&e.date<von)return false;
+      if(bis&&e.date>bis)return false;return true;};
     // 1) Rechnungs-Nr am Kasten = maßgebliche, explizite Zuordnung → greift IMMER; der Leistungszeitraum begrenzt nur, wenn er manuell überschrieben wurde
     const byNr=valid.filter(e=>rnOf(e)===r.nr);
     let base=byNr.length?(hasOv?byNr.filter(inZ):byNr):[];

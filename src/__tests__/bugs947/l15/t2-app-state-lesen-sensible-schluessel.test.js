@@ -1,0 +1,175 @@
+// ============================================================
+//  BUGS-947 · T2 / X7① (routage L16) — LA LECTURE DE app_state FINIT PAR
+//  « else true ».
+//
+//  Le banc joue TOUTES les migrations dans PGlite (en proces : aucune base
+//  n'est touchee), s'arrete AVANT la migration neuve, et mesure d'abord le
+//  ROUGE D'AVANT : un compte Mitarbeiter LIT `app:stammdaten` — les pin, les
+//  tel, les notfall de toute la maison — et `state:finanzen`, parce que
+//  `app_state_lesbar` ne nomme que quatre cas et rend `else true` pour le
+//  reste.
+//
+//  Puis il pose la migration et mesure :
+//   ① DESARMEE, elle ne change RIEN : c'est voulu, et le banc l'exige. Une
+//     lecture refusee ne leve pas — la policy rend zero ligne et le client
+//     retombe sur sa valeur par defaut — donc un verrou pose sans mesure vide
+//     un ecran EN SILENCE. La migration arrive donc desarmee, cle par cle.
+//   ② ARMEE (ce que Wilfrid fera apres avoir mesure ses ecrans), la BASE
+//     refuse : le Mitarbeiter ne lit plus `state:finanzen`, et celui qui
+//     porte la permission le lit encore.
+//   ③ les quatre branches nommees du 09.10 gardent leur mot : la paie, les
+//     taux, les couts et la personalakte jugent comme avant.
+//   ④ la table qui PORTE la matrice n'est pas lisible par la porte REST.
+// ============================================================
+import { describe, it, expect, beforeAll } from "vitest";
+import fs from "node:fs";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "./_pglite-dekor.js";
+
+const NEU = "20261016091000_bugs947_t2_app_state_lesen_sensible_schluessel.sql";
+
+const MA      = "00000000-0000-4000-8000-0000009470a1";
+const STATIST = "00000000-0000-4000-8000-0000009470a2";
+const LOHN    = "00000000-0000-4000-8000-0000009470a3";
+
+let db;
+const q = async (sql, p) => (await db.query(sql, p)).rows;
+
+async function als(rolle, sub, fn) {
+  const claims = JSON.stringify({ sub, user_role: rolle, user_roles: [rolle], role: "authenticated" });
+  await db.query("select set_config('request.jwt.claims', $1, false)", [claims]);
+  await db.exec("set role authenticated");
+  try { return await fn(); } finally {
+    await db.exec("reset role");
+    await db.query("select set_config('request.jwt.claims', '', false)");
+  }
+}
+const fehler = async (p) => { try { await p; return null; } catch (e) { return String(e.message || e); } };
+/** Ce qu'un compte VOIT de cette cle : sa valeur, ou rien du tout. */
+const liestAls = (rolle, sub, key) => als(rolle, sub, () =>
+  q("select key, value from public.app_state where key = $1", [key]));
+
+const vorher = {};
+
+beforeAll(async () => {
+  db = new PGlite({ extensions: { pgcrypto } });
+  await db.exec(DECOR);
+  const dateien = migrationsListe();
+  expect(dateien.includes(NEU), "la migration neuve est dans le dossier").toBe(true);
+  // 18.10.2026 (train 4) — seules les ANTERIEURES jouent avant la mesure ;
+  // les posterieures (semis sakra/lnb du 18.10) jouent apres NEU, comme en
+  // production : jouees d'abord, elles touchaient des tables pas encore nees.
+  for (const f of dateien.filter((x) => x < NEU)) await spielen(db, f);
+  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await supabaseTischrechte(db);
+
+  await db.exec(`
+    insert into auth.users (id, email) values
+      ('${MA}', 'ma-t2@test'), ('${STATIST}', 'stat-t2@test'), ('${LOHN}', 'lohn-t2@test');
+    insert into public.profiles (id, email, role, drole) values
+      ('${MA}',      'ma-t2@test',   'mitarbeiter', null),
+      ('${STATIST}', 'stat-t2@test', 'dispo', 'statistiker'),
+      ('${LOHN}',    'lohn-t2@test', 'dispo', 'lohn');
+    insert into public.app_state (key, value) values
+      ('app:stammdaten', '{"mitarbeiter":[{"name":"Anna Muster","pin":"4711","tel":"+49 170 1","notfallTel":"+49 170 2"}]}'),
+      ('state:finanzen', '{"einnahmen":[{"baustelle":"A-1","betrag":120000}]}'),
+      ('state:lohnsaetze', '{"saetze":[]}'),
+      ('state:personalakte', '{"akten":[]}')
+    on conflict (key) do nothing;
+  `);
+
+  // ---- LE ROUGE D'AVANT ----
+  vorher.maLiestStammdaten = (await liestAls("mitarbeiter", MA, "app:stammdaten")).length;
+  vorher.maLiestFinanzen   = (await liestAls("mitarbeiter", MA, "state:finanzen")).length;
+
+  await spielen(db, NEU);
+  for (const f of dateien.filter((x) => x > NEU)) await spielen(db, f);
+});
+
+describe("T2 — la lecture des cles sensibles de app_state", () => {
+  it("AVANT la migration, un Mitarbeiter lisait les pin, les tel et les recettes", () => {
+    // Le defaut lui-meme : `app_state_lesbar` rend « else true ».
+    expect(vorher.maLiestStammdaten, "app:stammdaten etait lisible").toBe(1);
+    expect(vorher.maLiestFinanzen, "state:finanzen etait lisible").toBe(1);
+  });
+
+  it("① DESARMEE, la migration ne change rien — et c'est VOULU, pas un oubli", async () => {
+    // Une lecture refusee ne leve pas : elle rend zero ligne. Armer sans avoir
+    // mesure quels profils ouvrent les ecrans qui lisent la cle viderait donc
+    // un ecran en silence. Les deux cles arrivent desarmees.
+    const etat = await q("select grundschluessel, permission, scharf from public.app_state_lesematrix order by 1");
+    expect(etat.map((r) => r.grundschluessel)).toEqual(["app:stammdaten", "state:finanzen"]);
+    expect(etat.every((r) => r.scharf === false), "aucune cle n'est armee").toBe(true);
+
+    expect((await liestAls("mitarbeiter", MA, "app:stammdaten")).length).toBe(1);
+    expect((await liestAls("mitarbeiter", MA, "state:finanzen")).length).toBe(1);
+    // le verdict ne se prononce pas
+    const u = await als("mitarbeiter", MA, () => q("select public.app_state_lese_urteil('state:finanzen') as u"));
+    expect(u[0].u).toBe(null);
+  });
+
+  it("② ARMEE, la BASE refuse la lecture — et la rend a qui porte la permission", async () => {
+    await db.exec("update public.app_state_lesematrix set scharf = true where grundschluessel = 'state:finanzen'");
+
+    expect((await liestAls("mitarbeiter", MA, "state:finanzen")).length,
+      "le Mitarbeiter ne voit plus les recettes").toBe(0);
+
+    // `rentabilitaet.select` est la permission exigee ; le seed la donne au lohn.
+    const traeger = await q(
+      "select rolle from public.role_permissions where permission = 'rentabilitaet.select' order by 1");
+    expect(traeger.length, "la permission exigee est bien attribuee a quelqu'un").toBeGreaterThan(0);
+    expect(traeger.map((r) => r.rolle)).toContain("lohn");
+    expect((await liestAls("lohn", LOHN, "state:finanzen")).length,
+      "celui qui porte la permission lit encore").toBe(1);
+
+    // et l'autre cle, restee desarmee, n'a pas bouge
+    expect((await liestAls("mitarbeiter", MA, "app:stammdaten")).length).toBe(1);
+
+    // desarmer rend exactement l'etat d'avant
+    await db.exec("update public.app_state_lesematrix set scharf = false where grundschluessel = 'state:finanzen'");
+    expect((await liestAls("mitarbeiter", MA, "state:finanzen")).length).toBe(1);
+  });
+
+  it("③ les quatre branches nommees du 09.10 jugent comme avant", async () => {
+    // Les taux horaires exigent lohnsatz.select — le statisticien ne l'a pas.
+    expect((await liestAls("statistiker", STATIST, "state:lohnsaetze")).length).toBe(0);
+    expect((await liestAls("lohn", LOHN, "state:lohnsaetze")).length).toBe(1);
+    // La personalakte exige personal.select.
+    expect((await liestAls("mitarbeiter", MA, "state:personalakte")).length).toBe(0);
+    // L'ordre du CASE est la regle : les branches nommees restent PREMIERES.
+    const [{ src }] = await q(
+      "select pg_get_functiondef(p.oid) as src from pg_proc p join pg_namespace n on n.oid = p.pronamespace"
+      + " where n.nspname = 'public' and p.proname = 'app_state_lesbar'");
+    const ordre = ["= 'state:lohnsaetze'", "= 'state:lohnkosten'", "app_state_ist_lohn",
+                   "app_state_ist_personal", "app_state_lese_urteil"];
+    let pos = -1;
+    for (const marke of ordre) {
+      const i = src.indexOf(marke);
+      expect(i, `la branche ${marke} existe`).toBeGreaterThan(-1);
+      expect(i, `la branche ${marke} vient apres la precedente`).toBeGreaterThan(pos);
+      pos = i;
+    }
+  });
+
+  it("④ la table qui porte la matrice de lecture est hors de portee de la porte REST", async () => {
+    const [{ rls }] = await q("select relrowsecurity as rls from pg_class where relname = 'app_state_lesematrix'");
+    expect(rls).toBe(true);
+    const e = await fehler(als("mitarbeiter", MA, () => q("select * from public.app_state_lesematrix")));
+    expect(e).toMatch(/permission denied/i);
+  });
+
+  it("app:stammdaten reste DESARMEE, et le banc dit pourquoi", async () => {
+    // La cle MELANGE la fiche personnelle (pin, tel, notfall) et la
+    // configuration de la maison (funktionen, schreibrechte, kunden, preis).
+    // La RLS juge la LIGNE, pas le champ : aucun verrou pose sur cette cle ne
+    // peut rendre `schreibrechte` a tous et `pin` a la seule Verwaltung.
+    // L'armer aujourd'hui couperait la configuration a toute la maison.
+    // La correction reelle est de SCINDER la cle — c'est ecrit dans le
+    // rapport, et route.
+    const [{ scharf, notiz }] = await q(
+      "select scharf, notiz from public.app_state_lesematrix where grundschluessel = 'app:stammdaten'");
+    expect(scharf).toBe(false);
+    expect(notiz).toMatch(/scission|MELANGE/i);
+  });
+});

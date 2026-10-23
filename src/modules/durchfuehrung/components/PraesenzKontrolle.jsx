@@ -11,7 +11,7 @@
 //    leitung) — le fil vit déjà sur la Schicht (modules/ln/klaerung).
 //  Statut par Kasten-jour : les six états suggérés, dérivés des faits.
 // ============================================================
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useRef, useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -22,8 +22,12 @@ import { kontrolleRepository, kontrollKey, kontrollStatus, unbesetzteSchichten }
 // écran n'est pas la seule porte de `state:anwesen` (le SAKRA écrit aussi).
 // S63 (06.09.2026) — et la règle du cadenas non plus : `offeneAbwesenheiten`
 // dit qui est absent SANS constat, donc quelles Schichten la paie va payer.
+// S119-4 (16.10.2026) — `normierteIstZeit` juge et normalise une heure saisie ;
+// la regle vit en logique pure parce que cet ecran n'est pas la seule porte de
+// `state:ist`.
 import { praesenzGrundFehler, praesenzAktion, praesenzWortlaut,
-  offeneAbwesenheiten, statusVon, dsKey, istFaellig, DURCH_QK } from "../logic.js";
+  offeneAbwesenheiten, statusVon, dsKey, istFaellig, normierteIstZeit,
+  DURCH_QK } from "../logic.js";
 import { korrekturKontext, durchfuehrungRepository } from "../repository.js";
 // S04 — la différence Ist ./. geplant se dit en clair (« +0:40 »), et le
 // calcul vit dans la logique pure, pas dans le JSX.
@@ -31,6 +35,9 @@ import { istAbweichung } from "../differenz.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { verlaufAkteur, logEreignis } from "../../../lib/verlauf.js";
 import { rechteDienst } from "../../../lib/dienste.js";
+// S119-5 : `schreibFehlerText` est LE mot de la maison pour une ecriture qui
+// n'a pas tenu (collision de file comprise) ; on n'en ecrit pas un second.
+import { schreibFehlerText } from "../../../lib/storage.js";
 
 const STATUS_FARBE = {
   "noch nicht gemeldet": "red", "vom SAKRA gemeldet": "blue",
@@ -44,9 +51,21 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
   // entrée (App.jsx `mutiereAnwesen`) : deux constats de suite tenaient l'un
   // sur l'écran et l'autre nulle part. Repli sur l'ancienne plume tant qu'un
   // appelant ne donne pas la file (LnManagementView la rend en lecture).
+  // 16.10.2026 · BUGS-947 S119-5 — UNE ECRITURE QUI RATE NE SE TAIT PLUS.
+  // Le `.catch(() => {})` avalait l'echec : l'ecran gardait son etat, le
+  // Verlauf enregistrait quand meme le changement, et personne n'apprenait
+  // que `state:anwesen` n'avait rien recu. L'appelant attend desormais le
+  // verdict et dit le motif.
   const anwesenSchreiben = (pk, wert) => (typeof mutiereAnwesen === "function"
-    ? mutiereAnwesen(pk, wert).catch(() => {})
+    ? mutiereAnwesen(pk, wert)
     : setAnwesen({ ...anwesen, [pk]: wert }));
+  // 16.10.2026 · BUGS-947 S119-4 — LA CARTE DES IST-ZEITEN LA PLUS FRAICHE.
+  // Les deux ecritures partaient de la prop `ist` capturee au rendu : deux
+  // sorties de champ rapides (le second blur avant que l'hote ne rende)
+  // ecrasaient l'une l'autre. Ce ref porte la prop, ET ce que cet ecran vient
+  // d'ecrire : deux gestes de suite se composent au lieu de se perdre.
+  const istRef = useRef(ist);
+  useEffect(() => { istRef.current = ist; }, [ist]);
   // §14.2 — meme matrice que la Durchfuehrung : une seule liste de profils.
   // ============================================================
   //  06.09.2026 · ORDRE DE WILFRID (03 h 15) — « ce module doit egalement
@@ -425,19 +444,43 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
           // `el` sert à RENDRE la valeur saisie quand la correction est
           // refusée — le champ est non contrôlé, sans quoi il afficherait une
           // heure que personne n'a enregistrée.
-          const istSetzen = async (feld, wert, el) => {
-            const alt = (ist[pk] && ist[pk][feld]) || (p.real && p.real[feld]) || "";
-            if (String(wert || "") !== String(alt || "")
+          const istSetzen = async (feld, eingabe, el) => {
+            const basis = istRef.current || ist || {};
+            const alt = (basis[pk] && basis[pk][feld]) || (p.real && p.real[feld]) || "";
+            // 16.10.2026 · BUGS-947 S119-4 — UNE HEURE, OU RIEN. Le champ est
+            // libre : « abc », « 7 », ou une case videe partaient tels quels
+            // dans `state:ist` avec `st: "ok"`, c'est-a-dire DANS LA PAIE
+            // (« une Ist-Zeit confirmee est exactement ce que le Lohn
+            // paiera »). On n'accepte que « H:MM » / « HH:MM » / « HH.MM »,
+            // normalise sur deux points comme `splitUhrzeit` le fait du plan ;
+            // tout le reste rend au champ la valeur d'avant et le dit.
+            const roh = String(eingabe == null ? "" : eingabe).trim();
+            const wert = normierteIstZeit(roh);
+            if (roh !== "" && wert === null) {
+              if (el) el.value = alt;
+              toast && toast(tt("Zeiten im Format HH:MM"), "warn");
+              return;
+            }
+            // Une case videe ne se confirme pas : elle rend la valeur d'avant.
+            if (roh === "") { if (el) el.value = alt; return; }
+            if (wert !== String(alt || "")
               && !await korrekturFreigabe(g, { feld: "ist_" + feld, person: p.name,
                 text: tt(feld === "von" ? "Ist von" : "Ist bis"),
                 vorher: alt || "—", nachher: wert || "—" })) {
               if (el) el.value = alt;
               return;
             }
-            setIst && setIst({ ...ist,
-              [pk]: { ...(ist[pk] || {}), st: "ok",
-                von: feld === "von" ? wert : (ist[pk] && ist[pk].von) || (p.real && p.real.von) || "",
-                bis: feld === "bis" ? wert : (ist[pk] && ist[pk].bis) || (p.real && p.real.bis) || "" } });
+            // La carte relue, et non la capture du rendu : S119-4, seconde
+            // moitie. `istRef` garde aussitot ce qu'on vient d'ecrire, pour
+            // que la sortie de champ suivante parte de la.
+            const jetzt = istRef.current || ist || {};
+            const neu = { ...jetzt,
+              [pk]: { ...(jetzt[pk] || {}), st: "ok",
+                von: feld === "von" ? wert : (jetzt[pk] && jetzt[pk].von) || (p.real && p.real.von) || "",
+                bis: feld === "bis" ? wert : (jetzt[pk] && jetzt[pk].bis) || (p.real && p.real.bis) || "" } };
+            istRef.current = neu;
+            if (el) el.value = wert;
+            setIst && setIst(neu);
           };
           // ============================================================
           //  05.09.2026 · S05 — L'APPEL DU MATIN : 🔴 SANS UN MOT.
@@ -525,8 +568,15 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
               const fehler = praesenzGrundFehler(s, grund);
               if (fehler) { toast && toast(tt(fehler), "warn"); return; }
             }
-            anwesenSchreiben(pk, { st: s, ts: new Date().toISOString(),
-              name: akteur || drole, grund: grund || null });
+            // S119-5 : le verdict d'abord. Ni trace ni message avant de
+            // savoir que `state:anwesen` a bien recu le constat.
+            try {
+              await anwesenSchreiben(pk, { st: s, ts: new Date().toISOString(),
+                name: akteur || drole, grund: grund || null });
+            } catch (e) {
+              toast && toast(tt(schreibFehlerText(e)), "err");
+              return;
+            }
             // Mois clos : `korrekturFreigabe` a déjà écrit sa ligne
             // `korrektur_*` — en ajouter une seconde ferait deux traces pour
             // un seul fait.
@@ -542,10 +592,10 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
               }).catch((err) => console.warn("[praesenz] Verlauf", err));
             }
           };
-          // S04 (05.09.2026) — la DIFFÉRENCE, en clair, à côté des heures.
-          // Elle ne s'affiche que lorsque les quatre heures existent : « ±0:00 »
-          // sur une Schicht dont personne n'a saisi l'Ist serait un mensonge.
-          const abw = p.real ? istAbweichung({ plan: p.geplant, ist: p.real }) : null;
+          // S04 — la DIFFÉRENCE en clair, affichée seulement quand les quatre
+          // heures existent ; le jour va avec (SOLL-X18-DST, changement d'heure).
+          const abw = p.real ? istAbweichung({ plan: p.geplant, ist: p.real,
+            datum: gruppenDatum(g) }) : null;
           // S05 — le motif enregistré avec la présence. `state:anwesen` porte
           // encore d'anciennes entrées en CHAÎNE nue (App.jsx l.12110) : on ne
           // lit un champ que sur un objet.

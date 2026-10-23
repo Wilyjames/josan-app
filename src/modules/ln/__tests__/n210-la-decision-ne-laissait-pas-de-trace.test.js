@@ -112,7 +112,31 @@ describe("n210 — KETTE : le vocabulaire du legacy est celui que le Verlauf sai
   // son libelle dans le module LN. Une action inconnue s afficherait sous son
   // identifiant brut (`verlaufMeta` retombe sur `aktion`), et le journal
   // deviendrait illisible pour l Administrateur a qui il est destine.
-  const EMISES = ["ln_akzeptiert", "ln_abgelehnt", "ln_erhalten"];
+  // 16.10.2026 · BUGS-947 — TEMOIN RETOURNE, ET CE QU IL GARDE.
+  //
+  //  La table hebdomadaire emet desormais une QUATRIEME action : L01 a donne
+  //  une trace a la suppression d un Nachweis (`legacy/App.jsx`, le chemin
+  //  `if(!st)` qui effacait `lnState` SANS une ligne de Verlauf). La liste a
+  //  trois etait donc perimee, pas fausse : l action elle-meme n est pas neuve
+  //  — elle vit au vocabulaire partage depuis avant la campagne
+  //  (`verlauf/aktionen.js:585`, « Leistungsnachweis entfernt ») et dans la
+  //  table du module avec son icone et sa couleur (`ln/management.js:983`) ;
+  //  son libelle est traduit dans les cinq langues (`i18n.auto.js`). Rien n a
+  //  donc ete AJOUTE a un vocabulaire : c est le temoin qui rattrape une
+  //  reparation voisine.
+  //
+  //  CE QUE LA NOUVELLE FORME GARDE — et elle en garde PLUS qu avant :
+  //   · l exigence AVAL est inchangee : chaque action de cette liste doit avoir
+  //     un libelle lisible ET une icone, et `ln_entfernt` y entre donc aussi
+  //     (le `it.each` ci-dessous le mesure maintenant, soit un test de plus) ;
+  //   · l exigence AMONT est inchangee : tout ce que le legacy emet doit etre
+  //     DANS cette liste — une action inventee echoue toujours ;
+  //   · la contre-preuve reste (`ln_zzz_inexistant` retombe sur son id) ;
+  //   · le plancher `>= 4` reste un PLANCHER et n est pas releve au nombre
+  //     d appels du jour : il mesure « le legacy journalise ses decisions »,
+  //     pas « il en a exactement cinq », et un compte exact rougirait a la
+  //     prochaine decision tracee sans rien prouver de plus.
+  const EMISES = ["ln_akzeptiert", "ln_abgelehnt", "ln_erhalten", "ln_entfernt"];
 
   it.each(EMISES)("`%s` a un libelle lisible dans le Verlauf", (aktion) => {
     const meta = verlaufMeta(aktion);

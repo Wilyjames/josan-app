@@ -2,15 +2,15 @@
  "_": "L'inventaire de l'app, relu sur le code d'aujourd'hui (scripts/v10/lauf4/app-struktur-4.mjs, LAUF 4, Wortlaut 540). Chaque élément est une chose à couvrir par un geste du Drehbuch, au banc et à l'écran, sauf les clauses de procédure et les clauses remplacées, tenues à part. deckung-plan.mjs le lit.",
  "version": 4,
  "quellen": {
-  "abdeckungErzeugt": "2026-10-12T23:44:52.345Z",
+  "abdeckungErzeugt": "2026-10-16T08:49:37.808Z",
   "p5Erzeugt": "2026-09-30",
-  "gateSweepErzeugt": "2026-10-12T23:44:54.737Z",
+  "gateSweepErzeugt": "2026-10-16T14:25:57.567Z",
   "ersteKlausel": 195,
-  "letzteKlausel": 548,
+  "letzteKlausel": 551,
   "urteilBis": 548
  },
  "summe": {
-  "elemente": 1532,
+  "elemente": 1535,
   "ansicht": 76,
   "ansichtMenu": 68,
   "ansichtOnglet": 8,
@@ -21,35 +21,47 @@
   "komponenteModules": 187,
   "komponenteGeteilt": 24,
   "komponenteApp": 66,
-  "klausel": 352,
-  "klauselVerhalten": 260,
+  "klausel": 355,
+  "klauselVerhalten": 263,
   "klauselProzedur": 90,
   "klauselErsetzt": 2,
-  "klauselNichtBeurteilt": 0,
-  "zuDecken": 1440,
+  "klauselNichtBeurteilt": 3,
+  "zuDecken": 1443,
   "funktionErgebnis": {
    "funktionen": 767,
    "ausDokument": 469,
    "ausZweiterQuelle": 298,
    "schirmeNachAbbildung": 53,
-   "pass": 697,
+   "pass": 694,
    "fail": 7,
-   "nichtGespielt": 2,
+   "nichtGespielt": 5,
    "blockiert": 8,
    "ausgelassen": 11,
    "brauchtStaging": 42,
    "gesten": 1606,
    "seiten": 191,
-   "durchAnker": 765,
+   "durchAnker": 757,
    "durchWort": 0,
-   "quote": 90.9,
-   "beruehrt": 91.8,
+   "profilBelegt": 494,
+   "profilUnbelegt": 200,
+   "fremdeProfilPaare": 8,
+   "passOhneLauf4": 473,
+   "passBancFail": 296,
+   "passOhneZusicherung": 266,
+   "gestenOhneCommit": 1606,
+   "profilUnerreichbar": 10,
+   "erwartungWidersprochen": 328,
+   "erwartungOhneObjekt": 19,
+   "quote": 90.5,
+   "beruehrt": 91.4,
    "spielbar": 706,
-   "quoteSpielbar": 98.7
+   "quoteSpielbar": 98.3,
+   "quoteProfil": 64.4,
+   "quoteLauf4": 28.8
   },
   "portes": 672,
-  "portesSchreibend": 513,
-  "portesLesend": 159,
+  "portesSchreibend": 514,
+  "portesLesend": 158,
   "portesParModule": {
    "abschluss": 5,
    "abwesenheit": 3,
@@ -3170,6 +3182,7 @@
     "schicht-detail.phasec",
     "schicht-detail.phasec.checkliste",
     "schicht-detail.phasec.kontrolle",
+    "wochenplan.karte",
     "wochenplan.zelle.zusatz.detail"
    ],
    "sichten": [
@@ -3499,6 +3512,7 @@
    "datei": "src/legacy/App.jsx",
    "rezepte": 1,
    "anker": [
+    "wochenplan.karte",
     "wochenplan.material",
     "wochenplan.material.box",
     "wochenplan.material.einheit",
@@ -10119,7 +10133,7 @@
    "profile": [
     "mitarbeiter"
    ],
-   "ergebnis": "PASS",
+   "ergebnis": "nicht gespielt",
    "anker": "sm-r1"
   },
   {
@@ -10129,7 +10143,7 @@
    "profile": [
     "mitarbeiter"
    ],
-   "ergebnis": "PASS",
+   "ergebnis": "nicht gespielt",
    "anker": "sm-r2"
   },
   {
@@ -10139,7 +10153,7 @@
    "profile": [
     "mitarbeiter"
    ],
-   "ergebnis": "PASS",
+   "ergebnis": "nicht gespielt",
    "anker": "sm-r3"
   },
   {
@@ -11685,7 +11699,7 @@
    "id": "src/legacy/App.jsx#AdressePruefChip",
    "titel": "AdressePruefChip",
    "modul": "legacy",
-   "zeile": 15028,
+   "zeile": 15246,
    "sichten": [],
    "anker": []
   },
@@ -11694,16 +11708,22 @@
    "id": "src/legacy/App.jsx#Antraege",
    "titel": "Antraege",
    "modul": "legacy",
-   "zeile": 12855,
+   "zeile": 13071,
    "sichten": [],
-   "anker": []
+   "anker": [
+    "antr",
+    "einsatzleiter-antr-krank-decider",
+    "einsatzleiter-antr-urlaub-voir",
+    "teamleiter-antrag-urlaub",
+    "verwaltung-abwesenheit-telefonisch"
+   ]
   },
   {
    "art": "komponente",
    "id": "src/legacy/App.jsx#AntragModal",
    "titel": "AntragModal",
    "modul": "legacy",
-   "zeile": 21596,
+   "zeile": 21858,
    "sichten": [],
    "anker": []
   },
@@ -11712,7 +11732,7 @@
    "id": "src/legacy/App.jsx#App",
    "titel": "App",
    "modul": "legacy",
-   "zeile": 1031,
+   "zeile": 1032,
    "sichten": [],
    "anker": [
     "plan.import-vorschau"
@@ -11723,7 +11743,7 @@
    "id": "src/legacy/App.jsx#Avatar",
    "titel": "Avatar",
    "modul": "legacy",
-   "zeile": 936,
+   "zeile": 937,
    "sichten": [],
    "anker": []
   },
@@ -11732,7 +11752,7 @@
    "id": "src/legacy/App.jsx#Bilanz",
    "titel": "Bilanz",
    "modul": "legacy",
-   "zeile": 12008,
+   "zeile": 12230,
    "sichten": [
     "bilanz"
    ],
@@ -11743,7 +11763,7 @@
    "id": "src/legacy/App.jsx#BstManuell",
    "titel": "BstManuell",
    "modul": "legacy",
-   "zeile": 16659,
+   "zeile": 16885,
    "sichten": [],
    "anker": []
   },
@@ -11752,7 +11772,7 @@
    "id": "src/legacy/App.jsx#ByDay",
    "titel": "ByDay",
    "modul": "legacy",
-   "zeile": 12078,
+   "zeile": 12300,
    "sichten": [],
    "anker": []
   },
@@ -11761,12 +11781,14 @@
    "id": "src/legacy/App.jsx#Cockpit",
    "titel": "Cockpit",
    "modul": "legacy",
-   "zeile": 6188,
+   "zeile": 6245,
    "sichten": [
     "cockpit"
    ],
    "anker": [
-    "cockpit.ist-quelle"
+    "cockpit",
+    "cockpit.ist-quelle",
+    "einsatzleiter-cockpit-accueil"
    ]
   },
   {
@@ -11774,7 +11796,7 @@
    "id": "src/legacy/App.jsx#DemoRolePicker",
    "titel": "DemoRolePicker",
    "modul": "legacy",
-   "zeile": 3546,
+   "zeile": 3603,
    "sichten": [],
    "anker": []
   },
@@ -11783,7 +11805,7 @@
    "id": "src/legacy/App.jsx#Dispo",
    "titel": "Dispo",
    "modul": "legacy",
-   "zeile": 3947,
+   "zeile": 4004,
    "sichten": [],
    "anker": [
     "abw-volet",
@@ -11831,7 +11853,7 @@
    "id": "src/legacy/App.jsx#Empty",
    "titel": "Empty",
    "modul": "legacy",
-   "zeile": 921,
+   "zeile": 922,
    "sichten": [],
    "anker": []
   },
@@ -11840,7 +11862,7 @@
    "id": "src/legacy/App.jsx#FinanzenView",
    "titel": "FinanzenView",
    "modul": "legacy",
-   "zeile": 16691,
+   "zeile": 16917,
    "sichten": [
     "finanzen"
    ],
@@ -11851,7 +11873,7 @@
    "id": "src/legacy/App.jsx#FirstLogin",
    "titel": "FirstLogin",
    "modul": "legacy",
-   "zeile": 21546,
+   "zeile": 21808,
    "sichten": [],
    "anker": []
   },
@@ -11860,7 +11882,7 @@
    "id": "src/legacy/App.jsx#FuelSec",
    "titel": "FuelSec",
    "modul": "legacy",
-   "zeile": 12086,
+   "zeile": 12308,
    "sichten": [],
    "anker": []
   },
@@ -11869,7 +11891,7 @@
    "id": "src/legacy/App.jsx#KeineWoche",
    "titel": "KeineWoche",
    "modul": "legacy",
-   "zeile": 924,
+   "zeile": 925,
    "sichten": [],
    "anker": []
   },
@@ -11878,11 +11900,12 @@
    "id": "src/legacy/App.jsx#KontoView",
    "titel": "KontoView",
    "modul": "legacy",
-   "zeile": 17441,
+   "zeile": 17667,
    "sichten": [
     "konto"
    ],
    "anker": [
+    "konto-eigene-akte",
     "konto.benachrichtigungen",
     "konto.zugang-suche"
    ]
@@ -11892,7 +11915,7 @@
    "id": "src/legacy/App.jsx#Kpi",
    "titel": "Kpi",
    "modul": "legacy",
-   "zeile": 914,
+   "zeile": 915,
    "sichten": [],
    "anker": []
   },
@@ -11901,7 +11924,7 @@
    "id": "src/legacy/App.jsx#KraftstoffFuelView",
    "titel": "KraftstoffFuelView",
    "modul": "legacy",
-   "zeile": 14674,
+   "zeile": 14892,
    "sichten": [
     "fuel"
    ],
@@ -11914,7 +11937,7 @@
    "id": "src/legacy/App.jsx#KraftstoffView",
    "titel": "KraftstoffView",
    "modul": "legacy",
-   "zeile": 14813,
+   "zeile": 15031,
    "sichten": [],
    "anker": []
   },
@@ -11923,7 +11946,7 @@
    "id": "src/legacy/App.jsx#LNView",
    "titel": "LNView",
    "modul": "legacy",
-   "zeile": 13995,
+   "zeile": 14213,
    "sichten": [],
    "anker": [
     "ln-klassisch-dossier",
@@ -11935,7 +11958,7 @@
    "id": "src/legacy/App.jsx#LineChart",
    "titel": "LineChart",
    "modul": "legacy",
-   "zeile": 16620,
+   "zeile": 16846,
    "sichten": [],
    "anker": []
   },
@@ -11944,7 +11967,7 @@
    "id": "src/legacy/App.jsx#LnDossierMontage",
    "titel": "LnDossierMontage",
    "modul": "legacy",
-   "zeile": 14472,
+   "zeile": 14690,
    "sichten": [],
    "anker": []
   },
@@ -11953,7 +11976,7 @@
    "id": "src/legacy/App.jsx#Login",
    "titel": "Login",
    "modul": "legacy",
-   "zeile": 3318,
+   "zeile": 3360,
    "sichten": [],
    "anker": []
   },
@@ -11962,7 +11985,7 @@
    "id": "src/legacy/App.jsx#LogoChip",
    "titel": "LogoChip",
    "modul": "legacy",
-   "zeile": 956,
+   "zeile": 957,
    "sichten": [],
    "anker": []
   },
@@ -11971,7 +11994,7 @@
    "id": "src/legacy/App.jsx#LohnMonatView",
    "titel": "LohnMonatView",
    "modul": "legacy",
-   "zeile": 15896,
+   "zeile": 16122,
    "sichten": [
     "lohnmonat"
    ],
@@ -11984,7 +12007,7 @@
    "id": "src/legacy/App.jsx#LohnSaetze",
    "titel": "LohnSaetze",
    "modul": "legacy",
-   "zeile": 13634,
+   "zeile": 13852,
    "sichten": [],
    "anker": []
   },
@@ -11993,7 +12016,7 @@
    "id": "src/legacy/App.jsx#LohnSaetzeView",
    "titel": "LohnSaetzeView",
    "modul": "legacy",
-   "zeile": 13937,
+   "zeile": 14155,
    "sichten": [
     "loehne"
    ],
@@ -12004,7 +12027,7 @@
    "id": "src/legacy/App.jsx#LohnView",
    "titel": "LohnView",
    "modul": "legacy",
-   "zeile": 13539,
+   "zeile": 13757,
    "sichten": [
     "lohn"
    ],
@@ -12015,7 +12038,7 @@
    "id": "src/legacy/App.jsx#LohnZustaendig",
    "titel": "LohnZustaendig",
    "modul": "legacy",
-   "zeile": 13930,
+   "zeile": 14148,
    "sichten": [],
    "anker": [
     "lohn-zustaendig-*"
@@ -12026,7 +12049,7 @@
    "id": "src/legacy/App.jsx#MA",
    "titel": "MA",
    "modul": "legacy",
-   "zeile": 19232,
+   "zeile": 19461,
    "sichten": [],
    "anker": [
     "heute.abweichung.tor",
@@ -12043,11 +12066,14 @@
    "id": "src/legacy/App.jsx#MaAntraege",
    "titel": "MaAntraege",
    "modul": "legacy",
-   "zeile": 21144,
+   "zeile": 21403,
    "sichten": [],
    "anker": [
     "ma-antrag-kraftstoff",
-    "ma-antrag-urlaub"
+    "ma-antrag-urlaub",
+    "mitarbeiter-gespraech",
+    "mitarbeiter-sonstige",
+    "mitarbeiter-tausch"
    ]
   },
   {
@@ -12055,7 +12081,7 @@
    "id": "src/legacy/App.jsx#MaChat",
    "titel": "MaChat",
    "modul": "legacy",
-   "zeile": 21062,
+   "zeile": 21321,
    "sichten": [],
    "anker": []
   },
@@ -12064,10 +12090,11 @@
    "id": "src/legacy/App.jsx#MaFahrgemeinschaftPanel",
    "titel": "MaFahrgemeinschaftPanel",
    "modul": "legacy",
-   "zeile": 19888,
+   "zeile": 20120,
    "sichten": [],
    "anker": [
-    "ma-fg-abgesprungen"
+    "ma-fg-abgesprungen",
+    "mitarbeiter-fahrgemeinschaft"
    ]
   },
   {
@@ -12075,16 +12102,18 @@
    "id": "src/legacy/App.jsx#MaFahrzeugPanel",
    "titel": "MaFahrzeugPanel",
    "modul": "legacy",
-   "zeile": 20043,
+   "zeile": 20275,
    "sichten": [],
-   "anker": []
+   "anker": [
+    "fuhrpark-qr-selfservice-ma"
+   ]
   },
   {
    "art": "komponente",
    "id": "src/legacy/App.jsx#MaGrosseWarnung",
    "titel": "MaGrosseWarnung",
    "modul": "legacy",
-   "zeile": 19212,
+   "zeile": 19441,
    "sichten": [],
    "anker": []
   },
@@ -12093,13 +12122,16 @@
    "id": "src/legacy/App.jsx#MaPlan",
    "titel": "MaPlan",
    "modul": "legacy",
-   "zeile": 20169,
+   "zeile": 20428,
    "sichten": [],
    "anker": [
     "ma-anwesenheit-*",
     "ma-plan-naechste",
     "ma-plan.push",
-    "ma-sakra-zeit"
+    "ma-sakra-zeit",
+    "mitarbeiter-ist-zeit",
+    "mitarbeiter-notfall",
+    "mitarbeiter-psa"
    ]
   },
   {
@@ -12107,10 +12139,12 @@
    "id": "src/legacy/App.jsx#MaProfil",
    "titel": "MaProfil",
    "modul": "legacy",
-   "zeile": 21239,
+   "zeile": 21498,
    "sichten": [],
    "anker": [
     "ma-profil.benachrichtigungen",
+    "ma-profil.profilwahl",
+    "ma-profilwahl",
     "ma-verfuegbarkeit"
    ]
   },
@@ -12119,10 +12153,11 @@
    "id": "src/legacy/App.jsx#MaStunden",
    "titel": "MaStunden",
    "modul": "legacy",
-   "zeile": 20898,
+   "zeile": 21157,
    "sichten": [],
    "anker": [
-    "ma-stunden-kopf"
+    "ma-stunden-kopf",
+    "mitarbeiter-stunden"
    ]
   },
   {
@@ -12130,7 +12165,7 @@
    "id": "src/legacy/App.jsx#MaUnterkunftPanel",
    "titel": "MaUnterkunftPanel",
    "modul": "legacy",
-   "zeile": 19791,
+   "zeile": 20023,
    "sichten": [],
    "anker": [
     "ma-unterkunft-problem"
@@ -12141,7 +12176,7 @@
    "id": "src/legacy/App.jsx#MaViewSwitch",
    "titel": "MaViewSwitch",
    "modul": "legacy",
-   "zeile": 3603,
+   "zeile": 3660,
    "sichten": [],
    "anker": []
   },
@@ -12150,7 +12185,7 @@
    "id": "src/legacy/App.jsx#MatTeamMsg",
    "titel": "MatTeamMsg",
    "modul": "legacy",
-   "zeile": 15045,
+   "zeile": 15263,
    "sichten": [],
    "anker": []
   },
@@ -12159,7 +12194,7 @@
    "id": "src/legacy/App.jsx#MatVerfolgungStandalone",
    "titel": "MatVerfolgungStandalone",
    "modul": "legacy",
-   "zeile": 15086,
+   "zeile": 15304,
    "sichten": [
     "matverfolgung"
    ],
@@ -12170,7 +12205,7 @@
    "id": "src/legacy/App.jsx#MaterialView",
    "titel": "MaterialView",
    "modul": "legacy",
-   "zeile": 15102,
+   "zeile": 15320,
    "sichten": [
     "material"
    ],
@@ -12187,6 +12222,7 @@
     "mat.position-neu",
     "mat.position-status",
     "mat.rueckgabe-radar",
+    "material-engpass-avant-einsatz",
     "mlv-schicht-wahl"
    ]
   },
@@ -12195,7 +12231,7 @@
    "id": "src/legacy/App.jsx#Missing",
    "titel": "Missing",
    "modul": "legacy",
-   "zeile": 12081,
+   "zeile": 12303,
    "sichten": [],
    "anker": []
   },
@@ -12204,7 +12240,7 @@
    "id": "src/legacy/App.jsx#MonatView",
    "titel": "MonatView",
    "modul": "legacy",
-   "zeile": 12201,
+   "zeile": 12423,
    "sichten": [
     "monat"
    ],
@@ -12215,7 +12251,7 @@
    "id": "src/legacy/App.jsx#MsgsView",
    "titel": "MsgsView",
    "modul": "legacy",
-   "zeile": 13341,
+   "zeile": 13559,
    "sichten": [
     "msgs"
    ],
@@ -12226,7 +12262,7 @@
    "id": "src/legacy/App.jsx#PasswordModal",
    "titel": "PasswordModal",
    "modul": "legacy",
-   "zeile": 3563,
+   "zeile": 3620,
    "sichten": [],
    "anker": []
   },
@@ -12235,13 +12271,14 @@
    "id": "src/legacy/App.jsx#PlanEdit",
    "titel": "PlanEdit",
    "modul": "legacy",
-   "zeile": 6876,
+   "zeile": 6933,
    "sichten": [
     "plan"
    ],
    "anker": [
     "barem.feinjustierung",
     "barem.satz",
+    "einsatzleiter-plan-material-auto",
     "k2-abgerechnet",
     "k2-eigentum",
     "k2-einheit",
@@ -12250,6 +12287,7 @@
     "k2-kunde",
     "k2-material",
     "kasten.baustelle-loeschen",
+    "kasten.duplizieren",
     "kasten.luecken",
     "kasten.nur-tag",
     "kasten.person-loeschen",
@@ -12257,10 +12295,15 @@
     "kasten.soll",
     "kasten.spur-*",
     "kasten.tag-duplizieren",
+    "kasten.tag-uebertragen",
+    "kasten.uebertragen-*",
+    "kasten.uebertragen-bogen",
+    "kasten.uebertragen-ok",
     "kasten.werkzeug",
     "kasten.zeile-loeschen",
     "kette.fenster",
     "kette.oeffnen",
+    "plan",
     "plan-assistent-knopf",
     "plan-konflikte-tuer",
     "plan-praesenz-tuer",
@@ -12301,16 +12344,19 @@
    "id": "src/legacy/App.jsx#ProfilWahl",
    "titel": "ProfilWahl",
    "modul": "legacy",
-   "zeile": 3511,
+   "zeile": 3553,
    "sichten": [],
-   "anker": []
+   "anker": [
+    "pw-eigene-akte",
+    "pw-eigene-akte-tile"
+   ]
   },
   {
    "art": "komponente",
    "id": "src/legacy/App.jsx#QuartalView",
    "titel": "QuartalView",
    "modul": "legacy",
-   "zeile": 12354,
+   "zeile": 12576,
    "sichten": [
     "quartal"
    ],
@@ -12321,7 +12367,7 @@
    "id": "src/legacy/App.jsx#Ring",
    "titel": "Ring",
    "modul": "legacy",
-   "zeile": 864,
+   "zeile": 865,
    "sichten": [],
    "anker": []
   },
@@ -12330,7 +12376,7 @@
    "id": "src/legacy/App.jsx#Sec",
    "titel": "Sec",
    "modul": "legacy",
-   "zeile": 881,
+   "zeile": 882,
    "sichten": [],
    "anker": []
   },
@@ -12339,7 +12385,7 @@
    "id": "src/legacy/App.jsx#ShowroomView",
    "titel": "ShowroomView",
    "modul": "legacy",
-   "zeile": 17820,
+   "zeile": 18049,
    "sichten": [
     "showroom"
    ],
@@ -12350,7 +12396,7 @@
    "id": "src/legacy/App.jsx#Spark",
    "titel": "Spark",
    "modul": "legacy",
-   "zeile": 871,
+   "zeile": 872,
    "sichten": [],
    "anker": []
   },
@@ -12359,7 +12405,7 @@
    "id": "src/legacy/App.jsx#SpeicherView",
    "titel": "SpeicherView",
    "modul": "legacy",
-   "zeile": 14530,
+   "zeile": 14748,
    "sichten": [
     "speicher"
    ],
@@ -12370,7 +12416,7 @@
    "id": "src/legacy/App.jsx#StackBars",
    "titel": "StackBars",
    "modul": "legacy",
-   "zeile": 16644,
+   "zeile": 16870,
    "sichten": [],
    "anker": []
   },
@@ -12379,7 +12425,7 @@
    "id": "src/legacy/App.jsx#StammTextFeld",
    "titel": "StammTextFeld",
    "modul": "legacy",
-   "zeile": 888,
+   "zeile": 889,
    "sichten": [],
    "anker": []
   },
@@ -12388,7 +12434,7 @@
    "id": "src/legacy/App.jsx#Stammdaten",
    "titel": "Stammdaten",
    "modul": "legacy",
-   "zeile": 17948,
+   "zeile": 18177,
    "sichten": [
     "stamm"
    ],
@@ -12411,7 +12457,8 @@
     "stammdaten.mitarbeiter-suche",
     "stammdaten.schreibrechte",
     "stammdaten.verbunden-oeffnen",
-    "stammdaten.verbunden-tiroir"
+    "stammdaten.verbunden-tiroir",
+    "verwaltung.dokumentregel.*"
    ]
   },
   {
@@ -12419,7 +12466,7 @@
    "id": "src/legacy/App.jsx#WarteschlangeFuss",
    "titel": "WarteschlangeFuss",
    "modul": "legacy",
-   "zeile": 3793,
+   "zeile": 3850,
    "sichten": [],
    "anker": []
   },
@@ -12428,7 +12475,7 @@
    "id": "src/legacy/App.jsx#WeekPicker",
    "titel": "WeekPicker",
    "modul": "legacy",
-   "zeile": 3381,
+   "zeile": 3423,
    "sichten": [
     "bilanz",
     "durchfuehrung",
@@ -12447,7 +12494,7 @@
    "id": "src/legacy/App.jsx#WelcomeSplash",
    "titel": "WelcomeSplash",
    "modul": "legacy",
-   "zeile": 959,
+   "zeile": 960,
    "sichten": [],
    "anker": []
   },
@@ -12456,7 +12503,7 @@
    "id": "src/legacy/App.jsx#WhatsAppExport",
    "titel": "WhatsAppExport",
    "modul": "legacy",
-   "zeile": 12473,
+   "zeile": 12695,
    "sichten": [
     "wa"
    ],
@@ -12467,7 +12514,7 @@
    "id": "src/legacy/App.jsx#WochenboardGrid",
    "titel": "WochenboardGrid",
    "modul": "legacy",
-   "zeile": 6449,
+   "zeile": 6506,
    "sichten": [],
    "anker": [
     "wochenplan.baustelle-loeschen",
@@ -12498,7 +12545,7 @@
    "id": "src/legacy/App.jsx#ZertPflege",
    "titel": "ZertPflege",
    "modul": "legacy",
-   "zeile": 17320,
+   "zeile": 17546,
    "sichten": [],
    "anker": []
   },
@@ -12507,7 +12554,7 @@
    "id": "src/legacy/App.jsx#ZuschlagConfig",
    "titel": "ZuschlagConfig",
    "modul": "legacy",
-   "zeile": 15641,
+   "zeile": 15867,
    "sichten": [],
    "anker": []
   },
@@ -12518,7 +12565,14 @@
    "modul": "abschluss",
    "anker": [
     "lohn-abschluss-erzwungen",
-    "lohn-abschluss-schliessen"
+    "lohn-abschluss-oeffnen",
+    "lohn-abschluss-oeffnen-bestaetigen",
+    "lohn-abschluss-oeffnen-grund",
+    "lohn-abschluss-oeffnen-sicherung",
+    "lohn-abschluss-schliessen",
+    "lohn-abschluss-zustand-bereit",
+    "lohn-abschluss-zustand-geschlossen",
+    "lohn-abschluss-zustand-offen"
    ]
   },
   {
@@ -12533,7 +12587,11 @@
    "id": "src/modules/abwesenheit/components/AbwesenheitenView.jsx",
    "titel": "AbwesenheitenView",
    "modul": "abwesenheit",
-   "anker": []
+   "anker": [
+    "abwesenheiten",
+    "einsatzleiter-freigabe-decider",
+    "einsatzleiter-freigabe-zuruecknehmen"
+   ]
   },
   {
    "art": "komponente",
@@ -12547,7 +12605,9 @@
    "id": "src/modules/anschlaege/components/MaAnschlaege.jsx",
    "titel": "MaAnschlaege",
    "modul": "anschlaege",
-   "anker": []
+   "anker": [
+    "mitarbeiter-schwarzes-brett"
+   ]
   },
   {
    "art": "komponente",
@@ -12567,14 +12627,19 @@
    "id": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
    "titel": "SchwarzesBrett",
    "modul": "anschlaege",
-   "anker": []
+   "anker": [
+    "pm-aushang-veroeffentlichen"
+   ]
   },
   {
    "art": "komponente",
    "id": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
    "titel": "MaSonstigeAntraege",
    "modul": "antraege",
-   "anker": []
+   "anker": [
+    "mitarbeiter-checkin",
+    "mitarbeiter-tausch-antwort"
+   ]
   },
   {
    "art": "komponente",
@@ -12582,7 +12647,9 @@
    "titel": "SonstigeAntraegeBereich",
    "modul": "antraege",
    "anker": [
-    "antrag.*"
+    "antrag.*",
+    "antrag.kollege-antwort-grund",
+    "antrag.kollege-antwort-zuruecknehmen"
    ]
   },
   {
@@ -12793,7 +12860,8 @@
     "ma.nk-erklaerung-refus",
     "ma.nk-erklaerung-senden",
     "ma.nk-erklaerung-text",
-    "ma.nk-erklaerungen"
+    "ma.nk-erklaerungen",
+    "ma.nk-erklaerungen-ungelesen"
    ]
   },
   {
@@ -12938,21 +13006,38 @@
    "id": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
    "titel": "UnbestaetigtBoard",
    "modul": "bestaetigung",
-   "anker": []
+   "anker": [
+    "bestaetigung.entschieden",
+    "bestaetigung.fall",
+    "bestaetigung.fall-erledigt",
+    "bestaetigung.rueck-validieren",
+    "bestaetigung.rueck-verwerfen",
+    "bestaetigung.rueck-zuruecknehmen",
+    "bestaetigung.rueckmeldung",
+    "einsatzleiter-unbest-board-lecture"
+   ]
   },
   {
    "art": "komponente",
    "id": "src/modules/chat/components/DispoChatFaeden.jsx",
    "titel": "DispoChatFaeden",
    "modul": "chat",
-   "anker": []
+   "anker": [
+    "msgs"
+   ]
   },
   {
    "art": "komponente",
    "id": "src/modules/chat/components/DispoPosteingang.jsx",
    "titel": "DispoPosteingang",
    "modul": "chat",
-   "anker": []
+   "anker": [
+    "postfach.fil-archivieren.*",
+    "postfach.fil-reaktivieren.*",
+    "postfach.fil.*",
+    "postfach.zeige-archiv",
+    "postfach.zeige-offen"
+   ]
   },
   {
    "art": "komponente",
@@ -12960,7 +13045,16 @@
    "titel": "MaChatSchichten",
    "modul": "chat",
    "anker": [
-    "ma-chat-oeffnen-fehler"
+    "ma-chat-oeffnen-fehler",
+    "ma-chat.fil.*",
+    "ma-chat.lesung-zuruecknehmen",
+    "ma-chat.nachricht-bearbeiten.*",
+    "ma-chat.nachricht-speichern.*",
+    "ma-chat.nachricht-text.*",
+    "ma-chat.nachricht-zurueckziehen.*",
+    "ma-chat.nachricht.*",
+    "mitarbeiter-chat-dispo",
+    "mitarbeiter-chat-schicht"
    ]
   },
   {
@@ -12972,7 +13066,15 @@
     "bau-postfach-ln",
     "bau-postfach.akte",
     "bau-postfach.checkliste",
-    "bau-postfach.kontrolle"
+    "bau-postfach.foto-datei",
+    "bau-postfach.foto-entfernen.*",
+    "bau-postfach.foto-hochladen",
+    "bau-postfach.foto-notiz",
+    "bau-postfach.foto.*",
+    "bau-postfach.kontrolle",
+    "kraftstoff-postfach-entfernen",
+    "kraftstoff-postfach-hochladen",
+    "postfach"
    ]
   },
   {
@@ -13096,11 +13198,14 @@
    "titel": "DatencenterView",
    "modul": "datencenter",
    "anker": [
+    "datencenter",
     "datencenter.blick.dokumente",
     "datencenter.blick.dossiers",
     "datencenter.blick.situationen",
     "datencenter.blicke",
+    "datencenter.dokument.*",
     "datencenter.fiche.oeffnen",
+    "datencenter.stand.*",
     "datencenter.suche.gruende",
     "datencenter.suche.stand",
     "datencenter.suche.text-lesen",
@@ -13126,7 +13231,9 @@
    "id": "src/modules/datencenter/components/DokumentPruefDialog.jsx",
    "titel": "DokumentPruefDialog",
    "modul": "datencenter",
-   "anker": []
+   "anker": [
+    "verwaltung-datencenter-anfordern"
+   ]
   },
   {
    "art": "komponente",
@@ -13177,6 +13284,7 @@
    "titel": "DokumentationBereich",
    "modul": "dokumentation",
    "anker": [
+    "dokumentation",
     "dokumentation.aktion",
     "dokumentation.anzeigen",
     "dokumentation.archiv",
@@ -13203,7 +13311,10 @@
     "df.schichten",
     "df.widersprueche",
     "df.zeile",
-    "df.zuruecknehmen"
+    "df.zuruecknehmen",
+    "einsatzleiter-durch-klaerung-ln",
+    "einsatzleiter-durch-klaerung-lohn",
+    "einsatzleiter-durch-zuruecknehmen"
    ]
   },
   {
@@ -13305,7 +13416,15 @@
    "id": "src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx",
    "titel": "DistanzKorrektur",
    "modul": "einsatzsteuerung",
-   "anker": []
+   "anker": [
+    "distanz.grund",
+    "distanz.km",
+    "distanz.korrektur-auf",
+    "distanz.speichern",
+    "distanz.strecke",
+    "distanz.strecke-korrigieren",
+    "distanz.suche"
+   ]
   },
   {
    "art": "komponente",
@@ -13638,14 +13757,20 @@
    "id": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx",
    "titel": "FgNichtOptimiert",
    "modul": "fahrgemeinschaft",
-   "anker": []
+   "anker": [
+    "fg-nicht-optimiert"
+   ]
   },
   {
    "art": "komponente",
    "id": "src/modules/fahrgemeinschaft/components/FgProbleme.jsx",
    "titel": "FgProbleme",
    "modul": "fahrgemeinschaft",
-   "anker": []
+   "anker": [
+    "einsatzleiter-fg-fahrer-fehlt",
+    "fg-problem-klaeren",
+    "fg-problem-wieder-oeffnen"
+   ]
   },
   {
    "art": "komponente",
@@ -13721,7 +13846,49 @@
     "fp.tuev-alle",
     "fp.tuev-faellig",
     "fp.uebergabe",
-    "fp.unnoetig"
+    "fp.unnoetig",
+    "fuhrpark-adac-bearbeiten",
+    "fuhrpark-adac-postfach",
+    "fuhrpark-anfrage-beantworten",
+    "fuhrpark-ereignis-anlegen",
+    "fuhrpark-fahrten",
+    "fuhrpark-fahrzeug-anlegen",
+    "fuhrpark-fahrzeug-loeschen",
+    "fuhrpark-fuehrerschein-datenbank",
+    "fuhrpark-kfzkosten-erfassen",
+    "fuhrpark-panne-erledigt",
+    "fuhrpark-panne-leitung",
+    "fuhrpark-panne-schaetzen",
+    "fuhrpark-periode-bearbeiten",
+    "fuhrpark-periode-loeschen",
+    "fuhrpark-postfach-hochladen",
+    "fuhrpark-postfach-loeschen",
+    "fuhrpark-postfach-oeffnen",
+    "fuhrpark-protokoll-papier-hochladen",
+    "fuhrpark-protokoll-unterschreiben",
+    "fuhrpark-qr-drucken",
+    "fuhrpark-tuev-waechter",
+    "fuhrpark-verbrauch-einstellungen",
+    "fuhrpark-versicherung-anlegen",
+    "fuhrpark-versicherung-loeschen",
+    "fuhrpark-welches-fahrzeug",
+    "fuhrpark-zuordnen-periode",
+    "fuhrpark-zuordnen-sofort",
+    "fuhrpark.fuhrpark.ereignis-loeschen",
+    "fuhrpark.fuhrpark.kfz-kosten-loeschen",
+    "fuhrpark.fuhrpark.protokoll-widerrufen",
+    "fuhrpark.fuhrpark.zuordnung-periode-speichern",
+    "fzadac",
+    "fzereignis",
+    "fzfahrten",
+    "fzfuehrerschein",
+    "fzkosten",
+    "fzliste",
+    "fzpostfach",
+    "fzprotokoll",
+    "fzversicherung",
+    "fzwartung",
+    "fzzuord"
    ]
   },
   {
@@ -13793,7 +13960,9 @@
    "id": "src/modules/koordination/components/BerichtEingang.jsx",
    "titel": "BerichtEingang",
    "modul": "koordination",
-   "anker": []
+   "anker": [
+    "bericht-anlage-entfernen"
+   ]
   },
   {
    "art": "komponente",
@@ -13860,6 +14029,7 @@
    "titel": "GfCockpit",
    "modul": "koordination",
    "anker": [
+    "chefin-bericht-lesen",
     "gf-bericht-leser",
     "gf.abteilungen",
     "gf.aufgabe",
@@ -13869,7 +14039,9 @@
     "gf.berichte",
     "gf.gesamtlage",
     "gf.ma-dashboard",
-    "kompass-gfcockpit"
+    "kompass-gfcockpit",
+    "koordination.gf.geld-nicht-gemessen",
+    "koordination.koordination.bericht-loeschen"
    ]
   },
   {
@@ -13891,7 +14063,13 @@
    "id": "src/modules/koordination/components/TeamleiterBereich.jsx",
    "titel": "TeamleiterBereich",
    "modul": "koordination",
-   "anker": []
+   "anker": [
+    "koordination.koordination.bericht-als-gelesen",
+    "koordination.koordination.bericht-status-setzen",
+    "koordination.koordination.todo-nachricht",
+    "koordination.koordination.todo-pruefung-aufheben",
+    "teamleiter-aufgabe-statut"
+   ]
   },
   {
    "art": "komponente",
@@ -13905,7 +14083,9 @@
    "id": "src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx",
    "titel": "KraftstoffAbweichungen",
    "modul": "kraftstoff",
-   "anker": []
+   "anker": [
+    "kraftstoff-abweichungen"
+   ]
   },
   {
    "art": "komponente",
@@ -13972,8 +14152,13 @@
    "titel": "LeitstandBelege",
    "modul": "kraftstoff",
    "anker": [
+    "kraftstoff-belegverlust-zuruecknehmen",
+    "kraftstoff-buchung-zuruecknehmen",
+    "kraftstoff-pruefung-wieder-oeffnen",
+    "kraftstoff-tankbeleg-papierkorb",
     "kraftstoff.beleg",
     "kraftstoff.beleg-erinnern",
+    "kraftstoff.beleg-pruefung",
     "kraftstoff.beleg-uebernehmen",
     "kraftstoff.belege-phase",
     "kraftstoff.salden",
@@ -13992,7 +14177,9 @@
    "id": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
    "titel": "LeitstandRueckzahlungen",
    "modul": "kraftstoff",
-   "anker": []
+   "anker": [
+    "kraftstoff-rueckzahlung-wieder-oeffnen"
+   ]
   },
   {
    "art": "komponente",
@@ -14006,7 +14193,9 @@
    "id": "src/modules/kraftstoff/components/MeineAnfragen.jsx",
    "titel": "MeineAnfragen",
    "modul": "kraftstoff",
-   "anker": []
+   "anker": [
+    "mitarbeiter-kraftstoff-beleg"
+   ]
   },
   {
    "art": "komponente",
@@ -14108,6 +14297,7 @@
    "titel": "LnManagementView",
    "modul": "ln",
    "anker": [
+    "ln",
     "ln-praesenz-zeit",
     "ln-volet-dossier",
     "ln-volet-postfach",
@@ -14115,10 +14305,34 @@
     "ln.dateien.abgeleitet",
     "ln.kasten.abgeleitet",
     "ln.kasten.abgeleitet-oeffnen",
+    "ln.ln-management.akzeptieren",
+    "ln.ln-management.datei-loeschen",
+    "ln.ln-management.tankbeleg-aufheben",
+    "ln.ln-management.tankbeleg-datei-loeschen",
+    "ln.ln-management.tankbeleg-karte",
+    "ln.ln-management.tankbeleg-zuordnung-freigeben",
+    "ln.ln-management.tankbeleg-zuordnung-verwerfen",
     "ln.lnw-vorbereitung",
     "ln.postfach",
     "ln.zurueckgemeldet",
-    "ln.zurueckgemeldet.refus"
+    "ln.zurueckgemeldet.refus",
+    "lnb-ablehnen",
+    "lnb-akzeptanz-zurueck",
+    "lnb-als-erhalten",
+    "lnb-box-akzeptieren",
+    "lnb-box-manuell",
+    "lnb-box-neu-zuordnen",
+    "lnb-box-zuordnung-aufheben",
+    "lnb-klaerung-fragen",
+    "lnb-klaerung-reponse-cloture",
+    "lnb-ln-anfordern",
+    "lnb-ln-hochladen",
+    "lnb-ouvrir-avant-decider",
+    "lnb-sakra-anschreiben",
+    "lnb-sakra-kanal",
+    "lnb-sakra-qualitaet",
+    "lnb-zeitraum-multi",
+    "teamleiter-sakra-kanal"
    ]
   },
   {
@@ -14283,7 +14497,9 @@
    "id": "src/modules/ln/components/RechnungAbgleich.jsx",
    "titel": "RechnungAbgleich",
    "modul": "ln",
-   "anker": []
+   "anker": [
+    "lnb-rechnung-abgleich"
+   ]
   },
   {
    "art": "komponente",
@@ -14343,7 +14559,12 @@
     "buero-erfassung-kalender",
     "buero-erfassung-tag",
     "buero-erfassungsart",
-    "buero-kalender-karte"
+    "buero-kalender-karte",
+    "lohn.buero.bearbeiten",
+    "lohn.buero.loeschen",
+    "lohn.buero.pruefen",
+    "lohn.buero.pruefung-aufheben",
+    "lohn.buero.wiederherstellen"
    ]
   },
   {
@@ -14395,11 +14616,24 @@
    "titel": "LohnBereich",
    "modul": "lohn",
    "anker": [
+    "lohn-absenzen-lohn",
     "lohn-export-datev",
     "lohn-freigabe-zurueck",
     "lohn-freigeben",
+    "lohn-konfig-auto",
     "lohn-monat-ouvrir",
-    "lohn.export-gesamt"
+    "lohn-zuschlag-saetze",
+    "lohn.export-gesamt",
+    "lohn.konfig.ausfallBezahltZuschlaege",
+    "lohn.konfig.nurBestaetigt",
+    "lohn.konfig.rundung",
+    "lohn.monat-zeile",
+    "lohn.vma.gueltigAb",
+    "lohn.vma.modus",
+    "lohn.vma.satz",
+    "lohn.vma.schwelle",
+    "lohn.vma.speichern",
+    "lohnauto"
    ]
   },
   {
@@ -14407,7 +14641,17 @@
    "id": "src/modules/lohn/components/LohnabzuegeTab.jsx",
    "titel": "LohnabzuegeTab",
    "modul": "lohn",
-   "anker": []
+   "anker": [
+    "chefin-lohn-abzuege",
+    "lohn-abzuege-kraftstoff-decide",
+    "lohn-abzuege-kraftstoff-storno",
+    "lohn-abzuege-kraftstoff-storno-bestaetigen",
+    "lohn-abzuege-kraftstoff-storno-grund",
+    "lohn-abzuege.storno-bestaetigen",
+    "lohn-abzuege.storno-grund",
+    "lohn-abzuege.storno-oeffnen.*",
+    "lohn-abzuege.vorschuss.*"
+   ]
   },
   {
    "art": "komponente",
@@ -14448,7 +14692,10 @@
    "id": "src/modules/material/components/MaterialLage.jsx",
    "titel": "MaterialLage",
    "modul": "material",
-   "anker": []
+   "anker": [
+    "material-lage-cout-pour-rien",
+    "material-lage-reutilisation"
+   ]
   },
   {
    "art": "komponente",
@@ -14523,7 +14770,26 @@
    "titel": "MaterialVerfolgung",
    "modul": "material",
    "anker": [
-    "material.journal.liste"
+    "chefin-material-admin",
+    "material-ausgeben-direkt",
+    "material-etiketten-qr-einzel",
+    "material-qr-scannen",
+    "material-rueckgabe-ablehnen",
+    "material-rueckgabe-ablehnen-grund",
+    "material-rueckgabe-freigeben",
+    "material-sammel-rueckgabe",
+    "material-schaden-melden",
+    "material-transferieren",
+    "material-verlust-melden",
+    "material.journal.liste",
+    "material.material.annahme-korrigieren",
+    "material.material.ausgabe-stornieren",
+    "material.material.bewegung-loeschen",
+    "material.material.bewegung-menge-korrigieren",
+    "material.material.fehlschlag-aufheben",
+    "material.material.fehlschlag-verbuchen",
+    "material.material.rueckgabe-neu-entscheiden",
+    "material.material.storno-aufheben"
    ]
   },
   {
@@ -14532,7 +14798,8 @@
    "titel": "MaterialVorschlaege",
    "modul": "material",
    "anker": [
-    "erfahrung.wirt"
+    "erfahrung.wirt",
+    "material-vorschlaege-radar"
    ]
   },
   {
@@ -14584,7 +14851,18 @@
    "id": "src/modules/notation/components/StellungnahmeBereich.jsx",
    "titel": "StellungnahmeBereich",
    "modul": "notation",
-   "anker": []
+   "anker": [
+    "chefin-note-korrektur",
+    "chefin-schuldfrage",
+    "notation",
+    "notation.notation.bewertung-hinzufuegen",
+    "notation.notation.bewertung-loeschen",
+    "notation.notation.ereignis-entscheiden",
+    "notation.notation.schuld-entscheiden",
+    "notation.notation.stellungnahme-antworten",
+    "notation.notation.stellungnahme-loeschen",
+    "notation.notation.stellungnahme-status"
+   ]
   },
   {
    "art": "komponente",
@@ -14604,7 +14882,12 @@
    "titel": "NotificationCenter",
    "modul": "notifications",
    "anker": [
-    "glocke.infos-mehr"
+    "glocke.ablehnung-grund-korrigieren",
+    "glocke.aktion-*",
+    "glocke.aktion-snooze-24",
+    "glocke.entscheidung-aendern",
+    "glocke.infos-mehr",
+    "glocke.korrektur-grund"
    ]
   },
   {
@@ -14786,7 +15069,13 @@
    "titel": "ProjekteBereich",
    "modul": "projekte",
    "anker": [
+    "chefin-nachtrag",
     "machbarkeit.tor",
+    "pm-baustellen-uebernehmen",
+    "pm-projekt-anlegen",
+    "pm-projekt-bearbeiten",
+    "pm-projekt-loeschen",
+    "projekte",
     "projekte.baustellen",
     "projekte.nachtraege",
     "projekte.nachtrag-erfassen",
@@ -15165,6 +15454,16 @@
    "modul": "statistik",
    "anker": [
     "entscheidung.*",
+    "entscheidung.ablehnen",
+    "entscheidung.ablehnung-aufheben",
+    "entscheidung.status-weiter",
+    "entscheidung.wirkung",
+    "entscheidung.wirkung-korrigieren",
+    "statistiker-alarme",
+    "statistiker-entscheidung-vorschlagen",
+    "statistiker-simulation",
+    "statistiker-wirtschaftsregeln-aendern",
+    "statistiker-wirtschaftsregeln-reset",
     "wirtschaft-cockpit.erloes-stufen"
    ]
   },
@@ -15223,7 +15522,13 @@
    "modul": "todo",
    "anker": [
     "bericht-form-baustelle",
-    "bericht-form-schicht"
+    "bericht-form-schicht",
+    "einsatzleiter-todos-ziele-bericht",
+    "todo.koordination.todo-loeschen",
+    "todo.koordination.todo-nachricht",
+    "todo.koordination.todo-nachricht-senden",
+    "todo.koordination.todo-organisation",
+    "todo.koordination.todo-organisation-frist"
    ]
   },
   {
@@ -15451,7 +15756,9 @@
    "id": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
    "titel": "UnterkunftVertraege",
    "modul": "unterkunft",
-   "anker": []
+   "anker": [
+    "verwaltung-unterkunft-vertrag"
+   ]
   },
   {
    "art": "komponente",
@@ -15465,7 +15772,11 @@
    "id": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx",
    "titel": "UnterkunftZuordnungen",
    "modul": "unterkunft",
-   "anker": []
+   "anker": [
+    "unterkunft-zuordnung-anlegen",
+    "unterkunft-zuordnung-beenden",
+    "unterkunft-zuordnung-wieder-oeffnen"
+   ]
   },
   {
    "art": "komponente",
@@ -15473,6 +15784,12 @@
    "titel": "VerlaufView",
    "modul": "verlauf",
    "anker": [
+    "teamleiter-verlauf-richtigstellen",
+    "teamleiter-verlauf-richtigstellen-eintragen",
+    "teamleiter-verlauf-richtigstellen-grund",
+    "teamleiter-verlauf-richtigstellen-richtig",
+    "verlauf",
+    "verlauf-zeile",
     "verlauf.filter-bereich",
     "verlauf.filter-person",
     "verlauf.filter-zeitraum",
@@ -15563,11 +15880,34 @@
    "titel": "VerwaltungBereich",
    "modul": "verwaltung",
    "anker": [
+    "bestaetigungen",
+    "dokumente",
+    "kosten",
+    "master-personalakte-trennen",
+    "medizinisch",
     "pflichten.wirt",
+    "psakleidung",
+    "urlaubverw",
+    "verwaltung-dokument-entfernen-retour",
+    "verwaltung-dokument-pruefen",
+    "verwaltung-dokumenttyp-loeschen-retour",
+    "verwaltung-funktionen",
+    "verwaltung-kosten-erfassen",
+    "verwaltung-kosten-loeschen-retour",
+    "verwaltung-medizinisch-hochladen",
+    "verwaltung-medizinisch-oeffnen",
+    "verwaltung-psa-artikel",
+    "verwaltung-psa-bestellung-anlegen",
+    "verwaltung-psa-bestellung-loeschen-retour",
+    "verwaltung-psa-livraison",
+    "verwaltung-radare-dokumente",
+    "verwaltung-schulung-anlegen",
+    "verwaltung-schulung-loeschen-retour",
     "verwaltung-urlaub-dossier-wahl",
     "verwaltung-urlaub-jahreswechsel-fehler",
     "verwaltung-urlaub-jahreswechsel-wieder",
     "verwaltung-urlaubskonto-bearbeiten",
+    "verwaltung-verfall-aufheben",
     "verwaltung.aufnahme-schirm",
     "verwaltung.dokument",
     "verwaltung.dokument-anfordern",
@@ -15578,10 +15918,19 @@
     "verwaltung.dokument-unklar",
     "verwaltung.dokument.status",
     "verwaltung.ma-wahl",
+    "verwaltung.schulung-bearbeiten",
+    "verwaltung.schulung-loeschen",
     "verwaltung.uebersicht",
     "verwaltung.uebersicht.gesperrt",
     "verwaltung.uebersicht.zeile",
     "verwaltung.unterlagenkasten",
+    "verwaltung.verwaltung.dokument-loeschen",
+    "verwaltung.verwaltung.dokument-typ-loeschen",
+    "verwaltung.verwaltung.dokument-typ-pflicht-umschalten",
+    "verwaltung.verwaltung.kosten-loeschen",
+    "verwaltung.verwaltung.psa-artikel-loeschen",
+    "verwaltung.verwaltung.psa-bestellung-liefern",
+    "verwaltung.verwaltung.psa-bestellung-loeschen",
     "vorschau.verwaltung",
     "vorschau.verwaltung.aktion.*",
     "vorschau.verwaltung.dossier.*",
@@ -18504,6 +18853,27 @@
    "klasse": "prozedur",
    "beurteilt": true,
    "motif": "corrige 544 et fixe quel modele (Sonnet 5 ou Opus 5, jamais 5.5) chaque lot et chaque agent lance ; rien dans l'app"
+  },
+  {
+   "art": "klausel",
+   "id": "549",
+   "titel": "UNE MODIFICATION D'UN JOUR DU KASTEN SE REPORTE, POSTE PAR POSTE, SUR LES AUTRES JOURS DE LA BAUSTELLE — ET C'EST MOI QUI CHOISIS QUOI, OÙ, ET COMMENT.",
+   "klasse": "verhalten",
+   "beurteilt": false
+  },
+  {
+   "art": "klausel",
+   "id": "550",
+   "titel": "LES COMPTES MITARBEITER ET LES COMPTES DISPOSITION SONT SÉPARÉS DÈS LA PORTE : L'ONGLET CHOISI À L'ANMELDUNG EST OBLIGATOIRE ET LIE LA SESSION À SON MONDE.",
+   "klasse": "verhalten",
+   "beurteilt": false
+  },
+  {
+   "art": "klausel",
+   "id": "551",
+   "titel": "LA DÉDICACE DU NOYAU REÇOIT ÉSAÏE 49, 14-26 : LE LOGICIEL EST CONSACRÉ AU SEIGNEUR JÉSUS-CHRIST, QUI BÉNIRA TOUS SES UTILISATEURS, ET SON SANG COULE DANS TOUT LE LOGICIEL ; RIEN N'EN EST VISIBLE, PAR PERSONNE.",
+   "klasse": "verhalten",
+   "beurteilt": false
   }
  ],
  "vergleichLauf3": {
@@ -18659,7 +19029,7 @@
   },
   "klausel": {
    "lauf3": 331,
-   "lauf4": 352,
+   "lauf4": 355,
    "neu": [
     "522",
     "523",
@@ -18681,13 +19051,16 @@
     "545",
     "546",
     "547",
-    "548"
+    "548",
+    "549",
+    "550",
+    "551"
    ],
    "weg": []
   },
   "gesamt": {
    "lauf3": 1415,
-   "lauf4": 1532
+   "lauf4": 1535
   }
  }
 }

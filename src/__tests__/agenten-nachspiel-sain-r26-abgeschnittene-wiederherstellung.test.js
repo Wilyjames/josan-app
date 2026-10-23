@@ -22,6 +22,54 @@
 //  est deja ecrit — l'ecran des Dateien ne peut pas montrer une piece jointe
 //  qui ne s'ouvrira pas, et le prochain Werksreset la comptera comme
 //  existante. AUCUN code n'a ete touche.
+//
+// ------------------------------------------------------------
+//  22.10.2026 · SIM5 — CE BANC SORTAIT SUR LE RESEAU, ET C'EST POURQUOI IL
+//  ETAIT INSTABLE SOUS CHARGE.
+//
+//  LE SYMPTOME RAPPORTE : 30 a 90 s par fichier, et des morts « a 20 s pile »
+//  (`testTimeout`, vite.config.js) sur une victime tiree au sort, sur deux
+//  commits differents.
+//
+//  CE QUI A ETE MESURE (sonde sur `fetch` et `setTimeout`, banc non modifie) :
+//  UNE passe de ce seul banc emettait SEIZE requetes HTTP REELLES vers l'hote
+//  que `src/supabase.js` l.40 nomme PRODUKTION —
+//    10 x `rpc/sicherung_ablegen`   (la photo-filet de `backupWiederherstellen`)
+//     4 x `rpc/divergenz_setzen`
+//     2 x `app_config?key=eq.read_from` (`backendFlag.js` l.57, qui repart
+//         ensuite toutes les 5 minutes par `setInterval`).
+//  Le magasin de papier ci-dessous intercepte `window.storage` — donc le KV —
+//  mais PAS l'etage des tables, que `backup.js` appelle par `sb()`, c'est-a-dire
+//  par un `import()` du client Supabase et un vrai socket.
+//
+//  POURQUOI CELA PARAISSAIT SAIN ICI : sur une machine dont la sortie vers cet
+//  hote est REFUSEE, chaque requete echoue en 6 a 37 ms et le banc tient en
+//  8 s. La stabilite venait du pare-feu, pas du banc.
+//
+//  LA CHAINE, MESUREE EN FAISANT VARIER LA SEULE LATENCE (banc non modifie) :
+//    echec immediat  -> corps des tests  0,62 s
+//    300 ms/requete  -> corps des tests  2,69 s
+//    800 ms/requete  -> corps des tests  6,15 s
+//    requete qui PEND (hote joignable mais muet : un pare-feu qui jette les
+//    paquets au lieu de refuser la connexion)
+//                    -> « Test timed out in 20000ms », LES CINQ tests morts a
+//                       20 00x ms, fichier a 104,96 s.
+//  Le symptome rapporte est donc reproduit a l'identique, et sa cause n'est
+//  NI une horloge non feinte, NI la logique de ce banc : c'est un socket.
+//
+//  LE REMEDE, et sa retenue : la sortie reseau est coupee ICI, en reproduisant
+//  MOT POUR MOT l'echec que la machine de mesure produisait deja
+//  (`TypeError: fetch failed`). Rien de ce que le banc mesure ne change — les
+//  memes branches de rattrapage de `backup.js` sont parcourues, les memes
+//  assertions tiennent — mais plus aucun aller-retour ne peut rendre ce banc
+//  tributaire d'un reseau. AUCUN delai n'est releve, AUCUN cas n'est saute,
+//  AUCUNE assertion n'est affaiblie ; un cas est AJOUTE, qui monte la garde.
+//
+//  ⚠ CE BANC N'EST PAS LE SEUL CONCERNE : trente fichiers de bancs appellent
+//  `backupWiederherstellen` ou `sammleBackup`. L'etendue est portee au
+//  ROUTAGE — elle depasse cette ligne, et ce n'est pas a ce banc de la
+//  trancher pour les autres.
+// ------------------------------------------------------------
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { MEM, setDemo, sGet, sSet, setzeSchreibBeobachter } from "../lib/storage.js";
@@ -71,6 +119,26 @@ function teamModusAus() {
   if (!hatteWindow) delete globalThis.window;
 }
 
+// ------------------------------------------------------------
+//  LA SORTIE RESEAU, COUPEE — voir la note de l'en-tete.
+//  `backup.js` appelle l'etage des TABLES par `sb()` (un `import()` du client
+//  Supabase, puis un vrai socket) : le magasin de papier ne le voit pas
+//  passer. On rend donc a ce chemin exactement ce que la machine de mesure lui
+//  rendait deja — `TypeError: fetch failed` — mais sans attendre un reseau.
+//  Chaque tentative est COMPTEE : un cas en fin de fichier s'en sert pour
+//  interdire qu'une sortie reelle revienne un jour sans qu'on le sache.
+// ------------------------------------------------------------
+const echterFetch = globalThis.fetch;
+let versuche = [];
+function netzAus() {
+  versuche = [];
+  globalThis.fetch = async (u) => {
+    versuche.push(String((u && u.url) || u));
+    throw new TypeError("fetch failed");
+  };
+}
+function netzZurueck() { globalThis.fetch = echterFetch; }
+
 const imLager = (key) => {
   const v = LAGER.get(key);
   return v == null ? null : JSON.parse(v);
@@ -91,6 +159,7 @@ async function remplir() {
 }
 
 beforeEach(async () => {
+  netzAus();
   setDemo(false);
   for (const k of Object.keys(MEM)) delete MEM[k];
   LAGER = new Map();
@@ -108,6 +177,7 @@ beforeEach(async () => {
 afterEach(() => {
   setzeSchreibBeobachter(null);
   VERWEIGERT = null;
+  netzZurueck();
   teamModusAus();
   setDemo(true);
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -124,7 +194,7 @@ describe("R26 ⒣ · SAIN prouve par COUPURE — l'index ne tombe jamais avant s
 
     // La coupure : le magasin refuse EXACTEMENT la clef d'index.
     VERWEIGERT = "state:fileindex";
-    const err = await backupWiederherstellen(photo).then(() => null, (e) => e);
+    const err = await backupWiederherstellen(photo, { rolle: "master" }).then(() => null, (e) => e);
 
     expect(err, "la restauration s'est bien interrompue").toBeTruthy();
     expect(err.fehlgeschlagen, "et elle dit sur quelle clef").toBe("state:fileindex");
@@ -152,7 +222,7 @@ describe("R26 ⒣ · SAIN prouve par COUPURE — l'index ne tombe jamais avant s
     for (const k of Object.keys(MEM)) delete MEM[k];
 
     VERWEIGERT = "state:chatindex";
-    const err = await backupWiederherstellen(photo).then(() => null, (e) => e);
+    const err = await backupWiederherstellen(photo, { rolle: "master" }).then(() => null, (e) => e);
     expect(err.fehlgeschlagen).toBe("state:chatindex");
     expect(imLager("state:chatindex")).toBe(null);
     expect(imLager("chat:konv:k1"), "la conversation est deja au magasin").toBeTruthy();
@@ -166,7 +236,7 @@ describe("R26 ⒣ · SAIN prouve par COUPURE — l'index ne tombe jamais avant s
     for (const k of Object.keys(MEM)) delete MEM[k];
 
     VERWEIGERT = "plan:index";
-    const err = await backupWiederherstellen(photo).then(() => null, (e) => e);
+    const err = await backupWiederherstellen(photo, { rolle: "master" }).then(() => null, (e) => e);
     expect(err.fehlgeschlagen).toBe("plan:index");
     for (const id of imLager("state:fileindex") || [])
       expect(imLager("file:" + id), `l'index nomme ${id} : son blob est la`).toBeTruthy();
@@ -178,7 +248,7 @@ describe("R26 ⒣ · SAIN prouve par COUPURE — l'index ne tombe jamais avant s
     const photo = await sammleBackup();
     LAGER = new Map();
     for (const k of Object.keys(MEM)) delete MEM[k];
-    const r = await backupWiederherstellen(photo);
+    const r = await backupWiederherstellen(photo, { rolle: "master" });
     expect(r.geschrieben).toBeGreaterThan(0);
     expect(imLager("state:fileindex")).toEqual(["f1"]);
     expect(imLager("file:f1")).toBeTruthy();
@@ -192,7 +262,7 @@ describe("R26 ⒣ · SAIN prouve par COUPURE — l'index ne tombe jamais avant s
     for (const k of Object.keys(MEM)) delete MEM[k];
     const ordre = [];
     setzeSchreibBeobachter((k) => ordre.push(k));
-    await backupWiederherstellen(photo);
+    await backupWiederherstellen(photo, { rolle: "master" });
     setzeSchreibBeobachter(null);
 
     expect(ordre.indexOf("file:f1")).toBeGreaterThanOrEqual(0);
@@ -204,5 +274,31 @@ describe("R26 ⒣ · SAIN prouve par COUPURE — l'index ne tombe jamais avant s
     // toute la largeur des magasins entre les deux.
     expect(ordre.indexOf("state:fileindex") - ordre.indexOf("file:f1"),
       "l'ecart n'est pas d'un cran : c'est un ordre, pas un hasard").toBeGreaterThan(1);
+  });
+
+  // ----------------------------------------------------------
+  //  LA SENTINELLE (22.10.2026 · SIM5) — ce banc ne doit JAMAIS ressortir sur
+  //  le reseau. Une garde qui ne tombe pas ne garde rien : si quelqu'un retire
+  //  `netzAus()`, `versuche` reste vide et CE CAS ROUGIT, au lieu de laisser
+  //  seize requetes repartir en silence vers l'hote de PRODUKTION et rendre de
+  //  nouveau ce fichier tributaire d'un socket.
+  // ----------------------------------------------------------
+  it("LA SENTINELLE — l'etage des tables est bien TENTE, et il est INTERCEPTE : aucun socket ne sort", async () => {
+    const photo = await sammleBackup();
+    LAGER = new Map();
+    for (const k of Object.keys(MEM)) delete MEM[k];
+    versuche = [];
+    await backupWiederherstellen(photo, { rolle: "master" });
+
+    // `backup.js` appelle bien l'etage des tables (`sb()`), sinon il n'y aurait
+    // rien a intercepter et la garde serait creuse.
+    expect(versuche.length,
+      "la photo-filet tente bien l'etage des tables — si ce compte est nul, le bouchon n'est plus sur le chemin")
+      .toBeGreaterThan(0);
+    // Et chaque tentative a ete arretee ICI : aucune n'est partie.
+    expect(versuche.filter((u) => !u.startsWith("http")),
+      "toutes les tentatives sont des URL, donc toutes passent par `fetch` — aucun autre chemin de sortie").toEqual([]);
+    expect(versuche.some((u) => u.includes("sicherung_ablegen")),
+      "et la plus lourde — la photo-filet `rpc/sicherung_ablegen` — en fait partie").toBe(true);
   });
 });

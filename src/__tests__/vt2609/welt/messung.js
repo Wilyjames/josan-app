@@ -920,18 +920,36 @@ export async function verriegelungFamilieMessen(W) {
       spielen: (F) => alsAkteur(AKTEURE.lohn, () => kr.tankbelegDirektAnlegen({
         dateiId: `vt2609-sonde-${F.monat}`, belegBetrag: 90, note: `VT2609 Sonde ${F.monat}`,
         akteur: AKTEURE.lohn.name, von: F.tag, bis: F.tag, tankstelle: "Shell A5" })) },
+    // 18.10.2026 (train 4) — LA PORTE A APPRIS LE NO-OP : un constat reposé à l'identique rend
+    // l'existant sans écrire (le défaut « deux récits du même fait » est réparé). La sonde fait
+    // donc comme ses voisines bestaetigung et planung : elle pose le CONTRAIRE de l'état lu,
+    // sinon le geste rejoué n'écrirait rien et la mesure ne prouverait pas que la porte a été vue.
     { id: "durchfuehrung", porte: "durchfuehrungRepository.setzen", was: "constater une Schicht, SANS motif",
-      spielen: (F, e) => alsAkteur(AKTEURE.einsatzleiter, () => durchfuehrungRepository.setzen({
-        tag: e.weekTag, name: e.name, maId: e.maId, schichtKey: `b${e.block}:t${e.tag}:p${e.pi}`,
-        status: "durchgefuehrt", akteur: AKTEURE.einsatzleiter.name, rolle: "einsatzleiter",
-        schichtDatum: isoLokal(e.date) })) },
+      spielen: async (F, e) => {
+        const { dwKey } = await import("../../../modules/durchfuehrung/logic.js");
+        const key = `b${e.block}:t${e.tag}:p${e.pi}`;
+        const S = await durchfuehrungRepository.list();
+        const da = S[dwKey(e.weekTag, e.name)] && S[dwKey(e.weekTag, e.name)].schichten[key];
+        return alsAkteur(AKTEURE.einsatzleiter, () => durchfuehrungRepository.setzen({
+          tag: e.weekTag, name: e.name, maId: e.maId, schichtKey: key,
+          status: da && da.st === "durchgefuehrt" ? "offen" : "durchgefuehrt",
+          akteur: AKTEURE.einsatzleiter.name, rolle: "einsatzleiter",
+          schichtDatum: isoLokal(e.date) }));
+      } },
     { id: "durchfuehrungMitGrund", porte: "durchfuehrungRepository.setzen (notiz)",
       was: "le MÊME constat, avec un rôle permis ET un motif écrit",
-      spielen: (F, e) => alsAkteur(AKTEURE.einsatzleiter, () => durchfuehrungRepository.setzen({
-        tag: e.weekTag, name: e.name, maId: e.maId, schichtKey: `b${e.block}:t${e.tag}:p${e.pi}`,
-        status: "durchgefuehrt", akteur: AKTEURE.einsatzleiter.name, rolle: "einsatzleiter",
-        schichtDatum: isoLokal(e.date),
-        notiz: "VT2609 Sonde : constat tardif, Nachweis reçu après la clôture" })) },
+      spielen: async (F, e) => {
+        const { dwKey } = await import("../../../modules/durchfuehrung/logic.js");
+        const key = `b${e.block}:t${e.tag}:p${e.pi}`;
+        const S = await durchfuehrungRepository.list();
+        const da = S[dwKey(e.weekTag, e.name)] && S[dwKey(e.weekTag, e.name)].schichten[key];
+        return alsAkteur(AKTEURE.einsatzleiter, () => durchfuehrungRepository.setzen({
+          tag: e.weekTag, name: e.name, maId: e.maId, schichtKey: key,
+          status: da && da.st === "durchgefuehrt" ? "offen" : "durchgefuehrt",
+          akteur: AKTEURE.einsatzleiter.name, rolle: "einsatzleiter",
+          schichtDatum: isoLokal(e.date),
+          notiz: "VT2609 Sonde : constat tardif, Nachweis reçu après la clôture" }));
+      } },
     { id: "bestaetigung", porte: "bestaetigungRepository.antwort", was: "confirmer une Schicht",
       // Le monde a déjà confirmé ses Schichten : on répond l'INVERSE, sinon le geste serait rejoué
       // à l'identique et n'écrirait rien, et la mesure ne prouverait pas que la porte a été vue.

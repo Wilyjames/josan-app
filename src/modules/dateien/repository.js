@@ -11,10 +11,10 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
-import { logEreignis } from "../../lib/verlauf.js";
+import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
-import { darfSchreiben, DROLE_LABEL } from "../../lib/roles.js";
+import { darfSchreiben, schreibRechteAktuell, istProfil, DROLE_LABEL } from "../../lib/roles.js";
 import { notificationsRepository, postfachEingangNotif } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
 
@@ -33,7 +33,21 @@ export const DATEIEN_BEREICH = "dateien";
 //  se tait passe, exactement comme hier. Le refus est SILENCIEUX et n'écrit
 //  rien, comme les deux refus voisins de ce fichier (n°250 ⑥).
 // ------------------------------------------------------------
-const darfDateien = (drole, overrides) =>
+// 18.10.2026 · train 4, colonne PRÜFSTAND — LE DROIT RETIRÉ PASSAIT ENCORE.
+// Le droit « dateien » retiré à « lnb » dans les Stammdaten (la surcharge
+// vivante, `schreibRechteAktuell`) ne retirait rien ici : `darfSchreiben`
+// était appelé SANS la surcharge, la porte obéissait à la matrice d'usine et
+// ignorait la décision écrite de la direction — ce que torwache.js:78 fait
+// correctement depuis le 17.09. Absent = l'ambiant, nommé = ce qui est nommé.
+// L'acteur reste celui que l'appelant déclare, et l'appelant muet passe comme
+// hier : `statusSetzen` et `baustelleArchivieren` sont des CASCADES déclarées
+// (ohneWache, l.711 — le Datencenter, les Aushänge, la fermeture d'un
+// chantier les jouent sous la session de l'acte amont, déjà jugé) ; juger la
+// SESSION ici re-jugerait la chaîne avec le domaine du second module,
+// exactement ce que torwache.js s'interdit. Qu'un acteur direct puisse se
+// taire est l'affaire de la FICHE de ces portes (cascade = code W), pas d'un
+// verrou de plus ici.
+const darfDateien = (drole, overrides = schreibRechteAktuell()) =>
   !clean(drole) || darfSchreiben(DATEIEN_BEREICH, clean(drole), overrides);
 
 export const DATEIEN_STATUS_KEY = "state:dateien_status";
@@ -293,7 +307,8 @@ const _dateienRepositoryRoh = {
     const jetzt = clean(am) || new Date().toISOString();
     const A = await sGet(DATEIEN_ARCHIV_KEY, {});
     const archiv = { ...A };
-    const status = { ...(await sGet(DATEIEN_STATUS_KEY, {})) };
+    const statusVorher = await sGet(DATEIEN_STATUS_KEY, {});
+    const status = { ...statusVorher };
     const neue = [];
     for (const s of liste) {
       const id = clean(s.id);
@@ -322,6 +337,15 @@ const _dateienRepositoryRoh = {
       status[dokId] = { status: "archiviert", ts: jetzt, bearbeiter: clean(wer),
         ...(status[dokId] && status[dokId].notiz ? { notiz: status[dokId].notiz } : {}) };
     }
+    // 17.10.2026 (BUGS-947 · train 4, D1) — UN REJEU QUI N'ARCHIVE RIEN DE
+    // NEUF NE REECRIT RIEN NON PLUS : chaque piece a deja sa fiche d'archive
+    // et son statut « archiviert » (le ts du statut ne se rafraichit pas pour
+    // un non-geste, Q20). La ligne de journal etait deja gardee ; le magasin
+    // suit la meme regle.
+    if (!neue.length && liste.every((s) => {
+      const fiche = A[clean(s.id)] || null;
+      return fiche && statusVorher[fiche.dokId] && statusVorher[fiche.dokId].status === "archiviert";
+    })) return archiv;
     await sSet(DATEIEN_ARCHIV_KEY, archiv);
     await sSet(DATEIEN_STATUS_KEY, status);
     invalidateArchiv();
@@ -462,10 +486,23 @@ const _dateienRepositoryRoh = {
     // quand une photo de chantier disparaissait, plus rien dans l'application
     // ne nommait qui l'avait retirée (R21 A13, Q37 ; Wilfrid : « bug franc,
     // réparer comme la recommandation de la page des 59 »).
-    await logEreignis({ domaene: "dateien", aktion: "foto_geloescht",
-      akteur: clean(wer) || null, ref: fotoId,
-      vorher: `${weg.name || "Foto"} · ${weg.von || "—"}`, nachher: null,
-      details: { baustelleKey, fileId: weg.fileId || null, name: weg.name || "", ts: weg.ts || null } });
+    // 16.10.2026 · BUGS-947 S102-1 — LE JOURNAL POUVAIT EMPORTER LA PHOTO
+    // AVEC LUI. Cet appel etait le SEUL `logEreignis` nu de ce fichier : ses
+    // cinq voisins (l.149, 226, 334, 392, 632) sont tous sous un `try`, par la
+    // doctrine du n°226 — le journal ne retient jamais une ecriture DEJA
+    // VRAIE. Ici il la retenait, et de la pire facon : le `sSet` juste au-
+    // dessus a deja retire la photo du dossier, donc une chute du journal
+    // (`sSeriell` + `sSet` sur le magasin d'evenements) sautait les DEUX gestes
+    // qui suivent — le nettoyage du suivi et, surtout, L'ECRITURE A LA
+    // CORBEILLE. La photo etait alors partie du dossier, absente de la
+    // corbeille, donc IRRECUPERABLE, et l'utilisateur voyait une erreur qui lui
+    // laissait croire que rien n'avait eu lieu.
+    try {
+      await logEreignis({ domaene: "dateien", aktion: "foto_geloescht",
+        akteur: clean(wer) || null, ref: fotoId,
+        vorher: `${weg.name || "Foto"} · ${weg.von || "—"}`, nachher: null,
+        details: { baustelleKey, fileId: weg.fileId || null, name: weg.name || "", ts: weg.ts || null } });
+    } catch (err) { console.warn("[dateien] Verlauf des entfernten Fotos", err); }
     // ------------------------------------------------------------
     //  04.09.2026 — LA PORTE ÉCRITE QUE PERSONNE N'APPELAIT.
     //  Audit SZENARIEN, « fonctions sans écran » (`statusEntfernen`,
@@ -552,11 +589,18 @@ const _dateienRepositoryRoh = {
     await sSet(FOTOS_PAPIERKORB_KEY,
       liste.filter((f) => !(f && f.id === fotoId && f.baustelleKey === baustelleKey)));
     invalidateFotos();
-    await logEreignis({ domaene: "dateien", aktion: "foto_wiederhergestellt",
-      akteur: clean(wer) || null, ref: fotoId, grund: g,
-      vorher: "entfernt", nachher: `${zurueck.name || "Foto"} · ${zurueck.von || "—"}`,
-      details: { baustelleKey, fileId: zurueck.fileId || null, name: zurueck.name || "",
-        entferntAm: deletedAt || null, rolle: clean(drole) } });
+    // S102-1, meme famille et meme doctrine : le chemin du RETOUR portait le
+    // second `logEreignis` nu du fichier. Les deux `sSet` sont faits et la
+    // photo est de nouveau au dossier ; une chute du journal n'annulait donc
+    // rien, mais elle sautait la cloche et le `return`, et l'ecran annoncait
+    // une erreur pour une remise en place qui avait reussi.
+    try {
+      await logEreignis({ domaene: "dateien", aktion: "foto_wiederhergestellt",
+        akteur: clean(wer) || null, ref: fotoId, grund: g,
+        vorher: "entfernt", nachher: `${zurueck.name || "Foto"} · ${zurueck.von || "—"}`,
+        details: { baustelleKey, fileId: zurueck.fileId || null, name: zurueck.name || "",
+          entferntAm: deletedAt || null, rolle: clean(drole) } });
+    } catch (err) { console.warn("[dateien] Verlauf des zurueckgeholten Fotos", err); }
     try {
       const meldung = postfachEingangNotif({ baustelleKey, fileId: zurueck.fileId,
         name: zurueck.name, von: clean(wer) || DROLE_LABEL[clean(drole)] || "" });

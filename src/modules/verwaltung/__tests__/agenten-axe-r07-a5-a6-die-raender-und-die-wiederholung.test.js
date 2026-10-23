@@ -159,11 +159,17 @@ describe("R07 · A6 — la repetition", () => {
     expect(u.maDokumente).toHaveLength(1);
     expect(u.maDokumente[0].pruefung.status).toBe("geprueft");
     expect(maPlanbar(u.maDokumente, u.dokumentTypen, [], NOW).planbar).toBe(true);
-    // Le controle EXPLICITE, lui, se re-horodate : c'est un geste humain refait.
+    // 17.10.2026 (BUGS-947 · train 4, D1) — RETOURNEE : cette clause disait
+    // « le controle refait se re-horodate, deux lignes ». La maison a tranche
+    // l'inverse depuis (durchfuehrung : « on ne journalise pas un no-op »,
+    // K1690 ; checkinKorrigieren : « la meme heure re-signee n'est pas une
+    // decision ») : LE MEME VERDICT avec LA MEME note rend la marque telle
+    // quelle — l'heure du PREMIER controle fait foi, et une seule ligne au
+    // Verlauf. Un statut ou une note DIFFERENTE reste un geste et retrace.
     expect(typeof u.maDokumente[0].pruefung.am).toBe("string");
-    expect(new Date(u.maDokumente[0].pruefung.am) >= new Date(am1)).toBe(true);
+    expect(u.maDokumente[0].pruefung.am, "l'heure du premier controle fait foi").toBe(am1);
     const spuren = (await verlaufListe("verwaltung")).filter((e) => e.aktion === "dokument_geprueft");
-    expect(spuren, "deux controles, deux lignes — rien n'est avale").toHaveLength(2);
+    expect(spuren, "le meme verdict repose n'ecrit pas une seconde ligne").toHaveLength(1);
   });
 
   it("⑤ `standardTypenSicherstellen` rejoue trois fois n'ajoute rien la deuxieme fois", async () => {

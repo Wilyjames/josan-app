@@ -30,6 +30,7 @@
 //  qu'on tend soi-même à l'utilisateur. Les deux sont corrigés ici.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 
 const GEO = readFileSync(new URL("../geo.js", import.meta.url), "utf8");
@@ -50,15 +51,27 @@ describe("n°140 · le repli de geocode ne franchit plus la frontière", () => {
     // correction cite lui aussi `countrycodes=de`.
     const n = (GEO.match(/nominatim\.openstreetmap\.org\/search\?format=json&limit=1&countrycodes=de/g) || []).length;
     expect(n, "Nominatim direct + Nominatim après simplifyAddr").toBe(2);
+    // PRÉMISSE RÉÉCRITE AVEC SA SOURCE (train 4) : ced4a6a73 (ordre de
+    // Wilfrid du 23.10, `adresseAusText`) a fait naître une TROISIÈME porte
+    // Nominatim, qui demande en plus le détail de l'adresse
+    // (`addressdetails=1`). Elle porte la même frontière (`countrycodes=de`,
+    // puis `adresseAusNominatim` refuse tout `country_code` autre que « de »).
+    // Elle est comptée à part, par sa forme exacte : le total doit rester la
+    // somme des portes filtrées, pas un appel de plus.
+    const n3 = (GEO.match(/nominatim\.openstreetmap\.org\/search\?format=json&addressdetails=1&limit=1&countrycodes=de&q=/g) || []).length;
+    expect(n3, "la porte de adresseAusText (ced4a6a73)").toBe(1);
+    expect(GEO).toMatch(/if\(String\(a\.country_code\|\|""\)\.toLowerCase\(\)!=="de"\)return null;/);
     const total = (GEO.match(/nominatim\.openstreetmap\.org\/search/g) || []).length;
-    expect(total, "aucun appel Nominatim sans filtre pays").toBe(n);
+    expect(total, "aucun appel Nominatim sans filtre pays").toBe(n + n3);
   });
 
   it("④ les DEUX appels Nominatim sont filtrés, y compris celui du repli simplifié", () => {
     // `simplifyAddr` retire « Bahnhof », « Gleis 3 »… puis re-géocode : ce
     // troisième chemin doit porter la même frontière que le premier.
     const i = GEO.indexOf("const simp=simplifyAddr(q)");
-    expect(GEO.slice(i, i + 400)).toMatch(/countrycodes=de/);
+    // Le repli vit dans le bloc `if` qui suit la simplification : sa fenêtre
+    // est ce bloc, pas la ligne de la variable.
+    expect(koerperAb(GEO, i)).toMatch(/countrycodes=de/);
   });
 });
 

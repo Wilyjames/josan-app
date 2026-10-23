@@ -10,7 +10,7 @@
 // ============================================================
 import { clean, euro, fmtH } from "../../../lib/format.js";
 import { isoDay, revDate } from "../../../lib/dates.js";
-import { tagVon, tagLabel, imZeitraum, datumVon, namenMaskieren } from "../logic.js";
+import { tagVon, tagLabel, imZeitraum, datumVon, namenMaskieren, berlinZeit } from "../logic.js";
 import { objekt, tabelle, absatz, untertitel, postenTabelle, neuesBuch } from "../buch.js";
 import { auffaelligkeit, seitText, tageZwischen } from "../regeln.js";
 
@@ -33,10 +33,39 @@ export function tagPlus(iso, n) {
   return isoDay(new Date(d.getFullYear(), d.getMonth(), d.getDate() + n));
 }
 
-/** `HH:MM` d'un horodatage, ou "". */
-export function zeitVon(ts) {
-  const d = revDate(ts);
-  return d ? `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}` : "";
+/** `HH:MM` d'un horodatage, À BERLIN, ou "" (S110-4 : l'heure de la maison,
+ *  pas celle de l'appareil — `berlinZeit` dans `logic.js` le nomme). */
+export const zeitVon = (ts) => berlinZeit(ts);
+
+// ------------------------------------------------------------
+//  16.10.2026 · BUGS-947 S112-7 — UN SEUIL RÉGLÉ À ZÉRO ÉTAIT IGNORÉ.
+//
+//  Les dix-huit lectures de seuil des livres s'écrivaient
+//  `Number(schwellen.<id>) || 7` : zéro est faux en JavaScript, donc un seuil
+//  délibérément réglé à 0 par la Geschäftsführung retombait sur le standard.
+//  Et 0 est un réglage qui a un sens — « alerte-moi dès le jour même », au
+//  lieu de « sept jours avant » : c'est précisément pour cela que
+//  `regeln.js#schwellen` garde tout nombre fini `>= 0` (et que
+//  `schwellenFehler` ne refuse que les négatifs). L'écran laissait régler 0,
+//  le magasin le gardait, et le livre n'en tenait aucun compte.
+// ------------------------------------------------------------
+/** Un seuil : le réglé quand c'est un nombre fini et NON NÉGATIF (0 compris),
+ *  sinon le standard.
+ *
+ *  16.10.2026, relecture du lot — POURQUOI LE NON NÉGATIF EST ICI AUSSI.
+ *  `regeln.js#schwellen` est l'autorité : elle ne garde un réglage que s'il est
+ *  `Number.isFinite(v) && v >= 0`, et `schwellenFehler` refuse les négatifs à
+ *  l'écriture. Ce lecteur-ci laissait pourtant passer un négatif (l'ancien
+ *  `Number(x) || 7` le laissait passer aussi — ce n'est donc pas une
+ *  régression, mais une faute héritée que je peux fermer maintenant que ce
+ *  lecteur est unique). Un seuil négatif n'est pas un réglage : `tageZwischen
+ *  > -5` est vrai tout le temps, donc l'Auffälligkeit se lèverait chaque jour,
+ *  sur chaque objet, sans que personne ait demandé cela. Les deux portes
+ *  disent maintenant la même chose. */
+export function schwelle(wert, standard) {
+  if (wert == null || wert === "") return standard;
+  const n = Number(wert);
+  return Number.isFinite(n) && n >= 0 ? n : standard;
 }
 
 /** `YYYY-MM` d'un jour. */
@@ -80,7 +109,35 @@ export function anlagenSammeln(liste) {
  *  Widerruf, Wiederherstellung, Korrektur, Wiedereröffnung) — la section
  *  « Korrekturen und Rücknahmen », le seul endroit où « ce qui a changé » est
  *  légitime. Rend des lignes pour `KORR_SPALTEN` (buch.js). */
-const KORREKTUR = /storn|widerruf|wiederherstell|korrektur|korrigiert|wiedereroeffn|wiedereröffn|zurueckgenommen|zurückgenommen|zurueck_|_zurueck|geloescht|gelöscht|entfernt|wieder_geoeffnet|geoeffnet|wieder_offen|reset/i;
+// 16.10.2026 · BUGS-947 S110-5 — « KORREKTUREN UND RÜCKNAHMEN » PORTAIT DES
+// GESTES ORDINAIRES.
+//
+// ① `geoeffnet` NU est RETIRÉ. Il attrapait `app_geoeffnet`,
+//    `dossier_geoeffnet`, `dossier_kette_geoeffnet`, `buero_monat_geoeffnet`
+//    et `medizinisch_geoeffnet` : OUVRIR quelque chose ne réécrit aucun
+//    passé. Rien n'est perdu — toutes les RÉouvertures de la maison se
+//    nomment `…_wieder_geoeffnet` ou `wiedereroeffnet`, et les deux motifs
+//    restent là.
+// ② Deux retraits nommément exclus (`KEINE_KORREKTUR`). Ce sont des gestes
+//    du PRÉSENT, et chacun est le troisième d'un triplet dont les deux
+//    autres n'entrent pas ici : `baustelle_name_entfernt` est le frère de
+//    `baustelle_benannt` et `baustelle_umbenannt` (verlauf/baustellenName.js
+//    §K-1676), et `distanzen_entfernt` vide un cache de distances
+//    (einsatzsteuerung/repository.js). N'en garder que la forme « entfernt »
+//    classait un tiers d'un même geste en correction.
+// ③ `entfernt` et `reset` RESTENT, parce que ce qu'ils attrapent d'autre
+//    réécrit vraiment le passé : `ln_entfernt`, `schicht_entfernt`,
+//    `aus_schicht_entfernt`, `mitarbeiter_entfernt`, `tag_entfernt`, et
+//    `werksreset`, le seul `reset` de la maison. Les retirer en bloc, comme
+//    le rapport le proposait, aurait fait MANQUER à la section de vraies
+//    reprises — la faute inverse, et la plus grave des deux.
+const KORREKTUR = /storn|widerruf|wiederherstell|korrektur|korrigiert|wiedereroeffn|wiedereröffn|zurueckgenommen|zurückgenommen|zurueck_|_zurueck|geloescht|gelöscht|entfernt|wieder_geoeffnet|wieder_offen|reset/i;
+const KEINE_KORREKTUR = /^(?:baustelle_name_entfernt|distanzen_entfernt)$/i;
+/** L'acte RÉÉCRIT-IL le passé ? (S110-5) */
+export const istKorrektur = (aktion) => {
+  const a = String(aktion || "");
+  return KORREKTUR.test(a) && !KEINE_KORREKTUR.test(a);
+};
 
 export function korrekturenAus(verlauf = [], spanne = null, { nurDomaenen = null, aktionName = (c) => c, maskieren = [] } = {}) {
   const m = (v) => (maskieren && maskieren.length ? namenMaskieren(v, maskieren) : v);
@@ -89,7 +146,7 @@ export function korrekturenAus(verlauf = [], spanne = null, { nurDomaenen = null
     : String(v));
   const out = [];
   for (const e of verlauf || []) {
-    if (!e || !KORREKTUR.test(String(e.aktion || ""))) continue;
+    if (!e || !istKorrektur(e.aktion)) continue;
     if (nurDomaenen && !nurDomaenen.includes(e.domaene)) continue;
     if (spanne && !imZeitraum(e.ts, spanne)) continue;
     const was = [];

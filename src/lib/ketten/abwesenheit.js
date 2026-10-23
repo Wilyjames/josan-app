@@ -65,6 +65,15 @@ export const LOHN_BEREICHE = Object.freeze(["lohn", "lohn_abzuege", "lohn_export
 export const BEDINGUNG = Object.freeze({
   bestaetigung_erhalten: "bestaetigung_erhalten",
   unterkunft_geprueft: "unterkunft_geprueft",
+  // S066-5 (BUGS-947), releve et REFUSE : `fahrt_geprueft` n est le
+  //  `bedingungCode` d AUCUNE etape, et c est juste. L etape 5 pose DEUX taches
+  //  (`unterkunft_fahrt` : le lit chez l Unterkunft, la place en voiture chez la
+  //  Fahrgemeinschaft) et `fertig("unterkunft_fahrt")` n est vrai que quand
+  //  TOUTES les taches de l etape le sont — la reponse du co-responsable est
+  //  donc bien attendue, sous ce code-ci. Lui donner une condition propre, sans
+  //  rien qui l observe dans `beobachtet`, ferait rendre « ungelesen » pour
+  //  toujours a `dossierAbschluss` : le dossier ne se fermerait JAMAIS.
+  //  Le nom reste parce qu il nomme un fait du concept (SMART v1 §5/§6).
   fahrt_geprueft: "fahrt_geprueft",
   kunde_entschieden: "kunde_entschieden",
 });

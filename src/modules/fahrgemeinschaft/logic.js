@@ -227,7 +227,7 @@ export function fahrzeugEinsatzFehler(fahrzeug, { sperre = null } = {}) {
 //  crée la Fahrt (n°34).
 // ============================================================
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
-import { dayDate, isoDay } from "../../lib/dates.js";
+import { dayDate, berlinTag } from "../../lib/dates.js";
 import { naehe, plzVon, ortVon } from "../../lib/geo.js";
 // AUDIT 06.08 (JOSAN-P1-012) — la forme des Zuordnungen appartient au Fuhrpark.
 // Les deux fonctions d'ici cherchaient `z.maId` et `!z.ende` ; le Fuhrpark écrit
@@ -254,7 +254,7 @@ export function planVorschlaege({ weeks = [], datumIso, mitarbeiter = [],
   for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
     if (niemandVorOrt(e.status)) continue;   // n°186 : Ausfall aussi — personne n y va
     const d = dayDate(w.monday, e.tag);
-    if (!d || isoDay(d) !== datumIso) continue;
+    if (!d || berlinTag(d) !== datumIso) continue;
     if (!clean(e.name)) continue;
     tagesEinsaetze.push(e);
   }
@@ -266,17 +266,41 @@ export function planVorschlaege({ weeks = [], datumIso, mitarbeiter = [],
     if (!je.has(k)) je.set(k, { baustellen: new Set([clean(e.baustelle)]), eintraege: [] });
     je.get(k).eintraege.push(e);
   }
+  // ============================================================
+  //  BUGS-947 S132-8 — LA FUSION S ARRETAIT AVANT LE POINT FIXE.
+  //
+  //  Un seul passage, en ne comparant QUE le premier chantier de chaque
+  //  groupe. Trois chantiers [A, B, C] ou B est proche de A et de C, mais A
+  //  loin de C : i=0 ecartait C, fusionnait B — et `splice` raccourcissait la
+  //  liste sous les pieds de la boucle, qui s arretait. C restait seul, alors
+  //  qu il avait un voisin DANS le groupe de A. Les hommes de C partaient a
+  //  trois voitures d un chantier mitoyen.
+  //
+  //  On recommence tant qu une fusion a eu lieu : c est le liage simple (une
+  //  seule paire proche suffit a reunir deux groupes), et la boucle s arrete
+  //  quand plus rien ne bouge.
+  // ============================================================
   const gruppen = [...je.values()];
-  for (let i = 0; i < gruppen.length; i++) for (let j = gruppen.length - 1; j > i; j--) {
-    const a = [...gruppen[i].baustellen][0], b = [...gruppen[j].baustellen][0];
-    const adrA = baustellenAdr[a], adrB = baustellenAdr[b];
-    if (!adrA || !adrB) continue;
-    const n = naehe(adrA, adrB);
-    if (n.stufe === "nah" || n.stufe === "mittel") {
-      for (const bs of gruppen[j].baustellen) gruppen[i].baustellen.add(bs);
-      gruppen[i].eintraege.push(...gruppen[j].eintraege);
-      gruppen.splice(j, 1);
-    }
+  let verschmolzen = true;
+  while (verschmolzen) {
+    verschmolzen = false;
+    for (let i = 0; i < gruppen.length && !verschmolzen; i++)
+      for (let j = gruppen.length - 1; j > i; j--) {
+        // Liage SIMPLE : une seule paire de chantiers proches suffit — le
+        // premier de chaque groupe n est plus la seule ancre.
+        const nah = [...gruppen[i].baustellen].some((a) => [...gruppen[j].baustellen].some((b) => {
+          const adrA = baustellenAdr[a], adrB = baustellenAdr[b];
+          if (!adrA || !adrB) return false;
+          const st = naehe(adrA, adrB).stufe;
+          return st === "nah" || st === "mittel";
+        }));
+        if (!nah) continue;
+        for (const bs of gruppen[j].baustellen) gruppen[i].baustellen.add(bs);
+        gruppen[i].eintraege.push(...gruppen[j].eintraege);
+        gruppen.splice(j, 1);
+        verschmolzen = true;
+        break;
+      }
   }
   // 3 · dans chaque groupe : grappes d'heures compatibles (ecart <= 60 min)
   const out = [];
@@ -421,6 +445,13 @@ export function zeitGrappen(sortiert, fenster = 60) {
 export function fahrgemeinschaftEmpfehlung({
   weeks = [], datumIso, baustelle, mitarbeiter = [], fuehrerscheine = {},
   zuordnungen = [], fahrten = [], fahrzeuge = [], zeitfenster = 60,
+  // BUGS-947 S133-2 — LE POINT DE DEPART REEL, ICI AUSSI. `planVorschlaege`
+  // et `fgAnalyse` passent tous deux par `startpunktVon` avec les
+  // `unterkuenfte` ; cette fonction-ci lisait `m.start` tout court. Un homme
+  // loge en Unterkunft a cote du chantier etait donc regroupe sur la zone de
+  // son DOMICILE, a trois cents kilometres. Sans `unterkuenfte`,
+  // `startpunktVon` retombe sur `ma.start` : le comportement d avant.
+  unterkuenfte = [],
 } = {}) {
   const leer = { baustelle: clean(baustelle), datum: datumIso || "", vorschlaege: [],
     ohneAdresse: [], bereitsUnterwegs: [], alleine: [] };
@@ -433,7 +464,7 @@ export function fahrgemeinschaftEmpfehlung({
     if (niemandVorOrt(e.status)) continue;   // n°186
     if (norm(e.baustelle) !== norm(baustelle)) continue;
     const d = dayDate(w.monday, e.tag);
-    if (!d || isoDay(d) !== datumIso) continue;
+    if (!d || berlinTag(d) !== datumIso) continue;
     const n = norm(e.name);
     if (!n) continue;
     const min = minutenVon(e.von);
@@ -449,7 +480,8 @@ export function fahrgemeinschaftEmpfehlung({
   for (const { e, min } of jePerson.values()) {
     const m = maVon.get(norm(e.name)) || null;
     const maId = (m && m.id) || null;
-    const person = { maId, name: e.name, start: (m && m.start) || "",
+    const sp = startpunktVon({ ma: m, name: e.name, datum: datumIso, unterkuenfte });
+    const person = { maId, name: e.name, start: sp.adresse || "", startQuelle: sp.quelle,
       von: e.von || "", bis: e.bis || "", min };
     if ((maId && unterwegs.has(maId)) || unterwegs.has(norm(e.name))) {
       bereitsUnterwegs.push({ ...person, grund: "fährt an diesem Tag schon mit" });
@@ -568,7 +600,7 @@ export function baustellenMitBedarf({ weeks = [], datumIso } = {}) {
     // ============================================================
     if (niemandVorOrt(e.status)) continue;
     const d = dayDate(w.monday, e.tag);
-    if (!d || isoDay(d) !== datumIso || !clean(e.name) || !clean(e.baustelle)) continue;
+    if (!d || berlinTag(d) !== datumIso || !clean(e.name) || !clean(e.baustelle)) continue;
     const k = norm(e.baustelle);
     if (!je.has(k)) je.set(k, { baustelle: clean(e.baustelle), personen: new Set() });
     je.get(k).personen.add(norm(e.name));
@@ -594,6 +626,23 @@ export function baustellenMitBedarf({ weeks = [], datumIso } = {}) {
 //  trompeuse, jamais une exclusion silencieuse.
 // ════════════════════════════════════════════════════════════
 import { maUnterkunftAm } from "../unterkunft/logic.js";
+
+// ------------------------------------------------------------
+//  BUGS-947 · 16.10.2026 — LE JOUR D UN EINSATZ EST CELUI DE BERLIN.
+//
+//  `lib/dates.js#isoDay` lit `getFullYear`/`getMonth`/`getDate`, donc
+//  l horloge DU POSTE. Un jour du plan est stocke a minuit UTC : a l ouest de
+//  Greenwich il se relit comme la VEILLE. Mesure, sous
+//  TZ=America/Los_Angeles : `isoDay(dayDate("2026-08-10T00:00:00.000Z", 0))`
+//  rend « 2026-08-09 », donc AUCUN Einsatz du lundi ne correspondait plus au
+//  jour demande — `planVorschlaege` rendait zero suggestion, et trois clauses
+//  de `erkennung.test.js` (plus une de n°477) tombaient sur la base intacte.
+//
+//  La racine vit dans `lib/dates.js`, hors du perimetre de ce lot : elle est
+//  routee a la coordination (un seul mot y suffit — `isoDay` doit rendre
+//  `berlinTag(d)`, que le meme fichier exporte deja). En attendant, CE module
+//  nomme son fuseau : etalon n°252, l entreprise decide, pas le navigateur.
+// ------------------------------------------------------------
 
 export const FG_STATUS = ["Vorschlag", "Bestätigt", "Abgelehnt", "Änderung erforderlich", "Problem", "Beendet"];
 
@@ -878,14 +927,27 @@ export function fgAnalyse({
     }
     // §6.3 : rapprocher les pots compatibles — même région, OU départs à
     // moins de `startDistanzMaxKm` l'un de l'autre quand la distance se sait.
+    // BUGS-947 S132-8 — MEME REPROCHE ICI : un seul passage, et l ancre etait
+    // `topfListe[i][0]`, la premiere personne du pot. Liage simple et point
+    // fixe, comme pour les Baustellen voisines plus haut.
     const topfListe = [...toepfe.values()];
-    for (let i = 0; i < topfListe.length; i++) for (let j = topfListe.length - 1; j > i; j--) {
-      const a = topfListe[i][0], b = topfListe[j][0];
+    const nahGenugP = (a, b) => {
       const za = wohnzone(a.start), zb = wohnzone(b.start);
       const d = dist(a.start, b.start);
-      const nahGenug = d != null ? d <= (+R.startDistanzMaxKm || 30)
+      return d != null ? d <= (+R.startDistanzMaxKm || 30)
         : !!(za && zb && za.region && za.region === zb.region);
-      if (nahGenug) { topfListe[i].push(...topfListe[j]); topfListe.splice(j, 1); }
+    };
+    let topfeVerschmolzen = true;
+    while (topfeVerschmolzen) {
+      topfeVerschmolzen = false;
+      for (let i = 0; i < topfListe.length && !topfeVerschmolzen; i++)
+        for (let j = topfListe.length - 1; j > i; j--) {
+          if (!topfListe[i].some((a) => topfListe[j].some((b) => nahGenugP(a, b)))) continue;
+          topfListe[i].push(...topfListe[j]);
+          topfListe.splice(j, 1);
+          topfeVerschmolzen = true;
+          break;
+        }
     }
 
     for (const topf of topfListe) {
@@ -1120,14 +1182,33 @@ export function fgAktualitaet(fg, { eintraege = [], fahrzeuge = [], sperreFn = n
   const probleme = [];
   if (!fg || fg.status === "Beendet" || fg.status === "Abgelehnt") return probleme;
   const daNamen = nochGeplantNamen(fg, eintraege);
-  const fahrerDa = fg.fahrer && daNamen.has(norm(fg.fahrer.name));
-  if (fg.fahrer && !fahrerDa)
+  // ============================================================
+  //  BUGS-947 S132-7 — UN HOMME SANS NOM N EST PAS UN HOMME DISPARU.
+  //
+  //  La presence se jugeait sur `norm(name)` SEUL. Une personne qui ne porte
+  //  qu un `maId` — nom vide — ne pouvait donc jamais etre trouvee au plan :
+  //  le conducteur etait signale « fahrer_ausgefallen » a chaque passage, et
+  //  le passager « n a plus de place », sur une Fahrgemeinschaft parfaitement
+  //  en ordre. Le plan porte aussi des `maId` : on les compare. Et quand ni
+  //  nom ni id ne sont la, on ne conclut RIEN — un trou n est pas une absence.
+  // ============================================================
+  const daIds = new Set((eintraege || [])
+    .filter((e) => !niemandVorOrt(e && e.status)
+      && (!e.baustelle || norm(e.baustelle) === norm(fg.baustelle)))
+    .map((e) => clean(e && e.maId)).filter(Boolean));
+  const istDa = (p) => {
+    const nm = norm(p && p.name), id = clean(p && p.maId);
+    if (!nm && !id) return true;                 // rien a juger
+    return (!!nm && daNamen.has(nm)) || (!!id && daIds.has(id));
+  };
+  const nennung = (p) => clean(p && p.name) || clean(p && p.maId) || "—";
+  if (fg.fahrer && !istDa(fg.fahrer))
     probleme.push({ typ: "fahrer_ausgefallen",
-      text: `Fahrer ${fg.fahrer.name} ist nicht mehr für ${fg.baustelle} am ${fg.datum} eingeplant` });
+      text: `Fahrer ${nennung(fg.fahrer)} ist nicht mehr für ${fg.baustelle} am ${fg.datum} eingeplant` });
   for (const m of fg.mitfahrer || [])
-    if (!daNamen.has(norm(m.name)))
+    if (!istDa(m))
       probleme.push({ typ: "passagier_offen",
-        text: `${m.name} ist nicht mehr eingeplant — Platz prüfen` });
+        text: `${nennung(m)} ist nicht mehr eingeplant — Platz prüfen` });
   // Le véhicule ne se juge QUE si la liste du Fuhrpark est LÀ — une liste
   // encore vide (chargement) ne doit pas fabriquer de faux « disparu ».
   if (fg.fahrzeugId && fg.fahrzeugId !== "privat" && Array.isArray(fahrzeuge) && fahrzeuge.length) {

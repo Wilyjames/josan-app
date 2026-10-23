@@ -37,10 +37,17 @@ describe("les donnees du mois, lues dans les sources du Fuhrpark", () => {
     kfzKosten: [{ fahrzeugId: "fz-1", datum: "2026-10-01", betrag: 80 }],
   });
 
-  it("une affectation qui couvre le mois fait 30 jours d utilisation, sinon zero", () => {
-    expect(daten["fz-1"].einsatzTage).toBe(30);
+  // BUGS-947 S137-6 : cette clause disait « 30 jours » pour OCTOBRE, qui en
+  // porte 31 — parce que la lecture posait `einsatzTage = periodeTage` des
+  // qu une Zuordnung TOUCHAIT le mois, et que `periodeTage` valait 30 pour
+  // tous les mois de l annee. Elle compte maintenant les jours REELLEMENT
+  // couverts, et la periode est le vrai mois. Ce qu elle garde ne change pas :
+  // une affectation qui couvre tout le mois le couvre, une affectation
+  // terminee en aout ne couvre rien.
+  it("une affectation qui couvre le mois le couvre en entier, sinon zero", () => {
+    expect(daten["fz-1"].einsatzTage, "ouverte depuis septembre : tout octobre").toBe(31);
     expect(daten["fz-2"].einsatzTage, "affectation terminee en aout").toBe(0);
-    expect(daten["fz-1"].periodeTage).toBe(30);
+    expect(daten["fz-1"].periodeTage, "octobre porte 31 jours").toBe(31);
   });
 
   it("les couts et les pannes sont ceux du MOIS, pas d un autre", () => {

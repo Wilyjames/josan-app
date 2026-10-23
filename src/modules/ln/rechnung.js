@@ -169,6 +169,18 @@ export function rechnungAbgleich(week, rechnreg, zuordnung = {}, data = null, fi
       const doppeltMit = doppeltMitFuer(doppelt, o.rechnr, o.title);
       if (reg && istStorno(reg))
         return { ...base, klasse: "manuell", manuellGrund: "storno_konflikt", reg, betrag: null, doppeltMit };
+      // 16.10.2026 (BUGS-947 S160-7) — ET LES DEUX AUTRES LIGNES QUE LA
+      // MAISON NE RAPPROCHE JAMAIS SEULE. Trois lignes plus haut, `valide`
+      // ecarte le Storno, la Gutschrift ET la Sammelrechnung du rapprochement
+      // automatique ; ici, seul le Storno etait juge. Une Gutschrift posee a
+      // la main sortait donc « zugeordnet » avec `reg.eingNetto` pour montant
+      // — un credit compte comme une recette — et une Sammelrechnung portait
+      // sur UN chantier le total de plusieurs. Les deux motifs existent deja
+      // au dictionnaire : aucun texte neuf.
+      if (reg && (istGutschrift(reg) || istMultiChantier(reg)))
+        return { ...base, klasse: "manuell",
+          manuellGrund: istGutschrift(reg) ? "gutschrift" : "multi",
+          reg, betrag: null, doppeltMit };
       // n°279 : pas de ligne au registre ? la recette a pu etre SAISIE A LA
       // MAIN. Meme autorite que la carte et le Postfach — jamais un troisieme
       // filtre recopie. `null` reste `null` si personne n'a rien saisi : on

@@ -480,7 +480,7 @@ describe("R04 · A13 — les deux écritures muettes de la Verwaltung", () => {
     expect(spuren.length, "retirer « 150 SA » sort un homme de ses Schichten : sans témoin").toBe(2);
     const zweite = spuren[0];   // le lecteur du Verlauf rend le plus récent d'abord
     expect(zweite.vorher, "l'avant manque").toContain("150 SA");
-    expect(zweite.nachher, "l'après manque").toBe("200 ARB");
+    expect(zweite.nachher, "l'après manque").toBe("200 HELFER");
     expect(zweite.details.mitarbeiterId).toBe("P-R04-FKT");
   });
 

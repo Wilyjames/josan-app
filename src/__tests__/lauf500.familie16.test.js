@@ -76,7 +76,7 @@ describe("S376/S377 · deux onglets écrivent le même magasin", () => {
 
 describe("S378/S379/S380 · deux onglets valident la MÊME chose", () => {
   it("le même mouvement de matériel rejoué est refusé nommément", async () => {
-    await materialRepository.inventarSpeichern({ id: "art1", name: "ATWS", bestand: 10 });
+    await materialRepository.inventarSpeichern({ rolle: "material", id: "art1", name: "ATWS", bestand: 10 });
     const b = { artikelId: "art1", typ: "ausgabe", baustelle: "KL", menge: 2,
       wer: "Material", empfaenger: "Anna", gueltigeBaustellen: ["KL"] };
     await materialRepository.bewegungBuchen(b);
@@ -86,7 +86,7 @@ describe("S378/S379/S380 · deux onglets valident la MÊME chose", () => {
     expect(S.bewegungen, "un seul mouvement, une seule quantité").toHaveLength(1);
   });
   it("deux retours simultanés ne rendent pas plus que ce qui est sorti", async () => {
-    await materialRepository.inventarSpeichern({ id: "art1", name: "ATWS", bestand: 10 });
+    await materialRepository.inventarSpeichern({ rolle: "material", id: "art1", name: "ATWS", bestand: 10 });
     await materialRepository.bewegungBuchen({ artikelId: "art1", typ: "ausgabe",
       baustelle: "KL", menge: 2, wer: "M", empfaenger: "Anna",
       gueltigeBaustellen: ["KL"] });
@@ -196,7 +196,7 @@ describe("S386→S391 · données LEGACY sans version, sans updatedAt, par modul
   });
   it("et le repository le NORMALISE au lieu de planter", async () => {
     await sSet(MATERIAL_KEY, { inventar: [{ id: "a1", name: "ATWS", bestand: 3 }] });
-    await materialRepository.inventarSpeichern({ id: "a2", name: "Leitkegel", bestand: 5 });
+    await materialRepository.inventarSpeichern({ rolle: "material", id: "a2", name: "Leitkegel", bestand: 5 });
     const S = await sGet(MATERIAL_KEY, {});
     expect(S.bewegungen, "le champ manquant est créé, pas exigé").toEqual([]);
     expect(S.inventar.map((a) => a.id), "et l'ancien article est conservé")

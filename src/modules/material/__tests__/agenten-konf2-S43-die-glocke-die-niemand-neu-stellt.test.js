@@ -70,7 +70,7 @@ afterEach(() => vi.restoreAllMocks());
  *  encore fixé (mindest 0). Rien n'a sonné, et rien ne devait sonner. */
 async function zwoelfOhneSchwelle() {
   const art = await materialRepository.inventarSpeichern(
-    { name: "P-KETTE-S43-ROTLICHT", kategorie: "absperrung", einheit: "Stück",
+    { rolle: "material", name: "P-KETTE-S43-ROTLICHT", kategorie: "absperrung", einheit: "Stück",
       bestand: 12, mindest: 0, preis: 148.5 });
   await materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe",
     menge: 8, baustelle: BAUSTELLE, wer: "Lager", empfaenger: MANN,
@@ -87,7 +87,7 @@ async function zwoelfOhneSchwelle() {
  *  22 h 12 dans « Bestand & Radar », et le chemin exact qui y mène. */
 async function derZeugeVomBildschirm() {
   const art = await materialRepository.inventarSpeichern(
-    { name: "P-KETTE-S43-ROTLICHT-V2", kategorie: "absperrung", einheit: "Stück",
+    { rolle: "material", name: "P-KETTE-S43-ROTLICHT-V2", kategorie: "absperrung", einheit: "Stück",
       bestand: 4, mindest: 2, preis: 148.5 });
   await materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe",
     menge: 4, baustelle: BAUSTELLE, wer: "Lager", empfaenger: MANN,
@@ -134,7 +134,7 @@ describe("S43 · KONF2 — le radar sonne aussi sans geste, et la sentinelle le 
     const artId = await zwoelfOhneSchwelle();
     const u0 = await materialRepository.uebersicht();
     const art0 = u0.inventar.find((a) => a.id === artId);
-    await materialRepository.inventarSpeichern({ ...art0, mindest: 6 });
+    await materialRepository.inventarSpeichern({ rolle: "material", ...art0, mindest: 6 });
 
     const avis = glocken.filter((n) => n.typ === "material_bestand_niedrig");
     expect(avis.length, "le formulaire sonne comme la table").toBe(1);
@@ -179,10 +179,10 @@ describe("S43 · KONF2 — le radar sonne aussi sans geste, et la sentinelle le 
   it("③ UNE SEULE LISTE POUR L'ÉMISSION ET LA SURVIE : les ids posés SONT le sollIds du balayage", async () => {
     const artId = await derZeugeVomBildschirm();          // disponible 0 < 2
     const ok = await materialRepository.inventarSpeichern(
-      { name: "P-KETTE-S43-KEGEL", kategorie: "absperrung", einheit: "Stück",
+      { rolle: "material", name: "P-KETTE-S43-KEGEL", kategorie: "absperrung", einheit: "Stück",
         bestand: 20, mindest: 5, preis: 9 });             // disponible 20 ≥ 5
     const ohne = await materialRepository.inventarSpeichern(
-      { name: "P-KETTE-S43-OHNE-SCHWELLE", kategorie: "sonstiges", einheit: "Stück",
+      { rolle: "material", name: "P-KETTE-S43-OHNE-SCHWELLE", kategorie: "sonstiges", einheit: "Stück",
         bestand: 0, mindest: null, preis: 1 });           // aucun seuil : jamais d'avis
     const u = await materialRepository.uebersicht();
 

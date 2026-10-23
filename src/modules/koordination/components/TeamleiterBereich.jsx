@@ -236,7 +236,14 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
   };
   const archivieren = async (b) => {
     try {
-      await ko.berichtArchivieren({ id: b.id, rolle: akteur });
+      // BUGS-947 S141-6 — LA PERSONNE SIGNE, LE ROLE OUVRE LA PORTE. Ces deux
+      // portes ne recevaient QUE `rolle: akteur`, donc `archiviertVon` et la
+      // ligne de Verlauf portaient un METIER la ou la maison veut un NOM
+      // (n°159 : « Teamleiter » est un role, pas quelqu'un). `wer` est deja
+      // lu dans ce composant et passe aux quatre autres portes voisines
+      // (`berichtStatusSetzen`, `berichtAnlageNachreichen`...) : il n'y avait
+      // que ces deux-la a servir. Deux questions, deux champs.
+      await ko.berichtArchivieren({ id: b.id, akteur: wer, rolle: akteur });
       toast && toast("✓ " + tt("Bericht archiviert"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -250,7 +257,7 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
     });
     if (!a || !a.ok || !String(a.text || "").trim()) return;
     try {
-      await ko.berichtWiederherstellen({ id: b.id, grund: a.text, rolle: akteur });
+      await ko.berichtWiederherstellen({ id: b.id, grund: a.text, akteur: wer, rolle: akteur });
       toast && toast("✓ " + tt("Bericht wiederhergestellt"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -281,7 +288,13 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
   return (<>
     <section className="sec">
       <div className="sec-h"><span className="sec-n">📥</span>
-        <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({liste.length})</span>
+        {/* BUGS-947 S141-7 — L'EN-TETE COMPTAIT CE QU'IL NE MONTRAIT PAS.
+            `liste.length` est le TOTAL des rapports ; quand `alle` est faux,
+            les lignes viennent de `zeigen = [...letzte.values()]`, le dernier
+            rapport de chaque Abteilung. L'en-tete annoncait donc « (34) » au
+            dessus de neuf lignes, et le bouton « Alle Berichte » n'expliquait
+            pas l'ecart. Un compte nomme ce qu'on voit. */}
+        <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({zeigen.length})</span>
         <span className="grow" />
         <button className="btn-ghost sm no-print" onClick={() => setAlle((o) => !o)}>
           {alle ? tt("Nur die letzten") : tt("Alle Berichte")}</button>
@@ -504,7 +517,10 @@ const TAA_KPIS = [
   { id: "erledigt", label: "erledigt", farbe: "gruen", feld: "status", wert: "erledigt" },
 ];
 
-function AufgabeFormular({ start, onSave, onClose, akteur }) {
+// BUGS-947 S142-4 — `toast` entre dans ce formulaire : l'echec d'une piece
+// jointe doit se DIRE, et cet ecran n'a pas d'autre surface pour le dire.
+// Son unique appelant (`AlleAufgaben`, plus bas) le recoit deja.
+function AufgabeFormular({ start, onSave, onClose, akteur, toast = null }) {
   const [f, setF] = useState(start);
   const [busy, setBusy] = useState(false);
   const patch = (p) => setF((x) => ({ ...x, ...p }));
@@ -556,14 +572,42 @@ function AufgabeFormular({ start, onSave, onClose, akteur }) {
         {/* Bloc 26 : pièces jointes — même mécanisme file: que le coin todo. */}
         <label className="lbl taa-breit">{tt("Anhang (optional)")}
           <input className="inp" type="file" accept="image/*,application/pdf"
+            // ------------------------------------------------------------
+            //  BUGS-947 S142-4 — DEUX PIECES JOINTES, UNE SEULE GARDEE, ET UN
+            //  ECHEC MUET.
+            //
+            //  ① `patch({ dateien: [...(f.dateien || []), …] })` lisait le
+            //  `f` CAPTURE au rendu qui a fabrique ce gestionnaire. Deux
+            //  fichiers choisis coup sur coup : le second gestionnaire part
+            //  avec le `f.dateien` d'AVANT le premier (le rendu n'a pas eu
+            //  lieu, l'enregistrement est asynchrone), et sa liste ECRASE la
+            //  premiere piece. Le fichier etait bel et bien enregistre —
+            //  seule la tache l'oubliait. On lit donc l'etat COURANT au
+            //  moment d'ecrire, par le setter fonctionnel : `setF(x => …)`.
+            //
+            //  ② `prepFile` et `saveFile` n'avaient aucun filet : un fichier
+            //  illisible, un quota depasse, une image que le navigateur ne
+            //  decode pas, et le rejet partait non capture. L'homme voyait un
+            //  champ de fichier qui ne montrait rien et aucune raison.
+            // ------------------------------------------------------------
             onChange={async (e) => {
-              const file = e.target.files && e.target.files[0];
+              const feld = e.target;
+              const file = feld.files && feld.files[0];
               if (!file) return;
-              const { prepFile, saveFile } = await import("../../../lib/files.js");
-              const bereit = await prepFile(file, 1400);
-              const id = "todo-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
-              await saveFile(id, bereit);
-              patch({ dateien: [...(f.dateien || []), { dateiId: id, name: file.name }] });
+              try {
+                const { prepFile, saveFile } = await import("../../../lib/files.js");
+                const bereit = await prepFile(file, 1400);
+                const id = "todo-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+                await saveFile(id, bereit);
+                setF((x) => ({ ...x, dateien: [...(x.dateien || []), { dateiId: id, name: file.name }] }));
+              } catch (err) {
+                toast && toast(tt(err && err.message ? err.message : "Datei ist leer"), "err");
+              } finally {
+                // BUGS-947 S142-6 — LE CHAMP SE VIDE. Sans cela, choisir LE
+                // MEME fichier apres un echec ne declenche aucun `change` (la
+                // valeur n'a pas bouge) : le second essai ne partait jamais.
+                feld.value = "";
+              }
             }} />
           {(f.dateien || []).map((d) => <span key={d.dateiId} className="wchip slate taa-datei-chip">📎 {d.name}</span>)}</label>
       </div>
@@ -648,6 +692,8 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
   };
   const [msgOpen, setMsgOpen] = useState(false);
   const [msgText, setMsgText] = useState("");
+  // BUGS-947 S142-7 — la garde d'occupation du commentaire (voir plus bas).
+  const msgBusy = useRef(false);
   // 17.09.2026 — LES DEUX GARDES DE LA PRÜFUNG ÉTAIENT DORMANTES ICI. La porte
   // (`repository.js`, `todoStatus`) n'applique `darfAufgabePruefen` que si
   // l'appelant NOMME sa rolle ; cet écran ne la nommait jamais, et le refus
@@ -764,8 +810,11 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
             côte, et la fiche `teamleiter-aufgabe-statut` sépare pourtant leurs
             domaines en toutes lettres (« In Bearbeitung » offen→in_arbeit,
             « Weiter » blockiert→in_arbeit). Un mot par geste. */}
+        {/* BUGS-947 JOSAN-V2-F15 — `storniert` manquait a cette garde. La boite
+            de stornierung promet en toutes lettres qu'une tache stornee ne se
+            rouvre pas sur cet ecran ; ce bouton la rouvrait. */}
         {t.status !== "in_arbeit" && t.status !== "erledigt" && t.status !== "geprueft" &&
-          t.status !== "blockiert" &&
+          t.status !== "blockiert" && t.status !== "storniert" &&
           <button className="btn-ghost sm" onClick={() => setStatus("in_arbeit")}>▶ {tt("In Bearbeitung")}</button>}
         {["offen", "zugewiesen", "in_arbeit"].includes(t.status) &&
           <button className="btn-ghost sm" onClick={blockieren}>⛔ {tt("Blockiert")}</button>}
@@ -863,9 +912,19 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
           <div className="td-msg-in no-print">
             <input className="inp" data-anker="koordination.koordination.todo-nachricht" data-koordination-key={t.id} placeholder={tt("Kommentar …")} value={msgText}
               onChange={(e) => setMsgText(e.target.value)}
-              onKeyDown={async (e) => { if (e.key === "Enter" && msgText.trim()) {
+              onKeyDown={async (e) => { if (e.key === "Enter" && msgText.trim() && !msgBusy.current) {
+                // BUGS-947 S142-7 — DEUX ENTREE, DEUX COMMENTAIRES. Aucune
+                // garde d'occupation, et `msgText` n'etait vide qu'APRES
+                // l'await : une seconde frappe pendant que l'ecriture vole
+                // repartait avec le MEME texte et posait le commentaire une
+                // deuxieme fois. La garde est un `ref`, pas un etat : elle doit
+                // valoir dans le meme tour que la frappe, sans attendre un
+                // rendu. Elle retombe dans un `finally`, donc meme sur un
+                // refus — sinon un echec lierait la main pour toujours.
+                msgBusy.current = true;
                 try { await ko.todoNachricht({ id: t.id, von: akteur, text: msgText }); setMsgText(""); }
-                catch (err) { toast && toast(tt(err.message), "err"); } } }} />
+                catch (err) { toast && toast(tt(err.message), "err"); }
+                finally { msgBusy.current = false; } } }} />
           </div>
         </div>}
     </div>
@@ -983,7 +1042,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
               );
             })}
           </div>
-          {form && <AufgabeFormular start={form} onSave={save} onClose={() => setForm(null)} akteur={akteur} />}
+          {form && <AufgabeFormular start={form} onSave={save} onClose={() => setForm(null)} akteur={akteur} toast={toast} />}
           {/* UNE rangée de filtres qui replie ; chaque champ porte son étiquette
               VISIBLE (`.lbl`) et une largeur nommée. Les dates gardent la
               largeur d'une date (`.w-datum`) — Wilfrid, 18 h 20. */}
@@ -1268,21 +1327,25 @@ function ZieleTab({ ko, toast, akteur = "teamleiter" }) {
     // le RÔLE qui ouvre la porte (le poseur, ou plus haut), et la PERSONNE qui
     // signe la ligne du Verlauf. Deux questions, deux champs — les confondre
     // ferait juger un objectif par un nom et signer une ligne par un métier.
-    try { await ko.zielStatus({ id, status, wer, rolle: akteur, ...extra }); }
-    catch (e) { toast && toast(tt(e.message), "err"); }
+    // BUGS-947 JOSAN-V2-F16 — le catch avalait l'erreur et rendait `undefined`,
+    // donc `await setStatus(...)` resolvait toujours et le toast de succes
+    // partait meme quand la porte avait refuse. On rend le verdict : true si
+    // la porte a ecrit, false si elle a refuse.
+    try { await ko.zielStatus({ id, status, wer, rolle: akteur, ...extra }); return true; }
+    catch (e) { toast && toast(tt(e.message), "err"); return false; }
   };
   // Les deux gestes de la Prüfung. Sans OUI, aucune porte n'est appelée ; et
   // un renvoi SANS texte n'existe pas — c'est « avec les choses à compléter »
   // pris au mot.
   const abschliessen = async (z) => {
     if (!await zielAbschliessenFrage(z)) return;
-    await setStatus(z.id, "erreicht");
+    if (!await setStatus(z.id, "erreicht")) return;
     toast && toast("✓ " + tt("Ziel abgeschlossen"));
   };
   const zurueckgeben = async (z) => {
     const antwort = await zielUnzureichendFrage(z);
     if (!antwort || !antwort.ok || !clean(antwort.text)) return;
-    await setStatus(z.id, "unzureichend", { nachbesserung: antwort.text });
+    if (!await setStatus(z.id, "unzureichend", { nachbesserung: antwort.text })) return;
     toast && toast("✓ " + tt("Ziel zurückgegeben — die Abteilung wurde benachrichtigt"));
   };
 
@@ -1292,7 +1355,13 @@ function ZieleTab({ ko, toast, akteur = "teamleiter" }) {
         <div className="sec-h"><span className="sec-n">＋</span>
           <span className="sec-t">{tt("ZIELE — TAG & WOCHE")}</span>
           <span className="grow" />
-          {!form && <button className="btn-ghost sm no-print koo-sec-btn" onClick={() => setForm({ ...LEER_ZIEL })}>＋ {tt("Ziel anlegen")}</button>}
+          {/* BUGS-947 S141-2 — `LEER_ZIEL.datum` est calcule UNE FOIS, au
+              chargement du module. Un onglet laisse ouvert la nuit proposait
+              donc la date de la VEILLE comme date par defaut d'un objectif
+              neuf — et un objectif date d'hier naît deja hors de sa periode.
+              Le champ est modifiable, mais une valeur par defaut fausse se
+              valide sans qu'on la relise. Le jour se lit AU CLIC. */}
+          {!form && <button className="btn-ghost sm no-print koo-sec-btn" onClick={() => setForm({ ...LEER_ZIEL, datum: isoDay(new Date()) })}>＋ {tt("Ziel anlegen")}</button>}
         </div>
         <div className="sec-b">
           <div className="hint">{tt("Der Teamleiter sorgt dafür, dass die Tages- und Wochenziele erreicht werden — hier festhalten und abhaken.")}</div>
@@ -1371,7 +1440,9 @@ export function OrganisationRuecknahme({ todo, akteur, onZurueck }) {
             gefahr: true,
             okLabel: tt("Ja, Übernahme zurücknehmen"),
           })) return;
-          await onZurueck(todo.id, grund); setOffen(false); setGrund("");
+          // BUGS-947 S141-4 — on ne ferme et on ne vide que sur un SUCCES.
+          if (await onZurueck(todo.id, grund) === false) return;
+          setOffen(false); setGrund("");
         }}>
         ↺ {tt("Zurücknehmen")}</button>
       <button className="linkbtn" onClick={() => setOffen(false)}>{tt("Abbrechen")}</button>
@@ -1457,11 +1528,18 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
   };
   // 04.09.2026 — R6 : le geste que `repository.js:225` promettait depuis le
   // 02.09 sans que personne l'ait construit.
+  // BUGS-947 S141-4 — LE MOTIF SAISI SE PERDAIT AVEC LE REFUS. Ce
+  // gestionnaire attrapait l'erreur, montrait un toast et rendait
+  // `undefined` : `await onZurueck(...)` resolvait donc toujours, et
+  // `setOffen(false); setGrund("")` fermaient la boite en effacant le motif
+  // que l'homme venait d'ecrire. Il devait le retaper de memoire, apres avoir
+  // repasse la question de confirmation. Il rend son verdict.
   const zurueckziehen = async (id, grund) => {
     try {
       await ko.todoOrganisationZurueckziehen({ id, wer: akteur, grund });
       toast && toast("✓ " + tt("Zurücknehmen"));
-    } catch (e) { toast && toast(tt(e.message), "err"); }
+      return true;
+    } catch (e) { toast && toast(tt(e.message), "err"); return false; }
   };
   return (
     <>
@@ -1608,7 +1686,14 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
                 <div className="kf-item-h">
                   <b className="kf-item-t">📌 {t.titel}</b>
                   <span className="grow" />
-                  <span className="kf-chip grau">{rolleLabel(t.besitzerRolle)}</span>
+                  {/* BUGS-947 S141-5 — `rolleLabel(undefined)` devient
+                      `tt(undefined)`, donc un jeton VIDE ou « undefined » a
+                      l'ecran. Une tache confiee a une PERSONNE sans Abteilung
+                      est legitime (`todoFehler` l'autorise : « un destinataire
+                      NOMME suffit, meme sans role »). Le tableau des
+                      Abteilungen, plus haut, porte deja le repli « — » ; ce
+                      jeton-ci ne l'avait pas. */}
+                  <span className="kf-chip grau">{rolleLabel(t.besitzerRolle || "—")}</span>
                   <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
                   {t.ueberfaellig && <span className="kf-chip rot">⏰ {tt("überfällig")}</span>}
                 </div>

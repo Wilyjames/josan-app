@@ -10,6 +10,7 @@
 //  genehmigt (filtre Tag/Woche/Monat).
 // ============================================================
 import { clean } from "../../lib/format.js";
+import { berlinTag, berlinTageDiff } from "../../lib/dates.js";
 // Réutilisation PURE du module kraftstoff (aucun cycle : kraftstoff/logic
 // n'importe que format.js). Une Fahrt provient d'une Anfrage genehmigt.
 import { periodenKey, periodenLabel, istGenehmigt, kmDerAnfrage, betragDerAnfrage } from "../kraftstoff/logic.js";
@@ -32,13 +33,51 @@ export function statusInfo(status) {
 // ---------- TÜV-Ampel (badge couleur selon échéance) ----------
 //  Même logique d'alerte que les documents (J-30 / J-7, PLAN-V2 §4.3) :
 //  vert > 30 jours · orange ≤ 30 · rouge ≤ 7 ou dépassé. null sans date.
+// ============================================================
+//  BUGS-947 S137-7 — UNE DATE NUE SE LIT EN HEURE LOCALE.
+//
+//  `new Date("2026-09-10")` est minuit UTC ; `setHours(0,0,0,0)` qui suit
+//  travaille en heure LOCALE. Sur une machine a l OUEST d UTC, minuit UTC du
+//  10 est encore le 9 au soir : le jour reculait d un cran, et la TÜV-Ampel
+//  passait au rouge — ou se taisait — vingt-quatre heures a cote. La maison
+//  vise Berlin, donc a l EST d UTC : le defaut ne mord pas en production, mais
+//  il mord sur un banc en UTC, un portable en voyage, et toute machine en
+//  heure negative. Une date sans heure est un JOUR : on la lit comme un jour.
+//
+//  `tuevMeldungStufen` plus bas faisait deja ainsi (`+ "T23:59:59"`) : les
+//  trois lecteurs de ce fichier parlent desormais la meme langue.
+// ============================================================
+// ------------------------------------------------------------
+//  BUGS-947 · 16.10.2026 — « EN HEURE LOCALE » N EST PAS UNE REGLE.
+//
+//  La premiere version de ce lecteur (S137-7) lisait le JOUR d une date comme
+//  un jour, ce qui etait le defaut a reparer — mais elle le lisait en heure
+//  LOCALE, c est-a-dire a l horloge du poste. C est le piege central de cette
+//  campagne : un correctif qui n est juste QUE parce que la machine est a
+//  Berlin n est pas un correctif. Mesure, sous TZ=America/Los_Angeles : un TUV
+//  echu de la veille se lisait « dringend » au lieu de « abgelaufen », et six
+//  clauses de la maison tombaient — dont celle qui exige que `tuevInfo` et
+//  l echelier des relances ne disent PAS deux verites.
+//
+//  Le jour est donc celui de BERLIN, nomme (`berlinTag`, `berlinTageDiff` de
+//  `lib/dates.js`, qui passent par `Intl` avec timeZone: "Europe/Berlin").
+//  L ecart se compte entre deux JOURS de Berlin, en UTC, ou aucun jour ne dure
+//  23 ni 25 heures : seule la DATE est en jeu. Etalon n°252 : l entreprise
+//  decide, pas le navigateur — et une interdiction legale de rouler ne change
+//  pas selon le fuseau de celui qui regarde l ecran.
+// ------------------------------------------------------------
+/** L ecart en JOURS DE BERLIN entre `now` et `wert`. `null` si illisible. */
+function tageBisBerlin(wert, now) {
+  const a = berlinTag(now);
+  const b = berlinTag(wert);
+  if (!a || !b) return null;
+  return berlinTageDiff(a, b);
+}
+
 export function tuevInfo(tuevBis, now = new Date()) {
   if (!tuevBis) return null;
-  const d = new Date(tuevBis);
-  if (isNaN(d)) return null;
-  const d0 = new Date(d); d0.setHours(0, 0, 0, 0);
-  const n0 = new Date(now); n0.setHours(0, 0, 0, 0);
-  const tage = Math.round((d0 - n0) / 86400000);
+  const tage = tageBisBerlin(tuevBis, now);
+  if (tage == null) return null;
   if (tage < 0)   return { stufe: "abgelaufen", farbe: "rot",    tage };
   if (tage <= 7)  return { stufe: "dringend",   farbe: "rot",    tage };
   if (tage <= 30) return { stufe: "bald",       farbe: "orange", tage };
@@ -353,6 +392,29 @@ export function zuordnungPeriodeFehler({ mitarbeiterId, von, bis, fahrzeugId, id
     const anderes = zuordnungen.find((z) => z && z.id !== id && z.mitarbeiterId === mitarbeiterId
       && !z.bis && z.fahrzeugId && z.fahrzeugId !== fahrzeugId);
     if (anderes) return "Mitarbeiter hat bereits ein anderes Fahrzeug offen — Grund angeben";
+    // ============================================================
+    //  BUGS-947 S137-8 — UNE RELEVE NE REMONTE PAS LE TEMPS.
+    //
+    //  Le controle de chevauchement ci-dessus exige `(bis || z.bis)` : pour
+    //  DEUX periodes OUVERTES il ne tourne donc jamais, parce qu une periode
+    //  ouverte qui succede a une periode ouverte est la releve nominale du
+    //  §126. Mais c est vrai dans un seul sens. Quand la nouvelle commence
+    //  AVANT l ancienne — B au 01.09 derriere un A ouvert au 10.09 —
+    //  `zuordnungMitPeriode` ferme A a son propre `von` (il refuse une duree
+    //  negative) : A devient 10.09→10.09, et B, ouverte depuis le 01.09, la
+    //  recouvre. Deux conducteurs portent le meme vehicule le 10.09, et les
+    //  Fahrten de ce jour s imputent a la mauvaise plaque.
+    //
+    //  La releve ne vaut donc que vers l AVANT. Comme le reste de cette porte,
+    //  elle cede a un MOTIF explicite (`grund`, teste plus haut) : l homme qui
+    //  sait ce qu il fait corrige l historique, l ecran distrait ne le fait pas.
+    // ============================================================
+    const spaeter = fahrzeugId && zuordnungen.find((z) => z && z.id !== id
+      && z.fahrzeugId === fahrzeugId && !z.bis
+      && z.mitarbeiterId && z.mitarbeiterId !== mitarbeiterId
+      && dtag(z.von) && dtag(z.von) > dtag(von));
+    if (spaeter) return `Fahrzeug ist seit dem ${dtag(spaeter.von)} offen vergeben (${spaeter.mitarbeiterName || spaeter.mitarbeiterId})`
+      + " — eine Übernahme kann nicht davor beginnen; Grund angeben";
   }
   return null;
 }
@@ -463,11 +525,9 @@ export const WARTUNG_WARNUNG = { bald: 60, dringend: 30 };
 
 export function tuevWartungInfo(tuevBis, now = new Date()) {
   if (!tuevBis) return null;
-  const d = new Date(tuevBis);
-  if (isNaN(d)) return null;
-  const d0 = new Date(d); d0.setHours(0, 0, 0, 0);
-  const n0 = new Date(now); n0.setHours(0, 0, 0, 0);
-  const tage = Math.round((d0 - n0) / 86400000);
+  // BUGS-947 S137-7 : le jour se lit a BERLIN, nomme (voir `tageBisBerlin`).
+  const tage = tageBisBerlin(tuevBis, now);
+  if (tage == null) return null;
   if (tage < 0) return { stufe: "abgelaufen", farbe: "rot", tage };
   if (tage <= WARTUNG_WARNUNG.dringend) return { stufe: "dringend", farbe: "rot", tage };
   if (tage <= WARTUNG_WARNUNG.bald) return { stufe: "bald", farbe: "orange", tage };
@@ -525,11 +585,9 @@ export function ereignisTypInfo(t) {
  *  @returns {kuenftig, tage} ou null si pas de date lisible. */
 export function ereignisZeitlage(datum, now = new Date()) {
   if (!datum) return null;
-  const d = new Date(datum);
-  if (isNaN(d)) return null;
-  const d0 = new Date(d); d0.setHours(0, 0, 0, 0);
-  const n0 = new Date(now); n0.setHours(0, 0, 0, 0);
-  const tage = Math.round((d0 - n0) / 86400000);
+  // BUGS-947 S137-7 : le jour se lit a BERLIN, nomme (voir `tageBisBerlin`).
+  const tage = tageBisBerlin(datum, now);
+  if (tage == null) return null;
   return { kuenftig: tage > 0, tage };
 }
 
@@ -705,9 +763,14 @@ export const FS_KLASSEN = ["B", "BE", "C1", "C1E", "C", "CE"];
 export function fuehrerscheinStatus(fs, now = new Date()) {
   if (!fs || !clean(fs.nummer)) return { status: "fehlt", label: "Führerschein fehlt", farbe: "rot", fahrbereit: false };
   if (fs.gueltigBis) {
-    const bis = new Date(fs.gueltigBis + "T23:59:59");
-    if (!isNaN(bis)) {
-      const tage = Math.floor((bis - now) / 86400000);
+    // BUGS-947 (16.10.2026) : meme regle que la TUV-Ampel juste au-dessus —
+    // le jour est celui de BERLIN, nomme. Un permis perime est un fait du
+    // document, pas une lecture de l horloge de celui qui regarde l ecran ;
+    // sous Los Angeles, « hier » se lisait « laeuft in 0 Tagen ab », un
+    // libelle qu aucune des six langues ne porte.
+    {
+      const tage = tageBisBerlin(fs.gueltigBis, now);
+      if (tage == null) return { status: "gueltig", label: "gültig", farbe: "gruen", fahrbereit: true };
       if (tage < 0) return { status: "abgelaufen", label: "Führerschein abgelaufen", farbe: "rot", fahrbereit: false, tage };
       if (tage <= 60) return { status: "laeuft_ab", label: `läuft in ${tage} Tagen ab`, farbe: "orange", fahrbereit: true, tage };
     }
@@ -1026,9 +1089,11 @@ export const TUEV_STUFEN = [60, 30, 7];
  *     qu'à moitié (le texte lisait `tage < 0`, le titre et la priorité non). */
 export function tuevMeldungStufen(fahrzeug, now = new Date()) {
   if (!fahrzeug || !fahrzeug.tuevBis) return [];
-  const bis = new Date(fahrzeug.tuevBis + "T23:59:59");
-  if (isNaN(bis)) return [];
-  const tage = Math.floor((bis - now) / 86400000);
+  // BUGS-947 (16.10.2026) : `+ "T23:59:59"` est la fin du jour SUR LE POSTE.
+  // La clause ⑪ du banc R12/A12 exige que `tuevInfo` et cet echelier ne
+  // disent pas deux verites : ils lisent donc le MEME jour, celui de Berlin.
+  const tage = tageBisBerlin(fahrzeug.tuevBis, now);
+  if (tage == null) return [];
   const abgelaufen = tage < 0;
   const stufen = abgelaufen ? [TUEV_STUFEN[TUEV_STUFEN.length - 1]] : TUEV_STUFEN.filter((s) => tage <= s);
   return stufen.map((stufe) => ({ stufe, tage, abgelaufen }));
@@ -1160,4 +1225,93 @@ export function fahrzeugKaskadeText(umfang, uebersetzen) {
     ? teile.slice(0, -1).join(", ") + " " + t("und") + " " + teile[teile.length - 1]
     : teile[0];
   return t("Mit gelöscht werden:") + " " + liste + "." + anfragenSatz;
+}
+
+// ---------- SIM5 · ABW-FUHRPARK-03 — « BEI MIR » SE LIT SUR L'ACTE ----------
+//  Prouvé à l'écran par DEUX lignes indépendantes, deux passes chacune, même
+//  build : M01 (Alice, conductrice de SIM5-VA, Übernahme SIGNÉE le 21.10 à
+//  100 km) lit « Aktuell ist dir kein Fahrzeug zugeordnet » sous son propre
+//  compte, tandis que la carte du véhicule porte « FREI » côté Fuhrpark.
+//  Le contrôle positif désigne la cause : M05 (SIM5-VC, Übernahme signée)
+//  VOIT son véhicule. Le même écran sait donc afficher — ce qui manque n'est
+//  pas la vue, c'est l'AUTORITÉ qu'elle interroge. `App.jsx:20415` lit
+//  EXCLUSIVEMENT le miroir `fahrzeug.mitarbeiterId`, jamais les protocoles
+//  signés. Or ce miroir est dérivé, et il se perd : une Rückgabe le met à
+//  null, `protokollWiderrufen` le réécrit, la suppression d'une période le
+//  vide. Une seule autorité, et fragile : quand elle tombe, la prise en
+//  charge signée devient invisible à celui même qui l'a signée.
+//
+//  La règle rend donc le véhicule depuis les ACTES, dans cet ordre :
+//    1. le MIROIR — l'autorité déjà lue ; rien ne change pour qui l'a (M05) ;
+//    2. le dernier protocole NON RÉVOQUÉ du véhicule, s'il est une Übernahme
+//       à son nom — exactement la lecture que `protokollWiderrufen` fait
+//       déjà pour savoir si un protocole est encore le dernier (l.1337).
+//
+//  CE QUI N'Y EST PAS, ET POURQUOI. Les `zuordnungen` n'y entrent PAS. Une
+//  période OUVERTE pose déjà le miroir (`zuordnungPeriodeSpeichern`, l.419-421)
+//  : elle n'ajouterait rien. Une période BORNÉE est de l'historique — la
+//  maison le dit mot pour mot (« une période bornée ne retire la voiture à
+//  personne », l.416-418) et le DÉFAUT n°330 a déjà été payé pour l'avoir
+//  oublié. La lire ici rendrait « bei mir » un véhicule que personne ne
+//  conduit.
+/** Est-ce lui ? Idiome `maIdOderName` de la maison : l'id d'abord, le nom
+ *  ensuite — `protokollAnlegen` écrit `maId: p.maId || null`, un protocole
+ *  peut donc ne porter que le nom. @param wer id, ou {id, name}. */
+function istDieserMa(maId, maName, wer) {
+  const id = clean(wer && typeof wer === "object" ? wer.id : wer);
+  const name = clean(wer && typeof wer === "object" ? wer.name : "");
+  if (id && clean(maId)) return clean(maId) === id;
+  if (name && clean(maName)) return clean(maName).toLowerCase() === name.toLowerCase();
+  return false;
+}
+
+/** Le véhicule « bei mir » d'un salarié, lu sur l'acte et non sur le miroir.
+ *  @param bestand {fahrzeuge, protokolle} — le dossier Fuhrpark.
+ *  @param wer id du Mitarbeiter, ou {id, name}.
+ *  @returns {fahrzeug, grund:"zugeordnet"|"uebernahme", protokoll} ou null. */
+export function meinFahrzeug(bestand, wer) {
+  const fahrzeuge = (bestand && bestand.fahrzeuge) || [];
+  const id = clean(wer && typeof wer === "object" ? wer.id : wer);
+  const imSpiegel = id ? fahrzeuge.find((f) => f && clean(f.mitarbeiterId) === id) : null;
+  if (imSpiegel) return { fahrzeug: imSpiegel, grund: "zugeordnet", protokoll: null };
+  const gueltig = ((bestand && bestand.protokolle) || []).filter((p) => p && !p.widerrufen);
+  for (const f of fahrzeuge) {
+    const liste = gueltig.filter((p) => p.fahrzeugId === f.id)
+      .sort((a, b) => String(a.ts || "").localeCompare(String(b.ts || "")));
+    const letztes = liste[liste.length - 1];
+    if (letztes && letztes.art === "uebernahme" && istDieserMa(letztes.maId, letztes.maName, wer))
+      return { fahrzeug: f, grund: "uebernahme", protokoll: letztes };
+  }
+  return null;
+}
+
+/** DEUXIÈME INSTANCE — le conducteur PAPIER doit VOIR sa pièce.
+ *  `protokollAnlegen` n'est appelé QUE par le chemin numérique : un dépôt au
+ *  Fahrzeugpostfach ne touche jamais `mitarbeiterId`, donc aucun champ ne
+ *  peut jamais nommer le conducteur d'un protocole papier. SOLL tranché
+ *  (22.10 14 h 45, point 5), Wortlaut « rien n'est perdu en silence » : il
+ *  doit au moins voir que son protocole existe. Deux autorités, aucune
+ *  inventée : la pièce qui NOMME son conducteur (`maId`/`maName`, que la
+ *  porte du dépôt sait désormais écrire), et la période qui lie ce véhicule
+ *  à cet homme — ici elle ne rend pas la voiture « bei mir », elle dit
+ *  seulement que la pièce le concerne.
+ *  @returns [{fahrzeug, dokument, grund:"papier"|"periode"}] — jamais null. */
+export function meineFahrzeugProtokolle(bestand, wer) {
+  const fahrzeuge = (bestand && bestand.fahrzeuge) || [];
+  const zuordnungen = (bestand && bestand.zuordnungen) || [];
+  const id = clean(wer && typeof wer === "object" ? wer.id : wer);
+  const name = clean(wer && typeof wer === "object" ? wer.name : "");
+  const aus = [];
+  for (const d of ((bestand && bestand.dokumente) || [])) {
+    if (!d || clean(d.art) !== "uebergabeprotokoll") continue;
+    const f = fahrzeuge.find((x) => x && x.id === d.fahrzeugId);
+    if (!f) continue;
+    const seine = zuordnungen.some((z) => z && z.fahrzeugId === f.id
+      && ((id && clean(z.mitarbeiterId) === id)
+        || (name && clean(z.mitarbeiterName)
+          && clean(z.mitarbeiterName).toLowerCase() === name.toLowerCase())));
+    const grund = istDieserMa(d.maId, d.maName, wer) ? "papier" : (seine ? "periode" : null);
+    if (grund) aus.push({ fahrzeug: f, dokument: d, grund });
+  }
+  return aus;
 }

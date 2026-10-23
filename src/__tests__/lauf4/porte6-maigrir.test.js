@@ -257,7 +257,7 @@ describe("porte6-maigrir · ④ construireMiseAJour est APPEND-ONLY au schéma d
 //  coordination juger, au lieu de laisser le dépassement passer en silence.
 // ============================================================
 describe("porte6-maigrir · le VRAI registre signé ne remonte jamais sans qu'on le voie", () => {
-  const PFAD_REEL = join(process.cwd(), "docs", "AUTOPILOT", "VT2609", "LAUF-4", "PORTE-6-AUSSCHLUSS-LISTE.json");
+  const PFAD_REEL = join(globalThis.process.cwd(), "docs", "AUTOPILOT", "VT2609", "LAUF-4", "PORTE-6-AUSSCHLUSS-LISTE.json");
 
   it("summe.elemente suit elemente.length, et reste sous le plafond du dernier --ecrire légitime", () => {
     const liste = JSON.parse(readFileSync(PFAD_REEL, "utf8"));

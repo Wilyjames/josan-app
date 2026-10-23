@@ -24,6 +24,7 @@
 //   KETTE — la source des deux écrans (hooks.js, LnManagementView.jsx).
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { koerperAb } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
@@ -166,7 +167,7 @@ describe("Vorschlag Tankbeleg · KETTE écran → porte", () => {
 
   it("`verwerfen` exige le motif à l'écran — la boîte de la maison le capture (n°237)", () => {
     const i = HOOKS.indexOf("const tankbelegZuordnungVerwerfen");
-    const bloc = HOOKS.slice(i, i + 700);
+    const bloc = koerperAb(HOOKS, i);
     expect(bloc).toMatch(/eingabe:\s*\{\s*label:\s*tt\("Grund"\),\s*pflicht:\s*true\s*\}/);
   });
 

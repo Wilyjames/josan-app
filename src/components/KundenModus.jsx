@@ -329,6 +329,16 @@ export default function KundenModus({
       if (!r || r.refus) { setFehler(r && r.refus ? r.refus.text : DOKUMENT_REFUS.ohne_person); return; }
       setErgebnis({ art: art === KORREKTUR_ANFRAGE_ART.PAPIER ? KUNDE_ENTSCHEIDUNG.PAPIER : KUNDE_ENTSCHEIDUNG.KORREKTUR, name: clean(name) });
       setSchritt("fertig");
+    } catch (e) {
+      // BUGS-947 · S009-1 — CETTE PORTE-CI N'AVAIT PAS DE FILET, SA VOISINE
+      // OUI. `bestaetigen`, juste au-dessus, attrape la panne et la montre
+      // telle quelle ; `anfrage` n'avait qu'un `finally`. Une porte qui JETTE
+      // (stockage refusé, hors ligne, serveur muet) laissait donc le client
+      // devant un écran qui rend la main SANS un mot : le rejet partait en
+      // « unhandled rejection », la demande de correction n'était jamais
+      // envoyée, et personne ne le savait. Même règle, même lieu que sa
+      // voisine — une panne se dit, elle ne se perd pas.
+      setFehler(String((e && e.message) || e));
     } finally { setLaeuft(false); }
   };
 

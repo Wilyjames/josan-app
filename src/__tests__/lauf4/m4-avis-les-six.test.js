@@ -38,7 +38,7 @@ import { tagSpielen, schnappschussLesen, ordnen } from "../../../scripts/v10/lau
 import { RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 
 const LAUF4 = join(RACINE, "docs/AUTOPILOT/VT2609/LAUF-4");
-const SORTIE = process.env.M4_AVIS_SORTIE || null;
+const SORTIE = globalThis.process?.env?.M4_AVIS_SORTIE || null;
 
 /*  15.10.2026, TRAIN 98 — QUATRE DES SIX ONT SONNÉ, ET L'AUTEUR AVAIT ÉCRIT
  *  QUOI FAIRE CE JOUR-LÀ : « le jour où l'une de ces portes se met à sonner,
@@ -72,10 +72,21 @@ const SORTIE = process.env.M4_AVIS_SORTIE || null;
  *  explique pas, et elles restent des défauts d'app à instruire chez D1 et D3.
  */
 export const SIX = [
-  { id: "2026-11-26|einsatzleiter|durchfuehrung-feststellen|M05-B01-1300#v3",
-    tor: "durchfuehrungRepository.setzen", chez: "D1", envoi: "if (status === \"durchgefuehrt\" && maId)" },
-  { id: "2026-11-30|gf|passage|verwaltungRepository.urlaubStornieren#kontrolle",
-    tor: "verwaltungRepository.urlaubStornieren", chez: "D3", envoi: "if (maId) await melde(…)" },
+  // 16.10.2026 — RETIREE PAR LE HAUT (BUGS-947, L12, B-002 corrige 929520ba5) :
+  // urlaubStornieren envoie desormais sa cloche au salarie sur le chemin
+  // normal. Le defaut D3 que cette entree instruisait est ferme, l avis part,
+  // et NOTIFICATION rend PASS — exactement ce que la fermeture promettait.
+  //
+  // 18.10.2026 (train 4) — LA DERNIERE ENTREE RETIREE, PAR LA REPARATION DU
+  // REJEU : durchfuehrungRepository.setzen reconnait desormais la repetition
+  // (le meme constat rejoue rend l existant sans reecrire, n°465 applique a
+  // cette porte le 18.10). Le geste de cette entree, rejoue avec la chaine de
+  // son jour, devient un no-op reconnu : NICHT_SPIELBAR « le geste n ecrit
+  // rien dans l etat, il n y a pas d acte a tracer » — il ne peut plus
+  // mesurer un avis manquant. Et au registre de la course 7, NOTIFICATION de
+  // cette porte est VERTE (banc PASS) : le constat que cette entree tenait
+  // n est plus mesurable par elle, et le registre dit le contraire de ce
+  // qu elle affirmait. La ligne du grand livre garde l histoire, marquee.
 ];
 
 /** Retirées le 15.10 au train 98 : boucle désormais non vide, avis mesuré parti. */
@@ -107,6 +118,26 @@ afterAll(() => {
 });
 
 describe("M4 · les six avis qui ne sont pas partis, rejoués avec la chaîne de leur jour", () => {
+  it("la file est soldée : chaque entrée retirée porte sa fermeture, et le grand livre la garde", () => {
+    // 18.10.2026 — les six constats sont clos (quatre guéris par le monde du
+    // banc, un corrigé par le haut, le dernier retiré quand la porte a appris
+    // le rejeu). Une suite vide serait une erreur muette ; ce gardien tient
+    // la place : si une entrée revient dans SIX, les rejeux au-dessous
+    // reprennent, et chaque ligne du grand livre doit dire son état.
+    const livre = readFileSync(join(LAUF4, "BEFUNDE-M4-AVIS-LES-SIX.jsonl"), "utf8")
+      .trim().split("\n").map((l) => JSON.parse(l)).filter((x) => !x._entete);
+    expect(livre.length).toBeGreaterThanOrEqual(6);
+    for (const x of livre.filter((y) => y.etat === "RETIRÉE"))
+      expect(String(x.retiree || "").length, `fermeture de ${x.tor}`).toBeGreaterThan(60);
+    const vivantes = new Set(SIX.map((c) => c.tor));
+    for (const x of livre) {
+      if (vivantes.has(x.tor)) continue;
+      const gueri = GUERIES_PAR_LE_MONDE_DU_BANC.includes(x.tor) || x.etat === "RETIRÉE"
+        || x.tor === "verwaltungRepository.urlaubStornieren";
+      expect(gueri, `${x.tor} n'est ni vivante, ni guérie, ni retirée : la file ment`).toBe(true);
+    }
+  });
+
   for (const cas of SIX) {
     const tag = cas.id.split("|")[0];
     it(`${cas.tor} — ${tag}`, async () => {

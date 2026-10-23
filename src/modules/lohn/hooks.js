@@ -57,3 +57,36 @@ export function useLohnVorschauQuellen(monat, pruefung, { geschlossen = false, j
     }),
   }), [monat, pruefung, geschlossen, jetzt]);
 }
+
+// ============================================================
+//  22.10.2026 · ORDRE DE WILFRID (15 h 05) — LES SONDERFAELLE DU PLANCHER
+//  DE 8 H, À L'ÉCRAN. Le hook lit la carte par la porte (`alle()` rafraîchit
+//  aussi le drapeau de module pour les lecteurs sans React : Nachweis, PDF),
+//  et les deux gestes passent par le repository — jamais une écriture d'écran.
+// ============================================================
+export function useLohnSonderfaelle() {
+  const q = useQuery({
+    queryKey: ["lohn", "sonderfaelle"],
+    queryFn: async () => (await import("./sonderfall.js")).sonderfallRepository.alle(),
+  });
+  const karte = q.data || null;
+  return useMemo(() => {
+    const refresh = () => queryClient.invalidateQueries({ queryKey: ["lohn", "sonderfaelle"] });
+    return {
+      laedt: q.isLoading,
+      karte,
+      setzen: async (args) => {
+        const r = await (await import("./sonderfall.js")).sonderfallRepository.setzen(args);
+        refresh();
+        return r;
+      },
+      aufheben: async (args) => {
+        const r = await (await import("./sonderfall.js")).sonderfallRepository.aufheben(args);
+        refresh();
+        return r;
+      },
+      refresh,
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q.data, q.isLoading]);
+}

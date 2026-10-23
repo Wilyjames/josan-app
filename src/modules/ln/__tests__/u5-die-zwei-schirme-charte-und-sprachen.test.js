@@ -21,6 +21,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
+import { bisMarke } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { css } from "../../../styles.js";
 import auto from "../../../i18n.auto.js";
 import {
@@ -148,7 +149,7 @@ describe("U5 écran ③ · le téléphone (≤ 430 px) et le bureau", () => {
   it("le tableau des codes se replie en cartes sous 430 px — aucun défilement de page", () => {
     const debut = css.search(/@media\(max-width:430px\)\{\s*\.kst,\.lnwv\{/);
     expect(debut, "la media query du téléphone est introuvable").toBeGreaterThan(-1);
-    const tel = css.slice(debut, debut + 1200);
+    const tel = bisMarke(css, debut, "@media");
     expect(tel).toMatch(/\.kst-tab,\.kst-tab tbody,\.kst-tab tr,\.kst-tab td\{display:block;width:100%\}/);
     expect(tel).toMatch(/\.kst-tab thead\{display:none\}/);
     expect(tel).toMatch(/\.kst-neu \.btn-ghost,\.lnwv-akt>button\{width:100%/);

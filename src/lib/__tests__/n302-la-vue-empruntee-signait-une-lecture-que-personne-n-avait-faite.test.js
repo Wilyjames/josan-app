@@ -79,6 +79,7 @@
 // ============================================================
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { bisElementende } from "../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { zaehleUngelesen } from "../../modules/notifications/logic.js";
 import { maAnsichtLesequittung } from "../roles.js";
 
@@ -178,8 +179,20 @@ describe("n302 SOURCE — les trois écritures de lecture lisent enfin le drapea
 
   it("⑩ l'écriture automatique d'anniversaire est laissée intacte — et c'est motivé", () => {
     // Un message DE l'entreprise VERS lui : il n'affirme aucun acte de sa part.
-    expect(APP).toMatch(/const idb="bday-"\+me\.id\+"-"\+new Date\(\)\.getFullYear\(\);/);
-    expect(APP).toMatch(/if\(msgs\.some\(m=>m\.id===idb\)\)return;/);
+    // 16.10.2026 · BUGS-947 · L01 — CE CAS CITAIT TROIS LIGNES DU BLOC
+    // D'ANNIVERSAIRE, ET LE BLOC A ETE REPARE (S023-4, S023-5, S023-6,
+    // S023-7) : un 29 fevrier n'avait jamais d'anniversaire, le fuseau
+    // pouvait deplacer les autres d'un jour, l'ecriture ecrasait la boite,
+    // et ses deps ne la reveillaient pas si la boite arrivait en retard.
+    // CE QUE CE CAS PROTEGE N'A PAS BOUGE : le vœu reste un message DE
+    // l'entreprise VERS lui, pose UNE SEULE FOIS. On derive ces deux faits
+    // au lieu de citer l'orthographe du bloc.
+    // ① l'identite du message est « cet homme, cette annee » :
+    expect(APP).toMatch(/"bday-"\+me\.id\+"-"\+new Date\(\)\.getFullYear\(\)/);
+    // ② il ne peut pas etre pose deux fois — la garde est DANS l'ecriture,
+    //    ce qui est plus sur qu'avant, ou elle lisait une boite perimee :
+    expect(APP).toMatch(/setMsgs\(p=>\{const a=p\|\|\[\];if\(a\.some\(m=>m\.id===idb\)\)return a;/);
+    // ③ et il vient bien de l'entreprise :
     expect(APP).toMatch(/from:"dispo",von:"Josan-Bahnbetrieb"/);
   });
 });
@@ -196,7 +209,7 @@ describe("n302 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
     expect(APP).toMatch(/screen==="dispo"&&viewAsMa&&data&&<MA \{\.\.\.shared\} name=\{viewAsMa\} viewAs/);
     const i = APP.indexOf('{screen==="ma"&&data&&<MA {...shared} name={session.name}');
     expect(i).toBeGreaterThan(0);
-    expect(APP.slice(i, i + 220)).not.toMatch(/\bviewAs\b/);
+    expect(bisElementende(APP, i)).not.toMatch(/\bviewAs\b/);
   });
 
   it("⑬ BALAYAGE — la cloche de la Disposition n'est pas touchée : elle garde son défaut", () => {
@@ -204,7 +217,7 @@ describe("n302 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
     // ({art:"dispo",drole,kontoId}) pour que les avis konto:<id> aient un lecteur.
     const j = APP.indexOf('<NotificationBell who={glockeWer}');
     expect(j).toBeGreaterThan(0);
-    expect(APP.slice(j, j + 400)).not.toMatch(/quittiert/);
+    expect(bisElementende(APP, j)).not.toMatch(/quittiert/);
     // deux montages de cloche en tout : un seul reçoit la décision.
     expect((APP.match(/<NotificationBell /g) || []).length).toBe(2);
     expect((APP.match(/quittiert=\{maAnsichtLesequittung\(viewAs\)\.quittiert\}/g) || []).length).toBe(1);

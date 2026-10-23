@@ -171,7 +171,14 @@ export function meldungPrioritaet(meldung = {}, { heute = new Date() } = {}, reg
   if (m.blockiert) { punkte += R.blockiertPunkte; gruende.push("blockiert einen Vorgang"); }
 
   const tag = (d) => String(d || "").slice(0, 10);
-  const h = tag(heute instanceof Date ? heute.toISOString() : heute);
+  // S032-2 — LE JOUR DE LA MAISON EST CELUI DE BERLIN. `toISOString()` rend le
+  // jour UTC : de 00:00 a 01:00 (ou 02:00 en ete) heure de Berlin, c'est encore
+  // HIER, et tout le classement « en retard / bientot du » glissait d'un jour
+  // pour qui ouvre l'ecran tot. Le fuseau est NOMME, jamais celui de la
+  // machine : un conteneur en UTC doit donner le meme rang qu'un poste a Erfurt.
+  const h = tag(heute instanceof Date
+    ? heute.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" })
+    : heute);
   if (tag(m.faelligAm)) {
     const tage = Math.round((new Date(tag(m.faelligAm) + "T12:00:00") - new Date(h + "T12:00:00")) / 86400000);
     if (tage < 0) { punkte += R.ueberfaelligPunkte; gruende.push(`${-tage} Tage überfällig`); }

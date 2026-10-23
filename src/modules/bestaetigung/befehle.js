@@ -82,8 +82,12 @@ async function wochenWirkung(week, name, { ohneProjektion = false } = {}) {
   return [
     { was: "wochenprojektion", name, alleGruen: gruen,
       text: gruen ? "Woche vollständig bestätigt" : "Woche noch nicht vollständig" },
+    // 16.10.2026 · BUGS-947 S095-4 — LE NOMBRE PARLE ALLEMAND. Le texte se
+    // bâtissait avec un nombre JS : 450 minutes donnaient « 7.5 h zählen
+    // bestätigt », point décimal anglais, dans une interface allemande. La
+    // maison écrit ses décimales en de-DE partout ailleurs.
     { was: "bestaetigte_minuten", minuten: bilanz.minuten,
-      text: `${Math.round(bilanz.minuten / 6) / 10} h zählen bestätigt` },
+      text: `${(bilanz.minuten / 60).toLocaleString("de-DE", { maximumFractionDigits: 1 })} h zählen bestätigt` },
   ];
 }
 
@@ -322,8 +326,8 @@ export const rueckmeldungZuruecknehmen = befehlDefinieren("rueckmeldungZurueckne
   rechte: ({ drole, schreibRechte = null }, rechte) => rechte.fehler("bestaetigung", drole, schreibRechte),
   pruefen: ({ week, id }) => (!week || !id ? tt("Woche oder Rückmeldung fehlt") : null),
 
-  schreiben: ({ week, id, entschiedenVon }) =>
-    rueckRepository.zuruecknehmen({ id, week, entschiedenVon }),
+  schreiben: ({ week, id, entschiedenVon, grund }) =>
+    rueckRepository.zuruecknehmen({ id, week, entschiedenVon, grund }),
 
   // ④ ce que le retour a VRAIMENT remis, ce qu'il a laissé (une réponse plus
   // récente existe), et la semaine après coup — le vert se recalcule ici.

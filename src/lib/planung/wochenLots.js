@@ -20,7 +20,7 @@
 //  les invente pas : `km` et `naechte` valent `null`, « nicht berechnet ». Un
 //  zéro se lirait comme « aucun kilomètre », ce qui serait faux.
 // ============================================================
-import { wochenVorschlag, offenePosten } from "./wochenVorschlag.js";
+import { wochenVorschlag, offenePosten, tagAktiv } from "./wochenVorschlag.js";
 import { kandidatenBefund } from "../planungsAssistent.js";
 import { gewichteFuer, STRATEGIE } from "../../modules/einsatzsteuerung/logic.js";
 import { netMinutes } from "../lohn.js";
@@ -223,13 +223,39 @@ export function wasWaereWenn({ week = null, ctxFuer = null, gewichte = null, ohn
   const name = clean(ohne);
   if (!name) return { gemessen: false, grund: "person_fehlt" };
   const sim = kopie(week);
+  // ------------------------------------------------------------
+  //  S077-5 (BUGS-947) — « OHNE EINGETRAGENE FUNKTION » DISAIT AUSSI LES
+  //  CELLULES D'UN JOUR QUI NE PORTE AUCUNE SCHICHT.
+  //
+  //  Le compte se faisait par SOUSTRACTION : `frei.length - zeilen.length`,
+  //  « tout ce que le brouillon ne m'a pas rendu ». Or `offenePosten` saute
+  //  aussi les jours que `tagAktiv` refuse (ni horaire, ni client, ni n° de
+  //  commande, ni titre). Une cellule posée sur un tel jour, fonction écrite
+  //  ou non, tombait donc dans « ohne eingetragene Funktion » : la phrase de
+  //  l'écran accusait une saisie incomplète qui n'existe pas.
+  //
+  //  Chaque cellule est maintenant NOMMÉE par ce qu'elle est, au lieu d'être
+  //  déduite d'un reste : un POSTE de la semaine (jour actif — avec sa
+  //  fonction, donc une ligne du brouillon, ou sans, donc « ohne Funktion »),
+  //  ou une cellule d'un JOUR AU REPOS, qui n'est pas un poste du tout et se
+  //  compte à part. La phrase de l'écran garde ainsi sa somme :
+  //  `posten === uebernommen + offen + ohneFunktion` (banc K de
+  //  `lib/assistent`), et `ruhenderTag` ne s'y glisse plus.
+  //
+  //  Et la LIBÉRATION, elle, reste entière : les trois champs sont vidés dans
+  //  tous les cas, car c'est la simulation — la personne doit disparaître
+  //  partout, y compris d'un jour qui ne porte aucune Schicht.
+  // ------------------------------------------------------------
   const frei = [];
+  let ohneFunktion = 0;
+  let ruhenderTag = 0;
   sim.blocks.forEach((b, bi) => {
     (b && b.pers ? b.pers : []).forEach((p, pi) => {
       (p && p.perDay ? p.perDay : []).forEach((z, d) => {
         if ((clean(z.abgerechnet) || clean(z.gemeldet)) !== name) return;
         if (clean(((b.days && b.days[d]) || {}).status) === STORNIERT) return;
-        frei.push({ bi, pi, d });
+        if (!tagAktiv(b, d)) ruhenderTag++;
+        else { frei.push({ bi, pi, d }); if (!clean(z.funktion)) ohneFunktion++; }
         z.gemeldet = ""; z.abgerechnet = ""; z.maId = "";
       });
     });
@@ -242,7 +268,12 @@ export function wasWaereWenn({ week = null, ctxFuer = null, gewichte = null, ohn
     zahl: { uebernommen: zeilen.filter((z) => z.vorschlag).length, offen: zeilen.filter((z) => !z.vorschlag).length,
       // Un poste de la personne SANS fonction écrite n'est pas un poste ouvert
       // pour le brouillon : il n'a pas de ligne, et il se compte à part.
-      ohneFunktion: frei.length - zeilen.length } };
+      ohneFunktion,
+      // Une cellule posée sur un jour qui ne porte aucune Schicht n'est pas un
+      // poste : elle est HORS de `posten`, et comptée ici pour que rien ne se
+      // perde en silence. L'écran (`PlanungsVergleich.jsx`, lot L10) ne
+      // l'affiche pas encore : c'est routé dans le rapport du lot L14.
+      ruhenderTag } };
 }
 
 // ------------------------------------------------------------
@@ -298,6 +329,13 @@ const effektiv = (z) => clean(z && z.abgerechnet) || clean(z && z.gemeldet);
 export function freiGeworden({ week = null, ctxFuer = null, gewichte = null, max = 3 } = {}) {
   if (!week || !Array.isArray(week.blocks)) return { gemessen: false, grund: "plan_ungelesen" };
   if (typeof ctxFuer !== "function") return { gemessen: false, grund: "kontext_ungelesen" };
+  // S077-6 (BUGS-947) — SANS LUNDI, LE CONTEXTE ETAIT INTERROGE SUR UNE DATE
+  // INVALIDE. `offenePosten` pose `datum: null` quand la semaine n'a pas de
+  // lundi ; `new Date("nullT12:00:00")` est une Invalid Date, et `ctxFuer` la
+  // recevait sans un mot — donc des propositions calculées sur un jour qui
+  // n'existe pas. On REFUSE, avec un motif nommé : rien n'est mesuré ici,
+  // et cela se dit, au lieu de rendre une liste qui se lirait « personne ».
+  if (!clean(week.monday)) return { gemessen: false, grund: "montag_fehlt" };
   const personen = [];
   for (let d = 0; d < 7; d++) {
     const storniert = [];
@@ -327,8 +365,22 @@ export function freiGeworden({ week = null, ctxFuer = null, gewichte = null, max
       const vorschlaege = [];
       for (const p of posten) {
         const bf = befundFuer(p);
-        const hinten = new Set((bf.nachgereiht && bf.nachgereiht.namen) || []);
-        const ok = (bf.kandidaten || []).some((n) => clean(n).toLowerCase() === key) && !hinten.has(s.name);
+        // ------------------------------------------------------------
+        //  S077-7 (BUGS-947) — UNE DIFFERENCE DE CASSE FAISAIT PASSER UN HOMME
+        //  QUE LE TITRE AVAIT FAIT RECULER.
+        //
+        //  Le candidat était reconnu en minuscules (`clean(n).toLowerCase()
+        //  === key`), mais le passage derrière faute de Nachweis était, lui,
+        //  testé sur le nom BRUT de la cellule du plan (`hinten.has(s.name)`).
+        //  Or `nachgereiht.namen` vient des Stammdaten, pas de la cellule :
+        //  « hans meier » dans le plan contre « Hans Meier » en base, et le
+        //  refus ne portait plus. Un homme sans Schein valide était proposé.
+        //
+        //  Les deux cotés se comparent désormais sur la MÊME forme.
+        // ------------------------------------------------------------
+        const hinten = new Set((((bf.nachgereiht && bf.nachgereiht.namen) || []))
+          .map((n) => clean(n).toLowerCase()).filter(Boolean));
+        const ok = (bf.kandidaten || []).some((n) => clean(n).toLowerCase() === key) && !hinten.has(key);
         if (ok) vorschlaege.push(p);
         if (vorschlaege.length >= max) break;
       }

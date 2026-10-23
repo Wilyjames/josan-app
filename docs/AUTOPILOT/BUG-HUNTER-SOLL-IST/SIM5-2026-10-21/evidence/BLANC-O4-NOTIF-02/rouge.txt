@@ -1,0 +1,98 @@
+# BLANC-O4-NOTIF-02 — ROUGE (migration mise de cote)
+# 2026-10-23T02:30:14Z
+
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ × src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js > BLANC-O4-NOTIF-02 · ① une clef fraiche n apparie rien > dix emissions d un avis SANS identifiant n ecrivent plus qu UNE ligne 36ms
+   → dix emissions, UNE ligne: expected 10 to be 1 // Object.is equality
+ × src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js > BLANC-O4-NOTIF-02 · ① une clef fraiche n apparie rien > et la clef stockee est NULL, non un nx- invente 7ms
+   → quelle_id reste NULL quand l avis n a pas d identifiant: expected 'nx-da967ed0-1c5f-4d33-a077-a3d2154958…' to be null
+ × src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js > BLANC-O4-NOTIF-02 · ② un refus nomme ce qu on reconnait > ohne_empfaenger ne rend plus un nx-<uuid> illisible 5ms
+   → et le nom n est PAS un nx- invente: expected 'nx-ea792bd0-04c1-42fc-a770-e25979fecc…' not to match /^nx-/
+ ✓ src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js > BLANC-O4-NOTIF-02 · ② un refus nomme ce qu on reconnait > un avis QUI PORTE son identifiant se nomme toujours par lui 3ms
+ ✓ src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js > BLANC-O4-NOTIF-02 · ce que le correctif ne doit PAS casser > un avis AVEC identifiant apparie comme avant 9ms
+ ✓ src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js > BLANC-O4-NOTIF-02 · ce que le correctif ne doit PAS casser > un TEXTE different est un autre avis, meme sans identifiant 5ms
+ ✓ src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js > BLANC-O4-NOTIF-02 · ce que le correctif ne doit PAS casser > et l idempotence reste ETROITE : un avis LU peut revenir 6ms
+ × src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js > BLANC-O4-NOTIF-02 · ce que le correctif ne doit PAS casser > la clef inventee a disparu du CODE de glocke_senden 2ms
+   → ENOENT: no such file or directory, open '/home/user/josan-app/supabase/migrations/20261023002000_sim5_eine_erfundene_quelle_passt_zu_nichts.sql'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js > BLANC-O4-NOTIF-02 · ① une clef fraiche n apparie rien > dix emissions d un avis SANS identifiant n ecrivent plus qu UNE ligne
+AssertionError: dix emissions, UNE ligne: expected 10 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 10
+
+ ❯ src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js:142:56
+    140|     const vus = [];
+    141|     for (let i = 0; i < 10; i++) vus.push(await senden([AVIS_SANS_ID])…
+    142|     expect(await lignes(), "dix emissions, UNE ligne").toBe(1);
+       |                                                        ^
+    143|     // et le compte le DIT : une seule ecriture, neuf reemissions a l …
+    144|     expect(vus[0].geschrieben, "la premiere ecrit").toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js > BLANC-O4-NOTIF-02 · ① une clef fraiche n apparie rien > et la clef stockee est NULL, non un nx- invente
+AssertionError: quelle_id reste NULL quand l avis n a pas d identifiant: expected 'nx-da967ed0-1c5f-4d33-a077-a3d2154958…' to be null
+
+- Expected:
+null
+
++ Received:
+"nx-da967ed0-1c5f-4d33-a077-a3d2154958e1"
+
+ ❯ src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js:154:74
+    152|     await senden([AVIS_SANS_ID]);
+    153|     const q = (await un("select quelle_id from public.notifications li…
+    154|     expect(q, "quelle_id reste NULL quand l avis n a pas d identifiant…
+       |                                                                          ^
+    155|     const nx = await lignes("quelle_id like 'nx-%'");
+    156|     expect(nx, "aucune clef inventee en table").toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js > BLANC-O4-NOTIF-02 · ② un refus nomme ce qu on reconnait > ohne_empfaenger ne rend plus un nx-<uuid> illisible
+AssertionError: et le nom n est PAS un nx- invente: expected 'nx-ea792bd0-04c1-42fc-a770-e25979fecc…' not to match /^nx-/
+
+- Expected:
+/^nx-/
+
++ Received:
+"nx-ea792bd0-04c1-42fc-a770-e25979fecc50"
+
+ ❯ src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js:168:59
+    166|     expect(r.ohne_empfaenger, "l avis est bien nomme comme sans destin…
+    167|     const nom = String(r.ohne_empfaenger[0]);
+    168|     expect(nom, "et le nom n est PAS un nx- invente").not.toMatch(/^nx…
+       |                                                           ^
+    169|     expect(nom, "il porte l adresse refusee").toContain("ma:MA-NIEMAND…
+    170|     expect(nom, "et le titre, pour qu on sache DE QUOI on parle").toCo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js > BLANC-O4-NOTIF-02 · ce que le correctif ne doit PAS casser > la clef inventee a disparu du CODE de glocke_senden
+Error: ENOENT: no such file or directory, open '/home/user/josan-app/supabase/migrations/20261023002000_sim5_eine_erfundene_quelle_passt_zu_nichts.sql'
+ ❯ src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js:213:21
+    211|     // plus EXECUTEE, pas qu on cesse d en parler.
+    212|     const codeSeul = (t) => t.split("\n").filter((l) => !l.trimStart()…
+    213|     const neuf = fs.readFileSync(path.join(MIG,
+       |                     ^
+    214|       "20261023002000_sim5_eine_erfundene_quelle_passt_zu_nichts.sql")…
+    215|     expect(neuf, "la migration NEUVE redefinit glocke_senden")
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -2, code: 'ENOENT', syscall: 'open', path: '/home/user/josan-app/supabase/migrations/20261023002000_sim5_eine_erfundene_quelle_passt_zu_nichts.sql' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 4 passed (8)
+   Start at  04:30:15
+   Duration  21.75s (transform 5.12s, setup 6.69s, import 106ms, tests 14.73s, environment 0ms)
+

@@ -188,10 +188,33 @@ describe("Q-B1 ⑦ — dokumentAblage, porte par porte", () => {
     const c = ablage.find((t) => t.porte === "dokumentAblage." + porte).kontrollen[k];
     return c.stand === "gruen" ? (k === "RÜCKWEG" ? c.beleg : "gruen") : c.grund;
   };
-  it("vingt-six portes, vingt écritures, aucun rouge", () => {
+  it("vingt-six portes, vingt écritures, et le seul rouge est celui qui se mesure", () => {
     expect(ablage).toHaveLength(26);
     expect(ablage.filter((t) => t.schreibend)).toHaveLength(20);
     const rot = ablage.flatMap((t) => Object.entries(t.kontrollen).filter(([, c]) => c.stand === "rot").map(([k]) => t.porte + " · " + k));
+    // ============================================================
+    //  16.10.2026 · BUGS-947 · L15 — CETTE CLAUSE EXIGEAIT « aucun rouge », ET
+    //  C'ÉTAIT VRAI SOUS L'ANCIENNE RÈGLE. La règle du second clic a changé :
+    //  une garde d'EXISTENCE ne compte plus comme garde de second clic ; la
+    //  condition doit interroger ce que le premier clic a CHANGÉ.
+    //
+    //  `dokumentAblage.exportieren` ne porte que `if (!dok) return refus(...)`
+    //  (ablage.js:1564) : l'inconnu est refusé, le CONNU repasse. Un second
+    //  export réécrit `ausgabe` avec un nouveau tirage (:1567-1568), pose un
+    //  second PDF (`pdfAblegen`, :1565) et écrit une seconde ligne
+    //  `ausgangsdokument_exportiert` au journal (:1570). Le rouge est donc une
+    //  MESURE, pas une régression, et on le NOMME au lieu de relever le
+    //  plancher : la liste est écrite, elle ne grandit pas d'elle-même.
+    //
+    //  18.10.2026 · BUGS-947 · train 4, vague 5 — LA LISTE TOMBE À VIDE, ET
+    //  C'EST LA MESURE QUI LA VIDE. `dokumentAblage.exportieren` a reçu sa
+    //  passe « schon » : un second export du même document ne réécrit plus
+    //  `ausgabe`, ne pose plus de second PDF et n'écrit plus de seconde ligne
+    //  au journal — il rend la sortie DÉJÀ POSÉE, en la nommant. Le rouge
+    //  nommé ci-dessus n'a donc plus d'objet. La clause garde sa forme
+    //  d'origine, une LISTE : elle ne grandit toujours pas d'elle-même, et le
+    //  jour où un rouge revient ici, il faudra l'écrire pour qu'elle passe.
+    // ============================================================
     expect(rot).toEqual([]);
   });
   it("les vingt-trois rouges d'avant ont chacun le verdict que le rapport B1b nomme", () => {

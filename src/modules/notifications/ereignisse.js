@@ -325,6 +325,13 @@ const ANTWORT_LABEL = { bestaetigt: "bestätigt", abgelehnt: "abgesagt", pendeln
 
 /** Préfixe de la clé stable d'une réponse du Mitarbeiter, par Schicht. */
 export const ZUWEISUNG_STATUS_PRAEFIX = "zuweisung-status:";
+/** La reponse de SEMAINE (« Ganze Woche bestätigen ») — un avis par personne
+ *  et par semaine, remplace. Prefixe DISTINCT, et non un cas du precedent :
+ *  `"zuweisung-status-woche:"` ne commence pas par `"zuweisung-status:"` (le
+ *  deux-points), donc aucune garde `startsWith(ZUWEISUNG_STATUS_PRAEFIX)` ne
+ *  confond les deux familles. Le `typ` reste `zuweisung_status` : c'est la
+ *  meme section de la cloche, pas une espece neuve a apprendre a lire. */
+export const ZUWEISUNG_STATUS_WOCHE_PRAEFIX = "zuweisung-status-woche:";
 
 // ============================================================
 //  14.10.2026 · LAUF 4 · CONSTAT M4 ⑧ — LA RÉPONSE REJOUÉE DOUBLAIT LA CLOCHE.
@@ -354,17 +361,85 @@ export const ZUWEISUNG_STATUS_PRAEFIX = "zuweisung-status:";
 //  identifiant libre et le comportement d'avant (même règle que sa voisine,
 //  qui rend `null` sur un ciblage incomplet).
 // ============================================================
-export function zuweisungStatusId({ name, tag, schichtKey, status }) {
+// ------------------------------------------------------------
+//  BUGS-947 S180-6 — DEUX HOMONYMES N'AVAIENT QU'UNE SEULE CLOCHE.
+//
+//  La clef se frappait sur le NOM. Deux Mitarbeiter qui portent le meme nom
+//  (la maison en compte : le Wochenplan les departage deja par id) et qui
+//  repondent la MEME Schicht avec le MEME statut tombaient sur la meme clef :
+//  meme id, contenu different (le motif, la Baustelle) — donc, par la regle
+//  du backend KV rappelee ci-dessus, la seconde reponse REMPLACAIT la
+//  premiere. L'Einsatzplanung voyait un homme repondre et l'autre disparaitre.
+//  C'est le n°159 par la petite porte : un NOM n'est pas une personne.
+//
+//  `maId` entre donc dans la clef quand l'appelant le connait, et le nom reste
+//  le repli quand il ne le connait pas : les ids deja poses ne bougent pas, et
+//  aucune cloche en place n'est dedoublee par ce changement. Le nom reste
+//  EXIGE dans les deux cas — un avis sans nom n'a rien a montrer, et la porte
+//  garde exactement le refus d'hier (`null` sur un ciblage incomplet).
+//
+//  L'APPELANT EST HORS DE CE LOT, et c'est un mot : `bestaetigung/
+//  repository.js` l.316 lit deja `args.maId` quatre lignes plus bas (l.320) et
+//  ne le passe pas ici — signale au rapport. Tant qu'il ne le passe pas, le
+//  repli par le nom donne le comportement d'hier, trou compris.
+// ------------------------------------------------------------
+export function zuweisungStatusId({ name, maId = null, tag, schichtKey, status }) {
   const n = clean(name); const t = clean(tag); const k = clean(schichtKey); const s = clean(status);
+  const m = clean(maId);
   if (!n || !t || !k || !s) return null;
-  return `${ZUWEISUNG_STATUS_PRAEFIX}${n}:${t}:${k}:${s}`;
+  return `${ZUWEISUNG_STATUS_PRAEFIX}${m || n}:${t}:${k}:${s}`;
+}
+
+// ------------------------------------------------------------
+//  BUGS-947, suite de S180-6 · 16.10.2026 — LA CLEF DE L'AVIS DE SEMAINE,
+//  DECIDEE PAR LA MAISON : `zuweisung-status-woche:<maId>:<tag>`.
+//
+//  LE FAIT MESURE (signale par L11, confirme par L09) : `wocheBestaetigen`
+//  (`bestaetigung/repository.js`) ne passe AUCUN `schichtKey` — il n'en existe
+//  pas pour un avis de semaine. `zuweisungStatusId` rendait donc `null`, l'avis
+//  partait SANS ID, et chaque « Ganze Woche bestätigen » empilait une ligne
+//  neuve sur la cloche de l'Einsatzplanung. Confirmer deux fois la meme semaine
+//  sonnait deux fois.
+//
+//  JE NE L'AI PAS INVENTEE : une clef d'idempotence inventee divergerait de
+//  celle que la maison choisit, et deux clefs pour un meme fait valent moins
+//  qu'une clef absente qu'on voit. Celle-ci est tranchee, et sa forme est
+//  reprise mot pour mot.
+//
+//  POURQUOI UN DRAPEAU `woche` EXPLICITE, ET NON « pas de schichtKey » :
+//  l'ABSENCE D'UN CHAMP N'EST PAS UNE AFFIRMATION. Si le repli se declenchait
+//  sur un `schichtKey` manquant, une reponse de SCHICHT dont l'appelant aurait
+//  oublie la clef tomberait sur la clef de semaine — et deux reponses de
+//  Schichten differentes s'y ECRASERAIENT en silence. Un empilement se voit,
+//  un ecrasement ne se voit pas : c'est la meme regle que plus haut, « le
+//  ciblage incomplet garde le refus d'hier ».
+//
+//  L'APPELANT EST HORS DE CE LOT, et il lui manque un champ : `wocheBestaetigen`
+//  recoit `{ tag, name, faellige, alleSchichten }` et n'a PAS de `maId` a son
+//  premier niveau (la porte de la maison keye sa semaine par `wKey(tag, name)`).
+//  Les `maId` vivent dans `faellige[].maId`, et ils designent tous la MEME
+//  personne — celle que `name` nomme, puisque le magasin est keye par elle.
+//  Deux chemins, au choix de L09 : `args.faellige[0].maId` (sur place, et le
+//  garde `n > 0` assure qu'il y en a au moins un), ou un `maId` passe par
+//  l'ecran. Sans `maId`, la clef reste `null` et le comportement est EXACTEMENT
+//  celui d'hier, trou compris : aucune cloche posee ne bouge.
+// ------------------------------------------------------------
+export function zuweisungStatusWocheId({ maId, tag }) {
+  const m = clean(maId); const t = clean(tag);
+  // Pas de repli par le nom ici, a la difference de la clef de Schicht : la
+  // forme tranchee dit `<maId>`, et deux homonymes qui confirment la meme
+  // semaine sont precisement le cas que cette clef doit separer.
+  if (!m || !t) return null;
+  return `${ZUWEISUNG_STATUS_WOCHE_PRAEFIX}${m}:${t}`;
 }
 
 /** Réponse d'un Mitarbeiter → Einsatzplanung (Einsatzleitung). bestätigt = info,
  *  absage/pendeln = wichtig (section « Zu erledigen » de la cloche). */
-export function zuweisungStatusNotif({ name, status, baustelle, tag = "", schichtKey = null, grund = null, ziel = {} }) {
+export function zuweisungStatusNotif({ name, maId = null, status, baustelle, tag = "", schichtKey = null, grund = null, ziel = {}, woche = false }) {
   const lbl = ANTWORT_LABEL[status] || status;
-  const id = zuweisungStatusId({ name, tag, schichtKey, status });
+  const id = woche
+    ? zuweisungStatusWocheId({ maId, tag })
+    : zuweisungStatusId({ name, maId, tag, schichtKey, status });
   return {
     ...(id ? { id } : {}),
     an: "dispo:einsatzleiter",

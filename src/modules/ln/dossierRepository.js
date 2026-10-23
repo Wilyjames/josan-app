@@ -41,10 +41,12 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
+// JOSAN-V2-L06 : l'unique regle de la maison pour le lundi d'un weekTag.
 import { logEreignis } from "../../lib/verlauf.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { LN_STATUS_NEU, statusBekannt, uebergangErlaubt, dossierStatusVonRec } from "./dossier.js";
+import { lnMonatAusKey } from "./logic.js";
 
 export const LN_DOSSIER_KEY = "state:ln"; // le magasin v1, inchangé
 
@@ -74,15 +76,39 @@ const invalidiere = () => {
 };
 
 /**
- *  ④ LA SERRURE DU MOIS. La clé porte la semaine (`01.09-07.09.26|2|3`) :
- *  le mois est celui du LUNDI, comme `lnRepository.einreichen` le lit depuis
- *  le 17.09. Rend `null` quand la clé ne se lit pas — et alors la porte
- *  laisse passer : une clé exotique n'est pas une faute prouvée.
+ *  ④ LA SERRURE DU MOIS. La clé porte la semaine ET L'INDEX DU JOUR
+ *  (`01.09-07.09.26|2|3`) : le mois est celui du JOUR, exactement comme
+ *  `lnRepository.einreichen` le lit. Rend `null` quand la clé ne se lit pas —
+ *  et alors la porte laisse passer : une clé exotique n'est pas une faute
+ *  prouvée.
  */
 async function monatGeschlossen(key) {
-  const wo = /^(\d{2})\.(\d{2})-\d{2}\.\d{2}\.(\d{2})/.exec(String(key || ""));
-  if (!wo) return null;
-  const monat = `20${wo[3]}-${wo[2]}`;
+  // 16.10.2026 · BUGS-947 / partie C JOSAN-V2-L06 — UNE SEULE REGLE DE
+  // CALENDRIER DANS LA MAISON, ET C'EST LE MOIS DU JOUR.
+  //
+  // Deux fautes vivaient dans la regex d'origine. ① L'ANNEE etait celle du
+  // DIMANCHE : pour `29.12-04.01.27` elle demandait « 2027-12 », un mois
+  // jamais clos, et une phase se posait dans decembre 2026 deja cloture.
+  // ② LE MOIS etait celui du LUNDI, quel que soit le jour juge.
+  //
+  // La premiere correction (`JOSAN-V2-L06`, appliquee au mot de l'instruction)
+  // ne reparait que l'annee et gardait le mois du lundi. Elle laissait donc
+  // DEUX regles de calendrier dans la maison : sur la cle
+  // `28.09-04.10.26|0|3` — jeudi 1er octobre — `einreichen` jugeait 2026-10
+  // (S161-4, le mois du JOUR) et cette serrure-ci 2026-09. Le meme Nachweis
+  // appartenait a deux mois selon la porte qui le regardait : octobre clos
+  // n'empechait pas de l'archiver, et septembre clos l'en empechait pour un
+  // jour d'octobre.
+  //
+  // La fenetre de bureau a tranche — « LE MOIS DU JOUR PARTOUT » — et a defait
+  // elle-meme `JOSAN-V2-L06`, dont la vraie cible etait l'annee fausse. On
+  // emploie donc `lnMonatAusKey` (logic.js), la fonction UNIQUE de la maison,
+  // qui porte les deux regles d'un coup : l'annee se deduit du mois du lundi,
+  // et le mois est celui du jour que la cle designe. Une cle de box (`…|box`)
+  // y garde le mois du lundi — la box porte sa periode, et ses portes
+  // recoivent leur mois par parametre.
+  const monat = lnMonatAusKey(key);
+  if (!monat) return null;
   let zu;
   try { zu = !!(await abschlussRepository.istGeschlossen(monat)); }
   catch { return null; }

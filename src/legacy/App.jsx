@@ -32,10 +32,10 @@ import { LOGO } from "../lib/logo.js";
 // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
 // point de passage autorise vers le carnet — il rend "" au lieu de deviner.
 import { baustellenAdresse } from "../lib/baustellen-adresse.js";
-import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale, uebersetzungenLaden } from "../i18n.js";
+import { LANG, tt, ttSatz, ttFor, LANGS, setActiveLang, activeLocale, uebersetzungenLaden } from "../i18n.js";
 import { supabase } from "../supabase.js";
 import { eigeneUnterweisungen } from "../lib/eigene-unterweisungen.js";
-import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTageDiff } from "../lib/dates.js";
+import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff } from "../lib/dates.js";
 // 05.09.2026 · S38 (KONF2) — `akteurPerson` : la garde « un rôle n'est jamais
 // un auteur » (n°159) vit dans lib/verlauf.js, pas chez ses appelants. La
 // procuration du Schichttausch doit NOMMER qui inscrit ; elle lit ce nom à la
@@ -68,10 +68,10 @@ import { zeitWaechter, schichtAenderungsPlan } from "../modules/verlauf/schichtZ
 import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMitWoche,
   wocheNeuVerankern } from "../lib/ladeplan.js";
 import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
-import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
+import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { ersterGesperrterMonat, gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheDesTages } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from "../lib/bugs947/periode.js";import { seedStammdaten } from "../lib/bugs947/seedAusgabe.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";import { wochenEinnahmen } from "../lib/bugs947/wochenGeld.js";import { umbenennenPlan, wocheUmbenennen } from "../lib/bugs947/umbenennen.js";
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
-import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, parseHM, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
-import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext } from "../lib/planNachricht.js";
+import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
+import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext, schichtModell } from "../lib/planNachricht.js"; import MaSchichtInfo from "../components/MaSchichtInfo.jsx";
 import { planBildBlob } from "../lib/planBild.js";
 // SMART · lot E (§2.4) — « Verbunden » : tout ce qui est relié à une personne,
 // à travers les modules. Le volet ne lit rien lui-même ; cet écran lui donne le
@@ -84,7 +84,7 @@ import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, u
 // 04.09.2026 — S86/S97 : `ausstehendeSchreibungen` / `ausstehendeFremdeKonten`
 // existaient depuis R24 et n'étaient importées par AUCUN écran de la Dispo :
 // la file hors ligne se DIT maintenant ici (compteur, déconnexion, comptes garés).
-import { istTeamModus, DEMO, setDemo, sGet, sSet, sSeriell, istKollision, modus, schreibFehlerText, ausstehendeSchreibungen, ausstehendeFremdeKonten, ausstandVerwerfen, verworfeneSchreibungen, schreibMarkeVergessen, ausstandWiederherstellen, aufSchreiben } from "../lib/storage.js";
+import { istTeamModus, DEMO, setDemo, sGet, sSet, sSeriell, istKollision, istVerweigert, modus, schreibFehlerText, ausstehendeSchreibungen, ausstehendeFremdeKonten, ausstandVerwerfen, verworfeneSchreibungen, schreibMarkeVergessen, ausstandWiederherstellen, aufSchreiben } from "../lib/storage.js";
 // 05.09.2026 · S97 — les phrases du conflit et de la file d'attente (module pur).
 // 28.09.2026 · n°461 (c) — `kollisionsMeldung` entre EN TÊTE de cette liste :
 // le banc S97 (agenten-konf2-S97, l. 207) épingle la fin de cette ligne mot
@@ -111,7 +111,7 @@ import Bestaetigen from "../components/Bestaetigen.jsx";
 import FrageHost from "../components/FrageHost.jsx";
 import { frage } from "../lib/frage.js";
 // Wortlaut 531 : la rafale du temps réel et le relevé quand le canal est mort.
-import { echtzeitSammler, relesenAuftrag, aenderungsAbgleich, abgleichNoetig, ABGLEICH_MS, invalidierungFuer } from "../lib/echtzeitAbgleich.js";
+import { echtzeitSammler, relesenAuftrag, aenderungsAbgleich, abgleichNoetig, ABGLEICH_MS, invalidierungFuer, echtzeitPlaner, alleDrossel } from "../lib/echtzeitAbgleich.js";
 import { kanalZustand } from "../lib/kanalstatus.js";
 import OfflineLeiste from "../components/OfflineLeiste.jsx";
 // 07.10.2026 · CLAUSE 395 — le garde de la session : vingt-cinq minutes sans
@@ -247,7 +247,7 @@ import NavFaden from "../modules/navigation/NavFaden.jsx";
 // Clause 407, lot N5 : le jeu court de raccourcis et sa feuille.
 import { tasteDeuten } from "../lib/navigation/tasten.js";
 import Tastenblatt from "../modules/navigation/Tastenblatt.jsx";
-import { merkLesen, merkSchreiben, zuletztMerken, favoritUmschalten, favoritHoch, istFavorit } from "../lib/navigation/merkliste.js";
+import { merkLesen, merkSchreiben, zuletztMerken, favoritUmschalten, favoritHoch, istFavorit } from "../lib/navigation/merkliste.js";import { merkSpeicher } from "../lib/geraete-konto.js";
 import { phaseCOeffnen, phaseCSchliessen, phaseCStand } from "../lib/phasec.js";
 import DossierSchirm from "../modules/smart/components/DossierSchirm.jsx";
 import { DIMENSIONEN } from "../lib/smart/dimensionen.js";
@@ -287,7 +287,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname } from "../lib/export/brand.js";
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js";
-import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, gueltigAbVon, regelGiltAm } from "../lib/lohn.js";
+import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
 import { mitarbeiterEntfernen } from "../lib/stammdaten.js";
@@ -374,8 +374,8 @@ import { hinweisSetzen as zusatzHinweisSetzen,
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
 import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js";
-import { planungRepository, planBasisUebernehmen } from "../data/repositories/planung.js";
-import { maPasst } from "../lib/maSuche.js";
+import { planungRepository, planBasisUebernehmen, istRechtRefus } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx";
+import { maPasst } from "../lib/maSuche.js"; import { maKennungen, kennungWert } from "../lib/maKennungen.js"; // T5 · A4 (#3) : SAP-Nr. et Share-ID, deux champs de la fiche — import en fin de ligne existante (1:1)
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
 import { NotificationBell, PushOptIn, NotifyAbweisung } from "../modules/notifications/index.js";
@@ -403,10 +403,10 @@ const datumFehlerWort=(f)=>tt(DATUM_UNGUELTIG_TEXT)+" — "+tt(f&&f.feld==="bis"
 import { abwesenheitTor } from "../modules/abwesenheit/repository.js";
 import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
 import { useAbweichungenWelt } from "../modules/audit/hooks.js";
-import MaNkErklaerungen from "../modules/audit/components/MaNkErklaerungen.jsx";
+import MaNkErklaerungen from "../modules/audit/components/MaNkErklaerungen.jsx"; import NachfassMarke, { useNachfassRegarde } from "../modules/audit/components/NachfassMarke.jsx"; // TRAIN 5 (23.10) : la relance du QM, vue par celui qui decide un Antrag — posee sur la ligne de sa voisine, aucune ligne ne bouge
 import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif, mitteilungNotif } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
-import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, wKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz } from "../modules/bestaetigung/index.js";
+import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, BestaetigungsStand, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, wKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz, zaehlungVon, unbestaetigteVon } from "../modules/bestaetigung/index.js";
 // 03.09.2026 (14 h) — le §3.4 relu du SNAPSHOT, pour la garde de `tauschAnwenden`.
 // `index.js` n'en réexporte pas encore la variante « ausSnap » (renvoi « offen ») :
 // on lit la logique à sa source, sans en écrire une seconde.
@@ -487,7 +487,7 @@ import { durchfuehrungRepository } from "../modules/durchfuehrung/repository.js"
 //  écrite dans ce fichier-ci n'aurait pas de banc, donc pas de preuve.
 // ============================================================
 import { zeitbefundRepository } from "../modules/zeitbefund/repository.js";
-import { anwesenAuftrag, istAuftrag, einzelneAenderung } from "../modules/zeitbefund/einbindung.js";
+import { anwesenAuftrag, istAuftrag, einzelneAenderung } from "../modules/zeitbefund/einbindung.js";import { zeitKanal } from "../lib/bugs947/zeitKanal.js";
 // ============================================================
 //  30.09.2026 · I1 (update 16, Wortlaut 222 / 222 bis) — LE POINT DE LECTURE
 //  UNIQUE DES HEURES, CÂBLÉ.
@@ -502,7 +502,7 @@ import { anwesenAuftrag, istAuftrag, einzelneAenderung } from "../modules/zeitbe
 //  `ZEITBEFUND_KEY` est la clé du sidecar — sans lui passé en `zusatz`, la
 //  carte ne lit QUE la proposition, et l'écart d'un euro reste invisible.
 // ============================================================
-import { befundKarte, karteOder } from "../modules/zeitbefund/leser.js";
+import { befundKarte, karteOder } from "../modules/zeitbefund/leser.js";import { spiegelFuer } from "../modules/zeitbefund/spiegel.js"; // 22.10, ordre de Wilfrid (volet 3) : le miroir du Mitarbeiter — même arbitre que la paie
 import { ZEITBEFUND_KEY } from "../modules/zeitbefund/logic.js";
 // `ungeseheneAbrechnungen` n'est PAS importée ici : la liste nommée est lue par
 // la Zeiterfassung, qui tient déjà ses Zeitbefunde composés ; ce fichier n'a
@@ -522,14 +522,14 @@ import GeoLauf from "../modules/einsatzsteuerung/components/GeoLauf.jsx";
 // de la Dispo apres elle, replies en une rangee de depliants.
 import { DispoFalte, DispoFalten } from "../modules/einsatzsteuerung/components/DispoFalten.jsx";
 import { useTelefonHoch } from "../modules/einsatzsteuerung/useTelefonHoch.js";
-import { blockReihenfolge, bandInDerReihe } from "../lib/planung/dispoReihenfolge.js";
+import { blockReihenfolge, bandInDerReihe } from "../lib/planung/dispoReihenfolge.js"; import { wochenIndex } from "../modules/schale/wochenziel.js"; import { startadressenMutation, startadressenAnzahl } from "../modules/schale/startadressen.js"; import ZeitumstellungHinweis from "../modules/schale/components/ZeitumstellungHinweis.jsx"; import { themenSatz, INVITE_AN_MITARBEITER, INVITE_AN_DISPOSITION, GESENDET_AN_STELLE } from "../modules/schale/mitteilung-themen.js"; // SIM5 X18 puis X16 : les pieces de la coque, posees sur la meme ligne — ce fichier est cite par ligne par le LAUF 4, il ne gagne aucune ligne.
 import BaremEditor from "../modules/einsatzsteuerung/components/BaremEditor.jsx";
 import AdressenErfassen from "../modules/einsatzsteuerung/components/AdressenErfassen.jsx";
 import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
 import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repository.js";
 import { seedeDemoBuero } from "../modules/lohn/buero.js";
 import { vmaRegel, kategorienAusDaten, kategorienVerlauf } from "../modules/lohn/nachweis.js";
-import { KATEGORIE_LOHNART, normLohnKonfig, NACHTRAG_SPALTE } from "../modules/lohn/logic.js";
+import { KATEGORIE_LOHNART, normLohnKonfig, NACHTRAG_SPALTE, mindestJeTag } from "../modules/lohn/logic.js";
 // ------------------------------------------------------------
 //  01.10.2026 · I1 (update 10, Wortlaut 219) — L'AGRÉGATEUR UNIQUE DU MOIS.
 //
@@ -542,7 +542,7 @@ import { KATEGORIE_LOHNART, normLohnKonfig, NACHTRAG_SPALTE } from "../modules/l
 //  dans le morceau de démarrage (rapport E2, « ce qui reste ouvert » n°6).
 // ------------------------------------------------------------
 import { LOHN_EINGAENGE, lohnMonatEinheitlich } from "../modules/lohn/einheit.js";
-import { useLohnKonfig } from "../modules/lohn/hooks.js";
+import { useLohnKonfig, useLohnSonderfaelle } from "../modules/lohn/hooks.js";
 import { LOHN_KONFIG_KEY, LOHN_KONDITIONEN_KEY } from "../modules/lohn/repository.js";
 import { konditionenAnwenden } from "../modules/lohn/konditionen.js";
 import { saetzeCentAm } from "../modules/zeitbefund/zeiterfassung.js";
@@ -594,7 +594,7 @@ import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository, tauschImPlan, TA
 // 05.09.2026 — S62 : `AushangWarnung` est le jeton du Kasten (« il n a pas
 // signe l avis »). Il AVERTIT, il ne bloque pas.
 import { seedeDemoAnschlaege, anschlaegeRepository, AushangWarnung } from "../modules/anschlaege/index.js";
-import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, artikelLoeschreichweite, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, ueberfaelligGrundLabel, DRAUSSEN_STATUS, normName, mengeZahl, planBedarf, bewegungenLesen, bewegungLesen, gehoertZu } from "../modules/material/index.js";
+import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, artikelLoeschreichweite, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, ueberfaelligGrundLabel, DRAUSSEN_STATUS, normName, mengeZahl, planBedarf, bewegungenLesen, bewegungLesen, gehoertZu } from "../modules/material/index.js"; import LagerAbgleich from "../modules/material/components/LagerAbgleich.jsx"; import { artikelZuName, einheitlicherName } from "../modules/material/materialName.js"; import { engpassKurz, engpassDetail } from "../modules/material/lagerBedarf.js";
 // 30.09.2026 · F1 (update 12) — le volet Material d'un Kasten, lu par la
 // Material-Lage exactement comme le Baustellen-Postfach et la Checkliste le
 // lisent : une seule écriture de « ce que le plan demande », jamais deux.
@@ -616,7 +616,7 @@ import { demoRolle as tutorialRolle } from "../lib/tutorial/welt.js";
 import TutorialAnstoss from "../modules/tutorial-integriert/TutorialAnstoss.jsx";
 // n°370 — les trois champs de PAIE ne vivent plus dans `app:stammdaten` :
 // les cinq lectures les re-fusionnent, les trois écritures les en séparent.
-import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen } from "../lib/lohnsaetze.js";
+import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen } from "../lib/lohnsaetze.js"; import { useSchreibWache } from "../modules/verwaltung/components/schreibWache.js"; // J-LOHN-BLOCK : l'écran des Stundenlöhne demande la garde de la porte (même ligne : App.jsx est cité par numéro de ligne)
 import { globalDemoStatus } from "../modules/demo/global.js";
 
 
@@ -809,7 +809,7 @@ const MaterialMaBereich=faul(()=>import("../modules/material/components/Material
 function exportSeedApp(data,hinweise,toast){
   try{
     const seed={weeks:data.weeks.map(packWeek),
-      stammdaten:{...data.stammdaten,dispoPin:"x"+Math.random().toString(36).slice(2,10),rollen:{...ROLLEN_DEF}},
+      stammdaten:seedStammdaten(data.stammdaten,{dispoPin:"x"+Math.random().toString(36).slice(2,10),rollen:ROLLEN_DEF}),
       hinweise:hinweise||{}};
     const doc=document.documentElement.cloneNode(true);
     const root=doc.querySelector("#root");
@@ -862,17 +862,17 @@ const I={
 };
 
 // ---------- UI Atoms ----------
-function Ring({pct,size=64,color=C.prim,label}){const r=(size-8)/2;const c=2*Math.PI*r;
+function Ring({pct,size=64,color=C.prim,label}){const r=(size-8)/2;const c=2*Math.PI*r;const p=Math.min(1,Math.max(0,+pct||0));
   return(<div className="ring-wrap"><svg width={size} height={size}>
     <circle cx={size/2} cy={size/2} r={r} stroke={C.lineSoft} strokeWidth="7" fill="none"/>
     <circle cx={size/2} cy={size/2} r={r} stroke={color} strokeWidth="7" fill="none" strokeLinecap="round"
-      strokeDasharray={c} strokeDashoffset={c*(1-pct)} transform={`rotate(-90 ${size/2} ${size/2})`} style={{transition:"stroke-dashoffset .5s"}}/>
-    <text x="50%" y="52%" dominantBaseline="middle" textAnchor="middle" fontSize={size*0.24} fontWeight="800" fill={C.ink}>{Math.round(pct*100)}%</text>
+      strokeDasharray={c} strokeDashoffset={c*(1-p)} transform={`rotate(-90 ${size/2} ${size/2})`} style={{transition:"stroke-dashoffset .5s"}}/>
+    <text x="50%" y="52%" dominantBaseline="middle" textAnchor="middle" fontSize={size*0.24} fontWeight="800" fill={C.ink}>{Math.round(p*100)}%</text>
   </svg>{label&&<span className="ring-label">{label}</span>}</div>);}
-function Spark({values,color=C.prim,h=44,fmt}){const max=Math.max(1,...values);const bw=100/Math.max(1,values.length);
+function Spark({values,color=C.prim,h=44,fmt}){const roh=Array.isArray(values)?values:[];const vs=roh.map(x=>Math.max(0,+x||0));const max=Math.max(1,...vs);const bw=100/Math.max(1,vs.length);
   return(<svg className="spark" viewBox="0 0 100 40" preserveAspectRatio="none" style={{height:h}}>
-    {values.map((v,i)=><rect key={i} x={i*bw+bw*0.15} width={bw*0.7} y={40-(v/max)*36-2} height={(v/max)*36+2} rx="1.5" fill={color} opacity={0.35+0.65*(v/max)}>
-      <title>{fmt?fmt(v,i):String(Math.round(v*10)/10)}</title></rect>)}
+    {vs.map((v,i)=><rect key={i} x={i*bw+bw*0.15} width={bw*0.7} y={40-(v/max)*36-2} height={(v/max)*36+2} rx="1.5" fill={color} opacity={0.35+0.65*(v/max)}>
+      <title>{fmt?fmt(roh[i],i):String(Math.round((+roh[i]||0)*10)/10)}</title></rect>)}
   </svg>);}
 // 30.09.2026 · P5 (clause 232) — UNE SECTION PEUT PORTER SON ANCRE. Le
 // registre des pages exige qu'une recette puisse viser la PORTE d'un écran,
@@ -880,9 +880,9 @@ function Spark({values,color=C.prim,h=44,fmt}){const max=Math.max(1,...values);c
 // ceux du module ln sont montés dans une `Sec`. L'attribut est facultatif :
 // une section qui n'en passe pas rend exactement ce qu'elle rendait.
 function Sec({n,t,sub,children,actions,anker}){return(<section className="sec" data-anker={anker||undefined}>
-  <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{tt(t)}</span>
+  <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{ttSatz(t)}</span>
     {actions&&<span className="sec-act">{actions}</span>}</div>
-  {sub&&<div className="sec-sub">{tt(sub)}</div>}<div className="sec-b">{children}</div></section>);}
+  {sub&&<div className="sec-sub">{ttSatz(sub)}</div>}<div className="sec-b">{children}</div></section>);}   /* X16 : `ttSatz` et non `tt` — un titre de section porte parfois un nombre (« MITARBEITER (5) — … »), et une phrase qui porte un nombre n'est pas une clef ; sans gabarit, `ttSatz` retombe exactement sur `tt`. */
 /** Champ texte qui garde la frappe locale et sauvegarde automatiquement à la
  * sortie. La liste peut ainsi se reclasser sans déplacer la suite de la frappe
  * vers un autre Mitarbeiter. */
@@ -938,7 +938,7 @@ function Avatar({id,name,size=44}){
   const[src,setSrc]=useState(FOTO[id]??null);
   useEffect(()=>{let on=true;
     if(FOTO[id]!==undefined){setSrc(FOTO[id]);return;}
-    if(!id){return;}
+    if(!id){setSrc(null);return;}
     sGet("foto:"+id,null).then(v=>{FOTO[id]=v;if(on)setSrc(v);});
     return()=>{on=false;};},[id]);
   // 05.09.2026 · S07 (KONF2) — LES DEUX MOITIÉS DU MÊME ORNEMENT DISENT
@@ -1288,7 +1288,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       setSession({role:"dispo",drole:ein.drole});
       setScreen("dispo");routedRef.current=true;
     }else if(account.role==="mitarbeiter"){
-      if(kontoWelt!==WELT_MA){if(onWeltVerweigert)onWeltVerweigert("kein_dispo");return;} // 14.10 — jamais la Disposition
+      if(kontoWelt!==WELT_MA){routedRef.current=true;if(onWeltVerweigert)onWeltVerweigert("kein_dispo");return;} // 14.10 — jamais la Disposition
       // 05.09.2026 · S26 — MÊME RÈGLE QUE L'ÉCRAN DE REPLI (`maOhneAkte`,
       // plus bas) : une seule copie du choix, dans lib/profil-laden.js.
       // `routedRef` ne se ferme QUE sur une fiche trouvée — le jour où la
@@ -1376,7 +1376,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //  droit d'écriture est refusé en silence, compté dans le bilan. Chargé à
   //  la demande : App.jsx ne tire pas lnw.js et checkliste.js au démarrage.
   // ============================================================
-  const planFolgerLauf=useRef(false);
+  const planFolgerLauf=useRef(false);const planFolgerWartet=useRef(false);const frisch=useRef({});const verankerRef=useRef(null);const kopierRef=useRef(null);const[planFolgerAnstoss,setPlanFolgerAnstoss]=useState(0);
   const planFolgerSatzRef=useRef("");
   // 516 : la dérivation part AU CHARGEMENT de toute session de la Disposition
   // (data.weeks change de « rien » à « lu », l'effet part), pas seulement à
@@ -1386,7 +1386,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     if(!session||session.role!=="dispo")return undefined;
     if(!data||!Array.isArray(data.weeks)||!data.weeks.length)return undefined;
     const id=setTimeout(()=>{
-      if(planFolgerLauf.current)return;
+      if(planFolgerLauf.current){planFolgerWartet.current=true;return;}
       planFolgerLauf.current=true;
       import("../lib/dokument/planFolger.js").then(async({planFolgen,planFolgerSatz})=>{
         const von=verlaufAkteur()?.name||DROLE_LABEL[session.drole]||"Disposition";
@@ -1397,14 +1397,14 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
         if(!b.nichtGemessen)console.info("[planFolger]",JSON.stringify({grappen:b.grappen,ln:b.ln,checkliste:b.checkliste,uebersprungen:b.uebersprungen}));
         if(satz&&planFolgerSatzRef.current!==satz){planFolgerSatzRef.current=satz;
           toast(`${tt("Aus dem Wochenplan abgeleitet")}: ${satz}`);}
-      }).catch((e)=>console.warn("[planFolger]",e)).finally(()=>{planFolgerLauf.current=false;});
+      }).catch((e)=>console.warn("[planFolger]",e)).finally(()=>{planFolgerLauf.current=false;if(planFolgerWartet.current){planFolgerWartet.current=false;setPlanFolgerAnstoss(x=>x+1);}});
     },2000);
     return()=>clearTimeout(id);
-  },[account,session&&session.role,session&&session.drole,data&&data.weeks,data&&data.stammdaten]);
+  },[account,session&&session.role,session&&session.drole,data&&data.weeks,data&&data.stammdaten,planFolgerAnstoss]);
   // 10.09.2026 · VT10F-G1-003/004 — la surcharge SCHREIBRECHTE des Stammdaten
   // voyage jusqu'aux portes : elles jugent le même droit que l'écran, retrait
   // compris, sans reconnexion.
-  useEffect(()=>{setSchreibRechteAktuell((data&&data.stammdaten&&data.stammdaten.schreibrechte)||null);},[data]);
+  useEffect(()=>{setSchreibRechteAktuell((data&&data.stammdaten&&data.stammdaten.schreibrechte)||null);},[data]);useEffect(()=>{frisch.current={antraege,conf,waState,msgs,lohn,abschluss,lnState,ist,dispoMsgs,showroom,stammdaten:(data&&data.stammdaten)||null,weeks:(data&&data.weeks)||null};},[antraege,conf,waState,msgs,lohn,abschluss,lnState,ist,dispoMsgs,showroom,data]);useEffect(()=>{const nach=(data&&data.weeks)||null;const vor=verankerRef.current;verankerRef.current=nach;if(vor&&nach&&vor!==nach)setWi(i=>wocheNeuVerankern(vor,nach,i));},[data]);
 
   // Accueil premium une fois par connexion (l'app se remonte à chaque login)
   useEffect(()=>{
@@ -1475,9 +1475,9 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // + LN-Management : re-Zuordnung + Verlauf « qui a fait quoi ».
     setLnStateS(seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{})));
     seedeDemoSakraKanal(d); // P4 : canal groupe LN-Management ↔ Sakras (Wortlaut §14)
-    seedeDemoChat(d); // P6 : chat par Schicht — Dorian : 2 Schicht-Gruppen (Team) + 1 Privatchat (Wortlaut §4)
+    seedeDemoChat(d).catch(e=>console.warn("[demo] Chat",e)); // P6 : chat par Schicht — Dorian : 2 Schicht-Gruppen (Team) + 1 Privatchat (Wortlaut §4)
     seedeDemoAnschlaege(); // P6 : Schwarzes Brett — 2 Anschläge, dont 1 gezielt (Sakras) (Wortlaut §7-P6)
-    seedeDemoDateien(d.weeks); // P6 : Eingang (fichiers classés par domaine) + Baustellen-Postfach (photos du chantier)
+    seedeDemoDateien(d.weeks).catch(e=>console.warn("[demo] Dateien",e)); // P6 : Eingang (fichiers classés par domaine) + Baustellen-Postfach (photos du chantier)
     seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, PSA & Kleidung, medizinisch
     seedeDemoStatistik(); // P7 : décisions de Zuordnung (1 Vorschlag ouvert, 1 bestätigt, 1 manuell) + 1 Kosten propre (Statistiker)
     seedeDemoLohn(); // P7 : Lohn-Konfig einstellbar (Ausfall bezahlt ohne Zuschläge, Rundung, Ziel h)
@@ -1486,10 +1486,10 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     seedeDemoNotation(d.stammdaten.mitarbeiter); // P5 : 1 Stellungnahme + Verursacher, notes objectives (bestätigt-Quote/Pünktlichkeit)
     seedeDemoSonstigeAntraege(d.stammdaten.mitarbeiter, d.weeks[d.weeks.length>1?1:0]); // P5 : 1 Tausch + 1 Vorschuss + Check-ins
     seedeDemoDiagnose(); // CORRECTION 3 : journal System-Health non vide (1 warning mémoire + 2 anomalies/Fehler)
-    seedeDemoUnterkunft(); // n°92 : 2 Unterkünfte (Belegungen offen/zu, Zahlung, Vertrag)
-    seedeDemoFahrgemeinschaft(); // n°92 : 2 Fahrten (Fahrer, Plätze, Mitfahrer, Ziel — Bloc 25)
-    seedeDemoBuero(); // n°92 : Büro-Tage (2 geprüft → Nachweis n°71, 1 offen)
-    seedeDemoLnKlaerung(d.weeks[0]&&d.weeks[0].tag); // n°92 : Klärung LN offen + close (Durchführung-Board)
+    seedeDemoUnterkunft().catch(e=>console.warn("[demo] Unterkunft",e)); // n°92 : 2 Unterkünfte (Belegungen offen/zu, Zahlung, Vertrag)
+    seedeDemoFahrgemeinschaft().catch(e=>console.warn("[demo] Fahrgemeinschaft",e)); // n°92 : 2 Fahrten (Fahrer, Plätze, Mitfahrer, Ziel — Bloc 25)
+    seedeDemoBuero().catch(e=>console.warn("[demo] Buero",e)); // n°92 : Büro-Tage (2 geprüft → Nachweis n°71, 1 offen)
+    seedeDemoLnKlaerung(d.weeks[0]&&d.weeks[0].tag).catch(e=>console.warn("[demo] LN-Klaerung",e)); // n°92 : Klärung LN offen + close (Durchführung-Board)
     seedeDemoNotifications(); // n°94 : LA CLOCHE — 12 notifs Dispo (routées) + notifs MA
     // 11.09.2026 (23 h 50), ordre de Wilfrid « la démo adaptée à toute l app » : le semis du reste (Lohnsätze, Fahrgemeinschaften,
     // Unterkunft, Durchführung, Personalakte, Projekte, Freigaben, Statistik) — après les vingt semis, jamais avant.
@@ -1511,7 +1511,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // Wortlaut 42 : le drapeau de la démo globale se lit AVANT tout —
     // s'il est levé, chaque clé lue ensuite vient du monde parallèle.
     try{const gf=await globalDemoStatus();setGlobalDemo(!!gf.aktiv);setDemoGlobalS(!!gf.aktiv);}catch{/* boot */}
-    let idx=await planungRepository.listWeeks();
+    let idx=[];try{idx=await planungRepository.listWeeks();}catch(e){console.error("[boot] listWeeks",e);toast(tt("Keine Verbindung zum Server"),"err");}
     if((!idx||!idx.length)&&typeof window!=="undefined"&&window.__SEED__){
       try{const S=window.__SEED__;
         const weeks=(S.weeks||[]).map(unpackWeek);
@@ -1663,7 +1663,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
           for(const w of geladen)if(!schon.has(w.tag))planBasisUebernehmen(w.tag,w);
           vorher=d.weeks;nachher=ordneNachIndex(idx||[],[...d.weeks,...geladen]);
           return{...d,weeks:nachher};});
-        if(vorher&&nachher)setWi(i=>wocheNeuVerankern(vorher,nachher,i));
+        if(vorher&&nachher){verankerRef.current=nachher;setWi(i=>wocheNeuVerankern(vorher,nachher,i));}
       }
     })();}
     })();},[]);
@@ -1709,7 +1709,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
           // 09.10.2026 : lue SANS déplacer la base W2 ; elle ne devient la base
           // que si l'écran l'applique (sinon la saisie suivante défaisait le
           // serveur, KW 42 du 09.10).
-          const w=await planungRepository.readWeek(tag,{basis:false});
+          const w=await planungRepository.readWeek(tag,{basis:false}).catch(e=>{console.warn("[plan] readWeek",tag,e);return undefined;});
           // Périmée : on ne l'applique pas — mais le reste du cycle continue,
           // les autres clés n'ont rien à voir avec cette semaine-là.
           if(!inTipparbeit(tag)&&antwortAnwenden("plan:week:"+tag,losAm)){
@@ -1727,13 +1727,13 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
               if(i>=0){const weeks=d.weeks.slice();weeks[i]=w;nachher=weeks;return{...d,weeks};}
               nachher=[...d.weeks,w].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));
               return{...d,weeks:nachher};});
-            if(vorher&&nachher)setWi(i=>wocheNeuVerankern(vorher,nachher,i));
+            if(vorher&&nachher){verankerRef.current=nachher;setWi(i=>wocheNeuVerankern(vorher,nachher,i));}
           }
         }
       }
       if(tout||keys.has("plan:index")){
         const idx=await planungRepository.listWeeks();const weeks=[];
-        for(const tag of idx||[]){const w=await planungRepository.readWeek(tag);if(w)weeks.push(w);}
+        for(const tag of idx||[]){const w=await planungRepository.readWeek(tag,{basis:false});if(w){weeks.push(w);if(!inTipparbeit(tag))planBasisUebernehmen(tag,w);}}
         // 06.09.2026 · S61 — CE CHEMIN-LÀ EST CELUI QUI FAISAIT DÉRIVER L'ÉCRAN.
         // Il relit l'index ENTIER quand le démarrage n'avait chargé qu'une
         // fenêtre (`wochenFenster`, −240 j) : les archives s'insèrent DEVANT la
@@ -1747,7 +1747,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
           for(const lokal of d.weeks)if(inTipparbeit(lokal.tag)&&!misch.some(x=>x.tag===lokal.tag))misch.push(lokal);
           vorher=d.weeks;nachher=misch;
           return{...d,weeks:misch};});
-        if(vorher&&nachher)setWi(i=>wocheNeuVerankern(vorher,nachher,i));
+        if(vorher&&nachher){verankerRef.current=nachher;setWi(i=>wocheNeuVerankern(vorher,nachher,i));}
       }
       // n°283 : la garde se juge DEUX fois — avant de partir, et sur la
       // réponse. Sans le second contrôle, une lecture partie avant la saisie
@@ -1804,18 +1804,14 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       // Tous les repositories (Material, Fuhrpark, Kraftstoff, Verwaltung,
       // notifications, statistiques…) recalculent leurs projections à partir
       // de leur source unique après chaque changement partagé.
-      // 15.10.2026 (urgence « plus Echtzeit, très lente ») : SEULEMENT les
-      // requêtes que la rafale concerne. Un geste de n'importe qui écrivait le
-      // journal, et ce journal faisait relire toutes les requêtes de tous les
-      // navigateurs ouverts. Règle ③ dans lib/echtzeitAbgleich.js.
-      const inv=invalidierungFuer({tout,keys:[...keys]});
+      const inv=invalidierungFuer({tout,keys:[...keys]},drossel);   // ABW-CPU-SIGNAL-FANOUT : la relecture TOTALE freinee par onglet
       if(inv.alle)queryClient.invalidateQueries();
-      else for(const qk of inv.queryKeys)queryClient.invalidateQueries({queryKey:qk});
+      else{for(const qk of inv.queryKeys)queryClient.invalidateQueries({queryKey:qk});if(inv.aufgeschoben)drossel.nachholen(()=>queryClient.invalidateQueries());}
     };
     // Wortlaut 531 ① : la rafale garde TOUTES ses clés (avant : la dernière
     // seulement, les autres attendaient le filet de deux minutes).
-    const rafale=echtzeitSammler();
-    const planifie=(change)=>{rafale.add(change);clearTimeout(rtTimer);rtTimer=setTimeout(()=>{if(!rafale.leer())refresh(rafale.nimm());},180);};
+    const rafale=echtzeitSammler();const drossel=alleDrossel();
+    const planer=echtzeitPlaner({rafale,aufnehmen:change=>rafale.add(change),ausfuehren:()=>refresh(rafale.nimm()),versteckt:()=>typeof document!=="undefined"&&document.hidden,eigen:k=>kuerzlichGeschrieben(k)});const planifie=planer.planifie;   // ABW-CPU-SIGNAL-FANOUT : regroupe, etale, rien cache, rien pour son propre echo
     frischLesen.current=refresh;   // n°460 ③ : la poignée, posée une fois montée
     // Wortlaut 531 ② : canal temps réel pas vivant → toutes les 20 s (onglet
     // visible seulement), le relevé des clés qui ont bougé, sans leurs valeurs ;
@@ -1841,7 +1837,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     const sichtbar=()=>{if(typeof document!=="undefined"&&!document.hidden)planifie({});};
     if(typeof document!=="undefined")document.addEventListener("visibilitychange",sichtbar);
     const unsub=(window.storage&&window.storage.subscribe)?window.storage.subscribe(planifie):null; // temps réel instantané
-    return()=>{clearInterval(t);clearInterval(ta);clearTimeout(rtTimer);if(unsub)unsub();if(typeof document!=="undefined")document.removeEventListener("visibilitychange",sichtbar);};},[]);
+    return()=>{clearInterval(t);clearInterval(ta);clearTimeout(rtTimer);planer.stop();if(unsub)unsub();if(typeof document!=="undefined")document.removeEventListener("visibilitychange",sichtbar);};},[]);
 
   // ------------------------------------------------------------
   //  MIROIR d'un état React vers le magasin partagé.
@@ -1929,7 +1925,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   },[]);
   const spiegelSchreiben=useCallback((key,v,opt)=>
     Promise.resolve(sSet(key,v)).then(()=>true).catch(e=>{
-      if(!istKollision(e)){console.warn("[storage]",key,e);return false;}
+      if(!istKollision(e)){console.warn("[storage]",key,e);if(!istProjektion(key)&&!e?.bereitsGemeldet)toast(kollisionsMeldung(key,schreibFehlerSatz(e,tt(schreibFehlerText(e))),opt&&opt.zeile),"err");if(!istProjektion(key)&&istVerweigert(e)){schreibMarkeVergessen(key);try{if(frischLesen.current)frischLesen.current({key});}catch{/* le filet des deux minutes reste */}}return false;}
       // n°461 (a) — une projection ne perd aucune saisie : elle se refait en
       // silence, et la personne n'apprend pas une perte qui n'existe pas.
       // Le `.catch` n'est pas décoratif : la réparation part sans être
@@ -1962,8 +1958,8 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   // n°119 : rend le VERDICT de l'écriture. L'affichage reste optimiste (c'est
   // ce qui donne une app vive), mais tout ce qui a des conséquences —
   // décompte de congés, notification, message de succès — attend de savoir.
-  const setAntraege=(v)=>{setAntraegeS(v);
-    const ok=spiegelSchreiben("state:antraege",v);
+  const setAntraege=(v)=>{const n=frischerWert(frisch,"antraege",v);setAntraegeS(n);
+    const ok=spiegelSchreiben("state:antraege",n);
     queryClient.invalidateQueries({queryKey:["antraege"]});return ok;};
   const setHinweise=(v)=>{setHinweiseS(v);spiegelSchreiben("state:hinweise",v);};
   // n°461 (a) — PROJECTION. `confAnwenden` est le geste d'affichage, séparé de
@@ -1972,14 +1968,14 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   const confAnwenden=(v)=>{setConfS(v);
     setBestaetigungsTor({conf:v}); // la porte voit la projection v1 fraîche
     queryClient.invalidateQueries({queryKey:["bestaetigung"]});}; // P2 : tri-état à jour (Wochenboard/MA)
-  const setConf=(v)=>{confAnwenden(v);
+  const setConf=(v)=>{const alt=frisch.current.conf||conf;const n=frischerWert(frisch,"conf",v);confAnwenden(n);
     // `conf` est la valeur sur laquelle cette projection-ci a été bâtie : sans
     // elle, la réparation ne saurait pas distinguer ce que NOUS avons changé
     // de ce qui traînait déjà (module `lib/projektionen.js`).
-    spiegelSchreiben("state:conf",v,{vorher:conf,anwenden:confAnwenden});};
-  const setWaState=(v)=>{setWaStateS(v);spiegelSchreiben("state:wa",v);};
-  const setMsgs=(v)=>{setMsgsS(v);spiegelSchreiben("state:msgs",v);};
-  const setLohn=(v)=>{setLohnS(v);spiegelSchreiben("state:lohn",v);};
+    spiegelSchreiben("state:conf",n,{vorher:alt,anwenden:confAnwenden});};
+  const setWaState=(v)=>{const n=frischerWert(frisch,"waState",v);setWaStateS(n);spiegelSchreiben("state:wa",n);};
+  const setMsgs=(v)=>{const n=frischerWert(frisch,"msgs",v);setMsgsS(n);spiegelSchreiben("state:msgs",n);};
+  const setLohn=(v)=>{const n=frischerWert(frisch,"lohn",v);setLohnS(n);spiegelSchreiben("state:lohn",n);};
   // n°278 : depuis que le Baustellen-Postfach lit les recettes saisies à la
   // main, une écriture ici doit l'atteindre TOUT DE SUITE — le balayage global
   // des 15 s est un filet, pas le mécanisme (n°39, banc invalidation-clefs).
@@ -1990,18 +1986,18 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   const setFuelwk=(v)=>{setFuelwkS(v);
     spiegelSchreiben("state:fuelwk",v,{vorher:fuelwk,anwenden:setFuelwkS});};
   const setLohnAb=(v)=>{setLohnAbS(v);spiegelSchreiben("state:lohnabschluss",v);};
-  const setAbschluss=(v)=>{setAbschlussS(v);spiegelSchreiben("state:abschluss",v);};
+  const setAbschluss=(v)=>{const n=frischerWert(frisch,"abschluss",v);setAbschlussS(n);spiegelSchreiben("state:abschluss",n);};
   // 01.10.2026 · LES TITRES ONT MAINTENANT UN LECTEUR PAR CACHE, DONC UN
   //  ÉCRIVAIN QUI LE PRÉVIENT. L'écran de l'AKTE lit `["qualis"]` par sa propre
   //  requête depuis que l'Audit-Probe juge les qualifications à la date des
   //  prestations. Sans cette invalidation, un Schein ajouté ici n'apparaissait
   //  là-bas qu'au balayage global des quinze secondes : « immédiatement » ne
   //  veut pas dire « dans un quart de minute » (n°39).
-  const setQualis=(v)=>{if(!Array.isArray(v))return;   // B3 : jamais écrire un registre « pas lu »
-    setQualisS(v);spiegelSchreiben("state:qualis",v);
+  const setQualis=(v)=>{const n=typeof v==="function"?v(frisch.current.qualis||qualis):v;if(!Array.isArray(n))return;   // B3 : jamais écrire un registre « pas lu »
+    frisch.current.qualis=n;setQualisS(n);spiegelSchreiben("state:qualis",n);
     try{queryClient.invalidateQueries({queryKey:["qualis"]});}catch{/* hors React */}};
   const setRechnreg=(v)=>{setRechnregS(v);spiegelSchreiben("state:rechnreg",v);};
-  const setLnState=(v)=>{setLnStateS(v);spiegelSchreiben("state:ln",v);};
+  const setLnState=(v)=>{const n=frischerWert(frisch,"lnState",v);setLnStateS(n);spiegelSchreiben("state:ln",n);};
   // ============================================================
   //  29.09.2026 · Z4, CLAUSE 226 — LES DEUX CARTES PASSENT PAR LES PORTES.
   //
@@ -2040,13 +2036,13 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
    *  et le motif est déjà nommé par le module pur. */
   const anwesenDurchZeitbefund=(id,wert,kontext)=>{
     const a=anwesenAuftrag({wochen:zbWochen(),id,wert,
-      akteur:zbAkteur(),rolle:zbRolle(),...(kontext||{})});
+      akteur:zbAkteur(),rolle:zbRolle(),kanal:zeitKanal(session),...(kontext||{})});
     if(a.fehlt){console.info("[zeitbefund] state:anwesen bleibt beim alten Schreiber —",a.fehlt,"·",id);return null;}
     return zeitbefundRepository[a.befehl](a.args);
   };
   /** L'ordre d'une case d'heures réelles, joué par sa porte. */
   const istDurchZeitbefund=(id,wert)=>{
-    const a=istAuftrag({wochen:zbWochen(),id,wert,akteur:zbAkteur(),rolle:zbRolle()});
+    const a=istAuftrag({wochen:zbWochen(),id,wert,akteur:zbAkteur(),rolle:zbRolle(),kanal:zeitKanal(session)});
     if(a.fehlt){console.info("[zeitbefund] state:ist bleibt beim alten Schreiber —",a.fehlt,"·",id);return null;}
     return zeitbefundRepository.istSetzen(a.args);
   };
@@ -2063,9 +2059,9 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //  écarte déjà. Mais une démo à UNE SEULE journée y tomberait par accident,
   //  et l'appelant qui SAIT qu'il restaure doit pouvoir le dire au lieu de
   //  compter sur la forme de ses données.
-  const setIst=(v,opt)=>{
-    const einzeln=(opt&&opt.durchTor===false)?null:einzelneAenderung(ist,v);
-    setIstS(v);
+  const setIst=(v,opt)=>{const alt=frisch.current.ist||ist;const n=frischerWert(frisch,"ist",v);
+    const einzeln=(opt&&opt.durchTor===false)?null:einzelneAenderung(alt,n);
+    setIstS(n);
     if(einzeln){
       const p=istDurchZeitbefund(einzeln.id,einzeln.wert);
       // Le verdict a la MÊME forme que celui de `spiegelSchreiben` (n°119) :
@@ -2073,7 +2069,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       // la plume qui a servi.
       if(p)return p.then(()=>true).catch(e=>{zbFehlschlag("state:ist",setIstS,e);return false;});
     }
-    return spiegelSchreiben("state:ist",v);};
+    return spiegelSchreiben("state:ist",n);};
   const setVerf=(v)=>{setVerfS(v);spiegelSchreiben("state:verf",v);};
   // ============================================================
   //  28.09.2026 · UPDATE 14 — n°461 (b) : DEUX VESTIGES QUI S'ÉCRIVAIENT
@@ -2221,8 +2217,8 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   const setDispoProfiles=(v)=>{setDispoProfilesS(v);
     if(stableJson(v)===stableJson(dispoProfiles))return false;
     return spiegelSchreiben("state:dispoprofiles",v);};
-  const setDispoMsgs=(v)=>{setDispoMsgsS(v);spiegelSchreiben("state:dispomsgs",v);};
-  const setShowroom=(v)=>{setShowroomS(v);spiegelSchreiben("state:showroom",v);};
+  const setDispoMsgs=(v)=>{const n=frischerWert(frisch,"dispoMsgs",v);setDispoMsgsS(n);spiegelSchreiben("state:dispomsgs",n);};
+  const setShowroom=(v)=>{const n=frischerWert(frisch,"showroom",v);setShowroomS(n);spiegelSchreiben("state:showroom",n);};
   // 12.09.2026, ordre de Wilfrid : « la selection de la taille ou de la fonte
   // ne doit agir que sur la session locale et pas influencer tout le monde qui
   // se connecte ». `app:ui` part par `sSet`, donc dans le magasin PARTAGE :
@@ -2389,7 +2385,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
         const weeks=d.weeks.slice();weeks[i]=r.woche;return{...d,weeks};});
       // ② Ce que la fusion n'a PAS tranché va à l'écran, jamais au hasard.
       setPlanKonflikte(r&&r.konflikte&&r.konflikte.length?{tag,liste:r.konflikte}:null);
-      return r;},
+      planHinweiseMelden(r&&r.hinweise,tag,toast);return r;},
     // S10, confirmation du 05.09 au soir : `schreiben` passe par le RÉSEAU, et
     // une requête lancée pendant `pagehide` meurt avec la page. Le NOTAIRE, lui,
     // dépose en synchrone dans la file hors-ligne (P8) : ce qui n'a pas eu le
@@ -2422,9 +2418,9 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       spuelen(false);};
   },[]);
 
-  const updateWeek=useCallback((i,mut)=>{setData(d=>{const weeks=d.weeks.slice();
-    const w=JSON.parse(JSON.stringify(weeks[i]));mut(w);weeks[i]=w;saveWeekDebounced(w);
-    return{...d,weeks};});},[]);
+  const updateWeek=useCallback((i,mut)=>{setData(d=>{const weeks=d.weeks.slice();const ix=wochenIndex(weeks,i);
+    if(!weeks[ix]){toast("Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.","err");return d;}const w=JSON.parse(JSON.stringify(weeks[ix]));mut(w);weeks[ix]=w;saveWeekDebounced(w);
+    return{...d,weeks};});},[toast]);
   // n°370 — l'écran garde l'objet COMPLET (les 109 lecteurs de `sd.loehne`
   // ne changent pas) ; c'est la porte du magasin qui sépare les deux clés.
   // Un échec de la clé de paie remonte ici : le blob n'est alors pas écrit
@@ -2442,7 +2438,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   const stammdatenFolge=useMemo(()=>letzteSchreibfolge({
     schreiben:(wert)=>stammdatenSchreiben(wert,{schreiben:spiegelSchreiben,drole:session?.drole}),
     aufFehler:(e)=>{console.warn("[stammdaten]",e);
-      if(!e?.bereitsGemeldet)toast(tt(schreibFehlerText(e)),"err");},
+      if(!e?.bereitsGemeldet)toast(istRechtRefus(e)?`${tt("Keine Berechtigung für diese Änderung — die Eingabe wurde nicht gespeichert. Rechte können geändert worden sein: bitte neu laden.")} — ${tt(schreibFehlerText(e))}`:tt(schreibFehlerText(e)),"err");},
     aufAbbruch:async()=>{const frisch=await stammdatenLesen();
       setData(d=>d?{...d,stammdaten:normSd(frisch)}:d);},
   }),[spiegelSchreiben,session?.drole,toast]);
@@ -2464,7 +2460,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     return sSeriell("app:stammdaten",async()=>{
       const frisch=normSd(await stammdatenLesen());
       const geordnet=ordnen(frisch);
-      await stammdatenSchreiben(geordnet,{schreiben:sSet,drole:session?.drole});
+      const ok=await stammdatenSchreiben(geordnet,{schreiben:sSet,drole:session?.drole});if(ok===false)throw new Error("Stammdaten nicht gespeichert — der Server hat die Änderung abgelehnt.");   // STAMM-REFUS-MUET : la reponse de la porte est LUE, et un refus devient une erreur que le catch de `upd` dit a l ecran. Mesure du 23.10 SUR LE TRAIN, ecrite ici pour que cette garde ne passe pas pour la fermeture : ce point d ecriture est `sSet`, qui ne rend JAMAIS `false` — il JETTE. La garde est donc JUSTE mais DORMANTE sur ce chemin, et elle parlera le jour ou le point d ecriture change ; le `false` vient de `spiegelSchreiben` (l.1927), l autre appelant. Ce qui dit le refus du champ Telefon aujourd hui, c est le jet de `sSet`, et il porte le message du serveur, pas une phrase de la maison. Banc : `__tests__/sim5-stamm-refus-muet-…` (en-tete + clauses 5/6/7).
       setData(d=>d?{...d,stammdaten:geordnet}:d);
       return geordnet;
     }).catch(async(e)=>{
@@ -2611,14 +2607,14 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //  pourquoi — « un refus exige son motif », et le motif doit être vrai.
   // ============================================================
   const JAHR_MIN=2000,JAHR_MAX=2099;   // ce que deux chiffres désignent sans ambiguïté
-  const addWeek=(mondayStr)=>{const m=new Date(mondayStr);m.setHours(0,0,0,0);
+  const addWeek=(mondayStr)=>{const m=new Date(mondayStr);m.setHours(0,0,0,0);if(!isNaN(m))m.setDate(m.getDate()-((m.getDay()+6)%7));
     if(isNaN(m))return "ungueltig";
     const j=m.getFullYear();
     if(j<JAHR_MIN||j>JAHR_MAX)return "jahr";
     const w={tag:weekTagFor(m),monday:m.toISOString(),blocks:[]};
-    let created=false;
+    const created=!((frisch.current.weeks||[]).some(x=>x&&x.tag===w.tag));
     setData(d=>{if((d?.weeks||[]).some(x=>x.tag===w.tag))return d;
-      created=true;
+      ;
       const weeks=[...(d?.weeks||[]),w].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));
       // n°105 : JAMAIS de Stammdaten de démo dans un monde réel — un monde
       // vierge démarre vide (les Mitarbeiter s'ajoutent dans Stammdaten).
@@ -2638,10 +2634,10 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   const leerStarten=async()=>{
     const m=new Date();m.setDate(m.getDate()-((m.getDay()+6)%7));m.setHours(0,0,0,0);
     const w={tag:weekTagFor(m),monday:m.toISOString(),blocks:[]};
-    const sdRoh=await stammdatenLesen();        // n°370 : blob + `state:lohnsaetze`
+    try{const sdRoh=await stammdatenLesen();    // n°370 : blob + `state:lohnsaetze`
     const nd={weeks:[w],stammdaten:normSd(sdRoh||{mitarbeiter:[]})};
     await persistAll(nd);setData(nd);setWi(0);
-    toast(tt("Woche angelegt — die Planung kann direkt in der App beginnen."));
+    toast(tt("Woche angelegt — die Planung kann direkt in der App beginnen."));}catch(err){toast(tt(schreibFehlerText(err)),"err");}
   };
   // ============================================================
   //  02.09.2026, agents — CE QUE LA COPIE DE SEMAINE NE DOIT PAS EMPORTER.
@@ -2726,7 +2722,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // de succès reste (la copie EST faite à l'écran) ; l'échec d'écriture a
     // maintenant le sien, et il nomme ce qui n'est pas parti.
     const nd={...d,weeks};
-    persistAll(nd).catch(e=>{console.warn("[plan] Woche nicht kopiert",e);
+    if(kopierRef.current===tag)return nd;kopierRef.current=tag;persistAll(nd).catch(e=>{console.warn("[plan] Woche nicht kopiert",e);
       toast((e&&e.message)||tt("Speichern fehlgeschlagen"),"err");});
     logEreignis({domaene:"plan",aktion:"woche_kopiert",ref:tag,vorher:src.tag,nachher:tag,
       details:{quelle:src.tag,ziel:tag,kaesten:blocks.length,
@@ -2978,7 +2974,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       await baustelleSidecarsLoeschen(plan,{wer:account?.email||"Administration",grund:"Gesamte Einsatzplanung entfernt"});
       // Une semaine vide est aussi ecrite pour purger le backend tables/dual ;
       // l'index vide suffit ensuite pour le backend KV.
-      await Promise.all((data.weeks||[]).map(w=>planungRepository.writeWeek(w.tag,{...w,blocks:[]})));
+      const erg=await Promise.allSettled((data.weeks||[]).map(w=>planungRepository.writeWeek(w.tag,{...w,blocks:[]})));const kaputt=erg.filter(r=>r.status==="rejected").length;if(kaputt)toast(tt("Nicht gespeichert")+" — "+kaputt+"/"+erg.length,"err");
       const nd={weeks:[],stammdaten:{...data.stammdaten,imports:[]}};setData(nd);setWi(0);await persistAll(nd);
       setHinweise(await sGet("state:hinweise",{}));setLnState(await sGet("state:ln",{}));setFin(normFin(await sGet("state:finanzen",null)));
       toast(`✓ Einsatzplanung entfernt · ${plan.refs.length} Baustellenkasten vollständig bereinigt`);
@@ -2987,7 +2983,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // humaine que le reste de l'app montre déjà (l. 1011/1022) ; le repli
     // « Löschen fehlgeschlagen » reste celui de ce geste-ci.
     }catch(e){toast(tt(e&&e.message?schreibFehlerText(e):"Löschen fehlgeschlagen"),"err");}};
-  const useDemo=async()=>{const d=demoData();
+  const useDemo=async()=>{if(((data&&data.weeks)||[]).length&&!await frage({titel:tt("Demo laden — bestehende Planung ersetzen?"),gefahr:true,text:tt("Die Demo ersetzt ALLE Wochen und Stammdaten dieses Mandanten."),details:tt("Anträge, Nachrichten, Ist-Zeiten, Lohn, Schwarzes Brett, Rechnungsregister und Finanzen werden mit Demo-Daten überschrieben.")+"\n"+tt("Dieser Schritt ist unwiderruflich."),okLabel:tt("OK, Demo laden")}))return;const d=demoData();
     const nd={weeks:d.weeks.map(w=>unpackWeek(packWeek(w))),stammdaten:normSd(d.stammdaten)};
     setData(nd);setWi(d.weeks.length>1?1:0);await persistAll(nd);
     const S=d.demoStates||{};
@@ -3015,9 +3011,9 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     seedeDemoKraftstoff(d.weeks); // P3 : Anfragen Kraftstoff + Fuhrpark + saldo
     setLnState(seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{}))); // P4 : LN Sakra + LN-Management (re-Zuordnung, Verlauf)
     seedeDemoSakraKanal(d); // P4 : canal groupe LN-Management ↔ Sakras (Wortlaut §14)
-    seedeDemoChat(d); // P6 : chat par Schicht — Dorian : 2 Schicht-Gruppen (Team) + 1 Privatchat (Wortlaut §4)
+    await seedeDemoChat(d).catch(e=>console.warn("[demo] Chat",e)); // P6 : chat par Schicht — Dorian : 2 Schicht-Gruppen (Team) + 1 Privatchat (Wortlaut §4)
     seedeDemoAnschlaege(); // P6 : Schwarzes Brett — 2 Anschläge, dont 1 gezielt (Sakras) (Wortlaut §7-P6)
-    seedeDemoDateien(d.weeks); // P6 : Eingang (fichiers classés par domaine) + Baustellen-Postfach (photos du chantier)
+    await seedeDemoDateien(d.weeks).catch(e=>console.warn("[demo] Dateien",e)); // P6 : Eingang (fichiers classés par domaine) + Baustellen-Postfach (photos du chantier)
     seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, PSA & Kleidung, medizinisch
     seedeDemoStatistik(); // P7 : décisions de Zuordnung (1 Vorschlag ouvert, 1 bestätigt, 1 manuell) + 1 Kosten propre (Statistiker)
     seedeDemoLohn(); // P7 : Lohn-Konfig einstellbar (Ausfall bezahlt ohne Zuschläge, Rundung, Ziel h)
@@ -3026,10 +3022,10 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     seedeDemoNotation(d.stammdaten.mitarbeiter); // P5 : 1 Stellungnahme + Verursacher, notes objectives (bestätigt-Quote/Pünktlichkeit)
     seedeDemoSonstigeAntraege(d.stammdaten.mitarbeiter, d.weeks[d.weeks.length>1?1:0]); // P5 : 1 Tausch + 1 Vorschuss + Check-ins
     seedeDemoDiagnose(); // CORRECTION 3 : journal System-Health non vide (1 warning mémoire + 2 anomalies/Fehler)
-    seedeDemoUnterkunft(); // n°92 : 2 Unterkünfte (Belegungen offen/zu, Zahlung, Vertrag)
-    seedeDemoFahrgemeinschaft(); // n°92 : 2 Fahrten (Fahrer, Plätze, Mitfahrer, Ziel — Bloc 25)
-    seedeDemoBuero(); // n°92 : Büro-Tage (2 geprüft → Nachweis n°71, 1 offen)
-    seedeDemoLnKlaerung(d.weeks[0]&&d.weeks[0].tag); // n°92 : Klärung LN offen + close (Durchführung-Board)
+    await seedeDemoUnterkunft().catch(e=>console.warn("[demo] Unterkunft",e)); // n°92 : 2 Unterkünfte (Belegungen offen/zu, Zahlung, Vertrag)
+    await seedeDemoFahrgemeinschaft().catch(e=>console.warn("[demo] Fahrgemeinschaft",e)); // n°92 : 2 Fahrten (Fahrer, Plätze, Mitfahrer, Ziel — Bloc 25)
+    await seedeDemoBuero().catch(e=>console.warn("[demo] Buero",e)); // n°92 : Büro-Tage (2 geprüft → Nachweis n°71, 1 offen)
+    await seedeDemoLnKlaerung(d.weeks[0]&&d.weeks[0].tag).catch(e=>console.warn("[demo] LN-Klaerung",e)); // n°92 : Klärung LN offen + close (Durchführung-Board)
     // n°94 : sans ce seed, la cloche restait VIDE quand la démo est chargée
     // depuis un compte réel (backend kv) — le trou signalé par Wilfrid.
     seedeDemoNotifications();
@@ -3052,7 +3048,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       <img className="boot-logo" src="/logo.png" alt="Josan Cockpit"/>
       <div className="boot-mark"><b>JOSAN</b><i>COCKPIT</i></div>
       <div className="boot-bar"><span/></div>
-      <div className="boot-sub">{tt("wird geladen")}</div>
+      <div className="boot-sub">{tt("wird geladen")}</div><PlanSpeicherWartet/>
     </div></div>;
 
   // Wortlaut 42 : quand la démo globale est branchée, TOUT LE MONDE le voit.
@@ -3063,7 +3059,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // écrans de repli compris (ils sortent avant le reste de l app).
     :(tutAuftrag&&demoOn&&!session?<TutorialLeiste onUebersicht={tutorialBeenden}/>:null);
 
-  const shared={onTutorial:tutOeffnen,data,wi,setWi,antraege,setAntraege,hinweise,setHinweise,conf,setConf,waState,setWaState,
+  const mitarbeiterUmbenennen=(mid,alt,neu)=>{const p=umbenennenPlan({mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,weeks:data&&data.weeks,conf,wa:waState,durchfuehrung,antraege,id:mid,alt,neu});if(p.nichts)return p;p.wochen.forEach(x=>updateWeek(x.tag,w=>{wocheUmbenennen(w,alt,neu,mid);}));if(p.zahlen.conf)setConf(p.conf);if(p.zahlen.wa)setWaState(p.wa);if(p.zahlen.durchfuehrung){setDurchfuehrung(p.durchfuehrung);setDurchfuehrungState(p.durchfuehrung);sSet("state:durchfuehrung",p.durchfuehrung).catch(e=>console.warn("[stammdaten] Zeitbefund-Umbenennung",e));}if(p.zahlen.antraege)setAntraege(p.antraege);return p;};const shared={mitarbeiterUmbenennen,onTutorial:tutOeffnen,data,wi,setWi,antraege,setAntraege,hinweise,setHinweise,conf,setConf,waState,setWaState,
     msgs,setMsgs,lohn,setLohn,fin,setFin,fuelwk,setFuelwk,lohnAb,setLohnAb,abschluss,setAbschluss,
     qualis,setQualis,rechnreg,setRechnreg,lnState,setLnState,ist,setIst,verf,setVerf,
     brett,setBrett,brettAck,setBrettAck,psaq,setPsaq,anwesen,setAnwesen,mutiereAnwesen,ui,setUi,setUiWieImHaus,setUiStandard,toast,setStammdaten,mutiereStammdaten,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek,
@@ -3286,14 +3282,14 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       onDispo={(pin,role)=>{const p=String(pin||"");if(!p)return "Bitte PIN eingeben.";
         const sd=data?.stammdaten;
         if(role==="master"){
-          if(p===String(sd?.dispoPin||"2026")){setSession({role:"dispo",drole:"master"});setScreen("dispo");return true;}
+          if(sd?.dispoPin&&p===String(sd.dispoPin)){setSession({role:"dispo",drole:"master"});setScreen("dispo");return true;}
           return "PIN falsch.";}
         const rl=(sd?.rollen)||{};
         if(!rl[role])return "Rolle deaktiviert — PIN unter Stammdaten → ZUGRIFF hinterlegen.";
         if(p===String(rl[role])){setSession({role:"dispo",drole:role});setScreen("dispo");return true;}
         return "PIN falsch.";}}
-      onMA={(name,pin)=>{const m=data?.stammdaten?.mitarbeiter.find(x=>x.name===name);
-        if(!m||pin!==(m.pin||"0000"))return false;setSession({role:"ma",name});setScreen("ma");return true;}}/>}
+      onMA={(name,pin)=>{const m=data?.stammdaten?.mitarbeiter.find(x=>x.name===name);if(!m||!m.pin)return false;
+        if(String(pin||"")!==String(m.pin))return false;setSession({role:"ma",name});setScreen("ma");return true;}}/>}
     {screen==="dispo"&&viewAsMa&&data&&<MA {...shared} name={viewAsMa} viewAs
       onHome={()=>setViewAsMa(null)}/>}
     {screen==="profilwahl"&&<ProfilWahl account={account} droleList={droleList.filter(d=>d!==KEIN_PROFIL)} onPick={chooseDrole}
@@ -4020,7 +4016,7 @@ function Dispo(props){
   // `null` = non lu, et la reponse le dit au lieu d annoncer « aucun ecart ».
   const abwWelt=useAbweichungenWelt();
   const[pwModal,setPwModal]=useState(false);
-  const[sucheOpen,setSucheOpen]=useState(false);
+  const[sucheOpen,setSucheOpen]=useState(false);const[minuteTick,setMinuteTick]=useState(0);useEffect(()=>{const t=setInterval(()=>setMinuteTick(x=>x+1),60000);return()=>clearInterval(t);},[]);
   // Raccourci Ctrl+K / ⌘K → recherche globale (comme le bouton 🔎).
   useEffect(()=>{const onKey=(e)=>{if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==="k"){e.preventDefault();setSucheOpen(true);}};
     window.addEventListener("keydown",onKey);return()=>window.removeEventListener("keydown",onKey);},[]);
@@ -4377,7 +4373,7 @@ function Dispo(props){
   const ubBadge=allow.includes("unbest")?ub.badge:0;
   // P3 : badge Kraftstoff (anfragen eingereicht + Belege zu prüfen) — seulement
   // pour les rôles qui traitent la file (gestionnaire, Master, Chefin).
-  const kfBadge=useLeitstandBadge(allow.includes("fuel")&&["master","chefin","kraftstoff"].includes(drole||""));
+  const kfBadge=useLeitstandBadge(allow.includes("fuel")&&["master","chefin","kraftstoff"].includes(drole||""));const bilanzLt=useLeitstand({enabled:ansichtenVon(drole||"").includes("fuel")});/* ABW-TANK-BILANZ 22.10 (mesure d O6) : cette file alimente <Bilanz anfragen=...> (l.5755) et se chargeait sur une LISTE RECOPIEE, alors que la matrice donne « bilanz » aux quinze profils et « fuel » a six : un QM qui ouvrait la Bilanz recevait une file VIDE — le meme defaut que celui corrige dans KraftstoffFuelView, dans un autre ecran, et que mon geste du soir avait manque. L autorite du DROIT DE VOIR la file est la vue « fuel », pas « bilanz » : la lire ici ouvre la Bilanz a qui voit deja la file, et a personne d autre. Le droit d AGIR ne bouge pas (kann, l.15020). */
   // ============================================================
   //  SECTION 4A · 29.09.2026 (clause 219) — LES COMPTEURS DE LA PHASE C.
   //
@@ -4406,7 +4402,7 @@ function Dispo(props){
   //  c'est exactement le n°450.
   // ============================================================
   const dokBadgeQ=useQuery({queryKey:DOKUMENTE_QK,queryFn:()=>dokumentAblage.liste()});
-  const dokOffen=dokBadgeQ.data===undefined?0
+  const dokOffen=dokBadgeQ.data===undefined?undefined
     :(dokBadgeQ.data||[]).filter(d=>offenePflicht(d).length>0).length;
   const kundenOffen=(()=>{
     const sd=data&&data.stammdaten;if(!sd)return 0;
@@ -4599,8 +4595,8 @@ function Dispo(props){
     akten:koSchale.gelesen?koSchale.entscheidungen:undefined,
   }),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,props.lohnIstAbweichung,antraege,
     anfragenMenue,ukFehltMenue,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue,fzVorschau,matVorschau,lohnVorschau,
-    koSchale.gelesen,koSchale.entscheidungen]);
-  const fileZaehler=useMemo(()=>zaehlerFuerMenue(drole,menueWelt),[drole,menueWelt]);
+    koSchale.gelesen,koSchale.entscheidungen,minuteTick]);
+  const fileZaehler=useMemo(()=>{const f=zaehlerFuerMenue(drole,menueWelt);if(dokBadgeQ.data===undefined&&!("postfach" in f))f.postfach=null;return f;},[drole,menueWelt,dokBadgeQ.data]);
   const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);
   // ============================================================
   // 08.10.2026 · Wortlaut 455, lot C — CE QUE LA LAGE ET LE TIROIR LISENT EN PLUS.
@@ -4766,7 +4762,7 @@ function Dispo(props){
     // L'id le sait : `wocheZuKonvId` le relit, sans dupliquer le format.
     const idx=z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag)
       :(z.view==="msgs"&&z.konvId?wocheZuKonvId(data.weeks,z.konvId)
-      :(z.wi!=null?z.wi:-1));
+      :-1);
     if(idx>=0&&data.weeks[idx])setWi(idx);
     // Notif dynamique : au clic, ouvrir le Kasten concerné EN GRAND (deep-link PlanEdit)
     if(z.view==="plan"&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});
@@ -4885,7 +4881,7 @@ function Dispo(props){
     const dIds=Array.isArray(gespeichert)?gespeichert.map(d=>d&&d.id):[];
     const id=idZurEmpreinte([...dIds,...ids],e);
     if(id){ortDossierWartet.current=null;setSmartDossier(id);return;}
-    if(!Array.isArray(gespeichert)||!ids.length)return;
+    if(!Array.isArray(gespeichert)||!menueWelt)return;
     ortDossierWartet.current=null;
     props.toast&&props.toast(tt("Nicht mehr vorhanden"),"warn");};
   const ortAnwendenRef=useRef(ortAnwenden);
@@ -5024,11 +5020,11 @@ function Dispo(props){
   //  quand l'adresse est ARRIVÉE (pas pendant une relecture) ; ouvrir un
   //  récent ou un favori relit son adresse, donc passe par `go`.
   // ============================================================
-  const[merk,setMerk]=useState(()=>merkLesen());
-  const merkSetzen=(n)=>{setMerk(n);merkSchreiben(n);};
+  const[merk,setMerk]=useState(()=>merkLesen(merkSpeicher()));
+  const merkSetzen=(n)=>{setMerk(n);merkSchreiben(n,merkSpeicher());};
   const ortTitel=navFaden.filter(t=>t.art!=="gruppe").map(t=>t.art==="schirm"?tt(t.text):t.text).join(" · ");
   const zuletztNotieren=(pfad,titel)=>{if(!pfad||pfad==="/"||!titel)return;
-    setMerk(m=>{const n=zuletztMerken(m,pfad,titel);merkSchreiben(n);return n;});};
+    setMerk(m=>{const n=zuletztMerken(m,pfad,titel);merkSchreiben(n,merkSpeicher());return n;});};
   useEffect(()=>{if(!ortZiel.current)zuletztNotieren(ortPfad,ortTitel);},[ortPfad]);
   const ortOeffnen=(pfad)=>{const a=adresseLesen(pfad);if(!a){props.toast&&props.toast(tt("Nicht mehr vorhanden"),"warn");return;}
     ortAnwenden(a);};
@@ -5076,7 +5072,7 @@ function Dispo(props){
     const i=data.weeks.findIndex(w=>w.tag===r.weekTag);
     if(i<0)throw new Error("Die Woche dieser Schicht ist nicht geladen");
     const ma=(data.stammdaten.mitarbeiter||[]).find(m=>m.id===a.zielMitarbeiterId);
-    if(!ma||!ma.name)throw new Error("Der Kollege steht nicht in den Stammdaten");
+    if(!ma||!ma.name)throw new Error("Der Kollege steht nicht in den Stammdaten");/* X04 22.10 : un echange ECRIT DEUX FOIS (la confirmation par bestaetigungRepository.antwort, le plan par updateWeek/tauschImPlan) et aucune des deux ne demandait le mois. La garde se pose donc AVANT LA PREMIERE : entre les deux, la confirmation resterait et le plan ne suivrait pas — un homme marque bestaetigt sur une Schicht qu il n a pas reprise. Le mois se lit DANS LE PLAN (la semaine de data.weeks, le jour de la reference), jamais dans un champ de l objet recu qui peut manquer. Et le refus LEVE, comme les trois autres refus de cette fonction. */const mkTausch=(()=>{const w0=data.weeks[i];const dd=(w0&&w0.monday&&r.tag!=null)?dayDate(w0.monday,r.tag):null;return dd?monthKey(dd):"";})();const stoppTausch=await zentralerMonatsStopp(mkTausch);if(stoppTausch)throw new Error(stoppTausch);
     // Sans valeur tant que le brouillon n'a pas ete visite : si updateWeek
     // ne rappelait pas, on leve au lieu de lire un verdict imaginaire.
     let verdikt;
@@ -5201,7 +5197,7 @@ function Dispo(props){
     if(torFehler)throw new Error(torFehler);
     // Le plan ne change de main qu'ICI : après le verdict (pur) ET après la
     // porte. `updateWeek` écrit la semaine et la fait enregistrer.
-    props.updateWeek(i,w=>{tauschImPlan(w,r,ma.name);});
+
     // ------------------------------------------------------------
     //  05.09.2026 · S38 (confirmation KONF2) — LA PROCURATION S'ÉCRIVAIT SANS
     //  SA SIGNATURE.
@@ -5234,7 +5230,7 @@ function Dispo(props){
       tag:r.weekTag, name:ma.name, schichtKey:bstKey({block:r.block,tag:r.tag,pi:r.pi}),
       status:"bestaetigt", snap:verdikt.snap, quelle:"tausch",
       grund:tauschGrund, stellvertretend:true, erfasstVon:tauschErfasstVon,
-    });};
+    });props.updateWeek(r.weekTag,w=>{tauschImPlan(w,r,ma.name);});};
   // Wortlaut 474 : le Beifahrer de la bande, lu une fois ; la coque le montre
   // en tête d écran, ou le passe au Wochenplan au téléphone (`bandUnten`).
   const bandUnten=bandInDerReihe(telefonHoch,view);
@@ -5631,13 +5627,13 @@ function Dispo(props){
         onFragen={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});go("assistent");}}
         favoriten={merk.favoriten} zuletzt={merk.zuletzt.filter(x=>x.pfad!==ortPfad)} onOrt={ortOeffnen}
         onClose={()=>setSucheOpen(false)}
-        onNavigate={(v,z)=>{if(!v)return;
-          if(z&&z.weekTag){const idx=data.weeks.findIndex(w=>w.tag===z.weekTag);if(idx>=0)setWi(idx);}
+        onNavigate={(v,z)=>{if(!v||!go(v))return;
+
           // n°300 : la loupe a RÉSOLU l'unité que l'homme a tapée — la jeter
           // ici rouvrirait l'article « sur aucune unité », et le mot
           // « Nr. 002 » du résultat serait décoratif.
           if(z&&z.matId){setMatDeepId(z.matId);setMatDeepUnit(z.einheitNr||null);}
-          if(!go(v))return;
+          if(z&&z.weekTag){const idx=data.weeks.findIndex(w=>w.tag===z.weekTag);if(idx>=0)setWi(idx);}
           if(v==="plan"&&z&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});
           // N3 : la chose trouvée s'ouvre elle-même.
           if(z&&z.baustelleKey)phaseCOeffnen({schirm:"akte",baustelleKey:z.baustelleKey});
@@ -5732,7 +5728,7 @@ function Dispo(props){
             attend avec ce qui presse. L Übersicht est en tête de son groupe de
             menu, à un clic, et elle dit où il en est. SANS CETTE LIGNE, le
             menu portait une entrée que la coque ne rendait pas. */}
-        {view==="qmcockpit"&&<div data-anker="qmcockpit.tor"><QmUebersicht welt={menueWelt} profil={drole} onGehZu={(v)=>go(v)}/></div>}
+        {view==="qmcockpit"&&<div data-anker="qmcockpit.tor"><QmUebersicht welt={menueWelt} profil={drole} onGehZu={(v)=>go(v)} anfragen={bilanzLt.anfragen} antraege={props.antraege}/></div>}{/* SIM5 O1 23.10 — (9)+(12) : la coque LIT la file, l ecran du QM ne la lit pas. Mon premier jet appelait useLeitstand dans QmUebersicht.jsx : l ecran devenait consommateur de React Query et les bancs voisins qui le montent nu sont devenus rouges (« No QueryClient set »). La lecture reste donc ici, sur bilanzLt (l.4376) — deja garde par la vue « fuel », qui est l autorite du DROIT DE VOIR cette file, et le QM l a (mesure : master, chefin, teamleiter, kraftstoff, lohn, qm). Rien de neuf n est lu : c est la MEME file que la Bilanz (l.5755), donc la meme requete React Query. ET CE COMMENTAIRE A CASSE L APP UNE FOIS : pose en clair apres le } il etait un ENFANT JSX, et le nom de composant entre chevrons que j y avais ecrit a ete lu comme une balise ouvrante (« Expected corresponding JSX closing tag »). Un commentaire en position d enfant s ecrit entre accolades, et on n y met pas de chevrons. */}
         {/* 08.10.2026 · clause 396 (lot Q6) — l Audit-Mappe, son hôte. */}
         {view==="auditmappe"&&<div data-anker="auditmappe.tor"><AuditMappe drole={drole}
           schreibRechte={(data.stammdaten&&data.stammdaten.schreibrechte)||null} onGehZu={(v)=>go(v)}/></div>}
@@ -5742,7 +5738,7 @@ function Dispo(props){
           <span>🗓 {tt("Noch keine Woche angelegt — die Disposition beginnt direkt in der App.")}</span>
           <button className="btn-prim" style={{width:"auto"}} onClick={()=>go("plan")}>➕ {tt("Woche anlegen")}</button>
           <button className="btn-ghost" onClick={props.onImport}>{tt("Excel importieren (optional)")}</button></div>}
-        {view==="cockpit"&&<Cockpit {...props} goto={(v,i)=>{if(i!=null)setWi(i);go(v);}}/>}
+        {view==="cockpit"&&<Cockpit {...props} antraegeSicht={(antraege||[]).filter(seesAntrag)} goto={(v,i)=>{if(i!=null)setWi(i);go(v);}}/>}
         {/* 05.09.2026, S79 : `goto` — le panneau de l'Abschluss renvoie vers
             l'écran où un point ouvert se traite ; sans lui les chiffres du
             panneau ne mènent nulle part (même contrat qu'au Cockpit). */}
@@ -5756,7 +5752,7 @@ function Dispo(props){
           josanBandZahl={bandUnten&&josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0))||null:null}/>}
         {view==="quartal"&&<QuartalView data={data} openWeek={(i)=>{setWi(i);go("plan");}}
           anlegen={props.addWeek?(mon)=>{props.addWeek(mon);go("plan");}:null}/>}
-        {view==="bilanz"&&(week?<Bilanz week={week} sd={data.stammdaten} drole={drole}/>:<KeineWoche go={go}/>)}
+        {view==="bilanz"&&(week?<Bilanz week={week} sd={data.stammdaten} drole={drole} anfragen={bilanzLt.anfragen}/>:<KeineWoche go={go}/>)}
         {view==="fuel"&&<KraftstoffFuelView {...props} week={week} drole={drole}/>}
         {view==="material"&&<MaterialView {...props} week={week} drole={drole}
           matDeepId={view==="material"?matDeepId:null} matDeepUnit={matDeepUnit} onMatDeepConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}}/>}
@@ -5767,8 +5763,8 @@ function Dispo(props){
             `bestaetigung` (Stammdaten → Schreibrechte). Sans ce fil, la
             Geschäftsführung accordait le domaine au Teamleiter et l'écran
             n'en savait rien : le réglage était décoratif. */}
-        {view==="unbest"&&(week?<UnbestaetigtBoard {...props} week={week} drole={drole}
-          schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}/>:<KeineWoche go={go}/>)}
+        {view==="unbest"&&(week?<><BestaetigungsStand week={week} statusMap={ub.statusMap}/><UnbestaetigtBoard {...props} week={week} drole={drole}
+          schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}/></>:<KeineWoche go={go}/>)}{/* SIM5 O1 23.10 — A16 du lot B (5c5c524c2) : lui ecrit le panneau, moi je le cable. Le `statusMap` vient du `ub` DEJA en portee (l.4372, meme fonction Dispo) : aucun second appel de useUnbestaetigt, parce que deux lectures du meme magasin donneraient deux comptes pour un seul fait. L import passe par le module (l.409) et non par un chemin profond — le lot B a ajoute sa ligne d export pour cela, et c est ce qui me laisse ETENDRE une liste au lieu d INSERER une ligne d import. */}
         {/* Wortlaut 24.07 : le constat APRÈS coup — le pendant du volet
             Bestätigung (promesse AVANT). */}
         {/* 06.09.2026 — le board ET la Präsenz-Kontrolle lisent le réglage du
@@ -5794,7 +5790,7 @@ function Dispo(props){
           {dfVolet==="board"&&<DurchfuehrungBoard week={week} data={data} drole={drole} toast={props.toast}
             ist={props.ist} anwesen={props.anwesen} setIst={props.setIst} setAnwesen={props.setAnwesen} mutiereAnwesen={props.mutiereAnwesen}
             schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}/>}
-          {dfVolet==="zeit"&&<Zeiterfassung week={week} sicht="durchfuehrung"
+          {dfVolet==="zeit"&&<Zeiterfassung week={week} sicht="durchfuehrung" heute={isoDay(new Date())}
             drole={drole} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
             anwesen={props.anwesen} ist={props.ist} durchfuehrung={props.durchfuehrung}
             antraege={props.antraege} conf={props.conf2} toast={props.toast}
@@ -5886,7 +5882,7 @@ function Dispo(props){
               EUROS ». `saetzeCent` porte le Grundlohn de chaque homme, en
               centimes ; sans lui l'écran écrivait « unbekannt » pour l'argent
               — un manque, pas un faux, et la clause le nomme. */}
-          {abwVolet==="zeit"&&(week?<Zeiterfassung week={week} sicht="lohn" drole={drole}
+          {abwVolet==="zeit"&&(week?<Zeiterfassung week={week} sicht="lohn" heute={isoDay(new Date())} drole={drole}
             schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
             anwesen={props.anwesen} ist={props.ist} durchfuehrung={props.durchfuehrung}
             antraege={props.antraege} conf={props.conf2} toast={props.toast}
@@ -6013,12 +6009,12 @@ function Dispo(props){
             // le Verlauf recoit `schicht_zugewiesen` signe Josan avec celui qui a dit oui. Un refus
             // leve, avec son motif : rien n est ecrit.
             planSchreiben:planSchreibenTuer({weeks:()=>data.weeks,anzeige:()=>wi,stammdaten:()=>data.stammdaten,
-              darf:planTuerDarf,updateWeek:props.updateWeek,logEreignis,sende:(n)=>notificationsRepository.sende(n)}),
+              darf:planTuerDarf,updateWeek:props.updateWeek,logEreignis,istGeschlossen:mk=>abschlussRepository.istGeschlossen(mk),sende:(n)=>notificationsRepository.sende(n)}),
             // Wortlaut 456 ④ (08.10.2026) : le retour d'un ordre de plan, avec son
             // propre oui ; la cellule redevient ce qu'elle était, la personne
             // reçoit le second message (réponse 10 de Wilfrid).
             planZuruecknehmen:planZuruecknehmenTuer({weeks:()=>data.weeks,updateWeek:props.updateWeek,logEreignis,
-              sende:(n)=>notificationsRepository.sende(n)}),
+              istGeschlossen:mk=>abschlussRepository.istGeschlossen(mk),sende:(n)=>notificationsRepository.sende(n)}),
             veilleSetzen:({text,art,ziel}={})=>{const w=wacheNeu({text,art,ziel,sprache:LANG});if(!w)return {ok:false,refus:"ohne_art"};const l=wacheMerken(smartSpeicher(),w);return l?{ok:true,wache:w.id}:{ok:false,refus:"speicher_stumm"};},
             ketteStarten:({kette,person}={})=>{if(String(kette||"")!=="abwesenheit")return {ok:false,refus:"unbekannte_kette"};oeffneZiel({view:"abwesenheiten"});return {ok:true,geoeffnet:"abwesenheiten",person:person||null};},
             unterkunftEntscheiden:({ort,person}={})=>{oeffneZiel({view:"unterkunft",anker:"unterkunft-entscheidung"});return {ok:true,geoeffnet:"unterkunft",ort:ort||null,person:person||null};}}}/></div>}
@@ -6197,9 +6193,9 @@ function Dispo(props){
             tueren={{sende:(n)=>notificationsRepository.sende(n),logEreignis,
               gehZu:(z)=>{setJosanTiroir(false);oeffneZiel(z);},
               planSchreiben:planSchreibenTuer({weeks:()=>data.weeks,anzeige:()=>wi,stammdaten:()=>data.stammdaten,
-                darf:planTuerDarf,updateWeek:props.updateWeek,logEreignis,sende:(n)=>notificationsRepository.sende(n)}),
+                darf:planTuerDarf,updateWeek:props.updateWeek,logEreignis,istGeschlossen:mk=>abschlussRepository.istGeschlossen(mk),sende:(n)=>notificationsRepository.sende(n)}),
               planZuruecknehmen:planZuruecknehmenTuer({weeks:()=>data.weeks,updateWeek:props.updateWeek,logEreignis,
-                sende:(n)=>notificationsRepository.sende(n)})}}/>
+                istGeschlossen:mk=>abschlussRepository.istGeschlossen(mk),sende:(n)=>notificationsRepository.sende(n)})}}/>
         </JosanTiroir>
       </div>;})()}
     {/* ============================================================
@@ -6238,7 +6234,7 @@ function Dispo(props){
         title={tt("Das ganze Menü öffnen")} aria-expanded={menuOpen} aria-controls="side-nav"
         onClick={()=>setMenuOpen(true)}>☰<span>{tt("Mehr")}</span></button>
     </nav>}
-    {pwModal&&<PasswordModal onClose={()=>setPwModal(false)} toast={props.toast}/>}
+    {pwModal&&<PasswordModal onClose={()=>setPwModal(false)} toast={props.toast} demo={props.demoOn}/>}
   </div>);
 }
 
@@ -6246,7 +6242,7 @@ function Dispo(props){
 // `conf` (l'ancien magasin « semaine entière ») a quitté la signature le
 // 08.08 : le Cockpit lit désormais le tri-état par vacation, comme l'écran
 // Bestätigungen. Le prop reste passé par le spread, simplement plus lu.
-function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschluss,setAbschluss,ist,setIst,anwesen,verf,rechnreg}){
+function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin,fuelwk,abschluss,setAbschluss,ist,setIst,anwesen,verf,rechnreg}){
   const now=today0();
   const twi=weekIndexForDate(data,now);
   const week=twi>=0?data.weeks[twi]:null;
@@ -6292,7 +6288,7 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
   const bestC=useBestaetigung(week);
   const bilC=useMemo(()=>wochenBilanz(week,bestC.statusMap),[week,bestC.statusMap]);
   const confN=bilC.gruen, confGesamt=bilC.gesamt;
-  const openA=antraege.filter(a=>a.status==="eingereicht");
+  const openA=(antraegeSicht||antraege||[]).filter(a=>a.status==="eingereicht");
   const unread=msgs.filter(m=>m.from==="ma"&&!m.rd).length;
   const warns=[];
   // 04.09.2026, règle (2) — C-1 : ces quatre-là nomment une Schicht qui vit dans
@@ -6441,9 +6437,9 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
                   okLabel:tt("Ja, markieren")});
             // avec `eingabe`, frage() rend {ok,text} ; sans, un booléen.
             if(!(ab?(a&&a.ok):a))return;
-            setAbschluss({...(abschluss||{}),[week.tag]:{...((abschluss||{})[week.tag]||{}),
+            setAbschluss(p=>({...(p||{}),[week.tag]:{...((p||{})[week.tag]||{}),
               abgerechnet:!ab,ts:new Date().toISOString(),
-              ...(ab?{ruecksetzGrund:String((a&&a.text)||"")}:{})}});}}>
+              ...(ab?{ruecksetzGrund:String((a&&a.text)||"")}:{})}}));}}>
             {ab?tt("abgerechnet zurücksetzen"):tt("als abgerechnet markieren")}</button>}</div></Sec>);})()}
     {istOffen.length>0&&["master","chefin","einsatzleiter"].includes(drole||"")&&<Sec n="🕒" t={`IST-ZEITEN BESTÄTIGEN (${istOffen.length})`}
       sub={`Abweichung größer als ±${data.stammdaten.istToleranz||15} Min — bitte prüfen. Bestätigte Ist-Zeiten fließen in den Lohn.`}>
@@ -6459,12 +6455,12 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
               deux boutons décident d'un relevé d'heures qui ENTRE DANS LE LOHN.
               Le refus part avec sa raison ; l'acceptation nomme la personne et
               les heures qu'elle fait payer. */}
-          <button className="linkbtn" onClick={async()=>{
+          <button className="linkbtn" disabled={!(r.von&&r.bis)} title={!(r.von&&r.bis)?tt("Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen."):""} onClick={async()=>{if(!(r.von&&r.bis))return;const mkB=e&&e.date?monthKey(e.date):null;if(mkB&&await abschlussRepository.istGeschlossen(mkB))return;
             if(!await frage({titel:tt("Ist-Zeiten bestätigen?"),
               text:`${e?e.name:id} · ${r.von}–${r.bis} (${fmtH(netMinutes(r.von,r.bis))})`,
               details:tt("Die bestätigten Ist-Zeiten fließen in den Lohn dieses Monats."),
               gefahr:true,okLabel:tt("Ja, bestätigen")}))return;
-            setIst({...ist,[id]:{...r,st:"ok"}});}}>{tt("bestätigen ✓")}</button>
+            setIst(p=>({...(p||{}),[id]:{...r,st:"ok"}}));}}>{tt("bestätigen ✓")}</button>
           {/* 05.09 (design premium) : le refus portait son rouge EN LIGNE — donc
               sans pendant sombre (#A2332F sur charbon ≈ 3:1). `.linkbtn.gefahr`
               porte les deux thèmes. */}
@@ -6474,7 +6470,7 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
               details:tt("Die gemeldeten Zeiten zählen dann nicht für den Lohn. Der Mitarbeiter wird benachrichtigt."),
               gefahr:true,okLabel:tt("Ja, ablehnen"),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});
             if(!a||!a.ok)return;
-            setIst({...ist,[id]:{...r,st:"abgelehnt",motiv:String(a.text||"")}});}}>{tt("ablehnen")}</button></div>);})}
+            setIst(p=>({...(p||{}),[id]:{...r,st:"abgelehnt",motiv:String(a.text||"")}}));}}>{tt("ablehnen")}</button></div>);})}
     </Sec>}
     {trend.wks.length>1&&<Sec n="↗" t={`TREND — LETZTE ${trend.wks.length} WOCHEN`}>
       {/* 05.09 (design premium) : ces deux titres de courbe vivaient en styles
@@ -6507,7 +6503,7 @@ function wbStatus(D){
 // que le catalogue STATUS, pour qu'ils ne puissent plus diverger), jamais de la
 // classe de couleur. Le drapeau `kritisch` garde sa couleur et son ⚠ : ce n'est
 // pas un statut, il ne s'affiche donc pas comme tel.
-function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,vorwoche=null,onVerschieben=null,onLoeschen}){
+function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,vorwoche=null,onVerschieben=null,onLoeschen,onZwilling=null,zwillingLage=null}){
   // Wortlaut 374 : l'état du compteur de l'incomplet (filtre et saut). Posé
   // AVANT le retour anticipé : un hook ne vit jamais derrière une condition.
   const [nurLuecken,setNurLuecken]=useState(false);
@@ -6729,6 +6725,12 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
                 {onDuplizieren&&<button type="button" className="wm-dup" data-anker="wochenplan.duplizieren"
                   title={tt("Tag duplizieren")} aria-label={tt("Tag duplizieren")+" · "+tt(DAYS[d])}
                   onClick={e=>{e.stopPropagation();onDuplizieren(c.bi,d);}}>⧉</button>}
+                {/* 16.10.2026 : le Zwilling d UN jour d UN Kasten (ordre de
+                    Wilfrid) — meme brouillon, perimetre d une seule case. */}
+                {onZwilling&&<button type="button" className="wm-dup wm-ztag" data-anker="wochenplan.zwilling-tag"
+                  title={tt("Zwilling: diesen Tag neu durchspielen — nichts wird ohne dein Ja eingetragen")}
+                  aria-label={tt("Zwilling")+" · "+tt(DAYS[d])}
+                  onClick={e=>{e.stopPropagation();onZwilling(c.bi,d);}}>⟳</button>}
                 {onDelSchicht&&<button className={"wm-del"+(c.letzte?" kaskade":"")}
                   title={c.letzte?tt("Letzte Schicht dieses Kastens — löscht die Baustelle in der ganzen Anwendung"):tt("Schicht löschen")}
                   onClick={e=>{e.stopPropagation();onDelSchicht(c.bi,d);}}>{tt("×")}</button>}
@@ -6845,6 +6847,23 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
             {onSoll&&<button type="button" className="wm-zl-plus" data-anker="wochenplan.soll"
               title={tt("Sollbesetzung der Baustelle festlegen")}
               onClick={e=>{e.stopPropagation();onSoll(L.kopf.bi);}}>{tt("Soll")}</button>}
+            {/* 16.10.2026, ordre de Wilfrid : « le einsatzleiter veut un bouton
+                de reprogrammation, un zwilling, juste pour un baustelle precis ».
+                Le Zwilling ouvre le brouillon du Planungsassistent sur CETTE
+                ligne seule : les autres chantiers ne sont pas touches, et rien
+                ne s ecrit sans le oui, ligne par ligne. */}
+            {onZwilling&&(zwillingLage&&zwillingLage.kaesten.includes(L.kopf.bi)
+              ?<>
+                <span className="wm-band-tag wm-zl-rund" data-anker="wochenplan.zwilling-aktiv"
+                  title={tt("Zwilling aktiv — keine Benachrichtigungen, bis du fertig stellst")}>
+                  ⟳ {tt("Zwilling aktiv")}{zwillingLage.zahl?` · ${zwillingLage.zahl} ${tt("stumm")}`:""}</span>
+                <button type="button" className="wm-zl-plus" data-anker="wochenplan.zwilling-fertig"
+                  title={tt("Zwilling fertig: nur wer sich geändert hat, bekommt eine Nachricht")}
+                  onClick={e=>{e.stopPropagation();onZwilling(L.kopf.bi,null,"fertig");}}>✓ {tt("Zwilling fertig")}</button>
+              </>
+              :<button type="button" className="wm-zl-plus" data-anker="wochenplan.zwilling"
+                title={tt("Zwilling: diese Baustelle neu durchspielen — nichts wird ohne dein Ja eingetragen")}
+                onClick={e=>{e.stopPropagation();onZwilling(L.kopf.bi,null);}}>⟳ {tt("Zwilling")}</button>)}
             {/* Wortlaut 435 : « on doit egalement pouvoir löschen un baustelle
                 ..on doit pouvoir löschen une ligne ». Les deux portees, sur
                 la ligne meme : cette semaine seule, ou la Baustelle partout. */}
@@ -6934,7 +6953,7 @@ const VU_KANDIDATEN=10;
 //  legacy n'aient rien à changer.
 // ============================================================
 export { ISTZEIT_PFLICHT_AB };
-function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten,setIst,setQualis,
+function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten,mutiereStammdaten,setIst,setQualis,
   // W5 (30.09.2026, clause 241 ②) — ce que la fusion n'a pas tranché.
   planKonflikte,setPlanKonflikte,oeffneZiel=null,
   // I1 (update 16) — la carte des Befunds, avec le décompte du Lohn-Manager.
@@ -7095,6 +7114,22 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const matNotifiziert=useRef(new Set());
   const zuweisNotifiziert=useRef(new Set()); // dédup notif « MA planifié » (weekTag:bi:d:maId)
   const aendNotifiziert=useRef(new Set());   // dédup notif « Schicht geändert » (weekTag:bi:d)
+  // ============================================================
+  //  16.10.2026 · ORDRE DE WILFRID — LA BULLE DU ZWILLING. « ce n'est que
+  //  les mitarbeiter de ce baustellenkasten precis qui entrent dans une
+  //  simulation et quoi qu'on fasse dans ce baustelle PERSONNE ne recoit la
+  //  notification... la notification ou le neubestaetigung se fait
+  //  uniquement sur ce qui a change ; ceux qui avaient deja bestaetigt et
+  //  dont la simulation n'a rien change ne doivent rien recevoir ».
+  //  Pendant la bulle, `melde` retient tout avis ne pour une case de la
+  //  bulle ; a « Zwilling fertig », le diff contre la photo d'armement dit
+  //  QUI a change, et seuls ceux-la recoivent « Schicht geandert — neu
+  //  bestaetigen ». La Bestaetigung, elle, est deja au diff par la marque de
+  //  divergence : une case inchangee garde son vert (regle de la maison,
+  //  « une correction administrative sans impact n'annule pas la
+  //  confirmation »).
+  // ============================================================
+  const[zwillingBlase,setZwillingBlase]=useState(null); // {tag,kaesten:[bi],d|null,seit,zahl}
   const entferntNotifiziert=useRef(new Set()); // dédup notif « aus Schicht entfernt » (weekTag:bi:d:pi:maId)
   // ============================================================
   //  05.09.2026 · S77 — LE KASTEN QUE LA CASCADE N'AVAIT PAS ENCORE EMPORTÉ.
@@ -7289,7 +7324,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       }});
     return schichten;};
   const tagesKosten=(b,d,dd)=>{
-    const team=(b.pers||[]).filter(p=>{const pd=p.perDay[d];
+    const team=(b.pers||[]).filter(p=>{const pd=(p.perDay||[])[d]||{};
       return clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion);});
     if(!team.length)return null;
     const vma=vmaRegel(data.stammdaten);
@@ -7322,7 +7357,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const preisL=+data.stammdaten.preis||0;
     let kmS=0,fahrer=0,fzVerbrauch=null;const wege=[];
     team.forEach(p=>{
-      const pd=p.perDay[d];const m=personDerZelle(data.stammdaten,pd).ma;if(!m)return;
+      const pd=(p.perDay||[])[d]||{};const m=personDerZelle(data.stammdaten,pd).ma;if(!m)return;
       const satz=rateFor(data.stammdaten,m.id,pd.funktion,dd)||0;
       if(satz>0)satzTreffer++;
       lohnS+=satz*(minB/60);
@@ -7581,7 +7616,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     (async()=>{
       if(!week||!week.monday)return;
       const monate=[...new Set([0,1,2,3,4,5,6].map(d=>{const dd=dayDate(week.monday,d);return dd?monthKey(dd):null;}).filter(Boolean))];
-      const stand={};
+      const dd7=dayDate(week.monday,7);const mk7=dd7?monthKey(dd7):null;if(mk7&&!monate.includes(mk7))monate.push(mk7);const stand={};
       for(const m of monate){
         try{stand[m]=!!(await abschlussRepository.istGeschlossen(m));}
         catch(e){console.warn("[plan] Abschluss-Stand",e);stand[m]=false;}
@@ -7701,6 +7736,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               .catch(err=>console.warn("[barem]",err));};
   const[baremOffen,setBaremOffen]=useState(false);
   const[adrOffen,setAdrOffen]=useState(false);
+  // 16.10.2026, ordre de Wilfrid — LE ZWILLING : le Planungsassistent
+  // enregistre sa porte dans ce ref ; le clic de la grille l appelle (un
+  // brouillon sur UNE Baustelle ou UN jour d un Kasten).
+  const zwillingRef=useRef(null);
   // U1.2 — LE CONTEXTE DE PLANIFICATION, CONSTRUIT UNE FOIS.
   // Place ICI, au-dessus du retour anticipe : c'est le dernier endroit ou un
   // hook est legal dans ce composant. La version precedente reconstruisait
@@ -7759,11 +7798,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
 
   const E=weekEinsaetze(week);
   const withE=[...new Set(E.map(e=>e.name))];
-  const dayCount={};const dayWo={};E.forEach(e=>{if(!e.gm)return;const k=e.gm+"|"+e.tag;dayCount[k]=(dayCount[k]||0)+1;(dayWo[k]||(dayWo[k]=new Set())).add(e.baustelle||"?");});
+  const dayCount={};const dayWo={};E.forEach(e=>{if(!e.gm)return;const k=namensSchluessel(e.gm)+"|"+e.tag;dayCount[k]=(dayCount[k]||0)+1;(dayWo[k]||(dayWo[k]=new Set())).add(e.baustelle||"?");});
   const monthH={};allEinsaetze(data).forEach(x=>{if(!x.wirk.zaehlt)return;const dd=dayDate(x.monday,x.tag);
     // n°321 : carte indexée par nom, remplie depuis le plan et lue (l. 3347)
     // avec un nom de Stammdaten — même autorité des deux côtés.
-    if(dd&&week.monday&&monthKey(dd)===monthKey(revDate(week.monday)||dd)){const k=namensSchluessel(x.name);monthH[k]=(monthH[k]||0)+x.net;}});
+    if(dd&&week.monday&&wochenMonate(week.monday).includes(monthKey(dd))){const k=namensSchluessel(x.name);monthH[k]=(monthH[k]||0)+x.net;}});
   // Auslastung der ANGEZEIGTEN Woche je Mitarbeiter (Wortlaut §10: nicht überlasten).
   const weekH=weekAuslastung(week);
   const noten=data.stammdaten.noten||{};
@@ -8032,8 +8071,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // (mutAuto), qui reste la colonne du profil Kraftstoff. Pour les éditeurs
   // du plan (nurLesen=false) mutAuto écrit aussi ; pour les autres profils
   // en lecture (statistiker/lohn/material/lnb) elle est gelée comme le reste.
-  const mut=(fn)=>{if(nurLesen)return;updateWeek(wi,fn);};
-  const mutAuto=(fn)=>{if(nurLesen&&!kannAuto)return;updateWeek(wi,fn);};
+  const mut=(fn)=>{if(nurLesen)return;updateWeek(weekTag,fn);};
+  const mutAuto=(fn)=>{if(nurLesen&&!kannAuto)return;updateWeek(weekTag,fn);};
   // ============================================================
   //  04.09.2026 — RONDE ABC, DÉCISION C6 (tranchée sur recommandation) :
   //  « QUE ENGAGE `mat[mi].tag` VIS-À-VIS DU MOIS CLOS ? »
@@ -8091,7 +8130,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     return m&&monatZu[m]?`${monthLabel(m)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`:"";};
   const mutMat=(fn,tagWert)=>{if(!kannMaterial)return;
     if(tagWert!==undefined&&matSperrt(tagWert))return;
-    updateWeek(wi,fn);};
+    updateWeek(weekTag,fn);};
   const scrollDetail=()=>setTimeout(()=>{const el=typeof document!=="undefined"&&document.getElementById("k2-detail");el&&el.scrollIntoView({behavior:"smooth",block:"start"});},70);
   const openKasten=(bi,d)=>{setOpenBi(bi);setKastenTag(Number.isInteger(d)?d:null);scrollDetail();};
   // Une carte existante n'est jamais supprimee implicitement en fermant le
@@ -8180,8 +8219,6 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // compare ensuite la forme stockée à la forme stockée. Mesuré au navigateur
     // le 14.10 : calculé sur la forme affichée, « Rückgängig » se refusait.
     let vorher=null,nachher=null;const raus=[];const ids=new Map();const geschrieben=[];const rep={infos:0,personen:0,material:0,geloescht:0};
-    // 15.10.2026 — les personnes que la Löschung retire d'un jour cible : prévenues
-    // comme par la corbeille (`meldeEntfernt`), hors de la porte du plan.
     const entfernt=[];
     mut(w=>{let b=w.blocks[bi];if(!b)return;vorher=JSON.parse(JSON.stringify(b));
       raus.length=0;ids.clear();geschrieben.length=0;entfernt.length=0;rep.infos=0;rep.personen=0;rep.material=0;rep.geloescht=0;
@@ -8222,7 +8259,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const {bi,von,teile}=bogen;
     const alleZiele=bogen.ziele.filter(d=>bogen.modi[d]&&bogen.modi[d]!=="ueberspringen");
     const ziele=alleZiele.filter(d=>d<7&&!monatSperrt(d));
-    const inNaechste=alleZiele.includes(7);
+    const inNaechste=alleZiele.includes(7)&&!monatSperrt(7);
     if(!ziele.length&&!inNaechste){setDupBogen(null);return;}
     const vorher=JSON.parse(JSON.stringify(week.blocks[bi]));
     let raus=[];let bericht={personen:0,material:0};let nachher=null;let personenIds=new Map();
@@ -8360,11 +8397,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // La boîte de la maison remplace le confirm() du navigateur — celui-ci
   // disparaît dans une WebView native, et ne peut pas dire CE QU'ON PERD.
   const delSchichtAusfuehren=(bi,d)=>{
-    const b=week.blocks[bi];if(!b)return;
+    const b=week.blocks[bi];if(!b)return false;
     // S99 — la garde est REDITE ici : ce point d'entrée est rappelé par la
     // boîte de confirmation (`loeschFrage.onOk`), donc par un tick différent
     // de celui du clic. Entre les deux, la clôture du mois a pu tomber.
-    if(monatSperrt(d))return;
+    if(monatSperrt(d))return false;
     // Un MA confirmé retiré par la suppression du jour doit être prévenu —
     // même trou de synchro que delP/setP (audit 23.07, « Aus Schicht entfernt »).
     // W5 (30.09.2026, clause 241 ①) : la personne EFFECTIVE de chaque ligne,
@@ -8577,12 +8614,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     //  décalage muet serait exactement la faute qu'on répare.
     // ============================================================
     (async()=>{
-      const namen=[...DUPLIKATION_PIPE_SPEICHER,
+      const namen=["state:hinweise",...DUPLIKATION_PIPE_SPEICHER,
         ...DUPLIKATION_SCHICHT_SPEICHER.filter(k=>k!=="state:conf2")];
       try{
         const gelesen=await Promise.all(namen.map(async k=>[k,await sGet(k,{})]));
         const neu=nachDuplikationReindexieren(
-          {weekTag:week.tag,speicher:Object.fromEntries(gelesen)},bi);
+          {weekTag:week.tag,wi,speicher:Object.fromEntries(gelesen)},bi);
         // Le couple clef/résultat se garde EXPLICITEMENT : retrouver le nom par
         // l'indice supposerait que deux tableaux gardent le même ordre, et cette
         // supposition-là finit toujours par nommer le mauvais magasin.
@@ -8597,7 +8634,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         // Les deux états que CET écran tient en mémoire suivent l'écriture :
         // sans eux, la table des LN et la porte de la Durchführung liraient
         // encore les anciens index jusqu'au prochain chargement.
-        if(setLnState&&neu["state:ln"])setLnState(neu["state:ln"]);
+        if(setLnState&&neu["state:ln"])setLnState(neu["state:ln"]);if(setHinweise&&neu["state:hinweise"])setHinweise(neu["state:hinweise"]);
         if(neu["state:durchfuehrung"])setDurchfuehrung(neu["state:durchfuehrung"]);
       }catch(e){console.warn("[plan] dup-reindex",e);
         toast(tt("Die Nummerierung konnte nicht überall nachgezogen werden — bitte die Seite neu laden."),"err");}
@@ -8625,7 +8662,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const zeileBis=nurZeile?((zeilenBilden(week).find(L=>L.kaesten.some(k=>k.bi===bi))||{kaesten:[{bi}]}).kaesten.map(k=>k.bi)):[];
     const plan=nurZeile
       ?baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,bis:zeileBis})
-      :baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});
+      :baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});const zuMonat=await planMonatsStopp(data.weeks,plan.refs);if(zuMonat){toast(zuMonat,"err");return;}
     // Cascade sur toute l'application, réparable seulement par un backup.
     if(nurZeile){
       if(!await frage({titel:tt("Diese Zeile wirklich löschen?"),text:`${titel} · ${weekLabel(week)}`,
@@ -8683,7 +8720,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       const werLoescht=verlaufAkteur()?.name||drole||"Disposition";
       const erg=await baustelleSidecarsLoeschen(plan,{wer:werLoescht,grund:"Baustelle im Einsatzplan gelöscht"});
       const proWoche={};plan.refs.forEach(r=>(proWoche[r.weekTag]||(proWoche[r.weekTag]=new Set())).add(r.bi));
-      data.weeks.forEach((w,i)=>{const ids=proWoche[w.tag];if(ids)updateWeek(i,nw=>{nw.blocks=nw.blocks.filter((_,idx)=>!ids.has(idx));});});
+      data.weeks.forEach((w)=>{const ids=proWoche[w.tag];if(ids)updateWeek(w.tag,nw=>{nw.blocks=nw.blocks.filter((_,idx)=>!ids.has(idx));});});
       // 01.10.2026 · Wortlaut 334 (semoir lnb-boxen, 23 h 09) — LE DETAIL OUVERT
       // SUIT SON KASTEN QUAND LES POSITIONS SE DECALENT. `openBi` est une
       // POSITION dans la semaine. Un Kasten pose pendant que la cascade
@@ -8856,11 +8893,67 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   //  appelants l'utilisent comme un ordre et ignorent la valeur : rien ne
   //  change pour eux.
   // ============================================================
-  const melde=(n)=>notificationsRepository.sende(n).then(()=>true,e=>{console.warn("[plan] notification",e);
+  const melde=(n)=>{
+    //  16.10.2026 — LA BULLE DU ZWILLING : un avis ne pour une case de la
+    //  bulle ne part pas ; il se compte (le bandeau le dit), et « Zwilling
+    //  fertig » n'ecrira qu'aux personnes dont une case a change. Les avis
+    //  des autres chantiers passent, intacts.
+    const bl=zwillingBlase;const z=n&&n.ziel;
+    if(bl&&z&&z.weekTag===bl.tag&&bl.kaesten.includes(z.block)&&(bl.d==null||z.tag===bl.d)){
+      setZwillingBlase(s=>s?{...s,zahl:(s.zahl||0)+1}:s);
+      return Promise.resolve(false);}
+    return notificationsRepository.sende(n).then(()=>true,e=>{console.warn("[plan] notification",e);
     logEreignis({domaene:"plan",aktion:"notification_nicht_zugestellt",ref:(n&&n.id)||null,
       vorher:(n&&n.titel)||null,nachher:null,
       details:{typ:(n&&n.typ)||null,an:(n&&n.an)||null,fehler:String((e&&e.message)||e)}}).catch(()=>{});
     return false;});
+  };
+  //  La photo d'une bulle : ce que chaque case du perimetre porte (l'effectif,
+  //  l'heure, la fonction). Le diff de deux photos nomme QUI a change.
+  const zwillingFoto=(kaesten,d)=>{const foto={};(kaesten||[]).forEach(bi=>{const b=week&&week.blocks[bi];if(!b)return;
+    (b.pers||[]).forEach((p,pi)=>{for(let t2=0;t2<7;t2++){if(d!=null&&t2!==d)continue;
+      const pd=(p.perDay||[])[t2]||{};const eff=effektivePerson(pd,data.stammdaten);const D=(b.days||[])[t2]||{};
+      if(!eff.name&&!clean(D.uhrzeit))continue;
+      foto[bi+"|"+pi+"|"+t2]={name:clean(eff.name)||"",maId:eff.maId||null,uhrzeit:clean(D.uhrzeit)||"",funktion:clean(pd.funktion)||""};}});});
+    return foto;};
+  //  « Zwilling fertig » : le diff decide, et lui seul. Ceux qui avaient deja
+  //  bestaetigt et que la simulation n'a pas touches ne recoivent RIEN.
+  const zwillingFertig=()=>{const bl=zwillingBlase;setZwillingBlase(null);
+    if(!bl||!week||week.tag!==bl.tag)return;
+    const jetzt=zwillingFoto(bl.kaesten,bl.d);
+    const alle=new Set([...Object.keys(bl.seit||{}),...Object.keys(jetzt)]);
+    const betroffen=new Map();
+    alle.forEach(k=>{const av=(bl.seit||{})[k]||null,ap=jetzt[k]||null;
+      if(JSON.stringify(av)===JSON.stringify(ap))return;
+      const teile=k.split("|");const bi=Number(teile[0]);const t2=Number(teile[2]);
+      const bst=clean(((week.blocks[bi]||{}).titles||[]).find(Boolean))||"—";
+      [av,ap].forEach(x=>{if(x&&x.maId&&!betroffen.has(x.maId))betroffen.set(x.maId,{baustelle:bst,block:bi,tag:t2});});});
+    betroffen.forEach((ctx,id)=>{notificationsRepository.sende(
+      schichtAenderungNotif(id,ctx.baustelle,{wi,weekTag:week.tag,block:ctx.block,tag:ctx.tag}))
+      .catch(e=>console.warn("[plan] zwilling fertig",e));});
+    toast(betroffen.size
+      ?tt("Zwilling fertig")+" — "+betroffen.size+" "+tt("Person(en) benachrichtigt — nur was sich geändert hat")
+      :tt("Zwilling fertig")+" — "+tt("nichts geändert, niemand benachrichtigt"));};
+  //  16.10.2026, Wilfrid (« je ne vois pas tjrs mon bouton bien visible pour
+  //  chaque baustellekasten pour simuler ») : LA porte du Zwilling, une seule,
+  //  appelee par la grille, par l en-tete du Kasten ouvert et par chaque jour
+  //  du Kasten ouvert — trois boutons, un geste.
+  const zwillingAuftrag=(bi,d,aktion)=>{
+    // « fertig » : la bulle se ferme et le diff decide qui est prevenu.
+    if(aktion==="fertig"){zwillingFertig();return;}
+    if(zwillingBlase&&week&&zwillingBlase.tag===week.tag){
+      toast(tt("Zwilling läuft — erst fertig stellen"),"warn");return;}
+    // Le nom de la Baustelle voyage avec l ordre, pour la phrase du panneau.
+    const name=clean(((week.blocks[bi]||{}).titles||[]).find(Boolean)||"");
+    // La bulle s'arme sur le perimetre du brouillon : la LIGNE de la
+    // Baustelle (Spuren comprises), ou la seule case du jour clique.
+    const linie=zeilenBilden(week).find(L2=>L2.kaesten.some(k=>k.bi===bi));
+    const kaesten=d!=null?[bi]:(linie?linie.kaesten.map(k=>k.bi):[bi]);
+    setZwillingBlase({tag:week.tag,kaesten,d:d==null?null:d,seit:zwillingFoto(kaesten,d==null?null:d),zahl:0});
+    const tor=zwillingRef.current;
+    if(tor)tor({bi,d:d==null?null:d,baustelle:name});
+    try{const z=document.querySelector('[data-anker="planung.panel"]');if(z)z.scrollIntoView({behavior:"smooth",block:"start"});}catch(e){console.warn("[plan] zwilling",e);}
+  };
   // A1 : bascule storniert/Ausfall → « Baustelle storniert » au SEUL Mitarbeiter
   // planifié (non abgelehnt) de ce Schicht (block+jour). Jamais de diffusion.
   const meldeStorno=(bi,d,status,grund)=>{
@@ -9167,7 +9260,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   //  que la personne a sous les yeux. Le lui faire deviner (ou retomber sur
   //  le lundi) ouvrirait un mois clos par la porte de derrière.
   const setNachweis=(bi,d,nNeu)=>{
-    if(monatSperrt(d))return;
+    if(monatSperrt(d))return;{const b0=week&&week.blocks[bi];if(b0){for(let dd0=0;dd0<7;dd0++)if(tagGeplant(b0.days[dd0])&&monatSperrt(dd0))return;}}
     if(nurLesen)return;
     const b=week.blocks[bi];if(!b)return;
     const vorher=b.nachweis||null;
@@ -9195,7 +9288,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   //  LE COMPOSANT N'ÉCRIT PAS. Il rend la marque neuve (ou `null` quand elle
   //  redevient inconnue) ; c'est cette porte-ci qui la pose et qui la trace.
   const setKastenEigentum=(bi,d,eNeu)=>{
-    if(d!=null&&monatSperrt(d))return;
+    if(d!=null&&monatSperrt(d))return;{const b0=week&&week.blocks[bi];if(b0){for(let dd0=0;dd0<7;dd0++)if(tagGeplant(b0.days[dd0])&&monatSperrt(dd0))return;}}
     if(nurLesen)return;
     const b=week.blocks[bi];if(!b)return;
     const vorher=kastenEigentumNormalisieren(b.eigentum);
@@ -9381,7 +9474,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const tageMitName=[];const namen=[];
     for(let d=0;d<7;d++){const pd=row.perDay&&row.perDay[d];if(!pd)continue;
       const n=clean(effektiveZelle(pd).name);
-      if(n){tageMitName.push(d);if(!namen.includes(n))namen.push(n);}}
+      if(n){tageMitName.push(d);if(!namen.includes(n))namen.push(n);}}if(tageMitName.some(d=>monatSperrt(d)))return;
     // 08.10.2026 · LAUF 3 (Gate Sweep, G2) : une rangée qui porte des noms
     // emporte leurs Bestätigungen ; le motif se demande ici, une fois, et
     // voyage jusqu'à la porte (bestaetigungRepository.zeileEntfernt). Une
@@ -9585,7 +9678,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // ============================================================
   const zellePruefen=(bi,pi,d,feld,wert)=>{
     const sperre=monatUrteil(d);
-    if(sperre)return{erlaubt:false,grund:sperre};
+    if(sperre)return{erlaubt:false,grund:sperre};if((feld==="gemeldet"||feld==="abgerechnet")&&doppelteZeileInSchicht(week,bi,pi,d,wert,data.stammdaten))return{erlaubt:false,grund:tt(TAUSCH_REFUS_TEXT.doppelt)};
     const zelle=week.blocks[bi]?.pers[pi]?.perDay[d]||{};
     const e=zellenEntscheidung({zelle,feld,wert,stammdaten:data.stammdaten,
       tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion),
@@ -9595,7 +9688,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // S13 — LE MOIS CLOS REFUSE LA CELLULE. C'est la porte qui écrit le NOM
     // d'un homme sur un jour : elle fabrique la paie. Aucune exception, pas
     // même la colonne « mit Auto » — un mois clôturé est clôturé pour tous.
-    if(monatSperrt(d))return;
+    if(monatSperrt(d))return false;if((f==="gemeldet"||f==="abgerechnet")&&doppelteZeileInSchicht(week,bi,pi,d,v,data.stammdaten)){toast(tt(TAUSCH_REFUS_TEXT.doppelt),"err");return false;}
     const zelle=week.blocks[bi]?.pers[pi]?.perDay[d]||{};
     // SEULES l'affectation et la fonction se simulent : ce sont les deux
     // champs que `AKTION_ART` sait nommer. Le reste (auto, notes) continue
@@ -9620,7 +9713,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         // Et la semantique est meilleure : changer la fonction d'une cellule
         // reste valide tant que c'est LA MEME PERSONNE qui l'occupe.
         const a=aktion({art,bi,pi,tag:d,wert:v,vorher:zelle.gemeldet||""});
-        if(a){simAn(a);return;}
+        if(a){simAn(a);return false;}
       }
     }
     // W5 · 30.09.2026, clause 241 ③ — LE RETOUR MUET SUR LE PRÉFIXE EST PARTI.
@@ -9638,7 +9731,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const e=zellenEntscheidung({zelle,feld:f,wert:v,stammdaten:data.stammdaten,
       tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion),
       funktion:zelle.funktion,zweitfunktion:zelle.zweitfunktion,nurLesen});
-    if(!e.erlaubt){const txt=zellenRefusText(e,tt,dateLabel);if(txt)toast(txt,"err");return;}
+    if(!e.erlaubt){const txt=zellenRefusText(e,tt,dateLabel);if(txt)toast(txt,"err");return false;}
     // n°422 (K-0263, confirmé à l'écran le 29.08) : la pose d'un nom au plan
     // — et son retrait — n'écrivaient AUCUNE ligne au Verlauf. La rubrique A13
     // (la trace) l'exige : qui a mis qui, où, quel jour.
@@ -9716,7 +9809,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     uebMerken(bi,d,"person:"+pi);
     (f==="auto"?mutAuto:mut)(w=>{Object.assign(w.blocks[bi].pers[pi].perDay[d],e.patch);
       // Wortlaut 374 (§5.7) : la case dupliquée est adaptée dès qu'une personne change.
-      if(f!=="auto"&&w.blocks[bi].days[d])markeSetzen(w.blocks[bi].days[d],"kopiertVon",null);});};
+      if(f!=="auto"&&w.blocks[bi].days[d])markeSetzen(w.blocks[bi].days[d],"kopiertVon",null);});return true;};
   // ============================================================
   //  W5 · 30.09.2026, clause 241 ③ — `nameEntgangen` EST PARTI, ET SON MOTIF
   //  EST RESTÉ.
@@ -9768,7 +9861,6 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       logEreignis({domaene:"plan",aktion:"schicht_entfernt",ref:week.tag,vorher:altName,nachher:null,
         details:{woche:week.tag,block:bi,tag:d,baustelle,funktion:zelle.funktion||null,zweitfunktion:zelle.zweitfunktion||null,quelle:"zelle_geleert"}}).catch(()=>{});
     }
-    // 15.10.2026 — une cellule vidée est une modification qui s'übertragen (Löschung).
     uebMerken(bi,d,"person:"+pi);
     mut(w=>{const b=w.blocks[bi];Object.assign(b.pers[pi].perDay[d],leereZelle());
     // JAMAIS de splice au milieu : les Bestätigungen (conf2) sont clées par
@@ -9789,7 +9881,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     {const m=week.blocks[bi]&&week.blocks[bi].mat[mi];const nm=f==="name"?v:(m&&m.name);
       if(kannMaterial&&m&&clean(nm))uebMerken(bi,+(m.tag??0),"matname:"+clean(nm).toLowerCase());}
     mutMat(w=>{const b=w.blocks[bi];const m=b.mat[mi];m[f]=v;
-      if(f==="name"){const a=(planMat.inventar||[]).find(x=>clean(x.name).toLowerCase()===clean(v).toLowerCase());m.artikelId=a?a.id:"";}
+      if(f==="name"){const a=artikelZuName(v,planMat.inventar).artikel;if(a)m[f]=einheitlicherName(v,a);m.artikelId=a?a.id:"";} // 21.10.2026 · Wortlaut 555 : le nom tapé se cale sur l'article quand UN SEUL répond (« Sh2 Scheiben » → « SH2 Scheibe ») ; sinon il reste tel quel, sans artikelId.
       // ============================================================
       //  UPDATE 15 · 28.09.2026 (clause 220) — LA PORTE UNIQUE DES BOX.
       //
@@ -9810,10 +9902,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       text:[clean(m.name)||tt("(ohne Namen)"),m.menge?`${m.menge} ${m.einheit||""}`.trim():""].filter(Boolean).join(" · "),
       details:tt("Die Zeile verschwindet aus der Planung dieses Tages."),
       gefahr:true,okLabel:tt("Ja, löschen")}))return;
-    // 15.10.2026 — la ligne supprimée se note par son nom : « Zuletzt geändert »
-    // propose alors sa Löschung aux autres jours.
     if(clean(m.name))uebMerken(bi,+(m.tag??0),"matweg:"+clean(m.name).toLowerCase());
-    mutMat(w=>{w.blocks[bi].mat.splice(mi,1);},matTagVon(bi,mi));};
+    mutMat(w=>{const z=w.blocks[bi]&&w.blocks[bi].mat&&w.blocks[bi].mat[mi];if(!z||clean(z.name)!==clean(m.name)){toast(tt("Der Plan hat sich geändert — bitte erneut versuchen."),"warn");return;}w.blocks[bi].mat.splice(mi,1);},matTagVon(bi,mi));};
   const renderKasten=(b,bi)=>{
     const hk=`${wi}_${bi}`;const title=b.titles.find(Boolean)||"";
     const act=[];for(let d=0;d<7;d++){const D=b.days[d];if(tagGeplant(D))act.push(d);}
@@ -9900,6 +9990,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           return<span className="wchip blue"
             title={tt("Unterkunft dieser Baustelle mit freiem Platz")}>🏠 {u.name}</span>;})()}
         <div className="k2-hbtns">
+          {/* 16.10.2026, Wilfrid : le bouton du Zwilling EN TOUTES LETTRES sur
+              le Kasten ouvert — « simuler cette Baustelle sans toucher les
+              autres, personne n est prevenu avant Zwilling fertig ». */}
+          {!nurLesen&&(zwillingBlase&&week&&zwillingBlase.tag===week.tag&&zwillingBlase.kaesten.includes(bi)
+            ?<button className="k2-mini k2-zwilling" data-anker="kasten.zwilling-fertig"
+              title={tt("Zwilling fertig: nur wer sich geändert hat, bekommt eine Nachricht")}
+              onClick={()=>zwillingAuftrag(bi,null,"fertig")}>✓ {tt("Zwilling fertig")}</button>
+            :<button className="k2-mini k2-zwilling" data-anker="kasten.zwilling"
+              title={tt("Zwilling: diese Baustelle neu durchspielen — nichts wird ohne dein Ja eingetragen")}
+              onClick={()=>zwillingAuftrag(bi,null)}>⟳ {tt("Zwilling")}</button>)}
           <button className="k2-mini" title={tt("Baustellen-Postfach — komplettes Dossier (LN, Rechnung, Tankbelege, Material, Fotos, Ereignisse)")} onClick={()=>setPostfachBi(bi)}>🗂</button>
           {!nurLesen&&<button className="k2-mini" data-anker="kasten.duplizieren" data-id={bi} title={tt("Duplizieren")} onClick={()=>{dupB(bi).catch(e=>console.warn("[plan] duplizieren",e));}}>{I.copy}</button>}
           {/* S77 — pendant la cascade (~50 magasins), le Kasten est encore là :
@@ -9915,12 +10015,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       <div className="k2-strip"><span className="k2-ic">⚑</span>
         <StabilesFeld className="k2-in flat" placeholder={tt("Besondere Anforderungen (z. B. Sehtest · Zufahrt Tor 3) …")}
           value={hinweise[hk]||""} readOnly={nurLesen} onChange={e=>{if(!nurLesen)setHinweise({...hinweise,[hk]:e.target.value});}}/></div>
-      <div className="k2-strip"><span className="k2-ic">📍</span>
+      <div className="k2-strip"><span className="k2-paar"><span className="k2-ic">📍</span>
         <GeduldigesFeld className="k2-in flat" placeholder={tt("Baustellen-Adresse / Ort (für km- & Kraftstoffberechnung) …")}
-          ankerName="kasten-adresse" value={b.addr||""} pruefen={()=>""} onCommit={(v)=>setAddr(bi,v)}/>
-        <span className="k2-ic" title="Rechnungs-Nr. — verteilt die Rechnung des Registers auf diesen Kasten (und alle Kästen mit gleicher Baustelle + A-Nummer)">🧾</span>
-        <StabilesFeld className="k2-in flat k2-rechnr" placeholder={tt("Rechnungs-Nr. (optional)")}
-          value={b.rechnr||""} onChange={e=>mut(w=>{w.blocks[bi].rechnr=e.target.value;})}/>
+          ankerName="kasten-adresse" value={b.addr||""} pruefen={()=>""} onCommit={(v)=>setAddr(bi,v)}/></span>
+        <span className="k2-paar"><span className="k2-ic" title="Rechnungs-Nr. — verteilt die Rechnung des Registers auf diesen Kasten (und alle Kästen mit gleicher Baustelle + A-Nummer)">🧾</span>
+        <GeduldigesFeld className="k2-in flat k2-rechnr" placeholder={tt("Rechnungs-Nr. (optional)")}
+          ankerName="kasten-rechnr" value={b.rechnr||""} pruefen={()=>{for(let dd0=0;dd0<7;dd0++)if(tagGeplant(b.days[dd0])&&tagGesperrt(dd0))return monatUrteil(dd0);return"";}} onCommit={(v)=>mut(w=>{w.blocks[bi].rechnr=v;})}/></span>
         {/* S58 — la même facture déjà posée sur un AUTRE chantier : nommée ici,
             à l'endroit de la saisie, avant que la carte Erlös ne la voie. */}
         {(()=>{const andere=doppeltMitFuer(doppelteRe,b.rechnr,title);
@@ -9988,6 +10088,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             {!nurLesen&&<button type="button" className="k2-tag-dup" data-anker="kasten.tag-duplizieren"
               title={tt("Tag duplizieren")} aria-label={tt("Tag duplizieren")+" · "+tt(DAYS[d])}
               onClick={()=>dupOeffnen(bi,d)}>⧉ {tt("Tag duplizieren")}</button>}
+            {/* 16.10.2026, Wilfrid : le Zwilling d UN jour, en toutes lettres,
+                sur le jour lui-meme. */}
+            {!nurLesen&&<button type="button" className="k2-tag-dup k2-zwilling" data-anker="kasten.tag-zwilling"
+              title={tt("Zwilling: diesen Tag neu durchspielen — nichts wird ohne dein Ja eingetragen")}
+              aria-label={tt("Zwilling")+" · "+tt(DAYS[d])}
+              onClick={()=>zwillingAuftrag(bi,d)}>⟳ {tt("Zwilling")}</button>}
             {/* 14.10.2026 : porter les changements de CE jour sur d'autres jours de la
                 Baustelle, poste par poste. Le chiffre dit combien de changements
                 tout frais attendent d'être portés. */}
@@ -10022,7 +10128,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     return u.erlaubt?null:sperrText(u.gruende,tt,dateLabel);})(),
                   abwesend:dd?isAbsent(abs,nmw,dd):null,
                   warnung:dd&&expiredCerts(qualis,nmw,dd,clean(pd.maId)||clean(pd.abMaId)).length?tt("Zert. abgelaufen"):null,
-                  doppelt:!!(pd.gemeldet&&dayCount[pd.gemeldet+"|"+d]>1)};});
+                  doppelt:!!(pd.gemeldet&&dayCount[namensSchluessel(pd.gemeldet)+"|"+d]>1)};});
               const mitAuto=leute.some(({pd})=>isX(pd.auto));
               const fgStatus=(()=>{
                 if(!dd||(!fgListe.length&&!fgVorschlaegeListe.length))return "unnoetig";
@@ -10074,7 +10180,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               const schichtFunktionen=[...new Set(personen.map(pp=>clean(pp.funktion)).filter(Boolean))];
               const ersatz=dd?(data.stammdaten.mitarbeiter||[])
                 .filter(m=>clean(m&&m.name))
-                .filter(m=>!(dayCount[clean(m.name)+"|"+d]>0)
+                .filter(m=>!(dayCount[namensSchluessel(m.name)+"|"+d]>0)
                   &&(schichtFunktionen.length
                     ?schichtFunktionen.some(fn=>tuer(m,dd,fn).erlaubt)
                     :tuer(m,dd,"").erlaubt))
@@ -10664,7 +10770,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               // plus bas) lisait déjà le bon homme pour l'Auslastung. Deux
               // conventions sur la même ligne du même tableau : il n'en reste
               // qu'une, et elle vit dans `effektiveZelle`.
-              const nmw=effektiveZelle(pd).name;const a=isAbsent(abs,nmw,dd);const dbl=pd.gemeldet&&dayCount[pd.gemeldet+"|"+d]>1;const dblWo=dbl?[...(dayWo[pd.gemeldet+"|"+d]||[])].join(", "):"";
+              const nmw=effektiveZelle(pd).name;const a=isAbsent(abs,nmw,dd);const dbl=pd.gemeldet&&dayCount[namensSchluessel(pd.gemeldet)+"|"+d]>1;const dblWo=dbl?[...(dayWo[namensSchluessel(pd.gemeldet)+"|"+d]||[])].join(", "):"";
               const exp=expiredCerts(qualis,nmw,dd,effektiveZelle(pd).maId);const az=arbzgHinweise(arbzg,nmw,d);
               const nmC=effektiveZelle(pd).name; // 09.10.2026 : la personne effective = « abgerechnet als » (toujours rempli par la porte d'écriture)
               // Système de couleur Bestätigung AUSSI pendant la planification (Wortlaut 18.07 :
@@ -10745,7 +10851,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   onWahl={({wert})=>setP(bi,pi,d,"gemeldet",wert)}
                   onLeeren={()=>setP(bi,pi,d,"gemeldet","")}
                   zeileChips={(en)=>(<>{auslChip(en.name)}{ruheChip(en.name,week.tag,d)}{noteChip(en.name,{gemeldet:en.name,maId:en.maId})}</>)}
-                  chips={<>{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}</>}/>{!nurLesen&&<button type="button" className="k2-mini danger k2-zeile-weg" data-anker="kasten.person-loeschen" data-kasten={bi} data-zeile={pi}
+                  chips={<>{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[namensSchluessel(pd.gemeldet)+"|"+d]}{tt("×")}</span>}</>}/>{!nurLesen&&<button type="button" className="k2-mini danger k2-zeile-weg" data-anker="kasten.person-loeschen" data-kasten={bi} data-zeile={pi}
                   title={tt("Diese Personenzeile löschen")} onClick={()=>delPersonenZeile(bi,pi)}>🗑</button>}</td>
                 <td><NamensWahl anker="k2-abgerechnet" kennung={{"data-tag":dd,"data-kasten":bi,"data-zeile":pi,"data-ma":effektiveZelle(pd).maId||"","data-baustelle":clean(b.titles&&b.titles[d])||""}} wert={pd.abgerechnet||""} eintraege={maEintraegeFuer(pd.funktion)} tt={tt}
                   className={"k2-in cell"+(bstFarbe&&bstAufAb?" bst-nm-"+bstFarbe:"")}
@@ -10810,10 +10916,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                       :{})}} disabled={nurLesen||!nmw||!dd}
                     value={(uh&&uh.unterkunft.id)||""}
                     title={uhTitel}
-                    onChange={async e=>{try{
+                    onChange={async e=>{try{if(monatSperrt(d))return;
                       // n°322 : sur un nom divergent l'Unterkunft partait avec
                       // `maId:null` — l'homme logé n'était rattaché à personne.
-                      const maId=(maByName(data.stammdaten,nmw)||{}).id||null;
+                      const maId=effektiveZelle(pd).maId||(maByName(data.stammdaten,nmw)||{}).id||null;
                       await unterkunftRepository.tagSetzen({maId,name:nmw,datum:isoDay(dd),unterkunftId:e.target.value||null},DROLE_LABEL[drole]||"Einsatzplanung");
                       toast(e.target.value?tt("Unterkunft gesetzt ✓"):tt("Unterkunft entfernt"));
                     }catch(err){toast(err.message,"err");}}}>
@@ -10927,9 +11033,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   restaient à gauche pendant que leurs champs étaient à droite.
                   `.k2-mat td.num` et `.k2-mat th.num` étaient écrites et
                   attendaient une classe : elles l'ont. */}
-              <th>{tt("Material")}</th><th className="num">{tt("Menge")}</th><th className="num">{tt("Einheit")}</th><th className="num">{tt("Box")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th className="c"/></tr></thead>
+              <th>{tt("Material")}</th><th className="num">{tt("Menge")}</th><th className="num">{tt("Einheit")}</th><th className="num">{tt("Box")}</th><th title={tt("Bleibt das Material die ganze Woche auf der Baustelle (Vorhaltung), oder wird es jeden Tag neu gezählt?")}>{tt("Woche")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th className="c"/></tr></thead>
               <tbody>{rows.map(({m,mi})=>{const auto=materialPlanStatus(m,title,planMat.inventar,planMat.bewegungen,planMat.rueckgaben);
-                const art=(planMat.inventar||[]).find(a=>a.id===(m.artikelId||auto.artikelId));const st=art&&artikelStand(art,planMat.bewegungen);const mg=+(String(m.menge||"").replace(",","."));
+                const art=(planMat.inventar||[]).find(a=>a.id===(m.artikelId||auto.artikelId));const st=art&&artikelStand(art,planMat.bewegungen);const mg=deMenge(m.menge);
                 return(<tr key={mi} data-anker="wochenplan.material.zeile">
                 <td data-anker="wochenplan.material.name"><NamensWahl anker="k2-material" className="k2-in cell" wert={m.name||""} eintraege={matEintraege} tt={tt}
                   platzhalter={tt("Material")} readOnly={!kannMaterial} freieEingabe
@@ -10956,6 +11062,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     l'absence est une question (n°450). */}
                 <td className="num" data-anker="wochenplan.material.box">{istAtws(m)?<GeduldigesFeld className="k2-in cell mat-mg" ankerName="mat-boxen" inputMode="numeric" readOnly={!kannMaterial} value={m.boxen??""} placeholder={tt("Box")}
                   pruefen={(v)=>matUrteil(matTagVon(bi,mi))||zahlUrteil(v,{min:0,ganz:true})} onCommit={(v)=>setMat(bi,mi,"boxen",v)}/>:null}</td>
+                {/* 16.10.2026, ordre de Wilfrid : « le einsatzleiter doit
+                    pouvoir dire que c'est le meme materiel qui laufen sur le
+                    reste du chantier ou pas ». Le silence EST la Vorhaltung
+                    (le sejour : 10 Scheiben de lundi a vendredi = 10) ;
+                    « jeden Tag neu » fait compter la semaine par jour. */}
+                <td data-anker="wochenplan.material.regel"><JosanWahl className="k2-in cell" disabled={!kannMaterial} value={m.regel==="taeglich"?"taeglich":""} onChange={e=>setMat(bi,mi,"regel",e.target.value==="taeglich"?"taeglich":"")}>
+                  <option value="">{tt("bleibt (Woche)")}</option>
+                  <option value="taeglich">{tt("jeden Tag neu")}</option></JosanWahl></td>
                 <td><JosanWahl className="k2-in cell" data-anker="wochenplan.material.status" disabled={!kannMaterial} value={m.status||""} onChange={e=>setMat(bi,mi,"status",e.target.value)}>
                   <option value="">{tt("Automatisch")}: {tt(auto.status)}</option>{[...new Set(MAT_STATUS.filter(Boolean))].map(s=><option key={s} value={s}>{tt(s)}</option>)}</JosanWahl>
                   {!m.status&&<span className="fns">{tt("QR ·")} {tt(auto.status)}</span>}</td>
@@ -11068,10 +11182,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     </div>
     </>),
     hinweis:(<>
+    <ZeitumstellungHinweis montag={week.monday}/>{/* SIM5 ABW-X18-DST-01 (Wilfrid, 21.10) : la semaine qui porte la bascule enonce sa regle — heures ECOULEES, pour le repos et la paie. La piece vit dans la coque, ce fichier ne gagne aucune ligne. */}
     {nurLesen&&<div className="hint no-print" style={{margin:"0 0 10px"}}>🔒 {kannAuto
       ?tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Deine Spalte: „mit Auto“ 🚗 (im Kasten-Detail änderbar).")
-      :tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor.")}</div>}
-    </>),
+      :tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor.")}</div>}</>),
     dispo:(<DispoFalten telefon={telefon}>
     {/* Wortlaut 474 : au telephone, la bande « Josan denkt mit » descend de la
         coque dans la rangee ; au bureau la coque la garde en tete d ecran. */}
@@ -11104,8 +11218,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // pendant que la paie verse autre chose.
       const lohnS=EV.reduce((s,x)=>s+lohnVoll(data.stammdaten,
         {...x,wirk:statusWirkung(x.status)},dayDate(week.monday,x.tag),befundKarteHier.istFuer(x)).total,0);
-      const anrs=new Set(EV.map(x=>x.anr).filter(Boolean));
-      const rech=(normFin(fin).rechnungen||[]).filter(r=>r.anr&&anrs.has(clean(r.anr))).reduce((s,r)=>s+(+r.betrag||0),0);
+      const anrs=new Set(EV.map(x=>clean(x.anr)).filter(Boolean));
+      const rech=wochenEinnahmen({fin:normFin(fin),rechnreg,anrs,montag:revDate(week.monday)});
       const fu=(fuelwk&&fuelwk[week.tag])?fuelwk[week.tag].eur:0;
       // 03.09.2026 — Q23 (finition) : le chiffre reste celui de la SEMAINE —
       // ce bandeau est un résumé de semaine, pas de mois — mais depuis « chaque
@@ -11210,16 +11324,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         titel:clean(b&&(b.titles||[]).find(Boolean))||`#${bi+1}`,
         addr:clean(b&&b.addr)})).filter(x=>!x.addr)}
       tt={tt} onSchliessen={()=>setAdrOffen(false)}
-      onSpeichern={(maWerte,bauWerte)=>{
-        const liste=(data.stammdaten.mitarbeiter||[]).map(m=>{
-          const v=clean(maWerte[m&&m.id]);
-          return (m&&v)?{...m,start:v}:m;});
-        const nMa=Object.values(maWerte).filter(v=>clean(v)).length;
-        if(nMa)setStammdaten({...data.stammdaten,mitarbeiter:liste});
+      onSpeichern={async(maWerte,bauWerte)=>{
+        //  LE SUCCES ATTEND LE VERDICT. `setStammdaten` ne rend RIEN (file n°119,
+        //  un `Promise<boolean>` lu ailleurs) : cet ecran fermait le dialogue et
+        //  annoncait le compte en VERT avant la reponse de la porte. `mutiereStammdaten`
+        //  rend une promesse ET rejoue sa mutation sur une lecture FRAICHE, par id. — La moitie CHANTIERS, elle, n'a AUCUN verdict PAR CONSTRUCTION (plane() ne rend rien, schreibfile.js:146 ; le refus est dit par le miroir n°1928) : on n'annonce donc que le CONFIRME, et les chantiers se disent « unterwegs » (S1-bureau 3c689166f, remede d'O1 940dfed1a, train 5).
+        const nMa=startadressenAnzahl(maWerte);if(nMa){try{await mutiereStammdaten(startadressenMutation(maWerte));}catch(e){if(!e?.bereitsGemeldet)toast(tt(schreibFehlerText(e)),"err");return;}}
         const bi=Object.keys(bauWerte).filter(k=>clean(bauWerte[k]));
-        if(bi.length)mut(w=>{for(const k of bi)w.blocks[+k].addr=clean(bauWerte[k]);});
+        const biOffen=bi.filter(k=>{const b0=week&&week.blocks[+k];if(!b0)return false;for(let d0=0;d0<7;d0++)if(tagGeplant(b0.days[d0])&&tagGesperrt(d0))return false;return true;});if(biOffen.length)mut(w=>{for(const k of biOffen)w.blocks[+k].addr=clean(bauWerte[k]);});
         setAdrOffen(false);
-        toast(`${nMa} ${tt("Startadressen")} · ${bi.length} ${tt("Baustellen-Adressen")}`,"ok");}}/>}
+        if(nMa)toast(`${nMa} ${tt("Startadressen")}`,"ok");if(biOffen.length)toast(`${biOffen.length} ${tt("Baustellen-Adressen unterwegs")}`,"info");}}/>}
     {saatSichtbar(drole)&&<DispoFalte k="saat" telefon={telefon} titel={tt("🌱 SAAT")}><SaatPanel data={data} setStammdaten={setStammdaten} week={week}
       wi={wi} updateWeek={updateWeek} ist={ist} setIst={setIst}
       qualis={qualis} setQualis={setQualis} toast={toast}/></DispoFalte>}
@@ -11228,6 +11342,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         une ligne acceptee passe par `setP`, la porte de cet ecran, avec ses
         gardes ; une ligne posee se retire par la meme porte. */}
     <PlanungsPanel falteK="assistent" telefon={telefon} week={week} ctxFuer={assistCtx} gewichte={gewichte}
+      onZwillingBereit={(tor)=>{zwillingRef.current=tor;}}
       stammdaten={data.stammdaten} tuerKontext={tuerKontext} sprache={LANG} nurLesen={nurLesen}
       onUebernehmen={(z,name)=>setP(z.bi,z.pi,z.d,
         /* Wortlaut 378 : un REMPLACEMENT (ligne de conflit de la porte,
@@ -11304,7 +11419,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           wer:drole||"dispo",abIso:isoDay(new Date()),clientRequestId:ruf||null},drole||"dispo")
           .then(r=>{if(!r.ok)toast(tt("Die Auswahl wurde nicht gespeichert"),"warn");
             else toast(tt("Gespeichert")+": "+tt(STRATEGIE_LABEL[STRATEGIE.BENUTZERDEFINIERT]),"ok");})
-          .catch(err=>console.warn("[barem]",err));}}/>}
+          .catch(err=>{console.warn("[barem]",err);toast(tt("Die Auswahl wurde nicht gespeichert")+": "+((err&&err.message)||String(err)),"err");});}}/>}
     {/* U5.3 · LES TRAJETS DE LA SEMAINE, PAR CHANTIER.
         Le Kasten dit le cout d UNE journee ; celui-ci dit ou part l argent
         des DEPLACEMENTS sur la semaine. `fahrtPosten` nomme chaque poste par
@@ -11593,7 +11708,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           return(<span key={v.vorschlagKey}
             className={"wchip"+(beantwortetAberOffen(f)?" amber":(v.ueberfaellig?" red":""))}
             title={[`${(v.betroffene||[]).map(nom).join(", ")} — ${tt("Frist")}: ${v.frist}`,
-              ...((f.antwort||[]).map(a=>`${a.am} ${a.wer}${a.bereich?` (${a.bereich})`:""}: ${a.text}`))]
+              ...((f.antwort||[]).map(a=>`${a.am} ${a.wer}${a.bereich?` (${a.bereich})`:""}: ${a.text}${a.zurueckgezogen?` — ${tt("zurückgezogen")}: ${a.zurueckgezogen.grund||""}`:""}`))]
               .join(String.fromCharCode(10))}>
             {`${f.baustelle||""} · ${f.datum||""} (${(v.betroffene||[]).length})`}
             {/* U3.4 · REPONDRE N EST PAS FERMER. `fallBeantworten` laisse le
@@ -11601,7 +11716,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 couleur ambre quand quelqu'un a repondu ET que le probleme est
                 toujours la — le cas qui, sans ca, aurait l'air traite. */}
             {la?<em style={{fontStyle:"normal",marginLeft:4}}
-              title={`${la.am} ${la.wer}: ${la.text}`}>💬{(f.antwort||[]).length}</em>:null}
+              title={`${la.am} ${la.wer}: ${la.text}`}>💬{(f.antwort||[]).filter(x=>x&&!x.zurueckgezogen).length}</em>:null}
             {!nurLesen&&<button className="linkbtn" style={{marginLeft:4}}
               onClick={async()=>{
                 const a=await frage({titel:tt("Antwort zum Fall"),gefahr:false,
@@ -11787,8 +11902,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             // chaque action dans la simulation qu'on est en train de vider, et
             // rien ne serait jamais applique. Le defaut aurait ete silencieux —
             // l'ecran aurait affiche « 3/3 uebernommen » sans qu'une cellule bouge.
-            const anwendbar=plan.anwendbar.map(v=>v.aktion);
-            const bericht=uebernahmeBericht(plan,tt);
+            const eintraege=plan.anwendbar||[];const getan=[],verweigert=[];
+            const anwendbar=eintraege.map(v=>v.aktion);
             simAus.current=true;           // synchrone : c'est ce qui compte
             setSim(null);                  // asynchrone : pour le prochain rendu
             // U6.4 · UNE SEULE NOTIFICATION PAR PERSONNE.
@@ -11805,15 +11920,15 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             // Detourner le registre plutot que d'ajouter un drapeau a `setP` :
             // le registre EXISTE pour ca — empecher un doublon — et on lui
             // demande exactement son metier, a une autre echelle.
-            const buendel=benachrichtigungenBuendeln(plan);
+            let buendel;
             anwendbar.forEach(a=>{if(a.art!==AKTION_ART.ZUWEISEN)return;
               const mm=maByName(data.stammdaten,clean(a.wert));
               if(mm)zuweisNotifiziert.current.add(`${week.tag}:${a.bi}:${a.tag}:${mm.id}`);});
             try{
-            anwendbar.forEach(a=>{
+            eintraege.forEach((ev,ix)=>{const a=anwendbar[ix];
               const f=a.art===AKTION_ART.FUNKTION?"funktion":"gemeldet";
-              setP(a.bi,a.pi,a.tag,f,a.art===AKTION_ART.ENTFERNEN?"":a.wert);});
-            }finally{simAus.current=false;}
+              (setP(a.bi,a.pi,a.tag,f,a.art===AKTION_ART.ENTFERNEN?"":a.wert)!==false?getan:verweigert).push(ev);});
+            }finally{simAus.current=false;buendel=benachrichtigungenBuendeln({...plan,anwendbar:getan});}
             // LE MESSAGE GROUPE, apres coup : on ne previent que de ce qui est
             // REELLEMENT passe. Prevenir de ce qu'on s'apprete a faire ferait
             // partir un message pour une action qu'un verrou peut encore
@@ -11826,7 +11941,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 {wi,weekTag:week.tag}),
                 text:`${benachrichtigungText(bd,tt)} — ${tt("bitte bestätigen.")}`});
             }
-            toast(bericht,plan.anwendbar.length===plan.gesamt?"ok":"warn");}}>
+            toast(uebernahmeBericht({...plan,anwendbar:getan,gesperrt:[...(plan.gesperrt||[]),...verweigert]},tt),getan.length===plan.gesamt?"ok":"warn");}}>
           {tt("Übernehmen")}</button>
         <button className="linkbtn" onClick={()=>setSim(null)}>{tt("Verwerfen")}</button>
       </div></DispoFalte>);
@@ -11855,6 +11970,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     </>),
     plan:(<>
     <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht} onTagAktivieren={nurLesen?null:(bi,d)=>{toggleDay(bi,d).catch(e=>console.warn("[plan] Tag aktivieren",e));}}
+      onZwilling={nurLesen?null:zwillingAuftrag}
+      zwillingLage={zwillingBlase&&week&&zwillingBlase.tag===week.tag?zwillingBlase:null}
       onDuplizieren={nurLesen?null:dupOeffnen} onSpuren={nurLesen?null:spurenOeffnen} onSoll={nurLesen?null:sollOeffnen}
       onLoeschen={nurLesen?null:(bi,nurZeile)=>{delB(bi,{nurZeile:!!nurZeile}).catch(e=>console.warn("[plan] loeschen",e));}}
       vorwoche={vorwocheVon(data.weeks,week)} onVerschieben={nurLesen?null:zeileVerschiebenTun}/>
@@ -11920,9 +12037,6 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       const titel=clean((b.titles||[])[bg.von])||clean((b.titles||[]).find(Boolean))||tt("Baustelle");
       const u=uebertragbares(b,bg.von);
       const gruppen=[["infos","Infos der Baustelle",u.infos],["team","Team",u.team],["material","Material",u.material]];
-      // 15.10.2026 — une Löschung (🗑) ne se coche qu'à la main, ou par « Zuletzt
-      // geändert » quand c'est ce qu'on vient de faire : « Alles » et « Nur
-      // Unterschiede » ne vident rien chez les autres jours.
       const darfPosten=(p)=>kannMaterial||!p.startsWith("material");
       const alle=[...u.infos,...u.team,...u.material].filter(x=>!x.geloescht).map(x=>x.posten).filter(darfPosten);
       const gewaehlt=new Set(bg.posten);
@@ -12018,11 +12132,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 const zb=nw.fehlt?-1:zeileInWoche(nw.woche,b);const zk=zb>=0?nw.woche.blocks[zb]:null;
                 const an=bg.ziele.includes(7);const belegt=!!(zk&&zielBelegt(zk,0));const zs=zk?zielAnsicht(zk,0):null;
                 return(<div className={"dup-tag"+(an?" an":"")+(belegt?" belegt":"")} data-anker="wochenplan.duplizieren-naechste">
-                  <label className="dup-tag-wahl"><input type="checkbox" checked={an} disabled={!!nw.fehlt}
+                  <label className="dup-tag-wahl"><input type="checkbox" checked={an} disabled={!!nw.fehlt||!!monatUrteil(7)}
                     onChange={e=>setDupBogen(x=>({...x,ziele:e.target.checked?[...x.ziele,7]:x.ziele.filter(y=>y!==7),
                       modi:{...x.modi,[7]:x.modi[7]!==undefined?x.modi[7]:(belegt?"":DUP_MODUS.UEBERSCHREIBEN)}}))}/>
                     <b>{tt(DAYS[0])} · {tt("nächste Woche")}</b>
-                    <span className="dup-tag-stand">{nw.fehlt?tt("Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“.")
+                    <span className="dup-tag-stand">{nw.fehlt?tt("Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“."):monatUrteil(7)?monatUrteil(7)
                       :belegt?[zs.uhrzeit||tt("ohne Uhrzeit"),zs.personen+" "+tt("Personen"),zs.material+" "+tt("Material")].join(" · ")
                       :zk?tt("frei"):tt("die Zeile wird in der nächsten Woche angelegt")}</span></label>
                   {an&&belegt&&<span className="dup-modus" role="group" aria-label={tt("Der Tag ist schon belegt")}>
@@ -12064,7 +12178,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       text={loeschFrage.text} details={loeschFrage.details}
       okLabel={tt("OK, Schicht löschen")}
       onAbbrechen={()=>setLoeschFrage(null)}
-      onOk={()=>{const f=loeschFrage;setLoeschFrage(null);delSchichtAusfuehren(f.bi,f.d);
+      onOk={()=>{const f=loeschFrage;setLoeschFrage(null);if(delSchichtAusfuehren(f.bi,f.d)===false)return;
         toast(`🗑 ${tt("Schicht gelöscht")} — ${f.titel}`);}}/>}
     <div className="print-title">{tt("Einsatzplan ·")} {weekLabel(week)} {tt("· Josan-Bahnbetrieb")}</div>
     {/* n°152 : deux personnes du même nom donnaient DEUX options identiques —
@@ -12084,7 +12198,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     {planKonflikte&&planKonflikte.tag===week.tag&&<div data-anker="plan-konflikte-tuer"><PlanKonflikte konflikte={planKonflikte.liste} woche={week}
       praesenz={planPraesenz}
       onWahl={(pfad,wahl,grund)=>planungRepository.planKonfliktWahlSetzen(week.tag,pfad,wahl,grund).then(r=>{
-        if(r&&r.woche)updateWeek(wi,w=>{Object.assign(w,r.woche);});
+        if(r&&r.woche)updateWeek(weekTag,w=>{Object.assign(w,r.woche);});
         setPlanKonflikte&&setPlanKonflikte(r&&r.offen&&r.offen.length?{tag:week.tag,liste:r.offen}:null);
         if(r&&r.gesetzt===false&&r.grund)throw new Error(r.grund);})}
       onSchliessen={()=>setPlanKonflikte&&setPlanKonflikte(null)}/></div>}
@@ -12137,7 +12251,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         <div className="modal modal-weit"><div className="modal-b">
           <ErsatzKetteHost kontext={kontext} woche={week} befund={befundFor(ersatzKette.bi,ersatzKette.d,b.addr)}
             drole={drole} darfEingeplant={darfEingeplant} toast={toast}
-            onWoche={(wo)=>updateWeek(wi,(w)=>{w.blocks=JSON.parse(JSON.stringify(wo.blocks));})}
+            onWoche={(wo)=>updateWeek(weekTag,(w)=>{w.blocks=JSON.parse(JSON.stringify(wo.blocks));})}
             onSchliessen={()=>setErsatzKette(null)}/>
         </div></div></div>);})()}
     {zDetail&&(()=>{const b=week.blocks[zDetail.bi];const D=b&&b.days&&b.days[zDetail.d];
@@ -12239,7 +12353,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
 }
 
 // ---------- BILANZ (9 Blöcke) ----------
-function Bilanz({week,sd,drole}){
+function Bilanz({week,sd,drole,anfragen}){
   // 03.09 : le repli d'un profil absent de la table était `BILANZ_SECS.master`
   // — les neuf blocs, dont l'argent du 04. Le découpage se demande maintenant
   // à roles.js, qui ne donne RIEN à un nom que la matrice ignore (Q06/Q41).
@@ -12282,7 +12396,7 @@ function Bilanz({week,sd,drole}){
       <tbody>{Object.entries(S.perMA).sort((a,b)=>b[1].net-a[1].net).map(([n,v])=>(
         <tr key={n}><td className="b" data-lbl={tt("Mitarbeiter")}>{n}</td><td className="fns" data-lbl={tt("Funktionen")}>{[...v.fns].join(", ")}</td>
         <td className="r" data-lbl={tt("Einsätze")}>{v.count}</td><td className="r pet" data-lbl={tt("Netto h")}>{fmtH(v.net)}</td></tr>))}</tbody></table></div></Sec>}
-    {showSec("04")&&<FuelSec week={week} sd={sd}/>}
+    {showSec("04")&&<FuelSec week={week} sd={sd} anfragen={anfragen}/>}
     {showSec("05")&&<Sec n="05" t="ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)"><ByDay items={EB} render={(e,i)=>(
       <div key={i} className="drow"><span className="b w150">{e.name}</span><span className="tagfn">{funktionAnzeige(e.funktion,e.zweitfunktion)}</span>
         <span className="grow fns">{e.baustelle}</span><span className="mono">{e.uhrzeit}</span><span className="pet mono">{fmtH(e.net)}</span></div>)}/></Sec>}
@@ -12332,7 +12446,7 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
   const[akm,setAkm]=useState({});
   const[run,setRun]=useState(false);
   const[fail,setFail]=useState(0);
-  const busy=useRef(false);
+  const busy=useRef(false);const kmLauf=useRef(0);
   // n°322 : `startVon` (l. 2535) posait déjà la question par `maByName` ;
   // celui-ci, même concept, comparait à l'octet — la tournée partait de nulle
   // part pour un nom divergent.
@@ -12342,24 +12456,24 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
   // Start effectif = surcharge libre de la ligne, sinon adresse du Stammdaten
   const effStart=(k,n)=>{const m=manStart[k];return (m!=null&&m!=="")?m:startOf(n);};
   const recalcRow=async(k,n,e)=>{const s=effStart(k,n),z=endOf(e);if(!s||!z){setAkm(a=>({...a,[k]:null}));return;}const km=await distanceKm(s,z);setAkm(a=>({...a,[k]:km}));};
-  const calc=async(force)=>{
+  const calc=async(force,schon)=>{const lauf=kmLauf.current;
     if(busy.current||!autos.length)return;busy.current=true;setRun(true);
-    if(force)setAkm({});
+    if(force)setAkm({});const vorhanden=force?{}:(schon||{});
     let f=0;
-    for(let i=0;i<autos.length;i++){const e=autos[i];const k=i+"_"+e.name;
-      const s=effStart(k,e.name),z=endOf(e);
+    for(let i=0;i<autos.length;i++){const e=autos[i];const k=e.id;
+      if(vorhanden[k]!=null)continue;const s=effStart(k,e.name),z=endOf(e);
       if(!s||!z){f++;continue;}
       const km=await distanceKm(s,z);
       if(km==null)f++;
-      setAkm(a=>({...a,[k]:km}));}
-    setFail(f);setRun(false);busy.current=false;};
-  useEffect(()=>{setMan({});setManStart({});setAkm({});setFail(0);
-    if(autos.length)calc(false);
-  },[week.tag]);
+      if(lauf!==kmLauf.current)return;setAkm(a=>({...a,[k]:km}));}
+    if(lauf!==kmLauf.current)return;setFail(f);setRun(false);busy.current=false;};
+  useEffect(()=>{kmLauf.current++;busy.current=false;setMan({});setManStart({});setAkm({});setFail(0);
+    if(autos.length)calc(true);
+  },[week.tag]);useEffect(()=>{if(autos.length)calc(false,akm);},[autos]);
   const effKm=(k)=>{const m=man[k];if(m!=null&&m!=="")return +m;const a=akm[k];return a!=null?Math.round(a*2*10)/10:null;};
   // km einer Zeile : Anfrage genehmigt → ihre km (inkl. Umwege, H+R) — sonst v1.
-  const kmVon=(z,i)=>z.anfrage?(z.anfrage.kmBerechnet!=null?+z.anfrage.kmBerechnet:null):(z.einsatz?effKm(i+"_"+z.einsatz.name):null);
-  const tot=zeilen.reduce((s,z,i)=>{const km=kmVon(z,i);
+  const kmVon=(z)=>z.anfrage?(z.anfrage.kmBerechnet!=null?+z.anfrage.kmBerechnet:null):(z.einsatz?effKm(z.einsatz.id):null);
+  const tot=zeilen.reduce((s,z)=>{const km=kmVon(z);
     if(km==null){
       // Anfrage genehmigt SANS kmBerechnet (soumise hors-ligne) : son BETRAG
       // freigegeben compte quand même dans la somme (audit 23.07).
@@ -12374,16 +12488,16 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
     actions={autos.length>0&&<button className="linkbtn" onClick={()=>calc(true)}>{run?tt("Berechne …"):tt("↻ km neu berechnen")}</button>}>
     {canParam&&<div className="fuel-params no-print">
       <label className="lbl">{tt("Verbrauch l/100 km")}<input className="inp" type="number" step="0.1" value={sd.verbrauch}
-        onChange={e=>setStammdaten({...sd,verbrauch:+e.target.value||8})}/></label>
+        onChange={e=>setStammdaten({...sd,verbrauch:e.target.value===""?"":+e.target.value})}/></label>
       <label className="lbl">{tt("Verbrauch Bus l/100 km")}<input className="inp" type="number" step="0.1" value={sd.verbrauchBus??12}
         onChange={e=>setStammdaten({...sd,verbrauchBus:+e.target.value||12})}/></label>
       <label className="lbl">{tt("Kraftstoffpreis €/l")}<input className="inp" type="number" step="0.01" value={sd.preis}
-        onChange={e=>setStammdaten({...sd,preis:+e.target.value||2})}/></label>
+        onChange={e=>setStammdaten({...sd,preis:e.target.value===""?"":+e.target.value})}/></label>
     </div>}
     {zeilen.length?<><div className="table-scroll"><table className="tbl">
       <thead><tr><th>{tt("Tag")}</th><th>{tt("Mitarbeiter")}</th><th>{tt("Start")}</th><th>{tt("Ziel")}</th><th className="r">{tt("km H+R")}</th><th className="r">{tt("Liter")}</th><th className="r">{tt("Kosten")}</th></tr></thead>
-      <tbody>{zeilen.map((z,i)=>{const e=z.einsatz,a=z.anfrage;const k=e?i+"_"+e.name:"a_"+(a?a.id:i);
-        const km=kmVon(z,i);
+      <tbody>{zeilen.map((z,i)=>{const e=z.einsatz,a=z.anfrage;const k=e?e.id:"a_"+(a?a.id:i);
+        const km=kmVon(z);
         const l=km!=null?km*vbFuer(a)/100:null;
         const kosten=a&&a.betragFreigegeben!=null?+a.betragFreigegeben:(l!=null?l*sd.preis:null);
         const tagIdx=e?e.tag:schichtTag(a&&a.schichtId);
@@ -12404,7 +12518,7 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
       <tr className="totrow2"><td colSpan="4" className="b">{tt("Summe (Hin & Rück)")}</td>
         <td className="r b">{tot.km?tot.km.toFixed(1):"–"}</td>
         <td className="r b">{tot.km?tot.l.toFixed(1):"–"}</td>
-        <td className="r pet">{tot.km?euro(tot.c):"–"}</td></tr></tbody></table></div>
+        <td className="r pet">{tot.c?euro(tot.c):"–"}</td></tr></tbody></table></div>
       {fail>0&&!run&&<div className="hint" style={{marginTop:10}}>{fail} {tt("Strecke(n) nicht automatisch ermittelbar — Baustellen-Adresse prüfen oder km manuell eintragen (Automatik benötigt Internet).")}</div>}
       </>
       :<Empty>{tt("Kein Auto-Einsatz.")}</Empty>}
@@ -12477,7 +12591,7 @@ function MonatView({data,ist,drole,toast,goto,
       // n°321 : « Aktive Mitarbeiter » se compte par PERSONNE. Un homme écrit
       // de deux façons faisait deux lignes et deux têtes dans le KPI.
       const nK=namensSchluessel(e.name);
-      const A=perMA[nK]=perMA[nK]||{count:0,net:0,eur:0};A.count++;A.net+=e.net;A.eur+=v;
+      const A=perMA[nK]=perMA[nK]||{count:0,net:0,eur:0,name:""};if(!A.name&&clean(e.name))A.name=e.name;A.count++;A.net+=e.net;A.eur+=v;
       if(e.funktion){const F=perFn[e.funktion]=perFn[e.funktion]||{count:0,net:0,eur:0};F.count++;F.net+=e.net;F.eur+=v;}
       const B=perB[e.baustelle]=perB[e.baustelle]||{count:0,net:0};B.count++;B.net+=e.net;
       if(e.status)status[e.status]=(status[e.status]||0)+1;
@@ -12535,9 +12649,9 @@ function MonatView({data,ist,drole,toast,goto,
         <div className="table-scroll"><table className="tbl">
           <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto h")}</th><th className="r">{tt("Verdienst €")}</th></tr></thead>
           <tbody>{Object.entries(agg.perMA).sort((a,b)=>b[1].net-a[1].net).map(([n,v])=>(
-            <tr key={n}><td className="b">{n}</td><td className="r">{v.count}</td>
+            <tr key={n}><td className="b">{v.name||n}</td><td className="r">{v.count}</td>
               <td className="r pet">{fmtH(v.net)}</td><td className="r b">{euro(v.eur)}</td></tr>))}</tbody></table></div>
-        <div className="hint" style={{marginTop:8}}>{tt("Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten). Brutto-Schätzung ohne Zuschläge/Abzüge.")}</div>
+        <div className="hint" style={{marginTop:8}}>{tt("Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten) + Zuschläge. Brutto-Schätzung ohne Abzüge.")}</div>
       </Sec>
       <div>
         <Sec n="FN" t="FUNKTIONEN">{Object.entries(agg.perFn).sort((a,b)=>b[1].net-a[1].net).map(([fn,v])=>(
@@ -12609,7 +12723,7 @@ function QuartalView({data,openWeek,anlegen}){
     const istArchiv=(x)=>{const m=revDate(x.w.monday);return !!m&&m.getTime()<archivGrenze;};
     const archiv=alle.filter(istArchiv);
     const weeks=mitArchiv?alle:alle.filter(x=>!istArchiv(x));
-    const names=[...new Set(weeks.flatMap(x=>x.E.map(e=>e.name)))].sort();
+    const names=[...weeks.flatMap(x=>x.E.map(e=>e.name)).reduce((mp,n)=>{const k=namensSchluessel(n);if(k&&!mp.has(k))mp.set(k,n);return mp;},new Map()).values()].sort();
     // n°320 — la vue trimestrielle par Mitarbeiter : mêmes deux sources.
     const rows=names.map(name=>({name,cells:weeks.map(({E})=>{const m=E.filter(e=>gleicherName(e.name,name));
       return{count:m.length,net:m.reduce((s,e)=>s+e.net,0)};})}));
@@ -12704,7 +12818,7 @@ function heat(net){const h=net/60;const a=0.10+Math.min(0.45,h/70*0.45);return`r
 //  correctement, et cet écran y MÈNE au lieu de les refaire. Il garde ce qui
 //  n'existe que chez lui : le texte, l'envoi, et le retrait jour par jour.
 // ============================================================
-function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,toast,msgs,setMsgs,drole,go}){
+function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,toast,setMsgs,drole,go}){
   const darfConf=["master","chefin","einsatzleiter"].includes(drole||"");
   const[selName,setSelName]=useState("");
   // n°323 : le pendant DISPO de la clé `state:conf`. `names` vient du plan,
@@ -12719,7 +12833,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   // de validation. Le MÊME geste existe chez les Bestätigungen, complet, sous
   // le nom « Rückmeldung erfassen » — et c'est lui qui alimente la Personalakte.
   // La REPRISE, elle, n'existe qu'ici : elle reste, avec son motif obligatoire.
-  const rueckName=async(name)=>{const key=wKey(week.tag,name);
+  const rueckName=async(name)=>{const key=wKey(week.tag,name);if(!darfBest){toast(`${tt("Bestätigung")} — ${tt("Für diesen Bereich hast du kein Schreibrecht.")}`,"warn");return;}const zuM=await gesperrterWochenMonat(week.monday,mk=>abschlussRepository.istGeschlossen(mk));if(zuM){toast(`${monthLabel(zuM)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`,"err");return;}
     // La garde lisait `conf` seul : un homme vert par le TRI-ÉTAT (il a
     // répondu jour par jour, sans entrée v1) ne pouvait pas être repris —
     // le bouton ne faisait rien, en silence. `zuruecknehmen` efface les deux
@@ -12730,9 +12844,9 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
       eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});
     if(!a||!a.ok)return;
     const n={...conf};delete n[key];
-    await bestaetigungRepository.zuruecknehmen(week.tag,name,a.text.trim()); // P2 : le tri-état repart à « offen »
+    try{await bestaetigungRepository.zuruecknehmen(week.tag,name,a.text.trim()); // P2 : le tri-état repart à « offen »
     setConf(n);best.refresh(); // la pastille lit le tri-état : sans ça elle reste verte
-    toast(`Bestätigung von ${name} zurückgenommen`);};
+    toast(`Bestätigung von ${name} zurückgenommen`);}catch(e){toast(schreibFehlerText(e),"err");}};
   // `geplanteSchicht` (n°190) : CE QUI EST PRÉVU, confirmé ou non. Lire
   // `wirk.zaehlt` ici revenait à n'écrire qu'à ceux qui avaient déjà répondu.
   const eins=useMemo(()=>weekEinsaetze(week).filter(geplanteSchicht),[week]);
@@ -12760,7 +12874,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   const copy=async(msg)=>{try{await navigator.clipboard.writeText(msg);}catch{
     const ta=document.createElement("textarea");ta.value=msg;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
     toast(tt("Kopiert"));};
-  const allText=planNachrichtenAlle(week,eins,wi,hinweise,data.stammdaten);
+  const allText=planNachrichtenAlle(week,eins,wi,hinweise,data.stammdaten,data.weeks);
   const sendAll=async()=>{
     if(!names.length)return;
     // Un envoi ne se reprend pas : la boîte NOMME les destinataires.
@@ -12771,10 +12885,10 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
     names.forEach(n=>{const m=maByName(data.stammdaten,n);if(!m){ohneStamm.push(n);return;}
       add.push({id:uid(),maId:m.id,name:n,from:"dispo",topic:"allgemein",
         // Le plan part dans la langue de la FICHE, comme la relance du board.
-        text:planNachricht(n,week,eins,wi,hinweise,data.stammdaten,{sprache:m.sprache||""}),
+        text:planNachricht(n,week,eins,wi,hinweise,data.stammdaten,{sprache:m.sprache||"",wochen:data.weeks}),
         ts:now,rd:true,rm:false});});
     if(!add.length){toast(`${tt("Niemand angesprochen")} · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}`,"err");return;}
-    setMsgs([...(msgs||[]),...add]);
+    setMsgs(p=>[...(p||[]),...add]);
     // ============================================================
     //  07.10.2026 — L'ENVOI IN-APP NE DÉMARRAIT AUCUN DÉLAI.
     //  `state:wa` est la date d'envoi du plan : c'est d'elle que le board des
@@ -12784,13 +12898,13 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
     //  hommes par Mitteilung laissait donc le board afficher, pour chacun,
     //  « 📤 Plan noch nicht gesendet » — et aucune horloge ne partait.
     // ============================================================
-    const ws={...waState};add.forEach(a=>{ws[wKey(week.tag,a.name)]=now;});setWaState(ws);
+    setWaState(p=>{const ws={...(p||{})};add.forEach(a=>{ws[wKey(week.tag,a.name)]=now;});return ws;});
     toast(`Plan an ${add.length} Mitarbeiter gesendet (In-App-Mitteilung)`
       +(ohneStamm.length?` · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}`:""));};
   const cur=names.includes(selName)?selName:(names[0]||"");
   // La bulle montre CE QUI PART, donc dans la langue de la fiche : c'est le
   // même texte que le lien wa.me emporte, pas une traduction d'écran.
-  const curMsg=cur?planNachricht(cur,week,eins,wi,hinweise,data.stammdaten,{sprache:spracheVon(data.stammdaten,cur)}):"";
+  const curMsg=cur?planNachricht(cur,week,eins,wi,hinweise,data.stammdaten,{sprache:spracheVon(data.stammdaten,cur),wochen:data.weeks}):"";
   const curTel=telOf(cur);const curKey=wKey(week.tag,cur); // n°345 : le fabricant unique
   const curSent=!!waState[curKey];
   // n°270 : le compteur de l ecran doit dire le MEME nombre que l apercu du
@@ -12921,22 +13035,22 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   // et que le board (`best.statusMap`) : l'image n'affirme jamais un vert
   // que le tri-état ne porte pas.
   const curStatus=(e)=>(best.statusMap.get(e.id)||{st:"offen"}).st;
-  const curModell=cur?planModell(cur,week,eins,wi,hinweise,data.stammdaten,{statusVon:curStatus}):null;
+  const curModell=cur?planModell(cur,week,eins,wi,hinweise,data.stammdaten,{statusVon:curStatus,wochen:data.weeks}):null;
   const curBegleit=cur?planBildBegleittext(cur,week,eins,wi,hinweise,data.stammdaten,{sprache:curSprache}):"";
   // le texte complet et l'état des réponses disent tout ce que l'image
   // dessine : si l'un change, l'image aussi
   const bildFuer=cur?`${week.tag}|${cur}|${curMsg}|${eins.filter(e=>gleicherName(e.name,cur)).map(curStatus).join(",")}|${woerterDa}`:"";
   useEffect(()=>{
     if(!curModell){setBild(null);return undefined;}
-    let weg=false;
+    let weg=false,meineUrl=null;
     const T=curSprache?(s)=>ttFor(curSprache,s):tt;
     // le mois dans SA langue (« EKİ », « OCT ») : le dictionnaire n'a pas les mois
     const monatsName=(i)=>{try{return new Intl.DateTimeFormat(curSprache||"de",{month:"short"}).format(new Date(2026,i,15));}catch{return "";}};
     planBildBlob(curModell,T,document,{monatsName}).then(blob=>{if(weg)return;
       setBild(alt=>{if(alt&&alt.url)URL.revokeObjectURL(alt.url);
-        return{fuer:bildFuer,blob,url:URL.createObjectURL(blob)};});})
+        meineUrl=URL.createObjectURL(blob);return{fuer:bildFuer,blob,url:meineUrl};});})
       .catch(e=>console.warn("[wa] Plan-Bild",e));
-    return()=>{weg=true;};
+    return()=>{weg=true;if(meineUrl)URL.revokeObjectURL(meineUrl);};
   },[bildFuer]);
   const bildBereit=!!(bild&&bild.fuer===bildFuer);
   const ladeBild=(datei)=>{const a=document.createElement("a");a.href=URL.createObjectURL(datei);a.download=datei.name;
@@ -13022,7 +13136,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
           <div className="wax-dbtns no-print">
             {/* La POSE est partie chez les Bestätigungen (motif, canal,
                 procuration, validation) ; la REPRISE n'existe qu'ici. */}
-            {darfConf&&curOk&&<button className="btn-ghost sm" onClick={()=>rueckName(cur)}>{tt("↩ zurücknehmen")}</button>}
+            {darfBest&&curOk&&<button className="btn-ghost sm" onClick={()=>rueckName(cur)}>{tt("↩ zurücknehmen")}</button>}
             {darfConf&&!curOk&&go&&<button className="btn-ghost sm"
               title={tt("Bestätigung kam per WhatsApp / Telefon? Hier manuell setzen.")}
               onClick={()=>go("unbest")}>💬 {tt("Rückmeldung erfassen")}</button>}
@@ -13085,21 +13199,18 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   // n°96 : la DÉCISION appartient à la GF (chefin) ou au Teamleiter (master
   // en secours). Exception : la KRANKMELDUNG reste décidable par
   // l'Einsatzleitung — il faut remplacer quelqu'un le matin même.
-  // 15.10.2026, Wilfrid : « le Lohnmanager doit pouvoir également entscheiden
-  // pour les Urlaub ». Le congé touche le solde et la paie : la décision
-  // d'URLAUB s'ouvre au profil `lohn`, et à lui seul parmi les nouveaux.
   const darfEntscheiden=(t)=>t==="krank"
     ?["einsatzleiter","chefin","teamleiter","master"].includes(drole)
     :t==="urlaub"
       ?["chefin","teamleiter","master","lohn"].includes(drole)
       :["chefin","teamleiter","master"].includes(drole);
-  const[seenAU,setSeenAU]=useState(new Set());
+  const[seenAU,setSeenAU]=useState(new Set());const nfRegarde=useNachfassRegarde("antrag");/* TRAIN 5 (23.10) : le dernier regard du QM sur chaque Antrag — lu dans state:nachfassen, jamais ecrit dans la demande */
   // Effets d'un Urlaub GENEHMIGT — décompte du solde (CORRECTION 25.07) +
   // libération Einsatzleitung si des Schichten sont touchées (Wortlaut 33).
   // Partagés entre la décision normale et la saisie téléphonique (n°103).
   const urlaubGenehmigtWirkung=(a)=>{
-    const m=maByName(data&&data.stammdaten,a.name);
-    if(!m)return;
+    const m=(a.maId&&(((data&&data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x&&x.id===a.maId)))||maByName(data&&data.stammdaten,a.name);
+    if(!m){toast(tt("Mitarbeiter nicht in Stammdaten — Urlaub nicht verbucht"),"err");return;}
     // ============================================================
     //  03.09.2026 (14 h) — LA LIBÉRATION NE PART PLUS AVANT SA CAUSE.
     //
@@ -13263,7 +13374,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   // Tausch & Vorschuss sont désormais traités dans la section dédiée (module P5,
   // rendue juste en-dessous) — on les exclut de la liste legacy pour éviter le doublon.
   const sees=(a)=>{
-    if(a.typ==="tausch"||a.typ==="vorschuss")return false;
+    if(a.typ==="tausch"||a.typ==="vorschuss"||drole==="lohn")return false;
     return limited?(a.typ==="urlaub"||a.typ==="krank"):true;
   };
   // n°119 (S-144) : TOUT ce qui suit attend que l'écriture ait tenu. Sans
@@ -13350,8 +13461,8 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     //  (Allemand sans tt() : le banc interdit de créer une clef i18n.)
     // ============================================================
     let stornoSatz="Antrag storniert";
-    if(a&&a.typ==="urlaub"&&status!=="genehmigt"&&a.status==="genehmigt"){
-      const m0=maByName(data&&data.stammdaten,a.name);
+    if(a&&a.typ==="urlaub"&&(!a.art||a.art==="Urlaub")&&status!=="genehmigt"&&a.status==="genehmigt"){
+      const m0=(a.maId&&(((data&&data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x&&x.id===a.maId)))||maByName(data&&data.stammdaten,a.name);
       if(!m0)stornoSatz="Antrag storniert — kein Mitarbeiter zu diesem Namen: Konto NICHT geändert";
       else{
         // 17.09.2026 (Gate Sweep ⑤) — la porte exige la CAUSE du storno. Ici
@@ -13365,7 +13476,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
           :(r?"Antrag storniert — 0 Tage zurückgebucht (nichts war abgezogen)":"Antrag storniert — Konto NICHT geändert");
       }
     }
-    toast(status==="genehmigt"?"Antrag genehmigt":status==="in_pruefung"?"Antrag in Prüfung":status==="rueckfrage"?"Rückfrage — wartet auf den Mitarbeiter":status==="abgelehnt"?"Antrag abgelehnt":status==="storniert"?stornoSatz:"Antrag wieder offen");
+    toast((status==="genehmigt"?"Antrag genehmigt":status==="in_pruefung"?"Antrag in Prüfung":status==="rueckfrage"?"Rückfrage — wartet auf den Mitarbeiter":status==="abgelehnt"?"Antrag abgelehnt":status==="storniert"?stornoSatz:"Antrag wieder offen")+(status!=="storniert"&&stornoSatz!=="Antrag storniert"?" — "+stornoSatz.replace("Antrag storniert — ",""):""));
     // Bloc 2 (mission 48) : validation/refus TRACÉS — qui, rôle, ancien→nouveau
     // statut, entité concernée, documents. L'acteur/rôle viennent de la session.
     if(a)logEreignis({domaene:"antraege",aktion:"antrag_"+status,
@@ -13386,7 +13497,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     // affiché au Mitarbeiter était donc faux toute l'année.
     // Retirer une approbation rend les jours — sinon le solde ne remonte jamais.
     // (le storno lui-même est joué plus haut, AVANT la phrase qui l'annonce)
-    if(a&&a.typ==="urlaub"&&status==="genehmigt"&&a.status!=="genehmigt")
+    if(a&&a.typ==="urlaub"&&(!a.art||a.art==="Urlaub")&&status==="genehmigt"&&a.status!=="genehmigt")
       urlaubGenehmigtWirkung(a);
     // n°111 : le déclencheur qui manquait — un Krank confirmé PAR-DESSUS un
     // congé accordé change ce que paie le Nachweis, donc quelqu'un doit
@@ -13462,7 +13573,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
                   dictionnaire, le texte de l'homme n'en est pas une. */}
               <div className="antrag-d">{(()=>{const d=antragDetailTeile(a);
                 return <>{d.art?tt(d.art):""}{d.text}</>;})()}</div>
-              <div className="antrag-m">{new Date(a.erstellt).toLocaleDateString(activeLocale())}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${a.von} → ${a.bis||a.von}`:""}</div>
+              <div className="antrag-m">{new Date(a.erstellt).toLocaleDateString(activeLocale())}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${a.von} → ${a.bis||a.von}`:""}</div>{(st==="eingereicht"||st==="in_pruefung")&&<NachfassMarke eintrag={(nfRegarde||{})[a.id]} anker="antr.nachgefasst"/>}
               {/* Konzept Optimierung 08.08 §2.4/§3.3 — AVANT de décider, ce
                   que cette absence va toucher, et ce qu'on peut y faire.
                   Le motif médical ne quitte JAMAIS cet écran. */}
@@ -13557,7 +13668,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
                         :tt("Der genehmigte Antrag wird zurückgenommen. Der Mitarbeiter wird benachrichtigt."),
                       gefahr:true,okLabel:tt("Ja, stornieren"),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});
                     if(!r||!r.ok)return;
-                    setStatus(a.id,"storniert");}}>{tt("→ stornieren")}</button>}
+                    setStatus(a.id,"storniert",(r.text||"").trim());}}>{tt("→ stornieren")}</button>}
                   <button className="linkbtn" onClick={()=>setStatus(a.id,"eingereicht")}>{tt("→ offen")}</button></span>}</div>}
           </div>);}):<Empty>{tt("Keine Einträge.")}</Empty>}
       </Sec>);})}
@@ -13596,7 +13707,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
   const visF=(m)=>vis(m)&&(!fTopic||msgTopic(m)===fTopic);
   const unreadOf=(id)=>msgs.filter(m=>m.maId===id&&m.from==="ma"&&!m.rd&&visF(m)).length;
   const unreadTopic=(t)=>msgs.filter(m=>m.from==="ma"&&!m.rd&&msgTopic(m)===t).length;
-  const lastOf=(id)=>msgs.filter(x=>x.maId===id&&visF(x)).slice(-1)[0];
+  const lastOf=(id)=>msgs.filter(x=>x.maId===id&&visF(x)).reduce((a,b)=>(!a||String(b.ts)>String(a.ts))?b:a,undefined);
   const list=mas
     .filter(m=>!q||m.name.toLowerCase().includes(q.toLowerCase()))
     .map(m=>({m,u:unreadOf(m.id),last:lastOf(m.id)}))
@@ -13606,8 +13717,8 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
   const selMa=mas.find(m=>m.id===sel);
   useEffect(()=>{if(!sel)return;
     if(msgs.some(m=>m.maId===sel&&m.from==="ma"&&!m.rd&&vis(m)))
-      setMsgs(msgs.map(m=>m.maId===sel&&m.from==="ma"&&vis(m)?{...m,rd:true}:m));
-  },[sel,msgs.length]);
+      setMsgs(p=>(p||[]).map(m=>m.maId===sel&&m.from==="ma"&&vis(m)?{...m,rd:true}:m));
+  },[sel,msgs]);
   useEffect(()=>{endRef.current?.scrollIntoView?.({block:"end"});},[thread.length,sel]);
   // 04.09.2026 (20 h 05) — WILFRID : « les profils ne reçoivent pas de
   // notifications centrales quand ils reçoivent les messages ». Le même tort
@@ -13659,12 +13770,12 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
   let lastDay="";
   return(<div>
     {!allTopics&&<div className="hint" style={{marginBottom:10}}>
-      {tt("Sichtbare Themen für deine Rolle:")} {allowed.map(t=>TOPICS[t]).join(" · ")}.</div>}
+      {tt("Sichtbare Themen für deine Rolle:")} {allowed.map(t=>tt(TOPICS[t])).join(" · ")}.</div>}
     <div className="msg-toolbar no-print">
       <button className={"tchip"+(fTopic===""?" on":"")} onClick={()=>setFTopic("")}>{tt("Alle")}</button>
       {allowed.map(t=>{const u=unreadTopic(t);
         return(<button key={t} className={"tchip"+(fTopic===t?" on":"")} style={{"--tc":TOPIC_C[t]}} onClick={()=>setFTopic(fTopic===t?"":t)}>
-          <i style={{"--tc":TOPIC_C[t]}}/>{TOPICS[t]}{u>0&&<b className="tchip-n">{u}</b>}</button>);})}
+          <i style={{"--tc":TOPIC_C[t]}}/>{tt(TOPICS[t])}{u>0&&<b className="tchip-n">{u}</b>}</button>);})}
       <span className="grow"/>
       {allTopics&&<button className="btn-ghost sm" onClick={broadcast}>{tt("📢 An ALLE")}</button>}
     </div>
@@ -13715,7 +13826,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
         <button key={m.id} className={"msgs-item"+(sel===m.id?" on":"")} onClick={()=>{setSel(m.id);setMobV("thread");}}>
           <Avatar id={m.id} name={m.name} size={36}/>
           <span className="mi-body"><b>{m.name}{u>0?" •":""}</b>
-            <em title={last?last.text:undefined}>{last?(last.from==="dispo"?"Du: ":"")+last.text.slice(0,34):tt("— noch keine Nachrichten —")}</em></span>
+            <em title={last?last.text:undefined}>{last?(last.from==="dispo"?"Du: ":"")+last.text:tt("— noch keine Nachrichten —")}</em></span>
           <span className="mi-meta">
             {last&&<time>{new Date(last.ts).toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit"})}</time>}
             {last&&<i className="mi-dot" style={{"--tc":TOPIC_C[msgTopic(last)]}}/>}
@@ -13742,21 +13853,21 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
           <div className="bub-who">{mine?(m.von||tt("Disposition")):m.name}</div>
           {editId===m.id
             ?<span className="ist-form ed"><textarea className="inp cell chat-ta-ed" rows={2} value={editTxt} onChange={e=>setEditTxt(e.target.value)}/>
-              <button className="linkbtn" onClick={()=>{const t=clean(editTxt);if(!t)return;setMsgs(msgs.map(x=>x.id===m.id?{...x,text:t,edit:new Date().toISOString()}:x));setEditId(null);}}>OK</button>
+              <button className="linkbtn" onClick={()=>{const t=clean(editTxt);if(!t)return;setMsgs(p=>(p||[]).map(x=>x.id===m.id?{...x,text:t,edit:new Date().toISOString()}:x));setEditId(null);}}>OK</button>
               <button className="linkbtn" onClick={()=>setEditId(null)}>✕</button></span>
             :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:"var(--fs-3xs)"}}> ({tt("bearbeitet")})</i>}</div>}
-          <div className="bub-m"><i className="topic-chip" style={{"--tc":TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"})}
+          <div className="bub-m"><i className="topic-chip" style={{"--tc":TOPIC_C[msgTopic(m)]}}>{tt(TOPICS[msgTopic(m)])}</i>{new Date(m.ts).toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"})}
             {frisch&&editId!==m.id&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:"var(--fs-xxs)"}} onClick={()=>{setEditId(m.id);setEditTxt(m.text);}}>✎ {tt("bearbeiten")}</button>
-              <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={async()=>{if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)}))setMsgs(msgs.filter(x=>x.id!==m.id));}}>🗑 {tt("löschen")}</button></span>}</div>
+              <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={async()=>{if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)}))setMsgs(p=>(p||[]).filter(x=>x.id!==m.id));}}>🗑 {tt("löschen")}</button></span>}</div>
           </div></React.Fragment>);}):<Empty>{tt("Noch keine Nachrichten — schreib die erste.")}</Empty>}
         <div ref={endRef}/>
       </div>
       <div className="chat-input big no-print">
-        <textarea className="inp chat-ta" rows={3} placeholder={`Mitteilung (${TOPICS[topic]}) an den Mitarbeiter …`} value={txt}
+        <textarea className="inp chat-ta" rows={3} placeholder={themenSatz(INVITE_AN_MITARBEITER,TOPICS[topic])} value={txt}
           onChange={e=>setTxt(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}}}/>
         <div className="chat-send-row">
           {allowed.length>1&&<JosanWahl className="inp tsel" value={topic} onChange={e=>setTopic(e.target.value)}>
-            {allowed.map(t=><option key={t} value={t}>{TOPICS[t]}</option>)}</JosanWahl>}
+            {allowed.map(t=><option key={t} value={t}>{tt(TOPICS[t])}</option>)}</JosanWahl>}
           <span className="grow"/>
           <button className="btn-prim sendbtn" onClick={send}>{I.send}</button>
         </div>
@@ -13777,7 +13888,7 @@ function LohnView({data,lohn,setLohn,toast}){
   const[fname,setFname]=useState("");
   const up=async()=>{const f=fRef.current?.files?.[0];
     if(!f)return toast(tt("Bitte Datei wählen (PDF oder Foto)"),"warn");
-    if(!sel)return;
+    if(!sel||!wahlIstSichtbar(mas,q,sel))return toast(tt("Kein Mitarbeiter gefunden"),"warn");
     try{const pf=await prepFile(f,1600);
       const fid=uid();await saveFile(fid,pf);
       const ma=mas.find(m=>m.id===sel);
@@ -13787,7 +13898,7 @@ function LohnView({data,lohn,setLohn,toast}){
       // savait rien. Sa fiche de paie l'attendait sans que personne le lui
       // dise ; il devait penser à aller regarder. Une paie, ça se signale.
       notificationsRepository.sende({an:"ma:"+sel,typ:"lohn_abrechnung",prioritaet:"wichtig",
-        id:"lohn:"+sel+":"+monat,
+        id:"lohn:"+sel+":"+monat+":"+fid,
         titel:tt("Deine Lohnabrechnung ist da"),
         text:`${monthLabel(monat)} — ${pf.name}`,
         ziel:{tab:"profil"}}).catch(e=>console.warn("[lohn] Notif",e));
@@ -13801,7 +13912,7 @@ function LohnView({data,lohn,setLohn,toast}){
     // 04.09.2026, règle (1) : un bulletin de paie stocké part pour de bon.
     details:tt("Die Datei wird endgültig gelöscht und kann nur über ein Backup zurückgeholt werden.")}))return;
     setLohn(lohn.filter(x=>x.id!==l.id));await sSet("file:"+l.fileId,null);};
-  const grouped={};lohn.forEach(l=>{(grouped[l.name]=grouped[l.name]||[]).push(l);});
+  const grouped={};lohn.forEach(l=>{const k=l.maId||l.name;(grouped[k]=grouped[k]||[]).push(l);});
   // Bloc 11 (mission 48) : recherche globale par Mitarbeiter — aussi ici.
   const[q,setQ]=useState("");
   const passt=(n)=>!q||String(n||"").toLowerCase().includes(q.toLowerCase());
@@ -13814,7 +13925,7 @@ function LohnView({data,lohn,setLohn,toast}){
         et retombe a 100 % sous 390 px — le maxWidth en px doublait la regle
         et empechait le champ de prendre la ligne sur telephone. */}
     <div className="plan-toolbar no-print"><input className="inp search" value={q}
-      placeholder={tt("Mitarbeiter suchen …")} onChange={e=>setQ(e.target.value)}/></div>
+      placeholder={tt("Mitarbeiter suchen …")} onChange={e=>{setQ(e.target.value);setSel(s=>sichtbareWahl(mas,e.target.value,s));}}/></div>
     <Sec n="⇧" t="LOHNABRECHNUNG HOCHLADEN" sub="PDF oder Foto (max. ~2,5 MB). Der Mitarbeiter sieht sie sofort in seinem Profil.">
       {/* 04.09.2026 (17 h 20), Wilfrid : « LOHNABRECHNUNG HOCHLADEN : la date
           n'entre pas dans le cadre. » Le champ Monat vivait dans une colonne de
@@ -13869,7 +13980,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
   // Bloc 11 (mission 48) : recherche globale par Mitarbeiter + barème
   // INDIVIDUEL des Zusätze (l'exemple de Lili : Grundlohn 15 €, SA +1,
   // ATWS B +2 … PAR Mitarbeiter — jamais imposé à tous).
-  const[q,setQ]=useState("");
+  const[q,setQ]=useState("");const lohnSperre=useSchreibWache("lohn","lohnsaetzeSetzen");   // J-LOHN-BLOCK (23.10) : qm VOIT « loehne » et n'ÉCRIT pas « lohn » — sans ce mot, chaque cellule promettait une écriture que le serveur refuse (déguisée en collision). La MÊME garde que KonditionenGueltigAb (X05) ; hors session elle se tait. Banc : __tests__/sim5-j-lohn-block-1-schirm-nur-lesen.test.js
   // S08 (05.09, KONF2) : la ligne « Kein Stundensatz hinterlegt » du
   // Prüfassistent amène ICI l'homme qu'elle nomme. On réutilise la recherche
   // du Bloc 11 — pas un second filtre qui divergerait — et on la rejoue à
@@ -13914,35 +14025,35 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
   // une CLÉ, et `aktionRepli` (repli append-only de K-1676) déplie déjà `_` en
   // espace — les deux formes désignaient le même acte. Le libellé lisible est
   // dans AKTION_LABEL ; l'ancienne clé y reste, marquée « historique ».
-  const vorherRef=React.useRef({});
+  const vorherRef=React.useRef({});const sdRef=React.useRef(null);React.useEffect(()=>{sdRef.current=sd;},[sd]);
   const journal=(aktion,ref,vorher,nachher)=>{
     const a=vorher==null||vorher===""?"—":String(vorher);
     const b=nachher==null||nachher===""?"—":String(nachher);
     if(a===b)return;
-    try{logEreignis({domaene:"lohn",aktion,ref,vorher:a,nachher:b});}catch{/* le journal ne bloque jamais une saisie */}};
+    logEreignis({domaene:"lohn",aktion,ref,vorher:a,nachher:b}).catch(e=>console.warn("[lohn] journal",e));};
   const spur=(k,aktion,ref)=>({
     onFocus:e=>{vorherRef.current[k]=e.target.value;},
     onBlur:e=>{const v0=vorherRef.current[k];
       if(v0!==undefined)journal(aktion,ref,v0,e.target.value);
       delete vorherRef.current[k];}});
-  const setLohnSatz=(id,key,v)=>{const L={...(sd.loehne||{})};
+  const setLohnSatz=(id,key,v)=>{if(lohnSperre)return;const L={...(sd.loehne||{})};
     L[id]={...(L[id]||{}),[key]:v===""?"":+v};
     setStammdaten({...sd,loehne:L});};
-  const setMaZusatz=(id,code,v)=>{const L={...(sd.loehne||{})};
+  const setMaZusatz=(id,code,v)=>{if(lohnSperre)return;const L={...(sd.loehne||{})};
     const l={...(L[id]||{})};const z={...(l.zusaetze||{})};
     if(v==="")delete z[code];else z[code]=+v;
     l.zusaetze=z;L[id]=l;setStammdaten({...sd,loehne:L});};
   // Cahier §6 + Wortlaut 37 : le Zusatz se règle PAR CODE, dans l'app.
-  const setZusatz=(code,v)=>{const Z={...(sd.funktionsZusaetze||{})};
+  const setZusatz=(code,v)=>{if(lohnSperre)return;const Z={...(sd.funktionsZusaetze||{})};
     if(v==="")delete Z[code];else Z[code]=+v;
     setStammdaten({...sd,funktionsZusaetze:Z});};
   // Bloc 2.2/2.5 : Vertragsart et Lohnsteuerklasse — par Mitarbeiter, dans l'app.
-  const setMa=(id,patch)=>setStammdaten({...sd,
-    mitarbeiter:sd.mitarbeiter.map(x=>x.id===id?{...x,...patch}:x)});
+  const setMa=(id,patch)=>{if(lohnSperre)return;setStammdaten({...sd,
+    mitarbeiter:sd.mitarbeiter.map(x=>x.id===id?{...x,...patch}:x)});};
   // Bloc 12 : « Tous les volumes doivent rester configurables » — les
   // Monatsstunden je Vertragsart sind nur DEFAULTS ; leer = Katalogwert,
   // das AZK-Soll folgt sofort der Einstellung.
-  const setVolumen=(id,v)=>{const V={...(sd.vertragStunden||{})};
+  const setVolumen=(id,v)=>{if(lohnSperre)return;const V={...(sd.vertragStunden||{})};
     if(v==="")delete V[id];else V[id]=+v;
     setStammdaten({...sd,vertragStunden:V});};
   const volumenVon=(v)=>{const e=+((sd.vertragStunden||{})[v.id]);
@@ -13974,14 +14085,14 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
   // `journal` se tait quand vorher===nachher ; un orphelin vide (`{}`, mesuré
   // dans le magasin du 16.08) doit malgré tout laisser sa trace, d'où l'appel
   // direct à `logEreignis`.
-  const waiseEntfernen=async(id)=>{const{L,satz,feste,zus}=waiseZeile(id);
+  const waiseEntfernen=async(id)=>{if(lohnSperre)return;const{L,satz,feste,zus}=waiseZeile(id);
     if(!await frage({titel:tt("Wirklich löschen?"),text:id,
       // 04.09.2026, règle (1) : le mot exigé rendait le geste volontaire, mais
       // la boîte ne DISAIT pas que le taux ne revient pas. Elle le dit.
       details:`${satz}${feste?` · ${feste}× €/h`:""}${zus?` · ±${zus}`:""}\n${tt("Dieser Schritt ist unwiderruflich.")}`,
       wort:tt("LÖSCHEN")}))return;
-    const Lo={...(sd.loehne||{})};delete Lo[id];
-    setStammdaten({...sd,loehne:Lo});
+    const sdF=sdRef.current||sd;const Lo={...(sdF.loehne||{})};delete Lo[id];
+    setStammdaten({...sdF,loehne:Lo});
     // 03.09.2026 (14 h) — le code passe au SOULIGNÉ. Il portait des ESPACES
     // (« verwaister stundenlohn entfernt »), seul de son espèce parmi les 296
     // autres codes du dépôt : un code de journal est une CLÉ (filtre d'écran,
@@ -13992,14 +14103,14 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
     logEreignis({domaene:"lohn",aktion:"verwaister_stundenlohn_entfernt",ref:{id},
       vorher:satz,nachher:null,
       details:{id,std:L.std??null,feste,zusaetze:zus}}).catch(()=>{});};
-  return(<>
+  return(<>{lohnSperre&&<div className="hint" role="note" data-anker="loehne-nur-lesen" style={{marginBottom:10}}>🔒 {lohnSperre} — {tt("Nur lesen — dein Profil darf die Stundensätze sehen, aber nicht ändern. Die Felder sind gesperrt, weil der Server jede Eingabe hier ablehnen würde.")}</div>}
     <Sec n="+€" t="FUNKTIONSZUSATZ (€/H) — AUSGANGSWERT, KEIN ALLGEMEINER FALL"
       sub="Der Zusatz hängt am MITARBEITER, nicht an der Funktion allein: er wird für jeden einzeln eingestellt (unten, Spalte ± je Mitarbeiter). Was hier steht, ist nur der AUSGANGSWERT für die, bei denen nichts Eigenes hinterlegt ist. UP, Krank, Urlaub und Feiertag erhalten NIE einen Zusatz — nackter Grundlohn.">
       <div className="table-scroll"><table className="tbl loehne">
         <thead><tr>{FUNKTIONEN.map(f=><th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}</tr></thead>
         <tbody><tr>{FUNKTIONEN.map(f=>{const code=f.split(" ")[0];
           // 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`.
-          return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
+          return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5" disabled={!!lohnSperre}
             value={(sd.funktionsZusaetze||{})[code]??""} placeholder="0"
             {...spur(`gz|${code}`,"funktions_zusatz_ausgangswert_geaendert",{funktion:f,einheit:"EUR/h"})}
             onChange={e=>setZusatz(code,e.target.value)}/></td>);})}</tr>
@@ -14016,7 +14127,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
       <div className="table-scroll"><table className="tbl loehne">
         <thead><tr>{VERTRAGSARTEN.map(v=><th key={v.id} className="r" title={v.label}>{v.label.split(" ")[0]}<small>{v.label.split(" ").slice(1).join(" ")}</small></th>)}</tr></thead>
         {/* 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`. */}
-        <tbody><tr>{VERTRAGSARTEN.map(v=>(<td key={v.id} className="r"><input className="inp cell lohn" type="number" step="1" min="1"
+        <tbody><tr>{VERTRAGSARTEN.map(v=>(<td key={v.id} className="r"><input className="inp cell lohn" type="number" step="1" min="1" disabled={!!lohnSperre}
           value={(sd.vertragStunden||{})[v.id]??""} placeholder={String(v.stunden)}
           {...spur(`vol|${v.id}`,"vertragsvolumen_geaendert",{vertragsart:v.label,einheit:"h/Monat"})}
           onChange={e=>setVolumen(v.id,e.target.value)}/></td>))}</tr></tbody>
@@ -14045,7 +14156,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
               onClick={()=>setZOffen(zOffen===m.id?null:m.id)}>± {tt("Zusätze")}</button>
             {L.zusaetze&&Object.keys(L.zusaetze).length>0&&<span className="wchip blue" title={tt("hat eigene Zusätze")}>±{Object.keys(L.zusaetze).length}</span>}
           </td>
-            <td><JosanWahl className="inp cell w-vertrag" value={m.vertrag||""}
+            <td><JosanWahl className="inp cell w-vertrag" disabled={!!lohnSperre} value={m.vertrag||""}
               onChange={e=>{journal("vertragsart_geaendert",{mitarbeiter:m.name},m.vertrag,e.target.value);
                 setMa(m.id,{vertrag:e.target.value||undefined});}}>
               <option value="">{tt("— kein Vertrag —")}</option>
@@ -14053,7 +14164,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
             {/* n°102 : les six classes portent leur libellé légal (§38b EStG) —
                 la largeur est BORNÉE (classe stkl), le libellé complet vit
                 dans le title et le menu déroulant. */}
-            <td className="r"><JosanWahl className="inp cell stkl" title={steuerklasseLabel(m.steuerklasse)||tt("Lohnsteuerklasse 1–6 (§38b EStG)")} value={m.steuerklasse||""}
+            <td className="r"><JosanWahl className="inp cell stkl" disabled={!!lohnSperre} title={steuerklasseLabel(m.steuerklasse)||tt("Lohnsteuerklasse 1–6 (§38b EStG)")} value={m.steuerklasse||""}
               onChange={e=>{journal("steuerklasse_geaendert",{mitarbeiter:m.name},
                 m.steuerklasse,e.target.value);
                 setMa(m.id,{steuerklasse:e.target.value?+e.target.value:undefined});}}>
@@ -14062,7 +14173,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
             {/* n282 : la colonne UZ est retiree — il n y a plus qu un regime,
                 et il ne se regle plus (Wortlaut 154). */}
             {/* 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`. */}
-            <td className="r"><input className="inp cell lohn" type="number" step="0.5" value={L.std??""}
+            <td className="r"><input className="inp cell lohn" type="number" step="0.5" disabled={!!lohnSperre} value={L.std??""}
               placeholder="—" {...spur(`std|${m.id}`,"grundlohn_geaendert",{mitarbeiter:m.name,einheit:"EUR/h"})}
               onChange={e=>setLohnSatz(m.id,"std",e.target.value)}/></td>
             {/* n°133 : un champ vide HÉRITE (Grundlohn + Funktions-Zusatz) — et
@@ -14106,7 +14217,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
                   :`${eurKurz(h.satz)} €/h · ${eurKurz(h.grund)} € ${tt("geerbt")}`
                     +(h.zusatz?` ${h.zusatz<0?"−":"+"} ${eurKurz(Math.abs(h.zusatz))} € ${tt(h.zusatzQuelle==="eigen"?"eigen":"Ausgangswert")}`:"");
               // 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`.
-              return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
+              return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5" disabled={!!lohnSperre}
                 value={L[f]??""} placeholder={erbt!=null?eurKurz(erbt):"·"}
                 title={titel}
                 {...spur(`fn|${m.id}|${f}`,"fester_stundensatz_geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"})}
@@ -14116,7 +14227,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
               ± {tt("Zusätze dieses Mitarbeiters (€/h) — leer = Ausgangswert oben")}:</td>
             {FUNKTIONEN.map(f=>{const code=f.split(" ")[0];
               // 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`.
-              return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
+              return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5" disabled={!!lohnSperre}
                 value={(L.zusaetze||{})[code]??""} placeholder={String((sd.funktionsZusaetze||{})[code]??"·")}
                 {...spur(`zu|${m.id}|${code}`,"funktions_zusatz_geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"})}
                 onChange={e=>setMaZusatz(m.id,code,e.target.value)}/></td>);})}
@@ -14138,7 +14249,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
             <td className="r fns">{satz}</td>
             <td className="r fns">{feste?`${feste}× €/h`:"—"}</td>
             <td className="r fns">{zus?`±${zus}`:"—"}</td>
-            <td className="r no-print"><button className="edp-del" onClick={()=>waiseEntfernen(id)}>{tt("Entfernen")}</button></td></tr>);})}
+            <td className="r no-print"><button className="edp-del" disabled={!!lohnSperre} title={lohnSperre||undefined} onClick={()=>waiseEntfernen(id)}>{tt("Entfernen")}</button></td></tr>);})}
         </tbody></table></div></Sec>}</>);}
 // ============================================================
 //  01.10.2026 · I1 (update 10, Wortlaut 219) — CE QUE CETTE ENTRÉE FAIT, ET
@@ -14225,15 +14336,15 @@ function lnName(baustelle,dd,fname){
 //  `nurLesen` vaut `false` par défaut : un appelant qui ne le passe pas
 //  retrouve EXACTEMENT l'écran d'hier. Le montage de la vue `ln` le passe.
 // ============================================================
-function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drole,nurLesen=false,onDossier=null}){
+function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drole,nurLesen=false,onDossier=null}){
   const[seg,setSeg]=useState("woche");
-  const[seen,setSeen]=useState(new Set());
+  const[seen,setSeen]=useState(new Set());const lnMonatZu=useZentraleMonatssperre(wochenMonate(week&&week.monday));const lnMonatVonTag=(d)=>{const dd=(week&&week.monday&&d!=null)?dayDate(week.monday,d):null;return dd?monthKey(dd):"";};
   // Le motif de la lecture seule, pour CETTE ligne. `ungelesen` n'est pas
   // deviné ici : la phrase courte suffit tant que la pièce n'a pas été
   // comptée, et le dossier, lui, compte pour de bon.
-  const lesegrund=(r)=>klassischNurLesen({weekTag:week&&week.tag,bi:r&&r.bi,d:r&&r.d,ungelesen:0}).grund;
+  const weekTag=week&&week.tag;const lesegrund=(r)=>klassischNurLesen({weekTag:week&&week.tag,bi:r&&r.bi,d:r&&r.d,ungelesen:0}).grund;
   // Le refus qui parle, posé en tête de chacune des sept écritures.
-  const nurLesenStop=(r)=>{if(!nurLesen)return false;toast(tt(lesegrund(r)),"warn");return true;};
+  const lnMonatStop=(r)=>{const motiv=zentralesMonatsUrteil(lnMonatVonTag(r&&r.d),lnMonatZu);if(motiv){toast(motiv,"err");return true;}return false;};const nurLesenStop=(r)=>{if(!nurLesen)return lnMonatStop(r);toast(tt(lesegrund(r)),"warn");return true;};
   // Le lien vers le dossier : `klassischNurLesen().ziel` porte la vue, la
   // semaine, le Kasten, le jour ET `unteransicht:"dossier"` — c'est ce
   // dernier champ qui ouvre l'onglet, pas seulement l'écran.
@@ -14299,7 +14410,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
   // ÉCRITURE ① — la plus basse. Elle porte la garde elle-même, et pas
   // seulement ses appelants : une septième porte ajoutée demain passerait
   // par ici sans y penser.
-  const setRec=(bi,d,rec)=>{if(nurLesenStop({bi,d}))return;
+  const setRec=(bi,d,rec)=>{if(lnMonatStop({bi,d}))return;if(nurLesenStop({bi,d}))return;
     setLnState({...lnState,[lnKey(week.tag,bi,d)]:rec});};
   const lnNotify=(r,ok,motiv)=>{const wer=(r.rec&&r.rec.wer)||r.sak||(r.team[0]&&r.team[0].name);
     const m=wer&&maByName(data.stammdaten,wer);if(!m)return;
@@ -14310,9 +14421,9 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     setMsgs([...msgs,{id:uid(),maId:m.id,name:m.name,from:"dispo",von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"LN-Management",topic:"ln",
       text,ts:new Date().toISOString(),rd:true,rm:false}]);};
   // ÉCRITURE ② — « per WhatsApp erhalten ».
-  const waErhalten=(r)=>{if(nurLesenStop(r))return;
+  const waErhalten=(r)=>{if(lnMonatStop(r))return;if(nurLesenStop(r))return;
     setRec(r.bi,r.d,{st:"whatsapp",wer:(r.rec&&r.rec.wer)||"",ts:new Date().toISOString()});
-    updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln="X";});
+    updateWeek(weekTag,w=>{w.blocks[r.bi].days[r.d].ln="X";});
     lnNotify(r,true);
     lnLog(r,"ln_erhalten");
     toast(tt("LN als per WhatsApp erhalten markiert ✓"));};
@@ -14414,14 +14525,14 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
         sprache:(m&&m.sprache)||"de"});
       if(res&&res.ln)setLnState(res.ln);
       // Le crochet du jour retombe : le LN n'est plus acquis.
-      updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln="";});
+      updateWeek(weekTag,w=>{w.blocks[r.bi].days[r.d].ln="";});
       toast(tt("Akzeptanz zurückgenommen — der LN ist wieder zu prüfen."));
     }catch(err){toast(err&&err.message?err.message:schreibFehlerText(err),"err");}};
   const setStatus=(r,st)=>{
     // ÉCRITURE ③ — le <select> du statut. Il porte la garde AVANT les deux
     // renvois vers `akzeptanzZurueck` : reprendre une acceptation est la plus
     // lourde des écritures de cet écran.
-    if(nurLesenStop(r))return;
+    if(lnMonatStop(r))return;if(nurLesenStop(r))return;
     // LE CHEMIN MUET EST FERMÉ : sortir de « geprüft », c'est défaire une
     // décision, et cela ne se fait que par la porte qui parle.
     if(r.rec&&r.rec.st==="geprueft"&&st!=="geprueft"){
@@ -14453,29 +14564,29 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     //  ne retire pas l'entrée du menu, on la fait passer PAR LA PORTE QUI
     //  PARLE. Une seule décision, un seul chemin.
     // ============================================================
-    if(st==="abgelehnt"){ablehnen(r).catch(e=>console.warn("[ln] ablehnen",e));return;}
-    if(!st){const n={...lnState};delete n[lnKey(week.tag,r.bi,r.d)];setLnState(n);
-      updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln="";});toast(tt("Status gesetzt: fehlt"));return;}
+    if(st==="abgelehnt"){ablehnen(r).catch(e=>console.warn("[ln] ablehnen",e));return;}if(lnMonatStop({bi:r.bi,d:r.d}))return;
+    if(!st){if(nurLesenStop({bi:r.bi,d:r.d}))return;lnLog(r,"ln_entfernt");setLnState(p=>{const n={...(p||{})};delete n[lnKey(week.tag,r.bi,r.d)];return n;});
+      updateWeek(weekTag,w=>{w.blocks[r.bi].days[r.d].ln="";});toast(tt("Status gesetzt: fehlt"));return;}
     const rec={...(r.rec&&r.rec.st!=="excel"?r.rec:{}),st,wer:(r.rec&&r.rec.wer)||"",
       ts:new Date().toISOString(),pruefer:DROLE_LABEL[drole]||"LN"};
     // « abgelehnt » ne passe plus ici (voir le bloc S06 ci-dessus) : le motif
     // inventé et ses trois branches sont partis avec le chemin muet.
     setRec(r.bi,r.d,rec);
-    updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln=(st==="geprueft"||st==="whatsapp")?"X":"";});
+    updateWeek(weekTag,w=>{w.blocks[r.bi].days[r.d].ln=(st==="geprueft"||st==="whatsapp")?"X":"";});
     if(st==="geprueft"||st==="whatsapp")lnNotify(r,true);
     if(st==="geprueft")lnLog(r,"ln_akzeptiert");
     else if(st==="whatsapp")lnLog(r,"ln_erhalten");
     toast(tt("LN-Status gespeichert"));};
   // ÉCRITURE ④ — « ✓ geprüft ».
-  const pruefen=(r)=>{if(nurLesenStop(r))return;
+  const pruefen=(r)=>{if(lnMonatStop(r))return;if(nurLesenStop(r))return;
     if(lnMustRead(r))return toast("Bitte zuerst den Nachweis öffnen","warn");setRec(r.bi,r.d,{...(r.rec||{}),st:"geprueft",pruefTs:new Date().toISOString(),pruefer:DROLE_LABEL[drole]||"LN"});
-    updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln="X";});
+    updateWeek(weekTag,w=>{w.blocks[r.bi].days[r.d].ln="X";});
     lnNotify(r,true);
     lnLog(r,"ln_akzeptiert");
     toast(tt("LN geprüft — LN-Haken gesetzt"));};
   // ÉCRITURE ⑤ — « ablehnen ». La garde passe AVANT la question : on ne
   // demande pas un motif pour un geste qu'on refusera ensuite.
-  const ablehnen=async(r)=>{if(nurLesenStop(r))return;
+  const ablehnen=async(r)=>{if(lnMonatStop(r))return;if(nurLesenStop(r))return;
     if(lnMustRead(r))return toast("Bitte zuerst den Nachweis öffnen","warn");
     // Le prompt proposait « unleserlich / unvollständig » PRÉ-REMPLI : valider
     // sans lire accusait le déposant d'un défaut qu'on n'avait pas constaté.
@@ -14497,13 +14608,13 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     const motiv=a.text;
     const anzahl=lnAblehnungZaehlen(r,motiv);
     setRec(r.bi,r.d,{...(r.rec||{}),st:"abgelehnt",motiv,anzahlAblehnungen:anzahl,pruefTs:new Date().toISOString()});
-    updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln="";});
+    updateWeek(weekTag,w=>{w.blocks[r.bi].days[r.d].ln="";});
     lnNotify(r,false,motiv);
     lnLog(r,"ln_abgelehnt",motiv);
     toast(tt("Abgelehnt — Uploader informiert"));};
-  const download=async(r)=>{if(!r.rec||!r.rec.fileId)return;setSeen(s=>new Set(s).add(lnKey(week.tag,r.bi,r.d)));
+  const download=async(r)=>{if(!r.rec||!r.rec.fileId)return;
     const f=await getFile(r.rec.fileId);
-    if(!f)return toast(tt("Datei nicht gefunden (evtl. freigegeben)"),"err");
+    if(!f)return toast(tt("Datei nicht gefunden (evtl. freigegeben)"),"err");setSeen(s=>new Set(s).add(lnKey(week.tag,r.bi,r.d)));
     downloadDataUrl(lnName(r.title,r.dd,f.name),f.data);};
   // S06 (KONF2) : on n'annonce que ce qu'on peut envoyer. Une ligne sans
   // Sakra NI équipe nommée (celles que la table montre depuis aujourd'hui,
@@ -14547,8 +14658,8 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
   // ÉCRITURE ⑦ — les deux hakens « LN setzen ✓ » et « RE setzen ✓ ». Elles
   // touchent le PLAN, pas `state:ln` : le motif reste le même, et la ligne
   // vient de `b.block`/`b.tag` (les `BD` ne portent ni `bi` ni `d`).
-  const setFlag=(b,flag,val)=>{if(nurLesenStop({bi:b&&b.block,d:b&&b.tag}))return;
-    updateWeek(wi,w=>{w.blocks[b.block].days[b.tag][flag]=val?"X":"";});};
+  const setFlag=(b,flag,val)=>{if(lnMonatStop({bi:b&&b.block,d:b&&b.tag}))return;if(nurLesenStop({bi:b&&b.block,d:b&&b.tag}))return;
+    updateWeek(weekTag,w=>{w.blocks[b.block].days[b.tag][flag]=val?"X":"";});};
   return(<div>
     <div className="plan-toolbar no-print">
       <div className="seg2">
@@ -14648,7 +14759,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     {seg==="verlauf"&&<Sec n="⟲" t={`LN-VERLAUF — ALLE WOCHEN (${verlauf.length})`}>
       {verlauf.length?<div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Woche")}</th><th>{tt("Tag")}</th><th>{tt("Baustelle")}</th><th>{tt("Status")}</th><th>{tt("von")}</th><th/></tr></thead>
-        <tbody>{verlauf.sort((a,b)=>b.tag.localeCompare(a.tag)).map((v,i)=>(<tr key={i}>
+        <tbody>{verlauf.slice().sort((a,b)=>String(montagVonWeekTag(b.tag)||b.tag).localeCompare(String(montagVonWeekTag(a.tag)||a.tag))).map((v,i)=>(<tr key={i}>
           <td className="mono">{v.tag}</td><td>{tt(DAYS_S[v.d])} {v.dd?dateLabel(v.dd):""}</td>
           <td className="b">{v.title}</td><td>{stChip(v.rec)}</td>
           <td className="fns">{v.rec.wer||""}</td>
@@ -14811,22 +14922,22 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
     if(!await frage({titel:tt("LN-Dateien endgültig löschen?"),
       text:`${list.length} ${tt("Datei(en) der Woche")} ${tag}`,
       details:tt("Status & Namen bleiben erhalten."),wort:tt("LÖSCHEN")}))return;
-    const ns={...lnState};
-    for(const x of list){await sSet("file:"+x.rec.fileId,null);
-      ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:new Date().toISOString()};}
-    setLnState(ns);toast(`Woche ${tag}: Speicher freigegeben`);};
+    const ns={};let fehler=null;
+    try{for(const x of list){await sSet("file:"+x.rec.fileId,null);
+      ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:new Date().toISOString()};}}catch(e){fehler=e;}
+    setLnState(p=>({...(p||{}),...ns}));if(fehler)toast(tt("Nicht gespeichert")+": "+((fehler&&fehler.message)||String(fehler)),"err");else toast(`Woche ${tag}: Speicher freigegeben`);};
   const freigebenAU=async()=>{if(!auAlt.length)return;
     if(!await frage({titel:tt("AU-Dateien endgültig löschen?"),text:`${auAlt.length} ${tt("Datei(en)")}`,
       details:tt("Anträge & Entscheidungen bleiben.")+"\n"+tt("Dieser Schritt ist unwiderruflich."),wort:tt("LÖSCHEN")}))return;
-    for(const a of auAlt)await sSet("file:"+a.fileId,null);
-    setAntraege(antraege.map(a=>a.fileId?{...a,fileId:null,freigegeben:true}:a));
-    toast(tt("AU-Dateien freigegeben"));};
+    const weg=new Set();let fehlerAU=null;
+    try{for(const a of auAlt){await sSet("file:"+a.fileId,null);weg.add(a.id);}}catch(e){fehlerAU=e;}
+    setAntraege(p=>(p||[]).map(a=>weg.has(a.id)?{...a,fileId:null,freigegeben:true}:a));if(fehlerAU)toast(tt("Nicht gespeichert")+": "+((fehlerAU&&fehlerAU.message)||String(fehlerAU)),"err");else toast(tt("AU-Dateien freigegeben"));};
   const freigebenLohn=async()=>{if(!lohnD.length)return;
     if(!await frage({titel:tt("Lohnabrechnungs-Dateien endgültig löschen?"),text:`${lohnD.length} ${tt("Datei(en)")}`,
       details:tt("Einträge bleiben sichtbar.")+"\n"+tt("Dieser Schritt ist unwiderruflich."),wort:tt("LÖSCHEN")}))return;
-    for(const l of lohnD)await sSet("file:"+l.fileId,null);
-    setLohn(lohn.map(l=>l.fileId?{...l,fileId:null,freigegeben:true}:l));
-    toast(tt("Lohn-Dateien freigegeben"));};
+    const wegL=new Set();let fehlerL=null;
+    try{for(const l of lohnD){await sSet("file:"+l.fileId,null);wegL.add(l.id);}}catch(e){fehlerL=e;}
+    setLohn(p=>(p||[]).map(l=>wegL.has(l.id)?{...l,fileId:null,freigegeben:true}:l));if(fehlerL)toast(tt("Nicht gespeichert")+": "+((fehlerL&&fehlerL.message)||String(fehlerL)),"err");else toast(tt("Lohn-Dateien freigegeben"));};
   // Tout supprimer d'un coup (uploads reçus visibles pour ce rôle)
   const freigebenAlle=async()=>{const lnAll=Object.values(wochenLN).flat();
     const n=lnAll.length+(vollzugriff?auAlt.length+lohnD.length:0);
@@ -14906,23 +15017,23 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
 // traitement (Statistiker & co n'ont pas la vue) gardent la v1 seule.
 function KraftstoffFuelView(props){
   const{drole,account,dispoProfiles}=props;
-  const kann=["master","chefin","kraftstoff"].includes(drole||"");
+  const kann=["master","chefin","kraftstoff"].includes(drole||"");const siehtLeitstand=ansichtenVon(drole||"").includes("fuel");
   // Wortlaut 17.07 (a) : l'Auswertung est DYNAMIQUE — elle lit les Anfragen
   // genehmigt du repository (même query que le Leitstand, invalidée à chaque
   // Freigabe → la Wochen-Tabelle s'actualise sans recharger).
-  const lt=useLeitstand({enabled:kann});
-  const[seg,setSeg]=useState(kann?"leitstand":"v1");
+  const lt=useLeitstand({enabled:siehtLeitstand});
+  const[seg,setSeg]=useState(siehtLeitstand?"leitstand":"v1");
   // Wortlaut 18.07 §111 : le Kraftstoff-Manager zuordnet les Tankbelege à une
   // Baustelle DANS SON Leitstand (manuel/auto/pauschal). Cibles = Baustellenkästen
   // de toutes les semaines ; la Zuordnung persiste dans le sidecar PARTAGÉ
   // state:tankbelegzuordnung (même repository que le LN-Management, une seule source).
-  const tbZuordnungQ=useQuery({queryKey:TANKBELEG_ZUORDNUNG_QK,queryFn:()=>lnManagementRepository.tankbelegZuordnungList(),enabled:kann});
+  const tbZuordnungQ=useQuery({queryKey:TANKBELEG_ZUORDNUNG_QK,queryFn:()=>lnManagementRepository.tankbelegZuordnungList(),enabled:siehtLeitstand});
   const weeksAlle=props.data&&props.data.weeks;
   const kaesten=useMemo(()=>baustellenkaesten(weeksAlle),[weeksAlle]);
   // Konzept FG §16 : le Kraftstoff-Manager VOIT lui-même les équipes
   // validées à N véhicules qui déposent plus de N demandes — sans attendre
   // que l'Einsatzleitung ouvre son propre écran.
-  const fgKfQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste(),enabled:kann});
+  const fgKfQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste(),enabled:siehtLeitstand});
   const fgKonflikte=useMemo(()=>{
     const anfragen=(lt.anfragen||[])
       .filter(a=>!["abgelehnt","storniert"].includes(String(a&&a.status||"").toLowerCase()))
@@ -14938,10 +15049,10 @@ function KraftstoffFuelView(props){
       .filter(a=>a.datum&&a.baustelle);
     return kraftstoffKonflikte(fgKfQ.data||[],anfragen);
   },[lt.anfragen,weeksAlle,fgKfQ.data]);
-  if(!kann)return<KraftstoffView {...props}/>;
+  if(!siehtLeitstand)return<KraftstoffView {...props}/>;
   const wer=(dispoProfiles&&account&&(dispoProfiles[emLow(account.email)]||{}).name)||tt(DROLE_LABEL[drole]||"Kraftstoff");
   const tbZuordnen=async(belegId,baustelleKey,baustelle,note)=>{
-    await lnManagementRepository.tankbelegZuordnen({belegId,baustelleKey,baustelle,note,akteur:wer});
+    try{await lnManagementRepository.tankbelegZuordnen({belegId,baustelleKey,baustelle,note,akteur:wer});}catch(e){props.toast&&props.toast(tt(String((e&&e.message)||e)),"err");return;}
     tbZuordnungQ.refetch();
     queryClient.invalidateQueries({queryKey:["kraftstoff"]});
     queryClient.invalidateQueries({queryKey:["ln","fuelreq"]});
@@ -14955,7 +15066,7 @@ function KraftstoffFuelView(props){
       details:tt("Der Tankbeleg zählt danach nicht mehr zu dieser Baustelle. Die Kosten verschwinden aus ihrer Auswertung. Der Beleg selbst bleibt erhalten und kann neu zugeordnet werden."),
       gefahr:true,okLabel:tt("Zuordnung aufheben"),eingabe:{label:tt("Grund"),pflicht:true}});
     if(!a||!a.ok)return;
-    await lnManagementRepository.tankbelegAufheben({belegId,baustelle,akteur:wer,grund:String(a.text||"").trim()});
+    try{await lnManagementRepository.tankbelegAufheben({belegId,baustelle,akteur:wer,grund:String(a.text||"").trim()});}catch(e){props.toast&&props.toast(tt(String((e&&e.message)||e)),"err");return;}
     tbZuordnungQ.refetch();
     queryClient.invalidateQueries({queryKey:["kraftstoff"]});
     queryClient.invalidateQueries({queryKey:["ln","fuelreq"]});
@@ -14987,7 +15098,7 @@ function KraftstoffFuelView(props){
       schreibRechte={(props.data.stammdaten||{}).schreibrechte||null}
       /* Clauses 416 et 419 : les domiciles des Mitarbeiter, depart du trajet estime. */
       mitarbeiter={(props.data.stammdaten||{}).mitarbeiter||[]}
-      kaesten={kaesten} zuordnung={tbZuordnungQ.data||{}} onZuordnen={tbZuordnen} onAufheben={tbAufheben}/>}
+      kaesten={kaesten} zuordnung={tbZuordnungQ.data||{}} onZuordnen={kann?tbZuordnen:undefined} onAufheben={kann?tbAufheben:undefined}/>}
     {seg==="v1"&&<KraftstoffView {...props} anfragen={lt.anfragen} onBeleg={()=>setSeg("leitstand")}/>}
   </div>);
 }
@@ -15047,7 +15158,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
   const sd=data.stammdaten;
   const[seg,setSeg]=useState("woche");
   const[busyW,setBusyW]=useState("");
-  const months=useMemo(()=>[...new Set(data.weeks.map(w=>{const m=revDate(w.monday);return m?monthKey(m):null;}).filter(Boolean))].sort(),[data]);
+  const months=useMemo(()=>[...new Set(data.weeks.flatMap(w=>wochenMonate(w.monday)))].sort(),[data]);
   const[selM,setSelM]=useState(months[months.length-1]||monthKey(new Date()));
   useEffect(()=>{if(months.length&&!months.includes(selM))setSelM(months[months.length-1]);},[months.join("|")]);
   // Carnet d'adresses des chantiers (toutes les semaines) — pour un km plus précis, réutilisé chaque semaine.
@@ -15112,8 +15223,8 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
   const wkBericht=(wt)=>{const w=data.weeks.find(x=>x.tag===wt);const rec=fuelwk[wt];
     if(!rec)return null;
     const m=w?revDate(w.monday):null;const kw=m?isoWeek(m):"?";
-    const i=data.weeks.findIndex(x=>x.tag===wt);
-    const prev=i>0?fuelwk[data.weeks[i-1].tag]:null;
+    const mPrev=m?new Date(m.getTime()):null;if(mPrev)mPrev.setDate(mPrev.getDate()-7);
+    const prev=mPrev?(fuelwk[weekTagFor(mPrev)]||null):null;
     const cmp=prev&&prev.eur>0?Math.round((rec.eur-prev.eur)/prev.eur*100):null;
     // 03.09.2026 — Q23 (finition) : LE RAPPORT DE SEMAINE DIT SON/SES MOIS.
     // Le total KW ne change pas — c'est bien la semaine qu'on rapporte — mais
@@ -15182,7 +15293,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
     </div>
     {seg==="woche"&&(week?<div className="fuel-cols">
       <FuelSec week={week} sd={sd} drole={drole} setStammdaten={setStammdaten} anfragen={anfragen}/>
-      <MitAutoRecap weeks={data.weeks} anfragen={anfragen} startIso={isoDay(revDate(week.monday))} onBeleg={onBeleg}/></div>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
+      <MitAutoRecap weeks={data.weeks} anfragen={anfragen} startIso={berlinTag(week.monday)} onBeleg={onBeleg}/></div>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
     {seg==="verlauf"&&<>
     {(()=>{const pg=fuelPrognose(data,fuelwk,week&&week.tag);if(!pg)return null;
       const ist=pg.ist;return(<Sec n="⛽" t="KRAFTSTOFF-PROGNOSE — LAUFENDE WOCHE"
@@ -15330,9 +15441,9 @@ function MatVerfolgungStandalone({data,toast,account,dispoProfiles,drole,matDeep
   return <MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter}
     wer={werName} toast={toast} openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={onMatDeepConsumed} admin={istAdmin(drole)}
     drole={drole} darfStorno={darfSchreiben("material",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null)}
-    onPlanMengeAendern={(v,menge)=>{if(!updateWeek||v?.wi==null)return;updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>;
+    onPlanMengeAendern={async(v,menge)=>{if(!updateWeek||v?.wi==null)return;const motiv=await zentralerMonatsStopp(matMonatVonRef(data.weeks,v.wi,v.bi,v.mi));if(motiv){toast(motiv,"err");return;}updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>;
 }
-function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoProfiles,drole,matDeepId,matDeepUnit,onMatDeepConsumed}){
+function MaterialView({data,week,updateWeek,msgs,setMsgs,toast,account,dispoProfiles,drole,matDeepId,matDeepUnit,onMatDeepConsumed}){
   const[seg,setSeg]=useState(matDeepId?"verfolgung":"woche");
   // Deep-link ?mat=<id> : bascule sur l'onglet Verfolgung dès l'arrivée.
   useEffect(()=>{if(matDeepId)setSeg("verfolgung");},[matDeepId]);
@@ -15416,7 +15527,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
   // UEBERFAELLIG d'un cote et pas de l'autre, au meme instant. Une seule
   // horloge : l'instant reel, memorise sur les memes dependances que les
   // memos qui le lisent (pas un new Date() par render, qui casserait le cache).
-  const heute=useMemo(()=>new Date(),[mat.inventar,mat.bewegungen,data.weeks]);
+  const[uhrTick,setUhrTick]=useState(0);useEffect(()=>{const t=setInterval(()=>setUhrTick(x=>x+1),60000);return()=>clearInterval(t);},[]);const heute=useMemo(()=>new Date(),[mat.inventar,mat.bewegungen,data.weeks,uhrTick]);
   const radar=useMemo(()=>offeneRueckgaben(mat.inventar,mat.bewegungen,data.weeks,heute).filter(r=>r.ueberfaellig),[mat.inventar,mat.bewegungen,data.weeks,heute]);
   // Correction 18.07 : Bestand & Radar = VRAI inventaire du Lager (sidecar
   // state:material), suivi en TEMPS RÉEL en croisant l'inventaire avec le
@@ -15448,7 +15559,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     const{tage,team}=teamUndTage(b);
     const historie=[];
     for(const w of data.weeks||[]){
-      if(!w||(week&&w.tag===week.tag))continue;   // la semaine en cours ne se prédit pas elle-même
+      if(!w||(week&&w.tag===week.tag))continue;if(week&&String(w.monday||"")>=String(week.monday||""))continue;   // ni la semaine en cours, ni les suivantes
       for(const hb of w.blocks||[]){
         const ht=(hb.titles||[]).find(Boolean)||"";
         if(!ht||normName(ht)!==normName(titel))continue;
@@ -15469,7 +15580,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
   // d'acheter. Apres un succes la clef retombe.
   const invRufRef=useRef(null);
   const invRuf=()=>(invRufRef.current=invRufRef.current||("r-"+Math.random().toString(36).slice(2,12)+"-"+Date.now().toString(36)));
-  const invSpeichern=async()=>{try{await mat.inventarSpeichern({...invForm,clientRequestId:invRuf()});toast("✓ "+tt("Artikel gespeichert"));invRufRef.current=null;setInvForm(null);}catch(e){toast(tt(e.message),"err");}};
+  const invSpeichern=async()=>{try{await mat.inventarSpeichern({...invForm,clientRequestId:invRuf(),rolle:drole||"",schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});toast("✓ "+tt("Artikel gespeichert"));invRufRef.current=null;setInvForm(null);}catch(e){toast(tt(e.message),"err");}};
   // n°391 (29.08) — LA BOÎTE NOMME SA CIBLE ET CE QU'ELLE EMPORTE.
   // Elle ne disait que « Artikel wirklich aus dem Inventar entfernen? » dans
   // un tableau de 25 corbeilles identiques. La portée se calcule AVANT la
@@ -15500,7 +15611,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
       details:zeilen.join("\n"),gefahr:true,okLabel:tt("OK, löschen"),
       eingabe:{label:tt("Grund der Löschung (wird protokolliert)"),pflicht:true}});
     if(!rep||!rep.ok)return;
-    await mat.inventarLoeschen(r.id,rep.text,verlaufAkteur()?.name||"Material");toast(tt("Artikel entfernt"));};
+    try{await mat.inventarLoeschen(r.id,rep.text,verlaufAkteur()?.name||"Material");toast(tt("Artikel entfernt"));}catch(e){toast(tt(String((e&&e.message)||e)),"err");}};
   // Aperçu intégré (DateiVorschau) — les navigateurs bloquent la navigation
   // vers une data:-URL (onglet blanc) → jamais de window.open ici.
   const[matVorschau,setMatVorschau]=useState(null);
@@ -15508,8 +15619,8 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     try{const f=await getFile(v.fotoId);if(!f||!f.data)return toast(tt("Datei nicht gefunden"),"err");
       setMatVorschau({...f,name:f.name||v.fotoName||"Material-Rueckgabe"});}
     catch{toast(tt("Datei konnte nicht geöffnet werden"),"err");}};
-  const mut=(fn)=>updateWeek(wi,fn);
-  const setPlanMaterial=(bi,mi,f,v)=>mut(w=>{const m=w.blocks[bi].mat[mi];m[f]=v;
+  const weekTag=week&&week.tag;const matMonatZu=useZentraleMonatssperre(wochenMonate(week&&week.monday));const matTagVon=(bi,mi)=>{const z=week&&week.blocks&&week.blocks[bi]&&week.blocks[bi].mat&&week.blocks[bi].mat[mi];return z?(z.tag??0):null;};const matMonatUrteil=(tage)=>{for(const t of (Array.isArray(tage)?tage:[tage])){const dd=(week&&week.monday&&t!=null)?dayDate(week.monday,t):null;const u=dd?zentralesMonatsUrteil(monthKey(dd),matMonatZu):"";if(u)return u;}return"";};const mutStumm=(fn,...tage)=>{if(matMonatUrteil(tage))return;updateWeek(weekTag,fn);};const mut=(fn,...tage)=>{const motiv=matMonatUrteil(tage);if(motiv){toast(motiv,"err");return;}updateWeek(weekTag,fn);};
+  const setPlanMaterial=(bi,mi,f,v)=>mutStumm(w=>{const m=w.blocks[bi].mat[mi];m[f]=v;
     if(f==="name"){const a=mat.inventar.find(x=>clean(x.name).toLowerCase()===clean(v).toLowerCase());m.artikelId=a?a.id:"";}
     // ============================================================
     //  UPDATE 15 · 29.09.2026 (clause 220) — LA MÊME PORTE QUE LE WOCHENPLAN.
@@ -15522,7 +15633,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     //  CHAQUE frappe, pas seulement sur le champ Box, parce que c'est le champ
     //  `name` qui décide ce qu'est la ligne.
     // ============================================================
-    w.blocks[bi].mat[mi]=matNormalisieren(m);});
+    w.blocks[bi].mat[mi]=matNormalisieren(m);},matTagVon(bi,mi));
   const total=week?week.blocks.reduce((s,b)=>s+b.mat.length,0):0;
   const planBloecke=useMemo(()=>!week?[]:week.blocks.map((b,bi)=>{
     const tage=[];(b.days||[]).forEach((d,i)=>{if(d&&(tagGeplant(d))||(b.titles||[])[i])tage.push(i);});
@@ -15550,7 +15661,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
         <button className={seg==="verfolgung"?"on":""} onClick={()=>setSeg("verfolgung")}>📷 {tt("QR-Verfolgung")}</button>
         {/* Konzept Optimierung 08.08 §6 : l'état RÉEL, la réutilisation et
             ce que le matériel coûte pour rien. */}
-        <button className={seg==="lage"?"on":""} onClick={()=>setSeg("lage")}>📉 {tt("Lage & Analyse")}</button></div>
+        <button className={seg==="lage"?"on":""} onClick={()=>setSeg("lage")}>📉 {tt("Lage & Analyse")}</button><button className={seg==="abgleich"?"on":""} data-anker="mat-volet-abgleich" onClick={()=>setSeg("abgleich")}>⚖️ {tt("Lager-Abgleich")}</button></div>
       {seg==="woche"&&week&&<div className="conf-pill">📦 {total} {tt("Positionen ·")} {weekLabel(week)}</div>}
     </div>
     {/* §6.5 — la cascade se voit AUSSI là où l'on planifie : c'est en
@@ -15561,14 +15672,14 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
       <button className="linkbtn no-print" style={{marginLeft:8}}
         onClick={()=>setSeg("bestand")}>{tt("Was mit jeder Position passiert")}</button>
     </div>}
-    {seg==="woche"&&engpass.length>0&&<section className="mat-engpass" data-anker="material-engpass-avant-einsatz"><div className="mat-engpass-h"><span className="mat-engpass-ic">!</span><div>
+    {seg==="abgleich"&&<LagerAbgleich mat={mat} weeks={data.weeks} updateWeek={updateWeek} kannSchreiben={kannMaterial} now={heute} toast={toast}/>}{seg==="woche"&&engpass.length>0&&<section className="mat-engpass" data-anker="material-engpass-avant-einsatz"><div className="mat-engpass-h"><span className="mat-engpass-ic">!</span><div>
       <b>{tt("Materialprüfung vor Einsatz erforderlich")}</b><small>{tt("Der aktuelle Lagerbestand reicht für die folgenden Planungen nicht vollständig aus.")}</small></div></div>
       {/* 08.10.2026 · Wortlaut 457 : « Rien dans l app ne doit etre long a caise des donnés ». Une ligne par
           matériel (le nom, ce qui manque), le détail au dépli ; la liste défile dans sa borne
           (bloc WORTLAUT 442 et 443 de styles.js), l en-tête reste au-dessus. */}
       <div className="mat-engpass-grid" data-anker="mat.engpass.liste">{engpass.map((e,i)=><details key={i} className="mat-engpass-card" data-anker="mat.engpass.position">
-        <summary className="mat-engpass-zeile"><b>{e.name}</b><span className="mat-engpass-kurz">{e.imBestand?`${tt("fehlt")} ${e.fehlt}`:tt("nicht im Lagerbestand angelegt")}</span></summary>
-        <span>🚧 {e.baustelle} · {tt("geplant")} {e.benoetigt} · {e.imBestand?`${tt("verfügbar")} ${e.imLager} · ${tt("fehlt")} ${e.fehlt}`:tt("nicht im Lagerbestand angelegt")}</span></details>)}</div></section>}
+        <summary className="mat-engpass-zeile"><b>{e.name}</b><span className="mat-engpass-kurz">{engpassKurz(e,tt)}</span></summary>
+        <span>{engpassDetail(e,tt)}</span></details>)}</div></section>}
     {seg==="woche"&&(week?<>
     {planBloecke.map(({b,bi},anzeigeIndex)=>{const title=b.titles.find(Boolean)||("Baustelle "+(anzeigeIndex+1));
       return(<Sec key={bi} anker="mat.baustelle" n={String(anzeigeIndex+1).padStart(2,"0")} t={title.toUpperCase()}
@@ -15579,22 +15690,22 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
               ligne à l'autre casserait l'alignement ; c'est la CELLULE qui
               reste vide hors ATWS. Même choix qu'au Wochenplan. */}
           <thead><tr><th>{tt("Tag · Datum")}</th><th>{tt("Material")}</th><th>{tt("Menge")}</th><th>{tt("Box")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th/></tr></thead>
-          <tbody>{b.mat.map((m,mi)=>{const auto=materialPlanStatus(m,title,mat.inventar,mat.bewegungen,mat.rueckgaben);return(<tr key={mi} data-anker="mat.position">
-            <td style={{whiteSpace:"nowrap"}}><JosanWahl className="inp cell" disabled={!kannMaterial} value={m.tag??0} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].tag=+e.target.value;})}>
+          <tbody>{b.mat.map((m,mi)=>{const auto=materialPlanStatus(m,title,mat.inventar,mat.bewegungen,mat.rueckgaben);const matZu=matMonatUrteil(matTagVon(bi,mi));return(<tr key={mi} data-anker="mat.position" title={matZu||undefined}>
+            <td style={{whiteSpace:"nowrap"}}><JosanWahl className="inp cell" disabled={!kannMaterial||!!matZu} value={m.tag??0} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].tag=+e.target.value;},m.tag??0,+e.target.value)}>
               {DAYS_S.map((d,i)=><option key={i} value={i}>{d}</option>)}</JosanWahl>
               <span className="fns" style={{marginLeft:6,fontSize:"var(--fs-xs)"}}>{(()=>{const dd=dayDate(week.monday,m.tag??0);return dd?dateLabel(dd):"";})()}</span></td>
-            <td><StabilesFeld className="inp cell" readOnly={!kannMaterial} list={`material-stammdaten-${bi}`} value={m.name||""} placeholder={tt("Material")} onChange={e=>setPlanMaterial(bi,mi,"name",e.target.value)}/></td>
+            <td><StabilesFeld className="inp cell" readOnly={!kannMaterial||!!matZu} list={`material-stammdaten-${bi}`} value={m.name||""} placeholder={tt("Material")} onChange={e=>setPlanMaterial(bi,mi,"name",e.target.value)}/></td>
             {/* UPDATE 15 : la CELLULE dit la position entière — « 130 m · 4 Box ».
                 Le mot vient de l'écran (`tt("Box")`, cinq langues) : `matAnzeige`
                 reste pure et ne tire pas i18n.js dans lib/. La légende
                 n'apparaît que pour un ATWS ; ailleurs elle répéterait mot pour
                 mot les champs d'à côté. */}
-            <td><StabilesFeld className="inp cell mat-mg" readOnly={!kannMaterial} value={m.menge??""} placeholder={tt("Mg.")} onChange={e=>setPlanMaterial(bi,mi,"menge",e.target.value)}/>
+            <td><StabilesFeld className="inp cell mat-mg" readOnly={!kannMaterial||!!matZu} value={m.menge??""} placeholder={tt("Mg.")} onChange={e=>setPlanMaterial(bi,mi,"menge",e.target.value)}/>
               {istAtws(m)&&matAnzeige(m,{boxWort:tt("Box")})&&<span className="fns">{matAnzeige(m,{boxWort:tt("Box")})}</span>}</td>
             {/* UPDATE 15 : le champ n'EXISTE que pour un ATWS. Hors ATWS la
                 cellule est vide — pas un « 0 » grisé : zéro Box est un fait,
                 l'absence est une question (n°450). */}
-            <td>{istAtws(m)?<StabilesFeld className="inp cell mat-mg" inputMode="numeric" readOnly={!kannMaterial} value={m.boxen??""} placeholder={tt("Box")} onChange={e=>setPlanMaterial(bi,mi,"boxen",e.target.value)}/>:null}</td>
+            <td>{istAtws(m)?<StabilesFeld className="inp cell mat-mg" inputMode="numeric" readOnly={!kannMaterial||!!matZu} value={m.boxen??""} placeholder={tt("Box")} onChange={e=>setPlanMaterial(bi,mi,"boxen",e.target.value)}/>:null}</td>
             {/* n°141 : DIRE D'OÙ VIENT LE STATUT AUTOMATIQUE — l'écran du
                 Wochenplan le fait depuis toujours (« QR · bei Mitarbeiter ») ;
                 celui-ci, qui porte le MÊME réglage, affichait « Automatisch:
@@ -15606,20 +15717,20 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
                 le texte du fichier, que la valeur sélectionnée porte bien le
                 choix HUMAIN (`m.status`) et non le statut deviné. Le verrou
                 d'écriture se pose APRÈS, il n'a rien à dire sur la provenance. */}
-            <td><JosanWahl className="inp cell" value={m.status||""} data-anker="mat.position-status" disabled={!kannMaterial} onChange={e=>setPlanMaterial(bi,mi,"status",e.target.value)}>
+            <td><JosanWahl className="inp cell" value={m.status||""} data-anker="mat.position-status" disabled={!kannMaterial||!!matZu} onChange={e=>setPlanMaterial(bi,mi,"status",e.target.value)}>
               <option value="">{tt("Automatisch")}: {tt(auto.status)}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</JosanWahl>
               {!m.status&&<span className="fns">{tt("QR ·")} {tt(auto.status)}</span>}</td>
-            <td><StabilesFeld className="inp cell" readOnly={!kannMaterial} value={m.standort||""} placeholder={auto.standort||tt("Standort")} onChange={e=>setPlanMaterial(bi,mi,"standort",e.target.value)}/></td>
+            <td><StabilesFeld className="inp cell" readOnly={!kannMaterial||!!matZu} value={m.standort||""} placeholder={auto.standort||tt("Standort")} onChange={e=>setPlanMaterial(bi,mi,"standort",e.target.value)}/></td>
             {/* 04.09.2026, règle (1) — A1-38, deuxième porte (Materialplanung). */}
             <td>{kannMaterial&&<button className="edp-del" title={tt("Position löschen")} onClick={async()=>{
               if(!await frage({titel:tt("Position löschen?"),
                 text:[clean(m.name)||tt("(ohne Namen)"),m.menge?`${m.menge} ${m.einheit||""}`.trim():""].filter(Boolean).join(" · "),
                 details:tt("Die Zeile verschwindet aus der Planung dieses Tages."),
                 gefahr:true,okLabel:tt("Ja, löschen")}))return;
-              mut(w=>{w.blocks[bi].mat.splice(mi,1);});}}>{tt("×")}</button>}</td>
+              mut(w=>{const z=w.blocks[bi]&&w.blocks[bi].mat&&w.blocks[bi].mat[mi];if(!z||clean(z.name)!==clean(m.name)){toast(tt("Der Plan hat sich geändert — bitte erneut versuchen."),"warn");return;}w.blocks[bi].mat.splice(mi,1);},m.tag??0);}}>{tt("×")}</button>}</td>
           </tr>);})}</tbody></table><datalist id={`material-stammdaten-${bi}`}>{mat.inventar.map(a=><option key={a.id} value={a.name}>{a.gruppe||matKategorieLabel(a.kategorie)}</option>)}</datalist></div>:<Empty>{tt("Kein Material erfasst.")}</Empty>}
         <div className="kf-lt-akt no-print" style={{marginTop:10}}>
-          {kannMaterial&&<button className="btn-addp" data-anker="mat.position-neu" onClick={()=>mut(w=>{w.blocks[bi].mat.push({tag:0,artikelId:"",name:"",menge:"",status:"",standort:""});})}>{tt("+ Material")}</button>}
+          {kannMaterial&&<button className="btn-addp" data-anker="mat.position-neu" onClick={()=>mut(w=>{w.blocks[bi].mat.push({tag:0,artikelId:"",name:"",menge:"",status:"",standort:""});},0)}>{tt("+ Material")}</button>}
           {/* §6.1 — ce que les fois précédentes sur CETTE Baustelle disent
               du besoin d'aujourd'hui. Proposition, jamais imposition. */}
           <button className="btn-ghost sm" onClick={()=>setBedarfBi(bedarfBi===bi?null:bi)}>
@@ -15636,7 +15747,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
                   Une porte à moitié fermée ne garde rien. */}
               {kannMaterial&&neu.length>0&&<button className="btn-ghost sm" onClick={()=>{
                 mut(w=>{neu.forEach(v=>w.blocks[bi].mat.push({tag:0,artikelId:v.artikelId||"",
-                  name:v.name,menge:String(v.menge),status:"",standort:""}));});
+                  name:v.name,menge:String(v.menge),status:"",standort:""}));},0);
                 setBedarfBi(null);}}>{tt("alle übernehmen")}</button>}
             </div>
             {!vs.length&&<div className="hint">{tt("Diese Baustelle wurde noch nie mit Material geplant — es gibt nichts, woraus sich etwas ableiten ließe.")}</div>}
@@ -15648,7 +15759,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
                 <span className="grow" />
                 {kannMaterial&&<button className="linkbtn no-print" onClick={()=>mut(w=>{
                   w.blocks[bi].mat.push({tag:0,artikelId:v.artikelId||"",name:v.name,
-                    menge:String(v.menge),status:"",standort:""});})}>+ {tt("übernehmen")}</button>}
+                    menge:String(v.menge),status:"",standort:""});},0)}>+ {tt("übernehmen")}</button>}
               </div>))}
           </div>);})()}
         <MatTeamMsg week={week} bi={bi} title={title} data={data} msgs={msgs} setMsgs={setMsgs} toast={toast}/>
@@ -15682,13 +15793,13 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     {seg==="verfolgung"&&<MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} wer={werName} toast={toast}
       openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={onMatDeepConsumed} admin={istAdmin(drole)}
       drole={drole} darfStorno={darfSchreiben("material",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null)}
-      onPlanMengeAendern={(v,menge)=>{if(v?.wi==null)return;updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>}
+      onPlanMengeAendern={async(v,menge)=>{if(v?.wi==null)return;const motiv=await zentralerMonatsStopp(matMonatVonRef(data.weeks,v.wi,v.bi,v.mi));if(motiv){toast(motiv,"err");return;}updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>}
     {/* §6 — les positions qui sont DEHORS (Verlauf) + le stock du Lager.
         Le prix et l'ancienneté viennent de l'inventaire : sans eux,
         l'analyse rendrait des quantités sans valeur. */}
     {seg==="lage"&&<MaterialLage
       positionen={planVerlauf.filter(v=>DRAUSSEN_STATUS.includes(clean(v.status))||clean(v.status)==="defekt")
-        .map(v=>{const a=(mat.inventar||[]).find(x=>normName(x.name)===normName(v.artikel||v.name));
+        .map(v=>{const a=artikelZuName(v.artikel||v.name,mat.inventar,v.artikelId).artikel;
           return{artikelId:a&&a.id,name:v.artikel||v.name,menge:v.menge,status:v.status,
             baustelle:v.baustelle,preisCt:a?Math.round((+a.preis||0)*100):0,
             // L'ancienneté se comptait depuis le LUNDI de la semaine du plan :
@@ -15848,7 +15959,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
           celles qui demandent un geste humain se distinguent des autres.
           Rien n'est effacé — le Verlauf reste. */}
       {stornoMat.length>0&&(()=>{const k=stornoKaskade(stornoMat.map(v=>({...v,
-          kostenCt:Math.round((+((mat.inventar||[]).find(a=>normName(a.name)===normName(v.name))||{}).preis||0)
+          kostenCt:Math.round((+(artikelZuName(v.name,mat.inventar,v.artikelId).artikel||{}).preis||0)
             *(mengeZahl(v.menge)||0)*100)})));
         return(<div className="warn-gross mat-storno-warn" role="alert">
         <div className="mat-storno-warn-kopf">🚨 <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMat.length})</b> — {tt(k.text)}</div>
@@ -15865,8 +15976,8 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
                 dehors se reprend là où les mouvements se bookent. */}
             {v.neueLage==="verfuegbar"
               ?<button className="linkbtn no-print" title={tt("Diese Planposition entfernen — der Bedarf besteht nicht mehr")}
-                 onClick={async()=>{if(!await frage({titel:tt("Position entfernen?"),text:`${v.name} · ${v.baustelle}`}))return;
-                   updateWeek(v.wi,w=>{w.blocks[v.bi].mat.splice(v.mi,1);});}}>
+                 onClick={async()=>{const motiv=await zentralerMonatsStopp(matMonatVonRef(data.weeks,v.wi,v.bi,v.mi));if(motiv){toast(motiv,"err");return;}if(!await frage({titel:tt("Position entfernen?"),text:`${v.name} · ${v.baustelle}`}))return;
+                   updateWeek(v.wi,w=>{const z=w.blocks[v.bi]&&w.blocks[v.bi].mat&&w.blocks[v.bi].mat[v.mi];if(!z||clean(z.name)!==clean(v.name)){toast(tt("Der Plan hat sich geändert — bitte erneut versuchen."),"warn");return;}w.blocks[v.bi].mat.splice(v.mi,1);});}}>
                  {tt("Position entfernen")}</button>
               :<button className="linkbtn no-print" title={tt("Rückgabe dort erfassen, wo die Bewegungen gebucht werden")}
                  onClick={()=>setSeg("verfolgung")}>{tt("Rückgabe erfassen")}</button>}
@@ -16015,15 +16126,15 @@ function printEinsatzplan(week,sagen){
       +(sp2.durchgehend?"":" ("+sp2.anzahl+" "+tt("Tage")+")")+"</span>":"";
     const days=act.map(d=>{const D=b.days[d];
       const team=(b.pers||[]).map(p=>p.perDay[d]).filter(pd=>(pd.gemeldet||pd.abgerechnet||pd.funktion));
-      const rows=team.map(pd=>"<tr><td>"+(funktionAnzeige(pd.funktion,pd.zweitfunktion)||"—")+"</td><td>"+(pd.gemeldet||"—")+"</td><td>"+(pd.abgerechnet||"<i style=color:#9AA5B2>wie gemeldet</i>")+"</td><td class=c>"+(isX(pd.auto)?"🚗":"")+"</td></tr>").join("");
+      const rows=team.map(pd=>"<tr><td>"+esc(funktionAnzeige(pd.funktion,pd.zweitfunktion)||"—")+"</td><td>"+esc(pd.gemeldet||"—")+"</td><td>"+(pd.abgerechnet?esc(pd.abgerechnet):"<i style=color:#9AA5B2>wie gemeldet</i>")+"</td><td class=c>"+(isX(pd.auto)?"🚗":"")+"</td></tr>").join("");
       // n°64 : dans le plan imprimé/exporté, une URL de carte de 200 caractères
       // faisait exploser la ligne. Le texte reste, le lien devient un mot.
       const tpT=treffpunktTeile(D.tp);
-      const tpTxt=[tpT.text,tpT.url?`<a href="${tpT.url}">🗺 ${treffpunktLinkLabel(tpT.host)}</a>`:""].filter(Boolean).join(" ");
-      const logi=[tpTxt?"📍 "+tpTxt:"",D.ap?"👤 "+D.ap:""].filter(Boolean).join(" &nbsp;·&nbsp; ");
-      return "<div class=kd><div class=kdh><b>"+tt(DAYS[d])+"</b> <span>"+[D.uhrzeit,D.kunde,D.anr].filter(Boolean).join(" · ")+"</span>"+(D.status?" <span class=stt>"+D.status+"</span>":"")+"</div>"+(logi?"<div class=logi>"+logi+"</div>":"")+(rows?"<table class=tm><thead><tr><th>Funktion</th><th>Gemeldet als</th><th>Abgerechnet als</th><th class=c>🚗</th></tr></thead><tbody>"+rows+"</tbody></table>":"")+"</div>";
+      const tpU=sichereUrl(tpT.url);const tpTxt=[esc(tpT.text),tpU?`<a href="${tpU}">🗺 ${esc(treffpunktLinkLabel(tpT.host))}</a>`:""].filter(Boolean).join(" ");
+      const logi=[tpTxt?"📍 "+tpTxt:"",D.ap?"👤 "+esc(D.ap):""].filter(Boolean).join(" &nbsp;·&nbsp; ");
+      return "<div class=kd><div class=kdh><b>"+tt(DAYS[d])+"</b> <span>"+[D.uhrzeit,D.kunde,D.anr].filter(Boolean).map(esc).join(" · ")+"</span>"+(D.status?" <span class=stt>"+esc(D.status)+"</span>":"")+"</div>"+(logi?"<div class=logi>"+logi+"</div>":"")+(rows?"<table class=tm><thead><tr><th>Funktion</th><th>Gemeldet als</th><th>Abgerechnet als</th><th class=c>🚗</th></tr></thead><tbody>"+rows+"</tbody></table>":"")+"</div>";
     }).join("");
-    return "<div class=k><div class=kh><span class=kn>"+title+"</span>"+span+"</div>"+days+"</div>";
+    return "<div class=k><div class=kh><span class=kn>"+esc(title)+"</span>"+span+"</div>"+days+"</div>";
   }).join("");
   const now=new Date().toLocaleDateString(activeLocale());
   const html="<!doctype html><html lang=de><head><meta charset=utf-8><title>Einsatzplan KW "+kw+"</title><style>"
@@ -16067,7 +16178,7 @@ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null){
   const all=allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt&&gleicherName(e.name,name)&&monthKey(e.date)===mk).sort((a,b)=>a.date-b.date);
   const maK=maByName(sd,name);
   const kl=(kategorien&&kategorien.length&&maK)?kategorienLohn(sd,maK,kategorien):null;
-  const katSum=(kl&&kl.betrag)||0;
+  const katSum=kl?geldLinie(Object.values(kl.je).filter(k=>k.summe>0).reduce((s,k)=>s+k.summe,0)):0;
   if(!all.length&&!(katSum>0)){dire(tt("Keine Einsätze für")+" "+name+" "+tt("in")+" "+monthLabel(mk)+".");return;}
   const eF=(n)=>(n||0).toLocaleString(activeLocale(),{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
   const hF=(min)=>((min||0)/60).toLocaleString(activeLocale(),{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -16084,7 +16195,7 @@ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null){
     const uz=(L.ist&&L.von&&L.bis)?(L.von+"-"+L.bis):(e.uhrzeit||"—");
     // n°230 : sur la fiche REMISE au salarie, le total d une ligne est la somme
     // de ce que cette ligne imprime — il additionnera lui-meme, a la main.
-    return "<tr><td>"+dateLabel(e.date)+" · <b>"+(e.baustelle||"—")+"</b></td><td>"+(funktionAnzeige(e.funktion,e.zweitfunktion)||"—")+"</td><td class=r>"+uz+"</td><td class=r>"+hF(L.net)+"</td><td class=r>"+(L.rate?eF(L.rate):"—")+"</td><td class=r>"+eF(geldLinie(L.grund))+"</td><td class=r>"+zt+"</td><td class=r b>"+eF(einsatzAnzeigeTotal(L))+"</td></tr>";
+    return "<tr><td>"+dateLabel(e.date)+" · <b>"+(e.baustelle||"—")+"</b></td><td>"+esc(funktionAnzeige(e.funktion,e.zweitfunktion)||"—")+"</td><td class=r>"+uz+"</td><td class=r>"+hF(L.net)+"</td><td class=r>"+(L.rate?eF(L.rate):"—")+"</td><td class=r>"+eF(geldLinie(L.grund))+"</td><td class=r>"+zt+"</td><td class=r b>"+eF(einsatzAnzeigeTotal(L))+"</td></tr>";
   }).join("");
   // n°230 : la fiche remise au salarie applique la MEME regle que la porte de
   // la paie et que le Stundenzettel — chaque ligne de Zuschlag du mois arrondie
@@ -16094,7 +16205,7 @@ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null){
   for(const k of Object.keys(zuAgg))zuAgg[k]=geldLinie(zuAgg[k]);
   grund=geldLinie(grund);
   zusum=geldLinie(Object.values(zuAgg).reduce((s,v)=>s+v,0));
-  brutto=geldLinie(grund+zusum);
+  brutto=geldLinie(grund+zusum);const mi8=mindestJeTag(all.map(e=>({date:e.date,L:lohnVoll(sd,e,e.date,bef.istFuer(e))})),{name});const mindest8=geldLinie(mi8.eur); // 22.10, ordre de Wilfrid : le plancher de 8 h, par journée — la carte des Sonderfaelle répond par le drapeau de module
   const zuBreak=Object.entries(zuAgg).map(([n,v])=>"<div class=srow><span>"+n+"</span><span>"+eF(v)+"</span></div>").join("");
   const now=new Date().toLocaleDateString(activeLocale());
   const html="<!doctype html><html lang=de><head><meta charset=utf-8><title>Lohnabrechnung "+name+" "+mk+"</title><style>"
@@ -16110,14 +16221,14 @@ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null){
     +".foot{margin-top:24px;padding-top:12px;border-top:1px solid #E3E7ED;font-size:9px;color:#76828F;line-height:1.5}@media print{body{padding:0}@page{margin:13mm}}"
     +"</style></head><body>"
     +"<div class=head><div class=bl><img class=logo src=\""+LOGO+"\"><div class=brand>JOSAN<small>BAHNBETRIEB</small></div></div><div class=doc><h1>Lohnabrechnung</h1><div>"+monthLabel(mk)+"</div></div></div>"
-    +"<div class=meta><div><span>Mitarbeiter</span><b>"+name+"</b></div><div><span>Zeitraum</span><b>"+monthLabel(mk)+"</b></div><div><span>Einsätze</span><b>"+all.length+"</b></div><div><span>Netto-Stunden</span><b>"+hF(neth)+" h</b></div></div>"
+    +"<div class=meta><div><span>Mitarbeiter</span><b>"+esc(name)+"</b></div><div><span>Zeitraum</span><b>"+monthLabel(mk)+"</b></div><div><span>Einsätze</span><b>"+all.length+"</b></div><div><span>Netto-Stunden</span><b>"+hF(neth)+" h</b></div></div>"
     +"<table><thead><tr><th>Datum · Baustelle</th><th>Funktion</th><th class=r>Uhrzeit</th><th class=r>Netto h</th><th class=r>Satz</th><th class=r>Grundlohn</th><th class=r>Zuschläge</th><th class=r>Gesamt</th></tr></thead><tbody>"
     +trs+"<tr class=tot><td colspan=5>Summe "+monthLabel(mk)+"</td><td class=r>"+eF(grund)+"</td><td class=r>"+eF(zusum)+"</td><td class=r>"+eF(brutto)+"</td></tr></tbody></table>"
     +"<div class=sum><div class='srow h'><span>Abrechnung</span><span></span></div><div class=srow><span>Grundlohn</span><span>"+eF(grund)+"</span></div>"+zuBreak+"<div class=srow><span><b>Zuschläge gesamt</b></span><span><b>"+eF(zusum)+"</b></span></div>"
-    // n°225 : une ligne par catégorie PAYÉE (heures × Grundlohn nu) — le
-    // « Brutto gesamt » redevient la somme de ce que la boîte énumère.
+    // n°225 : une ligne par catégorie PAYÉE (heures × Grundlohn nu) — le « Brutto gesamt » redevient la somme de ce que la boîte énumère (le plancher de 8 h y entre aussi, 22.10).
     +(kl?Object.values(kl.je).filter(k=>k.summe>0).map(k=>"<div class=srow><span>"+k.kuerzel+" "+hF(k.stunden*60)+" h</span><span>"+eF(k.summe)+"</span></div>").join(""):"")
-    +"<div class='srow big'><span>Brutto gesamt</span><span>"+eF(brutto+katSum)+"</span></div></div>"
+    +(mindest8?"<div class=srow><span>Mindestvergütung 8 h (Aufstockung) "+hF(mi8.minuten)+" h</span><span>"+eF(mindest8)+"</span></div>":"")
+    +"<div class='srow big'><span>Brutto gesamt</span><span>"+eF(geldLinie(brutto+katSum+mindest8))+"</span></div></div>"
     // UPDATE 1 · 29.09.2026 (clause 219) : « La règle de paie de la fonction
     // primaire reste jusqu'à décision explicite ; elle s'affiche sur le
     // bulletin et le Nachweis. » Sans combinaison en vigueur, `kombiLohnHinweis`
@@ -16212,7 +16323,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const lohnMonateMitDaten=useMemo(()=>[...new Set(monatsQuelle.map(e=>monthKey(e.date)))].sort(),[monatsQuelle]);
   const months=useMemo(()=>monatsLeiste(lohnMonateMitDaten,new Date()),[lohnMonateMitDaten]);
   const[mk,setMk]=useState(()=>{const c=monthKey(new Date());return lohnMonateMitDaten.includes(c)?c:(lohnMonateMitDaten[lohnMonateMitDaten.length-1]||c);});
-  useEffect(()=>{if(months.length&&!months.includes(mk))setMk(months[months.length-1]);},[months.join("|")]);
+  useEffect(()=>{if(months.length&&!months.includes(mk))setMk(months[months.length-1]);},[months.join("|")]);const lohnMonatZu=useZentraleMonatssperre(mk);const lohnMonatSperrMotiv=zentralesMonatsUrteil(mk,lohnMonatZu);const lohnMonatZentralZu=!!lohnMonatSperrMotiv;
   // ============================================================
   //  29.09.2026 · Z4 — LES SEMAINES QUI TOUCHENT LE MOIS AFFICHÉ.
   //
@@ -16240,7 +16351,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const[qMa,setQMa]=useState("");
   const passtMa=(n)=>!qMa||String(n||"").toLowerCase().includes(qMa.toLowerCase());
   const mi=months.indexOf(mk);
-  const list=all.filter(e=>monthKey(e.date)===mk&&(!nurOk||e.status==="Erfolgreich"||e.status==="Ausfallschicht bezahlt"));
+  const list=all.filter(e=>monthKey(e.date)===mk&&(!nurOk||statusWirkung(e.status).lohn));
   // ============================================================
   //  06.09.2026 · S34 (CONFIRMATION KONF2, 2e PASSE) — CE QUE CETTE TABLE
   //  TAISAIT, ET C'EST DE L'ARGENT.
@@ -16347,7 +16458,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   //  `namensSchluessel`, comme `LohnBereich.jsx:346` — le n°321 veut la clé
   //  des deux côtés du pont.
   // ============================================================
-  const kf=useLohnKonfig();
+  const kf=useLohnKonfig();const sfall=useLohnSonderfaelle(); // 22.10 : la carte des Sonderfaelle du plancher de 8 h, lue par la porte
   const kfg=useMemo(()=>normLohnKonfig(kf.konfig),[kf.konfig]);
   const katsJeMa=useMemo(()=>{
     const map=new Map();
@@ -16360,8 +16471,8 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     return map;
   },[sd,mk,antraege,vwLohn,all]);
   const einheit=useMemo(()=>lohnMonatEinheitlich({einsaetze:list,sd,konfig:kfg,ist,
-    monat:mk,statusMap:null,kategorienJeMa:katsJeMa,befund}),
-    [list,sd,kfg,ist,mk,katsJeMa,befund]);
+    monat:mk,statusMap:null,kategorienJeMa:katsJeMa,befund,sonderfaelle:sfall.karte}),
+    [list,sd,kfg,ist,mk,katsJeMa,befund,sfall.karte]);
   const rows=einheit.karte;
   // 01.10.2026 · I1 (update 10) — LE TOTAL EST LU, PLUS RECOMPOSÉ. Il venait
   // d'un `reduce` sur la carte : une seconde addition des mêmes lignes, qui
@@ -16372,7 +16483,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   // de « rien mesuré » ; la barre lit les mêmes cinq champs qu'avant.
   const tot=einheit.tot;
   const abM=lohnAb[mk]||{};
-  const toggleAb=(name)=>{const id=maByName(sd,name)?.id||name;
+  const toggleAb=(name)=>{const id=maByName(sd,name)?.id||name;if(!abM[id]&&!darfLohn("lohn_freigabe",drole||"",(sd&&sd.schreibrechte)||null))return toast(tt("Für diesen Bereich hast du kein Schreibrecht."),"warn");
     // AUDIT 06.08 (JOSAN-P1-047) — la case « abgerechnet » EST la libération du
     // salaire, par Mitarbeiter et par mois. Le §10 exige : « Son salaire ne
     // doit pas non plus pouvoir être libéré ou payé tant que la Verwaltung n'a
@@ -16382,7 +16493,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     // sans rien vérifier. Un texte rouge n'est pas un verrou.
     // DÉCOCHER reste permis : retirer une libération n'est pas en accorder une.
     if(!abM[id]){
-      const m=maByName(sd,name);
+      const m=maByName(sd,name);if(!m){toast(tt("Kein Stammdatensatz — Lohn nicht freigebbar"),"err");return;}
       // 11.09.2026 · PRÜFUNGSSCHEIN PAR FONCTION (ordre de Wilfrid) — cette case
       // jugeait encore le registre des fonctions à la date du JOUR (`nichtPlanbar`) :
       // un Schein HIB périmé le 30.09 fermait la paie d'un mois de Sipo. Elle juge
@@ -16523,7 +16634,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     const L=lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e));const o=m[t]=m[t]||{net:0,brutto:0,zu:0,n:0};
     // n°195 : meme regle pour le Verlauf par mois — les heures suivent ce qui
     // est paye, pas ce qui etait prevu.
-    o.n++;o.net+=L.net;o.brutto+=L.total;o.zu+=L.zu.sum;});
+    o.n++;o.net+=L.net;o.brutto+=L.total;o.zu+=L.zu.sum;(o.r8||(o.r8=[])).push({date:e.date,L});});Object.values(m).forEach(o=>{const mi=mindestJeTag(o.r8,{name:selMa,sonderfaelle:sfall.karte});if(mi.tage.length){o.mindest=mi.eur;o.brutto+=mi.eur;}delete o.r8;}); // 22.10, ordre de Wilfrid : le plancher de 8 h par journée — la semaine porte sa ligne
     // n°225 (TEST 45) : les catégories PAYÉES (UP/Krank/Urlaub/Feiertag)
     // entrent AUSSI dans ce Wochen-Verlauf — même pont (kategorienVerlauf →
     // kategorienAusDaten) et même moteur (kategorienLohn) que le Lohn-Monat
@@ -16538,8 +16649,8 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       const proWoche={};
       for(const k of kats){
         const d=new Date(String(k.datum)+"T00:00:00");if(isNaN(d))continue;
-        const w=data.weeks.find(x=>{const mo=revDate(x&&x.monday);
-          return mo&&d>=mo&&d<new Date(mo.getTime()+7*86400000);});
+        const w=wocheDesTages(data.weeks,d,x=>revDate(x&&x.monday));
+
         const mo=new Date(d);mo.setDate(mo.getDate()-((mo.getDay()+6)%7));
         const t=(w&&w.tag)||weekTagFor(mo);
         (proWoche[t]||(proWoche[t]=[])).push(k);}
@@ -16548,7 +16659,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
         if(!kl.stunden&&!Object.keys(kl.je).length)continue;
         const o=m[t]=m[t]||{net:0,brutto:0,zu:0,n:0};
         o.katStunden=kl.stunden;o.katBetrag=kl.betrag;o.brutto+=kl.betrag;}}
-    return m;},[maAll,sd,selMa,antraege,vwLohn,all,data.weeks]);
+    return m;},[maAll,sd,selMa,antraege,vwLohn,all,data.weeks,sfall.karte]);
   const maMonat=maAll.filter(e=>monthKey(e.date)===mk);
   // 05.09.2026 · DÉCISION 3 — les colonnes du mois sont les règles EN VIGUEUR
   // ce mois-là. Une règle datée du 01.10 n'ouvre pas une colonne vide dans le
@@ -16777,7 +16888,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
           <div key={i} className="drow"><span className="mono">{tt(DAYS_S[r.b.tag])} {dateLabel(r.dd)}</span>
             <span className="b w150">{r.b.name}</span><span className="grow fns">{r.b.kunde}</span>
             <span className="fns">{r.w.tag}</span>
-            <button className="linkbtn" onClick={()=>updateWeek(r.wi,w=>{w.blocks[r.b.block].days[r.b.tag].lo="X";})}>{tt("LO setzen ✓")}</button></div>))
+            <button className="linkbtn" disabled={!!(lohnAb[mk]||{}).zu||lohnMonatZentralZu} title={(lohnAb[mk]||{}).zu?tt("Monat abgeschlossen — keine Änderung möglich"):lohnMonatSperrMotiv} onClick={()=>{if((lohnAb[mk]||{}).zu)return;if(lohnMonatZentralZu){toast(lohnMonatSperrMotiv,"err");return;}updateWeek(r.wi,w=>{w.blocks[r.b.block].days[r.b.tag].lo="X";});}}>{tt("LO setzen ✓")}</button></div>))
           :<div className="okrow">{I.check}<span>{tt("Alle Tage des Monats sind LO-freigegeben.")}</span></div>;})()}
     </Sec>
     <div className="hint">{tt("Häkchen „abgerechnet“ = Monats-Abschluss je Mitarbeiter (gespeichert). Fehlende Stundenlöhne unter „Stundenlöhne“ ergänzen.")}</div></>}
@@ -16816,7 +16927,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
           {zuNames.map(z=><th key={z} className="r">{z.split(" ")[0]}</th>)}<th className="r">{tt("Gesamt")}</th></tr></thead>
         <tbody>{maMonat.sort((a,b)=>a.date-b.date).map((e,i)=>{const L=lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e));
           const zMap={};L.zu.list.forEach(z=>{zMap[z.name]=z;});
-          return(<tr key={i}><td className="b">{tt(DAYS_S[e.tag])} {dateLabel(e.date)} · <span className="fns">{e.baustelle}</span>{e.wirk.label&&<span className="wchip amber" style={{marginLeft:6}}>{tt(e.wirk.label)}</span>}</td>
+          return(<tr key={i}><td className="b">{tt(DAYS_S[e.tag])} {dateLabel(e.date)} · <span className="fns">{e.baustelle}</span>{e.wirk.label&&<span className="wchip amber" style={{marginLeft:6}}>{tt(e.wirk.label)}</span>}{(()=>{const tag8=isoDay(e.date);if(tag8<MINDEST_PFLICHT_AB)return null;const sf8=sfall.karte&&sfall.karte[`${namensSchluessel(selMa)}|${tag8}`];const darf8=darfSchreiben("lohn",drole||"",(sd&&sd.schreibrechte)||null);return(<>{sf8&&<span className="wchip amber" style={{marginLeft:6}} title={sf8.grund}>{tt("Sonderfall")}</span>}{darf8&&<button className="linkbtn" data-anker="lohn-monat-sonderfall" style={{marginLeft:6}} title={sf8?tt("Sonderfall aufheben"):tt("Sonderfall setzen")} onClick={async()=>{try{const a8=await frage({titel:sf8?tt("Sonderfall aufheben"):tt("Sonderfall setzen"),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true},okLabel:sf8?tt("Sonderfall aufheben"):tt("Sonderfall setzen")});if(!a8.ok)return;if(sf8){await sfall.aufheben({name:selMa,datum:tag8,grund:a8.text||""});}else{await sfall.setzen({name:selMa,maId:maByName(sd,selMa)?.id||null,datum:tag8,grund:a8.text||""});}}catch(f8){toast(tt(String((f8&&f8.message)||f8)),"err");}}}>{sf8?"⚑":"⚐"}</button>}</>);})()}</td>
             {/* n°195 : « JEDER EINSATZ MIT ZUSCHLAEGEN » — les heures d une
                 ligne de paie sont celles qui la paient. */}
             <td>{funktionAnzeige(e.funktion,e.zweitfunktion)||"—"}</td><td className="r mono">{(L.ist&&L.von&&L.bis)?`${L.von}-${L.bis}`:(e.uhrzeit||"—")} · {fmtH(L.net)}</td>
@@ -16827,10 +16938,10 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
             <td className="r b">{euro(einsatzAnzeigeTotal(L))}</td></tr>);})}
         <tr className="totrow2"><td className="b" colSpan="4">{tt("Summe")} {monthLabel(mk)}</td>
           <td className="r b">{euro(geldLinie(maMonat.reduce((s,e)=>s+lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e)).grund,0)))}</td>
-          {zuNames.map(z=><td key={z} className="r b">{(()=>{const s=maMonat.reduce((t,e)=>{const zz=lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e)).zu.list.find(x=>x.name===z);return t+(zz?zz.eur:0);},0);return s?euro(s):"–";})()}</td>)}
-          {/* n°230 : la Summe du mois additionne les TOTAUX AFFICHES de ses
-              lignes — sinon la derniere case contredit la colonne au-dessus. */}
+          {zuNames.map(z=><td key={z} className="r b">{(()=>{const s=maMonat.reduce((t,e)=>{const zz=lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e)).zu.list.find(x=>x.name===z);return t+(zz?geldLinie(zz.eur):0);},0);return s?euro(s):"–";})()}</td>)}
+          {/* n°230 : la Summe du mois additionne les TOTAUX AFFICHES de ses lignes — la ligne du plancher (22.10) s'ajoute dessous, à part. */}
           <td className="r pet">{euro(maMonat.reduce((s,e)=>s+einsatzAnzeigeTotal(lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e))),0))}</td></tr>
+        {(()=>{const mi8=mindestJeTag(maMonat.map(e=>({date:e.date,L:lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e))})),{name:selMa,sonderfaelle:sfall.karte});return(mi8.tage.length||mi8.sonder)?<tr className="totrow2"><td className="b" colSpan={5+zuNames.length}>⚐ {tt("Mindestvergütung 8 h (Aufstockung)")} · {fmtH(mi8.minuten)}{mi8.sonder?` · ${mi8.sonder}× ${tt("Sonderfall")}`:""}</td><td className="r pet">{euro(geldLinie(mi8.eur))}</td></tr>:null;})()}
         </tbody></table></div>:<Empty>{tt("In diesem Monat keine Einsätze für")} {selMa}.</Empty>}
     </Sec></>}
     {seg==="regeln"&&<ZuschlagConfig sd={sd} setStammdaten={setStammdaten}/>}
@@ -16845,7 +16956,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
         clôture du mois n avait aucun hôte. Elle se fait dans « Monat &
         Statistik » (MonatsAbschluss, mode « monat ») : cette porte y MÈNE,
         elle ne ferme rien elle-même, un mois se ferme avec sa photo. */}
-    {seg==="zeit"&&<Zeiterfassung wochen={zeitWochen} monat={mk} sicht="lohn"
+    {seg==="zeit"&&<Zeiterfassung wochen={zeitWochen} monat={mk} sicht="lohn" heute={isoDay(new Date())}
       onMonatAbschliessen={oeffneZiel?(m)=>{oeffneZiel({view:"monat",monat:m});}:null}
       drole={drole} schreibRechte={(sd&&sd.schreibrechte)||null}
       anwesen={anwesen!=null?anwesen:null} ist={ist!=null?ist:null}
@@ -16911,8 +17022,8 @@ function BstManuell({r,anrArr,F,setFin,toast,propagateNr,stornoNr,reSync,reQuell
     // fois. `propagateNr` écrit déjà la trace quand il trouve un Kasten à
     // marquer ; on ne complète que le cas où il ne journalise rien (pas de
     // numéro, ou aucun Kasten libre sur la période). Un acte, une ligne.
-    const n=clean(m.nr)?propagateNr(m.nr,anrArr[0]||"",m.von,m.bis,r.title,
-      {betrag:+m.betrag,zrVon:m.von,zrBis:m.bis}):0;
+    const n=clean(m.nr)?(anrArr.length?anrArr:[""]).reduce((s,an)=>s+propagateNr(m.nr,an||"",m.von,m.bis,r.title,
+      {betrag:+m.betrag,zrVon:m.von,zrBis:m.bis}),0):0;
     if(n===0)auditManuell&&auditManuell(r,{nr:clean(m.nr),betrag:+m.betrag,von:m.von,bis:m.bis});
     setOpenM(false);setM({...m,nr:"",betrag:""});
     toast(`${euro(+m.betrag)} für ${r.title} (${m.von} – ${m.bis}) erfasst${n>0?` — Nr. auf ${n} Kasten übertragen`:""}`);};
@@ -16929,7 +17040,7 @@ function BstManuell({r,anrArr,F,setFin,toast,propagateNr,stornoNr,reSync,reQuell
       <button className="linkbtn" onClick={add}>{tt("speichern ✓")}</button>
       <button className="linkbtn" style={{color:C.slate}} onClick={()=>setOpenM(false)}>{tt("abbrechen")}</button></span>}
   </div>);}
-function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist,toast,updateWeek}){
+function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist,toast,updateWeek,abschluss}){
   const sd=data.stammdaten;
   const F=normFin(fin);
   const[tab,setTab]=useState("baustellen");
@@ -17066,12 +17177,12 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   // sans lui le journal noterait l'attribution en perdant les euros (n°278).
   const propagateNr=(nrv,anr,von,bis,titel,opt)=>{if(!updateWeek||!clean(nrv))return 0;
     const ziele=kaestenFuerZeitraum(data,G.valid,{anr,von,bis,titel});
-    if(!ziele.length)return 0;
-    const proWoche={};ziele.forEach(z=>{(proWoche[z.wi]=proWoche[z.wi]||[]).push(z.bi);});
+    const offen=ziele.filter(z=>{if(opt&&opt.ausser&&z.wi===opt.ausser.wi&&z.bi===opt.ausser.bi)return false;const w0=data.weeks[z.wi];return !!w0&&!(abschluss&&abschluss[w0.tag]&&abschluss[w0.tag].abgerechnet);});if(!offen.length)return 0;
+    const proWoche={};offen.forEach(z=>{(proWoche[z.wi]=proWoche[z.wi]||[]).push(z.bi);});
     Object.entries(proWoche).forEach(([wiK,bis2])=>{updateWeek(+wiK,w=>{
       bis2.forEach(bi=>{if(w.blocks[bi])w.blocks[bi].rechnr=clean(nrv);});});});
-    auditZuordnung(ziele,clean(nrv),opt);
-    return ziele.length;};
+    auditZuordnung(offen,clean(nrv),opt);
+    return offen.length;};
   const inPeriodD=(dstr)=>{const d=revDate(dstr);if(!d)return false;
     if(mode==="monat")return monthKey(d)===selM;
     const i=weekIndexForDate(data,d);return i>=0&&data.weeks[i].tag===selW;};
@@ -17079,7 +17190,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   const KM=useMemo(()=>kostenmodellRechnen(F,pe,mode,sd),[F,pe,mode]);
   const gedeckt=(a)=>(F.kostenmodell||[]).some(km=>km.kat===a.typ&&(!km.funktion||km.funktion===a.funktion));
   const ausP=F.ausgaben.map(a=>{
-    if(a.monatlich)return{...a,eff:(+a.betrag||0)*(mode==="monat"?1:12/52)};
+    if(a.monatlich)return monatlicheAusgabeZaehlt(a,mode,selM,(data.weeks.find(x=>x.tag===selW)||{}).monday)?{...a,eff:(+a.betrag||0)*(mode==="monat"?1:12/52)}:null;
     return inPeriodD(a.datum)?{...a,eff:+a.betrag||0}:null;}).filter(Boolean);
   const ausFrei=ausP.filter(a=>!gedeckt(a));
   const ausGedeckt=ausP.filter(a=>gedeckt(a));
@@ -17126,13 +17237,13 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   // Radar
   const radar=useMemo(()=>{const out=[];
     const mks=Object.keys(proMonat).sort();const i=mks.indexOf(selM);
-    if(i>0){const cur=proMonat[selM],prev=proMonat[mks[i-1]];
+    if(i>0&&mode!=="woche"){const cur=proMonat[selM],prev=proMonat[vorMonatSchluessel(selM)]||null;
       const m1=cur.ein>0?(cur.ein-cur.lohn-cur.fuel)/cur.ein:null;
-      const m0=prev.ein>0?(prev.ein-prev.lohn-prev.fuel)/prev.ein:null;
+      const m0=prev&&prev.ein>0?(prev.ein-prev.lohn-prev.fuel)/prev.ein:null;
       if(m1!=null&&m0!=null&&(m0-m1)>0.05)out.push({c:C.red,t:`Marge ${Math.round(m1*100)} % — ${Math.round((m0-m1)*100)} Pkt. unter Vormonat.`});}
     KM.zeilen.forEach(z=>{const istA=ausGedeckt.filter(a=>a.typ===z.kat&&(!z.funktion||a.funktion===z.funktion)).reduce((s,a)=>s+a.eff,0);
       if(z.soll>0&&istA>z.soll*1.2)out.push({c:C.amber,t:`Pauschale „${z.kat}${z.funktion?" · "+z.funktion:""}“ zu niedrig: Ist ${euro(istA)} vs. eingerechnet ${euro(z.soll)} (${label}).`});});
-    return out;},[proMonat,selM,G,KM,ausGedeckt]);
+    return out;},[proMonat,selM,G,KM,ausGedeckt,mode]);
   // CRUD & Daten
   const[na,setNa]=useState({typ:AUSGABE_TYPEN[0],betrag:"",datum:isoDay(new Date()),monatlich:false,funktion:"",baustelle:"",notiz:""});
   const[nk,setNk]=useState({kat:KM_KAT[0],funktion:"",betrag:"",einheit:"monat_ma"});
@@ -17143,13 +17254,13 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   const upReg=(e)=>{const f=e.target.files&&e.target.files[0];if(!f)return;
     const rd=new FileReader();
     rd.onload=async(ev)=>{try{
-      const {leseWorkbook,parseRegister}=await import("../lib/excel.js");
+      const {leseWorkbook,parseRegister,zeitraumMeldung}=await import("../lib/excel.js");
       const wb=leseWorkbook(ev.target.result);
       const rows=parseRegister(wb);
       if(!rows.length)throw new Error("Keine Rechnungszeilen erkannt");
       const alt=((rechnreg&&rechnreg.rows)||[]).length;
       setRechnreg({stand:new Date().toISOString(),rows});
-      toast(`Register geladen: ${rows.length} Rechnungen (vorher ${alt}) · Eingegangen netto gesamt ${euro(rows.reduce((s,r)=>s+r.eingNetto,0))}`);}
+      toast(`Register geladen: ${rows.length} Rechnungen (vorher ${alt}) · Eingegangen netto gesamt ${euro(rows.reduce((s,r)=>s+r.eingNetto,0))}`);const zm=zeitraumMeldung(rows);if(zm)toast(zm,"warn");}
       catch(err){toast("Register-Fehler: "+err.message,"err");}};
     rd.readAsArrayBuffer(f);e.target.value="";};
   const baustellen=[...new Set(G.valid.map(e=>e.baustelle))];
@@ -17159,17 +17270,17 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     const dump=(lvl,m)=>Object.entries(m).forEach(([k,o])=>{out+=[lvl,esc(k),o.h.toFixed(2),o.ein.toFixed(2),o.lohn.toFixed(2),o.fuel.toFixed(2),o.aus.toFixed(2),o.gewinn.toFixed(2)].join(";")+"\n";});
     dump("Tag",byTag);dump("Baustelle",byBst);dump("Funktion",byFn);dump("Kunde",byKunde);dump("Mitarbeiter",byMA);
     downloadText(`Josan_Gewinn_${mode==="monat"?selM:selW}.csv`,out,"text/csv");toast(tt("CSV exportiert"));};
-  const bericht=useMemo(()=>{const mks=Object.keys(proMonat).sort();const i=mks.indexOf(selM);
+  const bericht=useMemo(()=>{
     const cur=proMonat[selM]||{ein:0,lohn:0,fuel:0,h:0};
-    const prev=i>0?proMonat[mks[i-1]]:null;
+    const prev=proMonat[vorMonatSchluessel(selM)]||null;
     const gw=gewinn;const marge=sum.ein>0?Math.round(gw/sum.ein*100):null;
     const topB=Object.entries(byBst).sort((a,b)=>b[1].gewinn-a[1].gewinn);
     const flopB=topB.slice(-1)[0];const best=topB[0];
 
-    let t=`JOSAN-BAHNBETRIEB · MONATSBERICHT ${monthLabel(selM).toUpperCase()}\n\n`;
+    let t=mode==="woche"?`JOSAN-BAHNBETRIEB · WOCHENBERICHT ${String(label).toUpperCase()}\n\n`:`JOSAN-BAHNBETRIEB · MONATSBERICHT ${monthLabel(selM).toUpperCase()}\n\n`;
     t+=`ERGEBNIS\n${label}: Einnahmen (eingegangen, netto) ${euro(sum.ein)} · Kosten ${euro(sum.lohn+sum.fuel+sum.aus+orphan)} → GEWINN ${euro(gw)}${marge!=null?` (Marge ${marge} %)`:""}.\n`;
-    if(prev){const d=cur.ein-prev.ein;t+=`Einnahmen ${d>=0?"+":""}${euro(d)} gegenüber Vormonat.\n`;}
-    if(vorjahr)t+=`Vorjahresmonat: ${euro(vorjahr.ein)} eingegangen (${vorjahr.n} Rechnungen) → ${sum.ein>=vorjahr.ein?"+":""}${euro(sum.ein-vorjahr.ein)}.\n`;
+    if(prev&&mode!=="woche"){const d=cur.ein-prev.ein;t+=`Einnahmen ${d>=0?"+":""}${euro(d)} gegenüber Vormonat.\n`;}
+    if(vorjahr&&mode!=="woche")t+=`Vorjahresmonat: ${euro(vorjahr.ein)} eingegangen (${vorjahr.n} Rechnungen) → ${sum.ein>=vorjahr.ein?"+":""}${euro(sum.ein-vorjahr.ein)}.\n`;
     t+=`Geleistet: ${sum.h.toFixed(1)} Netto-Stunden · Lohn inkl. Zuschläge ${euro(sum.lohn)} · Kraftstoff ${euro(sum.fuel)} · Ausgaben/Pauschalen ${euro(sum.aus+orphan)}.\n\n`;
     if(best)t+=`STÄRKSTE BAUSTELLE: ${best[0]} (${euro(best[1].gewinn)}).\n`;
     if(flopB&&flopB[1].gewinn<0)t+=`VERLUSTBAUSTELLE: ${flopB[0]} (${euro(flopB[1].gewinn)}) — prüfen.\n`;
@@ -17246,7 +17357,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       //  posée à la main sans aucune facture derrière ne survit pas à une
       //  saisie de facture sur ce bloc — c'est le fait qui commande le drapeau.
       // ------------------------------------------------------------
-      const reSync=(r,quellen)=>{if(!updateWeek)return;
+      const reSync=(r,quellen)=>{if(!updateWeek)return;/* X04 22.10 : LE MEME ACTE ECRIVAIT DEUX CHOSES SOUS DEUX VERROUS. propagateNr ECARTE les semaines decomptees (abschluss[w.tag].abgerechnet) avant de poser le numero ; ce recalcul du drapeau RE ne demandait rien et ecrivait D.re sur les sept jours — « une garde qui surveille un nom se contourne ». Aucune regle nouvelle : on lit le verrou que la soeur lit deja, au mot pres. Et jamais de refus sur une ignorance — une semaine introuvable ou sans entree de cloture laisse le recalcul passer. */const w0=data.weeks[r.wi];if(w0&&(abschluss&&abschluss[w0.tag]&&abschluss[w0.tag].abgerechnet))return;
         updateWeek(r.wi,w=>{const b=w.blocks[r.bi];if(!b)return;
           const tage=reTageDesBlocks(w,r.bi,quellen);
           for(let d=0;d<7;d++){const D=b.days[d];if(!D)continue;
@@ -17394,8 +17505,8 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
                 {(F.regZeit||{})[kastenNr]&&<button className="linkbtn" style={{fontSize:"var(--fs-xxs)"}} onClick={()=>{const n={...(F.regZeit||{})};delete n[kastenNr];setFin({...F,regZeit:n});}}>{tt("zurücksetzen")}</button>}
               </span>}
               {vorschlaege.slice(0,3).map(v0=>(<button key={v0.nr} className="linkbtn"
-                onClick={()=>{setKasten(r,v0.nr);
-                  const n=propagateNr(v0.nr,v0.anr,v0.von,v0.bis,r.title);
+                onClick={()=>{if(!setKasten(r,v0.nr))return;
+                  const n=propagateNr(v0.nr,v0.anr,v0.von,v0.bis,r.title,{ausser:{wi:r.wi,bi:r.bi}});
                   toast(`Rechnung ${v0.nr} zugeordnet${n>0?` — auf ${n+1} Kasten übertragen`:""}`);}}>
                 {tt("Vorschlag: Nr.")} {v0.nr} ({euro(v0.eingNetto)}{tt(") übernehmen")}</button>))}
             </div>
@@ -17694,7 +17805,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const[pGeb,setPGeb]=useState(myProfile.geburtstag||"");
   const[bump,setBump]=useState(0);
   useEffect(()=>{const mp=(dispoProfiles||{})[em]||{};setPName(mp.name||"");setPTel(mp.tel||"");setPGeb(mp.geburtstag||"");
-     },[em]);
+     },[em,dispoProfiles&&dispoProfiles[em]]);
   const saveInfo=()=>{if(!em){toast&&toast(tt("Kein Konto"),"warn");return;}
     setDispoProfiles&&setDispoProfiles({...(dispoProfiles||{}),[em]:{...(dispoProfiles||{})[em],email:account?.email,drole,name:pName.trim(),tel:pTel.trim(),geburtstag:pGeb}});
     toast&&toast(tt("Gespeichert"));};
@@ -17736,14 +17847,14 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const kontoPasst=(p)=>maPasst({email:p.email,name:droleListe(p).map(d=>tt(DROLE_LABEL[d]||d)).join(" ")},kontoSuche);
   const roleKontenGefiltert=roleKonten.filter(kontoPasst);
   const mine=(p)=>!!(account?.email&&p.email&&p.email.toLowerCase()===account.email.toLowerCase());
-  const inviteRole=async()=>{if(!nrEmail)return toast&&toast("E-Mail eingeben","warn");
+  const inviteRole=async()=>{if(!String(nrEmail||"").trim())return toast&&toast("E-Mail eingeben","warn");
     const ziel=nrEmail.trim();
     setBusyK("role");try{const result=await callAdmin({action:"invite",email:ziel,role:"disposition",drole:nrRole,redirectTo:location.origin});
       // n°169 — ACCORDER un accès est l'acte le plus lourd de toute l'app :
       // il crée un droit d'entrer, avec un rôle. Il ne laissait aucune trace.
-      await logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
+      logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
         akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
-        vorher:"kein Zugang",nachher:nrRole,details:{email:ziel,rollen:nrRole}});
+        vorher:"kein Zugang",nachher:nrRole,details:{email:ziel,rollen:nrRole}}).catch(e=>console.warn("[zugaenge] journal",e));
       toast&&toast(result?.delivery==="smtp_accepted"
         ? tt("Einladung an den E-Mail-Server übergeben. Bitte auch den Spam-Ordner prüfen.")
         : tt("Einladung gesendet"));
@@ -17780,10 +17891,10 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const toggleActive=async(p)=>{setBusyK(p.id);
     const an=p.aktiv===false;
     try{await callAdmin({action:"setActive",userId:p.id,aktiv:an});
-      await logEreignis({domaene:"zugaenge",aktion:an?"zugang_aktiviert":"zugang_deaktiviert",
+      logEreignis({domaene:"zugaenge",aktion:an?"zugang_aktiviert":"zugang_deaktiviert",
         akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
         ref:{userId:p.id},vorher:an?"inaktiv":"aktiv",nachher:an?"aktiv":"inaktiv",
-        details:{email:p.email||"",rollen:(p.droles||[]).join(", ")||p.drole||""}});
+        details:{email:p.email||"",rollen:(p.droles||[]).join(", ")||p.drole||""}}).catch(e=>console.warn("[zugaenge] journal",e));
       toast&&toast(an?tt("Zugang aktiviert ✓"):tt("Zugang deaktiviert — im Verlauf dokumentiert"));
       if(!an)meldeZugangEntzug(p.id,p.name||p.email||"",verlaufAkteur()?.name||"","deaktiviert");
       await loadKonten();}
@@ -17792,8 +17903,8 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     if(!await frage({titel:tt("Diesen Zugang endgültig löschen?"),text:p&&p.email,
       details:tt("Die Person kann sich danach nicht mehr anmelden."),wort:tt("LÖSCHEN")}))return;
     setBusyK(p.id);try{await callAdmin({action:"delete",userId:p.id});
-      await logEreignis({domaene:"zugaenge",aktion:"zugang_geloescht",akteur:verlaufAkteur(),
-        ref:{userId:p.id},vorher:p.email||"",details:{email:p.email||""}});
+      logEreignis({domaene:"zugaenge",aktion:"zugang_geloescht",akteur:verlaufAkteur(),
+        ref:{userId:p.id},vorher:p.email||"",details:{email:p.email||""}}).catch(e=>console.warn("[zugaenge] journal",e));
       toast&&toast(tt("Zugang gelöscht"));
       meldeZugangEntzug(p.id,p.name||p.email||"",verlaufAkteur()?.name||"","geloescht");
       await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
@@ -17804,13 +17915,13 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     if(!await frage({titel:tt("Passwort zurücksetzen?"),text:acc.email||"",
       details:tt("Das bisherige Passwort gilt sofort nicht mehr. Die Person muss das neue Passwort erhalten."),
       gefahr:true,okLabel:tt("Ja, zurücksetzen")}))return;
-    const temp="J"+Math.random().toString(36).slice(2,8)+Math.floor(10+Math.random()*89);
+    const temp=tempPasswort();
     setBusyK(acc.email);
     try{await callAdmin({action:"resetPassword",userId:acc.id,newPassword:temp});
       // On trace le GESTE, jamais le secret : le mot de passe temporaire
       // n'entre pas au Verlauf.
-      await logEreignis({domaene:"zugaenge",aktion:"passwort_zurueckgesetzt",
-        akteur:verlaufAkteur(),ref:{userId:acc.id},details:{email:acc.email||""}});
+      logEreignis({domaene:"zugaenge",aktion:"passwort_zurueckgesetzt",
+        akteur:verlaufAkteur(),ref:{userId:acc.id},details:{email:acc.email||""}}).catch(e=>console.warn("[zugaenge] journal",e));
       // Le mot de passe est DÉJÀ posé sur le serveur quand cette ligne
       // s'exécute. L'`alert()` qui l'affichait se refermait d'un doigt, et
       // rien ne permettait de le retrouver : la personne restait dehors
@@ -17827,7 +17938,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const openPw=()=>setPwOpen(true);
   // Multi-profils (Wortlaut 18.07) : un compte peut porter PLUSIEURS rôles.
   // On n'invite pas 2× le même e-mail (Auth refuse) → on édite ses droles ici.
-  const ALLE_DROLES=["master",...DROLE_ORDER];
+  const WAEHLBARE_DROLES=drole==="master"?["master",...DROLE_ORDER]:DROLE_ORDER;
   const[rollenEdit,setRollenEdit]=useState(null);
   const[rollenSel,setRollenSel]=useState([]);
   const openRollen=(p)=>{setRollenEdit(p);setRollenSel(droleListe(p));};
@@ -17850,10 +17961,10 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     try{await callAdmin({action:"setDroles",userId:ziel.id,droles:rollenSel});
       // n°169 — changer les rôles de quelqu'un change ce qu'il peut VOIR et
       // ÉCRIRE dans toute l'app. L'ancien et le nouvel état, tous les deux.
-      await logEreignis({domaene:"zugaenge",aktion:"rollen_geaendert",
+      logEreignis({domaene:"zugaenge",aktion:"rollen_geaendert",
         akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
         ref:{userId:ziel.id},vorher:alt,nachher:rollenSel.join(", "),
-        details:{email:ziel.email||""}});
+        details:{email:ziel.email||""}}).catch(e=>console.warn("[zugaenge] journal",e));
       // ============================================================
       //  03.09.2026 — WILFRID TRANCHE (Q21) : L'INTÉRESSÉ APPREND SON RETRAIT
       //  DE SA CLOCHE, IL NE LE DÉCOUVRE PLUS AU HASARD D'UN ÉCRAN DISPARU.
@@ -17991,7 +18102,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
       <div className="rowbtns" style={{alignItems:"flex-end",flexWrap:"wrap",gap:10}}>
         <label className="lbl" style={{flex:"1 1 200px",margin:0}}>E-Mail<input className="inp" type="email" value={nrEmail} placeholder="name@…" onChange={e=>setNrEmail(e.target.value)}/></label>
         <label className="lbl" style={{flex:"0 1 210px",margin:0}}>{tt("Rolle")}<JosanWahl className="inp" value={nrRole} onChange={e=>setNrRole(e.target.value)}>
-          {["master",...DROLE_ORDER].map(k=><option key={k} value={k}>{tt(DROLE_LABEL[k])}</option>)}</JosanWahl></label>
+          {(drole==="master"?["master",...DROLE_ORDER]:DROLE_ORDER).map(k=><option key={k} value={k}>{tt(DROLE_LABEL[k])}</option>)}</JosanWahl></label>
         <button className="btn-prim" style={{width:"auto"}} disabled={busyK==="role"} onClick={inviteRole}>{busyK==="role"?"…":tt("Einladen")}</button>
       </div>
       <div className="hint" style={{marginTop:6}}>{tt("Mehrere Profile für eine Person? Nicht dieselbe E-Mail erneut einladen (ein Konto pro E-Mail) — sondern unten beim Konto über „✎ Rollen“ mehrere Rollen zuweisen.")}</div>
@@ -18003,7 +18114,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
               feuille, parce qu un style en ligne gagne toujours. La seule facon
               de respecter le plancher du doigt ici est de l ecrire au meme
               endroit que ce qui le violait. */}
-          {ALLE_DROLES.map(d=>(<label key={d} style={{display:"inline-flex",alignItems:"center",gap:6,padding:"7px 11px",minHeight:44,boxSizing:"border-box",
+          {WAEHLBARE_DROLES.map(d=>(<label key={d} style={{display:"inline-flex",alignItems:"center",gap:6,padding:"7px 11px",minHeight:44,boxSizing:"border-box",
             border:"1.5px solid "+(rollenSel.includes(d)?C.prim:C.line),borderRadius:11,cursor:"pointer",
             background:rollenSel.includes(d)?C.primPale:"transparent",fontSize:"var(--fs-md)",fontWeight:700}}>
             <input type="checkbox" checked={rollenSel.includes(d)} onChange={()=>toggleRolle(d)}/>
@@ -18080,25 +18191,25 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
   const resolveTo=()=>{const s=new Set(toPeople);toRoles.forEach(r=>emailsOfRole(r).forEach(e=>s.add(e)));return [...s];};
   const send=()=>{const t=txt.trim();if(!t)return toast&&toast(tt("Nachricht eingeben"),"warn");
     if(!me)return toast&&toast(tt("Kein Konto"),"warn");
-    if(team){setShowroom([...(showroom||[]),{id:uid(),from:account.email,fromName:meName,drole,text:t,ts:new Date().toISOString(),pinned:false,replies:[]}]);
+    if(team){setShowroom(q=>[...(q||[]),{id:uid(),from:account.email,fromName:meName,drole,text:t,ts:new Date().toISOString(),pinned:false,replies:[]}]);
       setTxt("");toast&&toast(tt("An das Team gesendet"));setView("feed");return;}
     const tos=resolveTo();if(!tos.length)return toast&&toast(tt("Empfänger wählen"),"warn");
-    setDispoMsgs([...(dispoMsgs||[]),{id:uid(),from:account.email,fromName:meName,to:tos,cc:cc.filter(e=>!tos.includes(e)),text:t,ts:new Date().toISOString(),readBy:[me]}]);
+    setDispoMsgs(q=>[...(q||[]),{id:uid(),from:account.email,fromName:meName,to:tos,cc:cc.filter(e=>!tos.includes(e)),text:t,ts:new Date().toISOString(),readBy:[me]}]);
     setTxt("");setToPeople([]);setToRoles([]);setCc([]);toast&&toast(tt("Private Nachricht gesendet"));setView("privat");};
   const recipientCount=team?0:resolveTo().length;
 
   // -------- Feed (öffentlich) : anpinnen + antworten --------
   const[replyOpen,setReplyOpen]=useState(null);const[replyTxt,setReplyTxt]=useState("");
   const addReply=(pid)=>{const t=replyTxt.trim();if(!t)return;
-    setShowroom((showroom||[]).map(p=>p.id===pid?{...p,replies:[...(p.replies||[]),{id:uid(),from:account.email,fromName:meName,text:t,ts:new Date().toISOString()}]}:p));setReplyTxt("");setReplyOpen(null);};
+    setShowroom(q=>(q||[]).map(p=>p.id===pid?{...p,replies:[...(p.replies||[]),{id:uid(),from:account.email,fromName:meName,text:t,ts:new Date().toISOString()}]}:p));setReplyTxt("");setReplyOpen(null);};
   const togglePin=(pid)=>setShowroom((showroom||[]).map(p=>p.id===pid?{...p,pinned:!p.pinned}:p));
   const delPost=async(pid)=>{const p0=(showroom||[]).find(p=>p.id===pid);
-    if(await frage({titel:tt("Beitrag wirklich löschen?"),text:String((p0&&p0.text)||"").slice(0,140)||undefined}))setShowroom((showroom||[]).filter(p=>p.id!==pid));};
+    if(await frage({titel:tt("Beitrag wirklich löschen?"),text:String((p0&&p0.text)||"").slice(0,140)||undefined}))setShowroom(q=>(q||[]).filter(p=>p.id!==pid));};
   const canManage=(p)=>isAdmin||emLow(p.from)===me;
   const clearFeed=async()=>{const weg=(showroom||[]).filter(p=>!p.pinned).length;
     if(await frage({titel:tt("Team-Feed leeren?"),text:`${weg} ${tt("Beitrag/Beiträge werden gelöscht.")}`,
       details:tt("Angepinnte Mitteilungen bleiben erhalten."),wort:tt("LÖSCHEN")}))
-      setShowroom((showroom||[]).filter(p=>p.pinned));};
+      setShowroom(q=>(q||[]).filter(p=>p.pinned));};
   const feed=[...(showroom||[])].sort((a,b)=>String(b.ts).localeCompare(String(a.ts)));
   const pinned=feed.filter(p=>p.pinned);
   const hasUnpinned=feed.some(p=>!p.pinned);
@@ -18130,7 +18241,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
     const upd=(dispoMsgs||[]).map(m=>{const rcpt=[...(m.to||[]),...(m.cc||[])].map(emLow);
       return(emLow(m.from)!==me&&rcpt.includes(me)&&!(m.readBy||[]).map(emLow).includes(me))?{...m,readBy:[...(m.readBy||[]),me]}:m;});
     if(upd.some((m,i)=>m!==(dispoMsgs||[])[i]))setDispoMsgs(upd);
-   },[view]);
+   },[view,dispoMsgs,me]);
 
   const ChipPerson=(p,list,setter)=>{const e=emLow(p.email);const dis=setter===setCc&&toPeople.includes(e);
     // S38 (11.09.2026) — la pastille éteinte disait seulement « non ». Elle
@@ -18189,7 +18300,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
       </Sec>}
   </div>);
 }
-function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drole,hinweise,toast,qualis,setQualis,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek}){
+function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drole,hinweise,toast,qualis,setQualis,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek,mitarbeiterUmbenennen}){
   const sd=data.stammdaten;
   // 09.10.2026 : « dans la liste des Mitarbeiter on doit pouvoir faire la
   // recherche ». Le nom vit dans un champ de saisie, que Strg+F ne lit pas.
@@ -18294,12 +18405,12 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   };
   const dokRegelWechseln=async(r)=>{
     if(dokumentRegel(sd)===r)return;
-    let satz=null;
+    let satz;
     try{
       const S=await verwaltungRepository.uebersicht();
       satz=vorschauSatz(regimeVorschau({mitarbeiter:sd.mitarbeiter||[],maDokumente:S.maDokumente,
         dokumentTypen:S.dokumentTypen,maFunktionen:S.maFunktionen,einstellungen:sd,regime:r}));
-    }catch(e){console.warn("[sperrregel] Vorschau nicht gemessen",e);}
+    }catch(e){console.warn("[sperrregel] Vorschau nicht gemessen",e);satz={anzahl:null,text:"nicht gemessen",grund:e&&e.message};}
     const zeile=vorschauZeile(satz);
     if(!await frage({titel:tt("Sperrregel für die Planung ändern?"),gefahr:r==="auch_fehlend",
       text:tt(dokumentRegelLabel(r)),
@@ -18442,12 +18553,12 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   const mitarbeiterSchreiben=(mutation)=>mutiereStammdaten
     ?mutiereStammdaten(mutation)
     :Promise.resolve(setStammdaten(mutation(sd)));
-  const upd=(id,f,v)=>{const aktuell=sd.mitarbeiter.find(x=>x&&x.id===id);
+  const upd=async(id,f,v)=>{const aktuell=sd.mitarbeiter.find(x=>x&&x.id===id);
     if(!aktuell)return;
     const alt=aktuell[f];const wert=f==="tel"?normTel(v):v;
     if((alt??"")===(wert??""))return;
-    mitarbeiterSchreiben(frisch=>({...frisch,mitarbeiter:(frisch.mitarbeiter||[]).map(x=>
-      x&&x.id===id?{...x,[f]:wert}:x)})).catch(e=>toast(tt(schreibFehlerText(e)),"err"));
+    try{await mitarbeiterSchreiben(fr=>({...fr,mitarbeiter:(fr.mitarbeiter||[]).map(x=>
+      x&&x.id===id?{...x,[f]:wert}:x)}));}catch(e){toast(tt(schreibFehlerText(e)),"err");return;}
     // U4.3 · UNE ADRESSE QUI CHANGE PERIME SES DISTANCES.
     // Tant que la matrice etait vide, ca ne se voyait pas. Maintenant qu'elle
     // se remplit, une adresse modifiee laisserait derriere elle des trajets
@@ -18461,7 +18572,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     // `adresseAktualisieren` ne recalcule rien — il RETIRE. Une case absente
     // se redemande (`fehlendeStrecken` la remet dans la file) ; une case
     // fausse, non.
-    if(f==="start"){
+    if(f==="name"&&mitarbeiterUmbenennen){const um=mitarbeiterUmbenennen(id,alt,wert);if(um&&um.geteilt)toast(tt("Name geändert. Bestätigungen und Zeitbefund folgen NICHT: der Name wird von mehreren Personen getragen — bitte die Koordination."),"warn");else if(um&&!um.nichts)toast(`${tt("Name geändert — Planung und Einträge wurden mitgeführt")} (${um.zahlen.plan+um.zahlen.antraege+um.zahlen.conf+um.zahlen.wa+um.zahlen.durchfuehrung})`);}if(f==="start"){
       distanzRepository.adresseGeaendert({alt,neu:wert},"stammdaten")
         .then(n2=>{if(n2)toast(`${n2} ${tt("Strecken verworfen — Adresse geändert")}`,"warn");})
         .catch(e=>console.warn("[distanz] invalidierung",e));
@@ -18528,8 +18639,8 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     //  purger autre chose que le futur, il n'aura pas à réinventer la règle.
     // ============================================================
     const stichtag=heuteIso();
-    const planFolgen=austrittSchichten((data&&data.weeks)||[],
-      {name:m&&m.name,maId:m&&m.id,stichtag});
+    const austrittMonate=await austrittMonatsKarte((data&&data.weeks)||[],m,stichtag);const planFolgen=austrittSchichten((data&&data.weeks)||[],
+      {name:m&&m.name,maId:m&&m.id,stichtag,gesperrt:(d)=>austrittMonatGesperrt(austrittMonate,d)});
     // S34 — ET CE QUI RESTE SANS PROMESSE. Une Schicht gardée mais jamais
     // confirmée ne compte pas (Stichtag du 04.08) ; le retrait de la fiche
     // ôte à l'homme le moyen de la confirmer, donc ces heures deviennent
@@ -18581,19 +18692,19 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
       // d'échec : `aus_schicht_entfernt` s'écrit par case, avec sa
       // Baustelle, son jour et le poste qui reste à repourvoir.
       if(updateWeek)for(const e of planFolgen.entfernen){
-        const wi2=(data.weeks||[]).findIndex(w=>w.tag===e.weekTag);
-        if(wi2<0)continue;
+        const tag2=e.weekTag||"";
+        if(!tag2)continue;
         // L'updater de `setData` peut être rejoué (React) : il ne rend donc
         // AUCUN verdict à cet appelant — la décision est déjà prise, elle
         // vient de la porte pure, et la trace suit la décision. C'est le
         // même partage qu'à `setP` : lire, puis écrire, puis tracer.
-        updateWeek(wi2,w=>{austrittZelleLeeren(w,e);});
+        updateWeek(tag2,w=>{austrittZelleLeeren(w,e);});
         logEreignis({domaene:"plan",aktion:"aus_schicht_entfernt",ref:e.weekTag,
           vorher:e.name,nachher:null,grund:AUSTRITT_PLAN_GRUND,
           details:{woche:e.weekTag,block:e.block,tag:e.tag,datum:e.datum,
             baustelle:e.baustelle,funktion:e.funktion,maId:(m&&m.id)||null}}).catch(()=>{});
       }
-      if(planFolgen.entfernen.length)
+      austrittGesperrteMelden(planFolgen.gesperrt,m,toast);if(planFolgen.entfernen.length)
         toast(`${planFolgen.entfernen.length} ${tt("geplante Schicht(en) betroffen")}`,"warn");
       // S34 — le compte des promesses manquantes survit à la boîte : elle
       // disparaît au clic, l'argent qu'elle annonce, non.
@@ -18678,14 +18789,14 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   const loadKonten=async()=>{try{const d=await callAdmin({action:"list"});setKonten(d.profiles||[]);setKontenFehler("");}
     catch(e){setKonten([]);setKontenFehler((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."));toast&&toast(e.message,"warn");}};
   useEffect(()=>{if(isAdmin||darfEinladen)loadKonten(); },[]);
-  const accOf=(m)=>(konten||[]).find(p=>p.mitarbeiter_id===m.id||(p.email&&m.email&&p.email.toLowerCase()===(m.email||"").toLowerCase()));
+  const accOf=(m)=>(konten||[]).find(p=>p.mitarbeiter_id===m.id||(p.role==="mitarbeiter"&&!p.mitarbeiter_id&&p.email&&m.email&&p.email.toLowerCase()===(m.email||"").toLowerCase()));
   const inviteMA=async(m)=>{if(!m.email)return toast&&toast("Zuerst E-Mail eintragen","warn");
     setBusyK(m.id);try{const result=await callAdmin({action:"invite",email:m.email.trim(),role:"mitarbeiter",mitarbeiter_id:m.id,redirectTo:location.origin});
       // n°169 — même acte, même trace : l'écran des Stammdaten invite aussi.
-      await logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
+      logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
         akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
         ref:{mitarbeiter:m.name||m.id},vorher:"kein Zugang",nachher:"mitarbeiter",
-        details:{email:m.email.trim(),rollen:"mitarbeiter"}});
+        details:{email:m.email.trim(),rollen:"mitarbeiter"}}).catch(e=>console.warn("[zugaenge] journal",e));
       toast&&toast(result?.delivery==="smtp_accepted"
         ? "Einladung an den E-Mail-Server übergeben: "+m.email+" · Bitte auch den Spam-Ordner prüfen."
         : "Einladung gesendet an "+m.email);
@@ -18726,10 +18837,10 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     setBusyK(m.id);
     try{
       await callAdmin({action:"reinvite",email:(m.email||"").trim(),redirectTo:location.origin});
-      await logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
+      logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
         akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
         ref:{mitarbeiter:m.name||m.id},vorher:"eingeladen, ohne Antwort",nachher:"erneut eingeladen",
-        details:{email:(m.email||"").trim(),rollen:"mitarbeiter",art:"passwort_link"}});
+        details:{email:(m.email||"").trim(),rollen:"mitarbeiter",art:"passwort_link"}}).catch(e=>console.warn("[zugaenge] journal",e));
       // On ne promet pas « une nouvelle invitation » : ce qui part est un lien
       // de mot de passe, et c'est ce que la personne va lire.
       toast&&toast("Link zum Passwort-Setzen an "+m.email+" gesendet · Bitte auch den Spam-Ordner prüfen.");
@@ -18793,12 +18904,12 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         await callAdmin(erneut
           ?{action:"reinvite",email:(m.email||"").trim(),redirectTo:location.origin}
           :{action:"invite",email:(m.email||"").trim(),role:"mitarbeiter",mitarbeiter_id:m.id,redirectTo:location.origin});
-        await logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
+        logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
           akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
           ref:{mitarbeiter:m.name||m.id},
           vorher:erneut?"eingeladen, ohne Antwort":"kein Zugang",
           nachher:erneut?"erneut eingeladen":"mitarbeiter",
-          details:{email:(m.email||"").trim(),rollen:"mitarbeiter",sammel:true}});
+          details:{email:(m.email||"").trim(),rollen:"mitarbeiter",sammel:true}}).catch(e=>console.warn("[zugaenge] journal",e));
         geschafft.push(m.name||m.email);
       }catch(e){
         // La limite d'envoi ARRÊTE la série : continuer brûlerait les autres
@@ -18823,13 +18934,13 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     if(!await frage({titel:tt("Passwort zurücksetzen?"),text:acc.email||"",
       details:tt("Das bisherige Passwort gilt sofort nicht mehr. Die Person muss das neue Passwort erhalten."),
       gefahr:true,okLabel:tt("Ja, zurücksetzen")}))return;
-    const temp="J"+Math.random().toString(36).slice(2,8)+Math.floor(10+Math.random()*89);
+    const temp=tempPasswort();
     setBusyK(acc.email);
     try{await callAdmin({action:"resetPassword",userId:acc.id,newPassword:temp});
       // On trace le GESTE, jamais le secret : le mot de passe temporaire
       // n'entre pas au Verlauf.
-      await logEreignis({domaene:"zugaenge",aktion:"passwort_zurueckgesetzt",
-        akteur:verlaufAkteur(),ref:{userId:acc.id},details:{email:acc.email||""}});
+      logEreignis({domaene:"zugaenge",aktion:"passwort_zurueckgesetzt",
+        akteur:verlaufAkteur(),ref:{userId:acc.id},details:{email:acc.email||""}}).catch(e=>console.warn("[zugaenge] journal",e));
       await frage({titel:tt("Neues Passwort"),gefahr:false,text:acc.email,
         geheimnis:{label:"Neues Passwort — jetzt notieren oder kopieren",wert:temp},
         details:tt("Bitte der Person mitteilen. Sie kann es danach im Profil unter „Passwort ändern“ selbst ändern.")});
@@ -18846,10 +18957,10 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     setBusyK(acc.email);try{await callAdmin({action:"delete",userId:acc.id});
       // n°169 — l'écran des Stammdaten supprime aussi des accès : la trace
       // ne peut pas dépendre de la porte par laquelle on est passé.
-      await logEreignis({domaene:"zugaenge",aktion:"zugang_geloescht",
+      logEreignis({domaene:"zugaenge",aktion:"zugang_geloescht",
         akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
         ref:{userId:acc.id},vorher:acc.email||"",nachher:"kein Zugang",
-        details:{email:acc.email||""}});
+        details:{email:acc.email||""}}).catch(e=>console.warn("[zugaenge] journal",e));
       toast&&toast(tt("Zugang gelöscht"));
       // Q21 — l'écran des Stammdaten supprime AUSSI un accès : la cloche ne
       // peut pas dépendre de la porte par laquelle on est passé (n°169).
@@ -18892,11 +19003,11 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
       <div className="hint" style={{marginTop:10}}>{tt("Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste. „App-Datei mit Daten“: erzeugt eine HTML-Datei mit eingebettetem Plan — Mitarbeiter öffnen sie direkt und brauchen kein Excel; Rollen- und Master-PIN werden dabei entfernt.")}</div></Sec>
     <Sec n="€" t="PARAMETER"><div className="param-grid">
       <label className="lbl">{tt("Verbrauch l/100 km")}<input className="inp" type="number" value={sd.verbrauch}
-        onChange={e=>setStammdaten({...sd,verbrauch:+e.target.value||8})}/></label>
+        onChange={e=>setStammdaten({...sd,verbrauch:e.target.value===""?"":+e.target.value})}/></label>
       <label className="lbl">{tt("Verbrauch Bus l/100 km")}<input className="inp" type="number" step="0.1" value={sd.verbrauchBus??12}
         onChange={e=>setStammdaten({...sd,verbrauchBus:+e.target.value||12})}/></label>
       <label className="lbl">{tt("Kraftstoffpreis €/l")}<input className="inp" type="number" step="0.01" value={sd.preis}
-        onChange={e=>setStammdaten({...sd,preis:+e.target.value||2})}/></label>
+        onChange={e=>setStammdaten({...sd,preis:e.target.value===""?"":+e.target.value})}/></label>
       <label className="lbl">{tt("Telefon Chefin (WhatsApp-Berichte)")}<input className="inp" value={sd.chefTel||""} placeholder="+49 …"
         onChange={e=>setStammdaten({...sd,chefTel:e.target.value})}/></label>
       <label className="lbl">{tt("Ziel-Stunden/Woche (Auslastung)")}<input className="inp" type="number" value={sd.zielStunden||40}
@@ -19175,7 +19286,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
       <label className="lbl">{tt(VORSCHAU_HORIZONT_LABEL)}
         <input className="inp" type="number" min={VORSCHAU_HORIZONT_MIN} max={VORSCHAU_HORIZONT_MAX}
           value={vorschauHorizont(sd)}
-          onChange={(e)=>setStammdaten({...sd,vorschauHorizontTage:Math.trunc(+e.target.value)||VORSCHAU_HORIZONT_STANDARD})}/>
+          onChange={(e)=>{const s=String(e.target.value).trim();if(s===""){setStammdaten({...sd,vorschauHorizontTage:VORSCHAU_HORIZONT_STANDARD});return;}const n=Math.trunc(+s);if(!Number.isFinite(n)||n<VORSCHAU_HORIZONT_MIN||n>VORSCHAU_HORIZONT_MAX)return;setStammdaten({...sd,vorschauHorizontTage:n});}}/>
       </label></Sec>}
     {/* 03.09.2026 — LA PORTE DE LA CLAUSE DU WORTLAUT (§14.2 ; voir
         `rechteSetzen` en tête de ce composant). Treize domaines, la même
@@ -19235,7 +19346,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
           {maSuche.trim()&&!n?<span className="muted" style={{fontSize:13}}>{tt("Kein Mitarbeiter gefunden")}</span>:null}
         </div>;})()}
       <div className="table-scroll ts-karten"><table className="tbl tbl-karten stamm-mitarbeiter">
-        <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>E-Mail</th><th>{tt("Sprache / Language")}</th><th>{tt("Urlaub/J.")}</th>{isAdmin&&<th>{tt("Konto")}</th>}<th/></tr></thead>
+        <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>E-Mail</th><th>{tt("Sprache / Language")}</th><th>{tt("Urlaub/J.")}</th><th>{tt("SAP-Nr.")}</th><th>{tt("Share-ID")}</th>{isAdmin&&<th>{tt("Konto")}</th>}<th/></tr></thead>
         {/* ============================================================
             06.09.2026 · S75/KONF2 — LA LIGNE QU'AUCUN INSTRUMENT NE SAVAIT
             DÉSIGNER. Le nom d'un Mitarbeiter vit dans un `<input>` (ligne
@@ -19280,7 +19391,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
           {/* la largeur nommee `.w-menge` (6ch) remplace le 62 px en dur — elle
               retombe a 100 % sous 390 px par la regle de la maison (l.89). */}
           <td data-lbl={tt("Urlaub/J.")}><GeduldigesFeld className="inp cell w-menge" ankerName="ma-urlaubtage" type="number" min="0" value={m.urlaubTage??""} placeholder={String(sd.urlaubTage||25)} title={tt("Urlaubsanspruch pro Jahr (leer = Standard)")}
-            pruefen={(v)=>zahlUrteil(v,{min:0,max:365,ganz:true})} onCommit={(v)=>upd(m.id,"urlaubTage",zahlWert(v))}/></td>
+            pruefen={(v)=>zahlUrteil(v,{min:0,max:365,ganz:true})} onCommit={(v)=>upd(m.id,"urlaubTage",zahlWert(v))}/></td><td data-lbl={tt("SAP-Nr.")}><StammTextFeld className="inp cell mono" data-testid="stammdaten-ma-sapnr" wert={m.sapNr||""} placeholder="—" title={tt("SAP-Nr.")} onSpeichern={v=>upd(m.id,"sapNr",kennungWert(v))}/></td><td data-lbl={tt("Share-ID")}><StammTextFeld className="inp cell mono" data-testid="stammdaten-ma-shareid" wert={m.shareId||""} placeholder="—" title={tt("Share-ID")} onSpeichern={v=>upd(m.id,"shareId",kennungWert(v))}/></td>{/* T5 · A4 (#3) : deux champs de la fiche, ecrits par la MEME porte que l e-mail (`upd` : Verlauf mitarbeiter_geaendert, refus nomme) ; places APRES Urlaub/J. pour que Sprache reste la 6e colonne (banc S21) */}
           {(isAdmin||darfEinladen)&&<td data-lbl={tt("Konto")}>{(()=>{const stand=einladeStand(m);const a=stand.acc;
             // S32 — LE MENSONGE MENAIT A UN ACTE. Liste des comptes non lue
             // (401 mesuré le 04.09) → `accOf` ne trouve personne → l'écran
@@ -19303,7 +19414,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
               {stand.st==="erneut"&&<button className="linkbtn" disabled={busyK===m.id||!!sammelLauf}
                 title={tt("Erneut senden: Die Person erhält einen Link, um ihr Passwort zu setzen.")}
                 onClick={()=>reinviteMA(m)}>{busyK===m.id?"…":tt("Erneut senden")}</button>}
-              {isAdmin&&a&&<button className="linkbtn" disabled={busyK===m.email} onClick={()=>resetPw(a)}>Reset</button>}
+              {isAdmin&&a&&<button className="linkbtn" disabled={busyK===a.email} onClick={()=>resetPw(a)}>Reset</button>}
               {isAdmin&&a&&<button className="linkbtn del" style={{color:C.red}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button>}</span>);})()}</td>}
           {/* SMART · lot E (§2.4) — le volet s'ouvre SOUS la ligne de l'homme :
               il répond de LUI, et une réponse posée loin de sa question oblige
@@ -19477,7 +19588,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
   // 29.09.2026 · Z4 (clause 226) — le constat et la promesse descendent
   // jusqu au telephone : la vue sakra de la Zeiterfassung recompose son
   // Zeitbefund depuis QUATRE magasins, pas deux. null = pas encore lu.
-  durchfuehrung=null,conf2=null,
+  durchfuehrung=null,conf2=null,befund=null, // 22.10, ordre de Wilfrid (volet 3) : la carte des Befunds descend chez le Mitarbeiter — son miroir lit par elle, jamais par un 2e arbitre
   // 13.10.2026 — la double casquette : retour à l'écran de choix du profil
   // depuis sa vue salarié (null pour un vrai compte Mitarbeiter).
   onProfilwahl=null,kontoId=null}){ // n°487 : kontoId = profiles.id, pour les avis konto:<uuid> (null en vue EMPRUNTÉE : ils sont personnels)
@@ -19670,7 +19781,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       // n°124 : le refus se lit là où le geste a eu lieu — le modal reste OUVERT.
       if(tor.konflikt)
         return toast(ueberschneidungZeitraum(tor.konflikt)+" — "+tt(ueberschneidungWort(tor.konflikt)),"err");
-      if(!tor.ok||tor.doppelt){setModal(null);return;}
+      if(!tor.ok){toast(tt("Nicht gespeichert"),"err");setModal(null);return;}if(tor.doppelt){setModal(null);return;}
       setModal(null);
       // Bloc 2 (mission 48) : la CRÉATION est tracée aussi (date+heure complètes,
       // utilisateur, rôle, entité, documents joints).
@@ -19709,20 +19820,20 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
           ziel:{view:"antr"}}).catch(e=>console.warn("[antrag] notification",e));
       toast(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet");
     }catch(err){toast(err.message,"err");}};
-  const bd=(()=>{const g=me?.geburtstag;if(!g)return null;
-    const b=new Date(g);if(isNaN(b))return null;const t=new Date();
-    return(t.getDate()===b.getDate()&&t.getMonth()===b.getMonth())?{age:t.getFullYear()-b.getFullYear()}:null;})();
+  const bd=geburtstagHeute(me?.geburtstag);
+  const bdId=(bd&&me)?("bday-"+me.id+"-"+new Date().getFullYear()):null;
+  const bdNeu=!!bdId&&!(msgs||[]).some(m=>m.id===bdId);
   // n°303 : le seul fait d'OUVRIR la vue empruntée un jour d'anniversaire
   // déposait un message dans sa boîte. Même famille que le n°302 : une visite
   // n'est pas un geste. Le vœu n'est pas perdu — il naîtra quand LUI ouvrira
   // son app (la garde `msgs.some(idb)` le rend idempotent).
-  useEffect(()=>{if(!bd||!me||nurLesen)return;
-    const idb="bday-"+me.id+"-"+new Date().getFullYear();
-    if(msgs.some(m=>m.id===idb))return;
-    setMsgs([...msgs,{id:idb,maId:me.id,name:me.name,from:"dispo",von:"Josan-Bahnbetrieb",topic:"allgemein",
+  useEffect(()=>{if(!bdNeu||!me||nurLesen)return;
+    const idb=bdId;
+    if(!idb)return;
+    setMsgs(p=>{const a=p||[];if(a.some(m=>m.id===idb))return a;return[...a,{id:idb,maId:me.id,name:me.name,from:"dispo",von:"Josan-Bahnbetrieb",topic:"allgemein",
       text:"🎂 "+tt("Herzlichen Glückwunsch zum Geburtstag! Das ganze Josan-Team wünscht dir alles Gute, Gesundheit und einen wunderbaren Tag.")+" 🎉",
-      ts:new Date().toISOString(),rd:false,rm:false}]);
-  },[!!bd]);
+      ts:new Date().toISOString(),rd:false,rm:false}];});
+  },[bdNeu,bdId,me?.id,nurLesen]);
   return(<div className="maapp">
     {/* CLAUSE 395 — ET LE MITARBEITER D'ABORD. Le garde posé dans le pied du
         tiroir ne couvre que les profils de bureau : cet écran-ci n'a pas ce
@@ -19797,7 +19908,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
               // Notif générique (pas de Schicht précise, ex. seeds/anciennes) →
               // simple accusé de notification, comme avant.
               if(z.block==null||z.tag==null)return true;
-              const idx=z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):(z.wi!=null?z.wi:-1);
+              const idx=z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):-1;
               const w=idx>=0?data.weeks[idx]:null;
               const e=w?weekEinsaetze(w).find(x=>x.block===z.block&&x.tag===z.tag&&gleicherName(x.name,name)):null;
               if(!e){toast(tt("Diese Schicht steht nicht mehr im Plan."),"err");return false;}
@@ -19847,7 +19958,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
             // vide, sans erreur, sur un onglet qui ne portait pas la reponse.
             if(z.bereich||z.modal)setAntrOeffne({bereich:z.bereich,modal:z.modal,t:Date.now()});
             // Notif dynamique : ouvrir la bonne semaine + agrandir le Schicht concerné (avec qui je suis eingeplant)
-            const idx=z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):(z.wi!=null?z.wi:-1);
+            const idx=z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):-1;
             if(idx>=0&&data.weeks[idx])setWi(idx);
             if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});}}/>}
         <Avatar id={me?.id} name={name} size={36}/>
@@ -19958,8 +20069,8 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
         hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgs} setMsgs={setMsgs}
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
         anwesen={anwesen} setAnwesen={setAnwesen} mutiereAnwesen={mutiereAnwesen} schichtZiel={schichtZiel} nurLesen={nurLesen}
-        antraege={antraege} durchfuehrung={durchfuehrung} conf2={conf2}/>}
-      {tab==="stunden"&&<MaStunden data={data} name={name}/>}
+        antraege={antraege} durchfuehrung={durchfuehrung} conf2={conf2} befund={befund}/>}
+      {tab==="stunden"&&<MaStunden data={data} name={name} befund={befund}/>}
       {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgs} setMsgs={setMsgs} toast={toast} viewAs={viewAs} nurLesen={nurLesen}/>}
       {/* 12.09.2026 — LE LIVRE DU SALARIÉ N'EST PLUS CHEZ LE SALARIÉ.
           Deux ordres de Wilfrid le même jour. D'abord « Mein Buch ne doit pas
@@ -20074,7 +20185,7 @@ function MaUnterkunftPanel({me,name,toast,nurLesen=false}){
     const text=a.text;
     setSendet(true);
     try{await unterkunftProblemMelden({unterkunftId:uh?uh.unterkunft.id:null,
-      text:`${name}: ${text}`},name);
+      text:`${name}: ${text}`,viewAs:nurLesen},name);
       // n°53 (suite) : la liste des destinataires a changé — le message doit
       // dire QUI a réellement été prévenu, sinon il ment au Mitarbeiter sur ce
       // qui vient de se passer. Il se lit désormais DANS la liste, pas à côté :
@@ -20272,12 +20383,12 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
             if(!a.ok)return;
             const text=a.text;
             try{
+              await fahrgemeinschaftenRepository.mitfahrtAbsagen(f.id,{maId:me?.id,name},text,name);
               await fgProblemRepository.melden({fgId:f.id,typ:"passagier_offen",
-                text:`${name} (${f.baustelle} ${f.datum}): ${text}`},name);
               // §13 : le refus met la FG « à revoir » — la Schicht, elle, ne bouge pas.
               // 11.09.2026 · VT2609 : par la porte qui PRÉVIENT l'équipage (le conducteur
               // n'attend plus quelqu'un qui ne vient pas), pas par le seul statut.
-              await fahrgemeinschaftenRepository.mitfahrtAbsagen(f.id,{maId:me?.id,name},text,name);
+                text:`${name} (${f.baustelle} ${f.datum}): ${text}`},name);
               toast&&toast("✓ "+tt("Gemeldet — die Einsatzleitung organisiert neu"));
             }catch(e){toast&&toast(tt(e.message),"err");}}}>
             ✗ {tt("Kann nicht mitfahren")}</button>}
@@ -20440,7 +20551,7 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
 }
 
 // ---------- MA · PLAN ----------
-function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs,setMsgs,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,mutiereAnwesen,schichtZiel,nurLesen=false,
+function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs,setMsgs,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,mutiereAnwesen,schichtZiel,nurLesen=false,befund=null,
   // Z4 (clause 226) — les trois magasins qui manquaient a la vue sakra.
   antraege=null,durchfuehrung=null,conf2=null}){
   // n°303 · Wortlaut 162 — l'onglet Plan portait 17 boutons ARMÉS et aucun
@@ -20457,13 +20568,13 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
       if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("mcard-flash");
         setTimeout(()=>el.classList.remove("mcard-flash"),1800);}},120);
   },[schichtZiel&&schichtZiel.t]);
-  const[istOpen,setIstOpen]=useState({});
+  const[istOpen,setIstOpen]=useState({});const istTipp=useRef({});
   // M6 (U-ZE-10) : la vue Sakra MONTRE les fils de la case, elle n'en ouvre
   // aucun (le Mitarbeiter ne pose pas de Klärung : `onKlaerung` reste absent,
   // et son bouton porte déjà le motif). `undefined` → `null`.
   const zbKlaerQ=useQuery({queryKey:KLAERUNG_QK,queryFn:()=>klaerungRepository.liste()});
   const zbKlaerungen=zbKlaerQ.data===undefined?null:(zbKlaerQ.data||[]);
-  const tol=+data.stammdaten.istToleranz||15;
+  const tol=(()=>{const t=data.stammdaten.istToleranz;return(t===""||t==null||isNaN(+t))?15:+t;})();
   const upLn=async(ev)=>{const f=ev.target.files&&ev.target.files[0];ev.target.value="";
     if(nurLesen)return sperrHinweis();
     if(!f||!lnForm)return;
@@ -20476,7 +20587,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
     try{const pf=await prepFile(f,1600);const fid=uid();await saveFile(fid,pf);
       const meta={st:"hochgeladen",fileId:fid,fname:pf.name,wer:name,quelle:"mitarbeiter",
         baustelle:lnForm.baustelle,anr:clean(lnForm.anr),von:vo,bis:bi2,tage,ts:new Date().toISOString()};
-      const nn={...lnState};tage.forEach(dd2=>{nn[lnKey(week.tag,lnForm.block,dd2)]=meta;});setLnState(nn);
+      setLnState(p=>{const nn={...(p||{})};tage.forEach(dd2=>{nn[lnKey(week.tag,lnForm.block,dd2)]=meta;});return nn;});
       toast(tt("LN hochgeladen — Danke!"));}catch(err){toast(err.message,"err");}
     setLnForm(null);};
   // ============================================================
@@ -20531,9 +20642,9 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
   //  reconnexion après la panne ne fait pas une seconde cloche.
   // ============================================================
   const saveIst=async(e,dd,von,bis)=>{if(nurLesen)return sperrHinweis();
-    if(!parseHM(von)||!parseHM(bis))return toast(tt("Zeiten im Format HH:MM"),"warn");
+    if(!istHM(von)||!istHM(bis))return toast(tt("Zeiten im Format HH:MM"),"warn");
     const istN=netMinutes(von,bis);
-    const st=Math.abs(istN-e.net)<=tol?"ok":"offen";
+    const vorherIst=ist[e.id];const neuerWert=!vorherIst||vorherIst.von!==von||vorherIst.bis!==bis;const entschieden=!!(vorherIst&&vorherIst.st&&vorherIst.st!=="offen");const st=(entschieden&&neuerWert)?"offen":(entschieden?vorherIst.st:(Math.abs(istN-e.net)<=tol?"ok":"offen"));
     const mon=dd?monthKey(dd):(e.date?monthKey(e.date):null);
     let zu=false;
     // On ne refuse jamais sur une ignorance : une lecture ratée laisse passer
@@ -20559,9 +20670,9 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
       return;
     }
     // S04 — la porte pure décide (bloc au-dessus de `saveIst`), l'écran applique.
-    const meldung=istMeldung({vorher:ist[e.id],plan:{von:e.von,bis:e.bis},ist:{von,bis}});
+    const meldung=istMeldung({vorher:ist[e.id],plan:{von:e.von,bis:e.bis},ist:{von,bis},datum:dd||e.date||null});
     if(meldung.neu){
-      setIst({...ist,[e.id]:{von,bis,st,ts:new Date().toISOString(),plan:e.net}});
+      setIst(p=>({...(p||{}),[e.id]:{von,bis,st,ts:new Date().toISOString(),plan:e.net}}));
       logEreignis({domaene:"durchfuehrung",aktion:"ist_gemeldet",akteur:name,
         vorher:meldung.vorherText,nachher:meldung.nachherText,
         ref:{tag:week&&week.tag,bi:e.block,d:e.tag,schichtDatum:dd?isoDay(dd):null,
@@ -20623,7 +20734,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
     if(alleGruen&&!conf[k])setConf({...conf,[k]:new Date().toISOString()});
     else if(!alleGruen&&conf[k]){const n={...conf};delete n[k];setConf(n);}
   }});
-  const[bstBusy,setBstBusy]=useState(false);
+  const[bstBusy,setBstBusy]=useState(false);const[nurUnbest,setNurUnbest]=useState(false);
   // n°118 : le verrou SYNCHRONE des réponses en cours. `bstBusy` sert à
   // griser le bouton ; celui-ci empêche la rafale. Un `useRef` se met à jour
   // dans le tick même du clic — un `useState` attend le rendu suivant, et
@@ -20831,8 +20942,8 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
       // RÉELLEMENT dû ; les jours écartés sont nommés par la barre du bas.
       return <GanzeWocheLeiste anzahl={best.faellige.length} neue={ns.neue} gedecktAm={ns.am}
         busy={bstBusy||nurLesen} onAlle={wocheOk}/>;})()}
-    <div className="mdays">
-      {week?DAYS.map((day,d)=>{const list=eins.filter(e=>e.tag===d);
+    {week&&<MaBestZaehler week={week} name={name} best={best} nurUnbestaetigte={nurUnbest} setNurUnbestaetigte={setNurUnbest}/>}<div className="mdays">
+      {week?DAYS.map((day,d)=>{const list=maSichtbareKarten(eins,best,nurUnbest,week,name).filter(e=>e.tag===d);
         const dd=dayDate(week.monday,d);const isToday=dd&&dd.toDateString()===now.toDateString();
         const a=isAbsent(abs,name,dd);
         if(!list.length&&!a)return null;
@@ -20843,27 +20954,27 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
           {list.map(e=>{const hw=hinweise[`${wi}_${e.block}`];const ok=key+"_"+e.id;
             // n°320, LE REVERS DE LA FAMILLE : l'exclusion de soi-même se
             // comparait aussi à l'octet près — mesuré à l'écran le 21.08,
-            // « 👥 Mit: T4-MA-STORNO, T14-MA-B » : l'homme figurait dans la
-            // liste de ses propres collègues.
-            const kollegen=[...new Set(all.filter(x=>x.block===e.block&&x.tag===d&&!gleicherName(x.name,name)).map(x=>x.name))];
+            // l'homme figurait dans ses propres collègues. Wortlaut 552 : équipe,
+            // voiture et matériel viennent de `schichtModell`, par `gleicherName`.
+            const sm=schichtModell(e,{week,eins:all,name,sd:data.stammdaten,wi,hinweise,wochen:data.weeks});
             const sak=sakraOf(week,e.block,d,data.stammdaten,all);
             const bst=best.statusVon(e);
             return(<div key={e.id} id={`mcard-${e.block}-${e.tag}`} className={"mcard"+(!e.wirk.zaehlt&&!e.unbestaetigt?" storno":"")+ /* 14.10.2026, Wilfrid : « nicht bestätigt » ist nicht « storniert » — kein durchgestrichener Titel */(e.wirk.zaehlt&&bst.st==="geaendert"?" bst-geaendert":e.wirk.zaehlt&&bst.st==="abgelehnt"?" bst-abgelehnt":"")}>
               <div className="mc-t"><b>{e.baustelle}</b><span className="mc-time">{e.uhrzeit}</span>
                 {e.wirk.label&&<span className={"wchip "+(e.status==="Ausfallschicht bezahlt"?"amber":"red")}>{tt(e.wirk.label)}</span>}</div>
-              <div className="mc-r"><span className="tagfn">{funktionAnzeige(e.funktion,e.zweitfunktion)}</span><span className="mc-k">{e.kunde}{e.anr?` · ${e.anr}`:""}</span></div>
+              <div className="mc-r"><span className="tagfn">{funktionAnzeige(e.funktion,e.zweitfunktion)}</span><span className="mc-k">{sm.kunde}{sm.anr?` · ${sm.anr}`:""}</span></div>
               {e.tp&&(()=>{const t=treffpunktTeile(e.tp);return(
                 <div className="mc-line tp-zeile">{tt("📍 Treffpunkt:")} {t.text&&<b>{t.text}</b>}
                   {t.url&&<a className="tp-link" href={t.url} target="_blank" rel="noreferrer">🗺 {tt(treffpunktLinkLabel(t.host))}</a>}
                 </div>);})()}
-              {e.ap&&<div className="mc-line">{tt("👤 Ansprechpartner:")} <b>{e.ap}</b></div>}
+              {sm.ap&&<div className="mc-line">{tt("👤 Ansprechpartner:")} <b>{sm.ap}</b></div>}
               {/* n°322 : sur un nom divergent, le Sakra se voyait annoncé comme
                   le Sakra de quelqu'un d'autre — avec son propre téléphone. */}
               {sak&&(gleicherName(sak.name,name)
                 ?<div className="mc-sakra self">{tt("⭐ Du bist Sakra dieser Schicht (")}{sak.funktion})</div>
-                :<div className="mc-sakra">{tt("⭐ Sakra:")} <b>{sak.name}</b>{sak.tel?` · +${sak.tel}`:""}</div>)}
-              {kollegen.length>0&&<div className="mc-kollegen">{tt("👥 Mit:")} {kollegen.join(", ")}</div>}
-              {hw&&<div className="mc-hinweis">⚑ {hw}</div>}
+                :<div className="mc-sakra">{tt("⭐ Sakra:")} <b>{sak.name}</b>{sm.sakra&&sm.sakra.tel?` · +${sm.sakra.tel}`:""}</div>)}
+              <MaSchichtInfo m={sm} tt={tt}/>
+              {sm.voll&&hw&&<div className="mc-hinweis">⚑ {hw}</div>}
               {e.kritisch&&<div className="ma-warn">{tt("Einsatz als KRITISCH markiert — besondere Vorsicht.")}</div>}
               {/* n°303 : le tri-état (✓ Bestätigen · ? unsicher · ✕ Ablehnen)
                   écrit `akteur:<le salarié>, quelle:"app"`. Inerte sous des
@@ -20883,7 +20994,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
               <RichtigstellungMarke bezug={{weekTag:week.tag,bi:e.block,tag:d}}/>
               <div className="mc-actions no-print">
                 {treffpunktRoute(e.tp)&&<a className="linkbtn" href={treffpunktRoute(e.tp)} target="_blank" rel="noreferrer">{tt("🗺 Route")}</a>}
-                {(()=>{const t=(e.ap||"").replace(/[^0-9+]/g,"");return t.length>=8?<a className="linkbtn" href={"tel:"+t}>{tt("📞 Ansprechpartner")}</a>:null;})()}
+                {(()=>{const t=(sm.ap||"").replace(/[^0-9+]/g,"");return t.length>=8?<a className="linkbtn" href={"tel:"+t}>{tt("📞 Ansprechpartner")}</a>:null;})()}
                 {isToday&&(()=>{const a=anwesen[e.id];
                   return(<span className="anw-btns">
                     {/* 13.10.2026 · K16 (renfort conversion) — L'ANCRE DU STATUT DE TRAJET.
@@ -21025,13 +21136,13 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                       text:`${e.baustelle||""} · ${tageText||tt(DAYS[d])}`,
                       details:tt("Die Datei wird endgültig gelöscht und kann nur über ein Backup zurückgeholt werden."),
                       gefahr:true,wort:tt("LÖSCHEN"),okLabel:tt("Ja, löschen")}))return;
-                    const nn={...lnState};if(rec.fileId&&!bleibt.length)sSet("file:"+rec.fileId,null);
-                    mitgehen.forEach(k=>{delete nn[k];});delete nn[key];setLnState(nn);toast(tt("LN entfernt"));}}>{tt("entfernen")}</button>}
+                    const mkL=dd?monthKey(dd):null;if(mkL&&await abschlussRepository.istGeschlossen(mkL))return toast(`${monthLabel(mkL)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`,"warn");
+                    try{if(rec.fileId&&!bleibt.length)await sSet("file:"+rec.fileId,null);}catch(err){return toast(tt(schreibFehlerText(err)),"err");}setLnState(p=>{const nn={...(p||{})};mitgehen.forEach(k=>{delete nn[k];});delete nn[key];return nn;});toast(tt("LN entfernt"));}}>{tt("entfernen")}</button>}
                   {(!rec||rec.st==="abgelehnt")&&<>
                     <button className="linkbtn" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();const anr=(week.blocks[e.block]&&week.blocks[e.block].days[d]&&week.blocks[e.block].days[d].anr)||"";const iso=dd?isoDay(dd):isoDay(new Date());setLnForm({block:e.block,baustelle:e.baustelle,anr,von:iso,bis:iso});}}>{tt("hochladen")}</button>
-                    <button className="linkbtn" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setLnState({...lnState,[key]:{st:"digital",wer:name,ts:new Date().toISOString()}});}}>{tt("digital erfasst ✓")}</button></>}
+                    <button className="linkbtn" {...gesperrt} onClick={async()=>{if(nurLesen)return sperrHinweis();const mkL=dd?monthKey(dd):null;if(mkL&&await abschlussRepository.istGeschlossen(mkL))return toast(`${monthLabel(mkL)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`,"warn");setLnState(p=>({...(p||{}),[key]:{st:"digital",wer:name,ts:new Date().toISOString()}}));}}>{tt("digital erfasst ✓")}</button></>}
                 </div>);})()}
-              {dd&&dd<=new Date()&&e.wirk.zaehlt&&(()=>{const rec=ist[e.id];
+              {dd&&dd<=new Date()&&e.wirk.zaehlt&&(()=>{const rec=ist[e.id];const zbAb=befund?(((befund.fuerEinsatz(e)||{}).abrechnung)||null):null; // 22.10, ordre de Wilfrid (volet 3) : le décompte du Lohn-Manager se VOIT ici, sans attendre un OK
                 // 05.09.2026, S04 — « L'écran doit afficher la DIFFÉRENCE :
                 // +0:40 en clair, pas un chiffre nu ». La ligne montrait
                 // « 13:00–23:40 · wird geprüft » et rien d'autre : l'homme qui
@@ -21039,25 +21150,25 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                 // tête son plan (13:00–23:00) pour savoir ce qu'il déclare.
                 // C'est ce chiffre-là qui part au Lohn — il se lit, il ne se
                 // calcule pas.
-                const abwIst=rec?istAbweichung({plan:{von:e.von,bis:e.bis},ist:{von:rec.von,bis:rec.bis}}):null;
+                const abwIst=rec?istAbweichung({plan:{von:e.von,bis:e.bis},ist:{von:rec.von,bis:rec.bis},datum:dd||null}):null;   // X18 : le meme jour que la cellule, deja gardé par `dd&&dd<=new Date()` au-dessus
                 return(<div className="mc-ln no-print" data-testid="mc-ln-ist">
                   <span className="fns" style={{fontWeight:800}}>{tt("🕒 Ist:")}</span>
                   {rec?<span className="fns">{rec.von}–{rec.bis} · {rec.st==="ok"?<span style={{color:C.green,fontWeight:800}}>{tt("bestätigt")}</span>:rec.st==="abgelehnt"?<span style={{color:C.red}}>{tt("abgelehnt")}</span>:tt("wird geprüft")}</span>
-                    :<span className="fns">{tt("wie geplant")}</span>}
+                    :<span className="fns">{tt("wie geplant")}</span>}{zbAb&&<span className="wchip amber" data-anker="ma-ist-abgerechnet" title={(zbAb.label||zbAb.kategorie||"")+(zbAb.text?" — "+zbAb.text:"")}>{tt("Stunden vom Lohn-Manager abgerechnet")}: {fmtH(zbAb.minuten)} h</span>}
                   {abwIst&&<span className={"wchip "+(abwIst.art==="gleich"?"green":"amber")}
                     title={`${tt("Differenz")}: ${tt("Ist")} / ${tt("geplant")}`}>{tt("Differenz")} {abwIst.text}</span>}
                   {/* n°303 : la saisie des Ist-Zeiten est une DÉCLARATION de
                       ses heures (elle part au Lohn). L'entrée est inerte ;
                       l'heure déjà déclarée reste lue juste à gauche. */}
                   <button className="linkbtn" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setIstOpen({...istOpen,[e.id]:!istOpen[e.id]});}}>{istOpen[e.id]?tt("schließen"):tt("Zeiten erfassen")}</button>
-                  {istOpen[e.id]&&(()=>{let v=(rec&&rec.von)||e.von||"";let b2=(rec&&rec.bis)||e.bis||"";
+                  {istOpen[e.id]&&(()=>{const tipp=istTipp.current[e.id]||(istTipp.current[e.id]={});let v=tipp.von!=null?tipp.von:((rec&&rec.von)||e.von||"");let b2=tipp.bis!=null?tipp.bis:((rec&&rec.bis)||e.bis||"");
                     return(<span className="ist-form" data-anker="mitarbeiter-ist-zeit" data-id={e.id}>
                       {/* 04.09.2026, règle (3) : ni <label> ni en-tête de colonne ici —
                           le placeholder était la SEULE étiquette, et il disparaît à
                           la frappe. `aria-label` la rend permanente. */}
-                      <input className="inp cell w-zeit num" aria-label={tt("von")} defaultValue={v} placeholder={tt("von")} onChange={ev=>{v=ev.target.value;}}/>
-                      <input className="inp cell w-zeit num" aria-label={tt("bis")} defaultValue={b2} placeholder={tt("bis")} onChange={ev=>{b2=ev.target.value;}}/>
-                      <button className="linkbtn" onClick={()=>{Promise.resolve(saveIst(e,dd,v,b2)).catch(err=>console.warn("[ma] Ist-Zeit",err));setIstOpen({...istOpen,[e.id]:false});}}>{tt("speichern")}</button></span>);})()}
+                      <input className="inp cell w-zeit num" aria-label={tt("von")} defaultValue={v} placeholder={tt("von")} onChange={ev=>{v=ev.target.value;tipp.von=v;}}/>
+                      <input className="inp cell w-zeit num" aria-label={tt("bis")} defaultValue={b2} placeholder={tt("bis")} onChange={ev=>{b2=ev.target.value;tipp.bis=b2;}}/>
+                      <button className="linkbtn" onClick={()=>{Promise.resolve(saveIst(e,dd,v,b2)).catch(err=>console.warn("[ma] Ist-Zeit",err));delete istTipp.current[e.id];setIstOpen({...istOpen,[e.id]:false});}}>{tt("speichern")}</button></span>);})()}
                 </div>);})()}
               {geplanteSchicht(e)&&<button className="btn-problem" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setProb({baustelle:e.baustelle,tag:d,date:dd});setPtxt("");}}>{tt("⚠ Problem auf dieser Baustelle melden")}</button>}
               {geplanteSchicht(e)&&<button className="btn-problem" style={{background:"#FCF2E7",borderColor:"#EFD8BD",color:C.amber}} {...gesperrt}
@@ -21169,7 +21280,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
 }
 
 // ---------- MA · STUNDEN (Netto-Arbeitsstunden · Verlauf Tag/Woche/Monat — KEIN Geld, cahier §23) ----------
-function MaStunden({data,name}){
+function MaStunden({data,name,befund}){ // 22.10, ordre de Wilfrid (volet 3) : le miroir — ses Istzeiten et toute correction, sans attendre un OK
   const sd=data.stammdaten;
   // n°73 : le suivi des congés est tenu par la Verwaltung — on le LIT, on ne
   // le recalcule pas (voir JOSAN-P1-040 plus bas).
@@ -21184,26 +21295,26 @@ function MaStunden({data,name}){
     sGet("state:buero",[]).then(l=>{if(ok)setBueroU(Array.isArray(l)?l:[]);}).catch(()=>{});
     return()=>{ok=false;};},[vwMa.urlaubKonto]);
   const[seg,setSeg]=useState("woche");
-  // n°320 — ses HEURES. Même famille, même asymétrie.
+  // n°320 — ses HEURES. 22.10, ordre de Wilfrid (volet 3) : chaque Einsatz
+  // porte son REFLET (`sp` : minutes que la paie retient, badge Ist/korrigiert)
+  // — `spiegelFuer` tranche par le MÊME arbitre que la paie (istEinsatz).
   const all=useMemo(()=>allEinsaetze(data).filter(e=>gleicherName(e.name,name))
-    .map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt),[data,name]);
-  const qNet=all.reduce((s,e)=>s+e.net,0);
+    .map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt)
+    .map(e=>({...e,sp:spiegelFuer(e,befund)})),[data,name,befund]);
+  const qNet=all.reduce((s,e)=>s+e.sp.echt,0);
   const mkNow=monthKey(new Date());
   const monat=all.filter(e=>monthKey(e.date)===mkNow);
-  const mNet=monat.reduce((s,e)=>s+e.net,0);
-  // Verlauf — réutilise l'agrégat computeWeek existant (perMA) + regroupements Tag/Monat
-  // n°321 — MESURÉ À L'ÉCRAN LE 21.08 : `perMA` est indexé par un NOM. La clé
-  // est posée avec celui de la cellule du plan, demandée ici avec celui des
-  // Stammdaten. Une espace finale, et les ONZE semaines du Verlauf tombaient à
-  // `0 Einsätze · 0:00 h` — pendant que l'en-tête du même écran, corrigé par
-  // le n°320, continuait d'afficher `15:00 h · 2 Einsätze`.
-  const proWoche=useMemo(()=>data.weeks.map(w=>{const p=computeWeek(w).perMA[namensSchluessel(name)];
-    return{tag:w.tag,label:weekLabel(w),n:p?p.count:0,net:p?p.net:0};}),[data,name]);
+  const mNet=monat.reduce((s,e)=>s+e.sp.echt,0);
+  // n°321 (perMA indexé par NOM : une espace finale et le Verlauf tombait à
+  // 0:00 sous un en-tête à 15:00) puis 22.10, ordre de Wilfrid (volet 3) : le
+  // Verlauf se regroupe depuis `all` — la MÊME liste refletée que l'en-tête.
+  const proWoche=useMemo(()=>{const je={};all.forEach(e=>{const o=je[e.wi]=je[e.wi]||{n:0,net:0};o.n++;o.net+=e.sp.echt;});
+    return data.weeks.map((w,i)=>({tag:w.tag,label:weekLabel(w),n:je[i]?je[i].n:0,net:je[i]?je[i].net:0}));},[data,all]);
   const proTag=useMemo(()=>{const m={};all.forEach(e=>{const k=isoDay(e.date);
-    const o=m[k]=m[k]||{date:e.date,net:0,n:0,bst:new Set()};o.net+=e.net;o.n++;o.bst.add(e.baustelle);});
+    const o=m[k]=m[k]||{date:e.date,net:0,n:0,bst:new Set(),ist:0,abr:0};o.net+=e.sp.echt;o.n++;o.bst.add(e.baustelle);if(e.sp.abrechnung)o.abr++;else if(e.sp.istZeit)o.ist++;});
     return Object.values(m).sort((a,b)=>b.date-a.date).slice(0,21);},[all]);
   const proMonat=useMemo(()=>{const m={};all.forEach(e=>{const k=monthKey(e.date);
-    const o=m[k]=m[k]||{mk:k,net:0,n:0};o.net+=e.net;o.n++;});
+    const o=m[k]=m[k]||{mk:k,net:0,n:0};o.net+=e.sp.echt;o.n++;});
     return Object.values(m).sort((a,b)=>b.mk.localeCompare(a.mk));},[all]);
   return(<div data-anker="mitarbeiter-stunden">
     <div className="geld-hero">
@@ -21215,10 +21326,10 @@ function MaStunden({data,name}){
       {[["tag",tt("Tag")],["woche",tt("Woche")],["monat",tt("Monat")]].map(([id,l])=>(
         <button key={id} className={seg===id?"on":""} onClick={()=>setSeg(id)}>{l}</button>))}
     </div>
-    <Sec n="⏱" t="VERLAUF" sub="Geleistete Netto-Stunden (ohne Pausen) — dein Arbeits-Verlauf pro Tag, Woche oder Monat. Storniert & unbezahlte Ausfälle zählen nicht.">
+    <Sec n="⏱" t="VERLAUF" sub="Deine Ist-Zeiten, wie die Lohnabrechnung sie rechnet — bestätigte Ist-Zeiten und Korrekturen des Lohnbüros sofort sichtbar, sonst der Plan. Storniert & unbezahlte Ausfälle zählen nicht.">
       {seg==="tag"&&(proTag.length?proTag.map(r=>(
         <div key={isoDay(r.date)} className="drow"><span className="b" style={{minWidth:62}}>{dateLabel(r.date)}</span>
-          <span className="grow fns">{[...r.bst].join(" · ")}</span>
+          <span className="grow fns">{[...r.bst].join(" · ")}{r.abr?<span className="wchip amber" title={tt("Stunden vom Lohn-Manager abgerechnet")}>{tt("korrigiert")}</span>:r.ist?<span className="wchip green">{tt("Ist")}</span>:null}</span>
           <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty>{tt("Noch keine Einsätze.")}</Empty>)}
       {seg==="woche"&&(proWoche.length?proWoche.map(r=>(
         <div key={r.tag} className={"drow"+(r.n?"":" dim")}><span className="grow b">{r.label}</span>
@@ -21296,7 +21407,7 @@ function MaStunden({data,name}){
         // solde négatif inventé se croit — surtout quand il vous concerne.
         const restA=urlaubRestAnzeige(konto,now,std,belegtU);const rest=restA.wert;
         const ziel=+sd.zielStunden||40;
-        const soll=data.weeks.length*ziel*60;const saldo=qNet-soll;
+        const soll=new Set(all.map(e=>e.weekTag).filter(Boolean)).size*ziel*60;const saldo=qNet-soll;
         return(<>
           <div className="drow"><span className="grow b">{tt("Urlaubsanspruch")} {yr}</span><span className="mono">{anz.wert==null?"—":total+" "+tt("Tage")}</span></div>
           <div className="drow"><span className="grow b">{tt("Genommen")} {yr}</span><span className="mono">{usedThis} {tt("Tage")}
@@ -21351,7 +21462,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,viewAs,nurLesen=false}){
   useEffect(()=>{if(seg==="dispo")endRef.current?.scrollIntoView?.({block:"end"});},[seg,msgs.length]);
   useEffect(()=>{if(seg!=="dispo"||!me||!quittiert)return;
     if(msgs.some(m=>m.maId===me.id&&m.from==="dispo"&&!m.rm))
-      setMsgs(msgs.map(m=>m.maId===me.id&&m.from==="dispo"?{...m,rm:true}:m));
+      setMsgs(p=>(p||[]).map(m=>m.maId===me.id&&m.from==="dispo"?{...m,rm:true}:m));
   },[seg,msgs.length,quittiert]);
   const sendDispo=()=>{if(nurLesen)return sperrHinweis();
     const t=clean(txt);if(!t||!me)return;
@@ -21367,7 +21478,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,viewAs,nurLesen=false}){
     // moment : la passer par tt() rendait le garde des six langues rouge cinq
     // fois pour une phrase qui serait restee allemande de toute facon. La
     // dette est nommee ici plutot que deguisee en correctif.
-    setTxt("");toast(`Gesendet (${TOPICS[dtopic]}) — die zuständige Stelle sieht es sofort`);};
+    setTxt("");toast(themenSatz(GESENDET_AN_STELLE,TOPICS[dtopic]));};
   const thread=msgs.filter(m=>m.maId===me?.id).sort((a,b)=>a.ts.localeCompare(b.ts));
   return(<div className="chatwrap">
     <div className="seg2 wide">
@@ -21388,24 +21499,24 @@ function MaChat({data,name,me,msgs,setMsgs,toast,viewAs,nurLesen=false}){
           return(<div key={m.id} className={"bub"+(mine?" me":"")}>
           {edD===m.id
             ?<span className="ist-form ed"><textarea className="inp cell chat-ta-ed" rows={2} value={edT} onChange={e=>setEdT(e.target.value)}/>
-              <button className="linkbtn" onClick={()=>{const t=clean(edT);if(!t)return;setMsgs(msgs.map(x=>x.id===m.id?{...x,text:t,edit:new Date().toISOString()}:x));setEdD(null);}}>OK</button>
+              <button className="linkbtn" onClick={()=>{const t=clean(edT);if(!t)return;if(nurLesen)return sperrHinweis();if(new Date()-new Date(m.ts)>=30*60000)return toast(tt("Älter als 30 Minuten — diese Nachricht lässt sich nicht mehr ändern. Dein Text bleibt stehen."),"warn");setMsgs(p=>(p||[]).map(x=>x.id===m.id?{...x,text:t,edit:new Date().toISOString()}:x));setEdD(null);}}>OK</button>
               <button className="linkbtn" onClick={()=>setEdD(null)}>✕</button></span>
             :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:"var(--fs-3xs)"}}> ({tt("bearbeitet")})</i>}</div>}
-          <div className="bub-m">{m.from==="dispo"?tt("Disposition ·"):""}<i className="topic-chip" style={{"--tc":TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleString(activeLocale(),{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
+          <div className="bub-m">{m.from==="dispo"?tt("Disposition ·"):""}<i className="topic-chip" style={{"--tc":TOPIC_C[msgTopic(m)]}}>{tt(TOPICS[msgTopic(m)])}</i>{new Date(m.ts).toLocaleString(activeLocale(),{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
             {frisch&&edD!==m.id&&!nurLesen&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:"var(--fs-xxs)"}} onClick={()=>{setEdD(m.id);setEdT(m.text);}}>✎</button>
-              <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={async()=>{if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)}))setMsgs(msgs.filter(x=>x.id!==m.id));}}>🗑</button></span>}</div>
+              <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={async()=>{if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)}))setMsgs(p=>(p||[]).filter(x=>x.id!==m.id));}}>🗑</button></span>}</div>
         </div>);}):<Empty>{tt("Noch keine Mitteilungen mit der Disposition.")}</Empty>}
         <div ref={endRef}/></div>
       <div className="chat-input big">
         <textarea className="inp chat-ta" rows={3} readOnly={nurLesen} disabled={nurLesen}
-          placeholder={nurLesen?tt(MA_ANSICHT_SPERRWORT):`Mitteilung (${TOPICS[dtopic]}) an die Disposition …`} value={txt}
+          placeholder={nurLesen?tt(MA_ANSICHT_SPERRWORT):themenSatz(INVITE_AN_DISPOSITION,TOPICS[dtopic])} value={txt}
           onChange={e=>setTxt(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendDispo();}}}/>
         <div className="chat-send-row">
           {/* n°310 : le seul contrôle inerte de ce bloc sans son mot — le
               textarea le porte en placeholder, le bouton d'envoi par
               `gesperrt`, ce sélecteur par rien. */}
           <JosanWahl className="inp tsel" value={dtopic} disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onChange={e=>setDtopic(e.target.value)}>
-            {Object.keys(TOPICS).map(t=><option key={t} value={t}>{TOPICS[t]}</option>)}</JosanWahl>
+            {Object.keys(TOPICS).map(t=><option key={t} value={t}>{tt(TOPICS[t])}</option>)}</JosanWahl>
           <span className="grow"/>
           <button className="btn-prim sendbtn" {...gesperrt} onClick={sendDispo}>{I.send}</button></div></div>
       <div className="chat-note">✎ {tt("Eigene Nachrichten kannst du 30 Minuten lang bearbeiten oder löschen.")}</div>
@@ -21615,7 +21726,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
           if(!await frage({titel:tt("Profilfoto entfernen?"),text:me.name||"",
             details:tt("Das Bild wird endgültig gelöscht. Ein neues Foto kann jederzeit hochgeladen werden."),
             gefahr:true,okLabel:tt("Ja, entfernen")}))return;
-          await sSet("foto:"+me.id,null);delete FOTO[me.id];setBump(b=>b+1);toast("Profilfoto entfernt");}}>{tt("🗑 Foto entfernen")}</button>}
+          try{await sSet("foto:"+me.id,null);delete FOTO[me.id];setBump(b=>b+1);toast(tt("Profilfoto entfernt"));}catch(err){toast(tt(schreibFehlerText(err)),"err");}}}>{tt("🗑 Foto entfernen")}</button>}
       </div>
       <div className="hint">{tt("Dein Foto sehen deine Kolleginnen und Kollegen im Team-Chat sowie die Disposition.")}</div></Sec>
     {(()=>{const soc=data.stammdaten.social||{};
@@ -21633,7 +21744,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
         <button className="linkbtn" onClick={()=>down(l)}>{tt("Herunterladen")}</button></div>))
         :<Empty>{tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</Empty>}</Sec>
     <Sec n="☰" t="MEINE DATEN" sub="Startpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung).">
-      <div className="prof-row"><span>{tt("Name")}</span><b>{me.name}</b></div>
+      <div className="prof-row"><span>{tt("Name")}</span><b>{me.name}</b></div>{maKennungen(me).map(k=><div key={k.feld} className="prof-row" data-testid={"ma-profil-"+k.anker}><span>{tt(k.label)}</span><b>{k.wert||"—"}</b></div>)}{/* T5 · A4 (#3) : SAP-Nr. et Share-ID de SA fiche, lecture seule — « — » quand la Disposition ne les a pas poses, jamais inventes */}
       {/* U1.5 — MEINE ANGABEN : SES FAITS, JAMAIS SON RANG (D3).
           Place ICI et pas dans un ecran neuf : c est deja l endroit ou il
           corrige son adresse et son telephone. Lui montrer ses trous a
@@ -21905,8 +22016,8 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
     // n'était choisi. Le mot tombe ICI, dans le formulaire, à côté du bouton
     // (n°124) : c'est le seul endroit où il peut encore corriger.
     const dFehler=abwesenheitDatumFehler({typ,von,bis:bis||von});
-    if(dFehler)return setFehler(datumFehlerWort(dFehler));
-    if(typ==="vorschuss"&&!betrag)return setFehler(tt("Bitte Betrag angeben."));
+    if(dFehler)return setFehler(datumFehlerWort(dFehler));if(von&&bis&&String(bis)<String(von))return setFehler(tt("Bis-Datum liegt vor Von-Datum."));
+    if(typ==="vorschuss"&&!(+betrag>0))return setFehler(tt("Bitte Betrag angeben."));
     if(typ==="tausch"&&!von)return setFehler(tt("Bitte Schicht wählen."));
     // 05.09.2026 · S37 — un « sonstiger Antrag » SANS TEXTE ne dit rien à
     // personne : ni le destinataire, ni le journal, ni la cloche. Le seul
@@ -22048,3 +22159,435 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
 
 
 // --- Montage assure par src/main.jsx (App deja exporte plus haut) ---
+
+// ============================================================
+//  SIM5 · 22.10.2026 — ABW-X04-LOHNMONAT-LO-SETZEN · LA CLOTURE CENTRALE
+//  DU MOIS, POUR LES ECRANS QUI ECRIVENT UN JOUR SANS PASSER PAR LE
+//  WOCHENPLAN.
+//
+//  POURQUOI CE BLOC EST EN FIN DE FICHIER. Les registres du LAUF 4
+//  portent des milliers de citations `App.jsx:<n>` : une seule ligne
+//  inseree au milieu du monolithe en deplace des milliers. Tout ce qui
+//  s'ajoute vient donc APRES la derniere ligne du fichier, et les
+//  retouches du corps sont des remplacements ligne pour ligne.
+//
+//  CE QUI ETAIT FAUX, mesure a l'ecran par S1-bureau le 22.10 a 08 h 29
+//  (RUN/ist/x04-mois-clos-ecran.json, build index-DDW1eYaE.js, compte
+//  p-rolle-chefin) : sur l'ecran Lohn-Monat ouvert sur « Oktober 2026 »,
+//  un mois que le staging porte CLOS, les boutons « LO setzen ✓ » sont
+//  actifs, sans title ni marque, et un clic reel ECRIT (plan_woche_
+//  schreiben 200) sans aucun toast. Au source, l.16891 ne consultait que
+//  le verrou de la PAIE (`lohnAb[mk].zu`) et jamais la cloture CENTRALE
+//  du mois — celle que le Wochenplan consulte par `monatSperrt` (l.7632)
+//  et que treize autres portes de la maison posent. Les deux partagent le
+//  mot « mois clos » sans etre la meme donnee. C'est la famille « une
+//  garde qui surveille un nom se contourne ».
+//
+//  UNE SEULE GARDE, JAMAIS UNE SECONDE LISTE. L'autorite vit deja dans
+//  `src/lib/bugs947/monatsgarde.js` (`ersterGesperrterMonat`), lue par le
+//  Wochenplan et par WhatsAppExport (l.12836). Ce hook n'en est que la
+//  lecture React : il ne decide rien, il ne tient aucune seconde liste de
+//  mois clos.
+//
+//  POURQUOI UN ETAT ET PAS UN `await` DANS LE GESTE — la raison du
+//  Wochenplan, mot pour mot : le geste doit pouvoir DIRE son refus avant
+//  le clic (bouton desactive, title qui porte le motif), ce qu'une lecture
+//  asynchrone posee dans le `onClick` ne permet pas. La question est donc
+//  posee une fois par mois affiche, et le refus se lit synchroniquement au
+//  moment du geste.
+//
+//  ET ON NE REFUSE JAMAIS SUR UNE IGNORANCE : tant que la reponse n'est
+//  pas revenue, la carte est vide et rien n'est bloque — `ersterGesperrter
+//  Monat` avale deja la lecture qui jette. Le verrou de la paie reste
+//  derriere, intact : la Lohnbuchhaltung qui libere un mois OUVERT doit
+//  continuer a pouvoir, c'est la « Kernaufgabe » que la section nomme.
+// ============================================================
+function useZentraleMonatssperre(monate){
+  const schluessel=[...new Set((Array.isArray(monate)?monate:[monate]).filter(Boolean).map(String))].sort().join("|");
+  const[zu,setZu]=useState({});
+  useEffect(()=>{let abgebrochen=false;
+    (async()=>{
+      const stand={};
+      for(const m of (schluessel?schluessel.split("|"):[])){
+        const geschlossen=await ersterGesperrterMonat([m],(k)=>abschlussRepository.istGeschlossen(k));
+        stand[m]=(geschlossen===m);
+      }
+      if(!abgebrochen)setZu(stand);
+    })();
+    return()=>{abgebrochen=true;};
+  },[schluessel]);
+  return zu;
+}
+
+/** LE MOT du refus, et il n'y en a qu'un : celui du Wochenplan
+ *  (`monatSperrt`, l.7634). Il NOMME le mois en toutes lettres — jamais sa
+ *  cle brute. Tout geste de la coque qui refuse un mois clos passe par
+ *  ici : une seule autorite de mot pour un seul fait (n'326). */
+function monatsSperrSatz(mk){
+  return`${monthLabel(mk)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`;
+}
+
+/** Le jugement d'un jour ou d'un mois affiche, pour un geste qui tient la
+ *  carte rendue par `useZentraleMonatssperre`. Rend "" quand rien ne s'y
+ *  oppose — et "" se lit « pas de motif », jamais « clos ». */
+function zentralesMonatsUrteil(mk,zu){
+  return(mk&&zu&&zu[mk])?monatsSperrSatz(mk):"";
+}
+
+// ============================================================
+//  SIM5 · 22.10.2026 — X04, VOLET « UNE AUTRE SEMAINE EST AUSSI UN MOIS ».
+//
+//  La carte de `useZentraleMonatssperre` ne porte que les mois d'UNE
+//  semaine : celle qu'un ecran affiche. Trois ecritures du domaine
+//  materiel visent `v.wi`, c'est-a-dire N'IMPORTE QUELLE semaine
+//  (App.jsx:15444, 15796 et la suppression de position de la bande des
+//  stornos). Pour elles, la cloture se lit par un `await` franc, comme
+//  `delB` le fait au geste C — et ces trois sites le permettent : l'une
+//  est deja `async`, les deux autres sont des rappels dont personne ne lit
+//  le retour.
+//
+//  LE MOIS SE LIT DANS LE PLAN, PAS DANS L'OBJET TRANSMIS. L'objet `v`
+//  arrive de deux sources (MaterialVerfolgung.jsx:1661 : un
+//  `vorschlagAktion.aktion` ou un `geplanteAusgabe`), et seule la seconde
+//  porte a coup sur un `dateIso`. Se fier a un champ qui peut manquer,
+//  c'est se fier a une garde qui s'evapore. On part donc de la semaine de
+//  la reference, puis du `tag` de la position elle-meme — et c'est aussi
+//  plus juste, puisque la position a pu bouger entre l'affichage et le
+//  clic (ce que ces portes verifient deja par le nom).
+// ============================================================
+/** Le mois de la position de materiel que designe une reference (wi,bi,mi),
+ *  lu dans LE PLAN. Rend "" sur toute reference illisible : on ne refuse
+ *  jamais un geste ordinaire sur une ignorance. */
+function matMonatVonRef(weeks,wi,bi,mi){
+  const w=Array.isArray(weeks)?weeks[wi]:null;
+  const b=w&&Array.isArray(w.blocks)?w.blocks[bi]:null;
+  const z=b&&Array.isArray(b.mat)?b.mat[mi]:null;
+  const dd=(w&&w.monday&&z)?dayDate(w.monday,z.tag??0):null;
+  return dd?monthKey(dd):"";
+}
+
+/** La porte d'un geste qui touche une semaine QUELCONQUE : elle demande la
+ *  cloture centrale a l'autorite unique de la maison et rend le MOTIF du
+ *  refus, "" quand rien ne s'y oppose. Une lecture qui jette ne ferme rien
+ *  (`ersterGesperrterMonat` l'avale deja). */
+async function zentralerMonatsStopp(mk){
+  if(!mk)return"";
+  const zu=await ersterGesperrterMonat([mk],(k)=>abschlussRepository.istGeschlossen(k));
+  return zu===mk?monatsSperrSatz(mk):"";
+}
+
+// ============================================================
+//  SIM5 · 22.10.2026 — X04, VOLET AUSTRITT : UN DEPART S'ENREGISTRE
+//  TOUJOURS, MAIS IL NE VIDE PLUS LES CASES D'UN MOIS CLOS.
+//
+//  LA RAISON ECRITE ETAIT UNE DEDUCTION, PAS UN FAIT. Le fichier portait
+//  sa propre justification a l.18636 : « LE MOIS CLOS N'A PAS BESOIN DE
+//  GARDE ICI, et c'est une raison, pas un oubli : seules les cases
+//  STRICTEMENT APRES le jour du depart sont videes, et un Monatsabschluss
+//  ne ferme que des mois passes. » Le raisonnement se tient sur le
+//  calendrier ; la cloture, elle, est une DONNEE que quelqu'un pose. Dans
+//  le monde de SIM5, T0 est le 22.10.2026 et OCTOBRE 2026 est CLOS : les
+//  cases du 23 au 31 octobre sont a la fois strictement apres le jour du
+//  depart ET dans un mois clos. Un candidat deduit n'est pas un fait —
+//  lecon deja payee par ce lot une fois (retractation LagerAbgleich).
+//
+//  CE QUI EST REFUSE, ET CE QUI NE L'EST PAS (CONSIGNES-SIM5 §0 bis,
+//  22.10 14 h 45, point 6) : le depart RESTE enregistrable, c'est un fait
+//  de personne et pas une retouche de plan. Ce qui est refuse, c'est le
+//  VIDAGE des cellules d'un mois clos : elles restent telles quelles, les
+//  cellules des mois ouverts se vident, et l'ecran DIT lesquelles il a
+//  gardees et pourquoi. Rien du retrait de la fiche n'est touche ici.
+//
+//  LA PORTE ETAIT DEJA PRETE, ET C'EST LA MOITIE DE L'HISTOIRE.
+//  `austrittSchichten` (einsatzsteuerung/logic.js) accepte un juge
+//  `gesperrt = () => false` et range les cases jugees closes dans une
+//  TROISIEME liste. Meme motif qu'au geste F : une garde juste que
+//  personne n'alimente ne garde rien. Le defaut inerte faisait que la
+//  porte se comportait exactement comme avant tant que l'hote se taisait.
+//
+//  LE JUGE EST SYNCHRONE, DONC LA CARTE SE LIT AVANT — ET AVANT LA BOITE.
+//  La boite annonce `planFolgen.entfernen.length` avant le clic : une
+//  boite qui promet cinq cases pour n'en vider que trois serait un
+//  mensonge signe d'un mot tape a la main. La carte est donc demandee
+//  avant, et le compte de la boite redevient vrai tout seul.
+//
+//  AUCUN MOT NEUF. `src/i18n.auto.js` est hors du perimetre d'O1, et une
+//  phrase allemande sans ses cinq traductions est un demi-ecran. Le
+//  rapport ne compose donc QUE des unites deja traduites — le compte par
+//  « geplante Schicht(en) betroffen », le motif par `monatsSperrSatz`.
+//  Une phrase dediee (« ... behalten ») serait plus claire : elle est
+//  routee, pas improvisee.
+// ============================================================
+/** La carte des mois clos que touche un depart. On demande d'abord a la
+ *  porte PURE, sans juge, quelles cases elle VIDERAIT ; on ne lit la
+ *  cloture que pour les mois de celles-la. Deux passes sur le plan, et
+ *  c'est voulu : la porte reste pure, et la boite ne promet que ce qui
+ *  partira vraiment. */
+async function austrittMonatsKarte(weeks,m,stichtag){
+  const kandidaten=austrittSchichten(weeks||[],{name:m&&m.name,maId:m&&m.id,stichtag}).entfernen;
+  const karte={};
+  for(const mk of[...new Set(kandidaten.map(e=>String((e&&e.datum)||"").slice(0,7)).filter(Boolean))]){
+    const zu=await ersterGesperrterMonat([mk],(k)=>abschlussRepository.istGeschlossen(k));
+    if(zu===mk)karte[mk]=true;
+  }
+  return karte;
+}
+
+/** Le juge que l'ecran passe a la porte : ce jour tombe-t-il dans un mois
+ *  clos ? Le mois se lit dans le `datum` que LA PORTE a calcule — jamais
+ *  recalcule ici, sinon ce serait une seconde verite de calendrier (la
+ *  faute que le geste E a ecartee pour le materiel). Carte vide = rien de
+ *  clos : on ne refuse pas un depart sur une ignorance. */
+function austrittMonatGesperrt(karte,isoTag){
+  const mk=String(isoTag||"").slice(0,7);
+  return!!(mk&&karte&&karte[mk]);
+}
+
+/** CE QUE LE DEPART N'A PAS EMPORTE, DIT A L'ECRAN ET AU VERLAUF. L'ecran
+ *  nomme combien de cases sont restees et POURQUOI, en toutes lettres et
+ *  par la maison unique du mot ; le Verlauf porte UNE LIGNE PAR CASE
+ *  gardee — le motif S33 (« une case, une ligne de Verlauf »), applique a
+ *  l'inverse du vidage. Rien a dire ne dit rien : un rapport a zero
+ *  serait du bruit, comme les deux toasts voisins le posent deja. */
+function austrittGesperrteMelden(gesperrt,m,toast){
+  const liste=Array.isArray(gesperrt)?gesperrt:[];
+  if(!liste.length)return;
+  const monate=[...new Set(liste.map(e=>String((e&&e.datum)||"").slice(0,7)).filter(Boolean))].sort();
+  if(toast)toast(`${liste.length} ${tt("geplante Schicht(en) betroffen")} — ${monate.map(monatsSperrSatz).join(" · ")}`,"warn");
+  for(const e of liste)
+    logEreignis({domaene:"plan",aktion:"aus_schicht_behalten",ref:e.weekTag,
+      vorher:e.name,nachher:e.name,grund:monatsSperrSatz(String((e&&e.datum)||"").slice(0,7)),
+      details:{woche:e.weekTag,block:e.block,tag:e.tag,datum:e.datum,
+        baustelle:e.baustelle,funktion:e.funktion,maId:(m&&m.id)||null}}).catch(()=>{});
+}
+
+// ============================================================
+//  SIM5 · 22.10.2026 — REGLE DOPPELBELEGUNG : UNE PERSONNE NE S'INSCRIT
+//  PAS DEUX FOIS DANS LA MEME SCHICHT.
+//
+//  LA REGLE, ET D'OU ELLE VIENT. Wilfrid, 22.10 18 h 35, ses mots : « deux
+//  nom sur la meme personne le meme schicht a la meme heure ». Portee par
+//  CONSIGNES-SIM5 §0 bis : la MEME personne ne s'inscrit pas DEUX FOIS sur
+//  la MEME Schicht au meme horaire. DEUX PERSONNES DIFFERENTES SUR LA MEME
+//  SCHICHT RESTENT UNE EQUIPE — c'est le cas normal du metier, et une garde
+//  qui la fermerait fermerait l'ecran de planification en entier.
+//
+//  « MEME SCHICHT A LA MEME HEURE » ≡ « MEME KASTEN, MEME JOUR », et c'est
+//  une mesure, pas une interpretation : `blocks[bi].days[d].uhrzeit` est
+//  UNIQUE pour tout le Kasten-jour. Il n'y a pas de creneau plus fin a
+//  juger, donc il n'y en avait pas a inventer. Et `zweitfunktion` est un
+//  CHAMP DE LA CELLULE, pas une seconde ligne : « une personne qui tient
+//  deux fonctions le meme jour » (decision du 17.09) ne produit aucun
+//  doublon de ligne.
+//
+//  LA REGLE DU JOUR NE BOUGE PAS. `schonEingeplantAmTag` (module antraege,
+//  decision du 05.09, terrain S03) refuse le meme homme deux fois le meme
+//  JOUR, a travers les Baustellen, horaires ignores — et elle couvre donc
+//  DEJA ce cas-ci pour les deux portes qui la consultent (le Tausch et
+//  l'assistant `planTuer`). Ce geste n'etend ni ne retire cette regle : il
+//  ferme la porte qui ne consultait RIEN, celle du plan A LA MAIN, avec la
+//  maille que Wilfrid a nommee. La coque ne duplique pas la regle du jour.
+//
+//  LA PERSONNE JUGEE EST L'EFFECTIVE, et le choix est nomme. La consigne
+//  relayee disait « le meme nom (gemeldet ou abgerechnet) ». Lu comme « les
+//  deux colonnes, chacune pour soi », cela refuserait d'ecrire Adel a cote
+//  d'une ligne ou Adel n'est que le nom ANNONCE et ou quelqu'un d'autre est
+//  decompte — donc a cote d'une ligne ou Adel N'EST PAS. La maison a
+//  tranche l'inverse deux fois, par ecrit : Wilfrid le 09.10 (« c'est le nom
+//  abgerechnet als qui va tatsachlich au chantier […] il n'y a pas
+//  d'alternative »), `schonEingeplantAmTag` qui lit `abgerechnet||gemeldet`,
+//  et le registre de notification de ce fichier qui lit `effektiveZelle`
+//  (« la comparaison se fait sur la personne effective de ces lignes, pas
+//  sur leur colonne gemeldet als »). ENTRE SOUS-REFUSER ET SUR-REFUSER, ON
+//  PREND LE MOINS DESTRUCTEUR : sous-refuser laisse passer un cas etroit,
+//  sur-refuser CASSE UNE ECRITURE LEGITIME. Si Wilfrid veut les deux
+//  colonnes chacune pour soi, c'est UNE ligne a changer, et la clause ③ du
+//  banc l'epingle pour que le changement se voie.
+//
+//  L'IDENTIFIANT PRIME, LE NOM SUIT (U0.1, n°319/321) : deux homonymes ne
+//  sont pas la meme personne, et un homme renomme reste le meme. Quand les
+//  deux cotes portent un identifiant, c'est lui qui tranche ; sinon le nom,
+//  par `gleicherName` — jamais a l'octet, un espace surnumeraire dans un
+//  champ libre a datalist ne doit pas ouvrir la porte au doublon.
+//
+//  VIDER UNE CASE NE SE REFUSE JAMAIS : une regle ne retient pas un retrait.
+//
+//  LE MOT NE SE REECRIT PAS ICI. `TAUSCH_REFUS_TEXT.doppelt` — « Dieser
+//  Kollege ist an diesem Tag bereits eingeplant » — est deja la phrase de la
+//  maison pour ce refus exact, traduite dans les six langues, et deja
+//  importee par ce fichier. Une phrase dediee (« ... schon in dieser
+//  Schicht ») serait plus precise : elle est ROUTEE, pas improvisee —
+//  src/i18n.auto.js est hors du perimetre d'O1 et une phrase allemande sans
+//  ses cinq traductions est un demi-ecran.
+// ============================================================
+/** Une AUTRE ligne du meme Kasten porte-t-elle la meme personne ce jour-la ?
+ *  Rend le nom trouve (pour que le motif puisse le nommer), "" sinon — et ""
+ *  se lit « rien ne s'y oppose », jamais « pas verifie ». */
+function doppelteZeileInSchicht(week,bi,pi,d,wert,stammdaten){
+  const n=clean(wert);
+  if(!n)return"";
+  const id=clean((effektivePerson({gemeldet:n},stammdaten)||{}).maId);
+  const pers=((week&&week.blocks&&week.blocks[bi])||{}).pers||[];
+  for(let j=0;j<pers.length;j++){
+    if(j===pi)continue;
+    const eff=effektiveZelle((pers[j]&&pers[j].perDay)?pers[j].perDay[d]:null)||{};
+    const wer=clean(eff.name);
+    if(!wer)continue;
+    const zid=clean(eff.maId);
+    if((id&&zid)?zid===id:gleicherName(wer,n))return wer;
+  }
+  return"";
+}
+
+// ============================================================
+//  SIM5 · 22.10.2026 — DEUX REPARATIONS DE MES PROPRES GESTES, ET LA
+//  MEME LECON QUE LE BANC `agenten-bau7` M'AVAIT DEJA DONNEE LE MATIN.
+//
+//  ① LA FENETRE DE 3500 SIGNES DE `delB`. Le banc
+//  `agenten-axe-r08-a4-a7-a8-a14-a15-melder-panne-sprachen-wortlaut` lit le
+//  corps de `delB` par une fenetre FIXE de 3500 caracteres et y cherche le
+//  toast « wird gelöscht ». Mon geste C (X04) avait pose la garde du mois
+//  EN LIGNE dans `delB` — 267 caracteres — et poussait ce mot de 3238 a
+//  3505 : CINQ caracteres de trop. Mesure : 3238 sur `origin/sim5/kampagne`,
+//  3505 sur ma branche. Le fait garde par le banc etait intact ; j'avais
+//  casse la MESURE, exactement comme a `App.jsx:20673` le matin. Le banc
+//  n'est pas elargi, et il n'est pas touche : c'est MON code qui redevient
+//  court, la regle s'en va dans sa propre maison, et il ne reste a `delB`
+//  qu'un appel de 98 signes. Marge rendue : environ 160 caracteres.
+//
+//  ② LES SAISIES QUI CRIAIENT LETTRE PAR LETTRE (Wortlaut 249). Mon geste D
+//  avait mis le refus du mois clos DANS `mut`, la porte basse de l'ecran
+//  Material — avec son `toast`. Or quatre champs de cet ecran sont des
+//  saisies CONTROLEES qui appellent `mut` a CHAQUE TOUCHE par
+//  `setPlanMaterial` (Material, Mg., Box, Standort) : chaque lettre tapee
+//  dans un mois clos faisait donc eclore une bulle rouge. C'est precisement
+//  ce que la clause 249 a eliminé de toute l'app, et le banc
+//  `wortlaut-249-keine-eingabe-schreit-buchstabenweise` le nomme sans liste
+//  blanche.
+//
+//  LE REMEDE EST CELUI DE LA MAISON, PAS UN SILENCE. La doctrine W5 (clause
+//  241 ③) et mon propre geste A disent la meme chose : un refus qui se sait
+//  AVANT le geste ne se crie pas, il DESARME le champ et porte son motif.
+//  La ligne entiere d'une position dans un mois clos devient donc en lecture
+//  seule, ses deux listes deroulantes desactivees, et le `title` de la LIGNE
+//  porte le motif en toutes lettres. `setPlanMaterial` passe alors par une
+//  porte MUETTE (`mutStumm`) : muette parce que l'ecran a deja parle, jamais
+//  parce qu'on cache le refus. `mut` garde son toast pour les gestes qui ne
+//  se tapent pas — les boutons, les poussees, la suppression d'une position.
+// ============================================================
+/** Le premier mois clos qu'une cascade de suppression toucherait, rendu sous
+ *  forme de MOTIF — "" quand rien ne s'y oppose. Sortie du monolithe parce
+ *  qu'elle y tenait 267 signes dans une fonction qu'un banc lit par une
+ *  fenetre fixe : une regle vit mieux dans sa maison que dans une boite dont
+ *  on mesure la longueur. */
+async function planMonatsStopp(weeks,refs){
+  const monate=[...new Set((refs||[]).flatMap(r=>{
+    const w0=(weeks||[]).find(x=>x&&x.tag===r.weekTag);
+    return w0?wochenMonate(w0.monday):[];
+  }))];
+  const zu=await ersterGesperrterMonat(monate,(k)=>abschlussRepository.istGeschlossen(k));
+  return zu?monatsSperrSatz(zu):"";
+}
+/*  ============================================================
+ *  SIM5 · ABW-PLAN-CHAMPS-PERDUS-01 — ③ LE DEMI-ENREGISTREMENT SE DIT.
+ *
+ *  La porte fusionnante du plan rend un compte rendu COMPLET
+ *  ({ gespeichert, zusammengefuehrt, woche, uebernommen, konflikte,
+ *  hinweise }). L'écran lisait `woche` (① ci-dessus) et `konflikte` (②) et
+ *  IGNORAIT `hinweise` — or c'est par là que la porte dit « le
+ *  Schnellspeicher et les tables ne sont pas rapprochés ». Une semaine
+ *  enregistrée À MOITIÉ se lisait donc comme une semaine enregistrée :
+ *  « confirmé sans erreur », vide après rechargement.
+ *
+ *  LE MOT EST CELUI DE LA MAISON, PAS LE MIEN. `kv_kopie_misslungen` dit que
+ *  le plan n'a pas été NACHGEZOGEN dans les tables — et « Plan in die
+ *  Tabellen nachgezogen » est déjà au dictionnaire, dans les cinq langues.
+ *  On nomme la chose comme la maison la nomme : « Schnellspeicher », mon
+ *  premier mot, n'avait aucun précédent et m'aurait fait inventer un terme
+ *  cinq fois.
+ *
+ *  LA GRAVITÉ EST CELLE D'UNE PERTE, PAS CELLE D'UN AVERTISSEMENT. Deux
+ *  lignes plus haut, `aufFehler` de cette MÊME porte dit son refus en
+ *  « err ». Un demi-enregistrement ne mérite pas moins : même chemin.
+ *
+ *  ET L'INCONNU NE SE TAIT PAS. Un code que cette version ne connaît pas
+ *  se dit quand même, AVEC son code — le silence sur l'ignorance est
+ *  précisément l'écart que ce geste ferme. L'autre règle de la maison
+ *  (« on ne refuse jamais sur une ignorance ») vaut pour un REFUS ; ici
+ *  on ne refuse rien, on RAPPORTE, et un rapport muet ne rapporte pas.
+ *
+ *  LA TRACE, parce qu'un toast s'efface et qu'une semaine à moitié écrite
+ *  reste. C'est elle qui permet de retrouver, après coup, la semaine à
+ *  reprendre.
+ *  ============================================================ */
+function planHinweisSatz(code){
+  const c=String(code||"");
+  if(c==="kv_kopie_misslungen")
+    return tt("Die Woche ist nur zur Hälfte gespeichert: der Plan wurde nicht in die Tabellen nachgezogen. Bitte noch einmal speichern.");
+  return tt("Die Woche ist nur zur Hälfte gespeichert — bitte noch einmal speichern.")+" ("+c+")";
+}
+function planHinweiseMelden(hinweise,tag,toast){
+  const liste=[...new Set((Array.isArray(hinweise)?hinweise:[]).map(h=>String(h||"")).filter(Boolean))];
+  if(!liste.length)return liste;
+  if(toast)toast(liste.map(planHinweisSatz).join(" · "),"err");
+  for(const c of liste)
+    logEreignis({domaene:"plan",aktion:"plan_halb_gespeichert",ref:tag,
+      grund:c,details:{tag,hinweis:c}}).catch(()=>{});
+  return liste;
+}
+
+// ============================================================
+//  A16 · « bestätigt / noch nicht », par Schicht — le compte et le
+//  filtre du panneau MA (MaPlan).
+//
+//  Le panneau montrait l'état de CHAQUE Schicht depuis le n°303, et en bas
+//  le nombre de réponses encore dues : « Wochenplan bestätigen (3) ». Il ne
+//  disait jamais SUR COMBIEN. L'homme à sept Schichten dont trois attendaient
+//  lisait « (3) » sans savoir s'il en avait confirmé quatre ou zéro, et pour
+//  retrouver ces trois cartes il faisait défiler la semaine entière.
+//
+//  LE COMPTE NE SE FAIT PLUS ICI — 22.10.2026, et la coordination a eu
+//  raison de le dire : une fonction locale à `App.jsx` n'est importable par
+//  personne, et le même nombre était demandé par trois écrans. Le juge vit
+//  donc dans `bestaetigung/logic.js`, à côté de `zaehlende` :
+//    · `zaehlungVon(week,name,statusMap)` rend `{n,m}` — n confirmées sur m
+//      DUES, le dû et non l'affiché (`zaehlende` écarte les Einsätze non
+//      zählenden : la carte grisée d'une Schicht annulée reste à l'écran et
+//      n'entre pas au compte) ;
+//    · `unbestaetigteVon(...)` rend ce qui est dû et pas bestätigt.
+//  Ce qui reste ici n'est que le PASSAGE à la liste de cartes de cet écran,
+//  par identifiant : `eins` est `weekEinsaetze(week)` filtré sur le nom
+//  (l. 20689/20697), donc les mêmes `id`. Aucune règle n'est réécrite — ni
+//  celle de `zaehlende`, ni celle des états.
+//
+//  « UNBESTÄTIGT », PAS « OFFEN ». Le module tient CINQ états (logic.js:248).
+//  Deux états — « bestätigt / pas encore » — auraient rangé un REFUS MOTIVÉ
+//  parmi les réponses qui n'ont pas eu lieu. Le compteur compte donc ce qu'il
+//  sait compter, le confirmé sur le dû ; et le filtre porte le nom de ce
+//  qu'il montre : ce qui n'est pas bestätigt, refus compris — sa carte le dit
+//  en ✕ et la barre du bas le nomme.
+// ============================================================
+function maUnbestaetigteKarten(eins,best,week,name){
+  if(!best||!best.statusMap)return[];
+  const dus=new Set(unbestaetigteVon(week,name,best.statusMap).map(e=>e.id));
+  return (Array.isArray(eins)?eins:[]).filter(e=>e&&dus.has(e.id));
+}
+/** Le filtre ne doit jamais refermer la semaine sur elle-même : la dernière
+ *  confirmation vide la liste filtrée, et le bouton qui rouvrirait tout
+ *  disparaît avec elle (il ne s'affiche qu'à n<m). Sans ce repli, le
+ *  Mitarbeiter se retrouvait devant un plan vide, sans rien pour en sortir. */
+function maSichtbareKarten(eins,best,nurUnbestaetigte,week,name){
+  if(!nurUnbestaetigte)return eins;
+  const offen=maUnbestaetigteKarten(eins,best,week,name);
+  return offen.length?offen:eins;
+}
+function MaBestZaehler({week,name,best,nurUnbestaetigte,setNurUnbestaetigte}){
+  const{n,m}=(best&&best.statusMap)?zaehlungVon(week,name,best.statusMap):{n:0,m:0};
+  if(!m)return null;
+  return(<div className="bst-zaehler no-print">
+    <span className="bz-wert"><b>{n}/{m}</b> {tt("Schichten bestätigt")}</span>
+    {n<m&&<button type="button" className="linkbtn bz-filter" aria-pressed={nurUnbestaetigte}
+      onClick={()=>setNurUnbestaetigte(v=>!v)}>{nurUnbestaetigte
+        ?tt("Alle zeigen"):tt("Nur unbestätigte zeigen")}</button>}
+  </div>);
+}

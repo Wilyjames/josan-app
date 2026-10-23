@@ -38,7 +38,7 @@
 //  du dictionnaire (aucune clé neuve) ou ceux du texte WhatsApp.
 // ============================================================
 import { DAYS_S, MONATE } from "./dates.js";
-import { PLAN_BITTE, teamText, kontaktText, einweisungText } from "./planNachricht.js";
+import { PLAN_BITTE, teamText, kontaktText, einweisungText, materialText } from "./planNachricht.js";
 
 /** La largeur d'une colonne de jour, à densité 1. Elle est large parce qu'on
  *  doit « très bien lire ce qui se passe » : une valeur tient sur une ligne,
@@ -99,7 +99,9 @@ const mitTel = (p) => (p.tel ? `${p.name} (+${p.tel})` : p.name);
 // La phrase du texte WhatsApp, mot pour mot (planNachricht.js) : le texte ne
 // la traduit pas, l'image non plus — les deux disent la même chose.
 const KRITISCH = "KRITISCHER EINSATZ — besondere Vorsicht!";
-const materialText = (mm) => `${mm.name}${mm.menge ? ` ×${mm.menge}` : ""}${mm.standort ? ` (${mm.standort})` : ""}`;
+// 21.10.2026 : la ligne de matériel (unité, Box d'un ATWS, statut du jour)
+// s'écrit avec la fonction du texte, `materialText` de planNachricht.js : une
+// seconde copie avait déjà divergé d'un champ dès le premier ajout.
 
 /** Les rubriques d'UNE Schicht, dans l'ordre du texte, sans rubrique vide.
  *  Chaque ligne est un couple { label, wert } — le libellé porte le sens, la
@@ -119,6 +121,16 @@ export function kartenRubriken(e, T, wer = "Du") {
   rubrik(T("Kunde"), [
     paar(T("Kunde"), e.kunde || e.anr ? `${e.kunde}${e.kunde && e.anr ? " · " : ""}${e.anr ? `A-Nr. ${e.anr}` : ""}` : ""),
     paar(T("Art der Arbeit"), e.artDerArbeit)]);
+  // BUGS-947 / S076-6 — DEFAUT REFUSE, ET LE MOTIF RESTE ICI.
+  // L'audit demande d'ajouter `paar(T("Route"), e.route)` : la carte oublierait
+  // la route que le texte WhatsApp donne. C'est une OMISSION VOULUE, decidee
+  // le 12.10.2026 par Wilfrid — « un texte lunaire qui n'a rien a voir » : les
+  // routes en longues URL noyaient l'image. Le banc `plan-als-bild` le tient
+  // mot pour mot : « ni l'image ni sa legende ne portent d'URL », et il
+  // interdit jusqu'au libelle « Route » sur la carte. L'image porte le plan,
+  // la legende la nomme, et le lien vit dans le TEXTE, ou il est cliquable —
+  // sur une image il ne le serait pas. Ajouter la ligne rendrait ce banc
+  // rouge ; la faire taire serait pire que le defaut.
   rubrik(T("Ort"), [
     paar(T("Adresse"), e.addr),
     paar(T("Treffpunkt"), e.treffpunkt)]);
@@ -127,11 +139,15 @@ export function kartenRubriken(e, T, wer = "Du") {
     ...(e.kontakte || []).map((k) => paar(T(k.art), kontaktText(k))),
     paar(T("Sakra"), e.sakra ? (e.sakra.du ? `${wer} (${e.sakra.funktion})`
       : `${e.sakra.name}${e.sakra.tel ? ` (+${e.sakra.tel})` : ""}`) : "")]);
-  rubrik(T("Team"), (e.team || []).map((p, i) => paar(i ? "" : T("Team"), teamText(p))));
-  rubrik(T("Fahrzeug"), [e.fahrzeug ? (e.fahrzeug.du
-    ? paar(T("Fahrer"), `${wer} · ${T("Fahrgemeinschaft")}`)
-    : paar(T("Fahrgemeinschaft"), e.fahrzeug.mit.map(mitTel).join(", "))) : null]);
-  rubrik(T("Material"), (e.material || []).map((mm, i) => paar(i ? "" : T("Material"), materialText(mm))));
+  rubrik(T("Team"), (e.team || []).map((p, i) => paar(i ? "" : T("Team"), teamText(p, { marken: false }))));
+  // 21.10.2026 (Wortlaut 552) : « chaque schicht doit tjrs souligner qui a la
+  // voiture ». La rubrique est donc toujours là : lui, les autres, ou personne.
+  const fz = e.fahrzeug || { du: false, mit: [], keins: true };
+  rubrik(T("Fahrzeug"), [fz.du
+    ? paar(T("Fahrer"), `${wer} · ${T("Fahrgemeinschaft")}${fz.mit.length ? ` · ${T("mit Auto")}: ${fz.mit.map(mitTel).join(", ")}` : ""}`)
+    : fz.mit.length ? paar(T("Fahrgemeinschaft"), fz.mit.map(mitTel).join(", "))
+      : paar(T("Fahrzeug"), T("Ohne Fahrzeug"))]);
+  rubrik(T("Material"), (e.material || []).map((mm, i) => paar(i ? "" : T("Material"), materialText(mm, T))));
   rubrik(T("Sicherheit"), [
     paar(T("Einweisung"), e.einweisung ? einweisungText(e.einweisung) : ""),
     paar("Betra", e.betra),
@@ -305,7 +321,15 @@ function feuille(P, T, messe, minBreite, d, monatsName) {
     return { t, x, hoehe: y - Math.round(16 * d), stuecke, meine };
   });
   // la même hauteur pour tous : la feuille se tient
-  const gitterH = Math.max(...spalten.map((s) => s.hoehe));
+  // DEFAUT S076-5 — UNE SEMAINE SANS EINSATZ RENDAIT UNE HAUTEUR -INFINITY.
+  // `tage` ne garde que les journees PORTANT une Schicht ; une semaine qui
+  // n'en a aucune laisse `spalten` vide, et `Math.max()` sans argument rend
+  // -Infinity. La hauteur du pied devenait -Infinity, `Math.ceil` la gardait,
+  // `planBildLayout` trouvait son rapport satisfait du premier coup, et
+  // `zeichnePlanBild` posait `canvas.height = -Infinity` : aucune image.
+  // Le plancher est 0 : sans colonne, il n'y a pas de grille a tenir, et
+  // l'en-tete comme le pied gardent leurs hauteurs propres.
+  const gitterH = Math.max(0, ...spalten.map((s) => s.hoehe));
   for (const s of spalten) {
     ops.push({ art: "panel", x: s.x, y: y0, w: spalte, h: gitterH, d });
     const [tagNr, monat] = String(s.t.datum || "").split(".");

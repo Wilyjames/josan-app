@@ -199,8 +199,18 @@ const setzen = (o, feld, wert) => { if (wert !== "" && wert != null) o[feld] = w
  */
 export function zahlVon(v) {
   if (v === true || v === false) return null;
-  const s = txt(v).replace(",", ".");
+  let s = txt(v);
   if (!s) return null;
+  // DEFAUTS S071-3, S071-4 et S075-4 — LE POINT DES MILLIERS.
+  // On ne remplacait que la PREMIERE virgule : « 1.234,5 » devenait
+  // « 1.234.5 », donc NaN, donc une quantite effacee sans un mot, et
+  // « 1.500 » se lisait 1,5. En allemand le point groupe les milliers par
+  // TROIS, et la virgule seule porte les decimales :
+  //   · une virgule presente → les points sont des milliers, on les ote ;
+  //   · sinon, un groupage strict (1.000, 1.234, 1.000.000) → milliers ;
+  //   · tout autre point (8.5, 0.1) reste une decimale.
+  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+  else if (/^-?\d{1,3}(?:\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
   const n = Number(s);
   return Number.isFinite(n) && n >= 0 ? n : null;
 }
@@ -551,13 +561,57 @@ export function sakraSetzen(z, sakra) {
 export function gemeldetSetzen(z, artikel, menge) {
   const a = txt(artikel);
   if (!a) throw new Error("Ohne Artikel lässt sich keine Menge melden");
+  // DEFAUT S075-3 — POSER UNE QUANTITE EFFACAIT LES METRES, ET POUVAIT
+  // DOUBLER LA LIGNE.
+  //
+  //  · `g[i] = { artikel, menge }` remplacait l ENTREE ENTIERE : les metres
+  //    de FA que la Sakra avait deja declares (350 m, par exemple, clause
+  //    238 ⑤) partaient en silence au premier re-reglage de la quantite. Les
+  //    metres sont ce qui est FACTURE sur une feste Absperrung.
+  //  · La recherche comparait le TEXTE BRUT, alors que
+  //    `gemeldetZeileNormalisieren` range les entrees sous l IDENTIFIANT du
+  //    catalogue : poser « SH2 » ou « Sh2-Scheibe » ne retrouvait pas l entree
+  //    rangee sous « sh2 », et une DEUXIEME ligne du meme article s ajoutait.
+  //    Deux lignes du meme article, c est deux quantites du meme article.
+  //
+  // On cherche donc par l identifiant du catalogue, et on ne remplace que ce
+  // qu on vient de poser.
+  //
+  // BUGS-947 / S124-7 — DEFAUT REFUSE (route par le lot L10), MOTIF ICI.
+  // Le lot L10 demande une cle de LIGNE au lieu d une cle d ARTICLE, pour
+  // qu un article planifie deux fois le meme jour puisse etre declare deux
+  // fois. Trois mesures le refusent (banc src/__tests__/bugs947/l03/S124-7) :
+  //  ① LE FORMULAIRE N A QU UNE CASE PAR ARTICLE ET PAR JOUR. La colonne se
+  //    choisit sur `art.spalte[gabarit]` — l ARTICLE, jamais la ligne de plan
+  //    (`spaltenAmTag`). Une SECONDE ligne du meme article le meme jour part
+  //    deja dans la remarque, motif « spalte_belegt ». Une Meldung par ligne
+  //    n aurait nulle part a s imprimer.
+  //  ② UNE LIGNE DE MATERIEL N A PAS D IDENTITE STABLE.
+  //    `materialZeileNormalisieren` ne pose aucun id ; `materialSetzen` et
+  //    `materialEntfernen` travaillent par INDEX, et `splice` decale les
+  //    suivants. Ranger `lnw.gemeldet` sous l index rattacherait en silence
+  //    une declaration a un AUTRE article des la premiere suppression — la
+  //    faute exacte de la famille que ce lot repare.
+  //  ③ LA PERTE N EN EST PLUS UNE AU DOCUMENT. `gemeldetTabelle` ADDITIONNE
+  //    desormais les lignes du meme article (S071-6, corrige dans ce lot), et
+  //    c est cette somme que la colonne ET la remarque lisent. Une cle de
+  //    ligne ne changerait pas un chiffre du document imprime.
+  // CE QU IL FAUDRAIT, le jour ou la maison voudra une declaration par ligne :
+  // un `id` STABLE sur la ligne de materiel, pose a la creation et migre pour
+  // les Nachweise deja stockes, puis le panneau qui le passe et le relit
+  // (`modules/einsatzsteuerung/components/NachweisPanel.jsx:561,571`, seul
+  // appelant et seul lecteur en production — hors du perimetre L03).
+  const id = (artikelVon(a) || {}).id || a;
   return lnwSetzen(z, (l) => {
     const g = liste(l.gemeldet).slice();
-    const i = g.findIndex((x) => txt(x.artikel) === a);
+    const i = g.findIndex((x) => {
+      const xa = txt(x && x.artikel);
+      return xa === id || ((artikelVon(xa) || {}).id || xa) === id;
+    });
     const m = zahlVon(menge);
     if (m == null) { if (i >= 0) g.splice(i, 1); }
-    else if (i >= 0) g[i] = { artikel: a, menge: m };
-    else g.push({ artikel: a, menge: m });
+    else if (i >= 0) g[i] = { ...g[i], artikel: id, menge: m };
+    else g.push({ artikel: id, menge: m });
     if (g.length) l.gemeldet = g; else delete l.gemeldet;
   });
 }

@@ -27,6 +27,7 @@
 //  dans le texte de sa source. Aucun navigateur.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { vorMonatOeffnenBackup } from "../../../lib/backup.js";
 import auto from "../../../i18n.auto.js";
@@ -65,7 +66,7 @@ describe("S13 — l'écran DATENSICHERUNG montre le retour, et le dit", () => {
     // qu'on va écraser.
     const i = VUE.indexOf("const monatBackupLaden = async () => {");
     expect(i).toBeGreaterThan(0);
-    const bloc = VUE.slice(i, i + 1400);
+    const bloc = koerperAb(VUE, i);
     expect(bloc).toContain('titel: tt("Stand vor der Wiedereröffnung des Monats wiederherstellen?")');
     expect(bloc).toContain("new Date(vorMonat.erstelltAm).toLocaleString()");
     expect(bloc).toContain('vorMonat.monat ? " · " + vorMonat.monat : ""');
@@ -76,7 +77,7 @@ describe("S13 — l'écran DATENSICHERUNG montre le retour, et le dit", () => {
     // Trois restaurations, une seule forme : l'homme qui a appris l'une les
     // connaît toutes.
     const i = VUE.indexOf("const monatBackupLaden = async () => {");
-    const bloc = VUE.slice(i, i + 1400);
+    const bloc = koerperAb(VUE, i);
     expect(bloc).toContain("gefahr: true");
     expect(bloc).toContain('wort: tt("WIEDERHERSTELLEN")');
     expect(bloc).toContain('tt("Die App wird danach neu geladen.")');
@@ -85,8 +86,8 @@ describe("S13 — l'écran DATENSICHERUNG montre le retour, et le dit", () => {
 
   it("et le retour DIT ce qu'il a écrit — jamais un rechargement muet", () => {
     const i = VUE.indexOf("const monatBackupLaden = async () => {");
-    const bloc = VUE.slice(i, i + 1600);
-    expect(bloc).toContain("backupWiederherstellen(vorMonat, { wer: adminName() })");
+    const bloc = koerperAb(VUE, i);
+    expect(bloc).toContain("backupWiederherstellen(vorMonat, { wer: adminName(), rolle: props.drole })");
     expect(bloc).toContain('Stand vor der Wiedereröffnung wiederhergestellt — App wird neu geladen …');
     expect(bloc).toContain('r.geschrieben');
   });

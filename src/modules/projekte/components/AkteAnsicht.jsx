@@ -283,7 +283,18 @@ export default function AkteAnsicht({
         out.push({ art: "dokument", text: `${d.vorlage} · ${p.label || p.feld}`, detail: p.grund || "" });
       }
     }
-    return dokumente === null && !abgleich ? null : out;
+    // BUGS-947 · S184-1 — « NICHTS OFFEN » SANS AVOIR LU UN SEUL DOCUMENT.
+    // La condition d'avant (`dokumente === null && !abgleich`) rendait `out`
+    // dès qu'un `abgleich` existait, même si la requête des documents était
+    // encore en vol ou avait échoué (`data` undefined). Et quand le
+    // rapprochement est SAIN, `out` est [] : l'écran affichait alors
+    // « Nichts offen — nichts, was jemand entscheiden müsste » sur une
+    // liste d'obligations jamais consultée. La phrase la plus rassurante de
+    // la section, posée sur une ignorance.
+    // Les documents manquent ⇒ on ne conclut rien (null = la liste se tait
+    // et dit qu'elle charge), exactement comme `kontrollen` et `checklisten`
+    // quinze lignes plus haut.
+    return dokumente === null ? null : out;
   }, [abgleich, dokumente]);
 
   const oeffne = (schirm, extra = {}) => {
@@ -443,8 +454,14 @@ export default function AkteAnsicht({
     setFehler("");
     setLaeuft("paket");
     try {
-      const probeJetzt = probe || auditProbe({ ziel: probeZiel, zeitraum: probeZeitraum, quellen: probeQuellen() });
-      if (!probe) setProbe(probeJetzt);
+      // BUGS-947 · S184-2 — LE PAQUET PARTAIT AVEC UNE SONDE PÉRIMÉE. `probe`
+      // n'est remis à zéro par rien : ni un changement de période, ni le
+      // rechargement des sources. Le paquet reprenait donc les `befunde` de
+      // la sonde d'AVANT — et déclarait couvert ce qui ne l'était plus (ou
+      // l'inverse). La sonde se refait à chaque paquet, sur les sources du
+      // moment, et l'écran montre celle qui a vraiment servi.
+      const probeJetzt = auditProbe({ ziel: probeZiel, zeitraum: probeZeitraum, quellen: probeQuellen() });
+      setProbe(probeJetzt);
       // K2 : la couverture MESURÉE fait tomber la lacune « deckung_nicht_bewertet »
       // que l'ancien appel déclarait toujours. Le paquet porte les règles lues.
       const r = await nachweisPaketVorbereiten({
@@ -786,7 +803,10 @@ export default function AkteAnsicht({
           <div className="akt-klein akt-quelle" data-anker="akte.audit-paket-stand">
             {tt("Nachweis-Paket vorbereitet")}: {paket.anzahl} {tt("Dokument(e)")}
             {" · "}{tt("Lücken")}: {paket.luecken.length}
-            {" · "}<span className={`wchip ${paket.vollstaendig ? "gruen" : "amber"}`}>
+            {/* BUGS-947 · S184-5 : `styles.js` définit `.wchip.green`, jamais
+                `.wchip.gruen` — le jeton « vollständig » sortait sans couleur,
+                donc sans son sens. */}
+            {" · "}<span className={`wchip ${paket.vollstaendig ? "green" : "amber"}`}>
               {paket.vollstaendig ? tt("vollständig") : tt("nicht vollständig")}</span>
             {paketDeckung ? (
               <div data-anker="akte.audit-paket-deckung">

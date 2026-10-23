@@ -132,6 +132,17 @@ export default function MaAbweichungMelden({
       await qc.invalidateQueries({ queryKey: NK_QK });
       if (toast) toast(tt("Abweichung gemeldet. Die Qualitätsstelle sieht sie."));
       schliessen();
+    } catch (e) {
+      // S093-3 (BUGS-947) : il y avait un `try/finally` SANS `catch`. Si
+      //  `erfassen` levait (reseau tombe, magasin muet), le Mitarbeiter voyait
+      //  son formulaire se rendre la main sans un mot : il croyait avoir
+      //  signale, et la Qualitatsstelle n avait rien. Le panneau RESTE ouvert
+      //  (on n appelle pas `schliessen`), pour que le texte tape ne soit pas
+      //  perdu avec le message.
+      //  Le libelle est celui que la maison emploie deja pour un envoi tombe
+      //  (DispoChatFaeden, NotificationBell) : aucune cle neuve.
+      console.warn("[ma.abweichung] erfassen", e);
+      if (toast) toast(tt("Die Nachricht konnte nicht gesendet werden."), "err");
     } finally { setBusy(false); }
   }, [kannSenden, busy, foto, onFoto, toast, ortWert, titel, beschreibung, wann, name, qc, schliessen]);
 

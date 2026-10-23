@@ -224,7 +224,7 @@ function Antwort({ eintrag, sprache, laeuft, spricht, kannLesen, onLesen, onVors
   return (
     <article className={"ja-antwort ja-art-" + f.art} data-anker={anker}>
       <header className="ja-antwort-kopf">
-        <span className="ja-marke" aria-hidden="true">{"J"}</span>
+        <span className="ja-marke" aria-hidden="true">{tt("J")}</span>
         <span className="ja-wer">Josan</span>
         <span className="ja-zeit">{zeitText(eintrag.zeit, sprache)}</span>
         {kannLesen ? (
@@ -454,6 +454,9 @@ export default function AssistentFrage({
     const a = dauerauftragNeu({ satz, rhythmus, person: kontext && kontext.person, jetzt: (jetzt || new Date()).toISOString() });
     if (a.refus) return a.refus;
     const liste = dauerauftragMerken(sp, a);
+    //  BUGS-947/S033-6, S033-7 : « la liste est pleine » n'est pas « la liste
+    //  n'a pas été lue ». Le refus de la porte passe tel quel, avec son motif.
+    if (liste && liste.refus) return liste.refus;
     if (!liste) return { code: "ungelesen", text: "Die Liste wurde nicht gelesen: es wird nichts überschrieben." };
     setDauer(liste);
     return null;
@@ -465,8 +468,28 @@ export default function AssistentFrage({
     if (spricht === eintrag.id) { vorlesenStoppen(); setSpricht(null); return; }
     setStimmFehler(null);
     setStimmCode(null);
+    //  BUGS-947/S092-8 : la fin naturelle de la lecture eteint l indicateur,
+    //  sinon le bouton « arreter » reste affiche sur une voix qui s est tue.
+    //
+    //  BUGS-947/S092-9 — UN OUBLI D'ETAT NE DOIT ETEINDRE QUE CE QU'IL A
+    //  ALLUME. `onEnde` et `onFehler` faisaient `setSpricht(null)` SANS
+    //  CONDITION. Or `vorlesen` appelle `cancel()` en entrant (stimme.js) :
+    //  lire B pendant que A parle fait tomber A, et le moteur livre l'`onend`
+    //  de A de facon ASYNCHRONE — donc APRES la ligne qui vient d'ecrire
+    //  `setSpricht(B.id)` juste en dessous. Le gestionnaire de A, qui ne
+    //  connait que A, eteignait alors l'indicateur de B : la voix de B parlait
+    //  et l'ecran affichait « ne parle pas » (bouton 🔊, `aria-pressed` faux).
+    //  S092-7 avait pose cette garde sur `onerror` (il ignore `interrupted` et
+    //  `canceled`) et PAS sur `onend` : la meme garde manquait de l'autre cote.
+    //  On la pose donc ici, par l'IDENTITE : chaque lecture n'eteint que SON
+    //  entree, et un gestionnaire perime laisse l'etat du suivant intact.
+    const nurMeines = () => setSpricht((p) => (p === eintrag.id ? null : p));
     const ok = vorlesen(sprechtext(eintrag.f, sprache, (x) => ttFor(sprache, x)),
-      { sprache, onFehler: (grund) => { setStimmFehler(grund); setSpricht(null); } });
+      { sprache,
+        //  Le motif, lui, se montre meme s'il arrive en retard : c'est un fait
+        //  observe. Seul l'indicateur « qui parle » est garde par l'identite.
+        onFehler: (grund) => { setStimmFehler(grund); nurMeines(); },
+        onEnde: nurMeines });
     setSpricht(ok ? eintrag.id : null);
   };
 
@@ -586,7 +609,7 @@ export default function AssistentFrage({
     <section className={"card ja" + (gross ? " ja-gross" : "")} data-anker="assistent.feld">
       {gross ? (
         <header className="ja-buehne" data-anker="assistent.buehne">
-          <span className="ja-marke ja-marke-gross" aria-hidden="true">{"J"}</span>
+          <span className="ja-marke ja-marke-gross" aria-hidden="true">{tt("J")}</span>
           <div className="ja-buehne-t">
             <h2 className="ja-titel">{tt(grussFuer(jetzt || new Date()))}{name ? `, ${name}` : ""}</h2>
             <p className="ja-beruf">{tt(berufFuer(kontext && kontext.drole))}</p>
@@ -720,7 +743,9 @@ export default function AssistentFrage({
                   tour du fil. */}
               {x.f && x.f.art === "antwort" ? (
                 <RueckmeldungLeiste
-                  urteil={urteilFuer(rueckmeldungen, x.text)}
+                  urteil={/* S038-6 : le jugement de CE profil, pas celui du
+                             collegue qui a tenu l appareil avant */
+                    urteilFuer(rueckmeldungen, x.text, kontext && kontext.drole)}
                   kennzahl={i === faden.length - 1
                     ? rueckmeldungKennzahl(rueckmeldungen, { profil: kontext && kontext.drole })
                     : null}

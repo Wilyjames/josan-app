@@ -127,12 +127,17 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, on
     // une case a une cle differente de celle qu'on vient de lire — et la
     // matrice grossirait de doublons invisibles.
     const geschriebene = [];
+    let gestoppt = false;
     try {
       // ON RECALCULE LA FILE A CHAQUE TOUR. Une file figée au départ
       // retenterait des cases qu'un autre tour vient de remplir, et surtout
       // ignorerait une adresse saisie pendant que ça tourne.
       for (;;) {
-        if (!weiter.current) break;
+        // 16.10.2026 · BUGS-947 S123-3 — UN ARRET SE DIT. La boucle sortait
+        // par « Stopp » (ou par le verdict GESTOPPT du takt) et l'ecran
+        // annoncait quand meme le bilan en vert : les comptes etaient vrais,
+        // mais rien ne disait que la course s'etait arretee avant la fin.
+        if (!weiter.current) { gestoppt = true; break; }
         const offen = fehlendeStrecken(m, { mitarbeiter, baustellen });
         if (!offen.length) break;
         const jetzt = Date.now();
@@ -145,7 +150,7 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, on
         });
         letzterAufruf = Date.now();
         m = t.matrix; versuche = t.versuche;
-        if (t.ergebnis === GEO_ERGEBNIS.GESTOPPT) break;
+        if (t.ergebnis === GEO_ERGEBNIS.GESTOPPT) { gestoppt = true; break; }
         const behandelt = offen[0];
         if (t.ergebnis === GEO_ERGEBNIS.GESCHRIEBEN) {
           geschrieben++;
@@ -167,15 +172,30 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, on
         // arret brutal au tour 400 perdrait sinon les 400 trajets, et il
         // faudrait tout redemander au service public.
         if (geschriebene.length >= 20) {
-          await schreiben(m, geschriebene.splice(0, geschriebene.length));
+          // 16.10.2026 · BUGS-947 S123-6 — LE PAQUET NE SORT DE LA LISTE
+          // QU'UNE FOIS ECRIT. `splice` s'executait AVANT l'attente : si
+          // `schreiben` levait, ces vingt trajets avaient deja quitte
+          // `geschriebene`, et le `catch` ne reecrivait que le reste. Vingt
+          // courses au service public perdues sans un mot. On copie, on
+          // ecrit, et on ne retire qu'ensuite.
+          const paket = geschriebene.slice();
+          await schreiben(m, paket);
+          geschriebene.splice(0, paket.length);
         }
       }
       await schreiben(m, geschriebene);
-      toast(`${tt("Matrix")}: ${geschrieben} ${tt("Strecken")}, `
-        + `${geschaetzt} ${tt("geschätzt")}, ${nichtGefunden + aufgegeben} ${tt("unbekannt")}`,
-      "ok");
+      const bilanz = `${tt("Matrix")}: ${geschrieben} ${tt("Strecken")}, `
+        + `${geschaetzt} ${tt("geschätzt")}, ${nichtGefunden + aufgegeben} ${tt("unbekannt")}`;
+      // S123-3 : les comptes sont les memes, le ton et le mot disent l'arret.
+      if (gestoppt) toast(`${tt("Stopp")} — ${bilanz}`, "warn");
+      else toast(bilanz, "ok");
     } catch (e) {
-      await schreiben(m, geschriebene);
+      // S123-6, seconde moitie : cette ecriture-ci peut lever a son tour (le
+      // depot est le MEME que celui qui vient d'echouer). Une exception partie
+      // d'un `catch` n'a plus personne pour la rattraper : le `finally`
+      // tournerait, mais l'appelant recevrait une promesse rejetee a la place
+      // du message. Le motif de la panne d'origine passe avant tout.
+      try { await schreiben(m, geschriebene); } catch { /* le motif d'origine compte */ }
       toast(`${tt("Geo-Lauf abgebrochen")}: ${e && e.message}`, "err");
     } finally { weiter.current = false; setLaeuft(false); }
   }

@@ -560,8 +560,75 @@ export const CHAT_ALLES_LESER = ["master", "chefin"];
 
 export const chatAbteilungVon = (id) => CHAT_ABTEILUNGEN.find((a) => a.id === clean(id)) || null;
 
-/** Le fil d'un homme avec une Abteilung. Stable : les deux bouts le calculent. */
-export const abteilungKonvId = (abteilungId, wer) => `a_${slug(abteilungId)}_${slug(wer)}`;
+// ------------------------------------------------------------
+//  BUGS-947 S099-5 — DEUX NOMS, UN SEUL FIL : CE QUI EST REPARE ICI ET CE QUI
+//  NE PEUT PAS L'ETRE SANS MIGRATION.
+//
+//  L'id d'un fil d'Abteilung est `a_<abteilung>_<slug(nom)>`, et `slug`
+//  (lib/format.js) ramene tout a [a-z0-9-] : il perd les accents, la casse et
+//  la ponctuation. Deux entrees DIFFERENTES du registre peuvent donc rendre le
+//  meme id, et les deux hommes partagent alors une boite — le courrier de paie
+//  de l'un se lit chez l'autre. Mesure : « Jose Muller » / « José Müller »,
+//  « Jorg Weiss » / « Jorg-Weiss », « Anna Lopez » / « Anna Lopéz » et
+//  « M01 Jonas Weber » avec une espace de trop collent tous deux a deux.
+//  (L'exemple du rapport d'audit, « Jörg Weiß » contre « Jorg Weiss », ne
+//  collait PAS : le ss de Weiß devient un tiret, puis tombe. Le defaut est
+//  reel, mais plus facile a declencher qu'annonce : une faute de frappe
+//  d'accent suffit.)
+//
+//  CE QUI EST REPARE : le slug VIDE. Un nom sans aucune lettre ni chiffre
+//  (« *** », « — », « ### ») rend `a_<abteilung>_` — UNE boite pour TOUS ces
+//  hommes a la fois, la pire forme de la collision, et celle qu'aucune
+//  conversation legitime ne peut occuper. La porte refuse desormais de
+//  fabriquer cet id, et ses deux producteurs sautent le candidat.
+//
+//  CE QUI N'EST PAS REPARE ICI, ET POURQUOI. Le remede que l'audit propose
+//  — batir l'id sur l'id stable du Mitarbeiter — change l'id de TOUS les fils
+//  existants : chaque conversation dort sous `CHAT_KONV_KEY(<ancien id>)`, en
+//  production, et aucune ne se retrouverait sous le nouveau. C'est une
+//  MIGRATION de donnees, pas une correction de ligne, et elle sort du mandat
+//  d'un lot. Le banc du lot le montre au lieu de l'affirmer. Ce qu'il faudra
+//  router : lire les DEUX formes d'id (l'ancienne tant qu'elle porte des
+//  messages, la neuve sinon) dans les deux seuls producteurs
+//  (`abteilungPosteingang` et `meineAbteilungsFaeden`), plus la graine de
+//  demonstration `src/lib/demo/altSchirme.demodata.js`, qui est hors du
+//  perimetre de ce lot.
+// ------------------------------------------------------------
+/** Le fil d'un homme avec une Abteilung. Stable : les deux bouts le calculent.
+ *  Rend `null` quand le nom ne laisse AUCUN slug : un id sans personne
+ *  designerait la meme boite pour tout le monde. */
+export const abteilungKonvId = (abteilungId, wer) => {
+  const p = slug(wer);
+  if (!p) return null;
+  return `a_${slug(abteilungId)}_${p}`;
+};
+
+/** Les slugs de personne que PLUSIEURS entrees du registre se partagent — donc
+ *  les boites qui melangent deux courriers. Rend une Map `slug → [noms triés]`,
+ *  pour que l'ecran puisse NOMMER les deux hommes concernes au lieu de dire
+ *  qu'il y a « un probleme ». Lecture pure.
+ *
+ *  BUGS-947 S099-5 — c'est la moitie reparable du defaut : l'id ne peut pas
+ *  changer sans une migration des fils existants (en-tete ci-dessus), mais une
+ *  collision peut etre DITE. Les deux producteurs de fils d'Abteilung la
+ *  portent desormais dans leur resultat (`namensKonflikt`) : le Posteingang la
+ *  subissait en silence (son dedoublonnage `gesehen` faisait simplement
+ *  disparaitre le second homme de la liste), et l'homme lui-meme n'avait aucun
+ *  moyen de savoir que sa boite etait partagee. Un champ de plus ne casse
+ *  aucun ecran : qui ne le lit pas se comporte comme hier. */
+export function abteilungNamensKonflikte(namen = []) {
+  const proSlug = new Map();
+  for (const n of namen) {
+    const nom = clean(n && (n.name || n));
+    const p = slug(nom);
+    if (!nom || !p) continue;
+    if (!proSlug.has(p)) proSlug.set(p, new Set());
+    proSlug.get(p).add(nom);
+  }
+  return new Map([...proSlug.entries()]
+    .filter(([, s]) => s.size > 1)
+    .map(([p, s]) => [p, [...s].sort()]));
+}
 
 export const istAbteilungFaden = (konvId) => String(konvId || "").startsWith("a_");
 
@@ -594,6 +661,15 @@ export function chatAbteilungenFuer(drole) {
  *  qui a un lien direct avec les hommes. */
 export function darfAbteilungChat(drole, abteilungId) {
   return chatAbteilungenFuer(drole).some((a) => a.id === clean(abteilungId));
+}
+
+/** TRAIN 2 (17.10.2026) — le même droit, rendu comme un JUGE : la réparation
+ *  d'index du Posteingang est une ÉCRITURE, et une porte qui écrit demande un
+ *  droit. Le refus porte son motif, comme tout `*Fehler` de la maison. */
+export const CHAT_FREMDE_ABTEILUNG =
+  "Kein Zugriff — diese Abteilung gehört nicht zu deinem Profil";
+export function abteilungChatRolleFehler(drole, abteilungId) {
+  return darfAbteilungChat(drole, abteilungId) ? "" : CHAT_FREMDE_ABTEILUNG;
 }
 
 /** Les rôles à qui sonne un message posé sur ce fil — moins l'émetteur. */

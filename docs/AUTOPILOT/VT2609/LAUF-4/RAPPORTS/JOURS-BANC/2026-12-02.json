@@ -2,7 +2,7 @@
   "tag": "2026-12-02",
   "kopf": null,
   "gemessenAm": "2026-12-02T22:59:00.000Z",
-  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-01.json (veille nommée : le calendrier n'en a pas)",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-01.json",
   "banc": {
     "gesamt": 206,
     "spielbar": 194,
@@ -20,18 +20,18 @@
   },
   "gespielt": 194,
   "summe": {
-    "FAIL": 79,
-    "PASS": 71,
+    "FAIL": 82,
+    "PASS": 68,
     "NICHT_SPIELBAR": 28,
     "MONDE": 16
   },
   "dauer": {
-    "aufbau_ms": 61,
-    "gesten_ms": 29801,
-    "gesamt_ms": 29862
+    "aufbau_ms": 86,
+    "gesten_ms": 21022,
+    "gesamt_ms": 21108
   },
   "klassen": {
-    "FAIL": 79,
+    "FAIL": 82,
     "NICHT_SPIELBAR": 28,
     "MONDE": 16
   },
@@ -209,7 +209,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "202 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 19 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)"
+      "zitat": "205 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 20 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M09-B02-2200#v3",
@@ -230,14 +230,14 @@
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, beleg_erhalten))"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B01 · Anfrage 28 · adresse invalide → refus » n'est pas au journal)"
     },
     {
       "id": "2026-12-02|material|zurueckziehen-ohne-grund|B07-signal#stoerung",
       "tor": "materialRepository.nichtErhaltenZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : material (31 ligne(s) au inventaire du matériel, aucune ne porte « offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch))"
+      "zitat": "relecture en échec : material (33 ligne(s) au inventaire du matériel, aucune ne porte « offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch))"
     },
     {
       "id": "2026-12-02|material|zurueckziehen|B07-signal#stoerung",
@@ -251,14 +251,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "19 ligne(s) au cloche, aucune ne porte « Meldung „Material nicht erhalten“ zurückgezogen » (états vus : gelesen, ungelesen)"
+      "zitat": "20 ligne(s) au cloche, aucune ne porte « Meldung „Material nicht erhalten“ zurückgezogen » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-02|einsatzleiter|lage-zurueck-lesen|material-nicht-bereit#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "202 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)"
+      "zitat": "205 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-02|material|materiallage-lesen|signalmittel#stoerung",
@@ -706,7 +706,7 @@
       "tor": "kettenRepository.vorbereiten",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (204 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : glocke (207 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M03-B01-0600#v3",
@@ -765,6 +765,13 @@
       "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
+      "id": "2026-12-02|statistiker|falscher-akteur|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
+      "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »"
+    },
+    {
       "id": "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle",
       "tor": "rechte.schreibrechtSetzen",
       "verdict": "NICHT_SPIELBAR",
@@ -797,14 +804,14 @@
       "tor": "kettenRepository.schrittWiederholen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben », obtenu « Diese Kette ist abgebrochen. · kette_abgebrochen »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben », obtenu « Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. · nichts_zu_wiederholen »"
     },
     {
       "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.schrittZurueckziehen#kontrolle",
       "tor": "kettenRepository.schrittZurueckziehen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben », obtenu « Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. · nichts_zu_wiederholen »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben », obtenu « Diese Kette ist abgebrochen. · kette_abgebrochen »"
     },
     {
       "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.starten#kontrolle",
@@ -846,7 +853,14 @@
       "tor": "kettenRepository.schrittZurueckziehen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. · nichts_zu_wiederholen"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Kette ist abgebrochen. · kette_abgebrochen"
+    },
+    {
+      "id": "2026-12-02|gf|veraltet|kettenRepository.schrittZurueckziehen#kontrolle",
+      "tor": "kettenRepository.schrittZurueckziehen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. », obtenu « Diese Kette ist abgebrochen. · kette_abgebrochen »"
     },
     {
       "id": "2026-12-02|einsatzleiter|ohne-grund|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
@@ -884,6 +898,13 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne Grund wird nichts zurückgenommen. · ohne_grund"
     },
     {
+      "id": "2026-12-02|qm|ohne-r2|nichtkonformitaetenRepository.bewerten#kontrolle",
+      "tor": "nichtkonformitaetenRepository.bewerten",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : RÜCKWEG (nichtkonformitaetenRepository.bewerten ne remet pas ce que l'écran relit : abweichungen \"erfasst\" avant, \"bewertet\" après)"
+    },
+    {
       "id": "2026-12-02|einsatzleiter|rueckweg|kettenRepository.starten#kontrolle",
       "tor": "kettenRepository.abbrechen",
       "verdict": "FAIL",
@@ -895,7 +916,7 @@
       "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben · keine_berechtigung"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Maßnahme steht nicht in diesem Dossier. · massnahme_unbekannt"
     }
   ],
   "injouables": {
@@ -930,12 +951,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 72,
+    "A": 73,
     "B": 0,
     "C": 0,
-    "K": 7,
+    "K": 9,
     "I": 0,
     "M": 16,
-    "OFFEN": 111
+    "OFFEN": 108
   }
 }

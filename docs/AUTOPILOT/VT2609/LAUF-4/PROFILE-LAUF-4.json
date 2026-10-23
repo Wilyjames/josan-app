@@ -3711,6 +3711,15 @@
      ]
     },
     {
+     "view": "stamm",
+     "label": "Stammdaten",
+     "gruppe": "VERWALTUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-01|k10-einsatzleiter-stamm#deckung"
+     ]
+    },
+    {
      "view": "abweichungen",
      "label": "Abweichungen & Maßnahmen",
      "gruppe": "QUALITÄT",
@@ -17966,10 +17975,6 @@
        "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben"
       },
       {
-       "tor": "kanalRepository.alsGelesen",
-       "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben"
-      },
-      {
        "tor": "bueroRepository.bearbeiten",
        "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Büro-Stunden“ nicht schreiben"
       },
@@ -18026,7 +18031,8 @@
      "v3": [],
      "deckung": [
       "2026-12-11|k10-lnb-assistent#deckung"
-     ]
+     ],
+     "verweigert": []
     },
     {
      "view": "monat",
@@ -18077,7 +18083,8 @@
      "v3": [],
      "deckung": [
       "2026-12-14|k10-lnb-quartal#deckung"
-     ]
+     ],
+     "verweigert": []
     },
     {
      "view": "bilanz",
@@ -18086,7 +18093,8 @@
      "v3": [],
      "deckung": [
       "2026-12-15|k10-lnb-bilanz#deckung"
-     ]
+     ],
+     "verweigert": []
     },
     {
      "view": "postfach",
@@ -18095,7 +18103,8 @@
      "v3": [],
      "deckung": [
       "2026-12-16|k10-lnb-postfach#deckung"
-     ]
+     ],
+     "verweigert": []
     },
     {
      "view": "datencenter",
@@ -18104,7 +18113,8 @@
      "v3": [],
      "deckung": [
       "2026-11-26|k10-lnb-datencenter#deckung"
-     ]
+     ],
+     "verweigert": []
     },
     {
      "view": "ln",
@@ -18113,7 +18123,8 @@
      "v3": [
       "DREHBUCH-14-TAGE.json#2026-12-08/lnb/3"
      ],
-     "deckung": []
+     "deckung": [],
+     "verweigert": []
     },
     {
      "view": "msgs",
@@ -18122,7 +18133,8 @@
      "v3": [],
      "deckung": [
       "2026-11-27|k10-lnb-msgs#deckung"
-     ]
+     ],
+     "verweigert": []
     },
     {
      "view": "todos",
@@ -18131,7 +18143,8 @@
      "v3": [],
      "deckung": [
       "2026-11-28|k10-lnb-todos#deckung"
-     ]
+     ],
+     "verweigert": []
     },
     {
      "view": "speicher",
@@ -18140,7 +18153,8 @@
      "v3": [],
      "deckung": [
       "2026-11-29|k10-lnb-speicher#deckung"
-     ]
+     ],
+     "verweigert": []
     },
     {
      "view": "abweichungen",
@@ -18187,7 +18201,8 @@
      "v3": [],
      "deckung": [
       "2026-12-02|k10-lnb-konto#deckung"
-     ]
+     ],
+     "verweigert": []
     },
     {
      "view": "showroom",
@@ -18196,7 +18211,8 @@
      "v3": [],
      "deckung": [
       "2026-12-03|k10-lnb-showroom#deckung"
-     ]
+     ],
+     "verweigert": []
     }
    ],
    "ohneMenue": [],
@@ -18750,7 +18766,8 @@
     "coquilleCommune": false,
     "note": "Pas de Postfach commun par profil (KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md) ; seules des boîtes ponctuelles existent, listées dans boitesVues."
    },
-   "fehlerDerApp": []
+   "fehlerDerApp": [],
+   "notiz": "18.10.2026 : le refus releve sur le domaine sakra (kanalRepository.alsGelesen, vue lage) est RETIRE — decision de Wilfrid du 18.10 (« AJOUTE lnb au domaine sakra, le canal Sakra est son metier ecrit », roles.js + migration 20261018110000) ; la sonde du 11.12 mesure desormais le droit gagne."
   },
   "projektmanager": {
    "drole": "projektmanager",
@@ -19534,6 +19551,24 @@
      "v3": [],
      "deckung": [
       "2026-12-13|k10-qm-msgs#deckung"
+     ]
+    },
+    {
+     "view": "antr",
+     "label": "Anträge",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-15|k10-qm-antr#deckung"
+     ]
+    },
+    {
+     "view": "abwesenheiten",
+     "label": "Abwesenheiten",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-15|k10-qm-abwesenheiten#deckung"
      ]
     },
     {

@@ -19,6 +19,7 @@
 //     push (clause 460 : dire avant de demander, trois états).
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { koerperAb } from "../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -189,7 +190,7 @@ describe("477 · ④ la cloche « bitte bestätigen » se retire avec la répons
     const app = lies("src/legacy/App.jsx");
     const i = app.indexOf("const meldeEntfernt=");
     expect(i).toBeGreaterThan(0);
-    const koerper = app.slice(i, i + 1600);
+    const koerper = koerperAb(app, i);
     // AVANT la garde « jamais confirmé → rien à annuler »
     expect(koerper.indexOf("schichtGlockenErledigen(altMaId")).toBeGreaterThan(0);
     expect(koerper.indexOf("schichtGlockenErledigen(altMaId")).toBeLessThan(koerper.indexOf("jamais confirmé"));
@@ -283,7 +284,7 @@ describe("477 · ⑧ file bornée et porte de permission", () => {
   it("clause 460 : le bouton du plan passe par la chaîne push, explique avant, et ne ment plus", () => {
     const app = lies("src/legacy/App.jsx");
     const i = app.indexOf("const askNotif=");
-    const k = app.slice(i, i + 1400);
+    const k = koerperAb(app, i);
     expect(k).toMatch(/frage\(\{titel:tt\("Benachrichtigungen aktivieren"\)/);
     expect(k.indexOf("frage(")).toBeLessThan(k.indexOf("subscribeToPush()"));
     expect(k).not.toMatch(/Notification\.requestPermission/);

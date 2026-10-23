@@ -45,7 +45,7 @@ describe("n°422 — poser ou retirer un nom au plan s'écrit au Verlauf", () =>
   it("③ le journal ne bloque jamais le geste : promesse détachée, erreur avalée", () => {
     for (const aktion of ["schicht_zugewiesen", "schicht_entfernt"]) {
       const i = APP.indexOf(`aktion:"${aktion}"`);
-      expect(APP.slice(i, i + 400)).toContain(".catch(()=>{})");
+      expect(APP.slice(i, APP.indexOf("})", i) + 22)).toContain(".catch(()=>{})");
     }
   });
 });

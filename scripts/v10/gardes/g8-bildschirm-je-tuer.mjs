@@ -471,6 +471,35 @@ export function domaenePortenVon(wurzel = join(REPO_STANDARD, "src")) {
  *  ② un nom de lecture est une lecture, SAUF si le corps pose quelque
  *     chose sur le disque (`statusSetzen` délègue, `einstellungenSpeichern`
  *     écrit) ; tout le reste ÉCRIT. */
+/** LE CORPS PROPRE N'EST-IL QU'UNE DELEGATION ? (JOSAN-V2-015)
+ *
+ *  Vrai quand, la ligne de signature retiree, il ne reste qu'UNE instruction
+ *  et que cette instruction rend l'appel d'une methode d'un autre objet :
+ *  `return kv.uebersicht();`, `return await kv.liste(a, b);`. Faux des que la
+ *  porte a un corps a elle — c'est ce qui separe une facade d'une soeur
+ *  sur-assemblee par `korpusVon`.
+ */
+export function istReineFassade(eigenKoerper) {
+  // Sans les commentaires, et SANS compter les lignes : la facade de
+  // `materialRepository.uebersicht` tient sur UNE ligne
+  // (`async uebersicht() { return kv.uebersicht(); },`), et un critere qui
+  // compte les lignes la manque — mesure du 16.10.
+  const ohne = String(eigenKoerper || "")
+    .replace(/\/\*[\s\S]*?\*\//g, " ")
+    .replace(/\/\/[^\n]*/g, " ");
+  const ab = ohne.indexOf("{");
+  if (ab < 0) return false;
+  let d = 0, bis = -1;
+  for (let i = ab; i < ohne.length; i++) {
+    const c = ohne[i];
+    if (c === "{") d++;
+    else if (c === "}") { d--; if (d === 0) { bis = i; break; } }
+  }
+  if (bis < 0) return false;
+  const inneres = ohne.slice(ab + 1, bis).replace(/\s+/g, " ").trim();
+  return /^return\s+(?:await\s+)?[A-Za-z_$][\w$]*\s*\.\s*[A-Za-z_$][\w$]*\s*\([^;]*\)\s*;?$/.test(inneres);
+}
+
 export function schreibt({ name, koerper, eigenKoerper }, nurLesen, streng = false) {
   // 15.10.2026 · K1 → K12 — `nurLesen` EST UNE DÉCISION DE FILE, PAS
   // D'ÉCRITURE, ET JE CONFONDAIS LES DEUX.
@@ -506,8 +535,31 @@ export function schreibt({ name, koerper, eigenKoerper }, nurLesen, streng = fal
   //  sœur sur-assemblée, ce qui est la même dette que l'asymétrie de
   //  `korpusVon`. Je ne tranche pas ça dans la même fenêtre où j'ai déjà
   //  déplacé un chiffre.
-  if (nurLesen && nurLesen.has(name))
-    return SCHREIB_MARKEN.test(eigenKoerper || "");
+  //
+  //  ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 · JOSAN-V2-015 — LA DETTE EST PAYEE, ET LA
+  //  DISTINCTION DEMANDEE SE MESURE DANS LA FORME DU CORPS PROPRE.
+  //
+  //  Une FACADE est un corps propre qui ne fait QU'UNE chose : rendre
+  //  l'appel d'une autre methode (`return kv.uebersicht()`). Elle n'a aucune
+  //  lecture a elle, aucun calcul : tout son effet est celui du delegue. Si
+  //  le corps RASSEMBLE ecrit, alors cette porte ecrit — c'est le delegue
+  //  qu'elle appelle qui pose la valeur.
+  //
+  //  Une SOEUR SUR-ASSEMBLEE, elle, a un corps propre a elle (`holen` : trois
+  //  lignes et un `sGet`). Elle n'est pas une facade, et le `sSet` que
+  //  `korpusVon` ramene de ses soeurs ne lui appartient pas. Le critere les
+  //  separe donc sans elargir au corps rassemble pour tout le monde : c'est
+  //  exactement la distinction que la note ci-dessus reclamait.
+  //
+  //  Mesure du 16.10 : `materialRepository.uebersicht` passe de LECTURE a
+  //  ECRITURE, et ses onze controles passent de « ohne » a la question —
+  //  une perte de vert VOULUE, pas une regression.
+  //  ------------------------------------------------------------
+  if (nurLesen && nurLesen.has(name)) {
+    if (SCHREIB_MARKEN.test(eigenKoerper || "")) return true;
+    return istReineFassade(eigenKoerper) && SCHREIB_MARKEN.test(koerper || "");
+  }
   // ③ LES PORTES DE src/lib SE JUGENT STRICTEMENT. Un repository DECLARE
   // ses lectures (`nurLesen`) : ce qu'il ne declare pas, il l'ecrit, et la
   // presomption d'ecriture est juste. src/lib n'a aucune declaration de ce

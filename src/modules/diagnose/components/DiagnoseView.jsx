@@ -46,7 +46,7 @@ import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js";
 import { laeuftAbListe } from "../../verwaltung/logic.js";
 import { lnManagementListe, arbeitsliste } from "../../ln/management.js";
-import { getFehler, clearFehler, DIAG_MAX } from "../errorLog.js";
+import { getFehler, clearFehler, aufFehler, DIAG_MAX } from "../errorLog.js";
 import { backupHerunterladen, backupWiederherstellen, backupPruefen, dashboardsZuruecksetzen, dashboardResetAudit,
   letztesResetBackup, letztesResetBackupWiederherstellen, adminProtokolleLoeschen,
   // 04.09.2026 — une restauration s'annule : la photo d'avant, et le retour.
@@ -332,8 +332,15 @@ export default function DiagnoseView(props) {
   // point de restauration existerait sans que personne puisse le dater ni y
   // revenir — exactement le défaut que le scénario nomme.
   const [vorMonat,setVorMonat]=useState(null);
-  useEffect(()=>{dashboardResetAudit().then(setResetAudit);letztesResetBackup().then(setResetBackup);
-    vorWiederherstellungBackup().then(setVorWh);abgebrocheneWiederherstellung().then(setWhAbbruch);
+  // S108-3 (BUGS-947) : quatre de ces lectures n avaient pas de `.catch`, la ou
+  //  leurs voisines en ont un. Une panne de magasin devenait une promesse
+  //  rejetee sans preneur (bruit dans la console, et rien d autre), et la carte
+  //  gardait son etat par defaut sans le dire. Le filet est le meme que celui
+  //  des voisines : la carte reste a son etat, et elle n emporte pas l ecran.
+  useEffect(()=>{dashboardResetAudit().then(setResetAudit).catch(()=>{});
+    letztesResetBackup().then(setResetBackup).catch(()=>{});
+    vorWiederherstellungBackup().then(setVorWh).catch(()=>{});
+    abgebrocheneWiederherstellung().then(setWhAbbruch).catch(()=>{});
     verlorenerRueckweg().then(setVrWeg).catch(()=>{});
     vorMonatOeffnenBackup().then(setVorMonat).catch(()=>{});
     letzteBackupSpur().then(setLetztesBk).catch(()=>{});},[]);
@@ -449,9 +456,23 @@ export default function DiagnoseView(props) {
   }, [lt.anfragen, vw.maDokumente, vw.dokumentTypen, week, lnState, mitarbeiter, ub.badge, antraege]);
 
   // ---- Fehler-Journal (a + e) ----
+  //  S108-4 : le journal previent ses lecteurs (`aufFehler`), et ce compteur
+  //  porte l arrivee jusqu au `useMemo` d en dessous. L abonnement se pose une
+  //  fois et se retire avec l ecran.
+  const [fehlerTakt, setFehlerTakt] = useState(0);
+  useEffect(() => aufFehler(() => setFehlerTakt((t) => t + 1)), []);
   // `bump` force la relecture du journal en mémoire lors de « neu prüfen ».
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const fehler = useMemo(() => getFehler(), [bump]);
+  const schnappschuss = useMemo(() => speicherSnapshot(), [bump]);
+  // S108-4 (BUGS-947) : le journal ne se relisait qu a « neu pruefen » (ou a un
+  //  autre `bump`). Une erreur capturee PENDANT que l ecran est ouvert restait
+  //  donc invisible — et c est l ecran qu on ouvre exactement pour la voir, en
+  //  reproduisant la panne. Le journal previent desormais ses lecteurs
+  //  (`aufFehler`, errorLog.js) et la carte se relit a l arrivee.
+  //  Les deux dependances sont VOULUES et ne sont pas lues dans le corps : ce
+  //  sont les deux signaux « relis le journal » — le bouton, et l arrivee.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const fehler = useMemo(() => getFehler(), [bump, fehlerTakt]);
   const zus = useMemo(() => fehlerZusammenfassung(fehler), [fehler]);
   const nurFehler = fehler.filter((e) => e.typ === "fehler");
 
@@ -707,7 +728,7 @@ export default function DiagnoseView(props) {
       try {
         // S94 : le geste NOMME celui qui l'a fait — meme source que le bouton
         // voisin (`adminName`), pour la ligne de Verlauf et pour la cloche.
-        const r = await backupWiederherstellen(obj, { wer: adminName() });
+        const r = await backupWiederherstellen(obj, { wer: adminName(), rolle: props.drole });
         setWhAbbruch(null);
         try { setVrWeg(await verlorenerRueckweg()); } catch { /* noop */ }
         toast && toast("✓ " + tt("Wiederhergestellt") + " (" + r.geschrieben + " " + tt("Einträge") + ", " + r.wochen + " " + tt("Wochen") + ") — " + tt("App wird neu geladen …"));
@@ -748,7 +769,7 @@ export default function DiagnoseView(props) {
       // Q3 (03.09) : même source de nom que les deux autres boutons — la
       // repli « Administrator » de CE bouton-ci n'est pas tranchée, elle reste.
       const wer = adminName() || "Administrator";
-      await dashboardsZuruecksetzen({ wer, grund });
+      await dashboardsZuruecksetzen({ wer, grund, rolle: props.drole });
       setResetAudit([]);
       setResetBackup(await letztesResetBackup());
       toast && toast(tt("Alle operativen Inhalte wurden zurückgesetzt. Das automatische Backup ist zur Wiederherstellung gespeichert."));
@@ -772,7 +793,7 @@ export default function DiagnoseView(props) {
     if (!a || !a.ok) return;
     setBkBusy(true);
     try {
-      const r = await letzteWiederherstellungRueckgaengig({ wer: adminName(), grund: a.text });
+      const r = await letzteWiederherstellungRueckgaengig({ wer: adminName(), grund: a.text, rolle: props.drole });
       setVorWh(await vorWiederherstellungBackup());
       toast && toast("✓ " + tt("Wiederherstellung rückgängig gemacht") + " (" + r.geschrieben + " " + tt("Einträge") + ") — " + tt("App wird neu geladen …"));
       setTimeout(() => { try { window.location.reload(); } catch { /* noop */ } }, 1200);
@@ -799,7 +820,7 @@ export default function DiagnoseView(props) {
       wort: tt("WIEDERHERSTELLEN"), okLabel: tt("Wiederherstellen") })) return;
     setBkBusy(true);
     try {
-      await letztesResetBackupWiederherstellen();
+      await letztesResetBackupWiederherstellen({ rolle: props.drole });
       toast && toast("✓ " + tt("Stand vor der Zurücksetzung wiederhergestellt — App wird neu geladen …"));
       setTimeout(()=>window.location.reload(),1200);
     } catch(e) { toast && toast(tt(e.message),"err"); }
@@ -827,7 +848,7 @@ export default function DiagnoseView(props) {
       wort: tt("WIEDERHERSTELLEN"), okLabel: tt("Wiederherstellen") })) return;
     setBkBusy(true);
     try {
-      const r = await backupWiederherstellen(vorMonat, { wer: adminName() });
+      const r = await backupWiederherstellen(vorMonat, { wer: adminName(), rolle: props.drole });
       toast && toast("✓ " + tt("Stand vor der Wiedereröffnung wiederhergestellt — App wird neu geladen …")
         + " (" + r.geschrieben + " " + tt("Einträge") + ")");
       setTimeout(()=>window.location.reload(),1200);
@@ -853,11 +874,19 @@ export default function DiagnoseView(props) {
       wort: tt("LÖSCHEN"),
     });
     if (!a.ok) return;
+    // S108-5 (BUGS-947) : ce geste-ci ne posait PAS `bkBusy`, alors que son
+    //  bouton (et les deux voisins) sont desactives par lui. Pendant la
+    //  sauvegarde automatique et le vidage, le bouton restait cliquable : un
+    //  second depart etait possible — il repasse par la boite et le mot, donc
+    //  c est peu probable, mais les deux boutons voisins se gardent, et un
+    //  ecran ne doit pas montrer comme libre un geste qui tourne.
+    setBkBusy(true);
     try {
       // …et le nom RÉEL de la personne fait le voyage, comme pour la remise à
       // zéro globale (l.395-396) : sans lui, `backup.js` écrirait « System ».
-      await adminProtokolleLoeschen({ wer: adminName(), grund: a.text });
+      await adminProtokolleLoeschen({ wer: adminName(), grund: a.text, rolle: props.drole });
     } catch (e) { toast && toast(tt(e.message), "err"); return; }
+    finally { setBkBusy(false); }
     // CHOIX SECONDAIRE, le plus prudent (Q3, non tranché) : l'écran ne VIDE
     // plus la liste des remises à zéro, il la RELIT. `setResetAudit([])`
     // effaçait de l'affichage l'audit que Q48 fait justement survivre — et
@@ -924,7 +953,20 @@ export default function DiagnoseView(props) {
     const wer = adminName() || "Administrator";
     setBusy6(true);
     try {
-      if (demoAn) { await globalDemoDeaktivieren(wer, "master"); toast && toast(tt("Globale Demo AUS — alle sind zurück im echten Betrieb.")); }
+      if (demoAn) {
+        // S108-6 (BUGS-947) : ALLUMER la demo globale demandait confirmation,
+        //  l ETEINDRE ne demandait rien. Or le geste fait basculer TOUS les
+        //  utilisateurs connectes du monde de copie au monde REEL, en un clic,
+        //  sans un mot : celui qui saisissait de la recette dans la demo se met
+        //  a ecrire dans l entreprise sans l avoir decide. Les deux sens d un
+        //  meme interrupteur demandent la meme chose. Les deux libelles
+        //  existent deja dans les cinq langues (meme boite, meme composant).
+        if (!await frage({ titel: tt("Globale Demo AUSSCHALTEN?"), gefahr: false,
+          details: tt("Alle Benutzer arbeiten dann wieder im echten Betrieb — jede Eingabe zählt."),
+          okLabel: tt("Ausschalten") })) { setBusy6(false); return; }
+        await globalDemoDeaktivieren(wer, "master");
+        toast && toast(tt("Globale Demo AUS — alle sind zurück im echten Betrieb."));
+      }
       else {
         if (!await frage({ titel: tt("Globale Demo EINSCHALTEN?"), gefahr: false,
           details: tt("Alle Benutzer arbeiten dann in einer Kopie — nichts zählt im echten Betrieb."),
@@ -1245,7 +1287,15 @@ export default function DiagnoseView(props) {
           celui d'être sur cet écran. Le snapshot du Speicher, déjà pris plus
           haut pour la carte Quota, sert à la seconde (l'autre sens de
           l'invariant R21 : un binaire que plus aucun magasin ne nomme). */}
-      <SystemLupe schnappschuss={speicherSnapshot()} />
+      {/* S108-2 (BUGS-947) : `speicherSnapshot()` rendait un objet NEUF a
+          chaque rendu de l ecran. L effet de `DateiIntegritaet`, qui depend de
+          cette propriete, relisait donc le `fileindex` et refaisait le balayage
+          des orphelins a chaque frappe de clavier ailleurs dans la page. Le
+          resultat restait juste ; c est du travail pour rien, sur un ecran de
+          diagnostic qu on ouvre justement quand la maison est lente. Le
+          schnappschuss se refait quand `bump` le dit — c est lui qui porte
+          « relis tout » dans cet ecran. */}
+      <SystemLupe schnappschuss={schnappschuss} />
 
       {/* 11.09.2026 — LES DEUX REGISTRES DU CAHIER V10 (§16, blocs BF et BE).
           Le Gate Sweep des portes de repository et la couverture des 191 pages

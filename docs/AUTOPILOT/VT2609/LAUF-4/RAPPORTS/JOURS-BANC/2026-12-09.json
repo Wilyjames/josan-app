@@ -15,23 +15,23 @@
     "fehlerhaft": 18,
     "ursachen": {
       "basis fautif": 16,
-      "valeur de gabarit absente du geste": 4
+      "valeur de gabarit absente du geste": 2
     }
   },
   "gespielt": 220,
   "summe": {
-    "FAIL": 68,
-    "PASS": 140,
+    "FAIL": 69,
+    "PASS": 139,
     "NICHT_SPIELBAR": 3,
     "MONDE": 9
   },
   "dauer": {
-    "aufbau_ms": 579,
-    "gesten_ms": 521992,
-    "gesamt_ms": 522571
+    "aufbau_ms": 444,
+    "gesten_ms": 108300,
+    "gesamt_ms": 108744
   },
   "klassen": {
-    "FAIL": 68,
+    "FAIL": 69,
     "NICHT_SPIELBAR": 3,
     "MONDE": 9
   },
@@ -275,6 +275,13 @@
       "zitat": "Covoiturage : le geste ne nomme aucun identifiant de Fahrgemeinschaft"
     },
     {
+      "id": "2026-12-09|k10-fahrgemeinschaft-refus-projekte#deckung",
+      "tor": "aktenRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (fahrgemeinschaft) »"
+    },
+    {
       "id": "2026-12-09|lohn|vorschuss-abziehen|M01#v3",
       "tor": "sonstigeAntraegeRepository.vorschussAbziehen",
       "verdict": "FAIL",
@@ -314,7 +321,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "6 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B07 novembre » (états vus : offen) ; 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »"
+      "zitat": "2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B07 novembre » (états vus : offen) ; 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »"
     },
     {
       "id": "2026-12-09|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-tauschkollege#deckung",
@@ -573,7 +580,7 @@
       "tor": "auditMappeRepository.zurueckziehen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : tirage à refaire, la Mappe est retirée » n'est pas au journal)"
+      "zitat": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-09|gf|veraltet|auditMappeRepository.zurueckziehen#kontrolle",
@@ -629,12 +636,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 47,
+    "A": 49,
     "B": 0,
     "C": 0,
-    "K": 21,
+    "K": 20,
     "I": 0,
     "M": 9,
-    "OFFEN": 158
+    "OFFEN": 157
   }
 }

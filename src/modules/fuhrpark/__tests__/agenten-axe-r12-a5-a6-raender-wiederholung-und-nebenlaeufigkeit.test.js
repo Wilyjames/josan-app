@@ -28,7 +28,7 @@ import {
   fuehrerscheinSperre, fuehrerscheinStatus, fahrzeugNutzungssperre,
 } from "../logic.js";
 import { fuehrerscheinPruefen } from "../../fahrgemeinschaft/logic.js";
-import { isoDay } from "../../../lib/dates.js";
+import { berlinTag } from "../../../lib/dates.js";
 
 // 04.09.2026, SUPERVISEUR — CE BANC ROUGISSAIT CHAQUE NUIT, DE MINUIT A 02 H.
 // `toISOString()` rend la date en UTC ; l'application, elle, juge en heure
@@ -50,7 +50,16 @@ import { isoDay } from "../../../lib/dates.js";
 // c'est cette fonction que l'app elle-meme emploie. Un banc qui recopie
 // une regle de date finit par la voir vieillir sans lui ; celui-ci la
 // LIT. Le jour ou l'autorite bougera, le banc bougera avec elle.
-const tag = (t) => isoDay(new Date(Date.now() + t * 86400000));
+// BUGS-947 (16.10.2026) — LE « AUJOURD HUI » DE CE BANC EST CELUI DE
+// L ENTREPRISE. Il venait d `isoDay`, qui lit l horloge du POSTE : sous
+// TZ=America/Los_Angeles, `tag(0)` nommait le jour d HIER a Berlin, et la
+// clause accusait le code d un verdict qui etait juste. `tuevInfo`,
+// `tuevMeldungStufen` et `fuehrerscheinStatus` lisent desormais le jour de
+// Berlin, nomme (etalon n°252) : la fixture le nomme aussi. La promesse
+// mesuree ne bouge pas d un mot — elle vaut maintenant sous n importe quel
+// fuseau. (La racine, `lib/dates.js#isoDay`, est hors du perimetre de ce
+// lot et routee a la coordination.)
+const tag = (t) => berlinTag(new Date(Date.now() + t * 86400000));
 
 const basis = () => ({
   fahrzeuge: [{ id: "F1", kennzeichen: "P-R12 20", name: "P-Bank-Auto", typ: "auto",

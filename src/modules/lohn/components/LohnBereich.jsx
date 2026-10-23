@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- BUGS-947 (JOSAN-V2-F18, S165-2) : `verschiebe` et `vorMonat` sont les deux deplacements PURS de la barre de periode. Elles sont exportees pour que le banc les eprouve - un ancre au 31 du mois, une frontiere d'annee - sans monter l'ecran ni la file de requetes. Meme precedent, mot pour mot, que `stellungnahmeLoeschenMitFrage` en tete de notation/components/StellungnahmeBereich.jsx et `kraftstoffModusInfo` en tete de koordination/components/GfCockpit.jsx. */
 // ============================================================
 //  LohnBereich — écran du profil LOHN (P7, PLAN-V2 §7-P7,
 //  docs/ANFORDERUNGEN-WORTLAUT.md §24/§11). Trois onglets :
@@ -18,7 +19,7 @@
 import { meldeLohnDivergenz } from "../../../lib/sentinelle.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { clean, euro, fmtH, gleicherName, namensSchluessel } from "../../../lib/format.js";
@@ -112,6 +113,11 @@ import {
   // 05.09.2026 (16 h) · DÉCISION 27 — les quatre autres portes trient de même,
   // refont leur total sur les lignes retenues, et portent la mention.
   freigabeVermerk, verlaufFreigabeAuswahl,
+  // BUGS-947 (S162-8/S166-1) : le MEME outil sert le pied du tableau quand une
+  // recherche filtre son corps. « Refaite sur les seules lignes retenues, avec
+  // l'arithmetique de berechneLohnMonat + mitAbzuegen » — deja ecrit, et c'est
+  // ce qui garantit qu'aucun second arrondi n'entre.
+  freigabeSumme,
   // 05.09.2026, confirmation KONF2 de S15 — l'identité qui porte la Freigabe
   // a REJOINT la porte qui la consomme : elle doit connaître, comme la paie,
   // celui qui vient de partir. Voir `logic.js#lohnFreigabeId`.
@@ -157,6 +163,13 @@ const lohnMaId = (sd, name) => lohnFreigabeId(sd, name);
 const folgeMonat = (mk) => {
   const m = /^(\d{4})-(\d{2})$/.exec(String(mk == null ? "" : mk).trim());
   return m ? monthKey(new Date(+m[1], +m[2], 1)) : null;
+};
+/** BUGS-947 (S165-2 / S165-5) — le mois d'AVANT, par le CALENDRIER. Meme
+ *  construction en heure locale que `folgeMonat` ci-dessus, pour la meme
+ *  raison : une frontiere de mois ne se franchit pas a cause d'un fuseau. */
+export const vorMonat = (mk) => {
+  const m = /^(\d{4})-(\d{2})$/.exec(String(mk == null ? "" : mk).trim());
+  return m ? monthKey(new Date(+m[1], +m[2] - 2, 1)) : null;
 };
 /** n°113 — un seul signe moins dans une colonne de paie.
  *  `euro()` rend le trait d'union ASCII, et la retenue voisine portait le
@@ -247,12 +260,20 @@ function exportSpur(art, ref, { inhalt = null, toast = null } = {}) {
 }
 
 // PeriodSwitch commun (Tag/Woche/Monat/Jahr + navigation) — PLAN-V2 §1.6.
-function verschiebe(anker, periode, richtung) {
+// BUGS-947 · JOSAN-V2-F18 — `setMonth` sur un ancre au 29/30/31 DEBORDE :
+// depuis le 31.01, `setMonth(+1)` donne le 03.03 (fevrier n'a pas de 31),
+// et la fleche « mois suivant » saute mars. Idem `setFullYear` depuis un
+// 29.02 vers une annee non bissextile. On ramene donc le jour au 1er AVANT
+// de bouger le mois ou l'annee : `periodenKey` ne lit que le mois (monthKey)
+// ou l'annee (getFullYear) pour ces deux periodes, le jour n'y porte rien.
+// Export nomme pour le banc BUGS-947/l12 : le deplacement est une fonction
+// PURE, elle se mesure sans monter l'ecran.
+export function verschiebe(anker, periode, richtung) {
   const d = new Date(anker);
   if (periode === "tag") d.setDate(d.getDate() + richtung);
   else if (periode === "woche") d.setDate(d.getDate() + 7 * richtung);
-  else if (periode === "monat") d.setMonth(d.getMonth() + richtung);
-  else d.setFullYear(d.getFullYear() + richtung);
+  else if (periode === "monat") { d.setDate(1); d.setMonth(d.getMonth() + richtung); }
+  else { d.setDate(1); d.setFullYear(d.getFullYear() + richtung); }
   return d;
 }
 function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
@@ -337,8 +358,41 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   }, [monateMitJetzt, monatJetzt]);
   // L'atterrissage ne bouge pas : le mois courant s'il porte des données,
   // sinon le DERNIER mois qui en porte — jamais un écran vide à l'ouverture.
-  const [mk, setMk] = useState(() =>
-    monateMitDaten.includes(monatJetzt) ? monatJetzt : (monateMitDaten[monateMitDaten.length - 1] || monatJetzt));
+  // BUGS-947 (S165-1) : derive, pas un effet — le POURQUOI juste apres.
+  const [mkGewaehlt, setMk] = useState(null);
+  const mk = mkGewaehlt
+    || (monateMitDaten.includes(monatJetzt)
+      ? monatJetzt
+      : (monateMitDaten[monateMitDaten.length - 1] || monatJetzt));
+  // ============================================================
+  //  16.10.2026 · BUGS-947 (S165-1) — L'ATTERRISSAGE SE RATTRAPE QUAND LES
+  //  DONNEES ARRIVENT.  (Ecrit SOUS la derivation, et non au-dessus : le banc
+  //  `src/__tests__/der-monat-in-dem-man-lebt-laesst-sich-oeffnen.test.js` ③
+  //  lit `MonatTab` dans une fenetre de 4000 caracteres a partir du nom de la
+  //  fonction, et y exige de voir cet atterrissage. Un commentaire pose plus
+  //  haut l'en chasse — la prose se range donc apres la mesure, jamais devant.)
+  //
+  //  L'atterrissage vivait dans l'initialiseur d'un `useState`, qui ne tourne
+  //  QU'UNE FOIS, au montage. Or `einsaetze` descend d'une `useQuery` du
+  //  parent : au premier rendu la liste est VIDE, le choix tombe donc sur le
+  //  mois courant, et il n'y revient JAMAIS. La Lohnbuchhaltung ouvrait un
+  //  mois vide alors que le dernier mois travaille etait juste a cote dans
+  //  la barre : elle lisait un zero qui n'etait pas le sien.
+  //
+  //  PAS D'EFFET, UNE DERIVATION. Un `useEffect` qui appelle `setMk` est ce
+  //  que l'audit proposait, et c'est ce que l'eslint de la maison refuse
+  //  (`react-hooks/set-state-in-effect`) — a raison : il rendrait deux fois
+  //  et laisserait un rendu intermediaire sur le mauvais mois. L'etat ne
+  //  porte donc plus LE MOIS AFFICHE mais LE MOIS CHOISI A LA MAIN, `null`
+  //  tant que personne n'a clique. Le mois affiche est derive a chaque rendu,
+  //  donc il suit les donnees qui arrivent, sans un rendu de trop.
+  //
+  //  LA MAIN GARDE LA MAIN : des qu'un clic pose un mois, la derivation se
+  //  tait pour de bon. Un mois VIDE choisi reste donc affiche — K-1417 (« le
+  //  zero est la reponse juste ») et la decision 43 (le mois suivant est
+  //  offert, vide) tiennent inchangees. `setMk` garde son nom : les deux
+  //  fleches de la barre ne changent pas d'une ligne.
+  // ============================================================
   const [open, setOpen] = useState({});
   const mi = monate.indexOf(mk);
   /** DÉCISION 43 — ce mois-ci est-il le mois OFFERT, encore vide ? Un mois du
@@ -355,13 +409,21 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // voyagent avec — un férié chômé devient une journée, un férié travaillé non.
   const vwQ = useQuery({ queryKey: ["verwaltung", "lohnsperre"], queryFn: () => verwaltungRepository.uebersicht() });
   const antraegeQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) });
-  const kategorienJeMa = useMemo(() => {
+  // BUGS-947 · S165-3 — LA CARTE DES CATEGORIES SE CONSTRUIT POUR UN MOIS
+  // QUELCONQUE, plus seulement pour celui qu'on regarde. Le brut du mois
+  // PRECEDENT se calculait sans elle : `berechneLohnMonat` ne voyait alors
+  // aucune absence PAYEE (Urlaub, Krank, Schulung, férié chômé), donc pas de
+  // `katBetrag` (logic.js) — le mois d'avant paraissait TROP BAS et l'écart
+  // affiché au Prüfassistent annonçait un saut de masse salariale qui
+  // n'existait pas. Un faux chiffre plausible, dans la seule colonne qui
+  // prétend dire ce qui a été versé.
+  const kategorienJeMaFuer = useCallback((monat) => {
     const map = new Map();
     const antraege = antraegeQ.data || [];
     const schulungen = (vwQ.data && vwQ.data.schulungen) || [];
     const feiertage = (sd.zuschlaege && sd.zuschlaege.feiertage) || [];
     for (const ma of (sd.mitarbeiter || [])) {
-      const kats = kategorienAusDaten({ monat: mk, ma, antraege, schulungen, feiertage, einsaetze });
+      const kats = kategorienAusDaten({ monat, ma, antraege, schulungen, feiertage, einsaetze });
       // n°321 : cette carte est posée sous le nom des STAMMDATEN et demandée
       // (l. 396) sous le nom de la ligne de paie, qui vient de la cellule du
       // plan. Une espace de différence éteignait les puces `🤒 KRANK` et
@@ -369,7 +431,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       if (kats.length) map.set(namensSchluessel(ma.name), kats);
     }
     return map;
-  }, [antraegeQ.data, vwQ.data, sd, mk, einsaetze]);
+  }, [antraegeQ.data, vwQ.data, sd, einsaetze]);
+  const kategorienJeMa = useMemo(() => kategorienJeMaFuer(mk), [kategorienJeMaFuer, mk]);
 
   const res = useMemo(
     () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: mk, statusMap, kategorienJeMa, befund }),
@@ -428,11 +491,30 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // pas dans la logique pure. Sans lui, la règle ⓪ (« une Schicht à venir
   // compte déjà des heures ») ne s'exécute pas — et le mois se déclarait
   // clôturable en comptant des Schichten qui n'avaient pas eu lieu.
+  // 16.10.2026 · BUGS-947 (S165-4) — LA DATE DU JOUR EST UNE ENTRÉE, DONC
+  // UNE DÉPENDANCE. `heuteIso()` était lu DANS le mémo sans y figurer : le
+  // verdict « ce mois est-il clôturable ? » restait celui d'hier tant que
+  // `res`, `sd` ou les deux listes ne bougeaient pas. Un écran laissé ouvert
+  // la nuit — l'usage normal d'un poste de Lohnbuchhaltung — continuait donc
+  // de compter comme « à venir » (règle ⓪) des Schichten qui avaient eu
+  // lieu depuis, et le mois se déclarait clôturable sur un calendrier périmé.
+  // La valeur est sortie du mémo et nommée : elle change une fois par jour,
+  // et le mémo avec elle.
+  // S162-8 / S166-1 / S163-2 — les lignes MONTRÉES, et leur total. Voir la
+  // note au pied du tableau : une seule fabrication (`freigabeSumme`, l'outil
+  // de la décision 27) pour les deux, jamais une somme à la main.
+  const gezeigteZeilen = useMemo(
+    () => (resA.rows || []).filter((A) => sucheTrifft(suche, A.name)), [resA.rows, suche]);
+  const summeGezeigt = useMemo(
+    () => (suche ? freigabeSumme(gezeigteZeilen, resA) : resA.summe),
+    [suche, gezeigteZeilen, resA]);
+
+  const heuteTag = heuteIso();
   const lohnBlocker = useMemo(() => lohnBlockerVon(res, lohnAnomalien(
     lohnZeilenAus({ res, vorschuesse: vorschuesseOffen,
       kraftstoff: kraftstoffOffen, statusMap, sd }),
-    null, heuteIso())),
-  [res, vorschuesseOffen, kraftstoffOffen, statusMap, sd]);
+    null, heuteTag)),
+  [res, vorschuesseOffen, kraftstoffOffen, statusMap, sd, heuteTag]);
 
   // n°236 : les cas de Klärung encore ouverts sur CE mois. MÊME queryKey que
   // l'onglet Klärung — un seul enregistrement lu, une seule vérité ; le
@@ -446,18 +528,37 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     offeneKlaerungen: offeneKlaerungen.length, nachweisTage }),
   [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker, offeneKlaerungen, nachweisTage]);
 
-  const vormonat = useMemo(() => (mi > 0 ? monate[mi - 1] : null), [monate, mi]);
+  // BUGS-947 · S165-2 / S165-5 — LE MOIS D'AVANT EST CELUI DU CALENDRIER,
+  // pas « la case précédente de la barre ». `monate` ne liste que les mois
+  // qui PORTENT des données (plus aujourd'hui, plus le mois offert) : dès
+  // qu'un mois est vide au milieu de la série, `monate[mi-1]` désigneait un
+  // mois DEUX OU TROIS mois en arrière, et l'écart annoncé comparait deux
+  // périodes qui ne se suivent pas. On décale la CLE du mois, et l'on borne
+  // la série au premier mois tenu dans l'app : avant lui il n'y a pas « zéro
+  // euro », il n'y a rien à comparer.
+  const erstesDatenmonat = monateMitDaten[0] || null;
+  const imFenster = useCallback((m) => !!m && (!erstesDatenmonat || m >= erstesDatenmonat),
+    [erstesDatenmonat]);
+  const vormonat = useMemo(() => {
+    const v = vorMonat(mk);
+    return imFenster(v) ? v : null;
+  }, [mk, imFenster]);
   const vormonatBrutto = useMemo(() => (vormonat
-    ? berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: vormonat, statusMap, befund }).summe.brutto
-    : null), [vormonat, einsaetze, sd, konfig, ist, statusMap, befund]);
+    ? berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: vormonat, statusMap,
+      kategorienJeMa: kategorienJeMaFuer(vormonat), befund }).summe.brutto
+    : null), [vormonat, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund]);
   // 07.10.2026 · SMART v2 §7.5.6 — LA MÉMOIRE DU PRÜFASSISTENT : les deux mois
   // d'avant, calculés par la MÊME fonction que le mois courant. Sans mois
   // précédent (premier mois de la liste), la liste est vide et la mémoire
   // le dit.
-  const vormonate = useMemo(() => [mi - 1, mi - 2].filter((i) => i >= 0 && monate[i]).map((i) => ({
-    monat: monate[i],
-    res: berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: monate[i], statusMap, befund }),
-  })), [monate, mi, einsaetze, sd, konfig, ist, statusMap, befund]);
+  const vormonate = useMemo(() => {
+    const eins = vorMonat(mk);
+    return [eins, vorMonat(eins)].filter(imFenster).map((m) => ({
+      monat: m,
+      res: berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: m, statusMap,
+        kategorienJeMa: kategorienJeMaFuer(m), befund }),
+    }));
+  }, [mk, imFenster, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund]);
 
   // Cahier §12 (Bloc 4.5) : un document bloquant gèle AUSSI la libération du
   // salaire — la ligne du MA le dit en rouge, avec le nom du document.
@@ -710,7 +811,26 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // ============================================================
   const istFreiFuerExport = (name) => istFreigegeben(freigaben, mk, maIdVon(name));
 
+  // ============================================================
+  //  16.10.2026 · BUGS-947 (S165-6) — LES TROIS PORTES CSV PORTENT LE MÊME
+  //  FILET QUE LE PDF ET L'EXCEL.
+  //
+  //  `pdf` et `xlsx` enveloppent déjà leur fabrication dans un try/catch avec
+  //  son toast. `csv`, `datev` et `gesamt` ne l'avaient pas : une ligne mal
+  //  formée dans `csvMonat`/`csvDatev`/`csvLohnGesamt` — un nom nul, un
+  //  montant non numérique — levait dans un gestionnaire de clic, sans toast
+  //  et sans ligne de journal. Le clic ne faisait RIEN, et la Lohnbuchhaltung
+  //  n'avait aucun moyen de savoir si le fichier était parti.
+  //
+  //  Le mot du refus est celui que le module emploie déjà pour ce manque
+  //  précis — pas une phrase allemande de plus à traduire.
+  // ============================================================
+  const exportFehler = (e) => {
+    console.warn("[lohn] Export", e);
+    toast && toast(tt("Export fehlgeschlagen"), "err");
+  };
   const csv = () => {
+   try {
     const datei = lohnDateiname("Lohn", "monat", mk);
     // Décision 27 : le tri, le total refait et la mention — CHAQUE porte pose
     // la question elle-même, en toutes lettres, comme le DATEV depuis le matin.
@@ -722,6 +842,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     exportSpur("csv", { modul: "Lohn-Monat", monat: mk, datei,
       mitarbeiter: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length }, { inhalt, toast });
     toast && toast(tt("Lohn-CSV exportiert"));
+   } catch (e) { exportFehler(e); }
   };
   // ============================================================
   //  05.09.2026 · DÉCISION 1 — LE DATEV NE SORT QUE CE QUI EST FREIGEGEBEN.
@@ -734,6 +855,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  sens. On NOMME le compte avant, et on laisse trancher.
   // ============================================================
   const datev = async () => {
+   try {
     const auswahl = freigabeAuswahl(resA, istFreiFuerExport);
     if (auswahl.ohneFreigabe.length) {
       const ja = await frage({
@@ -770,6 +892,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     exportSpur("datev", { modul: "Lohn-Monat", monat: mk, datei,
       mitarbeiter: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length }, { inhalt, toast });
     toast && toast(tt("DATEV-Export erstellt"));
+   } catch (e) { exportFehler(e); }
   };
 
   // ============================================================
@@ -784,6 +907,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  plutôt qu'un « nein » qui retiendrait un salaire en silence.
   // ============================================================
   const gesamt = async () => {
+   try {
     let abgerechnet = null;
     try {
       // Une table jamais écrite est LUE et vide (personne n'a rien coché :
@@ -799,6 +923,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     exportSpur("gesamt", { modul: "Lohn-Monat", monat: mk, datei, erstellt,
       mitarbeiter: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length }, { inhalt, toast });
     toast && toast(tt("Gesamt-Datei exportiert (Lohn und Abgerechnet)"));
+   } catch (e) { exportFehler(e); }
   };
 
   // --- Modèle commun PDF + Excel premium (gabarit navy/or, §11/§24) ---
@@ -853,7 +978,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       exportSpur("pdf", { modul: "Lohn-Monat", monat: mk, datei: dateiName("Lohn", "pdf", mk),
         mitarbeiter: A0.rows.length, ohneFreigabe: A0.ohneFreigabe.length }, { toast });
       toast && toast(tt("PDF exportiert"));
-    } catch { toast && toast(tt("Export fehlgeschlagen")); }
+    } catch { toast && toast(tt("Export fehlgeschlagen"), "err"); }
   };
   const excel = async () => {
     try {
@@ -880,7 +1005,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       exportSpur("excel", { modul: "Lohn-Monat", monat: mk, datei: dateiName("Lohn", "xlsx", mk),
         mitarbeiter: A0.rows.length, ohneFreigabe: A0.ohneFreigabe.length }, { toast });
       toast && toast(tt("Excel exportiert"));
-    } catch { toast && toast(tt("Export fehlgeschlagen")); }
+    } catch { toast && toast(tt("Export fehlgeschlagen"), "err"); }
   };
 
   return (
@@ -1064,7 +1189,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                   <th className="r">{tt("Abzüge")}</th><th className="r">{tt("Auszahlung €")}</th><th />
                 </tr></thead>
                 <tbody>
-                  {resA.rows.filter((A) => sucheTrifft(suche, A.name)).map((A) => (
+                  {gezeigteZeilen.map((A) => (
                     <FragmentRow key={A.name} A={A} offen={!!open[A.name]} kats={katsJeMa.get(namensSchluessel(A.name))}
                       sd={sd}
                       austritt={austrittsDatum(sd, A.name)}
@@ -1075,16 +1200,52 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                       onFreigabeZurueck={() => freigabeZurueck(A.name)}
                       onToggle={() => setOpen({ ...open, [A.name]: !open[A.name] })} />
                   ))}
+                  {/* ============================================================
+                      16.10.2026 · BUGS-947 (S162-8, S166-1 et S163-2) — LE PIED
+                      DU TABLEAU DIT LE TOTAL DES LIGNES QU'IL PORTE.
+
+                      Deux défauts, un seul endroit.
+
+                      (a) S162-8 / S166-1 — le corps du tableau est filtré par
+                      `sucheTrifft` depuis le Bloc 11, et cette ligne-ci lisait
+                      `res.summe` / `resA.summe` : les totaux de TOUT LE MONDE.
+                      Une recherche sur « Müll » montrait deux hommes et un pied
+                      de 7 300,30 € pour soixante-six. Un tableau d'argent dont
+                      la colonne ne s'additionne pas à son pied, on ne sait plus
+                      lequel des deux chiffres croire — et l'un des deux est
+                      faux.
+
+                      La somme est refaite par `freigabeSumme`, qui EXISTE pour
+                      cela depuis la décision 27 : « refaite sur les seules
+                      lignes retenues, avec l'arithmétique de
+                      `berechneLohnMonat` + `mitAbzuegen` ». On ne fabrique
+                      aucune seconde autorité à la main, et surtout aucun second
+                      arrondi — c'est exactement la panne que S167-3 vient de
+                      corriger dans le moteur.
+
+                      ET LE PIED DIT LEQUEL IL EST : sous recherche, l'étiquette
+                      devient « Summe (Auswahl) ». `tt` traduit le titre et
+                      garde la parenthèse (i18n.js : « TITEL (3) »), donc pas une
+                      phrase allemande de plus à traduire.
+
+                      (b) S163-2 — l'écran montrait `summe.brutto` pendant que le
+                      PDF et l'Excel montrent `bruttoGerundet` (`brutto(A)`,
+                      plus haut, et le KPI « Brutto-Summe »). Avec l'arrondi
+                      réglé sur autre chose que « none », l'écran et le document
+                      imprimé du MÊME mois affichaient deux totaux à quelques
+                      centimes l'un de l'autre. Même repli que les portes
+                      d'export : le gerundet s'il existe, le brut sinon.
+                      ============================================================ */}
                   <tr className="st-sum">
-                    <td><b>{tt("Summe")}</b></td>
-                    <td className="r tnum" data-lbl={tt("Einsätze")}><b>{res.summe.count}</b></td>
-                    <td className="r tnum" data-lbl={tt("Netto h")}><b>{fmtH(res.summe.netMin)}</b></td>
-                    <td className="r tnum" data-lbl={tt("Grundlohn")}><b>{eur(res.summe.grund)}</b></td>
-                    <td className="r tnum" data-lbl={tt("Zuschläge")}><b>{res.summe.zuschlagSum ? eur(res.summe.zuschlagSum) : "–"}</b></td>
-                    <td className="r tnum" data-lbl={tt("Brutto €")}><b>{eur(res.summe.brutto)}</b></td>
-                    <td className="r tnum" data-lbl={tt("Abzüge")}><b>{resA.summe.abzuege ? minus(eur(-resA.summe.abzuege)) : "–"}</b></td>
-                    <td className={"r tnum" + (resA.summe.auszahlung < 0 ? " red" : "")} data-lbl={tt("Auszahlung €")}>
-                      <b>{minus(eur(resA.summe.auszahlung))}</b></td><td />
+                    <td><b>{suche ? `${tt("Summe")} (${tt("Auswahl")})` : tt("Summe")}</b></td>
+                    <td className="r tnum" data-lbl={tt("Einsätze")}><b>{summeGezeigt.count}</b></td>
+                    <td className="r tnum" data-lbl={tt("Netto h")}><b>{fmtH(summeGezeigt.netMin)}</b></td>
+                    <td className="r tnum" data-lbl={tt("Grundlohn")}><b>{eur(summeGezeigt.grund)}</b></td>
+                    <td className="r tnum" data-lbl={tt("Zuschläge")}><b>{summeGezeigt.zuschlagSum ? eur(summeGezeigt.zuschlagSum) : "–"}</b></td>
+                    <td className="r tnum" data-lbl={tt("Brutto €")}><b>{eur(summeGezeigt.bruttoGerundet != null ? summeGezeigt.bruttoGerundet : summeGezeigt.brutto)}</b></td>
+                    <td className="r tnum" data-lbl={tt("Abzüge")}><b>{summeGezeigt.abzuege ? minus(eur(-summeGezeigt.abzuege)) : "–"}</b></td>
+                    <td className={"r tnum" + (summeGezeigt.auszahlung < 0 ? " red" : "")} data-lbl={tt("Auszahlung €")}>
+                      <b>{minus(eur(summeGezeigt.auszahlung))}</b></td><td />
                   </tr>
                 </tbody>
               </table>
@@ -1239,7 +1400,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
               const h = satzHerkunft(sd || {}, A.maId, r.funktion);
               if (h.art === "kein_satz") return null;
               return (<div className="fns" style={{ opacity: .75 }}>
-                {eur(h.satz)}/h
+                {eur(h.satz)}{tt("/h")}
                 {h.art === "fest"
                   ? <> · {tt("fest")}</>
                   : <> · {eur(h.grund)} {tt("geerbt")}
@@ -1409,16 +1570,42 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
     // deux lignes de là (le témoin voisin écrit déjà periodenKey). Et le nom
     // n'était pas nettoyé : un « / » ou un « ; » entrait tel quel dans
     // l'attribut download — lohnDateiname s'en charge aussi.
-    const datei = lohnDateiname(`Verlauf_${name}`, "monat", periodenKey(anker, periode));
     // Décision 27 : les rangées dont TOUS les mois sont freigegeben, et une
     // ligne « Summe » qui ne compte qu'elles.
     const auswahl = verlaufFreigabeAuswahl(verlauf, istFreiMonat);
+    // ============================================================
+    //  16.10.2026 · BUGS-947 (S163-4) — LE NOM DU FICHIER DIT LA PÉRIODE
+    //  QU'IL CONTIENT.
+    //
+    //  Il portait `periodenKey(anker, periode)` : la période ANCRÉE, celle que
+    //  la barre affiche. Or `csvVerlauf` écrit TOUTE LA SÉRIE — une ligne par
+    //  période de `verlauf.rows`, qui en porte douze au mois et cinquante-deux
+    //  à la semaine. Un fichier nommé « Verlauf_Anna_2026-10.csv » contenant
+    //  de janvier à décembre : chez le Steuerberater, deux exports pris à deux
+    //  ancres différentes portent deux noms différents pour le MÊME contenu,
+    //  et aucun des deux ne dit ce qu'il y a dedans. C'est la panne jumelle de
+    //  celle que le 02.09 a payée dans l'autre sens (« deux mois du même homme
+    //  sortent sous un seul nom de fichier »), et le `zeitraum` du journal
+    //  mentait de la même façon — c'est lui qu'on relit pour savoir ce qui est
+    //  parti.
+    //
+    //  LA BORNE EST CELLE DES LIGNES QUI PARTENT, pas celle de la série : la
+    //  Freigabe peut en laisser dehors (décision 27), et le nom décrit le
+    //  fichier, pas l'intention. Les rangées sont déjà triées par leur clef de
+    //  période (`maVerlauf`), donc la première et la dernière SONT les bornes.
+    //  Une seule période retenue garde exactement le nom d'avant.
+    // ============================================================
+    const keys = (auswahl.rows || []).map((g) => g.key).filter(Boolean);
+    const spanne = keys.length
+      ? (keys.length === 1 ? keys[0] : `${keys[0]}_${keys[keys.length - 1]}`)
+      : periodenKey(anker, periode);
+    const datei = lohnDateiname(`Verlauf_${name}`, "monat", spanne);
     // Décision 28 : une seule fabrication — le fichier et son empreinte.
     const inhalt = csvVerlauf(verlauf, { istFreiMonat });
     ladeCsv(datei, inhalt);
     // n°378 : le meme temoin qu'au Lohn-Monat. Ce fichier-ci nomme UN homme :
     // `ref` le porte, sinon la ligne ne dirait pas de qui la paie est sortie.
-    exportSpur("csv", { modul: "Mitarbeiter-Verlauf", mitarbeiter: name, zeitraum: periodenKey(anker, periode),
+    exportSpur("csv", { modul: "Mitarbeiter-Verlauf", mitarbeiter: name, zeitraum: spanne,
       datei, zeilen: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length }, { inhalt, toast });
     toast && toast(tt("Verlauf-CSV exportiert"));
   };
@@ -1449,7 +1636,25 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
       const bueroMonate = (buero || [])
         .filter((b) => b && b.maId === ma.id && b.geprueft && b.datum)
         .map((b) => String(b.datum).slice(0, 7));
-      const alleMonate = [...new Set([...alleDetails.map((e) => monthKey(e.date)), ...bueroMonate])].sort();
+      // ============================================================
+      //  16.10.2026 · BUGS-947 (S163-5) — UN MOIS QUI NE PORTE QUE DE LA
+      //  RETENUE A SA PAGE DE NACHWEIS.
+      //
+      //  C'est exactement la panne que le Verlauf À L'ÉCRAN a déjà payée le
+      //  03.09 (voir `abzugMonate`, plus haut : « un mois qui ne porte QUE de
+      //  la retenue n'avait aucune ligne où se poser », 0,00 € au mois contre
+      //  300,00 € à l'année). La série PDF, elle, ne l'avait pas reçue : elle
+      //  composait ses mois des seuls Einsätze et des jours Büro validés
+      //  (n°277). Un homme absent tout septembre pendant qu'une tranche de
+      //  Vorschuss se coupait n'avait donc AUCUNE page pour ce mois-là — et
+      //  c'est le document officiel, celui qu'on lui remet et qu'on archive.
+      //
+      //  `abzugMonate` est déjà sous la main (même composant, même homme), et
+      //  elle porte L'ENDROIT sans le montant : la page redemande la somme à
+      //  la porte, comme l'écran. Une seule autorité pour les deux lecteurs.
+      // ============================================================
+      const alleMonate = [...new Set([...alleDetails.map((e) => monthKey(e.date)),
+        ...bueroMonate, ...abzugMonate])].sort();
       // ============================================================
       //  05.09.2026 (16 h) · DÉCISION 27 — LA SECONDE PORTE DU VERLAUF-MA.
       //
@@ -1519,7 +1724,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
         zeitraum: periodenKey(anker, periode),
         zeilen: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length }, { toast });
       toast && toast(tt("PDF exportiert"));
-    } catch { toast && toast(tt("Export fehlgeschlagen")); }
+    } catch { toast && toast(tt("Export fehlgeschlagen"), "err"); }
   };
   const zielMin = verlauf.zielStundenWoche * 60;
 
@@ -1723,12 +1928,26 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
   const delPause = (i) => pauseSchreiben(pausen.filter((_, j) => j !== i));
 
   // n°226 : chaque interrupteur du Lohn automatique dit qui l'a tourné.
-  // `zielStundenWoche` tape à chaque frappe → sa trace passe par `spur` sur
-  // le champ, pas ici (sinon une entrée par caractère).
+  //
+  //  16.10.2026 · BUGS-947 (S164-6) — ET LES ZIEL-WOCHENSTUNDEN AUSSI, MAIS
+  //  APRÈS L'ÉCRITURE.
+  //
+  //  Le champ portait son propre `spur(...)`, posé à l'époque où il tapait à
+  //  chaque frappe. Depuis, c'est un `GeduldigesFeld` : il n'écrit qu'une
+  //  fois, à la sortie. Mais `spur` journalise sur l'événement de SORTIE,
+  //  pendant que `onCommit` LANCE une écriture asynchrone — les deux partent
+  //  au même instant, et le Verlauf affirmait « 40 → 42 » même quand
+  //  `konfigSetzen` finissait par refuser (hors ligne, 401 au miroir
+  //  app_config). C'est exactement la leçon déjà écrite dix lignes plus bas
+  //  pour les trois autres réglages : « un témoin ne précède pas le fait ».
+  //
+  //  Le champ perd donc son `spur`, et la clef entre dans ce catalogue : la
+  //  même boucle qu'eux écrit son entrée, APRÈS un `konfigSetzen` qui a tenu.
   const KONFIG_LABEL = {
     ausfallBezahltZuschlaege: "Ausfall (bezahlt): Zuschläge einrechnen",
     nurBestaetigt: "Nur bestätigte Stunden zählen",
     rundung: "Brutto-Rundung",
+    zielStundenWoche: "Ziel-Wochenstunden",
   };
   const konfigWert = (v) => (v === true ? "an" : v === false ? "aus" : v);
   // « Le témoin de la règle de paie part avant le fait, et ne dépend pas de
@@ -1742,14 +1961,30 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
     try {
       await kf.konfigSetzen(patch);
     } catch (e) {
-      // i18n : pas de nouvelle clef inventée ici — texte allemand nu, à
-      // traduire quand la clef sera posée dans src/i18n.js.
-      toast && toast("Konditionen nicht gespeichert — die Regel bleibt, wie sie war.");
-      throw e;
+      console.warn("[lohn] Konditionen", e);
+      // BUGS-947 (S163-7, S164-2) — LE REJET NE REPART PLUS NU. Les quatre
+      // appelants sont des `onChange`/`onCommit` SANS catch (les deux cases, le
+      // choix d'arrondi, les Ziel-Wochenstunden) : la relance devenait une
+      // « unhandled rejection » dans la console du navigateur, pour un échec
+      // que l'utilisateur venait de lire au toast. Deux fois le même événement,
+      // dont une sous une forme qui ressemble à un plantage. Le refus est DIT,
+      // la fonction REND « faux » — un appelant qui voudra décider le pourra,
+      // et aucun n'est obligé de l'attraper.
+      // AUCUNE CLEF NEUVE : `Kondition nicht gespeichert` existe deja et est
+      // traduite dans les cinq langues. J'avais d'abord ecrit une phrase a moi
+      // (« Konditionen nicht gespeichert — die Regel bleibt, wie sie war. ») :
+      // elle etait plus bavarde et NON traduite, donc un allemand nu pour les
+      // cinq autres langues, et `i18n.coverage` le disait. Le singulier est
+      // d'ailleurs plus juste ici : `setKonfig` enregistre UN champ a la fois
+      // (une case, le choix d'arrondi, les Ziel-Wochenstunden). Que la regle
+      // d'avant reste intacte n'a pas besoin d'etre dit : rien n'a ete ecrit.
+      toast && toast(tt("Kondition nicht gespeichert"), "err");
+      return false;
     }
     for (const [k, v] of Object.entries(patch || {}))
       if (KONFIG_LABEL[k]) journal("lohn_regel_geaendert", { regel: KONFIG_LABEL[k] }, konfigWert(konfig[k]), konfigWert(v));
     toast && toast(tt("Konditionen gespeichert"));
+    return true;
   };
 
   // n°104 : une case réglée = déviation CONSCIENTE du standard (n°64) ;
@@ -1784,6 +2019,30 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
     }
     const Z = sd.zuschlaege || JSON.parse(JSON.stringify(ZUSCHLAG_DEF));
     const ziel = regelFuer(k);
+    // ============================================================
+    //  16.10.2026 · BUGS-947 (S164-1) — UN TAUX SANS RÈGLE ACTIVE LE DIT,
+    //  AU LIEU DE NE RIEN FAIRE.
+    //
+    //  NZ, SZ et FZ ne sont pas des valeurs à part : ce SONT les règles de
+    //  Zuschlag elles-mêmes (« EINE Quelle », le hint de la section). Quand
+    //  la règle correspondante est désactivée — la case « Aktiv » décochée
+    //  dans ZUSCHLAG-SÄTZE — `regelFuer` rend `null`, le `.map` ci-dessous ne
+    //  trouve aucun `r.id` à toucher, et l'écriture est un NO-OP parfait :
+    //  `setStammdaten` reçoit les mêmes règles, le champ contrôlé revient à
+    //  sa valeur d'avant, et rien ne dit pourquoi. On tape 30, on relâche, le
+    //  champ affiche 25. C'est la panne qui apprend à taper trois fois.
+    //
+    //  ET LE REFUS NE SE CRIE PAS À CHAQUE LETTRE. Ma première forme posait
+    //  un `toast` ICI, dans un gestionnaire qui part À LA FRAPPE : taper
+    //  « 30 » aurait fait deux bulles, une par chiffre. C'est la loi du
+    //  Wortlaut 249 (« aucune saisie ne crie lettre par lettre »), que le
+    //  banc `wortlaut-249` tient et qui m'a repris. La porte se contente donc
+    //  de NE PAS ÉCRIRE, et la raison se lit à côté du champ, en permanence :
+    //  un jeton ambre, posé par le même geste que celui de S164-7 vingt
+    //  lignes plus bas. Elle se lit AVANT la frappe, pas après chaque lettre
+    //  — ce qui est mieux que le toast, et pas seulement plus discret.
+    // ============================================================
+    if (!ziel) return;
     const standard = { nz: 25, sz: 50, fz: 125 }[k];
     const regeln = (Z.regeln || []).map((r) => (ziel && r.id === ziel.id
       ? { ...r, proz: v === "" ? standard : +v } : r));
@@ -1841,6 +2100,28 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
   const vmaSpeichern = async () => {
     const regel = { modus: vmaFeld("modus"), satz: +vmaFeld("satz"),
       schwelle: +vmaFeld("schwelle"), gueltigAb: vmaFeld("gueltigAb") || "" };
+    // ============================================================
+    //  16.10.2026 · BUGS-947 (S164-4) — UN VMA À ZÉRO EURO NE SE POSE PAS
+    //  PAR DISTRACTION.
+    //
+    //  Un champ vidé devient `+"" === 0`, et `normVmaRegel` accepte 0 : elle
+    //  ne demande que `satz >= 0`. La boîte de confirmation annonç e alors
+    //  « 0,00 €/Tag ab 8 h » — lisible, certes, mais c'est une phrase qu'on
+    //  valide en lisant « ab 8 h », pas le montant. Le VMA est le seul poste
+    //  EXONÉRÉ de la fiche (14,00 €/jour, ni impôt ni charges) : une règle
+    //  posée à 0 € ne jette pas une erreur, elle arrête simplement de payer,
+    //  et personne ne cherche la cause d'un montant qui a DISPARU. Précédent
+    //  mesuré : les 910,00 € « annoncés sur six documents et versés par
+    //  personne », que le BEFUND LNS-005 a payés.
+    //
+    //  Le mot est une clef QUI EXISTE déjà et qui porte ses cinq traductions :
+    //  pas une phrase allemande de plus. Les bornes d'avant (schwelle, modus,
+    //  date d'effet) ne bougent pas — elles sont tenues par `normVmaRegel`.
+    // ============================================================
+    if (vmaFeld("satz") === "" || !(regel.satz > 0)) {
+      toast && toast(tt("Bitte Betrag angeben."), "err");
+      return;
+    }
     const ja = await frage({
       titel: tt("VMA-Regel ändern"),
       text: vmaFolge(regel.modus, regel.gueltigAb, vmaJetzt.lohnart),
@@ -1859,7 +2140,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
       setVmaEntwurf(null);
       toast && toast(tt("VMA-Regel gespeichert"));
     } catch (e) {
-      toast && toast(String((e && e.message) || e));
+      toast && toast(String((e && e.message) || e), "err");
     }
   };
 
@@ -1878,13 +2159,22 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
         <div className="sec-b">
           <div className="hint">{tt("EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.")}</div>
           <div className="st-form" style={{ marginTop: 6 }}>
-            {[["uez", "ÜZ (Überzeit)"], ["nz", "NZ (Nacht)"], ["sz", "SZ (Sonntag)"], ["fz", "FZ (Feiertag)"]].map(([k, l]) => (
+            {[["uez", "ÜZ (Überzeit)"], ["nz", "NZ (Nacht)"], ["sz", "SZ (Sonntag)"], ["fz", "FZ (Feiertag)"]].map(([k, l]) => {
+              /* BUGS-947 (S164-1) : NZ, SZ et FZ SONT les règles de Zuschlag.
+                 La règle désactivée, il n'y a rien à écrire — et c'est le jeton
+                 qui le dit, en permanence, au lieu d'un toast par lettre. */
+              const ohneRegel = k !== "uez" && !regelFuer(k);
+              return (
               <label key={k}>{tt(l)}
+                {ohneRegel && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}
+                  title={tt("ZUSCHLAG-SÄTZE")}>{tt("Regel fehlt")}</span>}
                 <input className="inp" type="number" step="5" min="0"
                   value={satzWert(k)} placeholder={String(k === "fz" ? 125 : NACHWEIS_SAETZE_STANDARD[k])}
+                  title={ohneRegel ? tt("ZUSCHLAG-SÄTZE") : undefined}
                   {...spur(`ns|${k}`, "nachweis_satz_geaendert", { satz: l, einheit: "%" })}
                   onChange={(e) => setNachweisSatz(k, e.target.value)} /> %
-              </label>))}
+              </label>);
+            })}
           </div>
         </div>
       </section>
@@ -1916,17 +2206,30 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
                         title={`${v.label} · ${tt(z.name)}`}
                         onChange={(e) => {
                           // n°226 : la case qui décide si l'Urlaub d'un contrat
-                          // est payé écrit d'abord son témoin, puis la règle.
-                          journal("absenz_regel_geaendert", { vertragsart: v.label, kategorie: z.name },
-                            absenzBezahlt(sd, { vertrag: v.id }, z.id) ? "bezahlt" : "unbezahlt",
-                            e.target.checked ? "bezahlt" : "unbezahlt");
+                          // est payé dit qui l'a tournée.
+                          //
+                          //  16.10.2026 · BUGS-947 (S164-5) — MAIS APRÈS LA
+                          //  RÈGLE, PAS AVANT. Le témoin partait d'abord et ne
+                          //  dépendait de rien : une écriture qui échoue —
+                          //  `setStammdaten` est la porte des Stammdaten, elle
+                          //  passe par le réseau — laissait dans le Verlauf un
+                          //  « unbezahlt → bezahlt » que la règle de paie
+                          //  n'avait pas suivi. C'est la leçon déjà écrite pour
+                          //  `setKonfig` : « un témoin ne précède pas le fait »,
+                          //  et cette case-ci décide si l'Urlaub d'un contrat
+                          //  est PAYÉ — des euros, pas un affichage.
+                          const vorher = absenzBezahlt(sd, { vertrag: v.id }, z.id)
+                            ? "bezahlt" : "unbezahlt";
                           setAbsenzRegel(v.id, z.id, e.target.checked);
+                          journal("absenz_regel_geaendert", { vertragsart: v.label, kategorie: z.name },
+                            vorher, e.target.checked ? "bezahlt" : "unbezahlt");
                         }} />
                     </td>))}
                   <td className="no-print">{abweichend &&
                     <button className="linkbtn" onClick={() => {
-                      journal("absenz_regeln_standard", { vertragsart: v.label }, "abweichend", "Standard");
+                      // S164-5, même geste : la règle d'abord, le témoin ensuite.
                       absenzStandard(v.id);
+                      journal("absenz_regeln_standard", { vertragsart: v.label }, "abweichend", "Standard");
                     }}>{tt("Standard")}</button>}</td>
                 </tr>);
               })}</tbody>
@@ -1973,8 +2276,9 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
                 ankerName="lohn-ziel-wochenstunden"
                 value={konfig.zielStundenWoche ?? ""}
                 pruefen={(v) => zahlUrteil(v, { min: 0, max: 168, motiv: "Bitte eine Zahl eingeben — Stunden pro Woche" })}
-                onCommit={(v) => setKonfig({ zielStundenWoche: zahlWert(v) })}
-                {...spur("kz", "lohn_regel_geaendert", { regel: "Ziel-Wochenstunden" })} />
+                /* BUGS-947 (S164-6) : plus de `spur` ici — la trace est écrite
+                   par `setKonfig`, donc seulement si l'écriture a tenu. */
+                onCommit={(v) => setKonfig({ zielStundenWoche: zahlWert(v) })} />
             </label>
           </div>
           <div className="hint">{tt("Ausfall (bezahlt) zählt die geplanten Stunden; storniert und Ausfall (unbezahlt/offen) zählen nicht.")}</div>
@@ -2051,9 +2355,31 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
                 <td data-lbl={tt("Bezeichnung")}><input className="inp cell w-kurz" value={r.name || ""}
                   {...spur(`zr|${r.id || i}|name`, "zuschlag_regel_geaendert", { regel: r.name || "—", feld: "name" })}
                   onChange={(e) => setRegel(i, { name: e.target.value })} /></td>
+                {/* ============================================================
+                    16.10.2026 · BUGS-947 (S164-7) — UN CHAMP VIDÉ N'EST PAS
+                    « ZÉRO POUR CENT ».
+                    `+""` vaut 0, et le magasin enregistrait donc une DÉCISION
+                    (« cette règle paie 0 % ») là où l'utilisateur effaçait
+                    simplement un chiffre pour en taper un autre. Le voisin
+                    immédiat de cet écran — `setNachweisSatz`, trente lignes
+                    plus haut — répond déjà à cette question : « leeres Feld =
+                    Standard der Regel ». Ici, le vide reste le VIDE : c'est la
+                    seule écriture qui ne prête pas à l'homme une intention
+                    qu'il n'a pas eue, et le champ peut encore être effacé pour
+                    être retapé.
+                    ET LE ZÉRO SILENCIEUX CESSE DE L'ÊTRE : une règle ACTIVE dont
+                    le pourcentage est vide ou nul ne paie rien (`lib/lohn.js`
+                    l.544 : `if(!r.aktiv||!(+r.proz))continue`), et le jeton
+                    ambre le dit à côté du champ. Sans lui, une nuit de
+                    dimanche sortait à 0,00 € de Zuschlag avec une règle
+                    cochée « Aktiv » en face — le contraire de ce que l'écran
+                    montrait.
+                    ============================================================ */}
                 <td className="r" data-lbl={tt("Prozent")}><input className="inp cell w-menge" type="number" value={r.proz ?? ""}
                   {...spur(`zr|${r.id || i}|proz`, "zuschlag_regel_geaendert", { regel: r.name || "—", feld: "prozent" })}
-                  onChange={(e) => setRegel(i, { proz: +e.target.value })} /> %</td>
+                  onChange={(e) => setRegel(i, { proz: e.target.value === "" ? "" : +e.target.value })} /> %
+                  {!!r.aktiv && !(+r.proz) && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}
+                    title={tt("Aktiv")}>0 %</span>}</td>
                 <td data-lbl={tt("Typ")}>{r.typ === "nacht" ? tt("Nacht (Zeitfenster)") : r.typ === "feiertag" ? tt("Feiertage") : r.typ === "tag" ? tt("Wochentag(e)") : tt("Immer")}</td>
                 <td className="r" data-lbl={tt("von")}>{r.typ === "nacht" ? <input className="inp cell w-zeit num" value={r.von || ""}
                   {...spur(`zr|${r.id || i}|von`, "zuschlag_regel_geaendert", { regel: r.name || "—", feld: "von" })}

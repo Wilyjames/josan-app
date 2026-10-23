@@ -49,7 +49,7 @@ describe("② le jeton vit dans la colonne Aktion, à côté du geste", () => {
   it("storniert et fehlgeschlagen suivent immédiatement le libellé du geste", () => {
     const i = JSX.indexOf('"➡ " + tt("Ausgabe")}');
     expect(i, "cellule Aktion introuvable").toBeGreaterThan(0);
-    const bloc = JSX.slice(i, i + 700);
+    const bloc = JSX.slice(i, JSX.indexOf("</td>", i) + 5);
     expect(bloc).toMatch(/className="wchip red mv-storno"[^>]*>\{tt\("storniert"\)\}/);
     expect(bloc).toMatch(/className="wchip amber mv-fehl"[^>]*>\{tt\("fehlgeschlagen"\)\}/);
     // le motif et l'auteur du Storno restent lisibles au survol

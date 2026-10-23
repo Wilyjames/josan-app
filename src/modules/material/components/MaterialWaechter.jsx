@@ -6,7 +6,7 @@
 //  IDs déterministes → notificationsRepository.sende REMPLACE (pas de spam) ;
 //  un petit cache mémoire évite de réécrire le même lot à chaque render.
 // ============================================================
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { clean } from "../../../lib/format.js";
 import { useMaterial } from "../hooks.js";
 import { artikelStand, baustellenMitMaterialbedarf, offeneRueckgaben, traegerAnteile } from "../logic.js";
@@ -25,9 +25,27 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
   // n'avait jamais lieu au chargement.
   const zuletzt = useRef(null);
 
+  // BUGS-947 · S174-7 — LE TEMPS QUI PASSE DOIT REVEILLER LE RADAR.
+  //
+  // `new Date()` etait lu DANS le useMemo, dont les dependances ne nomment que
+  // les donnees. Le memo ne se recalculait donc jamais par le seul effet du
+  // temps : dans une session restee ouverte — le poste du Lager, typiquement,
+  // ouvert toute la journee — un retour qui devient ueberfaellig a 14 h
+  // n'etait pas vu avant qu'une donnee de materiel bouge. La relance partait
+  // le lendemain, ou pas du tout.
+  //
+  // L'horloge devient un ETAT, et elle entre dans les dependances. Un quart
+  // d'heure est largement sous la maille du radar (`RADAR_TAGE` jours) et ne
+  // coute qu'un recalcul pur.
+  const [jetzt, setJetzt] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setJetzt(new Date()), 15 * 60 * 1000);
+    return () => clearInterval(id);
+  }, []);
+
   const offen = useMemo(
-    () => offeneRueckgaben(mat.inventar, mat.bewegungen, weeks, new Date(), mat.rueckgaben),
-    [mat.inventar, mat.bewegungen, weeks, mat.rueckgaben]);
+    () => offeneRueckgaben(mat.inventar, mat.bewegungen, weeks, jetzt, mat.rueckgaben),
+    [mat.inventar, mat.bewegungen, weeks, mat.rueckgaben, jetzt]);
 
   useEffect(() => {
     // n°266 — NE JAMAIS BALAYER SUR UNE SOURCE VIDE. Un inventaire pas encore
@@ -157,7 +175,38 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
         const wegGeplant = hinfaelligeMaterialGeplantIds(geplantPosee, geplantSoll);
         if (wegGeplant.length) await notificationsRepository.zurueckziehenAlle(wegGeplant);
       }
-    })().catch((e) => console.warn("[material] waechter", e));
+    })().catch((e) => {
+      // BUGS-947 · S174-6 — UN REFUS NE DOIT PAS ENDORMIR LA SENTINELLE.
+      //
+      // La signature etait posee AVANT le bloc asynchrone. Si `sendeAlle` ou
+      // `raeumeAuf` echouait — reseau, collision d'ecriture, session expiree —
+      // le refus partait dans un `console.warn` que personne ne lit, et la
+      // signature INCHANGEE faisait sortir tous les tours suivants par le
+      // `return` du haut. Plus une relance envoyee, plus un avis perime
+      // retire, jusqu'a ce qu'une donnee de materiel bouge d'elle-meme. C'est
+      // la doctrine B appliquee ici : « un refus ne s'avale pas », exactement
+      // comme le `fehlschlagVerbuchen` de MaterialVerfolgung l'a appris.
+      //
+      // On remet donc la signature a `null` : le tour suivant rejoue le lot.
+      //
+      // MAIS SEULEMENT SI ELLE EST ENCORE LA MIENNE (question de L02, lot
+      // i18n : « une symetrie apparente est un mauvais guide »). Entre la
+      // pose de la signature et ce refus, un tour plus recent a pu en poser
+      // une AUTRE et lancer son propre lot. L'effacer a l'aveugle jetterait
+      // l'ecriture du tour suivant, pas la mienne.
+      //
+      // Ce que cela coutait aujourd'hui : un rejeu redondant, et rien de
+      // plus — `notifications/repository.js` garantit que « reemettre a
+      // l'identique n'est pas emettre » (mesure de production du 08.08),
+      // c'est meme pourquoi les Waechter renvoient leurs constats a chaque
+      // ouverture avec un id fixe. Donc aucun avis double, aucun droit
+      // accorde en silence. Je le resserre quand meme, et pour la raison
+      // meme que ce lot a defendue ailleurs : ne pas faire dependre sa
+      // propre justesse de la garantie d'un module voisin quand deux mots
+      // suffisent a s'en passer.
+      if (zuletzt.current === signatur) zuletzt.current = null;
+      console.warn("[material] waechter", e);
+    });
     // n°269 — `weeks`, `vorschlagEntscheidungen` et `rueckgaben` entrent dans
     // les dépendances : le soll des avis de planification les lit. Sans elles,
     // une ligne de matériel retirée du plan ou un Vorschlag refusé ne

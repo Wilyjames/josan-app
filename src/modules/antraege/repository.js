@@ -10,7 +10,11 @@ import { torWache } from "../../lib/torwache.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean, euro } from "../../lib/format.js";
-import { antragFehler, puenktlichkeit, abzugFaelligkeit, naechsteFaelligkeit,
+// S092-1 : le verrou du mois de paie doit lire le mois BERLINOIS d'un
+// horodatage UTC. `berlinTag` est l'autorite de la maison sur cette lecture.
+import { berlinTag } from "../../lib/dates.js";
+import { betragZahl,
+  antragFehler, puenktlichkeit, abzugFaelligkeit, naechsteFaelligkeit,
   schonEingecheckt, antragOffen, kannBearbeiten,
   // 06.09.2026 · S30 — ⑫ la porte de la DÉCISION juge enfin le rôle qu'on lui
   // nomme, et son refus NOMME l'Abteilung compétente (voir plus bas).
@@ -32,7 +36,7 @@ import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   // et non plus au brouillon (voir le bloc de timeline.js qui la porte).
   offenerVorschussAmTag, vorschussHeuteSchonText } from "./timeline.js";
 import { notationRepository } from "../notation/repository.js";
-import { logEreignis } from "../../lib/verlauf.js";
+import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 // DÉCISION n°245 : une règle qui filtre une Schicht vit AU MAGASIN — l'écran
 // garde le refus motivé, il n'est plus la seule serrure. Voir schichtTor.js
 // pour la décision, son motif et ce qu'elle ne dit volontairement pas.
@@ -81,7 +85,7 @@ const abzuegeVon = (x) => {
 /** Trace best-effort (Bloc 2, mission 48) : création/validation/refus d'un
  *  Antrag dans le Verlauf central — sans jamais faire échouer l'action. */
 async function spure(e) {
-  try { await logEreignis({ domaene: "antraege", ...e }); }
+  try { const lauf = logEreignis({ domaene: "antraege", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[antraege] Verlauf", err); }
 }
 
@@ -341,13 +345,26 @@ const kv = {
     //  illisible rend une clé nulle, donc laisse passer.
     // ------------------------------------------------------------
     const schluessel = a.typ === "tausch" ? schichtSchluessel(a.schichtRef) : null;
-    if (schluessel && S.antraege.some((x) => x && x.typ === "tausch"
+    //  16.10.2026 · BUGS-947 (S092-2) — UNE PIÈCE À LA CORBEILLE NE TIENT
+    //  PLUS LA SCHICHT EN OTAGE. `antragLoeschen` pose `geloescht: true` et
+    //  LAISSE le statut à « beantragt » — c'est voulu, le retour de corbeille
+    //  rend la pièce « DANS L'ÉTAT où le clic l'a prise ». Mais ce test-ci
+    //  lisait `antragOffen(x.status)` SEUL : une demande retirée, invisible
+    //  dans toutes les listes, refusait pour toujours tout nouvel échange sur
+    //  sa Schicht, sans que personne puisse voir ce qui bloquait. Le filtre
+    //  `!x.geloescht` est celui que `antraegeEntfallenLassen` (l.187) applique
+    //  déjà à la même question.
+    if (schluessel && S.antraege.some((x) => x && x.typ === "tausch" && !x.geloescht
       && antragOffen(x.status) && schichtSchluessel(x.schichtRef) === schluessel))
       throw new Error(SCHICHT_HAT_SCHON_ANTRAG);
     const neu = {
       id: a.id || uid(), mitarbeiterId: a.mitarbeiterId || null,
       name: clean(a.name) || null, typ: a.typ,
-      betrag: a.typ === "vorschuss" ? +a.betrag : null,
+      // S091-4 : la MEME lecture que `antragFehler` juste au-dessus. Deux
+      // lectures differentes du meme champ, et la porte accepte un montant
+      // que la validation vient de declarer bon, puis en ecrit un autre
+      // (NaN, pour « 249,50 »).
+      betrag: a.typ === "vorschuss" ? betragZahl(a.betrag) : null,
       schichtRef: a.schichtRef || null, zielMitarbeiterId: a.zielMitarbeiterId || null,
       grund: clean(a.grund) || null,
       // 11.08 — un Tausch qui NOMME un collègue commence chez LUI, pas à la
@@ -847,8 +864,13 @@ const kv = {
     //
     // Ce qui reste ici est ce qui appartient à un journal : l'acte, son
     // auteur, le mois de paie visé, et le montant COUPÉ — pas le salaire.
+    // S092-4 : le journal dit le statut RÉEL, pas celui qu'on espérait. Une
+    // coupe partielle — ou plafonnée par le Brutto du mois — laisse l'Antrag
+    // « genehmigt », parce qu'il reste du. Le Verlauf écrivait « abgezogen » :
+    // relu plus tard, il affirmait une affaire close sur un engagement encore
+    // ouvert, et c'est le journal qu'on croit en cas de litige.
     await spure({ aktion: "vorschuss_abgezogen", akteur: abgezogenVon || null,
-      vorher: "genehmigt", nachher: "abgezogen",
+      vorher: "genehmigt", nachher: neu.status,
       grund: `Vom Lohn abgezogen (Gehalt ${neu.abzugMonat}-15)`
         + (clean(aenderungsGrund) ? ` — ${clean(aenderungsGrund)}` : ""),
       ref: { antragId: id, typ: "vorschuss", name: a.name,
@@ -1088,7 +1110,24 @@ const kv = {
     const S = norm(await sGet(SONSTIGE_KEY, null));
     const a = S.antraege.find((x) => x.id === id);
     if (!a) throw new Error("Antrag nicht gefunden");
-    const liste = Array.isArray(a.abzuege) ? a.abzuege : [];
+    // Le mot est celui que `vorschussAbzugFehler` emploie deja pour la meme
+    // question (timeline.js) : une seule phrase pour un seul refus, et elle
+    // porte deja ses cinq traductions.
+    if (a.typ !== "vorschuss") throw new Error("kein Vorschuss");
+    // 16.10.2026 · BUGS-947 (S091-7) — LA COUPE HÉRITÉE SE DÉFAIT AUSSI.
+    //
+    //  Cette porte lisait `a.abzuege` cru, pendant que TOUT le reste du module
+    //  — `vorschussAbziehen`, `vorschussRest`, l'écran — passe par
+    //  `abzuegeVon`, qui couvre les coupes écrites AVANT que la liste
+    //  n'existe (un seul `abzugMonat`/`abzugBetrag`). Sur un Vorschuss de
+    //  cette époque, l'argent était bien retiré du salaire et la porte de
+    //  retour répondait « Dieser Abzug existiert nicht » : une coupe sans
+    //  chemin de retour, c'est-à-dire celle qu'on ne peut pas corriger.
+    //
+    //  `abzuegeVon` MATÉRIALISE l'ancienne coupe en ligne de liste, et le
+    //  `neu` ci-dessous réécrit `abzuege` : la pièce ressort donc au format
+    //  courant, l'héritage ne se propage pas.
+    const liste = abzuegeVon(a);
     const z = liste[abzugIndex];
     if (!z) throw new Error("Dieser Abzug existiert nicht");
     // Le verrou du mois de PAIE : on ne défait pas une coupe dans un mois
@@ -1222,6 +1261,37 @@ const kv = {
       throw new Error("nur die zuständige Stelle entscheidet über diesen Antrag");
     if (!clean(grund))
       throw new Error("Eine Wiederherstellung braucht einen Grund — bitte die Notiz ausfüllen");
+    // ============================================================
+    //  16.10.2026 · BUGS-947 (S091-8) — LE RETOUR DE CORBEILLE PASSE LES
+    //  MÊMES PORTES QUE LE DÉPÔT.
+    //
+    //  La pièce revenait « DANS L'ÉTAT où le clic l'a prise » — et le monde,
+    //  lui, avait bouge entre-temps. Deux règles d'unicité gardent le dépôt :
+    //  un seul Vorschuss à décider par homme et par jour de Berlin
+    //  (décision 9), un seul échange en cours par Schicht (03.09, R18/A5).
+    //  Le retour ne les consultait PAS : retirer sa demande, en déposer une
+    //  seconde, puis sortir la première de la corbeille produisait les deux
+    //  pièces jumelles que ces portes existent pour interdire. Et sur le
+    //  Tausch, les deux allaient jusqu'à l'accord et s'écrivaient au plan
+    //  l'une sur l'autre : la case revenait au dernier qui cliquait.
+    //
+    //  Les deux tests sont ceux d'`antragStellen`, pas des variantes. Une
+    //  pièce que personne n'attend plus (abgelehnt, entfallen, abgezogen,
+    //  umgesetzt) ne bloque rien et ne se fait donc pas refuser : seul un
+    //  statut OUVERT se heurte à une porte d'unicité.
+    //
+    //  Le jour mesuré est celui de SA création (`alt.createdAt`), pas celui du
+    //  clic de retour : c'est avec cette date-là qu'elle rentre dans les
+    //  listes, donc c'est elle qui décide avec qui elle fait doublon.
+    // ============================================================
+    if (antragOffen(alt.status)) {
+      const schonHeute = offenerVorschussAmTag(S.antraege, alt, alt.createdAt || jetzt());
+      if (schonHeute) throw new Error(vorschussHeuteSchonText(schonHeute));
+      const sk = alt.typ === "tausch" ? schichtSchluessel(alt.schichtRef) : null;
+      if (sk && S.antraege.some((x) => x && x.id !== id && x.typ === "tausch" && !x.geloescht
+        && antragOffen(x.status) && schichtSchluessel(x.schichtRef) === sk))
+        throw new Error(SCHICHT_HAT_SCHON_ANTRAG);
+    }
     const jetztIso = jetzt();
     const neu = { ...alt, geloescht: false, deletedAt: null,
       wiederhergestelltAm: jetztIso, wiederhergestelltVon: akteur || null,
@@ -1268,6 +1338,24 @@ const kv = {
       throw new Error("Der Tausch steht bereits im Plan — zuerst den Plan zurücknehmen");
     if (a.status === "genehmigt")
       throw new Error("Die Einsatzleitung hat schon entschieden — zuerst die Genehmigung zurücknehmen");
+    // BUGS-947 · JOSAN-V2-R20 — UNE FIN N'EST PAS UNE ATTENTE. La reprise
+    // remet le statut à `kollege` : sur un Antrag ETEINT (`entfallen` — la
+    // Schicht n'a pas lieu, le Mitarbeiter ou le collègue est parti — ou
+    // supprimé), `kollegeAntwort` est toujours gravée, donc rien ne
+    // l'arrêtait : le dossier RESSUSCITAIT en attente d'une réponse que
+    // personne ne doit plus donner. Les deux portes au-dessus ne gardent que
+    // `umgesetzt` et `genehmigt` ; il manquait la fin qui n'est ni un oui ni
+    // un non.
+    if (a.status === "entfallen")
+      throw new Error("Der Antrag ist entfallen — die Antwort lässt sich nicht mehr zurücknehmen");
+    if (a.geloescht)
+      throw new Error("Der Antrag ist gelöscht — die Antwort lässt sich nicht mehr zurücknehmen");
+    // …et le refus de la DISPO après un « ja » du collègue est une décision,
+    // pas une absence de réponse : la reprendre ici effacerait ce refus en
+    // silence. Le cas légitime reste `abgelehnt` PAR le collègue (« nein »),
+    // celui que cette fonction a été écrite pour rouvrir.
+    if (a.status === "abgelehnt" && a.kollegeAntwort === "ja")
+      throw new Error("Die Einsatzleitung hat schon entschieden — zuerst die Entscheidung zurücknehmen");
     const jetztIso = jetzt();
     const ruecknahme = { antwort: a.kollegeAntwort, kollegeGrund: a.kollegeGrund || null,
       am: a.kollegeAm || null, zurueckAm: jetztIso, zurueckVon: akteur || mitarbeiterId || null,
@@ -1440,8 +1528,14 @@ const kv = {
     // de S050, déjà écrite quinze lignes plus haut pour un autre geste : « le
     // bouton peut se cacher, le magasin doit refuser ». Le rejeu rend le
     // pointage déjà écrit — on ne pointe pas deux fois la même Schicht.
-    if (zuweisungRef && schonEingecheckt(S.checkins, zuweisungRef))
-      return S.checkins.find((c) => c.zuweisungRef === zuweisungRef);
+    // 17.10.2026 (train 4) — la MEME garde, dans la forme canonique de la
+    // maison : UNE lecture qui nomme la piece (avant : `schonEingecheckt`,
+    // un `.some` sur le meme predicat, puis un second `.find` pour la rendre).
+    // L'ecran garde `schonEingecheckt` pour cacher le bouton ; le magasin,
+    // lui, cherche et rend la piece en un geste.
+    const schon = zuweisungRef
+      ? S.checkins.find((c) => c.zuweisungRef === zuweisungRef) : null;
+    if (schon) return schon;
     const am = jetzt();                                    // horodaté serveur-like
     const p = startIso ? puenktlichkeit(am, startIso) : { minuten: 0, stufe: "puenktlich" };
     const neu = {
@@ -1522,7 +1616,19 @@ const kv = {
     // Le verrou du mois de PAIE, des DEUX côtés : on ne déplace pas une
     // présence hors d'un mois arrêté, et on ne la fait pas entrer dans un
     // autre mois arrêté. Le doute (mois illisible) ne fabrique pas un refus.
-    for (const monat of new Set([String(c.am || "").slice(0, 7), neuIso.slice(0, 7)])) {
+    //  16.10.2026 · BUGS-947 (S092-1) — LE MOIS DU VERROU EST LE MOIS BERLINOIS.
+    //
+    //  `c.am` et `neuIso` sont des horodatages UTC (`jetzt()`, et la valeur
+    //  d'un `datetime-local` convertie). Les tronquer à sept caractères lit le
+    //  mois DE GREENWICH : « 2026-08-31T22:30Z » est le 1er septembre à
+    //  Berlin, et le verrou vérifiait août. Un septembre déjà arrêté se
+    //  laissait donc corriger entre minuit et deux heures du matin du 1er —
+    //  exactement les heures où l'on rattrape un pointage de la veille.
+    //  `berlinTag` est l'autorité de la maison sur « quel jour était-ce à
+    //  Berlin » ; un horodatage illisible rend « », et le doute ne fabrique
+    //  toujours pas un refus.
+    const monatVon = (iso) => (berlinTag(iso) || String(iso || "")).slice(0, 7);
+    for (const monat of new Set([monatVon(c.am), monatVon(neuIso)])) {
       if (!/^\d{4}-\d{2}$/.test(monat)) continue;
       let zu;
       try { zu = await abschlussRepository.istGeschlossen(monat); }

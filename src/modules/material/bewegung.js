@@ -35,6 +35,11 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { istAtws, boxenZahl } from "../../lib/atws.js";
+// BUGS-947 · S168-6 et S168-7 — l'autorite des JOURS DE BERLIN du depot
+// (`berlinTag`, etalon n°252). `lib/format.js`, deja importe ci-dessus, lit
+// `lib/dates.js` : cette ligne n'ajoute aucune arete au graphe des modules,
+// donc aucune boucle ESM (la note en tete du fichier tient toujours).
+import { berlinTag } from "../../lib/dates.js";
 // 01.10.2026 · décision 38 — la règle du Verbrauch par article (fichier pur).
 import { verbrauchsartRegel } from "./verbrauchsart.js";
 
@@ -48,12 +53,32 @@ const txt = (v) => clean(v);
 const norm = (v) => txt(v).toLowerCase();
 const R3 = (x) => Math.round(x * 1000) / 1000;
 
+/** BUGS-947 · S169-3 et S174-1 — LE POINT DES MILLIERS N'EST PAS UNE VIRGULE
+ *  DECIMALE.
+ *
+ *  `replace(",", ".")` ne remplacait que la PREMIERE virgule et gardait tous
+ *  les points. Un clavier allemand ecrit « 1.000 » pour mille et « 1.234,5 »
+ *  pour mille deux cent trente-quatre et demi : le premier rendait 1, le
+ *  second NaN — donc `null`, donc « rien de saisi » pour une quantite qui
+ *  avait bel et bien ete saisie.
+ *
+ *  La regle est STRICTE, pour ne pas voler sa decimale a « 2.5 » : le point
+ *  ne tombe que devant un groupe de TROIS chiffres qui n'est pas suivi d'un
+ *  quatrieme — la seule forme qu'un separateur de milliers prenne. « 2.5 »,
+ *  « 14.50 » et « 1.2500 » gardent donc exactement leur ancienne lecture.
+ *  Le meme juge vit dans `logic.js#mengeZahl`, qui lit des quantites LIBRES
+ *  (« 2 Rollen ») : deux formes d'entree, une seule regle de lecture. */
+const DE_TAUSENDERPUNKT = /(\d)\.(?=\d{3}(?!\d))/g;
+export function deZahlText(v) {
+  return String(v).trim().replace(DE_TAUSENDERPUNKT, "$1").replace(/,/g, ".");
+}
+
 /** Un nombre de quantité, ou `null`. La virgule décimale de la maison est
  *  acceptée. `null` n'est pas `0` : « rien de saisi » et « zéro » sont deux
  *  faits différents, et les confondre est le défaut n°450. */
 export function mengeZahl(v) {
   if (v == null || v === "") return null;
-  const n = Number(String(v).replace(",", "."));
+  const n = Number(deZahlText(v));
   return Number.isFinite(n) ? R3(n) : null;
 }
 
@@ -198,11 +223,31 @@ export function schichtSchluessel(s) {
  *  geste — un faux vert de plus. Le jour lu de l'heure est marqué
  *  `tagAusZeit`, pour que le rapprochement reste vérifiable et qu'une Schicht
  *  de nuit ne se range pas en silence du mauvais côté de minuit. */
+/** Le jour de Berlin d'un horodatage. Un jour nu reste tel quel ; un instant
+ *  illisible ne devient PAS un jour inventé — il rend la chaine vide, et
+ *  l'appelant lit « pas de jour ». */
+function berlinTagVon(v) {
+  const t = String(v || "").trim();
+  if (!t) return "";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t;
+  return berlinTag(t) || t.slice(0, 10);
+}
+
 function schichtVon(roh) {
   const o = (roh && typeof roh === "object") ? roh : {};
   const s = (o.schicht && typeof o.schicht === "object") ? o.schicht : o;
   const gesetzt = txt(s.tag || s.datum).slice(0, 10);
-  const ausZeit = txt(o.zeit || o.ts).slice(0, 10);
+  // BUGS-947 · S168-6 et S168-7 — LE JOUR LU DE L'HEURE EST UN JOUR DE BERLIN.
+  //
+  // `slice(0, 10)` sur un horodatage ISO rend le jour UTC. Un `ts` de
+  // 2026-07-14T22:30Z EST le 15.07 a 00:30 a Berlin : la ligne se rangeait
+  // sous le 14, donc sous la MAUVAISE Schicht, et la consommation de la nuit
+  // comptait du mauvais cote de minuit. Mesure du rapport : 2026-10-01T22:30Z
+  // recevait le tag 2026-10-01 au lieu de 2026-10-02.
+  //
+  // Un jour NU (« 2026-07-15 ») est deja un jour de Berlin : il garde sa
+  // valeur. Un instant est converti, par la seule autorite du depot.
+  const ausZeit = berlinTagVon(txt(o.zeit || o.ts));
   return {
     sid: txt(s.sid) || null,
     baustelle: txt(s.baustelle) || null,
@@ -352,9 +397,16 @@ export function bewegungenLesen(liste) {
 export function ereignisSchluessel(b) {
   if (!b) return null;
   if (b.ereignisId) return "e:" + norm(b.ereignisId);
+  // BUGS-947 · S169-1 — LE STORNO FAIT PARTIE DE L'EMPREINTE.
+  // Mesure : une Ausgabe stornierte puis RESAISIE a l'identique (meme article,
+  // meme Schicht, meme quantite, meme acteur) portait la MEME empreinte que la
+  // ligne annulee. L'entdoublement gardait la PREMIERE — la stornierte —, et
+  // `schichtBilanz` passe les lignes `storniert` : la saisie valide
+  // disparaissait du bilan sans un mot, la forme materielle du n°450. Deux
+  // faits opposes ne sont pas le meme evenement : le drapeau les separe.
   return ["f", b.typ, b.schluessel, b.einheitNr == null ? "" : b.einheitNr,
     schichtSchluessel(b.schicht) || "", b.menge == null ? "" : b.menge,
-    norm(b.einheit), norm(b.akteur)].join("|");
+    norm(b.einheit), norm(b.akteur), b.storniert ? "s" : ""].join("|");
 }
 
 /**
@@ -465,11 +517,18 @@ export function planBedarf(positionen, { regelJeArtikel = null } = {}) {
       gruppen.set(k, {
         schluessel: k, artikelId, name,
         proEinheit: new Map(), tage: [], widerrufen: [],
-        boxenJeTag: [], zeilen: 0, atws: istAtws(p),
+        boxenJeTag: [], zeilen: 0, atws: istAtws(p), zeilenRegel: null,
       });
     }
     const g = gruppen.get(k);
     g.zeilen += 1;
+    //  16.10.2026, ordre de Wilfrid — « le einsatzleiter doit pouvoir dire que
+    //  c'est le meme materiel qui laufen sur le reste du chantier ou pas » :
+    //  la ligne du Kasten porte sa regle. « taeglich » domine : il suffit
+    //  qu'une ligne du groupe le dise pour que la semaine se COMPTE par jour.
+    {const rz = regelVon(p.regel);
+      if (rz === REGEL.TAEGLICH) g.zeilenRegel = REGEL.TAEGLICH;
+      else if (rz && g.zeilenRegel == null) g.zeilenRegel = rz;}
     if (!g.name && name) g.name = name;
     if (!g.atws && istAtws(p)) g.atws = true;
     const tag = p.d == null ? (txt(p.tag) || null) : p.d;
@@ -490,9 +549,11 @@ export function planBedarf(positionen, { regelJeArtikel = null } = {}) {
 
   const out = [];
   for (const g of gruppen.values()) {
-    const gesetzt = regelJeArtikel && typeof regelJeArtikel === "object"
+    //  La hierarchie : le parametre explicite, puis la regle que la LIGNE du
+    //  plan porte (la main de l'Einsatzleiter sur le Kasten), puis le concept.
+    const gesetzt = (regelJeArtikel && typeof regelJeArtikel === "object"
       ? regelVon(regelJeArtikel[g.schluessel] ?? regelJeArtikel[g.artikelId] ?? regelJeArtikel[g.name])
-      : null;
+      : null) || g.zeilenRegel;
     const regel = gesetzt || REGEL.VORHALTUNG;
     const regelQuelle = gesetzt ? REGEL_QUELLE.GESETZT : REGEL_QUELLE.KONZEPT;
     const falten = (werte) => (regel === REGEL.TAEGLICH
@@ -590,6 +651,8 @@ export function schichtBilanz({ bedarf = [], bewegungen = [], schicht = null,
         schluessel, artikelId: artikelId || null, name: name || "",
         plan: null, ist: LEERE_IST(), einheiten: new Set(),
         ereignisse: 0, scans: 0, verbrauchZeilen: [], herkunft: [],
+        // BUGS-947 · S169-4 — « une ligne de Verbrauch n'a pas dit combien ».
+        verbrauchOhneMenge: false,
       });
     }
     const z = zeilen.get(schluessel);
@@ -623,6 +686,14 @@ export function schichtBilanz({ bedarf = [], bewegungen = [], schicht = null,
     else if (b.zustand === ZUSTAND.BENUTZT) {
       z.ist.benutzt = R3(z.ist.benutzt + menge);
       z.verbrauchZeilen.push(b);
+      // BUGS-947 · S169-4 et S169-5 — UNE CONSOMMATION SANS QUANTITE N'EST
+      // PAS UNE CONSOMMATION DE ZERO. `menge` null devenait 0, la ligne
+      // entrait quand meme dans `verbrauchZeilen`, et `bestaetigterVerbrauch`
+      // sortait a 0 : la Checkliste ecrivait un « 0 » CONFIRME pour du
+      // materiel dont personne n'avait dit combien avait servi. C'est le
+      // defaut n°450 sous sa forme la plus couteuse — un faux fait, pas un
+      // vide. On le NOMME, et `istWert` rend alors « unbekannt ».
+      if (b.menge == null) z.verbrauchOhneMenge = true;
     } else if (b.zustand === ZUSTAND.ZURUECK) z.ist.zurueck = R3(z.ist.zurueck + menge);
     else if (b.zustand === ZUSTAND.VERLOREN) z.ist.verloren = R3(z.ist.verloren + menge);
     z.herkunft.push({
@@ -659,12 +730,28 @@ export function schichtBilanz({ bedarf = [], bewegungen = [], schicht = null,
       // LE GESTE. Cinq nombres, jamais confondus.
       ...z.ist,
       // LE FAIT CONFIRMÉ, ET RIEN D'AUTRE.
-      bestaetigterVerbrauch: hatVerbrauch ? z.ist.benutzt : null,
+      // BUGS-947 · S169-4, S169-5 et S169-6 — LE FAIT CONFIRME N'EST RENDU
+      // QUE QUAND IL EST LISIBLE. Deux cas le rendaient faux sans le dire :
+      // une ligne de Verbrauch sans quantite (comptee 0), et des unites
+      // MELANGEES — `benutzt` additionnait alors des metres et des pieces, et
+      // `istWert` imprimait la somme SANS unite parce qu'il n'y en avait plus
+      // qu'une seule a nommer. `einheitKonflikt` etait deja pose, mais
+      // personne ne le lisait. Les deux rendent desormais `null` : inconnu se
+      // dit, il ne se chiffre pas.
+      bestaetigterVerbrauch: (hatVerbrauch && !z.verbrauchOhneMenge && einheiten.length <= 1)
+        ? z.ist.benutzt : null,
       verbrauchBelege: z.verbrauchZeilen.map((b) => b.beleg).filter(Boolean),
       // CE QUI EST ENCORE DEHORS SANS RÉPONSE. Le Verbrauch ne s'en retire
       // que pour un consommable renseigné (décision 38).
+      // BUGS-947 · S169-7 — CE QUI EST DEHORS SE COMPTE SUR CE QUI EST PARTI
+      // OU ARRIVE. `draussen` devenait vrai des qu'une ARRIVEE existait, mais
+      // `offen` ne partait que d'`ausgegeben` : une arrivee de 5 sans sortie
+      // (une livraison directe du fournisseur sur le chantier) rendait
+      // `offen: -5`. Une quantite encore dehors n'est jamais negative : la
+      // base est le plus grand des deux faits, et le reste est borne a zero.
       offen: draussen
-        ? R3(z.ist.ausgegeben - (regel.soldiert ? z.ist.benutzt : 0) - z.ist.zurueck - z.ist.verloren)
+        ? Math.max(0, R3(Math.max(z.ist.ausgegeben, z.ist.angekommen)
+          - (regel.soldiert ? z.ist.benutzt : 0) - z.ist.zurueck - z.ist.verloren))
         : null,
       // LA RÈGLE QUI A JOUÉ, NOMMÉE : la valeur renseignée (`null` = nicht
       // angegeben, le défaut a joué), et sa phrase.
@@ -792,7 +879,16 @@ export function istFuer(index, { artikelId = null, name = "" } = {}) {
  */
 export function verbrauchAlsGemeldet(bilanz, { zuordnung = null } = {}) {
   const zeilen = (bilanz && Array.isArray(bilanz.zeilen)) ? bilanz.zeilen : [];
-  const out = [];
+  // BUGS-947 · S170-1 — DEUX LIGNES POUR UN ARTICLE DU CATALOGUE S'AJOUTENT.
+  //
+  // Cette porte poussait une entree PAR LIGNE de bilan. `gemeldetTabelle`
+  // (lib/lnwMaterial.js) les range ensuite par `mengen.set(artikel, m)` : la
+  // SECONDE ecrasait la premiere. Quand deux lignes pointent le meme article
+  // du catalogue — le cas normal d'un article du Lager et de son jumeau saisi
+  // a la main sous un autre nom —, le document CLIENT sous-declarait la
+  // consommation, et aucune erreur ne le disait. On additionne ici, a la
+  // source, pour que le lecteur n'ait plus a choisir entre deux chiffres.
+  const jeArtikel = new Map();
   const ohneZuordnung = [];
   for (const z of zeilen) {
     if (z.bestaetigterVerbrauch == null) continue;
@@ -800,13 +896,14 @@ export function verbrauchAlsGemeldet(bilanz, { zuordnung = null } = {}) {
       ? norm(zuordnung[z.schluessel] ?? zuordnung[z.artikelId] ?? zuordnung[z.name])
       : "";
     if (!artikel) { ohneZuordnung.push({ schluessel: z.schluessel, name: z.name }); continue; }
-    const meter = norm(z.einheit) === "m";
-    const eintrag = { artikel };
-    if (meter) eintrag.meter = z.bestaetigterVerbrauch;
-    else eintrag.menge = z.bestaetigterVerbrauch;
-    out.push(eintrag);
+    const feld = norm(z.einheit) === "m" ? "meter" : "menge";
+    const alt = jeArtikel.get(artikel);
+    if (!alt) { jeArtikel.set(artikel, { artikel, [feld]: z.bestaetigterVerbrauch }); continue; }
+    // Les METRES et les PIECES ne s'additionnent pas entre eux : chacun garde
+    // son champ, et `gemeldetTabelle` lit celui qu'il attend.
+    alt[feld] = R3((alt[feld] || 0) + z.bestaetigterVerbrauch);
   }
-  return { gemeldet: out, ohneZuordnung };
+  return { gemeldet: [...jeArtikel.values()], ohneZuordnung };
 }
 
 // ------------------------------------------------------------

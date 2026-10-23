@@ -40,7 +40,7 @@ describe("C-13 · les deux radars ouvrent l'Unterlagenkasten", () => {
     // n°218 : le Mitarbeiter peut avoir disparu — la ligne reste alors une
     // alerte à lire, pas un bouton qui ouvre un dossier vide.
     const i = src.indexOf("{baldAb.map((d) => (");
-    const bloc = src.slice(i, i + 600);
+    const bloc = src.slice(i, src.indexOf("))}", i) + 3);
     expect(bloc).toContain("d.mitarbeiterId && !d.maFehlt");
     expect(bloc, "sans cible, aucune classe klickbar").toMatch(/\? " klickbar" : ""/);
   });

@@ -231,12 +231,37 @@ describe("S446 · export Nachweis · S447 · export Statistik — MÊME état qu
     expect(csvMonat(res, SD), "un export est une lecture, pas un événement")
       .toBe(csvMonat(res, SD));
   });
+  // ============================================================
+  //  16.10.2026 · BUGS-947 · R1-1 — CETTE CLAUSE NE POUVAIT PAS ECHOUER.
+  //
+  //  `expect(Array.isArray(z) ? z.length : 0).toBeGreaterThanOrEqual(0)` est
+  //  vraie pour TOUT : la longueur d'un tableau est toujours >= 0, et le
+  //  ternaire rend 0 — lui aussi >= 0 — quand `datevZeilen` ne rend pas un
+  //  tableau du tout. La seconde ligne cherchait « Anna, m1 ou UN CHIFFRE »
+  //  dans le JSON : un tableau vide s'ecrit `[]`, mais n'importe quelle
+  //  sortie non vide porte un chiffre. Un export DATEV vide passait donc.
+  //
+  //  « Part du meme agregat » se MESURE : chaque ligne porte le mois de
+  //  l'agregat, un nom qui est dans l'agregat, et la somme des montants est
+  //  celle que l'agregat annonce. C'est ce que le Steuerberater relit.
+  // ============================================================
   it("l'export DATEV part du même agrégat", () => {
     const res = berechneLohnMonat({ einsaetze: [EINSATZ()], sd: SD, konfig: {},
       monat: "2026-07" });
     const z = datevZeilen(res, SD);
-    expect(Array.isArray(z) ? z.length : 0).toBeGreaterThanOrEqual(0);
-    expect(JSON.stringify(z)).toMatch(/Anna|m1|\d/);
+    expect(Array.isArray(z), "datevZeilen ne rend pas un tableau").toBe(true);
+    expect(z.length, "un mois avec un Einsatz ne peut pas rendre un export vide").toBeGreaterThan(0);
+    // ① le mois de l'agregat, sur CHAQUE ligne : une ligne d'un autre mois
+    //    rangerait l'homme sous une periode qu'il n'a pas travaillee.
+    expect([...new Set(z.map((x) => x.monat))]).toEqual([res.monat]);
+    // ② des noms de l'agregat, et d'aucune autre source.
+    const ausRes = new Set((res.rows || []).map((r) => r.name));
+    expect(z.filter((x) => !ausRes.has(x.name)).map((x) => x.name),
+      "un nom qui n'est pas dans l'agregat").toEqual([]);
+    // ③ et la somme du fichier EST celle de l'agregat, au cent.
+    const summe = Math.round(z.reduce((a, x) => a + (+x.betrag || 0), 0) * 100) / 100;
+    expect(summe, "le fichier remis ne dit pas le meme total que l'agregat")
+      .toBe(Math.round((res.summe.brutto || 0) * 100) / 100);
   });
 });
 

@@ -336,8 +336,8 @@ export const KV_NOTIF_V2_KEY = "state:notifv2";
 /** Trace best-effort : un journal muet ne fait jamais échouer l'action. */
 async function spure(e) {
   try {
-    const { logEreignis } = await import("../../lib/verlauf.js");
-    await logEreignis({ domaene: "notifications", ...e });
+    const { logEreignis, ohneWarten } = await import("../../lib/verlauf.js");
+    const lauf = logEreignis({ domaene: "notifications", ...e }); await ohneWarten(lauf);
   } catch (err) { console.warn("[notifications] Verlauf", err); }
 }
 
@@ -455,14 +455,22 @@ const kv = {
   // combien y avait-il dedans ». UNE ligne pour le lot (jamais une par
   // cloche : le journal en deviendrait illisible, exactement ce que Q8
   // refuse pour `markGelesen`), et seulement quand il marque vraiment.
-  async markAlleGelesen(who) {
+  // BUGS-947 S181-5 — `spur: false` laisse l'APPELANT ecrire la ligne. En mode
+  // tables, `markAlleGelesen` marque les deux mondes (les lignes de la table,
+  // puis les Hinweise du Planning qui vivent au magasin) et DEUX lignes
+  // « notifications_alle_gelesen » naissaient sous le meme `ref`. Le retour du
+  // lot relit la plus recente — donc celle du magasin, qui ne nomme que des
+  // ids de Hinweis — et il ne rendait ni les lignes de la table du premier
+  // lot, ni le statut KV. Une seule ligne, donc, avec les ids des DEUX mondes.
+  // Et on rend les ids marques pour que l'appelant puisse les y mettre.
+  async markAlleGelesen(who, { spur = true } = {}) {
     const liste = await this.list(who);
     const jetzt = new Date().toISOString();
     const offen = liste.filter((n) => n && !n.gelesen_am).map((n) => n.id);
     // 23.09.2026 (Gate Sweep ⑦) — UNE CLOCHE DÉJÀ VIDE NE SE VIDE PAS DEUX
     // FOIS. La trace le savait déjà (« un deuxième clic sur une cloche déjà
     // vide n'est pas un second acte ») ; l'écriture, elle, repassait.
-    if (!offen.length) return;
+    if (!offen.length) return { ids: [] };
     const r = await sSeriell(KV_STATUS_KEY, async () => {
       const raw = await sGet(KV_STATUS_KEY, {});
       const ns = nsVon(who);
@@ -480,10 +488,10 @@ const kv = {
     // que 20 aux non-lues, et les 14 autres seraient restées lues sans que
     // personne puisse dire lesquelles. Une ligne de journal qui sert à
     // REVENIR doit porter tout ce qu'il faut pour revenir.
-    if (offen.length) await spure({ aktion: "notifications_alle_gelesen", ref: nsVon(who),
+    if (spur && offen.length) await spure({ aktion: "notifications_alle_gelesen", ref: nsVon(who),
       vorher: String(offen.length), nachher: "0",
       details: { anzahl: offen.length, empfaenger: nsVon(who), ids: offen } });
-    return r;
+    return { ...(r && typeof r === "object" ? r : {}), ids: offen };
   },
   // ------------------------------------------------------------
   //  04.09.2026 — R7 · « ALLE ALS GELESEN MARKIEREN » SE DÉFAIT.
@@ -719,12 +727,24 @@ const kv = {
     // nomme son objet, et le cahier §1 veut « ancien ET nouveau statut »).
     let alteFrist = null;
     let titel = null;
-    kvSendeKette = kvSendeKette.then(async () => {
+    // BUGS-947 S182-1 — UN MAILLON TOMBE EMPORTAIT LE SUIVANT. La forme
+    // `then(travail, () => {})` branche le travail sur la voie de SUCCES et un
+    // NO-OP sur la voie d'echec : si le maillon precedent de la file a ete
+    // rejete (une ecriture `sende`/`zurueckziehenAlle` qui a echoue), le
+    // travail n'est jamais execute. Ici cela voulait dire : la Frist n'est PAS
+    // repoussee, et pourtant la suite ecrit au journal « notification_erinnerung »
+    // avec la nouvelle date, et rend `r`. Un report annonce, inscrit, et qui
+    // n'a pas eu lieu.
+    // `sende` possede deja l'idiome juste (l.870, `then(schreiben, schreiben)`,
+    // « survit a un echec ») : on NOMME le travail et on le branche sur les
+    // DEUX voies. La file reste serielle, elle cesse d'etre contagieuse.
+    const frist = async () => {
       const alt = await sGet(KV_NOTIF_V2_KEY, []);
       const vorhanden = (alt || []).find((n) => n && n.id === id) || null;
       if (vorhanden) { alteFrist = vorhanden.deadline || null; titel = vorhanden.titel || null; }
       await sSet(KV_NOTIF_V2_KEY, (alt || []).map((n) => (n.id === id ? { ...n, deadline: bis } : n)));
-    }, () => {});
+    };
+    kvSendeKette = kvSendeKette.then(frist, frist); // survit à un échec
     await kvSendeKette;
     // Le statut passe par SA file — même garantie que _setStatus.
     const r = await sSeriell(KV_STATUS_KEY, async () => {
@@ -758,13 +778,18 @@ const kv = {
     if (!id) return { entfernt: 0 };
     let entfernt = 0;
     let weg = null;
-    kvSendeKette = kvSendeKette.then(async () => {
+    // BUGS-947 S182-1 — meme tort, meme remede qu'a `erinnern` : sur un
+    // maillon precedent rejete, le retrait etait saute et la porte rendait
+    // « entfernt: 0 » comme si la cloche n'existait pas — alors qu'elle est
+    // toujours la, et que l'ecran annonce un retrait fait.
+    const entfernen = async () => {
       const alt = await sGet(KV_NOTIF_V2_KEY, []);
       const bleibt = (alt || []).filter((n) => n.id !== id);
       entfernt = (alt || []).length - bleibt.length;
       weg = (alt || []).find((n) => n && n.id === id) || null;
       if (entfernt) await sSet(KV_NOTIF_V2_KEY, bleibt);
-    }, () => {});
+    };
+    kvSendeKette = kvSendeKette.then(entfernen, entfernen); // survit à un échec
     await kvSendeKette;
     // ------------------------------------------------------------
     //  05.09.2026, S73 — LA CLOCHE RETIRÉE LAISSAIT SON ACCUSÉ DERRIÈRE ELLE.
@@ -957,9 +982,17 @@ const kv = {
       // 03.09.2026 — banc SPUR (A10) : même règle qu'au retrait unitaire, une
       // seule ligne pour le LOT (le lot existe justement pour n'écrire qu'une
       // fois ; vingt lignes de Verlauf annuleraient ce gain).
+      // BUGS-947 S182-2 — LE JOURNAL NOMMAIT LE PAQUET DEMANDE, PAS CE QUI
+      // EST PARTI. `ref` et `details.ids` venaient de `weg`, l'ensemble des
+      // ids DEMANDES ; `entfernt` comptait, lui, les ids reellement retires.
+      // Une demande de dix retraits dont deux seulement existaient ecrivait
+      // donc « entfernt: 2 » a cote de dix identifiants, et `ref` pouvait
+      // designer un id qui n'a jamais ete retire — une trace qui accuse ce
+      // qu'elle n'a pas touche. On nomme ce qui est parti.
+      const weggenommen = alt.filter((n) => n && weg.has(String(n.id))).map((n) => n.id);
       if (entfernt) await spure({ aktion: "notifications_zurueckgezogen",
-        ref: [...weg][0] || null, vorher: String(alt.length), nachher: String(bleibt.length),
-        details: { entfernt, ids: [...weg].slice(0, 20), typen: [...new Set(typen)] } });
+        ref: weggenommen[0] || null, vorher: String(alt.length), nachher: String(bleibt.length),
+        details: { entfernt, ids: weggenommen.slice(0, 20), typen: [...new Set(typen)] } });
       return { entfernt };
     };
     kvSendeKette = kvSendeKette.then(schreiben, schreiben);
@@ -1133,11 +1166,39 @@ const tables = {
       .is("gelesen_am", null).is("zurueckgezogen_am", null).select("quelle_id");
     if (error) throw new Error("notifications (alle gelesen): " + error.message);
     const ids = (data || []).map((z) => z.quelle_id).filter(Boolean);
-    // Même trace que le magasin : c'est elle que le retour du lot relit.
-    if (ids.length) await spure({ aktion: "notifications_alle_gelesen", ref: nsVon(who),
-      vorher: String(ids.length), nachher: "0", details: { anzahl: ids.length, empfaenger: nsVon(who), ids } });
+    // ------------------------------------------------------------
+    //  BUGS-947 S181-5 — DEUX LOTS POUR UN GESTE, ET UN RETOUR QUI N'EN
+    //  RENDAIT QU'UN.
+    //
+    //  Ce geste marque DEUX mondes : les lignes de la table `notifications`
+    //  (ci-dessus) et les Hinweise derives du Planning, qui vivent au magasin
+    //  KV. Chacun ecrivait SA ligne « notifications_alle_gelesen », sous le
+    //  MEME `ref`. Or `letzteLesemarkierungZuruecknehmen` relit le journal du
+    //  plus recent au plus ancien et prend LA PREMIERE : donc le lot du
+    //  magasin. Il remettait alors `gelesen_am = null` sur des `quelle_id` qui
+    //  sont des ids de Hinweis — ils ne designent aucune ligne de la table —
+    //  et ne touchait pas le statut KV. Resultat : le retour ne rendait RIEN
+    //  de ce qui avait ete marque, et les lignes du premier lot restaient lues
+    //  sans que personne puisse dire lesquelles. C'est exactement ce que le
+    //  commentaire du 04.09 (R7) voulait eviter : « une ligne de journal qui
+    //  sert a REVENIR doit porter tout ce qu'il faut pour revenir ».
+    //
+    //  UN geste, UNE ligne : le magasin marque sans tracer (`spur: false`) et
+    //  rend ses ids, et la ligne unique porte les ids des deux mondes.
+    // ------------------------------------------------------------
+    let hinweisIds = [];
     // les cloches dérivées du Planning, au magasin, comme avant
-    if (who && who.art === "dispo") { try { await kv.markAlleGelesen(who); } catch (e) { console.warn("[notifications] Hinweise gelesen", e); } }
+    if (who && who.art === "dispo") {
+      try {
+        const r = await kv.markAlleGelesen(who, { spur: false });
+        hinweisIds = ((r && r.ids) || []).filter(Boolean);
+      } catch (e) { console.warn("[notifications] Hinweise gelesen", e); }
+    }
+    const alleIds = [...ids, ...hinweisIds];
+    // Même trace que le magasin : c'est elle que le retour du lot relit.
+    if (alleIds.length) await spure({ aktion: "notifications_alle_gelesen", ref: nsVon(who),
+      vorher: String(alleIds.length), nachher: "0",
+      details: { anzahl: alleIds.length, empfaenger: nsVon(who), ids: alleIds } });
     queryClient.invalidateQueries({ queryKey: ["notifications"] });
   },
   async bestaetigen(who, id) {
@@ -1154,6 +1215,15 @@ const tables = {
     const jetzt = new Date().toISOString();
     const neu = await tables._setzen(id, { bestaetigt_am: jetzt, abgelehnt_am: jetzt,
       ablehnung_grund: clean(grund) || null }, { nurWenn: "bestaetigt_am" });
+    // BUGS-947 S181-8 — UN REFUS APRES UN ACCUSE N'ECRIVAIT RIEN, EN SILENCE.
+    // `nurWenn: "bestaetigt_am"` ne pose que la ou rien n'est ecrit (« une
+    // date deja posee appartient au geste qui l'a posee ») : apres un
+    // « Bestaetigen », un « Ablehnen » sur la meme cloche ne touchait aucune
+    // ligne, ne tracait rien — et resolvait, donc l'ecran affichait un succes.
+    // L'ordre est inhabituel, pas impossible : deux appareils, un doigt qui se
+    // reprend. La regle de la maison tient dans les deux sens — un geste qui
+    // ne s'ecrit pas le DIT.
+    if (!neu.length) throw new Error("Bereits bestätigt");
     await tables._setzen(id, { gelesen_am: jetzt }, { nurWenn: "gelesen_am" });
     if (neu.length) await spure({ aktion: "notification_abgelehnt", ref: id,
       vorher: null, nachher: jetzt, grund: grund || null, details: { empfaenger: nsVon(who) } });
@@ -1164,7 +1234,17 @@ const tables = {
     if (istHinweis(id)) return kv.erinnern(who, id, stunden);
     const bis = new Date(Date.now() + stunden * 3600000).toISOString();
     const vorher = await tables._lesen(id);
-    await tables._setzen(id, { deadline: bis, gelesen_am: null });
+    // BUGS-947 S181-6 — ZERO LIGNE TOUCHEE N'EST PAS UN SUCCES. `_setzen` rend
+    // les lignes qu'il a VRAIMENT ecrites ; les deux portes de cette famille
+    // (`bestaetigen`, `ablehnen`) lisent ce retour avant de tracer, celle-ci
+    // non. Un id qui ne designe aucune ligne — un avis d'un autre
+    // destinataire, une ligne refusee par la RLS, une cloche deja retiree —
+    // n'ecrivait donc RIEN et faisait quand meme une ligne de Verlauf
+    // « notification_erinnerung » avec la nouvelle echeance, puis rendait
+    // `{ ok: true }`. L'ecran annonce un report, le journal l'inscrit, et la
+    // Frist n'a pas bouge.
+    const geschrieben = await tables._setzen(id, { deadline: bis, gelesen_am: null });
+    if (!geschrieben.length) throw new Error("Meldung nicht gefunden");
     await spure({ aktion: "notification_erinnerung", ref: id,
       vorher: (vorher && vorher.deadline) || null, nachher: bis,
       details: { stunden, empfaenger: nsVon(who), titel: (vorher && vorher.titel) || null } });
@@ -1175,7 +1255,13 @@ const tables = {
     if (!id) throw new Error("Meldung fehlt");
     if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
     const vorher = await tables._lesen(id);
-    await tables._setzen(id, patch);
+    // BUGS-947 S181-6 — meme tort, meme remede : une correction qui ne touche
+    // aucune ligne ecrivait son motif au journal et rendait `{ ok: true }`.
+    // Ce sont les deux retours de la cloche (markUngelesen, quittungZurueck) :
+    // annoncer un retour qui n'a pas eu lieu est precisement ce que la regle
+    // du 04.09 interdit.
+    const geschrieben = await tables._setzen(id, patch);
+    if (!geschrieben.length) throw new Error("Meldung nicht gefunden");
     await spure({ aktion, ref: id,
       vorher: JSON.stringify({ g: (vorher && vorher.gelesen_am) || null, b: (vorher && vorher.bestaetigt_am) || null }),
       nachher: JSON.stringify({ g: patch.gelesen_am === undefined ? ((vorher && vorher.gelesen_am) || null) : patch.gelesen_am,
@@ -1205,11 +1291,28 @@ const tables = {
     if (schonZurueck) throw new Error("Diese Lesemarkierung wurde bereits zurückgenommen");
     const ids = ((lot.details && lot.details.ids) || []).filter(Boolean).map(String);
     if (!ids.length) throw new Error("Keine Lesemarkierung zum Zurücknehmen");
-    const uid = await eigeneId();
-    const supabase = await sb();
-    const { error } = await supabase.from("notifications").update({ gelesen_am: null })
-      .eq("empfaenger_id", uid).in("quelle_id", ids);
-    if (error) throw new Error("notifications (Lesestand zurück): " + error.message);
+    // BUGS-947 S181-5 — LE RETOUR REND LES DEUX MONDES. Le lot porte desormais
+    // les ids de la table ET ceux des Hinweise du magasin ; on rend chacun a sa
+    // porte. Un `in(...)` sur une liste vide est refuse par le serveur, d'ou
+    // les deux gardes.
+    const tabellenIds = ids.filter((x) => !istHinweis(x));
+    const hinweisIds = ids.filter((x) => istHinweis(x));
+    if (tabellenIds.length) {
+      const uid = await eigeneId();
+      const supabase = await sb();
+      const { error } = await supabase.from("notifications").update({ gelesen_am: null })
+        .eq("empfaenger_id", uid).in("quelle_id", tabellenIds);
+      if (error) throw new Error("notifications (Lesestand zurück): " + error.message);
+    }
+    if (hinweisIds.length) {
+      const nsk = nsVon(who);
+      await sSeriell(KV_STATUS_KEY, async () => {
+        const raw = await sGet(KV_STATUS_KEY, {});
+        const eigen = { ...((raw || {})[nsk] || {}) };
+        for (const id of hinweisIds) eigen[id] = { ...(eigen[id] || {}), g: null };
+        await sSet(KV_STATUS_KEY, { ...raw, [nsk]: eigen });
+      });
+    }
     await spure({ aktion: "notifications_lesemarkierung_zurueckgenommen", ref: ns,
       vorher: "0", nachher: String(ids.length), grund: clean(grund),
       details: { anzahl: ids.length, empfaenger: ns, ids, lot: lot.ts } });
@@ -1366,7 +1469,23 @@ const _notificationsRepositoryRoh = {
     // 477 : chez l'Administrator seul, un fait éventaillé se lit une fois.
     return who && who.art === "dispo" && who.drole === SIEHT_ALLE_DISPO ? faecherZusammenfassen(l) : l;
   },
-  async markGelesen(who, id) { return backends[notificationsBackend()].markGelesen(who, id); },
+  // BUGS-947 S181-7 — MARQUER LA COPIE VISIBLE, C'EST MARQUER LE FAIT.
+  // Seul le lecteur qui REPLIE (l'Administrator, `SIEHT_ALLE_DISPO`) est
+  // concerne : lui seul voit une copie a la place de dix, donc lui seul peut
+  // croire avoir tout lu. Pour tous les autres, une copie est une copie et
+  // rien ne change. La liste REPLIEE ne suffit pas a trouver les soeurs — on
+  // relit la liste BRUTE du backend, celle qui les porte toutes.
+  async markGelesen(who, id) {
+    const backend = backends[notificationsBackend()];
+    if (!(who && who.art === "dispo" && who.drole === SIEHT_ALLE_DISPO))
+      return backend.markGelesen(who, id);
+    let geschwister = [String(id)];
+    try { geschwister = faecherGeschwister(await backend.list(who), id); }
+    catch (e) { console.warn("[notifications] Fächer", e); }
+    let r;
+    for (const g of geschwister) r = await backend.markGelesen(who, g);
+    return r;
+  },
   /** @rueckweg letzteLesemarkierungZuruecknehmen — « alles gelesen » se
    *  défait depuis le 04.09 (R7) : le lot est relu au journal et rendu. */
   async markAlleGelesen(who) { return backends[notificationsBackend()].markAlleGelesen(who); },
@@ -1613,21 +1732,57 @@ export async function schichtenGlockenErledigen(paare) {
 //  la plus en retard (non lue d'abord), pour que le compteur ne mente pas
 //  dans l'autre sens.
 // ============================================================
+/** La BASE d'un avis eventaille : son id prive du suffixe d'adresse. */
+const faecherBasis = (n) => {
+  const an = String((n && n.an) || "");
+  const id = String((n && n.id) || "");
+  if (!an.startsWith("dispo:")) return null;
+  const suffix = ":" + an.slice(6);
+  return id.endsWith(suffix) ? id.slice(0, -suffix.length) : null;
+};
+
+/** La clef de groupe d'un avis eventaille — le MEME fait, dit a plusieurs
+ *  services. `null` quand l'avis n'est pas eventaille. */
+const faecherSchluessel = (n) => {
+  const b = faecherBasis(n);
+  return b === null ? null : [b, n.typ || "", n.titel || "", n.text || ""].join("\u0001");
+};
+
+// ------------------------------------------------------------
+//  BUGS-947 S181-7 — LE FAIT REPLIE RESTAIT NON-LU JUSQU'A LA DERNIERE COPIE.
+//
+//  Chez l'Administrator seul, un fait eventaille se lit UNE fois
+//  (`faecherZusammenfassen`, 477) : des dix copies adressees a dix services,
+//  l'ecran n'en montre qu'une, et c'est « la copie encore a traiter » qui
+//  passe devant. Mais le clic « lu » ne marquait QUE l'id de cette copie-la.
+//  A la relecture suivante, le choix retombait sur une AUTRE copie, non lue —
+//  et le fait revenait, identique, dans la liste et dans le compteur de la
+//  cloche. L'Administrator devait cliquer dix fois sur la meme phrase pour
+//  l'eteindre une fois, sans que rien ne le lui dise.
+//
+//  On rend donc le GROUPE : marquer la copie visible, c'est marquer le fait.
+// ------------------------------------------------------------
+/** Tous les ids qui disent LE MEME fait que `id` dans `liste` — `id` compris.
+ *  Un avis qui n'est pas eventaille rend son seul id. */
+export function faecherGeschwister(liste, id) {
+  const ziel = String(id || "");
+  const L = Array.isArray(liste) ? liste : [];
+  const mich = L.find((n) => n && String(n.id) === ziel) || null;
+  const k = mich && faecherSchluessel(mich);
+  if (!k) return ziel ? [ziel] : [];
+  const ids = L.filter((n) => n && faecherSchluessel(n) === k).map((n) => String(n.id));
+  return ids.length ? [...new Set(ids)] : [ziel];
+}
+
 export function faecherZusammenfassen(liste) {
   const L = Array.isArray(liste) ? liste : [];
-  const basis = (n) => {
-    const an = String((n && n.an) || "");
-    const id = String((n && n.id) || "");
-    if (!an.startsWith("dispo:")) return null;
-    const suffix = ":" + an.slice(6);
-    return id.endsWith(suffix) ? id.slice(0, -suffix.length) : null;
-  };
+  const basis = faecherBasis;
   const gruppen = new Map();
   const aus = [];
   for (const n of L) {
     const b = basis(n);
     if (!b) { aus.push(n); continue; }
-    const k = [b, n.typ || "", n.titel || "", n.text || ""].join("\u0001");
+    const k = faecherSchluessel(n);
     const vorhanden = gruppen.get(k);
     if (vorhanden === undefined) { gruppen.set(k, aus.length); aus.push(n); continue; }
     const alt = aus[vorhanden];

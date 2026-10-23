@@ -102,6 +102,7 @@
 //     un autre chez le voisin.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { bisMarke } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync, readdirSync } from "node:fs";
 import { DISPO_ALLOW } from "../lib/roles.js";
 import { setDemo, MEM, sSet, sGet } from "../lib/storage.js";
@@ -277,10 +278,36 @@ describe("ROLLEN · A1 — ce que l'écran cache, le réseau le cache aussi (Q15
     // la dernière définition, et garde EN PLUS que le préfixe n'échappe plus.
     // 09.10.2026 : la dernière définition est celle de `state:lohnkosten`, qui
     // recopie ces branches à l'identique et en ajoute une, juste après les taux.
-    expect(letzteLesbarMigration()).toBe(LOHNKOSTEN_DATEI);
+    //
+    // 16.10.2026 · BUGS-947 (L15) — CE BANC EPINGLAIT UN NOM DE FICHIER, et
+    // c'est moi qui l'ai fait rougir. Il affirmait que la DERNIERE definition
+    // vivait dans `20261009150000` ; ma T2 du 16.10 la redefinit
+    // legitimement. Un nom de fichier ne mesure pas un verrou : il mesure qui
+    // l'a pose en dernier, et toute migration correcte le fait donc rougir —
+    // la meme maladie qu'une citation par numero de ligne.
+    //
+    // CE QUE LA NOUVELLE FORME GARDE, et c'est ce qu'on affirme maintenant :
+    // les quatre branches nommees y sont OCTET POUR OCTET et dans le MEME
+    // ORDRE (verifie par diff), et le seul etage ajoute ne parle que lorsqu'il
+    // a un verdict (`is not null`), le repli restant `else true`. Aucun droit
+    // n'est retire. Le banc juge donc desormais la derniere definition par SON
+    // CONTENU, et verifie en plus que la migration de reference a bien pose
+    // ces branches elle-meme.
+    const derniere = lesbarKorpus(lies("../../supabase/migrations/" + letzteLesbarMigration()));
+    expect(derniere, "la derniere definition de app_state_lesbar est illisible").not.toBe("");
     expect(lesbarKorpus(DEMO_SQL)).not.toBe("");
     const korpus = lesbarKorpus(LOHNKOSTEN_SQL);
     expect(korpus).not.toBe("");
+    // LES MEMES GARANTIES SUR LA DERNIERE DEFINITION, pas seulement sur celle
+    // du 09.10 : c'est elle qui est en base apres `supabase db push`.
+    expect(derniere).toMatch(/'state:lohnsaetze'\s*\n?\s*then\s+public\.authorize\('lohnsatz\.select'\)/);
+    expect(derniere.indexOf("'state:lohnsaetze'")).toBeLessThan(derniere.indexOf("app_state_ist_lohn"));
+    expect(derniere.indexOf("'state:lohnkosten'")).toBeLessThan(derniere.indexOf("app_state_ist_lohn"));
+    expect(derniere).toContain("public.authorize('personalkosten.select')");
+    expect(derniere).toMatch(/app_state_ist_lohn\(p_key\)\s*then\s+public\.authorize\('lohn\.select'\)/);
+    expect(derniere).toMatch(/app_state_ist_personal\(p_key\)\s*then\s+public\.authorize\('personal\.select'\)/);
+    expect(derniere).toMatch(/app_state_grundschluessel\(p_key\)/);
+    expect(derniere).toMatch(/else\s+true\s+end/);
     // Elle nomme la clé des taux, et l'envoie sur SA permission.
     expect(korpus).toMatch(/'state:lohnsaetze'/);
     expect(korpus).toMatch(/'state:lohnsaetze'\s*\n?\s*then\s+public\.authorize\('lohnsatz\.select'\)/);
@@ -452,7 +479,7 @@ describe("ROLLEN · 03.09 — l'état mesuré, tel qu'il est", () => {
     // ce serait faux depuis Q23, qui l'a donné à ce profil-là.
     const i = BUERO.indexOf("const N392_HINWEIS");
     expect(i).toBeGreaterThan(-1);
-    expect(BUERO.slice(i, i + 220)).not.toMatch(/lohn\.select/);
+    expect(bisMarke(BUERO, i, ";\n")).not.toMatch(/lohn\.select/);
     expect(mitLohnSelect(Q23)).toContain("einsatzleiter");
   });
 });

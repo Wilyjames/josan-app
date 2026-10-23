@@ -194,6 +194,11 @@ const dokumentSpur = (aktion, dok, extra, wer = null) => {
     logEreignis({
       aktion, domaene: "dateien",
       ref: dok ? { typ: "dokument", id: dok.id, version: dok.version, vorlage: dok.vorlage } : null,
+      // 18.10.2026 · train 4 — le motif d'un geste (archivieren l'exige,
+      // korrekturAnfordern aussi) voyage au premier étage de la ligne, là où
+      // la colonne Grund du Verlauf le relit ; il reste dans details pour les
+      // lecteurs d'hier. L'enveloppe le hisse pour TOUS ses appelants.
+      ...(extra && extra.grund ? { grund: extra.grund } : {}),
       details: extra || null,
       // L5, §3.5 et §6.2 — `wer` : le client qui signe sur l'appareil du Sakra
       // est l'acteur, sous le rôle « Kunde » ; le Sakra est nommé dans les détails.
@@ -686,6 +691,18 @@ const _ablageRoh = {
     //  partie n'est pas touchée, et son PDF reste rangé sous son `dateiId`.
     // ============================================================
     if (istVerteilt(dok)) {
+      //  BUGS-947/S051-2 — UNE FASSUNG N'A QU'UNE SUITE, ICI AUSSI. La garde
+      //  `schon_nachfolger` ne vivait que dans `versionAnlegen` (l.1429) ;
+      //  cette branche appelle `neueVersion` en direct, et ni l'une ni l'autre
+      //  ne regarde si la piece a deja un successeur. Deux corrections sur une
+      //  v1 distribuee rangeaient donc DEUX v2 ayant le meme vorgaenger : la
+      //  chaine bifurquait, et `aktuelleVersion` choisissait l'une des deux
+      //  sans que personne l'ait decide — exactement ce que Q-B1 ⑥ a deja
+      //  coute une fois.
+      const nachfolger = liste.find((x) => x && x.vorgaenger === dok.id) || null;
+      if (nachfolger) {
+        return { refus: refus("schon_nachfolger", { id: dok.id, nachfolger: nachfolger.id, version: nachfolger.version }) };
+      }
       const r = neueVersion(dok, {
         id: "dok-" + uid(), jetzt, von: person,
         grund: grund || "Korrektur nach dem Versand",
@@ -1079,6 +1096,11 @@ const _ablageRoh = {
       art: UMLAUF_ART.HERUNTERGELADEN, am: jetzt, von: person, version: dok.version, dateiId,
     });
     if (r.refus) return r;
+    // 18.10.2026 · train 4 — le double clic reconnu (même personne, même
+    // version, moins d'une minute : la borne d'umlaufHinzufuegen) ne réécrit
+    // ni ne retrace : le fait est déjà écrit, la pièce se rend telle quelle.
+    if (r.wiederholung)
+      return { dokument: r.dokument, eintrag: r.eintrag, verteilt: !!r.dokument.verteilt, wiederholung: true };
     // Décision n°22 : AUCUNE marque de distribution ici. La version reste
     // corrigeable en place tant que rien n'est parti par `versenden` ou
     // `teilen`, et le fait du téléchargement est déjà écrit par la ligne
@@ -1243,9 +1265,16 @@ const _ablageRoh = {
       art: D_ZUORDNUNG, am: jetzt, von: von || "", version: dok.version,
       grund, vorher, nachher: { ...ziel }, schirm,
     });
+    //  BUGS-947/S050-5 — PAS DE RANGEMENT SANS SA DECISION. `entscheidungEintrag`
+    //  rend `null` quand `von` est vide, et le rangement s'ecrivait quand meme :
+    //  baustelle, zeitraum et kunde changeaient SANS qu'aucune D_ZUORDNUNG ne
+    //  dise qui l'avait decide ni quand. Un changement sans auteur, dans la
+    //  piece meme qui sert de preuve. `akzeptieren` refuse dans ce cas (l.1415,
+    //  `ohne_person`) ; cette porte-la le fait maintenant aussi.
+    if (!entscheidung) return { refus: refus("ohne_person", { von: von == null ? null : String(von) }) };
     const neu = normDokument({
       ...dok, ...ziel, geaendertAm: jetzt,
-      entscheidungen: [...dok.entscheidungen, ...(entscheidung ? [entscheidung] : [])],
+      entscheidungen: [...dok.entscheidungen, entscheidung],
     });
     await sSet(DOKUMENTE_KEY, setze(liste, neu));
     invalidateDokumente();
@@ -1562,11 +1591,30 @@ const _ablageRoh = {
     const liste = await lies();
     const dok = liste.find((d) => d.id === String(id || "").trim());
     if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    //  BUGS-947/S050-6 — UN EXPORT NE REECRIT PAS L'EMPREINTE D'UNE PIECE
+    //  DEJA PARTIE. `exportieren` remplaçait `ausgabe` sans regarder l'etat, et
+    //  `praesentierteEmpreinte` (l.313) retombe sur `ausgabe.empreinte` quand
+    //  il n'y a pas de freigabe : l'empreinte presentee s'ecartait donc du PDF
+    //  reellement envoye, sur une piece deja distribuee ou signee. Un export
+    //  reste permis — c'est une lecture — mais il ne touche plus l'`ausgabe`
+    //  rangee : la feuille partie garde la sienne.
     const tirage = await pdfAblegen(gabarit, dok, { von });
     const { datei, plan } = tirage;
-    const neu = { ...dok, ausgabe: tirage.ausgabe };
-    await sSet(DOKUMENTE_KEY, setze(liste, neu));
-    invalidateDokumente();
+    const schonUnterwegs = istVerteilt(dok)
+      || [Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT].includes(dok.zustand);
+    const neu = schonUnterwegs ? dok : { ...dok, ausgabe: tirage.ausgabe };
+    // 17.10.2026 (BUGS-947 · train 4, D1) — LA FICHE D'UNE PIECE PARTIE NE SE
+    // REECRIT PAS : S050-6 gardait deja l'ausgabe, mais la porte reposait la
+    // fiche INCHANGEE au magasin (une ecriture pour rien, a chaque export
+    // d'une piece distribuee). L'export reste un geste reel et JOURNALISE a
+    // chaque tirage (@feststellung, D5 : une seconde remise est une seconde
+    // remise) ; seul le magasin ne bouge plus quand rien n'y change.
+    if (schonUnterwegs) {
+      // rien a ranger : la feuille partie garde sa fiche telle quelle
+    } else {
+      await sSet(DOKUMENTE_KEY, setze(liste, neu));
+      invalidateDokumente();
+    }
     dokumentSpur("ausgangsdokument_exportiert", neu, {
       datei: datei.name, seiten: plan.seiten,
       empreinte: tirage.empreinte || null,
@@ -1575,8 +1623,10 @@ const _ablageRoh = {
       // seul l'écran l'a dit (n°452).
       ueberlaeufe: plan.ueberlaeufe.length,
       offenePflicht: offenePflicht(neu).length,
+      //  BUGS-947/S050-6 — le journal dit que l'ausgabe rangee n'a pas bouge.
+      ausgabeUnveraendert: schonUnterwegs || undefined,
     });
-    return { dokument: neu, datei, plan };
+    return { dokument: neu, datei, plan, ausgabeUnveraendert: schonUnterwegs };
   },
 
   /**
@@ -1918,7 +1968,16 @@ const _ablageRoh = {
           });
         }
       } catch (e) {
-        rueck = { refus: refus("ohne_unterschrift_kein_rueckweg", { grund: (e && e.message) || String(e) }) };
+        //  BUGS-947/S050-8 — LE MOTIF DISAIT LE CONTRAIRE DE CE QUI S'ETAIT
+        //  PASSE. Toute panne du chemin de retour (le tirage du PDF, la
+        //  cloche) sortait sous « Ohne Unterschrift geht nichts zurueck »,
+        //  alors que la signature venait d'etre enregistree : le lecteur
+        //  partait chercher une signature qui etait la. Son propre motif.
+        rueck = { refus: refus("rueckweg_fehlgeschlagen", {
+          grund: (e && e.message) || String(e),
+          //  Ce qui EST vrai, dit avec le refus : la signature est rangee.
+          unterschrift: "gespeichert",
+        }) };
       }
     }
     await sSet(DOKUMENTE_KEY, setze(liste, fertig));

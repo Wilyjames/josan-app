@@ -75,12 +75,73 @@ export function kommentareTilgen(quelle) {
   const out = src.split("");
   let i = 0;
   const leeren = (von, bis) => { for (let k = von; k < bis && k < out.length; k++) if (out[k] !== "\n") out[k] = " "; };
+  // ============================================================
+  //  S060-6 — UNE APOSTROPHE DE TEXTE JSX AVALAIT LE RESTE DU FICHIER.
+  //
+  //  MESURE DU RAPPORT : sur « <p>l'Urlaub</p>\n// secret\nx », la sortie
+  //  revenait INCHANGEE. L'apostrophe de « l'Urlaub » ouvrait une chaine qui
+  //  ne se fermait jamais, la boucle filait jusqu'au bout du texte, et le vrai
+  //  commentaire `//` restait — donc les verdicts de champ d'apres pouvaient
+  //  se tromper, exactement le defaut que cette fonction existe pour eviter.
+  //
+  //  DEUX REGLES DE LA LANGUE, pas deux devinettes :
+  //
+  //   ① une chaine entre ' ou " NE TRAVERSE PAS UNE FIN DE LIGNE (seul
+  //     l'accent grave le peut). Si la recherche de la quote fermante atteint
+  //     un saut de ligne ou la fin du texte, ce n'etait PAS une chaine : on
+  //     reprend juste apres le caractere ouvrant. Une apostrophe de texte JSX
+  //     ne masque donc plus, au pire, que la fin de SA ligne.
+  //
+  //   ② un `/` ouvre un LITTERAL REGULIER quand ce qui le precede attend une
+  //     valeur (operateur, ouvrante, virgule, `return`…), et divise sinon.
+  //     Sans cette distinction, un `'` ou un `//` ecrit DANS une expression
+  //     reguliere ouvrait une fausse chaine ou un faux commentaire.
+  //
+  //  CE QUI RESTE HORS DE PORTEE, ET SE DIT : ces deux regles ne font pas un
+  //  analyseur lexical. Un vrai (acorn-jsx) demanderait une dependance de
+  //  plus, et cet outil rend un RAPPORT, pas un verdict de porte.
+  // ============================================================
+  /** Devant un `/`, la langue attend-elle une valeur ? Alors c'est un regex. */
+  const regexErlaubt = (bis) => {
+    let k = bis - 1;
+    while (k >= 0 && /\s/.test(src[k])) k--;
+    if (k < 0) return true;
+    const c = src[k];
+    if ("([{,;:=!&|?+-*%~^<>".includes(c)) return true;
+    if (/[A-Za-z_$]/.test(c)) {
+      let j = k;
+      while (j >= 0 && /[A-Za-z0-9_$]/.test(src[j])) j--;
+      const wort = src.slice(j + 1, k + 1);
+      return ["return", "typeof", "instanceof", "in", "of", "new", "delete", "void",
+        "case", "do", "else", "yield", "await", "throw"].includes(wort);
+    }
+    return false;
+  };
   while (i < src.length) {
     const c = src[i];
     if (c === '"' || c === "'" || c === "`") {
-      const q = c; i++;
-      while (i < src.length && src[i] !== q) { if (src[i] === "\\") i++; i++; }
-      i++; continue;
+      const q = c; let j = i + 1;
+      while (j < src.length && src[j] !== q) {
+        if (src[j] === "\\") { j++; j++; continue; }
+        if (q !== "`" && src[j] === "\n") break;   // ① ce n'etait pas une chaine
+        j++;
+      }
+      if (j < src.length && src[j] === q) { i = j + 1; continue; }
+      i++; continue;                                // on reprend juste apres l'ouvrant
+    }
+    if (c === "/" && src[i + 1] !== "/" && src[i + 1] !== "*" && regexErlaubt(i)) {
+      // ② le corps du litteral regulier se saute, classes `[...]` comprises.
+      let j = i + 1, klasse = false, zu = false;
+      while (j < src.length && src[j] !== "\n") {
+        const x = src[j];
+        if (x === "\\") { j += 2; continue; }
+        if (klasse) { if (x === "]") klasse = false; j++; continue; }
+        if (x === "[") { klasse = true; j++; continue; }
+        if (x === "/") { zu = true; break; }
+        j++;
+      }
+      if (zu) { i = j + 1; continue; }
+      i++; continue;                                // pas ferme sur sa ligne : pas un regex
     }
     if (c === "/" && src[i + 1] === "/") {
       const fin = src.indexOf("\n", i); const bis = fin === -1 ? src.length : fin;
@@ -194,7 +255,10 @@ export function redetJedeTaste(korpus) {
  *  @param {{tiefe?:number}} [opt] profondeur de suivi des appels (2 par défaut)
  */
 export function felderLesen(quelle, datei, opt) {
-  const tiefeMax = (opt && opt.tiefe) || 2;
+  // S060-4 — UNE PROFONDEUR DE ZERO DEVENAIT DEUX. `|| 2` ne distingue pas
+  // « non demande » de « demande a zero » : qui veut lire SANS suivre les
+  // appels recevait le suivi par defaut.
+  const tiefeMax = opt && opt.tiefe != null ? Number(opt.tiefe) : 2;
   const roh = String(quelle == null ? "" : quelle);
   const src = kommentareTilgen(roh);
 
@@ -313,9 +377,20 @@ export function releveLesen(dateien) {
   return alle;
 }
 
-/** Les saisies qui crient. */
-export function schreiendeFelder(relevé) {
-  return (relevé || []).filter((f) => f.urteil === "crie lettre par lettre");
+/** Les saisies qui crient.
+ *  16.10.2026, question du lot L08 — LE PARAMETRE S'ECRIVAIT `relevé`, AVEC
+ *  SON ACCENT. L08 a trouve chez lui `prüfen`, « le seul du depot sur 312 000
+ *  lignes » ; il y en avait un SECOND, ici, et je l'ai trouve en rejouant sa
+ *  question sur mon perimetre. Un identifiant non-ASCII est invisible aux
+ *  linters et dangereux pour les bancs qui lisent le TEXTE des sources — et
+ *  plus encore pour les cartes derivees de L15, qui construisent des regex A
+ *  PARTIR de noms trouves dans le code, ou un accent entrerait tel quel dans
+ *  une classe de caracteres. Ce n'etait meme pas un choix : la fonction
+ *  VOISINE de dix lignes s'appelle `releveLesen`, sans accent. On s'aligne
+ *  sur la voisine. Aucun appelant dans le depot, aucun banc ne lit ce nom :
+ *  mesure faite avant de renommer. */
+export function schreiendeFelder(releve) {
+  return (releve || []).filter((f) => f.urteil === "crie lettre par lettre");
 }
 
 /** Une ligne lisible, pour le rapport et pour le message d'un banc rouge. */

@@ -49,6 +49,7 @@
 // ============================================================
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { bisElementende } from "../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { statusFuer } from "../../modules/bestaetigung/logic.js";
 import { meinMaterial } from "../../modules/material/logic.js";
 import {
@@ -71,7 +72,7 @@ const LN = readFileSync(
  *  pas ici : les props portent des flèches (`()=>`), donc des `>`. */
 function montage(quelle, nom) {
   const i = quelle.indexOf(`<${nom} `);
-  return i < 0 ? "" : quelle.slice(i, i + 900);
+  return i < 0 ? "" : bisElementende(quelle, i);
 }
 
 // ============================================================
@@ -261,8 +262,16 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
 
   it("⑯ LES ÉCRITURES SANS GESTE — l'anniversaire et la projection de semaine", () => {
     // Ouvrir la vue un jour d'anniversaire déposait un message dans sa boîte…
-    expect(APP).toMatch(/useEffect\(\(\)=>\{if\(!bd\|\|!me\|\|nurLesen\)return;/);
-    expect(APP).not.toMatch(/useEffect\(\(\)=>\{if\(!bd\|\|!me\)return;/);
+    // 16.10.2026 · BUGS-947 · L01 — L'ANCRE NOMMAIT LA CONDITION `bd`, et la
+    // reparation du bloc d'anniversaire (S023-4/5/6/7) l'a remplacee par
+    // `bdNeu` : « c'est son anniversaire ET le vœu n'est pas deja dans sa
+    // boite ». LE FAIT GARDE EST LE MEME, ET C'EST LE SEUL QUI COMPTE ICI :
+    // la vue EMPRUNTEE n'ecrit pas a sa place, donc `nurLesen` ferme l'effet.
+    // On le derive sans nommer la condition d'anniversaire.
+    const bday = (APP.match(/^.*useEffect\(\(\)=>\{if\(!bd[A-Za-z]*\|\|!me.*$/m) || [""])[0];
+    expect(bday, "l'effet d'anniversaire a disparu").not.toBe("");
+    expect(bday, "la vue empruntee ecrirait de nouveau a sa place")
+      .toMatch(/\|\|nurLesen\)return;/);
     // …et le seul affichage d'une semaine verte écrivait `state:conf`.
     expect(APP).toMatch(/onLegacy:\(alleGruen\)=>\{[\s\S]{0,400}?if\(nurLesen\)return;/);
     // l'assistant de premier démarrage n'est plus consommé à sa place
@@ -294,7 +303,7 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     expect(APP).toMatch(/screen==="dispo"&&viewAsMa&&data&&<MA \{\.\.\.shared\} name=\{viewAsMa\} viewAs/);
     const k = APP.indexOf('{screen==="ma"&&data&&<MA {...shared} name={session.name}');
     expect(k).toBeGreaterThan(0);
-    expect(APP.slice(k, k + 220)).not.toMatch(/\bviewAs\b/);
+    expect(bisElementende(APP, k)).not.toMatch(/\bviewAs\b/);
   });
 });
 
@@ -318,7 +327,22 @@ describe("n303 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
     const m = APP.match(/<MaStunden[^>]*?\/>/s);
     expect(m).toBeTruthy();
     expect(m[0]).not.toMatch(/nurLesen/);
-    expect(APP).toMatch(/function MaStunden\(\{data,name\}\)\{/);
+    // 22.10.2026, ORDRE DE WILFRID (15 h 05, volet 3 du chantier ISTZEITEN) :
+    // le miroir — l'onglet reçoit EN PLUS la carte des Befunds (`befund`),
+    // pour que ses heures soient celles que la paie retient. L'INTENTION DE
+    // LA CLAUSE NE BOUGE PAS : l'onglet reste en LECTURE SEULE. La carte est
+    // la porte de LECTURE de Z3 (leser.js — « les ÉCRITURES ne passent
+    // jamais par ici ») ; on le prouve sur la source, comme le reste du
+    // banc : le montage ne passe QUE data/name/befund — aucun setter, aucune
+    // poignée d'écriture, aucun mutiere* n'atteint cet onglet.
+    expect(APP).toMatch(/function MaStunden\(\{data,name,befund\}\)\{/);
+    expect(m[0]).toMatch(/<MaStunden data=\{data\} name=\{name\} befund=\{befund\}\/>/);
+    expect(m[0]).not.toMatch(/set[A-Z]|schreib|mutiere|Repository/);
+    // et dans le corps de l'onglet, `befund` n'est consommé que par le
+    // reflet pur (`spiegelFuer`) — jamais tendu à une porte d'écriture.
+    const corps = APP.slice(APP.indexOf("function MaStunden"), APP.indexOf("function MaChat"));
+    expect(corps).toMatch(/spiegelFuer\(e,befund\)/);
+    expect(corps).not.toMatch(/Repository\.|sSet\(/);
   });
 });
 

@@ -21,6 +21,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
+import { bisMarke } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { css } from "../../../styles.js";
 import auto from "../../../i18n.auto.js";
 import {
@@ -179,7 +180,7 @@ describe("F4 écran ③ · le téléphone (≤ 430 px) et le bureau", () => {
     // dernier caractère du fichier — vert ou rouge par hasard).
     const debut = css.search(/@media\(max-width:430px\)\{\s*\.dka\{/);
     expect(debut, "la media query du téléphone est introuvable").toBeGreaterThan(-1);
-    const tel = css.slice(debut, debut + 900);
+    const tel = bisMarke(css, debut, "@media");
     expect(tel).toMatch(/\.dka-akt>button,\.dka-upload\{width:100%/);
   });
 });

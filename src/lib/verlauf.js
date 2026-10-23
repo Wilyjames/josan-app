@@ -23,7 +23,7 @@
 //      dateien,                   — ids des documents/justificatifs associés
 //      ref, details }             — ancrage métier libre (semaine, bloc, id…)
 // ============================================================
-import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix } from "./storage.js";
+import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich } from "./storage.js";
 import { queryClient } from "../data/queryClient.js";
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js";
 
@@ -309,7 +309,7 @@ async function liveStandSchreiben(vorher, archiviert) {
  *  tracent au même instant ne s'écrasent pas (leçon du scénario 16). */
 export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null, details = null,
   vorher = null, nachher = null, grund = null, dateien = null, demo = false }) {
-  return sSeriell(EVENTLOG_KEY, async () => {
+  return verlaufGemerkt({ aktion, akteur, rolle, domaene, ref, details, vorher, nachher, grund, dateien, demo }, () => sSeriell(EVENTLOG_KEY, async () => {
     const log = await sGet(EVENTLOG_KEY, []);
     const ev = {
       id: rid(), ts: new Date().toISOString(),
@@ -565,7 +565,7 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
     await liveStandSchreiben(standVorherLive, ueberlauf.length);
     try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
     return ev;
-  });
+  }));
 }
 
 // ============================================================
@@ -615,10 +615,17 @@ const ZUGRIFF_GESEHEN_MAX = 400;
  *  déjà écrit pour cette minute. Ne jette jamais. */
 export async function zugriffVerweigert(
   { domaene, porte, rolle, grund } = {}, jetzt = new Date()) {
+  // S087-5 — LA MARQUE SURVIVAIT A L'ECHEC. `ZUGRIFF_GESEHEN.add` passait
+  // AVANT `logEreignis` ; si celui-ci jetait, le `catch` rendait `null` mais la
+  // marque restait, et le MEME refus etait saute pour tout le reste de la
+  // minute — un refus d'acces jamais journalise, sur le registre qui sert
+  // justement a les compter. La clef est donc declaree hors du `try` et retiree
+  // quand rien n'a pu etre ecrit.
+  let schluessel = null;
   try {
-    const schluessel = zugriffSchluessel({ domaene, porte, rolle }, jetzt);
+    schluessel = zugriffSchluessel({ domaene, porte, rolle }, jetzt);
     if (ZUGRIFF_GESEHEN.has(schluessel)) return null;
-    const log = await sGet(EVENTLOG_KEY, []);
+    const log = await verlaufBereit(() => sGet(EVENTLOG_KEY, []));   // SIM5 : le doublon se juge sur ce qui est en route aussi
     const schon = (Array.isArray(log) ? log : []).some((e) =>
       e && e.aktion === ZUGRIFF_VERWEIGERT && e.details && e.details.schluessel === schluessel);
     if (ZUGRIFF_GESEHEN.size >= ZUGRIFF_GESEHEN_MAX) ZUGRIFF_GESEHEN.clear();
@@ -629,7 +636,11 @@ export async function zugriffVerweigert(
       rolle: rolle || null, ref: porte || null, grund: grund || null,
       details: { domaene: domaene || null, porte: porte || null, rolle: rolle || null, schluessel },
     });
-  } catch (e) { console.warn("[zugriff_verweigert]", e); return null; }
+  } catch (e) {
+    if (schluessel) ZUGRIFF_GESEHEN.delete(schluessel);
+    console.warn("[zugriff_verweigert]", e);
+    return null;
+  }
 }
 
 // ============================================================
@@ -712,8 +723,8 @@ export async function richtigstellungenMitArchiv(bezug) {
 }
 
 /** Verlauf le plus récent d'abord ; filtrable par domaine. */
-export async function verlaufListe(domaene = null) {
-  const log = await sGet(EVENTLOG_KEY, []);
+export async function verlaufListe(domaene = null, spanne = null) {   // OPT-01 : voir spanneWeit, en fin de fichier
+  const log = await verlaufBereit(() => sGet(EVENTLOG_KEY, []));   // SIM5 : une ligne en route se relit
   const heute = Array.isArray(log) ? log : [];
   // ============================================================
   //  12.10.2026 · n°484 — LA FENÊTRE VIVE SE RASSEMBLE ICI.
@@ -753,7 +764,7 @@ export async function verlaufListe(domaene = null) {
   // ============================================================
   let scheiben = [];
   try {
-    const { zeilen, abgeschnitten } = await sGetPraefix(EVENTLOG_TAG_PRAEFIX);
+    const { zeilen, abgeschnitten } = await scheibenLesen(EVENTLOG_TAG_PRAEFIX, spanne);
     if (abgeschnitten) {
       console.warn("[verlauf] fenêtre vive tronquée par le plafond du serveur : "
         + zeilen.length + " tranches lues, il y en a peut-être davantage");
@@ -798,12 +809,12 @@ export async function verlaufListe(domaene = null) {
 //  par préfixe échoue tout court, on rend au moins l'ancienne clef : amputé
 //  valant mieux que vide, et jamais en silence.
 // ============================================================
-export async function verlaufArchiv(domaene = null) {
+export async function verlaufArchiv(domaene = null, spanne = null) {   // OPT-01 : voir spanneWeit, en fin de fichier
   const log = await sGet(EVENTLOG_ARCHIV_KEY, []);
   const alt = Array.isArray(log) ? log : [];
   let scheiben = [];
   try {
-    const { zeilen, abgeschnitten } = await sGetPraefix(EVENTLOG_ARCHIV_TAG_PRAEFIX);
+    const { zeilen, abgeschnitten } = await scheibenLesen(EVENTLOG_ARCHIV_TAG_PRAEFIX, spanne);
     if (abgeschnitten) {
       console.warn("[verlauf] archive tronquée par le plafond du serveur : "
         + zeilen.length + " tranches lues, il y en a peut-être davantage");
@@ -854,5 +865,315 @@ export function gedeckteTage(details, tagName = (i) => String(i)) {
     }
     const a = Number(details.anzahl);
     return { tage, anzahl: Number.isFinite(a) && a > 0 ? a : keys.length };
+  } catch { return null; }
+}
+// ============================================================
+//  22.10.2026 · SIM5 — LA LIGNE DE VERLAUF NE TIENT PLUS LA PORTE QUI L'ÉCRIT.
+//
+//  LA CAUSE, reproduite au staging (fenêtre « Problème CPU », essai à deux
+//  navigateurs, 10:13 UTC) et lue au source. Une porte métier s'exécute DANS
+//  la file de SA clé (`seriellesRepository` → `sSeriell(KOORD_KEY, …)`) ;
+//  après son `sSet`, elle fait `await spure(…)`, et `spure` est
+//  `await logEreignis(…)`, c'est-à-dire `sSeriell(EVENTLOG_KEY, …)` : UNE
+//  AUTRE FILE, avec sa lecture, son écriture et sa rotation du jour. Le
+//  maillon de la clé métier reste donc ouvert jusqu'à ce que le JOURNAL ait
+//  fini. Au staging, une requête du journal prend de 4 à 20 s, avec des
+//  reprises sur collision. Sonde des files au moment du blocage :
+//  `state:koordination` BLOQUÉE, `state:eventlog` BLOQUÉE ; `state:notifv2`,
+//  `state:eventlog_stand` et `state:lehren` LIBRES.
+//
+//  CE QUE ÇA COÛTAIT, et ce n'est pas une lenteur : le geste SUIVANT sur la
+//  même clé n'atteignait JAMAIS son propre `sSet`. Il n'entrait donc pas dans
+//  `ausstand:*` — il n'existait que dans la mémoire de l'onglet, et fermer
+//  l'onglet perdait la saisie. La doctrine B (« une saisie ne se perd pas »)
+//  tombait par la TRACE, pas par le réseau.
+//
+//  LA RÈGLE, ÉCRITE UNE FOIS ICI. Aucune porte métier n'attend sa ligne de
+//  Verlauf à l'intérieur de la file de sa clé. La ligne PART SANS ÊTRE
+//  ATTENDUE, elle est déposée sur le DISQUE avant de partir, et elle y attend
+//  tant qu'elle n'est pas écrite. Les dix-neuf `spure` de la maison
+//  (koordination, verwaltung, fuhrpark, antraege, notation, notifications,
+//  bestaetigung, dokumentation, ln ×3, smart, todo, projekte, datencenter,
+//  auditMappe, ketten, erfahrung, nichtkonformitaeten — environ 215 appels)
+//  passent par `ohneWarten(…)`.
+//
+//  CE QUE CE LOT NE CHANGE PAS, ET C'EST VOULU.
+//
+//  ① `logEreignis` garde son contrat À LA LETTRE : même signature, même
+//     valeur rendue (l'entrée `ev`), même rejet. Elle est AWAITÉE pour sa
+//     valeur par des appelants qui ont besoin de l'entrée ÉCRITE —
+//     `verlauf/repository.js` l.206 (`const eintrag = await logEreignis({`)
+//     bâtit la Richtigstellung sur l'`id` de l'entrée, et le Gate Sweep
+//     épingle cette ligne comme preuve du contrôle AUDIT de
+//     `verlaufRepository.richtigstellen` ; des bancs lisent `ev.akteur`,
+//     `ev.rolle`, `orig.id`. C'est le chemin « attendre si on en a besoin »,
+//     et il reste ouvert, inchangé.
+//
+//  ② LE TEXTE DES APPELS NE BOUGE PAS. `logEreignis({ domaene: "…" })` reste
+//     écrit tel quel partout. Ce n'est pas une coquetterie : les gardes de
+//     cette maison surveillent ce NOM dans le corps des portes — le détecteur
+//     d'écritures muettes (`agenten-spur-stille-schreibungen`, n°158, regex
+//     `/logEreignis\(|spure\(|[a-zA-Z]+Spur\(/`) et le moteur du Gate Sweep
+//     pour son contrôle AUDIT. Renommer l'appel aurait rendu muettes, aux
+//     yeux de leurs propres gardes, deux cents portes qui tracent. On
+//     n'enveloppe donc pas le NOM, on enveloppe la PROMESSE.
+//
+//  LA FILE DURABLE, ET CE QU'ELLE PROMET. `localStorage` est synchrone : la
+//  ligne est sur le disque AVANT que la requête ne parte — un onglet fermé,
+//  un journal figé ou une page qui meurt ne la perdent pas, et
+//  `verlaufNachholen()` la renvoie. Une ligne déjà en route est ATTENDUE,
+//  jamais doublée (`VERLAUF_UNTERWEGS`) : l'idée vient du `spurOhneWarten`
+//  que la fenêtre « Problème CPU » a écrit le même jour dans `storage.js`
+//  pour les traces de fusion, et elle est reprise telle quelle.
+//
+//  LE CHIFFRE, ET SA RAISON. `VERLAUF_FRIST_MS = 60_000` ne borne PAS
+//  `logEreignis` — celui qui l'attend veut son vrai résultat. Il borne la
+//  promesse que le REGISTRE garde d'elle, pour qu'une lecture du Verlauf ou un
+//  renvoi n'attende pas un journal mort. Soixante secondes, soit TROIS FOIS le
+//  pire mesuré au staging (20 s par requête) : en deçà on rejouerait une
+//  écriture lente mais réelle, donc un doublon ; au delà une lecture
+//  attendrait trop longtemps.
+//
+//  LE COÛT, NOMMÉ. Si une écriture aboutit APRÈS cette borne, le renvoi peut
+//  écrire la ligne deux fois. C'est assumé, et la maison l'a déjà écrit
+//  ailleurs : un doublon vaut mieux qu'une perte. Rien de métier n'en dépend —
+//  le Verlauf est un journal, il ne commande rien.
+//
+//  ⚠ ÉCRITE EN FIN DE FICHIER À DESSEIN. `verlauf.js` est cité PAR NUMÉRO DE
+//  LIGNE par les artefacts du LAUF 4 (l.11, 108, 114, 142, 155, 222, 225, 304,
+//  313, 333, 367, 433, 492, 494, 495, 556, 569) ; la citation l.313 porte
+//  l'ACTE « kv:state:eventlog lu ici pour être réécrit », et elle est intacte.
+//  Rien n'est inséré dans le corps : les seuls changements y sont la
+//  RÉÉCRITURE SUR PLACE des lignes 312, 568 (l'enveloppe de `logEreignis`,
+//  dont les lignes 313 à 567 ne bougent pas d'un caractère) et des lignes 628
+//  et 727 (les deux lectures du journal, qui gardent leur acte et gagnent leur
+//  attente). Le fichier garde exactement le même nombre de lignes dans son
+//  corps.
+// ============================================================
+const VERLAUF_OFFEN_KEY = "verlauf:offen";
+const VERLAUF_FRIST_MS = 60_000;
+const VERLAUF_OFFEN_MAX = 500;        // même borne que la fenêtre vive
+const VERLAUF_UNTERWEGS = new Map();  // id → promesse BORNÉE : attendue, jamais doublée
+let verlaufNr = 0;
+const verlaufSpurId = () =>
+  Date.now().toString(36) + "-" + (verlaufNr++).toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+
+/** La file durable, telle que le disque la rend. Sans disque : une liste vide,
+ *  et la ligne part quand même — sans filet, mais elle part. */
+function verlaufOffeneListe() {
+  try {
+    const v = localStorage.getItem(VERLAUF_OFFEN_KEY);
+    const l = v ? JSON.parse(v) : [];
+    return Array.isArray(l) ? l : [];
+  } catch { return []; }
+}
+/** Rend VRAI si le disque a pris la ligne. La borne est celle de la fenêtre
+ *  vive : une file qui enfle sans fin serait un second défaut. */
+function verlaufVormerken(z) {
+  try {
+    const l = verlaufOffeneListe();
+    l.push(z);
+    localStorage.setItem(VERLAUF_OFFEN_KEY, JSON.stringify(l.slice(-VERLAUF_OFFEN_MAX)));
+    return true;
+  } catch { return false; }
+}
+function verlaufAustragen(id) {
+  try {
+    localStorage.setItem(VERLAUF_OFFEN_KEY,
+      JSON.stringify(verlaufOffeneListe().filter((z) => !z || z.id !== id)));
+  } catch { /* elle repartira : un doublon vaut mieux qu'une perte */ }
+}
+/** Ce que le REGISTRE garde d'une écriture en cours : une promesse qui se
+ *  tient TOUJOURS, dans un sens ou dans l'autre. L'écriture elle-même n'est
+ *  pas bornée — c'est la promesse qu'on garde d'elle qui l'est. */
+function verlaufBeobachten(id, lauf) {
+  let uhr = null;
+  const p = Promise.race([
+    lauf.then(() => true, () => false),
+    new Promise((r) => { uhr = setTimeout(() => r(false), VERLAUF_FRIST_MS); }),
+  ]).then((ok) => {
+    if (uhr != null) clearTimeout(uhr);
+    if (ok) verlaufAustragen(id);
+    if (VERLAUF_UNTERWEGS.get(id) === p) VERLAUF_UNTERWEGS.delete(id);
+    return ok;
+  });
+  VERLAUF_UNTERWEGS.set(id, p);
+  return p;
+}
+
+/** L'ENVELOPPE DE `logEreignis` : la ligne est DÉPOSÉE sur le disque, puis
+ *  l'écriture part. Ce qui est rendu à l'appelant est la promesse de
+ *  `logEreignis` elle-même — même valeur, même rejet, même attente pour qui
+ *  en a besoin. Le dépôt ne fait jamais doublon : l'écriture qui aboutit
+ *  retire sa ligne de la file. */
+function verlaufGemerkt(e, lauf) {
+  // L'id est frappé HORS du try : le registre suit l'écriture même quand le
+  // disque refuse la ligne — sans lui, un rejet que personne n'attend
+  // remonterait en « unhandled rejection ».
+  const id = verlaufSpurId();
+  try { verlaufVormerken({ id, e }); }
+  catch (err) { console.warn("[verlauf] ligne non déposée sur le disque", err); }
+  const p = lauf();
+  verlaufBeobachten(id, p);
+  return p;
+}
+
+/** LA PORTE DES DIX-NEUF `spure` : la ligne part, PERSONNE NE L'ATTEND. Rend
+ *  la main tout de suite — la ligne est déjà sur le disque, et son écriture
+ *  suit son chemin. Ne lève jamais : une trace ne fait pas échouer un geste
+ *  métier, et c'est la doctrine « best-effort » déjà écrite chez les dix-neuf. */
+export function ohneWarten(lauf) {
+  try {
+    Promise.resolve(lauf).then(() => {}, (err) => {
+      console.warn("[verlauf] ligne non écrite — elle attend dans la file", err);
+    });
+  } catch (err) { console.warn("[verlauf] ligne non suivie", err); }
+  return Promise.resolve();
+}
+
+/** Attend ce qui est EN ROUTE (borné par `verlaufBeobachten`), puis lit. C'est
+ *  le chemin de toute lecture du Verlauf : une ligne écrite à l'instant se
+ *  relit à l'instant, exactement comme avant ce lot. */
+async function verlaufBereit(lesen) {
+  if (VERLAUF_UNTERWEGS.size) {
+    try { await Promise.all([...VERLAUF_UNTERWEGS.values()]); } catch { /* bornées */ }
+  }
+  return lesen();
+}
+
+/** Rejoue les lignes qui attendent. Une ligne déjà en route est ATTENDUE, pas
+ *  doublée. Rend le NOMBRE de lignes écrites pendant l'appel — ce qui a été
+ *  fait, pas ce qu'on comptait faire. */
+export async function verlaufNachholen() {
+  let n = 0;
+  for (const ok of await Promise.all([...VERLAUF_UNTERWEGS.values()])) if (ok) n++;
+  for (const z of verlaufOffeneListe()) {
+    if (!z || typeof z !== "object" || !z.id || !z.e) continue;
+    const unterwegs = VERLAUF_UNTERWEGS.get(z.id);
+    if (unterwegs) { if (await unterwegs) n++; continue; }
+    if (await verlaufBeobachten(z.id, logEreignis(z.e))) n++;
+  }
+  return n;
+}
+
+/** Ce qui attend encore d'être écrit au journal — pour le dire, et pour les
+ *  bancs. Jamais pour décider : le Verlauf ne commande rien. */
+export function verlaufOffen() {
+  return verlaufOffeneListe().map((z) => (z && z.e) || null).filter(Boolean);
+}
+
+// ============================================================
+//  SIM5 · OPT-01 (23.10.2026, O4) — LE JOURNAL NE RELIT PLUS TOUTES SES
+//  TRANCHES POUR MONTRER UN MOIS.
+//
+//  Ordre de Wilfrid du 23.10, 04 h 43 (CONSIGNES §0 bis, 38267cb2f) : « toute
+//  requête > 100 ms vue dans pg_stat_statements du staging se nomme et se
+//  corrige ». La seule de l'app qui dépasse est
+//  `select key, value from app_state where key like $1` — 213 appels, 274 ms
+//  de moyenne, 737 ms au pire (relevé par la coordination principale, lecture
+//  seule ; je ne peux pas le relire moi-même et je ne m'appuie donc pas
+//  dessus pour la CAUSE, qui est lue ici, au dépôt).
+//
+//  LA CAUSE, AU DÉPÔT : les clauses 480 et n°484 ont rangé le journal en une
+//  tranche PAR JOUR — ce qui était le bon correctif pour la charge d'ÉCRITURE
+//  qu'elles visaient. Mais la famille grandit d'une clef par jour et la
+//  LECTURE la prend entière : six appels de `sGetPraefix` dans ce fichier
+//  (l. 207, 223, 272, 291, 767, 817) demandent `key,value` de toutes les
+//  tranches, et `value` porte une journée de journal. Montrer un mois coûtait
+//  l'année.
+//
+//  LA SPANNE EST FACULTATIVE, ET C'EST LA CONDITION DU CORRECTIF. Les vingt
+//  lecteurs de `verlaufListe` et les quatre de `verlaufArchiv` appellent sans
+//  spanne et reçoivent EXACTEMENT ce qu'ils recevaient : le même tableau, le
+//  même ordre, la même troncature dite à la console. Seul celui qui SAIT la
+//  période qu'il montre la passe, et ne paie alors que ce qu'il montre. C'est
+//  le déplacement que les clauses 480 et 484 ont fait pour l'écriture, et dans
+//  ces mots-là : la borne n'est plus dans la CLEF, elle est chez le LECTEUR.
+//
+//  ⚠ L'ÉLARGISSEMENT D'UN JOUR N'EST PAS UNE PRUDENCE, IL EST OBLIGATOIRE, et
+//  c'est la trouvaille de ce pas. La clef d'une tranche porte le jour **UTC**
+//  (`archivTagKey`, l.85 : `ts.slice(0, 10)`), tandis que le filtre de
+//  l'appelant lit le jour **LOCAL** (`tagVon` → `isoDay(new Date(s))`,
+//  dokumentation/logic.js:115). À Berlin, le jour local vaut le jour UTC ou le
+//  jour UTC + 1 : une entrée du 30.04 à 23 h 30 UTC dort dans la tranche
+//  `2026-04-30` et compte pour le 1er mai. Une borne posée exactement sur le
+//  mois l'aurait PERDUE — et en silence, ce que la campagne interdit. On
+//  élargit donc d'un jour de chaque côté (l'autre côté pour un fuseau
+//  négatif, où le jour local vaut le jour UTC − 1) et on laisse l'appelant
+//  trancher au jour près, comme avant. Deux tranches de plus sur un mois : le
+//  gain reste entier. Le banc OPT-01 clause ④ joue ce cas pour de vrai.
+//
+//  CE QUI N'EST PAS BORNÉ, ET JE NE LE CACHE PAS : l'ancienne clef unique
+//  (`state:eventlog_archiv`, 4 139 entrées en production, 7 266 au staging,
+//  figées depuis le 08.10) est lue par `sGet` à chaque appel, spanne ou non.
+//  C'est une clef, pas une famille : la borner demanderait de MIGRER ces
+//  entrées en tranches, et « rien n'est supprimé, rien n'est migré » est la
+//  décision de la clause 480. Le coût est fixe, il ne grandit plus, et je
+//  préfère le dire que de laisser croire que ce lot l'a effacé.
+//
+//  ET UNE TRANCHE `ohne-datum` N'EST DANS AUCUNE SPANNE : elle sort donc de la
+//  lecture bornée. Ce n'est pas une perte — l'appelant qui passe une spanne
+//  filtre déjà sur le jour, et `imZeitraum` rend `false` pour une entrée dont
+//  la date ne se lit pas (dokumentation/logic.js:188). Le banc OPT-01 clause
+//  ③ le MESURE : l'ensemble rendu est identique, au même identifiant près.
+// ============================================================
+
+/** La plage de TRANCHES à lire pour une spanne de jours, élargie d'un jour de
+ *  chaque côté (voir le bloc ci-dessus : la clef est en UTC, le filtre en
+ *  local). `null` quand il n'y a pas de spanne lisible — l'appelant retombe
+ *  alors sur la lecture entière, qui est le comportement d'avant. */
+export function spanneWeit(spanne) {
+  const jour = /^\d{4}-\d{2}-\d{2}$/;
+  const von = spanne && typeof spanne.von === "string" ? spanne.von : "";
+  const bis = spanne && typeof spanne.bis === "string" ? spanne.bis : "";
+  if (!jour.test(von) || !jour.test(bis) || von > bis) return null;
+  const plus = (tag, n) =>
+    new Date(Date.parse(tag + "T00:00:00.000Z") + n * 86400000).toISOString().slice(0, 10);
+  return { von: plus(von, -1), bis: plus(bis, 1) };
+}
+
+/** Les tranches d'une famille : bornées quand on sait la période, entières
+ *  sinon. Une spanne illisible ne fait PAS lire une plage vide — elle fait
+ *  lire comme avant, parce qu'amputer en silence serait pire que payer. */
+async function scheibenLesen(praefix, spanne) {
+  const weit = spanneWeit(spanne);
+  return weit ? sGetBereich(praefix, weit.von, weit.bis) : sGetPraefix(praefix);
+}
+
+// ============================================================
+//  SIM5 · OPT-02 (23.10.2026, O4) — LE COMPTE DE L'ARCHIVE, SANS LIRE
+//  L'ARCHIVE.
+//
+//  Autorité écrite : CONSIGNES §0 bis, 9d9c78d54 (23.10, 06 h 33), sur le
+//  blanc que j'avais nommé en mesurant la ligne 266 du Verlauf (5c59eecca) :
+//  l'écran lisait l'archive ENTIÈRE à l'ouverture — toutes les entrées, avec
+//  leurs valeurs — alors qu'elle est MASQUÉE par défaut et que seul son
+//  COMPTE s'affiche.
+//
+//  POURQUOI UNE SECONDE PORTE, et non `archivStandLesen` (l.198) : celle-là
+//  SÈME. Quand la clef du compteur manque, elle retombe sur une lecture
+//  ENTIÈRE de l'archive pour établir le total — ce qui est JUSTE pour
+//  l'écrivain (il ne peut pas archiver sans connaître le total qu'il va
+//  écrire) et ruinerait le lecteur, puisque c'est exactement la lecture qu'on
+//  supprime. Deux besoins, deux portes, et aucune des deux n'est affaiblie.
+//
+//  `null` = « JE NE SAIS PAS », et il NE SE LIT JAMAIS COMME ZÉRO (règle de
+//  la maison, répétée partout dans ce fichier). Le compteur peut légitimement
+//  ne pas exister : il n'est écrit qu'au premier archivage (l.555). Un écran
+//  qui afficherait « 0 im Archiv » sur un compteur absent mentirait — et sur
+//  une archive de sept mille entrées.
+//
+//  CE QU'ELLE NE FAIT PAS, ET C'EST VOULU : elle n'écrit rien. Semer le
+//  compteur depuis un LECTEUR demanderait de lire l'archive entière une fois —
+//  le coût qu'on vient de retirer — et personne ne l'a demandé. L'inconnu se
+//  guérit autrement, et mieux : au clic de la personne, l'écran lit les
+//  entrées et sait.
+// ============================================================
+export async function archivStandNur() {
+  try {
+    const stand = await sGet(EVENTLOG_ARCHIV_STAND_KEY, null);
+    if (!frischGelesen(EVENTLOG_ARCHIV_STAND_KEY)) return null;
+    const n = stand && Number(stand.anzahl);
+    return Number.isFinite(n) && n >= 0 ? n : null;
   } catch { return null; }
 }

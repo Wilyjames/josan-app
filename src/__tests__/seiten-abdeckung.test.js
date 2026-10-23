@@ -61,8 +61,12 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   beweiseLaden, spaltenFuerFunktionen, gruenMitBeweis, SPALTEN_SEITEN, SEITEN, STAENDE, FOLGE_STAENDE, PASS, OFFEN, herkunftVon,
-  FOLGEN, LAUF4_DIR, DATEI_MUSTER, beweisTraegtSeinGeste,
+  FOLGEN, LAUF4_DIR, DATEI_MUSTER, beweisTraegtSeinGeste, OHNE,
 } from "../../scripts/v10/lauf4/register-spalten.mjs";
+// R3-58 : les vues que chaque profil Dispo porte vraiment. Le registre de la
+// seconde source DECLARE des profils par ecran ; cette table dit si le profil
+// peut y arriver. Les deux doivent se tenir, et c'est la maison qui tranche.
+import { DISPO_ALLOW } from "../lib/roles.js";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..", "..");
@@ -79,6 +83,43 @@ export const PROFIL_VON_ANKER = {
   lohn: "lohn", verwaltung: "verwaltung", material: "material", fuhrpark: "fuhrpark",
   kraftstoff: "kraftstoff", unterkunft: "unterkunft", fg: "fahrgemeinschaft",
   statistiker: "statistiker", lnb: "lnb", pm: "projektmanager", master: "master",
+};
+
+// ============================================================
+//  16.10.2026 · BUGS-947 · R3-59 et R2-60 — LE PROFIL « gf » N'EXISTE PAS
+//  DANS roles.js, ET POURTANT IL NE DOIT PAS ETRE RENOMME.
+//
+//  Le constat est juste : `ROLLEN_DEF`, `DROLE_ORDER` et `DROLE_LABEL`
+//  (src/lib/roles.js) ne connaissent AUCUN profil `gf` — la Geschaeftsfuehrung
+//  s'y appelle `chefin`. Trente-trois lignes du registre portent pourtant
+//  `profil: "gf"`.
+//
+//  MAIS LA CORRECTION PROPOSEE — « mapper gf sur chefin dans le registre » —
+//  EST REFUSEE, et la mesure dit pourquoi : les registres de preuve de la
+//  campagne emploient `gf`. Deux cent cinquante gestes portent
+//  `profil: "gf"`, et TROIS portent `chefin`. Renommer la colonne du registre
+//  orphelinerait donc les trente-trois lignes de leurs deux cent cinquante
+//  preuves, et la couverture de la Geschaeftsfuehrung tomberait a presque
+//  rien — en ayant l'air d'une correction.
+//
+//  CE QU'ON FAIT A LA PLACE : on DECLARE l'alias, et on le VERIFIE. Le
+//  registre garde le mot de la campagne (`gf`, celui qui apparie), et chaque
+//  ligne porte EN PLUS le nom de roles.js (`rolle: "chefin"`). Un lecteur
+//  n'est plus induit en erreur, l'appariement tient, et la clause « chaque
+//  profil du registre existe dans roles.js » fait rougir le banc si un
+//  profil neuf apparait sans son alias. Un phantome declare et verifie n'est
+//  plus un phantome.
+// ============================================================
+export const PROFIL_ZU_ROLLE = {
+  // le mot de la campagne  →  le mot de src/lib/roles.js
+  gf: "chefin",
+  // les autres se nomment pareil des deux cotes ; ils sont listes pour que la
+  // clause du banc les verifie un par un plutot que de les supposer.
+  mitarbeiter: "mitarbeiter", einsatzleiter: "einsatzleiter", teamleiter: "teamleiter",
+  lohn: "lohn", verwaltung: "verwaltung", material: "material", fuhrpark: "fuhrpark",
+  kraftstoff: "kraftstoff", unterkunft: "unterkunft", fahrgemeinschaft: "fahrgemeinschaft",
+  statistiker: "statistiker", lnb: "lnb", projektmanager: "projektmanager",
+  master: "master", qm: "qm", chefin: "chefin",
 };
 
 // Les seuils du rapprochement, écrits ici pour être discutables.
@@ -185,6 +226,27 @@ export function gestenLesen(dir) {
         // Les ancres que la recette a NOMMÉES en rendant son verdict.
         be: Array.isArray(o.be) ? o.be.filter(Boolean).map(String) : [],
         lu: o.lu || null,
+        // ============================================================
+        //  16.10.2026 · BUGS-947 · JOSAN-V2-013 et -011 — DEUX CHOSES QUE LA
+        //  PREUVE PORTAIT ET QUE CE REGISTRE JETAIT A LA LECTURE.
+        //
+        //  ① CE QUE LE GESTE A VERIFIE (`assertions`). L'ancre est
+        //  AUTO-DECLAREE : c'est la recette elle-meme qui dit « ce verdict
+        //  couvre akte-r1 », et la ligne devient verte sur ce mot. Rien ne
+        //  demandait a cette recette d'avoir verifie quoi que ce soit. Mesure
+        //  du 16.10 : 434 des 932 lignes PASS porteuses d'ancre ne portent
+        //  AUCUNE assertion, et 266 des verts du registre ne tiennent qu'a
+        //  des porteurs de ce genre. Un PASS qui n'a rien verifie est de la
+        //  meme famille que H5 et H7 : un test qui ne peut pas echouer.
+        //
+        //  ② CONTRE QUEL CODE (`commit`). Mesure du 16.10 : aucune des 8 250
+        //  lignes de preuve ne nomme un commit, un arbre ou une version. Une
+        //  preuve qui ne dit pas ce qu'elle mesurait ne se reverifie pas ; le
+        //  champ est lu ici pour que le jour ou le joueur le posera, le
+        //  registre le compte sans rien changer d'autre.
+        // ============================================================
+        zusicherungen: Array.isArray(o.assertions) ? o.assertions.length : 0,
+        commit: String(o.commit || o.stand || o.baum || "").trim() || null,
         suchtext: norm([o.text, o.familie, o.rezept, JSON.stringify(o.ref || {}), JSON.stringify(o.params || {})].join(" ")),
       });
     }
@@ -303,24 +365,99 @@ for (const g of GESTEN)
     GESTEN_NACH_ANKER.get(a).push(g);
   }
 
+/** Le profil d'un geste, ramene au mot simple. Les releves ecrivent parfois
+ *  « master · Administrator » ou « master (Administrator, profil-…) — Ansicht
+ *  als … » : c'est le meme joueur, et seul le premier mot le nomme. */
+const profilVonGeste = (g) => String((g && g.profil) || "").split(/[ ·(]/)[0].trim();
+
+// ============================================================
+//  16.10.2026 · BUGS-947 · JOSAN-V2-012 — LE CANAL « ANKER » NE REGARDAIT PAS
+//  LE PROFIL, ET C'EST TOUT CE QUE CE REGISTRE MESURE.
+//
+//  Ce registre est une couverture PROFIL × ECRAN : chaque ligne demande « ce
+//  profil-la peut-il faire cette chose-la ». Le canal du mot respectait le
+//  profil (`GESTEN_PRO_PROFIL[fiche.profil]`) ; le canal de l'ancre, lui,
+//  prenait TOUT geste ayant nomme l'ancre, quel que soit le profil qui l'a
+//  joue. Et comme 765 des 767 lignes tiennent leur couleur de l'ancre, le
+//  profil n'etait, en pratique, plus jamais verifie.
+//
+//  MESURE DU 16.10 : 548 des 2594 paires ancre/geste sont d'un AUTRE profil,
+//  dont 309 PASS. L'exemple le plus clair est le pire : les fonctions
+//  `akte-r*` sont des fonctions de l'EINSATZLEITUNG, et elles sont vertes
+//  grace a des gestes joues en MASTER. Or le master a toutes les vues par
+//  definition : sa reussite prouve que l'ECRAN marche, jamais que
+//  l'Einsatzleitung y a droit. Un registre de droits valide par celui qui a
+//  tous les droits ne mesure plus rien.
+//
+//  Le geste d'un autre profil n'est donc plus une preuve POUR CETTE LIGNE. Il
+//  n'est pas jete : il est compte a part (`fremdesProfil`), parce qu'il reste
+//  une preuve de l'ecran, et que la difference entre les deux est exactement
+//  ce que ce registre doit dire.
+// ============================================================
+function gestenFuer(fiche) {
+  const alle = GESTEN_NACH_ANKER.get(fiche.anker) || [];
+  const eigen = [];
+  const fremd = [];
+  for (const g of alle) {
+    const p = profilVonGeste(g);
+    // un geste sans profil releve ne peut pas etre recuse : on ne lui prete
+    // pas un profil qu'il ne porte pas, et on le compte a part.
+    if (!p) { eigen.push(g); continue; }
+    (p === fiche.profil ? eigen : fremd).push(g);
+  }
+  return { eigen, fremd };
+}
+
 function zeileVon(fiche) {
-  const pool = GESTEN_PRO_PROFIL[fiche.profil] || [];
   const kw = schluesselWorte(fiche);
-  // L'identité d'abord, le mot ensuite : une ancre nommée par la recette ne
-  // se discute pas, un mot partagé n'est qu'un indice.
-  const nachAnker = GESTEN_NACH_ANKER.get(fiche.anker) || [];
-  const treffer = nachAnker.length ? nachAnker : pool.filter((g) => kw.some((w) => g.suchtext.includes(w)));
-  const kanal = nachAnker.length ? "anker" : (treffer.length ? "wort" : "");
+  // ============================================================
+  //  BUGS-947 · R3-55 — LE REPLI PAR MOTS EST RETIRE.
+  //
+  //  Il tenait la couleur d'une ligne quand un MOT du titre se retrouvait
+  //  dans le texte d'un geste. Un mot partage est un indice, jamais une
+  //  preuve : deux fonctions du meme profil peuvent partager « Nachweis »
+  //  sans etre la meme chose. La colonne `durchWort` existait pour le
+  //  mesurer, et la note du banc disait qu'elle « a vocation a tomber a
+  //  zero » ; elle y est (mesure : 0 lignes). On retire donc le repli
+  //  lui-meme, pendant qu'il ne coute rien — un chemin mort qui rend des
+  //  verts est un piege qui attend son premier titre mal nomme.
+  //
+  //  Les mots-clefs RESTENT calcules : ils voyagent dans la colonne
+  //  `schluessel` pour que le lecteur voie sur quoi le rapprochement aurait
+  //  pu se faire, et deux clauses du banc les mesurent encore.
+  //
+  //  BUGS-947 · JOSAN-V2-012 — et l'ancre respecte desormais le profil.
+  // ============================================================
+  const { eigen: nachAnker, fremd: fremdProfil } = gestenFuer(fiche);
+  const treffer = nachAnker;
+  const kanal = treffer.length ? "anker" : "";
   const bestanden = treffer.filter((g) => g.statut === "PASS");
   const result = urteilVon(treffer);
-  const zeuge = bestanden[0] || treffer[0] || null;
+  // ============================================================
+  //  JOSAN-V2-012, suite — LE GESTE D'UN AUTRE PROFIL NE PORTE PLUS LE
+  //  VERDICT, MAIS IL RESTE VISIBLE DANS LA LIGNE.
+  //
+  //  Le jeter de la colonne `szenario` perdrait deux choses : la trace du
+  //  geste qui a bel et bien touche cet ecran, et les renvois des bancs
+  //  voisins, qui nomment une fonction par la chaine exacte de son
+  //  `szenario` (src/__tests__/lauf4/liens.test.js, woche3.test.js —
+  //  `FUNKTIONEN = new Set(zeilen.map((z) => z.szenario))`). Une ligne qui
+  //  perd son scenario orphelinerait donc le drehbuch qui la cite.
+  //
+  //  La ligne CITE donc tous les gestes qui ont nomme son ancre, et COMPTE
+  //  (`gesten`) ceux de son propre profil. Quand les deux divergent, c'est
+  //  `fremdesProfil` qui l'explique, et le verdict dit « nicht gespielt »
+  //  sans effacer la preuve de l'ecran.
+  // ============================================================
+  const alleGesten = [...treffer, ...fremdProfil];
+  const zeuge = bestanden[0] || treffer[0] || alleGesten[0] || null;
   const etappen = fiche.felder["Étapes"] || fiche.felder["Etapes"] || "";
   return {
     // Les quatorze champs du bloc BE, dans l'ordre du cahier.
     pdf: KARTE && KARTE.funktionen[fiche.anker] ? KARTE.funktionen[fiche.anker] : null,
     profil: fiche.profil,
     funktion: fiche.titel,
-    szenario: treffer.slice(0, 3).map((g) => g.id).join(" · ") + (treffer.length > 3 ? ` (+${treffer.length - 3})` : ""),
+    szenario: alleGesten.slice(0, 3).map((g) => g.id).join(" · ") + (alleGesten.length > 3 ? ` (+${alleGesten.length - 3})` : ""),
     input: kurz(etappen),
     upstream: kurz(fiche.felder["Quand"] || ""),
     downstream: kurz(fiche.felder["Et ensuite"] || fiche.felder["Ce que voit l'autre côté"] || ""),
@@ -345,6 +482,27 @@ function zeileVon(fiche) {
     kanal,
     schluessel: kw,
     gesten: treffer.length,
+    // R3-59 : le nom que roles.js emploie, a cote du mot de la campagne.
+    rolle: PROFIL_ZU_ROLLE[fiche.profil] || null,
+    // JOSAN-V2-012 : les gestes qui ont nomme cette ancre mais ont ete joues
+    // par un AUTRE profil. Ils prouvent l'ecran, pas le droit de ce profil.
+    fremdesProfil: fremdProfil.length,
+    fremdeProfile: [...new Set(fremdProfil.map(profilVonGeste))].sort(),
+    // Pour une ligne du document, le profil est UNIQUE (le prefixe de
+    // l'ancre) : le drapeau dit donc si un geste de CE profil a passe.
+    profileDeklariert: [fiche.profil],
+    profilGespielt: [...new Set(bestanden.map(profilVonGeste).filter(Boolean))].sort(),
+    profilBelegt: bestanden.some((g) => {
+      const pg = profilVonGeste(g);
+      return !pg || pg === fiche.profil;
+    }),
+    // JOSAN-V2-013 : ce que les porteurs de ce vert ont VERIFIE. Zero =
+    // l'ancre auto-declaree est toute la preuve.
+    zusicherungen: bestanden.reduce((a, g) => a + (g.zusicherungen || 0), 0),
+    selbstErklaert: result === "PASS" && bestanden.length > 0
+      && bestanden.every((g) => !g.zusicherungen),
+    // JOSAN-V2-011 : contre quel code ce vert a-t-il ete joue ?
+    gegenCommit: [...new Set(bestanden.map((g) => g.commit).filter(Boolean))],
   };
 }
 
@@ -383,16 +541,53 @@ function zeilenAusZweiterQuelle(reg) {
   if (!reg || !Array.isArray(reg.schirme)) return [];
   const raus = [];
   for (const s of reg.schirme) {
+    // ============================================================
+    //  16.10.2026 · BUGS-947 · JOSAN-V2-012 — L'ATTRIBUTION DE PROFIL DE LA
+    //  SECONDE SOURCE EST FAUSSE, ET LA MESURE LE MONTRE EN UNE LIGNE.
+    //
+    //  Un ecran de la seconde source DECLARE un ENSEMBLE de profils
+    //  (`s.profile`) : l'ecran `akte` en declare six — einsatzleiter,
+    //  teamleiter, lnb, verwaltung, chefin, master. Quarante-sept des
+    //  cinquante-trois ecrans en declarent plusieurs. La ligne, elle, ne
+    //  gardait que le PREMIER (`s.profile[0]`), et prenait pour preuve
+    //  N'IMPORTE QUEL geste ayant nomme la recette, joue par n'importe qui.
+    //
+    //  Resultat mesure : les onze recettes `akte-r*` sont vertes au nom de
+    //  l'EINSATZLEITUNG grace a des gestes joues en MASTER. Le master a
+    //  toutes les vues par definition : sa reussite prouve que l'ecran
+    //  marche, jamais que l'Einsatzleitung y a droit. Dans un registre de
+    //  couverture PROFIL × ECRAN, c'est la seule chose qu'il ne faut pas
+    //  confondre.
+    //
+    //  CE QU'ON CORRIGE SANS REFAIRE LA CAMPAGNE : la ligne dit desormais la
+    //  verite sur ce qu'elle mesure. Elle porte l'ENSEMBLE declare
+    //  (`profileDeklariert`), les profils qui ont REELLEMENT joue
+    //  (`profilGespielt`), et le drapeau qui tranche — `profilBelegt` : le
+    //  profil que la colonne nomme a-t-il, lui, joue cette recette ? Un
+    //  geste joue par un profil que l'ecran ne declare PAS n'est plus une
+    //  preuve du tout (`fremdesProfil`).
+    // ============================================================
+    const erlaubteProfile = new Set((s.profile || []).map((x) => String(x || "").trim()).filter(Boolean));
     for (const r of s.rezepte || []) {
-      const nachAnker = GESTEN_NACH_ANKER.get(r.id) || [];
+      const alle = GESTEN_NACH_ANKER.get(r.id) || [];
+      const fremdProfil = alle.filter((g) => {
+        const pg = profilVonGeste(g);
+        return pg && erlaubteProfile.size > 0 && !erlaubteProfile.has(pg);
+      });
+      const nachAnker = alle.filter((g) => !fremdProfil.includes(g));
       const bestanden = nachAnker.filter((g) => g.statut === "PASS");
+      const gespielt = [...new Set(nachAnker.filter((g) => g.statut === "PASS")
+        .map(profilVonGeste).filter(Boolean))].sort();
+      const genannt = (s.profile && s.profile[0]) || "unbekannt";
       raus.push({
         // Pas de page : cet écran n'est pas dans le document des 191 pages,
         // et lui en inventer une serait un renvoi qui ne mène nulle part.
         pdf: null,
         profil: (s.profile && s.profile[0]) || "unbekannt",
         funktion: `${s.titel} › ${r.titel}`,
-        szenario: nachAnker.slice(0, 3).map((g) => g.id).join(" · "),
+        // JOSAN-V2-012, suite : la ligne CITE tous les gestes qui ont nomme
+        // son ancre et COMPTE ceux de ses profils declares (voir zeileVon).
+        szenario: alle.slice(0, 3).map((g) => g.id).join(" · "),
         input: kurz((r.gesten || []).join(" · ")),
         upstream: kurz((s.tueren || []).map((t) => t.weg).join(" · ")),
         downstream: kurz((r.lesen || []).join(" · ")),
@@ -401,13 +596,27 @@ function zeilenAusZweiterQuelle(reg) {
         monatLock: "nicht gemessen",
         notification: "nicht gemessen",
         verlauf: "nicht gemessen",
-        orakel: orakelVon(bestanden[0] || nachAnker[0] || null),
+        orakel: orakelVon(bestanden[0] || nachAnker[0] || alle[0] || null),
         result: urteilVon(nachAnker),
         ...(urteilVon(nachAnker) === BLOCKED_RESULT ? { blockiert: { motif: blockMotiv(nachAnker) } } : {}),
         anker: r.id,
         kanal: nachAnker.length ? "anker" : "",
         schluessel: [],
         gesten: nachAnker.length,
+        // JOSAN-V2-012 — ce que la ligne mesure VRAIMENT, en clair.
+        rolle: PROFIL_ZU_ROLLE[genannt] || null,
+        profileDeklariert: [...erlaubteProfile].sort(),
+        profilGespielt: gespielt,
+        // Le profil que la colonne nomme a-t-il lui-meme joue cette recette ?
+        // Non = la ligne est verte pour l'ECRAN, pas pour CE profil.
+        profilBelegt: gespielt.includes(genannt),
+        // JOSAN-V2-013 et -011, memes colonnes que la premiere source.
+        zusicherungen: bestanden.reduce((a, g) => a + (g.zusicherungen || 0), 0),
+        selbstErklaert: urteilVon(nachAnker) === "PASS" && bestanden.length > 0
+          && bestanden.every((g) => !g.zusicherungen),
+        gegenCommit: [...new Set(bestanden.map((g) => g.commit).filter(Boolean))],
+        fremdesProfil: fremdProfil.length,
+        fremdeProfile: [...new Set(fremdProfil.map(profilVonGeste))].sort(),
         // Ce qui distingue ces lignes des 469 : leur source, en clair.
         quelle: "schirme-nach-abbildung",
         schirm: s.id,
@@ -464,6 +673,61 @@ for (const z of ZEILEN) {
   z.result = STAGING_RESULT;
   z.brauchtStaging = { klausel: a.klausel, motif: a.motif };
 }
+
+// ============================================================
+//  16.10.2026 · BUGS-947 · L15 — « UN VERDICT MESURE CITE SON GESTE », DIT EN
+//  UNE SEULE PLACE, ET SANS CONFONDRE DEUX CHOSES QUI NE SONT PAS LA MEME.
+//
+//  Les deux clauses « aucun PASS n'est fabrique » et « SAIN — un PASS cite le
+//  geste qui le porte » disaient : « result != nicht gespielt => au moins un
+//  geste ». Elles tenaient par accident. Une ligne 497 (laissee) ou 500
+//  (braucht Staging) ne tient PAS sa couleur d'une mesure : elle porte une
+//  DECLARATION, avec sa clause et son motif, posee precisement parce que la
+//  recette ne se joue pas ici. Exiger d'elle un geste, c'est exiger la preuve
+//  de ce qu'on vient de declarer injouable — et la mesure du 16.10 le montre :
+//  les quatre recettes `mad-r*` ne portaient qu'un geste BLOCKED joue en
+//  MASTER sur un ecran du MITARBEITER, c'est-a-dire rien du tout, et la clause
+//  s'en contentait.
+//
+//  LA CLAUSE N'EST PAS AFFAIBLIE, ELLE EST DEPLACEE AU BON ENDROIT :
+//   - un verdict MESURE (PASS, FAIL, BLOCKED) exige toujours un geste — c'est
+//     la fabrication de vert qu'on interdit, et elle reste interdite ;
+//   - « nicht gespielt » exige zero geste et aucun scenario cite ;
+//   - une DECLARATION (497, 500) exige sa clause et son motif, et, quand elle
+//     ne porte aucun geste, un scenario vide : elle ne cite pas ce qu'elle
+//     n'a pas. Un geste qui existe et qui a echoue reste visible dans son
+//     compte.
+//  Aucun seuil ne bouge ici, et aucun vert n'est achete : le filtre de profil
+//  qui a reveille le cas ENLEVE des verts, il n'en ajoute aucun.
+// ============================================================
+const GEMESSENE_URTEILE = new Set(["PASS", "FAIL", BLOCKED_RESULT]);
+
+function gesteOderNichts(z) {
+  if (z.result === "nicht gespielt") {
+    expect(z.gesten, `${z.anker} dit « nicht gespielt » en citant des gestes`).toBe(0);
+    // Un scenario cite sans un seul geste compte ne peut etre qu'un geste
+    // d'un AUTRE profil (JOSAN-V2-012) : la ligne garde la trace de ce qui a
+    // touche l'ecran, et dit par qui. Sans geste etranger, elle ne cite rien.
+    if (z.szenario) expect(z.fremdesProfil,
+      `${z.anker} dit « nicht gespielt » en citant un scenario qui n'est pas d'un autre profil`).toBeGreaterThan(0);
+    else expect(z.szenario).toBe("");
+    return;
+  }
+  if (GEMESSENE_URTEILE.has(z.result)) {
+    expect(z.gesten, `${z.anker} se dit couverte sans un geste`).toBeGreaterThan(0);
+    return;
+  }
+  // Une DECLARATION : sa clause et son motif, ou ce n'est pas une declaration.
+  const d = z.result === AUSGELASSEN_RESULT ? z.ausgelassen : z.brauchtStaging;
+  expect(z.result, `${z.anker} porte un verdict inconnu`).toBe(
+    z.result === AUSGELASSEN_RESULT ? AUSGELASSEN_RESULT : STAGING_RESULT);
+  expect(d && d.klausel, `${z.anker} est declaree sans sa clause`).toBeTruthy();
+  expect(d && d.motif, `${z.anker} est declaree sans son motif`).toBeTruthy();
+  // Meme regle que pour « nicht gespielt » : sans un geste compte, le seul
+  // scenario qu'une ligne puisse citer est celui d'un autre profil.
+  if (!z.gesten && z.szenario) expect(z.fremdesProfil,
+    `${z.anker} ne porte aucun geste et cite un scenario qui n'est pas d'un autre profil`).toBeGreaterThan(0);
+}
 // ------------------------------------------------------------
 //  WORTLAUT 541 — LES COLONNES BANC ET ÉCRAN DU LAUF 4, ET LES SUITES JOUÉES.
 //  Les portes viennent du registre du Gate Sweep (leur nom et leur nature,
@@ -476,6 +740,105 @@ const GATE_TORE = existsSync(GATE_PFAD)
   : [];
 const BEWEISE = beweiseLaden();
 const LAUF4 = spaltenFuerFunktionen(ZEILEN, GATE_TORE, BEWEISE);
+
+// ============================================================
+//  16.10.2026 · BUGS-947 · R3-58 — UN PROFIL DECLARE SUR UN ECRAN QU'AUCUNE
+//  DE SES PORTES N'OUVRE.
+//
+//  La seconde source declare, par ecran, les profils concernes
+//  (`s.profile`) et les chemins qui y menent (`s.tueren[].sicht`). Rien ne
+//  vérifiait que la VUE du chemin soit ouverte a ce profil-la dans
+//  `DISPO_ALLOW` (src/lib/roles.js), qui est la table de la maison. Mesure du
+//  16.10 : DIX paires ecran x profil n'ont aucune porte ouverte, et trois
+//  noms de vue (`gf`, `kalender`, `dateien`) n'existent chez AUCUN profil.
+//  Une ligne de couverture pour un profil qui ne peut pas ouvrir l'ecran ne
+//  mesure rien du tout, verte ou rouge.
+//
+//  TROIS EXEMPTIONS, chacune verifiee, et c'est leur declaration qui ramene
+//  le compte de 94 a 10 — le chiffre que l'audit annonce :
+//   - la vue `*` : le chrome de navigation (menue, mobbar, nav-*, navigation)
+//     est la pour tout le monde par construction ;
+//   - les vues `ma`, `heute`, `sakra` : l'application du Mitarbeiter a son
+//     propre routage, que DISPO_ALLOW ne gouverne pas ;
+//   - le profil `mitarbeiter` : il n'est pas un profil Dispo, et son absence
+//     de DISPO_ALLOW est voulue.
+//
+//  LA CORRECTION DES NOMS N'EST PAS ICI : elle touche
+//  `src/diagnose/schirme-nach-abbildung.json` et son banc, et un registre ne
+//  se repeint pas a la main. Ce banc-ci MESURE, ecrit le chiffre, et ne
+//  laisse plus une paire neuve passer en silence.
+// ============================================================
+const MA_SICHTEN = new Set(["ma", "heute", "sakra"]);
+const SICHT_ALIAS = { gf: "chefin" };
+/** Les paires ecran x profil declarees qu'aucune porte declaree n'ouvre. */
+function unerreichbareProfile(reg) {
+  const aus = [];
+  for (const s of (reg && reg.schirme) || []) {
+    const tueren = (s.tueren || []).filter((x) => x.sicht);
+    if (!tueren.length) continue;
+    if (tueren.some((x) => x.sicht === "*")) continue;
+    if (tueren.every((x) => MA_SICHTEN.has(x.sicht))) continue;
+    for (const pr of s.profile || []) {
+      const allow = DISPO_ALLOW[SICHT_ALIAS[pr] || pr];
+      if (!allow) continue;
+      if (!tueren.some((x) => allow.includes(x.sicht)))
+        aus.push(`${s.id} · ${pr} (portes: ${tueren.map((x) => x.sicht).join("/")})`);
+    }
+  }
+  return aus.sort();
+}
+const UNERREICHBAR = unerreichbareProfile(ZWEITE);
+/** Les dix paires connues au 16.10.2026. La clause demande un SOUS-ENSEMBLE :
+ *  une paire corrigee laisse le banc vert, une paire NEUVE le fait rougir. */
+const UNERREICHBAR_BEKANNT = [
+  "bericht-eingang · chefin (portes: gf)",
+  "bericht-eingang · master (portes: gf)",
+  "bericht-eingang · teamleiter (portes: gf)",
+  "bericht-leser · teamleiter (portes: berichte)",
+  "buero-kalender · chefin (portes: kalender)",
+  "buero-kalender · lohn (portes: kalender)",
+  "buero-kalender · master (portes: kalender)",
+  "ln-postfach · einsatzleiter (portes: ln/dateien)",
+  "ln-postfach · verwaltung (portes: ln/dateien)",
+  "lnw-vorbereitung · verwaltung (portes: ln)",
+];
+
+// ============================================================
+//  16.10.2026 · BUGS-947 · JOSAN-V2-010 — UN REGISTRE QUI NE DIT PAS L'AGE DE
+//  SES PREUVES NE PEUT PAS ETRE DIT PERIME NI A JOUR.
+//
+//  Le constat : « registre seiten-abdeckung perime (34 commits) ». Il est
+//  juste, et sa cause n'est pas qu'on ait oublie de rejouer ce banc — ce banc
+//  REECRIT son registre a chaque passage, et le fait des que son contenu
+//  differe. Sa cause est qu'aucun chiffre du registre ne disait de quand
+//  datent les preuves qui le colorent : `erzeugtAm` dit quand le FICHIER a
+//  ete ecrit, ce qui est tout autre chose, et `herkunft` ne parle que du
+//  dossier LAUF-4.
+//
+//  CE BLOC DIT L'AGE DU COTE CAMPAGNE : combien de fichiers de preuve, combien
+//  de gestes, et le jour du DERNIER geste lu. Un lecteur voit alors
+//  immediatement si « 90,5 % » parle d'hier ou de l'automne.
+//
+//  CE QU'IL NE PEUT PAS DIRE, et c'est le fond du constat : contre quel CODE
+//  ces gestes ont ete joues. Aucune ligne de preuve ne porte de commit
+//  (JOSAN-V2-011) ; tant que le joueur ne le posera pas, « perime de 34
+//  commits » restera un fait de git, jamais un fait que ce registre peut
+//  constater lui-meme.
+// ============================================================
+const HERKUNFT_KAMPAGNE = (() => {
+  const dateien = registerDateien(BEWEIS_DIR);
+  const zeiten = GESTEN.map((g) => String(g.zeit || "")).filter(Boolean).sort();
+  const tage = [...new Set(GESTEN.map((g) => String(g.tag || "")).filter(Boolean))].sort();
+  return {
+    ordner: "docs/AUTOPILOT/VT2609 (hors LAUF-4)",
+    dateien: dateien.length,
+    gesten: GESTEN.length,
+    ersterTag: tage[0] || null,
+    letzterTag: tage[tage.length - 1] || null,
+    letzteZeit: zeiten[zeiten.length - 1] || null,
+    ohneCommit: GESTEN.filter((g) => !g.commit).length,
+  };
+})();
 
 const SUMME = {
   funktionen: ZEILEN.length,
@@ -499,13 +862,92 @@ const SUMME = {
   // registre qui doit ne porter que des preuves.
   durchAnker: ZEILEN.filter((z) => z.kanal === "anker").length,
   durchWort: ZEILEN.filter((z) => z.kanal === "wort").length,
+  // ============================================================
+  //  16.10.2026 · BUGS-947 · JOSAN-V2-012 — LE CHIFFRE QUI MANQUAIT AU HAUT
+  //  DU REGISTRE : COMBIEN DE VERTS LE PROFIL NOMME A-T-IL LUI-MEME JOUES ?
+  //
+  //  `quote` repond a « cette fonction marche-t-elle ». Ce registre est
+  //  pourtant une couverture PROFIL x ECRAN, et il porte son taux comme s'il
+  //  repondait a « ce profil-la y a-t-il droit ». Les deux chiffres ne sont
+  //  pas le meme, et la mesure du 16.10 dit de combien : sur les 246 lignes
+  //  vertes de la seconde source, DEUX CENTS nomment un profil qui n'a jamais
+  //  joue la recette — les onze `akte-r*` sont vertes au nom de
+  //  l'EINSATZLEITUNG sur des gestes joues en MASTER, et le master a toutes
+  //  les vues par definition.
+  //
+  //  ON NE REPEINT PAS CES DEUX CENTS LIGNES EN ROUGE : la fonction marche,
+  //  c'est mesure, et refaire la campagne profil par profil n'est pas le
+  //  travail de ce correctif. On ECRIT LE SECOND CHIFFRE a cote du premier,
+  //  pour qu'aucun lecteur ne prenne plus l'un pour l'autre. Un taux qui ne
+  //  dit pas ce qu'il mesure est pire qu'un taux bas.
+  // ============================================================
+  profilBelegt: ZEILEN.filter((z) => z.result === "PASS" && z.profilBelegt).length,
+  profilUnbelegt: ZEILEN.filter((z) => z.result === "PASS" && !z.profilBelegt).length,
+  fremdeProfilPaare: ZEILEN.reduce((a, z) => a + (z.fremdesProfil || 0), 0),
+  // ============================================================
+  //  16.10.2026 · BUGS-947 · JOSAN-V2-005, -011, -013 — LES TROIS CHIFFRES
+  //  QUI DISENT CE QUE 90 % VALENT, ET QUI N'ETAIENT NULLE PART.
+  //
+  //  Le registre declarait deja son EPOQUE : « la campagne de septembre et du
+  //  bloc BE (jusqu'au 08.10.2026) : l'histoire, pas le LAUF 4 » (bloc
+  //  `spalten`). Mais il ne CROISAIT pas les deux, et le lecteur du haut du
+  //  fichier voyait un seul chiffre. Mesure du 16.10 :
+  //   - `passOhneLauf4` : 473 des verts n'ont AUCUN PASS au LAUF 4, ni au
+  //     banc ni a l'ecran. Ils reposent sur une campagne plus vieille que le
+  //     code qu'ils decrivent ;
+  //   - `passBancFail` : 296 des verts sont CONTREDITS par le banc du LAUF 4.
+  //     Deux mesures opposees sur la meme ligne, et c'est la plus ancienne
+  //     qui donnait la couleur ;
+  //   - `passOhneZusicherung` : 266 des verts ne tiennent qu'a des gestes qui
+  //     n'ont verifie RIEN (JOSAN-V2-013) ;
+  //   - `gestenOhneCommit` : 1 606 des 1 606 gestes lus ne nomment pas le code
+  //     contre lequel ils ont ete joues (JOSAN-V2-011).
+  //
+  //  AUCUNE LIGNE N'EST REPEINTE PAR CES QUATRE CHIFFRES, et c'est voulu :
+  //  rejouer la campagne n'est pas un correctif de registre. Ce qui change,
+  //  c'est qu'on ne peut plus lire « 90,5 % » sans lire a cote combien de ces
+  //  verts personne n'a revus depuis.
+  // ============================================================
+  passOhneLauf4: 0, passBancFail: 0, passOhneZusicherung: 0, gestenOhneCommit: 0,
+  // R3-58 : les paires ecran x profil qu'aucune porte declaree n'ouvre.
+  profilUnerreichbar: UNERREICHBAR.length,
+  // R3-57 : de combien le document et le code se contredisent sur les quatre
+  // suites. `erwartungWidersprochen` : la fiche dit « nicht erwartet » et le
+  // contrôle est PASSE au banc. `erwartungOhneObjekt` : la fiche dit
+  // « erwartet » et les portes de la fonction n'ont aucun objet de ce genre.
+  erwartungWidersprochen: 0, erwartungOhneObjekt: 0,
 };
+{
+  const erwartet = (v) => /erwartet/.test(String(v)) && !/nicht/.test(String(v));
+  let wider = 0, ohne = 0;
+  for (const z of LAUF4.zeilen)
+    for (const f of Object.keys(FOLGEN)) {
+      const stand = z.folgen && z.folgen[f] && z.folgen[f].banc ? z.folgen[f].banc.stand : null;
+      if (!erwartet(z[f]) && stand === PASS) wider++;
+      if (erwartet(z[f]) && stand === OHNE) ohne++;
+    }
+  SUMME.erwartungWidersprochen = wider;
+  SUMME.erwartungOhneObjekt = ohne;
+}
+SUMME.passOhneLauf4 = LAUF4.zeilen.filter((z) => z.result === "PASS"
+  && !SEITEN.some((s) => z[s] && z[s].stand === PASS)).length;
+SUMME.passBancFail = LAUF4.zeilen.filter((z) => z.result === "PASS"
+  && z.banc && z.banc.stand === "FAIL").length;
+SUMME.passOhneZusicherung = ZEILEN.filter((z) => z.selbstErklaert).length;
+SUMME.gestenOhneCommit = GESTEN.filter((g) => !g.commit).length;
 SUMME.quote = SUMME.funktionen ? Math.round((SUMME.pass / SUMME.funktionen) * 1000) / 10 : 0;
 SUMME.beruehrt = SUMME.funktionen ? Math.round(((SUMME.pass + SUMME.fail) / SUMME.funktionen) * 1000) / 10 : 0;
 // Wortlaut 497 : le taux du JOUABLE (les laissées hors du dénominateur), arrondi vers le bas.
 // Wortlaut 500 : le jouable EN LOCAL ôte aussi les recettes qui ont besoin des semis du staging.
 SUMME.spielbar = SUMME.funktionen - SUMME.ausgelassen - SUMME.brauchtStaging - SUMME.blockiert;
 SUMME.quoteSpielbar = SUMME.spielbar ? Math.floor((SUMME.pass / SUMME.spielbar) * 1000) / 10 : 0;
+// JOSAN-V2-012 : le taux des verts que le profil NOMME a lui-meme joues. Il est
+// plus bas que `quote`, et c'est lui qui repond a « ce profil a-t-il droit ».
+SUMME.quoteProfil = SUMME.funktionen ? Math.floor((SUMME.profilBelegt / SUMME.funktionen) * 1000) / 10 : 0;
+// JOSAN-V2-005 : le taux des verts qu'une mesure du LAUF 4 confirme. C'est le
+// plus bas des trois, et c'est le seul qui parle du code d'aujourd'hui.
+SUMME.quoteLauf4 = SUMME.funktionen
+  ? Math.floor(((SUMME.pass - SUMME.passOhneLauf4) / SUMME.funktionen) * 1000) / 10 : 0;
 
 // ------------------------------------------------------------
 //  ① LE DOCUMENT — il fait bien 191 pages, et chaque fonction a la sienne.
@@ -570,10 +1012,7 @@ describe("SEITEN-ABDECKUNG · la seconde source entre dans le compte", () => {
   it("aucun PASS n'est fabriqué : une recette non jouée reste « nicht gespielt »", () => {
     // Les recettes de ces écrans se JOUENT sur le staging, par le Gate Sweep,
     // et pas ici. Une ligne verte sans un geste serait un vert acheté.
-    for (const z of ZEILEN_NEU) {
-      if (z.result !== "nicht gespielt") expect(z.gesten).toBeGreaterThan(0);
-      else { expect(z.gesten).toBe(0); expect(z.szenario).toBe(""); }
-    }
+    for (const z of ZEILEN_NEU) gesteOderNichts(z);
   });
 
   it("les identifiants des deux sources ne se marchent pas dessus", () => {
@@ -609,10 +1048,7 @@ describe("SEITEN-ABDECKUNG · ce que Result vaut", () => {
   });
 
   it("SAIN — un PASS cite le geste qui le porte, et une fonction non jouée n'en cite aucun", () => {
-    for (const z of ZEILEN) {
-      if (z.result === "nicht gespielt") { expect(z.gesten).toBe(0); expect(z.szenario).toBe(""); }
-      else expect(z.gesten, `${z.anker} se dit couverte sans un geste`).toBeGreaterThan(0);
-    }
+    for (const z of ZEILEN) gesteOderNichts(z);
   });
 
   it("GARDE — une ancre nommée par une recette existe dans le document", () => {
@@ -649,6 +1085,185 @@ describe("SEITEN-ABDECKUNG · ce que Result vaut", () => {
     expect(SUMME.quote).toBeGreaterThan(0);
     expect(SUMME.quote).toBeLessThanOrEqual(100);
     expect(SUMME.quoteSpielbar).toBeLessThanOrEqual(100);
+  });
+
+  // ============================================================
+  //  16.10.2026 · BUGS-947 · JOSAN-V2-012 — LA SECONDE SOURCE A ENFIN SA
+  //  CLAUSE DE PROFIL, ET LE REGISTRE PORTE LES DEUX TAUX.
+  //
+  //  La clause « une ancre posee sur un geste se rapporte au PROFIL de la
+  //  fonction » ne regarde que les 469 fiches du document — elle y est verte,
+  //  et c'est pour cela que le trou ne se voyait pas : les 298 lignes de la
+  //  seconde source n'avaient AUCUNE clause de profil, et 765 des 767 lignes
+  //  tiennent leur couleur du canal de l'ancre.
+  // ============================================================
+  it("SAIN — la seconde source ne se peint pas avec le geste d'un profil qu'elle ne declare pas", () => {
+    // ① LA REGLE : un geste joue sous un profil que l'ecran ne declare PAS
+    //    n'est pas une preuve de cette ligne. La mesure du 16.10 en trouve
+    //    huit, toutes des sondes U jouees en MASTER sur un ecran du seul
+    //    MITARBEITER (`ma-dokument`, `sakra-mappe`). Elles ne sont pas jetees
+    //    — elles prouvent que l'ecran marche — mais elles ne peignent plus la
+    //    ligne du Mitarbeiter en vert. Trois lignes `sm-r*` passent ainsi de
+    //    PASS a « nicht gespielt », et le taux de la maison descend de 90,9 a
+    //    90,5 : c'est la verite qui descend, pas la couverture.
+    const gestrichen = ZEILEN_NEU.filter((z) => z.fremdesProfil > 0 && z.result === "PASS")
+      .map((z) => `${z.anker} (declare ${z.profileDeklariert.join("/")}) vert sous ${z.fremdeProfile.join("/")}`);
+    expect(gestrichen, `verts portes par un profil non declare : ${gestrichen.slice(0, 6).join(" | ")}`).toEqual([]);
+    // ② ET ELLES SONT NOMMEES. Un geste ecarte en silence serait un chiffre
+    //    perdu : chaque ligne dit combien et par qui, et la somme les compte.
+    //    Ces huit sondes doivent se rejouer SOUS UN COMPTE MITARBEITER sur le
+    //    staging ; aucun banc local ne peut le faire, et aucune main ne doit
+    //    reecrire un registre de preuve pour le faire croire.
+    for (const z of ZEILEN_NEU.filter((x) => x.fremdesProfil > 0)) {
+      expect(z.fremdeProfile.length, `${z.anker} ecarte un geste sans nommer son profil`).toBeGreaterThan(0);
+      for (const f of z.fremdeProfile)
+        expect(z.profileDeklariert, `${z.anker} ecarte ${f}, qui est pourtant declare`).not.toContain(f);
+    }
+    expect(SUMME.fremdeProfilPaare, "les paires ecartees ne sont pas au registre")
+      .toBe(ZEILEN.reduce((a, z) => a + (z.fremdesProfil || 0), 0));
+  });
+
+  // ============================================================
+  //  16.10.2026 · BUGS-947 · JOSAN-V2-005, -011, -013 — LES QUATRE CHIFFRES
+  //  SE RECOMPTENT, ET AUCUN NE SE POSE A LA MAIN.
+  //
+  //  Un chiffre ecrit dans un registre sans clause qui le recompte est un
+  //  chiffre qu'une main peut poser. Celle-ci les reprend tous depuis les
+  //  lignes, et verifie l'ORDRE des trois taux : « la fonction marche » est
+  //  toujours le plus haut, « ce profil-la y a droit » vient apres, et « une
+  //  mesure du LAUF 4 le confirme » ferme la marche. Un registre ou cet ordre
+  //  s'inverserait aurait un taux faux quelque part.
+  // ============================================================
+  it("CHIFFRE 005 — ce que 90 % valent : combien de ces verts le LAUF 4 a-t-il revus, et combien contredit-il", () => {
+    expect(SUMME.passOhneLauf4, "les verts sans aucun PASS du LAUF 4 ne se recomptent pas").toBe(
+      LAUF4.zeilen.filter((z) => z.result === "PASS" && !SEITEN.some((s) => z[s] && z[s].stand === PASS)).length);
+    expect(SUMME.passBancFail, "les verts que le banc contredit ne se recomptent pas").toBe(
+      LAUF4.zeilen.filter((z) => z.result === "PASS" && z.banc && z.banc.stand === "FAIL").length);
+    // Le croisement est le constat, et il est ecrit : un vert que le banc
+    // contredit reste vert dans la colonne `result` (c'est l'histoire, dit le
+    // bloc `spalten`), mais il n'est plus comptabilise comme confirme.
+    expect(SUMME.passOhneLauf4 + (SUMME.pass - SUMME.passOhneLauf4)).toBe(SUMME.pass);
+    expect(SUMME.quoteLauf4, "le taux confirme par le LAUF 4 ne peut pas depasser celui des fonctions")
+      .toBeLessThanOrEqual(SUMME.quote);
+    // Et le registre DIT de quelle epoque vient `result`, sinon les deux
+    // chiffres se liraient comme une seule mesure.
+    expect(String(SPALTEN_SEITEN.result || ""), "la colonne result ne declare plus son epoque").toMatch(/08\.10\.2026/);
+  });
+
+  it("JOSAN-V2-010 — le registre dit l'age des preuves qui le colorent, et ce chiffre se recompte", () => {
+    const h = HERKUNFT_KAMPAGNE;
+    expect(h.dateien, "aucun fichier de preuve de la campagne lu").toBe(registerDateien(BEWEIS_DIR).length);
+    expect(h.gesten).toBe(GESTEN.length);
+    expect(h.ersterTag, "le premier jour de la campagne n'est pas lu").toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(h.letzterTag, "le dernier jour de la campagne n'est pas lu").toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(h.letzterTag >= h.ersterTag).toBe(true);
+    // Le dossier du LAUF 4 n'entre pas dans ce compte : c'est la meme regle
+    // que la clause 541, et elle se verifie ici aussi.
+    expect(registerDateien(BEWEIS_DIR).some((x) => x.includes(LAUF4_ORDNER))).toBe(false);
+    expect(h.ohneCommit).toBe(SUMME.gestenOhneCommit);
+    // Que le registre ECRIT porte ce bloc est verifie la ou il s'ecrit
+    // (describe ③) : ce banc-ci passe avant, et lirait le fichier d'hier.
+  });
+
+  it("R3-57 — les quatre colonnes de suite sont une ATTENTE du document, et leur desaccord avec le code est compte", () => {
+    // ① le registre DIT ce que ces colonnes sont. Sans cette phrase, « nicht
+    //    erwartet » se lit comme « mesure : pas de cloche », ce qu'elle n'est
+    //    pas : c'est « le mot cloche n'est pas dans la prose de la fiche ».
+    expect(String(SPALTEN_SEITEN.erwartungen || ""), "le registre ne dit pas d'ou viennent les quatre attentes")
+      .toMatch(/prose|motif de texte/);
+    expect(String(SPALTEN_SEITEN.erwartungen || "")).toMatch(/jamais une mesure/);
+    // ② les deux desaccords se recomptent depuis les lignes.
+    const erwartet = (v) => /erwartet/.test(String(v)) && !/nicht/.test(String(v));
+    let wider = 0, ohne = 0;
+    for (const z of LAUF4.zeilen)
+      for (const f of Object.keys(FOLGEN)) {
+        const stand = z.folgen && z.folgen[f] && z.folgen[f].banc ? z.folgen[f].banc.stand : null;
+        if (!erwartet(z[f]) && stand === PASS) wider++;
+        if (erwartet(z[f]) && stand === OHNE) ohne++;
+      }
+    expect(SUMME.erwartungWidersprochen).toBe(wider);
+    expect(SUMME.erwartungOhneObjekt).toBe(ohne);
+    // ③ le temoin : le desaccord EXISTE. Un jour ou il tomberait a zero, ce
+    //    serait une nouvelle a verifier (le motif a-t-il cesse de trouver ?),
+    //    pas un silence : la clause le dira en rougissant.
+    expect(SUMME.erwartungWidersprochen,
+      "plus aucun desaccord document/code : le motif de texte ne trouve plus rien").toBeGreaterThan(0);
+  });
+
+  it("R3-58 — un profil declare sur un ecran qu'aucune de ses portes n'ouvre est nomme, et il n'en nait pas de nouveau", () => {
+    // ① le compte du haut se recompte depuis le registre de la seconde source.
+    expect(SUMME.profilUnerreichbar).toBe(UNERREICHBAR.length);
+    // ② les dix connues sont nommees ici ; une paire NEUVE fait rougir.
+    //    Une paire corrigee dans schirme-nach-abbildung.json laisse vert :
+    //    la liste ne peut que rester ou maigrir, jamais grossir en silence.
+    const neue = UNERREICHBAR.filter((x) => !UNERREICHBAR_BEKANNT.includes(x));
+    expect(neue, `paires ecran x profil neuves, sans porte ouverte : ${neue.join(" | ")}`).toEqual([]);
+    // ③ et le temoin de la mesure : les trois exemptions ne doivent pas
+    //    avaler la mesure entiere. `menue` (vue « * ») sort, `bericht-eingang`
+    //    reste — si les deux sortaient, la clause ne mesurerait plus rien.
+    expect(UNERREICHBAR.some((x) => x.startsWith("bericht-eingang")),
+      "la paire temoin a disparu : la regle ou le registre a change").toBe(true);
+    expect(UNERREICHBAR.some((x) => x.startsWith("menue ")),
+      "le chrome de navigation n'est plus exempte").toBe(false);
+    // ④ trois noms de vue n'existent chez AUCUN profil : ce ne sont pas des
+    //    droits manquants, ce sont des noms faux, et ils se corrigent dans
+    //    schirme-nach-abbildung.json (hors de ce banc).
+    const alleSichten = new Set(Object.values(DISPO_ALLOW).flat());
+    const phantome = [...new Set(((ZWEITE && ZWEITE.schirme) || [])
+      .flatMap((s) => (s.tueren || []).map((x) => x.sicht))
+      .filter((v) => v && v !== "*" && !MA_SICHTEN.has(v) && !alleSichten.has(v)))].sort();
+    expect(phantome, `vues nommees par une porte et inconnues de tout profil : ${phantome.join(", ")}`)
+      .toEqual(["dateien", "gf", "kalender"]);
+  });
+
+  it("CHIFFRE 013 — un vert qui ne tient qu'a une ancre auto-declaree est compte comme tel", () => {
+    // ① la colonne ne peut pas se contredire : « auto-declare » veut dire
+    //    « aucun porteur n'a verifie quoi que ce soit », et rien d'autre.
+    const luege = ZEILEN.filter((z) => z.selbstErklaert && z.zusicherungen > 0).map((z) => z.anker);
+    expect(luege, `verts dits auto-declares qui portent pourtant des assertions : ${luege.slice(0, 6).join(", ")}`).toEqual([]);
+    const andersherum = ZEILEN.filter((z) => z.result === "PASS" && !z.selbstErklaert && z.zusicherungen === 0)
+      .filter((z) => z.gesten > 0).map((z) => z.anker);
+    expect(andersherum, `verts sans une assertion et non comptes : ${andersherum.slice(0, 6).join(", ")}`).toEqual([]);
+    // ② et le compte du haut se recompte depuis les lignes.
+    expect(SUMME.passOhneZusicherung).toBe(ZEILEN.filter((z) => z.selbstErklaert).length);
+    // ③ le temoin de la mesure : la campagne EN PORTE, de ces verts-la. Si ce
+    //    compte tombait a zero, ce serait une bonne nouvelle a verifier, pas
+    //    un silence a garder — la clause le dirait.
+    expect(SUMME.passOhneZusicherung, "aucun vert auto-declare : le canal des assertions a change de forme")
+      .toBeGreaterThan(0);
+  });
+
+  it("CHIFFRE 011 — une preuve qui ne nomme pas le code qu'elle mesurait est comptee", () => {
+    // Mesure du 16.10 : AUCUNE des 8 250 lignes de preuve de la campagne ne
+    // porte de commit, d'arbre ni de version. Le registre le dit en un
+    // chiffre au lieu de le laisser deviner. Le jour ou le joueur posera le
+    // champ (scripts/v10/schirm/proben/_vt2609-kampagne.mjs · gesteErgebnis),
+    // ce compte baissera tout seul : c'est la seule facon honnete de le
+    // faire baisser, et une main sur ce fichier ne peut pas le simuler.
+    expect(SUMME.gestenOhneCommit).toBe(GESTEN.filter((g) => !g.commit).length);
+    expect(SUMME.gestenOhneCommit).toBeLessThanOrEqual(SUMME.gesten);
+    // Un vert qui NOMME un commit doit le porter dans sa ligne : sans cela,
+    // le chiffre du haut et les lignes diraient deux choses.
+    const stumm = ZEILEN.filter((z) => z.result === "PASS" && !Array.isArray(z.gegenCommit)).map((z) => z.anker);
+    expect(stumm, `verts sans colonne de commit : ${stumm.slice(0, 6).join(", ")}`).toEqual([]);
+  });
+
+  it("CHIFFRE — « la fonction marche » et « ce profil y a droit » sont deux taux, et les deux sont ecrits", () => {
+    // ① la colonne ne se contredit pas : belegt veut dire que le profil
+    //    NOMME figure parmi ceux qui ont joue, et rien d'autre.
+    const luege = ZEILEN.filter((z) => z.profilBelegt !== undefined
+      && z.profilBelegt !== (z.profilGespielt || []).includes(z.profil)).map((z) => z.anker);
+    expect(luege, `profilBelegt contredit profilGespielt : ${luege.slice(0, 6).join(", ")}`).toEqual([]);
+    // ② les deux chiffres sont au registre, recomptables, et le second est le
+    //    plus bas : un vert joue par un autre profil ne compte pas deux fois.
+    expect(SUMME.profilBelegt + SUMME.profilUnbelegt, "le compte des verts ne se retrouve pas").toBe(SUMME.pass);
+    expect(SUMME.quoteProfil, "le taux par profil ne peut pas depasser le taux des fonctions").toBeLessThanOrEqual(SUMME.quote);
+    // ③ et la dette est NOMMEE : chaque vert qui n'est pas porte par son
+    //    propre profil dit qui l'a joue a sa place. Sans ce nom, la ligne
+    //    serait un vert anonyme, c'est-a-dire le defaut lui-meme.
+    const stumm = ZEILEN.filter((z) => z.result === "PASS" && z.profilBelegt === false
+      && (z.profilGespielt || []).length === 0).map((z) => z.anker);
+    expect(stumm, `verts sans aucun profil joue : ${stumm.slice(0, 6).join(", ")}`).toEqual([]);
   });
 
   it("GARDE 497 — une fonction laissée porte la clause 497 et son motif, existe, et n'est pas PASS", () => {
@@ -717,6 +1332,38 @@ describe("SEITEN-ABDECKUNG · ce que Result vaut", () => {
       expect(String(z.brauchtStaging.motif || "").length).toBeGreaterThan(10);
     }
   });
+
+  // ============================================================
+  //  16.10.2026 · BUGS-947 · R3-56 — « ELLE NE PEUT PAS SE FAIRE » SE VERIFIE
+  //  AUSSI DANS LE DOSSIER QUE LE LECTEUR DE LA CAMPAGNE IGNORE.
+  //
+  //  Les deux gardes 497 et 500 refusent deja une declaration posee sur une
+  //  ligne DEJA VERTE (`SCHON_PASS`, `STAGING_SCHON_PASS`). Mais elles
+  //  regardent `result`, qui vient du lecteur de la campagne, et ce lecteur
+  //  EXCLUT volontairement le dossier LAUF-4 (clause 541 : « une preuve du
+  //  LAUF 4 ne colore pas l'histoire »). Une recette declaree injouable et
+  //  pourtant JOUEE ET PASSEE au LAUF 4 passait donc entre les deux.
+  //
+  //  C'est exactement la verification que le constat demande : « que le banc
+  //  verifie, pour chaque laissee, qu'elle ne peut vraiment pas se faire ».
+  //  Mesure du 16.10 : ZERO des 11 laissees et ZERO des 42 « braucht
+  //  Staging » ne porte de PASS au LAUF 4 — les deux listes sont donc
+  //  honnetes au regard de TOUTES les preuves du depot, et plus seulement de
+  //  celles que leur propre lecteur veut bien voir.
+  // ============================================================
+  it("GARDE 497/500 — une recette declaree injouable n'a pas de PASS, pas meme au LAUF 4", () => {
+    const l4 = new Set();
+    for (const s of SEITEN)
+      for (const z of BEWEISE[s].letzte)
+        if (z.stand === PASS) for (const a of z.be || []) l4.add(String(a));
+    // Le temoin de la mesure : le dossier du LAUF 4 porte bien des PASS
+    // ancres, sinon cette garde serait verte parce qu'elle ne lit rien.
+    expect(l4.size, "aucun PASS ancre au LAUF 4 : la garde ne mesurerait rien").toBeGreaterThan(0);
+    const aus = (AUSGELASSEN.ausgelassen || []).filter((x) => l4.has(x.anker)).map((x) => x.anker);
+    expect(aus, `laissee(s) 497 pourtant PASS au LAUF 4 : ${aus.join(", ")}`).toEqual([]);
+    const st = (STAGING.brauchtStaging || []).filter((x) => l4.has(x.anker)).map((x) => x.anker);
+    expect(st, `« braucht Staging » pourtant PASS au LAUF 4 : ${st.join(", ")}`).toEqual([]);
+  });
 });
 
 // ------------------------------------------------------------
@@ -755,6 +1402,9 @@ describe("SEITEN-ABDECKUNG · le registre", () => {
       // 13.10.2026 — d'ou vient ce qu'on lit (meme bloc que le Gate Sweep) :
       // le lecteur, SON empreinte, la fenetre lue et ce qui a ete lu.
       herkunft: herkunftVon(BEWEISE),
+      // JOSAN-V2-010 : l'age des preuves du COTE CAMPAGNE, celles qui donnent
+      // la colonne `result` et donc le taux du haut.
+      herkunftKampagne: HERKUNFT_KAMPAGNE,
       zeilen: LAUF4.zeilen,
     };
     const sansDatum = (o) => JSON.stringify({ ...o, erzeugtAm: null });
@@ -762,7 +1412,13 @@ describe("SEITEN-ABDECKUNG · le registre", () => {
     if (alt && sansDatum(alt) === sansDatum(neu)) return expect(alt.zeilen.length).toBe(ZEILEN.length);
     mkdirSync(dirname(ZIEL), { recursive: true });
     writeFileSync(ZIEL, alsJson(neu, ["zeilen"]), "utf8");
-    expect(JSON.parse(readFileSync(ZIEL, "utf8")).zeilen.length).toBe(ZEILEN.length);
+    const nachher = JSON.parse(readFileSync(ZIEL, "utf8"));
+    expect(nachher.zeilen.length).toBe(ZEILEN.length);
+    // JOSAN-V2-010 : l'age des preuves est DANS le fichier, pas seulement
+    // dans ce banc — l'ecran et le lecteur n'ont que le fichier.
+    expect(nachher.herkunftKampagne, "le registre ecrit ne dit pas l'age de ses preuves").toBeTruthy();
+    expect(nachher.herkunftKampagne.letzterTag).toBe(HERKUNFT_KAMPAGNE.letzterTag);
+    expect(nachher.herkunftKampagne.ohneCommit).toBe(SUMME.gestenOhneCommit);
   });
 
   it("le témoin ne porte aucune moitié d'émoji : Vite refuse « \\ud83d » seul et l'app ne se charge plus", () => {

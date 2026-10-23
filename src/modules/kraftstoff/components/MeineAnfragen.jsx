@@ -44,6 +44,31 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
   const [ocrLaeuft, setOcrLaeuft] = useState(false);
   const [busy, setBusy] = useState(false);
   const ref = useRef();
+  // BUGS-947 S148-3 / S148-7 : le numero de la derniere lecture OCR lancee.
+  const ocrLauf = useRef(0);
+  // ============================================================
+  //  BUGS-947 S149-1 — LES OCTETS QUE PERSONNE NE RECLAMAIT PLUS.
+  //
+  //  Chaque tentative d envoi frappait un `uid()` NEUF par ticket et posait
+  //  les octets AVANT l appel a la porte. Si la porte refusait (mois ferme,
+  //  droit retire, reseau), l homme recliquait : une seconde serie d octets
+  //  partait sous de nouveaux ids, et la premiere restait dans le magasin
+  //  sans un Beleg qui la nomme — invisible, introuvable, ineffacable.
+  //
+  //  Les ids suivent donc la regle de la clef d envoi : frappes au premier
+  //  essai, GARDES tant que l envoi n a pas abouti, reposes au succes. Le
+  //  second essai reecrit les MEMES octets au MEME endroit. Ils retombent
+  //  aussi des que le jeu de fichiers change — d autres fichiers sont un
+  //  autre envoi.
+  // ============================================================
+  const dateiIdsRef = useRef(null);
+  const dateiIds = (anzahl) => {
+    const g = dateiIdsRef.current;
+    if (g && g.length === anzahl) return g;
+    const neu = Array.from({ length: anzahl }, () => uid());
+    dateiIdsRef.current = neu;
+    return neu;
+  };
   // Baustellen servies par cette Tankfüllung (Wortlaut 19.07) : proposées depuis
   // l'Anfrage (multi-Baustelle) ; le MA coche celles réellement servies + trajet réel.
   const belegOpt = (Array.isArray(anfrage.baustellen) && anfrage.baustellen.filter((b) => b.schichtId).length)
@@ -61,11 +86,27 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
       const neue = [];
       for (const f of files) neue.push(await prepFile(f, 1600));
       const alle = [...fotos, ...neue];
+      // BUGS-947 S149-1 : d autres fichiers sont un autre envoi.
+      dateiIdsRef.current = null;
       setFotos(alle); setOcr(null); setTickets([]); setUngelesen([]); setOcrLaeuft(true);
+      // ============================================================
+      //  BUGS-947 S148-7 — LA LECTURE QUI REVIENT EN DERNIER GAGNAIT.
+      //
+      //  Chaque ajout de fichier relance une lecture OCR, et RIEN ne disait
+      //  laquelle etait la plus recente : une lecture lancee sur deux tickets,
+      //  plus lente, ecrasait en arrivant la lecture des QUATRE. Les valeurs
+      //  perimees — `ocr`, `tickets`, `ungelesen` — partaient ensuite AVEC le
+      //  Beleg (`ocrBetrag`, `ocrTickets`), et le gestionnaire comparait le
+      //  montant saisi a la somme d un autre jeu de tickets.
+      //
+      //  Un compteur de course : seule la derniere lancee a le droit d ecrire.
+      // ============================================================
+      const n = ++ocrLauf.current;
       // OCR en arrière-plan (tesseract.js + pdfjs lazy) — chaque fichier,
       // chaque page, chaque ticket est lu (Bloc 16) ; la SOMME fait le
       // Vorschlag, JAMAIS substituée à la saisie du MA.
       erkenneDateien(alle).then((r) => {
+        if (n !== ocrLauf.current) return;
         setOcr(r.summe); setTickets(r.tickets); setUngelesen(r.nichtGelesen || []); setOcrLaeuft(false); });
     } catch (err) { toast && toast(err.message, "err"); }
   };
@@ -77,8 +118,8 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
     try {
       // Tous les tickets sont sauvés — le premier porte l'id historique,
       // les suivants voyagent dans dateiIds (multi-PDF du Bloc 4.2).
-      const ids = [];
-      for (const f of fotos) { const id = uid(); await saveFile(id, f); ids.push(id); }
+      const ids = dateiIds(fotos.length);
+      for (let i = 0; i < fotos.length; i++) await saveFile(ids[i], fotos[i]);
       const r = await onEinreichen({
         transaktionId: anfrage.transaktion.id,
         dateiId: ids[0] || null, dateiIds: ids.slice(1),
@@ -92,6 +133,7 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
         baustellen: belegOpt.filter((o) => served.has(o.schichtId)),
         trajektReal: trajekt, kmStand,
       });
+      dateiIdsRef.current = null;
       const diff = r && r.differenz != null ? r.differenz : belegDifferenz(b, anfrage.transaktion.betrag);
       toast && toast(diff < 0
         ? `${tt("Beleg gesendet")} — ${tt("Differenz")} ${euro(diff)} ${tt("wird deinem Konto belastet")}`
@@ -206,10 +248,41 @@ function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
   const [ocrLaeuft, setOcrLaeuft] = useState(false);
   const [busy, setBusy] = useState(false);
   const ref = useRef();
+  // BUGS-947 S148-3 / S148-7 : le numero de la derniere lecture OCR lancee.
+  const ocrLauf = useRef(0);
+  // ============================================================
+  //  BUGS-947 S148-5 — LES OCTETS QUE PERSONNE NE RECLAMAIT PLUS.
+  //
+  //  Chaque tentative d envoi frappait un `uid()` NEUF par ticket et posait
+  //  les octets AVANT l appel a la porte. Si la porte refusait (mois ferme,
+  //  droit retire, reseau), l homme recliquait : une seconde serie d octets
+  //  partait sous de nouveaux ids, et la premiere restait dans le magasin
+  //  sans un Beleg qui la nomme — invisible, introuvable, ineffacable.
+  //
+  //  Les ids suivent donc la regle de la clef d envoi : frappes au premier
+  //  essai, GARDES tant que l envoi n a pas abouti, reposes au succes. Le
+  //  second essai reecrit les MEMES octets au MEME endroit. Ils retombent
+  //  aussi des que le jeu de fichiers change — d autres fichiers sont un
+  //  autre envoi.
+  // ============================================================
+  const dateiIdsRef = useRef(null);
+  const dateiIds = (anzahl) => {
+    const g = dateiIdsRef.current;
+    if (g && g.length === anzahl) return g;
+    const neu = Array.from({ length: anzahl }, () => uid());
+    dateiIdsRef.current = neu;
+    return neu;
+  };
 
+  // BUGS-947 S148-3 : meme course qu en S148-7, sur l autre formulaire. Une
+  // lecture plus ancienne qui finit en dernier ecrasait `ocr`/`tickets` pour
+  // le jeu de fichiers COURANT, et ces valeurs perimees partaient avec le
+  // Beleg nachgereicht. Seule la derniere lecture lancee ecrit.
   const lesen = (liste) => {
     setOcr(null); setTickets([]); setUngelesen([]); setOcrLaeuft(true);
+    const n = ++ocrLauf.current;
     erkenneDateien(liste).then((r) => {
+      if (n !== ocrLauf.current) return;
       setOcr(r.summe); setTickets(r.tickets); setUngelesen(r.nichtGelesen || []); setOcrLaeuft(false); });
   };
 
@@ -221,11 +294,14 @@ function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
       const neue = [];
       for (const f of files) neue.push(await prepFile(f, 1600));
       const alle = [...fotos, ...neue];
+      // BUGS-947 S148-5 : d autres fichiers sont un autre envoi.
+      dateiIdsRef.current = null;
       setFotos(alle); lesen(alle);
     } catch (err) { toast && toast(err.message, "err"); }
   };
 
   const zuruecksetzen = () => {
+    dateiIdsRef.current = null;
     setOffen(false); setFotos([]); setBetrag("");
     setOcr(null); setTickets([]); setUngelesen([]); setOcrLaeuft(false);
   };
@@ -236,8 +312,8 @@ function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
     if (!(b >= 0)) { toast && toast(tt("Betrag angeben"), "warn"); return; }
     setBusy(true);
     try {
-      const ids = [];
-      for (const f of fotos) { const id = uid(); await saveFile(id, f); ids.push(id); }
+      const ids = dateiIds(fotos.length);
+      for (let i = 0; i < fotos.length; i++) await saveFile(ids[i], fotos[i]);
       const r = await onErgaenzen({
         transaktionId: anfrage.transaktion.id,
         dateiId: ids[0], dateiIds: ids.slice(1),
@@ -428,9 +504,15 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
                 {(a.beleg.dateien && a.beleg.dateien.length ? a.beleg.dateien : [a.beleg.dateiId].filter(Boolean))
                   .map((id, i) => (
                     <button key={id} className="linkbtn" style={{ marginLeft: 6 }} onClick={async () => {
-                      const f = await getFile(id);
-                      if (f && f.data) downloadDataUrl(f.name || `Beleg-${i + 1}`, f.data);
-                      else toast && toast(tt("Datei nicht gefunden"), "err");
+                      // BUGS-947 S148-6 : un `onClick` async dont le corps
+                      // rejette ne dit RIEN — le rejet part dans le vide et
+                      // le bouton ne bouge pas. L homme reclique sur une
+                      // piece qui ne s ouvrira pas, sans savoir pourquoi.
+                      try {
+                        const f = await getFile(id);
+                        if (f && f.data) downloadDataUrl(f.name || `Beleg-${i + 1}`, f.data);
+                        else toast && toast(tt("Datei nicht gefunden"), "err");
+                      } catch (e) { toast && toast(tt(e && e.message ? e.message : "Datei nicht gefunden"), "err"); }
                     }}>📎 {i + 1}</button>))}
                 {a.beleg.ocrBetrag != null && <span className="kf-ocr"> · 🔍 {tt("Erkannt:")} {euro(a.beleg.ocrBetrag)}</span>}
                 {belegDifferenz(a.beleg.belegBetrag, a.beleg.betragGesendet) < 0 &&

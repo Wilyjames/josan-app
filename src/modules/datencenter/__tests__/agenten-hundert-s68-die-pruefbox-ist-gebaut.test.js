@@ -82,9 +82,27 @@ describe("S68 ② — le Datencenter ouvre la boîte, et relit le stand à chaqu
   });
 
   it("la boîte est montée sur la pièce RELUE, jamais sur la photo du clic", () => {
-    // Un collègue peut avoir écrit entre-temps : la boîte relit `dz.sichtbar`.
+    // Un collègue peut avoir écrit entre-temps : la boîte RELIT la liste du
+    // hook, elle ne se monte pas sur l'objet capturé au clic.
+    //
+    // 16.10.2026 · BUGS-947 S102-8 — la liste relue était `dz.sichtbar`, qui
+    // porte le filtre de la SOUS-CHAÎNE du champ de recherche. Une pièce
+    // trouvée par le TEXTE seul (WORTLAUT 455 : la table part de
+    // `sichtbarOhneSuche`) n'y figure pas : la boîte retombait justement sur
+    // la photo du clic, c'est-à-dire sur ce que ce banc interdit. Elle relit
+    // `dz.meine`, la liste du DROIT — aussi vivante (même source de données,
+    // même rendu), sans le filtre de recherche, et le voile de n°468 y tient
+    // (hooks.js : `nurMeineKategorien` / `nurSichtbareKategorien`).
+    //
+    // CE QUE LE BANC GARDE, inchangé : la lecture est une RECHERCHE dans une
+    // liste du hook, par l'identifiant du clic, et la photo n'est qu'un
+    // dernier recours.
     expect(VUE).toContain('import DokumentPruefDialog from "./DokumentPruefDialog.jsx"');
-    expect(VUE).toContain("dok={dz.sichtbar.find((x) => x.id === pruefen.id) || pruefen}");
+    expect(VUE).toContain("dok={dz.meine.find((x) => x.id === pruefen.id) || pruefen}");
+    // La photo du clic ne sert QUE de repli : elle n'est jamais la source.
+    expect(VUE).not.toContain("dok={pruefen}");
+    // Et la liste relue n'est pas celle que la recherche rétrécit.
+    expect(VUE).not.toContain("dz.sichtbar.find((x) => x.id === pruefen.id)");
   });
 
   it("les deux gestes de la boîte repartent vers les portes du module, pas vers un calcul d'écran", () => {

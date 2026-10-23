@@ -68,7 +68,7 @@ describe("① six portes de `buero.js` déclarent le même défaut `rolle = null
     const portes = [...SRC.matchAll(/async (\w+)\(([^)]*)\)/g)]
       .filter((m) => /rolle = null/.test(m[2])).map((m) => m[1]).sort();
     expect(portes).toEqual(["bearbeiten", "loeschen", "monatOeffnen",
-      "monatSchliessen", "pruefungAufheben", "wiederherstellen"]);
+      "monatSchliessen", "pruefen", "pruefungAufheben", "wiederherstellen"]); // 16.10 BUGS-947 : `pruefen` a gagne rolle (L12)
   });
 });
 
@@ -113,7 +113,7 @@ describe("③ deux portes écrivent sans rôle : le contrôle est sauté", () =>
 
   it("la forme du saut est bien `rolle !== null`, lue dans la source", () => {
     const sauts = [...SRC.matchAll(/if \(rolle !== null && !darfSchreiben\("buero", rolle, schreibRechte\)\)/g)];
-    expect(sauts.length, "deux portes, deux sauts").toBe(2);
+    expect(sauts.length, "trois portes, trois sauts").toBe(3); // 16.10 BUGS-947 : `pruefen` (L12) porte le meme saut que ses deux soeurs
   });
 });
 

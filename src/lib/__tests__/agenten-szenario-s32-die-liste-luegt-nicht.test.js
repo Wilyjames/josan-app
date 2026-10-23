@@ -35,6 +35,7 @@
 //      l'utilisateur parlent les six langues ».
 // ============================================================
 import { describe, expect, it } from "vitest";
+import { bisElementende } from "../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -194,7 +195,7 @@ describe("S32 ④ l'écran lui-même — la ligne qui mentait, le bouton qui men
     // littérale ne peut pas se décomposer ainsi.
     const inert = APP.indexOf('if(stand.st==="unbekannt"||stand.st==="ohne_mail")');
     expect(inert, "l'état inerte existe dans l'écran").toBeGreaterThan(0);
-    expect(APP.slice(inert, inert + 320), "et dans cet état le bouton reste en place, inerte")
+    expect(bisElementende(APP, inert), "et dans cet état le bouton reste en place, inerte")
       .toContain("disabled");
     expect(APP, "l'ancienne condition fourre-tout a disparu")
       .not.toContain("disabled={!m.email||busyK===m.id||!!kontenFehler}");

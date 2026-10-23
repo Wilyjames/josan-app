@@ -140,9 +140,20 @@ const rolleFehler = (rolle, schreibRechte) => (!rolle
 // 03.09.2026 (R05) : le mois où l'on est — le mois par défaut d'une condition
 // de Bürolohn posée sans mois nommé. Même définition qu'`abschluss/
 // repository.js#laufenderMonat` : une seule façon de dire « maintenant ».
+// BUGS-947 · S161-5 — ce mois-là se lisait dans le fuseau DU POSTE
+// (`getFullYear`/`getMonth`). Sur un appareil hors d'Allemagne, la nuit du
+// changement de mois, une condition de Bürolohn posée sans mois nommé
+// atterrissait dans le mois d'à côté — et une condition décide d'un taux
+// horaire. Une frontière de mois ne se franchit pas à cause d'un fuseau :
+// `Intl`, l'étalon n°252 de la maison, jamais un décalage écrit à la main
+// (l'heure d'été se déplace). « en-CA » rend « AAAA-MM-JJ ».
+const BERLIN_MONAT_FMT = new Intl.DateTimeFormat("en-CA",
+  { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit" });
 const laufenderMonat = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  const p = {};
+  for (const t of BERLIN_MONAT_FMT.formatToParts(new Date()))
+    if (t.type !== "literal") p[t.type] = t.value;
+  return `${p.year}-${p.month}`;
 };
 
 // Bloc 15 : un mois clôturé n'accepte plus AUCUNE écriture Büro.
@@ -250,6 +261,54 @@ const _roh = {
     const gleicherRuf = ruf && alt.find((e) => e && e.clientRequestId === ruf);
     if (gleicherRuf) return gleicherRuf;
     if (ruf) ein.clientRequestId = ruf;
+    // ============================================================
+    //  16.10.2026 · BUGS-947 — LE REJEU DE L'APPELANT QUI NE FRAPPE AUCUNE
+    //  CLEF. Faux vert nomme par L15 : le registre declare cette porte VERTE
+    //  sur DOUBLE CLICK en citant le verrou de la Freigabe
+    //  (`if (sperre) throw new Error(sperre)`) — or ce verrou rend LA MEME
+    //  chose aux deux clics, il ne distingue pas un rejeu d'une saisie. La
+    //  vraie garde est celle du dessus, et `didem-13` ⑦ MESURE sa limite :
+    //  « sans clef d'emetteur, deux saisies font encore 8 heures ». Les deux
+    //  ecrans de la maison frappent bien leur clef, mais la porte est publique
+    //  et la paie ne peut pas dependre de la politesse de l'appelant.
+    //
+    //  POURQUOI SEULEMENT QUAND IL N'Y A PAS DE CLEF, et c'est le point :
+    //  `didem-13` ⑥ exige l'inverse pour un appelant qui en frappe une —
+    //  « un homme peut faire deux creneaux de bureau le meme jour …
+    //  deux envois = deux clefs = deux lignes » — et il le mesure avec un
+    //  contenu IDENTIQUE (meme 08:00-12:00, meme notiz, deux clefs). Une
+    //  garde de contenu posee sur TOUS les appelants refuserait donc une
+    //  saisie LEGITIME et casserait cette garantie-la. Quand l'emetteur
+    //  frappe sa clef, il prend l'identite du geste a sa charge : deux clefs
+    //  valent deux gestes, et on ne le contredit pas. Quand il n'en frappe
+    //  aucune, il ne nous donne RIEN pour reconnaitre son geste : le seul
+    //  indice qui reste est le contenu, dans une fenetre courte.
+    //
+    //  EGALITE DE CONTENU, ENTIERE : meme homme, meme jour, memes heures
+    //  nettes, memes bornes, meme notiz, meme source. Un seul champ qui
+    //  differe est une saisie differente et passe. La fenetre est d'UNE
+    //  MINUTE, comparee sur des INSTANTS absolus (`Date.parse`), donc le
+    //  verdict ne depend d'aucun fuseau. Une ligne jetee a la corbeille ne
+    //  bloque rien : la ressaisir est une decision, pas un rejeu.
+    //  Et comme la garde du dessus, elle REND la ligne deja ecrite — sans
+    //  erreur a l'appelant, sans seconde ligne, sans seconde trace.
+    // ============================================================
+    if (!ruf) {
+      const jetztMs = Date.parse(ein.ts);
+      const wie = (x) => String(x == null ? "" : x).trim();
+      const gleicherInhalt = Number.isFinite(jetztMs) && alt.find((e) => {
+        if (!e || e.geloescht) return false;
+        if (e.clientRequestId) return false;
+        const dann = Date.parse(e.ts);
+        if (!Number.isFinite(dann) || Math.abs(jetztMs - dann) > 60000) return false;
+        return e.maId === maId && e.datum === datum
+          && +e.stunden === net
+          && wie(e.von) === wie(von) && wie(e.bis) === wie(bis)
+          && wie(e.notiz) === wie(notiz)
+          && (e.quelle == null ? null : e.quelle) === (quelle == null ? null : quelle);
+      });
+      if (gleicherInhalt) return gleicherInhalt;
+    }
     await sSet(BUERO_KEY, [...alt, ein]);
     await logEreignis({ domaene: "lohn", aktion: "buero_erfasst", akteur: ein.akteur,
       ref: `${maId}|${datum}`, details: { stunden: net, notiz } });
@@ -341,6 +400,15 @@ const _roh = {
     // mois d'arrivée AUTANT que dans son mois de départ : les deux doivent
     // être ouverts, sinon un mois clos se ferait modifier par la bande.
     const neuDatum = datum != null && String(datum).trim() ? String(datum).trim() : e.datum;
+    // BUGS-947 · S161-7 — UNE DATE ILLISIBLE PASSAIT LES DEUX VERROUS ET
+    // SORTAIT LA LIGNE DE TOUS LES MOIS. `neuDatum` n'était que `trim()` :
+    // « 1.2.26 » donne le mois « 1.2.26 », que `wennOffen` ne reconnaît pas
+    // (aucun enregistrement de clôture à ce nom) et que `freigabeSperre`
+    // ignore. Les deux gardes répondaient donc OUI, la ligne était écrite…
+    // et plus aucun mois ne la trouvait : ses heures disparaître de la paie
+    // sans un mot. Une date se nomme comme la maison la nomme.
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(neuDatum))
+      throw new Error(tt("Datum ungültig"));
     await wennOffen(String(e.datum).slice(0, 7));
     if (String(neuDatum).slice(0, 7) !== String(e.datum).slice(0, 7))
       await wennOffen(String(neuDatum).slice(0, 7));
@@ -382,7 +450,13 @@ const _roh = {
         id: `buero-bearbeitet:${e.id}:${jetzt}`,
         titel: tt("Büro-Stunden korrigiert"),
         text: `${e.datum} · ${e.stunden} h → ${neu.datum} · ${net} h — ${neu.korrigiert.grund}`,
-        ziel: { view: "lohn" } });
+        // BUGS-947 · R1-4 — `view: "lohn"` N'EXISTE PAS POUR UN SALARIÉ. Cette
+        // cloche part à `ma:<id>` : l'application du Mitarbeiter n'a pas de vue
+        // Lohn, et le lien ne menait nulle part. Les deux cloches voisines de
+        // ce même fichier (`pruefen`, `monatPruefen`) visent déjà
+        // `tab: "stunden"`, « l'onglet que l'application Mitarbeiter connaît » :
+        // on vise le même, puisqu'il s'agit des mêmes heures.
+        ziel: { tab: "stunden" } });
     } catch (err) { console.warn("[buero]", err); }
     try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
     return neu;
@@ -390,7 +464,7 @@ const _roh = {
 
   // ---------- Bloc 15 : « saisir, corriger, VALIDER les heures » ----------
   /** La validation du Lohn-Managers — seules les heures VALIDÉES font foi. */
-  async pruefen(id, akteur) {
+  async pruefen(id, akteur, rolle = null, schreibRechte = null) {
     // Même défaut, même réparation que `eintragen` : lire `alle()` pour que
     // la corbeille traverse l'écriture, et garder EXPLICITEMENT la question
     // que `liste()` posait en silence (une ligne jetée ne se valide pas) —
@@ -398,7 +472,28 @@ const _roh = {
     const alt = await _roh.alle();
     const e = alt.find((x) => x.id === id && !x.geloescht);
     if (!e) throw new Error("Eintrag nicht gefunden");
+    // BUGS-947 · S161-8 — LA VALIDATION N'AVAIT QU'UN SEUL DES TROIS VERROUS.
+    // Elle est le geste qui FAIT COMPTER ces heures pour la paie (« seules
+    // les heures VALIDÉES font foi », Bloc 15) : c'est de l'argent. Elle ne
+    // demandait que `wennOffen` — le mois clos —, là où `bearbeiten`, sa
+    // voisine, en demande TROIS : le profil, le mois clos et la Freigabe.
+    //
+    //  ① LE PROFIL, selon l'idiome déjà écrit dans ce fichier
+    //    (`loeschen` l.269, `wiederherstellen` l.295) : facultatif, et quand
+    //    l'écran le nomme, il tranche. Quinze appelants de la maison passent
+    //    encore `(id, akteur)` ; une garde inconditionnelle les refuserait
+    //    tous et ne dirait rien de vrai sur eux.
+    //  ② LA FREIGABE : une fois la paie de cet homme LIBÉRÉE sur ce mois, le
+    //    chiffre annoncé au salarié ne bouge plus — et valider des heures
+    //    jusque-là non validées les fait entrer dans ce chiffre. Même
+    //    autorité unique que partout ailleurs (`lohnRepository.freigabeSperre`),
+    //    jamais une règle rejouée ici.
+    if (rolle !== null && !darfSchreiben("buero", rolle, schreibRechte))
+      throw new Error(`${tt("Nur")} ${schreibRollen("buero", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("dürfen Büro-Stunden erfassen")}`);
     await wennOffen(String(e.datum).slice(0, 7));
+    const sperre = await lohnRepository.freigabeSperre({
+      monat: String(e.datum).slice(0, 7), mitarbeiterId: e.maId });
+    if (sperre) throw new Error(sperre);
     const neu = { ...e, geprueft: { von: akteur || "Lohnbüro", ts: new Date().toISOString() } };
     await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));
     await logEreignis({ domaene: "lohn", aktion: "buero_geprueft", akteur: neu.geprueft.von,
@@ -518,7 +613,7 @@ const _roh = {
         id: `buero-pruefung-aufgehoben:${e.id}`,
         titel: tt("Entscheidung zurückgenommen") + " — " + tt("Büro-Stunden"),
         text: `${e.datum} · ${e.stunden} h — ${neu.gepruefetZurueck.grund}`,
-        ziel: { view: "lohn" } });
+        ziel: { tab: "stunden" } });   // R1-4 : même correction, mêmes heures
     } catch (err) { console.warn("[buero]", err); }
     try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
     return neu;
@@ -755,7 +850,10 @@ const _roh = {
     };
     await sSet(BUERO_ABSCHLUSS_KEY, { ...alt, [monat]: rec });
     await logEreignis({ domaene: "lohn", aktion: "buero_monat_geoeffnet",
-      akteur: rec.wiedergeoeffnetVon, ref: monat, details: { grund: rec.wiedergeoeffnetGrund } });
+      // 18.10.2026 · train 4 — le motif exigé (l.842) voyage au premier étage
+      // de la ligne, là où la colonne Grund du Verlauf le relit.
+      akteur: rec.wiedergeoeffnetVon, ref: monat, grund: rec.wiedergeoeffnetGrund,
+      details: { grund: rec.wiedergeoeffnetGrund } });
     // 23.09.2026 (Gate Sweep ⑩) — LA CLÔTURE SONNAIT, LA RÉOUVERTURE SE
     // TAISAIT. La Geschäftsführung et la Lohnbuchhaltung ont reçu « Büromonat
     // geschlossen » (décision 29) : sans seconde cloche, elles tenaient pour

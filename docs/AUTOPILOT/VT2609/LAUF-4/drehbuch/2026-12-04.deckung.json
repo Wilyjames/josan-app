@@ -1055,7 +1055,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben"
+    "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben"
    },
    "deckt": [
     "ansicht:abweichungen",
@@ -1064,7 +1064,7 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Fuhrpark essaie nichtkonformitaetenRepository.sofortmassnahme depuis « Abweichungen & Maßnahmen » : refusé.",
+   "text": "Fuhrpark essaie nichtkonformitaetenRepository.sofortmassnahme depuis « Abweichungen & Maßnahmen » : refusé. (18.10.2026 : la porte vit dans le domaine « Maßnahmen zu Nichtkonformitäten erfassen & melden », decision Q4/train 4 ; le refus porte son label)",
    "rezept": {
     "anker": [
      "nk.geste.sofort"

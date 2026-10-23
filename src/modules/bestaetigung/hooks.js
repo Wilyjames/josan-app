@@ -9,7 +9,7 @@
 //    · Dispo: useBestaetigung(week) — lecture seule (couleurs Wochenboard,
 //             bilan « règle verte »).
 // ============================================================
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { bestaetigungRepository, rueckRepository } from "./repository.js";
@@ -24,8 +24,36 @@ import {
   neueSeitBestaetigung, faelligeVon, nichtBestaetigbareTage,
 } from "./logic.js";
 
+// ------------------------------------------------------------
+//  16.10.2026 · BUGS-947 S096-7 — DEUX LISTES LISAIENT L'HEURE, ET RIEN NE
+//  LES RECALCULAIT QUAND ELLE PASSAIT.
+//
+//  `faelligeVon` et `nichtBestaetigbareTage` prennent `new Date()` par défaut :
+//  elles décident si la Schicht est déjà terminée, donc si le Mitarbeiter peut
+//  encore la confirmer lui-même. Le `useMemo` qui les appelle ne dépendait que
+//  de `tag`, `statusMap`, `isLoading` et `name` : une fois l'heure de fin
+//  passée, l'écran gardait son compteur et son bouton jusqu'au prochain
+//  refetch. La porte, elle, rejuge avec la même règle (`befehle.js`) — l'écran
+//  promettait donc un geste que le magasin refuse.
+//
+//  Un battement d'une minute suffit : c'est la finesse de la règle (une heure
+//  de fin s'écrit en minutes), et il ne réveille qu'un recalcul pur.
+// ------------------------------------------------------------
+// 16.10.2026 · BUGS-947 (apres-train) — EXPORTE, parce que le meme defaut
+// vivait encore dans `UnbestaetigtBoard`. Un second batteur copie aurait
+// donne deux horloges a un seul ecran : celui-ci est le seul.
+export function useMinutenTakt() {
+  const [minute, setMinute] = useState(() => Math.floor(Date.now() / 60000));
+  useEffect(() => {
+    const id = setInterval(() => setMinute(Math.floor(Date.now() / 60000)), 60000);
+    return () => clearInterval(id);
+  }, []);
+  return minute;
+}
+
 export function useBestaetigung(week, name, { onLegacy } = {}) {
   const tag = (week && week.tag) || null;
+  const minute = useMinutenTakt();
   const q = useQuery({
     queryKey: ["bestaetigung", tag || "?"],
     queryFn: () => bestaetigungRepository.list(tag),
@@ -98,8 +126,9 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
       antworten, wocheBestaetigen, refresh,
     };
     // tag + statusMap résument week/données ; onLegacy est stable côté appelant.
+    // `minute` (S096-7) : `faellige` et `nichtBestaetigbar` lisent l'heure.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tag, statusMap, q.isLoading, name]);
+  }, [tag, statusMap, q.isLoading, name, minute]);
 }
 
 // ============================================================
@@ -124,10 +153,10 @@ export function useUnbestaetigt(week, { waState } = {}) {
   );
 
   return useMemo(() => {
-    const refresh = () => {
-      queryClient.invalidateQueries({ queryKey: ["unbestaetigt", tag || "?"] });
-      queryClient.invalidateQueries({ queryKey: ["bestaetigung", tag || "?"] });
-    };
+    const refresh = () => Promise.all([   // SIM5 (revue O4 ⑥) : attendable — le bouton ne se rouvre qu'après la relecture
+      queryClient.invalidateQueries({ queryKey: ["unbestaetigt", tag || "?"] }),
+      queryClient.invalidateQueries({ queryKey: ["bestaetigung", tag || "?"] }),
+    ]);
     const offeneRueck = daten.rueck.filter((r) => r.st === "offen");
     const offeneFaelle = daten.faelle.filter((f) => f.status === "offen");
     return {

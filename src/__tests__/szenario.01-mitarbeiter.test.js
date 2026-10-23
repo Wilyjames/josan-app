@@ -232,7 +232,7 @@ describe("Szenario 1A — Mitarbeiter : sa semaine entière, seule", () => {
     expect(hatGelesen(lesungen, an.id, ANNA.id), "⑱ sa lecture doit être enregistrée").toBe(true);
 
     // ⑳ accusé de réception du matériel
-    const art = await materialRepository.inventarSpeichern({ name: "ATWS-Signalgeber", bestand: 5, kategorie: "ATWS" });
+    const art = await materialRepository.inventarSpeichern({ rolle: "material", name: "ATWS-Signalgeber", bestand: 5, kategorie: "ATWS" });
     const bew = await materialRepository.bewegungBuchen({
       artikelId: art.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 2,
       wer: "Material", empfaenger: ANNA.name, empfaengerId: ANNA.id,
@@ -317,7 +317,8 @@ describe("Szenario 1B — Mitarbeiter × Einsatzleitung, WhatsApp compris", () =
     expect(msgAnna, "l'itinéraire").toContain("google.com/maps/dir");
     expect(msgAnna, "le total d'heures").toMatch(/h netto/);
     expect(msgAnna, "elle est Sakra du lundi").toContain("Du bist Sakra");
-    expect(msgAnna, "son coéquipier avec sa fonction et son numéro").toContain("Bernd Klein (200 ARB · +4915199999)");
+    // 21.10.2026, Wortlaut 552 : le 200 s'appelle HELFER ; Anna, Sakra, lit le numéro.
+    expect(msgAnna, "son coéquipier avec sa fonction et son numéro").toContain("Bernd Klein (200 HELFER · +4915199999)");
     expect(msgAnna, "le matériel du jour").toContain("ATWS-Signalgeber");
     expect(msgAnna, "et son véhicule").toContain("Du fährst");
 
@@ -325,6 +326,11 @@ describe("Szenario 1B — Mitarbeiter × Einsatzleitung, WhatsApp compris", () =
     const msgBernd = planNachricht(BERND.name, week, E, 0, {}, sd);
     expect(msgBernd).toContain(BERND.name);
     expect(msgBernd, "Bernd ne voit pas les jours d'Anna").not.toContain("Dienstag");
+    // Wortlaut 552 : le Helfer lit sa fonction, l'équipe, la Sakra, le Treffpunkt
+    // et le matériel ; l'Ansprechpartner et les numéros restent au Sakra.
+    expect(msgBernd, "l'Ansprechpartner reste au Sakra").not.toContain("Herr Klein");
+    expect(msgBernd, "la Sakra est nommée, marquée").toContain("Anna");
+    expect(msgBernd, "le matériel aussi").toContain("ATWS-Signalgeber");
     expect(msgAnna).not.toBe(msgBernd);
 
     // la liste des destinataires = ceux qui ont un Schicht
@@ -356,16 +362,18 @@ describe("Szenario 1B — Mitarbeiter × Einsatzleitung, WhatsApp compris", () =
     expect(st.get(mo.id).st, "④ après validation, le tableau suit").toBe("bestaetigt");
     expect(st.get(di.id).st, "…et le refus aussi").toBe("abgelehnt");
 
-    // ⑥⑦ l'heure change → la coche saute, le message régénéré porte l'heure neuve
+    // ⑥⑦ l'heure change → la coche TIENT (ordre de Wilfrid du 22.10, 15 h 12,
+    // famille clause 553 : l'Uhrzeit ne périme plus une Bestätigung — avant
+    // cet ordre, elle sautait ici), et le message régénéré porte l'heure neuve
     const altFingerprint = fingerprint(snapVon(week, mo));
     week.blocks[0].days[0].uhrzeit = "05:30-13:30";
     E = weekEinsaetze(week);
     const moNeu = schichtVon(week, 0);
     expect(fingerprint(snapVon(week, moNeu)),
-      "l'empreinte change → la promesse ne vaut plus").not.toBe(altFingerprint);
+      "l'empreinte stockée garde l'heure").not.toBe(altFingerprint);
     d2 = await bestaetigungRepository.list(TAG);
     st = wochenStatus(week, d2.conf, d2.conf2);
-    expect(st.get(moNeu.id).st, "⑥ la coche verte saute").not.toBe("bestaetigt");
+    expect(st.get(moNeu.id).st, "⑥ la coche verte tient (ordre du 22.10)").toBe("bestaetigt");
 
     const msgNeu = planNachricht(ANNA.name, week, E, 0, {}, sd);
     expect(msgNeu, "⑦ le message régénéré porte la nouvelle heure").toContain("05:30-13:30");

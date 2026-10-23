@@ -70,7 +70,30 @@ describe("S21 — le tiroir d'un homme reel ne s'ouvre plus tout seul", () => {
     // formulaire deja regle sur `dokumentTypen[0]` — « Bahnarzt-Untersuchung ».
     const kasten = corpsDe(VW, "MaDokumente");
     expect(kasten).not.toMatch(/typId: \(vw\.dokumentTypen\[0\] \|\| \{\}\)\.id/);
-    expect(kasten).toMatch(/setForm\(\{ typId: "",/);
+    // ============================================================
+    //  16.10.2026 · BUGS-947 / L12 (S201-6) — LA MESURE PORTE SUR LE
+    //  FORMULAIRE OUVERT, PAS SUR LE NOM DU POSEUR.
+    //
+    //  Cette clause citait `setForm({ typId: "",`. Ce qu'elle garde — « le
+    //  TYPE d'un document ne vient plus de l'ordre du catalogue » — est dans
+    //  le CONTENU du formulaire (`typId: ""` au lieu de
+    //  `dokumentTypen[0].id`), pas dans l'identité de la fonction qui le pose.
+    //
+    //  S201-6 a mesuré que `dokRufRef` n'était remis à null qu'après un
+    //  SUCCÈS : un « Abbrechen » puis un document NEUF repartaient avec la
+    //  même clef d'idempotence, et la garde du magasin rendait l'ANCIENNE
+    //  pièce — le document neuf était avalé sans erreur. Ouvrir ou abandonner
+    //  un formulaire est un envoi qui n'a pas eu lieu : sa clef meurt avec
+    //  lui. L'ouverture passe donc par `formSetzen`, qui fait exactement cela.
+    //
+    //  La clause mesure donc les DEUX, et c'est plus que ce qu'elle tenait :
+    //  le formulaire s'ouvre sans type pré-choisi, ET il s'ouvre par le
+    //  poseur qui tue la clef. Aucune des deux garanties ne peut plus se
+    //  perdre en silence derrière l'autre.
+    // ============================================================
+    expect(kasten).toMatch(/formSetzen\(\{ typId: "",/);
+    expect(kasten, "le poseur tue la clef d'envoi — S201-6")
+      .toMatch(/const formSetzen = \(f\) => \{ dokRufRef\.current = null; setForm\(f\); \};/);
     expect(kasten, "la porte refuse avant d'ecrire").toMatch(/if \(!form \|\| !form\.typId\)/);
     // Le bouton, lui, garde son `disabled={dokBusy}` mot pour mot : c'est la
     // garde du double-clic (n°401/n°420), tenue par un banc voisin qu'on ne
@@ -130,7 +153,7 @@ describe("S21 — la langue de l'homme se regle la ou l'homme est cree", () => {
   it("⑧ les six langues de la maison, pas une liste ecrite a la main", () => {
     const i = APP.indexOf('<td data-lbl={tt("Sprache / Language")}>');
     expect(i).toBeGreaterThan(-1);
-    const cellule = APP.slice(i, i + 400);
+    const cellule = APP.slice(i, APP.indexOf("</td>", i) + 5);
     expect(cellule, "la liste vient de LANGS (i18n.js) — six langues, une seule source")
       .toMatch(/\{LANGS\.map\(\(\[k\]\)=><option key=\{k\} value=\{k\}>/);
     expect(APP, "LANGS est deja importee dans App.jsx").toMatch(/import \{[^}]*LANGS[^}]*\} from "\.\.\/i18n\.js"/);

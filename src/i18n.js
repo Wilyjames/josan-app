@@ -9,7 +9,7 @@
 let LANG="de";
 const LANGS=[["de","Deutsch"],["fr","Français"],["en","English"],["tr","Türkçe"],["pl","Polski"],["ro","Română"]];
 const I18N={};
-I18N.fr={
+I18N.fr={"Treffpunkt übernehmen":"Reprendre le point de rendez-vous","Treffpunkt der Baustelle":"Point de rendez-vous du chantier","Mehrere Treffpunkte — bitte wählen":"Plusieurs points de rendez-vous — à choisir","Doppelter Tankbeleg":"Justificatif en double","Möglicher Doppelbeleg":"Doublon possible","Doppel":"Doublon","Zu prüfen":"À vérifier","Unterkunft suchen":"Chercher un logement","Unterkunft freigegeben":"Logement accordé","Nächte":"nuits","Nachfassen: Anfrage wartet auf Antwort":"Relance : la demande attend une réponse","Das Qualitätsmanagement erinnert an diese offene Anfrage.":"Le management de la qualité rappelle cette demande en attente.","Seit 48 Werkstunden ohne Antwort":"Sans réponse depuis 48 heures ouvrées","Seit 96 Werkstunden ohne Antwort":"Sans réponse depuis 96 heures ouvrées",
 "ohne Status":"sans statut",
 "Eigener Status":"Statut personnalisé",
 "Hinzufügen":"Ajouter",
@@ -497,7 +497,7 @@ I18N.fr={
 "Akzeptiert — LN auf der Baustelle gesetzt":"Accepté — LN coché sur le chantier",
 "Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"Pour chaque vacation où tu es Sakra, ton attestation de prestation est demandée. Téléverse une photo ou un PDF ; le LN-Management vérifie et coche le LN sur le chantier."
 };
-I18N.en={
+I18N.en={"Treffpunkt übernehmen":"Use meeting point","Treffpunkt der Baustelle":"Site meeting point","Mehrere Treffpunkte — bitte wählen":"Several meeting points — please choose","Doppelter Tankbeleg":"Duplicate fuel receipt","Möglicher Doppelbeleg":"Possible duplicate","Doppel":"Duplicate","Zu prüfen":"To check","Unterkunft suchen":"Find accommodation","Unterkunft freigegeben":"Accommodation approved","Nächte":"nights","Nachfassen: Anfrage wartet auf Antwort":"Follow-up: request is awaiting an answer","Das Qualitätsmanagement erinnert an diese offene Anfrage.":"Quality management is following up on this open request.","Seit 48 Werkstunden ohne Antwort":"No answer for 48 working hours","Seit 96 Werkstunden ohne Antwort":"No answer for 96 working hours",
 "ohne Status":"no status",
 "Eigener Status":"Own status",
 "Hinzufügen":"Add",
@@ -951,7 +951,7 @@ I18N.en={
 "Akzeptiert — LN auf der Baustelle gesetzt":"Accepted — LN checked on the site",
 "Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"For every shift where you are Sakra, your performance record is requested. Upload a photo or PDF; LN management reviews it and checks the LN on the site."
 };
-I18N.tr={
+I18N.tr={"Treffpunkt übernehmen":"Buluşma noktasını al","Treffpunkt der Baustelle":"Şantiye buluşma noktası","Mehrere Treffpunkte — bitte wählen":"Birden fazla buluşma noktası — lütfen seçin","Doppelter Tankbeleg":"Mükerrer yakıt fişi","Möglicher Doppelbeleg":"Olası mükerrer fiş","Doppel":"Mükerrer","Zu prüfen":"Kontrol edilecek","Unterkunft suchen":"Konaklama ara","Unterkunft freigegeben":"Konaklama onaylandı","Nächte":"gece","Nachfassen: Anfrage wartet auf Antwort":"Takip: talep yanıt bekliyor","Das Qualitätsmanagement erinnert an diese offene Anfrage.":"Kalite yönetimi bu açık talebi hatırlatıyor.","Seit 48 Werkstunden ohne Antwort":"48 iş saatinden beri yanıt yok","Seit 96 Werkstunden ohne Antwort":"96 iş saatinden beri yanıt yok",
 "ohne Status":"durum yok",
 "Eigener Status":"Kendi durum",
 "Hinzufügen":"Ekle",
@@ -1313,7 +1313,7 @@ I18N.tr={
 "Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"Sakra olduğun her vardiya için hizmet belgen istenir. Bir fotoğraf veya PDF yükle; LN yönetimi kontrol eder ve LN'yi şantiyede işaretler.",
 "Datei nicht gefunden":"Dosya bulunamadı"
 };
-I18N.pl={
+I18N.pl={"Treffpunkt übernehmen":"Przejmij miejsce zbiórki","Treffpunkt der Baustelle":"Miejsce zbiórki budowy","Mehrere Treffpunkte — bitte wählen":"Kilka miejsc zbiórki — proszę wybrać","Doppelter Tankbeleg":"Zduplikowany paragon paliwowy","Möglicher Doppelbeleg":"Możliwy duplikat","Doppel":"Duplikat","Zu prüfen":"Do sprawdzenia","Unterkunft suchen":"Znajdź zakwaterowanie","Unterkunft freigegeben":"Zakwaterowanie zatwierdzone","Nächte":"nocy","Nachfassen: Anfrage wartet auf Antwort":"Przypomnienie: wniosek czeka na odpowiedź","Das Qualitätsmanagement erinnert an diese offene Anfrage.":"Dział jakości przypomina o tym otwartym wniosku.","Seit 48 Werkstunden ohne Antwort":"Brak odpowiedzi od 48 godzin roboczych","Seit 96 Werkstunden ohne Antwort":"Brak odpowiedzi od 96 godzin roboczych",
 "ohne Status":"bez statusu",
 "Eigener Status":"Własny status",
 "Hinzufügen":"Dodaj",
@@ -1675,7 +1675,7 @@ I18N.pl={
 "Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"Dla każdej zmiany, na której jesteś Sakra, wymagane jest Twoje poświadczenie. Prześlij zdjęcie lub PDF; LN-Management sprawdza i zaznacza LN na budowie.",
 "Datei nicht gefunden":"Nie znaleziono pliku"
 };
-I18N.ro={
+I18N.ro={"Treffpunkt übernehmen":"Preia punctul de întâlnire","Treffpunkt der Baustelle":"Punctul de întâlnire al șantierului","Mehrere Treffpunkte — bitte wählen":"Mai multe puncte de întâlnire — alegeți","Doppelter Tankbeleg":"Bon de combustibil duplicat","Möglicher Doppelbeleg":"Posibil duplicat","Doppel":"Duplicat","Zu prüfen":"De verificat","Unterkunft suchen":"Caută cazare","Unterkunft freigegeben":"Cazare aprobată","Nächte":"nopți","Nachfassen: Anfrage wartet auf Antwort":"Revenire: cererea așteaptă un răspuns","Das Qualitätsmanagement erinnert an diese offene Anfrage.":"Managementul calității reamintește această cerere deschisă.","Seit 48 Werkstunden ohne Antwort":"Fără răspuns de 48 de ore lucrătoare","Seit 96 Werkstunden ohne Antwort":"Fără răspuns de 96 de ore lucrătoare",
 "ohne Status":"fără status",
 "Eigener Status":"Status propriu",
 "Hinzufügen":"Adaugă",
@@ -2167,6 +2167,34 @@ Object.assign(I18N.ro, {
 //  avait traduit — sans qu'aucun banc ne s'en aperçoive.
 // ============================================================
 function nachtraege(){
+const S007_2_WARNUNG = "Passwort gesetzt. Die Abmeldung auf anderen Geräten ließ sich nicht bestätigen: dort kann noch eine Sitzung mit dem alten Passwort offen sein.";
+// ============================================================
+//  BUGS-947 · L02 · S007-2 — LA PHRASE QUI PREVIENT QUE LES AUTRES
+//  APPAREILS SONT PEUT-ETRE RESTES OUVERTS.
+//
+//  Elle est NEUVE, et c est le seul texte neuf de ce lot. AuthGate.jsx
+//  l affiche quand `signOut({ scope: "global" })` a ete rejete apres un
+//  changement de mot de passe : la sortie n a alors ferme que CET appareil,
+//  et l ecran disait quand meme « Passwort gesetzt » tout court.
+//
+//  Ses cinq traductions sont posees ICI parce que `src/i18n.auto.js` est
+//  hors du perimetre du lot L02 (consignes §3) et que seul ce lot touche a
+//  `src/i18n.js` (§5). Elles sont donc VRAIES a l ecran dans les six
+//  langues des maintenant — `nachtraege()` tourne apres
+//  `Object.assign(I18N[lang], I18N_AUTO[lang])`.
+//
+//  CE QUI RESTE A ROUTER, ET QUI EST DANS LE RAPPORT : le banc
+//  `src/__tests__/i18n.coverage.test.js` ne lit pas `I18N`, il lit le
+//  tableau `auto` de `src/i18n.auto.js`, clef par clef. Tant que la meme
+//  clef n y figure pas, ses cinq mesures de langue rougissent. Le plafond
+//  de dette de l ecran d accueil (`GATE_SCHULD_KEYS`) vaut zero et NE DOIT
+//  PAS remonter : la dette se paie dans le dictionnaire, pas dans le garde.
+// ============================================================
+Object.assign(I18N.fr,{[S007_2_WARNUNG]:"Mot de passe enregistré. La déconnexion sur les autres appareils n'a pas pu être confirmée : une session ouverte avec l'ancien mot de passe peut y subsister."});
+Object.assign(I18N.en,{[S007_2_WARNUNG]:"Password set. Signing out on other devices could not be confirmed: a session opened with the old password may still be open there."});
+Object.assign(I18N.tr,{[S007_2_WARNUNG]:"Şifre kaydedildi. Diğer cihazlarda oturum kapatma doğrulanamadı: eski şifreyle açılmış bir oturum orada hâlâ açık olabilir."});
+Object.assign(I18N.pl,{[S007_2_WARNUNG]:"Hasło zostało ustawione. Nie udało się potwierdzić wylogowania na innych urządzeniach: sesja otwarta starym hasłem może tam nadal działać."});
+Object.assign(I18N.ro,{[S007_2_WARNUNG]:"Parola a fost setată. Deconectarea pe alte dispozitive nu a putut fi confirmată: o sesiune deschisă cu parola veche poate fi încă activă acolo."});
 Object.assign(I18N.fr,{"KW":"Sem."});
 Object.assign(I18N.en,{"KW":"Week"});
 Object.assign(I18N.tr,{"KW":"Hafta"});
@@ -2752,6 +2780,721 @@ Object.assign(I18N.pl,{
   "Fällt aus":"Odwołane","Bitte nicht anreisen.":"Prosimy nie przyjeżdżać.","Ausfall":"Odwołanie"});
 Object.assign(I18N.ro,{
   "Fällt aus":"Anulat","Bitte nicht anreisen.":"Te rugăm să nu te deplasezi.","Ausfall":"Anulare"});
+// ============================================================
+//  BUGS-947 · L02 · DOUZE TEXTES ALLEMANDS NEUFS ROUTES PAR LE LOT L01.
+//
+//  Ils ne sont pas de moi : ils naissent dans `src/legacy/App.jsx`, qui
+//  appartient au lot L01. Ils arrivent ici parce que SEUL ce lot touche a
+//  `src/i18n.js` (consignes §5) et que `src/i18n.auto.js` est hors de mon
+//  perimetre (§3) — exactement le chemin pris pour S007-2 plus haut.
+//
+//  CE QUE J AI MESURE AVANT DE LES ECRIRE, et qui ne se devine pas :
+//  on m en avait route HUIT. En comparant les litteraux `tt("…")` que la
+//  branche L01 AJOUTE au dictionnaire `src/i18n.auto.js`, clef par clef et
+//  langue par langue, il y en a DOUZE qui manquent aux cinq langues. Les
+//  quatre que personne n avait nommees sont `Bis-Datum liegt vor
+//  Von-Datum.`, `Kein Stammdatensatz — Lohn nicht freigebbar`,
+//  `Mitarbeiter nicht in Stammdaten — Urlaub nicht verbucht` et la phrase
+//  `Verdienst = …`. Les douze valent `base=0, l01=1` : aucune n existe sur
+//  la base, donc aucune n est une dette d avant la campagne.
+//
+//  DEUX PIEGES QUE LA MESURE A ATTRAPES, et qui auraient donne un texte
+//  faux sans elle :
+//   1. `Name geändert — Planung und Einträge wurden mitgeführt` est suivi
+//      d un ` (${nombre})` dans un gabarit, chez L01. Ses traductions ne
+//      portent donc PAS de point final : la phrase se termine par un
+//      compte, pas par elle-meme.
+//   2. `Verdienst = …` a une JUMELLE deja traduite dans le dictionnaire :
+//      `… (Stammdaten). Brutto-Schätzung ohne Zuschläge/Abzüge.` L01 a
+//      change l allemand parce que le calcul ajoute desormais les
+//      `Zuschläge` — ce qui laisse l ancienne clef orpheline. Mes cinq
+//      traductions reprennent mot pour mot celles de la jumelle et ne
+//      deplacent que les majorations, pour que l ecart entre les deux
+//      textes soit celui de l allemand et rien de plus.
+//
+//  CE QUI RESTE A ROUTER (c est dans le rapport) : le banc
+//  `src/__tests__/i18n.coverage.test.js` lit `src/i18n.auto.js`, pas
+//  `I18N`. Ces douze clefs y manquent encore, et son plafond de dette
+//  `GATE_SCHULD_KEYS` vaut zero — il NE DOIT PAS remonter. A l ecran, en
+//  revanche, les six langues sont justes des maintenant : `nachtraege()`
+//  tourne apres `Object.assign(I18N[lang], I18N_AUTO[lang])`.
+//
+//  ET JE NOMME LA TENSION PLUTOT QUE DE LA TAIRE : la note n°273, plus bas
+//  dans ce fichier, pose la regle inverse — « toute chaine d interface vit
+//  dans `i18n.auto.js`, PAS ici », et elle a raison. Ce bloc n est donc pas
+//  une maison, c est un ABRI : il tient les six langues pendant la campagne,
+//  ou le dictionnaire genere appartient a un autre perimetre que le mien.
+//  A la fusion, les douze clefs rejoignent `i18n.auto.js` et ce bloc se
+//  retire — c est la seule fin propre, et le rapport la demande.
+// ============================================================
+const L01_DEMO_FRAGE = "Demo laden \u2014 bestehende Planung ersetzen?";
+const L01_DEMO_ALLES = "Die Demo ersetzt ALLE Wochen und Stammdaten dieses Mandanten.";
+const L01_DEMO_FELDER = "Antr\u00e4ge, Nachrichten, Ist-Zeiten, Lohn, Schwarzes Brett, Rechnungsregister und Finanzen werden mit Demo-Daten \u00fcberschrieben.";
+const L01_DEMO_OK = "OK, Demo laden";
+const L01_PLAN_GEAENDERT = "Der Plan hat sich ge\u00e4ndert \u2014 bitte erneut versuchen.";
+const L01_ZU_ALT = "\u00c4lter als 30 Minuten \u2014 diese Nachricht l\u00e4sst sich nicht mehr \u00e4ndern. Dein Text bleibt stehen.";
+const L01_NAME_GETEILT = "Name ge\u00e4ndert. Best\u00e4tigungen und Zeitbefund folgen NICHT: der Name wird von mehreren Personen getragen \u2014 bitte die Koordination.";
+const L01_NAME_MITGEFUEHRT = "Name ge\u00e4ndert \u2014 Planung und Eintr\u00e4ge wurden mitgef\u00fchrt";
+const L01_BIS_VOR_VON = "Bis-Datum liegt vor Von-Datum.";
+const L01_KEIN_STAMM_LOHN = "Kein Stammdatensatz \u2014 Lohn nicht freigebbar";
+const L01_KEIN_STAMM_URLAUB = "Mitarbeiter nicht in Stammdaten \u2014 Urlaub nicht verbucht";
+const L01_VERDIENST = "Verdienst = Netto-Stunden \u00d7 Stundenlohn je Funktion (Stammdaten) + Zuschl\u00e4ge. Brutto-Sch\u00e4tzung ohne Abz\u00fcge.";
+const L01_KEINE_IST = "Keine Ist-Zeiten erfasst \u2014 es gibt nichts zu best\u00e4tigen.";   //  arrivee apres les douze, meme route (audit-knopf-ohne-grund)
+Object.assign(I18N.fr,{
+  [L01_DEMO_FRAGE]:"Charger la d\u00e9mo \u2014 remplacer la planification existante ?",
+  [L01_DEMO_ALLES]:"La d\u00e9mo remplace TOUTES les semaines et les donn\u00e9es de base de ce client.",
+  [L01_DEMO_FELDER]:"Demandes, messages, heures r\u00e9elles, salaire, tableau d'affichage, registre des factures et finances seront \u00e9cras\u00e9s par les donn\u00e9es de d\u00e9mo.",
+  [L01_DEMO_OK]:"OK, charger la d\u00e9mo",
+  [L01_PLAN_GEAENDERT]:"La planification a chang\u00e9 \u2014 veuillez r\u00e9essayer.",
+  [L01_ZU_ALT]:"Plus de 30 minutes \u2014 ce message ne peut plus \u00eatre modifi\u00e9. Ton texte reste en place.",
+  [L01_NAME_GETEILT]:"Nom modifi\u00e9. Les confirmations et le relev\u00e9 d'heures ne suivent PAS : ce nom est port\u00e9 par plusieurs personnes \u2014 merci de passer par la coordination.",
+  [L01_NAME_MITGEFUEHRT]:"Nom modifi\u00e9 \u2014 la planification et les entr\u00e9es ont \u00e9t\u00e9 report\u00e9es",
+  [L01_BIS_VOR_VON]:"La date \u00ab\u00a0Au\u00a0\u00bb est ant\u00e9rieure \u00e0 la date \u00ab\u00a0Du\u00a0\u00bb.",
+  [L01_KEIN_STAMM_LOHN]:"Aucune fiche dans les donn\u00e9es de base \u2014 salaire non lib\u00e9rable",
+  [L01_KEIN_STAMM_URLAUB]:"Employ\u00e9 absent des donn\u00e9es de base \u2014 cong\u00e9 non comptabilis\u00e9",
+  [L01_VERDIENST]:"Gains = heures nettes \u00d7 salaire horaire par fonction (donn\u00e9es de base) + majorations. Estimation brute sans d\u00e9ductions.",
+  [L01_KEINE_IST]:"Aucune heure r\u00e9elle saisie \u2014 il n'y a rien \u00e0 confirmer."
+});
+Object.assign(I18N.en,{
+  [L01_DEMO_FRAGE]:"Load demo \u2014 replace existing planning?",
+  [L01_DEMO_ALLES]:"The demo replaces ALL weeks and master data of this client.",
+  [L01_DEMO_FELDER]:"Requests, messages, actual hours, wages, notice board, invoice register and finances will be overwritten with demo data.",
+  [L01_DEMO_OK]:"OK, load demo",
+  [L01_PLAN_GEAENDERT]:"The plan has changed \u2014 please try again.",
+  [L01_ZU_ALT]:"Older than 30 minutes \u2014 this message can no longer be edited. Your text stays.",
+  [L01_NAME_GETEILT]:"Name changed. Confirmations and the time record do NOT follow: this name is borne by several people \u2014 please contact coordination.",
+  [L01_NAME_MITGEFUEHRT]:"Name changed \u2014 planning and entries were carried over",
+  [L01_BIS_VOR_VON]:"The \u201cTo\u201d date is before the \u201cFrom\u201d date.",
+  [L01_KEIN_STAMM_LOHN]:"No master data record \u2014 wages cannot be released",
+  [L01_KEIN_STAMM_URLAUB]:"Employee not in master data \u2014 leave not booked",
+  [L01_VERDIENST]:"Earnings = net hours \u00d7 hourly wages per function (master data) + surcharges. Gross estimate without deductions.",
+  [L01_KEINE_IST]:"No actual hours recorded \u2014 there is nothing to confirm."
+});
+Object.assign(I18N.tr,{
+  [L01_DEMO_FRAGE]:"Demoyu y\u00fckle \u2014 mevcut planlama de\u011fi\u015ftirilsin mi?",
+  [L01_DEMO_ALLES]:"Demo, bu m\u00fc\u015fterinin T\u00dcM haftalar\u0131n\u0131 ve ana verilerini de\u011fi\u015ftirir.",
+  [L01_DEMO_FELDER]:"Talepler, mesajlar, ger\u00e7ekle\u015fen saatler, \u00fccret, duyuru panosu, fatura kayd\u0131 ve finans demo verileriyle \u00fczerine yaz\u0131l\u0131r.",
+  [L01_DEMO_OK]:"Tamam, demoyu y\u00fckle",
+  [L01_PLAN_GEAENDERT]:"Plan de\u011fi\u015fti \u2014 l\u00fctfen tekrar deneyin.",
+  [L01_ZU_ALT]:"30 dakikadan eski \u2014 bu mesaj art\u0131k de\u011fi\u015ftirilemez. Metnin oldu\u011fu gibi kal\u0131r.",
+  [L01_NAME_GETEILT]:"Ad de\u011fi\u015ftirildi. Onaylar ve zaman kayd\u0131 birlikte TA\u015eINMAZ: bu ad\u0131 birden fazla ki\u015fi ta\u015f\u0131yor \u2014 l\u00fctfen koordinasyona ba\u015fvurun.",
+  [L01_NAME_MITGEFUEHRT]:"Ad de\u011fi\u015ftirildi \u2014 planlama ve kay\u0131tlar birlikte ta\u015f\u0131nd\u0131",
+  [L01_BIS_VOR_VON]:"Biti\u015f tarihi, ba\u015flang\u0131\u00e7 tarihinden \u00f6nce.",
+  [L01_KEIN_STAMM_LOHN]:"Ana veri kayd\u0131 yok \u2014 \u00fccret serbest b\u0131rak\u0131lamaz",
+  [L01_KEIN_STAMM_URLAUB]:"\u00c7al\u0131\u015fan ana verilerde yok \u2014 izin kaydedilmedi",
+  [L01_VERDIENST]:"Kazan\u00e7 = net saat \u00d7 fonksiyon ba\u015f\u0131na saatlik \u00fccret (ana veriler) + ek \u00fccretler. Kesintiler hari\u00e7 br\u00fct tahmin.",
+  [L01_KEINE_IST]:"Ger\u00e7ekle\u015fen saat girilmedi \u2014 onaylanacak bir \u015fey yok."
+});
+Object.assign(I18N.pl,{
+  [L01_DEMO_FRAGE]:"Wczytaj demo \u2014 zast\u0105pi\u0107 istniej\u0105ce planowanie?",
+  [L01_DEMO_ALLES]:"Demo zast\u0119puje WSZYSTKIE tygodnie i dane podstawowe tego klienta.",
+  [L01_DEMO_FELDER]:"Wnioski, wiadomo\u015bci, godziny rzeczywiste, p\u0142aca, tablica og\u0142osze\u0144, rejestr faktur i finanse zostan\u0105 nadpisane danymi demo.",
+  [L01_DEMO_OK]:"OK, wczytaj demo",
+  [L01_PLAN_GEAENDERT]:"Plan si\u0119 zmieni\u0142 \u2014 spr\u00f3buj ponownie.",
+  [L01_ZU_ALT]:"Starsza ni\u017c 30 minut \u2014 tej wiadomo\u015bci nie mo\u017cna ju\u017c zmieni\u0107. Tw\u00f3j tekst pozostaje.",
+  [L01_NAME_GETEILT]:"Imi\u0119 i nazwisko zmienione. Potwierdzenia i ewidencja czasu NIE s\u0105 przenoszone: to nazwisko nosi kilka os\u00f3b \u2014 skontaktuj si\u0119 z koordynacj\u0105.",
+  [L01_NAME_MITGEFUEHRT]:"Imi\u0119 i nazwisko zmienione \u2014 planowanie i wpisy zosta\u0142y przeniesione",
+  [L01_BIS_VOR_VON]:"Data \u201eDo\u201d jest wcze\u015bniejsza ni\u017c data \u201eOd\u201d.",
+  [L01_KEIN_STAMM_LOHN]:"Brak wpisu w danych podstawowych \u2014 p\u0142acy nie mo\u017cna zwolni\u0107",
+  [L01_KEIN_STAMM_URLAUB]:"Pracownik nieobecny w danych podstawowych \u2014 urlop nie zosta\u0142 zaksi\u0119gowany",
+  [L01_VERDIENST]:"Zarobki = godziny netto \u00d7 stawka godzinowa na funkcj\u0119 (dane podstawowe) + dodatki. Wycena brutto bez potr\u0105ce\u0144.",
+  [L01_KEINE_IST]:"Nie wprowadzono godzin rzeczywistych \u2014 nie ma czego potwierdza\u0107."
+});
+Object.assign(I18N.ro,{
+  [L01_DEMO_FRAGE]:"\u00cencarc\u0103 demo \u2014 \u00eenlocui\u021bi planificarea existent\u0103?",
+  [L01_DEMO_ALLES]:"Demo \u00eenlocuie\u0219te TOATE s\u0103pt\u0103m\u00e2nile \u0219i datele de baz\u0103 ale acestui client.",
+  [L01_DEMO_FELDER]:"Cererile, mesajele, orele efective, salariul, avizierul, registrul de facturi \u0219i finan\u021bele vor fi suprascrise cu date demo.",
+  [L01_DEMO_OK]:"OK, \u00eencarc\u0103 demo",
+  [L01_PLAN_GEAENDERT]:"Planul s-a schimbat \u2014 \u00eencerca\u021bi din nou.",
+  [L01_ZU_ALT]:"Mai vechi de 30 de minute \u2014 acest mesaj nu mai poate fi modificat. Textul t\u0103u r\u0103m\u00e2ne.",
+  [L01_NAME_GETEILT]:"Nume modificat. Confirm\u0103rile \u0219i fi\u0219a de timp NU sunt preluate: acest nume este purtat de mai multe persoane \u2014 contacta\u021bi coordonarea.",
+  [L01_NAME_MITGEFUEHRT]:"Nume modificat \u2014 planificarea \u0219i \u00eenregistr\u0103rile au fost preluate",
+  [L01_BIS_VOR_VON]:"Data \u201ePân\u0103 la\u201d este anterioar\u0103 datei \u201eDe la\u201d.",
+  [L01_KEIN_STAMM_LOHN]:"Nicio fi\u0219\u0103 \u00een datele de baz\u0103 \u2014 salariul nu poate fi eliberat",
+  [L01_KEIN_STAMM_URLAUB]:"Angajatul nu exist\u0103 \u00een datele de baz\u0103 \u2014 concediul nu a fost \u00eenregistrat",
+  [L01_VERDIENST]:"C\u00e2\u0219tiguri = ore nete \u00d7 salariu pe or\u0103 pe func\u021bie (date de baz\u0103) + sporuri. Estimare brut\u0103 f\u0103r\u0103 deduceri.",
+  [L01_KEINE_IST]:"Nicio or\u0103 efectiv\u0103 \u00eenregistrat\u0103 \u2014 nu exist\u0103 nimic de confirmat."
+});
+// ------------------------------------------------------------
+//  SIM5 · ABW-X18-DST-01, geste ③ (O6) — LA REGLE DU CHANGEMENT
+//  D HEURE SE DIT EN SIX LANGUES.
+//
+//  POSEE EN FIN DE BLOC L01_*, apres les clefs d autrui ET apres la
+//  derniere ligne que les artefacts du LAUF 4 citent par numero dans ce
+//  fichier (`src/i18n.js:2869`) : aucune citation ne se decale.
+//
+//  L allemand EST la clef. Il s ecrit chez O1
+//  (`src/modules/schale/zeitumstellung.js`, `ZEITUMSTELLUNG_REGEL`)
+//  et `ZeitumstellungHinweis.jsx` le rend par
+//  `tt(ZEITUMSTELLUNG_REGEL).replace("{stunden}", …)` : la
+//  traduction passe D ABORD, le nombre s interpole APRES.
+//
+//  ⚠ LE NOMBRE N ENTRE JAMAIS DANS LA CLEF NI DANS UNE TRADUCTION.
+//  `{stunden}` vaut 25 en octobre et 23 fin mars. Une clef par
+//  valeur ferait deux phrases pour une seule regle. Le marqueur est donc
+//  present une fois et une seule dans chacune des six langues —
+//  `.replace` avec une chaine ne remplace que la PREMIERE occurrence.
+//
+//  ⚠ LE POLONAIS DIT « h » A DESSEIN — NE PAS LE DECLINER. Le nom
+//  polonais s accorde avec le nombre : 23 veut « godziny », 25 veut
+//  « godzin ». Avec un nombre interpole, une seule clef ne peut pas
+//  porter les deux, et deux clefs sont interdites par la regle
+//  ci-dessus. « h » est l unite que la maison ecrit deja ailleurs
+//  (« h/W », `fmtH`), et elle reste juste des deux cotes de
+//  l annee. Le ROUMAIN, lui, est sur : 23 comme 25 prennent « de ore »
+//  (regle des nombres ≥ 20). Allemand, francais, anglais et turc n ont
+//  aucun accord a craindre.
+//
+//  Le roumain ci-dessous ecrit \u0219 / \u021b (VIRGULE souscrite), et non le
+//  \u015f / \u0163 turc a CEDILLE — la faute exacte que L02 cure 21 fois juste
+//  en dessous.
+//
+//  Banc : src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-
+//  fuenf-sprachen.test.js (20 clauses). Comme les douze clefs
+//  au-dessus, ces six rejoignent `i18n.auto.js` a la fusion, et ce
+//  bloc se retire avec elles.
+// ------------------------------------------------------------
+const L01_ZEITUMSTELLUNG_REGEL = "Diese Woche tr\u00e4gt die Zeitumstellung: Stunden z\u00e4hlen als tats\u00e4chlich verstrichene Zeit \u2014 die Nacht der Umstellung dauert {stunden} Stunden. Das gilt f\u00fcr Ruhezeit und Lohn.";
+Object.assign(I18N.fr,{[L01_ZEITUMSTELLUNG_REGEL]:"Cette semaine porte le changement d'heure : les heures se comptent en temps r\u00e9ellement \u00e9coul\u00e9 \u2014 la nuit du changement dure {stunden} heures. Cela vaut pour le repos et la paie."});
+Object.assign(I18N.en,{[L01_ZEITUMSTELLUNG_REGEL]:"This week carries the clock change: hours count as time actually elapsed \u2014 the night of the change lasts {stunden} hours. This applies to rest periods and pay."});
+Object.assign(I18N.tr,{[L01_ZEITUMSTELLUNG_REGEL]:"Bu hafta saat de\u011fi\u015fimini ta\u015f\u0131yor: saatler ger\u00e7ekten ge\u00e7en s\u00fcre olarak say\u0131l\u0131r \u2014 de\u011fi\u015fim gecesi {stunden} saat s\u00fcrer. Bu, dinlenme s\u00fcresi ve \u00fccret i\u00e7in ge\u00e7erlidir."});
+Object.assign(I18N.pl,{[L01_ZEITUMSTELLUNG_REGEL]:"W tym tygodniu przypada zmiana czasu: godziny liczone s\u0105 jako czas faktycznie up\u0142ywaj\u0105cy \u2014 noc zmiany trwa {stunden} h. Dotyczy to odpoczynku i wynagrodzenia."});
+Object.assign(I18N.ro,{[L01_ZEITUMSTELLUNG_REGEL]:"Aceast\u0103 s\u0103pt\u0103m\u00e2n\u0103 con\u021bine schimbarea orei: orele se num\u0103r\u0103 ca timp efectiv scurs \u2014 noaptea schimb\u0103rii dureaz\u0103 {stunden} de ore. Acest lucru se aplic\u0103 timpului de odihn\u0103 \u0219i salariului."});
+// ============================================================
+//  BUGS-947 · L02 · LE ROUMAIN ECRIT A LA TURQUE — 21 VALEURS CUREES.
+//
+//  Mesure sur `src/i18n.auto.js` : 21 de ses 13 105 valeurs roumaines
+//  portent le `ş`/`ţ` CEDILLE, qui est turc, la ou le roumain ecrit `ș`/`ț`
+//  VIRGULE SOUSCRITE — et ou le reste du meme dictionnaire l'ecrit deja,
+//  3 662 fois pour le seul `ș`. Les deux paires se ressemblent a l'oeil et se
+//  lisent pareil a voix haute ; ce sont quatre lettres differentes.
+//
+//  CE N'EST PAS UNE COQUETTERIE. Douze mots y sont ecrits des DEUX facons
+//  dans le meme dictionnaire (şantier/șantier, opţional/opțional,
+//  construcţii/construcții, roşu/roșu…), et DEUX valeurs portent les deux
+//  conventions dans la MEME phrase : « Căutare — Şantier · A-Nr. · Angajați »
+//  met un mot turc et un mot roumain cote a cote sur la meme ligne d'ecran.
+//  Vingt des vingt et une commencent par le mot « șantier » : c'est une
+//  famille, pas du bruit — un lot de traduction d'une autre epoque.
+//
+//  POURQUOI ICI, ET PAS DANS `src/i18n.auto.js` : ce fichier est hors de mon
+//  perimetre (consignes §3), ET sa correction n'y tiendrait pas. Mesure faite
+//  dans `scripts/complete-i18n.cjs` : le generateur ne RELIT PAS
+//  `i18n.auto.js`. Il repart d'un objet vide (ou du partiel
+//  `.i18n-auto-partial.json`), demande `ttFor(langue, clef)` pour chaque clef
+//  — ce qui recupere les valeurs CUREES — et renvoie tout le reste a la
+//  traduction automatique. Une main qui corrigerait les 21 valeurs la-bas les
+//  verrait donc effacees a la regeneration suivante. Posees ICI, elles sont
+//  relues par le generateur et entrent dans le fichier regenere : c'est le
+//  mecanisme meme que le bloc du n°168 nomme en propres termes — « le bloc
+//  cure sert a CORRIGER la machine, pas a la contourner ».
+//
+//  AUCUNE DETTE NOUVELLE : les 21 clefs existent deja dans `i18n.auto.js`,
+//  donc le banc `i18n.coverage` ne compte pas une clef de plus et le plafond
+//  `GATE_SCHULD_KEYS` reste a zero. Rien n'est monte.
+//
+//  CE QUI N'EST PAS TOUCHE, ET POURQUOI. Seules les LETTRES changent. Trois
+//  de ces valeurs ont aussi un defaut de SENS — « aplicaţie » pour
+//  « Antrag » (une demande, pas un logiciel), « VALIDĂ » pour « validiert »,
+//  « A număr » pour « A-Nr. » — et une quatrieme ecrit « Ventilatie » sans sa
+//  cedille du tout. La derniere est reparee, parce que c'est la meme famille
+//  (une lettre roumaine ecrite en squelette ASCII) et qu'elle est dans une
+//  valeur que je reecris de toute facon. Les trois autres sont des choix de
+//  traduction : ils sont nommes dans RAPPORT-L02.md §14 et laisses a qui
+//  tient la langue. Corriger l'orthographe d'un mot n'est pas decider de
+//  quel mot il faut.
+// ============================================================
+Object.assign(I18N.ro,{
+  "Baustelle (Name)":"Șantier (nume)",
+  "Baustelle (aus der Einsatzplanung)":"Șantier (din planificarea operațională)",
+  "Baustelle (h)":"Șantier de construcții (h)",
+  "Baustelle (optional)":"Șantier (opțional)",
+  "Baustelle (optional, für direkte Zuordnung)":"Șantier (opțional, pentru atribuire directă)",
+  "Baustelle (€)":"Șantier (€)",
+  "Baustelle nicht gefunden.":"Șantier nu a fost găsit.",
+  "Baustelle(n) im Minus — im Reiter Defizit-Analyse prüfen.":"Șantier(e) de construcții în roșu - verificați în fila de analiză a deficitului.",
+  "Baustelle, Kunde, A-Nr …":"Șantier, client, A număr...",
+  "Baustelle, Material, Antrag …":"Șantier, material, aplicație...",
+  "Baustellen desselben Kunden":"Șantiere ale aceluiași client",
+  "Baustellen im Minus":"Șantiere în roșu",
+  "Baustellen verteilt":"Șantiere distribuite",
+  "Betroffene Baustellen":"Șantiere afectate",
+  "Cahier §6 + Bloc 15: Baustelle und Büro werden GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT — nur validierte Stunden zählen. Grundlohn oder Fixgehalt, kein Funktionszusatz, keine Zuschläge.":"Cahier §6 + Bloc 15: Șantier și birou se calculează SEPARAT. Office urmărește ceea ce înregistrează managerul de salarizare și VALIDĂ - contează doar orele validate. Salariul de bază sau salariul fix, fără funcții suplimentare, fără suplimente.",
+  "Datum · Baustelle":"Data · Șantier",
+  "Die Baustelle selbst bleibt bestehen — nur dieser Tag wird geleert.":"Șantierul în sine rămâne pe loc - doar în această zi va fi golit.",
+  "Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …":"Căutare — Șantier · A-Nr. · Angajați · Material · Punct de întâlnire · Funcție...",
+  "Ventilation — Baustelle · Büro · Gesamt (Büro: nur validierte Stunden)":"Ventilație — Șantier · Birou · Total (Birou: numai ore validate)",
+  "Ziel-Baustelle":"Șantier țintă",
+  "postfach":"cutie poștală"});
+// ============================================================
+//  SIM5 · X16-LANG (21.10.2026) — LES MOTS QUE LA DECISION UNTERKUNFT ET
+//  L EFFICACITE FUHRPARK COMPOSENT ELLES-MEMES.
+//
+//  Mesures a l ecran du staging entre 13 h 45 et 15 h 35 sous
+//  p-rolle-unterkunft et p-rolle-fahrgemeinschaft, 1440 px et 375 px :
+//  ABW-X16-LANG-02/-05/-08/-11/-14 (libelles sans AUCUNE entree) et
+//  -03/-06/-09/-12/-15 (phrases qui portent un nombre).
+//
+//  POURQUOI ICI, ET PAS DANS `src/i18n.auto.js`. La regle de la maison
+//  (l.3062) envoie dans `i18n.auto.js` « toute chaine d interface », parce
+//  que le banc `i18n.coverage` l y exige. Ce banc lit les litteraux
+//  `tt("…")` des fichiers .jsx : aucune des clefs ci-dessous n en est un —
+//  elles naissent dans `entscheidung.js`, `tankgeld.js` et `effizienz.js`,
+//  et arrivent a l ecran par une variable. Le banc ne les demande donc nulle
+//  part, et les poser ici leur donne en plus d etre vraies SANS attendre le
+//  morceau tardif : `nachtraege()` tourne au chargement et de nouveau apres
+//  la fusion. Rien n est ajoute a `i18n.auto.js`, dont les lignes sont
+//  citees par les artefacts du LAUF 4.
+//
+//  LES GABARITS A ACCOLADES. Une phrase qui porte un nombre n est pas une
+//  clef : le gabarit est NU, ses marques `{0}`, `{1}`… sont remplies apres
+//  la traduction par `ttSatz` (bas de ce fichier). Meme regle que
+//  `lib/assistent/formulierung.js` l.19 et `lib/lnw.js` l.155.
+//
+//  A RELIRE PAR QUI TIENT LA LANGUE (traductions posees sans locuteur) :
+//  les tournures turques, polonaises et roumaines des gabarits 19 a 27
+//  (ordre du nombre et de son unite) et le mot « offen » du budget, rendu
+//  « non fixe » parce que la ligne voisine donne un plafond chiffre.
+// ============================================================
+Object.assign(I18N.fr,{
+  "Entfernung unbekannt":"Distance inconnue",
+  "Preis pro Nacht unbekannt":"Prix par nuit inconnu",
+  "Fahrt oder Unterkunft unbekannt":"Trajet ou logement inconnu",
+  "Unterkunft bereits vorhanden":"Logement déjà existant",
+  "keine Panne":"aucune panne",
+  "keine Fahrten":"aucun trajet",
+  "Entfernung und Dauer unbekannt":"Distance et durée inconnues",
+  "Abfahrtsdatum unbekannt":"Date de départ inconnue",
+  "kein freier Platz in den eigenen Unterkünften":"aucune place libre dans les logements de la maison",
+  "weitere zulässige Fahrtkosten laut Spesenpolitik":"autres frais de trajet admis selon la politique de frais",
+  "Budget gesamt: offen":"Budget total : non fixé",
+  "{0} Tage − {1} = {2} Nächte":"{0} jours − {1} = {2} nuits",
+  "{0} Nächte (Nachtschicht: der Folgetag wird geschlafen)":"{0} nuits (service de nuit : le jour suivant est dormi)",
+  "{0} Nächte":"{0} nuits",
+  "{0} Tage":"{0} jours",
+  "Einsatz läuft seit {0} Tag(en)":"Mission en cours depuis {0} jour(s)",
+  "Abfahrt in {0} Tag(en), Vorlauf {1} Tage":"Départ dans {0} jour(s), préavis {1} jours",
+  "{0} Tage in Folge":"{0} jours consécutifs",
+  "{0} km einfache Fahrt":"{0} km aller simple",
+  "{0} km ≥ {1} km (einfache Fahrt)":"{0} km ≥ {1} km (aller simple)",
+  "{0} min ≥ {1} min (einfache Fahrt)":"{0} min ≥ {1} min (aller simple)",
+  "unter {0} km und unter {1} min":"moins de {0} km et moins de {1} min",
+  "nur {0} Tag(e) in Folge, nötig sind {1}":"seulement {0} jour(s) consécutifs, il en faut {1}",
+  "Ersparnis {0} € ({1} %)":"Économie {0} € ({1} %)",
+  "kaum genutzt ({0} % der Tage)":"peu utilisé ({0} % des jours)",
+  "{0} Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren":"{0} jours consécutifs d'aller-retour quotidien : rouler du lundi au dimanche",
+  "{0} Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen":"{0} jours consécutifs d'aller-retour quotidien : vérifier le repos du collaborateur"});
+Object.assign(I18N.en,{
+  "Entfernung unbekannt":"Distance unknown",
+  "Preis pro Nacht unbekannt":"Price per night unknown",
+  "Fahrt oder Unterkunft unbekannt":"Journey or accommodation unknown",
+  "Unterkunft bereits vorhanden":"Accommodation already in place",
+  "keine Panne":"no breakdown",
+  "keine Fahrten":"no journeys",
+  "Entfernung und Dauer unbekannt":"Distance and duration unknown",
+  "Abfahrtsdatum unbekannt":"Departure date unknown",
+  "kein freier Platz in den eigenen Unterkünften":"no free place in the company's own accommodation",
+  "weitere zulässige Fahrtkosten laut Spesenpolitik":"further allowable travel costs under the expenses policy",
+  "Budget gesamt: offen":"Total budget: not set",
+  "{0} Tage − {1} = {2} Nächte":"{0} days − {1} = {2} nights",
+  "{0} Nächte (Nachtschicht: der Folgetag wird geschlafen)":"{0} nights (night shift: the following day is slept)",
+  "{0} Nächte":"{0} nights",
+  "{0} Tage":"{0} days",
+  "Einsatz läuft seit {0} Tag(en)":"Assignment has been running for {0} day(s)",
+  "Abfahrt in {0} Tag(en), Vorlauf {1} Tage":"Departure in {0} day(s), lead time {1} days",
+  "{0} Tage in Folge":"{0} consecutive days",
+  "{0} km einfache Fahrt":"{0} km one way",
+  "{0} km ≥ {1} km (einfache Fahrt)":"{0} km ≥ {1} km (one way)",
+  "{0} min ≥ {1} min (einfache Fahrt)":"{0} min ≥ {1} min (one way)",
+  "unter {0} km und unter {1} min":"under {0} km and under {1} min",
+  "nur {0} Tag(e) in Folge, nötig sind {1}":"only {0} consecutive day(s), {1} are required",
+  "Ersparnis {0} € ({1} %)":"Saving {0} € ({1} %)",
+  "kaum genutzt ({0} % der Tage)":"barely used ({0} % of days)",
+  "{0} Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren":"{0} consecutive days of daily return trips: driving from Monday to Sunday",
+  "{0} Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen":"{0} consecutive days of daily return trips: check the employee's rest",
+  "LEISTUNGSNACHWEISE & RECHNUNG":"WORK RECORDS & INVOICE",
+  "KRAFTSTOFF & TANKBELEGE":"FUEL & FUEL RECEIPTS",
+  "Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.":"Approved fuel requests for this site (from the “by car” journeys) and the fuel receipts assigned to them.",
+  "Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.":"The equipment planned by operations management for each day — with quantity, status and location."});
+Object.assign(I18N.tr,{
+  "Entfernung unbekannt":"Mesafe bilinmiyor",
+  "Preis pro Nacht unbekannt":"Gecelik fiyat bilinmiyor",
+  "Fahrt oder Unterkunft unbekannt":"Yolculuk veya konaklama bilinmiyor",
+  "Unterkunft bereits vorhanden":"Konaklama zaten mevcut",
+  "keine Panne":"arıza yok",
+  "keine Fahrten":"yolculuk yok",
+  "Entfernung und Dauer unbekannt":"Mesafe ve süre bilinmiyor",
+  "Abfahrtsdatum unbekannt":"Hareket tarihi bilinmiyor",
+  "kein freier Platz in den eigenen Unterkünften":"kendi konaklama yerlerimizde boş yer yok",
+  "weitere zulässige Fahrtkosten laut Spesenpolitik":"masraf politikasına göre kabul edilen diğer yol giderleri",
+  "Budget gesamt: offen":"Toplam bütçe: belirlenmedi",
+  "{0} Tage − {1} = {2} Nächte":"{0} gün − {1} = {2} gece",
+  "{0} Nächte (Nachtschicht: der Folgetag wird geschlafen)":"{0} gece (gece vardiyası: ertesi gün uyunur)",
+  "{0} Nächte":"{0} gece",
+  "{0} Tage":"{0} gün",
+  "Einsatz läuft seit {0} Tag(en)":"Görev {0} gündür sürüyor",
+  "Abfahrt in {0} Tag(en), Vorlauf {1} Tage":"{0} gün içinde hareket, ön süre {1} gün",
+  "{0} Tage in Folge":"üst üste {0} gün",
+  "{0} km einfache Fahrt":"tek yön {0} km",
+  "{0} km ≥ {1} km (einfache Fahrt)":"{0} km ≥ {1} km (tek yön)",
+  "{0} min ≥ {1} min (einfache Fahrt)":"{0} dk ≥ {1} dk (tek yön)",
+  "unter {0} km und unter {1} min":"{0} km altında ve {1} dk altında",
+  "nur {0} Tag(e) in Folge, nötig sind {1}":"yalnızca üst üste {0} gün, {1} gün gerekiyor",
+  "Ersparnis {0} € ({1} %)":"Tasarruf {0} € ({1} %)",
+  "kaum genutzt ({0} % der Tage)":"az kullanıldı (günlerin {0} %'i)",
+  "{0} Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren":"üst üste {0} gün her gün gidiş-dönüş: pazartesiden pazara kadar yolculuk",
+  "{0} Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen":"üst üste {0} gün her gün gidiş-dönüş: çalışanın dinlenmesini kontrol edin",
+  "LEISTUNGSNACHWEISE & RECHNUNG":"İŞ KAYITLARI & FATURA",
+  "KRAFTSTOFF & TANKBELEGE":"YAKIT & YAKIT FİŞLERİ",
+  "Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.":"Bu şantiye için onaylanmış yakıt talepleri („arabayla” yapılan yolculuklardan) ve bunlara atanmış yakıt fişleri.",
+  "Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.":"Operasyon yönetiminin her gün için planladığı malzeme — miktar, durum ve konum ile."});
+Object.assign(I18N.pl,{
+  "Entfernung unbekannt":"Odległość nieznana",
+  "Preis pro Nacht unbekannt":"Cena za noc nieznana",
+  "Fahrt oder Unterkunft unbekannt":"Przejazd lub zakwaterowanie nieznane",
+  "Unterkunft bereits vorhanden":"Zakwaterowanie już istnieje",
+  "keine Panne":"brak awarii",
+  "keine Fahrten":"brak przejazdów",
+  "Entfernung und Dauer unbekannt":"Odległość i czas nieznane",
+  "Abfahrtsdatum unbekannt":"Data wyjazdu nieznana",
+  "kein freier Platz in den eigenen Unterkünften":"brak wolnego miejsca we własnych kwaterach",
+  "weitere zulässige Fahrtkosten laut Spesenpolitik":"inne dopuszczalne koszty przejazdu zgodnie z polityką kosztów",
+  "Budget gesamt: offen":"Budżet całkowity: nieustalony",
+  "{0} Tage − {1} = {2} Nächte":"{0} dni − {1} = {2} nocy",
+  "{0} Nächte (Nachtschicht: der Folgetag wird geschlafen)":"{0} nocy (zmiana nocna: następnego dnia się śpi)",
+  "{0} Nächte":"{0} nocy",
+  "{0} Tage":"{0} dni",
+  "Einsatz läuft seit {0} Tag(en)":"Misja trwa od {0} dni",
+  "Abfahrt in {0} Tag(en), Vorlauf {1} Tage":"Wyjazd za {0} dni, wyprzedzenie {1} dni",
+  "{0} Tage in Folge":"{0} dni z rzędu",
+  "{0} km einfache Fahrt":"{0} km w jedną stronę",
+  "{0} km ≥ {1} km (einfache Fahrt)":"{0} km ≥ {1} km (w jedną stronę)",
+  "{0} min ≥ {1} min (einfache Fahrt)":"{0} min ≥ {1} min (w jedną stronę)",
+  "unter {0} km und unter {1} min":"poniżej {0} km i poniżej {1} min",
+  "nur {0} Tag(e) in Folge, nötig sind {1}":"tylko {0} dni z rzędu, potrzeba {1}",
+  "Ersparnis {0} € ({1} %)":"Oszczędność {0} € ({1} %)",
+  "kaum genutzt ({0} % der Tage)":"ledwo używany ({0} % dni)",
+  "{0} Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren":"{0} dni z rzędu codziennie tam i z powrotem: jazda od poniedziałku do niedzieli",
+  "{0} Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen":"{0} dni z rzędu codziennie tam i z powrotem: sprawdzić odpoczynek pracownika",
+  "LEISTUNGSNACHWEISE & RECHNUNG":"KARTY PRACY I FAKTURA",
+  "KRAFTSTOFF & TANKBELEGE":"PALIWO I RACHUNKI ZA PALIWO",
+  "Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.":"Zatwierdzone zamówienia na paliwo dla tej budowy (z przejazdów „samochodem”) oraz przypisane rachunki za paliwo.",
+  "Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.":"Sprzęt zaplanowany przez kierownictwo operacyjne na każdy dzień — z ilością, stanem i lokalizacją."});
+Object.assign(I18N.ro,{
+  "Entfernung unbekannt":"Distanță necunoscută",
+  "Preis pro Nacht unbekannt":"Preț pe noapte necunoscut",
+  "Fahrt oder Unterkunft unbekannt":"Deplasare sau cazare necunoscută",
+  "Unterkunft bereits vorhanden":"Cazare deja existentă",
+  "keine Panne":"nicio pană",
+  "keine Fahrten":"nicio deplasare",
+  "Entfernung und Dauer unbekannt":"Distanța și durata necunoscute",
+  "Abfahrtsdatum unbekannt":"Data plecării necunoscută",
+  "kein freier Platz in den eigenen Unterkünften":"niciun loc liber în cazările proprii",
+  "weitere zulässige Fahrtkosten laut Spesenpolitik":"alte cheltuieli de deplasare admise conform politicii de cheltuieli",
+  "Budget gesamt: offen":"Buget total: nestabilit",
+  "{0} Tage − {1} = {2} Nächte":"{0} zile − {1} = {2} nopți",
+  "{0} Nächte (Nachtschicht: der Folgetag wird geschlafen)":"{0} nopți (tură de noapte: ziua următoare se doarme)",
+  "{0} Nächte":"{0} nopți",
+  "{0} Tage":"{0} zile",
+  "Einsatz läuft seit {0} Tag(en)":"Misiunea este în curs de {0} zi(le)",
+  "Abfahrt in {0} Tag(en), Vorlauf {1} Tage":"Plecare în {0} zi(le), termen de anticipare {1} zile",
+  "{0} Tage in Folge":"{0} zile consecutive",
+  "{0} km einfache Fahrt":"{0} km dus",
+  "{0} km ≥ {1} km (einfache Fahrt)":"{0} km ≥ {1} km (dus)",
+  "{0} min ≥ {1} min (einfache Fahrt)":"{0} min ≥ {1} min (dus)",
+  "unter {0} km und unter {1} min":"sub {0} km și sub {1} min",
+  "nur {0} Tag(e) in Folge, nötig sind {1}":"doar {0} zi(le) consecutive, sunt necesare {1}",
+  "Ersparnis {0} € ({1} %)":"Economie {0} € ({1} %)",
+  "kaum genutzt ({0} % der Tage)":"aproape nefolosit ({0} % din zile)",
+  "{0} Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren":"{0} zile consecutive dus-întors zilnic: deplasare de luni până duminică",
+  "{0} Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen":"{0} zile consecutive dus-întors zilnic: verificați odihna angajatului",
+  "LEISTUNGSNACHWEISE & RECHNUNG":"FOI DE LUCRU ȘI FACTURĂ",
+  "KRAFTSTOFF & TANKBELEGE":"COMBUSTIBIL ȘI BONURI DE COMBUSTIBIL",
+  "Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.":"Cererile de combustibil aprobate pentru acest șantier (din deplasările „cu mașina”) și bonurile de combustibil atribuite.",
+  "Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.":"Materialele planificate de conducerea operațiunilor pentru fiecare zi — cu cantitate, stare și locație."});
+
+// ============================================================
+//  SIM5 · X16-LANG — LES DEUX MOTS DU CENTRE ET DE LA DOCUMENTATION
+//  (ligne O4, 21.10.2026). Mesure d'origine : `ist/formes-X16.json` sur
+//  `origin/sim5/mesure-s5`, niveau BROWSER_STAGING, ecrans `datencenter` et
+//  `dokumentation`, cause relevee `litteral_de_src_absent_du_dictionnaire`
+//  (ABW-X16-LANG-02/-05/-08/-11/-14).
+//
+//  ① « Anhang Anfrage » — le nom que le CENTRE pose lui-meme quand la
+//     Kraftstoff-Anfrage n'apporte aucun nom de fichier
+//     (`modules/datencenter/logic.js`, `AUTO_NAME.anfrage`). Ce n'est pas le
+//     nom d'un fichier : c'est un mot de la maison, et il se traduit. Le nom
+//     que l'utilisateur a donne a SON fichier, lui, ne se traduit jamais —
+//     c'est pourquoi l'ecran ne passe au traducteur que ce que `istAutoName`
+//     reconnait.
+//  ② Le sous-titre de l'ecran Dokumentation, que `Sec` passe deja a `tt` :
+//     l'appel etait la, l'entree manquait.
+//
+//  POSEES ICI, PAS DANS `src/i18n.auto.js` : le banc `i18n.coverage` lit les
+//  litteraux `tt("…")` des fichiers .jsx ; ① naît dans `logic.js` et arrive a
+//  l'ecran par une variable, et les lignes de `i18n.auto.js` sont citees par
+//  les artefacts du LAUF 4. `nachtraege()` tourne au chargement ET apres la
+//  fusion tardive : les six langues sont justes des maintenant.
+//
+//  A RELIRE PAR QUI TIENT LA LANGUE (posees sans locuteur) : le turc, le
+//  polonais et le roumain des deux entrees. Elles sont listees comme
+//  DOUTEUSES dans `fix/ABW-X16-LANG-02.md` de la ligne O4.
+// ============================================================
+const O4_DOK_SUB = "Alles, was in diesem Zeitraum getan wurde: das Buch der Abteilung — geplant und geschehen, Abweichungen mit Grund, offene Posten, Belege.";
+Object.assign(I18N.fr,{
+  "Anhang Anfrage":"Pièce jointe à la demande",
+  [O4_DOK_SUB]:"Tout ce qui a été fait durant cette période : le livre du service — planifié et réalisé, écarts avec leur motif, postes ouverts, justificatifs."});
+Object.assign(I18N.en,{
+  "Anhang Anfrage":"Request attachment",
+  [O4_DOK_SUB]:"Everything done in this period: the department's book — planned and actual, deviations with their reason, open items, receipts."});
+Object.assign(I18N.tr,{
+  "Anhang Anfrage":"Talep eki",
+  [O4_DOK_SUB]:"Bu dönemde yapılan her şey: bölümün defteri — planlanan ve gerçekleşen, gerekçesiyle sapmalar, açık kalemler, belgeler."});
+Object.assign(I18N.pl,{
+  "Anhang Anfrage":"Załącznik do wniosku",
+  [O4_DOK_SUB]:"Wszystko, co zrobiono w tym okresie: księga działu — zaplanowane i wykonane, odchylenia wraz z przyczyną, pozycje otwarte, dokumenty."});
+Object.assign(I18N.ro,{
+  "Anhang Anfrage":"Atașament la cerere",
+  [O4_DOK_SUB]:"Tot ce s-a făcut în această perioadă: registrul departamentului — planificat și realizat, abateri cu motiv, poziții deschise, documente justificative."});
+// ============================================================
+//  SIM5 · ABW-X16-LANG-01/04/07/10/13 (O1, 22.10.2026) — LES TROIS
+//  PHRASES DU FIL QUI PORTENT UN THEME.
+//
+//  Mesure a l ecran du staging le 21.10 : « Allgemein » et « Problem »
+//  restaient allemands sur l ecran `msgs`, dans les cinq langues et aux
+//  deux largeurs. Le correctif passe les peintures de `TOPICS` par `tt` ;
+//  trois de ces endroits sont des PHRASES ENTIERES dans lesquelles le
+//  theme est glisse — les deux invites de saisie et le message de
+//  confirmation du salarie — et ce sont leurs clefs qui vivent ici.
+//
+//  LES CLEFS NAISSENT DANS `modules/schale/mitteilung-themen.js`, un .js,
+//  et arrivent a l ecran par une variable : ce ne sont pas des litteraux
+//  `tt("…")` d un .jsx, donc `i18n.coverage` ne les demande pas dans
+//  `i18n.auto.js`, dont les lignes sont citees par les artefacts du
+//  LAUF 4. Meme raison que le bloc X16 ci-dessus.
+//
+//  LE MARQUEUR `{thema}` RESTE DANS LA CLEF : six themes feraient dix-huit
+//  phrases pour trois. Le theme, lui-meme traduit, se pose APRES la
+//  traduction de la phrase (`themenSatz`).
+//
+//  A RELIRE PAR QUI TIENT LA LANGUE : les tournures turque, polonaise et
+//  roumaine sont posees sans locuteur. Le doute est ecrit, pas cache.
+// ============================================================
+Object.assign(I18N.fr,{
+  "Mitteilung ({thema}) an den Mitarbeiter …":"Message ({thema}) au collaborateur …",
+  "Mitteilung ({thema}) an die Disposition …":"Message ({thema}) à l'exploitation …",
+  "Gesendet ({thema}) — die zuständige Stelle sieht es sofort":"Envoyé ({thema}) — le service concerné le voit immédiatement"});
+Object.assign(I18N.en,{
+  "Mitteilung ({thema}) an den Mitarbeiter …":"Message ({thema}) to the employee …",
+  "Mitteilung ({thema}) an die Disposition …":"Message ({thema}) to dispatch …",
+  "Gesendet ({thema}) — die zuständige Stelle sieht es sofort":"Sent ({thema}) — the team in charge sees it right away"});
+Object.assign(I18N.tr,{
+  "Mitteilung ({thema}) an den Mitarbeiter …":"Çalışana mesaj ({thema}) …",
+  "Mitteilung ({thema}) an die Disposition …":"Sevkiyata mesaj ({thema}) …",
+  "Gesendet ({thema}) — die zuständige Stelle sieht es sofort":"Gönderildi ({thema}) — ilgili birim bunu hemen görüyor"});
+Object.assign(I18N.pl,{
+  "Mitteilung ({thema}) an den Mitarbeiter …":"Wiadomość ({thema}) do pracownika …",
+  "Mitteilung ({thema}) an die Disposition …":"Wiadomość ({thema}) do dyspozycji …",
+  "Gesendet ({thema}) — die zuständige Stelle sieht es sofort":"Wysłano ({thema}) — właściwy dział widzi to natychmiast"});
+Object.assign(I18N.ro,{
+  "Mitteilung ({thema}) an den Mitarbeiter …":"Mesaj ({thema}) către angajat …",
+  "Mitteilung ({thema}) an die Disposition …":"Mesaj ({thema}) către dispecerat …",
+  "Gesendet ({thema}) — die zuständige Stelle sieht es sofort":"Trimis ({thema}) — departamentul responsabil îl vede imediat"});
+// ============================================================
+//  SIM5 · ABW-X16-LANG-02/05/08/11/14 et -03/06/09/12/15, part O1
+//  (22.10.2026) — LES TITRES DE LA BILANZ ET DU MOIS.
+//
+//  Mesure a l ecran du staging le 21.10 : sur `bilanz` et `monat`, les
+//  titres de section restaient ALLEMANDS en turc, en polonais et en
+//  roumain. Le francais et l anglais les avaient. La cause n est PAS dans
+//  le code de l ecran — `Sec` (legacy/App.jsx) passe deja son titre et son
+//  sous-titre au traducteur : ce sont les ENTREES qui manquaient, et une
+//  clef absente se rend telle quelle.
+//
+//  ⚠ LA LISTE DE LA MESURE EST UN MINORANT. L ecart turc compte
+//  `nb_total: 22` et n en montre que quinze. Les huit titres de la bilanz
+//  sont donc poses ENSEMBLE, comme la famille qu ils sont, et non un par
+//  un au gre de ce que la troncature a laisse voir.
+//
+//  LES DEUX GABARITS A MARQUE ne portent pas leur nombre dans la clef :
+//  « MITARBEITER (5) … » et « MITARBEITER (12) … » sont la MEME phrase.
+//  `ttSatz` masque le nombre, cherche le gabarit nu, et le remet apres la
+//  traduction — meme loi que le bloc X16 ci-dessus.
+//
+//  ⚠ CE QUI N EST PAS ICI, ET POURQUOI : « BUEP » et « HELFER » sont des
+//  CODES de fonction (lib/funktionen.js : « 200 HELFER », « 325 BUEP »),
+//  pas des libelles ; le masque du releve a transforme leur code en « # »
+//  et les a fait passer pour des phrases a nombre. Les traduire casserait
+//  l empreinte des fonctions, ce que cette maison a deja paye (clause 553).
+//  Et « TEAM » en anglais, « Showroom » en francais et en anglais, « STATUS »
+//  en anglais n ont pas d entree parce qu ils n en ont pas besoin : le mot
+//  allemand EST le mot de la langue.
+//
+//  A RELIRE PAR QUI TIENT LA LANGUE : turc, polonais et roumain poses sans
+//  locuteur. Le doute est ecrit, pas cache.
+// ============================================================
+Object.assign(I18N.fr,{
+  "MITARBEITER ({0}) — STUNDEN & VERDIENST":"COLLABORATEURS ({0}) — HEURES & GAIN",
+  "Name = Spalte \"Abgerechnet als\" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle ({0}) läuft über \"Gemeldet als\".":"Nom = colonne « Facturé comme » — vide signifie : comme déclaré. Seul le tableau des doubles vacations ({0}) suit « Déclaré comme »."});
+Object.assign(I18N.en,{
+  "MITARBEITER ({0}) — STUNDEN & VERDIENST":"EMPLOYEES ({0}) — HOURS & EARNINGS",
+  "Name = Spalte \"Abgerechnet als\" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle ({0}) läuft über \"Gemeldet als\".":"Name = “Billed as” column — empty means: as reported. Only the double-shift table ({0}) follows “Reported as”."});
+Object.assign(I18N.tr,{
+  "WOCHENÜBERSICHT":"HAFTAYA BAKIŞ",
+  "STUNDEN PRO FUNKTION":"FONKSİYON BAŞINA SAAT",
+  "MITARBEITER DER WOCHE (ABGERECHNET ALS)":"HAFTANIN ÇALIŞANLARI (FATURALANDIĞI GİBİ)",
+  "ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)":"GÜN BAŞINA TÜM GÖREVLER (FATURALANDIĞI GİBİ)",
+  "MATERIAL IM EINSATZ":"KULLANIMDAKİ MALZEME",
+  "OHNE LEISTUNGSNACHWEIS (LN)":"HİZMET BELGESİ OLMADAN (LN)",
+  "OHNE RECHNUNGSFREIGABE (RE)":"FATURA ONAYI OLMADAN (RE)",
+  "DOPPELSCHICHTEN (GEMELDET ALS)":"ÇİFT VARDİYALAR (BİLDİRİLDİĞİ GİBİ)",
+  "Baustellen-Tage":"Şantiye günleri",
+  "Doppel (Gemeldet)":"Çift (bildirilen)",
+  "FUNKTIONEN":"FONKSİYONLAR",
+  "TOP BAUSTELLEN":"ÖNE ÇIKAN ŞANTİYELER",
+  "STATUS":"DURUM",
+  "MITARBEITER ({0}) — STUNDEN & VERDIENST":"ÇALIŞANLAR ({0}) — SAATLER VE KAZANÇ",
+  "Name = Spalte \"Abgerechnet als\" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle ({0}) läuft über \"Gemeldet als\".":"Ad = „Faturalandığı gibi“ sütunu — boş olması: bildirildiği gibi demektir. Yalnızca çift vardiya tablosu ({0}) „Bildirildiği gibi“ üzerinden işler."});
+Object.assign(I18N.pl,{
+  "WOCHENÜBERSICHT":"PRZEGLĄD TYGODNIA",
+  "STUNDEN PRO FUNKTION":"GODZINY WEDŁUG FUNKCJI",
+  "MITARBEITER DER WOCHE (ABGERECHNET ALS)":"PRACOWNICY TYGODNIA (ROZLICZENI JAKO)",
+  "ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)":"WSZYSTKIE ZLECENIA NA DZIEŃ (ROZLICZONE JAKO)",
+  "MATERIAL IM EINSATZ":"SPRZĘT W UŻYCIU",
+  "OHNE LEISTUNGSNACHWEIS (LN)":"BEZ POTWIERDZENIA PRACY (LN)",
+  "OHNE RECHNUNGSFREIGABE (RE)":"BEZ ZATWIERDZENIA FAKTURY (RE)",
+  "DOPPELSCHICHTEN (GEMELDET ALS)":"PODWÓJNE ZMIANY (ZGŁOSZONE JAKO)",
+  "Baustellen-Tage":"Dni na budowie",
+  "Doppel (Gemeldet)":"Podwójne (zgłoszone)",
+  "FUNKTIONEN":"FUNKCJE",
+  "TOP BAUSTELLEN":"NAJWAŻNIEJSZE BUDOWY",
+  "STATUS":"STAN",
+  "MITARBEITER ({0}) — STUNDEN & VERDIENST":"PRACOWNICY ({0}) — GODZINY I ZAROBEK",
+  "Name = Spalte \"Abgerechnet als\" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle ({0}) läuft über \"Gemeldet als\".":"Nazwisko = kolumna „Rozliczony jako“ — puste oznacza: tak jak zgłoszono. Tylko tabela podwójnych zmian ({0}) korzysta z „Zgłoszony jako“."});
+Object.assign(I18N.ro,{
+  "WOCHENÜBERSICHT":"PRIVIRE DE ANSAMBLU PE SĂPTĂMÂNĂ",
+  "STUNDEN PRO FUNKTION":"ORE PE FUNCȚIE",
+  "MITARBEITER DER WOCHE (ABGERECHNET ALS)":"ANGAJAȚII SĂPTĂMÂNII (DECONTAȚI CA)",
+  "ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)":"TOATE MISIUNILE PE ZI (DECONTATE CA)",
+  "MATERIAL IM EINSATZ":"MATERIALE ÎN UTILIZARE",
+  "OHNE LEISTUNGSNACHWEIS (LN)":"FĂRĂ FOAIE DE LUCRU (LN)",
+  "OHNE RECHNUNGSFREIGABE (RE)":"FĂRĂ APROBARE DE FACTURĂ (RE)",
+  "DOPPELSCHICHTEN (GEMELDET ALS)":"SCHIMBURI DUBLE (RAPORTATE CA)",
+  "Baustellen-Tage":"Zile pe șantier",
+  "Doppel (Gemeldet)":"Duble (raportate)",
+  "FUNKTIONEN":"FUNCȚII",
+  "TOP BAUSTELLEN":"PRINCIPALELE ȘANTIERE",
+  "STATUS":"STARE",
+  "MITARBEITER ({0}) — STUNDEN & VERDIENST":"ANGAJAȚI ({0}) — ORE ȘI CÂȘTIG",
+  "Name = Spalte \"Abgerechnet als\" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle ({0}) läuft über \"Gemeldet als\".":"Nume = coloana „Decontat ca“ — gol înseamnă: așa cum a fost raportat. Doar tabelul schimburilor duble ({0}) folosește „Raportat ca“."});
+
+// ------------------------------------------------------------
+//  SIM5 · ABW-FUHRPARK-02 (22.10.2026, O6) — LE MOTIF DU FOND QUI REFUSE DE
+//  JETER UNE SAISIE. Le volet Uebernahme/Rueckgabe d un vehicule
+//  (FahrzeugProtokollSheet) ne se ferme plus par son fond tant qu il porte un
+//  remplissage : il ecrit cette phrase dans `.fp-form-fehler`, la ou l on a
+//  saisi (doctrine n°83), et « Abbrechen » reste la sortie nommee — rien
+//  n attend un OK.
+//
+//  POSE EN FIN DE `nachtraege()`, apres les clefs d autrui et bien apres la
+//  derniere ligne que les artefacts du LAUF 4 citent dans ce fichier
+//  (`src/i18n.js:2869`) : aucune citation ne se decale.
+//
+//  LES CINQ TRADUCTIONS SONT ASSEMBLEES AVEC DES MORCEAUX QUE LE DICTIONNAIRE
+//  REND DEJA, jamais inventees : « Protokoll » vient de « Das Protokoll bleibt
+//  stehen, als widerrufen markiert… », « deine Eingabe bleibt stehen » de
+//  « Der Speicher hat noch nicht geantwortet… », « Abbrechen » de sa propre
+//  entree. Seule la tournure « pour sortir, appuie sur » est neuve ; elle est
+//  NOMMEE comme relisible par un locuteur dans fix/ABW-FUHRPARK-02.md.
+// ------------------------------------------------------------
+const L06_FOND_OFFEN = "Das Protokoll ist noch nicht unterschrieben — deine Eingabe bleibt stehen. Zum Verlassen „Abbrechen“ drücken.";
+Object.assign(I18N.fr,{[L06_FOND_OFFEN]:"Le procès-verbal n'est pas encore signé — ta saisie reste à l'écran. Pour sortir, appuie sur « Annuler »."});
+Object.assign(I18N.en,{[L06_FOND_OFFEN]:"The protocol is not signed yet — your entry stays on screen. To leave, press “Cancel”."});
+Object.assign(I18N.tr,{[L06_FOND_OFFEN]:"Tutanak henüz imzalanmadı — girdiğin veriler ekranda kalıyor. Çıkmak için „İptal“ düğmesine bas."});
+Object.assign(I18N.pl,{[L06_FOND_OFFEN]:"Protokół nie jest jeszcze podpisany — twój wpis pozostaje na ekranie. Aby wyjść, naciśnij „Anuluj”."});
+Object.assign(I18N.ro,{[L06_FOND_OFFEN]:"Procesul-verbal nu este încă semnat — ce ai introdus rămâne pe ecran. Pentru a ieși, apasă „Anulează”."});
+// ------------------------------------------------------------
+//  SIM5 · CHANTIER ISTZEITEN (22.10.2026, ordre de Wilfrid 15 h 05) — LE
+//  PLANCHER DE PAIE DE 8 H ET SES SONDERFAELLE. Les clefs des portes .js
+//  (sonderfall.js : la cloche au Mitarbeiter) et des lignes d ecran de la
+//  paie. Posees en fin de `nachtraege()`, apres les clefs d autrui : aucune
+//  citation du LAUF 4 ne se decale.
+// ------------------------------------------------------------
+Object.assign(I18N.fr,{
+  "Sonderfall Lohn":"Cas particulier (paie)",
+  "Tag ohne 8-Stunden-Aufstockung (Sonderfall)":"journée sans complément à 8 h (cas particulier)",
+  "Mindestvergütung 8 h (Aufstockung)":"Rémunération minimale 8 h (complément)",
+  "Sonderfall":"Cas particulier",
+});
+Object.assign(I18N.en,{
+  "Sonderfall Lohn":"Special case (payroll)",
+  "Tag ohne 8-Stunden-Aufstockung (Sonderfall)":"day without top-up to 8 h (special case)",
+  "Mindestvergütung 8 h (Aufstockung)":"Minimum pay 8 h (top-up)",
+  "Sonderfall":"Special case",
+});
+Object.assign(I18N.tr,{
+  "Sonderfall Lohn":"Özel durum (maaş)",
+  "Tag ohne 8-Stunden-Aufstockung (Sonderfall)":"8 saate tamamlama olmayan gün (özel durum)",
+  "Mindestvergütung 8 h (Aufstockung)":"Asgari ücret 8 saat (tamamlama)",
+  "Sonderfall":"Özel durum",
+});
+Object.assign(I18N.pl,{
+  "Sonderfall Lohn":"Przypadek szczególny (płace)",
+  "Tag ohne 8-Stunden-Aufstockung (Sonderfall)":"dzień bez uzupełnienia do 8 h (przypadek szczególny)",
+  "Mindestvergütung 8 h (Aufstockung)":"Wynagrodzenie minimalne 8 h (uzupełnienie)",
+  "Sonderfall":"Przypadek szczególny",
+});
+Object.assign(I18N.ro,{
+  "Sonderfall Lohn":"Caz special (salarizare)",
+  "Tag ohne 8-Stunden-Aufstockung (Sonderfall)":"zi fără completare la 8 h (caz special)",
+  "Mindestvergütung 8 h (Aufstockung)":"Remunerație minimă 8 h (completare)",
+  "Sonderfall":"Caz special",
+});
+// ------------------------------------------------------------
+//  SIM5 · ABW-FUHRPARK-02, LA FAMILLE (22.10.2026, O6) — LE MEME MOTIF, POUR
+//  UN VOLET QUI N EST PAS UN PROTOCOLE. Les volets du Datencenter qui portent
+//  une saisie (DokumentPruefDialog : Stand + Notiz ; DatencenterView
+//  « bearbeiten » : Name + Kategorie) ne se vident plus par leur fond : ils
+//  ecrivent ce motif la ou l on a saisi (`.dz-form-fehler`), et « Abbrechen »
+//  reste la sortie nommee. Rien n attend un OK.
+//
+//  POURQUOI UNE SECONDE CLEF ET PAS CELLE DU PROTOCOLE : la premiere nomme un
+//  PROTOCOLE PAS ENCORE SIGNE, ce qu un dialogue de document n est pas. Une
+//  clef qui mentirait sur l objet serait pire qu une clef de plus.
+//
+//  MEMES MORCEAUX EMPRUNTES AU DICTIONNAIRE, meme methode que la clef du
+//  protocole : « Nicht gespeichert » a sa propre entree dans i18n.auto.js
+//  (Non enregistre / Not saved / Kaydedilmedi / Niezapisane / Nesalvat),
+//  « deine Eingabe bleibt stehen » vient de « Der Speicher hat noch nicht
+//  geantwortet… », « Abbrechen » de sa propre entree. Seule la tournure
+//  « pour sortir, appuie sur » est neuve, et c est LA MEME que celle de la
+//  clef du protocole : une seule tournure a relire, pas deux.
+// ------------------------------------------------------------
+const L06_FOND_OFFEN_DZ = "Nicht gespeichert — deine Eingabe bleibt stehen. Zum Verlassen „Abbrechen“ drücken.";
+Object.assign(I18N.fr,{[L06_FOND_OFFEN_DZ]:"Non enregistré — ta saisie reste à l'écran. Pour sortir, appuie sur « Annuler »."});
+Object.assign(I18N.en,{[L06_FOND_OFFEN_DZ]:"Not saved — your entry stays on screen. To leave, press “Cancel”."});
+Object.assign(I18N.tr,{[L06_FOND_OFFEN_DZ]:"Kaydedilmedi — girdiğin veriler ekranda kalıyor. Çıkmak için „İptal“ düğmesine bas."});
+Object.assign(I18N.pl,{[L06_FOND_OFFEN_DZ]:"Niezapisane — twój wpis pozostaje na ekranie. Aby wyjść, naciśnij „Anuluj”."});
+Object.assign(I18N.ro,{[L06_FOND_OFFEN_DZ]:"Nesalvat — ce ai introdus rămâne pe ecran. Pentru a ieși, apasă „Anulează”."});
+// ------------------------------------------------------------
+//  SIM5 · TRAIN 5 — MONATSSPERRE, LES PORTES QUI POSENT UNE PÉRIODE (⑪-⑬).
+//  Le conseil que porte le refus du verrou quand `belegen`,
+//  `zuordnung.anlegen` ou `vertrag.anlegen` touchent un mois clos
+//  (`ZEITRAUM_RAT`, modules/unterkunft/monatsTore.js). Il naît dans un .js et
+//  arrive à l'écran dans le message d'erreur : `i18n.coverage` ne le demande
+//  pas à `i18n.auto.js`, dont les lignes sont citées par les artefacts du
+//  LAUF 4 — même raison que les blocs X16 et ABW ci-dessus.
+//  LE MARQUEUR `{tag}` RESTE DANS LA CLEF : la date se pose après la
+//  traduction. « Zeitraum » suit le dictionnaire (période / period / dönem /
+//  okres / perioadă). À RELIRE PAR QUI TIENT LA LANGUE : tr, pl, ro posés sans
+//  locuteur.
+// ------------------------------------------------------------
+const T5_ZEITRAUM_RAT = "Oder: Zeitraum ab {tag} anlegen.";
+Object.assign(I18N.fr,{[T5_ZEITRAUM_RAT]:"Ou : créer la période à partir du {tag}."});
+Object.assign(I18N.en,{[T5_ZEITRAUM_RAT]:"Or: create the period from {tag}."});
+Object.assign(I18N.tr,{[T5_ZEITRAUM_RAT]:"Ya da: dönemi {tag} tarihinden itibaren oluşturun."});
+Object.assign(I18N.pl,{[T5_ZEITRAUM_RAT]:"Albo: utwórz okres od {tag}."});
+Object.assign(I18N.ro,{[T5_ZEITRAUM_RAT]:"Sau: creați perioada începând cu {tag}."});
 }
 
 // Les corrections curées s'appliquent TOUT DE SUITE : un poste allemand ne
@@ -2815,7 +3558,15 @@ export function uebersetzungenLaden(lang){
   if (!autoLaufend) {
     autoLaufend = import("./i18n.auto.js")
       .then((m) => uebersetzungenEinmischen(m && m.default))
-      .catch(() => false);
+      // BUGS-947 · S010-5 — UN ECHEC NE SE REDEMANDAIT JAMAIS. Le `.catch`
+      // transformait `autoLaufend` en une promesse qui tient `false` POUR
+      // TOUJOURS : la garde `if (!autoLaufend)` voyait une promesse, donc le
+      // morceau ne repartait plus. Un reseau coupe une seconde au demarrage —
+      // le cas normal sur un chantier — laissait l ecran en allemand jusqu au
+      // prochain rechargement complet de la page, pour un Polonais comme pour
+      // un Roumain. Le verrou revient donc a `null` : le prochain appel
+      // (`setActiveLang`, ou simplement le retour du reseau) redemande.
+      .catch(() => { autoLaufend = null; return false; });
   }
   return autoLaufend;
 }
@@ -2828,16 +3579,45 @@ export function uebersetzungenLaden(lang){
 const LOCALES={de:"de-DE",fr:"fr-FR",en:"en-GB",tr:"tr-TR",pl:"pl-PL",ro:"ro-RO"};
 function activeLocale(){return LOCALES[LANG]||LOCALES.de;}
 
-function ttFor(lang,str){if(!str||!lang||lang==="de")return str;
-  const d=I18N[lang];return (d&&d[String(str)]!=null)?d[String(str)]:str;}
-function tt(str){
-  if(str==null)return str;
-  if(LANG==="de")return str;
-  const d=I18N[LANG];if(!d)return str;
+// BUGS-947 · S010-6 — LE PLI VIVAIT DANS UNE SEULE DES DEUX PORTES.
+// `tt` (la langue active) savait couper une chaine composee ; `ttFor` (une
+// langue NOMMEE) ne cherchait que la clef exacte. Or `ttFor` est ce que le
+// code de production appelle quand il ecrit pour QUELQU UN D AUTRE que le
+// lecteur courant — planNachricht, le Leistungsnachweis (ln), l assistent,
+// qui ecrivent dans la langue du salarie. « Unbekannte Rolle: controlling »
+// sortait donc en allemand sur un document polonais alors que
+// « Unbekannte Rolle » est au dictionnaire : exactement le defaut que le pli
+// du 03.09 a repare, et seulement du cote de `tt`. Le corps est desormais
+// UNIQUE et les deux portes l appellent — « un garde arme sur UNE porte
+// n est pas arme sur LES portes » (n°340). Rien du pli n a ete reecrit :
+// ses lignes sont deplacees mot pour mot.
+function ausWoerterbuch(d,str){
   const s0=String(str);
   if(d[s0]!=null)return d[s0];
-  const m=s0.match(/^(.*?)(\s*[(（].+[)）])$/);           // "TITEL (3)" → "TITEL" übersetzen, Zusatz behalten
-  if(m&&d[m[1]]!=null)return d[m[1]]+m[2];
+  // BUGS-947 · L16 #46 — LA COUPE SE FAISAIT SUR LA PREMIERE PARENTHESE.
+  // La regex etait PARESSEUSE : `/^(.*?)(\s*[(（].+[)）])$/`. Pour
+  // « Datei (optional) (2) », `m[1]` valait donc « Datei » — et
+  // « Datei (optional) », qui EST au dictionnaire, n etait jamais essayee.
+  // L ecran rendait « fichier (optional) (2) », a moitie traduit, sur un
+  // libelle de piece jointe.
+  //
+  // On essaie desormais chaque parenthese ouvrante, de la PLUS A DROITE vers
+  // la plus a gauche : la clef la plus longue gagne, et le dernier essai est
+  // exactement l ancien comportement (la parenthese la plus a gauche), donc
+  // rien de ce qui marchait ne se perd. Le suffixe est repris du texte
+  // d origine, espaces compris : « TITEL (3) » garde son espace.
+  //
+  // `hasOwnProperty` et non `d[x]!=null` : cette boucle essaie beaucoup plus
+  // de clefs que l ancienne ligne, et « constructor » ou « toString » tombent
+  // sinon sur l heritage d Object et rendraient une fonction pour un libelle.
+  if(/[)）]\s*$/.test(s0)){
+    for(let i=s0.length-2;i>0;i--){
+      if(s0[i]!=="("&&s0[i]!=="（")continue;
+      const kopf=s0.slice(0,i).replace(/\s+$/,"");
+      if(!kopf)continue;
+      if(Object.prototype.hasOwnProperty.call(d,kopf)&&d[kopf]!=null)return d[kopf]+s0.slice(kopf.length);
+    }
+  }
   // 03.09.2026 (17 h 30) — le pli apprend « : ». Mesure des axes (R06, R05) :
   // « Unbekannte Rolle: controlling » sortait en allemand alors que
   // « Unbekannte Rolle » est au dictionnaire — la valeur suit le deux-points.
@@ -2848,6 +3628,14 @@ function tt(str){
     if(i>0){const a=s0.slice(0,i),b=s0.slice(i+sep.length);
       if(d[a]!=null)return d[a]+sep+(d[b]!=null?d[b]:b);}}
   return s0;}
+
+function ttFor(lang,str){if(!str||!lang||lang==="de")return str;
+  const d=I18N[lang];if(!d)return str;return ausWoerterbuch(d,str);}
+function tt(str){
+  if(str==null)return str;
+  if(LANG==="de")return str;
+  const d=I18N[LANG];if(!d)return str;
+  return ausWoerterbuch(d,str);}
 
 export { LANG, LANGS, tt, ttFor, activeLocale };
 // ------------------------------------------------------------
@@ -2860,6 +3648,53 @@ export { LANG, LANGS, tt, ttFor, activeLocale };
 //  appelants (AuthGate ×2, App l.996) passent tous par ici, et le
 //  premier rendu aussi (AuthGate appelle avant de rendre).
 // ------------------------------------------------------------
+// ------------------------------------------------------------
+//  SIM5 · X16-LANG — LA PHRASE QUI PORTE UN NOMBRE SE TRADUIT NUE.
+//
+//  Mesure du 21.10 (ABW-X16-LANG-03, -06, -09, -12, -15) : « 5 Tage − 1 =
+//  4 Nächte », « Einsatz läuft seit 3 Tag(en) », « kaum genutzt (12 % der
+//  Tage) » restaient allemands dans les cinq langues. Aucune de ces phrases
+//  n'est une clé — le nombre change à chaque dossier — et la règle de la
+//  maison le dit déjà : « une phrase qui porte un nombre n'est pas une clé :
+//  le gabarit garde ses marques, et la traduction se fait sur le gabarit
+//  nu » (lib/assistent/formulierung.js, lib/lnw.js, components/SakraMappe.jsx).
+//
+//  `ttSatz` applique cette règle AU BORD DE L'ÉCRAN, pour les textes que la
+//  logique compose elle-même et qu'un composant ne peut donc pas écrire en
+//  littéral : il MASQUE chaque nombre par `{0}`, `{1}`… cherche le gabarit
+//  nu, et remet les nombres APRÈS la traduction. Sans gabarit, il retombe
+//  exactement sur `tt`/`ttFor` : rien de ce qui marchait ne change.
+//
+//  LE GABARIT PASSE AVANT LE PLI DE `ausWoerterbuch`, et c'est voulu : pour
+//  « kaum genutzt (12 % der Tage) », le pli des parenthèses essaierait
+//  « kaum genutzt » seul et rendrait une ligne à moitié traduite. Un gabarit
+//  trouvé est toujours plus juste qu'un morceau de phrase.
+//
+//  `hasOwnProperty` et non `d[x] != null` : un gabarit masqué peut valoir
+//  « constructor » ou « toString » sur un texte tordu, et l'héritage d'Object
+//  rendrait une fonction pour un libellé (même raison qu'au pli ci-dessus).
+// ------------------------------------------------------------
+function satzAusWoerterbuch(d,str){
+  const s0=String(str);
+  const werte=[];
+  const nackt=s0.replace(/\d+(?:[.,]\d+)?/g,(m)=>`{${werte.push(m)-1}}`);
+  if(nackt!==s0&&Object.prototype.hasOwnProperty.call(d,nackt)&&d[nackt]!=null)
+    return String(d[nackt]).replace(/\{(\d+)\}/g,(m,i)=>(werte[Number(i)]!=null?werte[Number(i)]:m));
+  return ausWoerterbuch(d,s0);}
+
+/** Un texte composé par la logique, dit dans la langue active. */
+export function ttSatz(str){
+  if(str==null)return str;
+  if(LANG==="de")return str;
+  const d=I18N[LANG];if(!d)return str;
+  return satzAusWoerterbuch(d,str);}
+
+/** Le même, dans une langue NOMMÉE : on écrit pour quelqu'un d'autre. */
+export function ttSatzFor(lang,str){
+  if(!str||!lang||lang==="de")return str;
+  const d=I18N[lang];if(!d)return str;
+  return satzAusWoerterbuch(d,str);}
+
 export function setActiveLang(l){
   LANG = l || "de";
   // 13.09.2026 : la langue décide de ce qu'il faut télécharger. Pour l'allemand,

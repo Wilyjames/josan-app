@@ -22,6 +22,10 @@ import { DAYS_S, dateLabel, isoDay, monthLabel } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { maByName } from "../../../lib/lohn.js";
 import { effektiveZelle } from "../../../lib/woche.js";
+// 16.10.2026 · BUGS-947 S119-1 — `splitUhrzeit` est LE lecteur d'horaire de la
+// maison : c'est lui qui a construit `z0.von`/`z0.bis`, et deux lectures d'un
+// même « 07.00-15.00 » inventaient un ecart qui n'existait pas.
+import { splitUhrzeit } from "../../../lib/format.js";
 import { herkunftText } from "../../../lib/herkunft.js";
 import StabilesFeld from "../../../components/StabilesFeld.jsx";
 import { useDurchfuehrung } from "../hooks.js";
@@ -141,7 +145,19 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
       // `nachtschicht: true` reste volontaire ICI : les heures de la Schicht
       // viennent du Kasten, où « 22:00-06:00 » est un service de nuit normal.
       // La faute de saisie se juge sur les Ist-Zeiten, pas sur le plan.
-      for (const w of widersprueche({ plan: { personen },
+      //
+      // 16.10.2026 · BUGS-947 S119-3 — LE PLAN VIENT DU KASTEN, PAS DU REEL.
+      // Les deux cotes recevaient le MEME tableau `personen` : la seconde
+      // contradiction (« anwesend, aber nicht eingeplant ») comparait donc une
+      // liste a elle-meme et ne pouvait jamais se declencher. Le plan se relit
+      // du Kasten, par `effektiveZelle`, exactement comme la section des
+      // differences un peu plus bas.
+      const geplanteNamen = (blk && blk.pers ? blk.pers : [])
+        .map((pp) => (pp.perDay || [])[z0.tag])
+        .map((pd) => effektiveZelle(pd).name)
+        .filter(Boolean)
+        .map((name) => ({ name, anwesend: true }));
+      for (const w of widersprueche({ plan: { personen: geplanteNamen },
         ist: { von: z0.von, bis: z0.bis, nachtschicht: true, personen },
         status: tagStatus }))
         out.push({ ...w, baustelle: z0.baustelle, tag: z0.tag, datum: z0.datum });
@@ -156,7 +172,9 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   const differenzen = (() => {
     // n°193 : le groupement du RÉEL vit dans `differenz.js`, avec la règle
     // qu'il porte — une ligne encore OUVERTE n'est pas une absence constatée.
-    const je = istJeSchicht(df.liste);
+    // S119-2 : les Ist-Zeiten confirmees partent avec la liste, sinon aucune
+    // personne du reel ne porte d'heure et l'ecart d'heures reste invisible.
+    const je = istJeSchicht(df.liste, ist || {});
     const out = [];
     for (const { z0, ist } of je.values()) {
       const blk = (week.blocks || [])[z0.block];
@@ -173,10 +191,16 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
         .map((name) => ({ name, anwesend: true }));
       if (!geplant.length) continue;
       const D = (blk && blk.days && blk.days[z0.tag]) || {};
-      const [pv, pb] = String(D.uhrzeit || "").split("-").map((x) => (x || "").trim());
+      // 16.10.2026 · BUGS-947 S119-1 — UNE SEULE LECTURE DE L'HORAIRE DU
+      // KASTEN. `split("-")` ne connait ni le tiret cadratin « – » ni le
+      // point de « 07.00 », alors que `z0.von`/`z0.bis` viennent de
+      // `splitUhrzeit`, qui les accepte tous deux et normalise en « 07:00 ».
+      // « 07.00-15.00 » donnait donc un ecart d'heures INVENTE, et la
+      // journee ne pouvait plus jamais etre « wie geplant ».
+      const [pv, pb] = splitUhrzeit(D.uhrzeit).map((x) => x || "");
       const diff = schichtDifferenz({
         plan: { personen: geplant, von: pv, bis: pb },
-        ist: { personen: ist, von: z0.von, bis: z0.bis } });
+        ist: { personen: ist, von: z0.von, bis: z0.bis }, datum: z0.datum || null });
       out.push({ ...diff, baustelle: z0.baustelle, tag: z0.tag, datum: z0.datum });
     }
     return out;

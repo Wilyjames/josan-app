@@ -202,12 +202,30 @@ describe("R25 · A10 — ce que la demo cree ne survit ni en orphelin, ni dans l
   });
 
   it("A10 · le menage compte une cle UNE fois, meme quand les deux index la nomment tous les deux", async () => {
+    // S106-3 (BUGS-947) — CE BANC PROUVAIT SON INTENTION PAR UN DETOUR, et le
+    //  detour est tombe avec la correction. Il comparait DEUX menages de suite
+    //  (« n === m ») : cela ne tenait que parce que l ancien compte comptait les
+    //  cles PARCOURUES, sans regarder si elles existaient — un compte
+    //  independant du contenu, donc identique au second tour sur un espace deja
+    //  vide. C est precisement ce que S106-3 corrige : le menage ne compte plus
+    //  que ce qu il a VRAIMENT efface (meme doctrine que le compte des blobs de
+    //  la sortie d usine, « un journal qui exagere ne sert plus a rien le jour
+    //  ou il faut le croire »). Le second menage rend donc zero, et c est juste.
+    //
+    //  L INTENTION, elle, ne bouge pas d un iota et se mesure DIRECTEMENT : une
+    //  cle nommee par les DEUX index ne compte qu une fois. Elle est tenue par
+    //  le `Set` interne du menage, pas par l idempotence.
     await echteWelt();
     await globalDemoAktivieren(ADMIN, "master");   // les deux index disent ["f-echt"]
     setGlobalDemo(false);
+    const vivantes = demoLebt().length;
     const n = await demoRaumLeeren();
-    const m = await demoRaumLeeren();              // deja vide : le meme compte
-    expect(n, "le compte rendu ne double pas les cles nommees des deux cotes").toBe(m);
+    expect(n, "① il compte ce qu il a efface, pas les cles qu il a parcourues")
+      .toBe(vivantes);
+    expect(demoLebt(), "② et il n en laisse aucune vivante").toEqual([]);
+    const m = await demoRaumLeeren();
+    expect(m, "③ un second menage sur un espace vide n efface rien, et le dit")
+      .toBe(0);
   });
 
   it("A10 · la CASCADE de la sortie d'usine emporte le monde demo en entier (Q44, Wortlaut 41)", async () => {

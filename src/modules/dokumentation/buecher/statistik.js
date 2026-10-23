@@ -14,7 +14,7 @@ import { POSTEN, defizitAnalyse } from "../../statistik/logic.js";
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, rund2, summe,
-  korrekturenAus,
+  korrekturenAus, schwelle,
 } from "./_gemeinsam.js";
 
 export const ST_DOMAENEN = ["statistik"];
@@ -27,12 +27,17 @@ const prozent = (x) => (x == null || !Number.isFinite(Number(x)) ? "—" : `${Ma
 export function wirtschaftsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new Date(), aktionName = (c) => c } = {}) {
   const buch = neuesBuch({ abteilungId: "statistik", spanne });
   const stichtag = stichtagVon(spanne, jetzt);
-  const problemTage = Number(schwellen.problemTage) || 7;
+  const problemTage = schwelle(schwellen.problemTage, 7);
   const rent = welt.rent || { zeilen: [], summe: {} };
   const zeilen = (rent.zeilen || []).filter((z) => z && fokusPasst(fokus, z.baustelle, z.kunde));
   const regeln = welt.regeln || {};
   const zielMarge = Number(regeln.zielMarge != null ? regeln.zielMarge : regeln.gruenAb != null ? regeln.gruenAb : regeln.margeGruen) || null;
-  const entscheidungen = (welt.entscheidungen || []).filter(Boolean);
+  // 16.10.2026 · BUGS-947 JOSAN-V2-F13 — LE FOKUS NE TENAIT QUE SUR LES
+  // LIGNES. Les decisions n'etaient filtrees par aucun fokus : un livre tire
+  // sur UNE Baustelle portait les « Entscheidungen offen » de toute la maison,
+  // dans sa Kennzahl comme dans ses listes `offen` / `auffaelligkeiten`.
+  const entscheidungen = (welt.entscheidungen || []).filter(Boolean)
+    .filter((e) => fokusPasst(fokus, e.baustelle));
   const kostenListe = (welt.kostenListe || []).filter((k) => k && imZeitraum(dat(k, "datum", "ts"), spanne) && fokusPasst(fokus, k.titel || k.bezeichnung, k.baustelle, k.kategorie));
   const eigene = (welt.eigeneKosten || []).filter((k) => k && imZeitraum(dat(k, "datum", "ts"), spanne) && fokusPasst(fokus, k.titel, k.baustelle, k.kategorie));
   const rechnungen = (welt.rechnungen || []).filter((r) => r && imZeitraum(dat(r, "datum", "ts", "rechnungsdatum"), spanne) && fokusPasst(fokus, r.baustelle, r.nr, r.kunde));
@@ -78,7 +83,13 @@ export function wirtschaftsbuch(welt, { spanne, schwellen = {}, fokus = "", jetz
     offen.push({ was: "Entscheidung offen", objekt: clean(e.baustelle) || "—", seit, wer: e.akteur || "Statistiker" });
   }
 
-  const S = rent.summe || {};
+  // JOSAN-V2-F13, deuxieme moitie : `rent.summe` est le total DE LA MAISON.
+  // Sous un fokus, les quatre chiffres de tete (Erlös, Kosten, Gewinn, Marge)
+  // sortaient donc de ce total pendant que « Baustellen » et « Baustellen im
+  // Minus » comptaient la seule Baustelle retenue — un en-tete qui se
+  // contredisait lui-meme. Avec un fokus, les totaux se refont donc sur les
+  // lignes RETENUES, par le repli deja ecrit juste dessous.
+  const S = fokus ? {} : (rent.summe || {});
   const erloes = Number(S.erloes) || summe(zeilen, (z) => z.erloes);
   const kosten = Number(S.kosten) || summe(zeilen, (z) => z.kosten);
   const gewinn = S.gewinn != null ? Number(S.gewinn) : rund2(erloes - kosten);

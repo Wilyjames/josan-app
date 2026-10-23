@@ -73,9 +73,12 @@ describe("excelDate / monthKey / quartalLabel", () => {
   it("quartalLabel : mois unique", () => {
     expect(quartalLabel({ weeks: [{ monday: new Date(2026, 6, 6) }] })).toBe("Jul 2026");
   });
-  it("quartalLabel à cheval sur deux années : l'année de départ est PERDUE (bizarrerie)", () => {
+  it("quartalLabel à cheval sur deux années : CHAQUE année se dit (bizarrerie fermée, BUGS-947 L04)", () => {
+    // 16.10.2026 — le banc de caractérisation épinglait l'ancienne bizarrerie
+    // (« Dez–Jan 2026 », l'année de départ perdue). Le code la répare : c'est
+    // le banc qui tourne, pas le code — un témoin retourné garde la réparation.
     expect(quartalLabel({ weeks: [{ monday: new Date(2025, 11, 29) }, { monday: new Date(2026, 0, 5) }] }))
-      .toBe("Dez–Jan 2026");
+      .toBe("Dez 2025–Jan 2026");
   });
   it("quartalLabel sans semaines → chaîne vide", () => {
     expect(quartalLabel(null)).toBe("");

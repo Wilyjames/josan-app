@@ -100,6 +100,11 @@ export const LEHRE_REFUS = Object.freeze({
   unbekannte_lehre: "Diese Lehre gibt es nicht.",
   schon_geschlossen: "Diese Lehre ist schon geschlossen.",
   nicht_geschlossen: "Diese Lehre ist nicht geschlossen — es gibt nichts wieder zu öffnen.",
+  // S061-5 (BUGS-947) : une lecture TOMBEE n est pas un magasin vide. Sans ce
+  //  refus, les trois portes d ecriture travaillaient sur une liste vide.
+  //  Libelle EXISTANT, deja traduit dans les cinq langues (garde `i18n.logik`) :
+  //  les cles neuves de `src/i18n.auto.js` appartiennent au lot L02.
+  speicher_stumm: "Der Speicher des Geräts hat nicht geantwortet.",
 });
 
 /** Un refus NOMMÉ, dans la forme de la maison. */

@@ -13,7 +13,7 @@
 //   ② `widersprueche` — les sept contradictions que le concept nomme.
 //      Elles ne bloquent pas : elles se montrent, l'homme tranche.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { funktionsSchluessel } from "../../lib/funktionen.js"; import { minutenSeitBasis } from "../../lib/dates.js";
 
 const norm = (s) => clean(s).toLowerCase();
 const minuten = (hhmm) => {
@@ -23,30 +23,30 @@ const minuten = (hhmm) => {
 
 // ============================================================
 //  05.09.2026 · S04 « Ist-Zeiten unter dem Regen » — LA DIFFÉRENCE ÉTAIT
-//  RESTÉE UN CHIFFRE NU.
+//  RESTÉE UN CHIFFRE NU. « L'écran doit afficher la DIFFÉRENCE : `+0:40`
+//  en clair, pas un chiffre nu » : l'app montrait « geplant 13:00–23:00 »
+//  et « Ist 13:00–23:40 » et laissait la soustraction à l'homme qui décide
+//  — or c'est CE chiffre-là qui déclenche `Ist akzeptiert`, part au Lohn et
+//  justifie le Nachtzuschlag. Le calcul se fait sur les plages BRUTES.
 //
-//  Le scénario le dit mot pour mot : « L'écran doit afficher la DIFFÉRENCE :
-//  `+0:40` en clair, pas un chiffre nu ». L'app montrait bien les deux
-//  plages — « geplant 13:00–23:00 » d'un côté, « Ist 13:00–23:40 » de
-//  l'autre — et laissait la soustraction à l'homme qui décide. Or c'est
-//  exactement CE chiffre-là qui déclenche la décision (`Ist akzeptiert`),
-//  qui part au Lohn (9,67 h au lieu de 9,00 h) et qui justifie le
-//  Nachtzuschlag. Le faire calculer de tête sous la pluie, à 23:12, c'est
-//  le faire calculer faux.
-//
-//  Le calcul se fait sur les plages BRUTES : la pause est la même des deux
-//  côtés (elle vient du Kasten, pas de la saisie), elle s'annule dans la
-//  soustraction — et 40 minutes de train en retard restent 40 minutes.
-//  Le service de nuit passe minuit : `bis < von` ajoute un tour d'horloge,
-//  sinon « 21:00 → 05:00 » vaudrait −16 h.
+//  21.10.2026 · SOLL-X18-DST — DÉCISION DE WILFRID : « la nuit du 25.10
+//  compte le temps réellement écoulé, pour le repos et la paie ». Le tour
+//  d'horloge de 1440 minutes ne portait AUCUNE Date, donc le changement
+//  d'heure ne pouvait pas y entrer : 22:00 → 06:00 valait 480 minutes la
+//  nuit du 24 au 25.10.2026, où 540 se sont écoulées — et 480 aussi fin
+//  mars, où 420 l'ont été. CINQUIÈME jumelle à l'horloge ; O2 a aligné les
+//  quatre de `src/lib` sur `minutenSeitBasis` (lib/dates.js). Ce
+//  `datum`, le jour du DÉBUT du service, est FACULTATIF : sans lui le tour
+//  d'horloge tient intact, et `b < a` — jamais `b <= a` — garde à zéro deux
+//  bornes égales, au lieu d'en faire une journée entière.
 // ============================================================
-/** Minutes brutes d'une plage `{von,bis}` — null si l'une des deux manque. */
-export function spanneMinuten({ von, bis } = {}) {
+/** Minutes brutes d'une plage `{von,bis}`, écoulées si `datum` est lisible. */
+export function spanneMinuten({ von, bis, datum } = {}) {
   const a = minuten(von), b = minuten(bis);
   if (a == null || b == null) return null;
-  let d = b - a;
-  if (d < 0) d += 1440;
-  return d;
+  const d = b - a < 0 ? b - a + 1440 : b - a;
+  const s = datum ? minutenSeitBasis(datum, 0, a) : null, e = datum ? minutenSeitBasis(datum, b < a ? 1 : 0, b) : null;
+  return (s != null && e != null && e > s) ? e - s : d;
 }
 
 /** « +0:40 » / « -0:15 » / « ±0:00 » — le signe se lit AVANT le chiffre. */
@@ -57,13 +57,13 @@ export function abweichungText(min) {
 }
 
 /**
- * L'écart entre la Schicht PRÉVUE et la Schicht CONSTATÉE.
- *  `{ plan: {von,bis}, ist: {von,bis} }` → `{ minuten, art, text }`, ou
- *  `null` quand l'un des deux côtés n'a pas ses deux heures : on ne dit pas
- *  « ±0:00 » de ce que personne n'a saisi (P4 : « not found » ≠ « égal »).
- */
-export function istAbweichung({ plan = {}, ist = {} } = {}) {
-  const p = spanneMinuten(plan), i = spanneMinuten(ist);
+ * L'écart entre la Schicht PRÉVUE et la CONSTATÉE. `{ plan, ist, datum? }` →
+ *  `{ minuten, art, text }`, ou `null` quand un côté n'a pas ses deux heures :
+ *  on ne dit pas « ±0:00 » de ce que personne n'a saisi (P4). `datum` va aux
+ *  DEUX plages : si toutes deux enjambent la nuit du changement d'heure
+ *  l'heure s'annule, c'est quand UNE SEULE l'enjambe (SOLL-X18). */
+export function istAbweichung({ plan = {}, ist = {}, datum = null } = {}) {
+  const p = spanneMinuten({ ...plan, datum }), i = spanneMinuten({ ...ist, datum });
   if (p == null || i == null) return null;
   const d = i - p;
   return { minuten: d, art: d > 0 ? "mehr" : d < 0 ? "weniger" : "gleich",
@@ -115,7 +115,7 @@ export function istAbweichung({ plan = {}, ist = {} } = {}) {
  *    heures ne sont pas là : on ne sonne pas « ±0:00 » de ce que personne
  *    n'a saisi (P4).
  */
-export function istMeldung({ vorher = null, plan = {}, ist = {} } = {}) {
+export function istMeldung({ vorher = null, plan = {}, ist = {}, datum = null } = {}) {
   // Un défaut de paramètre ne couvre PAS un `null` explicite — et `state:ist`
   // en porte (une entrée effacée, un magasin à peine chargé). Le banc l'a
   // mesuré sur cette porte même : même leçon que `weekEinsaetze` (« un champ
@@ -125,7 +125,7 @@ export function istMeldung({ vorher = null, plan = {}, ist = {} } = {}) {
   const altVon = clean(V.von), altBis = clean(V.bis);
   return {
     neu: !(altVon === von && altBis === bis),
-    abw: istAbweichung({ plan: P, ist: { von, bis } }),
+    abw: istAbweichung({ plan: P, ist: { von, bis }, datum }),
     vorherText: (altVon || altBis) ? `${altVon || "—"}–${altBis || "—"}` : null,
     nachherText: `${von || "—"}–${bis || "—"}`,
   };
@@ -148,7 +148,7 @@ const person = (p) => ({ name: clean(p && p.name), funktion: clean(p && p.funkti
  *  « wieGeplant » ne dit pas « tout va bien » — il dit « rien ne
  *  diffère », ce qui est exactement le clic que le concept demande.
  */
-export function schichtDifferenz({ plan = {}, ist = {} } = {}) {
+export function schichtDifferenz({ plan = {}, ist = {}, datum = null } = {}) {
   const planP = (plan.personen || []).map(person).filter((p) => p.name);
   const istP = (ist.personen || []).map(person).filter((p) => p.name);
   const planVon = new Map(planP.map((p) => [norm(p.name), p]));
@@ -163,7 +163,7 @@ export function schichtDifferenz({ plan = {}, ist = {} } = {}) {
         text: `${p.name} war nicht dabei${r && r.grund ? ` (${r.grund})` : ""}` });
       continue;
     }
-    if (r.funktion && p.funktion && norm(r.funktion) !== norm(p.funktion))
+    if (r.funktion && p.funktion && funktionsSchluessel(r.funktion) !== funktionsSchluessel(p.funktion)) // 21.10.2026 : par code (ARB = HELFER)
       unterschiede.push({ art: "funktion", wer: p.name,
         text: `${p.name}: Funktion ${p.funktion} → ${r.funktion}` });
     // AUDIT G08 — L'HEURE PRÉVUE D'UNE PERSONNE EST CELLE DE SA SCHICHT.
@@ -180,7 +180,7 @@ export function schichtDifferenz({ plan = {}, ist = {} } = {}) {
       // S04 : la ligne portait les deux plages et laissait la soustraction à
       // celui qui lit. `abw` la fait — quand les quatre heures sont là.
       const abw = istAbweichung({ plan: { von: sollVon, bis: sollBis },
-        ist: { von: r.von, bis: r.bis } });
+        ist: { von: r.von, bis: r.bis }, datum });
       unterschiede.push({ art: "zeit_person", wer: p.name, minuten: abw ? abw.minuten : null,
         text: `${p.name}: ${sollVon || "?"}–${sollBis || "?"} → ${r.von || "?"}–${r.bis || "?"}`
           + (abw ? ` · ${abw.text}` : "") });
@@ -196,7 +196,7 @@ export function schichtDifferenz({ plan = {}, ist = {} } = {}) {
   // ---- l'horaire et le véhicule de la Schicht ----
   const pv = clean(plan.von), pb = clean(plan.bis), iv = clean(ist.von), ib = clean(ist.bis);
   if ((iv && pv && iv !== pv) || (ib && pb && ib !== pb)) {
-    const abwS = istAbweichung({ plan: { von: pv, bis: pb }, ist: { von: iv, bis: ib } });
+    const abwS = istAbweichung({ plan: { von: pv, bis: pb }, ist: { von: iv, bis: ib }, datum });
     unterschiede.push({ art: "zeit", minuten: abwS ? abwS.minuten : null,
       text: `Uhrzeit ${pv || "?"}–${pb || "?"} → ${iv || "?"}–${ib || "?"}`
         + (abwS ? ` · ${abwS.text}` : "") });
@@ -246,7 +246,7 @@ export function widersprueche({ plan = {}, ist = {}, status = "" } = {}) {
   for (const p of istP) {
     if (!p.anwesend || !p.funktion) continue;
     const gp = planFn.get(norm(p.name));
-    if (gp && norm(gp) !== norm(p.funktion) && p.funktionUnmoeglich)
+    if (gp && funktionsSchluessel(gp) !== funktionsSchluessel(p.funktion) && p.funktionUnmoeglich)
       out.push({ typ: "funktion_unmoeglich", wer: p.name,
         text: `${p.name}: Funktion ${p.funktion} ohne gültigen Schein` });
   }
@@ -301,20 +301,35 @@ export function widersprueche({ plan = {}, ist = {}, status = "" } = {}) {
  *  · une ligne ENCORE OUVERTE entre « comme au plan » (présente, sans motif) —
  *    mais seulement si la journée est déjà en cours de constat ;
  *  · une journée dont AUCUNE ligne n'est constatée n'ouvre pas de groupe : on
- *    ne déclare pas « wie geplant » ce dont personne n'a rien dit. */
-export function istJeSchicht(liste) {
+ *    ne déclare pas « wie geplant » ce dont personne n'a rien dit.
+ *
+ *  16.10.2026 · BUGS-947 S119-2 — LES HEURES REELLES ENTRENT ICI OU NULLE
+ *  PART. `zeiten` est `state:ist`, la carte des Ist-Zeiten par id d'Einsatz.
+ *  Sans elle, aucune personne du réel ne portait d'heure : la comparaison
+ *  `zeit_person` de `schichtDifferenz` ne pouvait JAMAIS se déclencher, et
+ *  une Schicht finie à 23:40 pour un plan de 15:00 s'affichait « wie
+ *  geplant ». Seule une Ist-Zeit CONFIRMEE (`st === "ok"`, ses deux bornes
+ *  presentées) entre — c'est exactement ce que la paie paiera, et c'est la
+ *  même lecture que les contradictions du board font déjà. L'argument est
+ *  facultatif : sans lui, rien ne change pour les appelants d'avant. */
+export function istJeSchicht(liste, zeiten = null) {
+  const Z = zeiten && typeof zeiten === "object" ? zeiten : null;
+  const echteZeit = (z) => {
+    const iz = Z ? Z[z && z.id] : null;
+    return iz && iz.st === "ok" && iz.von && iz.bis ? { von: iz.von, bis: iz.bis } : null;
+  };
   const je = new Map();
   for (const z of liste || []) {
     if (!z || z.status === "offen") continue;
     const k = z.block + ":" + z.tag;
     if (!je.has(k)) je.set(k, { z0: z, ist: [] });
     je.get(k).ist.push({ name: z.name,
-      anwesend: z.status === "durchgefuehrt", grund: z.grundId || null });
+      anwesend: z.status === "durchgefuehrt", grund: z.grundId || null, ...(echteZeit(z) || {}) });
   }
   for (const z of liste || []) {
     if (!z || z.status !== "offen") continue;
     const g = je.get(z.block + ":" + z.tag);
-    if (g) g.ist.push({ name: z.name, anwesend: true, grund: null });
+    if (g) g.ist.push({ name: z.name, anwesend: true, grund: null, ...(echteZeit(z) || {}) });
   }
   return je;
 }

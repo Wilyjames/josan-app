@@ -62,8 +62,21 @@ describe("n°134 · la trace existe, et elle est branchée", () => {
 
   it("④ le journal ne peut jamais bloquer une saisie de paie", () => {
     // Un magasin indisponible ne doit pas empêcher de corriger un salaire.
-    expect(BLOC).toMatch(/try\{logEreignis\(/);
-    expect(BLOC).toMatch(/catch\{\/\* le journal ne bloque jamais une saisie \*\/\}/);
+    // 16.10.2026 · BUGS-947 · L01 — L'ANCRE EXIGEAIT UNE FORME, `try{…}catch{}`,
+    // ET MEME LE TEXTE DU COMMENTAIRE DANS LE `catch`. Or `try/catch` ne
+    // retient une promesse que si on l'attend : ici l'appel n'etait pas
+    // attendu, donc le `catch` ne pouvait RIEN rattraper — la forme avait
+    // l'air d'une protection sans en etre une. Le rejet est desormais pris
+    // la ou il arrive, par `.catch(...)` sur la promesse elle-meme.
+    // Le FAIT garde est le meme, et mieux tenu : le journal ne peut pas
+    // bloquer la saisie, et son echec ne devient pas un rejet sans voix.
+    // On le DERIVE : l'appel n'est pas attendu, et son rejet est pris.
+    const i = BLOC.indexOf("logEreignis(");
+    expect(i, "le journal n'est plus appele").toBeGreaterThan(-1);
+    expect(BLOC.slice(Math.max(0, i - 6), i), "la saisie ATTEND le journal")
+      .not.toContain("await ");
+    expect(BLOC.slice(i), "un rejet du journal n'est pas pris")
+      .toMatch(/logEreignis\([\s\S]{0,200}?\)\.catch\(/);
   });
 });
 

@@ -33,7 +33,7 @@ let artId = null;
 async function lager() {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  const a = await materialRepository.inventarSpeichern({
+  const a = await materialRepository.inventarSpeichern({ rolle: "material",
     name: "ATWS Signalgeber", kategorie: "sicherung", bestand: 20, einheit: "Stk",
   });
   artId = a.id;

@@ -257,7 +257,7 @@ describe("Szenario 10B — Teamleiter × terrain : l'incident", () => {
     });
     expect((await glockeDispo("material")).some((x) => /PSA/i.test(txt(x))),
       "⑨ le Material reçoit la sienne").toBe(true);
-    const helm = await materialRepository.inventarSpeichern({ name: "Helm", bestand: 10, kategorie: "PSA" });
+    const helm = await materialRepository.inventarSpeichern({ rolle: "material", name: "Helm", bestand: 10, kategorie: "PSA" });
     await materialRepository.inventarFeld(helm.id, "bestand", 7); // 3 retirés
     const mat = await materialRepository.uebersicht();
     expect(mat.inventar.find((a) => a.id === helm.id).bestand, "⑩ trois EPI retirés").toBe(7);

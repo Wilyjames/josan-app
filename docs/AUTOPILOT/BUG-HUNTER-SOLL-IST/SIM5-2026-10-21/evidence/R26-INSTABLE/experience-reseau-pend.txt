@@ -1,0 +1,23 @@
+/bin/bash: line 35: fetch: command not found
+# EXPERIENCE —  qui PEND (hote joignable mais muet : un pare-feu de
+# sortie qui jette les paquets au lieu de refuser la connexion). Le banc
+/bin/bash: line 35: fetch: command not found
+# n'est pas touche ; seul  l'est, depuis la configuration.
+
+la coupure a `state:fileindex` : le blob est DEJA au magasin, l'index n'y est pas 20009ms
+   → Test timed out in 20000ms.
+la coupure a `state:chatindex` : meme mesure sur l'autre couple index/blob 20003ms
+   → Test timed out in 20000ms.
+la coupure APRES l'index (`plan:index`, rang 4) ne laisse pas non plus d'index orphelin 20007ms
+   → Test timed out in 20000ms.
+SANS coupure, la restauration complete ne laisse evidemment aucun orphelin 20004ms
+   → Test timed out in 20000ms.
+LA RAISON, mesuree : l'ordre REEL des ecritures met le blob loin devant son index 20011ms
+   → Test timed out in 20000ms.
+Error: Test timed out in 20000ms.
+Error: Test timed out in 20000ms.
+Error: Test timed out in 20000ms.
+Error: Test timed out in 20000ms.
+Error: Test timed out in 20000ms.
+      Tests  5 failed (5)
+   Duration  104.96s (transform 4.30s, setup 3.83s, import 892ms, tests 100.04s, environment 0ms)

@@ -68,7 +68,7 @@ describe("R26 · A5 — la porte de la restauration regarde la FORME de ce qu'el
     const fehler = backupPruefen(bk);
     expect(fehler, "la porte dit non, en clair").toMatch(/state:verwaltung/);
     expect(fehler).toMatch(/Objekt/);
-    await expect(backupWiederherstellen(bk), "et la restauration jette").rejects.toThrow(/state:verwaltung/);
+    await expect(backupWiederherstellen(bk, { rolle: "master" }), "et la restauration jette").rejects.toThrow(/state:verwaltung/);
     expect(await sGet("state:verwaltung", null), "l'état d'aujourd'hui est intact").toEqual(avant);
   });
 
@@ -81,7 +81,7 @@ describe("R26 · A5 — la porte de la restauration regarde la FORME de ce qu'el
     });
     const fehler = backupPruefen(bk);
     expect(fehler, "la garde nomme le CHAMP, pas seulement la clé").toMatch(/state:verwaltung\.urlaubKonto/);
-    await expect(backupWiederherstellen(bk)).rejects.toThrow(/urlaubKonto/);
+    await expect(backupWiederherstellen(bk, { rolle: "master" })).rejects.toThrow(/urlaubKonto/);
     const s = await sGet("state:verwaltung", {});
     expect(Array.isArray(s.urlaubKonto), "aucun urlaubKonto difforme n'est entré").toBe(false);
     expect(s.urlaubKonto.m1.anspruch, "le droit à congé d'aujourd'hui n'a pas bougé").toBe(30);
@@ -97,7 +97,7 @@ describe("R26 · A5 — la porte de la restauration regarde la FORME de ce qu'el
   it("⑤ `plan:index` devenu un objet est refusé : la restauration entière pend à cet index", async () => {
     const bk = gefaelschtePhoto({ "plan:index": { KW33: true } });
     expect(backupPruefen(bk)).toMatch(/plan:index/);
-    await expect(backupWiederherstellen(bk)).rejects.toThrow(/plan:index/);
+    await expect(backupWiederherstellen(bk, { rolle: "master" })).rejects.toThrow(/plan:index/);
     expect(await sGet("plan:index", null), "l'index d'aujourd'hui tient").toEqual(["KW33"]);
   });
 
@@ -109,7 +109,7 @@ describe("R26 · A5 — la porte de la restauration regarde la FORME de ce qu'el
       "state:verwaltung": { dokumentTypen: [], maDokumente: [], urlaubKonto: { m1: { anspruch: 9999 } } },
     });
     expect(backupPruefen(bk), "la forme est juste : la porte s'ouvre").toBe(null);
-    await backupWiederherstellen(bk);
+    await backupWiederherstellen(bk, { rolle: "master" });
     expect((await sGet("state:verwaltung", {})).urlaubKonto.m1.anspruch).toBe(9999);
   });
 
@@ -117,7 +117,7 @@ describe("R26 · A5 — la porte de la restauration regarde la FORME de ce qu'el
     const echt = await sammleBackup();
     expect(backupFormFehler(echt.keys), "aucune forme de la maison ne fâche sa propre garde").toBe(null);
     expect(backupPruefen(echt)).toBe(null);
-    const r = await backupWiederherstellen(echt);
+    const r = await backupWiederherstellen(echt, { rolle: "master" });
     expect(r.geschrieben, "et elle se restaure").toBeGreaterThan(0);
     expect((await sGet("state:verwaltung", {})).urlaubKonto.m1.genommen, "au chiffre près").toBe(12);
   });
@@ -132,7 +132,7 @@ describe("R26 · A5 — la porte de la restauration regarde la FORME de ce qu'el
     //  restauration a fait du SECOND étage. Ce que ce banc garde reste entier :
     //  les trois comptes, au chiffre près. On les nomme donc un à un plutôt que
     //  de figer la liste des champs, qui s'enrichira encore.
-    const rendu = await backupWiederherstellen(leer);
+    const rendu = await backupWiederherstellen(leer, { rolle: "master" });
     expect(rendu).toMatchObject({ geschrieben: 1, wochen: 0, entfernteWochen: 1 });
     expect(rendu.tabellen, "et il DIT que la photo ne portait aucune table").toBeTruthy();
 
@@ -148,7 +148,7 @@ describe("R26 · A5 — la porte de la restauration regarde la FORME de ce qu'el
     const bk = await sammleBackup();
     expect(bk.keys["file:f1"].data.length).toBe(gross.length);
     await sSet("file:f1", null);
-    await backupWiederherstellen(bk);
+    await backupWiederherstellen(bk, { rolle: "master" });
     expect((await sGet("file:f1", null)).data.length, "rendu octet pour octet").toBe(gross.length);
   });
 });

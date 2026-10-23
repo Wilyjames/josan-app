@@ -24,6 +24,36 @@ const CORS = {
 const json = (obj: unknown, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
+// ============================================================
+//  BUGS-947 · S207-3 — `listUsers` NE REND QUE SA PREMIERE PAGE.
+//
+//  Les deux lectures de comptes Auth demandaient { page: 1, perPage: 200 } et
+//  prenaient le resultat pour la maison entiere. Au 201e compte, deux
+//  mensonges silencieux : `list` perdait le statut invite/actif de tous les
+//  comptes suivants (ils paraissaient invites pour toujours, et l'ecran
+//  proposait « Einladen » a quelqu'un qui a deja son acces), et `reinvite`
+//  repondait « Kein Konto zu dieser E-Mail » a un compte qui existe.
+//
+//  On tourne donc les pages jusqu'a ce qu'une page rende moins que `perPage`.
+//  La borne de 50 pages (10 000 comptes) n'est pas un seuil de mesure : c'est
+//  un garde-fou contre une boucle infinie si l'API se mettait a rendre
+//  toujours une page pleine. Elle est tres au-dessus de la maison.
+// ============================================================
+const AUTH_SEITE = 200;
+const AUTH_MAX_SEITEN = 50;
+
+async function alleAuthKonten(admin: { auth: { admin: { listUsers: (o: { page: number; perPage: number }) => Promise<{ data?: { users?: unknown[] } | null; error?: { message: string } | null }> } } }) {
+  const aus: Array<Record<string, unknown>> = [];
+  for (let page = 1; page <= AUTH_MAX_SEITEN; page++) {
+    const { data, error } = await admin.auth.admin.listUsers({ page, perPage: AUTH_SEITE });
+    if (error) throw new Error(error.message);
+    const seite = (data?.users || []) as Array<Record<string, unknown>>;
+    aus.push(...seite);
+    if (seite.length < AUTH_SEITE) break;
+  }
+  return aus;
+}
+
 const normalizeEmail = (value: unknown) => String(value || "").trim().normalize("NFKC").toLowerCase();
 const isValidEmail = (value: string) => value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
@@ -43,9 +73,25 @@ Deno.serve(async (req) => {
     if (uErr || !u?.user) return json({ error: "Nicht angemeldet" }, 401);
 
     // 2) Vérifier qu'il est Master/Chefin — via drole OU l'un de ses droles (multi-profils).
-    const { data: prof } = await admin.from("profiles").select("role,drole,droles").eq("id", u.user.id).maybeSingle();
+    // ============================================================
+    //  BUGS-947 · routage L16 n°2 — UN COMPTE DESACTIVE RESTAIT ADMIN.
+    //
+    //  Le `select` ne demandait pas `aktiv`, et aucune ligne du fichier ne le
+    //  lisait : une Chefin desactivee gardait donc TOUS les gestes de cette
+    //  fonction — dont `setActive`, par lequel elle se reactivait elle-meme.
+    //  Desactiver un compte etait une decision que le serveur n'appliquait
+    //  pas.
+    //
+    //  `aktiv !== false` et non `aktiv === true` : la colonne est nullable et
+    //  les comptes nes avant son arrivee la portent a NULL. Les refuser
+    //  fermerait la porte a des admins legitimes — on refuse ce qui est
+    //  EXPLICITEMENT desactive.
+    // ============================================================
+    const { data: prof } = await admin.from("profiles").select("role,drole,droles,aktiv").eq("id", u.user.id).maybeSingle();
     const meineRollen = [prof?.drole, ...(Array.isArray(prof?.droles) ? prof.droles : [])];
-    const isAdmin = prof?.role === "disposition" && meineRollen.some((r) => r === "master" || r === "chefin");
+    const ichBinAktiv = prof?.aktiv !== false;
+    const isAdmin = ichBinAktiv && prof?.role === "disposition"
+      && meineRollen.some((r) => r === "master" || r === "chefin");
 
     // ============================================================
     //  07.10.2026 · Wortlaut 390 — « IL DOIT AVOIR LA POSSIBILITÉ D'INVITER
@@ -83,6 +129,9 @@ Deno.serve(async (req) => {
     const darfEinladen = prof?.role === "disposition"
       && EINLADE_AKTIONEN.includes(action)
       && meineRollen.some((r) => r && EINLADE_ROLLEN.includes(r));
+    // n°2 : la porte etroite de la Verwaltung juge la meme chose — un compte
+    // desactive n'invite pas davantage qu'il n'administre.
+    if (!ichBinAktiv) return json({ error: "Dieses Konto ist deaktiviert." }, 403);
     if (!isAdmin && !darfEinladen)
       return json({ error: `Keine Berechtigung (role=${prof?.role ?? "null"}, drole=${prof?.drole ?? "null"}, uid=${u.user.id})` }, 403);
     // Ce profil-là n'invite QUE des Mitarbeiter. Le refus NOMME la limite —
@@ -122,15 +171,18 @@ Deno.serve(async (req) => {
       if (error) return json({ error: error.message }, 400);
       // Statut de confirmation (invité / actif) — résilient si listUsers échoue
       let byId = new Map();
+      let authUnvollstaendig = false;
       try {
-        const { data: users } = await admin.auth.admin.listUsers({ page: 1, perPage: 200 });
-        byId = new Map((users?.users || []).map((x) => [x.id, x]));
-      } catch (_) { /* on renvoie quand même les comptes */ }
+        byId = new Map((await alleAuthKonten(admin)).map((x) => [x.id, x]));
+      } catch (_) { authUnvollstaendig = true; /* on renvoie quand même les comptes */ }
       const rows = (data || []).map((p) => {
         const au = byId.get(p.id);
         return { ...p, confirmed: !!au?.email_confirmed_at, last_sign_in_at: au?.last_sign_in_at || null };
       });
-      return json({ profiles: rows });
+      // S207-3 : si la lecture Auth a echoue, `confirmed: false` est une
+      // SUPPOSITION, pas un fait. L'ecran doit pouvoir le savoir plutot que
+      // d'afficher « invite » a des comptes actifs.
+      return json(authUnvollstaendig ? { profiles: rows, statusUnbekannt: true } : { profiles: rows });
     }
 
     // --- INVITATION ---
@@ -141,6 +193,25 @@ Deno.serve(async (req) => {
       if (!isValidEmail(email)) return json({ error: "Ungültige E-Mail-Adresse" }, 400);
       if (role === "mitarbeiter" && !mitarbeiter_id)
         return json({ error: "Ein Mitarbeiter-Konto muss einem Namen zugeordnet sein." }, 400);
+      // ============================================================
+      //  BUGS-947 · routage L16 X6② — UNE INVITATION DISPOSITION SANS PROFIL.
+      //
+      //  Plus bas, l'upsert ecrit `drole: drole || null`. Une invitation
+      //  `role: "disposition"` sans `drole` creait donc un compte Dispo dont
+      //  le profil est NUL : cote serveur `rolle_aus_drole` rend `null`, donc
+      //  AUCUN droit ; cote ecran, la personne ouvre l'app et ne voit rien,
+      //  sans que personne sache pourquoi. La symetrie avec la ligne
+      //  au-dessus est exacte : un compte Mitarbeiter doit un nom, un compte
+      //  Disposition doit un profil.
+      //
+      //  Et le profil doit etre un profil CONNU : `ALLOWED` est la liste que
+      //  `setRole` exige deja. Un mot inconnu produirait le meme compte sans
+      //  droit, par un autre chemin.
+      // ============================================================
+      if (role === "disposition" && !drole)
+        return json({ error: "Ein Dispositions-Konto muss ein Profil tragen.", grund: "kein_drole" }, 400);
+      if (role === "disposition" && !ALLOWED.includes(drole))
+        return json({ error: "Unbekannte Rolle" }, 400);
 
       // 01.10.2026 · Wortlaut 310 et 334, décision Q-310 — L'INVITATION DE TEST
       // NE FAIT SORTIR AUCUN COURRIEL, ET SEULEMENT SUR LE STAGING.
@@ -210,7 +281,30 @@ Deno.serve(async (req) => {
         id: inv!.user.id, email, role, drole: drole || null,
         mitarbeiter_id: mitarbeiter_id || null, aktiv: true,
       });
-      if (pErr) return json({ error: pErr.message }, 400);
+      // ============================================================
+      //  BUGS-947 · routage L16 A.2/invite — UN COMPTE SANS PROFIL RESTAIT
+      //  DERRIERE.
+      //
+      //  L'utilisateur Auth NAIT d'abord (`inviteUserByEmail` ou
+      //  `generateLink`), le profil s'ecrit ensuite. Quand l'upsert echouait,
+      //  on sortait en 400 sans defaire la naissance : il restait un compte
+      //  Auth sans ligne `profiles`, donc sans role et sans profil. L'ecran
+      //  ne le montre pas (la liste part de `profiles`), et une seconde
+      //  invitation a la meme adresse se heurte a Auth (« already
+      //  registered ») — le compte etait donc invisible ET inreparable par
+      //  l'ecran.
+      //
+      //  On defait donc ce qu'on vient de creer, et on le DIT : si le
+      //  nettoyage echoue a son tour, le message porte l'id, parce qu'il
+      //  faudra la main de quelqu'un.
+      // ============================================================
+      if (pErr) {
+        const { error: wegFehler } = await admin.auth.admin.deleteUser(inv!.user.id);
+        if (wegFehler)
+          return json({ error: pErr.message, grund: "konto_ohne_profil",
+            userId: inv!.user.id, aufraeumen: wegFehler.message }, 500);
+        return json({ error: pErr.message, grund: "profil_abgelehnt", zurueckgenommen: true }, 400);
+      }
       const recipientDomain = email.split("@")[1];
       console.info("Invitation handed to Supabase Auth", { recipientDomain, userId: inv!.user.id });
       return json({
@@ -248,8 +342,14 @@ Deno.serve(async (req) => {
       const email = normalizeEmail(body.email);
       const { redirectTo } = body;
       if (!email) return json({ error: "email erforderlich" }, 400);
-      const { data: liste } = await admin.auth.admin.listUsers({ page: 1, perPage: 200 });
-      const vorhanden = (liste?.users || []).find((x) => normalizeEmail(x.email) === email);
+      // S207-3 : toutes les pages, pas la premiere. Un « kein_konto » rendu
+      // parce qu'on n'a pas tourne la page est un refus a un compte qui
+      // existe — et l'ecran invite alors une adresse deja inscrite, ce que
+      // Auth refuse a son tour.
+      let liste: Array<Record<string, unknown>>;
+      try { liste = await alleAuthKonten(admin); }
+      catch (e) { return json({ error: String((e as Error)?.message || e), grund: "auth_unlesbar" }, 502); }
+      const vorhanden = liste.find((x) => normalizeEmail(x.email) === email);
       if (!vorhanden) return json({ error: "Kein Konto zu dieser E-Mail — bitte normal einladen.", grund: "kein_konto" }, 404);
       if (vorhanden.email_confirmed_at)
         return json({ error: "Dieses Konto ist bereits aktiv — eine Einladung erneut zu senden ändert nichts.", grund: "schon_aktiv" }, 409);
@@ -276,6 +376,28 @@ Deno.serve(async (req) => {
       if (!ALLOWED.includes(drole)) return json({ error: "Unbekannte Rolle" }, 400);
       // Sécurité : on ne se retire pas soi-même les droits (évite de se bloquer hors de l'admin).
       if (userId === u.user.id) return json({ error: "Die eigene Rolle kann nicht geändert werden." }, 400);
+      // ============================================================
+      //  BUGS-947 · routage L16 n°24 — `setRole` PROMOUVAIT UN MITARBEITER.
+      //
+      //  La mise a jour IMPOSAIT `role: "disposition"` sans jamais lire le
+      //  role ACTUEL du compte. Le geste s'appelle « changer le rôle d'un
+      //  accès Disposition EXISTANT » (le commentaire au-dessus le dit), mais
+      //  rien ne verifiait qu'il en soit un : un `userId` de compte
+      //  `mitarbeiter` devenait Disposition, et avec n'importe quel `drole` de
+      //  la liste ALLOWED — `master` compris. Un homme devenait Administrator
+      //  par un seul appel.
+      //
+      //  On LIT donc le compte avant de l'ecrire. Changer un role Dispo reste
+      //  permis ; faire NAITRE un acces Dispo par ce geste ne l'est plus — la
+      //  maison a une porte pour cela, `invite`, et elle a ses propres gardes.
+      // ============================================================
+      const { data: ziel, error: zielFehler } = await admin.from("profiles")
+        .select("role,mitarbeiter_id").eq("id", userId).maybeSingle();
+      if (zielFehler) return json({ error: zielFehler.message }, 400);
+      if (!ziel) return json({ error: "Kein Konto zu dieser userId.", grund: "kein_konto" }, 404);
+      if (ziel.role !== "disposition")
+        return json({ error: "Dieses Konto ist kein Dispositions-Zugang: eine Rolle wird hier geändert, nicht vergeben.",
+          grund: "kein_dispo_konto" }, 409);
       // On aligne aussi droles sur le rôle unique (cohérence multi-profils).
       const { error } = await admin.from("profiles").update({ role: "disposition", drole, droles: [drole] }).eq("id", userId);
       if (error) return json({ error: error.message }, 400);
@@ -331,6 +453,20 @@ Deno.serve(async (req) => {
     if (action === "setActive") {
       const { userId, aktiv } = body;
       if (!userId) return json({ error: "userId erforderlich" }, 400);
+      // ============================================================
+      //  BUGS-947 · routage L16 n°39 — LA GARDE DE SOI MANQUAIT ICI ET A LA
+      //  SUPPRESSION.
+      //
+      //  `setRole` et `setDroles` la portent depuis toujours, avec son motif
+      //  ecrit : « on ne se retire pas soi-meme les droits (evite de se
+      //  bloquer hors de l'admin) ». Mais le meme compte pouvait se
+      //  DESACTIVER ou se SUPPRIMER — ce qui est la meme perte d'acces, en
+      //  pire : sans profil ni compte, il n'y a plus personne pour revenir.
+      //  Si la maison n'a qu'un admin actif, le geste fermait la porte de
+      //  l'administration sur tout le monde.
+      // ============================================================
+      if (userId === u.user.id)
+        return json({ error: "Das eigene Konto kann hier nicht deaktiviert werden." }, 400);
       const { error } = await admin.from("profiles").update({ aktiv: !!aktiv }).eq("id", userId);
       if (error) return json({ error: error.message }, 400);
       return json({ ok: true });
@@ -340,8 +476,26 @@ Deno.serve(async (req) => {
     if (action === "delete") {
       const { userId } = body;
       if (!userId) return json({ error: "userId erforderlich" }, 400);
-      await admin.from("profiles").delete().eq("id", userId);
-      await admin.auth.admin.deleteUser(userId);
+      // BUGS-947 · routage L16 n°39 — la meme garde de soi qu'a `setActive`
+      // (voir son motif la-haut) : un compte qui se supprime lui-meme ne peut
+      // plus revenir du tout.
+      if (userId === u.user.id)
+        return json({ error: "Das eigene Konto kann hier nicht gelöscht werden." }, 400);
+      // BUGS-947 · S207-4 — LES DEUX ERREURS ETAIENT JETEES, ET LA REPONSE
+      // DISAIT « ok ». Un compte dont la suppression echoue (une contrainte
+      // sur `profiles`, un id inconnu d'Auth) etait rapporte comme supprime :
+      // l'ecran retirait la ligne, et l'acces restait ouvert. C'est le pire
+      // sens possible pour un geste de securite.
+      //
+      // L'ORDRE EST GARDE : `profiles` d'abord, Auth ensuite. Si Auth echoue
+      // apres que le profil est parti, on le DIT au lieu de se taire — le
+      // compte n'a plus de profil, donc plus de role ni de vue, mais il peut
+      // encore s'authentifier, et c'est precisement ce qu'il faut savoir.
+      const { error: profilFehler } = await admin.from("profiles").delete().eq("id", userId);
+      if (profilFehler) return json({ error: profilFehler.message }, 400);
+      const { error: authFehler } = await admin.auth.admin.deleteUser(userId);
+      if (authFehler)
+        return json({ error: authFehler.message, grund: "auth_rest", profilEntfernt: true }, 400);
       return json({ ok: true });
     }
 

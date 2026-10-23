@@ -234,15 +234,15 @@ Notés, pas prouvés ici.
 **`bilanz-listen` : un emplacement de la Lage, pas une vue autonome** — et deux
 ancres qu'il ne faut pas confondre :
 
-- `lage.bilanz-tor` est l'**emplacement** dans la Lage (`App.jsx:5653`,
-  `bilanz={bilanzSichtbar ? <div data-anker="lage.bilanz-tor">`) ;
+- `lage.bilanz-tor` est l'**emplacement** dans la Lage (la ligne unique
+  `bilanz={bilanzSichtbar ? <div data-anker="lage.bilanz-tor">` de `App.jsx`) ;
 - `bilanz.tor` est la **section du panneau lui-même**
   (`BilanzWoche.jsx:38`). Le registre donnait la seconde comme ancre de porte :
   elle est **dans** ce qui apparaît, donc elle ne peut pas être le geste qui
   ouvre.
 
 La forme attendue est donc `OUVERTE_A_L_ARRIVEE` :
-`bilanzSichtbar = aufLage && BILANZ_PROFILE.includes(drole)` (`App.jsx:4552`),
+`bilanzSichtbar = aufLage && BILANZ_PROFILE.includes(drole)`, unique dans `App.jsx`,
 aucun pas à jouer. Et le **profil décide** : `BILANZ_PROFILE` vaut `master`,
 `chefin`, `teamleiter`, `qm` (`bilanzRepository.js:29`) — sous
 `einsatzleiter` il ne se monterait pas, et l'échec serait dû au profil, pas à

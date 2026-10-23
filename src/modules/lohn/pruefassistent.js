@@ -426,7 +426,15 @@ export function lohnSimulation({ zeilen = [], anomalien = [], vormonatBrutto = n
     auszahlung: R2(brutto - abzuege),
     offeneKorrekturen: offen,
     vormonatBrutto: vormonatBrutto != null ? R2(vormonatBrutto) : null,
-    veraenderung: vormonatBrutto ? R2(brutto - vormonatBrutto) : null,
+    // BUGS-947 · S168-2 — ZÉRO N'EST PAS « PAS DE MOIS PRÉCÉDENT ». Le test
+    // était la VÉRACITÉ du nombre : un mois d'avant à 0,00 € (personne n'a
+    // travaillé : arrêt long, chantier à l'arrêt, premier mois d'un homme)
+    // rendait donc « aucun changement » — là où l'écart est justement le
+    // brut tout entier, c'est-à-dire le saut que le Prüfassistent existe pour
+    // montrer. La ligne juste au-dessus pose déjà la bonne question
+    // (`!= null`) ; celle-ci ne la posait pas. Le pourcentage, lui, garde son
+    // `> 0` : on ne divise pas par zéro, et un « +∞ % » ne dit rien.
+    veraenderung: vormonatBrutto != null ? R2(brutto - vormonatBrutto) : null,
     veraenderungProzent: vormonatBrutto > 0 ? R2((brutto - vormonatBrutto) / vormonatBrutto * 100) : null,
     abschlussBereit: offen === 0 };
 }

@@ -62,6 +62,34 @@ export function eingabeImDom(dokument) {
   return String(el.value || "").trim() !== "";
 }
 
+// ============================================================
+//  16.10.2026 · ORDRE DE WILFRID — « l'application se déconnecte trop vite…
+//  ça se déconnecte brutalement à cause d'un update ou de je ne sais quoi ».
+//  La garde ne voyait que la SAISIE : un formulaire inscrit, ou un champ
+//  texte en focus avec une valeur. Qui travaillait SANS taper — lire le
+//  plan, ouvrir un tiroir, cocher, glisser — comptait « libre », et la page
+//  se rechargeait sous ses doigts. Le travail, c'est l'ACTIVITÉ : tant que
+//  la main a touché la page il y a moins de RUHE_MS, le rechargement
+//  attend. L'update reste automatique (Wortlaut 371) : il part à la
+//  première accalmie, jamais pendant le geste.
+// ============================================================
+export const RUHE_MS = 45_000;
+let letzteAktivitaet = 0;
+let bewacht = false;
+export function aktivitaetBewachen(ziel) {
+  const w = ziel || (typeof window === "undefined" ? null : window);
+  if (!w || bewacht) return;
+  bewacht = true;
+  const jetzt = () => { letzteAktivitaet = Date.now(); };
+  for (const ev of ["pointerdown", "keydown", "touchstart", "wheel"])
+    w.addEventListener(ev, jetzt, { passive: true, capture: true });
+}
+export function handWarGeradeDa(now = Date.now()) {
+  return letzteAktivitaet > 0 && now - letzteAktivitaet < RUHE_MS;
+}
+/** Test-only reset of the activity memory. */
+export function aktivitaetVergessen() { letzteAktivitaet = 0; }
+
 export function saisieLaeuftIrgendwo(dokument) {
-  return eingabeLaeuft() || eingabeImDom(dokument);
+  return eingabeLaeuft() || eingabeImDom(dokument) || handWarGeradeDa();
 }

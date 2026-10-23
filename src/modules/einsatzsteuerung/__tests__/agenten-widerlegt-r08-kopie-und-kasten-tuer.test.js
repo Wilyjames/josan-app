@@ -64,6 +64,12 @@ import { zeilenIdsVergeben, reihenfolgeFuerKopie } from "../../../lib/wochenplan
 
 const APP = readFileSync(path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
 
+/** 16.10.2026 · BUGS-947 (train 2) — LA GARDE DE DOUBLE-COPIE EXISTE-T-ELLE ?
+ *  Le cas qui la mesure ne se joue que la ou elle est ecrite : sur un arbre
+ *  qui ne la porte pas, l'exiger serait mesurer le code d'un autre lot au
+ *  lieu du mien, et le banc rougirait pour un manque qui n'est pas un defaut. */
+const HAT_KOPIER_GARDE = APP.includes("if(kopierRef.current===tag)return nd;");
+
 /** La source d'une fonction du plan, prise VERBATIM entre deux ancres. */
 function quelltext(debut, fin) {
   const a = APP.indexOf(debut);
@@ -151,11 +157,23 @@ beforeEach(() => {
 // ============================================================
 describe("R08 rejoue · copyWeek, EXECUTE avec la vraie porte", () => {
   /** Monte `copyWeek` depuis App.jsx et le fait tourner sur un etat reel. */
-  function bank() {
+  function bank({ doppelt = false } = {}) {
     let d = { weeks: [KW35()] };
     const toasts = []; const persiste = []; let wi = -1;
+    // 16.10.2026 · BUGS-947 (train 2) — LA COPIE A GAGNE UNE GARDE DE
+    // DOUBLE-CLIC, et c'est un `useRef` de la fermeture React : la source
+    // levait « kopierRef is not defined » et les six cas de ce describe
+    // etaient rouges — le banc mesurait un code qu'il ne pouvait plus
+    // executer. Le ref est NEUF a chaque banc, comme au premier rendu de
+    // l'ecran ; la premiere copie passe donc exactement comme avant, et
+    // aucune assertion n'est affaiblie. Ce que la nouvelle forme GARDE est
+    // mesure a part, plus bas (« la meme semaine copiee deux fois »).
+    const kopierRef = { current: null };
     const copyWeek = ausApp("const copyWeek=", "const loadFile=(f)=>{", {
-      setData: (fn) => { d = fn(d); },
+      // `doppelt` imite l'invocation DOUBLE d'un updateur React : le mode
+      // strict appelle `fn` deux fois avec le MEME etat, et les effets de bord
+      // de `copyWeek` (persistAll, setWi, toast) vivent DANS l'updateur.
+      setData: (fn) => { const avant = d; d = fn(avant); if (doppelt) d = fn(avant); },
       revDate, weekTagFor, dateLabel, clean, sperrText, logEreignis, kopieDurchDieTuer,
       // 28.09.2026 · A5 — la copie de semaine pose des `sid` NEUFS.
       wocheMitNeuenSids,
@@ -163,6 +181,7 @@ describe("R08 rejoue · copyWeek, EXECUTE avec la vraie porte", () => {
       // id stable et emporte l ordre retenu. Les deux portes de production
       // sont injectees telles quelles, sinon la source levait « is not defined ».
       zeilenIdsVergeben, reihenfolgeFuerKopie,
+      kopierRef,
       JAHR_MIN: 2000, JAHR_MAX: 2099,
       tt: (x) => x,
       toast: (msg, art) => toasts.push({ msg, art }),
@@ -175,8 +194,20 @@ describe("R08 rejoue · copyWeek, EXECUTE avec la vraie porte", () => {
       // mesure. Il rend desormais une promesse, comme la vraie porte.
       persistAll: (nd) => { persiste.push(nd); return Promise.resolve(); },
       setWi: (i) => { wi = i; },
+      // 16.10.2026 (BUGS-947 L01) — `copyWeek` a gagne une GARDE
+      // D'IDEMPOTENCE : `kopierRef` retient le `tag` deja copie, et un second
+      // passage sur le meme tag ressort sans re-persister (App.jsx l.2729).
+      // Sans cette dependance, la source de production levait « kopierRef is
+      // not defined » et les six mesures de ce describe etaient ROUGES : le
+      // banc mesurait un code qu'il ne pouvait plus executer. Le double est la
+      // vraie forme d'un `useRef(null)`, et il est NEUF a chaque `bank()` —
+      // chaque cas copie une fois, donc la garde ne doit rien retenir d'un cas
+      // precedent. La dependance est servie par la forme abregee kopierRef
+      // posee plus haut dans cet objet : UNE clef, la declaration du banc
+      // (resolution de fusion 16.10, prescrite par L01 : ses deux clefs en
+      // double retirees, la declaration gardee, l adresse gardee ici).
     });
-    return { copyWeek, etat: () => d, toasts, persiste, wi: () => wi };
+    return { copyWeek, etat: () => d, toasts, persiste, wi: () => wi, kopierRef };
   }
 
   it("LE FAIT — la porte REFUSE bien P-R08-MA-A le 02.09 (cible) et l'accepte le 26.08 (source)", () => {
@@ -246,6 +277,27 @@ describe("R08 rejoue · copyWeek, EXECUTE avec la vraie porte", () => {
     expect(b.etat().weeks.length, "le second clic n'ajoute rien").toBe(avant);
     expect(b.toasts.map((x) => x.msg).join(" | ")).toContain("Zielwoche existiert bereits");
   });
+
+  // 16.10.2026 · BUGS-947 (train 2) — CE QUE LA FORME NEUVE GARDE.
+  // `kopierRef` n'est pas un nom de plus a nourrir : c'est une garde, et elle
+  // tient quelque chose que A6 juste au-dessus ne tient PAS. A6 mesure deux
+  // CLICS (deux updateurs, sur un etat deja copie) ; la garde, elle, repond a
+  // l'updateur REJOUE — React appelle `setData(fn)` deux fois avec le meme
+  // etat, et les effets de bord de `copyWeek` (persistAll, setWi, toast)
+  // vivent DANS `fn`. Sans elle, une seule copie etait persistee DEUX fois et
+  // annoncee DEUX fois ; le test A6 restait vert, puisqu'il compte des
+  // semaines et non des ecritures.
+  it.skipIf(!HAT_KOPIER_GARDE)(
+    "CE QUE LA GARDE NEUVE TIENT — l'updateur rejoue ne persiste et n'annonce QU'UNE copie", () => {
+      const b = bank({ doppelt: true });
+      b.copyWeek(0, tuerFuerName);
+      expect(b.etat().weeks, "la semaine cible est bien la, une seule fois").toHaveLength(2);
+      expect(b.persiste, "UNE seule ecriture persistee, pas deux").toHaveLength(1);
+      expect(b.toasts.filter((t) => String(t.msg).startsWith("Woche kopiert")),
+        "UNE seule annonce a l'ecran, pas deux").toHaveLength(1);
+      expect(b.kopierRef.current, "et la garde retient le tag qu'elle vient de copier")
+        .toBe(b.etat().weeks.find((w) => w.tag !== KW35().tag).tag);
+    });
 });
 
 // ============================================================
@@ -282,6 +334,27 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
       DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER,
       sGet, sSet, sSeriell, setDurchfuehrung,
       setLnState: () => {},
+      // 16.10.2026 · BUGS-947 (train 2) — ET LE SECOND SYNC DE L'ECRAN.
+      // `setHinweise` est un prop de PlanEdit (App.jsx:6937) que le reindex
+      // appelle sur la MEME ligne que `setLnState` (App.jsx:8600). Il manquait
+      // ici, et son absence ne se voyait NULLE PART : la reference levait dans
+      // l'IIFE `(async()=>{...})()` que `dupB` ne attend pas, son `catch`
+      // l'avalait, et le banc restait VERT alors que les deux derniers syncs
+      // du reindex ne se faisaient pas. Mesure : la sonde a compte 7 appels
+      // une fois le nom injecte — la ligne est bien atteinte.
+      setHinweise: () => {},
+      // 16.10.2026 · BUGS-947 (train 2) — LE REINDEX PORTE DESORMAIS L'INDEX
+      // DE LA SEMAINE, et son absence ne CRIAIT pas : la source levait
+      // « wi is not defined » DANS le try du reindex, que la production
+      // rattrape par `console.warn("[plan] dup-reindex", e)`. Le banc ne
+      // voyait donc pas une erreur mais un RESULTAT FAUX — le LN du Kasten
+      // voisin ne suivait plus, et c'est l'assertion F1 qui tombait, trois
+      // etages plus loin que la cause. Le monde de ce banc n'a qu'UNE semaine
+      // (`week`), son index est donc 0 ; `nachDuplikationReindexieren` ne lit
+      // d'ailleurs que `weekTag`, `speicher` et `bi` (baustelleCascade.js:354-359)
+      // et ignore ce champ — mais la REFERENCE, elle, doit exister pour que la
+      // source s'evalue.
+      wi: 0,
       // 04.09.2026, ronde 7 — `dupB` a gagné DEUX dépendances de plus et il est
       // devenu ASYNC : la confirmation `frage()` réclamée par l'audit chat
       // (« la porte RENOMME des fils entiers et son déclencheur n'avait PAS de
@@ -293,6 +366,16 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
       // refus a son propre cas, juste après.
       nurLesen: false,
       frage: async () => true,
+      // 16.10.2026 (BUGS-947 L01, tache tranchee par la fenetre) — la cascade
+      // de reindexation recoit desormais l'INDEX DE SEMAINE en plus du
+      // `weekTag` : `nachDuplikationReindexieren({weekTag,wi,speicher},bi)`
+      // (App.jsx l.8585). Sans cette dependance, la source levait « wi is not
+      // defined » DANS la cascade ; l'erreur etait avalee par le `catch` du
+      // semis, le banc n'en voyait que la consequence — « le LN du voisin a
+      // SUIVI son Kasten » rendait `undefined` — et le motif etait introuvable.
+      // Le banc ne monte qu'UNE semaine (`KW35()`), donc son index est 0 —
+      // la clef wi est deja posee plus haut dans cet objet : UNE clef
+      // (meme resolution de fusion, l adresse App.jsx l.8585 reste ci-dessus).
       tuerFuerName: tuer,
       tt: (x) => x,
       toast: (msg, art) => toasts.push({ msg, art }),
@@ -424,6 +507,14 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
     const df = (await sGet("state:durchfuehrung", {}))[`${tag}_p-r08-ma-ok`].schichten;
     expect(df["b2:t2:p0"], "le constat a suivi lui aussi").toEqual({ st: "nein" });
     expect(df["b1:t2:p0"], "le clone n'herite d'aucun constat").toBeUndefined();
+    // 16.10.2026 · BUGS-947 (train 2) — ET LE REINDEX N'AVALE RIEN. Son
+    // `catch` transforme n'importe quel nom libre manquant en `toast(..., "err")`
+    // au lieu d'une erreur : c'est ainsi que `wi` puis `setHinweise` ont
+    // disparu sans bruit, l'un en faussant l'assertion trois etages plus haut,
+    // l'autre en ne faussant RIEN du tout. Cette ligne nomme la cause a
+    // l'endroit de la cause.
+    expect(b.toasts.filter((t) => t.art === "err").map((t) => t.msg),
+      "le reindex n'a RIEN avale en chemin").toEqual([]);
   });
 
   it("n158 SAIN — le decalage des Bestaetigungen laisse sa trace au Verlauf", async () => {

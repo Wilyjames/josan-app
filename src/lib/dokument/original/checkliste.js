@@ -100,10 +100,20 @@ function kopf(s, D, y) {
 }
 
 /** Les lignes d'une table de position : la valeur dans la colonne ANGABE de
- *  la ligne de même rang. Une ligne qui tombe écrit « entfällt », atténué. */
+ *  la ligne de même rang. Une ligne qui tombe écrit « entfällt », atténué.
+ *
+ *  BUGS-947/S053-5 — ET CE QUI DÉPASSAIT TOMBAIT DANS LE VIDE. La table est
+ *  coupée au nombre de lignes IMPRIMÉES sur le formulaire ; au-delà, les lignes
+ *  étaient simplement jetées — ni sur la feuille, ni en annexe, ni dans le
+ *  protocole. Le matériel, lui, rend déjà ce qui n'a pas trouvé de place. On
+ *  rend donc le dépassement, et l'appelant l'inscrit dans `protokoll.gekuerzt`,
+ *  le canal que la maison a fait pour ça (« ceux qui ont été raccourcis ») :
+ *  une valeur perdue est NOMMÉE, sans phrase neuve à traduire. */
 function positionen(s, D, tabelle, seite) {
   const g = SEITE[seite];
-  zeilen(D, tabelle).slice(0, POS[tabelle].length).forEach((r, i) => {
+  const alle = zeilen(D, tabelle);
+  const platz = POS[tabelle].length;
+  alle.slice(0, platz).forEach((r, i) => {
     let angabe = r && r.angabe;
     let x = g.angabeX, max = g.angabeMax, y = POS[tabelle][i], zeilenMax = 2;
     // A.2.1 : l'original imprime déjà « Personal-Anlage » dans la case. La
@@ -117,6 +127,9 @@ function positionen(s, D, tabelle, seite) {
     s.zelle(`${tabelle}.${i + 1}`, angabe, { x, y, max, size: 7.5, min: 5.5, zeilenMax, umbruchAb: 6.5,
       fett: !!(r && Array.isArray(r.hervorheben)), ton: r && r.entfaellt ? GEDAEMPFT : null });
   });
+  return alle.slice(platz)
+    .map((r) => ({ tabelle, angabe: txt(r && r.angabe) }))
+    .filter((r) => r.angabe);
 }
 
 /** Le matériel planifié, rangé sur les lignes imprimées de sa sorte. Rend les
@@ -139,7 +152,18 @@ function material(s, D, tabelle, seite) {
     // articles y prennent une ligne « Weiteres Material ». La section B n'a
     // aucune ligne libre.
     if (!plaetze.some((p) => p.sorte === sorte)) sorte = MAT_SORTE.WEITERES;
-    const p = plaetze.find((q) => q.sorte === sorte && !q.belegt);
+    //  BUGS-947/S053-4 — UN SECOND ARTICLE DE LA MÊME SORTE PARTAIT EN ANNEXE
+    //  ALORS QU'UNE LIGNE LIBRE L'ATTENDAIT. Le repli sur « Weiteres Material »
+    //  ne se faisait que pour une sorte SANS AUCUNE ligne imprimée ; deux FA ou
+    //  deux PSA, avec une seule ligne « FA » au formulaire, envoyaient le second
+    //  sur la feuille annexe bien que la section A porte des lignes libres. La
+    //  ligne libre de sa sorte d'abord, la ligne libre « Weiteres » ensuite,
+    //  l'annexe en dernier — c'est l'ordre dans lequel une main remplit la
+    //  fiche. (La section B n'a aucune ligne libre : rien n'y change.)
+    let p = plaetze.find((q) => q.sorte === sorte && !q.belegt);
+    if (!p && sorte !== MAT_SORTE.WEITERES) {
+      p = plaetze.find((q) => q.sorte === MAT_SORTE.WEITERES && !q.belegt);
+    }
     if (!p) { rest.push({ material: r.material, soll: r.soll, ist: r.ist }); continue; }
     p.belegt = true;
     if (p.nameX != null && norm(r.material) !== norm(p.gedruckt)) {
@@ -183,8 +207,13 @@ function personalSeite(s, D, reihen, erste, details) {
   // EINSATZDETAILS : la ligne imprimée « Ansprechpartner », puis les autres
   // lignes dans le blanc sous le tableau, comme les fiches réelles les
   // ajoutent à la main (D3 §3.5).
-  const liste = details.slice();
-  const i = liste.findIndex((d) => txt(d && d.bezug) === "Ansprechpartner");
+  //  BUGS-947/S053-7 — UNE ENTRÉE NULLE FAISAIT TOMBER TOUT LE DOCUMENT. La
+  //  recherche se gardait bien (`d && d.bezug`), mais la boucle d'en dessous
+  //  lisait `d.bezug` sans garde : une seule entrée nulle dans
+  //  `einsatzdetails` levait un TypeError, et c'est le PDF entier qui ne
+  //  sortait pas. On écarte donc les entrées vides en tête, une fois.
+  const liste = details.filter(Boolean);
+  const i = liste.findIndex((d) => txt(d.bezug) === "Ansprechpartner");
   if (i >= 0) {
     const [ap] = liste.splice(i, 1);
     s.zelle("einsatzdetails.ansprechpartner", ap.angabe, { x: DETAIL.angabeX, y: DETAIL.ersteY, max: DETAIL.angabeMax, size: 7.5, min: 5.5 });
@@ -210,8 +239,16 @@ export async function checklisteFuellen({ pdf, leer, fonts, G, D, protokoll }) {
   kopf(s1, D, { name: 768, akte: 748 });
   s1.zelle("auftraggeber", wert(D, "auftraggeber"), { x: 44, y: 716.5, max: 232, size: 8, min: 5.5 });
   s1.zelle("funktionAnzahl", wert(D, "funktionAnzahl"), { x: 287, y: 716.5, max: 262, size: 8, min: 5.5 });
-  for (const t of ["a1", "a2", "a3"]) positionen(s1, D, t, "a");
-  for (const t of ["b1", "b2", "b3"]) positionen(s1, D, t, "b");
+  const restPositionen = [];
+  for (const t of ["a1", "a2", "a3"]) restPositionen.push(...positionen(s1, D, t, "a"));
+  for (const t of ["b1", "b2", "b3"]) restPositionen.push(...positionen(s1, D, t, "b"));
+  //  S053-5 : ce que le formulaire n'a pas la place de porter est nommé, dans
+  //  le canal que la maison a fait pour ça.
+  if (protokoll && Array.isArray(protokoll.gekuerzt)) {
+    for (const r of restPositionen) {
+      protokoll.gekuerzt.push({ seite: 1, ort: `${r.tabelle}.ohne_zeile`, text: r.angabe });
+    }
+  }
   const restMaterial = [...material(s1, D, "a4", "a"), ...material(s1, D, "b4", "b")];
   await unterschriften(s1, D);
 

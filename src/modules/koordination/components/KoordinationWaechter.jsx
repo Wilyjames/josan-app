@@ -74,7 +74,21 @@ export default function KoordinationWaechter({ stunden = AUFGABE_ESKALATION_STUN
       // séparées finissent par diverger.
       await notificationsRepository.raeumeAuf({ praefix: AUFGABE_ESKALATION_PRAEFIX,
         typen: [AUFGABE_ESKALATION_TYP], sollIds: notifs.map((n) => n.id) });
-    })().catch((e) => console.warn("[koordination] waechter", e));
+    })().catch((e) => {
+      // BUGS-947 S140-8 — UNE SIGNATURE POSEE D'AVANCE NE SE REESSAIE JAMAIS.
+      // `zuletzt.current` est ecrit AVANT l'envoi (c'est voulu : il empeche
+      // deux tours concurrents de sonner deux fois). Mais quand `sendeAlle`
+      // ou `raeumeAuf` tombait, l'erreur partait dans un console.warn et la
+      // signature restait posee : la garde `signatur === zuletzt.current`
+      // sautait chaque tour suivant, et les escalades de CE fait ne partaient
+      // plus jamais — jusqu'au remontage de l'ecran. Une escalade perdue en
+      // silence, et c'est le seul organe qui la porte.
+      // On repose la signature a `null` : le prochain tour, sur le meme fait,
+      // reessaie. (`null` et non `""` : une signature VIDE est un etat
+      // legitime, voir plus haut.)
+      zuletzt.current = null;
+      console.warn("[koordination] waechter", e);
+    });
   }, [notifs, ko.gelesen]);
 
   return null;

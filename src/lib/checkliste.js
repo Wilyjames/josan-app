@@ -402,7 +402,12 @@ export function postfachDerGruppe(weeks, gruppe, quellen = null) {
       einsaetze.push({ ...e, week, monday: week.monday, datum: dayDate(week.monday, e.tag) });
       if (txt(e.ap)) ansprech.add(txt(e.ap));
     }
-    for (const p of postfachTeam(week, bi, alle)) if (!team.has(p.name)) team.set(p.name, p);
+    // DEFAUT S046-3 — `postfachTeam` (dateien/logic.js) ne filtre que par
+    // Kasten, et `alle` porte encore les Einsaetze STORNIERT. Une personne
+    // dont le seul Einsatz est annule entrait donc dans l equipe de la
+    // checkliste, alors que la boucle au-dessus l ecarte deja des Einsaetze.
+    const nichtStorniert = alle.filter((e) => txt(e.status) !== "Storniert");
+    for (const p of postfachTeam(week, bi, nichtStorniert)) if (!team.has(p.name)) team.set(p.name, p);
 
     // --- le Zusatz de chaque jour : propriété de la mesure, Betra et SiPla ---
     // La propriété du JOUR prime ; quand le Schicht-Detail ne tranche pas, le
@@ -428,7 +433,13 @@ export function postfachDerGruppe(weeks, gruppe, quellen = null) {
 
   const haeufigste = (m) => [...m.entries()].sort((a, c) => (c[1] - a[1]) || a[0].localeCompare(c[0])).map((x) => x[0]);
   const namenSortiert = haeufigste(namen);
-  const kunde = [...kunden.entries()].sort((a, c) => c[1] - a[1]).map((x) => x[0])[0] || "";
+  // DEFAUTS S046-4 et S046-5 — LE KUNDE LE PLUS FREQUENT, SANS HASARD.
+  // Le tri ne portait que sur le COMPTE. Le tri etant stable, deux Kunden a
+  // egalite se departageaient par l ordre d INSERTION, donc par l ordre de
+  // lecture des semaines : le meme dossier rendait deux Kunden differents
+  // selon le chemin. `haeufigste` departage par le nom, comme pour les noms
+  // et les graphies d A-Nummer juste au-dessus.
+  const kunde = haeufigste(kunden)[0] || "";
   // L'A-Nummer se garde dans SA graphie, celle que le plan écrit le plus.
   const anr = nur ? (haeufigste(anrSchrift)[0] || txt(gruppe.nurAnr)) : null;
 
@@ -662,7 +673,13 @@ export function datumsIntervalle(daten) {
   const spannen = [];
   let a = tage[0], v = tage[0];
   for (let i = 1; i < tage.length; i++) {
-    if (tage[i] - v === 86400000) { v = tage[i]; continue; }
+    // DEFAUT JOSAN-V2-R01 — la suite des jours se mesurait en 86 400 000 ms.
+    // Les bornes sont des minuits LOCAUX : au changement d heure de Berlin
+    // l ecart entre deux jours consecutifs vaut 23 h (29.03) ou 25 h (25.10),
+    // et la plage se coupait en deux. On compare donc au JOUR CIVIL suivant.
+    const naechster = new Date(v);
+    naechster.setDate(naechster.getDate() + 1);
+    if (tage[i] === naechster.getTime()) { v = tage[i]; continue; }
     spannen.push({ von: new Date(a), bis: new Date(v) });
     a = tage[i]; v = tage[i];
   }
@@ -803,6 +820,36 @@ export function materialSorte(m) {
   return MAT_SORTE.WEITERES;
 }
 
+// ------------------------------------------------------------
+//  DEFAUTS S046-7, S046-8 et S047-1 — LE SOLL D UN GROUPE DE LIGNES.
+//
+//  S046-7 : la quantite se lisait `Number(String(menge).replace(",", "."))`.
+//  En allemand le point groupe les milliers : « 1.000 » rendait 1 — mille
+//  metres de FA affiches « 1 m » —, et « 1.000,5 » rendait NaN, donc la ligne
+//  comptait comme SANS quantite. Le point des milliers s ote quand une
+//  virgule est la, ou quand le groupage est strict (1.000, 1.234).
+//
+//  S046-8 : `ohneMenge` ne servait qu a choisir entre `null` et le texte.
+//  Des que d AUTRES lignes du meme article portaient une quantite, le SOLL se
+//  lisait complet et les lignes sans quantite ne se signalaient plus nulle
+//  part. Elles se comptent maintenant dans le texte.
+//
+//  S047-1 : les quantites s additionnaient en flottants et s imprimaient
+//  telles quelles : 0,1 + 0,2 donnait « 0,30000000000000004 M ». La somme
+//  s arrondit au millieme AVANT de s ecrire — trois decimales suffisent pour
+//  des metres et des pieces, et aucune saisie de la maison n en porte plus.
+// ------------------------------------------------------------
+/** Un nombre de la saisie allemande, ou `null`. Meme regle que `zahlVon`
+ *  (lnwMaterial.js, nachweis.js) : le point groupe les milliers. */
+function sollMenge(v) {
+  let t = txt(v);
+  if (!t) return null;
+  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+  else if (/^-?\d{1,3}(?:\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");
+  const n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+
 /** Le SOLL d'un groupe de lignes : « 600 M », « 6 Stk », ou plusieurs unités
  *  côte à côte. Aucune conversion, aucune somme entre unités différentes —
  *  additionner des mètres et des pièces fabriquerait un nombre faux. */
@@ -810,18 +857,22 @@ export function sollText(zeilen) {
   const proEinheit = new Map();
   let ohneMenge = 0;
   for (const z of zeilen || []) {
-    const menge = Number(String(z.menge).replace(",", "."));
-    if (!Number.isFinite(menge) || !txt(z.menge)) { ohneMenge += 1; continue; }
+    const menge = sollMenge(z.menge);
+    if (menge === null) { ohneMenge += 1; continue; }
     const e = txt(z.einheit);
     proEinheit.set(e, (proEinheit.get(e) || 0) + menge);
   }
   const teile = [...proEinheit.entries()].map(([e, s]) => {
-    const n = Number.isInteger(s) ? String(s) : String(s).replace(".", ",");
+    const r = Math.round(s * 1000) / 1000;
+    const n = Number.isInteger(r) ? String(r) : String(r).replace(".", ",");
     return e ? `${n} ${e}` : n;
   });
-  if (!teile.length && !ohneMenge) return null;   // rien de prévu ≠ zéro
-  if (!teile.length) return null;
-  return teile.join(" · ");
+  if (!teile.length) return null;   // rien de prévu ≠ zéro
+  // Les lignes sans quantite se DISENT : sans cela un SOLL partiel se lisait
+  // complet, et personne ne savait qu il restait des lignes a completer.
+  return ohneMenge
+    ? `${teile.join(" · ")} + ${ohneMenge} ohne Menge (zu ergänzen)`
+    : teile.join(" · ");
 }
 
 /** L'ordre des sortes, celui du gabarit : FA et LA d'abord, puis les sortes
@@ -865,14 +916,23 @@ export function materialZeilen(bund, prefix, verbrauchIndex = null) {
     if (!name) continue;   // une ligne sans nom n'est pas encore une position
     const k = norm(m.artikelId) ? "a:" + norm(m.artikelId) : "n:" + norm(name);
     if (!gruppen.has(k)) {
-      gruppen.set(k, { name, artikelId: txt(m.artikelId) || null, sorte: materialSorte(m), zeilen: [] });
+      // `schluessel: k` — LA CLÉ STABLE, et elle est calculée UNE SEULE FOIS,
+      // juste au-dessus. 22.10.2026 · A14 : le `nr` d'une ligne de matériel
+      // est un numéro de POSITION (`.4.${i+1}`), tiré du plan après
+      // regroupement et tri. Un matériel ajouté, retiré ou renommé décale les
+      // suivants : une coche rangée sous « A.4.3 » migrerait silencieusement
+      // sur un autre article — une attestation de contrôle sur une chose que
+      // personne n'a contrôlée. La porte range donc sur CETTE clé, jamais sur
+      // le numéro. Les seize points des sections 1 à 3 n'en ont pas besoin :
+      // leurs `nr` viennent de tables de libellés fixes.
+      gruppen.set(k, { schluessel: k, name, artikelId: txt(m.artikelId) || null, sorte: materialSorte(m), zeilen: [] });
     }
     gruppen.get(k).zeilen.push(m);
   }
   return [...gruppen.values()]
     .sort((a, b) => (SORTEN_REIHE.indexOf(a.sorte) - SORTEN_REIHE.indexOf(b.sorte))
       || a.name.localeCompare(b.name))
-    .map((g, i) => ({ nr: `${prefix}.4.${i + 1}`, material: g.name, soll: sollText(g.zeilen),
+    .map((g, i) => ({ nr: `${prefix}.4.${i + 1}`, schluessel: g.schluessel, material: g.name, soll: sollText(g.zeilen),
       // `istFuer` rend toujours un objet ; sa valeur vaut `null` tant que
       // personne n'a confirmé. `null` ≠ `0`, et la cellule vide garde son
       // motif dans la liste « zu ergänzen ».

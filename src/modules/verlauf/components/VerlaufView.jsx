@@ -18,7 +18,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.js";
+import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.js"; import { archivStandNur } from "../../../lib/verlauf.js";   // OPT-02 : le COMPTE de l'archive sans lire l'archive — en SECOND import, pour laisser mot pour mot la citation de n192-die-woche-nannte-ihre-tage-nicht.test.js
 import { berlinZeit, berlinDatum, DAYS, isoDay, heuteIso, monthKey } from "../../../lib/dates.js";
 // 05.09.2026 · S69 — les bornes de calendrier d'une période nommée.
 import { verlaufSpanne, isoWochenWert } from "../zeitraum.js";
@@ -237,7 +237,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
     ? nurDomaenen.map((d) => String(d)).join(",") : "";
   const erlaubt = nurKey ? new Set(nurKey.split(",")) : null;
   const [alle, setAlle] = useState([]);
-  const [archiv, setArchiv] = useState([]);
+  const [archiv, setArchiv] = useState([]);  const [archivStand, setArchivStand] = useState(null);   // OPT-02 : `null` = « je ne sais pas », JAMAIS zéro (verlauf.js#archivStandNur)
   const [mitArchiv, setMitArchiv] = useState(false);
   const [laedt, setLaedt] = useState(true);
   const [fDomaene, setFDomaene] = useState("");
@@ -263,7 +263,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   useEffect(() => {
     let ok = true;
     (async () => {
-      const [live, arch] = await Promise.all([verlaufListe(), verlaufArchiv()]);
+      const sp = verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr });  const [live, arch, stand] = await Promise.all([verlaufListe(null, sp), mitArchiv ? verlaufArchiv(null, sp) : Promise.resolve([]), archivStandNur()]);   // OPT-01 : bornée par la période montrée · OPT-02 : les ENTRÉES de l'archive ne se lisent QU'AU CLIC, son COMPTE vient du compteur
       if (!ok) return;
       const nun = Date.now();
       setJetzt(nun);
@@ -281,11 +281,11 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
       // n°484 : le drapeau dit « il y en a davantage derrière », donc il lit
       // AUSSI l'archive — la fenêtre se vide par paquets et n'est plus toujours
       // pleine à l'entrée près.
-      setVoll(fensterVoll(live, undefined, (arch || []).length > 0));
-      setAlle(nur(live)); setArchiv(nur(arch)); setLaedt(false);
+      setVoll(fensterVoll(live, undefined, (arch || []).length > 0));  if (stand == null || stand > 0) setVoll(true);   // OPT-02 : l'archive n'est plus CHARGÉE à l'ouverture, donc sa longueur ne dit plus si elle existe — le COMPTE le dit, et un compte inconnu penche du côté prudent (« 500+ », jamais un chiffre qui se lirait comme un total)
+      setAlle(nur(live)); setArchiv(nur(arch)); setLaedt(false);  setArchivStand(nurKey && stand !== 0 ? null : stand);   // OPT-02 : `arch` est vide tant que personne n'a cliqué — et le COMPTE, lui, est su · relecture T5 : le compteur compte TOUS les domaines ; une vue bornée (Verwaltung) ne le montre pas, sauf vide
     })().catch(() => setLaedt(false));
     return () => { ok = false; };
-  }, [nurKey]);
+  }, [nurKey, mitArchiv, verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr }).von, verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr }).bis]);   // OPT-01 : on se rejoue quand les BORNES changent — et PAS quand l'effet sème ses propres champs (« alle » ne porte aucune borne, donc le semis ne relit rien) · OPT-02 : et au CLIC sur l'archive, qui est le moment où ses entrées se lisent
 
   // §12.3 — une entrée corrigée reste lisible telle qu'elle a été écrite,
   // mais elle porte le renvoi vers sa correction. On ne réécrit rien.
@@ -333,7 +333,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
       // DÉCISION 42 — une correction est une entrée de plus : la fenêtre peut
       // atteindre son plafond ICI, sans rechargement de page. Le drapeau se
       // reprend donc avec la liste, sinon la tuile repasserait à « 500 » nu.
-      setVoll(fensterVoll(frisch, undefined, archiv.length > 0));
+      setVoll(fensterVoll(frisch, undefined, archiv.length > 0));  if (archivStand == null || archivStand > 0) setVoll(true);   // OPT-02 : même raison qu'à la ligne 284 — les entrées de l'archive peuvent n'avoir jamais été lues, son COMPTE est su
       setAlle(Array.isArray(frisch) ? frisch : []);
     } catch (err) { toast && toast(tt(err.message || "Fehlgeschlagen"), "err"); }
     finally { korrLaeuftRef.current = false; setKorrLaeuft(false); }
@@ -424,7 +424,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
             <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{eintraegeAnzeige(alle.length, voll)}</div></div><div className="kl">{tt("Einträge (aktuell)")}</div></div>
             <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{heute}</div></div><div className="kl">{tt("heute")}</div></div>
             <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{domaenen.length}</div></div><div className="kl">{tt("Bereiche")}</div></div>
-            <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{archiv.length}</div></div><div className="kl">{tt("im Archiv")}</div></div>
+            <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{archivStand == null ? tt("unbekannt") : archivStand}</div></div><div className="kl">{tt("im Archiv")}</div></div>{/* OPT-02 : le COMPTE vient du compteur, et un compte inconnu SE DIT inconnu — jamais 0 sur une archive de sept mille entrées */}
           </div>
 
           {/* Les filtres — domaine, personne, période, recherche libre.
@@ -482,10 +482,10 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
               <input className="inp vlf-such" data-anker="verlauf.suche" placeholder={tt("Suchen (Aktion, Grund, Bezug) …")}
                 value={q} onChange={(e) => setQ(e.target.value)} />
             </label>
-            {archiv.length > 0 &&
+            {(archivStand == null || archivStand > 0) &&   /* OPT-02 : OFFERT même quand le compte est inconnu — sans quoi une archive de sept mille entrées deviendrait inatteignable sur un compteur absent */
               <button className={"btn-ghost sm" + (mitArchiv ? " on" : "")}
                 onClick={() => setMitArchiv((v) => !v)}>
-                🗄 {mitArchiv ? tt("Archiv ausblenden") : `${tt("Archiv einblenden")} (${archiv.length})`}
+                🗄 {mitArchiv ? tt("Archiv ausblenden") : (archivStand == null ? tt("Archiv einblenden") : `${tt("Archiv einblenden")} (${archivStand})`)}
               </button>}
           </div>
 

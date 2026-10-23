@@ -75,12 +75,12 @@ try {
         await page.evaluate(() => { const b = document.querySelector('[data-anker="kraftstoff.verbrauch-woche-wahl"] button[aria-label]'); b && !b.disabled && b.click(); });
         await warte(2000); vor = await zeilen();
       }
-      const s = await page.$('[data-anker="kraftstoff.verbrauch-schwelle"] input');
-      if (!s) return { statut: "FAIL", grund: "kraftstoff.verbrauch-schwelle sans champ" };
+      if (!(await klick(page, "kraftstoff.reiter-einstellungen"))) return { statut: "FAIL", grund: "kraftstoff.reiter-einstellungen absent du Leitstand" }; await warte(1500); const s = await page.$('[data-anker="kraftstoff.einstellungen-toleranz"] input'); // bcdf94f76 : le champ éditable vit dans Einstellungen, VerbrauchWoche ne fait que lire
+      if (!s) return { statut: "FAIL", grund: "kraftstoff.einstellungen-toleranz sans champ" };
       await s.click({ clickCount: 3 }); await s.type("1", { delay: 20 });
-      await klick(page, "kraftstoff.verbrauch-schwelle-speichern");
+      await klick(page, "kraftstoff.einstellungen-toleranz-speichern");
       const gespeichert = await toastDa(page, "Schwelle", 5000);
-      await warte(1500);
+      await klick(page, "kraftstoff.reiter-verbrauch"); await warte(1500);
       const nach = await zeilen();
       const alarm = await lies(page, "kraftstoff.verbrauch-alarm");
       const lu = { seuil: "1 %", toast: gespeichert ? gespeichert.text : null, comparable: vergleichbar(vor), lignes_au_dessus_avant: vor.filter((x) => x.ueber).length, lignes_au_dessus_apres: nach.filter((x) => x.ueber).length, alarme: alarm.da ? alarm.text.slice(0, 160) : null };

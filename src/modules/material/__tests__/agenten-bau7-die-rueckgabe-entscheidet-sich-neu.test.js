@@ -6,7 +6,7 @@
 //  ronde-6-offen.md, section [material+fuhrpark+unterkunft+
 //  fahrgemeinschaft], ligne 7, verbatim :
 //
-//    « 7. Material — rueckgabeNeuEntscheiden({id, status, grund, wer}) : la
+//    « 7. Material — rueckgabeNeuEntscheiden({ rolle: "material",id, status, grund, wer}) : la
 //      Ruckgabe akzeptiert/abgelehnt (repository.js:731) est la seule porte
 //      qui DECHARGE un homme du materiel qu il porte, et l onglet Prufung ne
 //      liste que `pruefung` (MaterialVerfolgung.jsx:77) — un refus errone
@@ -44,7 +44,7 @@ beforeEach(() => {
 /** Un homme porte 2 pièces et les rend : une Rückgabe en Prüfung. */
 async function rueckgabeInPruefung() {
   const art = await materialRepository.inventarSpeichern(
-    { name: "Absperrbake", kategorie: "absperrung", einheit: "Stück", bestand: 20 });
+    { rolle: "material", name: "Absperrbake", kategorie: "absperrung", einheit: "Stück", bestand: 20 });
   await materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe", menge: 2,
     baustelle: BAUSTELLE, uebergabeArt: "direkt", wer: "Lager",
     empfaenger: MANN, empfaengerId: "ma-marek" });
@@ -66,10 +66,11 @@ const lage = async (artId) => {
 describe("R7 · ① la Rückgabe REFUSÉE par erreur se libère — l'homme est déchargé", () => {
   it("sans MOTIF, la porte refuse — l'homme reste débiteur, mais rien n'est menti", async () => {
     const { artId, rId } = await rueckgabeInPruefung();
-    await materialRepository.rueckgabeEntscheiden({ id: rId, status: "abgelehnt",
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: rId, status: "abgelehnt",
       wer: PRUEFER, notiz: "Foto unscharf" });
     await expect(materialRepository.rueckgabeNeuEntscheiden(
-      { id: rId, status: "akzeptiert", wer: PRUEFER, grund: "  " })).rejects.toThrow(/Grund/i);
+      { rolle: "material", id: rId, status: "akzeptiert", wer: PRUEFER, grund: "  " }))
+      .rejects.toThrow(/Grund/i);
     const l = await lage(artId);
     expect(l.rueckgaben[0].status).toBe("abgelehnt");
     expect(l.rueckBuchungen, "rien n'est rentré au Lager").toHaveLength(0);
@@ -77,9 +78,9 @@ describe("R7 · ① la Rückgabe REFUSÉE par erreur se libère — l'homme est 
 
   it("avec MOTIF, le matériel rentre, la première décision reste lisible, le Verlauf porte les deux", async () => {
     const { artId, rId } = await rueckgabeInPruefung();
-    await materialRepository.rueckgabeEntscheiden({ id: rId, status: "abgelehnt",
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: rId, status: "abgelehnt",
       wer: PRUEFER, notiz: "Foto unscharf" });
-    const neu = await materialRepository.rueckgabeNeuEntscheiden({ id: rId, status: "akzeptiert",
+    const neu = await materialRepository.rueckgabeNeuEntscheiden({ rolle: "material", id: rId, status: "akzeptiert",
       wer: PRUEFER, grund: "Foto war in Ordnung — falsche Karte abgelehnt" });
     expect(neu.status).toBe("akzeptiert");
     expect(neu.ersteEntscheidung, "la première décision ne s'efface pas").toBe("abgelehnt");
@@ -97,9 +98,9 @@ describe("R7 · ① la Rückgabe REFUSÉE par erreur se libère — l'homme est 
 
   it("LA CLOCHE part chez l'homme dont la charge change", async () => {
     const { rId } = await rueckgabeInPruefung();
-    await materialRepository.rueckgabeEntscheiden({ id: rId, status: "abgelehnt",
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: rId, status: "abgelehnt",
       wer: PRUEFER, notiz: "Foto unscharf" });
-    await materialRepository.rueckgabeNeuEntscheiden({ id: rId, status: "akzeptiert",
+    await materialRepository.rueckgabeNeuEntscheiden({ rolle: "material", id: rId, status: "akzeptiert",
       wer: PRUEFER, grund: "Irrtum der Prüfung" });
     const n = await notificationsRepository.list({ art: "ma", maId: "ma-marek" });
     expect(n.some((x) => String(x.text || "").includes("Irrtum der Prüfung")
@@ -110,9 +111,9 @@ describe("R7 · ① la Rückgabe REFUSÉE par erreur se libère — l'homme est 
 describe("R7 · ② la Rückgabe LIBÉRÉE par erreur se reprend — sans fabriquer de stock", () => {
   it("le mouvement de retour est retiré, la charge revient à l'homme", async () => {
     const { artId, rId } = await rueckgabeInPruefung();
-    await materialRepository.rueckgabeEntscheiden({ id: rId, status: "akzeptiert", wer: PRUEFER });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: rId, status: "akzeptiert", wer: PRUEFER });
     expect((await lage(artId)).rueckBuchungen, "le retour est booké").toHaveLength(1);
-    const neu = await materialRepository.rueckgabeNeuEntscheiden({ id: rId, status: "abgelehnt",
+    const neu = await materialRepository.rueckgabeNeuEntscheiden({ rolle: "material", id: rId, status: "abgelehnt",
       wer: PRUEFER, grund: "Nur eine von zwei Baken lag im Lager" });
     expect(neu.status).toBe("abgelehnt");
     const l = await lage(artId);
@@ -125,10 +126,10 @@ describe("R7 · ② la Rückgabe LIBÉRÉE par erreur se reprend — sans fabriq
 
   it("si la contre-écriture a DISPARU, la porte n'invente rien — elle aligne la pièce sur le stock", async () => {
     const { artId, rId } = await rueckgabeInPruefung();
-    await materialRepository.rueckgabeEntscheiden({ id: rId, status: "akzeptiert", wer: PRUEFER });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: rId, status: "akzeptiert", wer: PRUEFER });
     const l0 = await lage(artId);
     await materialRepository.bewegungLoeschen(l0.rueckBuchungen[0].id, PRUEFER, "P-R7-Testabbau");
-    const neu = await materialRepository.rueckgabeNeuEntscheiden({ id: rId, status: "abgelehnt",
+    const neu = await materialRepository.rueckgabeNeuEntscheiden({ rolle: "material", id: rId, status: "abgelehnt",
       wer: PRUEFER, grund: "Irrtum — und die Gegenbuchung war schon weg" });
     expect(neu.status, "la pièce dit enfin ce que le stock dit déjà").toBe("abgelehnt");
     const l = await lage(artId);
@@ -141,15 +142,15 @@ describe("R7 · ② la Rückgabe LIBÉRÉE par erreur se reprend — sans fabriq
 describe("R7 · ③ les refus qui protègent la porte", () => {
   it("une Rückgabe ENCORE en Prüfung se décide, elle ne se corrige pas", async () => {
     const { rId } = await rueckgabeInPruefung();
-    await expect(materialRepository.rueckgabeNeuEntscheiden({ id: rId, status: "akzeptiert",
+    await expect(materialRepository.rueckgabeNeuEntscheiden({ rolle: "material", id: rId, status: "akzeptiert",
       wer: PRUEFER, grund: "zu früh" })).rejects.toThrow(/Ungültige Entscheidung/i);
   });
 
   it("redire la MÊME décision ne fabrique ni trace ni écriture", async () => {
     const { artId, rId } = await rueckgabeInPruefung();
-    await materialRepository.rueckgabeEntscheiden({ id: rId, status: "akzeptiert", wer: PRUEFER });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: rId, status: "akzeptiert", wer: PRUEFER });
     const avant = (await verlaufListe("material")).length;
-    await materialRepository.rueckgabeNeuEntscheiden({ id: rId, status: "akzeptiert",
+    await materialRepository.rueckgabeNeuEntscheiden({ rolle: "material", id: rId, status: "akzeptiert",
       wer: PRUEFER, grund: "sans objet" });
     expect((await verlaufListe("material")).length, "un non-geste ne se journalise pas").toBe(avant);
     expect((await lage(artId)).rueckBuchungen, "et ne double pas le retour").toHaveLength(1);

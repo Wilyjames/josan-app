@@ -81,7 +81,7 @@ import { registerRepository } from "../../datencenter/registerRepository.js";
 import { lnPostfachRepository, LN_POSTFACH_QK, LN_POSTFACH_STAND_QK } from "../postfachRepository.js";
 import {
   fuerBaustelle, nachZeitraum, filtern,
-  deckung, kwSchliessbar, kwVonIso,
+  deckung, kwSchliessbar, kwVonIso, kwSpanneVonTag,
   ACHSEN, ACHSE_TAG, ACHSE_WOCHE, NICHT_GEMESSEN,
   LN_TRAEGER, KONTROLLE_OFFEN, KONTROLLE_ANGENOMMEN, KONTROLLE_KORREKTUR,
   AKTION, ERWARTUNG_STAND, Z_ARCHIVIERT,
@@ -284,7 +284,36 @@ export default function LnPostfach({
     ausnahmen: stand ? stand.ausnahmen : null,
     zeiger: Array.isArray(zeigerQ.data) ? zeigerQ.data : null,
   }), [erwartungen, gefiltert, stand, zeigerQ.data]);
-  const schliessbar = useMemo(() => kwSchliessbar(deck), [deck]);
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 S155-5 / S155-6 — LA CLÔTURE SE DÉCIDAIT SUR CE
+  //  QUE L'ÉCRAN MONTRAIT.
+  //
+  //  `deck` est la couverture AFFICHÉE : les attentes coupées aux deux bornes
+  //  de l'écran (`von`..`bis`) et bornées au chantier ouvert (`baustelleKey`),
+  //  contre `gefiltert` — les dossiers déjà passés par les filtres de la file.
+  //  `schliessbar` et le `offen` envoyé à la porte en sortaient. Trois façons
+  //  de fermer une semaine encore ouverte :
+  //    · `von` posé en milieu de semaine : les jours d'avant ne comptaient pas ;
+  //    · `bis` posé plus loin : des attentes d'autres semaines entraient ;
+  //    · dans la vue encastrée (`baustelleKey` posé), un seul chantier était
+  //      contrôlé pour une clôture qui vaut pour toute la semaine.
+  //
+  //  La clôture a donc SON deck : la semaine ISO entière (lundi→dimanche de
+  //  `kwDerAnsicht`), sans filtre de chantier et sans filtre de file. Celui
+  //  qu'on AFFICHE ne change pas — il répond à une autre question.
+  // ------------------------------------------------------------
+  const abschlussErwartungen = useMemo(() => {
+    const e = rechnung.erwartungen;
+    if (!Array.isArray(e)) return null;
+    const sp = kwSpanneVonTag(clean(von));
+    if (!sp) return null;      // aucune semaine désignée : rien à mesurer
+    return e.filter((x) => x.datum >= sp.von && x.datum <= sp.bis);
+  }, [rechnung.erwartungen, von]);
+  const abschlussDeck = useMemo(() => deckung(abschlussErwartungen, lesung.dossiers, {
+    ausnahmen: stand ? stand.ausnahmen : null,
+    zeiger: Array.isArray(zeigerQ.data) ? zeigerQ.data : null,
+  }), [abschlussErwartungen, lesung.dossiers, stand, zeigerQ.data]);
+  const schliessbar = useMemo(() => kwSchliessbar(abschlussDeck), [abschlussDeck]);
   const erwZeile = useMemo(() => new Map(
     rechnung.erw && Array.isArray(rechnung.erw.zeilen) ? rechnung.erw.zeilen.map((z) => [z.sid, z]) : []),
   [rechnung.erw]);
@@ -352,9 +381,30 @@ export default function LnPostfach({
       setFehler(tt("Dieser Eintrag stammt aus dem klassischen Ablauf — er bekommt zuerst einen Papier-Leistungsnachweis."));
       return;
     }
+    // ------------------------------------------------------------
+    //  16.10.2026 · BUGS-947 S155-7 / S155-8 — UNE PÉRIODE À MOITIÉ REMPLIE
+    //  PARTAIT À NULL, ET LE GESTE S'ANNONÇAIT RÉUSSI.
+    //
+    //  `zeitraum: von && bis ? {…} : null` : qui remplit UNE seule des deux
+    //  dates envoyait `zeitraum: null` — le document était rangé SANS période,
+    //  et l'écran répondait « Zuordnung gespeichert ». Rien ne vérifiait non
+    //  plus `von <= bis` : une période à l'envers partait telle quelle, et
+    //  elle ne couvre alors aucun jour.
+    //
+    //  Les deux cas se disent AVANT la porte, et la saisie reste à l'écran.
+    // ------------------------------------------------------------
+    const v = clean(zuVon), b = clean(zuBis);
+    if ((v && !b) || (!v && b)) {
+      setFehler(tt("Bitte einen Zeitraum wählen"));
+      return;
+    }
+    if (v && b && v > b) {
+      setFehler(tt("Bitte einen gültigen Zeitraum wählen"));
+      return;
+    }
     const ok = await mitPorte(() => dokumentAblage.zuordnen(d.dokumentId, {
       baustelle: clean(zuBaustelle) || null,
-      zeitraum: clean(zuVon) && clean(zuBis) ? { von: clean(zuVon), bis: clean(zuBis) } : null,
+      zeitraum: v && b ? { von: v, bis: b } : null,
       kunde: kundeDesKastens(clean(zuBaustelle)),
       modell: clean(zuModell) || null,
       grund: clean(zuGrund), revision: d.revision, von: wer,
@@ -382,9 +432,11 @@ export default function LnPostfach({
   const kwSchliessen = async () => {
     const kw = kwDerAnsicht();
     if (!kw) { setFehler(tt("Ohne Kalenderwoche wird nichts abgeschlossen.")); return; }
+    // BUGS-947 S155-5 / S155-6 : le compte envoyé à la porte est celui de la
+    // SEMAINE ENTIÈRE, pas celui de la vue.
     await mitPorte(() => lnPostfachRepository.kwSchliessen({
-      kw, offen: deck.gemessen ? deck.offen : null,
-      ausnahmen: (deck.erwartungen || []).filter((e) => e.ausnahme).map((e) => e.ausnahme),
+      kw, offen: abschlussDeck.gemessen ? abschlussDeck.offen : null,
+      ausnahmen: (abschlussDeck.erwartungen || []).filter((e) => e.ausnahme).map((e) => e.ausnahme),
       von: wer, grund: tt("Dokumentarischer Wochenabschluss"),
     }), "Woche dokumentarisch abgeschlossen");
   };
@@ -1081,6 +1133,12 @@ export default function LnPostfach({
                 <button type="button" className="btn-dark" data-anker="ln-postfach.kw-schliessen"
                   disabled={!rechte.abschluss.darf || laeuft || !schliessbar.moeglich || !kwDerAnsicht() || !!kwStand}
                   title={!rechte.abschluss.darf ? rechtGrund("abschluss")
+                    // BUGS-947 S155-2 : pendant qu'une action tourne, le bouton
+                    // est grisé par `laeuft` et la chaîne de titres l'ignorait :
+                    // l'infobulle promettait encore la clôture. Le libellé est
+                    // celui que la maison emploie déjà pour une écriture en
+                    // cours (traduit dans les cinq langues) — aucun texte neuf.
+                    : laeuft ? tt("Wird gespeichert …")
                     : !kwDerAnsicht() ? tt("Ohne Kalenderwoche wird nichts abgeschlossen.")
                       : kwStand ? tt("Diese Woche ist bereits abgeschlossen — der Abschluss wird nicht zweimal geschrieben.")
                         // 01.10.2026 · Wortlaut 330 (sonde lnp-r5) : le rappel « ni Freigabe

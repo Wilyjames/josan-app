@@ -87,14 +87,18 @@ beforeEach(() => {
 //  ① LES LIGNES D'AUJOURD'HUI (clause 546)
 // ------------------------------------------------------------
 describe("① n°466 · les trois lignes citées, relues dans le code d'aujourd'hui", () => {
-  it("l.122 juge `zrVon`, l.163 juge `von`, l.80 réduit au mois par slice(0, 7)", () => {
+  it("le garde juge `zrVon` et `von`, et réduit au mois par slice(0, 7) — les trois lignes se dérivent du contenu", () => {
     const l = SRC.split("\n");
-    // BEFUNDE cite l.104 et l.140 ; le correctif n°465 du lot K7 les a
-    // déplacées de dix-huit et vingt-trois lignes. Le code d'aujourd'hui fait
-    // foi, et le banc dit où elles sont.
-    expect(l[121]).toContain("const zuBest = await rechnungMonatVerriegelt(zrVon);");
-    expect(l[162]).toContain("const zuZeitraum = await rechnungMonatVerriegelt(von);");
-    expect(l[79]).toContain('const m = String(datum || "").slice(0, 7);');
+    // BEFUNDE cite l.104 et l.140 ; les correctifs des 16 et 18.10 les ont
+    // déplacées DEUX fois. 18.10 : un numéro de ligne cité appartient à une
+    // branche — le banc dérive désormais les positions du contenu, et
+    // n'affirme que l'EXISTENCE et l'ORDRE, qui sont le constat.
+    const zBest = l.findIndex((z) => z.includes("const zuBest = await rechnungMonatVerriegelt(zrVon);"));
+    const zZeit = l.findIndex((z) => z.includes("const zuZeitraum = await rechnungMonatVerriegelt(von);"));
+    const zMon = l.findIndex((z) => z.includes('const m = String(datum || "").slice(0, 7);'));
+    expect(zMon, "la réduction au mois a disparu").toBeGreaterThanOrEqual(0);
+    expect(zBest, "le garde de bestaetigen a disparu").toBeGreaterThan(zMon);
+    expect(zZeit, "le garde de zeitraumZuordnen a disparu").toBeGreaterThan(zBest);
   });
 
   it("le correctif n°465 est bien là : la RÉPÉTITION passe devant le verrou", () => {
@@ -116,7 +120,7 @@ describe("① n°466 · les trois lignes citées, relues dans le code d'aujourd'
     // TROIS appels, et pas un ne porte une FIN de période : les deux de
     // l'aller jugent le DÉBUT du Leistungszeitraum, et le troisième — celui
     // de `ablehnen` (l.210 aujourd'hui, l.186 avant le correctif n°465) — juge le mois du KASTEN, dérivé de sa clé.
-    expect(appels).toEqual(["zrVon", "von", "`20${wo[3]}-${wo[2]}-01`"]);
+    expect(appels).toEqual(["tag", "zrVon", "von"]); // 16.10 BUGS-947 (L09, tranche 2) : le mois du Kasten se derive de lnMonatAusKey — l appel au gabarit est remplace par l aide qui juge `tag` ; toujours AUCUNE fin de periode
     expect(appels.join(" ")).not.toMatch(/bis/i);
     // Et le garde ne prend qu'UN argument de date : il ne pourrait pas juger
     // deux mois même si on le voulait.

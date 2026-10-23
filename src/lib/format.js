@@ -39,7 +39,7 @@ export const clean=(x)=>String(x??"").replace(/\s+/g," ").trim();
 /** Deux décimales, à l'arrondi du demi vers le haut. Le seul endroit de la
  *  maison où ce calcul est écrit. Pour un euro de ligne de paie, passer par
  *  `geldLinie` (lib/lohn.js), qui porte le sens métier. */
-export const rund2=(x)=>Math.round((+x||0)*100)/100;
+export const rund2=(x)=>Math.round(Number((((+x||0)*100)).toPrecision(15)))/100;   // BLANC-O4-PAIE-04, tranche par Wilfrid (sa regle du 21 h 12, §0 bis 21 h 57) : la regle ECRITE juste au-dessus (« le demi vers le haut ») n etait pas appliquee. 14,03 EUR/h x 330 min = 77,165 EUR rendait 77,16 — le binaire place 77.16499999999999, donc x100 = 7716.499999999999 et Math.round descend. toPrecision(15) nettoie ce bruit AVANT d arrondir : la technique de prozentSatz (lib/lohn.js:142). Mesure : 10 887 couples taux x minutes sur 1 440 720 gagnaient le centime qui leur revenait. Chiffres et rayon : fix/ORDRE-PAIE-4-PAIE-AU-CENTIME.md §7
 // ============================================================
 //  21.08 · DÉFAUT n°319 — DEUX AUTORITÉS DISAIENT SI UN NOM EST LE MÊME HOMME.
 //
@@ -137,7 +137,14 @@ export const schluesselKarteNormalisieren=(karte)=>{
     const i=k.indexOf("_");
     const nk=i<0?k:`${k.slice(0,i)}_${namensSchluessel(k.slice(i+1))}`;
     if(nk!==k)geaendert=true;
-    if(!(nk in neu)||String(karte[k])>String(neu[nk]))neu[nk]=karte[k];
+    // S064-3 — `String(v)` rend « [object Object] » pour TOUT objet : deux
+    // valeurs en collision se comparaient egales, et c'etait la PREMIERE
+    // lue qui restait, a l'envers de ce que le commentaire ci-dessus promet.
+    // On compare la forme JSON, qui distingue les objets et garde exactement
+    // l'ordre lexicographique des chaines (meme guillemet de tete des deux
+    // cotes) : les cartes reelles, dont les valeurs sont des chaines
+    // « horodatage|canal », ne changent pas de vainqueur.
+    if(!(nk in neu)||JSON.stringify(karte[k])>JSON.stringify(neu[nk]))neu[nk]=karte[k];
   }
   return geaendert?neu:karte;
 };
@@ -213,9 +220,21 @@ export const prozent=(n)=>{
 export const stunden=(h)=>`${Number(h||0).toFixed(1).replace(".",",")} h`;
 export const parseHM=(s)=>{const m=/^(\d{1,2})[:.](\d{2})/.exec(clean(s));return m?(+m[1])*60+(+m[2]):null;};
 export function splitUhrzeit(u){const m=/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})/.exec(clean(u));return m?[m[1].replace(".",":"),m[2].replace(".",":")]:[null,null];}
-export const fmtH=(min)=>`${Math.floor((min||0)/60)}:${String((min||0)%60).padStart(2,"0")}`;
+// S065-4 / S064-6 — `fmtH(-30)` rendait « -1:-30 » : `Math.floor` descend sur
+// un negatif et `%` garde le signe du dividende. Le signe se lit AVANT le
+// calcul et se pose une fois, comme `fmtCountdown` le fait depuis le 02.09.
+export const fmtH=(min)=>{const n=min||0,s=n<0?"-":"",a=Math.abs(n);
+  return `${s}${Math.floor(a/60)}:${String(a%60).padStart(2,"0")}`;};
 export const initials=(n)=>clean(n).split(" ").filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase();
-export function normTel(t){let s=String(t||"").replace(/[^0-9]/g,"");if(!s)return"";if(s.startsWith("00"))s=s.slice(2);else if(s.startsWith("0"))s="49"+s.slice(1);return s;}
+export function normTel(t){let s=String(t||"").replace(/[^0-9]/g,"");if(!s)return"";
+  if(s.startsWith("00"))s=s.slice(2);else if(s.startsWith("0"))s="49"+s.slice(1);
+  // S064-7 — LE ZERO INTERURBAIN SURVIVAIT A L'INDICATIF. La forme que les
+  // cartes de visite ecrivent, « +49 (0)170 1234567 », perd ses parentheses au
+  // nettoyage et laisse « 490170… » : un numero qu'aucun reseau ne joint, donc
+  // un lien tel:/WhatsApp mort SANS erreur. Un numero national allemand ne
+  // commence jamais par zero : ce zero-la est toujours l'interurbain.
+  if(/^490/.test(s))s=s.replace(/^490+/,"49");
+  return s;}
 
 /** Formate un numéro canonique pour l'écran sans changer sa valeur stockée.
  * Les numéros allemands sont rendus sous la forme `+49 170 123 4567` ; les
@@ -225,8 +244,34 @@ export function formatTel(t){
   const d=normTel(t);if(!d)return"";
   const gruppen=(rest)=>{const out=[];while(rest.length>4){out.push(rest.slice(0,3));rest=rest.slice(3);}if(rest)out.push(rest);return out.join(" ");};
   if(d.startsWith("49")&&d.length>2){const national=d.slice(2);const vor=national.slice(0,Math.min(3,national.length));const rest=national.slice(vor.length);return `+49 ${vor}${rest?" "+gruppen(rest):""}`;}
-  const land=d.length>10?d.slice(0,2):d.slice(0,1);const rest=d.slice(land.length);
+  const land=landesVorwahl(d);const rest=d.slice(land.length);
   return `+${land}${rest?" "+gruppen(rest):""}`;
+}
+
+// S064-8 — L'INDICATIF SE DEVINAIT A LA LONGUEUR. `d.length>10?2:1` donnait
+// deux chiffres a tout numero long : un portable americain « +1 212 555 0123 »
+// s'affichait « +12 125 550 123 », un indicatif qui n'existe pas. Et la maison
+// parle roumain, polonais et turc (40, 48, 90) : elle lit ces numeros-la.
+//
+// La regle de l'UIT (E.164) se dit en trois lignes et ne devine rien : les
+// zones 1 et 7 ont un indicatif d'UN chiffre, la liste des indicatifs a DEUX
+// chiffres est close (celle-ci), tout le reste en a trois.
+const VORWAHL_2 = new Set([
+  "20", "27",
+  "30", "31", "32", "33", "34", "36", "39",
+  "40", "41", "43", "44", "45", "46", "47", "48", "49",
+  "51", "52", "53", "54", "55", "56", "57", "58",
+  "60", "61", "62", "63", "64", "65", "66",
+  "81", "82", "84", "86",
+  "90", "91", "92", "93", "94", "95", "98",
+]);
+/** L'indicatif pays d'un numero canonique (chiffres seuls, sans « + »). */
+export function landesVorwahl(d){
+  const s=String(d||"").replace(/[^0-9]/g,"");
+  if(!s)return"";
+  if(s[0]==="1"||s[0]==="7")return s.slice(0,1);
+  if(VORWAHL_2.has(s.slice(0,2)))return s.slice(0,2);
+  return s.slice(0,Math.min(3,s.length));
 }
 // ============================================================
 //  TEST 9 · DÉFAUT n°167 — LE LIEN WHATSAPP ÉTAIT CONSTRUIT SUR UN NUMÉRO BRUT.
@@ -277,3 +322,61 @@ export function fmtCountdown(ms){const vorbei=ms<0,ab=Math.abs(ms);
   // Le turc n'a pas de préposition (i:"") : son marqueur du passé se place APRÈS.
   if(vorbei)return w.i?`${w.s} ${kern}`:`${kern} ${w.s}`;
   return w.i?`${w.i} ${kern}`:kern;}
+
+// ============================================================
+//  BUGS-947 · L13 — UN NOMBRE ALLEMAND SE LIT AVEC UN ANALYSEUR,
+//  PAS AVEC `+x`. ET IL SE LIT D'UN SEUL ENDROIT.
+//
+//  Le clavier de la maison écrit « 1.150,50 ». `+"1.150,50"` vaut NaN, et
+//  `NaN || 0` vaut 0 : les deux écritures du même loyer — avec et sans
+//  séparateur de milliers — entraient toutes les deux comme ZÉRO, et ce
+//  zéro était enregistré comme une MESURE.
+//
+//  LA RÈGLE, et c'est elle qui compte : une absence et un zéro ne disent
+//  pas la même chose. Ce qui n'est pas un nombre rend `null`, jamais 0 —
+//  à l'appelant de refuser d'écrire.
+//
+//  POURQUOI ELLE EST ICI, ET PLUS DANS TROIS MODULES. Trois lots de la
+//  campagne en ont eu besoin le même jour (S189-4 / S190-2 pour la
+//  Statistik, S196-* pour l'Unterkunft, les mengen des Nachträge pour les
+//  Projekte) et chacun a écrit sa copie, parce qu'aucun n'avait le droit de
+//  toucher `src/lib/**`. Trois copies d'une règle d'ARGENT est exactement
+//  la forme qui dérive : il a suffi d'une irrégularité d'écriture — l'euro
+//  en glyphe littéral dans l'une, en échappement dans les autres — pour
+//  qu'on le remarque. Une seule lecture, 57 points d'appel, n°319.
+//
+//  LE NOM dit ce que la valeur EST : « la Zahl AUS un texte allemand ».
+//  Il ne se choisit pas tout seul : `zahlDe` était le premier jet, or
+//  `src/modules/kraftstoff/verbrauchSchaetzung.js` porte déjà un `zahlDe`
+//  privé qui fait l'INVERSE (un nombre vers « 12,3 »). Deux fonctions de
+//  sens opposé sous le même nom sont un piège MUET — celui qui importe la
+//  mauvaise obtient une valeur du mauvais type sans qu'aucun banc ne crie.
+//  On cherche donc le nom dans tout le dépôt avant d'exporter. (Même
+//  raison, même jour : le `monateZwischen` de `src/lib/lnw.js` — des Date
+//  vers « MM/AAAA » — a gardé son nom, et celui de la Statistik s'appelle
+//  `monatsSpanne`.)
+// ============================================================
+/** « 1.150,50 » · « 1150,50 » · « 1 150,50 » · « 1.150 » · « 1150.50 » → nombre.
+ *  Tout le reste (vide, texte, deux virgules, « 1.15 ») → `null`, jamais 0.
+ *
+ *  L'ordre des gestes n'est pas indifférent :
+ *   ① un nombre reste lui-même, mais un NaN ou un Infinity rend `null` ;
+ *   ② l'espace, l'espace INSÉCABLE et le signe euro tombent — le champ est
+ *      souvent recopié depuis un écran qui les affiche — et les trois tirets
+ *      unicode (−, –, —) deviennent le moins ASCII ;
+ *   ③ LA VIRGULE DÉCIDE : s'il y en a une, les points sont des milliers ;
+ *   ④ sinon, des points en groupes de trois sont des milliers (« 1.150 »),
+ *      et un point isolé reste une décimale anglaise (« 1150.50 ») ;
+ *   ⑤ ce qui ne ressemble toujours pas à un nombre rend `null`. */
+export function zahlAusDe(roh) {
+  if (roh == null) return null;
+  if (typeof roh === "number") return Number.isFinite(roh) ? roh : null;
+  let t = String(roh).replace(/[\s\u00a0\u20ac]/g, "").replace(/[\u2212\u2013\u2014]/g, "-");
+  if (!t) return null;
+  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+  // Que des points, et tous en groupes de trois : des milliers (« 1.150 »).
+  else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");
+  if (!/^-?\d*\.?\d+$/.test(t)) return null;
+  const n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}

@@ -358,11 +358,22 @@ describe("④ la suppression part à la corbeille et revient avec son motif", ()
 //  ⑥ LA MESURE FAUSSE SE RECTIFIE — la porte l'a toujours su
 // ============================================================
 describe("⑥ Wirkung — 15 000 € frappés pour 1 500 € ne restent pas", () => {
-  const vorschlagen = () => entscheidungRepository.vorschlagen({
-    baustelle: "Karlsruhe Gbf", problem: "Kraftstoff zu hoch",
-    massnahme: "Ein Fahrzeug weniger", verantwortlich: "Winter",
-    bereich: "kraftstoff", potenzialKosten: 2000, potenzialErloes: 0,
-  }, "Wilfrid");
+  // BUGS-947 · S191-2 : la carte est menée jusqu'à « Umgesetzt » par les
+  // vraies portes avant qu'on mesure son effet. Ce cas mesure la
+  // RECTIFICATION d'une mesure (le §K du 04.09), et elle est inchangée ; ce
+  // que le raccourci d'avant gardait en plus, c'est de chiffrer le résultat
+  // d'une mesure que personne n'avait décidée — le défaut S191-2.
+  const vorschlagen = async () => {
+    const e = await entscheidungRepository.vorschlagen({
+      baustelle: "Karlsruhe Gbf", problem: "Kraftstoff zu hoch",
+      massnahme: "Ein Fahrzeug weniger", verantwortlich: "Winter",
+      bereich: "kraftstoff", potenzialKosten: 2000, potenzialErloes: 0,
+    }, "Wilfrid");
+    await entscheidungRepository.statusSetzen(e.id, "Entschieden", "GF");
+    await entscheidungRepository.statusSetzen(e.id, "In Umsetzung", "EL");
+    await entscheidungRepository.statusSetzen(e.id, "Umgesetzt", "EL");
+    return e;
+  };
 
   it("la mesure rectifiée porte l'ancien chiffre, le nouveau et le motif", async () => {
     const e = await vorschlagen();

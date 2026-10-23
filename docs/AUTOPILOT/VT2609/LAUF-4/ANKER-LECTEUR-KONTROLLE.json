@@ -1072,10 +1072,10 @@
    "anker": [
     "bericht-leser-status-in_bearbeitung"
    ],
-   "motif": "L'APP REND CE NOM, ET LE RELEVE NE PEUT PAS LE VOIR. Ecrit : `data-anker={\"bericht-leser-status-\" + s}` (src/modules/koordination/components/BerichtLeser.jsx:537). Le nom n'existe nulle part en toutes lettres : il est CONSTRUIT a l'execution, et ce releve lit du texte, pas un programme. LA PREUVE EST LA VARIABLE, LUE : `s`, le statut du rapport ; `in_bearbeitung` en est un, et `bericht-leser-status` nu est rendu douze lignes plus bas (l.545). ET CE N'EST PAS UNE REGLE DE PREFIXE, PARCE QU'UNE REGLE DE PREFIXE SERAIT FAUSSE. Mesure du 14.10 sur les six lots : 184 prefixes distincts dans `src/`, et 35 noms du Drehbuch commencent par l'un d'eux — mais 29 de ces 35 sont des COINCIDENCES. `dokument-ansicht-r19` (v3) commence par `dokument-` parce que DatencenterView.jsx:638 rend `data-testid={\"dokument-\" + d.id}` ou `d.id` est un ID DE DOCUMENT, jamais « ansicht-r19 » qui est un id de RECETTE P5 ; `mobbar-r1` commence par `mobbar-` (App.jsx:6225) ou la variable est un ID DE VUE. Un releve qui prendrait le prefixe pour une preuve resoudrait 29 noms a FAUX (38 citations) pour en gagner 6 vrais (55) : c'est exactement le faux couvert du LAUF 3. On lit donc la variable, nom par nom, et on n'etend pas l'instrument.",
+   "motif": "L'APP REND CE NOM, ET LE RELEVE NE PEUT PAS LE VOIR. Ecrit : `data-anker={\"bericht-leser-status-\" + s}` (src/modules/koordination/components/BerichtLeser.jsx:583). [RE-SIGNE A LA MAIN, 16.10, a la fonte : les lignes ont ete deplacees par des commentaires poses au-dessus (l11, l10), le bouton est intact octet pour octet ; jamais par --resigner, qui efface preuveGebaut.] Le nom n'existe nulle part en toutes lettres : il est CONSTRUIT a l'execution, et ce releve lit du texte, pas un programme. LA PREUVE EST LA VARIABLE, LUE : `s`, le statut du rapport ; `in_bearbeitung` en est un, et `bericht-leser-status` nu est rendu plus bas (l.591). ET CE N'EST PAS UNE REGLE DE PREFIXE, PARCE QU'UNE REGLE DE PREFIXE SERAIT FAUSSE. Mesure du 14.10 sur les six lots : 184 prefixes distincts dans `src/`, et 35 noms du Drehbuch commencent par l'un d'eux — mais 29 de ces 35 sont des COINCIDENCES. `dokument-ansicht-r19` (v3) commence par `dokument-` parce que DatencenterView.jsx:638 rend `data-testid={\"dokument-\" + d.id}` ou `d.id` est un ID DE DOCUMENT, jamais « ansicht-r19 » qui est un id de RECETTE P5 ; `mobbar-r1` commence par `mobbar-` (App.jsx:6225) ou la variable est un ID DE VUE. Un releve qui prendrait le prefixe pour une preuve resoudrait 29 noms a FAUX (38 citations) pour en gagner 6 vrais (55) : c'est exactement le faux couvert du LAUF 3. On lit donc la variable, nom par nom, et on n'etend pas l'instrument.",
    "vocabulaire": "ancre-construite",
    "preuveGebaut": {
-    "ort": "src/modules/koordination/components/BerichtLeser.jsx:537",
+    "ort": "src/modules/koordination/components/BerichtLeser.jsx:583",
     "praefix": "bericht-leser-status-"
    }
   },
@@ -1120,10 +1120,10 @@
    "anker": [
     "plan-konflikt-0-nimm-meins"
    ],
-   "motif": "L'APP REND CE NOM, ET LE RELEVE NE PEUT PAS LE VOIR. Ecrit : `data-anker={`plan-konflikt-${i}-nimm-meins`}` (src/modules/einsatzsteuerung/components/PlanKonflikte.jsx:161). Le nom n'existe nulle part en toutes lettres : il est CONSTRUIT a l'execution, et ce releve lit du texte, pas un programme. LA PREUVE EST LA VARIABLE, LUE : `i`, l'index du conflit dans son `.map` (l.146) — il commence a 0, et la meme ligne rend aussi `plan-konflikt-0` et `plan-konflikt-0-meins`. ET CE N'EST PAS UNE REGLE DE PREFIXE, PARCE QU'UNE REGLE DE PREFIXE SERAIT FAUSSE. Mesure du 14.10 sur les six lots : 184 prefixes distincts dans `src/`, et 35 noms du Drehbuch commencent par l'un d'eux — mais 29 de ces 35 sont des COINCIDENCES. `dokument-ansicht-r19` (v3) commence par `dokument-` parce que DatencenterView.jsx:638 rend `data-testid={\"dokument-\" + d.id}` ou `d.id` est un ID DE DOCUMENT, jamais « ansicht-r19 » qui est un id de RECETTE P5 ; `mobbar-r1` commence par `mobbar-` (App.jsx:6225) ou la variable est un ID DE VUE. Un releve qui prendrait le prefixe pour une preuve resoudrait 29 noms a FAUX (38 citations) pour en gagner 6 vrais (55) : c'est exactement le faux couvert du LAUF 3. On lit donc la variable, nom par nom, et on n'etend pas l'instrument.",
+   "motif": "L'APP REND CE NOM, ET LE RELEVE NE PEUT PAS LE VOIR. Ecrit : `data-anker={`plan-konflikt-${i}-nimm-meins`}` (src/modules/einsatzsteuerung/components/PlanKonflikte.jsx:182). [RE-SIGNE A LA MAIN, 16.10, a la fonte : les lignes ont ete deplacees par des commentaires poses au-dessus (l11, l10), le bouton est intact octet pour octet ; jamais par --resigner, qui efface preuveGebaut.] Le nom n'existe nulle part en toutes lettres : il est CONSTRUIT a l'execution, et ce releve lit du texte, pas un programme. LA PREUVE EST LA VARIABLE, LUE : `i`, l'index du conflit dans son `.map` (l.167) — il commence a 0, et la meme ligne rend aussi `plan-konflikt-0` et `plan-konflikt-0-meins`. ET CE N'EST PAS UNE REGLE DE PREFIXE, PARCE QU'UNE REGLE DE PREFIXE SERAIT FAUSSE. Mesure du 14.10 sur les six lots : 184 prefixes distincts dans `src/`, et 35 noms du Drehbuch commencent par l'un d'eux — mais 29 de ces 35 sont des COINCIDENCES. `dokument-ansicht-r19` (v3) commence par `dokument-` parce que DatencenterView.jsx:638 rend `data-testid={\"dokument-\" + d.id}` ou `d.id` est un ID DE DOCUMENT, jamais « ansicht-r19 » qui est un id de RECETTE P5 ; `mobbar-r1` commence par `mobbar-` (App.jsx:6225) ou la variable est un ID DE VUE. Un releve qui prendrait le prefixe pour une preuve resoudrait 29 noms a FAUX (38 citations) pour en gagner 6 vrais (55) : c'est exactement le faux couvert du LAUF 3. On lit donc la variable, nom par nom, et on n'etend pas l'instrument.",
    "vocabulaire": "ancre-construite",
    "preuveGebaut": {
-    "ort": "src/modules/einsatzsteuerung/components/PlanKonflikte.jsx:161",
+    "ort": "src/modules/einsatzsteuerung/components/PlanKonflikte.jsx:182",
     "praefix": "plan-konflikt-"
    }
   },
@@ -2773,15 +2773,37 @@
     "citations": 7,
     "quoi": "les citations « sans ecran » de ce nom sont retirees du Drehbuch par le lot K4 ; la preuve de la proposition ne pourra plus se rejouer une fois le retrait fusionne, et cette marque est ce qui la remplace."
    }
+  },
+  "einsatzleiter-msgs-envoyer": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ANCRE N'EXISTE PAS DANS LE CODE : `einsatzleiter-msgs-envoyer` a zero occurrence dans tout `src/`. L'ECRAN, LUI, EXISTE ET REND LES DEUX GESTES QUE LE SCENARIO NOMME (« Mitteilungen — ecrire a un Mitarbeiter / diffuser a tous ») : `MsgsView` (src/legacy/App.jsx:13685, jusqu'a 13883 ou commence `LohnView`) porte `send` (l.13733, vers le Mitarbeiter selectionne, bouton `btn-prim sendbtn` l.13872) ET `broadcast` (l.13739, bouton « 📢 An ALLE » l.13780, qui exige le mot SENDEN avant de partir). AUCUNE `data-anker` dans tout `MsgsView` (mesure sur 13685-13883 : zero). La seule ancre en portee sur la vue `msgs` est celle de la VUE, `data-anker=\"msgs\"` (DispoChatFaeden.jsx:125), posee une seule fois au-dessus des deux etats en `display:contents` : elle affirme que L'ECRAN EST AFFICHE, pas qu'un envoi est la. La designer serait le FAUX COUVERT deja nomme aux decisions voisines (la faute `note_navg` du LAUF 3) : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. OU JE DIVERGE DU POINTEUR RECU, et c'est mesure : il m'etait indique `DispoChatFaeden.jsx:321`. C'est bien la que MA porte `chatRepository.dispoSenden` est appelee, mais c'est le fil du Disposition-Chat, pas le geste de CE scenario — `broadcast` ne passe pas du tout par cette porte, et `dispoSenden` n'a que trois appelants (DispoChatFaeden.jsx:321, koordination/hooks.js:96, un fichier de demo). Le relevé associe la porte au scenario par son champ `tore`, ce qui explique le pointeur ; l'ancre, elle, va sur l'element que le scenario JOUE. A NOMMER SANS LE CORRIGER : le meme champ `tore` du scenario cite `dispoNachricht.senden`, qui n'a AUCUN appelant dans `src/` — ecart du relevé, pas de cette decision.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "MsgsView",
+    "quoi": "les deux commandes d'envoi de Mitteilungen : le ➤ vers le Mitarbeiter choisi (l.13872, `onClick={send}`) et le « 📢 An ALLE » (l.13780, `onClick={broadcast}`)",
+    "von": 13780,
+    "bis": 13872
+   },
+   "vocabulaire": "fiche"
+  },
+  "qmcockpit.nachfassen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ecran qmcockpit n'est rendu que par UN fichier dans l'arbre, src/modules/audit/components/QmUebersicht.jsx (249 lignes, lues en entier), et le seul nom en `qmcockpit.*` que l'app pose est la porte de la vue : `qmcockpit.tor`, a src/legacy/App.jsx:5731, qui enveloppe justement ce composant. Le composant, lui, a son propre vocabulaire d'ancres, en `qm.*` — qm.schirm, qm.kopf, qm.summe, qm.fakt, qm.fakt.oeffnen, qm.phase, qm.raum, qm.stumm.punkt. Ce nom-ci n'est donc dans aucun releve du code : c'est du vocabulaire de FICHE, comme 155 autres noms de ce lot. ET LE GESTE N'A PAS ENCORE DE BOUTON, ce qui est la vraie raison de la pose : hors bancs, AUCUN fichier de src/ n'appelle nachfassenRepository.nachfassen (0 occurrence mesuree) — la porte ne se joue que par le repository, et le QM n'a rien a cliquer. L'ancre se pose donc AVEC le bouton qui la portera, pas avant. UNE REMARQUE POUR QUI LA POSERA, et elle n'est pas une decision de plus : par le vocabulaire de cet ecran, le nom serait `qm.nachfassen`. S'il est pose ainsi, le champ `anker` de la fiche FAKTEN de nachfassenRepository.nachfassen doit suivre dans le meme commit — « une seule autorite de mot pour un seul fait » (n°326) ; deux noms pour cette ancre divergeraient comme le reste.",
+   "poser": {
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "komponente": "QmUebersicht",
+    "quoi": "le geste « nachfassen » d'une demande ouverte, sur la ligne que le QM lit dans sa vue d'ensemble (QM-Übersicht)"
+   },
+   "vocabulaire": "fiche"
   }
  },
  "ce_qui_reste": {
   "tas": "264 noms / 3 263 citations au tas du lot, mesures en executant l'instrument",
-  "decide": "264 noms / 3 263 citations — LE LOT EST COMPLET",
+  "decide": "266 noms — les 264 mesures a la tete `tete` ci-dessus, plus `qmcockpit.nachfassen` (9 citations, O6, a978351dc) et `einsatzleiter-msgs-envoyer` (7 citations, lot C, fe5f39c96), lus et decides le 23.10.2026 a la tete sim5/train-3-compo e7ccca3b1. [Coordinateur cloud, a la fonte du train 3 : les deux decisions reunies dans une seule table.]",
   "transport": "62 decision(s) reprises d'un autre lot et REJOUEES sur celui-ci ; 2 avec une derive ecrite.",
   "lues_a_la_main": "199 noms, lus ecran par ecran : tous les boutons et champs releves avec leur etiquette visible ET l'ancre qu'ils portent, puis confrontes a la fiche du lecteur.",
   "sans_ecran": "3 noms / 280 citations, « sans ecran par dessein » (decision de la coordination). ATTENTION POUR LE RETRAIT : `objekt` n'est pas uniformement sans ecran — 228 de ses 265 citations le sont, 37 tombent sur un ecran REEL (Unterkunft 14, Wochenplan 8, Leistungsnachweise 8, Antraege 7). LE RETRAIT DOIT SE FAIRE PAR CITATION, PAS PAR NOM.",
-  "a_lire": "0 noms / 0 citation — le lot est a 100 % de decide.",
+  "a_lire": "0 noms / 0 citation — le lot est a 100 % de decide (les deux noms arrives au train 3 sont decides par leurs porteurs, O6 et lot C).",
   "retrait_k4": "K4 a retire 243 citations « sans ecran » PAR CITATION (tete 7ae787d45) : objekt 228, material-mitarbeiter-entfernt 8, master-personalakte-trennen 7. La relecture du 14.10 au soir, qui lit aussi le `ort` de chaque citation, en trouve SEPT de plus chez objekt (Unterkunft › Vertraege & Zahlungen, « aucun bouton n'appelle cette porte ») : 235 sans ecran et non 228. Les 30 qui restent a objekt nomment un vrai chemin et passent a « ancre a poser »."
  }
 }

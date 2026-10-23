@@ -38,7 +38,7 @@ import {
 // 07.10.2026 · SMART lot C partie 2 — le SECOND lecteur. Il ne remplace pas
 // les motifs : il prend la phrase que les motifs n'ont pas reconnue.
 import { lesen as grammatikLesen, zuFrage as grammatikZuFrage } from "./grammatik.js";
-import { dayDate, isoDay, isoWeek } from "../dates.js";
+import { dayDate, isoDay, isoWeek, berlinTag } from "../dates.js";
 import { weekEinsaetze } from "../woche.js";
 import { maByName } from "../lohn.js";
 import { FUNKTIONS_KATALOG, FRUEHERE_KUERZEL, funktionsCode, normFunktion } from "../funktionen.js";
@@ -168,8 +168,20 @@ export const WER_WORT = Object.freeze({
 export function frageErkennen(text) {
   const n = normalisieren(text);
   if (!n.trim()) return null;
+  //  BUGS-947/S034-4 — LA QUALITÉ PASSAIT DEVANT LA JOURNÉE, ET VOLAIT SES
+  //  QUESTIONS. Les motifs de la qualité portent des mots courants suivis de
+  //  `\w*` : le français « mesure\w* » attrape « qui travaille demain sur
+  //  mesure », et la question de la journée partait vers les écarts. Les motifs
+  //  de la journée sont les plus EXIGEANTS (le mot interrogatif ET un verbe de
+  //  la journée) : ils passent donc devant, et ce qu'ils ne reconnaissent pas
+  //  reste disponible pour la qualité. Aucune question de la qualité ne porte
+  //  « wer … arbeitet », donc rien ne lui est pris en retour.
+  //  (L'autre moitié du relevé — « Personalmangel » qui n'entre pas dans
+  //  `\bmangel\w*\b` — n'est pas un défaut : un manque de personnel n'est pas
+  //  une non-conformité de qualité, et le mot n'est employé nulle part dans
+  //  l'app. La frontière de mot reste.)
   for (const id of [FRAGE.LN_VORBEREITEN, FRAGE.WER_KANN, FRAGE.WAS_FEHLT,
-    FRAGE.ABWEICHUNGEN, FRAGE.TAGESLAGE]) {
+    FRAGE.TAGESLAGE, FRAGE.ABWEICHUNGEN]) {
     for (const sprache of SPRACHEN) {
       if (MOTIVE[id][sprache].test(n)) return { id, sprache };
     }
@@ -287,6 +299,18 @@ export function kwJahrAusWochen(weeks, kw) {
   }
   return jahre.size === 1 ? [...jahre][0] : null;
 }
+
+/**  BUGS-947/S034-5 — TOUTES LES ANNÉES N'ONT PAS 53 SEMAINES. `kwAus` accepte
+ *  1 à 53 sans regarder l'année, et `kwSpanne(53, 2026)` rendait
+ *  2027-01-04..10 : la KW 1 DE 2027, une semaine que personne n'avait demandée.
+ *  L'assistant répondait donc sur une autre semaine que celle de la question.
+ *  Le 28 décembre appartient TOUJOURS à la dernière semaine ISO de son année :
+ *  son numéro dit combien l'année en compte (52 ou 53). */
+export const wochenImJahr = (jahr) => isoWeek(new Date(jahr, 11, 28, 12));
+
+/** La KW existe-t-elle dans cette année ? Sans année, on ne tranche pas. */
+export const kwGibtEs = (kw, jahr) => !(kw == null || jahr == null)
+  && kw >= 1 && kw <= wochenImJahr(jahr);
 
 /** Le lundi et le dimanche d'une KW ISO, en jours ISO. */
 export function kwSpanne(kw, jahr) {
@@ -618,13 +642,29 @@ function lnParameter(text, welt) {
     if (jahr != null) jahrQuelle = "wochen";
   }
   const fehlend = [];
-  if (kw == null) fehlend.push("kw");
+  //  S034-5 : une KW que l'année ne porte pas n'est pas une KW connue. On
+  //  REDEMANDE la semaine au lieu de répondre sur celle de l'année suivante.
+  const kwEcht = jahr == null ? kw : (kwGibtEs(kw, jahr) ? kw : null);
+  if (kwEcht == null) fehlend.push("kw");
   if (!kunde && !baustelle) fehlend.push("baustelle");
   if (jahr == null) fehlend.push("jahr");
-  return { werte: { kw, jahr, jahrQuelle, kunde, baustelle }, fehlend };
+  return { werte: { kw: kwEcht, jahr, jahrQuelle, kunde, baustelle }, fehlend };
 }
 
 const gleich = (a, b) => normalisieren(a).trim() === normalisieren(b).trim();
+
+/** La semaine ISO d'un jour écrit, « AAAA-Wnn », ou `null`. L'année est celle
+ *  du JEUDI de cette semaine (règle ISO) : la KW 1 de 2027 commence le
+ *  04.01.2027, et la KW 53 de 2026 finit le 03.01.2027. Midi, pour qu'aucun
+ *  fuseau du poste ne déplace le jour (S035-1, S035-2). */
+const wochenSchluessel = (tag) => {
+  const d = new Date(`${txt(tag)}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return null;
+  const donnerstag = new Date(d);
+  donnerstag.setHours(0, 0, 0, 0);
+  donnerstag.setDate(donnerstag.getDate() + 3 - ((donnerstag.getDay() + 6) % 7));
+  return `${donnerstag.getFullYear()}-W${String(isoWeek(d)).padStart(2, "0")}`;
+};
 
 function lnAntwort(p, welt) {
   const weeks = wochenVon(welt);
@@ -651,7 +691,17 @@ function lnAntwort(p, welt) {
   const zbGelesen = !!(welt && Array.isArray(welt.zeitbefunde));
   const liste = dossiers.map((d) => {
     const meta = d.status ? dossierMeta(d.status) : null;
-    const ueberKw = isoWeek(new Date(`${d.zeitraum.von}T12:00:00`)) !== isoWeek(new Date(`${d.zeitraum.bis}T12:00:00`));
+    //  BUGS-947/S035-1, S035-2 — DEUX SEMAINES DE MÊME NUMÉRO N'EN FONT PAS
+    //  UNE. On ne comparait que le NUMÉRO de semaine : une période qui court de
+    //  la KW 41 de 2026 à la KW 41 de 2027 (ou d'exactement 52 semaines)
+    //  rendait `ueberKw: false`, et le dossier ne portait pas la marque « il
+    //  traverse plusieurs semaines ». Et une borne illisible rendait
+    //  `NaN !== NaN`, c'est-à-dire VRAI : une marque posée sur une période
+    //  qu'on n'avait pas su lire. On compare donc l'ANNÉE DE LA SEMAINE et son
+    //  numéro, et une borne illisible ne pose plus de marque.
+    const kwVon = wochenSchluessel(d.zeitraum.von);
+    const kwBis = wochenSchluessel(d.zeitraum.bis);
+    const ueberKw = !!(kwVon && kwBis) && kwVon !== kwBis;
     const fehlt = zbGelesen ? fehlendeIst(d, welt.zeitbefunde) : null;
     return {
       id: d.id, titel: d.titel, kunde: d.kunde, zeitraum: d.zeitraum, weekTag: d.weekTag, bi: d.bi,
@@ -925,7 +975,12 @@ const nkKarte = (n) => ({
   titel: txt(n.titel),
   stand: nkStatus(n),
   ort: txt(n.ziel && n.ziel.bezeichnung) || txt(n.ziel && n.ziel.id),
-  erfasstAm: txt(n.erfasstAm).slice(0, 10),
+  //  BUGS-947/S035-5 — `erfasstAm` est écrit en ISO complet
+  //  (`new Date().toISOString()`, notation/repository.js l.156) : la tranche
+  //  rendait le jour UTC, qui est encore la VEILLE entre minuit et deux heures
+  //  du matin à Berlin. Une non-conformité saisie à 00:30 se datait de la
+  //  veille sous les yeux de celui qui venait de l'écrire (étalon n°252).
+  erfasstAm: berlinTag(txt(n.erfasstAm)) || txt(n.erfasstAm).slice(0, 10),
   schwere: txt(n.schwere) || null,
 });
 

@@ -150,7 +150,7 @@ describe("n290 KETTE AMONT — le magasin réel écrit, la règle date juste", (
 
   it("⑧ `transferBuchen` (le VRAI repository) → `offeneRueckgaben` dit la date du TRANSFERT", async () => {
     vi.setSystemTime(new Date(ALT));
-    const artikel = await materialRepository.inventarSpeichern({
+    const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-N290-Kegel", kategorie: "sonstiges", bestand: 10, mindest: 0 });
     await materialRepository.bewegungBuchen({ artikelId: artikel.id, typ: "ausgabe",
       baustelle: "T12-A", menge: 4, wer: "lager", empfaenger: MA, empfaengerGeplant: true });
@@ -186,7 +186,7 @@ describe("n290 KETTE AMONT — le magasin réel écrit, la règle date juste", (
 
   it("⑨ AMONT · l'invariant MATERIAL tient : le transfert ne crée ni ne perd une pièce", async () => {
     vi.setSystemTime(new Date(ALT));
-    const artikel = await materialRepository.inventarSpeichern({
+    const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-N290-Bilanz", kategorie: "sonstiges", bestand: 10, mindest: 0 });
     await materialRepository.bewegungBuchen({ artikelId: artikel.id, typ: "ausgabe",
       baustelle: "T12-C", menge: 6, wer: "lager", empfaenger: "Alex", empfaengerGeplant: true });

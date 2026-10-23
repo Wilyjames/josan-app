@@ -169,7 +169,7 @@ describe("B) check-in : l'heure réelle alimente la note", () => {
 // ============================================================
 describe("C) matériel : sortie, unité QR, retour contrôlé", () => {
   it("⑫ le stock diminue à la sortie et revient au retour accepté", async () => {
-    const art = await materialRepository.inventarSpeichern({ name: "Handlampe", bestand: 5, kategorie: "Licht" });
+    const art = await materialRepository.inventarSpeichern({ rolle: "material", name: "Handlampe", bestand: 5, kategorie: "Licht" });
     await materialRepository.bewegungBuchen({
       artikelId: art.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 2,
       wer: "Material", empfaenger: ANNA.name, empfaengerId: ANNA.id,
@@ -177,7 +177,7 @@ describe("C) matériel : sortie, unité QR, retour contrôlé", () => {
     const r = await materialRepository.rueckgabeEinreichen({
       artikelId: art.id, baustelle: "Speyer Bf", menge: 2, maId: ANNA.id, maName: ANNA.name, fotoId: "f",
     });
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "Material" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "Material" });
     const u = await materialRepository.uebersicht();
     const typen = u.bewegungen.filter((b) => b.artikelId === art.id).map((b) => b.typ);
     expect(typen).toContain("ausgabe");
@@ -185,7 +185,7 @@ describe("C) matériel : sortie, unité QR, retour contrôlé", () => {
   });
 
   it("⑬ rendre plus que ce qui est sorti est refusé", async () => {
-    const art = await materialRepository.inventarSpeichern({ name: "Warnweste", bestand: 10, kategorie: "PSA" });
+    const art = await materialRepository.inventarSpeichern({ rolle: "material", name: "Warnweste", bestand: 10, kategorie: "PSA" });
     await materialRepository.bewegungBuchen({
       artikelId: art.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 1,
       wer: "Material", empfaenger: ANNA.name, empfaengerId: ANNA.id,
@@ -196,7 +196,7 @@ describe("C) matériel : sortie, unité QR, retour contrôlé", () => {
   });
 
   it("⑭ le même retour ne peut pas être validé deux fois", async () => {
-    const art = await materialRepository.inventarSpeichern({ name: "Kabeltrommel", bestand: 3, kategorie: "Strom" });
+    const art = await materialRepository.inventarSpeichern({ rolle: "material", name: "Kabeltrommel", bestand: 3, kategorie: "Strom" });
     await materialRepository.bewegungBuchen({
       artikelId: art.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 1,
       wer: "Material", empfaenger: ANNA.name, empfaengerId: ANNA.id,
@@ -204,8 +204,8 @@ describe("C) matériel : sortie, unité QR, retour contrôlé", () => {
     const r = await materialRepository.rueckgabeEinreichen({
       artikelId: art.id, baustelle: "Speyer Bf", menge: 1, maId: ANNA.id, maName: ANNA.name, fotoId: "f",
     });
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "Material" });
-    const zweite = await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "Material" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "Material" });
+    const zweite = await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "Material" });
     const u = await materialRepository.uebersicht();
     expect(u.bewegungen.filter((b) => b.typ === "rueckgabe"),
       "eine zweite Freigabe darf keine zweite Rückbuchung erzeugen").toHaveLength(1);

@@ -649,8 +649,41 @@ function optionenRechnen({ auftrag, zeilen, nachtBefund, mitarbeiter, pruefen, p
   // A — une personne prise ailleurs la même nuit, qui passe tous les autres
   // juges ; ET la vacation que son départ DÉCOUVRE là-bas, avec ce que l'on
   // sait d'un remplaçant à l'origine.
+  // ------------------------------------------------------------
+  //  S088-6 (BUGS-947) — LE MEME HOMME LIBRE ETAIT COMPTE PLUSIEURS FOIS.
+  //
+  //  Le compte des remplacants « a l origine » n ecartait que les gens que
+  //  l Auftrag mobilise deja et la personne qu on deplace. Deux consequences,
+  //  toutes deux dans le sens qui rassure a tort :
+  //    · une nuit qui decouvre DEUX vacations a l origine comptait le meme
+  //      homme libre pour chacune — il ne peut en couvrir qu une ;
+  //    · un homme lui-meme candidat de l Option A (celui qu on propose de
+  //      deplacer) etait compte comme remplacant ailleurs la meme nuit : on ne
+  //      peut pas a la fois le deplacer et le laisser ou il est.
+  //  Un chiffre de remplacants surestime est ce qui fait dire oui a un Auftrag
+  //  qu on ne pourra pas tenir.
+  //
+  //  Une PRE-PASSE nomme, par nuit, les candidats de l Option A ; puis un homme
+  //  compte UNE fois par nuit, pour la premiere origine qui le trouve libre.
+  // ------------------------------------------------------------
+  const optionAPersonen = new Map();   // iso → Set(personKey) des candidats
+  for (const l of luecken) {
+    const nbv = nachtBefund.find((x) => x.nacht.iso === l.iso);
+    const verdikt = nbv && nbv.verdikt ? nbv.verdikt.get(l.code) : null;
+    const schon = optionAPersonen.get(l.iso) || new Set();
+    for (const [, v] of (verdikt || [])) {
+      if (v.ok || v.grund !== AUSNAHME.ANDERWEITIG_EINGEPLANT) continue;
+      schon.add(personKey(v.ma));
+    }
+    optionAPersonen.set(l.iso, schon);
+  }
+  const ersatzGezaehlt = new Map();    // iso → Set(personKey) deja comptes
+
   const A = luecken.map((l) => {
     const nb = nachtBefund.find((x) => x.nacht.iso === l.iso);
+    const gezaehlt = ersatzGezaehlt.get(l.iso) || new Set();
+    ersatzGezaehlt.set(l.iso, gezaehlt);
+    const kandidatenDerNacht = optionAPersonen.get(l.iso) || new Set();
     const imAuftrag = new Set([...nb.kopplung.personVon.values()]);
     const kandidaten = [];
     for (const [, v] of nb.verdikt.get(l.code)) {
@@ -663,8 +696,11 @@ function optionenRechnen({ auftrag, zeilen, nachtBefund, mitarbeiter, pruefen, p
         for (const ma of mitarbeiter) {
           const k = personKey(ma);
           if (k === personKey(v.ma) || imAuftrag.has(k)) continue;
+          // S088-6 : une fois par nuit, et jamais un candidat du deplacement.
+          if (gezaehlt.has(k) || kandidatenDerNacht.has(k)) continue;
           const r = pruefen(ma, e.code, nb.nacht);
           if (!r.ok || r.schonHier) continue;
+          gezaehlt.add(k);
           if (r.sicher) sicher++; else zuBestaetigen++;
           namen.push(clean(ma.name));
         }

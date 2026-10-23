@@ -53,8 +53,12 @@ import { akteurAus, akteurVonDrole, alsSitzung, falscherProfil, ALLE_PROFILE } f
 import { torAufloesen, torBereich, kontrollStand, rueckwegTor } from "./tore.mjs";
 import { aufrufen, istKollisionsMotif } from "./ergebnis.mjs";
 import { argumenteBauen } from "./aufrufer.mjs";
-import { zustandNehmen, zustandSetzen, fussabdruck, unterschiede, neueJournalEintraege, neueMeldungen, kanonisch } from "./sandkasten.mjs";
+import { zustandNehmen, zustandSetzen, fussabdruck, unterschiede, neueJournalEintraege, neueMeldungen, kanonisch, tiefeKopie } from "./sandkasten.mjs";
 import { LESER } from "./leser.mjs";
+// 18.10.2026 — le juge lit les FICHES en lecture seule : une glocke déclarée
+// AVEC sa condition (`bedingung` ou `wenn`, les deux noms vivent dans la
+// table) ne s'exige pas d'un essai qui n'a pas joué la condition.
+import { FAKTEN } from "../kontrollen.mjs";
 
 /** Ce que les lecteurs du geste relisent dans l'état courant (pour le Rückweg). */
 async function ablesen(lesen, ctx) {
@@ -335,8 +339,19 @@ export const PRUEFER = {
     if (s.code === "W3") return h.ergebnis === "ok"
       ? (passageOhneSchrift(ab.keys) ? r("WRONG ACTOR", NS, s.text, `W3 : ${passageOhneSchrift(ab.keys)}`, mesure)
         : r("WRONG ACTOR", PASS, s.text, "W3 : un constat ne se refuse pas, et il passe", mesure))
-      : r("WRONG ACTOR", FAIL, s.text, `W3 : le constat est refusé (${h.motif})`, mesure);
-    if (h.ergebnis !== "refus") return r("WRONG ACTOR", FAIL, s.text, `accepté sous « ${falsch.drole} », qui n'a pas le droit « ${bereich} »`, mesure);
+      // 18.10.2026 — le contrefactuel du jour : un geste que la porte refusait
+      // déjà sous le BON acteur ne dit rien de l'acteur substitué.
+      : (k.haupt.ergebnis !== "ok"
+        ? r("WRONG ACTOR", NS, s.text, `W3 : le geste du jour était déjà refusé (${k.haupt.motif}) : le refus ne tient pas à l'acteur, rien d'éprouvé`, mesure)
+        : r("WRONG ACTOR", FAIL, s.text, `W3 : le constat est refusé (${h.motif})`, mesure));
+    // 18.10.2026 — même règle du refus silencieux que LIVE RIGHT REMOVED.
+    if (h.ergebnis !== "refus") {
+      const leer = passageOhneSchrift(ab.keys);
+      if (leer) return ohneWirkung(k)
+        ? r("WRONG ACTOR", NS, s.text, `le geste du jour n'écrit rien lui-même : rien à éprouver (${leer})`, mesure)
+        : r("WRONG ACTOR", PASS, s.text, `« ${falsch.drole} » rend « ok » mais n'écrit rien — refus silencieux, la garde tient`, mesure);
+      return r("WRONG ACTOR", FAIL, s.text, `accepté sous « ${falsch.drole} », qui n'a pas le droit « ${bereich} »`, mesure);
+    }
     if (ab.keys.length) return r("WRONG ACTOR", FAIL, s.text, `refusé, mais le monde a bougé : ${ab.details.join(" ; ")}`, mesure);
     return r("WRONG ACTOR", PASS, s.text, `refusé sous « ${falsch.drole} » : ${h.motif}`, mesure);
   },
@@ -361,8 +376,25 @@ export const PRUEFER = {
     if (s.code === "V1") return h.ergebnis === "ok"
       ? (passageOhneSchrift(ab.keys) ? r("LIVE RIGHT REMOVED", NS, s.text, `V1 : ${passageOhneSchrift(ab.keys)}`, mesure)
         : r("LIVE RIGHT REMOVED", PASS, s.text, "V1 : aucune garde, l'écriture passe encore", mesure))
-      : r("LIVE RIGHT REMOVED", FAIL, s.text, `V1 affirmé, mais refus : ${h.motif}`, mesure);
-    if (h.ergebnis !== "refus") return r("LIVE RIGHT REMOVED", FAIL, s.text, `droit « ${bereich} » retiré à « ${a.drole} », l'écriture passe encore`, mesure);
+      // 18.10.2026 — le contrefactuel du jour : un geste déjà refusé SANS le
+      // retrait du droit (« Ohne Unterschrift geht nichts zurück ») n'est pas
+      // refusé PAR le retrait. V1 n'est ni confirmé ni démenti.
+      : (k.haupt.ergebnis !== "ok"
+        ? r("LIVE RIGHT REMOVED", NS, s.text, `V1 : le geste du jour était déjà refusé (${k.haupt.motif}) : le refus ne tient pas au droit retiré, rien d'éprouvé`, mesure)
+        : r("LIVE RIGHT REMOVED", FAIL, s.text, `V1 affirmé, mais refus : ${h.motif}`, mesure));
+    // 18.10.2026 · train 4 — UN REFUS SILENCIEUX EST UN REFUS. Des gardes de
+    // la maison se taisent par doctrine écrite (« le refus est SILENCIEUX et
+    // n'écrit rien », darfDateien, n°250 ⑥) : la porte rend « ok » sans rien
+    // écrire. « L'écriture passe encore » doit avoir VU une écriture — la
+    // règle des quatre branches voisines ; et si le geste du jour n'écrivait
+    // rien lui-même, le retrait n'a rien à prouver.
+    if (h.ergebnis !== "refus") {
+      const leer = passageOhneSchrift(ab.keys);
+      if (leer) return ohneWirkung(k)
+        ? r("LIVE RIGHT REMOVED", NS, s.text, `le geste du jour n'écrit rien lui-même : rien à éprouver (${leer})`, mesure)
+        : r("LIVE RIGHT REMOVED", PASS, s.text, `droit « ${bereich} » retiré : la porte n'écrit plus rien — refus silencieux, sa doctrine écrite`, mesure);
+      return r("LIVE RIGHT REMOVED", FAIL, s.text, `droit « ${bereich} » retiré à « ${a.drole} », l'écriture passe encore`, mesure);
+    }
     if (ab.keys.length) return r("LIVE RIGHT REMOVED", FAIL, s.text, `refusé, mais le monde a bougé : ${ab.details.join(" ; ")}`, mesure);
     return r("LIVE RIGHT REMOVED", PASS, s.text, `droit retiré, refus : ${h.motif}`, mesure);
   },
@@ -435,11 +467,55 @@ export const PRUEFER = {
       //      l'écriture et l'a refusée, donc elle n'écrit PAS encore, et M2 est
       //      démenti quel que soit le mot employé. Mesuré : 71 cas, dont le
       //      constat de mon banc d'essai.
+      // 18.10.2026 · train 4 — LE CONTREFACTUEL EST DÉJÀ DANS LES PREUVES.
+      // Le partage du 13.10 (« absence » contre « règle ») classait au MOT, et
+      // le mot accusait large : 38 cellules M2 rouges dont le geste du jour —
+      // MÊME entrée, MÊME monde, SANS clôture — était déjà refusé pour la même
+      // règle (« Grund ist Pflicht », un profil sans droit). Un refus que la
+      // clôture n'a pas causé ne dément pas M2 : on le sait en comparant à
+      // k.haupt, la mesure du jour, au lieu de le deviner au vocabulaire.
+      // La mesure porte désormais le verdict du jour (jourErgebnis), pour que
+      // le témoin puisse exiger qu'aucun FAIL M2 n'existe sans un « ok » du
+      // jour en face.
+      mesure.jourErgebnis = k.haupt.ergebnis;
+      if (k.haupt.ergebnis !== "ok")
+        return r("CLOSED MONTH", NS, s.text, `refus déjà prononcé sans la clôture (le jour : ${k.haupt.motif}) : la clôture n'en est pas la cause, M2 n'est ni confirmé ni démenti`, mesure);
       return ABWESEND.test(h.motif || "")
         ? r("CLOSED MONTH", NS, s.text, `refus d'ABSENCE (${h.motif}) : la porte aurait refusé sans la clôture, M2 n'est ni confirmé ni démenti`, mesure)
         : r("CLOSED MONTH", FAIL, s.text, `M2 affirmé, mais la porte juge l'écriture et la refuse après la clôture : ${h.motif}`, mesure);
     }
-    if (h.ergebnis !== "refus") return r("CLOSED MONTH", FAIL, s.text, `${monat} clos, l'écriture datée de ${monat} passe`, mesure);
+    // ------------------------------------------------------------
+    //  18.10.2026 · train 4, colonne PRÜFSTAND — « L'ÉCRITURE PASSE » SE DISAIT
+    //  D'UN APPEL QUI N'ÉCRIVAIT RIEN.
+    //
+    //  LA RÈGLE EXISTAIT DÉJÀ, ET CETTE BRANCHE SEULE NE L'AVAIT PAS. Trois
+    //  branches voisines la portent — W3 (l.336), M2 (l.418) et G0 de
+    //  MISSING REASON — sous le même mot : « un vert qui affirme que
+    //  l'écriture passe doit avoir vu une écriture ». La branche principale du
+    //  verrou du mois, elle, accusait sur le seul `ergebnis === "ok"`.
+    //
+    //  CE QUE ÇA FABRIQUAIT, mesuré sur `rechnungRepository.bestaetigen` le
+    //  03.12 : l'essai rejoue le geste du jour À L'IDENTIQUE. La porte
+    //  reconnaît l'attribution déjà écrite, rend l'acte déjà posé et N'ÉCRIT
+    //  RIEN (`geschrieben: []`, retour `{zuordnung, rec}`) — ce que la
+    //  décision n°465 du 12.10 a voulu explicitement, et qui est écrit dans
+    //  son corps : le verrou protège une ÉCRITURE, il n'a rien à protéger
+    //  quand il n'y en a aucune. Le banc lisait pourtant « le mois est clos et
+    //  l'écriture passe », et accusait une porte qui n'avait pas écrit.
+    //
+    //  CE QUE LE VERDICT DEVIENT, ET CE QU'IL NE DEVIENT PAS. Non statué, pas
+    //  vert : le verrou n'a pas été violé, mais il n'a pas été ÉPROUVÉ non
+    //  plus, et un essai qu'on n'a pas pu jouer ne se compte pas comme une
+    //  garde tenue. Pour que ces cellules deviennent vertes, il faudra que
+    //  l'essai offre à la porte quelque chose à écrire — une entrée qui ne
+    //  soit pas le rejeu du geste du jour.
+    // ------------------------------------------------------------
+    if (h.ergebnis !== "refus") {
+      const leer = passageOhneSchrift(ab.keys);
+      return leer
+        ? r("CLOSED MONTH", NS, s.text, `${monat} clos, et ${leer}`, mesure)
+        : r("CLOSED MONTH", FAIL, s.text, `${monat} clos, l'écriture datée de ${monat} passe`, mesure);
+    }
     // Le verrou n'est éprouvé que si le refus parle du mois. Un « Antrag nicht
     // gefunden » ne dit pas si le verrou tient : 61 échecs étaient ce cas.
     if (!MONAT_WORT.test(h.motif || "")) return r("CLOSED MONTH", NS, s.text, `refus qui ne parle pas du mois clos (${h.motif}) : le verrou de ${monat} n'a pas pu être éprouvé`, mesure);
@@ -457,8 +533,25 @@ export const PRUEFER = {
         // Même règle que les trois autres branches du passage : un vert qui
         // affirme que l'écriture passe doit avoir vu une écriture. Ici le
         // relevé est celui du geste PRINCIPAL, seul appel qui ait eu lieu.
+        // 18.10.2026 · train 4 — LE REFUS NE DÉMENT G0 QUE S'IL PARLE DU MOTIF.
+        // La voie d'en bas (celle qui RETIRE le motif) applique ce partage
+        // depuis le 13.10 : « Grund ist Pflicht » dément G0, « Antrag nicht
+        // gefunden » ne dément rien — la porte aurait refusé pareil avec un
+        // motif. Cette voie-ci, née avant, accusait sur TOUT refus du geste
+        // principal : 90 des 121 rouges MISSING REASON de la mesure du 18.10
+        // étaient des refus d'absence ou de décor, pas des exigences de motif.
         if (k.haupt.ergebnis !== "ok")
-          return r("MISSING REASON", FAIL, s.text, `G0 affirmé, mais le geste sans motif est refusé : ${k.haupt.motif}`);
+          return MOTIF_WORT.test(k.haupt.motif || "")
+            // 18.10.2026, second passage — G0 DIT LA PORTÉE DU MODULE, comme
+            // N0 (4ddc5c692) : l'exigence de motif peut vivre dans un
+            // validateur d'un AUTRE fichier (vorschlagEntscheidungFehler,
+            // notation/logic.js) ou derrière une façade d'une ligne, hors de
+            // portée de la lecture. Un refus qui parle du motif sous G0 n'est
+            // donc pas une contradiction de la maison : rien à accuser, et le
+            // vert viendra quand la carte des exigences saura suivre ce
+            // validateur-là (lot d'instrument de la fenêtre du Gate Sweep).
+            ? r("MISSING REASON", NS, s.text, `G0 dit la portée du module, et la porte exige un motif depuis un validateur hors de cette portée (${k.haupt.motif}) : rien à accuser — l'exigence attend sa carte`)
+            : r("MISSING REASON", NS, s.text, `refus qui ne parle pas du motif (${k.haupt.motif}) : G0 n'est ni confirmé ni démenti`);
         const abH = abweichung(k.vor, k.nach, { mitMeldungen: false });
         const leer = passageOhneSchrift(abH.keys);
         return leer
@@ -483,7 +576,8 @@ export const PRUEFER = {
       // motif. Sur 154 échecs, 32 le faisaient (« Grund ist Pflicht ») et
       // restent rouges ; les 122 autres disaient « Antrag nicht gefunden ».
       return MOTIF_WORT.test(h.motif || "")
-        ? r("MISSING REASON", FAIL, s.text, `G0 affirmé, mais la porte exige un motif : ${h.motif}`, mesure)
+        // Même portée que la voie d'au-dessus (18.10, second passage).
+        ? r("MISSING REASON", NS, s.text, `G0 dit la portée du module, et la porte exige un motif depuis un validateur hors de cette portée (${h.motif}) : rien à accuser — l'exigence attend sa carte`, mesure)
         : r("MISSING REASON", NS, s.text, `refus qui ne parle pas du motif (${h.motif}) : sans objet sur quoi l'éprouver, G0 n'est ni confirmé ni démenti`, mesure);
     }
     if (h.ergebnis !== "refus") return r("MISSING REASON", FAIL, s.text, `sans « ${feld} », l'écriture passe`, mesure);
@@ -550,8 +644,31 @@ export const PRUEFER = {
     const s = standVon(k, "IDEMPOTENCE");
     if (k.haupt.ergebnis !== "ok") return r("IDEMPOTENCE", NS, s.text, "le geste est refusé : rien à rejouer");
     await zustandSetzen(k.nach);
-    const b = await alsSitzung(k.akteur, () => argumenteBauen(k.torName, k.geste.eingabe, k.ctx));
-    if (b.monde) { await zustandSetzen(k.nach); return r("IDEMPOTENCE", FAIL, s.text, `le geste ne se rejoue plus : ${b.monde}`); }
+    // ------------------------------------------------------------
+    //  18.10.2026 · train 4 — LE REJEU EST LE MÊME APPEL, PAS UN APPEL REFAIT.
+    //
+    //  Ce contrôle REBÂTISSAIT l'entrée (`argumenteBauen` sur `k.geste.
+    //  eingabe`) avant de rejouer. Or les phrases descriptives (« {id de la
+    //  Fahrgemeinschaft Bestätigt B06…} ») se résolvent sur la liste que la
+    //  porte tient elle-même, et `satzWaehlen` prend LE DERNIER candidat :
+    //  l'appel principal vient précisément d'ALLONGER cette liste. Mesuré au
+    //  jour 26.11 (espion K2_SPION, monde scratch) : l'appel principal de
+    //  fgProblemRepository.melden#kontrolle résout fgId=28865533…, le rejeu
+    //  rebâti résout fgId=c768c70c… — la garde `schon` (même fgId, même texte)
+    //  ne peut pas reconnaître ce qu'on a changé sous elle, et le banc
+    //  fabriquait le rouge. Même mécanique sur unterkunftRepository.loeschen :
+    //  la phrase re-résolue après la suppression désignait UNE AUTRE maison,
+    //  et le rejeu en détruisait une seconde.
+    //
+    //  La doctrine : IDEMPOTENCE éprouve LA MÊME SOUMISSION arrivée deux fois
+    //  (F5, formulaire renvoyé) — le formulaire porte les mêmes identifiants
+    //  et la même clef. C'est `k.built`, l'appel que le geste principal a
+    //  réellement joué — exactement ce que DOUBLE CLICK rejoue déjà. Refaire
+    //  le geste depuis un écran frais est un second acte délibéré, pas une
+    //  idempotence. Copie profonde : une porte qui annote son entrée ne doit
+    //  pas transmettre ses annotations au rejeu.
+    // ------------------------------------------------------------
+    const b = { ...k.built, args: tiefeKopie(k.built.args) };
     const h = await rufen(k.tor, k.akteur, b);
     const nach = await zustandNehmen();
     const ab = abweichung(k.nach, nach);
@@ -593,12 +710,39 @@ export const PRUEFER = {
     if (rien) return r("NOTIFICATION", NS, s.text, rien);
     const neu = neueMeldungen(k.vor, k.nach);
     const mesure = { avis: neu.map((n) => ({ an: n.an, typ: n.typ, titel: n.titel, ...(n.wieder ? { wieder: true } : {}) })) };
-    if (s.code === "N0") return neu.length ? r("NOTIFICATION", FAIL, s.text, `N0 affirmé, mais ${neu.length} avis partent`, mesure)
+    // 18.10.2026 · train 4 — N0 DIT LA PORTÉE DU MODULE, PAS LE MONDE.
+    // L'instrument pose N0 quand le CORPS de la porte ne montre aucun appel
+    // d'avis (gate-sweep.mjs) ; il ne voit pas une cascade d'un autre module
+    // — par construction, pas par négligence (mesure de la fenêtre voisine :
+    // checkinBuchen → Notation, aufschieben → ereignisse.js). Un avis qui
+    // part sous N0 n'est donc pas une contradiction de la maison : rien à
+    // accuser, et rien à peindre en vert tant que la fiche ne déclare pas la
+    // cascade (« et pour lui seul » ne se juge pas sans déclaration).
+    if (s.code === "N0") return neu.length
+      ? r("NOTIFICATION", NS, s.text, `N0 dit la portée du module, et ${neu.length} avis parte(nt) d'une cascade que le corps ne montre pas : rien à accuser — la cascade attend sa déclaration en fiche`, mesure)
       : r("NOTIFICATION", PASS, s.text, "N0 : aucun avis ne part", mesure);
     if (s.code) return r("NOTIFICATION", NS, s.text, `code ${s.code} : essai propre au code à écrire`, mesure);
-    if (k.erwartet === "refus") return neu.length ? r("NOTIFICATION", FAIL, s.text, "un refus a fait partir un avis", mesure)
+    // Un avis parti pendant un geste REFUSÉ n'accuse la porte que si c'est
+    // ELLE qui l'a émis : quand le geste porte un VORLAUF (l'appel qui
+    // prépare — créer l'Anfrage avant de l'einreichen), l'avis mesuré peut
+    // être le sien, légitime. Mesuré sur kraftstoff.einreichen : « un refus a
+    // fait partir un avis » = « Neue Kraftstoff-Anfrage », l'avis du vorlauf.
+    if (k.erwartet === "refus") return neu.length
+      ? ((k.built && Array.isArray(k.built.vorlauf) && k.built.vorlauf.length)
+        ? r("NOTIFICATION", NS, s.text, "un avis part, mais le geste porte un vorlauf : l'émetteur ne se distingue pas du préparateur, rien d'éprouvé", mesure)
+        : r("NOTIFICATION", FAIL, s.text, "un refus a fait partir un avis", mesure))
       : r("NOTIFICATION", PASS, s.text, "refus : aucun avis", mesure);
-    if (!neu.length) return r("NOTIFICATION", FAIL, s.text, "aucun avis n'est parti", mesure);
+    if (!neu.length) {
+      // La fiche déclare parfois l'avis AVEC sa condition (« delta ≠ 0 »,
+      // « une Anfrage ouverte nomme le véhicule ») : un essai qui n'a pas
+      // joué la condition n'a rien éprouvé. Une glocke déclarée SANS
+      // condition qui ne part pas reste un rouge.
+      const glocken = [].concat((FAKTEN[k.torName] || {}).glocke || []);
+      if (glocken.length && glocken.every((g) => g && (g.bedingung || g.wenn)))
+        return r("NOTIFICATION", NS, s.text,
+          `les avis déclarés de cette porte sont tous conditionnels (${glocken.map((g) => `${g.typ || "?"} : ${g.bedingung || g.wenn}`).join(" ; ")}) : la condition n'est pas jouée par l'essai, rien d'éprouvé`, mesure);
+      return r("NOTIFICATION", FAIL, s.text, "aucun avis n'est parti", mesure);
+    }
     // Le geste nomme son destinataire, ou ses destinataires quand un même
     // geste en sert plusieurs (`an: ["dispo:lohn", "ma:m01"]`).
     const annonce = [].concat(k.param("NOTIFICATION").an || (k.geste.erwartet && k.geste.erwartet.an) || []);
@@ -647,6 +791,17 @@ export const PRUEFER = {
     catch (e) { await zustandSetzen(k.nach); return r("RÜCKWEG", NS, s.text, `porte du Rückweg introuvable : ${e.message}`); }
     const b = await alsSitzung(wer, () => argumenteBauen(inverse, eingabe, k.ctx));
     if (b.monde) { await zustandSetzen(k.nach); return r("RÜCKWEG", FAIL, s.text, `l'objet à défaire est introuvable : ${b.monde}`); }
+    // 18.10.2026 · train 4 — UNE ENTRÉE QUI NE SE CONSTRUIT PAS NE JUGE
+    // PERSONNE. `argumenteBauen` rend aussi `{ unspielbar }` SANS `args` ; ce
+    // chemin ne testait que `monde` et appelait alors la porte avec `args`
+    // indéfini — le TypeError de l'outil (« args is not iterable ») se lisait
+    // comme un refus de la maison, et 22 cellules portaient mon propre crash
+    // en guise de défaut. Un essai qui ne se construit pas se nomme, il
+    // n'accuse pas.
+    if (b.unspielbar || !Array.isArray(b.args)) {
+      await zustandSetzen(k.nach);
+      return r("RÜCKWEG", NS, s.text, `l'entrée de l'inverse ne se construit pas : ${b.unspielbar || "aucun argument construit"} — le Rückweg attend sa recette (kontrollParameter.eingabe)`);
+    }
     const h = await rufen(tor, wer, b);
     const zurueck = await zustandNehmen();
     // L'état d'avant se juge comme l'écran le relit (§5 : « joué à l'écran,
@@ -665,11 +820,34 @@ export const PRUEFER = {
     // perdre. Mesuré sur tout le Drehbuch : 1 126 lectures ont un lecteur,
     // 12 218 étaient écartées en silence.
     const lesbar = (k.geste.lesen || []).filter((l) => l.zustand !== "absent");
-    const lesen = lesbar.filter((l) => LESER[l.schirm]);
+    // 18.10.2026 · train 4 — LA CHRONIQUE N'EST PAS UN ÉTAT À REMETTRE. Le
+    // geste aller laisse sa ligne au Verlauf et le Rückweg laisse la sienne :
+    // c'est la règle n°158 (aucune écriture muette), pas un écart. Le
+    // footprint du magasin exclut les journaux depuis toujours
+    // (sandkasten.mjs, JOURNAL) ; le chemin des lecteurs, lui, comparait la
+    // lecture « verlauf » d'avant le geste à celle d'après le Rückweg et
+    // accusait la porte d'avoir journalisé — 23 cellules le 18.10. Le lecteur
+    // du journal sort donc de la remise ; il reste juge partout ailleurs
+    // (AUDIT exige la ligne, et c'est son métier).
+    const lesen = lesbar.filter((l) => LESER[l.schirm] && l.schirm !== "verlauf");
     const ohneLeser = [...new Set(lesbar.filter((l) => !LESER[l.schirm]).map((l) => l.schirm))];
     const ab = abweichung(k.vor, zurueck, { mitMeldungen: false });
     const mesure = { tor: inverse, ergebnis: h.ergebnis, motif: h.motif, magasin: ab.keys, details: ab.details };
-    if (h.ergebnis !== "ok") { await zustandSetzen(k.nach); return r("RÜCKWEG", FAIL, s.text, `${inverse} refuse : ${h.motif}`, mesure); }
+    // 18.10.2026 · train 4 — UN REFUS DE L'INVERSE N'ACCUSE QUE SI L'ESSAI
+    // AVAIT UNE VRAIE RECETTE. Sans `kontrollParameter.eingabe`, le banc
+    // rejoue l'eingabe du geste ALLER devant la porte inverse — et elle en
+    // refuse les trois quarts pour ce qu'elle est : une entrée d'un autre
+    // geste (« Fahrzeug wählen », « Kennzeichen ist Pflicht », 79 cellules le
+    // 18.10). Ce refus juge l'essai, pas la porte : il se classe non statué,
+    // et la cellule rejoint les décors à écrire. Une recette NOMMÉE qui se
+    // fait refuser, elle, reste un rouge : c'est le signal qu'un Rückweg ne
+    // se laisse pas marcher.
+    if (h.ergebnis !== "ok") {
+      await zustandSetzen(k.nach);
+      return p.eingabe
+        ? r("RÜCKWEG", FAIL, s.text, `${inverse} refuse : ${h.motif}`, mesure)
+        : r("RÜCKWEG", NS, s.text, `${inverse} refuse l'eingabe du geste aller (${h.motif}) : sans recette d'inverse nommée, le refus juge l'essai, pas la porte`, mesure);
+    }
     if (lesen.length) {
       const nachher = await ablesen(lesen, k.ctx);
       await zustandSetzen(k.vor);

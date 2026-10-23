@@ -95,15 +95,83 @@ export async function cacheSchluessel(praefix, roh) {
   return k;
 }
 
-export async function geocode(q){q=clean(q);if(!q)return null;
+// ============================================================
+//  BUGS-947 · S128-6 (constat du lot L10, 16.10.2026) — « JE N AI PAS TROUVE »
+//  ET « ON A REFUSE DE ME REPONDRE » SE DISAIENT DU MEME MOT.
+//
+//  Les trois `catch{}` de `geocode` avalaient TOUT : un 429 (« trop de
+//  requetes, reessaie plus tard »), un 503, un tunnel coupe et une adresse qui
+//  n existe pas rendaient le meme `null`. L ecran du carburant
+//  (`modules/kraftstoff/components/KraftstoffAnfrage.jsx` l.361) en fait
+//  « Adresse nicht gefunden oder unvollstandig » et BLOQUE la demande : un
+//  salarie a qui OpenStreetMap n a pas repondu s est fait dire que son adresse
+//  etait fausse.
+//
+//  C EST LA FAMILLE « LA CAUSE DE L INCONNU SE DISTINGUE » : une source
+//  ABSENTE, une source qui REFUSE et une source qui repond « rien » disent
+//  trois choses. La maison a deja la doctrine (« nicht geprueft » vaut mieux
+//  qu un vert qui n a rien mesure ; `null` n est pas `0`).
+//
+//  CE QUI EST FAIT ICI. Chaque interrogation rend un MOTIF au lieu de rien :
+//  `offline`, `netz`, `zu_viele_anfragen`, `server`, `abgelehnt`, ou `null`
+//  quand la source a bel et bien repondu. `geocodeMitGrund` rend les deux
+//  faits cote a cote ; `geocode` garde EXACTEMENT son contrat
+//  (`{lat,lon}` ou `null`), parce que ses appelants calculent des distances et
+//  n ont pas a changer. Et un REFUS NE SE MET PAS EN CACHE : seul un point
+//  trouve s ecrit, comme avant — mettre un refus en cache ferait d un
+//  incident de reseau une adresse definitivement fausse.
+//
+//  CE QUI RESTE A FAIRE AILLEURS, ET QUI EST SIGNALE A LA COORDINATION : le
+//  motif doit arriver A L ECRAN. `adressePruefen` le porte desormais
+//  (`grund`), mais `KraftstoffAnfrage.jsx` (l.131, l.359) et
+//  `legacy/App.jsx` l.15265 ne lisent que `status` — hors de ce lot.
+// ============================================================
+/** Le motif d un echec de source, ou `null` quand la source a repondu.
+ *
+ *  UNE REPONSE QUI NE DIT PAS SON ETAT N A PAS REFUSE. Le code HTTP est lu
+ *  quand il existe, puis `ok` ; sans ni l un ni l autre on laisse la LECTURE
+ *  du corps trancher, parce qu inventer un refus serait exactement le defaut
+ *  qu on repare (F2 : aucune valeur inventee). */
+export function geoGrundVonAntwort(r){
+  if(!r)return"netz";
+  const st=Number(r.status);
+  if(Number.isFinite(st)&&st>0){
+    if(st===429)return"zu_viele_anfragen";
+    if(st>=500)return"server";
+    if(st>=400)return"abgelehnt";
+    return null;}
+  if(typeof r.ok==="boolean")return r.ok?null:"abgelehnt";
+  return null;}
+
+/** Hors ligne, et nous le SAVONS : la question ne part meme pas. `undefined`
+ *  quand le navigateur ne dit rien — « je ne sais pas » n est pas « en ligne ». */
+function geoOffline(){
+  const n=globalThis.navigator;
+  return n&&typeof n.onLine==="boolean"?n.onLine===false:false;}
+
+/** Une interrogation : le point trouve, ou le motif pour lequel il manque. */
+async function geoFrage(url,lesen){
+  if(geoOffline())return{punkt:null,grund:"offline"};
+  let r;
+  try{r=await fetch(url);}catch{return{punkt:null,grund:"netz"};}
+  const grund=geoGrundVonAntwort(r);
+  if(grund)return{punkt:null,grund};
+  try{const j=await r.json();return{punkt:lesen(j)||null,grund:null};}
+  catch{return{punkt:null,grund:"antwort_unlesbar"};}}
+
+/** Le geocodage AVEC son motif. `{punkt, grund}` : `grund` vaut `null` quand
+ *  les sources ont repondu — alors un `punkt` nul veut dire « aucune ne
+ *  connait cette adresse », et c est un fait. */
+export async function geocodeMitGrund(q){q=clean(q);if(!q)return{punkt:null,grund:"leer"};
   const key=await cacheSchluessel("geo:",slug(q));
-  if(GEO[key]!==undefined)return GEO[key];
+  if(GEO[key]!==undefined)return{punkt:GEO[key],grund:null};
   const st=await sGet(key,undefined);
-  if(st!==undefined&&st!==null){GEO[key]=st;return st;}
-  let p=null;
-  try{await geoPause();
-    const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q="+encodeURIComponent(q));
-    const j=await r.json();if(j&&j[0])p={lat:+j[0].lat,lon:+j[0].lon};}catch{}
+  if(st!==undefined&&st!==null){GEO[key]=st;return{punkt:st,grund:null};}
+  let p,grund=null;
+  await geoPause();
+  { const a=await geoFrage("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q="+encodeURIComponent(q),
+      (j)=>(j&&j[0]?{lat:+j[0].lat,lon:+j[0].lon}:null));
+    p=a.punkt;if(a.grund)grund=a.grund;}
   // ============================================================
   //  14.08 · DÉFAUT n°140 — LE REPLI ROUVRAIT LA FRONTIÈRE.
   //
@@ -125,17 +193,125 @@ export async function geocode(q){q=clean(q);if(!q)return null;
   //  et une porte de secours l'annule. Photon expose `properties.countrycode` —
   //  on s'en sert, plutôt que de faire confiance à l'ordre des résultats.
   // ============================================================
-  if(!p){try{
-    const r=await fetch("https://photon.komoot.io/api/?limit=1&lang=de&q="+encodeURIComponent(q));
-    const j=await r.json();const f=j.features&&j.features[0];
-    const land=f&&f.properties&&String(f.properties.countrycode||"").toUpperCase();
-    if(f&&land==="DE")p={lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]};}catch{}}
+  if(!p){const b=await geoFrage("https://photon.komoot.io/api/?limit=1&lang=de&q="+encodeURIComponent(q),
+      (j)=>{const f=j&&j.features&&j.features[0];
+        const land=f&&f.properties&&String(f.properties.countrycode||"").toUpperCase();
+        // n°140 : la phrase est ecrite TELLE QUELLE, parce qu'un banc la lit —
+        // `n140-grenze-bleibt-zu.test.js` ① mesure la frontiere sur le texte.
+        let p=null;
+        if(f&&land==="DE")p={lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]};
+        return p;});
+    p=b.punkt;if(b.grund)grund=b.grund;}
   if(!p){const simp=simplifyAddr(q);
-    if(simp&&simp.toLowerCase()!==q.toLowerCase()){try{await geoPause();
-      const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q="+encodeURIComponent(simp));
-      const j=await r.json();if(j&&j[0])p={lat:+j[0].lat,lon:+j[0].lon};}catch{}}}
-  GEO[key]=p;if(p)cacheSchreiben(key,p);
-  return p;}
+    if(simp&&simp.toLowerCase()!==q.toLowerCase()){await geoPause();
+      const c=await geoFrage("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q="+encodeURIComponent(simp),
+        (j)=>(j&&j[0]?{lat:+j[0].lat,lon:+j[0].lon}:null));
+      p=c.punkt;if(c.grund)grund=c.grund;}}
+  // UN POINT TROUVE EFFACE TOUT MOTIF : une source qui a refuse n a plus rien
+  // a dire quand une autre a repondu.
+  if(p)grund=null;
+  // UN REFUS NE SE MET PAS EN CACHE, ni en memoire : la prochaine fois la
+  // source repondra peut-etre. Seul un « les sources ont repondu, aucune ne
+  // connait » merite de se souvenir, et c est ce que `GEO[key]=null` dit.
+  //
+  // 16.10.2026 — CETTE LIGNE ECRIVAIT PUIS OUBLIAIT, ET L OUBLI DEPASSAIT SA
+  // CIBLE. Elle etait `GEO[key]=p;` puis `if(grund)delete GEO[key];` : sur un
+  // refus elle rangeait `null` et le reprenait aussitot. Inoffensif en
+  // apparence — sauf que deux appels pour la MEME adresse peuvent se croiser,
+  // l un ayant passe le retour anticipe avant que l autre ne remplisse le
+  // cache. Rejeu : appel A trouve le point et le range ; appel B, concurrent,
+  // prend un 429, ECRASE le point avec `null` puis supprime la clef. Le point
+  // trouve etait PERDU, et la question suivante repartait sur le reseau.
+  // On ne touche donc plus au cache du tout quand une source a refuse.
+  // (Question du lot L02 : « as-tu ajoute un oubli d etat parce qu un voisin
+  // le faisait ? verifie que rien n a ECRIT cet etat juste avant ». Ici
+  // c etait la ligne precedente, et c etait moi.)
+  if(!grund){GEO[key]=p;if(p)cacheSchreiben(key,p);}
+  return{punkt:p,grund};}
+
+/** Le geocodage, contrat inchange : le point, ou `null`. */
+export async function geocode(q){return (await geocodeMitGrund(q)).punkt;}
+
+// ============================================================
+//  SIM5 · 23.10.2026 — ORDRE DE WILFRID (ses mots) : « si on ecrit par exemple
+//  darmstadt hbf (le systeme doit connaitre l adresse en cherchant sur le
+//  net).. si on ecrit fulda hbf.. le systeme cherche l adresse tout seule..
+//  bref le systeme doit etre capable de tirer l adresse de ce qui est ecrit ».
+//
+//  `geocodeMitGrund` rend un POINT ; ici il faut l ADRESSE POSTALE (rue,
+//  numero, code postal, ville) que la personne pourra RELIRE et CONFIRMER.
+//  Memes sources, memes regles : Allemagne seule (n°140), un refus ne se met
+//  pas en cache (S128-6), la cadence Nominatim est respectee (geoPause), la
+//  clef du cache est une empreinte (n°443). Ce helper PROPOSE ; le
+//  remplacement du texte tape est un geste de l ecran, jamais le sien.
+// ============================================================
+export const ADRESSE_QUELLE = Object.freeze({ NOMINATIM: "nominatim", PHOTON: "photon", CACHE: "cache" });
+const ADRESSE_CACHE = {};
+
+/** Ville d une reponse d adresse : la premiere case renseignee, du plus precis au plus large. */
+function ortAusAntwort(a){
+  return clean(a.city||a.town||a.village||a.municipality||a.hamlet||a.suburb||a.county||"");}
+
+/** Forme la ligne « Rue Numero, PLZ Ville » (ou ce qui existe), precedee du nom
+ *  du lieu quand il en a un qui n est pas deja la rue (« Darmstadt Hauptbahnhof »). */
+export function adresseFormen({ name="", strasse="", hausnummer="", plz="", ort="" }){
+  const rue=clean([clean(strasse),clean(hausnummer)].filter(Boolean).join(" "));
+  const ville=clean([clean(plz),clean(ort)].filter(Boolean).join(" "));
+  const teile=[rue,ville].filter(Boolean);
+  const n=clean(name);
+  if(n&&n.toLowerCase()!==rue.toLowerCase()&&n.toLowerCase()!==clean(ort).toLowerCase())teile.unshift(n);
+  return teile.join(", ");}
+
+/** Une reponse Nominatim (addressdetails=1) → l adresse, ou `null` hors d Allemagne / vide. */
+export function adresseAusNominatim(j){
+  const t=Array.isArray(j)?j[0]:null;if(!t)return null;
+  const a=t.address||{};
+  if(String(a.country_code||"").toLowerCase()!=="de")return null;
+  const adr={name:clean(t.name||a.railway||a.public_transport||a.building||""),
+    strasse:clean(a.road||a.pedestrian||a.footway||""),hausnummer:clean(a.house_number||""),
+    plz:clean(a.postcode||""),ort:ortAusAntwort(a)};
+  const anzeige=adresseFormen(adr);
+  if(!anzeige)return null;
+  const punkt=(Number.isFinite(+t.lat)&&Number.isFinite(+t.lon))?{lat:+t.lat,lon:+t.lon}:null;
+  return{...adr,anzeige,punkt};}
+
+/** Une reponse Photon → l adresse, Allemagne seule (n°140 : le repli ne rouvre pas la frontiere). */
+export function adresseAusPhoton(j){
+  const f=j&&j.features&&j.features[0];if(!f)return null;
+  const p=f.properties||{};
+  if(String(p.countrycode||"").toUpperCase()!=="DE")return null;
+  const adr={name:clean(p.name||""),strasse:clean(p.street||""),hausnummer:clean(p.housenumber||""),
+    plz:clean(p.postcode||""),ort:clean(p.city||p.town||p.village||p.county||"")};
+  const anzeige=adresseFormen(adr);
+  if(!anzeige)return null;
+  const c=f.geometry&&f.geometry.coordinates;
+  const punkt=(c&&Number.isFinite(+c[1])&&Number.isFinite(+c[0]))?{lat:+c[1],lon:+c[0]}:null;
+  return{...adr,anzeige,punkt};}
+
+/** L ADRESSE TIREE DU TEXTE. Rend `{ adresse, punkt, quelle, grund }` :
+ *  - `adresse` : { anzeige, name, strasse, hausnummer, plz, ort } ou `null` ;
+ *  - `grund` : `leer`, `offline`, `netz`, `zu_viele_anfragen`, `server`,
+ *    `abgelehnt`, `antwort_unlesbar`, ou `null` quand les sources ont repondu
+ *    (alors une `adresse` nulle veut dire « aucune ne connait ce lieu en
+ *    Allemagne », et c est un fait, pas un incident).
+ *  Un refus ne se met pas en cache ; une adresse trouvee, si. */
+export async function adresseAusText(text){
+  const q=clean(text);if(!q)return{adresse:null,punkt:null,quelle:null,grund:"leer"};
+  const key=await cacheSchluessel("geoadr:",slug(q));
+  if(ADRESSE_CACHE[key]!==undefined){const a=ADRESSE_CACHE[key];
+    return{adresse:a,punkt:a?a.punkt:null,quelle:a?ADRESSE_QUELLE.CACHE:null,grund:null};}
+  const st=await sGet(key,undefined);
+  if(st!==undefined&&st!==null&&typeof st==="object"&&st.anzeige){ADRESSE_CACHE[key]=st;
+    return{adresse:st,punkt:st.punkt||null,quelle:ADRESSE_QUELLE.CACHE,grund:null};}
+  let adresse=null,quelle=null,grund=null;
+  await geoPause();
+  { const a=await geoFrage("https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=1&countrycodes=de&q="+encodeURIComponent(q),adresseAusNominatim);
+    if(a.punkt){adresse=a.punkt;quelle=ADRESSE_QUELLE.NOMINATIM;}if(a.grund)grund=a.grund;}
+  if(!adresse){const b=await geoFrage("https://photon.komoot.io/api/?limit=1&lang=de&q="+encodeURIComponent(q),adresseAusPhoton);
+    if(b.punkt){adresse=b.punkt;quelle=ADRESSE_QUELLE.PHOTON;}if(b.grund)grund=b.grund;}
+  if(adresse)grund=null;
+  if(!grund){ADRESSE_CACHE[key]=adresse;if(adresse)cacheSchreiben(key,adresse);}
+  return{adresse,punkt:adresse?adresse.punkt:null,quelle,grund};}
 export function hav(a,b){const R=6371,t=x=>x*Math.PI/180;
   const dA=t(b.lat-a.lat),dO=t(b.lon-a.lon);
   const h=Math.sin(dA/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dO/2)**2;
@@ -189,7 +365,16 @@ export const NAEHE_BONUS={nah:40,mittel:15,fern:-8};
 // adresse de chantier peut être plus neuve que la carte, l'humain tranche.
 export async function adressePruefen(adresse){
   const q=clean(adresse);
-  if(!q)return{status:"leer"};
-  const g=await geocode(q);
-  return g?{status:"geprueft",lat:g.lat,lon:g.lon}:{status:"unbekannt"};
+  if(!q)return{status:"leer",grund:null,geprueft:false};
+  const { punkt, grund }=await geocodeMitGrund(q);
+  if(punkt)return{status:"geprueft",lat:punkt.lat,lon:punkt.lon,grund:null,geprueft:true};
+  // S128-6 — LE MOTIF VOYAGE. `status` ne change PAS de vocabulaire : les
+  // trois ecrans qui le lisent (KraftstoffAnfrage l.131 et l.359,
+  // legacy/App.jsx l.15265) ne connaissent que « leer », « geprueft » et
+  // « unbekannt », et leur inventer une quatrieme valeur ferait disparaitre
+  // leur message au lieu de l'ameliorer — ils vivent hors de ce lot.
+  // `grund` dit donc la difference a cote : `null` = « les sources ont
+  // repondu, aucune ne connait cette adresse » (un fait) ; sinon le motif du
+  // refus, et `geprueft: false` dit que rien n'a ete mesure.
+  return{status:"unbekannt",grund:grund||null,geprueft:false};
 }

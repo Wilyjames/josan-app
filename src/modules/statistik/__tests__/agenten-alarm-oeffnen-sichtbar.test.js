@@ -27,7 +27,10 @@ describe("WIRTSCHAFTS-ALARME ▸ Öffnen — une ouverture qui se voit", () => {
   it("le saut défile la ligne au centre, la signale par .tr-fokus et lui donne le focus", () => {
     const i = jsx.indexOf("useEffect(() => {\n    if (!springe");
     expect(i, "l'effet du saut existe").toBeGreaterThan(0);
-    const effet = jsx.slice(i, i + 900);
+    // TRAIN 3 wagon 4 (17.10.2026) : la fenêtre de 900 caractères était une
+    // largeur figée. La borne se dérive : l'effet du saut court jusqu'à ses
+    // dépendances (`}, [`), et tout ce que la règle exige vit DANS cet effet.
+    const effet = jsx.slice(i, jsx.indexOf("}, [", i));
     expect(effet).toMatch(/tr\[data-baustelle\]/);
     expect(effet).toMatch(/scrollIntoView\(\{ block: "center"/);
     expect(effet).toMatch(/classList\.add\("tr-fokus"\)/);

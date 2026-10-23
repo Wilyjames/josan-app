@@ -28,6 +28,7 @@
 // ============================================================
 
 import { RANG_SCHWERE } from "../entscheidungen.js";
+import { berlinTag } from "../dates.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -131,7 +132,12 @@ export function bilanzFuer({
     const jetzt = nachherIds.get(id);
     if (!jetzt) return stumm.has(regelVonId(id)) ? DANACH.UNKLAR : DANACH.GELOEST;
     if (a.art === "abgelehnt") return verschaerft(jetzt, a.abdruck) ? DANACH.VERSCHAERFT : DANACH.TROTZDEM_DA;
-    const heute = txt(zeitraum && zeitraum.bis) || new Date().toISOString().slice(0, 10);
+    //  BUGS-947/S082-1 — « AUJOURD'HUI » EST UN JOUR DE BERLIN (n°252).
+    //  `toISOString().slice(0,10)` est la date UTC : entre minuit et deux
+    //  heures du matin à Berlin, elle désigne encore la VEILLE. Un report échu
+    //  ce jour-là se lisait `noch_vertagt` au lieu de `wieder_da`, et la
+    //  personne ne revoyait pas la tâche qu'elle avait repoussée à ce matin.
+    const heute = txt(zeitraum && zeitraum.bis) || berlinTag(new Date());
     return txt(a.bis) && txt(a.bis).slice(0, 10) <= heute ? DANACH.WIEDER_DA : DANACH.NOCH_VERTAGT;
   };
   const zeile = (a) => ({ id: txt(a.id), grund: txt(a.grund), wer: txt(a.wer) || null,

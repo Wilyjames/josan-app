@@ -59,10 +59,10 @@ describe("R11 · A13 — le journal du magasin est complet et il NOMME", () => {
       wer: "Lager", empfaenger: "Alex Nguefack", empfaengerId: "alex-nguefack",
     });
     // Le motif est PFLICHT — un storno muet n'existe pas.
-    await expect(materialRepository.ausgabeStornieren(aus.id, "Anna", ""))
+    await expect(materialRepository.ausgabeStornieren(aus.id, "Anna", "", { rolle: "material" }))
       .rejects.toThrow("Der Grund des Stornos ist Pflicht");
 
-    await materialRepository.ausgabeStornieren(aus.id, "Anna", "Schicht abgesagt");
+    await materialRepository.ausgabeStornieren(aus.id, "Anna", "Schicht abgesagt", { rolle: "material" });
     const [e] = await spur("ausgabe_storniert");
     expect(e, "le storno atteint le Verlauf").toBeTruthy();
     expect(e.ts).toMatch(/^\d{4}-\d{2}-\d{2}T/);
@@ -87,7 +87,7 @@ describe("R11 · A13 — le journal du magasin est complet et il NOMME", () => {
       artikelId: ID, baustelle: BAU, menge: 2, maId: "alex-nguefack", maName: "Alex Nguefack",
       fotoId: "file:demo-mat-rueckgabe-foto", fotoName: "R11.jpg",
     });
-    await materialRepository.rueckgabeEntscheiden({
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material",
       id: r.id, status: "akzeptiert", wer: "Anna", notiz: "Vollständig, Zustand ok",
     });
     const [e] = await spur("rueckgabe_freigegeben");
@@ -146,7 +146,7 @@ describe("R11 · A13 — le journal du magasin est complet et il NOMME", () => {
   });
 
   it("l'article lui-meme est un acte : creer, corriger, supprimer laissent leur ligne", async () => {
-    const a = await materialRepository.inventarSpeichern({
+    const a = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-A13 Warnleuchte", kategorie: "signalmittel", bestand: 5, preis: 30,
     });
     expect((await spur("artikel_angelegt"))[0].nachher).toContain("P-A13 Warnleuchte");

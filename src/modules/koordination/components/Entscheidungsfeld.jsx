@@ -560,15 +560,31 @@ export default function Entscheidungsfeld({
     }
     if (rolle) entwurf.besitzerRolle = rolle;
     setBusy(true);
+    // BUGS-947 S140-3 — LA PHRASE DU FIL MANQUANT S'EFFACAIT TOUTE SEULE.
+    // Sans `toast`, `melden` ecrit dans `fehler` ; le `setFehler("")` de la
+    // fin de ce meme flux l'effacait aussitot. L'homme voyait la boite se
+    // fermer et rien d'autre : la tache etait ecrite, le fil ne l'etait pas,
+    // et il ne l'apprenait jamais. On se souvient du manque, et on n'efface
+    // que quand il n'y a rien a dire.
+    let fadenFehlt = false;
     try {
       await onAufgabe(entwurf, e);
-      await logEreignis({
-        domaene: "koordination",
-        aktion: rolle ? "entscheidung_delegiert" : "entscheidung_uebernommen",
-        akteur,
-        ref: e.id,
-        details: { regel: e.regel, ziel: e.ziel, besitzer: entwurf.besitzerRolle, sid: e.sid },
-      });
+      // BUGS-947 S140-2 — LA TRACE NE DEFAIT PAS L'ACTE. `logEreignis` etait
+      // attendu DANS le meme try que l'ecriture : un journal indisponible
+      // faisait donc dire « Die Aufgabe wurde nicht gespeichert » pour une
+      // tache DEJA ECRITE, et sautait la fermeture de la boite. C'est la
+      // doctrine n°158 prise a l'envers — la trace est best-effort, elle ne
+      // peut pas transformer un succes en echec. Meme forme que `spure` dans
+      // les repositories : on previent la console, on ne ment pas a l'ecran.
+      try {
+        await logEreignis({
+          domaene: "koordination",
+          aktion: rolle ? "entscheidung_delegiert" : "entscheidung_uebernommen",
+          akteur,
+          ref: e.id,
+          details: { regel: e.regel, ziel: e.ziel, besitzer: entwurf.besitzerRolle, sid: e.sid },
+        });
+      } catch (errL) { console.warn("[koordination] Verlauf", errL); }
       // 07.10.2026 · Q5 — LE FIL NAÎT AVEC LE FAIT, et seulement s il a été
       // délégué à un profil : se déléguer à soi-même n ouvre aucune
       // conversation. L échec du fil ne défait PAS la tâche — elle est
@@ -578,12 +594,13 @@ export default function Entscheidungsfeld({
         if (ouverture) {
           try { await onFadenEroeffnen(ouverture, e); }
           catch (errF) {
+            fadenFehlt = true;
             melden(`${tt("Die Aufgabe ist geschrieben; der Gesprächsfaden wurde nicht geöffnet.")} ${clean(errF && errF.message)}`.trim());
           }
         }
       }
       setOffenBox("");
-      setFehler("");
+      if (!fadenFehlt) setFehler("");
     } catch (err) {
       // Un échec d'écriture se DIT. Une file qui avale son erreur montrerait
       // un fait pris en charge qui ne l'est pas (doctrine B).

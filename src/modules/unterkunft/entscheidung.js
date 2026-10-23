@@ -997,9 +997,37 @@ function entscheidungKern({
   // route aller-retour ». Sans indication contraire, c'est donc UN aller-retour
   // PAR JOUR planifié, et non un seul pour toute la mission : compter un seul
   // trajet comparait une semaine de logement à une journée de route.
-  const fahrten = fahrtenProWoche == null
+  // ============================================================
+  //  BUGS-947 · S197-6 — UN COMPTE PAR SEMAINE SERVAIT DE TOTAL.
+  //
+  //  Le champ s'appelle `fahrtenProWoche`, et sa valeur partait telle quelle
+  //  comme NOMBRE TOTAL de trajets du séjour. Une mission de trois semaines
+  //  avec « 5 trajets par semaine » comptait donc 5 trajets au lieu de 15 :
+  //  le coût de la route était divisé par trois, et la comparaison
+  //  « logement contre navette » penchait du mauvais côté — c'est-à-dire
+  //  qu'elle conseillait la route là où le lit était moins cher.
+  //
+  //  Le repli, lui, était juste et le reste : sans indication, UN
+  //  aller-retour par jour planifié (Wortlaut 269, la phrase ci-dessus).
+  //
+  //  QUAND LE COMPTE EST DONNÉ, on le multiplie par le nombre de SEMAINES
+  //  que le séjour touche (`ceil(jours / 7)`) : une mission de cinq jours
+  //  touche une semaine et vaut donc bien ses cinq trajets — le banc ㉔ le
+  //  mesure depuis toujours — et une mission de trois semaines en vaut
+  //  quinze. Diviser par sept aurait rendu 3,57 sur une semaine de travail
+  //  de cinq jours, c'est-à-dire moins que ce que l'homme fait vraiment.
+  //
+  //  ET LE PLAFOND, QUI EST LA RÈGLE D'À CÔTÉ : on ne rentre pas chez soi
+  //  plus souvent qu'il n'y a de jours planifiés. C'est exactement le repli
+  //  ci-dessus — un aller-retour par jour — pris comme maximum.
+  // ============================================================
+  const proWoche = fahrtenProWoche == null ? null : Math.trunc(Number(fahrtenProWoche));
+  const wochen = Math.max(1, Math.ceil(folge.laenge / 7));
+  const fahrten = proWoche == null || !Number.isFinite(proWoche)
     ? folge.laenge
-    : Math.trunc(Number(fahrtenProWoche)) || 0;
+    : (proWoche > 0 && folge.laenge > 0
+      ? Math.min(folge.laenge, proWoche * wochen)
+      : 0);
   const distanz = entfernung.km.bekannt ? entfernung.km.wert : null;
   const fahrt = fahrtKosten({ distanzKm: distanz, fahrten, regeln: P });
   // …et, du côté du logement, l'aller du début et le retour de la fin.
@@ -1121,6 +1149,18 @@ export function tageZwischen(von, bis) {
   return out;
 }
 
+/** LE PAS D'UN DOSSIER, AVEC LE DEFAUT DE LA PORTE — UNE SEULE AUTORITE.
+ *  `entscheidungFesthalten` (repository.js) retient « gewaehlt » quand
+ *  l'appelant ne dit aucun pas : la maison suppose que l'offre est deja
+ *  choisie. `entscheidungFehler` doit juger AVEC CE MEME defaut, sinon un
+ *  dossier muet changerait de verdict selon la porte qui le lit — et tout
+ *  dossier existant sans offre deviendrait valable en silence. */
+export const schrittVon = (d) =>
+  UNTERKUNFT_SCHRITTE.includes(clean(d && d.schritt)) ? clean(d.schritt) : "gewaehlt";
+
+/** Le pas a partir duquel une OFFRE est affirmee, donc exigee. */
+export const SCHRITT_MIT_ANGEBOT = "angebot_gefunden";
+
 /** La règle de validité d'un enregistrement, LUE PAR LA PORTE.
  *  Rend le message de refus, ou `null`. Un refus dit toujours pourquoi. */
 export function entscheidungFehler(d) {
@@ -1142,7 +1182,30 @@ export function entscheidungFehler(d) {
   // Wortlaut 273 ④ : au-dessus de la limite, possible (le repos), mais dit.
   if (clean(e.wahl) === "unterkunft" && e.ueberGrenze && !clean(e.notiz))
     return "Ein Grund ist Pflicht: die Unterkunft liegt über der Wirtschaftlichkeitsgrenze (z. B. Ruhe).";
-  if (clean(e.wahl) === "unterkunft") {
+  // ============================================================
+  //  A15 (22.10.2026) — LE PREMIER PAS ETAIT INATTEIGNABLE.
+  //
+  //  Mesure : `UNTERKUNFT_SCHRITTE` commence a « bedarf_bestaetigt » — le
+  //  besoin est confirme, l'offre reste A CHERCHER — mais ces trois exigences
+  //  partaient des que `wahl === "unterkunft"`. Il fallait donc DEJA avoir
+  //  trouve l'offre pour avoir le droit de dire qu'on la cherchait, et le pas
+  //  n°1 ne s'atteignait jamais. Le refus le disait lui-meme : « Das
+  //  GEWAEHLTE Angebot ist Pflicht » — l'offre CHOISIE, exigee au pas ou rien
+  //  n'est choisi.
+  //
+  //  Or c'est exactement l'etat que Wilfrid demande (21 h 00) : le manager
+  //  « voit qu il doit chercher le logement ». Sans lui, ni sa tache ni l'avis
+  //  au MA ne peuvent exister.
+  //
+  //  LE VERROU EST DEPLACE, PAS RETIRE : il part du pas ou une offre est
+  //  AFFIRMEE (`angebot_gefunden`). Un cout sans sa source reste refuse — a
+  //  l'instant ou un cout est avance. Et le defaut reste CELUI DE LA PORTE
+  //  (`schrittVon` : sans pas dit, « gewaehlt »), sinon tout dossier muet
+  //  deviendrait valable en silence.
+  // ============================================================
+  if (clean(e.wahl) === "unterkunft"
+    && UNTERKUNFT_SCHRITTE.indexOf(schrittVon(e))
+      >= UNTERKUNFT_SCHRITTE.indexOf(SCHRITT_MIT_ANGEBOT)) {
     if (!clean(e.angebotName)) return "Das gewählte Angebot ist Pflicht.";
     if (!clean(e.quelle)) return "Die Quelle des Angebots ist Pflicht.";
     const k = Number(e.kostenEuro);

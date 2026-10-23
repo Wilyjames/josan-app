@@ -146,7 +146,10 @@ describe("n°160 · KETTE — du journal jusqu'au jour affiché", () => {
     const iKopf = APP.lastIndexOf('className="k2-dayh"', iTag);
     expect(iKopf, "aucun en-tête k2-dayh avant la marque").toBeGreaterThan(-1);
     const entreDeux = APP.slice(iKopf, iTag);
-    expect(entreDeux.length, "la marque s'est éloignée de l'en-tête du jour").toBeLessThan(1200);
+    // 16.10.2026 : le bouton « ⟳ Zwilling » du jour s'est posé dans l'en-tête
+    // (Wortlaut du 16.10, le Zwilling par Kasten et par jour) — la borne de
+    // santé suit, l'appartenance reste le vrai juge.
+    expect(entreDeux.length, "la marque s'est éloignée de l'en-tête du jour").toBeLessThan(1800);
     expect(entreDeux, "un autre bloc s'est ouvert entre l'en-tête et la marque")
       .not.toMatch(/<div className="k2-(?!dn)/);
   });

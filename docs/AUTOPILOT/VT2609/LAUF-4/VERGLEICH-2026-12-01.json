@@ -1,11 +1,9 @@
 {
   "herkunft": {
-    "kopf": "cd4c3f077eaa4250531a96d8b9119f5df7130f08",
-    "kopfKurz": "cd4c3f077",
-    "quellenSauber": false,
-    "quellenUnrein": [
-      "docs/AUTOPILOT/VT2609/LAUF-4/TABLEAU/K2.md"
-    ],
+    "kopf": "f03beec06a3872e01fa5f5c1d361518f900c6e04",
+    "kopfKurz": "f03beec06",
+    "quellenSauber": true,
+    "quellenUnrein": [],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-12-01T22:59:00.000Z"
@@ -13,10 +11,10 @@
   "tag": "2026-12-01",
   "erzeugt": "2026-12-01T22:59:00.000Z",
   "quellen": {
-    "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
-    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-01.jsonl",
-    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
-    "orakel": "src/__tests__/vt2609/welt/orakel.json"
+    "drehbuch": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\drehbuch",
+    "banc": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\BEWEIS-BANC-2026-12-01.jsonl",
+    "ecran": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\RAPPORTS\\JOURS-BANC\\_sans-ecran.jsonl",
+    "orakel": "src\\__tests__\\vt2609\\welt\\orakel.json"
   },
   "klassen": {
     "PASS": "Oracle, banc et écran égaux",
@@ -29,10 +27,10 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 58,
+    "A": 69,
     "B": 0,
     "C": 0,
-    "K": 22,
+    "K": 11,
     "I": 1,
     "M": 12,
     "OFFEN": 124
@@ -893,7 +891,7 @@
       "id": "2026-12-01|mitarbeiter|tankgeld-mehrtaegig|M04#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « unterkunft-entscheidung » est prouvé ouvert (P3-T20-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « unterkunft-entscheidung » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -908,19 +906,19 @@
       "schirmBeleg": {
         "schirm": "unterkunft-entscheidung",
         "anker": "ue-r1",
-        "dossier": "P3-T20-einsatzleiter.json",
+        "dossier": "P3-einsatzleiter.json",
         "ankerFait": false
       }
     },
     {
       "id": "2026-12-01|mitarbeiter|kraftstoff-anfrage|nr7#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
+        "motif": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B02 · Anfrage 7 · OCR erroné, montant saisi prioritaire » n'est pas au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -934,17 +932,20 @@
             "soll": "350,00 €"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-12-01|mitarbeiter|kraftstoff-anfrage|nr11#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
+        "motif": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B03 · Anfrage 11 · Beleg supérieur puis Betrag corrigé » n'est pas au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -958,17 +959,20 @@
             "soll": "400,00 €"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-12-01|mitarbeiter|kraftstoff-anfrage|nr26#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
+        "motif": "contrôle(s) en échec : AUDIT (le motif « Kraftstoff B07 · Anfrage 26 · exact » n'est pas au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -982,7 +986,10 @@
             "soll": "300,00 €"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-12-01|material|ausgabe-qr|signal-M04#v3",
@@ -1427,13 +1434,13 @@
     },
     {
       "id": "2026-12-01|fuhrpark|ereignis|N-VT2606-panne#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Ereignis panne N-VT 2606 » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.ereignisse : [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"dateiId\":null,\"datu → [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"dateiId\":null,\"datu) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.ereignisse : [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"dateiId\":null,\"datu → [{\"beschreibung\":\"LAUF 4, essai : Parkschaden hinten links\",\"dateiId\":null,\"datu)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -1448,9 +1455,9 @@
           }
         ]
       },
-      "kontrollen": [
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Ereignis panne N-VT 2606"
       ]
     },
     {
@@ -1472,11 +1479,11 @@
       "id": "2026-12-01|verwaltung|dokument-anfordern|M06#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » ((mitarbeiter || []).map is not a function)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : dokumente (0 ligne(s) au centre des documents, aucune ne porte « nicht planbar »)",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : (mitarbeiter || []).map is not a function"
+        "ergebnis": "ok",
+        "motif": "relecture en échec : dokumente (0 ligne(s) au centre des documents, aucune ne porte « nicht planbar »)"
       },
       "ecran": null,
       "orakel": {
@@ -1486,13 +1493,13 @@
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|KA-VT2603-leasing#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+        "motif": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
       },
       "ecran": null,
       "orakel": {
@@ -1506,21 +1513,17 @@
             "soll": "300,00 €"
           }
         ]
-      },
-      "kontrollen": [
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
-      ]
+      }
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|KA-VT2603-versicherung#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+        "motif": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
       },
       "ecran": null,
       "orakel": {
@@ -1534,21 +1537,17 @@
             "soll": "120,00 €"
           }
         ]
-      },
-      "kontrollen": [
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
-      ]
+      }
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|DA-VT2605-leasing#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+        "motif": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
       },
       "ecran": null,
       "orakel": {
@@ -1562,21 +1561,17 @@
             "soll": "300,00 €"
           }
         ]
-      },
-      "kontrollen": [
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
-      ]
+      }
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|DA-VT2605-sonstiges#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+        "motif": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
       },
       "ecran": null,
       "orakel": {
@@ -1590,21 +1585,17 @@
             "soll": "150,00 €"
           }
         ]
-      },
-      "kontrollen": [
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
-      ]
+      }
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|F-VT2601-leasing#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+        "motif": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
       },
       "ecran": null,
       "orakel": {
@@ -1618,21 +1609,17 @@
             "soll": "300,00 €"
           }
         ]
-      },
-      "kontrollen": [
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
-      ]
+      }
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|MA-VT2602-versicherung#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+        "motif": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
       },
       "ecran": null,
       "orakel": {
@@ -1646,21 +1633,17 @@
             "soll": "100,00 €"
           }
         ]
-      },
-      "kontrollen": [
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
-      ]
+      }
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|KL-VT2607-versicherung#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+        "motif": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
       },
       "ecran": null,
       "orakel": {
@@ -1674,21 +1657,17 @@
             "soll": "110,00 €"
           }
         ]
-      },
-      "kontrollen": [
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
-      ]
+      }
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|AB-VT2608-versicherung#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+        "motif": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
       },
       "ecran": null,
       "orakel": {
@@ -1702,21 +1681,17 @@
             "soll": "110,00 €"
           }
         ]
-      },
-      "kontrollen": [
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
-      ]
+      }
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|F-VT2601-versicherung#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+        "motif": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
       },
       "ecran": null,
       "orakel": {
@@ -1730,11 +1705,7 @@
             "soll": "100,00 €"
           }
         ]
-      },
-      "kontrollen": [
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
-      ]
+      }
     },
     {
       "id": "2026-12-01|statistiker|rentabilitaet-lesen|B03-B01#stoerung",
@@ -1769,13 +1740,13 @@
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|DA-VT2605-versicherung#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+        "motif": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
       },
       "ecran": null,
       "orakel": {
@@ -1789,11 +1760,7 @@
             "soll": "100,00 €"
           }
         ]
-      },
-      "kontrollen": [
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
-      ]
+      }
     },
     {
       "id": "2026-12-01|teamleiter|organisation-zuruecknehmen|einsatzleiter#v3",
@@ -1829,13 +1796,13 @@
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|SB-VT2604-versicherung#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+        "motif": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
       },
       "ecran": null,
       "orakel": {
@@ -1849,21 +1816,17 @@
             "soll": "100,00 €"
           }
         ]
-      },
-      "kontrollen": [
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
-      ]
+      }
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|N-VT2606-versicherung#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+        "motif": "relecture en échec : statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « offen » (états vus : abgelehnt))"
       },
       "ecran": null,
       "orakel": {
@@ -1877,11 +1840,7 @@
             "soll": "100,00 €"
           }
         ]
-      },
-      "kontrollen": [
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
-      ]
+      }
     },
     {
       "id": "2026-12-01|einsatzleiter|zeiterfassung-lesen|B03-M08#stoerung",
@@ -2316,7 +2275,7 @@
       "id": "2026-12-01|unterkunft|vertrag-lesen|U01-dezember#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « unterkunft-uebersicht » est prouvé ouvert (P3-T20-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « unterkunft-uebersicht » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -2331,7 +2290,7 @@
       "schirmBeleg": {
         "schirm": "unterkunft-uebersicht",
         "anker": "uu-r1",
-        "dossier": "P3-T20-einsatzleiter.json",
+        "dossier": "P3-einsatzleiter.json",
         "ankerFait": false
       }
     },
@@ -2523,20 +2482,19 @@
     },
     {
       "id": "2026-12-01|k10-verwaltung-refus-projekte#deckung",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (verwaltung) »",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "vert"
+        "motif": "refus attendu pour « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (verwaltung) »"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "ecran"
+      }
     },
     {
       "id": "2026-12-01|k10-qm-lohnauto#deckung",
@@ -3160,7 +3118,7 @@
       "id": "2026-12-01|master|funktion|nk-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « nk-register » est prouvé ouvert (P3-T20-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « nk-register » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3175,7 +3133,7 @@
       "schirmBeleg": {
         "schirm": "nk-register",
         "anker": "nk-r1",
-        "dossier": "P3-T20-einsatzleiter.json",
+        "dossier": "P3-einsatzleiter.json",
         "ankerFait": false
       }
     },
@@ -3183,7 +3141,7 @@
       "id": "2026-12-01|qm|funktion|qm-ue-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-T20-master.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3198,7 +3156,7 @@
       "schirmBeleg": {
         "schirm": "qm-uebersicht",
         "anker": "qm-ue-r1",
-        "dossier": "P3-T20-master.json",
+        "dossier": "P3-master.json",
         "ankerFait": false
       }
     },
@@ -3246,7 +3204,7 @@
       "id": "2026-12-01|qm|funktion|qm-ue-r2#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-T20-master.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3261,7 +3219,7 @@
       "schirmBeleg": {
         "schirm": "qm-uebersicht",
         "anker": "qm-ue-r2",
-        "dossier": "P3-T20-master.json",
+        "dossier": "P3-master.json",
         "ankerFait": false
       }
     },
@@ -3269,7 +3227,7 @@
       "id": "2026-12-01|master|funktion|nk-r3#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « nk-register » est prouvé ouvert (P3-T20-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « nk-register » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3284,7 +3242,7 @@
       "schirmBeleg": {
         "schirm": "nk-register",
         "anker": "nk-r3",
-        "dossier": "P3-T20-einsatzleiter.json",
+        "dossier": "P3-einsatzleiter.json",
         "ankerFait": false
       }
     },
@@ -3292,7 +3250,7 @@
       "id": "2026-12-01|qm|funktion|qm-ue-r3#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-T20-master.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3307,7 +3265,7 @@
       "schirmBeleg": {
         "schirm": "qm-uebersicht",
         "anker": "qm-ue-r3",
-        "dossier": "P3-T20-master.json",
+        "dossier": "P3-master.json",
         "ankerFait": false
       }
     },
@@ -3331,7 +3289,7 @@
       "id": "2026-12-01|qm|funktion|qm-ue-r4#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-T20-master.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3346,7 +3304,7 @@
       "schirmBeleg": {
         "schirm": "qm-uebersicht",
         "anker": "qm-ue-r4",
-        "dossier": "P3-T20-master.json",
+        "dossier": "P3-master.json",
         "ankerFait": false
       }
     },
@@ -3354,11 +3312,11 @@
       "id": "2026-12-01|master|funktion|nk-r5#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Es fehlt die Angabe, ob die Abweichung im Sinne des Auftraggebers wesentlich ist. · ohne_wesentlich)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Wirksamkeit nicht geprüft · ohne_wirksam)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Es fehlt die Angabe, ob die Abweichung im Sinne des Auftraggebers wesentlich ist. · ohne_wesentlich"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Wirksamkeit nicht geprüft · ohne_wirksam"
       },
       "ecran": null,
       "orakel": {
@@ -3370,7 +3328,7 @@
       "id": "2026-12-01|qm|funktion|qm-ue-r5#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-T20-master.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3385,7 +3343,7 @@
       "schirmBeleg": {
         "schirm": "qm-uebersicht",
         "anker": "qm-ue-r5",
-        "dossier": "P3-T20-master.json",
+        "dossier": "P3-master.json",
         "ankerFait": false
       }
     },
@@ -3393,7 +3351,7 @@
       "id": "2026-12-01|qm|funktion|qm-ue-r6#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-T20-master.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3408,7 +3366,7 @@
       "schirmBeleg": {
         "schirm": "qm-uebersicht",
         "anker": "qm-ue-r6",
-        "dossier": "P3-T20-master.json",
+        "dossier": "P3-master.json",
         "ankerFait": false
       }
     },
@@ -3961,14 +3919,14 @@
       ]
     },
     {
-      "id": "2026-12-01|unterkunft|ohne-g0|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
+      "id": "2026-12-01|unterkunft|ohne-grund|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Ein Schritt zurück braucht einen Grund. », obtenu « Diese Entscheidung wurde zurückgenommen. »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Diese Entscheidung wurde zurückgenommen. »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Ein Schritt zurück braucht einen Grund. », obtenu « Diese Entscheidung wurde zurückgenommen. »"
+        "motif": "refus attendu pour « refus introuvable dans la source (voir le compte rendu K4) », obtenu « Diese Entscheidung wurde zurückgenommen. »"
       },
       "ecran": null,
       "orakel": {
@@ -4121,13 +4079,13 @@
     },
     {
       "id": "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (198 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:antraege : [{\"bis\":\"2026-11-30\",\"entschieden\":\"<zeit>\",\"grund\":\"Krankmeldung mit AU\",\"mitar → [{\"bis\":\"2026-11-30\",\"entschieden\":\"<zeit>\",\"grund\":\"Krankmeldung mit AU\",\"mitar) ; IDEMPOTENCE (le geste rejoué change le monde : state:antraege : [{\"bis\":\"2026-11-30\",\"entschieden\":\"<zeit>\",\"grund\":\"Krankmeldung mit AU\",\"mitar → [{\"bis\":\"2026-11-30\",\"entschieden\":\"<zeit>\",\"grund\":\"Krankmeldung mit AU\",\"mitar)"
+        "motif": "relecture en échec : glocke (198 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -4148,11 +4106,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
-      ]
+      }
     },
     {
       "id": "2026-12-01|statistiker|falscher-akteur|zeitbefundRepository.abwesenheitEintragen#kontrolle",
@@ -4595,7 +4549,7 @@
       "id": "2026-12-01|qm|abweichung-empfangen|M08#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-T20-master.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4610,7 +4564,7 @@
       "schirmBeleg": {
         "schirm": "qm-uebersicht",
         "anker": "qm-ue-r6",
-        "dossier": "P3-T20-master.json",
+        "dossier": "P3-master.json",
         "ankerFait": false
       }
     },
@@ -4685,7 +4639,7 @@
       "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-T20-portail.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4700,7 +4654,7 @@
       "schirmBeleg": {
         "schirm": "ma-abweichung",
         "anker": "ma-abw-r1",
-        "dossier": "P3-T20-portail.json",
+        "dossier": "P3-portail.json",
         "ankerFait": false
       }
     },
@@ -4724,7 +4678,7 @@
       "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r3#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-T20-portail.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4739,7 +4693,7 @@
       "schirmBeleg": {
         "schirm": "ma-abweichung",
         "anker": "ma-abw-r3",
-        "dossier": "P3-T20-portail.json",
+        "dossier": "P3-portail.json",
         "ankerFait": false
       }
     },
@@ -4747,7 +4701,7 @@
       "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r4#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-T20-portail.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4762,7 +4716,7 @@
       "schirmBeleg": {
         "schirm": "ma-abweichung",
         "anker": "ma-abw-r4",
-        "dossier": "P3-T20-portail.json",
+        "dossier": "P3-portail.json",
         "ankerFait": false
       }
     },
@@ -4770,7 +4724,7 @@
       "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r5#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-T20-portail.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4785,7 +4739,7 @@
       "schirmBeleg": {
         "schirm": "ma-abweichung",
         "anker": "ma-abw-r5",
-        "dossier": "P3-T20-portail.json",
+        "dossier": "P3-portail.json",
         "ankerFait": false
       }
     },
@@ -4793,7 +4747,7 @@
       "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r6#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-T20-portail.json) : il manque la lecture de la valeur à cet écran",
+      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4808,7 +4762,7 @@
       "schirmBeleg": {
         "schirm": "ma-abweichung",
         "anker": "ma-abw-r6",
-        "dossier": "P3-T20-portail.json",
+        "dossier": "P3-portail.json",
         "ankerFait": false
       }
     },

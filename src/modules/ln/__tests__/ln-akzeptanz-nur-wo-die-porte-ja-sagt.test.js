@@ -77,7 +77,16 @@ describe("UNIT · les états d'un rec qui SONT une acceptation", () => {
 
   it("la porte lit la MÊME liste que l'écran (pas de copie qui dériverait)", () => {
     const REPO = lies("modules/ln/managementRepository.js");
-    expect(REPO).toContain('import { lnRecAkzeptiert } from "./logic.js";');
+    // 16.10.2026 · BUGS-947 — L'INTENTION DE CETTE MESURE, PAS SA FORME
+    // EXACTE. Elle vérifiait que `lnRecAkzeptiert` vient de `logic.js` et
+    // n'est pas recopié ici ; elle l'écrivait en citant la ligne d'import mot
+    // pour mot, donc elle rougissait dès qu'un AUTRE nom entrait dans les
+    // mêmes accolades (S159-1 y a ajouté `lnMonatAusKey` et
+    // `monateImZeitraum`, la règle du mois d'une clé LN). Ce qu'elle garde est
+    // inchangé, et c'est désormais dit sans dépendre du voisinage : le nom est
+    // importé DE `./logic.js`, et la liste locale reste absente (assertion
+    // suivante).
+    expect(REPO).toMatch(/import \{[^}]*lnRecAkzeptiert[^}]*\} from "\.\/logic\.js";/);
     expect(REPO).toContain("if (!lnRecAkzeptiert(alt)) throw new Error(ttFor(\"de\", \"Dieser LN ist nicht akzeptiert\"));");
     expect(REPO, "l'ancienne liste locale a disparu").not.toContain('const AKZEPTIERT = ["geprueft", "whatsapp", "excel"];');
   });
@@ -93,10 +102,19 @@ describe("UNIT · les états d'un rec qui SONT une acceptation", () => {
     expect(APP).toMatch(/if\(r\.rec&&r\.rec\.st==="geprueft"&&st!=="geprueft"\)\{\s*\n?\s*akzeptanzZurueck\(r\)/);
     expect(APP).toMatch(/if\(r\.rec&&\(r\.rec\.st==="whatsapp"\|\|r\.rec\.st==="excel"\)&&\(!st\|\|st==="hochgeladen"\|\|st==="digital"\)\)\{\s*\n?\s*akzeptanzZurueck\(r\)/);
     // La branche doit venir AVANT l'effacement muet de « fehlt ».
+    // 16.10.2026 · BUGS-947 · L01 — L'ANCRE DE L'EFFACEMENT CITAIT SON
+    // ECRITURE MOT POUR MOT, `const n={...lnState};`. Cette ecriture suit
+    // une attente et repartait donc d'une valeur perimee : elle est devenue
+    // fonctionnelle (`setLnState(p=>{…})`), et deux gardes se sont posees
+    // devant elle (lecture seule, trace). Le FAIT garde — la porte a motif
+    // passe AVANT l'effacement muet — n'a pas bouge. On derive l'effacement
+    // par ce qu'il FAIT, oter la clef du jour, plutot que par son
+    // orthographe.
     const i = APP.indexOf('if(r.rec&&(r.rec.st==="whatsapp"||r.rec.st==="excel")');
-    const j = APP.indexOf('if(!st){const n={...lnState};delete n[lnKey(week.tag,r.bi,r.d)];');
-    expect(i).toBeGreaterThan(0);
-    expect(j).toBeGreaterThan(i);
+    const j = APP.search(/if\(!st\)\{[\s\S]{0,200}?delete n\[lnKey\(week\.tag,r\.bi,r\.d\)\];/);
+    expect(i, "la porte a motif a disparu").toBeGreaterThan(0);
+    expect(j, "l'effacement de la clef du jour a disparu").toBeGreaterThan(0);
+    expect(j, "l'effacement muet passe avant la porte a motif").toBeGreaterThan(i);
   });
 
   it("Klassisch : un rec SANS statut (reprise d'un LN hors app) se lit « fehlt », pas « hochgeladen »", () => {

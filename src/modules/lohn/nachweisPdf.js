@@ -24,7 +24,7 @@
 //  Bloc 29 (Wortlaut 50) : le Mitarbeiter-Verlauf télécharge le MÊME
 //  gabarit — nachweisVerlaufPdfErzeugen rend UNE page de Vorlage par mois.
 // ============================================================
-import { nachweisVorlageDaten, leereVorlageDaten, vmaLabel } from "./nachweisVorlage.js";
+import { nachweisVorlageDaten, leereVorlageDaten, vmaLabel } from "./nachweisVorlage.js"; import { tt } from "../../i18n.js"; // T5 #13 : la phrase « Istzeit fehlt » du feuillet
 
 const hex = (h) => {
   const m = String(h || "").replace("#", "");
@@ -340,10 +340,10 @@ function zeichneSeite(doc, autoTable, d) {
   const panelEndY = doc.lastAutoTable.finalY;
 
   // La note Unterdeckung (le compte AZK est dans le minus) — sous le corps.
-  if (d.azk.unterdeckung) {
+  const notizY = Math.max(tagEndY, panelEndY) + 12; const ohneIst = d.istzeitFehlt || []; if (d.azk.unterdeckung) { // T5 #13 : les journees payees sur le plan faute d'Istzeit (`nachweisVorlageDaten`), sous le corps comme l'Unterdeckung
     doc.setFont("helvetica", "italic"); doc.setFontSize(7); doc.setTextColor(180, 57, 43);
-    doc.text("AZK-Unterdeckung: das Konto ist im Minus.", M, Math.max(tagEndY, panelEndY) + 12);
-  }
+    doc.text("AZK-Unterdeckung: das Konto ist im Minus.", M, notizY);
+  } if (ohneIst.length) { doc.setFont("helvetica", "italic"); doc.setFontSize(7); doc.setTextColor(180, 57, 43); doc.text(doc.splitTextToSize(`${tt("Istzeit fehlt — der Lohn rechnet auf dem Plan, nicht auf erfassten Zeiten.")} ${ohneIst.map((t) => `${t.slice(8, 10)}.${t.slice(5, 7)}.${t.slice(0, 4)}`).join(", ")}`, contentW), M, notizY + (d.azk.unterdeckung ? 10 : 0)); } // T5 #13 : le feuillet dit sur quoi il a compte ; la MEME cle que l'ecran (5 langues), aucune neuve. 1:1 — ce bloc garde ses quatre lignes
 }
 
 async function neuesDok() {

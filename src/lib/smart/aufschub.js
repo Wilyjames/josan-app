@@ -75,11 +75,19 @@ export function aufschubNeu({ aufgabe, art, grund, bis = null, wer = null, jetzt
 }
 
 /** Ajoute une entrée et rend la liste écrite, ou `null` si rien n'a pu être
- *  écrit (stockage muet, entrée invalide). */
+ *  écrit (stockage muet, entrée invalide, liste illisible).
+ *
+ *  BUGS-947/S081-5 — UNE ABSENCE DE LECTURE N'EST PAS UNE LISTE VIDE. `alt`
+ *  valant `null` veut dire « le stockage n'a pas répondu » (getItem a jeté, ou
+ *  la valeur n'est pas un tableau) ; le code le traitait comme `[]` et écrivait
+ *  `[eintrag]` PAR-DESSUS tout ce qui y dormait, puis rendait la liste comme
+ *  si tout allait bien. Les reports et les refus de la personne disparaissaient
+ *  en silence. On ne réécrit donc que ce qu'on a su lire. */
 export function aufschubMerken(speicher, eintrag) {
   if (!eintrag) return null;
   const alt = listeLesen(speicher);
-  const liste = [...(Array.isArray(alt) ? alt : []), eintrag];
+  if (alt === null) return null;
+  const liste = [...alt, eintrag];
   while (liste.length > AUFSCHUB_MAX) liste.shift();
   return listeSchreiben(speicher, liste) ? liste : null;
 }

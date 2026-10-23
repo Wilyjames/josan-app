@@ -159,8 +159,16 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     for (const b of fehlgeschlageneKandidaten(bewegungen, new Date(), 14)) {
       if (fehlschlagGebucht.current.has(b.id)) continue;
       fehlschlagGebucht.current.add(b.id);
+      // BUGS-947 · S172-7 — LE JOURNAL NE PROMET PLUS LE LADENTISCH.
+      // Le motif ecrit « automatisch zurück ins Lager ». Depuis S42, la porte
+      // laisse la marchandise d'un TRANSFERT echoue sur sa Baustelle SOURCE,
+      // elle ne la ramene PAS au comptoir : la phrase du journal etait donc
+      // fausse pour tous les transferts. Un mot neutre dit ce qui est
+      // vraiment constate, et la porte dit elle-meme ou va la marchandise.
       mat.fehlschlagVerbuchen(b.id, "System (automatisch)",
-        "Übergabe seit 14 Tagen nicht bestätigt — automatisch zurück ins Lager")
+        b.vonBaustelle || b.quelle === "transfer"
+          ? "Übergabe seit 14 Tagen nicht bestätigt — automatisch als fehlgeschlagen verbucht"
+          : "Übergabe seit 14 Tagen nicht bestätigt — automatisch zurück ins Lager")
         // Doctrine B : un refus ne s'avale pas. L'id était marqué AVANT l'appel
         // et le `catch` vide effaçait la preuve : mois clos, collision
         // d'écriture ou session expirée, et la décision que la maison présente
@@ -263,8 +271,20 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
             if (!f) return;
             try { setTransfer((t) => ({ ...t, foto: null, _laedt: true }));
               const pf = await prepFile(f, 1600); setTransfer((t) => ({ ...t, foto: pf, _laedt: false })); }
-            catch (err) { toast && toast(err.message, "err"); } }} />
-        <button className="btn-prim" onClick={async () => {
+            // BUGS-947 · S172-8 — `_laedt` ne restait plus arme apres un echec :
+            // le bouton serait reste ferme pour toujours sans un mot.
+            catch (err) { setTransfer((t) => (t ? { ...t, _laedt: false } : t));
+              toast && toast(err.message, "err"); } }} />
+        {/* BUGS-947 · S172-8 — UN SEUL TRANSFERT PAR CLIC, ET JAMAIS SANS SA
+            PIECE. Le bouton n'avait aucun drapeau d'occupation : un double
+            clic appelait `transferBuchen` DEUX fois et transferait la
+            marchandise deux fois. Et il n'etait pas ferme pendant que la
+            photo se preparait (`_laedt`), donc on pouvait envoyer le
+            transfert SANS son beleg. */}
+        <button className="btn-prim" disabled={!!transferBusy || !!transfer._laedt}
+          onClick={async () => {
+          if (transferBusy) return;
+          setTransferBusy(true);
           try {
             let fotoId = null;
             if (transfer.foto) { fotoId = "mattr-" + Date.now(); await saveFile(fotoId, transfer.foto); }
@@ -278,6 +298,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
             setTransfer(null);
             toast && toast(tt("Transferiert ✓ — Empfänger, Zustand, Grund und Beleg stehen im Journal."));
           } catch (err) { toast && toast(tt(err.message), "err"); }
+          finally { setTransferBusy(false); }
         }}>{tt("Transferieren")}</button>
         <button className="btn-ghost sm" onClick={() => setTransfer(null)}>{tt("Abbrechen")}</button>
       </div>);
@@ -297,6 +318,9 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   const [vorschlagAktion, setVorschlagAktion] = useState(null);
   // Cahier §8 (Bloc 4.1) : transfert Baustelle → Baustelle, deux noms + motif.
   const [transfer, setTransfer] = useState(null);
+  // BUGS-947 · S172-8 — le drapeau d'occupation du bouton « Transferieren » :
+  // un clic, un transfert. Il vit ici, avec l'etat du formulaire.
+  const [transferBusy, setTransferBusy] = useState(false);
   const [scan, setScan] = useState(false);
   const [suche, setSuche] = useState("");
   const [lager, setLager] = useState("baustelle"); // 2 Lager : baustelle | buero
@@ -456,10 +480,24 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     try {
       for (const b of ziele) {
         if (rest <= 0) break;
-        const r = await mat.ausgabeStornieren(b.id, wer, grund);
+        // BUGS-947 · S176-8 — la porte juge le droit elle aussi, desormais ;
+        // l'ecran lui donne le role, comme pour les quatre gestes de l'ARGENT.
+        const r = await mat.ausgabeStornieren(b.id, wer, grund, { rolle: drole });
         rest -= Number((r && r.rueck && r.rueck.menge) || 0);
       }
-      toast && toast("✓ " + tt("Ausgabe storniert — Material zurück im Lager"));
+      // BUGS-947 · S173-1 et S173-2 — LE TOAST NE PROMET QUE CE QUI A EU LIEU.
+      // Le succes s'affichait quoi qu'il reste apres la boucle. Deux chemins y
+      // menaient : une liste de cibles vide ou trop courte, et un etat du
+      // magasin qui a change entre la boite et le oui (la cible est relue
+      // MAINTENANT, c'est voulu). Le magasinier lisait « tout est rentre » et
+      // une partie etait encore dehors. On dit lequel des deux cas.
+      // Les deux libelles sont DEJA traduits dans les cinq langues
+      // (« Nur teilweise … » vit a l'ecran du Mitarbeiter, « erneut prüfen »
+      // dans le registre) : on les reutilise plutot que d'ajouter une cle
+      // neuve a `i18n.js`, qui n'appartient pas a ce lot.
+      if (!ziele.length || rest > 0)
+        toast && toast("◐ " + tt("Nur teilweise …") + " · " + tt("erneut prüfen"), "warn");
+      else toast && toast("✓ " + tt("Ausgabe storniert — Material zurück im Lager"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const journalLoeschen = async (b) => {
@@ -475,7 +513,14 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       eingabe: { label: "Grund der Löschung (wird mit Ihrem Namen protokolliert)", pflicht: true },
     });
     if (!a.ok) return;
-    await mat.bewegungLoeschen(b.id, wer, a.text); toast && toast(tt("Verlaufszeile gelöscht und protokolliert"));
+    // BUGS-947 · S173-3 — UN REFUS SE VOIT. L'attente n'avait aucun `catch` :
+    // une suppression refusee (droit, mois clos, collision) ne produisait
+    // qu'une promesse rejetee dans la console, et l'ecran se taisait — le
+    // magasinier croyait la ligne partie.
+    try {
+      await mat.bewegungLoeschen(b.id, wer, a.text);
+      toast && toast(tt("Verlaufszeile gelöscht und protokolliert"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const journalLeeren = async () => {
     // Remise à zéro d'un tableau de bord entier : motif obligatoire ET mot.
@@ -492,7 +537,12 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       wort: tt("ZURÜCKSETZEN"), okLabel: tt("Zurücksetzen"),
     });
     if (!a.ok) return;
-    await mat.bewegungenLeeren(wer, a.text); toast && toast(tt("Material-Dashboard zurückgesetzt und protokolliert"));
+    // BUGS-947 · S173-4 — meme silence sur la remise a zero du tableau, et
+    // c'est le geste le plus large de l'ecran.
+    try {
+      await mat.bewegungenLeeren(wer, a.text);
+      toast && toast(tt("Material-Dashboard zurückgesetzt und protokolliert"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
   // ============================================================
@@ -586,7 +636,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     const notiz = status === "abgelehnt" ? grund : "";
     setBusyId(r.id);
     try {
-      await mat.rueckgabeEntscheiden({ id: r.id, status, wer, notiz });
+      await mat.rueckgabeEntscheiden({ id: r.id, status, wer, notiz, rolle: drole });
       toast && toast(status === "akzeptiert" ? tt("Rückgabe freigegeben — Bestand aktualisiert") : tt("Rückgabe abgelehnt"));
       setAblOffen(null); setAblGrund("");
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -609,7 +659,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     if (!a || !a.ok || !clean(a.text)) return;
     setBusyId(r.id);
     try {
-      await mat.rueckgabeNeuEntscheiden({ id: r.id, status, wer, grund: a.text });
+      await mat.rueckgabeNeuEntscheiden({ id: r.id, status, wer, grund: a.text, rolle: drole });
       toast && toast(status === "akzeptiert"
         ? tt("Rückgabe freigegeben — Bestand aktualisiert")
         : tt("Freigabe zurückgenommen — das Material bleibt zugeordnet"));
@@ -1081,7 +1131,15 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                     <span>{tt("Nachricht des Mitarbeiters")}: <b>{r.notiz || tt("Keine Nachricht")}</b></span>
                   </div>
                   {!gepruefteUploads.has(r.id) && <div className="hint">{tt("Foto wird geladen — Entscheidung erst nach Sichtprüfung möglich.")}</div>}
-                  <div className="kf-lt-akt no-print">
+                  {/* BUGS-947 · S172-3 — LA MEME PORTE POUR LES TROIS BOUTONS.
+                      « Freigeben » et « Ablehnen » PRENNENT la decision qui
+                      decharge un homme du materiel qu'il porte, et ils
+                      n'etaient pas tenus par `darfIchSchreiben` — alors que
+                      « Entscheidung ändern », qui la REVISE, l'etait. Le
+                      magasin et le serveur restent les vraies portes ; un
+                      ecran qui offre un bouton que la porte refusera reste un
+                      ecran qui ment (c'est la lecon des n°288 et n°394). */}
+                  {darfIchSchreiben && <div className="kf-lt-akt no-print">
                     {/* S38 (11.09.2026) — Freigeben et Ablehnen sont des DÉCISIONS.
                         SOURCE UNIQUE : la phrase est celle du `hint` déjà
                         affiché au-dessus tant que la photo n'est pas là. */}
@@ -1091,8 +1149,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                     <button className="btn-mini red" disabled={busyId === r.id || !gepruefteUploads.has(r.id)}
                       title={gepruefteUploads.has(r.id) ? "" : tt("Foto wird geladen — Entscheidung erst nach Sichtprüfung möglich.")}
                       onClick={() => { setAblOffen(ablOffen === r.id ? null : r.id); setAblGrund(""); }}>{tt("×")} {tt("Ablehnen")}</button>
-                  </div>
-                  {ablOffen === r.id &&
+                  </div>}
+                  {darfIchSchreiben && ablOffen === r.id &&
                     <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6 }}>
                       {/* 04.09.2026, audit des champs (l.921) : l'étiquette
                           manquait ; la largeur (`flex:1 1 220px`) est juste et
@@ -1408,7 +1466,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                                 details:tt("Die Gegenbuchung wird zurückgenommen: das Material gilt wieder als unterwegs. Beide Schritte bleiben im Verlauf."),
                                 eingabe:{label:tt("Grund (Pflicht)"),pflicht:true},okLabel:tt("Fehlschlag aufheben")});
                               if(!a||!a.ok||!String(a.text).trim())return;
-                              try{await mat.fehlschlagAufheben(b.id, wer, a.text);toast&&toast(tt("Fehlschlag aufgehoben — die Übergabe ist wieder unterwegs ✓"));}
+                              try{await mat.fehlschlagAufheben(b.id, wer, a.text, { rolle: drole });toast&&toast(tt("Fehlschlag aufgehoben — die Übergabe ist wieder unterwegs ✓"));}
                               catch(err){toast&&toast(err.message,"err");}}}>↺ {tt("Fehlschlag aufheben")}</button>}
                         {/* n°314, BALAYAGE DE FAMILLE — même défaut, deux
                             lignes plus bas. `ausgabeStornieren` plafonne LUI
@@ -1468,7 +1526,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               gefahr:true,
                               eingabe:{label:tt("Grund"),pflicht:true},okLabel:tt("Stornieren")});
                               if(!a||!a.ok||!String(a.text).trim())return;const grund=a.text;
-                              try{await mat.ausgabeStornieren(b.id, wer, grund);toast&&toast(tt("Storniert — Menge zurück im Lager ✓"));}
+                              try{await mat.ausgabeStornieren(b.id, wer, grund, { rolle: drole });toast&&toast(tt("Storniert — Menge zurück im Lager ✓"));}
                               catch(err){toast&&toast(err.message,"err");}}}>↩ {tt("Storno")}</button>}
                         {/* ============================================================
                             04.09.2026, constructeur B — LES QUATRE PORTES DE
@@ -1602,7 +1660,25 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           wer={wer} mat={mat} toast={toast} einheitNr={aktivEinheit}
           vorgabe={vorschlagAktion ? {...vorschlagAktion.aktion,baustelle:vorschlagAktion.baustelle,menge:vorschlagAktion.menge} : geplanteAusgabe(aktiv,weeks,bewegungen)}
           startModus={vorschlagAktion?.aktion?.typ || null} onPlanMengeAendern={onPlanMengeAendern} geplanteAuf={geplanteAuf}
-          onGebucht={vorschlagAktion ? async()=>{await mat.vorschlagEntscheiden({vorschlag:vorschlagAktion,status:"akzeptiert",wer,notiz:"QR-Prozedur vollständig durchgeführt",empfaenger:vorschlagAktion.empfaenger,bereitsGebucht:true});setVorschlagAktion(null);} : null}
+          // BUGS-947 · S172-6 — LA BUCHUNG EST PASSEE, LE VORSCHLAG NE DOIT
+          // PAS RESTER OUVERT EN SILENCE. Le mouvement est DEJA ecrit quand
+          // cette ligne s'execute (`bereitsGebucht: true`). Si la cloture du
+          // Vorschlag echoue, l'AktionSheet attrape le refus et affiche son
+          // toast d'erreur — le magasinier lit « ca n'a pas marche » alors que
+          // la sortie est faite, et le radar reproposera le MEME Vorschlag.
+          // Deux sorties pour un seul besoin. La cloture a donc son propre
+          // essai : le Vorschlag se referme toujours a l'ecran, et l'echec se
+          // NOMME pour ce qu'il est — « gebucht, mais le Vorschlag reste ».
+          onGebucht={vorschlagAktion ? async()=>{
+            try {
+              await mat.vorschlagEntscheiden({vorschlag:vorschlagAktion,status:"akzeptiert",wer,
+                notiz:"QR-Prozedur vollständig durchgeführt",empfaenger:vorschlagAktion.empfaenger,bereitsGebucht:true});
+            } catch (e) {
+              // La buchung a eu lieu ; seul le classement du Vorschlag a
+              // manque. Les trois libelles existent deja dans les cinq langues.
+              toast && toast(`${tt("Gebucht")} · ${tt("Vorschlag")}: ${tt(e.message)}`, "warn");
+            } finally { setVorschlagAktion(null); }
+          } : null}
           onClose={() => {setAktiv(null);setAktivEinheit(null);setVorschlagAktion(null);}} />
       )}
       {scan && (

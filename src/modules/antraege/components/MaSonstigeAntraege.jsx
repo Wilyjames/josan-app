@@ -286,9 +286,35 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
   const anMich = useMemo(() => (sa.antraege || []).filter((a) =>
     a.typ === "tausch" && a.status === "kollege" && a.zielMitarbeiterId === (me && me.id)),
   [sa.antraege, me]);
+  // ============================================================
+  //  16.10.2026 · BUGS-947 (S091-1) — LES DEUX BOUTONS DE LA RÉPONSE SE
+  //  FERMENT PENDANT L'ALLER-RETOUR.
+  //
+  //  Rien ne les tenait. Le magasin, lui, garde bien la porte
+  //  (`status === "kollege"`), donc un SECOND clic séquentiel ne faisait
+  //  qu'un toast d'erreur — c'est le cas bénin. Les deux qui coûtent :
+  //
+  //    · « oui » puis « non » en deux tapes rapides. `sGet`/`sSet` n'est pas
+  //      atomique : les deux écritures lisent le même état « kollege »,
+  //      passent la porte toutes les deux, et la DERNIÈRE écrit. Le collègue
+  //      a dit oui, le plan lit non — ou l'inverse, et il se retrouve inscrit
+  //      sur une Schicht qu'il a refusée.
+  //    · le doigt ganté sur un téléphone de chantier, que le commentaire de
+  //      la rangée d'actions juste en dessous nomme déjà : « pour qu'un doigt
+  //      ganté ne dise jamais oui à la place de non ». La largeur ne suffit
+  //      pas si le premier clic laisse le second partir.
+  //
+  //  `antwortet` porte l'id de la demande en cours, pas un booléen : deux
+  //  demandes différentes se répondent toujours en parallèle, c'est la MÊME
+  //  qui se verrouille. Le `finally` rend la main même sur un refus du
+  //  magasin — sinon un échec réseau condamnerait la ligne pour de bon.
+  // ============================================================
+  const [antwortet, setAntwortet] = useState(null);
+
   // Un refus exige son motif (décision du 09.08) : la boîte maison le
   // réclame, et le magasin refuse sans lui — les deux disent la même chose.
   const kollegeAntwort = async (a, antwort) => {
+    if (antwortet) return;
     let grund = null;
     if (antwort === "nein") {
       const r = await frage({ titel: tt("Warum geht es nicht?"),
@@ -307,12 +333,18 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
       if (!r || !r.ok || !String(r.text || "").trim()) return;
       grund = r.text;
     }
+    // La boîte du motif rend la main au doigt : le verrou se pose APRÈS elle,
+    // juste devant l'écriture, sinon un « Abbrechen » laisserait la ligne
+    // fermée.
+    if (antwortet) return;
+    setAntwortet(a.id);
     try {
       await sa.tauschKollegeAntwort({ id: a.id, mitarbeiterId: me.id, antwort, grund });
       toast && toast(antwort === "ja"
         ? "✓ " + tt("Zusage gesendet — die Einsatzleitung entscheidet jetzt")
         : tt("Absage gesendet"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
+    finally { setAntwortet(null); }
   };
   // ============================================================
   //  24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : LE DEMANDEUR
@@ -387,9 +419,9 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
                       chacune sous 390 px, pour qu'un doigt ganté ne dise
                       jamais oui à la place de non. */}
                   <div className="kf-lt-akt">
-                    <button className="bst-ok" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => kollegeAntwort(a, "ja")}>
+                    <button className="bst-ok" disabled={nurLesen || antwortet === a.id} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => kollegeAntwort(a, "ja")}>
                       ✓ {tt("Ich tausche mit dir")}</button>
-                    <button className="bst-nein solid" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => kollegeAntwort(a, "nein")}>
+                    <button className="bst-nein solid" disabled={nurLesen || antwortet === a.id} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => kollegeAntwort(a, "nein")}>
                       ✕ {tt("Geht bei mir nicht")}</button>
                   </div>
                 </div>))}

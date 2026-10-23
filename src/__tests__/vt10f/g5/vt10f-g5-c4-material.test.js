@@ -44,7 +44,7 @@ const assertCoherent = (st) => {
 beforeAll(async () => {
   vi.useFakeTimers({ now: new Date(2026, 8, 25, 8, 0, 0), toFake: ["Date"] });
   await weltBauen();
-  ARTIKEL = await alsAkteur(AKTEURE.material, () => materialRepository.inventarSpeichern({
+  ARTIKEL = await alsAkteur(AKTEURE.material, () => materialRepository.inventarSpeichern({ rolle: "material",
     name: "VT10F-G5-C4 Bohrhammer", kategorie: "Werkzeug", einheit: "Stk",
     bestand: 30, mindest: 10, preis: PREIS, standort: "Lager",
   }));
@@ -74,7 +74,7 @@ describe("C4 · Rückgabe → Teilrückgabe — une seule bewegung par retour ac
       maId: t05().id, maName: t05().name, zustand: "einsatzbereit", notiz: "VT10F-G5-C4",
       fotoId: "vt10f-g5-c4-foto-rueckgabe", fotoName: "rueckgabe.jpg",
     }));
-    await alsAkteur(AKTEURE.material, () => materialRepository.rueckgabeEntscheiden({
+    await alsAkteur(AKTEURE.material, () => materialRepository.rueckgabeEntscheiden({ rolle: "material",
       id: rg.id, status: "akzeptiert", wer: AKTEURE.material.name, notiz: "geprüft",
     }));
     const apres = (await materialRepository.uebersicht()).bewegungen.length;

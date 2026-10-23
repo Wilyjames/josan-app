@@ -140,7 +140,7 @@ describe("n°145 · une confirmation nomme l'acte qu'elle confirme", () => {
     const src = fs.readFileSync(path.join(SRC, "legacy/App.jsx"), "utf8");
     const i = src.indexOf('titel:tt("Tag deaktivieren?")');
     expect(i, "l'appel existe toujours").toBeGreaterThan(0);
-    const arg = src.slice(i, i + 240);
+    const arg = src.slice(i, src.indexOf("})", i) + 2);
     expect(arg).toContain('okLabel:tt("Tag deaktivieren")');
     expect(arg, "la gravité n'est pas retirée").not.toMatch(/gefahr\s*:\s*false/);
   });

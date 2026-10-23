@@ -29,7 +29,7 @@ const pos = (o) => ({ id: "p1", name: "ATWS", menge: 2, status: "im Lager",
 // sorti du Lager : le stock d'une Baustelle n'est pas un champ, c'est le solde
 // des mouvements. `bestand` est la quantite au Lager (pas `menge`).
 const lagerMit = (bestand) =>
-  materialRepository.inventarSpeichern({ id: "art1", name: "ATWS", bestand });
+  materialRepository.inventarSpeichern({ rolle: "material", id: "art1", name: "ATWS", bestand });
 const aufBaustelle = async (baustelle, menge, bestand = menge) => {
   await lagerMit(bestand);
   await materialRepository.bewegungBuchen({ artikelId: "art1", typ: "ausgabe",

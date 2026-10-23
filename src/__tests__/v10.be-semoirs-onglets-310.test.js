@@ -21,6 +21,7 @@
 //  ici, avant qu un tour de trois heures ne le decouvre au staging.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { bisMarke } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -40,7 +41,7 @@ describe("③ le tabbar du Mitarbeiter : la recette suit la barre de l app", () 
   // La barre telle que l app la rend : `[["heute",tt("Heute"),I.check],…]`
   // juste sous `<nav className="tabbar" data-anker="ma-tabbar">`.
   const nav = APP.indexOf('data-anker="ma-tabbar"');
-  const zeile = APP.slice(nav, nav + 600);
+  const zeile = APP.slice(nav, APP.indexOf("</nav>", nav));
   const ids = [...zeile.matchAll(/\["([a-z]+)",tt\(/g)].map((m) => m[1]);
 
   it("la barre de l app porte son ancre, et chaque bouton la sienne (ma-tab-<id>)", () => {
@@ -106,7 +107,7 @@ describe("PLAN-42 : trois defauts de recette du lot master (fiches 24, 27, 40)",
     for (const anker of ['"master-backup-rueckgaengig": async', '"master-backup-mois-reouvert": async']) {
       const i = m2.indexOf(anker);
       expect(i).toBeGreaterThan(0);
-      const corps = m2.slice(i, i + 4000);
+      const corps = bisMarke(m2, i, '\n  "');
       // 01.10.2026 (point 3, BE-RECETTES) : la carte se lit par
       // `sicherungKarteMitFakt`, qui appelle `sicherungKarteLesen` et attend,
       // arme, la ligne que le fichier d etat exige ; l ordre carte puis barre tient.
@@ -171,7 +172,10 @@ describe("② la suppression d une box attend la FIN de la cascade avant la pose
 
   it("l app ferme le detail APRES ses attentes : c est pour cela que la recette attend le toast de fin", () => {
     const delB = APP.slice(APP.indexOf("const delB=async(bi,{nurZeile=false}={})=>{"), APP.indexOf("const setTitle=(bi,val)=>{"));
-    const filtre = delB.indexOf("updateWeek(i,nw=>{nw.blocks=nw.blocks.filter(");
+    // PRÉMISSE RÉÉCRITE AVEC SA SOURCE (train 4) : 0c3febb74 (O1, « les treize
+    // écritures visent l'identité de la semaine ») a fait viser la boucle de
+    // PlanEdit (App.jsx:8723) par `w.tag` au lieu de la place `i`.
+    const filtre = delB.indexOf("updateWeek(w.tag,nw=>{nw.blocks=nw.blocks.filter(");
     const zu = delB.indexOf("setOpenBi(null);setPostfachBi(null);");
     const fin = delB.indexOf("Kasten vollständig gelöscht");
     expect(filtre).toBeGreaterThan(0);

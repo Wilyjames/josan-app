@@ -1,0 +1,20 @@
+# ROUGE D'ABORD — le banc joue contre la forme visee AVANT qu'elle existe
+# (fichier neuf absent, import et rendu non poses)
+
+     × ⑧ une journée payée SANS relevé porte `aufIst: false` — l'écran peut enfin le savoir 15ms
+     × ⑩ la phrase existe dans les CINQ langues, le jour même 4ms
+     × ⑪ elle ne juge pas le montant et ne s'affiche qu'après le Stichtag du relevé 1ms
+     × ⑫ et NachweisTab.jsx NE BOUGE PAS D'UNE LIGNE — l'invariant, gardé ici 9ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 8 passed (12)
+
+# Les HUIT cas de MESURE (⒈-⑦ et ⑨) restent VERTS : le rouge est specifique.
+# Premiere tentative : la lecture du fichier neuf sans filet faisait tomber tout
+# le describe au chargement ("ENOENT ... IstzeitFehltHinweis.jsx", Tests: no
+# tests) et emportait les cas de mesure. Un rouge qui emporte ses voisins ne dit
+# plus lequel des deux est en cause -> lecture rendue tolerante (try/catch -> "").
+
+# APRES LA POSE
+ Test Files  2 passed (2)
+      Tests  19 passed (19)

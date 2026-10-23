@@ -19,6 +19,7 @@
 //  relisent le fichier source, ils ne recopient pas son texte.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { bisMarke } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import process from "node:process";
 import { MEM, setDemo } from "../../../lib/storage.js";
@@ -240,7 +241,7 @@ describe("R05 A15 — l'entrée 156, et la frontière 143, lues à la source", (
     const t = WORTLAUT();
     const i = t.indexOf("[→ (156) LA CLÔTURE SUIT LE MOIS CALENDAIRE.");
     expect(i, "l'entrée 156 se lit à la source, verbatim").toBeGreaterThan(0);
-    const clause = t.slice(i, i + 400);
+    const clause = bisMarke(t, i, "[\u2192 (");
     expect(clause).toMatch(/par KALENDERMONAT/);
     expect(clause).toMatch(/du 1er au dernier jour du mois civil/);
     expect(clause).toMatch(/sans\s+période décalée ni semaine à cheval/);
@@ -261,7 +262,7 @@ describe("R05 A15 — l'entrée 156, et la frontière 143, lues à la source", (
     const t = WORTLAUT();
     const i = t.indexOf("[→ (143) LE BÜRO EST UNE PAIE COMPLÈTE");
     expect(i).toBeGreaterThan(0);
-    const clause = t.slice(i, i + 1200);
+    const clause = bisMarke(t, i, "[\u2192 (");
     expect(clause).toMatch(/ne se mélange pas/i);
     expect(clause).toMatch(/\*\*deux Nachweise\s+INDÉPENDANTS l'un de l'autre\*\*/);
     expect(clause).toMatch(/Pas un document\s+fusionné, pas un total commun/);

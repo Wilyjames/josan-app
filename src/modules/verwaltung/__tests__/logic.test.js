@@ -256,9 +256,9 @@ describe("Validations Dokument & Schulung", () => {
     expect(dokumentTypFehler({ id: "t1", name: "SiPO", kategorie: "schein" }, vorhandene)).toBe(null);
   });
   it("schulungFehler + schulungenKosten", () => {
-    expect(schulungFehler({ thema: "Erste Hilfe", kosten: 90 })).toBe(null);
+    expect(schulungFehler({ thema: "Erste Hilfe", von: "2026-11-03", kosten: 90 })).toBe(null); // 23.10 : une Schulung BIEN FORMEE porte maintenant une date (SIM5 lot A) — sans elle elle ne verrouille aucun jour et ne previent personne.
     expect(schulungFehler({ thema: "" })).toMatch(/Thema/);
-    expect(schulungFehler({ thema: "X", kosten: -1 })).toMatch(/negativ/);
+    expect(schulungFehler({ thema: "X", von: "2026-11-03", kosten: -1 })).toMatch(/negativ/); // 23.10 : idem — sans date, c'est le refus de date qui sortirait, et ce cas nomme le cout negatif.
     expect(schulungenKosten([{ kosten: 90 }, { kosten: 320 }, {}])).toBe(410);
   });
 });

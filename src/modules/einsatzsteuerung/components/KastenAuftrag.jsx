@@ -92,6 +92,15 @@ export default function KastenAuftrag({
   const [sonstOffen, setSonstOffen] = useState(false);
   const n = nachweisNormalisieren(nachweis) || {};
   const lesen = nurLesen === true || typeof onNachweisAendern !== "function";
+  // 16.10.2026 · BUGS-947 S124-2 — DEUX RAISONS DE NE PAS POUVOIR ECRIRE, UN
+  // SEUL MOTIF AFFICHE. `lesen` est vrai AUSSI quand l'appelant ne passe pas
+  // `onNachweisAendern` (le Schicht-Detail en lecture, un écran de
+  // consultation) — et l'info-bulle affirmait alors « Dieser Monat ist
+  // abgeschlossen », ce qui est faux et envoie chercher une réouverture de
+  // mois qui n'a rien à voir. Le mois clos ne se dit que quand c'est lui.
+  // « Nur lesen » est un libellé que la maison porte déjà dans ses cinq
+  // langues : aucun texte neuf n'entre par ce défaut.
+  const lesenGrund = nurLesen === true ? "Dieser Monat ist abgeschlossen" : "Nur lesen";
   const kunden = [...new Set((planKunden || []).map((k) => String(k || "").trim()).filter(Boolean))];
   const anrs = [...new Set((planAnrs || []).map((a) => String(a || "").trim()).filter(Boolean))];
   const v = vorlageDesKastens(n, kunden[0] || "", kundeAkte);
@@ -134,7 +143,15 @@ export default function KastenAuftrag({
                   className={"bei-seg-b" + (kundeWahl === SONSTIGES ? " on" : "")}
                   aria-pressed={kundeWahl === SONSTIGES ? "true" : "false"}
                   title={tt("Anderer Kunde: Name eintragen und die Vorlage selbst zuordnen")}
-                  onClick={() => { setSonstOffen(true); if (typAusName) kundeSetzen(""); }}>{tt("Sonstiges")}</button>
+                  // 16.10.2026 · BUGS-947 S124-1 — OUVRIR LE CHAMP N'EFFACE PLUS
+                  // LE CLIENT. Un clic sur « Sonstiges » appelait `kundeSetzen("")`
+                  // sur-le-champ quand le nom enregistré correspondait à un type
+                  // connu : le nom du client était effacé AVANT qu'on ait tapé
+                  // quoi que ce soit, et un clic par erreur suffisait — avec lui
+                  // partait la Vorlage déduite du nom. Le champ s'ouvre, vide ;
+                  // l'écriture reste au `onCommit` de `GeduldigesFeld`, qui est
+                  // le seul geste où quelqu'un a vraiment dit quelque chose.
+                  onClick={() => setSonstOffen(true)}>{tt("Sonstiges")}</button>
               </div>
               {kundeWahl === SONSTIGES && (
                 <GeduldigesFeld className="inp kauf-kunde-f" aria-label={tt("Name des Kunden")}
@@ -166,7 +183,7 @@ export default function KastenAuftrag({
               <button key={x} data-anker={"kasten-auftrag.vorlage." + x} type="button"
                 className={"bei-seg-b" + (v.vorlage === x ? " on" : "")}
                 aria-pressed={v.vorlage === x ? "true" : "false"} disabled={lesen || !!v.abgeleitet.typ}
-                title={lesen ? tt("Dieser Monat ist abgeschlossen")
+                title={lesen ? tt(lesenGrund)
                   : v.abgeleitet.typ ? tt("Vorlage nach Kunde festgelegt") : tt("Vorlage wählen")}
                 onClick={() => aendern(() => vorlageSetzen(n, { vorlage: v.vorlage === x ? "" : x }))}>{x}</button>
             ))}

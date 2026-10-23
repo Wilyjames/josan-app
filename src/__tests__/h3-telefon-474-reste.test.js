@@ -45,7 +45,7 @@ describe("Lot H3 · le téléphone en portrait, les restes du 474", () => {
     expect(i).toBeGreaterThan(0);
     // dans la @media du téléphone, et à l'encre
     expect(bloc.lastIndexOf("@media screen and (max-width:620px)", i)).toBeGreaterThan(0);
-    expect(bloc.slice(i, i + 300)).toContain("background:var(--tinte)");
+    expect(bloc.slice(i, bloc.indexOf("}", i) + 1)).toContain("background:var(--tinte)");
     expect(lies("modules/lohn/components/LohnBereich.jsx")).toContain('className="btn-prim sm no-print lohn-zeile-freigeben"');
   });
 });

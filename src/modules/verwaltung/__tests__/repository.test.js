@@ -115,9 +115,9 @@ describe("Medizinisch — ouverture LOGGÉE (Art. 9 DSGVO)", () => {
 
 describe("Schulungen & Kosten & Urlaub", () => {
   it("Schulung : ajout/édition/suppression, kosten par défaut 0", async () => {
-    const s = await verwaltungRepository.schulungSpeichern({ thema: "Erste Hilfe", kosten: 90 });
+    const s = await verwaltungRepository.schulungSpeichern({ thema: "Erste Hilfe", von: "2026-11-03", kosten: 90 }); // 23.10 : date obligatoire depuis SIM5 lot A.
     expect(s.kosten).toBe(90);
-    const s2 = await verwaltungRepository.schulungSpeichern({ thema: "Gruppe" });
+    const s2 = await verwaltungRepository.schulungSpeichern({ thema: "Gruppe", von: "2026-11-03" }); // 23.10 : idem. Ce cas nomme « kosten par defaut 0 » : la date le laisse l'atteindre.
     expect(s2.kosten).toBe(0);
     await verwaltungRepository.schulungLoeschen(s.id, { grund: "Banc: geprüfte Löschung" });
     const u = await verwaltungRepository.uebersicht();

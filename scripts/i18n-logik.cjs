@@ -19,6 +19,18 @@ const CIBLE = path.resolve(__dirname, "..", "src", "i18n.auto.js");
 
 // de → [fr, en, tr, pl, ro]
 const T = {
+  // ============================================================
+  //  16.10.2026 · BUGS-947 · §13 de L02 — LES SIGLES INVENTES RENDENT « LN ».
+  //  « LN fehlt / LN vorhanden / LN-Quote » portaient JP, PoW, HB, DW, DP :
+  //  des sigles qui n existent sur aucun autre ecran, contre ~100 a 121
+  //  valeurs par langue qui ecrivent « LN » tel quel. Decision posee par la
+  //  fenetre d integration sur le mandat de Wilfrid ; attribution : les cinq
+  //  valeurs de « LN fehlt » sont de L09, les dix autres de L02. La 4e clef
+  //  (« LN abgelehnt — Eskalation ») reste ouverte, non touchee.
+  // ============================================================
+  "LN fehlt": ["LN manquant", "LN missing", "LN eksik", "Brak LN", "LN lipsă"],
+  "LN vorhanden": ["LN présent", "LN present", "LN mevcut", "LN obecny", "LN prezentă"],
+  "LN-Quote": ["Taux de LN", "LN rate", "LN oranı", "Wskaźnik LN", "Rata LN"],
   // ---- 01.10.2026 · K2 et K3 du Datencenter : le catalogue des exigences, les
   //  propositions de rattachement. Codes du Verlauf (banc k1676) et phrases de
   //  la logique affichees par tt().

@@ -18,9 +18,9 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { DAYS_S, dateLabel, revDate, heuteIso } from "../../../lib/dates.js";
-import { darfSchreiben } from "../../../lib/roles.js";
-import { queryClient } from "../../../data/queryClient.js";
-import { kraftstoffRepository } from "../repository.js";
+// RELECTURE LOT A, point ① : darfSchreiben/queryClient/kraftstoffRepository
+// ne servaient plus qu'au controle editable, desormais dans Einstellungen
+// (KraftstoffEinstellungen.jsx) -- ce fichier ne les importe plus.
 import { notificationsRepository } from "../../notifications/repository.js";
 import { useVerbrauchsWochen } from "../hooks.js";
 import {
@@ -68,40 +68,40 @@ export function Rest({ z }) {
   return <b className={"tnum" + (z.rest < 0 ? " kfv-neg" : "")}>{euro(z.rest)}</b>;
 }
 
-/** Le seuil, reglable par le Kraftstoff-Manager. */
-function Schwelle({ regeln, drole, schreibRechte, wer, toast }) {
-  const darf = darfSchreiben("kraftstoff", drole, schreibRechte);
-  const [wert, setWert] = useState("");
-  const [busy, setBusy] = useState(false);
-  const jetzt = regeln ? regeln.schwelleProzent : null;
-  const speichern = async () => {
-    setBusy(true);
-    try {
-      const r = await kraftstoffRepository.verbrauchRegelnSpeichern({ schwelleProzent: wert || jetzt,
-        akteur: wer, rolle: drole, schreibRechte });
-      queryClient.invalidateQueries({ queryKey: ["kraftstoff"] });
-      toast && toast(r && r.unveraendert ? tt("Schwelle unverändert") : tt("Schwelle gespeichert"));
-      setWert("");
-    } catch (e) { toast && toast(tt(e.message), "err"); }
-    setBusy(false);
-  };
+/** Lecture seule : le reglage vit desormais dans Einstellungen (NOUVEL
+ *  ORDRE DE WILFRID 23.10, §0 bis -- « un endroit ou on met einstellen
+ *  la tolerance »). Meme regle, meme cle de cache (VERBRAUCH_REGELN_QK) ;
+ *  ce bloc ne fait que LIRE et proposer le lien, jamais une seconde
+ *  ecriture sur la meme valeur.
+ *
+ *  RELECTURE LOT A (fix/RELECTURE-TOLERANCE-KRAFTSTOFF.md) sur bcdf94f76 :
+ *  ② « Freigabe automatique » (texte au present) est devenue vraie depuis
+ *  1118f8284 (korrekturBrauchtHand) -- gardee, parce qu'elle l'est.
+ *  ③ la phrase vraie sur le Prüfassistenten du Lohn (verbrauchPruefPunkte,
+ *  LohnBereich.jsx/PruefassistentPanel), perdue en chemin, revient
+ *  ci-dessous, intacte, mot pour mot ; le className kfv-schwelle (base) aussi.
+ *
+ *  ④ le scenario kfv-r3 cible encore l'ancien bouton -speichern : nomme,
+ *  hors de mon perimetre (scripts/v10/abdeckung-455/lot-h2-kraftstoff.mjs). */
+function ToleranzInfo({ regeln, onEinstellungenOeffnen }) {
+  if (!regeln) return null;
   return (
     <div className="kfv-schwelle" data-anker="kraftstoff.verbrauch-schwelle">
-      <label className="lbl" htmlFor="kfv-schwelle-feld">{tt("Alarmschwelle über der Wochenschätzung")}</label>
-      <div className="kfv-schwelle-zeile">
-        <input id="kfv-schwelle-feld" className="inp kfv-schwelle-feld" type="number" min="1" max="500" step="1"
-          inputMode="decimal" disabled={!darf || busy} value={wert}
-          placeholder={jetzt == null ? "" : String(jetzt)} onChange={(e) => setWert(e.target.value)} />
-        <span className="kfv-klein">%</span>
-        <button type="button" className="btn-ghost sm" data-anker="kraftstoff.verbrauch-schwelle-speichern"
-          disabled={!darf || busy || !String(wert).trim()} onClick={speichern}
-          title={!darf ? tt("Keine Berechtigung") : busy ? tt("Wird geladen …") : !String(wert).trim() ? tt("Nicht verfügbar") : ""}>{tt("Speichern")}</button>
-      </div>
-      <div className="fns">
-        {tt("Nichts wird gesperrt: über der Schwelle erscheint eine Warnung hier und eine Zeile im Prüfassistenten des Lohns.")}
-        {regeln && regeln.gesetztVon ? ` ${tt("Zuletzt gesetzt von")} ${regeln.gesetztVon}.` : ""}
-      </div>
-      {!darf && <div className="fns">{tt("Nur der Kraftstoff-Manager ändert die Schwelle.")}</div>}
+      {tt("Alarmschwelle über der Wochenschätzung")}: {zahl(regeln.schwelleProzent)} %
+      {regeln.gesetztVon ? ` (${tt("Zuletzt gesetzt von")} ${regeln.gesetztVon})` : ""}
+      {/* Le lien n'ouvre l'onglet Einstellungen que sur un CLIC : jamais un
+          saut automatique au montage, meme regle que le Treffpunkt
+          (« jamais impose en silence ») -- `onEinstellungenOeffnen` est
+          optionnel (null si l'appelant ne cable pas le changement d'onglet,
+          par exemple un rendu isole en test, ou KraftstoffEinstellungen.jsx
+          lui-meme, qui n'a pas besoin d'un lien vers sa propre page) et
+          le bouton disparait alors, plutot que d'appeler une fonction
+          absente. */}
+      {onEinstellungenOeffnen && (
+        <button type="button" className="linkbtn" style={{ marginLeft: 8 }}
+          onClick={onEinstellungenOeffnen}>→ {tt("Einstellungen")}</button>
+      )}
+      <div>{tt("Nichts wird gesperrt: über der Schwelle erscheint eine Warnung hier und eine Zeile im Prüfassistenten des Lohns.")}</div>
     </div>
   );
 }
@@ -110,12 +110,24 @@ function Schwelle({ regeln, drole, schreibRechte, wer, toast }) {
 //  LE VOLET DU LEITSTAND : une table par semaine.
 // ------------------------------------------------------------
 export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preisEurL = null,
-  drole = null, schreibRechte = null, wer = "", toast = null }) {
+  drole = null, schreibRechte = null, wer = "", toast = null, onEinstellungenOeffnen = null }) {
   const sortiert = useMemo(() => sortiertNachLundi(weeks), [weeks]);
   const [wahl, setWahl] = useState(() => {
     const j = aktuelleWoche(sortiert, heuteIso()) || sortiert[sortiert.length - 1];
     return j ? j.tag : null;
   });
+  // BUGS-947 S150-1 / S150-3 — L INITIALISATEUR NE PASSE QU UNE FOIS. Si le
+  // plan n est pas encore arrive au premier rendu, `sortiert` est vide, `wahl`
+  // reste null — et il le reste POUR TOUJOURS : le volet montre un selecteur
+  // sans semaine choisie, et aucun chiffre. La selection se pose donc des que
+  // la liste arrive, selon la MEME regle que l initialisateur (la semaine
+  // d aujourd hui, sinon la derniere). C est l ajustement d etat au rendu que
+  // React prevoit pour un etat derive — pas un effet, qui rendrait une fois
+  // pour rien et que la maison interdit par `react-hooks/set-state-in-effect`.
+  if (wahl == null && sortiert.length) {
+    const j = aktuelleWoche(sortiert, heuteIso()) || sortiert[sortiert.length - 1];
+    if (j) setWahl(j.tag);
+  }
   const week = sortiert.find((w) => w.tag === wahl) || null;
   const liste = useMemo(() => (week ? [week] : []), [week]);
   const { wochen, laedt, fehler, regeln } = useVerbrauchsWochen({ weeks: liste, mitarbeiter, preisEurL,
@@ -152,6 +164,7 @@ export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preis
                   <th scope="col">{tt("Schätzung")}</th>
                   {w.tage.map((iso, i) => <th key={iso} scope="col" className="kfv-tag">{tt(DAYS_S[i])}</th>)}
                   <th scope="col">{tt("Ausgezahlt (Schicht)")}</th>
+                  <th scope="col" className="kfv-aus" title={tt("Tankgeld für Schichten, bei denen der Einsatzplaner kein Auto angehakt hat")}>{tt("Ausgezahlt (ohne Auto)")}</th>
                   <th scope="col">{tt("Rest")}</th>
                   <th scope="col">{tt("Abweichung")}</th>
                   {FAHRT_MOTIVE.map((m) => <th key={m.id} scope="col" className="kfv-aus">{tt(m.wort)}</th>)}
@@ -168,6 +181,7 @@ export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preis
                         title={t.offen ? tt(SCHAETZ_WORT.nichtBerechnet) : undefined}>
                         {!t.fahrten ? "" : (t.eur == null ? "?" : euro(t.eur))}</td>))}
                     <td className="tnum">{euro(z.ausgezahlt)}{z.ohnePlan && <span className="kfv-offen">{tt("ohne Fahrt im Plan")}</span>}</td>
+                    <td className="kfv-aus tnum">{z.ohneAuto ? euro(z.ohneAuto) : ""}</td>
                     <td><Rest z={z} /></td>
                     <td className="tnum">
                       {z.abweichungPz == null ? "—" : `${z.abweichungPz > 0 ? "+" : ""}${zahl(z.abweichungPz)} %`}
@@ -180,8 +194,8 @@ export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preis
             </table>
           </div>
         )}
-        {w && <div className="fns">{tt("Alarmschwelle")}: {zahl(w.schwelle)} %</div>}
-        <Schwelle regeln={regeln} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />
+        {/* « Alarmschwelle: X % » (w.schwelle) et Schwelle fusionnent ici. */}
+        <ToleranzInfo regeln={regeln} onEinstellungenOeffnen={onEinstellungenOeffnen} />
       </div>
     </section>
   );

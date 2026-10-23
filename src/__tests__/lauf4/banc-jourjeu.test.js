@@ -252,3 +252,33 @@ describe.skipIf(!JOUR)(`LAUF 4 · phase C · le jour ${JOUR} au banc`, () => {
     console.log(l.join("\n"));
   });
 });
+
+// ============================================================
+//  16.10.2026 · BUGS-947 · R1-3 — UN BANC GARDE PAR UNE VARIABLE D'ENVIRONNEMENT
+//  DOIT DIRE QU'IL A ETE SAUTE, ET DIRE COMMENT ON LE JOUE.
+//
+//  `describe.skipIf(...)` saute proprement, et vitest compte les clauses
+//  sautees — mais un lecteur du resume d'une suite de 680 fichiers lit
+//  « vert » et ne voit nulle part que CE banc-la n'a rien mesure. La clause
+//  ci-dessous tourne TOUJOURS : elle nomme la variable, elle nomme la
+//  commande, et elle verifie que l'etat du depot est coherent avec le mode
+//  dans lequel on se trouve. Un saut cesse d'etre un silence.
+//
+//  POURQUOI CES BANCS SONT GARDES, et c'est legitime : ils ECRIVENT dans
+//  l'arbre qu'ils mesurent. Ils ne doivent donc jamais partir avec la suite.
+// ============================================================
+describe("LAUF 4 · phase C · ce que ce banc n'a PAS joué, et comment on le lui demande", () => {
+  it("le jour au banc est gardé par K2_JOUR, et le banc dit s'il a joué", () => {
+    if (!JOUR) {
+      // Rien n'a ete joue : ce banc ECRIT BEWEIS-BANC, SCHNAPPSCHUSS et
+      // VERGLEICH dans l'arbre qu'il mesure, et il ne part donc jamais avec
+      // la suite. Pour le jouer :
+      //   K2_JOUR=2026-11-26 npx vitest run src/__tests__/lauf4/banc-jourjeu.test.js
+      // (K2_VEILLE, K2_AUS et K2_J0 completent la course ; voir l'en-tete.)
+      expect(VEILLE, "K2_VEILLE sans K2_JOUR : une veille sans jour ne joue rien").toBe(null);
+      expect(existsSync(DREHBUCH_DIR), "le drehbuch que ce banc jouerait n'existe pas").toBe(true);
+      return;
+    }
+    expect(JOUR, "K2_JOUR n'est pas une date").toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+});

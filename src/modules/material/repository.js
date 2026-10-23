@@ -29,17 +29,22 @@
 //  vrac) et `rueckgabeEntscheiden` (la seule porte qui décharge un homme du
 //  matériel qu'il porte).
 // ============================================================
-import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
+// BUGS-947 · R1-12 — LE MOIS D'UNE ECRITURE EST UN MOIS DE BERLIN.
+// `berlinTag` est l'autorite du depot pour « quel jour calendaire de Berlin
+// porte cet instant » (etalon n°252). Le verrou de mois la lit desormais au
+// lieu de couper une chaine ISO UTC.
+import { berlinTag } from "../../lib/dates.js";
 // 04.09.2026, constructeur B (material) — LES TROIS RÈGLES DU 04.09 sur toute
 // porte NEUVE de ce module : le DROIT (darfSchreiben du domaine `material`,
 // surcharge de la direction comprise), le MOIS CLOS (abschlussRepository), le
 // MOTIF (Pflicht). Elles arrivent ensemble parce qu'elles protègent la même
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
-import { darfSchreiben } from "../../lib/roles.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle } from "./logic.js";
 // 30.09.2026 · F1 (update 12) — LE JUGE DE LA CONSOMMATION EST PUR, ET IL
@@ -157,8 +162,82 @@ function materialRechtFehler(rolle, schreibRechte) {
   return darfSchreiben("material", clean(rolle), schreibRechte) ? null
     : "Nur die Materialverwaltung darf eine Buchung korrigieren";
 }
+/** BUGS-947 · R1-12 — LE MOIS SE LIT A BERLIN, JAMAIS PAR UN `slice` SUR UTC.
+ *
+ *  Une Ausgabe saisie le 1er a 00:30 a Berlin porte le `ts` UTC
+ *  `2026-09-30T22:30Z` : `slice(0,7)` rendait « 2026-09 » et interrogeait le
+ *  verrou du MAUVAIS mois. Septembre clos refusait une ecriture d'octobre ;
+ *  octobre clos la laissait passer. Les deux sens sont faux.
+ *
+ *  Un JOUR NU (« 2026-10-01 », la forme de `schicht.tag`) est deja un jour de
+ *  Berlin : il garde son mois tel quel. Un instant est converti. */
+function monatVonBerlin(datum) {
+  const s = String(datum == null ? "" : datum).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s.slice(0, 7);
+  if (/^\d{4}-\d{2}$/.test(s)) return s;
+  const tag = berlinTag(s);
+  return tag ? tag.slice(0, 7) : s.slice(0, 7);
+}
+/** BUGS-947 · 009 (P3) — QUI A SUPPRIME ? LA PERSONNE, OU PERSONNE.
+ *
+ *  Les deux suppressions du module (`bewegungLoeschen`, `bewegungenLeeren`)
+ *  ecrivaient un repli en dur dans leur audit ET dans le journal universel :
+ *  sans nom, la trace designait le role « Administrator ». Un acteur
+ *  FABRIQUE — la suppression d'un mouvement de stock se retrouvait au nom
+ *  d'un role que personne n'avait joue, et c'est precisement la trace qu'un
+ *  controleur viendra lire.
+ *
+ *  Le module a deja son lecteur, et c'est celui de `verbrauchsartSetzen` : la
+ *  personne passee par l'hote, sinon celle de la session. A defaut, `null` —
+ *  « on ne sait pas qui » est un fait verifiable ; nommer quelqu'un ne l'est
+ *  pas. */
+function loeschAkteur(wer) {
+  return akteurPerson(wer) || akteurPerson(verlaufAkteur()) || null;
+}
+
+/** BUGS-947 · S178-3 — UN NUMERO D'UNITE ILLISIBLE N'EST PAS L'UNITE N° 1.
+ *
+ *  `Math.max(1, Math.floor(Number(einheitNr)))` rendait NaN pour « abc » —
+ *  et NaN est FAUX : la quantite retombait alors sur `menge`, pendant que
+ *  `einheitNr: NaN` partait dans l'ecriture et dans `einheitFehler`. Un
+ *  numero d'unite qu'on ne sait pas lire n'est pas un numero : c'est
+ *  « aucune unite », et la ligne redevient une quantite ordinaire.
+ *
+ *  La chaine vide est traitee comme l'absence, parce que c'est ce qu'un
+ *  champ de formulaire vide envoie. */
+function einheitZahl(v) {
+  if (v == null || v === "") return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.max(1, Math.floor(n)) : null;
+}
+
+/** BUGS-947 · S177-1 — COMBIEN CET HOMME TIENT-IL ENCORE SUR CE CHANTIER ?
+ *
+ *  Le verrou anti-double-retour ne lisait que le TOTAL de l'article sur la
+ *  Baustelle (`jeBaustelle`). Deux hommes servis sur le meme chantier, et le
+ *  retour PERIME de l'un passait contre la quantite de l'AUTRE : A rendait ce
+ *  que B tient encore, et B restait debiteur de marchandise rentree.
+ *
+ *  `positionsTraeger` (logic.js) est l'autorite de la maison sur « qui porte
+ *  quoi » — elle rejoue la distribution chronologiquement, storno et perte
+ *  compris (n°295, S43). On la lit avec le total du chantier comme plafond :
+ *  chaque porteur sort alors avec son solde COMPLET.
+ *
+ *  `null` quand l'homme n'est pas nommable (ni id ni nom) : « inconnu » n'est
+ *  pas « zero », et l'appelant ne doit pas en tirer un refus. */
+function traegerBestand(bewegungen, { artikelId, baustelle, gesamtDraussen, maId, maName }) {
+  const id = clean(maId);
+  const name = normName(maName || "");
+  if (!id && !name) return null;
+  const { traeger } = positionsTraeger(bewegungen, { artikelId, baustelle, menge: gesamtDraussen });
+  const mein = (traeger || []).filter((t) => (id && clean(t.empfaengerId) === id)
+    || (!id && name && normName(t.name) === name));
+  if (!mein.length) return 0;
+  return Math.round(mein.reduce((n, t) => n + (Number(t.menge) || 0), 0) * 100) / 100;
+}
+
 async function monatSperrePruefen(datum, was) {
-  const m = String(datum || "").slice(0, 7);
+  const m = monatVonBerlin(datum);
   if (!/^\d{4}-\d{2}$/.test(m)) return;
   let geschlossen;
   try { geschlossen = await abschlussRepository.istGeschlossen(m); }
@@ -210,10 +289,43 @@ const mitStammdaten = (S) => {
 // ============================================================
 const kv = {
   async uebersicht() {
-    const S = norm(await sGet(MATERIAL_KEY, null));
-    const neu = mitStammdaten(S);
-    if (JSON.stringify(neu.inventar) !== JSON.stringify(S.inventar))
-      await sSet(MATERIAL_KEY, neu);
+    // BUGS-947 · L06 · JOSAN-V2-015 — CETTE PORTE EST DÉCLARÉE `nurLesen`, ET
+    // ELLE ÉCRIT : le semis Stammdaten est persisté. `nurLesen` (storage.js:1566)
+    // saute LES DEUX enveloppes — la file ET la garde. La garde, c'est voulu et
+    // mesuré : `qm` LIT `material` sans l'écrire, et poser `torWache` ici lui
+    // rendrait l'écran vide. La FILE, non : hors file, ce semis était un
+    // read-modify-write qui se croisait avec les vraies écritures. Mesuré
+    // (`uebersicht-ecrit-sans-garde.test.js`) : un `inventarSpeichern` encore
+    // en vol, l'écran rendait 23 lignes et le magasin n'en gardait qu'1 — le
+    // semis écrit hors file, puis écrasé par la porte qui avait lu avant lui.
+    // Le semis entre donc dans la file, et il RELIT DEDANS : la file ne sert à
+    // rien si l'on y porte l'instantané d'avant (storage.js:1506).
+    let S = norm(await sGet(MATERIAL_KEY, null));
+    if (mitStammdaten(S) !== S) {
+      // TRAIN 2 (17.10.2026, Wilfrid : « une porte qui écrit demande un
+      // droit ») — LE SEMIS EST UNE ÉCRITURE, ET ELLE DEMANDE LE DROIT DU
+      // DOMAINE. L'acteur vient de la session (`verlaufAkteur`, le seul
+      // endroit qu'une porte de lecture peut lire sans changer tous ses
+      // appelants), et le droit se lit À CHAQUE APPEL sur la matrice du
+      // jour (`schreibRechteAktuell`, surcharges comprises) — jamais une
+      // liste recopiée. La mesure du 15.10 reste la loi : `qm` VOIT
+      // `material` sans l'écrire, donc un lecteur SANS droit
+      // reçoit la MÊME vue, DÉRIVÉE en mémoire, sans persister — son écran
+      // reste plein, et le magasin n'est écrit que par un ayant droit. Le
+      // semis persisté garde la file (`sSeriell`) et relit dedans.
+      const akteur = verlaufAkteur();
+      if (darfSchreiben("material", clean(akteur && akteur.drole), schreibRechteAktuell())) {
+        S = await sSeriell(MATERIAL_KEY, async () => {
+          const frisch = norm(await sGet(MATERIAL_KEY, null));
+          const gesaet = mitStammdaten(frisch);
+          if (gesaet !== frisch) await sSet(MATERIAL_KEY, gesaet);
+          return gesaet;
+        });
+      } else {
+        S = mitStammdaten(S);
+      }
+    }
+    const neu = S;
     // 01.10.2026 · DÉCISION 38 — APRÈS l'écriture, jamais avant : chaque fiche
     // consommable reçoit le solde de ses Verbrauch confirmés, pour que les
     // écrans qui n'ont que les `bewegungen` comptent « draußen » comme la
@@ -330,7 +442,15 @@ const kv = {
         geplant, notiz: neu.notiz } });
     // LA CLOCHE — seulement quand la porte TRANCHE un écart. Une quantité
     // réservée absente n'est pas un écart de zéro : c'est « nicht gemessen ».
-    if (geplant != null && zahl(geplant) !== neu.menge) {
+    // BUGS-947 · S177-7 — UNE QUANTITE ILLISIBLE N'EST PAS UN ECART.
+    // Le garde ne demandait que `geplant != null`. Pour `geplant: ""` ou un
+    // texte que `zahl` ne sait pas lire, le lecteur rend `null` — qui n'est
+    // JAMAIS egal a `neu.menge` : la cloche « Verbrauch weicht vom Plan ab »
+    // partait a l'Einsatzleitung pour un ecart qui n'avait pas ete mesure.
+    // C'est la phrase que le commentaire juste au-dessus promet deja :
+    // « nicht gemessen » n'est pas « ecart de zero ».
+    const geplantZahl = zahl(geplant);
+    if (geplantZahl != null && geplantZahl !== neu.menge) {
       materialMelden({ id: `mat-verbrauch:${neu.id}`, an: "dispo:einsatzleiter",
         typ: "material_verbrauch_abweichend", prioritaet: "wichtig",
         // Le titre est une phrase allemande NUE, et c'est voulu : le centre
@@ -433,7 +553,11 @@ const kv = {
     const schon = liste
       .map(meldungLesen).filter(Boolean)
       .find((m) => m.schluessel === schluessel
-        && meldungStand(m, S.bewegungen) === NICHT_ERHALTEN_STAND.OFFEN);
+        // BUGS-947 · S176-5 — le catalogue voyage avec la question : un
+        // `ausgabe` en base ne porte que son `artikelId`, et sans la fiche le
+        // juge ne peut pas reconnaitre l'article d'un signalement qui n'a, lui,
+        // qu'un nom.
+        && meldungStand(m, S.bewegungen, { inventar: S.inventar }) === NICHT_ERHALTEN_STAND.OFFEN);
     if (schon) return { ...schon, wiederholt: true };
     const ts = new Date().toISOString();
     const neu = meldungLesen({
@@ -478,7 +602,22 @@ const kv = {
     if (!clean(grund)) throw new Error(NICHT_ERHALTEN_FEHLER.OHNE_GRUND);
     const S = norm(await sGet(MATERIAL_KEY, null));
     const liste = Array.isArray(S.nichtErhalten) ? S.nichtErhalten : [];
-    const alt = liste.find((m) => m && (m.id === id || m.schluessel === id));
+    // BUGS-947 · S178-1 — ON NE RETIRE PAS UN SIGNALEMENT DEJA RETIRE A LA
+    // PLACE DU VIVANT.
+    //
+    // La recherche acceptait l'id OU la cle. Or `nichtErhaltenMelden` autorise
+    // un NOUVEAU signalement de meme cle des que l'ancien est retire : la
+    // liste en porte donc plusieurs. Une recherche par cle tombait sur le
+    // PREMIER — le retire —, sortait tout de suite par l'idempotence, et
+    // laissait le signalement OUVERT intact. L'ecran disait « retire », la
+    // file continuait de produire le fait.
+    //
+    // L'ID tranche d'abord, parce qu'il designe UNE ligne. Si l'appelant a
+    // donne une cle, on prend celle qui est encore VIVANTE, et seulement a
+    // defaut la derniere retiree — pour que l'idempotence garde son sens.
+    const alt = liste.find((m) => m && m.id === id)
+      || liste.find((m) => m && m.schluessel === id && m.zurueckgezogen !== true)
+      || [...liste].reverse().find((m) => m && m.schluessel === id);
     if (!alt) throw new Error("Meldung nicht gefunden");
     // IDEMPOTENCE — un second retrait n'écrit rien et ne ment pas : il rend la
     // ligne telle qu'elle est déjà.
@@ -580,8 +719,59 @@ const kv = {
     return neu;
   },
 
-  /** Ajout / édition d'un article d'inventaire (validation logic.js). */
-  async inventarSpeichern(artikel) {
+  /** Ajout / édition d'un article d'inventaire (validation logic.js).
+   *
+   *  BUGS-947 · S178-2 — CETTE PORTE ECRIT `bestand` ET `preis`, DONC DE
+   *  L'ARGENT, ET ELLE NE DEMANDAIT AUCUN DROIT.
+   *
+   *  `verbrauchsartSetzen` et `bewegungMengeKorrigieren`, qui touchent la meme
+   *  fiche, exigent tous deux `materialRechtFehler`. Celle-ci — la plus large,
+   *  puisqu'elle cree et reecrit l'article entier — ne demandait rien. Seul
+   *  l'ecran limitait qui peut ouvrir le formulaire, et un ecran n'est pas une
+   *  porte : c'est la lecon de tout ce module.
+   *
+   *  OU LE ROLE VOYAGE, ET POURQUOI LA : DANS L'OBJET DE L'ARTICLE, pas en
+   *  deuxieme argument. Les deux relais de cette porte transmettent l'objet
+   *  SANS LE RECONSTRUIRE (`hooks.js#inventarSpeichern`, et la facade `kv.`
+   *  en bas de ce fichier) : ce que l'objet porte arrive donc toujours ici.
+   *  Un deuxieme argument, lui, dependrait de deux relais qui le forwardent
+   *  tous les deux pour toujours — et c'est exactement le piege que ce lot a
+   *  rencontre deux fois (la facade `kv.` laissait tomber le 4e argument
+   *  d'`ausgabeStornieren`, si bien que la garde refusait TOUT LE MONDE).
+   *  Un canal qu'un relais peut perdre n'est pas un canal : c'est une garde
+   *  qui s'eteint en silence.
+   *
+   *  Le deuxieme argument reste LU malgre tout, en repli. Non par gout du
+   *  double chemin, mais parce que l'ignorer serait pire : un appelant qui y
+   *  mettrait son role se croirait garde et passerait sans l'etre. Entre deux
+   *  facons de dire la meme chose et une facon d'etre ignore sans le savoir,
+   *  le choix n'est pas douteux.
+   *
+   *  CE QUI N'EST PAS ECRIT DANS L'ARTICLE : les deux champs servent a la
+   *  garde et ne sont pas persistes — `felder`, juste en dessous, est une
+   *  LISTE BLANCHE et il n'y a aucun `...artikel`.
+   *
+   *  LE ROLE EST Pflicht. Il l'est depuis que les 124 appels du depot en
+   *  portent un : 99 dans le perimetre et le perimetre etendu, puis les 25
+   *  derniers, dans 11 fichiers que la coordination a joints au perimetre.
+   *  Un appelant qui n'envoie AUCUN role est donc refuse, et c'est le sens de
+   *  la garde : on n'ecrit pas le `bestand` et le `preis` d'un article sans
+   *  dire qui on est. L'absence de role n'est pas une dispense.
+   *
+   *  CE QUE CETTE PORTE DEMANDE DESORMAIS A L'ECRAN, et il faut le savoir en
+   *  lisant cette branche seule : `src/legacy/App.jsx` doit passer
+   *  `rolle: drole || ""`. C'est le lot L01 qui le pose (commit c9f21c733 sur
+   *  sa branche), et ce n'est PAS encore sur cette branche-ci, qui ne touche
+   *  pas App.jsx. Donc : cette branche fusionnee AVANT celle de L01
+   *  refuserait l'enregistrement d'un article en production. L'ordre de
+   *  fusion n'est pas indifferent, il est ecrit au rapport. */
+  async inventarSpeichern(artikel, opt = {}) {
+    const _a = artikel || {};
+    const _o = opt || {};
+    const rolle = _a.rolle !== undefined ? _a.rolle : _o.rolle;
+    const schreibRechte = _a.schreibRechte !== undefined ? _a.schreibRechte : _o.schreibRechte;
+    const rechtFehler = materialRechtFehler(rolle, schreibRechte);
+    if (rechtFehler) throw new Error(rechtFehler);
     const S = norm(await sGet(MATERIAL_KEY, null));
     const fehler = inventarArtikelFehler(artikel);
     if (fehler) throw new Error(fehler);
@@ -682,6 +872,23 @@ const kv = {
     // prochain demarrage de le recreer. L'ecran nomme deja tout ce qui
     // disparait ; il manquait le mot qui dit POURQUOI on l'a voulu.
     if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht");
+    // BUGS-947 · R1-14 — UN MOIS CLOS NE SE REECRIT PAS PAR UNE SUPPRESSION.
+    //
+    // Cette cascade emporte TOUS les mouvements de l'article et toutes ses
+    // Rueckgaben. Les mouvements portent de l'argent : les retirer change la
+    // valeur du stock et les chiffres d'un mois DEJA PAYE, et la porte le
+    // faisait sans un mot — du materiel et des couts disparaissaient d'un
+    // bilan clos. Les autres portes de correction de ce fichier demandent
+    // toutes `monatSperrePruefen` ; celle-ci, la plus large, ne le demandait
+    // pas. Elle le demande pour CHAQUE mois touche, et elle REFUSE : une
+    // suppression qui touche un mois clos ne se fait pas en silence.
+    const betroffen = [...new Set([
+      ...(S.bewegungen || []).filter((b) => b && b.artikelId === id)
+        .map((b) => monatVonBerlin(b.ts)),
+      ...(S.rueckgaben || []).filter((r) => r && r.artikelId === id)
+        .map((r) => monatVonBerlin(r.ts)),
+    ].filter((m) => /^\d{4}-\d{2}$/.test(m)))].sort();
+    for (const m of betroffen) await monatSperrePruefen(m, "Artikel löschen");
     const tomb = (alt && alt.stammdatum) || String(id).startsWith("std-")
       ? [...(S.geloeschteStammdaten || []), id] : (S.geloeschteStammdaten || []);
     const mit = S.bewegungen.filter((b) => b.artikelId === id).length;
@@ -709,7 +916,7 @@ const kv = {
     const artikel = S.inventar.find((a) => a.id === artikelId);
     if (!artikel) throw new Error("Artikel nicht gefunden");
     if (typ !== "ausgabe" && typ !== "rueckgabe") throw new Error("Unbekannte Bewegung");
-    const unit = einheitNr == null ? null : Math.max(1, Math.floor(Number(einheitNr)));
+    const unit = einheitZahl(einheitNr);
     const m = unit ? 1 : zahl(menge);
     if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
     if (typ === "ausgabe" && !clean(baustelle)) throw new Error("Baustelle für die Ausgabe wählen");
@@ -758,7 +965,12 @@ const kv = {
       const g = String(geplantFuer).slice(0, 10);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(g)) throw new Error("Geplantes Datum ist ungültig (JJJJ-MM-TT)");
       if (typ !== "ausgabe") throw new Error("Nur eine Ausgabe lässt sich im Voraus planen");
-      if (g < new Date().toISOString().slice(0, 10))
+      // BUGS-947 · S178-4 et S178-5 — « AUJOURD'HUI » NE SE DEMANDE PAS A UTC.
+      // `toISOString().slice(0,10)` rend le jour UTC : entre 00:00 et 01:00
+      // (ou 02:00 l'ete) a Berlin, c'est encore la VEILLE, et la porte
+      // acceptait donc une date deja passee. C'est l'etalon n°252 du depot, et
+      // `berlinTag` en est l'autorite.
+      if (g < berlinTag(new Date()))
         throw new Error("Ein geplantes Datum liegt nicht in der Vergangenheit");
       geplant = g;
     }
@@ -846,7 +1058,9 @@ const kv = {
    *  · abgelehnt → mémorisé (le Vorschlag ne réapparaît plus, avec motif),
    *  · akzeptiert → EXÉCUTE l'action (ausgabe/rueckgabe/nachbestellen) puis mémorise.
    *  `vorschlag` doit porter { key, aktion:{typ,artikelId,baustelle?,menge?} }. */
-  async vorschlagEntscheiden({ vorschlag, status, wer, notiz, empfaenger, empfaengerId, bereitsGebucht = false }) {
+  async vorschlagEntscheiden({ vorschlag, status, wer, notiz, empfaenger, empfaengerId,
+    bereitsGebucht = false, gueltigeBaustellen = null, empfaengerGeplant = null,
+    abweichungGrund = null }) {
     if (!vorschlag || !vorschlag.key) throw new Error("Vorschlag fehlt");
     if (status !== "akzeptiert" && status !== "abgelehnt") throw new Error("Ungültige Entscheidung");
     const a = vorschlag.aktion || {};
@@ -860,9 +1074,51 @@ const kv = {
     const entscheidungen = norm(await sGet(MATERIAL_KEY, null)).vorschlagEntscheidungen || {};
     const frueher = entscheidungen[vorschlag.key] || null;
     if (frueher && frueher.status === status) return { key: vorschlag.key, status };
-    if (status === "akzeptiert" && !bereitsGebucht) {
+    // ============================================================
+    //  BUGS-947 · S178-6 et S178-7 — UNE DECISION DEJA BOOKEE NE SE REJOUE PAS.
+    //
+    //  Le garde du 17.09 ne ferme QUE le meme mot repose (`frueher.status ===
+    //  status`). Il ne voit pas le CHEMIN : accepter, refuser, accepter
+    //  rebooke le materiel une seconde fois, parce que le second « akzeptiert »
+    //  ne ressemble pas au « abgelehnt » qui le precede. Et le refus du
+    //  milieu, lui, ne DEBOOKE rien : la sortie restait ecrite pendant que la
+    //  proposition s'affichait « refusee ». Du materiel dehors que plus aucun
+    //  ecran ne reclamait.
+    //
+    //  La decision porte donc le FAIT, pas seulement le mot : `gebucht`. Il
+    //  dit « un mouvement de stock existe pour cette proposition ». Deux
+    //  consequences, et ce sont les deux defauts :
+    //   ① on ne booke plus quand il est pose — rejuger « akzeptiert » apres un
+    //      refus ne sort plus une seconde fois ;
+    //   ② on REFUSE de passer a « abgelehnt » quand il est pose : un refus ne
+    //      peut pas defaire une sortie, et le pretendre serait le mensonge
+    //      mesure. Le Storno de l'Ausgabe est le vrai chemin de retour, et il
+    //      existe (`ausgabeStornieren`).
+    //
+    //  Le mot du refus est celui que cette porte donne DEJA a une decision
+    //  impossible — exactement l'argument que `rueckgabeNeuEntscheiden` ecrit
+    //  en tete : « une phrase de plus serait une phrase de plus a traduire en
+    //  cinq langues » (banc agenten-axe-r11-a8).
+    // ============================================================
+    const schonGebucht = !!(frueher && frueher.gebucht);
+    if (schonGebucht && status === "abgelehnt") throw new Error("Ungültige Entscheidung");
+    let gebucht = schonGebucht || !!bereitsGebucht;
+    if (status === "akzeptiert" && !bereitsGebucht && !schonGebucht) {
       if (a.typ === "rueckgabe" || a.typ === "ausgabe") {
-        await this.bewegungBuchen({ artikelId: a.artikelId, typ: a.typ, baustelle: a.baustelle, menge: a.menge, wer, empfaenger, empfaengerId });
+        // BUGS-947 · S178-8 — LES DEUX PORTES DE `bewegungBuchen` ETAIENT
+        // SAUTEES. Le chemin du radar n'y passait ni `gueltigeBaustellen` (la
+        // Baustelle existe-t-elle encore dans la planification ?) ni
+        // `empfaengerGeplant` (le receveur y est-il prevu ?) : une proposition
+        // nee avant la suppression d'un Kasten se bookait sur un chantier qui
+        // n'existe plus. Les deux voyagent desormais depuis l'ecran, qui est
+        // le seul a connaitre le plan du jour. `null` garde l'ancien
+        // comportement — une porte qu'on ne peut pas juger ne se devine pas.
+        await this.bewegungBuchen({ artikelId: a.artikelId, typ: a.typ, baustelle: a.baustelle,
+          menge: a.menge, wer, empfaenger, empfaengerId,
+          ...(gueltigeBaustellen == null ? {} : { gueltigeBaustellen }),
+          ...(empfaengerGeplant == null ? {} : { empfaengerGeplant }),
+          ...(abweichungGrund == null ? {} : { abweichungGrund }) });
+        gebucht = true;
       }
       // nachbestellen : pas de mouvement de stock — la décision suffit (tracée).
     }
@@ -871,7 +1127,10 @@ const kv = {
       ...S,
       vorschlagEntscheidungen: {
         ...S.vorschlagEntscheidungen,
-        [vorschlag.key]: { status, wer: clean(wer) || null, notiz: clean(notiz) || null, ts: new Date().toISOString() },
+        // `gebucht` : le FAIT, a cote du mot. C'est lui qui empeche la
+        // seconde sortie et qui interdit au refus de mentir (S178-6, S178-7).
+        [vorschlag.key]: { status, gebucht, wer: clean(wer) || null,
+          notiz: clean(notiz) || null, ts: new Date().toISOString() },
       },
     });
     // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) :
@@ -889,7 +1148,7 @@ const kv = {
       grund: clean(notiz) || null,
       details: { titel: vorschlag.titel || null, typ: a.typ || null,
         artikelId: a.artikelId || null, baustelle: a.baustelle || null,
-        menge: a.menge ?? null, bereitsGebucht: !!bereitsGebucht,
+        menge: a.menge ?? null, bereitsGebucht: !!bereitsGebucht, gebucht,
         empfaenger: clean(empfaenger) || null, empfaengerId: empfaengerId || null } });
     // L'Einsatzplanung est informée de la décision (accepté OU refusé+motif).
     materialMelden(materialVorschlagEntschiedenNotif({ titel: vorschlag.titel || vorschlag.key, status, wer, notiz }));
@@ -908,14 +1167,15 @@ const kv = {
     // en laissant « grund: null » au journal.
     if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht");
     const audit = [...S.audit, { id: uid(), aktion: "bewegung_geloescht", zielId: id,
-      wer: clean(wer) || "Administrator", grund: clean(grund) || null, ts: new Date().toISOString(), daten: alt }];
+      // BUGS-947 · 009 (P3) — le repli fabrique est parti : voir `loeschAkteur`.
+      wer: loeschAkteur(wer), grund: clean(grund) || null, ts: new Date().toISOString(), daten: alt }];
     await sSet(MATERIAL_KEY, { ...S, bewegungen: S.bewegungen.filter((b) => b.id !== id), audit });
     // 03.09.2026 — banc SPUR (A10). Le journal Material (audit) est PROPRE au
     // module : l'écran Verlauf, dont le titre annonce « Jede Entscheidung der
     // App steht hier », ne le lisait pas. Les deux histoires coexistent —
     // la locale sert le module, l'universelle est celle que la maison relit.
     await logEreignis({ domaene: "material", aktion: "bewegung_geloescht", ref: id,
-      akteur: clean(wer) || "Administrator", grund: clean(grund) || null,
+      akteur: loeschAkteur(wer), grund: clean(grund) || null,
       vorher: alt.artikelName || alt.artikelId || null, nachher: null,
       details: { artikelId: alt.artikelId || null, artikelName: alt.artikelName || null,
         menge: alt.menge ?? null, art: alt.art || null, ziel: alt.ziel || alt.baustelle || null } });
@@ -937,13 +1197,15 @@ const kv = {
       && !Object.keys(S.vorschlagEntscheidungen || {}).length)
       return { anzahl: 0 };
     const audit = [...S.audit, { id: uid(), aktion: "material_dashboard_zurueckgesetzt",
-      wer: clean(wer) || "Administrator", grund: clean(grund) || null, ts: new Date().toISOString(), anzahl: S.bewegungen.length }];
+      // BUGS-947 · 009 (P3) — meme regle pour la remise a zero du journal,
+      // qui est la plus large des deux suppressions.
+      wer: loeschAkteur(wer), grund: clean(grund) || null, ts: new Date().toISOString(), anzahl: S.bewegungen.length }];
     await sSet(MATERIAL_KEY, { ...S, bewegungen: [], rueckgaben: [], vorschlagEntscheidungen: {}, audit });
     // 03.09.2026 — banc SPUR (A10). C'est la suppression la plus large du
     // module : TOUTES les Bewegungen, TOUTES les Rückgaben, toutes les
     // décisions de proposition. Elle ne laissait qu'une ligne d'audit privée.
     await logEreignis({ domaene: "material", aktion: "material_dashboard_zurueckgesetzt",
-      akteur: clean(wer) || "Administrator", grund: clean(grund) || null,
+      akteur: loeschAkteur(wer), grund: clean(grund) || null,
       vorher: String(S.bewegungen.length), nachher: "0",
       details: { bewegungen: S.bewegungen.length, rueckgaben: (S.rueckgaben || []).length,
         vorschlagEntscheidungen: Object.keys(S.vorschlagEntscheidungen || {}).length } });
@@ -1221,13 +1483,26 @@ const kv = {
   //  qu'il n'a jamais eu lieu physiquement, et l'`audit` du module garde les
   //  DEUX lignes — celle du Fehlschlag et celle de sa levée.
   // ============================================================
-  async fehlschlagAufheben(id, wer, grund) {
+  async fehlschlagAufheben(id, wer, grund, { rolle, schreibRechte } = {}) {
+    // BUGS-947 · S176-7 — LES TROIS GARDES DE SON JUMEAU, QUI MANQUAIENT.
+    //
+    // `stornoAufheben` est le frere jumeau de cette porte (le commentaire de
+    // son en-tete le dit : « meme forme, memes refus »), et il porte TROIS
+    // gardes que celle-ci n'avait pas : le DROIT, le MOIS CLOS, et surtout le
+    // PLAFOND DU LAGER. Lever le Fehlschlag remet la marchandise dehors ; si
+    // le stock rendu par la contre-ecriture a ete RESSORTI entre-temps, la
+    // lever le compte deux fois dehors — du stock fabrique a partir de rien.
+    // La porte ne verifiait que l'EXISTENCE de la contre-ecriture, jamais son
+    // integrite vis-a-vis du Lager d'aujourd'hui.
+    const rechtFehler = materialRechtFehler(rolle, schreibRechte);
+    if (rechtFehler) throw new Error(rechtFehler);
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.bewegungen.find((b) => b.id === id);
     if (!alt || alt.typ !== "ausgabe") throw new Error("Ausgabe nicht gefunden");
     if (!alt.fehlgeschlagen) return alt; // idempotent — pas de trace pour un non-geste
     if (alt.storniert)
       throw new Error("Diese Ausgabe wurde storniert — der Fehlschlag lässt sich nicht mehr aufheben");
+    await monatSperrePruefen(alt.fehlgeschlagenTs || alt.ts, "Fehlschlag aufheben");
     if (!clean(grund)) throw new Error("Der Grund der Aufhebung ist Pflicht");
     // Le mouvement compensatoire doit être encore là ET intact : si le
     // matériel a bougé depuis (rendu pour de bon, transféré), on ne le
@@ -1251,6 +1526,19 @@ const kv = {
     const wegIds = new Set([rueck.id, ...(strittigZurueck ? [strittigZurueck.id] : [])]);
     const ts = new Date().toISOString();
     const artikel = S.inventar.find((a) => a.id === alt.artikelId);
+    // BUGS-947 · S176-7 — LE PLAFOND DU LAGER, exactement comme
+    // `stornoAufheben` : lever le Fehlschlag REMET la marchandise dehors, elle
+    // doit donc encore etre au Lager. Le stand courant compte la
+    // contre-ecriture ; si elle n'y tient plus, un autre mouvement l'a
+    // consommee entre-temps, et la lever compterait les pieces deux fois.
+    // Une contre-ecriture qui ne rend rien au Lager (celle d'un TRANSFERT,
+    // qui repose la marchandise sur la Baustelle source) ne passe pas par ce
+    // plafond : elle n'a jamais touche le comptoir.
+    if (!strittigZurueck) {
+      const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
+      if ((zahl(rueck.menge) || 0) > stand.imLager)
+        throw new Error("Diese Menge ist nicht im Lager verfügbar");
+    }
     const befreit = { ...alt };
     delete befreit.fehlgeschlagen; delete befreit.fehlgeschlagenGrund;
     delete befreit.fehlgeschlagenVon; delete befreit.fehlgeschlagenTs;
@@ -1402,10 +1690,28 @@ const kv = {
   /** STORNO d'une Ausgabe (cahier §8) : « annulation d'une Ausgabe avec retour
    *  au stock ». L'écriture d'origine RESTE (marquée storniert — un statut ne
    *  disparaît pas), un mouvement compensatoire ramène la menge au Lager. */
-  async ausgabeStornieren(id, wer, grund) {
+  async ausgabeStornieren(id, wer, grund, { rolle, schreibRechte } = {}) {
+    // BUGS-947 · S176-8 — LE MOIS CLOS, QUE SON CHEMIN DE RETOUR DEMANDAIT
+    // DEJA. `stornoAufheben` refuse un mois clos ; cette porte, qui POSE le
+    // storno, ne le refusait pas. Un storno pouvait donc etre ECRIT dans un
+    // mois deja paye — il en change la valeur du stock — et ne pouvait PLUS
+    // etre leve ensuite, puisque la levee, elle, refuse le mois clos. Une
+    // ecriture sans chemin de retour : exactement ce que la clause 232
+    // interdit. Le mois se lit a Berlin (R1-12).
+    //
+    //
+    // LE DROIT. Poser un storno RAMENE de la marchandise au Lager et change la
+    // valeur du stock : la porte demande la meme autorite que les quatre
+    // portes de l'argent. La ligne etait d'abord restee dehors parce qu'elle
+    // aurait refuse les SEIZE appels sans role de bancs hors perimetre ; la
+    // coordination a etendu le perimetre a ces quatre fichiers, les seize
+    // appels portent leur role, et la garde entre ici, a sa place.
+    const rechtFehler = materialRechtFehler(rolle, schreibRechte);
+    if (rechtFehler) throw new Error(rechtFehler);
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.bewegungen.find((b) => b.id === id);
     if (!alt || alt.typ !== "ausgabe") throw new Error("Ausgabe nicht gefunden");
+    await monatSperrePruefen(alt.ts, "Storno");
     if (alt.storniert) return alt; // idempotent
     if (!clean(grund)) throw new Error("Der Grund des Stornos ist Pflicht");
     const artikel = S.inventar.find((a) => a.id === alt.artikelId);
@@ -1431,6 +1737,17 @@ const kv = {
     await logEreignis({ domaene: "material", aktion: "ausgabe_storniert", akteur: clean(wer) || "Material",
       grund: clean(grund), vorher: "auf Baustelle", nachher: "storniert",
       ref: id, details: { artikel: artikel && artikel.name, menge: m, baustelle: alt.baustelle } });
+    // 17.10.2026 (BUGS-947 · train 4, N1) — LA DECISION PREVIENT CELUI
+    // QU'ELLE TOUCHE : l'homme qui portait la sortie apprend que son materiel
+    // est recompte au Lager, et pourquoi. Id deterministe : un rejeu remplace
+    // l'avis, il ne l'empile pas. Une sortie sans porteur nomme (pas
+    // d'empfaengerId) n'a personne a prevenir au-dela des acteurs du geste.
+    if (clean(storniert.empfaengerId))
+      await materialMelden({ id: `mat-storno:${id}`, an: "ma:" + clean(storniert.empfaengerId),
+        typ: "material_storno", prioritaet: "normal",
+        titel: "Ausgabe storniert",
+        text: `${(artikel && artikel.name) || ""} · ${alt.baustelle || ""} — ${clean(grund)}`,
+        ziel: { tab: "material" } });
     return { storniert, rueck };
   },
 
@@ -1469,7 +1786,7 @@ const kv = {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const artikel = S.inventar.find((a) => a.id === artikelId);
     if (!artikel) throw new Error("Artikel nicht gefunden");
-    const unit = einheitNr == null ? null : Math.max(1, Math.floor(Number(einheitNr)));
+    const unit = einheitZahl(einheitNr);
     const m = unit ? 1 : zahl(menge);
     if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
     if (!clean(baustelle)) throw new Error("Baustelle wählen");
@@ -1516,12 +1833,25 @@ const kv = {
 
   /** Nur die Freigabe erzeugt die tatsächliche QR-Rückgabe und aktualisiert
    * damit Lager, Radar, Verlauf und Einsatzplan gleichzeitig. */
-  async rueckgabeEntscheiden({ id, status, wer, notiz }) {
+  async rueckgabeEntscheiden({ id, status, wer, notiz, rolle, schreibRechte }) {
+    // BUGS-947 · S177-1 — LE DROIT. Freigeber une Rückgabe ECRIT un mouvement
+    // de stock ET DECHARGE un homme de ce qu'il portait : c'est, des deux
+    // cotes, une ecriture de valeur. Elle demande donc la meme autorite que
+    // les quatre portes de l'argent. (La ligne attendait que les appels des
+    // bancs hors perimetre recoivent un role ; la coordination a etendu le
+    // perimetre, les 21 appels le portent, la garde entre.)
+    const rechtFehler = materialRechtFehler(rolle, schreibRechte);
+    if (rechtFehler) throw new Error(rechtFehler);
     if (status !== "akzeptiert" && status !== "abgelehnt") throw new Error("Ungültige Entscheidung");
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.rueckgaben.find((r) => r.id === id);
     if (!alt) throw new Error("Rückgabe nicht gefunden");
     if (alt.status !== "pruefung") return alt; // idempotent
+    // BUGS-947 · S177-1 — LE MOIS CLOS. Freigeber une Rueckgabe ECRIT un
+    // mouvement de stock, donc de la valeur : c'est exactement ce que les
+    // quatre portes de l'ARGENT refusent dans un mois deja paye. Le mois est
+    // celui de la SOUMISSION (la date du geste de l'homme), lu a Berlin.
+    await monatSperrePruefen(alt.createdAt || alt.ts, "Rückgabe entscheiden");
     const ts = new Date().toISOString();
     const pruefer = clean(wer) || null;
     const pruefNotiz = clean(notiz) || null;
@@ -1534,6 +1864,18 @@ const kv = {
       const key = Object.keys(standJetzt.jeBaustelle).find((k) => normName(k) === normName(alt.baustelle));
       const nochDraussen = key ? standJetzt.jeBaustelle[key] : 0;
       if ((mengeZahl(alt.menge) || 0) > nochDraussen)
+        throw new Error("Material wurde bereits zurückgebucht — Rückgabe bitte ablehnen");
+      // BUGS-947 · S177-1 — ET COMBIEN CET HOMME-LA TIENT-IL ENCORE ?
+      // Le verrou ci-dessus ne pesait que le TOTAL du chantier. Deux hommes
+      // servis sur la meme Baustelle, et la Rueckgabe PERIMEE de A passait
+      // contre la quantite que B tient encore : A etait decharge de ce que B
+      // porte, et B restait debiteur d'une marchandise rentree. Le refus est
+      // le MEME mot que celui du total — « deja rebooke, refusez la
+      // Rueckgabe » — parce que c'est la meme cause vue de plus pres.
+      const mein = traegerBestand(S.bewegungen, {
+        artikelId: alt.artikelId, baustelle: alt.baustelle,
+        gesamtDraussen: nochDraussen, maId: alt.maId, maName: alt.maName });
+      if (mein != null && (mengeZahl(alt.menge) || 0) > mein)
         throw new Error("Material wurde bereits zurückgebucht — Rückgabe bitte ablehnen");
       if (alt.einheitNr != null) {
         const saldo = S.bewegungen.filter((b) => b.artikelId === alt.artikelId && Number(b.einheitNr) === Number(alt.einheitNr))
@@ -1620,7 +1962,15 @@ const kv = {
    *  Motif Pflicht (§ règle du 04.09), Verlauf avant → après, cloche au
    *  Mitarbeiter dont la charge change.
    *  ============================================================ */
-  async rueckgabeNeuEntscheiden({ id, status, wer, grund }) {
+  async rueckgabeNeuEntscheiden({ id, status, wer, grund, rolle, schreibRechte }) {
+    // BUGS-947 · S177-2 — LE DROIT, et ici je corrige une erreur de mon
+    // propre routage : j'avais annonce cette porte comme bloquee par les
+    // memes appels que `rueckgabeEntscheiden`. Elle ne l'etait pas. Elle n'a
+    // AUCUN appelant hors du perimetre de ce lot — la garde pouvait entrer
+    // des le premier pas. Deux portes voisines ne partagent pas forcement
+    // leurs appelants : on compte chacune.
+    const rechtFehler = materialRechtFehler(rolle, schreibRechte);
+    if (rechtFehler) throw new Error(rechtFehler);
     if (status !== "akzeptiert" && status !== "abgelehnt") throw new Error("Ungültige Entscheidung");
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.rueckgaben.find((r) => r.id === id);
@@ -1632,6 +1982,10 @@ const kv = {
     // (banc agenten-axe-r11-a8, « la dette des motifs de refus ne grandit pas »).
     if (alt.status === "pruefung") throw new Error("Ungültige Entscheidung");
     if (alt.status === status) return alt; // idempotent — pas de trace pour un non-geste
+    // BUGS-947 · S177-2 — LE MOIS CLOS. Reviser une decision de Rueckgabe
+    // AJOUTE ou RETIRE un mouvement de stock, donc de la valeur. Le mois est
+    // celui de la decision qu'on dement, lu a Berlin.
+    await monatSperrePruefen(alt.pruefTs || alt.createdAt || alt.ts, "Rückgabe neu entscheiden");
     // Le motif est Pflicht — même phrase, même autorité que `fehlschlagAufheben`.
     if (!clean(grund)) throw new Error("Der Grund der Aufhebung ist Pflicht");
     const ts = new Date().toISOString();
@@ -1648,6 +2002,26 @@ const kv = {
       // est déjà celui du stock : on aligne la pièce, on ne fabrique ni
       // n'efface aucun mouvement. Refuser ici laisserait au contraire une
       // Rückgabe « akzeptiert » que le stock dément.
+      // BUGS-947 · S177-2 — « REFUSÉ S'IL A BOUGÉ » ETAIT PROMIS, PAS TENU.
+      //
+      // L'en-tete de cette porte dit, mot pour mot : « le mouvement de retour
+      // est retiré […] et REFUSÉ s'il a bougé depuis, comme
+      // `fehlschlagAufheben` refuse plutôt que de fabriquer du stock ». Or
+      // RIEN ne le verifiait : la contre-ecriture partait sans un regard sur
+      // le Lager. Si la marchandise rentree a ete RESSORTIE entre-temps,
+      // retirer son retour fait descendre le Lager SOUS ZERO — du stock
+      // detruit a partir de rien, le miroir exact du defaut de S176-7.
+      //
+      // La question est celle de `stornoAufheben`, mot pour mot : les pieces
+      // que cette contre-ecriture a fait rentrer sont-elles ENCORE au Lager ?
+      // (`artikelStand.imLager` est plancher a zero depuis la decision des 245
+      // du 02.09 — un stand « sans la ligne » ne descendrait donc jamais sous
+      // zero et ne mesurerait rien. On compare la QUANTITE au disponible.)
+      if (rueck) {
+        const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
+        if ((zahl(rueck.menge) || 0) > stand.imLager)
+          throw new Error("Diese Menge ist nicht im Lager verfügbar");
+      }
       bewegungId = rueck ? rueck.id : null;
       bewegungen = rueck ? S.bewegungen.filter((b) => b.id !== rueck.id) : S.bewegungen;
     } else {
@@ -1780,6 +2154,14 @@ const kv = {
       throw new Error("Auf dieser Baustelle liegt nicht so viel");
     if (alt.typ === "rueckgabe" && delta > draussen)
       throw new Error("Rückgabemenge ist höher als die noch zugeordnete Menge");
+    // BUGS-947 · S177-3 — ABAISSER UNE RUECKGABE PREND DU STOCK AU LAGER.
+    // Les trois plafonds ci-dessus pesaient tout sauf celui-la : une Rueckgabe
+    // corrigee VERS LE BAS (« il n'en avait rendu que 2, pas 6 ») retire du
+    // Lager les quatre pieces qu'il ne rapporte plus, et rien ne verifiait
+    // qu'elles y sont encore. Le Lager pouvait passer sous zero — le meme
+    // fantome que S177-2, par l'autre porte.
+    if (alt.typ === "rueckgabe" && delta < 0 && -delta > stand.imLager)
+      throw new Error("Diese Menge ist nicht im Lager verfügbar");
     const ts = new Date().toISOString();
     const neu = { ...alt, menge: neuM,
       mengeVorher: alt.mengeVorher == null ? altM : alt.mengeVorher,
@@ -1853,8 +2235,51 @@ const kv = {
       b.quelle === "transfer_strittig" && b.annahmeVon === bewegungId);
     if (altStrittig && (altStrittig.annahme || altStrittig.fehlgeschlagen || altStrittig.storniert))
       throw new Error("Der strittige Rücklauf auf der Quell-Baustelle wurde bereits verbucht — diese Annahme lässt sich nicht mehr korrigieren");
+    // BUGS-947 · S177-4 — LA CONTRE-ECRITURE DU LAGER NE PART PAS SANS UN
+    // REGARD. `altStrittig` (le reliquat en litige sur la Baustelle source)
+    // etait verifie juste au-dessus ; `altRueck` — le refuse ou le reliquat
+    // RENDU AU LAGER — partait sans aucun controle. Si cette marchandise
+    // rentree a ete RESSORTIE depuis, la retirer fait descendre le Lager sous
+    // zero. Et une contre-ecriture DEJA corrigee ou stornierte ne se dement
+    // pas en silence : c'est la meme regle que pour `altStrittig`. La phrase
+    // est celle que `bewegungMengeKorrigieren` emploie DEJA pour exactement ce
+    // fait, et elle vit deja dans les cinq langues — la dette des motifs de
+    // refus ne grandit pas (banc agenten-axe-r11-a8).
+    //
+    // ET LE DERNIER CAS, celui qui reste ouvert : une contre-ecriture dont la
+    // MENGE a deja ete corrigee. Le stock est tenu par le plafond ci-dessous,
+    // mais la TRACE manque — on dement encore en silence la correction d'un
+    // autre. LA CORRECTION EST ECRITE ET PRETE : il manque sa phrase, et la
+    // phrase manque ses cinq traductions dans `src/i18n*.js`, hors perimetre.
+    //
+    // ET LE DERNIER CAS : une contre-ecriture dont la MENGE a deja ete
+    // corrigee par quelqu'un d'autre. Le stock est tenu par le plafond
+    // ci-dessous, mais la TRACE manquait — la porte reecrivait par-dessus la
+    // correction d'un tiers sans un mot, et un refus muet est la moitie du
+    // defaut qu'on corrige.
+    //
+    // LA PHRASE A ETE PAYEE AVANT QUE LA LIGNE N'ENTRE, et dans cet ordre-la
+    // parce que le banc des six langues l'impose : sa liste de dette est
+    // plafonnee a DEUX entrees en dur, et un plafond de banc ne se monte pas.
+    // Les cinq traductions vivent donc dans `src/i18n.auto.js` (posees par la
+    // coordination, commit 329694862), et la phrase n'a rien a faire dans la
+    // liste de dette puisqu'elle est traduite.
+    if (altRueck && !altRueck.transferId && (altRueck.storniert || altRueck.fehlgeschlagen))
+      throw new Error("Diese Buchung ist storniert oder fehlgeschlagen — erst aufheben, dann korrigieren");
+    if (altRueck && !altRueck.transferId && altRueck.mengeKorrigiertTs)
+      throw new Error("Die Menge der Gegenbuchung wurde bereits korrigiert — diese Annahme lässt sich nicht mehr ändern");
     const gestrichen = new Set([altRueck && altRueck.id, altStrittig && altStrittig.id].filter(Boolean));
     const ohneAlt = gestrichen.size ? S.bewegungen.filter((b) => !gestrichen.has(b.id)) : S.bewegungen;
+    // Le reliquat d'un TRANSFERT n'a jamais touche le comptoir : il ne pese
+    // donc pas sur le plafond du Lager (meme regle que S176-7). Et la question
+    // est celle de `stornoAufheben` : les pieces que cette contre-ecriture a
+    // fait rentrer sont-elles encore au Lager ? (`imLager` est plancher a
+    // zero, donc on compare la QUANTITE au disponible, pas un stand negatif.)
+    if (altRueck && !altRueck.transferId && !altStrittig) {
+      const standJetzt = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
+      if ((zahl(altRueck.menge) || 0) > standJetzt.imLager)
+        throw new Error("Diese Menge ist nicht im Lager verfügbar");
+    }
     const zurueck = Math.round(Math.max(0, gesamt - erhalten) * 100) / 100;
     const zs = alt.empfangZustand || "einsatzbereit";
     // S42 : la correction repose le reliquat LÀ OÙ il doit être — au Lager
@@ -2272,7 +2697,9 @@ function matKategorieGruppe(kategorie) {
 // ============================================================
 const _materialRepositoryRoh = {
   async uebersicht() { return kv.uebersicht(); },
-  async inventarSpeichern(a) { return kv.inventarSpeichern(a); },
+  // BUGS-947 · S178-2 — la facade passe les options, sinon la garde ne voit
+  // jamais le role (meme defaut que celui trouve sur ausgabeStornieren).
+  async inventarSpeichern(a, opt) { return kv.inventarSpeichern(a, opt); },
   async inventarFeld(id, feld, wert) { return kv.inventarFeld(id, feld, wert); },
   async inventarLoeschen(id, grund, wer) { return kv.inventarLoeschen(id, grund, wer); },
   async bewegungBuchen(a) { return kv.bewegungBuchen(a); },
@@ -2300,10 +2727,16 @@ const _materialRepositoryRoh = {
   async uebergabeBestaetigen(id, maName, details) { return kv.uebergabeBestaetigen(id, maName, details); },
   /** @rueckweg bewegungLoeschen — un mouvement se retire, quantité rendue. */
   async transferBuchen(a) { return kv.transferBuchen(a); },
-  async ausgabeStornieren(id, wer, grund) { return kv.ausgabeStornieren(id, wer, grund); },
+  // BUGS-947 · S176-7 et S176-8 — LA FACADE PASSE LES OPTIONS, SINON LA GARDE
+  // REFUSE TOUT LE MONDE. Les deux portes prennent desormais
+  // `{ rolle, schreibRechte }` ; cette facade les coupait en route, et la
+  // garde de droit voyait donc TOUJOURS un role vide. Une facade qui perd un
+  // argument est un refus muet : le role doit traverser, comme il traverse
+  // deja pour les quatre portes de l'ARGENT plus bas.
+  async ausgabeStornieren(id, wer, grund, opt) { return kv.ausgabeStornieren(id, wer, grund, opt); },
   async fehlschlagVerbuchen(id, wer, grund) { return kv.fehlschlagVerbuchen(id, wer, grund); },
   // 04.09.2026, R6 — le retour du Fehlschlag passe par la MÊME file.
-  async fehlschlagAufheben(id, wer, grund) { return kv.fehlschlagAufheben(id, wer, grund); },
+  async fehlschlagAufheben(id, wer, grund, opt) { return kv.fehlschlagAufheben(id, wer, grund, opt); },
   async qrEinzelKategorieSetzen(kategorie, aktiv, wer) { return kv.qrEinzelKategorieSetzen(kategorie, aktiv, wer); },
   async vorschlagEntscheiden(a) { return kv.vorschlagEntscheiden(a); },
   /** @rueckweg ausgabeStornieren — le dépôt suit la sortie qu'il rend ; annuler la sortie l'emporte. */
@@ -2354,7 +2787,18 @@ export const materialRepository = seriellesRepository(MATERIAL_KEY, _materialRep
 //  Werkzeug, Verbrauch). 2 articles volontairement SOUS le seuil → radar
 //  rouge, indépendamment du Verlauf (bestand < mindest).
 // ============================================================
-export function seedeDemoMaterial() {
+// BUGS-947 · S177-5 — LE SEMIS DEMO N'ATTENDAIT PAS SES DEUX ECRITURES.
+//
+// `sSet` est asynchrone. Les deux appels partaient sans `await` et
+// `invalidateQueries` suivait IMMEDIATEMENT : la relecture pouvait donc lire
+// l'etat d'AVANT le semis, et une erreur d'ecriture etait avalee sans un mot
+// (promesse rejetee, personne pour l'entendre). Le semis attend desormais ses
+// deux ecritures avant d'annoncer qu'il y a du neuf a relire.
+//
+// La fonction devient `async`. Les appelants qui l'ignorent la voient se
+// comporter comme avant — `sSet` pose sa valeur en memoire AVANT son premier
+// `await` —, et ceux qui l'attendent obtiennent enfin l'ordre promis.
+export async function seedeDemoMaterial() {
   const jetzt = Date.now();
   const vorTagen = (tage, stunde = 8) => {
     const d = new Date(jetzt - tage * 86400000); d.setHours(stunde, 0, 0, 0); return d.toISOString();
@@ -2407,10 +2851,18 @@ export function seedeDemoMaterial() {
     fotoId: "demo-mat-rueckgabe-foto", fotoName: "ATWS-Rueckgabe.jpg",
     notiz: "Gerät vollständig zurückgebracht", status: "pruefung", createdAt: vorTagen(0, 17),
   }];
-  sSet("file:demo-mat-rueckgabe-foto", {
+  // Les deux ecritures PARTENT d'abord, puis on les attend ensemble : `sSet`
+  // pose sa valeur en memoire avant son premier `await`, donc un appelant qui
+  // n'attend pas le semis voit MEM exactement comme avant. Suspendre entre
+  // les deux, au contraire, aurait fait disparaitre le magasin pour lui.
+  const semis = [];
+  semis.push(sSet("file:demo-mat-rueckgabe-foto", {
     name: "ATWS-Rueckgabe.jpg", type: "image/svg+xml",
     data: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600"><rect width="900" height="600" fill="#d9dde2"/><rect x="150" y="125" width="600" height="350" rx="28" fill="#263646"/><circle cx="300" cy="300" r="78" fill="#c29a4b"/><rect x="410" y="220" width="230" height="35" rx="12" fill="#eef2f5"/><rect x="410" y="285" width="170" height="26" rx="10" fill="#aeb8c2"/><text x="450" y="535" text-anchor="middle" font-family="Arial" font-size="32" fill="#263646">ATWS Rückgabe · Demo</text></svg>`),
-  });
-  sSet(MATERIAL_KEY, { inventar: merged, bewegungen, rueckgaben, vorschlagEntscheidungen: {} });
+  }));
+  semis.push(sSet(MATERIAL_KEY, { inventar: merged, bewegungen, rueckgaben, vorschlagEntscheidungen: {} }));
+  // Et l'echec d'une ecriture se VOIT, au lieu d'etre une promesse rejetee que
+  // personne n'ecoute.
+  await Promise.all(semis);
   try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
 }

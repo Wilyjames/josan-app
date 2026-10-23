@@ -42,6 +42,7 @@
 //  composant qui tient debout seul (`OfflineLeiste`) est RENDU.
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";
+import { koerperAb, bisMarke } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -99,13 +100,24 @@ describe("① PlanEdit — le mois clôturé refuse la cellule, le statut et la 
   });
 
   it("les SIX portes d'écriture du jour posent la question — cellule, statut, suppression, ligne neuve", () => {
+    // 16.10.2026 · BUGS-947 · L01 — CE BANC EXIGEAIT `return;` NU, DONC IL
+    // INTERDISAIT A LA GARDE DE RENDRE SON VERDICT. S012-1 / S125-5 ont fait
+    // rendre a `setP` un booleen franc (`return false;` sur chacun de ses
+    // refus, `return true;` au bout) parce que son appelant annoncait
+    // « 3/3 uebernommen » pour des actions que `setP` venait de refuser.
+    // Le FAIT garde — les six portes consultent `monatSperrt(d)` et SORTENT —
+    // n'a pas bouge ; c'est la forme de la sortie qui a gagne une valeur.
+    // On DERIVE donc : la garde est suivie d'un `return`, avec ou sans
+    // verdict. Une porte qui se contenterait de tester sans sortir echoue
+    // toujours, et c'est tout ce que ce cas protege.
+    const sortie = "if\\(monatSperrt\\(d\\)\\)return[^;]*;";
     const tueren = [
-      [/const setP=\(bi,pi,d,f,v\)=>\{\s*(?:\/\/[^\n]*\n\s*)*if\(monatSperrt\(d\)\)return;/, "setP (le nom sur un jour)"],
-      [/const delP=\(bi,pi,d\)=>\{\s*(?:\/\/[^\n]*\n\s*)*if\(monatSperrt\(d\)\)return;/, "delP (vider la cellule)"],
-      [/const setDay=async\(bi,d,f,v\)=>\{[\s\S]{0,700}?if\(monatSperrt\(d\)\)return;/, "setDay (statut + heure)"],
-      [/const delSchicht=\(bi,d\)=>\{[\s\S]{0,700}?if\(monatSperrt\(d\)\)return;/, "delSchicht"],
-      [/const delSchichtAusfuehren=\(bi,d\)=>\{[\s\S]{0,500}?if\(monatSperrt\(d\)\)return;/, "delSchichtAusfuehren (rappelé par la boîte)"],
-      [/const addForDay=\(d\)=>\{if\(monatSperrt\(d\)\)return;/, "addForDay"],
+      [new RegExp("const setP=\\(bi,pi,d,f,v\\)=>\\{\\s*(?://[^\\n]*\\n\\s*)*" + sortie), "setP (le nom sur un jour)"],
+      [new RegExp("const delP=\\(bi,pi,d\\)=>\\{\\s*(?://[^\\n]*\\n\\s*)*" + sortie), "delP (vider la cellule)"],
+      [new RegExp("const setDay=async\\(bi,d,f,v\\)=>\\{[\\s\\S]{0,700}?" + sortie), "setDay (statut + heure)"],
+      [new RegExp("const delSchicht=\\(bi,d\\)=>\\{[\\s\\S]{0,700}?" + sortie), "delSchicht"],
+      [new RegExp("const delSchichtAusfuehren=\\(bi,d\\)=>\\{[\\s\\S]{0,500}?" + sortie), "delSchichtAusfuehren (rappelé par la boîte)"],
+      [new RegExp("const addForDay=\\(d\\)=>\\{" + sortie), "addForDay"],
     ];
     for (const [re, nom] of tueren)
       expect(re.test(APP), `${nom} n'a pas la garde du mois clos`).toBe(true);
@@ -136,14 +148,34 @@ describe("① PlanEdit — le mois clôturé refuse la cellule, le statut et la 
 // ------------------------------------------------------------
 describe("② saveIst — la correction d'un mois payé ouvre un cas, elle ne modifie plus septembre en silence", () => {
   it("l'écran consulte le dépôt et aiguille vers `lohnKlaerungRepository`", () => {
+    // 22.10.2026 (ligne Istzeiten) : la fenêtre passe de 2200 à 3300 signes —
+    // saveIst a grandi par S04 (la porte pure `istMeldung` décide, l'écran
+    // applique) et par X18 (le jour de la Schicht voyage vers la porte, nuit
+    // du changement d'heure), et `setIst` était sorti du mètre (offset 2262).
+    // Rien d'autre ne change : chaque FAIT mesuré ci-dessous reste le même.
     const bloc = APP.slice(APP.indexOf("const saveIst=async(e,dd,von,bis)=>"),
-      APP.indexOf("const saveIst=async(e,dd,von,bis)=>") + 2200);
+      APP.indexOf("const saveIst=async(e,dd,von,bis)=>") + 3300);
     expect(bloc).toMatch(/await abschlussRepository\.istGeschlossen\(mon\)/);
     expect(bloc, "le motif doit être obligatoire").toMatch(/eingabe:\{label:tt\("Grund \(Pflicht\)"\),pflicht:true/);
     expect(bloc).toMatch(/await lohnKlaerungRepository\.anlegen\(\{name,monat:mon,schicht:e\.id/);
     // …et l'écriture ordinaire n'a lieu QUE si le mois est ouvert (return avant).
-    expect(bloc.indexOf("return;\n    }"), "le chemin fermé doit sortir avant setIst")
-      .toBeLessThan(bloc.indexOf("setIst({...ist,[e.id]"));
+    // 16.10.2026 · BUGS-947 · L01 — CETTE MESURE CITAIT DEUX FORMES, ET LES
+    // DEUX ONT DERIVE : la sortie du chemin ferme etait cherchee comme
+    // `"return;\n    }"` (une indentation exacte !), et l'ecriture ordinaire
+    // comme `setIst({...ist,[e.id]`. Or S013-4 et sa famille ont rendu cette
+    // ecriture FONCTIONNELLE — `setIst(p=>({...(p||{}),[e.id]:…}))` — parce
+    // qu'elle suit une question posee a l'homme et ecrasait ce qui arrivait
+    // pendant. Le FAIT garde est intact : le chemin du mois clos sort AVANT
+    // l'ecriture ordinaire. On le derive des deux reperes qui le portent
+    // vraiment — l'ouverture du cas de Klaerung, et l'ecriture de l'Ist —
+    // sans rien dire de leur orthographe.
+    const iKlaerung = bloc.indexOf("lohnKlaerungRepository.anlegen(");
+    const iSortie = bloc.indexOf("return;", iKlaerung);
+    const iSchreiben = bloc.search(/setIst\(/);
+    expect(iKlaerung, "le mois clos n'ouvre plus de cas de Klärung").toBeGreaterThan(-1);
+    expect(iSortie, "le chemin fermé ne sort plus").toBeGreaterThan(iKlaerung);
+    expect(iSchreiben, "saveIst n'écrit plus l'Ist").toBeGreaterThan(-1);
+    expect(iSortie, "le chemin fermé doit sortir avant setIst").toBeLessThan(iSchreiben);
     expect(bloc).toMatch(/import|an:"dispo:lohn"/);
   });
 
@@ -269,7 +301,7 @@ describe("④ setDay — un jour passé « Storniert » éteint les demandes ouv
   it("l'appel est posé dans le bloc `wirdStorniert`, best-effort et jamais bloquant", () => {
     const i = APP.indexOf("if(wirdStorniert){");
     expect(i, "le bloc du storno a disparu").toBeGreaterThan(-1);
-    const bloc = APP.slice(i, i + 1800);
+    const bloc = koerperAb(APP, i);
     expect(bloc).toMatch(/sonstigeAntraegeRepository\.schichtStorniert\(\{tag:week\.tag,\s*\n?\s*schichtRef:\{weekTag:week\.tag,block:bi,tag:d\}/);
     expect(bloc, "un effet de bord ne doit jamais manger la saisie")
       .toMatch(/\.catch\(err=>console\.warn\("\[plan\] Antrag-Kaskade",err\)\)/);
@@ -388,7 +420,8 @@ describe("⑧ Stammdaten — « Schreibrecht geändert » sonne chez master et c
   it("la cloche part aux DEUX, jamais au seul auteur, et son id est déterministe", () => {
     const i = APP.indexOf('aktion:"schreibrechte_geaendert"');
     expect(i).toBeGreaterThan(-1);
-    const bloc = APP.slice(i, i + 2200);
+    const fin = APP.indexOf("});", APP.indexOf(".forEach(ziel=>{", i));
+    const bloc = APP.slice(i, fin + 3);
     expect(bloc).toMatch(/\["master","chefin"\]\.forEach\(ziel=>\{/);
     expect(bloc).toMatch(/an:"dispo:"\+ziel,typ:"recht_geaendert"/);
     expect(bloc).toMatch(/id:`recht-geaendert:\$\{bereich\}`/);
@@ -398,7 +431,7 @@ describe("⑧ Stammdaten — « Schreibrecht geändert » sonne chez master et c
 
   it("le journal ne dit toujours pas le rien : `vorher===nachher` sort avant tout", () => {
     const i = APP.indexOf("const rechteSpur=(bereich,vorher,nachher)=>{");
-    const bloc = APP.slice(i, i + 260);
+    const bloc = koerperAb(APP, i);
     expect(bloc).toMatch(/if\(vorher===nachher\)return;/);
     expect(bloc.indexOf("if(vorher===nachher)return;"))
       .toBeLessThan(bloc.indexOf("logEreignis("));
@@ -412,7 +445,7 @@ describe("⑨ MaPlan — l'homme voit que la valeur qui le concerne est démenti
   it("la marque est montée sur la carte de jour du Mitarbeiter, au bon repère", () => {
     const i = APP.indexOf("<SchichtBestaetigung e={e} status={bst}");
     expect(i, "la carte du MA a changé de forme").toBeGreaterThan(-1);
-    const bloc = APP.slice(i, i + 1400);
+    const bloc = bisMarke(APP, i, "</");
     expect(bloc).toMatch(/<RichtigstellungMarke bezug=\{\{weekTag:week\.tag,bi:e\.block,tag:d\}\}\/>/);
   });
 

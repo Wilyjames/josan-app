@@ -26,7 +26,7 @@
 // Les trois dernières portes qui l'appelaient (la ligne du mois, les
 // catégories payées du mois, celles du Verlauf) passent par `lohnStamm` —
 // la porte unique de la paie, qui connaît aussi celui qui vient de partir.
-import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz } from "../../lib/lohn.js";
+import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_PFLICHT_AB } from "../../lib/lohn.js";
 import { gleicherName, namensSchluessel } from "../../lib/format.js";
 import { zuschlaegeErlaubt } from "../../lib/vertrag.js";
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
@@ -34,7 +34,7 @@ import { wochenStatus } from "../bestaetigung/logic.js";
 // n°231 : les portes d'export ne recalculent pas la clôture, elles la LISENT
 // là où l'écran la lit. Une seule autorité pour un fait critique.
 import { abschlussVermerk, VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
-import { ABZUG_LOHNARTEN, VMA_LOHNART, VMA_BEZEICHNUNG } from "../../lib/lohnarten.js";
+import { ABZUG_LOHNARTEN, VMA_LOHNART, VMA_BEZEICHNUNG, MINDEST_LOHNART, MINDEST_BEZEICHNUNG } from "../../lib/lohnarten.js";
 // 29.09.2026 · Z3, clause 226 — LA PAIE NE LIT PLUS `state:ist` À LA MAIN.
 // `ist[e.id]` apparaissait trois fois dans ce fichier, chaque fois écrit
 // autrement. Les trois posent maintenant la même question à la même carte, et
@@ -119,7 +119,14 @@ export function periodenKey(date, periode) {
 
 export function periodenTitel(key, periode) {
   if (!key) return "—";
-  if (periode === "tag") return dateLabel(new Date(key));
+  // BUGS-947 · S167-1 — `new Date("2026-03-01")` EST MINUIT UTC, pas minuit
+  // ici. À l'ouest de Greenwich, `dateLabel` rendait donc la VEILLE :
+  // « 28.02 » pour la période « 2026-03-01 », en tete d'un écran de paie et
+  // dans le nom des fichiers qu'il exporte. Dans l'Europe/Berlin de
+  // l'application le résultat était juste, et c'est pourquoi personne ne
+  // l'avait vu. Le suffixe « T00:00:00 » fait lire la clé en heure LOCALE,
+  // comme `tagStart` et `folgeMonat` le font déjà partout ailleurs.
+  if (periode === "tag") return dateLabel(new Date(`${key}T00:00:00`));
   if (periode === "woche") { const [y, w] = String(key).split("-W"); return `KW ${w} · ${y}`; }
   if (periode === "monat") return monthLabel(key);
   return String(key);
@@ -267,7 +274,7 @@ export const lohnZeitraum = (e, L) =>
  *  payées reçoit sa ligne : sinon il est payé par le Nachweis et invisible à
  *  la porte du Steuerberater (la leçon du n°143, encore). `grund` reste les
  *  seuls Einsätze — le DATEV sépare les Lohnarten, l'écran sépare les puces. */
-export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat, statusMap = null, kategorienJeMa = null, befund = null } = {}) {
+export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat, statusMap = null, kategorienJeMa = null, befund = null, sonderfaelle = undefined } = {}) {
   const K = normLohnKonfig(konfig);
   // Z3 : `befund` est la carte des Zeitbefunde. Quand l'appelant n'en donne
   // pas (App.jsx, qui ne bouge qu'en Z4), on en fabrique une sur le seul
@@ -424,48 +431,57 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
       A.brutto += kl.betrag;
     }
   }
-  // n°282 : LA LIGNE « Überzeit (ÜZ) » DE CETTE PORTE EST RETIRÉE.
-  // Le n°229 l'avait ouverte parce que le régime « ÜZ ausbezahlt (+%) »
-  // (Wortlaut 46) promettait cet argent au Mitarbeiter sans que CSV/DATEV/
-  // PDF ne le versent. Wilfrid a supprimé le régime lui-même le 19.08
-  // (Wortlaut 154) : « les heures supplementaire vont au compteur » · « et
-  // sont considerer le moi d apres ». Il n'y a donc plus d'excédent à payer
-  // par cette porte — l'heure au-delà du contrat part en Aufbau (AZK) et
-  // compte le mois suivant. Le n°229 est RÉTRACTÉ, pas complété.
+  // n°282 : LA LIGNE « Überzeit (ÜZ) » DE CETTE PORTE EST RETIRÉE. Le n°229
+  // l'avait ouverte pour le régime « ÜZ ausbezahlt (+%) » ; Wilfrid a supprimé
+  // le régime lui-même le 19.08 (Wortlaut 154 : « les heures supplementaire
+  // vont au compteur » · « et sont considerer le moi d apres ») — l'excédent
+  // part en Aufbau (AZK) et compte le mois suivant. RÉTRACTÉ, pas complété.
   // n°230 : L'ARRONDI, UNE SEULE FOIS, SUR LA LIGNE DE LOHNART DU MOIS.
-  // Jusqu'ici cet agrégat additionnait les euros EXACTS des Einsätze et
-  // n'arrondissait que le Brutto, pendant que `datevZeilen` arrondissait
-  // CHAQUE ligne qu'il écrivait : le fichier remis au Steuerberater ne
-  // s'additionnait donc plus à la colonne Brutto du CSV voisin, ni au
-  // Stundenzettel (355,79 contre 355,78 en production). On arrête ici, à la
-  // seule frontière qui compte : chaque ligne d'argent du mois passe par
-  // `lib/lohn.js#geldLinie`, et le Brutto n'est QUE la somme de ces lignes.
-  // Les euros par Einsatz (`A.rows[].L`) restent exacts — ce sont des détails
-  // de calcul, pas des lignes d'argent (voir le corollaire du n°65).
+  // L'agrégat additionnait les euros EXACTS pendant que `datevZeilen`
+  // arrondissait chaque ligne : le fichier du Steuerberater ne s'additionnait
+  // plus au CSV voisin ni au Stundenzettel (355,79 contre 355,78 en
+  // production). Chaque ligne d'argent du mois passe par `geldLinie`, le
+  // Brutto n'est QUE la somme de ces lignes ; les euros par Einsatz
+  // (`A.rows[].L`) restent exacts (corollaire du n°65).
   for (const A of Object.values(map)) {
+    // 22.10, ordre de Wilfrid (15 h 05) : le PLANCHER DE 8 H par journée, une
+    // ligne d'argent propre (Lohnart 1006), les minutes réelles intactes. La
+    // règle est DATÉE (MINDEST_PFLICHT_AB, le jour de l'ordre) : avant son
+    // Stichtag, aucune trace, pas même un champ à zéro — les sorties d'hier
+    // restent à l'octet près (banc e2b-octets).
+    const mi = mindestJeTag(A.rows, { name: A.name, sonderfaelle });
+    if (mi.tage.length || mi.sonder) { A.mindestTage = mi.tage.length; A.mindestMin = mi.minuten; A.mindest = geldLinie(mi.eur); if (A.mindest && A.mindestLohnart == null) A.mindestLohnart = MINDEST_LOHNART; }
     for (const z of Object.values(A.zuschlaege)) z.eur = geldLinie(z.eur);
     A.grund = geldLinie(A.grund);
     A.zuschlagSum = geldLinie(Object.values(A.zuschlaege).reduce((s, z) => s + z.eur, 0));
-    A.brutto = geldLinie(A.grund + A.zuschlagSum + (A.katBetrag || 0));
-    // BEFUND LNS-005 : la ligne VMA du mois — un seul arrondi, et le Brutto
-    // ne la touche pas (steuerfrei : elle ne monte pas le brut imposable).
+    A.brutto = geldLinie(A.grund + A.zuschlagSum + (A.katBetrag || 0) + (A.mindest || 0));
+    // BEFUND LNS-005 : la ligne VMA — steuerfrei, elle ne monte pas le Brutto.
     A.vma = geldLinie(A.vmaExakt);
     if (A.vma && A.vmaLohnart == null) A.vmaLohnart = VMA_LOHNART;
   }
   const rows = Object.values(map)
     .map((A) => ({ ...A, bruttoGerundet: rundeBetrag(A.brutto, K.rundung) }))
     .sort((a, b) => String(a.name).localeCompare(String(b.name), "de"));
+  // BUGS-947 · S167-3 — TROIS SOMMES D'ARGENT N'ÉTAIENT JAMAIS ARRONDIES.
+  // Chaque LIGNE passe par `geldLinie` (n°230, « chaque ligne d'argent du mois
+  // passe par là »), et `katBetrag` comme `vma` sont déjà repris à chaque pas
+  // par `rund2` ci-dessous. `grund`, `zuschlagSum` et `brutto`, eux, se
+  // cumulaient en flottants nus : le total du mois sortait à
+  // 7 300,300000000001, et `bruttoGerundet` en mode « none » rendait ce
+  // flottant tel quel — c'est la case que l'écran, le PDF et le CSV montrent
+  // comme le total de la masse salariale. Même geste à chaque pas que ses
+  // deux voisines : la somme de centimes reste des centimes.
   const summe = rows.reduce((s, A) => ({
     count: s.count + A.count, netMin: s.netMin + A.netMin,
-    grund: s.grund + A.grund, zuschlagSum: s.zuschlagSum + A.zuschlagSum,
-    brutto: s.brutto + A.brutto, ausfallMin: s.ausfallMin + A.ausfallMin,
+    grund: rund2(s.grund + A.grund), zuschlagSum: rund2(s.zuschlagSum + A.zuschlagSum),
+    brutto: rund2(s.brutto + A.brutto), ausfallMin: s.ausfallMin + A.ausfallMin,
     katStunden: rund2(s.katStunden + (A.katStunden || 0)),
     katBetrag: rund2(s.katBetrag + (A.katBetrag || 0)),
     vmaTage: s.vmaTage + (A.vmaTage || 0),
-    vma: rund2(s.vma + (A.vma || 0)),
+    vma: rund2(s.vma + (A.vma || 0)), mindestTage: s.mindestTage + (A.mindestTage || 0), mindestMin: s.mindestMin + (A.mindestMin || 0), mindest: rund2(s.mindest + (A.mindest || 0)),
     mitarbeiter: s.mitarbeiter + 1,
-  }), { count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, ausfallMin: 0, katStunden: 0, katBetrag: 0, vmaTage: 0, vma: 0, mitarbeiter: 0 });
-  summe.bruttoGerundet = rundeBetrag(summe.brutto, K.rundung);
+  }), { count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, ausfallMin: 0, katStunden: 0, katBetrag: 0, vmaTage: 0, vma: 0, mindestTage: 0, mindestMin: 0, mindest: 0, mitarbeiter: 0 });
+  summe.bruttoGerundet = rundeBetrag(summe.brutto, K.rundung); if (!summe.mindest && !summe.mindestTage) { delete summe.mindest; delete summe.mindestTage; delete summe.mindestMin; } // règle datée : aucune trace avant son Stichtag
   return { monat: monat || null, rows, summe, rundung: K.rundung };
 }
 
@@ -492,7 +508,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
  *  reste l'affaire de `abzuegeJeKey`, une seule autorité par centime. */
 export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode = "monat",
   statusMap = null, abzuegeJeKey = null, kategorien = null, abzugMonate = null,
-  befund = null } = {}) {
+  befund = null, sonderfaelle = undefined } = {}) {
   const K = normLohnKonfig(konfig);
   const karte = karteOder(befund, { ist });   // Z3 — voir `berechneLohnMonat`
   const groups = {};
@@ -504,7 +520,7 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
   //  mois d'une rangée à partir de sa clef — et une semaine du 30 au 5 lui
   //  ferait rendre le mauvais. On la remplit là où le mois est CONNU, à la
   //  source. Champ AJOUTÉ : aucun lecteur d'avant ne le regarde.
-  const monateJeKey = {};
+  const monateJeKey = {}; const mindestRows = {}; // 22.10 : les lignes du jour, pour le plancher de 8 h par journée
   const merkeMonat = (key, m) => {
     if (!key || !/^[0-9]{4}-[0-9]{2}$/.test(String(m || ""))) return;
     (monateJeKey[key] || (monateJeKey[key] = new Set())).add(String(m));
@@ -522,7 +538,7 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
       key, titel: periodenTitel(key, periode), n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, einsatzStd: 0,
       zuschlaege: {},
     });
-    g.n += 1; g.netMin += L.netMin; g.grund += L.grund; g.brutto += L.brutto;
+    g.n += 1; g.netMin += L.netMin; g.grund += L.grund; g.brutto += L.brutto; (mindestRows[key] || (mindestRows[key] = [])).push({ date: e.date, L });
     g.einsatzStd += rund2(L.netMin / 60); // n°229 : même chemin d'heures que le Lohn-Monat
     // n°230 : par Lohnart, EXACT — la période arrondit ses lignes à la clôture
     // ci-dessous. Sans ce détail, `zuschlagSum` était un seul arrondi global et
@@ -606,22 +622,22 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
       };
     }
   }
-  // n°282 : le Verlauf non plus n'ajoute plus de ligne ÜZ. Le n°229 en avait
-  // posé une ici pour que le mois du Verlauf dise le MÊME Brutto que le
-  // Lohn-Monat (n°225) ; les deux écrans restent d'accord — ils n'ont
-  // simplement plus rien à s'accorder sur ce point, puisque le régime payé
-  // n'existe plus (Wortlaut 154). L'excédent est au compte, pas au Brutto.
-  // n°230 : mêmes lignes, même arrondi que le Lohn-Monat — sinon le Verlauf du
-  // mois et l'écran de paie se séparaient d'un centime dès qu'un mois cumulait
-  // deux Zuschläge. Une période plus courte (Tag/Woche) arrondit SES propres
-  // lignes : ses rangées sont donc cohérentes chacune, mais leur somme ne
-  // reconstitue pas forcément le mois au centime — un mois n'est pas une
-  // addition de semaines, c'est sa propre ligne de Lohnart.
+  // n°282 : le Verlauf non plus n'ajoute plus de ligne ÜZ (Wortlaut 154 —
+  // l'excédent est au compte, pas au Brutto). n°230 : mêmes lignes, même
+  // arrondi que le Lohn-Monat — sinon le Verlauf du mois et l'écran de paie
+  // se séparaient d'un centime dès qu'un mois cumulait deux Zuschläge. Une
+  // période plus courte (Tag/Woche) arrondit SES propres lignes : un mois
+  // n'est pas une addition de semaines, c'est sa propre ligne de Lohnart.
+  // 22.10, ordre de Wilfrid (15 h 05) : le plancher de 8 h entre ici aussi,
+  // par JOURNÉE (une journée vit entière dans son groupe, quelle que soit la
+  // période) — le Verlauf du mois dit le MÊME Brutto que le Lohn-Monat (n°225).
   for (const g of Object.values(groups)) {
+    const mi = mindestJeTag(mindestRows[g.key], { name, sonderfaelle });
+    if (mi.tage.length || mi.sonder) { g.mindestTage = mi.tage.length; g.mindestMin = mi.minuten; g.mindest = geldLinie(mi.eur); }
     for (const z of Object.values(g.zuschlaege || {})) z.eur = geldLinie(z.eur);
     g.grund = geldLinie(g.grund);
     g.zuschlagSum = geldLinie(Object.values(g.zuschlaege || {}).reduce((s, z) => s + z.eur, 0));
-    g.brutto = geldLinie(g.grund + g.zuschlagSum + (g.katBetrag || 0));
+    g.brutto = geldLinie(g.grund + g.zuschlagSum + (g.katBetrag || 0) + (g.mindest || 0));
   }
   const rows = Object.values(groups)
     .sort((a, b) => String(a.key).localeCompare(String(b.key)))
@@ -639,10 +655,10 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
     n: s.n + g.n, netMin: s.netMin + g.netMin, grund: s.grund + g.grund,
     zuschlagSum: s.zuschlagSum + g.zuschlagSum, brutto: s.brutto + g.brutto,
     katStunden: rund2(s.katStunden + (g.katStunden || 0)),
-    katBetrag: rund2(s.katBetrag + (g.katBetrag || 0)),
+    katBetrag: rund2(s.katBetrag + (g.katBetrag || 0)), mindest: rund2(s.mindest + (g.mindest || 0)), mindestTage: s.mindestTage + (g.mindestTage || 0),
     abzuege: s.abzuege + g.abzuege, auszahlung: s.auszahlung + g.auszahlung,
-  }), { n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, katStunden: 0, katBetrag: 0, abzuege: 0, auszahlung: 0 });
-  summe.abzuege = rund2(summe.abzuege); summe.auszahlung = rund2(summe.auszahlung);
+  }), { n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, katStunden: 0, katBetrag: 0, mindest: 0, mindestTage: 0, abzuege: 0, auszahlung: 0 });
+  summe.abzuege = rund2(summe.abzuege); summe.auszahlung = rund2(summe.auszahlung); if (!summe.mindest && !summe.mindestTage) { delete summe.mindest; delete summe.mindestTage; } // règle datée : aucune trace avant son Stichtag
   return { name, periode, rows, summe, zielStundenWoche: K.zielStundenWoche };
 }
 
@@ -946,13 +962,22 @@ export function mitAbzuegen(res, jeMa) {
   // ============================================================
   const nachId = (jeMa instanceof Map && jeMa.nachId instanceof Map) ? jeMa.nachId : new Map();
   const verbraucht = new Set();
+  // BUGS-947 · S167-6 — `verbraucht` ÉTAIT ÉCRIT ET JAMAIS LU ICI. Il garde
+  // les clés déjà posées, et la boucle du bas s'en sert pour ne pas ouvrir une
+  // ligne fantôme ; mais `abzugFuer` lui-même ne le consultait pas. Deux
+  // lignes de paie qui atteignent la MÊME coupe — l'une par le nom, l'autre
+  // par l'identifiant à travers `nachId` : un homme renommé, ou deux
+  // homonymes — ajoutaient donc toutes les deux le même `jeSchluessel`. La
+  // retenue était prise DEUX FOIS, sur deux lignes, et le total des
+  // virements la comptait deux fois. On saute ce qui est déjà consommé : la
+  // première ligne atteinte porte la coupe, la seconde ne la reprend pas.
   const abzugFuer = (A) => {
     const treffer = new Set();
     const k = namensSchluessel(A && A.name);
-    if (jeSchluessel.has(k)) treffer.add(k);
+    if (!verbraucht.has(k) && jeSchluessel.has(k)) treffer.add(k);
     const id = String((A && A.maId) == null ? "" : A.maId).trim();
     const perId = id ? namensSchluessel(nachId.get(id)) : "";
-    if (perId && jeSchluessel.has(perId)) treffer.add(perId);
+    if (perId && !verbraucht.has(perId) && jeSchluessel.has(perId)) treffer.add(perId);
     let s = 0;
     const pos = [];
     for (const t of treffer) {
@@ -1367,18 +1392,18 @@ export function freigabeSumme(rows, res) {
     katBetrag: rund2(a.katBetrag + (+(A && A.katBetrag) || 0)),
     // BEFUND LNS-005 : le VMA suit la MÊME arithmétique que le mois — la
     // somme des lignes retenues, jamais un second calcul (décision 27).
-    vmaTage: a.vmaTage + (+(A && A.vmaTage) || 0),
+    vmaTage: a.vmaTage + (+(A && A.vmaTage) || 0), mindestTage: a.mindestTage + (+(A && A.mindestTage) || 0), mindest: rund2(a.mindest + (+(A && A.mindest) || 0)),
     vma: rund2(a.vma + (+(A && A.vma) || 0)),
     abzuege: a.abzuege + (+(A && A.abzuege) || 0),
     auszahlung: a.auszahlung + (+(A && A.auszahlung) || 0),
     rundung: a.rundung + (+(A && A.rundung) || 0),
     mitarbeiter: a.mitarbeiter + 1,
   }), { count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, ausfallMin: 0,
-    katStunden: 0, katBetrag: 0, vmaTage: 0, vma: 0, abzuege: 0, auszahlung: 0, rundung: 0, mitarbeiter: 0 });
+    katStunden: 0, katBetrag: 0, vmaTage: 0, vma: 0, mindestTage: 0, mindest: 0, abzuege: 0, auszahlung: 0, rundung: 0, mitarbeiter: 0 });
   // Une seule autorité par centime (Q49) : le total à virer est la SOMME des
   // virements, jamais un second arrondi du total.
   s.abzuege = rund2(s.abzuege); s.auszahlung = rund2(s.auszahlung);
-  s.rundung = rund2(s.rundung);
+  s.rundung = rund2(s.rundung); if (!s.mindest && !s.mindestTage) { delete s.mindest; delete s.mindestTage; } // règle datée : aucune trace avant son Stichtag
   s.bruttoGerundet = rundeBetrag(s.brutto, (res && res.rundung) || "none");
   // `mitAbzuegen` n'est pas toujours passé (une porte peut recevoir un `res`
   // nu). Alors AUCUNE ligne ne porte d'Auszahlung, et le total n'en invente
@@ -1517,6 +1542,11 @@ export function datevZeilen(res, sd, { istFrei = null } = {}) {
         lohnart: A.vmaLohnart || VMA_LOHNART, bezeichnung: VMA_BEZEICHNUNG,
         stunden: 0, tage: +A.vmaTage || 0, betrag: rund2(A.vma) });
     }
+    // 22.10, ordre de Wilfrid (15 h 05) — LE PLANCHER DE 8 H : l'Aufstockung sort sous sa propre Lohnart (1006), heures de la ligne = minutes ajoutées ; la somme des lignes reste le Brutto, aucune ligne à 0 € (n°224).
+    if (A.mindest) {
+      zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: A.mindestLohnart || MINDEST_LOHNART,
+        bezeichnung: MINDEST_BEZEICHNUNG, stunden: +h2(A.mindestMin || 0), tage: +A.mindestTage || 0, betrag: rund2(A.mindest) });
+    }
     // n°113 — la retenue part chez le Steuerberater avec le reste, sous une
     // Lohnart à elle (2000, stable) et en NÉGATIF : c'est un montant qu'on
     // retire, et un export qui ne le dit pas fait virer le brut entier.
@@ -1527,21 +1557,16 @@ export function datevZeilen(res, sd, { istFrei = null } = {}) {
     //  « LOHNART 2000 UNIQUE AU DATEV — UNE LIGNE, DOCTRINE n°113 TIENT ;
     //  LE CAHIER SE CORRIGE » (docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-26-2026-09-05.md).
     //
-    //  Le cahier de S52 réclame « 2 postes 2000, deux transactions, deux
-    //  motifs, jamais fondues en une », et une passe du 05.09 avait câblé
-    //  cette forme ici : un homme portant plusieurs retenues sortait une
-    //  ligne 2000 PAR retenue. C'est précisément la question que Wilfrid
-    //  avait déjà tranchée le matin même, sur S30, dans l'autre sens — et
-    //  une décision prime le cahier. Le fichier du Steuerberater retrouve
-    //  donc EXACTEMENT sa forme du n°113 : une seule ligne 2000 par homme
-    //  et par mois, portant la SOMME retenue, sous son libellé stable.
+    //  Le cahier de S52 réclamait « 2 postes 2000, deux transactions, deux
+    //  motifs, jamais fondus en un » ; Wilfrid avait tranché l'inverse le
+    //  matin même (S30), et une décision prime le cahier : UNE ligne 2000
+    //  par homme et par mois, la SOMME retenue, sous son libellé stable
+    //  (forme exacte du n°113).
     //
-    //  RIEN N'EST PERDU POUR AUTANT — le détail des décisions (deux montants,
-    //  deux motifs signés à leur porte) continue de voyager sur la ligne du
-    //  mois (`abzugPositionen`, posé par `mitAbzuegen`) et se lit dans la
-    //  colonne Abzüge du Lohn-Monat. C'est l'ÉCRAN qui montre les deux
-    //  décisions à l'homme qui en conteste une ; le FICHIER comptable garde
-    //  la ligne unique que le Steuerberater relit depuis le n°113.
+    //  Rien n'est perdu : le détail (montants, motifs signés à leur porte)
+    //  voyage sur la ligne du mois (`abzugPositionen`, posé par `mitAbzuegen`)
+    //  et se lit dans la colonne Abzüge du Lohn-Monat — l'ÉCRAN montre les
+    //  décisions, le FICHIER comptable garde la ligne unique.
     // ------------------------------------------------------------
     if (A.abzuege) {
       zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat,
@@ -1688,4 +1713,148 @@ export function csvVerlauf(verlauf, { istFreiMonat = null } = {}) {
     rund2(S.abzuege || 0).toFixed(2),
     rund2(S.auszahlung != null ? S.auszahlung : S.brutto).toFixed(2)].join(";") + fg + "\n";
   return out;
+}
+
+// ============================================================
+//  22.10.2026 · ORDRE DE WILFRID (15 h 05) — LE PLANCHER DE 8 H, PAR JOURNÉE.
+//
+//  L'arithmétique d'une journée vit dans `lib/lohn.js#mindestAufstockung`
+//  (comme `vmaTagesSatz`) ; ICI vit le REGROUPEMENT par jour et la carte des
+//  SONDERFAELLE — le réglage manuel que l'ordre exige (« on doit avoir un
+//  reglage manuel pour manuellement parametrer les sonderfall »). La carte
+//  (`state:lohnsonderfall`, porte `sonderfallRepository`, sonderfall.js) se
+//  passe en argument ; sans argument, le drapeau de module posé par l'écran
+//  répond — le MÊME motif que `setPausenregel` (lib/lohn.js) et
+//  `setAusfallBezahltZuschlaege` (n°233) : tous les consommateurs qui n'ont
+//  pas la carte en main lisent la même vérité, aucun lecteur ne diverge.
+// ============================================================
+let LOHN_SONDERFAELLE = null;
+/** Posé par l'écran/le chargement quand `state:lohnsonderfall` est lu. */
+export function setLohnSonderfaelle(karte) {
+  LOHN_SONDERFAELLE = karte && typeof karte === "object" ? karte : null;
+}
+/** La clé d'un Sonderfall : l'identité de la paie (n°321, `namensSchluessel`)
+ *  et le jour ISO — une seule fabrique, jamais recopiée. */
+export const lohnSonderfallKey = (name, tagIso) => `${namensSchluessel(name)}|${String(tagIso || "").slice(0, 10)}`;
+/** L'entrée Sonderfall d'un homme et d'un jour — `null` sans entrée. `karte`
+ *  non passée (`undefined`) = le drapeau de module ; `null` explicite = « pas
+ *  de carte », donc aucun Sonderfall. */
+export function lohnSonderfall(name, tagIso, karte = undefined) {
+  const k = karte === undefined ? LOHN_SONDERFAELLE : karte;
+  if (!k || typeof k !== "object") return null;
+  const e = k[lohnSonderfallKey(name, tagIso)];
+  return e || null;
+}
+/** Le plancher d'un LOT de lignes de paie `[{ date, L }]` (celles d'UN homme,
+ *  déjà filtrées par `zaehltMit`) : groupe par jour ISO, demande
+ *  `mindestAufstockung` pour chaque journée, saute les Sonderfaelle. Rend
+ *  `{ tage: [{tag, minuten, satz, eur}], minuten, eur, sonder }` — `eur`
+ *  EXACT, l'arrondi tombe une fois sur la ligne du mois (n°230). */
+export function mindestJeTag(rows, { name = "", sonderfaelle = undefined } = {}) {
+  const jeTag = {};
+  for (const r of rows || []) {
+    const L = r && r.L; if (!L) continue;
+    // `date` arrive en Date (la paie) ou déjà en jour ISO (le Nachweis) — les
+    // deux formes légitimes, comme `tagIsoVon` (zeitbefund/leser.js).
+    const roh = r.date instanceof Date ? isoDay(r.date) : String(r.date || "").slice(0, 10);
+    const tag = /^\d{4}-\d{2}-\d{2}$/.test(roh) ? roh : ""; if (!tag) continue;
+    (jeTag[tag] || (jeTag[tag] = [])).push({ netMin: +L.netMin || 0, rate: +L.rate || 0 });
+  }
+  const tage = []; let minuten = 0, eur = 0, sonder = 0;
+  for (const tag of Object.keys(jeTag).sort()) {
+    // Le plancher est DATÉ (MINDEST_PFLICHT_AB) : une journée d'avant l'ordre
+    // garde la paie d'avant — un mois déjà payé ne se réécrit pas.
+    if (tag < MINDEST_PFLICHT_AB) continue;
+    if (lohnSonderfall(name, tag, sonderfaelle)) { sonder += 1; continue; }
+    const a = mindestAufstockung(jeTag[tag]);
+    if (!a) continue;
+    tage.push({ tag, ...a });
+    minuten += a.minuten; eur += a.eur;
+  }
+  return { tage, minuten, eur, sonder };
+}
+
+// ============================================================
+//  22.10.2026 · A17, EXIGENCE (2) — « TOUS LES COÛTS REMONTENT » :
+//  LE COÛT SALARIAL PAR BAUSTELLE ET PÉRIODE, DEPUIS LE CALCUL CENTRAL.
+//
+//  Règle de Wilfrid (CONSIGNES-SIM5.md §0 bis, 21 h 12) : « la somme des
+//  coûts par Baustelle = la somme des paies + frais sur la période » — le
+//  banc de rapprochement du lot A doit LIRE ce chiffre, pas le recalculer.
+//  Cette fonction est donc UNE PROJECTION de `berechneLohnMonat` : les MÊMES
+//  arbitres (`zaehltMit`, `lohnEinsatz` — donc la carte des Zeitbefunde et
+//  les heures CONSTATÉES, n°275 —, `mindestJeTag`, `kategorienLohn`), le
+//  même euro par Einsatz, GROUPÉ par `e.baustelle` au lieu de l'être par
+//  homme. Aucun second calcul : si la paie change, ce chiffre change avec
+//  elle, par construction.
+//
+//  CE QUI N'A PAS DE CHANTIER NE DISPARAÎT PAS ET N'EST PAS RÉPARTI EN
+//  SILENCE : les absences payées (kategorien, décision 29/n°277 — une
+//  absence n'a pas de Baustelle) et le plancher 8 h (volet 4 : l'Aufstockung
+//  n'est PAS attribuée par chantier tant que Wilfrid n'a pas tranché)
+//  sortent dans des SEAUX NOMMÉS (`ohneBaustelle`), et `summe.gesamt` =
+//  Σ Baustellen + seaux — le rapprochement se ferme sans trou ni doublon.
+//
+//  L'ARRONDI suit le n°230 : les euros par Einsatz s'accumulent EXACTS,
+//  chaque ligne PUBLIÉE (un chantier, un seau) passe UNE fois par
+//  `geldLinie` — exactement la discipline de la ligne de paie d'un homme.
+//
+//  `kategorienJeMa` : la coupe du mois de l'appelant (même contrat que
+//  `berechneLohnMonat`) ; une journée datée HORS période est écartée ici,
+//  pour qu'une période d'un mois dans une coupe plus large ne compte pas
+//  l'absence d'un autre mois.
+// ============================================================
+export function lohnkostenJeBaustelle({ einsaetze = [], sd, konfig = null, ist = {}, befund = null,
+  vonMonat = null, bisMonat = null, statusMap = null, kategorienJeMa = null, sonderfaelle = undefined } = {}) {
+  const K = normLohnKonfig(konfig);
+  const karte = karteOder(befund, { ist });
+  const inPeriode = (m) => (!vonMonat || m >= vonMonat) && (!bisMonat || m <= bisMonat);
+  const baustellen = {};
+  const jeMann = {}; // clé n°321 (namensSchluessel) → { name, rows } pour le plancher
+  for (const e of einsaetze) {
+    if (!e || !e.date) continue;
+    if (!inPeriode(monthKey(e.date))) continue;
+    if (!zaehltMit(e, K, statusMap)) continue;
+    const L = lohnEinsatz(sd, K, e, karte.istFuer(e));
+    const b = String(e.baustelle == null ? "" : e.baustelle).trim() || "(ohne Baustelle)";
+    const g = baustellen[b] || (baustellen[b] = { baustelle: b, count: 0, minuten: 0, grund: 0, zuschlagSum: 0, zuschlaege: {}, gesamt: 0 });
+    g.count += 1; g.minuten += L.netMin; g.grund += L.grund; g.zuschlagSum += L.zuschlaege.sum;
+    for (const z of L.zuschlaege.list || []) {
+      const zz = g.zuschlaege[z.name] || (g.zuschlaege[z.name] = { name: z.name, lohnart: z.lohnart, h: 0, eur: 0 });
+      if (zz.lohnart == null && z.lohnart != null) zz.lohnart = z.lohnart;
+      zz.h += z.h; zz.eur += z.eur;
+    }
+    const k = namensSchluessel(e.name);
+    const A = jeMann[k] || (jeMann[k] = { name: e.name, rows: [] });
+    A.rows.push({ ...e, L });
+  }
+  // le seau du plancher — par homme, la MÊME porte datée que la paie
+  let mindest = 0, mindestMin = 0, mindestTage = 0;
+  for (const A of Object.values(jeMann)) {
+    const mi = mindestJeTag(A.rows, { name: A.name, sonderfaelle });
+    if (mi.tage.length) { mindest += geldLinie(mi.eur); mindestMin += mi.minuten; mindestTage += mi.tage.length; }
+  }
+  // le seau des absences payées — la MÊME porte (lohnStamm + kategorienLohn)
+  let kategorien = 0, kategorienStunden = 0;
+  if (kategorienJeMa instanceof Map) {
+    const imZeitraum = (x) => !x.datum || inPeriode(String(x.datum).slice(0, 7));
+    for (const [name, kats] of kategorienJeMa) {
+      const st = lohnStamm(sd || {}, name);
+      const kl = kategorienLohn((st && st.sd) || sd, (st && st.ma) || { name }, (kats || []).filter((x) => x && imZeitraum(x)));
+      kategorien += geldLinie(kl.betrag); kategorienStunden += kl.stunden;
+    }
+  }
+  let summeBaustellen = 0;
+  for (const g of Object.values(baustellen)) {
+    for (const z of Object.values(g.zuschlaege)) z.eur = geldLinie(z.eur);
+    g.grund = geldLinie(g.grund);
+    g.zuschlagSum = geldLinie(Object.values(g.zuschlaege).reduce((s, z) => s + z.eur, 0));
+    g.gesamt = geldLinie(g.grund + g.zuschlagSum);
+    summeBaustellen += g.gesamt;
+  }
+  const ohneBaustelle = { mindest: geldLinie(mindest), mindestMin, mindestTage,
+    kategorien: geldLinie(kategorien), kategorienStunden };
+  return { vonMonat, bisMonat, baustellen, ohneBaustelle,
+    summe: { baustellen: geldLinie(summeBaustellen),
+      gesamt: geldLinie(summeBaustellen + ohneBaustelle.mindest + ohneBaustelle.kategorien) } };
 }

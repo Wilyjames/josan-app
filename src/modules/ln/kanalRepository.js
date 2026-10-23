@@ -12,7 +12,7 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { baueNachricht, sakraKanalMitglieder } from "./kanal.js";
+import { baueNachricht, nachrichtZiele, sakraKanalMitglieder } from "./kanal.js";
 
 export const SAKRA_KANAL_KEY = "state:sakrakanal";
 export const KANAL_QK = ["ln", "sakrakanal"];
@@ -24,6 +24,21 @@ function invalidate() {
   try { queryClient.invalidateQueries({ queryKey: KANAL_QK }); } catch { /* hors React */ }
 }
 
+/** Empreinte des pieces d'un message — l'identite d'un fichier, pas son rang.
+ *  Trie : le meme lot joint dans un autre ordre reste le meme lot. */
+function dateienSchluessel(m) {
+  return ((m && m.dateien) || [])
+    .map((d) => String((d && (d.fileId || d.id || d.fname || d.name)) || d || ""))
+    .sort().join("|");
+}
+
+/** Empreinte des destinataires — [] (tout le canal) et une personne nommee
+ *  ne sont jamais la meme adresse. */
+function zielSchluessel(m) {
+  return nachrichtZiele(m)
+    .map((z) => String((z && (z.id || z.name)) || "")).sort().join("|");
+}
+
 const _kanalRepositoryRoh = {
   async list() { return sGet(SAKRA_KANAL_KEY, { messages: [] }); },
 
@@ -31,19 +46,54 @@ const _kanalRepositoryRoh = {
    *  destinataire(s) — `an` accepte une personne OU une liste —, pièces
    *  (`dateien`, plusieurs), rattachement Schicht (`schichtRef`) ou Baustelle
    *  (`baustelleRef`) — tout est archivé et tracé, avec date+heure. */
-  async senden({ text, vonName, vonRolle, vonId, an = null, dateien = [], schichtRef = null, baustelleRef = null }) {
+  async senden({ text, vonName, vonRolle, vonId, an = null, dateien = [], schichtRef = null,
+    baustelleRef = null, clientRequestId = null }) {
     const t = String(text || "").trim();
     if (!t && !(dateien || []).length)
       return { store: await sGet(SAKRA_KANAL_KEY, { messages: [] }), leer: true };
     const store = await sGet(SAKRA_KANAL_KEY, { messages: [] });
-    const msg = baueNachricht({ text: t, vonName, vonRolle, vonId, an, dateien, schichtRef, baustelleRef });
+    // 16.10.2026 (BUGS-947 · Gate Sweep ⑧, constat hors liste) — LE MÊME ENVOI
+    // REJOUÉ N'EST PAS UNE SECONDE PAROLE. Le garde du doigt qui glisse, juste
+    // dessous, ne regarde que le DERNIER message et quatre secondes : un envoi
+    // lent (la porte répond au bout de dix secondes, le champ garde la phrase
+    // depuis S157-6 et le bouton reste cliquable) ou un autre membre qui poste
+    // entre les deux coups le font passer. La clef du geste, frappée par
+    // l'écran et portée dans la charge — l'idiome de la maison, celui de
+    // `lnManagementRepository.lnHochladen` — tranche SANS horloge et sans
+    // regarder le rang du message. Un appelant qui n'en envoie pas garde
+    // exactement le comportement d'hier.
+    const ruf = String(clientRequestId || "").trim() || null;
+    if (ruf) {
+      const schon = ((store && store.messages) || []).find((m) => m && m.clientRequestId === ruf);
+      if (schon) return { store, msg: schon, doppelt: true };
+    }
+    const msg = { ...baueNachricht({ text: t, vonName, vonRolle, vonId, an, dateien, schichtRef, baustelleRef }),
+      ...(ruf ? { clientRequestId: ruf } : {}) };
     // 17.09.2026 (Gate Sweep ⑦) — LE DOUBLE CLIC NE POSTE PAS DEUX FOIS. Le
     // même auteur, le même texte, à quelques secondes : c'est un doigt qui a
     // glissé, pas une seconde parole. On rend le message déjà posté.
-    const letzte = ((store && store.messages) || []).slice(-1)[0];
-    const zwilling = letzte && letzte.text === t && (letzte.vonId || null) === (vonId || null)
-      && Date.now() - Date.parse(letzte.ts || 0) < 4000;
-    if (zwilling) return { store, msg: letzte, doppelt: true };
+    // 16.10.2026 (BUGS-947 S158-5) — MAIS UN JUMEAU SE RECONNAIT AUSSI A SES
+    // PIECES ET A SES DESTINATAIRES. Le texte seul ne suffisait pas : deux
+    // messages sans texte, chacun avec sa piece (le cas le plus courant du
+    // canal : on poste des photos), portaient le meme `t` vide et le second
+    // disparaissait sans un mot. Le meme texte envoye d'abord a une personne
+    // puis a une autre, dans les quatre secondes, se perdait de la meme
+    // facon. On compare donc les trois choses qui font la parole : ce qui est
+    // dit, ce qui est joint, et a qui on parle.
+    // 17.10.2026 (BUGS-947 · train 4) — ET LE JUMEAU NE SE CHERCHE PLUS AU
+    // DERNIER RANG. Un membre qui poste entre les deux coups du meme doigt
+    // cachait le jumeau : la parole d'a cote changeait le RANG, pas la parole.
+    // La fenetre reste celle que la maison a choisie (quatre secondes) ; on
+    // cherche desormais dans TOUT le fil, au contenu — ce qui est dit, ce qui
+    // est joint, a qui on parle, par qui —, en sautant les envois a clef : la
+    // clef tranche deja plus haut, et deux clefs sont deux paroles voulues.
+    const jetztMs = Date.now();
+    const zwilling = ((store && store.messages) || []).find((m) => m && !m.clientRequestId
+      && m.text === t && (m.vonId || null) === (vonId || null)
+      && jetztMs - Date.parse(m.ts || 0) < 4000
+      && dateienSchluessel(m) === dateienSchluessel(msg)
+      && zielSchluessel(m) === zielSchluessel(msg));
+    if (zwilling) return { store, msg: zwilling, doppelt: true };
     const messages = [...((store && store.messages) || []), msg].slice(-KANAL_MAX);
     const neu = { ...store, messages };
     await sSet(SAKRA_KANAL_KEY, neu);
@@ -122,8 +172,16 @@ export const kanalRepository = seriellesRepository(SAKRA_KANAL_KEY, _kanalReposi
 //  deux Sakras répondent, la Geschäftsführung appuie. Idempotent (ne seed
 //  qu'une fois, repérable au flag `demo` du 1er message).
 // ============================================================
-export function seedeDemoSakraKanal(data) {
-  const store = sGet(SAKRA_KANAL_KEY, { messages: [] });
+// 16.10.2026 · BUGS-947 / partie C JOSAN-V2-L05 — LE SEED DE DEMONSTRATION
+// EFFACAIT LE CANAL. `sGet` rend une promesse : `store` etait un objet
+// Promise, `Array.isArray(store.messages)` valait faux — donc la garde
+// d'idempotence ne voyait JAMAIS le flag `demo` — et `(s && s.messages) || []`
+// rendait la liste vide. Chaque appel du seed reecrivait donc le magasin avec
+// les quatre seuls messages de demonstration : tout le fil etait perdu. La
+// fonction est desormais asynchrone ; ses appelants ne lisent pas sa valeur,
+// et le rendu de la promesse ne change donc rien chez eux.
+export async function seedeDemoSakraKanal(data) {
+  const store = await sGet(SAKRA_KANAL_KEY, { messages: [] });
   const apply = (s) => {
     if (s && Array.isArray(s.messages) && s.messages.some((m) => m.demo)) return s; // déjà semé
     const sakras = sakraNamenAus(data);
@@ -144,7 +202,7 @@ export function seedeDemoSakraKanal(data) {
     return { ...(s || {}), messages: [...((s && s.messages) || []), ...messages] };
   };
   const neu = apply(store);
-  if (neu !== store) sSet(SAKRA_KANAL_KEY, neu);
+  if (neu !== store) await sSet(SAKRA_KANAL_KEY, neu);
   invalidate();
   return neu;
 }

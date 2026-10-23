@@ -9,7 +9,7 @@ import { torWache } from "../../lib/torwache.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { isoDay } from "../../lib/dates.js";
+import { berlinTag } from "../../lib/dates.js";
 import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler, fuehrerscheinPruefen } from "./logic.js";
 // La règle du TÜV vit chez le Fuhrpark : on l'importe, on ne la recopie pas.
 import { fahrzeugNutzungssperre } from "../fuhrpark/logic.js";
@@ -159,7 +159,14 @@ const _roh = {
     if (!f) throw new Error("Fahrt nicht gefunden.");
     const neu = { ...f, ...patch, id: f.id, mitfahrer: f.mitfahrer };
     // 17.09.2026 (Gate Sweep ④) — on ne retouche pas une Fahrt d'un mois payé.
+    // BUGS-947 : L ANCIENNE ET LA NOUVELLE DATE. La garde ne lisait que
+    // `f.datum` : un patch portant `datum` faisait donc ENTRER une Fahrt dans
+    // un mois deja ferme — le mois clos n etait protege que contre les
+    // retouches de ce qu il contenait deja, pas contre ce qu on y poussait.
+    // Une garde de mois cloture se pose sur les deux bouts du deplacement.
     await monatSperrePruefen(f.datum, "Fahrt ändern");
+    if (patch && patch.datum && patch.datum !== f.datum)
+      await monatSperrePruefen(patch.datum, "Fahrt in diesen Monat verschieben");
     // Le rôle/droit est un PARAMÈTRE du contrôle, pas une donnée de la Fahrt —
     // exactement comme `fahrzeuge`/`fuehrerscheine` juste en dessous.
     delete neu.rolle;
@@ -520,7 +527,7 @@ export const fahrgemeinschaftRepository = seriellesRepository(FAHRG_KEY, _roh,
 //  (Bloc 25). Sans ça, le menu Fahrgemeinschaft était VIDE au banc.
 // ============================================================
 export async function seedeDemoFahrgemeinschaft(jetztD = new Date()) {
-  const iso = (t) => isoDay(new Date(jetztD.getTime() + t * 86400000));
+  const iso = (t) => berlinTag(new Date(jetztD.getTime() + t * 86400000));
   await sSet(FAHRG_KEY, { fahrten: [
     { id: "fg-speyer", datum: iso(0), baustelle: "Speyer Bf",
       abfahrtOrt: "Lager Groß-Gerau", abfahrtZeit: "05:45", zielOrt: "Speyer Bf, Bahnhofstr. 1",
@@ -561,6 +568,23 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { slugig, fgAbgelehntGlockenId, fgAbgelehntGlockenIds, fgProblemGlockenId,
   fgFahrzeugGlockenId, fgMeldungGlockenId, fgProblemGlockenIds } from "./glocken.js";
 import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs } from "./logic.js";
+
+// ------------------------------------------------------------
+//  BUGS-947 · 16.10.2026 — LE JOUR D UN EINSATZ EST CELUI DE BERLIN.
+//
+//  `lib/dates.js#isoDay` lit `getFullYear`/`getMonth`/`getDate`, donc
+//  l horloge DU POSTE. Un jour du plan est stocke a minuit UTC : a l ouest de
+//  Greenwich il se relit comme la VEILLE. Mesure, sous
+//  TZ=America/Los_Angeles : `isoDay(dayDate("2026-08-10T00:00:00.000Z", 0))`
+//  rend « 2026-08-09 », donc AUCUN Einsatz du lundi ne correspondait plus au
+//  jour demande — `planVorschlaege` rendait zero suggestion, et trois clauses
+//  de `erkennung.test.js` (plus une de n°477) tombaient sur la base intacte.
+//
+//  La racine vit dans `lib/dates.js`, hors du perimetre de ce lot : elle est
+//  routee a la coordination (un seul mot y suffit — `isoDay` doit rendre
+//  `berlinTag(d)`, que le meme fichier exporte deja). En attendant, CE module
+//  nomme son fuseau : etalon n°252, l entreprise decide, pas le navigateur.
+// ------------------------------------------------------------
 
 export const FAHRG_VORSCHLAG_KEY = "state:fahrgemeinschaft_vorschlaege";
 export const FAHRGN_KEY = "state:fahrgemeinschaften";
@@ -738,16 +762,25 @@ const _fahrgemeinschaften = {
         throw new Error("Nicht mehr aktuell: " + offen.map((x) => x.text).join(" · "));
     }
     const alt = await _fahrgemeinschaften.liste();
-    // Règles 9/10 : personne dans deux FG confirmées de la même journée.
-    pruefeKollision(alt, fg, null);
     // 17.09.2026 (Gate Sweep ⑦) — LE SECOND CLIC NE CONFIRME PAS DEUX FOIS.
     // `bestaetigen` fabrique une NOUVELLE pièce à chaque appel (`id: rid()`) :
     // deux clics sur « bestätigen » faisaient deux Fahrgemeinschaften pour le
     // même Vorschlag, deux lignes de Verlauf et deux volées de cloches.
+    //
+    // BUGS-947 : ET ELLE PASSE DEVANT LA COLLISION. L idempotence vivait
+    // APRES `pruefeKollision` — or la piece posee par le PREMIER clic est
+    // precisement une FG confirmee du meme jour avec le meme equipage : le
+    // second clic levait donc « Schon in einer bestätigten Fahrgemeinschaft »
+    // au lieu de rendre la confirmation deja posee. Un geste idempotent rend
+    // son acte, il ne crie pas. Meme ordre que `kraftstoff#einreichen`, ou la
+    // garde est arrivee APRES l idempotence a dessein : un rejeu n a rien de
+    // neuf a juger.
     const schonBestaetigt = fg.id
       ? alt.find((x) => x && x.quelleVorschlagId === fg.id && x.status === "Bestätigt")
       : null;
     if (schonBestaetigt) return schonBestaetigt;
+    // Règles 9/10 : personne dans deux FG confirmées de la même journée.
+    pruefeKollision(alt, fg, null);
     await monatSperrePruefen(fg.datum, "Fahrgemeinschaft bestätigen");
     // §12 : le dossier VALIDÉ ne transporte AUCUNE adresse privée — le
     // Treffpunkt suffit à tous. Seule la source du départ (wohnort/
@@ -810,8 +843,24 @@ const _fahrgemeinschaften = {
     const fg = alt.find((x) => x.id === id);
     if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
     await monatSperrePruefen(fg.datum, "Fahrgemeinschaft ändern");
+    // BUGS-947 S133-7 : la garde ne lisait que `fg.datum`. Un `patch.datum`
+    // deplacait donc la Fahrgemeinschaft DANS un mois ferme, avec son economie
+    // et ses cloches. Les deux bouts du deplacement se jugent.
+    if (patch && patch.datum && patch.datum !== fg.datum)
+      await monatSperrePruefen(patch.datum, "Fahrgemeinschaft in diesen Monat verschieben");
     const neu = { ...fg, ...patch, id: fg.id };
     delete neu.fahrzeuge;
+    // 18.10.2026 · train 4 (famille Q20/K1690) — UN PATCH QUI NE CHANGE RIEN
+    // N'EST PAS UNE MODIFICATION : le rejeu du même ✎ (double clic, F5)
+    // réécrivait la FG à l'identique, laissait une ligne « geaendert » qui ne
+    // change rien, et RE-SONNAIT tout l'équipage (conducteur, passagers,
+    // Einsatzleitung, Fuhrpark — mesuré : 4 cloches par rejeu, course 2).
+    // La pièce est rendue telle qu'elle est, rien ne part.
+    {
+      const felder = Object.keys(patch || {}).filter((k) => k !== "fahrzeuge");
+      const gleich = felder.every((k) => JSON.stringify(fg[k] ?? null) === JSON.stringify(neu[k] ?? null));
+      if (gleich) return { ...fg, unveraendert: true };
+    }
     const fehler = fgFehler(neu);
     if (fehler) throw new Error(fehler);
     if (patch && "fahrzeugId" in patch) fahrzeugPruefen(neu.fahrzeugId, patch.fahrzeuge);
@@ -1108,6 +1157,17 @@ const _fahrgemeinschaften = {
     const fg = alt.find((x) => x.id === id);
     if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
     await monatSperrePruefen(fg.datum, "Status setzen");
+    // ============================================================
+    //  BUGS-947 S133-4 — UN REFUS NE SE LEVE QUE PAR SA PORTE.
+    //
+    //  `statusSetzen` acceptait « Bestätigt » sans regarder d ou l on vient.
+    //  Une Fahrgemeinschaft REFUSEE pouvait donc ressusciter ici, sans motif,
+    //  en gardant son `ablehnGrund` — un equipage confirme qui porte encore
+    //  la raison pour laquelle on l avait refuse. `ablehnungAufheben` existe
+    //  pour cela : elle exige un motif, efface le refus et le trace.
+    // ============================================================
+    if (status === "Bestätigt" && fg.status === "Abgelehnt")
+      throw new Error("Ein abgelehnter Vorschlag wird über „Ablehnung aufheben“ zurückgeholt — mit Grund.");
     // revenir en « Bestätigt » rejoue les règles 9/10 — le monde a pu changer.
     if (status === "Bestätigt") pruefeKollision(alt, fg, id);
     const neu = { ...fg, status };
@@ -1128,6 +1188,13 @@ const _fahrgemeinschaften = {
     // d'économie réelle — l'écran fournit le statut de la Schicht.
     if (ja && schichtStatus != null && !fgWirksam({ ...fg, status: "Bestätigt" }, schichtStatus))
       throw new Error(`Schicht ist „${schichtStatus}" — ohne gefahrene Fahrt keine reale Ersparnis (§15).`);
+    // BUGS-947 : LE MOIS CLOS, ICI AUSSI. Ce geste fait passer une economie
+    // ESTIMEE en economie REELLE dans la Statistik ; c est un chiffre du mois,
+    // comme les autres. Toutes ses voisines portaient la garde
+    // (`statusSetzen`, `empfangBestaetigen`, `aendern`), celle-ci non : on
+    // pouvait donc encore ecrire — ou reprendre — l economie d un mois deja
+    // arrete, et le mois arrete ne disait plus la meme chose qu avant.
+    await monatSperrePruefen(fg.datum, ja ? "Als durchgeführt markieren" : "Durchführung zurücknehmen");
     const neu = { ...fg, durchgefuehrt: !!ja };
     await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft",
@@ -1229,7 +1296,30 @@ const _fahrgemeinschaften = {
     if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
     const wer = maId || norm2(name);
     if (!wer) throw new Error("Wer sagt ab?");
+    // ============================================================
+    //  BUGS-947 S133-5 — ON NE DECOMMANDE QUE POUR SOI.
+    //
+    //  Aucun controle d appartenance : n importe quel `maId` ou nom faisait
+    //  passer la Fahrgemeinschaft en « Problem » et y ecrivait une absage au
+    //  nom de quelqu un qui n en fait pas partie. L equipage recevait
+    //  l annonce qu un inconnu « ne peut pas venir », la planification
+    //  reorganisait une voiture pour rien, et la fiche portait un refus
+    //  attribue a un homme qui n avait rien dit.
+    // ============================================================
+    const dabei = [fg.fahrer, ...(fg.mitfahrer || [])].some((p) => p
+      && ((maId && p.maId && p.maId === maId) || (clean(name) && gleicherName(p.name, name))));
+    if (!dabei) throw new Error("Diese Person fährt in dieser Fahrgemeinschaft nicht mit.");
     await monatSperrePruefen(fg.datum, "Mitfahrt absagen");
+    // 18.10.2026 · train 4 — LA MÊME ABSAGE NE SONNE PAS DEUX FOIS. Le rejeu
+    // (double clic, F5) de l'absage déjà posée — même homme, même motif, le
+    // statut déjà « Problem », l'engagement déjà levé — rendait cinq avis de
+    // plus à l'équipage (mesuré au banc : 412 → 417) et réécrivait l'horodatage
+    // de l'absage. La pièce porte déjà la décision : on la rend telle quelle.
+    // Un motif DIFFÉRENT est un acte neuf, il s'écrit. Et le verrou du mois a
+    // parlé d'abord, comme partout depuis ce matin.
+    const schon = (fg.absagen || {})[wer];
+    if (schon && schon.grund === clean(grund) && fg.status === "Problem"
+      && !(fg.empfangen || {})[wer]) return fg;
     const empfangen = { ...(fg.empfangen || {}) };
     delete empfangen[wer];
     const neu = { ...fg, status: "Problem", empfangen,
@@ -1257,7 +1347,16 @@ const _fahrgemeinschaften = {
    *  l'annulation elle-même. */
   async stornoKaskade({ datum, baustelle, eintraege = [] }, akteur) {
     const alt = await _fahrgemeinschaften.liste();
-    const betroffen = stornoBetroffeneFgs({ fahrgemeinschaften: alt, datum, baustelle, eintraege });
+    const roh = stornoBetroffeneFgs({ fahrgemeinschaften: alt, datum, baustelle, eintraege });
+    // BUGS-947 S133-6 : la cascade ne consultait AUCUNE garde de mois — elle
+    // reecrivait donc le statut de Fahrgemeinschaften d un mois arrete. Elle
+    // est best-effort et jamais bloquante : on ne LEVE pas, on ECARTE le mois
+    // ferme. Ce qu il contient reste tel qu il a ete arrete.
+    const betroffen = [];
+    for (const b of roh) {
+      if (await monatGeschlossen(b.fg && b.fg.datum)) continue;
+      betroffen.push(b);
+    }
     if (!betroffen.length) return [];
     const wirkungVon = new Map(betroffen.map((b) => [b.fg.id, b]));
     const neu = alt.map((fg) => {
@@ -1472,6 +1571,12 @@ const _probleme = {
     const alt = await _probleme.liste();
     const p = alt.find((x) => x.id === id);
     if (!p) throw new Error("Problem nicht gefunden.");
+    // 17.10.2026 (BUGS-947 · train 4, D1) — UN CAS DEJA CLARIFIE NE SE
+    // CLARIFIE PAS DEUX FOIS : meme regle que `wiederOeffnen` juste dessous
+    // (« idempotent — pas de trace pour un non-geste »). Le second clic ne
+    // repousse pas `geklaertAm`, ne retrace pas, ne retire pas des cloches
+    // deja parties.
+    if (p.status === "geklaert") return true;
     await sSet(FAHRG_PROBLEM_KEY, { probleme: alt.map((x) => (x.id === id ? { ...x, status: "geklaert", geklaertAm: new Date().toISOString() } : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "problem_geklaert", akteur,
       grund: grund || null, ref: p.fgId, details: { typ: p.typ } });

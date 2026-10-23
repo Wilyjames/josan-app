@@ -50,6 +50,27 @@ export function nachweisDateiName(dossier) {
 }
 
 /**
+ *  17.10.2026, Wilfrid : « n'a le droit de figurer en bas du Baustellenkasten
+ *  que le Leistungsnachweis VOLLSTÄNDIG qui a été zugeordnet par le
+ *  LN-Manager. » Vollständig au sens du concept §4 (la complétude suit le
+ *  contrat du modèle, obligations papier comprises) : la preuve est là —
+ *   · la feuille signée est REVENUE au manager (`rueckmeldung`), ou
+ *   · le papier signé est reçu (`nachweise.papier` : scan, retour, flux
+ *     classique téléversé), ou
+ *   · le modèle est entièrement signé DANS L'APP et ne porte aucune
+ *     obligation papier (`vollstaendigImApp`, `papierZonen` vide).
+ *  Un brouillon, un envoyé sans retour, une zone ouverte : pas au pied.
+ */
+export function istVollstaendig(d) {
+  if (!d) return false;
+  if (d.rueckmeldung) return true;
+  if (d.nachweise && d.nachweise.papier) return true;
+  const v = d.nachweise && d.nachweise.vollstaendigkeit;
+  return !!(d.nachweise && d.nachweise.digital && v && v.gemessen
+    && v.vollstaendigImApp && !(v.papierZonen || []).length);
+}
+
+/**
  *  LES LN D'UN KASTEN. Un dossier appartient au Kasten
  *   · quand sa Zuordnung NOMME ce Kasten (`<wtag>|<bi>`), ou
  *   · quand il porte une A-Nr de ce Kasten ET que sa période touche la
@@ -58,16 +79,33 @@ export function nachweisDateiName(dossier) {
  *     disparaître du pied de son chantier pour autant.
  *  Seuls les dossiers ZUGEORDNET comptent (« lorsque le LN est déjà
  *  zugeordnet ») : un LN sans chantier ni période confirmée reste au Postfach.
+ *
+ *  17.10.2026, Wilfrid : « am Ende ce qui compte c'est le Leistungsnachweis
+ *  qui a été zugeordnet par le LN-Manager ». Le repêchage par A-Nr servait la
+ *  clé MORTE (semaine renumérotée) ; sur une clé VIVANTE il DOUBLAIT le LN au
+ *  pied de chaque Kasten de la même A-Nr. Quand l'appelant donne les Kästen
+ *  du plan (`kaesten`), la Zuordnung fait foi : un dossier dont la clé résout
+ *  encore — un Kasten du plan la porte, avec la même A-Nr — vit à SON pied et
+ *  seulement là ; le repêchage ne joue que pour une Zuordnung qui ne retrouve
+ *  plus son chantier. Sans `kaesten`, l'ancien repêchage reste entier.
  */
-export function fuerKasten(dossiers, { kastenKey = "", anrs = [], von = "", bis = "" } = {}) {
+export function fuerKasten(dossiers, { kastenKey = "", anrs = [], von = "", bis = "", kaesten = null } = {}) {
   if (!Array.isArray(dossiers)) return null;
   const k = txt(kastenKey);
   const nummern = new Set((Array.isArray(anrs) ? anrs : []).map((a) => txt(a).toLowerCase()).filter(Boolean));
+  const lebend = Array.isArray(kaesten)
+    ? new Map(kaesten.filter((x) => x && txt(x.key)).map((x) => [txt(x.key), txt(x.anr).toLowerCase()]))
+    : null;
   return dossiers.filter((d) => {
     if (!d || !d.zugeordnet) return false;
-    if (k && txt(d.baustelleKey) === k) return true;
+    //  La loi du 17.10 : seul le VOLLSTÄNDIG figure au pied.
+    if (!istVollstaendig(d)) return false;
+    const heim = txt(d.baustelleKey);
+    if (k && heim === k) return true;
     const anr = txt(d.anr).toLowerCase();
-    return !!anr && nummern.has(anr) && ueberlappt(d.zeitraum, von, bis);
+    if (!anr || !nummern.has(anr) || !ueberlappt(d.zeitraum, von, bis)) return false;
+    if (lebend && heim && lebend.get(heim) === anr) return false;
+    return true;
   });
 }
 

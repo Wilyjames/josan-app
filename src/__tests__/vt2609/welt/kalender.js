@@ -254,7 +254,7 @@ export async function kalenderSpielen(bisDatum = DATENSATZ.periode.bis) {
         fotoId: MATERIAL_FOTO, fotoName: "VT2609-Rueckgabe.jpg",
         notiz: `VT2609 · Rückgabe ${a.id}`, zustand: "einsatzbereit",
       }));
-      await alsAkteur(AKTEURE.material, () => materialRepository.rueckgabeEntscheiden({
+      await alsAkteur(AKTEURE.material, () => materialRepository.rueckgabeEntscheiden({ rolle: "material",
         id: eingereicht.id, status: "akzeptiert", wer: AKTEURE.material.name, notiz: "geprüft, i. O.",
       }));
       materialIds.rueckgaben.push(eingereicht.id);
@@ -267,7 +267,7 @@ export async function kalenderSpielen(bisDatum = DATENSATZ.periode.bis) {
         fotoId: MATERIAL_FOTO, fotoName: "VT2609-Schaden.jpg",
         notiz: `VT2609 · Schaden ${a.id}`, zustand: "defekt",
       }));
-      await alsAkteur(AKTEURE.material, () => materialRepository.rueckgabeEntscheiden({
+      await alsAkteur(AKTEURE.material, () => materialRepository.rueckgabeEntscheiden({ rolle: "material",
         id: eingereicht.id, status: "akzeptiert", wer: AKTEURE.material.name,
         notiz: "Gehäuse gebrochen — nicht einsatzbereit (Schaden)",
       }));

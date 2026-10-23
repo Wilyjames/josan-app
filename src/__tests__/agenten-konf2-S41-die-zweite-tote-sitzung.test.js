@@ -71,6 +71,7 @@
 //            stock partagé qui a fait échouer la mesure de voie4.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { koerperAb, bisMarke } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { MEM, setDemo } from "../lib/storage.js";
 import { materialRepository } from "../modules/material/repository.js";
@@ -123,7 +124,7 @@ describe("S41/KONF2 SOURCE — le mot du bandeau et le fait qu'il raconte", () =
     for (const nom of ["const automatischSenden = async () => {", "const bestaetigen = async () => {"]) {
       const i = LEISTE.indexOf(nom);
       expect(i, nom).toBeGreaterThan(0);
-      expect(LEISTE.slice(i, i + 1200), "geste muet sur son propre échec : " + nom)
+      expect(koerperAb(LEISTE, i), "geste muet sur son propre échec : " + nom)
         .toContain("setNichtGesendet(sitzungTotBeimGeste(r))");
     }
     // La valeur qui mélangeait deux faits ne commande plus la phrase.
@@ -262,7 +263,7 @@ describe("S41/KONF2 KETTE — `repariert[4]` prouvé sur un plancher minimal", (
     // voie4 n'a pas pu le reproduire : le stock partagé de `P-ART-ROTLICHT`
     // était à 0 im Lager ce soir-là. La conséquence ne dépend pas de ce sol —
     // elle se tient sur le plancher le plus petit qui existe, une seule unité.
-    const artikel = await materialRepository.inventarSpeichern({
+    const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-KETTE-S41-KONF2-ROTLICHT", kategorie: "sonstiges", bestand: 1, mindest: 0 });
     await materialRepository.bewegungBuchen({
       artikelId: artikel.id, typ: "ausgabe", baustelle: "P-S41-BAHNHOF-NORD",
@@ -280,7 +281,7 @@ describe("S41/KONF2 KETTE — `repariert[4]` prouvé sur un plancher minimal", (
   });
 
   it("⑩ à 0 im Lager la porte refuse — ce que voie4 a lu était JUSTE", async () => {
-    const artikel = await materialRepository.inventarSpeichern({
+    const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-KETTE-S41-KONF2-LEER", kategorie: "sonstiges", bestand: 1, mindest: 0 });
     await materialRepository.bewegungBuchen({
       artikelId: artikel.id, typ: "ausgabe", baustelle: "P-S41-BAHNHOF-NORD",
@@ -301,10 +302,10 @@ describe("S41/KONF2 KETTE — `repariert[4]` prouvé sur un plancher minimal", (
     expect(i, "le juge de l'écran").toBeGreaterThan(0);
     expect(j, "et le motif qui le dit").toBeGreaterThan(i);
     // (Le dépôt est en CRLF : on compare hors blancs, comme le banc S41.)
-    expect(ohneLeer(SHEET.slice(i, i + 600)), "le magasin vide passe AVANT le plafond de la Menge")
+    expect(ohneLeer(bisMarke(SHEET, i, ";\n")), "le magasin vide passe AVANT le plafond de la Menge")
       .toContain(ohneLeer('!stand.imLager ? tt("Keine Ausgabe möglich: Dieser Artikel ist nicht im Lager.")'));
     // Le motif reprend cette cause telle quelle : un fait, un seul mot.
-    expect(SHEET.slice(j, j + 900), "le motif ne paraphrase pas la warnung, il la porte")
+    expect(bisMarke(SHEET, j, ";\n"), "le motif ne paraphrase pas la warnung, il la porte")
       .toContain("? ausgabeWarnung");
     expect(I18N.split(JSON.stringify("Keine Ausgabe möglich: Dieser Artikel ist nicht im Lager.") + ": ").length - 1)
       .toBe(5);

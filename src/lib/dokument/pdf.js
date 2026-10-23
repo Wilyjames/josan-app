@@ -190,6 +190,28 @@ export function unterschriftZeile(s) {
  *    place. Une liste VIDE est la preuve que rien ne débordera — c'est ce que
  *    le banc lit avant de laisser sortir un document.
  */
+/**  BUGS-947/S054-7 — LA HAUTEUR DU PREMIER ELEMENT D'UNE SECTION.
+ *  Reserver « le titre plus une ligne » ne suffit pas : un premier champ qui
+ *  se coupe en trois lignes part a la page suivante et laisse son titre seul
+ *  en bas de la precedente. Ces deux fonctions mesurent ce premier element
+ *  exactement comme la boucle le fera, pour que la reservation soit juste.
+ *  Sans element, on garde le minimum d'avant (une ligne). */
+function hoeheErstesFeld(doc, D, felder, labelSpalte, wertMax) {
+  const f = (Array.isArray(felder) ? felder : []).filter(Boolean)[0];
+  if (!f) return ZEILE + 6;
+  const wert = feldText(D, f.feld);
+  const label = txt(f.label || f.feld);
+  const zeilen = umbruch(doc, wert, wertMax, FS.wert);
+  const labelZeilen = umbruch(doc, label, labelSpalte, FS.feld, true);
+  return Math.max(zeilen.length, labelZeilen.length) * ZEILE + 4;
+}
+
+function hoeheErsteKastenZeile(doc, zeilen, labelMax) {
+  const z = (Array.isArray(zeilen) ? zeilen : []).filter(Boolean)[0];
+  if (!z) return ZEILE + 6;
+  return Math.max(umbruch(doc, txt(z.label), labelMax, FS.wert).length, 1) * ZEILE + 6;
+}
+
 export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
   const G = normGabarit(gabarit);
   const D = normDokument(dokument);
@@ -212,7 +234,22 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
   let y = obenY;
 
   const neueSeite = () => { seite += 1; y = obenY; };
-  const platz = (h) => { if (y + h > untenY) neueSeite(); };
+  /**  BUGS-947/S054-8 — UN BLOC PLUS HAUT QU'UNE PAGE SE SIGNALE.
+   *  `platz` ouvrait une page neuve et le bloc était posé quand même : au-delà
+   *  de la hauteur utile d'une page, il courait sous le pied et sortait de la
+   *  feuille, sans qu'une seule ligne n'entre dans `ueberlaeufe` — seul le mot
+   *  le plus LARGE était mesuré, jamais la hauteur. La mesure doit dire ce
+   *  qu'elle ne peut pas tenir, sinon elle rend un faux vert. Rend `true`
+   *  quand le bloc tient. */
+  const platz = (h, extra = null) => {
+    if (y + h > untenY) neueSeite();
+    if (y + h > untenY) {
+      ueberlaeufe.push({ ort: "seite", ...(extra && typeof extra === "object" ? extra : {}),
+        hoehe: h, maxHoehe: untenY - obenY });
+      return false;
+    }
+    return true;
+  };
 
   // --- la grille d'en-tête : deux colonnes de « Label : valeur » ---
   // C'est LA place du n°452 : une case étroite, un texte qu'on y pose.
@@ -236,8 +273,24 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
         spalte: i % spalten, reihe: Math.floor(i / spalten), zellW, wertMax,
       });
     });
-    const reihen = Math.ceil(kopfZellen.length / spalten);
-    const h = reihen * (ZEILE + 4) + 10;
+    //  BUGS-947/JOSAN-V2-F04 — CHAQUE RANGEE EST HAUTE COMME SA CASE LA PLUS
+    //  HAUTE. La hauteur etait figee a `reihen * (ZEILE + 4) + 10` et chaque
+    //  rangee posee a `reihe * (ZEILE + 4)` : une valeur coupee en trois
+    //  lignes debordait sur la rangee suivante puis hors du cadre, sans qu'un
+    //  seul debordement soit signale — `laengstesWort` ne voit rien quand la
+    //  valeur se coupe proprement. C'est la place du n°452, celle que la
+    //  mesure devait justement garder.
+    const reiheH = [];
+    for (const z of kopfZellen) {
+      reiheH[z.reihe] = Math.max(reiheH[z.reihe] || 0, z.zeilen.length * ZEILE + 4);
+    }
+    let yOff = 0;
+    for (let r = 0; r < reiheH.length; r += 1) {
+      const hoch = reiheH[r] || (ZEILE + 4);
+      for (const z of kopfZellen) if (z.reihe === r) z.yOff = yOff;
+      yOff += hoch;
+    }
+    const h = yOff + 10;
     platz(h);
     bloecke.push({ art: "kopfgitter", seite, y, hoehe: h, zellen: kopfZellen, zellW, spalten });
     y += h;
@@ -248,17 +301,22 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
     const art = txt(a.art);
     if (art === "felder") {
       const titelH = a.titel ? 20 : 0;
-      platz(titelH + ZEILE + 6);
-      if (a.titel) { bloecke.push({ art: "abschnittTitel", seite, y, titel: txt(a.titel) }); y += titelH; }
       const labelSpalte = Math.min(190, inhaltW * 0.42);
       const wertMax = inhaltW - labelSpalte - 8;
+      //  BUGS-947/S054-7 — LE TITRE NE RESTE PAS SEUL EN BAS DE PAGE. La place
+      //  reservee etait « le titre plus UNE ligne ». Un premier champ plus haut
+      //  que cela appelait ensuite `platz(h)`, partait a la page suivante, et
+      //  laissait son titre tout seul au bas de la precedente. On reserve donc
+      //  le titre PLUS la hauteur reelle du premier element.
+      platz(titelH + hoeheErstesFeld(doc, D, a.felder, labelSpalte, wertMax));
+      if (a.titel) { bloecke.push({ art: "abschnittTitel", seite, y, titel: txt(a.titel) }); y += titelH; }
       for (const f of (a.felder || [])) {
         const label = txt(f.label || f.feld);
         const wert = feldText(D, f.feld);
         const zeilen = umbruch(doc, wert, wertMax, FS.wert);
         const labelZeilen = umbruch(doc, label, labelSpalte, FS.feld, true);
         const h = Math.max(zeilen.length, labelZeilen.length) * ZEILE + 4;
-        platz(h);
+        platz(h, { feld: txt(f.feld), label, text: wert });
         const wortW = laengstesWort(doc, wert, FS.wert);
         if (wortW > wertMax) {
           ueberlaeufe.push({ ort: "feld", feld: txt(f.feld), label, text: wert, breite: wortW, maxBreite: wertMax });
@@ -276,9 +334,10 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
       // réelles de D4, 0 case sur 1 102 était cochée : ce n'est pas un oubli à
       // rattraper par l'application, c'est un geste humain qu'elle n'usurpe pas.
       const titelH = a.titel ? 20 : 0;
-      platz(titelH + ZEILE + 6);
-      if (a.titel) { bloecke.push({ art: "abschnittTitel", seite, y, titel: txt(a.titel) }); y += titelH; }
       const labelMax = inhaltW - 64;
+      //  BUGS-947/S054-7 — meme regle pour les cases a cocher.
+      platz(titelH + hoeheErsteKastenZeile(doc, a.zeilen, labelMax));
+      if (a.titel) { bloecke.push({ art: "abschnittTitel", seite, y, titel: txt(a.titel) }); y += titelH; }
       for (const z of (a.zeilen || [])) {
         const nr = txt(z.nr);
         const label = txt(z.label);
@@ -307,7 +366,10 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
       const kopfZeilen = spalten.map((c, i) => umbruch(doc, txt(c.label), breiten[i] - 8, FS.feld, true));
       const kopfH = Math.max(...kopfZeilen.map((z) => z.length), 1) * ZEILE + 6;
       platz(kopfH);
-      bloecke.push({ art: "tabelleKopf", seite, y, hoehe: kopfH, spalten, breiten, kopfZeilen });
+      //  BUGS-947/S058-2, S058-3 — LE BLOC NOMME SA TABLE. Sans elle,
+      //  `freigabePapierPruefen` ne pouvait pas verifier que le plan place
+      //  vraiment la colonne d'une obligation manuscrite.
+      bloecke.push({ art: "tabelleKopf", seite, y, hoehe: kopfH, tabelle: txt(a.tabelle), spalten, breiten, kopfZeilen });
       y += kopfH;
       if (nieGefuellt || !zeilenRoh.length) {
         const h = ZEILE + 6;
@@ -392,8 +454,14 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
         if (y + h > untenY) {
           neueSeite();
           platz(kopfH);
-          bloecke.push({ art: "tabelleKopf", seite, y, hoehe: kopfH, spalten, breiten, kopfZeilen, wiederholt: true });
+          bloecke.push({ art: "tabelleKopf", seite, y, hoehe: kopfH, tabelle: txt(a.tabelle), spalten, breiten, kopfZeilen, wiederholt: true });
           y += kopfH;
+          //  BUGS-947/S054-8 — la ligne a son propre saut de page : elle doit
+          //  donc dire elle-meme ce qui ne tient pas, meme apres la page neuve.
+          if (y + h > untenY) {
+            ueberlaeufe.push({ ort: "seite", tabelle: txt(a.tabelle), zeile: zeilenRoh.indexOf(r),
+              hoehe: h, maxHoehe: untenY - obenY });
+          }
         }
         bloecke.push({ art: "tabelleZeile", seite, y, hoehe: h, breiten, zellen });
         y += h;
@@ -402,7 +470,7 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
     } else if (art === "hinweis") {
       const zeilen = umbruch(doc, txt(a.text), inhaltW - 16, FS.wert);
       const h = zeilen.length * ZEILE + 12;
-      platz(h);
+      platz(h, { feld: null, label: "hinweis", text: txt(a.text) });
       bloecke.push({ art: "hinweis", seite, y, hoehe: h, zeilen });
       y += h;
     }
@@ -483,7 +551,10 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
         }
       }
       unterschriften.push({
-        label, x: RAND + i * (zellW + gap), zellW,
+        //  BUGS-947/S058-2, S058-3 — la case porte son ID, pas seulement son
+        //  libelle : c'est par lui qu'une obligation manuscrite retrouve sa
+        //  place sur la feuille.
+        id: txt(u.id), label, x: RAND + i * (zellW + gap), zellW,
         unterschrift: s ? { name: s.name, zeit: s.zeit, geraet: s.geraet, bild: s.bild, zeile: unterschriftZeile(s) } : null,
         blockschrift: block,
       });
@@ -588,7 +659,9 @@ export async function baueDokumentPdf(gabarit, dokument, opt = {}) {
       doc.roundedRect(RAND, b.y, plan.inhaltW, b.hoehe - 6, 4, 4, "FD");
       for (const z of b.zellen) {
         const x = RAND + 8 + z.spalte * (b.zellW + 6);
-        const yy = b.y + 12 + z.reihe * (ZEILE + 4);
+        //  BUGS-947/JOSAN-V2-F04 — le decalage REEL de la rangee, somme des
+        //  hauteurs au-dessus, et non `reihe * (ZEILE + 4)`.
+        const yy = b.y + 12 + (z.yOff == null ? z.reihe * (ZEILE + 4) : z.yOff);
         setze(FS.feld, true, FARBEN.slate);
         doc.text(z.label, x, yy);
         setze(FS.wert, false, z.wert === ZU_ERGAENZEN_TEXT ? FARBEN.amber : FARBEN.ink);
@@ -848,6 +921,15 @@ export async function dokumentPdfHerunterladen(gabarit, dokument, opt = {}) {
 export async function dokumentPdfDrucken(gabarit, dokument, opt = {}) {
   const { bytes } = await dokumentPdfAusgabe(gabarit, dokument, { ...opt, drucken: true });
   const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-  if (typeof window !== "undefined" && window.open) window.open(url, "_blank");
-  return true;
+  //  BUGS-947/S055-3 — L'IMPRESSION DISAIT « OUI » SANS SAVOIR. La fonction
+  //  rendait `true` meme sans `window.open`, et meme quand le navigateur
+  //  BLOQUE la fenetre (`window.open` rend alors `null`) : l'ecran annoncait
+  //  une impression qui n'avait pas eu lieu, et personne ne proposait le
+  //  telechargement a la place. Et l'URL du blob n'etait jamais relachee —
+  //  les octets du PDF restaient en memoire jusqu'au rechargement de la page,
+  //  alors que sa jumelle `dokumentPdfHerunterladen` les relache deja.
+  const fenster = typeof window !== "undefined" && typeof window.open === "function"
+    ? window.open(url, "_blank") : null;
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  return !!fenster;
 }

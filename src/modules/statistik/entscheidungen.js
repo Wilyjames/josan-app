@@ -26,6 +26,21 @@ import { ENTSCHEIDUNG_STATUS, entscheidungFehler, wirkungBewerten,
 export const STATISTIK_ALARM_EMPFAENGER = ["statistiker", "chefin"];
 
 export const ENTSCHEIDUNG_KEY = "state:statistik_entscheidungen";
+
+/** §Q — le domaine d'une décision décide où sa cloche sonne. Au MODULE
+ *  depuis BUGS-947 · S190-8 : `vorschlagen` le lisait chez lui, et
+ *  `korrigieren` n'avait donc aucun moyen de router comme lui. */
+const BEREICH_DROLE = { kraftstoff: "kraftstoff", fuhrpark: "fuhrpark",
+  unterkunft: "verwaltung", lohn: "chefin" };
+
+/** §K — LES STATUTS OÙ UN RÉSULTAT PEUT SE MESURER (BUGS-947 · S191-2).
+ *  « Umsetzung » et « Umgesetzt » : la mesure a eu lieu, on la chiffre. Les
+ *  deux statuts déjà mesurés restent admis parce que le §K du 04.09 veut
+ *  qu'une mesure FAUSSE se rectifie — rectifier une mesure, c'est mesurer.
+ *  Tout le reste (« Vorgeschlagen », « In Prüfung », « Entschieden »,
+ *  « Abgelehnt ») est un effet qu'aucune action n'a pu produire. */
+const WIRKUNG_MESSBAR_STATUS = ["In Umsetzung", "Umgesetzt",
+  "Wirkung bestätigt", "Ohne Wirkung"];
 export const WIRTSCHAFT_REGELN_KEY = "state:statistik_wirtschaftregeln";
 
 const rid = () =>
@@ -93,8 +108,6 @@ const _entscheidungen = {
         potenzial: e.potenzialKosten + e.potenzialErloes } });
     invalidiere();
     // §Q — la cloche va au domaine que la décision concerne.
-    const BEREICH_DROLE = { kraftstoff: "kraftstoff", fuhrpark: "fuhrpark",
-      unterkunft: "verwaltung", lohn: "chefin" };
     await melde({ an: "dispo:" + (daten.verantwortlichDrole
         || BEREICH_DROLE[clean(daten.bereich)] || "einsatzleiter"),
       typ: "statistik_entscheidung", prioritaet: "wichtig",
@@ -107,7 +120,7 @@ const _entscheidungen = {
   },
 
   /** §K — chaque pas du cycle est tracé : qui, quand, pourquoi. */
-  async statusSetzen(id, status, akteur, notiz) {
+  async statusSetzen(id, status, akteur, notiz, { clientRequestId = null } = {}) {
     if (!ENTSCHEIDUNG_STATUS.includes(status)) throw new Error("Unbekannter Status.");
     // §K : « Wirkung bestätigt » / « Ohne Wirkung » sont le résultat d'une
     // MESURE (wirkungErfassen), jamais d'un clic de statut.
@@ -118,9 +131,37 @@ const _entscheidungen = {
     const alt = await _entscheidungen.liste();
     const e = alt.find((x) => x.id === id);
     if (!e) throw new Error("Entscheidung nicht gefunden.");
+    // ============================================================
+    //  BUGS-947 · UN SECOND CLIC ECRIVAIT UNE SECONDE LIGNE D'HISTOIRE.
+    //
+    //  Cette porte EMPILE sur `verlauf`, avec un `ts` frappe a l'ecriture :
+    //  rejouee, elle pose deux pas identiques dans le cycle d'une
+    //  decision, a deux horodatages. Le cout est plus bas que chez ses deux
+    //  soeurs de `unterkunft` — une ligne de trace, pas un lit ni un
+    //  loyer — mais la trace est ce sur quoi la maison se relit, et une
+    //  decision qui dit deux fois « Entschieden » ne dit plus quand elle
+    //  l'a ete.
+    //
+    //  LA CLEF VIT SUR LA LIGNE, parce que `verlauf` n'a pas d'autre
+    //  identite : une clef deja vue rend la decision telle qu'elle est,
+    //  sans erreur et sans second pas. Un geste DISTINCT qui repose le meme
+    //  statut plus tard porte une clef neuve et passe — c'est bien le
+    //  rejeu qu'on refuse, pas la repetition voulue.
+    //
+    //  ET LA PAIRE N'EST PAS COMPLETEE ICI, PARCE QU'ELLE N'A PAS DE
+    //  SECONDE MOITIE A TENIR : mesure faite, AUCUN ecran n'appelle cette
+    //  porte aujourd'hui (seuls des bancs le font). Le double clic nu n'a
+    //  donc pas de chemin, et la moitie ecran n'aurait nulle part a vivre.
+    //  La garde est posee pour l'ecran qui viendra, et le jour ou il
+    //  viendra c'est la consigne entiere qui s'applique : clef frappee au
+    //  niveau module, tenue dans un `ref`, effacee au succes seulement.
+    // ============================================================
+    const ruf = clean(clientRequestId) || null;
+    const schon = ruf && (e.verlauf || []).find((x) => x && x.clientRequestId === ruf);
+    if (schon) return e;
     const neu = { ...e, status,
       verlauf: [...(e.verlauf || []), { status, ts: new Date().toISOString(),
-        von: akteur || null, notiz: clean(notiz) || null }] };
+        von: akteur || null, notiz: clean(notiz) || null, clientRequestId: ruf }] };
     await sSet(ENTSCHEIDUNG_KEY, { entscheidungen: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "statistik", aktion: "entscheidung_status", akteur,
       grund: clean(notiz) || null, ref: id, vorher: e.status, nachher: status });
@@ -161,11 +202,28 @@ const _entscheidungen = {
     // verlauf, ni l'id, ni la Baustelle (changer de chantier n'est pas une
     // correction : c'est une autre décision).
     const patch = {};
-    for (const k of ["problem", "massnahme", "verantwortlich", "bereich", "frist", "vertrauen"])
+    for (const k of ["problem", "massnahme", "verantwortlich", "frist"])
       if (f[k] != null) patch[k] = clean(f[k]);
+    // BUGS-947 · S190-7 — DEUX CHAMPS PERDAIENT LEUR DÉFAUT EN SE CORRIGEANT.
+    // `vorschlagen` écrit `clean(bereich) || "sonstiges"` et
+    // `clean(vertrauen) || "mittel"` : une proposition a TOUJOURS un domaine
+    // et un degré de confiance. Ici, `f.bereich = ""` passait le test
+    // `!= null` et `clean("")` rangeait la chaîne vide — la carte perdait son
+    // domaine (donc le routage de sa cloche, §Q) sans que personne l'ait
+    // voulu. Même repli qu'à la proposition : un seul endroit décide ce que
+    // vaut « non dit ».
+    if (f.bereich != null) patch.bereich = clean(f.bereich) || "sonstiges";
+    if (f.vertrauen != null) patch.vertrauen = clean(f.vertrauen) || "mittel";
     for (const k of ["kostenAktuell", "potenzialKosten", "potenzialErloes"])
       if (f[k] != null && String(f[k]).trim() !== "") patch[k] = +f[k];
     if (!Object.keys(patch).length) throw new Error("Nichts zu korrigieren.");
+    // 18.10.2026 · train 4 (famille Q20) — UNE CORRECTION QUI NE CHANGE RIEN
+    // N'EST PAS UNE CORRECTION : le rejeu du même formulaire (double clic,
+    // F5) réécrivait la carte avec un korrigiertAm neuf, une ligne « Korrektur »
+    // de plus au verlauf et une rafale d'avis — pour des valeurs identiques
+    // (mesuré par la course). La pièce se rend telle qu'elle est.
+    if (Object.keys(patch).every((k) => String(patch[k] ?? "") === String(e[k] ?? "")))
+      return { ...e, unveraendert: true };
     const kandidat = { ...e, ...patch };
     // La MÊME porte de validation que la proposition : une correction ne peut
     // pas faire entrer ce que la saisie refuse (règle 14, responsable requis).
@@ -182,11 +240,33 @@ const _entscheidungen = {
       ref: id, grund: clean(grund), vorher: zeile(e), nachher: zeile(neu),
       details: { felder: Object.keys(patch), baustelle: neu.baustelle } });
     invalidiere();
-    // Le responsable a reçu la proposition telle qu'elle était : il apprend
-    // qu'elle a changé avant qu'il ne se prononce.
-    await melde({ an: "dispo:statistiker", typ: "statistik_entscheidung", prioritaet: "info",
-      titel: `Vorschlag korrigiert: ${neu.baustelle}`,
-      text: `${neu.massnahme} — ${clean(grund)}`, ziel: { view: "rentab" } });
+    // ============================================================
+    //  BUGS-947 · S190-8 / S191-1 — « LE RESPONSABLE APPREND » : IL
+    //  N'APPRENAIT RIEN.
+    //
+    //  Le commentaire d'au-dessus promettait mot pour mot que le responsable
+    //  qui a reçu la proposition serait prévenu de sa correction. L'avis
+    //  partait au seul `dispo:statistiker` — c'est-à-dire à qui venait de
+    //  corriger, et à personne d'autre. Le responsable se prononçait donc
+    //  sur un texte qui avait changé sous ses yeux.
+    //
+    //  MÊME ROUTAGE QUE `vorschlagen` (§Q), pour que les deux avis arrivent
+    //  au même endroit, et le responsable NOMMÉ en plus — l'ancien aussi
+    //  quand la correction l'a changé : il a reçu une proposition qui n'est
+    //  plus la sienne, et il doit savoir qu'elle lui a été retirée.
+    //  Ids déterministes (règle 19) : rejouer la correction remplace l'avis.
+    // ============================================================
+    const text = `${neu.massnahme} — ${clean(grund)}`;
+    const empfaenger = new Set(["dispo:statistiker",
+      "dispo:" + (BEREICH_DROLE[clean(neu.bereich)] || "einsatzleiter")]);
+    if (clean(neu.verantwortlich)) empfaenger.add(clean(neu.verantwortlich));
+    if (clean(e.verantwortlich) && clean(e.verantwortlich) !== clean(neu.verantwortlich))
+      empfaenger.add(clean(e.verantwortlich));
+    for (const an of empfaenger)
+      await melde({ an, typ: "statistik_entscheidung", prioritaet: "info",
+        id: `stat-entsch-korrigiert:${id}:${an}`,
+        titel: `Vorschlag korrigiert: ${neu.baustelle}`,
+        text, ziel: { view: "rentab" } });
     return neu;
   },
 
@@ -200,8 +280,46 @@ const _entscheidungen = {
     const alt = await _entscheidungen.liste();
     const e = alt.find((x) => x.id === id);
     if (!e) throw new Error("Entscheidung nicht gefunden.");
+    // ============================================================
+    //  BUGS-947 · S191-2 / S191-3 — ON MESURAIT L'EFFET D'UNE MESURE QUI
+    //  N'AVAIT PAS EU LIEU.
+    //
+    //  Rien ne regardait le statut : une proposition « Abgelehnt » (refusée,
+    //  motif compris) ou encore « Vorgeschlagen » (que personne n'a même
+    //  lue) recevait `status = w.urteil`, donc « Wirkung bestätigt ». La
+    //  carte sortait du cycle par le haut sans qu'aucune décision n'ait été
+    //  prise, et le bilan des effets comptait une économie que rien n'avait
+    //  produite.
+    //
+    //  CE QUI RESTE OUVERT, ET C'EST LE §K DU 04.09 : une mesure FAUSSE se
+    //  rectifie. Les statuts déjà mesurés (« Wirkung bestätigt », « Ohne
+    //  Wirkung ») restent donc admis — c'est exactement la porte que
+    //  `Messung korrigieren` ouvre. Ce qu'on refuse, c'est de mesurer ce qui
+    //  n'a pas été mis en œuvre.
+    //
+    //  ET LES DEUX CHIFFRES DU DÉTAIL : seul le total était tenu à ≥ 0.
+    //  `erreichtKosten` / `erreichtErloes` entraient avec leur signe, donc
+    //  une économie NÉGATIVE pouvait s'enregistrer comme un résultat obtenu.
+    // ============================================================
+    if (!WIRKUNG_MESSBAR_STATUS.includes(e.status))
+      throw new Error("Die Wirkung wird erst gemessen, wenn die Maßnahme umgesetzt ist "
+        + `(Status: ${e.status}).`);
+    for (const [feld, wort] of [["erreichtKosten", "Erreichte Kostensenkung"],
+      ["erreichtErloes", "Erreichter Mehrerlös"]]) {
+      const v = feld === "erreichtKosten" ? erreichtKosten : erreichtErloes;
+      if (v == null || String(v).trim() === "") continue;
+      if (!isFinite(+v) || +v < 0) throw new Error(`${wort}: Zahl ≥ 0.`);
+    }
     const w = wirkungBewerten({ geplant: (+e.potenzialKosten || 0) + (+e.potenzialErloes || 0),
       erreicht: +erreicht });
+    // BUGS-947 · S191-4 — RECTIFIER UNE MESURE SANS DIRE POURQUOI. Quand
+    // `e.erreicht` existe déjà, ce geste REMPLACE un chiffre mesuré : c'est
+    // la correction que le §K du 04.09 autorise, et le journal porte les
+    // deux valeurs — mais `grund: null`, donc sans la raison. Seul l'écran
+    // la demandait, et un écran est une politesse, pas une règle (n°203).
+    if (e.erreicht != null && !clean(notiz))
+      throw new Error("Eine Messung zu korrigieren braucht einen Grund — "
+        + "er bleibt im Verlauf.");
     const neu = { ...e, erreicht: +erreicht,
       // §K : économie et recette obtenues restent DEUX chiffres quand
       // l'écran les fournit — comme le prévu.

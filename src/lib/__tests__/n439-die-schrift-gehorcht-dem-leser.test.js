@@ -23,6 +23,7 @@
 //  imprimés et les PDF, qui portent leurs tailles en dur.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -332,7 +333,7 @@ describe("n°439 — ce qui est posé sur le document, et ce qui est gardé", ()
     // ============================================================
     const iSetUi = APP.indexOf("const setUi=(v)=>{");
     expect(iSetUi, "la fonction setUi doit exister").toBeGreaterThan(0);
-    const corpsSetUi = APP.slice(iSetUi, iSetUi + 200);
+    const corpsSetUi = koerperAb(APP, iSetUi);
     expect(corpsSetUi, "l'appareil garde le choix").toContain("lokaleAnzeigeSchreiben(v)");
     expect(corpsSetUi, "un geste d'affichage personnel ne touche plus le partage")
       .not.toContain('spiegelSchreiben("app:ui"');
@@ -392,7 +393,7 @@ describe("n°439 — ce qui est posé sur le document, et ce qui est gardé", ()
     // décidé.
     const i = APP.indexOf("const setUiStandard=");
     expect(i, "l'écrivain du standard existe").toBeGreaterThan(0);
-    const corps = APP.slice(i, i + 320);
+    const corps = koerperAb(APP, i);
     expect(corps, "le standard part dans le partagé").toContain('spiegelSchreiben("app:ui",ohneAnzeige(v))');
     expect(corps, "il ne touche pas l'appareil").not.toContain("lokaleAnzeigeSchreiben");
     // 12.09.2026, ordre de Wilfrid : « seul à l'admin master ». Pas `isAdmin`,

@@ -80,7 +80,7 @@ export const DROLE_DESC={chefin:"voller Zugriff (wie Master)",teamleiter:"Koordi
   //  Miroir du S-087 : là, le libellé annonçait PLUS que la règle. Ici, moins.
   // ============================================================
   einsatzleiter:"Cockpit · Planung · Bilanz · Unterkunft & Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)",
-  statistiker:"Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse · Gewinn-Cockpit",kraftstoff:"Kraftstoff-Anfragen · Belege & Konten · Bericht · Wochenplan (nur Lesen, Spalte „mit Auto“)",
+  statistiker:"Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse",kraftstoff:"Kraftstoff-Anfragen · Belege & Konten · Bericht · Wochenplan (nur Lesen, Spalte „mit Auto“)",
   fuhrpark:"Fahrzeugliste · Zuordnung Auto↔MA · TÜV & Wartung · Ereignisse · Fahrten je Fahrzeug · Kfz-Kosten · Wochenplan (Lesen)",
   verwaltung:"Mitarbeiter-Dossiers (inkl. medizinisch) · Schulungen · Urlaub-Verwaltung · Kosten · PSA & Kleidung",
   lohn:"Lohnabrechnungen & Stundenlöhne",material:"nur Material je Woche",
@@ -276,7 +276,7 @@ export const DISPO_ALLOW={
  // lohnauto en LECTURE : le LohnBereich ne lui montre QUE le suivi Büro/
  // Baustelle (segments réduits), sans saisie ni validation.
  // 30.09.2026 . Wortlaut 264 : « le Einsaztleiter doit avoir acces a tout ce qui concerne le material » : la vue « material » entre dans son menu, a cote de Material-QR.
- einsatzleiter:["cockpit",...STATS_BASE,"material","matverfolgung","unterkunft","fahrgemeinschaft","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","notation","todos","konto","showroom"],
+ einsatzleiter:["cockpit",...STATS_BASE,"material","matverfolgung","unterkunft","fahrgemeinschaft","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","notation","todos","konto","showroom","stamm"],  // §0 bis 23 h 25 (Wilfrid) : « le einsatzleiter doit pouvoir voir les stammdaten » — LECTURE ; l'ecriture du registre reste au domaine « verwaltung » [master, chefin, verwaltung]
  // P7 : le Statistiker consolide TOUS les Kosten qui remontent (Lohn/Kraftstoff/
  // Material/kosten_positionen) avec Vorschlag de Zuordnung, calcule la rentabilité
  // par chantier (auto + Pauschal-Umlage carburant), erfasst ses propres Kosten
@@ -548,7 +548,7 @@ export const DISPO_ALLOW={
      // 08.10.2026 · clause 396 (lot Q6) : l Audit-Mappe, l outil que Wilfrid
      // lui donne pour « preparer un audit de la DB ». En fin de liste : son
      // atterrissage ne bouge pas.
-     "auditmappe"]};
+     "auditmappe","antr","abwesenheiten"]};  // §0 bis 23 h 20 (Wilfrid) : « acces au anfrage de tank et aux urlaub » — « fuel » y etait deja ; LECTURE seule (kraftstoff/tankbeleg_zuordnung/antraege/abwesenheit restent fermes)
 
 // ------------------------------------------------------------
 //  R06 · « Le validateur des droits accepte des profils qui n'existent que
@@ -1555,7 +1555,13 @@ export const SCHREIB_BEREICHE = {
   //  tranchera le fil de chantier.
   nachrichten: { label: "Nachrichten & Abteilungs-Postfach", standard: ALLE_PROFILE },
   //  vue « wa » — le canal Sakra, tenu par la coordination.
-  sakra: { label: "Sakra-Kanal", standard: ["master", "chefin", "teamleiter", "einsatzleiter"] },
+  //  18.10.2026 — LE LN-MANAGEMENT ENTRE, par décision de Wilfrid (« AJOUTE
+  //  lnb au domaine sakra (le canal Sakra est son métier écrit) ») : la porte
+  //  kanalRepository.senden nomme le LN-Manager comme auteur depuis le
+  //  cahier §5 + Bloc 8 (« Poster un message (LN-Manager, rôle Dispo ou
+  //  Sakra) »), et la matrice l'excluait — mesuré par la course 5 du LAUF 4
+  //  (geste B08-M09 : lnb refusé au canal).
+  sakra: { label: "Sakra-Kanal", standard: ["master", "chefin", "teamleiter", "einsatzleiter", "lnb"] },
   //  vue « todos » — une tâche se pose et se reprend dans toute la maison ;
   //  les OBJECTIFS, eux, ont leur propre domaine juste en dessous.
   koordination: { label: "Aufgaben & Berichte", standard: ALLE_PROFILE },
@@ -1599,7 +1605,7 @@ export const SCHREIB_BEREICHE = {
   //  et Wilfrid n'en a donné aucune. C'est la seule écriture de ce profil qui
   //  existait avant lui ; les deux autres (le registre des écarts et la pièce
   //  de preuve) sont nées avec sa mission.
-  qm_freigabe: { label: "QM-Freigabe der Vorlagen", standard: ["master", "chefin", "teamleiter", "qm"] },
+  qm_freigabe: { label: "QM-Freigabe der Vorlagen", standard: ["master", "chefin", "teamleiter", "qm"] },  nachfassen: { label: "Nachfassen (Erinnerung ohne Entscheidung)", standard: ["master", "chefin", "qm"] },  // §0 bis l.280 (Wilfrid, 21 h 05) : « il dois ... pointer cela pour que ca soit rapidemnt fait ». LE SEUL geste d ecriture du QM sur les deux files. Liste de l Audit-Mappe [master, chefin, qm] — le patron des outils que Wilfrid donne AU QM. J avais d abord ecrit celle de qm_freigabe (avec le teamleiter) : une ANALOGIE, pas l ordre. La borne (83) de agenten-axe-r06 l a attrapee — le troisieme profil passait a 33 — et elle avait raison : l ordre nomme le QM. DEUX DOMAINES SUR UNE LIGNE A DESSEIN : SCHREIB_BEREICHE finit l.1752 et CINQ citations LAUF-4 vivent apres (1763, 1777, 1798, 1847, 1890) ; une ligne inseree les aurait toutes decalees.
   //  01.10.2026 · décision 21-57 n°26 (DROIT) — RETIRER UN LEISTUNGSNACHWEIS DE
   //  LA CIRCULATION. « La Geschäftsführung et l'Administrator, par archivage et
   //  jamais par effacement, avec motif obligatoire. » L'état « archivé » vivait
@@ -1780,9 +1786,24 @@ export const DOKUMENTREGEL_ROLLEN = ["master", "chefin", "teamleiter", "verwaltu
 export const darfDokumentRegel = (drole) =>
   DOKUMENTREGEL_ROLLEN.includes(String(drole == null ? "" : drole).trim());
 
+/** S078-7 — LE DOMAINE DEMANDE, ET SEULEMENT S'IL EST A NOUS. Un objet
+ *  litteral repond pour « constructor », « toString » ou « valueOf » : la
+ *  question se pose donc sur les clefs PROPRES, une seule fois, pour les trois
+ *  portes qui la posaient. */
+const bereichDef = (bereich) =>
+  (typeof bereich === "string" && Object.hasOwn(SCHREIB_BEREICHE, bereich))
+    ? SCHREIB_BEREICHE[bereich] : null;
+
 /** Liste effective pour un domaine : surcharge si valable, sinon standard. */
 export function schreibRollen(bereich, overrides) {
-  const def = SCHREIB_BEREICHE[bereich];
+  // S078-7 — `SCHREIB_BEREICHE["constructor"]` RENDAIT `Object`.
+  // Un objet litteral porte la chaine des prototypes : « constructor »,
+  // « toString », « valueOf » passaient la garde `!def`, puis
+  // `[...def.standard]` levait un TypeError sur `undefined`. Les appelants
+  // d'aujourd'hui passent des constantes internes — et c'est exactement
+  // pourquoi cela se repare maintenant, avant qu'un nom de domaine ne vienne
+  // d'une saisie ou d'un reglage.
+  const def = bereichDef(bereich);
   if (!def) return [];
   const roh = overrides && overrides[bereich];
   // R06 (02.09.2026, agents) : la liste standard partait par RÉFÉRENCE —
@@ -1791,6 +1812,34 @@ export function schreibRollen(bereich, overrides) {
   if (!Array.isArray(roh) || !roh.length) return [...def.standard];
   const gueltig = roh.filter(istProfil);
   if (!gueltig.length) return [...def.standard]; // surcharge inexploitable
+  // ============================================================
+  //  BUGS-947 · S078-6 — REJETE, ET LA MESURE DU REFUS.
+  //
+  //  LE CONSTAT : `schreibRollen` ne rajoute que `master`, donc une surcharge
+  //  ancienne ou ecrite a la main — qui n'est pas passee par
+  //  `schreibRechteFehler` — peut retirer chefin ou teamleiter, alors que
+  //  `unentziehbar` (Q9) promet qu'ils gardent leur droit.
+  //
+  //  CE QUI EST REFUSE : rajouter ici les profils de `unentziehbar`. Wilfrid
+  //  a tranche la question dans le commit bb017ec2c (03.09.2026), celui qui
+  //  POSE Q9 : il a ajoute Q9 a la section « validation a la saisie » de
+  //  `src/lib/__tests__/schreibrechte.test.js` (l.74-77) et laisse, DANS LE
+  //  MEME COMMIT, le banc « …et un autre se la voir retirer » (l.32-36) exiger
+  //  `darfSchreiben("plan","teamleiter",{plan:["einsatzleiter"]}) === false`.
+  //  Mesure du 16.10.2026, la correction posee : ce banc devient ROUGE.
+  //  Et la section « garde-fous : on ne doit jamais pouvoir verrouiller
+  //  l'application » du meme fichier nomme `master` SEUL comme non retirable
+  //  de la liste effective.
+  //
+  //  LA MAISON A DONC DEUX ETAGES, VOULUS : la PORTE D'ENTREE refuse de
+  //  retirer un profil indecochable (Q9, `schreibRechteFehler` plus bas), et
+  //  la LISTE EFFECTIVE obeit a ce qui est ECRIT — « la decision de la
+  //  direction s'applique », le titre du banc. Rajouter les profils ici
+  //  reviendrait a passer par-dessus une decision rangee dans le magasin, et
+  //  le Wortlaut dit l'inverse (« la regle d'acces et d'ecriture en detail du
+  //  tableau de planification peut etre changee par l'administrateur, le
+  //  geschaeftsfuehrer ou le chef d'equipe »).
+  // ============================================================
   return gueltig.includes("master") ? gueltig : ["master", ...gueltig];
 }
 
@@ -1831,13 +1880,13 @@ export function schreibRechteAktuell() { return SCHREIBRECHTE_AKTUELL; }
  *  droits gardent le leur, mais seulement la ou le STANDARD les porte deja :
  *  proteger n est pas elargir. */
 export function unentziehbar(bereich) {
-  const def = SCHREIB_BEREICHE[bereich];
+  const def = bereichDef(bereich);   // S078-7, meme garde
   if (!def) return [];
   return DARF_RECHTE_AENDERN.filter((r) => (def.standard || []).includes(r));
 }
 
 export function schreibRechteFehler(bereich, rollen) {
-  if (!SCHREIB_BEREICHE[bereich]) return "Unbekannter Bereich";
+  if (!bereichDef(bereich)) return "Unbekannter Bereich";   // S078-7, meme garde
   if (!Array.isArray(rollen)) return "Rollenliste fehlt";
   if (!rollen.length) return "Mindestens eine Rolle wählen — eine leere Liste ändert nichts (Standard bleibt).";
   const unbekannt = rollen.filter((r) => !istProfil(r));

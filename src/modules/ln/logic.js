@@ -22,11 +22,70 @@
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
 import { isSakraFn } from "../../lib/lohn.js";
-import { dayDate, isoDay } from "../../lib/dates.js";
+import { dayDate, isoDay, montagVonWeekTag } from "../../lib/dates.js";
 import { isX, clean, gleicherName } from "../../lib/format.js";
 
 /** Clé stable d'un LN dans state:ln (identique au legacy lnKey). */
 export const lnKey = (tag, bi, d) => `${tag}|${bi}|${d}`;
+
+// ------------------------------------------------------------
+//  16.10.2026 · BUGS-947 S161-1 / S161-4 / S159-1 — LE MOIS D'UNE CLÉ LN,
+//  CALCULÉ UNE SEULE FOIS ET JUSTE.
+//
+//  Trois portes du LN lisaient le mois à la main, avec la même regex :
+//    /^(\d{2})\.(\d{2})-\d{2}\.\d{2}\.(\d{2})/
+//  puis `20${jahr} + "-" + ${monatDesMontags}`. Deux fautes dedans.
+//
+//  ① L'ANNÉE EST CELLE DU DIMANCHE. Un weekTag s'écrit « jour.mois du LUNDI –
+//  jour.mois.ANNÉE du DIMANCHE ». Sur « 29.12-04.01.27 », cette lecture
+//  rendait « 2027-12 » : le verrou interrogeait un mois qui n'existe pas
+//  encore, répondait « ouvert », et un refus de LN passait dans un décembre
+//  2026 déjà clôturé. Une semaine par an — celle qui porte le Nouvel An.
+//
+//  ② LE MOIS EST CELUI DU JOUR, PAS DU LUNDI. La clé porte l'INDEX du jour
+//  (`${tag}|${bi}|${d}`) : dans une semaine à cheval sur deux mois, le
+//  contrôle se posait toujours sur le mois du lundi, quel que soit le jour
+//  déposé ou jugé.
+//
+//  `montagVonWeekTag` (lib/dates.js, n°191) porte déjà la règle de l'année —
+//  « si le mois du lundi est APRÈS celui du dimanche, le lundi appartient à
+//  l'année précédente ». On l'emploie, au lieu d'une troisième copie.
+//
+//  Un mois illisible rend `null` : le doute ne refuse jamais (c'est la règle
+//  déjà écrite à `lnMonatVerriegelt` et à `einreichen`).
+// ------------------------------------------------------------
+/** « AAAA-MM » du JOUR que désigne une clé LN `${tag}|${bi}|${d}`.
+ *  Pour une clé de box (`…|box`), le mois du lundi — la box porte sa période,
+ *  et ses portes reçoivent le mois exact par leur paramètre `monat`. */
+export function lnMonatAusKey(key) {
+  const teile = String(key || "").split("|");
+  if (teile.length < 3) return null;
+  const d = teile.pop(); teile.pop();           // index du jour, puis bi
+  const montag = montagVonWeekTag(teile.join("|"));
+  if (!montag) return null;
+  const i = Number(d);
+  const tagDatum = Number.isFinite(i) ? dayDate(montag, i) : montag;
+  const iso = tagDatum ? isoDay(tagDatum) : "";
+  return iso ? iso.slice(0, 7) : null;
+}
+
+/** Tous les mois « AAAA-MM » touchés par une période de jours ISO, bornes
+ *  comprises. Une période illisible rend `[]` — aucun verdict. */
+export function monateImZeitraum(von, bis) {
+  const a = String(von || "").slice(0, 10), b = String(bis || "").slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(a) || !/^\d{4}-\d{2}-\d{2}$/.test(b)) return [];
+  const [von0, bis0] = a <= b ? [a, b] : [b, a];
+  const out = [];
+  let j = Number(von0.slice(0, 4)), m = Number(von0.slice(5, 7));
+  const jEnde = Number(bis0.slice(0, 4)), mEnde = Number(bis0.slice(5, 7));
+  // Borne de sûreté : 1200 mois (100 ans) — une période absurde ne boucle pas.
+  for (let n = 0; n < 1200 && (j < jEnde || (j === jEnde && m <= mEnde)); n++) {
+    out.push(`${j}-${String(m).padStart(2, "0")}`);
+    m += 1;
+    if (m > 12) { m = 1; j += 1; }
+  }
+  return out;
+}
 
 // ============================================================
 //  n°110 — LE GROS WARNUNG : LN inexistant, tant que pas bearbeitet.

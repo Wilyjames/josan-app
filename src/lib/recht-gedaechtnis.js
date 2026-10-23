@@ -63,8 +63,76 @@ export function rechtVerweigert(bereich) { return verweigert.has(bereich); }
 /** Oublie le refus d'un domaine — on redemandera une fois. Sans argument :
  *  les deux domaines. Les bancs s'en servent pour repartir d'une page neuve. */
 export function rechtWiederFragen(bereich) {
-  if (bereich === undefined) verweigert.clear();
-  else verweigert.delete(bereich);
+  if (bereich === undefined) { verweigert.clear(); rueckschlag.clear(); }
+  else { verweigert.delete(bereich); rueckschlag.delete(bereich); }
+}
+
+// ============================================================
+//  21.10.2026 — TOUT REFUS SE RETIENT, PAS SEULEMENT LE REFUS DE DROIT.
+//
+//  CE QUE LA PRODUCTION A PAYÉ. Du 14.10 au 21.10 au moins, sans une heure de
+//  répit, la base a reçu 780 appels par seconde à `stammdaten_fiche_schreiben`,
+//  tous refusés en 40001 `fiche_geaendert`, sur DEUX lignes seulement
+//  (`rbz4cl6`, `1nap0aq`). 293 millions de transactions annulées contre 3,9
+//  millions validées : 98,7 % du travail de la base, pour rien. La règle
+//  ci-dessus ne retenait qu'UN refus, le 42501 ; un 40001, un 28000, un 22023
+//  repartaient au passage suivant, sans mémoire et sans recul. Un refus qui ne
+//  réussira jamais était traité comme une panne passagère.
+//
+//  LA RÈGLE, mot pour mot celle de Wilfrid : tout refus se retient pour la
+//  session, et deux essais sont séparés par un recul. Le recul grandit d'un
+//  facteur trois à chaque refus d'affilée (5 s, 15 s, 45 s, 2 min 15, 6 min 45,
+//  20 min 15) ; au septième refus d'affilée, le domaine est refusé pour la
+//  session, comme un 42501. Un succès efface le compte : une panne réseau d'une
+//  minute ne condamne pas la journée.
+//
+//  CE QU'ON NE PERD PAS. Ce domaine ne porte que la COPIE en lignes : le bloc
+//  `app:stammdaten` (et `state:lohnsaetze`) part toujours, et c'est lui que les
+//  écrans lisent. Le recul ne retient aucune saisie, il retient un aller-retour.
+//
+//  CE QU'ON NE FAIT PAS : retenir un refus au-delà de la page, ni pour un autre
+//  compte. `kontoMelden` vide le recul avec les refus, pour la même raison.
+// ============================================================
+
+/** Les reculs successifs, en millisecondes. Après le dernier, le domaine est
+ *  refusé pour la session. */
+export const RUECKSCHLAG_STUFEN = Object.freeze([5_000, 15_000, 45_000, 135_000, 405_000, 1_215_000]);
+
+/** domaine → { anzahl : refus d'affilée, frueheste : instant du prochain essai }. */
+const rueckschlag = new Map();
+
+/** Le serveur vient de refuser ce domaine, quelle que soit la raison. Rend le
+ *  recul posé en millisecondes, ou `Infinity` quand le domaine est désormais
+ *  refusé pour la session. */
+export function rueckschlagMerken(bereich, jetzt = Date.now()) {
+  const vorher = rueckschlag.get(bereich);
+  const anzahl = (vorher ? vorher.anzahl : 0) + 1;
+  if (anzahl > RUECKSCHLAG_STUFEN.length) {
+    verweigert.add(bereich);
+    rueckschlag.set(bereich, { anzahl, frueheste: Infinity });
+    return Infinity;
+  }
+  const pause = RUECKSCHLAG_STUFEN[anzahl - 1];
+  rueckschlag.set(bereich, { anzahl, frueheste: jetzt + pause });
+  return pause;
+}
+
+/** Le serveur a accepté : le compte des refus d'affilée repart de zéro. */
+export function erfolgMerken(bereich) { rueckschlag.delete(bereich); }
+
+/** Faut-il s'abstenir MAINTENANT ? Vrai si le domaine est refusé pour la
+ *  session, ou si son recul n'est pas écoulé. C'est la seule question que les
+ *  chemins d'écriture posent avant de partir au serveur. */
+export function nichtJetzt(bereich, jetzt = Date.now()) {
+  if (verweigert.has(bereich)) return true;
+  const r = rueckschlag.get(bereich);
+  return !!r && jetzt < r.frueheste;
+}
+
+/** Pour les bancs et le journal : combien de refus d'affilée, et jusqu'à quand. */
+export function rueckschlagStand(bereich) {
+  const r = rueckschlag.get(bereich);
+  return r ? { anzahl: r.anzahl, frueheste: r.frueheste } : { anzahl: 0, frueheste: 0 };
 }
 
 /**
@@ -89,8 +157,9 @@ export function kontoMelden(kontoId) {
   const id = typeof kontoId === "string" && kontoId ? kontoId : null;
   if (!id || id === letztesKonto) return false;
   letztesKonto = id;
-  const gab = verweigert.size > 0;
+  const gab = verweigert.size > 0 || rueckschlag.size > 0;
   verweigert.clear();
+  rueckschlag.clear();
   return gab;
 }
 
@@ -103,5 +172,6 @@ export const gemeldetesKonto = () => letztesKonto;
  *  hériterait du compte posé par le banc d'avant. */
 export function rechtGedaechtnisVergessen() {
   verweigert.clear();
+  rueckschlag.clear();
   letztesKonto = null;
 }

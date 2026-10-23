@@ -26,6 +26,11 @@ import { phaseCSchliessen, phaseCOeffnen, PHASEC_SCHIRME } from "../../lib/phase
 import { darfSchreiben, schreibRollen } from "../../lib/roles.js";
 import { sGet, schreibFehlerText } from "../../lib/storage.js";
 import { clean } from "../../lib/format.js";
+// 16.10.2026 · BUGS-947 S183-4 / S182-4 — `berlinTag` est LE nom du jour
+// calendaire de la maison. Cet écran s'en écrivait un second (getFullYear /
+// getMonth / getDate), qui lit le fuseau de l'APPAREIL, et ailleurs il passait
+// une Date à `clean`, qui en rend « Mon Sep 07 2026 ».
+import { berlinTag } from "../../lib/dates.js";
 import { AKTEN_KEY, aktenRegisterAus } from "../../lib/akte.js";
 // Les compteurs d'AKTE vivent au carnet des documentations (`akte|<année>`,
 // lib/akte.js l.14) : la clé « dienste » lue ici jusqu'au 29.09 n'existait
@@ -214,13 +219,10 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     if (!g) return [];
     const bund = postfachDerGruppe(weeks, dok.anr ? { ...g, nurAnr: dok.anr } : g);
     const z = dok.zeitraum || null;
-    const tagVon = (x) => {
-      if (!x) return "";
-      if (typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x)) return x;
-      const d = new Date(x);
-      if (isNaN(d)) return "";
-      return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
-    };
+    // 16.10.2026 · BUGS-947 S182-4 — le jour d'un instant est celui de BERLIN,
+    // jamais celui du fuseau de l'appareil : une tablette réglée sur un
+    // fuseau à l'ouest de l'UTC datait les Einsätze de la veille.
+    const tagVon = (x) => berlinTag(x);
     const von = tagVon(z && z.von), bis = tagVon(z && z.bis);
     const [wtag, biText] = String(dok.baustelle).split("|");
     const tage = z && Array.isArray(z.tage) ? z.tage.map(Number) : null;
@@ -446,6 +448,48 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // la même grappe : en refaire un second calcul serait une seconde règle,
   // qui finirait par diverger de la première.
   const kontrollKaesten = checklistenKaesten;
+  // ------------------------------------------------------------
+  //  A14 · 22.10.2026 — ABZEICHNEN EINES PUNKTES DER CHECKLISTE.
+  //  Note 29 du Wortlaut, amendée sur la parole de Wilfrid : « oui, la
+  //  personne qui a contrôlé peut cocher elle-même dans l'app avec son nom et
+  //  l'heure ». Le geste vit ICI, avec ses frères `akteAnlegen` et
+  //  `entwurfLegen`, chacun sous SON droit — l'écran n'écrit pas, il rend.
+  //  Le droit est celui de la porte : le domaine `projekte`.
+  //
+  //  IL N'ENTRE PAS DANS `darfSchreiben` de l'écran, et c'est MESURÉ, pas
+  //  supposé : aucun des quatorze profils n'a `projekte` sans avoir aussi
+  //  `dateien` ou `akte` — ni d'usine, ni avec une surcharge qui retire les
+  //  deux. Un `|| kannPunktPruefen` de plus là-haut serait donc du code mort,
+  //  et il aurait fait rougir la clause ⑧ du banc f1-der-knopf pour rien.
+  const kannPunktPruefen = darfSchreiben("projekte", drole, schreibRechte);
+  //  L'ÉTAT DES CONTRÔLES vit sur l'entrée de l'AKTE, rangé sous la CLÉ
+  //  STABLE : l'écran la retrouve par `z.schluessel`, la porte écrit dessus.
+  //  Rien n'est deviné ici — sans dossier, il n'y a pas de contrôle à montrer.
+  const checklistenPruefungen = useMemo(() => {
+    const a = aktenRegister && checklistenGruppe
+      ? (checklisteAbgleich(aktenRegister, checklistenGruppe, projekte).akte || null) : null;
+    return a && a.pruefungen && typeof a.pruefungen === "object" ? a.pruefungen : null;
+  }, [aktenRegister, checklistenGruppe, projekte]);
+  const punktLaeuft = useRef(false);
+  //  Le geste est SYNCHRONE et avale sa promesse lui-même, comme ses frères :
+  //  le `geste()` de l'écran est synchrone, un rejet d'`async` lui échapperait
+  //  et le refus de la porte n'arriverait jamais à celui qui a cliqué.
+  const punktPruefen = (schluessel, geprueft) => {
+    if (punktLaeuft.current) return;
+    const a = aktenRegister && checklistenGruppe
+      ? (checklisteAbgleich(aktenRegister, checklistenGruppe, projekte).akte || null) : null;
+    const sag = (text, art) => { if (toast) toast(text, art); };
+    if (!a || !a.nummer) {
+      sag(tt("Für diese Baustelle gibt es keine Akte: ein Punkt wird erst nach dem Anlegen der Akte abgezeichnet."), "warn");
+      return;
+    }
+    punktLaeuft.current = true;
+    aktenRepository.punktGeprueft(a.nummer, schluessel, geprueft, { drole, schreibRechte, akteur })
+      .then(() => { sag(geprueft ? tt("Punkt abgezeichnet") : tt("Prüfung zurückgenommen")); })
+      .catch((e) => sag(tt(schreibFehlerText(e)), "err"))
+      .finally(() => { punktLaeuft.current = false; });
+  };
+
   const kontrollAkte = useMemo(
     () => (gruppe && aktenRegister ? (checklisteAbgleich(aktenRegister, gruppe, projekte).akte || null) : null),
     [gruppe, aktenRegister, projekte]);
@@ -467,8 +511,13 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // premier au dernier jour de la grappe. `null` quand aucune borne ne se lit.
   const kontrollZeitraum = useMemo(() => {
     if (!gruppe) return null;
+    // 16.10.2026 · BUGS-947 S183-4 — CHAQUE KONTROLLE NAISSAIT SANS SA
+    // PÉRIODE. `einsaetze[].datum` est TOUJOURS une Date (`dayDate`), et
+    // `clean(Date)` en rend « Mon Sep 07 2026 ... » : le filtre AAAA-MM-JJ ne
+    // retenait donc jamais rien, `kontrollZeitraum` valait toujours `null`, et
+    // la Kontrolle se préparait sans son Einsatzzeitraum — sans un mot.
     const tage = postfachDerGruppe(weeks, gruppe).einsaetze
-      .map((e) => clean(e.datum)).filter((s) => /^\d{4}-\d{2}-\d{2}$/.test(s)).sort();
+      .map((e) => berlinTag(e.datum)).filter((s) => /^\d{4}-\d{2}-\d{2}$/.test(s)).sort();
     if (!tage.length) return null;
     const p = lnwPerioden({ von: tage[0], bis: tage[tage.length - 1] })[0] || null;
     return p ? { von: p.von, bis: p.bis, label: p.label, monate: p.monate } : null;
@@ -885,6 +934,8 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
                « Akte anlegen » s'affiche pour les quatorze, et le dépôt au
                Postfach pour qui écrit les documents. */
             dokumente={checklistenKette} darfSchreiben={kannSchreiben || kannAkteAnlegen}
+            pruefungen={checklistenPruefungen}
+            onPunktGeprueft={kannPunktPruefen ? punktPruefen : undefined}
             onAkteAnlegen={kannAkteAnlegen ? akteAnlegen : undefined}
             onEntwurfSpeichern={kannEntwurfLegen ? entwurfLegen : undefined}
             /* L'ouverture d'un document repasse PAR LA PORTE — jamais par un

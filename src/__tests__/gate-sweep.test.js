@@ -65,8 +65,9 @@ import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { repositoriesVon, nacktAlle } from "../../scripts/v10/gardes/g8-bildschirm-je-tuer.mjs";
 import {
-  SRC, KONTROLLEN, GRUENDE, RUECKWEG_WORT, KRITERIEN, balayen, zaehle,
+  SRC, KONTROLLEN, GRUENDE, RUECKWEG_WORT, KRITERIEN, IDIOM, balayen, zaehle,
   hilfsObjekte, hilfsFunktionen, korpusVon, signaturVon, kontrollenVon, ruferVon,
+  PLAFOND_HELFER, helferGipfel,
 } from "../../scripts/v10/gardes/gate-sweep.mjs";
 import {
   beweiseLaden, spaltenFuerTore, gruenMitBeweis, SPALTEN_GATE, SEITEN, STAENDE, OFFEN, PASS, FAIL, BLOCKED, herkunftVon,
@@ -100,8 +101,11 @@ const SUMME = zaehle(TORE);
 const ALT = existsSync(ZIEL) ? JSON.parse(readFileSync(ZIEL, "utf8")) : null;
 const GLEICHE_REGEL = !!ALT && ALT.kriterien === KRITERIEN;
 
-/** Les contrôles qui étaient VERTS et ne le sont plus. */
-function rueckschritte(alt, neu) {
+/** Les contrôles qui étaient VERTS et ne le sont plus — une ligne par
+ *  cellule, avec l'état qu'elle a PRIS : un `rot` dit que l'instrument juge
+ *  encore et refuse, un `ohne` dit qu'il a cessé de juger. Les deux sont des
+ *  pertes ; elles ne se lisent pas de la même façon. */
+function verlusteVon(alt, neu) {
   if (!alt || !Array.isArray(alt.tore)) return [];
   const jetzt = new Map(neu.map((t) => [t.porte, t]));
   const raus = [];
@@ -111,13 +115,134 @@ function rueckschritte(alt, neu) {
     for (const k of KONTROLLEN) {
       const avant = ((a.kontrollen || {})[k] || {}).stand;
       const apres = ((n.kontrollen || {})[k] || {}).stand;
-      if (avant === "gruen" && apres !== "gruen") raus.push(`${a.porte} · ${k} : ${avant} → ${apres || "absent"}`);
+      if (avant !== "gruen" || apres === "gruen") continue;
+      raus.push({
+        porte: a.porte, kontrolle: k, vorher: avant, nachher: apres || "absent",
+        text: `${a.porte} · ${k} : ${avant} → ${apres || "absent"}`,
+      });
     }
   }
   return raus;
 }
 
-const RUECK = GLEICHE_REGEL ? rueckschritte(ALT, TORE) : [];
+/** LES PERTES, TOUJOURS MESURÉES — même quand la règle a changé. La garde ②
+ *  ne PARLE que sous la même règle, et c'est juste ; mais la mesure, elle, se
+ *  fait dans tous les cas, parce que la garde ② bis en a besoin. */
+const VERLUSTE = verlusteVon(ALT, TORE);
+
+const RUECK = GLEICHE_REGEL ? VERLUSTE.map((v) => v.text) : [];
+
+// ============================================================
+//  16.10.2026 · BUGS-947 (L15) — LE TROU DE LA GARDE DE MÉMOIRE.
+//
+//  Quand l'empreinte des critères change, la garde ② SE TAIT : elle refuse de
+//  comparer deux mesures faites avec deux mètres différents. C'est juste, et
+//  c'est aussi une porte ouverte : sous couvert d'un changement de règle,
+//  TOUTE perte de vert passe, y compris celle qu'aucun changement de règle
+//  n'explique.
+//
+//  CE N'EST PAS UNE CRAINTE, C'EST ARRIVÉ. Mesure rapportée par la
+//  coordination cette nuit : quatre portes du module `ln` passent de « gruen »
+//  à « ohne » sur CLOSED MONTH. Les lignes de preuve que le registre citait
+//  existent encore à l'identique, et l'une des portes a gagné deux verrous de
+//  plus — la protection n'a pas bougé, elle est plus forte. Ce qui a bougé,
+//  c'est le CODE : le calcul du mois est parti dans une fonction d'appui. La
+//  règle de CLOSED MONTH, elle, n'avait pas changé d'un mot. Une garde qui se
+//  tait sur tout dès qu'un SEUL contrôle change de règle laisserait passer
+//  cela sans un bruit, et le registre dirait « ohne », qui se lit « rien à
+//  surveiller ici ».
+//
+//  LA RÈGLE NEUVE : un changement de règle ne peut faire perdre des verts QUE
+//  sur les contrôles dont la règle a changé, et ces contrôles sont NOMMÉS
+//  ici, chacun avec le mot que le moteur a inscrit dans son empreinte. La
+//  déclaration ne se croit pas : son mot doit être DANS l'empreinte (sans
+//  quoi n'importe qui s'autoriserait n'importe quelle perte en écrivant une
+//  ligne de banc), et elle n'autorise rien du tout quand l'empreinte n'a pas
+//  bougé — là, c'est ② qui parle, et elle n'accepte aucune perte. Une
+//  déclaration oubliée ne protège donc jamais rien.
+//
+//  MESURÉ SUR CE LOT, contre le registre de `76b259d1c` : 87 verts perdus,
+//  50 devenus `rot` et 37 devenus `ohne`, et TOUS sur ces deux contrôles —
+//  DOUBLE CLICK 41, IDEMPOTENCE 46. Aucun autre contrôle n'a perdu une seule
+//  cellule. Les 87 étaient des verts FAUX : ils se tenaient sur une forme
+//  présente, jamais sur un comportement.
+// ============================================================
+const REGEL_GEAENDERT = {
+  "RÜCKWEG": {
+    wort: "rueckwegGrenze",
+    motif: "18.10 (train 4) : la declaration @rueckweg ne deborde plus sur la porte voisine — "
+      + "la lecture remonte depuis la porte, traverse vides et commentaires, et la premiere ligne "
+      + "de CODE la borne (rueckwegErklaert). Mesure : la marque de ereignisEntscheiden peignait "
+      + "stellungnahmeAntworten et stellungnahmeStatus (notation, transferts d'une ligne empiles), "
+      + "celle de markAlleGelesen peignait bestaetigen, ablehnen et erinnern (notifications), celle "
+      + "de rueckgabeEinreichen peignait ses voisines (material) : six verts retires etaient des "
+      + "verts HERITES, pas mesures. Meme jour : « neuEntscheiden » entre dans selbstUmkehr (R2) — "
+      + "une porte qui re-decide se defait d'elle-meme, comme la Schuldfrage ; "
+      + "rueckgabeNeuEntscheiden, seule porte de cette forme, passe de vert herite a R2.",
+  },
+  "DOUBLE CLICK": {
+    wort: "zweiterKlickZustand",
+    motif: "une garde d'EXISTENCE (if (!alt) throw) ne compte plus comme garde de second clic : "
+      + "la condition doit interroger ce que le premier clic a CHANGE. "
+      + "EXCEPTION DU RETRAIT DUR (L07, 16.10 ; nommee en toutes lettres le 17.10 sur demande de la "
+      + "coordination) : quand le geste SUPPRIME, l'absence EST l'etat — if (!x) throw compte comme "
+      + "garde de second clic A LA CONDITION que la recherche et la suppression se nomment par la "
+      + "meme liste et la meme clef (harteLoeschung, conditions a/b/c). Sans cette phrase, une "
+      + "cellule juste se lirait comme une entorse et servirait de precedent aux gardes d'existence "
+      + "tolerees qu'elle n'est pas",
+  },
+  "IDEMPOTENCE": {
+    wort: "kennungStabil",
+    motif: "l'idempotence ne se lit plus dans la PRESENCE du mot id: mais dans une ADRESSE stable : "
+      + "une identite fabriquee a l'ecriture sur une porte qui empile ne reprend rien. "
+      + "17.10 (train 4) : la GARDE DE CONTENU mesuree par les bancs D-IDEM compte comme adresse — "
+      + "la porte relit le magasin, cherche l'ecrit au contenu entier (gleicherInhalt = ….find() "
+      + "et if (gleicherInhalt) return) et rend la piece deja ecrite ; le rejeu sans clef retombe "
+      + "sur la meme piece. Le mot seul ne prouve rien : il faut la recherche ET le retour. "
+      + "Meme jour, seconde forme : la garde schon (Q-B1) — la relecture cherche LA PIECE puis sort "
+      + "sur sa presence ou sur l etat de la derniere decision avant d ajouter ; une clef d envoi "
+      + "omissible (clientRequestId) ne compte toujours pas. "
+      + "Meme jour, troisieme lecture : l empilement LOCAL d une porte qui ne tient pas le magasin "
+      + "(aucune ecriture propre dans le corps : ni sSet, ni setItem, ni table, ni schreibungVormerken) "
+      + "rend ohne I3, pas rouge — l inventaire d un ZIP ou le rapport d une cloture meurt avec l appel, "
+      + "et ce qui s ecrit passe par une autre porte, mesuree a sa propre ligne (la lehre de S3). "
+      + "Le piege tient : empiler PUIS poser la liste par sSet reste rouge. "
+      + "Meme jour, quatrieme et cinquieme lectures : le TABLEAU-RAPPORT local (const x = [] qui ne "
+      + "parait dans aucune ecriture de magasin) ne compte pas pour la pile — il nourrit le retour et "
+      + "le journal et meurt avec l appel ; et la GARDE DE VACUITE devant une remise a zero (sortie "
+      + "sur !store.champ.length AVANT la pile, ecriture qui pose : [] ou : {}) vaut garde de rejeu — "
+      + "un tableau deja vide ne se vide pas deux fois. Les pieges tiennent : une liste fraiche posee "
+      + "au magasin accuse, une remise a zero sans sortie de vacuite accuse",
+  },
+  // 16.10.2026 · JOSAN-V2-016. Les trois controles de droit lisent `tor.wache`
+  // en premier et rendaient vert sur sa seule DECLARATION. Or `seriellesReposi-
+  // tory` sort de la garde toute methode nommee dans `nurLesen` : une porte
+  // ainsi declaree, qui ECRIT quand meme, recevait trois verts de droit sur une
+  // garde qui ne la couvre pas. Les verts perdus ici sont des verts VOULUS.
+  "GOOD ACTOR": {
+    wort: "nurLesenGarde",
+    motif: "une porte nommee dans `nurLesen` est hors de la garde : sa declaration ne prouve plus "
+      + "que la porte sait qui agit, il faut que sa signature ou son corps le disent",
+  },
+  "WRONG ACTOR": {
+    wort: "nurLesenGarde",
+    motif: "une porte nommee dans `nurLesen` est hors de la garde du droit : le refus doit se lire "
+      + "DANS son corps, la declaration de garde ne vaut plus comme preuve",
+  },
+  "LIVE RIGHT REMOVED": {
+    wort: "nurLesenGarde",
+    motif: "une porte nommee dans `nurLesen` ne relit aucune matrice a chaque appel, puisque la "
+      + "garde ne la couvre pas : sans droit dans son corps, il n'y a rien qui doive rester vivant",
+  },
+};
+
+/** Les pertes qu'AUCUNE règle déclarée n'explique. Sous une règle inchangée,
+ *  la déclaration ne vaut rien : ② refuse déjà toute perte, et une
+ *  déclaration laissée là ne doit pas devenir un passe-droit permanent. */
+function unerklaerteVerluste(verluste, erklaert, gleicheRegel) {
+  if (gleicheRegel) return verluste;
+  return verluste.filter((v) => !erklaert[v.kontrolle]);
+}
 
 // Wortlaut 541 : les preuves du LAUF 4, et les colonnes banc et écran qu'elles portent.
 const BEWEISE = beweiseLaden();
@@ -245,12 +370,660 @@ describe("GATE SWEEP · le balayage lui-même", () => {
     expect(t.kontrollen["AUDIT"].stand, "la façade n'a pas retrouvé son implémentation").toBe("gruen");
     expect(t.kontrollen["AUDIT"].zeile).toBeGreaterThan(t.zeile === null ? 0 : 0);
   });
+
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 L09 — LA BORNE NE DOIT JAMAIS TRANCHER.
+  //
+  //  Le corpus d'une porte ne dependait pas de ce qu'elle appelle mais du
+  //  RANG auquel son fichier declarait ses aides : un compte de six sur une
+  //  liste prise de haut en bas. Declarer une fonction sans rapport plus
+  //  haut dans le meme fichier faisait sortir le verrou du mois clos du
+  //  corpus d'une porte dont aucune ligne n'avait bouge, et ④ passait de
+  //  VERT a HORS SUJET. N'importe quel lot pouvait donc faire tomber ce
+  //  controle chez un autre sans le savoir.
+  //
+  //  On prend maintenant toutes les aides que la facade appelle. Il reste
+  //  une borne de securite, posee tres au-dessus du maximum mesure pour
+  //  qu'un fichier pathologique ne fasse pas remonter la maison entiere.
+  //  CETTE CLAUSE EST LA POUR QU'ELLE NE DECIDE JAMAIS EN SILENCE : le jour
+  //  ou une porte l'approche, ce banc le DIT, au lieu de laisser une
+  //  troncature trancher un verdict. Et alors on relit le perimetre — on ne
+  //  monte pas la borne pour faire taire le banc.
+  // ------------------------------------------------------------
+  it("GARDE — aucune porte n'approche la borne des fonctions d'appui : elle ne tranche aucun verdict", () => {
+    expect(helferGipfel.hoehe, "le balayage n'a pas publie son point le plus haut").toBeGreaterThan(0);
+    expect(
+      helferGipfel.hoehe,
+      `la porte ${helferGipfel.tor}:${helferGipfel.zeile} remonte ${helferGipfel.hoehe} `
+      + `fonctions d'appui, sur une borne de ${PLAFOND_HELFER} : on s'approche de la troncature, `
+      + "et une troncature decide d'un verdict par le RANG de declaration. "
+      + "Relire le perimetre de korpusVon — ne PAS monter la borne.",
+    ).toBeLessThanOrEqual(PLAFOND_HELFER - 8);
+  });
+
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 L09 — LE FAUX VERT QUE CE CORRECTIF A FABRIQUE,
+  //  NOMME ICI AU LIEU D'ETRE TU.
+  //
+  //  En retirant le rang de declaration du corpus, `korrekturKontext` entre
+  //  dans le corpus de `durchfuehrungRepository.setzen`. Elle LIT un etat
+  //  (`abschlussRepository.istGeschlossen`) et n'ecrit rien : le controle ⑦
+  //  la prend donc pour un LECTEUR LOCAL, commence sa fenetre a son appel, et
+  //  trouve juste dessous le refus du MOIS CLOS (:248) qu'il compte pour une
+  //  garde de SECOND CLIC. Le verdict d'avant, `ohne` D2, etait LE BON : cette
+  //  porte POSE une valeur et NOMME le second clic (`unveraendert`).
+  //
+  //  Ce n'est pas une classe neuve : la base porte deja le meme faux vert sur
+  //  `zeitbefundRepository.abrechnungSetzen` ⑦ (:686, le refus du mois lui
+  //  aussi), sans rien de ce lot — c'est l'avertissement que la note du
+  //  01.10 a laisse dans `kontrollenVon` (« citaient alors un verrou de mois
+  //  ou un refus de droit au lieu de leur vrai refus »).
+  //
+  //  LE REMEDE EST ECRIT, MESURE ET PAS POSE : ecarter du lecteur local les
+  //  noms de `monatsPrueferVon` retire les DEUX faux verts, et fait passer
+  //  `abrechnungSetzen` ⑦ a `rot` D1 — verdict relu, et JUSTE (elle empile un
+  //  `korrekturen` avec une identite frappee a l'ecriture, et ne compare rien
+  //  entre sa relecture et son ecriture). Le publier change la REGLE d'un
+  //  controle : cela demande son propre mot declare dans `REGEL_GEAENDERT`,
+  //  et non l'excuse de `zweiterKlickZustand`, qui decrit autre chose. C'est
+  //  un lot a soi (RAPPORT-L15).
+  //
+  //  CETTE CLAUSE EPINGLE donc les deux cellules telles qu'elles sont : le
+  //  jour ou l'une bouge, le banc le dit, et personne ne decouvre un faux
+  //  vert devenu invisible.
+  // ------------------------------------------------------------
+  it("GARDE — les deux faux verts de ⑦ qui citent un verrou de mois sont EPINGLES, pas tus", () => {
+    // ON EPINGLE LA NATURE DE LA PREUVE, PAS SON NUMERO DE LIGNE.
+    //
+    // Premiere version de cette clause : `expect(c.zeile).toBe(248)`. C'etait
+    // le defaut que j'ai moi-meme diagnostique sur `HORS_BANC` — « une
+    // citation qui epingle un NUMERO DE LIGNE ne mesure pas ce qu'elle croit
+    // mesurer, elle mesure la stabilite du fichier ». Les deux portes vivent
+    // dans des fichiers que d'autres lots touchent : sur l'arbre
+    // d'integration, les memes lignes se lisent deja :258 et :770. La clause
+    // aurait rougi a la fusion en accusant un code qui n'a pas bouge.
+    //
+    // ET LE TEXTE NE SUFFIT PAS ICI : `throw new Error(ABRECHNUNG_NACH_ABSCHLUSS)`
+    // parait DEUX fois dans `zeitbefund/repository.js` (deux portes soeurs
+    // portent la meme garde, :686 et :770), donc l'unicite exigee pour
+    // `HORS_BANC` n'est pas atteignable. On epingle donc ce qui ne derive
+    // pas : le controle est VERT, et la ligne qu'il cite pour preuve NOMME LA
+    // CLOTURE DU MOIS. C'est exactement l'enonce du faux vert, et il tient
+    // quel que soit le numero.
+    const VERROU_DU_MOIS = /\bABRECHNUNG_NACH_ABSCHLUSS\b|\bkorrektur\.fehler\b/;
+    // 16.10.2026 · BUGS-947, fusion de la seconde vague — L'ENTREE
+    // `zeitbefundRepository.abrechnungSetzen` EST RETIREE PAR LA MESURE que
+    // cette clause exigeait : le faux vert est mort par REPARATION, pas par
+    // excuse. La porte porte desormais une vraie garde de rejeu
+    // (`clientRequestId`, meme idiome que ses quatre voisines, posee APRES
+    // toutes les gardes — zeitbefund/repository.js, bloc « DEUX CLICS
+    // FAISAIENT DEUX LIGNES DE PAIE »), et la preuve ⑦ du registre cite
+    // cette garde reelle (`if (schon) return schon;`), plus le verrou du
+    // mois. Le vert est devenu juste ; l'epingle n'a plus d'objet.
+    //
+    // 18.10.2026 · train 4 — LA SECONDE ENTREE MEURT DE LA MEME MORT, mesuree
+    // comme la clause l'exige : `durchfuehrungRepository.setzen` reconnait
+    // desormais la repetition EN TETE de porte (`if (unveraendert) return
+    // vorherEintrag…`, avant l'ecriture et avant le verrou — decision n°465),
+    // parce que le banc des 28 jours a montre que le rejeu REECRIVAIT le
+    // magasin (ts + main du second clic, deux recits du meme fait). La preuve
+    // ⑦ de la lecture fraiche cite cette garde reelle, plus le refus du mois
+    // que `korrekturKontext` pretait a une relecture. Le temoin
+    // train4-durchfuehrung-rejeu-ohne-schrift.test.js mesure la garde dans
+    // les deux sens. Le vert est devenu juste ; la liste est vide, et la
+    // clause reste debout pour le prochain faux vert de cette famille.
+    const epingles = [];
+    for (const [porte, pourquoi] of epingles) {
+      const t = TORE.find((x) => x.porte === porte);
+      expect(t, `la porte ${porte} a disparu`).toBeTruthy();
+      const c = t.kontrollen["DOUBLE CLICK"];
+      expect(
+        c.stand,
+        `${porte} ⑦ (${pourquoi}) : si ce controle n'est plus vert, le remede du lecteur local `
+        + "a ete pose — retirer cette entree, et declarer sa regle dans REGEL_GEAENDERT avec son "
+        + "propre mot (zweiterKlickZustand decrit autre chose)",
+      ).toBe("gruen");
+      const quelle = readFileSync(join(RACINE_PROJEKT, t.datei), "utf8").split("\n");
+      const zitat = quelle[c.zeile - 1] || "";
+      expect(
+        zitat,
+        `${porte} ⑦ cite ${t.datei}:${c.zeile}, qui ne nomme plus la cloture du mois : `
+        + "ce n'est plus le faux vert decrit ici, et il faut le MESURER avant de toucher a "
+        + "cette clause (RAPPORT-L15)",
+      ).toMatch(VERROU_DU_MOIS);
+      // Et c'est bien un REFUS qui sert de preuve a un controle de second clic.
+      expect(zitat, `${porte}:${c.zeile} ne porte pas un refus`).toMatch(/throw\s+new\s+Error/);
+    }
+  });
+
+  it("GARDE — le corpus d'une porte ne depend pas du RANG auquel son fichier declare ses aides", () => {
+    // LE TEMOIN EST ECRIT ICI : la meme porte, le meme verrou, et la seule
+    // difference est une fonction SANS RAPPORT declaree plus haut. Le verrou
+    // doit se lire dans les deux cas — et sur SA ligne, pas sur l'appel.
+    const base = [
+      'import { abschlussRepository } from "../../lib/abschluss.js";',
+      'import { sSet, sGet, seriellesRepository } from "../../lib/storage.js";',
+      "const KEY = \"t\";",
+      // CINQ AIDES SANS RAPPORT, puis le verrou. Elles sont ecrites sur
+      // trois lignes parce que c'est ainsi que la maison declare ses
+      // fonctions, et que c'est ainsi que l'outil les voit.
+      ...[1, 2, 3, 4, 5].flatMap((i) => [`function a${i}() {`, `  return ${i};`, "}"]),
+      "async function monatsTor(monat) {",
+      "  const zu = await abschlussRepository.istGeschlossen(monat);",
+      "  return zu ? \"zu\" : null;",
+      "}",
+      "const _roh = {",
+      "  async schreiben({ monat, betrag, akteur, grund }) {",
+      "    if (!grund) throw new Error(\"Grund ist Pflicht\");",
+      // LA PORTE APPELLE TOUT LE MONDE : c'est ce qui remplit le corpus et
+      // ce qui faisait de la place au plafond un rang de declaration.
+      "    const n = a1() + a2() + a3() + a4() + a5() + a6();",
+      "    const halt = await monatsTor(monat);",
+      "    if (halt) throw new Error(halt);",
+      "    const alt = await sGet(KEY, {});",
+      "    if (alt.betrag === betrag) return alt;",
+      "    const neu = { ...alt, betrag, akteur, n };",
+      "    await sSet(KEY, neu);",
+      "    return neu;",
+      "  },",
+      "};",
+      "export const temoinRepository = seriellesRepository(KEY, _roh, {});",
+    ];
+    const A6 = ["function a6() {", "  return 6;", "}"];
+    const iVerrou = base.findIndex((z) => /^async function monatsTor/.test(z));
+    // `a6` declaree APRES le verrou : cinq aides avant lui, il entre encore.
+    const sansPousse = base.slice();
+    sansPousse.splice(iVerrou + 4, 0, ...A6);
+    // LA MEME SOURCE, A TROIS LIGNES PRES : `a6` declaree AVANT le verrou.
+    // Elle prend la sixieme place et pousse `monatsTor` au septieme rang.
+    // AUCUNE LIGNE DE LA PORTE N'A BOUGE.
+    const pousse = base.slice();
+    pousse.splice(iVerrou, 0, ...A6);
+
+    const verrouVu = (lignes) => {
+      const nz = nacktAlle(lignes);
+      const fns = hilfsFunktionen(lignes, nz);
+      const objs = hilfsObjekte(lignes, nz);
+      const me = [...(objs.get("_roh") || new Map())].find(([n]) => n === "schreiben");
+      expect(me, "le temoin n'expose pas sa porte").toBeTruthy();
+      const korpus = korpusVon({ name: "schreiben", zeile: me[1].zeile, ...me[1] }, lignes, nz, objs, fns);
+      return korpus.find((z) => /istGeschlossen\s*\(/.test(z.code || ""));
+    };
+
+    const sans = verrouVu(sansPousse);
+    const avec = verrouVu(pousse);
+    // LE TEMOIN DOIT POUVOIR ECHOUER : sans cette premiere affirmation, une
+    // source que l'outil ne lit pas du tout passerait pour une preuve.
+    expect(sans, "le verrou du temoin ne se lit meme pas sans la fonction qui pousse").toBeTruthy();
+    expect(
+      avec,
+      "une fonction SANS RAPPORT declaree plus haut a fait sortir le verrou du corpus : "
+      + "le rang de declaration decide encore d'un verdict (BUGS-947 L09)",
+    ).toBeTruthy();
+    // Et la preuve cite la ligne du VERROU, pas celle de l'appel.
+    expect(avec.code).toMatch(/istGeschlossen/);
+  });
+
+  // ------------------------------------------------------------
+  //  UN EMPILEMENT ECRIT DEFENSIVEMENT N'EST PAS UN REMPLACEMENT (16.10).
+  //
+  //  `anhaengen` exigeait une LETTRE apres les trois points, donc
+  //  `[...((store && store.items) || []), a]` ne mordait pas. Et quand
+  //  `haeuftAn` est faux, ⑧ ne peut plus rendre que `ohne` I0, dont la legende
+  //  dit : « eine Wiederholung ersetzt, sie häuft nichts an ». Le registre
+  //  DECLARAIT donc remplacantes deux portes que le banc de la maison mesure
+  //  empilantes — `didem-19-anschlag-deux-annonces` : « sans clef, 2
+  //  annonce(s) pour un clic ». Un faux `ohne` qui CACHE un defaut, l'inverse
+  //  d'un faux rouge qui en invente un.
+  //
+  //  LES DEUX TEMOINS SONT ECRITS ICI, et le second est le faux rouge
+  //  symetrique : un ensemble LU defensivement (`[...(x || [])][0]`) ne doit
+  //  pas devenir un empilement.
+  // ------------------------------------------------------------
+  it("GARDE — `[...(x || []), neuf]` empile, et ⑧ ne le declare plus remplacant", () => {
+    const EMPILE = "    await sSet(KEY, { items: [...((s && s.items) || []), neu] });";
+    const LISE = "    const erste = [...((s && s.items) || [])][0] || null;";
+    // LE CONSTAT LUI-MEME, EPINGLE : la lecture d'avant est AVEUGLE a cette
+    // ligne. Si cette affirmation tombe un jour, c'est que `anhaengen` a ete
+    // elargi — et alors `anhaengenGeklammert` n'a plus de raison d'etre.
+    expect(IDIOM.anhaengen.test(EMPILE),
+      "`anhaengen` voit maintenant l'empilement entre parentheses : la lecture separee de ⑧ "
+      + "n'a plus de raison d'etre, la retirer au lieu de la laisser dormir",
+    ).toBe(false);
+    expect(IDIOM.anhaengenGeklammert.test(EMPILE), "l'empilement defensif n'est pas vu").toBe(true);
+
+    const TEMOIN = [
+      'import { sGet, sSet } from "../../lib/storage.js";',
+      "const KEY = \"state:demo\";",
+      "const kv = {",
+      "  async empilen({ text, akteur }) {",
+      "    const s = await sGet(KEY, { items: [] });",
+      "    const neu = { id: uid(), text, von: akteur || null };",
+      EMPILE,
+      "    await logEreignis({ domaene: \"demo\", akteur });",
+      "    return neu;",
+      "  },",
+      "  async lesenUndSetzen({ karte, akteur }) {",
+      "    const s = await sGet(KEY, { items: [] });",
+      LISE,
+      "    await sSet(KEY, karte);",
+      "    await logEreignis({ domaene: \"demo\", akteur, vorher: erste });",
+      "    return karte;",
+      "  },",
+      "  async inhaltGeschuetzt({ text, akteur }) {",
+      "    const s = await sGet(KEY, { items: [] });",
+      "    const neu = { id: uid(), text, von: akteur || null };",
+      "    const gleicherInhalt = s.items.find((e) => e && e.text === text && e.von === (akteur || null));",
+      "    if (gleicherInhalt) return gleicherInhalt;",
+      "    await sSet(KEY, { items: [...((s && s.items) || []), neu] });",
+      "    await logEreignis({ domaene: \"demo\", akteur });",
+      "    return neu;",
+      "  },",
+      "  async schonGeschuetzt({ text, akteur }) {",
+      "    const s = await sGet(KEY, { items: [] });",
+      "    const neu = { id: uid(), text, von: akteur || null };",
+      "    const schon = s.items.find((e) => e && e.text === text);",
+      "    if (schon) return { eintrag: schon, wiederholung: true };",
+      "    await sSet(KEY, { items: [...((s && s.items) || []), neu] });",
+      "    await logEreignis({ domaene: \"demo\", akteur });",
+      "    return neu;",
+      "  },",
+      "  async schonOhneSuche({ text, akteur, schonDa }) {",
+      "    const s = await sGet(KEY, { items: [] });",
+      "    const neu = { id: uid(), text, von: akteur || null };",
+      "    const schon = schonDa; // le MOT sans la relecture du magasin",
+      "    if (schon) return { eintrag: schon };",
+      "    await sSet(KEY, { items: [...((s && s.items) || []), neu] });",
+      "    await logEreignis({ domaene: \"demo\", akteur });",
+      "    return neu;",
+      "  },",
+      "  async schonMehrzeilig({ text, akteur }) {",
+      "    const s = await sGet(KEY, { items: [] });",
+      "    const neu = { id: uid(), text, von: akteur || null };",
+      "    const schon = s.items",
+      "      .filter(Boolean)",
+      "      .find((e) => e.text === text && e.von === (akteur || null));",
+      "    if (schon) return { eintrag: schon, wiederholung: true };",
+      "    await sSet(KEY, { items: [...((s && s.items) || []), neu] });",
+      "    await logEreignis({ domaene: \"demo\", akteur });",
+      "    return neu;",
+      "  },",
+      "  async schonMehrzeiligRuf({ text, akteur, clientRequestId = null }) {",
+      "    const s = await sGet(KEY, { items: [] });",
+      "    const neu = { id: uid(), text, von: akteur || null };",
+      "    const schon = s.items",
+      "      .filter(Boolean)",
+      "      .find((e) => e.clientRequestId === clientRequestId);",
+      "    if (schon) return { eintrag: schon, wiederholung: true };",
+      "    await sSet(KEY, { items: [...((s && s.items) || []), neu] });",
+      "    await logEreignis({ domaene: \"demo\", akteur });",
+      "    return neu;",
+      "  },",
+      "  async berichtet({ karte, akteur }) {",
+      "    const s = await sGet(KEY, { items: [] });",
+      "    const getan = [];",
+      "    for (const e of s.items || []) if (e && e.offen) getan.push(e.id);",
+      "    await sSet(KEY, karte);",
+      "    await logEreignis({ domaene: \"demo\", akteur, details: { getan: getan.length } });",
+      "    return { getan };",
+      "  },",
+      "  async berichtGebaut({ text, akteur }) {",
+      "    const liste = [];",
+      "    liste.push({ id: uid(), text });",
+      "    await sSet(KEY, liste);",
+      "    await logEreignis({ domaene: \"demo\", akteur });",
+      "    return liste;",
+      "  },",
+      "  async geleert({ wer, grund }) {",
+      "    const s = await sGet(KEY, { items: [], audit: [] });",
+      "    if (!s.items.length) return { anzahl: 0 };",
+      "    const audit = [...s.audit, { id: uid(), wer, grund }];",
+      "    await sSet(KEY, { items: [], audit });",
+      "    await logEreignis({ domaene: \"demo\", akteur: wer });",
+      "    return { anzahl: s.items.length };",
+      "  },",
+      "  async geleertOhneWache({ wer, grund }) {",
+      "    const s = await sGet(KEY, { items: [], audit: [] });",
+      "    const audit = [...s.audit, { id: uid(), wer, grund }];",
+      "    await sSet(KEY, { items: [], audit });",
+      "    await logEreignis({ domaene: \"demo\", akteur: wer });",
+      "    return { anzahl: s.items.length };",
+      "  },",
+      "  async altesBereinigen({ akteur }) {",
+      "    const s = await sGet(KEY, { items: [] });",
+      "    const tote = s.items.filter((e) => e && e.verwaist);",
+      "    const protokoll = s.protokoll || [];",
+      "    await sSet(KEY, { items: s.items.filter((e) => e && !e.verwaist), protokoll: [...protokoll, { id: uid(), anzahl: tote.length }] });",
+      "    await logEreignis({ domaene: \"demo\", akteur });",
+      "    return tote.length;",
+      "  },",
+      "  async exportiert({ stuecke, akteur }) {",
+      "    const zeilen = [];",
+      "    for (const s of stuecke || []) zeilen.push({ datei: s.name || \"—\" });",
+      "    await logEreignis({ domaene: \"demo\", akteur });",
+      "    return { zeilen };",
+      "  },",
+      "  async inhaltNurWort({ text, akteur }) {",
+      "    const s = await sGet(KEY, { items: [] });",
+      "    const neu = { id: uid(), text, von: akteur || null };",
+      "    const gleicherInhalt = false; // le MOT sans la recherche",
+      "    if (gleicherInhalt) return neu;",
+      "    await sSet(KEY, { items: [...((s && s.items) || []), neu] });",
+      "    await logEreignis({ domaene: \"demo\", akteur });",
+      "    return neu;",
+      "  },",
+      "};",
+      "export const demoRepository = seriellesRepository(KEY, kv);",
+      "",
+    ].join("\n");
+    const zeilen = TEMOIN.split("\n");
+    const nz = nacktAlle(zeilen);
+    const objekte = hilfsObjekte(zeilen, nz);
+    const repo = repositoriesVon(TEMOIN, "src/modules/demo/repository.js")[0];
+    expect(repo, "le temoin n'expose aucun repository").toBeTruthy();
+    const lis = (nom) => {
+      const m = repo.methoden.find((x) => x.name === nom);
+      const korpus = korpusVon(m, zeilen, nz, objekte, hilfsFunktionen(zeilen, nz));
+      return kontrollenVon({
+        korpus, signatur: signaturVon(korpus), schreibend: true, name: nom,
+        geschwister: new Set(repo.methoden.map((x) => x.name)),
+      });
+    };
+    // ① LA PORTE QUI EMPILE, avec une identite frappee a l'ecriture : I2, et
+    //    surtout PAS `ohne` I0 (« une repetition remplace »).
+    const empile = lis("empilen")["IDEMPOTENCE"];
+    expect(empile.stand, "une porte qui empile derriere une parenthese se declare encore remplacante")
+      .toBe("rot");
+    expect(empile.grund, "l'identite est frappee a l'ecriture : le motif doit le dire").toBe("I2");
+    // ② LE FAUX ROUGE SYMETRIQUE : une LECTURE defensive n'empile rien, et la
+    //    porte qui remet la carte ENTIERE garde son `ohne` I0.
+    const lu = lis("lesenUndSetzen")["IDEMPOTENCE"];
+    expect(lu.stand, "un ensemble LU entre parentheses est pris pour un empilement : "
+      + "c'est le faux rouge symetrique du faux `ohne` que cette regle corrige").toBe("ohne");
+    expect(lu.grund, "et son motif reste celui du remplacement de la cle entiere").toBe("I0");
+    // ③ 17.10 (train 4) — LA GARDE DE CONTENU MESUREE (didem-13 ② et ⑦) :
+    //    la recherche au contenu entier PUIS le retour de la piece deja
+    //    ecrite valent adresse — le rejeu sans clef retombe au meme endroit.
+    const inhalt = lis("inhaltGeschuetzt")["IDEMPOTENCE"];
+    expect(inhalt.stand, "la garde de contenu (gleicherInhalt = ….find() + if return) doit valoir adresse")
+      .toBe("gruen");
+    // ④ ET LE PIEGE : le MOT sans la RECHERCHE ne prouve rien — une porte qui
+    //    pose `gleicherInhalt` sans relire le magasin empile toujours.
+    const wort = lis("inhaltNurWort")["IDEMPOTENCE"];
+    expect(wort.stand, "le mot gleicherInhalt sans .find() ne doit PAS verdir la porte").toBe("rot");
+    expect(wort.grund).toBe("I2");
+    // ⑤ 17.10 (train 4, seconde forme) — LA GARDE « SCHON » (Q-B1) : la
+    //    relecture cherche LA PIECE puis sort sur sa presence avant l ajout.
+    const schon = lis("schonGeschuetzt")["IDEMPOTENCE"];
+    expect(schon.stand, "if (schon) return apres la relecture du magasin vaut adresse de rejeu")
+      .toBe("gruen");
+    // ⑥ ET SON PIEGE : le mot `schon` sans la RECHERCHE dans le magasin ne
+    //    prouve rien — la porte empile toujours.
+    const schonFaux = lis("schonOhneSuche")["IDEMPOTENCE"];
+    expect(schonFaux.stand, "schon sans .find() sur le magasin ne doit PAS verdir la porte").toBe("rot");
+    // ⑦ 17.10 — LA RECHERCHE PEUT S ETALER : `const schon = liste` puis
+    //    `.filter(...)` puis `.find(...)` est la MEME instruction (c est la
+    //    forme de material.nichtErhaltenMelden). L instrument la joint
+    //    jusqu au point-virgule au lieu de lire la ligne seule.
+    const mehrzeilig = lis("schonMehrzeilig")["IDEMPOTENCE"];
+    expect(mehrzeilig.stand, "la garde schon etalee sur trois lignes vaut autant que sur une")
+      .toBe("gruen");
+    // ⑧ ET L EXCLUSION TIENT SUR L INSTRUCTION JOINTE : une recherche par
+    //    clef d ENVOI (clientRequestId) reste une clef que l appelant peut
+    //    omettre (didem-19), qu elle tienne sur une ligne ou trois.
+    const mehrzeiligRuf = lis("schonMehrzeiligRuf")["IDEMPOTENCE"];
+    expect(mehrzeiligRuf.stand, "une recherche etalee par clientRequestId ne doit PAS verdir la porte")
+      .toBe("rot");
+    // ⑨ 17.10 — L EMPILEMENT LOCAL : une porte qui pousse dans un tableau
+    //    qui meurt avec l appel (inventaire de ZIP, rapport) et n ecrit
+    //    AUCUN magasin de sa main rend ohne I3 — la lehre de S3 portee a ⑧.
+    //    Le piege est le temoin ① : empiler PUIS poser par sSet reste rouge.
+    const exportiert = lis("exportiert")["IDEMPOTENCE"];
+    expect(exportiert.stand, "un push local sans aucune ecriture de magasin propre ne doit pas accuser")
+      .toBe("ohne");
+    expect(exportiert.grund).toBe("I3");
+    // ⑩ 17.10 — LE TABLEAU-RAPPORT LOCAL : `const getan = []` nourrit le
+    //    retour et le journal, jamais le magasin (l ecriture pose la carte
+    //    entiere). Ses push ne sont pas une pile.
+    const berichtet = lis("berichtet")["IDEMPOTENCE"];
+    expect(berichtet.stand, "un tableau-rapport local ne doit pas accuser la porte d empiler")
+      .toBe("ohne");
+    expect(berichtet.grund).toBe("I0");
+    // ⑪ ET SON PIEGE : une liste fraiche POSEE au magasin n est pas un
+    //    rapport — devant le doute, la garde accuse.
+    const gebaut = lis("berichtGebaut")["IDEMPOTENCE"];
+    expect(gebaut.stand, "une liste fraiche ecrite par sSet garde son rouge").toBe("rot");
+    // ⑫ 17.10 — LA GARDE DE VACUITE devant une remise a zero : « un tableau
+    //    deja vide ne se vide pas deux fois ». Le rejeu n ecrit rien, pas
+    //    meme sa ligne d audit.
+    const geleert = lis("geleert")["IDEMPOTENCE"];
+    expect(geleert.stand, "la sortie sur vacuite avant la remise a zero vaut garde de rejeu")
+      .toBe("gruen");
+    // ⑬ ET SON PIEGE : la meme remise a zero SANS la sortie double sa ligne
+    //    d audit a chaque rejeu.
+    const ohneWache = lis("geleertOhneWache")["IDEMPOTENCE"];
+    expect(ohneWache.stand, "une remise a zero sans garde de vacuite doit rester accusee").toBe("rot");
+    // ⑭ 17.10 (R1) — UNE BEREINIGUNG SUIT UN EVENEMENT : elle nettoie ce
+    //    qu'une suppression a laisse (orphelins), elle ne cree rien qu'il
+    //    faudrait reprendre. Le mot « bereinig » entre dans la famille
+    //    nachlaufend de ⑪ et vaut R3, meme quand la porte empile son
+    //    protokoll.
+    const bereinigt = lis("altesBereinigen")["RÜCKWEG"];
+    expect(bereinigt.stand, "une Bereinigung ne doit pas devoir de porte de retour").toBe("ohne");
+    expect(bereinigt.grund).toBe("R3");
+  });
+
+  // ------------------------------------------------------------
+  //  UNE GARDE D'EXISTENCE DEVANT UNE SUPPRESSION DURE (constat de L07,
+  //  16.10, mesure par EXECUTION — il a envoye le second clic pour de vrai).
+  //
+  //  `zweiterKlickZustand` dit qu'une condition qui ne teste QUE la presence
+  //  n'a rien mesure du premier clic. VRAI d'une transition de statut, FAUX
+  //  d'une suppression DURE : quand le premier clic RETIRE la piece, l'absence
+  //  EST ce qu'il a change. Trois conditions, et chacune a ete trouvee par une
+  //  mesure, pas par un raisonnement :
+  //    (a) la garde interroge la piece TROUVEE PAR LA CLEF, pas un parametre ;
+  //    (b) le retrait est INCONDITIONNEL (pas de `else` qui repose a cote) ;
+  //    (c) le retrait porte sur LA PIECE QUE LA GARDE A CHERCHEE.
+  //  (c) manquait a ma premiere pose, et c'est mon propre diff des 7392
+  //  cellules qui l'a trouvee : deux portes de `fahrgemeinschaft` passaient au
+  //  vert en cherchant la FAHRGEMEINSCHAFT et en retirant la confirmation d'un
+  //  MEMBRE — deux pieces differentes, et au second clic `mitfahrtAbsagen`
+  //  re-ecrit son absage, son journal et sa cloche.
+  // ------------------------------------------------------------
+  it("GARDE — la suppression dure est une garde de second clic, et retirer AUTRE CHOSE ne l'est pas", () => {
+    const TEMOIN = [
+      'import { sGet, sSet } from "../../lib/storage.js";',
+      'const KEY = "state:demo";',
+      "const kv = {",
+      // ① LA SUPPRESSION DURE : la garde cherche la piece, le retrait l'enleve.
+      "  async hartLoeschen({ id, akteur }) {",
+      "    const S = await sGet(KEY, { stuecke: [] });",
+      "    const alt = (S.stuecke || []).find((x) => x.id === id);",
+      "    if (!alt) return { id, schon: true };",
+      "    await sSet(KEY, { ...S, stuecke: (S.stuecke || []).filter((x) => x.id !== id) });",
+      '    await logEreignis({ domaene: "demo", akteur, ref: id });',
+      "    return { id, geloescht: true };",
+      "  },",
+      // ② LA GARDE D'UNE PIECE, LE RETRAIT D'UNE AUTRE : au second clic la
+      //    piece cherchee est TOUJOURS LA, et la porte rejoue son geste.
+      "  async mitgliedAbsagen({ id, wer, grund, akteur }) {",
+      "    const S = await sGet(KEY, { stuecke: [] });",
+      "    const fg = (S.stuecke || []).find((x) => x.id === id);",
+      "    if (!fg) return { id, fehlt: true };",
+      "    const empfangen = { ...(fg.empfangen || {}) };",
+      "    delete empfangen[wer];",
+      "    const neu = { ...fg, empfangen, absagen: { ...(fg.absagen || {}),",
+      "      [wer]: { grund, ts: new Date().toISOString() } } };",
+      "    await sSet(KEY, { ...S, stuecke: (S.stuecke || []).map((x) => (x.id === id ? neu : x)) });",
+      '    await logEreignis({ domaene: "demo", akteur, ref: id });',
+      "    return neu;",
+      "  },",
+      // ③ UN PARAMETRE VALIDE, UN CHAMP EFFACE CONDITIONNELLEMENT : ni l'un ni
+      //    l'autre ne dit quoi que ce soit d'un second clic.
+      "  async feldSetzen({ id, schluessel, wert, akteur }) {",
+      '    if (!id) throw new Error("Identitaet fehlt");',
+      "    const S = await sGet(KEY, { karte: {} });",
+      "    const neu = { ...(S.karte || {}) };",
+      "    if (wert == null) delete neu[schluessel]; else neu[schluessel] = wert;",
+      "    await sSet(KEY, { ...S, karte: neu });",
+      '    await logEreignis({ domaene: "demo", akteur, ref: id });',
+      "    return neu;",
+      "  },",
+      "};",
+      "export const demoRepository = seriellesRepository(KEY, kv);",
+      "",
+    ].join("\n");
+    const zeilen = TEMOIN.split("\n");
+    const nz = nacktAlle(zeilen);
+    const objekte = hilfsObjekte(zeilen, nz);
+    const repo = repositoriesVon(TEMOIN, "src/modules/demo/repository.js")[0];
+    expect(repo, "le temoin n'expose aucun repository").toBeTruthy();
+    const lis = (nom) => {
+      const me = repo.methoden.find((x) => x.name === nom);
+      const korpus = korpusVon(me, zeilen, nz, objekte, hilfsFunktionen(zeilen, nz));
+      return kontrollenVon({
+        korpus, signatur: signaturVon(korpus), schreibend: true, name: nom,
+        geschwister: new Set(repo.methoden.map((x) => x.name)),
+      });
+    };
+    // LE TEMOIN POSITIF D'ABORD : sans lui, les deux refus ci-dessous
+    // passeraient aussi sur un detecteur qui n'exempte RIEN.
+    expect(
+      lis("hartLoeschen")["DOUBLE CLICK"].stand,
+      "une garde d'existence devant une suppression DURE est encore accusee : l'exemption ne "
+      + "mesure rien (BUGS-947, constat de L07)",
+    ).toBe("gruen");
+    expect(
+      lis("mitgliedAbsagen")["DOUBLE CLICK"].stand,
+      "la porte cherche UNE piece et en retire UNE AUTRE : au second clic la piece cherchee est "
+      + "toujours la et le geste se rejoue. L'exemption ne doit pas la couvrir — c'est la "
+      + "condition (c), trouvee par le diff des 7392 cellules",
+    ).not.toBe("gruen");
+    expect(
+      lis("feldSetzen")["DOUBLE CLICK"].stand,
+      "une validation de PARAMETRE et un effacement CONDITIONNEL de champ sont pris pour une "
+      + "suppression dure : conditions (a) et (b)",
+    ).not.toBe("gruen");
+  });
+
+  it("GARDE — les deux portes que le banc mesurait empilantes portent desormais leur garde sans clef", () => {
+    // EPINGLE PAR LA NATURE, jamais par un numero de ligne.
+    // 17.10.2026 (train 4) — RETOURNEE par le chemin que cette clause
+    // elle-meme avait trace : « si c'est le CORPS qui a change — une garde
+    // INCONDITIONNELLE, pas une clef que l'appelant peut omettre — alors
+    // mesurer, et seulement alors toucher a ceci ». Le corps a change :
+    // anschlaege.erstellen porte la garde de contenu de la maison (forme
+    // buero : egalite ENTIERE dans la minute, pieces a clef sautees), et
+    // kanal.senden cherche son jumeau dans TOUT le fil (quatre secondes, au
+    // contenu), plus seulement au dernier rang. didem-19 ① mesure le retour.
+    for (const [porte, pourquoi] of [
+      ["anschlaegeRepository.erstellen", "didem-19 ① mesure 1 annonce pour un clic sans clef"],
+      ["kanalRepository.senden", "le jumeau se cherche au contenu dans tout le fil"],
+    ]) {
+      const t = TORE.find((x) => x.porte === porte);
+      expect(t, `la porte ${porte} a disparu`).toBeTruthy();
+      const c = t.kontrollen["IDEMPOTENCE"];
+      expect(
+        c.stand,
+        `${porte} ⑧ (${pourquoi}) : la garde sans clef posee le 17.10 n'est plus reconnue. `
+        + "Si le CORPS a reperdu sa garde inconditionnelle, c'est la porte qu'il faut reparer, "
+        + "pas cette clause (RAPPORT-L15)",
+      ).toBe("gruen");
+    }
+    // ET LE BANC DE LA MAISON QUI LE MESURE EXISTE TOUJOURS, cite par son TEXTE :
+    // c'est lui qui tranche, pas mon motif.
+    const didem = readFileSync(join(RACINE_PROJEKT,
+      "src/__tests__/lauf4/didem-19-anschlag-deux-annonces.test.js"), "utf8");
+    expect(didem, "le banc qui mesure l'envoi SANS CLEF a disparu ou change "
+      + "de mot : c'est lui qui fonde le vert ci-dessus").toMatch(/sans clef[^\n]*annonce\(s\) pour un clic/);
+  });
+
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 · L15 · JOSAN-V2-016 — AUCUN VERDICT DE DROIT NE
+  //  S'APPUIE SUR UNE GARDE QUI NE COUVRE PAS SA PORTE.
+  //
+  //  Le defaut n'etait pas une regex trop courte : le registre portait la
+  //  contradiction a UN CHAMP de distance — `ohneGarde: true` a cote de
+  //  `GOOD ACTOR: gruen`, le vert cite par la declaration `wache:
+  //  torWache(...)`. La regle est donc enoncee comme un INVARIANT du
+  //  registre, pas comme une liste de deux portes : une porte qui arriverait
+  //  demain avec la meme forme la fait rougir sans qu'on la nomme ici.
+  //
+  //  ET LA CLAUSE NE SERAIT RIEN SI ELLE NE MESURAIT RIEN : le second bloc
+  //  verifie que l'invariant a bien de quoi mordre — au moins une porte
+  //  marquee `ohneGarde` existe, et au moins une d'entre elles garde un vert
+  //  de droit fonde sur son CORPS. Sans ce bloc, un jour ou le drapeau
+  //  cesserait d'etre pose, la clause passerait au vert en ne regardant rien.
+  // ------------------------------------------------------------
+  it("GARDE — un vert de DROIT ne se fonde jamais sur une garde dont la porte est exclue", () => {
+    const RECHTE = ["GOOD ACTOR", "WRONG ACTOR", "LIVE RIGHT REMOVED"];
+    const fautes = [];
+    let sansGarde = 0, vertsSurLeCorps = 0;
+    for (const t of TORE) {
+      if (!t.ohneGarde) continue;
+      sansGarde++;
+      for (const k of RECHTE) {
+        const c = t.kontrollen[k];
+        if (!c || c.stand !== "gruen") continue;
+        if (/torWache\s*\(|^\s*wache\s*:/.test(c.beleg || "")) fautes.push(`${t.porte} · ${k}`);
+        else vertsSurLeCorps++;
+      }
+    }
+    expect(
+      fautes,
+      "des verts de droit cites par la declaration d'une garde qui ne couvre pas la porte "
+      + `(elle est nommee dans nurLesen ou ohneWache) : ${fautes.join(" | ")}`,
+    ).toEqual([]);
+    // La clause MORD : il y a bien des portes sans garde, et le vert fonde sur
+    // le corps reste possible — la regle n'a pas rougi en bloc.
+    expect(sansGarde, "aucune porte n'est marquee ohneGarde : le drapeau a cesse d'etre pose, "
+      + "et l'invariant ci-dessus ne regarde plus rien").toBeGreaterThan(0);
+    expect(vertsSurLeCorps, "aucun vert de droit ne subsiste sur une porte sans garde : la regle "
+      + "rougit en bloc au lieu de distinguer la garde de la preuve dans le corps").toBeGreaterThan(0);
+  });
 });
 
 // ------------------------------------------------------------
 //  ② LA MÉMOIRE — une porte qui perd un contrôle fait rougir la maison.
 // ------------------------------------------------------------
 describe("GATE SWEEP · la mémoire du fichier committé", () => {
+  // ------------------------------------------------------------
+  //  LA MEMOIRE A-T-ELLE ETE LUE ? (mesure de L12, 16.10)
+  //
+  //  `ALT = existsSync(ZIEL) ? JSON.parse(…) : null`, et `verlusteVon` rend
+  //  `[]` des que `alt` est nul. Donc **un registre ABSENT se lit « aucune
+  //  regression »** — la meme reponse que « rien n'a ete perdu », alors que
+  //  c'est « je n'ai rien pu comparer ». Le silence est du cote du fichier
+  //  MANQUANT : un fichier present mais en conflit non resolu fait JETER
+  //  `JSON.parse`, ce qui est bruyant et donc sans danger.
+  //
+  //  Cette clause ne change aucun verdict : elle rend la comparaison AUDIBLE.
+  //  Si quelqu'un efface le registre, elle echoue une fois — la clause
+  //  d'ecriture le regenere dans la meme course, et la passe suivante est
+  //  verte. Une fois, c'est exactement ce qu'il faut : le jour ou la memoire
+  //  manque, personne ne doit lire un vert a la place d'un « je ne sais pas ».
+  // ------------------------------------------------------------
+  it("GARDE — la memoire a bien ETE LUE : un registre absent ne se lit pas « aucune regression »", () => {
+    expect(
+      existsSync(ZIEL),
+      "src/diagnose/gate-sweep.json est absent : la garde des verts perdus ne compare RIEN et "
+      + "rend « aucune regression ». Rejouer ce banc une seconde fois : la clause d'ecriture "
+      + "vient de le regenerer",
+    ).toBe(true);
+    expect(ALT && Array.isArray(ALT.tore), "le registre ne porte pas de portes : rien a comparer")
+      .toBe(true);
+    expect(ALT.tore.length, "le registre est vide").toBeGreaterThan(0);
+    // ET LA MEMOIRE PARLE BIEN DE CET ARBRE : un registre venu d'ailleurs
+    // comparerait des portes qui n'existent pas ici, et ne perdrait jamais rien.
+    const communes = ALT.tore.filter((a) => TORE.some((t) => t.porte === a.porte)).length;
+    expect(
+      communes,
+      "aucune porte du registre ne se retrouve dans le balayage : la memoire ne decrit pas cet "
+      + "arbre, et la garde des verts perdus ne peut rien perdre",
+    ).toBeGreaterThan(0);
+  });
+
   it("GARDE — aucune porte ne PERD un contrôle déjà vert", () => {
     // Quand la RÈGLE a changé, la garde se tait au lieu d'accuser : elle ne
     // compare que deux mesures faites avec le même mètre (voir KRITERIEN).
@@ -261,15 +1034,70 @@ describe("GATE SWEEP · la mémoire du fichier committé", () => {
     expect(RUECK, `régressions : ${RUECK.slice(0, 12).join(" | ")}`).toEqual([]);
   });
 
+  it("GARDE — un changement de règle ne perd des verts QUE sur les contrôles dont la règle a changé", () => {
+    // La déclaration ne s'auto-autorise pas : chaque contrôle nommé existe, et
+    // le mot de son changement est DANS l'empreinte du moteur. Sans ce lien,
+    // une ligne de banc suffirait a excuser n'importe quelle perte.
+    for (const [k, d] of Object.entries(REGEL_GEAENDERT)) {
+      expect(KONTROLLEN, `${k} n'est pas un contrôle de la maison`).toContain(k);
+      expect(d.motif && d.motif.length, `${k} est déclaré changé sans motif`).toBeGreaterThan(30);
+      expect(KRITERIEN.includes(JSON.stringify(d.wort)),
+        `${k} se dit changé par « ${d.wort} », mot absent de l'empreinte du moteur`).toBe(true);
+    }
+    const unerklaert = unerklaerteVerluste(VERLUSTE, REGEL_GEAENDERT, GLEICHE_REGEL);
+    expect(unerklaert.map((v) => v.text),
+      "des verts perdus sur un contrôle dont la règle n'a PAS changé : "
+      + "le code a bougé, ou l'instrument a cessé de regarder — "
+      + unerklaert.slice(0, 12).map((v) => v.text).join(" | ")).toEqual([]);
+  });
+
+  it("GARDE — le détecteur voit une surveillance qui TOMBE, sur un témoin écrit ici", () => {
+    // 16.10.2026 — la clause au-dessus est muette le jour où rien ne se perd,
+    // et une clause muette ne prouve rien. On lui donne donc une MÉMOIRE
+    // FABRIQUÉE : une porte bien vivante, dont le registre d'hier disait que
+    // son CLOSED MONTH était vert. C'est exactement la forme du cas `ln`.
+    const echt = TORE.find((t) => t.schreibend && t.kontrollen["CLOSED MONTH"].stand === "ohne");
+    expect(echt, "aucune porte d'écriture sans objet sur CLOSED MONTH : le témoin n'est plus écrivable").toBeTruthy();
+    const gedaechtnis = {
+      kriterien: "la-regle-d-hier",
+      tore: [{ porte: echt.porte, kontrollen: { "CLOSED MONTH": { stand: "gruen", zeile: 1, beleg: "témoin" } } }],
+    };
+    const v = verlusteVon(gedaechtnis, TORE);
+    expect(v.map((x) => `${x.porte} · ${x.kontrolle}`)).toEqual([`${echt.porte} · CLOSED MONTH`]);
+    expect(v[0].nachher, "la perte ne dit pas que l'instrument a CESSÉ de juger").toBe("ohne");
+    // Règle changée ailleurs : la perte reste accusée, parce que CLOSED MONTH
+    // n'est pas du voyage. C'est le cas `ln`, et il doit rougir.
+    expect(unerklaerteVerluste(v, REGEL_GEAENDERT, false)).toHaveLength(1);
+    // Règle changée SUR CE CONTRÔLE : la perte est portée, et elle passe.
+    expect(unerklaerteVerluste(v, { "CLOSED MONTH": { wort: "monatSoeur", motif: "x" } }, false)).toEqual([]);
+    // Et sous une règle INCHANGÉE, aucune déclaration n'excuse quoi que ce
+    // soit : une déclaration oubliée ne devient pas un passe-droit.
+    expect(unerklaerteVerluste(v, { "CLOSED MONTH": { wort: "monatSoeur", motif: "x" } }, true)).toHaveLength(1);
+  });
+
   it("le registre est écrit dans src/diagnose/gate-sweep.json, pour l'écran du Master", () => {
     // Une régression ne se réécrit JAMAIS : le fichier est la mémoire, et
     // une mémoire qui s'aligne sur la faute ne garde plus rien.
     expect(RUECK).toEqual([]);
+    // …et sous une règle neuve, on n'écrit pas davantage une perte que
+    // personne n'a portée : sinon la mémoire avalerait la chute.
+    expect(unerklaerteVerluste(VERLUSTE, REGEL_GEAENDERT, GLEICHE_REGEL).map((v) => v.text)).toEqual([]);
     const neu = {
       erzeugtAm: new Date().toISOString(),
       quelle: "src/__tests__/gate-sweep.test.js",
       cahier: "docs/AUTOPILOT/VT2609/CAHIER-V10-14-TAGE.md §16, bloc BF",
       kriterien: KRITERIEN,
+      // 16.10.2026 (L15) — QUELS CONTROLES ONT CHANGE DE REGLE, et ce qui a
+      // ete perdu en les changeant. Une empreinte dit QUE la regle a bouge ;
+      // elle ne dit pas OU, et un lecteur du diff ne peut donc pas savoir si
+      // un « ohne » neuf est un sujet devenu hors sujet ou une surveillance
+      // qui est tombee. Ces deux champs le disent.
+      regelGeaendert: Object.fromEntries(
+        Object.entries(REGEL_GEAENDERT).map(([k, d]) => [k, { wort: d.wort, motif: d.motif }])),
+      verlusteDieserMessung: VERLUSTE.map((v) => ({
+        porte: v.porte, kontrolle: v.kontrolle, nachher: v.nachher,
+        wort: (REGEL_GEAENDERT[v.kontrolle] || {}).wort || "",
+      })),
       gruende: GRUENDE,
       kontrollen: KONTROLLEN,
       summe: SUMME,
@@ -812,10 +1640,29 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
       expect(h.grund, "un « hors banc » sans motif ne vaut rien").toBeTruthy();
       expect(h.quellen.length, "un « hors banc » sans ligne de source est une opinion").toBeGreaterThan(0);
       // ① LES LIGNES DE SOURCE EXISTENT ET DISENT ENCORE CE QU'ELLES DISAIENT.
+      //
+      // 16.10.2026 · BUGS-947 · L15 — PAR LEUR TEXTE, PLUS PAR LEUR NUMERO.
+      // Cette boucle lisait `datei:zeile` et verifiait que la ligne n'est pas
+      // VIDE : une exigence presque nulle, et pourtant fragile. Mesure sur
+      // l'arbre des seize lots : un autre lot a insere sept lignes dans
+      // `src/lib/storage.js`, la ligne 682 est devenue vide, et ce banc a
+      // rougi alors que la garde de collision vit toujours — a :689. Un
+      // numero de ligne ne survit pas a une fusion ; le texte, si.
+      for (const t of h.texte) {
+        const quelle = readFileSync(join(RACINE_PROJEKT, t.datei), "utf8");
+        const combien = quelle.split(t.text).length - 1;
+        expect(combien, `« ${t.text} » introuvable dans ${t.datei} : ${h.grund} n'est peut-etre plus vrai`)
+          .toBeGreaterThan(0);
+        // UNE SEULE FOIS : deux occurrences et la citation ne designe plus rien.
+        expect(combien, `« ${t.text} » apparait ${combien} fois dans ${t.datei} : la citation ne designe plus une ligne`)
+          .toBe(1);
+      }
+      // Le numero reste documentaire, et il DOIT nommer un fichier qui existe.
       for (const q of h.quellen) {
-        const [datei, zeile] = q.split(":");
-        const zeilen = readFileSync(join(RACINE_PROJEKT, datei), "utf8").split("\n");
-        expect(zeilen[Number(zeile) - 1], `${q} n'existe plus`).toBeTruthy();
+        const [datei] = q.split(":");
+        expect(existsSync(join(RACINE_PROJEKT, datei)), `${q} : le fichier a disparu`).toBe(true);
+        expect(h.texte.some((t) => t.datei === datei),
+          `${q} est cite sans son texte : une citation par numero seul pourrit a la fusion`).toBe(true);
       }
       // La garde de collision exige toujours `!DEMO`, et le bac à sable du
       // banc pose toujours `setDemo(true)` : c'est TOUTE la cause.

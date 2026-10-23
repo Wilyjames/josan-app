@@ -18,18 +18,18 @@
   "gespielt": 117,
   "summe": {
     "MONDE": 40,
-    "FAIL": 29,
+    "FAIL": 30,
     "NICHT_SPIELBAR": 5,
-    "PASS": 43
+    "PASS": 42
   },
   "dauer": {
-    "aufbau_ms": 636,
-    "gesten_ms": 104183,
-    "gesamt_ms": 104820
+    "aufbau_ms": 370,
+    "gesten_ms": 27945,
+    "gesamt_ms": 28314
   },
   "klassen": {
     "MONDE": 40,
-    "FAIL": 29,
+    "FAIL": 30,
     "NICHT_SPIELBAR": 5
   },
   "ecarts": [
@@ -115,7 +115,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "31 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück im Lager, am Kasten vom 04.01.2027 reserviert » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 31 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück noch bei mir » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; la semaine 14.12-20.12.26 n'existe pas au plan"
+      "zitat": "34 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück im Lager, am Kasten vom 04.01.2027 reserviert » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 34 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück noch bei mir » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; la semaine 14.12-20.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-15|material|position-status|B08-2027-01-05#woche3",
@@ -129,7 +129,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "31 ligne(s) au inventaire du matériel, aucune ne porte « 0 überfällig » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « kein Material-Rückstand »"
+      "zitat": "34 ligne(s) au inventaire du matériel, aucune ne porte « 0 überfällig » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « kein Material-Rückstand »"
     },
     {
       "id": "2026-12-15|master|warnungen|2026-12-15#woche3",
@@ -157,7 +157,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "493 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 493 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
+      "zitat": "494 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet) ; 494 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
     },
     {
       "id": "2026-12-15|fuhrpark|fahrten-lesen|KA-VT2603#woche3",
@@ -255,7 +255,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « InfraGO 2.1 » (états vus : offen) ; 7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « Stand genannt » (états vus : offen) ; la semaine 14.12-20.12.26 n'existe pas au plan"
+      "zitat": "3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « InfraGO 2.1 » (états vus : offen) ; 3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « Stand genannt » (états vus : offen) ; la semaine 14.12-20.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-15|k10-mitarbeiter-refus-plan-bestaetigungrepository-antwort#deckung",
@@ -360,7 +360,7 @@
       "tor": "anschlaegeRepository.erstellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-31\",\"text\":\"Urlaubsanträ → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-31\",\"text\":\"Urlaubsanträ)"
+      "zitat": "relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « neu, zu bestätigen » (états vus : gesendet)) ; ma:chat (15 ligne(s) au fils de chat, aucune ne porte « neu, zu bestätigen » (états vus : gesendet)) ; ma:chat (15 ligne(s) au fils de chat, aucune ne porte « neu, zu bestätigen » (états vus : gesendet)) ; msgs (15 ligne(s) au fils de chat, aucune ne porte « 0 gelesen » (états vus : gesendet)) ; ma:heute (aucun maId dans le geste : le monde ne peut pas etre interroge) ; ma:heute (aucun maId dans le geste : le monde ne peut pas etre interroge) ; ma:heute (aucun maId dans le geste : le monde ne peut pas etre interroge)"
     },
     {
       "id": "2026-12-15|einsatzleiter|nicht-planbar|U310-B#woche3",
@@ -395,14 +395,14 @@
       "tor": "nichtkonformitaetenRepository.sofortmassnahme",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben · keine_berechtigung"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
     },
     {
       "id": "2026-12-15|lnb|sakra-kanal|B08#woche3",
       "tor": "kanalRepository.senden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben"
+      "zitat": "relecture en échec : ln (3 ligne(s) au registre des Leistungsnachweise, aucune ne porte « gesendet » (états vus : offen)) ; ma:heute (aucun maId dans le geste : le monde ne peut pas etre interroge) ; wa (15 ligne(s) au fils de chat, aucune ne porte « lesbar » (états vus : gesendet))"
     },
     {
       "id": "2026-12-15|einsatzleiter|klaerung-antworten|M09-2026-12-14#woche3",
@@ -424,6 +424,13 @@
       "verdict": "MONDE",
       "klasse": null,
       "zitat": "2 ligne(s) au registre des non-conformités, aucune ne porte « Bewertung fehlt » (états vus : erfasst) ; 2 ligne(s) au registre des non-conformités, aucune ne porte « gleich » (états vus : erfasst)"
+    },
+    {
+      "id": "2026-12-15|k10-unterkunft-refus-projekte#deckung",
+      "tor": "aktenRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (unterkunft) »"
     },
     {
       "id": "2026-12-15|qm|nk-bewerten|B03#woche3",
@@ -558,12 +565,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 28,
+    "A": 30,
     "B": 0,
     "C": 0,
-    "K": 1,
+    "K": 0,
     "I": 0,
     "M": 40,
-    "OFFEN": 48
+    "OFFEN": 47
   }
 }

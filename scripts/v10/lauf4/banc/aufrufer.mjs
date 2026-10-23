@@ -51,6 +51,7 @@
 //  c'est un Mitarbeiter.
 // ============================================================
 import { readFileSync } from "node:fs";
+import { schreibRechteAktuell } from "../../../../src/lib/roles.js";
 import { isoDay, weekTagFor, dayDate } from "../../../../src/lib/dates.js";
 import { weekEinsaetze, schnappschuss } from "../../../../src/lib/woche.js";
 import { schichtStartIso } from "../../../../src/modules/antraege/logic.js";
@@ -476,8 +477,18 @@ export async function hausSchluesselAufloesen(eingabe) {
  *  choisit dans une liste, le geste l'écrit « M05 » ou « M10 Tobias Reim ».
  *  Celui-là N'EST PAS l'acteur de la session — on loge un autre homme que
  *  soi — donc aucun repli sur la session, et une occupation sans nom reste
- *  possible, parce que la maison la connaît (cloche `uk-belegt-namenlos`). */
-function hausTor({ sache, huelle, champs, pflicht = [], person = false }) {
+ *  possible, parce que la maison la connaît (cloche `uk-belegt-namenlos`).
+ *
+ *  `mitRuf` (18.10.2026, train 4) : la porte lit `clientRequestId` dans sa
+ *  chose — l'idiome de la maison, la clef frappée par le FORMULAIRE (useRef,
+ *  règle 19). L'écran la frappe toujours ; un adaptateur qui ne la frappe pas
+ *  rejoue un envoi SANS la clef que tout appelant réel porte, et DOUBLE CLICK
+ *  comme IDEMPOTENCE accusaient la porte d'un doublon que l'écran ne peut pas
+ *  produire (mesuré : belegen et zahlungErfassen, deux entrées par rejeu ;
+ *  unterkunftZahlung.erfassen, betragIst 700 → 1400 — l'argent doublait sur
+ *  le banc, jamais sous un doigt). Même geste, même clef : `lauf4:<geste.id>`,
+ *  déjà la forme de SITZUNGSFELD. */
+function hausTor({ sache, huelle, champs, pflicht = [], person = false, mitRuf = false }) {
   return async (eingabe, ctx) => {
     const e = eingabe || {};
     const h = await hausDes(e, sache);
@@ -492,6 +503,8 @@ function hausTor({ sache, huelle, champs, pflicht = [], person = false }) {
       const ma = personVon(e.mitarbeiter || e.person || e.wer);
       if (ma) { chose.maId = ma.id; chose.name = ma.name; }
     }
+    if (mitRuf && chose.clientRequestId == null && ctx && ctx.geste && ctx.geste.id)
+      chose.clientRequestId = `lauf4:${ctx.geste.id}`;
     const manque = pflicht.filter((k) => chose[k] === undefined || chose[k] === null || chose[k] === "");
     if (manque.length)
       return { unspielbar: `${sache} : le geste ne nomme pas « ${manque.join(", ")} », que la porte exige` };
@@ -761,7 +774,7 @@ async function wocheLesen(tag, basis = false) {
 //  n'attendait pas doit le dire, pas s'écrouler.
 //
 //  LE DÉFAUT DE L'APP, CONSIGNÉ ET NON CORRIGÉ : `writeIndex`
-//  (src/data/repositories/planung.js:124) écrit dans `plan:index` ce qu'on lui
+//  (src/data/repositories/planung.js:194) écrit dans `plan:index` ce qu'on lui
 //  donne, sans regarder si c'est une liste de semaines. Un seul appelant fautif
 //  empoisonne donc tous les lecteurs du plan. Même famille à la ligne 652,
 //  `praesenzSetzen`, qui bâtit sa clef par concaténation : l'instantané porte
@@ -861,7 +874,27 @@ const SITZUNGSFELD = {
   name: (ctx) => ctx.akteur.name,
   rolle: (ctx) => ctx.akteur.drole,
   drole: (ctx) => ctx.akteur.drole,
-  schreibRechte: () => null,
+  // 18.10.2026 · train 4 — LA CLEF DU FORMULAIRE EST UN CHAMP DE SESSION. Les
+  // formulaires de l'app la frappent UNE fois à l'ouverture (useRef, idiome
+  // posé partout pour ⑦ le 23.09) : deux envois du même formulaire portent la
+  // même clef, deux formulaires deux clefs. Le banc jouait SANS clef : les
+  // portes à l'idiome (panneMelden, tankbelegDirektAnlegen, kfzKosten…) ne
+  // pouvaient reconnaître ni le rejeu d'IDEMPOTENCE ni le second appel en vol
+  // de DOUBLE CLICK, et dupliquaient — accusées d'un double que le vrai écran
+  // ne produit pas. La clef se frappe par GESTE (son id) : le rejeu du même
+  // geste porte la même clef, comme le même formulaire ; un autre geste, une
+  // autre clef. Les portes SANS l'idiome continuent de dupliquer : c'est leur
+  // rouge, et il est juste.
+  clientRequestId: (ctx) => (ctx && ctx.geste && ctx.geste.id ? `lauf4:${ctx.geste.id}` : null),
+  // 18.10.2026 · train 4 — L'ÉCRAN PASSE SES DROITS VIVANTS, PAS NULL. Les
+  // crochets de l'app passent leur prop `schreibRechte`, qui porte la
+  // surcharge des Stammdaten quand elle existe (App.jsx la pose aussi dans
+  // roles.js pour les portes sans prop). Le banc passait `null` EXPLICITE :
+  // une porte qui replie « absent = l'ambiant » (l'idiome de
+  // varianteAnnehmen) recevait donc « pas de surcharge » pendant que le
+  // contrôle LIVE RIGHT REMOVED venait d'en poser une — et l'essai accusait
+  // la porte de l'ignorer. Mesuré sur aktenRepository.konsolidieren, course 3.
+  schreibRechte: () => schreibRechteAktuell(),
 };
 
 /** Les noms des paramètres d'une fonction, ou null si l'un n'est pas un nom
@@ -920,7 +953,9 @@ export function parameterNamen(fn) {
 //  champs-là ; aucune donnée métier n'est inventée, et un geste qui écrit son
 //  acteur garde le sien.
 // ------------------------------------------------------------
-const SITZUNG_IM_OBJEKT = Object.freeze(["akteur", "drole", "rolle", "schreibRechte"]);
+// 18.10.2026 : la clef du formulaire (clientRequestId) entre dans la liste —
+// frappée par geste, comme chaque formulaire de l'app la frappe à l'ouverture.
+const SITZUNG_IM_OBJEKT = Object.freeze(["akteur", "drole", "rolle", "schreibRechte", "clientRequestId"]);
 
 // ------------------------------------------------------------
 //  L'IDENTITÉ, SOUS LES DEUX NOMS QUE LA MAISON EMPLOIE (12.10.2026)
@@ -952,7 +987,13 @@ function mitSitzung(x, ctx) {
   const out = { ...x };
   for (const k of SITZUNG_IM_OBJEKT) {
     if (Object.prototype.hasOwnProperty.call(out, k)) continue;
-    out[k] = k === "akteur" ? ctx.akteur.name : k === "schreibRechte" ? null : ctx.akteur.drole;
+    // 18.10.2026 — les droits VIVANTS (pas null : l'écran passe sa prop, qui
+    // porte la surcharge des Stammdaten), et la clef du formulaire par geste
+    // (même raison qu'au SITZUNGSFELD des signatures, voir là-bas).
+    out[k] = k === "akteur" ? ctx.akteur.name
+      : k === "schreibRechte" ? schreibRechteAktuell()
+        : k === "clientRequestId" ? (ctx.geste && ctx.geste.id ? `lauf4:${ctx.geste.id}` : null)
+          : ctx.akteur.drole;
   }
   for (const regel of IDENTITAET) {
     const quelle = regel.quellen.find((q) => out[q] != null && out[q] !== "");
@@ -1566,11 +1607,11 @@ export const AUFRUFER = {
   //  Désormais elles sont NICHT_SPIELBAR, le motif nomme le champ, et leur
   //  auteur sait quoi écrire.
   "unterkunftRepository.belegen": hausTor({ sache: "Unterkunft",
-    huelle: "belegung", champs: ["maId", "name", "von", "bis", "bett"],
-    pflicht: ["von"], person: true }),
+    huelle: "belegung", champs: ["maId", "name", "von", "bis", "bett", "clientRequestId"],
+    pflicht: ["von"], person: true, mitRuf: true }),
   "unterkunftRepository.zahlungErfassen": hausTor({ sache: "Unterkunft",
-    huelle: "zahlung", champs: ["monat", "betrag", "bezahltAm", "notiz"],
-    pflicht: ["monat", "betrag"] }),
+    huelle: "zahlung", champs: ["monat", "betrag", "bezahltAm", "notiz", "clientRequestId"],
+    pflicht: ["monat", "betrag"], mitRuf: true }),
   //  `tagSetzen` prend l'objet en PREMIER : c'est la règle A. `datum` est le
   //  seul champ que la porte exige (repository.js:429) ; le logement peut être
   //  `null`, et c'est alors le RETRAIT du jour.
@@ -1912,7 +1953,7 @@ export const AUFRUFER = {
   //    ré-appliqué »), mais la façade frappe une clef NEUVE quand l'appelant
   //    n'en donne aucune (l.2330) : sans clef, un second envoi entre comme une
   //    demande neuve. L'écran, lui, garde SA clef dans le brouillon
-  //    (components/KraftstoffAnfrage.jsx:56, localStorage). Le banc fait de
+  //    (components/KraftstoffAnfrage.jsx:63, localStorage). Le banc fait de
   //    même : la clef est celle du GESTE, donc la même au double clic et au
   //    rejeu — c'est ce que le pouce de l'utilisateur présente deux fois.
   "kraftstoffRepository.einreichen": async (eingabe, ctx) => {
@@ -2263,8 +2304,13 @@ export const AUFRUFER = {
     const z = zahlungen.find((x) => x && (x.monat === monat)
       && (u ? (x.unterkunftId === u.id || x.unterkunft === u.name) : String(x.unterkunft || "").includes(nom)));
     if (!z) return { monde: `aucune Zahlung de ${nom} pour ${monat} au registre (${zahlungen.length} en tout)` };
+    // La clef du formulaire (règle 19, voir `hausTor#mitRuf`) : sans elle le
+    // rejeu du banc DOUBLAIT l'argent (betragIst 700 → 1400), un doublon
+    // qu'aucun écran ne produit — le formulaire frappe toujours sa clef.
     return { args: [z.id, { betrag: eingabe.betrag, bezahltAm: eingabe.bezahltAm || datumDes(eingabe, ctx),
-      notiz: eingabe.notiz || "" }, ctx.akteur.name], objekt: { id: z.id, monat } };
+      notiz: eingabe.notiz || "",
+      clientRequestId: eingabe.clientRequestId || (ctx.geste && ctx.geste.id ? `lauf4:${ctx.geste.id}` : null) },
+    ctx.akteur.name], objekt: { id: z.id, monat } };
   },
 
   // ⑤ LA FORMATION. Le geste écrit « art » là où la porte lit « thema », et
@@ -2400,7 +2446,7 @@ export const AUFRUFER = {
 
   // LES TROIS PORTES POSITIONNELLES DU PLAN (13.10.2026). `writeIndex(tags)`,
   // `praesenzSetzen(tag, kasten)` et `praesenzVerlassen(tag)` prennent leurs
-  // arguments UN PAR UN (src/data/repositories/planung.js:124, :931, :967) et
+  // arguments UN PAR UN (src/data/repositories/planung.js:194, :1003, :1039) et
   // passent par `mitWache`, donc ma lecture de signature déclinait et le geste
   // tombait dans le passage par OBJET. Conséquence mesurée : `plan:index` a
   // reçu `{ tags, akteur, drole, rolle, schreibRechte }` au lieu de la liste
@@ -2806,6 +2852,23 @@ function satzWaehlen(liste, phrase, feld = "id") {
     return true;
   };
   const candidats = paires.filter(passt);
+  // 18.10.2026 · train 4 — UNE PHRASE À CONTRAINTES QUE L'EXTRACTEUR N'A PAS
+  // SU TRADUIRE NE CHOISIT PAS « N'IMPORTE QUEL ENREGISTREMENT ». Mesuré sur
+  // le 03.12 : « {id d'un article PORTANT au moins un mouvement ou une
+  // Rückgabe de novembre…} » ne rend aucun indice (`hinweise` ne parle ni
+  // chantier ni nom), le repli prenait donc LE DERNIER de la liste
+  // (std-buero-schrank, zéro mouvement) — et la porte, correctement gardée
+  // (R1-14), passait : le banc accusait materialRepository.inventarLoeschen
+  // d'un trou de verrou qu'il n'a pas. Même doctrine que le pavé ci-dessus :
+  // un choix qu'on ne sait pas faire ne se fait pas — l'essai devient
+  // injouable, avec sa phrase, et l'injouable honnête vaut mieux qu'un
+  // verdict joué sur le mauvais objet.
+  // Les marqueurs retenus sont ceux d'une SUBORDONNÉE de contrainte (portant,
+  // dont, au moins, jamais) — pas les prépositions courantes (« avec », « déjà »,
+  // « en statut ») qui vivent aussi dans des phrases que le repli résolvait
+  // bien ; élargir se fera au prochain cas mesuré, pas d'avance.
+  const CONTRAINTE = /\b(portant|dont|au moins|jamais)\b/i;
+  if (!Object.keys(h).length && CONTRAINTE.test(String(phrase || ""))) return null;
   const pool = candidats.length ? candidats : (Object.keys(h).length ? [] : paires);
   if (!pool.length) return null;
   const choisi = pool[pool.length - 1];

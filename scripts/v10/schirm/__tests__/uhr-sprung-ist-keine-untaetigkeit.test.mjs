@@ -30,7 +30,7 @@ function horlogeQuelle(fichier, offsetMs) {
   const src = lire(fichier);
   const m = src.match(/const uhrQuelle = \(offsetMs\) => `([\s\S]*?\}\)\(\);)`;/);
   if (!m) throw new Error(`horloge introuvable dans ${fichier}`);
-  // eslint-disable-next-line no-new-func
+   
   return new Function("offsetMs", "return `" + m[1] + "`;")(offsetMs);
 }
 

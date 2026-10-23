@@ -170,7 +170,10 @@ describe("⑤ LE TROISIÈME ARGUMENT — le réglage de la Geschäftsführung es
     expect(PKX).toContain('rechteDienst.darf("durchfuehrung", drole, schreibRechte)');
     expect(BOARD).toContain('rechteDienst.darf("durchfuehrung", drole,');
     expect(BOARD).toContain("schreibRechte={schreibRechte || (sd && sd.schreibrechte) || null}");
-    expect(APP).toContain("schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}/>:<KeineWoche go={go}/>)}");
+    // PRÉMISSE RÉÉCRITE AVEC SA SOURCE (train 4) : 37d0a8c56 (O1, câblage du
+    // stand A16) enveloppe le board dans un fragment avec BestaetigungsStand —
+    // la fermeture devient `/></>:` ; la surcharge passée au board ne bouge pas.
+    expect(APP).toContain("schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}/></>:<KeineWoche go={go}/>)}");
     // et plus une seule lecture à DEUX arguments dans ces deux écrans
     expect(PKX).not.toMatch(/rechteDienst\.darf\("durchfuehrung", drole\)/);
     expect(BOARD).not.toMatch(/rechteDienst\.darf\("durchfuehrung", drole\)/);

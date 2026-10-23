@@ -111,11 +111,36 @@ describe("R18 · A5 — les bords du Tausch et de la demande", () => {
       "un motif seul ne vise aucune case du plan")
       .rejects.toThrow(/Grund und Schicht/);
     // Le montant : tous les bords, joués un par un.
-    for (const b of ["", 0, -5, "abc", "12,50", "1e999", null, undefined, NaN, Infinity])
+    //
+    //  16.10.2026 · BUGS-947 / L12 (S091-4) — « 12,50 » CHANGE DE COLONNE.
+    //  Il était dans la liste des refusés, et il n'y était que parce que la
+    //  lecture ne savait pas lire une virgule : `+"12,50"` vaut NaN. Or le
+    //  champ est un `<input inputMode="decimal">` — sur un clavier allemand,
+    //  la touche décimale POSE une virgule. La demande d'un montant décimal
+    //  était donc impossible, et l'écran répondait « Betrag angeben » à
+    //  quelqu'un qui venait d'en donner un.
+    //
+    //  CE QUE CE BANC GARDAIT — « un montant ILLISIBLE n'entre pas dans la
+    //  chaîne de l'argent » — reste gardé, et par PLUS de bords qu'avant :
+    //  les neuf autres ne bougent pas, et quatre graphies vraiment illisibles
+    //  entrent (deux virgules, un point traînant, une chaine blanche, des
+    //  lettres après le nombre). La ligne du bas, elle, reçoit la graphie
+    //  allemande complète, milliers compris — c'est la moitié que la
+    //  correction doit tenir sans se mettre à mentir dans l'autre sens.
+    for (const b of ["", 0, -5, "abc", "1e999", null, undefined, NaN, Infinity,
+      "12,5,5", " ", "12,50 EUR", "1.2.3"])
       expect(antragFehler({ typ: "vorschuss", betrag: b }), `betrag=${String(b)}`)
         .toBe("Betrag angeben");
-    // …et ce qui est fini et positif passe.
+    // …et ce qui est fini et positif passe — les deux graphies.
     expect(antragFehler({ typ: "vorschuss", betrag: "12.50" })).toBe(null);
+    expect(antragFehler({ typ: "vorschuss", betrag: "12,50" }),
+      "la virgule du clavier allemand est une décimale").toBe(null);
+    expect(antragFehler({ typ: "vorschuss", betrag: "1.234,50" }),
+      "le point est le séparateur des milliers quand la virgule est là").toBe(null);
+    //  « 12, » est la frappe À MI-CHEMIN, pas une graphie illisible : la
+    //  virgule devient le point, et « 12. » vaut douze. Elle PASSE, et c'est
+    //  juste — le refuser renverrait l'homme corriger un montant exact.
+    expect(antragFehler({ typ: "vorschuss", betrag: "12," })).toBe(null);
     // La preuve que l'infini n'entre PAS dans la chaîne de l'argent.
     await expect(repo.antragStellen({ mitarbeiterId: ANNA, typ: "vorschuss", betrag: "1e999" }))
       .rejects.toThrow(/Betrag angeben/);

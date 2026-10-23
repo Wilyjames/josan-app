@@ -43,7 +43,7 @@ import { torWache } from "../../lib/torwache.js";
 import { clean } from "../../lib/format.js";
 import { dateLabel } from "../../lib/dates.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { darfSchreiben } from "../../lib/roles.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js";
 import { tt } from "../../i18n.js";
 import { DATEIEN_BEREICH } from "./repository.js";
@@ -76,6 +76,22 @@ export const EXPORT_STAND = ["aktuell", "archiviert"];
 // ------------------------------------------------------------
 const darfAblegen = (drole, overrides) =>
   !clean(drole) || darfSchreiben(DATEIEN_BEREICH, clean(drole), overrides);
+
+/** 16.10.2026 · BUGS-947 S101-6 — LA SURCHARGE DES STAMMDATEN N'ARRIVAIT
+ *  JAMAIS A CETTE PORTE. `darfAblegen` prend bien un second argument, mais
+ *  `hinterlegen` l'appelait a UN seul et n'avait aucun parametre pour le
+ *  recevoir : un profil dont le droit d'ecrire `dateien` vient UNIQUEMENT
+ *  d'une surcharge (`SCHREIB_BEREICHE` surcharge par les Stammdaten,
+ *  VT10F-G1-003/004) etait juge sur la matrice STANDARD, refuse, et refuse EN
+ *  SILENCE — la doctrine de cette porte est de se taire, donc la piece de paie
+ *  ne se deposait pas et personne ne l'apprenait.
+ *  Un repository n'a pas de prop : la maison poste donc la surcharge
+ *  (`setSchreibRechteAktuell`, roles.js l.1810) et ses portes la LISENT. C'est
+ *  la forme exacte de `projekte/repository.js` l.350 — `undefined` veut dire
+ *  « prends celle de la maison », une valeur explicite la remplace, et `null`
+ *  dit « la matrice standard, et rien d'autre ». */
+const ablageRechte = (schreibRechte) =>
+  (schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte);
 
 const uid = () =>
   (typeof crypto !== "undefined" && crypto.randomUUID)
@@ -341,9 +357,10 @@ const _lohnExportRepositoryRoh = {
   //  n°226) — et le dépôt ne peut jamais retenir un fichier déjà parti :
   //  c'est l'appelant, `LohnBereich.jsx#exportSpur`, qui tient cette promesse.
   // ------------------------------------------------------------
-  async hinterlegen(eintrag, { akteur = "", drole = "" } = {}) {
+  async hinterlegen(eintrag, { akteur = "", drole = "", schreibRechte } = {}) {
     if (!eintrag || !clean(eintrag.typ)) return null;
-    if (!darfAblegen(drole)) return null;
+    // S101-6 : la porte lit la surcharge de la maison (voir `ablageRechte`).
+    if (!darfAblegen(drole, ablageRechte(schreibRechte))) return null;
     const S = await sGet(LOHNEXPORT_KEY, { items: [] });
     const items = lohnExportListe(S);
     const jetzt = new Date().toISOString();
@@ -404,9 +421,12 @@ export const lohnExportRepository = seriellesRepository(
 //  clé illisible) ne peut pas rattraper un fichier déjà sur le disque de
 //  l'utilisateur : il se tait, exactement comme le journal.
 // ------------------------------------------------------------
-export async function lohnExportAblegen(art, ref, { inhalt = null, akteur = "", drole = "" } = {}) {
+export async function lohnExportAblegen(art, ref, { inhalt = null, akteur = "", drole = "", schreibRechte } = {}) {
   try {
     return await lohnExportRepository.hinterlegen(
-      lohnExportEintrag(art, ref, inhalt), { akteur, drole });
+      // S101-6 : la surcharge traverse aussi CETTE porte — c'est la seule que
+      // les huit boutons d'export du module appellent. Omise, elle retombe sur
+      // celle que la maison a postee, donc l'ecran n'a rien a changer.
+      lohnExportEintrag(art, ref, inhalt), { akteur, drole, schreibRechte });
   } catch { return null; }
 }

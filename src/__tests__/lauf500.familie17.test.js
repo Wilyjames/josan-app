@@ -98,7 +98,7 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
   // atteignaient — master, chefin, lohn : le compte monte, les droits ne
   // bougent pas. Deux domaines et non un, parce que retenir sur la paie d'UN
   // homme et faire sortir la paie de TOUS ne sont pas le meme acte.
-  it("les quarante-neuf domaines d'écriture sont NOMMÉS — rien n'est laissé au hasard", () => {
+  it("les cinquante et un domaines d'écriture sont NOMMÉS — rien n'est laissé au hasard", () => {
     const b = Object.keys(SCHREIB_BEREICHE);
     // 13 h (superviseur ABC) : + lohn — la Freigabe du salaire, 20 domaines.
     // 05.09 (S72, nuit des 100 scénarios) : + anschlaege — le Schwarzes Brett
@@ -155,7 +155,21 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
     // pour preparer un audit de la DB ») : + audit_mappe — tenir l Audit-Mappe
     // (perimetre, constats a la main, Gleissicherung saisie), aucun effet ;
     // master, chefin, qm ; 50.
-    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","zeitbefund","nachtrag","nachtrag_entscheiden","abschluss","ln","ln_anforderung","einsatz_freigabe","buero","kraftstoff","tankbeleg_zuordnung","unterkunft","fahrgemeinschaft","dateien","anschlaege","kosten","entscheidung","entscheidung_vorschlag","lohn","lohn_abzuege","lohn_export","berichte_lesen","dokumentation","antraege","abwesenheit","nachrichten","sakra","koordination","ziele","notation","projekte","akte","dokument-senden","qm_freigabe","dokument_archivieren","nichtkonformitaet_melden","nichtkonformitaet","nichtkonformitaet_massnahme","nichtkonformitaet_abschluss","audit_mappe","kette","erfahrung","verlauf","verwaltung","meldungen","lesequittung"]);
+    // 22.10.2026, 21 h 05 (§0 bis, ordre de Wilfrid, ses mots : « le qm doit
+    // pouvoir nachfassen », l attente qui se rappelle sans decider) :
+    // + nachfassen — relancer une demande restee sans reponse, SANS trancher.
+    // Un domaine a part, et c est tout l ordre : la relance n est pas une
+    // decision, et celui qui rappelle ne doit pas pouvoir repondre a la place
+    // de celui qui decide. Porteurs : master, chefin, qm — le patron de
+    // l Audit-Mappe, parce que l ordre nomme le QM. Il prend la place que lui
+    // donne roles.js, apres qm_freigabe ; 51.
+    //
+    // ET LE TITRE DE CETTE CLAUSE DERIVAIT DEJA AVANT MOI : il disait
+    // « quarante-neuf » quand la premisse en portait cinquante (audit_mappe
+    // avait ete ajoute au tableau et au motif « ; 50 », pas au titre). Il dit
+    // maintenant le nombre que la premisse mesure, et c est la seule facon
+    // qu un titre serve a quelque chose.
+    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","zeitbefund","nachtrag","nachtrag_entscheiden","abschluss","ln","ln_anforderung","einsatz_freigabe","buero","kraftstoff","tankbeleg_zuordnung","unterkunft","fahrgemeinschaft","dateien","anschlaege","kosten","entscheidung","entscheidung_vorschlag","lohn","lohn_abzuege","lohn_export","berichte_lesen","dokumentation","antraege","abwesenheit","nachrichten","sakra","koordination","ziele","notation","projekte","akte","dokument-senden","qm_freigabe","nachfassen","dokument_archivieren","nichtkonformitaet_melden","nichtkonformitaet","nichtkonformitaet_massnahme","nichtkonformitaet_abschluss","audit_mappe","kette","erfahrung","verlauf","verwaltung","meldungen","lesequittung"]);
     for (const k of b) {
       expect(SCHREIB_BEREICHE[k].label, k).toBeTruthy();
       expect(Array.isArray(SCHREIB_BEREICHE[k].standard), k).toBe(true);

@@ -36,7 +36,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
-import { logEreignis, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
+import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
 import { berlinDatum } from "../../lib/dates.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
@@ -121,7 +121,7 @@ export function freigabeAlsText(freigabe) {
 
 /** Trace : un journal muet ne fait jamais échouer l'acte, mais il se plaint. */
 async function spure(e) {
-  try { await logEreignis({ domaene: "projekte", ...e }); }
+  try { const lauf = logEreignis({ domaene: "projekte", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[qm-freigabe] Verlauf", err); }
 }
 
@@ -176,11 +176,16 @@ const _qmFreigabeRoh = {
     const { id, def } = vorlageVon(vorlage);
     const { person, rolle } = handelnde(von, drole);
     const alt = nurObjekt(await sGet(QM_FREIGABEN_KEY, null));
-    const vorher = freigabeVon(alt, id);
+    // 17.10.2026 (BUGS-947 · train 4, D1) — meme garde, dite dans l'idiome de
+    // la maison : la piece se lit PAR SA CLEF (`alt[id]`), et le retrait est
+    // un `delete` sur la copie (la forme que la garde du retrait dur sait
+    // lire). Une entree malformee (sans version) reste traitee comme avant :
+    // rien a retirer, rien n'est reecrit.
+    const vorher = alt[id] ? freigabeVon(alt, id) : null;
     // Rien à retirer : le second appui ne réécrit rien.
     if (!vorher) return { art: "unveraendert", freigabe: null };
-    const rest = {};
-    for (const [k, w] of Object.entries(alt)) if (k !== id) rest[k] = w;
+    const rest = { ...alt };
+    delete rest[id];
     await sSet(QM_FREIGABEN_KEY, rest);
     await spure({
       aktion: "qm_freigabe_zurueckgezogen", akteur: person, rolle: DROLE_LABEL[rolle] || rolle,

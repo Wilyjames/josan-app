@@ -149,12 +149,37 @@ export function meldungLesen(m) {
 
 /** Le même article ? Par son identifiant quand les deux en portent un, par son
  *  nom normalisé sinon. On ne compare JAMAIS un identifiant à un nom : ce
- *  serait apparier deux populations. */
-function gleicherArtikel(m, b) {
+ *  serait apparier deux populations.
+ *
+ *  BUGS-947 · S176-5 — ET LE NOM D'UN MOUVEMENT SE DEMANDE AU CATALOGUE.
+ *  Un `ausgabe` deja en base ne porte QUE son `artikelId` : ni `name`, ni
+ *  `artikel`. Quand le signalement, lui, n'a pas d'`artikelId` — le cas d'une
+ *  saisie faite depuis l'ecran de la Schicht —, la comparaison retombait sur
+ *  les noms et comparait un nom a du VIDE : elle ne pouvait jamais etre vraie.
+ *  Aucune remise ne fermait plus ces signalements : ils restaient OFFEN pour
+ *  toujours, et la cloche de la Materialverwaltung avec eux.
+ *
+ *  `nameVonId` est la fiche du catalogue, passee par l'appelant. Sans elle, le
+ *  juge se comporte exactement comme avant — on ne DEVINE pas un nom. */
+function gleicherArtikel(m, b, nameVonId = null) {
   const mi = txt(m.artikelId), bi = txt(b.artikelId);
   if (mi && bi) return mi === bi;
-  const mn = normName(m.artikel), bn = normName(b.name || b.artikel);
-  return !!mn && mn === bn;
+  const mn = normName(m.artikel);
+  const bRoh = txt(b.name || b.artikel)
+    || (bi && nameVonId ? txt(nameVonId.get(bi)) : "");
+  return !!mn && mn === normName(bRoh);
+}
+
+/** La table `artikelId → nom` du catalogue, ou `null` quand il n'a pas ete lu. */
+function katalogNamen(inventar) {
+  if (!Array.isArray(inventar)) return null;
+  const m = new Map();
+  for (const a of inventar) {
+    if (!a || a.id == null) continue;
+    const n = txt(a.name);
+    if (n) m.set(txt(a.id), n);
+  }
+  return m.size ? m : null;
 }
 
 /**
@@ -167,9 +192,12 @@ function gleicherArtikel(m, b) {
  *
  * @returns le mouvement, ou `null` si aucun ne répond ; `undefined` JAMAIS.
  */
-export function uebergabeFuer(meldung, bewegungen) {
+export function uebergabeFuer(meldung, bewegungen, { inventar = null } = {}) {
   const m = meldungLesen(meldung);
   if (!m || !Array.isArray(bewegungen)) return null;
+  // BUGS-947 · S176-5 — le catalogue, quand l'appelant l'a lu : il donne au
+  // mouvement le nom que la base ne stocke pas.
+  const nameVonId = katalogNamen(inventar);
   const person = normName(m.person);
   const ort = normName(m.baustelle);
   const seit = m.gemeldetAm || "";
@@ -179,7 +207,7 @@ export function uebergabeFuer(meldung, bewegungen) {
     if (txt(b.typ) !== "ausgabe") continue;
     if (person && normName(b.empfaenger) !== person) continue;
     if (ort && normName(b.baustelle) !== ort) continue;
-    if (!gleicherArtikel(m, b)) continue;
+    if (!gleicherArtikel(m, b, nameVonId)) continue;
     const ts = txt(b.ts);
     if (seit && ts && ts <= seit) continue;
     // Sans horodatage, la remise n'est pas DATÉE : on ne peut pas dire qu'elle
@@ -192,11 +220,12 @@ export function uebergabeFuer(meldung, bewegungen) {
 }
 
 /** L'état d'un signalement, face au magasin d'aujourd'hui. */
-export function meldungStand(meldung, bewegungen) {
+export function meldungStand(meldung, bewegungen, { inventar = null } = {}) {
   const m = meldungLesen(meldung);
   if (!m) return null;
   if (m.zurueckgezogen) return NICHT_ERHALTEN_STAND.ZURUECKGEZOGEN;
-  return uebergabeFuer(m, bewegungen) ? NICHT_ERHALTEN_STAND.ERLEDIGT : NICHT_ERHALTEN_STAND.OFFEN;
+  return uebergabeFuer(m, bewegungen, { inventar })
+    ? NICHT_ERHALTEN_STAND.ERLEDIGT : NICHT_ERHALTEN_STAND.OFFEN;
 }
 
 /**
@@ -207,14 +236,14 @@ export function meldungStand(meldung, bewegungen) {
  * états distincts : rendre `[]` ici ferait disparaître la règle de la file
  * sans un mot, et l'écran dirait « plus rien ne manque ».
  */
-export function offeneMeldungen(meldungen, bewegungen) {
+export function offeneMeldungen(meldungen, bewegungen, { inventar = null } = {}) {
   if (!Array.isArray(meldungen)) return null;
   if (!Array.isArray(bewegungen)) return null;
   const out = [];
   for (const roh of meldungen) {
     const m = meldungLesen(roh);
     if (!m) continue;
-    if (meldungStand(m, bewegungen) !== NICHT_ERHALTEN_STAND.OFFEN) continue;
+    if (meldungStand(m, bewegungen, { inventar }) !== NICHT_ERHALTEN_STAND.OFFEN) continue;
     out.push(m);
   }
   // Un ordre STABLE, pour que deux lectures du même magasin rendent la même

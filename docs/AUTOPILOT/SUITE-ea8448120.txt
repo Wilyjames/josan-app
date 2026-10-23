@@ -1,0 +1,2 @@
+ FAIL  src/__tests__/bugs947/l04/S048-2-et-S087-4.test.js > BUGS-947 L04 · S087-4 · REFUS — le controle de version existe deja > ⑥ l entree d un AUTRE appareil n est pas ecrasee : la mutation se REJOUE
+ Test Files  1 failed | 2723 passed | 1 skipped (2725)

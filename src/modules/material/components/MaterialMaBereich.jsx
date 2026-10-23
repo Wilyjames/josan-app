@@ -5,11 +5,11 @@
 //  EXACTEMENT — il rescanne pour rendre. Verlauf personnel de tous ses scans.
 //  Deep-link ?mat=<id> (appareil photo natif iPhone/Android) ouvre l'article ici.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { clean } from "../../../lib/format.js";
+import { clean } from "../../../lib/format.js"; import { materialPlanMonatStopp } from "../logic.js"; import { abschlussRepository } from "../../abschluss/repository.js";   // SIM5 ABW-X04 : la cloture du mois avant la Planmenge
 import { effektiveZelle } from "../../../lib/woche.js";
 import { berlinZeit } from "../../../lib/dates.js";
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
@@ -97,8 +97,23 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
   const mein = useMemo(() => meinMaterial(inventar, bewegungen, maName), [inventar, bewegungen, maName]);
   const baustellen = useMemo(() => meineBaustellen(weeks, maName), [weeks, maName]);
   const gesamt = useMemo(() => mein.reduce((sum, m) => sum + m.menge, 0), [mein]);
+  // BUGS-947 · S171-5 — `undefined === undefined` EST VRAI, ET `"" === ""` AUSSI.
+  //
+  // Les deux rapprochements de cet ecran — les Pruefungen ici, les Uebergaben
+  // plus bas — comparaient l'id et le nom SANS verifier qu'ils existent. Un
+  // Mitarbeiter ouvert sans `maId` (le cas d'un profil incomplet) voyait donc
+  // TOUTES les lignes dont l'`empfaengerId` est lui aussi vide : les
+  // Uebergaben et les Pruefungen D'AUTRES HOMMES. Meme chose pour un nom vide.
+  // Chaque moitie se garde elle-meme : sans id ET sans nom, on ne reconnait
+  // personne — et c'est le bon resultat.
+  const mirZugeordnet = useMemo(() => {
+    const id = clean(maId);
+    const name = clean(maName).toLowerCase();
+    return (zeileId, zeileName) => (!!id && clean(zeileId) === id)
+      || (!!name && clean(zeileName).toLowerCase() === name);
+  }, [maId, maName]);
   const pruefung = useMemo(() => rueckgaben.filter((r) => r.status === "pruefung"
-    && (r.maId === maId || clean(r.maName).toLowerCase() === clean(maName).toLowerCase())), [rueckgaben, maId, maName]);
+    && mirZugeordnet(r.maId, r.maName)), [rueckgaben, mirZugeordnet]);
   const baustellenAnzahl = useMemo(() => new Set(mein.map((m) => m.baustelle)).size, [mein]);
   // ============================================================
   //  15.08 · DÉFAUT n°157 — UN REGISTRE À SENS UNIQUE.
@@ -133,8 +148,10 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
   // n°311 : ni une remise dont la marchandise est DÉJÀ RENTRÉE au Lager —
   // lui demander de confirmer une réception qui n'a plus d'objet, c'est
   // l'inviter à refuser, et un refus rembourse la quantité une seconde fois.
+  // BUGS-947 · S171-5 — meme garde que pour les Pruefungen ci-dessus : sans id
+  // ni nom, aucune remise n'est « la mienne ».
   const uebergaben = useMemo(()=>bewegungen.filter((b)=>uebergabeNochUnterwegs(b, bewegungen)
-    && (b.empfaengerId===maId||clean(b.empfaenger).toLowerCase()===clean(maName).toLowerCase())),[bewegungen,maId,maName]);
+    && mirZugeordnet(b.empfaengerId, b.empfaenger)),[bewegungen,mirZugeordnet]);
 
   // ============================================================
   //  05.09.2026 · S42, PASSAGE DE CONFIRMATION — « Es geht zurück ins Lager. »
@@ -453,7 +470,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
       {aktiv && (
         <MaMaterialSheet artikel={aktiv} bewegungen={bewegungen} rueckgaben={rueckgaben} maName={maName} maId={maId} baustellen={baustellen}
           mein={mein} mat={mat} toast={toast} einheitNr={aktivEinheit} vorgabe={geplanteAusgabe(aktiv,weeks,bewegungen)} nurLesen={nurLesen}
-          onPlanMengeAendern={(v,menge)=>updateWeek&&updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;})}
+          onPlanMengeAendern={async(v,menge)=>{if(!updateWeek||v?.wi==null)return;const motiv=await materialPlanMonatStopp(weeks,v,(k)=>abschlussRepository.istGeschlossen(k));if(motiv){toast&&toast(motiv,"err");return;}updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}
           onClose={() => {setAktiv(null);setAktivEinheit(null);}} />
       )}
       {scan && (
@@ -475,7 +492,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
   const [foto, setFoto] = useState(null);
   const [notiz, setNotiz] = useState("");
   const [zustand, setZustand] = useState("einsatzbereit");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false); const fondGeste = useRef(false);   // ABW-FUHRPARK-02, meme famille : les DEUX bouts du geste, l.561
   const stand = useMemo(() => artikelStand(artikel, bewegungen), [artikel, bewegungen]);
   const meineDavon = mein.filter((m) => m.artikelId === artikel.id);
   // DÉCISION 08.08 — le second scan de la MÊME unité est refusé, et il l'est
@@ -496,7 +513,17 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
   const einheitZurueckFehler = einheitFehler({ artikel, artikelId: artikel.id, einheitNr, typ: "rueckgabe" }, bewegungen);
   const einheitRaus = !!einheitNehmenFehler;
   const kannNehmen = einheitNr != null ? !einheitRaus : !meineDavon.length;
-  const kannZurueck = einheitNr != null ? (einheitRaus && !!meineDavon.length) : !!meineDavon.length;
+  // BUGS-947 · S171-6 — LE BOUTON DU RETOUR LISAIT LE JUGE DE L'AUTRE SENS.
+  // `einheitRaus` vient de `einheitNehmenFehler` — le juge de la SORTIE. Il
+  // dit « cette unite est dehors », ce qui est necessaire mais pas suffisant :
+  // `einheitZurueckFehler`, le juge du RETOUR, est calcule juste au-dessus et
+  // personne ne le lisait. Le bouton pouvait donc s'ouvrir sur un retour que
+  // le comptoir refuse ensuite — exactement la forme fermee par les n°288 et
+  // n°394 (« l'ecran ne decouvre plus le refus au dernier clic »). Et le
+  // motif, lui, s'affiche DEJA a l'ecran juste en dessous (l.567).
+  const kannZurueck = einheitNr != null
+    ? (!einheitZurueckFehler && !!meineDavon.length)
+    : !!meineDavon.length;
   const mengeNum = +String(menge).replace(",", ".");
   const rueckOffen = (meineDavon.find((m) => m.baustelle === baustelle) || {}).menge || 0;
   const schonPruefung = offeneRueckgabeMenge(rueckgaben, { artikelId: artikel.id, baustelle, maId, maName });
@@ -531,7 +558,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
   };
 
   return (
-    <div className="modal-bg" onClick={onClose}>
+    <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) onClose(); }}>
       <div className="modal ma-mat-sheet" onClick={(e) => e.stopPropagation()}>
           <div className="modal-h"><b>📦 {artikel.name}{einheitNr?` · ${tt("Einheit")} ${einheitNr}`:""}</b><button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
         <div className="modal-b">
@@ -569,9 +596,20 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
                   simplement rien de cet article sur une Baustelle. */}
               <button className="btn-ghost" disabled={!kannZurueck}
                 title={kannZurueck ? "" : tt("Von diesem Artikel ist nichts draußen")}
-                onClick={() => { const erste=meineDavon[0];const bs=erste?erste.baustelle:"";
-                  const pend=offeneRueckgabeMenge(rueckgaben,{artikelId:artikel.id,baustelle:bs,maId,maName});
-                  setModus("zurueck");setBaustelle(bs);setMenge(String(Math.max(0,erste?erste.menge-pend:1)));setFoto(null); }}>↩ {tt("Zurückbringen (ins Lager)")}</button>
+                onClick={() => {
+                  // BUGS-947 · S171-8 — LE FORMULAIRE S'OUVRE SUR UNE BAUSTELLE
+                  // QUI A ENCORE QUELQUE CHOSE A RENDRE. Il prenait toujours
+                  // `meineDavon[0]`, quelle que soit la Rueckgabe deja en
+                  // Pruefung dessus : l'homme ouvrait une feuille a 0 alors
+                  // qu'une AUTRE Baustelle attendait son materiel, et il devait
+                  // deviner laquelle. On choisit la premiere dont il reste
+                  // vraiment quelque chose ; a defaut la premiere, comme avant.
+                  const reste=(m)=>Math.max(0,(m?m.menge:0)
+                    -offeneRueckgabeMenge(rueckgaben,{artikelId:artikel.id,baustelle:m?m.baustelle:"",maId,maName}));
+                  const erste=meineDavon.find((m)=>reste(m)>0)||meineDavon[0];
+                  const bs=erste?erste.baustelle:"";
+                  setModus("zurueck");setBaustelle(bs);
+                  setMenge(String(erste?reste(erste):1));setFoto(null); }}>↩ {tt("Zurückbringen (ins Lager)")}</button>
             </div>
           )}
 

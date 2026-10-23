@@ -103,15 +103,32 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
   const alleBaustellen = eintraege.slice().sort((a, b) => a.bi - b.bi);
   const zrBstEintrag = alleBaustellen.find((e) => e.bi === zrBst) || null;
 
-  // Vorgaben : erste Baustelle / erste A-Nummer, sobald vorhanden.
+  // ------------------------------------------------------------
+  //  Vorgaben : erste Baustelle / erste A-Nummer, sobald vorhanden.
+  //
+  //  16.10.2026 · BUGS-947 S157-5 — ET ELLES NE SURVIVENT PLUS A UN
+  //  CHANGEMENT DE SEMAINE. Les deux valeurs par défaut ne se posaient que
+  //  tant que le champ était VIDE, et seulement quand la LONGUEUR de la liste
+  //  changeait. Après un changement de semaine, l'ancien `bi` et l'ancienne
+  //  A-Nummer restaient donc affichés — et deux semaines qui ont le même
+  //  nombre de Baustellen ne déclenchaient rien du tout. Le geste partait
+  //  alors sur la Baustelle d'une AUTRE semaine, ou sur une A-Nummer que
+  //  celle-ci ne porte pas. On rejuge la valeur à chaque semaine, et on la
+  //  répare dès qu'elle n'existe plus dans la liste.
+  // ------------------------------------------------------------
+  const wochenSchluessel = week ? week.tag : "";
   useEffect(() => {
-    if (zrBst == null && alleBaustellen.length) setZrBst(alleBaustellen[0].bi);
+    if (zrBst == null || !alleBaustellen.some((e) => e.bi === zrBst)) {
+      setZrBst(alleBaustellen.length ? alleBaustellen[0].bi : null);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [alleBaustellen.length]);
+  }, [wochenSchluessel, alleBaustellen.length]);
   useEffect(() => {
-    if (!zrAnr && anrListe.length) setZrAnr(anrListe[0].anr);
+    if (!zrAnr || !anrListe.some((a) => a.anr === zrAnr)) {
+      setZrAnr(anrListe.length ? anrListe[0].anr : "");
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [anrListe.length]);
+  }, [wochenSchluessel, anrListe.length]);
 
   const startPick = (e) => {
     setPickFor(e.key);
@@ -127,6 +144,10 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
   const sendZeitraum = async () => {
     if (!zrNr) return toast && toast(tt("Bitte eine Rechnung aus dem Ausgang wählen"), "warn");
     if (zrVon == null || zrBis == null) return toast && toast(tt("Bitte einen Zeitraum wählen"), "warn");
+    // BUGS-947 S157-5 : Von > Bis n'était jamais vérifié. `baustellenImZeitraum`
+    // remet les bornes dans l'ordre pour la LISTE affichée, mais la porte
+    // reçoit les deux indices tels quels. La phrase est celle de la maison.
+    if (zrVon > zrBis) return toast && toast(tt("Bitte einen gültigen Zeitraum wählen"), "warn");
     const row = alleRows.find((r) => clean(r.nr) === clean(zrNr));
     await rechnungZeitraumZuordnen(clean(zrNr), row ? row.eingNetto : null, zrVon, zrBis);
   };
@@ -142,6 +163,9 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
   const sendAnr = async () => {
     if (!zrNr) return toast && toast(tt("Bitte eine Rechnung aus dem Ausgang wählen"), "warn");
     if (!zrAnr) return toast && toast(tt("Bitte eine A-Nummer wählen"), "warn");
+    // BUGS-947 S157-5 : idem dès que la période entre dans le geste.
+    if (zrAnrImZeitraum && zrVon != null && zrBis != null && zrVon > zrBis)
+      return toast && toast(tt("Bitte einen gültigen Zeitraum wählen"), "warn");
     const row = alleRows.find((r) => clean(r.nr) === clean(zrNr));
     await rechnungAnrZuordnen(clean(zrNr), row ? row.eingNetto : null, zrAnr,
       zrAnrImZeitraum ? zrVon : null, zrAnrImZeitraum ? zrBis : null);

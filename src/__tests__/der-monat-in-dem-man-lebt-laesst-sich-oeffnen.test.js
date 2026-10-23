@@ -27,6 +27,7 @@
 //  tout perdu.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { koerperAb } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 // « process » n'est pas un global du navigateur : ce banc lit des FICHIERS,
@@ -42,7 +43,11 @@ const LOHN = lies("src", "modules", "lohn", "components", "LohnBereich.jsx");
 function block(quelle, anfang) {
   const i = quelle.indexOf(anfang);
   expect(i, `bloc introuvable : ${anfang}`).toBeGreaterThan(-1);
-  return quelle.slice(i, i + 4000);
+  //  Les tetes portent des parametres destructures, parfois `}) {` avec
+  //  espace : la premiere paire d accolades est la destructuration (tete),
+  //  la suivante est le corps — la fenetre rend les deux.
+  const kopf = koerperAb(quelle, i);
+  return kopf + koerperAb(quelle, i + kopf.length);
 }
 
 describe("le mois dans lequel on vit s'ouvre (K-1417)", () => {

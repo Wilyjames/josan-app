@@ -74,6 +74,7 @@
 // ============================================================
 import { quelleLesen, NICHT_GEMESSEN, regelVon } from "../entscheidungen.js";
 import { unterweisungStand } from "../unterweisung-stand.js";
+import { berlinTag } from "../dates.js";
 import { FUNKTION_SCHEIN, qualifikationFuer } from "../planungsAssistent.js";
 import { funktionsCode } from "../funktionen.js";
 import {
@@ -233,9 +234,36 @@ function taetigkeitVon(t) {
 function stichtagVon(zeitraum, jetzt) {
   if (zeitraum && zeitraum.von) return zeitraum.von;
   const d = jetzt instanceof Date && !Number.isNaN(jetzt.getTime()) ? jetzt : new Date();
-  const mm = String(d.getMonth() + 1).padStart(2, "0");
-  const dd = String(d.getDate()).padStart(2, "0");
-  return `${d.getFullYear()}-${mm}-${dd}`;
+  // S076-4 (BUGS-947) : le jour de repli se composait des parties LOCALES de
+  //  l instant, donc du fuseau de la machine. Le jour de l entreprise est celui
+  //  de Berlin, et il doit etre le MEME que celui par lequel on juge (plus bas).
+  return berlinTag(d);
+}
+
+/** S076-4 — L INSTANT PAR LEQUEL ON JUGE, et il doit etre celui qu on ANNONCE.
+ *
+ *  La ligne d une obligation porte `umfang.stichtag` : le jour auquel elle se
+ *  juge, qui vaut `zeitraum.von` quand une periode est demandee (c est la regle
+ *  des familles « document » et « qualification »). La famille UNTERWEISUNG,
+ *  elle, appelait `unterweisungStand(ablaufAm, jetzt)` : elle jugeait a
+ *  AUJOURD HUI tout en annoncant le jour de la periode. Une Unterweisung qui
+ *  expire avant une periode FUTURE se declarait donc valable pour cette
+ *  periode — un homme planifie sur une habilitation qui sera perimee le jour ou
+ *  il travaille.
+ *  LE MIDI, ET NON MINUIT : `unterweisungStand` tire le jour des parties
+ *  LOCALES de l instant qu on lui passe (`heute.getFullYear/Month/Date`). Minuit
+ *  UTC retomberait sur la VEILLE pour tout fuseau a l ouest de Greenwich, et
+ *  minuit local sur la veille la nuit du passage a l heure d ete. Midi est a
+ *  l abri des deux — c est l idiome que la maison emploie deja pour designer un
+ *  jour de calendrier (`ctxFuer`, `dayDate`).
+ */
+function stichtagMoment(zeitraum, jetzt) {
+  const tag = zeitraum && zeitraum.von ? iso(zeitraum.von) : "";
+  if (tag) {
+    const d = new Date(`${tag}T12:00:00`);
+    if (!Number.isNaN(d.getTime())) return d;
+  }
+  return jetzt;
 }
 
 function zeitraumVon(z) {
@@ -364,9 +392,20 @@ function pflichtenDokumente({ objekt, taetigkeit, zeitraum, quellen, jetzt }) {
     const vorhanden = exemplare.length > 0;
     const gueltig = exemplare.some((d) => (!d.ablaufAm || tageBis(d.ablaufAm, stichtag) >= 0)
       && dokumentPruefung(d) === "geprueft");
-    const blockierend = gueltig ? false
-      : vorhanden ? true
-        : regime === "auch_fehlend";
+    // S076-3 (BUGS-947) — UN BLOCAGE AFFIRME SUR UNE SOURCE MUETTE.
+    //  Quand `maDokumente` n a pas ete lue, `LISTE` rend `null` et la ligne
+    //  au-dessus retombe sur `(dokumente || [])` : chaque type se lisait donc
+    //  « aucun exemplaire », donc `vorhanden: false`, et le blocage valait
+    //  `regime === "auch_fehlend"` — un VRAI pour le regime usuel. La limite
+    //  etait bien notee (`QUELLE_STUMM`), mais la ligne affirmait quand meme un
+    //  blocage ferme : un homme pouvait etre refuse d un chantier parce qu une
+    //  lecture etait tombee. La doctrine de la maison est ecrite ailleurs dans
+    //  ce fichier : une source muette rend « non mesure », jamais un verdict.
+    //  `null` est ce mot-la, et `blockierendGrund` le nomme.
+    const blockierend = dokumente === null ? null
+      : gueltig ? false
+        : vorhanden ? true
+          : regime === "auch_fehlend";
     out.push(pflicht({
       art: PFLICHT_ART.DOKUMENT,
       objekt, taetigkeit,
@@ -391,7 +430,7 @@ function pflichtenDokumente({ objekt, taetigkeit, zeitraum, quellen, jetzt }) {
       frist,
       freigabeAutoritaet: autoritaet,
       blockierend,
-      blockierendGrund: null,
+      blockierendGrund: blockierend === null ? GRENZE.QUELLE_STUMM : null,
       grundlage: GRUNDLAGE_BEFUND,
       schluessel: txt(t.id) || txt(t.name),
     }));
@@ -489,7 +528,9 @@ function pflichtenUnterweisung({ objekt, taetigkeit, zeitraum, quellen, jetzt })
     const titel = txt(u.titel) || txt(u.thema);
     const id = txt(u.id) || titel;
     if (!id) continue;
-    const st = unterweisungStand(iso(u.ablaufAm) || null, jetzt);
+    // S076-4 : on juge au jour que la ligne ANNONCE (`umfang.stichtag`), pas a
+    //  l instant present. Sans periode demandee, les deux sont le meme jour.
+    const st = unterweisungStand(iso(u.ablaufAm) || null, stichtagMoment(zeitraum, jetzt));
     out.push(pflicht({
       art: PFLICHT_ART.UNTERWEISUNG,
       objekt, taetigkeit,

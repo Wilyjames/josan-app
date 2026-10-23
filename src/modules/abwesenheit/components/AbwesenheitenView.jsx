@@ -7,7 +7,7 @@
 //  paie passe par les mécanismes existants (Vorschlag, Zuweisung, Cockpit,
 //  bascule « pendeln », règles n°64/n°104).
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js";
@@ -327,6 +327,16 @@ function AuFehlt({ antraege, setAntraege, toast, akteur }) {
   // tick il vaut encore "". Un ref, lui, est à jour tout de suite : c'est lui
   // qui tient la porte, le `finally` garantit qu'elle se rouvre.
   const laeuft = useRef(false);
+  // 16.10.2026 · BUGS-947 S089-6 — LA LISTE RELUE APRES L'ENVOI. Le depot
+  // d'une AU traverse deux attentes (`prepFile`, `saveFile`) ; la liste
+  // `antraege` capturee au rendu peut avoir vieilli d'une seconde main
+  // pendant ce temps, et `mitAuNachgereicht` ne peut relire que la liste
+  // qu'on lui donne — l'ecriture repartait donc d'un etat perime et
+  // ecrasait ce que l'autre venait de poser. Ce ref porte TOUJOURS la
+  // derniere liste rendue : c'est elle, et non la capture, qui sert apres
+  // les attentes.
+  const aktuelleAntraege = useRef(antraege);
+  useEffect(() => { aktuelleAntraege.current = antraege; }, [antraege]);
   if (!offen.length) return null;
 
   // n°213 : LA PORTE. L'app relançait à 3, 7 et 14 jours pour une pièce que
@@ -340,15 +350,19 @@ function AuFehlt({ antraege, setAntraege, toast, akteur }) {
     laeuft.current = true;
     setBusy(f.id);
     try {
-      const antrag = (antraege || []).find((a) => a && a.id === f.id);
       const vorbereitet = await prepFile(datei);
       const fileId = uid();
       await saveFile(fileId, vorbereitet);
+      // S089-6 : la liste la plus fraiche, PAS celle du rendu d'il y a deux
+      // attentes. La porte du n°119 juge donc l'Antrag tel qu'il est
+      // maintenant, et l'ecriture repart de la liste telle qu'elle est.
+      const jetztAntraege = aktuelleAntraege.current || antraege || [];
+      const antrag = jetztAntraege.find((a) => a && a.id === f.id);
       const fehler = auNachreichenFehler(antrag, { fileId });
       if (fehler) { toast && toast(tt(fehler), "warn"); setBusy(""); return; }
       // n°119 : l'écriture rend son verdict. Rien qui a des conséquences —
       // trace, message de succès — ne part avant de savoir qu'elle a tenu.
-      const ok = await setAntraege(mitAuNachgereicht(antraege, f.id, {
+      const ok = await setAntraege(mitAuNachgereicht(jetztAntraege, f.id, {
         fileId, fname: vorbereitet.name, akteur,
       }));
       if (!ok) { setBusy(""); return; }
@@ -449,7 +463,10 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
   const liste = useMemo(() => abwesenheitsListe({
     antraege: antraege || [], verf: verf || {},
     mitarbeiter: (data && data.stammdaten && data.stammdaten.mitarbeiter) || [],
-    heute: new Date().toISOString(),
+    // 16.10.2026 · BUGS-947 JOSAN-V2-R19 — l'instant part tel quel ; c'est
+    // `abwesenheitsListe` qui en nomme le jour de Berlin. Une chaîne ISO
+    // coupée à dix caractères aurait été le jour UTC.
+    heute: new Date(),
   }), [antraege, verf, data]);
   const heute = useMemo(() => heuteAbwesend(liste), [liste]);
 

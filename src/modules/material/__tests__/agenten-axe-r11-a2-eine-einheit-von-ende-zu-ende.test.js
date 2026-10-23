@@ -110,7 +110,7 @@ describe("R11 · A2 — une unite numerotee suivie de bout en bout", () => {
     });
     expect(artikelStand(artikel(), bew()).draussen,
       "une Ruckgabe en PRUFUNG ne bouge pas encore le comptoir").toBe(1);
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "Lager" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "Lager" });
 
     const nach2 = artikelStand(artikel(), bew());
     expect(nach2.draussen, "l'unite est rentree : plus rien dehors").toBe(0);
@@ -146,7 +146,7 @@ describe("R11 · A2 — une unite numerotee suivie de bout en bout", () => {
 describe("R11 · A3 — le cycle de vie de l'article et celui de la position", () => {
   it("cree, etiquete, sorti, rendu, inventorie, supprime — et la boite NOMME sa cible", async () => {
     // CREE — par la porte du formulaire.
-    const neu = await materialRepository.inventarSpeichern({
+    const neu = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-A3 Kabeltrommel", kategorie: "werkzeug", einheit: "Stück",
       bestand: 4, mindest: 1, preis: 55,
     });

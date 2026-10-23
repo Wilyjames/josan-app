@@ -23,7 +23,7 @@ import { freiePlaetze, zusammenlegungsVorschlaege, leerfahrten, doppelFahrer,
 import { useFuhrpark, fahrzeugNutzungssperre } from "../../fuhrpark/index.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
-import { dayDate, isoDay, heuteIso as heute } from "../../../lib/dates.js";
+import { dayDate, berlinTag, heuteIso as heute } from "../../../lib/dates.js";
 import { sGet } from "../../../lib/storage.js";
 import FgVorschlaege from "./FgVorschlaege.jsx";
 import FgNichtOptimiert from "./FgNichtOptimiert.jsx";
@@ -35,6 +35,23 @@ import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 // 04.09.2026, R7 — la matrice d'écriture (roles.js:784), lue par l'écran.
 import { darfSchreiben } from "../../../lib/roles.js";
+
+// ------------------------------------------------------------
+//  BUGS-947 · 16.10.2026 — LE JOUR D UN EINSATZ EST CELUI DE BERLIN.
+//
+//  `lib/dates.js#isoDay` lit `getFullYear`/`getMonth`/`getDate`, donc
+//  l horloge DU POSTE. Un jour du plan est stocke a minuit UTC : a l ouest de
+//  Greenwich il se relit comme la VEILLE. Mesure, sous
+//  TZ=America/Los_Angeles : `isoDay(dayDate("2026-08-10T00:00:00.000Z", 0))`
+//  rend « 2026-08-09 », donc AUCUN Einsatz du lundi ne correspondait plus au
+//  jour demande — `planVorschlaege` rendait zero suggestion, et trois clauses
+//  de `erkennung.test.js` (plus une de n°477) tombaient sur la base intacte.
+//
+//  La racine vit dans `lib/dates.js`, hors du perimetre de ce lot : elle est
+//  routee a la coordination (un seul mot y suffit — `isoDay` doit rendre
+//  `berlinTag(d)`, que le meme fichier exporte deja). En attendant, CE module
+//  nomme son fuseau : etalon n°252, l entreprise decide, pas le navigateur.
+// ------------------------------------------------------------
 
 
 export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen = [], weeks = [], baustellenAdr = {}, toast, akteur = "Einsatzplanung", drole = "einsatzleiter", startSeg = "vorschlaege", schreibRechte = null }) {
@@ -111,7 +128,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
     const out = [];
     for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
       const d = dayDate(w.monday, e.tag);
-      if (!d || isoDay(d) !== datum || !String(e.name || "").trim()) continue;
+      if (!d || berlinTag(d) !== datum || !String(e.name || "").trim()) continue;
       out.push({ name: e.name, baustelle: e.baustelle, von: e.von || "", bis: e.bis || "", status: e.status || "" });
     }
     return out;
@@ -142,7 +159,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
         const [wTag, , tIdx] = String(a.schichtId).split("_");
         const w = (weeks || []).find((x) => x.tag === wTag);
         const d = w ? dayDate(w.monday, +tIdx) : null;
-        tag = d ? isoDay(d) : null;
+        tag = d ? berlinTag(d) : null;
       }
       return { maId: a.maId, name: a.name, datum: tag, baustelle: si.baustelle || "" };
     }).filter((a) => a.datum && a.baustelle);
@@ -174,7 +191,11 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
     if (!bearbeiten || bearbeiten.id !== f.id) return;
     const patch = {
       fahrerId: bearbeiten.fahrerId || "",
-      fahrerName: maName(bearbeiten.fahrerId) || f.fahrerName || "",
+      // BUGS-947 S131-4 : `maName("")` rend "" — une valeur FAUSSE. Le
+      // `|| f.fahrerName` reprenait donc l ancien nom alors que `fahrerId`
+      // partait a vide : la Fahrt gardait un conducteur nomme sans id. On
+      // vide les deux ensemble, ou aucun.
+      fahrerName: bearbeiten.fahrerId ? (maName(bearbeiten.fahrerId) || f.fahrerName || "") : "",
       fahrzeugId: bearbeiten.fahrzeugId || "",
       privatAuto: bearbeiten.fahrzeugId === "privat",
       abfahrtZeit: bearbeiten.abfahrtZeit || "",
@@ -298,8 +319,12 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
           erkannt={erkannt} konflikte={konflikte} onFahrtAusVorschlag={fahrtAusVorschlag} />}
 
       {seg === "probleme" &&
+        /* BUGS-947 S131-5 : le parent juge avec `darfSchreiben(..., drole,
+           schreibRechte)`, FgProbleme ne recevait que `drole` — les deux
+           pouvaient donc se contredire des qu une surcharge de droits etait
+           reglee dans les Stammdaten. La surcharge voyage avec le role. */
         <FgProbleme probleme={probleme} fahrgemeinschaften={fahrgemeinschaften}
-          toast={toast} akteur={akteur} drole={drole} />}
+          toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} />}
 
       {seg === "statistik" &&
         <FgStatistik fahrgemeinschaften={fahrgemeinschaften} vorschlaege={vorschlaege}

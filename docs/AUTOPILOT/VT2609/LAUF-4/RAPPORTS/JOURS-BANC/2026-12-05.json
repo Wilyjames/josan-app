@@ -2,36 +2,36 @@
   "tag": "2026-12-05",
   "kopf": null,
   "gemessenAm": "2026-12-05T22:59:00.000Z",
-  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-04.json (veille nommée : le calendrier n'en a pas)",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-04.json",
   "banc": {
-    "gesamt": 210,
-    "spielbar": 207,
+    "gesamt": 209,
+    "spielbar": 206,
     "ausgeschlossen": 3,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 187,
+    "spielbar": 203,
     "ausgeschlossen": 2,
-    "fehlerhaft": 21,
+    "fehlerhaft": 4,
     "ursachen": {
-      "essai interdit sans ancre": 12,
-      "aucune recette": 9
+      "essai interdit sans ancre": 3,
+      "aucune recette": 1
     }
   },
-  "gespielt": 207,
+  "gespielt": 206,
   "summe": {
-    "FAIL": 79,
-    "PASS": 97,
+    "FAIL": 80,
+    "PASS": 95,
     "NICHT_SPIELBAR": 15,
     "MONDE": 16
   },
   "dauer": {
-    "aufbau_ms": 68,
-    "gesten_ms": 124182,
-    "gesamt_ms": 124249
+    "aufbau_ms": 228,
+    "gesten_ms": 77006,
+    "gesamt_ms": 77234
   },
   "klassen": {
-    "FAIL": 79,
+    "FAIL": 80,
     "NICHT_SPIELBAR": 15,
     "MONDE": 16
   },
@@ -349,7 +349,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "193 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
+      "zitat": "188 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
     },
     {
       "id": "2026-12-05|mitarbeiter|chat-gruppe-schreiben|M08#v3",
@@ -398,7 +398,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "193 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
+      "zitat": "188 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
     },
     {
       "id": "2026-12-05|mitarbeiter|chat-bearbeiten|M08#v3",
@@ -478,13 +478,6 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
     },
     {
-      "id": "2026-12-05|lnb|ln-neu-hochladen|B05#v3",
-      "tor": "lnManagementRepository.lnHochladen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:ln.undefined.ersetzt : absent → {\"fileId\":null,\"fname\":\"\",\"pruefer\":null,\"quelle\":\"ln_manager\",\"st\":\"hochgeladen) ; IDEMPOTENCE (le geste rejoué change le monde : state:ln.undefined.ersetzt : absent → {\"fileId\":null,\"fname\":\"\",\"pruefer\":null,\"quelle\":\"ln_manager\",\"st\":\"hochgeladen)"
-    },
-    {
       "id": "2026-12-05|lnb|ln-ablehnen-zweimal|B05#v3",
       "tor": "lnManagementRepository.ablehnen",
       "verdict": "FAIL",
@@ -545,7 +538,7 @@
       "tor": "chatRepository.abteilungPosteingang",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (209 ligne(s) au journal, aucune ne porte « chatindex_repariert » (états vus : zugriff_verweigert, ln_hochgeladen, notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht)) ; glocke (34 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (204 ligne(s) au journal, aucune ne porte « chatindex_repariert » (états vus : zugriff_verweigert, ln_hochgeladen, notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht)) ; glocke (34 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-05|statistiker|falscher-akteur|chatRepository.abteilungPosteingang#kontrolle",
@@ -574,6 +567,13 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
+    },
+    {
+      "id": "2026-12-05|statistiker|falscher-akteur|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
+      "tor": "nichtkonformitaetenRepository.korrekturMelden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »"
     },
     {
       "id": "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
@@ -786,6 +786,13 @@
       "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
     },
     {
+      "id": "2026-12-05|statistiker|falscher-akteur|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
+      "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »"
+    },
+    {
       "id": "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
       "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
       "verdict": "FAIL",
@@ -829,12 +836,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 58,
+    "A": 60,
     "B": 0,
     "C": 0,
-    "K": 21,
+    "K": 20,
     "I": 0,
     "M": 16,
-    "OFFEN": 115
+    "OFFEN": 113
   }
 }

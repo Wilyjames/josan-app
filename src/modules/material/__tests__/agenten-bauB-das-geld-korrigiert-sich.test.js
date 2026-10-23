@@ -47,7 +47,7 @@ beforeEach(() => {
 /** Un article, une sortie de 4 pièces vers un chantier, au nom d'un homme. */
 async function ausgabeVonVier(opt = {}) {
   const art = await materialRepository.inventarSpeichern(
-    { name: "Leitkegel", kategorie: "absperrung", einheit: "Stück", bestand: 20, preis: 14 });
+    { rolle: "material", name: "Leitkegel", kategorie: "absperrung", einheit: "Stück", bestand: 20, preis: 14 });
   const b = await materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe",
     menge: 4, baustelle: BAUSTELLE, wer: "Lager", empfaenger: MANN, empfaengerId: "ma-marek",
     uebergabeArt: opt.uebergabeArt || "direkt" });
@@ -177,7 +177,7 @@ describe("B · ② la réception signée n'est plus irréversible", () => {
 describe("B · ③ le Storno se lève — sans fabriquer de stock", () => {
   async function stornierteAusgabe() {
     const { artId, bId } = await ausgabeVonVier();
-    await materialRepository.ausgabeStornieren(bId, CHEF, "falsche Baustelle");
+    await materialRepository.ausgabeStornieren(bId, CHEF, "falsche Baustelle", { rolle: "material" });
     return { artId, bId };
   }
 
@@ -265,7 +265,7 @@ describe("B · ④ Verlust et Schaden : deux types NOMMÉS, et le patrimoine bai
 describe("B · ⑤ l'Ausgabe planifiée pour plus tard", () => {
   it("la date se pose sur la pièce et se relit", async () => {
     const art = await materialRepository.inventarSpeichern(
-      { name: "Absperrgitter", kategorie: "absperrung", einheit: "Stück", bestand: 30 });
+      { rolle: "material", name: "Absperrgitter", kategorie: "absperrung", einheit: "Stück", bestand: 30 });
     const morgen = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
     const b = await materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe",
       menge: 5, baustelle: BAUSTELLE, wer: "Lager", empfaenger: MANN, geplantFuer: morgen });
@@ -274,7 +274,7 @@ describe("B · ⑤ l'Ausgabe planifiée pour plus tard", () => {
 
   it("une date PASSÉE n'est pas un plan — la porte le dit", async () => {
     const art = await materialRepository.inventarSpeichern(
-      { name: "Warnband", kategorie: "verbrauch", einheit: "Rolle", bestand: 10 });
+      { rolle: "material", name: "Warnband", kategorie: "verbrauch", einheit: "Rolle", bestand: 10 });
     await expect(materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe",
       menge: 1, baustelle: BAUSTELLE, wer: "Lager", empfaenger: MANN, geplantFuer: "2020-01-01" }))
       .rejects.toThrow(/Vergangenheit/i);

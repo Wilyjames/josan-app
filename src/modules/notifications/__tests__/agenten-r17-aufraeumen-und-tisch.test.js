@@ -57,6 +57,15 @@ const CENTER = lies("src/modules/notifications/components/NotificationCenter.jsx
 // lib/torwache.js). Les lignes que ce banc lit n'ont pas bougé.
 const FASSADE = REPO.slice(REPO.indexOf("const _notificationsRepositoryRoh"));
 const TABLES = REPO.slice(REPO.indexOf("const tables = {"), REPO.indexOf("\n};", REPO.indexOf("const tables = {")));
+// TRAIN 3 wagon 4 (17.10.2026) : les fenêtres figées (+400, +1200) de ce banc
+// rougissaient sur du code intercalé sans que personne ne casse la règle. La
+// borne se DÉRIVE : le corps d'une méthode court jusqu'à la tête suivante.
+const methodeKoerper = (nom) => {
+  const debut = FASSADE.indexOf(nom);
+  if (debut < 0) return "";
+  const fin = FASSADE.indexOf("\n  async ", debut + nom.length);
+  return fin < 0 ? FASSADE.slice(debut) : FASSADE.slice(debut, fin);
+};
 
 const WHO = { art: "dispo", drole: "verwaltung" };
 
@@ -74,11 +83,10 @@ describe("R17 · KETTE — le retrait d'une cloche et le backend équipe", () =>
   it("SAIN — le backend `tables` déclare son retrait, et ses sœurs écrivent table puis copie", () => {
     expect(TABLES, "on lit le vrai bloc du backend tables").toContain("async markAlleGelesen");
     expect(TABLES, "le retrait passe par la fonction serveur").toContain('rpc("glocke_zurueckziehen"');
-    expect(FASSADE.slice(FASSADE.indexOf("meldungenVomTyp(typen)"), FASSADE.indexOf("meldungenVomTyp(typen)") + 400))
-      .toContain('be === "tables" ? "kv" : be');
+    expect(methodeKoerper("meldungenVomTyp(typen)")).toContain('be === "tables" ? "kv" : be');
     for (const [nom, tab, kopie] of [["zurueckziehenAlle(ids)", "tables.tabelleZurueckziehen(", "kv.zurueckziehenAlle("],
       ["async sende(n)", "tables.tabelleSenden(", "kv.sende("], ["sendeAlle(liste)", "tables.tabelleSenden(", "kv.sendeAlle("]]) {
-      const corps = FASSADE.slice(FASSADE.indexOf(nom), FASSADE.indexOf(nom) + 1200);
+      const corps = methodeKoerper(nom);
       expect(corps, `${nom} écrit la table`).toContain(tab);
       expect(corps.indexOf(kopie), `${nom} écrit la copie APRÈS la table`).toBeGreaterThan(corps.indexOf(tab));
     }
@@ -86,8 +94,7 @@ describe("R17 · KETTE — le retrait d'une cloche et le backend équipe", () =>
 
   it("RÉPARÉ — la façade `zurueckziehen` n'appelle plus undefined en mode équipe : table, puis copie",
     () => {
-      const debut = FASSADE.indexOf("async zurueckziehen(id)");
-      const corps = FASSADE.slice(debut, debut + 400);
+      const corps = methodeKoerper("async zurueckziehen(id)");
       expect(corps).toContain("tables.tabelleZurueckziehen([id])");
       expect(corps.indexOf("kv.zurueckziehen(id)")).toBeGreaterThan(corps.indexOf("tables.tabelleZurueckziehen"));
     });

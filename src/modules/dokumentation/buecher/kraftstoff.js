@@ -16,7 +16,7 @@ import { belegDifferenz, istGenehmigt } from "../../kraftstoff/logic.js";
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, rund2, summe,
-  korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, personName,
+  korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, personName, schwelle,
 } from "./_gemeinsam.js";
 
 export const KS_DOMAENEN = ["kraftstoff"];
@@ -37,7 +37,28 @@ function entscheidungText(a) {
 /** Recolle chaque Anfrage avec ses étapes. */
 export function vorgaengeAus(fuelreq = {}, { tbZuordnung = {}, fahrzeuge = [] } = {}) {
   const S = fuelreq || {};
-  const txVon = new Map((S.transaktionen || []).map((t) => [t.anfrageId, t]));
+  // 16.10.2026 · BUGS-947 S112-5 — UNE SECONDE TRANSACTION DISPARAISSAIT
+  // SANS UN MOT. Cette Map s'écrivait `new Map(transaktionen.map(t =>
+  // [t.anfrageId, t]))` : à clef égale, la DERNIÈRE écrase les précédentes.
+  // Le modèle du module a l'air de 1:1 (une Anfrage, un versement), et c'est
+  // pourquoi personne ne l'avait vu ; mais rien dans le dépôt ne l'INTERDIT,
+  // et un second versement sur la même Anfrage sortait alors du livre : son
+  // montant manquait au total « Ausgezahlt », et son Beleg n'était jamais
+  // réclamé.
+  //
+  // ON NE CHANGE PAS LE MODÈLE ICI. Faire du Vorgang un 1:n ferait éclater
+  // tous les montants, toutes les colonnes et tous les bancs de ce livre, et
+  // ce n'est pas à un livre de décider que le module est 1:n. On garde donc
+  // EXACTEMENT le choix d'avant — la dernière transaction est celle du
+  // Vorgang — et le livre NOMME ce qu'il laisse de côté (K0) : les autres
+  // voyagent dans `txWeitere`, et une Auffälligkeit les réclame.
+  const txAlle = new Map();
+  for (const t of S.transaktionen || []) {
+    if (!t) continue;
+    if (!txAlle.has(t.anfrageId)) txAlle.set(t.anfrageId, []);
+    txAlle.get(t.anfrageId).push(t);
+  }
+  const txVon = new Map([...txAlle].map(([k, l]) => [k, l[l.length - 1]]));
   const belegeVonTx = new Map();
   for (const b of S.belege || []) {
     if (!b || !b.transaktionId) continue;
@@ -53,8 +74,24 @@ export function vorgaengeAus(fuelreq = {}, { tbZuordnung = {}, fahrzeuge = [] } 
     const belege = tx ? (belegeVonTx.get(tx.id) || []).filter((b) => !b.geloescht) : [];
     const beleg = belege[0] || null;
     const verlust = tx ? verlustVonTx.get(tx.id) || null : null;
-    const lohnabzug = (S.lohnabzuege || []).find((l) => l && (l.belegId === (beleg && beleg.id) || l.transaktionId === (tx && tx.id) || l.anfrageId === a.id)) || null;
-    const rueck = (S.rueckzahlungen || []).find((r) => r && (r.transaktionId === (tx && tx.id) || r.anfrageId === a.id || r.belegId === (beleg && beleg.id))) || null;
+    // 16.10.2026 · BUGS-947 S112-6 — `null === null` RATTACHAIT LE MEME
+    // LOHNABZUG A TOUT LE MONDE. Les tests s'ecrivaient
+    // `l.belegId === (beleg && beleg.id)` : quand il n'y a PAS de Beleg, le
+    // cote droit vaut `null`, et un enregistrement stocke avec `belegId: null`
+    // satisfaisait l'egalite. Le meme Lohnabzug — ou la meme Rueckzahlung —
+    // se retrouvait alors accroche a CHAQUE Vorgang sans Beleg, et de meme
+    // pour `transaktionId: null` sur chaque Vorgang sans transaction. Le livre
+    // montrait une retenue sur salaire la ou il n'y en avait aucune.
+    // Chaque branche exige donc que les DEUX cotes existent ; `anfrageId`, lui,
+    // compare deux valeurs toujours presentes.
+    const lohnabzug = (S.lohnabzuege || []).find((l) => l && (
+      (beleg && l.belegId === beleg.id)
+      || (tx && l.transaktionId === tx.id)
+      || l.anfrageId === a.id)) || null;
+    const rueck = (S.rueckzahlungen || []).find((r) => r && (
+      (tx && r.transaktionId === tx.id)
+      || r.anfrageId === a.id
+      || (beleg && r.belegId === beleg.id))) || null;
     const kfz = kfzVon.get(a.fahrzeugId) || null;
     const anfrageDatum = datumVonX(a, "ts", "createdAt");
     const entscheidungDatum = datumVonX(a, "entschiedenAm", "bearbeitetAm", "angenommenAm", "abgelehntAm") || (tx ? datumVonX(tx, "gesendetAm", "ts", "createdAt") : "");
@@ -65,8 +102,10 @@ export function vorgaengeAus(fuelreq = {}, { tbZuordnung = {}, fahrzeuge = [] } 
     const betragGesendet = tx ? rund2(tx.betrag) : null;
     const belegBetrag = beleg && beleg.belegBetrag != null ? rund2(beleg.belegBetrag) : null;
     const differenz = beleg && belegBetrag != null && betragGesendet != null ? rund2(belegDifferenz(belegBetrag, betragGesendet)) : null;
+    // S112-5 : les versements que ce Vorgang ne porte PAS, nommés.
+    const txWeitere = (txAlle.get(a.id) || []).filter((t) => !tx || t !== tx);
     out.push({
-      id: a.id, anfrage: a, tx, beleg, belege, verlust, lohnabzug, rueck,
+      id: a.id, anfrage: a, tx, txWeitere, beleg, belege, verlust, lohnabzug, rueck,
       anfrageDatum, entscheidungDatum, gesendetAm, belegDatum, geprueftAm,
       maName: personName(a) || clean(a.maId), maId: a.maId || null,
       kennzeichen: clean(a.kennzeichen || (a.fahrzeug && a.fahrzeug.kennzeichen) || (kfz && kfz.kennzeichen)),
@@ -109,9 +148,9 @@ export function tankbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
   const alle = vorgaengeAus(S, { tbZuordnung: welt.tbZuordnung || {}, fahrzeuge: welt.fahrzeuge || [] });
   const imZ = alle.filter((v) => v.daten.some((d) => imZeitraum(d, spanne)));
   const vorgaenge = imZ.filter((v) => fokusPasst(fokus, v.maName, v.kennzeichen, v.baustelle));
-  const tankTage = Number(schwellen.tankbelegTage) || 14;
-  const anfrageTage = Number(schwellen.anfrageTage) || 5;
-  const diffEuro = Number(schwellen.differenzEuro) || 20;
+  const tankTage = schwelle(schwellen.tankbelegTage, 14);
+  const anfrageTage = schwelle(schwellen.anfrageTage, 5);
+  const diffEuro = schwelle(schwellen.differenzEuro, 20);
 
   const spalten = [["Anfrage am", "anfrageDatum", "datum"], ["Fahrzeug", "kennzeichen"], ["Baustelle / Fahrt", "baustelle"],
     ["Beantragt", "betragBeantragt", "euro"], ["Entscheidung", "_entscheidung"], ["Freigegeben", "betragFreigegeben", "euro"],
@@ -221,6 +260,13 @@ export function tankbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
       const t = tageZwischen(v.anfrageDatum, stichtag);
       if (t != null && t > anfrageTage) auff.push(auffaelligkeit({ regel: "Anfrage ohne Entscheidung", objekt: obj, tag: v.anfrageDatum, seit: v.anfrageDatum, text: `Seit ${t} Tagen ohne Entscheidung (Schwelle ${anfrageTage}).` }));
       offen.push({ was: "Anfrage ohne Entscheidung", objekt: obj, seit: v.anfrageDatum, wer: "Kraftstoff" });
+    }
+    // S112-5 : plusieurs versements sur une même Anfrage — le livre n'en
+    // porte qu'un, et il le DIT au lieu de perdre les autres en silence.
+    if (v.txWeitere && v.txWeitere.length) {
+      auff.push(auffaelligkeit({ regel: "Mehrere Auszahlungen zu einer Anfrage", objekt: obj,
+        tag: v.gesendetAm, seit: v.gesendetAm,
+        text: `${v.txWeitere.length + 1} Auszahlungen zu dieser Anfrage; das Buch zeigt die letzte (${euro(v.betragGesendet)}). Weitere: ${v.txWeitere.map((t) => euro(t.betrag)).join(", ")}.` }));
     }
     if (v.lohnabzug && v.lohnabzug.status === "vorgeschlagen") {
       auff.push(auffaelligkeit({ regel: "Lohnabzug ohne Antwort", objekt: obj, tag: datumVonX(v.lohnabzug, "vorgeschlagenAm", "createdAt"), seit: datumVonX(v.lohnabzug, "vorgeschlagenAm", "createdAt"), text: `Lohnabzug ${euro(v.lohnabzug.betrag)} vorgeschlagen, von der Lohnbuchhaltung noch nicht bestätigt.` }));

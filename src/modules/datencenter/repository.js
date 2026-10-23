@@ -17,7 +17,7 @@ import { herkunftFelder } from "../../lib/herkunft.js";
 import { darfSchreiben } from "../../lib/roles.js";
 // 03.09.2026 — le centre n'appelait pas encore le journal universel : sa
 // couche DOCUMENT décidait sans témoin (n°158, banc SPUR).
-import { logEreignis } from "../../lib/verlauf.js";
+import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
 import { FUHRPARK_KEY } from "../fuhrpark/repository.js";
@@ -81,11 +81,11 @@ async function spure(altD, neuD, akteur) {
         : (v && v.geloescht && !n.geloescht) ? "dokument_wiederhergestellt"
           : v ? "dokument_geaendert" : "dokument_zugeordnet";
     try {
-      await logEreignis({ domaene: "datencenter", aktion,
+      const lauf = logEreignis({ domaene: "datencenter", aktion,
         akteur: (akteur && String(akteur).trim()) || (n && n.zugeordnetVon) || null,
         ref: id, vorher: dokZeile(v), nachher: dokZeile(n),
         details: { id, name: (n && n.name) || null,
-          kategorie: (n && n.kategorie) || null, geloescht: !!(n && n.geloescht) } });
+          kategorie: (n && n.kategorie) || null, geloescht: !!(n && n.geloescht) } }); await ohneWarten(lauf);
     } catch { /* la trace ne défait pas une écriture déjà vraie */ }
   }
 }

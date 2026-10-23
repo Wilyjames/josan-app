@@ -214,7 +214,7 @@ describe("n293 KETTE AMONT — bewegungBuchen (vrai repository) → meinMaterial
 
   const semis = async () => {
     vi.setSystemTime(new Date(T_ALEX));
-    const artikel = await materialRepository.inventarSpeichern({
+    const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-N293-Kegel", kategorie: "sonstiges", bestand: 10, mindest: 0 });
     await materialRepository.bewegungBuchen({ artikelId: artikel.id, typ: "ausgabe",
       baustelle: BAU, menge: 6, wer: LAGER, empfaenger: ALEX, empfaengerId: ID_ALEX,

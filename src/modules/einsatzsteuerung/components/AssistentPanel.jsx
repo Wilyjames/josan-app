@@ -532,7 +532,16 @@ export default function AssistentPanel({
             : !bedarf.zeilen.length
               ? (
                 <div className="empty" data-anker="vorschau.bedarf.leer">
-                  {tt("Der Assistent hat für diesen Tag nichts vorzuschlagen.")}
+                  {/* 16.10.2026 · BUGS-947 S121-7 — CET ETAT VIDE PARLAIT D'UNE
+                      AUTRE SECTION. Il portait le texte des Vorschläge (« le
+                      Assistent n'a rien à proposer »), alors qu'ici la
+                      question est le BESOIN : zéro ligne de besoin ne veut
+                      pas dire « rien à proposer », cela veut dire qu'aucun
+                      besoin n'a été trouvé sur la période. Le lecteur cherchait
+                      une proposition absente au lieu de lire un fait.
+                      TEXTE NEUF à signaler : ses cinq traductions sont dues
+                      (lot i18n L02). */}
+                  {tt("Kein Bedarf für diesen Zeitraum gefunden.")}
                 </div>
               )
               : (

@@ -50,6 +50,7 @@
 //  couper — et la matrice de S19 (le droit retiré puis rendu).
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";
+import { bisNaechsteMethode } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import fs from "node:fs";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { SCHREIB_BEREICHE, darfSchreiben } from "../../../lib/roles.js";
@@ -89,6 +90,28 @@ async function vorschussGenehmigt(betrag = 300) {
     darfEntscheiden: true, notiz: "S19" });
 }
 
+/** BUGS-947 / L12 — LE MOIS DE PAIE OÙ CETTE COUPE EST DÛE, lu sur l'Antrag
+ *  lui-même.
+ *
+ *  POURQUOI CE BANC ÉTAIT ROUGE SUR LA BASE (deux mesures sur quinze). Les
+ *  trois clauses de ⑨ coupaient dans le mois écrit en dur, « 2026-10 ». Or
+ *  `abzugFaellig` n'est PAS posé sur le `datum` de la demande : il est posé à
+ *  l'instant de L'ACCORD (repository.js « une échéance déjà fixée est un
+ *  fait »), et la règle de la maison est « accordé jusqu'au 15 → ce mois ;
+ *  après le 15 → le 15 du mois suivant ». Rejoué un 16, l'accord tombe donc
+ *  en 2026-11, et l'interdit ③ du §7 (« JAMAIS la mauvaise période »)
+ *  refusait la coupe AVANT que la porte du droit n'ait son mot à dire :
+ *  « fällig erst im Lohn 2026-11 ». Le banc mesurait une horloge, pas un
+ *  droit.
+ *
+ *  CE QUE ⑨ MESURE, et qui ne bouge pas d'un iota : qu'un droit retiré À
+ *  L'ÉCRAN ferme la porte DU DÉPÔT, et qu'un droit rendu la rouvre à la
+ *  MÊME session. La période n'est pas son sujet : elle a son propre banc
+ *  (les clauses du §7, et `vorschussAbzugFehler` chez timeline.js). On lit
+ *  donc le mois sur l'échéance que la porte vient d'inscrire — la mesure
+ *  tient le même jour, et tous les autres. */
+const faelligMonat = (g) => String(g.abzugFaellig || "").slice(0, 7);
+
 // ------------------------------------------------------------
 //  ⑦ LE DOMAINE — la porte se branche sur la case qu'on décoche
 // ------------------------------------------------------------
@@ -103,7 +126,7 @@ describe("S19 ⑦ · la porte du Vorschuss-Abzug juge le domaine `lohn_abzuege`"
     const src = lies("../repository.js");
     const i = src.indexOf("async vorschussAbziehen(");
     expect(i).toBeGreaterThan(-1);
-    const bloc = src.slice(i, i + 900);
+    const bloc = bisNaechsteMethode(src, i);
     expect(bloc).toMatch(/darfLohn\("lohn_abzuege", rolle, schreibRechte\)/);
     expect(bloc).not.toMatch(/darfSchreiben\("abschluss", rolle\)/);
   });
@@ -116,7 +139,7 @@ describe("S19 ⑧ · le droit retiré à l'écran ferme la porte du dépôt", ()
   it("AVANT le retrait (08:00) : la Lohnbuchhaltung coupe — le sol existe, l'argent part", async () => {
     const g = await vorschussGenehmigt();
     const apres = await repo.vorschussAbziehen({ id: g.id, abgezogenVon: "P-KETTE Irena",
-      rolle: "lohn", monat: "2026-10", betrag: 150, aenderungsGrund: "erste Rate" });
+      rolle: "lohn", monat: faelligMonat(g), betrag: 150, aenderungsGrund: "erste Rate" });
     expect((apres.abzuege || []).length).toBe(1);
     expect(apres.abzuege[0].betrag).toBe(150);
   });
@@ -124,14 +147,14 @@ describe("S19 ⑧ · le droit retiré à l'écran ferme la porte du dépôt", ()
   it("APRÈS le retrait (08:01) : la MÊME tentative est refusée PAR LE DÉPÔT", async () => {
     const g = await vorschussGenehmigt();
     await expect(repo.vorschussAbziehen({ id: g.id, abgezogenVon: "P-KETTE Irena",
-      rolle: "lohn", monat: "2026-10", betrag: 150, aenderungsGrund: "erste Rate",
+      rolle: "lohn", monat: faelligMonat(g), betrag: 150, aenderungsGrund: "erste Rate",
       schreibRechte: OHNE_LOHN })).rejects.toThrow(/lohn_abzuege/);
   });
 
   it("et rien n'a été écrit : l'argent est toujours entier", async () => {
     const g = await vorschussGenehmigt();
     await repo.vorschussAbziehen({ id: g.id, abgezogenVon: "P-KETTE Irena",
-      rolle: "lohn", monat: "2026-10", betrag: 150, schreibRechte: OHNE_LOHN })
+      rolle: "lohn", monat: faelligMonat(g), betrag: 150, schreibRechte: OHNE_LOHN })
       .catch(() => {});
     const u = await repo.uebersicht();
     const a = (u.antraege || []).find((x) => x.id === g.id);
@@ -142,11 +165,11 @@ describe("S19 ⑧ · le droit retiré à l'écran ferme la porte du dépôt", ()
   it("09:30, le droit rendu : la MÊME session coupe de nouveau, sans reconnexion", async () => {
     const g = await vorschussGenehmigt();
     await repo.vorschussAbziehen({ id: g.id, abgezogenVon: "P-KETTE Irena",
-      rolle: "lohn", monat: "2026-10", betrag: 150, schreibRechte: OHNE_LOHN })
+      rolle: "lohn", monat: faelligMonat(g), betrag: 150, schreibRechte: OHNE_LOHN })
       .catch(() => {});
     // la matrice revient au standard (« Standard » efface la surcharge)
     const apres = await repo.vorschussAbziehen({ id: g.id, abgezogenVon: "P-KETTE Irena",
-      rolle: "lohn", monat: "2026-10", betrag: 150, aenderungsGrund: "erste Rate",
+      rolle: "lohn", monat: faelligMonat(g), betrag: 150, aenderungsGrund: "erste Rate",
       schreibRechte: null });
     expect((apres.abzuege || []).length).toBe(1);
   });
@@ -204,7 +227,7 @@ describe("S19 ② · le journal des droits se lit sans dictionnaire", () => {
   it("`ref` porte la clé ET le libellé — c'est ce que `refText` sait écrire", () => {
     const i = APP.indexOf('aktion:"schreibrechte_geaendert"');
     expect(i).toBeGreaterThan(-1);
-    const bloc = APP.slice(i, i + 400);
+    const bloc = APP.slice(i, APP.indexOf("});", i) + 3);
     expect(bloc).toMatch(/ref:\{bereich,feld:tt\(\(SCHREIB_BEREICHE\[bereich\]\|\|\{\}\)\.label\|\|bereich\)\}/);
   });
 

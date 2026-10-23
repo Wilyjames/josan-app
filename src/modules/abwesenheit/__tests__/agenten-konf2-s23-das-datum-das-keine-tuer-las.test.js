@@ -42,6 +42,7 @@
 //  passe a la porte, exactement comme `setAntraege` en exploitation.
 // ------------------------------------------------------------
 import { describe, it, expect, beforeEach } from "vitest";
+import { koerperAb } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { abwesenheitTor, ABWESENHEIT_KEY } from "../repository.js";
@@ -216,7 +217,7 @@ describe("S23 KONF2 ④ · les trois ecrans qui deposent lisent le refus de la p
   it("② `submit` (depot du telephone) refuse AVANT le fichier joint", () => {
     const i = APP.indexOf("const submit=async(typ,payload)=>{");
     expect(i, "le depot du Mitarbeiter existe").toBeGreaterThan(0);
-    const bloc = APP.slice(i, i + 3000);
+    const bloc = koerperAb(APP, i);
     const gardePos = bloc.indexOf("abwesenheitDatumFehler(");
     const dateiPos = bloc.indexOf("saveFile(");
     expect(gardePos, "la garde de forme est posee").toBeGreaterThan(0);
@@ -227,7 +228,7 @@ describe("S23 KONF2 ④ · les trois ecrans qui deposent lisent le refus de la p
 
   it("③ `telErfassen` (saisie bureau) refuse AVANT la garde du chevauchement", () => {
     const i = APP.indexOf("const telErfassen=async()=>{");
-    const bloc = APP.slice(i, i + 2500);
+    const bloc = koerperAb(APP, i);
     const forme = bloc.indexOf("abwesenheitDatumFehler(");
     const chevauchement = bloc.indexOf("abwesenheitUeberschneidung(");
     expect(forme).toBeGreaterThan(0);

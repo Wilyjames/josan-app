@@ -28,6 +28,7 @@
 //  lisible, qui ne l'etait pas.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { bisMarke } from "../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -58,7 +59,7 @@ describe("M3-HARMONIE chantier D · App.jsx — les wchip en dur sortent au prof
   it("les quatre etats du meme ternaire (MaPlan, le justificatif LN) sont maintenant symetriques", () => {
     const i = APP.indexOf('rec?(rec.st==="geprueft"');
     expect(i, "le ternaire des quatre etats du justificatif LN, dans MaPlan").toBeGreaterThan(-1);
-    const bloc = APP.slice(i, i + 450);
+    const bloc = bisMarke(APP, i, ':<span className="fns">');
     for (const classe of ["wchip green", "wchip red", "wchip blue", "wchip amber"]) {
       expect(bloc).toContain(`className="${classe}"`);
     }
@@ -74,8 +75,8 @@ describe("M3-HARMONIE chantier D · App.jsx — les wchip en dur sortent au prof
     const iSombre = STYLES.indexOf("Les six surfaces sombres sont celles que la feuille emploie");
     expect(iClair, "le commentaire du bloc clair existe").toBeGreaterThan(-1);
     expect(iSombre, "le commentaire du bloc sombre existe").toBeGreaterThan(-1);
-    const clair = STYLES.slice(iClair, iClair + 400).match(/--st-ok:([^;]+);--st-ok-fl:([^;]+);/);
-    const sombre = STYLES.slice(iSombre, iSombre + 1000).match(/--st-ok:([^;]+);--st-ok-fl:([^;]+);/);
+    const clair = bisMarke(STYLES, STYLES.indexOf("*/", iClair), "\n}").match(/--st-ok:([^;]+);--st-ok-fl:([^;]+);/);
+    const sombre = bisMarke(STYLES, STYLES.indexOf("*/", iSombre), "\n}").match(/--st-ok:([^;]+);--st-ok-fl:([^;]+);/);
     expect(clair, "le bloc clair pose --st-ok/--st-ok-fl juste apres son commentaire").toBeTruthy();
     expect(sombre, "le bloc sombre les repose juste apres son commentaire").toBeTruthy();
     expect(sombre[1]).not.toBe(clair[1]);

@@ -144,6 +144,31 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
   }, [stimme, schritt, fertig, sprache]);
   useEffect(() => () => { vorlesenStoppen(); }, []);
 
+  // ------------------------------------------------------------
+  //  S196-2 (BUGS-947) — LES MINUTEURS DU TUTORIAL SURVIVAIENT A SA FERMETURE.
+  //
+  //  `zeigen` pose des `setTimeout` et un `setInterval` (il tape le texte
+  //  lettre par lettre, il clique, il fait defiler) sans garder leurs
+  //  identifiants, et aucun nettoyage ne les coupait. Apres le ✕, ils
+  //  continuaient : ils CLIQUAIENT sur l element de l ecran reel, ils ECRIVAIENT
+  //  dans le champ reel, et ils appelaient `setLauf` sur un composant parti.
+  //  C est un geste de l application fait par un Tutorial qu on a ferme — sur
+  //  un ecran reel, pas sur la demo.
+  //  Les identifiants vivent donc dans un ref, et une seule fonction les coupe :
+  //  elle est appelee au demontage, et par le ✕ avant de rendre la main.
+  // ------------------------------------------------------------
+  const uhrenRef = useRef([]);
+  const merkeUhr = useCallback((id) => { uhrenRef.current.push(id); return id; }, []);
+  const uhrenStoppen = useCallback(() => {
+    for (const id of uhrenRef.current) { clearTimeout(id); clearInterval(id); }
+    uhrenRef.current = [];
+  }, []);
+  useEffect(() => () => { uhrenStoppen(); }, [uhrenStoppen]);
+  const abbrechen = useCallback(() => {
+    uhrenStoppen();
+    if (typeof onAbbruch === "function") onAbbruch();
+  }, [uhrenStoppen, onAbbruch]);
+
   const weiter = useCallback(() => setLauf((l) => laufWeiter(l)), [setLauf]);
 
   /** Le Tutorial fait le geste, lentement, puis passe à la suite. */
@@ -151,25 +176,25 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
     if (!schritt) return;
     const el = elementVon(schritt.anker);
     setModus("zeigt");
-    const fertigMachen = () => { setErledigt(true); if (dann) setTimeout(dann, 700); else setModus("ruhe"); };
-    if (!el || geste === "lesen" || geste === "unterschreiben") { setTimeout(fertigMachen, 900); return; }
-    if (geste === "tippen") { setTimeout(() => { try { el.click(); } catch { /* l'étape suivante dira ce qui manque */ } fertigMachen(); }, 1100); return; }
+    const fertigMachen = () => { setErledigt(true); if (dann) merkeUhr(setTimeout(dann, 700)); else setModus("ruhe"); };
+    if (!el || geste === "lesen" || geste === "unterschreiben") { merkeUhr(setTimeout(fertigMachen, 900)); return; }
+    if (geste === "tippen") { merkeUhr(setTimeout(() => { try { el.click(); } catch { /* l'étape suivante dira ce qui manque */ } fertigMachen(); }, 1100)); return; }
     if (geste === "schreiben") {
       const feld = el.matches("input,textarea") ? el : el.querySelector("input,textarea");
       const text = String(schritt.beispiel || "");
-      if (!feld || !text) { setTimeout(fertigMachen, 900); return; }
+      if (!feld || !text) { merkeUhr(setTimeout(fertigMachen, 900)); return; }
       let i = 0;
-      const t = setInterval(() => {
+      const t = merkeUhr(setInterval(() => {
         i += 1; schreibeIn(feld, text.slice(0, i));
         if (i >= text.length) { clearInterval(t); fertigMachen(); }
-      }, 55);
+      }, 55));
       return;
     }
     if (geste === "wischen") {
       try { el.scrollBy({ left: Math.round(el.clientWidth * 0.8), behavior: "smooth" }); } catch { /* rien à faire défiler */ }
-      setTimeout(fertigMachen, 1200);
+      merkeUhr(setTimeout(fertigMachen, 1200));
     }
-  }, [schritt, geste]);
+  }, [schritt, geste, merkeUhr]);
 
   // Quand la personne a réussi son geste : on le dit, puis on avance.
   useEffect(() => {
@@ -199,7 +224,7 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
     return (
       <div className="tut-karte tut-karte-mitte" data-anker="tutorial.fehler" role="alert">
         <p className="tut-satz">{tt("Dieses Kapitel lässt sich nicht abspielen.")}</p>
-        <div className="tut-akt"><button type="button" className="tut-btn" onClick={onAbbruch}>{tt("Zur Übersicht")}</button></div>
+        <div className="tut-akt"><button type="button" className="tut-btn" onClick={abbrechen}>{tt("Zur Übersicht")}</button></div>
       </div>);
   }
 
@@ -275,7 +300,7 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
               title={stimme ? tt("Vorlesen ausschalten") : tt("Vorlesen")} aria-label={stimme ? tt("Vorlesen ausschalten") : tt("Vorlesen")}
               onClick={() => setStimme((v) => !v)}>{stimme ? "🔊" : "🔈"}</button>) : null}
           <button type="button" className="tut-rund" data-anker="tutorial.schliessen" title={tt("Kapitel verlassen")} aria-label={tt("Kapitel verlassen")}
-            onClick={onAbbruch}>✕</button>
+            onClick={abbrechen}>✕</button>
         </div>
         <span className={"tut-geste tut-geste-" + (geste || "lesen")} data-anker="tutorial.geste">
           <span aria-hidden="true">{GESTE_BILD[geste] || "📖"}</span> {gesteWort(geste)}

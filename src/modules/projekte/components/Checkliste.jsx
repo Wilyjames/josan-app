@@ -33,9 +33,29 @@
 //    entière, obligatoires d'abord, chacun avec SON motif : un manque sans
 //    motif ne se corrige pas (09.08).
 //
-//  CE QU'IL NE FAIT JAMAIS : cocher une case, proposer un nom de signataire,
-//  écrire « Josan » là où l'entreprise étrangère est inconnue, ou remplir une
-//  cellule `IST`.
+//  CE QU'IL NE FAIT JAMAIS : cocher une case DE LUI-MÊME, proposer un nom de
+//  signataire, écrire « Josan » là où l'entreprise étrangère est inconnue, ou
+//  remplir une cellule `IST`.
+//
+//  ============================================================
+//  22.10.2026 · LA CASE OK SE COCHE — PAR UNE PERSONNE. Note 29 du Wortlaut,
+//  amendée sur la parole de Wilfrid, donnée directement : « oui, la personne
+//  qui a contrôlé peut cocher elle-même dans l'app avec son nom et l'heure ».
+//
+//  CE QUI CHANGE : la colonne OK n'est plus une image inerte. Qui détient le
+//  droit d'écrire coche le point qu'il vient de contrôler sur place, et
+//  l'écran montre le nom et l'heure QUE LA PORTE A ÉCRITS.
+//
+//  CE QUI NE CHANGE PAS, et c'est le sens entier de la phrase d'origine :
+//  jamais pré-cochée ; jamais cochée par un automate ni par l'application
+//  elle-même ; aucune signature fabriquée ; la vue ne s'horodate pas de son
+//  cru, sinon elle fabriquerait une attestation ; un point décoché GARDE SA
+//  TRACE ; et sans le droit d'écrire la case reste exactement l'image
+//  d'avant — c'est elle qui sort au papier.
+//
+//  L'ÉCRAN NE GAGNE AUCUN DROIT D'ÉCRIRE au passage : il rend le geste
+//  `onPunktGeprueft` à son appelant, et c'est l'intégration qui passe la
+//  porte et journalise au Verlauf.
 //
 //  CHARTE 4B : classes déclarées dans `src/styles.js` (préfixe `.ckl-`),
 //  aucune couleur en dur, aucun `!important`, une colonne sous 430 px, cibles
@@ -45,6 +65,11 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { ZU_ERGAENZEN_TEXT } from "../../../lib/dokument/objekt.js";
+// L'heure d'un contrôle se LIT avec le lecteur de la maison — `tsLabel` :
+// fuseau de Berlin, année portée, heure seule le jour même. Un formateur écrit
+// ici ferait une deuxième vérité sur la même minute (et `LeitstandBelege` dit
+// déjà « ✓ geprüft · tsLabel(...) » avec celui-là).
+import { tsLabel, clean } from "../../../lib/format.js";
 import {
   CHECKLISTE_VORLAGE_VERSION, CHECKLISTE_QUELLE, CHECKLISTE_VERSIONSKONFLIKT,
   KEIN_MATERIAL_GEPLANT, ABGLEICH, PERSONAL_STATUS, ENTFAELLT, AUFTRAG,
@@ -118,14 +143,79 @@ function Wert({ v, fett = false }) {
   );
 }
 
-/** Un tableau de lignes de contrôle. La colonne OK est une colonne de CASES,
- *  dessinées VIDES — comme sur le papier. Rien ne les coche.
+/** LA CASE OK D'UNE LIGNE. Note 29 du Wortlaut, amendée le 22.10.2026 sur la
+ *  parole de Wilfrid : « oui, la personne qui a contrôlé peut cocher elle-même
+ *  dans l'app avec son nom et l'heure ».
+ *
+ *  L'ÉTAT NE VIENT QUE DES CONTRÔLES POSÉS (`pruefungen`), jamais d'un défaut :
+ *  sans contrôle posé, la case est vide comme le carré du papier. Le clic ne
+ *  fait qu'UN GESTE rendu à l'appelant ; l'écran n'écrit pas, et il ne prend
+ *  pas l'heure non plus — nom, heure et rôle sont ceux que la porte a écrits.
+ *  Sans le droit d'écrire, la case redevient l'image qu'elle était : c'est ce
+ *  que voit une lecture seule, et ce qui part au papier. */
+function OkKasten({ nr, schluessel, ok = null }) {
+  // LA CLÉ, PAS LE NUMÉRO. `nr` est ce que l'œil lit (« A.4.3 ») ; `schluessel`
+  // est ce sous quoi le contrôle se range. Pour les lignes de matériel les
+  // deux diffèrent : le numéro est une POSITION dans le plan, et une coche
+  // rangée dessus migrerait sur un autre article au premier changement de
+  // plan. Les seize points des sections 1 à 3 n'ont pas de clé propre — leur
+  // numéro vient d'une table fixe, il EST stable, d'où le repli.
+  const p = (ok && ok.pruefungen && ok.pruefungen[schluessel || nr]) || null;
+  const geprueft = !!(p && p.geprueft);
+  const darf = !!(ok && ok.darfSchreiben && ok.onPunktGeprueft);
+  // Qui a contrôlé, quand, à quel titre : trois faits LUS, aucun fabriqué.
+  const wer = p
+    ? [clean(p.geprueftVon), p.geprueftAm ? tsLabel(p.geprueftAm) : "", clean(p.rolle)]
+      .filter(Boolean).join(" · ")
+    : "";
+  // UNE REPRISE GARDE SA TRACE : décocher n'efface ni le passage de celui qui
+  // avait coché, ni celui de qui l'a reprise.
+  const zurueck = !geprueft && p && (p.zurueckVon || p.zurueckAm)
+    ? [clean(p.zurueckVon), p.zurueckAm ? tsLabel(p.zurueckAm) : ""].filter(Boolean).join(" · ")
+    : "";
+  const spur = geprueft
+    ? <span className="ckl-ok-wer">{wer}</span>
+    : zurueck
+      ? <span className="ckl-ok-wer ckl-ok-zurueck">{tt("Zurückgenommen")} · {zurueck}</span>
+      : null;
+
+  if (!darf) {
+    return (
+      <>
+        {geprueft
+          ? <span className="ckl-box ckl-box-ok" role="img" aria-label={tt("Geprüft")}>✓</span>
+          : <span className="ckl-box" role="img" aria-label={tt("Nicht geprüft")} />}
+        {spur}
+      </>
+    );
+  }
+  return (
+    <>
+      <button type="button" className="ckl-box-btn" data-anker={"checkliste.ok." + nr}
+        aria-pressed={geprueft}
+        aria-label={(geprueft ? tt("Geprüft") : tt("Nicht geprüft")) + " · " + nr}
+        title={geprueft
+          ? tt("Prüfung zurücknehmen — der Eintrag bleibt sichtbar")
+          : tt("Ich habe diesen Punkt vor Ort geprüft")}
+        onClick={() => ok.geste(() => ok.onPunktGeprueft(schluessel || nr, !geprueft))}>
+        <span className={"ckl-box" + (geprueft ? " ckl-box-ok" : "")} aria-hidden="true">
+          {geprueft ? "✓" : ""}
+        </span>
+      </button>
+      {spur}
+    </>
+  );
+}
+
+/** Un tableau de lignes de contrôle. La colonne OK est une colonne de CASES :
+ *  vides tant que personne n'a contrôlé, cochées PAR LA PERSONNE qui a
+ *  contrôlé — jamais par l'écran (`OkKasten` juste au-dessus).
  *
  *  30.09.2026 · Wortlaut 254 — le matériel varie avec le plan, et une table
  *  peut donc n'avoir aucune ligne. Elle ne s'affiche pas en en-tête muet : elle
  *  dit pourquoi elle est vide (`leer`), avec la même phrase que la liste
  *  « zu ergänzen ». */
-function Kontrolltabelle({ titel, zeilen, wertLabel, mitSollIst = false, leer = "" }) {
+function Kontrolltabelle({ titel, zeilen, wertLabel, mitSollIst = false, leer = "", ok = null }) {
   if (!zeilen.length) {
     return (
       <div className="ckl-block">
@@ -160,11 +250,7 @@ function Kontrolltabelle({ titel, zeilen, wertLabel, mitSollIst = false, leer = 
                     <td className="ckl-num"><Wert v={z.ist} /></td></>)
                   : <td><Wert v={z.angabe}
                     fett={Array.isArray(z.hervorheben) && z.hervorheben.includes("angabe")} /></td>}
-                <td className="ckl-ok-sp">
-                  {/* Le carré vide. Il n'est pas un contrôle : rien ne le coche,
-                      ici pas plus que sur le papier. */}
-                  <span className="ckl-box" role="img" aria-label={tt("Nicht geprüft")} />
-                </td>
+                <td className="ckl-ok-sp"><OkKasten nr={z.nr} schluessel={z.schluessel} ok={ok} /></td>
               </tr>
             ))}
           </tbody>
@@ -176,8 +262,8 @@ function Kontrolltabelle({ titel, zeilen, wertLabel, mitSollIst = false, leer = 
 
 export default function Checkliste({
   weeks = [], gruppe = null, aktenRegister = null, projekte = null,
-  quellen = null, dokumente = null, darfSchreiben = false,
-  onAkteAnlegen, onEntwurfSpeichern, onDokumentOeffnen, onSchliessen,
+  quellen = null, dokumente = null, darfSchreiben = false, pruefungen = null,
+  onAkteAnlegen, onEntwurfSpeichern, onDokumentOeffnen, onSchliessen, onPunktGeprueft,
 }) {
   const [zeigeAlles, setZeigeAlles] = useState(false);
   const [fehler, setFehler] = useState("");
@@ -217,6 +303,11 @@ export default function Checkliste({
     setFehler("");
     try { fn(); } catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
   };
+
+  // LA COLONNE OK, D'UN SEUL TENANT. Les huit tables la reçoivent identique :
+  // une seconde définition divergerait au premier réglage, et c'est une seule
+  // autorité qui décide ici qui peut cocher.
+  const okSpalte = { pruefungen, darfSchreiben, onPunktGeprueft, geste };
 
   return (
     <section className="ckl" aria-label={tt("Baustellen-Checkliste")} data-anker="checkliste.schirm">
@@ -347,11 +438,11 @@ export default function Checkliste({
             {tt("Abschnitt A bleibt offen, bis das Eigentum der Maßnahme im Baustellenkasten festgelegt ist.")}
           </div>
         )}
-        <Kontrolltabelle titel="A.1 Leistungsumfang" zeilen={entwurf.tabellen.a1} wertLabel="Angabe" />
-        <Kontrolltabelle titel="A.2 Personal" zeilen={entwurf.tabellen.a2} wertLabel="Angabe" />
-        <Kontrolltabelle titel="A.3 Dokumentation" zeilen={entwurf.tabellen.a3} wertLabel="Nr. / Stand" />
+        <Kontrolltabelle titel="A.1 Leistungsumfang" zeilen={entwurf.tabellen.a1} wertLabel="Angabe"  ok={okSpalte} />
+        <Kontrolltabelle titel="A.2 Personal" zeilen={entwurf.tabellen.a2} wertLabel="Angabe"  ok={okSpalte} />
+        <Kontrolltabelle titel="A.3 Dokumentation" zeilen={entwurf.tabellen.a3} wertLabel="Nr. / Stand"  ok={okSpalte} />
         {/* Une ligne par article planifié, son SOLL = la quantité du plan (Wortlaut 254). */}
-        <Kontrolltabelle titel="A.4 Material" zeilen={entwurf.tabellen.a4} mitSollIst leer={KEIN_MATERIAL_GEPLANT} />
+        <Kontrolltabelle titel="A.4 Material" zeilen={entwurf.tabellen.a4} mitSollIst leer={KEIN_MATERIAL_GEPLANT}  ok={okSpalte} />
       </div>
 
       {/* ---------------- SECTION B ---------------- */}
@@ -365,10 +456,10 @@ export default function Checkliste({
             {tt("Abschnitt B bleibt offen, bis das Eigentum der Maßnahme im Baustellenkasten festgelegt ist.")}
           </div>
         )}
-        <Kontrolltabelle titel="B.1 Leistungsumfang" zeilen={entwurf.tabellen.b1} wertLabel="Angabe" />
-        <Kontrolltabelle titel="B.2 Personal" zeilen={entwurf.tabellen.b2} wertLabel="Angabe" />
-        <Kontrolltabelle titel="B.3 Dokumentation" zeilen={entwurf.tabellen.b3} wertLabel="Nr. / Stand" />
-        <Kontrolltabelle titel="B.4 Material" zeilen={entwurf.tabellen.b4} mitSollIst leer={KEIN_MATERIAL_GEPLANT} />
+        <Kontrolltabelle titel="B.1 Leistungsumfang" zeilen={entwurf.tabellen.b1} wertLabel="Angabe"  ok={okSpalte} />
+        <Kontrolltabelle titel="B.2 Personal" zeilen={entwurf.tabellen.b2} wertLabel="Angabe"  ok={okSpalte} />
+        <Kontrolltabelle titel="B.3 Dokumentation" zeilen={entwurf.tabellen.b3} wertLabel="Nr. / Stand"  ok={okSpalte} />
+        <Kontrolltabelle titel="B.4 Material" zeilen={entwurf.tabellen.b4} mitSollIst leer={KEIN_MATERIAL_GEPLANT}  ok={okSpalte} />
       </div>
 
       {/* POURQUOI « IST » EST VIDE — dit une fois, clairement, à l'écran. */}

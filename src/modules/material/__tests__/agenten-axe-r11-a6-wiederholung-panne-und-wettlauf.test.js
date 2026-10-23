@@ -71,9 +71,9 @@ describe("R11 · A6 + T-repetition — un geste repete reste UN fait", () => {
       artikelId: ID, typ: "ausgabe", baustelle: BAU, menge: 3,
       wer: "Lager", empfaenger: MA, empfaengerId: "alex-nguefack",
     });
-    await materialRepository.ausgabeStornieren(aus.id, "Anna", "Schicht abgesagt");
+    await materialRepository.ausgabeStornieren(aus.id, "Anna", "Schicht abgesagt", { rolle: "material" });
     const nachEins = artikelStand(artikel(), bew());
-    const wieder = await materialRepository.ausgabeStornieren(aus.id, "Anna", "nochmal");
+    const wieder = await materialRepository.ausgabeStornieren(aus.id, "Anna", "nochmal", { rolle: "material" });
     expect(wieder.storniert, "la porte rend l'ecriture deja stornee, sans rien ecrire").toBe(true);
     expect(bew().filter((b) => b.quelle === "storno"), "UNE compensation, pas deux").toHaveLength(1);
     expect(artikelStand(artikel(), bew())).toEqual(nachEins);
@@ -90,10 +90,10 @@ describe("R11 · A6 + T-repetition — un geste repete reste UN fait", () => {
       artikelId: ID, baustelle: BAU, menge: 4, maId: "alex-nguefack", maName: MA,
       fotoId: "file:demo-mat-rueckgabe-foto",
     });
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "Anna" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "Anna" });
     const nachEins = artikelStand(artikel(), bew());
     // L'ecran est recharge, le bouton reclique : la porte ne rejoue rien.
-    const wieder = await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "Anna" });
+    const wieder = await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "Anna" });
     expect(wieder.status).toBe("akzeptiert");
     expect(bew().filter((b) => b.quelle === "rueckgabe_pruefung"), "UNE decharge").toHaveLength(1);
     expect(artikelStand(artikel(), bew())).toEqual(nachEins);
@@ -138,7 +138,7 @@ describe("R11 · T-concurrence — deux comptoirs sur la meme position", () => {
     });
     const ergebnis = await Promise.allSettled([
       materialRepository.bewegungBuchen({ artikelId: ID, typ: "rueckgabe", baustelle: BAU, menge: 3, wer: "Lager" }),
-      materialRepository.ausgabeStornieren(aus.id, "Anna", "Schicht abgesagt"),
+      materialRepository.ausgabeStornieren(aus.id, "Anna", "Schicht abgesagt", { rolle: "material" }),
     ]);
     // Peu importe l'ordre gagnant : le comptoir revient a 10, jamais 13.
     const st = artikelStand(artikel(), bew());
@@ -208,14 +208,14 @@ describe("R11 · A7 + T-panne — rien ne se solde a moitie", () => {
     // LA VRAIE INTERRUPTION : le storno, lui, ne consulte pas la Pruefung —
     // la sortie est annulee et la marchandise rentre pendant que le dossier
     // dort encore.
-    await materialRepository.ausgabeStornieren(aus.id, "Anna", "Schicht abgesagt");
+    await materialRepository.ausgabeStornieren(aus.id, "Anna", "Schicht abgesagt", { rolle: "material" });
     // La Freigabe qui suit ne peut plus rendre : elle le DIT, et n'ecrit rien.
-    await expect(materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "Anna" }))
+    await expect(materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "Anna" }))
       .rejects.toThrow("Material wurde bereits zurückgebucht — Rückgabe bitte ablehnen");
     expect(artikelStand(artikel(), bew()).imLager, "jamais 13 sur 10 possedes").toBe(10);
     expect(state().rueckgaben[0].status, "le dossier reste ouvert, il ne se perd pas").toBe("pruefung");
     // Et la sortie proposee par la porte fonctionne.
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "abgelehnt", wer: "Anna", notiz: "schon gebucht" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "abgelehnt", wer: "Anna", notiz: "schon gebucht" });
     expect(state().rueckgaben[0].status).toBe("abgelehnt");
     expect(artikelStand(artikel(), bew()).imLager).toBe(10);
   });
@@ -254,7 +254,7 @@ describe("R11 · T-integrite — le comptoir, le journal et l'inventaire disent 
       artikelId: ID, typ: "rueckgabe", baustelle: "P-R11-BAU-2", menge: 2, wer: "Lager",
     });
     await pruefe("apres le retour");
-    await materialRepository.ausgabeStornieren(aus.id, "Anna", "Schicht abgesagt");
+    await materialRepository.ausgabeStornieren(aus.id, "Anna", "Schicht abgesagt", { rolle: "material" });
     await pruefe("apres le storno");
     expect(artikelStand(artikel(), bew()).imLager, "tout est rentre").toBe(10);
   });

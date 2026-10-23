@@ -46,7 +46,7 @@ trompe pas de composant, et ce ne sont pas deux composants concurrents.
 
 | étage | où | ancre | condition |
 |---|---|---|---|
-| l'emplacement dans la Lage | `App.jsx:5653` | `lage.bilanz-tor` | `bilanzSichtbar = aufLage && BILANZ_PROFILE.includes(drole)` (`App.jsx:4552`) |
+| l'emplacement dans la Lage | le div `data-anker="lage.bilanz-tor"`, unique dans `App.jsx` | `lage.bilanz-tor` | `bilanzSichtbar = aufLage && BILANZ_PROFILE.includes(drole)`, unique dans `App.jsx` |
 | l'hôte du panneau | `BilanzWoche.jsx:38` | `bilanz.tor` (+ `bilanz.wochen`, `bilanz.woche`, `bilanz.wochen-leer`, `bilanz.wochen-ungelesen`) | rendu avec l'emplacement |
 | le panneau lui-même | `BilanzWoche.jsx:55` → `BilanzSchirm.jsx` | `bilanz`, `bilanz-ungelesen`, `bilanz-liste`, `bilanz-zahl`, `bilanz-stumm`, `bilanz-eintrag` | **sans condition** : `<BilanzSchirm bilanz={bilanz} />` est le **frère** du bloc conditionnel, pas dedans |
 

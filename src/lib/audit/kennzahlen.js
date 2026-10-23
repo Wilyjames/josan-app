@@ -32,16 +32,32 @@
 //  objet. L'hôte lit les magasins.
 // ============================================================
 
+import { berlinTageDiff } from "../dates.js";
+
 const txt = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => (Array.isArray(v) ? v : null);
 
 /** Les jours entiers entre deux instants, ou `null` si l'un des deux manque
- *  ou n'est pas lisible. Jamais zéro par défaut. */
+ *  ou n'est pas lisible. Jamais zéro par défaut.
+ *
+ *  S039-3 (BUGS-947) — LA SOUSTRACTION NE COMPTAIT PAS DES JOURS.
+ *  `(b - a) / 86400000` compte des tranches de vingt-quatre heures, et
+ *  `Math.round` transforme un écart d'heures en journée entière. Mesuré sous
+ *  TZ=Europe/Berlin : `tageZwischen("2026-10-01", "2026-10-01T23:00")` rendait
+ *  **1** — un jour nu vaut minuit UTC, donc 02:00 à Berlin, et 21 heures
+ *  d'écart arrondissaient à un jour. Les délais du concept (« combien de jours
+ *  entre le constat et l'acceptation ») étaient donc faux d'une journée dès
+ *  qu'une date nue et un horodatage se croisaient — ce qui est le cas normal :
+ *  `festgestelltAm` est un jour, `akzeptiertAm` un instant.
+ *  On compte donc des JOURS DE CALENDRIER À BERLIN, par la porte de la maison
+ *  (`berlinTageDiff`, lib/dates.js), qui nomme le fuseau explicitement et
+ *  absorbe les nuits de 23 et 25 heures. */
 export function tageZwischen(von, bis) {
-  const a = Date.parse(txt(von));
-  const b = Date.parse(txt(bis));
-  if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
-  return Math.round((b - a) / 86400000);
+  const a = txt(von);
+  const b = txt(bis);
+  if (!a || !b) return null;
+  if (!Number.isFinite(Date.parse(a)) || !Number.isFinite(Date.parse(b))) return null;
+  return berlinTageDiff(a, b);
 }
 
 /** Une mesure, telle que le concept l'exige : jamais un nombre nu. */
@@ -58,7 +74,12 @@ function mass({ schluessel, bezeichnung, einheit, werte = [], ohneDatum = 0, pop
     zeitraum: zeitraum ? { von: zeitraum.von || null, bis: zeitraum.bis || null } : null,
     // Une moyenne de zéro cas est `null`, pas zéro.
     mittel: n ? Math.round((werte.reduce((s, v) => s + v, 0) / n) * 10) / 10 : null,
-    median: n ? sortiert[Math.floor((n - 1) / 2)] : null,
+    // S039-4 (BUGS-947) : `sortiert[Math.floor((n - 1) / 2)]` rend la valeur
+    //  du BAS du milieu, jamais la médiane d'un nombre PAIR de cas : pour
+    //  [1, 10] il rendait 1 au lieu de 5,5. Un délai médian minoré de la moitié
+    //  est précisément le chiffre qu'un auditeur vient vérifier.
+    median: n ? (n % 2 ? sortiert[(n - 1) / 2]
+      : Math.round(((sortiert[n / 2 - 1] + sortiert[n / 2]) / 2) * 10) / 10) : null,
     schlechtester: n ? sortiert[n - 1] : null,
     // Le concept l'exige, et le champ est là pour qu'on ne l'oublie pas.
     kausalitaet: "nicht_bewertet",

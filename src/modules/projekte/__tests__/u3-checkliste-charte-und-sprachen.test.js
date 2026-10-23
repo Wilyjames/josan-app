@@ -20,6 +20,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
+import { bisMarke } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { css } from "../../../styles.js";
 import auto from "../../../i18n.auto.js";
 import { ZU_ERGAENZEN_TEXT } from "../../../lib/dokument/objekt.js";
@@ -50,6 +51,24 @@ const BLOC = (() => {
   // fichier et jugeait les jetons de P0 comme des couleurs en dur de cet écran.
   const ende = STYLES_SRC.indexOf("== ANKER-", debut);
   return STYLES_SRC.slice(debut, ende > -1 ? ende : undefined);
+})();
+
+/** LE SECOND BLOC DE LA LIVRAISON — celui qui vit en FIN DE FICHIER.
+ *  23.10.2026 : `src/styles.js` est CITÉ PAR NUMÉRO DE LIGNE par LAUF-4
+ *  (HERITAGE-LAUF-4.json, PORTE-3, K16V, ANC2/ANC3 — neuf citations, de
+ *  l.11396 à l.21011), donc sous la règle REMPLACER JAMAIS INSÉRER. Les cinq
+ *  règles neuves de la case OK ont été déplacées après la dernière ligne
+ *  citée, là où rien ne glisse. Elles sortaient donc du `BLOC` ci-dessus, et
+ *  **plus personne ne les auditait** : ce banc les reprend ici, aux MÊMES
+ *  règles de charte. Un bloc déplacé hors de portée d'un banc est un bloc
+ *  qu'on a cessé de surveiller. */
+const BLOC_A14 = (() => {
+  const marque = STYLES_SRC.indexOf("== ANKER-A14 ==");
+  expect(marque, "le bloc déplacé de la case OK est introuvable").toBeGreaterThan(-1);
+  const debut = STYLES_SRC.lastIndexOf("/*", marque);
+  const ende = STYLES_SRC.indexOf("---- fin ANKER-A14 ----", debut);
+  expect(ende, "le bloc déplacé n'est pas refermé").toBeGreaterThan(debut);
+  return STYLES_SRC.slice(debut, ende);
 })();
 
 /** Toutes les classes que le JSX pose réellement. La récolte part des seuls
@@ -102,6 +121,22 @@ describe("U3 écran ② · charte 4B — couleurs du thème, zéro !important", 
     expect(hex, `couleurs en dur : ${hex.join(", ")}`).toEqual([]);
     expect(BLOC).toMatch(/\$\{C\.line\}/);
     expect(BLOC).toMatch(/\$\{C\.amber\}/);
+  });
+
+  it("le bloc DÉPLACÉ suit la même charte que l'autre — jetons, zéro !important", () => {
+    const hex = BLOC_A14.match(/#[0-9a-fA-F]{3,8}\b/g) || [];
+    expect(hex, `couleurs en dur dans le bloc déplacé : ${hex.join(", ")}`).toEqual([]);
+    expect(BLOC_A14.replace(/\/\*[\s\S]*?\*\//g, " ").includes("!important"),
+      "un !important est entré par la porte de derrière").toBe(false);
+    // Les cinq règles sont bien là, et la cible de 44 px avec elles.
+    for (const r of [".ckl-box-ok{", ".ckl-box-btn{", ".ckl-ok-wer{", ".ckl-ok-zurueck{",
+      "[data-theme=dark] .ckl-box-ok{"]) {
+      expect(BLOC_A14, `« ${r} » a disparu du bloc déplacé`).toContain(r);
+    }
+    expect(BLOC_A14).toMatch(/\.ckl-box-btn\{min-width:44px;min-height:44px/);
+    // LA DIGUE (wortlaut-444) : la graisse de la coche reste une graisse déjà
+    // admise. Un 900 ici referait la 136e pour un plafond de 135.
+    expect(BLOC_A14, "la coche ne reprend pas une graisse 900").not.toMatch(/font-weight:900/);
   });
 
   it("aucun `!important` neuf (point 7)", () => {
@@ -164,7 +199,7 @@ describe("U3 écran ③ · le téléphone (≤ 430 px) et le bureau", () => {
   it("sous 430 px, les boutons prennent toute la largeur (pas de rangée coupée)", () => {
     const debut = css.search(/@media\(max-width:430px\)\{\s*\.ckl\{/);
     expect(debut, "la media query du téléphone est introuvable").toBeGreaterThan(-1);
-    const tel = css.slice(debut, debut + 900);
+    const tel = bisMarke(css, debut, "@media");
     expect(tel).toMatch(/\.ckl-akt>button,\.ckl-mehr\{width:100%/);
   });
 
@@ -260,11 +295,51 @@ describe("U3 écran ⑤ · les cinq langues, sur TOUT ce que l'écran montre", (
 
 // ------------------------------------------------------------
 describe("U3 écran ⑥ · l'écran ne fabrique rien, et il dit ce qu'il ne sait pas", () => {
-  it("la case OK est dessinée VIDE — aucune coche, aucun état, aucun clic", () => {
-    expect(JSX).toMatch(/<span className="ckl-box" role="img" aria-label=\{tt\("Nicht geprüft"\)\} \/>/);
-    expect(JSX, "une coche est fabriquée à l'écran").not.toMatch(/[☑☒✔✓]/);
-    expect(JSX, "la case n'est pas un contrôle : rien ne la clique").not.toMatch(/ckl-box[^>]*onClick/);
+  //  RÉÉCRIT LE 22.10.2026 — Wortlaut note 29, amendée sur la parole de
+  //  Wilfrid : « oui, la personne qui a contrôlé peut cocher elle-même dans
+  //  l'app avec son nom et l'heure ».
+  //
+  //  CE QUI A CHANGÉ : la case n'est plus une image inerte, elle est le
+  //  contrôle de la personne qui a contrôlé.
+  //  CE QUI N'A PAS CHANGÉ, et que ce banc garde avec la même sévérité
+  //  qu'avant : **l'application ne coche jamais d'elle-même**. Elle ne coche
+  //  toujours RIEN — c'est une personne qui coche, et l'écran ne fait que
+  //  porter son nom et son heure. Les quatre interdits d'origine tiennent
+  //  donc tous, sous une autre forme.
+  it("la case OK se coche PAR UNE PERSONNE, et l'écran n'en coche jamais aucune de lui-même", () => {
+    //  ① JAMAIS PRÉ-COCHÉE. L'état se lit dans les contrôles POSÉS qu'on
+    //  passe à l'écran, jamais dans un défaut : sans contrôle posé, la case
+    //  est vide, exactement comme avant.
+    expect(JSX, "l'état de la case vient des contrôles posés").toMatch(/pruefungen/);
+    expect(JSX, "et il se nomme, pour qu'on voie d'où il vient").toMatch(/geprueft/);
+
+    //  ② L'ÉCRAN NE FABRIQUE NI L'HEURE NI LE NOM. C'est la règle de la
+    //  maison (« l'écran ne fabrique rien »), et c'est ce qui distingue « une
+    //  personne coche » de « l'application coche » : l'heure est horodatée
+    //  par la porte, pas par la vue, et le nom vient de la session.
+    expect(JSX, "une vue qui s'horodate elle-même fabrique une attestation")
+      .not.toMatch(/new Date\(/);
+
+    //  ③ UN CLIC REND UN GESTE, IL N'ÉCRIT PAS. Un écran ne détient pas le
+    //  droit d'écrire : il rend `onPunktGeprueft` à son appelant, et c'est
+    //  l'intégration qui passe la porte et journalise au Verlauf.
+    expect(JSX, "le geste est rendu à l'appelant").toMatch(/onPunktGeprueft/);
+    expect(JSX, "aucun repository dans une vue").not.toMatch(/Repository/);
+
+    //  ④ SANS LE DROIT, RIEN NE SE CLIQUE, et la case reste l'image d'avant
+    //  — c'est ce qui sort au papier et ce que voit une lecture seule.
+    expect(JSX, "la case non cochable reste une image, pas un bouton")
+      .toMatch(/role="img"/);
+    expect(JSX, "le droit d'écrire garde le clic").toMatch(/darfSchreiben/);
+
+    //  ⑤ AUCUNE COCHE N'EST FABRIQUÉE PAR LE CSS. L'interdit d'origine, mot
+    //  pour mot : une règle qui remplirait la case peindrait un OK que
+    //  personne n'a donné.
     expect(css, "aucune règle ne remplit la case").not.toMatch(/\.ckl-box[^{]*\{[^}]*content:/);
+
+    //  ⑥ UN POINT DÉCOCHÉ GARDE SA TRACE. Décocher n'efface pas : la reprise
+    //  se voit, avec qui l'a faite.
+    expect(JSX, "une reprise se montre au lieu de s'effacer").toMatch(/zurueck/i);
   });
 
   it("aucune zone de signature n'est remplie : l'écran n'en propose même pas", () => {

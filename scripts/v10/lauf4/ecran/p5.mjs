@@ -71,16 +71,53 @@ export function p5TuerenLesen(datei = P5_DATEI) {
  * LES ÉCRANS QUI SONT SUR CHAQUE ÉCRAN, et que le registre des P5 ne nomme
  * pas. Mesuré le 12.10 : 162 lecteurs nomment l'écran « cloche » et visent
  * l'ancre `schale-glocke`. La cloche est rendue DANS LA COQUE de l'app
- * (`NotificationBell`, src/legacy/App.jsx:5542 ; son enveloppe porte
- * `data-anker="schale-glocke"`, NotificationBell.jsx:227, et son bouton
- * `schale-glocke-knopf`, :238) : elle est donc partout, et « cloche » veut
- * dire « aucune arrivée, le panneau s'ouvre par son bouton ». Chaque ligne de
- * cette table porte la preuve qui l'y met ; rien n'y entre sans elle.
+ * (`NotificationBell` ; son enveloppe porte `data-anker="schale-glocke"`, et
+ * son bouton `schale-glocke-knopf`) : elle est donc partout, et « cloche »
+ * veut dire « aucune arrivée, le panneau s'ouvre par son bouton ». Chaque
+ * ligne de cette table porte la preuve qui l'y met ; rien n'y entre sans elle.
+ *
+ * 15.10.2026 — SA LIGNE SE DÉRIVE DU TEXTE, ELLE NE S'ÉCRIT PLUS ICI. Cette
+ * table a cité la ligne 5536 d'App.jsx pendant que la cloche vivait 63 lignes
+ * plus bas, et son banc est resté VERT tout ce temps : il comparait cette
+ * citation à une copie du même numéro, jamais au code. Un numéro non dérivé du
+ * contenu ne CASSE pas quand le code bouge, il MENT. On relit donc App.jsx et
+ * on y cherche le TEXTE de la cloche : plus rien à recaler après une fonte, et
+ * si ce texte disparaît, la table le dit au lieu d'inventer une ligne.
  */
+const CLOCHE_TEXT = '<NotificationBell who={glockeWer}';
+
+/**
+ * La ligne de la cloche de la coque, cherchée par son TEXTE. Rend TROIS états,
+ * jamais deux — `{ zeile, grund, motif }`, `grund` parmi :
+ *   · « gefunden »  la ligne est mesurée, `zeile` est son numéro ;
+ *   · « fehlt »     App.jsx a été LU et ne porte plus ce texte — le vrai signal ;
+ *   · « ungelesen » App.jsx n'a pas pu être lu : LA MESURE N'A PAS EU LIEU, ce
+ *                   qui n'est pas une absence, et `motif` en porte la cause.
+ *
+ * 15.10.2026, défaut trouvé par la coordination sur la première version de cette
+ * fonction : un `null` unique pour les deux derniers cas les CONFOND, et une
+ * mesure qui n'a pas eu lieu se rendrait alors comme une cloche disparue. Une
+ * source absente et une source illisible ne disent pas la même chose, et le
+ * motif doit voyager avec l'échec au lieu d'être avalé par un `catch` muet.
+ */
+export function clocheZeile(racine = RACINE) {
+  let zeilen;
+  try {
+    zeilen = readFileSync(join(racine, 'src', 'legacy', 'App.jsx'), 'utf8').split('\n');
+  } catch (e) {
+    const cause = (e && (e.code || e.message)) || 'unbekannt';
+    return { zeile: null, grund: 'ungelesen', motif: `App.jsx nicht lesbar (${cause})` };
+  }
+  const i = zeilen.findIndex((l) => l.includes(CLOCHE_TEXT));
+  if (i < 0) return { zeile: null, grund: 'fehlt', motif: `der Text « ${CLOCHE_TEXT} » steht nicht mehr in App.jsx` };
+  return { zeile: i + 1, grund: 'gefunden', motif: '' };
+}
+
+const CL = clocheZeile();
 export const UEBERALL = Object.freeze({
   cloche: Object.freeze({
     voletAnker: ["schale-glocke-knopf"],
-    weg: "la coque de l'app : la cloche est sur chaque écran (NotificationBell, src/legacy/App.jsx:5542)",
+    weg: `la coque de l'app : la cloche est sur chaque écran (NotificationBell, src/legacy/App.jsx${CL.zeile ? ':' + CL.zeile : ' — ' + CL.motif})`,
   }),
 });
 

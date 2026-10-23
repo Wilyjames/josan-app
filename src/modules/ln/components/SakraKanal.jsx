@@ -16,6 +16,19 @@ import { nachrichtZiele } from "../kanal.js";
 import { useSakraKanal } from "../hooks.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 
+// 16.10.2026 (BUGS-947 · Gate Sweep ⑧) — LA CLEF DU GESTE. Un envoi lent
+// (dix secondes depuis un chantier) laisse la phrase dans le champ et le
+// bouton cliquable : l'auteur appuie encore, et le garde des quatre secondes
+// de la porte ne reconnait plus son jumeau. La clef, portée dans la charge,
+// la fait reconnaitre sans horloge. Elle EST gardée dans un ref, contrairement
+// à `Zeiterfassung.jsx` : là-bas un geste neuf passe par une boite neuve,
+// ici c'est la MÊME phrase, dans le MÊME champ, qui n'est pas encore partie.
+// Elle se remet à zéro au succès ET dès que la phrase ou l'adresse change —
+// sans quoi une phrase corrigée après un échec se ferait avaler par la
+// réponse « déjà posté » de la première.
+const neuerRuf = () => "r-kanal-" + Math.random().toString(36).slice(2, 12)
+  + "-" + Date.now().toString(36);
+
 const ROLLE_LABEL = { lnb: "LN-Management", chefin: "Geschäftsführung", master: "Administrator",
   teamleiter: "Teamleitung", sakra: "Sakra" };
 const ROLLE_IC = { lnb: "✅", chefin: "💼", master: "👑", teamleiter: "🧭", sakra: "⭐" };
@@ -35,21 +48,39 @@ export default function SakraKanal({ data, mich, toast }) {
   // UN ou PLUSIEURS choisis par chips. + rattachement optionnel à une Baustelle.
   const [ziele, setZiele] = useState([]); // [{id,name}]
   const [anBaustelle, setAnBaustelle] = useState("");
+  // La clef de l'envoi en cours : une seule par phrase composée (voir en tête).
+  const rufRef = useRef("");
+  const neueGeste = () => { rufRef.current = ""; };
   const zielHinzu = (key) => {
+    neueGeste();
     if (!key) return;
     const m = (kanal.mitglieder || []).find((x) => (x.id || x.name) === key);
     if (!m) return;
     setZiele((z) => z.some((x) => (x.id || x.name) === (m.id || m.name)) ? z
       : [...z, { id: m.id || null, name: m.name }]);
   };
+  // 16.10.2026 (BUGS-947 S157-6) — LE TEXTE TAPE NE S'EFFACE PLUS AVANT QUE
+  // LE MESSAGE SOIT PARTI. Le champ etait vide des le premier instant, puis
+  // l'envoi echouait (hors ligne, porte fermee) : la phrase ecrite a la main
+  // etait perdue et personne ne le disait. Le vidage se fait maintenant apres
+  // la reponse de la porte, et un echec rend la phrase a son auteur.
   const senden = async () => {
     const t = txt.trim();
     if (!t) return;
+    if (!rufRef.current) rufRef.current = neuerRuf();
+    try {
+      await kanal.senden(t, {
+        ...(ziele.length ? { an: ziele.length === 1 ? ziele[0] : ziele } : {}),
+        ...(anBaustelle ? { baustelleRef: { baustelle: anBaustelle } } : {}),
+        clientRequestId: rufRef.current,
+      });
+    } catch (err) {
+      // La clef SURVIT à l'échec : réappuyer sur Senden est le même geste.
+      toast && toast(String((err && err.message) || err), "err");
+      return;
+    }
+    rufRef.current = "";
     setTxt("");
-    await kanal.senden(t, {
-      ...(ziele.length ? { an: ziele.length === 1 ? ziele[0] : ziele } : {}),
-      ...(anBaustelle ? { baustelleRef: { baustelle: anBaustelle } } : {}),
-    });
     toast && toast(ziele.length
       ? tt("Nachricht an") + " " + ziele.map((z) => z.name).join(", ") + " " + tt("gesendet")
       : tt("Nachricht an den Sakra-Kanal gesendet"));
@@ -166,15 +197,16 @@ export default function SakraKanal({ data, mich, toast }) {
                 {ziele.map((z) => (
                   <span key={z.id || z.name} className="wchip">@ {z.name}
                     <button className="linkbtn" style={{ marginLeft: 4 }}
-                      onClick={() => setZiele((l) => l.filter((x) => (x.id || x.name) !== (z.id || z.name)))}>✕</button></span>))}
+                      onClick={() => { neueGeste();
+                        setZiele((l) => l.filter((x) => (x.id || x.name) !== (z.id || z.name))); }}>✕</button></span>))}
                 {/* Bloc 8 : rattacher le message à une BAUSTELLE (sans Schicht précise). */}
                 <JosanWahl className="inp no-print w-kurz" value={anBaustelle}
-                  onChange={(e) => setAnBaustelle(e.target.value)} title={tt("Nachricht an eine Baustelle heften — im Baustellen-Postfach wiederfindbar")}>
+                  onChange={(e) => { neueGeste(); setAnBaustelle(e.target.value); }} title={tt("Nachricht an eine Baustelle heften — im Baustellen-Postfach wiederfindbar")}>
                   <option value="">{tt("🚧 ohne Baustelle")}</option>
                   {baustellen.map((b) => <option key={b} value={b}>🚧 {b}</option>)}
                 </JosanWahl>
               </div>
-              <textarea className="inp" rows={2} value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={onKey}
+              <textarea className="inp" rows={2} value={txt} onChange={(e) => { neueGeste(); setTxt(e.target.value); }} onKeyDown={onKey}
                 placeholder={tt("Nachricht an alle Sakras und BÜPs … (Strg/⌘ + Enter zum Senden)")} />
               <button className="btn-mini" disabled={!txt.trim()} onClick={senden}>{tt("Senden")}</button>
             </div>

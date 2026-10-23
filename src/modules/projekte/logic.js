@@ -19,7 +19,7 @@ import { weekEinsaetze } from "../../lib/woche.js";
 // fait de même depuis le n°259).
 import { keinMaterialAusgang } from "../material/logic.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, zahlAusDe } from "../../lib/format.js";
 // n°114 : la règle « seul un Nachtrag accordé compte » vit déjà là — on la
 // réutilise plutôt que d'en écrire une seconde qui divergerait un jour.
 import { nachtragErloesCt } from "./nachtrag.js";
@@ -43,6 +43,20 @@ export const NACHTRAG_TYP = {
 };
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+
+/* ------------------------------------------------------------
+ *  BUGS-947 · n°319 — UN NOMBRE ALLEMAND SE LIT AVEC UN ANALYSEUR,
+ *  PAS AVEC `+x`. LA LECTURE A DEMENAGE.
+ *
+ *  `+"1.150,50"` vaut NaN, `NaN || 0` vaut 0, et ce zero s enregistrait
+ *  comme une MESURE. La regle n a pas bouge — une absence et un zero ne
+ *  disent pas la meme chose, donc ce qui n est pas un nombre rend `null`,
+ *  jamais 0 — mais la FONCTION, elle, a bouge : trois lots l avaient
+ *  recopiee le meme jour, faute d avoir le droit de toucher `src/lib/**`.
+ *  Elle vit maintenant dans `src/lib/format.js`, avec son histoire et le
+ *  pourquoi de son nom (un `zahlDe` prive de `kraftstoff` fait l INVERSE).
+ *  Une seule lecture pour les 57 points d appel.
+ * ---------------------------------------------------------- */
 /** Code d'une fonction — « 100 SI » → « 100 » (la clé des prix/Soll). */
 export const fnCode = (funktion) => String(funktion || "").trim().split(/\s+/)[0] || "";
 
@@ -201,7 +215,15 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
         // mètres et des rouleaux ne donne rien qui existe.
         const einheit = clean(m.einheit) || "";
         const k = einheit ? `${name}\u0000${einheit}` : name;
-        material[k] = R2((material[k] || 0) + (+m.menge || 1));
+        // BUGS-947 · S185-2 — UNE QUANTITÉ DE ZÉRO COMPTAIT POUR UNE.
+        // `+m.menge || 1` confondait trois choses : la quantité NON DITE
+        // (l'import n'a lu que « ATWS », et la ligne existe : elle compte
+        // pour une — comportement voulu, gardé), le ZÉRO explicitement
+        // saisi (il valait 1, donc le PDF client facturait une unité que
+        // personne n'a sortie) et « 1,5 » (NaN, donc 1 : la demi-unité
+        // évaporée). Chacune a maintenant sa réponse.
+        const q = zahlAusDe(m.menge);
+        material[k] = R2((material[k] || 0) + (q == null ? 1 : q));
       }
     }
   }
@@ -309,10 +331,16 @@ export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene
   const sollDa = Object.values(soll).some((v) => v !== "" && v != null);
   for (const [code, h] of Object.entries(ist.stunden || {})) {
     const s = soll[code];
+    // BUGS-947 · S185-3 — UN SOLL DE « 8,5 » NE FAISAIT NI UNE BRANCHE NI
+    // L'AUTRE. `+"8,5"` vaut NaN : `h > NaN` est faux, et la branche `else`
+    // exige un Soll VIDE — donc aucun Nachtrag ne sortait, en silence, pour
+    // les heures au-delà du convenu. Un demi-point d'heure suffisait à
+    // faire disparaître une créance.
+    const sn = zahlAusDe(s);
     const preis = preisVon(projekt, katalogKunde, code);
-    if (s != null && s !== "" && h > +s) {
-      mach("st:" + code, "stunden", `Funktion ${code}: ${R2(h)} h geleistet, ${+s} h vereinbart`,
-        h - s, "h", (h - s) * preis);
+    if (sn != null && h > sn) {
+      mach("st:" + code, "stunden", `Funktion ${code}: ${R2(h)} h geleistet, ${sn} h vereinbart`,
+        h - sn, "h", (h - sn) * preis);
     } else if (sollDa && (s == null || s === "")) {
       mach("ff:" + code, "funktion_fremd", `Funktion ${code} ist nicht im Soll vereinbart`,
         h, "h", h * preis);

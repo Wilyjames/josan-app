@@ -13,7 +13,7 @@ import { koepfeAm, monatsKostenAm, vertragsEndeAm, VERTRAG_WARNUNG_TAGE, WARN_AU
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen, tagPlus,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, summe,
-  korrekturenAus, anlage, anlagenSammeln, monateDer, personName,
+  korrekturenAus, anlage, anlagenSammeln, monateDer, personName, schwelle,
 } from "./_gemeinsam.js";
 
 export const UK_DOMAENEN = ["unterkunft"];
@@ -22,12 +22,23 @@ const ueberlappt = (von, bis, spanne) => (tagVon(von) || "0000") <= spanne.bis &
 const dat = (x, ...felder) => { for (const f of felder) { const t = tagVon(x && x[f]); if (t) return t; } return ""; };
 
 /** Les jours de la période, au plus 400 (une année entière tient). */
+// 16.10.2026 · BUGS-947 S114-5 — LE PLAFOND COUPAIT LE COMPTE SANS LE DIRE.
+// Le garde-fou (400 tours) protège contre une `spanne` malformée — une
+// boucle sur les jours ne doit jamais devenir infinie — mais il s'arrêtait
+// EN SILENCE : une période plus longue qu'un an et demi sous-comptait les
+// nuits et l'Auslastung, et rien dans la pièce ne le signalait. Le plafond
+// est relevé à 4000 jours (onze ans : au-delà, c'est une `spanne` cassée,
+// pas une période) et il se NOMME quand il est atteint (K0), pour que le
+// lecteur sache que le chiffre est tronqué.
+const TAGE_MAX = 4000;
 function tageDer(spanne) {
   const out = [];
   let t = spanne.von; let schutz = 0;
-  while (t <= spanne.bis && schutz++ < 400) { out.push(t); t = tagPlus(t, 1); }
+  while (t <= spanne.bis && schutz++ < TAGE_MAX) { out.push(t); t = tagPlus(t, 1); }
   return out;
 }
+/** Le plafond a-t-il coupé le balayage ? (S114-5) */
+const tageGekappt = (spanne, tage) => tage.length >= TAGE_MAX && tage[tage.length - 1] < spanne.bis;
 
 /**
  *  @param welt  { unterkunft: { unterkuenfte }, zuordnungen, vertraege, zahlungen, verlauf }
@@ -39,13 +50,22 @@ export function belegungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
   const zuordnungen = (welt.zuordnungen || []).filter(Boolean);
   const vertraege = (welt.vertraege || []).filter(Boolean);
   const geplant = (welt.zahlungen || []).filter(Boolean);
-  const problemTage = Number(schwellen.problemTage) || 7;
+  const problemTage = schwelle(schwellen.problemTage, 7);
   const tage = tageDer(spanne);
   const objekte = [];
   const auff = [];
   const offen = [];
   const anlagen = [];
   let plaetzeGesamt = 0, koepfeEnde = 0, naechte = 0, kostenSoll = 0, bezahlt = 0, ueberfaellig = 0, endend = 0;
+  // 16.10.2026 · BUGS-947 S114-3 et S114-4 — L'OUVERTURE IGNORAIT LE FOKUS.
+  // Les deux postes d'ouverture balayaient `haeuser` et `geplant` ENTIERS,
+  // quand tous les chiffres de l'en-tete (`koepfeEnde`, `ueberfaellig`,
+  // `plaetzeGesamt`…) ne comptent que les maisons MONTREES — celles qui
+  // passent le fokus et le saut d'inactivite. Un livre tire sur une maison
+  // ouvrait donc sur les tetes de toutes les autres, et sa cloture sur une
+  // seule : l'ecart entre les deux bornes ne voulait plus rien dire.
+  // On retient donc les maisons montrees, et l'ouverture se refait sur elles.
+  const gezeigt = [];
 
   for (const u of haeuser.slice().sort((a, b) => String(a.name).localeCompare(String(b.name)))) {
     const zuU = zuordnungen.filter((z) => z.unterkunftId === u.id);
@@ -57,6 +77,7 @@ export function belegungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
     const zahl = (u.zahlungen || []).filter((z) => z && imZeitraum(dat(z, "bezahltAm", "datum", "ts"), spanne));
     const aktiv = bel.length || zuo.length || ver.length || plan.length || zahl.length;
     if (!aktiv && spanne.art !== "jahr") continue;
+    gezeigt.push(u);  // S114-3/S114-4 : la liste que l'ouverture doit lire
     const plaetze = Number(u.plaetze) || 0;
     plaetzeGesamt += plaetze;
     const koepfe = tage.map((t) => { try { return Number(koepfeAm(u, new Date(t + "T12:00:00"), zuordnungen)) || 0; } catch { return 0; } });
@@ -111,6 +132,12 @@ export function belegungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
 
   buch.objekte = objekte;
   buch.leer = !objekte.length;
+  // S114-5 : si le garde-fou a coupé le balayage des jours, la pièce le DIT —
+  // les nuits et l'Auslastung ci-dessous ne portent alors que sur les jours
+  // parcourus, et un chiffre tronqué qui ne s'annonce pas est un mensonge.
+  if (tageGekappt(spanne, tage)) {
+    buch.hinweise.push(`Der Zeitraum ist länger als ${TAGE_MAX} Tage: Nächte und Auslastung sind nur bis ${tagLabel(tage[tage.length - 1])} gezählt.`);
+  }
   buch.kennzahlen = [
     { label: "Häuser", wert: objekte.length },
     { label: "Plätze", wert: plaetzeGesamt },
@@ -122,10 +149,24 @@ export function belegungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
     { label: "Zahlungen überfällig", wert: ueberfaellig },
     { label: "Verträge enden", wert: endend, sub: `binnen ${VERTRAG_WARNUNG_TAGE} Tagen` },
   ];
-  const koepfeGesamtAm = (t) => haeuser.reduce((s, u) => { try { return s + (Number(koepfeAm(u, new Date(t + "T12:00:00"), zuordnungen)) || 0); } catch { return s; } }, 0);
+  // S114-3 : les tetes se comptent sur les maisons MONTREES.
+  const koepfeGesamtAm = (t) => gezeigt.reduce((s, u) => { try { return s + (Number(koepfeAm(u, new Date(t + "T12:00:00"), zuordnungen)) || 0); } catch { return s; } }, 0);
+  // S114-4 : et les paiements en retard, sur les paiements DE CES maisons.
+  // Deux fautes dans une ligne : aucun fokus, et surtout `dat(z,"faelligAm")`
+  // rend "" quand la date manque — or `"" < spanne.von` est VRAI, donc un
+  // paiement SANS ECHEANCE comptait comme en retard a l'ouverture. Une
+  // echeance absente n'est pas une echeance depassee : elle est absente.
+  const gezeigteIds = new Set(gezeigt.map((u) => u.id));
   buch.eroeffnung = [
     { posten: "Belegte Köpfe", anfang: koepfeGesamtAm(spanne.von), ende: koepfeGesamtAm(spanne.bis <= stichtag ? spanne.bis : stichtag) },
-    { posten: "Zahlungen überfällig", anfang: geplant.filter((z) => dat(z, "faelligAm") < spanne.von && !/bezahlt/i.test(String(z.status)) && !(z.betragSoll > 0 && z.betragIst >= z.betragSoll)).length, ende: ueberfaellig },
+    { posten: "Zahlungen überfällig",
+      anfang: geplant.filter((z) => {
+        if (!gezeigteIds.has(z.unterkunftId)) return false;
+        const f = dat(z, "faelligAm");
+        return !!f && f < spanne.von && !/bezahlt/i.test(String(z.status))
+          && !(z.betragSoll > 0 && z.betragIst >= z.betragSoll);
+      }).length,
+      ende: ueberfaellig },
   ];
   buch.auffaelligkeiten = auff;
   buch.offen = offen;

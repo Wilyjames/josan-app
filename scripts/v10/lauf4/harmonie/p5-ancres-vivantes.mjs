@@ -86,7 +86,9 @@ if (process.argv.includes("--controle")) {
   const cas = [
     ["josan-tiroir.tor", "VIVANTE", "la seule ancre deja prouvee a l ecran"],
     ["wochenplan.raster", "VIVANTE", "porte 1 de telefon-hochformat-474"],
-    ["lage.bilanz-tor", "VIVANTE", "l emplacement dans la Lage (App.jsx:5653)"],
+    //  TRAIN 3 (17.10.2026) : l adresse stockee App.jsx:5653 n a jamais ete
+    //  juste (faux de 55, puis 61) — on designe par ce que la chose EST.
+    ["lage.bilanz-tor", "VIVANTE", "l emplacement dans la Lage (le div data-anker lage.bilanz-tor, unique dans App.jsx)"],
     ["bilanz.tor", "VIVANTE", "la section du panneau (BilanzWoche.jsx:38)"],
     ["ancre-que-personne-na-jamais-ecrite-xyz", "MORTE", "inventee : l instrument DOIT la refuser"],
     ["wochenplan.zelle.ancre-inventee-xyz", "COMPOSEE|MORTE", "inventee sous un prefixe reel : jamais VIVANTE"],

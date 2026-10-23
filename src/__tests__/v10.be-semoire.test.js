@@ -1200,8 +1200,28 @@ describe("⑩ la semence Kraftstoff porte son justificatif, et la garde est exig
     expect(FILES, "et l index, lui, est une clef state: ordinaire").toContain("await dateiIndexieren(id);");
     expect(FILEINDEX).toMatch(/export const FILEINDEX_KEY = "state:fileindex";/);
     const ANFRAGE = readFileSync(join(SRC, "KraftstoffAnfrage.jsx"), "utf8");
+    // ------------------------------------------------------------
+    //  BUGS-947 L07, 16.10.2026 — TEMOIN RETOURNE, ET CE QU IL GARDE.
+    //
+    //  Cette clause exigeait LITTERALEMENT
+    //    `for (const d of dateien) { const id = uid(); await saveFile(id, d); dateiIds.push(id); }`
+    //  Le correctif S145-8 a remplace ce `uid()` neuf-a-chaque-tentative par des
+    //  ids DERIVES de la clef du brouillon : un envoi refuse puis reessaye
+    //  reecrit les MEMES octets au MEME endroit, y compris apres un F5. Avant,
+    //  chaque clic laissait dans le magasin une serie de fichiers orphelins
+    //  qu aucune demande ne nommait.
+    //
+    //  CE QUE LA NOUVELLE FORME GARDE — l intention ENTIERE de cette clause :
+    //  les pieces sont toujours enregistrees AVANT `einreichen`. C est ce que la
+    //  premiere moitie mesure, en cessant d en geler la forme.
+    //  ET ELLE AJOUTE ce que la clause ne mesurait pas : que les ids soient
+    //  STABLES d une tentative a l autre. Le temoin est donc plus exigeant
+    //  qu avant, pas moins — aucune mise a vide, aucun seuil relache.
+    // ------------------------------------------------------------
     expect(ANFRAGE, "les pieces sont enregistrees AVANT l envoi de l Anfrage")
-      .toMatch(/for \(const d of dateien\) \{ const id = uid\(\); await saveFile\(id, d\); dateiIds\.push\(id\); \}[\s\S]{0,200}await kraftstoff\.einreichen\(\{/);
+      .toMatch(/await saveFile\([^)]*\);[\s\S]{0,300}await kraftstoff\.einreichen\(\{/);
+    expect(ANFRAGE, "et leurs ids ne sont plus frappes a chaque tentative")
+      .toMatch(/const dateiIds = dateien\.map\(\(_, i\) => `file-\$\{ruf\}-\$\{i\}`\);/);
   });
 
   // ------------------------------------------------------------

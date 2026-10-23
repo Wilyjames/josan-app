@@ -149,8 +149,13 @@ async function unterkunft(l) {
     await unterkunftZahlungRepository.planErzeugen(vertrag.id, monatVon(bis), AKTEUR);
     const plan = await unterkunftZahlungRepository.liste();
     const erste = plan.find((z) => z.vertragId === vertrag.id);
-    if (erste) await unterkunftZahlungRepository.erfassen(erste.id, { betrag: erste.betragSoll || 840, bezahltAm: erste.faelligAm || von, notiz: "Demo-Zahlung" }, AKTEUR);
-    aus.push("zahlungen");
+    // S047-5 — LE COMPTE RENDU ANNONCAIT UN PAIEMENT QUI N'AVAIT PAS EU LIEU.
+    // Sans echeance trouvee, rien n'est encaisse : « zahlungen » se disait
+    // quand meme. Le mot ne sort que si le geste a eu lieu.
+    if (erste) {
+      await unterkunftZahlungRepository.erfassen(erste.id, { betrag: erste.betragSoll || 840, bezahltAm: erste.faelligAm || von, notiz: "Demo-Zahlung" }, AKTEUR);
+      aus.push("zahlungen");
+    }
   }
   return aus.length ? aus.join("+") : "schon da";
 }
@@ -158,6 +163,12 @@ async function unterkunft(l) {
 // ---------- 4. Durchführung : la semaine passée est constatée (chaque Schicht « durchgeführt ») ----------
 async function durchfuehrung(l) {
   if (!(await leer("state:durchfuehrung"))) return "schon da";
+  // S047-6 — AVEC UNE SEULE SEMAINE, LA SEMAINE COURANTE SE DISAIT FAITE.
+  // `lage()` replie w1 sur w0 quand il n'y a qu'une semaine (l.49) : constater
+  // « durchgefuehrt » sur w0 constatait alors la semaine EN COURS, Schichten a
+  // venir comprises. Une semaine passee est le sujet de ce semeur ; sans elle
+  // il ne constate rien et le DIT.
+  if (!l.w0 || l.w0 === l.w1) return "keine";
   const { durchfuehrungRepository } = await import("../modules/durchfuehrung/repository.js");
   let n = 0;
   for (const x of schichtenVon(l.w0)) {

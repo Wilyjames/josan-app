@@ -11,7 +11,9 @@ import { useEffect, useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { euro, clean, prozent } from "../../../lib/format.js";
+// BUGS-947 L13 : l'analyseur de nombres allemands vient de `lib/format.js`
+// depuis l'unification — un seul endroit décide ce que vaut « 1.150,50 ».
+import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
 import { sGet } from "../../../lib/storage.js";
 import { entscheidungUmsetzen } from "../../../lib/befehle.metier.js";
 import { STATISTIK_ALARM_EMPFAENGER } from "../entscheidungen.js";
@@ -22,7 +24,8 @@ import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
   projektZeitraeume,
   // 30.09.2026 · E1 (update 9) : les trois niveaux d'Erlös d'une ligne — le
   // payé, le facturé, l'ouvert — calculés au même endroit que l'écran neuf.
-  erloesStufenJeBaustelle } from "../wirtschaft.js";
+  erloesStufenJeBaustelle,
+} from "../wirtschaft.js";
 // 03.09.2026 · K-1677 — le mot du régime vient du DOMICILE UNIQUE (logic.js),
 // pas d'une troisième copie recopiée d'un écran voisin.
 import { defizitAnalyse, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../logic.js";
@@ -104,9 +107,22 @@ export default function WirtschaftCockpit({ ctx }) {
   // §B.9 — la Verwaltungspauschale par règle s'AJOUTE aux lignes (marquée),
   // puis §O : ce qui manque, nommé par Baustelle.
   const zeilenMitVerwaltung = useMemo(() => {
-    // longueur de la période affichée, en mois — pour la méthode je_monat.
+    // ============================================================
+    //  BUGS-947 · S189-5 / S189-6 — L'ARRONDI MANGEAIT LA PAUSCHALE.
+    //
+    //  `R2` arrondit au CENTIÈME : la semaine valait 0,23 mois au lieu de
+    //  0,230769…, et surtout le JOUR valait 0,03 au lieu de 0,033333 — 10 %
+    //  de Verwaltungspauschale perdus sur la vue journalière, chaque jour.
+    //  Une part de période n'est pas un montant en euros : elle n'a aucune
+    //  raison de s'arrêter au centième, et le produit final, LUI, est bien
+    //  arrondi par `verwaltungsPauschale`.
+    //
+    //  Et toute autre période (il n'y en a pas d'autre aujourd'hui, mais le
+    //  repli décidait quand même) valait 1/30 de mois, soit un jour : on
+    //  nomme les quatre cas, et le repli reste le jour.
+    // ============================================================
     const monate = ctx.periode === "jahr" ? 12 : ctx.periode === "monat" ? 1
-      : ctx.periode === "woche" ? R2(12 / 52) : R2(1 / 30);
+      : ctx.periode === "woche" ? 12 / 52 : 1 / 30;
     // Regel 3 : des Verwaltungskosten RÉELS déjà saisis font taire la Pauschale.
     const echte = (ctx.st.alleKosten || []).some((k) => k && k.kategorie === "verwaltung" && !k.pauschalisiert);
     const pauschale = verwaltungsPauschale({ zeilen: res.zeilen, regeln, monat: res.ankerKey,
@@ -251,6 +267,30 @@ export default function WirtschaftCockpit({ ctx }) {
 
   const regelnSpeichern = async () => {
     try {
+      // ============================================================
+      //  BUGS-947 · S189-8 — DES SEUILS QUI NE DISENT PLUS RIEN.
+      //
+      //  Les champs sont lus par `+e.target.value` : vider un champ y met
+      //  `0` (et `+""` vaut 0), donc « Grün ab Marge » tombait à 0 % sans un
+      //  mot — toute Baustelle devenait verte. Et rien ne vérifiait l'ORDRE :
+      //  orange au-dessus de vert rend le feu incohérent, puisque la règle
+      //  lit « vert à partir de X, orange à partir de Y < X ».
+      //
+      //  Le geste est réversible (↺ Auf Standard) et réservé à trois
+      //  profils : on ne refuse donc pas un seuil BAS, qui peut être voulu.
+      //  On refuse ce qui n'est PAS un nombre et ce qui n'a pas de sens.
+      // ============================================================
+      const zahlen = { margeGruen: tt("Grün ab Marge (%)"),
+        margeOrange: tt("Orange ab Marge (%)"),
+        qualitaetMin: tt("Qualitäts-Schwelle (%)"),
+        verwaltungWert: tt("Verwaltungs-Wert") };
+      for (const [feld, wort] of Object.entries(zahlen)) {
+        const v = regelForm[feld];
+        if (v === "" || v == null || !Number.isFinite(+v))
+          throw new Error(`${wort}: ${tt("bitte eine Zahl eintragen")}`);
+      }
+      if (+regelForm.margeOrange > +regelForm.margeGruen)
+        throw new Error(tt("Orange ab Marge muss unter Grün ab Marge liegen."));
       await wirtschaftRegelnRepository.setzen(regelForm, akteur);
       setRegelForm(null);
       toast && toast(tt("Regeln gespeichert ✓"));
@@ -566,11 +606,25 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
       toast && toast(tt("Status gesetzt ✓") + (z ? " · " + tt(z.text) : ""));
     } catch (err) { toast && toast(err.message, "err"); }
   };
-  // Une saisie « 1.150,50 » vaut 1150.50 — la virgule n'est pas une erreur.
-  const zahlAus = (s) => {
-    const t = String(s == null ? "" : s).trim().replace(/\./g, "").replace(",", ".");
-    return t === "" || isNaN(+t) ? null : +t;
-  };
+  // ============================================================
+  //  BUGS-947 · S190-2 / S190-3 / S190-4 — LE POINT DÉCIMAL ÉTAIT MANGÉ.
+  //
+  //  `replace(/\./g, "")` retirait TOUS les points, sans regarder ce qui
+  //  suit : « 1.5 » devenait 15, « 1500.50 » devenait 150050. Et ce chiffre-là
+  //  n'est pas affiché, il est ENREGISTRÉ comme la Wirkung mesurée d'une
+  //  décision — un facteur 10 ou 100 sur un résultat d'économie, sans un mot.
+  //
+  //  Le clavier de la maison écrit « 1.150,50 », mais un clavier numérique de
+  //  téléphone, un copier-coller d'un tableur en locale anglaise ou une main
+  //  pressée écrivent « 1500.50 ». La règle qui distingue les deux est celle
+  //  que `zahlAusDe` (statistik/wirtschaft.js) applique : la VIRGULE décide — si
+  //  elle est là, les points sont des milliers ; sinon, des points en groupes
+  //  de trois sont des milliers et tout autre point est une décimale.
+  //
+  //  `zahlAusDe` rend `null` sur ce qui n'est pas un nombre : un zéro inventé
+  //  serait enregistré comme une mesure, et une absence n'est pas un zéro.
+  // ============================================================
+  const zahlAus = (s) => zahlAusDe(s);
   /** 04.09.2026 (audit §6.6, « Wirkung mesurée — le chiffre ») — UNE MESURE
    *  FAUSSE SE RECTIFIE. La porte `wirkungErfassen` est ré-appelable depuis le
    *  premier jour (elle ne teste jamais le statut) ; c'est CET écran qui

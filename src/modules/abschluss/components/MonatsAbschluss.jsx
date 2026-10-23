@@ -22,13 +22,16 @@ import { frage } from "../../../lib/frage.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { abschlussRepository } from "../repository.js";
-import { schnappschuss, abweichungZumSchnappschuss, abschlussFehlerText,
+import { schnappschuss, abweichungZumSchnappschuss, abschlussFehlerText, stundenText,
   // S99 (06.09) : « quels mois sont fermés ? » — voir le bloc du même nom
   // plus bas, et `logic.js`.
   geschlosseneMonate } from "../logic.js";
 import { monthLabel } from "../../../lib/dates.js";
 
-const std = (min) => `${Math.floor((min || 0) / 60)}:${String(Math.abs(min || 0) % 60).padStart(2, "0")}`;
+// 16.10.2026 · BUGS-947 S089-2 — le format des heures vit en logique pure
+// (`stundenText`) : il se trompait d'une heure entiere dans le negatif, et un
+// format d'heures est une regle que le JSX ne doit pas tenir tout seul.
+const std = stundenText;
 
 // Chaque point de contrôle sait OÙ ses cas sont regroupés et traitables.
 // Un chiffre « 6 offen » qu'on ne peut pas ouvrir oblige à chercher soi-même
@@ -457,7 +460,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                     nom du menu « System-Health » ne se traduit pas (il est ecrit
                     ainsi dans les cinq langues), mais le deux-points colle a lui
                     faisait passer un JSXText entier hors de tt(). */}
-                {" · "}{tt("Wiederherstellen")}{": "}System-Health
+                {" · "}{tt("Wiederherstellen")}{": "}{tt("System-Health")}
               </div>}
             {ab.verlauf && ab.verlauf.length > 1 &&
               <div className="fns" style={{ marginTop: 6, color: C.slate }}>

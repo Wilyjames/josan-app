@@ -78,7 +78,7 @@ import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
 import { verlaufAkteur } from "../../lib/verlauf.js";
 import {
-  TODO_STATUS, massgeblicheFrist, aufgabePoseur,
+  TODO_STATUS, massgeblicheFrist, aufgabePoseur, istUeberfaellig,
   darfAufgabeMelden, darfAufgabePruefen,
 } from "../koordination/logic.js";
 
@@ -268,10 +268,41 @@ export function aufgabeStatusFehler(t, {
   //   tâche porte son histoire. L'exception nommée : le poseur qui porte
   //   lui-même la tâche n'a personne d'autre pour signer.
   if ((status === "geprueft" || status === "unzureichend") && !poseurIstTraeger(t)) {
+    // ------------------------------------------------------------
+    //  BUGS-947 S193-1 — LA GARDE DU « JUGE ET PARTIE » AVAIT UN TROU AU
+    //  MILIEU.
+    //
+    //  Deux lectures, et chacune exigeait que l'AUTRE soit muette :
+    //  `gleicheRolle` demandait les deux roles, `gleichePerson` demandait les
+    //  deux roles VIDES. Entre les deux, le cas le plus banal de la maison
+    //  tombait dans le vide : la MEME PERSONNE, dont la rolle est connue d'un
+    //  cote et pas de l'autre. Un homme qui signe « erledigt » depuis son
+    //  profil `buero` et revient signer l'Endabnahme sans que l'ecran nomme
+    //  sa rolle (`r` vide) donnait `gleicheRolle = false` (il manque une
+    //  rolle) ET `gleichePerson = false` (une rolle est presente) : la garde
+    //  rendait `null`, et il validait son propre travail.
+    //
+    //  CE QUI TRANCHE : LA CAPACITE QUAND ELLE EST NOMMEE, LA PERSONNE QUAND
+    //  ELLE NE L'EST PAS.
+    //
+    //  La maison autorise explicitement qu'un MEME homme rende compte pour son
+    //  Abteilung puis juge comme Teamleiter : ce sont deux capacites
+    //  distinctes, et le banc `agenten-aufgabe-rueckmeldung-pruefung` le
+    //  mesure pour les quatorze Abteilungen, avec le meme nom des deux cotes.
+    //  Refuser sur le seul nom — ce que le rapport d'audit proposait — casse
+    //  ce cycle-la pour toute la maison. Deux roles NOMMES et DIFFERENTS
+    //  restent donc deux roles.
+    //
+    //  Mais des qu'une des deux capacites n'est PAS nommee, plus rien ne les
+    //  distingue, et c'est le nom qui doit trancher : sinon l'homme qui signe
+    //  « erledigt » depuis `buero` revient sans rolle et valide son propre
+    //  travail, par le trou exact que ce defaut nomme.
+    // ------------------------------------------------------------
     const m = melderDerErledigung(t);
     const richter = { rolle: r, person: text(wer) };
     const gleicheRolle = !!m.rolle && !!richter.rolle && m.rolle === richter.rolle;
-    const gleichePerson = !m.rolle && !richter.rolle && !!m.person && m.person === richter.person;
+    const gleichePerson = (!m.rolle || !richter.rolle)
+      && !!m.person && m.person === richter.person;
     if (gleicheRolle || gleichePerson)
       return "Wer eine Aufgabe gemeldet hat, prüft sie nicht selbst";
   }
@@ -442,13 +473,11 @@ export function filterSchreiben(w) {
   } catch { return false; }
 }
 
-const OFFEN = ["offen", "zugewiesen", "in_arbeit", "blockiert", "unzureichend"];
-
 /** Applique les filtres du panneau. `wahl` = { meine, ueberfaellig,
  *  blockiert, zu_pruefen, baustelle, verantwortlich, suche }. Un filtre
  *  absent ne filtre rien ; aucun ne se combine par surprise. */
 export function aufgabenFiltern(todos, wahl = {}, { rolle = "", id = "", now = new Date() } = {}) {
-  const jetzt = now instanceof Date ? now.getTime() : new Date(now).getTime();
+  const jetzt = now instanceof Date ? now : new Date(now);
   // UN FILTRE DE TEXTE NE LIT QUE DU TEXTE. Un booléen qui arriverait ici —
   // une bascule d'écran branchée par erreur sur « chantier » — chercherait
   // les tâches dont le chantier contient « true », et la liste se viderait
@@ -461,10 +490,14 @@ export function aufgabenFiltern(todos, wahl = {}, { rolle = "", id = "", now = n
     if (!t) return false;
     if (wahl.meine && !((rolle && t.besitzerRolle === rolle) || (id && t.besitzerId === id)))
       return false;
-    if (wahl.ueberfaellig) {
-      const frist = massgeblicheFrist(t);
-      if (!frist || !OFFEN.includes(t.status) || new Date(frist).getTime() >= jetzt) return false;
-    }
+    // BUGS-947 S193-2 — ce filtre comparait l'horodatage de l'echeance a
+    // l'instant present. Une echeance nee d'un champ date dort en minuit UTC,
+    // donc 02:00 a Berlin : la bascule « uberfallig » ramassait des taches
+    // dues LE JOUR MEME des 02:01. Le retard a une seule autorite dans la
+    // maison, `istUeberfaellig` (koordination/logic.js), et elle compare des
+    // jours de Berlin. On l'appelle au lieu de re-ecrire la regle ici — une
+    // seconde definition du retard divergerait de la premiere.
+    if (wahl.ueberfaellig && !istUeberfaellig(t, jetzt)) return false;
     if (wahl.blockiert && t.status !== "blockiert") return false;
     if (wahl.zu_pruefen && t.status !== "erledigt") return false;
     if (bau && !text(t.baustelle).toLowerCase().includes(bau)) return false;

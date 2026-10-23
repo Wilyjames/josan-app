@@ -113,7 +113,17 @@ describe("R12 — ce qui tient (mesure de protection)", () => {
     expect(WAECHTER).toContain('f.status === "stillgelegt"');
   });
 
+  // BUGS-947 S137-2 / S137-1 : la cle porte maintenant la DATE et l ETAT, pas
+  // le seul etage. Un TÜV perime rend `stufe` 7 — la MEME cle que l etage
+  // « moins d une semaine » : la cloche critique « TÜV ist ABGELAUFEN » ne
+  // partait donc jamais dans une session qui avait deja vu l etage 7. Et sans
+  // la date, une TÜV repoussee puis echue a nouveau ne donnait rien de neuf.
+  // Ce que la clause garde est intact : l id est DETERMINISTE (il se derive du
+  // vehicule et de son etat, jamais d un aleatoire ou d une horloge), donc la
+  // cloche remplace au lieu d empiler.
   it("⑨ SAIN — les ids sont deterministes : la cloche remplace, elle n'empile pas", () => {
-    expect(WAECHTER).toContain("`fz-tuev:${f.id}:${stufe}`");
+    expect(WAECHTER).toContain("`fz-tuev:${f.id}:${f.tuevBis || \"-\"}:${abgelaufen ? \"abgelaufen\" : stufe}`");
+    expect(WAECHTER, "aucune part d aleatoire ni d horloge dans la cle")
+      .not.toMatch(/const key = [^;]*(Math\.random|Date\.now|new Date\(\))/);
   });
 });

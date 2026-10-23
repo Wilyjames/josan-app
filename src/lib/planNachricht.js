@@ -12,8 +12,13 @@
 //  La fonction est déplacée ici À L'IDENTIQUE (même sortie, caractère pour
 //  caractère) pour pouvoir être testée.
 // ============================================================
-import { DAYS, dayDate, revDate, isoWeek } from "./dates.js";
-import { fmtH, gleicherName, namensSchluessel } from "./format.js";
+import { DAYS, dayDate, revDate, isoWeek, isoDay } from "./dates.js";
+import { fmtH, gleicherName, namensSchluessel, clean } from "./format.js";
+// 21.10.2026 : le statut du matériel du jour se lit par la chaîne du
+// Schicht-Detail et du Leistungsnachweis, jamais recopiée ici.
+import { materialAusPlan, nachweisMaterial, artikelAusName, planStatusSchluessel } from "./nachweis.js";
+import { materialStatusAmTag, istAmTag, OHNE_STATUS } from "./lnwMaterial.js";
+import { matAnzeige } from "./atws.js";
 import { maByName } from "./lohn.js";
 // DÉFAUT n°270 : la question « cette Schicht a-t-elle encore lieu ? » a UN
 // seul juge dans cette application — `niemandVorOrt` — et neuf modules le
@@ -28,6 +33,9 @@ import { KONTAKT_LABEL, EINWEISUNG_LABEL } from "../modules/einsatzsteuerung/zus
 // ne doit porter le lien qu'UNE fois, sur sa propre ligne, et jamais encodé
 // dans une autre URL.
 import { treffpunktTeile, treffpunktRoute } from "./treffpunkt.js";
+// 21.10.2026, Wortlaut 552 : qui reçoit la Schicht entière se juge par sa
+// fonction, à un seul endroit de la maison.
+import { volleSchichtInfo, funktionAnzeige } from "./funktionen.js";
 import { tt, ttFor } from "../i18n.js";
 
 // ============================================================
@@ -93,6 +101,216 @@ export function tagDatum(monday, d) {
 // ============================================================
 const telVon = (sd, n) => { const tm = maByName(sd, n); return (tm && tm.tel) || ""; };
 
+// ============================================================
+//  21.10.2026 — LE MATÉRIEL DU JOUR DIT SON STATUT ET SON UNITÉ.
+//
+//  Wilfrid, mot pour mot : « le statut du materiel devrait egalement sortir
+//  dans le planning des mitarbeiter.. si c est vorhalten usw...je pense que
+//  dans schchtdetail le einsatzleiter mets cet info...et le statut du
+//  material doit sortir sur le schicht info du mitarbeiter..et aussi le
+//  einheit ( stück , meter ..box pour atws usw..) ».
+//
+//  LE STATUT est celui que le Schicht-Detail et le Leistungsnachweis
+//  montrent : Aufbau, Vorhaltung, Abbau, Aufbau und Abbau. Posé par
+//  l'Einsatzleitung pour ce jour (`planStatus` du Nachweis du Kasten), il
+//  prime ; sinon il se déduit de la période de la ligne sur le chantier
+//  (premier jour Aufbau, jours d'entre Vorhaltung, dernier jour Abbau). La
+//  lecture est LA MÊME chaîne que l'écran (`materialAusPlan` sur toutes les
+//  semaines du chantier, `nachweisMaterial`, `materialStatusAmTag`) : deux
+//  lectures diraient deux statuts du même matériel le même jour.
+//
+//  SANS LES SEMAINES DU CHANTIER, seul le statut POSÉ se dit. La déduction a
+//  besoin de toutes les semaines : lue sur une seule, un matériel qui reste
+//  depuis la semaine passée se lirait « Aufbau » le lundi, un fait inventé.
+//
+//  L'UNITÉ est celle de la ligne du Kasten, et les Box d'un ATWS, par la
+//  porte de la maison (`matAnzeige` : « 130 m · 4 Box »).
+// ============================================================
+const matStatusCache = new WeakMap();
+/** Le statut du jour d'une ligne de matériel du Kasten `blk`, ou "". */
+export function materialStatusDesTages(blk, mm, datumIso, wochen = null) {
+  if (!blk || !mm || !datumIso) return "";
+  let zeilen = matStatusCache.get(blk);
+  if (!zeilen || zeilen.wochen !== wochen) {
+    const titel = clean((blk.titles || []).find(Boolean)).toLowerCase();
+    const tage = !Array.isArray(wochen) ? [] : wochen.flatMap((w) => ((w && w.blocks) || [])
+      .filter((x) => x && titel && clean((x.titles || []).find(Boolean)).toLowerCase() === titel)
+      .flatMap((x) => (x.days || []).map((_, d) => ({ datum: isoDay(dayDate(w.monday, d)),
+        mat: (x.mat || []).filter((m) => (+(m.tag ?? 0)) === d) }))));
+    zeilen = { wochen, liste: nachweisMaterial(blk.nachweis || null, materialAusPlan(tage)) };
+    matStatusCache.set(blk, zeilen);
+  }
+  const k = planStatusSchluessel(artikelAusName(mm.name, mm.artikelId) || clean(mm.name));
+  if (!Array.isArray(wochen)) {
+    // Le statut POSÉ seulement : celui de la ligne du plan, sinon celui d'une
+    // ligne saisie au Schicht-Detail avant le 01.10 pour le même article.
+    const ps = (blk.nachweis && blk.nachweis.planStatus && blk.nachweis.planStatus[k]) || {};
+    const alt = zeilen.liste.find((x) => planStatusSchluessel(x.artikel) === k && x.statusProTag && x.statusProTag[datumIso]);
+    const gesetzt = ps[datumIso] || (alt ? alt.statusProTag[datumIso] : "");
+    return gesetzt && gesetzt !== OHNE_STATUS ? gesetzt : "";
+  }
+  const z = zeilen.liste.find((x) => planStatusSchluessel(x.artikel) === k && istAmTag(x, datumIso));
+  return z ? (materialStatusAmTag(z, datumIso) || "") : "";
+}
+
+// ============================================================
+//  21.10.2026 — WORTLAUT 552 : CE QUE LA SCHICHT DIT, ET À QUI.
+//
+//  Wilfrid, mot pour mot : « dans l info du schicht que le mitarbeiter
+//  recoit dans son app ..tu dois ajouter le materiel planifier pour le
+//  baustelle. ce n est que le Sakra , le SAS , et le Büp qui recoit tout les
+//  infos avec les ansprechpartner et tout les autres infos. mais tout les
+//  autres fonctions ne recois que sa fonctions dans le baustelle avec juste
+//  les noms des collegues ( et leur fnction) biensur en signifiant tjrs qui
+//  est le sakra, treffpunkt et materiel du schicht. chaque schichtdoit tjrs
+//  souligner qui a la voiture ».
+//
+//  UNE SCHICHT, UN FABRICANT. Le texte WhatsApp, l'image du plan et la
+//  carte de l'onglet Plan du Mitarbeiter lisent ce même modèle : la carte de
+//  l'app ne recompose plus son équipe de son côté, sinon l'app et le
+//  téléphone diraient deux choses du même jour.
+//
+//  CE QUE TOUT LE MONDE REÇOIT : le jour, la Baustelle, l'heure, SA fonction,
+//  le Treffpunkt et sa route (sans Treffpunkt, la route mène à l'adresse du
+//  chantier sans l'écrire : celui qui doit s'y rendre doit pouvoir y aller),
+//  le Sakra avec son numéro, l'équipe (nom et fonction de chacun,
+//  le Sakra et le conducteur marqués), le véhicule, le matériel, et l'état de
+//  la Schicht (kritisch, réponse attendue). Le KRITISCH reste chez tous :
+//  c'est un avertissement de sécurité sur la Schicht elle-même, pas une
+//  information de chantier.
+//
+//  CE QUE SEULS LE SAKRA, LE SAS ET LE BÜP REÇOIVENT (`volleSchichtInfo`) :
+//  le client et l'A-Nr., l'adresse, l'Ansprechpartner, les contacts du
+//  Zusatz, l'Einweisung, la Betra, le SiPla, les Unterlagen, l'Art der
+//  Arbeit, le Hinweis de la Dispo, les consignes et les remarques, et les
+//  numéros des collègues. « juste les noms des collegues » : les autres
+//  lisent des noms, pas des numéros.
+//
+//  LE NUMÉRO DU SAKRA RESTE CHEZ TOUS, et c'est une décision (21.10.2026,
+//  tranchée selon la recommandation, réversible en une ligne) : la dictée
+//  restreint les COLLÈGUES aux noms, et nomme le Sakra à part (« en
+//  signifiant tjrs qui est le sakra ») ; le Sakra est celui que l'homme doit
+//  joindre sur le chantier, et le scénario 13 de la maison le garantit déjà
+//  (« Bernd sait qui est Sakra … et peut la joindre »).
+//
+//  LE VÉHICULE SE DIT TOUJOURS. Avant, une Schicht sans personne en voiture
+//  ne portait aucune ligne, et un homme qui conduisait ne lisait pas qui
+//  d'autre avait une voiture. `fahrzeug` est désormais toujours là : `du`
+//  (il conduit), `mit` (les autres qui ont la voiture), `keins` (personne
+//  n'est marqué avec une voiture dans le Kasten).
+// ============================================================
+/** Le modèle d'UNE Schicht pour celui qui la reçoit (`name`).
+ *  `eins` = weekEinsaetze(week), toute la semaine ; `datum` et `nr` sont ceux
+ *  de l'appelant (le texte numérote deux Einsätze le même jour). */
+export function schichtModell(e, { week, eins = [], name, sd, wi, hinweise, datum = "", nr = null, statusVon = null, wochen = null } = {}) {
+  const d = e.tag;
+  const tagIso = week && week.monday ? isoDay(dayDate(week.monday, d)) : "";
+  const blk = (week && week.blocks && week.blocks[e.block]) || {};
+  // Ses cellules à LUI sur ce Kasten ce jour-là. La maison compte deux lignes
+  // du même homme sur la même Schicht comme UNE présence (clause 311) : vu à
+  // l'écran le 21.10, une carte « 200 HELFER » disait « Ohne Fahrzeug » à
+  // l'homme qui conduisait sous sa seconde ligne « 300 SAS ». Le véhicule et
+  // le droit à tout se lisent donc sur toutes ses cellules du jour.
+  const eigene = [e, ...eins.filter((x) => x !== e && x.block === e.block && x.tag === d && gleicherName(x.name, name))];
+  const voll = eigene.some((x) => volleSchichtInfo(x.funktion, x.zweitfunktion));
+  const basis = { tag: d, datum, nr, baustelle: e.baustelle };
+  // n°270 : personne ne va sur le chantier — donc AUCUNE consigne. Pas
+  // d'horaire, pas de Treffpunkt, pas de route, pas d'équipe à coordonner,
+  // pas de matériel à emporter. Le jour est nommé, avec son statut, et il
+  // s'arrête là. `voll` voyage quand même : la carte de l'app garde le
+  // Hinweis de la Dispo pour Sakra, SAS et BÜP, même sur un jour annulé.
+  if (!findetStatt(e))
+    return { ...basis, voll, ausfall: (e.wirk && e.wirk.label) || e.status || "Ausfall" };
+  const sak = sakraOf(week, e.block, e.tag, sd, eins);
+  const nurVoll = (wert) => (voll ? wert : "");
+  // 12.10.2026 — Wilfrid : « notifie également la fonction de chaque
+  // Mitarbeiter qui accompagnera celui qui travaille à son chantier ». La
+  // fonction est celle de SA cellule ce jour-là, la première vue par nom.
+  // DEFAUT S077-3 — LE MEME HOMME DEUX FOIS DANS L'EQUIPE, ET LUI-MEME
+  // PARMI SES PROPRES CHAUFFEURS.
+  //
+  // `teamFunktion` et `drivers` se tenaient sur le nom BRUT de la cellule.
+  // « Hans Müller » et « hans müller » — une espace en trop, une casse
+  // differente, et c'est la saisie courante de deux ecrans differents —
+  // etaient deux personnes : l'homme apparaissait DEUX fois dans
+  // « 👥 Team », et l'exclusion `!gleicherName(x.name, name)` ne tombait
+  // que sur la graphie exacte, donc le destinataire pouvait se lire
+  // lui-meme dans son equipe. C'est la loi n°321 de cette maison : la clef
+  // d'un nom se fabrique a UN seul endroit, `namensSchluessel`.
+  //
+  // `drivers` n'etait de plus JAMAIS filtre du destinataire : quand il
+  // conduit, la branche `du: true` prend la main et le cachait — mais sous
+  // une variante de graphie, `x.auto` le remettait dans « avec … ». Il
+  // lisait « 🚗 Fahrgemeinschaft: mit <lui-meme> ».
+  //
+  // Le nom AFFICHE reste celui de la cellule : la clef sert a reconnaitre,
+  // pas a reecrire. La premiere graphie vue garde la main, comme avant.
+  // 21.10.2026 (Wortlaut 552) : la voiture se lit sur TOUTES les cellules de
+  // l'homme ce jour-là sur ce Kasten, pas seulement sur la première vue.
+  const teamFunktion = new Map();
+  for (const x of eins) {
+    if (x.block !== e.block || x.tag !== d || gleicherName(x.name, name)) continue;
+    const k = namensSchluessel(x.name);
+    if (!teamFunktion.has(k))
+      teamFunktion.set(k, { name: x.name, funktion: x.funktion || "", zweitfunktion: x.zweitfunktion || "",
+        sakra: !!sak && gleicherName(x.name, sak.name), auto: false });
+    if (x.auto) teamFunktion.get(k).auto = true;
+  }
+  const team = [...teamFunktion.values()];
+  const drivers = team.filter((p) => p.auto).map((p) => p.name);
+  // « toutes les infos autour de la Schicht » : le Zusatz du jour (contacts,
+  // Einweisung, Betra, SiPla, consignes), tel que le Kasten le garde.
+  const z = ((blk.days || [])[d] || {}).z || {};
+  return {
+    ...basis, ausfall: null, voll,
+    funktion: e.funktion, zweitfunktion: e.zweitfunktion || "", uhrzeit: e.uhrzeit || "",
+    kunde: nurVoll(e.kunde || ""), anr: nurVoll(e.anr || ""),
+    // A4 (Wilfrid 23.10, 04 h 43 / CONSIGNES:276) : « sur la fiche d'info de
+    // CHAQUE mitarbeiter » — donc sans `nurVoll`, le Helfer les lit aussi.
+    sap: e.sap || "", shareId: e.shareId || "",
+    addr: nurVoll(blk.addr || ""),
+    // n°64 : le texte du Treffpunkt d'un côté, le lien de l'autre — et une
+    // seule fois. Avant : l'URL complète en clair PUIS la même URL encodée
+    // dans un `maps/dir/…`, soit deux lignes illisibles dont une morte.
+    treffpunkt: treffpunktTeile(e.tp).text || "",
+    route: treffpunktRoute(e.tp, blk.addr) || "",
+    ap: nurVoll(e.ap || ""),
+    sakra: sak ? { du: gleicherName(sak.name, name), name: sak.name, tel: sak.tel || "", funktion: sak.funktion } : null,
+    team: team.map((p) => ({ name: p.name, tel: nurVoll(telVon(sd, p.name)), funktion: p.funktion,
+      zweitfunktion: p.zweitfunktion, sakra: p.sakra, auto: p.auto })),
+    fahrzeug: { du: eigene.some((x) => !!x.auto), mit: drivers.map((n) => ({ name: n, tel: nurVoll(telVon(sd, n)) })),
+      keins: !eigene.some((x) => !!x.auto) && !drivers.length },
+    // 21.10.2026 : l'unité, les Box d'un ATWS et le statut du jour voyagent
+    // avec chaque ligne (voir `materialStatusDesTages`).
+    material: (blk.mat || []).filter((mm) => +mm.tag === d)
+      .map((mm) => ({ name: mm.name, menge: mm.menge || "", einheit: mm.einheit || "",
+        ...(mm.artikelId ? { artikelId: mm.artikelId } : {}), ...(mm.boxen != null ? { boxen: mm.boxen } : {}),
+        tagesStatus: materialStatusDesTages(blk, mm, tagIso, wochen), standort: mm.standort || "" })),
+    kritisch: !!e.kritisch,
+    hinweis: nurVoll((hinweise && hinweise[`${wi}_${e.block}`]) || ""),
+    artDerArbeit: nurVoll(z.artDerArbeit || ""), betra: nurVoll(z.betra || ""), sipla: nurVoll(z.sipla || ""),
+    unterlagen: nurVoll(z.unterlagen || ""),
+    kontakte: !voll ? [] : (z.kontakte || []).map((k) => ({ art: KONTAKT_LABEL[k.art] || "Kontakt",
+      name: k.name || k.roh || "", tel: k.tel || "", ort: k.ort || "", zeit: k.zeit || "" })),
+    einweisung: voll && z.einweisung && (z.einweisung.pflicht || z.einweisung.status || z.einweisung.zeit)
+      ? { pflicht: !!z.einweisung.pflicht, status: EINWEISUNG_LABEL[z.einweisung.status] || "",
+        zeit: z.einweisung.zeit || "" } : null,
+    zusatzHinweise: !voll ? [] : (z.hinweise || []).map((h) => ({ text: h.text || h.roh || "", kritisch: !!h.kritisch }))
+      .filter((h) => h.text),
+    bemerkungen: !voll ? [] : (z.bemerkungen || []).map((b) => b.text || b.roh || "").filter(Boolean),
+    // 06.10.2026 — LE JOUR DIT S'IL ATTEND ENCORE UNE RÉPONSE.
+    // Le pied du message demande une confirmation pour la semaine ENTIÈRE,
+    // depuis toujours. Mais le Wortlaut du 24.07 veut que le Mitarbeiter
+    // accepte « de facon individeul », et le tri-état le permet déjà : trois
+    // jours confirmés, deux en attente, c'est l'état normal du jeudi. Le
+    // document ne nommait pas lesquels — il redemandait tout, ou rien.
+    // `unbestaetigt` est posé par la porte (`weekEinsaetze`), une seule fois,
+    // pour toute la maison : on le LIT, on ne le recalcule pas.
+    unbestaetigt: !!e.unbestaetigt,
+    antwort: statusVon ? (statusVon(e) || "offen") : null,
+  };
+}
+
 /** Ce que le plan de la semaine d'UN Mitarbeiter dit, jour par jour.
  *  Les mêmes règles que le texte : n°320 (les noms se comparent), n°270 (un
  *  jour annulé est nommé, sans consigne), n°64 (Treffpunkt texte et lien
@@ -116,69 +334,8 @@ export function planModell(name, week, eins, wi, hinweise, sd, opts = {}) {
     const dayE = mine.filter((e) => e.tag === d);
     if (!dayE.length) continue;
     const datum = tagDatum(week.monday, d);
-    const einsaetze = dayE.map((e, i) => {
-      const blk = week.blocks[e.block] || {};
-      const basis = { tag: d, datum, nr: dayE.length > 1 ? i + 1 : null, baustelle: e.baustelle };
-      // n°270 : personne ne va sur le chantier — donc AUCUNE consigne. Pas
-      // d'horaire, pas de Treffpunkt, pas de route, pas d'équipe à coordonner,
-      // pas de matériel à emporter. Le jour est nommé, avec son statut, et il
-      // s'arrête là.
-      if (!findetStatt(e))
-        return { ...basis, ausfall: (e.wirk && e.wirk.label) || e.status || "Ausfall" };
-      const sak = sakraOf(week, e.block, e.tag, sd, eins);
-      // 12.10.2026 — Wilfrid : « notifie également la fonction de chaque
-      // Mitarbeiter qui accompagnera celui qui travaille à son chantier ». La
-      // fonction est celle de SA cellule ce jour-là, la première vue par nom.
-      const teamFunktion = new Map();
-      for (const x of eins)
-        if (x.block === e.block && x.tag === d && !gleicherName(x.name, name) && !teamFunktion.has(x.name))
-          teamFunktion.set(x.name, x.funktion || "");
-      const team = [...teamFunktion.keys()];
-      const drivers = [...new Set(eins.filter((x) => x.block === e.block && x.tag === d && x.auto).map((x) => x.name))];
-      // « toutes les infos autour de la Schicht » : le Zusatz du jour (contacts,
-      // Einweisung, Betra, SiPla, consignes), tel que le Kasten le garde.
-      const z = ((blk.days || [])[d] || {}).z || {};
-      return {
-        ...basis, ausfall: null,
-        funktion: e.funktion, zweitfunktion: e.zweitfunktion || "", uhrzeit: e.uhrzeit || "",
-        kunde: e.kunde || "", anr: e.anr || "",
-        addr: blk.addr || "",
-        // n°64 : le texte du Treffpunkt d'un côté, le lien de l'autre — et une
-        // seule fois. Avant : l'URL complète en clair PUIS la même URL encodée
-        // dans un `maps/dir/…`, soit deux lignes illisibles dont une morte.
-        treffpunkt: treffpunktTeile(e.tp).text || "",
-        route: treffpunktRoute(e.tp, blk.addr) || "",
-        ap: e.ap || "",
-        sakra: sak ? { du: gleicherName(sak.name, name), name: sak.name, tel: sak.tel || "", funktion: sak.funktion } : null,
-        team: team.map((n) => ({ name: n, tel: telVon(sd, n), funktion: teamFunktion.get(n) || "" })),
-        fahrzeug: e.auto ? { du: true, mit: [] }
-          : drivers.length ? { du: false, mit: drivers.map((n) => ({ name: n, tel: telVon(sd, n) })) } : null,
-        material: (blk.mat || []).filter((mm) => +mm.tag === d)
-          .map((mm) => ({ name: mm.name, menge: mm.menge || "", standort: mm.standort || "" })),
-        kritisch: !!e.kritisch,
-        hinweis: (hinweise && hinweise[`${wi}_${e.block}`]) || "",
-        artDerArbeit: z.artDerArbeit || "", betra: z.betra || "", sipla: z.sipla || "",
-        unterlagen: z.unterlagen || "",
-        kontakte: (z.kontakte || []).map((k) => ({ art: KONTAKT_LABEL[k.art] || "Kontakt",
-          name: k.name || k.roh || "", tel: k.tel || "", ort: k.ort || "", zeit: k.zeit || "" })),
-        einweisung: z.einweisung && (z.einweisung.pflicht || z.einweisung.status || z.einweisung.zeit)
-          ? { pflicht: !!z.einweisung.pflicht, status: EINWEISUNG_LABEL[z.einweisung.status] || "",
-            zeit: z.einweisung.zeit || "" } : null,
-        zusatzHinweise: (z.hinweise || []).map((h) => ({ text: h.text || h.roh || "", kritisch: !!h.kritisch }))
-          .filter((h) => h.text),
-        bemerkungen: (z.bemerkungen || []).map((b) => b.text || b.roh || "").filter(Boolean),
-        // 06.10.2026 — LE JOUR DIT S'IL ATTEND ENCORE UNE RÉPONSE.
-        // Le pied du message demande une confirmation pour la semaine ENTIÈRE,
-        // depuis toujours. Mais le Wortlaut du 24.07 veut que le Mitarbeiter
-        // accepte « de facon individeul », et le tri-état le permet déjà : trois
-        // jours confirmés, deux en attente, c'est l'état normal du jeudi. Le
-        // document ne nommait pas lesquels — il redemandait tout, ou rien.
-        // `unbestaetigt` est posé par la porte (`weekEinsaetze`), une seule fois,
-        // pour toute la maison : on le LIT, on ne le recalcule pas.
-        unbestaetigt: !!e.unbestaetigt,
-        antwort: opts.statusVon ? (opts.statusVon(e) || "offen") : null,
-      };
-    });
+    const einsaetze = dayE.map((e, i) => schichtModell(e, { week, eins, name, sd, wi, hinweise,
+      datum, nr: dayE.length > 1 ? i + 1 : null, statusVon: opts.statusVon, wochen: opts.wochen || null }));
     tage.push({ tag: d, datum, einsaetze });
   }
   return { name, kw: String(kw).padStart(2, "0"), woche: week.tag,
@@ -187,16 +344,43 @@ export function planModell(name, week, eins, wi, hinweise, sd, opts = {}) {
 }
 
 const mitTel = (p) => (p.tel ? `${p.name} (+${p.tel})` : p.name);
-/** Un coéquipier : son nom, SA fonction, son numéro. */
-export const teamText = (p) => {
-  const mehr = [p.funktion, p.tel ? `+${p.tel}` : ""].filter(Boolean).join(" · ");
-  return mehr ? `${p.name} (${mehr})` : p.name;
+/** Un coéquipier : son nom, ses marques (⭐ le Sakra, 🚗 la voiture), SA
+ *  fonction (les deux d'une paire), son numéro quand le lecteur y a droit.
+ *  `{ marken: false }` pour l'image du plan, qui ne porte aucune émoticône
+ *  (le canvas ne les dessine pas) : elle dit le Sakra et la voiture dans
+ *  leurs propres rubriques. Un objet et non un booléen : `liste.map(teamText)`
+ *  passe l'indice en second, et l'indice 0 aurait éteint les marques. */
+export const teamText = (p, { marken: mitMarken = true } = {}) => {
+  const mehr = [funktionAnzeige(p.funktion, p.zweitfunktion), p.tel ? `+${p.tel}` : ""].filter(Boolean).join(" · ");
+  const marken = mitMarken ? `${p.sakra ? " ⭐" : ""}${p.auto ? " 🚗" : ""}` : "";
+  return mehr ? `${p.name}${marken} (${mehr})` : `${p.name}${marken}`;
+};
+/** 21.10.2026 (Wortlaut 552) : la ligne du véhicule, toujours. Elle dit qui a
+ *  la voiture : lui, les autres, ou personne. Les mots sont ceux d'avant
+ *  (« Du fährst », « Fahrgemeinschaft »), le cas « personne » prend celui du
+ *  Kasten (« Ohne Fahrzeug »), déjà traduit dans les cinq langues. */
+export const fahrzeugText = (f, T = tt) => {
+  if (!f) return "";
+  if (f.du) return `🚗 Fahrzeug: Du fährst (Auto) — bitte Fahrgemeinschaft koordinieren${f.mit.length ? ` · ${T("mit Auto")}: ${f.mit.map(mitTel).join(", ")}` : ""}`;
+  if (f.mit.length) return `🚗 Fahrgemeinschaft: mit ${f.mit.map(mitTel).join(", ")}`;
+  return `🚗 ${T("Ohne Fahrzeug")}`;
 };
 /** Un contact du Zusatz : sorte, nom, numéro, lieu, heure. */
 export const kontaktText = (k) => [k.name, k.tel, k.ort, k.zeit].filter(Boolean).join(" · ");
 /** L'Einweisung du jour : due ou non, son état, son heure. */
 export const einweisungText = (w) => [w.pflicht ? "Pflicht" : "", w.status, w.zeit].filter(Boolean).join(" · ");
-const materialText = (mm) => `${mm.name}${mm.menge ? ` ×${mm.menge}` : ""}${mm.standort ? ` (${mm.standort})` : ""}`;
+/** Une ligne de matériel : nom, quantité avec son unité (et les Box d'un
+ *  ATWS), statut du jour, lieu : « Warnkegel 3 Stück, Vorhaltung (LKW 7) ».
+ *  Sans unité, la quantité garde son écriture d'avant (« ×3 »). `T` traduit
+ *  le mot « Box » et le statut pour le lecteur ; un appelant qui passe la
+ *  fonction à `.map` donne un indice en second, d'où la garde. */
+export const materialText = (mm, T) => {
+  const t = typeof T === "function" ? T : (s) => s;
+  const anzeige = matAnzeige(mm, { boxWort: t("Box") });
+  const menge = !anzeige ? "" : (clean(mm.einheit) ? ` ${anzeige}` : ` ×${anzeige}`);
+  const status = mm.tagesStatus ? `, ${t(mm.tagesStatus)}` : "";
+  return `${mm.name}${menge}${status}${mm.standort ? ` (${mm.standort})` : ""}`;
+};
 
 /** Message complet du plan hebdomadaire d'UN Mitarbeiter.
  *  `eins` = weekEinsaetze(week) ; `wi` = index de la semaine (clé des Hinweise).
@@ -205,7 +389,7 @@ const materialText = (mm) => `${mm.name}${mm.menge ? ` ×${mm.menge}` : ""}${mm.
  *  deux fabricants de ce texte, c'est deux documents qui divergent). */
 export function planNachricht(name, week, eins, wi, hinweise, sd, opts = {}) {
   const T = macheT(opts.sprache);
-  const P = planModell(name, week, eins, wi, hinweise, sd);
+  const P = planModell(name, week, eins, wi, hinweise, sd, { wochen: opts.wochen || null });
   let msg = opts.kopf != null ? opts.kopf
     : `*JOSAN-BAHNBETRIEB · Einsatzplan KW ${P.kw}*\n_${week.tag}_\n*Mitarbeiter:* ${name}\n\n`;
   msg += `*Deine Woche im Überblick:* ${P.anzahl} Einsätze · ${P.stunden} h netto`;
@@ -236,9 +420,8 @@ export function planNachricht(name, week, eins, wi, hinweise, sd, opts = {}) {
           : `⭐ Sakra: ${e.sakra.name}${e.sakra.tel ? ` (+${e.sakra.tel})` : ""}`);
       }
       if (e.team.length) L.push(`👥 Team: ${e.team.map(teamText).join(", ")}`);
-      if (e.fahrzeug && e.fahrzeug.du) L.push("🚗 Fahrzeug: Du fährst (Auto) — bitte Fahrgemeinschaft koordinieren");
-      else if (e.fahrzeug) L.push(`🚗 Fahrgemeinschaft: mit ${e.fahrzeug.mit.map(mitTel).join(", ")}`);
-      if (e.material.length) L.push(`🧰 Material: ${e.material.map(materialText).join(" · ")}`);
+      L.push(fahrzeugText(e.fahrzeug, T));
+      if (e.material.length) L.push(`🧰 Material: ${e.material.map((mm) => materialText(mm, T)).join("; ")}`);
       if (e.einweisung) L.push(`🎓 Einweisung: ${einweisungText(e.einweisung)}`);
       if (e.betra) L.push(`📑 Betra: ${e.betra}`);
       if (e.sipla) L.push(`📐 SiPla: ${e.sipla}`);
@@ -284,7 +467,7 @@ export function planBildBegleittext(name, week, eins, wi, hinweise, sd, opts = {
 // ============================================================
 /** Relance d'UN Mitarbeiter : l'en-tête du rappel + son plan COMPLET.
  *  `wartend` = les Einsätze encore sans réponse (offen/pendeln/geändert). */
-export function planErinnerung({ name, week, eins, wi, hinweise, sd, wartend = [], stufe = 1, sprache = "" }) {
+export function planErinnerung({ name, week, eins, wi, hinweise, sd, wartend = [], stufe = 1, sprache = "", wochen = null }) {
   const T = macheT(sprache);
   const m = revDate(week.monday);
   const kw = m ? isoWeek(m) : "?";
@@ -298,7 +481,7 @@ export function planErinnerung({ name, week, eins, wi, hinweise, sd, wartend = [
   // l'Einsatzleitung cherche un remplaçant. Le dire ici évite que l'homme
   // l'apprenne en voyant sa Schicht partir à quelqu'un d'autre.
   if (stufe >= 3) kopf += `❗ ${T("Eskalation Teamleitung")}\n\n`;
-  return planNachricht(name, week, eins, wi, hinweise, sd, { sprache, kopf,
+  return planNachricht(name, week, eins, wi, hinweise, sd, { sprache, kopf, wochen,
     // La phrase du pied est CELLE DU PLAN, pas une tournure neuve : elle vit
     // déjà dans les cinq langues, et le même geste s'y demande partout du
     // même mot (sans quoi la relance serait allemande pour cinq sixièmes
@@ -330,11 +513,11 @@ export function planEmpfaenger(eins) {
 /** Le bloc TXT « tous les textes » : un message par destinataire, séparés.
  *  Même séparateur que l'écran, pour que le fichier reste lisible tel quel. */
 export const PLAN_TRENNER = "\n\n=========================\n\n";
-export function planNachrichtenAlle(week, eins, wi, hinweise, sd) {
+export function planNachrichtenAlle(week, eins, wi, hinweise, sd, wochen = null) {
   return planEmpfaenger(eins)
     // Ce bloc est fait pour être COLLÉ dans WhatsApp, un message par homme :
     // chacun est donc écrit dans la langue de SA fiche, comme s'il partait
     // seul. Sans la fiche, rien ne change — `spracheVon` rend « ».
-    .map((n) => planNachricht(n, week, eins, wi, hinweise, sd, { sprache: spracheVon(sd, n) }))
+    .map((n) => planNachricht(n, week, eins, wi, hinweise, sd, { sprache: spracheVon(sd, n), wochen }))
     .join(PLAN_TRENNER);
 }

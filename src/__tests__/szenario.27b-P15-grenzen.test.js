@@ -362,7 +362,7 @@ describe("D · LN & Rechnung aux limites", () => {
 // ============================================================
 describe("E · Material aux limites", () => {
   const artikelNeu = (extra = {}) =>
-    materialRepository.inventarSpeichern({ name: "Grenz-Artikel", bestand: 10, kategorie: "ATWS", ...extra });
+    materialRepository.inventarSpeichern({ rolle: "material", name: "Grenz-Artikel", bestand: 10, kategorie: "ATWS", ...extra });
   const ausgabe = (artikelId, extra = {}) => materialRepository.bewegungBuchen({
     artikelId, typ: "ausgabe", baustelle: "Speyer Bf", menge: 3,
     wer: "Material", empfaenger: ANNA.name, empfaengerId: ANNA.id, uebergabeArt: "depot", ...extra });
@@ -373,10 +373,10 @@ describe("E · Material aux limites", () => {
   it("E2 · le storno quand PLUS RIEN n'est dehors échoue avec son motif", async () => {
     const a = await artikelNeu();
     const bew = await ausgabe(a.id);
-    await materialRepository.ausgabeStornieren(bew.id, "Material", "einmal");
+    await materialRepository.ausgabeStornieren(bew.id, "Material", "einmal", { rolle: "material" });
     const zweite = await ausgabe(a.id, { baustelle: "Karlsruhe Gbf" });
-    await materialRepository.ausgabeStornieren(zweite.id, "Material", "zwei");
-    await expect(materialRepository.ausgabeStornieren("gibt-es-nicht", "Material", "x")).rejects.toThrow();
+    await materialRepository.ausgabeStornieren(zweite.id, "Material", "zwei", { rolle: "material" });
+    await expect(materialRepository.ausgabeStornieren("gibt-es-nicht", "Material", "x", { rolle: "material" })).rejects.toThrow();
   });
   it("E3 · la Teilannahme à la quantité PLEINE est refusée — c'est un « voll », pas un « teilweise »", async () => {
     const a = await artikelNeu();
@@ -587,17 +587,60 @@ describe("H · Fuhrpark & notifications aux limites", () => {
       await fuhrparkRepository.speichern({ kennzeichen: "GG-" + i, typ: "auto", tuevBis: "2027-01-01" });
     expect((await fuhrparkRepository.uebersicht()).fahrzeuge).toHaveLength(30);
   });
+  // ============================================================
+  //  16.10.2026 · BUGS-947 · JOSAN-V2-018 — H5 NE POUVAIT PAS ECHOUER.
+  //
+  //  `.catch((e) => e)` transforme le rejet en VALEUR, puis la clause
+  //  demandait seulement que cette valeur ne soit pas `undefined`. Autrement
+  //  dit : l'emetteur pouvait planter, la clause restait verte — c'est
+  //  exactement le defaut que la clause pretendait mesurer. Et le titre
+  //  promet deux choses, dont aucune n'etait verifiee : que l'emetteur ne
+  //  plante pas, ET que l'adresse inconnue ne tombe pas dans la cloche de
+  //  quelqu'un au hasard.
+  // ============================================================
   it("H5 · une notification à une ADRESSE INCONNUE ne plante jamais l'émetteur", async () => {
-    const r = await notificationsRepository.sende({ an: "quatsch:xyz", typ: "x", titel: "X", text: "" }).catch((e) => e);
-    expect(r !== undefined).toBe(true);
+    // Sans `.catch` : un rejet FAIT ECHOUER la clause, au lieu d'etre
+    // transforme en valeur qui la rend verte.
+    const r = await notificationsRepository.sende({ an: "quatsch:xyz", typ: "x", titel: "X", text: "" });
+    expect(r && r.id, "l'emetteur rend l'entree qu'il vient de poser").toBeTruthy();
+    expect(r.an, "l'adresse est gardee telle quelle, jamais corrigee en douce").toBe("quatsch:xyz");
+    // Et elle n'est livree a PERSONNE : une adresse que le routage ne
+    // reconnait pas ne doit pas se replier sur une cloche existante.
+    for (const drole of ["lohn", "master", "verwaltung", "einsatzleiter"]) {
+      const l = await notificationsRepository.list({ art: "dispo", drole });
+      expect(l.some((x) => x.id === r.id), `livree au hasard chez ${drole}`).toBe(false);
+    }
+    const chezMa = await notificationsRepository.list({ art: "ma", id: ANNA.id });
+    expect(chezMa.some((x) => x.id === r.id), "livree au hasard chez un Mitarbeiter").toBe(false);
   });
   it("H6 · la cloche d'un destinataire NULL est vide, pas cassée", async () => {
     const l = await notificationsRepository.list(null).catch(() => []);
     expect(Array.isArray(l)).toBe(true);
   });
+  // ============================================================
+  //  16.10.2026 · BUGS-947 · JOSAN-V2-017 — H7 ETAIT TOUJOURS VERTE.
+  //
+  //  `expect(true).toBe(true)` : la seule facon de la faire rougir etait que
+  //  `markGelesen` LEVE. Tout le reste — une entree inventee pour l'id
+  //  inconnu, la cloche entiere passee lue, une autre notification touchee —
+  //  passait sans un mot. « Ne casse rien » est une phrase qui se mesure :
+  //  l'etat d'avant et l'etat d'apres sont le MEME.
+  // ============================================================
   it("H7 · marquer lu un id INCONNU ne casse rien", async () => {
-    await notificationsRepository.markGelesen({ art: "dispo", drole: "lohn" }, "gibt-es-nicht");
-    expect(true).toBe(true);
+    const wer = { art: "dispo", drole: "lohn" };
+    // Une cloche qui porte quelque chose, sinon la clause comparerait deux
+    // listes vides et ne mesurerait rien.
+    await notificationsRepository.sende({ an: "dispo:lohn", typ: "x", titel: "Temoin H7", text: "" });
+    const vorher = await notificationsRepository.list(wer);
+    expect(vorher.length, "le temoin de la mesure est absent").toBeGreaterThan(0);
+    const alsMarke = (l) => l.map((x) => `${x.id}|${x.gelesen_am || ""}`).sort();
+    const vorherMarke = alsMarke(vorher);
+
+    await notificationsRepository.markGelesen(wer, "gibt-es-nicht");
+
+    const nachher = await notificationsRepository.list(wer);
+    expect(nachher.some((x) => x.id === "gibt-es-nicht"), "l'id inconnu a cree une entree").toBe(false);
+    expect(alsMarke(nachher), "la cloche a bouge pour un id qui n'existe pas").toEqual(vorherMarke);
   });
   it("H8 · gruppiere d'une liste VIDE : deux sections vides", () => {
     const g = gruppiere([]);

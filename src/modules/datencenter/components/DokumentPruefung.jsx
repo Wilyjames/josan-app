@@ -74,12 +74,28 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
   // réclamerait un Tankbeleg à un dossier salarié. On ne juge donc que ce
   // qui figure dans la planification.
   const jeBaustelle = useMemo(() => {
-    const gueltig = new Set(baustellen.map((b) => clean(b).toLowerCase()).filter(Boolean));
-    if (!gueltig.size) return [];
+    // 16.10.2026 · BUGS-947 S103-6 — UN CHANTIER ECRIT DE DEUX FACONS FAISAIT
+    // DEUX GROUPES INCOMPLETS. L'appartenance se jugeait deja sur
+    // `b.toLowerCase()` (ci-dessous), mais `orte` etait indexe par
+    // l'ORTHOGRAPHE BRUTE du `bezug` de chaque piece : « Musterstr » et
+    // « musterstr » ouvraient deux entrees, chacune avec une PART des pieces,
+    // donc deux quotas trop bas et deux « nicht vollstaendig » pour un seul
+    // chantier complet. Le quota est ce que cet ecran promet : il se compte
+    // une fois par chantier.
+    // L'index est donc la forme normalisee, et le LIBELLE est le nom que porte
+    // LA PLANIFICATION — elle est l'autorite sur le nom d'un chantier, pas la
+    // piece qui est arrivee la premiere.
+    const nameVon = new Map();
+    for (const b of baustellen) {
+      const k = clean(b).toLowerCase();
+      if (k && !nameVon.has(k)) nameVon.set(k, clean(b));
+    }
+    if (!nameVon.size) return [];
     const orte = new Map();
     for (const d of dokumente) {
-      const b = clean(d.bezug);
-      if (!b || !gueltig.has(b.toLowerCase())) continue;
+      const roh = clean(d.bezug);
+      const b = roh && nameVon.get(roh.toLowerCase());
+      if (!b) continue;
       if (!BAUSTELLEN_KATEGORIEN.has(d.kategorie)) continue;
       if (!orte.has(b)) orte.set(b, []);
       // 03.09.2026 — WILFRID TRANCHE (Q28) : la ligne ne portait QUE le type,

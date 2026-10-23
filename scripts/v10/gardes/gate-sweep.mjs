@@ -189,6 +189,53 @@ export const IDIOM = {
   // objet indexé), et l'ignorer accusait 96 portes rigoureusement
   // idempotentes d'empiler des doublons.
   kennung: /(\buid\s*\(\)|crypto\s*\.\s*randomUUID|clientRequestId|\bid\s*:|findIndex\s*\(|\.id\s*===|\bupsert\b|\[\s*[A-Za-z_$][\w$]*\s*\]|\b[A-Za-z_$][\w$]*Key\s*\(|\bin\s+[A-Za-z_$][\w$]*\b|\.\s*(?:includes|has)\s*\(\s*(?:[A-Za-z_$][\w$]*(?:Id|id)|id)\s*\))/,
+  // ============================================================
+  //  16.10.2026 · BUGS-947 · JOSAN-V2-004 — UNE SIGNATURE N'EST PAS UNE
+  //  IDEMPOTENCE, et `kennung` melangeait les deux.
+  //
+  //  `kennung` ci-dessus accepte `\bid\s*:` — la simple PRESENCE du mot `id:`
+  //  dans le corps — et `uid()` / `randomUUID`. Une porte qui fait
+  //  `[...alt, { id: uid(), … }]` les porte donc TOUS LES DEUX et sortait
+  //  verte, alors qu'elle est l'exemple meme du contraire : rejouee, elle
+  //  fabrique une identite NEUVE et empile un doublon. Mesure de l'audit :
+  //  dix-huit verts IDEMPOTENCE ne reposaient que sur cette signature, et le
+  //  banc en contredit cinquante.
+  //
+  //  LA QUESTION SE DERIVE DU GESTE, pas du vocabulaire : l'ecrit est-il
+  //  ADRESSE ? Une adresse stable, c'est un `upsert`, une case de carte
+  //  (`liste[cle] =`), un `findIndex` suivi d'un remplacement, une clef
+  //  calculee (`…Key(`), ou une verification d'existence avant d'ajouter
+  //  (`.has(id)`, `.includes(id)`, `.id === `). Une identite FABRIQUEE au
+  //  moment d'ecrire (`uid()`, `randomUUID`, `Date.now()`) est l'inverse
+  //  d'une adresse : elle garantit qu'un rejeu ne retombera jamais au meme
+  //  endroit.
+  // ============================================================
+  kennungStabil: /(\bupsert\b|findIndex\s*\(|\.id\s*===|\[\s*[A-Za-z_$][\w$]*(?:\s*\.\s*[A-Za-z_$][\w$]*)*\s*\]\s*[:=][^=]|\b[A-Za-z_$][\w$]*Key\s*\(|\bin\s+[A-Za-z_$][\w$]*\b|\.\s*(?:includes|has|some)\s*\(\s*(?:[A-Za-z_$][\w$]*(?:Id|id)|id)\s*\))/,
+  kennungFrisch: /(\buid\s*\(\s*\)|crypto\s*\.\s*randomUUID|\bDate\s*\.\s*now\s*\(\s*\)|\bclientRequestId\b)/,
+  // ============================================================
+  //  CE QUI SEPARE UNE GARDE DE SECOND CLIC D'UNE GARDE D'EXISTENCE EST SA
+  //  POLARITE, et rien d'autre.
+  //
+  //  `if (!alt) throw new Error("nicht gefunden")` refuse quand la piece est
+  //  ABSENTE. Au second clic la piece EST la : cette garde laisse passer, et
+  //  elle n'a jamais rien mesure du premier clic. L'audit en a compte cent
+  //  quarante-et-un verts DOUBLE CLICK appuyes sur cette seule forme.
+  //
+  //  `if (schon) return { dokument: schon, wiederholung: true }` arrete quand
+  //  la piece est PRESENTE — c'est exactement le rejeu, reconnu et rendu sans
+  //  rien ecrire (`lib/dokument/ablage.js`, la cle d'idempotence Q-B1 ⑥). De
+  //  meme `if (fuer[leserId]) return` : « ce lecteur l'a-t-il DEJA lu ? ».
+  //
+  //  Le critere n'est donc pas « la condition interroge-t-elle un champ »
+  //  — j'avais d'abord ecrit cela, et le banc Q-B1 l'a refute en rendant
+  //  `entwurfAnlegen` rouge a tort — mais « la condition ne teste-t-elle QUE
+  //  une ABSENCE ». Une absence ne stoppe pas un rejeu ; tout le reste peut.
+  // ============================================================
+  abwesenheitsGarde: /^\s*(?:\}\s*)?if\s*\(\s*!\s*[A-Za-z_$][\w$]*\s*\)|^\s*(?:\}\s*)?if\s*\(\s*[A-Za-z_$][\w$]*\s*(?:<\s*0|===?\s*(?:-\s*1|null|undefined))\s*\)/,
+  // …et ce qui, dans la MEME condition, va au-dela de l'absence : un champ de
+  // la piece relue, une case de carte, une comparaison de valeurs. Une
+  // condition qui fait les deux (`if (!alt || alt.erledigt)`) compte.
+  zustandsGarde: /\bif\s*\([^)]*(?:[A-Za-z_$][\w$]*\s*(?:\.\s*[A-Za-z_$][\w$]*|\[[^\]]+\])|[=!]==\s*(?!\s*(?:-\s*1|null|undefined)\s*\))|\.\s*(?:includes|has|some)\s*\()/,
   // EMPILER, OU REMPLACER. Une porte qui ajoute un élément à une liste
   // (`[...alt, neu]`, `.push(`, `.concat(`) peut créer un doublon : elle doit
   // une adresse stable. Une porte qui réécrit la CLÉ ENTIÈRE (un réglage, un
@@ -196,6 +243,9 @@ export const IDIOM = {
   // rejouer le même geste repose la même valeur au même endroit. Lui demander
   // un identifiant, c'est lui demander de nommer ce qui n'a qu'un exemplaire.
   anhaengen: /\[\s*\.\.\.[A-Za-z_$]|\.push\s*\(|\.concat\s*\(|\.\.\.[A-Za-z_$][\w$]*\s*,\s*[A-Za-z_$][\w$]*\s*\]|\{\s*\.\.\.[A-Za-z_$][\w$]*\s*,\s*\[/,
+  // L'EMPILEMENT ECRIT DEFENSIVEMENT : `[...(x || [])]`. Lu par ⑧ seul, voir
+  // `haeuftAn` — l'elargir a ⑪ fabriquerait dix-sept faux verts (mesure).
+  anhaengenGeklammert: /\[\s*\.\.\.\s*\(/,
   // La trace au journal universel.
   spur: /\b(logEreignis\s*\(|spure\s*\(|[A-Za-z]+Spur\s*\()/,
   // La cloche.
@@ -229,11 +279,23 @@ export const IDIOM = {
   // boucle de `fahrerAusgefallen` — mais il n'efface rien et ne doit aucun
   // motif. `loeschen`, `stornieren`, `verwerfen`, si.
   machtRueckgaengig: /(loesch|entfern|storn|zuruecknehm|zurueckzieh|aufheb|verwerf|widerruf|rueckgaengig|zuruecksetz|abbrech|absag|leeren|trennen|ablehn|abweis)/i,
-  selbstUmkehr: /(setzen|umschalten|wechseln|aendern|bearbeiten|korrigieren|feld|regeln|einstellungen|verschieben|write|sortier|markier|pinn|hinterleg|status)/i,
+  // 18.10.2026 (train 4) — « neuEntscheiden » entre dans la famille : une
+  // porte qui RE-DÉCIDE (akzeptiert ↔ abgelehnt par le même geste, la
+  // première décision gardée dans ersteEntscheidung) se défait d'elle-même,
+  // comme la Schuldfrage. Son vert d'avant venait d'une déclaration
+  // @rueckweg du VOISIN, héritée par la lecture non bornée — mesuré sur
+  // materialRepository.rueckgabeNeuEntscheiden, seule porte de cette forme.
+  selbstUmkehr: /(setzen|umschalten|wechseln|aendern|bearbeiten|korrigieren|feld|regeln|einstellungen|verschieben|write|sortier|markier|pinn|hinterleg|status|neuentscheid)/i,
   // LA PORTE QUI SUIT UN FAIT au lieu d'en créer un : un rapprochement, un
   // rappel, une migration, une vérification. Il n'y a rien à reprendre —
   // le fait vit ailleurs, et c'est LUI qui a son retour.
-  nachlaufend: /(abgleich|pruefen|pruefung|erinner|migrier|aktualisier|nachziehen|kaskade|sicherstellen|zusammenfuehren|vormerken|posteingang|bilanz)/i,
+  //  17.10.2026 (train 4, R1) — « bereinig » entre dans la famille : une
+  //  Bereinigung nettoie ce qu'un evenement a laisse (orphelins d'une
+  //  suppression de chantier), elle ne cree rien qu'il faudrait reprendre —
+  //  exactement la phrase de R3. Une seule porte du registre porte ce mot
+  //  (baustelleCascade.verwaisteBaustellendatenBereinigen), verifie avant
+  //  d'elargir ; le temoin du banc epingle tient la forme.
+  nachlaufend: /(abgleich|pruefen|pruefung|erinner|migrier|aktualisier|nachziehen|kaskade|sicherstellen|zusammenfuehren|vormerken|posteingang|bilanz|bereinig)/i,
   // LE GESTE SYSTÈME : il tourne au démarrage, pour le profil qui se trouve
   // là, et n'appartient à personne. Son nom le dit, sinon la tolérance tombe.
   systemTor: /(migrier|sicherstellen|standard|zusammenfuehren|abgleich|nachziehen|aufraeum|bereinig|indexier|vormerken|kaskade|trennen)/i,
@@ -259,6 +321,68 @@ function jsDateien(wurzel, aus = []) {
 }
 
 const relSrc = (p) => "src/" + p.slice(SRC.length + 1).split("\\").join("/");
+
+// ============================================================
+//  16.10.2026 · BUGS-947 · JOSAN-V2-003 — LE BALAYAGE NE VOYAIT QUE LES .js.
+//
+//  `jsDateien` n'accepte que « .js ». Les ecrans etaient donc invisibles a
+//  TOUT ce que l'outil deduit de la source, et pas seulement a la recherche
+//  de portes : les modules que la cloture du mois gouverne, les predicats de
+//  droit, les validateurs de motif. Un module dont seul l'ecran interroge le
+//  verrou du mois n'etait pas compte comme gouverne par lui, et ses portes
+//  recevaient « ohne » (sans objet) au controle CLOSED MONTH au lieu de la
+//  question.
+//
+//  MESURE DU 16.10, avant d'elargir, pour ne rien supposer : AUCUN fichier
+//  .jsx n'exporte un objet de magasin (`seriellesRepository`, `mitWache`, ou
+//  un objet nu exporte), donc l'elargissement n'ajoute AUCUNE porte — le
+//  compte de 672 ne bouge pas de ce fait. Ce qu'il ajoute est ailleurs :
+//  `src/legacy/App.jsx` interroge le verrou du mois, donc le module `legacy`
+//  entre dans `monatsModuleVon`.
+//
+//  ET CE QUE L'ELARGISSEMENT NE REPARE PAS, on le MESURE au lieu de le taire :
+//  les fichiers qui ECRIVENT sans porter aucune porte (`schreibtOhneTor`
+//  ci-dessous). Ceux-la ne peuvent pas devenir verts ni rouges aux onze
+//  controles — il n'y a pas de porte a interroger — et c'est precisement
+//  pourquoi « 4086 verts » ne disait pas la verite tant que leur nombre
+//  restait hors du rapport. Un compte de rouges est un minorant.
+// ============================================================
+function quellDateien(wurzel, aus = []) {
+  if (!existsSync(wurzel)) return aus;
+  for (const e of readdirSync(wurzel)) {
+    if (e === "__tests__" || e === "node_modules" || e.startsWith(".")) continue;
+    const p = join(wurzel, e);
+    if (statSync(p).isDirectory()) quellDateien(p, aus);
+    else if (e.endsWith(".js") || e.endsWith(".jsx")) aus.push(p);
+  }
+  return aus;
+}
+
+/** LES FICHIERS QUI ECRIVENT SANS PORTER DE PORTE.
+ *
+ *  Une primitive d'ecriture (`sSet`, un `.from(…).insert`, un `.rpc(`) dans un
+ *  fichier qui n'exporte aucun magasin : le balayage n'a rien a interroger, et
+ *  cette ecriture echappe donc aux onze controles. Ce n'est pas un vert, ce
+ *  n'est pas un rouge : c'est une MESURE MANQUANTE, et elle se compte.
+ *
+ *  `--ohne-tor` en donne la liste. Le fichier de demonstration et le semis
+ *  sont ecartes : ils n'ecrivent pas chez le client (lib/storage.js, `sSet`
+ *  rend la main avant le reseau quand DEMO).
+ */
+export function schreibtOhneTor(wurzel = SRC) {
+  const MAGASIN = /export\s+const\s+[A-Za-z_$][\w$]*\s*=\s*(seriellesRepository\s*\(|mitWache\s*\(|\{)/;
+  const DEMO = /(^|\/)(demo|demoWelt[A-Za-z]*|saat)[^/]*$|\/demo\//;
+  const raus = [];
+  for (const p of quellDateien(wurzel)) {
+    const rel = relSrc(p);
+    if (DEMO.test(rel)) continue;
+    const text = readFileSync(p, "utf8");
+    if (!IDIOM.schreibMarke.test(text)) continue;
+    if (MAGASIN.test(text)) continue;
+    raus.push(rel);
+  }
+  return raus.sort();
+}
 
 /** Les écrans : ils n'ont pas de porte, mais ils en APPELLENT (voir ruferVon). */
 function jsxDateien(wurzel, aus = []) {
@@ -362,6 +486,74 @@ function backendTabellen(zeilen) {
   return raus;
 }
 
+/*  ------------------------------------------------------------
+ *  16.10.2026 · BUGS-947 L09 — UN RANG DE DECLARATION NE DECIDE PAS D'UN
+ *  VERDICT.
+ *
+ *  Le plafond des fonctions d'appui etait un COMPTE — `geholt >= 6` —
+ *  applique a des fonctions prises dans l'ordre ou le FICHIER les declare
+ *  (`hilfsFunktionen` balaie de haut en bas). La sixieme entrait dans le
+ *  corpus, la septieme non : le rang d'admission ETAIT le rang de
+ *  declaration.
+ *
+ *  MESURE, sur l'arbre d'integration (1c0908036) :
+ *  `lnManagementRepository.ablehnen` appelle six aides de son fichier.
+ *  `lnIdFuer`, declaree ligne 130, prenait la sixieme place et poussait
+ *  `lnMonatVerriegelt` (ligne 202) au septieme rang : son CORPS sortait du
+ *  corpus, et ④ ne citait plus que l'APPEL (`:491`) au lieu du verrou
+ *  (`:205`). Aucune ligne de la porte n'avait bouge. Sur la porte voisine
+ *  `lnManagementRepository.akzeptieren` le meme deplacement coutait le
+ *  verdict lui-meme : `ohne` M2, verrou intact, surveillance tombee.
+ *  N'importe quel lot peut donc faire tomber ce controle chez un autre sans
+ *  le savoir, en declarant une fonction SANS RAPPORT plus haut dans le meme
+ *  fichier.
+ *
+ *  (Le lot L09, qui a porte ce constat, a ensuite RETIRE ses quatre portes
+ *  comme demonstration : l'ancien instrument les jugeait hors sujet pour une
+ *  autre raison. Il MAINTIENT la classe de risque — « un rang de
+ *  DECLARATION qui decide d'un verdict » — et le temoin du banc, lui, est
+ *  ecrit ici et echoue sur l'ancien instrument : le defaut ne depend pas de
+ *  l'exemple qui l'a fait trouver.)
+ *
+ *  LE PERIMETRE N'EST PAS UN NOMBRE, C'EST LE CODE : les fonctions du MEME
+ *  fichier que la facade APPELLE vraiment. Cet ensemble est ferme et petit —
+ *  mesure sur les 672 portes, 1344 corpus : ONZE au plus, mediane UNE, et le plus gros
+ *  corpus reste a 562 lignes. On les prend donc toutes : « on ne remonte pas
+ *  la maison entiere » reste vrai parce que le CODE ferme l'ensemble, pas
+ *  parce qu'un chiffre le coupe.
+ *
+ *  MESURE DES VERDICTS, les deux arbres, avant/apres :
+ *   · ma base : 2 HORS SUJET -> VERT ;
+ *   · l'arbre des seize lots : 3 HORS SUJET -> VERT, dont
+ *     `lnManagementRepository.akzeptieren` ④ (`ohne` M2 -> `gruen` 205), dont
+ *     le verrou etait intact et la surveillance tombee.
+ *   · AUCUN vert perdu, AUCUN rouge neuf, sur aucun des deux arbres.
+ *
+ *  CE QUI N'EST PAS FAIT ICI, et qui est au rapport : la preuve peut encore
+ *  s'arreter sur un RELAIS — `rechnungRepository.ablehnen` cite
+ *  `rechnungRepository.js:115` (`rechnungKeyVerriegelt`, qui ne fait que
+ *  transmettre) au lieu de `:85`, la ligne du verrou. Traverser le relais a
+ *  ete ECRIT, MESURE et RETIRE : il fabriquait un FAUX VERT
+ *  (`durchfuehrungRepository.setzen` ⑦ passait de `ohne` D2 — la bonne
+ *  reponse, « cette porte POSE une valeur et nomme le second clic » — a un
+ *  vert citant :248, qui est le refus du mois clos et pas une garde de
+ *  second clic). Un faux vert coute plus cher qu'une preuve imprecise.
+ *
+ *  MONTER 6 A 10 AURAIT DEPLACE LA FALAISE SANS L'ENLEVER — le verdict
+ *  serait reste suspendu a un rang. La borne ci-dessous est posee tres
+ *  au-dessus du maximum mesure pour qu'un fichier pathologique ne fasse
+ *  pas remonter la maison entiere, et elle ne doit JAMAIS trancher : le
+ *  balayage publie le point le plus haut atteint (`helferGipfel`) et le
+ *  banc echoue si une porte l'approche. Le jour ou cela arrive, on le LIT
+ *  au lieu de tronquer en silence.
+ *  ------------------------------------------------------------ */
+export const PLAFOND_HELFER = 24;
+
+/** Le point le plus haut atteint par le balayage en cours — remis a zero par
+ *  `balayen`, lu par le banc. Une borne qui tranche est une borne qui decide
+ *  d'un verdict, et c'est exactement ce qu'on vient d'enlever. */
+export const helferGipfel = { hoehe: 0, tor: null, zeile: 0 };
+
 export function korpusVon(methode, zeilen, nz, objekte, funktionen) {
   const eigen = zeilenVon(methode, zeilen, nz);
   const tabellen = backendTabellen(zeilen);
@@ -410,7 +602,8 @@ export function korpusVon(methode, zeilen, nz, objekte, funktionen) {
   }
   let geholt = 0;
   for (const [fnName, fn] of funktionen || []) {
-    if (geholt >= 6) break;                             // on ne remonte pas la maison entière
+    // LA BORNE DE SECURITE, QUI NE DOIT JAMAIS TRANCHER (voir PLAFOND_HELFER).
+    if (geholt >= PLAFOND_HELFER) break;
     if (fnName === methode.name || schonGesehen.has(fnName)) continue;
     if (!new RegExp("\\b" + fnName + "\\s*\\(").test(fassade)) continue;
     if (fn.zeile >= methode.zeile && fn.zeile <= methode.zeile + eigen.length) continue;
@@ -422,6 +615,10 @@ export function korpusVon(methode, zeilen, nz, objekte, funktionen) {
         ...(durch && i === fn.zeile - 1 ? { kopf: true } : {}) });
     segment++;
   }
+  // LE POINT LE PLUS HAUT ATTEINT, pour que la borne se lise au lieu de
+  // trancher en silence : le banc echoue si une porte l'approche.
+  if (geholt > helferGipfel.hoehe)
+    Object.assign(helferGipfel, { hoehe: geholt, tor: methode.name, zeile: methode.zeile });
   return raus;
 }
 
@@ -474,13 +671,29 @@ export function wachenVon(text, zeilen) {
   return raus;
 }
 
-/** `@rueckweg <soeur>` écrit dans les douze lignes au-dessus d'une porte :
- *  la paire que le NOM ne dit pas (`antwort` ↔ `zuruecknehmen`). Elle est
- *  VÉRIFIÉE par le contrôle ⑪ — la sœur doit exister dans le repository. */
+/** `@rueckweg <soeur>` écrit au-dessus d'une porte : la paire que le NOM ne
+ *  dit pas (`antwort` ↔ `zuruecknehmen`). Elle est VÉRIFIÉE par le contrôle
+ *  ⑪ — la sœur doit exister dans le repository.
+ *
+ *  18.10.2026 · train 4 — LA MARQUE NE DÉBORDE PLUS SUR LA PORTE VOISINE.
+ *  La lecture balayait douze lignes SANS BORNE : une pile de transferts d'une
+ *  ligne (`async x(a) { return kv.x(a); },`) héritait de la déclaration du
+ *  voisin du dessus. Mesuré : `@rueckweg bewertungZuruecknehmen`, écrit pour
+ *  `ereignisEntscheiden` (notation/repository.js), peignait AUSSI
+ *  `stellungnahmeAntworten` (2 lignes dessous) et `stellungnahmeStatus` ; et
+ *  la marque de `markAlleGelesen` (notifications) peignait `bestaetigen`,
+ *  `ablehnen` et `erinnern`. La règle, la même que `markeUeber` (Q-B1) en
+ *  plus stricte : on remonte depuis la porte, les lignes vides et les
+ *  commentaires se traversent, et la PREMIÈRE ligne de code borne la
+ *  lecture — la marque au-delà appartient à une autre porte. Cette règle se
+ *  nomme `rueckwegGrenze`, et le registre porte ses pertes sous ce mot. */
 export function rueckwegErklaert(zeilen, zeile) {
-  for (let i = Math.max(0, zeile - 13); i < zeile - 1; i++) {
-    const m = /@rueckweg\s+([A-Za-z_$][\w$]*)/.exec(zeilen[i] || "");
+  for (let i = zeile - 2; i >= Math.max(0, zeile - 13); i--) {
+    const z = String(zeilen[i] || "").trim();
+    const m = /@rueckweg\s+([A-Za-z_$][\w$]*)/.exec(z);
     if (m) return m[1];
+    if (!z || z.startsWith("//") || z.startsWith("*") || z.startsWith("/*")) continue;
+    return "";
   }
   return "";
 }
@@ -621,7 +834,7 @@ export function fremdRechtVon(text, datei, rechtePruefer) {
     const koerper = exportKoerper(lies(b.quelle), b.name);
     if (!koerper) continue;
     if (koerper.some((z, i) => rechtePruefer.test(z)
-      && koerper.slice(i, i + 3).some((y) => /\bif\s*\(/.test(y) && /\b(?:return|throw)\b/.test(y))))
+      && codeZeilen(koerper, i, 3).some((y) => /\bif\s*\(/.test(y) && /\b(?:return|throw)\b/.test(y))))
       namen.push(lokal);
   }
   return namen.length ? new RegExp("\\b(?:" + namen.map(regexSicher).join("|") + ")\\s*\\(") : null;
@@ -639,7 +852,7 @@ function rechtMitRefus(korpus, motif, bis, nurFassade) {
     const v = /\b(?:const|let)\s+([A-Za-z_$][\w$]*)\s*=/.exec(z.code);
     if (!v) continue;
     const refusiert = new RegExp("\\bif\\s*\\(\\s*" + regexSicher(v[1]) + "\\b[^)]*\\)\\s*(?:\\{\\s*)?(?:return|throw)\\b");
-    if (korpus.slice(i + 1, Math.min(i + 16, bis)).some((y) => refusiert.test(y.code)))
+    if (codeZeilen(korpus.slice(0, bis), i + 1, 15, (y) => y.code).some((y) => refusiert.test(y.code)))
       return { nr: z.nr, beleg: z.txt.trim().slice(0, 90) };
   }
   return null;
@@ -805,7 +1018,19 @@ export const GRUENDE = {
   M2: "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
   M3: "Kaskade oder Systemtor: das Monatsschloss gehört dem Tor, das sie ruft — dort wird es gefragt, hier wäre es ein zweites Nein auf dieselbe Frage",
   G3: "Kaskade oder Systemtor: der Grund ist das Ereignis, das sie auslöst (Austritt, Storno, Abgleich) — er steht in dessen eigener Zeile, nicht hier",
-  G0: "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+  // 18.10.2026 · train 4 — CE CODE DIT SA PORTÉE, comme N0. Depuis que
+  // l'exigence VISIBLE passe devant lui, G0 ne reste que là où le corps de la
+  // porte n'en montre aucune. Mais « le corps » s'arrête au fichier : six
+  // portes le portent alors que le geste sans motif EST refusé, parce que
+  // l'exigence vit dans un validateur d'un AUTRE fichier
+  // (`vorschlagEntscheidungFehler`, notation/logic.js:75 — un nom qui ne
+  // contient pas « Grund », donc invisible à l'idiome) ou derrière une façade
+  // d'une ligne qui délègue à `kv`. La carte des validateurs
+  // (`gruendePrueferVon`) en rattrape beaucoup, pas ceux-là. Le code dit donc
+  // ce qu'il a mesuré au lieu d'affirmer ce qu'il ignore, et le juge en tire
+  // un non statué plutôt qu'une accusation.
+  G0: "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper "
+    + "des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
   G1: "Ein Grund wird entgegengenommen, aber nie verlangt: eine Löschung ohne Grund geht durch",
   G2: "Das Tor macht rückgängig oder löscht, ohne einen Grund zu verlangen",
   G5: "Der Grund wird AM BILDSCHIRM verlangt (Knopf tot, solange das Feld leer ist — im Tor nachgeprüft): das Tor schreibt ihn mit, schweigt aber nicht, wenn das Wort fehlt — sonst erführe der Betroffene die Entscheidung nie (n°237)",
@@ -822,7 +1047,9 @@ export const GRUENDE = {
   D5: "Ablösung: das Tor legt eine neue Fassung ab und ARCHIVIERT die vorige desselben Schlüssels (`status: archiviert`, `ersetztDurch`) — je Schlüssel bleibt genau eine aktuelle Fassung; ein zweiter Klick ist eine zweite reale Ausgabe (die Datei hat das Haus verlassen) und wird wahrheitsgemäß als solche festgehalten",
   D2: "Das Tor SETZT einen Wert (es häuft nichts an) und BENENNT den zweiten Klick, statt ihn zu verschlucken: es vergleicht mit dem Zustand davor und schreibt „unveraendert“ mit (Hausregel K1690 — benannt, nicht aus der Erzählung gestrichen)",
   I1: "Der Eintrag trägt keine Kennung: eine Wiederholung legt ein Duplikat an",
+  I2: "Die Kennung wird beim Schreiben NEU erzeugt (uid(), randomUUID, Date.now()): ein zweiter Aufruf landet nie an derselben Stelle und legt ein Duplikat an",
   I0: "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
+  I3: "Das Tor hält den Speicher nicht selbst: was es anhäuft, ist eine örtliche Liste (ZIP-Inventar, Bericht), die mit dem Aufruf stirbt. Was geschrieben wird, schreibt eine andere Tür mit ihrer eigenen Wache — gemessen an ihrer eigenen Zeile (dieselbe Lehre wie S3)",
   P1: "Stummes Schreiben: keine Zeile im Verlauf (Regel Nr. 158)",
   P5: "Speicher-Primitiv der Datenschicht: jede Datei, die es ruft, schreibt ihren Akt selbst ins Verlauf (dieselbe Domäne — beim Plan: schicht_zugewiesen, schicht_entfernt, schicht_geaendert, woche_angelegt …). Eine Zeile pro Speichern (alle 400 ms beim Tippen) verdoppelte jede Geste und füllte das Journal mit Nicht-Ereignissen",
   P0: "Die Hausordnung nimmt dieses Tor ausdrücklich aus: es steht in der BEKANNT-Liste der Bank Nr. 158 (dort steht auch, warum — meist eine Lesequittung, die kein Akt ist)",
@@ -831,7 +1058,18 @@ export const GRUENDE = {
   N1: "Das Tor entscheidet und benachrichtigt niemanden",
   N6: "Das Tor lehnt einen MASCHINEN-VORSCHLAG ab: nichts wird zugeordnet, niemandes Stand ändert sich (bestaetigt: false) — es gibt keinen Leser, dem eine Nachricht geschuldet wäre (Bank S16 ⑧: „le refus d'un Vorschlag ne sonne PAS — rien n'a été attribué“); der Grund steht im Verlauf",
   N4: "Das Tor ANTWORTET auf eine Glocke: es zieht die zurück, die gefragt hat (§11.1 — der Absender zieht zurück), und stellt keine neue — wer gefragt wurde, liest die Antwort daran, dass die Frage verschwindet",
-  N0: "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+  // 18.10.2026 · train 4 — CE CODE DIT SA PORTÉE. Il se lisait « aucun avis ne
+  // part », une affirmation sur le MONDE ; le balayage ne connaît que CE
+  // MODULE (le corps de la porte et les motifs tirés des lignes du fichier,
+  // `glockenVon`). Six portes le portaient alors qu'un avis part bel et bien,
+  // par une cascade d'un autre module que la carte des liens connaît
+  // (checkinBuchen, vorschlagVerwerfen, inventarFeld, inventarSpeichern,
+  // aufschieben, durchfuehrungSetzen — chacune a son lien « cloche » vers
+  // notifv2). Le balayage ne peut pas lire cette carte sans fermer une boucle
+  // (liens.mjs importe balayen), donc il dit ce qu'il sait au lieu d'affirmer
+  // ce qu'il ignore. Le juge en tire un NON STATUÉ, plus une accusation.
+  N0: "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; "
+    + "eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
   N3: "Das Tor schreibt einen ZUGRIFF ins Protokoll (DSGVO): sein Leser ist das Protokoll selbst — eine Glocke würde melden, dass jemand nachgesehen hat, und niemand hat darauf zu warten",
   N7: "Der LESER ist benannt und geprüft (@leser): die genannten Dateien rufen die Lesefunktion dieser Entscheidung auf — wer sie braucht, liest sie dort; eine Glocke wäre Lärm ohne benannten Empfänger",
   R0: "Dieses Tor IST ein Rückweg",
@@ -955,7 +1193,12 @@ export function kontrollenVon(tor) {
 
   // ④ CLOSED MONTH — le verrou du mois de paie clos, là où un mois clos
   //    gèle vraiment quelque chose (une date, un mois, un montant).
-  const monatWo = suche(korpus, IDIOM.monat);
+  // Le verrou, LA OU IL EST : dans le corps de la porte, ou dans une fonction
+  // d'appui qu'elle appelle et dont le corps le consulte (carte dressee sur
+  // les definitions, `monatsPrueferVon` — voir son en-tete : factoriser le
+  // calcul du mois faisait disparaitre quatre portes de la surveillance).
+  const monatWo = suche(korpus, IDIOM.monat)
+    || (tor.monatsPruefer ? suche(korpus, tor.monatsPruefer) : null);
   // CE QU'UN MOIS DE PAIE CLOS GÈLE, C'EST DE L'ARGENT ET DES HEURES. Le
   // premier jeu ajoutait « une date, un mois » dès que le module connaissait
   // le verrou : il demandait alors le verrou du mois de paie à une SCHULUNG
@@ -986,6 +1229,35 @@ export function kontrollenVon(tor) {
   const stoff = geld && adresse;
   // Le module `abschluss` EST le verrou : lui demander de se consulter
   // lui-même n'a pas de sens (c'est lui qui ferme et qui rouvre).
+  // ------------------------------------------------------------
+  //  18.10.2026 · train 4 — M0 SE DONNE AU MÉTIER DE LA PORTE, PAS AU NOM DE
+  //  SON MODULE.
+  //
+  //  La règle d'en dessous dit « le module abschluss EST le verrou ». C'est
+  //  vrai, et c'est trop étroit : le Büro a SON propre verrou de mois, dans le
+  //  module lohn. `bueroRepository.monatOeffnen` (lohn/buero.js:834) porte
+  //  `if (!monatGeschlossen(vorher)) throw … "Büro-Monat … ist nicht
+  //  geschlossen"` — un verrou INVERSÉ : elle refuse quand le mois n'est PAS
+  //  clos, parce que son métier est de le rouvrir. Lui demander de refuser
+  //  d'écrire dans un mois clos, c'est lui demander de ne jamais travailler ;
+  //  le banc l'accusait pour ça.
+  //
+  //  Le discriminant est la NÉGATION, lue dans le relevé du verrou, et il est
+  //  dérivé du contenu — pas une liste de noms, qui serait l'ancrage même
+  //  qu'on passe la campagne à retirer. Mesuré avant d'écrire : sur les 173
+  //  cellules CLOSED MONTH vertes, UNE SEULE porte cette forme aujourd'hui.
+  //  La règle ne repeint donc qu'une cellule ; son mérite est de nommer juste,
+  //  et de valoir pour la prochaine sans qu'on y pense.
+  // ------------------------------------------------------------
+  //  PAS ENCORE POSÉ, ET POURQUOI. Cette correction retire UN vert
+  //  (`bueroRepository.monatOeffnen`), et la garde des pertes la refuse : sous
+  //  une empreinte de critères inchangée, aucune perte ne passe et aucune
+  //  déclaration ne l'explique — « une déclaration laissée là ne doit pas
+  //  devenir un passe-droit permanent ». La maison a bien un chemin pour un
+  //  changement de règle assumé (l'empreinte KRITERIEN, puis le mot dans
+  //  REGEL_GEAENDERT), mais toucher l'empreinte pour faire passer une perte
+  //  est un geste qui se fait de jour, seul, et mesuré pour lui-même. Il ne
+  //  voyage pas avec deux corrections qui, elles, ne perdent rien.
   k["CLOSED MONTH"] = !schreibend ? ohne(nichtSchreibend)
     : (tor.modul === "abschluss" ? ohne("M0")
       : (monatWo ? gruen("", monatWo)
@@ -1027,9 +1299,33 @@ export function kontrollenVon(tor) {
   const glockeZurueckgezogen = tor.modul === "notifications" && /zurueckzieh/i.test(name);
   const nurProtokoll = !tat.some((z) => IDIOM.schreibMarke.test(z.code))
     && korpus.some((z) => /\bgrund\s*:\s*(?!null)[A-Za-z_$(]/.test(z.code));
+  // ------------------------------------------------------------
+  //  18.10.2026 · train 4 — CE QUE LA PORTE EXIGE VISIBLEMENT PASSE DEVANT CE
+  //  QU'ON SUPPOSE QU'ELLE DOIT EXIGER.
+  //
+  //  G0 n'est pas une détection, c'est une PORTÉE : « cette porte ne défait
+  //  rien, donc aucun motif ne lui est dû ». La prémisse est plus étroite que
+  //  la maison : changer un Aushang, déplacer une photo, corriger un check-in
+  //  demandent un motif sans rien défaire. Posé avant `grundWo`, G0 coupait
+  //  donc la parole à une exigence ÉCRITE QUATRE LIGNES PLUS BAS dans le corps
+  //  de la porte.
+  //
+  //  MESURÉ : `anschlaegeRepository.aendern` (anschlaege/repository.js:211)
+  //  porte `if (!clean(grund)) throw new Error("Ohne Begründung ist keine
+  //  Änderung möglich")` à la ligne 215 — dans son propre corps — et le
+  //  registre disait pourtant « G0 : la porte ne demande aucun motif ». Le
+  //  banc la contredisait sur 48 cellules, en jouant le geste sans motif et en
+  //  recevant le refus.
+  //
+  //  LA RÈGLE DEVIENT : si la porte DEMANDE un motif, le contrôle s'applique
+  //  et se juge, qu'elle défasse ou non. G0 garde sa place pour celles qui
+  //  n'en demandent pas. C'est la même correction que celle du chemin de
+  //  retour le même jour : un fait lu dans le code passe devant une
+  //  supposition sur le rôle de la porte.
+  // ------------------------------------------------------------
   k["MISSING REASON"] = !schreibend ? ohne(nichtSchreibend)
-    : (!defait ? ohne("G0")
-      : (grundWo ? gruen("", grundWo)
+    : (grundWo ? gruen("", grundWo)
+      : (!defait ? ohne("G0")
         : (geduldet ? ohne("G3")
           : (nurProtokoll ? ohne("G4")
             : (amSchirm ? ohne("G5")
@@ -1059,14 +1355,92 @@ export function kontrollenVon(tor) {
   // n'ajoute rien a une liste : on l'ote de la ligne avant de chercher la pile.
   const ohneLesung = (c) => c
     .replace(/\[\s*\.\.\.new\s+Set\b[^\]]*\]/g, "")
-    .replace(/\[\s*\.\.\.[A-Za-z_$][\w$]*\s*\]\s*(?=[\[.])/g, "");
+    .replace(/\[\s*\.\.\.[A-Za-z_$][\w$]*\s*\]\s*(?=[\[.])/g, "")
+    // …et le meme ensemble LU quand il est ecrit defensivement :
+    // `[...(x || [])][0]`. Sans cette ligne, `anhaengenGeklammert` (ci-dessous)
+    // prendrait une LECTURE pour un empilement — le faux rouge symetrique du
+    // faux `ohne` qu'il vient corriger.
+    // (les parenthesees s imbriquent — `[...((s && s.items) || [])][0]` —
+    //  donc on compte les parentheses au lieu d interdire les crochets.)
+    .replace(/\[\s*\.\.\.\s*\((?:[^()]|\([^()]*\))*\)\s*\]\s*(?=[\[.])/g, "");
   // …et elle se cherche dans CE QUI ECRIT LE MAGASIN : la facade (segment 0,
   // ou la porte fabrique ce qu'elle remet) et les segments qui appellent
   // `sSet`. Un helper qui ne tient que son journal d'erreurs local
   // (`localStorage`, borne) n'y entre pas. Sans aucun `sSet`, tout compte.
   const schreibSegmente = new Set(korpus.filter((z) => IDIOM.sSet.test(z.code)).map((z) => z.seg || 0));
   const zaehltFuerStapel = (z) => !schreibSegmente.size || (z.seg || 0) === 0 || schreibSegmente.has(z.seg || 0);
-  const haeuftAn = korpus.some((z) => zaehltFuerStapel(z) && IDIOM.anhaengen.test(ohneLesung(z.code)));
+  // UN EMPILEMENT CACHE DERRIERE UNE PARENTHESE (16.10, en cherchant le
+  // constat de L11). `anhaengen` demande une LETTRE apres les trois points :
+  // `[...((store && store.items) || []), a]` ne mord donc pas, et l'idiome
+  // defensif `[...(x || [])]` rend l'empilement INVISIBLE. Quand `haeuftAn`
+  // est faux, ⑧ ne peut plus rendre que `ohne` I0 — « eine Wiederholung
+  // ersetzt, sie häuft nichts an » — et le registre DECLARE remplacante une
+  // porte que le banc de la maison mesure empilante
+  // (`didem-19-anschlag-deux-annonces:45` : « sans clef, 2 annonce(s) pour un
+  // clic »). Deux cellules etaient dans ce cas : `anschlaegeRepository.erstellen`
+  // et `kanalRepository.senden`, toutes deux `ohne` I0, toutes deux empilantes.
+  //
+  // POURQUOI SEUL ⑧ LE VOIT, ET PAS ⑪. Mesure faite avant d'elargir : porter
+  // la meme lecture dans `haeuftAnGanz` fait bouger 25 cellules, dont DIX-SEPT
+  // qui passent de `ohne` R2 a VERT — et ces verts sont faux, parce que
+  // l'appariement de ⑪ (racine du nom + un champ ecrit en commun) rend alors
+  // des soeurs qui ne defont rien : `erstellen` appariee a
+  // `lesungZuruecknehmen` (qui defait une QUITTANCE DE LECTURE, pas l'annonce),
+  // `fahrzeugAnfrageStellen` appariee a `fahrzeugDokumentLoeschen`. Dix-sept
+  // faux verts pour deux faux `ohne` : c'est le meme calcul qui a fait rejeter
+  // l'elargissement du motif d'idempotence aux noms en `...Id`. Le fichier
+  // tient DEJA les deux lectures separees a dessein (voir `haeuftAnGanz`
+  // ci-dessous) ; l'appariement de ⑪ est nomme dans le rapport, pas touche.
+  // ============================================================
+  //  17.10.2026 · TRAIN 4 — LE TABLEAU-RAPPORT LOCAL NE COMPTE PAS POUR LA
+  //  PILE. Quatre portes (demo.globalDemoAktivieren : `kopien` ; chat.
+  //  bloeckeVerschieben : `moves` ; statistik.zuordnungenZuruecksetzen :
+  //  `zurueck`/`gesperrt`/`offen` ; unterkunft.mitarbeiterEntfernt : `offen`)
+  //  poussent dans un tableau ne PLUS declare `const x = []` qui meurt avec
+  //  l appel : il nourrit le retour et la ligne de journal, jamais le
+  //  magasin. Un nom qui apparait dans une ECRITURE de magasin (l instruction
+  //  jointe jusqu a son point-virgule, huit lignes au plus) reste une pile :
+  //  devant le doute, une garde accuse — une liste fraiche POSEE au magasin
+  //  garde son rouge, le temoin du banc le tient.
+  // ============================================================
+  //  `dualSchreiben()` n y figure PAS : malgre son nom, c est un PREDICAT
+  //  (storage.js:1610 — il lit le drapeau v2:write_to et ne touche rien).
+  //  Le laisser ici prenait la garde de mode de statistik pour une ecriture.
+  const eigenesSchreiben = /\bsSet\s*\(|\.setItem\s*\(|\.rpc\s*\(|\.from\s*\([^)]*\)\s*\.\s*(?:insert|update|upsert|delete)|\bschreibungVormerken\s*\(|\bschreiben\s*\(/;
+  const lokaleBerichte = (() => {
+    const namen = new Set();
+    for (const z of korpus)
+      for (const m of (z.code || "").matchAll(/\bconst\s+([A-Za-z_$][\w$]*)\s*=\s*\[\s*\]/g))
+        namen.add(m[1]);
+    if (!namen.size) return namen;
+    for (let i = 0; i < korpus.length && namen.size; i++) {
+      const c = korpus[i].code || "";
+      if (!eigenesSchreiben.test(c)) continue;
+      let satz = c; let j = i;
+      while (!/;/.test(satz) && j - i < 8 && j + 1 < korpus.length) { j++; satz += "\n" + (korpus[j].code || ""); }
+      // seule la CHARGE de l ecriture disqualifie — pas sa garde d a cote :
+      // `if (zurueck.length) await sSet(KEY, { ...S, zuordnungen });` cite le
+      // rapport pour DECIDER d ecrire, il ne l ecrit pas (statistik).
+      const ladung = satz.slice(satz.search(eigenesSchreiben));
+      for (const n of [...namen])
+        if (new RegExp("\\b" + n.replace(/\$/g, "\\$") + "\\b").test(ladung)) namen.delete(n);
+    }
+    return namen;
+  })();
+  const ohneBericht = (c) => {
+    let r = c;
+    for (const n of lokaleBerichte)
+      r = r.replace(new RegExp("\\b" + n.replace(/\$/g, "\\$") + "\\s*\\.\\s*(?:push|concat)\\s*\\(", "g"), "__bericht(");
+    return r;
+  };
+  const stapelZeile = (z) => zaehltFuerStapel(z)
+    && (IDIOM.anhaengen.test(ohneLesung(ohneBericht(z.code)))
+      || IDIOM.anhaengenGeklammert.test(ohneLesung(ohneBericht(z.code))));
+  const haeuftAn = korpus.some(stapelZeile);
+  // …et la pile BRUTE, sans le decompte des rapports : elle sert au seul
+  // verdict I3 (une porte sans ecriture propre dont les pousses sont locales).
+  const haeuftAnRoh = korpus.some((z) => zaehltFuerStapel(z)
+    && (IDIOM.anhaengen.test(ohneLesung(z.code)) || IDIOM.anhaengenGeklammert.test(ohneLesung(z.code))));
   // ⑪ garde sa lecture d'avant, sur TOUT le corps : sa question (« ce qui est
   // AJOUTE doit pouvoir se reprendre ») n'est pas celle de l'idempotence, et
   // la precision de ⑧ ne doit pas y changer un verdict.
@@ -1102,6 +1476,27 @@ export function kontrollenVon(tor) {
     const stueck = korpus.filter((z) => (z.seg || 0) === seg);
     const kopf = /^\s*(?:export\s+)?(?:const|let|var|(?:async\s+)?function)\s+([A-Za-z_$][\w$]*)/
       .exec(stueck[0].code);
+    // 16.10.2026 · BUGS-947 (L09, meme passe) — UN VERROU N'EST PAS UNE
+    // RELECTURE, ET CETTE REGLE N'EST PAS POSEE ICI. En elargissant le corpus
+    // (voir `korpusVon`), les fonctions d'appui qui portent le verrou du mois
+    // y entrent toutes : elles LISENT un etat et n'ecrivent rien, donc elles
+    // passent pour des lecteurs locaux. L'appel du verrou devient le debut de
+    // la fenetre, et le refus du MOIS CLOS juste dessous passe pour une garde
+    // de SECOND CLIC — l'erreur exacte que la note ci-dessus a mesuree le
+    // 01.10. Deux portes la portent, et les DEUX sont au rapport comme FAUX
+    // VERTS : `durchfuehrungRepository.setzen` ⑦ (:248, le refus du mois) et
+    // `zeitbefundRepository.abrechnungSetzen` ⑦ (:686, idem) — la seconde est
+    // fausse DEJA DANS LA BASE, sans rien de ce lot.
+    //
+    // LE REMEDE EST ECRIT ET MESURE, PAS POSE : ecarter d'ici les noms de la
+    // carte `monatsPrueferVon` (dressee sur les definitions) retire les deux
+    // faux verts — et fait passer `abrechnungSetzen` ⑦ a `rot` D1, verdict
+    // que j'ai relu et qui est JUSTE (la porte EMPILE un `korrekturen` avec
+    // une identite fabriquee a l'ecriture, et ne compare rien entre sa
+    // relecture et son ecriture). Publier ce rouge change la regle d'un
+    // controle et accuse un module d'un autre lot : cela demande son propre
+    // mot declare dans `REGEL_GEAENDERT`, pas l'excuse de `zweiterKlickZustand`
+    // qui decrit autre chose. C'est un lot a soi — voir RAPPORT-L15.
     if (kopf && stueck.some((z) => IDIOM.liestZustand.test(z.code))
       && !stueck.some((z) => IDIOM.schreibMarke.test(z.code))) lokaleLeser.push(kopf[1]);
   }
@@ -1129,13 +1524,49 @@ export function kontrollenVon(tor) {
       if (schreib < 0 && IDIOM.sSet.test(korpus[i].code)) schreib = i;
     }
     if (lies < 0 || (schreib >= 0 && schreib < lies)) continue;
+    // ============================================================
+    //  16.10.2026 · BUGS-947 · L15 — MESURE FAITE, REGLE NON ECRITE.
+    //
+    //  `bueroRepository.eintragen` (buero.js:208) est VERTE ici en citant
+    //  `if (sperre) throw new Error(sperre)` (:222). `sperre` vient de
+    //  `lohnRepository.freigabeSperre` : c'est le verrou de la paie liberee,
+    //  qui rend la MEME chose au premier et au second clic et ne dit donc rien
+    //  d'un rejeu. Pendant ce temps le banc du doublon (banc-doublon, D-IDEM
+    //  ⑬) mesure que deux saisies de la matinee posent DEUX lignes et huit
+    //  heures payables. La vraie garde de cette porte vit trente lignes plus
+    //  bas (`if (gleicherRuf) return gleicherRuf`, :251) : le vert est pose au
+    //  bon endroit par accident, avec une preuve FAUSSE — et une preuve fausse
+    //  qui se verifie ligne par ligne est la pire sorte.
+    //
+    //  TROIS REGLES ESSAYEES, TROIS REGLES REJETEES SUR MESURE. (a) « le refus
+    //  doit interroger un nom qui vient de la relecture arrivant a l'ecriture »
+    //  : 41 verts DOUBLE CLICK perdus, dont des gardes bien reelles
+    //  (`if (schonAbgelehnt) return`, `if (gleicherRuf) return`). (b) « la
+    //  fenetre commence a cette relecture-la » : perd
+    //  `notificationsRepository.markAlleGelesen`, dont le `if (!offen.length)
+    //  return` (:465) est la garde que la maison a posee le 23.09 POUR ce
+    //  controle — son ecriture relit `raw` plus bas, dans la file. (c) « une
+    //  relecture d'un AUTRE magasin ne commence pas la fenetre » : perd
+    //  `dokumentationRepository.senden`, dont la garde (`if (schon) return`,
+    //  :1213) interroge justement le magasin des cloches pour savoir si CET
+    //  envoi est deja parti.
+    //
+    //  Ce qui separe `sperre` de `schon`, c'est que l'un demande un VERROU et
+    //  l'autre demande « ce que je vais ecrire est-il deja la ». Mesurer cette
+    //  difference demande de savoir que la valeur comparee est la clef que la
+    //  porte ecrit — on ne sait pas le faire ici sans refaire du neuf a chaque
+    //  porte. Une regle qui punit le bon geste ne vaut pas mieux qu'une regle
+    //  qui le rate : rien n'est donc change, la mesure est au rapport
+    //  (RAPPORT-L15, JOSAN-V2-004 bis) et le faux vert y est NOMME.
+    // ============================================================
     for (let i = lies + 1; i <= bis; i++) {
       if (schreib >= 0 && i >= schreib) break;
-      if (IDIOM.refus.test(korpus[i].code)) { iRefus = i; break; }
+      if (IDIOM.refus.test(korpus[i].code) && zweiterKlick(korpus, i, von)) { iRefus = i; break; }
       // Le retour conditionnel : `if (…)` suivi d'un `return` sur la même
       // ligne ou dans les deux suivantes, toujours avant l'écriture.
       if (!IDIOM.bedingterAusstieg.test(korpus[i].code)) continue;
-      for (let j = i; j <= i + 4 && j <= bis; j++) {
+      for (const kz of codeZeilen(korpus.slice(0, bis + 1), i, 5, (y) => y.code)) {
+        const j = korpus.indexOf(kz);
         // `return` ferme la porte, `continue` saute la piece deja traitee,
         // et une ECRITURE tenue par ce `if` est la meme garde ecrite
         // autrement (`if (betroffen.length) { … await sSet(…) }`). La ligne
@@ -1143,7 +1574,16 @@ export function kontrollenVon(tor) {
         // preuve, et sortir juste avant l'aurait manquee a chaque fois.
         const cible = korpus[j].code;
         if (/[^A-Za-z](return|continue)[^A-Za-z]/.test(" " + cible + " ")
-          || IDIOM.schreibMarke.test(cible)) { iRefus = i; break; }
+          || IDIOM.schreibMarke.test(cible)) {
+          // BUGS-947 · JOSAN-V2-004 — la POLARITE decide. Une garde qui ne
+          // refuse qu'une ABSENCE est sautee, et la recherche CONTINUE :
+          // c'est le correctif du correctif, mesure sur `dokumentAblage`
+          // (quinze portes rouges a tort, parce qu'un `if (!dok) return` en
+          // tete de porte masquait la vraie garde de rejeu quinze lignes
+          // plus bas — `if (schon) return { unveraendert: true }`).
+          if (zweiterKlick(korpus, i, von)) { iRefus = i; }
+          break;
+        }
         if (schreib >= 0 && j >= schreib) break;
       }
       if (iRefus >= 0) break;
@@ -1157,7 +1597,136 @@ export function kontrollenVon(tor) {
       break;
     }
   }
+  // ============================================================
+  //  BUGS-947 · JOSAN-V2-004 — LA GARDE TROUVEE REFUSE-T-ELLE UN SECOND CLIC,
+  //  OU SEULEMENT UNE PIECE ABSENTE ?
+  //
+  //  `IDIOM.refus` reconnait `throw new Error(` et `return { ok: false`. Un
+  //  `if (!alt) throw new Error("Eintrag nicht gefunden")` les porte donc, et
+  //  comptait pour une garde de second clic — alors qu'au second clic la
+  //  piece EXISTE et que cette garde laisse passer. L'audit en a compte cent
+  //  quarante-et-un verts appuyes sur cette seule forme.
+  //
+  //  LA DISTINCTION SE LIT DANS CE QUE LA CONDITION INTERROGE, et c'est une
+  //  question de comportement, pas de vocabulaire : un second clic ne se
+  //  refuse que sur ce qui a CHANGE au premier — un champ de la piece relue
+  //  (son statut, son drapeau, son horodatage) ou une comparaison de valeurs.
+  //  Une condition qui ne teste que la PRESENCE (`if (!x)`, `if (i < 0)`,
+  //  `if (x === null)`) n'a rien mesure du premier clic.
+  //
+  //  On remonte donc du refus vers le haut de son segment et on ne garde le
+  //  refus que si la condition qui le tient interroge un etat. Une condition
+  //  qui fait les DEUX (`if (!alt || alt.erledigt)`) compte, parce qu'elle
+  //  porte bien la garde du second clic. L'ecriture-garde ci-dessus
+  //  (`if (geaendert) await sSet(…)`) compte aussi : sa condition compare.
+  // ============================================================
   return iRefus;
+  }
+  /** LA GARDE QUI TIENT CE REFUS ARRETE-T-ELLE UN SECOND CLIC ?
+   *
+   *  Faux quand elle ne teste QU'UNE ABSENCE (`if (!dok) return`,
+   *  `if (i < 0) return`) : au second clic la piece EST la, et cette garde
+   *  laisse passer. Vrai pour tout le reste — `if (schon) return
+   *  { unveraendert: true }`, `if (fuer[leserId]) return`, `if (dok.zustand
+   *  === Z_ARCHIVIERT) return` — parce que ces conditions interrogent ce que
+   *  le premier clic a laisse derriere lui.
+   */
+  function zweiterKlick(korpus, i, von) {
+    for (let j = i; j >= von && j >= 0; j--) {
+      const c = korpus[j].code;
+      if (!/\bif\s*\(/.test(c)) continue;
+      if (!(IDIOM.abwesenheitsGarde.test(c) && !IDIOM.zustandsGarde.test(c))) return true;
+      // ============================================================
+      //  L'EXEMPTION DE LA SUPPRESSION DURE (constat de L07, 16.10, mesure
+      //  par EXECUTION : il a envoye le second clic pour de vrai).
+      //
+      //  La regle du dessus dit « une condition qui ne teste que la PRESENCE
+      //  n'a rien mesure du premier clic ». C'est VRAI d'une transition de
+      //  statut, et FAUX d'une suppression DURE : quand le premier clic
+      //  RETIRE la piece du magasin, l'absence EST ce qu'il a change, et la
+      //  garde d'existence n'est pas un substitut affaibli de la garde
+      //  d'etat — ELLE EST la garde d'etat. Trois des portes concernees
+      //  rendent meme leur acte (`{ schon: true }`, `{ geloescht: false }`) :
+      //  la regle les accusait de ne pas faire ce qu'elles font.
+      //
+      //  MESURE AVANT D'EXEMPTER, parce qu'une exemption trop large fabrique
+      //  des verts : 32 rouges de ⑦ sont tenus par une garde d'absence
+      //  seule, NEUF retirent quelque chose, et la forme DIRECTE de
+      //  l'exemption en relachait TROIS DE TROP — les trois portes de
+      //  `zeitbefund`, dont la garde valide un PARAMETRE (`if (!id) throw`)
+      //  et dont le « retrait » est l'effacement CONDITIONNEL d'un champ
+      //  (`if (wert == null) delete neu[s]; else neu[s] = wert`). D'ou les
+      //  deux conditions de `harteLoeschung`.
+      //
+      //  MESURE FINALE : SIX cellules de ⑦, `rot` D1 -> `gruen`, et les deux
+      //  vrais rouges du meme constat (`fgProblemRepository.geklaert`,
+      //  `fuhrparkRepository.fahrzeugAnfrageErledigen`) RESTENT rouges.
+      //  C'est le test d'une exemption : perdre les faux sans perdre les
+      //  vrais. Posee sur l'accord de Wilfrid, parce qu'elle ABAISSE un
+      //  compte de rouges — la seule direction dont l'erreur se paie en
+      //  defaut vivant.
+      // ============================================================
+      return harteLoeschung(korpus, c);
+    }
+    return true;                        // pas de `if` au-dessus : rien a recuser
+  }
+  /** LA PORTE RETIRE-T-ELLE LA PIECE QUE SA GARDE N'A PAS TROUVEE ?
+   *
+   *  (a) la garde interroge la PIECE TROUVEE PAR LA CLEF — une variable liee
+   *      par une recherche (`const alt = …find(…)`) ou par une lecture de
+   *      membre (`const wann = fuer[leserId]`) — et NON un parametre d'entree ;
+   *  (b) le retrait est INCONDITIONNEL dans ce chemin : une ligne qui porte
+   *      un `else` repose une valeur juste a cote, et ce n'est pas une
+   *      suppression.
+   */
+  function harteLoeschung(korpus, garde) {
+    const m = /\bif\s*\(\s*!\s*([A-Za-z_$][\w$]*)/.exec(garde)
+      || /\bif\s*\(\s*([A-Za-z_$][\w$]*)\s*===?\s*null/.exec(garde);
+    if (!m) return false;
+    const nom = regexSicher(m[1]);
+    // (a) la variable vient d'une RECHERCHE dans une liste, ou d'une LECTURE
+    //     DE MEMBRE par une clef — et non d'un parametre d'entree.
+    const inListe = new RegExp("\\b(?:const|let)\\s+" + nom
+      + "\\s*=[^\\n]*?([A-Za-z_$][\\w$]*)\\s*(?:\\|\\|[^\\n]*?)?\\)?\\s*\\.\\s*(?:find|findIndex|findLast)\\s*\\(");
+    const imFeld = new RegExp("\\b(?:const|let)\\s+" + nom
+      + "\\s*=[^\\n]*\\[\\s*([A-Za-z_$][\\w$]*)\\s*\\]");
+    let liste = null, schluessel = null;
+    for (const z of korpus) {
+      const a = inListe.exec(z.code); if (a && !liste) liste = a[1];
+      const b = imFeld.exec(z.code); if (b && !schluessel) schluessel = b[1];
+    }
+    if (!liste && !schluessel) return false;
+    // (c) LE RETRAIT PORTE SUR LA PIECE QUE LA GARDE A CHERCHEE, et non sur
+    //     autre chose. C'est la condition qui manquait a ma premiere pose, et
+    //     c'est mon propre diff des 7392 cellules qui l'a trouvee : deux
+    //     portes de `fahrgemeinschaft` passaient au vert parce qu'elles
+    //     cherchent la FAHRGEMEINSCHAFT (`if (!fg) throw`) et retirent la
+    //     confirmation d'un MEMBRE (`delete empfangen[wer]`) — deux pieces
+    //     differentes. Au second clic la fahrgemeinschaft est toujours la, et
+    //     `mitfahrtAbsagen` re-ecrit son absage, son journal et sa cloche.
+    //     La garde doit donc retirer CE QU'ELLE N'A PAS TROUVE.
+    // (b) …et le retrait doit etre INCONDITIONNEL : une ligne qui porte un
+    //     `else` repose une valeur juste a cote.
+    return korpus.some((z) => {
+      const c = z.code;
+      if (/\belse\b/.test(c)) return false;
+      //  16.10.2026 (la fenetre, au point de fusion ; loi de L10) — LA
+      //  NEGATION A DEUX ORTHOGRAPHES. S144-1 a recrit le retrait en egalite
+      //  niee garde-nulle (`!(x && clean(x.id) === kennung)`), meme sens que
+      //  `!==`, et le detecteur ne voyait que la seconde : la cellule
+      //  `koordinationRepository.entscheidungZuruecknehmen · DOUBLE CLICK`
+      //  passait gruen → rot sur une porte factuellement gardee (mesure :
+      //  diff des 7392 contre la memoire de L15, une seule perte, regle
+      //  inchangee). L'instrument apprend l'orthographe ; le code ne se
+      //  recrit pas pour le compteur.
+      if (liste && new RegExp("\\b" + regexSicher(liste)
+        + "\\s*(?:\\|\\|[^\\n]*?)?\\)?\\s*\\.\\s*(?:filter|splice)\\s*\\(").test(c)
+        && (/!==|!=/.test(c) || /!\s*\([^\n]*===/.test(c))) return true;
+      // la lecture de membre : meme CLEF, le conteneur pouvant etre une copie
+      // (`const rest = { ...les }` puis `delete rest[leserId]`).
+      return !!schluessel && new RegExp("\\bdelete\\s+[A-Za-z_$][\\w$]*\\s*\\[\\s*"
+        + regexSicher(schluessel) + "\\s*\\]").test(c);
+    });
   }
   // LE SECOND CLIC QUE LA PORTE NOMME AU LIEU DE LE REFUSER. Doctrine K1690 :
   // une ecriture qui ne change rien se NOMME (`unveraendert`), elle ne
@@ -1186,9 +1755,156 @@ export function kontrollenVon(tor) {
 
   // ⑧ IDEMPOTENCE — l'écrit est adressé par un identifiant stable, donc un
   //    rejeu remplace au lieu d'empiler.
-  const kennWo = suche(korpus, IDIOM.kennung);
+  // BUGS-947 · JOSAN-V2-004 — L'ADRESSE, PAS LA SIGNATURE. Le vert ne
+  // s'appuie plus que sur une adresse STABLE ; une identite fabriquee a
+  // l'ecriture, sur une porte qui EMPILE, est le contraire d'un rejeu sans
+  // effet, et elle est desormais rouge (I2) au lieu d'etre verte.
+  const kennStabilWo = suche(korpus, IDIOM.kennungStabil);
+  const frischWo = suche(korpus, IDIOM.kennungFrisch);
+  // UNE IDENTITE CALCULEE DEPUIS L'APPEL EST UNE ADRESSE, et c'est le mot de
+  // la maison : « l'ecrit est ADRESSE par un identifiant stable ».
+  // `id: \`essai-${a.satzId}\`` ou `id: a.satzId` retombent au meme endroit a
+  // chaque rejeu ; `id: uid()` jamais. C'est cette difference que le controle
+  // mesure, et non la presence du mot `id:` — mesure du 16.10 sur le temoin du
+  // banc (fixtures/falsche-tore.js), dont la porte COMPLETE porte une
+  // identite deterministe et doit rester verte.
+  const idStabilWo = (() => {
+    for (const z of korpus) {
+      const m = /\bid\s*:\s*([^,}]+)/.exec(z.code || "");
+      if (!m) continue;
+      const wert = m[1];
+      if (IDIOM.kennungFrisch.test(wert)) continue;        // uid(), randomUUID, Date.now()
+      // une interpolation, un acces a un champ de l'appel, ou un parametre nu
+      if (/\$\{|[A-Za-z_$][\w$]*\s*\./.test(wert) || /^[A-Za-z_$][\w$]*\s*$/.test(wert))
+        return { nr: z.nr, beleg: (z.txt || "").trim().slice(0, 90) };
+    }
+    return null;
+  })();
+  // ============================================================
+  //  17.10.2026 · TRAIN 4 — LA GARDE DE CONTENU MESUREE (didem-13 ② et ⑦).
+  //
+  //  La forme que la maison a posee sur buero le 14-16.10 et que les bancs
+  //  D-IDEM mesurent VERTE : avant d ajouter, la porte RELIT le magasin et
+  //  cherche l ecrit au CONTENU ENTIER (`const gleicherInhalt = … .find(`),
+  //  puis REND la piece deja ecrite (`if (gleicherInhalt) return …`). Le
+  //  rejeu sans clef retombe donc sur la meme piece : c est une adresse par
+  //  le contenu, inconditionnelle — exactement ce que didem-19 exigeait
+  //  (« une clef que l appelant peut omettre ne garde rien »).
+  //
+  //  Le MOT seul ne prouve rien : il faut LA RECHERCHE (gleicherInhalt =
+  //  … .find() sur la meme ligne) ET LE RETOUR conditionnel — le temoin
+  //  du banc porte le piege (gleicherInhalt pose sans find reste rouge).
+  // ============================================================
+  const inhaltSucheWo = suche(korpus, /\bgleicherInhalt\s*=[^;]*\.find\s*\(/);
+  const inhaltRueckWo = suche(korpus, /\bif\s*\(\s*gleicherInhalt\s*\)\s*return\b/);
+  const inhaltsGardeWo = inhaltSucheWo && inhaltRueckWo ? inhaltRueckWo : null;
+  // ============================================================
+  //  17.10.2026 · TRAIN 4, seconde forme — LA GARDE « SCHON » (Q-B1).
+  //
+  //  « if (schon) return { dokument: schon, wiederholung: true } » : la porte
+  //  RELIT le magasin, cherche LA PIECE qu elle s apprete a ecrire, et sort
+  //  sur sa PRESENCE (ou sur l etat de la derniere decision) avant d ajouter.
+  //  Le rejeu retombe sur la piece ou sur le refus motive : rien n empile.
+  //  C est la forme des quatre portes du LN-Postfach, de unterkunft.anlegen,
+  //  lohnKlaerung.anlegen, barem.wechseln — mesurees par leurs bancs.
+  //
+  //  TROIS PIEGES, tenus par le temoin du banc :
+  //   · le MOT sans la RECHERCHE (schon pose sans .find) ne prouve rien ;
+  //   · une recherche par clef d ENVOI (clientRequestId) reste une clef que
+  //     l appelant peut omettre (didem-19) : elle ne compte pas ici ;
+  //   · la sortie doit etre de PRESENCE ou d ETAT (if (schon)…, if (zuletzt
+  //     && zuletzt.art === …)), jamais d absence pure.
+  // ============================================================
+  const schonGardeWo = (() => {
+    //  LA RECHERCHE PEUT S ETALER (material.nichtErhaltenMelden : `const
+    //  schon = liste` puis `.map(...)` puis `.find(...)`) : on lit donc
+    //  l INSTRUCTION entiere, jointe jusqu a son point-virgule (six lignes
+    //  au plus), pas la ligne seule. L exclusion de la clef d envoi porte
+    //  sur l instruction jointe, et elle vise la RECHERCHE PAR la clef
+    //  (`.clientRequestId ===`), jamais le SAUT des pieces a clef
+    //  (`!m.clientRequestId`) : sauter les envois a clef est le propre d une
+    //  garde de contenu (la clef tranche plus haut, deux clefs sont deux
+    //  gestes voulus), chercher PAR la clef reste une clef omissible
+    //  (didem-19). `gleicherInhalt` entre dans le groupe de mots : c est la
+    //  meme garde quand la recherche s etale (anschlaege.erstellen).
+    const suchAnfang = /\b(?:schon|zuletzt|zwilling|doppelt|gleicherInhalt)\w*\s*=\s*/;
+    const suchKern = /\.(?:find|findLast|some)\s*\(|\bletzte\w*\s*\(/;
+    const exitPraesenz = /\bif\s*\(\s*(?:schon|zuletzt|zwilling|doppelt|gleicherInhalt)\w*\s*(?:\)|&&|\.|\?)/;
+    const exitZustand = /\bif\s*\(\s*!\s*(?:schon|zuletzt|zwilling|doppelt|gleicherInhalt)\w*\s*\|\|[^)]*[!=]==/;
+    let suchIdx = -1;
+    for (let i = 0; i < korpus.length; i++) {
+      const c = korpus[i].code || "";
+      if (suchIdx < 0 && suchAnfang.test(c)) {
+        let satz = c; let j = i;
+        while (!/;/.test(satz) && j - i < 6 && j + 1 < korpus.length) { j++; satz += "\n" + (korpus[j].code || ""); }
+        if (suchKern.test(satz) && !/\.clientRequestId\s*===|===\s*clientRequestId\b/.test(satz)) { suchIdx = j; i = j; continue; }
+      }
+      if (suchIdx < 0) continue;
+      if (exitPraesenz.test(c) || exitZustand.test(c)) {
+        const sortie = [c, (korpus[i + 1] || {}).code || "", (korpus[i + 2] || {}).code || ""]
+          .some((x) => /\breturn\b|\bthrow\b/.test(x));
+        if (sortie) return { nr: korpus[i].nr, beleg: (korpus[i].txt || "").trim().slice(0, 90) };
+      }
+    }
+    return null;
+  })();
+  // ============================================================
+  //  17.10.2026 · TRAIN 4 — LA GARDE DE VACUITE DEVANT UNE REMISE A ZERO
+  //  (material.bewegungenLeeren). La porte VIDE des collections entieres
+  //  (son ecriture pose `: []` ou `: {}`) et SORT quand ce qu elle viderait
+  //  est deja vide — « un tableau deja vide ne se vide pas deux fois »
+  //  (17.09, Gate Sweep ⑦). Le rejeu ne reecrit rien et n empile rien, pas
+  //  meme sa ligne d audit. Elle ne vaut que si la sortie PRECEDE la pile :
+  //  une ligne d audit ajoutee AVANT la garde doublerait quand meme, et le
+  //  temoin du banc tient ce piege. La vacuite testee est celle d un champ
+  //  LU (`!S.bewegungen.length`), jamais d un parametre nu (`!ids.length`).
+  // ============================================================
+  const leerungsGardeWo = (() => {
+    let leert = false;
+    for (let i = 0; i < korpus.length && !leert; i++) {
+      const c = korpus[i].code || "";
+      if (!eigenesSchreiben.test(c)) continue;
+      let satz = c; let j = i;
+      while (!/;/.test(satz) && j - i < 8 && j + 1 < korpus.length) { j++; satz += "\n" + (korpus[j].code || ""); }
+      if (/:\s*\[\s*\]|:\s*\{\s*\}/.test(satz)) leert = true;
+    }
+    if (!leert) return null;
+    const ersteStapel = korpus.findIndex(stapelZeile);
+    for (let i = 0; i < korpus.length; i++) {
+      if (ersteStapel >= 0 && i >= ersteStapel) return null;
+      const c = korpus[i].code || "";
+      if (!/\bif\s*\(\s*!\s*[A-Za-z_$][\w$]*\s*\.\s*[\w$.\s()|&![\]]*length\b|\bif\s*\(\s*!\s*Object\s*\.\s*keys\s*\(/.test(c)) continue;
+      const sortie = [c, (korpus[i + 1] || {}).code || "", (korpus[i + 2] || {}).code || "", (korpus[i + 3] || {}).code || ""]
+        .some((x) => /\breturn\b/.test(x));
+      if (sortie) return { nr: korpus[i].nr, beleg: (korpus[i].txt || "").trim().slice(0, 90) };
+    }
+    return null;
+  })();
   k["IDEMPOTENCE"] = !schreibend ? ohne(nichtSchreibend)
-    : (kennWo ? gruen("", kennWo) : (haeuftAn ? rot("I1") : ohne("I0")));
+    : (kennStabilWo ? gruen("", kennStabilWo)
+      : (idStabilWo ? gruen("", idStabilWo)
+        : (inhaltsGardeWo ? gruen("", inhaltsGardeWo)
+          : (schonGardeWo ? gruen("", schonGardeWo)
+            : (leerungsGardeWo ? gruen("", leerungsGardeWo)
+              //  17.10.2026 · TRAIN 4 — L EMPILEMENT LOCAL D UNE PORTE QUI NE
+              //  TIENT PAS LE MAGASIN. Trois portes de la dokumentation
+              //  (archivMitBelegen, postfachArchiv : l inventaire d un ZIP a
+              //  telecharger ; monatArchivieren : le rapport de cloture)
+              //  poussent dans des TABLEAUX LOCAUX qui meurent avec l appel.
+              //  Rien n y persiste par leur main : AUCUNE ecriture de magasin
+              //  dans leur corps (ni sSet, ni setItem, ni table, ni
+              //  schreibungVormerken) — ce qui s ecrit passe par une AUTRE
+              //  porte (this.archivieren, empreinte, verte a sa propre ligne)
+              //  ou n est que la trace au Verlauf, qui NOMME chaque geste a
+              //  dessein (K1690). C est la lehre de S3, portee a ⑧ : la
+              //  mesure vit chez la porte qui ecrit vraiment. On lit la pile
+              //  BRUTE expres : dire d une porte qui n ecrit rien qu elle
+              //  « remplace la clef entiere » (I0) serait une fausse phrase.
+              //  LE PIEGE tient au banc : une porte qui empile PUIS pose la
+              //  liste par sSet garde son rouge — elle a une ecriture propre.
+              : (!suche(korpus, eigenesSchreiben) && haeuftAnRoh ? ohne("I3")
+                : (haeuftAn ? (frischWo ? rot("I2") : rot("I1"))
+                  : ohne("I0"))))))));
 
   // ⑨ AUDIT — une entrée de Verlauf.
   const spurWo = suche(korpus, IDIOM.spur);
@@ -1257,6 +1973,36 @@ export function kontrollenVon(tor) {
   // de retour. Lu avant la forme de l'écriture : la marque dit ce que la porte
   // EST, et seule une porte qui la porte (vérifiée) passe par ici.
   else if (feststellt) k["RÜCKWEG"] = ohne("R3");
+  // ------------------------------------------------------------
+  //  18.10.2026 · train 4 — UNE DÉCLARATION ÉCRITE À LA MAIN PASSE DEVANT UNE
+  //  DEVINETTE DE FORME.
+  //
+  //  Le commentaire de cette chaîne promet depuis toujours que la paire peut
+  //  être « déclarée à la main par `@rueckweg <soeur>` au-dessus de la porte,
+  //  et alors VÉRIFIÉE ». Elle ne l'était pas : la marque n'était consultée
+  //  que dans le DERNIER `else`, après R2, R3 et R4. Une porte qui REMPLACE
+  //  une valeur au lieu d'empiler tombait donc sur R2 (`!haeuftAnGanz`) et sa
+  //  déclaration n'était jamais lue.
+  //
+  //  MESURÉ AVANT D'ÉCRIRE : 89 portes de la maison déclarent `@rueckweg`, et
+  //  39 de ces déclarations étaient écrasées. La plupart le sont à juste titre
+  //  par R0 — une porte qui EST elle-même un retour garde R0, et sa marque ne
+  //  fait que nommer son aller. Ce sont les autres que cette branche répare.
+  //
+  //  CE QUI L'A FAIT VOIR : en retirant un helper de rechnungRepository, deux
+  //  verts sont tombés. Le helper contenait un `push`, qui faisait lire la
+  //  porte comme « empile », ce qui la faisait TOMBER DANS LE DERNIER ELSE, là
+  //  où la déclaration est lue. Le vert ne venait donc pas d'une mesure mais
+  //  d'un accident de forme. La déclaration, elle, était écrite depuis
+  //  toujours et personne ne la lisait.
+  //
+  //  LA MARQUE RESTE VÉRIFIÉE : la sœur nommée doit exister dans le
+  //  repository. Une déclaration qui nomme une sœur absente ne vaut rien, et
+  //  la chaîne continue sans elle — un mot ne fabrique pas un vert.
+  // ------------------------------------------------------------
+  else if (tor.rueckwegErklaert && tor.rueckwegErklaert !== name
+    && [...(tor.geschwister || [])].includes(tor.rueckwegErklaert))
+    k["RÜCKWEG"] = gruen(RUECKWEG_WORT + tor.rueckwegErklaert);
   // R2 SE LIT AUSSI DANS LA FORME DE L'ÉCRITURE, pas seulement dans le nom.
   // Une porte qui REMPLACE un champ d'une pièce existante (`map`, une clé
   // réécrite) se défait par le même geste : marquer « reçu », trancher une
@@ -1278,13 +2024,36 @@ export function kontrollenVon(tor) {
     // préfixe entier manquait d'une lettre.
     const wurzel = (name.match(/^[a-z]+/) || [name])[0].slice(0, 6);
     const erklaert = tor.rueckwegErklaert || "";
+    // BUGS-947 · JOSAN-V2-007 — l'appariement se MESURE. Le nom propose, les
+    // champs ecrits confirment : la soeur doit toucher au moins un champ que
+    // cette porte ecrit, sinon elle ne defait pas ce que cette porte a pose.
+    // ET QUAND LA CARTE DES CHAMPS MANQUE, ON NE L'INVENTE PAS. Un appelant
+    // qui construit la porte a la main (le temoin du banc) ne passe pas
+    // `geschwisterFelder` : refuser faute de donnee fabriquerait un rouge que
+    // rien ne mesure, ce qui est le defaut symetrique du vert sur le nom
+    // seul. Sans la carte, l'appariement retombe donc sur le nom — et dans le
+    // balayage reel la carte est toujours la, donc la mesure tient ou elle
+    // compte.
+    const felderKarte = tor.geschwisterFelder instanceof Map ? tor.geschwisterFelder : null;
+    const meineFelder = (felderKarte && felderKarte.get(name)) || new Set();
+    const beruehrtDasselbe = (g) => {
+      if (!felderKarte) return true;                    // carte absente : pas de mesure
+      const seine = felderKarte.get(g) || new Set();
+      for (const f of meineFelder) if (seine.has(f)) return true;
+      return false;
+    };
     const bruder = [...geschwister].find((g) => {
       if (g === name) return false;
       if (erklaert && g === erklaert) return true;            // la paire déclarée, vérifiée ici
       if (!IDIOM.rueckweg.test(g)) return false;
-      if (einWort) return true;                               // même domaine, même repository
-      if (stamm.length >= 3 && g.startsWith(stamm)) return true;
-      return wurzel.length >= 4 && g.toLowerCase().startsWith(wurzel);
+      // Le nom seul ne fait plus la paire : « même repository, un nom qui
+      // ressemble à un retour » appariait `zuweisen` au premier
+      // `…Zuruecknehmen` venu. On demande la racine OU le radical, et dans
+      // les deux cas un champ écrit en commun.
+      const nameNah = einWort
+        || (stamm.length >= 3 && g.startsWith(stamm))
+        || (wurzel.length >= 4 && g.toLowerCase().startsWith(wurzel));
+      return nameNah && beruehrtDasselbe(g);
     });
     // UNE MARQUE DE LECTURE N'A PAS DE RETOUR, et n'en a pas besoin : elle ne
     // décide rien, elle date ce qui est déjà arrivé. La maison n'ouvre un
@@ -1322,6 +2091,30 @@ export function kontrollenVon(tor) {
   return k;
 }
 
+/** LES CHAMPS QU'UNE PORTE ECRIT — `st: "bestaetigt"`, `erledigt: true`,
+ *  `piece.status = …`, `[leserId]: …`. On ne retient que les lignes de CODE
+ *  (le recit est deja retire) et on laisse de cote les mots de structure qui
+ *  ne disent rien du metier : sans cela, deux portes quelconques partageraient
+ *  `id`, `ts` ou `am` et tout s'apparierait a tout. */
+const FELD_BANAL = new Set(["id", "ts", "am", "von", "wann", "zeit", "stand", "art",
+  "typ", "key", "schluessel", "store", "ok", "anzahl", "details", "ref", "akteur",
+  "aktion", "nachher", "vorher", "grund", "quelle", "snap", "v"]);
+export function felderVon(korpus) {
+  const raus = new Set();
+  for (const z of korpus || []) {
+    const code = z.code || "";
+    for (const m of code.matchAll(/\b([A-Za-z_$][\w$]*)\s*:\s*(?![:=])/g)) {
+      const f = m[1];
+      if (!FELD_BANAL.has(f) && f.length > 2) raus.add(f);
+    }
+    for (const m of code.matchAll(/\.\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g)) {
+      const f = m[1];
+      if (!FELD_BANAL.has(f) && f.length > 2) raus.add(f);
+    }
+  }
+  return raus;
+}
+
 /** LES PORTES QUE LA MAISON DISPENSE DE TRACE, telles que la BANQUE n°158
  *  les nomme (src/__tests__/n158-kein-akt-ohne-spur.test.js, `BEKANNT`). Ce
  *  balayage ne s'invente pas de dispense : il LIT celle qui existe, écrite,
@@ -1355,7 +2148,7 @@ export function ohneSpurBekannt(wurzel = SRC) {
  *  faire serait inventer une règle que la maison n'a pas. */
 export function monatsModuleVon(wurzel = SRC) {
   const raus = new Set();
-  for (const p of jsDateien(wurzel)) {
+  for (const p of quellDateien(wurzel)) {
     const text = readFileSync(p, "utf8");
     if (!/istGeschlossen\s*\(|monatSperrePruefen\s*\(|monats?(?:Tor|Wache|Sperre)[a-zA-Z]*\s*\(/.test(text)) continue;
     raus.add(modulVon(relSrc(p)));
@@ -1368,21 +2161,116 @@ export function monatsModuleVon(wurzel = SRC) {
  *  ecrits a la main dans IDIOM.recht. Ne comptent que ceux dont le corps
  *  consulte un ROLE ou la matrice des droits — un `darfXxx` qui ne regarde
  *  qu'une date n'est pas une serrure. Rend un motif, ou `null`. */
+// ============================================================
+//  16.10.2026 · BUGS-947 · L15 — UNE FENETRE DE N LIGNES N EST PAS UNE
+//  FONCTION, ET UN COMMENTAIRE N EST PAS DU CODE.
+//
+//  Les deux cartes ci-dessous (`rechtePrueferVon`, `gruendePrueferVon`)
+//  lisaient le corps d une definition sur une fenetre de 40 et de 60 LIGNES
+//  BRUTES. MESURE QUI L A SORTI, sur l arbre d integration des seize lots :
+//  `darfZoneUnterschreiben` (src/lib/dokument/unterschrift.js:304) portait son
+//  marqueur de droit a +39 lignes de son en-tete — DANS la fenetre de 40, a
+//  une ligne pres. Le lot L05 a corrige S057-5 en inserant onze lignes de
+//  commentaire et une ligne de code au milieu de la fonction : le marqueur est
+//  passe a +50, hors fenetre, le nom est sorti de la carte, et
+//  `dokumentAblage.unterschreiben` a perdu WRONG ACTOR (vert -> rouge) et
+//  LIVE RIGHT REMOVED (vert -> « ohne »). La fonction fait 71 lignes : elle
+//  n a jamais ete tronquee par sa taille, seulement par un chiffre.
+//
+//  C EST LE MEME MAL QUE LE VERROU DU MOIS DU LOT L09, par un troisieme bout :
+//  un geste legitime — ici EXPLIQUER son correctif — fait disparaitre une porte
+//  de la surveillance, et le registre dit « ohne », qui se lit « rien a
+//  surveiller ici ». Un instrument qui punit le bon geste pousse a ne pas le
+//  faire, et personne n ecrira plus de commentaire dans une fonction gardee.
+//
+//  LE REMEDE EST CELUI QUE `monatsPrueferVon` EMPLOIE DEJA : on borne la
+//  fonction par le COMPTE DE SES ACCOLADES, sur les lignes deshabillees, et on
+//  lit tout son corps. Une fleche d une ligne (`const darfX = (a) => b`) se
+//  ferme sur son point-virgule. Plus aucun chiffre a regler, donc plus rien a
+//  deregler : la mesure suit la fonction, quelle que soit sa longueur.
+// ============================================================
+/** LES N PROCHAINES LIGNES QUI PORTENT DU CODE (BUGS-947 · L15).
+ *  `nacktAlle` BLANCHIT les commentaires : une ligne de commentaire devient
+ *  "" et consomme pourtant une place dans une fenetre de N lignes. Toutes les
+ *  fenetres de ce fichier comptaient donc des lignes VIDES comme du code, et
+ *  onze lignes d'explication suffisaient a pousser une preuve dehors — ce qui
+ *  est arrive a `darfZoneUnterschreiben` par la carte des droits. On compte
+ *  donc les lignes QUI DISENT QUELQUE CHOSE, et expliquer son code redevient
+ *  gratuit. La fenetre ne s'elargit pas : elle cesse d'etre mangee. */
+function codeZeilen(lignes, von, wieviele, lies = (x) => x) {
+  const raus = [];
+  for (let j = von; j < lignes.length && raus.length < wieviele; j++)
+    if (String(lies(lignes[j]) || "").trim()) raus.push(lignes[j]);
+  return raus;
+}
+
+/** UN EN-TETE DE FONCTION, ET RIEN D AUTRE. `const _roh = {` est un OBJET :
+ *  son corps court sur des centaines de lignes et avale toutes ses methodes.
+ *  Mesure du 16.10 : en laissant passer `[=(]` comme autrefois, la carte des
+ *  validateurs de motif passait de 19 noms a 58, dont `_roh`, `tables`,
+ *  `todoRepository`, `PapierkorbKarte` et `ZeiterfassungZeile` — des magasins
+ *  et des composants d ecran dont le corps contient un `!clean(grund)`
+ *  quelque part. Un appel a `_roh(...)` aurait alors vallu une garde de
+ *  motif : c est le vert qui se tient sur une forme, exactement le mal que ce
+ *  lot repare. L ancien filtre par suffixe de nom en protegeait par accident ;
+ *  ici c est la FORME DE LA DEFINITION qui protege, et elle le fait pour les
+ *  deux cartes. Rend le nom, ou null. */
+function funktionsKopf(zeile) {
+  const f = /^\s*(?:export\s+)?(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(/.exec(zeile || "");
+  if (f) return f[1];
+  // `const x = (a) => …`, `const x = async (a) => …`, `const x = function …`
+  const c = /^\s*(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s+)?(?:function\b|\(|[A-Za-z_$][\w$]*\s*=>)/
+    .exec(zeile || "");
+  return c ? c[1] : null;
+}
+
+function koerperVonDefinition(nz, i) {
+  let tiefe = 0, begonnen = false;
+  for (let j = i; j < nz.length && j < i + 400; j++) {
+    const auf = (nz[j].match(/\{/g) || []).length;
+    const zu = (nz[j].match(/\}/g) || []).length;
+    tiefe += auf - zu;
+    if (auf) begonnen = true;
+    if (begonnen && tiefe <= 0) return nz.slice(i, j + 1);
+    // une fleche d une ligne, fermee par son point-virgule
+    if (!begonnen && /;\s*$/.test(nz[j])) return nz.slice(i, j + 1);
+  }
+  return nz.slice(i, Math.min(i + 400, nz.length));
+}
+
 export function rechtePrueferVon(wurzel = SRC) {
   const namen = new Set();
-  for (const p of jsDateien(wurzel)) {
+  for (const p of quellDateien(wurzel)) {
     const text = readFileSync(p, "utf8");
     if (!/\bdarf[A-Z]/.test(text)) continue;
     const zeilen = text.split(/\r?\n/);
-    for (let i = 0; i < zeilen.length; i++) {
+    // Les lignes DESHABILLEES : un droit cite dans un commentaire n'est pas un
+    // droit, et les accolades d'une chaine ne bornent rien.
+    const nz = nacktAlle(zeilen);
+    for (let i = 0; i < nz.length; i++) {
+      // L'en-tete d'origine : le prefixe `darf` suffit a ecarter un objet
+      // litteral, et le restreindre a une forme de fonction faisait perdre
+      // 33 des 65 predicats (mesure du 16.10) — la maison ecrit ses droits
+      // sous des formes que je n'enumererai pas mieux que son prefixe.
+      // SEULE la fenetre de 40 lignes disparait ici.
       const m = /^\s*(?:export\s+)?(?:const|function)\s+(darf[A-Za-z_\$][\w\$]*)\s*[=(]/
-        .exec(zeilen[i] || "");
+        .exec(nz[i] || "");
       if (!m) continue;
+      const MARQUE = /\b(?:drole|rolle|rollen|schreibRechte|DISPO_ALLOW|SCHREIB_BEREICHE|darfSchreiben|istProfil)\b/;
+      // L'UNION DES DEUX LECTURES, et c'est voulu : la fenetre d'autrefois
+      // s'arretait a 40 lignes mais pouvait aussi DEBORDER sur la fonction
+      // voisine (son seul arret est une accolade en colonne 0), et six
+      // predicats du depot n'entrent QUE par ce debordement — `darfSehen`,
+      // `darfEingeplant`, `darfSchicht`, `darfUrteilen`, `darfAbrechnen`,
+      // `darfNachtrag`. Les retirer serait une autre reparation, a faire sur
+      // une mesure a elle : je repare ici un faux ROUGE, pas un faux vert, et
+      // je ne vais pas en ouvrir un second a la fin d'une campagne. Le
+      // debordement est NOMME dans mon rapport. Le corps structurel, lui,
+      // n'ajoute que des noms, donc il ne peut rien faire perdre.
       let ende = i + 1;
-      while (ende < zeilen.length && ende < i + 40 && !/^[})]/.test(zeilen[ende])) ende++;
-      const koerper = zeilen.slice(i, ende + 1).join("\n");
-      if (/\b(?:drole|rolle|rollen|schreibRechte|DISPO_ALLOW|SCHREIB_BEREICHE|darfSchreiben|istProfil)\b/
-        .test(koerper)) namen.add(m[1]);
+      while (ende < nz.length && ende < i + 40 && !/^[})]/.test(nz[ende])) ende++;
+      if (MARQUE.test(nz.slice(i, ende + 1).join("\n"))
+        || MARQUE.test(koerperVonDefinition(nz, i).join("\n"))) namen.add(m[1]);
     }
   }
   return namen.size ? new RegExp("\\b(?:" + [...namen].join("|") + ")\\s\*\\(") : null;
@@ -1395,10 +2283,20 @@ export function rechtePrueferVon(wurzel = SRC) {
  *  sans le mot. Rend un motif, ou `null`. */
 export function gruendePrueferVon(wurzel = SRC) {
   const namen = new Set();
-  for (const p of jsDateien(wurzel)) {
+  for (const p of quellDateien(wurzel)) {
     const text = readFileSync(p, "utf8");
     if (!/[Gg]rund|[Bb]egr(?:ue|\u00fc)ndung/.test(text)) continue;
     const zeilen = text.split(/\r?\n/);
+    // ============================================================
+    //  ① LE NOM QUE LA MAISON DONNE A UN VALIDATEUR — INCHANGE, MOT POUR MOT.
+    //  Dix-neuf validateurs entrent par ici, dont sept (`notizMitPruefung`,
+    //  `rechtFehler`, `zFehler`, `formFehler`, `rFehler`, `aFehler`,
+    //  `nFehler`) n'entrent QUE par cette lecture-la, avec sa fenetre de 60
+    //  lignes brutes. Je ne la touche pas : j'ai essaye de l'« ameliorer » en
+    //  lisant les lignes deshabillees et en bornant par les accolades, et la
+    //  carte perdait ces sept noms pour en gagner onze autres — de la barate,
+    //  pas une reparation, et personne ne m'a demande celle-la.
+    // ============================================================
     for (let i = 0; i < zeilen.length; i++) {
       const m = /^\s*(?:export\s+)?(?:const|function)\s+([A-Za-z_\$][\w\$]*(?:Fehler|Wache|Pruefung))\s*[=(]/
         .exec(zeilen[i] || "");
@@ -1411,8 +2309,131 @@ export function gruendePrueferVon(wurzel = SRC) {
         || /[Gg]rund\s*\?\?\s*""/.test(koerper))
         namen.add(m[1]);
     }
+    // ============================================================
+    //  ② LA DECISION RENDUE SUR-LE-CHAMP — AJOUT DU 16.10.2026 (BUGS-947, L15).
+    //
+    //  MESURE QUI L'A SORTI, sur l'arbre d'integration des seize lots : le lot
+    //  L11 a sorti la decision du retrait d'un message dans
+    //  `zuruecknehmenEntscheid` (src/modules/chat/repository.js:146), une
+    //  fonction PURE EXPORTEE dont le corps porte exactement le mot exige —
+    //  `if (!clean(grund)) return { verboten: "grund" };` (:154). Elle ne finit
+    //  par aucun des trois suffixes de ①, donc elle n'est jamais entree dans la
+    //  carte, et `chatRepository.nachrichtZuruecknehmen` a perdu MISSING REASON
+    //  (vert -> ROUGE) alors que LA GARDE EST INTACTE : factoriser la decision
+    //  etait le bon geste. C'est le meme mal que le verrou du mois du lot L09 et
+    //  que le predicat de droit de `darfZoneUnterschreiben` — un idiome qui
+    //  quitte le corps de la porte, et une surveillance qui tombe en silence.
+    //
+    //  CE CHEMIN N'OTE RIEN A ①, IL S'AJOUTE. Et il est etroit, parce qu'un
+    //  corps nu ne suffit pas : en acceptant toute definition dont le corps
+    //  porte le mot et un `return`, la carte passait de 19 noms a 58, dont
+    //  `_roh` et les vingt-six magasins `_…Roh` du depot, `tables`,
+    //  `todoRepository`, `BoxCard`, `PapierkorbKarte`, `ZeiterfassungZeile`,
+    //  `Zeile` — des OBJETS et des COMPOSANTS D'ECRAN dont le corps contient un
+    //  `!clean(grund)` quelque part. Un appel a `Zeile(...)` aurait alors vallu
+    //  une garde de motif : le vert qui se tient sur une forme, le mal meme que
+    //  ce lot repare. Trois exigences le tiennent dehors :
+    //    · un EN-TETE DE FONCTION (`funktionsKopf`), jamais `const x = {` ;
+    //    · un nom qui commence en MINUSCULE — un composant de ce depot porte
+    //      toujours une capitale ;
+    //    · le manque de motif ET son `return`/`throw` sur la meme ligne ou dans
+    //      les deux suivantes : la decision est rendue SUR-LE-CHAMP.
+    //  MESURE. Sur ma base, ② n'ote rien a ① et ajoute UN nom :
+    //  `korrekturEintrag` (src/lib/konsequenzen.js:64), dont le corps porte
+    //  `if (!clean(grund)) return { fehler: "Grund ist Pflicht — eine
+    //  Korrektur ohne Grund erklaert nichts" };`. C'est un validateur de motif
+    //  parfait que ① manquait POUR SON NOM SEUL, et le trouver est la preuve
+    //  que la regle vise juste. Sur l'arbre des seize lots, ② ajoute en plus
+    //  `zuruecknehmenEntscheid`, celui par qui tout ceci a commence.
+    // ============================================================
+    const nz = nacktAlle(zeilen);
+    const MANQUE = /!\s*(?:clean|sauber|String)?\s*\(?\s*[a-zA-Z]*[Gg]rund\b|[Gg]rund\s*\?\?\s*""/;
+    // CE QUE RENDRE UN REFUS VEUT DIRE : un objet de refus de la maison, ou
+    // une levee. Rendre `null`, une valeur masquee ou une origine de taux
+    // n'est pas refuser. Sans cette exigence, `grundMaskiert` (qui MASQUE un
+    // motif), `satzHerkunft` (une origine de taux) et onze autres entraient.
+    const REFUS = /\bthrow\b|\breturn\s*\{\s*(?:verboten|refus|fehler|error|ok\s*:\s*false)\b/;
+    for (let i = 0; i < nz.length; i++) {
+      // TOP-NIVEAU ET EXPORTEE. Les gestionnaires d'un ecran
+      // (`const zurueck = async (id) => {` dans un composant, indente) posent
+      // un motif, ils ne l'EXIGENT pas : les laisser entrer aurait fait
+      // compter `zurueck(...)` comme une garde de motif — un faux vert, le mal
+      // meme que ce lot repare. Mesure : onze noms ecartes ainsi.
+      if (!/^export\s/.test(nz[i] || "")) continue;
+      const nom = funktionsKopf(nz[i]);
+      if (!nom || nom.length < 4 || !/^[a-z_$]/.test(nom) || namen.has(nom)) continue;
+      const koerper = koerperVonDefinition(nz, i);
+      if (koerper.length < 2) continue;         // une fleche d'une ligne ne refuse rien
+      if (koerper.some((z, j) =>
+        MANQUE.test(z) && koerper.slice(j, j + 3).some((y) => REFUS.test(y))))
+        namen.add(nom);
+    }
   }
-  return namen.size ? new RegExp("\\b(?:" + [...namen].join("|") + ")\\s\*\\(") : null;
+  return namen.size ? new RegExp("\\b(?:" + [...namen].join("|") + ")\\s*\\(") : null;
+}
+
+// ============================================================
+//  16.10.2026 · BUGS-947 · L15 — FACTORISER NE DOIT PAS FAIRE DISPARAITRE UNE
+//  PORTE DE LA SURVEILLANCE.
+//
+//  MESURE RAPPORTEE PAR LA COORDINATION CETTE NUIT, sur l'arbre
+//  d'integration : quatre portes du lot L09 passent de « gruen » a « ohne »
+//  sur CLOSED MONTH. Les trois lignes de preuve que le registre citait
+//  EXISTENT ENCORE, a l'identique ; l'une des portes a meme gagne deux
+//  verrous de plus. La protection n'a pas bouge — elle est plus forte.
+//
+//  CE QUI A BOUGE, C'EST L'INSTRUMENT. L09 a sorti le calcul du mois dans des
+//  fonctions d'appui (`lnMonatVerriegeltFuer`, `lnZeitraumVerriegelt`). Les
+//  mots du verrou sont partis avec elles, le corps de la porte ne les montre
+//  plus, et le balayage a conclu « sans objet ». Une porte qui etait REGARDEE
+//  ne l'est plus, et le registre ne dit pas qu'il a cesse de regarder : il
+//  dit « ohne », qui se lit « rien a surveiller ici ».
+//
+//  C'EST LE MEME MAL QUE LES VERTS DOUBLE CLICK, PAR L'AUTRE BOUT : la-bas
+//  une forme PRESENTE faisait conclure a un comportement, ici une forme
+//  ABSENTE fait conclure a une absence de sujet. Et le pire est qu'un
+//  instrument qui punit le bon geste (factoriser) pousse a ne pas le faire.
+//
+//  LE REMEDE EST CELUI QUE LA MAISON EMPLOIE DEJA DEUX FOIS — la carte des
+//  validateurs de motif (`gruendePrueferVon`) et celle des predicats de droit
+//  (`rechtePrueferVon`) : on dresse la carte des fonctions dont LE CORPS
+//  porte le verrou du mois, et un appel a l'une d'elles vaut le verrou. Le
+//  vert cite alors la ligne de l'APPEL, ce qui est la verite : c'est la que
+//  la porte atteint le verrou.
+//
+//  LA CARTE SE DRESSE SUR LES DEFINITIONS, jamais sur les noms : une fonction
+//  qui s'appelle `monatPruefen` sans rien verifier n'entre pas, et
+//  `lnZeitraumVerriegelt` entre parce que son corps consulte le verrou.
+// ============================================================
+export function monatsPrueferVon(wurzel = SRC) {
+  const namen = new Set();
+  for (const p of quellDateien(wurzel)) {
+    const text = readFileSync(p, "utf8");
+    if (!IDIOM.monat.test(text)) continue;
+    const zeilen = text.split(/\r?\n/);
+    // Les lignes DESHABILLEES : un verrou cite dans un commentaire n'est pas
+    // un verrou (lecon de legacy/App.jsx, qui parle de sept domaines qu'il ne
+    // garde pas).
+    const nz = nacktAlle(zeilen);
+    // Les bornes de chaque fonction du fichier, par le compte des accolades
+    // de la maison — jamais par une fenetre de soixante lignes, qui deborde
+    // sur la voisine et ramasse `const q = (` parce qu'un verrou passe plus
+    // bas (premier essai du 16.10 : 311 noms, dont `a`, `S` et `ws`).
+    for (const [name, fn] of hilfsFunktionen(zeilen, nz)) {
+      if (name.length < 4) continue;                  // ni `q`, ni `ab`, ni `st`
+      // UN CORPS A ACCOLADES, et la raison est mesuree : `hilfsFunktionen`
+      // ferme une constante d'une ligne a la ligne SUIVANTE (`j > i`), donc
+      // une flechette d'une ligne (`const gleich = (x) => String(x)…`) se
+      // voit preter le corps de sa voisine. Trois faux noms venaient de la :
+      // `gleich`, `akteurName`, `WhatsAppExport`.
+      if (!/\{/.test(nz[fn.zeile - 1] || "")) continue;
+      const koerper = nz.slice(fn.zeile - 1, fn.bis).join("\n");
+      if (IDIOM.monat.test(koerper)) namen.add(name);
+    }
+  }
+  // La porte elle-meme ne s'auto-satisfait pas : `hilfsFunktionen` ne lit que
+  // les fonctions de premier niveau, jamais les methodes d'un magasin.
+  return namen.size ? new RegExp("\\b(?:" + [...namen].join("|") + ")\\s*\\(") : null;
 }
 
 /** LES APPELS D'UNE PORTE DEPUIS UN AUTRE FICHIER. Une porte déclarée
@@ -1501,6 +2522,7 @@ export function ruferVon(wurzel = SRC) {
 // ------------------------------------------------------------
 export function balayen(wurzel = SRC, opt = {}) {
   const tore = [];
+  Object.assign(helferGipfel, { hoehe: 0, tor: null, zeile: 0 });
   const rufer = ruferVon(wurzel);
   const monatsModule = monatsModuleVon(wurzel);
   const ohneSpur = ohneSpurBekannt(wurzel);
@@ -1508,7 +2530,9 @@ export function balayen(wurzel = SRC, opt = {}) {
   const gruendePruefer = gruendePrueferVon(wurzel);
   // …et celle des predicats de droit (meme methode, meme prudence).
   const rechtePruefer = rechtePrueferVon(wurzel);
-  for (const p of jsDateien(wurzel)) {
+  // …et celle des fonctions d'appui qui consultent le verrou du mois.
+  const monatsPruefer = monatsPrueferVon(wurzel);
+  for (const p of quellDateien(wurzel)) {
     const text = readFileSync(p, "utf8");
     // Les trois formes d'un magasin : la file (`seriellesRepository`), la
     // garde seule (`mitWache`, 17.09) et l'objet nu.
@@ -1536,7 +2560,8 @@ export function balayen(wurzel = SRC, opt = {}) {
       if (!/(Repository|Tor)$/.test(repo.exportName) && !istMagasinKonstruiert(text, repo.exportName) && !repo.domaene) continue;
       tore.push(...portenAusRepo(repo, {
         zeilen, nz, objekte, funktionen, wachen, glocken, wacheAlias, fremdRecht,
-        rel, p, text, rufer, monatsModule, ohneSpur, gruendePruefer, rechtePruefer, opt,
+        rel, p, text, rufer, monatsModule, ohneSpur, gruendePruefer, rechtePruefer,
+        monatsPruefer, opt,
       }));
     }
   }
@@ -1559,7 +2584,8 @@ export function balayen(wurzel = SRC, opt = {}) {
     const rel = relSrc(repo.datei);
     tore.push(...portenAusRepo(repo, {
       zeilen, nz, objekte, funktionen, wachen, glocken, wacheAlias, fremdRecht,
-      rel, p: repo.datei, text, rufer, monatsModule, ohneSpur, gruendePruefer, rechtePruefer, opt,
+      rel, p: repo.datei, text, rufer, monatsModule, ohneSpur, gruendePruefer, rechtePruefer,
+      monatsPruefer, opt,
     }));
   }
   tore.sort((a, b) => (a.modul + a.porte).localeCompare(b.modul + b.porte));
@@ -1574,9 +2600,32 @@ export function balayen(wurzel = SRC, opt = {}) {
  *  balayés : même entrées, même sorties, même ordre. */
 function portenAusRepo(repo, ctx) {
   const { zeilen, nz, objekte, funktionen, wachen, glocken, wacheAlias, fremdRecht,
-    rel, p, text, rufer, monatsModule, ohneSpur, gruendePruefer, rechtePruefer, opt } = ctx;
+    rel, p, text, rufer, monatsModule, ohneSpur, gruendePruefer, rechtePruefer,
+    monatsPruefer, opt } = ctx;
   const raus = [];
   const namen = new Set(repo.methoden.map((m) => m.name));
+  // ============================================================
+  //  BUGS-947 · JOSAN-V2-007 — « UNE SOEUR AU NOM QUI DEFAIT » N'EST PAS UNE
+  //  PREUVE D'INVERSION.
+  //
+  //  L'appariement acceptait, pour toute porte dont le nom est un seul verbe
+  //  (`TAT_WORT`), N'IMPORTE QUELLE soeur du meme repository dont le nom
+  //  ressemble a un retour (`if (einWort) return true;`). Deux portes du meme
+  //  magasin qui ne touchent pas la meme chose etaient donc declarees
+  //  symetriques : `zuweisen` s'appariait au premier `…Zuruecknehmen` venu.
+  //  Le registre portait le vert, et le nom seul le portait.
+  //
+  //  CE QU'ON MESURE A LA PLACE : les CHAMPS que chaque porte ecrit. Une
+  //  porte et son retour touchent forcement la meme chose — l'une la pose,
+  //  l'autre la reprend. On exige donc que les deux corps ecrivent au moins
+  //  un champ commun. La paire DECLAREE (`@rueckweg <soeur>`) garde sa
+  //  priorite : une declaration verifiee vaut mieux qu'une deduction.
+  // ============================================================
+  const geschwisterFelder = new Map();
+  for (const m of repo.methoden) {
+    const kp = korpusVon(m, zeilen, nz, objekte, funktionen);
+    geschwisterFelder.set(m.name, felderVon(kp));
+  }
   for (const m of repo.methoden) {
     const korpus = korpusVon(m, zeilen, nz, objekte, funktionen);
     if (!korpus.length) continue;
@@ -1597,7 +2646,12 @@ function portenAusRepo(repo, ctx) {
       korpus,
       signatur: signaturVon(korpus),
       geschwister: namen,
+      // BUGS-947 · JOSAN-V2-007 — les CHAMPS que chaque soeur ecrit, pour que
+      // l'appariement d'un retour se mesure au lieu de se deviner sur le nom.
+      geschwisterFelder,
       rueckwegErklaert: rueckwegErklaert(zeilen, m.zeile),
+      // La carte des appuis qui consultent le verrou du mois (BUGS-947, L15).
+      monatsPruefer,
       // Q-B1 — les trois marques neuves, contrôlées dans `kontrollenVon`.
       feststellung: feststellungErklaert(zeilen, m.zeile),
       leser: leserErklaert(zeilen, m.zeile, p, text),
@@ -1606,6 +2660,61 @@ function portenAusRepo(repo, ctx) {
       ohneDomaene: (() => {
         const w = wachen.get(repo.exportName);
         return !!w && w.ohneWache.has(m.name);
+      })(),
+      // ============================================================
+      //  16.10.2026 · BUGS-947 · L15 — UNE ECRITURE QUE LA PORTE NE JUGE PAS.
+      //
+      //  `seriellesRepository` et `mitWache` portent DEUX listes d'exclusion,
+      //  et une methode qui y figure echappe a la garde du droit :
+      //   · `nurLesen` : la methode sort de la file ET de la garde ;
+      //   · `ohneWache` (dans `torWache`) : la file la garde, le droit non.
+      //  Quand une telle methode ECRIT, son ecriture ne passe par AUCUN
+      //  jugement de droit — ni au navigateur, ni (depuis la migration
+      //  20261016090000) a la base, puisque sa cle doit alors sortir de la
+      //  matrice sous peine de casser l'ecran.
+      //
+      //  MESURE DU 16.10, REFAITE EN FIN DE JOURNEE : **VINGT-SIX** methodes de
+      //  ce genre ecrivent, sur **DOUZE** cles de `app_state`. J'avais ecrit
+      //  « vingt-trois sur onze » plus tot dans le lot, et ce chiffre a vieilli
+      //  dans ce commentaire sans que personne ne le remesure — y compris moi,
+      //  qui l'ai relaye deux fois. Un chiffre dans un commentaire est une
+      //  mesure DATEE, et celle-ci porte desormais sa date.
+      //
+      //  ET LES VINGT-SIX NE SONT PAS UNE SEULE POPULATION — c'est le partage
+      //  qui compte pour qui posera les gardes (detail au RAPPORT-L15) :
+      //    · 7 ne demandent RIEN : leur WRONG ACTOR est VERT, le droit est deja
+      //      demande dans leur propre corps (`darfDateien`, `planRechtFehler`,
+      //      `wache("korrekturAnfordern")`, `darfBerichteLesen`).
+      //    · 9 sont `W0` : une cascade, appelee par une porte qui a DEJA
+      //      verifie le droit (les cinq `mitarbeiterEntfernt` de l'Austritt,
+      //      les quatre de `notation`). Leur donner une garde d'acteur
+      //      casserait la cascade : le droit s'y demande chez l'appelant.
+      //    · 5 sont `W2` : un geste systeme ou une cascade NOMMEE (migration,
+      //      valeurs par defaut, storno).
+      //    · 3 sont `W3`/`W4` : une FESTSTELLUNG (`geoeffnet`,
+      //      `heruntergeladen` — refuser de constater, c'est faire taire le
+      //      dossier) et un droit qui suit une TATSACHE du document.
+      //    · **2 seulement sont `rot W1`** : aucun droit demande, aucune
+      //      tolerance — `materialRepository.uebersicht` et
+      //      `chatRepository.abteilungPosteingang`. Ce sont les deux que
+      //      `nurLesenGarde` vient de rougir, et les deux seules ou « donner
+      //      une garde » n'a pas besoin d'etre discute.
+      //
+      //  Ce drapeau les NOMME dans le registre, a
+      //  cote de `schreibend` : la porte ecrit (c'est vrai, et le balayage
+      //  l'a mesure), et personne ne demande son droit (c'est le defaut).
+      //
+      //  IL VOYAGE JUSQU'AU REGISTRE, a la difference d'`ohneDomaene` : le
+      //  generateur de la campagne (scripts/v10/lauf4/kontrollen.mjs) a
+      //  besoin de le lire pour ne pas exiger une FICHE DE FAITS d'une porte
+      //  qui n'a pas de garde a interroger — les onze controles, eux, parlent
+      //  tous du droit et du refus.
+      // ============================================================
+      ohneGarde: (() => {
+        const w = wachen.get(repo.exportName);
+        const ohneDomaene = !!w && w.ohneWache.has(m.name);
+        const nurLesen = !!repo.nurLesen && repo.nurLesen.has(m.name);
+        return ohneDomaene || nurLesen;
       })(),
       wacheAlias,
       fremdRecht,
@@ -1631,9 +2740,50 @@ function portenAusRepo(repo, ctx) {
       // La garde déclarée à l'export couvre cette porte — sauf si elle est
       // déclarée CASCADE, et alors l'appel est VÉRIFIÉ : un fichier d'un
       // autre module doit vraiment l'appeler, sinon la tolérance tombe.
+      // ============================================================
+      //  16.10.2026 · BUGS-947 · L15 · JOSAN-V2-016 — LA GARDE NE COUVRAIT
+      //  PAS CETTE PORTE, ET TROIS CELLULES S'APPUYAIENT SUR ELLE.
+      //
+      //  `wache` ecartait deja la methode nommee dans `ohneWache` (la liste
+      //  de `torWache`). Elle ne regardait PAS `nurLesen`, l'autre liste
+      //  d'exclusion — celle de `seriellesRepository`, qui sort la methode de
+      //  la file ET de la garde. Les trois controles de droit lisent
+      //  `tor.wache` en premier et rendent vert sur sa seule declaration :
+      //  une porte declaree `nurLesen` qui ECRIT recevait donc trois verts de
+      //  droit sur une garde qui ne la couvre pas. Le registre portait meme
+      //  la contradiction a un champ de distance : `ohneGarde: true` a cote
+      //  de `GOOD ACTOR: gruen`.
+      //
+      //  C'EST LE SENS COUTEUX de l'erreur : un faux rouge coute du temps, un
+      //  faux vert coute un defaut vivant. Et il ne s'agit pas de mieux
+      //  chiffrer une regex — la declaration qui tranche est DEJA lue par
+      //  `ohneGarde` deux champs plus haut ; il suffit que le verdict en
+      //  DECOULE.
+      //
+      //  MESURE DU 16.10, avant / apres, cellule par cellule sur les 7392 :
+      //  SIX cellules bougent, sur les DEUX seules portes dont un vert de
+      //  droit s'appuyait sur la declaration de garde
+      //  (`materialRepository.uebersicht` : `kv.uebersicht` ecrit
+      //  `sSet(MATERIAL_KEY, neu)` quand le fond des stammdaten a bouge ;
+      //  `chatRepository.abteilungPosteingang` : `chatIndexEintragen` repare
+      //  l'index et l'ECRIT). Les 38 autres verts de droit des 26 portes sans
+      //  garde ne bougent pas : leur preuve n'est pas la garde, c'est un
+      //  predicat de droit DANS leur corps (`darfDateien(drole)`,
+      //  `planRechtFehler`, `wache("korrekturAnfordern")`) — et un elargisse-
+      //  ment qui les aurait rougies aurait rougi 38 fois a tort.
+      //
+      //  AUCUNE TOLERANCE ICI, exprès : `duldung` (W0 / W2) ne s'ouvre que
+      //  pour `ohneWache`, la liste qui dit « la file garde, le droit non ».
+      //  `nurLesen` dit autre chose : « cette methode ne doit rien ecrire ».
+      //  Quand elle ecrit, la declaration est FAUSSE, et tolerer le vert
+      //  serait cacher exactement ce qu'on cherche.
+      // ============================================================
       wache: (() => {
         const w = wachen.get(repo.exportName);
-        return w && !w.ohneWache.has(m.name) ? w : null;
+        if (!w) return null;
+        if (w.ohneWache.has(m.name)) return null;
+        if (repo.nurLesen && repo.nurLesen.has(m.name)) return null;
+        return w;
       })(),
       // La TOLÉRANCE, et sa preuve. `W0` : un autre fichier de CODE joue
       // cette porte (jamais un écran — un écran ne juge pas un droit à la
@@ -1652,9 +2802,12 @@ function portenAusRepo(repo, ctx) {
     tor.kontrollen = kontrollenVon(tor);
     delete tor.signatur; delete tor.geschwister; delete tor.name; delete tor.rueckwegErklaert;
     delete tor.grundAmSchirm; delete tor.glocken; delete tor.gruendePruefer;
-    delete tor.rechtePruefer; delete tor.primitivBelegt;
+    delete tor.rechtePruefer; delete tor.primitivBelegt; delete tor.monatsPruefer;
     delete tor.wache; delete tor.duldung; delete tor.monatsModul; delete tor.ohneSpur;
     delete tor.feststellung; delete tor.leser; delete tor.tatsache; delete tor.ohneDomaene;
+    // `ohneGarde` ne dit quelque chose que d'une porte qui ECRIT : sur une
+    // lecture, « sans garde » est la normale et n'apprend rien.
+    if (!tor.schreibend) delete tor.ohneGarde;
     delete tor.wacheAlias; delete tor.fremdRecht;
     if (!opt.mitKorpus) delete tor.korpus;   // le corps ne va pas au registre : 450 ko deviendraient 12 Mo
     raus.push(tor);
@@ -1693,7 +2846,115 @@ export const KRITERIEN = JSON.stringify({
   // VOULUE, et non une régression. Mesuré : portes d'écriture 513 → 512,
   // lectures 159 → 160, et AUCUNE cellule des colonnes banc et écran ne
   // change (PASS 2 099, FAIL 466, BLOCKED 3 042, ohne Objekt 175).
-  gelernt: ["wacheAlias", "fremdRecht", "nurRepli", "nurLesenKommentiert"],
+  gelernt: ["wacheAlias", "fremdRecht", "nurRepli", "nurLesenKommentiert",
+    // ============================================================
+    //  16.10.2026 · BUGS-947 (L15) — LA REGLE DE LECTURE A CHANGE, ET
+    //  L'EMPREINTE LE DIT. Sans ces mots, la garde de memoire du banc
+    //  refuserait le registre neuf comme une REGRESSION, alors que les verts
+    //  perdus sont des verts VOULUS : ils ne prouvaient rien.
+    //
+    //  · `jsxGesehen` (JOSAN-V2-003) — tout ce que l'outil DEDUIT de la
+    //    source lit desormais les .jsx : les modules que la cloture du mois
+    //    gouverne (le module `legacy` entre), les predicats de droit, les
+    //    validateurs de motif. Aucune porte neuve : mesure faite avant
+    //    d'elargir, aucun .jsx n'exporte de magasin.
+    //  · `zweiterKlickZustand` (JOSAN-V2-004) — une garde d'EXISTENCE
+    //    (`if (!alt) throw`) ne compte plus comme garde de second clic ; la
+    //    condition doit interroger ce qui a CHANGE au premier clic. Mesure :
+    //    DOUBLE CLICK 0 rouge -> 228.
+    //  · `kennungStabil` (JOSAN-V2-004) — l'idempotence ne se lit plus dans
+    //    la PRESENCE du mot `id:` mais dans une ADRESSE stable ; une identite
+    //    fabriquee a l'ecriture sur une porte qui empile est rouge (I2).
+    //    Mesure : IDEMPOTENCE 1 rouge -> 33.
+    //  · `rueckwegGemessen` (JOSAN-V2-007) — un retour ne s'apparie plus sur
+    //    le NOM seul : la soeur doit ecrire au moins un champ que cette porte
+    //    ecrit. Mesure : 2 rouges, inchange — la faille existait, aucun vert
+    //    vivant ne s'y appuyait.
+    //  · `fassadeSchreibt` (JOSAN-V2-015) — une facade declaree `nurLesen`
+    //    dont le corps propre n'est QU'UNE delegation compte comme ecriture
+    //    quand le delegue ecrit. Mesure : portes d'ecriture 513 -> 514,
+    //    lectures 159 -> 158 (`materialRepository.uebersicht`).
+    //  · `monatSoeur` (mesure de L09, cette nuit) — le verrou du mois se lit
+    //    aussi dans une fonction d'appui que la porte APPELLE, et dont le
+    //    corps consulte le verrou (`monatsPrueferVon`, carte dressee sur les
+    //    definitions). Factoriser le calcul du mois ne fait plus disparaitre
+    //    une porte de la surveillance. Mesure : 14 noms d'appuis, DEUX
+    //    bascules, les deux « ohne » -> « gruen »
+    //    (`durchfuehrungRepository.setzen`, `kontrolleRepository.setzen`,
+    //    qui atteignent `abschlussRepository.istGeschlossen` par
+    //    `korrekturKontext`), verts 4007 -> 4009, rouges inchanges a 61.
+    //    AUCUN vert perdu : une regle qui ne fait que VOIR PLUS ne peut pas
+    //    en perdre, et la garde ② bis ci-dessous le verifie au lieu de le
+    //    croire.
+    // ============================================================
+    //  · `appuiOhneFenster` (mesure de la coordination sur l'arbre des seize
+    //    lots) — les cartes des predicats de droit et des validateurs de motif
+    //    ne lisent plus une definition sur une FENETRE DE N LIGNES BRUTES : le
+    //    corps se borne aussi par ses accolades. `darfZoneUnterschreiben`
+    //    portait son marqueur a +39 lignes, DANS la fenetre de 40 a une ligne
+    //    pres ; onze lignes de commentaire ajoutees par L05 l'ont pousse a
+    //    +50, et `dokumentAblage.unterschreiben` a perdu WRONG ACTOR et LIVE
+    //    RIGHT REMOVED alors que sa garde n'avait pas bouge. Union des deux
+    //    lectures : aucun nom perdu, 65 -> 65 sur ma base.
+    //  · `nurLesenGarde` (JOSAN-V2-016) — les trois controles de droit ne
+    //    rendent plus vert sur la DECLARATION d'une garde qui ne couvre pas
+    //    la porte : `wache` ecarte desormais la methode nommee dans
+    //    `nurLesen` comme elle ecartait deja celle de `ohneWache`. Mesure
+    //    cellule par cellule sur les 7392 : CINQ bougent, sur deux portes.
+    //    `materialRepository.uebersicht` GOOD ACTOR gruen -> rot (A1),
+    //    WRONG ACTOR gruen -> rot (W1), LIVE RIGHT REMOVED gruen -> ohne
+    //    (V1) ; `chatRepository.abteilungPosteingang` WRONG ACTOR gruen ->
+    //    rot (W1), LIVE RIGHT REMOVED gruen -> ohne (V1). Son GOOD ACTOR
+    //    TIENT, et c'est la preuve que la regle ne rougit pas en bloc : il
+    //    recoit `drole` dans sa signature, donc la porte sait qui agit meme
+    //    sans la garde. Les 38 autres verts de droit des 26 portes marquees
+    //    `ohneGarde` ne bougent pas non plus : leur preuve est un predicat
+    //    DANS leur corps, pas la garde.
+    //  · `reinerEntscheid` (meme mesure) — un validateur de motif se reconnait
+    //    aussi a son CORPS : une fonction exportee, de premier niveau, nommee
+    //    en minuscule, dont le manque de motif est refuse sur-le-champ par un
+    //    objet de refus ou une levee. `zuruecknehmenEntscheid` (L11) ne finit
+    //    par aucun des trois suffixes de la regle d'avant. Mesure : +1 nom sur
+    //    ma base (`korrekturEintrag`, un validateur que le nom seul cachait),
+    //    +1 de plus sur l'arbre des seize lots, aucun nom perdu.
+    //  · `korpusOhneRang` (L09) — le corpus d'une porte ne depend plus du
+    //    RANG DE DECLARATION de ses fonctions d'appui, et la preuve ne
+    //    s'arrete plus sur un relais. Voir le commentaire de `korpusVon`.
+    //  · `harteLoeschung` (constat de L07, 16.10, mesure par EXECUTION) — une
+    //    garde d'EXISTENCE devant une suppression DURE compte de nouveau comme
+    //    garde de second clic : quand le premier clic RETIRE la piece,
+    //    l'absence EST ce qu'il a change. Deux conditions, parce que la forme
+    //    directe exemptait trois portes de trop : la garde doit interroger la
+    //    piece TROUVEE PAR LA CLEF (pas un parametre d'entree) et le retrait
+    //    doit etre INCONDITIONNEL. Mesure : SIX cellules de ⑦, `rot` D1 ->
+    //    `gruen` ; les deux vrais rouges du meme constat restent rouges ;
+    //    verts 4011 -> 4017, rouges 67 -> 61, `ohne` inchange a 3314. Voir
+    //    `harteLoeschung`.
+    //  · `anhaengenGeklammert` (16.10, en cherchant le constat de L11) — un
+    //    empilement ecrit defensivement, `[...(x || []), neuf]`, n'est plus
+    //    invisible a ⑧ : le motif d'avant exigeait une LETTRE apres les trois
+    //    points. Deux portes se declaraient remplacantes (`ohne` I0) alors que
+    //    le banc de la maison les mesure empilantes. Lu par ⑧ seul, et le
+    //    commentaire de `haeuftAn` dit pourquoi (⑪ fabriquerait dix-sept faux
+    //    verts). Mesure : SIX cellules, toutes de `ohne` vers `rot` — ⑧ deux
+    //    (I0 -> I2), ⑦ quatre (D4 -> D1) ; rouges 61 -> 67, `ohne`
+    //    3320 -> 3314, verts INCHANGES a 4011, aucun vert perdu ni gagne.
+    // ============================================================
+    "jsxGesehen", "zweiterKlickZustand", "kennungStabil", "rueckwegGemessen",
+    "fassadeSchreibt", "monatSoeur", "appuiOhneFenster", "reinerEntscheid",
+    "korpusOhneRang", "anhaengenGeklammert", "harteLoeschung", "nurLesenGarde",
+    //  · `rueckwegGrenze` (18.10, train 4) — la declaration @rueckweg ne
+    //    deborde plus sur la porte voisine : la lecture remonte depuis la
+    //    porte, traverse vides et commentaires, et la premiere ligne de CODE
+    //    la borne. Mesure : SEPT verts RÜCKWEG retires, tous HERITES d'une
+    //    pile de transferts d'une ligne (stellungnahmeAntworten et
+    //    stellungnahmeStatus sous la marque d'ereignisEntscheiden ;
+    //    bestaetigen, ablehnen et erinnern sous celle de markAlleGelesen ;
+    //    tauschKollegeAntwort, qrEinzelKategorieSetzen, verbrauchsartSetzen
+    //    et rueckgabeNeuEntscheiden sous leurs voisines) ; et « neuEntscheiden »
+    //    entre dans selbstUmkehr (R2), une porte qui re-decide se defait
+    //    d'elle-meme, comme la Schuldfrage.
+    "rueckwegGrenze"],
 });
 
 // ------------------------------------------------------------
@@ -1751,13 +3012,27 @@ function main(argv) {
     }
     return;
   }
+  // BUGS-947 · JOSAN-V2-003 — `--ohne-tor` : les fichiers qui ECRIVENT sans
+  // porter de porte. Le balayage n'a rien a leur demander, donc ils ne
+  // paraissent ni verts ni rouges : c'est pour cela qu'il faut les COMPTER a
+  // cote du total, sinon « 3732 verts » se lit comme une couverture.
+  if (argv.includes("--ohne-tor")) {
+    const liste = schreibtOhneTor(SRC);
+    for (const f of liste) console.log(f);
+    console.log(`\n${liste.length} fichier(s) ecrivent sans porter de porte : hors des onze controles.`);
+    if (liste.length > 0) process.exitCode = 1;
+    return;
+  }
   const proKontrolle = {}; const proModul = {};
   for (const t of tore) for (const k of KONTROLLEN) {
     if ((t.kontrollen[k] || {}).stand !== "rot") continue;
     proKontrolle[k] = (proKontrolle[k] || 0) + 1;
     proModul[t.modul] = (proModul[t.modul] || 0) + 1;
   }
-  console.log(JSON.stringify({ summe, proKontrolle, proModul }, null, 1));
+  // `ohneTor` voyage AVEC le total : un compte de verts qui ne dit pas ce
+  // qu'il n'a pas regarde n'est pas une mesure, c'est une impression.
+  const ohneTor = schreibtOhneTor(SRC).length;
+  console.log(JSON.stringify({ summe: { ...summe, ohneTor }, proKontrolle, proModul }, null, 1));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main(process.argv.slice(2));

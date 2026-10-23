@@ -38,7 +38,11 @@ export default function FgNichtOptimiert({ zusammen = [], leer = [], doppel = []
   return (
     <section className="sec" data-anker="fg-nicht-optimiert">
       <div className="sec-h"><span className="sec-n">🧐</span>
-        <span className="sec-t">{tt("NICHT OPTIMIERTE FAHRTEN")} ({zusammen.length + leer.length + doppel.length + konflikte.length})</span></div>
+        {/* BUGS-947 S131-6 : le compte du titre oubliait `erkannt`, alors
+            que ces cartes sont listees juste en dessous. Le titre annonçait
+            « 3 » et l oeil en comptait cinq — et un etat vide se juge sur les
+            CINQ listes (`nichts`, plus haut), pas sur quatre. */}
+        <span className="sec-t">{tt("NICHT OPTIMIERTE FAHRTEN")} ({zusammen.length + leer.length + doppel.length + erkannt.length + konflikte.length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Gleiche Baustelle, getrennte Autos, leere Plätze — und Kraftstoff-Anfragen, die einer bestätigten Fahrgemeinschaft widersprechen. Die App zeigt; zusammengelegt wird von Hand.")}</div>
 

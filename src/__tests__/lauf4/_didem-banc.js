@@ -29,9 +29,13 @@ export async function monde(akteur = { name: "Wilfrid", rolle: "Administrator" }
   setVerlaufAkteur(akteur);
 }
 
-/** CE QUE LE REGISTRE DIT DE LA PORTE. Les treize portes y sont déclarées
- *  VERTES sur DOUBLE CLICK et sur IDEMPOTENCE : c'est le fait que ces bancs
- *  contredisent, et il se lit au registre lui-même, jamais de mémoire. */
+/** CE QUE LE REGISTRE DIT DE LA PORTE. Jusqu'au 16.10.2026 les treize portes
+ *  y étaient déclarées VERTES sur DOUBLE CLICK et sur IDEMPOTENCE : c'était le
+ *  fait que ces bancs contredisaient. BUGS-947 (L15) a corrigé la RÈGLE DE
+ *  LECTURE de ces deux contrôles, pas les portes : celles dont le registre
+ *  disait vert par une garde d'existence ou par une identité frappée à
+ *  l'écriture y sont maintenant ROUGES, et chaque banc dit lequel des deux
+ *  états il attend. Rien ne se lit de mémoire : tout vient du registre. */
 export function registreDitVert(nom) {
   const z = torZeile(nom);
   const k = (z && z.kontrollen) || {};

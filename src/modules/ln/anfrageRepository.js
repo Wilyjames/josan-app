@@ -37,8 +37,8 @@ const melde = (n) => notificationsRepository.sende(n)
 /** Trace best-effort : un journal muet ne fait jamais échouer la réclamation. */
 async function spure(e) {
   try {
-    const { logEreignis } = await import("../../lib/verlauf.js");
-    await logEreignis({ domaene: "ln", ...e });
+    const { logEreignis, ohneWarten } = await import("../../lib/verlauf.js");
+    const lauf = logEreignis({ domaene: "ln", ...e }); await ohneWarten(lauf);
   } catch (err) { console.warn("[ln-anfrage] Verlauf", err); }
 }
 
@@ -54,7 +54,7 @@ const _lnAnfrageRepositoryRoh = {
    *  partir de la règle métier). Une réclamation OUVERTE sur la même box est
    *  RELANCÉE plutôt que dupliquée — sinon le MA reçoit dix fois la même. */
   /** @rueckweg erledigen — une réclamation se clôt quand le Nachweis arrive. */
-  async anfordern({ key, tag, bi, titel, anr, von, bis, empfaenger = [], wer, ganzesTeam = false }) {
+  async anfordern({ key, tag, bi, titel, anr, von, bis, empfaenger = [], wer, ganzesTeam = false, clientRequestId = null }) {
     if (!key) throw new Error("Baustellenbox fehlt");
     const liste = await this.list();
     const jetzt = new Date().toISOString();
@@ -65,15 +65,25 @@ const _lnAnfrageRepositoryRoh = {
     // n'en avait reçu qu'une.
     if (offen && offen.letzteMahnung
       && Date.now() - Date.parse(offen.letzteMahnung) < 60000) return offen;
+    // 18.10.2026 · train 4 — ET LE MÊME ENVOI N'EST PAS UNE RELANCE DU TOUT.
+    // La borne couvrait la relance, pas la CRÉATION : le rejeu d'un
+    // « anfordern » frais (double clic, F5) fabriquait une « Erinnerung » une
+    // seconde après la demande (mesuré : mahnungen 0 → 1). Le temps ne peut
+    // pas trancher ici — le banc be-2409 ⑤ dit qu'une re-demande DÉLIBÉRÉE
+    // immédiate EST une Mahnung, et le banc gagne. C'est la CLEF DU
+    // FORMULAIRE qui tranche (l'idiome de la maison) : la même clef est le
+    // même geste ; un appelant sans clef garde le comportement d'hier.
+    const ruf = clean(clientRequestId) || null;
+    if (offen && ruf && offen.letzterRuf === ruf) return offen;
 
     const eintrag = offen
       ? { ...offen, mahnungen: (offen.mahnungen || 0) + 1, letzteMahnung: jetzt,
-        empfaenger, ganzesTeam }
+        empfaenger, ganzesTeam, letzterRuf: ruf }
       : { id: uid(), key, tag, bi: bi == null ? null : +bi,
         titel: clean(titel), anr: clean(anr) || null,
         von: von || null, bis: bis || null,
         empfaenger, ganzesTeam, status: "offen",
-        mahnungen: 0, wer: clean(wer) || null, createdAt: jetzt };
+        mahnungen: 0, wer: clean(wer) || null, createdAt: jetzt, letzterRuf: ruf };
 
     await sSet(LNANFRAGE_KEY, offen
       ? liste.map((a) => (a.id === eintrag.id ? eintrag : a))

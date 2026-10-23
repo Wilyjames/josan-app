@@ -33,9 +33,26 @@
 //  Aucune donnée personnelle dans ce fichier.
 // ============================================================
 import { clean } from "../../lib/format.js";
-import { isoDay, dayDate } from "../../lib/dates.js";
+import { berlinTag, dayDate } from "../../lib/dates.js";
 import { niemandVorOrt } from "../../lib/woche.js";
 import { fgAktualitaet, fgNichtDabei } from "./logic.js";
+
+// ------------------------------------------------------------
+//  BUGS-947 · 16.10.2026 — LE JOUR D UN EINSATZ EST CELUI DE BERLIN.
+//
+//  `lib/dates.js#isoDay` lit `getFullYear`/`getMonth`/`getDate`, donc
+//  l horloge DU POSTE. Un jour du plan est stocke a minuit UTC : a l ouest de
+//  Greenwich il se relit comme la VEILLE. Mesure, sous
+//  TZ=America/Los_Angeles : `isoDay(dayDate("2026-08-10T00:00:00.000Z", 0))`
+//  rend « 2026-08-09 », donc AUCUN Einsatz du lundi ne correspondait plus au
+//  jour demande — `planVorschlaege` rendait zero suggestion, et trois clauses
+//  de `erkennung.test.js` (plus une de n°477) tombaient sur la base intacte.
+//
+//  La racine vit dans `lib/dates.js`, hors du perimetre de ce lot : elle est
+//  routee a la coordination (un seul mot y suffit — `isoDay` doit rendre
+//  `berlinTag(d)`, que le meme fichier exporte deja). En attendant, CE module
+//  nomme son fuseau : etalon n°252, l entreprise decide, pas le navigateur.
+// ------------------------------------------------------------
 
 /** Les statuts d un covoiturage qui roule encore, ou qui devait rouler. */
 export const FG_LEBENDE_STATUS = Object.freeze(["Bestätigt", "Problem"]);
@@ -61,7 +78,7 @@ export function fahrtNachPlanaenderungListe({ week, einsaetze, fahrgemeinschafte
     if (!e || !clean(e.name)) continue;
     const tag = dayDate(week.monday, e.tag);
     if (!tag) { unklar += 1; continue; }
-    const datum = isoDay(tag);
+    const datum = berlinTag(tag);
     if (!jeTag.has(datum)) jeTag.set(datum, []);
     jeTag.get(datum).push({ name: clean(e.name), maId: clean(e.maId), baustelle: clean(e.baustelle), status: e.status });
   }
@@ -88,6 +105,15 @@ export function fahrtNachPlanaenderungListe({ week, einsaetze, fahrgemeinschafte
     // aussi l'autorité de la carte. Même semantique, à la lettre : la Baustelle
     // doit correspondre, et un homme organisé ailleurs n'est pas sans place.
     const ohnePlatz = fgNichtDabei(fg, { eintraege, fahrgemeinschaften });
+    // BUGS-947 S133-3 — UN CAS SANS PERSONNE N EST PAS UN CAS. `fgAktualitaet`
+    // emet le MEME `passagier_offen` pour un depassement de capacite
+    // (regle 8) que pour un passager qui n est plus planifie. Le motif est
+    // dans `FG_PLAN_MOTIFS`, donc un depassement ouvrait un cas « Fahrt nach
+    // Planänderung » alors que TOUT LE MONDE est encore planifie : `weg` vide,
+    // `ohnePlatz` vide, et une phrase « Nicht mehr eingeplant: » qui ne nomme
+    // personne. La capacite se juge ailleurs ; ici, sans nom, il n y a rien a
+    // dire a l homme.
+    if (!weg.length && !ohnePlatz.length) continue;
     const baustelle = clean(fg.baustelle);
     faelle.push({
       id: `fahrt_nach_planaenderung_${clean(fg.id) || `${norm(baustelle)}|${fg.datum}`}`,

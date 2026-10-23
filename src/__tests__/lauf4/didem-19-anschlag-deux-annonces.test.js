@@ -39,12 +39,18 @@ const annonces = async () => ((await anschlaegeRepository.list()).items) || [];
 describe(`LAUF 4 · D-IDEM ⑲ · ${PORTE} — une annonce publiée deux fois fait deux annonces`, () => {
   beforeEach(() => monde());
 
-  it("① SANS CLEF : le second envoi publie — le témoin de l'accusation", async () => {
-    await deuxFois(anschlaegeRepository.erstellen, { ...ANNONCE });
+  it("① SANS CLEF : le second envoi ne publie plus — l'accusation est RETOURNÉE", async () => {
+    // 15.10.2026 — cette clause était le témoin de l'accusation : sans clef,
+    // 2 annonces pour un clic, les MÊMES mots sous deux ids. 17.10.2026
+    // (train 4) : la porte a reçu la garde de contenu de la maison (la forme
+    // que Wilfrid a tranchée pour buero, 14-16.10) — l'égalité de contenu
+    // ENTIÈRE dans la minute, en sautant les pièces à clef. Le rejeu sans
+    // clef retombe sur l'annonce déjà écrite, et le second départ se NOMME.
+    const { deux } = await deuxFois(anschlaegeRepository.erstellen, { ...ANNONCE });
     const a = await annonces();
-    expect(a.length, `${PORTE} : sans clef, ${a.length} annonce(s) pour un clic`).toBe(2);
-    expect(a[0].titel === a[1].titel && a[0].text === a[1].text,
-      "et ce sont les MÊMES mots, sous deux ids").toBe(true);
+    expect(a.length, `${PORTE} : sans clef, ${a.length} annonce(s) pour un clic`).toBe(1);
+    expect(deux.wiederholung, "et le second départ se nomme").toBe(true);
+    expect(deux.anschlag.id, "l'annonce rendue est celle déjà écrite").toBe(a[0].id);
   });
 
   it("② LA CORRECTION : le MÊME ENVOI livré deux fois n'est QU'UNE annonce", async () => {

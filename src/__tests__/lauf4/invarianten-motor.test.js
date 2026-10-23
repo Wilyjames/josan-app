@@ -137,10 +137,20 @@ describe("LAUF 4 · les promesses d'état et de temps", () => {
     // juste, et il est mesuré ici. Rouge seulement si la loi se taisait :
     // c'est exactement le défaut que l'invariant surveille, et on le joue en
     // faisant taire la loi.
-    const w = mit((welt, kv) => { kv[`plan:week:${WOCHE_TAG}`].blocks[0].days[3].uhrzeit = "10:00-19:00"; });
+    // 22.10.2026, ORDRE DE WILFRID (15 h 12, famille clause 553) : l'UHRZEIT
+    // ne périme plus une confirmation (`gleicherFingerprint` ignore le champ
+    // u). Le plan se déplace donc ici par la BAUSTELLE — un champ qui exige
+    // TOUJOURS la re-signature — et l'invariant reste mesuré en entier.
+    const w = mit((welt, kv) => { kv[`plan:week:${WOCHE_TAG}`].blocks[0].titles[3] = "B05-Nord"; });
     expect(urteil(w, "BESTAETIGUNG-FINGERPRINT").urteil).toBe("gruen");
-    rotMit(w, "BESTAETIGUNG-FINGERPRINT", ORTE.unterschrift, "10:00-19:00",
+    rotMit(w, "BESTAETIGUNG-FINGERPRINT", ORTE.unterschrift, "B05-Nord",
       { gesetze: { statusFuer: () => ({ st: "bestaetigt" }) } });
+    // Et la règle du 15 h 12 elle-même, épinglée : une heure déplacée, MÊME
+    // la loi muselée, ne contredit plus la signature — l'empreinte la garde,
+    // la comparaison l'ignore.
+    const wu = mit((welt, kv) => { kv[`plan:week:${WOCHE_TAG}`].blocks[0].days[3].uhrzeit = "10:00-19:00"; });
+    expect(urteil(wu, "BESTAETIGUNG-FINGERPRINT",
+      { gesetze: { statusFuer: () => ({ st: "bestaetigt" }) } }).urteil).toBe("gruen");
   });
 
   it("GESCHLOSSENER-MONAT-KEINE-SCHRIFT : une heure écrite pendant la fermeture", () => {

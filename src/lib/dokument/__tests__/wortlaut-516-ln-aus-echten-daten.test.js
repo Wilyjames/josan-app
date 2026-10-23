@@ -25,7 +25,7 @@ import { planAbleiten, planFolgen, kundeFuerPlan, PLANFOLGER_OFFEN, PLANFOLGER_S
 import { checklisteGrappen } from "../../checkliste.js";
 import { lnwTypAusName, LNW_FWD, LNW_INFRAGO } from "../../kunden.js";
 import { abgeleiteteLnIndex, abgeleiteterLn } from "../abgeleitet.js";
-import { lnManagementListe, lnBaustellenboxen, mgmtBilanz, boxenBilanz } from "../../../modules/ln/management.js";
+import { lnManagementListe, lnBaustellenboxen, mgmtBilanz } from "../../../modules/ln/management.js";
 import { postfachLn } from "../../../modules/dateien/logic.js";
 import { LN_STATUS_META, lnVorhanden } from "../../../modules/ln/logic.js";
 

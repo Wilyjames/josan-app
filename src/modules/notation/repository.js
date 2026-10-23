@@ -17,7 +17,7 @@ import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { clean } from "../../lib/format.js";
-import { logEreignis, verlaufListe, verlaufAkteur } from "../../lib/verlauf.js";
+import { logEreignis, ohneWarten, verlaufListe, verlaufAkteur } from "../../lib/verlauf.js";
 import {
   stellungnahmeFehler, verursacherEreignis, puenktlichkeitDelta, SCHULD_STATUS,
   regelnFehler, notationRegelnMitStandard, schuldEntscheidungFehler,
@@ -49,6 +49,36 @@ const uid = () =>
   (typeof crypto !== "undefined" && crypto.randomUUID)
     ? crypto.randomUUID()
     : "no-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+
+/* ============================================================
+ *  BUGS-947 · S179-6 — UNE SEULE PORTE SUR QUATRE REGARDAIT LE MOIS CLOS.
+ *
+ *  `bewertungLoeschen` (plus bas) pose le verrou depuis le R6 du 04.09 et
+ *  écrit lui-même la règle : « la note ne paie personne, mais elle est
+ *  DATÉE : un mois photographié ne se réécrit pas par la bande ». Trois
+ *  gestes voisins ajoutaient ou retiraient pourtant des points dans un mois
+ *  clos sans rien demander : `schuldEntscheiden` (il pose ou reprend le
+ *  malus du fautif), `stellungnahmeLoeschen` (il efface l'affaire ET ses
+ *  points) et `bewertungZuruecknehmen` (il reprend ce qu'une détection
+ *  automatique avait posé).
+ *
+ *  LE CHEMIN EST RARE — il faut un fait daté dans un mois déjà clos — et
+ *  c'est précisément pourquoi personne ne le voyait. Même porte, même
+ *  message : celui que `bewertungLoeschen` donne déjà.
+ * ========================================================== */
+async function notenMonateFrei(ereignisse, was) {
+  const monate = [...new Set((ereignisse || [])
+    .map((e) => bewertungMonat(e)).filter(Boolean))];
+  for (const monat of monate) {
+    let zu;
+    // Un dépôt de clôture injoignable ne doit pas bloquer un geste de note :
+    // la même tolérance que `statistik/repository.js#monatsWache`.
+    try { zu = await abschlussRepository.istGeschlossen(monat); }
+    catch { continue; }
+    if (zu) throw new Error(`Monat ${monat} ist abgeschlossen — `
+      + `${was || "Korrektur"} nicht möglich`);
+  }
+}
 
 // 05.09.2026 — décision 20 : `notenVorschlaege` est le bac des points de note
 // CONSTATÉS PAR LA MACHINE ET PAS ENCORE DÉCIDÉS. Il vit dans la même clé que
@@ -129,7 +159,7 @@ async function zieheMeldungenZurueck(stId, maId) {
 // ============================================================
 /** Trace best-effort : un journal muet ne fait jamais échouer l'action. */
 async function spure(e) {
-  try { await logEreignis({ domaene: "notation", ...e }); }
+  try { const lauf = logEreignis({ domaene: "notation", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[notation] Verlauf", err); }
 }
 
@@ -294,12 +324,24 @@ const kv = {
    *  durchgeführt », puis reconnaît son erreur). Sans cela, la note du
    *  Mitarbeiter reste punie pour une faute qui n'a pas eu lieu — et il n'a
    *  aucun moyen de le faire corriger. */
-  async bewertungZuruecknehmen({ mitarbeiterId, quelle, refId, akteur = null }) {
-    if (!mitarbeiterId || !refId) return { entfernt: 0 };
+  /** BUGS-947 · S179-8 — `ereignisId` NOMME L'ÉVÉNEMENT, et c'est le seul
+   *  qui part. Sans lui, la reprise ne sait désigner qu'un FAIT (`refId`), et
+   *  deux points de note posés sur le même fait — une reprise de proposition
+   *  et une donnée d'avant la décision n°20, par exemple — tombaient
+   *  ensemble. L'appelant qui connaît l'id de son propre événement le passe ;
+   *  les cascades qui ne le connaissent pas gardent le filtre par fait. */
+  async bewertungZuruecknehmen({ mitarbeiterId, quelle, refId, ereignisId = null, akteur = null }) {
+    if (!mitarbeiterId || !(refId || ereignisId)) return { entfernt: 0 };
     const S = norm(await sGet(NOTATION_KEY, null));
-    const bleibt = S.bewertungEreignisse.filter((e) =>
-      !(e.mitarbeiterId === mitarbeiterId && e.refId === refId && (!quelle || e.quelle === quelle)));
+    const bleibt = S.bewertungEreignisse.filter((e) => (ereignisId
+      ? !(e.id === ereignisId && e.mitarbeiterId === mitarbeiterId)
+      : !(e.mitarbeiterId === mitarbeiterId && e.refId === refId && (!quelle || e.quelle === quelle))));
     const entfernt = S.bewertungEreignisse.length - bleibt.length;
+    // S179-6 : reprendre un malus REMONTE une note. Dans un mois clos, c'est
+    // la bande qui réécrit la photo — même verrou que `bewertungLoeschen`.
+    if (entfernt)
+      await notenMonateFrei(S.bewertungEreignisse.filter((e) => !bleibt.includes(e)),
+        "Rücknahme");
     if (entfernt) await sSet(NOTATION_KEY, { ...S, bewertungEreignisse: bleibt });
     // 03.09.2026 — banc SPUR (A10). Reprendre un malus REMONTE une note. Sans
     // trace, la note change sans que personne puisse dire pourquoi — le tort
@@ -317,7 +359,8 @@ const kv = {
       await spure({ aktion: "bewertung_zurueckgenommen", ref: refId,
         akteur: akteur || (verlaufAkteur() || {}).name || null,
         vorher: String(S.bewertungEreignisse.length), nachher: String(bleibt.length),
-        details: { mitarbeiterId, quelle: quelle || null, entfernt, punkte } });
+        details: { mitarbeiterId, quelle: quelle || null, ereignisId: ereignisId || null,
+          entfernt, punkte } });
     }
     return { entfernt };
   },
@@ -479,11 +522,31 @@ const kv = {
     const v = (S.notenVorschlaege || []).find((x) => x && x.id === id);
     if (!v) throw new Error("Vorschlag nicht gefunden");
     if (v.status === entscheidung) return v;
+    // 18.10.2026 · train 4, colonne PRÜFSTAND (réparation ordonnée par
+    // Wilfrid) — LA CINQUIÈME PORTE DE S179-6. Ses quatre sœurs
+    // (schuldEntscheiden, stellungnahmeLoeschen, bewertungLoeschen,
+    // bewertungZuruecknehmen) demandent `notenMonateFrei` ; celle-ci retirait
+    // le point qu'une acceptation avait posé — daté, donc d'un mois qui peut
+    // être photographié — sans rien demander. Même gabarit que
+    // schuldEntscheiden (l.887) : les deux côtés comptent, le point qui part
+    // (son propre mois) et celui qui entre (le mois d'aujourd'hui).
+    // Le mot du refus est celui de la CASCADE (bewertungZuruecknehmen) : le
+    // point déjà posé se REPREND. « Entscheidung » serait une paraphrase, et
+    // le banc des fiches (l13, banc ⑦) la refuse : un motif se lit chez la
+    // porte qui agit, pas chez celle qui transmet.
+    await notenMonateFrei([
+      ...((v.status === "angenommen" && v.ereignisId)
+        ? (S.bewertungEreignisse || []).filter((e) => e && e.id === v.ereignisId) : []),
+      ...(entscheidung === "angenommen" ? [{ createdAt: jetzt() }] : []),
+    ], "Rücknahme");
     // Un point déjà posé par une acceptation précédente tombe d'abord : sans
     // cela, accepter puis refuser laisserait le malus debout sans décision.
+    // S179-8 : par l'id de L'ÉVÉNEMENT que cette acceptation avait posé, pas
+    // par le fait. Le filtre d'avant (mitarbeiterId + quelle + refId)
+    // emportait aussi les autres points `puenktlichkeit` du même pointage.
     if (v.status === "angenommen" && v.ereignisId)
       await kv.bewertungZuruecknehmen({ mitarbeiterId: v.mitarbeiterId,
-        quelle: "puenktlichkeit", refId: v.refId });
+        quelle: "puenktlichkeit", refId: v.refId, ereignisId: v.ereignisId });
     let ereignisId = null;
     if (entscheidung === "angenommen") {
       const e = await kv.bewertungHinzufuegen({
@@ -776,6 +839,11 @@ const kv = {
     const S = norm(await sGet(NOTATION_KEY, null));
     const s = S.stellungnahmen.find((x) => x.id === id);
     if (!s) throw new Error("Stellungnahme nicht gefunden");
+    // 17.10.2026 (BUGS-947 · train 4, D1) — LE MEME STATUT REPOSE N'EST PAS
+    // UNE DECISION : le dossier porte deja ce mot, le second clic le rend tel
+    // quel — pas de ligne « erledigt -> erledigt » au Verlauf, pas de nouvel
+    // updatedAt.
+    if ((s.status || null) === (status || null)) return s;
     const neu = { ...s, status, updatedAt: jetzt(),
       erledigtAm: status === "erledigt" ? jetzt() : null };
     await sSet(NOTATION_KEY, { ...S, stellungnahmen: S.stellungnahmen.map((x) => x.id === id ? neu : x) });
@@ -832,6 +900,15 @@ const kv = {
         erstelltVon: entschiedenVon || null, createdAt: jetzt() }
       : null;
     const bewertungEreignisse = malus ? [...ohneMalus, malus] : ohneMalus;
+
+    // S179-6 : la décision POSE ou REPREND un point de note, daté. Les deux
+    // côtés comptent — le malus qui part (son propre mois) et celui qui
+    // entre (le mois d'aujourd'hui) : une garde de mois clos se pose sur
+    // l'ancienne valeur comme sur la nouvelle.
+    await notenMonateFrei([
+      ...S.bewertungEreignisse.filter((e) => !ohneMalus.includes(e)),
+      ...(malus ? [malus] : []),
+    ], "Schuldfrage");
 
     await sSet(NOTATION_KEY, { ...S,
       stellungnahmen: S.stellungnahmen.map((x) => x.id === id ? neu : x),
@@ -968,6 +1045,11 @@ const kv = {
     // depuis le 04.09 (`StellungnahmeBereich.jsx`, `eingabe.pflicht`), la
     // porte ne s'en remettait qu'à lui.
     if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    // S179-6 : l'effacement emporte les points de note de l'affaire. Si l'un
+    // d'eux tombe dans un mois clos, la note de ce mois-là changerait après
+    // sa photo — même verrou que `bewertungLoeschen`.
+    await notenMonateFrei(S.bewertungEreignisse.filter((e) =>
+      e.quelle === "stellungnahme" && e.refId === id), "Löschen");
     // Supprimer l'affaire efface le malus qu'elle avait posé : sans cela, la
     // note restait punie pour une Stellungnahme qui n'existe plus.
     await sSet(NOTATION_KEY, { ...S,

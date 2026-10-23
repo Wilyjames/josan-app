@@ -35,7 +35,7 @@ const lireStyles = () => fs.readFileSync(
 // ============================================================
 describe("S489 · DOUBLE TAP sur un bouton", () => {
   it("le même scan rejoué est refusé nommément — une seule écriture", async () => {
-    await materialRepository.inventarSpeichern({ id: "art1", name: "ATWS", bestand: 10 });
+    await materialRepository.inventarSpeichern({ rolle: "material", id: "art1", name: "ATWS", bestand: 10 });
     const b = { artikelId: "art1", typ: "ausgabe", baustelle: "KL", menge: 2,
       wer: "Material", empfaenger: "Anna", gueltigeBaustellen: ["KL"] };
     await materialRepository.bewegungBuchen(b);
@@ -88,7 +88,7 @@ describe("S486/S487/S495 · réseau lent, connexion perdue, erreur après upload
 
 describe("S488 · RELOAD après action — l'écran dit ce qui est enregistré", () => {
   it("relire donne exactement ce qui a été écrit", async () => {
-    await materialRepository.inventarSpeichern({ id: "a1", name: "ATWS", bestand: 7 });
+    await materialRepository.inventarSpeichern({ rolle: "material", id: "a1", name: "ATWS", bestand: 7 });
     const a = await sGet(MATERIAL_KEY, {});
     const b = await sGet(MATERIAL_KEY, {});
     expect(b).toEqual(a);
@@ -278,7 +278,7 @@ describe("S477/S480/S481 · Tank-Anfrage, scan QR, refus partiel sur mobile", ()
       .rejects.toThrow(/ohne Mitarbeiter|es gibt niemanden/);
   });
   it("un scan QR sans destinataire est refusé — le matériel a un responsable", async () => {
-    await materialRepository.inventarSpeichern({ id: "a1", name: "ATWS", bestand: 10 });
+    await materialRepository.inventarSpeichern({ rolle: "material", id: "a1", name: "ATWS", bestand: 10 });
     await expect(materialRepository.bewegungBuchen({ artikelId: "a1", typ: "ausgabe",
       baustelle: "KL", menge: 1, wer: "M", gueltigeBaustellen: ["KL"] }))
       .rejects.toThrow(/Empfänger ist Pflicht/);

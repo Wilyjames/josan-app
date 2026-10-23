@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /home/user/wt-cpu
+
+
+ Test Files  408 passed (408)
+      Tests  5448 passed | 2 skipped (5450)
+   Start at  16:48:25
+   Duration  1234.44s (transform 47.34s, setup 197.20s, import 137.87s, tests 816.90s, environment 56ms)
+
+EXIT=0

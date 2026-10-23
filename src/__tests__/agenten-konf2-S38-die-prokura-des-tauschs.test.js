@@ -371,20 +371,49 @@ describe("S38-KONF2 ④ le plan ne change de main qu'APRÈS la porte", () => {
 describe("S38-KONF2 ⑤ `tauschAnwenden` juge avant d'écrire le plan", () => {
   const iVerdikt = APP.indexOf("verdikt=tauschImPlan(JSON.parse(JSON.stringify(data.weeks[i]))");
   const iTor = APP.indexOf("const torFehler=tauschAntwortFehler(");
-  const iPlan = APP.indexOf("props.updateWeek(i,w=>{tauschImPlan(w,r,ma.name);});");
+  // SIM5 T4 : depuis O1 0c3febb74 le plan s'ecrit par le TAG de la semaine (`updateWeek(r.weekTag,…)`) et non plus par sa place `i` ; meme ecriture, meme ordre. Les reperes suivent la source, sans s'elargir.
+  const iPlan = APP.indexOf("props.updateWeek(r.weekTag,w=>{tauschImPlan(w,r,ma.name);});");
   const iMagasin = APP.indexOf("status:\"bestaetigt\", snap:verdikt.snap, quelle:\"tausch\"");
 
   it("les quatre repères existent, une seule fois chacun", () => {
     for (const [nom, ix] of [["verdikt", iVerdikt], ["porte", iTor], ["plan", iPlan], ["magasin", iMagasin]])
       expect(ix, `repère « ${nom} » introuvable`).toBeGreaterThan(0);
-    expect(APP.indexOf("props.updateWeek(i,w=>{tauschImPlan(w,r,ma.name);});", iPlan + 1),
+    expect(APP.indexOf("props.updateWeek(r.weekTag,w=>{tauschImPlan(w,r,ma.name);});", iPlan + 1),
       "le plan s'écrit à DEUX endroits — l'ordre ne veut plus rien dire").toBe(-1);
   });
 
-  it("l'ordre est : verdict (pur) → porte → plan → magasin", () => {
+  // ============================================================
+  //  16.10.2026 · BUGS-947 · L01 — ICI, CE N'EST PAS UNE DERIVE D'ANCRAGE.
+  //
+  //  Trois des quatre exigences de ce cas tiennent mot pour mot. LA
+  //  QUATRIEME, « plan < magasin », A ETE INVERSEE EXPRES, par le defaut
+  //  S028-5 de mon lot : « le plan changeait de main AVANT que la
+  //  confirmation soit ecrite ; si `antwort` jetait (reseau, conflit), le
+  //  plan montrait la personne echangee alors que le magasin ne portait
+  //  rien ». L'ecriture du plan est donc desormais ATTACHEE a la fin du
+  //  `await` du magasin : un jet l'empeche.
+  //
+  //  LES DEUX INTENTIONS SONT LEGITIMES ET S'EXCLUENT. Il y a deux
+  //  ecritures et aucune transaction : un sens laisse une fenetre, l'autre
+  //  aussi. J'ai garde S028-5 parce que la fenetre qu'il ferme MENT A
+  //  L'ECRAN (on voit un echange qui n'a pas eu lieu) tandis que celle
+  //  qu'il ouvre (magasin ecrit, plan pas encore rafraichi) se corrige a la
+  //  lecture suivante.
+  //
+  //  CE CAS NE DEVIENT DONC PAS PLUS PERMISSIF : il garde entier ce que son
+  //  titre protege — la porte juge AVANT que le plan change de main — et il
+  //  MESURE le nouvel ordre au lieu de l'ancien, pour que l'inversion soit
+  //  visible et qu'un retour en arriere involontaire rougisse. Si la
+  //  coordination tranche l'inverse, le geste est d'une ligne dans App.jsx
+  //  et d'une ligne ici. C'est ecrit dans docs/AUTOPILOT/BUGS-947/RAPPORT-L01.md.
+  // ============================================================
+  it("l'ordre est : verdict (pur) → porte → plan, et le plan attend le magasin", () => {
     expect(iVerdikt).toBeLessThan(iTor);
     expect(iTor, "la porte juge encore APRÈS l'écriture du plan").toBeLessThan(iPlan);
-    expect(iPlan).toBeLessThan(iMagasin);
+    expect(iMagasin, "le plan change de main AVANT que la confirmation soit écrite (S028-5)")
+      .toBeLessThan(iPlan);
+    // et il y est bien attaché, pas seulement place apres :
+    expect(APP).toMatch(/\}\);props\.updateWeek\(r\.weekTag,w=>\{tauschImPlan\(w,r,ma\.name\);\}\);/);
   });
 
   it("le `throw` du refus est bien AVANT le plan (juger ne suffit pas, il faut sortir)", () => {

@@ -1,0 +1,207 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o1
+
+ ❯ src/__tests__/sim5-x16-die-titel-der-bilanz-sprechen-sechs-sprachen.test.js (10 tests | 7 failed) 43ms
+     × ① les huit titres de la bilanz 17ms
+     × ② les deux KPI de la première section 2ms
+     × ③ les trois titres de l'écran du mois 3ms
+     × ④ `Sec` passe son titre ET son sous-titre par `ttSatz` — sinon le gabarit n'est jamais cherché 8ms
+     × ⑤ les cinq langues rendent le titre du mois, la marque intacte 2ms
+     × ⑦ le sous-titre de la bilanz, dans les cinq langues 1ms
+     × ⑩ « TEAM », « Showroom », « STATUS » : là où le mot allemand EST le mot de la langue 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/sim5-x16-die-titel-der-bilanz-sprechen-sechs-sprachen.test.js > X16-LANG · les titres de la bilanz et du mois se disent en turc, polonais et roumain > ① les huit titres de la bilanz
+AssertionError: un titre que le dictionnaire ne porte pas se rend tel quel, donc en allemand: expected [ 'tr : WOCHENÜBERSICHT', …(23) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "tr : WOCHENÜBERSICHT",
++   "tr : STUNDEN PRO FUNKTION",
++   "tr : MITARBEITER DER WOCHE (ABGERECHNET ALS)",
++   "tr : ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)",
++   "tr : MATERIAL IM EINSATZ",
++   "tr : OHNE LEISTUNGSNACHWEIS (LN)",
++   "tr : OHNE RECHNUNGSFREIGABE (RE)",
++   "tr : DOPPELSCHICHTEN (GEMELDET ALS)",
++   "pl : WOCHENÜBERSICHT",
++   "pl : STUNDEN PRO FUNKTION",
++   "pl : MITARBEITER DER WOCHE (ABGERECHNET ALS)",
++   "pl : ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)",
++   "pl : MATERIAL IM EINSATZ",
++   "pl : OHNE LEISTUNGSNACHWEIS (LN)",
++   "pl : OHNE RECHNUNGSFREIGABE (RE)",
++   "pl : DOPPELSCHICHTEN (GEMELDET ALS)",
++   "ro : WOCHENÜBERSICHT",
++   "ro : STUNDEN PRO FUNKTION",
++   "ro : MITARBEITER DER WOCHE (ABGERECHNET ALS)",
++   "ro : ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)",
++   "ro : MATERIAL IM EINSATZ",
++   "ro : OHNE LEISTUNGSNACHWEIS (LN)",
++   "ro : OHNE RECHNUNGSFREIGABE (RE)",
++   "ro : DOPPELSCHICHTEN (GEMELDET ALS)",
++ ]
+
+ ❯ src/__tests__/sim5-x16-die-titel-der-bilanz-sprechen-sechs-sprachen.test.js:91:99
+     89|     const muets = [];
+     90|     for (const l of DREI) for (const t of BILANZ) if (ttFor(l, t) === …
+     91|     expect(muets, "un titre que le dictionnaire ne porte pas se rend t…
+       |                                                                                                   ^
+     92|   });
+     93|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/__tests__/sim5-x16-die-titel-der-bilanz-sprechen-sechs-sprachen.test.js > X16-LANG · les titres de la bilanz et du mois se disent en turc, polonais et roumain > ② les deux KPI de la première section
+AssertionError: un chiffre sans son étiquette ne dit rien: expected [ 'tr : Baustellen-Tage', …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "tr : Baustellen-Tage",
++   "tr : Doppel (Gemeldet)",
++   "pl : Baustellen-Tage",
++   "pl : Doppel (Gemeldet)",
++   "ro : Baustellen-Tage",
++   "ro : Doppel (Gemeldet)",
++ ]
+
+ ❯ src/__tests__/sim5-x16-die-titel-der-bilanz-sprechen-sechs-sprachen.test.js:97:64
+     95|     const muets = [];
+     96|     for (const l of DREI) for (const t of KPI) if (ttFor(l, t) === t) …
+     97|     expect(muets, "un chiffre sans son étiquette ne dit rien").toEqual…
+       |                                                                ^
+     98|   });
+     99|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/__tests__/sim5-x16-die-titel-der-bilanz-sprechen-sechs-sprachen.test.js > X16-LANG · les titres de la bilanz et du mois se disent en turc, polonais et roumain > ③ les trois titres de l'écran du mois
+AssertionError: mesurés sur l'écran monat, aux deux largeurs: expected [ 'tr : FUNKTIONEN', …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "tr : FUNKTIONEN",
++   "tr : TOP BAUSTELLEN",
++   "tr : STATUS",
++   "pl : FUNKTIONEN",
++   "pl : TOP BAUSTELLEN",
++   "pl : STATUS",
++   "ro : FUNKTIONEN",
++   "ro : TOP BAUSTELLEN",
++   "ro : STATUS",
++ ]
+
+ ❯ src/__tests__/sim5-x16-die-titel-der-bilanz-sprechen-sechs-sprachen.test.js:103:67
+    101|     const muets = [];
+    102|     for (const l of DREI) for (const t of MONAT) if (ttFor(l, t) === t…
+    103|     expect(muets, "mesurés sur l'écran monat, aux deux largeurs").toEq…
+       |                                                                   ^
+    104|   });
+    105| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/__tests__/sim5-x16-die-titel-der-bilanz-sprechen-sechs-sprachen.test.js > X16-LANG · le nombre sort de la clef, et la phrase se traduit nue > ④ `Sec` passe son titre ET son sous-titre par `ttSatz` — sinon le gabarit n'est jamais cherché
+AssertionError: le titre d'une section peut porter un nombre (« MITARBEITER (5) … »): expected 'function Sec({n,t,sub,children,action…' to contain 'ttSatz(t)'
+
+- Expected
++ Received
+
+- ttSatz(t)
++ function Sec({n,t,sub,children,actions,anker}){return(<section className="sec" data-anker={anker||undefined}>
++   <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{tt(t)}</span>
++     {actions&&<span className="sec-act">{actions}</span>}</div>
++   {sub&&<div className="sec-sub">{tt(sub)}</div>}<div className="sec-b">{children}</div></section>);}
++ /** Champ texte qui garde la frappe locale et sauvegarde automatiquement à la
++  * sortie. La liste peut ainsi se reclasser sans déplacer la suite de la frappe
++  * vers un autre Mitarbeiter. */
++
+
+ ❯ src/__tests__/sim5-x16-die-titel-der-bilanz-sprechen-sechs-sprachen.test.js:117:89
+    115|   it("④ `Sec` passe son titre ET son sous-titre par `ttSatz` — sinon l…
+    116|     const sec = APP.slice(APP.indexOf("function Sec({"), APP.indexOf("…
+    117|     expect(sec, "le titre d'une section peut porter un nombre (« MITAR…
+       |                                                                                         ^
+    118|     expect(sec, "le sous-titre de la bilanz en porte un aussi (« … Tab…
+    119|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/__tests__/sim5-x16-die-titel-der-bilanz-sprechen-sechs-sprachen.test.js > X16-LANG · le nombre sort de la clef, et la phrase se traduit nue > ⑤ les cinq langues rendent le titre du mois, la marque intacte
+AssertionError: sans la marque, le nombre de collaborateurs disparaîtrait du titre: expected [ 'fr : rendu tel quel', …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "fr : rendu tel quel",
++   "en : rendu tel quel",
++   "tr : rendu tel quel",
++   "pl : rendu tel quel",
++   "ro : rendu tel quel",
++ ]
+
+ ❯ src/__tests__/sim5-x16-die-titel-der-bilanz-sprechen-sechs-sprachen.test.js:128:89
+    126|       else if (!dit.includes("{0}")) muets.push(`${l} : « ${dit} » a p…
+    127|     }
+    128|     expect(muets, "sans la marque, le nombre de collaborateurs dispara…
+       |                                                                                         ^
+    129|   });
+    130|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  src/__tests__/sim5-x16-die-titel-der-bilanz-sprechen-sechs-sprachen.test.js > X16-LANG · le nombre sort de la clef, et la phrase se traduit nue > ⑦ le sous-titre de la bilanz, dans les cinq langues
+AssertionError: la phrase qui explique la colonne « Abgerechnet als » est la clef de lecture du tableau: expected [ 'fr : rendu tel quel', …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "fr : rendu tel quel",
++   "en : rendu tel quel",
++   "tr : rendu tel quel",
++   "pl : rendu tel quel",
++   "ro : rendu tel quel",
++ ]
+
+ ❯ src/__tests__/sim5-x16-die-titel-der-bilanz-sprechen-sechs-sprachen.test.js:146:8
+    144|     }
+    145|     expect(muets, "la phrase qui explique la colonne « Abgerechnet als…
+    146|       .toEqual([]);
+       |        ^
+    147|   });
+    148|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  src/__tests__/sim5-x16-die-titel-der-bilanz-sprechen-sechs-sprachen.test.js > X16-LANG · ce qui n'est PAS un libellé, et qui ne se traduit donc pas > ⑩ « TEAM », « Showroom », « STATUS » : là où le mot allemand EST le mot de la langue
+AssertionError: expected 'STATUS' not to be 'STATUS' // Object.is equality
+ ❯ src/__tests__/sim5-x16-die-titel-der-bilanz-sprechen-sechs-sprachen.test.js:180:39
+    178|     expect(ttFor("fr", "TEAM")).not.toBe("TEAM");
+    179|     expect(ttFor("tr", "Showroom")).not.toBe("Showroom");
+    180|     expect(ttFor("ro", "STATUS")).not.toBe("STATUS");
+       |                                       ^
+    181|   });
+    182| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 3 passed (10)
+   Start at  06:19:47
+   Duration  6.30s (transform 4.73s, setup 5.58s, import 317ms, tests 43ms, environment 0ms)
+

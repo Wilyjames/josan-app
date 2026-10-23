@@ -150,7 +150,17 @@ const invalidate = () => {
  *  ouvert, ou date inconnue (on ne bloque pas sur ce qu'on ne sait pas —
  *  l'absence de donnée n'est pas une preuve de faute). */
 export async function korrekturKontext({ schichtDatum, rolle, notiz, grundId } = {}) {
-  const tag = String(schichtDatum || "").slice(0, 10);
+  // 16.10.2026 · BUGS-947 S120-1 — LE MEME LECTEUR DE JOUR QUE SES VOISINS.
+  // Cette porte coupait aux dix premiers caractères, alors que `tagIso`, dix
+  // lignes plus haut dans CE fichier, existe justement pour les deux formes
+  // qui arrivent ici : une chaîne « 2026-08-03 » et un objet Date. Sur une
+  // Date, `String(d).slice(0,10)` rend « Mon Aug 0 » : le mois ne se lit plus,
+  // la fonction rend `null`, et la garde du mois clos est SAUTEE — un fait
+  // d'un mois payé se corrigerait sans motif, sans contrôle de profil et sans
+  // ligne de Verlauf. Les appelants d'aujourd'hui passent tous une chaîne ISO
+  // (le board, et `PraesenzKontrolle` via `isoDay`), donc le trou n'est pas
+  // ouvert ; il n'attendait qu'un appelant de plus.
+  const tag = tagIso(schichtDatum);
   const monat = tag.slice(0, 7);
   if (!/^\d{4}-\d{2}$/.test(monat)) return null;
   let geschlossen;
@@ -244,8 +254,6 @@ const _durchfuehrungRepositoryRoh = {
     // et se rangeait illisible : Verlauf sans motif, cloche sans « Grund: … ».
     // UNE seule forme jugée, rangée et relue — celle que la garde a validée.
     const grund = clean(grundId);
-    const korrektur = await korrekturKontext({ schichtDatum, rolle, notiz, grundId: grund });
-    if (korrektur && !korrektur.erlaubt) throw new Error(korrektur.fehler.join(" · "));
 
     const S = await sGet(DURCH_KEY, {});
     const k = dwKey(tag, name);
@@ -259,6 +267,33 @@ const _durchfuehrungRepositoryRoh = {
     // qu'un constat négatif a posée : elle laissait le −5 en place.
     const vorherEintrag = (alt.schichten && alt.schichten[schichtKey]) || null;
     const maIdEintrag = maId || (vorherEintrag && vorherEintrag.maId) || null;
+
+    // 18.10.2026 · train 4, colonne PRÜFSTAND — LE REJEU NE RÉÉCRIT PLUS LE
+    // MAGASIN. Q20 avait tu le journal du no-op et le commentaire d'alors
+    // affirmait « le magasin était déjà idempotent » ; MESURÉ au banc : faux.
+    // Le même constat rejoué réécrivait l'entrée avec un `ts` neuf — le
+    // Verlauf disait la première main, le magasin la seconde, deux récits du
+    // même fait (le défaut fermé sur dateien.statusSetzen le 23.09, resté
+    // ouvert ici) — et la course du LAUF 4 accusait AUDIT et NOTIFICATION
+    // d'une écriture sans trace qui n'aurait pas dû exister.
+    //
+    // ET LE VERROU DU MOIS PARLE AVANT CETTE RECONNAISSANCE (18.10, suite
+    // complète) : la première version du n°465 rendait le no-op AVANT la
+    // règle de correction, et l'oracle de la famille des verrous
+    // (vt2609-welt, « aucune ligne acceptée sans rien écrire ») a compté une
+    // porte d'argent qui ACCEPTE dans un mois clos sans écrire — la base de
+    // la décision de phase F changée par une clause à moi. La famille entière
+    // appartient à Wilfrid : dans un mois clos, la porte refuse ou passe par
+    // la porte de service motivée, même pour une répétition ; le no-op ne
+    // vaut que là où écrire serait permis.
+    const korrektur = await korrekturKontext({ schichtDatum, rolle, notiz, grundId: grund });
+    if (korrektur && !korrektur.erlaubt) throw new Error(korrektur.fehler.join(" · "));
+
+    const vorherSt = (vorherEintrag && vorherEintrag.st) || "offen";
+    const unveraendert = vorherSt === status && (status === "offen"
+      || ((vorherEintrag.grundId || "") === (status === "nicht_durchgefuehrt" ? grund : "")
+        && (vorherEintrag.notiz || "") === (clean(notiz) || "")));
+    if (unveraendert) return vorherEintrag ? { ...vorherEintrag, unveraendert: true } : null;
 
     if (status === "offen") {
       delete schichten[schichtKey]; // retour à « rien constaté »
@@ -295,21 +330,11 @@ const _durchfuehrungRepositoryRoh = {
     // Le constat de Durchführung COMMANDE LA PAIE (`betrifftGeld: true`, dix
     // lignes plus haut). Il se journalise TOUJOURS. La distinction reste : le
     // cas clos garde son nom `korrektur_<art>`, l'ordinaire prend le sien.
-    const vorherSt = (vorherEintrag && vorherEintrag.st) || "offen";
-    // 02.09.2026, agents · Q20 — « Deux fois le même constat = deux lignes au
-    // Verlauf, dont une où rien ne change ». `vorherSt` était calculé et jamais
-    // comparé à `status` : un double-clic sur « Speichern » (ou F5 puis même
-    // saisie) écrivait une seconde ligne `nicht_durchgefuehrt →
-    // nicht_durchgefuehrt`, une « décision » qui ne décide rien — et sur un
-    // mois clos elle réclamait un Nachtrag pour un non-changement.
-    // TRANCHÉ PAR WILFRID : bug franc — on ne journalise pas un no-op. Le
-    // magasin et la cloche étaient déjà idempotents (même st, même grundId, id
-    // de cloche déterministe) : la trace rejoint ses deux voisines.
-    const neuEintrag = schichten[schichtKey] || null;
-    const unveraendert = vorherSt === status && (status === "offen"
-      || ((vorherEintrag.grundId || "") === ((neuEintrag && neuEintrag.grundId) || "")
-        && (vorherEintrag.notiz || "") === ((neuEintrag && neuEintrag.notiz) || "")));
-    if (!unveraendert) {
+    // 02.09.2026, agents · Q20 — « on ne journalise pas un no-op » (tranché
+    // par Wilfrid). 18.10.2026 : le no-op se reconnaît désormais EN HAUT de la
+    // porte, avant l'écriture et avant le verrou (n°465) — arrivé ici, le
+    // geste a toujours changé quelque chose, et sa ligne part toujours.
+    {
       try {
         await logEreignis({ domaene: "durchfuehrung",
           aktion: korrektur ? "korrektur_" + korrektur.art : "durchfuehrung_" + status,
@@ -475,7 +500,13 @@ const _durchfuehrungRepositoryRoh = {
       }
     }
     invalidate();
-    return schichten[schichtKey] || null;
+    // 17.10.2026 (BUGS-947 · train 4, D1) — LE NO-OP SE NOMME AUSSI A
+    // L'APPELANT (K1690) : le drapeau `unveraendert`, deja calcule pour
+    // taire le journal, voyage avec la piece rendue — transitoire, jamais
+    // range au magasin. Le wrapper zeitbefund s'en sert pour ne pas
+    // retracer un second clic qui n'a rien change.
+    const fertig = schichten[schichtKey] || null;
+    return fertig ? { ...fertig, unveraendert: false } : null;
   },
 
   /** Constat en MASSE : « toutes les Schichten encore ouvertes ont bien eu

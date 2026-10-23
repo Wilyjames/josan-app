@@ -9,7 +9,7 @@
 //  une deuxième saisie. La SIMULATION (§L) est pure par construction :
 //  elle rend un nouveau calcul, jamais une écriture.
 // ============================================================
-import { clean, euro, prozent } from "../../lib/format.js";
+import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js";
 // 30.09.2026 · §E1 (update 9, Wortlaut 219) — la SEMAINE ISO et la MÉDIANE
 // viennent de leur domicile unique : `lib/dates.js` et `statistik/logic.js`.
 // Une seconde copie de l'une ou de l'autre finit toujours par diverger, et
@@ -19,6 +19,20 @@ import { isoWeek } from "../../lib/dates.js";
 import { median } from "./logic.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+
+/* ------------------------------------------------------------
+ *  BUGS-947 · S189-4 / S190-2 — UN NOMBRE ALLEMAND SE LIT AVEC UN ANALYSEUR,
+ *  PAS AVEC `+x`. LA LECTURE A DEMENAGE.
+ *
+ *  `+"1.150,50"` vaut NaN, `NaN || 0` vaut 0, et ce zero s enregistrait
+ *  comme une MESURE. La regle n a pas bouge — une absence et un zero ne
+ *  disent pas la meme chose, donc ce qui n est pas un nombre rend `null`,
+ *  jamais 0 — mais la FONCTION, elle, a bouge : trois lots l avaient
+ *  recopiee le meme jour, faute d avoir le droit de toucher `src/lib/**`.
+ *  Elle vit maintenant dans `src/lib/format.js`, avec son histoire et le
+ *  pourquoi de son nom (un `zahlDe` prive de `kraftstoff` fait l INVERSE).
+ *  Une seule lecture pour les 57 points d appel.
+ * ---------------------------------------------------------- */
 
 // ------------------------------------------------------------
 //  §E — L'IDENTIFIANT ÉCONOMIQUE STABLE : un coût = une identité.
@@ -222,7 +236,30 @@ export function projektZeitraeume({ projekte = [], zeilen = [], heute = new Date
       const trifft = zugeordnet.has(k)
         || (clean(z.anr) && anrs.has(norm(z.anr)))
         || (titel && k === titel);
-      if (trifft) by[k] = { tageGelaufen: gelaufen, tageRest: rest };
+      if (!trifft) continue;
+      // ============================================================
+      //  BUGS-947 · S192-5 — LE DERNIER PROJET DE LA LISTE GAGNAIT.
+      //
+      //  `by[k] = …` écrasait : quand DEUX projets en cours touchent la même
+      //  Baustelle (un projet-cadre et un lot, deux tronçons d'une même
+      //  rue), la Prognose de ce chantier prenait les jours du projet lu en
+      //  DERNIER. Autrement dit elle dépendait de l'ordre de
+      //  `state:projekte` — une prévision qui change quand on réordonne une
+      //  liste n'est pas une prévision — et rien ne le signalait.
+      //
+      //  ON FUSIONNE, et dans le sens qui ne raccourcit rien : le plus de
+      //  jours DÉJÀ courus (la base du taux journalier est la plus large) et
+      //  le plus de jours RESTANTS (l'engagement le plus long). Et le cas se
+      //  NOMME, comme `budgetAbweichung` nomme les siens : `projekte` compte
+      //  ceux qui ont contribué, pour qu'un écran puisse le dire au lieu de
+      //  servir un chiffre dont personne ne connaît la source.
+      // ============================================================
+      const da = by[k];
+      by[k] = da
+        ? { tageGelaufen: Math.max(da.tageGelaufen, gelaufen),
+          tageRest: Math.max(da.tageRest, rest),
+          projekte: (da.projekte || 1) + 1, mehrdeutig: true }
+        : { tageGelaufen: gelaufen, tageRest: rest, projekte: 1 };
     }
   }
   return by;
@@ -1178,8 +1215,20 @@ export function aufgabeAusBefund(b) {
  * ---------------------------------------------------------- */
 
 export function abschlussBild({ vorher = null, nachher = null } = {}) {
-  const v = vorher == null || vorher === "" ? null : R2(vorher);
-  const n = nachher == null || nachher === "" ? null : R2(nachher);
+  // BUGS-947 · S189-4 — ICI NAISSAIT LE ZÉRO MESURÉ. `R2(x)` est
+  // `Math.round((+x||0)*100)/100` : « 1.150,50 » comme « 1150,50 » donnaient
+  // `+x = NaN`, donc 0, donc `messbar: true` — et `befundAbschliessen`
+  // enregistrait 0 € comme résultat d'après, sans un mot d'erreur. Un
+  // nombre allemand se lit avec `zahlAusDe`, et ce qui n'est PAS un nombre
+  // reste `null` : la clôture est alors refusée (« nicht messbar »), au
+  // lieu d'inventer une mesure.
+  const mess = (x) => {
+    if (x == null || x === "") return null;
+    const z = zahlAusDe(x);
+    return z == null ? null : R2(z);
+  };
+  const v = mess(vorher);
+  const n = mess(nachher);
   if (v == null && n == null)
     return { vorher: null, nachher: null, veraenderung: null, messbar: false,
       satz: "Weder Vorher noch Nachher gemessen — nicht messbar." };

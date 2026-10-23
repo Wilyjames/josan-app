@@ -47,16 +47,24 @@ export default function AbwesenheitWaechter({ antraege = [], mitarbeiter = [], a
     // Le cache de SESSION ne juge plus que l'IDENTIFIANT — c'est lui qui porte
     // l'étage, donc le seul fait dont le changement doit réveiller la cloche
     // (24.09.2026 · n°453).
-    const lot = meldungen.filter((m) => {
-      if (gesendet.current.has(m.id)) return false;
-      gesendet.current.add(m.id);
-      return true;
-    });
+    // 16.10.2026 · BUGS-947 S089-5 — LE CACHE SE REMPLIT APRES L'ENVOI, PAS
+    // AVANT. Les identifiants entraient dans `gesendet` AU MOMENT DU TRI,
+    // donc avant que `sendeAlle` ait tenu. Un envoi qui rate — réseau,
+    // collision, refus — laissait la relance marquée « déjà envoyée » pour
+    // toute la session : la réclamation de l'AU disparaissait jusqu'au
+    // rechargement de la page, et c'est le défaut n°112 qui revient par la
+    // fenêtre (l'argent part, le papier n'arrive pas, et plus personne ne le
+    // demande). On n'inscrit que ce qui est parti.
+    const lot = meldungen.filter((m) => !gesendet.current.has(m.id));
     // n°266 — SORTIE (§11.1) : l'AU fournie, l'Antrag retiré, l'étage franchi
     // qui remplace le précédent. Le garde plus haut assure que la source
     // existe : sur une liste vide on ne balaie pas, on ne sait rien.
     (async () => {
-      if (lot.length) await notificationsRepository.sendeAlle(lot);
+      if (lot.length) {
+        await notificationsRepository.sendeAlle(lot);
+        // S089-5 : parti, donc retenu. Avant cette ligne, rien n'est retenu.
+        for (const m of lot) gesendet.current.add(m.id);
+      }
       await notificationsRepository.raeumeAuf({ praefix: "au-fehlt:", typen: ["au_fehlt"], sollIds: soll });
     })().catch((e) => console.warn("[abwesenheit] AU-Mahnungen", e));
   }, [aktiv, antraege, mitarbeiter]);

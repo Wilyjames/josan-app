@@ -8,7 +8,7 @@
 //  Backend : 'kv' (sert aussi la démo, en mémoire). Realtime : topic Broadcast
 //  « anschlaege » → invalidation debouncée (§1.3).
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
@@ -103,10 +103,57 @@ const _anschlaegeRepositoryRoh = {
     // `baueAnschlag` garde sa forme : il sert aussi la migration du legacy.
     const a = { ...baueAnschlag({ titel, text, dateiName, dateiId, zielgruppe, gueltigBis, von, vonRolle }),
       clientRequestId: ruf };
+    // 17.10.2026 (BUGS-947 · train 4) — ET L'ENVOI SANS CLEF NE DOUBLE PLUS
+    // NON PLUS. La clef reste le chemin fort (deux clefs = deux publications
+    // voulues) ; mais un emetteur qui n'en frappe pas — rejeu hors ligne,
+    // F5 pendant l'envoi — posait encore deux annonces identiques, et
+    // didem-19 le mesurait. La forme est celle que Wilfrid a tranchee pour
+    // buero (14-16.10) : l'egalite de contenu ENTIERE dans la minute, en
+    // sautant les pieces a clef. Deux publications deliberees du meme texte
+    // a plus d'une minute d'ecart restent deux annonces.
+    const jetztMs = Date.parse(a.ts);
+    const zielWort = JSON.stringify(a.zielgruppe);
+    const gleicherInhalt = Number.isFinite(jetztMs) && !ruf
+      && ((store && store.items) || []).find((x) => {
+        if (!x || x.clientRequestId) return false;
+        const dann = Date.parse(x.ts);
+        if (!Number.isFinite(dann) || Math.abs(jetztMs - dann) > 60000) return false;
+        return x.titel === a.titel && x.text === a.text
+          && (x.dateiName || null) === a.dateiName && (x.dateiId || null) === a.dateiId
+          && JSON.stringify(x.zielgruppe) === zielWort
+          && (x.gueltigBis || null) === a.gueltigBis
+          && x.von === a.von && (x.vonRolle || null) === a.vonRolle;
+      });
+    if (gleicherInhalt) return { store, anschlag: gleicherInhalt, wiederholung: true };
     const alle = [...((store && store.items) || []), a];
     const items = alle.slice(-MAX);
     const neu = { ...store, items };
     await sSet(ANSCHLAEGE_KEY, neu);
+    // ------------------------------------------------------------
+    //  18.10.2026 · BUGS-947 · train 4, colonne PRÜFSTAND — PUBLIER UN AUSHANG
+    //  N'ÉCRIVAIT RIEN AU JOURNAL.
+    //
+    //  Mesure du banc (BEWEIS-BANC-2026-12-15.jsonl:57, geste
+    //  `2026-12-15|projektmanager|aushang|B08#woche3`, 5 passages) : « aucune
+    //  entrée au journal ». Le contrôle AUDIT du Gate Sweep était pourtant
+    //  VERT, et il avait raison sur ce qu'il regarde : le corps de la porte
+    //  contient bien un `logEreignis`. Mais le seul qu'il contenait est celui
+    //  de la RÉTENTION, trois lignes plus bas, sous `if (verdraengt.length)` —
+    //  il ne part que le jour où la liste déborde. Un appel d'audit sous
+    //  condition se lit comme un audit, et n'en est un que ce jour-là.
+    //
+    //  Or un Aushang n'est pas un geste discret : il réclame une
+    //  Lesebestätigung à TOUTE la maison. Qu'il naisse sans une ligne au
+    //  Verlauf est précisément le trou que l'audit existe pour fermer. La
+    //  ligne part ici, APRÈS l'écriture et APRÈS les deux retours de rejeu
+    //  (clef et contenu) : un envoi reconnu comme répétition ne journalise
+    //  pas deux fois ce qui n'a eu lieu qu'une.
+    // ------------------------------------------------------------
+    await logEreignis({
+      domaene: "anschlaege", aktion: "anschlag_erstellt", akteur: von || null,
+      rolle: vonRolle || null, ref: a.id,
+      details: { titel: a.titel, zielgruppe: a.zielgruppe, gueltigBis: a.gueltigBis || null },
+    });
     // R16 A10 (02.09.2026, agents) — « LA RÉTENTION ÉVINÇAIT UNE ANNONCE ET
     // ABANDONNAIT SES QUITTANCES ». `.slice(-MAX)` coupait la tête de la liste
     // sans toucher aux lectures et sans un mot : les signatures « gelesen und
@@ -450,22 +497,57 @@ export const anschlaegeRepository = seriellesRepository(ANSCHLAEGE_KEY, _anschla
 //  Seed DÉMO — 2 annonces au Schwarzes Brett dont 1 CIBLÉE (Sakras).
 //  Idempotent (flag `demo` sur les items seedés).
 // ============================================================
-export function seedeDemoAnschlaege() {
-  const store = sGet(ANSCHLAEGE_KEY, { items: [] });
-  if (store && Array.isArray(store.items) && store.items.some((a) => a.demo)) return store; // déjà semé
-  const t = (min) => new Date(Date.now() - min * 60000).toISOString();
-  const inTagen = (d) => { const x = new Date(); x.setDate(x.getDate() + d); return isoDay(x); };
-  const mk = (o) => ({ ...baueAnschlag(o), demo: true });
-  const items = [
-    mk({ titel: "Betriebsversammlung am Freitag", zielgruppe: "alle",
-      text: "Liebe Kolleginnen und Kollegen, am Freitag um 15:00 Uhr findet unsere Betriebsversammlung im Lager statt. Bitte pünktlich erscheinen — es geht um die Planung des nächsten Quartals.",
-      von: "Geschäftsführung", vonRolle: "chefin", gueltigBis: inTagen(7), ts: t(600) }),
-    mk({ titel: "Leistungsnachweise: neue Frist", zielgruppe: ["sakra"],
-      text: "An alle Sakras: Bitte die Leistungsnachweise künftig bis spätestens Freitag 12:00 Uhr hochladen. Danke für eure Mithilfe!",
-      von: "LN-Management", vonRolle: "lnb", gueltigBis: inTagen(14), ts: t(120) }),
-  ];
-  const neu = { ...(store || {}), items: [...((store && store.items) || []), ...items] };
-  sSet(ANSCHLAEGE_KEY, neu);
-  invalidate();
-  return neu;
+//  BUGS-947 L04 (P1) — LE SEMIS DE DEMONSTRATION EFFACAIT LE BRETT.
+//
+//  `sGet` rend une PROMESSE, et rien ne l'attendait. Trois consequences, dans
+//  cet ordre :
+//    ① `store.items` valait `undefined` sur la promesse, donc la garde
+//       d'idempotence (`.some((a) => a.demo)`) ne pouvait JAMAIS se declencher :
+//       le flag `demo` promis par l'en-tete ci-dessus ne protegeait rien ;
+//    ② `{ ...(store || {}) }` ne copiait rien (une promesse n'a aucune
+//       propriete propre enumerable) et la liste repartait de `[]` ;
+//    ③ le `sSet` qui suit ECRASAIT donc le magasin par les deux seules annonces
+//       de demonstration — de vraies annonces disparaissaient, avec les
+//       Lesebestaetigungen qui les visaient, et sans un mot (doctrine n°158 a
+//       l'envers : une disparition qui ne laisse rien derriere elle).
+//  On attend les deux acces. La garde reprend vie du meme coup, et c'est elle
+//  qui rend le second appel inoffensif.
+//
+//  ET ON ENTRE DANS LA FILE DU MAGASIN (constat 004 de la partie B, regarde
+//  avec celui-ci : les deux portent sur l'ecriture concurrente des Aushaenge).
+//  `erstellen`, `aendern`, `loeschen` passent par `seriellesRepository`, donc
+//  par `sSeriell(ANSCHLAEGE_KEY, …)` ; ce semis ecrivait A COTE de cette file.
+//  Lire-modifier-ecrire hors file contre une porte qui ecrit dedans, c'est la
+//  course du constat 004 par une autre porte : le semis tourne au DEMARRAGE
+//  (legacy/App.jsx l.1479), au moment meme ou le Brett se charge, et la
+//  publication qui se glisse entre son `sGet` et son `sSet` est perdue. Meme
+//  file, meme clef : les deux ne se chevauchent plus. (Precedent de la maison :
+//  einsatzsteuerung/saat.js l.575.)
+//
+//  LES APPELANTS QUI NE L'ATTENDENT PAS sont hors de ce lot et ne sont pas plus
+//  mal qu'avant — un `await` leur donnerait la meme garantie, signale au
+//  rapport : src/legacy/App.jsx l.1479 et l.3019,
+//  src/__tests__/demo.integritaet.test.js l.63. `demo-welt-deckung.test.js`
+//  l.91 l'attend deja (son `lauf` est `async`).
+// ============================================================
+export async function seedeDemoAnschlaege() {
+  return sSeriell(ANSCHLAEGE_KEY, async () => {
+    const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
+    if (store && Array.isArray(store.items) && store.items.some((a) => a.demo)) return store; // déjà semé
+    const t = (min) => new Date(Date.now() - min * 60000).toISOString();
+    const inTagen = (d) => { const x = new Date(); x.setDate(x.getDate() + d); return isoDay(x); };
+    const mk = (o) => ({ ...baueAnschlag(o), demo: true });
+    const items = [
+      mk({ titel: "Betriebsversammlung am Freitag", zielgruppe: "alle",
+        text: "Liebe Kolleginnen und Kollegen, am Freitag um 15:00 Uhr findet unsere Betriebsversammlung im Lager statt. Bitte pünktlich erscheinen — es geht um die Planung des nächsten Quartals.",
+        von: "Geschäftsführung", vonRolle: "chefin", gueltigBis: inTagen(7), ts: t(600) }),
+      mk({ titel: "Leistungsnachweise: neue Frist", zielgruppe: ["sakra"],
+        text: "An alle Sakras: Bitte die Leistungsnachweise künftig bis spätestens Freitag 12:00 Uhr hochladen. Danke für eure Mithilfe!",
+        von: "LN-Management", vonRolle: "lnb", gueltigBis: inTagen(14), ts: t(120) }),
+    ];
+    const neu = { ...(store || {}), items: [...((store && store.items) || []), ...items] };
+    await sSet(ANSCHLAEGE_KEY, neu);
+    invalidate();
+    return neu;
+  });
 }

@@ -36,7 +36,7 @@ import {
   neuesBuch, objekt, tabelle, absatz, untertitel, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, zeitVon, fokusPasst, tagVon, tagLabel, imZeitraum, fmtH, clean, namenMaskieren,
   korrekturenAus, anlage, anlagenSammeln, monatLabelDe, tagMitWochentag, nachMonat, istDetail,
-  vonN, jaNein,
+  vonN, jaNein, schwelle,
 } from "./_gemeinsam.js";
 
 /** Les domaines du journal que cette Abteilung écrit (repository.js#ABTEILUNGEN). */
@@ -125,8 +125,17 @@ export function schichtenDerPeriode(welt, spanne) {
 //  LES UMPLANUNGEN DU JOUR — la seule lecture du journal qui entre dans le
 //  corps, et elle est narrative (concept §4.1).
 // ------------------------------------------------------------
+/** 16.10.2026 · BUGS-947 S111-1 et S111-2 — LA CLEF D'UNE UMPLANUNG.
+ *  Elle ne portait QUE la semaine et le jour : une phrase se retrouvait donc
+ *  imprimee et COMPTEE sous chaque Baustelle ayant une Schicht ce jour-la.
+ *  Le nom de la Baustelle, quand l'entree du Verlauf le porte, entre dans la
+ *  clef. Une entree qui ne nomme AUCUNE Baustelle garde la clef vide : elle
+ *  reste montree partout, parce qu'on ne sait pas a qui l'attribuer — la taire
+ *  serait perdre une trace, et l'attribuer au hasard serait mentir. */
+const bsSchluessel = (x) => clean(x).toLowerCase();
+
 function umplanungen(verlauf, spanne, aktionName) {
-  const je = new Map();  // `${weekTag}|${tag}` → [phrases] ; `${weekTag}|` → semaine entière
+  const je = new Map();  // `${weekTag}|${tag}|${baustelle}` → [phrases] ; tag vide = semaine entière
   const flach = (v) => (v == null || v === "" ? "" : typeof v === "object"
     ? Object.entries(v).filter(([, x]) => x != null && x !== "").map(([k, x]) => `${k}: ${typeof x === "object" ? JSON.stringify(x) : x}`).join(" · ")
     : String(v));
@@ -137,7 +146,12 @@ function umplanungen(verlauf, spanne, aktionName) {
     const details = e.details && typeof e.details === "object" ? e.details : {};
     const weekTag = clean(ref.weekTag || ref.tag || (typeof e.ref === "string" ? e.ref : "") || details.weekTag);
     const tag = [details.tag, details.d, ref.d, ref.tagIndex].find((x) => Number.isInteger(x));
-    const key = `${weekTag}|${Number.isInteger(tag) ? tag : ""}`;
+    // S111-1/S111-2 : la Baustelle, telle que l'entree la nomme. Quarante et
+    // un emetteurs du domaine `plan` ecrivent `details.baustelle` (p. ex.
+    // `lib/assistent/planTuer.js`, `verlauf/baustellenName.js`) ; les autres
+    // ne nomment rien, et leur clef reste vide.
+    const bs = bsSchluessel(details.baustelle || details.titel || ref.baustelle);
+    const key = `${weekTag}|${Number.isInteger(tag) ? tag : ""}|${bs}`;
     const satz = `${zeitVon(e.ts)}, ${clean(e.akteur) || "—"}${e.rolle ? " (" + e.rolle + ")" : ""}: ${clean(aktionName(e.aktion)) || clean(e.aktion)}`
       + (e.vorher != null || e.nachher != null ? ` — ${flach(e.vorher) || "—"} → ${flach(e.nachher) || "—"}` : "")
       + (e.grund ? ` (Grund: ${flach(e.grund)})` : "");
@@ -165,7 +179,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
   const buch = neuesBuch({ abteilungId: sicht === "bestaetigung" ? "bestaetigung" : sicht === "durchfuehrung" || eigen ? "durchfuehrung" : "einsatzleitung", spanne });
   const stichtag = stichtagVon(spanne, jetzt);
   const detail = istDetail(spanne);
-  const lnTage = Number(schwellen.lnTage) || 7;
+  const lnTage = schwelle(schwellen.lnTage, 7);
 
   let alle = schichtenDerPeriode(welt, spanne);
   let maskieren = [];
@@ -231,7 +245,14 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
     zaehler.geplant += 1;
     zaehler.stdSoll += Number(e.net) || 0;
     const objektText = `${bTitel} · ${tagLabel(e.datum)} · ${e.name}`;
-    const vergangen = e.datum <= stichtag;
+    // 16.10.2026 · BUGS-947 S110-6 — AUJOURD'HUI COMPTAIT POUR DU PASSE.
+    // `e.datum <= stichtag` : une Schicht de CE SOIR dont la Zusage est encore
+    // ouverte devenait une Auffaelligkeit « Schicht ohne Zusage », et la meme
+    // Schicht recevait « LN fehlt » et « Durchfuehrung nicht bestaetigt » —
+    // trois reproches pour un travail qui n'a pas encore eu lieu. C'est la
+    // regle que `stichtagVon` ecrit elle-meme : « une Schicht future n'est
+    // jamais en retard ». Un jour n'est en retard qu'une fois passe.
+    const vergangen = e.datum < stichtag;
     const dst = (e.durch && e.durch.st) || "offen";
     if (dst === "durchgefuehrt") zaehler.durchgefuehrt += 1;
     else if (dst === "nicht_durchgefuehrt") {
@@ -290,6 +311,8 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
     const tauschB = tausch.filter((t) => t && t.typ === "tausch" && imZeitraum(t.ts || t.createdAt, spanne)
       && b.schichten.some((e) => gleich(e.name, t.name) || (t.schichtRef && String(t.schichtRef).includes(e.weekTag))));
     const zaehlerB = { geplant: 0, durch: 0, nicht: 0, offen: 0, soll: 0, ist: 0, istN: 0, lnFehlt: 0, umpl: 0 };
+    // S111-1/S111-2 : la clef de CETTE Baustelle dans l'index des Umplanungen.
+    const bsKey = bsSchluessel(b.titel);
     if (b.ohnePlan)
       bloecke.push(absatz("Für diese Baustelle ist im Zeitraum keine Schicht geplant; die folgenden Vorgänge sind trotzdem auf sie gebucht."));
 
@@ -297,7 +320,17 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
       const chat = e.chat ? `Chat ${e.chat.anzahl} Nachrichten${e.chat.angepinnt ? " (" + e.chat.angepinnt + " angepinnt)" : ""}` : "";
       const begleit = [];
       const matT = matB.filter((x) => tagVon(x.ts) === e.datum);
-      const fuelT = fuelB.filter((a) => (a.schichtId && a.schichtId === e.id) || tagVon(a.ts || a.createdAt) === e.datum);
+      // 16.10.2026 · BUGS-947 S110-7 et S111-3 — CHAQUE LIGNE DE SCHICHT
+      // COMPTAIT TOUT LE CARBURANT DU JOUR. Le test etait un OU : la
+      // correspondance par `schichtId`, SINON le meme jour. Un Vorgang qui
+      // nomme SA Schicht passait donc aussi par la seconde branche et
+      // s'affichait sur les trois lignes du jour — « Kraftstoff 3 » en face de
+      // chacune, pour un seul plein. Quand un Vorgang NOMME sa Schicht, lui
+      // seul decide ; le repli par le jour ne sert qu'a ceux qui n'en nomment
+      // aucune.
+      const fuelT = fuelB.filter((a) => (a.schichtId
+        ? a.schichtId === e.id
+        : tagVon(a.ts || a.createdAt) === e.datum));
       const fahrtT = fahrtenB.filter((f) => tagVon(f.datum) === e.datum);
       if (matT.length) begleit.push(`Material ${matT.length}`);
       if (fuelT.length) begleit.push(`Kraftstoff ${fuelT.length}`);
@@ -320,17 +353,41 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
       const soll = aktiv.reduce((s, e) => s + (Number(e.net) || 0), 0);
       const durchN = desTages.filter((e) => e.durch && e.durch.st === "durchgefuehrt").length;
       const nichtN = desTages.filter((e) => e.durch && e.durch.st === "nicht_durchgefuehrt").length;
-      const offenN = desTages.filter((e) => !(e.durch && e.durch.st && e.durch.st !== "offen") && t <= stichtag && !e.storniert).length;
-      const istN = desTages.filter((e) => e.istRec && e.istRec.von && e.istRec.bis);
+      // S110-6 : meme regle que `beurteileSchicht` — aujourd'hui n'est pas
+      // encore du retard. Sans cela, la colonne du jour et le resume (qui
+      // compte, lui, par `beurteileSchicht`) se contredisaient.
+      const offenN = desTages.filter((e) => !(e.durch && e.durch.st && e.durch.st !== "offen") && t < stichtag && !e.storniert).length;
+      // 16.10.2026 · BUGS-947 S110-8 et S111-4 — UN RAPPORT QUI POUVAIT
+      // DEPASSER 100 %. `istN` comptait sur TOUTES les Schichten du jour, les
+      // STORNIERTES comprises, pendant que le resume divise par
+      // `zaehlerB.geplant`, qui les laisse dehors. Il compte donc sur les
+      // Schichten ACTIVES, comme son denominateur.
+      const istN = aktiv.filter((e) => e.istRec && e.istRec.von && e.istRec.bis);
       const ist = istN.reduce((s, e) => s + (Number(e.istRec.net) || 0), 0);
-      const lnFehlt = desTages.filter((e) => !e.lnVorhanden && !e.storniert && t <= stichtag).length;
+      const lnFehlt = desTages.filter((e) => !e.lnVorhanden && !e.storniert && t < stichtag).length;  // S110-6
       const wt = [...b.weekTags].find((w) => desTages.some((e) => e.weekTag === w)) || "";
       const tagIdx = desTages[0] ? desTages[0].tag : "";
-      const saetze = [...(umpl.get(`${wt}|${tagIdx}`) || [])].filter((s) => s.datum === t || true).map((s) => m(s.satz));
+      // S111-1/S111-2 : on lit la clef DE CETTE BAUSTELLE, plus celle des
+      // entrees qui ne nomment aucune Baustelle (clef vide) — celles-la
+      // restent visibles partout, faute de pouvoir les attribuer.
+      //
+      // ET LE FILTRE DE DATE EST PARTI, PAS SEULEMENT SON « // true ». Le
+      // rapport d'audit proposait de garder `s.datum === t` ; ce serait un
+      // defaut NEUF. `tagIdx` est un INDICE DE JOUR dans la semaine (0–6, cf.
+      // `lib/woche.js` l.795) et il dit le jour que l'entree CONCERNE ; la clef
+      // le porte deja. `s.datum`, lui, est le jour ou l'acte a ete ECRIT
+      // (`tagVon(e.ts)`). Une replanification du vendredi decidee le lundi a
+      // donc `datum` lundi et `tag` vendredi : le test de date l'aurait fait
+      // disparaitre du livre. C'est tres probablement pourquoi quelqu'un avait
+      // ajoute « // true » — en desarmant le filtre au lieu de le retirer.
+      const saetze = [
+        ...(umpl.get(`${wt}|${tagIdx}|${bsKey}`) || []),
+        ...(umpl.get(`${wt}|${tagIdx}|`) || []),
+      ].map((s) => m(s.satz));
       zaehlerB.geplant += aktiv.length; zaehlerB.storniert = (zaehlerB.storniert || 0) + (desTages.length - aktiv.length); zaehlerB.durch += durchN; zaehlerB.nicht += nichtN; zaehlerB.offen += offenN;
       zaehlerB.soll += soll; zaehlerB.ist += ist; zaehlerB.istN += istN.length; zaehlerB.lnFehlt += lnFehlt; zaehlerB.umpl += saetze.length;
       if (detail) {
-        bloecke.push(untertitel(tagMitWochentag(t), `${aktiv.length} Schichten${desTages.length > aktiv.length ? " (" + (desTages.length - aktiv.length) + " storniert)" : ""} · geplant ${fmtH(soll)} h · durchgeführt ${durchN} · nicht durchgeführt ${nichtN}${offenN ? " · offen " + offenN : ""}${istN.length ? " · Ist erfasst " + vonN(istN.length, desTages.length) : ""}`));
+        bloecke.push(untertitel(tagMitWochentag(t), `${aktiv.length} Schichten${desTages.length > aktiv.length ? " (" + (desTages.length - aktiv.length) + " storniert)" : ""} · geplant ${fmtH(soll)} h · durchgeführt ${durchN} · nicht durchgeführt ${nichtN}${offenN ? " · offen " + offenN : ""}${istN.length ? " · Ist erfasst " + vonN(istN.length, aktiv.length) : ""}`));
         bloecke.push(tabelle(buch, { titel: "", spalten: spaltenTag, objekte: desTages.map(tagZeile) }));
         if (!kunde && !eigen) {
           for (const s of saetze) bloecke.push(absatz(`Umplanung: ${s}`));
@@ -360,12 +417,19 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
         return { datum: t, geplant: d.filter((e) => !e.storniert).length, storniert: d.filter((e) => e.storniert).length,
           durch: d.filter((e) => e.durch && e.durch.st === "durchgefuehrt").length,
           nicht: d.filter((e) => e.durch && e.durch.st === "nicht_durchgefuehrt").length,
-          offen: d.filter((e) => !(e.durch && e.durch.st && e.durch.st !== "offen") && t <= stichtag && !e.storniert).length,
+          offen: d.filter((e) => !(e.durch && e.durch.st && e.durch.st !== "offen") && t < stichtag && !e.storniert).length,  // S110-6
           soll: d.filter((e) => !e.storniert).reduce((s, e) => s + (Number(e.net) || 0), 0),
-          ist: d.reduce((s, e) => s + ((e.istRec && e.istRec.von) ? Number(e.istRec.net) || 0 : 0), 0),
-          istN: d.filter((e) => e.istRec && e.istRec.von).length,
-          lnFehlt: d.filter((e) => !e.lnVorhanden && !e.storniert && t <= stichtag).length,
-          umpl: (umpl.get(`${wt}|${ti}`) || []).length,
+          // S111-4 : le detail du jour exige `von` ET `bis` (une plage sans
+          // fin n'est pas une saisie) ; ce tableau-ci n'exigeait que `von`, et
+          // les deux comptes du meme fait divergeaient d'un ecran a l'autre.
+          // Il compte comme son voisin, et sur les Schichten actives.
+          ist: d.filter((e) => !e.storniert)
+            .reduce((s, e) => s + ((e.istRec && e.istRec.von && e.istRec.bis) ? Number(e.istRec.net) || 0 : 0), 0),
+          istN: d.filter((e) => !e.storniert && e.istRec && e.istRec.von && e.istRec.bis).length,
+          lnFehlt: d.filter((e) => !e.lnVorhanden && !e.storniert && t < stichtag).length,  // S110-6
+          // S111-1/S111-2 : meme clef que le detail du jour, donc meme compte.
+          umpl: ((umpl.get(`${wt}|${ti}|${bsKey}`) || []).length
+            + (umpl.get(`${wt}|${ti}|`) || []).length),
           mitarbeiter: [...new Set(d.map((e) => e.name))].join(", "),
         };
       });
@@ -443,7 +507,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
     const zeilen = [...jeTag.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([t, l]) => ({
       datum: t, schichten: l.length, durch: l.filter((e) => e.durch && e.durch.st === "durchgefuehrt").length,
       nicht: l.filter((e) => e.durch && e.durch.st === "nicht_durchgefuehrt").length,
-      offen: l.filter((e) => !(e.durch && e.durch.st && e.durch.st !== "offen") && t <= stichtag && !e.storniert).length,
+      offen: l.filter((e) => !(e.durch && e.durch.st && e.durch.st !== "offen") && t < stichtag && !e.storniert).length,  // S110-6
       gruende: [...new Set(l.filter((e) => e.durch && e.durch.st === "nicht_durchgefuehrt").map((e) => grundLabel(e.durch.grundId) || "ohne Grund"))].join("; "),
       erfasser: [...new Set(l.map((e) => e.durch && e.durch.akteur).filter(Boolean))].join(", "),
     }));
@@ -489,7 +553,8 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
     ln: l.filter((e) => !e.lnVorhanden && !e.storniert).length,
     zusage: l.filter((e) => !(e.zusage && e.zusage.st && e.zusage.st !== "offen") && e.zusagePflicht && !e.storniert).length,
   });
-  const a0 = offenVorher(vorher), a1 = offenVorher([...vorher, ...gefiltert.filter((e) => e.datum <= stichtag)]);
+  // S110-6 : la cloture du retard compte elle aussi les jours PASSES.
+  const a0 = offenVorher(vorher), a1 = offenVorher([...vorher, ...gefiltert.filter((e) => e.datum < stichtag)]);
   buch.eroeffnung = kunde ? [] : [
     { posten: "Durchführungen ohne Konstat (Rückstand)", anfang: a0.durch, ende: a1.durch },
     { posten: "Leistungsnachweise fehlend (Rückstand)", anfang: a0.ln, ende: a1.ln },

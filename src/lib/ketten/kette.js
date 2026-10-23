@@ -470,6 +470,11 @@ export function schrittAusfuehrbar(def, kette, code, {
 export function schrittUmkehrbar(def, kette, code) {
   const d = schrittVon(def, code);
   if (!d) return schrittRefus("unbekannt");
+  // S066-8 (BUGS-947) : la chaîne INTERROMPUE manquait ici, alors que
+  //  `schrittAusfuehrbar` et `schrittWiederholbar` la refusent. Le plan d'une
+  //  chaîne abandonnée se laissait donc encore réécrire par le retour d'une
+  //  étape — or interrompre « n'efface rien » (§6) et n'écrit plus rien.
+  if (kette && kette.abgebrochen) return schrittRefus("kette_abgebrochen");
   const st = schrittStand(kette, code);
   if (!st || st.stand !== "erledigt") return schrittRefus("nichts_zu_wiederholen");
   if (!d.umkehrbar) return schrittRefus("nicht_umkehrbar", { grund: d.grundOhneUmkehr });

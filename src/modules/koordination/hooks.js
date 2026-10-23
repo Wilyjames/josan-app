@@ -28,17 +28,38 @@ const LEER = { todos: [], ziele: [], berichte: [], entscheidungen: [] };
 //  d'hier : ils lisent des todos et des Ziele, pas une boîte de rapports.
 // ------------------------------------------------------------
 export function useKoordination({ drole = "", akteur = "", schreibRechte = null } = {}) {
+  // ------------------------------------------------------------
+  //  BUGS-947 S142-8 / S143-1 — LES DROITS MANQUAIENT A LA CLEF ET AUX DEPS.
+  //
+  //  `schreibRechte` entre dans la LECTURE (`uebersicht` applique
+  //  `berichte_lesen` avec les surcharges des Stammdaten) et dans
+  //  `fadenEroeffnen` plus bas, et il n'etait NI dans la clef de cache NI
+  //  dans les deps du memo. Le commentaire ci-dessus dit pourtant pourquoi
+  //  `drole` y est : « sans quoi deux profils ouverts cote a cote se
+  //  partageraient une liste filtree pour l'un et pas pour l'autre, ce qui
+  //  est exactement la fuite que l'ordre ferme ». Les surcharges de droits
+  //  ouvrent et ferment la MEME porte sans changer le role : quand la
+  //  direction retire a quelqu'un `berichte_lesen` pendant sa session, la
+  //  clef ne bouge pas, le cache rend la liste d'avant, et l'homme continue
+  //  de lire des rapports qu'il n'a plus le droit de lire — jusqu'au prochain
+  //  refetch. `fadenEroeffnen` gardait de son cote la fermeture perimee.
+  //
+  //  Une serialisation STABLE, donc : `JSON.stringify` d'un objet dont l'ordre
+  //  des clefs peut changer rendrait deux chaines pour un meme droit et
+  //  reviderait le cache sans raison. On trie.
+  // ------------------------------------------------------------
+  const rechteKey = stabilerRechteSchluessel(schreibRechte);
   const q = useQuery({
-    queryKey: ["koordination", "uebersicht", drole || "", akteur || ""],
+    queryKey: ["koordination", "uebersicht", drole || "", akteur || "", rechteKey],
     queryFn: () => koordinationRepository.uebersicht({ drole, akteur, schreibRechte }),
   });
   const daten = q.data || LEER;
 
   return useMemo(() => {
-    const refresh = () => queryClient.invalidateQueries({ queryKey: ["koordination"] });
+    const refresh = () => queryClient.invalidateQueries({ queryKey: ["koordination"] })
+      .then(() => {}, (e) => console.warn("[koordination] Auffrischung", e));
     const aktion = (fn) => async (...args) => {
-      const r = await fn(...args);
-      refresh();
+      const r = await fn(...args); await refresh();
       return r;
     };
     return {
@@ -115,6 +136,23 @@ export function useKoordination({ drole = "", akteur = "", schreibRechte = null 
       entscheidungAblehnen: aktion((a) => koordinationRepository.entscheidungAblehnen(a)),
       entscheidungAufschubZuruecknehmen: aktion((a) => koordinationRepository.entscheidungAufschubZuruecknehmen(a)),
     };
+    // `drole` et `rechteKey` entrent dans les deps : `fadenEroeffnen` les
+    // capture, et une fermeture qui porte des droits perimes ouvre un fil au
+    // nom d'un droit retire (BUGS-947 S142-8 / S143-1).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading]);
+  }, [q.data, q.isLoading, drole, rechteKey]);
+}
+
+/** Une clef STABLE pour une matrice de droits : deux objets qui portent les
+ *  memes droits rendent la MEME chaine, quel que soit l'ordre de leurs clefs.
+ *  `null`/absent rend "" — « aucune surcharge » est un etat, pas un objet. */
+function stabilerRechteSchluessel(rechte) {
+  if (!rechte || typeof rechte !== "object") return "";
+  const teile = [];
+  for (const k of Object.keys(rechte).sort()) {
+    const v = rechte[k];
+    teile.push(k + ":" + (Array.isArray(v) ? [...v].map(String).sort().join(",")
+      : (v && typeof v === "object" ? stabilerRechteSchluessel(v) : String(v))));
+  }
+  return teile.join("|");
 }

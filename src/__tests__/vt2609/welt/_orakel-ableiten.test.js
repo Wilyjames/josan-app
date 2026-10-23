@@ -232,7 +232,10 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
       for (const n of reihe.filter((x) => x.bereich === "baustelle")) {
         const A = W.monat[n.kopf.monat].rows.find((x) => x.maId === m.id);
         std[m.id][n.kopf.monat] = E2(n.lohnkosten.stdUndZulagen);
-        delta = Math.max(delta, Math.abs(E2(n.lohnkosten.stdUndZulagen - A.brutto)));
+        // 22.10, ordre de Wilfrid (15 h 05) : le plancher 8 h est une ligne
+        // d'argent propre (Lohnart 1006) — le delta se mesure donc avec elle,
+        // le même terme que la clause du banc et que VT-LNS §20 ①.
+        delta = Math.max(delta, Math.abs(E2(n.lohnkosten.stdUndZulagen + (n.lohnkosten.mindest || 0) - A.brutto)));
         dokumente++;
       }
     }
@@ -806,7 +809,14 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
       "③ classe A : le verrou ne juge que le DÉBUT de la période (rechnungRepository.js:104 et 140)").toBe("accepté");
     expect(mv.zeitraumImDepot, "et le dépôt garde le Leistungszeitraum tel qu'il a été saisi")
       .toEqual({ bestaetigt: true, nr: "RE-VT2609-9005", betrag: 21000, von: "2026-10-28", bis: "2026-11-30" });
-    expect(mv.zuordnungAufheben.ergebnis, "④ le Rückweg retire le rattachement").toBe("accepté");
+    // 18.10.2026 — ④ mis au présent mesuré : depuis S161-2 (BUGS-947, 16.10),
+    // `aufheben` juge le mois du KASTEN (rechnungKeyVerriegelt) — le retrait
+    // d'un rattachement de novembre CLOS refuse. C'est le motif ⑫ déjà
+    // consigné au n°466 (le retour mieux gardé que l'aller : bestaetigen à
+    // deux bornes passe encore, décision de Wilfrid — constat tenu ouvert
+    // jusqu'à la fin du LAUF 4). Le rattachement du ③ reste donc au dépôt.
+    expect(mv.zuordnungAufheben.ergebnis, "④ le Rückweg d'un Kasten clos refuse (S161-2)").toBe("refusé");
+    expect(mv.zuordnungAufheben.motif, "et il nomme le mois").toMatch(/geschlossen/);
     expect(mv.oktoberSchliessen.ergebnis, "⑤ octobre est reclos").toBe("accepté");
     expect(mv.nachher, "le jour laisse octobre et novembre clos, décembre ouvert")
       .toEqual({ "2026-10": true, "2026-11": true, "2026-12": false });

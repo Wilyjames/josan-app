@@ -40,6 +40,7 @@
 //  jouent sur la VRAIE porte.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { bisElementende } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -155,7 +156,7 @@ describe("S11/KONF2 · ② le sheet du protocole écrit son refus, il ne le murm
   it("corriger un champ efface le motif — il ne survit pas à sa réparation", () => {
     const i = SHEET.indexOf('className="fp-form"');
     expect(i, "la grille du formulaire a disparu").toBeGreaterThan(-1);
-    const grille = SHEET.slice(i, i + 220);
+    const grille = bisElementende(SHEET, i);
     expect(grille, "le motif restait affiché après correction").toMatch(/setFehler\(""\)/);
     // Le changement d'art (Übernahme ↔ Rückgabe) l'efface aussi.
     expect(SHEET).toMatch(/setFehler\(""\); setArt\("uebernahme"\)/);

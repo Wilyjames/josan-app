@@ -159,11 +159,25 @@ export function faelleAusDokumenten({ dokumente = null, verlauf = null, kundeFue
     const sortiert = [...versionen].sort((a, b) => (Number(b.version) || 0) - (Number(a.version) || 0));
     const letzte = sortiert[0];
     const rueckgaben = [];
+    // S061-7 (BUGS-947) — DEUX RETOURS IDENTIQUES CITAIENT LA MEME LIGNE.
+    //  Le rapprochement se faisait sur l identifiant du document ET le texte du
+    //  motif : deux retours portant le MEME motif sur la MEME version — ce qui
+    //  arrive, un document revient deux fois pour la meme raison — trouvaient
+    //  tous deux la PREMIERE ligne du Verlauf. La seconde ligne n etait citee
+    //  par personne, et celui qui remonte a la source depuis le second retour
+    //  tombait sur l acte du premier. Seule la REFERENCE etait fausse (le compte
+    //  et les motifs etaient justes), mais une reference fausse est ce qui sert
+    //  a verifier.
+    //  Une ligne deja citee ne se cite plus : les retours sont parcourus dans
+    //  l ordre, et chacun prend la premiere ligne encore libre.
+    const verlaufVergeben = new Set();
     for (const v of sortiert) {
       for (const e of nurListe(v.entscheidungen)) {
         if (e.art !== "korrektur_angefordert" || txt(e.anfrageArt) === "papier") continue;
         const zeile = vl.find((z) => z.ref && txt(z.ref.id) === txt(v.id)
-          && z.details && txt(z.details.grund) === txt(e.grund)) || null;
+          && z.details && txt(z.details.grund) === txt(e.grund)
+          && !verlaufVergeben.has(txt(z.id))) || null;
+        if (zeile) verlaufVergeben.add(txt(zeile.id));
         rueckgaben.push({
           motiv: MOTIV_IDS.has(txt(e.motiv)) ? txt(e.motiv) : UNKATEGORISIERT,
           am: txt(e.am) || null, verlaufId: zeile ? txt(zeile.id) : null,

@@ -77,7 +77,7 @@ function useQuellenSynchron() {
   }, []);
 }
 
-export function useDatencenter(weeks, { drole = "" } = {}) {
+export function useDatencenter(weeks, { drole = "", nurMeineStart = true } = {}) {
   useQuellenSynchron();
   const einstQ = useQuery({ queryKey: DATENCENTER_QK, queryFn: () => datencenterRepository.einstellungen() });
   const quellenQ = useQuery({ queryKey: QUELLEN_QK, queryFn: () => datencenterRepository.quellen() });
@@ -87,7 +87,15 @@ export function useDatencenter(weeks, { drole = "" } = {}) {
   const [kategorie, setKategorie] = useState(null);
   // « Mon domaine » (routage Eingang) vs « tout le centre » — le profil ouvre
   // sur SES pièces, mais peut toujours consulter l'ensemble.
-  const [nurMeine, setNurMeine] = useState(true);
+  // 16.10.2026 · BUGS-947 S103-7 — le scope de DEPART se nomme a la porte.
+  // La coque ouvre sur « Mein Bereich » ; le selecteur de document, lui, sert
+  // Wortlaut 24.07 (21) « tout importer du datencenter » et doit regarder
+  // TOUTE la maison des le premier rendu (un effet d'elargissement n'existe
+  // pas au rendu statique, et une liste vide au premier coup d'oeil est le
+  // genre de defaut qu'on repare, pas qu'on fabrique). Elargir la vue ne
+  // donne AUCUN droit : le voile `nurSichtbareKategorien` (n°468) tient des
+  // deux cotes, juste dessous.
+  const [nurMeine, setNurMeine] = useState(nurMeineStart);
   const [nurOffen, setNurOffen] = useState(false);
 
   // Objet stable : recréé à chaque rendu, il ferait retourner tous les useMemo
@@ -127,10 +135,29 @@ export function useDatencenter(weeks, { drole = "" } = {}) {
   const meineAktive = useMemo(
     () => (nurMeine ? nurMeineKategorien(aktive, drole) : nurSichtbareKategorien(aktive, drole)),
     [aktive, nurMeine, drole]);
+  // 16.10.2026 · BUGS-947, famille S103-7 — CE QUE CE PROFIL A LE DROIT DE
+  // VOIR, sans egard pour le bouton « Mein Bereich / Ganzes Haus ». `meine`
+  // melange deux questions : le DOMAINE (un reglage d'ecran) et le DROIT (le
+  // voile de n°468). Les lecteurs qui cherchent UNE piece par son identifiant
+  // — la fiche rouverte par son adresse, le regard qui renvoie a sa ligne — ou
+  // qui AFFICHENT UN COMPTE n'ont que faire du domaine : ils ont besoin du
+  // droit, et rien d'autre. Ils lisaient `alle`, la liste brute, et tombaient
+  // donc du mauvais cote du voile.
+  const alleSichtbar = useMemo(() => nurSichtbareKategorien(alle, drole), [alle, drole]);
   const zahlen = useMemo(() => bearbBilanz(meineAktive), [meineAktive]);
+  // 16.10.2026 · BUGS-947 S104-2 — LE BADGE COMPTAIT CE QU'IL NE MONTRAIT
+  // PAS. Ce nombre partait de la liste BRUTE : il comptait les pieces
+  // confidentielles retirees (paie, sante) qu'aucun profil non habilite ne
+  // peut voir. Deux consequences, et la seconde est la vraie : le badge
+  // annoncait « 🗑 3 » puis la corbeille ouverte n'en montrait qu'une, et un
+  // NOMBRE disait tout de meme qu'il existe trois pieces de plus. Un nombre
+  // est une information : le voile de n°468 le couvre aussi. Il est compte
+  // par le MEME filtre que la liste ouverte (`meine` ci-dessus), pour que le
+  // badge et la liste ne puissent plus se contredire.
   const imPapierkorb = useMemo(
-    () => wendeOverlayAn(roh, einst.dokumente || {}, { papierkorb: true }).length,
-    [roh, einst.dokumente]
+    () => (nurMeine ? nurMeineKategorien : nurSichtbareKategorien)(
+      wendeOverlayAn(roh, einst.dokumente || {}, { papierkorb: true }), drole).length,
+    [roh, einst.dokumente, nurMeine, drole]
   );
   const zaehler = useMemo(() => zaehleNachKategorie(meine), [meine]);
   const sichtbar = useMemo(() => {
@@ -155,8 +182,11 @@ export function useDatencenter(weeks, { drole = "" } = {}) {
   }, [meine, kategorie, einst, nurOffen]);
 
   return {
-    laedt: einstQ.isLoading || quellenQ.isLoading,
-    alle, meine, sichtbar, sichtbarOhneSuche, zaehler, papierkorb, setPapierkorb, imPapierkorb,
+    // S104-3 : la couche de suivi (`statusQ`) est l'une des trois lectures
+    // dont cet ecran depend — son chargement comptait pour rien, et l'ecran
+    // se declarait pret en affichant des Stand vides.
+    laedt: einstQ.isLoading || quellenQ.isLoading || statusQ.isLoading,
+    alle, alleSichtbar, meine, sichtbar, sichtbarOhneSuche, zaehler, papierkorb, setPapierkorb, imPapierkorb,
     bilanz: zahlen, badge: datencenterBadge(aktive, drole),
     nurMeine, setNurMeine, nurOffen, setNurOffen,
     // 03.09.2026 — K-1725 : l'écran connaît déjà son profil (`drole`), il le
@@ -177,7 +207,13 @@ export function useDatencenter(weeks, { drole = "" } = {}) {
     einst,
     sortSetzen: (feld, richtung) => datencenterRepository.einstellungenSpeichern({ sortFeld: feld, sortRichtung: richtung }),
     kategorienSetzen: (ids) => datencenterRepository.einstellungenSpeichern({ kategorien: ids }),
-    refresh: () => { einstQ.refetch(); quellenQ.refetch(); },
+    // S104-3 : « rafraichir » relisait deux magasins sur trois. Le Stand et
+    // la note d'une piece (`state:dateien_status`) restaient a leur ancienne
+    // valeur jusqu'au prochain rafraichissement que react-query decidait
+    // lui-meme — et `standSetzen` appelle justement `refresh()` sur un refus,
+    // pour repeindre la colonne sur l'etat REEL : sans cette troisieme
+    // relecture, le geste refuse restait peint.
+    refresh: () => { einstQ.refetch(); quellenQ.refetch(); statusQ.refetch(); },
     // WORTLAUT 455, LOT D : les magasins bruts et la couche de suivi, pour que
     // les trois regards lisent par le lecteur commun SANS relire les sources.
     quellen: quellenQ.data || null,

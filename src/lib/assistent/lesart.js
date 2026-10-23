@@ -111,11 +111,28 @@ export const WEITERE = Object.freeze({
 export function fuersOhr(text, sprache = "de") {
   let t = txt(text);
   if (!t) return "";
+  // « 150 SA » puis « SA » seul, en mot entier : « SAS » ne devient pas « Sakra S ».
   for (const fn of FUNKTIONS_KATALOG) {
     const k = txt(fn.kuerzel), n = txt(fn.name);
     if (!k || !n) continue;
-    // « 150 SA » puis « SA » seul, en mot entier : « SAS » ne devient pas « Sakra S ».
     t = t.split(`${fn.code} ${k}`).join(n);
+  }
+  //  BUGS-947/S037-5 — LE SECOND REMPLACEMENT N'EXISTAIT PAS. La promesse du
+  //  commentaire ci-dessus ne tenait qu'a moitie : un sigle NU — ce qu'une
+  //  pastille porte d'ordinaire — restait un sigle, et la synthese vocale le
+  //  lisait lettre par lettre. Une seule passe, avec les sigles les plus longs
+  //  d'abord, pour que « SAS » ne devienne jamais « Sakra S » et qu'un nom
+  //  qui contiendrait un sigle ne soit pas relu.
+  const sigel = FUNKTIONS_KATALOG
+    .filter((f) => txt(f.kuerzel) && txt(f.name))
+    .sort((a, b) => txt(b.kuerzel).length - txt(a.kuerzel).length);
+  if (sigel.length) {
+    const nameVon = new Map(sigel.map((f) => [txt(f.kuerzel).replace(/\s+/g, " "), txt(f.name)]));
+    const muster = sigel
+      .map((f) => txt(f.kuerzel).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"))
+      .join("|");
+    t = t.replace(new RegExp(`(^|[^\\p{L}\\d])(${muster})(?=$|[^\\p{L}\\d])`, "gu"),
+      (_, vor, sigel2) => vor + (nameVon.get(sigel2.replace(/\s+/g, " ")) || sigel2));
   }
   const uhr = UHR[sprache];
   t = t.replace(/\b([01]?\d|2[0-3]):([0-5]\d)\b/g, (_, h, m) =>

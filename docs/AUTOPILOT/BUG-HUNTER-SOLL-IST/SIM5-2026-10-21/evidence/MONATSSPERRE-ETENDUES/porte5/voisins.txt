@@ -1,0 +1,20 @@
+=== LE MODULE ENTIER ===
+ Test Files  88 passed (88)
+      Tests  1159 passed (1159)
+
+=== LES 8 BANCS HORS MODULE QUI NOMMENT LA ZUORDNUNG OU UN RETOUR ===
+src/__tests__/lauf4/banc-spielen.test.js
+src/__tests__/lauf4/befunde-01-auszug-monat-geschlossen.test.js
+src/__tests__/vt10f/g5/vt10f-g5-unterkunft.test.js
+src/__tests__/werksreset.rien-ne-casse.test.js
+src/components/__tests__/n124-keine-systemfenster.test.js
+src/modules/fahrgemeinschaft/__tests__/agenten-bau-r6-die-vier-rueckwege.test.js
+src/modules/kraftstoff/__tests__/agenten-bauE-frage-anfrage.test.js
+src/modules/smart/__tests__/smart-f3-dossier-tor.test.js
+ Test Files  8 passed (8)
+      Tests  276 passed (276)
+
+=== GATE SWEEP (--tor unterkunftZuordnungRepository.wiederOeffnen) ===
+CLOSED MONTH   gruen  1306  for (const m of wiederOeffnenMonate({ bis: z.bis, neuBis: z.beendetVorherBis })) await monatSperrePruefen(m, "Zuordnung wieder öffnen");
+  -> la ligne CITEE porte toujours le refus, a sa ligne.
+MISSING REASON gruen 1304 | IDEMPOTENCE gruen 1301 | AUDIT gruen 1319 | GOOD ACTOR gruen 1338 — inchanges.

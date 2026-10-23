@@ -70,7 +70,25 @@ export function kostenAusMaterial(material = {}, { nurMitPreis = true } = {}) {
   const zurueck = rueckgabenJeSchluessel(bewegungen);
   const out = [];
 
-  for (const b of bewegungen) {
+  // ============================================================
+  //  BUGS-947 · S192-4 — « LES PLUS ANCIENNES » ÉTAIT L'ORDRE DU TABLEAU.
+  //
+  //  La ligne ci-dessous dit « on impute d'abord les retours sur les sorties
+  //  les plus anciennes », et la boucle parcourait `bewegungen` dans l'ORDRE
+  //  DU TABLEAU. Tant que le magasin est écrit dans l'ordre chronologique,
+  //  cela coïncide ; dès qu'un import, une correction ou une migration
+  //  intercale une sortie, le retour s'impute sur la mauvaise — et le coût
+  //  atterrit à une autre DATE, donc dans un autre MOIS et parfois sur un
+  //  autre exercice. Les totaux restent justes, le calendrier non.
+  //
+  //  On trie par `ts`, sur une COPIE : l'appelant garde son tableau. Et par
+  //  `localeCompare` d'une chaîne ISO, qui ordonne comme le temps sans
+  //  construire une Date par élément.
+  // ============================================================
+  const nachZeit = [...bewegungen]
+    .sort((a, b) => String(a && a.ts || "").localeCompare(String(b && b.ts || "")));
+
+  for (const b of nachZeit) {
     if (!b || b.typ !== "ausgabe") continue;
     const preis = preisVon.get(b.artikelId) || 0;
     if (nurMitPreis && !(preis > 0)) continue;
@@ -427,11 +445,97 @@ function monateImBereich(von, bis, bisMonat) {
 }
 
 export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
-  unterkunftZuordnungen = [], unterkunftVertraege = [] } = {}) {
+  unterkunftZuordnungen = [], unterkunftVertraege = [], unterkunftZahlungen = [] } = {}) {
   if (!bisMonat) return [];
   const out = [];
-  for (const u of unterkunft.unterkuenfte || []) {
+  const haeuser = (unterkunft.unterkuenfte || []).filter(Boolean);
+  const bekannt = new Set(haeuser.map((u) => u.id));
+
+  // ------------------------------------------------------------
+  //  BUGS-947 · R1-20 — LES VERSEMENTS RÉELS N'ENTRAIENT PAS ICI.
+  //  Ce fichier lisait `unterkunft`, les Zuordnungen et les Verträge, et
+  //  JAMAIS la clé sœur `state:unterkunft_zahlungen` (§5D) : seul le module
+  //  dokumentation la lisait. Un loyer encaissé sur un mois que ni contrat
+  //  ni champ legacy ne chiffre valait donc 0 € dans la Statistik, alors
+  //  que l'argent est sorti et que l'écran des impayés le voit.
+  //
+  //  CE QUI NE CHANGE PAS : le Soll reste l'autorité. « Le suivi des
+  //  paiements est un autre regard sur la même somme, jamais une deuxième
+  //  position » (règle du haut de ce bloc) : un mois DÉJÀ chiffré par son
+  //  Soll n'en reçoit aucune. L'Ist ne parle que là où le Soll se taît.
+  // ------------------------------------------------------------
+  const istJeHaus = new Map();
+  for (const z of unterkunftZahlungen || []) {
+    if (!z || !z.unterkunftId || !z.monat) continue;
+    const monat = String(z.monat).slice(0, 7);
+    if (!/^\d{4}-\d{2}$/.test(monat) || monat > bisMonat) continue;
+    const ist = zahl(z.betragIst);
+    if (!(ist > 0)) continue;
+    if (!istJeHaus.has(z.unterkunftId)) istJeHaus.set(z.unterkunftId, new Map());
+    const je = istJeHaus.get(z.unterkunftId);
+    je.set(monat, r2((je.get(monat) || 0) + ist));
+  }
+
+  /** Les positions d'UN mois pour UN logement, à partir d'un montant donné.
+   *  `art` dit d'où vient le montant : "soll" (le loyer dû, l'autorité) ou
+   *  "ist" (le versement réel, pour un mois sans Soll — R1-20). */
+  const monatsPositionen = (u, vertraege, monat, betrag, art) => {
+    const name = clean(u.name) || "—";
+    const vorsatz = art === "ist" ? "unterkunft:ist:" : "unterkunft:";
+    const zusatz = art === "ist" ? " (bezahlt)" : "";
+    // Konzept 07.08 §14 : des Zuordnungen actives ce mois-ci ? Le coût
+    // s'éclate PAR BAUSTELLE (part stable par zuordnungId), et le
+    // Leerstand reste une position VISIBLE, jamais répartie en douce.
+    const teilung = aufteilungJeBaustelle({ unterkunft: u,
+      zuordnungen: unterkunftZuordnungen, monat, vertraege, kosten: betrag });
+    if (teilung.teile.length) {
+      for (const t of teilung.teile) {
+        if (!(t.betrag > 0)) continue;
+        out.push({
+          id: `${vorsatz}zuordnung:${t.zuordnungId}:${monat}`,
+          kategorie: "unterkunft",
+          bezeichnung: `Unterkunft ${name} · ${monat} (${clean(t.baustelle)})${zusatz}`,
+          betrag: t.betrag,
+          datum: monat + "-01",
+          baustelle: clean(t.baustelle) || null,
+          quelle: "unterkunft", quelleId: u.id,
+          erstelltRolle: "verwaltung", eigen: false, abgeleitet: true,
+        });
+      }
+      if (teilung.leerstand.betrag > 0)
+        out.push({
+          id: `${vorsatz}leerstand:${u.id}:${monat}`,
+          kategorie: "unterkunft",
+          bezeichnung: `Leerstand ${name} · ${monat}${zusatz}`,
+          betrag: teilung.leerstand.betrag,
+          datum: monat + "-01",
+          // Konzept Statistik §B.4 : le Leerstand se CLASSE (Gemeinkosten),
+          // il ne se répartit pas en douce sur les chantiers — et depuis la
+          // revue 07.08, « nicht umgelegt » reste un chiffre VISIBLE du
+          // résultat, jamais évaporé.
+          baustelle: null, leerstand: true, wirkung: "nicht_umlegen",
+          quelle: "unterkunft", quelleId: u.id,
+          erstelltRolle: "verwaltung", eigen: false, abgeleitet: true,
+        });
+      return;
+    }
+    // Sans Zuordnung : le regard historique — une position par mois,
+    // rattachée au chantier NOMMÉ par le logement (règle du plus précis).
+    out.push({
+      id: `${vorsatz}${u.id}:${monat}`,
+      kategorie: "unterkunft",
+      bezeichnung: `Unterkunft ${name} · ${monat}${zusatz}`,
+      betrag: r2(betrag),
+      datum: monat + "-01",
+      baustelle: clean(u.baustelle) || null,
+      quelle: "unterkunft", quelleId: u.id,
+      erstelltRolle: "verwaltung", eigen: false, abgeleitet: true,
+    });
+  };
+
+  const fuerHaus = (u) => {
     const vertraege = (unterkunftVertraege || []).filter((v) => v && v.unterkunftId === u.id);
+    const ist = istJeHaus.get(u.id) || new Map();
     // Les mois de vie : le regard legacy (vertragsBeginn/Belegungen/Zahlungen)
     // UNION les mois couverts par un Vertrag de la clé sœur (Konzept 07.08).
     // n°253 : les mois de vie se bornaient au `vertragsEnde` de la FICHE
@@ -439,59 +543,52 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
     const monate = new Set(unterkunftMonate(u, bisMonat, vertraege));
     for (const v of vertraege)
       for (const mm of monateImBereich(v.von, v.bis, bisMonat)) monate.add(mm);
+    // R1-20 : un mois qu'une échéance RÉELLE touche est un mois de vie.
+    for (const mm of ist.keys()) monate.add(mm);
     for (const monat of [...monate].sort()) {
       const soll = sollKostenMonat(u, vertraege, monat);
-      if (!(soll > 0)) continue;
-      // Konzept 07.08 §14 : des Zuordnungen actives ce mois-ci ? Le coût
-      // s'éclate PAR BAUSTELLE (part stable par zuordnungId), et le
-      // Leerstand reste une position VISIBLE, jamais répartie en douce.
-      const teilung = aufteilungJeBaustelle({ unterkunft: u,
-        zuordnungen: unterkunftZuordnungen, monat, vertraege });
-      if (teilung.teile.length) {
-        for (const t of teilung.teile) {
-          if (!(t.betrag > 0)) continue;
-          out.push({
-            id: `unterkunft:zuordnung:${t.zuordnungId}:${monat}`,
-            kategorie: "unterkunft",
-            bezeichnung: `Unterkunft ${clean(u.name) || "—"} · ${monat} (${clean(t.baustelle)})`,
-            betrag: t.betrag,
-            datum: monat + "-01",
-            baustelle: clean(t.baustelle) || null,
-            quelle: "unterkunft", quelleId: u.id,
-            erstelltRolle: "verwaltung", eigen: false, abgeleitet: true,
-          });
-        }
-        if (teilung.leerstand.betrag > 0)
-          out.push({
-            id: `unterkunft:leerstand:${u.id}:${monat}`,
-            kategorie: "unterkunft",
-            bezeichnung: `Leerstand ${clean(u.name) || "—"} · ${monat}`,
-            betrag: teilung.leerstand.betrag,
-            datum: monat + "-01",
-            // Konzept Statistik §B.4 : le Leerstand se CLASSE (Gemeinkosten),
-            // il ne se répartit pas en douce sur les chantiers — et depuis la
-            // revue 07.08, « nicht umgelegt » reste un chiffre VISIBLE du
-            // résultat, jamais évaporé.
-            baustelle: null, leerstand: true, wirkung: "nicht_umlegen",
-            quelle: "unterkunft", quelleId: u.id,
-            erstelltRolle: "verwaltung", eigen: false, abgeleitet: true,
-          });
-        continue;
-      }
-      // Sans Zuordnung : le regard historique — une position par mois,
-      // rattachée au chantier NOMMÉ par le logement (règle du plus précis).
-      out.push({
-        id: `unterkunft:${u.id}:${monat}`,
-        kategorie: "unterkunft",
-        bezeichnung: `Unterkunft ${clean(u.name) || "—"} · ${monat}`,
-        betrag: r2(soll),
-        datum: monat + "-01",
-        baustelle: clean(u.baustelle) || null,
-        quelle: "unterkunft", quelleId: u.id,
-        erstelltRolle: "verwaltung", eigen: false, abgeleitet: true,
-      });
+      if (soll > 0) { monatsPositionen(u, vertraege, monat, soll, "soll"); continue; }
+      const bezahlt = ist.get(monat) || 0;
+      if (bezahlt > 0) monatsPositionen(u, vertraege, monat, bezahlt, "ist");
     }
+  };
+
+  for (const u of haeuser) fuerHaus(u);
+
+  // ------------------------------------------------------------
+  //  BUGS-947 · R1-16 — LA MAISON SUPPRIMÉE EMPORTAIT SON PASSÉ.
+  //
+  //  `unterkunftRepository.loeschen` sort la FICHE du parc et garde
+  //  délibérément les contrats et les échéances (n°125 (c) : « ce qui a été
+  //  engagé ne cesse pas de l'avoir été »). Mais cette fonction ne bouclait
+  //  que sur les fiches EXISTANTES : le loyer des mois passés de ce
+  //  logement disparaissait des coûts, et la marge de chantiers clos
+  //  changeait après coup. Un chiffre d'hier ne bouge pas parce qu'on
+  //  range une adresse aujourd'hui.
+  //
+  //  Le soft-delete était l'autre voie ; il ferait réapparaître la maison
+  //  dans tous les écrans du parc, donc hors de ce lot. On calcule donc le
+  //  coût DEPUIS LES CONTRATS, ce que la règle du n°100 dit déjà : « der
+  //  Vertrag macht den Preis ». La fiche manque, l'engagement reste.
+  // ------------------------------------------------------------
+  const verwaist = new Map();
+  for (const v of unterkunftVertraege || []) {
+    if (!v || !v.unterkunftId || bekannt.has(v.unterkunftId)) continue;
+    if (!verwaist.has(v.unterkunftId))
+      verwaist.set(v.unterkunftId, clean(v.partner) || "");
+    else if (!verwaist.get(v.unterkunftId)) verwaist.set(v.unterkunftId, clean(v.partner) || "");
   }
+  for (const uid of istJeHaus.keys())
+    if (!bekannt.has(uid) && !verwaist.has(uid)) verwaist.set(uid, "");
+  for (const [uid, partner] of verwaist) {
+    // La fiche n'existe plus : un mandataire qui ne porte que l'id et un nom
+    // qui DIT la suppression. Sans `belegungen`, `zahlungen` legacy ni
+    // `vertragsBeginn`, `monateVon` rend [] — seuls les mois du contrat et
+    // ceux d'une échéance réelle comptent, et c'est exactement le périmètre.
+    fuerHaus({ id: uid, name: partner ? `gelöscht · ${partner}` : "gelöschte Unterkunft",
+      baustelle: "", belegungen: [], zahlungen: [] });
+  }
+
   return out;
 }
 
@@ -502,13 +599,14 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
  *  déjà chargés par le hook — aucune I/O ici. */
 export function abgeleiteteKosten({ material, fuelreq, verwaltung, fuhrpark,
   unterkunft, bisMonat = null, unterkunftZuordnungen = [], unterkunftVertraege = [],
-  tankbelegZuordnung = {}, mitarbeiter = [] } = {}) {
+  unterkunftZahlungen = [], tankbelegZuordnung = {}, mitarbeiter = [] } = {}) {
   return [
     ...kostenAusMaterial(material || {}),
     ...kostenAusKraftstoff(fuelreq || {}, { tankbelegZuordnung }),
     ...kostenAusSchulungen(verwaltung || {}, { mitarbeiter }),
     ...kostenAusEreignissen(fuhrpark || {}),
-    ...kostenAusUnterkunft(unterkunft || {}, { bisMonat, unterkunftZuordnungen, unterkunftVertraege }),
+    ...kostenAusUnterkunft(unterkunft || {}, { bisMonat, unterkunftZuordnungen, unterkunftVertraege,
+      unterkunftZahlungen }),
   ];
 }
 

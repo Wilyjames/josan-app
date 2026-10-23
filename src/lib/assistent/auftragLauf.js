@@ -153,7 +153,13 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
   const ok = !gefallen;
   //  L'ÉTAT FINAL. `zeigen` est déjà soldé à la naissance : on ne le solde pas
   //  deux fois (la liste refuserait, et elle aurait raison).
-  if (eintrag.stand !== STAND.ERLEDIGT && gemerkt) {
+  //  BUGS-947/S033-5 — ET UN ORDRE « ZEIGEN » QUI ÉCHOUE RESTAIT « ERLEDIGT ».
+  //  Un ordre `zeigen` naît soldé ; quand une de ses étapes échouait ensuite, la
+  //  garde sautait la mise à jour, si bien que la liste le montrait fait alors
+  //  que le lancement rendait `ok: false`. Ne pas solder deux fois un succès
+  //  reste juste ; un ÉCHEC, lui, doit s'écrire — c'est tout ce que la personne
+  //  a pour savoir que rien ne s'est passé.
+  if (gemerkt && (eintrag.stand !== STAND.ERLEDIGT || !ok)) {
     //  Wortlaut 456 ⑤ : le motif est celui du REFUS de la porte ; le nom de
     //  l'étape ne vient qu'à défaut (avant, c'était toujours lui).
     const gef = bericht.find((b) => b.stand === SCHRITT_STAND.GESCHEITERT) || {};

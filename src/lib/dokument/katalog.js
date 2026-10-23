@@ -101,11 +101,24 @@ const besitzerVon = (regel) => {
  *  ce que le catalogue sait d'elle. Sa version est l'empreinte de sa
  *  DÉFINITION, jamais de son libellé seul. */
 function exigence(roh) {
+  //  BUGS-947/JOSAN-V2-L14 — QUATRE CHAMPS QUI FONT LA REGLE MANQUAIENT A SON
+  //  EMPREINTE : `gilt` (de quand a quand elle s'applique), `autoritaet` (qui
+  //  en repond), `kategorie` (ou vit la preuve, donc qui a le droit de la
+  //  voir) et `quelle` (d'ou l'obligation vient). Une periode de validite
+  //  deplacee, une autorite transferee : meme empreinte, donc un dossier
+  //  d'hier se relisait avec la regle d'aujourd'hui sans que rien ne le dise.
+  //  Les valeurs NORMALISEES sont hachees, jamais les brutes : sinon
+  //  « 2026-1-1 » et « 2026-01-01 » feraient deux regles.
+  const norm = normAnforderung(roh);
   const definition = {
     familie: roh.familie, code: roh.code, typ: roh.typ || null,
     funktionen: roh.funktionen == null ? null : funktionsSchluessel(roh.funktionen).sort(),
     regime: roh.regime || null, blockierend: roh.blockierend === true ? true : roh.blockierend === false ? false : null,
     zielArt: roh.zielArt, faellig: roh.faellig || "vorher",
+    gilt: norm ? norm.gilt : null,
+    autoritaet: norm ? norm.autoritaet : null,
+    kategorie: norm ? norm.kategorie : null,
+    quelle: norm ? norm.quelle : null,
   };
   const regelVersion = fingerabdruck(definition);
   const a = normAnforderung({ ...roh, regelVersion });

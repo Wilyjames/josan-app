@@ -26,6 +26,8 @@
 //  et cette règle disent la même chose de chaque article.
 // ============================================================
 
+import { deZahl } from "./eingabeUrteil.js";
+
 /** Le préfixe d'identifiant des quatre articles ATWS du catalogue
  *  (`std-atws-zollner`, `-zollner-td`, `-se`, `-se-td`). */
 export const ATWS_ID_PRAEFIX = "std-atws-";
@@ -63,8 +65,15 @@ export function istAtws(mat, artikel = null) {
  *  en a pas. `null` ≠ `0` : zéro Box est un fait, l'absence est une question
  *  (n°450 : « un inconnu montré comme un fait »). */
 export function boxenZahl(v) {
-  if (v === "" || v == null) return null;
-  const n = Number(String(v).replace(",", "."));
+  // S039-2 — UN CHAMP BLANC VALAIT ZERO BOX, ET ZERO BOX EST UN FAIT.
+  // `Number("  ")` vaut 0 : « deux espaces » — ce que laisse un copier-coller
+  // ou une cellule Excel vide — s'ecrivait « 0 Box » avec l'aplomb d'une
+  // mesure, alors que la note de ce fichier dit `null` ≠ `0`.
+  // ET LE NOMBRE SE LIT AVEC LA LECTURE DE LA MAISON : `Number("1.000")`
+  // valait 1 ; `deZahl` connait le point des milliers allemand. Une seule
+  // regle, une seule maison.
+  if (v == null || String(v).trim() === "") return null;
+  const n = deZahl(v);
   if (!Number.isFinite(n)) return null;
   const g = Math.trunc(n);
   return g < 0 ? null : g;

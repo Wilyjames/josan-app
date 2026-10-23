@@ -38,8 +38,9 @@
 //  pas, et un paragraphe faux resterait au Verlauf.
 // ============================================================
 import { weekEinsaetze, geplanteSchicht } from "./woche.js";
+import { istAbgeleiteteSid } from "./schichtId.js";
 import { namensSchluessel } from "./format.js";
-import { isoDay } from "./dates.js";
+import { isoDay, minutenSeitBasis } from "./dates.js";
 
 /** Les seuils, en minutes, nommés une fois. Les deux premiers sont ceux que
  *  `arbzgMap` mesure déjà, au même nombre : dix heures de plafond, onze heures
@@ -116,16 +117,27 @@ export function arbzgEinstellungen(einstellungen) {
  *
  *  Rend `{ gemessen, jeTag, ruheLuecken }` pour UNE personne d'UNE semaine.
  *  `jeTag` : minutes travaillées par jour de la semaine. `ruheLuecken` : les
- *  intervalles entre deux services consécutifs, en minutes, avec le jour du
- *  second service. `gemessen: false` quand la semaine n'a pas été lue : une
- *  personne dont on n'a pas lu les services n'est pas une personne à zéro
- *  heure.
+ *  intervalles entre deux services consécutifs, en minutes, AVEC LEURS DEUX
+ *  BORDS — `tag` le jour du service qui ARRIVE, `vonTag` le jour de celui dont
+ *  la fin OUVRE le creux (`null` quand il est dans la semaine précédente, et
+ *  `vonVorwoche` le dit alors). `gemessen: false` quand la semaine n'a pas été
+ *  lue : une personne dont on n'a pas lu les services n'est pas une personne à
+ *  zéro heure.
+ *
+ *  LES DEUX BORDS, ET POURQUOI (défaut routé par le lot L05). Un creux ne
+ *  portait que le jour d'ARRIVÉE : un repos manquant entre le 14 au soir et le
+ *  15 au matin n'était nommé que par le 15, et qui le cherchait par le 14 ne
+ *  le trouvait pas. Or `ruheVerstoesse` (`lib/woche.js`), l'AUTRE loi du repos
+ *  de cette maison, nomme ses deux bords depuis toujours (`vonE` / `zuE`) :
+ *  c'est donc CETTE mesure-ci qui était en retard sur sa jumelle, et le n°177
+ *  a déjà coûté cher pour deux lectures de la même loi qui ne s'accordaient
+ *  pas. `tag` garde exactement son sens : aucun lecteur d'hier ne change.
  *
  *  Le tri des services est celui d'`arbzgMap`, et pour les mêmes raisons :
  *  une Schicht annulée ne contraint plus le repos (n°177), et la clé du nom
  *  se normalise des deux côtés (n°321 puis n°393).
  */
-export function arbzgMessung(woche, name) {
+export function arbzgMessung(woche, name, vorwoche = null) {
   const schluessel = namensSchluessel(text(name));
   // UNE SEMAINE EST LUE QUAND ELLE PORTE SES BLOCS. Un objet sans `blocks`
   // n'est pas une semaine vide, c'est une semaine qu'on n'a pas lue, et
@@ -136,29 +148,251 @@ export function arbzgMessung(woche, name) {
   if (!woche || !Array.isArray(woche.blocks) || !schluessel) {
     return Object.freeze({ gemessen: false, jeTag: null, ruheLuecken: null });
   }
-  const alle = weekEinsaetze(woche)
+  // Le `sid` de la cellule : `weekEinsaetze` ne le porte pas (woche.js, F1 Z3),
+  // il se relit sur le jour du Kasten. C'est l'IDENTITÉ de la Schicht dans
+  // cette maison, et elle sert juste en dessous.
+  const zelleSid = (w, e) => {
+    const D = w.blocks && w.blocks[e.block] && w.blocks[e.block].days && w.blocks[e.block].days[e.tag];
+    return text(e.sid) || text(D && D.sid);
+  };
+  const meine = (w) => weekEinsaetze(w)
     .filter((e) => e && e.name && e.von && e.bis && geplanteSchicht(e))
-    .filter((e) => namensSchluessel(e.name) === schluessel);
+    .filter((e) => namensSchluessel(e.name) === schluessel)
+    .map((e) => ({ ...e, sid: zelleSid(w, e) }));
+
+  // ------------------------------------------------------------
+  //  UNE SCHICHT SAISIE DEUX FOIS N'EST PAS DEUX SCHICHTEN.
+  //
+  //  Mesuré à la fusion avec le lot L05 (son banc S084-6). Une même vacation
+  //  écrite dans DEUX Kästen — le même `sid` sur les deux cellules — comptait
+  //  pour deux services, et la maison en tirait DEUX infractions inventées,
+  //  chacune sur une journée parfaitement légale :
+  //   · ses minutes s'ADDITIONNAIENT (`jeTag`) : une vacation de huit heures
+  //     écrite deux fois pesait seize heures, donc « plus de dix heures dans
+  //     la journée » ;
+  //   · l'écart entre les deux copies était NÉGATIF, et JOSAN-V2-R06 le compte
+  //     désormais pour zéro minute de repos — un creux de zéro entre une
+  //     Schicht et SA PROPRE COPIE, et « <11h Ruhe » sur le plan.
+  //  Sur une règle qui refuse de planifier, un faux positif coûte autant qu'un
+  //  silence : celui qui le lit cherche une infraction qui n'existe pas, et la
+  //  fois suivante il cesse de croire l'avertissement.
+  //
+  //  LE DISCRIMINANT EST LA CELLULE, PAS LES HORAIRES — et c'est ce qui rend
+  //  la réunion sûre. `weekEinsaetze` fabrique un Einsatz par LIGNE D'ÉQUIPE
+  //  et lit les bornes sur le JOUR (woche.js l.780) : deux lignes d'une même
+  //  cellule sont donc, PAR CONSTRUCTION, deux écritures d'une seule
+  //  vacation. Une clé qui réunirait des bornes ÉGALES, elle, confondrait une
+  //  ligne en double avec un double engagement réel sur deux Kästen aux mêmes
+  //  heures — et tairait la pire des infractions. La clé de cellule ne
+  //  regarde aucun horaire : elle ne peut pas se tromper ainsi.
+  //
+  //  S'y ajoute l'identité POSÉE (`sid`), pour la même Schicht écrite dans
+  //  DEUX Kästen — le cas du banc S084-6 de L05.
+  //
+  //  Ce qui est retenu ne flatte jamais : l'enveloppe la plus LARGE (début le
+  //  plus tôt, fin la plus tard) et les minutes les PLUS NOMBREUSES, parce
+  //  qu'une Schicht plus large laisse moins de repos et qu'un décompte plus
+  //  grand s'approche davantage du plafond. On ne fabrique jamais du repos, et
+  //  on n'efface jamais des heures.
+  //
+  //  CE QUI N'EST PAS RÉUNI, ET C'EST VOULU :
+  //   · deux `sid` DIFFÉRENTS qui se chevauchent restent deux services, donc
+  //     un creux de zéro (JOSAN-V2-R06 intact : son cas est 06:00-18:00 et
+  //     10:00-14:00, deux vraies vacations) ;
+  //
+  //  CE QUE CETTE RÉUNION NE FAIT PAS, ET IL FAUT LE DIRE. Qu'une personne
+  //  soit DÉCOMPTÉE deux fois sur la même case est un problème de PAIE, et il
+  //  reste exactement où il est : on répare la lecture de la loi du repos et
+  //  du plafond, on ne touche ni au décompte, ni à la pastille « Doppel » du
+  //  Cockpit, ni à la saisie. Le prochain lecteur ne doit pas croire que la
+  //  paie a été traitée ici.
+  //
+  //  ET LA MAISON NE SURVEILLE QU'UNE DES DEUX ROUTES VERS LE DOUBLON. La
+  //  pastille « Doppel: 2× » compte sur `gemeldet` SEUL (App.jsx:7762), alors
+  //  que le nom retenu ici vient d'`effektiveZelle`, où `abgerechnet` GAGNE.
+  //  Un REMPLACEMENT — ligne 0 `gemeldet` Adel, ligne 1 `gemeldet` Sinan mais
+  //  `abgerechnet` Adel — ne déclenche donc AUCUNE pastille et faisait quand
+  //  même sortir deux manquements au repos : le quotidien du métier produisait
+  //  une infraction que rien à l'écran n'expliquait.
+  //   · deux Kästen DIFFÉRENTS sans `sid` posé, aux mêmes heures, restent deux
+  //     services. C'est peut-être la même vacation écrite deux fois, c'est
+  //     peut-être un homme promis à deux chantiers à la même heure : rien ne
+  //     les distingue, et entre taire la pire des infractions et en nommer une
+  //     qui demande vérification, la maison garde le constat qui se nomme
+  //     (c'est déjà sa règle pour une date illisible). La pastille « Doppel »
+  //     du Cockpit nomme cet état par ailleurs, et ne l'efface pas non plus.
+  //   · deux écritures du même `sid` sur DEUX JOURS différents ne se
+  //     réunissent pas non plus : déplacer des minutes d'un jour à l'autre
+  //     changerait le plafond de deux journées, et rien n'énonce ce qu'une
+  //     telle donnée voudrait dire.
+  // ------------------------------------------------------------
+  const dienste = (w) => {
+    const out = [], index = new Map();
+    const mb = (t, mi) => { const v = minutenSeitBasis(w && w.monday, t, mi); return v == null ? t * 1440 + mi : v; };
+    for (const e of meine(w)) {
+      const [vh, vm] = text(e.von).split(":").map(Number);
+      const [bh, bm] = text(e.bis).split(":").map(Number);
+      const tag = zahl(e.tag);
+      const s = mb(tag, zahl(vh) * 60 + zahl(vm));
+      let en = mb(tag, zahl(bh) * 60 + zahl(bm));
+      if (en <= s) en = mb(tag + 1, zahl(bh) * 60 + zahl(bm));
+      const sid = text(e.sid);
+      // LA CELLULE : même Kasten, même jour, même personne. `weekEinsaetze`
+      // fabrique un Einsatz par LIGNE D'ÉQUIPE et prend les bornes sur le
+      // JOUR (woche.js l.780) — deux lignes d'une même cellule portent donc
+      // forcément les mêmes horaires, et ce sont deux écritures d'une seule
+      // vacation. La clé ne regarde pas les bornes : elle ne peut donc PAS
+      // confondre une ligne en double avec deux vacations qui se chevauchent.
+      const zelle = `z:${zahl(e.block)}|${tag}`;
+      // L'IDENTITÉ POSÉE, pour la même Schicht écrite dans DEUX Kästen. Un
+      // `sid` de PONT (`s0-`) est exclu : il se dérive de la POSITION, donc
+      // s'en servir pour réunir deux Kästen serait réunir par la position —
+      // la faute exacte que S077-1 a réparée dans `planMerge`. La clé de
+      // CELLULE couvre déjà, elle, les lignes en double d'une semaine
+      // ancienne, et sans rien supposer d'une empreinte.
+      const kennung = sid && !istAbgeleiteteSid(sid) ? `s:${sid}|${tag}` : "";
+      const schon = index.get(zelle) || (kennung ? index.get(kennung) : null);
+      if (!schon) {
+        const d = { tag, sid, s, en, net: zahl(e.net) };
+        out.push(d);
+        index.set(zelle, d);
+        if (kennung) index.set(kennung, d);
+        continue;
+      }
+      // La même Schicht, deux écritures : on garde la plus EXIGEANTE —
+      // l'enveloppe la plus large et les minutes les plus nombreuses.
+      if (s < schon.s) schon.s = s;
+      if (en > schon.en) schon.en = en;
+      if (zahl(e.net) > schon.net) schon.net = zahl(e.net);
+      index.set(zelle, schon);
+      if (kennung) index.set(kennung, schon);
+    }
+    return out;
+  };
+
+  const alle = dienste(woche);
+  // ------------------------------------------------------------
+  //  TRANCHE Q3 du 16.10.2026 — LES MINUTES D'UN POSTE QUI FRANCHIT MINUIT
+  //  SONT CELLES DU JOUR OU IL COMMENCE. La regle est ECRITE ici parce
+  //  qu'elle ne l'etait nulle part : l'audit decrivait l'imputation au jour
+  //  de debut comme la seconde moitie de S032-3, et je n'avais pas voulu
+  //  trancher en silence (« inventer une regle legale sans l'ecrire est ce
+  //  que ce lot combat »). Wilfrid m'a rendu la main en demandant la tranche
+  //  ET son motif. Le motif est une MESURE, pas une opinion : couper les
+  //  minutes a 00:00 rend un poste long INVISIBLE au plafond de dix heures.
+  //
+  //  | cas (a la main)                         | jour de debut | coupe a minuit |
+  //  |-----------------------------------------|---------------|----------------|
+  //  | lundi 20:00-08:00, 12 h d'affilee       | lu 720 → REFUS| lu 240, ma 480 → rien |
+  //  | lundi 06:00-14:00 + lundi 22:00-06:00   | lu 960 → REFUS| lu 600, ma 360 → rien |
+  //  | lundi 22:00-06:00 puis mardi 06:00-14:00| lu 480, ma 480| lu 120, ma 840 → REFUS|
+  //
+  //  Les deux premiers cas sont des manquements REELS que la coupe a minuit
+  //  tait — et le premier est un service UNIQUE de douze heures, qu'aucune
+  //  autre regle ne rattraperait. Le troisieme est le seul ou la coupe voit
+  //  plus loin, et il est DEJA refuse par la regle des onze heures de repos
+  //  (l'ecart y vaut zero). Une regle qui ne manque rien bat une regle qui
+  //  manque un service de douze heures.
+  //
+  //  Et la maison ne se contredit pas : `zuschlaegeFuer` (`lohn.js`), lui,
+  //  compte bien EN JOURS DU CALENDRIER (« Wortlaut 455 : le jour suivant se
+  //  compte en jours du calendrier »), et c'est juste — une majoration est
+  //  due pour les heures qui TOMBENT un dimanche, un fait de calendrier. Le
+  //  plafond, lui, mesure une DUREE D'AFFILEE : il regarde le service comme
+  //  un bloc. Deux questions differentes, deux unites differentes, chacune
+  //  ecrite a son endroit.
+  // ------------------------------------------------------------
   const jeTag = {};
-  for (const e of alle) jeTag[e.tag] = zahl(jeTag[e.tag]) + zahl(e.net);
-  const seg = alle.map((e) => {
-    const [vh, vm] = text(e.von).split(":").map(Number);
-    const [bh, bm] = text(e.bis).split(":").map(Number);
-    const s = zahl(e.tag) * 1440 + zahl(vh) * 60 + zahl(vm);
-    let en = zahl(e.tag) * 1440 + zahl(bh) * 60 + zahl(bm);
-    if (en <= s) en += 1440;
-    return { tag: e.tag, s, en };
-  }).sort((a, b) => a.s - b.s);
+  for (const d of alle) jeTag[d.tag] = zahl(jeTag[d.tag]) + d.net;
+  // Les bornes d'un service en minutes depuis le LUNDI 00:00 de SA semaine.
+  const segmente = (liste) => [...liste].sort((a, b) => a.s - b.s);
+  const seg = segmente(alle);
   const ruheLuecken = [];
+  // ------------------------------------------------------------
+  //  DEFAUT S032-3 — LE REPOS AVANT LE PREMIER SERVICE DE LA SEMAINE.
+  //
+  //  La mesure ne lisait qu UNE semaine : le premier service n avait donc
+  //  aucune lacune devant lui, et le repos du dimanche soir au lundi matin
+  //  n etait JAMAIS mesure. Un dimanche 23:00-07:00 suivi d un lundi
+  //  06:00-14:00 laisse sept heures de repos, bien en dessous des onze, et
+  //  aucun constat ne sortait.
+  //
+  //  `vorwoche` est FACULTATIVE, et son absence ne s invente pas : sans elle la mesure se
+  //  comporte comme avant, elle ne fabrique pas un repos de onze heures qu elle n a pas lu. Les
+  //  bornes de la semaine precedente se ramenent au repere de CETTE semaine par l ECART REEL
+  //  entre les deux lundis : sept jours = 7 × 1440 min, sauf changement d heure (21.10.2026).
+  // ------------------------------------------------------------
+  if (vorwoche && Array.isArray(vorwoche.blocks)) {
+    const vor = segmente(dienste(vorwoche));
+    if (vor.length && seg.length) {
+      const versatz = minutenSeitBasis(vorwoche.monday, 7, 0);
+      const letztesEnde = Math.max(...vor.map((x) => x.en)) - (versatz == null ? 7 * 1440 : versatz);
+      // Le bord de DEPART est dans l'autre semaine : son jour ne se dit pas
+      // dans le repere de celle-ci, et on ne l'invente pas. `vonVorwoche` le
+      // nomme, pour qu'un lecteur sache POURQUOI le bord manque.
+      ruheLuecken.push({ tag: seg[0].tag, vonTag: null, vonVorwoche: true,
+        minuten: Math.max(0, seg[0].s - letztesEnde) });
+    }
+  }
+  // DEFAUT 29 (route par le lot L16), SUR LA JUMELLE DE `arbzgMap` — le repos
+  // se compte depuis la DERNIERE FIN, pas depuis la fin du voisin dans la
+  // liste. La liste est triee par heure de DEBUT : un service court englobe
+  // par un service long cassait la chaine. Trois services le meme jour —
+  // 06:00-22:00, 08:00-10:00, puis 23:00 — faisaient mesurer 1 380 − 600 =
+  // 780 minutes de repos alors que la derniere fin reelle est 22:00 et que le
+  // repos vaut UNE heure. La correction porte ici ET dans `arbzgMap` : le
+  // banc G2 croise les deux mesures sur la meme semaine, et deux lois du
+  // meme nom qui divergent sont pires qu une seule qui se trompe.
+  let maxEn = seg.length ? seg[0].en : 0;
+  // Le JOUR qui porte cette derniere fin : c'est le bord de DEPART du creux
+  // suivant. Il se suit a cote de `maxEn` — le deduire plus tard du tri par
+  // heure de debut redonnerait le voisin de liste, et c'est exactement la
+  // faute que le defaut 29 a coutee.
+  let maxTag = seg.length ? seg[0].tag : null;
   for (let i = 1; i < seg.length; i += 1) {
-    const luecke = seg[i].s - seg[i - 1].en;
-    if (luecke >= 0) ruheLuecken.push({ tag: seg[i].tag, minuten: luecke });
+    const luecke = seg[i].s - maxEn;
+    // DEFAUT JOSAN-V2-R06 — une lacune NEGATIVE veut dire que deux services
+    // se CHEVAUCHENT, donc le pire manquement au repos qui soit. Le code la
+    // jetait, et la regle du repos ne se declenchait jamais pour elle. Un
+    // chevauchement compte desormais pour zero minute de repos.
+    ruheLuecken.push({ tag: seg[i].tag, vonTag: maxTag, vonVorwoche: false,
+      minuten: Math.max(0, luecke) });
+    if (seg[i].en > maxEn) { maxEn = seg[i].en; maxTag = seg[i].tag; }
   }
   return Object.freeze({
     gemessen: true,
     jeTag: Object.freeze({ ...jeTag }),
     ruheLuecken: Object.freeze(ruheLuecken),
   });
+}
+
+/**
+ *  LES CREUX DE REPOS QUI TOUCHENT UN JOUR, PAR L'UN OU L'AUTRE DE LEURS
+ *  BORDS — `[]` quand la mesure n'a rien lu.
+ *
+ *  La question « quels creux concernent le jour d ? » se posait chez chaque
+ *  lecteur, et chacun la posait de la seule façon que la mesure permettait :
+ *  `l.tag === d`, donc par le bord d'ARRIVÉE. Le creux du 14 au 15 échappait
+ *  au 14. Elle se répond désormais ICI, une fois : c'est la doctrine n°321 de
+ *  cette maison, une clé se fabrique à un seul endroit.
+ *
+ *  Le creux dont le départ est dans la semaine précédente ne touche, DANS
+ *  CETTE semaine, que son jour d'arrivée : son autre bord n'y a pas de jour.
+ */
+export function ruheLueckenAmTag(messung, tag) {
+  const liste = (messung && messung.ruheLuecken) || [];
+  // CORRECTION DU 16.10.2026, trouvee par le banc de la tranche Q1 et NON par
+  // relecture : j'ecrivais `Number(tag)`, et `Number(null)` vaut 0 — c'est-a-
+  // dire LUNDI. `arbzgPruefung` a `tag = null` par defaut : une porte legale
+  // appelee SANS jour se serait vu refuser le lundi d'un creux qu'elle n'a
+  // jamais nomme. `""`, `[]` et `false` valent 0 de la meme façon. Un jour
+  // est un ENTIER de 0 a 6, rien d'autre — pas `null`, pas `"1"`, pas 1.5 :
+  // c'est ce que l'ancien `l.tag !== tag` refusait par comparaison stricte, et
+  // elargir la lecture ne doit pas elargir ce qu'elle ACCEPTE.
+  if (typeof tag !== "number" || !Number.isInteger(tag) || tag < 0 || tag > 6) {
+    return Object.freeze([]);
+  }
+  return Object.freeze(liste.filter((l) => l && (l.tag === tag || l.vonTag === tag)));
 }
 
 /**
@@ -171,7 +405,17 @@ export function ausgleichFenster(bis, wahl) {
   if (Number.isNaN(ende.getTime())) return null;
   const start = new Date(ende);
   if (wahl === "24_wochen") start.setDate(start.getDate() - (24 * 7) + 1);
-  else start.setMonth(start.getMonth() - 6);
+  else {
+    // DEFAUT S032-4 — `setMonth` NE RACCOURCIT PAS LE JOUR, IL DEBORDE.
+    // Depuis le 31 aout, « moins six mois » donne le 31 fevrier, que la date
+    // reporte au 3 mars : la fenetre de la moyenne perdait trois jours, et la
+    // moyenne par jour ouvrable changeait avec le jour du mois ou quelqu un
+    // ouvrait l ecran. Quand le jour a bouge, on le ramene au DERNIER jour du
+    // mois vise — `setDate(0)` recule au dernier jour du mois precedent.
+    const zielTag = start.getDate();
+    start.setMonth(start.getMonth() - 6);
+    if (start.getDate() !== zielTag) start.setDate(0);
+  }
   return Object.freeze({ von: isoDay(start), bis: isoDay(ende), wahl: text(wahl) });
 }
 
@@ -275,9 +519,31 @@ export function arbzgPruefung({
     }
   }
 
-  // ③ Le repos, sur la lacune qui précède CE jour.
-  for (const l of messung.ruheLuecken) {
-    if (l.tag !== tag) continue;
+  // ③ Le repos, sur TOUTE lacune dont ce jour est un BORD — celle qui le
+  //    precede, et celle qui en PART.
+  //
+  //    TRANCHE Q1 du 16.10.2026, posee par Wilfrid et portee par la
+  //    coordination. Jusqu'ici la porte ne lisait que `l.tag`, le jour
+  //    d'ARRIVEE : un jour dont la Schicht du soir ne laisse qu'une heure de
+  //    repos passait « frei », alors qu'il est la MOITIE d'une infraction.
+  //    MOTIF retenu, et c'est le texte de la maison : `ARBZG_TEXT.ruhe` dit
+  //    « Ruhe ZWISCHEN ZWEI Schichten » — entre DEUX, donc les deux la
+  //    portent — et `ruheVerstoesse` (`woche.js`) nomme ses deux bords
+  //    depuis toujours. Ce que la tranche COUTE est assume : la porte peut
+  //    desormais refuser une journee a cause d'une Schicht POSTERIEURE. Elle
+  //    ne pouvait le faire sans danger que parce qu'`arbzgPruefung` n'a
+  //    AUCUN appelant en production (seulement elle-meme et des bancs).
+  //
+  //    Et ce que l'elargissement doit continuer a REFUSER : un `tag` qui
+  //    n'est pas un entier de 0 a 6. `ruheLueckenAmTag` rend une liste vide
+  //    pour `null` (le defaut de cette porte !), `undefined`, `""`, `"1"`,
+  //    1.5 ou « lundi » — l'ancien `l.tag !== tag` les ecartait par
+  //    comparaison stricte, le helper les ecarte exprès, et son premier
+  //    `Number(tag)` les acceptait TOUS comme lundi : corrige le meme jour,
+  //    trouve par le banc. Une lacune n'est comptee qu'UNE fois meme quand le jour est
+  //    ses deux bords (deux services le meme jour) : c'est un filtre, pas
+  //    une jointure.
+  for (const l of ruheLueckenAmTag(messung, tag)) {
     if (l.minuten < ARBZG_MINUTEN.ruhe) {
       befunde.push(befund({ regel: "ruhe", text: ARBZG_TEXT.ruhe,
         gemessen: l.minuten, erlaubt: ARBZG_MINUTEN.ruhe,

@@ -94,7 +94,7 @@ const APP = NETT("../../legacy/App.jsx");
 describe("n°159 · KETTE — de l'écran au journal, la personne survit", () => {
   it("⑦ module → journal → lecteur : un acte réel nomme la personne, pas son rôle", async () => {
     setVerlaufAkteur({ name: "wilfried_r@yahoo.fr", rolle: "master" });
-    const a = await materialRepository.inventarSpeichern({ name: "P-Bank-159", kategorie: "sonstiges", bestand: 1 });
+    const a = await materialRepository.inventarSpeichern({ rolle: "material", name: "P-Bank-159", kategorie: "sonstiges", bestand: 1 });
     const e = (await verlaufListe()).find((x) => x.ref === a.id);
     expect(e, "l'acte n'a pas tracé").toBeTruthy();
     expect(e.akteur).toBe("wilfried_r@yahoo.fr");

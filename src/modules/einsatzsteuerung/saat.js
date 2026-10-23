@@ -31,7 +31,10 @@ import { uid, clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
 import { emptyBlock } from "../../lib/woche.js";
 import { leereZelle } from "./logic.js";
-import { MATRIX_ART, DISTANZ_QUELLE, DISTANZ_LAGE } from "./logic.js";
+// 16.10.2026 · BUGS-947 S130-7 — `schluesselTeil` est la MEME normalisation
+// qui a servi a ecrire les cles : la purge compare donc des segments entiers,
+// et non des morceaux de texte.
+import { MATRIX_ART, DISTANZ_QUELLE, DISTANZ_LAGE, schluesselTeil } from "./logic.js";
 import { distanzRepository } from "./repository.js";
 import { sGet, sSet, sSeriell } from "../../lib/storage.js";
 
@@ -144,13 +147,40 @@ export function stammdatenMitSaat(sd, gross = false) {
   // et un 0 fait disparaitre le poste Lohn du total (U5.1) — on testerait
   // alors le trou au lieu du calcul.
   const loehne = { ...(base.loehne || {}) };
-  for (const l of saatAlleLeute(gross)) loehne[saatId(l.code)] = { ...(loehne[saatId(l.code)] || {}), std: l.satz };
+  // 16.10.2026 · BUGS-947 S130-6 — un taux déjà réglé pour une fiche de
+  // semis (quelqu'un l'a ajusté pour un essai) n'est pas remis à la valeur
+  // du semis : on ne comble que le trou, c'est tout ce que la raison
+  // ci-dessus demande.
+  for (const l of saatAlleLeute(gross)) {
+    const id = saatId(l.code), alt = loehne[id] || {};
+    loehne[id] = { ...alt, std: Number.isFinite(+alt.std) && +alt.std > 0 ? alt.std : l.satz };
+  }
   // Le modele de couts vehicule : une case que l'app REVENDIQUAIT depuis
   // toujours (« Kein Kostenmodell fuer diese Funktion ») sans l'avoir jamais
   // eue. On la remplit ici parce que sans elle le total garde un trou et
   // l'optimiseur reste muet — c'est le dernier verrou de la chaine.
+  // ============================================================
+  //  16.10.2026 · BUGS-947 S130-6 — LE SEMIS N'ECRASE PLUS UN REGLAGE REEL,
+  //  ET LA PURGE NE L'EMPORTE PLUS AVEC ELLE.
+  //
+  //  Le coût véhicule par jour est un réglage de la maison (`fahrzeugKostenTag`,
+  //  lu par le coût d'une Schicht, App.jsx l.7362). Le semis le posait à 24
+  //  SANS REGARDER, et la purge le SUPPRIMAIT : une maison réglée à 40 € qui
+  //  sert une fois le jeu d'essai perdait son chiffre, et le poste véhicule
+  //  tombait à zéro dans tous les totaux — sans un mot, puisque 0 est une
+  //  valeur comme une autre pour `+sd.fahrzeugKostenTag || 0`.
+  //
+  //  Désormais : une valeur existante est GARDÉE ; le semis ne comble qu'un
+  //  trou, et il le marque (`saatFahrzeugKosten`). La purge ne retire que ce
+  //  que le semis a posé, et le marqueur part avec lui.
+  //  Le marqueur n'est pas un réglage : il dit seulement « ce chiffre est de
+  //  moi », ce qu'aucune comparaison de valeurs ne peut dire à coup sûr (un
+  //  réglage réel à 24 € existe très bien).
+  // ============================================================
+  const hatteKosten = Number.isFinite(+base.fahrzeugKostenTag) && base.fahrzeugKostenTag !== "";
   return { ...base, mitarbeiter: [...(base.mitarbeiter || []), ...neue], loehne,
-    fahrzeugKostenTag: SAAT_FAHRZEUG_KOSTEN_TAG,
+    fahrzeugKostenTag: hatteKosten ? base.fahrzeugKostenTag : SAAT_FAHRZEUG_KOSTEN_TAG,
+    ...(hatteKosten ? {} : { saatFahrzeugKosten: true }),
     // `verbrauch`/`preis` existent deja dans le socle ; on ne les ecrase que
     // s'ils sont vides, pour ne pas modifier un reglage reel.
     verbrauch: base.verbrauch || 8, preis: base.preis || 1.85 };
@@ -172,7 +202,10 @@ export function stammdatenOhneSaat(sd) {
     mitarbeiter: (base.mitarbeiter || []).filter((m) => !(m && ids.has(m.id))),
     loehne,
   };
-  delete out.fahrzeugKostenTag;
+  // S130-6 : on ne retire que ce que le semis a posé. Sans le marqueur, le
+  // chiffre vient de la maison et il reste.
+  if (base.saatFahrzeugKosten === true) delete out.fahrzeugKostenTag;
+  delete out.saatFahrzeugKosten;
   return out;
 }
 
@@ -302,13 +335,30 @@ export async function distanzenSaen(akteur = "saat") {
  *  jamais sur le texte brut — la normalisation (casse, espaces) est la même
  *  qui a servi à écrire, sinon on laisserait des cases derrière. */
 export async function distanzenPurgieren(akteur = "saat") {
-  const teile = saatAdressen().map((a) =>
-    clean(a).toLowerCase().replace(/\s+/g, " "));
+  // ============================================================
+  //  16.10.2026 · BUGS-947 S130-7 — VINGT-QUATRE CARACTERES NE SONT PAS UNE
+  //  ADRESSE.
+  //
+  //  La purge retirait toute clé CONTENANT les 24 premiers caractères d'une
+  //  adresse du semis. Deux conséquences, et l'une efface du vrai :
+  //   · une adresse réelle qui partage ce préfixe — même rue, même début de
+  //     libellé, une commune dont le nom commence pareil — perdait TOUTES
+  //     ses distances, qu'il faut ensuite redemander au service public ;
+  //   · et la comparaison se faisait sur la clé ENTIERE, donc un préfixe qui
+  //     tombe à cheval sur le séparateur emportait des paires sans rapport.
+  //
+  //  Une clé est `dist:<art>:<von>:<nach>`, et `schluesselTeil` — celle qui
+  //  l'a écrite — remplace les deux-points : les quatre segments se relisent
+  //  donc sans ambiguïté. On compare des adresses ENTIERES à des adresses
+  //  entières, et rien d'autre ne part.
+  // ============================================================
+  const teile = new Set(saatAdressen().map(schluesselTeil).filter(Boolean));
   // 23.09.2026 (Gate Sweep ⑤) — la porte exige le motif : c'est la purge
   // du semis, et le Verlauf le dira en ces termes.
   return distanzRepository.entfernenWo((k) => {
-    const bas = String(k).toLowerCase();
-    return teile.some((t) => bas.includes(t.slice(0, 24)));
+    const st = String(k).split(":");
+    if (st.length !== 4 || st[0] !== "dist") return false;
+    return teile.has(st[2]) || teile.has(st[3]);
   }, akteur, { grund: "Prüfdaten (Saat) purgiert" });
 }
 

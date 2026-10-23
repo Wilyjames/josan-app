@@ -360,8 +360,22 @@ describe("⑥ Aucun champ de destinataire n'est apparu", () => {
 
   it("`berichtSpeichern` n'écrit QUE les champs du rapport — aucun destinataire", () => {
     const t = tuer();
-    expect(t).toMatch(/abteilung: b\.abteilung, titel: clean\(b\.titel\)/);
-    expect(t).toMatch(/periode: b\.periode \|\| "woche", datum: b\.datum \|\| isoDay\(new Date\(\)\)/);
+    // BUGS-947 S143-7 — CE BANC GARDE UNE LISTE BLANCHE, PAS UNE EXPRESSION.
+    // Ses deux premieres lignes citaient le membre DROIT de chaque champ
+    // (`abteilung: b.abteilung`, `periode: b.periode || "woche"`). Or ces
+    // quatre champs-la etaient precisement le defaut : ils ne suivaient pas la
+    // regle de conservation du module (« ce que l'appelant ne NOMME pas est
+    // conserve »), donc une edition partielle remettait `datum` a aujourd'hui
+    // et effacait `autor`. Figer le membre droit interdisait la correction.
+    // Ce que ⑥ mesure — la porte n'ecrit QUE les champs du rapport, et AUCUN
+    // destinataire — ne depend pas de la facon dont chaque champ est calcule :
+    // il depend des NOMS presents, et de ceux qui doivent rester absents (la
+    // boucle `verboten` ci-dessous, qui est le vrai garde de ce banc).
+    for (const feld of ["abteilung:", "titel: clean(b.titel)", "text: berichtText(b.text)",
+      "kennzahlen:", "periode:", "datum:", "autor:", "baustelle:", "sid:"])
+      expect(t, `le champ ${feld} a quitte la liste blanche`).toContain(feld);
+    expect(t, "le jour du jour reste le defaut d'une CREATION")
+      .toContain("isoDay(new Date())");
     for (const verboten of [/empf(ae|ä)nger/i, /\ban\s*[:=]/i, /leser\s*[:=]/i, /zielRolle/]) {
       expect(t, `un champ de destinataire est entré par la porte : ${verboten}`).not.toMatch(verboten);
     }

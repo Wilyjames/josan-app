@@ -218,7 +218,7 @@ describe("n°314 · KETTE — les portes bookent EXACTEMENT ce qui a été annon
     const bewAvant = MEM[MATERIAL_KEY].bewegungen;
     const annonce = annonceStorno(bewAvant.find((b) => b.id === "b-direkt-aus"), bewAvant);
     expect(annonce).toBe(1);
-    const r = await materialRepository.ausgabeStornieren("b-direkt-aus", "dispo@josan", "Baustelle storniert");
+    const r = await materialRepository.ausgabeStornieren("b-direkt-aus", "dispo@josan", "Baustelle storniert", { rolle: "material" });
     expect(r.rueck.menge).toBe(annonce);
     const st = invariant(MEM[MATERIAL_KEY].bewegungen);
     expect(st.jeBaustelle["T-DIREKT"]).toBeUndefined();
@@ -229,7 +229,7 @@ describe("n°314 · KETTE — les portes bookent EXACTEMENT ce qui a été annon
     const bewAvant = MEM[MATERIAL_KEY].bewegungen;
     const annonce = annonceStorno(bewAvant.find((b) => b.id === "b-voll-aus"), bewAvant);
     expect(annonce).toBe(3);
-    const r = await materialRepository.ausgabeStornieren("b-voll-aus", "dispo@josan", "Baustelle storniert");
+    const r = await materialRepository.ausgabeStornieren("b-voll-aus", "dispo@josan", "Baustelle storniert", { rolle: "material" });
     expect(r.rueck.menge).toBe(annonce);
     invariant(MEM[MATERIAL_KEY].bewegungen);
   });

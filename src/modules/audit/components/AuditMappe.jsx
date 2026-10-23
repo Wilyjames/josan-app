@@ -30,7 +30,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { darfSchreiben, SCHREIB_BEREICHE } from "../../../lib/roles.js";
-import { isoDay } from "../../../lib/dates.js";
+import { isoDay, berlinZeit } from "../../../lib/dates.js";
 import { clean } from "../../../lib/format.js";
 import { FUNKTION_SCHEIN } from "../../../lib/planungsAssistent.js";
 import { SICHERUNGSPLAN_FORMEN } from "../../../lib/gleissicherung.js";
@@ -92,13 +92,52 @@ function Stand({ stand, anker }) {
 }
 
 /** La saisie de la Gleissicherung d'un chantier (Q7). */
+// ------------------------------------------------------------
+//  S093-1 (BUGS-947) — N IMPORTE QUEL AUTRE ENREGISTREMENT JETAIT LA SAISIE EN
+//  COURS DE CE FORMULAIRE.
+//
+//  Sa clef React etait `${aNummer}:${mappe.version}`, et `befundSetzen`
+//  — comme tout autre geste de la mappe — fait monter `mappe.version`. Une
+//  clef qui change REMONTE le composant : l auditeur qui avait tape trois noms
+//  de la Gleissicherung les perdait parce qu un collegue, ou lui-meme dans la
+//  liste d a cote, venait de poser un befund. Rien ne le disait.
+//
+//  LA CLEF NE PORTE PLUS QUE L IDENTITE DU CHANTIER (`aNummer`) : le
+//  formulaire ne remonte que quand on change de chantier. Et comme il ne
+//  remonte plus, il faut dire ce qu il fait des valeurs qui arrivent du
+//  magasin : il les reprend tant que PERSONNE N A TOUCHE au formulaire, et il
+//  garde la saisie en cours sinon. Un ecran qui ecrase ce qu on tape est ce
+//  qu on vient de corriger ; un ecran qui ignore pour toujours le magasin
+//  serait l autre moitie du meme defaut.
+// ------------------------------------------------------------
 function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
-  const [sp, setSp] = useState(() => ({
-    erwartet: (eintrag && eintrag.sicherungsplan && eintrag.sicherungsplan.erwartet) || "",
-    vorhanden: (eintrag && eintrag.sicherungsplan && eintrag.sicherungsplan.vorhanden) || "",
-  }));
-  const [posten, setPosten] = useState(() => (eintrag && Array.isArray(eintrag.posten) ? eintrag.posten : []));
-  const setzePosten = (i, feld, wert) => setPosten((l) => l.map((p, j) => (j === i ? { ...p, [feld]: wert } : p)));
+  const ausEintrag = (e) => ({
+    sp: {
+      erwartet: (e && e.sicherungsplan && e.sicherungsplan.erwartet) || "",
+      vorhanden: (e && e.sicherungsplan && e.sicherungsplan.vorhanden) || "",
+    },
+    posten: (e && Array.isArray(e.posten)) ? e.posten : [],
+  });
+  const [sp, setSp] = useState(() => ausEintrag(eintrag).sp);
+  const [posten, setPosten] = useState(() => ausEintrag(eintrag).posten);
+  // « Touche » : pose par le premier geste de l auditeur, leve par l envoi.
+  const [beruehrt, setBeruehrt] = useState(false);
+  //  LE RECALAGE SE FAIT AU RENDU, pas dans un effet : c est la forme que React
+  //  recommande pour « reprendre une valeur quand la propriete change » (et la
+  //  regle `react-hooks/set-state-in-effect` de la maison refuse l autre).
+  const basis = JSON.stringify(eintrag || null);
+  const [gesehen, setGesehen] = useState(basis);
+  if (basis !== gesehen) {
+    setGesehen(basis);
+    if (!beruehrt) {
+      const f = ausEintrag(eintrag);
+      setSp(f.sp); setPosten(f.posten);
+    }
+  }
+  const setzePosten = (i, feld, wert) => {
+    setBeruehrt(true);
+    setPosten((l) => l.map((p, j) => (j === i ? { ...p, [feld]: wert } : p)));
+  };
   const urteil = (i) => (detail && detail.posten ? detail.posten.find((p) => p.id === (posten[i] && posten[i].id)) : null);
   const spd = detail && detail.sicherungsplan;
 
@@ -110,7 +149,7 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
           <span>{tt("Sicherungsplan")} · {tt("Gefordert")}</span>
           <JosanWahl className="amp-inp" value={sp.erwartet} disabled={!darf}
             data-anker="auditmappe.gleis.erwartet"
-            onChange={(e) => setSp({ ...sp, erwartet: e.target.value })}>
+            onChange={(e) => { setBeruehrt(true); setSp({ ...sp, erwartet: e.target.value }); }}>
             <option value="">{tt("nicht gemessen")}</option>
             {SICHERUNGSPLAN_FORMEN.map((f) => <option key={f} value={f}>{f}</option>)}
           </JosanWahl>
@@ -119,7 +158,7 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
           <span>{tt("Sicherungsplan")} · {tt("Vorhanden")}</span>
           <JosanWahl className="amp-inp" value={sp.vorhanden} disabled={!darf}
             data-anker="auditmappe.gleis.vorhanden"
-            onChange={(e) => setSp({ ...sp, vorhanden: e.target.value })}>
+            onChange={(e) => { setBeruehrt(true); setSp({ ...sp, vorhanden: e.target.value }); }}>
             <option value="">{tt("fehlt")}</option>
             {SICHERUNGSPLAN_FORMEN.map((f) => <option key={f} value={f}>{f}</option>)}
           </JosanWahl>
@@ -166,7 +205,7 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
                 </span>
                 : null}
               {darf
-                ? <button type="button" className="amp-btn" onClick={() => setPosten((l) => l.filter((_, j) => j !== i))}>
+                ? <button type="button" className="amp-btn" onClick={() => { setBeruehrt(true); setPosten((l) => l.filter((_, j) => j !== i)); }}>
                   {tt("Entfernen")}
                 </button>
                 : null}
@@ -177,11 +216,12 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
       {darf
         ? <div className="amp-gesten">
           <button type="button" className="amp-btn" data-anker="auditmappe.gleis.hinzufuegen"
-            onClick={() => setPosten((l) => [...l, { id: `p${Date.now().toString(36)}`, name: "", funktion: "", fortbildung: "", nachweisArt: "" }])}>
+            onClick={() => { setBeruehrt(true); setPosten((l) => [...l, { id: `p${Date.now().toString(36)}`, name: "", funktion: "", fortbildung: "", nachweisArt: "" }]); }}>
             {tt("Person hinzufügen")}
           </button>
           <button type="button" className="amp-btn amp-btn-stark" data-anker="auditmappe.gleis.speichern"
-            disabled={busy} onClick={() => onSpeichern({ sicherungsplan: sp, posten })}>
+            disabled={busy}
+            onClick={() => { setBeruehrt(false); onSpeichern({ sicherungsplan: sp, posten }); }}>
             {tt("Speichern")}
           </button>
         </div>
@@ -429,7 +469,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
                             </li>
                           ))}
                         </ol>
-                        <GleisFormular key={`${k.aNummer}:${mappe.version}`} eintrag={mappe.gleis[k.aNummer]}
+                        <GleisFormular key={k.aNummer} eintrag={mappe.gleis[k.aNummer]}
                           detail={k.gleis} darf={darfHier} busy={busy}
                           onSpeichern={(w) => tun(() => MAGASIN.gleisSetzen({
                             id: mappe.id, basis: mappe.version, aNummer: k.aNummer, ...w,
@@ -478,7 +518,14 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
                 <ol className="amp-liste">
                   {mappe.versionen.slice().reverse().map((v) => (
                     <li key={v.version} className="amp-satz">
-                      {tt("Version")} {v.version} · {String(v.am || "").slice(0, 16).replace("T", " ")}{v.von ? " · " + v.von : ""}
+                      {/* S093-2 (BUGS-947) : la date se composait en coupant la
+                          chaine ISO aux 16 premiers caracteres — donc l heure de
+                          Greenwich. Une version posee a 00:30 a Berlin
+                          s affichait la veille a 22:30, et l auditeur qui lit
+                          l historique de la mappe ne lisait pas l heure a
+                          laquelle le geste a eu lieu. `berlinZeit` est la porte
+                          de la maison pour cela, et elle nomme Europe/Berlin. */}
+                      {tt("Version")} {v.version} · {v.am ? berlinZeit(v.am) : "—"}{v.von ? " · " + v.von : ""}
                     </li>
                   ))}
                 </ol>

@@ -49,7 +49,14 @@ describe("U7.4 — le classement ne change jamais silencieusement", () => {
     expect(a.seit).toBe("2026-08-10");
     expect(a.wer).toBe("Geschäftsführung");
     expect(a.text).toContain(STRATEGIE_LABEL[STRATEGIE.GUENSTIG]);
-    expect(a.text).toContain("2026-08-10");
+    // 16.10.2026 · BUGS-947 S127-6 — LE « DEPUIS QUAND » SE MESURE ENCORE,
+    // DANS LA LANGUE DE L'ECRAN. Cette ligne exigeait la forme ISO dans le
+    // TEXTE, alors que le commentaire de `baremAnzeige` promet
+    // « Günstig · seit 10.08.2026 · Geschäftsführung » : elle gardait le
+    // defaut. Le fait qu'elle mesure — la date de prise d'effet EST dans le
+    // texte — est garde tel quel, et la forme ISO reste exigee la ou elle est
+    // une donnee (`a.seit`, deux lignes plus haut).
+    expect(a.text).toContain("10.08.2026");
     expect(a.text).toContain("Geschäftsführung");
   });
 

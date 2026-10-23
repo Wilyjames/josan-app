@@ -39,7 +39,7 @@ beforeEach(() => {
   setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
 });
 
-const artikel = () => materialRepository.inventarSpeichern({
+const artikel = () => materialRepository.inventarSpeichern({ rolle: "material",
   name: "Bank-Kegel 750", kategorie: "absperrung", bestand: 20, einheit: "Stück",
 });
 
@@ -133,7 +133,7 @@ describe("MATERIAL · A13 — la decision sur une Rueckgabe", () => {
 
   it("la LIBERATION decharge un homme — et le Verlauf le dit, avec sa piece jointe", async () => {
     const { a, r } = await eingereicht();
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert",
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert",
       wer: "Anna", notiz: "vollstaendig" });
     const [e] = await eintraege("rueckgabe_freigegeben");
     expect(e, "la liberation d'une Rueckgabe est muette").toBeTruthy();
@@ -152,7 +152,7 @@ describe("MATERIAL · A13 — la decision sur une Rueckgabe", () => {
 
   it("un REFUS laisse le materiel au dos de l'homme : la trace le nomme aussi", async () => {
     const { r } = await eingereicht();
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "abgelehnt",
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "abgelehnt",
       wer: "Anna", notiz: "Foto unlesbar" });
     const [e] = await eintraege("rueckgabe_abgelehnt");
     expect(e, "un refus de Rueckgabe reste muet").toBeTruthy();
@@ -167,8 +167,8 @@ describe("MATERIAL · A13 — la decision sur une Rueckgabe", () => {
     // (il rend l'objet tel quel hors « pruefung ») ; la trace suit la meme
     // regle, sinon le journal compterait deux decharges pour une.
     const { r } = await eingereicht();
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "Anna" });
-    await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "abgelehnt", wer: "Anna" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "Anna" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "abgelehnt", wer: "Anna" });
     expect((await eintraege("rueckgabe_freigegeben")).length).toBe(1);
     expect((await eintraege("rueckgabe_abgelehnt")).length).toBe(0);
   });

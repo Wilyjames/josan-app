@@ -30,6 +30,12 @@ import { tt } from "../../../i18n.js";
 import { sGet } from "../../../lib/storage.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { CONF2_KEY, RUECK_KEY } from "../../bestaetigung/repository.js";
+// 22.10.2026 · A16 — UN SEUL VOCABULAIRE. Cet onglet tenait ses propres
+// tables : QUATRE etats (pas de `geaendert`) et `offen` en GRIS, la ou la
+// maison le peint ROUGE. Les mots et les couleurs viennent desormais de
+// logic.js, avec les cinq etats — trois vocabulaires pour un fait, c est le
+// n°97, et le jour ou un etat s ajoute cet ecran le saura.
+import { STAND_WORT, farbeFuer } from "../../bestaetigung/logic.js";
 // La lecture est PURE et vit à part (un fichier de composant n'exporte que
 // des composants) : elle se joue au banc sans monter l'écran.
 import { bestaetigungenVon, rueckmeldungenVon } from "../bestaetigungenAkte.js";
@@ -40,11 +46,13 @@ const zeit = (iso) => {
   return isNaN(d.getTime()) ? String(iso).slice(0, 16) : dateLabel(d);
 };
 
-const ST_WORT = { bestaetigt: "bestätigt", abgelehnt: "abgelehnt",
-  pendeln: "offen (pendelt)", offen: "offen" };
-const ST_FARBE = { bestaetigt: "gruen", abgelehnt: "rot", pendeln: "orange", offen: "grau" };
 
 export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
+  // `weeks` — LE PLAN, sans lequel la version d une confirmation ne peut pas
+  // etre verifiee (voir bestaetigungenAkte.js). Il arrive par VerwaltungBereich
+  // quand celui-ci le passe ; tant qu il ne l a pas, chaque ligne DIT qu elle
+  // n est pas verifiee au lieu d affirmer un etat (routé : ABW-A16-AKTE-PLAN).
+  weeks = null,
   conf2: conf2Prop = null, rueck: rueckProp = null }) {
   const [conf2, setConf2] = useState(conf2Prop || {});
   const [rueck, setRueck] = useState(rueckProp || []);
@@ -67,7 +75,8 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
   }, []);
 
   const ma = (mitarbeiter || []).find((m) => m.id === maId) || null;
-  const zeilen = ma ? bestaetigungenVon(conf2, ma.name) : [];
+  const zeilen = ma ? bestaetigungenVon(conf2, ma.name, { weeks }) : [];
+  const ungeprueft = zeilen.filter((z) => !z.geprueft).length;
   const rueckZeilen = ma ? rueckmeldungenVon(rueck, ma.name) : [];
   const vertreten = zeilen.filter((z) => z.stellvertretend);
 
@@ -101,6 +110,8 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
                 tuiles de montants du territoire (`kos-summen`) : étiquette en
                 petites capitales larges, chiffre serré à chasse fixe. Les deux
                 mesures en px disparaissent — la classe les porte. */}
+            {ungeprueft > 0 && <div className="hint" data-testid="bestaetigungen-ungeprueft">
+              {tt("Version nicht geprüft")} — {tt("Der Plan dieser Woche liegt diesem Reiter nicht vor.")}</div>}
             <div className="kf-lt-betraege kos-summen vw-abstand">
               <div className="kf-lt-b frei">
                 <span className="lbl">{tt("Stellvertretend bestätigt")}</span>
@@ -122,9 +133,13 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
                   <tr key={z.tag + "/" + z.schichtKey}>
                     <td className="tnum" data-lbl={tt("Tag")}>{z.tag}</td>
                     <td data-lbl={tt("Baustelle")}>{z.baustelle || "—"}</td>
-                    <td data-lbl={tt("Stand")}><span className={"kf-chip " + (ST_FARBE[z.st] || "grau")}>
-                      {tt(ST_WORT[z.st] || z.st)}</span></td>
-                    <td data-lbl={tt("Kanal")}>{z.quelle === "whatsapp" ? "💬 WhatsApp" : z.quelle === "telefon" ? "☎ " + tt("Telefon") : "📱 App"}</td>
+                    <td data-lbl={tt("Stand")}><span className={"kf-chip " + farbeFuer(z.st)}>
+                      {tt(STAND_WORT[z.st] || z.st)}</span>
+                      {/* On ne PRETEND jamais : sans le plan de cette semaine,
+                          la version de la reponse n a pas pu etre controlee. */}
+                      {!z.geprueft && <span className="kf-chip grau" title={tt("Der Plan dieser Woche liegt diesem Reiter nicht vor.")}
+                        style={{ marginLeft: 6 }}>{tt("Version nicht geprüft")}</span>}</td>
+                    <td data-lbl={tt("Kanal")}>{z.quelle === "whatsapp" ? tt("💬 WhatsApp") : z.quelle === "telefon" ? "☎ " + tt("Telefon") : tt("📱 App")}</td>
                     {/* Le fait que la Personalakte n'avait pas : la signature
                         n'est pas toujours celle de l'homme. */}
                     <td className="b" data-lbl={tt("wer hat bestätigt")}>{z.stellvertretend
@@ -145,8 +160,8 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
               {rueckZeilen.map((r) => (
                 <div key={r.id || (r.tag + "/" + (r.schichtKey || ""))} className="kf-item">
                   <div className="kf-item-h">
-                    <b className="kf-item-t">{r.tag} · {tt(ST_WORT[r.antwort] || r.antwort || "—")}</b>
-                    <span className="kf-chip grau">{r.quelle || "whatsapp"}</span>
+                    <b className="kf-item-t">{r.tag} · {tt(STAND_WORT[r.antwort] || r.antwort || "—")}</b>
+                    <span className="kf-chip grau">{r.quelle || tt("whatsapp")}</span>
                     <span className="grow" />
                     <span>🖊 {r.erfasst_von || "—"}</span>
                   </div>

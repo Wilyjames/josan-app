@@ -24,6 +24,7 @@
 //      des boutons internes du fichier, et la forme de la boîte de lecture.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { bisNaechsteFunktion } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
@@ -120,7 +121,7 @@ describe("C-4 · le clavier et le stopPropagation — lus dans le code", () => {
   it("`klickbar()` donne role=button, tabIndex, Enter ET Espace", () => {
     const LOGIC = lies("koordination/logic.js");
     const i = LOGIC.indexOf("export function klickbar(");
-    const bloc = LOGIC.slice(i, i + 400);
+    const bloc = bisNaechsteFunktion(LOGIC, i);
     expect(bloc).toContain('role: "button"');
     expect(bloc).toContain("tabIndex: 0");
     expect(bloc).toContain('e.key === "Enter"');

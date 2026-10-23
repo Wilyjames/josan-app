@@ -186,7 +186,10 @@ setzeSchreibBeobachter(beobachteSchreiben);
 // la règle — recharger UNE fois, garde anti-boucle — vit dans lib/neuladung.
 import { installiereChunkNeuladung } from "./lib/neuladung.js";
 import { nachDerEingabe } from "./lib/updateOhneKlick.js";
-import { saisieLaeuftIrgendwo } from "./modules/pwa/neue-version.js";
+import { saisieLaeuftIrgendwo, aktivitaetBewachen } from "./modules/pwa/neue-version.js";
+// 16.10.2026 (ordre de Wilfrid) : la main qui travaille retient le
+// rechargement. La montre s'arme au demarrage, une fois, et ne coute rien.
+aktivitaetBewachen();
 
 if (import.meta.env.PROD) installiereChunkNeuladung();
 // K2 (01.10.2026) : une piece ecrite par un module entre au registre du Datencenter.

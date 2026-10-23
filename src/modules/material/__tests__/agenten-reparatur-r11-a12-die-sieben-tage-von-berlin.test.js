@@ -215,9 +215,21 @@ describe("R11 A12 ⑤ — un seul juge du temps, et dates.js reste l'autorité",
     expect(LOGIC_CODE).not.toContain("tage * 86400000");
   });
 
-  it("`BERLIN_TZ` vient de dates.js — la constante n'est pas recopiée dans le module", () => {
-    expect(LOGIC_CODE).toMatch(/BERLIN_TZ[^;]*from "\.\.\/\.\.\/lib\/dates\.js"/);
+  // BUGS-947, lot L04, 16.10.2026 — CETTE MESURE A ÉTÉ RESSERRÉE, PAS EFFACÉE.
+  // Elle exigeait que `BERLIN_TZ` soit IMPORTÉ de dates.js, parce que le module
+  // fabriquait ici son propre `Intl.DateTimeFormat` et avait donc besoin du nom
+  // du fuseau. Ce formateur, le décalage et l'inverse à deux passes ont été
+  // SUPPRIMÉS : dates.js expose désormais `berlinTeile` et `berlinInstant`, et
+  // le module n'a plus besoin du nom du fuseau du tout. Le « un seul juge du
+  // temps » du titre est donc PLUS vrai qu'avant, pas moins — ce qui est exigé
+  // ici est l'invariant d'origine dans sa forme forte : l'autorité du temps
+  // vient de dates.js, et aucun fuseau ne s'écrit à la main dans ce fichier.
+  it("l'autorité du temps vient de dates.js — aucun fuseau ne s'écrit ici", () => {
+    expect(LOGIC_CODE, "les deux portes de l'heure murale sont importées, pas réécrites")
+      .toMatch(/berlinTeile[^;]*berlinInstant[^;]*from "\.\.\/\.\.\/lib\/dates\.js"/);
     expect(LOGIC_CODE, "aucun « Europe/Berlin » en dur ici").not.toContain("Europe/Berlin");
+    expect(LOGIC_CODE, "plus de formateur Intl fabriqué dans le module")
+      .not.toContain("Intl.DateTimeFormat");
   });
 
   it("`setHours` a disparu du module : plus personne n'y pose une heure de runtime", () => {

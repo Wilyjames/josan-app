@@ -1656,7 +1656,16 @@ export function fonctionsVon(erg, deps) {
     // module : une exclusion se signe sur une preuve qu'on peut aller voir,
     // et c'est ce lieu qui dit si la lecture est la vague de chargement du
     // monolithe, une lecture pour réécrire, ou une vraie lecture d'écran.
-    const litDehors = [...lit].filter(([f, v]) => (schreiberVonFakt.get(f) || []).some((porte) => erg.portes[porte].modul !== v.modul))
+    // 16.10.2026 · BUGS-947 — LES DEUX MOITIES DE L'INSTRUMENT DOIVENT COMPTER
+    // PAREIL. La remontee des liens d'amont ECARTE deliberement le journal et
+    // la cloche (faktArt !== "metier" : eventlog, notifv2, notifstatus,
+    // hinweise — « ils traversent presque tout »). Ce compteur-ci les comptait
+    // encore : des que le correctif du defaut 5 a fait lire state:hinweise a
+    // la coque (dupB, legacy/App.jsx), la porte B accusait un « trou du
+    // releve » que la remontee avait ECARTE expres, pas rate. Meme filtre des
+    // deux cotes, et la preuve reste lisible : le fait ecarte vit dans `lit`.
+    const litDehors = [...lit].filter(([f, v]) => faktArt(f) === "metier"
+      && (schreiberVonFakt.get(f) || []).some((porte) => erg.portes[porte].modul !== v.modul))
       .map(([f, v]) => f + " @ " + v.lieu).sort(cmp);
     const eintrag = { amont: amont.sort(cmp), aval: aval.sort(cmp), orte: o.orte.length, ...(durchFakt ? { parFaitCite: durchFakt } : {}) };
     if (!aval.length || !amont.length) eintrag.porteB = classeB({
@@ -6338,7 +6347,7 @@ export async function liensBerechnen(racine = RACINE) {
   // que rien n'atteint ». Mesuré le 13.10 sur le train 16 : des 14 liens sans
   // appelant, 13 se lisent au chargement de src/modules/dokumentation/repository.js,
   // importé par src/modules/abschluss/repository.js, lui-même importé par six
-  // composants ; le quatorzième, src/data/repositories/planung.js:110
+  // composants ; le quatorzième, src/data/repositories/planung.js:180
   // (leseSyncFehler), n'a qu'UNE occurrence dans tout le dépôt, sa propre
   // définition, donc aucun appelant même par un nom calculé.
   const importeursJsx = (rel) => {
@@ -6817,9 +6826,9 @@ export const RAYES_SIGNES = [
   {
     id: "baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:planung:sync_fehler",
     decision: "coordination du LAUF 4, 13.10.2026 : radiation signée, sur ma mesure du train 16 (84acb413c), revérifiée à la relecture",
-    motif: "code mort : le lecteur de ce lien est leseSyncFehler (src/data/repositories/planung.js:110), dont le nom n'a qu'UNE occurrence dans tout le dépôt, sa propre définition ; aucun appelant par son nom, ni par un nom calculé, ni par une chaîne de caractères, ni dans src/, ni dans scripts/ ; et aucun composant ne charge son module d'une façon qui provoque la lecture",
+    motif: "code mort : le lecteur de ce lien est leseSyncFehler (src/data/repositories/planung.js:180), dont le nom n'a qu'UNE occurrence dans tout le dépôt, sa propre définition ; aucun appelant par son nom, ni par un nom calculé, ni par une chaîne de caractères, ni dans src/, ni dans scripts/ ; et aucun composant ne charge son module d'une façon qui provoque la lecture",
     preuve: [
-      "src/data/repositories/planung.js:110 : « export function leseSyncFehler() », seule occurrence du nom dans le dépôt",
+      "src/data/repositories/planung.js:180 : « export function leseSyncFehler() », seule occurrence du nom dans le dépôt",
       "grep du nom dans src/ et scripts/ : 1 occurrence, la définition elle-même",
       "appelants relevés par la carte des références : 0, dont 0 composant",
     ],

@@ -1,0 +1,27 @@
+# LE MORDANT, DEUX FOIS — correctifs mis de côté, fichiers restaurés et
+# vérifiés par cmp octet pour octet (jamais livrés)
+
+=== (a) la spanne n'est PAS passée au dépôt (exactement l'état d'avant)
+    dokumentation/repository.js:557 → verlaufListe(), verlaufArchiv()
+     × un mois affiche ne fait plus lire que le mois, elargi d'un jour de chaque cote
+     × les bornes demandees sont bien le mois elargi d'un jour, et pas le mois nu
+      Tests  2 failed | 5 passed (7)
+
+=== (b) L'ÉLARGISSEMENT D'UN JOUR RETIRÉ  (verlauf.js#spanneWeit → { von, bis })
+     × les bornes demandees sont bien le mois elargi d'un jour, et pas le mois nu
+     × la spanne rend exactement ce que la lecture entiere rendait
+     × l'entree du 30.04 a 23 h 30 UTC compte pour le 1er mai, et elle est la
+     × sans getBereich, la lecture retombe sur le prefixe et rend la meme chose
+      Tests  4 failed | 3 passed (7)
+
+# (b) EST LA PREUVE QUE L'ÉLARGISSEMENT N'EST PAS UNE PRUDENCE : sans lui,
+# QUATRE clauses rougissent, dont celle de l'ÉQUIVALENCE (③) et celle de
+# l'entrée perdue (④). Une borne posée au jour près aurait fait disparaître
+# une entrée de journal EN SILENCE.
+#
+#   tagVon("2026-04-30T23:30:00.000Z") === "2026-05-01"   (jour LOCAL)
+#   archivTagKey("2026-04-30T23:30:00.000Z") === "state:eventlog_archiv_tag_2026-04-30"   (jour UTC)
+
+# restauration :
+#   cmp src/modules/dokumentation/repository.js <orig>  -> identique
+#   cmp src/lib/verlauf.js                     <orig>  -> identique

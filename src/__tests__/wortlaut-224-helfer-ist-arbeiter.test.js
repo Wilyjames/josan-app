@@ -14,7 +14,8 @@ import { funktionsCode, normFunktion, funktionenTeilen, DOPPELFUNKTIONEN_STANDAR
 describe("Wortlaut 224 ① · Helfer = 200 Arbeiter", () => {
   it("le mot seul, dans ses écritures usuelles, rend 200", () => {
     for (const s of ["Helfer", "HELFER", "helfer", " Helfer "]) expect(funktionsCode(s), s).toBe("200");
-    expect(normFunktion("Helfer")).toBe("200 ARB");
+    // 21.10.2026, Wortlaut 552 : « la fonction 200 Arb tu la remplace par 200 Helfer ».
+    expect(normFunktion("Helfer")).toBe("200 HELFER");
   });
   it("« HELFER FA » reste 375, et la paire HELFER/BAE de la Dispo reste 200/250", () => {
     expect(funktionsCode("HELFER FA")).toBe("375");

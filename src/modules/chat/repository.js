@@ -28,8 +28,8 @@ import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKon
   dispoChatRollen, istBaustellenFaden,
   // 12.10.2026 · n°485 (constat VT2609 n°27) — les AUTRES fils du même
   // chantier, là où dorment les messages écrits avant la fusion.
-  baustelleFragmentIds } from "./logic.js";
-import { istAbteilungFaden, abteilungEmpfaenger, abteilungAusKonvId, darfAbteilungChat, CHAT_ABTEILUNGEN, chatAbteilungenFuer, abteilungKonvId } from "./logic.js";
+  baustelleFragmentIds , abteilungChatRolleFehler } from "./logic.js";
+import { istAbteilungFaden, abteilungEmpfaenger, abteilungAusKonvId, darfAbteilungChat, CHAT_ABTEILUNGEN, chatAbteilungenFuer, abteilungKonvId, abteilungNamensKonflikte } from "./logic.js";
 // 07.10.2026 · Q5 — le fil attaché au fait délégué. Sa logique est PURE et
 // vit à part : la porte pose exactement la même question que l'écran.
 import { istFaktFaden, darfFaktFadenSchreiben, faktFadenRollen } from "./faktFaden.js";
@@ -78,6 +78,119 @@ function schonGesendet(store, schluessel) {
   const k = clean(schluessel);
   if (!k) return null;
   return ((store && store.messages) || []).find((m) => m && m.sendeSchluessel === k) || null;
+}
+
+// ------------------------------------------------------------
+//  BUGS-947 S099-7 — LA MEMOIRE DU REJEU VIVAIT DANS LE MIROIR, ET LE MIROIR
+//  PEUT MANQUER L ECRITURE.
+//
+//  En mode `tables`, `senden` inserait la ligne PUIS ecrivait le miroir KV en
+//  best-effort (`.catch(() => {})`) — et c est ce miroir, et lui seul, que la
+//  garde de rejeu interrogeait (Q31). Si l insertion passe et que le miroir
+//  echoue, la clef d envoi n est ecrite NULLE PART : un rejeu de la meme clef
+//  repose une seconde bulle dans le fil de toute l equipe.
+//
+//  LA MAISON AVAIT DEJA POSE LA SERRURE, PERSONNE N Y METTAIT LA CLEF. La
+//  migration du 12.09 (`chat_eine_zeile_je_nachricht.sql` l.75-96) a ajoute la
+//  colonne `sende_schluessel` ET son index UNIQUE
+//  `nachrichten_sende_schluessel_unique (konversation_id, sende_schluessel)`,
+//  avec ce commentaire en base : « Idempotence du rejeu (Q31) : meme clef
+//  d envoi = meme message ». `tables.senden` n ecrivait pas la colonne : la
+//  contrainte ne pouvait rien refuser.
+//  On l ecrit. La garantie cesse d etre du code client et devient une
+//  contrainte de base : elle survit au rechargement, a un second onglet, et a
+//  une panne du miroir. Un rejeu est refuse par le serveur (23505) et rendu
+//  comme ce qu il est — une repetition, pas une erreur.
+//
+//  `null` NE SE HEURTE PAS A `null` en Postgres : un envoi sans clef garde
+//  exactement le comportement d hier (deux publications voulues sans clef
+//  restent deux messages — c est a l emetteur de frapper la clef).
+// ------------------------------------------------------------
+// ------------------------------------------------------------
+//  BUGS-947 S100-2 — LES DEUX PORTES DE CORRECTION NE CHERCHAIENT QUE DANS LE
+//  MIROIR, ET L ECRAN LEUR DONNAIT UN ID DE L AUTRE MONDE.
+//
+//  En mode `tables`, le fil s affiche depuis `tables.nachrichten` : les ids
+//  sont les uuid de la table. La facade envoyait pourtant ces uuid a
+//  `kv.nachrichtBearbeiten`, qui les cherche dans le miroir KV, ou les ids
+//  viennent de `kv.senden` (`c-…`). La recherche ne trouvait rien,
+//  `darfBearbeiten` rendait « nichtGefunden », et l homme qui se corrigeait
+//  dans la fenetre de trente minutes recevait un refus — la promesse du 04.09
+//  (R6 : « on TIENT la promesse des 30 minutes ») ne tenait que dans un mode.
+//
+//  LA REGLE NE SE RECOPIE PAS, ELLE SE PARTAGE. Les deux decisions sont
+//  extraites ici, pures : `darfBearbeiten` (les quatre verrous), la correction
+//  VIDE qui doit passer par la porte de retrait, la correction qui ne change
+//  rien, et le MOTIF exige au retrait. Les deux backends appellent les MEMES
+//  fonctions — c est Q30/A1 applique a une porte qui existe en deux
+//  exemplaires : une regle recopiee a deux endroits se defait a l un des deux.
+//  Pures, elles se mesurent en banc sans supabase.
+// ------------------------------------------------------------
+/** La correction : `{ verboten }` | `{ leer }` | `{ unveraendert }` |
+ *  `{ ok, text, bearbeitetAm }`. `grund` reste un MOTIF, jamais une phrase. */
+export function bearbeitenEntscheid(alt, { text, michId = null, jetzt,
+  archiviert = false, nurLesen = false } = {}) {
+  const t0 = jetzt || Date.now();
+  const verdikt = darfBearbeiten(alt, { michId, jetzt: t0, archiviert, nurLesen });
+  if (!verdikt.ok) return { verboten: verdikt.grund };
+  const neuText = clean(text);
+  // Une correction VIDE est une suppression deguisee : elle passe par la porte
+  // de retrait, qui, elle, laisse une marque dans le fil. Sinon un message
+  // disparaitrait sans que la bulle le dise.
+  if (!neuText && !alt.dateiId && !alt.dateiName) return { leer: true };
+  if (neuText === alt.text) return { unveraendert: true };
+  return { ok: true, text: neuText, bearbeitetAm: new Date(t0).toISOString() };
+}
+
+/** Le retrait : `{ verboten }` | `{ ok, grund, zurueckgezogenAm }`. */
+export function zuruecknehmenEntscheid(alt, { michId = null, grund, jetzt,
+  archiviert = false, nurLesen = false } = {}) {
+  const t0 = jetzt || Date.now();
+  const verdikt = darfBearbeiten(alt, { michId, jetzt: t0, archiviert, nurLesen });
+  if (!verdikt.ok) return { verboten: verdikt.grund };
+  // 23.09.2026 (Gate Sweep ⑤) — le texte d un homme disparait pour TOUS ceux
+  // qui lisent le fil : le motif est exige, et rendu sous la meme forme de
+  // refus que les autres (`verboten`), que l ecran lit sans lever.
+  if (!clean(grund)) return { verboten: "grund" };
+  return { ok: true, grund: clean(grund), zurueckgezogenAm: new Date(t0).toISOString() };
+}
+
+/** Une ligne `nachrichten` lue comme un message de la maison. `vonId` prefere
+ *  `von_ma_id` (le Mitarbeiter, ce que l ecran tient) et retombe sur
+ *  `autor_id` (le compte) pour les lignes ecrites avant le 16.10.2026, qui ne
+ *  portent pas la colonne. Pur : `name` est resolu par l appelant. */
+export function tablesZeileZuNachricht(r, name = "") {
+  if (!r) return null;
+  return {
+    id: r.id,
+    text: r.text || "",
+    vonId: clean(r.von_ma_id) || r.autor_id || null,
+    kontoId: r.autor_id || null,
+    vonName: name || "—",
+    vonRolle: r.von_rolle || null,
+    ts: r.created_at,
+    dateiName: r.datei_name || (r.datei_id ? "Datei" : null),
+    dateiId: r.datei_id || null,
+    gepinnt: !!r.gepinnt,
+    sendeSchluessel: clean(r.sende_schluessel) || null,
+    // Les trois marques que les deux portes posent. Sans elles a la LECTURE,
+    // une bulle retiree garderait son texte a l ecran et `darfBearbeiten` ne
+    // verrait pas qu elle est deja retiree (motif `zurueckgezogen`).
+    zurueckgezogen: !!r.zurueckgezogen,
+    zurueckgezogenAm: r.zurueckgezogen_am || null,
+    bearbeitetAm: r.bearbeitet_am || null,
+    gelesenVon: [],
+  };
+}
+
+/** L erreur du serveur est-elle la violation de l index d unicite du rejeu ?
+ *  Pur, donc mesurable en banc sans supabase. */
+export function istRejeuKollision(error) {
+  if (!error) return false;
+  if (String(error.code || "") === "23505") return true;
+  const t = String(error.message || "") + " " + String(error.details || "");
+  return /nachrichten_sende_schluessel_unique|sende_schluessel/i.test(t)
+    && /duplicate|unique|bereits/i.test(t);
 }
 
 // ============================================================
@@ -313,16 +426,14 @@ const kv = {
     }
     const liste = (store && store.messages) || [];
     const alt = liste.find((m) => m && m.id === nachrichtId) || null;
-    const verdikt = darfBearbeiten(alt, { michId, jetzt: jetzt || Date.now(), archiviert, nurLesen });
-    if (!verdikt.ok) return { verboten: verdikt.grund };
-    const neuText = clean(text);
-    // Une correction VIDE est une suppression déguisée : elle passe par la
-    // porte de retrait, qui, elle, laisse une marque dans le fil. Sinon un
-    // message disparaîtrait sans que la bulle le dise.
-    if (!neuText && !alt.dateiId && !alt.dateiName) return { leer: true };
-    if (neuText === alt.text) return { msg: alt, unveraendert: true };
-    const neu = { ...alt, text: neuText,
-      bearbeitetAm: new Date(jetzt || Date.now()).toISOString() };
+    // BUGS-947 S100-2 — LE MEME JUGE POUR LES DEUX BACKENDS (voir
+    // `bearbeitenEntscheid`). Mots pour mots les quatre regles d hier.
+    const e = bearbeitenEntscheid(alt, { text, michId, jetzt, archiviert, nurLesen });
+    if (e.verboten) return { verboten: e.verboten };
+    if (e.leer) return { leer: true };
+    if (e.unveraendert) return { msg: alt, unveraendert: true };
+    const neuText = e.text;
+    const neu = { ...alt, text: neuText, bearbeitetAm: e.bearbeitetAm };
     await sSet(CHAT_KONV_KEY(wo), { ...store, messages: liste.map((m) => m.id === nachrichtId ? neu : m) });
     await logEreignis({
       domaene: "chat", aktion: "nachricht_bearbeitet",
@@ -354,16 +465,13 @@ const kv = {
     }
     const liste = (store && store.messages) || [];
     const alt = liste.find((m) => m && m.id === nachrichtId) || null;
-    const verdikt = darfBearbeiten(alt, { michId, jetzt: jetzt || Date.now(), archiviert, nurLesen });
-    if (!verdikt.ok) return { verboten: verdikt.grund };
-    // 23.09.2026 (Gate Sweep ⑤) — LE MOTIF, COMME LA RÈGLE DU 04.09 L'EXIGE.
-    // Le texte d'un homme disparaît pour TOUS ceux qui lisent le fil ; le banc
-    // R6 dit la règle en toutes lettres, et l'écran envoyait `null`. Même
-    // forme de refus que les autres de cette porte (`verboten`) : l'écran la
-    // lit sans lever d'exception.
-    if (!clean(grund)) return { verboten: "grund" };
+    // BUGS-947 S100-2 — le meme juge que le backend tables, et que la
+    // correction d a cote (voir `zuruecknehmenEntscheid`) : le MOTIF y est
+    // exige comme la regle du 04.09 le demande (Gate Sweep ⑤, 23.09).
+    const e = zuruecknehmenEntscheid(alt, { michId, grund, jetzt, archiviert, nurLesen });
+    if (e.verboten) return { verboten: e.verboten };
     const neu = { ...alt, text: "", dateiId: null, dateiName: null,
-      zurueckgezogen: true, zurueckgezogenAm: new Date(jetzt || Date.now()).toISOString() };
+      zurueckgezogen: true, zurueckgezogenAm: e.zurueckgezogenAm };
     await sSet(CHAT_KONV_KEY(wo), { ...store, messages: liste.map((m) => m.id === nachrichtId ? neu : m) });
     await logEreignis({
       domaene: "chat", aktion: "nachricht_zurueckgenommen",
@@ -489,7 +597,15 @@ async function konvUuid(konvId) {
       uuid = (k && k.id) || null;
     }
   } catch { uuid = null; }
-  konvUuidCache.set(s, uuid);
+  // BUGS-947 S099-6 — UN ECHEC NE SE MET PAS EN CACHE. Le cache servait a ne
+  // pas redemander deux fois le meme uuid ; il memorisait aussi les ECHECS.
+  // Une coupure reseau, un 401 sur une session morte, une ligne pas encore
+  // creee par le trigger : `uuid` vaut null une fois, et pour TOUT LE RESTE DE
+  // LA SESSION ce fil retombe sur le miroir KV. Le bureau et le salarie
+  // ecrivent alors dans deux fils differents sans qu'aucun ecran le dise —
+  // chacun se croit lu. On ne garde que ce qui est VRAI ; une absence se
+  // redemande, elle ne se grave pas.
+  if (uuid) konvUuidCache.set(s, uuid);
   return uuid;
 }
 
@@ -517,8 +633,17 @@ const tables = {
     const kid = await konvUuid(konvId);
     if (!kid) return kv.nachrichten(konvId); // pas de fil tables → KV
     const supabase = await sb();
+    // BUGS-947 S100-2 — SEPT COLONNES DE PLUS, ET AUCUNE N'EST NEUVE : les
+    // marques des deux portes de correction (`zurueckgezogen`,
+    // `zurueckgezogen_am`, `bearbeitet_am`), le Mitarbeiter derriere le compte
+    // (`von_ma_id`), sa rolle, le nom de la piece jointe et la clef d'envoi
+    // existent en base depuis le 12.09 et n'etaient pas lues. Sans elles, une
+    // bulle RETIREE gardait son texte a l'ecran en mode tables, et
+    // `darfBearbeiten` ne pouvait pas voir qu'elle etait deja retiree.
     const { data, error } = await supabase.from("nachrichten")
-      .select("id,konversation_id,autor_id,text,datei_id,gepinnt,created_at,autor:profiles(id,email,mitarbeiter_id)")
+      .select("id,konversation_id,autor_id,von_ma_id,von_rolle,text,datei_id,datei_name,"
+        + "gepinnt,sende_schluessel,zurueckgezogen,zurueckgezogen_am,bearbeitet_am,"
+        + "created_at,autor:profiles(id,email,mitarbeiter_id)")
       .eq("konversation_id", kid)
       .order("created_at", { ascending: true })
       .limit(CHAT_MAX);
@@ -529,10 +654,7 @@ const tables = {
     // (la lecture y est datée par personne dans konversation_teilnehmer, pas
     // message par message).
     const namen = await autorNamen(data);
-    return (data || []).map((r) => ({
-      id: r.id, text: r.text || "", vonId: r.autor_id, vonName: namen.get(r.autor_id) || "—",
-      ts: r.created_at, dateiName: r.datei_id ? "Datei" : null, gepinnt: !!r.gepinnt, gelesenVon: [],
-    }));
+    return (data || []).map((r) => tablesZeileZuNachricht(r, namen.get(r.autor_id) || ""));
   },
   async senden(konvId, msg) {
     // A5, 02.09.2026 (agents) : le même message vide était refusé en `kv` et
@@ -548,12 +670,30 @@ const tables = {
     if (schluessel) {
       const schon = schonGesendet(await sGet(CHAT_KONV_KEY(konvId), { messages: [] }), schluessel);
       if (schon) return { msg: schon, doppelt: true };
+      // Le miroir repond le plus vite et rend LE MESSAGE ; quand il n'a rien,
+      // c'est l'index unique de la base qui tranche, a l'insertion (S099-7).
     }
     const supabase = await sb();
     const zeile = { konversation_id: kid, text: (msg && msg.text) || null };
     if (msg && msg.dateiId) zeile.datei_id = msg.dateiId;
+    // BUGS-947 S099-7 — la clef d'envoi part DANS la ligne : c'est son index
+    // unique qui tient l'idempotence, pas le miroir (voir l'en-tete de
+    // `istRejeuKollision`). BUGS-947 S100-2 — `von_ma_id` part avec elle : sans
+    // lui, la ligne ne sait pas de QUEL homme elle vient (`autor_id` est le
+    // compte, pas le Mitarbeiter), et les deux portes de correction ne peuvent
+    // pas juger « ce message est-il le mien ».
+    if (schluessel) zeile.sende_schluessel = schluessel;
+    const vonMaId = clean(msg && msg.vonId);
+    if (vonMaId) zeile.von_ma_id = vonMaId;
     const { error } = await supabase.from("nachrichten").insert(zeile); // autor forcé par trigger
-    if (error) throw new Error("nachrichten (senden): " + error.message);
+    if (error) {
+      // Le serveur a reconnu le rejeu a notre place. Ce n'est pas une panne :
+      // l'acte est deja pose. On ne leve pas, et `nachrichtSenden`
+      // (logic.js l.814) lit `doppelt` comme un envoi abouti — le brouillon se
+      // vide au lieu de rester a l'ecran sous un toast rouge.
+      if (istRejeuKollision(error)) return { doppelt: true };
+      throw new Error("nachrichten (senden): " + error.message);
+    }
     // Miroir KV best-effort (rollback d'équipe possible sans perte de fil).
     // ATTENDU depuis le 02.09.2026 (Q31) : non attendu, il échappait à la file
     // d'écritures sérialisées (l.271) et deux envois rapprochés en perdaient un.
@@ -561,6 +701,82 @@ const tables = {
     invalidate(konvId);
     return { ok: true };
   },
+  // ------------------------------------------------------------
+  //  BUGS-947 S100-2 — LES DEUX PORTES DE CORRECTION, DU COTE OU L'ECRAN LIT.
+  //
+  //  Elles existaient en KV seulement, et la facade leur passait des uuid de
+  //  table : la recherche ne trouvait rien. Elles existent maintenant des deux
+  //  cotes, avec le MEME juge (`bearbeitenEntscheid` /
+  //  `zuruecknehmenEntscheid`, en-tete plus haut) et les MEMES motifs de refus.
+  //
+  //  LA FENETRE DES TRENTE MINUTES SE COMPTE SUR `created_at` — la date du
+  //  SERVEUR, pas celle du miroir : c'est l'heure a laquelle le fil a vraiment
+  //  recu le message.
+  //  LE MIROIR KV RESTE ECRIT, en second et best-effort : le Doppelschreiben du
+  //  24.07 veut que le sidecar suive, et un rollback d'equipe retrouve ainsi un
+  //  fil deja corrige. Son echec ne defait pas la correction — la table est la
+  //  verite lue en mode tables.
+  //  LE JOURNAL reste la ou il etait : c'est `kv.nachricht*` qui l'ecrit, et
+  //  c'est elle qu'on appelle pour le miroir, donc la ligne de Verlauf est
+  //  posee une fois, par le meme chemin qu'en mode KV. Si le miroir ne trouve
+  //  pas la bulle (ligne ecrite avant le 16.10.2026, sans `von_ma_id`), la
+  //  correction tient quand meme et le journal le dit par son absence — on ne
+  //  refuse pas une correction parce qu'un miroir est en retard.
+  // ------------------------------------------------------------
+  /** La ligne et le message qu'elle porte, ou null. */
+  async _zeile(kid, nachrichtId) {
+    const supabase = await sb();
+    const { data, error } = await supabase.from("nachrichten")
+      .select("id,konversation_id,autor_id,von_ma_id,von_rolle,text,datei_id,datei_name,"
+        + "gepinnt,sende_schluessel,zurueckgezogen,zurueckgezogen_am,bearbeitet_am,created_at")
+      .eq("konversation_id", kid).eq("id", nachrichtId).maybeSingle();
+    if (error) throw new Error("nachricht: " + error.message);
+    return tablesZeileZuNachricht(data);
+  },
+
+  async nachrichtBearbeiten(konvId, nachrichtId, opt = {}) {
+    const kid = await konvUuid(konvId);
+    if (!kid) return kv.nachrichtBearbeiten(konvId, nachrichtId, opt);
+    const alt = await this._zeile(kid, nachrichtId);
+    const e = bearbeitenEntscheid(alt, opt);
+    if (e.verboten) return { verboten: e.verboten };
+    if (e.leer) return { leer: true };
+    if (e.unveraendert) return { msg: alt, unveraendert: true };
+    const supabase = await sb();
+    const { error } = await supabase.from("nachrichten")
+      .update({ text: e.text, bearbeitet_am: e.bearbeitetAm,
+        bearbeitet_von: clean(opt.michId) || null })
+      .eq("konversation_id", kid).eq("id", nachrichtId);
+    if (error) throw new Error("nachricht (bearbeiten): " + error.message);
+    await kv.nachrichtBearbeiten(konvId, nachrichtId, opt)
+      .catch(() => { /* la table reste la verite lue */ });
+    invalidate(konvId);
+    return { msg: { ...alt, text: e.text, bearbeitetAm: e.bearbeitetAm } };
+  },
+
+  async nachrichtZuruecknehmen(konvId, nachrichtId, opt = {}) {
+    const kid = await konvUuid(konvId);
+    if (!kid) return kv.nachrichtZuruecknehmen(konvId, nachrichtId, opt);
+    const alt = await this._zeile(kid, nachrichtId);
+    const e = zuruecknehmenEntscheid(alt, opt);
+    if (e.verboten) return { verboten: e.verboten };
+    const supabase = await sb();
+    // LA BULLE RESTE, VIDEE, ET DIT QU'ELLE A ETE RETIREE — la contrainte
+    // `nachrichten_inhalt_ck` a ete reprise le 12.09 pour cela meme : « text
+    // is not null or datei_id is not null OR zurueckgezogen ».
+    const { error } = await supabase.from("nachrichten")
+      .update({ text: null, datei_id: null, datei_name: null,
+        zurueckgezogen: true, zurueckgezogen_am: e.zurueckgezogenAm,
+        zurueckgezogen_von: clean(opt.michId) || null })
+      .eq("konversation_id", kid).eq("id", nachrichtId);
+    if (error) throw new Error("nachricht (zuruecknehmen): " + error.message);
+    await kv.nachrichtZuruecknehmen(konvId, nachrichtId, opt)
+      .catch(() => { /* la table reste la verite lue */ });
+    invalidate(konvId);
+    return { msg: { ...alt, text: "", dateiId: null, dateiName: null,
+      zurueckgezogen: true, zurueckgezogenAm: e.zurueckgezogenAm } };
+  },
+
   async alsGelesen(konvId, michId) {
     const kid = await konvUuid(konvId);
     if (!kid) return kv.alsGelesen(konvId, michId);
@@ -587,6 +803,13 @@ const tables = {
     const supabase = await sb();
     const { data: auth } = await supabase.auth.getUser();
     const uid = auth && auth.user && auth.user.id;
+    // BUGS-947 S099-8 — SANS SESSION, IL N'Y A PAS DE LECTEUR A COMPTER. Les
+    // deux requetes filtraient sur `profil_id = undefined` et `autor_id !=
+    // undefined` : le serveur les refuse, et `bilanz` jetait au lieu de rendre
+    // un compte. Son appelant est la PASTILLE de non-lus — une pastille qui
+    // leve fait tomber l'ecran qui la porte. `alsGelesen`, juste au-dessus,
+    // tient deja cette garde (`if (!uid) return;`) : on tient la meme ici.
+    if (!uid) return { gesamt: 0, ungelesen: 0 };
     const { data: t, error: lesungFehler } = await supabase.from("konversation_teilnehmer")
       .select("letzte_lesung_am").eq("konversation_id", kid).eq("profil_id", uid).maybeSingle();
     if (lesungFehler) throw new Error("bilanz (lesung): " + lesungFehler.message);
@@ -638,6 +861,7 @@ async function fassadeSenden(konvId, msg, optionen) {
   if (!verdikt.ok) return { verboten: verdikt.grund };
   return backends[chatBackend()].senden(konvId, msg);
 }
+
 
 // ============================================================
 //  04.09.2026 (20 h 05) — LA CLOCHE CENTRALE DU FIL DE CHANTIER.
@@ -712,9 +936,12 @@ const _chatRepositoryRoh = {
       // Un homme qui réécrit ROUVRE le fil : le bureau avait classé l'affaire,
       // elle revient d'elle-même en haut de la boîte. Sans cela, sa question
       // tomberait dans une conversation que plus personne ne regarde.
+      // Elle porte DÉJÀ le « seulement si archivé » (`reaktivieren` rend
+      // `{ schon: true }` sans rien écrire sur un fil ouvert), donc la règle
+      // ne vit qu'à UN endroit. Objet BRUT : on ne se remet pas dans la file
+      // d'écritures sérialisées, qui nous attendrait nous-mêmes.
       try {
-        const st = await sGet(CHAT_KONV_KEY(konvId), null);
-        if (st && st.archiviertAm) await _chatRepositoryRoh.reaktivieren(konvId, { akteur: mm.vonName || null, automatisch: true });
+        await _chatRepositoryRoh.reaktivieren(konvId, { akteur: mm.vonName || null, automatisch: true });
       } catch (e) { console.warn("[chat] reaktivieren", e); }
       await laeuteAlle(chatNachrichtNotifs({
         konvId,
@@ -831,6 +1058,19 @@ const _chatRepositoryRoh = {
       const r0 = await fassadeSenden(konvId, { ...(msg || {}), vonRolle: drole || null }, { nurLesen });
       if (!r0 || r0.verboten || r0.leer) return r0;
       const m0 = msg || {};
+      // SIM5 · ABW-CHAT-203-01 — LE BUREAU QUI RÉPOND ROUVRE AUSSI LE FIL.
+      // Wortlaut n°203 dit « quand QUELQU'UN y réécrit », et l'ordre du même
+      // jour met les deux bouts sur le même pied (« et vice versa »). La
+      // règle vivait dans `senden` seule : la réponse d'une Abteilung restait
+      // donc dans un fil classé, que son propre Posteingang ne montre plus
+      // (il filtre sur `archiviert`) alors que la cloche était partie. C'est
+      // la leçon de Q30, citée plus haut : une règle que l'écran est seul à
+      // tenir n'en est pas une. MÊME FONCTION que l'homme, pas une copie de
+      // sa condition — `reaktivieren` ne touche rien sur un fil ouvert.
+      // Avant la cloche : quand l'avis tombe, le fil est déjà revenu.
+      try {
+        await _chatRepositoryRoh.reaktivieren(konvId, { akteur: m0.vonName || null, automatisch: true });
+      } catch (e) { console.warn("[chat] reaktivieren", e); }
       await laeuteAlle(chatNachrichtNotifs({
         konvId,
         baustelle: t.abteilung.label,
@@ -888,16 +1128,25 @@ const _chatRepositoryRoh = {
   },
   /** 04.09.2026 — R6. Les trois portes de correction du fil. La garde de fil
    *  ARCHIVÉ vit ICI comme pour `senden` (Q30 : « écran ET réseau ») : un fil
-   *  qu'on ne peut plus alimenter ne se réécrit pas non plus. Le backend
-   *  `tables` n'a pas d'équivalent — le sidecar KV reste écrit dans les deux
-   *  modes (Doppelschreiben 24.07), on y travaille donc toujours plutôt que
-   *  de rendre `undefined` à un écran qui se croirait corrigé. */
+   *  qu'on ne peut plus alimenter ne se réécrit pas non plus.
+   *
+   *  BUGS-947 S100-2 — ELLES PASSENT PAR LE BACKEND DU MOMENT. Elles allaient
+   *  TOUJOURS au KV, avec ce motif : « le backend `tables` n'a pas
+   *  d'équivalent — le sidecar KV reste écrit dans les deux modes
+   *  (Doppelschreiben 24.07) ». Deux choses l'ont démenti. Le Doppelschreiben
+   *  est COUPÉ par défaut depuis le rollback du 24.07 (`dualSchreiben`, en bas
+   *  de storage.js) : le miroir n'est plus écrit qu'en best-effort par
+   *  `tables.senden`, et il peut manquer. Et surtout l'écran, en mode tables,
+   *  lit les ids de la TABLE : les passer au KV ne pouvait rien trouver, et
+   *  l'homme qui se corrigeait dans sa fenêtre de trente minutes recevait
+   *  « nichtGefunden ». Le backend `tables` a désormais son équivalent, et le
+   *  miroir KV y est écrit en second. */
   async nachrichtBearbeiten(konvId, nachrichtId, opt) {
-    return kv.nachrichtBearbeiten(konvId, nachrichtId,
+    return backends[chatBackend()].nachrichtBearbeiten(konvId, nachrichtId,
       { ...(opt || {}), archiviert: konvArchiviert(konvId) === true });
   },
   async nachrichtZuruecknehmen(konvId, nachrichtId, opt) {
-    return kv.nachrichtZuruecknehmen(konvId, nachrichtId,
+    return backends[chatBackend()].nachrichtZuruecknehmen(konvId, nachrichtId,
       { ...(opt || {}), archiviert: konvArchiviert(konvId) === true });
   },
   async lesungZuruecknehmen(konvId, michId) { return kv.lesungZuruecknehmen(konvId, michId); },
@@ -974,6 +1223,13 @@ const _chatRepositoryRoh = {
       const sd = await sGet(STAMMDATEN_KEY, null);
       mitarbeiter = (sd && Array.isArray(sd.mitarbeiter)) ? sd.mitarbeiter : [];
     } catch { mitarbeiter = []; }
+    // BUGS-947 S099-5 — LA COLLISION DE NOMS, DITE AU LIEU D'ETRE SUBIE. Deux
+    // entrees du registre dont le nom rend le meme slug partagent une boite ;
+    // le dedoublonnage `gesehen` ci-dessous faisait simplement DISPARAITRE le
+    // second homme de cette liste. On ne peut pas changer l'id sans migrer les
+    // fils existants (chat/logic.js, en-tete de `abteilungKonvId`), mais le
+    // resultat porte desormais les deux noms concernes.
+    const konflikte = abteilungNamensKonflikte(mitarbeiter);
     const kandidaten = [];
     const gesehen = new Set();
     for (const a of erlaubt) {
@@ -981,7 +1237,8 @@ const _chatRepositoryRoh = {
         const nom = clean(m && m.name);
         if (!nom) continue;
         const k = abteilungKonvId(a.id, nom);
-        if (gesehen.has(k)) continue;
+        // BUGS-947 S099-5 — un nom qui ne laisse aucun slug ne designe personne.
+        if (!k || gesehen.has(k)) continue;
         gesehen.add(k); kandidaten.push(k);
       }
     }
@@ -1003,7 +1260,13 @@ const _chatRepositoryRoh = {
       // On le répare maintenant, pour que la SAUVEGARDE le retrouve elle aussi
       // — c'est le second dommage que l'entrée manquante causait, et le plus
       // durable, puisque l'index est le seul chemin du backup vers les blobs.
-      if (!imIndex.has(konvId)) {
+      // TRAIN 2 (17.10.2026, Wilfrid) — LA RÉPARATION EST UNE ÉCRITURE, ET
+      // UNE PORTE QUI ÉCRIT DEMANDE UN DROIT. Le droit est celui du fil même
+      // (« vice versa », 12.09) : qui reçoit le courrier de cette Abteilung
+      // peut écrire son index — personne d'autre. Un appel par `abteilungIds`
+      // explicites sans profil admis LIT le fil mais ne répare pas : l'index
+      // attend un ayant droit, et le courrier se lit quand même.
+      if (!imIndex.has(konvId) && !abteilungChatRolleFehler(drole, t.abteilungId)) {
         imIndex.add(konvId);
         const repariert = await chatIndexEintragen(konvId);
         // 23.09.2026 (Gate Sweep ⑨) — ET LA RÉPARATION SE DIT. Elle écrit
@@ -1040,6 +1303,11 @@ const _chatRepositoryRoh = {
         archiviert: !!store.archiviertAm,
         archiviertAm: store.archiviertAm || null,
         archiviertVon: store.archiviertVon || null,
+        // BUGS-947 S099-5 — les noms du registre qui tombent sur CE slug, quand
+        // ils sont plusieurs. `null` quand la boite n'appartient qu'a un homme :
+        // un tableau vide se lirait comme « mesure faite, zero conflit » la ou
+        // il n'y a rien a signaler (doctrine n°450, `null` n'est pas `[]`).
+        namensKonflikt: konflikte.get(t.werSlug) || null,
       });
     }
     out.sort((a, b) => String(b.letzteTs || "").localeCompare(String(a.letzteTs || "")));
@@ -1050,9 +1318,21 @@ const _chatRepositoryRoh = {
   async meineAbteilungsFaeden({ name, michId = null } = {}) {
     const wer = clean(name);
     if (!wer) return [];
+    // BUGS-947 S099-5 — L'HOMME DOIT SAVOIR QUE SA BOITE EST PARTAGEE. Il est
+    // le premier concerne : c'est son courrier de paie qui se lit chez un
+    // autre. Une lecture de plus, la ou le tour en fait deja une par
+    // Abteilung ; si le registre ne se lit pas, on ne pretend rien.
+    let meinKonflikt = null;
+    try {
+      const sd = await sGet(STAMMDATEN_KEY, null);
+      meinKonflikt = abteilungNamensKonflikte((sd && sd.mitarbeiter) || []).get(slug(wer)) || null;
+    } catch { /* registre illisible : on ne pretend rien */ }
     const out = [];
     for (const a of CHAT_ABTEILUNGEN) {
       const konvId = abteilungKonvId(a.id, wer);
+      // BUGS-947 S099-5 — idem : sans slug de personne, l'id serait la boite
+      // commune de tous les noms illisibles. On n'en ouvre aucune.
+      if (!konvId) continue;
       let store;
       try { store = await sGet(CHAT_KONV_KEY(konvId), null); } catch { store = null; }
       const messages = (store && Array.isArray(store.messages) ? store.messages : []).filter(Boolean);
@@ -1067,6 +1347,7 @@ const _chatRepositoryRoh = {
         vomBuero: !!(letzte && letzte.vonRolle),
         archiviert: !!(store && store.archiviertAm),
         archiviertAm: (store && store.archiviertAm) || null,
+        namensKonflikt: meinKonflikt,          // S099-5 — voir plus haut
       });
     }
     return out;

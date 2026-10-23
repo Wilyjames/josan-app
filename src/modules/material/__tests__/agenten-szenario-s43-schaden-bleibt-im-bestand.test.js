@@ -48,7 +48,7 @@ beforeEach(() => {
 /** Le sol du scénario : 8 Rotlichter au Lager, 2 sorties chez Kowalski. */
 async function achtRotlichter() {
   const art = await materialRepository.inventarSpeichern(
-    { name: "P-ART-ROTLICHT", kategorie: "absperrung", einheit: "Stück",
+    { rolle: "material", name: "P-ART-ROTLICHT", kategorie: "absperrung", einheit: "Stück",
       bestand: 8, mindest: 3, preis: 148.5 });
   await materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe",
     menge: 2, baustelle: BAUSTELLE, wer: "Lager", empfaenger: MANN,

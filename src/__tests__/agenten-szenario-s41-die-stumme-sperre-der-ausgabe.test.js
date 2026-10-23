@@ -85,6 +85,7 @@
 //            laisse passer, et le Bestand tombe de 8 à 4.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { koerperAb } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { MEM, setDemo } from "../lib/storage.js";
 import { materialRepository } from "../modules/material/repository.js";
@@ -208,7 +209,7 @@ describe("S41 BANDEAU — « Prüfen & senden » ne repart plus en silence", () 
     for (const nom of ["const automatischSenden = async () => {", "const bestaetigen = async () => {"]) {
       const i = LEISTE.indexOf(nom);
       expect(i, nom).toBeGreaterThan(0);
-      const bloc = LEISTE.slice(i, i + 900);
+      const bloc = koerperAb(LEISTE, i);
       expect(bloc, "geste muet sur son propre échec : " + nom)
         .toContain("setNichtGesendet(sitzungTotBeimGeste(r))");
     }
@@ -239,7 +240,7 @@ describe("S41 BANDEAU — « Prüfen & senden » ne repart plus en silence", () 
   it("⑪ le mot ne survit pas au fait qu'il raconte", () => {
     const i = LEISTE.indexOf("const zaehlen = () => {");
     expect(i).toBeGreaterThan(0);
-    expect(LEISTE.slice(i, i + 900))
+    expect(koerperAb(LEISTE, i))
       .toContain("if (!ausstehendeSchreibungen().length) setNichtGesendet(false)");
   });
 });
@@ -254,7 +255,7 @@ describe("S41 KETTE — 8 → 4 : le magasin écrit ce que l'écran laisse passe
   });
 
   it("⑫ AVAL · le geste du scénario, joué jusqu'au bout : Bestand 8 → 4", async () => {
-    const artikel = await materialRepository.inventarSpeichern({
+    const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-S41-ROTLICHT", kategorie: "sonstiges", bestand: 8, mindest: 2 });
     await materialRepository.bewegungBuchen({
       artikelId: artikel.id, typ: "ausgabe", baustelle: "P-S41-BAHNHOF-NORD",
@@ -269,7 +270,7 @@ describe("S41 KETTE — 8 → 4 : le magasin écrit ce que l'écran laisse passe
   });
 
   it("⑬ AMONT · le porteur est nommé UNE fois, avec SA quantité", async () => {
-    const artikel = await materialRepository.inventarSpeichern({
+    const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-S41-ROTLICHT-2", kategorie: "sonstiges", bestand: 8, mindest: 2 });
     await materialRepository.bewegungBuchen({
       artikelId: artikel.id, typ: "ausgabe", baustelle: "P-S41-BAHNHOF-NORD",
@@ -287,7 +288,7 @@ describe("S41 KETTE — 8 → 4 : le magasin écrit ce que l'écran laisse passe
   it("⑭ AVAL · le plafond tient : la porte refuse plus que ce qui est au Lager", async () => {
     // Le seul cas où la serrure DOIT parler — et où, seule des six causes,
     // elle parlait déjà (`ausgabeWarnung`). Le motif la reprend telle quelle.
-    const artikel = await materialRepository.inventarSpeichern({
+    const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-S41-ROTLICHT-3", kategorie: "sonstiges", bestand: 8, mindest: 2 });
     await expect(materialRepository.bewegungBuchen({
       artikelId: artikel.id, typ: "ausgabe", baustelle: "P-S41-BAHNHOF-NORD",

@@ -30,7 +30,7 @@
 //  conséquence, il n'en décide pas : deux écrans qui écrivent la même date
 //  divergeraient le jour où l'un des deux se trompe.
 // ============================================================
-import { useState } from "react";
+import { useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -41,11 +41,11 @@ import { frage } from "../../../lib/frage.js";
 // porte cette pièce), pas un morceau d'écran — et le banc doit pouvoir
 // l'interroger sans monter React.
 import { BEARB_STATUS, bearbMeta, katMeta, traegerVon } from "../logic.js";
-
+const FOND_OFFEN = "Nicht gespeichert — deine Eingabe bleibt stehen. Zum Verlassen „Abbrechen“ drücken.";
 export default function DokumentPruefDialog({ dok, akteur = "", onStand, onAnfordern, onClose, toast }) {
   const [status, setStatus] = useState((dok && dok.bearbStatus) || "neu");
   const [notiz, setNotiz] = useState((dok && dok.bearbNotiz) || "");
-  const [laeuft, setLaeuft] = useState(false);
+  const [laeuft, setLaeuft] = useState(false); const [fondFehler, setFondFehler] = useState(""); const fondGeste = useRef(false);   // ABW-FUHRPARK-02 : les DEUX bouts du geste, l.111 et l.113
   if (!dok) return null;
   const traeger = traegerVon(dok);
 
@@ -54,7 +54,24 @@ export default function DokumentPruefDialog({ dok, akteur = "", onStand, onAnfor
     try {
       // La note part MÊME inchangée : c'est le geste de l'écran qui décide,
       // et la porte sait déjà ne rien journaliser quand rien ne change (Q20).
-      await onStand(dok.id, status, akteur, notiz);
+      // 16.10.2026 · BUGS-947 S103-3 et S103-4 (un seul et meme defaut, cite
+      // deux fois) — CETTE BOITE DISAIT « GESPEICHERT » SUR UN REFUS. La porte
+      // `statusSetzen` du module `dateien` rend `undefined` quand `darfDateien`
+      // refuse, `bearbStatusSetzen` en fait `null`, et cette ligne jetait la
+      // reponse : l'ecran annoncait un enregistrement, se fermait, et le statut
+      // n'avait pas bouge. Le profil sans droit repartait en croyant avoir
+      // ecrit. (Les noms des portes sont cites SANS leur fichier : le banc
+      // `agenten-hundert-s68-die-pruefbox-ist-gebaut` verifie qu'aucun nom de
+      // depot n'apparait ici, parce qu'une boite qui ecrirait seule echapperait
+      // aux gardes de role du module. Elle n'ecrit toujours que par ses deux
+      // crochets.)
+      // Le geste voisin (`anfordern`, juste dessous) tient DEJA la regle et
+      // l'ecrit dans son commentaire : « dire "envoye" quand rien n'est parti
+      // est le pire des deux, on ne le fait pas ». La meme regle, ici, pour la
+      // meme raison — et la boite RESTE OUVERTE sur un refus, pour que le mot
+      // se lise a cote du geste qu'il refuse.
+      const r = await onStand(dok.id, status, akteur, notiz);
+      if (!r) { toast && toast(tt("Keine Berechtigung für dieses Dokument"), "warn"); return; }
       toast && toast(tt("Bearbeitungsstand gespeichert."));
       onClose && onClose();
     } catch (e) {
@@ -91,9 +108,9 @@ export default function DokumentPruefDialog({ dok, akteur = "", onStand, onAnfor
       toast && toast(tt((e && e.message) || "Anforderung fehlgeschlagen"), "err");
     } finally { setLaeuft(false); }
   };
-
+  const fondVerlassen = () => { if (clean(notiz) !== clean((dok && dok.bearbNotiz) || "") || status !== ((dok && dok.bearbStatus) || "neu")) { setFondFehler(tt(FOND_OFFEN)); toast && toast(tt(FOND_OFFEN), "err"); return; } onClose && onClose(); };   // n°83 : l'écrit reste, le toast alerte
   return (
-    <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onClose && onClose()}>
+    <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) fondVerlassen(); }}>
       <div className="modal">
         <div className="modal-h">
           <span className="antrag-ic blau">🔍</span>
@@ -134,7 +151,7 @@ export default function DokumentPruefDialog({ dok, akteur = "", onStand, onAnfor
 
           <div className="hint" style={{ marginTop: 8 }}>
             {tt("Notiz und Stand gehören zusammen: sie sagen dem nächsten Kollegen, warum diese Datei noch offen ist. Die Datei selbst und ihre Akte bleiben unverändert.")}</div>
-
+          {fondFehler && <div className="hint rot dz-form-fehler">✕ {fondFehler}</div>}
           <div className="m-actions">
             <button className="btn-ghost" onClick={() => onClose && onClose()}>{tt("Abbrechen")}</button>
             {/* Réclamer n'a de sens que pour une pièce qui appartient à

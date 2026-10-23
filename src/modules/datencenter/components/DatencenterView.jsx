@@ -6,7 +6,7 @@
 //  Le classement est automatique (déduit de l'origine du document) ; le TRI
 //  et l'ORDRE DES CATÉGORIES sont réglables et persistés.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
@@ -17,11 +17,11 @@ import { getFile, downloadDataUrl } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
 import { BAUSTELLE_DELETE_AUDIT_KEY } from "../../../lib/baustelleCascade.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
-import { useDatencenter } from "../hooks.js";
+import { useDatencenter } from "../hooks.js"; import { werWort } from "../hausWorte.js";
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre écrans, sans JSX.
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { dateienRepository } from "../../dateien/repository.js";
-import { KATEGORIEN, SORT_FELDER, katMeta, kategorieReihenfolge, BEARB_STATUS, bearbMeta } from "../logic.js";
+import { KATEGORIEN, SORT_FELDER, katMeta, kategorieReihenfolge, BEARB_STATUS, bearbMeta, istAutoName } from "../logic.js";
 // §12.1/§12.2 — doublons et complétude par Baustelle.
 import DokumentPruefung from "./DokumentPruefung.jsx";
 // 04.09.2026, S68 — la PRÜFUNG d'UNE pièce : stand + note + demande au porteur.
@@ -71,7 +71,7 @@ function BlickTab({ b, anker, blick, waehlen, zahl = null }) {
     </button>
   );
 }
-
+const FOND_OFFEN = "Nicht gespeichert — deine Eingabe bleibt stehen. Zum Verlassen „Abbrechen“ drücken.";
 export default function DatencenterView({ data, toast, drole = "", ziel = null }) {
   const dz = useDatencenter((data && data.weeks) || [], { drole });
   // Wortlaut 24.07 : toute Zuordnung (ici : classer / renommer une pièce)
@@ -81,8 +81,8 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   // rôle en dernier recours (patron de la maison, App.jsx l.2530).
   const akteur = akteurPerson(verlaufAkteur()) || DROLE_LABEL[drole] || tt("Datencenter");
   const [ordnen, setOrdnen] = useState(false);
-  const [ansicht, setAnsicht] = useState(null);   // { dok, datei } — aperçu
-  const [bearbeiten, setBearbeiten] = useState(null); // { id, name, kategorie }
+  const [ansicht, setAnsicht] = useState(null); const fondAnsicht = useRef(false);   // { dok, datei } — aperçu ; le fond lit les DEUX bouts du geste (l.792)
+  const [bearbeiten, setBearbeiten] = useState(null); const fondBearb = useRef(false); const [fondFehler, setFondFehler] = useState("");   // { id, name, kategorie, urspruenglich } ; n°83 au fond (l.383, l.834)
   const [pruefen, setPruefen] = useState(null);       // S68 — le document en cours de contrôle
   // Wortlaut 04.08 (40) : la suppression est une cascade automatique « avec
   // une documentation ». Ce protocole est la SEULE chose qui survit à une
@@ -176,7 +176,10 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   // porte, sinon une ligne lue dans l'entrée elle-même.
   const ficheVonEintrag = (e) => {
     const ids = (e && e.herkunft && e.herkunft.quelleIds) || [];
-    const zeile = dz.alle.find((d) => ids.includes(d.id));
+    // 16.10.2026 · BUGS-947, famille S103-7 — par `alleSichtbar`, jamais par
+    // la liste brute : une fiche est la piece ENTIERE, et ce regard ouvrait
+    // celle d'une Lohnabrechnung ou d'une Krankmeldung a qui n'y a pas droit.
+    const zeile = dz.alleSichtbar.find((d) => ids.includes(d.id));
     details(zeile || { id: ids[0] || e.wurzel, name: e.name, kategorie: e.kategorie,
       datum: e.anzeige ? e.anzeige.datum : null, bezug: e.anzeige ? e.anzeige.bezug : "",
       dateiId: Array.isArray(e.dateien) && e.dateien[0] ? e.dateien[0].dateiId : null });
@@ -221,7 +224,11 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
     return () => clearTimeout(t);
   }, [zielWartet]);
   if (zielWartet && !dz.laedt) {
-    const zeile = dz.alle.find((d) => empreinte(String(d.id)) === zielWartet);
+    // 16.10.2026 · BUGS-947, famille S103-7 — MEME GARDE ICI, et elle compte
+    // double : ce chemin rouvre une fiche depuis L'ADRESSE (clause 407), donc
+    // depuis un lien qu'un collegue a pu transmettre. Sans le voile, le lien
+    // d'une piece de paie ouvrait cette piece a n'importe quel profil.
+    const zeile = dz.alleSichtbar.find((d) => empreinte(String(d.id)) === zielWartet);
     if (zeile) { setZielWartet(null); setAnsicht({ dok: zeile, datei: null }); }
     else if (zielAbgelaufen === zielWartet) { setZielWartet(null); setZielFehltNr((n) => n + 1); }
   }
@@ -238,11 +245,18 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
       titel: tt("Aus dem Datencenter entfernen?"), text: d && d.name,
       details: tt("Die Originaldatei und alle Daten der App bleiben unverändert."),
     })) return;
-    await dz.dokumentSetzen(d.id, { geloescht: true }, akteur);
+    // 16.10.2026 · BUGS-947 S102-6 — LE REFUS MUET, TROIS FOIS.
+    // `dokumentSetzen` rend `null` quand la matrice refuse le profil, et
+    // jette quand le magasin tombe. Les trois gestes de la couche document
+    // ignoraient les deux : le toast de succes partait quand MEME, et la
+    // chute devenait une promesse non tenue sans un mot dans la console.
+    // Le voisin `standSetzen` fait deja le geste honnete — c'est le meme,
+    // avec les memes deux clefs deja traduites dans les cinq langues.
+    if (!await schichtSetzen(d.id, { geloescht: true })) return;
     toast && toast(tt("Aus dem Datencenter entfernt — Daten der App unverändert."));
   };
   const wiederherstellen = async (d) => {
-    await dz.dokumentSetzen(d.id, { geloescht: false }, akteur);
+    if (!await schichtSetzen(d.id, { geloescht: false })) return;   // S102-6
     toast && toast(tt("Wiederhergestellt"));
   };
   // ------------------------------------------------------------
@@ -341,12 +355,32 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
       toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err");
     }
   };
+  // S102-6 : l'ecriture de la couche document, DITE. Rend true quand elle a
+  // vraiment eu lieu ; sur refus ou sur chute, repeint l'ecran sur l'etat REEL
+  // et nomme le motif. Meme forme que `standSetzen` juste au-dessus.
+  const schichtSetzen = async (id, patch) => {
+    try {
+      const r = await dz.dokumentSetzen(id, patch, akteur);
+      if (!r) {
+        dz.refresh();
+        toast && toast(`${tt("Speichern fehlgeschlagen")} — ${tt("Keine Berechtigung")}`, "warn");
+        return false;
+      }
+      return true;
+    } catch (e) {
+      dz.refresh();
+      toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err");
+      return false;
+    }
+  };
   const bearbeitenSpeichern = async () => {
-    await dz.dokumentSetzen(bearbeiten.id, { name: bearbeiten.name, kategorie: bearbeiten.kategorie }, akteur);
+    // S102-6 : le refus garde la boite OUVERTE — fermer sur un refus ferait
+    // croire que le nom est change.
+    if (!await schichtSetzen(bearbeiten.id, { name: bearbeiten.name, kategorie: bearbeiten.kategorie })) return;
     setBearbeiten(null);
     toast && toast(tt("Gespeichert — nur im Datencenter, die App-Daten bleiben unverändert."));
   };
-
+  const fondBearbVerlassen = () => { const u = (bearbeiten && bearbeiten.urspruenglich) || {}; if (String(bearbeiten.name) !== String(u.name) || String(bearbeiten.kategorie) !== String(u.kategorie)) { setFondFehler(tt(FOND_OFFEN)); toast && toast(tt(FOND_OFFEN), "err"); return; } setBearbeiten(null); };   // n°83 : l'écrit reste, le toast alerte
   // Réordonner les catégories : monter/descendre (persisté).
   const verschieben = (id, delta) => {
     const i = reihenfolge.indexOf(id);
@@ -559,11 +593,16 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
           {!dz.laedt && !zeilen.length &&
             <div className="empty vw-leer">
               <span className="empty-ic">🗄</span>
-              {!dz.alle.length ? tt("Noch keine Dokumente vorhanden.")
+              {/* 16.10.2026 · BUGS-947, famille S103-7 — le COMPTE aussi passe
+                  par le voile. « Ganzes Haus » ouvre `nurSichtbareKategorien`
+                  (n°468) : annoncer `alle.length` promettait des pieces de
+                  paie et de sante que le clic ne rendait pas, et ce seul
+                  chiffre disait deja qu'elles existent. */}
+              {!dz.alleSichtbar.length ? tt("Noch keine Dokumente vorhanden.")
                 : !dz.meine.length ? (
                   <>{tt("In deinem Bereich liegt nichts.")}{" "}
                     <button className="btn-ghost sm" onClick={() => dz.setNurMeine(false)}>
-                      🗄 {tt("Ganzes Haus zeigen")} ({dz.alle.length})</button></>
+                      🗄 {tt("Ganzes Haus zeigen")} ({dz.alleSichtbar.length})</button></>
                 ) : tt("Kein Dokument passt zur Suche.")}</div>}
 
           {/* 04.09.2026 (ronde responsive) — SEPT COLONNES NE TIENNENT PAS
@@ -588,7 +627,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                 {zeilen.map((d) => (
                   <tr key={d.id} data-anker={"datencenter.dokument." + d.id}>
                     <td data-l={tt("Kategorie")}><span className="wchip">{katMeta(d.kategorie).ic} {tt(katMeta(d.kategorie).label)}</span></td>
-                    <td className="b" data-l={tt("Dokument")}>{d.name}
+                    <td className="b" data-l={tt("Dokument")}>{dokName(d.name)}
                       {" "}
                       {d.bearbeitet && <span className="wchip blue">{tt("bearbeitet")}</span>}
                       {d.zuordnungHerkunft && <div className="fns">{tt("Zugeordnet von")} {d.zuordnungHerkunft}</div>}
@@ -598,9 +637,17 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                           {tt("Gefunden über")}: {fundGruende.get(String(d.id)).map((g) => `${g.wort} → ${tt(FUND_FELD_LABEL[g.feld] || g.feld)}`).join(" · ")}</div>}</td>
                     <td data-l={tt("Zuordnung")}>{d.bezug || "—"}</td>
                     <td data-l={tt("Datum")}>{datumLabel(d.datum)}</td>
-                    <td data-l={tt("Von")}>{d.wer || "—"}</td>
+                    <td data-l={tt("Von")}>{werWort(d.wer)}</td>
                     <td className="no-print" data-l={tt("Stand")}>
+                      {/* 16.10.2026 · BUGS-947 S102-7 — LA CORBEILLE AVAIT
+                          ENCORE SON MENU. Les lignes du Papierkorb portent le
+                          MEME balisage que les lignes vivantes : on pouvait y
+                          changer le Stand d'une piece RETIREE du centre. Rien
+                          de grave n'etait ecrit (la couche de suivi seule),
+                          mais un controle pose sur une piece absente est un
+                          controle qui ne veut rien dire. */}
                       <JosanWahl className="inp sm" data-anker={"datencenter.stand." + d.id} value={d.bearbStatus || "neu"}
+                        disabled={!!dz.papierkorb}
                         onChange={(e) => standSetzen(d, e.target.value)}>
                         {BEARB_STATUS.map((st) =>
                           <option key={st} value={st}>{bearbMeta(st).ic + " " + tt(bearbMeta(st).label)}</option>)}
@@ -655,7 +702,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                           <button className="linkbtn" data-testid={"pruefen-" + d.id}
                             onClick={() => setPruefen(d)}>🔍 {tt("Prüfen")}</button>
                           {" "}
-                          <button className="linkbtn" onClick={() => setBearbeiten({ id: d.id, name: d.name, kategorie: d.kategorie })}>✎ {tt("Bearbeiten")}</button>
+                          <button className="linkbtn" onClick={() => setBearbeiten({ id: d.id, name: d.name, kategorie: d.kategorie, urspruenglich: { name: d.name, kategorie: d.kategorie } })}>✎ {tt("Bearbeiten")}</button>
                           {" "}
                           <button className="linkbtn del" onClick={() => entfernen(d)}>🗑</button>
                           {(d.bearbStatus === "archiviert" || d.bearbStatus === "geloescht") && <>
@@ -696,7 +743,14 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
           montrer un stand périmé après une écriture d'un collègue. */}
       {pruefen &&
         <DokumentPruefDialog
-          dok={dz.sichtbar.find((x) => x.id === pruefen.id) || pruefen}
+          /* 16.10.2026 · BUGS-947 S102-8 — `dz.sichtbar` est filtre par la
+             sous-chaine du champ de recherche. Une piece trouvee par le
+             TEXTE seul (WORTLAUT 455 : `zeilen` part de `sichtbarOhneSuche`)
+             n'y est pas, et la boite retombait sur l'instantane `pruefen`,
+             fige au moment du clic : la note et le Stand changes juste avant
+             n'y paraissaient pas. `dz.meine` est la liste du DROIT, sans le
+             filtre de recherche — le voile de n°468 y tient (hooks.js). */
+          dok={dz.meine.find((x) => x.id === pruefen.id) || pruefen}
           akteur={akteur}
           onStand={(id, st, wer, notiz) => dz.bearbStatusSetzen(id, st, wer, notiz)}
           onAnfordern={(d, wer, notiz) => dz.unterlageAnfordern(d, wer, notiz)}
@@ -721,7 +775,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                     <td data-l={tt("Datum")}>{p.ts ? new Date(p.ts).toLocaleString(activeLocale(),
                       { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—"}</td>
                     <td className="b" data-l={tt("Baustelle(n)")}>{(p.baustellen && p.baustellen.length ? p.baustellen : [p.baustelle]).filter(Boolean).join(", ") || "—"}</td>
-                    <td data-l={tt("Wer")}>{p.wer || "—"}</td>
+                    <td data-l={tt("Wer")}>{werWort(p.wer)}</td>
                     <td data-l={tt("Grund")}>{p.grund || "—"}</td>
                     <td className="r tnum" data-l={tt("Kästen")}>{p.kaesten ?? "—"}</td>
                     <td className="r tnum" data-l={tt("Bereiche")}>{p.bereiche ?? "—"}</td>
@@ -735,7 +789,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
 
       {/* VISIONNER — aperçu à l'écran (Wortlaut 22) */}
       {ansicht &&
-        <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && setAnsicht(null)}>
+        <div className="modal-bg" onMouseDown={(e) => { fondAnsicht.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondAnsicht.current = fondAnsicht.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondAnsicht.current && e.target === e.currentTarget) setAnsicht(null); }}>
           <div className="modal gross">
             <div className="modal-h">
               <span className="antrag-ic blau">👁</span>
@@ -777,7 +831,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
 
       {/* MODIFIER — nom et catégorie, DANS LE CENTRE uniquement */}
       {bearbeiten &&
-        <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && setBearbeiten(null)}>
+        <div className="modal-bg" onMouseDown={(e) => { fondBearb.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondBearb.current = fondBearb.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondBearb.current && e.target === e.currentTarget) fondBearbVerlassen(); }}>
           <div className="modal">
             <div className="modal-h">
               <span className="antrag-ic blau">✎</span>
@@ -792,7 +846,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                 <JosanWahl className="inp" value={bearbeiten.kategorie}
                   onChange={(e) => setBearbeiten({ ...bearbeiten, kategorie: e.target.value })}>
                   {KATEGORIEN.map((k) => <option key={k.id} value={k.id}>{k.ic} {tt(k.label)}</option>)}
-                </JosanWahl></label>
+                </JosanWahl></label>{fondFehler && <div className="hint rot dz-form-fehler">✕ {fondFehler}</div>}
               <div className="hint" style={{ marginTop: 8 }}>
                 {tt("Gilt nur im Datencenter: das Originaldokument, seine Akte und alle Daten der App bleiben unverändert.")}</div>
               <div className="m-actions">
@@ -807,3 +861,41 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
 }
 
 export { KATEGORIEN };
+
+// ============================================================
+//  SIM5 · X16-LANG (21.10.2026) — L'ECRAN DEMANDE LA TRADUCTION.
+//
+//  Mesure d'origine : `ist/formes-X16.json` sur `origin/sim5/mesure-s5`,
+//  niveau BROWSER_STAGING, ecran `datencenter`, sous p-rolle-unterkunft et
+//  p-rolle-fahrgemeinschaft, en fr, en, tr, pl et ro. Deux colonnes du
+//  tableau peignaient un MOT DE LA MAISON tel quel :
+//    · « Von » rendait `d.wer` brut — « Lohnbuchhaltung », « Einsatzleitung »,
+//      « LN-Management » restaient allemands alors que le dictionnaire porte
+//      les trois (ABW-X16-LANG-01/-04/-07/-10/-13 : « le mot est possede et
+//      jamais demande ») ;
+//    · « Dokument » rendait `d.name` brut, donc aussi le nom que le centre
+//      pose lui-meme faute de nom de fichier (ABW-X16-LANG-02/-05/-08/-11/-14).
+//
+//  CE QUI N'EST PAS TRADUIT, ET POURQUOI. Ces deux champs portent tantot une
+//  DONNEE (le nom d'une personne, le nom d'un fichier depose), tantot un MOT
+//  DE LA MAISON. Un `tt` pose sur toute la valeur traduirait un fichier
+//  nomme « Rechnung » et une personne qui s'appellerait comme un profil : on
+//  ne traduit donc que ce qui EST un mot de la maison, et la table le dit —
+//  `DROLE_LABEL` pour les profils, `istAutoName` (logic.js) pour les noms
+//  que le centre pose. Tout le reste sort tel qu'il est entre.
+// ============================================================
+//  SIM5 · ABW-X16-LANG-01/04/07/10/13 (22.10.2026, O4) — CETTE LOI A DEMENAGE
+//  dans `../hausWorte.js`, sans un mot de change (`werWort`, `ROLLEN_WORTE`).
+//  Elle etait juste, et elle n'etait appelee qu'ICI : trois autres ecrans
+//  d'O4 peignaient le meme genre de valeur a cru, et un profil y restait en
+//  allemand pour cinq sixiemes de la maison. Partagee, un profil ajoute
+//  demain se traduit PARTOUT ou nulle part — deux copies de la meme loi en
+//  auraient fait une de trop. `dokName` reste ici : elle juge un nom que le
+//  CENTRE pose (`istAutoName`, logic.js), ce qui est propre a cet ecran.
+
+/** Le nom d'une piece : celui du fichier sort tel quel, celui que le centre
+ *  a pose faute de fichier nomme est un mot de la maison. */
+function dokName(n) {
+  const s = String(n == null ? "" : n).trim();
+  return istAutoName(s) ? tt(s) : n;
+}

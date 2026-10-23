@@ -52,8 +52,9 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../storage.js";
 import { torWache } from "../torwache.js";
-import { logEreignis, akteurPerson, verlaufAkteur } from "../verlauf.js";
+import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf.js";
 import { clean } from "../format.js";
+import { berlinTag } from "../dates.js";
 import { DROLE_LABEL, darfSchreiben } from "../roles.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
 
@@ -111,6 +112,17 @@ export const NK_REFUS = {
   wirksamkeit_fehlgeschlagen: "Die geprüfte Maßnahme war nicht wirksam: das Dossier bleibt offen, bis eine neue Maßnahme wirkt.",
   schon_geschlossen: "Dieses Dossier ist bereits geschlossen.",
   ohne_grund: "Ohne Grund: warum wird das Dossier wieder geöffnet?",
+  // S040-2 (BUGS-947) : `wirksamkeitPruefen` rendait `ohne_wesentlich` quand
+  //  l avis d efficacite manquait. L utilisateur lisait alors une phrase sur la
+  //  question « wesentlich » de l Auftraggeber, qui n a rien a voir avec le geste
+  //  qu il vient de faire. Deux questions, deux refus.
+  //  LE LIBELLE EST UN LIBELLE EXISTANT, deja traduit dans les cinq langues
+  //  (garde `i18n.logik`) : les cles neuves de `src/i18n.auto.js` appartiennent
+  //  au lot L02. La phrase plus longue qu on aurait voulue
+  //  (« Es fehlt die Angabe, ob die Maßnahme wirksam war. ») est signalee dans
+  //  le rapport du lot. Ce qui compte pour S040-2 est tenu : le refus ne parle
+  //  plus de la question « wesentlich » de l Auftraggeber.
+  ohne_wirksam: "Wirksamkeit nicht geprüft",
   //  01.10.2026 · QM2 — LE REFUS DE DROIT PREND LA MÊME FORME QUE LES AUTRES.
   //  Sans lui, la garde du dépôt LÈVE une exception pendant que les vingt et
   //  un refus ci-dessus se RENDENT : l'écran aurait eu deux manières de
@@ -189,11 +201,43 @@ const txt = (v) => clean(v);
 const liste = (v) => (Array.isArray(v) ? v : []);
 const jaNein = (v) => (v === true ? true : v === false ? false : null);
 
+// ------------------------------------------------------------
+//  JOSAN-V2-R10 (BUGS-947) — UNE VERIFICATION RATEE NE SE PERIMAIT JAMAIS.
+//
+//  `wirksamkeitPruefen` peut dire NON, et c est voulu : un controle qui ne
+//  pourrait que confirmer ne serait pas un controle. Mais le NON restait au
+//  dossier pour toujours. Une mesure NEUVE declaree faite apres lui ne
+//  changeait rien : `nkStatus` rendait « wirksamkeit_fehlgeschlagen » a vie, et
+//  `wirksamkeitOffen` exige `!n.wirksamkeit` — la correction fraiche
+//  n apparaissait donc dans AUCUNE file. Personne n etait prevenu qu une
+//  seconde verification etait due, et `schliessen` refusait pour toujours.
+//
+//  CE QUI PERIME LE CONTROLE, et c est volontairement etroit : une mesure
+//  VIVANTE (non retiree) declaree faite APRES la date du controle. Le controle
+//  reste au dossier avec sa date, son auteur et sa preuve — il ne s efface
+//  pas, il cesse seulement de decrire l etat present. Un controle sans date ne
+//  se compare a rien : il reste tel quel.
+// ------------------------------------------------------------
+/** La verification d'efficacite au dossier est-elle PERIMEE ? */
+export function nkWirksamkeitVeraltet(n) {
+  if (!n || typeof n !== "object") return false;
+  const w = n.wirksamkeit;
+  if (!w || w.wirksam === true) return false;
+  const am = txt(w.am);
+  if (!am) return false;
+  return liste(n.massnahmen).some((m) => m && m.gemeldetAm && !m.zurueckgezogenAm
+    && txt(m.gemeldetAm) > am);
+}
+
 /** Le statut DÉRIVÉ d'un dossier. Il se lit, il ne se pose pas. */
 export function nkStatus(n) {
   if (!n || typeof n !== "object") return null;
   if (n.abschluss) return "geschlossen";
-  if (n.wirksamkeit) return n.wirksamkeit.wirksam === true ? "wirksamkeit_geprueft" : "wirksamkeit_fehlgeschlagen";
+  // R10 : une verification perimee ne tient plus le statut — le dossier
+  // retombe a « korrektur_gemeldet », donc a l etape qui attend un controle.
+  if (n.wirksamkeit && !nkWirksamkeitVeraltet(n)) {
+    return n.wirksamkeit.wirksam === true ? "wirksamkeit_geprueft" : "wirksamkeit_fehlgeschlagen";
+  }
   const massnahmen = liste(n.massnahmen);
   if (massnahmen.some((m) => m && m.gemeldetAm && !m.zurueckgezogenAm)) return "korrektur_gemeldet";
   // Une mesure RETIRÉE ne tient plus le dossier : si toutes le sont, il
@@ -215,7 +259,8 @@ export function nkFehlendeSchritte(n) {
   else if (liste(n.ursache.warum).length < 5) fehlt.push("ursache_unvollstaendig");
   if (!liste(n.massnahmen).some((m) => m && !m.zurueckgezogenAm)) fehlt.push("massnahmen");
   else if (!liste(n.massnahmen).some((m) => m && m.gemeldetAm && !m.zurueckgezogenAm)) fehlt.push("korrektur");
-  if (!n.wirksamkeit) fehlt.push("wirksamkeit");
+  // R10 : une verification perimee manque autant qu une verification absente.
+  if (!n.wirksamkeit || nkWirksamkeitVeraltet(n)) fehlt.push("wirksamkeit");
   if (!n.abschluss) fehlt.push("abschluss");
   return fehlt;
 }
@@ -238,7 +283,11 @@ export function nkFehlendeSchritte(n) {
  */
 export function nkOffeneSchritte(alle, { jetzt = null } = {}) {
   if (!Array.isArray(alle)) return null;
-  const heute = clean(jetzt || new Date().toISOString()).slice(0, 10);
+  // S039-7 (BUGS-947) : le jour se prenait par une tranche de la chaine ISO,
+  //  donc le jour UTC. Entre 00:00 et 02:00 a Berlin, c etait encore la veille :
+  //  une echeance d hier n etait pas en retard, et la file se taisait. Le jour
+  //  de l entreprise est celui de Berlin — `berlinTag`, la porte de la maison.
+  const heute = berlinTag(jetzt || new Date()) || clean(jetzt || "").slice(0, 10);
   const wirksamkeitOffen = [];
   const fristUeberschritten = [];
   for (const n of alle) {
@@ -247,7 +296,9 @@ export function nkOffeneSchritte(alle, { jetzt = null } = {}) {
     // Une efficacité déjà confirmée ne demande plus rien ; une efficacité
     // vérifiée NON EFFICACE, si : le dossier attend une mesure qui agit.
     if (n.wirksamkeit && n.wirksamkeit.wirksam === true) continue;
-    if (!n.wirksamkeit && massnahmen.some((m) => m.gemeldetAm)) {
+    // R10 : une verification perimee rouvre la question — sinon une correction
+    // declaree apres un NON n attendait plus personne.
+    if ((!n.wirksamkeit || nkWirksamkeitVeraltet(n)) && massnahmen.some((m) => m.gemeldetAm)) {
       wirksamkeitOffen.push({ id: n.id, titel: clean(n.titel), ziel: n.ziel || null });
     }
     for (const m of massnahmen) {
@@ -352,8 +403,13 @@ export function nkFuerProbe(alle, { ziel = null, zeitraum = null } = {}) {
     .filter((n) => {
       if (!n) return false;
       if (art && id && !(n.ziel && n.ziel.art === art && n.ziel.id === id)) return false;
-      if (zeitraum && zeitraum.von && txt(n.erfasstAm).slice(0, 10) < zeitraum.von) return false;
-      if (zeitraum && zeitraum.bis && txt(n.erfasstAm).slice(0, 10) > zeitraum.bis) return false;
+      // S039-7 : le jour de la saisie est celui de BERLIN. Une NK saisie a
+      //  00:30 a Berlin porte un `erfasstAm` dont la tranche UTC dit la veille :
+      //  elle tombait dans la periode d avant, et l Audit-Probe d un mois
+      //  comptait un ecart du mois precedent (ou perdait le sien).
+      const tag = berlinTag(n.erfasstAm) || txt(n.erfasstAm).slice(0, 10);
+      if (zeitraum && zeitraum.von && tag < zeitraum.von) return false;
+      if (zeitraum && zeitraum.bis && tag > zeitraum.bis) return false;
       return true;
     })
     .map((n) => ({
@@ -381,7 +437,7 @@ function handelnde(von, drole) {
 
 /** Trace : un journal muet ne fait jamais échouer l'acte, mais il se plaint. */
 async function spure(e) {
-  try { await logEreignis({ domaene: "audit", ...e }); }
+  try { const lauf = logEreignis({ domaene: "audit", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[nichtkonformitaet] Verlauf", err); }
 }
 
@@ -607,6 +663,11 @@ const _nkRoh = {
     if (!clean(grund)) return nkRefus("ohne_ruecknahmegrund");
     const mid = txt(massnahmeId);
     return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+      // S040-1 (BUGS-947) : un dossier CLOS se laissait encore amputer de sa
+      //  mesure, et `nkStatus` continuait de dire « geschlossen » parce qu il ne
+      //  regarde que `abschluss`. Ce qui est clos se rouvre d abord
+      //  (`wiedereroeffnen`, avec son motif), puis se corrige.
+      if (n.abschluss) return { refus: nkRefus("schon_geschlossen").refus };
       const m = liste(n.massnahmen).find((x) => x && x.id === mid);
       if (!m) return { refus: nkRefus("massnahme_unbekannt").refus };
       if (m.zurueckgezogenAm) return { refus: nkRefus("schon_zurueckgezogen").refus };
@@ -632,6 +693,8 @@ const _nkRoh = {
   async korrekturMelden({ id, massnahmeId, text = "", von = null, drole = null, jetzt = null } = {}) {
     const mid = txt(massnahmeId);
     return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+      // S040-1 : une correction ne se declare pas sur un dossier clos.
+      if (n.abschluss) return { refus: nkRefus("schon_geschlossen").refus };
       const m = liste(n.massnahmen).find((x) => x && x.id === mid);
       if (!m) return { refus: nkRefus("massnahme_unbekannt").refus };
       if (m.zurueckgezogenAm) return { refus: nkRefus("schon_zurueckgezogen").refus };
@@ -679,9 +742,13 @@ const _nkRoh = {
    *  contrôle. On ne vérifie que ce qui a été déclaré fait. */
   async wirksamkeitPruefen({ id, wirksam, nachweis = "", text = "", von = null, drole = null, jetzt = null } = {}) {
     const w = jaNein(wirksam);
-    if (w === null) return nkRefus("ohne_wesentlich");
+    if (w === null) return nkRefus("ohne_wirksam");   // S040-2 : pas « wesentlich »
     if (!txt(nachweis)) return nkRefus("ohne_nachweis");
     return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+      // S040-1 : un dossier clos ne recoit plus de verdict d efficacite — sinon
+      //  on pouvait poser `wirksam: false` sur un dossier que `nkStatus`
+      //  continuait d annoncer « geschlossen ».
+      if (n.abschluss) return { refus: nkRefus("schon_geschlossen").refus };
       const massnahmen = liste(n.massnahmen).filter((m) => m && !m.zurueckgezogenAm);
       if (!massnahmen.length) return { refus: nkRefus("ohne_massnahme").refus };
       const gemeldet = massnahmen.filter((m) => m && m.gemeldetAm && !m.zurueckgezogenAm);
@@ -707,7 +774,11 @@ const _nkRoh = {
         },
         art: w ? "wirksam" : "nicht_wirksam", rolleDesAktes: rolle,
         meldung: {
-          id: `nk-wirksam:${n.id}`, typ: "nichtkonformitaet",
+          // S040-3 (BUGS-947) : l identifiant etait fixe par dossier. Un SECOND
+          //  controle au meme verdict et au meme texte etait donc « inchange »
+          //  pour `meldungUnveraendert` : l ancienne entree restait, avec son etat
+          //  « deja lu », et le nouvel echec ne se signalait pas comme neuf.
+          id: `nk-wirksam:${n.id}:${am}`, typ: "nichtkonformitaet",
           prioritaet: w ? "info" : "wichtig",
           titel: w ? "Wirksamkeit bestätigt" : "Maßnahme nicht wirksam",
           text: `${n.titel}${selbst ? " · von derselben Person geprüft, die die Korrektur gemeldet hat" : ""}`,
@@ -828,7 +899,10 @@ const _nkRoh = {
   async schliessen({ id, text = "", von = null, drole = null, jetzt = null } = {}) {
     return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
       if (n.abschluss) return { refus: nkRefus("schon_geschlossen").refus };
-      if (!n.wirksamkeit) return { refus: nkRefus("wirksamkeit_offen").refus };
+      // R10 : une verification perimee (une mesure declaree faite APRES un NON)
+      //  ne vaut pas verification — le dossier attend la suivante, et le refus le
+      //  dit avec le mot juste (« offen », non « fehlgeschlagen »).
+      if (!n.wirksamkeit || nkWirksamkeitVeraltet(n)) return { refus: nkRefus("wirksamkeit_offen").refus };
       if (n.wirksamkeit.wirksam !== true) return { refus: nkRefus("wirksamkeit_fehlgeschlagen").refus };
       return {
         neu: { ...n, abschluss: { am, von: person, text: txt(text) || null } },
@@ -844,8 +918,21 @@ const _nkRoh = {
     if (!clean(grund)) return nkRefus("ohne_grund");
     return aendern(id, von, drole, jetzt, (n, person, rolle) => {
       if (!n.abschluss) return { refus: nkRefus("unbekannt").refus };
+      // ------------------------------------------------------------
+      //  JOSAN-V2-R09 (BUGS-947) — ROUVRIR N ANNULAIT QUE LE CHAMP `abschluss`.
+      //  La cloture n est possible QUE sur une efficacite verifiee ET confirmee
+      //  (`schliessen`). En ne rendant que `abschluss: null`, la reouverture
+      //  laissait `wirksamkeit { wirksam: true }` debout : le dossier rouvert se
+      //  refermait aussitot, sans AUCUN controle neuf. Et il etait invisible dans
+      //  la file (`nkOffeneSchritte` saute `wirksam === true`) comme a
+      //  l Audit-Probe, qui le declarait « wirksamkeitGeprueft ». Une reouverture
+      //  annule donc tout ce que la cloture supposait pose : le dossier retombe a
+      //  « korrektur_gemeldet » et attend une nouvelle verification.
+      //  RIEN N EST PERDU : le controle d avant reste dans la trace du Verlauf
+      //  (`nichtkonformitaet_wirksam`), avec sa date, son auteur et sa preuve.
+      // ------------------------------------------------------------
       return {
-        neu: { ...n, abschluss: null },
+        neu: { ...n, abschluss: null, wirksamkeit: null },
         spur: { aktion: "nichtkonformitaet_wiedereroeffnet", vorher: "geschlossen", nachher: "offen", grund: txt(grund) },
         art: "wiedereroeffnet", rolleDesAktes: rolle,
       };
@@ -922,6 +1009,22 @@ export const nichtkonformitaetenRepository = seriellesRepository(NK_KEY, _nkRoh,
         // domaine de ceux qui signalent (tous), et le prédicat
         // `darfErklaerungAbgeben` dans la porte ne laisse passer qu'ELLE.
         erklaerungAbgeben: "nichtkonformitaet_melden",
+        // 18.10.2026 · train 4 — LA GARDE IGNORAIT ENCORE LE TROISIÈME
+        // DOMAINE. QM2 (01.10) a appris à cette garde `_melden` et
+        // `_abschluss` ; `nichtkonformitaet_massnahme` (« Maßnahmen …
+        // erfassen & melden », master/chefin/teamleiter/qm/einsatzleiter)
+        // restait ignoré : la mesure immédiate d'un Einsatzleiter sur son
+        // chantier — le cas même pour lequel la liste le nomme — était
+        // refusée au domaine « évaluer », réservé au QM (mesuré par la course
+        // 5, geste B03 du 15.12). Les quatre portes de MESURE s'y rangent :
+        // la saisie, son retrait (le Rückweg vit sous le droit de son aller)
+        // et le signalement de la correction faite. AUCUN droit neuf : la
+        // liste existe depuis QM2, la garde cesse de l'ignorer — le même
+        // geste exactement.
+        sofortmassnahme: "nichtkonformitaet_massnahme",
+        massnahmeHinzufuegen: "nichtkonformitaet_massnahme",
+        massnahmeZurueckziehen: "nichtkonformitaet_massnahme",
+        korrekturMelden: "nichtkonformitaet_massnahme",
         schliessen: "nichtkonformitaet_abschluss",
         wiedereroeffnen: "nichtkonformitaet_abschluss",
       },

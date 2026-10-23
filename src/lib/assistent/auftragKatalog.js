@@ -230,9 +230,17 @@ export function zuAuftrag(lesart, opt = {}) {
   const tueren = Array.isArray(opt.tueren) ? opt.tueren : TUEREN_VORHANDEN;
   if (!l.verb) return { auftrag: null, fehlt: ["verb"] };
 
+  //  BUGS-947/S033-3 — « IL ME MANQUE UNE PERSONNE » SE DISAIT « JE NE
+  //  COMPRENDS PAS ». La recherche exigeait déjà tous les champs de `braucht`,
+  //  si bien que la boucle d'en dessous ne pouvait JAMAIS en nommer un :
+  //  « frage_an » sans personne ne trouvait aucun ordre et rendait
+  //  `fehlt: ["auftrag"]` — l'assistant disait ne pas avoir reconnu la demande
+  //  au lieu de demander le nom qui lui manquait. L'ordre se reconnaît par son
+  //  VERBE et son OBJET ; ce qui lui manque se dit ensuite, champ par champ.
+  //  (Un seul ordre du catalogue porte un `braucht`, et son verbe n'est partagé
+  //  avec aucun autre : la reconnaissance ne devient donc pas ambiguë.)
   const treffer = ORDNUNG.find((o) => o.verben.includes(l.verb)
-    && (!o.objekte || o.objekte.includes(l.objekt))
-    && (!o.braucht || o.braucht.every((f) => l[f])));
+    && (!o.objekte || o.objekte.includes(l.objekt)));
   if (!treffer) return { auftrag: null, fehlt: ["auftrag"] };
 
   const fehlt = [];

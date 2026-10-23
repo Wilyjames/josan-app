@@ -364,3 +364,34 @@ export function offeneAbwesenheiten(personen = []) {
     .map((p) => ({ name: clean(p.name) || "—", pi: p.pi ?? null,
       grund: clean(p.grund) || "" }));
 }
+
+// ============================================================
+//  16.10.2026 · BUGS-947 S119-4 — UNE IST-ZEIT EST UNE HEURE, OU ELLE N'EST
+//  PAS.
+//
+//  Le champ des Ist-Zeiten de la Präsenz-Kontrolle est libre, et ce qu'on y
+//  tape partait tel quel dans `state:ist` avec `st: "ok"` — « abc », « 7 »,
+//  ou une case qu'on vient de vider. Or une Ist-Zeit CONFIRMÉE est exactement
+//  ce que le Lohn paiera (DurchfuehrungBoard, famille 08) : la paie héritait
+//  donc d'un mot, et `istAbweichung` n'en tirait aucune minute — un écart
+//  silencieusement nul.
+//
+//  La règle vit ICI, en logique pure, et pas dans le JSX : l'écran n'est pas
+//  la seule porte de `state:ist` (le SAKRA écrit aussi), et un banc doit
+//  pouvoir l'épingler sans rendre l'écran.
+//
+//  Elle accepte CE QUE `splitUhrzeit` accepte du plan — deux points ou un
+//  point, une ou deux décimales d'heure — et rend la MÊME forme que lui,
+//  « HH:MM », pour que les deux côtés d'une comparaison d'heures ne puissent
+//  plus différer par leur seule écriture (c'est le défaut S119-1, à côté).
+//  Rend `null` pour tout le reste, « » compris : ne rien savoir n'est pas
+//  « zéro heure ».
+// ============================================================
+export function normierteIstZeit(x) {
+  const roh = String(x == null ? "" : x).trim();
+  const m = /^(\d{1,2})[:.](\d{2})$/.exec(roh);
+  if (!m) return null;
+  const h = Number(m[1]), min = Number(m[2]);
+  if (h > 23 || min > 59) return null;
+  return `${String(h).padStart(2, "0")}:${m[2]}`;
+}
