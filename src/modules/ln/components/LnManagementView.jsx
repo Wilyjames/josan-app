@@ -23,7 +23,12 @@ import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { C } from "../../../styles.js";
 // `isoDay` (BUGS-947 S154-5) : retrouver l'index du jour d'une période stockée.
 import { DAYS_S, dateLabel, isoDay } from "../../../lib/dates.js";
-import { getFile, downloadDataUrl } from "../../../lib/files.js";
+// 23.10.2026 · Wortlaut de Wilfrid — le bouton disait `öffnen` et TELECHARGEAIT.
+// Or ce clic-la GARDE la decision qui met une journee de travail en paiement :
+// « le juger sur la premiere page n est pas le juger » (commentaire de `oeffnen`
+// ci-dessous). Il ouvre desormais une vue.
+import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { euroOderStrich } from "../../../lib/format.js";
 import { LN_STATUS_META, quelleMeta, lnFehltGesamt, lnRecAkzeptiert } from "../logic.js";
 import {
@@ -109,6 +114,9 @@ function ContactActions({ tel, mail }) {
 }
 
 export default function LnManagementView(props) {
+  //  Les hooks se declarent AVANT le premier `return` conditionnel de l ecran
+  //  (« Keine Woche vorhanden »), et dans le meme ordre a chaque rendu.
+  const ansicht = useDateiAnsicht({ toast: props.toast });
   const { data, week, wi, updateWeek, lnState = {}, setLnState, msgs, setMsgs, toast,
     akteur = "LN-Management", klassisch, rechnreg = null, drole, lnZiel = null,
     // 30.09.2026 · E3 (update 11, Wortlaut 219) — L'ÉCRAN DU LN-DOSSIER, PASSÉ
@@ -348,9 +356,10 @@ export default function LnManagementView(props) {
     const datei = d || e;
     if (!datei || !datei.fileId) return;
     geoeffnet.current.add(datei.fileId); bump((x) => x + 1);
-    const f = await getFile(datei.fileId);
-    if (!f) return toast && toast(tt("Datei nicht gefunden (evtl. gelöscht)"), "err");
-    downloadDataUrl(datei.fname || "Leistungsnachweis", f.data);
+    //  La marque « lu » reste POSEE AVANT la lecture : c est elle qui debloque
+    //  `mussOeffnen` (n°209), et une piece disparue ne doit pas geler la
+    //  decision — le hook le dit a l ecran, la garde ne se referme pas.
+    await ansicht.oeffnen(datei.fileId, datei.fname || tt("Leistungsnachweis"));
   };
   const ungelesen = (e) => ungeleseneDateien(e, geoeffnet.current);
   const mussOeffnen = (e) => entscheidungGesperrt(e, geoeffnet.current);
@@ -1118,6 +1127,8 @@ export default function LnManagementView(props) {
 
   return (
     <div className="ln-mgmt" data-anker="ln">
+      {ansicht.datei &&
+        <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
       {/* Input caché — upload direct d'un LN par le LN-Manager (source c, §92) */}
       <input ref={fileInput} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={onFilePicked} />
 
@@ -1471,11 +1482,8 @@ export default function LnManagementView(props) {
                     JavaScript, donc « 7.35 € » au point là où toute la maison
                     écrit « 7,35 € » (c'est le n°90, sur un montant cette fois). */}
                 <span className="grow fns">{tt("Beleg")} {euroOderStrich(b.belegBetrag)} · {tt(b.status)}</span>
-                <button className="linkbtn" onClick={async () => {
-                  const f = await getFile(b.dateiId);
-                  if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
-                  downloadDataUrl("Tankbeleg", f.data);
-                }}>⬇ {tt("öffnen")}</button>
+                <button className="linkbtn"
+                  onClick={() => ansicht.oeffnen(b.dateiId, tt("Tankbeleg"))}>👁 {tt("öffnen")}</button>
                 <button className="linkbtn del" onClick={() => mgmt.tankbelegDateiLoeschen(b)} data-anker="ln.ln-management.tankbeleg-datei-loeschen" data-ln-management-key={b.belegId}>🗑 {tt("löschen")}</button>
               </div>))
             : <div className="empty">{tt("Keine Tankbelege mit Datei.")}</div>}
@@ -1632,11 +1640,10 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
     }
     setPickFor(null); setNote("");
   };
-  const oeffnen = async (b) => {
-    const f = await getFile(b.dateiId);
-    if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
-    downloadDataUrl("Tankbeleg", f.data);
-  };
+  //  Le Beleg se REGARDE avant d etre attribue a une Baustelle : c est la
+  //  piece sur laquelle l attribution se decide.
+  const ansicht = useDateiAnsicht({ toast });
+  const oeffnen = (b) => ansicht.oeffnen(b.dateiId, tt("Tankbeleg"));
   // n°286, balayage de famille — le MÊME Tankbeleg s'écrivait « 7 € » ici et
   // « 7,00 € » au Baustellen-Postfach. Une autorité de format, pas deux.
   const eur = euroOderStrich;
@@ -1733,7 +1740,7 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
       <div className="ln-card-actions no-print" data-anker="ln.ln-management.tankbeleg-karte" data-ln-management-key={b.belegId}>
         <button className="btn-mini" onClick={() => start(b)}>{b.zugeordnet ? "✎ " + tt("Zuordnung ändern") : "🛠 " + tt("Baustellenkasten zuordnen")}</button>
         {b.zugeordnet && <button className="linkbtn del" onClick={() => mgmt.tankbelegAufheben(b)} data-anker="ln.ln-management.tankbeleg-aufheben" data-ln-management-key={b.belegId}>✕ {tt("Zuordnung aufheben")}</button>}
-        <button className="linkbtn" onClick={() => oeffnen(b)}>⬇ {tt("öffnen")}</button>
+        <button className="linkbtn" onClick={() => oeffnen(b)}>👁 {tt("öffnen")}</button>
         <button className="linkbtn del" onClick={() => mgmt.tankbelegDateiLoeschen(b)} data-anker="ln.ln-management.tankbeleg-datei-loeschen" data-ln-management-key={b.belegId}>🗑 {tt("Datei löschen")}</button>
       </div>
       {PickPanel(b)}
@@ -1779,7 +1786,7 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
                   {b.vorschlagOffen &&
                     <span className="wchip amber">⏳ {tt("Vorschlag — noch nicht freigegeben")}</span>}
                   <button className="linkbtn" onClick={() => start(b)}>✎ {tt("ändern")}</button>
-                  <button className="linkbtn" onClick={() => oeffnen(b)}>⬇ {tt("öffnen")}</button>
+                  <button className="linkbtn" onClick={() => oeffnen(b)}>👁 {tt("öffnen")}</button>
                   {b.vorschlagOffen && darfFreigeben &&
                     <button className="linkbtn" onClick={() => mgmt.tankbelegZuordnungFreigeben(b)} data-anker="ln.ln-management.tankbeleg-zuordnung-freigeben">✓ {tt("freigeben")}</button>}
                   {b.vorschlagOffen && darfFreigeben &&
@@ -1790,5 +1797,7 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
             </div>))}
         </Sec>}
 
+      {ansicht.datei &&
+        <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
     </div>);
 }

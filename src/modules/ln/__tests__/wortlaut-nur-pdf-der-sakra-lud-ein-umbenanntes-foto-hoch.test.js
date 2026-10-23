@@ -59,7 +59,9 @@ const PNG_OCTETS = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0
  *  navigateur DEVINE sur l'extension : c'est tout l'objet du cas ②. */
 const datei = (octets, name, type) => new File([octets], name, { type });
 
-const base64 = (octets) => Buffer.from(octets).toString("base64");
+// `globalThis.Buffer` : la convention du voisin
+// (lib/dokument/__tests__/geraet-liest-la-data-url-sans-reseau).
+const base64 = (octets) => globalThis.Buffer.from(octets).toString("base64");
 const datenUrl = (octets, typ) => `data:${typ};base64,${base64(octets)}`;
 
 beforeEach(() => {

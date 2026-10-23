@@ -36,7 +36,7 @@ import { herkunftText } from "../../../lib/herkunft.js";
 import { dateLabel, isoDay, dayDate, heuteIso, monthKey } from "../../../lib/dates.js";
 import { clean, euro } from "../../../lib/format.js";
 import { allEinsaetze } from "../../../lib/woche.js";
-import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
+import { prepFile, saveFile, getFile } from "../../../lib/files.js";
 import {
   FAHRZEUG_STATUS, statusInfo, tuevInfo, fahrzeugNutzungssperre, effektiverVerbrauch, historieVon,
   // Inventaire 08.08 : existait, testée, jamais appelée.
@@ -70,6 +70,10 @@ import { darfFuhrparkSchreiben } from "../../../lib/roles.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { fzDeepLink } from "../../../lib/qr.js";
 import { druckeQrEtiketten } from "../../../components/QrCode.jsx";
+// 23.10.2026 · Wortlaut de Wilfrid — « tout ce qui est upload dans l app doit
+// pouvoir etre visible etreouvrable..lorsquon clik dessus ». Le geste d ouverture
+// est celui de la maison, une fois : `DateiVorschau` montre, le hook lit et dit.
+import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx";
@@ -1699,17 +1703,10 @@ function EreignisseTab({ fp, toast }) {
     } catch (err) { toast && toast(tt(err.message), "err"); }
     setBusy(false);
   };
-  const anhangOeffnen = async (e) => {
-    if (!e.dateiId) return;
-    // BUGS-947 S134-2 (etendu, hors liste) : les deux sites nommes par l audit
-    // n etaient pas les seuls lecteurs d octet nus de cet ecran. Celui-ci se
-    // taisait DEUX FOIS : au refus du magasin, et quand la piece est absente.
-    try {
-      const f = await getFile(e.dateiId);
-      if (f && f.data) downloadDataUrl(e.fname || f.name || "anhang", f.data);
-      else toast && toast(tt("Datei nicht gefunden"), "err");
-    } catch (err) { toast && toast(tt(err && err.message ? err.message : "Datei nicht gefunden"), "err"); }
-  };
+  //  BUGS-947 S134-2 avait rendu la parole a ce geste (il se taisait au refus
+  //  du magasin ET sur une piece absente) ; il lui manquait encore de MONTRER
+  //  quelque chose. Le hook garde les deux mots et ouvre la piece.
+  const anhangOeffnen = (e) => ansicht.oeffnen(e.dateiId, e.fname || tt("Anhang"));
   // ---- Wortlaut 23.07 : cycle Panne (schätzen → Rechnung an Leitung) ----
   const [schaetzung, setSchaetzung] = useState({});
   // AUDIT 06.08 (JOSAN-P1-038) — la facture de reparation etait ATTACHEE et son
@@ -1717,15 +1714,12 @@ function EreignisseTab({ fp, toast }) {
   // Wortlaut 23.07 (4) dit que le Fuhrpark « soumet la facture au leitung » :
   // une facture qu'on soumet doit pouvoir etre LUE par celui a qui on la
   // soumet. Le bouton ne servait qu'a la remplacer.
-  const [rgVorschau, setRgVorschau] = useState(null);
-  const rechnungOeffnen = async (e) => {
-    // BUGS-947 S134-2 (etendu, hors liste) : quatrieme lecteur d octet nu.
-    try {
-      const f = await getFile(e.rechnungDateiId);
-      if (f && f.data) setRgVorschau({ ...f, name: e.rechnungDateiName || "Rechnung" });
-      else toast && toast(tt("Datei nicht gefunden"), "err");
-    } catch (err) { toast && toast(tt(err && err.message ? err.message : "Datei nicht gefunden"), "err"); }
-  };
+  //  23.10.2026 — LES DEUX PIECES DE CET ECRAN S OUVRENT PAR LE MEME GESTE.
+  //  `rechnungOeffnen` le faisait deja bien, a la main ; `anhangOeffnen`, son
+  //  voisin immediat, TELECHARGEAIT en silence. Le hook porte les deux, et il
+  //  porte aussi le refus du magasin, qui etait recopie ici.
+  const ansicht = useDateiAnsicht({ toast });
+  const rechnungOeffnen = (e) => ansicht.oeffnen(e.rechnungDateiId, e.rechnungDateiName || tt("Rechnung"));
   // BUGS-947 S135-4 — « KOSTEN SCHATZEN » SUR UN CHAMP VIDE. `zahl(undefined)`
   // lisait la chaine « undefined » et rendait NaN ; un champ vide rendait null.
   // Dans les deux cas la panne passait en « geschaetzt » SANS chiffre, et le
@@ -1863,7 +1857,8 @@ function EreignisseTab({ fp, toast }) {
           })}
         </div>
       </div>
-      {rgVorschau && <DateiVorschau file={rgVorschau} onClose={() => setRgVorschau(null)} />}
+      {ansicht.datei &&
+        <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
     </section>
   );
 }

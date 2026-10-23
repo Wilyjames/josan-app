@@ -13204,7 +13204,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     :t==="urlaub"
       ?["chefin","teamleiter","master","lohn"].includes(drole)
       :["chefin","teamleiter","master"].includes(drole);
-  const[seenAU,setSeenAU]=useState(new Set());const nfRegarde=useNachfassRegarde("antrag");/* TRAIN 5 (23.10) : le dernier regard du QM sur chaque Antrag — lu dans state:nachfassen, jamais ecrit dans la demande */
+  const[seenAU,setSeenAU]=useState(new Set());const[auVorschau,setAuVorschau]=useState(null);/* 23.10 · Wortlaut : une piece televersee se REGARDE au clic */const nfRegarde=useNachfassRegarde("antrag");/* TRAIN 5 (23.10) : le dernier regard du QM sur chaque Antrag — lu dans state:nachfassen, jamais ecrit dans la demande */
   // Effets d'un Urlaub GENEHMIGT — décompte du solde (CORRECTION 25.07) +
   // libération Einsatzleitung si des Schichten sont touchées (Wortlaut 33).
   // Partagés entre la décision normale et la saisie téléphonique (n°103).
@@ -13519,7 +13519,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
       setMsgs([...(msgs||[]),{id:uid(),maId:m?m.id:a.name,name:a.name,from:"dispo",von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",topic:"allgemein",text:txt,ts:new Date().toISOString(),rd:false,rm:false}]);}};
   const openAU=async(a)=>{const f=await getFile(a.fileId);
     if(!f)return toast(tt("Datei nicht gefunden"),"err");
-    downloadDataUrl(f.name||("AU_"+a.name+".jpg"),f.data);setSeenAU(v=>new Set(v).add(a.id));};
+    setAuVorschau({...f,name:f.name||("AU_"+a.name)});setSeenAU(v=>new Set(v).add(a.id));};/* 23.10 : le scan de l arret maladie tombait dans le dossier des telechargements */
   // Cahier §12 (Bloc 4.5) : le suivi complet — eingereicht → in Prüfung →
   // genehmigt / abgelehnt. « in Prüfung » dit au Mitarbeiter : on s'en occupe.
   // Bloc 10 (mission 48) : le cycle complet — eingereicht · in Prüfung ·
@@ -13671,7 +13671,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
                     setStatus(a.id,"storniert",(r.text||"").trim());}}>{tt("→ stornieren")}</button>}
                   <button className="linkbtn" onClick={()=>setStatus(a.id,"eingereicht")}>{tt("→ offen")}</button></span>}</div>}
           </div>);}):<Empty>{tt("Keine Einträge.")}</Empty>}
-      </Sec>);})}
+      </Sec>);})}{auVorschau&&<DateiVorschau file={auVorschau} name={auVorschau.name} onClose={()=>setAuVorschau(null)}/>}
     <div className="hint">{tt("Bestätigte Krankmeldungen und genehmigte Urlaube fließen automatisch in die Planung ein: Abwesende werden bei der Zuweisung markiert und im Cockpit gewarnt.")}</div>
   </div>);
 }
@@ -13912,7 +13912,7 @@ function LohnView({data,lohn,setLohn,toast}){
     // 04.09.2026, règle (1) : un bulletin de paie stocké part pour de bon.
     details:tt("Die Datei wird endgültig gelöscht und kann nur über ein Backup zurückgeholt werden.")}))return;
     setLohn(lohn.filter(x=>x.id!==l.id));await sSet("file:"+l.fileId,null);};
-  const grouped={};lohn.forEach(l=>{const k=l.maId||l.name;(grouped[k]=grouped[k]||[]).push(l);});
+  const grouped={};lohn.forEach(l=>{const k=l.maId||l.name;(grouped[k]=grouped[k]||[]).push(l);});/* 23.10 · Wortlaut : « doit pouvoir etre VISIBLE » — le bulletin ne pouvait que SORTIR de l app */const[lohnVorschau,setLohnVorschau]=useState(null);const lohnAnsehen=async(l)=>{const f=await getFile(l.fileId);if(!f)return toast(tt("Datei nicht gefunden"),"err");setLohnVorschau({...f,name:f.name||("Lohn_"+l.monat+".pdf")});};
   // Bloc 11 (mission 48) : recherche globale par Mitarbeiter — aussi ici.
   const[q,setQ]=useState("");
   const passt=(n)=>!q||String(n||"").toLowerCase().includes(q.toLowerCase());
@@ -13963,10 +13963,10 @@ function LohnView({data,lohn,setLohn,toast}){
           {list.sort((a,b)=>b.monat.localeCompare(a.monat)).map(l=>(
             <div key={l.id} className="drow"><span className="b w150">{monthLabel(l.monat)}</span>
               <span className="grow fns">{l.fname}</span>
-              <button className="linkbtn" onClick={()=>down(l)}>{tt("Herunterladen")}</button>
+              <button className="linkbtn" onClick={()=>lohnAnsehen(l)}>👁 {tt("ansehen")}</button><button className="linkbtn" onClick={()=>down(l)}>{tt("Herunterladen")}</button>
               <button className="edp-del" onClick={()=>del(l)}>{tt("×")}</button></div>))}
         </div>)):<Empty>{tt("Noch keine Lohnabrechnungen hochgeladen.")}</Empty>}
-    </Sec>
+    </Sec>{lohnVorschau&&<DateiVorschau file={lohnVorschau} name={lohnVorschau.name} onClose={()=>setLohnVorschau(null)}/>}
   </div>);
 }
 
@@ -14338,7 +14338,7 @@ function lnName(baustelle,dd,fname){
 // ============================================================
 function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drole,nurLesen=false,onDossier=null}){
   const[seg,setSeg]=useState("woche");
-  const[seen,setSeen]=useState(new Set());const lnMonatZu=useZentraleMonatssperre(wochenMonate(week&&week.monday));const lnMonatVonTag=(d)=>{const dd=(week&&week.monday&&d!=null)?dayDate(week.monday,d):null;return dd?monthKey(dd):"";};
+  const[seen,setSeen]=useState(new Set());const[lnVorschau,setLnVorschau]=useState(null);/* 23.10 · Wortlaut : « doit pouvoir etre visible etreouvrable..lorsquon clik dessus » */const lnMonatZu=useZentraleMonatssperre(wochenMonate(week&&week.monday));const lnMonatVonTag=(d)=>{const dd=(week&&week.monday&&d!=null)?dayDate(week.monday,d):null;return dd?monthKey(dd):"";};
   // Le motif de la lecture seule, pour CETTE ligne. `ungelesen` n'est pas
   // deviné ici : la phrase courte suffit tant que la pièce n'a pas été
   // comptée, et le dossier, lui, compte pour de bon.
@@ -14615,7 +14615,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
   const download=async(r)=>{if(!r.rec||!r.rec.fileId)return;
     const f=await getFile(r.rec.fileId);
     if(!f)return toast(tt("Datei nicht gefunden (evtl. freigegeben)"),"err");setSeen(s=>new Set(s).add(lnKey(week.tag,r.bi,r.d)));
-    downloadDataUrl(lnName(r.title,r.dd,f.name),f.data);};
+    setLnVorschau({...f,name:lnName(r.title,r.dd,f.name)});};/* 23.10 : `setSeen` ci-dessus debloque `lnMustRead` (n°209) — il reste POSE */
   // S06 (KONF2) : on n'annonce que ce qu'on peut envoyer. Une ligne sans
   // Sakra NI équipe nommée (celles que la table montre depuis aujourd'hui,
   // parce que le Nachweis existe sans plan) n'a aucun destinataire : la
@@ -14774,7 +14774,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
               <button className="linkbtn" style={{marginLeft:8}} data-anker="ln-verlauf-dossier"
                 onClick={()=>onDossier(klassischNurLesen({weekTag:v.tag,bi:v.bi,d:v.d}).ziel)}>{tt("Im Dossier öffnen")}</button>}</td></tr>))}
         </tbody></table></div>:<Empty>{tt("Noch keine LN erfasst.")}</Empty>}
-    </Sec>}
+    </Sec>}{lnVorschau&&<DateiVorschau file={lnVorschau} name={lnVorschau.name} onClose={()=>setLnVorschau(null)}/>}
   </div>);
 }
 
@@ -17671,7 +17671,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
 // ---------- STAMMDATEN (+ Zugriff/Rollen · Stundenlöhne je MA/Funktion) ----------
 function ZertPflege({sd,qualis,setQualis,toast}){
   const[maId,setMaId]=useState(sd.mitarbeiter[0]?.id||"");
-  const[n,setN]=useState("");const[abl,setAbl]=useState("");const[f,setF]=useState(null);
+  const[n,setN]=useState("");const[abl,setAbl]=useState("");const[f,setF]=useState(null);const[zVorschau,setZVorschau]=useState(null);/* 23.10 · Wortlaut : le bouton disait « ansehen » et TELECHARGEAIT */
   const list=qualisVon(qualis,maId);   // B3 : null = pas lu
   const add=async()=>{const nn=clean(n);if(!nn)return toast(tt("Bezeichnung angeben"),"warn");
     if(!Array.isArray(qualis))return toast(tt(QUALIS_UNGELESEN_TEXT),"warn");
@@ -17694,10 +17694,10 @@ function ZertPflege({sd,qualis,setQualis,toast}){
         <span className="mono">{q.ablauf||tt("ohne Ablauf")}</span>
         {dl!=null&&dl<30&&<span className={"wchip "+(dl<0?"red":"amber")}>{dl<0?tt("abgelaufen"):`${tt("noch")} ${dl} ${tt("Tage")}`}</span>}
         {q.fileId&&<button className="linkbtn" onClick={async()=>{const ff=await getFile(q.fileId);
-          if(!ff)return toast(tt("Datei nicht gefunden"),"err");downloadDataUrl(ff.name||q.name,ff.data);}}>{tt("ansehen")}</button>}
+          if(!ff)return toast(tt("Datei nicht gefunden"),"err");setZVorschau({...ff,name:ff.name||q.name});}}>👁 {tt("ansehen")}</button>}
         <span className="grow"/><span className="fns">{q.von||""}</span>
         <button className="edp-del" onClick={()=>setQualis(qualisOhne(qualis,q.id))}>{tt("×")}</button></div>);})
-      :<Empty>{tt("Noch keine Nachweise für diese Person.")}</Empty>}
+      :<Empty>{tt("Noch keine Nachweise für diese Person.")}</Empty>}{zVorschau&&<DateiVorschau file={zVorschau} name={zVorschau.name} onClose={()=>setZVorschau(null)}/>}
   </div>);}
 // Simulation de la gestion des comptes en mode DÉMO (aucun vrai compte / e-mail)
 let DEMO_KONTEN=null;
@@ -21644,7 +21644,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
     setVerf({...(verf||{}),[me.id]:my});};
   const[p1,setP1]=useState("");const[p2,setP2]=useState("");
   const[bump,setBump]=useState(0);
-  const[qn,setQn]=useState("");const[qd,setQd]=useState("");const[qf,setQf]=useState(null);
+  const[qn,setQn]=useState("");const[qd,setQd]=useState("");const[qf,setQf]=useState(null);const[maVorschau,setMaVorschau]=useState(null);/* 23.10 · Wortlaut : « par la dispo ou par le MITARBEITER » — ses deux pieces se regardent ici */const maAnsehen=async(fileId,nom)=>{const f=await getFile(fileId);if(!f)return toast(tt("Datei nicht gefunden"),"err");setMaVorschau({...f,name:f.name||nom});};
   const[busyPw,setBusyPw]=useState(false);const[showP,setShowP]=useState(false);
   // 13.09.2026 — SES PROPRES UNTERWEISUNGEN, LUES A LA TABLE (ArbSchG par. 12).
   //  Elles ne vivent pas dans `qualis` (ce que l'homme saisit lui-meme) mais
@@ -21741,7 +21741,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
     <Sec n="≡" t="MEINE LOHNABRECHNUNGEN">
       {meine.length?meine.map(l=>(<div key={l.id} className="drow">
         <span className="b w150">{monthLabel(l.monat)}</span><span className="grow fns">{l.fname}</span>
-        <button className="linkbtn" onClick={()=>down(l)}>{tt("Herunterladen")}</button></div>))
+        <button className="linkbtn" onClick={()=>maAnsehen(l.fileId,"Lohn_"+l.monat+".pdf")}>👁 {tt("ansehen")}</button><button className="linkbtn" onClick={()=>down(l)}>{tt("Herunterladen")}</button></div>))
         :<Empty>{tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</Empty>}</Sec>
     <Sec n="☰" t="MEINE DATEN" sub="Startpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung).">
       <div className="prof-row"><span>{tt("Name")}</span><b>{me.name}</b></div>{maKennungen(me).map(k=><div key={k.feld} className="prof-row" data-testid={"ma-profil-"+k.anker}><span>{tt(k.label)}</span><b>{k.wert||"—"}</b></div>)}{/* T5 · A4 (#3) : SAP-Nr. et Share-ID de SA fiche, lecture seule — « — » quand la Disposition ne les a pas poses, jamais inventes */}
@@ -21819,8 +21819,8 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
         return(<div key={q.id} className="drow"><span className="b w150">{q.name}</span>
           <span className="mono">{q.ablauf||tt("ohne Ablauf")}</span>
           {dl!=null&&dl<30&&<span className={"wchip "+(dl<0?"red":"amber")}>{dl<0?tt("abgelaufen"):`noch ${dl} Tage`}</span>}
-          {q.fileId&&<button className="linkbtn" onClick={async()=>{const f=await getFile(q.fileId);
-            if(!f)return toast(tt("Datei nicht gefunden"),"err");downloadDataUrl(f.name||q.name,f.data);}}>{tt("ansehen")}</button>}
+          {q.fileId&&<button className="linkbtn" onClick={()=>maAnsehen(q.fileId,q.name)}>👁 {tt("ansehen")}</button>}
+            {/* 23.10 · Wortlaut : « ansehen » montre la piece ; il la telechargeait */}
           <button className="edp-del" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setQualis(qualisOhne(qualis,q.id));}}>{tt("×")}</button></div>);})
         :<Empty>{tt("Noch keine Nachweise hinterlegt.")}</Empty>}
       <div className="fin-form" style={{marginTop:10}}>
@@ -21925,7 +21925,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
       <label className="lbl">{tt("Wiederholen")}<input className="inp" type={showP?"text":"password"} value={p2} onChange={e=>setP2(e.target.value)} autoComplete="new-password"/></label>
       <button type="button" className="linkbtn" onClick={()=>setShowP(s=>!s)}>{showP?"🙈 "+tt("verbergen"):"👁 "+tt("Passwort anzeigen")}</button>
       <button className="btn-prim" style={{marginTop:10}} disabled={busyPw} onClick={savePassword}>{busyPw?"…":tt("Passwort speichern")}</button>
-      <div className="hint" style={{marginTop:8}}>{tt("Mindestens 6 Zeichen. Ändert dein Login-Passwort.")}</div></Sec>}
+      <div className="hint" style={{marginTop:8}}>{tt("Mindestens 6 Zeichen. Ändert dein Login-Passwort.")}</div></Sec>}{maVorschau&&<DateiVorschau file={maVorschau} name={maVorschau.name} onClose={()=>setMaVorschau(null)}/>}
   </div>);
 }
 

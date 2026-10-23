@@ -10,7 +10,12 @@ import { tt } from "../../../i18n.js";
 // du verrou — roles.js l. 400-402.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { euro, tsLabel, uid } from "../../../lib/format.js";
-import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
+import { prepFile, saveFile } from "../../../lib/files.js";
+// 23.10.2026 · Wortlaut de Wilfrid — « tout ce qui est upload dans l app doit
+// pouvoir etre visible etreouvrable..lorsquon clik dessus ». Le geste d ouverture
+// est celui de la maison, une fois : `DateiVorschau` montre, le hook lit et dit.
+import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { statusInfo, belegFehlt, belegDifferenz, routenPunkte } from "../logic.js";
 // Bloc 16 : l'analyse complète — plusieurs PDF, plusieurs pages, Multitank.
 import { erkenneDateien } from "../ocr.js";
@@ -383,6 +388,10 @@ function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
 //  salarié — de l'argent — ne se monte pas dans la vue empruntée.
 export default function MeineAnfragen({ me, toast, nurLesen = false }) {
   const { laedt, anfragen, bewegungen, saldo, chats, lohnabzuege, belegEinreichen, belegErgaenzen, chatSenden } = useKraftstoff(me);
+  //  23.10.2026 · Wortlaut de Wilfrid — le Beleg que l homme a envoye, il doit
+  //  pouvoir le REVOIR. Son propre justificatif de carburant lui revenait en
+  //  telechargement muet.
+  const ansicht = useDateiAnsicht({ toast });
   const [verlaufOffen, setVerlaufOffen] = useState(false);
 
   return (
@@ -503,17 +512,13 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
                      chaque fichier du Belegs s'ouvre d'un clic. */}
                 {(a.beleg.dateien && a.beleg.dateien.length ? a.beleg.dateien : [a.beleg.dateiId].filter(Boolean))
                   .map((id, i) => (
-                    <button key={id} className="linkbtn" style={{ marginLeft: 6 }} onClick={async () => {
-                      // BUGS-947 S148-6 : un `onClick` async dont le corps
-                      // rejette ne dit RIEN — le rejet part dans le vide et
-                      // le bouton ne bouge pas. L homme reclique sur une
-                      // piece qui ne s ouvrira pas, sans savoir pourquoi.
-                      try {
-                        const f = await getFile(id);
-                        if (f && f.data) downloadDataUrl(f.name || `Beleg-${i + 1}`, f.data);
-                        else toast && toast(tt("Datei nicht gefunden"), "err");
-                      } catch (e) { toast && toast(tt(e && e.message ? e.message : "Datei nicht gefunden"), "err"); }
-                    }}>📎 {i + 1}</button>))}
+                    <button key={id} className="linkbtn" style={{ marginLeft: 6 }}
+                      /* 23.10.2026 — le commentaire de ce bloc promettait deja que
+                         « chaque fichier du Belegs s ouvre d un clic ». Il
+                         TELECHARGEAIT. Le hook tient la promesse, et il garde la
+                         parole gagnee en BUGS-947 S148-6 : un refus du magasin se
+                         DIT, il ne part pas dans le vide. */
+                      onClick={() => ansicht.oeffnen(id, tt("Beleg") + " " + (i + 1))}>📎 {i + 1}</button>))}
                 {a.beleg.ocrBetrag != null && <span className="kf-ocr"> · 🔍 {tt("Erkannt:")} {euro(a.beleg.ocrBetrag)}</span>}
                 {belegDifferenz(a.beleg.belegBetrag, a.beleg.betragGesendet) < 0 &&
                   <span className="kf-bew-b neg"> · {tt("Differenz")} {euro(belegDifferenz(a.beleg.belegBetrag, a.beleg.betragGesendet))}</span>}
@@ -542,6 +547,8 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
       <div className="hint">
         {tt("Der geschätzte Betrag ist ein Vorschlag — die Disposition prüft jede Anfrage und gibt den Betrag frei. Beide Beträge bleiben sichtbar.")}
       </div>
+      {ansicht.datei &&
+        <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
     </div>
   );
 }

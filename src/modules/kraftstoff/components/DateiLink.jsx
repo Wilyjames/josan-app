@@ -1,11 +1,11 @@
 // ============================================================
 //  DateiLink — pièce jointe d'une Anfrage / d'un Tankbeleg :
-//  chargée à la demande (jamais au rendu de la liste), aperçu
-//  inline pour les images, téléchargement sinon.
+//  chargée à la demande (jamais au rendu de la liste), et montrée
+//  dans l'aperçu de la maison, quel que soit son type (23.10.2026).
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { getFile, downloadDataUrl } from "../../../lib/files.js";
+import { getFile } from "../../../lib/files.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 
 export default function DateiLink({ dateiId, name, onOpened }) {
@@ -24,8 +24,13 @@ export default function DateiLink({ dateiId, name, onOpened }) {
       // PruefFoto côté matériel.
       if (!f) { onOpened && onOpened(null); setBild({ fehlt: true, name: name || "Datei" }); return; }
       onOpened && onOpened(f);
-      if (String(f.type || "").startsWith("image/") || String(f.type || "").includes("pdf")) setBild(f);
-      else downloadDataUrl(f.name || name || "datei", f.data);
+      //  23.10.2026 · Wortlaut de Wilfrid — PLUS DE REPLI MUET. Un type que
+      //  l apercu ne connait pas partait en telechargement silencieux : le
+      //  clic ne montrait rien, et personne ne savait pourquoi. `DateiVorschau`
+      //  sait deja NOMMER ce cas (« Fuer diesen Dateityp ist keine Vorschau
+      //  verfuegbar ») et offrir le telechargement DANS son panneau. Toute
+      //  piece lue y va donc, quel que soit son type : un geste de moins.
+      setBild(f);
     } catch (e) {
       // BUGS-947 S145-1 — IL Y AVAIT UN `finally`, PAS DE `catch`. Le magasin
       // qui refuse (hors ligne, droit retire) rejetait dans le vide : aucun

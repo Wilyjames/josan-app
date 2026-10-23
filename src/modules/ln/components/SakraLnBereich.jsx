@@ -10,7 +10,12 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { isoDay } from "../../../lib/dates.js";
 import { dateLabel, DAYS_S } from "../../../lib/dates.js";
-import { getFile, downloadDataUrl } from "../../../lib/files.js";
+// 23.10.2026 · Wortlaut de Wilfrid — « tout ce qui est upload dans l app doit
+// pouvoir etre visible etreouvrable..lorsquon clik dessus ». Le clic sur un
+// Nachweis deja depose TELECHARGEAIT en silence : le Sakra ne revoyait jamais
+// la piece qu il avait envoyee. Le geste est celui de la maison, une fois.
+import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
 // 23.10.2026 · Wortlaut de Wilfrid — « uniquement et exclusivement en pdf ».
 // L'autorite du format est unique ; cet ecran ne recopie pas la regle.
 import { PDF_ACCEPT, nurPdfPruefen } from "../../../lib/dokument/nurPdf.js";
@@ -99,12 +104,11 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
     setTimeout(() => fileRef.current && fileRef.current.click(), 0);
   };
 
-  const oeffnen = async (eintrag) => {
-    if (!eintrag.fileId) return;
-    const f = await getFile(eintrag.fileId);
-    if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
-    downloadDataUrl(eintrag.fname || "Leistungsnachweis", f.data);
-  };
+  //  LA PIECE SE REGARDE, elle ne tombe plus dans le dossier des
+  //  telechargements : `DateiVorschau` montre les PDF dans un cadre et nomme
+  //  ce qu elle ne peut pas montrer. Le refus de lecture se dit (hook).
+  const ansicht = useDateiAnsicht({ toast });
+  const oeffnen = (eintrag) => ansicht.oeffnen(eintrag.fileId, eintrag.fname || tt("Leistungsnachweis"));
 
   // ============================================================
   //  04.09.2026 — CE QUI PART EST UNE PIÈCE DE PAIE.
@@ -259,6 +263,9 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
       {/* Canal groupe : le Sakra échange en temps réel avec le LN-Management et
           tous les Sakras de l'entreprise (Wortlaut §14). */}
       <SakraKanal data={data} mich={{ name, id: (me && me.id) || null, istSakra: true }} toast={toast} />
+
+      {ansicht.datei &&
+        <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
     </div>
   );
 }

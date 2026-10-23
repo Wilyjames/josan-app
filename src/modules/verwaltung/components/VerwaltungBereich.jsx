@@ -16,7 +16,12 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js";
 import { clean, euro, prozent } from "../../../lib/format.js";
-import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
+import { prepFile, saveFile } from "../../../lib/files.js";
+// 23.10.2026 · Wortlaut de Wilfrid — « tout ce qui est upload dans l app doit
+// pouvoir etre visible etreouvrable..lorsquon clik dessus ». Le geste d ouverture
+// est celui de la maison, une fois : `DateiVorschau` montre, le hook lit et dit.
+import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { sGet, ausstehendeSchreibungen } from "../../../lib/storage.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
 import { useVerwaltung } from "../hooks.js"; import { medizinischZugriffMeldung } from "../meldungen.js"; import { werWort } from "../../datencenter/hausWorte.js"; import SchulungOrtFeld from "./SchulungOrtFeld.jsx"; import { avisWeg, AVIS_WEG_TEXT } from "../schulungAvis.js"; import { schulungKonfliktSatz } from "../schulungPose.js";
@@ -1767,10 +1772,12 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
     }
     return out;
   }, [mitarbeiter, antraege, bueroTage, vw.schulungen]);
+  //  23.10.2026 — LE FORMULAIRE DEPOSE PAR L HOMME SE LIT. La Verwaltung
+  //  decide sur lui ; il tombait dans le dossier des telechargements.
+  const ansicht = useDateiAnsicht({ toast });
   const formularOeffnen = async (a) => {
-    const f = a.fileId ? await getFile(a.fileId) : null;
-    if (f && f.data) downloadDataUrl(f.fname || a.fname || "Urlaubsantrag", f.data);
-    else toast && toast(tt("Kein Formular beigefügt"), "err");
+    if (!a.fileId) return toast && toast(tt("Kein Formular beigefügt"), "err");
+    await ansicht.oeffnen(a.fileId, a.fname || tt("Urlaubsantrag"));
   };
 
   // Bloc 10 (mission 48) : la VORLAGE officielle de l'Urlaubsantrag —
@@ -1792,9 +1799,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
   };
   const vorlageOeffnen = async () => {
     const v = vw.urlaubVorlage; if (!v) return;
-    const f = await getFile(v.fileId);
-    if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
-    downloadDataUrl(v.fname || "Urlaubsantrag-Vorlage", f.data);
+    await ansicht.oeffnen(v.fileId, v.fname || tt("Urlaubsantrag-Vorlage"));
   };
 
   // 17.09.2026 — LE RETOUR SE FAISAIT DÉFAIRE PAR L'ÉCRAN QUI L'OFFRE.
@@ -2170,6 +2175,8 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
           </div>
         )}
       </div>
+      {ansicht.datei &&
+        <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
     </section>
   );
 }
@@ -2494,12 +2501,18 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
         maFehlt: !!d.mitarbeiterId && !medById.has(d.mitarbeiterId) }));
   }, [vw.maDokumente, vw.dokumentTypen, medById]);
 
+  //  23.10.2026 — LE BOUTON JOURNALISAIT UNE OUVERTURE QUI N AVAIT PAS LIEU :
+  //  le document medical partait en telechargement, et l ecran ne montrait
+  //  rien. La trace et le message d acces restent ; ce qui s ajoute est la vue.
+  const ansicht = useDateiAnsicht({ toast });
   const oeffnen = async (d) => {
     try {
       const r = await vw.medizinischOeffnen({ dokumentId: d.id, akteur });
       let dateiDa = false;
-      if (r.dateiId) { const f = await getFile(r.dateiId); dateiDa = !!(f && f.data);
-        if (dateiDa) downloadDataUrl(r.fname || f.name || "dokument", f.data); }
+      if (r.dateiId) {
+        const stueck = await ansicht.oeffnen(r.dateiId, r.fname || tt("Dokument"));
+        dateiDa = !!stueck;
+      }
       const m = medizinischZugriffMeldung({ dateiId: r.dateiId, dateiDa });
       toast && toast(m.text, m.ton);
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -2682,6 +2695,8 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
           </div>
         </div>
       </section>
+      {ansicht.datei &&
+        <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
     </div>
   );
 }
