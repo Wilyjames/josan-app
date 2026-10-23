@@ -94,9 +94,44 @@ Ce choix appartient à qui tient l'écran (**O7**, `PERIMETRES-SIM5.md:98`) ou �
 Wilfrid. Je l'ai mesuré pour qu'il se décide sur des chiffres ; je ne le prends
 pas à leur place.
 
-## 4. Mesures
+## 4. ⚠ Ce que j'ai trouvé en mesurant, et que je nomme sans le corriger
 
-- banc **7 / 7** ; mordant **(a) 2 rouges**, **(b) 7 verts**
+**`BLANC-O4-OPT-02`** — en cherchant où cet écran paie vraiment, je suis tombé
+sur plus gros que la ligne qu'on me demandait de borner.
+
+**À l'ouverture, l'écran lit l'ARCHIVE ENTIÈRE** — toutes les entrées, avec
+leurs valeurs — **alors qu'elle est masquée par défaut** : `mitArchiv` part à
+`false`, et il faut un clic sur « Archiv einblenden » pour la voir.
+
+Et **ce qu'il en montre avant ce clic n'est qu'un COMPTE** : la tuile
+« im Archiv » affiche `{archiv.length}`, le libellé du bouton le répète. Or **la
+maison tient déjà ce compte à part** : `state:eventlog_archiv_stand`
+(`EVENTLOG_ARCHIV_STAND_KEY`, `verlauf.js:79`) — « quelques dizaines d'octets »,
+dit son propre commentaire, et il existe **précisément** pour ne plus relire les
+entrées afin de les compter.
+
+**Ce que je ne fais pas, et pourquoi :**
+
+1. l'écran est à **O7** et mon extension n'y couvre **qu'une** ligne, la 266 ;
+2. le lecteur du compteur (`archivStandLesen`) **n'est pas exporté** de
+   `verlauf.js` — qui est, lui, dans mon périmètre. Je *pourrais* l'exporter,
+   mais **un export sans appelant est du code mort**, et je n'en écris pas en
+   espérant un appelant ;
+3. et le gain est un **report**, pas une économie : au clic, les entrées devront
+   être lues de toute façon. C'est la bonne forme pour un écran dont l'archive
+   est masquée par défaut, mais il faut le dire ainsi.
+
+⚠ **Un piège pour qui le prendra** : le compteur rend `null` quand il ne sait
+pas, et la règle de la maison est que **`null` ne se lit jamais comme zéro**. Un
+écran qui afficherait « 0 im Archiv » sur un compteur inconnu mentirait — c'est
+exactement la famille de défauts que cette campagne poursuit.
+
+Les clauses ⑦ et ⑧ du banc **mesurent** cet état ; elles n'exigent rien et ne
+gèlent rien.
+
+## 5. Mesures
+
+- banc **9 / 9** (7 sur la ligne 266, 2 sur `BLANC-O4-OPT-02`) ; mordant **(a) 2 rouges**, **(b) 9 verts**
 - `src/modules/verlauf` : **13 fichiers / 187 tests verts**
 - `eslint` : **0 erreur**
 - Gate Sweep : **673 / 4206 / 0 rouge / 3197 / 69**, inchangé

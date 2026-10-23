@@ -54,7 +54,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { verlaufSpanne } from "../modules/verlauf/zeitraum.js";
-import { spanneWeit } from "../lib/verlauf.js";
+import { spanneWeit, EVENTLOG_ARCHIV_STAND_KEY } from "../lib/verlauf.js";
 
 const CR = String.fromCharCode(13), LF = String.fromCharCode(10);
 const VUE = readFileSync(new URL("../modules/verlauf/components/VerlaufView.jsx", import.meta.url),
@@ -170,5 +170,57 @@ describe("⑥ la règle, et elle AUTORISE le bon correctif", () => {
       expect(DEPS, "il manque " + champ + " aux dépendances de la lecture bornée")
         .toContain(champ);
     }
+  });
+});
+
+// ============================================================
+//  BLANC-O4-OPT-02 — CE QUE J'AI TROUVÉ EN MESURANT LA 266, ET QUE JE NOMME
+//  SANS LE CORRIGER.
+//
+//  En cherchant où cet écran paie vraiment, je suis tombé sur plus gros que la
+//  ligne qu'on me demandait de borner : À L'OUVERTURE, L'ÉCRAN LIT L'ARCHIVE
+//  ENTIÈRE — toutes les entrées, avec leurs valeurs — ALORS QU'ELLE EST
+//  MASQUÉE PAR DÉFAUT (`mitArchiv` part à `false`, et il faut un clic sur
+//  « Archiv einblenden » pour la voir).
+//
+//  CE QU'ELLE EN MONTRE AVANT CE CLIC N'EST QU'UN COMPTE : la tuile
+//  « im Archiv » affiche `{archiv.length}`, et le libellé du bouton le répète.
+//  Or LA MAISON TIENT DÉJÀ CE COMPTE À PART : `state:eventlog_archiv_stand`
+//  (`EVENTLOG_ARCHIV_STAND_KEY`, verlauf.js:79) — « quelques dizaines
+//  d'octets », dit son propre commentaire, et il existe précisément pour ne
+//  plus relire les entrées afin de les compter.
+//
+//  CE QUE JE NE FAIS PAS, ET POURQUOI. (1) L'écran est à O7
+//  (PERIMETRES-SIM5.md:98) et mon extension n'y couvre QU'UNE ligne, la 266.
+//  (2) Le lecteur du compteur (`archivStandLesen`) n'est pas exporté de
+//  `verlauf.js` — qui est, lui, dans mon périmètre : je POURRAIS l'exporter,
+//  mais un export sans appelant est du code mort, et je n'écris pas de code
+//  mort en espérant un appelant. (3) Et le gain est un REPORT, pas une
+//  économie : au clic, les entrées devront être lues de toute façon. C'est la
+//  bonne forme pour un écran dont l'archive est masquée par défaut, mais il
+//  faut le dire comme ça.
+//
+//  ⚠ ET UN PIÈGE À NE PAS OUBLIER SI QUELQU'UN LE PREND : le compteur rend
+//  `null` quand il ne sait pas, et la règle de la maison est que `null` NE SE
+//  LIT JAMAIS COMME ZÉRO. Un écran qui afficherait « 0 im Archiv » sur un
+//  compteur inconnu mentirait — c'est exactement la famille de défauts que
+//  cette campagne poursuit.
+//
+//  Ces deux clauses MESURENT l'état ; elles n'exigent rien et ne gèlent rien.
+// ============================================================
+describe("⑦ BLANC-O4-OPT-02 — l'archive entière est lue, et elle est masquée", () => {
+  it("l'effet charge l'archive, et le panneau part fermé", () => {
+    expect(EFFET, "l'archive est chargée à l'ouverture").toContain("setArchiv(nur(arch))");
+    expect(VUE, "et elle est masquée par défaut")
+      .toContain("const [mitArchiv, setMitArchiv] = useState(false)");
+    expect(VUE, "il faut un clic pour la voir").toMatch(/mitArchiv \? \[\.\.\.alle, \.\.\.archiv\] : alle/);
+  });
+
+  it("avant le clic, l'écran n'en montre qu'un COMPTE — et la maison tient ce compte à part", () => {
+    expect(VUE, "la tuile « im Archiv » montre un nombre").toContain('{archiv.length}</div></div><div className="kl">{tt("im Archiv")}');
+    expect(VUE, "et le bouton le répète").toContain("${tt(\"Archiv einblenden\")} (${archiv.length})");
+    // Le compteur existe, il est nommé, et il ne pèse que quelques dizaines
+    // d'octets : c'est de LÀ que le compte pourrait venir.
+    expect(EVENTLOG_ARCHIV_STAND_KEY).toBe("state:eventlog_archiv_stand");
   });
 });
