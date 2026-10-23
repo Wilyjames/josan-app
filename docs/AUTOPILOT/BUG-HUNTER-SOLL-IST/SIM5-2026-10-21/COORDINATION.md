@@ -4481,3 +4481,13 @@ jour-par-jour à corriger ici, donc rien à router à son sujet.
 **Verdict : 0 chemin, parmi les cinq nommés, n'ignore réellement la
 règle** — quatre la consultent correctement, le cinquième n'a pas la
 forme de défaut recherchée.
+
+## 23.10, 03 h 33 UTC (réel) — S1-bureau : script Schulung prêt (clause 72)
+
+Sur demande du coordinateur, pour la pose du train 4 :
+`scripts/sim5/clause72-schulung-daria-creer-modifier-annuler.mjs`
+(commit `660d133f9`). Sujet unique Daria Muster. Cycle complet sous
+`p-rolle-verwaltung` sur `/schulungen` : créer une Schulung (Thème
+unique horodaté), modifier son montant, puis l'annuler (supprimer →
+Papierkorb, réversible par Rückweg si jamais nécessaire). `node --check`
+OK, aucune connexion tentée ce tour. Toujours 6e au relais.
