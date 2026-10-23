@@ -1,5 +1,15 @@
 # Lot A — deux réponses, mesurées
 
+## LA LIGNE DEMANDÉE, EN UNE LIGNE
+
+> **OUI** — la serrure était chargée pour chaque banc (`setupFiles` de
+> `vite.config.js` l.128-129, course en `npx vitest run` nu) et **aucun de mes
+> rouges n'est un échec de réseau** ; mais **aucune course complète n'a encore
+> RENDU son total** sur cet arbre, celle par segments tourne et le total suit.
+
+*(Q2 est fermée par la coordination : Lohn a confirmé `nachweis.js:1183` —
+`b6e626fc4`, déjà dans `a0a535e20`. Le §Q2 ci-dessous reste pour la trace.)*
+
 **23.10.2026** · réponses aux deux questions posées en relance par la
 coordination. Chacune est vérifiée avant d'être donnée.
 
