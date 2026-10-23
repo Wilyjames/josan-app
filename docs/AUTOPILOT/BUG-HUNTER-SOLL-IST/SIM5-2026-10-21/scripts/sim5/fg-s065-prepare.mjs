@@ -168,6 +168,30 @@ async function main() {
             await c.page.waitForTimeout(1200);
             out.toast_apres_einsteigen = await c.page.locator('[data-testid="toast"]').first().innerText().catch(() => null);
             await carteFahrt.screenshot({ path: join(dossierPreuve("S065"), "fahrt-avec-mitfahrer.png") }).catch(() => {});
+
+            // Nettoyage demande par le coordinateur (decision deleguee,
+            // 23.10 03h59 UTC reel) : a la fin, la Fahrt part au Papierkorb
+            // (reversible -- jamais une suppression definitive).
+            const boutonSupprimer = carteFahrt.locator("button", { hasText: "🗑" }).first();
+            out.bouton_supprimer_present = await boutonSupprimer.count();
+            if (out.bouton_supprimer_present) {
+              await boutonSupprimer.click();
+              await c.page.waitForTimeout(500);
+              const champGrund = c.page.locator("input.frage-voll").first();
+              out.dialogue_suppression_present = await champGrund.count();
+              if (out.dialogue_suppression_present) {
+                await champGrund.fill("Test S065 SIM5 -- trajet d'exercice, retrait apres preuve d'ecran (p-rolle-fahrgemeinschaft).");
+                const boutonConfirmer = c.page.locator("button.btn-prim", { hasText: "Papierkorb" }).first();
+                if (!DRY_RUN) {
+                  await boutonConfirmer.click();
+                  await c.page.waitForTimeout(1200);
+                  out.toast_apres_suppression = await c.page.locator('[data-testid="toast"]').first().innerText().catch(() => null);
+                } else {
+                  await c.page.locator("button", { hasText: "Abbrechen" }).first().click().catch(() => {});
+                  out.suppression_non_tentee_dry_run = true;
+                }
+              }
+            }
           }
         }
       } else {
