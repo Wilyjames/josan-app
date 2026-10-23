@@ -2773,6 +2773,18 @@
     "citations": 7,
     "quoi": "les citations « sans ecran » de ce nom sont retirees du Drehbuch par le lot K4 ; la preuve de la proposition ne pourra plus se rejouer une fois le retrait fusionne, et cette marque est ce qui la remplace."
    }
+  },
+  "einsatzleiter-msgs-envoyer": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ANCRE N'EXISTE PAS DANS LE CODE : `einsatzleiter-msgs-envoyer` a zero occurrence dans tout `src/`. L'ECRAN, LUI, EXISTE ET REND LES DEUX GESTES QUE LE SCENARIO NOMME (« Mitteilungen — ecrire a un Mitarbeiter / diffuser a tous ») : `MsgsView` (src/legacy/App.jsx:13685, jusqu'a 13883 ou commence `LohnView`) porte `send` (l.13733, vers le Mitarbeiter selectionne, bouton `btn-prim sendbtn` l.13872) ET `broadcast` (l.13739, bouton « 📢 An ALLE » l.13780, qui exige le mot SENDEN avant de partir). AUCUNE `data-anker` dans tout `MsgsView` (mesure sur 13685-13883 : zero). La seule ancre en portee sur la vue `msgs` est celle de la VUE, `data-anker=\"msgs\"` (DispoChatFaeden.jsx:125), posee une seule fois au-dessus des deux etats en `display:contents` : elle affirme que L'ECRAN EST AFFICHE, pas qu'un envoi est la. La designer serait le FAUX COUVERT deja nomme aux decisions voisines (la faute `note_navg` du LAUF 3) : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. OU JE DIVERGE DU POINTEUR RECU, et c'est mesure : il m'etait indique `DispoChatFaeden.jsx:321`. C'est bien la que MA porte `chatRepository.dispoSenden` est appelee, mais c'est le fil du Disposition-Chat, pas le geste de CE scenario — `broadcast` ne passe pas du tout par cette porte, et `dispoSenden` n'a que trois appelants (DispoChatFaeden.jsx:321, koordination/hooks.js:96, un fichier de demo). Le relevé associe la porte au scenario par son champ `tore`, ce qui explique le pointeur ; l'ancre, elle, va sur l'element que le scenario JOUE. A NOMMER SANS LE CORRIGER : le meme champ `tore` du scenario cite `dispoNachricht.senden`, qui n'a AUCUN appelant dans `src/` — ecart du relevé, pas de cette decision.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "MsgsView",
+    "quoi": "les deux commandes d'envoi de Mitteilungen : le ➤ vers le Mitarbeiter choisi (l.13872, `onClick={send}`) et le « 📢 An ALLE » (l.13780, `onClick={broadcast}`)",
+    "von": 13780,
+    "bis": 13872
+   },
+   "vocabulaire": "fiche"
   }
  },
  "ce_qui_reste": {
