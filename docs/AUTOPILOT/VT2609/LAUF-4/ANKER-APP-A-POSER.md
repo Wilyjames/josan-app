@@ -7,7 +7,7 @@ vérifiées par `node scripts/v10/lauf4/leser-anker-poser.mjs`. Il remplace
 | table | tête de la mesure | noms | citations |
 |---|---|---|---|
 | `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 52 | 236 |
-| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 162 | 1 389 |
+| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 162 | 1 395 |
 | `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 494 | 2 586 |
 
 Verdict : `node scripts/v10/lauf4/leser-anker.mjs --pruefen` (puis `--lots kontrolle`, `--lots v3`),
@@ -49,8 +49,8 @@ dans une pose neuve.
 | lignes dans les trois tables | 708 |
 | noms distincts | 579 |
 | dont cités dans plus d’un lot | 113 |
-| **ancres d’app à poser** | **230 noms, 1 829 citations** |
-| dont sur un écran que le Drehbuch ne déclare pas sans écran | **1 828** |
+| **ancres d’app à poser** | **230 noms, 1 832 citations** |
+| dont sur un écran que le Drehbuch ne déclare pas sans écran | **1 831** |
 | sur | 38 fichiers, **79 endroits** |
 
 Un nom cité dans deux lots est **une seule pose**. Les 230 noms à poser ne font que
@@ -149,8 +149,8 @@ Les 73 noms ne font que **37 poses** : plusieurs recettes visent le même écran
 | fichier · composant | noms | citations | noms cités |
 |---|---|---|---|
 | `src/modules/statistik/components/StatistikBereich.jsx` · StatistikBereich | 5 | 36 | `rentab` (14)<br>`hoch474-rentab` (10)<br>`hoch474-defizit` (4)<br>`hoch474-statkosten` (4)<br>`hoch474-statzuord` (4) |
+| `src/modules/unterkunft/components/UnterkunftBereich.jsx` · UnterkunftBereich | 2 | 32 | `unterkunft` (28)<br>`hoch474-unterkunft` (4) |
 | `src/legacy/App.jsx` · MaterialView | 2 | 31 | `material` (27)<br>`hoch474-material` (4) |
-| `src/modules/unterkunft/components/UnterkunftBereich.jsx` · UnterkunftBereich | 2 | 31 | `unterkunft` (27)<br>`hoch474-unterkunft` (4) |
 | `src/modules/fuhrpark/components/FuhrparkBereich.jsx` · FuhrparkBereich | 11 | 25 | `hoch474-fzkosten` (4)<br>`hoch474-fzliste` (4)<br>`hoch474-fzprotokoll` (4)<br>`hoch474-fzzuord` (4)<br>`hoch474-fzfahrten` (3)<br>`hoch474-fzadac` (1)<br>`hoch474-fzereignis` (1)<br>`hoch474-fzfuehrerschein` (1)<br>`hoch474-fzpostfach` (1)<br>`hoch474-fzversicherung` (1)<br>`hoch474-fzwartung` (1) |
 | `src/legacy/App.jsx` · MA | 7 | 21 | `hoch474-ma-stunden` (5)<br>`hoch474-ma-antr` (4)<br>`hoch474-ma-heute` (4)<br>`hoch474-ma-plan` (4)<br>`hoch474-ma-profil` (2)<br>`hoch474-ma-chat` (1)<br>`hoch474-ma-material` (1) |
 | `src/modules/verwaltung/components/VerwaltungBereich.jsx` · VerwaltungBereich | 6 | 15 | `hoch474-dokumente` (4)<br>`hoch474-medizinisch` (4)<br>`hoch474-urlaubverw` (4)<br>`hoch474-bestaetigungen` (1)<br>`hoch474-kosten` (1)<br>`hoch474-psakleidung` (1) |
@@ -401,6 +401,17 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `fg-aussteigen` | 6 | KONTROLLE | FahrgemeinschaftBereich (385+) | le bouton « aussteigen » de la liste des Mitfahrer (son pendant « Einsteigen » est nu lui aussi, l.375) |
 | `hoch474-fahrgemeinschaft` ② | 4 | V3 | FahrgemeinschaftBereich (258+) | l'ELEMENT RACINE de l'ecran « fahrgemeinschaft », avec le nom de la vue lui-meme (`data-anker="fahrgemeinschaft"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 
+### `src/modules/unterkunft/components/UnterkunftVertraege.jsx` — 6 ancre(s), 43 citation(s)
+
+| nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
+|---|---|---|---|---|
+| `unterkunft-vertrag-anlegen` | 8 | KONTROLLE, V3 | UnterkunftVertraege (343+) | le bouton « Anlegen » du formulaire de contrat, et les champs qu'il valide (« von / bis », « Miete €/Monat », « Nebenkosten », « Kaution », « Zyklus », « Kündigungsfrist », l.327-337) |
+| `unterkunft-faelligkeit-loeschen` | 7 | KONTROLLE | UnterkunftVertraege (288+) | le bouton « 🗑 löschen » d'une Fälligkeit (« Diese Fälligkeit wurde versehentlich angelegt ») |
+| `unterkunft-regeln` | 7 | KONTROLLE | UnterkunftVertraege (367+) | le bouton « Regeln ändern », le champ « Vertragswarnung Tage vorher » (l.377) et le « Speichern » du panneau (l.384) |
+| `unterkunft-vertrag-beenden` | 7 | KONTROLLE | UnterkunftVertraege (300+) | le bouton « ⏹ Vertrag beenden » |
+| `unterkunft-vertrag-wieder-oeffnen` | 7 | KONTROLLE | UnterkunftVertraege (306+) | le bouton « ↺ Vertrag wieder öffnen » (« Der Vertrag wurde irrtümlich beendet — die Miete läuft weiter ») |
+| `unterkunft-zahlung-korrigieren` | 7 | KONTROLLE | UnterkunftVertraege (283+) | le bouton de correction du montant paye (« Der eingetragene Ist-Betrag war falsch — Soll und Verlauf bleiben ») |
+
 ### `src/modules/dateien/components/BaustellenPostfach.jsx` — 2 ancre(s), 42 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
@@ -408,16 +419,13 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `objekt` ① | 38 | KONTROLLE | BaustellenPostfach | la piece archivee d'une Baustelle supprimee (son entree dans state:dateien_archiv, avec entfallenGrund), et les trois poses soeurs nommees au motif : la reclamation refermee (LnManagementView), les echeances du plan engendre (UnterkunftVertraege), l'Antrag en corbeille (SonstigeAntraegeBereich) |
 | `hoch474-postfach` ① ② | 4 | V3 | BaustellenPostfach (95+) | l'ELEMENT RACINE de l'ecran « postfach », avec le nom de la vue lui-meme (`data-anker="postfach"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 
-### `src/modules/unterkunft/components/UnterkunftVertraege.jsx` — 6 ancre(s), 41 citation(s)
+### `src/modules/unterkunft/components/UnterkunftBereich.jsx` — 3 ancre(s), 39 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|---|
-| `unterkunft-faelligkeit-loeschen` | 7 | KONTROLLE | UnterkunftVertraege (288+) | le bouton « 🗑 löschen » d'une Fälligkeit (« Diese Fälligkeit wurde versehentlich angelegt ») |
-| `unterkunft-regeln` | 7 | KONTROLLE | UnterkunftVertraege (367+) | le bouton « Regeln ändern », le champ « Vertragswarnung Tage vorher » (l.377) et le « Speichern » du panneau (l.384) |
-| `unterkunft-vertrag-anlegen` | 7 | KONTROLLE, V3 | UnterkunftVertraege (343+) | le bouton « Anlegen » du formulaire de contrat, et les champs qu'il valide (« von / bis », « Miete €/Monat », « Nebenkosten », « Kaution », « Zyklus », « Kündigungsfrist », l.327-337) |
-| `unterkunft-vertrag-wieder-oeffnen` | 7 | KONTROLLE | UnterkunftVertraege (306+) | le bouton « ↺ Vertrag wieder öffnen » (« Der Vertrag wurde irrtümlich beendet — die Miete läuft weiter ») |
-| `unterkunft-zahlung-korrigieren` | 7 | KONTROLLE | UnterkunftVertraege (283+) | le bouton de correction du montant paye (« Der eingetragene Ist-Betrag war falsch — Soll und Verlauf bleiben ») |
-| `unterkunft-vertrag-beenden` | 6 | KONTROLLE | UnterkunftVertraege (300+) | le bouton « ⏹ Vertrag beenden » |
+| `unterkunft` ② | 28 | KONTROLLE | UnterkunftBereich (1-363) | l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker="unterkunft"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
+| `einsatzleiter-uk-vertraege` | 7 | K7, V3 | onglet Vertraege | la ligne d'echeance d'un contrat : logement, mois, montant, etat de paiement |
+| `hoch474-unterkunft` ② | 4 | V3 | UnterkunftBereich | l'ELEMENT RACINE de l'ecran « unterkunft », avec le nom de la vue lui-meme (`data-anker="unterkunft"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 
 ### `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` — 4 ancre(s), 38 citation(s)
 
@@ -434,14 +442,6 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 |---|---|---|---|---|
 | `lohn-nachweis-buero-baustelle` | 21 | V3 | NachweisTab (309+) | LES DEUX DOCUMENTS INDEPENDANTS du Nachweis (Baustelle et Büro) : `NachweisTab.jsx` porte UNE seule ancre, le champ des taux (`lohn-nachweis-azk`, l.309), et rien ne distingue les deux documents que le lecteur compare. 21 citations |
 | `lohn-nachweis-pdf` | 17 | K7, KONTROLLE, V3 | NachweisTab | le bouton de generation du Stundenzettel (PDF Vorlage) et l'etat du document remis |
-
-### `src/modules/unterkunft/components/UnterkunftBereich.jsx` — 3 ancre(s), 38 citation(s)
-
-| nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
-|---|---|---|---|---|
-| `unterkunft` ② | 27 | KONTROLLE | UnterkunftBereich (1-363) | l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker="unterkunft"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
-| `einsatzleiter-uk-vertraege` | 7 | K7, V3 | onglet Vertraege | la ligne d'echeance d'un contrat : logement, mois, montant, etat de paiement |
-| `hoch474-unterkunft` ② | 4 | V3 | UnterkunftBereich | l'ELEMENT RACINE de l'ecran « unterkunft », avec le nom de la vue lui-meme (`data-anker="unterkunft"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 
 ### `src/modules/unterkunft/components/UnterkunftHaeuser.jsx` — 4 ancre(s), 29 citation(s)
 
@@ -625,11 +625,11 @@ glouton déterministe : le fichier le plus lourd d'abord, toujours au paquet le 
 
 | paquet | fichiers | endroits | noms | citations |
 |---|---|---|---|---|
-| **ANC1** | 19 | 26 | 77 | 527 |
+| **ANC1** | 19 | 26 | 81 | 529 |
 | **ANC2** | 1 | 28 | 77 | 346 |
-| **ANC3** | 18 | 25 | 76 | 956 |
+| **ANC3** | 18 | 25 | 72 | 957 |
 
-### ANC1 — 19 fichier(s), 26 endroit(s), 527 citation(s)
+### ANC1 — 19 fichier(s), 26 endroit(s), 529 citation(s)
 
 Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
 section ③ ci-dessus.
@@ -639,10 +639,10 @@ section ③ ci-dessus.
 | `src/modules/koordination/components/TeamleiterBereich.jsx` | 3 | 100 |
 | `src/modules/koordination/components/GfCockpit.jsx` | 1 | 18 |
 | `src/modules/diagnose/components/DiagnoseView.jsx` | 4 | 83 |
-| `src/modules/unterkunft/components/UnterkunftBereich.jsx` | 2 | 38 |
+| `src/modules/unterkunft/components/UnterkunftBereich.jsx` | 2 | 39 |
 | `src/modules/verwaltung/components/VerwaltungBereich.jsx` | 2 | 20 |
 | `src/modules/kraftstoff/components/LeitstandBelege.jsx` | 1 | 83 |
-| `src/modules/dateien/components/BaustellenPostfach.jsx` | 1 | 42 |
+| `src/modules/unterkunft/components/UnterkunftVertraege.jsx` | 1 | 43 |
 | `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` | 1 | 38 |
 | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx` | 1 | 29 |
 | `src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx` | 1 | 25 |
@@ -665,7 +665,7 @@ section ③ ci-dessus.
 |---|---|---|
 | `src/legacy/App.jsx` | 28 | 346 |
 
-### ANC3 — 18 fichier(s), 25 endroit(s), 956 citation(s)
+### ANC3 — 18 fichier(s), 25 endroit(s), 957 citation(s)
 
 Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
 section ③ ci-dessus.
@@ -678,7 +678,7 @@ section ③ ci-dessus.
 | `src/modules/lohn/components/BueroTab.jsx` | 1 | 105 |
 | `src/modules/verwaltung/components/BestaetigungenTab.jsx` | 1 | 94 |
 | `src/modules/material/components/MaterialMaBereich.jsx` | 1 | 59 |
-| `src/modules/unterkunft/components/UnterkunftVertraege.jsx` | 1 | 41 |
+| `src/modules/dateien/components/BaustellenPostfach.jsx` | 1 | 42 |
 | `src/modules/lohn/components/NachweisTab.jsx` | 1 | 38 |
 | `src/modules/fuhrpark/components/FuhrparkBereich.jsx` | 1 | 25 |
 | `src/modules/lohn/components/KlaerungTab.jsx` | 1 | 21 |

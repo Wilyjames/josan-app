@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-23T15:06:42.779Z",
+ "erzeugtAm": "2026-10-23T15:27:26.025Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7336
+   "gestes": 7345
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,8 +27,8 @@
   "liens": 2146,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7336,
-  "gestesPorteurs": 5431,
+  "gestes": 7345,
+  "gestesPorteurs": 5440,
   "liensOuverts": 2146,
   "liensFermes": 0,
   "liensSansGeste": 0,
@@ -36,7 +36,7 @@
   "portesEcriture": 522,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13404,
+  "lectures": 13412,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -46808,6 +46808,30 @@
      ]
     },
     {
+     "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.aendern#kontrolle",
+     "tor": "unterkunftRepository.aendern",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftRepository.aendern>kv:state:eventlog",
+      "lien:unterkunftRepository.aendern>kv:state:notifv2",
+      "lien:unterkunftRepository.aendern>kv:state:unterkunft",
+      "lien:unterkunftRepository.aendern>lokal:verlauf:offen",
+      "lien:unterkunftRepository.aendern>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.belegen#kontrolle",
+     "tor": "unterkunftRepository.belegen",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftRepository.belegen>kv:state:eventlog",
+      "lien:unterkunftRepository.belegen>kv:state:notifv2",
+      "lien:unterkunftRepository.belegen>kv:state:unterkunft",
+      "lien:unterkunftRepository.belegen>lokal:verlauf:offen",
+      "lien:unterkunftRepository.belegen>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.belegungAendern#kontrolle",
      "tor": "unterkunftRepository.belegungAendern",
      "akteur": "unterkunft",
@@ -46844,6 +46868,20 @@
      ]
     },
     {
+     "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.loeschen#kontrolle",
+     "tor": "unterkunftRepository.loeschen",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftRepository.loeschen>kv:state:eventlog",
+      "lien:unterkunftRepository.loeschen>kv:state:notifv2",
+      "lien:unterkunftRepository.loeschen>kv:state:unterkunft",
+      "lien:unterkunftRepository.loeschen>kv:state:unterkunft_entscheidungen",
+      "lien:unterkunftRepository.loeschen>kv:state:unterkunft_zuordnungen",
+      "lien:unterkunftRepository.loeschen>lokal:verlauf:offen",
+      "lien:unterkunftRepository.loeschen>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.zahlungErfassen#kontrolle",
      "tor": "unterkunftRepository.zahlungErfassen",
      "akteur": "unterkunft",
@@ -46861,6 +46899,38 @@
       "lien:unterkunftRepository.zahlungLoeschen>kv:state:eventlog",
       "lien:unterkunftRepository.zahlungLoeschen>kv:state:unterkunft",
       "lien:unterkunftRepository.zahlungLoeschen>lokal:verlauf:offen"
+     ]
+    },
+    {
+     "id": "2026-12-03|unterkunft|monat-zu|unterkunftVertragRepository.aendern#kontrolle",
+     "tor": "unterkunftVertragRepository.aendern",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftVertragRepository.aendern>kv:state:eventlog",
+      "lien:unterkunftVertragRepository.aendern>kv:state:unterkunft_vertraege",
+      "lien:unterkunftVertragRepository.aendern>lokal:verlauf:offen"
+     ]
+    },
+    {
+     "id": "2026-12-03|unterkunft|monat-zu|unterkunftVertragRepository.anlegen#kontrolle",
+     "tor": "unterkunftVertragRepository.anlegen",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftVertragRepository.anlegen>kv:state:eventlog",
+      "lien:unterkunftVertragRepository.anlegen>kv:state:unterkunft_vertraege",
+      "lien:unterkunftVertragRepository.anlegen>lokal:verlauf:offen"
+     ]
+    },
+    {
+     "id": "2026-12-03|unterkunft|monat-zu|unterkunftVertragRepository.beenden#kontrolle",
+     "tor": "unterkunftVertragRepository.beenden",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftVertragRepository.beenden>kv:state:eventlog",
+      "lien:unterkunftVertragRepository.beenden>kv:state:notifv2",
+      "lien:unterkunftVertragRepository.beenden>kv:state:unterkunft_vertraege",
+      "lien:unterkunftVertragRepository.beenden>lokal:verlauf:offen",
+      "lien:unterkunftVertragRepository.beenden>tabelle:notifications"
      ]
     },
     {
@@ -46923,6 +46993,42 @@
       "lien:unterkunftZahlungRepository.planen>kv:state:eventlog",
       "lien:unterkunftZahlungRepository.planen>kv:state:unterkunft_zahlungen",
       "lien:unterkunftZahlungRepository.planen>lokal:verlauf:offen"
+     ]
+    },
+    {
+     "id": "2026-12-03|unterkunft|monat-zu|unterkunftZuordnungRepository.aendern#kontrolle",
+     "tor": "unterkunftZuordnungRepository.aendern",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftZuordnungRepository.aendern>kv:state:eventlog",
+      "lien:unterkunftZuordnungRepository.aendern>kv:state:notifv2",
+      "lien:unterkunftZuordnungRepository.aendern>kv:state:unterkunft_zuordnungen",
+      "lien:unterkunftZuordnungRepository.aendern>lokal:verlauf:offen",
+      "lien:unterkunftZuordnungRepository.aendern>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-03|unterkunft|monat-zu|unterkunftZuordnungRepository.anlegen#kontrolle",
+     "tor": "unterkunftZuordnungRepository.anlegen",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftZuordnungRepository.anlegen>kv:state:eventlog",
+      "lien:unterkunftZuordnungRepository.anlegen>kv:state:notifv2",
+      "lien:unterkunftZuordnungRepository.anlegen>kv:state:unterkunft_zuordnungen",
+      "lien:unterkunftZuordnungRepository.anlegen>lokal:verlauf:offen",
+      "lien:unterkunftZuordnungRepository.anlegen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-03|unterkunft|monat-zu|unterkunftZuordnungRepository.beenden#kontrolle",
+     "tor": "unterkunftZuordnungRepository.beenden",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftZuordnungRepository.beenden>kv:state:eventlog",
+      "lien:unterkunftZuordnungRepository.beenden>kv:state:notifv2",
+      "lien:unterkunftZuordnungRepository.beenden>kv:state:unterkunft_zuordnungen",
+      "lien:unterkunftZuordnungRepository.beenden>lokal:verlauf:offen",
+      "lien:unterkunftZuordnungRepository.beenden>tabelle:notifications"
      ]
     },
     {
@@ -49641,6 +49747,16 @@
     "unterkunftEntscheidungRepository.schrittSetzen>kv:state:eventlog",
     "unterkunftEntscheidungRepository.schrittSetzen>kv:state:unterkunft_entscheidungen",
     "unterkunftEntscheidungRepository.schrittSetzen>lokal:verlauf:offen",
+    "unterkunftRepository.aendern>kv:state:eventlog",
+    "unterkunftRepository.aendern>kv:state:notifv2",
+    "unterkunftRepository.aendern>kv:state:unterkunft",
+    "unterkunftRepository.aendern>lokal:verlauf:offen",
+    "unterkunftRepository.aendern>tabelle:notifications",
+    "unterkunftRepository.belegen>kv:state:eventlog",
+    "unterkunftRepository.belegen>kv:state:notifv2",
+    "unterkunftRepository.belegen>kv:state:unterkunft",
+    "unterkunftRepository.belegen>lokal:verlauf:offen",
+    "unterkunftRepository.belegen>tabelle:notifications",
     "unterkunftRepository.belegungAendern>kv:state:eventlog",
     "unterkunftRepository.belegungAendern>kv:state:notifv2",
     "unterkunftRepository.belegungAendern>kv:state:unterkunft",
@@ -49656,6 +49772,13 @@
     "unterkunftRepository.freigeben>kv:state:unterkunft",
     "unterkunftRepository.freigeben>lokal:verlauf:offen",
     "unterkunftRepository.freigeben>tabelle:notifications",
+    "unterkunftRepository.loeschen>kv:state:eventlog",
+    "unterkunftRepository.loeschen>kv:state:notifv2",
+    "unterkunftRepository.loeschen>kv:state:unterkunft",
+    "unterkunftRepository.loeschen>kv:state:unterkunft_entscheidungen",
+    "unterkunftRepository.loeschen>kv:state:unterkunft_zuordnungen",
+    "unterkunftRepository.loeschen>lokal:verlauf:offen",
+    "unterkunftRepository.loeschen>tabelle:notifications",
     "unterkunftRepository.tagSetzen>kv:state:eventlog",
     "unterkunftRepository.tagSetzen>kv:state:notifv2",
     "unterkunftRepository.tagSetzen>kv:state:unterkunft",
@@ -49667,6 +49790,17 @@
     "unterkunftRepository.zahlungLoeschen>kv:state:eventlog",
     "unterkunftRepository.zahlungLoeschen>kv:state:unterkunft",
     "unterkunftRepository.zahlungLoeschen>lokal:verlauf:offen",
+    "unterkunftVertragRepository.aendern>kv:state:eventlog",
+    "unterkunftVertragRepository.aendern>kv:state:unterkunft_vertraege",
+    "unterkunftVertragRepository.aendern>lokal:verlauf:offen",
+    "unterkunftVertragRepository.anlegen>kv:state:eventlog",
+    "unterkunftVertragRepository.anlegen>kv:state:unterkunft_vertraege",
+    "unterkunftVertragRepository.anlegen>lokal:verlauf:offen",
+    "unterkunftVertragRepository.beenden>kv:state:eventlog",
+    "unterkunftVertragRepository.beenden>kv:state:notifv2",
+    "unterkunftVertragRepository.beenden>kv:state:unterkunft_vertraege",
+    "unterkunftVertragRepository.beenden>lokal:verlauf:offen",
+    "unterkunftVertragRepository.beenden>tabelle:notifications",
     "unterkunftVertragRepository.wiederOeffnen>kv:state:eventlog",
     "unterkunftVertragRepository.wiederOeffnen>kv:state:notifv2",
     "unterkunftVertragRepository.wiederOeffnen>kv:state:unterkunft_vertraege",
@@ -49687,6 +49821,21 @@
     "unterkunftZahlungRepository.planen>kv:state:eventlog",
     "unterkunftZahlungRepository.planen>kv:state:unterkunft_zahlungen",
     "unterkunftZahlungRepository.planen>lokal:verlauf:offen",
+    "unterkunftZuordnungRepository.aendern>kv:state:eventlog",
+    "unterkunftZuordnungRepository.aendern>kv:state:notifv2",
+    "unterkunftZuordnungRepository.aendern>kv:state:unterkunft_zuordnungen",
+    "unterkunftZuordnungRepository.aendern>lokal:verlauf:offen",
+    "unterkunftZuordnungRepository.aendern>tabelle:notifications",
+    "unterkunftZuordnungRepository.anlegen>kv:state:eventlog",
+    "unterkunftZuordnungRepository.anlegen>kv:state:notifv2",
+    "unterkunftZuordnungRepository.anlegen>kv:state:unterkunft_zuordnungen",
+    "unterkunftZuordnungRepository.anlegen>lokal:verlauf:offen",
+    "unterkunftZuordnungRepository.anlegen>tabelle:notifications",
+    "unterkunftZuordnungRepository.beenden>kv:state:eventlog",
+    "unterkunftZuordnungRepository.beenden>kv:state:notifv2",
+    "unterkunftZuordnungRepository.beenden>kv:state:unterkunft_zuordnungen",
+    "unterkunftZuordnungRepository.beenden>lokal:verlauf:offen",
+    "unterkunftZuordnungRepository.beenden>tabelle:notifications",
     "unterkunftZuordnungRepository.wiederOeffnen>kv:state:eventlog",
     "unterkunftZuordnungRepository.wiederOeffnen>kv:state:notifv2",
     "unterkunftZuordnungRepository.wiederOeffnen>kv:state:unterkunft_zuordnungen",
@@ -78714,7 +78863,7 @@
    "2026-11-28|qm|falscher-akteur|unterkunftRepository.aendern#kontrolle",
    "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.aendern#kontrolle",
    "2026-11-28|unterkunft|passage|unterkunftRepository.aendern#kontrolle",
-   "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.aendern#kontrolle"
+   "2026-12-03|unterkunft|monat-zu|unterkunftRepository.aendern#kontrolle"
   ],
   "unterkunft-anlegen": [
    "2026-11-28|gf|veraltet|unterkunftRepository.anlegen#kontrolle",
@@ -78770,7 +78919,7 @@
    "2026-11-28|qm|falscher-akteur|unterkunftRepository.loeschen#kontrolle",
    "2026-11-28|unterkunft|ohne-grund|unterkunftRepository.loeschen#kontrolle",
    "2026-11-28|unterkunft|passage|unterkunftRepository.loeschen#kontrolle",
-   "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.loeschen#kontrolle"
+   "2026-12-03|unterkunft|monat-zu|unterkunftRepository.loeschen#kontrolle"
   ],
   "unterkunft-msgs": [
    "2026-11-27|mitarbeiter|funktion|mitarbeiter-unterkunft#v3",
@@ -78801,7 +78950,7 @@
    "2026-11-30|qm|falscher-akteur|unterkunftVertragRepository.beenden#kontrolle",
    "2026-11-30|unterkunft|ohne-g0|unterkunftVertragRepository.beenden#kontrolle",
    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.beenden#kontrolle",
-   "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.beenden#kontrolle"
+   "2026-12-03|unterkunft|monat-zu|unterkunftVertragRepository.beenden#kontrolle"
   ],
   "unterkunft-vertrag-wieder-oeffnen": [
    "2026-11-30|gf|veraltet|unterkunftVertragRepository.wiederOeffnen#kontrolle",
