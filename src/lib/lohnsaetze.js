@@ -588,11 +588,34 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
     }
     const ok = await schreiben(LOHNSAETZE_KEY, neu);
     if (ok === false) {
-      // `spiegelSchreiben` a déjà montré la vraie collision. Marquer l'erreur
-      // évite qu'un appelant ajoute un deuxième toast pour le même refus.
-      const e = new Error("Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.");
-      e.bereitsGemeldet = true;
-      throw e;
+      // STAMM-REFUS-MUET-BEREITS-GEMELDET-01 — 23.10.2026, O4 (périmètre
+      // étendu par écrit, CONSIGNES §0 bis 8aff7d93a).
+      //
+      // ICI VIVAIT `e.bereitsGemeldet = true`, sur la foi d'une phrase :
+      // « `spiegelSchreiben` a déjà montré la vraie collision ». LA PRÉMISSE
+      // EST FAUSSE HORS COLLISION — `spiegelSchreiben` (App.jsx:1928) fait,
+      // en toutes lettres, `if(!istKollision(e)){console.warn(...);return
+      // false;}` : un refus de DROIT, une contrainte violée, une charge trop
+      // grosse rendent `false` après un simple `console.warn`, SANS AUCUN
+      // TOAST. Et App.jsx:2441 se taisait sur cette affirmation
+      // (`if(!e?.bereitsGemeldet)`). Un refus DÉFINITIF de la clef de paie ne
+      // montrait donc RIEN.
+      //
+      // LA CAUSE PROFONDE : `false` NE PORTE AUCUNE RAISON. On ne peut pas
+      // savoir ici POURQUOI l'écriture a échoué, donc on ne peut pas affirmer
+      // qu'elle a été montrée. C'était une SUPPOSITION écrite comme un fait.
+      // On cesse de l'affirmer : l'appelant parle, et un refus ne se tait
+      // jamais (X05).
+      //
+      // CE QUE ÇA COÛTE, ET JE LE DIS : sur une VRAIE collision, App.jsx
+      // ajoutera sa phrase générique après la phrase nommée de
+      // `spiegelSchreiben` — deux messages pour un refus. Un désagrément
+      // contre une perte de paie muette : le change est bon.
+      //
+      // LA CURE COMPLÈTE EST CHEZ O1, À App.jsx:1928 : que `spiegelSchreiben`
+      // rende la RAISON au lieu d'un `false` nu, et l'appelant saura s'il doit
+      // parler. Je nomme la ligne, je n'y écris pas — ce fichier est à O1.
+      throw new Error("Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.");
     }
     lohnsaetzeMerken(neu);
   }
