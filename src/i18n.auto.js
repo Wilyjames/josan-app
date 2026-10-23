@@ -13903,6 +13903,7 @@ export default {
     "Keine Berechtigung — dein Profil darf die Stundensätze nur lesen. Die Änderung wurde nicht gespeichert.": "Pas d'autorisation — ton profil peut seulement lire les taux horaires. La modification n'a pas été enregistrée.",
     "Plan nicht lesbar — ob am Schulungstag schon Schichten stehen, ist nicht geprüft": "Plan illisible — la présence de missions le jour de la formation n'a pas été vérifiée",
     "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen": "Pas de droit d'écriture « Kraftstoff » — l'autorisation a été retirée",
+    "Keine Berechtigung: der Server hat diese Änderung abgelehnt — dieses Profil darf die Daten lesen, aber nicht ändern.": "Pas d'autorisation : le serveur a refusé cette modification — ce profil peut lire les données, mais pas les modifier.",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27786,6 +27787,7 @@ export default {
     "Keine Berechtigung — dein Profil darf die Stundensätze nur lesen. Die Änderung wurde nicht gespeichert.": "No permission — your profile may only read the hourly rates. The change was not saved.",
     "Plan nicht lesbar — ob am Schulungstag schon Schichten stehen, ist nicht geprüft": "Plan not readable — whether shifts are already scheduled on the training day was not checked",
     "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen": "No “Kraftstoff” write permission — the authorization was revoked",
+    "Keine Berechtigung: der Server hat diese Änderung abgelehnt — dieses Profil darf die Daten lesen, aber nicht ändern.": "No permission: the server rejected this change — this profile may read the data, but not change it.",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41669,6 +41671,7 @@ export default {
     "Keine Berechtigung — dein Profil darf die Stundensätze nur lesen. Die Änderung wurde nicht gespeichert.": "Yetki yok — profilin saatlik ücretleri yalnızca okuyabilir. Değişiklik kaydedilmedi.",
     "Plan nicht lesbar — ob am Schulungstag schon Schichten stehen, ist nicht geprüft": "Plan okunamadı — eğitim gününde planlanmış vardiya olup olmadığı kontrol edilmedi",
     "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen": "„Kraftstoff“ yazma yetkisi yok — onay geri alındı",
+    "Keine Berechtigung: der Server hat diese Änderung abgelehnt — dieses Profil darf die Daten lesen, aber nicht ändern.": "Yetki yok: sunucu bu değişikliği reddetti — bu profil verileri okuyabilir ama değiştiremez.",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55558,6 +55561,7 @@ export default {
     "Keine Berechtigung — dein Profil darf die Stundensätze nur lesen. Die Änderung wurde nicht gespeichert.": "Brak uprawnień — twój profil może tylko odczytywać stawki godzinowe. Zmiana nie została zapisana.",
     "Plan nicht lesbar — ob am Schulungstag schon Schichten stehen, ist nicht geprüft": "Plan nieczytelny — nie sprawdzono, czy w dniu szkolenia są już zaplanowane zmiany",
     "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen": "Brak prawa zapisu „Kraftstoff” — zgoda została cofnięta",
+    "Keine Berechtigung: der Server hat diese Änderung abgelehnt — dieses Profil darf die Daten lesen, aber nicht ändern.": "Brak uprawnień: serwer odrzucił tę zmianę — ten profil może odczytywać dane, ale nie może ich zmieniać.",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -69442,5 +69446,6 @@ export default {
     "Keine Berechtigung — dein Profil darf die Stundensätze nur lesen. Die Änderung wurde nicht gespeichert.": "Fără permisiune — profilul tău poate doar citi tarifele orare. Modificarea nu a fost salvată.",
     "Plan nicht lesbar — ob am Schulungstag schon Schichten stehen, ist nicht geprüft": "Plan ilizibil — nu s-a verificat dacă există deja ture planificate în ziua instruirii",
     "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen": "Fără drept de scriere „Kraftstoff” — aprobarea a fost retrasă",
+    "Keine Berechtigung: der Server hat diese Änderung abgelehnt — dieses Profil darf die Daten lesen, aber nicht ändern.": "Fără permisiune: serverul a respins această modificare — acest profil poate citi datele, dar nu le poate modifica.",
   }
 };
