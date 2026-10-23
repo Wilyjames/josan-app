@@ -200,6 +200,11 @@
     "7) Chapitre 7 (S034, gestes einsatzleiter 'Reponse stellvertretend' pour les 5 salaries).",
     "8) H-N (7 Baustellen) + repartition des 7 MA m06-m12 : apres S028/dokumentRegel ET apres 2-7 ci-dessus."
   ],
+  "REGLE_NEUVE_05h14_UTC_23_10_jamais_fullPage": {
+    "recu": "Coordinateur cloud, confirmation creneau f7b1d3c23 fusionne kampagne f804a028e -- decision deleguee S0bis 73879e77d : correcte de ne rien ouvrir (pas de jour sur fixture, pas touche dokumentRegel)",
+    "regle": "DESORMAIS : plus de capture fullPage=true nulle part, meme le filet d erreur (mes scripts font encore `page.screenshot({path: echec.png, fullPage: true})` dans le catch -- a corriger dans tout NOUVEAU script a partir de maintenant : toujours borne (clip sur une zone precise, jamais plein ecran), meme en cas d erreur fatale ou de capture de secours.",
+    "statut": "applique a partir de ce creneau pour tout script neuf ; les scripts deja ecrits/commits restent en l etat (pas de reecriture retroactive demandee)."
+  },
   "note_methode": "Garde RAM/charge : un seul contexte navigateur a la fois, ferme apres chaque lot. Sur un symptome de chargement bloque (WIRD GELADEN statique, ou maison-ne-se-pose-pas), NE PAS insister en boucle -- chaque essai ajoute de la charge a un backend deja sature (doctrine partagee avec S1-bureau, COORDINATION.md 22.10 15h50). Verifier d'abord si le symptome est partage par d'autres lignes avant de le cataloguer comme ecart produit.",
   "historique_passes_anterieures_conserve_pour_memoire": {
     "passe_22-10-aprem_S028_bloque_URGENT_decouverte_majeure": "Le champ k2-gemeldet (NamensWahl) revient vide apres rechargement -- PAS une perte d'ecriture silencieuse : bandeau ROUGE MOTIVE 'Pruefungsschein ... (fehlt)' affiche AVANT tout rechargement (NamensWahl.jsx l.153-169, WIRKUNG.VERWEIGERT court-circuite onWahl, aucune ecriture meme tentee). Relie a BLANC-S1-chap3-005 (chapitre 3 Verwaltung, creation de Pruefungsscheine qui ne persiste pas). Desormais contourne par l'ordre dokumentRegel=nur_abgelaufen de Wilfrid, en attente de pose (voir dokumentRegel_S028_TOUJOURS_BLOQUE ci-dessus).",
