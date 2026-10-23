@@ -105,89 +105,24 @@ faux, c'est cinq fois la même erreur.
 
 ---
 
-# LE CORRECTIF POSÉ (23.10, après le rappel des cinq langues)
+## 23.10, suite : l'ABW est RETIRÉE, et j'ai retiré mon correctif
 
-La principale rappelle qu'un libellé neuf se livre dans les cinq langues le
-jour même, et que « Istzeit fehlt » part donc dans mon commit. Le rappel porte
-sur la **politique de langue**, pas sur ma mesure. Et il existe une synthèse
-meilleure que mon refus comme que la demande telle quelle.
+La principale a retiré ABW-LOHNKOSTEN-NULL-OHNE-IST-01. Ses mots : « le lot A a
+raison […] Merci à lot A de m'avoir contredit avec la ligne de code. » Et la
+consigne qui suit : **aucun message n'est posé tant que la cause du zéro n'est
+pas lue.**
 
-## Le vrai défaut était l'INVERSE d'un zéro muet : un MONTANT muet
+J'avais entre-temps posé « Istzeit fehlt » (commit `3c627ae95`) comme
+avertissement de **provenance** — l'euro repose sur le plan, pas sur des heures
+constatées — avec ses cinq langues et un drapeau `aufIst` sur la ligne. Son
+message était en file **avant** mon push, et je ne l'avais pas encore lu.
 
-Puisque l'Istzeit manquante ne produit pas un zéro mais fait payer **le plan**,
-le danger n'est pas un zéro sans motif — c'est un **euro qui repose sur des
-heures jamais constatées**, sans que le document le dise. Le Stundenzettel part
-au Mitarbeiter et au Steuerberater : il doit nommer sa source. « Une source
-absente et un chiffre disent deux choses » — le principe de la principale tient,
-c'est seulement le chiffre qui n'est pas celui qu'on croyait.
+**J'ai donc tout retiré** (`git revert 3c627ae95`) : `nachweis.js` est revenu à
+ses 1373 lignes d'origine, les cinq clés i18n sont retirées, `NachweisTab.jsx`
+est intact. Ce qui reste au dépôt : la **mesure**, dans ce banc (7/7) et dans
+celui d'A17 (7/7), et le correctif prêt à reposer tel quel — deux lignes
+remplacées sur place et une clé en cinq langues — le jour où la cause sera lue
+et où la principale le dira.
 
-« Istzeit fehlt » est donc posé, et il est **vrai** : il ne prétend plus
-expliquer un zéro, il avertit d'une **provenance**.
-
-## Ce qui change, et ce qui ne change pas
-
-**Le calcul ne bouge pas d'un centime.** `nachweisMonat` rend le même euro
-qu'avant ; aucun plancher n'est appliqué (voir la règle citée plus haut).
-
-Deux lignes **remplacées sur place** dans `nachweis.js` — 1373 lignes avant,
-1373 après, donc aucune citation par numéro déplacée :
-
-- l.289 : `const { e: eff } = istEinsatz(…)` → `const { e: eff, ist: aufIst } = istEinsatz(…)`.
-  Le drapeau était **jeté par la destructuration** : l'écran ne pouvait pas
-  savoir que l'euro reposait sur le plan.
-- l.330 : `aufIst` voyage jusqu'à la ligne, à côté de `ausfall`.
-
-Dans `NachweisTab.jsx`, un helper pur et une ligne d'affichage :
-
-```js
-function tageOhneIstzeit(n) {
-  return ((n && n.zeilen) || [])
-    .filter((z) => z.art === "einsatz" && z.netMin > 0 && !z.aufIst
-      && String(z.datum || "") >= ISTZEIT_PFLICHT_AB)
-    .map((z) => z.datum);
-}
-```
-
-`ISTZEIT_PFLICHT_AB` est **importé** de `modules/durchfuehrung/abschluss.js`
-l.38 — la date vit à un endroit, celui que la porte de la clôture interroge
-déjà. Le Stundenzettel ne s'en invente pas une seconde. Une journée d'avant le
-Stichtag n'est pas en cause : avant lui, le relevé n'était pas dû.
-
-La phrase se pose **sous** le total, à côté de celle du n°138, et nomme les
-journées concernées.
-
-## Les cinq langues, le jour même
-
-| | |
-|---|---|
-| de (clé) | `Istzeit fehlt — der Lohn rechnet auf dem Plan, nicht auf erfassten Zeiten.` |
-| fr | Istzeit manquante — le salaire est calculé sur le plan, pas sur des heures constatées. |
-| en | Istzeit missing — pay is calculated on the plan, not on recorded hours. |
-| tr | Istzeit eksik — ücret plana göre hesaplanıyor, kaydedilen saatlere göre değil. |
-| pl | Brak Istzeit — wynagrodzenie liczone jest z planu, nie z zapisanych godzin. |
-| ro | Istzeit lipsește — salariul se calculează pe plan, nu pe orele înregistrate. |
-
-Posées en **fin de bloc** de chaque langue, comme la campagne le veut :
-**13 232 clés par langue**, les cinq blocs égaux. Aucune clé ne passe par O1 —
-elles sont dans mon commit.
-
-## Rejeux
-
-- le banc : **11/11 vert** (7 de mesure + 4 de garde du correctif) ;
-- `n138-null-euro-sagt-warum` + `design.klassen-existieren` : verts — la phrase
-  voisine n'a pas bougé et aucune classe n'est inventée ;
-- `src/modules/lohn` + `src/modules/durchfuehrung` + les gardes du dictionnaire :
-  **206 fichiers verts sur 207, 2303 tests sur 2304**. Le seul rouge est le
-  n°337 ⑧ déjà routé à Istzeiten, et il est **inchangé** : `ro: 7` avant comme
-  après, `fr:9 / tr:13 / pl:9` identiques — ma traduction roumaine porte son
-  signe (`lipsește`) et n'ajoute aucun candidat ;
-- Gate Sweep : **679 portes, gruen 4245, rot 0** — identique, registre non
-  touché d'un octet.
-
-## Ce qui reste à la décision du lot Istzeiten
-
-La phrase **avertit** ; elle ne tranche pas. Faut-il, après
-`ISTZEIT_PFLICHT_AB`, continuer à payer sur le plan quand le relevé est dû ?
-Le code le fait, délibérément. Si la réponse est non, le remède est un
-changement de **calcul**, et il vit dans leur doctrine, pas dans mon panneau.
-D'ici là, le document ne mentira plus par omission sur sa source.
+Le verdict sujet par sujet, sur les pièces de Lohn, est dans
+`fix/CAUSE-DU-ZERO-SUR-PIECES.md`.

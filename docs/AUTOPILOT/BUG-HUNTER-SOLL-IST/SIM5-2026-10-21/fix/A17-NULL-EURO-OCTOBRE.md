@@ -75,11 +75,21 @@ la condition est `n.lohnkosten.grundlohn.stunden > 0 && !n.lohnkosten.gesamt` :
 - **0,00 € SANS** cette phrase → le mois ne porte **aucune heure facturable**, et
   le zéro est le résultat exact.
 
-Lohn a rapporté les cinq sujets à 0,00 € sans mentionner cette phrase, et la
-fixture met toutes les heures en novembre : **c'est le second cas**. Une seule
-observation reste à confirmer côté pièces, et elle est gratuite — la ligne
-journalière d'octobre porte-t-elle des `Std.` ? Si elle est à 0 h, le dossier est
-clos sans ABW.
+La fixture met toutes les heures en **novembre**, et c'est elle qui porte le
+verdict du mois. Deux observations restent à faire côté pièces, et elles sont
+gratuites : la ligne journalière d'octobre porte-t-elle des `Std.` ? et la phrase
+du n°138 est-elle à l'écran ? Si les `Std.` sont à 0, le dossier est clos sans
+ABW.
+
+> **CORRECTION DU 23.10 (après lecture du rendu de Lohn, `9982955d7`).** Dans une
+> version antérieure de ce document j'ai écrit que Lohn avait rapporté les cinq
+> sujets « sans mentionner cette phrase », et j'en ai conclu « c'est le second
+> cas ». **L'inférence était trop forte et je la retire.** Lohn écrit que la
+> recherche du texte du hint est « actuellement absente du script » : personne ne
+> l'a cherchée. Une absence de mention n'est pas une absence de phrase. Le
+> verdict du mois tient (il repose sur la fixture, pas sur ce raisonnement), mais
+> le discriminant du n°138 reste **non lu**. Suite détaillée, sujet par sujet,
+> dans `fix/CAUSE-DU-ZERO-SUR-PIECES.md`.
 
 ## Deux nuances de la même famille, dites pour qu'on ne les redécouvre pas
 
