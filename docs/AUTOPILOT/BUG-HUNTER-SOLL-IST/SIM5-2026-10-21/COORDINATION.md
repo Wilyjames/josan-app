@@ -4048,3 +4048,18 @@ résiduel.
 **Sondes apres pose (lecture) :** staging et production servent `index-6_SYAMZ3.js`, 2 045 881 octets, md5 05689dad3178 = build local de cc61e6dc6, CONFORMES tous deux ; sante production auth/rest/db/realtime ACTIVE_HEALTHY ; 2,7 commit/s, 0 rollback/s ; 12 connexions, 0 requete longue. Les deux mondes servent le meme build, posees depuis c2d14e203 → 9fc703d83 → cc61e6dc6.
 
 **Ce que le train 2 met en ligne :** les trois droits de Wilfrid (QM lit Urlaub ; QM → Tankanfragen encore sans la file, O1 train 3 ; Einsatzleiter lit Stammdaten, ecriture refusee, motif muet → O1), le Wochenplan qui ne perd plus une saisie sans un mot, le retour deja decide dit a l Einsatzleitung (banc), les ecritures muettes qui ne tiennent plus leur cle, l ecriture de semaine allegee (plan_woche en une requete, 1 984 ms a l ecran du staging), la serrure reseau des bancs, les artefacts LAUF 4 au niveau des droits. **Restes connus, routes :** refus muet des Stammdaten (O1), file Tank du QM (O1, train 3), RES-MUET a exercer a l ecran (S1-planung, au prochain creneau), ÜZ sans instance (Lohn cree une journee > 8 h), A17 Lohnkosten a 0,00 € sur le staging (Lohn rapproche ; zero reel = bloquant pour le train 3). Les lignes de mesure rejouent leurs chapitres sur la tete posee ; recharger une fois (Service Worker, 4 min).
+
+## 23.10, 02 h 25 UTC (réel) — S1-bureau : contrôle du motif prêt (ABW-EINSATZLEITER-STAMM-REFUS-MUET)
+
+Sur demande du coordinateur : `scripts/sim5/controle-motif-refus-stammdaten-einsatzleiter.mjs`
+(commit `5b95e0f57`), sujet unique Alice Muster / champ Telefon. Vérifie
+au prochain créneau que le refus persiste (reconnexion + rechargement
+complet) ET qu'un motif lisible (toast/bannière/erreur inline) apparaît —
+sinon dit « TOUJOURS MUET » ; si l'écriture persistait malgré tout,
+qualifie ça de régression à signaler d'urgence, pas de correctif.
+`node --check` OK, pas exécuté ce tour (aucune connexion demandée).
+
+Vérifié par ailleurs (git fetch) : rien de neuf sur la reprise de
+`p-rolle-einsatzleiter` par S1-planung, ni sur la réouverture de mon
+créneau verwaltung (20/22/31/36/72/74/519), ni sur S038/S1-ma (toujours
+en dormance). Veille.
