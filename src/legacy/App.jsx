@@ -375,7 +375,7 @@ import { hinweisSetzen as zusatzHinweisSetzen,
 // le bouton Route, pour les six écrans qui le montrent.
 import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js";
 import { planungRepository, planBasisUebernehmen, istRechtRefus } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx";
-import { maPasst } from "../lib/maSuche.js";
+import { maPasst } from "../lib/maSuche.js"; import { maKennungen, kennungWert } from "../lib/maKennungen.js"; // T5 · A4 (#3) : SAP-Nr. et Share-ID, deux champs de la fiche — import en fin de ligne existante (1:1)
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
 import { NotificationBell, PushOptIn, NotifyAbweisung } from "../modules/notifications/index.js";
@@ -19346,7 +19346,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
           {maSuche.trim()&&!n?<span className="muted" style={{fontSize:13}}>{tt("Kein Mitarbeiter gefunden")}</span>:null}
         </div>;})()}
       <div className="table-scroll ts-karten"><table className="tbl tbl-karten stamm-mitarbeiter">
-        <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>E-Mail</th><th>{tt("Sprache / Language")}</th><th>{tt("Urlaub/J.")}</th>{isAdmin&&<th>{tt("Konto")}</th>}<th/></tr></thead>
+        <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>E-Mail</th><th>{tt("Sprache / Language")}</th><th>{tt("Urlaub/J.")}</th><th>{tt("SAP-Nr.")}</th><th>{tt("Share-ID")}</th>{isAdmin&&<th>{tt("Konto")}</th>}<th/></tr></thead>
         {/* ============================================================
             06.09.2026 · S75/KONF2 — LA LIGNE QU'AUCUN INSTRUMENT NE SAVAIT
             DÉSIGNER. Le nom d'un Mitarbeiter vit dans un `<input>` (ligne
@@ -19391,7 +19391,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
           {/* la largeur nommee `.w-menge` (6ch) remplace le 62 px en dur — elle
               retombe a 100 % sous 390 px par la regle de la maison (l.89). */}
           <td data-lbl={tt("Urlaub/J.")}><GeduldigesFeld className="inp cell w-menge" ankerName="ma-urlaubtage" type="number" min="0" value={m.urlaubTage??""} placeholder={String(sd.urlaubTage||25)} title={tt("Urlaubsanspruch pro Jahr (leer = Standard)")}
-            pruefen={(v)=>zahlUrteil(v,{min:0,max:365,ganz:true})} onCommit={(v)=>upd(m.id,"urlaubTage",zahlWert(v))}/></td>
+            pruefen={(v)=>zahlUrteil(v,{min:0,max:365,ganz:true})} onCommit={(v)=>upd(m.id,"urlaubTage",zahlWert(v))}/></td><td data-lbl={tt("SAP-Nr.")}><StammTextFeld className="inp cell mono" data-testid="stammdaten-ma-sapnr" wert={m.sapNr||""} placeholder="—" title={tt("SAP-Nr.")} onSpeichern={v=>upd(m.id,"sapNr",kennungWert(v))}/></td><td data-lbl={tt("Share-ID")}><StammTextFeld className="inp cell mono" data-testid="stammdaten-ma-shareid" wert={m.shareId||""} placeholder="—" title={tt("Share-ID")} onSpeichern={v=>upd(m.id,"shareId",kennungWert(v))}/></td>{/* T5 · A4 (#3) : deux champs de la fiche, ecrits par la MEME porte que l e-mail (`upd` : Verlauf mitarbeiter_geaendert, refus nomme) ; places APRES Urlaub/J. pour que Sprache reste la 6e colonne (banc S21) */}
           {(isAdmin||darfEinladen)&&<td data-lbl={tt("Konto")}>{(()=>{const stand=einladeStand(m);const a=stand.acc;
             // S32 — LE MENSONGE MENAIT A UN ACTE. Liste des comptes non lue
             // (401 mesuré le 04.09) → `accOf` ne trouve personne → l'écran
@@ -21744,7 +21744,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
         <button className="linkbtn" onClick={()=>down(l)}>{tt("Herunterladen")}</button></div>))
         :<Empty>{tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</Empty>}</Sec>
     <Sec n="☰" t="MEINE DATEN" sub="Startpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung).">
-      <div className="prof-row"><span>{tt("Name")}</span><b>{me.name}</b></div>
+      <div className="prof-row"><span>{tt("Name")}</span><b>{me.name}</b></div>{maKennungen(me).map(k=><div key={k.feld} className="prof-row" data-testid={"ma-profil-"+k.anker}><span>{tt(k.label)}</span><b>{k.wert||"—"}</b></div>)}{/* T5 · A4 (#3) : SAP-Nr. et Share-ID de SA fiche, lecture seule — « — » quand la Disposition ne les a pas poses, jamais inventes */}
       {/* U1.5 — MEINE ANGABEN : SES FAITS, JAMAIS SON RANG (D3).
           Place ICI et pas dans un ecran neuf : c est deja l endroit ou il
           corrige son adresse et son telephone. Lui montrer ses trous a
