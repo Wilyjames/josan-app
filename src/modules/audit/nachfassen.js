@@ -98,7 +98,7 @@ export function nachfassMeldung(eingabe) {
     // Le TITRE prend celui de l'étage quand un étage est franchi : l'étage est
     // un palier, pas un compte — il ne change pas chaque matin.
     titel: (stufe && stufe.titel) || "Nachfassen: Anfrage wartet auf Antwort",
-    text: "Das Qualit\u00e4tsmanagement erinnert an diese offene Anfrage.",
+    text: "Das Qualitätsmanagement erinnert an diese offene Anfrage.",
     autor: String(e.autor || "").trim(),
     ts: e.ts || "",
     ref: { art, refId },
