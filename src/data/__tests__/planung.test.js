@@ -36,14 +36,18 @@ function mkWeek() {
 afterEach(() => { setDemo(false); delete globalThis.localStorage; });
 
 describe("sélection du backend (flag)", () => {
-  it("défaut = 'kv' (aucun flag posé)", () => {
+  // SIM5 · 23.10.2026 · ABW-PLAN-MAGAZIN-STANDARD-01 : HORS mode équipe (pas de
+  // `window.storage`, comme ici), le défaut historique reste « kv ». EN mode
+  // équipe, le défaut sans drapeau est le fait des deux mondes, « tables » :
+  // voir sim5-plan-magazin-standard-ohne-flag.test.js.
+  it("défaut = 'kv' hors mode équipe (aucun flag posé, pas de window.storage)", () => {
     expect(planungBackend()).toBe("kv");
   });
   it("localStorage v2:read_from respecté", () => {
     globalThis.localStorage = { getItem: (k) => (k === FLAG_KEY ? "dual" : null), setItem: () => {} };
     expect(planungBackend()).toBe("dual");
   });
-  it("valeur inconnue → repli 'kv'", () => {
+  it("valeur inconnue → repli 'kv' (hors mode équipe)", () => {
     globalThis.localStorage = { getItem: () => "n'importe quoi", setItem: () => {} };
     expect(planungBackend()).toBe("kv");
   });
