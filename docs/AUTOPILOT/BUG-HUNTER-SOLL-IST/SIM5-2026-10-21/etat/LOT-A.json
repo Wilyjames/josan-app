@@ -332,5 +332,23 @@
     "voisins": "src/modules/ln au complet + n°337 : 65 fichiers, 1033 tests, tout vert",
     "a_trancher_et_pas_a_moi": "une 4e source `ist` dans STAND_QUELLE (`src/lib/lnwStand.js`, 0 citation par ligne) serait le remede le plus propre, mais elle est hors de mon mandat et y verser un releve sans sa source ferait dire a l'ecran que le Wochenplan a change — ce serait FAUX.",
     "preuves": "fix/LN-GARDER.md, evidence/LN-GARDER/*, ROUTAGE.jsonl derniere ligne"
+  },
+  "relecture_tolerance_kraftstoff": {
+    "etape": "relecture de bcdf94f76 (sim5/korrektur-kraftstoff-a8) — LECTURE SEULE, rien corrige",
+    "trouvailles": 7,
+    "le_coeur_est_bon": "une seule valeur, une seule cle de cache, une seule porte ; Verlauf complet (qui/quand/vorher/nachher) ; cinq langues 5/5 ; banc qui REND l'ecran ; refus motive a l'ecran",
+    "le_fait_le_plus_utile": "suite rejouee AU COMMIT : 88 fichiers, 991 tests, tout vert — aucune des sept trouvailles ne rougit nulle part",
+    "liste": [
+      "① 1:1 rompu : VerbrauchWoche.jsx 246->223 (1453 citations), KraftstoffLeitstand.jsx 126->138 (519)",
+      "② l'ecran promet au PRESENT la Freigabe automatique, que le commit lui-meme dit etre le volet SUIVANT — en cinq langues",
+      "③ et pour la poser, une phrase VRAIE a ete supprimee (la ligne au Pruefassistenten du Lohn, verifiee encore vraie)",
+      "④ le scenario enregistre kfv-r3 devient injouable : l'ancre d'ecriture n'existe plus, l'autre est un div en lecture seule",
+      "⑤ le rouge d'abord etait un rouge de CHARGEMENT, et le cas ③ du banc VERROUILLE la phrase fausse de ②",
+      "⑥ le refus qui atteint le toast parle de la Freigabe et non de la tolerance, et il est traduit 0/5 — PREEXISTANT, pas une regression",
+      "⑦ le Verlauf est complet mais `logEreignis` n'est pas protege, contre l'idiome ecrit de la maison"
+    ],
+    "deux_hypotheses_a_moi_refutees": "le repli silencieux sur 20 % pendant le chargement (refute : `bereit` exige regelnQ.isSuccess) ; « → Einstellungen » non traduit (refute : la cle est `Einstellungen`, 5 fois — mon sondage cherchait la mauvaise chaine)",
+    "note_de_contexte": "plausibilitaet.js:27 `toleranzBeleg: 0.1`, figee de fait, MAIS autre comparaison (verse vs prouve) — pas une seconde valeur de la meme regle",
+    "preuves": "fix/RELECTURE-TOLERANCE-KRAFTSTOFF.md, evidence/RELECTURE-TOLERANCE/mesures.txt, ROUTAGE.jsonl derniere ligne"
   }
 }
