@@ -262,6 +262,17 @@ async function main() {
       if (r.a17_paie_centime[nom] && !r.a17_paie_centime[nom].erreur) {
         r.a17_paie_centime[nom].lignes_journalieres_completes = lignes.rows || (lignes.erreur ? { erreur: lignes.erreur } : []);
         r.a17_paie_centime[nom].somme_heures_mois_lues_a_l_ecran = sommeHeuresMois;
+        // ---- Suite (02h30 UTC reel, lecture de code sur piece) : src/modules/
+        // lohn/__tests__/n138-null-euro-sagt-warum.test.js documente un hint
+        // dedie, affiche quand stunden>0 && !gesamt : "Kein Stundensatz
+        // hinterlegt...". Le hint affirme toujours la MEME cause (absence de
+        // taux) sans jamais verifier que c'est la vraie cause -- sa PRESENCE
+        // ou son ABSENCE reste une donnee utile a verser, pas une preuve en
+        // elle-meme. ----
+        const hintN138Present = await c.page.evaluate(() => (
+          Array.from(document.querySelectorAll(".hint")).some((d) => /Kein Stundensatz hinterlegt/.test(d.textContent || ""))
+        )).catch(() => null);
+        r.a17_paie_centime[nom].hint_n138_kein_stundensatz_present = hintN138Present;
         const ecranCents2 = r.a17_paie_centime[nom].lohnkosten_gesamt_ecran_cents;
         r.a17_paie_centime[nom].diagnostic_donnee_vs_calcul = (ecranCents2 === 0)
           ? (sommeHeuresMois > 0

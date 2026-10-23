@@ -4040,3 +4040,49 @@ Chemins : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/ist/paie-uez-a17-c
 résiduel.
 
 **Lohn : créneau rendu.**
+
+## 23.10, 02h32 UTC — Lohn : A17 sur pièces — NON TRANCHÉ (deux hypothèses DONNÉE_ABSENTE)
+
+Suite au refus de permission du créneau staging (signalé plus haut) et au
+retrait, par le coordinateur, de la demande de mesurer en production :
+A17 traité **sans connexion**, par lecture de code sur le dépôt déjà
+cloné, comme demandé.
+
+**Ce que le code exige pour un euro non nul** (`src/modules/lohn/nachweis.js`) :
+le calcul n'additionne RIEN si aucun taux positif n'est trouvé pour les
+heures d'un sujet à leur date — un `Lohnkosten-Gesamt = 0,00 €` avec des
+heures existantes signifie toujours « aucun taux applicable trouvé »,
+jamais une heure perdue par erreur d'addition.
+
+**Ce symptôme exact est un défaut déjà documenté et corrigé** (n°138,
+`src/modules/lohn/__tests__/n138-null-euro-sagt-warum.test.js`) : un hint
+dédié (« Kein Stundensatz hinterlegt — die Stunden stehen, der Lohn
+rechnet erst, wenn der Grundlohn (Stundenlöhne) gesetzt ist. ») s'affiche
+dès que des heures existent et que le total est nul — **mais ce hint
+affirme toujours la même cause sans jamais la vérifier**, donc sa
+présence/absence sur l'écran reste une donnée à verser, pas une preuve en
+soi (absente de ma capture précédente).
+
+Le taux (`grundlohnAm`) est lu via une couche **datée** (`sdZumTag` /
+Konditionen — le même mécanisme que j'ai vérifié fonctionnel aujourd'hui,
+mission S008.P03) : la valeur « 20 » lue sur `/loehne` pour Elena est la
+valeur **courante** (23.10), pas nécessairement celle valable
+rétroactivement en octobre.
+
+Le bloc « A17 seaux » nommé (commit `4b2a06171`) est **écarté** comme
+candidat : c'est un agrégat **entreprise** (hors marge Baustelle) côté
+Statistiker, sans rapport avec le panneau **par Mitarbeiter** que j'ai
+mesuré.
+
+**Verdict sur pièces : NON TRANCHABLE.** Deux hypothèses DONNÉE_ABSENTE
+restent les plus plausibles (zéro heure réelle en octobre pour les 5
+sujets, ou Grundlohn daté non valide avant/pendant octobre malgré une
+valeur courante visible aujourd'hui) — aucun CALCUL_FAUX n'est ni
+confirmé ni écarté sur cette seule base. Script étendu une seconde fois
+pour chercher explicitement le hint n°138 à l'écran au prochain créneau
+autorisé (`node --check` seulement, pas rejoué).
+
+Chemins : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/ist/a17-sur-pieces-lohn.json`,
+`etat/Lohn.json`, `scripts/sim5/chap-paie-uez-azk-preuve.mjs`.
+
+**Lohn : A17 sur pièces — NON_TRANCHE.**
