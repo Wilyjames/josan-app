@@ -4518,3 +4518,20 @@ jour-par-jour à corriger ici, donc rien à router à son sujet.
 **Verdict : 0 chemin, parmi les cinq nommés, n'ignore réellement la
 règle** — quatre la consultent correctement, le cinquième n'a pas la
 forme de défaut recherchée.
+
+## 23.10, 05h09 UTC — Lohn : script ÜZ prêt fea90bdf6
+
+Demande du coordinateur : préparer le script du créneau ÜZ pour après la
+pose du train 3, `node --check` seulement, jamais lancé.
+
+Vérifié : `chap-paie-uez-azk-preuve.mjs` (bloc `jour_plus_de_8h_trouve`)
+est déjà prêt et **inchangé** depuis le créneau live du 02h49 UTC (où il a
+tourné sans erreur, simplement sans journée >8h à capturer). Il capture
+l'AZK (Vormonat/Aufbau/Abbau/NEU), le champ ÜZ, l'extrait Lohnkosten et un
+screenshot cadré dès qu'une ligne >8h apparaît. Le garde-fou `build_servi`
+protège déjà contre un build de train 3 encore inconnu — arrêt propre si
+ce n'est pas le bon, pas besoin d'en deviner le nom à l'avance.
+
+`node --check` : SYNTAX_OK. Aucun changement à committer (déjà à jour).
+
+**Lohn : script ÜZ prêt fea90bdf6.**
