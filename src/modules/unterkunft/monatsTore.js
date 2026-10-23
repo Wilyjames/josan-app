@@ -150,6 +150,44 @@ export function belegungPatchMonate({ alt = null, neu = null, patch = null, jetz
   return [...monate].sort();
 }
 
+/** Les mois dont les nuits changent quand l'Auszug (`freigeben`) écrit une
+ *  nouvelle fin de séjour. La liste des mois, triée. Rien n'est lu d'un
+ *  magasin et rien n'est refusé : le refus reste dans `monatSperrePruefen`.
+ *
+ *  LA RÈGLE D'AVANT ÉTAIT CELLE DES DEUX BORNES, et elle est dépassée. Le
+ *  commentaire du train 4 (repository.js:681-684, 18.10.2026) demandait « la
+ *  fin qu'on écrit, et la fin qu'elle remplace » : les deux bornes, et c'était
+ *  déjà plus que chez la plupart de ses voisines. Mais entre elles il peut y
+ *  avoir des mois ENTIERS dont toutes les nuits changent, et aucune borne ne
+ *  les nomme. §0 bis du 23.10.2026 à 02 h 37 (coordinateur cloud par
+ *  délégation) : tout mois dont une nuit change se demande au verrou.
+ *
+ *  ALLONGER COMPTE AUTANT QUE RACCOURCIR : une fin repoussée fait NAÎTRE des
+ *  nuits dans les mois traversés, et un loyer qui naît dans un mois arrêté le
+ *  fausse autant qu'un loyer qui en part. Un seul calcul sert les deux sens —
+ *  `setzeSpanneZwischen` prend les deux bornes dans l'ordre où elles viennent.
+ *
+ *  ET LA FIN OUVERTE ENTRE ICI AUSSI. `bis` vide veut dire « le séjour court
+ *  toujours » : la sortie lui donne une fin, et toutes les nuits du jour écrit
+ *  jusqu'à MAINTENANT s'en vont. L'étendue ne peut pas s'arrêter à une borne
+ *  qui n'existe pas : elle s'arrête au mois courant, le dernier qu'un verrou
+ *  puisse encore fermer. Le mois courant est EMPRUNTÉ à `heuteMonat()`
+ *  (lib/dates.js:268), jamais recalculé — une seule autorité de mot pour un
+ *  seul fait — et `jetzt` permet au banc de le fixer, comme la maison le fait
+ *  déjà ailleurs (`antwortLage(eintrag, { jetzt })`). */
+export function auszugMonate({ alt = null, ende = "", jetzt = "" } = {}) {
+  const neuEnde = monatVon(ende);
+  if (!alt || !neuEnde) return [];
+  const j = clean(jetzt).slice(0, 7);
+  const bisOffen = MONAT_RE.test(j) ? `${j}-01` : `${heuteMonat()}-01`;
+  const monate = new Set();
+  // LES DEUX BORNES RESTENT NOMMÉES — aucun ancien appel ne se perd, et c'est
+  // l'interdit du §9 pris au mot (« aucun ancien vert ne se perd »).
+  setze(monate, ende, alt.bis);
+  setzeSpanneZwischen(monate, ende, alt.bis, bisOffen);
+  return [...monate].sort();
+}
+
 /** Les mois dont le contenu change si `tagSetzen` pose (ou vide) ce jour-là.
  *  La liste des mois, triée. Rien n'est lu d'un magasin et rien n'est refusé.
  *

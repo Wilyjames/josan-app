@@ -1,0 +1,17 @@
+=== LE MODULE ENTIER ===
+ Test Files  86 passed (86)
+      Tests  1144 passed (1144)
+   Start at  05:52:30
+   Duration  86.96s (transform 13.20s, setup 32.19s, import 22.35s, tests 19.21s, environment 9ms)
+
+
+=== LES 70 BANCS HORS MODULE QUI NOMMENT freigeben / Auszug / monatSperre ===
+ Test Files  70 passed (70)
+      Tests  1282 passed (1282)
+
+=== GATE SWEEP DE LA PORTE TOUCHEE (--tor unterkunftRepository.freigeben) ===
+CLOSED MONTH        gruen   687  await monatSperrePruefen(m, "Auszug");
+  -> la ligne CITEE du refus porte toujours le controle, et elle n'a pas bouge d'un octet.
+Les onze controles inchanges ; les deux « ohne » sont ceux que la porte documente
+(MISSING REASON : la porte ne defait rien ; RÜCKWEG : le meme geste remet la valeur d'avant).
+Aucun artefact n'a ete ecrit par cette mesure (arbre verifie).

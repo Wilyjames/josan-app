@@ -144,3 +144,75 @@ premier jour, l'ancienne règle demande aussi le mois de l'ancien `bis`, alors
 qu'une seule nuit s'en va. C'est un mois demandé **en trop**, pas un mois
 manquant ; le resserrer n'est pas « étendues » et toucherait à un vert existant.
 Je le nomme ici plutôt que de le corriger en passant.
+
+---
+
+# PORTE ③ — `unterkunftRepository.freigeben` : l'Auszug
+
+**O6 · 23.10.2026, 05 h 55.** Troisième porte du lot, une porte par commit,
+rouge d'abord.
+
+## Ce que la porte faisait, et c'était déjà mieux que ses voisines
+
+Son commentaire du train 4 (`repository.js:681-684`, 18.10.2026, réparation
+ordonnée par Wilfrid sur `BEFUNDE-M4 « freigeben (Auszug) écrit le bis d'un
+séjour dans un mois CLOS sans refus »`) demandait **les deux bornes** — « celui
+de la fin qu'on écrit, et celui de la fin qu'elle remplace ». La plupart de ses
+voisines n'en demandent qu'une.
+
+**Et ce n'est pas assez** : entre les deux bornes il peut y avoir des mois
+**entiers** dont toutes les nuits changent, et aucune borne ne les nomme.
+
+## Les trois façons dont les bornes mentent ici
+
+| | le cas | les bornes demandent | ce qu'elles manquent |
+| --- | --- | --- | --- |
+| ① **raccourcir** | séjour 25.06 → 10.09, Auszug le **15.07** | `{07, 09}` | **août entier** |
+| ④ **allonger** | séjour 25.06 → 10.07, Auszug le **10.09** | `{07, 09}` | **août entier**, où des nuits **naissent** |
+| ⑥ **fin ouverte** | séjour 25.06 → (rien), Auszug le **15.07** | `{07}` | août, septembre, **octobre** |
+
+Un **loyer qui naît** dans un mois arrêté le fausse autant qu'un loyer qui en
+part : un seul calcul sert les deux sens.
+
+**Un seul mois est clos dans chaque clause de refus** — août fermé, juin,
+juillet et septembre **ouverts** —, sans quoi un mois de borne porterait le refus
+à la place du mois du milieu et le banc ne prouverait rien.
+
+## Le correctif, et la ligne qui ne devait pas bouger
+
+`auszugMonate({ alt, ende, jetzt })` dans **`monatsTore.js`**, qui n'est pas
+cité. Dans `repository.js` — **373 lignes citées, 1 751 citations** — seules les
+**l.685-686** changent : elles ne portent **aucune** citation (mesuré, chemin
+compris). **La l.687 porte le refus ET une citation : elle est intacte à
+l'octet**, et le Gate Sweep la retrouve au même endroit (`CLOSED MONTH gruen
+687`). `git diff --numstat` → `3 3` (la l.43 d'import, et les deux lignes du
+calcul).
+
+La **fin ouverte** suit la règle déjà posée à la porte ① : l'étendue s'arrête au
+**mois courant**, le dernier qu'un verrou puisse encore fermer, emprunté à
+`heuteMonat()` (`lib/dates.js:268`) et fixable par `jetzt` pour que la clause ne
+change pas de verdict selon le jour où on la joue.
+
+## Les mesures
+
+* **Rouge d'abord** : 5 rouges / 2 verts (`evidence/.../porte3/rouge.txt`).
+  La clause ③ chiffre le dégât : avant le correctif, `bis` passe à `2026-07-15`
+  — les nuits d'août avaient bel et bien quitté un mois clos.
+* **Vert après** : **7/7**.
+* **Sonde de mutation, avec son assertion d'applicabilité** : la seule ligne de
+  l'étendue retirée, **les cinq clauses rougissent et les deux gardes restent
+  vertes**.
+* **Voisinage** : `src/modules/unterkunft/` entier — **86 fichiers / 1 144
+  clauses / 0 rouge** ; puis les **70 bancs hors module** qui nomment
+  `freigeben`, `Auszug`, `monatSperre` ou `monatsTore` — **1 282 clauses / 0
+  rouge**.
+* **Gate Sweep de la porte** : `CLOSED MONTH` **vert à la l.687**, les onze
+  contrôles inchangés, les deux `ohne` étant ceux que la porte documente. Aucun
+  artefact écrit par la mesure.
+
+## Ce qui reste
+
+À relire, chacune avec son rouge : `belegungWiederOeffnen` (l.731),
+`zuordnungWiederOeffnen` (l.1306), `vertragWiederOeffnen` (l.1412) — elles ne
+demandent qu'**un** mois. Les paiements portent un mois **en propre** : un seul
+appel y est juste.

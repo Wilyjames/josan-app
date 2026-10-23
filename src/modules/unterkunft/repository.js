@@ -40,7 +40,7 @@ import { darfSchreiben, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT } from "../.
 // ENTSCHEIDUNGEN-OHNE-RUECKWEG (§« LE MOIS CLOS ») a compté « unterkunft »
 // parmi les domaines qui écrivent sur un mois payé sans le savoir. Une
 // Zahlung de loyer d'un mois CLOS ne se retire plus en silence.
-import { abschlussRepository } from "../abschluss/repository.js"; import { tagSetzenMonate, belegungPatchMonate } from "./monatsTore.js";
+import { abschlussRepository } from "../abschluss/repository.js"; import { tagSetzenMonate, belegungPatchMonate, auszugMonate } from "./monatsTore.js";
 
 export const UNTERKUNFT_KEY = "state:unterkunft";
 export const UNTERKUNFT_QK = ["unterkunft"];
@@ -682,8 +682,8 @@ const _roh = {
     // être payé. Les DEUX mois comptent : celui de la fin qu'on écrit, et
     // celui de la fin qu'elle remplace (déplacer une borne HORS d'un mois clos
     // change ce mois-là autant qu'y entrer).
-    for (const m of new Set([String(ende).slice(0, 7),
-      ...(b.bis ? [String(b.bis).slice(0, 7)] : [])]))
+    // 23.10.2026 · ÉTENDUES (§0 bis, 02 h 37, par délégation) — LES DEUX BORNES NE NOMMENT PAS LES MOIS ENTIERS QUI SONT ENTRE ELLES, et allonger fait naître des nuits comme raccourcir les emporte. Le calcul, son pourquoi et la fin ouverte : monatsTore.js. Le refus reste ici, seule autorité.
+    for (const m of auszugMonate({ alt: b, ende }))
       await monatSperrePruefen(m, "Auszug");
     const neu = { ...u, belegungen: u.belegungen.map((x) => (x.id === belegungId ? { ...x, bis: ende } : x)) };
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === u.id ? neu : x)) });
