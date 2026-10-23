@@ -736,3 +736,35 @@ morte.
 
 **(1) La famille du plan reste la grosse part et le premier travail** : voir §14.2, point 1.
 Commencer par `w2-zwei-planer-eine-woche.test.js`.
+
+## 14.6 Fait par le coordinateur après ton arbitrage (tête `sim5/train-4-compo` = 7334b6b6e, poussée)
+
+Bancs ciblés verts. La suite ENTIÈRE n'est PAS rejouée sur 7334b6b6e.
+
+| commit | quoi | rouges levés |
+|---|---|---|
+| deece9f7a | §14.4 appliqué : bloc `O4_STAMM_REFUS` retiré d'i18n.js ; ATTENDU tr/pl/ro réécrit avec sa source e0704a0b3 (réserves du §14.5 citées dans le banc) | 3 (x05 cinq langues) |
+| f4b27e890 | `.kf-einst`, `.kf-einst-zeile` et `.kf-einst-toleranz-feld` posées en fin de la ligne `.kfv-schwelle-feld` de `src/styles.js` (remplacement 1:1, aucune ligne citée ne bouge) | 1 (design.klassen-existieren) |
+| 7334b6b6e | regex réécrites avec leur source, sans s'élargir | 2 |
+
+Détail de 7334b6b6e :
+- **i2-w7** : `nurLesenStop` délègue désormais au mois (O1 940dfed1a) ; en lecture seule, rien ne change.
+- **x04/LNView ③** : les écritures du haken visent la semaine par TAG, `updateWeek(weekTag,…)` (O1 52df8f6bb). La garde reste exigée sur chaque geste.
+
+**Leçon utile pour la FAMILLE DU PLAN.** Le passage `updateWeek(wi,…)` → `updateWeek(weekTag,…)` d'O1 52df8f6bb a fait tomber à 0 les filtres de x04. Il est probable que plusieurs bancs du plan (lot8-index S022-3, S028-5, ancres-cassees, S38) comptent encore l'ancienne forme. Vérifier ce point en premier, avant de soupçonner le code.
+
+**L'ancre Kraftstoff RESTE ROUGE, et ce n'est pas une ancre à poser.**
+
+Ce qui s'est passé :
+- `kraftstoff.verbrauch-schwelle-speichern` était le bouton de seuil de VerbrauchWoche.
+- Sur l'ordre de Wilfrid (bcdf94f76, « un endroit où on met einstellen la tolérance »), ce contrôle a DÉMÉNAGÉ dans KraftstoffEinstellungen, sous l'ancre `kraftstoff.einstellungen-toleranz-speichern`.
+- VerbrauchWoche n'affiche plus qu'une lecture.
+- Reposer l'ancre là-bas recréerait deux endroits qui éditent la même valeur, ce qui est interdit par ce même commit.
+
+Ce qui est périmé, c'est la SOURCE du registre :
+- `scripts/v10/register-schirme-p5.mjs:656` et `:673` ;
+- la recette `scripts/v10/abdeckung-455/lot-h2-kraftstoff.mjs:81`.
+
+Il faut les réécrire vers l'écran Einstellungen et sa nouvelle ancre, puis régénérer `src/diagnose/schirme-nach-abbildung.json` PAR L'OUTIL. À trancher : c'est le train 4 si c'est fait vite, sinon le train 5 (c'est une recette, pas l'app).
+
+**Reste à faire sur le train 4** : la famille du plan (ta fenêtre), puis les divers un par un face à `BEFUNDE-M4.jsonl`, puis la suite entière sous la serrure.
