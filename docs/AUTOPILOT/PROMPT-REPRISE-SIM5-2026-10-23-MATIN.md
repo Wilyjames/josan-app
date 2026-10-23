@@ -55,10 +55,10 @@ la production : **le déploiement, c'est toi**.
 ### TRAIN 3 — **EN PRODUCTION** depuis le 23.10 à 09 h 05 Berlin (07:05 UTC)
 - tête de preuve : **`origin/sim5/train-3-compo` = `46f89d200`** (c'est `d509bfd07` plus deux
   fichiers de documentation, rien dans le bundle)
-- preuve : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/TRAIN-3/suite-complete.txt`
+- preuve : `TRAIN-3/suite-complete.txt` — ⚠ elle vit sur la BRANCHE `origin/sim5/train-3-compo` (`46f89d200`), PAS sur `kampagne` : lis-la par `git show origin/sim5/train-3-compo:docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/TRAIN-3/suite-complete.txt`
   (4 shards EXIT=0, **37 228 verts, 0 rouge**, 10 sautés, sous serrure, 03:40 à 04:33 UTC) ;
   Gate Sweep 684 portes / 4267 gruen / **rot 0** / 3257 ohne ; banc LAUF-4 0 rouge
-- manifeste : `…/TRAIN-3/MANIFESTE-MIGRATIONS.md` (sept migrations et la fonction Edge `notify`)
+- manifeste : `…/TRAIN-3/MANIFESTE-MIGRATIONS.md` (sept migrations et la fonction Edge `notify`) — même branche, même façon de le lire ; en revanche les SCRIPTS `TRAIN-3/pose/*` sont bien sur `kampagne`
 - **build local qui fait foi** (fait depuis l'arbre de pose avec les VRAIES clés) :
   **`index-B41FnQFB.js`, 2 055 877 octets, md5 `dcce6db9060e`**
   ATTENTION : le coordinateur annonçait `index-DdQdPjPP.js` / 2 055 786 / `b2671048a4ed` : c'est
@@ -297,7 +297,7 @@ Wilfrid ; insérer des lignes dans un fichier cité par ligne (remplacer, toujou
 | PRODUCTION `josan-app` | version `3ade9fb6-a965-46f9-a697-c87f8b4de0b8`, bundle `index-B41FnQFB.js` |
 | STAGING `josan-app-staging` | version `41c96392-9744-45e4-b28b-48613673a976`, même bundle |
 | arbre de pose `Temp\josan-train2` | sur `46f89d200`, **propre** |
-| preuve `TRAIN-4/suite-complete.txt` | **pas encore poussée** (la suite tourne) |
+| preuve `TRAIN-4/suite-complete.txt` | **poussée, ROUGE** sur `sim5/kampagne` (`7de2753e4`) : 50 rouges — voir §13 et §14 |
 
 **Rien d'autre ne tourne sur ce poste.** Les 18 sessions cloud sont archivées ; restent le
 coordinateur cloud et QM+Checkliste.
@@ -450,7 +450,7 @@ Anforderungen tiennent**, et pour le train 4 **immédiatement**.
 - la **suite complète a été relancée à 09 h 30 Berlin** sur `03b2d725e`, sous serrure, dans le
   conteneur du coordinateur cloud ; elle dure environ 1 h 05, donc **fin attendue vers 10 h 35
   Berlin**.
-- `TRAIN-4/suite-complete.txt` **n'est pas encore poussée** : tant qu'elle n'y est pas, la suite
+- `TRAIN-4/suite-complete.txt` **est poussée et elle est ROUGE** (50 tests) : tant qu une suite n est pas verte,
   n'est pas verte, et **on ne pose pas**.
 
 **La vérité sur « continuer la suite » :** une suite qui tourne vit **dans le conteneur de la
