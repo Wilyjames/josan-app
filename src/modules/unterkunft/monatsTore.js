@@ -65,7 +65,7 @@
 // ============================================================
 import { clean, gleicherName } from "../../lib/format.js";
 import { berlinTagPlus, heuteMonat } from "../../lib/dates.js";
-import { deckt, tagVorher, sollKostenMonat } from "./logic.js";
+import { deckt, tagVorher, sollKostenMonat, monateVon } from "./logic.js";
 import { tt } from "../../i18n.js";
 
 const TAG_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -453,9 +453,43 @@ export function kostenPatchMonate({ alt = null, neu = null, vertraege = [], mona
  *  d'un mois arrêté bougent. C'est l'étendue ENTIÈRE de chaque séjour, fin
  *  ouverte jusqu'au mois courant : le calcul de la porte ⑪ (`anlegenMonate`),
  *  emprunté tel quel, pour chaque séjour — aucune seconde autorité. */
-export function loeschenMonate({ belegungen = [], jetzt = "" } = {}) {
+export function loeschenMonate({ belegungen = [], jetzt = "", haus = null, vertraege = [],
+  zahlungen = [], monate: bekannt = [] } = {}) {
   const monate = new Set();
   for (const b of belegungen || [])
     if (b) for (const m of anlegenMonate({ von: b.von, bis: b.bis, jetzt })) monate.add(m);
+  for (const m of loeschenSollMonate({ haus, vertraege, zahlungen, monate: bekannt })) monate.add(m);
   return [...monate].sort().reverse();
+}
+
+/** T6-U · porte ⑮ ÉTENDUE AU REPLI — DÉCISION DE WILFRID, 23.10.2026 (« décide
+ *  selon ton vorschlag », tranchée par la coordination) : si la suppression
+ *  change ce qu'un mois clos RELIRAIT, elle demande ses mois, séjour ou pas.
+ *  L'esprit de la porte : le Soll d'un mois clos ne bouge pas en silence. La
+ *  liste, du plus récent au plus ancien ; rien n'est lu d'un magasin, rien
+ *  n'est refusé (`monatSperrePruefen` reste seul juge).
+ *
+ *  AVANT / APRÈS, PAR LA SEULE AUTORITÉ DU LOYER. Avant : la fiche. Après : ce
+ *  que la Statistik relit d'une maison partie — un MANDATAIRE qui ne porte que
+ *  l'id (statistik/sammler.js l.588) : ses contrats restent (n°125 (c)), son
+ *  repli `kostenMonat` et sa vie legacy s'en vont. `kostenPatchMonate` (porte
+ *  ⑭) compare les deux Soll, mois par mois : un mois qu'un contrat couvre ne
+ *  bouge pas et n'est pas demandé.
+ *
+ *  DANS LES SEULS MOIS QU'UN LECTEUR LIT. `sollKostenMonat` rend le repli même
+ *  pour une maison SANS VIE (`aktivAb` nul : ni début, ni séjour, ni paiement)
+ *  — mais aucun lecteur ne lit alors ce mois : `zahlungsStand` (logic.js
+ *  l.899-900) et la Statistik (sammler.js l.536-553) ne lisent que les mois de
+ *  vie (`monateVon`) et ceux d'une échéance de la maison. Demander au-delà
+ *  ferait refuser la suppression d'une fiche jamais habitée, pour un Soll que
+ *  personne ne relit ; on emprunte donc leur périmètre, sans le recopier. */
+export function loeschenSollMonate({ haus = null, vertraege = [], zahlungen = [], monate = [] } = {}) {
+  if (!haus || !haus.id) return [];
+  const vv = vertraege || [];
+  const faellig = new Set((zahlungen || []).filter((z) => z && z.unterkunftId === haus.id && z.monat)
+    .map((z) => String(z.monat).slice(0, 7)));
+  const gelesen = (m) => faellig.has(m) || monateVon(haus, m, vv).includes(m);
+  const mandataire = { id: haus.id, belegungen: [], zahlungen: [] };   // sammler.js l.588
+  return kostenPatchMonate({ alt: haus, neu: mandataire, vertraege: vv, monate })
+    .filter(gelesen);
 }

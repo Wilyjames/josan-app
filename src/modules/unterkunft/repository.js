@@ -181,7 +181,7 @@ const _roh = {
     // motif part en troisieme argument), la porte ne s'en remettait qu'a lui.
     // Meme mot que sa voisine `zahlungLoeschen` : la maison ne connait pas
     // d'effacement muet.
-    if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht."); for (const m of loeschenMonate({ belegungen: u.belegungen })) await monatSperrePruefen(m, "Unterkunft löschen"); // TRAIN 5 · porte ⑮ : la maison emporte ses séjours, donc leurs nuits — un séjour qui touche un mois clos demande ce mois (étendue entière : monatsTore.js), derrière le motif
+    if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht."); let bekannt; try { bekannt = (await abschlussRepository.list()) || {}; } catch { bekannt = {}; } for (const m of loeschenMonate({ belegungen: u.belegungen, haus: u, vertraege: await _vertraege.liste(), zahlungen: await _zahlungenNeu.liste(), monate: Object.keys(bekannt) })) await monatSperrePruefen(m, "Unterkunft löschen"); // TRAIN 5 · porte ⑮ : la maison emporte ses séjours, donc leurs nuits — un séjour qui touche un mois clos demande ce mois (étendue entière : monatsTore.js), derrière le motif ; T6-U (décision du 23.10) : et le Soll qu'un mois clos relirait (repli, porte ⑭), séjour ou pas — un magasin illisible vaut ouvert
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.filter((x) => x.id !== id) });
 
     // La cascade — on compte ce qui part, pour le dire au Verlauf.

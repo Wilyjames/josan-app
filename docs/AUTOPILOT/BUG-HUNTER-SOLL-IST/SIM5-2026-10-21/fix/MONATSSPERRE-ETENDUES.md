@@ -861,3 +861,65 @@ propriétaire de la cascade (remonter le refus, ou une cloche).
 * **Voisins** (un fichier à la fois) : les bancs de la cascade du retrait qui
   touchent la maison, plus ceux des portes ⑭⑮ — **34 fichiers / 537 clauses / 0
   rouge**.
+
+---
+
+# PORTE ⑮ ÉTENDUE AU REPLI — `unterkunft.loeschen`, séjour ou pas (T6-U)
+
+**23.10.2026, campagne SIM5 lot T6-U, volet A.** DÉCISION DE WILFRID (« décide
+selon ton vorschlag », tranchée par la coordination) sur ce que la porte ⑮
+avait nommé sans l'élargir : on interdit aussi. L'esprit de la porte est « le
+Soll d'un mois clos ne bouge pas en silence » ; si la suppression change ce
+qu'un mois clos **relirait** (le repli `kostenMonat`), elle demande ses mois,
+séjour ou pas. `numstat 1 1` sur `repository.js` (**2271 → 2271**) : la
+**l.184** seule, derrière le `throw` du motif comme avant.
+
+## Ce qu'un mois clos relit d'une maison — mesuré aux lecteurs
+
+* **L'autorité** : `sollKostenMonat` (logic.js l.1333) — le contrat actif,
+  sinon le repli dans la vie de la maison.
+* **Les mois lus** : `zahlungsStand` (logic.js l.899-900) et la Statistik
+  (`kostenAusUnterkunft`, sammler.js l.536-553) ne lisent que les **mois de vie**
+  (`monateVon`) et les **mois d'une échéance** de la maison. Une maison **sans
+  vie** (ni début, ni séjour, ni paiement) a un `sollKostenMonat` de 900 € en
+  août — et aucun lecteur ne lit août pour elle. Refuser sa suppression, ce
+  serait refuser d'effacer une fiche jamais habitée pour un Soll que personne
+  ne relit : le calcul emprunte le périmètre des lecteurs (clause ⑪, sonde B).
+* **La maison partie** : la Statistik la relit par un **mandataire** qui ne porte
+  que l'id (sammler.js l.588) — ses contrats restent (n°125 (c)), son repli s'en
+  va. Le calcul compare la fiche à ce mandataire, par `kostenPatchMonate` de la
+  porte ⑭ : un mois qu'un contrat couvre ne bouge pas et n'est pas demandé
+  (clause ⑩, sonde C).
+
+Le calcul (`loeschenSollMonate`, monatsTore.js, ajouté en fin de fichier ;
+`loeschenMonate` l'unit aux étendues des séjours) ne lit aucun magasin. La porte
+lui passe les mois connus du Monatsabschluss (illisible = aucun, comme ⑭), les
+contrats et les échéances. Refus dans `monatSperrePruefen` seul, **aucun libellé
+neuf** (« Monat … ist geschlossen — Unterkunft löschen nicht mehr möglich »).
+
+## La clause ⑥ réécrite — un changement de prémisse ordonné
+
+L'ancienne ⑥ (« une maison sans séjour — elle part ») mesurait le comportement
+d'avant. Elle est réécrite **avec sa source** (la décision du 23.10, citée dans
+l'en-tête du banc) : une maison **sans séjour mais vivante** en août est refusée.
+La maison de l'ancienne ⑥ était **sans vie** : elle part toujours, c'est la
+nouvelle ⑪. L'ancienne ⑤ (séjour mai-juin) faisait vivre la maison dès mai —
+août relisait son repli, la décision la refuse ; pour garder ce qu'elle mesurait
+(l'étendue du séjour), un contrat couvre maintenant l'année.
+
+* **Rouge d'abord** : 3 rouges / 10 verts (⑥ ⑨ ⑫) ; la mesure ⑧ (la Statistik
+  chiffre août 900 €, puis 0 la maison partie) est verte avant : c'est la
+  prémisse. **Vert après** : **13/13**.
+* **Cinq sondes** (assertion d'applicabilité comprise, `porte15-repli/sonde.txt`) :
+  **A** (le repli retiré) → ⑥⑨⑫ ; **B** (sans le périmètre des lecteurs) →
+  **⑪ seule** ; **C** (après = Soll 0, pas le mandataire) → **⑤⑩** ; **D** (sans
+  les mois d'échéance) → **⑫ seule** ; **E** (le garde du motif retiré) → **⑦
+  seule**.
+* **Gate Sweep** : les onze verdicts inchangés, `CLOSED MONTH gruen 184`,
+  `MISSING REASON gruen 184`.
+* **Voisins** (un fichier à la fois, `porte15-repli/voisins.txt`) : tout
+  `src/modules/unterkunft` — **102 fichiers / 1 266 clauses** — et les 30 bancs
+  hors module qui nomment la maison — **132 fichiers / 1 841 clauses / 0 rouge**.
+* **Nommé, non touché** : la l.134 (porte ⑭) porte un `no-useless-assignment`
+  d'eslint (`let bekannt = {}` réassigné dans le `try`) — présent à la base
+  `f3741ec53`, ligne citée par le Gate Sweep ; la l.184 ne le reproduit pas.
