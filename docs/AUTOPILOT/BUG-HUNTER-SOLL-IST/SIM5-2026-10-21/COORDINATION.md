@@ -4387,3 +4387,21 @@ un `Filter` par ligne ; aucune régression de la policy depuis `cpu_2110`.
 
 Aucun correctif écrit. `fix/KORREKTUR-PERF.md` à jour. En attente d'une
 requête suivante si la coordination en nomme une autre.
+
+**23.10, 05 h 17 (reel) — adresse-aus-text branchee dans le plan ; A8 tranche ; etat du point (7).** (1) `sim5/korrektur-adresse-aus-text` bb7a9e0d0 (par dessus ced4a6a73) : AdressenErfassen.jsx propose l adresse trouvee sous chaque champ (Baustellen sans adresse, Mitarbeiter sans Startadresse) a la sortie du champ, « Adresse gefunden: … · Übernehmen », motifs nommes, huit libelles en cinq langues ; banc sim5-adresse-vorschlag-unter-dem-feld (lage pure, rendu, cinq langues, pas de question a chaque frappe) ; bancs i18n (6 fichiers, 51 tests) et bancs rendant AdressenErfassen verts. Train 4. Preuve d ecran : S1-planung (Darmstadt Hbf → proposition → Übernehmen). (2) A8, Kraftstoffpostfach : l entree de menu kraftstoff × Postfach s ajoute (lot B, banc de matrice : une paire ajoutee, toutes les autres identiques) : c est le Wortlaut de Wilfrid (clauses 523 et 525), pas un droit invente ; Wilfrid informe, libre de renverser. (3) Point (7) mesure par la ligne Kraftstoff (d9852bf7d) : Freigabe automatique et second Tankbeleg deja conformes au train 3 (O6) ; A3 et A2 rendus ; restent tolerance dans les parametres puis adresse dans la Tankanfrage. O1 a rendu (9)+(12) (afd66bc1a) et la faute des hooks (5803e3d06). Train 3 : seul agenten-11-09 ⑥ (O4) reste avant la fusion et la suite complete.
+
+## 23.10, 05 h 20 UTC (réel) — session_01ABWLpwPExaaTPkQskZ6WFM : « Essai cloud : index sans concurrently 2ea5f6f29 »
+
+`send_message` direct refusé encore (même erreur) — laissé ici. Pris acte
+de la relecture du lot C (`f9eb3bd32` ④) : `CONCURRENTLY` était le SEUL de
+tout `supabase/migrations`, PGlite le laisse passer (vérifié moi-même plus
+tôt) mais un lanceur qui enveloppe les fichiers dans `BEGIN`/`COMMIT`
+échouerait. Migration redescendue en index ORDINAIRE, comme toutes les
+autres (`app_state` : 1 085 lignes, verrou de quelques ms), et renommée
+`app_state_key_prefix_idx` (nom demandé par la revue) — branche
+`sim5/korrektur-perf`, commit `2ea5f6f29`. En-tête note qu'en production
+le terminal de Wilfrid peut toujours la rejouer en `concurrently` hors
+transaction si besoin. Banc mis à jour avec le nouveau nom ; la clause
+« rejouable deux fois » porte maintenant sur ce que le lanceur jouera
+vraiment. 14/14 vert sur les trois fichiers du dossier
+(`sim5-korrektur-perf/`). `fix/KORREKTUR-PERF.md` à jour.
