@@ -47,8 +47,20 @@ b. node scripts/v10/lauf4/kontrollen.mjs — BOUCLE AU POINT FIXE (17:47:46Z)
      passe 1  rc=0  empreinte fab90be24ded3600…10c17db
      passe 2  rc=0  empreinte fab90be24ded3600…10c17db
      POINT FIXE APRÈS 2 PASSES (empreinte = sha256 des *.kontrolle.json triés)
-     Même nombre de passes et même empreinte qu'au premier passage : la
-     non-idempotence R38 se referme ici en deux passes, pas trois.
+     Même nombre de passes et même empreinte qu'au premier passage.
+     CORRECTION POSTÉRIEURE, mesurée le même jour sur l'arbre fondu et valable
+     pour TOUS les passages de ce document : ce « 2 » est le coût de ma preuve,
+     PAS un besoin de l'outil. Ma boucle ne prend l'empreinte qu'APRÈS chaque
+     passe, donc elle ne sait pas distinguer « la passe 1 a écrit, la 2 non » de
+     « la passe 1 n'a rien écrit ». Empreinte prise AVANT la première passe :
+     identique. Et les 16 *.kontrolle.json committés
+     (docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/) sont identiques octet pour octet
+     aux QUATRE têtes de la journée — faffcf2a2, 9c068b624, 3be65483b,
+     65c3c0ad6, empreinte 67766312513f57b0…
+     DONC la non-idempotence R38 ne s'est manifestée à AUCUNE de ces têtes, et
+     la phrase « elle se referme ici en deux passes » que portait d'abord ce
+     document était une explication cohérente et fausse sur un compte juste.
+     Le détail de la mesure est dans suite-complete-fonte.txt, étape b.
 
 c. LA CHAÎNE — 11 commandes, chacune au code nu                (17:47:52Z)
      c1  liens.mjs                                   rc=0
@@ -127,8 +139,9 @@ b. kontrollen AU POINT FIXE             19:16:57Z
      passe 1  rc=0  empreinte fab90be24ded3600…10c17db
      passe 2  rc=0  empreinte fab90be24ded3600…10c17db
      POINT FIXE APRÈS 2 PASSES — même compte et MÊME EMPREINTE qu'aux deux
-     passages précédents : trois mesures concordantes, la non-idempotence R38
-     se referme en deux passes sur cette lignée.
+     passages précédents. Voir la CORRECTION POSTÉRIEURE à l'étape b du passage
+     de référence : kontrollen n'écrit rien à aucune de ces têtes, et ce « 2 »
+     est le coût de ma preuve, pas une seconde passe nécessaire.
 c. la chaîne, 11 commandes              19:17:03Z  11/11 à rc=0
      (liens ×4, profil-tage, joubar, ecran/leseplan, leser-anker ×3,
       leser-anker-poser ; aucune sentinelle 502/513 n'a mordu)

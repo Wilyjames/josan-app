@@ -1,0 +1,197 @@
+SIM5 · TRAIN 6 · SUITE COMPLÈTE SUR L'ARBRE FONDU — PREUVE
+==========================================================
+Session de vérification (claude.ai/code/session_017Cp6E7vJLCpQsCMrS1g6WL)
+Rédigée le 2026-10-23, heures en UTC.
+
+POURQUOI CE DOCUMENT EXISTE À CÔTÉ DE suite-complete.txt
+--------------------------------------------------------
+suite-complete.txt couvre la POSE : les têtes de train6-compo (9c068b624 puis
+3be65483b). Le présent document couvre un AUTRE arbre, celui de la FONTE, le
+seul qui unisse les trains 5 et 6 et celui qui deviendra v2-socle. Deux arbres,
+deux preuves : un verdict de banc se nomme avec l'arbre joué, pas seulement avec
+un numéro de train.
+
+TÊTE MESURÉE
+------------
+  65c3c0ad6  (train-6-fonte)
+  « TRAIN 6 · la preuve de POSE entre dans la fonte (c84612b82) »
+  Arbre propre au départ : git status --porcelain → 0 ligne.
+  SERRURE : grep -c setup-netzsperre vite.config.js → 1  (jamais touchée)
+
+CE QUE J'AI VÉRIFIÉ AVANT DE JOUER, PLUTÔT QUE DE LE CROIRE
+-----------------------------------------------------------
+La lignée de cette tête m'a été donnée par la coordination. Je l'ai mesurée :
+  · git merge-base --is-ancestor 3be65483b 65c3c0ad6   → OUI
+    (la tête de pose du train 6 est bien dans la fonte)
+  · git merge-base --is-ancestor 900211b20 65c3c0ad6   → OUI
+    (la fonte du train 5 est bien dessous)
+  · ma propre preuve de pose c84612b82 est dans la lignée, à l'avant-dernier rang.
+
+LE SEUL CONFLIT DE CODE DE LA FONTE, ET SA VÉRIFICATION
+  La fonte a résolu 10 conflits d'artefacts fabriqués par --ours puis la chaîne,
+  et UN conflit de code : src/i18n.auto.js, résolu « en union des 5 blocs ».
+  C'est le seul endroit où du travail pouvait se perdre en silence, et c'est
+  justement celui qui porte le correctif k1676 — le vrai rouge que mon premier
+  passage avait attrapé. Mesures :
+    node --check src/i18n.auto.js                                  → OK
+    grep -c "Prüfungsschein für Hausfunktion angelegt"  (fonte)    → 5
+    le même compte sur 3be65483b                                   → 5
+    lignes 13907, 27792, 41677, 55568, 69454 — une par langue
+      (fr, en, tr, pl, ro), chacune dans son bloc.
+  Les cinq traductions ont donc survécu à la résolution, sans doublon ni perte.
+  PIÈGE ÉVITÉ, noté parce qu'il peut tromper le prochain : chercher la CLÉ
+  d'action « dokumenttypen_hausfunktion_angelegt » dans i18n.auto.js rend 0, et
+  cela n'est PAS un défaut — les traductions y sont indexées par le LIBELLÉ
+  allemand, pas par la clé. La clé, elle, vit dans
+  src/modules/verlauf/aktionen.js (1 occurrence). Un grep sur la mauvaise chaîne
+  aurait fait conclure à une perte inexistante.
+
+CE QUE LA FONTE CHANGE PAR RAPPORT À LA TÊTE DE POSE — MESURE DÉCISIVE
+  git diff --name-only 3be65483b 65c3c0ad6                 → 12 fichiers
+  git diff --name-only 3be65483b 65c3c0ad6 | grep -v ^docs → AUCUN
+    10 × docs/AUTOPILOT/VT2609/LAUF-4/ (les tables fabriquées, refaites par la
+         chaîne sur l'arbre fondu)
+     1 × docs/.../SIM5-2026-10-21/TRAIN-5/  (preuve du train 5)
+     1 × docs/.../SIM5-2026-10-21/TRAIN-6/  (ma preuve de pose)
+  AUCUNE source, AUCUN script, AUCUN test, vite.config.js intact.
+  C'est la mesure qui EXPLIQUE, et non pas seulement accompagne, les trois
+  concordances ci-dessous : même bundle, mêmes comptes de tests, même empreinte
+  de kontrollen. Il ne pouvait pas en être autrement, et si l'un des trois avait
+  différé, c'est cette mesure qui aurait dit où chercher.
+
+ORDRE STRICT §13.1 SUR 65c3c0ad6
+--------------------------------
+début 20:36:53Z · fin 21:50:13Z · TZ=Europe/Berlin
+
+a. gate-sweep (AVANT kontrollen : il réécrit gate-sweep.json)
+                                        20:36:53Z  rc=0   1 fichier, 38/38
+b. kontrollen AU POINT FIXE             20:37:21Z
+     passe 1  rc=0  empreinte fab90be24ded3600…10c17db
+     passe 2  rc=0  empreinte fab90be24ded3600…10c17db
+     Mon instrument imprime « point fixe après 2 passes ».
+
+     CE QUE CE « 2 » VEUT DIRE, ET CE QU'IL NE VEUT PAS DIRE — DÉFAUT DE MON
+     PROPRE INSTRUMENT, MESURÉ ET CORRIGÉ ICI.
+     Ma boucle ne prend l'empreinte qu'APRÈS chaque passe et compare deux
+     empreintes consécutives. Elle ne peut donc pas distinguer « la passe 1 a
+     changé quelque chose, la passe 2 non » de « la passe 1 n'a rien changé du
+     tout » : les deux s'impriment « point fixe après 2 passes ». Le « 2 » est
+     le COÛT DE MA PREUVE, pas une propriété de l'outil.
+     Mesure faite après coup, en prenant enfin l'empreinte AVANT la première
+     passe (arbre propre, cette tête) :
+        AVANT toute passe   fab90be24ded3600…10c17db
+        après passe 1 rc=0  fab90be24ded3600…10c17db
+        après passe 2 rc=0  fab90be24ded3600…10c17db
+     kontrollen N'ÉCRIT RIEN sur cet arbre : les *.kontrolle.json committés sont
+     DÉJÀ au point fixe.
+     Et ce n'est pas propre à la fonte. Les 16 *.kontrolle.json vivent dans
+     docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/ ; leur empreinte dans l'arbre
+     COMMITTÉ est la même aux quatre têtes de la journée :
+        faffcf2a2  67766312513f57b0…
+        9c068b624  67766312513f57b0…
+        3be65483b  67766312513f57b0…
+        65c3c0ad6  67766312513f57b0…
+     DONC : LA NON-IDEMPOTENCE R38 NE S'EST MANIFESTÉE À AUCUNE DES QUATRE
+     TÊTES. Écrire « elle se referme en deux passes sur cette lignée » — ce que
+     j'avais d'abord rédigé — était une explication cohérente et FAUSSE posée
+     sur un compte juste. La boucle reste la bonne conduite (elle coûte une
+     passe et attrape le jour où l'outil écrit vraiment), mais son « 2 » ne
+     prouve pas qu'une seconde passe fût nécessaire.
+     Enfin, la coordination a relevé « point fixe en 1 passe » sur son essai de
+     l'arbre fondu : il n'y a AUCUNE contradiction entre son relevé et le mien,
+     c'est la même observation comptée autrement. J'avais d'abord inventé une
+     cause à cet écart (un ordre de gate-sweep) : elle était fausse aussi, et je
+     la retire. Il n'y avait pas d'écart à expliquer.
+c. la chaîne, 11 commandes              20:37:27Z  11/11 à rc=0
+     liens.mjs ; --plan ; --tabellen ; --ancres ; profil-tage ; joubar ;
+     ecran/leseplan ; leser-anker --tabelle ; --lots v3 ; --lots kontrolle ;
+     leser-anker-poser. Aucune sentinelle (502/513) n'a mordu.
+d. les deux portes, lues en clair       20:38:58Z
+     liens.mjs --plan --controle   rc=0
+     refus-motif-leer.mjs          rc=0
+e. banc LAUF-4, 13 fichiers             20:39:05Z  rc=0   192 verts / 192
+     ecran-schirmnamen, kontrollen, kontrollen-motif, liens, ecran-befehle,
+     invarianten-register, code-anker-register, leser-anker, leser-anker-tragen,
+     leser-anker-uebertragen, leser-anker-poser, ecran-p5, gate-sweep.
+     (Joué APRÈS l'étape c : un banc qui lit un artefact fabriqué ne mesure rien
+      avant la chaîne.)
+f. netzsperre                           20:41:19Z  rc=0   5 verts / 5
+g. npm run build                        20:41:23Z  rc=0
+     BUNDLE : dist/assets/index-bew_vkZh.js — identique à celui des deux
+     passages de train6-compo, ce que la mesure « aucun fichier hors docs » rend
+     obligatoire.
+h. les 4 shards (--maxWorkers=1), verts / rouges / sautés :
+     shard 1/4  début 20:41:28Z  rc=0   9006 / 0 / 2  (730 fichiers, 1 sauté)
+     shard 2/4  début 20:59:21Z  rc=0   9523 / 0 / 2  (731 fichiers)
+     shard 3/4  début 21:14:14Z  rc=0   9569 / 0 / 4  (731 fichiers)
+     shard 4/4  début 21:33:41Z  rc=0   9784 / 0 / 2  (731 fichiers)
+
+TOTAUX
+------
+     VERTS   37 882        ROUGES   0        SAUTÉS   10
+     fichiers de test : 2 923 verts, 1 sauté. Les 4 shards à rc=0.
+     Aucun test modifié, désactivé ni sauté ; aucun rouge contourné ; aucun
+     oracle régénéré ; aucun JSON d'outil édité à la main ; serrure intacte.
+
+     TROISIÈME suite entière de la journée au même chiffre exact
+     (9c068b624, 3be65483b, 65c3c0ad6 : 37 882 / 0 / 10). Trois arbres, un
+     nombre — et la mesure « hors docs, aucun écart » dit pourquoi.
+
+THERMOMÈTRE
+-----------
+     JOUBAR 4383/7345 (59,7 %) ; tête : 65c3c0ad6 (socle mesuré
+     76b259d1cbd9d25d210e6d4c9e5634bb7bf0123d) ;
+     instrument scripts/v10/lauf4/joubar.mjs
+     (à blanc 439 de plus, écartés 1394, fautifs 1568, fautes de schéma 0,
+      fautes d'ordre 0, sur 28 jours)
+
+CONTRÔLES DE DÉRIVE APRÈS LA SUITE
+----------------------------------
+1. ORACLES : git status sur docs/AUTOPILOT/VT2609/ORAKEL-*.json → 0 ligne.
+   AUCUN oracle n'a bougé pendant la suite. Le contrôle compte double ici : la
+   fonte PORTE la mise à jour délibérée des oracles (f2f13d4dd), que
+   train6-compo n'avait pas, et c'est la seule différence de fond entre les deux
+   trains. Elle ne dérive pas.
+2. LES DEUX ARTEFACTS HORS CHAÎNE régénérés plus tôt dans la journée :
+   WORTLAUT-ABDECKUNG.md et src/diagnose/flex-zeilen.json ne sont réécrits
+   qu'en 1+/1− CHACUN, horodatage SEUL :
+     -Compile le 2026-10-23 21:11.     +Compile le 2026-10-23 23:22.
+     -"erzeugtAm": "…T19:11:53.771Z",  +"erzeugtAm": "…T20:57:27.138Z",
+   Les chiffres de fond (n°190 : 3, n°377 : 10, gelesene : 225) sont immobiles.
+   La fermeture de dérive constatée sur train6-compo TIENT dans la fonte.
+3. Les 10 tables de la chaîne : 1+/1− (JOUBAR 2+/2−), horodatages seuls.
+4. RIEN DE TOUT CELA N'EST COMMITTÉ : aucune vérité dans un horodatage, et
+   l'arbre a été remis propre (git checkout --) pour que 65c3c0ad6 reste la tête
+   EXACTE que cette preuve atteste.
+   Les deux artefacts de pur bruit de machine (k3-datencenter-messung.json,
+   durées ; VT10F/WELT-DUMP.json, horodatage et UUID tirés au hasard) restent
+   non committés eux aussi, comme convenu avec la coordination.
+
+INCIDENT DE CONDUITE, À MA CHARGE
+---------------------------------
+Mon premier lancement de cette suite était mal fait : j'ai détaché le script
+avec « & » en jetant sa sortie dans /dev/null, de sorte que rien n'était
+observable ; le script a été tué mais DEUX processus vitest enfants ont survécu
+et continuaient d'écrire des artefacts. Mesuré par ps, terminés par kill,
+arbre remis propre, puis la suite relancée depuis le début en tâche suivie.
+Aucune mesure de ce document ne provient de ce lancement raté : l'heure de début
+ci-dessus (20:36:53Z) est celle du passage propre, postérieur au nettoyage.
+Je le consigne parce qu'un passage concurrent invisible est exactement le genre
+d'accident qui fabrique un vert qui ne mesure rien.
+
+AVERTISSEMENT DE LECTURE
+------------------------
+Un document de preuve ne peut pas s'attester lui-même : le commit qui ajoute ce
+fichier n'est pas couvert par la suite qu'il décrit. Il ne touche QUE des
+documents de preuve — DEUX, et non un seul : ce fichier, et suite-complete.txt,
+où la correction sur kontrollen devait être portée au même instant pour ne pas
+laisser une affirmation fausse publiée une minute de plus. Vérification :
+    git diff --stat 65c3c0ad6 <tête>
+      → 2 fichiers, tous deux sous
+        docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/TRAIN-6/
+L'arbre de code et d'artefacts publié est donc identique à celui de 65c3c0ad6,
+qui est la tête réellement jouée. (Ce paragraphe a lui-même été corrigé : il
+annonçait « une seule ligne », ce qui était faux dès que la correction de
+suite-complete.txt est entrée dans le même commit.)
+
+PRODUCTION : au guichet, sur l'ordre de Wilfrid seul.
