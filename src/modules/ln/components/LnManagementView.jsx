@@ -27,6 +27,9 @@ import { DAYS_S, dateLabel, isoDay } from "../../../lib/dates.js";
 // Or ce clic-la GARDE la decision qui met une journee de travail en paiement :
 // « le juger sur la premiere page n est pas le juger » (commentaire de `oeffnen`
 // ci-dessous). Il ouvre desormais une vue.
+// 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » — le depot
+// direct du LN-Manager rejoint les deux chemins du Sakra.
+import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js";
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { euroOderStrich } from "../../../lib/format.js";
@@ -524,7 +527,9 @@ export default function LnManagementView(props) {
     const box = uploadBox.current;
     if (!f || !box) return;
     try { await mgmt.lnSelbstHochladen(box, f); }
-    catch (err) { toast && toast(err.message, "err"); }
+    //  Le refus de format se NOMME, traduit, avec le nom du fichier a cote :
+    //  la phrase est une clef, la donnee ne rentre pas dedans.
+    catch (err) { toast && toast(tt(err.message) + (err.datei ? ` · ${err.datei}` : ""), "err"); }
     // La box ciblée se libère dans tous les cas : l'échec se redit au clic
     // suivant, il ne laisse pas un dépôt armé sur une cible périmée.
     finally { uploadBox.current = null; }
@@ -1130,7 +1135,7 @@ export default function LnManagementView(props) {
       {ansicht.datei &&
         <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
       {/* Input caché — upload direct d'un LN par le LN-Manager (source c, §92) */}
-      <input ref={fileInput} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={onFilePicked} />
+      <input ref={fileInput} type="file" accept={PDF_ACCEPT} style={{ display: "none" }} onChange={onFilePicked} />
 
       {/* n°110 : LE GROS WARNUNG — tant que le LN n'est pas bearbeitet,
           il crie ici, chez le Mitarbeiter (Sakra/BÜP) et chez le

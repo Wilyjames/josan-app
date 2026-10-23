@@ -753,7 +753,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const tage = box.zaehlendTage && box.zaehlendTage.length ? box.zaehlendTage : box.aktiveTage || [];
       const d0 = tage[0];
       if (d0 == null) { toast && toast(tt("Keine Schicht zum Zuordnen"), "warn"); return; }
-      const key = `${week.tag}|${box.bi}|${d0}`;
+      const key = `${week.tag}|${box.bi}|${d0}`; await nurPdfPruefen(file); /* 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » : le depot du LN-Manager lui-meme (source c, §92) passe par la MEME autorite que celui du Sakra, et le verdict se prend sur les octets */
       const pf = await prepFile(file, 1600);
       const fileId = uid();
       await saveFile(fileId, pf);
