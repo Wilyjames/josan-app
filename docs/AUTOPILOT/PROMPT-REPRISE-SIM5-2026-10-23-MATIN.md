@@ -26,15 +26,22 @@ la production : **le déploiement, c'est toi**.
 2. **Délégation** (redite cinq fois) : « décide à ma place selon ton Vorschlag ». **Trois réserves
    restent son mot** : donner ou retirer un droit de profil, écrire des données en production,
    déployer la production hors du protocole ci-dessus.
-3. 23.10 : « **il y a plus beaucoup de Nutzung, tout ce qui a été fait doit aller rapidement à la
+3. 23.10, **ordre d'immédiateté** (ses mots) : « **dès que le train 4 est prêt déploie
+   immédiatement** ». Donc : à la seconde où la suite complète du train 4 est verte sous serrure
+   sur sa tête exacte, **tu poses** — staging puis production dans la foulée, **sans attendre les
+   preuves d'écran**. Ce qui protège la maison, c'est la suite verte sur la tête exacte ; les
+   preuves d'écran continuent après la pose et ce qu'elles trouvent va au train suivant.
+   Un rouge, lui, ne se pose jamais : il se lit, se confronte à `BEFUNDE-M4.jsonl`, se corrige,
+   et la suite se rejoue.
+4. 23.10 : « **il y a plus beaucoup de Nutzung, tout ce qui a été fait doit aller rapidement à la
    production (bien tester bien sûr)** » et « je leur accorde toutes mes permissions ».
-4. **Rien n'attend un OK, aucune bande jaune en ligne** (sauf la bannière de connexion).
-5. **App.jsx et tout fichier cité par ligne : REMPLACER, JAMAIS INSÉRER.**
-6. Cinq langues le jour même pour tout libellé neuf (`src/i18n.auto.js`, cinq blocs : fr, en, tr, pl, ro).
-7. **Aucune suite de bancs nulle part sans la serrure réseau** (`c018d8e19`, deux fichiers plus
+5. **Rien n'attend un OK, aucune bande jaune en ligne** (sauf la bannière de connexion).
+6. **App.jsx et tout fichier cité par ligne : REMPLACER, JAMAIS INSÉRER.**
+7. Cinq langues le jour même pour tout libellé neuf (`src/i18n.auto.js`, cinq blocs : fr, en, tr, pl, ro).
+8. **Aucune suite de bancs nulle part sans la serrure réseau** (`c018d8e19`, deux fichiers plus
    `setupFiles` 1:1) : un conteneur cloud n'est **pas** un réseau fermé (mesuré le 22.10 :
    50 appels réels vers la PRODUCTION depuis des bancs).
-8. Une garde de permission **se respecte, elle ne se contourne pas** : ce que le garde refuse
+9. Une garde de permission **se respecte, elle ne se contourne pas** : ce que le garde refuse
    passe par le **terminal de Wilfrid** (`mcp__terminal__run_in_terminal`).
 
 ## 2. Où en est la pose (le cœur de la reprise)
