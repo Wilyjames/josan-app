@@ -898,6 +898,70 @@ chaque hunk mesuré (plages avant/après) :
 
 **Istzeiten : 1:1 O1 0c3febb74 — tenu.**
 
+## Balayage 1:1 des têtes candidates T4 (étape coordinateur 05 h 03/05 h 18, 23.10)
+
+Têtes balayées contre leur base de fusion avec `d509bfd07` (liste finale de
+la relance 05 h 18) : o1 `efddc1ea9`, o4 `2f78c3610`, provenance-1a1
+`06e30e0db`, checkliste-a14 `e372539e7`, perf `ee33f3fb4` (tête),
+integration-batch-b `eb4776967` (tête — le `b35d7bb53` demandé à 05 h 03
+existe mais n'est PLUS ancêtre de la tête : branche réécrite ; `b35d7bb53`
+balayé aussi, 0 fichier cité touché), kraftstoff-a8 `78df4873d`,
+plan-magazin-standard `9d0963d99`.
+
+**Méthode.** Ensemble des fichiers « cités par ligne » : tout nom de
+fichier suivi de `:NNN` dans docs/ + scripts/ + src/ (grep, 899 noms).
+Par tête, `diff -U0` base→tête sur ses fichiers cités : flag si insertion
+`@@ -N,0` avant la fin du fichier, ou morceau déséquilibré (N→M, N≠M) pas
+en fin. Puis chaque flag confronté aux citations RÉELLES (chemin
+compatible) : collision de pur nom écartée, et distinction « décale des
+lignes citées » / « en aval de toute citation ».
+
+**Bilan : 42 écarts** (47 bruts, moins 5 collisions de nom : 4 ×
+`etat/O4.json` et 1 × `bestaetigung/index.js`, aucun de ces deux fichiers
+n'est cité par ligne). **34 décalent des lignes citées, 8 sont en aval de
+toute citation** (non-1:1 quand même, mais aucune citation ne bouge).
+`i18n.auto.js` à part (norme maison, clés en fin de bloc de langue =
+insertions en pleine file assumées) : 50 insertions mécaniques non comptées.
+
+- **o1 `efddc1ea9` — 6** : `QmUebersicht.jsx:36` (+15) et
+  `QmUebersicht.jsx:62` (1→137) — 32 lignes citées jusqu'à :238
+  DÉCALENT ; `QmUebersicht.jsx:244` (+1) et `:246` (+11) en aval ;
+  `UnbestaetigtBoard.jsx:147` (+11) et `:529` (3→6) — 96 lignes citées
+  jusqu'à :746 DÉCALENT.
+- **o4 `2f78c3610` — 1** : `lohnsaetze.js:591` (5→28), en aval des 18
+  lignes citées (max :536) — non-1:1 mais aucune citation ne bouge.
+- **provenance-1a1 `06e30e0db` — 1** : `audit-schirm-rendu.test.js:584`
+  (+22) — citations jusqu'à :993 DÉCALENT.
+- **checkliste-a14 `e372539e7` — 0** (hors i18n.auto). **perf `ee33f3fb4`
+  — 0** (hors i18n.auto).
+- **integration-batch-b `eb4776967` — 7** : `CONSIGNES-SIM5.md:271` (+45,
+  décale :290) ; `agenten-11-09-rezept-….test.js:808` (1→10) ;
+  `planung.js:485` (1→7), `:487` (4→2), `:492` (2→11), `:495` (15→5),
+  `:519` (4→1) — 95 lignes citées jusqu'à :1077 DÉCALENT.
+- **kraftstoff-a8 `78df4873d` — 19** : `geo.js:233` (+81, en aval des 22
+  citations max :190) ; `AdressenErfassen.jsx:23` (+65) et `:60` (+4)
+  décalent (citation :116), `:130/:131/:153/:154` en aval ;
+  `KraftstoffAnfrage.jsx:14/:17/:89/:145/:651/:669/:681` — 39 lignes
+  citées jusqu'à :793 DÉCALENT ; `LeitstandBelege.jsx:13/:55/:69/:114` —
+  72 lignes citées jusqu'à :583 DÉCALENT ; `kraftstoff/hooks.js:360` (+4)
+  — les citations « hooks.js:NNN » sont écrites en nom nu (koordination en
+  a un aussi) : à confirmer par le lot, compté.
+- **plan-magazin-standard `9d0963d99` — 8** : `planung.js:59` (2→30),
+  `:68`, `:70`, `:75`, `:86`, `:88` (+24), `:756` — les 95 lignes citées
+  DÉCALENT (c'est le +72 que la coordination signalait) ;
+  `planung.test.js:39` (1→5).
+
+**Remesure planung.js demandée (note 05 h 18).** Contre la base de la
+paire : o4 `2f78c3610` n'a AUCUN hunk propre sur planung.js (ses hunks
+:511/:1079 du pré-scan venaient de la lignée de base à travers la
+merge-base PÉRIMÉE de la paire avec batch-b, pas de son travail) — le
+« seul vrai conflit » du pré-scan se CORRIGE : o4 × plan-magazin
+`9d0963d99` = AUCUN chevauchement ; le conflit restant est batch-b
+(hunks :485-:522) contre la base récente + `9d0963d99`, à re-dériver
+après que batch-b a rejoint une base fraîche.
+
+**Istzeiten : balayage 1:1 T4 — 42 écarts.**
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
