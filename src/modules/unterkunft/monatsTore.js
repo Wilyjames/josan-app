@@ -103,6 +103,53 @@ const setzeSpanne = (menge, vonDatum, bisDatum) => {
   for (let i = 0; i < 600 && m <= b; i++) { menge.add(m); m = monatPlus(m); }
 };
 
+/** L'étendue ENTRE deux positions d'une même borne, dans n'importe quel ordre.
+ *  Une borne ABSENTE est le présent, pas rien : `bis` vide veut dire « le
+ *  séjour court toujours », donc fermer ou ouvrir cette fin déplace les nuits
+ *  jusqu'à maintenant. C'est la même lecture qu'au-dessus, et le mois courant
+ *  vient de la même autorité. */
+const setzeSpanneZwischen = (menge, a, b, bisOffen) => {
+  const x = monatVon(a) || monatVon(bisOffen);
+  const y = monatVon(b) || monatVon(bisOffen);
+  if (!x || !y) return;
+  setzeSpanne(menge, x <= y ? `${x}-01` : `${y}-01`, x <= y ? `${y}-01` : `${x}-01`);
+};
+
+/** Les mois qu'un ✎ de dates fait changer sur une Belegung : pour CHAQUE borne
+ *  qui bouge, toute l'étendue entre son ancienne et sa nouvelle position.
+ *
+ *  POURQUOI L'ÉTENDUE DES DEUX CÔTÉS. Raccourcir un séjour en retire des
+ *  nuits ; l'allonger en fait NAÎTRE. Un loyer qui apparaît dans un mois
+ *  arrêté le fausse autant qu'un loyer qui en part — la porte ① le disait
+ *  déjà de la maison cible, et c'est le même fait ici.
+ *
+ *  UN PATCH QUI NE TOUCHE AUCUNE DATE NE DEMANDE RIEN, et c'est le mot du
+ *  train 4 lui-même (repository.js l.449) : « un patch qui ne touche pas aux
+ *  dates (un lit, un nom) passe comme hier : il ne déplace aucun euro ». La
+ *  condition est donc `patch.<borne> !== undefined` ET la valeur a changé,
+ *  exactement comme le bloc qu'il remplace.
+ *
+ *  @param {object} p
+ *  @param {object} p.alt    la Belegung telle qu'elle est
+ *  @param {object} p.neu    la Belegung telle qu'elle deviendrait
+ *  @param {object} p.patch  le patch demandé (ses clefs décident, pas les valeurs)
+ *  @param {string} p.jetzt  le mois tenu pour courant ; vide = `heuteMonat()`
+ */
+export function belegungPatchMonate({ alt = null, neu = null, patch = null, jetzt = "" } = {}) {
+  if (!alt || !neu || !patch) return [];
+  const j = clean(jetzt).slice(0, 7);
+  const bisOffen = MONAT_RE.test(j) ? `${j}-01` : `${heuteMonat()}-01`;
+  const monate = new Set();
+  for (const borne of ["von", "bis"]) {
+    if (patch[borne] === undefined) continue;
+    if (String(neu[borne] || "") === String(alt[borne] || "")) continue;
+    // Les deux bornes restent nommées — aucun ancien appel ne se perd.
+    setze(monate, alt[borne], neu[borne]);
+    setzeSpanneZwischen(monate, alt[borne], neu[borne], bisOffen);
+  }
+  return [...monate].sort();
+}
+
 /** Les mois dont le contenu change si `tagSetzen` pose (ou vide) ce jour-là.
  *  La liste des mois, triée. Rien n'est lu d'un magasin et rien n'est refusé.
  *

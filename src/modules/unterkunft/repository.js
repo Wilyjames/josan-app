@@ -40,7 +40,7 @@ import { darfSchreiben, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT } from "../.
 // ENTSCHEIDUNGEN-OHNE-RUECKWEG (§« LE MOIS CLOS ») a compté « unterkunft »
 // parmi les domaines qui écrivent sur un mois payé sans le savoir. Une
 // Zahlung de loyer d'un mois CLOS ne se retire plus en silence.
-import { abschlussRepository } from "../abschluss/repository.js"; import { tagSetzenMonate } from "./monatsTore.js";
+import { abschlussRepository } from "../abschluss/repository.js"; import { tagSetzenMonate, belegungPatchMonate } from "./monatsTore.js";
 
 export const UNTERKUNFT_KEY = "state:unterkunft";
 export const UNTERKUNFT_QK = ["unterkunft"];
@@ -448,15 +448,15 @@ const _roh = {
     // l'ancienne borne comme la nouvelle — et un patch qui ne touche pas aux
     // dates (un lit, un nom) passe comme hier : il ne déplace aucun euro.
     {
-      const monate = new Set();
-      if (patch && patch.von !== undefined && String(nb.von || "") !== String(b.von || "")) {
-        if (b.von) monate.add(String(b.von).slice(0, 7));
-        if (nb.von) monate.add(String(nb.von).slice(0, 7));
-      }
-      if (patch && patch.bis !== undefined && String(nb.bis || "") !== String(b.bis || "")) {
-        if (b.bis) monate.add(String(b.bis).slice(0, 7));
-        if (nb.bis) monate.add(String(nb.bis).slice(0, 7));
-      }
+      const monate = belegungPatchMonate({ alt: b, neu: nb, patch });
+      // SIM5 O6 · ETENDUES (porte ②) — 23.10.2026, decision du §0 bis (02 h 37) :
+      // la regle des BORNES que ce bloc enoncait, et que monatsTore.js avait suivie
+      // au mot, laissait passer les mois DU MILIEU. Un sejour 25.05 -> 10.09 ramene
+      // au 27.05 vide juin, juillet et aout — qu'aucune borne ne nomme ; et le meme
+      // sejour allonge y FAIT NAITRE des loyers, ce qui fausse un mois arrete tout
+      // autant. Le calcul vit desormais dans monatsTore.js : ce fichier est cite par
+      // ligne (373 lignes, 1751 citations), on y REMPLACE et on n'y insere jamais —
+      // et un patch qui ne touche aucune date n'y entre pas, il ne deplace aucun euro.
       for (const m of [...monate].sort()) await monatSperrePruefen(m, "Belegung ändern");
     }
     const neu = { ...u, belegungen: u.belegungen.map((x) => (x.id === belegungId ? nb : x)) };
