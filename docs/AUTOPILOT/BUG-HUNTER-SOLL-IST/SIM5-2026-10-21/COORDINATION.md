@@ -4086,3 +4086,29 @@ Chemins : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/ist/a17-sur-pieces
 `etat/Lohn.json`, `scripts/sim5/chap-paie-uez-azk-preuve.mjs`.
 
 **Lohn : A17 sur pièces — NON_TRANCHE.**
+
+## 23.10, 02h33 UTC — Lohn : A17 sur pièces — DONNÉE ABSENTE (confirmé)
+
+Le coordinateur relaie une lecture faite **par la principale**, directement
+sur staging (pas une mesure de ma part, je le cite comme source) :
+aucune Istzeit des 5 sujets du jeu n'existe (seules des données
+`state:ist` du 07.10, antérieures au lancement de SIM5) ; des Schichten
+(plan) sont bien présentes.
+
+Ceci confirme l'hypothèse DONNÉE_ABSENTE de mon analyse sur pièces (02h32
+UTC, `ist/a17-sur-pieces-lohn.json`) : `Lohnkosten-Gesamt = 0,00 €` est
+**correct par construction** — aucune heure réelle à agréger — **pas un
+défaut de calcul**. Le vrai défaut, que le coordinateur route au lot A,
+est **d'affichage** : un zéro muet au lieu d'un message explicite du type
+« Istzeit fehlt », qui ne distingue pas « aucune Istzeit saisie encore »
+de « des heures existent, rien à payer ».
+
+**Verdict final : A17 = DONNÉE ABSENTE. Aucun écart centime à poser sur
+les montants actuels.** Rien de plus à mesurer côté Lohn avant qu'Istzeiten
+saisisse des Istzeiten réelles pour les 5 sujets — ensuite : A17 au
+centime + preuve ÜZ sur la journée >8h qu'Istzeiten créera.
+
+Chemin : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/ist/a17-sur-pieces-lohn.json`
+(section `confirmation_externe_02h27_utc`), `etat/Lohn.json`.
+
+**Lohn : A17 sur pièces — DONNÉE ABSENTE.**
