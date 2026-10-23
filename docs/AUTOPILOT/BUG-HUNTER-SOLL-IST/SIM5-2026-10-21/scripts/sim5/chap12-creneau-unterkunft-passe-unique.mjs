@@ -1,12 +1,40 @@
 // ============================================================
-//  SIM5-2026-10-21 · TRAIN UNTERKUNFT · CRÉNEAU DE RELAIS (22.10, staging sain
-//  en Small, build attendu index-Bm9QYjqY.js) — UNE SEULE CONNEXION pour tout
-//  le pas : (1) build_servi d'abord ; (2) /plan+KW45, Kästen visibles ou non
-//  (confirme/infirme ABW-PLAN-UNTERKUNFT-KASTEN-01) ; (3) A15, la cloche
+//  SIM5-2026-10-21 · TRAIN UNTERKUNFT · CRÉNEAU DE RELAIS, APRÈS LA POSE DU
+//  TRAIN 3 (correctif KASTEN-01 d'O4, sim5/train-3-compo a751e1457, diff lu
+//  dans src/data/repositories/planung.js avant d'écrire ce script -- jamais
+//  cru sur parole) — UNE SEULE CONNEXION pour tout le pas : (1) build_servi
+//  d'abord ; (2) /plan+KW45, Kästen visibles (le correctif doit les rendre
+//  non vides -- voir l'attente exacte ci-dessous) ; (3) A15, la cloche
 //  Unterkunft-Bedarf (UnterkunftWaechter/bedarfGlocken, deja ecrite au code —
 //  pas une fonction absente, a verifier A L'ECRAN) ; (4) BLANC-O8-DATUM-01
 //  (scrollWidth/clientWidth, FR, 1440px) ; (5) si et seulement si les Kästen
 //  sont visibles, S058 (creation H-A/H-B/H-C).
+//
+//  BUILD_ATTENDU EN PARAMETRE (argv[2]) : le train 3 n'a pas encore ete pose
+//  au moment d'ecrire ce script, donc son build_servi final n'est pas connu
+//  d'ici. Lancer avec `node chap12-creneau-unterkunft-passe-unique.mjs
+//  <build-attendu>` une fois le temoin de pose lu dans COORDINATION.md ;
+//  sans argument, retombe sur l'ancien build (index-Bm9QYjqY.js), qui
+//  provoquera un arret BLOCKED_ENV correct si le train 3 est deja servi.
+//
+//  ATTENTE EXACTE APRES LE CORRECTIF (diff cc61e6dc6..a751e1457 lu avant
+//  d'ecrire ce script, src/data/repositories/planung.js) :
+//    tabellenAbgleichen appelle maintenant kvKopieIstAermer(tag, ausTabellen,
+//    ausKv) AVANT tabellenSchreiben. Si la copie KV est plus PAUVRE (moins de
+//    Kaesten "portes" que les tables), la fonction REND ausTabellen (les 31
+//    blocs frais) SANS AUCUNE ECRITURE -- donc SANS AUCUN POST
+//    plan_woche_schreiben et SANS AUCUNE entree plan_tabellen_nachgezogen
+//    (qui ne peut plus partir, ce chemin d'ecriture n'est plus atteint pour
+//    ce cas). A la place, kvKopieIstAermer appelle logSyncFehler(tag, ...),
+//    qui n'est PAS un appel reseau (verifie dans planung.js:102 : console.error
+//    + localStorage["v2:planung:sync_fehler"] uniquement, JAMAIS de PATCH/POST).
+//    PREUVE A LIRE, DONC : (a) plan_woche_lesen pour KW45 doit rendre a nouveau
+//    31 blocs (blocs_count_brut=31) -- confirme les tables intactes ; (b)
+//    .bcard/.k2 apres clic "Öffnen" doit enfin exister ; (c) localStorage
+//    "v2:planung:sync_fehler" doit porter une entree tag=KW45 dont le message
+//    contient "aermer als die Tabellen" -- preuve DIRECTE et POSITIVE que le
+//    nouveau code a vu et rejete la copie KV pauvre (plus forte que l'absence
+//    de plan_tabellen_nachgezogen, qui ne prouve qu'une absence).
 //
 //  Lecture des notifications : JAMAIS un dump brut du panneau (staging
 //  partage, vrais noms possibles) — uniquement les lignes dont le titre
@@ -21,7 +49,7 @@ import { dossierPreuve, journalEcrituresPoser } from "./aides.mjs";
 import { navigieren } from "../../../../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { supabaseHosts } from "./garde-reseau.mjs";
 
-const BUILD_ATTENDU = "index-Bm9QYjqY.js";
+const BUILD_ATTENDU = process.argv[2] || "index-Bm9QYjqY.js";
 const DATE_MESURE = "2026-11-12";
 
 function lireBuild(page) {
@@ -43,13 +71,14 @@ async function main() {
     const ecritures = [];
     const off = journalEcrituresPoser(c.context, ecritures, { hoteStagingSupabase: hotes.staging });
 
-    // DEMANDE COORDINATEUR (23.10 00h38, apres O1 9d317842b) : departager (a)
-    // les deux sources refusees vs (b) l'ecriture de reconciliation qui reussit
-    // (plan_tabellen_nachgezogen, src/lib/verlauf.js:310 via EVENTLOG_KEY=
-    // "state:eventlog" -- PART DANS LE CORPS d'un PATCH /rest/v1/app_state,
-    // jamais visible dans journalEcrituresPoser qui ne lit que methode/chemin/
-    // statut). Listener local (comme chap12-abw-plan-kv-fallback.mjs), jamais
-    // touche a aides.mjs (partage par toute la campagne).
+    // DEMANDE COORDINATEUR (23.10 00h38, apres O1 9d317842b ; correctif reel
+    // lu ensuite dans train-3-compo, voir l'entete du fichier) : apres le
+    // correctif d'O4, plan_tabellen_nachgezogen ne doit PLUS apparaitre pour
+    // KW45 (le chemin d'ecriture n'est plus atteint quand la copie KV est
+    // pauvre) -- sa PRESENCE serait donc un signal que le correctif ne s'est
+    // pas engage pour cette semaine, pas une preuve de reussite. Listener
+    // local (comme chap12-abw-plan-kv-fallback.mjs), jamais touche a
+    // aides.mjs (partage par toute la campagne).
     const TAG_KW45 = "02.11-08.11.26";
     const relevesLesen = [];
     const relevesEventlog = [];
@@ -127,6 +156,18 @@ async function main() {
     out.etapes.plan_kw45.ecart_demontre_par_ouverture = (
       out.etapes.plan_kw45.bouton_oeffnen_trouve && out.etapes.plan_kw45.bcard_count_apres_ouverture === 0
     );
+
+    // PREUVE DIRECTE DU CORRECTIF O4 (voir l'entete du fichier) : la fonction
+    // kvKopieIstAermer appelle logSyncFehler, qui n'ecrit QUE dans la console
+    // et localStorage["v2:planung:sync_fehler"] (planung.js:102, jamais de
+    // reseau) -- lire ce journal confirme POSITIVEMENT que le code neuf a vu
+    // et rejete une copie KV pauvre pour ce tag, sans dependre d'une absence.
+    out.etapes.plan_kw45.sync_fehler_localstorage_kw45 = await c.page.evaluate((tagVise) => {
+      try {
+        const log = JSON.parse(localStorage.getItem("v2:planung:sync_fehler") || "[]");
+        return log.filter((e) => e && e.tag === tagVise);
+      } catch { return null; }
+    }, TAG_KW45).catch(() => null);
 
     // (3) A15 — la cloche Unterkunft-Bedarf (deja codee : UnterkunftWaechter/bedarfGlocken)
     await navigieren(c.page, "/unterkunft").catch(() => {});
