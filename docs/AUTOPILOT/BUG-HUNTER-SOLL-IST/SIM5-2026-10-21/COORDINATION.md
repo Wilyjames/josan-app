@@ -6053,3 +6053,11 @@ précédent, non répété ici pour aller vite.
 
 **Essai cloud (korrektur-perf) : créneau rendu. Je m'arrête, comme
 demandé.**
+
+## 23.10, 08 h 52 (reel, Berlin) — STAGING POSE train 3 : index-B41FnQFB.js (46f89d200), 7 migrations, notify ; PASSATION a un autre compte
+
+**Pose du staging (mot de pose donne d avance, §0 bis 22.10 22 h 43) :** `deploy:staging` depuis l arbre `Temp/josan-train2` (tete 46f89d200 verifiee, 0 fichier modifie), par le terminal de Wilfrid : worker `josan-app-staging` version dfd50260-556a-4e0e-b781-bf365d5b91ca, temoin ecrit 06:44:02 UTC. **Build local qui fait foi : index-B41FnQFB.js, 2 055 877 octets, md5 dcce6db9060e** (le build annonce par le coordinateur, index-DdQdPjPP.js / 2 055 786 / b2671048a4ed, vient de son conteneur et de ses cles de substitution ; le mien porte les vraies cles, « deux clefs distinctes » verifie par deploy-guard). Build servi par le staging : CONFORME (sonde independante). **Les sept migrations du manifeste posees sur le staging** a 06:46 UTC, inscrites au registre, 0 sautee ; controles : FK baustellen_loeschungen 0 (retiree, voulu), `nachfassen` dans la matrice 3 lignes, dix fonctions push en place. **Fonction Edge `notify` (78d7f7bc8) deployee sur le staging.** Production inchangee (train 2, index-6_SYAMZ3.js) : sante verte, 0,8 commit/s, 22 connexions, 0 requete longue.
+
+**Reste pour la production du train 3 :** preuves d ecran du §0 bis (coordinateur), puis `deploy:beide` (le temoin ne vaut que 30 min), les sept migrations en production, `notify` en production, sondes, « POSE FAITE ».
+
+**PASSATION :** Wilfrid est a 97 % d usage ; la coordination principale passe a un autre compte. Prompt de reprise complet : `docs/AUTOPILOT/PROMPT-REPRISE-SIM5-2026-10-23-MATIN.md` (etat, regles, chemins, prochain geste). Les scripts de pose et de sonde sont copies dans le depot : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/TRAIN-3/pose/` (pose-train3.ps1, pose-migrations-train3.mjs, pose-notify.ps1, sonde-apres-pose-prod.mjs, sonde-staging-sante.mjs) ; chacun refuse de poser si l arbre n est pas sur 46f89d200 et propre.
