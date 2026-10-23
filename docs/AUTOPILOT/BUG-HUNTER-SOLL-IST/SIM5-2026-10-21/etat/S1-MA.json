@@ -337,5 +337,13 @@
       "Zeiterfassung.jsx : aucun champ pause (ze-ist-von/ze-ist-bis seulement, istSetzen reporte toujours l ancienne valeur) -- BLANC candidat independant, a confirmer a l ecran."
     ],
     "prochain_pas": "Attendre l ouverture explicite du tour par la coordination, puis lancer le script avec le BUILD_ATTENDU reel."
+  },
+  "CRENEAU_DURCHFUEHRUNG_02H58_UTC_REEL_JOUE_AUCUNE_SCHICHT": {
+    "quand_reel_utc": "2026-10-23T02:59:15.859Z",
+    "compte": "p-sim5-m01",
+    "build_servi": "index-6_SYAMZ3.js",
+    "resultat": "Aucune Schicht trouvee (ni ma-plan-naechste ni ma-sakra-zeit) -- dit tel quel, aucune ecriture tentee.",
+    "preuve": "evidence/CRENEAU-S1MA-DURCHFUEHRUNG-p-sim5-m01/mesure-2026-10-23T02-58-39-991Z.json",
+    "prochain_pas": "Attendre que S1-planung nomme M01 (ou un autre des 5) sur une Schicht. Rejouer alors ce meme script -- deux obstacles additionnels resteront probablement : sicht=sakra exige le jour exact + aucun champ pause n existe (a reconfirmer ce jour-la)."
   }
 }

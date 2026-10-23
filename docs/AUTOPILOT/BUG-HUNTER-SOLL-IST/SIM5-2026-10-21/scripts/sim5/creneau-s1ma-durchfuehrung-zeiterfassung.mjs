@@ -163,11 +163,15 @@ async function main() {
           const champBis = ligne.locator('[data-anker="ze-ist-bis"]').first();
           const champPause = ligne.locator('[data-anker*="pause"], input[aria-label*="Pause" i], input[placeholder*="Pause" i]').first();
           r.etapes.champ_pause_trouve = await champPause.count().then((n) => n > 0).catch(() => false);
-          const maintenant = new Date();
-          const von = "07:00";
-          const bis = `${String(maintenant.getHours()).padStart(2, "0")}:${String(maintenant.getMinutes()).padStart(2, "0")}`;
+          // Mandat exact de la coordination (23.10, 02h56 UTC) : 08:00-18:30,
+          // pause 60 min -- la journée de 9h30 dont ÜZ a besoin. Jamais devinée.
+          const von = "08:00";
+          const bis = "18:30";
           await champVon.fill(von).catch((e) => { r.etapes.erreur_von = e.message; });
           await champBis.fill(bis).catch((e) => { r.etapes.erreur_bis = e.message; });
+          if (r.etapes.champ_pause_trouve) {
+            await champPause.fill("60").catch((e) => { r.etapes.erreur_pause = e.message; });
+          }
           const boutonSpeichern = ligne.locator('[data-anker="ze-ist-speichern"]').first();
           const actif = await boutonSpeichern.isEnabled().catch(() => false);
           r.etapes.bouton_speichern_actif = actif;
@@ -178,8 +182,8 @@ async function main() {
           }
           await sakraCarte.screenshot({ path: join(dir, "sakra-apres-saisie-von-bis.png") }).catch(() => {});
           r.conclusion = r.etapes.champ_pause_trouve
-            ? `Début/fin saisis (von=${von}, bis=${bis}) ; un champ « pause » a été trouvé -- à vérifier manuellement, contredit la lecture de code.`
-            : `Début/fin saisis (von=${von}, bis=${bis}), mais AUCUN champ « pause » n'existe à l'écran -- CONFIRMÉ (pas seulement lu au code) : « saisir la pause » est un BLANC réel, à nommer dans COORDINATION.md/BLANCS.jsonl.`;
+            ? `Début/fin/pause saisis (von=${von}, bis=${bis}, pause=60) ; un champ « pause » a été trouvé -- contredit la lecture de code, à vérifier manuellement.`
+            : `Début/fin saisis (von=${von}, bis=${bis}) -- l'écran permet CELA ; AUCUN champ « pause » n'existe -- CONFIRMÉ (pas seulement lu au code) : « saisir la pause » est un BLANC réel, à nommer dans COORDINATION.md/BLANCS.jsonl. Pause non saisie car le champ n'existe pas, dit tel quel plutôt que deviné.`;
         }
       }
     }

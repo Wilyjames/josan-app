@@ -4296,3 +4296,15 @@ Sur le créneau décidé par la principale (relais 02 h 49, juste après Lohn) :
 - les trois obstacles levés → joue réellement von/bis (`ze-ist-von`/`ze-ist-bis` + `ze-ist-speichern`), cherche explicitement un champ pause, et nomme le résultat sans inventer.
 
 **Aucune connexion cette passe.** J'attends l'ouverture explicite du tour par la coordination avant de lancer ce script — pas avant.
+
+## 23.10, 02 h 58 UTC (réel) — S1-ma : créneau rendu (Zeiterfassung/Durchführung, p-sim5-m01)
+
+Créneau ouvert après « Lohn : créneau rendu (live) » (`a5b6a0053`, vérifié directement avant la connexion). UNE SEULE connexion (`p-sim5-m01`, 02 h 58:28-02 h 58:39 UTC réel). `build_servi` = `index-6_SYAMZ3.js`, CONFORME (train 2, posé en production).
+
+**Résultat : AUCUNE SCHICHT TROUVÉE pour Alice Muster** — ni dans `[data-anker="ma-plan-naechste"]` (qui lit `nextShifts()`, TOUTES les semaines chargées confondues, pas seulement la semaine affichée), ni de carte `[data-anker="ma-sakra-zeit"]` du jour. Capture `evidence/CRENEAU-S1MA-DURCHFUEHRUNG-p-sim5-m01/heute-reconnaissance.png` (écran propre, aucune liste de tiers). **Je le dis tel quel, comme demandé : S1-planung doit en planifier une pour qu'un Zeitbefund puisse naître du geste.** Aucune écriture tentée (le mandat le prévoyait explicitement dans ce cas) — ni heures, ni pause, ni jour choisi au hasard.
+
+**Note gardée pour la prochaine fois qu'une Schicht existera** (lecture de code faite ce tour, §0 bis ci-dessus, 02h55 UTC) : même avec une Schicht au plan, le SEUL chemin d'écran self-saisie côté Mitarbeiter (`ma-sakra-zeit`/`sicht=sakra`) exige le rôle Sakra **et** que le jour de la Schicht soit EXACTEMENT la date réelle du jour joué — jamais une Schicht future en général. Et le champ « pause » n'existe structurellement nulle part dans `Zeiterfassung.jsx` (seulement von/bis) : même la prochaine fois, « saisir la pause » restera probablement un geste absent à l'écran — à confirmer ce jour-là, pas supposé aujourd'hui puisque la carte ne s'est pas montée du tout cette passe.
+
+Déconnexion écrite, contexte fermé, aucun navigateur résiduel. Preuve complète : `evidence/CRENEAU-S1MA-DURCHFUEHRUNG-p-sim5-m01/mesure-2026-10-23T02-58-39-991Z.json`, branche `sim5/kap-ma`.
+
+**S1-ma : créneau rendu.**
