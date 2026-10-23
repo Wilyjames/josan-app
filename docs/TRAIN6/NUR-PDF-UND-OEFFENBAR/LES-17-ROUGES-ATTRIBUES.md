@@ -11,6 +11,24 @@ annonçait « 5 rouges de CHARGE » alors que **deux de ces cinq étaient à moi
 réparés (`S145-S150` et `n303`). Le voici corrigé, clause par clause, avec la
 mesure des deux côtés.
 
+## Les deux sorties demandées, et sur quelle tête chacune est prise
+
+Rejouées le 23.10 à 18 h 54 / 18 h 55, sous la serrure réseau
+(`setup-netzsperre.mjs` présent dans les `setupFiles` des **deux** côtés,
+vérifié avant chaque course), `--maxWorkers=1` :
+
+| sortie | tête mesurée | verdict |
+|---|---|---|
+| `les-huit-a-la-base.txt` | `c76f70b69` (la base, **sans** mon lot) | **8 fichiers / 133 clauses, 0 rouge** |
+| `les-huit-chez-moi.txt` | `52ad8734f` (ma tête, les 10 commits) | **8 fichiers / 133 clauses, 0 rouge** |
+
+**Les huit sont verts des DEUX côtés.** Ce n'est pas une absence de preuve :
+c'est le résultat, et il demande l'explication du §2 — **six d'entre eux
+étaient rouges à cause de mon lot et sont réparés à la cause**, donc verts
+partout aujourd'hui ; les deux autres sont instables sous charge. Un
+contrefactuel seul ne distingue pas « jamais cassé » de « cassé puis
+réparé » : c'est le tableau ci-dessous, et les commits qu'il cite, qui le font.
+
 ## Ce qui a été mesuré, et comment
 
 * **les HUIT fichiers** que le premier contrefactuel ne montrait pas, rejoués
