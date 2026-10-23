@@ -555,6 +555,7 @@ porter son propre sha : les voici, dans la forme exacte demandée.
 | lot C : (14) 1:1 rendu | **`f5e46a6c2`** |
 | lot C : relecture Freigabe — 6 trouvailles | **`1bc9b995a`** |
 | lot C : GMSR cross-Baustelle — CONFIRMÉ | **`402043ee0`** |
+| lot C : GMSR propre rendu | **`e372539e7`** |
 
 Où lire chacun :
 
@@ -569,6 +570,15 @@ Où lire chacun :
   candidat **confirmé**, cause à `material/logic.js:317` (le titre d'un bloc est
   un titre **par jour**), rouge d'abord 5 clauses sur 8, correction 1:1
   (2895 lignes avant comme après), 652 bancs rejoués.
+
+`e372539e7` remet à l'état de la base les deux artefacts que le rejeu avait
+réécrits et que mon `git add -A` avait ramassés dans `402043ee0` —
+`docs/AUTOPILOT/VT2609/ORAKEL-2026-11-30.json` (des salaires de novembre) et
+`src/diagnose/seiten-abdeckung.json`. Ce sont des fichiers que des bancs
+régénèrent en tournant (`src/__tests__/seiten-abdeckung.test.js` et le monde
+VT2609) : **ils ne doivent jamais partir dans un `git add -A`**. Les deux bases
+possibles coïncidaient au blob (`d509bfd07` et mon parent `1bc9b995a`), et la
+correction du GMSR n'a pas bougé d'un caractère.
 
 Un rouge traverse ces rejeux sans être le mien et sans être masqué :
 `agenten-11-09-rezepte-dokumentation`, clause X05 d'O4 contre
