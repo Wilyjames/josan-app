@@ -3513,3 +3513,9 @@ Banc : `src/__tests__/sim5-o1-der-ausloeser-des-plans-was-im-updater-wohnt.test.
 chaîne et l'inconditionnalité de `plane`. Le jour où une de ces sorties apprend
 à parler, il reste vert. **Je ne corrige pas** : l'ordre le dit, et `App.jsx`
 est à moi mais la décision de réparer ne l'est pas.
+
+**O1 : déclencheur du plan mesuré — la sauvegarde est le SEUL acte du geste qui
+vit dans l'updater de `setData`, et elle vise un INDICE de liste (`wi`) quand
+`updateWeek` sait lire un TAG ; la seule sortie muette restante en amont est
+`App.jsx:2421` (`if(!weeks[ix])return d;`). Les lignes 2376-2400 sont saines.
+Rendu : 6c23038be, banc 5/5.**
