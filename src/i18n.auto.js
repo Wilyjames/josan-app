@@ -13823,6 +13823,11 @@ export default {
     "Zeilen der abgelegten Vorbereitung tragen Planzeiten, für die inzwischen Ist-Zeiten vorliegen.": "lignes de la préparation déposée portent des heures du plan pour lesquelles des Istzeiten sont arrivées depuis.",
     "Die abgelegte Vorbereitung behält ihre Planzeiten, bis sie auf den letzten Stand gebracht wird.": "La préparation déposée garde ses heures du plan jusqu'à ce qu'elle soit mise au dernier état.",
     "Bei weiteren Ist-Zeiten ist nicht bekannt, wann sie erfasst wurden.": "Pour d'autres Istzeiten, on ne sait pas quand elles ont été saisies.",
+    "Schulung abgesagt": "Formation annulée",
+    "Schulung wieder angesetzt": "Formation reprogrammée",
+    "Datum ist Pflicht — ohne Datum sperrt die Schulung keinen Tag und niemand wird benachrichtigt": "La date est obligatoire — sans date, la formation ne bloque aucun jour et personne n'est prévenu.",
+    "Ort (optional)": "Lieu (facultatif)",
+    "Hinweis an den Mitarbeiter ist nicht rausgegangen": "L'avis au collaborateur n'est pas parti",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27626,6 +27631,11 @@ export default {
     "Zeilen der abgelegten Vorbereitung tragen Planzeiten, für die inzwischen Ist-Zeiten vorliegen.": "lines of the filed preparation carry planned times for which Istzeiten have since arrived.",
     "Die abgelegte Vorbereitung behält ihre Planzeiten, bis sie auf den letzten Stand gebracht wird.": "The filed preparation keeps its planned times until it is brought up to the latest state.",
     "Bei weiteren Ist-Zeiten ist nicht bekannt, wann sie erfasst wurden.": "For further Istzeiten it is not known when they were recorded.",
+    "Schulung abgesagt": "Training cancelled",
+    "Schulung wieder angesetzt": "Training rescheduled",
+    "Datum ist Pflicht — ohne Datum sperrt die Schulung keinen Tag und niemand wird benachrichtigt": "The date is mandatory — without a date the training blocks no day and nobody is notified.",
+    "Ort (optional)": "Location (optional)",
+    "Hinweis an den Mitarbeiter ist nicht rausgegangen": "The notice to the employee did not go out",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41429,6 +41439,11 @@ export default {
     "Zeilen der abgelegten Vorbereitung tragen Planzeiten, für die inzwischen Ist-Zeiten vorliegen.": "dosyalanan hazırlığın satırları, bu arada Istzeit gelen plan saatlerini taşıyor.",
     "Die abgelegte Vorbereitung behält ihre Planzeiten, bis sie auf den letzten Stand gebracht wird.": "Dosyalanan hazırlık, son duruma getirilene kadar plan saatlerini korur.",
     "Bei weiteren Ist-Zeiten ist nicht bekannt, wann sie erfasst wurden.": "Diğer Istzeit kayıtlarının ne zaman girildiği bilinmiyor.",
+    "Schulung abgesagt": "Eğitim iptal edildi",
+    "Schulung wieder angesetzt": "Eğitim yeniden planlandı",
+    "Datum ist Pflicht — ohne Datum sperrt die Schulung keinen Tag und niemand wird benachrichtigt": "Tarih zorunludur — tarih olmadan eğitim hiçbir günü kapatmaz ve kimse bilgilendirilmez.",
+    "Ort (optional)": "Yer (isteğe bağlı)",
+    "Hinweis an den Mitarbeiter ist nicht rausgegangen": "Çalışana bildirim gönderilemedi",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55238,6 +55253,11 @@ export default {
     "Zeilen der abgelegten Vorbereitung tragen Planzeiten, für die inzwischen Ist-Zeiten vorliegen.": "wiersze złożonego przygotowania zawierają czasy z planu, dla których w międzyczasie wpłynęły Istzeiten.",
     "Die abgelegte Vorbereitung behält ihre Planzeiten, bis sie auf den letzten Stand gebracht wird.": "Złożone przygotowanie zachowuje swoje czasy z planu, dopóki nie zostanie doprowadzone do ostatniego stanu.",
     "Bei weiteren Ist-Zeiten ist nicht bekannt, wann sie erfasst wurden.": "W przypadku kolejnych Istzeiten nie wiadomo, kiedy zostały wprowadzone.",
+    "Schulung abgesagt": "Szkolenie odwołane",
+    "Schulung wieder angesetzt": "Szkolenie ponownie zaplanowane",
+    "Datum ist Pflicht — ohne Datum sperrt die Schulung keinen Tag und niemand wird benachrichtigt": "Data jest obowiązkowa — bez daty szkolenie nie blokuje żadnego dnia i nikt nie jest powiadamiany.",
+    "Ort (optional)": "Miejsce (opcjonalnie)",
+    "Hinweis an den Mitarbeiter ist nicht rausgegangen": "Powiadomienie do pracownika nie zostało wysłane",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -69042,5 +69062,10 @@ export default {
     "Zeilen der abgelegten Vorbereitung tragen Planzeiten, für die inzwischen Ist-Zeiten vorliegen.": "rânduri ale pregătirii depuse poartă ore din plan pentru care au sosit între timp Istzeiten.",
     "Die abgelegte Vorbereitung behält ihre Planzeiten, bis sie auf den letzten Stand gebracht wird.": "Pregătirea depusă își păstrează orele din plan până când este adusă la ultima stare.",
     "Bei weiteren Ist-Zeiten ist nicht bekannt, wann sie erfasst wurden.": "Pentru alte Istzeiten nu se știe când au fost înregistrate.",
+    "Schulung abgesagt": "Instruire anulată",
+    "Schulung wieder angesetzt": "Instruire reprogramată",
+    "Datum ist Pflicht — ohne Datum sperrt die Schulung keinen Tag und niemand wird benachrichtigt": "Data este obligatorie — fără dată, instruirea nu blochează nicio zi și nimeni nu este anunțat.",
+    "Ort (optional)": "Loc (opțional)",
+    "Hinweis an den Mitarbeiter ist nicht rausgegangen": "Anunțul către angajat nu a plecat",
   }
 };

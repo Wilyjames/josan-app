@@ -386,5 +386,26 @@
     "note": "acb92faff (le rapport de Lohn) n'est joignable depuis aucune de mes branches : verifie sur la source primaire, et son constat se confirme mot pour mot",
     "preuves": "fix/STUNDENPROTAG-ZERO.md, evidence/STUNDENPROTAG-ZERO/rouge-et-vert.txt, ROUTAGE.jsonl derniere ligne",
     "voisins": "suite voisine REVENUE VERTE apres le commit : src/modules/lohn + verwaltung + durchfuehrung = 285 fichiers, 3333 tests, tout vert. Ce sont les CONSOMMATEURS de kategorienAusDaten et les DEUX PRODUCTEURS du champ. La reserve posee dans a0a535e20 est levee : aucune journee de categorie ailleurs ne comptait sur le 8 h que `||` posait."
+  },
+  "schulung_verwaltung_rendue": {
+    "etape": "decision deleguee : les CINQ trous de ma mesure e8e323d2d, bouches — rendu pour le train 4",
+    "les_cinq_remedes": [
+      "① `schulungAbgesagtNotif` — l'annulation previent enfin l'homme, avec thema, date, lieu et motif",
+      "② `schulungZurueckNotif` — le retour previent l'homme ET LE BUREAU GARDE SON AVIS (je n'ai pas deplace une cloche, j'en ai ajoute une)",
+      "③ champ `ort` FACULTATIF, porte jusqu'a l'avis comme jeton traduisible `{t:\"Ort\"}` ; un lieu vide ne pose RIEN (ni magasin, ni morceau d'avis)",
+      "④ `melde` rend `{ok, grund}` — ou `null` quand il n'y avait rien a envoyer ; les TROIS portes le remontent ; l'ecran le dit",
+      "⑤ `schulungFehler` refuse une Schulung sans date, et le motif DIT LA CONSEQUENCE au lieu de reciter la regle"
+    ],
+    "le_1a1_mesure_contre_la_base": "repository.js 3900 -> 3900 (2605 citations), VerwaltungBereich.jsx 3113 -> 3113 (6291), logic.js 1472 -> 1472 (85), notifications/ereignisse.js 2081 -> 2081 (67) et ZERO ligne de diff. numstat : 10/10, 4/4, 1/1 — autant d'ajoutees que de retirees = remplacement sur place. Le neuf vit dans schulungAvis.js (119 l.) et SchulungOrtFeld.jsx (32 l.). Cas ⑫ : il MESURE les quatre nombres.",
+    "pourquoi_une_enveloppe_et_pas_une_reecriture": "`schulungAngekuendigtMitOrt` enveloppe `schulungAngekuendigtNotif` : l'annonce existante garde son texte, son `an`, son `typ` et ses 67 citations ; le lieu s'ajoute en morceaux derriere.",
+    "ecrit_mais_pas_previenu": "a l'echec de la cloche L'ECRITURE TIENT (cas ⑦) et l'ecran dit « ⚠ Schulung gespeichert — Hinweis an den Mitarbeiter ist nicht rausgegangen » au niveau `warn` et NON `err` : la Schulung EST ecrite. Pas d'avis rendu (rappel idempotent `clientRequestId`) = rien a dire, le `✓` reste.",
+    "non_construit_et_ecrit": "L'HEURE d'une Schulung : trouvee manquante par ma mesure, mais l'ordre nomme « la date, le lieu et l'intitule » — pas l'heure. Trou laisse OUVERT ET ECRIT (§2 et §8 du document), pas referme en silence. La serrure du plan reste hors perimetre, comme deja dit.",
+    "les_cinq_fixtures_datees": "3 rouges, 5 lignes, 3 fichiers : agenten-axe-r07-a11:53 (nomme le COUT NEGATIF, que mon refus de date devancait), logic.test.js:259 et :261, repository.test.js:118 et :120. Ajouter une date n'affaiblit aucune assertion : elle la rend ATTEIGNABLE, et mes cas ⑨ ⑩ prouvent le refus. Chaque ligne porte un commentaire date. Mon grep en craignait une dizaine ; la mesure en a trouve cinq.",
+    "ce_que_j_ai_casse_et_qui_etait_de_moi": "MON BANC FUYAIT : `notifications/repository.js` garde son backend demo dans un `let demoStore` de MODULE (l.71), hors de MEM — les avis d'un cas comptaient dans le suivant (3 annulations pour 1, 4 annonces pour 1). La maison exporte `_resetDemo()` pour cela ; mon beforeEach ne l'appelait pas. Plus deux rouges de forme : un `\\n` qui avait ajoute une ligne a repository.js, et ma correction de ce `\\n` qui a echoue sur sa propre assertion (`.strip()` compare a une chaine non strippee). Attrapes en comparant `wc -l` A LA BASE.",
+    "une_hypothese_a_moi_refutee": "`\"Thema ist Pflicht\"`, le motif VOISIN du mien dans la meme fonction, n'est traduit 0 FOIS SUR 5. Trou anterieur a ce lot, non bouche ici, mais ecrit pour qui prendra l'i18n.",
+    "i18n": "i18n.auto.js 69046 -> 69071 (+25, 0 retiree), 13274 cles dans chacune des cinq langues. « Ort » etait deja 5/5. Cas ⑬.",
+    "banc": "sim5-schulung-avis-ort-und-datum.test.js — 14/14 vert. Rouge d'abord 10/3, les 3 verts etant les ACQUIS (⑩ ⑪ ⑫). Cas ⑭ : le cablage de l'ecran, et il dit lui-meme qu'il prouve le cablage et pas le pixel.",
+    "voisins": "src/modules/verwaltung : 80 fichiers, 1018 tests, TOUT VERT. RESERVE : la suite complete tourne au moment du commit ; son resultat sera rapporte dans un commit suivant, vert ou rouge.",
+    "preuves": "fix/SCHULUNG-VERWALTUNG-RENDUE.md, evidence/SCHULUNG-RENDUE/mesures.txt, ROUTAGE.jsonl derniere ligne"
   }
 }

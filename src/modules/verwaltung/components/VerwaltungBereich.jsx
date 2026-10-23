@@ -19,7 +19,7 @@ import { clean, euro, prozent } from "../../../lib/format.js";
 import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
 import { sGet, ausstehendeSchreibungen } from "../../../lib/storage.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
-import { useVerwaltung } from "../hooks.js"; import { medizinischZugriffMeldung } from "../meldungen.js"; import { werWort } from "../../datencenter/hausWorte.js";
+import { useVerwaltung } from "../hooks.js"; import { medizinischZugriffMeldung } from "../meldungen.js"; import { werWort } from "../../datencenter/hausWorte.js"; import SchulungOrtFeld from "./SchulungOrtFeld.jsx";
 // 04.09.2026, ronde 7 — le bouton de retour (motif obligatoire) et la liste
 // des rôles qui l'obtiennent, LUE à côté de la porte qu'elle garde plutôt que
 // recopiée ici (modèle `EINSATZ_FREIGABE_ROLLEN` de la ronde 6).
@@ -1519,14 +1519,14 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
   const speichern = async () => {
     const vorher = stempelNehmen();
     try {
-      await vw.schulungSpeichern({ ...form, kosten: zahl(form.kosten), clientRequestId: schulRuf() });
+      const gespeichert = await vw.schulungSpeichern({ ...form, kosten: zahl(form.kosten), clientRequestId: schulRuf() });
       // …ET LA SAISIE RETENUE NE DIT PLUS « gespeichert » (S41). Une écriture
       // restée dans la file n'a rien écrit : elle partira, et l'écran le dit au
       // lieu de promettre un coût déjà compté. Même mot que `speichernDok`.
       const wort = zurueckgehalten(vorher);
       if (wort) { toast && toast("⛔ " + wort, "err"); return; }
       schulRufRef.current = null;
-      toast && toast("✓ " + tt("Schulung gespeichert"));
+      const avisWeg = gespeichert && gespeichert.avis && gespeichert.avis.ok === false; toast && toast(avisWeg ? "⚠ " + tt("Schulung gespeichert") + " — " + tt("Hinweis an den Mitarbeiter ist nicht rausgegangen") : "✓ " + tt("Schulung gespeichert"), avisWeg ? "warn" : ""); // 23.10 : l'avis au MA est un SECOND effet — ecrit mais pas previenu, l'ecran le dit ; `warn` et non `err` : la Schulung EST ecrite. Pas d'avis rendu (rappel idempotent) = rien a dire.
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -1595,7 +1595,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
               <label className="lbl">{tt("Von")} *
                 <DatumFeld className="inp" value={form.von || form.datum || ""} onChange={(e) => setForm({ ...form, von: e.target.value })} /></label>
               <label className="lbl">{tt("Bis")}
-                <DatumFeld className="inp" value={form.bis || ""} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
+                <DatumFeld className="inp" value={form.bis || ""} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label><SchulungOrtFeld form={form} setForm={setForm} />
               {/* 12.10.2026 · n°469 — LES HEURES D'UNE JOURNÉE DE FORMATION.
                   Une Schulung était une période sans durée : le Nachweis
                   lisait un `stundenProTag` que rien n'écrivait, et payait

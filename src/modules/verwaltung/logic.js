@@ -693,7 +693,7 @@ export function dokumentTypFehler(t, vorhandene = []) {
 // ============================================================
 export function schulungFehler(s) {
   const x = s || {};
-  if (!clean(x.thema)) return "Thema ist Pflicht";
+  if (!clean(x.thema)) return "Thema ist Pflicht"; if (!clean(x.von) && !clean(x.datum)) return "Datum ist Pflicht — ohne Datum sperrt die Schulung keinen Tag und niemand wird benachrichtigt"; // 23.10, trou ⑤ de ma mesure : SEUL `thema` etait exige, et une Schulung sans date s affichait, coutait, ne posait aucune cle de verrou (logic.js l.744 `if (!s || !s.datum) continue;`) et n envoyait aucun avis (ereignisse.js : `if (!id || !thema || !von) return null;`). On exige UNE DATE, pas un champ : l ancienne graphie `datum` suffit encore.
   if (x.kosten != null && String(x.kosten) !== "" && !(+x.kosten >= 0)) return "Kosten dürfen nicht negativ sein";
   // n°469 : une journée de formation dure entre rien et vingt-quatre heures.
   // Vide reste permis : c'est « la journée du contrat ».
