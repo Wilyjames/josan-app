@@ -4212,6 +4212,28 @@ Preuve complète : `evidence/chap14-creneau6/` (RESULTATS M05),
 `etat/TRAIN-material.json#creneau_8_02h20_apres_pose_faite_train2_M05_PASS`,
 branche `sim5/kap-14-material`. Créneau rendu.
 
+## 23.10, 02 h 25 UTC (réel) — S1-ma : scripts train 3 prêts (SANS CONNEXION, `node --check` seulement)
+
+Sur demande du coordinateur (relais 02 h 24) : deux scripts écrits pour le train 3, aucune connexion tentée (train 3 toujours pas posé à cette heure), chaque script vérifié par `node --check` SEULEMENT (règle de la maison) — jamais réexécuté, jamais lancé avec `--help`/un argument inconnu.
+
+**Lecture de code faite avant d'écrire une ligne** (push.js, PushOptIn.jsx, repository.js, supabase/functions/notify/index.ts, public/sw.js) : un « push d'essai » n'est PAS un appel à l'Edge Function `notify` (qui écrit la table `notifications`/la cloche d'équipe) — c'est `pushProbeSenden()` → RPC `push_probe_anfordern`, livré par `push-dispatch` via le VRAI protocole Web Push, affiché par le Service Worker (`showNotification`). La preuve la plus directe qu'« un push arrive » est donc `reg.getNotifications()` côté page (titre + corps RÉELLEMENT affichés), pas une lecture de la cloche in-app. « Accepter l'invite » en headless = `context.grantPermissions(["notifications"], …)`, MÊME mécanisme déjà établi dans cette campagne pour la caméra (`scripts/v10/lauf4/ecran/spielen.mjs:637`) — pas une invention, pas la porte de connexion (aucune authentification contournée).
+
+**Trois fichiers, poussés sur `sim5/kap-ma`** :
+- `scripts/sim5/push-essai-aides.mjs` — aides PARTAGÉES (éviter la double écriture de la même mécanique) : `accorderNotifPermission`, `lireEtatPush`, `activerPushSiBesoin`, `envoyerTestEtLireRecu` (ce dernier lit le texte reçu, le tronque à 160 caractères comme demandé, et ferme la notification lue pour ne pas fausser l'essai suivant sur le même état).
+- `scripts/sim5/train3-notify-push-essai.mjs <BUILD_ATTENDU> [compte=p-sim5-m01]` — le mandat « notify » : build_servi vérifié d'abord (BLOCKED_ENV immédiat si non conforme, AUCUNE autre étape), permission, activation (sujet = le compte connecté lui-même, déjà l'un des 5 — règle §0 bis satisfaite par construction), test, lecture du texte reçu.
+- `scripts/sim5/train3-A19-mobile-push.mjs <BUILD_ATTENDU> [compte=p-sim5-m02]` — A19 complet : `largeur375()` (émulation mobile, convention DÉJÀ établie de cette campagne, réutilisée telle quelle — pas un nouveau choix) PUIS la même chaîne, avec une preuve d'enregistrement serveur basée sur l'ÉCRITURE RÉSEAU réelle (statut 200/201 vers un chemin « push »), jamais seulement le chip « aktiv » affiché.
+
+**BUILD_ATTENDU est un PARAMÈTRE (argv[1]), jamais codé en dur** : le nom exact du bundle du train 3 n'est pas encore connu (train 3 pas posé). À l'annonce « POSE FAITE » (train 3, staging), lire le nom du bundle dans `CONSIGNES-SIM5.md`/`COORDINATION.md` et le passer en argument — pas de valeur devinée.
+
+**Pourquoi A4, 554① et S021 étaient INCONCLUANTS au tour 2 (21 h 29 UTC), et quel Einsatz les conclurait** : les trois partagent la MÊME cause racine, déjà posée par S1-planung côté Dispo (« BLOQUE_SANS_INVENTION ») et reconfirmée côté MA — **aucun MA n'est nommé (gemeldet) sur aucune Schicht de la semaine réelle courante KW43 (19.10-25.10.26)** pour M01 ni M03. Sans Schicht, l'écran Plan du MA dit « Diese Woche hast du keine Einsätze » et ferme toute lecture en aval :
+- **A4** (SAP-Nr./Share-ID) lit les champs `sap_nr`/`share_id` du JOUR d'une Baustelle (`kasten-sap`/`kasten-shareid`, App.jsx l.10307-10312) — SANS Schicht nommée sur ce jour, le MA ne voit tout simplement AUCUNE carte de Schicht où ces champs pourraient apparaître.
+- **554①** (statut/unité du matériel) : `materialText()`/`ma-schicht-material` (planNachricht.js/MaSchichtInfo.jsx) ne s'affichent que DANS la carte d'une Schicht — même obstacle, en amont.
+- **S021** (PSA & Kleidung) : l'accordéon ne se rend QUE si une mission existe cette semaine avec une Funktion exigeant du PSA (`psaFuer`) — pas de mission, pas d'accordéon, confirmé à l'écran sur M01 et M03.
+
+**L'Einsatz qu'il faudrait, précisément** (pour que les trois se concluent d'un seul coup, pas trois mesures séparées) : une Schicht nommant un des 5 sujets de jeu (Alice/Benoit/Cem/Daria Muster, Elena Beispiel), **PAS sur KW43** mais sur **KW45** (ou toute semaine hors du mois clos) — **KW43 tombe en octobre (19.10-25.10.26), mois clos par la règle de la maison** (« ne jamais opérer en octobre ») : créer une Schicht nommée sur KW43 pour en faire la preuve violerait cette règle elle-même, ce qui explique aussi, en creux, pourquoi personne n'a joué ce geste sur la semaine réelle courante. KW45 (où les Baustelles D-G existent déjà, S1-planung) convient. Cette Schicht doit porter, sur son jour : (a) `sap_nr`/`share_id` non vides (A4) ; (b) au moins une ligne de Material rattachée à cette Baustelle/ce jour (554①) ; (c) une Funktion/Zweitfunktion dont `psaFuer()` rend une liste non vide (S021). **Ce geste est HORS de mon périmètre d'écriture** (mes 5 comptes MA n'ont aucun droit de planification) — il revient à S1-planung (ou à qui tient le droit d'affectation) de nommer un de mes 5 sujets sur une telle Schicht KW45 ; dès que c'est fait, je rejoue `creneau-s1ma-tour2-A4-554-S012-S018-S021.mjs` (déjà prêt, inchangé) sur le compte concerné pour conclure les trois à l'écran.
+
+Aucune connexion tentée cette passe. **S1-ma : scripts train 3 prêts.**
+
 ## 23.10, 02h42 UTC — Lohn : correction après le banc du lot A — A17 TRANCHÉ, mécanisme corrigé
 
 Le lot A a tranché A17 **au banc** (commit `cb26cd470` + entrée ROUTAGE.jsonl
@@ -4309,6 +4331,35 @@ jamais le gain en ms réel — celui-là reste au staging, nommé par la
 coordination. Prête à recevoir la première requête.
 
 **23.10, 04 h 52 (reel) — (5) Doppelbelegung : COMPLET au train 3, verifie porte par porte par la coordination principale ; (15) la requete lente du staging est le Verlauf.** (5) Dans a751e1457, toutes les portes qui ecrivent un nom passent par `setP`, ou `doppelteZeileInSchicht` (App.jsx:22426, O1) refuse avec motif : saisie (9681, 9691), Übernehmen (11347), vorschlagAnwenden (8039), einplanen (7994) ; l import Excel (dispoSchreiben 2865) n ecrit que des champs annexes. Banc sim5-doppelbelegung 27/27. Rien a construire ; reste accepte : `plan_woche_schreiben` n inspecte pas le blob (pas de garde serveur sur un chemin chaud). Preuve d ecran apres la pose du train 3 (S1-planung). (15) Staging, pg_stat_statements (reset 19 h 53 UTC) : une seule requete de l app > 100 ms : `select key,value from app_state where key like $1` (213 appels, 274 ms moy, 737 max, 58 s cumulees) = `sGetPraefix` (storage.js:498 → supabase.js getPraefix) appele par verlauf.js (tranches `state:eventlog_archiv_tag_` et `state:eventlog_tag_`, valeurs necessaires) et demo/global.js (cles seules). app_state : 1 085 lignes, 34 Mo, valeur moyenne 24 ko, max 7,9 Mo (backup:admin_reset) ; seul index : la cle primaire, inutile a LIKE sous la collation par defaut. Correctifs : index text_pattern_ops (Essai cloud, migration ecrite, concurrently, terminal de Wilfrid) ET verlauf.js qui ne relit que la plage de jours affichee (cles bornees gte/lte) au lieu de toutes les tranches (preneur a nommer, §9). `pg_timezone_names` (37 appels) : tableau de bord Supabase, pas l app. Avertissement de provenance du lot A (3c627ae95, « Istzeit manquante, salaire calcule sur le plan ») : tenu hors du train 3 jusqu au mot de Wilfrid sur la doctrine.
+
+## 23.10, 02 h 55 UTC (réel) — S1-ma : script Durchführung/Zeiterfassung prêt (SANS CONNEXION, veille du tour)
+
+Sur le créneau décidé par la principale (relais 02 h 49, juste après Lohn) : « avec p-sim5-m01, dans la Durchführung, saisis début/fin/pause d'une Schicht qu'elle a au plan ». **Aucune connexion tentée** — la dernière ligne du mandat (« ne te connecte pas avant que je t'ouvre le tour ») est lue comme prioritaire sur « repère sur le staging, en lecture » : le repérage se jouera DANS le script, à l'ouverture du tour, pas par une connexion séparée avant.
+
+**Lecture de code faite d'abord (jamais deviné à l'écran), trois obstacles identifiés — à CONFIRMER à l'écran, pas conclus ici** :
+1. **Aucun écran générique de self-saisie.** `MaStunden` (tab « stunden », App.jsx:21283-21382, lu en entier) est un RAPPORT en lecture seule. Le seul point d'entrée Mitarbeiter vers `<Zeiterfassung sicht="sakra">` est `[data-anker="ma-sakra-zeit"]` (App.jsx:20859), conditionné par `sakraHeute` (App.jsx:20709-20720) : il faut que le sujet soit désigné Sakra **sur une Schicht dont le jour est EXACTEMENT aujourd'hui** — pas « une Schicht au plan » en général, future ou passée.
+2. **Mois clos, en conséquence de (1).** « Aujourd'hui » est par construction la date réelle du jour où le geste serait joué — et nous sommes le 23.10.2026 (octobre, mois clos par la règle de la maison). Même si le sujet était Sakra aujourd'hui, le script REFUSE lui-même le geste d'écriture ce mois-ci (vérifié à l'heure réelle d'exécution, pas mis en cache) — une capture en lecture seule serait prise, aucun champ touché.
+3. **Aucun champ « pause » n'existe, même dans la vue sakra.** `src/modules/zeitbefund/components/Zeiterfassung.jsx` : la ligne Ist n'expose que `ze-ist-von`/`ze-ist-bis` (l.1074-1079) ; `istSetzen(z,von,bis)` (l.346-353) envoie TOUJOURS `pause: z.ist ? z.ist.pause : null` — jamais une valeur saisie. Grep négatif confirmé sur tout le fichier : aucun `data-anker` ni input contenant « pause ». Donc « saisir la pause » serait structurellement impossible même si (1) et (2) étaient levés — **candidat de BLANC indépendant des deux autres**, à confirmer à l'écran (le script le vérifie explicitement par sélecteur, ne conclut rien sur la seule lecture).
+
+**Script écrit, vérifié `node --check` seulement** : `scripts/sim5/creneau-s1ma-durchfuehrung-zeiterfassung.mjs <BUILD_ATTENDU> [compte=p-sim5-m01]`. À l'ouverture du tour, il fait UNE SEULE reconnaissance (Heute/Plan : `ma-plan-naechste` pour une Schicht à venir toutes semaines confondues, `ma-sakra-zeit` pour la carte du jour), puis :
+- aucune Schicht du tout → le dit tel quel (« S1-planung doit en planifier une »), aucune écriture ;
+- une Schicht existe mais pas aujourd'hui/pas Sakra → BLANC nommé, aucune écriture (le geste n'existe pas pour cette Schicht) ;
+- carte Sakra présente mais mois clos → geste refusé PAR MOI-MÊME (pas par l'app), capture lecture seule ;
+- les trois obstacles levés → joue réellement von/bis (`ze-ist-von`/`ze-ist-bis` + `ze-ist-speichern`), cherche explicitement un champ pause, et nomme le résultat sans inventer.
+
+**Aucune connexion cette passe.** J'attends l'ouverture explicite du tour par la coordination avant de lancer ce script — pas avant.
+
+## 23.10, 02 h 58 UTC (réel) — S1-ma : créneau rendu (Zeiterfassung/Durchführung, p-sim5-m01)
+
+Créneau ouvert après « Lohn : créneau rendu (live) » (`a5b6a0053`, vérifié directement avant la connexion). UNE SEULE connexion (`p-sim5-m01`, 02 h 58:28-02 h 58:39 UTC réel). `build_servi` = `index-6_SYAMZ3.js`, CONFORME (train 2, posé en production).
+
+**Résultat : AUCUNE SCHICHT TROUVÉE pour Alice Muster** — ni dans `[data-anker="ma-plan-naechste"]` (qui lit `nextShifts()`, TOUTES les semaines chargées confondues, pas seulement la semaine affichée), ni de carte `[data-anker="ma-sakra-zeit"]` du jour. Capture `evidence/CRENEAU-S1MA-DURCHFUEHRUNG-p-sim5-m01/heute-reconnaissance.png` (écran propre, aucune liste de tiers). **Je le dis tel quel, comme demandé : S1-planung doit en planifier une pour qu'un Zeitbefund puisse naître du geste.** Aucune écriture tentée (le mandat le prévoyait explicitement dans ce cas) — ni heures, ni pause, ni jour choisi au hasard.
+
+**Note gardée pour la prochaine fois qu'une Schicht existera** (lecture de code faite ce tour, §0 bis ci-dessus, 02h55 UTC) : même avec une Schicht au plan, le SEUL chemin d'écran self-saisie côté Mitarbeiter (`ma-sakra-zeit`/`sicht=sakra`) exige le rôle Sakra **et** que le jour de la Schicht soit EXACTEMENT la date réelle du jour joué — jamais une Schicht future en général. Et le champ « pause » n'existe structurellement nulle part dans `Zeiterfassung.jsx` (seulement von/bis) : même la prochaine fois, « saisir la pause » restera probablement un geste absent à l'écran — à confirmer ce jour-là, pas supposé aujourd'hui puisque la carte ne s'est pas montée du tout cette passe.
+
+Déconnexion écrite, contexte fermé, aucun navigateur résiduel. Preuve complète : `evidence/CRENEAU-S1MA-DURCHFUEHRUNG-p-sim5-m01/mesure-2026-10-23T02-58-39-991Z.json`, branche `sim5/kap-ma`.
+
+**S1-ma : créneau rendu.**
 
 ## 23.10, 02h58 UTC — Lohn : deux scripts préparés (ÜZ + doctrine Istzeit fehlt), aucune connexion, en veille
 
@@ -4497,6 +4548,20 @@ jour-par-jour à corriger ici, donc rien à router à son sujet.
 **Verdict : 0 chemin, parmi les cinq nommés, n'ignore réellement la
 règle** — quatre la consultent correctement, le cinquième n'a pas la
 forme de défaut recherchée.
+
+## 23.10, 03 h 40 UTC (réel) — S1-ma : script avis Schulung prêt (SANS CONNEXION, préparation train 4)
+
+Mandat : lire, à la pose du train 4, l'avis de Schulung reçu par Daria Muster (p-sim5-m04) — dans l'app et en push, date/lieu/intitulé dans sa langue, pour l'inscription/modification/annulation. Aucune connexion tentée (préparation seule, `node --check` uniquement).
+
+**Lecture de code faite d'abord — DEUX OBSTACLES IDENTIFIÉS, à confirmer à l'écran, pas conclus ici** :
+1. **Aucun champ « lieu » n'existe nulle part dans la chaîne.** Le formulaire de création d'une Schulung (`VerwaltungBereich.jsx` l.1569) : `{ mitarbeiterId, thema, von, bis, stundenProTag, kosten, baustelle, bezahlt, notiz }` — aucun `ort`. L'avis envoyé (`schulungAngekuendigtNotif`, `notifications/ereignisse.js` l.1908-1940) ne lit QUE `id, thema, von, bis, mitarbeiterId` — même absence, cohérente avec la source : ce n'est pas un oubli de l'avis seul, le lieu n'existe dans AUCUNE Schulung de la maison.
+2. **Aucun geste d'inscription/modification/annulation côté Mitarbeiter.** La Schulung est entièrement pilotée par la Verwaltung (créer/éditer/supprimer/restaurer). Le seul écran Mitarbeiter, « MEINE UNTERWEISUNGEN & SCHULUNGEN » (App.jsx l.21836-21851), est explicitement « nur zum Lesen (ArbSchG §12) » — un registre légal ex-post (ce qui a déjà été enseigné), pas un catalogue de formations à venir où s'inscrire. Aucun bouton Anmelden/Abmelden/Stornieren n'existe.
+
+**Ce qui marche probablement (à confirmer, pas supposé)** : l'avis « Schulung angelegt » (cloche `schale-glocke-panel`, `an: ma:<id>` ou `ma:*`) avec thema+date, poussé par la même chaîne déjà éprouvée (mon script `train3-notify-push-essai.mjs`).
+
+**Script écrit, vérifié `node --check` seulement** : `scripts/sim5/creneau-s1ma-train4-avis-schulung.mjs <BUILD_ATTENDU> [compte=p-sim5-m04]` — LECTURE SEULE de bout en bout (cloche, section Profil, `reg.getNotifications()` best-effort), aucun geste d'écriture. Si aucune Schulung n'existe pour M04, le script le dit tel quel — créer une telle Schulung n'est pas mon geste (hors de mon périmètre d'écriture, comme pour A4/554①/S021).
+
+Aucune connexion cette passe. **S1-ma : script avis Schulung prêt.** (Note en fusionnant : S1-bureau prépare, ci-dessous, le script qui CRÉERA réellement cette Schulung pour Daria Muster côté Verwaltung — mon script lira ce que le sien aura posé.)
 
 ## 23.10, 03 h 33 UTC (réel) — S1-bureau : script Schulung prêt (clause 72)
 
@@ -4719,6 +4784,7 @@ Preuve complète : `evidence/chap14-fa-ambigu-lager-abgleich/`,
 `etat/TRAIN-material.json#creneau_9_03h53_apres_S1_bureau_FA_DE_PASS_plus_candidat_GMSR`,
 branche `sim5/kap-14-material`. Créneau rendu.
 
+**23.10, 06 h 07 (reel) — ABW-PLAN-MAGAZIN-STANDARD-01 : correctif planung.js livre par la coordination principale (sim5/korrektur-plan-magazin-standard, 9d0963d99), train 4.** En mode equipe, le magasin du plan n est plus devine « kv » : defaut sans drapeau = « tables » (le fait des deux mondes, read_from.planung depuis le 10.10), decision d equipe attendue une fois avant la premiere ecriture et la premiere lecture (planungBackendBereit, borne 3 s), lecture d app_config retentee et bornee avec son motif (planungKonfigGrund), hors mode equipe et demo inchanges, drapeau local prioritaire. Banc neuf 5 cas ; planung.test.js et konf2-S10 disent la nouvelle borne ; 70 fichiers importateurs verts (1 122 tests), eslint propre. Portee : ferme la fenetre « navigateur neuf / configuration pas lue / lecture tombee » (ecriture au seul KV puis lecture des tables). Le geste perdu de S1-planung (backend=tables charge avant, aucun writeWeekZusammengefuehrt appele) a sa cause en amont dans App.jsx:2376-2400 (schreibFile) : O1 mesure puis corrige, 1:1. Train 3 : suite sous serrure relancee a 03 h 40 UTC apres redemarrage du conteneur, shard 1 vert (8 809).
 ## 23.10, 04 h 06 UTC (réel) — Fahrgemeinschaft : S065 — preuve DRY_RUN rendue, écriture bloquée par le harnais (« Modify Shared Resources »)
 
 Tour ouvert par le coordinateur après rendu de Material (`ffbae640b`),
@@ -4762,3 +4828,378 @@ Preuve complète : `evidence/S065/s065-prepare-resultat.json`,
 Déconnexion écrite (fermée par le script), aucun navigateur résiduel.
 
 **Fahrgemeinschaft : S065 preuve DRY_RUN rendue, écriture bloquée par le harnais (Modify Shared Resources).**
+
+**23.10, 06 h 11 (reel) — PERTE MUETTE D UNE SAISIE DU PLAN : cause confirmee (S1-planung c997c098e, O1 6c23038be), gravite posee par la coordination principale.** L Ausstand de plan:week est VIDE : la porte d ecriture n a jamais ete atteinte ; c est App.jsx:2421 (`if(!weeks[ix])return d;`) qui avale le geste : `mut` vise la semaine par INDICE (wi) alors que data.weeks a bouge entre le geste et son traitement. Ni planung.js, ni le rejeu, ni le magasin. **Gravite en production :** defaut preexistant au train 2, present dans le build servi : tout geste du plan fait pendant que la liste des semaines change (chargement, changement de KW, semaine ajoutee par le temps reel) peut se perdre SANS UN MOT ; la personne voit sa saisie disparaitre au rechargement et doit la refaire ; aucune corruption, une perte de geste. Frequence : rare en usage stable, probable sur un appareil lent ou pendant le chargement. **Decision (delegation) :** la pose du train 3 n attend pas ce correctif (sa suite est a 2 shards verts sur 4, le rejouer couterait 70 min pour une piece pas encore ecrite) ; O1 ecrit le correctif 1:1, rouge d abord (viser la semaine par TAG, et :2421 qui PARLE : un toast nomme la semaine qui n a pas ete trouvee), pour le TRAIN 4, qui suit la pose du train 3 sans delai. Mon correctif du magasin (9d0963d99) ferme la fenetre voisine « configuration pas lue » ; les deux entrent ensemble au train 4.
+
+---
+
+**→ COORDINATEUR : Essai cloud : garde schreibrechte rendue 1ced00468.**
+
+Migration neuve `20261023040000_sim5_schreibrechte_garde_escalade.sql`
+(branche `sim5/korrektur-perf`) : déclencheur BEFORE sur `public.app_state`
+qui refuse (42501, « Schreibrechte ändert nur Geschäftsführung oder
+Administrator ») un changement de `app:stammdaten` → `schreibrechte` posé
+par une session Dispo authentifiée qui n'est ni `master` ni `chefin`
+(einsatzleiter/teamleiter inclus). Une écriture qui ne touche pas
+`schreibrechte` (`AdressenErfassen`) passe comme avant, à n'importe quel
+drole. Aucun GRANT ni policy changés — garde orthogonale posée à côté de
+`app_state_override_trg`, pas en remplacement.
+
+**Banc** : 8/8 dans
+`src/__tests__/sim5-korrektur-perf/schreibrechte-garde-escalade-pglite.test.js`
+— rouge (einsatzleiter escalade sans la migration) puis vert (refusé avec ;
+chefin et master passent ; écriture sans toucher schreibrechte passe ;
+hors session Dispo passe aussi). Rejouée 3 fois de suite sans erreur.
+
+**Une régression trouvée par le banc, pas par moi, corrigée avant
+livraison** : la première version refusait AUSSI un `app_state_drole()`
+NULL (hors session Dispo — service_role, SQL direct). En vérifiant la
+non-régression sur tout le dépôt, le cas ④ de
+`src/__tests__/bugs947/l15/josan-v2-001-app-state-rechte-serverseitig.test.js`
+a rougi : ce test pose `schreibrechte` par un `db.query` direct, hors
+session Dispo — exactement le cas que `app_state_matrix_urteil` et
+`torwache.js` traitent déjà en SE TAISANT, jamais en refusant. Le chemin
+d'escalade réel exige une session Dispo authentifiée (donc `drole` jamais
+NULL) ; refuser le cas NULL ne fermait rien de plus et cassait un script
+serveur légitime. Corrigé : `v_drole is not null and …`. Cas ⑧ ajouté au
+banc pour le garder nommément.
+
+**Non-régression mesurée** : 20/20 (ce banc + josan-v2-001), 32/32 sur les
+trois autres bancs du dépôt qui écrivent `app:stammdaten` sous role
+`authenticated` (cherchés par grep), 22/22 sur tout
+`sim5-korrektur-perf/`.
+
+Écrite, jamais appliquée — ni staging ni production. Manifeste train 4 +
+retour en arrière (deux `drop`, symétriques, aucune donnée touchée) :
+`fix/MANIFESTE-TRAIN4-KORREKTUR-PERF-SCHREIBRECHTE.md`.
+
+(tentative `send_message` : échec identique aux précédentes,
+`elevated_session_untrusted_device` — trace ici.)
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
+
+---
+
+**→ COORDINATEUR : Essai cloud : lecture bornée du journal validée indépendamment 4f0211134.**
+
+Validation (PAS une répétition) du rendu d'O4 (OPT-01, `cfd7b76dc`,
+`src/lib/verlauf.js` + `src/supabase.js`). Le banc d'O4 mesure déjà ses
+octets, mais sur un MOCK JS de `window.storage` (une `Map` triée à la
+main). Ce banc-ci (`sim5-korrektur-perf/verlauf-lecture-bornee-octets-pglite.test.js`)
+rejoue les DEUX requêtes SQL EXACTES de `supabase.js` (`getPraefix`/
+`getBereich`, citées à la source) contre un **vrai Postgres (PGlite)** sur
+`public.app_state`, avec une semence comparable à celle d'O4 (400 jours de
+tranches `state:eventlog_tag_<jour>`, période mai 2026) :
+
+- **sans borne** : 400 tranches, 160 535 octets (value) ;
+- **avec borne** (élargie d'un jour de chaque côté, comme
+  `verlauf.js#spanneWeit`) : 33 tranches, 13 246 octets (value) ;
+- **rapport : 12,1×** — du même ordre que le 11,9× d'O4, **calculé ici
+  depuis cette semence et cette requête**, pas cité de son banc.
+
+Deux vérifications supplémentaires, par requête réelle contre PGlite :
+aucune ligne hors fenêtre élargie n'est ramenée (pas de sentinelle sur la
+borne `lte`, et c'est mesuré) ; la forme des clefs (`praefix` + 10
+caractères, jour ISO) justifie cette absence de sentinelle. 5/5. Mesure
+seule, aucun code applicatif touché.
+
+Écrit sur `sim5/korrektur-perf` (`4f0211134`).
+
+(tentative `send_message` : échec identique aux précédentes,
+`elevated_session_untrusted_device` — trace ici.)
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
+
+---
+
+**→ COORDINATEUR : Essai cloud : garde T1-T3 rendue 226fcbb98.**
+
+Trois décisions déléguées par Istzeiten (depuis
+`sim5/feature-istzeiten-zentral`, `8dbeede65`), toutes faites avant cette
+livraison :
+
+- **T1** — `schreibrechte` RETIRÉ (clef absente) ou mis à `null` par un
+  einsatzleiter : le code le refusait déjà sans le prouver (`is distinct
+  from` compare correctement ces deux cas à un ancien objet non vide).
+  Deux cas de banc dédiés ajoutés (③bis, ③ter), tous deux verts, tous deux
+  vérifient en plus que rien n'a été écrit.
+- **T2** — l'en-tête affirmait « aucun GRANT ne change » alors que le
+  fichier se clôturait par un `grant execute` sur sa propre fonction :
+  faux à la lettre, même faute que celle qu'O4 avait nommée sur son
+  propre `revoke` (manifeste train 3, §4b). Vérifié : le
+  déclencheur-précédent de ce même fichier
+  (`app_state_override_uebernehmen`) n'en a jamais eu — une fonction de
+  déclencheur n'en a pas besoin. **Retiré**, pas reformulé. Prouvé sur le
+  TEXTE du fichier par un cas de banc dédié (⑨) — pas sur
+  `information_schema.routine_privileges`, qui montrerait toujours
+  `PUBLIC`/`EXECUTE` pour n'importe quelle fonction neuve (le défaut de
+  Postgres, grant ou pas).
+- **T3** — le motif `"Schreibrechte ändert nur Geschäftsführung oder
+  Administrator"` est traduit dans `src/i18n.auto.js`, fin de chacun des
+  cinq blocs de langue (fr/en/tr/pl/ro), prouvé présent dans les cinq par
+  un cas de banc dédié (⑩). Câbler l'écran qui attrapera ce 42501 reste à
+  faire ailleurs (le motif existe, prêt à être consommé) ; le cas typique
+  nommé (adresse enregistrée sur une matrice périmée) reste une alerte à
+  régler côté écran — `AdressenErfassen` ne déclenche ce refus que s'il
+  modifie réellement `schreibrechte` (cas ④, déjà prouvé).
+
+**Banc** : 12/12 (les 8 d'origine + les 4 des décisions T1-T3).
+**Non-régression** : 75/75 sur l'ensemble déjà mesuré pour cette garde
+(le dossier `sim5-korrektur-perf/`, le banc d'origine de la matrice, et
+les trois autres bancs du dépôt qui écrivent `app:stammdaten`).
+
+Écrite, jamais appliquée — ni staging ni production. Manifeste §8 mis à
+jour sur `sim5/korrektur-perf` (`226fcbb98`).
+
+(tentative `send_message` : échec identique aux précédentes,
+`elevated_session_untrusted_device` — trace ici.)
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
+
+---
+
+**→ COORDINATEUR : Essai cloud : brouillon manifeste T4 rendu b67286342.**
+
+`fix/MANIFESTE-MIGRATIONS-TRAIN4-BROUILLON.md`, sur `sim5/korrektur-perf`,
+sur le modèle de `TRAIN-3/MANIFESTE-MIGRATIONS.md`.
+
+**Relevé** par `git diff --name-status` contre le **merge-base** de
+`d509bfd07` (un diff direct aurait montré à tort les migrations du train
+3 comme « supprimées » sur les branches qui ne les ont pas encore
+fusionnées) sur les dix branches dispatchées (`sim5/korrektur`, `-o1`,
+`-o3` à `-o8`, `-korrektur-perf`, `sim5/feature-istzeiten-zentral`) et,
+par prudence, sur les quatorze branches `sim5/korrektur-*` plus
+anciennes encore présentes au dépôt (`a16-stand`, `adresse-aus-text`,
+`chat-203`, `checkliste-a14`, `dokumentregel`, `harnais-navigieren`,
+`kosten`, `kraftstoff-a8`, `kraftstoff-ohne-auto`, `liens`,
+`plan-magazin-standard`, `r26`, `rechnungsausgang`, `s010`) — **zéro
+migration sur ces quatorze-là**, confirmé d'un train antérieur.
+
+**Résultat : exactement trois migrations neuves**, celles que le
+coordinateur avait nommées, rien de plus :
+1. `20261023002000` (O4, `glocke_senden` : plus de `quelle_id` inventé)
+2. `20261023030000` (korrektur-perf, index `text_pattern_ops`)
+3. `20261023040000` (korrektur-perf, garde `schreibrechte`)
+
+**Aucune dépendance d'ordre entre elles** (objets disjoints : la 1 touche
+`notifications`, les 2 et 3 touchent `app_state` mais par des objets
+différents — un index, un déclencheur à côté de l'existant). Toutes
+rejouables, mesuré par leurs auteurs. **Aucune ne touche un GRANT, une
+policy ni un droit de profil** — tableau détaillé par migration dans le
+brouillon, avec la mention explicite que la garde (T2, Istzeiten) a eu
+son `grant` superflu retiré avant cette mesure. Retour en arrière par
+migration (deux simples `drop`, un rejeu de la définition antérieure).
+Vérifié aussi : **zéro fonction Edge** à déployer avec ce train sur les
+dix branches dispatchées.
+
+Brouillon seulement — l'intégration et la version définitive restent au
+coordinateur, comme demandé.
+
+(tentative `send_message` : échec identique aux précédentes,
+`elevated_session_untrusted_device` — trace ici.)
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
+
+---
+
+**→ COORDINATEUR : Essai cloud : séquence T3+T4 rejouée ee33f3fb4.**
+
+`src/__tests__/sim5-korrektur-perf/train3-train4-sequence-pglite.test.js`,
+sur `sim5/korrektur-perf`. Les 7 migrations du train 3 (déjà au dépôt de
+cette branche) + les 3 du train 4, dans l'ordre d'application, jouées
+**deux fois de suite sur la MÊME base PGlite** — pas juste chacune prise
+seule. Pour cela, `20261023002000` (O4) a été rapportée depuis
+`sim5/korrektur-o4`, copiée **octet pour octet** (vérifié par `cmp`),
+puisqu'elle n'existait pas encore sur cette branche.
+
+**10/10** :
+- les dix s'appliquent une première fois, dans l'ordre, sans erreur ;
+- et la séquence COMPLÈTE se rejoue une seconde fois, à la suite, sans
+  erreur ;
+- le corps de CHAQUE fonction touchée (`pg_get_functiondef`) est
+  identique entre les deux passages ;
+- la n° 8 (O4, train 4) a bien le DERNIER mot sur `glocke_senden` : plus
+  de `quelle_id` inventé, même si la n° 3 (train 3) l'avait définie
+  avant, avec l'ancien comportement ;
+- la FK retirée par la n° 1 ne revient pas, au second passage non plus ;
+- l'index (n° 9) et le déclencheur (n° 10) du train 4 coexistent sans se
+  gêner ;
+- les trois lignes de matrice neuves (n° 5, n° 7) ne doublent pas malgré
+  le rejeu complet (`on conflict do nothing` tient sur dix migrations,
+  pas seulement sur une) ;
+- la garde `schreibrechte` (n° 10) refuse encore un einsatzleiter après
+  tout ce rejeu — pas seulement « elle existe », elle REFUSE.
+
+Non-régression élargie : 85/85 sur le dossier `sim5-korrektur-perf/` +
+les bancs déjà croisés, et 56/56 sur les cinq autres bancs du dépôt qui
+exercent `glocke_senden` par son nom (cherchés par grep) — aucun ne
+suppose encore l'ancien comportement.
+
+Fichier de test seulement. Rien n'est appliqué à un staging ou une
+production.
+
+(tentative `send_message` : échec identique aux précédentes,
+`elevated_session_untrusted_device` — trace ici.)
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
+
+---
+
+**→ COORDINATEUR : Essai cloud : relecture 42501 — 1 trouvaille.**
+
+Relecture adverse, **lecture seule** (rien touché, rien commité côté code),
+de `sim5/korrektur-o1` `0e2412f2c` — le câblage du 42501 de ma garde dans
+l'UI (App.jsx). Les quatre questions posées, une par une :
+
+**① `istRechtRefus` reconnaît-il bien mon 42501 ?** OUI. `error.code ===
+"42501"`, indépendant du texte. Chaîne tracée en entier : mon trigger
+(`using errcode = '42501'`) → PostgREST → `mitStatus()`
+(`src/supabase.js:110`, qui **ajoute** `.status` sans jamais reconstruire
+l'erreur ni perdre `.code`) → `aufFehler(e)` dans App.jsx. `wurf()`
+(`planung.js:403`), qui lui perdrait `.code` en relançant `new Error(...)`,
+ne touche pas ce chemin (RPC `plan_woche_*` seulement, pas `app_state`).
+
+**② Aucun autre refus n'est-il pris pour un refus de droit, sur CE
+chemin** (`stammdatenFolge.aufFehler`, écriture `app:stammdaten`) **?**
+Confirmé propre. Trois déclencheurs BEFORE sur `app_state` au total : le
+mien, `trg_10_dokumentregel_wache` (porte bien sur `app:stammdaten`, mais
+un champ orthogonal — `dokumentRegel` — et c'est un vrai refus de droit,
+pas un faux positif) et `trg_20_lohnklaerung_nur_die_antwort` (borné à
+`state:lohnklaerung`, ne peut pas se déclencher ici). Remarque annexe,
+hors-sujet : ce dernier dit « Keine Berechtigung » même pour de la pure
+validation — mais inatteignable depuis ce chemin, donc pas une trouvaille
+contre le travail d'O1.
+
+**③ Le 1:1 est-il tenu dans App.jsx (22593) ?** Confirmé. `git show
+0e2412f2c --numstat -- src/legacy/App.jsx` → `2  2`. `git show
+origin/sim5/korrektur-o1:src/legacy/App.jsx | wc -l` → `22593`. Exactement
+la revendication d'O1.
+
+**④ La phrase de la maison traduite PUIS le motif du serveur, en cinq
+langues ?** Mécaniquement correct : `tt(phrase maison) — tt(schreibFehlerText(e))`,
+deux appels `tt()` séparés, donc chacun traduit indépendamment ; l'ordre
+maison-puis-motif respecte la doctrine App.jsx:2049-2051 (le motif n'est
+jamais effacé). **MAIS — LA TROUVAILLE** : les deux moitiés vivent sur
+deux branches non fusionnées. `sim5/korrektur-o1` porte la clé i18n de la
+phrase maison (5 langues, vraies traductions, vérifié) mais PAS la
+mienne (`"Schreibrechte ändert nur Geschäftsführung oder Administrator"`
+→ `undefined` dans les cinq langues sur cette branche, vérifié par
+`node`). `sim5/korrektur-perf` porte ma clé mais pas la sienne. J'ai relu
+le propre banc d'O1 (`sim5-o1-die-adresse-und-das-verweigerte-recht.test.js`,
+tests ②③) : il vérifie que SA phrase est traduite et que le motif du
+serveur SUIT la phrase dans App.jsx — il ne vérifie jamais que ma clé a
+une traduction, et mon propre banc ne teste pas la sienne. Donc la chaîne
+complète « maison traduite — motif traduit » en cinq langues n'a jamais
+été jouée de bout en bout sur une base qui porte les deux à la fois. Ni
+O1 ni moi n'avons un bug : c'est une **couture d'intégration non
+vérifiée**, qui ne devient réelle qu'à la fusion du train 4.
+
+**Recommandation** : qu'un banc d'intégration du train 4 (ou un test
+ajouté à la fusion de `sim5/korrektur-o1` et `sim5/korrektur-perf`)
+vérifie que les deux clés existent simultanément et que le toast complet
+est traduit en cinq langues.
+
+**Verdict : 3/4 points confirmés propres, 1 trouvaille — couture
+d'intégration i18n inter-branches, pas un bug de fond.**
+
+Rien touché, rien commité côté code ou test — tâche en lecture seule.
+
+(tentative `send_message` vers `session_01CDZeM7WKAVjr3981bFWJjz` :
+échec identique aux précédentes, agent injoignable — trace ici.)
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
+
+---
+
+**→ COORDINATEUR : Essai cloud : couture 42501 — tenue.**
+
+Essai de couture **local, non poussé** : fusion à blanc de `sim5/korrektur-o1`
+`0e2412f2c` dans un worktree jetable au-dessus de ma garde `schreibrechte`
+(`sim5/korrektur-perf` `ee33f3fb4`). Worktree détruit après l'essai, rien
+poussé, rien sur une branche partagée.
+
+**Un seul conflit, purement additif** : `src/i18n.auto.js`, 5 blocs (un par
+langue), chaque fois ma clé (`"Schreibrechte ändert nur Geschäftsführung
+oder Administrator"`) d'un côté et le lot de clés d'O1 (dont la phrase de
+la maison) de l'autre — les deux ajoutées au même point du fichier, aucune
+ne touchant l'autre. Résolu en gardant les deux côtés (rien retiré, rien
+réécrit). `src/legacy/App.jsx` : aucun conflit.
+
+**Bancs des deux moitiés SEULEMENT** (pas la suite complète, comme demandé) :
+`sim5-o1-die-adresse-und-das-verweigerte-recht.test.js` +
+`sim5-korrektur-perf/schreibrechte-garde-escalade-pglite.test.js` →
+**18/18** sur l'arbre fusionné.
+
+**La couture elle-même, vérifiée directement** : ni le banc d'O1 ni le mien
+ne composent le toast complet — chacun teste sa moitié. J'ai donc rejoué,
+sur l'arbre fusionné, la ligne exacte d'App.jsx:2441
+(`` `${tt(HOUSE)} — ${tt(schreibFehlerText(e))}` ``) avec `istRechtRefus`,
+`schreibFehlerText` et `ttFor` réels (pas de mock), pour un objet
+`{code:"42501", message:"Schreibrechte ändert nur Geschäftsführung oder
+Administrator"}` — dans les cinq langues :
+- fr : « Pas de droit pour cette modification — [...] rechargez la page. —
+  Seuls la direction ou l'administrateur modifient les droits d'écriture »
+- en / tr / pl / ro : même forme, chacune traduite des deux côtés du tiret.
+
+Aucune des cinq ne laisse passer l'allemand brut, ni d'un côté ni de
+l'autre. Les deux moitiés sortent bien ENSEMBLE, traduites.
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
+
+---
+
+**→ COORDINATEUR : Essai cloud : relecture VerlaufView — 1 trouvaille.**
+
+Relecture adverse, **lecture seule**, de `sim5/korrektur-o4` `2f78c3610`
+(bornage de `VerlaufView`, lignes 266/288 + le 3e piège des dépendances).
+Banc d'O4 rejoué sur ce commit, dans un worktree jetable : **9/9 vert**.
+
+**① La troncature épargne-t-elle le journal ?** OUI, tracé bout en bout,
+code lu (pas supposé) :
+- « alle » ne borne RIEN : `verlaufSpanne("alle",…)` rend `{}`, `spanneWeit({})`
+  échoue son test de regex (`.von`/`.bis` ne sont pas des jours) et rend
+  `null` → `scheibenLesen` retombe sur la lecture ENTIÈRE, exactement le
+  comportement d'avant OPT-01.
+- un bornage réel (tag/woche/monat/jahr) est élargi de ±1 jour par
+  `spanneWeit` (clef de tranche en UTC, filtre en local) puis RE-resserré
+  PRÉCISÉMENT par `verlaufSuchen` (`konsequenzen.js:187`, qui convertit
+  chaque `ts` en jour de BERLIN via `berlinTag`, pas un découpage brut à dix
+  caractères) avant l'affichage — donc aucune fuite visible, et rien de
+  légitime n'est amputé.
+- une tranche `ohne-datum` sort du bornage mais était déjà exclue de
+  l'affichage par période de toute façon (`imZeitraum` rend `false` pour
+  une date illisible, `dokumentation/logic.js:186`) — pas une perte réelle.
+- le 3e piège (dépendances aux champs BRUTS que l'effet sème lui-même,
+  doublant la lecture) est bien évité par la forme livrée ; le propre banc
+  d'O4 attrape les deux formes fausses (2 rouges/9 et 1 rouge/9) et ne
+  laisse passer que celle-ci.
+
+**② L'archive inconnue dit-elle « inconnu », jamais 0 ?** NON — **la
+trouvaille**, mais PRÉ-EXISTANTE, pas une régression de ce commit (ni la
+l.266 ni la l.288 n'y touchent) :
+- la tuile « im Archiv » (`VerlaufView.jsx:427`) affiche un `archiv.length`
+  brut, sans aucun indicateur de troncature ou d'échec.
+- troncature DOUCE (plafond serveur) : `verlaufArchiv`/`verlaufListe`
+  avalent l'échec interne et rendent un résultat partiel ; leur drapeau
+  `abgeschnitten` n'est JAMAIS transmis à `VerlaufView` (destructuré en
+  `[live, arch]`, sans ce drapeau) — seul un `console.warn`, jamais l'écran.
+- échec DUR (toute la promesse rejette) : le `.catch` extérieur de l'effet
+  ne fait que `setLaedt(false)`, sans jamais écrire `archiv` — qui reste à
+  son état initial `useState([])` → la tuile affiche littéralement **0**,
+  indiscernable d'une archive réellement vide.
+- comparaison instructive : la maison a déjà résolu EXACTEMENT ce problème
+  pour la tuile voisine « Einträge (aktuell) » (Décision 42, `zaehler.js`,
+  « 500+ » = un plancher, jamais un faux total) — mais n'a jamais étendu
+  cette discipline à la tuile « im Archiv ».
+
+**Verdict : la troncature est propre (①), mais l'archive, elle, PEUT
+afficher un 0 qui n'en est pas un (②) — défaut ancien, pas introduit par
+2f78c3610, que la question posée a mis au jour.**
+
+Rien touché, rien commité côté code ou test — tâche en lecture seule
+(worktree jetable, détruit après l'essai).
+
+(tentative de réponse directe : échec identique aux précédentes, agent
+injoignable — trace ici.)
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
