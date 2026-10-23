@@ -1113,7 +1113,7 @@ const _planungRepositoryRoh = {
    *  plan:index fait foi, les semaines vues seulement côté tables sont
    *  ajoutées à la fin. */
   async listWeeks() {
-    if (planungBackend() !== "tables") return kv.listWeeks();
+    if ((await planungBackendBereit()) !== "tables") return kv.listWeeks();   // SIM5 T4 : la décision est attendue, pas devinée (relecture Kraftstoff eefdb78e9 ①)
     const [ausTabellen, ausKv] = await Promise.all([
       listWeeksTables().catch(() => null),
       kv.listWeeks().catch(() => null),
