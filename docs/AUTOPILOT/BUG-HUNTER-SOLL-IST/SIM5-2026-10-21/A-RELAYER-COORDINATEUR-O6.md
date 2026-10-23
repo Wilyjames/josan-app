@@ -521,3 +521,101 @@ désormais, donc l'argent est gardé, mais `App.jsx` m'est interdit.
 
 **O6 : file vide.** Plus aucun point ouvert ne m'appartient. Ce qui reste est chez
 d'autres, ou attend un mot de Wilfrid.
+
+---
+
+## 23.10.2026, 03 h 40 — DEUX ROUGES DU BANC DU TRAIN 3, RENDUS
+
+Base : `sim5/train-3-compo` **e7ccca3b1**, ma branche avancée en **fast-forward**
+(aucune réécriture ; mon `15dc5fe61` en était déjà l'ancêtre).
+
+### La première passe ne mesurait rien, et c'est la leçon du lot
+
+Les deux rouges annoncés **ne reproduisaient pas**. Ce que je mesurais à la
+place : trois autres rouges, sur `projekte` et sur la fiche `punktGeprueft` du
+lot C. Cause : **le banc lit `src/diagnose/gate-sweep.json` tel qu'il est
+commité**, et celui du train est d'**avant plusieurs portes** — 674 au lieu de
+684, `tagSetzen#CLOSED MONTH` encore à `ohne / M2`, c'est-à-dire un balayage
+d'avant mon propre verrou. Régénéré (`gate-sweep.test.js`), il donne **684
+portes, 522 écrivantes, 0 rot**, et `tagSetzen#CLOSED MONTH` passe à **`gruen`
+ligne 525**. Les deux rouges annoncés apparaissent alors, exactement.
+
+**À dire à quiconque mesure la chaîne : régénérer le balayage AVANT, sinon on
+corrige des rouges qui ne sont pas les vrais.**
+
+### ① Mon verrou avait rendu ma propre fiche fausse — `6411a4b59`
+
+La fiche FAKTEN de `unterkunftRepository.tagSetzen` était restée d'avant
+`7c16de720` et disait l'inverse de la source : « la porte ne juge aucun mois ».
+Deux rouges en sortaient (②bis `kontrollFaktenFehlen`, et ③ le contrôle plus
+couvert du tout).
+
+Le bloc `monat` est écrit dans la forme **exacte** des trois voisines qui
+partagent ce verrou — l'essai, le motif en **gabarit**, sa ligne de source
+(`repository.js:65`, relue). Pas de `motifKonkret` : les voisines du même verrou
+n'en portent pas, et le gabarit est déjà l'autorité du mot.
+
+**L'essai ne dépend d'aucun autre geste**, et c'est pourquoi il ne reprend pas
+l'entrée morte. Tobias Reim est **m10**, résident de `vt2609-uk-01` du 26.11 au
+09.12 (`welt.js:291`). Poser sa nuit du **29.11** dans `vt2609-uk-02` : le
+logement visé ne la couvre pas → le mois du jour est demandé ; son séjour de
+uk-01 la couvre → les mois de ses bornes aussi. **2026-11 est dans l'ensemble par
+les deux chemins**, et il est clos au 03.12 : le refus est certain. Le 27.11 de
+la fiche, lui, est joué par le geste principal **et** par son Rückweg — son issue
+aurait dépendu de la leur.
+
+Et **l'entrée `ohne.CLOSED MONTH` est retirée**, pas laissée à côté. Le
+générateur ne la lit plus (`separat` exige `stand === "ohne"`), donc elle ne
+gênait aucune mesure : elle affirmait seulement, dans le registre, le contraire
+de ce que fait la source. *Une fiche qui se tait vaut mieux qu'une fiche qui
+mente.* Remplacement 1:1, **2000 lignes avant comme après**.
+
+### ② La décision d'ancre de `qmcockpit.nachfassen` — `a978351dc`
+
+Mesuré, pas déduit : l'écran `qmcockpit` n'a **qu'un** fichier dans son arbre de
+rendu (`QmUebersicht.jsx`, 249 lignes, lues) ; le seul nom en `qmcockpit.*` que
+l'app pose est **`qmcockpit.tor`** (`App.jsx:5731`), la porte de la vue ; le
+composant a son propre vocabulaire, en **`qm.*`** ; et hors bancs **aucun**
+fichier de `src/` n'appelle `nachfassenRepository.nachfassen` — **le geste n'a pas
+encore de bouton.**
+
+Donc **`ancre-a-poser`** : l'ancre se pose **avec** le bouton qui la portera. Ni
+`resolu` (l'app ne la pose pas), ni `ohne-schirm` (la clause ⑪ fige cette
+proposition aux deux noms de la coordination, et l'écran existe). Mon nom est l'un
+des **156** que l'instrument range en « vocabulaire de fiche » : la catégorie est
+ordinaire.
+
+**J'ai écrit dans la décision ce que je ne tranche pas** : par le vocabulaire de
+cet écran, le nom serait `qm.nachfassen`. Si c'est sous ce nom qu'on la pose, le
+champ `anker` de ma fiche doit suivre **dans le même commit** — une seule autorité
+de mot pour un seul fait.
+
+J'ai aussi corrigé les deux phrases que mon arrivée rendait fausses
+(`ce_qui_reste.decide` 264 → 265, et `a_lire` qui disait « 0 noms, 100 % de
+décidé »). Les autres comptes de la table sont datés d'une autre tête : je ne les
+réécris pas comme si je les avais re-mesurés.
+
+### CE QUI RESTE ROUGE N'EST PAS DE MOI — `ANKER-MSGS-ENVOYER-01`, routé
+
+La clause ⑪ nomme encore **`einsatzleiter-msgs-envoyer`** (7 citations, écran
+`msgs`, « Mitteilungen › Disposition-Chat › un fil ouvert › ➤ »), porté par la
+fiche FAKTEN de **`chatRepository.dispoSenden`** — lot C, arrivée au train 3.
+`src/modules/chat/` n'est dans aucun de mes cinq modules, et trancher une ancre
+demande de **lire l'écran** : je ne le fais pas sur un écran qui n'est pas le
+mien. Tout ce qu'il faut à sa décision est relevé dans `ROUTAGE.jsonl` — les 7
+fichiers de l'arbre de `msgs`, la forme exigée, la voisine à copier
+(`pm-aushang-suivi`, même écran), et l'avertissement sur le balayage.
+
+Au passage : **`FAKTEN-CHAT-DISPOSENDEN-01` est clos** — le lot C a écrit la
+fiche, `fehlendeFakten` rend 0 et la chaîne converge au point fixe en 2 passes
+(3234 gestes, 0 faute de schéma).
+
+### Mesure
+
+Chaîne au **point fixe en 2 passes**, 3234 gestes sur 16 jours, **0 faute de
+schéma**, `fehlendeFakten` **0**. `kontrollen.test.js` **22/22**.
+`leser-anker --lots kontrolle --tabelle` : **0 faute**, 1 dérive (celle de
+`verwaltung-urlaub-vorlage`, préexistante) et **aucune à mon nom** — donc mon
+fichier de pose est bien dans l'arbre de l'écran. `leser-anker-uebertragen`
+**12/13**, le seul rouge est le nom du lot C. **Aucun artefact poussé** :
+seuls `kontrollen.mjs` et `ANKER-LECTEUR-KONTROLLE.json`.
