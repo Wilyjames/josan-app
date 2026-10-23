@@ -1,0 +1,46 @@
+# Lot A — les marqueurs de rendu, dans le dépôt faute de canal
+
+Mes **onze** tentatives de `send_message` vers la coordination ont toutes
+échoué : `non-retryable (elevated_session_untrusted_device)`. **Rien n'est
+jamais parti.** Le dépôt est le canal (§10), et la coordination y lit — elle a
+vérifié `456df84a0` et lu `0d2aeb2b9` sans que je puisse les lui annoncer.
+
+Les marqueurs attendus, dans la forme demandée :
+
+```
+lot A : cause du zéro sur pièces rendu 5950547a9      (branche sim5/korrektur-kosten)
+lot A : provenance 1:1 rendu 456df84a0                (branche sim5/provenance-1a1)
+lot A : LN garder rendu f6ab31974                     (branche sim5/provenance-1a1)
+```
+
+| rendu | sha | ce qu'il porte | pièces |
+|---|---|---|---|
+| cause du zéro sur pièces | `5950547a9` | octobre à l'écran, novembre à l'oracle (confirmé) ; CALCUL FAUX et Istzeit absente **écartés par mesure** ; trois causes restantes, identiques pour les cinq, **non discriminables** sur les pièces ; le champ unique qui tranche, nommé ; trois corrections (le mécanisme de Lohn, mon rapport A17, et moi-même sur n°337) | `fix/CAUSE-DU-ZERO-SUR-PIECES.md` |
+| provenance 1:1 | `456df84a0` | « Istzeit fehlt » reposé en remplacement strict ; `NachweisTab.jsx` 644 → 644, `nachweis.js` 1373 → 1373 ; helper et rendu dans `IstzeitFehltHinweis.jsx` ; cinq langues ; banc 19/19 ; cas ⑫ qui garde l'invariant | `fix/PROVENANCE-1A1.md` |
+| LN garder | `f6ab31974` | la promesse du 514 ne tenait pas après le dépôt : `STAND_QUELLE` ignore l'arrivée d'un relevé, et la ligne figée ne dit plus d'où viennent ses heures. Deux fichiers neufs, `LnwVorbereitung.jsx` 527 → 527, `LnwTab.jsx` intact, quatre clés × cinq langues, banc 16/16 | `fix/LN-GARDER.md` |
+
+## Les deux questions ouvertes, et aucune n'est à moi
+
+1. **La cause du zéro d'octobre reste non lue.** Une seule lecture sur le
+   panneau déjà ouvert la tranche : les `Std.`, le statut et la colonne `als`
+   de l'unique ligne d'octobre, plus la présence du texte du n°138.
+2. **Une quatrième source `ist` dans `STAND_QUELLE`** (`src/lib/lnwStand.js`,
+   **0 citation par numéro de ligne**) serait le remède le plus propre pour
+   « LN garder » : la pièce serait dite dépassée par le même chemin que le
+   plan, et le bouton « nachziehen » existant s'allumerait seul, sans phrase
+   neuve. Hors de mon mandat, et à trancher.
+
+## Une pièce qui vaut pour tous les lots, pas seulement pour moi
+
+`docs/AUTOPILOT/VT2609/LAUF-4/ANKER-LECTEUR-V3-TABLE.json` stocke ses entrées
+ainsi :
+
+```
+"lnw.planzeiten@src/modules/ln/components/LnwVorbereitung.jsx:444"
+```
+
+**L'ancre porte son numéro de ligne dans sa clé.** Insérer une ligne dans un
+écran ne périme donc pas seulement de la prose citée : cela périme des entrées
+de table, en silence, dans un fichier que personne ne relit à la main. C'est
+l'argument le plus fort pour « REMPLACER, JAMAIS INSÉRER » — plus fort que le
+compte des citations — et il a été trouvé en vérifiant tout autre chose.
