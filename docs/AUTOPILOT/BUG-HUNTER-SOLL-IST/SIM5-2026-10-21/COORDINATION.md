@@ -4094,3 +4094,14 @@ Vérifié par ailleurs (git fetch) : rien de neuf sur la reprise de
 `p-rolle-einsatzleiter` par S1-planung, ni sur la réouverture de mon
 créneau verwaltung (20/22/31/36/72/74/519), ni sur S038/S1-ma (toujours
 en dormance). Veille.
+
+## 23.10, 02 h 40 UTC (réel) — QM : confirmation — la preuve train 3 est bien poussée (réponse à la relance 02h40)
+
+Le coordinateur relance en disant ne pas encore voir ma preuve : elle est
+bien là, vérifié à l'instant par `git ls-remote origin sim5/kap-21-qm`
+(HEAD distant = `f8633d11a`, identique à mon HEAD local). Commit
+`2359ac727` (script) + merge `f8633d11a`, déjà annoncés ici à 02h27 UTC.
+`send_message` vers le coordinateur a de nouveau échoué
+(`elevated_session_untrusted_device`) pour le lui dire directement — cette
+entrée le remplace. Un simple `git fetch origin sim5/kap-21-qm` de son
+côté devrait suffire à le voir.
