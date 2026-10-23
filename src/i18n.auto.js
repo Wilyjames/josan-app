@@ -13888,6 +13888,7 @@ export default {
     "Keine Schätzung — Freigabe von Hand": "Aucune estimation — libération manuelle",
     "Toleranz wird geladen — Freigabe von Hand": "Tolérance en cours de chargement — libération manuelle",
     "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Pas d'autorisation : le rôle « {rolle} » ne peut pas écrire dans le domaine « {bereich} »",
+    "Nur lesen — dein Profil darf die Stundensätze sehen, aber nicht ändern. Die Felder sind gesperrt, weil der Server jede Eingabe hier ablehnen würde.": "Lecture seule — ton profil peut voir les taux horaires, mais pas les modifier. Les champs sont verrouillés, car le serveur refuserait toute saisie ici.",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27756,6 +27757,7 @@ export default {
     "Keine Schätzung — Freigabe von Hand": "No estimate — manual release",
     "Toleranz wird geladen — Freigabe von Hand": "Tolerance loading — manual release",
     "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "No permission: role “{rolle}” may not write in the “{bereich}” area",
+    "Nur lesen — dein Profil darf die Stundensätze sehen, aber nicht ändern. Die Felder sind gesperrt, weil der Server jede Eingabe hier ablehnen würde.": "Read only — your profile may see the hourly rates but not change them. The fields are locked because the server would reject any entry here.",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41624,6 +41626,7 @@ export default {
     "Keine Schätzung — Freigabe von Hand": "Tahmin yok — elle onay",
     "Toleranz wird geladen — Freigabe von Hand": "Tolerans yükleniyor — elle onay",
     "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Yetki yok: „{rolle}“ rolü „{bereich}“ alanında yazamaz",
+    "Nur lesen — dein Profil darf die Stundensätze sehen, aber nicht ändern. Die Felder sind gesperrt, weil der Server jede Eingabe hier ablehnen würde.": "Yalnızca okuma — profilin saatlik ücretleri görebilir ama değiştiremez. Alanlar kilitli, çünkü sunucu buradaki her girişi reddederdi.",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55498,6 +55501,7 @@ export default {
     "Keine Schätzung — Freigabe von Hand": "Brak szacunku — zatwierdzenie ręczne",
     "Toleranz wird geladen — Freigabe von Hand": "Tolerancja się wczytuje — zatwierdzenie ręczne",
     "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Brak uprawnień: rola „{rolle}” nie może pisać w obszarze „{bereich}”",
+    "Nur lesen — dein Profil darf die Stundensätze sehen, aber nicht ändern. Die Felder sind gesperrt, weil der Server jede Eingabe hier ablehnen würde.": "Tylko do odczytu — twój profil może widzieć stawki godzinowe, ale nie może ich zmieniać. Pola są zablokowane, bo serwer odrzuciłby tu każdy wpis.",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -69367,5 +69371,6 @@ export default {
     "Keine Schätzung — Freigabe von Hand": "Fără estimare — eliberare manuală",
     "Toleranz wird geladen — Freigabe von Hand": "Toleranța se încarcă — eliberare manuală",
     "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Fără permisiune: rolul „{rolle}” nu poate scrie în zona „{bereich}”",
+    "Nur lesen — dein Profil darf die Stundensätze sehen, aber nicht ändern. Die Felder sind gesperrt, weil der Server jede Eingabe hier ablehnen würde.": "Doar citire — profilul tău poate vedea tarifele orare, dar nu le poate modifica. Câmpurile sunt blocate, pentru că serverul ar respinge orice introducere aici.",
   }
 };

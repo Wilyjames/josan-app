@@ -616,7 +616,7 @@ import { demoRolle as tutorialRolle } from "../lib/tutorial/welt.js";
 import TutorialAnstoss from "../modules/tutorial-integriert/TutorialAnstoss.jsx";
 // n°370 — les trois champs de PAIE ne vivent plus dans `app:stammdaten` :
 // les cinq lectures les re-fusionnent, les trois écritures les en séparent.
-import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen } from "../lib/lohnsaetze.js";
+import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen } from "../lib/lohnsaetze.js"; import { useSchreibWache } from "../modules/verwaltung/components/schreibWache.js"; // J-LOHN-BLOCK : l'écran des Stundenlöhne demande la garde de la porte (même ligne : App.jsx est cité par numéro de ligne)
 import { globalDemoStatus } from "../modules/demo/global.js";
 
 
@@ -13980,7 +13980,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
   // Bloc 11 (mission 48) : recherche globale par Mitarbeiter + barème
   // INDIVIDUEL des Zusätze (l'exemple de Lili : Grundlohn 15 €, SA +1,
   // ATWS B +2 … PAR Mitarbeiter — jamais imposé à tous).
-  const[q,setQ]=useState("");
+  const[q,setQ]=useState("");const lohnSperre=useSchreibWache("lohn","lohnsaetzeSetzen");   // J-LOHN-BLOCK (23.10) : qm VOIT « loehne » et n'ÉCRIT pas « lohn » — sans ce mot, chaque cellule promettait une écriture que le serveur refuse (déguisée en collision). La MÊME garde que KonditionenGueltigAb (X05) ; hors session elle se tait. Banc : __tests__/sim5-j-lohn-block-1-schirm-nur-lesen.test.js
   // S08 (05.09, KONF2) : la ligne « Kein Stundensatz hinterlegt » du
   // Prüfassistent amène ICI l'homme qu'elle nomme. On réutilise la recherche
   // du Bloc 11 — pas un second filtre qui divergerait — et on la rejoue à
@@ -14036,24 +14036,24 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
     onBlur:e=>{const v0=vorherRef.current[k];
       if(v0!==undefined)journal(aktion,ref,v0,e.target.value);
       delete vorherRef.current[k];}});
-  const setLohnSatz=(id,key,v)=>{const L={...(sd.loehne||{})};
+  const setLohnSatz=(id,key,v)=>{if(lohnSperre)return;const L={...(sd.loehne||{})};
     L[id]={...(L[id]||{}),[key]:v===""?"":+v};
     setStammdaten({...sd,loehne:L});};
-  const setMaZusatz=(id,code,v)=>{const L={...(sd.loehne||{})};
+  const setMaZusatz=(id,code,v)=>{if(lohnSperre)return;const L={...(sd.loehne||{})};
     const l={...(L[id]||{})};const z={...(l.zusaetze||{})};
     if(v==="")delete z[code];else z[code]=+v;
     l.zusaetze=z;L[id]=l;setStammdaten({...sd,loehne:L});};
   // Cahier §6 + Wortlaut 37 : le Zusatz se règle PAR CODE, dans l'app.
-  const setZusatz=(code,v)=>{const Z={...(sd.funktionsZusaetze||{})};
+  const setZusatz=(code,v)=>{if(lohnSperre)return;const Z={...(sd.funktionsZusaetze||{})};
     if(v==="")delete Z[code];else Z[code]=+v;
     setStammdaten({...sd,funktionsZusaetze:Z});};
   // Bloc 2.2/2.5 : Vertragsart et Lohnsteuerklasse — par Mitarbeiter, dans l'app.
-  const setMa=(id,patch)=>setStammdaten({...sd,
-    mitarbeiter:sd.mitarbeiter.map(x=>x.id===id?{...x,...patch}:x)});
+  const setMa=(id,patch)=>{if(lohnSperre)return;setStammdaten({...sd,
+    mitarbeiter:sd.mitarbeiter.map(x=>x.id===id?{...x,...patch}:x)});};
   // Bloc 12 : « Tous les volumes doivent rester configurables » — les
   // Monatsstunden je Vertragsart sind nur DEFAULTS ; leer = Katalogwert,
   // das AZK-Soll folgt sofort der Einstellung.
-  const setVolumen=(id,v)=>{const V={...(sd.vertragStunden||{})};
+  const setVolumen=(id,v)=>{if(lohnSperre)return;const V={...(sd.vertragStunden||{})};
     if(v==="")delete V[id];else V[id]=+v;
     setStammdaten({...sd,vertragStunden:V});};
   const volumenVon=(v)=>{const e=+((sd.vertragStunden||{})[v.id]);
@@ -14085,7 +14085,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
   // `journal` se tait quand vorher===nachher ; un orphelin vide (`{}`, mesuré
   // dans le magasin du 16.08) doit malgré tout laisser sa trace, d'où l'appel
   // direct à `logEreignis`.
-  const waiseEntfernen=async(id)=>{const{L,satz,feste,zus}=waiseZeile(id);
+  const waiseEntfernen=async(id)=>{if(lohnSperre)return;const{L,satz,feste,zus}=waiseZeile(id);
     if(!await frage({titel:tt("Wirklich löschen?"),text:id,
       // 04.09.2026, règle (1) : le mot exigé rendait le geste volontaire, mais
       // la boîte ne DISAIT pas que le taux ne revient pas. Elle le dit.
@@ -14103,14 +14103,14 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
     logEreignis({domaene:"lohn",aktion:"verwaister_stundenlohn_entfernt",ref:{id},
       vorher:satz,nachher:null,
       details:{id,std:L.std??null,feste,zusaetze:zus}}).catch(()=>{});};
-  return(<>
+  return(<>{lohnSperre&&<div className="hint" role="note" data-anker="loehne-nur-lesen" style={{marginBottom:10}}>🔒 {lohnSperre} — {tt("Nur lesen — dein Profil darf die Stundensätze sehen, aber nicht ändern. Die Felder sind gesperrt, weil der Server jede Eingabe hier ablehnen würde.")}</div>}
     <Sec n="+€" t="FUNKTIONSZUSATZ (€/H) — AUSGANGSWERT, KEIN ALLGEMEINER FALL"
       sub="Der Zusatz hängt am MITARBEITER, nicht an der Funktion allein: er wird für jeden einzeln eingestellt (unten, Spalte ± je Mitarbeiter). Was hier steht, ist nur der AUSGANGSWERT für die, bei denen nichts Eigenes hinterlegt ist. UP, Krank, Urlaub und Feiertag erhalten NIE einen Zusatz — nackter Grundlohn.">
       <div className="table-scroll"><table className="tbl loehne">
         <thead><tr>{FUNKTIONEN.map(f=><th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}</tr></thead>
         <tbody><tr>{FUNKTIONEN.map(f=>{const code=f.split(" ")[0];
           // 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`.
-          return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
+          return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5" disabled={!!lohnSperre}
             value={(sd.funktionsZusaetze||{})[code]??""} placeholder="0"
             {...spur(`gz|${code}`,"funktions_zusatz_ausgangswert_geaendert",{funktion:f,einheit:"EUR/h"})}
             onChange={e=>setZusatz(code,e.target.value)}/></td>);})}</tr>
@@ -14127,7 +14127,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
       <div className="table-scroll"><table className="tbl loehne">
         <thead><tr>{VERTRAGSARTEN.map(v=><th key={v.id} className="r" title={v.label}>{v.label.split(" ")[0]}<small>{v.label.split(" ").slice(1).join(" ")}</small></th>)}</tr></thead>
         {/* 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`. */}
-        <tbody><tr>{VERTRAGSARTEN.map(v=>(<td key={v.id} className="r"><input className="inp cell lohn" type="number" step="1" min="1"
+        <tbody><tr>{VERTRAGSARTEN.map(v=>(<td key={v.id} className="r"><input className="inp cell lohn" type="number" step="1" min="1" disabled={!!lohnSperre}
           value={(sd.vertragStunden||{})[v.id]??""} placeholder={String(v.stunden)}
           {...spur(`vol|${v.id}`,"vertragsvolumen_geaendert",{vertragsart:v.label,einheit:"h/Monat"})}
           onChange={e=>setVolumen(v.id,e.target.value)}/></td>))}</tr></tbody>
@@ -14156,7 +14156,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
               onClick={()=>setZOffen(zOffen===m.id?null:m.id)}>± {tt("Zusätze")}</button>
             {L.zusaetze&&Object.keys(L.zusaetze).length>0&&<span className="wchip blue" title={tt("hat eigene Zusätze")}>±{Object.keys(L.zusaetze).length}</span>}
           </td>
-            <td><JosanWahl className="inp cell w-vertrag" value={m.vertrag||""}
+            <td><JosanWahl className="inp cell w-vertrag" disabled={!!lohnSperre} value={m.vertrag||""}
               onChange={e=>{journal("vertragsart_geaendert",{mitarbeiter:m.name},m.vertrag,e.target.value);
                 setMa(m.id,{vertrag:e.target.value||undefined});}}>
               <option value="">{tt("— kein Vertrag —")}</option>
@@ -14164,7 +14164,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
             {/* n°102 : les six classes portent leur libellé légal (§38b EStG) —
                 la largeur est BORNÉE (classe stkl), le libellé complet vit
                 dans le title et le menu déroulant. */}
-            <td className="r"><JosanWahl className="inp cell stkl" title={steuerklasseLabel(m.steuerklasse)||tt("Lohnsteuerklasse 1–6 (§38b EStG)")} value={m.steuerklasse||""}
+            <td className="r"><JosanWahl className="inp cell stkl" disabled={!!lohnSperre} title={steuerklasseLabel(m.steuerklasse)||tt("Lohnsteuerklasse 1–6 (§38b EStG)")} value={m.steuerklasse||""}
               onChange={e=>{journal("steuerklasse_geaendert",{mitarbeiter:m.name},
                 m.steuerklasse,e.target.value);
                 setMa(m.id,{steuerklasse:e.target.value?+e.target.value:undefined});}}>
@@ -14173,7 +14173,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
             {/* n282 : la colonne UZ est retiree — il n y a plus qu un regime,
                 et il ne se regle plus (Wortlaut 154). */}
             {/* 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`. */}
-            <td className="r"><input className="inp cell lohn" type="number" step="0.5" value={L.std??""}
+            <td className="r"><input className="inp cell lohn" type="number" step="0.5" disabled={!!lohnSperre} value={L.std??""}
               placeholder="—" {...spur(`std|${m.id}`,"grundlohn_geaendert",{mitarbeiter:m.name,einheit:"EUR/h"})}
               onChange={e=>setLohnSatz(m.id,"std",e.target.value)}/></td>
             {/* n°133 : un champ vide HÉRITE (Grundlohn + Funktions-Zusatz) — et
@@ -14217,7 +14217,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
                   :`${eurKurz(h.satz)} €/h · ${eurKurz(h.grund)} € ${tt("geerbt")}`
                     +(h.zusatz?` ${h.zusatz<0?"−":"+"} ${eurKurz(Math.abs(h.zusatz))} € ${tt(h.zusatzQuelle==="eigen"?"eigen":"Ausgangswert")}`:"");
               // 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`.
-              return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
+              return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5" disabled={!!lohnSperre}
                 value={L[f]??""} placeholder={erbt!=null?eurKurz(erbt):"·"}
                 title={titel}
                 {...spur(`fn|${m.id}|${f}`,"fester_stundensatz_geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"})}
@@ -14227,7 +14227,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
               ± {tt("Zusätze dieses Mitarbeiters (€/h) — leer = Ausgangswert oben")}:</td>
             {FUNKTIONEN.map(f=>{const code=f.split(" ")[0];
               // 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`.
-              return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
+              return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5" disabled={!!lohnSperre}
                 value={(L.zusaetze||{})[code]??""} placeholder={String((sd.funktionsZusaetze||{})[code]??"·")}
                 {...spur(`zu|${m.id}|${code}`,"funktions_zusatz_geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"})}
                 onChange={e=>setMaZusatz(m.id,code,e.target.value)}/></td>);})}
@@ -14249,7 +14249,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
             <td className="r fns">{satz}</td>
             <td className="r fns">{feste?`${feste}× €/h`:"—"}</td>
             <td className="r fns">{zus?`±${zus}`:"—"}</td>
-            <td className="r no-print"><button className="edp-del" onClick={()=>waiseEntfernen(id)}>{tt("Entfernen")}</button></td></tr>);})}
+            <td className="r no-print"><button className="edp-del" disabled={!!lohnSperre} title={lohnSperre||undefined} onClick={()=>waiseEntfernen(id)}>{tt("Entfernen")}</button></td></tr>);})}
         </tbody></table></div></Sec>}</>);}
 // ============================================================
 //  01.10.2026 · I1 (update 10, Wortlaut 219) — CE QUE CETTE ENTRÉE FAIT, ET
