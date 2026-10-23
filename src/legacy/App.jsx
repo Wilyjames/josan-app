@@ -406,7 +406,7 @@ import { useAbweichungenWelt } from "../modules/audit/hooks.js";
 import MaNkErklaerungen from "../modules/audit/components/MaNkErklaerungen.jsx";
 import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif, mitteilungNotif } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
-import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, wKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz, zaehlungVon, unbestaetigteVon } from "../modules/bestaetigung/index.js";
+import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, BestaetigungsStand, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, wKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz, zaehlungVon, unbestaetigteVon } from "../modules/bestaetigung/index.js";
 // 03.09.2026 (14 h) — le §3.4 relu du SNAPSHOT, pour la garde de `tauschAnwenden`.
 // `index.js` n'en réexporte pas encore la variante « ausSnap » (renvoi « offen ») :
 // on lit la logique à sa source, sans en écrire une seconde.
@@ -5763,8 +5763,8 @@ function Dispo(props){
             `bestaetigung` (Stammdaten → Schreibrechte). Sans ce fil, la
             Geschäftsführung accordait le domaine au Teamleiter et l'écran
             n'en savait rien : le réglage était décoratif. */}
-        {view==="unbest"&&(week?<UnbestaetigtBoard {...props} week={week} drole={drole}
-          schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}/>:<KeineWoche go={go}/>)}
+        {view==="unbest"&&(week?<><BestaetigungsStand week={week} statusMap={ub.statusMap}/><UnbestaetigtBoard {...props} week={week} drole={drole}
+          schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}/></>:<KeineWoche go={go}/>)}{/* SIM5 O1 23.10 — A16 du lot B (5c5c524c2) : lui ecrit le panneau, moi je le cable. Le `statusMap` vient du `ub` DEJA en portee (l.4372, meme fonction Dispo) : aucun second appel de useUnbestaetigt, parce que deux lectures du meme magasin donneraient deux comptes pour un seul fait. L import passe par le module (l.409) et non par un chemin profond — le lot B a ajoute sa ligne d export pour cela, et c est ce qui me laisse ETENDRE une liste au lieu d INSERER une ligne d import. */}
         {/* Wortlaut 24.07 : le constat APRÈS coup — le pendant du volet
             Bestätigung (promesse AVANT). */}
         {/* 06.09.2026 — le board ET la Präsenz-Kontrolle lisent le réglage du

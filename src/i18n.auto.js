@@ -13839,7 +13839,13 @@ export default {
     "Nachgefasst ✓": "Relancé ✓",
     "Schon nachgefasst — nichts Neues geschickt.": "Déjà relancé — rien de nouveau n'a été envoyé.",
     "Nachfassen fehlgeschlagen": "Échec de la relance",
-    "Keine offene Tankanfrage gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.": "Aucune demande de carburant ouverte lue — si la liste est vide ou ne répond pas, cette vue ne le dit pas encore."
+    "Keine offene Tankanfrage gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.": "Aucune demande de carburant ouverte lue — si la liste est vide ou ne répond pas, cette vue ne le dit pas encore.",
+    "Stand der ganzen Woche": "État de toute la semaine",
+    "Noch nicht vollständig": "Pas encore complet",
+    "Vollständig bestätigt": "Entièrement confirmé",
+    "Keine Schichten in dieser Woche": "Aucune mission cette semaine",
+    "Alle haben bestätigt": "Tous ont confirmé",
+    "Noch hat niemand vollständig bestätigt": "Personne n'a encore tout confirmé"
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27659,7 +27665,13 @@ export default {
     "Nachgefasst ✓": "Followed up ✓",
     "Schon nachgefasst — nichts Neues geschickt.": "Already followed up — nothing new was sent.",
     "Nachfassen fehlgeschlagen": "Follow-up failed",
-    "Keine offene Tankanfrage gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.": "No open fuel request read — whether the list is empty or not answering, this view does not yet say."
+    "Keine offene Tankanfrage gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.": "No open fuel request read — whether the list is empty or not answering, this view does not yet say.",
+    "Stand der ganzen Woche": "Status for the whole week",
+    "Noch nicht vollständig": "Not yet complete",
+    "Vollständig bestätigt": "Fully confirmed",
+    "Keine Schichten in dieser Woche": "No shifts this week",
+    "Alle haben bestätigt": "Everyone has confirmed",
+    "Noch hat niemand vollständig bestätigt": "Nobody has fully confirmed yet"
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41479,7 +41491,13 @@ export default {
     "Nachgefasst ✓": "Takip edildi ✓",
     "Schon nachgefasst — nichts Neues geschickt.": "Zaten takip edildi — yeni bir şey gönderilmedi.",
     "Nachfassen fehlgeschlagen": "Hatırlatma başarısız",
-    "Keine offene Tankanfrage gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.": "Açık yakıt talebi okunmadı — listenin boş mu olduğu yoksa yanıt vermediği mi, bu görünüm henüz söylemiyor."
+    "Keine offene Tankanfrage gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.": "Açık yakıt talebi okunmadı — listenin boş mu olduğu yoksa yanıt vermediği mi, bu görünüm henüz söylemiyor.",
+    "Stand der ganzen Woche": "Tüm haftanın durumu",
+    "Noch nicht vollständig": "Henüz eksiksiz değil",
+    "Vollständig bestätigt": "Tamamen onaylandı",
+    "Keine Schichten in dieser Woche": "Bu hafta vardiya yok",
+    "Alle haben bestätigt": "Herkes onayladı",
+    "Noch hat niemand vollständig bestätigt": "Henüz kimse tamamen onaylamadı"
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55305,7 +55323,13 @@ export default {
     "Nachgefasst ✓": "Ponowiono ✓",
     "Schon nachgefasst — nichts Neues geschickt.": "Już ponowiono — nie wysłano nic nowego.",
     "Nachfassen fehlgeschlagen": "Ponaglenie nie powiodło się",
-    "Keine offene Tankanfrage gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.": "Nie odczytano żadnego otwartego wniosku o paliwo — czy lista jest pusta, czy nie odpowiada, ten widok jeszcze nie mówi."
+    "Keine offene Tankanfrage gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.": "Nie odczytano żadnego otwartego wniosku o paliwo — czy lista jest pusta, czy nie odpowiada, ten widok jeszcze nie mówi.",
+    "Stand der ganzen Woche": "Stan całego tygodnia",
+    "Noch nicht vollständig": "Jeszcze niekompletne",
+    "Vollständig bestätigt": "W pełni potwierdzone",
+    "Keine Schichten in dieser Woche": "W tym tygodniu brak zmian",
+    "Alle haben bestätigt": "Wszyscy potwierdzili",
+    "Noch hat niemand vollständig bestätigt": "Nikt jeszcze nie potwierdził wszystkiego"
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -69126,6 +69150,12 @@ export default {
     "Nachgefasst ✓": "Revenit ✓",
     "Schon nachgefasst — nichts Neues geschickt.": "Deja revenit — nu s-a trimis nimic nou.",
     "Nachfassen fehlgeschlagen": "Revenirea a eșuat",
-    "Keine offene Tankanfrage gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.": "Nicio cerere de carburant deschisă citită — dacă lista e goală sau nu răspunde, această vedere încă nu o spune."
+    "Keine offene Tankanfrage gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.": "Nicio cerere de carburant deschisă citită — dacă lista e goală sau nu răspunde, această vedere încă nu o spune.",
+    "Stand der ganzen Woche": "Starea întregii săptămâni",
+    "Noch nicht vollständig": "Încă incomplet",
+    "Vollständig bestätigt": "Confirmat complet",
+    "Keine Schichten in dieser Woche": "Nicio tură în această săptămână",
+    "Alle haben bestätigt": "Toți au confirmat",
+    "Noch hat niemand vollständig bestätigt": "Nimeni nu a confirmat încă totul"
   }
 };

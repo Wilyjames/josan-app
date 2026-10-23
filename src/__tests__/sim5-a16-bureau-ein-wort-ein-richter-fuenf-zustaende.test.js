@@ -222,4 +222,37 @@ describe("A16 bureau · les cinq langues", () => {
         || /^\s*use(Effect|LayoutEffect)\(/.test(l));
     expect(apres.map(([n]) => n), "crochet(s) derriere le retour precoce").toEqual([]);
   });
+
+  it("⑬ LE CABLAGE DU STAND — monte au-dessus du board, dans la MEME branche week?", () => {
+    //  Ma part du A16 du lot B (5c5c524c2) : lui ecrit le panneau, moi je le
+    //  cable. Trois faits qu il m a donnes et que J AI REMESURES sur ma base
+    //  avant d ecrire, parce qu une premisse se mesure sur la base dont on
+    //  parle : (1) App.jsx:5766 monte bien UnbestaetigtBoard sous `week?`,
+    //  (2) App.jsx:4372 appelle deja `useUnbestaetigt` — donc `ub.statusMap`
+    //  est EN PORTEE, et aucun second appel du hook n est a ajouter (deux
+    //  lectures du meme magasin donneraient deux comptes pour un seul fait),
+    //  (3) 4372 et 5766 vivent dans la MEME fonction `Dispo` (ouverte en 4004,
+    //  la suivante au meme niveau en 6245).
+    //
+    //  ET L IMPORT PASSE PAR LE MODULE, pas par un chemin profond : le lot B a
+    //  ajoute la ligne d export de `bestaetigung/index.js` POUR CA, et c est ce
+    //  qui me permet d etendre la liste de App.jsx:409 — dans ce fichier on
+    //  REMPLACE, on n INSERE JAMAIS, et une ligne d import neuve serait une
+    //  insertion.
+    const ligne409 = APP.split("\n")[408];
+    expect(ligne409, "l import du module porte le panneau")
+      .toContain("BestaetigungsStand");
+    expect(APP, "aucun chemin profond vers le composant")
+      .not.toContain("components/BestaetigungsStand.jsx");
+    const montage = APP.split("\n").filter((l) => l.includes("<BestaetigungsStand"));
+    expect(montage.length, "un seul montage").toBe(1);
+    expect(montage[0], "le panneau est AU-DESSUS du board, dans la meme branche")
+      .toMatch(/week\?<><BestaetigungsStand[^>]*\/><UnbestaetigtBoard/);
+    expect(montage[0], "et il recoit le statusMap du `ub` deja en portee")
+      .toContain("statusMap={ub.statusMap}");
+    //  Un second appel du hook serait la faute : on verifie qu il n y en a
+    //  qu UN dans tout le fichier.
+    expect((APP.match(/useUnbestaetigt\(/g) || []).length,
+      "un seul appel de useUnbestaetigt dans la coque").toBe(1);
+  });
 });
