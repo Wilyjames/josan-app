@@ -66,6 +66,7 @@
 import { clean, gleicherName } from "../../lib/format.js";
 import { berlinTagPlus, heuteMonat } from "../../lib/dates.js";
 import { deckt, tagVorher } from "./logic.js";
+import { tt } from "../../i18n.js";
 
 const TAG_RE = /^\d{4}-\d{2}-\d{2}$/;
 const MONAT_RE = /^\d{4}-\d{2}$/;
@@ -359,4 +360,62 @@ export function tagSetzenMonate({ liste = [], maId = null, name = "",
     }
   }
   return [...monate].sort();
+}
+
+/** TRAIN 5 · PORTE ⑪ — les mois qu'une période NEUVE remplit, quand
+ *  `belegen`, `zuordnung.anlegen` ou `vertrag.anlegen` la pose. La liste des
+ *  mois, DU PLUS RÉCENT AU PLUS ANCIEN. Rien n'est lu d'un magasin et rien
+ *  n'est refusé : le refus reste dans `monatSperrePruefen`.
+ *
+ *  LA DÉCISION DÉLÉGUÉE (fix/MONATSSPERRE-ETENDUES.md, « LE GEL ») : un mois
+ *  clos l'est pour TOUTES les portes. Une période qui touche un mois clos est
+ *  refusée, avec un motif qui nomme le mois et dit quoi faire — rien n'est
+ *  coupé en silence. Et une période qui NAÎT remplit chacun de ses mois : la
+ *  règle des bornes n'a rien à en dire, c'est l'étendue entière.
+ *
+ *  POURQUOI À REBOURS. Le premier mois clos rencontré porte le refus ; à
+ *  rebours, c'est le PLUS RÉCENT de la période, et le conseil qui le suit
+ *  (`sperrRat`) est donc juste du premier coup : une période saisie depuis ce
+ *  jour-là ne touche plus aucun mois clos.
+ *
+ *  LA FIN OUVERTE suit la règle des portes ① et ③ : jusqu'au mois courant, le
+ *  dernier qu'un verrou puisse encore fermer (emprunté à `heuteMonat()`,
+ *  fixable par `jetzt`). Un début à venir ne rend que son propre mois. */
+export function anlegenMonate({ von = "", bis = "", jetzt = "" } = {}) {
+  if (!monatVon(von)) return [];
+  const j = clean(jetzt).slice(0, 7);
+  const bisOffen = MONAT_RE.test(j) ? `${j}-01` : `${heuteMonat()}-01`;
+  const monate = new Set();
+  setzeSpanne(monate, von, monatVon(bis) ? bis : bisOffen);
+  return [...monate].sort().reverse();
+}
+
+/** Le conseil des portes qui POSENT une période : un libellé neuf, cinq
+ *  langues (i18n.js, fin de `nachtraege()`). Le marqueur `{tag}` reste dans la
+ *  clef : la date se pose APRÈS la traduction, comme `{monat}` chez lohn. */
+export const ZEITRAUM_RAT = "Oder: Zeitraum ab {tag} anlegen.";
+
+/** Le CONSEIL qu'un refus du verrou porte, dit dans la langue active. Ce n'est
+ *  pas un second verrou : `monatSperrePruefen` a déjà décidé de refuser, ceci
+ *  ne fait que dire quoi faire.
+ *
+ *  `{tag}` vaut le 1er JOUR OUVERT après le mois refusé : on avance d'un mois
+ *  tant que le mois suivant est clos aussi (août ET septembre clos → le 01.10).
+ *  `istZu` vient de l'appelant — ce fichier n'interroge aucun magasin — et un
+ *  magasin illisible vaut OUVERT, comme chez `monatSperrePruefen` : l'absence
+ *  de donnée n'est pas une preuve. Le plafond de 600 tours n'est pas une limite
+ *  métier ; un mois à venir n'est jamais clos, la marche s'arrête toujours. */
+export async function sperrRat(monat, rat, istZu = async () => false) {
+  const m = clean(monat).slice(0, 7);
+  if (!MONAT_RE.test(m) || !clean(rat)) return "";
+  let n = monatPlus(m);
+  if (String(rat).includes("{tag}")) {
+    for (let i = 0; i < 600; i++) {
+      let zu;
+      try { zu = !!(await istZu(n)); } catch { zu = false; }
+      if (!zu) break;
+      n = monatPlus(n);
+    }
+  }
+  return tt(rat).replace("{tag}", `${n}-01`);
 }

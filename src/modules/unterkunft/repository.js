@@ -40,7 +40,7 @@ import { darfSchreiben, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT } from "../.
 // ENTSCHEIDUNGEN-OHNE-RUECKWEG (§« LE MOIS CLOS ») a compté « unterkunft »
 // parmi les domaines qui écrivent sur un mois payé sans le savoir. Une
 // Zahlung de loyer d'un mois CLOS ne se retire plus en silence.
-import { abschlussRepository } from "../abschluss/repository.js"; import { tagSetzenMonate, belegungPatchMonate, auszugMonate, wiederOeffnenMonate, vertragPatchMonate, vertragGeldNorm } from "./monatsTore.js";
+import { abschlussRepository } from "../abschluss/repository.js"; import { tagSetzenMonate, belegungPatchMonate, auszugMonate, wiederOeffnenMonate, vertragPatchMonate, vertragGeldNorm, anlegenMonate, sperrRat, ZEITRAUM_RAT } from "./monatsTore.js";
 
 export const UNTERKUNFT_KEY = "state:unterkunft";
 export const UNTERKUNFT_QK = ["unterkunft"];
@@ -63,7 +63,7 @@ async function monatSperrePruefen(monat, was) {
     // LOT 524 : le refus porte le mois qu'il nomme, pour qu'un appelant qui
     // parcourt plusieurs mois (planErzeugen) le distingue d'une autre panne.
     const fehler = new Error(`Monat ${m} ist geschlossen — ${was} nicht mehr möglich. Erst den Monatsabschluss öffnen.`);
-    fehler.monatGeschlossen = m;
+    fehler.monatGeschlossen = m; const rat = arguments[2]; if (rat) fehler.message += " " + (await sperrRat(m, rat, (x) => abschlussRepository.istGeschlossen(x))); // TRAIN 5 : le refus DIT QUOI FAIRE (le conseil, cinq langues : monatsTore.js) — 3e argument lu par `arguments` : la signature l.56 est figée AU CARACTÈRE par befunde-01 (LAUF 4)
     throw fehler;
   }
 }
@@ -331,7 +331,7 @@ const _roh = {
       return { ...schon, bettKonflikte: kSchon, bettWarnung: bettWarnungText(schon.bett, kSchon),
         hausKonflikte: hSchon, hausWarnung: hausWarnungText(hSchon), doppelt: true };
     }
-    const b = { id: rid(), clientRequestId: ruf, maId: maId || null, name: name || "",
+    for (const m of anlegenMonate({ von, bis })) await monatSperrePruefen(m, "Belegung anlegen", ZEITRAUM_RAT); const b = { id: rid(), clientRequestId: ruf, maId: maId || null, name: name || "", // TRAIN 5 · DÉCISION DÉLÉGUÉE : un mois clos l'est pour TOUTES les portes — une période qui le touche est refusée, nommée, avec quoi faire ; APRÈS le rejeu (un non-geste ne se demande pas)
       von, bis, bett: clean(bett) || "" };
     // ============================================================
     //  04.09.2026, ronde ABC — DÉCISION C1 DE WILFRID, ET LA RÈGLE 15.

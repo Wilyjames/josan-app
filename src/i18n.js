@@ -3476,6 +3476,25 @@ Object.assign(I18N.en,{[L06_FOND_OFFEN_DZ]:"Not saved — your entry stays on sc
 Object.assign(I18N.tr,{[L06_FOND_OFFEN_DZ]:"Kaydedilmedi — girdiğin veriler ekranda kalıyor. Çıkmak için „İptal“ düğmesine bas."});
 Object.assign(I18N.pl,{[L06_FOND_OFFEN_DZ]:"Niezapisane — twój wpis pozostaje na ekranie. Aby wyjść, naciśnij „Anuluj”."});
 Object.assign(I18N.ro,{[L06_FOND_OFFEN_DZ]:"Nesalvat — ce ai introdus rămâne pe ecran. Pentru a ieși, apasă „Anulează”."});
+// ------------------------------------------------------------
+//  SIM5 · TRAIN 5 — MONATSSPERRE, LES PORTES QUI POSENT UNE PÉRIODE (⑪-⑬).
+//  Le conseil que porte le refus du verrou quand `belegen`,
+//  `zuordnung.anlegen` ou `vertrag.anlegen` touchent un mois clos
+//  (`ZEITRAUM_RAT`, modules/unterkunft/monatsTore.js). Il naît dans un .js et
+//  arrive à l'écran dans le message d'erreur : `i18n.coverage` ne le demande
+//  pas à `i18n.auto.js`, dont les lignes sont citées par les artefacts du
+//  LAUF 4 — même raison que les blocs X16 et ABW ci-dessus.
+//  LE MARQUEUR `{tag}` RESTE DANS LA CLEF : la date se pose après la
+//  traduction. « Zeitraum » suit le dictionnaire (période / period / dönem /
+//  okres / perioadă). À RELIRE PAR QUI TIENT LA LANGUE : tr, pl, ro posés sans
+//  locuteur.
+// ------------------------------------------------------------
+const T5_ZEITRAUM_RAT = "Oder: Zeitraum ab {tag} anlegen.";
+Object.assign(I18N.fr,{[T5_ZEITRAUM_RAT]:"Ou : créer la période à partir du {tag}."});
+Object.assign(I18N.en,{[T5_ZEITRAUM_RAT]:"Or: create the period from {tag}."});
+Object.assign(I18N.tr,{[T5_ZEITRAUM_RAT]:"Ya da: dönemi {tag} tarihinden itibaren oluşturun."});
+Object.assign(I18N.pl,{[T5_ZEITRAUM_RAT]:"Albo: utwórz okres od {tag}."});
+Object.assign(I18N.ro,{[T5_ZEITRAUM_RAT]:"Sau: creați perioada începând cu {tag}."});
 }
 
 // Les corrections curées s'appliquent TOUT DE SUITE : un poste allemand ne

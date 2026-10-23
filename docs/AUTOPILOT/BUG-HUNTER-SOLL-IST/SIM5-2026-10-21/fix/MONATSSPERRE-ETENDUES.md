@@ -647,3 +647,68 @@ qui reprendra :
   refusé avec motif ; **(c)** `mitarbeiterEntfernt` — c'est **l'appel** qui
   manque, la porte de `freigeben` (`auszugMonate` + `monatSperrePruefen`) étant
   déjà là.
+
+---
+
+# PORTE ⑪ — `belegen` : loger un homme sur un mois clos (train 5)
+
+**Train 5 · 23.10.2026.** Première des six portes laissées « déjà décidées » au
+GEL. `numstat 3 3` sur `repository.js` (2271 → 2271).
+
+## La décision, exécutée telle qu'écrite
+
+Un mois clos l'est pour **toutes** les portes : une période qui **touche** un
+mois clos est **refusée**, et le motif **nomme** le mois et **dit quoi faire**.
+Les deux cas `belegen` du relevé (l.430-431) qui **passaient** refusent
+désormais — c'est le renversement décidé, pas un effet de bord. Rien n'est
+coupé en silence : la porte ne raccourcit pas la période à la place de celui
+qui la saisit.
+
+## Le calcul, et pourquoi à rebours
+
+`anlegenMonate({ von, bis, jetzt })` (monatsTore.js) : **tous** les mois de la
+période qui naît, fin ouverte jusqu'au mois courant, rendus **du plus récent au
+plus ancien**. Le premier mois clos rencontré porte le refus : c'est donc le
+**dernier** mois clos de la période, et le conseil qui le suit est **juste du
+premier coup** — une période saisie depuis ce jour-là ne touche plus aucun mois
+clos (clause ⑥, sonde C).
+
+## Le conseil, et la ligne 56 qu'il ne fallait pas toucher
+
+Le refus reste dans `monatSperrePruefen`, seule autorité. Il reçoit un
+**troisième argument**, le conseil (`ZEITRAUM_RAT = "Oder: Zeitraum ab {tag}
+anlegen."`), et `sperrRat` (monatsTore.js) le dit dans la langue active, `{tag}`
+valant le **1er jour ouvert** après le mois refusé — en sautant les mois clos
+contigus (clause ⑤, sonde D). Un magasin illisible vaut ouvert, comme dans le
+verrou lui-même.
+
+**La signature l.56 est figée AU CARACTÈRE** par le témoin
+`src/__tests__/lauf4/befunde-01-auszug-monat-geschlossen.test.js` ① — ma
+première écriture (`, rat = ""`) l'a fait rougir. Je l'ai **rendue à l'octet** et
+le troisième argument est lu par `arguments[2]` sur la l.66, qui ne porte aucune
+citation.
+
+**Cinq langues** : la clef vit en fin de `nachtraege()` (`src/i18n.js`), comme
+les blocs X16 et ABW — `i18n.auto.js` est cité par ligne. Le marqueur `{tag}`
+reste dans la clef. tr/pl/ro posés sans locuteur : **à relire**.
+
+## UN TÉMOIN DU LAUF 4 POSAIT SON SÉJOUR DANS UN MOIS CLOS
+
+`befunde-01` ② (trois clauses) et sa clause `belegungAendern` fermaient
+novembre **puis** logeaient l'homme — ce que la décision interdit maintenant.
+J'ai **inversé l'ordre** (séjour posé, puis mois fermé) : le banc éprouve
+l'Auszug d'un mois clos, jamais la pose, et sa garantie est inchangée (12/12).
+Je le dis plutôt que de le glisser.
+
+## Les mesures
+
+* **Rouge d'abord** : 7 rouges / 3 verts (⑦⑧⑨, les autres bords).
+* **Vert après** : **10/10**.
+* **Quatre sondes, chacune avec son assertion d'applicabilité** :
+  **A** (verrou retiré) → ②③④⑤⑥ ; **B** (verrou placé avant le rejeu
+  `clientRequestId`) → **⑧ seule** ; **C** (mois dans l'ordre, pas à rebours) →
+  ①⑥ ; **D** (le conseil ne saute pas les mois clos contigus) → **⑤ seule**.
+* `i18n.coverage`, `i18n.doublons`, `i18n.logik` : 22/22.
+* **Gate Sweep** : `CLOSED MONTH` passe de `ohne` à **`gruen 334`** ;
+  `DOUBLE CLICK 328`, `STALE VERSION/CAS 353`, `IDEMPOTENCE 296`, `AUDIT 354`
+  inchangés.
