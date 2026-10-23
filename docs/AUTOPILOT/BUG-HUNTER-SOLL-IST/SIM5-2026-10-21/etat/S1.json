@@ -13,7 +13,7 @@
     "p-rolle-master": "S1-planung (sim5/kap-06-planung)",
     "p-sim5-m01..m05": "S1-ma (sim5/kap-ma)"
   },
-  "maj_le": "2026-10-23T03:53:00+00:00",
+  "maj_le": "2026-10-23T04:04:00+00:00",
   "passe_22-10-14h35_semis_urlaub_krankmeldung_pour_lohn": {
     "recue_comme": "Nouvelle priorite relayee (ordre de Wilfrid, 22.10 14h30) : 'insister dans les tests sur les Urlaub, absences et leur impact dans le Lohn -- cree des semis qui testent cela'. Deux semis demandes : conge de M03 (10.11.2026, fixture INC-B-LEAVE) et Krankmeldung de M04 (11.11.2026, fixture INC-B-SICK), gestes chefin/teamleiter/verwaltung selon ce que l'ecran offre, la part salarie en DELEGUE_MA.",
     "chemin_choisi": "Chapitre 9 (S043-equivalent) : Verwaltung -> /antr -> Telefonisch gemeldet -> Abwesenheit erfassen, PUIS decision chefin (Genehmigen/Bestaetigen) -- ENTIEREMENT dans mes trois comptes, aucun compte p-sim5-m0X requis pour ce chemin. La part auto-service (S038, M03 depose SA PROPRE demande par son compte) reste DELEGUEE a S1-ma en parallele (DEMANDES-MA.jsonl + amendement notant le risque de doublon/garde-fou n36, pas un echec si ca arrive) : chemin d'entree DISTINCT, teste un autre Soll.",
@@ -266,6 +266,7 @@
       "evidence/creneau-einsatzleiter-23-10/verif-restauration-2026-10-23T03-39-16-208Z.json"
     ],
     "creneau_rendu": "03h39 UTC, avec alerte jointe -- a lire avant de poursuivre le relais.",
-    "suite_coordinateur_03h53utc": "Reçue par le coordinateur, portée en urgence a la principale (cause cote serveur). Consigne explicite : NE PAS REFAIRE ce geste d'ecriture avant le mot de Wilfrid. Creneau clos, deconnecte, veille."
+    "suite_coordinateur_03h53utc": "Reçue par le coordinateur, portée en urgence a la principale (cause cote serveur). Consigne explicite : NE PAS REFAIRE ce geste d'ecriture avant le mot de Wilfrid. Creneau clos, deconnecte, veille.",
+    "correction_principale_04h04utc": "La principale corrige (relayee par le coordinateur, 03397f693) : CE N'ETAIT PAS UNE REGRESSION SERVEUR. einsatzleiter peut ecrire app:stammdaten depuis toujours, par le domaine plan -- mon refus mesure au 01h57 etait cote CLIENT (pas cote serveur comme je l'avais hypothese par prudence, sans certitude). Une garde serveur reelle part au train 4. Consigne : aucune ecriture sur Stammdaten avant le mot de Wilfrid. Lecon retenue : mon hypothese etait explicitement marquee non tranchee dans COORDINATION.md -- bien fait de ne pas l'avoir affirmee comme un fait."
   }
 }
