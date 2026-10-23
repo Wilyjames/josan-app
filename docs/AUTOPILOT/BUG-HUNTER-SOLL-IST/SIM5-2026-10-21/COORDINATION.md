@@ -4075,3 +4075,33 @@ en dormance). Veille.
 3. Vérifié par `node --check` uniquement (SYNTAXE_OK) — **aucune connexion tentée**, gel respecté. Poussé sur `sim5/kap-15-kraftstoff` (`39521e8bb`).
 
 **Kraftstoff : ohne Auto prêt.** J'attends la confirmation de la pose du train 3 pour jouer ce script en une seule connexion.
+
+## 23.10, 02 h 21 UTC (réel) — Material : créneau rendu (chapitre 14 rejoué sur la tête posée)
+
+Créneau légitime vérifié (`git fetch` : « POSE FAITE » bien la dernière
+entrée de `sim5/kampagne` avant ouverture, aucune autre ligne n'a encore
+joué sur la tête posée). Connexion unique (`p-rolle-material`), build_servi
+**`index-6_SYAMZ3.js`** confirmé CONFORME au premier essai.
+
+**M05 (Elena Beispiel, Musterstadt C) : PASS.** Verfügbar MAT-DUR-01 :
+1 → 0, delta=1, conforme, aucun refus. S069 est maintenant **couvert PASS
+pour les 5 instances de la fixture** (M01-M05) — le candidat d'écart
+original (M02-M05 non concluant) est définitivement clos, environnement-
+causé, pas un défaut.
+
+**Clause 525 (location de matériel)** : reconfirmée BLANC pour la 3e fois,
+mêmes deux boutons sur la carte Artikel (« Ausgeben / Zurücknehmen »,
+« 🖨 Einzeletikett »), aucune action de location.
+
+**Reporté au tour suivant** (hors périmètre de ce créneau unique) : retry
+isolé en lecture seule du FA ambigu (clause 555 — les semis A/B/C sont
+déjà posés, commit `fa6cbe2c2`, seule la lecture ciblée de Lager-Abgleich
+reste à refaire proprement) ; semis D/E (`chap14-semis-def.mjs`) ; balayage
+7 onglets (`chap14-balayage-7-onglets.mjs`). Aucun sujet hors des 5 du jeu
+touché (règle §0bis respectée).
+
+Déconnexion écrite, contexte fermé, aucun navigateur résiduel.
+
+Preuve complète : `evidence/chap14-creneau6/` (RESULTATS M05),
+`etat/TRAIN-material.json#creneau_8_02h20_apres_pose_faite_train2_M05_PASS`,
+branche `sim5/kap-14-material`. Créneau rendu.
