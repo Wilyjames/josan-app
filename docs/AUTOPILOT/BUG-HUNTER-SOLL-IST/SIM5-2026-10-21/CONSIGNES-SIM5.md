@@ -269,6 +269,8 @@ origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
 
 ## 0 bis. Les décisions de Wilfrid, déjà tranchées
 
+**23.10, 05 h 28 (réel, Berlin, `date`) — MOT DE WILFRID (ses mots, à la question « A8 : … Veux-tu donner cet accès au profil kraftstoff ? ») : « oui ».** Le profil `kraftstoff` reçoit l'entrée de menu du Kraftstoffpostfach (`src/lib/roles.js:321`) : UNE vue de plus, à ce profil seul. Écrit par **lot B** (roles.js lui est déjà donné, 05 h 08), en REMPLACEMENT de ligne (jamais une insertion qui déplace une ligne citée), avec un banc rouge d'abord qui prouve qu'**une seule paire profil × écran** change dans la matrice figée (gel 714015ad9) : `kraftstoff × Postfach`, rien d'autre ; libellé neuf éventuel en cinq langues le jour même. Train 4. A8 fermé côté décision.
+
 **23.10, 05 h 08 (réel, Berlin, `date`) — coordinateur cloud, DÉCISION DÉLÉGUÉE (§9, O2 inactive) : deux extensions écrites de plus.** (a) **lot B reçoit `src/lib/roles.js`** pour le seul DOKUMENTREGEL-ROLLEN-LISTE-RECOPIEE-01 (repris à O1 pour l'alléger), sous la condition de la principale : matrice porte × profil figée AVANT par un banc, IDENTIQUE APRÈS à la paire près ; une seule paire qui change = arrêt et mot de Wilfrid. (b) **Istzeiten reçoit `src/lib/torwache.js`** pour rendre traduisible le CADRE du motif de refus des portes gardées (relevé d'O1, 0c089e25b : 34 domaines, allemand nu dans les cinq langues), clés dans i18n.auto.js le jour même. Rappel : `src/lib/geo.js` est à la coordination principale seule (helper adresseAusText, ordre de Wilfrid ABW-ADRESSE-AUS-TEXT-01). Si Wilfrid dit autrement, sa parole remplace celle-ci.
 
 
