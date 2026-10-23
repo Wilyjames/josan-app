@@ -3,7 +3,7 @@
  "titre": "la coque",
  "modele": "claude-opus-5",
  "branche": "sim5/korrektur-o1",
- "maj_le": "2026-10-23 (06h05) · O1",
+ "maj_le": "2026-10-23 (06h20) · O1",
  "etat": "LOT X04 RENDU, POUSSE EN CINQ GESTES. L'ecart X04 prouve a l'ecran (ABW-X04-LOHNMONAT-LO-SETZEN) est corrige A LA CAUSE, et pas seulement au bouton que la mesure a clique : la cloture CENTRALE du mois entre dans la coque par l'autorite DEJA unique de la maison (ersterGesperrterMonat, src/lib/bugs947/monatsgarde.js), avec le mot du Wochenplan et le bouton qui le dit avant le clic. Le recensement demande par la coordination (10 h 40, « pas ce seul bouton ») est fait sur tout App.jsx : neuf chemins de la meme famille, CINQ fermes (le plus prouve, le plus large, le plus grave, le mieux justifie, et les trois qui visent une AUTRE semaine), QUATRE restent nommes avec leur ligne et leur recette, QUATRE sont routes hors perimetre. src/lib n'est pas touche. Rien n'est deploye, rien n'est relu a l'ecran : les deux appartiennent a d'autres.",
  "base": {
   "branche": "sim5/korrektur-o1",
@@ -147,7 +147,7 @@
   "lignes": "AuthGate.jsx, App.jsx, NavFaden.jsx et schale/gruppen.js gardent leur compte de lignes exact a chaque geste (numstat n pour n). gruppen.js est le premier de mes fichiers cite par le LAUF 4 par un numero de ligne INTERIEUR a une fonction (zeile 98, einheit gruppenSchreiben) : le compte de lignes ne suffisait pas, il a fallu que la l.98 porte encore l'ACTE cite.",
   "interdits": "aucun skip, aucun todo, aucune assertion affaiblie, aucun timeout hausse, aucun oracle ni registre regenere, aucune exemption du Gate Sweep, aucune migration, aucun compte staging, aucun navigateur, aucun deploiement"
  },
- "prochaine_action_exacte": "Declencheur du plan rendu (mesure, banc 5/5). Une lecture separe ce qui reste : l Ausstand pour plan:week:<tag>. Rien d autre en cours ; styles 1:1 et A16 rendus, conflit Schulung clos par la coordination.",
+ "prochaine_action_exacte": "Correctif du plan rendu. Reste nomme, pas corrige : les deux ecritures par position de MaterialView (App.jsx:15622), tenues par un cliquet. En attente d autrui : lecture de l Ausstand par S1-planung, befundAnsicht (logic.js:1180) chez O3, TORWACHE, FAKTEN-NACHFASSEN chez O6, preuve d ecran A4/SAP.",
  "session": "SESSION CLOUD (la premiere d'O1 en cloud, ouverte apres que Wilfrid a autorise le cloud le 22.10 vers 13 h 20). La session LOCALE d'O1 avait rendu le lot X12/X14 le matin ; ce qui suit est un lot NEUF, sur la meme branche, fondu sur origin/sim5/kampagne.",
  "lot_x04_cloud_22_10": {
   "abw": "ABW-X04-LOHNMONAT-LO-SETZEN",
@@ -819,7 +819,7 @@
   "troisieme_fois": "Mon premier balayage portait sur head -20 des 47 branches et s arretait alphabetiquement JUSTE AVANT les korrektur-* — les seules lignes qui posent des cles. Il rendait « aucune branche » : fausse tranquillite. Troisieme liste tronquee de la nuit apres le head -5 (trois au lieu de onze) et le comptage a l oeil (sept au lieu de huit) ; la premiere des trois que j attrape AVANT de l annoncer.",
   "regle": "Un head dans une mesure est un resultat partiel, jamais un compte. Un balayage qui rend RIEN doit d abord demontrer qu il sait rendre QUELQUE CHOSE."
  },
- "quand": "2026-10-23T06:05:00+02:00",
+ "quand": "2026-10-23T06:20:00+02:00",
  "gate_sweep": {
   "gruen": 4267,
   "rot": 0,
@@ -869,7 +869,7 @@
  ],
  "pas_2": "reassigne a O6 (bouton Nachfassen, §9). Je ne pose que les cles i18n qu il nomme.",
  "a4_sap_share": "question SAP CLOSE par le mot de Wilfrid (0ce925389) : le numero ne doit pas etre efface ; App.jsx:2695 ne l efface pas, AUCUNE ligne ne change. A4 reste suspendu a la preuve d ecran.",
- "rendu": "O1 : declencheur du plan mesure — un seul acte du geste vit dans l updater de setData (la sauvegarde), vise par INDICE et non par tag, et la seule sortie muette restante est App.jsx:2421",
+ "rendu": "O1 : plan vise par tag rendu — les trois aides d ecriture de PlanEdit visent l identite de la semaine, et la sortie muette App.jsx:2422 parle en cinq langues",
  "verlauf_muets": {
   "codes_dans_AKTION_LABEL": 677,
   "muets_avant": 2,
@@ -985,5 +985,16 @@
   "la_mesure_qui_separe": "l Ausstand pour plan:week:<tag> : une entree => suivre le rejeu ; aucune => c est la sortie ③",
   "banc": "src/__tests__/sim5-o1-der-ausloeser-des-plans-was-im-updater-wohnt.test.js 5/5",
   "je_ne_corrige_pas": "l ordre le dit"
+ },
+ "plan_vise_par_tag_23_10": {
+  "ordre": "decision deleguee : (a) mut vise le TAG ; (b) la sortie App.jsx:2422 ne se tait plus. Banc rouge d abord. Remplacer jamais inserer.",
+  "a": "les TROIS aides d ecriture de PlanEdit (mut 8074, mutAuto 8075, mutMat 8133) visent `weekTag`, l identite deja gardee du scope (App.jsx:7079)",
+  "b": "toast rouge en cinq langues nommant le fait, la cause et le remede ; 13292 -> 13293 cles par langue",
+  "garde_fou": "rend toujours `d` (ecran blanc du 23.07) ; le banc epingle l ordre garde-fou AVANT copie profonde",
+  "non_elargi": "deux ecritures par position restent dans MaterialView (App.jsx:15622), nommees et tenues par un CLIQUET (<= 2, il baisse, il ne gele pas)",
+  "mon_erreur": "mon banc de 06h05 epinglait la cible fautive et a rougi quand elle a ete reparee ; clauses ① et ⑤ re-visees",
+  "bancs": "nouveau 9/9 (rouge d abord 4/8) ; eslint muet ; i18n.coverage 10/10 ; X04 7/7 ; K0379 12/12 ; mesure 5/5",
+  "app_jsx": "5 lignes remplacees par 5, 22594 avant comme apres",
+  "gate_sweep": "4267 · 0 · 3257 · 68 inchange"
  }
 }

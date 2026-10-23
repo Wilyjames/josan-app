@@ -3519,3 +3519,57 @@ vit dans l'updater de `setData`, et elle vise un INDICE de liste (`wi`) quand
 `updateWeek` sait lire un TAG ; la seule sortie muette restante en amont est
 `App.jsx:2421` (`if(!weeks[ix])return d;`). Les lignes 2376-2400 sont saines.
 Rendu : 6c23038be, banc 5/5.**
+
+
+## O1 — le plan vise la semaine, plus sa place dans la liste (23.10, 06 h 20)
+
+**O1 : plan visé par tag rendu** (le `<sha>` de ce rendu est le commit qui
+porte ce paragraphe). Banc rouge d'abord, 4 clauses rouges sur 8, puis **9/9**.
+
+**(a) Les trois aides d'écriture de `PlanEdit` visent l'identité.** Il y en
+avait **trois**, pas une : `mut` (8074), `mutAuto` (8075) et `mutMat` (8133) —
+les trois écrivaient **la même semaine par la même place**. En corriger une
+seule aurait laissé deux écritures sur la position : ce n'est pas un
+élargissement, c'est la même faute au même endroit.
+Et l'identité **n'est pas écrite deux fois** : `PlanEdit` porte déjà
+`const weekTag=week&&week.tag;` (`App.jsx:7079`), **garde comprise**. Les trois
+visent celle-là. Sans semaine, `weekTag` vaut `undefined`, la place ne désigne
+rien, et le garde-fou **parle** — jamais un `week.tag` qui jette.
+
+**(b) La sortie ne se tait plus.** `App.jsx:2422` dit désormais, en rouge et en
+cinq langues : « Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht
+gespeichert. Woche neu öffnen und erneut eintragen. » Elle **nomme le fait**
+(la saisie n'est pas enregistrée), **la cause** (la semaine n'est plus chargée)
+et **le remède**. Clef posée dans les cinq blocs, **13292 → 13293** par langue,
+chacune avec sa vraie traduction (jamais l'allemand recopié).
+
+**Et le garde-fou garde son rôle** : il rend **toujours** `d`. Le dépôt dit
+pourquoi ailleurs — « `updateWeek(undefined)` → `JSON.parse(undefined)` →
+écran blanc, audit 23.07 » (`modules/material/components/MaterialAktionSheet.jsx:184`).
+Le banc épingle l'ordre : le garde-fou **avant** la copie profonde.
+
+**La double signature survit**, et c'était nécessaire : beaucoup d'appelants
+passent un indice qui ne vient **pas** du rendu courant (`r.wi`, `e.wi`,
+`v.wi`, `+wiK`, `nw.wi2`…), et deux passent déjà un tag (`App.jsx:18701`,
+`modules/material/components/LagerAbgleich.jsx:79`).
+
+**Ce que je n'ai PAS élargi, et je le nomme** : il reste **deux** écritures
+visant la position, toutes deux sur la **même ligne compactée** de
+`MaterialView` (`App.jsx:15622`) — un composant que je n'ai pas mesuré et qui
+ne porte **pas** d'identité gardée dans son scope. Je ne touche pas une ligne
+compactée d'un composant non mesuré en passant. **Un cliquet le tient**
+(clause ⑨) : il **compte** ces écritures et interdit d'en ajouter ; une
+réparation fait **baisser** le nombre et laisse la clause verte.
+
+**Une erreur à moi, trouvée par le correctif lui-même et corrigée.** Mon banc
+de mesure de 06 h 05 épinglait la **cible fautive** (`updateWeek(wi,fn)`,
+clauses ① et ⑤) : il a donc rougi dès que la faute a été réparée — **un banc
+ne gèle pas un défaut**. Les deux clauses visent désormais ce qui doit
+**rester** vrai. C'est la même leçon que le cliquet ci-dessus, payée une fois
+de plus.
+
+Gardes : eslint sur App.jsx **sans un mot** (hors la note de taille de Babel) ;
+`i18n.coverage` **10/10** (donc App.jsx parse toujours) ; X04 Material **7/7**
+(c'est `mutMat` que j'ai touché) ; K0379 **12/12** ; mon banc de mesure
+**5/5** ; gate sweep **4267 grün · rot 0 · ohne 3257 · ohneTor 68** — inchangé.
+App.jsx : **5 lignes remplacées par 5**, 22594 lignes avant comme après.

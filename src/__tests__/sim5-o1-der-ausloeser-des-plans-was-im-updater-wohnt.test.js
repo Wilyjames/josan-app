@@ -79,8 +79,8 @@ const corpsDe = (src, entete) => {
 describe("ABW-PLAN-CHAMPS-PERDUS-01 · le declencheur", () => {
   it("① PREUVE DE LECTURE — la chaine du geste existe, maillon par maillon", () => {
     expect(APP, "setP appelle la mutation").toContain('(f==="auto"?mutAuto:mut)(w=>{');
-    expect(APP, "mut gele en silence, puis appelle updateWeek par l INDICE")
-      .toContain("const mut=(fn)=>{if(nurLesen)return;updateWeek(wi,fn);};");
+    expect(APP, "mut gele en silence, puis appelle updateWeek")
+      .toMatch(/const mut=\(fn\)=>\{if\(nurLesen\)return;updateWeek\(/);
     expect(APP, "saveWeekDebounced pose la semaine sous son TAG")
       .toContain("const saveWeekDebounced=(w)=>saveT.current.plane(w.tag,w);");
     expect(APP, "et la case du nom est bien fermee aux profils en lecture")
@@ -135,6 +135,12 @@ describe("ABW-PLAN-CHAMPS-PERDUS-01 · le declencheur", () => {
     //  (`const week=data.weeks[wi]`) — donc une liste qui bouge entre le
     //  geste et le traitement de la file deplace la cible.
     expect(APP, "l ecran lit la semaine par indice").toContain("const week=data.weeks[wi];");
-    expect(APP, "et l ecriture vise par ce meme indice").toContain("updateWeek(wi,fn)");
+    //  CORRIGE LE 23.10 APRES LE CORRECTIF : cette clause epinglait la CIBLE
+    //  FAUTIVE (`updateWeek(wi,fn)`), donc elle aurait rougi quand la faute
+    //  serait reparee — un banc ne gele pas un defaut. Elle epingle desormais
+    //  ce qui doit RESTER vrai : la porte sait viser par identite, et le plan
+    //  le fait (le detail est au banc `...der-plan-zielt-auf-die-woche...`).
+    expect(APP, "et le plan vise desormais l identite de la semaine")
+      .toContain("const mut=(fn)=>{if(nurLesen)return;updateWeek(weekTag,fn);};");
   });
 });

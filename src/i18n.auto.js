@@ -13845,7 +13845,8 @@ export default {
     "Vollständig bestätigt": "Entièrement confirmé",
     "Keine Schichten in dieser Woche": "Aucune mission cette semaine",
     "Alle haben bestätigt": "Tous ont confirmé",
-    "Noch hat niemand vollständig bestätigt": "Personne n'a encore tout confirmé"
+    "Noch hat niemand vollständig bestätigt": "Personne n'a encore tout confirmé",
+    "Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.": "Cette semaine n'est plus chargée — la saisie n'a pas été enregistrée. Rouvrez la semaine et ressaisissez."
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27671,7 +27672,8 @@ export default {
     "Vollständig bestätigt": "Fully confirmed",
     "Keine Schichten in dieser Woche": "No shifts this week",
     "Alle haben bestätigt": "Everyone has confirmed",
-    "Noch hat niemand vollständig bestätigt": "Nobody has fully confirmed yet"
+    "Noch hat niemand vollständig bestätigt": "Nobody has fully confirmed yet",
+    "Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.": "This week is no longer loaded — your entry was not saved. Reopen the week and enter it again."
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41497,7 +41499,8 @@ export default {
     "Vollständig bestätigt": "Tamamen onaylandı",
     "Keine Schichten in dieser Woche": "Bu hafta vardiya yok",
     "Alle haben bestätigt": "Herkes onayladı",
-    "Noch hat niemand vollständig bestätigt": "Henüz kimse tamamen onaylamadı"
+    "Noch hat niemand vollständig bestätigt": "Henüz kimse tamamen onaylamadı",
+    "Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.": "Bu hafta artık yüklü değil — giriş kaydedilmedi. Haftayı yeniden açın ve tekrar girin."
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55329,7 +55332,8 @@ export default {
     "Vollständig bestätigt": "W pełni potwierdzone",
     "Keine Schichten in dieser Woche": "W tym tygodniu brak zmian",
     "Alle haben bestätigt": "Wszyscy potwierdzili",
-    "Noch hat niemand vollständig bestätigt": "Nikt jeszcze nie potwierdził wszystkiego"
+    "Noch hat niemand vollständig bestätigt": "Nikt jeszcze nie potwierdził wszystkiego",
+    "Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.": "Ten tydzień nie jest już załadowany — wpis nie został zapisany. Otwórz tydzień ponownie i wprowadź go jeszcze raz."
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -69156,6 +69160,7 @@ export default {
     "Vollständig bestätigt": "Confirmat complet",
     "Keine Schichten in dieser Woche": "Nicio tură în această săptămână",
     "Alle haben bestätigt": "Toți au confirmat",
-    "Noch hat niemand vollständig bestätigt": "Nimeni nu a confirmat încă totul"
+    "Noch hat niemand vollständig bestätigt": "Nimeni nu a confirmat încă totul",
+    "Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.": "Această săptămână nu mai este încărcată — introducerea nu a fost salvată. Redeschideți săptămâna și introduceți din nou."
   }
 };

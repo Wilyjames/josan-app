@@ -2419,8 +2419,8 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   },[]);
 
   const updateWeek=useCallback((i,mut)=>{setData(d=>{const weeks=d.weeks.slice();const ix=typeof i==="string"?weeks.findIndex(w=>w&&w.tag===i):i;
-    if(!weeks[ix])return d;const w=JSON.parse(JSON.stringify(weeks[ix]));mut(w);weeks[ix]=w;saveWeekDebounced(w);
-    return{...d,weeks};});},[]);
+    if(!weeks[ix]){toast("Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.","err");return d;}const w=JSON.parse(JSON.stringify(weeks[ix]));mut(w);weeks[ix]=w;saveWeekDebounced(w);
+    return{...d,weeks};});},[toast]);
   // n°370 — l'écran garde l'objet COMPLET (les 109 lecteurs de `sd.loehne`
   // ne changent pas) ; c'est la porte du magasin qui sépare les deux clés.
   // Un échec de la clé de paie remonte ici : le blob n'est alors pas écrit
@@ -8071,8 +8071,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // (mutAuto), qui reste la colonne du profil Kraftstoff. Pour les éditeurs
   // du plan (nurLesen=false) mutAuto écrit aussi ; pour les autres profils
   // en lecture (statistiker/lohn/material/lnb) elle est gelée comme le reste.
-  const mut=(fn)=>{if(nurLesen)return;updateWeek(wi,fn);};
-  const mutAuto=(fn)=>{if(nurLesen&&!kannAuto)return;updateWeek(wi,fn);};
+  const mut=(fn)=>{if(nurLesen)return;updateWeek(weekTag,fn);};
+  const mutAuto=(fn)=>{if(nurLesen&&!kannAuto)return;updateWeek(weekTag,fn);};
   // ============================================================
   //  04.09.2026 — RONDE ABC, DÉCISION C6 (tranchée sur recommandation) :
   //  « QUE ENGAGE `mat[mi].tag` VIS-À-VIS DU MOIS CLOS ? »
@@ -8130,7 +8130,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     return m&&monatZu[m]?`${monthLabel(m)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`:"";};
   const mutMat=(fn,tagWert)=>{if(!kannMaterial)return;
     if(tagWert!==undefined&&matSperrt(tagWert))return;
-    updateWeek(wi,fn);};
+    updateWeek(weekTag,fn);};
   const scrollDetail=()=>setTimeout(()=>{const el=typeof document!=="undefined"&&document.getElementById("k2-detail");el&&el.scrollIntoView({behavior:"smooth",block:"start"});},70);
   const openKasten=(bi,d)=>{setOpenBi(bi);setKastenTag(Number.isInteger(d)?d:null);scrollDetail();};
   // Une carte existante n'est jamais supprimee implicitement en fermant le
