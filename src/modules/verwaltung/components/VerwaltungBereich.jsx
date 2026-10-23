@@ -19,7 +19,7 @@ import { clean, euro, prozent } from "../../../lib/format.js";
 import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
 import { sGet, ausstehendeSchreibungen } from "../../../lib/storage.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
-import { useVerwaltung } from "../hooks.js"; import { medizinischZugriffMeldung } from "../meldungen.js"; import { werWort } from "../../datencenter/hausWorte.js"; import SchulungOrtFeld from "./SchulungOrtFeld.jsx"; import { avisWeg, AVIS_WEG_TEXT } from "../schulungAvis.js"; import { schulungKonfliktSatz } from "../schulungPose.js";
+import { useVerwaltung } from "../hooks.js"; import { medizinischZugriffMeldung } from "../meldungen.js"; import { werWort } from "../../datencenter/hausWorte.js"; import SchulungOrtFeld from "./SchulungOrtFeld.jsx"; import { avisWeg, AVIS_WEG_TEXT } from "../schulungAvis.js"; import { schulungKonfliktSatz, schulungKonfliktMelden } from "../schulungPose.js";
 // 04.09.2026, ronde 7 — le bouton de retour (motif obligatoire) et la liste
 // des rôles qui l'obtiennent, LUE à côté de la porte qu'elle garde plutôt que
 // recopiée ici (modèle `EINSATZ_FREIGABE_ROLLEN` de la ronde 6).
@@ -1550,7 +1550,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
     // l'utilisateur. Et une écriture RETENUE affichait « entfernt » pour une
     // formation toujours là, avec son coût toujours compté.
     const vorher = stempelNehmen();
-    let weg = false; try { weg = avisWeg(await vw.schulungLoeschen(id, { grund: (a.text || "").trim(), akteur })); } // 23.10 (lot C ①) : le retour de la porte etait JETE. Une formation annulee dont l'avis est tombe laissait l'homme croire qu'il est prevenu.
+    let weg; try { weg = avisWeg(await vw.schulungLoeschen(id, { grund: (a.text || "").trim(), akteur })); } // 23.10 (lot C ①) : le retour de la porte etait JETE. Une formation annulee dont l'avis est tombe laissait l'homme croire qu'il est prevenu.
     catch (e) { toast && toast(tt(e.message), "err"); return; }
     const wort = zurueckgehalten(vorher);
     if (wort) { toast && toast("⛔ " + wort, "err"); return; }
@@ -1718,7 +1718,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
                       okLabel="Wiederherstellen"
                       erfolg="Schulung wiederhergestellt — im Verlauf dokumentiert"
                       toast={toast}
-                      onGrund={async (g) => { if (avisWeg(await vw.schulungWiederherstellen({ id: s.id, grund: g, akteur, drole: rolle }))) toast && toast("⚠ " + tt(AVIS_WEG_TEXT), "warn"); }} /> {/* 23.10 (lot C ①) : `RueckwegKnopf` n'est PAS touche — il est cite 18 fois par ligne et son contrat reste le sien. C'est l'appelant qui dit l'avis tombe ; le composant garde son toast de succes, et les deux s'empilent. */}
+                      onGrund={async (g) => { const zurueck = await vw.schulungWiederherstellen({ id: s.id, grund: g, akteur, drole: rolle }); if (avisWeg(zurueck)) toast && toast("⚠ " + tt(AVIS_WEG_TEXT), "warn"); schulungKonfliktMelden(zurueck, toast); }} /> {/* T6-P (23.10) : le retour re-pose la periode, et la porte en rend les conflits (`konflikte`) — ils etaient JETES. Ils se disent maintenant avec la phrase de la pose (jour, horaire, fonction, chantier, a qui), en `warn` : la Schulung EST revenue, rien n'est bloque ; un plan illisible se dit aussi. 23.10 (lot C ①) : `RueckwegKnopf` n'est PAS touche — il est cite 18 fois par ligne et son contrat reste le sien. C'est l'appelant qui dit l'avis tombe ; le composant garde son toast de succes, et les deux s'empilent. */}
                   </div>
                   <div className="kf-item-z">
                     <span>{tag(s.von)} – {tag(s.bis || s.von)}</span>

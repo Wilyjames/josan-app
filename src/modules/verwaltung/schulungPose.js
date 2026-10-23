@@ -50,6 +50,7 @@ import { tt, ttFor, uebersetzungenLaden } from "../../i18n.js";
 export const KONFLIKT_TEXT = Object.freeze({
   kopf: "Am Schulungstag schon eingeplant",
   rat: "Schicht umplanen oder Schulung verschieben",
+  unbekannt: "Plan nicht lesbar — ob am Schulungstag schon Schichten stehen, ist nicht geprüft", // T6-P : le retour d'une porte dont le plan n'a pas pu être lu
 });
 
 const isoAus = (x) => {
@@ -160,4 +161,40 @@ export async function avisInSeinerSprache(n, sd = null) {
   try { await uebersetzungenLaden(L); } catch { return n; }
   const titel = ttFor(L, n.titel);
   return titel && titel !== n.titel ? { ...n, titel } : n;
+}
+
+// ============================================================
+//  23.10.2026 · SIM5 · T6-P — LE RETOUR DU PAPIERKORB DIT CE QUE LA POSE DIT.
+//
+//  `schulungWiederherstellen` re-pose la période et rend ses `konflikte`
+//  (repository.js:1969) ; l'écran du Papierkorb (VerwaltungBereich.jsx:1721)
+//  ne lisait que l'avis et JETAIT le reste. Ramener une formation sur un jour
+//  où l'homme est déjà posé se faisait donc sans un mot.
+//
+//  · MÊME PHRASE qu'à la pose : `schulungKonfliktSatz`, pas une seconde
+//    rédaction (une seule question, posée une fois — n°275).
+//  · `warn`, jamais `err` : la Schulung EST revenue, la Schicht reste posée,
+//    la personne tranche. Rien n'est bloqué, rien n'est perdu.
+//  · `null` (plan illisible) n'est PAS « aucun conflit » : le contrôle n'a pas
+//    eu lieu, et l'écran le DIT — un contrôle tu serait un refus sans motif.
+//    `[]` et un retour absent n'ont rien à dire.
+//  · Le composant `RueckwegKnopf` n'est pas touché : c'est l'appelant qui
+//    parle, ses toasts s'empilent avec celui du composant (legacy/App.jsx:1210).
+// ============================================================
+
+/** La phrase d'un retour de porte : les conflits nommés, ou l'aveu que le
+ *  plan n'a pas pu être lu. `""` quand il n'y a rien à dire. La phrase de
+ *  l'inconnu est écrite en LITTÉRAL pour que le moissonneur la voie. */
+export function schulungKonfliktHinweis(r, t = tt) {
+  if (!r || typeof r !== "object") return "";
+  if (r.konflikte === null) return t("Plan nicht lesbar — ob am Schulungstag schon Schichten stehen, ist nicht geprüft");
+  return schulungKonfliktSatz(r.konflikte, t);
+}
+
+/** Ce que l'écran fait du retour : un toast `warn` quand il y a quelque chose
+ *  à dire, rien sinon. Sans `toast`, rien ne tombe. */
+export function schulungKonfliktMelden(r, toast, t = tt) {
+  const satz = schulungKonfliktHinweis(r, t);
+  if (satz && typeof toast === "function") toast("⚠ " + satz, "warn");
+  return satz;
 }
