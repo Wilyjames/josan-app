@@ -92,6 +92,21 @@ Le cas ⑧ compte : `kategorienVerlauf` (l.1251) **délègue** à
 l'atteint sans un mot de plus. S'il avait recopié, il y aurait eu deux trous et
 je n'en aurais bouché qu'un.
 
+## La réserve du commit est levée : les voisins sont verts
+
+`a0a535e20` a été poussé en disant que la suite voisine tournait encore et que
+ce qu'elle révélerait serait à moi. Elle est revenue :
+
+```
+ Test Files  285 passed (285)
+      Tests  3333 passed (3333)
+```
+
+`src/modules/lohn` + `src/modules/verwaltung` + `src/modules/durchfuehrung` —
+c'est-à-dire les **consommateurs** de `kategorienAusDaten` **et les deux
+producteurs** du champ. Aucune journée de catégorie ailleurs ne comptait sur les
+8 h que `||` posait.
+
 ## Aucun libellé, donc aucune langue
 
 Le correctif ne pose **aucun texte** : il change un nombre d'heures. Il n'y a

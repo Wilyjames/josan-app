@@ -384,6 +384,7 @@
     "le_1a1": "nachweis.js 1373 -> 1373 ; cite 149 fois par ligne dans docs, dont 20 fois la seule l.211 ; cas ⑩ qui relit les trois lignes les plus citees",
     "aucune_langue": "le correctif change un nombre d'heures, il ne pose aucun texte",
     "note": "acb92faff (le rapport de Lohn) n'est joignable depuis aucune de mes branches : verifie sur la source primaire, et son constat se confirme mot pour mot",
-    "preuves": "fix/STUNDENPROTAG-ZERO.md, evidence/STUNDENPROTAG-ZERO/rouge-et-vert.txt, ROUTAGE.jsonl derniere ligne"
+    "preuves": "fix/STUNDENPROTAG-ZERO.md, evidence/STUNDENPROTAG-ZERO/rouge-et-vert.txt, ROUTAGE.jsonl derniere ligne",
+    "voisins": "suite voisine REVENUE VERTE apres le commit : src/modules/lohn + verwaltung + durchfuehrung = 285 fichiers, 3333 tests, tout vert. Ce sont les CONSOMMATEURS de kategorienAusDaten et les DEUX PRODUCTEURS du champ. La reserve posee dans a0a535e20 est levee : aucune journee de categorie ailleurs ne comptait sur le 8 h que `||` posait."
   }
 }

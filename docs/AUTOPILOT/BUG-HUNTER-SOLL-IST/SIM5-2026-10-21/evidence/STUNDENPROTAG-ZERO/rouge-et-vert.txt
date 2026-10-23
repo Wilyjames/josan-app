@@ -73,3 +73,14 @@ apres
   pas pu lire son rapport, et j'ai verifie la ligne sur la SOURCE PRIMAIRE au lieu
   de reprendre un constat que je ne peux pas relire. Le constat se confirme mot
   pour mot.
+
+## LA RESERVE DU COMMIT a0a535e20 EST LEVEE — la suite voisine est VERTE
+  src/modules/lohn + src/modules/verwaltung + src/modules/durchfuehrung
+  (les CONSOMMATEURS de kategorienAusDaten et les DEUX PRODUCTEURS du champ) :
+
+ Test Files  285 passed (285)
+      Tests  3333 passed (3333)
+
+  Le commit disait : « la suite voisine tournait encore au moment de ce commit
+  [...] si elle revele quoi que ce soit, c'est a moi ». Elle ne revele rien.
+  Aucune journee de categorie ailleurs ne comptait sur le 8 h que `||` posait.
