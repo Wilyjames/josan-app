@@ -4040,3 +4040,11 @@ Chemins : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/ist/paie-uez-a17-c
 résiduel.
 
 **Lohn : créneau rendu.**
+
+## 23.10, 04 h 18 (reel, Berlin, `date`) — POSE FAITE : train 2 (cc61e6dc6, index-6_SYAMZ3.js) sur les DEUX mondes, migration 130000 en production
+
+**Geste (mot de pose de Wilfrid donne d avance, §0 bis 22.10 22 h 43 ; preuves d ecran du train 2 recues du coordinateur, kampagne 9982955d7) :** `npm run deploy:beide` depuis l arbre de pose `Temp/josan-train2` (tete verifiee cc61e6dc6, 0 fichier modifie), par le terminal de Wilfrid : staging repose a l identique (version 6300e421, temoin frais), puis production `josan-app` version 8f29fe42-d02f-4007-ac93-99f694e3f541 (josan-cockpit.de, www.josan-cockpit.de), « Les deux mondes resteront identiques ». Puis migration `20261022130000_cpu_2210_plan_woche_schreiben_schneller.sql` lue dans l arbre de pose et posee en production par le terminal de Wilfrid : AVANT idx 0, fn_cpu2210 0, registre 0 ; APRES idx 1, fn_cpu2210 2, registre 1 ; auto-controles sans levee.
+
+**Sondes apres pose (lecture) :** staging et production servent `index-6_SYAMZ3.js`, 2 045 881 octets, md5 05689dad3178 = build local de cc61e6dc6, CONFORMES tous deux ; sante production auth/rest/db/realtime ACTIVE_HEALTHY ; 2,7 commit/s, 0 rollback/s ; 12 connexions, 0 requete longue. Les deux mondes servent le meme build, posees depuis c2d14e203 → 9fc703d83 → cc61e6dc6.
+
+**Ce que le train 2 met en ligne :** les trois droits de Wilfrid (QM lit Urlaub ; QM → Tankanfragen encore sans la file, O1 train 3 ; Einsatzleiter lit Stammdaten, ecriture refusee, motif muet → O1), le Wochenplan qui ne perd plus une saisie sans un mot, le retour deja decide dit a l Einsatzleitung (banc), les ecritures muettes qui ne tiennent plus leur cle, l ecriture de semaine allegee (plan_woche en une requete, 1 984 ms a l ecran du staging), la serrure reseau des bancs, les artefacts LAUF 4 au niveau des droits. **Restes connus, routes :** refus muet des Stammdaten (O1), file Tank du QM (O1, train 3), RES-MUET a exercer a l ecran (S1-planung, au prochain creneau), ÜZ sans instance (Lohn cree une journee > 8 h), A17 Lohnkosten a 0,00 € sur le staging (Lohn rapproche ; zero reel = bloquant pour le train 3). Les lignes de mesure rejouent leurs chapitres sur la tete posee ; recharger une fois (Service Worker, 4 min).
