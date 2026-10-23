@@ -61,7 +61,8 @@ async function main() {
     r.antr.daria_muster_visible = texteAntr.includes("Daria Muster");
     r.antr.genehmigt_vu = (texteAntr.match(/GENEHMIGT/g) || []).length;
     r.antr.hint_planung_texte = (texteAntr.match(/Bestätigte Krankmeldungen[^\n]*Cockpit gewarnt\.?/) || [null])[0];
-    await c.page.screenshot({ path: join(dir, "antr-depuis-lohn.png"), fullPage: true }).catch(() => {});
+    // 23.10 : fullPage retire (§7, risque de capturer une liste de personnes hors sujets du jeu sur /antr).
+    await c.page.screenshot({ path: join(dir, "antr-depuis-lohn.png"), fullPage: false }).catch(() => {});
     r.antr.refus_lu = await refusGelesen(c.page).catch(() => null);
 
     // ---- 2) /abwesenheiten : l'Übersicht, et son annonce explicite de regle ----
@@ -72,7 +73,8 @@ async function main() {
     r.abwesenheiten.cem_muster_visible = texteAbw.includes("Cem Muster");
     r.abwesenheiten.daria_muster_visible = texteAbw.includes("Daria Muster");
     r.abwesenheiten.hint_regle_lohn_texte = (texteAbw.match(/Genehmigte Urlaube[^\n]*Regeln \(Konditionen\)\.?/) || [null])[0];
-    await c.page.screenshot({ path: join(dir, "abwesenheiten-depuis-lohn.png"), fullPage: true }).catch(() => {});
+    // 23.10 : fullPage retire (§7, risque de capturer une liste de personnes hors sujets du jeu sur /abwesenheiten).
+    await c.page.screenshot({ path: join(dir, "abwesenheiten-depuis-lohn.png"), fullPage: false }).catch(() => {});
     // Lire les deux lignes precises (von/bis/statut) si la table est posee.
     const lignesAbw = await c.page.evaluate(() => {
       const rows = Array.from(document.querySelectorAll("table tbody tr"));
@@ -122,7 +124,8 @@ async function main() {
     r.lohnauto.texte_releve = texteAuto.replace(/\s+/g, " ").trim().slice(0, 2000);
     r.lohnauto.mentionne_urlaub_krank = /Urlaub|Krank/i.test(texteAuto);
     r.lohnauto.mentionne_novembre = /11\.2026|November/i.test(texteAuto);
-    await c.page.screenshot({ path: join(dir, "lohnauto-apres-semis-absences.png"), fullPage: true }).catch(() => {});
+    // 23.10 : fullPage retire (§7, precaution -- /lohnauto peut aussi lister des Mitarbeiter).
+    await c.page.screenshot({ path: join(dir, "lohnauto-apres-semis-absences.png"), fullPage: false }).catch(() => {});
 
     // ---- 5) /lohnmonat : le mois cloturable, selecteur de mois ----
     r.lohnmonat = {};
@@ -132,7 +135,8 @@ async function main() {
     r.lohnmonat.texte_releve = texteMonat.replace(/\s+/g, " ").trim().slice(0, 1500);
     r.lohnmonat.mentionne_novembre = /11\.2026|November/i.test(texteMonat);
     r.lohnmonat.mentionne_m03_m04 = /Cem Muster|Daria Muster/.test(texteMonat);
-    await c.page.screenshot({ path: join(dir, "lohnmonat-apres-semis-absences.png"), fullPage: true }).catch(() => {});
+    // 23.10 : fullPage retire (§7, precaution -- /lohnmonat peut aussi lister des Mitarbeiter).
+    await c.page.screenshot({ path: join(dir, "lohnmonat-apres-semis-absences.png"), fullPage: false }).catch(() => {});
     r.lohnmonat.refus_lu = await refusGelesen(c.page).catch(() => null);
 
     r.ecritures = ecritures;

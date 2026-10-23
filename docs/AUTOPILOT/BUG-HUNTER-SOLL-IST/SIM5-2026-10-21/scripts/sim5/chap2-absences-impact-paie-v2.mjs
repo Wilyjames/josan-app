@@ -116,7 +116,8 @@ async function main() {
       await bloc.scrollIntoViewIfNeeded().catch(() => {});
       const section = c.page.locator("section.sec", { hasText: "ABSENZEN & LOHN" }).first();
       await section.screenshot({ path: join(dir, "absenzen-lohn-matrice.png") }).catch(async () => {
-        await c.page.screenshot({ path: join(dir, "absenzen-lohn-matrice-pleine-page.png"), fullPage: true }).catch(() => {});
+        // 23.10 : fullPage retire du repli (§7, precaution si le locator de section echoue).
+        await c.page.screenshot({ path: join(dir, "absenzen-lohn-matrice-pleine-page.png"), fullPage: false }).catch(() => {});
       });
     }
     r.absenzen_lohn.refus_lu = await refusGelesen(c.page).catch(() => null);
