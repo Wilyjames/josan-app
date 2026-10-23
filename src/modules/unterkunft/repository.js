@@ -1228,7 +1228,7 @@ const _zuordnungen = {
     // Q24 (02.09.2026, agents) — même règle qu'à la création : la somme des
     // parts manuelles de la maison doit faire 100 %, sinon rien ne s'écrit.
     const anteilFehler = anteilSummeFehler(alt, nz);
-    if (anteilFehler) throw new Error(anteilFehler);
+    if (anteilFehler) throw new Error(anteilFehler); for (const m of belegungPatchMonate({ alt: z, neu: nz, patch })) await monatSperrePruefen(m, "Zuordnung ändern"); // VERROU ABSENT 23.10 : ce crayon deplace des nuits donc la cle de repartition du loyer, et ne demandait AUCUN mois — alors que son voisin belegungAendern (l.460) le demande depuis le train 4. Meme geste, meme calcul
     const neu = alt.map((x) => (x.id === id ? nz : x));
     await sSet(UNTERKUNFT_ZUORDNUNG_KEY, { zuordnungen: neu });
     await logEreignis({ domaene: "unterkunft", aktion: "zuordnung_geaendert", akteur, ref: id,

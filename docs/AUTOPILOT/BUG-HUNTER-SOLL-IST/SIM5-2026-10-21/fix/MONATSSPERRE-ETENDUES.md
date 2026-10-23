@@ -535,3 +535,48 @@ ligne, le verrou vient derrière (`numstat 1 1`). Le Gate Sweep donne maintenant
 `vertragWiederOeffnen` demandent désormais le verrou **dans les deux sens**.
 Restent du constat : `zuordnung.aendern`, `vertrag.aendern`, les deux `anlegen`,
 et **`belegen` — en attente de décision**.
+
+---
+
+# PORTE ⑨ — `zuordnungAendern` : le ✎ d'une affectation
+
+**O6 · 23.10.2026, 07 h 30.** Neuvième porte. `numstat 1 1`.
+
+Le crayon de l'affectation maison↔chantier déplace des nuits — donc **la clé de
+répartition du loyer entre les chantiers** — et ne demandait **aucun** verrou,
+alors que son voisin direct `belegungAendern` (l.460) le demande depuis le train
+4 et que je l'ai porté aux étendues à la porte ②. **Deux crayons, le même mois
+clos, deux règles.**
+
+Le calcul est donc **celui de la porte ②** (`belegungPatchMonate`) : un seul
+vocabulaire pour un seul fait, et il connaît déjà les trois mensonges des bornes
+prouvés là-bas.
+
+## Où l'appel se place, et pourquoi là
+
+**Derrière les deux refus que la porte avait déjà** — celui de la **forme**
+(`zuordnungFehler`) et celui de **Q24** (la somme des parts manuelles) — pour que
+chacun nomme **sa** faute avant que le mois parle. La clause ⑦ le fige, et la
+sonde B le prouve : le verrou placé devant, **elle seule** rougit.
+
+La **l.1231** ne porte **aucune** citation (mesuré, chemin compris) ; sa voisine
+l.1230, `const anteilFehler = …`, en porte **deux** et n'a pas bougé. **Aucune
+ligne n'est ajoutée.**
+
+*Au passage : ma première écriture visait l'index 1229 et l'assertion
+d'applicabilité l'a arrêtée net — un décalage d'une ligne, dit par la mesure
+avant d'avoir touché le fichier. C'est exactement pourquoi chaque écriture passe
+par une assertion plutôt que par un `sed`.*
+
+## Les mesures
+
+* **Rouge d'abord** : 4 rouges / 3 verts. La clause ② chiffre le dégât : avant le
+  correctif, `bis` passe à `2026-07-05` — août s'était vidé.
+* **Vert après** : **7/7**.
+* **Deux sondes** : **A** (verrou retiré) → ①②③④ ; **B** (verrou devant la forme
+  et Q24) → **⑦ seule**.
+* **Voisinage** : module — **92 fichiers / 1 185 clauses / 0 rouge** ; les **199
+  bancs hors module** nommant la Zuordnung — **4 089 clauses / 0 rouge**.
+* **Gate Sweep** : `CLOSED MONTH` est **neuf** à la l.1231 (la porte n'en avait
+  **aucun**) ; `DOUBLE CLICK 1227`, `STALE VERSION/CAS 1233`, `IDEMPOTENCE
+  1223`, `AUDIT 1234`, `GOOD ACTOR 1338` inchangés.

@@ -1,0 +1,12 @@
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-9-le-patch-d-une-zuordnung.test.js (7 tests | 4 failed) 9129ms
+     × ① RACCOURCIR : un AOÛT clos refuse le patch, et le refus nomme août 6980ms
+     × ② et RIEN n'est écrit : la borne n'a pas bougé 392ms
+     × ③ ALLONGER : un AOÛT clos refuse — un loyer qui NAÎT dans un mois arrêté le fausse aussi 377ms
+     × ④ DÉPLACER LE DÉBUT : un JUILLET clos refuse quand l'affectation commence plus tard 352ms
+AssertionError: aout se vidait : le patch doit etre refuse: expected null to be truthy
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-9-le-patch-d-une-zuordnung.test.js:94:61
+AssertionError: la borne n'a pas bouge: expected '2026-07-05' to be '2026-09-30' // Object.is equality
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-9-le-patch-d-une-zuordnung.test.js:104:63
+AssertionError: des nuits naissaient en aout : le patch doit etre refuse: expected null to be truthy
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-9-le-patch-d-une-zuordnung.test.js:113:75
+AssertionError: juillet se vidait : le patch doit etre refuse: expected null to be truthy
