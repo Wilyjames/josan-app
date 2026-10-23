@@ -21,9 +21,10 @@
 //   · la PERTE — une facture vraie n'entre pas, ou entre sans sa période,
 //     parce que sa forme de Leistungszeitraum n'est pas reconnue.
 // ============================================================
+import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import * as XLSX from "xlsx";
-import { parseRegister, parseZeitraum, zahlAusZelle } from "../lib/excel.js";
+import { parseRegister, parseZeitraum, zahlAusZelle, zeitraumMeldung } from "../lib/excel.js";
 import { rowAnrs } from "../modules/ln/rechnung.js";
 
 //  La forme du v3 : cinq lignes de KPI, une ligne vide, l'en-tête en ligne 7.
@@ -395,5 +396,94 @@ describe("A18 ⑪ les vingt-cinq formes de période du vrai classeur", () => {
     expect(r.zeitraumNichtGelesen.roh).toBe("28.01.206");
     expect(r.zeitraumNichtGelesen.zelle, "onzième colonne, première ligne de facture").toBe("K8");
     expect(r.zeitraumNichtGelesen.zeile).toBe(8);
+  });
+});
+
+// ============================================================
+//  A18 ⑫ · 23.10.2026 — LES DEUX PERIODES ILLISIBLES N'ARRIVAIENT SOUS
+//  AUCUN OEIL.
+//
+//  ORDRE DE WILFRID DU 23.10, 04 h 43 (CONSIGNES-SIM5.md:273, point (14),
+//  38267cb2f) : « les 27 periodes du Rechnungsausgang ».
+//
+//  MESURE D'ABORD, AVANT DE CONSTRUIRE QUOI QUE CE SOIT. Les 27 CELLULES
+//  restantes du vrai classeur font 25 chaines distinctes (mesure de la
+//  coordination principale, reprise a ABW-RECHNUNGSAUSGANG-V3-IMPORT-01).
+//  Le lecteur unique en lit 23. Les deux qui restent sont les deux fautes
+//  de frappe d'annee — « 28.01.206 » (trois chiffres) et
+//  « 27 -29.03.20226 » (cinq) — et elles sont refusees A DESSEIN : une
+//  annee s'ecrit sur deux ou quatre chiffres, et tronquer « 206 » en 2006
+//  fabriquerait une periode. IL N'Y A DONC RIEN A AJOUTER AU LECTEUR.
+//
+//  CE QUI MANQUE EST AILLEURS, et c'est un vrai defaut : la porte nomme
+//  deja la cellule fautive (`zeitraumNichtGelesen: { zelle, zeile, roh }`,
+//  excel.js:484) et PERSONNE NE LA LIT — un seul endroit l'ecrit, aucun ne
+//  la montre (mesure : une occurrence hors bancs dans tout `src/`). Celui
+//  qui importe le registre apprend donc « 695 Rechnungen » et jamais
+//  « deux periodes non lues, cellule K8 et K14 ». Le drapeau existait pour
+//  qu'on aille corriger la cellule : sans lecteur, il ne sert a rien.
+// ============================================================
+describe("A18 ⑫ la periode illisible arrive sous les yeux de qui peut la corriger", () => {
+  const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+  const EXCEL = readFileSync(new URL("../lib/excel.js", import.meta.url), "utf8");
+  const I18N = readFileSync(new URL("../i18n.auto.js", import.meta.url), "utf8");
+  const PHRASE = "Leistungszeiträume nicht gelesen — bitte in der Datei korrigieren";
+  //  Les deux vraies cellules du classeur, celles que `parseZeitraum` refuse.
+  const lignes = (n) => Array.from({ length: n }, (_, k) => ({
+    zeitraumNichtGelesen: { zelle: "K" + (8 + k), zeile: 8 + k, roh: "28.01.20" + k } }));
+  const DEUX = [{ eingNetto: 1 },
+    { zeitraumNichtGelesen: { zelle: "K8", zeile: 8, roh: "28.01.206" } },
+    { zeitraumNichtGelesen: { zelle: "K14", zeile: 14, roh: "27 -29.03.20226" } }];
+
+  it("rien a dire : le lecteur se TAIT, il n'annonce pas zero probleme", () => {
+    expect(zeitraumMeldung([{ eingNetto: 1 }, { eingNetto: 2 }])).toBe("");
+    expect(zeitraumMeldung([])).toBe("");
+    expect(zeitraumMeldung(null), "un registre absent n'est pas un registre fautif").toBe("");
+  });
+
+  it("la cellule fautive est NOMMEE, pas seulement comptee — avec sa chaine brute", () => {
+    const txt = zeitraumMeldung(DEUX);
+    expect(txt, "le compte").toContain("(2)");
+    expect(txt, "la premiere cellule").toContain("K8");
+    expect(txt, "et ce qu'elle contient vraiment").toContain("28.01.206");
+    expect(txt, "la seconde cellule").toContain("K14");
+    expect(txt).toContain("27 -29.03.20226");
+  });
+
+  it("l'avis ne devient pas une liste illisible : six cellules au plus, le compte reste juste", () => {
+    const txt = zeitraumMeldung(lignes(9));
+    expect(txt, "le compte dit NEUF").toContain("(9)");
+    expect(txt.split("K").length - 1, "mais six cellules nommees").toBe(6);
+  });
+
+  it("la phrase passe par le dictionnaire, elle n'est pas de l'allemand en dur", () => {
+    expect(EXCEL, "tt() au point de la phrase").toContain(`tt("${PHRASE}")`);
+  });
+
+  it("LA COQUE N'A PAS GROSSI D'UNE LIGNE — l'invariant, garde ici", () => {
+    //  POURQUOI CE CAS EXISTE. Ma premiere version de ce correctif INSERAIT
+    //  douze lignes dans `src/legacy/App.jsx` (hunk `@@ -17260,7 +17260,19 @@`),
+    //  le fichier le plus cite par ligne du depot : 28 262 renvois `App.jsx:N`
+    //  dans l'arbre, dont 12 139 APRES 17260 — tous auraient glisse d'un cran,
+    //  en silence. La coordination l'a releve, et elle avait raison : le meme
+    //  jour, je relevais la meme faute chez un autre lot pour deux lignes.
+    //
+    //  Le calcul est donc descendu dans le lecteur unique d'A18
+    //  (`lib/excel.js`, pose APRES sa derniere ligne : derniere citation 484,
+    //  fichier de 523 lignes avant, rien ne bouge), et il ne reste dans la
+    //  coque que l'EXTENSION de deux lignes existantes, sur ces memes lignes.
+    expect(APP.split("\n").length, "le nombre de lignes de App.jsx").toBe(22594);
+    const l = APP.split("\n");
+    expect(l[17256], "17257 — l'import du lecteur, etendu sur place")
+      .toContain('{leseWorkbook,parseRegister,zeitraumMeldung}=await import("../lib/excel.js")');
+    expect(l[17262], "17263 — l'avis, en fin de la ligne du compte des factures")
+      .toMatch(/Rechnungen \(vorher \$\{alt\}\).*\);const zm=zeitraumMeldung\(rows\);if\(zm\)toast\(zm,"warn"\);\}$/);
+    expect(l.filter((x) => x.includes("zeitraumMeldung")).length,
+      "deux lignes touchees dans la coque, pas une de plus").toBe(2);
+  });
+
+  it("le libelle existe dans les cinq langues", () => {
+    const n = [...I18N.matchAll(new RegExp(`"${PHRASE.replace(/[.*+?^${}()|[\]\\—]/g, "\\$&")}"\\s*:`, "g"))].length;
+    expect(n, "fr, en, tr, pl, ro").toBe(5);
   });
 });

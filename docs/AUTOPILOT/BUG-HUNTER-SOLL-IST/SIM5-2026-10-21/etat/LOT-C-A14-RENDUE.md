@@ -538,3 +538,170 @@ en local, et restauré tout sauf la décision. Aucun artefact poussé.
   sinon chaque lot qui ajoute une porte verra une fausse faute sur sa propre
   décision. C'est la troisième fois de la session que ce fichier périmé produit
   un diagnostic faux.
+
+---
+
+## Rendus du lot C le 23.10, avec leurs sha
+
+La coordination relance faute de pouvoir me lire : `send_message` est refusé
+depuis cette session (`elevated_session_untrusted_device`, rien n'est envoyé).
+Le seul canal qui sort d'ici est git, et c'est pourquoi chaque rendu part dans
+un commit dont le sujet commence par `→ COORDINATEUR :`. Un commit ne peut pas
+porter son propre sha : les voici, dans la forme exacte demandée.
+
+| rendu, mot pour mot | sha |
+|---|---|
+| lot C : relecture train 4 — 8 trouvailles | **`6296f85e0`** |
+| lot C : (14) 1:1 rendu | **`f5e46a6c2`** |
+| lot C : relecture Freigabe — 6 trouvailles | **`1bc9b995a`** |
+| lot C : GMSR cross-Baustelle — CONFIRMÉ | **`402043ee0`** |
+| lot C : GMSR propre rendu | **`e372539e7`** |
+| lot C : relecture Schulung — 5 trouvailles | **`62de2be1a`** |
+| lot C : reprise Freigabe relue (①③④ tenus, ⑥ perdu dans le routage) | **`b04488367`** |
+| lot C : Kraftstoff final — 3 trouvailles | **`9ad9c8a3e`** |
+| lot C : ⑥ Kraftstoff — tenu | **`bb21e94f5`** |
+| lot C : relecture MONATSSPERRE ①-⑧ — 4 trouvailles | **`c77233f1d`** |
+| lot C : relecture Schulung reprise — 3 trouvailles | **`26e8f5669`** |
+| lot C : relecture banc 1928 — 2 trouvailles | **`1a58caf9a`** |
+
+Où lire chacun :
+
+- `6296f85e0` → `etat/LOT-C-RELECTURE-TRAIN-4.md` (addendum : O1 `afd66bc1a`,
+  lot A `456df84a0`, lot B `5c5c524c2`) ;
+- `f5e46a6c2` → `fix/A18-27-PERIODES-MESURE.md` §« Reposée en 1:1 » : App.jsx à
+  **22 593** lignes, deux lignes remplacées, zéro insérée, et l'invariant gardé
+  par une clause ;
+- `1bc9b995a` → `etat/LOT-C-RELECTURE-FREIGABE.md` (6 trouvailles sur
+  `1118f8284`) ;
+- `402043ee0` → `fix/ABW-MATERIAL-LAGERABGLEICH-GMSR-CROSS-BAUSTELLE-01.md` :
+  candidat **confirmé**, cause à `material/logic.js:317` (le titre d'un bloc est
+  un titre **par jour**), rouge d'abord 5 clauses sur 8, correction 1:1
+  (2895 lignes avant comme après), 652 bancs rejoués.
+
+`e372539e7` remet à l'état de la base les deux artefacts que le rejeu avait
+réécrits et que mon `git add -A` avait ramassés dans `402043ee0` —
+`docs/AUTOPILOT/VT2609/ORAKEL-2026-11-30.json` (des salaires de novembre) et
+`src/diagnose/seiten-abdeckung.json`. Ce sont des fichiers que des bancs
+régénèrent en tournant (`src/__tests__/seiten-abdeckung.test.js` et le monde
+VT2609) : **ils ne doivent jamais partir dans un `git add -A`**. Les deux bases
+possibles coïncidaient au blob (`d509bfd07` et mon parent `1bc9b995a`), et la
+correction du GMSR n'a pas bougé d'un caractère.
+
+- `62de2be1a` → `etat/LOT-C-RELECTURE-SCHULUNG.md` (5 trouvailles sur le
+  `ba1db7f52` du lot A) ;
+- `b04488367` → `etat/LOT-C-REPRISE-FREIGABE-RELUE.md` : la reprise
+  intermédiaire `5cccb431a` — ①③④ tenus, mais le 1:1 encore faux (62 renvois
+  de `kraftstoff/logic.js` décalés de 4, 521 de `KraftstoffLeitstand.jsx` de +5
+  à +14) et mon ⑥ perdu dans la renumérotation ;
+- `9ad9c8a3e` → `etat/LOT-C-KRAFTSTOFF-FINAL.md` : la pièce **finale**
+  `1083f778c`. **Le 1:1 est tenu cette fois, et complètement** (hunks équilibrés
+  ou en fin de fichier sur les quatre fichiers : 1733→1786, 732→758, 126→126,
+  246→246 — plus une ligne pré-existante ne change de numéro, donc les 1 496 +
+  523 + 62 renvois redeviennent valides et les deux décisions `ancre-a-poser`
+  ne bougent plus). Trois des quatre ancres sont revenues à leur ligne exacte
+  (`verbrauch-schwelle` :89, `reiter-anfragen` :95, `reiter-belege` :97). **La
+  quatrième n'est pas revenue : elle n'existe plus dans le code** — le bloc
+  Schwelle a été réécrit, l'édition du seuil a déménagé vers un nouvel onglet
+  Einstellungen, et la recette d'écran de la porte `verbrauchRegelnSpeichern`
+  garde **deux pas sur quatre** qui désignent des commandes absentes
+  (`kfv-schwelle-feld`, `kraftstoff.verbrauch-schwelle-speichern`) : la porte
+  perd sa preuve d'écran, et les trois bancs de recettes restent verts (29/29)
+  parce qu'ils gardent la forme, pas l'existence. 132 renvois pendent sur
+  `VerbrauchWoche.jsx:96`, dont un dans cette recette, qui ne se régénère pas.
+  Mon ⑥ (la tolérance pendant le chargement, `KraftstoffLeitstand.jsx:110`)
+  **est inchangé pour la deuxième fois** : tombé entre deux numéros, pas jugé.
+
+- `bb21e94f5` → `etat/LOT-C-KRAFTSTOFF-SIXIEME.md` : mon ⑥ relu seul sur
+  `f1323c136` (`schwelleBereit`) — **tenu**. Le trou est bouché à
+  `logic.js:1777`, branché en 1:1 à `KraftstoffLeitstand.jsx:110`
+  (`qRegeln.isSuccess`, un vrai booléen — j'ai exécuté les six valeurs qui
+  auraient rendu le test strict `=== false` inerte) ; une main est exigée
+  pendant le chargement comme sur échec, et la carte le dit en cinq langues
+  (lues dans le dictionnaire à l'exécution). ①③④ réexécutés et tenus, aucun
+  renvoi rendu faux (0 au-delà de la ligne 732 de `LeitstandAnfragen.jsx`, 0
+  dans la fenêtre 1777-1787 de `kraftstoff/logic.js`), 76 fichiers / 861 tests
+  verts. **Une trouvaille** : un seul libellé pour deux états — « Tolérance en
+  cours de chargement » s'affiche aussi quand la lecture a **échoué**, et la
+  maison sait déjà les distinguer un fichier plus loin (`hooks.js:132`).
+
+- `c77233f1d` → `etat/LOT-C-RELECTURE-MONATSSPERRE.md` : relecture **adverse**
+  des huit portes d'O6 (`872506710` … `c2b641be7`). Les trois questions :
+  **(1)** les 18 appels portent un motif nommé, et le refus porte le mois, le
+  motif et `monatGeschlossen` — je l'ai fait tomber ; **(2) trois chemins
+  d'écriture restent ouverts et ne sont dans aucune des huit**, joués avec août
+  clos : `unterkunft.aendern` (loyer d'août 900 → 1 500 €), `unterkunft.loeschen`
+  (la maison part avec toutes ses nuits d'août) et `mitarbeiterEntfernt` (écrit
+  `bis: 2026-08-10`, le geste même de la porte ③) ; **(3)** le 1:1 est tenu là
+  où c'est le plus dur — `repository.js` 2 271 → 2 271, tous hunks équilibrés,
+  2 088 renvois préservés, le calcul sorti dans `monatsTore.js` que personne ne
+  cite — avec **deux renvois périmés** hors MONATSSPERRE
+  (`planFreigabe.js:156`, documentaire). Douze cas exécutés montrent qu'aucune
+  porte ne refuse trop ; 92 fichiers / 1 190 tests verts. Post-scriptum : ma
+  trouvaille ① de Kraftstoff est bouchée (recette `78df4873d`, cinq ancres pour
+  cinq).
+
+- `26e8f5669` → `etat/LOT-C-RELECTURE-SCHULUNG-REPRISE.md` : relecture **adverse**
+  de la reprise du lot A (`06e30e0db`). **Mes quatre points sont tenus** — les
+  quatre appels lisent l'avis en 1:1 (3 113 → 3 113, 1 472 → 1 472,
+  3 900 → 3 900, tous hunks équilibrés), le plat de l'annulation et du retour
+  porte le lieu (exécuté), le lieu se relit dans la cellule de la période, et le
+  lot A a dit lui-même, en tête, que sa garde de date était trop stricte.
+  **Trois trouvailles** : la garde i18n de l'avertissement a disparu avec la
+  centralisation (le littéral n'est plus dans `src/`, et `i18n.coverage` ne
+  moissonne que les `StringLiteral` — les cinq traductions existent encore mais
+  plus rien ne les tient) ; le relâchement du ⑤ est plus large que le défaut
+  signalé (un ancien sans date passe aussi quand le thema, le lieu ou les
+  kosten changent) ; et l'avertissement arrive **avant** le mot de succès sur le
+  retour du Papierkorb, contre le principe écrit deux hunks plus haut.
+  82 fichiers / 1 039 tests verts.
+
+- `1a58caf9a` → `etat/LOT-C-RELECTURE-BANC-1928.md` : relecture **adverse** du
+  banc 1928 durci d'O1 (`79fde490f`, test seul). Méthode : **six mutations
+  réelles de `App.jsx:1928`** dans un arbre extrait, banc relancé à chaque fois,
+  fichier rendu à l'identique (md5). **Sa preuve se reproduit** (mutation A →
+  ⑪ et ⑫ rouges, les douze autres vertes) et ⑪ attrape **trois régressions
+  qu'O1 n'avait pas jouées**, chacune sur son propre fait. **Deux trouvailles** :
+  ⑪ reste **verte** sur une garde vidée de sa force (`…||true` — l'oubli devient
+  inconditionnel, le dommage exact de S1-bureau), le seul rouge venant de
+  l'**ancre littérale** de ⑫ ; et cette même ancre donne un **faux rouge** sur
+  une réécriture strictement équivalente (conjonctions permutées), avec le même
+  motif — le banc ne distingue donc pas une régression d'un reformatage. Remède
+  à portée : qu'⑪ exige la condition **exacte**, et non la présence de chaque
+  terme.
+
+Un rouge traverse ces rejeux sans être le mien et sans être masqué :
+`agenten-11-09-rezepte-dokumentation`, clause X05 d'O4 contre
+`src/modules/dokumentation/repository.js` — antériorité prouvée (identique avec
+mes fichiers remisés de côté). Le module est à O4.
+
+## Ce que la coordination a tranché sur mes relectures, et ce qui m'attend
+
+**Routages.** Train 4 : ⑤ et ⑧ à O1, ①② déjà chez Kraftstoff, ③ à O4, ④ réglé
+par `fe3e2874a`. Freigabe : tout à Kraftstoff — ① une main exigée sans
+estimation, ③ plafond ramené à **+100 %**, ④ comparaison **en centimes**, ⑤ et ⑥
+refaits en 1:1. Schulung : ①②④⑤ au lot A. GMSR : le correctif part au train 4.
+
+**Une règle de maison, tranchée le 23.10 et que je garde pour mes relectures
+suivantes :** une insertion de clés dans `src/i18n.auto.js` est **la pratique
+admise** pour le dictionnaire — c'est la réponse de la coordination à ma
+trouvaille ③ de la Schulung. Je continuerai à **mesurer** les renvois décalés
+quand ils existent (ils restent une dérive documentaire à connaître), mais ce
+n'est pas une trouvaille à porter au compte d'une pièce.
+
+**Les deux reprises que j'attends**, avec ce que je vérifierai :
+
+1. **Kraftstoff, tolérance et Freigabe** — ① une main est-elle exigée quand
+   l'estimation manque, et le dit-on sur la carte ? ③ le plafond est-il à
+   +100 % et le commentaire de `repository.js:1089-1090` (« rien n'est bloqué
+   par lui ») corrigé ? ④ la comparaison est-elle en centimes, et la clause du
+   bord dit-elle ce qu'elle prouve (je rejouerai les 2 000 montants : 799
+   hausses et 707 baisses basculaient) ? ⑥ la tolérance du manager s'applique-
+   t-elle pendant le chargement ? Et le 1:1 : `LeitstandAnfragen.jsx` ne doit
+   plus gagner une ligne (1 448 renvois au-delà de 203), ni `kraftstoff/logic.js`
+   (62), y compris les deux décisions `ancre-a-poser` de
+   `ANKER-LECTEUR-KONTROLLE.json` (l.392 et 395).
+2. **Lot A, Schulung** — ① l'annulation (`:1553`), le retour (`:1721`) et
+   « payé » (`:1683`) lisent-ils enfin `avis`, et en 1:1 ? ② le lieu est-il dans
+   le texte **plat** de l'annulation et du retour (je rejouerai les trois avis) ?
+   ④ le lieu se relit-il dans la liste ? ⑤ le clic « payé » sur un
+   enregistrement sans date est-il traité autrement qu'avec un motif de date ?

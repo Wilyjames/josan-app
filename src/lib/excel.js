@@ -521,3 +521,36 @@ export async function exportBaukastenExcel(data,toast){
     toast&&toast(tt("Excel (Baukasten-Format) erstellt"));
   }catch(err){toast&&toast("Excel-Export fehlgeschlagen: "+(err&&err.message||err),"err");}
 }
+
+// ============================================================
+//  SIM5 · A18 (point (14) de l'ordre du 23.10) — LES PERIODES QUE LA PORTE
+//  N'A PAS SU LIRE SE DISENT, ET ELLES SE DISENT ICI.
+//
+//  `parseZeitraum` refuse A DESSEIN les deux fautes de frappe d'annee du vrai
+//  classeur (« 28.01.206 », trois chiffres ; « 27 -29.03.20226 », cinq) : une
+//  annee s'ecrit sur deux ou quatre chiffres, et tronquer fabriquerait une
+//  periode. La porte nommait deja la cellule fautive (`zeitraumNichtGelesen`,
+//  l.484) et PERSONNE ne la lisait : celui qui importe le registre apprenait
+//  « 695 Rechnungen » et jamais « deux periodes non lues, cellules K8 et K14 ».
+//  Le drapeau existait pour qu'on aille corriger la cellule a la source ; sans
+//  lecteur, il ne servait a rien.
+//
+//  ET CE CALCUL VIT ICI, PAS DANS LA COQUE — lecon payee le 23.10. Ma premiere
+//  version INSERAIT douze lignes dans `src/legacy/App.jsx` (hunk 17260), le
+//  fichier le plus cite par ligne du depot : 12 139 renvois tombent apres cette
+//  ligne et auraient tous glisse d'un cran. « REMPLACER, JAMAIS INSERER » vaut
+//  pour lui plus que pour aucun autre. Le calcul est donc descendu dans le
+//  lecteur unique d'A18, pose APRES la derniere ligne de ce fichier (523 lignes,
+//  derniere citation 484 : rien ne bouge), et la coque ne garde que l'extension
+//  de deux lignes existantes, sur ces memes lignes.
+//
+//  Rend "" quand il n'y a rien a dire : l'ecran se tait alors, au lieu
+//  d'annoncer zero probleme. Et il NOMME la cellule plutot que de la compter —
+//  un compte sans cellule n'est pas corrigeable.
+// ============================================================
+export function zeitraumMeldung(rows,grenze=6){
+  const stumm=(rows||[]).filter(r=>r&&r.zeitraumNichtGelesen);
+  if(!stumm.length)return"";
+  return tt("Leistungszeiträume nicht gelesen — bitte in der Datei korrigieren")
+    +" ("+stumm.length+"): "+stumm.slice(0,grenze)
+      .map(r=>r.zeitraumNichtGelesen.zelle+" „"+r.zeitraumNichtGelesen.roh+"“").join(", ");}
