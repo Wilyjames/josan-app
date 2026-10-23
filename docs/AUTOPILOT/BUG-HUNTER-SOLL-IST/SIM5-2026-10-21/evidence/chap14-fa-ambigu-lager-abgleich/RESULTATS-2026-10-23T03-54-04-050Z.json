@@ -1,0 +1,12 @@
+{
+  "quand": "2026-10-23T03:54:00.946Z",
+  "portee": "lecture seule, aucune écriture, aucun sujet nommé",
+  "navigation": {
+    "ok": true,
+    "grund": "déjà sur /material"
+  },
+  "charge": false,
+  "arret": "BLOCKED_ENV : écran bloqué sur « wird geladen » — créneau rendu sans lecture.",
+  "erreur_fatale": "BLOCKED_ENV : écran bloqué sur « wird geladen » — créneau rendu sans lecture.",
+  "stack": "Error: BLOCKED_ENV : écran bloqué sur « wird geladen » — créneau rendu sans lecture.\n    at main (file:///home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/sim5/chap14-fa-ambigu-lager-abgleich.mjs:59:119)\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:453:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)"
+}

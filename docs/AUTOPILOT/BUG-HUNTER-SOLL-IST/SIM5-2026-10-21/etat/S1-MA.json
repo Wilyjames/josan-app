@@ -312,5 +312,50 @@
     "script_ecrit": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/sim5/creneau-s1ma-tour2-A4-554-S012-S018-S021.mjs -- corrige en cours de passe (scope .fin-form), pret a rejouer tel quel sur M02/M04/M05 ou une semaine future (KW45) si une connexion suivante le permet.",
     "pas_fait_cette_passe": "A19 (emulation mobile) -- explicitement reporte par le coordinateur a apres la pose du train 3. M02/M04/M05 non rejoues (meme resultat KW43 tres probable, root cause deja confirme 2/5, pas juge utile de consommer plus de temps de connexion dessus avant l'echeance).",
     "prochaine_etape": "Ecrire << S1-ma : creneau rendu >> dans COORDINATION.md, commit/push, puis attendre le relais suivant (Lohn, puis LN+Statistik, selon l'ordre connu)."
+  },
+  "PREP_TRAIN3_02H25_UTC_REEL_SCRIPTS_NOTIFY_A19_PRETS": {
+    "quand_reel_utc": "2026-10-23T02:34:42.897Z",
+    "action": "Sans connexion (train 3 pas encore pose). Deux scripts ecrits + un module d aides partage, verifies node --check seulement.",
+    "fichiers": [
+      "scripts/sim5/push-essai-aides.mjs",
+      "scripts/sim5/train3-notify-push-essai.mjs <BUILD_ATTENDU> [compte=p-sim5-m01]",
+      "scripts/sim5/train3-A19-mobile-push.mjs <BUILD_ATTENDU> [compte=p-sim5-m02]"
+    ],
+    "mecanique": "pushProbeSenden/push_probe_anfordern (PAS l edge function notify) -> push-dispatch -> sw.js showNotification -> reg.getNotifications() cote page = preuve de reception reelle, texte tronque a 160 caracteres comme demande.",
+    "A4_554_S021_analyse": "Meme cause racine : aucun MA nomme sur KW43 (semaine reelle courante). KW43 est en octobre (mois clos, regle de la maison) -- une Schicht nommee devrait donc se creer sur KW45, pas KW43. Geste de nomination hors de mon perimetre d ecriture (S1-planung).",
+    "prochain_pas": "A la pose du train 3 : lire le nom du bundle (BUILD_ATTENDU reel), passer les deux scripts avec ce parametre. Rejouer creneau-s1ma-tour2-A4-554-S012-S018-S021.mjs dès qu un des 5 sujets est nomme sur une Schicht KW45 avec sap_nr/share_id/materiel/PSA."
+  },
+  "CRENEAU_DURCHFUEHRUNG_02H55_UTC_REEL_SCRIPT_PRET_SANS_CONNEXION": {
+    "quand_reel_utc": "2026-10-23T02:53:43.897Z",
+    "mandat": "p-sim5-m01 : saisir debut/fin/pause d une Schicht au plan, dans la Durchfuehrung.",
+    "action": "Aucune connexion (attente explicite du tour, consigne de la principale). Script ecrit et verifie node --check seulement.",
+    "fichier": "scripts/sim5/creneau-s1ma-durchfuehrung-zeiterfassung.mjs <BUILD_ATTENDU> [compte=p-sim5-m01]",
+    "obstacles_identifies_au_code_a_confirmer_ecran": [
+      "Aucun ecran self-saisie generique (MaStunden = rapport lecture seule).",
+      "Seul chemin : carte ma-sakra-zeit, conditionnee par sakraHeute (role Sakra + jour EXACTEMENT aujourd hui).",
+      "Aujourd hui = 23.10.2026 = octobre = mois clos -- le script se refuse lui-meme l ecriture ce mois-ci, meme si sakraHeute etait vrai.",
+      "Zeiterfassung.jsx : aucun champ pause (ze-ist-von/ze-ist-bis seulement, istSetzen reporte toujours l ancienne valeur) -- BLANC candidat independant, a confirmer a l ecran."
+    ],
+    "prochain_pas": "Attendre l ouverture explicite du tour par la coordination, puis lancer le script avec le BUILD_ATTENDU reel."
+  },
+  "CRENEAU_DURCHFUEHRUNG_02H58_UTC_REEL_JOUE_AUCUNE_SCHICHT": {
+    "quand_reel_utc": "2026-10-23T02:59:15.859Z",
+    "compte": "p-sim5-m01",
+    "build_servi": "index-6_SYAMZ3.js",
+    "resultat": "Aucune Schicht trouvee (ni ma-plan-naechste ni ma-sakra-zeit) -- dit tel quel, aucune ecriture tentee.",
+    "preuve": "evidence/CRENEAU-S1MA-DURCHFUEHRUNG-p-sim5-m01/mesure-2026-10-23T02-58-39-991Z.json",
+    "prochain_pas": "Attendre que S1-planung nomme M01 (ou un autre des 5) sur une Schicht. Rejouer alors ce meme script -- deux obstacles additionnels resteront probablement : sicht=sakra exige le jour exact + aucun champ pause n existe (a reconfirmer ce jour-la)."
+  },
+  "PREP_TRAIN4_03H40_UTC_REEL_SCRIPT_AVIS_SCHULUNG_PRET": {
+    "quand_reel_utc": "2026-10-23T03:36:31.735Z",
+    "mandat": "Lire, a la pose du train 4, l avis de Schulung recu par p-sim5-m04 (Daria Muster) : dans l app + push, date/lieu/intitule, langue du lecteur, pour inscription/modification/annulation.",
+    "action": "Aucune connexion (preparation seule). Script ecrit, verifie node --check seulement.",
+    "fichier": "scripts/sim5/creneau-s1ma-train4-avis-schulung.mjs <BUILD_ATTENDU> [compte=p-sim5-m04]",
+    "obstacles_identifies_au_code_a_confirmer_ecran": [
+      "Aucun champ lieu/ort dans le formulaire Schulung (VerwaltungBereich.jsx) ni dans la notif (ereignisse.js) -- absent de toute la chaine, pas un oubli du seul avis.",
+      "Aucun geste inscription/modification/annulation cote Mitarbeiter -- seul ecran = registre legal lecture seule (MEINE UNTERWEISUNGEN & SCHULUNGEN, ArbSchG Par.12)."
+    ],
+    "lecture_seule": true,
+    "prochain_pas": "A la pose du train 4, lancer le script avec le BUILD_ATTENDU reel. Si aucune Schulung n existe pour M04, le dire tel quel (pas mon geste de la creer)."
   }
 }

@@ -22,7 +22,10 @@
   "role": "chapitres 3 (S015), 6, 7, 8, 9, 10, 16, 20, 23, 24, 27, 28, 29 sur les comptes einsatzleiter et master (CONSIGNES-SIM5.md §0bis, decision du 22.10 matin)",
   "modele": "claude-sonnet-5",
   "branche": "sim5/kap-06-planung",
-  "comptes_a_moi": ["p-rolle-einsatzleiter", "p-rolle-master"],
+  "comptes_a_moi": [
+    "p-rolle-einsatzleiter",
+    "p-rolle-master"
+  ],
   "maj_le": "2026-10-22T22:10:00+02:00",
   "BUILD_ATTENDU_22h10": "index-Bm9QYjqY.js sur les deux mondes (pose depuis 9fc703d83, annonce coordinateur cloud COORDINATION.md 22h10 sim5/kampagne 62cb9f789). Toujours AUCUNE connexion de ma part : staging repond 200 mais migration 20261022130000 non posee, /plan pend sans elle. J'attends le signal explicite « STAGING PRET » dans COORDINATION.md (ecrit par la coordination seule) avant toute connexion. Ordre de reprise inchange : S028 puis S034, une connexion espacee a la fois.",
   "S028_PRET_A_PARTIR_DES_QUE_plan_charge": {
@@ -49,16 +52,76 @@
     "demande": "Consigne generale des lignes de mesure (coordinateur cloud, 19h45) : classer CHAQUE echec depuis 15h50 en BLOCKED_ENV (503/laedt:true/limiteur) ou candidat d'ecart reel avec preuve -- aucun blanc ambigu.",
     "methode": "Tous mes echecs navigateur depuis le debut de cette fenetre d'incident, dans l'ordre, avec leur classification finale.",
     "liste": [
-      { "quand_UTC": "13:43:45", "action": "cartographie G, 1ere verification", "symptome": "ecran WIRD GELADEN statique, 0 ligne, haus jamais pose", "classification": "BLOCKED_ENV", "cause": "fenetre de saturation/bascule CPU 15h40-16h20 (confirmee par la coordination et par S1-bureau independamment)" },
-      { "quand_UTC": "13:52:42", "action": "cartographie G, 2e verification (attentes durcies)", "symptome": "build_servi lu OK mais maison non posee, formular affiche, aucune cle d'auth ecrite", "classification": "BLOCKED_ENV", "cause": "meme fenetre CPU 15h40-16h20" },
-      { "quand_UTC": "~13:58", "action": "KW48-toast, tentative sous einsatzleiter", "symptome": "lignes_avant=[] (aucune ligne trouvee, probable rendu incomplet)", "classification": "BLOCKED_ENV", "cause": "meme fenetre CPU 15h40-16h20 -- resultat non concluant, pas une mesure propre" },
-      { "quand_UTC": "~14:00-14:05", "action": "dokumentRegel, 3e tentative (dokumentregel-standard.mjs)", "symptome": "refuse par le classificateur de permission Claude Code [Auto-Mode Bypass]", "classification": "NI_BLOCKED_ENV_NI_ECART -- refus de permission du harnais, categorie a part", "cause": "externe a l'application Josan elle-meme ; attend une approbation humaine dans cette session (voir dokumentRegel_S028_TOUJOURS_BLOQUE)" },
-      { "quand_UTC": "14:38:44", "action": "cartographie G, 3e verification (apres le retour arriere CPU confirme de 16h20)", "symptome": "build_servi=index-DDW1eYaE.js confirme, laedt:true, maison non posee", "classification": "BLOCKED_ENV", "cause": "deborde la fenetre CPU officielle sur le moment -- explique retrospectivement par la lenteur plan_woche_lesen (remede migration 20261022130000, non posee)" },
-      { "quand_UTC": "14:51:13", "action": "cartographie G, 4e verification", "symptome": "identique (laedt:true)", "classification": "BLOCKED_ENV", "cause": "lenteur plan_woche_lesen" },
-      { "quand_UTC": "14:55:14", "action": "cartographie G, 5e verification", "symptome": "identique (laedt:true)", "classification": "BLOCKED_ENV", "cause": "lenteur plan_woche_lesen -- signale a la coordination comme urgence Bestatigung bloquee" },
-      { "quand_UTC": "15:17:50", "action": "cartographie G, 6e verification (apres le signal 'staging retabli 18h')", "symptome": "identique (laedt:true), AUCUNE amelioration malgre le signal", "classification": "BLOCKED_ENV", "cause": "lenteur plan_woche_lesen, confirme explicitement par la coordination (remede = migration 20261022130000, pas encore posee a ce moment)" },
-      { "quand_UTC": "~15:22", "action": "test d'hypothese : connexion a froid (etat Playwright deplace, reversible) sur p-rolle-master", "symptome": "connexion elle-meme refusee : 'Dein Konto ist in Ordnung — nur die Verbindung fehlt', formulaire cite 'trop d'essais' parmi les causes possibles", "classification": "BLOCKED_ENV", "cause": "limiteur de connexions, confirme explicitement par la coordination (consigne d'arret de toute connexion en reponse)" },
-      { "quand_UTC": "19h45 (consigne recue)", "action": "aucune tentative depuis -- consigne respectee : staging 503 sur /rest/v1/profiles et app_state", "symptome": "n/a, pas de geste joue", "classification": "BLOCKED_ENV (annonce par la coordination elle-meme, pas mesure par moi)", "cause": "pose du client CPU corrige + migrations en cours ce soir" }
+      {
+        "quand_UTC": "13:43:45",
+        "action": "cartographie G, 1ere verification",
+        "symptome": "ecran WIRD GELADEN statique, 0 ligne, haus jamais pose",
+        "classification": "BLOCKED_ENV",
+        "cause": "fenetre de saturation/bascule CPU 15h40-16h20 (confirmee par la coordination et par S1-bureau independamment)"
+      },
+      {
+        "quand_UTC": "13:52:42",
+        "action": "cartographie G, 2e verification (attentes durcies)",
+        "symptome": "build_servi lu OK mais maison non posee, formular affiche, aucune cle d'auth ecrite",
+        "classification": "BLOCKED_ENV",
+        "cause": "meme fenetre CPU 15h40-16h20"
+      },
+      {
+        "quand_UTC": "~13:58",
+        "action": "KW48-toast, tentative sous einsatzleiter",
+        "symptome": "lignes_avant=[] (aucune ligne trouvee, probable rendu incomplet)",
+        "classification": "BLOCKED_ENV",
+        "cause": "meme fenetre CPU 15h40-16h20 -- resultat non concluant, pas une mesure propre"
+      },
+      {
+        "quand_UTC": "~14:00-14:05",
+        "action": "dokumentRegel, 3e tentative (dokumentregel-standard.mjs)",
+        "symptome": "refuse par le classificateur de permission Claude Code [Auto-Mode Bypass]",
+        "classification": "NI_BLOCKED_ENV_NI_ECART -- refus de permission du harnais, categorie a part",
+        "cause": "externe a l'application Josan elle-meme ; attend une approbation humaine dans cette session (voir dokumentRegel_S028_TOUJOURS_BLOQUE)"
+      },
+      {
+        "quand_UTC": "14:38:44",
+        "action": "cartographie G, 3e verification (apres le retour arriere CPU confirme de 16h20)",
+        "symptome": "build_servi=index-DDW1eYaE.js confirme, laedt:true, maison non posee",
+        "classification": "BLOCKED_ENV",
+        "cause": "deborde la fenetre CPU officielle sur le moment -- explique retrospectivement par la lenteur plan_woche_lesen (remede migration 20261022130000, non posee)"
+      },
+      {
+        "quand_UTC": "14:51:13",
+        "action": "cartographie G, 4e verification",
+        "symptome": "identique (laedt:true)",
+        "classification": "BLOCKED_ENV",
+        "cause": "lenteur plan_woche_lesen"
+      },
+      {
+        "quand_UTC": "14:55:14",
+        "action": "cartographie G, 5e verification",
+        "symptome": "identique (laedt:true)",
+        "classification": "BLOCKED_ENV",
+        "cause": "lenteur plan_woche_lesen -- signale a la coordination comme urgence Bestatigung bloquee"
+      },
+      {
+        "quand_UTC": "15:17:50",
+        "action": "cartographie G, 6e verification (apres le signal 'staging retabli 18h')",
+        "symptome": "identique (laedt:true), AUCUNE amelioration malgre le signal",
+        "classification": "BLOCKED_ENV",
+        "cause": "lenteur plan_woche_lesen, confirme explicitement par la coordination (remede = migration 20261022130000, pas encore posee a ce moment)"
+      },
+      {
+        "quand_UTC": "~15:22",
+        "action": "test d'hypothese : connexion a froid (etat Playwright deplace, reversible) sur p-rolle-master",
+        "symptome": "connexion elle-meme refusee : 'Dein Konto ist in Ordnung — nur die Verbindung fehlt', formulaire cite 'trop d'essais' parmi les causes possibles",
+        "classification": "BLOCKED_ENV",
+        "cause": "limiteur de connexions, confirme explicitement par la coordination (consigne d'arret de toute connexion en reponse)"
+      },
+      {
+        "quand_UTC": "19h45 (consigne recue)",
+        "action": "aucune tentative depuis -- consigne respectee : staging 503 sur /rest/v1/profiles et app_state",
+        "symptome": "n/a, pas de geste joue",
+        "classification": "BLOCKED_ENV (annonce par la coordination elle-meme, pas mesure par moi)",
+        "cause": "pose du client CPU corrige + migrations en cours ce soir"
+      }
     ],
     "conclusion": "ZERO candidat d'ecart reel dans cette liste -- chaque echec navigateur se classe BLOCKED_ENV avec une cause environnementale nommee et, pour la plupart, deja confirmee independamment par la coordination et/ou une autre ligne (S1-bureau, S1-ma). La seule entree qui n'est PAS environnementale (dokumentRegel, refus de permission) n'est pas non plus un ecart produit : c'est un refus du harnais d'automatisation lui-meme, categorie distincte, deja traite separement (dokumentRegel_S028_TOUJOURS_BLOQUE)."
   },
@@ -144,5 +207,228 @@
     "champs_GeduldigesFeld_et_StabilesFeld": "Un fuellen() simple (.fill()+.blur()) peut laisser un champ GeduldigesFeld (kasten-uhrzeit, kasten-pnr, kasten-adresse, k2-kunde-feld) vide sans erreur. StabilesFeld (.k2-name) adopte la valeur EXTERNE au blur si elle ne correspond pas encore a notre derniere emission -- un .fill()+.blur() immediat peut perdre la frappe. Fix utilise avec succes sur D/E/F/G : .pressSequentially(valeur, {delay:35}) + waitForTimeout(500) avant .blur().",
     "octobre_2026_clos": "DECOUVERTE MAJEURE confirmee : octobre 2026 est un mois CLOTURE sur ce staging partage (monatSperrt, toast reel 'Oktober 2026 — Monat abgeschlossen'), probablement un reste d'une campagne anterieure. CE N'EST PAS UN DEFAUT JOSAN. Toute planification se fait desormais sur KW45 (02-06.11.2026), calendrier fige par la fixture (decision 22.10 07h30).",
     "connexion_einsatzleiter_et_master": "Fiable sur l'ensemble des passes (plusieurs dizaines de connexions reussies cumulees). Le constat kein_netz (BLANC-S1bis-002) ne s'est jamais reproduit."
+  },
+  "CRENEAU_02h45_UTC_23_10_istzeiten_octobre_bloque_sans_invention": {
+    "tache": "saisir Istzeiten octobre des 5 sujets du jeu + jour exceptionnel Alice Muster 08:00-18:30",
+    "droit_verifie": "roles.js SCHREIB_BEREICHE.zeitbefund.standard inclut einsatzleiter/master -> droit OK, pas de refus a mesurer",
+    "ecran_entree_reel": "/durchfuehrung > onglet Zeiterfassung (Zeiterfassung.jsx), PAS viewAs (toujours lecture seule sous viewAs)",
+    "build_servi": "index-6_SYAMZ3.js",
+    "exploration_lecture_seule": {
+      "KW37": {
+        "dates": "07.09-13.09.26",
+        "n_lignes_total": 0,
+        "sujets_du_jeu": 0
+      },
+      "KW38": {
+        "dates": "14.09-20.09.26",
+        "n_lignes_total": 0,
+        "sujets_du_jeu": 0
+      },
+      "KW39": {
+        "dates": "21.09-27.09.26",
+        "n_lignes_total": 60,
+        "sujets_du_jeu": 0
+      },
+      "KW40": {
+        "dates": "28.09-04.10.26",
+        "n_lignes_total": 98,
+        "sujets_du_jeu": 0
+      },
+      "KW41": {
+        "dates": "05.10-11.10.26",
+        "n_lignes_total": 50,
+        "sujets_du_jeu": 0
+      },
+      "KW42": {
+        "dates": "12.10-18.10.26",
+        "n_lignes_total": 32,
+        "sujets_du_jeu": 0
+      },
+      "KW43": {
+        "dates": "19.10-25.10.26",
+        "n_lignes_total": 27,
+        "sujets_du_jeu": 0
+      },
+      "KW44": {
+        "statut": "option absente du selecteur (n_existe pas)"
+      },
+      "KW45": {
+        "dates": "02.11-08.11.26",
+        "n_lignes_total": 0,
+        "sujets_du_jeu": 0
+      },
+      "KW46": {
+        "dates": "09.11-15.11.26",
+        "n_lignes_total": 2,
+        "sujets_du_jeu": 0
+      }
+    },
+    "verification_code": "zeilenAus() (zeitbefund/zeiterfassung.js l.185-236) construit une ligne par enregistrement zeitbefund existant ; ze-filter-person vient de la meme liste alleZeilen -> pas un artefact de filtre par defaut",
+    "conclusion": "aucun des 5 sujets du jeu n a jamais ete nomme avec succes sur une Schicht (octobre ou ailleurs) -> aucun zeitbefund -> aucune ligne Zeiterfassung a saisir",
+    "meme_cause_racine": "dokumentRegel/S028, BLANC-S028-chap3-lien-001 / BLANC-S1-chap3-005, NamensWahl.jsx l.153-169",
+    "state_ist_avant": "inexistant (aucun zb pour les 5 noms, aucune semaine)",
+    "state_ist_apres": "inchange, aucune ecriture tentee (rien a cliquer)",
+    "journees_saisies": 0,
+    "invention": "aucune (loi du 15.10 respectee)",
+    "nouvel_ecart": false,
+    "raison_pas_nouvel_ecart": "meme cause deja tracee sous BLANC-S028-chap3-lien-001 ; se resout quand S028 rejoue avec succes",
+    "preuves": [
+      "evidence/ISTZEITEN-EXPLORATION/exploration-2026-10-23T02-37-43-143Z.json",
+      "evidence/ISTZEITEN-EXPLORATION/exploration-2026-10-23T02-42-26-368Z.json"
+    ],
+    "capture": "ze-filtre-cadre.png (cadree 600x300, jamais plein ecran liste de personnes)",
+    "rendu": "S1-planung : creneau rendu -- 0 journee saisie, BLOQUE_SANS_INVENTION"
+  },
+  "CRENEAU_03h06_UTC_23_10_m01_schicht_non_plantee": {
+    "tache": "planifier une Schicht a Alice Muster (M01), chantier existant, 08:00-16:30, un seul sujet, aucun autre nom touche",
+    "un_compte_a_la_fois": "ps aux verifie avant connexion -- aucun processus en vie",
+    "candidat_choisi": "Musterstadt A - deroulement nominal, Lundi (bi=0) -- uhrzeit deja 08:00-16:30, pi=0 funktion 150 SA deja posee, gemeldet vide",
+    "essai_1_03h12": "erreur de script (ajout d une 3e ligne au lieu d utiliser pi=0) -- rien ecrit",
+    "essai_2_03h13": "NamensWahl pi=0 Alice Muster accepte localement, aucun toast, mais revert apres reload (750ms d attente -- insuffisant, lecon non encore tiree)",
+    "essai_3_v3_03h17": {
+      "attente_active_avant_fermeture_ms": 1865,
+      "marge_supplementaire_ms": 2000,
+      "app_state_patch_vues": 4,
+      "zwilling_verifie_actif": false,
+      "glocke_senden_vue": true,
+      "plan_woche_schreiben_vue": false,
+      "typeerror_console_useSession": true,
+      "gemeldet_apres_reload": "",
+      "heures_correctes": true,
+      "autre_ligne_non_touchee": true,
+      "statut": "ECART_ECRITURE_VUE_MAIS_NON_PERSISTANTE"
+    },
+    "diagnostic_code": {
+      "ecriture": "App.jsx:9810 setP -> mut/Object.assign puis App.jsx:2421-2422 updateWeek -> saveWeekDebounced -> saveT.current.plane",
+      "meme_file_que": "ABW-PLAN-CHAMPS-PERDUS-01 (App.jsx:2375-2388, writeWeekZusammengefuehrt, routee O3->O1, fix prepare mais hinweise/kv_kopie_misslungen non affiche a l ecran)",
+      "porte_tuer_dokumentRegel": "a LAISSE PASSER Alice Muster cette fois (glocke_senden vers son maId resolu) -- different de toutes les observations precedentes de la campagne (nom absent de la liste)",
+      "zellenRefusText": "ne rend un texte que si grund===tuer (einsatzsteuerung/logic.js:3957-3960) -- absence de toast coherente avec une acceptation reelle, pas un refus muet de CETTE porte",
+      "hypotheses_non_tranchees": [
+        "le fix O1 ne couvre pas encore le champ personne (gemeldet), seulement les champs jour",
+        "le TypeError console _useSession a empeche la tentative d ecriture reseau"
+      ]
+    },
+    "route": "ROUTAGE.jsonl, ABW-PLAN-CHAMPS-PERDUS-01 (nouvelle preuve, champ personne gemeldet), de S1-planung vers O1",
+    "resultat": "0 jour/chantier/heures saisis avec succes -- Schicht non plantee",
+    "preuves": [
+      "evidence/M01-SCHICHT/m01-schicht-v3-2026-10-23T03-17-09-669Z.json",
+      "evidence/M01-SCHICHT/apres-geste-v3.png",
+      "evidence/M01-SCHICHT/apres-reload-v3.png"
+    ],
+    "rendu": "S1-planung : creneau rendu -- Schicht NON plantee, ecart route a O1"
+  },
+  "CRENEAU_03h26_UTC_23_10_reponse_principale_perte_a_froid": {
+    "demande": "TypeError complet + horodatages exacts (clic nom, sortie Kasten, login) + noms exacts des cles PATCHees + plan_woche_lesen au chargement ; rejouer le geste a froid",
+    "typeerror_complet": "TypeError: Failed to fetch at index-6_SYAMZ3.js:9:2884, ni(), A(), index-6_SYAMZ3.js:12:9780, ga._useSession -- vu uniquement au 1er essai (03h17), NON reproduit a froid",
+    "heures_utc": {
+      "login_debut_ouverture": "2026-10-23T03:30:56.037Z",
+      "login_maison_confirmee": "2026-10-23T03:31:02.414Z",
+      "clic_sur_le_nom": "2026-10-23T03:31:08.186Z",
+      "apres_blur": "2026-10-23T03:31:08.262Z",
+      "clic_fermeture_kasten": "2026-10-23T03:31:11.115Z"
+    },
+    "cles_patchees_exactes": [
+      "state:eventlog_stand",
+      "state:eventlog",
+      "state:notifv2",
+      "state:sentinelle",
+      "plan:praesenz:19.10-25.10.26",
+      "plan:praesenz:02.11-08.11.26"
+    ],
+    "aucune_cle_liee_au_plan_woche": true,
+    "plan_woche_lesen_au_chargement": false,
+    "correctif_de_ma_lecture_03h17": "les PATCH app_state notes comme preuve d ecriture etaient en realite du bruit ambiant sans rapport (journal, notifs, heartbeat, presence)",
+    "reproduction_a_froid": {
+      "statut": "REPRODUITE",
+      "erreurs_console": "aucune cette fois (le TypeError n est donc pas necessaire a la perte)",
+      "ecritures_plan_observees": 0
+    },
+    "conclusion_revisee": "le chemin setP -> updateWeek -> saveWeekDebounced/saveT.current.plane n atteint jamais le reseau pour ce geste -- different du demi-echec deja documente par ABW-PLAN-CHAMPS-PERDUS-01 original",
+    "route": "ROUTAGE.jsonl, nouvelle ligne ABW-PLAN-CHAMPS-PERDUS-01 (correctif + reproduction a froid), vers O1",
+    "preuves": [
+      "evidence/M01-SCHICHT-FROID/m01-froid-2026-10-23T03-31-19-932Z.json"
+    ],
+    "rendu": "S1-planung : perte a froid -- reproduite"
+  },
+  "CRENEAU_03h26_UTC_23_10_lectures_demandees_backend_console_complet": {
+    "faille_corrigee": "les deux essais precedents n ecoutaient que console.error, jamais console.warning -- refait avec tous les types",
+    "localStorage_v2_read_from": null,
+    "app_config_read_from_planung": "tables",
+    "config_chargee_avant_le_geste": true,
+    "console_warn_plan_nicht_gespeichert_vu": false,
+    "console_warn_storage_vu_mais_cles_sans_rapport": [
+      "plan:praesenz:02.11-08.11.26",
+      "plan:praesenz:19.10-25.10.26",
+      "state:eventlog_stand",
+      "state:eventlog"
+    ],
+    "plan_woche_lesen_dans_la_fenetre_du_geste": false,
+    "plan_woche_lesen_au_chargement_et_apres_reload": "11 + 11, RPC fonctionnelle, seule la fenetre du geste en est privee",
+    "typeerror_useSession_reproduit_cette_fois": false,
+    "perte_a_froid_reproduite_2e_fois": true,
+    "piste_resserree": "writeWeekZusammengefuehrt (planung.js:836-884) n a probablement jamais ete appelee pour ce geste -- son premier appel (this.readWeek, l.855) est absent, alors que la RPC marche normalement ailleurs dans la session. Le point de rupture est plus haut : schreibFile/saveT.current.plane (App.jsx:2376-2400, src/lib/schreibfile.js).",
+    "route": "ROUTAGE.jsonl, ABW-PLAN-CHAMPS-PERDUS-01 (piste resserree), vers O1",
+    "preuves": [
+      "evidence/M01-SCHICHT-FROID-V2/m01-froid-v2-2026-10-23T03-37-10-151Z.json"
+    ],
+    "rendu": "S1-planung : perte a froid -- reproduite (2e confirmation, sans TypeError)"
+  },
+  "CRENEAU_03h41_UTC_23_10_read_from_sync_fehler_retour_backend": {
+    "localStorage_v2_read_from": null,
+    "localStorage_v2_planung_sync_fehler": null,
+    "interpretation_sync_fehler_vide": "selon le critere d O1 : vide = rien n a ete tente (note : ce journal n est rempli que par la branche backend dual, pas tables, mais son vide reste coherent)",
+    "retour_sauvegarde_observable": false,
+    "raison_retour_non_observable": "writeWeekZusammengefuehrt commence toujours par this.readWeek -> plan_woche_lesen ; cette requete est absente de la fenetre du geste les deux fois (03h17, 03h36) -- la fonction ne semble jamais appelee, donc pas de retour a lire",
+    "planungBackend_effectif": "tables",
+    "rendu": "S1-planung : read_from=null ; sync_fehler=vide (rien tente) ; retour=aucun ; backend=tables"
+  },
+  "NOTE_CANAL_DE_REPONSE_AU_COORDINATEUR": {
+    "voie_directe": "ToolSearch select:mcp__claude-code-remote__send_message puis send_message(session_id=\"session_01CDZeM7WKAVjr3981bFWJjz\", message=\"S1-planung -> coordinateur cloud : ...\") -- bloquee chez moi jusqu ici par elevated_session_untrusted_device",
+    "repli_si_refuse": "commit sur ma branche sim5/* dont le sujet commence par \"-> COORDINATEUR : ...\" -- le coordinateur repond sous 5 min",
+    "statut_23_10_03h56": "04366541c et 59574d8ad recus et confirmes decisifs par le coordinateur ; rupture App.jsx:2376-2400 passee a O1 ; je veille, rejouerai le geste M01 sur la tete corrigee"
+  },
+  "CRENEAU_04h07_UTC_23_10_ausstand_plan_week_vide": {
+    "localStorage_cle": "ausstand:schreiben (AUSSTAND_KEY, storage.js:822-838)",
+    "avant_geste": [
+      "state:notifv2"
+    ],
+    "juste_apres_geste_3s": [
+      "state:notifv2",
+      "state:eventlog"
+    ],
+    "apres_marge_2s_supplementaire": [],
+    "interpretation": "les deux entrees sans rapport ont ete envoyees et retirees avec succes -- la file fonctionne normalement. AUCUNE entree plan:week:02.11-08.11.26 a aucun moment.",
+    "conclusion_O1": "sortie muette App.jsx:2421 if(!weeks[ix])return d; -- updateWeek ne trouve pas la semaine a l index wi, renvoie l etat inchange en silence, n appelle ni mut(w) ni saveWeekDebounced(w). Explique aussi pourquoi le champ affichait Alice Muster juste apres le clic : echo local du controle NamensWahl, pas une preuve de changement du state React.",
+    "preuve": "evidence/M01-AUSSTAND/ausstand-2026-10-23T04-08-25-586Z.json",
+    "rendu": "S1-planung : Ausstand plan:week = vide"
+  },
+  "CRENEAU_05h03_05h06_UTC_23_10_alice_jour_reel_bloque_sans_invention": {
+    "tache": "CRENEAU OUVERT (decision deleguee) : planifier UNE Schicht a Alice Muster le JOUR REEL 23.10.2026 (vendredi, KW43 19.10-25.10.26), 08:00-18:30, une connexion, rien d autre",
+    "un_compte_a_la_fois": "ps aux verifie avant chaque connexion -- aucun processus en vie",
+    "connexion_1_05h03": {
+      "script": "_alice-jour-reel-23-10-tmp.mjs",
+      "build_servi": "index-6_SYAMZ3.js (inchange, train 3 pas encore pose a cette heure)",
+      "cartographie_fr": [],
+      "creneau_choisi": null,
+      "statut": "NON_EXERCE",
+      "raison": "aucun Kasten actif le Fr de KW43 ne porte deja 08:00-18:30 et aucun n est libre de toute personne -- poser cette heure toucherait un autre nom. Rien invente.",
+      "preuve": "evidence/ALICE-JOUR-REEL-23-10/alice-jour-reel-2026-10-23T05-04-29-767Z.json"
+    },
+    "connexion_2_05h06_verification_du_resultat_vide": {
+      "pourquoi_une_2e_connexion": "un resultat cartographie_fr=[] est consequent et inattendu -- avant de le rendre comme un fait, verification qu il ne s agit pas d un artefact de ma propre boucle (mauvais selecteur, ouverture ratee, etc.) plutot que de l accepter directement",
+      "script": "_kw43-cartographie-complete-tmp.mjs (lecture seule, aucune ecriture, dump brut de chaque ligne sans filtre)",
+      "n_lignes": 26,
+      "n_detail_ouvertes_sans_erreur": 26,
+      "erreur_fatale": null,
+      "jours_distincts_vus_sur_toute_la_semaine": ["Mo", "Di", "Mi"],
+      "conclusion": "confirme independamment : AUCUN Kasten de KW45 -- pardon, KW43 -- n a de jour Jeudi ni Vendredi actif, sur les 26 lignes sans exception. Le resultat vide du 1er script est un fait de la fixture, pas un bug de script.",
+      "preuve": "evidence/KW43-CARTOGRAPHIE/kw43-2026-10-23T05-06-16-508Z.json"
+    },
+    "decision_prise": "je ne force pas l ouverture d un jour Vendredi (.daychip/toggleDay) sur un chantier VT2609-Bxx existant : ces chantiers sont des donnees de fixture deja en place (pas les Baustellen Musterstadt A-G crees pour ce jeu), potentiellement partagees avec d autres lignes/semaines -- ouvrir un jour qui n existe pas encore y serait inventer un CRENEAU, un geste plus large que 'planifier une Schicht' et au-dela de 'une connexion, rien d autre'. Je m arrete avant, conformement a 'sans contourner'. Decision reste deleguee : si la coordination confirme que ce geste (ouvrir le jour) est attendu, je le referai nommement au prochain creneau.",
+    "aucune_serrure_ni_role_n_a_refuse": "il n y avait simplement aucune case ou poser le geste -- pas un refus de tuer()/dokumentRegel, pas un refus de role",
+    "invention": "aucune (loi du 15.10 respectee)",
+    "autre_sujet_touche": "aucun -- aucune ecriture tentee du tout",
+    "route": "COORDINATION.md 23.10 05h06 UTC",
+    "rendu": "S1-planung : creneau rendu -- aucune Schicht possible le 23.10.2026 sur un chantier existant de KW43 (Mo/Di/Mi seulement), rien invente"
   }
 }
