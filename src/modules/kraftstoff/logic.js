@@ -14,6 +14,7 @@ import { darfSchreiben, istProfil } from "../../lib/roles.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
 import { belegverlustPruefung } from "./plausibilitaet.js";
+import { doppelBelege } from "./doppelbeleg.js";
 // 24.09.2026 · n°453 — `berlinDatum` : la relance dit le JOUR du fait, jamais
 // son âge. Voir le pavé devant `tankbelegMahnungen`.
 import { berlinDatum, berlinTag } from "../../lib/dates.js";
@@ -887,6 +888,22 @@ export function ocrLuecken(beleg) {
     .filter((t) => t && Array.isArray(t.betraege) && t.betraege.length > 1)
     .map((t) => ({ datei: t.datei || "", seite: t.seite == null ? null : t.seite, betraege: t.betraege }));
   return { dateien, mehrfach };
+}
+
+/** Ordre de Wilfrid, 23.10 (§0 bis point 7, A2) : « si un tankbeleg est
+ *  doppel ca doit signaler ». `doppelBelege` (doppelbeleg.js) juge déjà DEUX
+ *  Belege donnés — AUCUNE autorité neuve ici, cette fonction rassemble
+ *  seulement les AUTRES Belege RÉELS à lui présenter : toute Anfrage de
+ *  `anfragen` qui porte un Beleg, hors le Beleg lui-même (même id exclu,
+ *  même s'il apparaît plusieurs fois — une carte ne se double jamais
+ *  elle-même). Les plus sûrs d'abord (même tri que `doppelBelege`), pour
+ *  que l'écran qui n'en montre qu'un montre le bon. */
+export function doppelbelegSignale(beleg, anfragen) {
+  if (!beleg) return [];
+  const andere = (anfragen || [])
+    .map((a) => a && a.beleg)
+    .filter((b) => b && b.id !== beleg.id);
+  return doppelBelege(beleg, andere);
 }
 
 /** Saldi par Mitarbeiter (dérivés des bewegungen — jamais stockés) +
