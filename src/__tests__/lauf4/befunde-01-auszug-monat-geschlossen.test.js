@@ -277,22 +277,39 @@ describe("③ Le Gate Sweep affiche CLOSED MONTH vert sur une preuve qui n'est p
     expect(p.beleg).toContain("await monatSperrePruefen");
   });
 
-  it("L'EMPREINTE : UNE porte sur quarante-trois reste verte sur la DÉFINITION", () => {
+  it("L'EMPREINTE : AUCUNE porte sur quarante-trois n'est plus verte sur la DÉFINITION", () => {
     const uk = SWEEP.tore.filter((t) => t.datei === "src/modules/unterkunft/repository.js");
     // 12.10 : quarante-trois depuis que « unterkunft.problemMelden » est entrée
     // au registre (constat K5). 18.10 : freigeben a QUITTÉ cette liste par sa
-    // réparation (le vert se prouve sur l'appel dans son corps). Le mécanisme
-    // du faux vert — repli sur la définition quand l'appel manque — reste
-    // VIVANT sur mitarbeiterEntfernt, et cette clause le tient nommé : le jour
-    // où le balayage cesse de peindre vert sans appel, elle tombera ici.
+    // réparation (le vert se prouve sur l'appel dans son corps).
+    // 23.10 · train 5, porte ⑯ (MONATSSPERRE-ETENDUES, décision (c) du GEL) :
+    // mitarbeiterEntfernt la quitte à son tour, PAR RÉPARATION, pas parce que
+    // le balayage aurait changé — l'appel `monatSperrePruefen(m, "Auszug")`
+    // manquait dans son corps, il y est (banc
+    // src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-16-mitarbeiter-entfernt.test.js).
+    // Le mécanisme du faux vert (repli sur la définition quand l'appel manque)
+    // n'a donc plus d'instance vivante dans ce fichier : la liste est VIDE, et
+    // une porte qui y reviendrait (vert sans appel) fait rougir cette clause.
     expect(uk).toHaveLength(43);
+    const q = REPO_SRC.split("\n");
+    const defZeile = q.findIndex((z) => z.startsWith("async function monatSperrePruefen(")) + 1;
+    expect(defZeile, "la définition du verrou a disparu de la source").toBeGreaterThan(0);
     const surDieDefinition = uk.filter((t) => {
       const c = t.kontrollen["CLOSED MONTH"];
-      return c && c.stand === "gruen" && c.zeile === 56;
+      return c && c.stand === "gruen" && c.zeile === defZeile;
     }).map((t) => t.porte).sort();
-    expect(surDieDefinition).toEqual([
-      "unterkunftRepository.mitarbeiterEntfernt",
-    ]);
-    // Les quarante et une autres sont jugées sur un appel ou déclarées « ohne ».
+    expect(surDieDefinition).toEqual([]);
+    // Et l'ancienne instance se prouve désormais sur SON appel, dans SON
+    // corps — positions dérivées du contenu, comme pour freigeben plus haut.
+    const me = uk.find((t) => t.porte === "unterkunftRepository.mitarbeiterEntfernt");
+    expect(me, "mitarbeiterEntfernt a quitté le registre").toBeTruthy();
+    const porteZeile = q.findIndex((z) => z.includes("async mitarbeiterEntfernt(maId, akteur = null, stichtag = null)")) + 1;
+    expect(porteZeile, "la porte mitarbeiterEntfernt a disparu de la source").toBeGreaterThan(0);
+    expect(me.zeile).toBe(porteZeile);
+    const appelZeile = q.findIndex((z, i) => i + 1 > porteZeile && z.includes('await monatSperrePruefen(m, "Auszug")')) + 1;
+    expect(appelZeile, "l appel du garde a disparu du corps de mitarbeiterEntfernt").toBeGreaterThan(porteZeile);
+    expect(me.kontrollen["CLOSED MONTH"].stand).toBe("gruen");
+    expect(me.kontrollen["CLOSED MONTH"].zeile).toBe(appelZeile);
+    // Les quarante-trois sont jugées sur un appel ou déclarées « ohne ».
   });
 });
