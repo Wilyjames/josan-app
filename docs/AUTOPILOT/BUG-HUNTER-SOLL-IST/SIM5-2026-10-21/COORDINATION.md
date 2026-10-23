@@ -5841,6 +5841,133 @@ Schicht possible le 23.10.2026 sur un chantier existant de KW43 (Mo/
 Di/Mi seulement) ; rien inventé ; décision d'ouvrir un jour laissée à
 la coordination.**
 
+## 23.10, 05 h 16 UTC (réel) — S1-bureau : relecture 1928 — 1 trouvaille (lecture seule, sim5/korrektur-o1, non fusionnée)
+
+**Mandat reçu** : relecture adverse de `8494f64afb` (App.jsx:1928) — « un
+refus qui n'est pas une collision est-il dit, jamais avalé ? ». Lecture
+seule, aucune connexion, aucune écriture sur `App.jsx` (branche d'O1, pas la
+mienne).
+
+**Lu, dans l'ordre** : le message du commit en entier ; le diff (`App.jsx`
+2 lignes, import + branche) ; `src/lib/storage.js` (`istVerweigert`,
+`istKollision`) ; `src/lib/projektionen.js` (`PROJEKTIONEN`,
+`istProjektion`) ; le banc ajouté par le commit
+(`sim5-o1-der-spiegel-der-nur-bei-kollision-sprach.test.js`, 10 clauses ⓿
+à ⑩) en entier.
+
+**Réponse à la question posée : OUI, pour le code tel qu'il est écrit
+aujourd'hui.** La branche non-collision toaste désormais
+(`kollisionsMeldung`, pas de phrase neuve) et, pour un refus DÉFINITIF
+(`istVerweigert(e)`, jamais un code HTTP recopié), lâche la garde anti-écho
+et relit la clé (`schreibMarkeVergessen`+`frischLesen.current`) — exactement
+le même geste que le chemin collision (n°460). Les deux seuls silences
+restants (`state:conf`/`state:fuelwk`, et `e.bereitsGemeldet`) sont
+DOCUMENTÉS, VOULUS, et déjà couverts par le banc (⓿bis/②/④/⑤) — je ne les
+recompte pas comme des trouvailles.
+
+**La trouvaille (1)** : le banc qui prouve ⑨/⑩ est **purement textuel**. Il
+extrait la branche comme une CHAÎNE DE CARACTÈRES
+(`brancheNichtKollision()`, borné sur deux accolades) et teste des
+`.toContain(...)` sur cette chaîne — jamais un appel réel de
+`spiegelSchreiben` avec une erreur simulée, jamais une vérification de
+l'ORDRE ou du GARDE-FOU réel. Concrètement : `expect(b).toContain("schreibMarkeVergessen(key)")`
+et `expect(b).toContain("istVerweigert(e)")` passent tous les deux dès que
+ces deux sous-chaînes apparaissent QUELQUE PART dans la branche extraite —
+pas forcément que la première est conditionnée par la seconde. Un refactor
+futur qui sortirait `schreibMarkeVergessen(key);frischLesen.current({key})`
+de son `if(...&&istVerweigert(e))` pour le rendre INCONDITIONNEL (donc
+déclenché aussi sur un tunnel 429/408/500 — exactement ce que le commit dit
+vouloir éviter : « reprendre la valeur du magasin effacerait de l'écran une
+saisie qui n'est PAS perdue ») passerait ce banc sans qu'aucune clause ne
+bouge, tant que les deux sous-chaînes restent présentes ailleurs dans la
+branche. Le code actuel est correct (vérifié ligne à ligne) ; c'est la
+PREUVE qui ne verrouille pas le comportement, seulement le texte.
+
+**Pas retenu comme trouvaille** (évalué puis écarté) : (i) le chemin
+projection reste muet aussi sur un refus non-collision de sa propre
+réécriture (`projektionStillNeuLegen`) — mais `PROJEKTIONEN` ne porte par
+construction aucune saisie, et la clause ⓿bis du banc dit explicitement que
+c'est la règle, pas un oubli ; (ii) une course entre la relecture ciblée et
+une saisie plus récente sur la même clé — le même geste existe déjà sans
+changement depuis n°460 (chemin collision), donc n'est pas un risque
+introduit par ce commit.
+
+**S1-bureau : relecture 1928 — 1 trouvaille** (méthodologique/couverture de
+banc, pas un bug du comportement livré).
+
+## 23.10, 05 h 20 UTC (réel) — S1-bureau : relecture adresses — 1 trouvaille (lecture seule, sim5/korrektur-o1, non fusionnée)
+
+**Mandat reçu** : relecture adverse de `efddc1ea9d` (`src/modules/schale/startadressen.js`
++ App.jsx:11321, la fenêtre « Startadressen · Baustellen-Adressen ») —
+même fenêtre, même geste : attend-il le verdict, mutation par id sur
+lecture fraîche, dialogue qui reste ouvert sur refus ? Lecture seule,
+aucune connexion, aucune écriture sur App.jsx (branche d'O1).
+
+**Lu, dans l'ordre** : le message du commit en entier ; le diff
+(`App.jsx` 8 lignes, + `startadressen.js` neuf) ; `mutiereStammdaten`
+(App.jsx:2453-2472, la file CAS/n°460 sur `app:stammdaten`) ; le `mut`
+de PlanEdit (App.jsx:8074, `updateWeek(weekTag,fn)`, fire-and-forget,
+`saveWeekDebounced`) ; le banc ajouté
+(`sim5-o1-die-adresse-die-ihr-verdikt-nicht-abwartete.test.js`, 9
+clauses, en entier).
+
+**Pour la moitié Mitarbeiter (Stammdaten), OUI** : `onSpeichern` est
+`async`, attend `mutiereStammdaten(...)` AVANT de fermer et d'annoncer,
+sort sans fermer sur un refus (motif dit par la doctrine de la maison,
+`bereitsGemeldet` respecté), et la mutation est posée par ID sur une
+lecture serveur fraîche — exactement ce que le mandat demande, et le
+banc le prouve par comparaison d'index (clauses ①②④⑤⑥).
+
+**La trouvaille (1), sur la moitié Baustellen (chantiers), dans LE MÊME
+geste, LE MÊME dialogue, LE MÊME message vert** : les adresses de
+chantier (`biOffen`) partent toujours par `mut(w=>{for(const k of
+biOffen)w.blocks[+k].addr=clean(bauWerte[k]);})` — `mut` (App.jsx:8074)
+appelle `updateWeek(weekTag,fn)`, qui écrit en local puis
+`saveWeekDebounced` : AUCUNE promesse, AUCUN `await`, AUCUN verdict. Le
+code ferme le dialogue (`setAdrOffen(false)`) et annonce le succès
+(`${nMa} Startadressen · ${biOffen.length} Baustellen-Adressen`, "ok")
+IMMÉDIATEMENT après avoir posé ce geste — sans attendre sa réponse. Deux
+symptômes concrets, tous deux nommés dans le PRÉAMBULE même du banc
+ajouté par ce commit comme LE défaut qu'il corrige (« le succès ne
+s'annonce pas après le verdict, il s'annonce à la place » / « le geste
+reposait la liste telle qu'elle était avant ») :
+  - **Un seul chantier rempli, aucun Mitarbeiter rempli (`nMa===0`)** :
+    le bloc `mutiereStammdaten` n'est même pas tenté, et la TOTALITÉ de
+    l'écriture de cette soumission passe par le chemin non-attendu —
+    le dialogue ferme et annonce "0 Startadressen · 1
+    Baustellen-Adressen" en vert avant toute réponse du serveur ; si ce
+    geste est refusé plus tard (CAS, droit, etc.), personne ne le voit
+    — exactement le défaut n°1 du commit, non corrigé pour ce champ.
+  - **Les deux remplis** : après un verdict Mitarbeiter RÉELLEMENT
+    vérifié, le même toast annonce AUSSI le compte chantiers comme si
+    son écriture était également vérifiée — elle ne l'est pas. Le
+    message ne distingue pas un chiffre certifié d'un chiffre supposé.
+  - (Plus mineur, même racine) : `mut`/`updateWeek` mute `weeks[ix]`
+    tel qu'il est dans l'état client courant, pas une lecture fraîche
+    du serveur — le même risque de second défaut (une modification
+    concurrente sur `week.blocks[k]` pourrait être écrasée) que celui
+    corrigé pour la liste Mitarbeiter, mais sur un champ unique indexé,
+    donc une portée plus étroite.
+
+La clause ⑧ du banc ajouté vérifie seulement que ce geste chantier
+« garde sa voix » (n'a pas été cassé/supprimé par le refactor) et cite
+littéralement `mut(w=>` et `updateWeek(weekTag,fn)` — elle ne vérifie
+PAS qu'il attend un verdict, et le commit ne le mentionne nulle part
+comme écarté exprès (contrairement aux deux silences volontaires de
+8494f64afb, documentés et testés comme tels). Aucune trace que ce point
+ait été vu et jugé hors-périmètre : c'est une lacune, pas un choix.
+
+**S1-bureau : relecture adresses — 1 trouvaille** (comportement livré,
+pas seulement le banc — la fenêtre peut encore fermer et annoncer un
+succès avant la réponse du serveur, pour la moitié chantiers du même
+geste).
+
+## 23.10, 05 h 30 UTC — coordinateur cloud : 17 captures plein page RETIRÉES de la tête de sim5/kampagne (§7)
+
+Balayage de Lohn (`a705e4fb1`, ist/balayage-captures-personnes-lohn.json), relu par moi sur pièces : Wochenplan et écran « Anträge » en pleine page portant des noms HORS des cinq sujets du jeu, et pour « Anträge » des Krankmeldungen nominatives datées. Retirés de la tête (`git rm`) : `chap6-7-25-creneau-chefin/s028-plan.png`, `S027-bis-KW45/ECHEC-A-j0..j4-apres-clic.png`, `chap8-s037-s039-s041/antr-avant-reload.png`, `antr-apres-reload.png`, `chap8-9-semis-absences/chefin-apres-decision-et-reload.png`, et les 8 `KW48-retrait/*.png` (avant/après, noms hors jeu vérifiés sur « Musterstadt A avant »). Les JSON de mesure restent.
+
+**L'HISTOIRE N'EST PAS RÉÉCRITE** : ces fichiers restent dans les commits passés. Une purge d'historique demande une réécriture forcée que je n'ai pas le droit de faire — c'est à Wilfrid de décider. Les lignes : ne réintroduisez pas ces fichiers en fusionnant (prenez la suppression), et plus aucun fullPage sur un écran de liste de personnes.
+
 ## 23.10, 07 h 20 UTC (réel) — Unterkunft : script A15 aligné sur lot B — demande "8 profils" déclinée, routée
 
 Lu en entier avant d'agir, pas pris sur la seule annonce du relais :
@@ -5904,3 +6031,4 @@ directement, pas supposé couvert par leur balayage.
 
 **Unterkunft : rien à borner.** Hors connexion, toujours en veille
 jusqu'à la pose du train 3 (S058) ou du train 4 (A15).
+
