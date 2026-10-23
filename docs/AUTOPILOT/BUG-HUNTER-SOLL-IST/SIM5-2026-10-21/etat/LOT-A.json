@@ -350,5 +350,27 @@
     "deux_hypotheses_a_moi_refutees": "le repli silencieux sur 20 % pendant le chargement (refute : `bereit` exige regelnQ.isSuccess) ; « → Einstellungen » non traduit (refute : la cle est `Einstellungen`, 5 fois — mon sondage cherchait la mauvaise chaine)",
     "note_de_contexte": "plausibilitaet.js:27 `toleranzBeleg: 0.1`, figee de fait, MAIS autre comparaison (verse vs prouve) — pas une seconde valeur de la meme regle",
     "preuves": "fix/RELECTURE-TOLERANCE-KRAFTSTOFF.md, evidence/RELECTURE-TOLERANCE/mesures.txt, ROUTAGE.jsonl derniere ligne"
+  },
+  "schulung_verwaltung_mesuree": {
+    "etape": "Schulung cote Verwaltung — MESURE en lecture seule sur origin/sim5/kampagne (ordre Wilfrid §0 bis, 780b40e76)",
+    "trous": 5,
+    "suite_de_reference": "src/modules/verwaltung : 75 fichiers, 946 tests, tout vert — les cinq trous sont des trous d'EXIGENCE, pas des regressions",
+    "reponses_aux_trois_questions": {
+      "modification": "OUI (s.id -> alt -> fusion -> map), et l'avis part aussi sur une modification",
+      "annulation": "NON — porte distincte schulungLoeschen, et une TROISIEME schulungWiederherstellen. TROIS portes a brancher, pas une.",
+      "cle_dans_schulungsSperren": "oui pour toute Schulung DATEE, jour par jour, deux graphies ramenees a une verite, periode a l'envers refusee, suppression qui demenage en Papierkorb. NON sans date (trou ⑤).",
+      "gruppenschulung_etoile": "OUI, couverte dans QUATRE lecteurs : schulungsSperren l.745, inSchulung l.801 (nominative d'abord, n°425), kommendeSchulungen l.825 (decision 19), et l'avis (ma:* + morceau `alle`)"
+    },
+    "les_cinq_trous": [
+      "① schulungLoeschen ne previent PERSONNE — spure seulement, alors que l'ordre nomme l'annulation",
+      "② schulungWiederherstellen previent dispo:verwaltung, pas l'homme, alors qu'il RE-VERROUILLE ses journees (son propre commentaire le dit)",
+      "③ ni LIEU ni HEURE dans le modele — l'ordre exige « la date, le lieu et l'intitule » ; baustelle est l'imputation du cout, pas un lieu",
+      "④ l'emetteur ne voit JAMAIS si l'avis est parti — melde avale l'erreur et ne rend rien (ici le try/catch est juste, c'est LE RETOUR qui manque)",
+      "⑤ une Schulung SANS DATE s'enregistre depuis l'ecran : aucun verrou, aucun avis, aucun push — mais elle s'affiche et elle coute"
+    ],
+    "deja_la_et_non_compte_comme_trou": "l'avis au MA (creation ET modification, garde de repetition, textTeile, ziel profil) ; le PUSH (pushSpiegeln, notifications/repository.js:1615 et 1640) ; l'ecran qui annonce deja la regle de non-planifiabilite",
+    "trois_hypotheses_a_moi_refutees": "le Mitarbeiter oublie (l'ecran NOMME le cas vide) ; le push manquant (pushSpiegeln) ; la demi-journee (la maison porte une DUREE, pas une heure — le repli « sinon la journee » de l'ordre est exactement le code)",
+    "limite_de_perimetre_dite": "l'exigence (2), la serrure du plan, ne vit pas dans modules/verwaltung mais dans darfEingeplantWerden / abwesenheit / App.jsx / einsatzsteuerung. Je n'affirme pas que toutes les portes d'ecriture du plan passent par la.",
+    "preuves": "fix/SCHULUNG-COTE-VERWALTUNG-MESUREE.md, evidence/SCHULUNG-VERWALTUNG/mesures.txt, ROUTAGE.jsonl derniere ligne"
   }
 }

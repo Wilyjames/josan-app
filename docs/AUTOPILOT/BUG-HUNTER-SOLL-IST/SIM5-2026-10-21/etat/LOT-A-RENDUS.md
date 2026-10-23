@@ -12,12 +12,14 @@ lot A : cause du zéro sur pièces rendu 5950547a9      (branche sim5/korrektur-
 lot A : provenance 1:1 rendu 456df84a0                (branche sim5/provenance-1a1)
 lot A : LN garder rendu f6ab31974                     (branche sim5/provenance-1a1)
 lot A : relecture tolérance — 7 trouvailles            (lecture seule, rien corrigé)
+lot A : Schulung côté Verwaltung mesurée — 5 trous     (lecture seule, rien corrigé)
 ```
 
 | rendu | sha | ce qu'il porte | pièces |
 |---|---|---|---|
 | cause du zéro sur pièces | `5950547a9` | octobre à l'écran, novembre à l'oracle (confirmé) ; CALCUL FAUX et Istzeit absente **écartés par mesure** ; trois causes restantes, identiques pour les cinq, **non discriminables** sur les pièces ; le champ unique qui tranche, nommé ; trois corrections (le mécanisme de Lohn, mon rapport A17, et moi-même sur n°337) | `fix/CAUSE-DU-ZERO-SUR-PIECES.md` |
 | provenance 1:1 | `456df84a0` | « Istzeit fehlt » reposé en remplacement strict ; `NachweisTab.jsx` 644 → 644, `nachweis.js` 1373 → 1373 ; helper et rendu dans `IstzeitFehltHinweis.jsx` ; cinq langues ; banc 19/19 ; cas ⑫ qui garde l'invariant | `fix/PROVENANCE-1A1.md` |
+| Schulung côté Verwaltung | — | Mesure en lecture seule sur `origin/sim5/kampagne` de l'ordre §0 bis (`780b40e76`) : **5 trous** — l'annulation ne prévient personne, le retour prévient le bureau et non l'homme, ni lieu ni heure dans le modèle, l'émetteur ne voit jamais si l'avis est parti, et une Schulung sans date ne verrouille ni ne prévient rien. L'avis au MA et le **push existent déjà** ; la Gruppenschulung « * » est couverte dans **quatre** lecteurs. | `fix/SCHULUNG-COTE-VERWALTUNG-MESUREE.md` |
 | relecture tolérance | — | `bcdf94f76` relu en **lecture seule** : le cœur est bon (une valeur, une porte, un Verlauf complet, cinq langues), et **7 trouvailles** autour — dont le 1:1 rompu dans deux fichiers cités 1453 et 519 fois, une promesse au présent que le commit lui-même dit être le volet suivant, une phrase vraie supprimée pour la poser, et un banc qui verrouille la phrase fausse. **88 fichiers, 991 tests verts au commit : aucune ne rougit.** | `fix/RELECTURE-TOLERANCE-KRAFTSTOFF.md` |
 | LN garder | `f6ab31974` | la promesse du 514 ne tenait pas après le dépôt : `STAND_QUELLE` ignore l'arrivée d'un relevé, et la ligne figée ne dit plus d'où viennent ses heures. Deux fichiers neufs, `LnwVorbereitung.jsx` 527 → 527, `LnwTab.jsx` intact, quatre clés × cinq langues, banc 16/16 | `fix/LN-GARDER.md` |
 
