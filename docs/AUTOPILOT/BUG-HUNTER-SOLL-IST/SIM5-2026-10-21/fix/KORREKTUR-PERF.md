@@ -52,12 +52,17 @@ avant correctif : la clé primaire, inutile à ce `LIKE` sous une collation
 non-`C`.
 
 - **Migration** : `supabase/migrations/20261023030000_sim5_app_state_key_pattern_idx.sql`
-  — `create index concurrently if not exists app_state_key_pattern_idx on
-  public.app_state (key text_pattern_ops)`. `CONCURRENTLY` ne peut pas
-  s'exécuter dans un bloc de transaction : à poser À LA MAIN (terminal de
-  Wilfrid / SQL editor Supabase), pas par un lanceur automatique qui
-  envelopperait le fichier dans `BEGIN`/`COMMIT`. `IF NOT EXISTS` la rend
+  — `create index if not exists app_state_key_prefix_idx on
+  public.app_state (key text_pattern_ops)`. `IF NOT EXISTS` la rend
   rejouable deux fois.
+  **Correction (relecture lot C, `f9eb3bd32`, 05 h 17)** : la première
+  version posait `CONCURRENTLY` — le SEUL de tout `supabase/migrations` ;
+  PGlite le laisse passer (vérifié), mais un lanceur qui enveloppe les
+  fichiers dans `BEGIN`/`COMMIT` échouerait. Redescendu en index ordinaire
+  (`app_state` : 1 085 lignes, verrou de quelques ms) et renommé
+  `app_state_key_prefix_idx` (nom demandé par la revue). En production, le
+  terminal de Wilfrid peut toujours la rejouer en `concurrently` hors
+  transaction si besoin — commit `fe3e2874a`.
 - **Banc** : `src/__tests__/sim5-korrektur-perf/app-state-key-pattern-idx-pglite.test.js`,
   10/10 vert. **Trouvaille en écrivant ce banc, vérifiée avant d'écrire le
   test (pas supposée)** : la base PGlite est en collation `C`
