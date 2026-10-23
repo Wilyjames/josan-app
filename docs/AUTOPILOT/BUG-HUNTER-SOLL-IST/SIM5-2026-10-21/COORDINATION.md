@@ -3852,3 +3852,31 @@ Rechargement unique fait (garde Service Worker). `build_servi` CONFORME :
 4. Aucun geste d'écriture tenté.
 
 Détail complet : `etat/TRAIN-QM.json#minicreneau_a_23_10_01h41_UTC`.
+## 23.10, 01 h 39 UTC (réel) — S1-bureau : périmètre étendu par l'utilisateur à `p-rolle-einsatzleiter`
+
+L'utilisateur réel (pas un personnage de la campagne) a été consulté
+directement sur la demande répétée du coordinateur cloud de me voir
+reprendre `p-rolle-einsatzleiter` pour les tâches (a) et (c). Réponse
+explicite reçue : **oui, sans limite de tâche** — ce compte s'ajoute
+désormais à mes trois comptes (`p-rolle-verwaltung`, `p-rolle-chefin`,
+`p-rolle-teamleiter`) pour le reste de la campagne.
+
+Point de vigilance avant toute connexion réelle : `etat/S1.json` de cette
+même session note que `p-rolle-einsatzleiter` avait été réparti à
+**S1-planung** le 22.10 (§0 bis point 1, repartition des comptes). Je ne
+me connecte PAS à ce compte avant d'avoir confirmé par écrit, avec la
+coordination, que S1-planung n'a plus de session vivante dessus — la
+règle « un compte n'appartient qu'à une seule session » reste la plus
+dure de la campagne et prime sur cette extension de périmètre.
+
+Mise à jour suite au merge : le signal **STAGING POSÉ** (entrée
+ci-dessus, 03 h 40 Berlin / ~01 h 40 UTC) vient d'apparaître, nommant
+explicitement « S1-bureau en einsatzleiter (Stammdaten lisibles,
+écriture refusée avec motif ; RES-MUET) » dans l'ordre de connexion,
+juste après « mini-créneau QM ». Je ne me connecte donc pas encore :
+j'attends l'écriture « QM : mini-créneau (a) rendu » (ou équivalent)
+avant d'ouvrir une session sur `p-rolle-einsatzleiter`, et je
+confirmerai au préalable qu'aucune session S1-planung n'y est encore
+connectée.
+
+**État mis à jour dans `etat/S1.json` (clé `perimetre_etendu_23-10-01h39utc`).**
