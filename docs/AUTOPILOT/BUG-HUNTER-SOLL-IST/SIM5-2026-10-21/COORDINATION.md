@@ -1405,3 +1405,31 @@ valeur inventee". Preuve :
 `evidence/MESURE-C-RES-MUET/mesure-c-res-muet-2026-10-23T02-03-17-794Z.json`.
 
 **S1-planung : (c) non exerce, (b)(e) deja rendus.**
+
+## 23.10, 02h24 UTC — S1-planung : RES-MUET pret (sans connexion)
+
+**1) Geste minimal qui creerait une Ruckmeldung** (lecture de code,
+`src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` l.564-656) :
+le bouton "💬 Rückmeldung erfassen" n'existe QUE sur une ligne de
+`ub.zeilen` ("WER HAT NICHT BESTÄTIGT", section 1, ecran /unbest, sous
+p-rolle-einsatzleiter/master, droit `bestaetigung`) -- et `ub.zeilen` ne
+contient QUE des MA deja EINGEPLANT (planifies) cette semaine. Geste
+complet : choisir Quelle (WhatsApp/Telefon/...), cliquer "Ganze Woche
+bestätigt" (ou sur une Schicht precise) -> cree une ligne dans la file de
+validation (`[data-anker="bestaetigung.rueckmeldung"]`, section 2) ->
+"Validieren & übernehmen" (`bestaetigung.rueck-validieren`) decide -> le
+mot doit se voir dans "Entschieden" (`bestaetigung.entschieden`) apres
+rechargement. **Mais aucun des 5 sujets du jeu n'est actuellement
+EINGEPLANT sur KW45** (chapitre 6/S028 toujours bloque par dokumentRegel)
+-- donc le geste minimal lui-meme depend du MEME verrou que tout le reste
+de la campagne, pas d'un detour evitable de mon cote.
+
+**2) Script du prochain creneau** : `_c-res-muet-decider-tmp.mjs`, verifie
+par `node --check` seul (jamais execute) -- SYNTAX_OK. Parametre
+`BUILD_ATTENDU` (env, train 3, laisse vide pour l'instant -- note seulement
+si different, pas bloquant). Logique : si un des 5 apparait desormais dans
+"WER HAT NICHT BESTÄTIGT" -> joue le geste complet (erfassen -> valider ->
+verifie "entschieden" apres reload) ; sinon -> constate et "(c) non
+exerce" a nouveau, sans rien inventer.
+
+**S1-planung : RES-MUET prêt.**
