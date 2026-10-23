@@ -19387,10 +19387,11 @@
      "wert": "schulung_geloescht"
     },
     {
-     "profil": "verwaltung",
+     "profil": "mitarbeiter",
+     "konto": "p-vt2609-m02",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "wert": "schulung_abgesagt"
     }
    ],
    "kontrollen": [
@@ -19443,11 +19444,13 @@
     {
      "porte": "verwaltungRepository.schulungLoeschen",
      "kontrolle": "NOTIFICATION",
-     "stand": "ohne",
-     "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:1931",
+     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
-     "erwartung": "N0 : aucun avis ne part ; les cloches de m02, de la Verwaltung, de la GF et du Master restent sans avis de ce retrait, et la cloche posée par schulungSpeichern n'est pas retirée par cette porte"
+     "an": [
+      "ma:m02"
+     ]
     },
     {
      "porte": "verwaltungRepository.schulungSpeichern",
