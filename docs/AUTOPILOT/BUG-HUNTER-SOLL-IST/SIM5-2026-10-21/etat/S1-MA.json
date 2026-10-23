@@ -345,5 +345,17 @@
     "resultat": "Aucune Schicht trouvee (ni ma-plan-naechste ni ma-sakra-zeit) -- dit tel quel, aucune ecriture tentee.",
     "preuve": "evidence/CRENEAU-S1MA-DURCHFUEHRUNG-p-sim5-m01/mesure-2026-10-23T02-58-39-991Z.json",
     "prochain_pas": "Attendre que S1-planung nomme M01 (ou un autre des 5) sur une Schicht. Rejouer alors ce meme script -- deux obstacles additionnels resteront probablement : sicht=sakra exige le jour exact + aucun champ pause n existe (a reconfirmer ce jour-la)."
+  },
+  "PREP_TRAIN4_03H40_UTC_REEL_SCRIPT_AVIS_SCHULUNG_PRET": {
+    "quand_reel_utc": "2026-10-23T03:36:31.735Z",
+    "mandat": "Lire, a la pose du train 4, l avis de Schulung recu par p-sim5-m04 (Daria Muster) : dans l app + push, date/lieu/intitule, langue du lecteur, pour inscription/modification/annulation.",
+    "action": "Aucune connexion (preparation seule). Script ecrit, verifie node --check seulement.",
+    "fichier": "scripts/sim5/creneau-s1ma-train4-avis-schulung.mjs <BUILD_ATTENDU> [compte=p-sim5-m04]",
+    "obstacles_identifies_au_code_a_confirmer_ecran": [
+      "Aucun champ lieu/ort dans le formulaire Schulung (VerwaltungBereich.jsx) ni dans la notif (ereignisse.js) -- absent de toute la chaine, pas un oubli du seul avis.",
+      "Aucun geste inscription/modification/annulation cote Mitarbeiter -- seul ecran = registre legal lecture seule (MEINE UNTERWEISUNGEN & SCHULUNGEN, ArbSchG Par.12)."
+    ],
+    "lecture_seule": true,
+    "prochain_pas": "A la pose du train 4, lancer le script avec le BUILD_ATTENDU reel. Si aucune Schulung n existe pour M04, le dire tel quel (pas mon geste de la creer)."
   }
 }

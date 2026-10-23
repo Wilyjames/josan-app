@@ -4532,3 +4532,17 @@ jour-par-jour à corriger ici, donc rien à router à son sujet.
 **Verdict : 0 chemin, parmi les cinq nommés, n'ignore réellement la
 règle** — quatre la consultent correctement, le cinquième n'a pas la
 forme de défaut recherchée.
+
+## 23.10, 03 h 40 UTC (réel) — S1-ma : script avis Schulung prêt (SANS CONNEXION, préparation train 4)
+
+Mandat : lire, à la pose du train 4, l'avis de Schulung reçu par Daria Muster (p-sim5-m04) — dans l'app et en push, date/lieu/intitulé dans sa langue, pour l'inscription/modification/annulation. Aucune connexion tentée (préparation seule, `node --check` uniquement).
+
+**Lecture de code faite d'abord — DEUX OBSTACLES IDENTIFIÉS, à confirmer à l'écran, pas conclus ici** :
+1. **Aucun champ « lieu » n'existe nulle part dans la chaîne.** Le formulaire de création d'une Schulung (`VerwaltungBereich.jsx` l.1569) : `{ mitarbeiterId, thema, von, bis, stundenProTag, kosten, baustelle, bezahlt, notiz }` — aucun `ort`. L'avis envoyé (`schulungAngekuendigtNotif`, `notifications/ereignisse.js` l.1908-1940) ne lit QUE `id, thema, von, bis, mitarbeiterId` — même absence, cohérente avec la source : ce n'est pas un oubli de l'avis seul, le lieu n'existe dans AUCUNE Schulung de la maison.
+2. **Aucun geste d'inscription/modification/annulation côté Mitarbeiter.** La Schulung est entièrement pilotée par la Verwaltung (créer/éditer/supprimer/restaurer). Le seul écran Mitarbeiter, « MEINE UNTERWEISUNGEN & SCHULUNGEN » (App.jsx l.21836-21851), est explicitement « nur zum Lesen (ArbSchG §12) » — un registre légal ex-post (ce qui a déjà été enseigné), pas un catalogue de formations à venir où s'inscrire. Aucun bouton Anmelden/Abmelden/Stornieren n'existe.
+
+**Ce qui marche probablement (à confirmer, pas supposé)** : l'avis « Schulung angelegt » (cloche `schale-glocke-panel`, `an: ma:<id>` ou `ma:*`) avec thema+date, poussé par la même chaîne déjà éprouvée (mon script `train3-notify-push-essai.mjs`).
+
+**Script écrit, vérifié `node --check` seulement** : `scripts/sim5/creneau-s1ma-train4-avis-schulung.mjs <BUILD_ATTENDU> [compte=p-sim5-m04]` — LECTURE SEULE de bout en bout (cloche, section Profil, `reg.getNotifications()` best-effort), aucun geste d'écriture. Si aucune Schulung n'existe pour M04, le script le dit tel quel — créer une telle Schulung n'est pas mon geste (hors de mon périmètre d'écriture, comme pour A4/554①/S021).
+
+Aucune connexion cette passe. **S1-ma : script avis Schulung prêt.**
