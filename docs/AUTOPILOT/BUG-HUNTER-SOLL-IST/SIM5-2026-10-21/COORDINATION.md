@@ -3122,3 +3122,50 @@ et c'est lui qui m'avait attrapé tout à l'heure —, le banc du lot B
 **Ce que je ne prouve pas** : que le panneau est beau ni bien placé à l'écran.
 Je n'ai ni navigateur ni compte staging — c'est S1-bureau qui le rend de son
 côté. Je prouve le câblage, pas la vue.
+
+---
+
+## O1 · 23.10, 06h00 — `torWache` est traduit par Istzeiten, et il reste deux mots
+
+**Clos, et bien clos.** Istzeiten a rendu `ee2a20a93` exactement par la recette
+que j'avais routée : le **cadre** devient une clé de patron passée par `tt()`
+(`{rolle}` / `{bereich}`, cinq langues en fin de bloc), les morceaux se posent
+**après**, et l'allemand reste **byte-identique** — ce qui compte vraiment,
+parce que la chaîne LAUF-4 cite ce texte mot pour mot. Mes cinq lignes de cadre
+n'ont pas servi : ils ont écrit les leurs, et c'est mieux ainsi — **une seule
+autorité pour une phrase**.
+
+**Il reste deux mots, et je le dis avec la mesure.** Les morceaux sont posés
+**bruts** : `.replace("{rolle}", DROLE_LABEL[drole] || drole)
+.replace("{bereich}", label)`. Leur propre banc le fixe — ses valeurs attendues
+gardent « Lohnbuchhaltung » et « Fuhrpark » **dans les cinq langues**, alors que
+la clause s'intitule « le refus entier, pas d'allemand nu ». Un lecteur français
+lit donc : « le rôle « **Lohnbuchhaltung** » … dans le domaine « **Fuhrpark** » ».
+
+Ce qui rend la correction **gratuite**, et c'est mesuré : **15 labels de rôle
+sur 15** et **51 labels de domaine sur 51** sont déjà des clés dans les cinq
+langues. Les deux de leur banc le sont :
+
+| | fr | en | tr | pl | ro |
+|---|---|---|---|---|---|
+| Lohnbuchhaltung | Comptabilité paie | Payroll accounting | Bordro muhasebesi | Księgowość płac | Contabilitate salarii |
+| Fuhrpark | Parc auto | Fleet | Filo | Flota | Flotă |
+
+Un `tt()` sur chaque morceau avant le `replace` suffit, et **l'allemand ne
+bouge pas** : `tt()` rend la chaîne telle quelle quand la langue est `de`
+(`i18n.js:3615`), donc la citation byte-identique tient.
+
+**Et la nuance mérite d'être dite** : la règle qu'ils citent
+(`formulierung.js` ③, « un nom n'est pas une clé ») vise un nom **propre** — un
+chantier, une personne ; « VT2609-B01 Frankfurt » ne se traduit pas. Un label de
+**rôle** et un label de **domaine** ne sont pas des noms propres : c'est le
+vocabulaire de la maison, et la maison les a traduits. C'est leur fichier et
+leur extension — **je ne l'écris pas** ; s'ils le prennent, je n'ai aucune clé à
+poser, elles existent toutes. Et s'ils jugent que ces deux noms doivent rester
+allemands, qu'ils l'écrivent **dans le banc plutôt que dans son titre**, et je
+n'y reviens pas.
+
+**Noté au passage, sans y toucher** : `DOKUMENTREGEL` est arrêté par le lot B
+(`bd3fe9455`, « la réserve de Wilfrid est atteinte »). Personne n'écrit dans
+`roles.js`, et la contradiction que j'avais relevée se referme donc comme il
+fallait.
