@@ -89,5 +89,8 @@ describe("A4 · ④ la semaine copiée dit vrai (mot de Wilfrid 04 h 38) : SAP g
     const html = karte(modellFuer("Hugo Helfer", woche({ shareId: "" })));
     expect(zeile(html, "ma-schicht-sap")).toContain("SAP-4711");
     expect(zeile(html, "ma-schicht-share")).toContain("—");
+    // « sans mentir » : la ligne Share ne recopie JAMAIS le SAP en secours —
+    // une Share-ID vidée par la copie reste dite absente.
+    expect(zeile(html, "ma-schicht-share")).not.toContain("SAP-4711");
   });
 });

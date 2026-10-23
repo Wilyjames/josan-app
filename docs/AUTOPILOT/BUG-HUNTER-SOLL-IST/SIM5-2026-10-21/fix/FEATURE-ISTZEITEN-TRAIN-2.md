@@ -480,6 +480,12 @@ semaine copiée (SAP gardé, Share « — ») sans toucher App.jsx:2695.
 
 **Istzeiten : A4 rendu 0e2592a2d.**
 
+RELECTURE demandée (02 h 54) contre le mot de Wilfrid 04 h 38 : la clause ④
+gardait déjà la semaine copiée (SAP montré avec sa valeur, Share-ID « — »).
+Renforcée d'un témoin « sans mentir » : la ligne Share ne recopie JAMAIS le
+SAP en secours — une Share-ID vidée par la copie reste dite absente.
+Banc VERT 5/5, lint 0. A4 part au train 4.
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
