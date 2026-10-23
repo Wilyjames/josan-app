@@ -1,6 +1,6 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
-  "fr": { "Das Qualitätsmanagement erinnert an diese offene Anfrage.": "Le management de la qualité rappelle cette demande en attente.", "Seit 48 Werkstunden ohne Antwort": "Sans réponse depuis 48 heures ouvrées", "Seit 96 Werkstunden ohne Antwort": "Sans réponse depuis 96 heures ouvrées", "Nachfassen (Erinnerung ohne Entscheidung)": "Relance (rappel sans décision)",
+  "fr": {
     "J-30 · J-7": "J-30 · J-7",
     "J-30": "J-30",
     "J-7": "J-7",
@@ -13759,8 +13759,12 @@ export default {
     "Name und Artikel widersprechen sich": "Le nom et l'article se contredisent",
     "Name passt zu": "le nom correspond à",
     "Lager-Abgleich": "Rapprochement de l'entrepôt",
+    "Das Qualitätsmanagement erinnert an diese offene Anfrage.": "Le management de la qualité rappelle cette demande en attente.",
+    "Seit 48 Werkstunden ohne Antwort": "Sans réponse depuis 48 heures ouvrées",
+    "Seit 96 Werkstunden ohne Antwort": "Sans réponse depuis 96 heures ouvrées",
+    "Nachfassen (Erinnerung ohne Entscheidung)": "Relance (rappel sans décision)",
   },
-  "en": { "Das Qualitätsmanagement erinnert an diese offene Anfrage.": "Quality management is following up on this open request.", "Seit 48 Werkstunden ohne Antwort": "No answer for 48 working hours", "Seit 96 Werkstunden ohne Antwort": "No answer for 96 working hours", "Nachfassen (Erinnerung ohne Entscheidung)": "Follow-up (reminder without decision)",
+  "en": {
     "J-30 · J-7": "J-30 · J-7",
     "J-30": "J-30",
     "J-7": "J-7",
@@ -27498,8 +27502,12 @@ export default {
     "Name und Artikel widersprechen sich": "Name and article contradict each other",
     "Name passt zu": "name matches",
     "Lager-Abgleich": "Warehouse reconciliation",
+    "Das Qualitätsmanagement erinnert an diese offene Anfrage.": "Quality management is following up on this open request.",
+    "Seit 48 Werkstunden ohne Antwort": "No answer for 48 working hours",
+    "Seit 96 Werkstunden ohne Antwort": "No answer for 96 working hours",
+    "Nachfassen (Erinnerung ohne Entscheidung)": "Follow-up (reminder without decision)",
   },
-  "tr": { "Das Qualitätsmanagement erinnert an diese offene Anfrage.": "Kalite yönetimi bu açık talebi hatırlatıyor.", "Seit 48 Werkstunden ohne Antwort": "48 iş saatinden beri yanıt yok", "Seit 96 Werkstunden ohne Antwort": "96 iş saatinden beri yanıt yok", "Nachfassen (Erinnerung ohne Entscheidung)": "Hatırlatma (karar olmadan)",
+  "tr": {
     "J-30 · J-7": "J-30 · J-7",
     "J-30": "J-30",
     "J-7": "J-7",
@@ -41237,8 +41245,12 @@ export default {
     "Name und Artikel widersprechen sich": "Ad ve ürün birbiriyle çelişiyor",
     "Name passt zu": "ad şununla eşleşiyor:",
     "Lager-Abgleich": "Depo karşılaştırması",
+    "Das Qualitätsmanagement erinnert an diese offene Anfrage.": "Kalite yönetimi bu açık talebi hatırlatıyor.",
+    "Seit 48 Werkstunden ohne Antwort": "48 iş saatinden beri yanıt yok",
+    "Seit 96 Werkstunden ohne Antwort": "96 iş saatinden beri yanıt yok",
+    "Nachfassen (Erinnerung ohne Entscheidung)": "Hatırlatma (karar olmadan)",
   },
-  "pl": { "Das Qualitätsmanagement erinnert an diese offene Anfrage.": "Dział jakości przypomina o tym otwartym wniosku.", "Seit 48 Werkstunden ohne Antwort": "Bez odpowiedzi od 48 godzin roboczych", "Seit 96 Werkstunden ohne Antwort": "Bez odpowiedzi od 96 godzin roboczych", "Nachfassen (Erinnerung ohne Entscheidung)": "Ponaglenie (przypomnienie bez decyzji)",
+  "pl": {
     "J-30 · J-7": "J-30 · J-7",
     "J-30": "J-30",
     "J-7": "J-7",
@@ -54982,8 +54994,12 @@ export default {
     "Name und Artikel widersprechen sich": "Nazwa i artykuł są ze sobą sprzeczne",
     "Name passt zu": "nazwa pasuje do",
     "Lager-Abgleich": "Uzgodnienie magazynu",
+    "Das Qualitätsmanagement erinnert an diese offene Anfrage.": "Dział jakości przypomina o tym otwartym wniosku.",
+    "Seit 48 Werkstunden ohne Antwort": "Bez odpowiedzi od 48 godzin roboczych",
+    "Seit 96 Werkstunden ohne Antwort": "Bez odpowiedzi od 96 godzin roboczych",
+    "Nachfassen (Erinnerung ohne Entscheidung)": "Ponaglenie (przypomnienie bez decyzji)",
   },
-  "ro": { "Das Qualitätsmanagement erinnert an diese offene Anfrage.": "Managementul calității reamintește această solicitare deschisă.", "Seit 48 Werkstunden ohne Antwort": "Fără răspuns de 48 de ore lucrătoare", "Seit 96 Werkstunden ohne Antwort": "Fără răspuns de 96 de ore lucrătoare", "Nachfassen (Erinnerung ohne Entscheidung)": "Revenire (reamintire fără decizie)",
+  "ro": {
     "J-30 · J-7": "J-30 · J-7",
     "J-30": "J-30",
     "J-7": "J-7",
@@ -68722,5 +68738,9 @@ export default {
     "Name und Artikel widersprechen sich": "Denumirea și articolul se contrazic",
     "Name passt zu": "denumirea corespunde cu",
     "Lager-Abgleich": "Reconcilierea depozitului",
+    "Das Qualitätsmanagement erinnert an diese offene Anfrage.": "Managementul calității reamintește această solicitare deschisă.",
+    "Seit 48 Werkstunden ohne Antwort": "Fără răspuns de 48 de ore lucrătoare",
+    "Seit 96 Werkstunden ohne Antwort": "Fără răspuns de 96 de ore lucrătoare",
+    "Nachfassen (Erinnerung ohne Entscheidung)": "Revenire (reamintire fără decizie)",
   }
 };
