@@ -1,0 +1,24 @@
+{
+  "mandat": "Demande directe coordinateur cloud (23.10 03h32 UTC reel) : comment statistik/sammler.js compte-t-il les jours de Schulung (7 occurrences) ? Un jour de Schulung qui devient non planifiable change-t-il une statistique ? -- lecture de code SEULE, aucune connexion.",
+  "methode": "Lecture directe de src/modules/statistik/sammler.js (7 occurrences de 'schulung' en grep -o -i : lignes 19/362/364/367/369/375/606, confirme), puis de src/modules/einsatzsteuerung/logic.js (ou vit le verrou de planification 'non planifiable').",
+
+  "comment_sammler_js_compte_les_Schulung": {
+    "fonction": "kostenAusSchulungen(verwaltung, { mitarbeiter }) -- src/modules/statistik/sammler.js:362-378",
+    "source_lue": "verwaltung.schulungen[] (tableau PLAT, sans periode -- un champ s.datum unique, PAS s.von/s.bis)",
+    "filtre": "ne garde QUE les entrees ou zahl(s.kosten) > 0 -- une Schulung a cout nul ou absent NE PRODUIT AUCUNE POSITION (ligne 365 : .filter((s) => s && zahl(s.kosten) > 0))",
+    "unite_comptee": "LE COUT (s.kosten), PAS les jours. Chaque entree verwaltung.schulungen[] devient EXACTEMENT UNE position derivee ('schulung:' + s.id), quelle que soit la duree reelle de la formation -- ce fichier n'a AUCUNE notion de duree/jours pour une Schulung, juste un montant et une date unique.",
+    "attribution_chantier": "baustelle: null TOUJOURS, explicitement commente ligne 373 : 'une formation profite a tous les chantiers suivants' -- jamais prorate ni attribue a UN chantier precis (meme logique que les seaux A17 'sans chantier', mais ici c'est le choix depuis l'origine du fichier, pas un correctif recent).",
+    "date_retenue": "tag(s.datum || s.createdAt) -- un SEUL jour (le debut, ou la date de creation en repli), pas un intervalle."
+  },
+
+  "le_non_planifiable_Schulung_est_UN_MECANISME_SEPARE": {
+    "fichier": "src/modules/einsatzsteuerung/logic.js",
+    "mecanisme": "SPERRE.SCHULUNG ('schulung', ligne 289) -- un des verrous de la porte du planning (SPERRE = DOKUMENT/ABWESEND/SCHULUNG/NICHT_VERFUEGBAR/...). La fonction schulungAm(quelle, ma, iso) (ligne 394+) lit la MEME source verwaltung.schulungen[], mais cette fois EN PERIODE (s.von..s.bis ou repli sur s.datum..s.datum, fonction imZeitraum) pour decider si CE JOUR precis est couvert par une formation -- si oui, l'employe est verrouille ('non planifiable') a la porte du Wochenplan ce jour-la, motif affiche a l'ecran.",
+    "lien_avec_la_statistique": "AUCUN CODE NE RELIE LES DEUX. kostenAusSchulungen() ne lit ni SPERRE, ni schulungAm(), ni von/bis, ni aucune notion de planification -- uniquement kosten/thema/datum/mitarbeiterId sur le tableau plat. Inversement, schulungAm()/SPERRE.SCHULUNG ne lit ni ne modifie kosten, et n'appelle jamais sammler.js."
+  },
+
+  "verdict": "NON -- faire passer un jour de Schulung de 'planifiable' a 'non planifiable' (ou l'inverse) NE CHANGE AUCUNE STATISTIQUE du Statistiker. Les deux mecanismes partagent la MEME source brute (verwaltung.schulungen[]) mais aucune fonction ni champ ne les relie : le verrou de planning (SPERRE.SCHULUNG, einsatzsteuerung/logic.js) lit une PERIODE (von/bis) pour decider qui peut etre affecte un jour donne ; la statistique (kostenAusSchulungen, statistik/sammler.js) lit un COUT (kosten>0) et une DATE UNIQUE, sans jamais consulter l'etat de planification. Par ailleurs, la statistique ne compte de toute facon PAS des 'jours' -- une Schulung produit toujours exactement UNE position couts, peu importe sa duree reelle en jours. Pas d'ecart trouve, pas d'ABW a poser -- reponse de lecture de code, pas une mesure a l'ecran (aucune connexion necessaire ni tentee).",
+
+  "horodatage_utc_reel": "2026-10-23T03:40:00Z",
+  "connexion": "AUCUNE -- lecture de code seule, conforme a la demande."
+}
