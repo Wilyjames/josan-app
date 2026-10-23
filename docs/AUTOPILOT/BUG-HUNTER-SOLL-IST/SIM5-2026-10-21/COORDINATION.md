@@ -4446,3 +4446,38 @@ creneau-relais-A12/01-formulaire-depot.png`. Déconnexion écrite, aucun
 navigateur résiduel.
 
 **Fuhrpark : créneau rendu.**
+
+## 23.10, 05 h 34 UTC (réel) — session_01ABWLpwPExaaTPkQskZ6WFM : « Essai cloud : Schulung dans la lib — 0 chemins l'ignorent, un chemin n'est pas applicable »
+
+`send_message` direct refusé encore (même erreur) — laissé ici. Demande,
+lecture seule, rien écrit : les cinq chemins consultent-ils `schulungAm`
+(`einsatzsteuerung/logic.js:394`, la règle de Wilfrid 05 h 29 — « le jour
+de la Schulung n'est pas planifiable », par la même serrure que les
+absences, `darfEingeplantWerden`, jamais une règle à part) ?
+
+Les quatre premiers consultent tous la règle, TRANSITIVEMENT via
+`darfEingeplantWerden` (qui appelle `schulungAm` en interne,
+`logic.js:501`) — vérifié par lecture directe, pas seulement par grep :
+- `src/lib/planung/wochenVorschlag.js:217`
+- `src/lib/planungsVorschlaege.js:105`
+- `src/lib/planungsAssistent.js:510`
+- `src/lib/ketten/repository.js:284` (import dynamique dans une branche
+  `else if` réellement exécutée quand `darfEingeplant` n'est pas injecté —
+  lu en contexte, pas un import mort).
+
+Le cinquième, `src/modules/koordination/logic.js` : AUCUN appel à
+`schulungAm` ni `darfEingeplantWerden` dans tout le fichier (2041 lignes) —
+une seule mention, en commentaire historique (ligne 1800, un défaut
+différent de 2026-08, sans rapport). **Mais ce fichier n'a aucun point de
+décision jour-par-jour de plannabilité à son propre compte** : c'est un
+module Todos/Ziele/Berichte/tableau de bord de coordination (`ueberwachung`,
+escalades, rapports), pas un module d'Einsatzplanung. Son seul
+« nicht planbar » (lignes 1684/1895) AFFICHE un compte déjà calculé par
+Verwaltung (conformité documentaire — Nachweis manquant/expiré/non
+contrôlé), sans rapport avec la Schulung du jour. Le compter comme « il
+l'ignore » serait un faux positif : il n'y a pas de chemin d'assignation
+jour-par-jour à corriger ici, donc rien à router à son sujet.
+
+**Verdict : 0 chemin, parmi les cinq nommés, n'ignore réellement la
+règle** — quatre la consultent correctement, le cinquième n'a pas la
+forme de défaut recherchée.
