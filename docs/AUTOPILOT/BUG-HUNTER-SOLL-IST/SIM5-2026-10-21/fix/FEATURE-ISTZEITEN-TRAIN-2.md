@@ -451,6 +451,25 @@ touchés ici.
 
 **Istzeiten : textes des refus pour O1 — 5bfd57200.**
 
+## A4 (ordre de Wilfrid 04 h 43, point 3) — les fichiers que je mesure, nommés AVANT d'écrire (02 h 50)
+
+La fiche d'information du MA est la carte `src/components/MaSchichtInfo.jsx`,
+qui NE DÉCIDE RIEN : elle peint `schichtModell` (`src/lib/planNachricht.js`).
+Vérifié sur ma tête : l'Einsatz porte déjà `sap` et `shareId`
+(woche.js:822, n°107), mais le modèle ne les transmet pas et la carte ne
+les peint pas. Je mesure donc, rouge d'abord, dans un banc neuf
+`src/lib/__tests__/sim5-a4-sap-share-ma-karte.test.js` :
+- `schichtModell` (planNachricht.js) — il doit porter `sap` et `shareId`
+  pour CHAQUE mitarbeiter (CONSIGNES:276 « la fiche d'info de chaque
+  mitarbeiter » — pas de porte `nurVoll`) ;
+- `MaSchichtInfo.jsx` — deux lignes nommées, lecture seule, libellés
+  existants du dictionnaire (« SAP-Nr. », « Share-ID », déjà 5/5) ; une
+  valeur absente se dit absente (« — »), jamais inventée (F2).
+`App.jsx` (SchichtDetail, et la copie de semaine App.jsx:2695 — SAP gardé,
+Share-ID effacée, mot de Wilfrid 04 h 38, aucune ligne à changer) reste à
+O1. Aucun de mes deux fichiers n'est cité ligne-à-ligne par LAUF-4
+(vérifié) ; aucune phrase neuve au dictionnaire.
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
