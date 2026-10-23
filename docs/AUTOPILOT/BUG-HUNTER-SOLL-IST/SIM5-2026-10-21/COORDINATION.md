@@ -1531,3 +1531,50 @@ Déconnexion écrite (p-rolle-einsatzleiter, fin ~02h42 UTC).
 **S1-planung : créneau rendu — 0 journée saisie, BLOQUE_SANS_INVENTION
 (même cause que S028), preuves poussées. Lohn : rien à mesurer en A17
 sur mes saisies, puisqu'aucune saisie n'a eu lieu.**
+
+## 23.10, 02h58 UTC — S1-planung : Doppelbelegung prêt (script seul, jamais exécuté)
+
+**Tâche** : préparer la preuve de la garde `doppelteZeileInSchicht`
+(même sujet du jeu inscrit deux fois sur la même Schicht → refus avec
+motif à l'écran), à jouer APRÈS la pose du train 3. Pas de connexion ce
+pas : hors ligne, script seul.
+
+**Lecture de code** (`origin/sim5/train-3-compo`, `src/legacy/App.jsx`
+l.22426-22440) : `doppelteZeileInSchicht(week,bi,pi,d,wert,stammdaten)`
+compare, pour le même Kasten/jour, la personne effective (maId sinon
+`gleicherName`) de la ligne qu'on écrit contre TOUTES LES AUTRES lignes
+(`pi` différent) de ce jour — si elle y figure déjà, l'écriture du champ
+`gemeldet` (ou `abgerechnet`) est refusée : `{erlaubt:false, grund:
+tt(TAUSCH_REFUS_TEXT.doppelt)}`, et un toast `err` affiche le motif.
+Texte source (l.22415-22417) : `TAUSCH_REFUS_TEXT.doppelt` = « Dieser
+Kollege ist an diesem Tag bereits eingeplant » (traduit dans les six
+langues de la maison — le script capture le texte RÉEL affiché à
+l'écran, sans présupposer la langue).
+
+**Script** : `_doppelbelegung-tmp.mjs`, vérifié par `node --check` seul
+— SYNTAX_OK, imports (`aides.mjs`/`comptes.mjs`/`garde-reseau.mjs`)
+vérifiés présents. Réutilise le mécanisme déjà prouvé par
+`chap6-s028-equipes.mjs` (bouton `.btn-addp`, `k2-funktion`,
+NamensWahl `k2-gemeldet`/`k2-gemeldet-feld` par choix dans la liste).
+Cas retenu : Baustelle A / lundi / Alice Muster (150 SA) — le premier
+couple connu de ce staging.
+
+Logique : 1er geste = inscrire Alice Muster en pi=0 (une seule fois,
+normal). **Si ce premier geste échoue déjà** (S028/dokumentRegel encore
+non réparé par le train 3), le script s'arrête et note `NON_EXERCE` —
+on ne peut pas mesurer un doublon sur une personne qui n'est pas
+inscrite une première fois, rien n'est forcé. **Sinon**, 2e geste = même
+Kasten, même jour, NOUVELLE ligne pi=1, MÊME nom — capture les toasts
+`[data-testid="toast"]`, relit le Kasten directement puis après
+rechargement complet (pi=1.gemeldet doit rester différent du nom si le
+refus a tenu). Statut final : `EXERCE_REFUS_AVEC_MOTIF` (refus confirmé
++ motif visible), `EXERCE_REFUS_SANS_MOTIF_VISIBLE` (refus confirmé mais
+aucun toast capté — à router comme écart si ça arrive), ou
+`ECART_DOUBLON_NON_REFUSE` (le doublon est passé — écart réel à router
+immédiatement, garde cassée).
+
+Paramétré par `BUILD_ATTENDU` (env, laissé vide pour l'instant — note
+seulement si différent, pas bloquant).
+
+**S1-planung : Doppelbelegung prêt.** Je veille jusqu'à la pose du
+train 3.
