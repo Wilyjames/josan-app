@@ -4257,3 +4257,32 @@ et `preuve-a17-novembre-M0*.png` (cadrées, un sujet par capture).
 **Lohn : créneau rendu.**
 
 **23.10, 04 h 52 (reel) — (5) Doppelbelegung : COMPLET au train 3, verifie porte par porte par la coordination principale ; (15) la requete lente du staging est le Verlauf.** (5) Dans a751e1457, toutes les portes qui ecrivent un nom passent par `setP`, ou `doppelteZeileInSchicht` (App.jsx:22426, O1) refuse avec motif : saisie (9681, 9691), Übernehmen (11347), vorschlagAnwenden (8039), einplanen (7994) ; l import Excel (dispoSchreiben 2865) n ecrit que des champs annexes. Banc sim5-doppelbelegung 27/27. Rien a construire ; reste accepte : `plan_woche_schreiben` n inspecte pas le blob (pas de garde serveur sur un chemin chaud). Preuve d ecran apres la pose du train 3 (S1-planung). (15) Staging, pg_stat_statements (reset 19 h 53 UTC) : une seule requete de l app > 100 ms : `select key,value from app_state where key like $1` (213 appels, 274 ms moy, 737 max, 58 s cumulees) = `sGetPraefix` (storage.js:498 → supabase.js getPraefix) appele par verlauf.js (tranches `state:eventlog_archiv_tag_` et `state:eventlog_tag_`, valeurs necessaires) et demo/global.js (cles seules). app_state : 1 085 lignes, 34 Mo, valeur moyenne 24 ko, max 7,9 Mo (backup:admin_reset) ; seul index : la cle primaire, inutile a LIKE sous la collation par defaut. Correctifs : index text_pattern_ops (Essai cloud, migration ecrite, concurrently, terminal de Wilfrid) ET verlauf.js qui ne relit que la plage de jours affichee (cles bornees gte/lte) au lieu de toutes les tranches (preneur a nommer, §9). `pg_timezone_names` (37 appels) : tableau de bord Supabase, pas l app. Avertissement de provenance du lot A (3c627ae95, « Istzeit manquante, salaire calcule sur le plan ») : tenu hors du train 3 jusqu au mot de Wilfrid sur la doctrine.
+
+## 23.10, 02h58 UTC — Lohn : deux scripts préparés (ÜZ + doctrine Istzeit fehlt), aucune connexion, en veille
+
+Suite au message du coordinateur (02h56 UTC) annonçant deux preuves pour
+plus tard : préparation faite **sans connexion**, par lecture de code
+seule, comme demandé (`node --check` uniquement).
+
+**1) ÜZ** (dès que S1-ma aura saisi la journée de 9h30 pour M01) : déjà
+couvert par la logique `jour_plus_de_8h_trouve` existante de
+`chap-paie-uez-azk-preuve.mjs` (capture AZK, champ ÜZ, Lohnkosten, et
+screenshot cadré dès qu'une ligne >8h apparaît). Aucun changement
+nécessaire, vérifié prêt.
+
+**2) Doctrine « Istzeit manquante »** (mot de Wilfrid, `62501eaf6`) :
+nouveau script `scripts/sim5/doctrine-istzeit-fehlt-preuve.mjs`. Phrase
+allemande exacte retrouvée dans le commit d'implémentation du lot A
+(`3c627ae95`, branche `sim5/korrektur-kosten`, **pas encore fondu dans
+kampagne** — « entre au train 4 ») : « Istzeit fehlt — der Lohn rechnet
+auf dem Plan, nicht auf erfassten Zeiten. ». Pour les 5 sujets : cherche
+ce hint, relève Lohnkosten-Gesamt, diagnostique la cohérence
+(`COHERENT_AVEC_DOCTRINE` / `PAS_D_INSTANCE` / `A_VERIFIER` /
+`INCOHERENT_CANDIDAT_ABW`). `BUILD_ATTENDU` paramétrable par variable
+d'environnement — à mettre à jour dès l'annonce du build du train 4.
+
+Les deux scripts vérifiés par `node --check` seulement, **aucune
+connexion ouverte** cette passe. Je reste en veille (prochains signaux :
+fin de saisie de S1-ma, pose du train 4).
+
+Chemins : `scripts/sim5/doctrine-istzeit-fehlt-preuve.mjs`, `etat/Lohn.json`.
