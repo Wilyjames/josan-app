@@ -57,6 +57,14 @@ function lireBuild(page) {
   }).catch(() => null);
 }
 
+// Choisir une option JosanWahl. Ce geste est un CHANGEMENT D'ÉTAT LOCAL
+// (React, formulaire non soumis) -- PAS une écriture serveur : il est donc
+// toujours joué, DRY_RUN compris, pour que la preuve d'écran montre
+// réellement la valeur choisie (remarque du coordinateur du 23.10 04h09
+// UTC réel : une capture DRY_RUN qui montre encore « — Fahrer — » vide
+// n'est pas une preuve que le choix fonctionne). Seuls les boutons qui
+// ENVOIENT au serveur (Anlegen, Einsteigen, confirmation de suppression)
+// restent gardés par DRY_RUN, plus bas dans main().
 async function josanWahlChoisir(page, labelTexteExact, texteOption) {
   const label = page.locator("label", { hasText: labelTexteExact }).filter({ has: page.locator(".jw-knopf") }).first();
   const n = await label.count();
@@ -72,12 +80,10 @@ async function josanWahlChoisir(page, labelTexteExact, texteOption) {
     return { trouve: true, option_presente: false };
   }
   const gesperre = await option.isDisabled().catch(() => null);
-  if (!DRY_RUN) {
-    await option.click();
-  } else {
-    await page.keyboard.press("Escape").catch(() => {});
-  }
-  return { trouve: true, option_presente: true, gesperre };
+  await option.click();
+  await page.waitForTimeout(200);
+  const texteApresChoix = await knopf.innerText().catch(() => null);
+  return { trouve: true, option_presente: true, gesperre, texte_apres_choix: texteApresChoix };
 }
 
 async function main() {
