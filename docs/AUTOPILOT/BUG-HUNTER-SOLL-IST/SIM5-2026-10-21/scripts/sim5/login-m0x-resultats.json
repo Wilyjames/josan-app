@@ -1,7 +1,9 @@
 {
+  "maj_le": "2026-10-22T06:00:00+02:00",
+  "maj_par": "S1-MA (claude-sonnet-5)",
   "M01": {"ok": true, "konto": "p-sim5-m01", "texte_debut": "GUTEN ABEND Alice Muster Josan-Bahnbetrieb", "evidence": ["evidence/S004-M01/heute.png"]},
-  "M02": {"ok": false, "erreur": "connexion refusee pour p-sim5-m02 : l'ecran est reste sur « unentschieden » 45 s apres la soumission (aucun bandeau de refus a l'ecran), sur deux tentatives distinctes"},
-  "M03": {"ok": false, "erreur": "connexion refusee pour p-sim5-m03 : l'ecran est reste sur « unentschieden » 45 s apres la soumission (aucun bandeau de refus a l'ecran), sur deux tentatives distinctes"},
-  "M04": {"ok": false, "erreur": "connexion refusee pour p-sim5-m04 : l'ecran est reste sur « unentschieden » 45 s apres la soumission (aucun bandeau de refus a l'ecran), sur deux tentatives distinctes"},
-  "M05": {"ok": true, "konto": "p-sim5-m05", "texte_debut": "GUTEN ABEND Elena Beispiel Josan-Bahnbetrieb", "evidence": ["evidence/S002-M05/heute-connexion-reelle.png"]}
+  "M02": {"ok": true, "konto": "p-sim5-m02", "versuche": 5, "texte_debut": "GUTEN MORGEN Benoit Muster Josan-Bahnbetrieb", "evidence": ["evidence/S002-M02/heute-connexion-reelle.png"], "note": "Echec le 21.10 (unentschieden 45s, bug du harnais 'fenetre trop pressee') ; reconnexion REELLE reussie le 22.10 apres fusion du correctif 32a150b0c (sim5/kampagne)."},
+  "M03": {"ok": true, "konto": "p-sim5-m03", "versuche": 3, "texte_debut": "GUTEN MORGEN Cem Muster Josan-Bahnbetrieb", "evidence": ["evidence/S002-M03/heute-connexion-reelle.png"], "note": "Meme cause/correctif que M02."},
+  "M04": {"ok": true, "konto": "p-sim5-m04", "versuche": 4, "texte_debut": "GUTEN MORGEN Daria Muster Josan-Bahnbetrieb", "evidence": ["evidence/S002-M04/heute-connexion-reelle.png"], "note": "Meme cause/correctif que M02."},
+  "M05": {"ok": true, "konto": "p-sim5-m05", "versuche": 3, "texte_debut": "GUTEN MORGEN Elena Beispiel Josan-Bahnbetrieb", "evidence": ["evidence/S002-M05/heute-connexion-reelle.png"]}
 }

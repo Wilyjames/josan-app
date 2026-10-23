@@ -77,5 +77,13 @@
       "Ordre Wilfrid 21h05 (âge des demandes + geste Nachfassen, Urlaub/Tankanfragen, O6 bd63fa375) : sonde /fuel INCONCLUANTE (même pollution de capture par la modale) — mentionne_alter_age=false et bouton_nachfassen_present=false ne sont PAS une confirmation d'absence, juste une non-mesure à refaire proprement."
     ],
     "a_refaire_au_prochain_creneau": "Fermer explicitement toute modale avant de naviguer/capturer ; relire /fuel et /abweichungen proprement pour l'âge/Nachfassen une fois ce correctif de script fait ; revérifier A14 à l'écran quand lot C aura livré ET que S028 aura débloqué l'ouverture de la Checkliste sur une Baustelle."
+  },
+  "minicreneau_a_23_10_01h41_UTC": {
+    "contexte": "Sur « STAGING POSÉ index-6_SYAMZ3.js » (train 2, cc61e6dc6, kampagne d98a18abd), j'ouvre EN PREMIER (avant S1-bureau), mini-créneau 10 min, lecture seule. Script scripts/sim5/qm-minicreneau-a-urlaub.mjs, une seule connexion p-rolle-qm.",
+    "deroule": "Chargement initial OK (/qmcockpit). Rechargement unique effectué (garde Service Worker ~4 min). build_servi lu APRÈS rechargement : index-6_SYAMZ3.js, CONFORME (vu aussi avant rechargement, déjà le bon bundle).",
+    "urlaub_antr": "CONFIRMÉ LISIBLE, positivement, pas seulement « pas de refus » : /antr charge intégralement sous p-rolle-qm et affiche un contenu réel structuré (colonnes OFFEN/IN PRÜFUNG/RÜCKFRAGE/GENEHMIGT/ABGELEHNT/STORNIERT + CHECK-IN-PROTOKOLL, avec leurs compteurs), sans aucun message de refus ni redirection. CONTRASTE DIRECT avec ma mesure du créneau 11 (22.10 20h46-20h50 UTC) où /antr redirigeait vers /fuel avec « Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — le droit de Wilfrid est donc bien arrivé sur ce build. AUCUNE CAPTURE PLEIN-ÉCRAN RETENUE : le premier screenshot listait des dizaines de personnes réelles hors des cinq sujets du jeu (staging partagé avec une autre campagne, même cause que l'incident Unterkunft du 22.10) — supprimé avant tout commit, voir evidence/MINICRENEAU-A-QM/INCIDENT-filtrage-noms-001.md pour le détail et le constat gardé sans la capture.",
+    "tankanfragen_fuel": "Noté comme convenu, pas de creusage : écran /fuel accessible, pas de file de Tankanfragen visible dans ce qui a été lu (connu, routé train 3 — aucun nouvel écart).",
+    "aucune_ecriture": "Lecture seule intégrale : aucun clic qui écrit, aucune Abwesenheit créée/modifiée, aucune Erledigen cliquée.",
+    "preuves": "evidence/MINICRENEAU-A-QM/0-apres-reload.png (QM-Übersicht, propre), evidence/MINICRENEAU-A-QM/2-tankanfragen-fuel.png (Kraftstoff/Fuel, propre), evidence/MINICRENEAU-A-QM/INCIDENT-filtrage-noms-001.md (incident + constat Urlaub sans la capture nominative)."
   }
 }
