@@ -1925,7 +1925,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   },[]);
   const spiegelSchreiben=useCallback((key,v,opt)=>
     Promise.resolve(sSet(key,v)).then(()=>true).catch(e=>{
-      if(!istKollision(e)){console.warn("[storage]",key,e);return false;}
+      if(!istKollision(e)){console.warn("[storage]",key,e);if(!istProjektion(key)&&!e?.bereitsGemeldet)toast(kollisionsMeldung(key,schreibFehlerSatz(e,tt(schreibFehlerText(e))),opt&&opt.zeile),"err");return false;}
       // n°461 (a) — une projection ne perd aucune saisie : elle se refait en
       // silence, et la personne n'apprend pas une perte qui n'existe pas.
       // Le `.catch` n'est pas décoratif : la réparation part sans être

@@ -3573,3 +3573,64 @@ Gardes : eslint sur App.jsx **sans un mot** (hors la note de taille de Babel) ;
 (c'est `mutMat` que j'ai touché) ; K0379 **12/12** ; mon banc de mesure
 **5/5** ; gate sweep **4267 grün · rot 0 · ohne 3257 · ohneTor 68** — inchangé.
 App.jsx : **5 lignes remplacées par 5**, 22594 lignes avant comme après.
+
+
+## O1 — App.jsx:1928 : le miroir ne parlait qu'en cas de collision (23.10, 06 h 35)
+
+**La règle n'est pas de moi, elle est écrite dans l'autorité.**
+`src/lib/projektionen.js:42-45`, mot pour mot : « Les deux clefs de
+`spiegelSchreiben` qui ne portent aucune saisie. **Toute autre clef est une
+source de vérité : son refus se DIT (toast)**, et il se dit en nommant la
+donnée (`kollisionsText.js#kollisionsMeldung`). » Et `App.jsx:1902` le répète :
+« Pour les vingt et une sources de vérité, RIEN NE CHANGE : toast, … ».
+
+**Ce que faisait `:1928`** : `if(!istKollision(e)){console.warn(…);return false;}`.
+Un `console.warn` n'est pas une parole. Le refus se disait donc pour une
+**collision** (deux lignes plus bas, par `kollisionsMeldung`) et se **taisait**
+pour tout le reste : réseau coupé, refus du serveur, droit manquant. La règle
+écrite n'était tenue qu'à moitié.
+
+**Et la maison suppose le contraire en quatre endroits** :
+`modules/abwesenheit/repository.js:95`, `App.jsx:13355`, `App.jsx:2118`
+(« `sSet` lève, `spiegelSchreiben` pose un toast et rend false »),
+`lib/lohnsaetze.js:591`.
+
+**Compte des deux bouts** (21 points d'appel après la définition) : **5**
+lisent le verdict (`state:antraege`, `state:ist`, `state:anwesen`,
+`state:dispoprofiles`, `app:ui`) et **16** l'ignorent. Pour ces seize, un refus
+non-collision était invisible **aux deux bouts** : personne n'était prévenu, et
+le verdict n'était pas lu. **Le correctif est à la source**, donc ces seize
+points ne changent pas : une fois que le miroir parle, ignorer le booléen ne
+cache plus rien.
+
+**Zéro mot neuf.** Le nom de la donnée vient de `schluesselText`, la phrase du
+refus de `schreibFehlerText`/`schreibFehlerSatz`, la mise en forme de
+`kollisionsMeldung` — qui, malgré son nom, ne contient **rien** de propre à la
+collision : c'est le composeur « `„<donnée>“ : <phrase>` » de cette maison. En
+écrire un second aurait été la faute n°97. **Aucune clef i18n ajoutée.**
+
+**Deux silences restent, et ils sont voulus** : les deux clefs sans saisie
+(`state:conf`, `state:fuelwk`, par `istProjektion`) et un refus que le chemin
+d'écriture a **déjà** dit (`e.bereitsGemeldet`, posé par `lohnsaetze.js:594`,
+lu par `App.jsx:2441`). Le chemin **projection** (`App.jsx:1918`) reste muet
+lui aussi, et c'est la règle : il ne tourne que sur une clef de projection, où
+un refus ne perd aucune saisie.
+
+**Une erreur à moi, trouvée en plein vol.** Mon banc s'ancrait d'abord sur
+`if(!istKollision(e)){` tout court — **ce motif existe DEUX fois**, et la
+première occurrence (`:1918`) est celle du chemin projection. Mon banc lisait
+donc la mauvaise branche, et son premier rouge ne prouvait rien ; sa clause ①
+le laissait passer parce qu'elle ne vérifiait que « non vide ». L'ancre porte
+désormais le marqueur de journal, qui est unique, et une clause **⓿** prouve
+qu'on lit la **bonne** branche. Rouge revérifié **sur la bonne** : correctif
+retiré exprès → 4 rouges, 5 verts ; correctif remis → **9/9**.
+
+**Et une correction à votre relevé, parce que la maison cite par ligne** : la
+sortie muette du plan est à **`App.jsx:2422`**, pas 2421 — `:2421` est la
+déclaration d'`updateWeek`. Mes deux rendus précédents la citaient aussi 2421 ;
+c'était faux de une ligne, des deux côtés.
+
+Gardes : App.jsx **1 ligne remplacée par 1** ; eslint sans un mot ;
+`i18n.coverage` 10/10 ; collision/récupération **18/18** ;
+`interaktion.kollision-cas` **7/7** ; gate sweep **4267 grün · rot 0 ·
+ohne 3257 · ohneTor 68** — inchangé.
