@@ -67,8 +67,14 @@ async function main() {
       o.corps_texte = await c.page.locator(".macontent").first().innerText().then((t) => t.slice(0, 1800)).catch((e) => `erreur: ${e.message}`);
       o.spinner_present = /Wird geladen/i.test(o.corps_texte || "");
       o.semble_vide = (o.corps_texte || "").trim().length < 15;
-      await c.page.locator(".macontent").first().screenshot({ path: join(dir, `${id}.png`) }).catch(async () => {
-        await c.page.screenshot({ path: join(dir, `${id}-pleine-page.png`), fullPage: true }).catch(() => {});
+      // Capture bornee au seul conteneur ".macontent" -- JAMAIS de repli
+      // fullPage ici : un balayage generique de tout le menu MA pourrait
+      // sinon figer un ecran listant des personnes hors des 5 comptes de
+      // jeu (bandeau, modale, navigation). Si la capture bornee echoue, on
+      // note l'echec sans capturer la page entiere (cf. Fuhrpark ef13bd6e7,
+      // risque plausible non confirme sur cette ligne 71).
+      await c.page.locator(".macontent").first().screenshot({ path: join(dir, `${id}.png`) }).catch((e) => {
+        o.capture_echec = e.message;
       });
       r.onglets[id] = o;
     }

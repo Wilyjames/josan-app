@@ -357,5 +357,13 @@
     ],
     "lecture_seule": true,
     "prochain_pas": "A la pose du train 4, lancer le script avec le BUILD_ATTENDU reel. Si aucune Schulung n existe pour M04, le dire tel quel (pas mon geste de la creer)."
+  },
+  "REGLE_CAPTURES_05H23_UTC_REEL_FULLPAGE_RETIRE_BALAYAGE": {
+    "quand_reel_utc": "2026-10-23T05:23:00Z",
+    "recu": "RÈGLE CAPTURES (relais coordinateur) : balayage-s1ma-ecrans.mjs figure dans la liste de Fuhrpark ef13bd6e7 -- retire ses fullPage sur ecran de liste de personnes avant toute relance.",
+    "verifie_avant_d_agir": "git show ef13bd6e7 lu en entier (jamais suppose) : ligne 71 citee PLAUSIBLE, NON CONFIRME (pas parmi les 23 confirmes d autres lignes) -- balayage generique de tout le menu MA, risque diffus. Fuhrpark n a rien corrige hors ses propres lignes, rapport seulement.",
+    "lu_avant_de_modifier": "le script en entier -- ligne 71 n etait pas une capture nommee d un ecran listant des personnes, mais un REPLI fullPage=true declenche seulement si la capture bornee a .macontent echouait, pendant le balayage de TOUS les onglets MA -- risque diffus, pas cible, tel que qualifie par Fuhrpark.",
+    "fait": "repli fullPage=true supprime, remplace par la consignation du message d erreur (o.capture_echec) sans capture de la page entiere. Aucune autre capture du script n etait en fullPage (tutorial.png l.85 deja fullPage:false). Verifie node --check SEULEMENT -- jamais rejoue depuis la trouvaille Fuhrpark, donc aucune preuve anterieure a reprendre ni a purger.",
+    "etat": "pret pour une relance future (M02-M05 restants) une fois le train concerne pose."
   }
 }

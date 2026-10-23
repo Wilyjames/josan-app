@@ -5838,3 +5838,31 @@ ait été vu et jugé hors-périmètre : c'est une lacune, pas un choix.
 pas seulement le banc — la fenêtre peut encore fermer et annoncer un
 succès avant la réponse du serveur, pour la moitié chantiers du même
 geste).
+
+## 23.10, 05 h 23 UTC (réel) — S1-ma : balayage-s1ma-ecrans.mjs — fullPage retiré (règle captures, Fuhrpark ef13bd6e7)
+
+**Reçu** : « RÈGLE CAPTURES : balayage-s1ma-ecrans.mjs figure dans la liste
+de Fuhrpark ef13bd6e7 — retire ses fullPage sur écran de liste de
+personnes avant toute relance. » Vérifié d'abord par `git show ef13bd6e7`
+(non supposé) : ligne 71 citée « plausible, non confirmé » — « balayage
+générique de tout le menu MA, risque diffus » — Fuhrpark n'a rien corrigé
+hors ses propres lignes, rapport seulement.
+
+**Lu** : le script en entier avant toute modification. Ligne 71 n'était
+PAS une capture d'un écran nommé listant des personnes, mais un REPLI
+`fullPage: true` déclenché seulement si la capture bornée au conteneur
+`.macontent` échouait — pendant un balayage générique de TOUS les onglets
+MA (heute/plan/stunden/chat/material/antr/profil), donc risque diffus et
+non ciblé, exactement comme qualifié par Fuhrpark : si l'échec survenait
+sur un onglet affichant par ailleurs (bandeau, modale, navigation) des
+personnes hors des 5 comptes de jeu, le repli aurait figé l'écran entier.
+
+**Fait** : repli `fullPage: true` supprimé — remplacé par la consignation
+du message d'erreur (`o.capture_echec`) sans aucune capture de la page
+entière. Aucune autre capture du script n'était en `fullPage` (le
+`tutorial.png` ligne 85 est déjà `fullPage: false`). Vérifié `node --check`
+UNIQUEMENT — jamais rejoué depuis la trouvaille de Fuhrpark, donc aucune
+preuve à reprendre ni à purger.
+
+**S1-ma : fullPage retiré sur balayage-s1ma-ecrans.mjs** — prêt pour une
+relance future une fois le train concerné posé.
