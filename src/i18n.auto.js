@@ -8289,6 +8289,7 @@ export default {
     "Zu viele Versuche — bitte einen Moment warten und erneut versuchen.": "Trop de tentatives — merci de patienter un instant et de réessayer.",
     "Dieses Konto ist noch nicht aktiviert — bitte den Einladungslink öffnen.": "Ce compte n'est pas encore activé — merci d'ouvrir le lien d'invitation.",
     "Der Dienst ist vorübergehend gesperrt — das liegt NICHT an deinem Passwort. Erneutes Eingeben hilft nicht; bitte den Betreiber informieren.": "Le service est temporairement bloqué — cela ne vient PAS de ton mot de passe. Le retaper ne sert à rien ; merci d'informer l'exploitant.",
+    "Der Speicher dieses Browsers ist voll — das liegt NICHT an deinem Passwort. Bitte den Betreiber informieren.": "La mémoire de ce navigateur est pleine — cela ne vient PAS de ton mot de passe. Merci d'informer l'exploitant.",
     "Ein Dokument, dessen Gültigkeitstag vorbei ist. Ohne Gültigkeitsdatum bleibt ein Dokument vorhanden — es wird keine Frist erfunden.": "Un document dont le jour de validité est passé. Sans date de validité, un document reste présent — aucune échéance n'est inventée.",
     "Selbstkontrolle: AZK-Kette unterbrochen — bitte melden.": "Autocontrôle : la chaîne AZK est rompue — merci de le signaler.",
     // 03.09.2026 — deuxieme passe : le francais de l ecran de connexion rejoint
@@ -22106,6 +22107,7 @@ export default {
     "Zu viele Versuche — bitte einen Moment warten und erneut versuchen.": "Too many attempts — please wait a moment and try again.",
     "Dieses Konto ist noch nicht aktiviert — bitte den Einladungslink öffnen.": "This account is not activated yet — please open the invitation link.",
     "Der Dienst ist vorübergehend gesperrt — das liegt NICHT an deinem Passwort. Erneutes Eingeben hilft nicht; bitte den Betreiber informieren.": "The service is temporarily blocked — this is NOT because of your password. Re-entering it will not help; please inform the operator.",
+    "Der Speicher dieses Browsers ist voll — das liegt NICHT an deinem Passwort. Bitte den Betreiber informieren.": "This browser's storage is full — this is NOT because of your password. Please inform the operator.",
     "Ein Dokument, dessen Gültigkeitstag vorbei ist. Ohne Gültigkeitsdatum bleibt ein Dokument vorhanden — es wird keine Frist erfunden.": "A document whose validity date has passed. Without a validity date a document stays present — no deadline is invented.",
     "Selbstkontrolle: AZK-Kette unterbrochen — bitte melden.": "Self-check: the AZK chain is broken — please report.",
     // 03.09.2026 — deuxieme passe : le francais de l ecran de connexion rejoint
@@ -35916,6 +35918,7 @@ export default {
     "Zu viele Versuche — bitte einen Moment warten und erneut versuchen.": "Çok fazla deneme — lütfen biraz bekleyip tekrar deneyin.",
     "Dieses Konto ist noch nicht aktiviert — bitte den Einladungslink öffnen.": "Bu hesap henüz etkinleştirilmedi — lütfen davet bağlantısını açın.",
     "Der Dienst ist vorübergehend gesperrt — das liegt NICHT an deinem Passwort. Erneutes Eingeben hilft nicht; bitte den Betreiber informieren.": "Hizmet geçici olarak engellendi — bunun nedeni şifren DEĞİL. Yeniden girmek fayda etmez; lütfen işletmeciye haber ver.",
+    "Der Speicher dieses Browsers ist voll — das liegt NICHT an deinem Passwort. Bitte den Betreiber informieren.": "Bu tarayıcının belleği dolu — bunun nedeni şifren DEĞİL. Lütfen işletmeciye haber ver.",
     "Ein Dokument, dessen Gültigkeitstag vorbei ist. Ohne Gültigkeitsdatum bleibt ein Dokument vorhanden — es wird keine Frist erfunden.": "Geçerlilik günü geçmiş bir belge. Geçerlilik tarihi olmayan bir belge mevcut sayılır — hiçbir süre uydurulmaz.",
     "Selbstkontrolle: AZK-Kette unterbrochen — bitte melden.": "Öz denetim: AZK zinciri kopmuş — lütfen bildir.",
     // 03.09.2026 — deuxieme passe : le francais de l ecran de connexion rejoint
@@ -49727,6 +49730,7 @@ export default {
     "Zu viele Versuche — bitte einen Moment warten und erneut versuchen.": "Zbyt wiele prób — poczekaj chwilę i spróbuj ponownie.",
     "Dieses Konto ist noch nicht aktiviert — bitte den Einladungslink öffnen.": "To konto nie zostało jeszcze aktywowane — otwórz link z zaproszenia.",
     "Der Dienst ist vorübergehend gesperrt — das liegt NICHT an deinem Passwort. Erneutes Eingeben hilft nicht; bitte den Betreiber informieren.": "Usługa jest tymczasowo zablokowana — to NIE wina Twojego hasła. Ponowne wpisanie nie pomoże; poinformuj operatora.",
+    "Der Speicher dieses Browsers ist voll — das liegt NICHT an deinem Passwort. Bitte den Betreiber informieren.": "Pamięć tej przeglądarki jest pełna — to NIE wina Twojego hasła. Poinformuj operatora.",
     "Ein Dokument, dessen Gültigkeitstag vorbei ist. Ohne Gültigkeitsdatum bleibt ein Dokument vorhanden — es wird keine Frist erfunden.": "Dokument, którego dzień ważności już minął. Bez daty ważności dokument pozostaje obecny — żaden termin nie jest wymyślany.",
     "Selbstkontrolle: AZK-Kette unterbrochen — bitte melden.": "Samokontrola: łańcuch AZK jest przerwany — zgłoś to.",
     // 03.09.2026 — deuxieme passe : le francais de l ecran de connexion rejoint
@@ -63546,6 +63550,7 @@ export default {
     "Zu viele Versuche — bitte einen Moment warten und erneut versuchen.": "Prea multe încercări — te rugăm să aștepți un moment și să încerci din nou.",
     "Dieses Konto ist noch nicht aktiviert — bitte den Einladungslink öffnen.": "Acest cont nu este încă activat — te rugăm să deschizi linkul de invitație.",
     "Der Dienst ist vorübergehend gesperrt — das liegt NICHT an deinem Passwort. Erneutes Eingeben hilft nicht; bitte den Betreiber informieren.": "Serviciul este blocat temporar — NU este din cauza parolei tale. Reintroducerea nu ajută; te rugăm să informezi operatorul.",
+    "Der Speicher dieses Browsers ist voll — das liegt NICHT an deinem Passwort. Bitte den Betreiber informieren.": "Memoria acestui browser este plină — NU este din cauza parolei tale. Te rugăm să informezi operatorul.",
     "Ein Dokument, dessen Gültigkeitstag vorbei ist. Ohne Gültigkeitsdatum bleibt ein Dokument vorhanden — es wird keine Frist erfunden.": "Un document a cărui zi de valabilitate a trecut. Fără dată de valabilitate, documentul rămâne prezent — nu se inventează niciun termen.",
     "Selbstkontrolle: AZK-Kette unterbrochen — bitte melden.": "Autocontrol: lanțul AZK este întrerupt — te rugăm să raportezi.",
     // 03.09.2026 — deuxieme passe : le francais de l ecran de connexion rejoint

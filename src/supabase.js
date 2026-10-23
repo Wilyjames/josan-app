@@ -7,7 +7,7 @@ import { umgebungVonHost } from "./lib/umgebung.js";
 import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "./lib/kanalstatus.js";
 // S70 (05.09) — le geste que `signOut()` refuse de faire précisément quand on
 // en a besoin. Module-feuille sans aucun import, lui aussi (n°98).
-import { sitzungsSchluessel, sitzungMagazinLeeren } from "./lib/sitzungsmagazin.js";
+import { sitzungsSchluessel, sitzungMagazinLeeren, sitzungsSpeicher } from "./lib/sitzungsmagazin.js";
 
 // ------------------------------------------------------------
 //  UN SEUL BUILD, DEUX MONDES (10.09.2026).
@@ -55,7 +55,7 @@ if (IST_STAGING && (!welt.url || !welt.key))
   throw new Error(`[${UMGEBUNG}] Adresse oder Schlüssel fehlen im Build `
     + "(VITE_SUPABASE_URL_STAGING / VITE_SUPABASE_KEY_STAGING) — kein Rückfall auf die Produktion.");
 
-export const supabase = createClient(welt.url, welt.key);
+export const supabase = createClient(welt.url, welt.key, { auth: { storage: sitzungsSpeicher((() => { try { return typeof window !== "undefined" ? window.localStorage : null; } catch { return null; } })()) } }); // 23.10.2026 : session gardée quand le magasin est plein (lib/sitzungsmagazin.js)
 // L'ŒIL SAIT OÙ IL EST, MÊME SANS SESSION : le monde choisi et l'adresse
 // publique de son projet sont lisibles sur la page (`window.__JOSAN_WELT__`).
 // Lu par les sondes « ohne Sitzung » et par toute vérification à l'écran
