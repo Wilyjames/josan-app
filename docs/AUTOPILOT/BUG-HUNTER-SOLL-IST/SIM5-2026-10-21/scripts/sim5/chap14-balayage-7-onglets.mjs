@@ -132,12 +132,13 @@ async function main() {
     await selectionnerSemaine(c.page, "KW 45");
     const titres = ["Musterstadt A - déroulement nominal", "Musterstadt B - imprévus", "Musterstadt C - évolution de commande"];
     R.semis_post_bascule = [];
-    for (const t of titres) {
+    for (const [i, t] of titres.entries()) {
       const bloc = c.page.locator('[data-anker="mat.baustelle"]', { hasText: t }).first();
       const n = await bloc.locator('[data-anker="mat.position"]').count().catch(() => 0);
       R.semis_post_bascule.push({ baustelle: t, positions: n });
+      // Capture bornée au seul bloc Baustelle/article (zone matériel), jamais la fenêtre entière.
+      await bloc.screenshot({ path: join(dir, `2-woche-kw45-${String.fromCharCode(65 + i)}.png`) }).catch(() => {});
     }
-    await c.page.screenshot({ path: join(dir, "2-woche-kw45.png") }).catch(() => {});
 
     // Semis Box : ajouter une position ATWS (article réel) avec un nombre de Box, sur Baustelle A.
     try {
