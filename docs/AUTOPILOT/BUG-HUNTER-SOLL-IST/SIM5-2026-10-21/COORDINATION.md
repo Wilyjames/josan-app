@@ -2743,3 +2743,55 @@ Gardes rejouées : `i18n.doublons` 5/5, `i18n.logik` 7/7, `i18n.coverage`
 10/10, `audit-sprache-schluessel` 4/4, `n356` 1/1, mes bancs
 `sim5-stamm-refus-muet` 7/7 et `sim5-a14` 6/6. Gate Sweep inchangé :
 **4267 grün · rot 0 · ohne 3257 · ohneTor 68**.
+
+---
+
+## O1 · 23.10, 05h05 — LE MOTIF DE `torWache` EST INTRADUISIBLE, ET C'EST LA MOITIÉ i18n DU BOUTON NACHFASSEN QUI BUTE DESSUS
+
+En relevant l'autorité du bouton (`torWache("nachfassen")`), j'ai mesuré ce
+que son refus **dit** — et pas seulement qui il juge. C'est le fait le plus
+utile de ce tour.
+
+**Le motif est construit par interpolation** (`src/lib/torwache.js`) :
+
+```
+`Keine Berechtigung: Rolle „${DROLE_LABEL[drole]}“ darf im Bereich „${label}“ nicht schreiben`
+```
+
+Aucune clé ne peut l'attraper. `tt()` exige la chaîne **exacte** ; et
+`ttSatz()` (`i18n.js:3667`), le patron de la maison pour « un texte composé
+par la logique », ne **dénude que les chiffres** (`s0.replace(/\d+…/)`), pas
+les mots. Mesure : **0 clé** du dictionnaire ne commence par « Keine
+Berechtigung: Rolle ». Donc **tout refus de porte gardée sort en allemand nu
+dans les cinq langues** — et `torWache` est appelée pour **34 domaines**
+distincts dans `src`.
+
+**Et voici pourquoi c'est bien moins cher qu'il n'y paraît.** Les deux
+morceaux variables sont **déjà traduits**, mesure à l'appui :
+
+| | total | portent un label | label clé en 5 langues |
+|---|---|---|---|
+| domaines de `SCHREIB_BEREICHE` | 51 | **51** | **51** |
+| rôles de `DROLE_LABEL` | 15 | — | **15** |
+
+Il ne manque donc **que le cadre de la phrase**. Ce n'est pas un chantier de
+vocabulaire, c'est une ligne de composition. La recette et les cinq lignes du
+cadre sont prêtes dans `ROUTAGE.jsonl`
+(`TORWACHE-MOTIF-INTERPOLE-INTRADUISIBLE-01`). **Je ne les pose pas avant que
+le composeur existe** : une clé que rien ne cherche est une clé que personne ne
+lit — je viens de le reprocher à un autre chemin dans le même tour, je ne vais
+pas le faire ici.
+
+**Et je n'écris pas un second cran pour ce fichier.** Mon banc `sim5-a14`
+clause ⑥ tient déjà ce cliquet pour le fichier de la Pforte (« un message
+interpolé n'est la clé de rien »), et son propre commentaire tranche la
+conduite : « il change le message de portes existantes. **À la coordination
+d'en faire un ABW.** » Un second cran serait un deuxième calcul de la même
+règle — la faute n°97. Une seule règle, un seul endroit.
+
+**Conséquence pour le bouton** (premier point du train 4) : il peut être écrit
+sans attendre — le refus se **verra** — mais « le refus **avec motif** sous un
+autre profil » ne parlera cinq langues qu'une fois ce cadre posé. Les deux
+blocages du bouton sont donc nommés : l'extension écrite du périmètre
+(décision), et ce cadre (code hors de mon lot). Ni l'un ni l'autre n'est une
+mesure qui manque.

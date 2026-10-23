@@ -819,7 +819,7 @@
     "troisieme_fois": "Mon premier balayage portait sur head -20 des 47 branches et s arretait alphabetiquement JUSTE AVANT les korrektur-* — les seules lignes qui posent des cles. Il rendait « aucune branche » : fausse tranquillite. Troisieme liste tronquee de la nuit apres le head -5 (trois au lieu de onze) et le comptage a l oeil (sept au lieu de huit) ; la premiere des trois que j attrape AVANT de l annoncer.",
     "regle": "Un head dans une mesure est un resultat partiel, jamais un compte. Un balayage qui rend RIEN doit d abord demontrer qu il sait rendre QUELQUE CHOSE."
   },
-  "quand": "2026-10-23T04:50:00+02:00",
+  "quand": "2026-10-23T05:05:00+02:00",
   "gate_sweep": {
     "gruen": 4267,
     "rot": 0,
@@ -894,6 +894,17 @@
       "autorite": "torWache(\"nachfassen\") -> SCHREIB_BEREICHE.nachfassen = master+chefin+qm (roles.js:1608). A LIRE.",
       "ancre": "qm.nachfassen (41 ancres qm.* contre une seule qmcockpit.*, et celle-la est le montage dans ma coque)",
       "i18n": "les deux muets du journal autour de cette file sont fermes ; le motif du refus sera pose des que son texte est arrete"
-    }
+    },
+    "deux_blocages_nommes": [
+      "l extension ecrite du perimetre (decision, pas mesure)",
+      "le cadre intraduisible du motif de torWache (code hors de mon lot) — le bouton peut etre ecrit sans attendre, mais son MOTIF ne parlera cinq langues qu apres"
+    ]
+  },
+  "torwache_motif": {
+    "fait": "le motif de refus de torWache est INTERPOLE -> intraduisible : tt() exige la chaine exacte, ttSatz() ne denude que les chiffres. 0 cle ne commence par « Keine Berechtigung: Rolle ». 34 domaines appellent torWache dans src.",
+    "pourquoi_peu_cher": "les deux morceaux variables sont DEJA des cles en 5 langues : 51/51 labels de domaine, 15/15 labels de role. Il ne manque que LE CADRE.",
+    "ma_moitie": "les cinq lignes du cadre sont redigees et attendent dans ROUTAGE.jsonl ; je les pose le jour ou le composeur existe, pas avant",
+    "pas_de_second_cran": "sim5-a14 ⑥ tient deja ce cliquet ; en ecrire un autre serait la faute n°97",
+    "route": "TORWACHE-MOTIF-INTERPOLE-INTRADUISIBLE-01"
   }
 }
