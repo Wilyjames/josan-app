@@ -69,7 +69,12 @@ describe("le refus 42501 d une adresse : ou il arrive, et ce qu il dit", () => {
       .toContain("onClick={() => onSpeichern(maWerte, bauWerte)}");
     expect(FORM, "et il ne porte aucun toast").not.toContain("toast(");
     expect(FORM, "ni aucun catch").not.toContain("catch");
-    expect(APP, "le gestionnaire, lui, est ici").toContain("onSpeichern={(maWerte,bauWerte)=>{");
+    //  23.10 : cette clause epinglait la FORME du gestionnaire
+    //  (`onSpeichern={(maWerte,bauWerte)=>{`), et elle a rougi le jour ou il est
+    //  devenu `async` pour attendre son verdict. Elle nomme desormais ce qui
+    //  doit rester vrai — le gestionnaire est dans App.jsx, pas dans le
+    //  formulaire — sans figer la facon dont il est ecrit.
+    expect(APP, "le gestionnaire, lui, est ici").toMatch(/onSpeichern=\{(?:async)?\(maWerte,bauWerte\)=>\{/);
     expect(APP, "et le refus arrive par la file des Stammdaten")
       .toContain("if(!e?.bereitsGemeldet)toast(");
   });
