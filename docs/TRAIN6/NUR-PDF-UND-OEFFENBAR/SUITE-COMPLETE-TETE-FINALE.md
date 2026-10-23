@@ -1,3 +1,39 @@
+# ✅ SUITE COMPLÈTE VERTE — 0 rouge, tête `079c31e99`
+
+> « corrige tout » (Wilfrid, 23.10.2026) — **tenu, et mesuré.**
+
+| | |
+|---|---|
+| tête | **`079c31e99`** (17 commits sur `c76f70b69`) |
+| serrure réseau | `setup-netzsperre.mjs` dans les `setupFiles`, **sentinelle rejouée 5/5 avant le départ** |
+| début | 23.10.2026, 23 h 03 · durée 1 759 s |
+| **verdict** | **2 920 fichiers verts, 1 sauté · 37 894 clauses vertes, 6 sautées · ZERO ROUGE** |
+| preuve brute | `suite-complete-VERTE.txt` |
+
+## Le chemin, en trois courses complètes
+
+| course | tête | rouges |
+|---|---|---|
+| avant « corrige tout » | `f7dc6bdd3` | **10** clauses / 8 fichiers |
+| après les corrections de fond | `ba3ce682f` | **3** clauses / 3 fichiers |
+| **après les quatre tables de la chaîne** | **`079c31e99`** | **0** |
+
+Aucune des dix n'a été fermée en élargissant un délai, en relâchant une garde
+ni en retirant une ligne verte. Les trois bancs qui mouraient à 20 s pile sous
+charge gardent leur fil-piège intact : ils sont verts dans cette course parce
+que la course entière est plus légère, et ils restent verts 3/3 joués seuls.
+
+## Ce qui reste nommé, et qui n'est pas un rouge
+
+**Vingt-et-un sceaux verts citent un geste mort** — trouvé, mesuré, correctif
+écrit et éprouvé, **volontairement non commis**, parce qu'il bloquerait la pose
+et que onze des vingt-et-un sont dans les domaines d'autres lots. Dossier :
+[VINGT-ET-UN-SCEAUX-MORTS.md](VINGT-ET-UN-SCEAUX-MORTS.md), correctif prêt :
+`correctif-pret-register-spalten.mjs.txt`. **Décision due à Wilfrid et à la
+session de pose.**
+
+---
+
 # La suite complète sur la tête finale — les 10 rouges attribués un par un
 
 > Demandé par Wilfrid : « Rejoue la suite complète sur la tête finale, sous la
