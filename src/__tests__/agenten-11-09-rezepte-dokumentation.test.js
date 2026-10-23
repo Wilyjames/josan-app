@@ -31,7 +31,7 @@ import {
 } from "../../scripts/v10/schirm/proben/_rz-dok-gemeinsam.mjs";
 import {
   ABTEILUNGEN, PERIODEN, PERIODE_LABEL, EMPFAENGER, MASKE_TEXT, LEER_TEXT,
-  dokuDateiname, periodeSpanne, abteilungenFuer,
+  dokuDateiname, periodeSpanne, abteilungenFuer, archivName,
 } from "../modules/dokumentation/logic.js";
 import { SCHREIB_BEREICHE, DROLE_LABEL, STATS_BASE, DISPO_ALLOW, unentziehbar } from "../lib/roles.js";
 import { AKTION_LABEL } from "../modules/verlauf/aktionen.js";
@@ -334,15 +334,15 @@ describe("⑥ les deux Postfächer, leur bouton, leur archive", () => {
   });
 
   it("l'inventaire s'appelle « 000_Inhaltsverzeichnis.pdf » et ses colonnes sont celles que la recette lit", () => {
-    // SIM5 X05 (22.10.2026, O4) — DESSERRÉ D'UN CRAN, LA LOI INTACTE. Cette
-    // clause citait `= roh`, le nom de la variable qui portait les octets ;
-    // ce `roh` venait d'un `if (roh)` MORT (`pdfBytes` rend toujours un
-    // Uint8Array ou lève, `lib/export/pdf.js:362-365`) et il a disparu avec
-    // lui. La loi que la recette a besoin de voir n'a jamais été le nom de
-    // cette variable : c'est que l'inventaire s'assigne dans l'archive sous
-    // CE nom de fichier exact, celui que `WORTE.verzeichnisDatei` lit juste
-    // en dessous. Seule la ponctuation cède ; le nom, lui, ne cède pas.
-    expect(PORTE).toMatch(/dateien\["000_Inhaltsverzeichnis\.pdf"\] = [^;\n]{1,80};/);
+    // SIM5 X05 (22.10, O4) — DESSERRÉ D'UN CRAN, LA LOI INTACTE : cette clause
+    // citait `= roh`, une variable morte avec son `if (roh)`. SIM5 S118-2
+    // (23.10, O4) — SECOND CRAN, MÊME LOI. Mon correctif S118-2 a fait passer
+    // `repository.js:1468` par `archivName(...)`, et `bugs947/l08/LOW-
+    // dokumentation.test.js:389` INTERDIT depuis la graphie littérale que cette
+    // ligne EXIGEAIT : deux bancs se contredisaient sur la FORME. La loi n'a
+    // jamais été la graphie mais le NOM PRODUIT. Les deux formes sont donc
+    // admises, et le nom est MESURÉ en EXÉCUTANT la règle de la maison.
+    expect(PORTE).toMatch(/dateien\[(?:"000_Inhaltsverzeichnis\.pdf"|archivName\("Inhaltsverzeichnis\.pdf", *0, *[A-Za-z_$][\w$]*\))\] = [^;\n]{1,80};/); expect(archivName("Inhaltsverzeichnis.pdf", 0, new Set())).toBe("000_Inhaltsverzeichnis.pdf");
     expect(WORTE.verzeichnisDatei).toBe("000_Inhaltsverzeichnis.pdf");
     expect(REGEL).toContain("[[\"Nr.\", \"nr\"], [\"Datei\", \"datei\"], [\"Art\", \"art\"], [\"Datum\", \"datum\", \"datum\"]");
     // C'est cet ordre qui autorise `itemsNach(lu, "Tankbeleg")` : la cellule
