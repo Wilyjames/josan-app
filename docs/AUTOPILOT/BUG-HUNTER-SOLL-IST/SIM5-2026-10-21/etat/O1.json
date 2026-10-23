@@ -3,7 +3,7 @@
  "titre": "la coque",
  "modele": "claude-opus-5",
  "branche": "sim5/korrektur-o1",
- "maj_le": "2026-10-23 (07h40) · O1",
+ "maj_le": "2026-10-23 (08h45) · O1 — GEL",
  "etat": "DEUX LOTS RENDUS ET POUSSES, PLUS LA FICHE T4. 0c3febb74 : les TREIZE ecritures du plan visent l identite de la semaine (mon « deux » etait un sous-comptage de mon propre cliquet ; le lot B avait raison trois fois, et 0 trouvaille a sa relecture 8e5bd0fc3). efddc1ea9 : la saisie groupee d adresses n annonce et ne ferme qu APRES le verdict, et sa mutation part par id sur une lecture fraiche — le second defaut, celui qui faisait disparaitre un salarie ajoute pendant la saisie, n etait pas dans la decision. FICHE-T4-O1.md : les dix commits ordonnes, les lignes d App.jsx, les fichiers neufs et les coutures MESUREES branche par branche.",
  "base": {
   "branche": "sim5/korrektur-o1",
@@ -147,7 +147,7 @@
   "lignes": "AuthGate.jsx, App.jsx, NavFaden.jsx et schale/gruppen.js gardent leur compte de lignes exact a chaque geste (numstat n pour n). gruppen.js est le premier de mes fichiers cite par le LAUF 4 par un numero de ligne INTERIEUR a une fonction (zeile 98, einheit gruppenSchreiben) : le compte de lignes ne suffisait pas, il a fallu que la l.98 porte encore l'ACTE cite.",
   "interdits": "aucun skip, aucun todo, aucune assertion affaiblie, aucun timeout hausse, aucun oracle ni registre regenere, aucune exemption du Gate Sweep, aucune migration, aucun compte staging, aucun navigateur, aucun deploiement"
  },
- "prochaine_action_exacte": "Fiche T4 et banc 1928 durci rendus. En attente du prochain pas. Ouverts chez d autres : AdressenErfassen (O3), befundAnsicht von/bis/thema (O3), l ecart Schulung (O3), FAKTEN-NACHFASSEN-ANKER (O6), preuve d ecran A4/SAP (S1-bureau), TORWACHE (Istzeiten). Et la couture App.jsx:14347 avec integration-batch-b attend une decision de la coordination.",
+ "prochaine_action_exacte": "GEL. Tete T4 rendue, je m arrete. A reprendre quand l usage revient : la moitie chantiers du geste d adresses (n annoncer que le confirme, dire le reste « en cours », phrase neuve en cinq langues). Ouverts chez d autres : AdressenErfassen (O3), befundAnsicht von/bis/thema (O3), l ecart Schulung (O3), FAKTEN-NACHFASSEN-ANKER (O6), preuve d ecran A4/SAP (S1-bureau), TORWACHE (Istzeiten).",
  "session": "SESSION CLOUD (la premiere d'O1 en cloud, ouverte apres que Wilfrid a autorise le cloud le 22.10 vers 13 h 20). La session LOCALE d'O1 avait rendu le lot X12/X14 le matin ; ce qui suit est un lot NEUF, sur la meme branche, fondu sur origin/sim5/kampagne.",
  "lot_x04_cloud_22_10": {
   "abw": "ABW-X04-LOHNMONAT-LO-SETZEN",
@@ -1069,5 +1069,16 @@
   "preuve_de_bout_en_bout": "App.jsx:1928 REELLEMENT rendu inconditionnel : ⑪ et ⑫ rouges, les douze autres vertes. Restaure, md5 identique avant/apres, git diff vide.",
   "app_jsx": "NON MODIFIE (test seul, comme demande)",
   "gardes": "bancs 14·10·9·5·8·6·7·14 ; eslint muet ; i18n.coverage 10/10 ; gate sweep 4267·0·3257·68"
+ },
+ "tete_T4_23_10": {
+  "tete": "ce commit ; avant lui efddc1ea9 (adresse attend son verdict), 79fde490f (banc 1928 durci), 15cf29384 (fiche T4)",
+  "dernier_geste": "LNView, une seule autorite pour le mois — forme du lot B (ba4d8ff76), verifiee sur ma base avant d agir",
+  "le_trou": "deux gardes cote a cote sur 14347, chaque site devait appeler LES DEUX ; les sept sites existants le font (14413, 14424, 14535, 14567/14568, 14581, 14589, 14661) mais un site FUTUR n appelant que nurLesenStop perdrait le mois EN SILENCE",
+  "la_ligne": "nurLesenStop DELEGUE : if(!nurLesen)return lnMonatStop(r) ; lnMonatStop inchange au caractere pres, declare en premier ; sites intouches ; 1 ligne pour 1, 22593 inchangees",
+  "priorites_mesurees": "les sites consultent le mois D ABORD donc son « err » garde la main et nurLesenStop n est jamais atteint quand le mois est clos — aucun double message ; mois ouvert : une evaluation pure de plus, silencieuse ; lecture seule : son avertissement passe devant",
+  "banc": "sim5-o1-lnview-eine-autoritaet-fuer-den-monat 5/5 ; le comportement joue sur le TEXTE REEL de la ligne (new Function + doublures) sur six cas ; rejoue sur l ancienne forme : QUATRE clauses rouges sur cinq, dont celle du comportement",
+  "mon_erreur": "ma clause ④ attendait NEUF lnMonatStop( et en a trouve huit : la declaration n est pas un appel. Huit = sept sites + la delegation. Corrigee sur place.",
+  "gele_non_fait": "la moitie CHANTIERS du geste d adresses (S1-bureau 3c689166f, trouvaille JUSTE) : l ecriture de semaine n a AUCUN verdict par construction (plane ne rend rien ; jetztSchreiben ne leve jamais et avale le refus dans aufFehler). Remede a faire : n annoncer que le confirme et dire le reste « en cours » — demande une phrase neuve en cinq langues.",
+  "gardes": "neuf bancs 5·14·10·9·5·8·6·7·14 ; eslint muet ; i18n.coverage 10/10 ; gate sweep 4267·0·3257·68"
  }
 }

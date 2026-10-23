@@ -3975,3 +3975,77 @@ restauré : `md5` identique avant/après, `git diff` vide sur `App.jsx`.
 Gardes : `App.jsx` **non modifié** ; mes huit bancs
 `14 · 10 · 9 · 5 · 8 · 6 · 7 · 14` ; eslint muet ; `i18n.coverage` 10/10 ; gate
 sweep **4267 grün · rot 0 · ohne 3257 · ohneTor 68**.
+
+## O1 · 23.10 — TÊTE T4 : LNVIEW, UNE SEULE AUTORITÉ POUR LE MOIS (gel)
+
+Dernier geste avant le gel, sur la forme proposée par le lot B (`ba4d8ff76`) et
+**vérifiée sur ma base avant d'agir**.
+
+### Le trou que la couture a révélé dans MON côté
+
+Chez moi, deux gardes vivent côte à côte sur `App.jsx:14347` et **chaque site
+doit appeler les deux** : `lnMonatStop` (le mois central) puis `nurLesenStop`
+(la lecture seule). Les **sept** sites existants le font, dans cet ordre —
+mesuré : `14413`, `14424`, `14535`, `14567/14568`, `14581`, `14589`, `14661`.
+Mais un site **futur** qui n'appellerait que `nurLesenStop` — le réflexe
+naturel — **perdrait le mois en silence**. Une saisie dans un mois clos
+passerait, et personne ne le verrait.
+
+### Une ligne, et rien d'autre
+
+`nurLesenStop` **délègue** au mois au lieu de rendre `false` nu :
+`if(!nurLesen)return lnMonatStop(r);`. `lnMonatStop` est **inchangé au
+caractère près**, seulement déclaré **en premier**. Les sites existants ne
+bougent pas. **1 ligne pour 1**, 22593 inchangées.
+
+**Les priorités ne changent pas**, et je l'ai mesuré plutôt que supposé : les
+sites consultent le mois **d'abord**, donc son « err » garde la main et
+`nurLesenStop` n'est jamais atteint quand le mois est clos — **aucun message ne
+double**. Quand le mois est ouvert, la délégation ajoute une évaluation de plus,
+**pure** (`zentralesMonatsUrteil` lit `lnMonatZu`), et silencieuse. Et en
+lecture seule, l'avertissement de lecture seule passe devant : l'écran s'arrête
+de toute façon, et deux voix pour un seul geste refusé seraient une de trop.
+
+### Le banc
+
+`sim5-o1-lnview-eine-autoritaet-fuer-den-monat.test.js`, 5/5, et il joue le
+**comportement sur le texte réel de la ligne** (construite avec des doublures
+par `new Function` — c'est la ligne du fichier, pas une copie écrite dans le
+banc) sur **six cas** : mois ouvert en écriture, mois clos en écriture (**le
+gain** : un site qui n'appelle que `nurLesenStop` est protégé et entend le
+motif), lecture seule, lecture seule **et** mois clos (une seule voix), le site
+apparié mois clos (le mois tranche le premier, une seule fois), le site apparié
+mois ouvert (silence).
+
+**Preuve qu'il sait rougir** : rejoué sur l'ancienne forme du fichier, **quatre
+clauses rouges sur cinq** — dont celle du comportement. Puis la forme neuve
+réappliquée, `1 ligne pour 1`.
+
+**Une erreur à moi, corrigée sur place** : ma clause ④ attendait **neuf**
+occurrences de `lnMonatStop(` et en a trouvé huit — la déclaration
+`const lnMonatStop=` n'est pas un appel et ne compte pas. Huit, c'est sept sites
+plus la délégation neuve. La clause le dit maintenant, et compte aussi les sept
+`if(lnMonatStop(` en tête de site.
+
+### Ce qui part en T4, et ce qui attend
+
+Tête : ce commit. Avant lui : `efddc1ea9` (l'adresse attend son verdict),
+`79fde490f` (banc 1928 durci), `15cf29384` (fiche T4).
+
+**N'ATTEND PAS DE MOI, et je le dis pour qu'on ne le croie pas fait** : la
+moitié **chantiers** du geste d'adresses (S1-bureau, `3c689166f`) part encore
+par `mut()` → `updateWeek` → `saveWeekDebounced` **sans verdict**, et le message
+annonce les deux comptes. Sa trouvaille est **juste**. J'ai mesuré pourquoi :
+`saveWeekDebounced` est `(w)=>saveT.current.plane(w.tag,w)` et `plane`
+(`schreibfile.js:146`) **ne rend rien** — elle pose un minuteur. Pire,
+`jetztSchreiben` « ne lève jamais » et rend `true` dès qu'une valeur **est
+partie**, le refus étant avalé dans `aufFehler` : **l'écriture de semaine n'a
+donc aucun verdict à attendre, par construction**. Sa voix est le miroir
+`App.jsx:1928` — celui que j'ai justement fait parler. Le remède honnête est
+donc le second que la coordination a nommé : n'annoncer que ce qui est confirmé
+et dire le reste « en cours ». Cela demande une phrase neuve en cinq langues.
+**Gelé, non fait.**
+
+Gardes : `App.jsx` **1 ligne pour 1**, 22593 ; mes **neuf** bancs
+`5 · 14 · 10 · 9 · 5 · 8 · 6 · 7 · 14` ; eslint muet ; `i18n.coverage` 10/10 ;
+gate sweep **4267 grün · rot 0 · ohne 3257 · ohneTor 68**.
