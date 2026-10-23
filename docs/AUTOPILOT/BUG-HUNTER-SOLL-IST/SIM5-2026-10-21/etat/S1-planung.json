@@ -372,5 +372,14 @@
       "evidence/M01-SCHICHT-FROID-V2/m01-froid-v2-2026-10-23T03-37-10-151Z.json"
     ],
     "rendu": "S1-planung : perte a froid -- reproduite (2e confirmation, sans TypeError)"
+  },
+  "CRENEAU_03h41_UTC_23_10_read_from_sync_fehler_retour_backend": {
+    "localStorage_v2_read_from": null,
+    "localStorage_v2_planung_sync_fehler": null,
+    "interpretation_sync_fehler_vide": "selon le critere d O1 : vide = rien n a ete tente (note : ce journal n est rempli que par la branche backend dual, pas tables, mais son vide reste coherent)",
+    "retour_sauvegarde_observable": false,
+    "raison_retour_non_observable": "writeWeekZusammengefuehrt commence toujours par this.readWeek -> plan_woche_lesen ; cette requete est absente de la fenetre du geste les deux fois (03h17, 03h36) -- la fonction ne semble jamais appelee, donc pas de retour a lire",
+    "planungBackend_effectif": "tables",
+    "rendu": "S1-planung : read_from=null ; sync_fehler=vide (rien tente) ; retour=aucun ; backend=tables"
   }
 }

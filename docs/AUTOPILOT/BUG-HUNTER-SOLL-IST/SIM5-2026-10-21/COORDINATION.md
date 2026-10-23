@@ -1806,3 +1806,33 @@ sans TypeError cette fois). Piste resserrée pour O1 :
 `writeWeekZusammengefuehrt` pour ce champ — `this.readWeek(tag)`,
 qui ouvre TOUJOURS cette fonction, n'apparaît jamais dans la fenêtre
 du geste.
+
+## 23.10, 03h42 UTC — S1-planung : read_from / sync_fehler / retour / backend
+
+Lecture seule (pas de nouveau geste d'écriture — la perte est déjà
+reproduite deux fois) :
+
+- `localStorage['v2:read_from']` = **null** (pas de surcharge locale).
+- `localStorage['v2:planung:sync_fehler']` (SYNC_LOG_KEY,
+  `planung.js:101-112`) = **null/vide**. Selon le critère même d'O1 :
+  vide = **rien n'a été tenté**. (Note de lecture : ce journal n'est
+  rempli QUE par `logSyncFehler`, appelé uniquement depuis la branche
+  backend `"dual"` — `queueTablesWrite(...).catch(logSyncFehler)`,
+  `planung.js:771` — pas depuis la branche `"tables"` qui est la
+  mienne ; son vide est donc cohérent avec les deux backends, mais
+  confirme qu'aucune tentative "dual" n'a eu lieu non plus.)
+- **Retour de la sauvegarde** : **aucun `{gespeichert, unveraendert}`
+  observable, et aucune exception**. Je ne peux pas le lire
+  directement (ni loggé par le code, ni exposé sur `window`), mais sa
+  conséquence l'est : `writeWeekZusammengefuehrt` commence toujours
+  par `this.readWeek(tag)` (`plan_woche_lesen`), et cette requête est
+  **totalement absente** de la fenêtre du geste — deux fois de suite
+  (03h17 et 03h36). Le retour n'existe probablement pas parce que la
+  fonction n'est jamais appelée.
+- **`planungBackend()`** = **"tables"** (déduit de
+  `app_config.read_from.planung = "tables"`, lu avec succès AVANT le
+  geste — confirmé 03h40).
+
+**S1-planung : read_from=null ; sync_fehler=vide (rien tenté) ;
+retour=aucun (writeWeekZusammengefuehrt jamais appelée, cohérent avec
+l'absence de plan_woche_lesen) ; backend=tables.**
