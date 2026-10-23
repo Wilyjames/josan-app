@@ -2480,3 +2480,384 @@ nomment :
   Cette seconde voie est celle que le dossier recommande à ses propres frais :
   `aktionen.js:1264-1265` garde la trace d'une morsure identique — « *l'annulation
   écrivait `tag_duplizieren_zurueck` : la trace nommait un autre acte* ».
+
+---
+
+## 23.10.2026 · les deux pas : le premier rendu, le second n'est pas mon fichier
+
+### ① STAMM-REFUS-MUET — rendu (`6ac56c9a8`)
+
+**Rouge d'abord**, et la clause VERTE du départ est le cœur du diagnostic :
+`upd` (`App.jsx:18561`) attrape et dit déjà son motif, et le champ Telefon
+passe bien par cette porte (`:19370`). **L'écran savait parler ; la coque ne lui
+donnait rien à dire.**
+
+La cause est dans mon fichier : `stammdatenSchreiben`
+(`lib/lohnsaetze.js:645-650`) rend `ok`, et `false` est la façon dont la maison
+nomme « le serveur n'a pas écrit » (le `if (st === 403) return false` que
+`storage.js:747` cite). **La même fonction, deux cents lignes plus haut, LÈVE
+sur ce même `false` pour la clé de paie** (`:589-596`). Mais
+`mutiereStammdaten` attendait la promesse **sans regarder sa valeur**. Geste :
+`App.jsx:2463`, **remplacement 1:1** (`@@ -2463 +2463 @@`, 22593 lignes des deux
+côtés). Plus la clé du motif dans les cinq langues.
+
+**Ce que je ne prétends pas :** sans navigateur ni staging, je ne peux pas dire
+que c'est CE chemin qui a produit le silence mesuré. Un **second candidat** est
+mesuré et routé : `istVerweigert` (`storage.js:13-16`) ne reconnaît un refus
+que par un `status` 4xx **numérique**, alors qu'`istRechtRefus`
+(`data/repositories/planung.js:436`) reconnaît le même refus par
+`code === "42501"` ou « Keine Berechtigung ». **Un refus qui porte le code et
+pas le statut est donc nommé hors ligne** : mis en file en silence, l'écran
+garde la valeur tapée, rien n'est dit — exactement la faute que
+`storage.js:745-752` raconte avoir déjà fermée une fois, avec un prédicat qui
+ne lit pas ce que l'autre lit. `src/lib/storage.js` n'est pas mon périmètre.
+
+**Et « que le champ ne s'offre même pas » :** je ne le fais pas, et voici
+pourquoi. `SCHREIB_BEREICHE` (`roles.js:1095`) porte huit domaines —
+`plan`, `material`, `fuhrpark`, `bestaetigung`, `durchfuehrung`, `zeitbefund`,
+`nachtrag`, `abschluss` — et **aucun ne gouverne les Stammdaten**. Il n'existe
+donc **aucune autorité** à lire. Écrire une liste de profils dans `App.jsx`
+serait la faute n°97 : une seconde écriture de la règle, qui divergerait au
+premier profil ajouté. La recette est donc : **l'autorité se crée dans
+`roles.js`** (un domaine `stammdaten`, ou un prédicat exporté), et **je pose la
+moitié écran le jour où elle existe** — `readOnly` sur les champs de la fiche,
+lu à la matrice, jamais recopié.
+
+### ② Le bouton « Nachfassen » — **c'est le fichier d'O5**
+
+`PERIMETRES-SIM5.md:96` : **O5** tient `src/modules/{ln,projekte,statistik,
+audit,notation}`. `src/modules/audit/components/QmUebersicht.jsx` est donc à
+O5, pas à moi (`:92` : moi = `App.jsx` seul intégrateur, `modules/schale`,
+`modules/navigation`, `AuthGate.jsx`, plus `styles.js` et les clés i18n). Je
+n'écris pas dans le fichier d'un autre lot : c'est la règle qui existe pour
+qu'on ne se marche pas dessus.
+
+Mais la mesure est faite, et elle **tranche deux choses que le relais laissait
+ouvertes** :
+
+* **Le nom de l'ancre est `qm.nachfassen`, pas `qmcockpit.nachfassen`** — et
+  pour une raison, pas par goût : dans tout `src`, il y a **41 ancres `qm.*`
+  contre UNE SEULE `qmcockpit.*`**, et cette seule-là est **dans mon fichier**
+  (`App.jsx:5731`, `data-anker="qmcockpit.tor"`, le montage de
+  `<QmUebersicht>`). Le préfixe `qmcockpit.` nomme donc **la porte de la coque**
+  vers la vue ; tout ce qui vit **dedans** porte `qm.*`. Un bouton dans
+  `QmUebersicht.jsx` est dedans. La fiche FAKTEN suit donc dans le même commit,
+  comme la coordination l'a prévu.
+* **Le domaine `nachfassen` n'existe pas — et ne doit pas être créé.** La
+  maison résout déjà la question : `NACHFASS_DOMAENE`
+  (`modules/audit/nachfassen.js`, **présent sur le train, absent de ma
+  branche**) associe la file au domaine de la matrice qui répond pour elle
+  (`tankanfrage → kraftstoff`, `antrag → antraege`), et `nachfassEmpfaenger`
+  **demande à la matrice** au lieu d'écrire une liste. Créer un domaine
+  `nachfassen` à côté serait une seconde écriture de cette règle. Le refus doit
+  donc se lire sur **le domaine de la file relancée**, et son motif porter ce
+  domaine.
+
+Deux faits qui comptent pour le planning : `nachfassen.js` et
+`nachfassenRepository.js` **existent sur le train et pas chez moi** — le travail
+est donc déjà commencé par un autre lot, sur une branche basée train. Et le code
+`qm_nachgefasst` qu'il émet n'a **toujours pas de libellé** dans
+`AKTION_LABEL` : c'est le rouge que j'ai routé tout à l'heure, et il reste
+ouvert.
+
+---
+
+## O1 · 23.10, 04h30 — JE ME SUIS TROMPÉ DEUX FOIS, ET PAS D'UNE MAUVAISE MESURE : J'AI MESURÉ LA MAUVAISE BASE
+
+Avant tout le reste, la correction que je dois au registre. Deux affirmations
+que j'ai écrites plus haut dans ce fichier sont **fausses sur le train**, et
+je les ai écrites comme des faits :
+
+1. « **Le domaine `nachfassen` n'existe pas — et ne doit pas être créé.** »
+   Il **existe**. `roles.js:1608`, et je viens de le relire dans l'autorité
+   elle-même : `SCHREIB_BEREICHE.nachfassen → ["master","chefin","qm"]`.
+2. « **le code `qm_nachgefasst` n'a toujours pas de libellé dans
+   `AKTION_LABEL`** — c'est le rouge que j'ai routé, et il reste ouvert. »
+   Il **a** son libellé : `aktionen.js:363`,
+   `qm_nachgefasst: "QM hat nachgefasst"`. Le rouge que j'ai routé là-dessus
+   n'existe pas. **Je le retire.**
+
+Les deux étaient vraies **de ma branche** et d'une tête de train plus
+ancienne. Ma branche est *contenue dans* le train — donc le train contient ce
+que ma branche n'a pas, et une prémisse sur ce qui **existe** ne se mesure
+jamais ailleurs qu'à la tête du train. Je l'écris comme règle, pas comme
+excuse : **mesurer avant d'affirmer ne suffit pas ; il faut mesurer sur la
+base dont on parle.**
+
+Fusion faite comme demandé (merge, jamais rebase) : `origin/sim5/train-3-compo`
+(`a751e1457`) dans `sim5/korrektur-o1`, base commune `70a5825ee`, 543 fichiers
+divergents, deux conflits résolus **par union** (`src/i18n.auto.js`,
+`ROUTAGE.jsonl`). Nouvel invariant du Gate Sweep **sur cette base** :
+`4267 grün · rot 0 · ohne 3257 · ohneTor 68` (il était `4206 / 0 / 3197 / 68`
+sur ma branche seule ; `ohneTor` ne bouge pas). `App.jsx` : 22593 lignes.
+
+## O1 · 23.10 — `ABW-EINSATZLEITER-STAMM-REFUS-MUET`, REMESURÉ SUR LE TRAIN
+
+### La porte, enfin nommée
+
+L'écriture des Stammdaten passe par `stammdatenSchreiben`
+(`src/lib/lohnsaetze.js:521`). Elle a **trois** sorties de refus, et elles ne
+se valent pas :
+
+| chemin | ce qui refuse | la phrase | arrive à `tt()` ? |
+|---|---|---|---|
+| A — régime documentaire | `darfDokumentRegel(drole)` (`:561`) | « Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel » | **oui**, par les deux appelants |
+| B — clé de paie | `ok===false` (`:591-596`) | « Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen. » | **non** — voir le silence |
+| C — le blob | `return ok` | (aucune : ma garde de `:2463` en pose une) | oui, mais dormante |
+
+Les deux phrases de A et B **n'étaient des clés dans aucune langue**. C'est
+le muet, et il est réparé : dix clés posées en fin de chacun des cinq blocs
+de `src/i18n.auto.js` (13265 → **13267** par langue, symétrique, le module se
+charge). Registre de la maison respecté et non réinventé : `Sperrregel` →
+« règle de blocage » (trois clés existantes), `Keine Berechtigung` → « Pas
+d'autorisation », `Lohnsätze` → « taux horaires » / « wage rates » /
+« ücret tarifeleri » / « stawki płac » / « tarife salariale ».
+
+### Ma propre correction de `:2463` est juste mais DORMANTE — je le dis
+
+`mutiereStammdaten` écrit par `sSet`, et **`sSet` ne rend jamais `false` : il
+JETTE** (branche `if(verweigert){meldeSchreiben(key);throw e;}` ; aucun
+`return false` dans son écrivain interne). Le `false` vient de l'**autre**
+point d'écriture, `spiegelSchreiben` (`App.jsx:1927`,
+`.catch(e=>{… return false})`). Donc ma garde `ok===false` posée en `:2463`
+parlera le jour où ce point d'écriture change — **pas aujourd'hui**. Ce qui
+dit le refus du champ Telefon aujourd'hui, c'est le **jet** de `sSet`, rendu
+par le `catch` de `upd` (`:18561`) — et il porte **le message du serveur**,
+pas une phrase de la maison. J'écris la mesure sur la ligne elle-même
+(remplacement 1:1, `@@ -2463 +2463 @@`) pour que la garde ne passe pas pour la
+fermeture.
+
+### LE SILENCE QUI RESTE — et il n'est pas dans mon lot
+
+C'est le chemin B, et c'est le pire des trois : `bereitsGemeldet = true`
+(`lohnsaetze.js:594`) promet « quelqu'un l'a dit ». **Personne ne l'a dit.**
+`spiegelSchreiben` ne toaste que la **collision** ; hors collision il fait un
+`console.warn` et rend `false`, en silence. Et le seul appelant qui lit le
+drapeau (`App.jsx:2441`) **supprime le toast** sur cette foi. Résultat : un
+refus définitif de la clé de paie ne produit **rien à l'écran**.
+
+Je ne le recouvre pas depuis mon fichier. Retirer le test du drapeau en
+`:2441` donnerait un **double** toast sur le seul cas où il est vrai (la
+collision, déjà annoncée) : « recouvrir une règle n'est pas la corriger ». La
+réparation est **à la source** : poser `bereitsGemeldet` seulement quand le
+refus a vraiment été annoncé. `src/lib/lohnsaetze.js` n'est pas mon lot →
+routé, avec la recette.
+
+### Aucune autorité pour le blob — et c'est voulu, donc je n'en fabrique pas
+
+Mesure sur le train : `SCHREIB_BEREICHE` a **51 domaines**, et **aucun ne
+s'appelle `stammdaten`**. Le code source dit pourquoi, mot pour mot : « Fermer
+tout `app:stammdaten` à qui n'a pas ce droit casserait des circuits réels »
+(baustelleCascade, la restauration d'un backup, la première sauvegarde du rôle
+`lohn`). La maison garde **le domaine du champ écrit**, pas le blob entier.
+
+Donc, comme demandé : **il n'y a pas d'autorité à lire pour le blob**, et je
+**ne pose aucune moitié d'écran en lecture seule** et **ne crée aucune liste
+de profils**. « Je pose la moitié écran le jour où elle existe » — elle
+n'existe pas, et son absence est documentée dans la source, pas oubliée.
+
+### Le banc
+
+`src/__tests__/sim5-stamm-refus-muet-die-schale-ignorierte-die-antwort.test.js`,
+**7/7**, rouge d'abord (clause ⑤ a montré les deux phrases muettes avant que
+je pose les clés). Trois clauses ajoutées : ⑤ balaie les phrases **depuis la
+source** (une phrase ajoutée demain est comptée sans toucher au banc) ; ⑥
+prouve que le refus du régime documentaire atteint vraiment `tt()` ; ⑦ est un
+**cran et non un gel** — il compte les refus qui se déclarent « déjà
+annoncés » (1 aujourd'hui) et interdit d'en ajouter ; le jour où la source le
+retire, le compte tombe à 0 et le banc **reste vert**.
+
+Gardes du dictionnaire rejouées après la pose : `i18n.doublons` 5/5,
+`i18n.logik` 7/7, `i18n.coverage` 10/10, `audit-sprache-schluessel` 4/4, et mes
+deux autres bancs (`sim5-a14` 6/6, `sim5-kasten-01` 5/5). Gate Sweep inchangé.
+
+### Le pas (2) n'est plus à moi
+
+Le bouton Nachfassen va à O6 (§9, auteur de la porte). Je ne pose que les
+clés i18n qu'il nomme — et je retire le rouge `qm_nachgefasst` que je lui
+avais routé à tort (voir la correction en tête de cette entrée).
+
+---
+
+## O1 · 23.10, 04h50 — « O1 : STAMM-REFUS-MUET RENDU ». ET LE BOUTON NACHFASSEN EST BLOQUÉ SUR UNE DÉCISION, PAS SUR UNE MESURE
+
+**Rendu** (poussé, `e0704a0b3`) : voir l'entrée précédente. Banc 7/7, rouge
+d'abord, dix clés posées, le silence qui reste nommé et routé, et l'absence
+d'autorité pour le blob dite avec sa mesure plutôt que comblée par une liste
+de profils inventée.
+
+### Le bouton Nachfassen : j'ai lu la décision, pas le relais
+
+`d595cd535` (Wilfrid, 23.10 04h00) dit mot pour mot : « le bouton et le refus
+avec motif sous un autre profil = **O1, premier point du train 4** ». Je l'ai
+vérifié moi-même : ce commit ne touche **que** `COORDINATION.md` — il
+**n'a pas modifié le tableau des périmètres**. Et `PERIMETRES-SIM5.md:96`
+donne `src/modules/{ln,projekte,statistik,audit,notation}` à **O5**, tandis que
+`:177` dit : « Le périmètre de chacune reste écrit dans le tableau ci-dessus :
+**il ne change pas** ».
+
+Le fichier à écrire est `src/modules/audit/components/QmUebersicht.jsx`. La
+tâche m'est donnée, **le fichier ne l'est pas**. Je demande donc l'extension
+écrite (`ROUTAGE.jsonl`, `DEMANDE-EXTENSION-ECRITE-QMUEBERSICHT-01`) et
+**je n'ouvre pas le fichier avant**.
+
+### Ce qui est déjà fait, sans toucher au fichier d'un autre
+
+* **Rien à changer dans ma coque — et c'est mesuré.** `App.jsx:5731` monte
+  `<QmUebersicht welt={menueWelt} profil={drole} onGehZu={(v)=>go(v)}/>` :
+  le profil que `torWache("nachfassen")` doit juger est **déjà passé**. Le
+  geste entier vit dans le fichier d'O5. Je ne fabrique pas un demi-travail
+  dans App.jsx pour avoir l'air d'avancer.
+* **L'autorité est relevée et vérifiée** : `torWache("nachfassen")` interroge
+  `SCHREIB_BEREICHE.nachfassen` = **master + chefin + qm** (`roles.js:1608`).
+  Elle existe : **on la lit**, on ne recopie aucune liste et on ne crée aucun
+  domaine. Limite de Wilfrid du 22.10 21h05 inchangée : le QM pointe, il ne
+  décide rien.
+* **Et j'ai corrigé la recette que j'avais moi-même remise à O5.** Mon point
+  « le domaine `nachfassen` n'existe pas et ne doit pas être créé » était
+  faux : j'avais compté huit domaines sur **ma branche** (`roles.js:1095`) là
+  où le train en porte **51**. Suivre ma recette aurait conduit à ne pas lire
+  une autorité qui existe — donc à en écrire une seconde : **exactement la
+  faute n°97 que je prétendais éviter**. Correction écrite et adressée à O5.
+
+### Le vrai défaut était juste à côté, et il est fermé
+
+En vérifiant mon erreur, j'ai trouvé mieux que mon erreur. `qm_nachgefasst`
+**a** son libellé (`aktionen.js:363`, « QM hat nachgefasst ») — mais ce
+libellé n'était une **clé dans aucune des cinq langues**, alors que son voisin
+immédiat `nachfass_bestaetigt` l'était. Une ligne du Verlauf sortait donc en
+**allemand nu** pour un lecteur français, turc, polonais ou roumain.
+
+Mesure : **677 codes** dans `AKTION_LABEL`, **deux muets** —
+`qm_nachgefasst` et `einsatz_freigabe_entfallen`. La maison tenait déjà la
+règle à 675/677 ; je l'ai rendue **exigible** au lieu de l'inventer. Dix clés
+posées (13267 → **13269** par langue), et un banc neuf :
+`src/__tests__/sim5-verlauf-jede-aktion-spricht-fuenf-sprachen.test.js`,
+**4/4**, rouge d'abord sur les deux. C'est un **cran, pas un gel** : il compte
+les muets et interdit d'en ajouter, sans figer ni leur nombre ni leurs noms —
+un libellé posé demain sans ses cinq langues fait rougir **celui qui le pose**,
+et réparer fait **baisser** le compte, donc personne ne devient rouge en
+réparant.
+
+Gardes rejouées : `i18n.doublons` 5/5, `i18n.logik` 7/7, `i18n.coverage`
+10/10, `audit-sprache-schluessel` 4/4, `n356` 1/1, mes bancs
+`sim5-stamm-refus-muet` 7/7 et `sim5-a14` 6/6. Gate Sweep inchangé :
+**4267 grün · rot 0 · ohne 3257 · ohneTor 68**.
+
+---
+
+## O1 · 23.10, 05h05 — LE MOTIF DE `torWache` EST INTRADUISIBLE, ET C'EST LA MOITIÉ i18n DU BOUTON NACHFASSEN QUI BUTE DESSUS
+
+En relevant l'autorité du bouton (`torWache("nachfassen")`), j'ai mesuré ce
+que son refus **dit** — et pas seulement qui il juge. C'est le fait le plus
+utile de ce tour.
+
+**Le motif est construit par interpolation** (`src/lib/torwache.js`) :
+
+```
+`Keine Berechtigung: Rolle „${DROLE_LABEL[drole]}“ darf im Bereich „${label}“ nicht schreiben`
+```
+
+Aucune clé ne peut l'attraper. `tt()` exige la chaîne **exacte** ; et
+`ttSatz()` (`i18n.js:3667`), le patron de la maison pour « un texte composé
+par la logique », ne **dénude que les chiffres** (`s0.replace(/\d+…/)`), pas
+les mots. Mesure : **0 clé** du dictionnaire ne commence par « Keine
+Berechtigung: Rolle ». Donc **tout refus de porte gardée sort en allemand nu
+dans les cinq langues** — et `torWache` est appelée pour **34 domaines**
+distincts dans `src`.
+
+**Et voici pourquoi c'est bien moins cher qu'il n'y paraît.** Les deux
+morceaux variables sont **déjà traduits**, mesure à l'appui :
+
+| | total | portent un label | label clé en 5 langues |
+|---|---|---|---|
+| domaines de `SCHREIB_BEREICHE` | 51 | **51** | **51** |
+| rôles de `DROLE_LABEL` | 15 | — | **15** |
+
+Il ne manque donc **que le cadre de la phrase**. Ce n'est pas un chantier de
+vocabulaire, c'est une ligne de composition. La recette et les cinq lignes du
+cadre sont prêtes dans `ROUTAGE.jsonl`
+(`TORWACHE-MOTIF-INTERPOLE-INTRADUISIBLE-01`). **Je ne les pose pas avant que
+le composeur existe** : une clé que rien ne cherche est une clé que personne ne
+lit — je viens de le reprocher à un autre chemin dans le même tour, je ne vais
+pas le faire ici.
+
+**Et je n'écris pas un second cran pour ce fichier.** Mon banc `sim5-a14`
+clause ⑥ tient déjà ce cliquet pour le fichier de la Pforte (« un message
+interpolé n'est la clé de rien »), et son propre commentaire tranche la
+conduite : « il change le message de portes existantes. **À la coordination
+d'en faire un ABW.** » Un second cran serait un deuxième calcul de la même
+règle — la faute n°97. Une seule règle, un seul endroit.
+
+**Conséquence pour le bouton** (premier point du train 4) : il peut être écrit
+sans attendre — le refus se **verra** — mais « le refus **avec motif** sous un
+autre profil » ne parlera cinq langues qu'une fois ce cadre posé. Les deux
+blocages du bouton sont donc nommés : l'extension écrite du périmètre
+(décision), et ce cadre (code hors de mon lot). Ni l'un ni l'autre n'est une
+mesure qui manque.
+
+---
+
+## O1 · 23.10, 05h20 — CONSTAT-TRAIN-3-03 ET -04 RENDUS : LES HUIT REFUS DU LOHN PARLENT CINQ LANGUES, ET LE BOUTON QUI NE TRAVERSAIT PAS LE DICTIONNAIRE Y PASSE
+
+Les deux constats tiennent dans **un** banc, et c'est volontaire : **c'est la
+même phrase qui sort par deux portes.** Poser les quarante clés sans corriger
+`App.jsx:16930` aurait laissé ce chemin-ci muet **pour toujours**, pendant que
+ses voisins du même panneau parlaient.
+
+* **CONSTAT-03.** Huit refus constants (`src/modules/lohn/azk.js`, six ;
+  `src/modules/lohn/sonderfall.js`, deux), **aucun** n'était une clé dans
+  aucune des cinq langues. L'écran, lui, les passait **déjà** par `tt()`
+  (`NachweisTab.jsx`, les deux `catch` : `toast(tt(e.message || "Fehler"),
+  "err")`). La chaîne était donc complète **sauf le dictionnaire** — huit
+  motifs sortaient en allemand. **40 clés posées** (13269 → **13277** par
+  langue, symétrique), en fin de chacun des cinq blocs de `src/i18n.auto.js`
+  et **pas** dans `i18n.js` (note 273, comme demandé).
+* **CONSTAT-04.** `App.jsx:16930` toastait `String((f8&&f8.message)||f8)`
+  **sans `tt()`**. Corrigé en **remplacement 1:1** (`@@ -16930 +16930 @@`,
+  App.jsx reste à 22593 lignes) : le refus du Sonderfall passe maintenant par
+  le dictionnaire comme ses voisins.
+
+**Les textes ne sont pas de moi, et je ne les ai pas pris sur la foi du
+relais.** Istzeiten les a écrits (`sim5/feature-istzeiten-zentral`,
+`5bfd57200`) en citant cinq voisines du **même panneau** pour tenir le
+registre. **J'ai vérifié les cinq citations** dans le dictionnaire avant de
+poser : « AZK-Korrektur zurückgenommen », « Sonderfall », « Eine Ablehnung
+braucht einen Grund. », « Buchung nicht gefunden » et « Mitarbeiter » disent
+bien ce que la note leur fait dire. Les phrases tiennent le registre, je les
+prends telles quelles — et je le dis plutôt que de les présenter comme
+miennes. C'est la leçon du tour précédent, où j'avais affirmé deux faits
+mesurés sur la mauvaise base.
+
+**Banc** : `src/__tests__/sim5-constat-03-04-die-absagen-des-lohns-sprechen-fuenf-sprachen.test.js`,
+**5/5**, rouge d'abord sur les deux (② huit muets, ⑤ le toast sans `tt()`).
+**Cran et non gel** : le balayage part des **constantes exportées** par les
+deux modules, jamais d'une liste recopiée dans le banc — un refus ajouté
+demain sans ses cinq langues fait rougir celui qui le pose, et réparer fait
+**baisser** le compte. La clause ① refuse de rendre vert sur zéro refus, et la
+④ tient la moitié de l'écran qui était **déjà** juste, pour qu'une réécriture
+du panneau ne la défasse pas.
+
+Gardes rejouées : `i18n.doublons` 5/5, `i18n.logik` 7/7, `i18n.coverage`
+10/10, `audit-sprache-schluessel` 4/4, mes bancs `sim5-verlauf` 4/4 et
+`sim5-stamm-refus-muet` 7/7, et les deux bancs du lot Lohn qui tiennent ces
+portes (`sim5-azk-manuelle-korrektur` 9/9, `sim5-sonderfall-reglage-manuel`
+5/5). Gate Sweep inchangé : **4267 grün · rot 0 · ohne 3257 · ohneTor 68**.
+
+### Les deux écrits reçus, notés
+
+* **SAP (A4)** : le mot de Wilfrid (`0ce925389`) — « non le numero nedoit pas
+  etre effacer ». Le code le fait déjà (`App.jsx:2695` n'efface pas `sap`) et
+  **aucune ligne ne change**. Question close ; A4 reste suspendu à la preuve
+  d'écran, comme avant.
+* **Extension écrite** (`8aff7d93a`) : `QmUebersicht.jsx` m'est ouvert **pour
+  le seul bouton Nachfassen**, au train 4. Ma demande est donc satisfaite — et
+  le second blocage que j'ai mesuré tient toujours : le **motif** de
+  `torWache` est interpolé, donc intraduisible tant que son cadre n'a pas de
+  patron à trous de mots (`TORWACHE-MOTIF-INTERPOLE-INTRADUISIBLE-01`). Le
+  bouton peut s'écrire sans attendre ; son motif ne parlera cinq langues
+  qu'après.
+* **Troisième point** (`DOKUMENTREGEL-ROLLEN`) noté avec sa condition : figer
+  **avant** toute la matrice porte × profil, paire par paire, prouver
+  l'identité **après**, et **m'arrêter si une seule paire change**. Je m'y
+  tiendrai : c'est exactement la forme qui protège la réserve de Wilfrid.
