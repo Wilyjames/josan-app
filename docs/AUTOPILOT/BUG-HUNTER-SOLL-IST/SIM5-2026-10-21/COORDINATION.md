@@ -4221,3 +4221,36 @@ Preuve complète : `evidence/chap14-creneau6/` (RESULTATS M05),
 branche `sim5/kap-14-material`. Créneau rendu.
 
 **23.10, 04 h 39 (reel) — DOKUMENTREGEL-ROLLEN-LISTE-RECOPIEE-01 tranche par la coordination principale (delegation) : O1 peut supprimer la liste de profils recopiee dans roles.js, sous condition.** Ce n est pas un droit donne ni retire tant que la matrice porte × profil reste identique ; condition qui protege la reserve de Wilfrid : banc rouge d abord qui fige la liste complete des paires AVANT et prouve qu elle est IDENTIQUE APRES, a la paire pres ; Gate Sweep et kontrollen au point fixe ; une seule paire qui change = arret et mot de Wilfrid. Train 4. Egalement : SAP (mot de Wilfrid dans la fenetre du coordinateur : « non le numero nedoit pas etre effacer ») : le code garde deja le numero a la copie de semaine, aucune ligne ne change ; QmUebersicht → O1, lohnsaetze.js et storage.js → O4 (train 4) ; les 8 refus du Lohn en allemand seul et App.jsx:16930 sans tt() → O1, cinq langues (train 3 si rendu avant la suite finale, sinon 4).
+
+## 23.10, 03 h 14 UTC (réel) — QM : preuve train 4 prête (bouton Nachfassen + file Tankanfragen)
+
+Script préparé hors connexion, `syntax-checké` (`node --check`) seulement,
+JAMAIS exécuté : `scripts/sim5/qm-train4-nachfassen-tankanfragen.mjs`.
+
+**Lecture de code faite d'abord (origin/sim5/korrektur-o1, commit
+`afd66bc1a`)** : la section `data-anker="qm.nachfassen"` (titre « Offene
+Tankanfragen ») est rendue dans `QmUebersicht.jsx`, donc sur `/qmcockpit`.
+Elle couvre UNIQUEMENT les Tankanfragen ouvertes (pas Urlaub/Anträge —
+cohérent avec `wartetAuf` lu au train 3, qui ne vaut « haus » en continu
+que pour `tankanfrage`). Droit confirmé par lecture de `roles.js`
+(domaine `nachfassen`, `standard=[master, chefin, qm]`) : **qm DOIT voir
+le bouton Relancer**, pas seulement la file en lecture — à confirmer à
+l'écran.
+
+**Ce que le script fait** : `BUILD_ATTENDU` obligatoire, reload unique,
+build_servi exact sinon arrêt propre ; vérifie la présence de la section,
+l'absence de `qm.nachfassen.verweigert` (sinon écart potentiel à router,
+pas un blanc, puisque contraire au droit lu en code) ; cherche UNE ligne
+(`qm.nachfassen.zeile`) correspondant à un sujet du jeu — **si aucune ne
+correspond, reste lecture seule et le dit clairement** (file probablement
+d'une autre campagne, staging partagé, même prudence que les incidents
+précédents) ; sur la ligne trouvée : lit l'âge (pastille Werkstunden),
+le marquage Überfällig, clique le bouton Relancer (le geste même que la
+mission demande de prouver — un simple « dernier regard », aucune
+décision, interdit confirmé par le banc d'O1 lui-même), puis recharge et
+relit la même ligne pour confirmer que l'âge s'est réinitialisé.
+
+**Capture** : jamais `qm.nachfassen.liste` ni son parent en plein écran —
+seule la ligne du sujet du jeu trouvé, par locator borné.
+
+Poussé sur `sim5/kap-21-qm`. J'attends « STAGING POSÉ » pour le train 4.
