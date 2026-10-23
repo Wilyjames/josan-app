@@ -30,10 +30,25 @@
 //  qu'ils appartiennent à l'un de ses six espaces, et les règles qu'aucun
 //  espace ne range. Un rangement qui cache son reste est un rangement qui ment.
 // ============================================================
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { regelVon } from "../../../lib/entscheidungen.js";
 import { qmLage } from "../qmLage.js";
+//  SIM5 O1, 23.10.2026 — (9) et (12) du train 4, sous extension ecrite
+//  (8aff7d93a : ce fichier m est ouvert POUR LE SEUL bouton « Nachfassen »).
+//
+//  LA FILE ARRIVE PAR LA COQUE, ET C EST UNE LECON PAYEE SUR PLACE. Mon
+//  premier jet appelait `useLeitstand` ICI : cet ecran devenait consommateur
+//  de React Query, et les bancs voisins qui le montent sans
+//  `QueryClientProvider` sont devenus ROUGES (« No QueryClient set »). Un
+//  geste a moi qui fait rougir le banc d un autre ne se repare pas en
+//  touchant son banc. L ecran redevient donc PUR cote file : la coque lit
+//  (App.jsx:4376, `bilanzLt` — deja garde par la vue « fuel », qui est
+//  l autorite du DROIT DE VOIR cette file) et passe la liste en propriete.
+//  Sans la propriete, la section dit honnetement qu elle n a rien lu.
+import { antwortLage } from "../../../lib/antwortzeit.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
+import { nachfassenRepository } from "../nachfassenRepository.js";
 
 /** Une ligne de fait, sous un espace. Elle NOMME, elle ne juge pas : la
  *  sévérité et la phrase viennent de la règle, comme partout ailleurs. */
@@ -59,7 +74,143 @@ function Fakt({ e, onGehZu }) {
   );
 }
 
-export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = null }) {
+/*  LA FILE QU ON RELANCE, ET LE BOUTON QUI ERINNERT SANS DECIDER.
+ *
+ *  POURQUOI LA FILE ET LE BOUTON SONT UN SEUL GESTE. L ordre les donne
+ *  separes — (9) le bouton, (12) la file. Mais un `Fakt` de `qmLage` porte
+ *  `{id, regel, text, ziel}` : NI `art` NI `refId`, et la porte exige
+ *  exactement ces deux-la (« Nachfassen ohne Anfrage » sinon). Le bouton n a
+ *  donc rien ou s accrocher avant que la file existe.
+ *
+ *  L INTERDIT DE WILFRID DU 22.10, 21 h 05, TENU ET ECRIT : « le QM pointe,
+ *  il ne decide rien. » Le seul geste offert est la relance. Le domaine
+ *  lui-meme s appelle « Nachfassen (Erinnerung ohne Entscheidung) » dans
+ *  `SCHREIB_BEREICHE` : la limite est dans le nom du droit, elle est aussi
+ *  sous les yeux de qui lit l ecran.
+ *
+ *  L AGE SE COMPTE DEPUIS LE DERNIER REGARD, pas depuis la demande :
+ *  `antwortLage` prend `nachgefasstAm` sinon `ts`. Sans cela une demande
+ *  pointee hier resonnerait demain a l identique, et on aurait construit une
+ *  cloche qu on apprend a ne plus lire.
+ *
+ *  ET LE NOMBRE NE VA PAS DANS LA PHRASE : « une phrase qui porte un nombre
+ *  n est pas une cle de dictionnaire » (regle de cet ecran, plus bas). L age
+ *  vit donc dans sa pastille, a cote d un mot qui, lui, se traduit. */
+function NachfassTankanfragen({ profil, anfragen = null }) {
+  const [meldung, setMeldung] = useState(null);
+  const [laeuft, setLaeuft] = useState("");
+  //  LE DERNIER REGARD, LU ICI ET EN UNE FOIS (`regardJe`). Il ne peut pas
+  //  venir de la coque : dans `App.jsx` on REMPLACE et on n INSERE JAMAIS —
+  //  un `useEffect` neuf la-bas serait une insertion. Il vit donc dans ce
+  //  fichier-ci, que l extension m ouvre, et il ne demande aucun
+  //  `QueryClient` : les bancs qui montent cet ecran nu restent verts.
+  const [regards, setRegards] = useState(null);
+  useEffect(() => {
+    let vivant = true;
+    nachfassenRepository.regardJe("tankanfrage")
+      .then((r) => { if (vivant) setRegards(r || {}); })
+      .catch(() => { if (vivant) setRegards({}); });
+    return () => { vivant = false; };
+  }, [meldung]);
+  //  LE DROIT SE DEMANDE A LA MATRICE, avec la surcharge que la maison lit —
+  //  donc exactement ce que `torWache("nachfassen")` demandera. Aucune liste
+  //  de profils n est ecrite ici : la faute n°97 est « un deuxieme calcul de
+  //  la meme regle », et je viens de m y reprendre une fois ce jour-la.
+  const darf = darfSchreiben("nachfassen", profil || "", schreibRechteAktuell());
+  const offene = useMemo(() => (anfragen || [])
+    .map((a) => ({
+      a,
+      lage: antwortLage({ art: "tankanfrage", status: a && a.status,
+        ts: a && a.createdAt,
+        //  L AGE SE COMPTE DEPUIS LE DERNIER REGARD, et le dernier regard est
+        //  celui que la porte a ECRIT — jamais un champ devine sur la demande.
+        nachgefasstAm: (regards && a && regards[String(a.id)]) || null }),
+    }))
+    .filter((x) => x.lage.offen && x.lage.wartetAuf === "haus")
+    .sort((x, y) => (y.lage.werkstunden || 0) - (x.lage.werkstunden || 0)),
+  [anfragen, regards]);
+
+  const relancer = async (anfrage, lage) => {
+    setMeldung(null);
+    setLaeuft(String(anfrage.id));
+    try {
+      const r = await nachfassenRepository.nachfassen({
+        art: "tankanfrage", refId: anfrage.id, werkstunden: lage.werkstunden });
+      //  LE SECOND CLIC EST RECONNU ET RENDU SANS RIEN ECRIRE (la porte le
+      //  dit : `wiederholung: true`). On ne le fait pas passer pour un geste
+      //  neuf, et on ne l annonce pas comme une erreur non plus.
+      setMeldung({ ok: true, text: r && r.wiederholung
+        ? "Schon nachgefasst — nichts Neues geschickt."
+        : "Nachgefasst ✓" });
+    } catch (e) {
+      //  ON NE MASQUE PAS LE MOTIF DE LA PORTE. Il sort en allemand quand il
+      //  est fabrique par interpolation (ecart
+      //  TORWACHE-MOTIF-INTERPOLE-INTRADUISIBLE-01, route le 23.10) : `tt()`
+      //  le rend tel quel plutot que de le taire.
+      setMeldung({ ok: false, text: (e && e.message) || "Nachfassen fehlgeschlagen" });
+    } finally { setLaeuft(""); }
+  };
+
+  return (
+    <section className="qmu-rest" data-anker="qm.nachfassen">
+      <b className="qmu-rest-t">{tt("Offene Tankanfragen")}</b>
+      {/* LA LIMITE EST ECRITE, PAS SEULEMENT RESPECTEE. */}
+      {/*  SA PROPRE CLASSE, ET C EST UN BANC VOISIN QUI ME L A APPRIS. En
+           empruntant `qmu-raum-s` — la phrase des six espaces — je faisais
+           compter SEPT phrases la ou `qm3 ⑦` en attend SIX. Un geste a moi ne
+           change pas le sens du selecteur d un autre : `.qmu-rest-s` est posee
+           dans styles.js avec la MEME declaration et un nom a elle. */}
+      <p className="qmu-rest-s" data-anker="qm.nachfassen.grenze">
+        {tt("Nachfassen erinnert — es entscheidet nicht.")}</p>
+      {/* UN ECRAN N OFFRE PAS UN GESTE QUI SERA REFUSE (doctrine de
+          fahrgemeinschaft/components/FgProbleme.jsx:78). Sans le droit, la
+          file reste LISIBLE et le motif est ecrit — une phrase CONSTANTE,
+          donc une cle, qui nomme LE DROIT et non une liste de roles. */}
+      {darf ? null
+        : <p className="qmu-leer" data-anker="qm.nachfassen.verweigert">
+          {tt("Keine Berechtigung: eine Erinnerung schickt nur, wer das Nachfassen schreiben darf.")}</p>}
+      {anfragen == null
+        ? <p className="qmu-leer" data-anker="qm.nachfassen.laedt">{tt("Wird gelesen …")}</p>
+        : offene.length
+          ? <ul className="qmu-liste" data-anker="qm.nachfassen.liste">
+            {offene.map(({ a, lage }) => (
+              <li key={a.id} className="qmu-f qmu-info" data-anker="qm.nachfassen.zeile"
+                data-anfrage={a.id}>
+                {/* LES NOMS VOYAGENT HORS DU TEXTE : un salarie ne se traduit pas. */}
+                <span className="qmu-f-n">{a.maName || a.name || a.maId}</span>
+                <span>{tt("Werkstunden")}</span>
+                <span className="qmu-z" data-anker="qm.nachfassen.alter">
+                  {lage.werkstunden == null ? "—" : lage.werkstunden}</span>
+                {lage.ueberfaellig
+                  ? <span className="qmu-z qmu-z-stumm" data-anker="qm.nachfassen.ueberfaellig">
+                    {tt("Überfällig")}</span>
+                  : null}
+                {darf
+                  ? <button type="button" className="qmu-btn"
+                    data-anker="qm.nachfassen.knopf" data-anfrage={a.id}
+                    disabled={laeuft === String(a.id)}
+                    onClick={() => relancer(a, lage)}>{tt("Nachfassen")}</button>
+                  : null}
+              </li>
+            ))}
+          </ul>
+          /*  UN ZERO ET UN INCONNU NE SE DISENT PAS AVEC LA MEME PHRASE — la
+              regle de cet ecran. Or `useLeitstand` n expose que `laedt` : une
+              file illisible ressemble exactement a une file vide. Je ne
+              tranche donc PAS ce que je n ai pas mesure, et la phrase dit son
+              propre bord. (Demande d un `fehler` au crochet : routee.) */
+          : <p className="qmu-leer" data-anker="qm.nachfassen.leer">
+            {tt("Keine offene Tankanfrage gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.")}</p>}
+      {meldung
+        ? <p className={meldung.ok ? "qmu-leer" : "qmu-f-t"} data-anker="qm.nachfassen.meldung">
+          {tt(meldung.text)}</p>
+        : null}
+    </section>
+  );
+}
+
+export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = null,
+  anfragen = null }) {
   const lage = useMemo(() => qmLage(welt, { profil }), [welt, profil]);
 
   return (
@@ -242,8 +393,20 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                 </div>
               </section>
               : null}
+
           </>
         )}
+
+      {/*  ⑤ LA FILE QU ON RELANCE — (9) et (12) du train 4.
+           HORS DU CONDITIONNEL, et mon premier jet l avait mise dedans. Le
+           `Lage` du QM et la file des Tankanfragen sont DEUX sources : la
+           premiere vient de `welt`, la seconde de la coque. Accrocher la
+           relance a la lecture du `Lage` aurait fait disparaitre la file
+           entiere parce qu une AUTRE mesure manquait — c est exactement la
+           faute que cet ecran refuse ailleurs (« un zero et un inconnu ne se
+           disent pas avec la meme phrase »). Mes deux clauses de RENDU l ont
+           attrape : sans elles, un banc de texte serait reste vert. */}
+      <NachfassTankanfragen profil={profil} anfragen={anfragen} />
     </div>
   );
 }

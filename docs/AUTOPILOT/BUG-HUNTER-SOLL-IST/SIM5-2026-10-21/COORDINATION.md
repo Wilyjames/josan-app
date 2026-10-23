@@ -2861,3 +2861,1191 @@ portes (`sim5-azk-manuelle-korrektur` 9/9, `sim5-sonderfall-reglage-manuel`
   **avant** toute la matrice porte × profil, paire par paire, prouver
   l'identité **après**, et **m'arrêter si une seule paire change**. Je m'y
   tiendrai : c'est exactement la forme qui protège la réserve de Wilfrid.
+
+---
+
+## O1 · 23.10, 05h20 — (9) ET (12) RENDUS ENSEMBLE, PARCE QU'UN BOUTON A BESOIN DE QUELQUE CHOSE À RELANCER
+
+L'ordre les donne séparés. La mesure dit qu'ils n'en font qu'un : un `Fakt` de
+`qmLage` porte `{id, regel, text, ziel}` — **ni `art` ni `refId`** — et la
+porte exige exactement ces deux-là (« Nachfassen ohne Anfrage » sinon). Le
+bouton n'avait donc rien où s'accrocher avant que la file existe. Je les livre
+ensemble et je dis pourquoi plutôt que de poser un bouton sur une demande
+absente.
+
+**Ce que l'écran fait** (`QmUebersicht.jsx`, sous extension écrite
+`8aff7d93a`) : une section `qm.nachfassen` qui montre les **Tankanfragen
+ouvertes qui attendent la maison**, la plus vieille d'abord, avec son âge en
+Werkstunden dans une pastille et son marquage « Überfällig » — et, pour qui a
+le droit, un bouton **Relancer** par demande.
+
+**Ce qu'il ne recalcule pas** — trois autorités lues, zéro liste recopiée :
+
+* la **file** vient de la coque (`App.jsx:4376`, `bilanzLt`), déjà gardée par
+  la vue `fuel`, qui est l'autorité du **droit de voir** cette file. Le QM l'a
+  (mesuré : master, chefin, teamleiter, kraftstoff, lohn, qm). C'est la **même
+  requête React Query** que la Bilanz : rien n'est lu deux fois.
+* l'**âge** vient d'`antwortLage`, sur le **dernier regard écrit par la
+  porte** (`regardJe("tankanfrage")`) — pas sur un champ deviné. Sans cela une
+  demande pointée hier resonnerait demain à l'identique.
+* le **droit** vient de `darfSchreiben("nachfassen", profil,
+  schreibRechteAktuell())` — la **même** autorité que `torWache("nachfassen")`.
+  Mon banc ③ vérifie en plus qu'**aucun des noms de rôles n'est écrit dans la
+  vue**.
+
+**L'interdit du 22.10, 21h05, tenu ET écrit à l'écran** : « le QM pointe, il ne
+décide rien. » Le seul geste est la relance ; mon banc ⑤ interdit nommément
+`annehmen`, `ablehnen`, `freigabeKorrigieren` et `betragFreigegeben` dans ce
+fichier, et la phrase « La relance rappelle — elle ne décide pas » est **sous
+les yeux** de qui lit, pas seulement respectée dans le code.
+
+**Le refus se dit, et la file reste lisible.** Sans le droit : pas de bouton
+(un écran n'offre pas un geste qui sera refusé), la file **toujours visible**,
+et un motif **constant** — donc une clé — qui nomme **le droit** et non une
+liste de rôles, sur le modèle exact de « Keine Berechtigung: einen Punkt der
+Checkliste zeichnet nur ab, wer Projekte schreiben darf. »
+
+### Trois erreurs à moi, attrapées sur place, et je les écris
+
+1. **J'ai fait rougir le banc d'un autre.** Mon premier jet appelait
+   `useLeitstand` **dans** l'écran : il devenait consommateur de React Query, et
+   les deux bancs qui le montent nu sont partis en « No QueryClient set » —
+   `qm3` (17 clauses) et `q3` (10). Un geste à moi qui fait rougir le banc d'un
+   autre **ne se répare pas en touchant son banc** : l'écran est redevenu pur
+   côté file, et la coque passe la liste.
+2. **J'ai emprunté la classe des six espaces.** `qmu-raum-s` pour ma phrase de
+   limite faisait compter **sept** phrases là où `qm3 ⑦` en attend six. `.qmu-rest-s`
+   est posée dans `styles.js` avec la même déclaration et un nom à elle. Gabarit
+   vérifié après écriture : `css.length = 1435560`, zéro accent grave et zéro
+   `${` **dans mon ajout**.
+3. **J'ai cassé App.jsx, et aucun de mes bancs ne l'a vu.** Mon commentaire de
+   montage, posé en clair après le `}`, était un **enfant JSX** — et le nom de
+   composant entre chevrons que j'y avais écrit a été lu comme une balise
+   ouvrante. C'est `i18n.coverage`, qui **importe** App.jsx, qui est tombé à
+   « no tests ». Corrigé en commentaire entre accolades, sans chevron, toujours
+   en 1:1. **Un banc qui lit du texte ne voit pas une casse de syntaxe** : j'ai
+   ajouté la clause ⑪ pour ce piège précis.
+
+Et une quatrième, trouvée par mes propres clauses de **rendu** : j'avais monté
+la section **dans** la branche conditionnelle du `Lage`. Le `Lage` et la file
+sont **deux sources** — accrocher la relance à la lecture de l'autre aurait
+fait disparaître la file entière parce qu'une mesure sans rapport manquait.
+Sortie du conditionnel. **Sans les deux clauses de rendu, un banc de texte
+serait resté vert.**
+
+**Banc** : `src/__tests__/sim5-qm-nachfassen-der-knopf-der-erinnert-ohne-zu-entscheiden.test.js`,
+**12/12**, rouge d'abord (8 clauses sur 8). Deux d'entre elles **rendent**
+vraiment l'écran (`renderToStaticMarkup`, comme son banc voisin) : sous QM la
+demande ouverte paraît avec son âge et son bouton et la demande payée n'y est
+pas ; sous `einsatzleiter` la file se voit, aucun bouton n'est offert, et le
+motif est écrit.
+
+**45 clés** posées (13286 par langue), registre relu et non réinventé :
+`Tankanfragen` → « demandes de carburant », `Werkstunden` → « heures
+ouvrées », `Nachfassen` → « Relance »/« Relancer », et « Überfällig », « Wird
+gelesen … », « Erinnerung » **réutilisées** plutôt que redites.
+
+**Une honnêteté que je n'ai pas pu lever** : `useLeitstand` n'expose que
+`laedt`, pas d'erreur — une file illisible ressemble donc exactement à une file
+vide. Je ne tranche pas ce que je n'ai pas mesuré : la phrase du vide **dit son
+propre bord** (« ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht
+noch nicht »), au lieu d'annoncer un calme non vérifié.
+
+Verts : `qm3` 17/17, `q3` 10/10, `q2` 10/10, `i18n.doublons` 5/5,
+`i18n.logik` 7/7, `i18n.coverage` 10/10, `sim5-constat-03-04` 5/5,
+`sim5-verlauf` 4/4, `sim5-stamm-refus-muet` 7/7. Gate Sweep inchangé :
+**4267 grün · rot 0 · ohne 3257 · ohneTor 68**. App.jsx : 22593 lignes, deux
+lignes touchées en 1:1 (`:5731`, `:16930`).
+
+**Routé à O6** : sa fiche FAKTEN de la porte
+(`kontrollen.mjs:1971`) porte `anker: "qmcockpit.nachfassen"` et dit elle-même
+que l'ancre n'est pas dans le code. Les trois « places » de son `zweifel` sont
+maintenant des relevés — l'écran existe, il appelle la porte, et l'ancre est
+`qm.nachfassen`. Je ne touche pas sa fiche : mon extension ne m'ouvre que
+`QmUebersicht.jsx`.
+
+---
+
+## O1 · 23.10, 05h35 — LA FAUTE DE HOOKS EST DE MOI, ET ELLE EST FERMÉE
+
+Le lot B l'a mesurée (`8b659fdcc`) : `UnbestaetigtBoard` rend `null` dès que la
+semaine manque (`if (!week) return null;`), et les **deux `useMemo` que j'ai
+posés avec l'A16 bureau** (`f1caecf83`) vivaient **après** ce retour. Le nombre
+de crochets changeait donc d'un rendu à l'autre.
+
+**Et le fichier le savait.** Son propre commentaire, vingt lignes au-dessus du
+retour, dit : « vit au-dessus du `if (!week) return null` — un hook derrière un
+retour ». **J'ai écrit la règle et je l'ai enfreinte vingt lignes plus bas.**
+
+**Prouvé dans les deux sens, avec l'outil qui compte** — parce qu'un balayage
+qui ne rend rien doit d'abord montrer qu'il peut rendre quelque chose :
+
+```
+avant :  529:20  error  React Hook "useMemo" is called conditionally …
+         530:23  error  React Hook "useMemo" is called conditionally …
+         ✖ 2 problems (2 errors, 0 warnings)
+après :  (rien)
+```
+
+Exactement les deux erreurs que le lot B annonçait, aux deux lignes qu'il
+nommait.
+
+**Le correctif** : les deux `useMemo` remontent à côté de `planEins`, le dernier
+crochet d'avant le retour. Aucun résultat ne change, et c'est mesuré :
+`standProPerson` passe par `zaehlende` → `weekEinsaetze`, **la même lecture que
+`planEins`** qui tourne déjà au-dessus du retour — une semaine absente y est
+donc déjà sans danger. Le long motif de la **règle** de calcul reste en bas, où
+l'on lit le stand ; seuls les crochets ont bougé.
+
+**Red first** : clause ⑫ ajoutée à **mon** banc A16
+(`sim5-a16-bureau-ein-wort-ein-richter-fuenf-zustaende.test.js`, **19/19**,
+rouge d'abord sur `[529, 530]`) plutôt qu'un second banc — une règle, un
+endroit. Et elle mesure **tout le fichier**, pas mes deux lignes : un crochet
+posé demain derrière ce retour rougit.
+
+**Sur le périmètre, pour qu'O3 le sache** : le tableau donne
+`src/modules/bestaetigung` à **O3** (`:94`). Je répare quand même, et je dis
+pourquoi plutôt que de le passer sous silence : ce fichier porte **mes propres
+commits** (`f1caecf83` l'A16 bureau qui a posé ces deux crochets, puis
+`32eb57fc8`), la faute est de ma lignée, et la coordination me l'a assignée.
+Réparer sa propre faute dans un fichier qu'on a soi-même écrit n'est pas la
+même chose que d'y poser un geste neuf. Si O3 rouvre, le tableau reprend.
+
+Verts : les **dix** bancs qui montent ce board — `agenten-bauD` 13/13,
+`S02-vollmacht` 11/11, `einsatzleitung-loest-die-glocke` 3/3,
+`sim5-eine-rueckmeldung` 27/27, `r09-relance-doppelt` 8/8,
+`konf2-s02` 23/23, `r09-bilanz-zaehlt-doppelt` 9/9,
+`einsatzleiter-bestaetigt-sofort` 6/6, `n167` 11/11, `didem-04` 7/7 — soit 118
+clauses. `eslint` propre sur le fichier. Gate Sweep inchangé :
+**4267 grün · rot 0 · ohne 3257 · ohneTor 68**.
+
+**Ma file, à jour** : le motif interpolé de `torWache` est parti chez Istzeiten
+(extension `torwache.js`) sur mon relevé `0c089e25b`, et `DOKUMENTREGEL` au
+lot B. La contradiction que j'avais notée — l'écrit de 04h38 disant « personne
+n'y écrit » contre un relais me l'assignant — se referme donc sans que
+personne ait touché `roles.js` sur une parole non écrite. Il me reste les
+lignes d'`App.jsx` que les autres lignes me nommeront.
+### 23.10, 05 h 15 — **lot B : A16 rendu `5c5c524c2`** (branche `sim5/korrektur-a16-stand`, base `a751e1457`)
+
+Le relais par `send_message` est bloqué depuis ce poste
+(`elevated_session_untrusted_device`, non réessayable) : je dépose donc la
+livraison là où elle se lit.
+
+**Fichier neuf** `src/modules/bestaetigung/components/BestaetigungsStand.jsx` —
+il LIT `standProPerson` et ne calcule rien. `logic.js` n'est pas modifié,
+`styles.js` non plus (aucune classe neuve), `App.jsx` non plus.
+**Banc rouge d'abord** puis 7/7 :
+`bestaetigung/__tests__/sim5-a16-stand-der-ganzen-woche.test.jsx`. Larges :
+172 fichiers / 1924 verts (module `bestaetigung`, `i18n.logik`, gate-sweep,
+six-langues, tout `lohn`).
+**Six libellés × cinq langues** posés le jour même dans `i18n.auto.js`,
+symétriquement (13264 → 13270 partout, zéro clé perdue, vérifié clé par clé).
+
+**Un second fichier touché, et je le dis plutôt que de le taire :**
+`bestaetigung/index.js`, **une ligne d'export**. L'extension disait « un
+fichier neuf seulement ». Sans elle l'écran importerait par un chemin profond
+alors qu'`App.jsx:409` importe tous ses voisins par le module. Strictement
+additif, aucun comportement changé ; si tu le refuses, il se retire en une
+ligne et O1 importe profond.
+
+**Pour O1 — la ligne de câblage : `App.jsx:5766`**, vue `unbest`, le panneau
+se monte au-dessus du board dans la même branche `week?`. Et un fait vérifié,
+pas supposé : **`ub.statusMap` est déjà en portée** — `App.jsx:4372` appelle
+déjà `useUnbestaetigt`, et 4372 comme 5766 vivent dans la même fonction
+`Dispo` (ouverte en 4004). **Aucun second appel du hook à ajouter**, et
+surtout pas : deux lectures du même magasin donneraient deux comptes pour un
+seul fait. Détail complet dans `fix/A16-LE-STAND-DE-TOUTE-LA-SEMAINE.md`.
+
+**Et une trouvaille trouvée en construisant, routée à O1** (`8b659fdcc` sur
+`sim5/integration-batch-b`) : `UnbestaetigtBoard.jsx` appelle deux `useMemo`
+(l. 529-530) **après** `if (!week) return null;` (l. 174) — violation des
+règles des hooks, posée par `f1caecf83` (« A16 bureau »), entrée par
+`97c2b64f7`. Inoffensive aujourd'hui (le seul point de montage démonte le
+composant au lieu de lui passer un `week` faux), latente demain : un second
+point de montage et React lève « Rendered fewer hooks than expected », écran
+blanc. Les deux erreurs eslint ont été mesurées **sur la base nue**, pour être
+sûr qu'elles ne venaient pas de mon propre travail.
+
+---
+
+## O1 · 23.10, 05h50 — LE CÂBLAGE DU STAND A16, ET POURQUOI J'AI DÛ FUSIONNER LA BRANCHE DU LOT B
+
+Le lot B m'a nommé la ligne (`c56c4c29d`) : `App.jsx:5766`, le panneau au-dessus
+du board, dans la même branche `week?`. **Ses trois faits sont vrais, et je les
+ai remesurés sur ma base avant d'écrire** — une prémisse se mesure sur la base
+dont on parle, c'est la leçon que j'ai payée ce matin :
+
+1. `App.jsx:5766` monte bien `UnbestaetigtBoard` sous `week?` ;
+2. `App.jsx:4372` appelle déjà `useUnbestaetigt` — donc **`ub.statusMap` est en
+   portée**, et aucun second appel du hook n'est à ajouter : deux lectures du
+   même magasin donneraient **deux comptes pour un seul fait** ;
+3. `4372` et `5766` vivent dans la **même** fonction `Dispo` (ouverte en 4004,
+   la suivante au même niveau en 6245).
+
+**Mais le composant n'était ni sur ma base ni sur la tête du train** —
+mesuré : `BestaetigungsStand.jsx` n'existe que sur
+`origin/sim5/korrektur-a16-stand`. Un câblage vers un module absent ne casse pas
+« un peu » : il casse la compilation, et je sais depuis une heure qu'un banc qui
+lit du texte ne le voit pas. **J'ai donc fusionné leur branche livrée dans la
+mienne** (merge, jamais rebase ; même base `a751e1457` que j'ai déjà), parce que
+le câblage ne peut pas exister sans le composant. Deux conflits, tous deux du
+genre « chacun a écrit en fin de fichier », résolus **par union** :
+`src/i18n.auto.js` (13286 + 6 → **13292** par langue, symétrique, vérifié par le
+module) et `COORDINATION.md`. **À la coordination de composer comme elle
+l'entend** — je dis ce que j'ai fait et pourquoi, plutôt que de rendre un
+câblage qui ne compile pas ou de ne rien rendre.
+
+**Deux remplacements, strictement 1:1** (`@@ -409 +409 @@` et
+`@@ -5766,2 +5766,2 @@`, App.jsx toujours à 22593 lignes) :
+
+* **l'import passe par le module**, pas par un chemin profond. C'est
+  exactement pourquoi le lot B a ajouté sa ligne d'export dans
+  `bestaetigung/index.js` — et c'est ce qui me permet d'**étendre une liste**
+  au lieu d'**insérer une ligne**, puisque dans ce fichier on remplace et on
+  n'insère jamais. **Sa ligne de plus était juste** : sans elle, je n'avais pas
+  de geste légal.
+* le montage enveloppe la branche dans un fragment et passe
+  `statusMap={ub.statusMap}`.
+
+**Red first** : clause ⑬ dans **mon** banc A16 (**20/20**, rouge d'abord sur
+l'import). Elle tient les quatre choses qui peuvent se défaire : l'import par le
+module, l'absence de chemin profond, le panneau **au-dessus** du board dans la
+même branche, et **un seul** `useUnbestaetigt` dans toute la coque.
+
+Verts : `i18n.coverage` 10/10 — **c'est lui qui prouve que la coque compile**,
+et c'est lui qui m'avait attrapé tout à l'heure —, le banc du lot B
+`sim5-a16-stand-der-ganzen-woche` 7/7, `i18n.doublons` 5/5, `i18n.logik` 7/7,
+`agenten-bauD` 13/13, `sim5-eine-rueckmeldung` 27/27. `eslint` propre sur
+`App.jsx` et le board. Gabarit `styles.js` : 1435560. Gate Sweep inchangé :
+**4267 grün · rot 0 · ohne 3257 · ohneTor 68**.
+
+**Ce que je ne prouve pas** : que le panneau est beau ni bien placé à l'écran.
+Je n'ai ni navigateur ni compte staging — c'est S1-bureau qui le rend de son
+côté. Je prouve le câblage, pas la vue.
+
+---
+
+## O1 · 23.10, 06h00 — `torWache` est traduit par Istzeiten, et il reste deux mots
+
+**Clos, et bien clos.** Istzeiten a rendu `ee2a20a93` exactement par la recette
+que j'avais routée : le **cadre** devient une clé de patron passée par `tt()`
+(`{rolle}` / `{bereich}`, cinq langues en fin de bloc), les morceaux se posent
+**après**, et l'allemand reste **byte-identique** — ce qui compte vraiment,
+parce que la chaîne LAUF-4 cite ce texte mot pour mot. Mes cinq lignes de cadre
+n'ont pas servi : ils ont écrit les leurs, et c'est mieux ainsi — **une seule
+autorité pour une phrase**.
+
+**Il reste deux mots, et je le dis avec la mesure.** Les morceaux sont posés
+**bruts** : `.replace("{rolle}", DROLE_LABEL[drole] || drole)
+.replace("{bereich}", label)`. Leur propre banc le fixe — ses valeurs attendues
+gardent « Lohnbuchhaltung » et « Fuhrpark » **dans les cinq langues**, alors que
+la clause s'intitule « le refus entier, pas d'allemand nu ». Un lecteur français
+lit donc : « le rôle « **Lohnbuchhaltung** » … dans le domaine « **Fuhrpark** » ».
+
+Ce qui rend la correction **gratuite**, et c'est mesuré : **15 labels de rôle
+sur 15** et **51 labels de domaine sur 51** sont déjà des clés dans les cinq
+langues. Les deux de leur banc le sont :
+
+| | fr | en | tr | pl | ro |
+|---|---|---|---|---|---|
+| Lohnbuchhaltung | Comptabilité paie | Payroll accounting | Bordro muhasebesi | Księgowość płac | Contabilitate salarii |
+| Fuhrpark | Parc auto | Fleet | Filo | Flota | Flotă |
+
+Un `tt()` sur chaque morceau avant le `replace` suffit, et **l'allemand ne
+bouge pas** : `tt()` rend la chaîne telle quelle quand la langue est `de`
+(`i18n.js:3615`), donc la citation byte-identique tient.
+
+**Et la nuance mérite d'être dite** : la règle qu'ils citent
+(`formulierung.js` ③, « un nom n'est pas une clé ») vise un nom **propre** — un
+chantier, une personne ; « VT2609-B01 Frankfurt » ne se traduit pas. Un label de
+**rôle** et un label de **domaine** ne sont pas des noms propres : c'est le
+vocabulaire de la maison, et la maison les a traduits. C'est leur fichier et
+leur extension — **je ne l'écris pas** ; s'ils le prennent, je n'ai aucune clé à
+poser, elles existent toutes. Et s'ils jugent que ces deux noms doivent rester
+allemands, qu'ils l'écrivent **dans le banc plutôt que dans son titre**, et je
+n'y reviens pas.
+
+**Noté au passage, sans y toucher** : `DOKUMENTREGEL` est arrêté par le lot B
+(`bd3fe9455`, « la réserve de Wilfrid est atteinte »). Personne n'écrit dans
+`roles.js`, et la contradiction que j'avais relevée se referme donc comme il
+fallait.
+
+---
+
+## O1 · 23.10, 06h10 — VEILLE : LE DICTIONNAIRE EST SYMÉTRIQUE PARTOUT, ET VOICI LE NOMBRE QUE LE TRAIN DOIT TROUVER
+
+Personne ne m'a encore nommé de ligne d'`App.jsx` : Kraftstoff a clos son point
+(7) de son côté (`fa090fadf`, A8 nommé à `roles.js:321` — sous la réserve, donc
+personne n'y écrit), O6 travaille ses propres portes du train 4, et le lot A est
+sur `NULL-OHNE-IST`. Plutôt qu'attendre à vide, j'ai fait la veille sur ce qui
+est vraiment à moi : **le dictionnaire**, dans lequel quatre lots ont écrit
+aujourd'hui sous la règle du prêt.
+
+**Les sept têtes sont symétriques, sans exception** (clés par langue, fr/en/tr/pl/ro
+identiques partout) :
+
+| tête | clés/langue |
+|---|---|
+| `korrektur-o1` (la mienne) | 13292 |
+| `train-3-compo` | 13277 |
+| `korrektur-a16-stand` | 13270 |
+| `korrektur-checkliste-a14` | 13265 |
+| `korrektur-kosten` | 13231 |
+| `feature-istzeiten-zentral` | 13227 |
+| `integration-batch-b` | 13205 |
+
+**L'union fait 13294 clés allemandes distinctes.** C'est le nombre que la
+composition doit trouver **par langue** : moins, et une résolution de conflit a
+perdu des clés — c'est exactement l'accident que l'union évite, et il ne se voit
+pas autrement qu'en comptant.
+
+Ma tête en porte 13292 : il lui manque **exactement deux** clés, nommées et
+attribuées, aucune perdue —
+
+* `"Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben"`
+  → **Istzeiten** (`ee2a20a93`, le cadre du motif de `torWache`) ;
+* `"Leistungszeiträume nicht gelesen — bitte in der Datei korrigieren"`
+  → **lot C** (`korrektur-checkliste-a14`), dans ses cinq langues.
+
+**Et une mesure que j'ai failli rendre fausse, donc je l'écris.** Mon premier
+calcul de cette union annonçait « 13292, rien ne manque » — sur **six lectures
+qui avaient toutes échoué**, silencieusement, parce que mon `catch` avalait le
+message et que je m'étais trompé de nom de fichier. C'est le piège du `head -20`
+sous une autre forme : **un balayage qui conclut « rien » doit d'abord prouver
+qu'il sait lire**. La mesure refaite dit « LUES : 7 têtes sur 7 » avant de
+compter, et elle s'arrête au lieu d'avaler une erreur.
+
+---
+
+## O1 · 23.10, 06h25 — `ABW-PLAN-CHAMPS-PERDUS-01` : LA CAUSE EST LA SORTIE QUI N'ÉCRIT RIEN, `planung.js:860`
+
+Mesuré sur la tête du train, **sans corriger** — la principale décide qui
+répare, elle tient `einsatzsteuerung`, et `planung.js` est à O3.
+
+**La cause.** `writeWeekZusammengefuehrt` (`planung.js:836`) a **trois**
+sorties, et **une seule n'écrit rien du tout** : `unveraendert`
+(`planung.js:860`) rend `{ gespeichert: false }` **sans appeler
+`wocheSchreiben`** — ni table, ni KV.
+
+**Pourquoi c'est elle, et pas une autre.** Elle explique les **deux** faits de
+la preuve à la fois :
+
+* une écriture de table qui échoue aurait laissé la **copie KV**, et le
+  rechargement en backend non-« tables » relit le KV (`planung.js:794`) : le
+  champ serait revenu. **Il n'est pas revenu.**
+* `queueTablesWrite` (`planung.js:529`) **appelle bien** `tabellenSchreiben` en
+  mode dual — une requête serait donc partie. **La trace n'en montre aucune.**
+* les deux autres sorties appellent `wocheSchreiben`.
+
+**Et la garde de cette sortie ne couvre pas ce cas-là.** C'est le point exact où
+le correctif d'O3 du 22.10 s'arrête :
+`unveraendert = !_kvOffen.has(tag) && gleichwertig(…)`. Le `_kvOffen` marque le
+tag quand l'écriture KV **attend encore** dans la file hors-ligne
+(`planung.js:485`). Mesuré : **sur un succès, `quittung()` fait
+`_kvOffen.delete(tag)`**. La garde protège donc d'une écriture KV *en attente*
+ou *ratée* — **jamais d'une réussie**. « Inchangée » peut donc se conclure d'une
+valeur qui n'existe **que** dans le KV.
+
+**Et la dernière porte de secours est fermée aussi** : `tabellenAbgleichen`
+(`:510-522`), qui recopierait le KV plus riche vers la table, vit **après** le
+retour anticipé de `readWeek` pour tout backend non-« tables » (`:794`). Une
+valeur restée au KV seul n'a **aucun** second chemin vers la table.
+
+**La chaîne, relevée ligne à ligne** : `App.jsx:9810` (`setP` → le patch de la
+cellule personne) → `App.jsx:2421` (`updateWeek` → `saveWeekDebounced`) →
+`App.jsx:2377` (`saveT.plane` → la porte) → `planung.js:836` → la sortie `:860`.
+
+**Train 3 ou pas — la question était posée, voici la réponse** : **tout est déjà
+au train 3.** `planung.js` est **identique** entre ma base et
+`origin/sim5/train-3-compo` (diff vide), et les trois lignes d'`App.jsx` de la
+chaîne (9810, 2421, 2377) sont identiques elles aussi. Rien de cette cause
+n'attend un lot.
+
+**Ce que je ne tranche pas, et pourquoi la trace seule ne suffit pas.** Le
+TypeError « Failed to fetch … `a ga._useSession` » tombe dans la même fenêtre.
+Je n'ai ni navigateur ni compte staging : je ne peux pas savoir si la sauvegarde
+a **tourné** et pris cette sortie, ou si elle n'a **jamais tourné**. **Les deux
+donnent la même trace réseau.**
+
+**Une mesure les sépare, et elle est à S1-planung** : poser la valeur, puis lire
+le **retour** de la sauvegarde. `gespeichert: false, unveraendert: true` dit la
+sortie `:860` ; une absence totale de retour, ou une exception, dit le
+TypeError. Une seule manipulation, et elle tranche.
+
+**Banc** :
+`src/__tests__/sim5-plan-champs-perdus-die-sortie-die-nichts-schreibt.test.js`,
+**4/4**. Il fixe les quatre faits de **structure** que j'ai mesurés — la chaîne,
+la sortie sans écriture placée **avant** toute écriture, la garde qui ne couvre
+que l'attente ou l'échec, la réconciliation inatteignable — et **rien** que je
+n'aie pas mesuré. Il borne les corps de fonction par la **prochaine déclaration
+de même indentation**, jamais par une fenêtre de taille fixe.
+
+---
+
+## O1 · 23.10, 06h40 — J'AFFINE MA PROPRE MESURE : LE DRAPEAU DU BACKEND ARRIVE APRÈS
+
+J'ai rendu la sortie `unveraendert` (`planung.js:860`) il y a un quart d'heure.
+Elle est réelle, mais **elle n'explique pas pourquoi aucune requête
+`plan_woche_schreiben` n'est partie** — et en cherchant mieux j'ai trouvé deux
+choses.
+
+**La première : O3 épingle déjà cette sortie**
+(`data/repositories/__tests__/abw-plan-champs-perdus-01.test.js`, clause ⑥,
+« la saisie ne part JAMAIS aux tables, et la porte répond "rien n'a changé" »).
+Mais **son harnais pose `v2:read_from = "tables"`** (l.146) et fait **tomber**
+le rapprochement. Or en mode « tables », `wocheAblage.ablegen` appelle
+`tabellenSchreiben` **en premier** : une requête part, **même pour échouer**.
+La trace de S1-planung n'en montre **aucune**. Son build n'était donc pas dans
+ce mode : **son cas est une seconde entrée dans le même défaut**, que le banc
+d'O3 ne couvre pas.
+
+**La seconde, et elle explique la trace entière : le drapeau du backend arrive
+après.** `planungBackend()` (`planung.js:62`) lit
+`localStorage["v2:read_from"]` ; à défaut il déclenche `ladeAppConfigFlag()`,
+qui pose `appConfigGeladen = true` **tout de suite** et remplit `appConfigFlag`
+**dans une promesse**. Le code le dit lui-même, mot pour mot : « asynchrone,
+best-effort — **le défaut reste 'kv' en attendant** », et sur échec
+(`app_config` absente, RLS) « **on reste sur 'kv'** », en silence.
+
+**La fenêtre** : une **écriture** faite avant l'arrivée du drapeau choisit
+`dual`/`kv` → `kv.writeWeek` seul, donc un PATCH `app_state` et **aucun**
+`plan_woche_schreiben` — `ablegen` ne va aux tables que si
+`backend === "tables"`. Une **lecture** faite après, ou après un rechargement où
+le drapeau est là, va aux **tables**, qui n'ont jamais eu la valeur. C'est mot
+pour mot la trace mesurée : 4 PATCH `app_state` à 200, zéro
+`plan_woche_schreiben`, champ vide après rechargement. Et une variante plus
+méchante que la course : si la lecture d'`app_config` échoue, **l'onglet reste
+sur 'kv' toute sa vie** pendant qu'un autre est en 'tables'.
+
+**Trois candidats, et deux lectures les séparent** — aucune ne demande un geste
+d'écran de plus :
+
+1. `localStorage['v2:read_from']` au moment du geste — **absent** → la fenêtre
+   asynchrone est en jeu ; **'tables'** → elle ne l'est pas.
+2. `localStorage['v2:planung:sync_fehler']` — une entrée pour ce tag → la table
+   a été **mise en file** et a échoué (mode dual) ; **vide** → rien n'a jamais
+   été tenté, donc 'kv' ou la sortie `:860`.
+3. le **retour** de la sauvegarde : `gespeichert: false, unveraendert: true`
+   nomme la sortie `:860`.
+
+**Banc 5/5. Et j'ai dû corriger ma propre clause** : sa première version lisait
+`PLAN.slice(i, i + 400)` — **la fenêtre de taille fixe que l'en-tête de ce même
+banc dénonce**. Elle a rougi pour cette raison, et c'était juste. Elle borne
+maintenant le corps par la prochaine déclaration de même indentation.
+
+Je ne corrige toujours pas : l'ordre le dit, et `planung.js` est à O3.
+
+
+## O1 — ABW-SCHULUNG-KONFLIKT-BESTEHENDE-SCHICHT-01 : **le conflit existe déjà, et il est nommé** (23.10, 05 h 55)
+
+L'ordre demandait d'abord de confirmer qu'**aucun** avertissement de ce genre
+n'existe dans App.jsx. **Il existe.** Et il existe par la meilleure forme
+possible : la maison n'a pas posé un avertissement de plus, elle **refait
+tourner la porte sur les cellules DÉJÀ POSÉES**, à chaque rendu du plan. L'ordre
+des deux actes — la Schicht d'abord, la Schulung inscrite ensuite — ne change
+donc rien : le constat n'est pas un événement attaché à l'écriture, c'est un
+**jugement recalculé**.
+
+**La chaîne, relevée ligne à ligne :**
+
+| ligne | ce qu'elle fait |
+|---|---|
+| `logic.js:1098` | `wochenBefund` balaie les cellules qui portent `gemeldet` ou `abgerechnet` — donc les **posées**, pas les brouillons |
+| `logic.js:853` | `befund` → `darfEingeplantWerden(ma,{datum,funktion},k)` — « Le Befund ne rejuge rien, il rapporte » |
+| `logic.js:855` | chaque motif rendu par la porte part en `EBENE.A`, avec `{von, bis, thema}` |
+| `logic.js:501-504` | le motif de la porte : `SPERRE.SCHULUNG`, texte « in Schulung », `thema` de la formation |
+| `logic.js:831` | `item` colle à chaque constat sa réparation (`REPARATUR[code]`) — « une par code, en un seul endroit » |
+| `App.jsx:10985` | le tiroir de la Schicht : `befundAnsicht(schichtBefund(planKontext,…))` |
+| `App.jsx:11007/11014/11015` | ce qui s'affiche : le **nom** (`z.wer`), le **motif** (`tt(pt.text)`), la **réparation** (`tt(pt.fix)`) |
+
+**Ce que l'écran dit, mesuré** (pas déduit) : `Alice Muster · ⛔ in Schulung →
+Schulung verschieben oder andere Person wählen`. Rien n'est effacé en silence :
+la cellule **reste posée** (le Befund ne touche pas au plan), le conflit est
+nommé à côté d'elle, et les deux issues sont offertes — **la personne tranche**,
+la machine ne tranche pas.
+
+**Cinq langues : déjà.** Les deux seuls mots affichés sont des clefs dans les
+cinq blocs (5/5 pour « in Schulung » et 5/5 pour la réparation). **Aucune clef
+neuve à poser** — c'est le bénéfice direct de lire l'autorité au lieu d'écrire
+la règle une deuxième fois (faute n°97).
+
+**Banc : `src/__tests__/sim5-o1-schulung-nach-der-planung-die-tuer-rejuge-die-gesetzte-schicht.test.js`, 8/8.**
+Il n'affirme pas depuis une lecture de texte : il **exécute la vraie logique**,
+avec la forme **réelle** d'un enregistrement de Schulung (`datum`/`bisDatum`,
+celle que `schulungsSperren` écrit) — si la porte ne lisait que `von`/`bis`, le
+banc le dirait. Clause ① prouve qu'il sait rendre « rien » : sans Schulung, zéro
+motif Schulung.
+
+**Je ne construis donc pas.** La condition de l'étape 2 (« s'il manque ») n'est
+pas remplie, et poser un deuxième avertissement pour la même règle serait la
+faute n°97 à l'endroit précis où la maison a mis une porte unique.
+
+### Le seul écart réel — et il n'est pas à moi
+
+`befund` **met** le thème et les dates dans le constat ; `befundAnsicht`
+(`logic.js:1164`, ligne `1180`) ne les emporte **pas** dans `punkte`. Mesuré :
+
+```
+CONSTAT   (befund)       : {code:"schulung", wer:"Alice Muster", text:"in Schulung",
+                            fix:"Schulung verschieben…", von:"2026-11-03", thema:"Erste Hilfe"}
+VUE       (befundAnsicht): {code:"schulung", text:"in Schulung", fix:"Schulung verschieben…"}
+clefs perdues            : von, bis, thema
+ce que `sperrText` dirait: « in Schulung (Erste Hilfe) · 3.11.2026 »
+```
+
+Le plan dit donc « in Schulung » là où le panneau des candidats, **sur le même
+écran**, dit « in Schulung (Erste Hilfe) · 3.11.2026 » par `sperrText`
+(`logic.js:578`). Deux mots pour un seul fait, à quelques lignes d'écart : la
+contradiction d'écran que S35 existe pour fermer — et la maison l'a **déjà
+écrite** pour un autre membre de cette même famille (`App.jsx:10420-10434`).
+
+**Réparation, une ligne, et elle est à O3** (`logic.js` = périmètre O3,
+PERIMETRES-SIM5.md:94) : porter `von/bis/thema` dans `punkte`. **Ma moitié est
+prête et elle attend la sienne** — `App.jsx:11014` deviendrait
+`sperrText([pt],tt,dateLabel)` au lieu de `tt(pt.text)`. Je ne pose pas un
+affichage qui lit un champ absent : c'est exactement la garde dormante que j'ai
+déjà payée au `:2463`.
+
+**Aucune clause de mon banc ne gèle ce défaut** : la clause ④ vérifie que le
+constat **porte** le thème (ce qu'une réparation utilisera), jamais que la vue
+le perd. Le jour où O3 répare, le banc reste vert.
+
+
+## O1 — styles.js refait en 1:1 · A16 : la mesure contredit le relais · ⑥⑦ posés (23.10, 06 h 00)
+
+**⑤ VRAI, et c'était ma faute.** `afd66bc1a` ajoutait **2 lignes** à
+`src/styles.js` (`2  0` au numstat) : une **insertion**, là où la règle de ce
+fichier est *remplacer, jamais insérer*. Dégât mesuré : **394** citations
+`styles.js:<n>` dans le dépôt, dont **13 lignes distinctes (35 citations)**
+après le point d'insertion. `styles.js:19399`, cité **14 fois**, désignait
+`.jw-wert{…}` et désignait depuis un `:focus-visible`.
+
+Refait **en 1:1** : la règle `.qmu-rest-s` rejoint la **fin de la ligne**
+`.qmu-rest-t` (16079) — la forme de la maison, **65 précédents** dans ce même
+fichier (`:137`, `:146`, `:151`) — et les deux lignes insérées disparaissent
+(`1  3` au numstat). Vérifications, toutes faites :
+
+* **21319** lignes avant `afd66bc1a`, **21319** maintenant ;
+* les **13** lignes citées rendent, une par une, **exactement** ce qu'elles
+  rendaient avant `afd66bc1a` (y compris 19399 → `.jw-wert`) ;
+* gabarit : `css.length` **1435560 → 1435558** — les deux sauts de ligne
+  retirés, rien d'autre ; `.qmu-rest-s` et `.qmu-rest-t` toujours dans le CSS ;
+* **zéro** accent grave, **zéro** `${` dans la ligne écrite ;
+* bancs voisins : `qm3` **17/17**, mon banc Nachfassen **14/14**.
+
+**⑧ FAUX sur ma base — et je le prouve au lieu de le refaire.**
+`BestaetigungsStand` est importé à `App.jsx:409` et **monté à `App.jsx:5766`**,
+dans la branche `view==="unbest"`, au-dessus du board, sous la même garde
+`week?`. Et `37d0a8c56` n'est pas « seulement 5731 » : c'est une **fusion**,
+dont le diff combiné porte **deux** zones — `@@@ -406,7` (l'import) et
+`@@@ -5763,8` (le montage) — pour `3  3` sur App.jsx, donc trois lignes
+**remplacées** par trois. Preuve au rendu : `sim5-a16-stand-der-ganzen-woche`
+**7/7** et `sim5-a16-bureau-…` **20/20**, clause ⑬ de câblage comprise. Il n'y
+a rien à monter : c'est monté. (`5731` est le montage de `QmUebersicht`, posé
+par `afd66bc1a` — deux gestes voisins, pas le même.)
+
+**⑥⑦ posés, avec la preuve qu'ils savent rougir.** Deux clauses neuves :
+⑫ sépare les **trois** états — `null` = *pas lu* (phrase d'attente), `[]` = *lu
+et vide*, *lu mais rien d'ouvert* = le même vide (le fait est le même) — et
+vérifie que la phrase du vide **nomme son propre bord** : `useLeitstand`
+n'expose que `laedt`, donc cet écran **ne peut pas** séparer « liste vide » de
+« la source ne répond pas », et il le **dit** au lieu de trancher à la place du
+lecteur. ⑬ épingle le second clic : le verrou porte sur l'**identifiant** de la
+demande (`disabled={laeuft === String(a.id)}`), jamais sur un drapeau global
+qui aurait éteint les boutons des **autres** demandes.
+**Preuve de rouge** : en confondant `null` et `[]`, et en passant le verrou à
+`disabled={!!laeuft}`, les deux clauses tombent — **et elles seules** (les 12
+autres restent vertes). Défauts retirés, **14/14**.
+
+Gate sweep : **4267 grün · rot 0 · ohne 3257 · ohneTor 68** — inchangé.
+
+
+## O1 — déclencheur du plan mesuré (23.10, 06 h 05) · MESURE, PAS CORRECTIF
+
+**Les faits neufs de S1-planung écartent mes deux causes précédentes, et je
+l'écris avant tout le reste.** `backend = tables` chargé **avant** le geste :
+ce n'est pas la fenêtre asynchrone du drapeau (ma cause « affinée » du matin,
+**écartée**). `sync_fehler` vide et **aucun `plan_woche_lesen`** dans la
+fenêtre, alors que la porte fusionnante **relit le serveur avant d'écrire** :
+pas de lecture ⇒ la porte n'a jamais tourné ⇒ la sortie `unveraendert`
+(`planung.js:860`) n'a pas pu être prise non plus (ma première cause,
+**écartée**). La rupture est **strictement en amont de `schreiben(tag, w)`**.
+
+**Et les lignes 2376-2400 que vous désignez sont SAINES.** `plane`
+(`schreibfile.js:146`) n'a **aucune garde** — mesuré au banc : posée, elle
+part ; et son corps ne contient pas un seul `if`. Le dernier souffle passe
+**toujours `null`** comme clef (le `spuelen` local d'`App.jsx:2409` prend
+`letzterAtem`, pas la clef), donc il vide **toute** la file. Si `plane` est
+atteint, une écriture part — au repos de 400 ms ou au dernier souffle.
+
+**Trois sorties muettes existent en amont ; deux sont écartées par les faits :**
+
+| | sortie | verdict |
+|---|---|---|
+| ① | `App.jsx:9691` `if(monatSperrt(d))return false;` — muette (la clause voisine de la **même ligne**, elle, parle) | **écartée** : `glocke_senden` est parti, et la cloche vit **après** cette ligne |
+| ② | `App.jsx:8074` `if(nurLesen)return;` — muette | **écartée** : la case du nom porte `disabled={nurLesen}` (`App.jsx:10850`), un profil en lecture n'aurait pas pu taper le nom « accepté sans refus » |
+| ③ | `App.jsx:2421` `if(!weeks[ix])return d;` | **muette, et la seule qui reste** |
+
+**L'asymétrie qui colle exactement à la trace.** De tout le geste, **un seul
+acte vit à l'intérieur de l'updater de `setData`** : la sauvegarde. La cloche
+et `uebMerken` sont **dehors**, et ce sont précisément eux qu'on a vus partir
+(POST `glocke_senden`, 4 PATCH `app_state`) — pendant que la sauvegarde, seule
+à l'intérieur, n'a laissé aucune trace. Le banc mesure cet ordre : dans `setP`,
+`uebMerken` **précède** l'appel de `mut`.
+
+**Et la cible de l'écriture est un indice, pas une identité.** `mut` passe
+`wi` alors que `updateWeek` **sait** lire un tag
+(`typeof i==="string"?weeks.findIndex(w=>w&&w.tag===i):i`). L'updater reçoit le
+`d` **le plus récent**, pas celui du rendu : si `data.weeks` a bougé entre le
+geste et le traitement de la file, `weeks[wi]` désigne une **autre** semaine —
+ou rien, et la sortie ③ avale le geste sans un mot.
+
+**LA MESURE QUI SÉPARE CE QUI RESTE, ET ELLE COÛTE UNE LECTURE** : l'Ausstand
+(file hors-ligne) pour `plan:week:<tag>` du geste.
+**Une entrée** ⇒ `plane` a tourné, et c'est le **rejeu** qu'il faut suivre
+(`ausstandSenden` réécrit la clef KV ; en `tables` la relecture prend
+`tabellenLesen` **et** le KV puis arbitre par `tabellenAbgleichen`, et c'est
+**là** que le champ se garde ou se perd).
+**Aucune entrée** ⇒ `plane` n'a jamais été atteint, et c'est la sortie ③.
+
+Banc : `src/__tests__/sim5-o1-der-ausloeser-des-plans-was-im-updater-wohnt.test.js`
+**5/5**. Aucune clause ne **gèle** la silence des sorties : le banc fixe la
+chaîne et l'inconditionnalité de `plane`. Le jour où une de ces sorties apprend
+à parler, il reste vert. **Je ne corrige pas** : l'ordre le dit, et `App.jsx`
+est à moi mais la décision de réparer ne l'est pas.
+
+**O1 : déclencheur du plan mesuré — la sauvegarde est le SEUL acte du geste qui
+vit dans l'updater de `setData`, et elle vise un INDICE de liste (`wi`) quand
+`updateWeek` sait lire un TAG ; la seule sortie muette restante en amont est
+`App.jsx:2421` (`if(!weeks[ix])return d;`). Les lignes 2376-2400 sont saines.
+Rendu : 6c23038be, banc 5/5.**
+
+
+## O1 — le plan vise la semaine, plus sa place dans la liste (23.10, 06 h 20)
+
+**O1 : plan visé par tag rendu** (le `<sha>` de ce rendu est le commit qui
+porte ce paragraphe). Banc rouge d'abord, 4 clauses rouges sur 8, puis **9/9**.
+
+**(a) Les trois aides d'écriture de `PlanEdit` visent l'identité.** Il y en
+avait **trois**, pas une : `mut` (8074), `mutAuto` (8075) et `mutMat` (8133) —
+les trois écrivaient **la même semaine par la même place**. En corriger une
+seule aurait laissé deux écritures sur la position : ce n'est pas un
+élargissement, c'est la même faute au même endroit.
+Et l'identité **n'est pas écrite deux fois** : `PlanEdit` porte déjà
+`const weekTag=week&&week.tag;` (`App.jsx:7079`), **garde comprise**. Les trois
+visent celle-là. Sans semaine, `weekTag` vaut `undefined`, la place ne désigne
+rien, et le garde-fou **parle** — jamais un `week.tag` qui jette.
+
+**(b) La sortie ne se tait plus.** `App.jsx:2422` dit désormais, en rouge et en
+cinq langues : « Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht
+gespeichert. Woche neu öffnen und erneut eintragen. » Elle **nomme le fait**
+(la saisie n'est pas enregistrée), **la cause** (la semaine n'est plus chargée)
+et **le remède**. Clef posée dans les cinq blocs, **13292 → 13293** par langue,
+chacune avec sa vraie traduction (jamais l'allemand recopié).
+
+**Et le garde-fou garde son rôle** : il rend **toujours** `d`. Le dépôt dit
+pourquoi ailleurs — « `updateWeek(undefined)` → `JSON.parse(undefined)` →
+écran blanc, audit 23.07 » (`modules/material/components/MaterialAktionSheet.jsx:184`).
+Le banc épingle l'ordre : le garde-fou **avant** la copie profonde.
+
+**La double signature survit**, et c'était nécessaire : beaucoup d'appelants
+passent un indice qui ne vient **pas** du rendu courant (`r.wi`, `e.wi`,
+`v.wi`, `+wiK`, `nw.wi2`…), et deux passent déjà un tag (`App.jsx:18701`,
+`modules/material/components/LagerAbgleich.jsx:79`).
+
+**Ce que je n'ai PAS élargi, et je le nomme** : il reste **deux** écritures
+visant la position, toutes deux sur la **même ligne compactée** de
+`MaterialView` (`App.jsx:15622`) — un composant que je n'ai pas mesuré et qui
+ne porte **pas** d'identité gardée dans son scope. Je ne touche pas une ligne
+compactée d'un composant non mesuré en passant. **Un cliquet le tient**
+(clause ⑨) : il **compte** ces écritures et interdit d'en ajouter ; une
+réparation fait **baisser** le nombre et laisse la clause verte.
+
+**Une erreur à moi, trouvée par le correctif lui-même et corrigée.** Mon banc
+de mesure de 06 h 05 épinglait la **cible fautive** (`updateWeek(wi,fn)`,
+clauses ① et ⑤) : il a donc rougi dès que la faute a été réparée — **un banc
+ne gèle pas un défaut**. Les deux clauses visent désormais ce qui doit
+**rester** vrai. C'est la même leçon que le cliquet ci-dessus, payée une fois
+de plus.
+
+Gardes : eslint sur App.jsx **sans un mot** (hors la note de taille de Babel) ;
+`i18n.coverage` **10/10** (donc App.jsx parse toujours) ; X04 Material **7/7**
+(c'est `mutMat` que j'ai touché) ; K0379 **12/12** ; mon banc de mesure
+**5/5** ; gate sweep **4267 grün · rot 0 · ohne 3257 · ohneTor 68** — inchangé.
+App.jsx : **5 lignes remplacées par 5**, 22594 lignes avant comme après.
+
+
+## O1 — App.jsx:1928 : le miroir ne parlait qu'en cas de collision (23.10, 06 h 35)
+
+**La règle n'est pas de moi, elle est écrite dans l'autorité.**
+`src/lib/projektionen.js:42-45`, mot pour mot : « Les deux clefs de
+`spiegelSchreiben` qui ne portent aucune saisie. **Toute autre clef est une
+source de vérité : son refus se DIT (toast)**, et il se dit en nommant la
+donnée (`kollisionsText.js#kollisionsMeldung`). » Et `App.jsx:1902` le répète :
+« Pour les vingt et une sources de vérité, RIEN NE CHANGE : toast, … ».
+
+**Ce que faisait `:1928`** : `if(!istKollision(e)){console.warn(…);return false;}`.
+Un `console.warn` n'est pas une parole. Le refus se disait donc pour une
+**collision** (deux lignes plus bas, par `kollisionsMeldung`) et se **taisait**
+pour tout le reste : réseau coupé, refus du serveur, droit manquant. La règle
+écrite n'était tenue qu'à moitié.
+
+**Et la maison suppose le contraire en quatre endroits** :
+`modules/abwesenheit/repository.js:95`, `App.jsx:13355`, `App.jsx:2118`
+(« `sSet` lève, `spiegelSchreiben` pose un toast et rend false »),
+`lib/lohnsaetze.js:591`.
+
+**Compte des deux bouts** (21 points d'appel après la définition) : **5**
+lisent le verdict (`state:antraege`, `state:ist`, `state:anwesen`,
+`state:dispoprofiles`, `app:ui`) et **16** l'ignorent. Pour ces seize, un refus
+non-collision était invisible **aux deux bouts** : personne n'était prévenu, et
+le verdict n'était pas lu. **Le correctif est à la source**, donc ces seize
+points ne changent pas : une fois que le miroir parle, ignorer le booléen ne
+cache plus rien.
+
+**Zéro mot neuf.** Le nom de la donnée vient de `schluesselText`, la phrase du
+refus de `schreibFehlerText`/`schreibFehlerSatz`, la mise en forme de
+`kollisionsMeldung` — qui, malgré son nom, ne contient **rien** de propre à la
+collision : c'est le composeur « `„<donnée>“ : <phrase>` » de cette maison. En
+écrire un second aurait été la faute n°97. **Aucune clef i18n ajoutée.**
+
+**Deux silences restent, et ils sont voulus** : les deux clefs sans saisie
+(`state:conf`, `state:fuelwk`, par `istProjektion`) et un refus que le chemin
+d'écriture a **déjà** dit (`e.bereitsGemeldet`, posé par `lohnsaetze.js:594`,
+lu par `App.jsx:2441`). Le chemin **projection** (`App.jsx:1918`) reste muet
+lui aussi, et c'est la règle : il ne tourne que sur une clef de projection, où
+un refus ne perd aucune saisie.
+
+**Une erreur à moi, trouvée en plein vol.** Mon banc s'ancrait d'abord sur
+`if(!istKollision(e)){` tout court — **ce motif existe DEUX fois**, et la
+première occurrence (`:1918`) est celle du chemin projection. Mon banc lisait
+donc la mauvaise branche, et son premier rouge ne prouvait rien ; sa clause ①
+le laissait passer parce qu'elle ne vérifiait que « non vide ». L'ancre porte
+désormais le marqueur de journal, qui est unique, et une clause **⓿** prouve
+qu'on lit la **bonne** branche. Rouge revérifié **sur la bonne** : correctif
+retiré exprès → 4 rouges, 5 verts ; correctif remis → **9/9**.
+
+**Et une correction à votre relevé, parce que la maison cite par ligne** : la
+sortie muette du plan est à **`App.jsx:2422`**, pas 2421 — `:2421` est la
+déclaration d'`updateWeek`. Mes deux rendus précédents la citaient aussi 2421 ;
+c'était faux de une ligne, des deux côtés.
+
+Gardes : App.jsx **1 ligne remplacée par 1** ; eslint sans un mot ;
+`i18n.coverage` 10/10 ; collision/récupération **18/18** ;
+`interaktion.kollision-cas` **7/7** ; gate sweep **4267 grün · rot 0 ·
+ohne 3257 · ohneTor 68** — inchangé.
+
+
+## O1 : 1928 rendu — la raison remonte à l'appelant (23.10, 06 h 50)
+
+**J'ai lu la consigne avant d'agir** (`77162aeb3`, §0 bis, 23.10 06 h 16, après
+un `git fetch` — elle n'était pas dans mon clone) : « App.jsx:1928 **cesse de
+jeter la raison** (`console.warn` + `false` nu) — **la raison remonte à
+l'appelant**, remplacement 1:1 ».
+
+**Ce que « remonter » ne peut PAS vouloir dire, et je le prouve.** Le verdict
+de n°119 est un `Promise<boolean>`, et un consommateur le teste par sa
+**fausseté** — `modules/abwesenheit/components/AbwesenheitenView.jsx:365-368` :
+`const ok = await setAntraege(…); if (!ok) { setBusy(""); return; }`. Un objet
+`{ok:false, grund}` serait **vrai** : l'écriture refusée passerait pour tenue,
+et la trace, la notification et le message de succès partiraient quand même —
+le contraire exact du but. **Le contrat de retour ne bouge donc pas.**
+
+**Alors la raison remonte par le seul chemin que cette maison autorise, et il
+est écrit deux fois dans le fichier.** `zbFehlschlag` (`App.jsx:2049-2051`) :
+« le refus d'une porte : **l'écran reprend ce que le magasin porte VRAIMENT**,
+et la phrase de la porte est celle qu'on montre — jamais une phrase de la
+maison posée par-dessus, qui effacerait le motif ». Et n°460
+(`App.jsx:1943-1948`) : « **sans les deux lignes qui suivent**, la clé refusée
+restait fermée jusqu'au filet des deux minutes ». La branche non-collision fait
+désormais **les mêmes deux actes** que le chemin collision :
+`schreibMarkeVergessen(key)` puis la relecture ciblée `frischLesen.current({key})`.
+La phrase du refus, elle, était déjà partie au commit précédent (`2b34c7817`).
+
+**Mais jamais sur un tunnel** — et c'est la moitié qui m'aurait fait casser
+quelque chose. Un refus **définitif** (le serveur a dit non) et un **tunnel**
+(rien n'est revenu) ne se traitent pas pareil : la saisie du tunnel **part
+toute seule plus tard**, et reprendre la valeur du magasin l'effacerait de
+l'écran alors qu'elle **n'est pas perdue**. La distinction vient de l'autorité
+— `istVerweigert` (`src/lib/storage.js:13`, « un refus que le temps ne guérira
+pas … un 408/429 reste un réessaie, donc un tunnel ») — et **aucun code HTTP
+n'est écrit dans App.jsx** : la clause ⑩ l'interdit nommément (faute n°97).
+
+Mesure de l'autorité, au banc : 403 → définitif ; 429, 408 et 500 → réessaie.
+
+**Rouge d'abord, et revérifié sur la bonne branche** : geste retiré exprès → ⑨
+et ⑩ tombent, les dix autres restent vertes ; geste remis → **12/12**.
+
+**Et une correction à votre relevé de `52df8f6bb`** : sur App.jsx c'est **5
+lignes remplacées par 5**, pas 9 — `git show --numstat 52df8f6bb -- src/legacy/App.jsx`
+donne `5 5` (le `9 3` de ce commit est mon **banc de mesure**, pas App.jsx).
+Votre compte de lignes, lui, est juste : 22593 (`wc -l`), avant comme après.
+
+Gardes : App.jsx **2 lignes remplacées par 2** (la liste d'imports et la
+branche), 22593 lignes inchangées ; eslint sans un mot ; `i18n.coverage` 10/10 ;
+collision/récupération **18/18** ; `interaktion.kollision-cas` **7/7** ; gate
+sweep **4267 grün · rot 0 · ohne 3257 · ohneTor 68** — inchangé. Aucune clef
+i18n ajoutée.
+
+
+## O1 : refus d'adresse 42501 — **App.jsx**, et aux deux bouts (23.10, 07 h 05)
+
+**La mesure demandée, d'abord.** Le refus **ne peut pas** paraître dans
+`AdressenErfassen.jsx` : c'est un formulaire **pur** — il appelle
+`onSpeichern(maWerte, bauWerte)` (l.166) et ne porte **ni `catch` ni `toast`**.
+Le gestionnaire, lui, est **`App.jsx:11327-11336`** ; et le refus arrive par la
+file des Stammdaten, **`App.jsx:2441`** (`aufFehler` de `stammdatenFolge`).
+**Donc : dans App.jsx, aux deux bouts, et chez moi.**
+
+**① Le mot n'était pas traduit — réparé.** `schreibFehlerText`
+(`storage.js:332`) rend `e.message`, le texte **brut du serveur**, dès que ce
+n'est pas une collision. Pour un 42501, la personne lisait donc le motif du
+serveur (« Schreibrechte ändert nur Geschäftsführung oder Administrator ») en
+allemand **dans les cinq langues**, et **sans le geste à faire**. Désormais la
+phrase de la maison — traduite, actionnable — **précède** ce motif :
+« Keine Berechtigung für diese Änderung — die Eingabe wurde nicht gespeichert.
+Rechte können geändert worden sein: bitte neu laden. » 13293 → **13294** clés
+par langue.
+
+**Et le motif du serveur n'est pas effacé.** La doctrine est écrite à
+`App.jsx:2049-2051` : « la phrase de la porte est celle qu'on montre — **jamais
+une phrase de la maison posée par-dessus, qui effacerait le motif** ». La
+phrase précède, elle ne remplace pas. (`schreibFehlerSatz` ne pouvait pas
+servir : il ajoute l'**état** du serveur — heure, fassung, valeur — jamais son
+message.)
+
+**La détection est lue, pas refaite** : `istRechtRefus`
+(`data/repositories/planung.js:436`), seul détecteur exporté du dépôt pour
+« 42501 ou Keine Berechtigung ». **Aucun code HTTP ni SQL n'est écrit dans
+App.jsx** — la clause ⑤ l'interdit. Son module d'origine est la planung ; son
+corps ne parle d'aucun domaine. Entre importer l'autorité et en écrire une
+seconde, la maison a tranché (faute n°97).
+
+**② Le succès part sans verdict — NON corrigé, et je le nomme avec sa recette.**
+`setStammdaten` (`App.jsx:2445-2448`) pose dans la file (`stammdatenFolge.plane`)
+et **ne rend rien**. Le gestionnaire ne peut donc **rien attendre** : il ferme
+le dialogue et annonce un toast **vert chiffré** (« N Startadressen · M
+Baustellen-Adressen ») quoi qu'il arrive — l'adresse **paraît** enregistrée.
+La doctrine dit l'inverse, à dix lignes de là (`App.jsx:1959-1960`) : « tout ce
+qui a des conséquences — trace, message de succès — **attend de savoir** ».
+**Recette** : passer l'écriture des adresses par `mutiereStammdaten`
+(`App.jsx:2453`), qui rend une promesse **et** rejoue le geste sur une
+**lecture fraîche** — la réponse exacte au blob `app:stammdaten` périmé que
+votre mesure nomme — puis n'annoncer qu'après. Ce n'est pas un 1:1 (le
+gestionnaire change de chemin d'écriture) : **c'est votre décision.**
+
+### Une faute double, à moi, et je la dis en entier
+
+Ma clause ⑦ du banc STAMM-REFUS-MUET exigeait **exactement un** lecteur de
+`bereitsGemeldet` dans App.jsx. C'était un **gel**, pas un cran — et réparer le
+miroir (`2b34c7817`) en a ajouté un second. **Ce banc est donc parti rouge dans
+`2b34c7817`, et je ne l'ai pas vu** : j'avais lancé les bancs de collision,
+`i18n.coverage`, eslint et le gate sweep, pas celui-là. Un gel **et** un rouge
+non relu.
+
+Réparé pour de bon : la clause épingle désormais l'invariant, pas le nombre —
+au plus **un** endroit **pose** le drapeau (il peut tomber à 0), et **chaque**
+lecture doit être un `!…bereitsGemeldet` **devant un `toast(`**, donc servir à
+éviter une **seconde** voix et jamais à supprimer la seule. Elle consigne aussi
+que sa prémisse (« personne ne l'a dit : le miroir ne toaste que la
+collision ») **a été réparée par la source qu'elle nommait**.
+
+Et j'ai relu **tous** mes bancs après coup, ce que j'aurais dû faire avant :
+les onze sont verts (8/8, 5/5, 9/9, 12/12, 6/6, 7/7, 14/14, 20/20, 5/5, 4/4,
+5/5), plus les cinq bancs qui épinglent `schreibFehlerText` mot pour mot
+(6/6, 5/5, 33/33, 10/10, 14/14) et les deux voisins (16/16, 13/13).
+
+Gardes : App.jsx **2 lignes remplacées par 2**, 22593 lignes inchangées ;
+eslint sans un mot ; `i18n.coverage` 10/10 ; gate sweep **4267 grün · rot 0 ·
+ohne 3257 · ohneTor 68** — inchangé.
+
+## O1 · 23.10 — LE PLAN VISÉ PAR TAG, COMPLET (`0c3febb74`) : LA RELECTURE DU LOT B AVAIT RAISON TROIS FOIS
+
+### ① « Il reste TREIZE écritures par position, et pas deux »
+
+Vrai, et mon « deux » était **un sous-comptage de ma propre main** : mon cliquet
+ne cherchait que la forme littérale `updateWeek(wi,fn)` et ne voyait pas
+`updateWeek(wi,w=>{…})`. J'ai recompté moi-même le premier argument de **chaque**
+`updateWeek(` du fichier avant d'agir : leur chiffre était le bon.
+
+Les treize passées à l'identité de la semaine, chacune **remplacée 1:1** :
+`5233` (Dispo — `r.weekTag` était déjà sur la ligne du dessus, l.5230),
+`8723` (PlanEdit), `8074`/`8075`/`8133` (les trois aides, déjà rendues en
+`52df8f6bb`), `12201`, `12254`, `14426`, `14528`, `14569`, `14575`, `14583`,
+`14611`, `14662` (LNView) et `15622` (MaterialView, **deux** écritures sur la
+ligne). Plus `14345` et `15622` qui gagnent `const weekTag=week&&week.tag;` en
+tête — jamais un `week.tag` nu.
+
+**La pire des treize est `8723`**, et c'est le lot B qui l'a vue avant moi : la
+ligne lisait `w.tag` **sur elle-même** puis écrivait par `i`, dans une boucle
+sur **plusieurs** semaines. Un décalage de la liste en corrompait donc plusieurs
+d'un coup.
+
+Les indices **étrangers** au rendu courant restent des places, et c'est voulu :
+`r.wi`, `e.wi`, `v.wi`, `+wiK`, `nw.wi2` portent un rang qui a son propre sens.
+Dans LNView, `wi` ne survit plus que comme **nom de propriété** d'un
+enregistrement (`wi:i` l.14655, relu l.15444 par `matMonatVonRef`).
+
+### ② « Le cliquet ne compte qu'une seule forme »
+
+Vrai — la mutation d'essai du lot B restait verte. Il compte désormais par
+**expression** (`/updateWeek\(\s*(?:wi|i|idx|index)\s*,/g`) et doit lire
+**zéro**. Il retire d'abord les commentaires, parce que deux notes d'histoire
+(`App.jsx:5168` et `11317`) citent l'ancienne forme : **réécrire l'histoire pour
+verdir un banc serait pire que le défaut**. Et il prouve qu'il sait compter
+avant de conclure zéro.
+
+### ③ « La clause ⑧ doit reproduire le cas réel »
+
+Vrai. La règle est donc **sortie d'`App.jsx`** dans une fonction pure —
+`src/modules/schale/wochenziel.js` — que l'écran **et** le banc lisent
+(`const ix=wochenIndex(weeks,i);`). Plus de seconde version de la règle quelque
+part (n°97). La clause joue le geste sur **cette** fonction, avec une liste qui
+perd sa première semaine entre le geste et l'updater : par la place elle
+écrirait dans W46 au lieu de W45 ; par le tag elle trouve W45 ; et quand la
+semaine a disparu, `-1`, donc `weeks[-1]` est `undefined`, donc **le garde-fou
+parle** (`App.jsx:2422`) au lieu d'avaler la saisie. Le cas de la boucle est
+rejoué aussi : deux cibles par la place, deux fois faux ; par le tag, deux fois
+juste.
+
+### Ce que la maison a dit elle-même, et que je n'avais pas prévu
+
+`eslint` a trouvé **trois liaisons mortes nées de ma réparation** : le `i` de la
+boucle `8723`, et les props `wi` de `LNView` (`14339`) et de `MaterialView`
+(`15446`), plus personne pour les lire. Retirées, 1:1. **Je ne masque pas un
+rouge de la maison, même quand c'est mon correctif qui l'a fait apparaître.**
+
+Gardes : **17 lignes pour 17**, 22593 inchangées ; mes bancs
+`10 · 5 · 8 · 12 · 6 · 7 · 14` ; eslint muet ; `i18n.coverage` 10/10 ; gate
+sweep **4267 · 0 · 3257 · 68**. Deux de mes clauses ont dû changer de cible
+parce qu'elles épinglaient la forme fautive ou une règle déménagée : **un banc
+ne gèle pas un défaut, et il ne gèle pas non plus l'adresse d'une règle.**
+
+## O1 · 23.10 — L'ADRESSE ATTEND SON VERDICT (`efddc1ea9`)
+
+### Le défaut, et le second que la décision ne nommait pas
+
+La fenêtre de saisie groupée (`App.jsx:11321`, « Startadressen ·
+Baustellen-Adressen ») appelait `setStammdaten`, **qui ne rend rien** : la file
+n°119 est un `Promise<boolean>` lu ailleurs. L'écran fermait donc le dialogue et
+affichait « 4 Startadressen · 2 Baustellen-Adressen » **en vert**, puis la porte
+répondait et la saisie n'existait pas. Celui qui l'avait tapée avait déjà fermé
+sa fenêtre, **avec un message vert comme preuve**.
+
+Le second défaut est pire : la liste écrite était construite sur l'**instantané**
+de l'écran (`data.stammdaten.mitarbeiter`), donc le geste **reposait** la liste
+telle qu'elle était avant. Un salarié ajouté par quelqu'un d'autre pendant la
+saisie **disparaissait** — sans bruit, sans trace, et sans que personne puisse
+relier sa disparition à une saisie d'adresses.
+
+### Le remède est la porte de la maison, pas une seconde
+
+`mutiereStammdaten` (`App.jsx:2453`) rend une promesse **et** rejoue sa mutation
+sur une lecture fraîche dans la file CAS de la clef (n°460). Le gestionnaire
+**attend** le verdict avant de fermer et avant d'annoncer ; sur un refus il dit
+le motif par la doctrine de la maison (`tt(schreibFehlerText(e))`, et seulement
+si `bereitsGemeldet` est faux) puis **sort** : le dialogue **reste ouvert**, la
+saisie est encore dedans, rien n'est écrit à moitié, et le geste se rejoue quand
+le droit est réglé. Les adresses de chantier ne s'écrivent qu'**après** un
+verdict favorable. Le patron suivi est celui qui existait déjà dans ce fichier
+(`upd`, l.18557-18561) : je n'ai pas inventé un second idiome.
+
+**Zéro mot neuf** : la phrase que la file jette sur un refus (« Stammdaten nicht
+gespeichert — der Server hat die Änderung abgelehnt. ») est **déjà** rendue dans
+les cinq langues ; mesuré avant d'écrire. 13294 clés par langue, inchangé.
+
+La mutation est pure et **par id**, dans `src/modules/schale/startadressen.js` :
+l'écran et le banc lisent la même fonction.
+
+### Banc rouge d'abord
+
+**Six** clauses rouges sur la source fautive, la clause de lecture **verte**
+pendant ce temps pour prouver qu'il lisait le bon gestionnaire (le montage est
+nommé, et le banc vérifie qu'il n'en existe **qu'un**). 9/9 après. Ordre prouvé
+par comparaison d'index : l'attente avant la fermeture, l'attente avant le vert,
+la sortie du refus avant la fermeture. La clause ⑥ joue la vraie mutation sur
+une vérité qui a bougé entre le geste et le verdict — un parti, un arrivé, un
+renommé : la liste reste celle du serveur, l'adresse se pose par id, le parti ne
+revient pas, l'arrivé n'hérite de rien, et **une case vide ne vide pas une
+adresse** (effacer n'est pas le geste de ce formulaire).
+
+Et la preuve que la porte arrive : `mutiereStammdaten` voyage dans le **même sac
+de props** (l.3065) que `setStammdaten`, que ce gestionnaire employait déjà.
+
+**Un de mes bancs a rougi et je ne l'ai pas masqué** : une clause épinglait la
+**forme** du gestionnaire (`onSpeichern={(maWerte,bauWerte)=>{`) et rougissait du
+seul fait qu'il devient `async`. Repointée sur ce qui doit **rester** vrai.
+
+Gardes : **8 lignes pour 8**, 22593 inchangées ; les deux lignes conservées (les
+chantiers, le message) n'apparaissent dans **aucune** ligne du diff ; mes huit
+bancs `10 · 5 · 8 · 12 · 6 · 7 · 14 · 9` ; eslint muet ; `i18n.coverage` 10/10 ;
+gate sweep **4267 · 0 · 3257 · 68**.
+
+**Routé à O3** (`modules/einsatzsteuerung/components/AdressenErfassen.jsx`, pas
+mon périmètre) : le bouton « Speichern » (l.165-166) n'est désactivé que si rien
+n'est rempli, donc il reste **cliquable pendant l'attente**. Borné — `sSeriell`
+sérialise sur la clef et la mutation est idempotente par id, donc un double clic
+coûte une écriture réseau, pas un résultat faux — mais le formulaire ne peut rien
+montrer de l'attente sans une prop pour le dire.
+
+## O1 · 23.10 — FICHE DE LIVRAISON T4 (`FICHE-T4-O1.md`)
+
+Demandée pour la fusion : la liste **ordonnée** de mes dix commits, pour chacun
+les lignes d'`App.jsx` touchées et les fichiers neufs, et les coutures connues.
+Tout y est **mesuré** (`git show --numstat`, les en-têtes de morceaux, `wc -l`),
+pas récité. Elle est dans ce dossier : `FICHE-T4-O1.md`.
+
+**La couture qui demande une décision, et ce n'est pas une union.**
+`origin/sim5/integration-batch-b` et ma branche divergent sur **`App.jsx:14347`**,
+et aucune de mes lignes n'y est pour rien : les deux côtés protègent le mois
+clos de **deux façons différentes**.
+
+| côté | la ligne `14347` | `lnMonatStop` | `nurLesenStop(` |
+|---|---|---|---|
+| ma branche (venu du train 3) | `nurLesenStop` inchangé **+ `lnMonatStop` déclaré sur la même ligne** | **8 occurrences** | 7 appels |
+| `integration-batch-b` | le contrôle du mois **replié dans `nurLesenStop`** | **0 occurrence** | 7 appels |
+
+Prendre la ligne de batch-b sur ma branche **efface la déclaration de
+`lnMonatStop` et laisse ses 7 appels sans cible** (eslint `no-undef` le dira, et
+sinon c'est une `ReferenceError` à l'écran). Les deux autres points de contact
+d'`App.jsx` avec batch-b sont **propres** : `14341` est identique des deux côtés
+(vérifié par empreinte), et le bloc de 74 lignes
+`ABW-X04-LOHNMONAT-LO-SETZEN` est **déjà sur ma branche**.
+
+Les autres coutures sont les connues : `src/i18n.auto.js` (batch
+`feature-istzeiten-zentral` et `integration` ajoutent **au même endroit** —
+en fin des cinq blocs : **union**, puis compte symétrique sur les cinq langues
+et le module se charge), `ROUTAGE.jsonl` et `COORDINATION.md` (**union**).
+`src/styles.js` : `origin/sim5/integration` touche `5182`, mon seul geste est
+`16079` — **pas de collision**. `integration-batch-c` : **zéro fichier commun**.
+
+**Et une erreur de ma part, rattrapée ici** : j'avais cru que ce dépôt n'avait
+pas de registre — j'avais cherché `etat/` à la racine — et mes deux rendus
+`0c3febb74` et `efddc1ea9` ne l'ont donc pas écrit sur le moment. Le registre
+vit dans ce dossier. Les trois entrées ci-dessus le rattrapent.
+
+## O1 · 23.10 — BANC 1928 DURCI : S1-BUREAU AVAIT RAISON, MON BANC NE LISAIT QUE DES MOTS
+
+### La trouvaille, vérifiée sur ma base avant d'agir
+
+S1-bureau a relu `8494f64af` (`af3b50d22`, sur `kampagne`) et trouvé que mon
+banc du miroir **ne vérifie que des sous-chaînes, pas l'ORDRE ni la GARDE** :
+« un geste rendu inconditionnel passerait vert ». **C'est exact, et je l'ai
+prouvé** avant de réparer — en posant le faux geste exact qu'il décrit : sortir
+`schreibMarkeVergessen(key)` de son `if` et laisser le mot `istVerweigert(e)`
+ailleurs sur la ligne. Mes clauses ⑨ et ⑩ cherchaient
+`schreibMarkeVergessen(key)`, `frischLesen.current({key})` et
+`istVerweigert(e)` comme **mots** : les trois sont encore là, donc vert.
+
+**Ce que ce trou coûtait, concrètement** : un TUNNEL n'est pas un refus. Oublier
+la marque d'un tunnel efface de l'écran une saisie qui **n'est pas perdue** —
+c'est exactement ce que ma clause ⑩ prétendait garder, et elle ne le gardait pas.
+
+### Le remède : lire la structure, pas les mots
+
+Deux clauses neuves, **test seul, `App.jsx` intouché** :
+
+* **⑪** une aide `gardesAutour(src, cible)` apparie les **parenthèses** pour
+  lire la condition puis les **accolades** pour lire le corps (ou s'arrête au
+  `;` quand le `if` n'a pas d'accolade), et rend les conditions de tous les `if`
+  dont le corps contient la position visée. Sept faits vérifiés : l'ordre
+  (journal → la phrase → l'oubli → la sortie), la phrase **sous**
+  `!istProjektion(key)` **et** `!e?.bereitsGemeldet`, l'oubli **sous**
+  `istVerweigert(e)` **et** `!istProjektion(key)`, la relecture ciblée **sous**
+  le refus, et **un seul** oubli dans la branche. Un geste sorti de son `if`
+  n'a plus aucune garde autour de lui.
+* **⑫** le détecteur doit savoir **refuser** : la clause lui soumet **trois faux
+  gestes** construits par mutation de la vraie ligne (l'oubli rendu
+  inconditionnel ; la phrase privée de `!istProjektion(key)` donc une projection
+  parlerait ; la phrase privée de `!e?.bereitsGemeldet` donc le refus serait dit
+  deux fois) et exige qu'il les rejette — puis qu'il **dise oui à la vraie**,
+  sinon il refuserait tout, ce qui ne prouverait rien non plus. Chaque mutation
+  vérifie d'abord **qu'elle s'est appliquée**.
+
+`⑨` et `⑩` gardent leur rôle (la présence des deux actes) et portent désormais
+la réserve en clair : sans `⑪`, un geste inconditionnel passerait ici.
+
+### La preuve de bout en bout
+
+Pas seulement dans le banc : j'ai **réellement** rendu `App.jsx:1928`
+inconditionnel, lancé le banc, et obtenu **⑪ et ⑫ rouges** — **les douze autres
+clauses restant vertes**, qui est précisément le point de S1-bureau. Puis
+restauré : `md5` identique avant/après, `git diff` vide sur `App.jsx`.
+
+Gardes : `App.jsx` **non modifié** ; mes huit bancs
+`14 · 10 · 9 · 5 · 8 · 6 · 7 · 14` ; eslint muet ; `i18n.coverage` 10/10 ; gate
+sweep **4267 grün · rot 0 · ohne 3257 · ohneTor 68**.
+
+## O1 · 23.10 — TÊTE T4 : LNVIEW, UNE SEULE AUTORITÉ POUR LE MOIS (gel)
+
+Dernier geste avant le gel, sur la forme proposée par le lot B (`ba4d8ff76`) et
+**vérifiée sur ma base avant d'agir**.
+
+### Le trou que la couture a révélé dans MON côté
+
+Chez moi, deux gardes vivent côte à côte sur `App.jsx:14347` et **chaque site
+doit appeler les deux** : `lnMonatStop` (le mois central) puis `nurLesenStop`
+(la lecture seule). Les **sept** sites existants le font, dans cet ordre —
+mesuré : `14413`, `14424`, `14535`, `14567/14568`, `14581`, `14589`, `14661`.
+Mais un site **futur** qui n'appellerait que `nurLesenStop` — le réflexe
+naturel — **perdrait le mois en silence**. Une saisie dans un mois clos
+passerait, et personne ne le verrait.
+
+### Une ligne, et rien d'autre
+
+`nurLesenStop` **délègue** au mois au lieu de rendre `false` nu :
+`if(!nurLesen)return lnMonatStop(r);`. `lnMonatStop` est **inchangé au
+caractère près**, seulement déclaré **en premier**. Les sites existants ne
+bougent pas. **1 ligne pour 1**, 22593 inchangées.
+
+**Les priorités ne changent pas**, et je l'ai mesuré plutôt que supposé : les
+sites consultent le mois **d'abord**, donc son « err » garde la main et
+`nurLesenStop` n'est jamais atteint quand le mois est clos — **aucun message ne
+double**. Quand le mois est ouvert, la délégation ajoute une évaluation de plus,
+**pure** (`zentralesMonatsUrteil` lit `lnMonatZu`), et silencieuse. Et en
+lecture seule, l'avertissement de lecture seule passe devant : l'écran s'arrête
+de toute façon, et deux voix pour un seul geste refusé seraient une de trop.
+
+### Le banc
+
+`sim5-o1-lnview-eine-autoritaet-fuer-den-monat.test.js`, 5/5, et il joue le
+**comportement sur le texte réel de la ligne** (construite avec des doublures
+par `new Function` — c'est la ligne du fichier, pas une copie écrite dans le
+banc) sur **six cas** : mois ouvert en écriture, mois clos en écriture (**le
+gain** : un site qui n'appelle que `nurLesenStop` est protégé et entend le
+motif), lecture seule, lecture seule **et** mois clos (une seule voix), le site
+apparié mois clos (le mois tranche le premier, une seule fois), le site apparié
+mois ouvert (silence).
+
+**Preuve qu'il sait rougir** : rejoué sur l'ancienne forme du fichier, **quatre
+clauses rouges sur cinq** — dont celle du comportement. Puis la forme neuve
+réappliquée, `1 ligne pour 1`.
+
+**Une erreur à moi, corrigée sur place** : ma clause ④ attendait **neuf**
+occurrences de `lnMonatStop(` et en a trouvé huit — la déclaration
+`const lnMonatStop=` n'est pas un appel et ne compte pas. Huit, c'est sept sites
+plus la délégation neuve. La clause le dit maintenant, et compte aussi les sept
+`if(lnMonatStop(` en tête de site.
+
+### Ce qui part en T4, et ce qui attend
+
+Tête : ce commit. Avant lui : `efddc1ea9` (l'adresse attend son verdict),
+`79fde490f` (banc 1928 durci), `15cf29384` (fiche T4).
+
+**N'ATTEND PAS DE MOI, et je le dis pour qu'on ne le croie pas fait** : la
+moitié **chantiers** du geste d'adresses (S1-bureau, `3c689166f`) part encore
+par `mut()` → `updateWeek` → `saveWeekDebounced` **sans verdict**, et le message
+annonce les deux comptes. Sa trouvaille est **juste**. J'ai mesuré pourquoi :
+`saveWeekDebounced` est `(w)=>saveT.current.plane(w.tag,w)` et `plane`
+(`schreibfile.js:146`) **ne rend rien** — elle pose un minuteur. Pire,
+`jetztSchreiben` « ne lève jamais » et rend `true` dès qu'une valeur **est
+partie**, le refus étant avalé dans `aufFehler` : **l'écriture de semaine n'a
+donc aucun verdict à attendre, par construction**. Sa voix est le miroir
+`App.jsx:1928` — celui que j'ai justement fait parler. Le remède honnête est
+donc le second que la coordination a nommé : n'annoncer que ce qui est confirmé
+et dire le reste « en cours ». Cela demande une phrase neuve en cinq langues.
+**Gelé, non fait.**
+
+Gardes : `App.jsx` **1 ligne pour 1**, 22593 ; mes **neuf** bancs
+`5 · 14 · 10 · 9 · 5 · 8 · 6 · 7 · 14` ; eslint muet ; `i18n.coverage` 10/10 ;
+gate sweep **4267 grün · rot 0 · ohne 3257 · ohneTor 68**.

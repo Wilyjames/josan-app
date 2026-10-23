@@ -5,6 +5,11 @@
 export { default as SchichtBestaetigung } from "./components/SchichtBestaetigung.jsx";
 export { default as GanzeWocheLeiste } from "./components/GanzeWocheLeiste.jsx";
 export { default as UnbestaetigtBoard } from "./components/UnbestaetigtBoard.jsx";
+// A16 (23.10.2026, ordre de Wilfrid §0 bis point (2)) : le stand de TOUTE la
+// semaine, un homme par ligne. Il LIT `standProPerson` et ne calcule rien —
+// la surface publique l'expose pour que l'ecran l'importe comme ses voisins,
+// par le module et jamais par un chemin profond.
+export { default as BestaetigungsStand } from "./components/BestaetigungsStand.jsx";
 export { useBestaetigung, useUnbestaetigt } from "./hooks.js";
 export { bestaetigungRepository, rueckRepository, bestaetigungBackend, seedeDemoBestaetigung } from "./repository.js";
 export { farbeFuer, wochenStatus, wochenBilanz, sKey, wKey, schnappschuss, alleSchichtenVon, selbstAntwortErlaubt,
