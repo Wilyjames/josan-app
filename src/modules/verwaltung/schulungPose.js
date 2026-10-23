@@ -199,8 +199,9 @@ export async function avisInSeinerSprache(n, sd = null) {
 //  `ma:*` déjà posé, une Schulung qui passe du groupe à un nom ou l'inverse)
 //  ne laisse pas deux cloches pour un fait : après l'émission, les sœurs de
 //  la MÊME Schulung et de la MÊME famille qui ne font plus partie du lot
-//  sont retirées — best-effort, comme `melde` : un ménage raté ne fait pas
-//  échouer l'inscription, et rien n'est retiré si l'émission a échoué.
+//  sont retirées (`schwesternRaeumen`) — best-effort, comme `melde` : un
+//  ménage raté ne fait pas échouer l'inscription, et rien n'est retiré si
+//  l'émission a échoué. L'ENVOI reste `melde`, visible dans la porte.
 // ============================================================
 /** L'id de base d'un avis de Schulung (`schulung-angekuendigt:<sid>`) ; les
  *  avis éclatés y ajoutent `:<maId>`. */
@@ -223,29 +224,22 @@ export async function avisFuerJeden(n, sd = null) {
   return lot.some((x) => x.titel !== n.titel) ? lot : [n];
 }
 
-/** L'émission d'un avis de Schulung — le contrat de `melde`
- *  (repository.js) : `{ ok, grund }`, ou `null` quand il n'y avait rien à
- *  envoyer ; une cloche muette ne fait JAMAIS échouer l'action métier. */
-export async function schulungMelden(n, sd = null) {
-  if (!n) return null;
-  let lot;
+/** LE MÉNAGE, APRÈS L'ÉMISSION. L'envoi lui-même reste `melde`, dans la porte
+ *  (repository.js) : c'est le geste que la maison — et son Gate Sweep —
+ *  reconnaissent. Ici seulement, les sœurs de la MÊME Schulung et de la MÊME
+ *  famille (id = la base, ou `base:<maId>`) qui ne font plus partie du lot
+ *  sont retirées : un ancien `ma:*`, l'avis d'un homme qui n'est plus nommé,
+ *  l'avis nominatif devenu de groupe. Rien n'est retiré si l'avis n'est pas
+ *  parti (`avis.ok` faux ou `null`). Best-effort, comme `melde` : un ménage
+ *  raté ne fait jamais échouer l'action métier. */
+export async function schwesternRaeumen(basis, lot, avis) {
+  if (!basis || !basis.id || !(avis && avis.ok)) return 0;
   try {
-    lot = await avisFuerJeden(n, sd);
-    if (lot.length === 1) await notificationsRepository.sende(lot[0]);
-    else await notificationsRepository.sendeAlle(lot);
-  } catch (e) {
-    console.warn("[verwaltung] notification", e);
-    return { ok: false, grund: (e && e.message) || "unbekannt" };
-  }
-  try {
-    const basis = String(n.id || "");
-    if (basis) {
-      const soll = new Set(lot.map((x) => String(x.id)));
-      const istSchwester = schwesterVon(basis);
-      const weg = ((await notificationsRepository.meldungenVomTyp([n.typ])) || [])
-        .map((x) => x && x.id).filter((id) => istSchwester(id) && !soll.has(String(id)));
-      if (weg.length) await notificationsRepository.zurueckziehenAlle(weg);
-    }
-  } catch (e) { console.warn("[verwaltung] Schulung-Avis aufräumen", e); }
-  return { ok: true, grund: null };
+    const soll = new Set((lot || []).map((x) => String(x && x.id)));
+    const istSchwester = schwesterVon(String(basis.id));
+    const weg = ((await notificationsRepository.meldungenVomTyp([basis.typ])) || [])
+      .map((x) => x && x.id).filter((id) => istSchwester(id) && !soll.has(String(id)));
+    if (weg.length) await notificationsRepository.zurueckziehenAlle(weg);
+    return weg.length;
+  } catch (e) { console.warn("[verwaltung] Schulung-Avis aufräumen", e); return 0; }
 }
