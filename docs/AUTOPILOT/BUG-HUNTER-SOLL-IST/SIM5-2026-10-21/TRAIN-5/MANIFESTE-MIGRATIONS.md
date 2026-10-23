@@ -1,0 +1,644 @@
+# TRAIN 5 — MANIFESTE DES MIGRATIONS, ET L'ORDRE DE POSE
+
+**Écrit par la coordination des migrations du train 5, le 23.10.2026 au soir.**
+Branche de travail : `claude/coord-migrations-train5-d793a8`. Tête du train mesurée :
+`origin/train5-compo` = **`36a956c71`**. Tête en ligne aux deux mondes au moment de
+cette mesure : **`3eaf3c4c9`** (hotfix Lohn).
+
+> **Rien n'est posé par ce document, et aucune migration n'a été appliquée pour
+> l'écrire.** Toutes les mesures de base sont des `select`. La lecture SQL de la
+> PRODUCTION a été refusée par le garde « Production Reads » : ce qui n'a donc pas pu
+> être mesuré est nommé au §7, avec la requête exacte qui le trancherait. Un chiffre
+> relayé n'est pas un chiffre publié : tout ce qui m'a été transmis a été re-mesuré, et
+> **deux des chiffres relayés se sont révélés faux** (§1.4 et §7.3).
+
+---
+
+## 0. LE CONTRÔLE QUI PASSE AVANT LE BUILD — et pourquoi il ne s'écrit PAS en ancêtre
+
+La session de pose demande, à juste titre, qu'aucun train ne se pose s'il ferait reculer
+la production. Elle propose de l'épingler ainsi :
+
+    git merge-base --is-ancestor 3eaf3c4c9 <tête>   # doit rendre 0
+
+**Ce contrôle est juste dans son intention et faux dans sa forme, et il rougirait ce soir
+sur un arbre qui porte déjà tout le hotfix.** Mesuré :
+
+| mesure | résultat |
+|---|---|
+| `git merge-base --is-ancestor 3eaf3c4c9 36a956c71` | **1 (NON)** |
+| `git merge-base 3eaf3c4c9 36a956c71` | `bd56ec5ea` (train 4) |
+
+Et pourtant, les cinq commits que la session de pose craint de perdre sont dans le train 5,
+**rejoués à l'octet**. `git patch-id --stable` des deux côtés :
+
+| le correctif | en ligne | dans le train 5 | patch-id |
+|---|---|---|---|
+| J-LOHN-BLOCK ① | `9b8d57db5` | `21e0d9274` | `021ea72961cb14bf…` **identique** |
+| J-LOHN-BLOCK ② | `f79716649` | `138372ed2` | `37270f246f201eb7…` **identique** |
+| J-LOHN-BLOCK ②bis | `3eaf3c4c9` | `7a2661788` | `d38f97233102917c…` **identique** |
+| J-LOHN-BLOCK ③ | `6836a0a0c` | `5f0266b3c` | `b688d6b60b6a7faf…` **identique** |
+| §9.3 refus muets | `35b75828f` | `f0624b714` | `4c3a695f4ecdef67…` **identique** |
+
+Et au niveau des fichiers, `3eaf3c4c9` contre `36a956c71` : `src/components/OfflineLeiste.jsx`,
+`src/lib/lohnsaetze.js` et `src/styles.js` sont **identiques au blob près** ; les quatre bancs
+du hotfix (`sim5-j-lohn-block-1/2/3`, `sim5-t5-refus-muet-beim-nachsenden`) sont **identiques
+au blob près** ; `src/lib/storage.js` ne diffère que d'un pointeur de ligne dans un
+commentaire (`planung.js:436-441` → `:506-511`).
+
+**Le seul commit de la lignée du hotfix qui ne soit pas rejoué est `373208e55`**, « sorties de
+chaîne du rejeu » — et il n'emporte aucun comportement : son `src/diagnose/gate-sweep.json`
+est **le même blob que celui de `bd56ec5ea`** (`95d32c9bc…`), c'est-à-dire que la régénération
+n'a rien déplacé. Voir §5.1.
+
+### La garde, réécrite en CRITÈRE
+
+Une garde qui épingle la FORME d'un correctif (un ancêtre, un compte, une signature) rougit
+sur un arbre DEVENU PLUS SÛR. Celle-ci doit juger ce que la tête PORTE :
+
+**Contrôle C0, à passer avant le build, sur la tête de pose `$T` :**
+
+```bash
+for p in 9b8d57db5 f79716649 3eaf3c4c9 6836a0a0c 35b75828f; do
+  a=$(git show $p | git patch-id --stable | cut -d' ' -f1)
+  trouve=non
+  for q in $(git rev-list bd56ec5ea..$T); do
+    [ "$(git show $q | git patch-id --stable | cut -d' ' -f1)" = "$a" ] && trouve=oui && break
+  done
+  echo "$p : $trouve"
+done
+```
+
+**Les cinq doivent rendre `oui`.** Un `non` arrête la pose. Le `--is-ancestor` reste utile
+comme RACCOURCI : s'il rend 0, C0 est acquis sans boucle. S'il rend 1, **il ne conclut rien**
+et c'est C0 qui tranche.
+
+**Contrôle C0 bis, qui ne dépend d'aucun sha** — le même critère dit par l'écran, et le seul
+qui vaille après une fusion : sur la tête de pose, les quatre bancs du hotfix passent.
+
+```bash
+npx vitest run src/__tests__/sim5-j-lohn-block-1-schirm-nur-lesen.test.js src/components/__tests__/sim5-j-lohn-block-2-band-verwerfen.test.js src/lib/__tests__/sim5-j-lohn-block-3-porte-ohne-lohnrecht.test.js src/lib/__tests__/sim5-t5-refus-muet-beim-nachsenden.test.js
+```
+
+**Verdict du §0 : le train 5 (`36a956c71`) satisfait C0. Il ne retire rien du hotfix Lohn.**
+Le train 6 ne le satisfait pas — §6.
+
+---
+
+## 1. LES QUATRE MIGRATIONS ABSENTES DU REGISTRE — chacune mesurée par son EFFET
+
+### 1.0 Ce que le train 5 ajoute : RIEN
+
+    git diff --name-only 3eaf3c4c9 origin/train5-compo -- supabase/migrations   → VIDE
+    git diff --name-only bd56ec5ea  origin/train5-compo -- supabase/migrations   → VIDE
+
+**Le train 5 n'ajoute, ne modifie et ne retire AUCUNE migration.** Les quatre absences
+ci-dessous sont antérieures à lui : elles ne sont pas les siennes, et elles ne bloquent pas
+sa pose.
+
+Le dépôt à `36a956c71` porte **149** migrations. Mesuré ce soir :
+
+| monde | au registre | absentes du registre | au registre et inconnues du dépôt |
+|---|---|---|---|
+| staging `sbiwnyrmfroabvnbjslj` | **145** | 4 | **0** |
+| production `uvtruhrykxkvjutbzkup` | **146** | 3 | **0** |
+
+### 1.0 bis LE REGISTRE EST UNE LISTE, PAS UN EFFET
+
+La garde de la maison le dit elle-même, et c'est sa propre phrase qui sépare les deux cas
+(`docs/AUTOPILOT/V10/MIGRATIONS-WACHE-LETZTER-LAUF.json`, `gruende`) :
+
+> « N migration(s) absente(s) du registre **dont l'effet ne se lit pas** (ni fonction, ni
+> table, ni RLS) : … »
+
+> « **DETTE DE REGISTRE (pas un manque)** : N migration(s) POSÉE(S) HORS REGISTRE, **leurs
+> objets répondent en base** : … »
+
+Et la cause de la dette est connue, datée et **assumée** —
+`scripts/v10/balayage/migration-anwenden.mjs`, en-tête du 01.10 :
+
+> « CE QU'IL N'INSCRIT PAS, ET C'EST UNE DÉCISION PRISE (décision 7 du 01.10). Les
+> trente-six et les dix d'hier ne sont PAS rattrapées à la main. Une ligne de ce registre se
+> lit « la chaîne officielle a posé ceci » : l'écrire après coup effacerait la seule chose
+> qui distingue encore une migration posée par la chaîne d'une migration posée à la main, et
+> **fabriquerait une histoire pour faire taire un contrôle**. »
+
+**Conséquence de doctrine : une ligne de registre absente ne se rattrape JAMAIS à la main, et
+une migration dont l'effet est en place ne se « repose » pas pour faire taire un compte.**
+C'est pourquoi les quatre ont été jugées sur leur EFFET, une requête par migration.
+
+### 1.1 `20261016170000_bugs947_002_override_delete_mit_where.sql` — **POSÉE, hors registre**
+
+Absente des deux registres. Mesure de l'effet au staging, sur le corps de la fonction :
+
+```sql
+select (prosrc like '%where bereich is not null%') as where_nomme,
+       (prosrc like '%where not exists%')          as perimees_seules
+  from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+ where n.nspname = 'public' and proname = 'app_state_override_uebernehmen';
+```
+
+→ `{"where_nomme": true, "perimees_seules": true}`
+
+**Les deux marques du correctif sont dans le corps vivant de la fonction.** L'effet est posé.
+C'est cohérent avec son propre en-tête, qui dit d'où vient l'absence de ligne : l'URGENCE du
+16.10 a été réparée par SQL direct (« Dernière écriture acceptée : 14:46:39 UTC (elle venait
+de SQL direct, où safeupdate ne se charge pas) »).
+
+- **Posable ?** Il n'y a rien à poser : l'effet est là.
+- **Dans quel monde ?** Staging : prouvé. Production : §7.1.
+- **À quelle condition ?** Aucune. **Ne pas la rejouer pour corriger le registre** (décision 7).
+- **La phrase qui la défait :** la requête ci-dessus rendant `where_nomme: false`. Alors, et
+  alors seulement, elle se pose par
+  `node scripts/v10/balayage/migration-anwenden.mjs <monde> supabase/migrations/20261016170000_bugs947_002_override_delete_mit_where.sql --anwenden`.
+
+### 1.2 `20261018110000_train4_lnb_in_sakra_standard.sql` — **JAMAIS POSÉE. C'est un vrai manque.**
+
+Absente des deux registres. Mesure de l'effet au staging, les trois écritures du fichier :
+
+| ce que le fichier insère | mesure au staging |
+|---|---|
+| `app_state_bereich_standard` += (`sakra`, `lnb`) | **0 ligne** |
+| `app_state_schreibmatrix` += (`state:nichtkonformitaeten`, `nichtkonformitaet_massnahme`) | **0 ligne** |
+| `app_state_bereich_standard` += `nichtkonformitaet_massnahme` × 5 rôles | **0 ligne** |
+
+**C'est la SEULE des quatre dont l'effet ne se lit pas.** Et le fichier dit lui-même ce que
+son absence coûte :
+
+> « sans cette ligne, **la porte REST refuse au LN-Management d'écrire le canal que l'écran
+> lui donne**, et le banc l15 (josan-v2-001, clause 6 « le semis ne peut pas dériver du
+> code ») le compte comme une dérive. »
+
+Le code la porte depuis `cb176afcb` (`roles.js`, `SCHREIB_BEREICHE.sakra.standard`), et
+l'écran tient le segment (`LnManagementView.jsx`, ancre `lnb-sakra-kanal`). **Le train 4 a été
+posé cet après-midi sans elle : l'écran propose donc aujourd'hui un geste que le serveur
+refuse.**
+
+- **Posable ?** **NON EN L'ÉTAT — elle est REFUSÉE** par la condition de pose du train 3 (§2).
+- **Dans quel monde, dans quel ordre ?** Les deux, staging d'abord, sur le mot de Wilfrid.
+  Aucune dépendance d'ordre : trois `insert … on conflict do nothing`, rejouables, indépendants.
+- **À quelle condition ?** Le mot de Wilfrid, exactement comme la n° 7 du train 3 (§2.1).
+- **La phrase qui la défait :**
+  `delete from public.app_state_bereich_standard where (bereich, drole) in (('sakra','lnb'),('nichtkonformitaet_massnahme','master'),('nichtkonformitaet_massnahme','chefin'),('nichtkonformitaet_massnahme','teamleiter'),('nichtkonformitaet_massnahme','qm'),('nichtkonformitaet_massnahme','einsatzleiter'));`
+  puis
+  `delete from public.app_state_schreibmatrix where (grundschluessel, bereich) = ('state:nichtkonformitaeten','nichtkonformitaet_massnahme');`
+
+### 1.3 `20261022000500_cpu_2110_app_state_verlaesst_die_publikation.sql` — **effet POSÉ au staging, REFUSÉE pour la production**
+
+Absente des deux registres. Mesure de l'effet au staging :
+
+```sql
+select tablename from pg_publication_tables
+ where pubname = 'supabase_realtime' and schemaname = 'public' order by tablename;
+```
+
+→ **22 tables, `app_state_signal` PRÉSENTE, `app_state` ABSENTE.**
+
+**C'est exactement l'état d'après la migration.** Et ses prérequis sont au registre du
+staging : `20261021234500` et `20261021235000` y sont tous deux. La note du 22.10 03 h 27 la
+disait « ⛔ NON posée » ; **un fait d'absence se périme** : entre cette note et ce soir,
+`app_state` a quitté la publication du staging. Par quelle main, ma mesure ne le dit pas, et
+je ne l'invente pas (§7.2).
+
+Ce qui la refuse est écrit dans son propre en-tête, mot pour mot :
+
+> « ⚠ **ELLE NE SE POSE QU'APRÈS LE DÉPLOIEMENT DU CLIENT.** Tant qu'un navigateur sert
+> l'ancien build, c'est `app_state` qu'il écoute ; l'en sortir avant **tuerait son temps réel
+> en silence** — il retomberait sur le filet des 20 s et des 2 min d'`App.jsx`, sans un mot à
+> la console, et l'écran aurait l'air lent sans que rien ne dise pourquoi. »
+
+Et l'ordre de Wilfrid la place en dernier (COORDINATION.md l.349-350, ses mots, 22.10 06 h 05,
+sha `7879a7eff`) :
+
+> « Oui : pose 20261021234500 puis 20261021235000 en production, puis enchaîne le worktree, la
+> suite, le build, deploy:beide, la preuve des octets servis, **et enfin 20261022000500 aux
+> deux mondes.** »
+
+- **Posable ?** **Oui, mais APRÈS le déploiement du client, jamais avant.** Pré-approuvée par
+  Wilfrid dans la phrase ci-dessus. Au staging, son application serait un **no-op mesuré** :
+  son premier `do` ne retire `app_state` que `if exists`, et son assertion finale
+  (`raise exception 'app_state est encore dans la publication'`) ne peut pas lever puisque
+  `app_state` est déjà sortie. Elle n'y ajouterait que la ligne de registre — et par la
+  décision 7, **ce n'est pas une raison de la jouer**.
+- **Dans quel monde, dans quel ordre ?** **Production, en fast-follow immédiat après le
+  déploiement du client et la preuve des octets.** Et seulement si §7.2 montre
+  qu'`app_state` y est encore publiée.
+- **À quelle condition ?** Les trois du dossier de re-pose
+  (`docs/AUTOPILOT/CPU-2210/REPOSE-NUIT/MANIFESTE.md`) : **de nuit**, **en fast-follow
+  immédiat**, **réversible, compteurs sous les yeux**. Et le correctif `cpu/signal-fanout`
+  vert : c'est lui, pas elle, qui a saturé la production le 22.10 — un canal qui livre enfin
+  réveille les défauts latents de ses abonnés.
+- **La phrase qui la défait**, telle que son en-tête la donne :
+  `alter publication supabase_realtime add table public.app_state;`
+
+### 1.4 `20261022130000_cpu_2210_plan_woche_schreiben_schneller.sql` — **POSÉE DES DEUX CÔTÉS. LA DIVERGENCE N'EXISTE PAS.**
+
+C'est ici qu'un chiffre relayé s'est révélé faux. Il m'a été transmis que « les schémas des
+deux mondes DIVERGENT sur ce point ». **Mesuré : ils ne divergent pas.**
+
+- **Production** : la migration **est au registre** (c'est la seule des 149 que la production
+  porte et que le staging ne porte pas — d'où 146 contre 145).
+- **Staging** : absente du registre, mais **son effet y est posé à l'octet**. Les trois choses
+  que le fichier pose, mesurées une par une :
+
+| ce que le fichier pose | mesure au staging |
+|---|---|
+| ① l'index `mitarbeiter_namens_schluessel_idx` | **présent** (1 ligne dans `pg_class`) |
+| ② `plan_woche_lesen` en une requête | voir les empreintes ci-dessous |
+| ③ `plan_woche_schreiben` à trois gestes près | voir les empreintes ci-dessous |
+
+| fonction | md5 du corps dans `20261022130000` | md5 vivant au staging | verdict |
+|---|---|---|---|
+| `plan_woche_lesen` | `0d2d43f575780515615d6756a542cf0b` | `0d2d43f575780515615d6756a542cf0b` | **IDENTIQUE** |
+| `plan_woche_schreiben` | `fd74c3d814eb0c552d708a948356a4af` | `fd74c3d814eb0c552d708a948356a4af` | **IDENTIQUE** |
+
+Longueurs, pour écarter les définitions antérieures : vivant au staging **2 652** et **16 896**
+caractères ; le fichier `20261022130000` donne **2 652** et **16 896** ; `K14`
+(`20261011140000`) donnait 14 530 ; l'urgence du 14.10 (`20261014170000`) donnait 2 296 ;
+`W532` (`20261010100000`) donnait 2 155 et 14 543.
+
+**Et le second chiffre relayé qui est faux : « ce fichier porte des `revoke execute` /
+`grant execute`, c'est-à-dire exactement la classe que la condition de pose du train 3
+interdit ».** Il porte bien ces quatre lignes (l.136, 137, 476, 477), mais **ce sont des
+reprises À L'IDENTIQUE** :
+
+| ligne de `20261022130000` | reprise de |
+|---|---|
+| `revoke execute on function public.plan_woche_lesen(text) from public, anon;` | `20261014170000` l.113 |
+| `grant execute on function public.plan_woche_lesen(text) to authenticated, service_role;` | `20261014170000` l.114 |
+| `revoke execute on function public.plan_woche_schreiben(text, jsonb, jsonb) from public, anon;` | `20261011140000` l.943 |
+| `grant execute on function public.plan_woche_schreiben(text, jsonb, jsonb) to authenticated, service_role;` | `20261011140000` l.944 |
+
+Or la condition du train 3 classe elle-même ce cas, dans son propre tableau §4, et elle le
+classe **libre** :
+
+> « `revoke execute … from public, anon, authenticated, service_role` (l.189) — **reprise À
+> L'IDENTIQUE** de `20260925090000_push_kette_zustellung.sql` l.670 ; aucun droit ne change →
+> **libre** (un REVOKE présent, inchangé) »
+
+**Aucun droit ne change ici non plus. `20261022130000` est LIBRE au regard de la condition du
+train 3.** Ce qu'elle porte et qui mérite d'être nommé est autre chose : **un index neuf**
+(`create index if not exists`), que le train 3 n'avait pas dans son lot. Ce n'est pas une
+violation de la condition, qui ne parle que des GRANT, des policies RLS et des droits de
+profil ; c'est un fait à écrire.
+
+- **Posable ?** Il n'y a rien à poser, dans aucun des deux mondes.
+- **Verdict explicite sur la divergence, demandé :** **ni aligner le staging, ni retirer de la
+  production. ON LAISSE, ET ON L'ÉCRIT — c'est ce paragraphe.** Les trois options proposées
+  présupposaient une divergence de SCHÉMA ; la mesure dit que les deux mondes portent le même
+  schéma et ne diffèrent que par une LIGNE DE REGISTRE au staging. La rattraper à la main est
+  interdit par la décision 7 ; rejouer la migration au staging pour obtenir la ligne serait
+  jouer un `create or replace` sans objet, donc poser pour faire taire un compte. **Retirer de
+  la production serait un rollback d'un correctif de CPU mesuré, sans défaut à son passif :
+  exclu.**
+- **La phrase qui la défait**, si jamais `plan_woche_schreiben` devait revenir à K14 :
+  rejouer `20261011140000_w532_k14_plan_montag_in_berlin.sql`, en sachant ce que son propre
+  dossier dit du retour (la RPC frôlait déjà le mur, 7 463,5 ms pour un budget de 8 000 ms).
+  **Et l'index se retire par** `drop index if exists public.mitarbeiter_namens_schluessel_idx;`
+
+---
+
+## 2. LES DEUX QUE WILFRID VISE
+
+Wilfrid a dit « le train 5 est prêt », puis « il y a 2 migrations qui sont refusées ».
+**Des quatre absences, deux et deux seulement sont REFUSÉES par une règle écrite. Les deux
+autres n'ont rien à refuser : leur effet est déjà en place.**
+
+| # | fichier | ce qui la refuse, cité |
+|---|---|---|
+| **A** | `20261018110000_train4_lnb_in_sakra_standard.sql` | **La condition de pose du train 3, §4** (`TRAIN-3/MANIFESTE-MIGRATIONS.md`) : « aucune migration ne touche un GRANT, une policy RLS, roles.js côté SQL ou **un droit de profil** ». Elle en touche deux : `lnb` gagne le domaine d'écriture `sakra`, et cinq profils (master, chefin, teamleiter, **qm**, einsatzleiter) gagnent le domaine neuf `nichtkonformitaet_massnahme`. C'est exactement la classe que le train 3 avait d'abord RETENUE pour sa n° 7 (« Elle donne un domaine d'écriture neuf à un profil : c'est la réserve de Wilfrid »), et qui n'est partie que sur son mot du 23.10 03 h 58. |
+| **B** | `20261022000500_cpu_2110_app_state_verlaesst_die_publikation.sql` | **Son propre en-tête** : « ⚠ ELLE NE SE POSE QU'APRÈS LE DÉPLOIEMENT DU CLIENT. […] l'en sortir avant tuerait son temps réel en silence ». Et **la décision de rollback du 22.10** : la pose CPU a été retirée sur l'ordre de Wilfrid, et sa re-pose est conditionnée — de nuit, en fast-follow, réversible. |
+
+**C'est aussi le seul couple qui tient par les deux lectures possibles de « refusée » :**
+
+- lecture « une règle écrite l'interdit aujourd'hui » → **A et B**, par les citations ci-dessus ;
+- lecture « la garde la compterait rouge », c'est-à-dire « absente du registre **dont l'effet
+  ne se lit pas** » → **A seule au staging**, prouvé ; la production n'a pas pu être lue (§7.1).
+  Cette lecture ne peut donc **pas** rendre deux au staging, et ne rendrait deux en production
+  que si `20261016170000` n'y était pas posée non plus.
+
+**Ce que je ne tranche pas à la place de Wilfrid : A est à lui.** Ce n'est pas une question de
+mesure, c'est un droit de profil, et la maison a déjà une procédure pour exactement ce cas (la
+n° 7 du train 3). La question à lui poser, une phrase :
+
+> « Le LN-Management peut-il écrire le canal Sakra (`lnb` → domaine `sakra`), et
+> l'Einsatzleiter les Massnahmen sous le contrôle du QM (domaine
+> `nichtkonformitaet_massnahme` : master, chefin, teamleiter, qm, einsatzleiter) ? Les deux
+> sont déjà au code et à l'écran depuis le train 4 ; sans la migration, le serveur refuse ce
+> que l'écran propose. »
+
+Les deux ordres existent déjà dans son Wortlaut, cités par le fichier lui-même (18.10 :
+« AJOUTE lnb au domaine sakra (le canal Sakra est son métier écrit) » ; Q4 du 07.10 pour les
+Massnahmen). **La migration ne fait que mettre la matrice serveur d'accord avec eux.** Mais
+c'est un droit, et un droit ne se pose pas sur une déduction.
+
+**B, en revanche, est déjà tranchée par Wilfrid** (l.349-350, sha `7879a7eff`) : elle part
+après le client. Rien à lui redemander.
+
+---
+
+## 3. L'ORDRE DE POSE DU TRAIN 5 — la marche, pas à pas
+
+**Tête de pose.** Ni `f2f13d4dd` ni `36a956c71` tel quel. La preuve du train nomme
+`f2f13d4dd` comme « la tête posée » ; `36a956c71` est la tête de branche. Mesuré, **ce qui les
+sépare n'est que de la documentation** : `git diff --name-status f2f13d4dd 36a956c71` rend
+**onze fichiers, tous sous `docs/`** (la preuve `TRAIN-5/suite-complete.txt` et dix artefacts
+LAUF-4 réestampillés). **Aucun fichier de `src/`, aucun de `supabase/`, aucun de `scripts/`.**
+Le code construit par `f2f13d4dd` et par `36a956c71` est donc le même. La preuve elle-même le
+dit mieux encore : les quatre shards ont tourné sur `dfc4fbd1d`, « c'est-à-dire `f2f13d4dd`
+plus les sorties d'outils réestampillées ».
+
+**La tête de pose est donc `36a956c71` FUSIONNÉE avec `3eaf3c4c9`**, et cette fusion n'est pas
+une formalité : §3.1.
+
+### 3.1 La fusion — treize fichiers en conflit, tous FABRIQUÉS, et UN seul qui compte
+
+Mesuré en lecture seule, sans toucher aucun arbre
+(`git merge-tree --write-tree --name-only origin/train5-compo 3eaf3c4c9`, rc=1) :
+
+**Onze artefacts LAUF-4 + un `.md` d'artefacts :** `ANCRES-PAR-VUE-LAUF-4.json`,
+`ANKER-APP-A-POSER.md`, `ANKER-LECTEUR-K7-TABLE.json`, `ANKER-LECTEUR-KONTROLLE-TABLE.json`,
+`ANKER-LECTEUR-V3-TABLE.json`, `JOUBAR-TABELLE.json`, `LESEPLAN-P5.json`, `LIENS-LAUF-4.json`,
+`LIENS-PLAN.json`, `PORTES-TABLES-LAUF-4.json`, `PROFIL-TAGE.json`.
+→ **fichiers fabriqués : ils appartiennent à leur générateur.** Ne résoudre aucun à la main et
+n'en choisir aucun côté sur le fond : prendre le côté du train 5 pour débloquer, puis
+**REJOUER la chaîne** (étapes a, b, c de la preuve) sur la tête fusionnée et commiter ce
+qu'elle réécrit.
+
+**Et un fichier de source : `src/i18n.auto.js`** — lui aussi fabriqué (« Généré par
+`scripts/complete-i18n.cjs` »), mais c'est le piège de cette fusion, et il est mesuré :
+
+| clé | BASE `bd56ec5ea` | EN LIGNE `3eaf3c4c9` | TRAIN 5 `36a956c71` |
+|---|---|---|---|
+| fr `SAP-Nr. (FWD)` | `Numéro SAP (AVN)` | `Numéro SAP (AVN)` | **`N° SAP (FWD)`** |
+| tr `SAP-Nr. (FWD)` | `SAP hayır. (İLERİ)` | `SAP hayır. (İLERİ)` | **`SAP No. (FWD)`** |
+| fr `Share-ID` | `Partager l'identifiant` | `Partager l'identifiant` | **`Share-ID`** |
+| fr `🔗 Share-ID:` | `🔗 Partager l'identifiant :` | `🔗 Partager l'identifiant :` | **`🔗 Share-ID :`** |
+
+**Le côté en ligne est IDENTIQUE À LA BASE sur ces quatre clés : le hotfix ne les a pas
+touchées.** C'est le train 5 qui les a corrigées (commit A4 `bb34fc70d`) — et la valeur turque
+de la base, `SAP hayır.` (« hayır » = « non »), dit assez ce que valait la traduction
+automatique qu'il remplace.
+
+Et dans l'autre sens, les **deux** clés que le hotfix ajoute par langue (les deux phrases de
+refus des Stundenlöhne) sont **déjà dans le train 5, avec les mêmes valeurs, dans les cinq
+langues** : vérifié clé par clé, `0 écart` sur les clés du hotfix.
+
+→ **`src/i18n.auto.js` : prendre le côté du TRAIN 5, et NE PAS le régénérer pendant la
+fusion.** Il contient tout ce que la tête en ligne contient, plus ses propres corrections.
+Le régénérer ici rouvrirait la question des quatre valeurs sans aucun besoin.
+
+**`src/diagnose/gate-sweep.json` NE CONFLICTE PAS** : la tête en ligne porte le même blob que
+la base (`95d32c9bc…`), donc git prend le côté du train 5 tout seul. C'est le §5.1.
+
+### 3.2 La marche
+
+| # | geste | preuve exigée avant de passer au suivant |
+|---|---|---|
+| **1** | Fusionner `3eaf3c4c9` dans `origin/train5-compo` dans un arbre de pose propre. Résoudre les 13 conflits comme au §3.1 (train 5 partout ; `i18n.auto.js` non régénéré). | `git status` propre, aucun marqueur de conflit |
+| **2** | **Contrôle C0 et C0 bis du §0** sur la tête fusionnée. | les cinq patch-id à `oui` ; les quatre bancs du hotfix verts |
+| **3** | Rejouer la chaîne des artefacts : `npx vitest run src/__tests__/gate-sweep.test.js` (38/38, il RÉÉCRIT `gate-sweep.json`), puis `node scripts/v10/lauf4/kontrollen.mjs` **jusqu'au point fixe en 2 passes**, puis les 11 commandes de la chaîne (étape c de la preuve). Commiter ce qu'elles réécrivent, **jamais à la main**. | rc=0 partout ; empreinte des `*.kontrolle.json` identique aux deux passes |
+| **4** | **La suite complète sous serrure**, sur la tête fusionnée. `grep -c setup-netzsperre vite.config.js` = 1 AVANT de lancer. Quatre shards séquentiels, `--maxWorkers=1`. | **ZÉRO rouge.** Un rouge ne se pose pas. |
+| **5** | `npm run build`. **Noter l'empreinte du bundle produit.** Celle du train 5 seul était `index-CFU45IwK.js` ; la tête fusionnée en produira une AUTRE. C'est celle-là qui fait foi. | `rc=0`, nom du bundle relevé |
+| **6** | **Déployer le STAGING.** | octets et md5 du `index-*.js` servi = ceux du bundle local, comparés octet pour octet |
+| **7** | Mesures d'écran du staging : les gestes que le train 5 porte (les neuf portes `unterkunft` au mois clos, le Nachfassen du QM, le Stundenzettel imprimé, la Schulung). | chaque geste vu à l'écran |
+| **8** | **MIGRATIONS : AUCUNE.** Le train 5 n'en ajoute pas (§1.0). **Ne poser ni A ni B à cette occasion** : A attend le mot de Wilfrid (§2), B attend sa fenêtre de nuit (§1.3). | `git diff --name-only 3eaf3c4c9 <tête fusionnée> -- supabase/migrations` → vide |
+| **9** | **Déployer la PRODUCTION**, à l'identique. | octets et md5 du servi = bundle local |
+| **10** | Sondes : REST, auth, les 4 services `ACTIVE_HEALTHY`, `0,0` rollback/s, 0 requête longue, puis **4 minutes de garde**. | toutes vertes → « POSE FAITE » |
+| **11** | Retour en arrière si une sonde rougit : `npx wrangler rollback` sur les deux configurations, **sans rebuild** (prouvé en moins de 2 minutes le 22.10). Aucune migration à défaire, puisqu'aucune n'est posée. | le build d'avant servi de nouveau, octets prouvés |
+
+**Rien n'attend un OK dans cette marche, et aucune bande jaune n'est en ligne.** Le seul mot
+attendu de Wilfrid est celui du §2 pour la migration A, qui n'est pas dans cette marche.
+
+---
+
+## 4. LE RÉCAPITULATIF DES QUATRE, EN UNE TABLE
+
+| migration | staging | production | posable ? | ordre | condition | la phrase qui la défait |
+|---|---|---|---|---|---|---|
+| `20261016170000` override delete | **effet POSÉ**, registre absent | §7.1 | rien à poser | — | aucune ; ne pas rattraper le registre (décision 7) | voir §1.1 |
+| `20261018110000` lnb → sakra | **JAMAIS POSÉE** | §7.1 | **NON — REFUSÉE** | staging puis prod | **le mot de Wilfrid** (droit de profil) | voir §1.2 |
+| `20261022000500` sortie de publication | **effet POSÉ**, registre absent | §7.2 | **NON MAINTENANT — REFUSÉE** | **après le client**, prod en fast-follow | de nuit, réversible, fanout vert | `alter publication supabase_realtime add table public.app_state;` |
+| `20261022130000` plan_woche plus vite | **effet POSÉ à l'octet** (md5), registre absent | **AU REGISTRE** | rien à poser | — | **on laisse et on l'écrit** (§1.4) | voir §1.4 |
+
+---
+
+## 5. LES DEUX DETTES LAISSÉES AU POSEUR — tranchées
+
+### 5.1 `gate-sweep.json` en retard de neuf portes → **DETTE INEXISTANTE POUR LE TRAIN 5. Elle se ferme par la fusion, par git, sans une main.**
+
+Mesuré. Les quatre arbres :
+
+| arbre | `erzeugtAm` | `summe` |
+|---|---|---|
+| `bd56ec5ea` (train 4) | — | blob `95d32c9bc…` |
+| `3eaf3c4c9` (EN LIGNE) | 2026-10-23T07:17:58.787Z | `{portes: 684, gruen: 4268, rot: 0, ohne: 3256}` |
+| `36a956c71` (train 5) | 2026-10-23T15:08:46.921Z | `{portes: 684, gruen: 4277, rot: 0, ohne: 3247}` |
+| `origin/train6-compo` | 2026-10-23T16:20:58.381Z | `{portes: 684, gruen: 4277, rot: 0, ohne: 3247}` |
+
+**+9 verts, −9 `ohne`, `rot: 0` des deux côtés**, exactement comme annoncé. Les neuf, nommées,
+cellule par cellule — toutes `CLOSED MONTH`, toutes `ohne → gruen` :
+
+| # | porte | ligne |
+|---|---|---|
+| 1 | `unterkunftRepository.aendern` | `src/modules/unterkunft/repository.js:129` |
+| 2 | `unterkunftRepository.loeschen` | `:174` |
+| 3 | `unterkunftRepository.belegen` | `:281` |
+| 4 | `unterkunftZuordnungRepository.anlegen` | `:1189` |
+| 5 | `unterkunftZuordnungRepository.aendern` | `:1221` |
+| 6 | `unterkunftZuordnungRepository.beenden` | `:1245` |
+| 7 | `unterkunftVertragRepository.anlegen` | `:1351` |
+| 8 | `unterkunftVertragRepository.aendern` | `:1372` |
+| 9 | `unterkunftVertragRepository.beenden` | `:1438` |
+
+**Et la dette n'est pas où elle a été posée.** Le retard est dans la tête EN LIGNE, pas dans le
+train 5 : `3eaf3c4c9` porte **le même blob que `bd56ec5ea`**, c'est-à-dire que le commit
+`373208e55` (« sorties de chaîne du rejeu ») a bien régénéré le fichier et n'a **rien déplacé**
+— le hotfix Lohn ne touche aucune porte. Le train 5 et le train 6 portent déjà les neuf.
+
+**Conséquence mesurée sur la fusion :** parce que le côté en ligne est identique à la base,
+`gate-sweep.json` **ne figure pas dans les 13 conflits** de `git merge-tree` (§3.1). Git prend
+le côté du train 5 tout seul.
+
+**Sur la clause `befunde-01`**, qui est bien celle que ce fichier fait basculer : le train 5 l'a
+réécrite dans le même mouvement, et dans le bon sens. Elle exigeait
+`expect(surDieDefinition).toEqual(["unterkunftRepository.mitarbeiterEntfernt"])` ; elle exige
+maintenant `toEqual([])`, **et** que `mitarbeiterEntfernt` soit vert sur la ligne de SON APPEL,
+dérivée du contenu :
+
+```js
+const appelZeile = q.findIndex((z, i) => i + 1 > porteZeile && z.includes('await monatSperrePruefen(m, "Auszug")')) + 1;
+expect(me.kontrollen["CLOSED MONTH"].zeile).toBe(appelZeile);
+```
+
+C'est une garde **réécrite en critère**, pas un numéro figé — et le commentaire du banc dit
+pourquoi : « mitarbeiterEntfernt la quitte à son tour, **PAR RÉPARATION**, pas parce que le
+balayage aurait changé ». La clause et le `gate-sweep.json` du train 5 sont donc d'accord entre
+eux, et la suite complète est verte sur cette paire.
+
+**Verdict : rien à fermer avant la pose du train 5. Rien à fermer avant celle du train 6 non
+plus — le train 6 porte le même `summe`.** La seule chose à ne pas faire est de résoudre un
+conflit sur un de ces fichiers en prenant le côté en ligne, ou en l'éditant à la main. L'étape
+3 de la marche (§3.2) est ce qui les tient : **un fichier fabriqué appartient à son
+générateur.**
+
+### 5.2 `kontrollen ①` rouge sur `FuhrparkBereich.jsx:996` contre `992` → **NE SE REPRODUIT SUR AUCUNE TÊTE POUSSÉE. Rien à recaler.**
+
+Mesuré sur les trois arbres :
+
+| arbre | ligne RÉELLE de l'ancre `fuhrpark-fuehrerschein-datenbank` | ce que citent les artefacts | fichiers citant `:996` |
+|---|---|---|---|
+| `3eaf3c4c9` (en ligne) | **992** (fichier de 2318 lignes) | `…jsx:992` | **0** |
+| `36a956c71` (train 5) | **992** | `…jsx:992` | **0** |
+| `origin/train6-compo` | **992** | `…jsx:992` | **0** |
+
+`git grep "FuhrparkBereich.jsx:996"` ne rend **aucun fichier dans aucun des trois arbres**.
+L'ancre est à 992 dans la source et à 992 dans les artefacts : **ils sont d'accord.**
+
+Et la preuve du train 5 le confirme du côté de l'outil : étape b,
+« `kontrollen.mjs` — boucle au point fixe, passe 1 rc=0, passe 2 rc=0, empreinte identique →
+POINT FIXE EN 2 PASSES », et étape e, le banc LAUF-4 **13/13 fichiers, 192/192 essais**, les
+bancs `kontrollen` et `kontrollen-motif` compris.
+
+**Verdict : rien à recaler, et surtout ne PAS lancer
+`scripts/v10/lauf4/recalage-par-motif.mjs` « pour fermer la dette ».** Cet outil déplace des
+pointeurs de ligne ; le lancer sur un arbre où ils sont déjà justes est le geste qui casse.
+Le `996` mesuré par la session du train 6 vit donc ailleurs qu'au dépôt poussé : dans son
+arbre de travail non commité, ou bien c'est un chiffre relayé de travers. **À lui redemander
+dans quel arbre et par quelle commande il a lu `996`, avant que quiconque ne recale quoi que
+ce soit.** Une absence se périme, un chiffre relayé n'est pas un chiffre publié.
+
+---
+
+## 6. LA RÈGLE GÉNÉRALE, ET CE QUE CHAQUE FONTE DOIT EMPORTER
+
+### 6.1 La règle
+
+**Une tête de pose se mesure contre CE QUI EST EN LIGNE, jamais contre le train précédent.**
+Un train vert mais en retard sur la production est un retrait déguisé en pose, et **la suite
+verte ne le voit pas** : elle mesure la cohérence d'un arbre avec lui-même, pas sa complétude
+par rapport au monde. Trente-sept mille huit cent trente-un verts ne disent rien de ce qui
+manque.
+
+**Et le corollaire, appris ce soir :** cette règle ne s'épingle PAS par `--is-ancestor`.
+L'ascendance mesure une FORME (le graphe) ; ce qu'on veut savoir est un CONTENU (le correctif
+est-il là). Un cherry-pick porte le contenu sans l'ascendance — c'est précisément le cas du
+train 5 ce soir. Une garde qui confond les deux **accuse un arbre devenu plus sûr**, et la
+réparation évidente (fusionner pour verdir la garde) repose le piège au train suivant. Le
+critère s'écrit en patch-id, ou mieux, **en bancs qui passent** (C0 bis du §0).
+
+### 6.2 Ce que la fonte du TRAIN 5 doit emporter
+
+| morceau | sha | état |
+|---|---|---|
+| le train 5 | `36a956c71` | la base de la fonte |
+| la tête en ligne | `3eaf3c4c9` | **à fusionner** — 13 conflits, tous fabriqués (§3.1) |
+
+Rien d'autre. **C0 est déjà satisfait par le contenu** ; la fusion ne sert qu'à rendre
+l'ascendance vraie et à ne pas laisser la production devant la branche.
+
+### 6.3 Ce que la fonte du TRAIN 6 doit emporter — mesuré, et c'est plus lourd
+
+| mesure | résultat |
+|---|---|
+| `3eaf3c4c9` ancêtre de `origin/train6-compo` (`3be65483b`) ? | **NON** |
+| `36a956c71` (train 5) ancêtre de train 6 ? | **NON** |
+| `0c3d07c90` (lot PDF) ancêtre de train 6 ? | **NON** |
+| `git merge-base origin/train5-compo origin/train6-compo` | **`64c8e99bc`** |
+
+Le train 6 **part du train 5**, à `64c8e99bc` (« befunde-01 L'EMPREINTE »). Il lui manque donc,
+du train 5, **un seul commit de code** : `d666dc35c` (dette K-1676, le libellé
+`dokumenttypen_hausfunktion_angelegt` et ses cinq traductions).
+
+⚠ **Et ce commit existe des DEUX côtés, sous deux patch-id DIFFÉRENTS** : `d666dc35c` au train
+5, `422a67459` au train 6, même sujet, patches `a78902969a…` et `51e660d13…`. **La fonte
+train 5 + train 6 produira donc un conflit sur ce correctif, et le résoudre en prenant un côté
+au hasard peut perdre une des cinq traductions.** À lire ligne à ligne, pas à trancher au `-X`.
+
+Le lot PDF `0c3d07c90` vit sur `claude/train6-ln-pdf-ouvrable-5d3666`, et sa propre preuve dit
+« 10 rouges, ZERO a moi » : **il n'est pas prêt, et il n'entre dans aucune fonte ce soir.**
+
+**La fonte du train 6 doit donc emporter : `3be65483b` + `3eaf3c4c9` + `d666dc35c`** (ou le
+train 5 entier, ce qui est plus simple et plus sûr), **et repasser C0 et C0 bis**, puis
+l'étape 3 et la suite complète. Le lot PDF à sa propre heure.
+
+**Et l'ordre entre les deux trains : le train 5 d'abord.** Poser le train 6 avant le train 5
+retirerait `d666dc35c` de ce qui est en ligne — le même défaut, d'un cran plus petit.
+
+---
+
+## 7. CE QUE JE N'AI PAS PU MESURER, ET LA REQUÊTE QUI LE TRANCHE
+
+**Honnêteté de provenance : tout le §1 est mesuré sur le STAGING. La lecture SQL de la
+production m'a été refusée** par le garde « Production Reads » du poste, exactement comme à la
+note CPU du 22.10 (« ⛔ La relecture de la production refusée par le garde »).
+
+### 7.1 L'effet de `20261016170000` et de `20261018110000` en PRODUCTION
+
+Non mesuré. Le registre de production ne les porte ni l'une ni l'autre. À jouer par la session
+qui a le droit de lire la production :
+
+```
+node scripts/v10/balayage/sql-mondes.mjs production "select (prosrc like '%where bereich is not null%') as where_nomme, (prosrc like '%where not exists%') as perimees_seules from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and proname='app_state_override_uebernehmen'"
+```
+
+```
+node scripts/v10/balayage/sql-mondes.mjs production "select (select count(*)::int from public.app_state_bereich_standard where bereich='sakra' and drole='lnb') as lnb_sakra, (select count(*)::int from public.app_state_schreibmatrix where grundschluessel='state:nichtkonformitaeten' and bereich='nichtkonformitaet_massnahme') as matrix_nk, (select count(*)::int from public.app_state_bereich_standard where bereich='nichtkonformitaet_massnahme') as droles_nk"
+```
+
+**Si `where_nomme` rend `false` en production, c'est une URGENCE** : ce serait la boucle
+d'écritures du 16.10 encore ouverte (chaque écriture d'`app:stammdaten` par l'API échoue,
+l'écran retombe en arrière sous les doigts). À poser alors immédiatement, par
+`migration-anwenden.mjs`, et non à la main.
+
+### 7.2 `app_state` est-elle encore publiée en PRODUCTION
+
+C'est la mesure qui décide si `20261022000500` a quelque chose à faire là-bas :
+
+```
+node scripts/v10/balayage/sql-mondes.mjs production "select tablename from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename in ('app_state','app_state_signal') order by tablename"
+```
+
+- `app_state` **présente** → la migration B est bien à poser, en fast-follow, après le client.
+- `app_state` **absente** → son effet y est déjà, et il n'y a rien à poser (décision 7).
+
+**Et la question laissée ouverte, que je ne tranche pas :** au staging, `app_state` est sortie
+de la publication **sans ligne de registre**. La note du 22.10 03 h 27 la disait « ⛔ NON
+posée ». Deux lectures, et une seule main les sépare : soit la migration a été appliquée par
+SQL direct depuis, soit la sortie a été faite à la console. Les deux laissent exactement la
+même base. **Ce n'est pas une mesure que j'ai : c'est un journal à lire** (`logs`, fenêtre du
+22.10 au 23.10, filtre sur `alter publication`). Tant que ce n'est pas nommé, ne rien en
+déduire sur la discipline de pose du staging.
+
+### 7.3 Le build servi — un chiffre relayé qui ne correspond pas
+
+Il m'a été transmis que les deux mondes servent `index-C9RIDu2X.js`, md5
+`865db730fde5ca6f4904d50dda747570`. **Mesuré par moi ce soir, 23.10 vers 21 h 40 :**
+
+```
+curl -s https://josan-cockpit.de/ | grep -oE 'assets/index-[A-Za-z0-9_-]+\.js'
+→ assets/index-qXWlCkfr.js
+```
+
+**La production sert `index-qXWlCkfr.js`.** Trois lectures possibles : la production a été
+redéployée entre les deux mesures, le chiffre relayé désignait le build LOCAL de `3eaf3c4c9` et
+non le servi, ou l'une des deux lectures a visé un autre artefact. Je ne tranche pas, et ce
+n'est pas grave pour la marche : **une empreinte de build se périme, et l'étape 5 du §3.2
+exige de relever celle du bundle de la tête FUSIONNÉE, puis de la prouver octet pour octet au
+servi.** C'est écrit ici parce qu'un chiffre relayé n'est pas un chiffre publié, et que celui-là
+ne tient pas.
+
+Le staging n'a pas répondu à `https://staging.josan-cockpit.de` depuis ce poste (HTTP 000) :
+son adresse exacte est à prendre dans la marche de la session de pose.
+
+---
+
+## 8. CE QUE CE DOCUMENT NE FAIT PAS
+
+Il ne pose rien, il ne déploie rien, il ne fusionne rien, il n'applique aucune migration et il
+n'écrit dans aucune des deux bases. Il ne décide pas du droit de profil du §2, qui est à
+Wilfrid. Il ne décide pas de l'heure de la pose, qui est à Wilfrid et à la session de pose.
+
+**Et il ne compte pas de rouges à sa place :** les seuls verdicts de banc cités ici sont ceux
+de `TRAIN-5/suite-complete.txt`, avec le lot joué et l'arbre sur lequel il a tourné
+(`dfc4fbd1d`). Je n'ai joué aucune suite pour écrire ce manifeste.
