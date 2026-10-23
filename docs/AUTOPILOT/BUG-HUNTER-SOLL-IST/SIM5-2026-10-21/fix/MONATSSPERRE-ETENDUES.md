@@ -712,3 +712,21 @@ Je le dis plutôt que de le glisser.
 * **Gate Sweep** : `CLOSED MONTH` passe de `ohne` à **`gruen 334`** ;
   `DOUBLE CLICK 328`, `STALE VERSION/CAS 353`, `IDEMPOTENCE 296`, `AUDIT 354`
   inchangés.
+
+---
+
+# PORTE ⑫ — `zuordnung.anlegen` : la clé de répartition qui naît (train 5)
+
+**Train 5 · 23.10.2026.** `numstat 1 1`, la **l.1206** (0 citation), derrière
+`if (anteilFehler) throw …`. Famille de la porte ⑨ : même maison, même clé de
+répartition — et ses jumelles `beenden` (⑦, l.1258) et `wiederOeffnen` (⑤,
+l.1306) demandent déjà. Le cas du relevé (l.432) qui **passait** refuse. Calcul
+et conseil de la porte ⑪ (`anlegenMonate`, `ZEITRAUM_RAT`) : poser un Zeitraum,
+un seul libellé, une seule autorité.
+
+* **Rouge d'abord** : 4 rouges / 3 verts. **Vert après** : **7/7**.
+* **Trois sondes** (assertion d'applicabilité comprise) : **A** (verrou retiré) →
+  ①②③④ ; **B** (verrou devant la forme) → **⑥⑦** ; **C** (après la forme, devant
+  Q24) → **⑦ seule** — la clause fixe l'endroit : chaque refus nomme SA faute.
+* **Gate Sweep** : `CLOSED MONTH` `ohne` → **`gruen 1206`** ; `DOUBLE CLICK
+  1193`, `STALE VERSION/CAS 1208`, `IDEMPOTENCE 1192`, `AUDIT 1209` inchangés.
