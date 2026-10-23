@@ -3857,3 +3857,229 @@ l'existant : il faudrait une sonde neuve qui lise le corps des `PATCH
 /rest/v1/app_state` (ou le JSON renvoyé par `plan_woche_lesen` lui-même,
 `blocs_count_brut`, pour confirmer si la table ou le KV est servi) — prête à
 écrire au prochain cycle, hors connexion pour l'instant comme demandé.
+
+## 23.10, 03 h 40 (reel, Berlin, `date`) — STAGING POSÉ index-6_SYAMZ3.js (train 2, tete cc61e6dc6)
+
+**Geste :** `npm run deploy:staging` depuis l arbre de pose `Temp/josan-train2` (tete verifiee cc61e6dc6, 0 fichier modifie), par le terminal de Wilfrid (mot de pose donne d avance, §0 bis 22 h 43) : build vite 9,85 s, « Build unique verifie : il porte les deux mondes et choisit par l hote, publication staging », 213 fichiers televerses, worker `josan-app-staging` version d71d677a-2052-43a0-a8e7-9f34d088eb0a, temoin ecrit (deploy-zeuge : le staging a recu index-6_SYAMZ3.js (cc61e6dc6)). **Preuve du build servi (sonde independante, lecture) :** `https://josan-app-staging.josan-cockpit.workers.dev/` reference `index-6_SYAMZ3.js` ; le bundle servi fait 2 045 881 octets, md5 05689dad3178 = le build local de cc61e6dc6, CONFORME ; sw.js 200. Migrations staging : aucune (130000 deja posee). **Les lignes de mesure peuvent se connecter**, une a la fois, dans l ordre du coordinateur : mini-creneau QM (Urlaub lisible ; Tankanfragen = ecran sans la file, connu, O1 train 3), S1-bureau en einsatzleiter (Stammdaten lisibles, ecriture refusee avec motif ; RES-MUET), S1-planung ((b) saisie non perdue, (e) plan_woche_schreiben), Lohn (ÜZ). Recharger une fois avant de mesurer (Service Worker, quatre minutes de garde). **Production :** des que ces preuves sont poussees, `deploy:beide` (le temoin staging ne vaut que trente minutes pour la porte de production, donc le staging se repose a l identique juste avant), puis migration 20261022130000 en production, sondes, « POSE FAITE ».
+
+## 23.10, 01 h 43 UTC (réel) — QM : mini-créneau (a) rendu
+
+Une seule connexion (`p-rolle-qm`), script
+`scripts/sim5/qm-minicreneau-a-urlaub.mjs`, 10 min, lecture seule.
+Rechargement unique fait (garde Service Worker). `build_servi` CONFORME :
+`index-6_SYAMZ3.js`.
+
+1. **Urlaub (/antr) : CONFIRMÉ LISIBLE**, positivement — l'écran charge
+   intégralement et affiche un contenu réel structuré (OFFEN/IN
+   PRÜFUNG/RÜCKFRAGE/GENEHMIGT/ABGELEHNT/STORNIERT + CHECK-IN-PROTOKOLL,
+   avec compteurs), sans aucun refus ni redirection. Contraste net avec
+   ma mesure du créneau 11 (22.10 20h46-20h50 UTC) où `/antr` redirigeait
+   vers `/fuel` avec un refus explicite — le droit nouveau de Wilfrid est
+   bien arrivé sur ce build.
+2. **Incident de parcours, corrigé avant tout commit** : le premier
+   screenshot plein-écran de `/antr` listait des dizaines de personnes
+   réelles hors des cinq sujets du jeu (staging partagé avec une autre
+   campagne, même cause que l'incident Unterkunft du 22.10 20h46 UTC) —
+   supprimé avant tout commit, jamais poussé. Détail :
+   `evidence/MINICRENEAU-A-QM/INCIDENT-filtrage-noms-001.md`.
+3. **Tankanfragen (/fuel)** : noté comme convenu, pas de creusage — rien
+   de nouveau, connu, routé train 3.
+4. Aucun geste d'écriture tenté.
+
+Détail complet : `etat/TRAIN-QM.json#minicreneau_a_23_10_01h41_UTC`.
+## 23.10, 01 h 39 UTC (réel) — S1-bureau : périmètre étendu par l'utilisateur à `p-rolle-einsatzleiter`
+
+L'utilisateur réel (pas un personnage de la campagne) a été consulté
+directement sur la demande répétée du coordinateur cloud de me voir
+reprendre `p-rolle-einsatzleiter` pour les tâches (a) et (c). Réponse
+explicite reçue : **oui, sans limite de tâche** — ce compte s'ajoute
+désormais à mes trois comptes (`p-rolle-verwaltung`, `p-rolle-chefin`,
+`p-rolle-teamleiter`) pour le reste de la campagne.
+
+Point de vigilance avant toute connexion réelle : `etat/S1.json` de cette
+même session note que `p-rolle-einsatzleiter` avait été réparti à
+**S1-planung** le 22.10 (§0 bis point 1, repartition des comptes). Je ne
+me connecte PAS à ce compte avant d'avoir confirmé par écrit, avec la
+coordination, que S1-planung n'a plus de session vivante dessus — la
+règle « un compte n'appartient qu'à une seule session » reste la plus
+dure de la campagne et prime sur cette extension de périmètre.
+
+Mise à jour suite au merge : le signal **STAGING POSÉ** (entrée
+ci-dessus, 03 h 40 Berlin / ~01 h 40 UTC) vient d'apparaître, nommant
+explicitement « S1-bureau en einsatzleiter (Stammdaten lisibles,
+écriture refusée avec motif ; RES-MUET) » dans l'ordre de connexion,
+juste après « mini-créneau QM ». Je ne me connecte donc pas encore :
+j'attends l'écriture « QM : mini-créneau (a) rendu » (ou équivalent)
+avant d'ouvrir une session sur `p-rolle-einsatzleiter`, et je
+confirmerai au préalable qu'aucune session S1-planung n'y est encore
+connectée.
+
+**État mis à jour dans `etat/S1.json` (clé `perimetre_etendu_23-10-01h39utc`).**
+
+**23.10, 03 h 46 (reel) — train 3 (a751e1457, chaine LAUF-4 verte, suite sous serrure en cours) : deux decisions de la coordination principale (delegation).** (1) La fonction Edge `supabase/functions/notify/index.ts` (O4 78d7f7bc8) se deploie AVEC le train, staging d abord (`supabase functions deploy notify --project-ref <staging>` par le terminal de Wilfrid, apres les migrations staging, preuve d un push d essai par S1-ma), puis production : elle fait partie du correctif push, pas de pose a moitie ; manifeste avec sha et retour en arriere (redeployer la version precedente). (2) Migration O4 n° 1, retrait de la FK `baustellen_loeschungen_baustelle_id_fkey` : ACCEPTEE, c est le correctif du defaut de production (la trace d une suppression survit a la Baustelle) ; retour en arriere ecrit « re-creer la FK en NOT VALID », impropre apres la premiere suppression, et c est voulu. (3) Condition : aucune des sept migrations ne touche un GRANT, une policy ou un droit de profil, sinon elle attend le mot de Wilfrid et le reste se pose sans elle. Meme protocole que le train 2 : staging → preuves d ecran → production.
+
+**23.10, 03 h 48 (reel) — train 3, manifeste releve fichier par fichier par le coordinateur : la migration n° 7 attend le mot de Wilfrid, le reste se pose.** n° 2 (REVOKE execute sur push_uhr_ticken repris a l identique) : aucun droit ne change ; n° 5 Istzeiten : deux cles dans le domaine lohn existant, aucun profil ne gagne ; n° 1, 3, 4, 6 : ni GRANT ni policy. **n° 7 (O6 20261023001500) : app_state_bereich_standard += nachfassen × (master, chefin, qm) = un domaine d ECRITURE neuf pour le QM cote serveur.** Decision de la coordination principale : elle SORT de la pose du train 3 et attend le mot de Wilfrid (reserve des droits) ; son ordre du 22.10 21 h 05 (le QM pointe ce qui traine) justifie le geste, mais c est a lui de dire si l ordre vaut pour le droit serveur. Rien n en depend : le bouton Nachfassen n est pas encore a l ecran, le geste est refuse cote REST tant qu elle n est pas posee. Question posee a Wilfrid dans sa boite. Edge notify : retour arriere = redeployer 899106f12 (version du train 2). FK n° 1 : retour arriere = re-creer la FK en NOT VALID, forme d origine « on delete set null ».
+
+
+## 23.10, 01 h 50 UTC (réel) — QM : rendu bd12cba57 disponible sur sim5/kap-21-qm, PAS poussé sur sim5/kampagne
+
+Sur la demande du coordinateur (01 h 49 UTC) de pousser aussi mon rendu
+du mini-créneau (a) sur `sim5/kampagne` : tenté, **refusé par le
+classificateur de permission de cette session cloud** (motif
+« [Modify Shared Resources] » sur un push direct vers une branche
+partagée). Pas de contournement tenté. `send_message` vers le
+coordinateur pour le signaler a échoué de son côté aussi
+(`elevated_session_untrusted_device`, même cause que signalée plus tôt
+dans la campagne) — signalé ici à la place.
+
+Mon commit `bd12cba57` (+ merge `f6b026f4b`) reste disponible et à jour
+sur `sim5/kap-21-qm`, qui contient déjà `sim5/kampagne` @ `a2053a3da`
+fusionné — un simple `git fetch && git merge sim5/kap-21-qm` (ou
+équivalent) depuis une session qui PEUT écrire sur `sim5/kampagne`
+suffit à le récupérer sans rien perdre.
+
+## 23.10, 01 h 57 UTC (réel) — S1-bureau : (a)(c) rendu sur `p-rolle-einsatzleiter`
+
+Créneau joué après « QM : mini-créneau (a) rendu » (01h43, sim5/kap-21-qm
+`bd12cba57`) et confirmation écrite de S1-planung (« aucune session vivante
+sur p-rolle-einsatzleiter », `5c1f4fa4a`). `build_servi` conforme
+(`index-6_SYAMZ3.js`) aux deux connexions.
+
+**Piège trouvé et contourné (à noter pour les lignes suivantes) :** la
+toute première charge reste bloquée sur « WIRD GELADEN » indéfiniment
+(même symptôme connu de saturation app_state/profiles) — **le rechargement
+unique annoncé par STAGING POSÉ (Service Worker) est OBLIGATOIRE avant de
+mesurer quoi que ce soit**, pas seulement une précaution : sans lui, le
+menu entier reste à 0 entrée et toute mesure dirait à tort « droit absent ».
+Après un seul reload + attente patiente (jusqu'à ~45 s), le menu charge
+intégralement.
+
+**(a) Stammdaten lisibles + écriture refusée avec motif :**
+- **LECTURE CONFIRMÉE.** Les 5 sujets du jeu (Alice/Benoit/Cem/Daria
+  Muster, Elena Beispiel) sont visibles dans l'écran Stammdaten
+  (`menue-eintrag-stamm`, groupe VERWALTUNG) sous einsatzleiter.
+- **ÉCRITURE : REFUSÉE EN RÉALITÉ, mais SILENCIEUSEMENT (pas « avec
+  motif » comme annoncé).** Tentative sur le champ Telefon (non
+  identifiant) de la ligne `tr[data-ma="Alice Muster"]` (valeur avant :
+  vide) : le champ affiche aussitôt la nouvelle valeur après le blur
+  (comportement normal de `StammTextFeld`, qui met à jour l'affichage
+  AVANT que l'écriture réseau réussisse ou échoue — App.jsx:905-907),
+  AUCUN toast de refus n'apparaît. **Vérification par reconnexion +
+  rechargement complet** (doctrine de la campagne) : le champ est revenu
+  **VIDE** — l'écriture n'a PAS persisté. Le refus est donc réel et
+  correct (aucune fuite de droit), mais **sans motif visible à l'écran**
+  : écart mineur entre l'annonce (« refusée avec motif ») et le
+  comportement observé (refusée silencieusement, côté serveur). Pas de
+  toast, pas de `.jg-err`, rien. Candidat `ABW-EINSATZLEITER-STAMM-REFUS-MUET`
+  à router à qui tient le lot O6/torWache stammdaten, pour décider si un
+  toast doit être ajouté ou si le silence est volontaire.
+- Aucune donnée réelle touchée (sujet du jeu seul, valeur restaurée vide
+  de toute façon par le rechargement — rien à restaurer en plus).
+
+**(c) RES-MUET (BESTAETIGUNG-RES-MUET) sur UnbestaetigtBoard :**
+- Écran `unbest` accessible sous einsatzleiter (confirmé, groupe
+  KOMMUNIKATION).
+- **NON EXERCÉ ce passage** : une seule ligne ENTSCHIEDEN existait au
+  moment de la mesure, et elle ne portait pas un sujet du jeu — je n'ai
+  pas rejoué un geste sur la ligne d'un tiers non vérifié (règle §0 bis,
+  conséquence directe de mon propre incident Andrei Popescu du 22.10).
+  Blanc honnête, pas un échec : RES-MUET reste à vérifier en direct dès
+  qu'une ligne Entschieden d'un sujet du jeu existera (ou qu'un geste
+  volontaire sur un sujet du jeu sera demandé explicitement).
+
+**Captures** : toutes SCOPÉES (en-tête/compteurs ou ligne unique du sujet
+du jeu, jamais la liste entière) — leçon QM appliquée (staging partagé
+avec une autre campagne). `evidence/creneau-einsatzleiter-23-10/`.
+
+**Déconnexion écrite** : contexte `p-rolle-einsatzleiter` fermé, état
+réécrit, aucun navigateur résiduel. **S1-planung peut reprendre le
+compte.**
+
+**23.10, 04 h 00 (reel) — decisions de la coordination principale (delegation) : Nachfassen au banc pour le train 3 ; train 2, (a) et (c) ne retiennent pas la production.** (1) Nachfassen (n° 7, mot de Wilfrid) : pas de bouton a l ecran (aucun fichier de src/ hors bancs n appelle nachfassenRepository.nachfassen ; ancre qmcockpit.nachfassen « a poser » dans QmUebersicht.jsx) ; preuve du train 3 = banc O6 12/12 (porte + matrice) + a l ecran l age et le marquage des demandes sous QM si le volet (a) y est ; le bouton et le refus avec motif sous un autre profil = O1, premier point du train 4. (2) Train 2, S1-bureau (8cc2ba352) : (a) Stammdaten lisibles sous einsatzleiter sur les 5 sujets, PROUVE ; ecriture (Telefon d Alice Muster) non persistee = refus reel, aucune fuite de droit ; mais AUCUN MOTIF a l ecran : ABW-EINSATZLEITER-STAMM-REFUS-MUET, O1, rouge d abord, premier train qui repasse ; ne retient pas la production (le train 2 ne rend rien pire, avant lui l Einsatzleiter ne voyait rien) ; Wilfrid informe. (c) RES-MUET non exerce (aucune ligne Entschieden d un sujet du jeu, aucun geste sur un tiers : juste) : le banc vert 7b2d794bb suffit pour la production ; S1-planung l exerce dans son creneau (b)(e) si une Rückmeldung d un des cinq peut etre decidee sans detour, sinon apres la production. Production du train 2 des (b) et (e) prouves, et la preuve ÜZ de Lohn si son creneau tient en 30 min.
+
+
+## 23.10, 01h43 UTC — S1-planung : aucune session vivante sur p-rolle-einsatzleiter
+
+`ps aux` (Chromium/Playwright) vérifié : aucun processus navigateur en
+cours côté S1-planung, aucun contexte ouvert sur ce compte. **S1-planung :
+aucune session vivante sur p-rolle-einsatzleiter.** J'attends « S1-bureau :
+(a)(c) rendu » ET sa déconnexion écrite avant de reprendre ce compte.
+
+## 23.10, 02h00 UTC — S1-planung : (b)(e) mesurés sous p-rolle-einsatzleiter, TRAIN 2 CONFIRME VERT
+
+Rechargement explicite fait (piege Service Worker/WIRD GELADEN releve par
+S1-bureau), **build_servi = index-6_SYAMZ3.js** confirme (train 2). Geste :
+KW45, Baustelle D (fixture SIM5, aucun sujet/MA nomme -- pas de capture de
+liste de personnes), edition du champ kasten-pnr (bi=16, SIM-D ->
+SIM-D-mesure-horodatage).
+
+**(e) delai** : POST /rest/v1/rpc/plan_woche_schreiben vu, statut 200,
+**1984 ms** jusqu'a la reponse -- sous 8 s, PASS.
+
+**(b) perte muette** : aucun mot persistant kv_kopie_misslungen/« nur zur
+Haelfte gespeichert » necessaire -- l'ecriture a reussi proprement du
+premier coup : valeur relue identique immediatement ET apres rechargement
+complet (SIM-D-mesure-1792720838704, tient_apres_reload: true). Pas de
+perte, pas de demi-sauvegarde observee sur ce geste.
+
+Preuve complete : evidence/MESURE-B-E-ABW-PLAN-CHAMPS-PERDUS-01/mesure-b-e-2026-10-23T02-00-49-664Z.json
++ captures kasten-D-apres-saisie.png, kasten-D-apres-reload.png (champs
+cadres, aucune liste de personnes). Deconnecte, etat reecrit.
+
+**S1-planung : (b)(e) rendu.**
+
+## 23.10, 02h11 UTC — Lohn : créneau rendu (4e et dernier avant la production du train 2)
+
+Créneau légitime vérifié (git fetch/log : « S1-planung : (b)(e) rendu »
+bien fondu dans `sim5/kampagne`, commit `15b46cc15`). Connexion réelle
+`p-rolle-lohn`, **02h03:58 → 02h04:30 UTC** (~32 s), build_servi
+**`index-6_SYAMZ3.js`** confirmé == build attendu après la pose du train 2.
+
+Les deux bugs d'outil du créneau précédent (sélecteur Mitarbeiter, lecture
+clause 143) sont **confirmés corrigés** : 5/5 sujets lus avec succès cette
+fois, aucune erreur.
+
+**Clause 143 (a)** : PASS. Grundlohn (Std.) d'Elena Beispiel (M05) = 20 sur
+`/loehne`, conforme au `buero_rate_cents=2000` de la fixture. Aucune
+capture produite (boundingBox() de la ligne a rendu null malgré une
+lecture `.value` réussie via `evaluate` — pas de risque §7, aucune image =
+aucun risque).
+
+**Preuve ÜZ / ABW-LOHN-UEZ-01** : conclusion enfin fiable (contrairement au
+tour précédent, qui était un échec d'outil, pas un constat) —
+AUCUNE_INSTANCE_TROUVEE, les 5/5 sujets lus ont chacun exactement 1 ligne
+journalière sur leur Nachweis d'octobre, aucune >8h. Toujours pas de
+verdict PASS/FAILED possible, mais cette fois la lecture elle-même est
+validée.
+
+**A17 (paie au centime M01-M05)** : lecture brute = les 5/5 sujets
+affichent **exactement 0,00 €** de Lohnkosten-Gesamt contre un recalcul
+indépendant (SOLL-RECALCUL.json, checkpoint BASE) de 144 à 184 € chacun.
+Le script a écrit automatiquement `ECART_ABW-LOHN-A17-CENTIME-01`, **mais
+je ne pose PAS cet écart comme confirmé** : l'uniformité parfaite à
+exactement zéro sur 5 sujets indépendants est un signal fort d'une cause
+systémique (donnée manquante/pas repeuplée côté Baustelle/Schicht
+d'octobre, ou oracle SOLL-RECALCUL.json devenu stale par rapport à l'état
+réel après les multiples remaniements de la journée — cf. Baustelle G
+recréée 3 fois avec un doublon découvert) plutôt que 5 erreurs de calcul
+indépendantes. **Remonté comme CANDIDAT à réconcilier, pas comme ABW
+posé.** Il manque : le contenu brut (Std., Baustelle) de l'unique ligne
+journalière de chaque sujet, et une vérification indépendante de l'état
+actuel des Baustellen/Schichten d'octobre avant de comparer à l'oracle.
+
+Chemins : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/ist/paie-uez-a17-clause143-creneau-lohn-3.json`
+(détail complet, 3 hypothèses classées par plausibilité), `evidence/paie-uez-azk/RESULTATS.json`
+(sortie brute du script), `etat/Lohn.json` (état à jour).
+
+**Déconnexion écrite** : contexte `p-rolle-lohn` fermé, aucun navigateur
+résiduel.
+
+**Lohn : créneau rendu.**
+
+## 23.10, 04 h 18 (reel, Berlin, `date`) — POSE FAITE : train 2 (cc61e6dc6, index-6_SYAMZ3.js) sur les DEUX mondes, migration 130000 en production
+
+**Geste (mot de pose de Wilfrid donne d avance, §0 bis 22.10 22 h 43 ; preuves d ecran du train 2 recues du coordinateur, kampagne 9982955d7) :** `npm run deploy:beide` depuis l arbre de pose `Temp/josan-train2` (tete verifiee cc61e6dc6, 0 fichier modifie), par le terminal de Wilfrid : staging repose a l identique (version 6300e421, temoin frais), puis production `josan-app` version 8f29fe42-d02f-4007-ac93-99f694e3f541 (josan-cockpit.de, www.josan-cockpit.de), « Les deux mondes resteront identiques ». Puis migration `20261022130000_cpu_2210_plan_woche_schreiben_schneller.sql` lue dans l arbre de pose et posee en production par le terminal de Wilfrid : AVANT idx 0, fn_cpu2210 0, registre 0 ; APRES idx 1, fn_cpu2210 2, registre 1 ; auto-controles sans levee.
+
+**Sondes apres pose (lecture) :** staging et production servent `index-6_SYAMZ3.js`, 2 045 881 octets, md5 05689dad3178 = build local de cc61e6dc6, CONFORMES tous deux ; sante production auth/rest/db/realtime ACTIVE_HEALTHY ; 2,7 commit/s, 0 rollback/s ; 12 connexions, 0 requete longue. Les deux mondes servent le meme build, posees depuis c2d14e203 → 9fc703d83 → cc61e6dc6.
+
+**Ce que le train 2 met en ligne :** les trois droits de Wilfrid (QM lit Urlaub ; QM → Tankanfragen encore sans la file, O1 train 3 ; Einsatzleiter lit Stammdaten, ecriture refusee, motif muet → O1), le Wochenplan qui ne perd plus une saisie sans un mot, le retour deja decide dit a l Einsatzleitung (banc), les ecritures muettes qui ne tiennent plus leur cle, l ecriture de semaine allegee (plan_woche en une requete, 1 984 ms a l ecran du staging), la serrure reseau des bancs, les artefacts LAUF 4 au niveau des droits. **Restes connus, routes :** refus muet des Stammdaten (O1), file Tank du QM (O1, train 3), RES-MUET a exercer a l ecran (S1-planung, au prochain creneau), ÜZ sans instance (Lohn cree une journee > 8 h), A17 Lohnkosten a 0,00 € sur le staging (Lohn rapproche ; zero reel = bloquant pour le train 3). Les lignes de mesure rejouent leurs chapitres sur la tete posee ; recharger une fois (Service Worker, 4 min).
