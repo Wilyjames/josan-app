@@ -282,7 +282,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
       // AUSSI l'archive — la fenêtre se vide par paquets et n'est plus toujours
       // pleine à l'entrée près.
       setVoll(fensterVoll(live, undefined, (arch || []).length > 0));  if (stand == null || stand > 0) setVoll(true);   // OPT-02 : l'archive n'est plus CHARGÉE à l'ouverture, donc sa longueur ne dit plus si elle existe — le COMPTE le dit, et un compte inconnu penche du côté prudent (« 500+ », jamais un chiffre qui se lirait comme un total)
-      setAlle(nur(live)); setArchiv(nur(arch)); setLaedt(false);  setArchivStand(stand);   // OPT-02 : `arch` est vide tant que personne n'a cliqué — et le COMPTE, lui, est su
+      setAlle(nur(live)); setArchiv(nur(arch)); setLaedt(false);  setArchivStand(nurKey && stand !== 0 ? null : stand);   // OPT-02 : `arch` est vide tant que personne n'a cliqué — et le COMPTE, lui, est su · relecture T5 : le compteur compte TOUS les domaines ; une vue bornée (Verwaltung) ne le montre pas, sauf vide
     })().catch(() => setLaedt(false));
     return () => { ok = false; };
   }, [nurKey, mitArchiv, verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr }).von, verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr }).bis]);   // OPT-01 : on se rejoue quand les BORNES changent — et PAS quand l'effet sème ses propres champs (« alle » ne porte aucune borne, donc le semis ne relit rien) · OPT-02 : et au CLIC sur l'archive, qui est le moment où ses entrées se lisent
