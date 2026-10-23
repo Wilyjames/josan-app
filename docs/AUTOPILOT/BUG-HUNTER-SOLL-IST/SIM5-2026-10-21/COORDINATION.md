@@ -4108,3 +4108,82 @@ ensuite** ; (3) pointer un domaine existant — **exclu par la mesure**.
 **`lot B : DOKUMENTREGEL rendu 714015ad9`** · branche
 `sim5/korrektur-dokumentregel`, base `a751e1457` (train 3) · détail dans
 `fix/DOKUMENTREGEL-LA-LISTE-NE-SE-REMPLACE-PAS.md`.
+
+**23.10, 16 h 02 (heures de Berlin) : POSE FAITE, le train 4 est en ligne sur les
+deux mondes.**
+
+Tête posée : `bd56ec5ea`, depuis l'arbre de pose `Temp\josan-train2`, propre
+(0 fichier sale) avant chaque geste. Preuve d'entrée lue avant de poser :
+`TRAIN-4/suite-complete.txt` sur `origin/t4-corrections`, 37 565 verts, 0 rouge,
+4 shards sous serrure, Gate Sweep 38/38 rot 0, la tête `bd56ec5ea` nommée.
+
+Les gestes et leurs heures : 15:55:58 le staging est déployé et son témoin écrit ;
+de 15:58:05 à 15:58:11 les trois migrations sont posées au STAGING ; 16:00:52 les
+DEUX mondes reçoivent le même build, porte de divergence verte (« le staging a reçu
+ce même build il y a 1 s ») ; de 16:02:02 à 16:02:08 les trois migrations sont
+posées en PRODUCTION. Version IDs Cloudflare : staging
+`a819c4c4-c268-44c5-a47f-3e5f235e238c`, production
+`60837bca-bc1e-4723-ab05-975e8837101c`.
+
+Le build servi, mesuré sur les deux mondes : `index-CoQljn_4.js`, 2 056 893 octets,
+md5 `3ed299d644c525c71d5930d4acf7c099`, identique au build local octet pour octet,
+sur `josan-app-staging.josan-cockpit.workers.dev` comme sur `josan-cockpit.de`.
+
+**Le nom du morceau n'est pas celui de la preuve, et la cause est nommée.** La
+preuve de `bd56ec5ea` dit `index-BM-QyuLi.js`. Ce morceau est précisément celui qui
+porte les deux clés Supabase, le garde de déploiement le dit lui-même (« Deux clefs
+distinctes présentes (index-CoQljn_4.js) »), donc son empreinte dépend du `.env` de
+la machine qui compile, et le conteneur cloud qui a produit la preuve n'avait pas
+ces secrets. Vérifié plutôt que supposé : le build rejoué deux fois de suite sur
+cette machine rend le même nom et le même md5. La différence vient de
+l'environnement de compilation, pas du code.
+
+Les trois migrations (`20261023002000`, `20261023030000`, `20261023040000`)
+n'étaient au registre d'AUCUN des deux mondes avant la pose. La `20261023002000`,
+annoncée en double sur deux branches fondues, n'a donc été posée qu'une fois, et
+rien n'a été sauté.
+
+Les quatre contrôles du script sont verts dans les deux mondes : index
+`app_state_key_prefix_idx` = 1, fonction `app_state_schreibrechte_garde` = 1,
+déclencheur `app_state_schreibrechte_garde_trg` = 1, `glocke_senden` présente = 1.
+Trois contrôles ont été ajoutés, parce que le script ne les faisait pas. (1) Le
+corps de `glocke_senden` posé en base est identique par md5 à celui du fichier de
+migration, dans les deux mondes (`0f3083fab39ff7a7c402e68538885985`), sans plus
+aucun `gen_random_uuid` hors commentaire, et l'idempotence de sens présente. (2) Les
+deux fonctions que la nouvelle garde appelle, `app_state_grundschluessel` et
+`app_state_drole`, existent dans les deux mondes, contrôle fait AVANT de poser le
+déclencheur en production, parce qu'une garde qui appelle une fonction absente
+murerait chaque écriture d'`app_state` ; le déclencheur voisin
+`app_state_override_trg` est resté en place, la garde s'ajoute aux quatre
+déclencheurs existants et n'en remplace aucun. (3) Le build servi est comparé au
+`dist/` de l'arbre de pose, lu à l'instant du contrôle.
+
+Les sondes après la pose : les deux mondes `ACTIVE_HEALTHY` sur tous leurs services,
+0 requête de plus de 5 s, 0 verrou en attente, et 0,0 rollback par seconde des deux
+côtés, qui est le chiffre qui compte après avoir posé un déclencheur (rien n'est
+muré, rien ne tourne en boucle) ; la production à 2,2 commit/s sur 31 connexions,
+les objets du train 3 toujours en place. Référence prise avant la pose pour
+comparer : staging 2,7 commit/s, 0,0 rollback/s, 0 requête longue, 0 verrou.
+
+Edge `notify` : rien redéployé, et pour une raison vérifiée. `notify/index.ts` de
+`bd56ec5ea` est le même blob git que celui du train 3,
+`3d4264d8f0b0e76ce438a9a71fe7ffa5dce24817` dans `78d7f7bc8` comme dans
+`bd56ec5ea`.
+
+**Deux faux rouges, dits plutôt que cachés.** Le premier est de la session de pose :
+son premier critère cherchait `nx-` dans le corps de `glocke_senden` pour savoir si
+elle inventait encore sa clef, et il rend 1 APRÈS la pose, dans les deux mondes,
+parce que la nouvelle fonction CITE `nx-<uuid>` dans ses commentaires pour expliquer
+ce qu'elle a cessé de faire. Le critère mesurait la prose, pas le geste ; il a été
+remplacé par la comparaison du corps au fichier. Le second vient de
+`TRAIN-3/pose/sonde-apres-pose-prod.mjs`, qui annonce « DIFFERENT du build local ! »
+pour les deux mondes : sa référence est la constante du train 3
+(`index-B41FnQFB.js`, 2 055 877 octets, md5 `dcce6db9060e`), écrite en dur, donc
+elle compare le train 4 à la cible du train 3. Le fichier n'a pas été modifié (on ne
+réécrit pas à la main ce qu'un outil a écrit) ; le contrôle du bundle du train 4 lit
+sa référence dans `dist/` au lieu de la porter en dur.
+
+Le rollback était écrit AVANT la pose, avec la phrase qui défait chaque migration et
+la remise du registre. Aucune donnée n'a été écrite : les seules écritures de cette
+pose sont les trois migrations et leurs trois lignes de registre, tout le reste est
+en `select`.
