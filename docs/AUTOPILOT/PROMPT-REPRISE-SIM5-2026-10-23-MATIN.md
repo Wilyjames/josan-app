@@ -126,7 +126,7 @@ le script le fait tout seul (il saute ce qui est déjà au registre et le dit).
 **LIS AUSSI, c'est l'autre moitié de la passation** :
 `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/TRAIN-4/PASSATION-TRAIN-4-ET-5.md`
 (écrite par le coordinateur cloud, branche `sim5/kampagne`, réécrite COMPLÈTE le 23.10 ~07 h 35). Elle porte : comment
-le **train 4** a été fondu conflit par conflit (`sim5/train-4-compo`, tête **`03b2d725e (= 9064acfa3 + chaîne LAUF-4 commitée)`**, base
+le **train 4** a été fondu conflit par conflit (`sim5/train-4-compo`, tête **`03b2d725e (= 03b2d725e + chaîne LAUF-4 commitée)`**, base
 `46f89d200`, neuf branches), comment **rejouer sa suite** si sa course s'arrête (script
 `TRAIN-4/outils-coordinateur/run.sh`, copié dans le dépôt : chaîne LAUF-4, deux portes, banc, netzsperre,
 build, suite complète en 4 tranches — compter ~1 h 15), la **liste du train 5** (qui écrit, qui
@@ -139,7 +139,7 @@ relit, état) et l'état des preuves d'écran du train 3.
 pour chaque migration la phrase qui la défait).
 
 ### TRAIN 4 — fondu, sa suite complète tournait à la passation
-Tête **`03b2d725e (= 9064acfa3 + chaîne LAUF-4 commitée)`** sur `sim5/train-4-compo` (base `46f89d200`). **Ne le pose pas sans sa suite
+Tête **`03b2d725e (= 03b2d725e + chaîne LAUF-4 commitée)`** sur `sim5/train-4-compo` (base `46f89d200`). **Ne le pose pas sans sa suite
 complète verte sous serrure** : c'est la seule condition qui manque. Si la course du coordinateur
 s'est arrêtée avec sa session, **rejoue-la depuis cette tête** (sa passation dit comment), puis
 staging, mesures, production, comme pour le train 3. Le **train 5** recueille tout ce qui est
@@ -170,7 +170,7 @@ Retenu : Kraftstoff (tolérance) — à refaire en 1:1, trois fichiers cités av
   `pose-train.ps1 <tête> staging|beide`, `pose-migrations.mjs <tête> staging|produktion [manifeste…]`
   (sans liste : toutes celles qui manquent au registre ; une migration déjà au registre est
   sautée et dite ; `create index concurrently` refusé), `pose-notify-gen.ps1 <tête> staging|produktion`.
-  **TRAIN 4 : tête `03b2d725e (= 9064acfa3 + chaîne LAUF-4 commitée)`** sur `sim5/train-4-compo` (le rouge `kontrollen` venait du
+  **TRAIN 4 : tête `03b2d725e (= 03b2d725e + chaîne LAUF-4 commitée)`** sur `sim5/train-4-compo` (le rouge `kontrollen` venait du
   décalage de lignes de mon commit `9d0963d99` ; régénéré PAR L'OUTIL `recale-un-passage.mjs`,
   8 remaps sur 8, point fixe en 2 passes, `kontrollen.test.js` 9/9). Suite complète relancée
   sous serrure le 23.10 à ~07 h 30 UTC, environ 1 h 05.
@@ -272,7 +272,7 @@ planifiée chez O1) ; import Rechnungsausgang v3 (A18, fait, trois restes).
 | objet | valeur |
 |---|---|
 | `origin/sim5/kampagne` | `bb7451903` (journal, CONSIGNES, passations) |
-| `origin/sim5/train-4-compo` | **`03b2d725e (= 9064acfa3 + chaîne LAUF-4 commitée)`** — suite complète EN COURS sous serrure |
+| `origin/sim5/train-4-compo` | **`03b2d725e (= 03b2d725e + chaîne LAUF-4 commitée)`** — suite complète EN COURS sous serrure |
 | `origin/sim5/train-3-compo` | `46f89d200` — **posé en production** |
 | `origin/sim5/kap-21-qm` | `4a680ff73` au distant ; QM a **37 commits locaux** à pousser (ordre de Wilfrid) |
 | PRODUCTION `josan-app` | version `3ade9fb6-a965-46f9-a697-c87f8b4de0b8`, bundle `index-B41FnQFB.js` |
@@ -403,13 +403,13 @@ Anforderungen tiennent**, et pour le train 4 **immédiatement**.
 
 # 11. CE QUE TU FAIS, DANS CET ORDRE
 
-1. **Reprendre la suite du train 4 là où elle s'est arrêtée.** Tête `03b2d725e (= 9064acfa3 + chaîne LAUF-4 commitée)`. Demande au
+1. **Reprendre la suite du train 4 là où elle s'est arrêtée.** Tête `03b2d725e (= 03b2d725e + chaîne LAUF-4 commitée)`. Demande au
    coordinateur où elle en est ; **si sa session est morte, rejoue-la toi-même** avec
    `TRAIN-4/outils-coordinateur/run.sh` (copié dans le dépôt) : chaîne LAUF-4, les deux portes, le
    banc, la serrure réseau, le build, la suite complète en quatre tranches, environ 1 h 05.
    **Jamais de suite sans la serrure.**
 2. **Dès qu'elle est verte, POSE IMMÉDIATEMENT** (ordre de Wilfrid), sans attendre les preuves
-   d'écran : `pose-train.ps1 03b2d725e (= 9064acfa3 + chaîne LAUF-4 commitée) beide`, puis `pose-migrations.mjs 03b2d725e (= 9064acfa3 + chaîne LAUF-4 commitée) staging` et le
+   d'écran : `pose-train.ps1 03b2d725e (= 03b2d725e + chaîne LAUF-4 commitée) beide`, puis `pose-migrations.mjs 03b2d725e (= 03b2d725e + chaîne LAUF-4 commitée) staging` et le
    même en `produktion` (trois migrations : `20261023002000`, `20261023030000` sans
    `concurrently`, `20261023040000`), `notify` si elle a changé, les sondes, et « POSE FAITE » au
    journal.
@@ -419,3 +419,47 @@ Anforderungen tiennent**, et pour le train 4 **immédiatement**.
    immédiate.
 4. **N'oublie pas QM** : `sim5/kap-21-qm` (`4a680ff73`, plus 37 commits locaux si elle a poussé),
    chapitres 21 et 22, à relire et à fondre dans le train 5.
+
+---
+
+# 12. LA SUITE DU TRAIN 4 : COMMENT LA REPRENDRE (lis ceci en premier)
+
+**État au moment où cette fenêtre s'arrête (23.10, 10 h 02 Berlin / 08 h 02 UTC) :**
+- **tête finale du train 4 = `03b2d725e`** sur `origin/sim5/train-4-compo` (c'est `9064acfa3`
+  plus la chaîne LAUF-4 commitée : Gate Sweep 38/38, kontrollen au point fixe en deux passes,
+  banc LAUF-4 192/192). **C'est cette tête qu'il faut poser, pas `9064acfa3`.**
+- la **suite complète a été relancée à 09 h 30 Berlin** sur `03b2d725e`, sous serrure, dans le
+  conteneur du coordinateur cloud ; elle dure environ 1 h 05, donc **fin attendue vers 10 h 35
+  Berlin**.
+- `TRAIN-4/suite-complete.txt` **n'est pas encore poussée** : tant qu'elle n'y est pas, la suite
+  n'est pas verte, et **on ne pose pas**.
+
+**La vérité sur « continuer la suite » :** une suite qui tourne vit **dans le conteneur de la
+session qui l'a lancée**. Si cette session s'arrête, le processus meurt avec elle : on ne la
+reprend pas en vol, **on la rejoue depuis la tête**, et rien n'est perdu puisque la tête est
+poussée et que la serrure réseau est dedans. Deux cas, et un seul geste à faire :
+
+1. **La preuve est là** (`git fetch` puis
+   `git ls-tree -r --name-only origin/sim5/train-4-compo | grep TRAIN-4/suite-complete`) :
+   lis-la, vérifie qu'elle nomme `03b2d725e`, zéro rouge, le Gate Sweep relu — **et pose
+   immédiatement** (ordre de Wilfrid), avec `pose-train.ps1 03b2d725e beide`, puis
+   `pose-migrations.mjs 03b2d725e staging` et `… produktion`, puis `notify` si elle a changé,
+   puis les sondes et « POSE FAITE ».
+2. **La preuve n'est pas là et le coordinateur ne répond plus** : rejoue la suite toi-même.
+   - Sur ton poste : `git -C C:\Users\wilfr\AppData\Local\Temp\josan-train2 fetch origin sim5/train-4-compo`
+     puis `git -C … checkout --detach 03b2d725e` (l'arbre doit rester **propre**) ;
+   - la serrure réseau est **dans la tête** (deux fichiers plus `setupFiles`), donc les bancs ne
+     sortiront pas sur le réseau : c'est la condition qui rend le rejeu possible sur un poste ;
+   - lance la suite en **quatre tranches** avec `--maxWorkers=1` (le script du coordinateur,
+     copié dans le dépôt : `TRAIN-4/outils-coordinateur/run.sh`, à adapter au poste si besoin) ;
+     compte **une bonne heure**, et ne lance rien d'autre de lourd pendant ce temps ;
+   - à la fin : écris toi-même `TRAIN-4/suite-complete.txt` (têtes, nombre de verts, zéro rouge,
+     Gate Sweep relu, heures) et **pousse-la** avant de poser : une pose sans preuve poussée
+     n'existe pas.
+   - **Un rouge ne se pose jamais** : lis-le, confronte-le à `BEFUNDE-M4.jsonl`, corrige en 1:1,
+     régénère par l'outil ce qui cite un fichier par ligne, et rejoue.
+
+**Pendant que la suite tourne, tu n'attends pas les bras croisés** : le tableau du paragraphe 10
+est la feuille de route du train 5, et rien n'empêche de commencer à l'écrire (banc rouge
+d'abord). La seule chose interdite pendant ce temps : jouer une suite complète **sur la même
+machine** que celle qui en joue déjà une.
