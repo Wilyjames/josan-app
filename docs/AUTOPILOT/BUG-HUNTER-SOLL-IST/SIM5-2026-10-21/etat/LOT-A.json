@@ -270,5 +270,14 @@
     "ce_que_Lohn_peut_lire_sans_nouvelle_connexion": "0,00 € AVEC la phrase du n°138 -> taux manquant ; 0,00 € SANS la phrase -> mois sans heure facturable, zero exact. Condition : `n.lohnkosten.grundlohn.stunden > 0 && !n.lohnkosten.gesamt`.",
     "garde_fou": "NE PAS refaire SOLL-RECALCUL.json contre l'etat actuel : il decrit novembre, pas octobre. Le regenerer detruirait l'oracle de la mesure a venir.",
     "preuve": "fix/A17-NULL-EURO-OCTOBRE.md"
+  },
+  "NULL_OHNE_IST": {
+    "verdict": "L'ECART NE SE REPRODUIT PAS. Sans aucune Istzeit, le Nachweis paie LE PLAN (160,00 € pour 8 h a 20,00 €/h), pas zero — `istEinsatz` retombe sur la Schicht (lib/lohn.js l.753-761) et `NachweisTab.jsx` ne filtre rien.",
+    "ce_qui_met_a_zero": "un statut qui ne paie pas (storniert, w.lohn false) ; une ligne sans minutes ; aucune ligne du mois ; des heures sans taux — ce dernier cas etant DEJA dit par l'ecran (n°138).",
+    "plancher_8h": "REGLE CITEE (fix/FEATURE-ISTZEITEN-VOLET4-PLANCHER.md, ordre 22.10 15 h 05) : la journee compte par ses MINUTES PAYEES, et la regle est datee au 22.10. Elle ne couvre PAS « journee au plan sans Istzeit ». AUCUN PLANCHER APPLIQUE, et c'est dit.",
+    "pourquoi_pas_la_phrase": "Un message faux est pire qu'un silence, et cinq langues sur un message faux c'est cinq fois la meme erreur. La phrase est prete, par cause, des que la cause est tranchee.",
+    "decision_qui_n_est_pas_a_moi": "Apres ISTZEIT_PFLICHT_AB (2026-09-01), faut-il encore payer sur le plan quand le releve obligatoire manque ? Doctrine du lot Istzeiten.",
+    "banc": "src/modules/lohn/__tests__/sim5-null-ohne-ist-was-wirklich-null-macht.test.js — 7/7 vert",
+    "preuve": "fix/NULL-OHNE-IST.md"
   }
 }
