@@ -1578,3 +1578,24 @@ seulement si différent, pas bloquant).
 
 **S1-planung : Doppelbelegung prêt.** Je veille jusqu'à la pose du
 train 3.
+
+## 23.10, 02h57 UTC — S1-planung : note pour la suite (relance croisée, déjà traité + nouvelle condition)
+
+Relance reçue (02h54) croise mon rendu "Doppelbelegung prêt" déjà
+poussé en `ad1978bd3` (voir entrée 02h58 ci-dessus) — rien à refaire.
+
+**Nouvelle condition notée pour un futur créneau** : « Tu planifieras
+une Schicht à M01 si S1-ma n'en trouve aucune. » — autorisation
+conditionnelle, PAS encore à exercer maintenant (aucun créneau ouvert,
+aucune confirmation vue que S1-ma ait cherché et n'ait rien trouvé).
+Si/quand ce créneau s'ouvre : planifier une Schicht pour Alice Muster
+(M01) via le geste normal déjà prouvé (NamensWahl/Kasten,
+`chap6-s028-equipes.mjs`) n'est pas « inventer une valeur » (loi du
+15.10 porte sur les VALEURS fabriquées, pas sur le geste de
+planification normal d'un einsatzleiter) — mais reste soumis au MÊME
+verrou dokumentRegel/S028 qui a bloqué ce geste tout au long de la
+campagne (BLANC-S028-chap3-lien-001) : si le geste échoue encore pour
+cette même raison, ce n'est pas un nouvel écart, et je le note comme
+tel plutôt que de forcer ou de boucler.
+
+Je veille.
