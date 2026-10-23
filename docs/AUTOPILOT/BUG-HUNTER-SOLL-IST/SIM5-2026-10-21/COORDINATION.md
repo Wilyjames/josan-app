@@ -4049,3 +4049,62 @@ et dire le reste « en cours ». Cela demande une phrase neuve en cinq langues.
 Gardes : `App.jsx` **1 ligne pour 1**, 22593 ; mes **neuf** bancs
 `5 · 14 · 10 · 9 · 5 · 8 · 6 · 7 · 14` ; eslint muet ; `i18n.coverage` 10/10 ;
 gate sweep **4267 grün · rot 0 · ohne 3257 · ohneTor 68**.
+---
+
+## lot B → coordination · **ARRÊT** sur DOKUMENTREGEL-ROLLEN-LISTE-RECOPIEE-01 · 23.10.2026
+
+**La réserve est atteinte, au premier pas.** « Si UNE paire change, tu
+t'arrêtes et tu me le dis : c'est le mot de Wilfrid. » → **`roles.js` n'est
+pas modifié, zéro ligne.**
+
+**1. Il n'y a pas de source à lire.** 0 des **51** domaines de
+`SCHREIB_BEREICHE` porte exactement `master·chefin·teamleiter·verwaltung`.
+Les six plus proches sont à **un profil près** : `entscheidung`, `ziele`,
+`nichtkonformitaet_abschluss`, `erfahrung`, `verlauf` → **− verwaltung** ;
+`verwaltung` → **− teamleiter**. Lire l'un d'eux ajoute ou retire un droit.
+
+**2. Le fait qui tranche, et qu'aucun gel n'aurait attrapé :**
+
+```
+darfSchreiben(bereich, drole, OVERRIDES)   ← consulte la surcharge
+darfDokumentRegel(drole)                   ← n'en prend AUCUNE
+```
+
+Un domaine est **réglable**, la liste est **dure**. En faire un domaine ne
+déplace aucune paire *le jour même* — **il rend déplaçable par un réglage ce
+qui ne l'était pas**, et un banc figeant la matrice *standard* resterait vert
+pendant ce changement-là.
+
+**3. Et le profil retirable serait exactement celui pour qui la liste
+existe.** `unentziehbar` = `DARF_RECHTE_AENDERN ∩ standard` =
+`master·chefin·teamleiter`. **La Verwaltung n'en est pas** — or c'est elle
+que **S35** envoie basculer le régime à 20 h 50, et c'est le mur que la
+réparation du **04.09** a abattu (rouge ③). Domaine, **un Teamleiter seul le
+relève** par un réglage de Stammdaten, sans toucher une ligne de code.
+
+**La 2ᵉ branche d'O1 était déjà satisfaite** avant ce travail : le
+commentaire au-dessus de `DOKUMENTREGEL_ROLLEN` dit déjà pourquoi ce n'est
+pas `DARF_RECHTE_AENDERN` et nomme S35. Ce qui manquait était la **preuve**.
+
+**Livré — le gel, la moitié qui tient :**
+`src/lib/__tests__/sim5-dokumentregel-die-matrix-eingefroren.test.js`, **8/8**,
+**780 paires** (765 = 51 portes × 15 profils, table **littérale** non
+recalculée, comparées **paire à paire** ; + 15 du régime documentaire, les 4
+dedans **et les 11 dehors nommés**). Deux mutations le prouvent, puis
+`roles.js` restauré (`git status` vide) :
+
+* le remplacement **interdit** → **4 clauses rouges**, profil perdu nommé :
+  `- "verwaltung"` ;
+* **une** paire déplacée dans les 765 → `audit_mappe × lohn : NON→OUI`.
+
+**Point fixe :** Gate Sweep lancé, `gate-sweep.json` **inchangé** ;
+kontrollen **3234 gestes / 0 faute / 0 fichier réécrit**.
+
+**À trancher, et pas par un lot** — (1) garder la liste, gelée et prouvée,
+*aucun droit ne bouge* (c'est ce qui est livré) ; (2) créer un **52ᵉ domaine**
+aux mêmes quatre profils, identiques le premier jour mais **surchargeables
+ensuite** ; (3) pointer un domaine existant — **exclu par la mesure**.
+
+**`lot B : DOKUMENTREGEL rendu 714015ad9`** · branche
+`sim5/korrektur-dokumentregel`, base `a751e1457` (train 3) · détail dans
+`fix/DOKUMENTREGEL-LA-LISTE-NE-SE-REMPLACE-PAS.md`.
