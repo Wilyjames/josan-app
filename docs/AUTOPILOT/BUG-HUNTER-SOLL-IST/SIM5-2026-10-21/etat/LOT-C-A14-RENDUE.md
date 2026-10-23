@@ -453,3 +453,39 @@ cette branche. Question close.
 
 Ma question sur l'écrivain de `src/diagnose/gate-sweep.json` tombe avec elle :
 c'est la passe unique du train qui l'écrit.
+
+### Ma faute dans la fiche dispoSenden : le drôle à la place du profil (23.10)
+
+La coordination a relevé que la chaîne s'arrêtait sur **1 faute de schéma** :
+ma cloche portait `{"profil":"chefin", ...}`. Vérifié à la source, et c'est
+exact — c'est ma faute :
+
+- `scripts/v10/lauf4/geste-schema.mjs:57` : `PROFILE` contient `"gf"`, jamais
+  `"chefin"` ;
+- `scripts/v10/lauf4/kontrollen.mjs:193` le dit mot pour mot :
+  `profilVon = (d) => (d === "chefin" ? "gf" : d)`.
+
+J'ai écrit le **drôle** là où le schéma veut le **profil**. Le canal de cloche,
+lui, reste `dispo:chefin` : il se construit sur le drôle
+(`dispoKanal`, chat/logic.js:469-470), donc seul le `profil` était faux.
+
+Corrigé 1:1 sur la ligne (1999 lignes avant et après). Causalité mesurée dans
+les deux sens, sur un balayage frais :
+
+| | fautes de schéma |
+|---|---|
+| avec `profil:"chefin"` | **1** |
+| avec `profil:"gf"` | **0** (3233 gestes) |
+
+**Un détail de la relance ne se vérifie pas**, et je le note sans en faire une
+affaire : il était dit que « les dix autres cloches `dispo:chefin` portent
+`gf` ». Il n'y en a pas d'autres — la mienne est la SEULE cloche `dispo:chefin`
+de tout `kontrollen.mjs` (1 occurrence), et la seule clef `glocke` du fichier.
+Le fond était juste, le décompte non.
+
+**Et le correctif annoncé au train n'est pas visible** : `da7402aec` n'existe
+pas sur le dépôt distant après un `git fetch origin` complet, et
+`origin/sim5/train-3-compo` est toujours à `72cca5260`, qui porte encore
+`"profil":"chefin"`. Le train a donc toujours la faute au moment où j'écris.
+Ma branche la corrige ; si la coordination pousse le même changement 1:1, les
+deux fusionnent sans conflit.
