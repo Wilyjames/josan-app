@@ -200,8 +200,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
   const tuKorrigieren = async () => {
     const b = parseFloat(String(revBetrag).replace(",", "."));
     if (!(b >= 0)) { toast && toast(tt("Freigegebenen Betrag angeben"), "warn"); return; }
-    if (!clean(revGrund)) { toast && toast(tt("Grund ist Pflicht"), "warn"); return; }
-    if (!(await korrekturKonfirmierung({ a, b, revGrund, wer, schichtLabel, schwelleProzent }))) return;
+    if (!clean(revGrund)) { toast && toast(tt("Grund ist Pflicht"), "warn"); return; } if (!(await korrekturKonfirmierung({ a, b, revGrund, wer, schichtLabel, schwelleProzent }))) return; // RELECTURE LOT C : collee a la ligne existante, rien ne bouge
     setBusy(true);
     try {
       const r = await korrigieren({ anfrageId: a.id, betragNeu: b, grund: revGrund });

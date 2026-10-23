@@ -69,34 +69,34 @@ export function Rest({ z }) {
 }
 
 /** Lecture seule : le reglage vit desormais dans Einstellungen (NOUVEL
- *  ORDRE DE WILFRID 23.10, §0 bis -- « un endroit ou on met einstellen la
- *  tolerance »). Meme regle, meme cle de cache (VERBRAUCH_REGELN_QK) ;
+ *  ORDRE DE WILFRID 23.10, §0 bis -- « un endroit ou on met einstellen
+ *  la tolerance »). Meme regle, meme cle de cache (VERBRAUCH_REGELN_QK) ;
  *  ce bloc ne fait que LIRE et proposer le lien, jamais une seconde
  *  ecriture sur la meme valeur.
  *
- *  RELECTURE DU LOT A (23.10, fix/RELECTURE-TOLERANCE-KRAFTSTOFF.md) sur
- *  le premier commit de ce changement (bcdf94f76) -- deux fautes, toutes
- *  deux dans le texte lu a l'ecran, corrigees ici :
+ *  RELECTURE LOT A (fix/RELECTURE-TOLERANCE-KRAFTSTOFF.md) sur bcdf94f76 :
+ *  ② « Freigabe automatique » (texte au present) est devenue vraie depuis
+ *  1118f8284 (korrekturBrauchtHand) -- gardee, parce qu'elle l'est.
+ *  ③ la phrase vraie sur le Prüfassistenten du Lohn (verbrauchPruefPunkte,
+ *  LohnBereich.jsx/PruefassistentPanel), perdue en chemin, revient
+ *  ci-dessous, intacte, mot pour mot ; le className kfv-schwelle (base) aussi.
  *
- *  ② LA PHRASE AU PRESENT PROMETTAIT UN CODE PAS ENCORE LIVRE. Le premier
- *  texte de KraftstoffEinstellungen.jsx disait deja, au present, que la
- *  Freigabe automatique LIT cette regle -- alors qu'aucun code ne la
- *  lisait encore a ce moment du commit. Depuis (commit 1118f8284,
- *  korrekturBrauchtHand + LeitstandAnfragen.jsx#tuKorrigieren), c'est
- *  devenu vrai : la phrase reste donc au present, parce qu'elle l'est.
- *
- *  ③ ET UNE PHRASE VRAIE AVAIT ETE PERDUE EN CHEMIN. « Nichts wird
- *  gesperrt… hier und eine Zeile im Prüfassistenten des Lohns » disait
- *  une consequence REELLE (verbrauchPruefPunkte, verbrauchSchaetzung.js,
- *  lue par LohnBereich.jsx et son PruefassistentPanel) que ce bloc avait
- *  simplement arretee de dire. Elle revient ci-dessous, intacte, mot pour
- *  mot. */
+ *  ④ le scenario kfv-r3 cible encore l'ancien bouton -speichern : nomme,
+ *  hors de mon perimetre (scripts/v10/abdeckung-455/lot-h2-kraftstoff.mjs). */
 function ToleranzInfo({ regeln, onEinstellungenOeffnen }) {
   if (!regeln) return null;
   return (
-    <div className="fns" data-anker="kraftstoff.verbrauch-schwelle">
+    <div className="kfv-schwelle" data-anker="kraftstoff.verbrauch-schwelle">
       {tt("Alarmschwelle über der Wochenschätzung")}: {zahl(regeln.schwelleProzent)} %
       {regeln.gesetztVon ? ` (${tt("Zuletzt gesetzt von")} ${regeln.gesetztVon})` : ""}
+      {/* Le lien n'ouvre l'onglet Einstellungen que sur un CLIC : jamais un
+          saut automatique au montage, meme regle que le Treffpunkt
+          (« jamais impose en silence ») -- `onEinstellungenOeffnen` est
+          optionnel (null si l'appelant ne cable pas le changement d'onglet,
+          par exemple un rendu isole en test, ou KraftstoffEinstellungen.jsx
+          lui-meme, qui n'a pas besoin d'un lien vers sa propre page) et
+          le bouton disparait alors, plutot que d'appeler une fonction
+          absente. */}
       {onEinstellungenOeffnen && (
         <button type="button" className="linkbtn" style={{ marginLeft: 8 }}
           onClick={onEinstellungenOeffnen}>→ {tt("Einstellungen")}</button>
