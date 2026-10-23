@@ -4212,6 +4212,28 @@ Preuve complète : `evidence/chap14-creneau6/` (RESULTATS M05),
 `etat/TRAIN-material.json#creneau_8_02h20_apres_pose_faite_train2_M05_PASS`,
 branche `sim5/kap-14-material`. Créneau rendu.
 
+## 23.10, 02 h 25 UTC (réel) — S1-ma : scripts train 3 prêts (SANS CONNEXION, `node --check` seulement)
+
+Sur demande du coordinateur (relais 02 h 24) : deux scripts écrits pour le train 3, aucune connexion tentée (train 3 toujours pas posé à cette heure), chaque script vérifié par `node --check` SEULEMENT (règle de la maison) — jamais réexécuté, jamais lancé avec `--help`/un argument inconnu.
+
+**Lecture de code faite avant d'écrire une ligne** (push.js, PushOptIn.jsx, repository.js, supabase/functions/notify/index.ts, public/sw.js) : un « push d'essai » n'est PAS un appel à l'Edge Function `notify` (qui écrit la table `notifications`/la cloche d'équipe) — c'est `pushProbeSenden()` → RPC `push_probe_anfordern`, livré par `push-dispatch` via le VRAI protocole Web Push, affiché par le Service Worker (`showNotification`). La preuve la plus directe qu'« un push arrive » est donc `reg.getNotifications()` côté page (titre + corps RÉELLEMENT affichés), pas une lecture de la cloche in-app. « Accepter l'invite » en headless = `context.grantPermissions(["notifications"], …)`, MÊME mécanisme déjà établi dans cette campagne pour la caméra (`scripts/v10/lauf4/ecran/spielen.mjs:637`) — pas une invention, pas la porte de connexion (aucune authentification contournée).
+
+**Trois fichiers, poussés sur `sim5/kap-ma`** :
+- `scripts/sim5/push-essai-aides.mjs` — aides PARTAGÉES (éviter la double écriture de la même mécanique) : `accorderNotifPermission`, `lireEtatPush`, `activerPushSiBesoin`, `envoyerTestEtLireRecu` (ce dernier lit le texte reçu, le tronque à 160 caractères comme demandé, et ferme la notification lue pour ne pas fausser l'essai suivant sur le même état).
+- `scripts/sim5/train3-notify-push-essai.mjs <BUILD_ATTENDU> [compte=p-sim5-m01]` — le mandat « notify » : build_servi vérifié d'abord (BLOCKED_ENV immédiat si non conforme, AUCUNE autre étape), permission, activation (sujet = le compte connecté lui-même, déjà l'un des 5 — règle §0 bis satisfaite par construction), test, lecture du texte reçu.
+- `scripts/sim5/train3-A19-mobile-push.mjs <BUILD_ATTENDU> [compte=p-sim5-m02]` — A19 complet : `largeur375()` (émulation mobile, convention DÉJÀ établie de cette campagne, réutilisée telle quelle — pas un nouveau choix) PUIS la même chaîne, avec une preuve d'enregistrement serveur basée sur l'ÉCRITURE RÉSEAU réelle (statut 200/201 vers un chemin « push »), jamais seulement le chip « aktiv » affiché.
+
+**BUILD_ATTENDU est un PARAMÈTRE (argv[1]), jamais codé en dur** : le nom exact du bundle du train 3 n'est pas encore connu (train 3 pas posé). À l'annonce « POSE FAITE » (train 3, staging), lire le nom du bundle dans `CONSIGNES-SIM5.md`/`COORDINATION.md` et le passer en argument — pas de valeur devinée.
+
+**Pourquoi A4, 554① et S021 étaient INCONCLUANTS au tour 2 (21 h 29 UTC), et quel Einsatz les conclurait** : les trois partagent la MÊME cause racine, déjà posée par S1-planung côté Dispo (« BLOQUE_SANS_INVENTION ») et reconfirmée côté MA — **aucun MA n'est nommé (gemeldet) sur aucune Schicht de la semaine réelle courante KW43 (19.10-25.10.26)** pour M01 ni M03. Sans Schicht, l'écran Plan du MA dit « Diese Woche hast du keine Einsätze » et ferme toute lecture en aval :
+- **A4** (SAP-Nr./Share-ID) lit les champs `sap_nr`/`share_id` du JOUR d'une Baustelle (`kasten-sap`/`kasten-shareid`, App.jsx l.10307-10312) — SANS Schicht nommée sur ce jour, le MA ne voit tout simplement AUCUNE carte de Schicht où ces champs pourraient apparaître.
+- **554①** (statut/unité du matériel) : `materialText()`/`ma-schicht-material` (planNachricht.js/MaSchichtInfo.jsx) ne s'affichent que DANS la carte d'une Schicht — même obstacle, en amont.
+- **S021** (PSA & Kleidung) : l'accordéon ne se rend QUE si une mission existe cette semaine avec une Funktion exigeant du PSA (`psaFuer`) — pas de mission, pas d'accordéon, confirmé à l'écran sur M01 et M03.
+
+**L'Einsatz qu'il faudrait, précisément** (pour que les trois se concluent d'un seul coup, pas trois mesures séparées) : une Schicht nommant un des 5 sujets de jeu (Alice/Benoit/Cem/Daria Muster, Elena Beispiel), **PAS sur KW43** mais sur **KW45** (ou toute semaine hors du mois clos) — **KW43 tombe en octobre (19.10-25.10.26), mois clos par la règle de la maison** (« ne jamais opérer en octobre ») : créer une Schicht nommée sur KW43 pour en faire la preuve violerait cette règle elle-même, ce qui explique aussi, en creux, pourquoi personne n'a joué ce geste sur la semaine réelle courante. KW45 (où les Baustelles D-G existent déjà, S1-planung) convient. Cette Schicht doit porter, sur son jour : (a) `sap_nr`/`share_id` non vides (A4) ; (b) au moins une ligne de Material rattachée à cette Baustelle/ce jour (554①) ; (c) une Funktion/Zweitfunktion dont `psaFuer()` rend une liste non vide (S021). **Ce geste est HORS de mon périmètre d'écriture** (mes 5 comptes MA n'ont aucun droit de planification) — il revient à S1-planung (ou à qui tient le droit d'affectation) de nommer un de mes 5 sujets sur une telle Schicht KW45 ; dès que c'est fait, je rejoue `creneau-s1ma-tour2-A4-554-S012-S018-S021.mjs` (déjà prêt, inchangé) sur le compte concerné pour conclure les trois à l'écran.
+
+Aucune connexion tentée cette passe. **S1-ma : scripts train 3 prêts.**
+
 ## 23.10, 02h42 UTC — Lohn : correction après le banc du lot A — A17 TRANCHÉ, mécanisme corrigé
 
 Le lot A a tranché A17 **au banc** (commit `cb26cd470` + entrée ROUTAGE.jsonl
@@ -4309,6 +4331,35 @@ jamais le gain en ms réel — celui-là reste au staging, nommé par la
 coordination. Prête à recevoir la première requête.
 
 **23.10, 04 h 52 (reel) — (5) Doppelbelegung : COMPLET au train 3, verifie porte par porte par la coordination principale ; (15) la requete lente du staging est le Verlauf.** (5) Dans a751e1457, toutes les portes qui ecrivent un nom passent par `setP`, ou `doppelteZeileInSchicht` (App.jsx:22426, O1) refuse avec motif : saisie (9681, 9691), Übernehmen (11347), vorschlagAnwenden (8039), einplanen (7994) ; l import Excel (dispoSchreiben 2865) n ecrit que des champs annexes. Banc sim5-doppelbelegung 27/27. Rien a construire ; reste accepte : `plan_woche_schreiben` n inspecte pas le blob (pas de garde serveur sur un chemin chaud). Preuve d ecran apres la pose du train 3 (S1-planung). (15) Staging, pg_stat_statements (reset 19 h 53 UTC) : une seule requete de l app > 100 ms : `select key,value from app_state where key like $1` (213 appels, 274 ms moy, 737 max, 58 s cumulees) = `sGetPraefix` (storage.js:498 → supabase.js getPraefix) appele par verlauf.js (tranches `state:eventlog_archiv_tag_` et `state:eventlog_tag_`, valeurs necessaires) et demo/global.js (cles seules). app_state : 1 085 lignes, 34 Mo, valeur moyenne 24 ko, max 7,9 Mo (backup:admin_reset) ; seul index : la cle primaire, inutile a LIKE sous la collation par defaut. Correctifs : index text_pattern_ops (Essai cloud, migration ecrite, concurrently, terminal de Wilfrid) ET verlauf.js qui ne relit que la plage de jours affichee (cles bornees gte/lte) au lieu de toutes les tranches (preneur a nommer, §9). `pg_timezone_names` (37 appels) : tableau de bord Supabase, pas l app. Avertissement de provenance du lot A (3c627ae95, « Istzeit manquante, salaire calcule sur le plan ») : tenu hors du train 3 jusqu au mot de Wilfrid sur la doctrine.
+
+## 23.10, 02 h 55 UTC (réel) — S1-ma : script Durchführung/Zeiterfassung prêt (SANS CONNEXION, veille du tour)
+
+Sur le créneau décidé par la principale (relais 02 h 49, juste après Lohn) : « avec p-sim5-m01, dans la Durchführung, saisis début/fin/pause d'une Schicht qu'elle a au plan ». **Aucune connexion tentée** — la dernière ligne du mandat (« ne te connecte pas avant que je t'ouvre le tour ») est lue comme prioritaire sur « repère sur le staging, en lecture » : le repérage se jouera DANS le script, à l'ouverture du tour, pas par une connexion séparée avant.
+
+**Lecture de code faite d'abord (jamais deviné à l'écran), trois obstacles identifiés — à CONFIRMER à l'écran, pas conclus ici** :
+1. **Aucun écran générique de self-saisie.** `MaStunden` (tab « stunden », App.jsx:21283-21382, lu en entier) est un RAPPORT en lecture seule. Le seul point d'entrée Mitarbeiter vers `<Zeiterfassung sicht="sakra">` est `[data-anker="ma-sakra-zeit"]` (App.jsx:20859), conditionné par `sakraHeute` (App.jsx:20709-20720) : il faut que le sujet soit désigné Sakra **sur une Schicht dont le jour est EXACTEMENT aujourd'hui** — pas « une Schicht au plan » en général, future ou passée.
+2. **Mois clos, en conséquence de (1).** « Aujourd'hui » est par construction la date réelle du jour où le geste serait joué — et nous sommes le 23.10.2026 (octobre, mois clos par la règle de la maison). Même si le sujet était Sakra aujourd'hui, le script REFUSE lui-même le geste d'écriture ce mois-ci (vérifié à l'heure réelle d'exécution, pas mis en cache) — une capture en lecture seule serait prise, aucun champ touché.
+3. **Aucun champ « pause » n'existe, même dans la vue sakra.** `src/modules/zeitbefund/components/Zeiterfassung.jsx` : la ligne Ist n'expose que `ze-ist-von`/`ze-ist-bis` (l.1074-1079) ; `istSetzen(z,von,bis)` (l.346-353) envoie TOUJOURS `pause: z.ist ? z.ist.pause : null` — jamais une valeur saisie. Grep négatif confirmé sur tout le fichier : aucun `data-anker` ni input contenant « pause ». Donc « saisir la pause » serait structurellement impossible même si (1) et (2) étaient levés — **candidat de BLANC indépendant des deux autres**, à confirmer à l'écran (le script le vérifie explicitement par sélecteur, ne conclut rien sur la seule lecture).
+
+**Script écrit, vérifié `node --check` seulement** : `scripts/sim5/creneau-s1ma-durchfuehrung-zeiterfassung.mjs <BUILD_ATTENDU> [compte=p-sim5-m01]`. À l'ouverture du tour, il fait UNE SEULE reconnaissance (Heute/Plan : `ma-plan-naechste` pour une Schicht à venir toutes semaines confondues, `ma-sakra-zeit` pour la carte du jour), puis :
+- aucune Schicht du tout → le dit tel quel (« S1-planung doit en planifier une »), aucune écriture ;
+- une Schicht existe mais pas aujourd'hui/pas Sakra → BLANC nommé, aucune écriture (le geste n'existe pas pour cette Schicht) ;
+- carte Sakra présente mais mois clos → geste refusé PAR MOI-MÊME (pas par l'app), capture lecture seule ;
+- les trois obstacles levés → joue réellement von/bis (`ze-ist-von`/`ze-ist-bis` + `ze-ist-speichern`), cherche explicitement un champ pause, et nomme le résultat sans inventer.
+
+**Aucune connexion cette passe.** J'attends l'ouverture explicite du tour par la coordination avant de lancer ce script — pas avant.
+
+## 23.10, 02 h 58 UTC (réel) — S1-ma : créneau rendu (Zeiterfassung/Durchführung, p-sim5-m01)
+
+Créneau ouvert après « Lohn : créneau rendu (live) » (`a5b6a0053`, vérifié directement avant la connexion). UNE SEULE connexion (`p-sim5-m01`, 02 h 58:28-02 h 58:39 UTC réel). `build_servi` = `index-6_SYAMZ3.js`, CONFORME (train 2, posé en production).
+
+**Résultat : AUCUNE SCHICHT TROUVÉE pour Alice Muster** — ni dans `[data-anker="ma-plan-naechste"]` (qui lit `nextShifts()`, TOUTES les semaines chargées confondues, pas seulement la semaine affichée), ni de carte `[data-anker="ma-sakra-zeit"]` du jour. Capture `evidence/CRENEAU-S1MA-DURCHFUEHRUNG-p-sim5-m01/heute-reconnaissance.png` (écran propre, aucune liste de tiers). **Je le dis tel quel, comme demandé : S1-planung doit en planifier une pour qu'un Zeitbefund puisse naître du geste.** Aucune écriture tentée (le mandat le prévoyait explicitement dans ce cas) — ni heures, ni pause, ni jour choisi au hasard.
+
+**Note gardée pour la prochaine fois qu'une Schicht existera** (lecture de code faite ce tour, §0 bis ci-dessus, 02h55 UTC) : même avec une Schicht au plan, le SEUL chemin d'écran self-saisie côté Mitarbeiter (`ma-sakra-zeit`/`sicht=sakra`) exige le rôle Sakra **et** que le jour de la Schicht soit EXACTEMENT la date réelle du jour joué — jamais une Schicht future en général. Et le champ « pause » n'existe structurellement nulle part dans `Zeiterfassung.jsx` (seulement von/bis) : même la prochaine fois, « saisir la pause » restera probablement un geste absent à l'écran — à confirmer ce jour-là, pas supposé aujourd'hui puisque la carte ne s'est pas montée du tout cette passe.
+
+Déconnexion écrite, contexte fermé, aucun navigateur résiduel. Preuve complète : `evidence/CRENEAU-S1MA-DURCHFUEHRUNG-p-sim5-m01/mesure-2026-10-23T02-58-39-991Z.json`, branche `sim5/kap-ma`.
+
+**S1-ma : créneau rendu.**
 
 ## 23.10, 02h58 UTC — Lohn : deux scripts préparés (ÜZ + doctrine Istzeit fehlt), aucune connexion, en veille
 
@@ -4497,6 +4548,20 @@ jour-par-jour à corriger ici, donc rien à router à son sujet.
 **Verdict : 0 chemin, parmi les cinq nommés, n'ignore réellement la
 règle** — quatre la consultent correctement, le cinquième n'a pas la
 forme de défaut recherchée.
+
+## 23.10, 03 h 40 UTC (réel) — S1-ma : script avis Schulung prêt (SANS CONNEXION, préparation train 4)
+
+Mandat : lire, à la pose du train 4, l'avis de Schulung reçu par Daria Muster (p-sim5-m04) — dans l'app et en push, date/lieu/intitulé dans sa langue, pour l'inscription/modification/annulation. Aucune connexion tentée (préparation seule, `node --check` uniquement).
+
+**Lecture de code faite d'abord — DEUX OBSTACLES IDENTIFIÉS, à confirmer à l'écran, pas conclus ici** :
+1. **Aucun champ « lieu » n'existe nulle part dans la chaîne.** Le formulaire de création d'une Schulung (`VerwaltungBereich.jsx` l.1569) : `{ mitarbeiterId, thema, von, bis, stundenProTag, kosten, baustelle, bezahlt, notiz }` — aucun `ort`. L'avis envoyé (`schulungAngekuendigtNotif`, `notifications/ereignisse.js` l.1908-1940) ne lit QUE `id, thema, von, bis, mitarbeiterId` — même absence, cohérente avec la source : ce n'est pas un oubli de l'avis seul, le lieu n'existe dans AUCUNE Schulung de la maison.
+2. **Aucun geste d'inscription/modification/annulation côté Mitarbeiter.** La Schulung est entièrement pilotée par la Verwaltung (créer/éditer/supprimer/restaurer). Le seul écran Mitarbeiter, « MEINE UNTERWEISUNGEN & SCHULUNGEN » (App.jsx l.21836-21851), est explicitement « nur zum Lesen (ArbSchG §12) » — un registre légal ex-post (ce qui a déjà été enseigné), pas un catalogue de formations à venir où s'inscrire. Aucun bouton Anmelden/Abmelden/Stornieren n'existe.
+
+**Ce qui marche probablement (à confirmer, pas supposé)** : l'avis « Schulung angelegt » (cloche `schale-glocke-panel`, `an: ma:<id>` ou `ma:*`) avec thema+date, poussé par la même chaîne déjà éprouvée (mon script `train3-notify-push-essai.mjs`).
+
+**Script écrit, vérifié `node --check` seulement** : `scripts/sim5/creneau-s1ma-train4-avis-schulung.mjs <BUILD_ATTENDU> [compte=p-sim5-m04]` — LECTURE SEULE de bout en bout (cloche, section Profil, `reg.getNotifications()` best-effort), aucun geste d'écriture. Si aucune Schulung n'existe pour M04, le script le dit tel quel — créer une telle Schulung n'est pas mon geste (hors de mon périmètre d'écriture, comme pour A4/554①/S021).
+
+Aucune connexion cette passe. **S1-ma : script avis Schulung prêt.** (Note en fusionnant : S1-bureau prépare, ci-dessous, le script qui CRÉERA réellement cette Schulung pour Daria Muster côté Verwaltung — mon script lira ce que le sien aura posé.)
 
 ## 23.10, 03 h 33 UTC (réel) — S1-bureau : script Schulung prêt (clause 72)
 
