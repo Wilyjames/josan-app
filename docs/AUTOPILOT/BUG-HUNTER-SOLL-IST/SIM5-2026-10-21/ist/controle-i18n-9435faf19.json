@@ -1,0 +1,40 @@
+{
+  "mandat": "Demande directe coordinateur cloud (23.10 05h08 UTC reel) : controle MECANIQUE (pas la langue, reservee a un humain) des traductions O4 ajoutees par le commit 9435faf19 -- chaque cle neuve presente dans les 5 langues, memes {placeholders}, aucun doublon, aucune valeur restee en allemand. Lecture seule, aucune connexion.",
+  "commit_lu": "9435faf19 (sim5/korrektur-o4, pas encore fusionne sur sim5/kampagne a ce fetch) -- X05 : traduction du refus de paie 'Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.' (App.jsx:2441 via schreibFehlerText, lib/lohnsaetze.js:593).",
+  "fichier_modifie": "src/i18n.js SEUL (+63/-0 lignes), apres la derniere ligne du fichier (ligne 3419+), aucune ligne d'autrui touchee -- conforme au perimetre ecrit (PERIMETRES-SIM5.md:115-118).",
+
+  "une_seule_cle_ajoutee": "const O4_STAMM_REFUS = \"Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.\" -- l'allemand EST la cle elle-meme (le mecanisme tt() du house cherche par le texte allemand), pas une 6e langue a traduire. Les 5 langues CIBLES (hors allemand) sont fr/en/tr/pl/ro, confirme par LOCALES=de/fr/en/tr/pl/ro (src/i18n.js:3295).",
+
+  "verification_1_presente_dans_les_5_langues": {
+    "methode": "lecture directe des 5 lignes Object.assign(I18N.<lang>, { [O4_STAMM_REFUS]: ... })",
+    "constat": "EXACTEMENT 5 assignations, une par langue cible (fr, en, tr, pl, ro), toutes presentes, aucune manquante.",
+    "ecart": 0
+  },
+  "verification_2_memes_placeholders": {
+    "methode": "recherche de motifs {xxx} dans la cle allemande ET dans les 5 traductions.",
+    "constat": "AUCUN placeholder dans la cle allemande, AUCUN dans aucune des 5 traductions -- coherent (0 partout, rien a faire correspondre).",
+    "ecart": 0
+  },
+  "verification_3_aucun_doublon": {
+    "methode": "git show 9435faf19:src/i18n.js | grep -c (la cle exacte, entre guillemets suivie de ':') ET grep -c sur src/i18n.auto.js au meme commit.",
+    "constat": "0 autre occurrence de cette cle comme entree de dictionnaire nulle part dans src/i18n.js (hors le commentaire explicatif et cette unique definition) ni dans src/i18n.auto.js -- aucun doublon, aucune ecriture qui en efface une autre silencieusement.",
+    "ecart": 0
+  },
+  "verification_4_aucune_valeur_restee_en_allemand": {
+    "methode": "comparaison textuelle de chacune des 5 valeurs traduites contre la cle allemande source.",
+    "constat": [
+      "fr : 'Taux horaires non enregistrés — données de base laissées inchangées.' -- francais, distinct de l'allemand.",
+      "en : 'Wage rates not saved — master data left unchanged.' -- anglais, distinct.",
+      "tr : 'Ücret tarifeleri kaydedilmedi — ana veriler değişmedi.' -- turc, distinct.",
+      "pl : 'Stawki płac nie zostały zapisane — dane podstawowe bez zmian.' -- polonais, distinct.",
+      "ro : 'Tarifele salariale nu au fost salvate — datele de bază neschimbate.' -- roumain, distinct."
+    ],
+    "ecart": 0
+  },
+
+  "note_hors_mandat_non_jugee": "Le commit lui-meme signale (honnetement, dans son propre message) que turc/polonais/roumain sont 'poses SANS LOCUTEUR' et se declare DOUTEUX sur la justesse linguistique -- CE N'EST PAS ce que ce controle verifie (explicitement exclu par le mandat : 'PAS la langue, reservee a un humain'). Ce controle ne porte QUE sur la mecanique (presence/structure/absence de doublon/absence de residu allemand), toutes verifiees sans ecart.",
+
+  "verdict": "0 ECARTS MECANIQUES trouves sur les 4 points demandes.",
+  "horodatage_utc_reel": "2026-10-23T05:15:00Z",
+  "connexion": "AUCUNE -- lecture de code seule (git show sur sim5/korrektur-o4), conforme a la demande."
+}
