@@ -4048,3 +4048,35 @@ résiduel.
 **Sondes apres pose (lecture) :** staging et production servent `index-6_SYAMZ3.js`, 2 045 881 octets, md5 05689dad3178 = build local de cc61e6dc6, CONFORMES tous deux ; sante production auth/rest/db/realtime ACTIVE_HEALTHY ; 2,7 commit/s, 0 rollback/s ; 12 connexions, 0 requete longue. Les deux mondes servent le meme build, posees depuis c2d14e203 → 9fc703d83 → cc61e6dc6.
 
 **Ce que le train 2 met en ligne :** les trois droits de Wilfrid (QM lit Urlaub ; QM → Tankanfragen encore sans la file, O1 train 3 ; Einsatzleiter lit Stammdaten, ecriture refusee, motif muet → O1), le Wochenplan qui ne perd plus une saisie sans un mot, le retour deja decide dit a l Einsatzleitung (banc), les ecritures muettes qui ne tiennent plus leur cle, l ecriture de semaine allegee (plan_woche en une requete, 1 984 ms a l ecran du staging), la serrure reseau des bancs, les artefacts LAUF 4 au niveau des droits. **Restes connus, routes :** refus muet des Stammdaten (O1), file Tank du QM (O1, train 3), RES-MUET a exercer a l ecran (S1-planung, au prochain creneau), ÜZ sans instance (Lohn cree une journee > 8 h), A17 Lohnkosten a 0,00 € sur le staging (Lohn rapproche ; zero reel = bloquant pour le train 3). Les lignes de mesure rejouent leurs chapitres sur la tete posee ; recharger une fois (Service Worker, 4 min).
+
+## 23.10, 02 h 27 UTC (réel) — QM : preuve train 3 prête
+
+Script préparé hors connexion, `syntax-checké` (`node --check`) seulement,
+JAMAIS exécuté : `scripts/sim5/qm-train3-age-marquage.mjs`.
+
+**Lecture de code faite d'abord (origin/sim5/korrektur-o6, commit
+`a978351dc`)** : le train 3 livre la LOGIQUE pure de l'âge de réponse
+(`antwortLage`, `src/lib/antwortzeit.js`) et son dépôt
+(`nachfassenRepository.js`), mais **AUCUN bouton ni ancre d'écran** — 0
+appel de `nachfassenRepository.nachfassen` hors bancs à cette lecture.
+L'ancre (probablement `qm.nachfassen`, vocabulaire de l'écran
+QmUebersicht) « se pose AVEC le bouton qui la portera », prévu au
+**TRAIN 4 (O1)**, pas au train 3. Donc : une absence d'indicateur
+d'âge/Nachfassen visible sur `/qmcockpit` après la pose du train 3 est
+**L'ÉTAT ATTENDU, PAS un écart** — le script le traite ainsi plutôt que
+de le lever comme un blanc.
+
+**Ce que le script fait, une fois lancé (une seule connexion, `BUILD_ATTENDU`
+en paramètre obligatoire)** : reload unique (garde SW) ; `build_servi`
+exact, arrêt propre sinon ; sonde par mots-clés/ancres candidats
+(`antwortLage`, `ANTWORT_STUFEN`, `nachfassen`, `qm.nachfassen`,
+`qmcockpit.nachfassen`) sur `/qmcockpit`, `/antr`, `/fuel` ; **AUCUNE
+capture plein écran d'une liste de personnes** — sur `/antr`, seule la
+ligne d'UN sujet du jeu (Alice/Benoit/Cem/Daria Muster, Elena Beispiel),
+par locator borné, est capturée si trouvée ; `/qmcockpit` et `/fuel`
+restent sûrs en plein écran (déjà vérifié sans donnée nominative au
+créneau 11).
+
+Poussé sur `sim5/kap-21-qm`. Je ne me connecte pas tant que « STAGING
+POSÉ » pour le train 3 n'est pas écrit ici, et j'attends mon tour dans
+le relais.
