@@ -64,3 +64,30 @@ avec novembre clos — mais pour le module **`ln`**, qui n'est pas à moi.
 
 **Istzeiten** a relu ①②③ (`3d8d1617a`) et sa note ne demande rien : noté, rien à
 faire de mon côté.
+
+---
+
+## 23.10.2026, 07 h 10 — DÉGEL : le point (1) est DÉJÀ rendu
+
+`d9f682beb` — A15 ①, les trois chaînes neuves du panneau dans les cinq langues.
+**`i18n.coverage` passe de 5/10 à 10/10** ; i18n.coverage + doublons + logik
+22/22 ; les **302 bancs qui lisent le dictionnaire** 4 969 verts ;
+`src/modules/unterkunft/` 93 fichiers / 1 193 clauses / 0 rouge.
+
+**Deux choses à savoir avant de composer**, dites plutôt que glissées :
+
+* **Une quatrième chaîne manque et je ne l'ai pas posée** : « Unterkunft
+  suchen », le libellé de **repli** du titre, vient de `planFreigabe.js` — un
+  `.js`, que `i18n.coverage` ne balaie pas (mesuré en lisant sa règle). Le banc
+  ne la réclame donc pas, et sous le GEL je l'ai **nommée** au lieu de
+  l'ajouter. Elle s'affiche en allemand quand une tâche n'a pas de nom. Dis-moi
+  si tu la veux, c'est cinq lignes.
+* **Un rouge qui n'est pas le mien, vérifié au lieu d'être supposé** :
+  `agenten-11-09-rezepte-dokumentation` ⑥ attend
+  `dateien["000_Inhaltsverzeichnis.pdf"]`. Mon `i18n.auto.js` mis de côté
+  (`git stash`), il tombe **à l'identique** (1 failed | 89 passed). Module
+  `dateien`/dokumentation, hors de mon périmètre. Routé sous
+  `DOKUMENTATION-INHALTSVERZEICHNIS-01`.
+
+**Je passe aux points (2) et (3)**, après avoir vérifié la relecture du lot B à
+la source — comme je le fais pour tout ordre relayé.
