@@ -121,9 +121,13 @@ describe("KETTE · le texte REEL de la garde, lu par la recette", () => {
     // standard amputee d une surcharge des Stammdaten. La recette lit ce
     // texte, donc elle ne peut pas trancher — et elle ne le pretend plus.
     const TOR = readFileSync(new URL("../lib/torwache.js", import.meta.url), "utf8");
-    const bau = TOR.slice(TOR.indexOf("const text = `"), TOR.indexOf("nicht schreiben`"));
+    // 23.10.2026 — pas de la coordination (03 h 07, trouvaille O1) : le motif se
+    // traduit sur son GABARIT (tt + {rolle}/{bereich}, torwache.js:80-81), les
+    // morceaux posés après. L'intention de la clause ne change pas : le texte se
+    // bâtit du libellé du rôle et du domaine, et de RIEN d'autre.
+    const bau = TOR.slice(TOR.indexOf("const text = tt("), TOR.indexOf("try { zugriffVerweigert"));
     expect(bau, "le texte se lit a la source").toMatch(/DROLE_LABEL\[drole\]/);
-    expect(bau).toMatch(/\$\{label\}/);
+    expect(bau).toMatch(/"\{bereich\}", label\)/);
     expect(bau, "rien de l origine de la liste").not.toMatch(/schreibRechte|surcharge|standard|aktuell/i);
   });
 

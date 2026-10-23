@@ -25,6 +25,8 @@
 //   · pour tous, TOUJOURS : la ligne du véhicule, soulignée (le jeton lilas
 //     de la voiture, celui de « 🚗 Fahrzeug · Start » au-dessus des cartes) ;
 //   · pour tous : le matériel planifié de CE jour sur CETTE Baustelle ;
+//   · pour tous (A4, Wilfrid 23.10 04 h 43) : la SAP-Nummer et la Share-ID
+//     du jour, deux lignes nommées, « — » quand le plan ne les porte pas ;
 //   · pour Sakra, SAS et BÜP seulement : Einweisung, Betra, SiPla,
 //     Unterlagen, les consignes et les remarques du Kasten.
 //  Aucune phrase neuve : chaque libellé est déjà au dictionnaire des cinq
@@ -41,6 +43,11 @@ export default function MaSchichtInfo({ m, tt = (x) => x }) {
   return (<>
     {m.addr ? <div className="mc-line" data-anker="ma-schicht-adresse">🗺 {tt("Adresse")}: <b>{m.addr}</b></div> : null}
     {m.artDerArbeit ? <div className="mc-line">🛠 {tt("Art der Arbeit")}: {m.artDerArbeit}</div> : null}
+    {/* A4 (Wilfrid 23.10, 04 h 43) : SAP-Nummer et Share-ID pour CHAQUE
+        Mitarbeiter, en lecture seule. Les lignes restent quand la valeur
+        manque : une valeur absente se dit « — », jamais inventée (F2). */}
+    <div className="mc-line" data-anker="ma-schicht-sap">🔢 {tt("SAP-Nr.")}: <b>{m.sap || "—"}</b></div>
+    <div className="mc-line" data-anker="ma-schicht-share">🔗 {tt("Share-ID")}: <b>{m.shareId || "—"}</b></div>
     {(m.kontakte || []).map((k, i) => (
       <div key={"k" + i} className="mc-line">📞 {tt(k.art)}: {kontaktText(k)}</div>))}
     {m.team.length > 0 ? (

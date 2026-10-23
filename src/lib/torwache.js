@@ -43,7 +43,7 @@
 //  exister et contenir l'appel) — une tolérance invérifiable est refusée.
 // ============================================================
 import { darfSchreiben, schreibRechteAktuell, DROLE_LABEL, SCHREIB_BEREICHE, istProfil } from "./roles.js";
-import { verlaufAkteur, zugriffVerweigert } from "./verlauf.js";
+import { verlaufAkteur, zugriffVerweigert } from "./verlauf.js"; import { tt } from "../i18n.js"; // (même ligne : les lignes 68-93 sont citées par LAUF-4, voir la note en fin de fichier)
 
 /** La garde d'un repository : rend le message de refus, ou `null`.
  *
@@ -77,8 +77,8 @@ export function torWache(bereich, { ohneWache = [], je = null } = {}) {
     if (!istProfil(drole)) return null;
     if (darfSchreiben(b, drole, schreibRechteAktuell())) return null;
     const label = (SCHREIB_BEREICHE[b] && SCHREIB_BEREICHE[b].label) || b;
-    const text = `Keine Berechtigung: Rolle „${DROLE_LABEL[drole] || drole}“`
-      + ` darf im Bereich „${label}“ nicht schreiben`;
+    const text = tt("Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben")
+      .replace("{rolle}", DROLE_LABEL[drole] || drole).replace("{bereich}", label);
     try { zugriffVerweigert({ domaene: b, porte, rolle: drole, grund: text }); }
     catch { /* une trace qui échoue ne change pas un refus */ }
     return text;
@@ -141,3 +141,16 @@ export function mitWache(repo, wache, { nurLesen = [] } = {}) {
   }
   return raus;
 }
+
+// ============================================================
+//  23.10.2026 — LE MOTIF SE TRADUIT SUR SON GABARIT (trouvaille d'O1,
+//  extension écrite du lot Istzeiten ; règle ③ de formulierung.js : « une
+//  phrase qui porte un nom n'est pas une clé »). Le CADRE passe par `tt()`
+//  comme clé de patron (`{rolle}`/`{bereich}`, i18n.auto.js ×5), les morceaux
+//  variables se posent APRÈS — en allemand, la clé EST le texte, donc le
+//  refus reste byte-identique à l'historique que la chaîne LAUF-4 cite mot
+//  pour mot (kontrollen.mjs:61, kontrollen.test.js fenêtre 77-83). L'import
+//  de `tt` partage la ligne 46 et ce commentaire vit en FIN de fichier pour
+//  ne décaler AUCUNE ligne citée (68, 77-81, 93).
+//  Banc : src/lib/__tests__/sim5-torwache-motif-uebersetzt.test.js.
+// ============================================================

@@ -265,6 +265,9 @@ export function schichtModell(e, { week, eins = [], name, sd, wi, hinweise, datu
     ...basis, ausfall: null, voll,
     funktion: e.funktion, zweitfunktion: e.zweitfunktion || "", uhrzeit: e.uhrzeit || "",
     kunde: nurVoll(e.kunde || ""), anr: nurVoll(e.anr || ""),
+    // A4 (Wilfrid 23.10, 04 h 43 / CONSIGNES:276) : « sur la fiche d'info de
+    // CHAQUE mitarbeiter » — donc sans `nurVoll`, le Helfer les lit aussi.
+    sap: e.sap || "", shareId: e.shareId || "",
     addr: nurVoll(blk.addr || ""),
     // n°64 : le texte du Treffpunkt d'un côté, le lien de l'autre — et une
     // seule fois. Avant : l'URL complète en clair PUIS la même URL encodée

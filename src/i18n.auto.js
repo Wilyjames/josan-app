@@ -13886,6 +13886,7 @@ export default {
     "Die automatische Freigabe geht nie über +100 % der Schätzung hinaus — auch bei einer höheren Toleranz, die nur für die Alarmschwelle gilt.": "La libération automatique ne dépasse jamais +100 % de l'estimation — même avec une tolérance plus élevée, qui ne vaut que pour l'alarme.",
     "Keine Schätzung — Freigabe von Hand": "Aucune estimation — libération manuelle",
     "Toleranz wird geladen — Freigabe von Hand": "Tolérance en cours de chargement — libération manuelle",
+    "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Pas d'autorisation : le rôle « {rolle} » ne peut pas écrire dans le domaine « {bereich} »",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27752,6 +27753,7 @@ export default {
     "Die automatische Freigabe geht nie über +100 % der Schätzung hinaus — auch bei einer höheren Toleranz, die nur für die Alarmschwelle gilt.": "Automatic release never exceeds +100% of the estimate — even with a higher tolerance, which only applies to the alert threshold.",
     "Keine Schätzung — Freigabe von Hand": "No estimate — manual release",
     "Toleranz wird geladen — Freigabe von Hand": "Tolerance loading — manual release",
+    "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "No permission: role “{rolle}” may not write in the “{bereich}” area",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41618,6 +41620,7 @@ export default {
     "Die automatische Freigabe geht nie über +100 % der Schätzung hinaus — auch bei einer höheren Toleranz, die nur für die Alarmschwelle gilt.": "Otomatik onay, tahminin +%100'ünü asla aşmaz — alarm eşiği için daha yüksek bir tolerans ayarlanmış olsa da.",
     "Keine Schätzung — Freigabe von Hand": "Tahmin yok — elle onay",
     "Toleranz wird geladen — Freigabe von Hand": "Tolerans yükleniyor — elle onay",
+    "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Yetki yok: „{rolle}“ rolü „{bereich}“ alanında yazamaz",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55490,6 +55493,7 @@ export default {
     "Die automatische Freigabe geht nie über +100 % der Schätzung hinaus — auch bei einer höheren Toleranz, die nur für die Alarmschwelle gilt.": "Automatyczne zatwierdzenie nigdy nie przekracza +100% szacunku — nawet przy wyższej tolerancji, która dotyczy tylko progu alarmowego.",
     "Keine Schätzung — Freigabe von Hand": "Brak szacunku — zatwierdzenie ręczne",
     "Toleranz wird geladen — Freigabe von Hand": "Tolerancja się wczytuje — zatwierdzenie ręczne",
+    "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Brak uprawnień: rola „{rolle}” nie może pisać w obszarze „{bereich}”",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -69357,5 +69361,6 @@ export default {
     "Die automatische Freigabe geht nie über +100 % der Schätzung hinaus — auch bei einer höheren Toleranz, die nur für die Alarmschwelle gilt.": "Eliberarea automată nu depăşeşte niciodată +100% din estimare — chiar și cu o toleranță mai mare, valabilă doar pentru pragul de alarmă.",
     "Keine Schätzung — Freigabe von Hand": "Fără estimare — eliberare manuală",
     "Toleranz wird geladen — Freigabe von Hand": "Toleranța se încarcă — eliberare manuală",
+    "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Fără permisiune: rolul „{rolle}” nu poate scrie în zona „{bereich}”",
   }
 };
