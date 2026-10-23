@@ -582,6 +582,16 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // le rend NOURRI, les deux bascules et les cinq langues :
       // modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.
       "schale/ZeitumstellungHinweis",
+      // 23.10.2026 · O6, A15 ② — le panneau des tâches « chercher le logement »
+      // du Unterkunft-Manager. `if (!liste.length) return null` : une section
+      // vide dirait « il y a du travail » là où il n'y en a pas, et la règle de
+      // l'écran voisin vaut ici (« `null` n'est pas `[]` »,
+      // UnterkunftEntscheidung.jsx l.236-238). Il est PUR : ses tâches arrivent
+      // en props, composées par le cockpit — le sac de ce banc ne porte pas
+      // `aufgaben`, donc il se tait ici PAR DESSEIN. Sa contrepartie le rend
+      // NOURRI (le nom en tête, le lieu, les nuits) :
+      // modules/unterkunft/__tests__/sim5-a15-la-tache-du-manager-se-voit-a-l-ecran.
+      "unterkunft/UnterkunftSucheAufgaben",
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,

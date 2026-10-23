@@ -66,3 +66,26 @@ export function SucheAufgabenTafel({ aufgaben = [] }) {
     </section>
   );
 }
+
+// ET LE PANNEAU EST AUSSI L'EXPORT PAR DÉFAUT DE SON FICHIER, parce que la
+// maison le demande et parce que c'est utile. `src/__tests__/audit-schirm-rendu`
+// prend TOUS les composants d'écran des modules, leur donne le monde VT2609 et
+// cherche quatre poisons à l'écran (« undefined », « [object Object] », « NaN »,
+// « Invalid Date »), les exceptions de rendu et les clés dupliquées. Un fichier
+// sans export par défaut doit figurer dans sa liste `SANS_DEFAUT` — c'est-à-dire
+// se faire DISPENSER de la mesure. Mon fichier n'en avait pas, et ce banc a
+// rougi : je préfère l'export à la dispense. Le même composant porte les deux
+// noms ; il n'y a pas deux composants, donc pas deux vérités.
+//
+// ET DEUX LEÇONS, DONT UNE SUR MON PROPRE FILET.
+//  (1) J'avais choisi mes bancs voisins en cherchant MES identifiants : aucun
+//      grep de ce genre ne trouve un banc qui balaie un DOSSIER. Un fichier
+//      NEUF dans un dossier surveillé demande qu'on joue l'inventaire du
+//      dossier, pas qu'on cherche son nom.
+//  (2) Ce commentaire-ci était d'abord un bloc, et il citait le motif de
+//      fichiers du banc — lequel contient la suite « étoile, barre oblique ».
+//      Elle FERME un bloc de commentaire : la fin de ma phrase est devenue du
+//      code et le fichier ne s'importait plus (« components is not defined »,
+//      l.72). Quatre clauses ont rougi, dont celles de deux écrans qui
+//      m'importent. Un commentaire de ligne ne peut pas se faire ça.
+export default SucheAufgabenTafel;
