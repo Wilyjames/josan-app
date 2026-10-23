@@ -13820,7 +13820,9 @@ export default {
     "Seit 96 Werkstunden ohne Antwort": "Sans réponse depuis 96 heures ouvrées",
     "Nachfassen (Erinnerung ohne Entscheidung)": "Relance (rappel sans décision)",
     "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel": "Pas d'autorisation — c'est l'administration qui décide de la règle de blocage",
-    "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.": "Taux horaires non enregistrés — données de base laissées inchangées."
+    "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.": "Taux horaires non enregistrés — données de base laissées inchangées.",
+    "QM hat nachgefasst": "Le QM a relancé",
+    "Einsatzfreigabe entfallen": "Validation de mission caduque"
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27621,7 +27623,9 @@ export default {
     "Seit 96 Werkstunden ohne Antwort": "No answer for 96 working hours",
     "Nachfassen (Erinnerung ohne Entscheidung)": "Follow-up (reminder without decision)",
     "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel": "No permission — the administration decides the blocking rule",
-    "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.": "Wage rates not saved — master data left unchanged."
+    "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.": "Wage rates not saved — master data left unchanged.",
+    "QM hat nachgefasst": "QM followed up",
+    "Einsatzfreigabe entfallen": "Assignment release lapsed"
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41422,7 +41426,9 @@ export default {
     "Seit 96 Werkstunden ohne Antwort": "96 iş saatinden beri yanıt yok",
     "Nachfassen (Erinnerung ohne Entscheidung)": "Hatırlatma (karar olmadan)",
     "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel": "Yetki yok — engelleme kuralına yönetim karar verir",
-    "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.": "Ücret tarifeleri kaydedilmedi — ana veriler değiştirilmeden bırakıldı."
+    "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.": "Ücret tarifeleri kaydedilmedi — ana veriler değiştirilmeden bırakıldı.",
+    "QM hat nachgefasst": "QM takip etti",
+    "Einsatzfreigabe entfallen": "Görev onayı geçersiz kaldı"
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55229,7 +55235,9 @@ export default {
     "Seit 96 Werkstunden ohne Antwort": "Bez odpowiedzi od 96 godzin roboczych",
     "Nachfassen (Erinnerung ohne Entscheidung)": "Ponaglenie (przypomnienie bez decyzji)",
     "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel": "Brak uprawnień — o regule blokowania decyduje administracja",
-    "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.": "Nie zapisano stawek płac — dane podstawowe pozostawiono bez zmian."
+    "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.": "Nie zapisano stawek płac — dane podstawowe pozostawiono bez zmian.",
+    "QM hat nachgefasst": "QM ponowił",
+    "Einsatzfreigabe entfallen": "Zwolnienie do misji wygasło"
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -69031,6 +69039,8 @@ export default {
     "Seit 96 Werkstunden ohne Antwort": "Fără răspuns de 96 de ore lucrătoare",
     "Nachfassen (Erinnerung ohne Entscheidung)": "Revenire (reamintire fără decizie)",
     "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel": "Fără permisiune — administrația decide regula de blocare",
-    "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.": "Tarifele salariale nu au fost salvate — datele de bază au rămas neschimbate."
+    "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.": "Tarifele salariale nu au fost salvate — datele de bază au rămas neschimbate.",
+    "QM hat nachgefasst": "QM a revenit",
+    "Einsatzfreigabe entfallen": "Aprobare de misiune caducă"
   }
 };

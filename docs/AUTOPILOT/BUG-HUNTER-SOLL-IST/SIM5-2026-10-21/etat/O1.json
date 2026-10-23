@@ -819,7 +819,7 @@
     "troisieme_fois": "Mon premier balayage portait sur head -20 des 47 branches et s arretait alphabetiquement JUSTE AVANT les korrektur-* — les seules lignes qui posent des cles. Il rendait « aucune branche » : fausse tranquillite. Troisieme liste tronquee de la nuit apres le head -5 (trois au lieu de onze) et le comptage a l oeil (sept au lieu de huit) ; la premiere des trois que j attrape AVANT de l annoncer.",
     "regle": "Un head dans une mesure est un resultat partiel, jamais un compte. Un balayage qui rend RIEN doit d abord demontrer qu il sait rendre QUELQUE CHOSE."
   },
-  "quand": "2026-10-23T04:42:00+02:00",
+  "quand": "2026-10-23T04:50:00+02:00",
   "gate_sweep": {
     "gruen": 4267,
     "rot": 0,
@@ -829,11 +829,13 @@
     "note": "invariant SUR LA BASE FUSIONNEE. Il etait 4206/0/3197/68 sur ma branche seule ; ohneTor ne bouge pas."
   },
   "i18n": {
-    "cles_par_langue": 13267,
-    "pose_cette_fois": 10,
+    "cles_par_langue": 13269,
+    "pose_ce_tour": 20,
     "phrases": [
       "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel",
-      "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen."
+      "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.",
+      "QM hat nachgefasst",
+      "Einsatzfreigabe entfallen"
     ],
     "ou": "en FIN de chacun des cinq blocs, blocs traites du DERNIER au PREMIER"
   },
@@ -869,8 +871,29 @@
   "mes_erreurs_corrigees_ce_tour": [
     "« le domaine nachfassen n existe pas » — FAUX sur le train : roles.js:1608, SCHREIB_BEREICHE.nachfassen → [master, chefin, qm]",
     "« qm_nachgefasst n a pas de libelle » — FAUX sur le train : aktionen.js:363. Rouge route a tort, RETIRE.",
-    "la cause des deux : j ai mesure la mauvaise BASE, pas mal mesure. Ma branche est contenue dans le train."
+    "la cause des deux : j ai mesure la mauvaise BASE, pas mal mesure. Ma branche est contenue dans le train.",
+    "ma RECETTE remise a O5 (ROUTAGE l.126) portait « le domaine nachfassen n existe pas et ne doit pas etre cree » : faux, 51 domaines sur le train et nachfassen en fait partie. Suivre ma recette aurait fait ecrire une seconde autorite — la faute n°97 que je pretendais eviter. Correction ecrite et adressee a O5."
   ],
   "pas_2": "reassigne a O6 (bouton Nachfassen, §9). Je ne pose que les cles i18n qu il nomme.",
-  "a4_sap_share": "toujours CLOS en attente de la preuve ecran (S1-bureau) ; la question du sap a la copie de semaine est chez Wilfrid et ne bloque que A4."
+  "a4_sap_share": "toujours CLOS en attente de la preuve ecran (S1-bureau) ; la question du sap a la copie de semaine est chez Wilfrid et ne bloque que A4.",
+  "rendu": "O1 : STAMM-REFUS-MUET rendu (e0704a0b3, pousse)",
+  "verlauf_muets": {
+    "codes_dans_AKTION_LABEL": 677,
+    "muets_avant": 2,
+    "muets_apres": 0,
+    "banc": "src/__tests__/sim5-verlauf-jede-aktion-spricht-fuenf-sprachen.test.js 4/4, CRAN et non gel",
+    "ne_pas_oublier": "la maison tenait deja la regle a 675/677 : rendue exigible, pas inventee"
+  },
+  "bouton_nachfassen": {
+    "statut": "BLOQUE SUR UNE DECISION, PAS SUR UNE MESURE",
+    "assigne_a_moi_par": "d595cd535 (Wilfrid, 23.10 04h00) — verifie moi-meme : ne touche QUE COORDINATION.md, PAS le tableau des perimetres",
+    "fichier": "src/modules/audit/components/QmUebersicht.jsx — PERIMETRES-SIM5.md:96 le donne a O5, et :177 dit que le tableau ne change pas",
+    "demande": "DEMANDE-EXTENSION-ECRITE-QMUEBERSICHT-01 (ROUTAGE.jsonl). Je n ouvre pas le fichier avant.",
+    "deja_fait": {
+      "coque": "RIEN a changer : App.jsx:5731 passe deja profil={drole}, mesure",
+      "autorite": "torWache(\"nachfassen\") -> SCHREIB_BEREICHE.nachfassen = master+chefin+qm (roles.js:1608). A LIRE.",
+      "ancre": "qm.nachfassen (41 ancres qm.* contre une seule qmcockpit.*, et celle-la est le montage dans ma coque)",
+      "i18n": "les deux muets du journal autour de cette file sont fermes ; le motif du refus sera pose des que son texte est arrete"
+    }
+  }
 }

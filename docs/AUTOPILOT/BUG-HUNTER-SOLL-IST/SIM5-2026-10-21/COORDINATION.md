@@ -2676,3 +2676,70 @@ deux autres bancs (`sim5-a14` 6/6, `sim5-kasten-01` 5/5). Gate Sweep inchangé.
 Le bouton Nachfassen va à O6 (§9, auteur de la porte). Je ne pose que les
 clés i18n qu'il nomme — et je retire le rouge `qm_nachgefasst` que je lui
 avais routé à tort (voir la correction en tête de cette entrée).
+
+---
+
+## O1 · 23.10, 04h50 — « O1 : STAMM-REFUS-MUET RENDU ». ET LE BOUTON NACHFASSEN EST BLOQUÉ SUR UNE DÉCISION, PAS SUR UNE MESURE
+
+**Rendu** (poussé, `e0704a0b3`) : voir l'entrée précédente. Banc 7/7, rouge
+d'abord, dix clés posées, le silence qui reste nommé et routé, et l'absence
+d'autorité pour le blob dite avec sa mesure plutôt que comblée par une liste
+de profils inventée.
+
+### Le bouton Nachfassen : j'ai lu la décision, pas le relais
+
+`d595cd535` (Wilfrid, 23.10 04h00) dit mot pour mot : « le bouton et le refus
+avec motif sous un autre profil = **O1, premier point du train 4** ». Je l'ai
+vérifié moi-même : ce commit ne touche **que** `COORDINATION.md` — il
+**n'a pas modifié le tableau des périmètres**. Et `PERIMETRES-SIM5.md:96`
+donne `src/modules/{ln,projekte,statistik,audit,notation}` à **O5**, tandis que
+`:177` dit : « Le périmètre de chacune reste écrit dans le tableau ci-dessus :
+**il ne change pas** ».
+
+Le fichier à écrire est `src/modules/audit/components/QmUebersicht.jsx`. La
+tâche m'est donnée, **le fichier ne l'est pas**. Je demande donc l'extension
+écrite (`ROUTAGE.jsonl`, `DEMANDE-EXTENSION-ECRITE-QMUEBERSICHT-01`) et
+**je n'ouvre pas le fichier avant**.
+
+### Ce qui est déjà fait, sans toucher au fichier d'un autre
+
+* **Rien à changer dans ma coque — et c'est mesuré.** `App.jsx:5731` monte
+  `<QmUebersicht welt={menueWelt} profil={drole} onGehZu={(v)=>go(v)}/>` :
+  le profil que `torWache("nachfassen")` doit juger est **déjà passé**. Le
+  geste entier vit dans le fichier d'O5. Je ne fabrique pas un demi-travail
+  dans App.jsx pour avoir l'air d'avancer.
+* **L'autorité est relevée et vérifiée** : `torWache("nachfassen")` interroge
+  `SCHREIB_BEREICHE.nachfassen` = **master + chefin + qm** (`roles.js:1608`).
+  Elle existe : **on la lit**, on ne recopie aucune liste et on ne crée aucun
+  domaine. Limite de Wilfrid du 22.10 21h05 inchangée : le QM pointe, il ne
+  décide rien.
+* **Et j'ai corrigé la recette que j'avais moi-même remise à O5.** Mon point
+  « le domaine `nachfassen` n'existe pas et ne doit pas être créé » était
+  faux : j'avais compté huit domaines sur **ma branche** (`roles.js:1095`) là
+  où le train en porte **51**. Suivre ma recette aurait conduit à ne pas lire
+  une autorité qui existe — donc à en écrire une seconde : **exactement la
+  faute n°97 que je prétendais éviter**. Correction écrite et adressée à O5.
+
+### Le vrai défaut était juste à côté, et il est fermé
+
+En vérifiant mon erreur, j'ai trouvé mieux que mon erreur. `qm_nachgefasst`
+**a** son libellé (`aktionen.js:363`, « QM hat nachgefasst ») — mais ce
+libellé n'était une **clé dans aucune des cinq langues**, alors que son voisin
+immédiat `nachfass_bestaetigt` l'était. Une ligne du Verlauf sortait donc en
+**allemand nu** pour un lecteur français, turc, polonais ou roumain.
+
+Mesure : **677 codes** dans `AKTION_LABEL`, **deux muets** —
+`qm_nachgefasst` et `einsatz_freigabe_entfallen`. La maison tenait déjà la
+règle à 675/677 ; je l'ai rendue **exigible** au lieu de l'inventer. Dix clés
+posées (13267 → **13269** par langue), et un banc neuf :
+`src/__tests__/sim5-verlauf-jede-aktion-spricht-fuenf-sprachen.test.js`,
+**4/4**, rouge d'abord sur les deux. C'est un **cran, pas un gel** : il compte
+les muets et interdit d'en ajouter, sans figer ni leur nombre ni leurs noms —
+un libellé posé demain sans ses cinq langues fait rougir **celui qui le pose**,
+et réparer fait **baisser** le compte, donc personne ne devient rouge en
+réparant.
+
+Gardes rejouées : `i18n.doublons` 5/5, `i18n.logik` 7/7, `i18n.coverage`
+10/10, `audit-sprache-schluessel` 4/4, `n356` 1/1, mes bancs
+`sim5-stamm-refus-muet` 7/7 et `sim5-a14` 6/6. Gate Sweep inchangé :
+**4267 grün · rot 0 · ohne 3257 · ohneTor 68**.
