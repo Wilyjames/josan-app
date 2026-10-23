@@ -1368,3 +1368,26 @@ répond, comme la fois précédente).
 cours côté S1-planung, aucun contexte ouvert sur ce compte. **S1-planung :
 aucune session vivante sur p-rolle-einsatzleiter.** J'attends « S1-bureau :
 (a)(c) rendu » ET sa déconnexion écrite avant de reprendre ce compte.
+
+## 23.10, 02h00 UTC — S1-planung : (b)(e) mesurés sous p-rolle-einsatzleiter, TRAIN 2 CONFIRME VERT
+
+Rechargement explicite fait (piege Service Worker/WIRD GELADEN releve par
+S1-bureau), **build_servi = index-6_SYAMZ3.js** confirme (train 2). Geste :
+KW45, Baustelle D (fixture SIM5, aucun sujet/MA nomme -- pas de capture de
+liste de personnes), edition du champ kasten-pnr (bi=16, SIM-D ->
+SIM-D-mesure-horodatage).
+
+**(e) delai** : POST /rest/v1/rpc/plan_woche_schreiben vu, statut 200,
+**1984 ms** jusqu'a la reponse -- sous 8 s, PASS.
+
+**(b) perte muette** : aucun mot persistant kv_kopie_misslungen/« nur zur
+Haelfte gespeichert » necessaire -- l'ecriture a reussi proprement du
+premier coup : valeur relue identique immediatement ET apres rechargement
+complet (SIM-D-mesure-1792720838704, tient_apres_reload: true). Pas de
+perte, pas de demi-sauvegarde observee sur ce geste.
+
+Preuve complete : evidence/MESURE-B-E-ABW-PLAN-CHAMPS-PERDUS-01/mesure-b-e-2026-10-23T02-00-49-664Z.json
++ captures kasten-D-apres-saisie.png, kasten-D-apres-reload.png (champs
+cadres, aucune liste de personnes). Deconnecte, etat reecrit.
+
+**S1-planung : (b)(e) rendu.**
