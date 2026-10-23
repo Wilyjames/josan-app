@@ -418,5 +418,29 @@
     "une_erreur_de_moi_ecrite": "ma premiere requete sur le motif de refus cherchait la chaine AVEC un point final que la source ne porte pas : 0/5 pour la mauvaise raison. Refait sur la chaine exacte, le 0/5 se confirme — mais il ne se confirmait pas quand je l'ai cru. 2e fois dans ce dossier ; la 1re etait une fausse trouvaille.",
     "lecture_seule": "git show sur leur branche, SANS la sortir. Leur suite non rejouee, et je le dis.",
     "preuves": "fix/RELECTURE-TOLERANCE-KRAFTSTOFF-REPRISE.md, evidence/KRAFTSTOFF-REPRISE/mesures.txt, ROUTAGE.jsonl derniere ligne"
+  },
+  "suite_complete_six_rouges": {
+    "etape": "la suite COMPLETE jouee a c010089bc : six rouges, chacun tranche par contrefactuel sur c042973c0",
+    "de_moi_et_corrige": "audit-schirm-rendu ⑨ : trois ecrans muets A MOI jamais declares — IstzeitFehltHinweis (456df84a0), IstNachAblageHinweis (f6ab31974) et SchulungOrtFeld. POUSSES SANS QUE JE VOIE LE ROUGE : ce banc vit hors du perimetre que chaque lot rejouait. Nommes avec leur raison, 188/188. Les onze lignes citees du fichier sont identiques a l'octet pres.",
+    "de_moi_mais_a_la_chaine": "lauf4/liens.test.js ⑧ : deux liens inter-modules NEUFS (schulungLoeschen -> kv:state:notifv2, tabelle:notifications), voulus par l'ordre. L'artefact est « fonction de l'arbre entier et non du lot : la chaine tourne une fois par train, chez le poseur ». Non reecrit — mais PROUVE : le recalcul EN MEMOIRE montre qu'un geste existant ouvre les CINQ liens, donc la prochaine course passe au vert.",
+    "pas_de_moi": "leser-anker-poser ⑬, m4-rejeu-des-presumes, wortlaut-507, agenten-11-09-rezepte : rouges sur la base aussi. Mon effet exact sur ⑬ est dit quand meme : +1 ancre de production (2364 -> 2365).",
+    "deux_erreurs_de_mesure_de_moi": "(a) +2 ancres annoncees au lieu de +1 : avec `grep -rh` le filtre `__tests__` s'appliquait au texte et non au chemin. (b) le message de ⑨ annoncait « vingt-cinq » pour 33 entrees — corrige, avec la raison sur place.",
+    "la_course_n_a_rendu_aucun_total": "ARRETEE par moi pour liberer le pas delegue : elle n'a jamais imprime son `Test Files` final, et je n'affirme AUCUN total vert. Ses artefacts a moitie ecrits ont ete RENDUS a l'etat de 90292ae48 plutot que gardes.",
+    "preuves": "fix/SUITE-COMPLETE-SIX-ROUGES.md, ROUTAGE.jsonl"
+  },
+  "schulung_suites_lot_c": {
+    "etape": "les quatre suites de la relecture du lot C (62de2be1a) : ①②④⑤ — rendu 06e30e0db",
+    "⑤_une_correction_de_MOI": "ma garde de date etait TROP STRICTE : « Als bezahlt markieren » renvoie `{...s}` d'un ancien sans date, et je le refusais. Le lot C a raison. Defaut que MON PROPRE BANC ne pouvait pas voir : il creait tout PAR LA PORTE, donc tout avec une date. Regle : la date est exigee du NEUF ou quand von/bis/datum CHANGENT — effacer EST un changement, donc refuse.",
+    "la_paire_⑥+⑦": "elle epingle la regle ; un seul des deux se satisferait d'une regle fausse. Et ⑦ etait VERT AVANT le correctif, pour la mauvaise raison : ecrit comme tel dans le banc, ④ aussi.",
+    "①_l_ecran_aux_quatre_endroits": "l.1529 (deja), l.1553+1557, l.1683, l.1721 — chacun 1:1 ; les trois derniers JETAIENT le retour. Le mot est ecrit UNE FOIS (`avisWeg`, `AVIS_WEG_TEXT`) au lieu de quatre copies (n°275).",
+    "RueckwegKnopf_pas_touche": "choix MESURE : cite 18 fois (19 depuis que mon dossier le cite, et je le dis), utilise par le SEUL VerwaltungBereich (donc l'etendre serait permis), MAIS les toasts S'EMPILENT (App.jsx:1210) — donc l'appelant peut dire l'avis tombe sans changer son contrat. ZERO ligne de diff, mieux qu'un 1:1. `warn` et jamais `err`.",
+    "②_le_plat_porte_le_lieu": "le plat sert au push et aux exports, les morceaux a la cloche. L'annonce le portait dans les deux ; l'annulation et le retour seulement dans les morceaux. Trois formes mesurees, aucun separateur orphelin.",
+    "④_la_liste": "le lieu DANS la cellule de la date — pas de colonne neuve : la maison l'a deja tranche (« S23 — une huitieme colonne ne tiendrait pas dans 360 px »).",
+    "③": "acceptee telle quelle, et ce tour n'ajoute AUCUNE ligne d'i18n : zero diff.",
+    "le_1a1": "3900/1472/3113 inchanges ; RueckwegKnopf.jsx et notifications/ereignisse.js a ZERO diff. Cas ⑪.",
+    "trois_assertions_a_moi_perimees": "elles visaient une FORME que mon correctif a amelioree. Realignees sur l'ACTE, avec contre-assertions, et chacune rougit encore si le retour etait jete, si l'avertissement passait en `err` ou si l'ecran se taisait.",
+    "rouge_d_abord": "6 echecs / 5 reussites, puis 11/11 — 25/25 avec le banc du 1er tour",
+    "voisins": "verwaltung 81/1029 VERT ; notifications + lohn + ln 272/3331 VERT",
+    "preuves": "fix/SCHULUNG-SUITES-LOT-C.md, evidence/SCHULUNG-LOT-C/mesures.txt"
   }
 }
