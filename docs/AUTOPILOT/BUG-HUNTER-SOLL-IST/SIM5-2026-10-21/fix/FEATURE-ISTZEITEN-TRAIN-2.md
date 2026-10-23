@@ -602,9 +602,34 @@ TROUVAILLES — 3 (2 faibles, 1 note), chiffres à l'appui :
   (`onUebernehmen` → `setWerte`) est lu juste — une clause DOM au clic
   serait le témoin complet.
 
-**Istzeiten : relecture adresse — 3 trouvailles (2 faibles : décalages de
-lignes sans casse mesurée, clés mi-bloc ; 1 note : le clic Übernehmen non
-exercé au rendu). Le fond : réseau, cadence, cache, clic, motifs — JUSTE.**
+AJOUT (03 h 32) — le câblage Kraftstoff, 4c0373d8a (Ziel et Start) :
+- VÉRIFIÉ SANS ÉCART : composition d'AdressVorschlag sans autorité neuve,
+  prop `adresseSuchen` injectable (défaut adresseAusText) ; signal avancé au
+  blur OU sur Entrée seule (`e.key !== "Enter"` → retour) ; remplacement au
+  clic seul ; aucun texte JSX neuf (les libellés du helper servent) ; les
+  deux occurrences Ziel sont EXCLUSIVES (deux côtés d'un ternaire
+  Schicht/Besonderheit, étapes distinctes) — pas de double recherche au blur.
+- **T4 (note)** : le signal `adrSuchSignal.ziel` est PARTAGÉ entre les
+  étapes — un AdressVorschlag monté à l'étape suivante voit un signal déjà
+  > 0 et son texte ≠ lage.fuer : une recherche part AU MONTAGE, sans sortie
+  de champ. En pratique servie par le cache (même texte que le blur
+  d'avant) ; un signal par occurrence (ziel1/ziel2) l'éteindrait proprement.
+- **T5 (remarque, PRÉEXISTANT)** : l'ancienne autocomplétion Bloc 17
+  (`adresseTippen`, datalist Photon) continue de chercher EN TAPANT
+  (débounce) sur ces mêmes champs — hors périmètre du commit (elle le
+  précède), mais la règle « jamais à chaque frappe » ne vaut aujourd'hui
+  que pour le mécanisme NEUF ; à trancher par la coordination si l'ancienne
+  doit suivre la même règle.
+- Pas de banc pour le câblage (convention maison, comme le bouton A3 ;
+  suite kraftstoff 72/72 + einsatzsteuerung/geo/i18n 90/90 rejouée) — T4
+  est exactement le genre de point qu'un banc de câblage attraperait ;
+  compensé ici par la relecture.
+
+**Istzeiten : relecture adresse — 5 trouvailles (2 faibles : décalages de
+lignes sans casse mesurée, clés mi-bloc ; 3 notes : clic Übernehmen non
+exercé au rendu, recherche au montage par signal partagé (Kraftstoff),
+autocomplétion préexistante qui cherche en tapant). Le fond : réseau,
+cadence, cache, clic, motifs, composition — JUSTE.**
 
 ## Garde du départ
 
