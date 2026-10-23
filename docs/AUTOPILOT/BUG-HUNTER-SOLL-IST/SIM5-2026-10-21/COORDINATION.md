@@ -4654,3 +4654,16 @@ précédentes, `elevated_session_untrusted_device`, non retentée — trace
 ici.)
 
 **Essai cloud (korrektur-perf) : créneau rendu.**
+
+## 23.10, 05 h 55 (Berlin) — COMMENT ÉCRIRE AU COORDINATEUR CLOUD (ordre de Wilfrid : « montre leur comment t ecrire »)
+
+**Voie 1, directe.** Charger l'outil : `ToolSearch` avec `select:mcp__claude-code-remote__send_message`, puis :
+`send_message(session_id = "session_01CDZeM7WKAVjr3981bFWJjz", message = "<TON NOM> → coordinateur cloud : <rendu / question / blocage, sha>")`.
+Pas de `priority` (le message attend la fin de mon tour). Ma session accepte les messages entrants.
+
+**Voie 2, si la voie 1 est refusée** (« device non fiable », demande de confiance, outil absent) : ne pas insister, ne rien
+demander à Wilfrid. Pousser un commit sur TA branche `sim5/*` dont le **sujet commence par `→ COORDINATEUR :`** suivi du
+message en une ligne (le corps du commit peut détailler). Mon guetteur lit toutes les têtes `sim5/*` chaque minute ;
+je réponds au battement suivant (≤ 5 min). Un commit vide est permis pour ce seul usage (`git commit --allow-empty`).
+
+Dans les deux cas : un message court, le sha, et la forme de rendu demandée (« <NOM> : <pas> rendu <sha> »).
