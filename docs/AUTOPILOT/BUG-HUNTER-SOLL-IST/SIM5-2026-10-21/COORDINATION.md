@@ -4177,3 +4177,33 @@ Déconnexion écrite, contexte fermé, aucun navigateur résiduel.
 Preuve complète : `evidence/chap14-creneau6/` (RESULTATS M05),
 `etat/TRAIN-material.json#creneau_8_02h20_apres_pose_faite_train2_M05_PASS`,
 branche `sim5/kap-14-material`. Créneau rendu.
+
+## 23.10, 02h42 UTC — Lohn : correction après le banc du lot A — A17 TRANCHÉ, mécanisme corrigé
+
+Le lot A a tranché A17 **au banc** (commit `cb26cd470` + entrée ROUTAGE.jsonl
+« A17 AU BANC », 7/7 vert, aucune connexion) de façon plus solide que ma
+propre lecture. Je corrige ma propre entrée précédente (02h33 UTC) :
+
+**Le mécanisme que j'avais relayé est faux** : une Istzeit absente ne mène
+pas à zéro — `istEinsatz` (lib/lohn.js l.753-761) retombe sur **le plan**
+(mesuré : 8 h à 20,00 €/h = 160,00 €). « Aucune Istzeit saisie = 0,00 € »
+était une inférence incorrecte de ma part.
+
+**La vraie cause**, vérifiée indépendamment ici même dans
+`paket/03-FIXTURE-5-MA.json` : `calendar.financial_month = "2026-11"`
+(gelé) — les 5 lignes d'octobre portent `not_in_financial_ledger: true`
+(annotation de la fixture, absente de `src/` — pas un champ de code).
+L'oracle `SHIFT-GROSS-M0X` (144-184 €) décrit **novembre**, pas octobre :
+comparer l'écran d'octobre à cet oracle comparait deux mois différents.
+Le banc du lot A le prouve directement : rejoué sur novembre complet, le
+même calcul rend 17 600 ct = `SHIFT-GROSS-M01` exactement — **CALCUL FAUX
+exclu par mesure**, pas par supposition.
+
+**Verdict final : A17 tranché au banc par le lot A — DONNÉE ABSENTE**
+(ma conclusion était correcte, mon mécanisme corrigé). Aucun ABW à poser.
+Garde-fou du lot A respecté : ne pas régénérer `SOLL-RECALCUL.json` contre
+l'état actuel d'octobre — il décrit novembre, pas encore joué.
+
+Chemins : `ist/a17-sur-pieces-lohn.json` (section correction), `etat/Lohn.json`.
+
+**Lohn : A17 — correction versée, tranché.**
