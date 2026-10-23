@@ -264,3 +264,158 @@ planifiée chez O1) ; import Rechnungsausgang v3 (A18, fait, trois restes).
 3. Dès que les preuves d'écran sont là, ou que tu as tranché qu'elles suffisent : **pose la
    production du train 3** par les quatre gestes du paragraphe 2, puis journalise « POSE FAITE ».
 4. Puis enchaîne le **train 4** avec le coordinateur, même protocole.
+
+---
+
+# 8. ÉTAT EXACT À LA SECONDE DE LA PASSATION (23.10, 09 h 20 Berlin / 07 h 20 UTC)
+
+| objet | valeur |
+|---|---|
+| `origin/sim5/kampagne` | `bb7451903` (journal, CONSIGNES, passations) |
+| `origin/sim5/train-4-compo` | **`9064acfa3`** — suite complète EN COURS sous serrure |
+| `origin/sim5/train-3-compo` | `46f89d200` — **posé en production** |
+| `origin/sim5/kap-21-qm` | `4a680ff73` au distant ; QM a **37 commits locaux** à pousser (ordre de Wilfrid) |
+| PRODUCTION `josan-app` | version `3ade9fb6-a965-46f9-a697-c87f8b4de0b8`, bundle `index-B41FnQFB.js` |
+| STAGING `josan-app-staging` | version `41c96392-9744-45e4-b28b-48613673a976`, même bundle |
+| arbre de pose `Temp\josan-train2` | sur `46f89d200`, **propre** |
+| preuve `TRAIN-4/suite-complete.txt` | **pas encore poussée** (la suite tourne) |
+
+**Rien d'autre ne tourne sur ce poste.** Les 18 sessions cloud sont archivées ; restent le
+coordinateur cloud et QM+Checkliste.
+
+# 9. TOUT CE QUI A ÉTÉ FAIT DANS CETTE FENÊTRE (22.10 au soir → 23.10 09 h 20)
+
+## 9.1 Les poses — tout est en production
+
+1. **CPU, nuit du 21 au 22.10.** La production tournait à 100 % de CPU : PostgREST rejouait sans
+   fin une fonction qui levait `40001` (environ 870 annulations par seconde). Migration
+   **`20261021225500`** (« kein 40001 mehr ») posée aux deux mondes, 0 annulation ensuite. Puis
+   le 22.10 : **`20261021234500`** (table `app_state_signal` et son trigger),
+   **`20261021235000`** (`notifications` : une seule policy), **`20261022000500`**
+   (`app_state` **sort de la publication temps réel** : un magasin de blobs publié faisait
+   décoder la valeur entière, 210 ms vers 5,5 ms). Leçon chèrement payée : une pose de ce lot a
+   été **retirée** sur ordre de Wilfrid, parce qu'un canal qui se remettait à livrer réveillait
+   un défaut latent des abonnés (clé inconnue, donc invalidation TOTALE, N onglets fois K
+   requêtes) ; le correctif de fan-out est entré ensuite, et la re-pose s'est faite la nuit.
+2. **TRAIN 2, en production le 23.10 vers 04 h 25.** Tête `cc61e6dc6`, bundle
+   `index-6_SYAMZ3.js`, version de production `8f29fe42-…`, **migration `20261022130000`**
+   (`plan_woche_lesen` et `plan_woche_schreiben` en UNE requête, index
+   `mitarbeiter_namens_schluessel_idx`). Contenu : les trois droits de Wilfrid (le QM lit les
+   Urlaub, l'Einsatzleiter lit les Stammdaten), le Wochenplan qui ne perd plus une saisie sans un
+   mot, les écritures muettes corrigées, le retour déjà décidé dit à l'Einsatzleitung, la serrure
+   réseau des bancs.
+3. **TRAIN 3, en production le 23.10 à 07 h 05 UTC.** Tête `46f89d200`, bundle
+   `index-B41FnQFB.js` (2 055 877 octets, md5 `dcce6db9060e`), version de production
+   `3ade9fb6-…`, **sept migrations** : `20261022220000` (clé étrangère des suppressions de
+   Baustelle retirée), `20261022221000` (cron push sans embouteillage), `20261022223000` (la
+   remise compte et nomme), `20261022224000` (essai de push immédiat), `20261022233000`
+   (Istzeiten, AZK et Sonderfall dans la matrice d'écriture), `20261023000000` (un même avis ne
+   s'écrit qu'une fois), `20261023001500` (domaine `nachfassen` du QM) — **et la fonction Edge
+   `notify`**. Sondes : santé verte, 3,8 commit/s, 0 rollback, 30 connexions, 0 requête longue,
+   et le cron `push_uhr_ticken` passe de 6 à 87 secondes par passe à **0,0 seconde**.
+
+## 9.2 Les ordres de Wilfrid écrits cette nuit (tous en tête du §0 bis, avec ses mots)
+
+Istzeiten centralisé (accès LN, Lohn, Einsatzleiter, Geschäftsführung, Teamleiter, Administrateur ;
+miroir côté Mitarbeiter ; plancher de 8 h ; Sonderfall) · AZK manuel par le Lohnmanager · ÜZ ·
+pourcentages à une décimale tronquée · le QM lit les Tankanfragen et les Urlaub **et ne décide
+rien**, il POINTE ce qui traîne (Nachfassen) · l'Einsatzleiter lit les Stammdaten **et garde**
+l'écriture sur Unterkunft · Unterkunft décidé aussi dans le Wochenplan (tâche au
+Unterkunft-Manager, « freigegeben » visible par le salarié) · panel des Schichten bestätigt ou
+non · SAP-Nummer et Share-ID sur la fiche du MA · Kraftstoff : Treffpunkt proposé, Doppelbeleg
+signalé, Freigabe automatique, second Beleg visible, Postfach · Doppelbelegung (la même personne
+deux fois sur la même Schicht) refusée avec motif · LN « garder » · paie exacte au centime et
+**tous les coûts remontent au Statistiker** · la case de la Baustellen-Checkliste **cochée par la
+personne**, avec son nom et l'heure · tous les écrans manquants construits et Gate Sweep à 0 rouge
+partout · **import du Rechnungsausgang** (l'Erlös se lit par Rechnungsnummer sur son classeur) ·
+**tolérance du carburant réglable dans les paramètres** · **l'adresse se tire du texte écrit**
+(« Darmstadt Hbf ») · **Schulung : le salarié est averti, et son jour n'est pas planifiable** ·
+**la paie sans Istzeit se fait sur le plan, avec l'avertissement « Istzeit manquante »** · les
+droits d'écriture de l'Einsatzleiter en production sont **voulus** · **déployer dès que les
+Anforderungen tiennent**, et pour le train 4 **immédiatement**.
+
+## 9.3 Les défauts trouvés, et ce qu'ils sont devenus
+
+- **Boucle CPU 40001** : corrigée, en production (voir 9.1).
+- **Suppression de Baustelle impossible** (clé étrangère `baustellen_loeschungen_baustelle_id_fkey`,
+  cinq essais de Wilfrid et de t.yaffo le 22.10) : **corrigée, en production** (train 3).
+- **Notifications perdues** : `glocke_senden` comptait les avis VUS et non les avis écrits ;
+  `konto:` avait deux conventions (email côté lecteur, UUID côté émetteur) ; le tic abandonnait
+  sans motif : **corrigé, en production**.
+- **`fz_tuev` écrit quatre fois** à la même seconde (aucune idempotence) : à écrire.
+- **Perte muette d'une saisie du plan** : `App.jsx:2421`, la sauvegarde vise la semaine par
+  INDICE ; si la liste des semaines bouge, le geste est jeté sans un mot. **Défaut de production**,
+  correctif d'O1 (viser par tag, et parler) dans le **train 4**.
+- **Magasin du plan deviné « kv »** quand la décision d'équipe n'est pas encore lue (un navigateur
+  neuf écrivait au seul KV, la lecture suivante allait aux tables) : mon correctif `9d0963d99`,
+  **train 4**.
+- **Escalade de droits possible** : un trigger reconstruit `app_state_bereich_override` depuis
+  `value.schreibrechte` du blob `app:stammdaten`, écrivable par le domaine « plan » : garde
+  serveur `20261023040000`, **train 4**.
+- **Refus muets** : Stammdaten (corrigé, train 3) ; `lohnsaetze.js` et `storage.js` restent.
+- **Verlauf lent** : `select key,value … like 'préfixe%'`, 274 ms de moyenne sur 213 appels, la
+  seule requête de l'app au-dessus de 100 ms : index `20261023030000` plus lecture bornée.
+- **A18, import du Rechnungsausgang** : la ligne `SUMME` entrait comme une facture (l'Erlös du
+  mois était compté deux fois) et 408 périodes sur 705 étaient perdues ; corrigé par lot C et
+  vérifié par moi sur le vrai classeur (695 lignes, facture 2541 donne 2 499,36 €) ; **restent
+  27 périodes mal formées**.
+- **A17, Lohnkosten à 0,00 €** : fausse piste de ma part (j'avais conclu « Istzeit absente », le
+  lot A m'a contredit code en main : une Istzeit absente paie le PLAN) ; la vraie cause est que
+  l'oracle décrivait NOVEMBRE et l'écran montrait OCTOBRE. **Aucun calcul faux.**
+- **Données personnelles** : 17 captures plein page portant des noms hors jeu ont été retirées de
+  la tête de `kampagne` ; l'historique les contient encore (pas de purge, elle réécrirait les
+  branches des autres).
+
+## 9.4 Mes trois branches de code, prêtes à fondre
+
+- `sim5/korrektur-adresse-aus-text` : `ced4a6a73` (helper `adresseAusText` dans `src/lib/geo.js` :
+  Nominatim avec `addressdetails=1` puis Photon, Allemagne seule, cache par empreinte, motifs
+  nommés, sept cas de banc) puis `bb7a9e0d0` (branchement dans `AdressenErfassen.jsx` : la
+  proposition sous le champ à la sortie, bouton « Übernehmen », huit libellés en cinq langues).
+  **Reste à faire** : le même branchement dans `KraftstoffAnfrage.jsx` (Ziel, Start, Treffpunkt),
+  c'était la part de la ligne Kraftstoff, archivée.
+- `sim5/korrektur-plan-magazin-standard` : `9d0963d99`.
+- `sim5/korrektur-kraftstoff-ohne-auto` : `1c1d4a641` (le Tankgeld d'une Schicht sans « Auto »
+  compté à part, colonne « Ausgezahlt (ohne Auto) » en cinq langues).
+
+# 10. CE QUI RESTE À IMPLÉMENTER — ta feuille de route
+
+| # | ce que Wilfrid a demandé | état | train |
+|---|---|---|---|
+| 1 | **Unterkunft décidé dans le Wochenplan**, tâche « chercher le logement » au Unterkunft-Manager, « freigegeben » visible par le salarié (A15) | trois volets écrits par O6, i18n rouge | 5 |
+| 2 | **Panel des Mitarbeiter** : Schichten bestätigt ou pas encore (A16) | écrit (lot B), pas posé | 4 |
+| 3 | **SAP-Nummer et Share-ID** sur la fiche d'information du MA (A4) | à écrire | 5 |
+| 4 | **Bouton Nachfassen du QM** et refus motivé pour les autres profils | droit serveur POSÉ, **écran absent** | 5 |
+| 5 | **File des Tankanfragen sous QM** (`KraftstoffFuelView` ne charge la file que pour master, chefin, kraftstoff) | à écrire | 5 |
+| 6 | **Tolérance du carburant dans les paramètres** : une seule valeur pour l'alerte et la Freigabe automatique, journalisée, cinq langues | écrite puis RETENUE (1:1 rompu) | 5 |
+| 7 | **Adresse tirée du texte dans la Tankanfrage** | helper fait, branchement à faire | 5 |
+| 8 | **Schulung** : avis et push au salarié (création, modification, annulation) dans sa langue ; conflit nommé si une Schicht est déjà planifiée ce jour-là | la serrure du plan existe DÉJÀ ; l'avis et le conflit sont à écrire | 5 |
+| 9 | **Kraftstoffpostfach** (A8) | couvert par la vue `fuel` ; une boîte à part seulement si Wilfrid la veut | — |
+| 10 | **27 périodes du Rechnungsausgang** encore illisibles, facture 2688 à 0 €, 71 lignes sans A-Nummer | à écrire | 5 |
+| 11 | **`fz_tuev` écrit quatre fois** (idempotence) | à écrire | 5 |
+| 12 | **Verlauf : lecture bornée** à la plage affichée (l'index seul ne suffit pas) | à écrire | 5 |
+| 13 | **Avertissement « Istzeit manquante »** sur le Stundenzettel (payer sur le plan ET le dire) | écrit par lot A, retenu, 1:1 à refaire | 5 |
+| 14 | **Essai de push sur un vrai appareil** (« aktivieren » resté inactif 50 s, aucune écriture dans `push_subscriptions`) | INCONCLUANT, à départager | 5 |
+| 15 | **Nachweis.pdf** : finir la vérification (gabarit par client FWD, InfraGO, FSG ; aucun sigle écrit en dur, ils suivent `FUNKTIONS_KATALOG`, et `lnw.js` n'écrit pas la fonction) | commencé, pas fini | 5 |
+| 16 | **Séparer `app:stammdaten` du domaine « plan »** (chemin dédié pour les Startadressen) | décision de conception | plus tard |
+| 17 | **Mesures d'écran du train 3** (QM, Lohn, S1-planung, S1-bureau) | deux faites, deux en attente, QM pas faite | à reprendre |
+| 18 | **Les 7 Baustellen et 7 Mitarbeiter supplémentaires, Urlaub et absences avec semis, Statistik, Material, LN signé par le Bauüberwacher et la Sakra, Baustellen-Checkliste** | partiellement mesurés | reste de SIM5 |
+
+# 11. CE QUE TU FAIS, DANS CET ORDRE
+
+1. **Reprendre la suite du train 4 là où elle s'est arrêtée.** Tête `9064acfa3`. Demande au
+   coordinateur où elle en est ; **si sa session est morte, rejoue-la toi-même** avec
+   `TRAIN-4/outils-coordinateur/run.sh` (copié dans le dépôt) : chaîne LAUF-4, les deux portes, le
+   banc, la serrure réseau, le build, la suite complète en quatre tranches, environ 1 h 05.
+   **Jamais de suite sans la serrure.**
+2. **Dès qu'elle est verte, POSE IMMÉDIATEMENT** (ordre de Wilfrid), sans attendre les preuves
+   d'écran : `pose-train.ps1 9064acfa3 beide`, puis `pose-migrations.mjs 9064acfa3 staging` et le
+   même en `produktion` (trois migrations : `20261023002000`, `20261023030000` sans
+   `concurrently`, `20261023040000`), `notify` si elle a changé, les sondes, et « POSE FAITE » au
+   journal.
+3. **Train 5** : il recueille tout le tableau du paragraphe 10 et la liste de la passation du
+   coordinateur. Même protocole de bout en bout : un preneur par point, **banc rouge d'abord**,
+   1:1 sur les fichiers cités, cinq langues le jour même, suite complète sous serrure, puis pose
+   immédiate.
+4. **N'oublie pas QM** : `sim5/kap-21-qm` (`4a680ff73`, plus 37 commits locaux si elle a poussé),
+   chapitres 21 et 22, à relire et à fondre dans le train 5.
