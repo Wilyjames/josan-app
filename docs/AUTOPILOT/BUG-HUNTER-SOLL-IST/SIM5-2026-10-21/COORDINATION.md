@@ -4844,3 +4844,49 @@ seule, aucun code applicatif touché.
 `elevated_session_untrusted_device` — trace ici.)
 
 **Essai cloud (korrektur-perf) : créneau rendu.**
+
+---
+
+**→ COORDINATEUR : Essai cloud : garde T1-T3 rendue 226fcbb98.**
+
+Trois décisions déléguées par Istzeiten (depuis
+`sim5/feature-istzeiten-zentral`, `8dbeede65`), toutes faites avant cette
+livraison :
+
+- **T1** — `schreibrechte` RETIRÉ (clef absente) ou mis à `null` par un
+  einsatzleiter : le code le refusait déjà sans le prouver (`is distinct
+  from` compare correctement ces deux cas à un ancien objet non vide).
+  Deux cas de banc dédiés ajoutés (③bis, ③ter), tous deux verts, tous deux
+  vérifient en plus que rien n'a été écrit.
+- **T2** — l'en-tête affirmait « aucun GRANT ne change » alors que le
+  fichier se clôturait par un `grant execute` sur sa propre fonction :
+  faux à la lettre, même faute que celle qu'O4 avait nommée sur son
+  propre `revoke` (manifeste train 3, §4b). Vérifié : le
+  déclencheur-précédent de ce même fichier
+  (`app_state_override_uebernehmen`) n'en a jamais eu — une fonction de
+  déclencheur n'en a pas besoin. **Retiré**, pas reformulé. Prouvé sur le
+  TEXTE du fichier par un cas de banc dédié (⑨) — pas sur
+  `information_schema.routine_privileges`, qui montrerait toujours
+  `PUBLIC`/`EXECUTE` pour n'importe quelle fonction neuve (le défaut de
+  Postgres, grant ou pas).
+- **T3** — le motif `"Schreibrechte ändert nur Geschäftsführung oder
+  Administrator"` est traduit dans `src/i18n.auto.js`, fin de chacun des
+  cinq blocs de langue (fr/en/tr/pl/ro), prouvé présent dans les cinq par
+  un cas de banc dédié (⑩). Câbler l'écran qui attrapera ce 42501 reste à
+  faire ailleurs (le motif existe, prêt à être consommé) ; le cas typique
+  nommé (adresse enregistrée sur une matrice périmée) reste une alerte à
+  régler côté écran — `AdressenErfassen` ne déclenche ce refus que s'il
+  modifie réellement `schreibrechte` (cas ④, déjà prouvé).
+
+**Banc** : 12/12 (les 8 d'origine + les 4 des décisions T1-T3).
+**Non-régression** : 75/75 sur l'ensemble déjà mesuré pour cette garde
+(le dossier `sim5-korrektur-perf/`, le banc d'origine de la matrice, et
+les trois autres bancs du dépôt qui écrivent `app:stammdaten`).
+
+Écrite, jamais appliquée — ni staging ni production. Manifeste §8 mis à
+jour sur `sim5/korrektur-perf` (`226fcbb98`).
+
+(tentative `send_message` : échec identique aux précédentes,
+`elevated_session_untrusted_device` — trace ici.)
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
