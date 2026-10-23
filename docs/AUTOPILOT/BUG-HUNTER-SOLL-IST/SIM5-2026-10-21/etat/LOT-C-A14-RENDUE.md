@@ -560,6 +560,7 @@ porter son propre sha : les voici, dans la forme exacte demandée.
 | lot C : reprise Freigabe relue (①③④ tenus, ⑥ perdu dans le routage) | **`b04488367`** |
 | lot C : Kraftstoff final — 3 trouvailles | **`9ad9c8a3e`** |
 | lot C : ⑥ Kraftstoff — tenu | **`bb21e94f5`** |
+| lot C : relecture MONATSSPERRE ①-⑧ — 4 trouvailles | **`c77233f1d`** |
 
 Où lire chacun :
 
@@ -620,6 +621,22 @@ correction du GMSR n'a pas bougé d'un caractère.
   verts. **Une trouvaille** : un seul libellé pour deux états — « Tolérance en
   cours de chargement » s'affiche aussi quand la lecture a **échoué**, et la
   maison sait déjà les distinguer un fichier plus loin (`hooks.js:132`).
+
+- `c77233f1d` → `etat/LOT-C-RELECTURE-MONATSSPERRE.md` : relecture **adverse**
+  des huit portes d'O6 (`872506710` … `c2b641be7`). Les trois questions :
+  **(1)** les 18 appels portent un motif nommé, et le refus porte le mois, le
+  motif et `monatGeschlossen` — je l'ai fait tomber ; **(2) trois chemins
+  d'écriture restent ouverts et ne sont dans aucune des huit**, joués avec août
+  clos : `unterkunft.aendern` (loyer d'août 900 → 1 500 €), `unterkunft.loeschen`
+  (la maison part avec toutes ses nuits d'août) et `mitarbeiterEntfernt` (écrit
+  `bis: 2026-08-10`, le geste même de la porte ③) ; **(3)** le 1:1 est tenu là
+  où c'est le plus dur — `repository.js` 2 271 → 2 271, tous hunks équilibrés,
+  2 088 renvois préservés, le calcul sorti dans `monatsTore.js` que personne ne
+  cite — avec **deux renvois périmés** hors MONATSSPERRE
+  (`planFreigabe.js:156`, documentaire). Douze cas exécutés montrent qu'aucune
+  porte ne refuse trop ; 92 fichiers / 1 190 tests verts. Post-scriptum : ma
+  trouvaille ① de Kraftstoff est bouchée (recette `78df4873d`, cinq ancres pour
+  cinq).
 
 Un rouge traverse ces rejeux sans être le mien et sans être masqué :
 `agenten-11-09-rezepte-dokumentation`, clause X05 d'O4 contre
