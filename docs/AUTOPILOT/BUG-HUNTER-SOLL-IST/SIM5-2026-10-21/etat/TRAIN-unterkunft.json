@@ -88,5 +88,11 @@
       "out.titre_attendu_en_allemand_meme_hors_de : evite de lire le titre allemand comme une preuve nouvelle si le panneau est present."
     ],
     "verifie_par": "node --check uniquement -- aucune execution, aucune connexion (travail hors connexion)."
+  },
+  "maj_23_10_07h25_verif_fuhrpark_fullpage": {
+    "quoi": "Relance coordinateur : borner mes scripts listes par Fuhrpark (ef13bd6e7, balayage fullPage:true sur ecrans de liste de personnes) avant toute relance.",
+    "verifie_sur_piece": "ef13bd6e7 lu en entier (git show) : liste confirmee (23) + plausible (21) ne cite AUCUN de mes deux scripts (chap12-creneau-unterkunft-passe-unique.mjs, chap12-a15-tache-manager.mjs). Verification independante par grep sur les deux fichiers eux-memes (pas seulement l absence de leur nom dans la liste) : 0 occurrence de \"fullPage\" dans les deux -- toutes leurs captures sont soit sur un Locator scope (section/panel/champ), soit page.screenshot() SANS fullPage:true (donc viewport seul, pas la page entiere).",
+    "note_timing": "chap12-a15-tache-manager.mjs n etait pas encore sur origin/sim5/kampagne au moment du balayage de Fuhrpark (scanne sim5/kampagne) ; verifie quand meme directement, pas suppose couvert.",
+    "conclusion": "Rien a borner chez Unterkunft. Aucun changement de script necessaire."
   }
 }

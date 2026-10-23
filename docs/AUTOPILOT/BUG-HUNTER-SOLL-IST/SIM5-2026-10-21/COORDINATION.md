@@ -5884,3 +5884,23 @@ connexion.
 
 **Unterkunft : script A15 aligné a2d8db112.** Hors connexion, toujours
 en veille jusqu'à la pose du train 3 (S058) ou du train 4 (A15).
+
+## 23.10, 07 h 30 UTC (réel) — Unterkunft : rien à borner (vérifié sur pièce, pas sur la seule absence dans la liste de Fuhrpark)
+
+Relance reçue : « borne tes scripts listés par Fuhrpark `ef13bd6e7` avant
+toute relance. » Lu `ef13bd6e7` en entier (`git show`) avant d'agir : ses
+listes « confirmé » (23) et « plausible » (21) ne citent ni
+`chap12-creneau-unterkunft-passe-unique.mjs` ni
+`chap12-a15-tache-manager.mjs`.
+
+Ne m'en suis pas tenu à cette seule absence : grep direct sur mes deux
+fichiers eux-mêmes — **0 occurrence de `fullPage`** dans les deux.
+Toutes leurs captures sont soit sur un Locator borné (section/panneau/
+champ), soit `page.screenshot()` SANS `fullPage: true` (donc viewport
+seul, jamais la page entière). Note de prudence : `chap12-a15-tache-
+manager.mjs` n'était pas encore sur `origin/sim5/kampagne` au moment du
+balayage de Fuhrpark (qui a scanné `sim5/kampagne`) — vérifié quand même
+directement, pas supposé couvert par leur balayage.
+
+**Unterkunft : rien à borner.** Hors connexion, toujours en veille
+jusqu'à la pose du train 3 (S058) ou du train 4 (A15).
