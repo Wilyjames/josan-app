@@ -1,0 +1,186 @@
+{
+  "train": "Kraftstoff",
+  "role": "mesure le chapitre 15 (vague 2, reprise du 22.10 apres-midi), compte prete : p-rolle-kraftstoff",
+  "modele": "claude-sonnet-5",
+  "branche": "sim5/kap-15-kraftstoff",
+  "comptes_a_moi": [
+    "p-rolle-kraftstoff"
+  ],
+  "maj_le": "2026-10-22T20:26:00Z (reel)",
+  "statut_global": "CRENEAU 9 RENDU (20h25-20h25 UTC) : connexion reussie cette fois (login OK, build_servi LU et CONFORME index-Bm9QYjqY.js -- progres par rapport aux 3 tentatives precedentes), MAIS page restee bloquee sur 'Profil wird geladen...' indefiniment, puis 101 ecritures spontanees arretees par la garde (profiles/app_state/app_config/plan_woche_lesen/user/glocke_senden). Classe BLOCKED_ENV (BLANC-S1bis-002-CONTREVERIF-KRAFTSTOFF-4), preuve capture evidence/kap15-creneau9-passe-unique/00-racine-build.png. AUCUN des 4 ecrans/regles testable (profil jamais charge). Rendu le creneau SANS INSISTER.",
+  "pose_du_debut_de_passe": [
+    "git fetch origin && git checkout sim5/kap-15-kraftstoff",
+    "npm ci (452 paquets, OK)",
+    "git merge --no-edit origin/sim5/kampagne (conflit resolu sur BLANCS.jsonl/COORDINATION.md : fusion des deux cotes, rien efface)",
+    "git merge --no-edit origin/sim5/kap-06-planung (conflit resolu, meme methode)",
+    ".env cree (VITE_SUPABASE_URL_STAGING + VITE_SUPABASE_URL_PRODUKTION seulement, jamais commis)",
+    "pousse a d3bbd85e0"
+  ],
+  "s073_verifie_sur_kap_ma": {
+    "quand": "lecture a 12h30 environ (git fetch frais de origin/sim5/kap-ma, commit 96f60288a)",
+    "constat": "docs/.../ist/demandes-ma.json (S1-MA) confirme S073-M01..M05 toujours BLOCKED_ENV : 'Keine anstehende Schicht gefunden' -- cause racine S028 (equipe/Schicht sur Kasten A/B/C) NOT_RUN. Meme cause que BLANC-S1-chap3-005 (verwaltung/repository.js#dokumentSpeichern bloque par une cle sSeriell tenue par une promesse Verlauf jamais tenue), deja corrigee par O2 (sim5/korrektur, commit 5b0bbe54a, VERT) mais PAS ENCORE DEPLOYEE sur le staging (build_servi reste index-DDW1eYaE.js). Rien a faire cote Kraftstoff pour debloquer cela : c'est hors de mon perimetre de fichiers (verwaltung/repository.js, O2/O4) et hors de ma main (deploiement staging, coordination seule)."
+  },
+  "connexion_cette_passe": {
+    "constat": "p-rolle-kraftstoff : 2 succes sur 14 tentatives de connexion a froid (14h-ish), par DEUX chemins de garde reseau distincts (netz.mjs/gardeSetzen via comptes.mjs#ouvrirCompte, ET garde-reseau.mjs/gardeJeuPoser via porte.mjs#connecter direct, comme diag-porte.mjs). Deux signatures, toutes deux DEJA NOMMEES par BLANC-S1bis-002 le 21.10 (einsatzleiter) : zustand kein_netz (« Keine Verbindung zum Server ») et zustand unentschieden/anmeldeformular avec repli i18n st===0/NetworkError (« Dein Konto ist in Ordnung -- nur die Verbindung fehlt »). DANS LES DEUX CAS verifie par instrumentation : POST /auth/v1/token reussit (200), AUCUNE requete n'est abandonnee par la garde (verifie requete par requete). curl brut (hors navigateur) vers le meme hote Supabase repond en 0,13-0,55s sur 5 appels consecutifs, aucun echec -- CE N'EST PAS une coupure reseau reelle. Contre-verification independante ecrite dans BLANCS.jsonl (BLANC-S1bis-002-CONTREVERIF-KRAFTSTOFF), avec les scripts de diagnostic qui l'etablissent.",
+    "scripts_diagnostic_ecrits": [
+      "scripts/sim5/_diag-garde-netz.mjs",
+      "scripts/sim5/_diag-garde-netz2.mjs",
+      "scripts/sim5/_kraftstoff-login-et-sauver.mjs"
+    ],
+    "prochaine_action": "reessayer la connexion (kap15-balayage-ecrans.mjs ou _kraftstoff-login-et-sauver.mjs) a un autre moment de la passe -- c'est intermittent (2/17 reussi), pas bloque en dur. CORRELATION TROUVEE apres coup (fetch de sim5/kap-ma a 15h55) : S1-bureau a diagnostique independamment, a 15h50, une SATURATION cote Supabase pendant la 'vague d'acceleration' (14h40-15h10, de nombreuses sessions cloud ouvertes en parallele sur le meme projet Supabase) -- WIRD GELADEN bloque au hasard par requete, reseau externe sain (curl <0,5s), script reutilisable scripts/sim5/_check-saturation-app-state.mjs laisse par S1-bureau sur sim5/kampagne. Mes echecs de connexion (kein_netz / repli NetworkError) sont vraisemblablement LA MEME SATURATION vue depuis la porte de connexion plutot qu'un defaut distinct : reessayer plus tard, apres que la vague soit passee, plutot que de chercher plus loin."
+  },
+  "balayage_ecrans": {
+    "script_ecrit": "scripts/sim5/kap15-balayage-ecrans.mjs — balaye les six onglets du Leitstand Kraftstoff (Anfragen, Belege & Konten, Zuordnung, Ruckzahlungen, Verbrauch, Bericht), note forme (bandeau/squelette/erreur console) et capture restreinte (jamais une table de personnes).",
+    "statut": "NON JOUE cette passe, bloque par connexion (voir ci-dessus). Pret a executer des que la connexion tient."
+  },
+  "semis_s074_s077": {
+    "script_ecrit": "scripts/sim5/kap15-semis-s074-s077.mjs — pret pour Baustellen A/B/C (les seules que WELT-SIM5.json porte a ce jour ; D/G places tenues, 'ABSENT_DU_MONDE' si invoquees, rien invente faute de fixture). S074 (Annehmen/Ablehnen) est volontairement laisse 'A_COMPLETER_SUR_ECRAN_REEL' : l'ancre exacte du bouton de decision n'a pas encore ete vue sur un Leitstand qui porte une vraie Anfrage (S073 jamais joue a ce jour), et CONSIGNES-SIM5.md interdit de deviner un selecteur plausible. Verifie par node --check (syntaxe) seulement, PAS execute contre le staging (prerequis S073/connexion manquants).",
+    "ce_qui_reste_a_faire_une_fois_S073_visible": "ouvrir le Leitstand reel avec une Anfrage du jeu, relever l'ancre/le selecteur exact du bouton Freigeben/Ablehnen et des champs notiz/grund, completer jouerS074(), puis ecrire S075/S076/S077 sur le meme modele (actuellement seul S074 a un corps ecrit)."
+  },
+  "ordre_coordinateur_16h05": {
+    "recu_via": "send_message (session_01CDZeM7WKAVjr3981bFWJjz, coordinateur cloud)",
+    "contenu": "Travail immediat SANS attendre S028/S073 (correspond a REPARTITION 16h00 de COORDINATION.md, ligne 'Kraftstoff : balayage p-rolle-kraftstoff, Tankbelege sur SIM5-VA/VB/VC') : balayage complet (Leitstand, Tankbelege, Tankkarten, Auswertung, export, cout par Baustelle) + saisir les Tankbelege de la fixture rattaches aux vehicules SIM5-VA/VB/VC. build_servi attendu desormais index-BOLsSWdi.js (bascule 15h40-15h50).",
+    "verification_faite": "tankbelegDirektAnlegen (repository.js:834) EST un geste REEL documente dans le code ('Ajout AUTONOME d'un Tankbeleg depuis le Baustellen-Postfach, Wortlaut 18.07'), porte 'dateien', DARF_TANK=[master,chefin,teamleiter,kraftstoff,lnb] (BaustellenPostfach.jsx:86) -- drole=kraftstoff y a explicitement acces, chemin INDEPENDANT de S073/l'Anfrage salarie, pas un contournement invente. Montants verifies dans 03-FIXTURE-5-MA.json#sites[].other_costs_cents.fuel : A=30,00EUR B=25,00EUR C=35,00EUR (identiques aux receipt_cents du flux S073-S077 normal). Date a poser dans KW45 (02-06.11.2026), jamais octobre.",
+    "script_ecrit": "scripts/sim5/kap15-tankbeleg-postfach.mjs -- navigue /plan, semaine KW45, ouvre le Postfach de chaque Kasten A/B/C (icone 🗂), saisit Betrag+Notiz+fichier (PNG de preuve synthetique, aucune personne reelle), relit apres rechargement complet. PAS ENCORE EXECUTE (connexion indisponible, voir ci-dessous) -- verifie seulement par node --check.",
+    "reponse_au_coordinateur": "tentee par send_message, REFUSEE par le serveur (elevated_session_untrusted_device -- la session cible n'est pas sur un appareil de confiance, rien envoye). Note laissee ici a defaut : la connexion p-rolle-kraftstoff reste indisponible malgre la bascule de build, possible nouvelle vague de saturation puisque la REPARTITION 16h00 envoie TOUTES les lignes faire un balayage simultanement (meme cause que celle documentee par S1-bureau a 15h50, avant la bascule)."
+  },
+  "messages_recus_16h20_16h49": [
+    {
+      "quand": "16h20",
+      "contenu": "RETOUR ARRIERE : les deux mondes resservent index-DDW1eYaE.js (la pose CPU de 15h40 retiree). Tout ce qui a ete joue entre 15h40 et ~16h20 se rejoue ; un timeout/refus vu dans cette fenetre est un blanc 'fenetre CPU 15h40-16h20', pas un ecart.",
+      "impact_pour_moi": "AUCUN -- je n'ai reussi aucune mesure ni aucune ecriture pendant cette fenetre (connexion indisponible tout du long), donc rien a rejouer ni a reclasser. build_servi attendu desormais : index-DDW1eYaE.js (de nouveau)."
+    },
+    {
+      "quand": "16h49",
+      "contenu": "Clause 523 du Wortlaut (docs/ANFORDERUNGEN-WORTLAUT.md l.9429-9450, Wilfrid 09.10.2026 1h05) SANS AUCUNE PREUVE a ce jour (origin/sim5/couverture-wortlaut). Trois volets : ① dossier par Mitarbeiter, archive HEBDOMADAIRE (par KW) de sa consommation (estimation, decaisse Tankgeld/Tankbeleg, reste, ecart, hors-planning par motif), semaine passee figee+lisible, semaine en cours vit ; ② chaque vehicule Fuhrpark porte un Verbrauch/100km reglable qui prime sur la moyenne flotte s'il existe ; ③ un Kraftstoffpostfach (boite a l'image du Baustellen-Postfach : demandes Tankgeld, Tankbelege a valider, alertes de depassement, semaines archivees -- cote Leitstand ET cote Mitarbeiter sa propre boite). Tache demandee : verifier le volet ① pour les 5 salaries du jeu sous p-rolle-kraftstoff ; absent = blanc NOMME (non-implementation), pas un echec.",
+      "verification_code_faite": "L'onglet 'Verbrauch' du Leitstand (VerbrauchWoche.jsx, deja dans le perimetre de kap15-balayage-ecrans.mjs) EST exactement le dossier ① : son propre en-tete de fichier le dit ('une table par semaine, tous les Mitarbeiter, et le seuil reglable') ; le lot K-523 (ANFORDERUNGEN-WORTLAUT.md) cite explicitement 'verbrauchSchaetzung.js, VerbrauchWoche, VerbrauchMeineWoche, fuelPrognose' comme son execution. Ce n'est donc PAS un ecran a construire : la verification porte sur CE QU'IL MONTRE A L'ECRAN pour les 5 identites du jeu (pas sur son existence en code). Rien trouve en code sur un Kraftstoffpostfach distinct (volet ③) ni sur l'archivage FIGE d'une semaine PASSEE (persiste au-dela de la semaine courante) -- ces deux points restent a verifier a l'ecran separement, candidats a un blanc nomme si absents.",
+      "impact_pour_moi": "Pas de nouveau script necessaire : couvert par le passage sur l'onglet Verbrauch de kap15-balayage-ecrans.mjs. Ajouter a ce passage une relecture specifique : les 5 noms du jeu apparaissent-ils dans la table hebdomadaire ? une semaine anterieure (si elle existe) reste-t-elle lisible et figee ? y a-t-il une entree de menu/un ecran nomme 'Kraftstoffpostfach' distinct du Leitstand (chercher aussi cote Mitarbeiter, hors de mon compte -- demande MA si besoin) ?"
+    }
+  ],
+  "message_18h00_et_cause_exacte_trouvee": {
+    "recu": "18h00, coordinateur cloud : STAGING RETABLI -- la lenteur/blocage 15h50-18h venait du lot CPU retire puis d'un declencheur reste en base (retire a 18h). Blocage leve, ordre de RECHARGER et REPRENDRE le balayage.",
+    "constat_apres_le_message": "Retente immediatement (instrumentation complete request/response/requestfailed, script _diag-garde-netz3.mjs) : CAUSE EXACTE isolee, 2 fois d'affilee -- POST /auth/v1/token reussit (200), PUIS GET /rest/v1/profiles (lecture du role juste apres l'auth) repond 503 Service Unavailable. Deux essais suivants : POST /auth/v1/token PART mais ne recoit JAMAIS de reponse dans la fenetre de 45s (requete suspendue, pas une erreur). Confirme cote serveur Supabase (projet sbiwnyrmfroabvnbjslj), pas cote client -- contre-verification ajoutee a BLANCS.jsonl (BLANC-S1bis-002-CONTREVERIF-KRAFTSTOFF-2). Le correctif du 18h00 n'a pas (ou pas completement) resorbe le probleme au moment de cette mesure.",
+    "tentatives_totales_aujourdhui": "~48 tentatives de connexion a froid, 2 reussies (~4%), avant ET apres le correctif annonce a 18h00.",
+    "message_au_coordinateur": "tente deux fois (16h20 et apres 18h00), REFUSE les deux fois par le serveur (elevated_session_untrusted_device) -- rien envoye. Note laissee ici a defaut."
+  },
+  "consigne_19h45_coordinateur": {
+    "recu": "19h45 : cause isolee (503 Supabase) confirmee comme la bonne lecture -- environnement, pas l'application ; pose du client CPU corrigee ce soir. AUCUNE connexion avant le signal 'STAGING PRET' dans COORDINATION.md. Sans navigateur d'ici la : (1) classer chaque echec du chapitre 15 en BLOCKED_ENV ou candidat d'ecart avec preuve ; (2) ecrire l'ordre exact de reprise du balayage pour une passe unique apres le signal ; (3) relever les ecrans Kraftstoff jamais charges -- ils passent en premier. Pousser l'etat.",
+    "statut": "AUCUNE nouvelle tentative de connexion depuis ce message, comme demande."
+  },
+  "classification_chapitre_15_25_instances": {
+    "methode": "Relecture de ist/kapitel-15.json (mesure du 22.10 07h05, build_servi index-DDW1eYaE.js) et de DEMANDES-MA.jsonl/sim5-kap-ma -- aucune mesure d'ecran n'a ete faite depuis (connexion indisponible toute la journee), donc cette classification reste celle du matin, revalidee par lecture seule (pas de nouvelle preuve ecran a verser).",
+    "S073-M01_a_M05": "5 instances -- DELEGUE_MA (pas un echec, pas un BLOCKED_ENV a moi : geste du salarie, compte p-sim5-m0x reserve a S1-ma, CONSIGNES-SIM5.md §4). Verifie une derniere fois sur origin/sim5/kap-ma (commit be2e9d6ab, avant le passage en veille) : toujours BLOCKED_ENV cote S1-ma elle-meme, cause 'Keine anstehende Schicht gefunden' (S028 NOT_RUN). AUCUN candidat d'ecart : rien n'a ete vu de travers a l'ecran, seulement un prerequis absent.",
+    "S074-M01_a_M05": "5 instances -- BLOCKED_ENV. Cause : depend de S073 (Anfrage a decider), jamais joue. Preuve : evidence/S074-S077-bloque/rapport.json (0/9 puis 0/0 Anfragen portant une identite du jeu, deux mesures independantes 21.10 23h et 22.10 07h05).",
+    "S075-M01_a_M05": "5 instances -- BLOCKED_ENV. Cause : depend de S074. Meme preuve. Porte EN PLUS un geste mitarbeiter (depot du justificatif), deja annonce dans DEMANDES-MA.jsonl pour S1.",
+    "S076-M01_a_M05": "5 instances -- BLOCKED_ENV. Cause : depend de S075.",
+    "S077-M01_a_M05": "5 instances -- BLOCKED_ENV. Cause : depend de S076.",
+    "aucun_candidat_decart": "Zero candidat d'ecart d'application pose ce jour. La chaine S073->S077 n'a jamais pu etre amorcee par personne (S1-ma reste bloquee en amont par S028/sSeriell, moi par la connexion) : il n'existe donc aucune observation d'un comportement DIFFERENT de l'attendu a rapporter -- seulement l'absence de prerequis, deja nommee et routee (BLANC-S1-chap3-005, fix O2 ecrit mais pas deploye)."
+  },
+  "ecrans_kraftstoff_jamais_charges_passent_en_premier": [
+    "Leitstand -- onglet Belege & Konten (LeitstandBelege.jsx, data-anker=kraftstoff.reiter-belege) : jamais ouvert, aucune preuve d'ecran a ce jour.",
+    "Leitstand -- onglet Zuordnung (LeitstandZuordnung.jsx) : jamais ouvert (onglet conditionnel, kannZuordnen -- a verifier s'il s'affiche meme pour moi).",
+    "Leitstand -- onglet Rückzahlungen (LeitstandRueckzahlungen.jsx, data-anker=kraftstoff.reiter-rueck) : jamais ouvert.",
+    "Leitstand -- onglet Verbrauch (VerbrauchWoche.jsx, data-anker=kraftstoff.reiter-verbrauch) : jamais ouvert -- PRIORITAIRE, c'est aussi le dossier de la clause 523① a verifier.",
+    "Leitstand -- onglet Bericht (LeitstandBericht.jsx) : jamais ouvert.",
+    "Baustellen-Postfach -- panneau Tankbeleg (BaustellenPostfach.jsx, via /plan, icone 🗂 sur un Kasten A/B/C) : jamais ouvert -- necessaire pour l'ordre du coordinateur de 16h00 (saisie des Tankbelege) et pour chercher un eventuel 'Kraftstoffpostfach' distinct (clause 523③).",
+    "Tankkarten / Auswertung / export : jamais localises dans le code ni a l'ecran -- a chercher en premier (peut-etre des sous-vues de Verbrauch/Bericht, ou un ecran separe non encore vu).",
+    "NOTE -- deja charge, donc PAS prioritaire : Leitstand onglet Anfragen (lu deux fois, 21.10 23h et 22.10 07h05, confirme vide des identites du jeu -- seulement a reconfirmer SI DEMANDES-MA.jsonl montre S073 joue entre-temps)."
+  ],
+  "ordre_exact_de_reprise_passe_unique_apres_signal_staging_pret": [
+    "0) Lire COORDINATION.md pour confirmer le signal 'STAGING PRET' et le build_servi annonce AVANT toute connexion.",
+    "1) git fetch origin && merge sim5/kampagne + sim5/kap-06-planung + sim5/kap-ma (verifier une derniere fois S073/S028 sans navigateur).",
+    "2) UNE SEULE connexion p-rolle-kraftstoff (pas de boucle de tentatives cette fois -- si elle echoue, s'arreter et le dire, ne pas marteler).",
+    "3) Relire build_servi des l'arrivee sur /fuel, le noter avant tout le reste.",
+    "4) Onglet Verbrauch EN PREMIER (jamais vu + clause 523① a verifier dans le meme geste) : les 5 identites du jeu apparaissent-elles dans la table hebdomadaire ? une semaine passee (si elle existe) reste-t-elle lisible/figee ? capture restreinte (jamais une ligne nominative sans filtrer les 5 noms du jeu).",
+    "5) Onglets Belege & Konten, Zuordnung, Rückzahlungen, Bericht (jamais vus) -- forme, vide-normal vs ecran-casse, erreurs console, chacun sa capture restreinte.",
+    "6) Baustellen-Postfach -- panneau Tankbeleg (/plan, KW45, icone 🗂 sur Kasten A/B/C) : chercher un 'Kraftstoffpostfach' nomme (clause 523③) AVANT de saisir quoi que ce soit ; si absent, le nommer comme blanc puis jouer kap15-tankbeleg-postfach.mjs (montants fixture 30/25/35 EUR) SI le build_servi correspond toujours a celui annonce par le signal.",
+    "7) Reverifier DEMANDES-MA.jsonl/kap-ma pour S073 -- si joue entre-temps, rejouer S074-S077 (completer kap15-semis-s074-s077.mjs avec l'ancre reelle vue a l'ecran) ; sinon laisser DELEGUE_MA/BLOCKED_ENV comme deja classe.",
+    "8) Tankkarten/Auswertung/export si le temps/la connexion le permettent encore (plus bas en priorite : jamais localises, impact inconnu).",
+    "9) Remplacer entierement ist/kapitel-15.json avec le resultat reel de cette passe (jamais une valeur recopiee depuis l'attendu), commit, push -- UNE SEULE fois en fin de passe plutot que connexion par connexion, pour limiter le nombre de sessions ouvertes sur Supabase pendant que d'autres lignes reprennent aussi."
+  ],
+  "note": "DEMANDES-MA.jsonl porte toujours les 6 entrees de ce train (S073-M01..M05 + l'annonce S075 mitarbeiter), inchangees. Le blocage du chapitre 15 reste un blocage d'ORDRE DE JEU (S028 NOT_RUN, meme cause que BLANC-S1-chap3-005, deja en file de correction O2/O4 — fix ecrit, pas encore deploye) ; s'y ajoute un blocage de CONNEXION (503 Supabase, cause confirmee environnement par la coordination a 19h45) -- en ATTENTE DU SIGNAL 'STAGING PRET', aucune nouvelle tentative de connexion d'ici la. Aucun des deux n'est un ecart a corriger cote Kraftstoff.",
+  "message_22h10_build_servi_attendu": {
+    "recu_de": "coordinateur cloud (session_01CDZeM7WKAVjr3981bFWJjz), via COORDINATION.md commit 62cb9f789, 22h10",
+    "verifie_sur": "git fetch origin sim5/kampagne + lecture directe de COORDINATION.md (lignes ~1712-1720), pas seulement le message relaye",
+    "constat": "build_servi attendu desormais = index-Bm9QYjqY.js sur les DEUX mondes (md5 440b44486fa5), pose depuis le commit 9fc703d83 (cpu/signal-fanout), annonce par la coordination principale a 22h05. AVANT ce build (jusqu'a 17h54 au moins) le build servi etait index-DDW1eYaE.js. A la prochaine (et unique) tentative de connexion, je dois LIRE le build_servi reellement servi et le comparer a index-Bm9QYjqY.js avant de faire confiance a toute mesure -- si un autre build est servi, le signaler comme fenetre CPU (blanc), pas un ecart, meme methode que l'episode 15h40-16h20 de cette meme passe.",
+    "staging_pret_toujours_absent": "Confirme a la source (COORDINATION.md ligne ~1718-1720) : staging repond HTTP 200, mais la migration 20261022130000 (plan_woche plus rapide) n'est PAS posee -- sans elle /plan reste en attente indefinie (pend). Le signal « STAGING PRET » sera ecrit DANS COORDINATION.md par la coordination (principale ou cloud) SEULEMENT. AUCUNE connexion de ma part jusqu'a ce signal explicite, inchangeage depuis la consigne de 19h45.",
+    "ordre_de_reprise_campagne_rappele": "Le message precise aussi (hors de mon perimetre direct, pour memoire) : ordre de reprise inchange = S028 puis S034, une connexion espacee a la fois -- cela concerne les lignes qui jouent S028/S034 (planung), pas Kraftstoff directement, mais confirme que S028 (prerequis de S073, donc du chapitre 15) reste bien le premier geste attendu apres le signal, cote planung."
+  },
+  "signal_staging_pret_22h30_et_creneaux_22h35": {
+    "verifie_sur": "git fetch origin sim5/kampagne, lecture directe de COORDINATION.md (commit df123537d, sections '22.10, 22 h 30' et '22.10, 22 h 35'), pas seulement le message relaye.",
+    "constat": "STAGING PRET est reellement ecrit par la coordination principale (22h30) : 3 migrations posees (130000, 234500, 000500), build_servi final = index-Bm9QYjqY.js. Le coordinateur cloud (22h35) organise la reprise en CRENEAUX DE 10 MINUTES, UNE SEULE CONNEXION A LA FOIS sur les 12 lignes, dans un ordre fixe.",
+    "mon_creneau": "# 9, a 00 h 00 (narratif), tache = 'Soll + 523'. Ouvrir ma connexion AU DEBUT de ce creneau, la fermer AVANT sa fin (avant 00h10, debut du creneau suivant), pousser mon ist, puis ecrire dans COORDINATION.md une ligne 'Kraftstoff : creneau rendu a HH h MM'.",
+    "regle_premier_geste": "Tout premier geste de ma connexion = lire build_servi sur la page. Si ce n'est PAS index-Bm9QYjqY.js, m'arreter immediatement (fenetre de pose, pas une mesure valide).",
+    "regle_incident": "Une 503, un 429 ou une requete qui reste pendante (jamais de reponse dans le delai) -> classer BLOCKED_ENV avec preuve (capture/instrumentation reseau comme _diag-garde-netz3.mjs), rendre le creneau, NE PAS insister ni retenter dans le meme creneau.",
+    "rien_avant_mon_tour": "Je n'ouvre AUCUNE connexion avant mon tour : les creneaux 1 a 8 (S1-bureau, S1-planung, S1-ma, Lohn, LN+Statistik, Material, Fuhrpark, Fahrgemeinschaft) doivent passer avant moi. Je surveille COORDINATION.md (git fetch seul, sans navigateur) pour voir ces creneaux se rendre un par un, et je ne me connecte que lorsque mon tour est raisonnablement arrive (ou qu'un message du coordinateur me l'indique explicitement)."
+  },
+  "plan_execution_connexion_unique_creneau_9": [
+    "0. git fetch + merge sim5/kampagne une derniere fois juste avant d'ouvrir, pour prendre tout changement de derniere minute (ex. un creneau annule/redonne).",
+    "1. Ouvrir UNE SEULE connexion p-rolle-kraftstoff (comptes.mjs#ouvrirCompte).",
+    "2. Lire build_servi immediatement. Si != index-Bm9QYjqY.js : noter BLOQUE_BUILD, fermer, rendre le creneau, ne PAS mesurer.",
+    "3. Si build correct : aller direct a l'onglet Verbrauch (clause 523①) -- deja identifie comme la verification prioritaire (VerbrauchWoche.jsx, tableau hebdomadaire par Mitarbeiter). Capturer ecran (filtre des 5 identites de jeu uniquement) + noter presence/forme.",
+    "4. Puis parcourir les ecrans jamais charges dans l'ordre deja ecrit (ecrans_kraftstoff_jamais_charges_passent_en_premier) tant que le temps du creneau le permet : Belege & Konten, Zuordnung, Ruckzahlungen, Bericht, Baustellen-Postfach (panel Tankbeleg, verifier aussi clause 523③ -- un Kraftstoffpostfach dedie existe-t-il, ou seulement ce panel generaliste ?).",
+    "5. Si le temps restant le permet seulement : Tankkarten/Auswertung/export.",
+    "6. A 2 minutes de la fin du creneau (peu importe ou j'en suis) : arreter la mesure, fermer la connexion proprement (pas de deconnexion brutale qui laisserait une session ouverte pour le prochain creneau).",
+    "7. Remplacer ist/kapitel-15.json si le chapitre 15 a avance (S073 toujours verifie en premier via DEMANDES-MA.jsonl -- si toujours BLOCKED_ENV, le noter une derniere fois sans rejouer S074-S077).",
+    "8. git add + commit + push le ist et l'etat MIS A JOUR (un seul commit, pas un par ecran, pour rester dans le temps du creneau).",
+    "9. Ecrire dans COORDINATION.md (append) : 'Kraftstoff : creneau rendu a HH h MM' + un resume d'une ligne (ecarts trouves / rien a signaler / BLOQUE_BUILD), puis push ce fichier aussi.",
+    "3bis. Juste apres Verbrauch/523 (ou avant, selon le temps restant) : prouver a l'ecran, dans cet ordre, les trois regles de Wilfrid (23h45) -- (a) ZWEITBELEG : poser un 2e Tankbeleg sur une demande existante, verifier liste+detail+apres reload ; (b) FREIGABE : relever le montant freigegeben AVANT, l'actualiser, relever l'etat APRES dans le MEME geste ; (c) TREFFPUNKT : ouvrir une Tankanfrage, choisir un chantier, verifier si le Treffpunkt est propose/repris d'un geste. Pour chacune : capture + heure a la seconde + verdict PASS/FAILED/BLANC-a-construire. Ne RIEN corriger (O6 le fera apres)."
+  ],
+  "trois_regles_wilfrid_23h45_a_prouver_creneau_9": {
+    "verifie_sur": "CONSIGNES-SIM5.md ligne ~272 (commit b1355e642, mots de Wilfrid cites directement) ET COORDINATION.md (commit 998330ea5, tableau 23h50) -- pas seulement le message relaye du coordinateur.",
+    "regle_1_ABW-KRAFTSTOFF-ZWEITBELEG-01": "Ajouter un DEUXIEME Tankbeleg a une meme demande (Anfrage). Les DEUX Belege doivent rester visibles PARTOUT : liste, detail, apres rechargement complet de la page. Aucun masque, remplacement ni agregation silencieuse.",
+    "regle_2_ABW-KRAFTSTOFF-FREIGABE-01": "Actualiser le montant freigegeben (relever l'etat AVANT puis APRES). La Freigabe doit se poser AUTOMATIQUEMENT dans le MEME geste -- montant et etat ne doivent jamais diverger, pas de seconde validation separee.",
+    "regle_3_ABW-KRAFTSTOFF-TREFFPUNKT-01": "Dans une Tankanfrage, choisir un chantier. L'ecran doit PROPOSER le Treffpunkt lie a ce chantier (Wochenplan / fiche Baustelle) comme adresse, repris d'un geste (bouton/action 'Treffpunkt uebernehmen'), modifiable -- jamais impose en silence.",
+    "format_de_preuve_exige": "Pour CHACUNE des trois : verdict PASS ou FAILED, avec capture(s) d'ecran (filtrees aux 5 identites de jeu uniquement) et heure A LA SECONDE. Une fonction ABSENTE de l'ecran = BLANC 'a construire' (ordre du 14h15), ni un PASS ni un FAILED -- ne pas la classer comme ecart si elle n'existe simplement pas encore.",
+    "ne_rien_corriger": "Je ne corrige RIEN sur ces trois points : O6 (module kraftstoff) code APRES ma preuve, rouge d'abord. Mon seul role est la preuve a l'ecran.",
+    "effet_de_bord_paie": "Si l'actualisation du montant (regle 2) touche le Tankgeld (clause 269), noter le montant exact AVANT/APRES -- la ligne Lohn le relira a son tour suivant (creneau 4 deja rendu a 23h10, ou creneau 13 a 00h40)."
+  },
+  "creneau_9_resultat": {
+    "quand": "2026-10-22T18:34:33Z a 2026-10-22T18:35:04Z (31s, echec avant d'atteindre la page)",
+    "script_utilise": "scripts/sim5/kap15-creneau9-passe-unique.mjs (ecrit cette passe, node --check OK avant execution)",
+    "erreur_exacte": "connexion refusee pour p-rolle-kraftstoff : « Keine Verbindung zum Server » : l'ecran de travail est hors d'atteinte, la session n'y est pour rien",
+    "detail_garde": "console : 'p-rolle-kraftstoff : 3 ecriture(s) spontanee(s) arretee(s) par la garde — POST /auth/v1/token, GET /rest/v1/profiles' -- cette fois c'est gardeJeuPoser (garde-reseau.mjs) qui abandonne, AVANT tout retour serveur observe (pas confirme comme 503 cette fois, contrairement a BLANC-...-2).",
+    "build_servi_lu": null,
+    "ecrans_atteints": [],
+    "classement": "BLOQUE_ENV (BLANC-S1bis-002-CONTREVERIF-KRAFTSTOFF-3, 3e contre-verification independante de la meme famille)",
+    "4_regles_wilfrid": "AUCUNE testee (connexion jamais etablie) -- ABW-KRAFTSTOFF-ZWEITBELEG-01/-FREIGABE-01/-DOPPELBELEG-01 restent A TESTER ; ABW-KRAFTSTOFF-TREFFPUNKT-01 deja identifie NON TESTABLE avec mon compte (ecran MA, pas gestionnaire) -- a deleguer, code relu : aucune occurrence de 'Treffpunkt' dans src/modules/kraftstoff/ (indice fort de BLANC a construire, a confirmer par une ligne MA).",
+    "523_verbrauch": "NON teste (connexion jamais etablie).",
+    "a_refaire_au_prochain_tour": "Script deja pret (kap15-creneau9-passe-unique.mjs) -- relancer une SEULE fois au prochain tour du relais sans horloge, sans modification sauf si le build_servi attendu change."
+  },
+  "relais_sans_horloge_corrige": {
+    "verifie_sur": "COORDINATION.md (origin/sim5/kampagne, entrees '20h35 (heure REELLE)' et 'REPRISE DES MESURES -- LE RELAIS REMPLACE L'HORLOGE', suivant commit 9e220b24d).",
+    "constat": "Les heures de creneaux ('22h40', '00h00'...) etaient en avance d'environ deux heures sur l'heure reelle, de facon non constante -- l'ORDRE des lignes reste juste, les heures non. Le relais est desormais SANS HORLOGE : chaque ligne ouvre SEULEMENT quand la precedente a ecrit '<ligne> : creneau rendu' au journal. Ordre redemarre depuis S1-planung : S1-planung -> S1-ma -> Lohn -> LN+Statistik -> Material -> Fuhrpark -> Fahrgemeinschaft -> KRAFTSTOFF -> Unterkunft -> QM -> S1-bureau.",
+    "erreur_que_j_ai_commise_et_corrigee": "Ma tentative de connexion (18h34-18h35 UTC, BLOCKED_ENV) a ete faite et son 'creneau rendu' poste AVANT que les 7 lignes qui me precedent dans ce nouvel ordre (S1-planung..Fahrgemeinschaft) n'aient rendu le leur -- j'etais hors tour, meme si l'echec (avant toute page atteinte) a rendu une collision reelle improbable. Note corrective postee dans COORDINATION.md (18h39 UTC), RIEN efface (regle d'append-only).",
+    "regle_desormais_appliquee": "N'OUVRIR qu'apres avoir lu explicitement 'Fahrgemeinschaft : creneau rendu' dans COORDINATION.md -- pas avant, pas sur une estimation d'heure. Une ligne qui ne rend pas sous 40 minutes REELLES est declaree sautee par le coordinateur (pas par moi) -- je n'anticipe pas ce sautage non plus, j'attends que le coordinateur l'ecrive."
+  },
+  "position_relais_verifiee_19h18": {
+    "verifie_sur": "sim5/kampagne (59a1a0f5c) + lecture DIRECTE des branches sim5/kap-14-material, sim5/kap-11-fuhrpark, sim5/kap-13-fahrgemeinschaft (meme methode que Lohn pour S1-ma).",
+    "constat": "Lohn (18h39) et LN+Statistik (18h55) ont rendu. Material (devant moi) n'a PAS rendu -- sa branche kap-14-material est STALE (arretee a l'entree '22h10' d'avant STAGING PRET, n'a meme pas fusionne le signal du relais sans horloge) : semble inactive/bloquee, pas encore ouverte sur ce tour. Fuhrpark attend explicitement Material (commit ed79ee8f6). Fahrgemeinschaft a fait la MEME erreur que moi (ouverture anticipee sur l'ancien tableau d'heures, build_servi confirme correct mais ecran Fahrgemeinschaft en echec, BLANC-TRAINFG-creneau8-001), s'est corrigee et attend maintenant explicitement Material PUIS Fuhrpark avant de rendre son propre creneau.",
+    "consequence": "Mon tour reste a une distance INCONNUE (Material peut agir, ou le coordinateur peut le declarer saute apres 40 min reelles sans reponse -- ce n'est pas a moi de le forcer). Je continue a attendre 'Fahrgemeinschaft : creneau rendu' sans rien anticiper, comme annonce."
+  },
+  "ajout_A17_coordinateur_19h17": {
+    "verifie_sur": "message relaye (coordinateur cloud, relance 5 min, 19h17) -- pas encore retrouve textuellement sur sim5/kampagne a cette heure, mais coherent avec ECRANS-MANQUANTS.md (A17 : paie au centime, couts au Statistiker) cite dans la repartition 20h45 (deja fusionnee).",
+    "tache": "Verifier a l'ecran : le Tankgeld (montant freigegeben) apparait-il bien dans le cout total de la Baustelle releve par le Statistiker ? Code deja repere (LeitstandBericht.jsx:92, Kpi 'Baustellen (mit Schicht)' = euro(summe.baustellen.freigegeben)) -- la capture du tour 'Bericht' (deja prevue dans mon script, phase 3) suffira a verifier cela a l'ecran, aucune modification de script necessaire."
+  },
+  "relais_suspendu_19h27": {
+    "verifie_sur": "COORDINATION.md (origin/sim5/kampagne, commit 9ebea32bb, entree '19h27 UTC (reel) -- Coordinateur cloud : relais SUSPENDU').",
+    "constat": "Le relais de mesure est SUSPENDU jusqu'a ce que la coordination principale ecrive 'staging sain' ICI. Quatre constats concordants en 27 minutes reelles : POST /auth/v1/token sans reponse (LN+Statistik, 18h52 et 19h18), 503 repetes sur profiles/app_state sous chefin (S1-bureau, 19h17-19h19), malgre build_servi conforme. MON PROPRE constat BLOCKED_ENV du creneau 9 (18h34-18h35, gardeJeuPoser abandonnant POST /auth/v1/token et GET /rest/v1/profiles) s'inscrit dans cette MEME serie -- confirme independamment par 3 autres lignes/comptes differents : ce n'est PAS specifique a p-rolle-kraftstoff ni a ma methode. Le creneau de Material reste OUVERT et N'EST PAS saute : les 40 minutes sont GELEES pendant la suspension et reprennent a l'annonce 'staging sain'.",
+    "consequence": "AUCUNE connexion de ma part (ni de personne) jusqu'a 'staging sain'. Rien a faire que surveiller COORDINATION.md ; pas de perte de temps a verifier Material/Fuhrpark/Fahrgemeinschaft individuellement tant que la suspension tient -- leur horloge est gelee comme la mienne le serait."
+  },
+  "staging_sain_21h50_reel": {
+    "verifie_sur": "COORDINATION.md (origin/sim5/kampagne, commit ade37d826, entree '21h50 (reel) -- STAGING SAIN').",
+    "constat": "Redemarrage du projet staging par le terminal de Wilfrid (21h38m55s, POST restart), tout vert a 21h43m42s (auth/rest/db/realtime ACTIVE_HEALTHY), preuves 6/6 sur deux sondes independantes. Le relais de mesure peut reprendre : Material d'abord (ses 40 min gelees reprennent).",
+    "position_verifiee_sur_les_branches": "Material A DEJA RENDU son creneau -- 'Material : creneau rendu a 19h20' trouve DIRECTEMENT sur sa branche sim5/kap-14-material (commit 654b2f3a2), ANTERIEUR a la suspension elle-meme (19h27) -- pas encore fusionne dans kampagne. Fuhrpark (sim5/kap-11-fuhrpark) n'a PAS encore rendu (dernier commit = simple merge de kampagne, 21h45, aucune ligne 'creneau rendu'). Fahrgemeinschaft (sim5/kap-13-fahrgemeinschaft) attend toujours explicitement Material PUIS Fuhrpark (dernier commit 20h31, n'a pas encore vu le rendu de Material).",
+    "consequence": "Toujours PAS mon tour : Fuhrpark doit rendre, PUIS Fahrgemeinschaft doit rendre, avant moi. Surveillance resserree car le staging vient de revenir sain -- les lignes vont probablement s'enchainer vite maintenant."
+  },
+  "creneau_9_tentative_4_resultat": {
+    "quand": "2026-10-22T20:25:18Z a 2026-10-22T20:25:42Z (24s)",
+    "progres_vs_tentatives_precedentes": "Login REUSSI pour la premiere fois cette passe (apres redimensionnement staging en Small), build_servi LU et CONFORME (index-Bm9QYjqY.js).",
+    "blocage": "Page bloquee sur 'Profil wird geladen ...' (ecran de chargement du profil utilisateur), puis 101 ecritures spontanees arretees par la garde (POST /auth/v1/token, GET /rest/v1/profiles, GET /rest/v1/app_state, GET /rest/v1/app_config, POST /rest/v1/rpc/plan_woche_lesen, GET /auth/v1/user, POST /rest/v1/rpc/glocke_senden) -- coherent avec une boucle de reessai contre un backend qui ne repond pas au chargement du profil.",
+    "classement": "BLOQUE_ENV (BLANC-S1bis-002-CONTREVERIF-KRAFTSTOFF-4, 4e contre-verification independante de la meme famille)",
+    "4_regles_wilfrid": "AUCUNE testee (profil jamais charge, aucun menu Kraftstoff accessible).",
+    "523_verbrauch": "NON teste (meme cause).",
+    "a_refaire_au_prochain_tour": "Script inchange, relancer UNE SEULE fois au prochain tour -- surveiller si 'Profil wird geladen' persiste (signe d'un probleme specifique au chargement du profil, distinct des 503 deja vus ailleurs)."
+  }
+}
