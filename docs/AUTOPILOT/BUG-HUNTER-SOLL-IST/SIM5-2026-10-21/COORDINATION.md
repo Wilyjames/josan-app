@@ -6138,5 +6138,4 @@ unique ajouté). **Preuve** :
 `evidence/TRAIN3-NOTIFY-p-sim5-m01/benachrichtigungen-apres-activation.png`
 (capture bornée à la carte, aucune liste de personnes).
 
-**S1-ma : créneau rendu T3** — sha du commit qui porte cette entrée donné
-en relais après push ; puis je m'arrête, Lohn passe après moi.
+**S1-ma : créneau rendu T3 cbd9861ee** — je m'arrête, Lohn passe après moi.
