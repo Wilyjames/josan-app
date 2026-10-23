@@ -262,5 +262,13 @@
     "gate_sweep_apres_les_deux": "679 portes, gruen 4245, rot 0, ohne 3224, ohneTor 68 — identique a avant, registre `src/diagnose/gate-sweep.json` non touche d'un octet.",
     "preuve": "fix/DEUX-ROUGES-A-MOI.md",
     "pour_LN_Statistik_et_S1_bureau_qui_mesureront_a_l_ecran": "LE BALISAGE DE CE BLOC A CHANGE avec le correctif ① : le conteneur `<div className=\"st-seaue\">` n'existe plus, c'est un fragment. RIEN ne s'y accrochait (verifie : aucun banc, aucune sonde d'ecran, aucun selecteur ne nomme `st-seaue` — seuls mes propres documents). Par quoi prendre le bloc : chaque seau est une ligne `.hint` portant 💠 puis le libelle traduit, et la phrase d'explication est une `.hint.muted`. Les trois libelles sont au dictionnaire dans les cinq langues : « Bezahlte Abwesenheiten (ohne Baustelle) », « Mindestlohn-Aufstockung (ohne Baustelle) » et « Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge. ». SI VOUS VOULEZ UNE ANCRE DE CLASSE, je la pose en un mot : `hint st-seaue` sur chaque ligne passe le banc `design.klassen-existieren` sans rien inventer, puisqu'il ne juge que les classes SEULES sur leur element et tient pour legitime un modificateur pose a cote d'une classe definie. Je ne l'ai PAS posee de moi-meme : personne ne l'a demandee, et construire pour un besoin non enonce n'est pas mon role."
+  },
+  "A17_au_banc_le_null_euro_d_octobre": {
+    "demande": "la coordination (23.10, 02:24Z) : reproduire au banc, hors ligne, le calcul A17 sur la forme des donnees des 5 sujets, pour trancher entre CALCUL FAUX et DONNEE ABSENTE.",
+    "verdict": "DONNEE ABSENTE — le mois mesure (octobre) ne porte aucune ecriture financiere, par construction de la fixture. CALCUL FAUX est EXCLU par mesure : en novembre, l'euro tombe au centime sur l'oracle.",
+    "banc": "src/modules/lohn/__tests__/sim5-a17-nachweis-null-euro-im-oktober.test.js — 7/7 vert, oracle lu tel quel, aucun code de production touche. Voisins rejoues : src/modules/lohn = 166 fichiers, 1797 tests verts.",
+    "ce_que_Lohn_peut_lire_sans_nouvelle_connexion": "0,00 € AVEC la phrase du n°138 -> taux manquant ; 0,00 € SANS la phrase -> mois sans heure facturable, zero exact. Condition : `n.lohnkosten.grundlohn.stunden > 0 && !n.lohnkosten.gesamt`.",
+    "garde_fou": "NE PAS refaire SOLL-RECALCUL.json contre l'etat actuel : il decrit novembre, pas octobre. Le regenerer detruirait l'oracle de la mesure a venir.",
+    "preuve": "fix/A17-NULL-EURO-OCTOBRE.md"
   }
 }
