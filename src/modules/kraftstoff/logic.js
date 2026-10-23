@@ -14,12 +14,14 @@ import { darfSchreiben, istProfil } from "../../lib/roles.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
 import { belegverlustPruefung } from "./plausibilitaet.js";
-import { doppelBelege } from "./doppelbeleg.js";
-import { VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js";
 // 24.09.2026 · n°453 — `berlinDatum` : la relance dit le JOUR du fait, jamais
 // son âge. Voir le pavé devant `tankbelegMahnungen`.
 import { berlinDatum, berlinTag } from "../../lib/dates.js";
 import { tagEnde } from "../../lib/ladeplan.js";
+// RELECTURE LOT C (23.10) : un import neuf va en fin de bloc, jamais au
+// milieu — rien, avant cette ligne, ne change de numero.
+import { doppelBelege } from "./doppelbeleg.js";
+import { VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js";
 
 // 03.09 (17 h 30) : les refus de l'entrée 76 portaient leur ADRESSE D'EXEMPLE
 // et leur « Straße + Ort » DANS la chaîne — un littéral d'un seul bloc que le
@@ -891,40 +893,6 @@ export function ocrLuecken(beleg) {
   return { dateien, mehrfach };
 }
 
-/** Ordre de Wilfrid, 23.10 (§0 bis point 7, A2) : « si un tankbeleg est
- *  doppel ca doit signaler ». `doppelBelege` (doppelbeleg.js) juge déjà DEUX
- *  Belege donnés — AUCUNE autorité neuve ici, cette fonction rassemble
- *  seulement les AUTRES Belege RÉELS à lui présenter : toute Anfrage de
- *  `anfragen` qui porte un Beleg, hors le Beleg lui-même (même id exclu,
- *  même s'il apparaît plusieurs fois — une carte ne se double jamais
- *  elle-même). Les plus sûrs d'abord (même tri que `doppelBelege`), pour
- *  que l'écran qui n'en montre qu'un montre le bon. */
-export function doppelbelegSignale(beleg, anfragen) {
-  if (!beleg) return [];
-  const andere = (anfragen || [])
-    .map((a) => a && a.beleg)
-    .filter((b) => b && b.id !== beleg.id);
-  return doppelBelege(beleg, andere);
-}
-
-/** ORDRE DE WILFRID (23.10 05h05, §0 bis — CONSIGNES-SIM5.md, commit
- *  6acf3aacf) : « un montant DANS LA TOLERANCE se libère SEUL, HORS
- *  TOLERANCE il attend une main. » Base de comparaison (ses mots) :
- *  l'estimation (= `betragVorschlag`, déjà le km×verbrauch/100×prix
- *  calculé à l'écran de l'Anfrage) et le Tankgeld demandé OU versé.
- *  AUCUNE AUTORITE NEUVE : même tolérance que l'Alarmschwelle
- *  (`VERBRAUCH_SCHWELLE_STANDARD`, repository.js#verbrauchRegeln) — une
- *  seule valeur, lue par les deux usages, comme l'ordre l'exige.
- *  `freigabeKorrigieren` (repository.js) reste un écrit ATOMIQUE pur :
- *  cette décision vit à l'écran, AVANT l'appel, jamais dans le magasin. */
-export function korrekturBrauchtHand({ betragVorschlag, betragNeu, schwelleProzent }) {
-  if (!(betragVorschlag > 0)) return false; // rien a comparer : on ne juge pas ce qu'on ne connait pas
-  if (betragNeu == null || !Number.isFinite(+betragNeu)) return false;
-  const schwelle = +schwelleProzent > 0 ? +schwelleProzent : VERBRAUCH_SCHWELLE_STANDARD;
-  const abweichungPz = Math.abs(+betragNeu - betragVorschlag) / betragVorschlag * 100;
-  return abweichungPz > schwelle;
-}
-
 /** Saldi par Mitarbeiter (dérivés des bewegungen — jamais stockés) +
  *  Freischaltung de l'Aufrechnung. Inclut chaque MA qui a une Anfrage,
  *  une bewegung ou un konto. */
@@ -1766,4 +1734,57 @@ export function belegdifferenzFaelle({ anfragen = [], bewegungen = [], lohnabzue
     });
   }
   return out.sort((x, y) => y.betrag - x.betrag);
+}
+
+// RELECTURE LOT C (23.10) : une fonction neuve se pose APRES la derniere
+// ligne — rien, avant cette ligne, ne change de numero.
+
+/** Ordre de Wilfrid, 23.10 (§0 bis point 7, A2) : « si un tankbeleg est
+ *  doppel ca doit signaler ». `doppelBelege` (doppelbeleg.js) juge déjà DEUX
+ *  Belege donnés — AUCUNE autorité neuve ici, cette fonction rassemble
+ *  seulement les AUTRES Belege RÉELS à lui présenter : toute Anfrage de
+ *  `anfragen` qui porte un Beleg, hors le Beleg lui-même (même id exclu,
+ *  même s'il apparaît plusieurs fois — une carte ne se double jamais
+ *  elle-même). Les plus sûrs d'abord (même tri que `doppelBelege`), pour
+ *  que l'écran qui n'en montre qu'un montre le bon. */
+export function doppelbelegSignale(beleg, anfragen) {
+  if (!beleg) return [];
+  const andere = (anfragen || [])
+    .map((a) => a && a.beleg)
+    .filter((b) => b && b.id !== beleg.id);
+  return doppelBelege(beleg, andere);
+}
+
+/** ORDRE DE WILFRID (23.10 05h05, §0 bis — CONSIGNES-SIM5.md, commit
+ *  6acf3aacf) : « un montant DANS LA TOLERANCE se libère SEUL, HORS
+ *  TOLERANCE il attend une main. » Base de comparaison (ses mots) :
+ *  l'estimation (= `betragVorschlag`, déjà le km×verbrauch/100×prix
+ *  calculé à l'écran de l'Anfrage) et le Tankgeld demandé OU versé.
+ *  AUCUNE AUTORITE NEUVE : même tolérance que l'Alarmschwelle
+ *  (`VERBRAUCH_SCHWELLE_STANDARD`, repository.js#verbrauchRegeln) — une
+ *  seule valeur, lue par les deux usages, comme l'ordre l'exige.
+ *  `freigabeKorrigieren` (repository.js) reste un écrit ATOMIQUE pur :
+ *  cette décision vit à l'écran, AVANT l'appel, jamais dans le magasin.
+ *
+ *  RELECTURE LOT C (23.10, décisions déléguées) :
+ *  ① SANS ESTIMATION, PAS DE LIBÉRATION AUTOMATIQUE — `betragVorschlag`
+ *     absent ou ≤ 0 : aucune comparaison possible, le défaut est PRUDENT
+ *     (une main), jamais permissif.
+ *  ③ PLAFOND DE SÛRETÉ — le réglage sert aussi à l'Alarmschwelle (jusqu'à
+ *     500 %) ; la libération automatique, elle, ne dépasse JAMAIS +100 %
+ *     de l'estimation, quel que soit le réglage.
+ *  ④ comparaison en CENTIMES ENTIERS (betragVorschlag/betragNeu) et en
+ *     DIXIÈMES DE POINT entier (schwelleProzent, déjà arrondi ainsi par
+ *     repository.js#verbrauchRegelnSpeichern) : aucune division flottante
+ *     au bord, un produit de deux entiers comparé à un autre. */
+export function korrekturBrauchtHand({ betragVorschlag, betragNeu, schwelleProzent }) {
+  if (!(betragVorschlag > 0)) return true; // rien a comparer : le prudent est d exiger une main
+  if (betragNeu == null || !Number.isFinite(+betragNeu)) return false;
+  const schwelle = +schwelleProzent > 0 ? +schwelleProzent : VERBRAUCH_SCHWELLE_STANDARD;
+  const schwelleGedeckelt = Math.min(schwelle, 100); // plafond de sûreté (point ③)
+  const vorschlagCent = Math.round(betragVorschlag * 100);
+  const neuCent = Math.round(+betragNeu * 100);
+  const abweichungCent = Math.abs(neuCent - vorschlagCent);
+  const schwelleX10 = Math.round(schwelleGedeckelt * 10); // deja au dixieme (point ④)
+  return abweichungCent * 1000 > schwelleX10 * vorschlagCent;
 }

@@ -64,6 +64,9 @@ export default function KraftstoffEinstellungen({ regeln, drole, schreibRechte, 
         {tt("Nichts wird gesperrt: über der Schwelle erscheint eine Warnung, innerhalb der Schwelle wird die Freigabe automatisch gesetzt.")}
         {regeln && regeln.gesetztVon ? ` ${tt("Zuletzt gesetzt von")} ${regeln.gesetztVon}.` : ""}
       </div>
+      <div className="fns">
+        {tt("Die automatische Freigabe geht nie über +100 % der Schätzung hinaus — auch bei einer höheren Toleranz, die nur für die Alarmschwelle gilt.")}
+      </div>
       {!darf && <div className="fns">{tt("Nur der Kraftstoff-Manager ändert die Toleranz.")}</div>}
     </div>
   );

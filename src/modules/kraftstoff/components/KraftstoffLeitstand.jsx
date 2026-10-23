@@ -22,10 +22,6 @@ import LeitstandBericht from "./LeitstandBericht.jsx";
 import LeitstandZuordnung from "./LeitstandZuordnung.jsx";
 // Clauses 416 et 419 : la semaine estimee, ce qui s en defalque, et l alerte.
 import VerbrauchWoche, { VerbrauchAlarm } from "./VerbrauchWoche.jsx";
-// NOUVEL ORDRE DE WILFRID (23.10, §0 bis) : un endroit nomme pour la
-// tolerance (meme regle que VerbrauchWoche lit deja, meme cle de cache).
-import KraftstoffEinstellungen from "./KraftstoffEinstellungen.jsx";
-import { kraftstoffRepository } from "../repository.js";
 import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt } from "../logic.js";
 // WORTLAUT 269 — le carburant regarde l'Unterkunft AVANT d'überweisen : les
 // maisons (un lit déjà là ?), les décisions de la Dispo (le contrôle déjà
@@ -33,6 +29,11 @@ import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt } from "../logic.j
 // Unterkunft, par ses portes, sans copie.
 import { unterkunftRepository, unterkunftEntscheidungRepository,
   unterkunftEntscheidungRegelnRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
+// RELECTURE LOT C (23.10) : un import neuf va en fin de bloc. NOUVEL ORDRE
+// DE WILFRID (23.10, §0 bis) : un endroit nomme pour la tolerance (meme
+// regle que VerbrauchWoche lit deja, meme cle de cache).
+import KraftstoffEinstellungen from "./KraftstoffEinstellungen.jsx";
+import { kraftstoffRepository } from "../repository.js";
 
 export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordnung, onZuordnen, onAufheben, weeks = [], preisEurL = null, schreibRechte = null, mitarbeiter = [] }) {
   // 04.09.2026 — le PROFIL descend jusqu'au magasin : les portes de révision

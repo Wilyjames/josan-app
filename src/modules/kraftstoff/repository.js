@@ -1086,8 +1086,8 @@ const kv = {
       gesetztVon: r.gesetztVon || null, gesetztAm: r.gesetztAm || null };
   },
 
-  /** Le Kraftstoff-Manager regle le seuil. Rien n est bloque par lui : il
-   *  dit seulement a partir de quand une semaine se signale. */
+  /** Le Kraftstoff-Manager regle le seuil : rien n est bloque pour l alarme
+   *  (jusqu a 500 %), mais la Freigabe auto plafonne a +100 % (logic.js). */
   async verbrauchRegelnSpeichern({ schwelleProzent, akteur = null, rolle = null, schreibRechte = null } = {}) {
     const rf = entscheidungsRechtFehler(rolle, schreibRechte);
     if (rf) throw new Error("Kein Schreibrecht „Kraftstoff“ — die Toleranz wurde entzogen");

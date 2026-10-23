@@ -201,23 +201,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     const b = parseFloat(String(revBetrag).replace(",", "."));
     if (!(b >= 0)) { toast && toast(tt("Freigegebenen Betrag angeben"), "warn"); return; }
     if (!clean(revGrund)) { toast && toast(tt("Grund ist Pflicht"), "warn"); return; }
-    // ORDRE DE WILFRID (23.10 05h05, §0 bis) : « dans la tolerance, liberee
-    // SEULE ; hors tolerance, elle attend une main. » Dans la tolerance :
-    // AUCUN geste de plus (comme aujourd hui). Hors tolerance : la MEME
-    // question que tuAnnehmen/tuAblehnen demandent deja, jamais posee ici
-    // avant ce correctif, quel que soit l ecart.
-    if (korrekturBrauchtHand({ betragVorschlag: a.betragVorschlag, betragNeu: b, schwelleProzent })) {
-      if (!await frage({
-        titel: tt("Betrag weit von der Schätzung entfernt — trotzdem freigeben?"),
-        text: `${wer} · ${schichtLabel} · ${euro(b)}`,
-        details: [
-          a.betragVorschlag != null ? `${tt("Schätzung")}: ${euro(a.betragVorschlag)} → ${euro(b)}` : "",
-          `${tt("Grund")}: „${clean(revGrund)}“`,
-        ].filter(Boolean).join("\n"),
-        gefahr: true,
-        okLabel: tt("Ja, freigeben"),
-      })) return;
-    }
+    if (!(await korrekturKonfirmierung({ a, b, revGrund, wer, schichtLabel, schwelleProzent }))) return;
     setBusy(true);
     try {
       const r = await korrigieren({ anfrageId: a.id, betragNeu: b, grund: revGrund });
@@ -746,4 +730,30 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
       </div>
     </section>
   );
+}
+
+// RELECTURE LOT C (23.10) : une fonction neuve se pose APRES la derniere
+// ligne — rien, avant cette ligne, ne change de numero.
+
+/** ORDRE DE WILFRID (23.10 05h05, §0 bis) : « dans la tolerance, liberee
+ *  SEULE ; hors tolerance, elle attend une main. » Dans la tolerance :
+ *  AUCUN geste de plus (comme avant ce correctif). Hors tolerance : la
+ *  MEME question que tuAnnehmen/tuAblehnen demandent deja (frage()).
+ *  RELECTURE LOT C ① : sans estimation (betragVorschlag absent/≤0),
+ *  korrekturBrauchtHand rend deja TRUE (logic.js) — ici, seul le LIBELLE
+ *  change pour dire pourquoi une main est demandee, sans inventer de
+ *  nouvelle autorite. */
+async function korrekturKonfirmierung({ a, b, revGrund, wer, schichtLabel, schwelleProzent }) {
+  if (!korrekturBrauchtHand({ betragVorschlag: a.betragVorschlag, betragNeu: b, schwelleProzent })) return true;
+  const sansEstimation = !(a.betragVorschlag > 0);
+  return await frage({
+    titel: sansEstimation ? tt("Keine Schätzung — Freigabe von Hand") : tt("Betrag weit von der Schätzung entfernt — trotzdem freigeben?"),
+    text: `${wer} · ${schichtLabel} · ${euro(b)}`,
+    details: [
+      a.betragVorschlag != null ? `${tt("Schätzung")}: ${euro(a.betragVorschlag)} → ${euro(b)}` : "",
+      `${tt("Grund")}: „${clean(revGrund)}“`,
+    ].filter(Boolean).join("\n"),
+    gefahr: true,
+    okLabel: tt("Ja, freigeben"),
+  });
 }

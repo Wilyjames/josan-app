@@ -20,6 +20,9 @@
 //  manquante est : CE correctif a-t-il besoin d'une main ?
 // ============================================================
 import { describe, it, expect } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
 import { korrekturBrauchtHand } from "../logic.js";
 
 describe("korrekturBrauchtHand — dans la tolérance, seule ; hors tolérance, une main", () => {
@@ -48,12 +51,68 @@ describe("korrekturBrauchtHand — dans la tolérance, seule ; hors tolérance, 
     expect(korrekturBrauchtHand({ betragVorschlag: 60, betragNeu: 66, schwelleProzent: null })).toBe(false);
   });
 
-  it("aucune estimation connue (betragVorschlag absent, ex. Besonderheit sans km) : on ne juge pas ce qu'on ne connaît pas — jamais de main imposée faute de donnée", () => {
-    expect(korrekturBrauchtHand({ betragVorschlag: null, betragNeu: 75, schwelleProzent: 20 })).toBe(false);
-    expect(korrekturBrauchtHand({ betragVorschlag: 0, betragNeu: 75, schwelleProzent: 20 })).toBe(false);
+  it("RELECTURE LOT C ① — aucune estimation connue (betragVorschlag absent, ex. Besonderheit sans km) : rien a comparer, le defaut est PRUDENT (une main), jamais permissif", () => {
+    expect(korrekturBrauchtHand({ betragVorschlag: null, betragNeu: 75, schwelleProzent: 20 })).toBe(true);
+    expect(korrekturBrauchtHand({ betragVorschlag: 0, betragNeu: 75, schwelleProzent: 20 })).toBe(true);
   });
 
   it("montant corrigé absent : rien à juger", () => {
     expect(korrekturBrauchtHand({ betragVorschlag: 60, betragNeu: null, schwelleProzent: 20 })).toBe(false);
+  });
+
+  it("RELECTURE LOT C ③ — plafond de sûreté : un réglage à 500 % (valide pour l'Alarmschwelle) ne libère JAMAIS seul au-delà de +100 % de l'estimation", () => {
+    // 60 € -> 125 € = +108,33 % : hors meme un reglage a 500%, la main reste exigee.
+    expect(korrekturBrauchtHand({ betragVorschlag: 60, betragNeu: 125, schwelleProzent: 500 })).toBe(true);
+    // 60 € -> 115 € = +91,67 % : sous le plafond de +100%, se libere seule.
+    expect(korrekturBrauchtHand({ betragVorschlag: 60, betragNeu: 115, schwelleProzent: 500 })).toBe(false);
+    // le bord exact du plafond (betragNeu = 2 x betragVorschlag, +100% exactement) reste dans la tolerance.
+    expect(korrekturBrauchtHand({ betragVorschlag: 60, betragNeu: 120, schwelleProzent: 500 })).toBe(false);
+  });
+
+  it("RELECTURE LOT C ④ — comparaison en centimes entiers, sans derive flottante, sur toute la plage 0,10 € a 200,00 €", () => {
+    // Pour chaque montant de la plage (au centime), deux ecarts choisis en ENTIERS DE CENTIMES
+    // (jamais une division flottante pour construire l'attente) : l'un STRICTEMENT sous 20 %
+    // (floor), l'autre STRICTEMENT au-dessus (ceil) — sans ambiguite d'arrondi possible, meme
+    // pour un tres petit montant (0,10 €) ou une derive binaire (0.1+0.2 !== 0.3 en IEEE754)
+    // ferait basculer un calcul flottant naif au bord.
+    for (let vorschlagCent = 10; vorschlagCent <= 20000; vorschlagCent += 7) {
+      const vorschlag = vorschlagCent / 100;
+      const abwDansLaTolerance = Math.floor(vorschlagCent * 0.19); // toujours < 20% de vorschlagCent
+      const abwHorsTolerance = Math.ceil(vorschlagCent * 0.21); // toujours > 20% de vorschlagCent
+      const neuDansLaTolerance = (vorschlagCent + abwDansLaTolerance) / 100;
+      const neuHorsTolerance = (vorschlagCent + abwHorsTolerance) / 100;
+      expect(korrekturBrauchtHand({ betragVorschlag: vorschlag, betragNeu: neuDansLaTolerance, schwelleProzent: 20 }),
+        `${vorschlag} € -> ${neuDansLaTolerance} € (+19% au plus, schwelle 20%) doit rester dans la tolerance`).toBe(false);
+      expect(korrekturBrauchtHand({ betragVorschlag: vorschlag, betragNeu: neuHorsTolerance, schwelleProzent: 20 }),
+        `${vorschlag} € -> ${neuHorsTolerance} € (+21% au moins, schwelle 20%) doit exiger une main`).toBe(true);
+    }
+    // Le bord exact (100,00 € -> 120,00 €, +20 % exactement pour une schwelle de 20 %) reste
+    // dans la tolerance (comparaison stricte >, jamais >=) ; un centime de plus en sort.
+    expect(korrekturBrauchtHand({ betragVorschlag: 100, betragNeu: 120, schwelleProzent: 20 })).toBe(false);
+    expect(korrekturBrauchtHand({ betragVorschlag: 100, betragNeu: 120.01, schwelleProzent: 20 })).toBe(true);
+  });
+});
+
+describe("RELECTURE LOT C ① — la carte dit pourquoi une main est demandée (pas de main sans motif)", () => {
+  // frage() sans hote monte n'aboutit JAMAIS (lib/frage.js : « on ne devine
+  // jamais un oui »), donc on ne peut pas attendre korrekturKonfirmierung —
+  // meme convention que agenten-bauE-frage-ln.test.js : lecture de source.
+  const src = fs.readFileSync(
+    path.join(process.cwd(), "src/modules/kraftstoff/components/LeitstandAnfragen.jsx"),
+    "utf8",
+  );
+
+  it("le libellé « sans estimation » existe, distinct du libellé « écart »", () => {
+    expect(src).toMatch(/tt\("Keine Schätzung — Freigabe von Hand"\)/);
+    expect(src).toMatch(/tt\("Betrag weit von der Schätzung entfernt — trotzdem freigeben\?"\)/);
+  });
+
+  it("le choix du libellé se décide sur betragVorschlag, avant l'appel à frage()", () => {
+    const iSansEstimation = src.indexOf("const sansEstimation = !(a.betragVorschlag > 0);");
+    const iFrage = src.indexOf("return await frage({");
+    const iTitel = src.indexOf("titel: sansEstimation ?");
+    expect(iSansEstimation).toBeGreaterThan(-1);
+    expect(iFrage).toBeGreaterThan(iSansEstimation);
+    expect(iTitel).toBeGreaterThan(iFrage);
   });
 });
