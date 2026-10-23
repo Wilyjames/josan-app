@@ -13887,6 +13887,7 @@ export default {
     "Keine Schätzung — Freigabe von Hand": "Aucune estimation — libération manuelle",
     "Toleranz wird geladen — Freigabe von Hand": "Tolérance en cours de chargement — libération manuelle",
     "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Pas d'autorisation : le rôle « {rolle} » ne peut pas écrire dans le domaine « {bereich} »",
+    "Plan-Speicher wird geladen …": "Chargement du stockage du plan …",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27754,6 +27755,7 @@ export default {
     "Keine Schätzung — Freigabe von Hand": "No estimate — manual release",
     "Toleranz wird geladen — Freigabe von Hand": "Tolerance loading — manual release",
     "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "No permission: role “{rolle}” may not write in the “{bereich}” area",
+    "Plan-Speicher wird geladen …": "Loading plan storage …",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41621,6 +41623,7 @@ export default {
     "Keine Schätzung — Freigabe von Hand": "Tahmin yok — elle onay",
     "Toleranz wird geladen — Freigabe von Hand": "Tolerans yükleniyor — elle onay",
     "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Yetki yok: „{rolle}“ rolü „{bereich}“ alanında yazamaz",
+    "Plan-Speicher wird geladen …": "Plan deposu yükleniyor …",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55494,6 +55497,7 @@ export default {
     "Keine Schätzung — Freigabe von Hand": "Brak szacunku — zatwierdzenie ręczne",
     "Toleranz wird geladen — Freigabe von Hand": "Tolerancja się wczytuje — zatwierdzenie ręczne",
     "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Brak uprawnień: rola „{rolle}” nie może pisać w obszarze „{bereich}”",
+    "Plan-Speicher wird geladen …": "Wczytywanie magazynu planu …",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -69362,5 +69366,6 @@ export default {
     "Keine Schätzung — Freigabe von Hand": "Fără estimare — eliberare manuală",
     "Toleranz wird geladen — Freigabe von Hand": "Toleranța se încarcă — eliberare manuală",
     "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Fără permisiune: rolul „{rolle}” nu poate scrie în zona „{bereich}”",
+    "Plan-Speicher wird geladen …": "Se încarcă stocarea planului …",
   }
 };
