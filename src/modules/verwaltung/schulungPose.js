@@ -26,9 +26,9 @@
 //     refuse (ereignisse.js : « figerait la langue de celui qui a POSÉ ») :
 //     c'est la langue de l'UNIQUE lecteur, connue à l'émission. La cloche
 //     reste juste — `tt()` d'un texte déjà dans la langue le rend tel quel.
-//     Une Gruppenschulung (`ma:*`) n'a pas UN lecteur : son titre reste la
-//     clé allemande, traduite chez chacun par la cloche. Le push de groupe
-//     reste allemand ; c'est dit, pas caché.
+//     Une Gruppenschulung (`ma:*`) n'a pas UN lecteur : `avisInSeinerSprache`
+//     la rend telle quelle. T6-G (bas du fichier) l'éclate à l'émission en
+//     avis nominatifs quand un titre s'y dit autrement : chacun sa langue.
 //
 //  ② LE CONFLIT N'ÉTAIT PAS NOMMÉ À CELUI QUI POSE. Poser une Schulung sur un
 //     jour où l'homme est DÉJÀ planifié réussissait sans un mot côté
@@ -43,6 +43,7 @@ import { clean, gleicherName } from "../../lib/format.js";
 import { sGet } from "../../lib/storage.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 import { tt, ttFor, uebersetzungenLaden } from "../../i18n.js";
+import { notificationsRepository } from "../notifications/repository.js"; // T6-G : l'émission éclatée de la Gruppenschulung (bas du fichier)
 
 /** Les phrases de l'écran — en allemand, `tt()` au rendu, cinq langues dans
  *  i18n.auto.js. Écrites en LITTÉRAL dans `schulungKonfliktSatz` aussi, pour
@@ -160,4 +161,91 @@ export async function avisInSeinerSprache(n, sd = null) {
   try { await uebersetzungenLaden(L); } catch { return n; }
   const titel = ttFor(L, n.titel);
   return titel && titel !== n.titel ? { ...n, titel } : n;
+}
+
+// ============================================================
+//  23.10.2026 · T6-G — LA GRUPPENSCHULUNG : CHACUN LIT LE PUSH DANS SA LANGUE.
+//
+//  LE RESTE DU ① CI-DESSUS. Une Gruppenschulung part à `ma:*` ; son titre
+//  restait la clé allemande, faute d'UN lecteur. MESURÉ avant d'écrire :
+//   · le serveur éclate DÉJÀ `ma:*` en une ligne PAR destinataire
+//     (`glocke_empfaenger`, migration 20261010110000 ; `notify`), et le push
+//     (`push-dispatch`) lit le `titel` de CHAQUE ligne — le même pour tous.
+//     Aucune porte client ne donne à une ligne de diffusion un titre par
+//     lecteur, et toucher le serveur est hors de ce lot ;
+//   · la cloche in-app de `ma:*` est UNE entrée au magasin (`passtZuWho`),
+//     lue par chacun.
+//  L'avis de groupe est donc ÉCLATÉ À L'ÉMISSION en avis NOMINATIFS
+//  (`ma:<id>`, un par fiche des Stammdaten), et chacun reçoit son titre par
+//  `avisInSeinerSprache` — la seule forme où la doctrine d'ereignisse.js
+//  permet de dire le titre plat dans une langue : celle du lecteur UNIQUE.
+//  Le corps (`textTeile`, « alle » compris) et le texte plat ne bougent pas.
+//
+//  POURQUOI CE N'EST PAS UNE AVALANCHE. Côté serveur, une ligne par homme
+//  avant comme après. Côté cloche, chaque homme lit UNE entrée, avant comme
+//  après (banc t6g-…, cas ①④). Seul le magasin `state:notifv2` porte N
+//  entrées au lieu d'une pour un avis éclaté.
+//
+//  ET LA DOCTRINE DU n°425 RESTE LA RÈGLE (S23, ereignisse.js : « une seule
+//  cloche écrite, et jamais une boucle sur les Stammdaten »). On n'éclate QUE
+//  si l'éclatement change un écran verrouillé — au moins un titre qui se dit
+//  autrement. Personne hors de l'allemand, une clé sans traduction, des
+//  fiches illisibles ou vides : l'avis part tel quel, à `ma:*`, et personne
+//  ne le perd faute de liste.
+//
+//  L'IDEMPOTENCE : `<préfixe><sid>:<maId>`, déterministe — la garde de
+//  `sende` et le `on conflict (empfaenger_id, quelle_id)` du serveur
+//  tiennent pour chaque homme. ET LE PASSAGE D'UNE FORME À L'AUTRE (un avis
+//  `ma:*` déjà posé, une Schulung qui passe du groupe à un nom ou l'inverse)
+//  ne laisse pas deux cloches pour un fait : après l'émission, les sœurs de
+//  la MÊME Schulung et de la MÊME famille qui ne font plus partie du lot
+//  sont retirées — best-effort, comme `melde` : un ménage raté ne fait pas
+//  échouer l'inscription, et rien n'est retiré si l'émission a échoué.
+// ============================================================
+/** L'id de base d'un avis de Schulung (`schulung-angekuendigt:<sid>`) ; les
+ *  avis éclatés y ajoutent `:<maId>`. */
+const schwesterVon = (basis) => (id) => {
+  const s = String(id || "");
+  return s === basis || s.startsWith(basis + ":");
+};
+
+/** PUR (au chargement des langues près). L'avis tel qu'il partira : UN avis
+ *  (nominatif dans sa langue, ou de groupe tel quel), ou un avis PAR homme
+ *  quand au moins un titre se dit autrement que la clé. Rend une liste. */
+export async function avisFuerJeden(n, sd = null) {
+  if (!n) return [];
+  if (n.an !== "ma:*") return [await avisInSeinerSprache(n, sd)];
+  const ids = [...new Set((sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : [])
+    .map((m) => clean(m && m.id)).filter(Boolean))];
+  if (!ids.length) return [n];
+  const lot = [];
+  for (const maId of ids) lot.push(await avisInSeinerSprache({ ...n, id: `${n.id}:${maId}`, an: "ma:" + maId }, sd));
+  return lot.some((x) => x.titel !== n.titel) ? lot : [n];
+}
+
+/** L'émission d'un avis de Schulung — le contrat de `melde`
+ *  (repository.js) : `{ ok, grund }`, ou `null` quand il n'y avait rien à
+ *  envoyer ; une cloche muette ne fait JAMAIS échouer l'action métier. */
+export async function schulungMelden(n, sd = null) {
+  if (!n) return null;
+  let lot;
+  try {
+    lot = await avisFuerJeden(n, sd);
+    if (lot.length === 1) await notificationsRepository.sende(lot[0]);
+    else await notificationsRepository.sendeAlle(lot);
+  } catch (e) {
+    console.warn("[verwaltung] notification", e);
+    return { ok: false, grund: (e && e.message) || "unbekannt" };
+  }
+  try {
+    const basis = String(n.id || "");
+    if (basis) {
+      const soll = new Set(lot.map((x) => String(x.id)));
+      const istSchwester = schwesterVon(basis);
+      const weg = ((await notificationsRepository.meldungenVomTyp([n.typ])) || [])
+        .map((x) => x && x.id).filter((id) => istSchwester(id) && !soll.has(String(id)));
+      if (weg.length) await notificationsRepository.zurueckziehenAlle(weg);
+    }
+  } catch (e) { console.warn("[verwaltung] Schulung-Avis aufräumen", e); }
+  return { ok: true, grund: null };
 }
