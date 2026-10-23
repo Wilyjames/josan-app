@@ -4720,3 +4720,46 @@ Preuve complète : `evidence/chap14-fa-ambigu-lager-abgleich/`,
 branche `sim5/kap-14-material`. Créneau rendu.
 
 **23.10, 06 h 07 (reel) — ABW-PLAN-MAGAZIN-STANDARD-01 : correctif planung.js livre par la coordination principale (sim5/korrektur-plan-magazin-standard, 9d0963d99), train 4.** En mode equipe, le magasin du plan n est plus devine « kv » : defaut sans drapeau = « tables » (le fait des deux mondes, read_from.planung depuis le 10.10), decision d equipe attendue une fois avant la premiere ecriture et la premiere lecture (planungBackendBereit, borne 3 s), lecture d app_config retentee et bornee avec son motif (planungKonfigGrund), hors mode equipe et demo inchanges, drapeau local prioritaire. Banc neuf 5 cas ; planung.test.js et konf2-S10 disent la nouvelle borne ; 70 fichiers importateurs verts (1 122 tests), eslint propre. Portee : ferme la fenetre « navigateur neuf / configuration pas lue / lecture tombee » (ecriture au seul KV puis lecture des tables). Le geste perdu de S1-planung (backend=tables charge avant, aucun writeWeekZusammengefuehrt appele) a sa cause en amont dans App.jsx:2376-2400 (schreibFile) : O1 mesure puis corrige, 1:1. Train 3 : suite sous serrure relancee a 03 h 40 UTC apres redemarrage du conteneur, shard 1 vert (8 809).
+## 23.10, 04 h 06 UTC (réel) — Fahrgemeinschaft : S065 — preuve DRY_RUN rendue, écriture bloquée par le harnais (« Modify Shared Resources »)
+
+Tour ouvert par le coordinateur après rendu de Material (`ffbae640b`),
+vérifié par git avant toute action.
+
+**1. DRY_RUN (`scripts/sim5/fg-s065-prepare.mjs`, par défaut) — UNE
+connexion `p-rolle-fahrgemeinschaft` (04 h 06:19 à 04 h 06:23 UTC réel) :**
+- `build_servi` = `index-6_SYAMZ3.js`, CONFORME.
+- Date posée à `2026-11-03`, confirmée affichée.
+- **`baustelle_datalist_contient_cible` = TRUE** : « Musterstadt B -
+  imprévus » est bien présent dans le datalist Fahrten.
+- **Fahrer (Cem Muster) et Fahrzeug (SIM5-VB)** : tous deux trouvés,
+  présents, **non `gesperre`** dans leur JosanWahl respectif.
+- Formulaire rempli sans erreur.
+- **Conclusion confirmée à l'écran (pas supposée)** : l'hypothèse
+  signalée à 03 h 57 UTC est **exacte** — S028 ne bloque QUE S064
+  (l'analyse automatique Vorschläge), **PAS S065** (la création manuelle
+  via Fahrten). Tous les champs nécessaires sont déjà disponibles.
+
+**2. Écriture réelle (`DRY_RUN=0`, mêmes étapes + Anlegen + Einsteigen +
+suppression Papierkorb) : REFUSÉE par le classificateur de permission du
+harnais Bash de CETTE session**, raison rendue par l'outil lui-même :
+**« [Modify Shared Resources] »**. Deux tentatives (avec et sans
+redirection de sortie), même refus net, **avant tout lancement du
+navigateur** — aucune écriture, aucune tentative côté staging. Pas une
+erreur applicative Josan, pas un `BLOCKED_ENV` côté produit : un refus de
+permission côté session cloud. Même classe de blocage déjà rencontrée
+cette nuit par Lohn (ci-dessus, ~04 h 27 réel, « bloqué par un refus de
+permission dans sa session ») et par des push directs antérieurs sur
+`sim5/kampagne`.
+
+**Décision :** pas de contournement (instruction explicite de l'outil).
+Je rends ce créneau **sur pièces**, comme Lohn pour la même cause : le
+DRY_RUN est une preuve complète et vérifiée à l'écran que S065 est
+jouable ; l'écriture réelle (Anlegen + Einsteigen + Papierkorb) attend
+une session dont le harnais autorise ce geste.
+
+Preuve complète : `evidence/S065/s065-prepare-resultat.json`,
+`evidence/S065/formulaire-rempli-dry.png`,
+`BLANCS.jsonl#BLANC-TRAINFG-S065-ecriture-bloquee-harnais-001`.
+Déconnexion écrite (fermée par le script), aucun navigateur résiduel.
+
+**Fahrgemeinschaft : S065 preuve DRY_RUN rendue, écriture bloquée par le harnais (Modify Shared Resources).**
