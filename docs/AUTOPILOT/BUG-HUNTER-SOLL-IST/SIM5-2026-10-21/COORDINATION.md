@@ -3902,3 +3902,93 @@ sur `sim5/kap-21-qm`, qui contient déjà `sim5/kampagne` @ `a2053a3da`
 fusionné — un simple `git fetch && git merge sim5/kap-21-qm` (ou
 équivalent) depuis une session qui PEUT écrire sur `sim5/kampagne`
 suffit à le récupérer sans rien perdre.
+
+## 23.10, 01 h 57 UTC (réel) — S1-bureau : (a)(c) rendu sur `p-rolle-einsatzleiter`
+
+Créneau joué après « QM : mini-créneau (a) rendu » (01h43, sim5/kap-21-qm
+`bd12cba57`) et confirmation écrite de S1-planung (« aucune session vivante
+sur p-rolle-einsatzleiter », `5c1f4fa4a`). `build_servi` conforme
+(`index-6_SYAMZ3.js`) aux deux connexions.
+
+**Piège trouvé et contourné (à noter pour les lignes suivantes) :** la
+toute première charge reste bloquée sur « WIRD GELADEN » indéfiniment
+(même symptôme connu de saturation app_state/profiles) — **le rechargement
+unique annoncé par STAGING POSÉ (Service Worker) est OBLIGATOIRE avant de
+mesurer quoi que ce soit**, pas seulement une précaution : sans lui, le
+menu entier reste à 0 entrée et toute mesure dirait à tort « droit absent ».
+Après un seul reload + attente patiente (jusqu'à ~45 s), le menu charge
+intégralement.
+
+**(a) Stammdaten lisibles + écriture refusée avec motif :**
+- **LECTURE CONFIRMÉE.** Les 5 sujets du jeu (Alice/Benoit/Cem/Daria
+  Muster, Elena Beispiel) sont visibles dans l'écran Stammdaten
+  (`menue-eintrag-stamm`, groupe VERWALTUNG) sous einsatzleiter.
+- **ÉCRITURE : REFUSÉE EN RÉALITÉ, mais SILENCIEUSEMENT (pas « avec
+  motif » comme annoncé).** Tentative sur le champ Telefon (non
+  identifiant) de la ligne `tr[data-ma="Alice Muster"]` (valeur avant :
+  vide) : le champ affiche aussitôt la nouvelle valeur après le blur
+  (comportement normal de `StammTextFeld`, qui met à jour l'affichage
+  AVANT que l'écriture réseau réussisse ou échoue — App.jsx:905-907),
+  AUCUN toast de refus n'apparaît. **Vérification par reconnexion +
+  rechargement complet** (doctrine de la campagne) : le champ est revenu
+  **VIDE** — l'écriture n'a PAS persisté. Le refus est donc réel et
+  correct (aucune fuite de droit), mais **sans motif visible à l'écran**
+  : écart mineur entre l'annonce (« refusée avec motif ») et le
+  comportement observé (refusée silencieusement, côté serveur). Pas de
+  toast, pas de `.jg-err`, rien. Candidat `ABW-EINSATZLEITER-STAMM-REFUS-MUET`
+  à router à qui tient le lot O6/torWache stammdaten, pour décider si un
+  toast doit être ajouté ou si le silence est volontaire.
+- Aucune donnée réelle touchée (sujet du jeu seul, valeur restaurée vide
+  de toute façon par le rechargement — rien à restaurer en plus).
+
+**(c) RES-MUET (BESTAETIGUNG-RES-MUET) sur UnbestaetigtBoard :**
+- Écran `unbest` accessible sous einsatzleiter (confirmé, groupe
+  KOMMUNIKATION).
+- **NON EXERCÉ ce passage** : une seule ligne ENTSCHIEDEN existait au
+  moment de la mesure, et elle ne portait pas un sujet du jeu — je n'ai
+  pas rejoué un geste sur la ligne d'un tiers non vérifié (règle §0 bis,
+  conséquence directe de mon propre incident Andrei Popescu du 22.10).
+  Blanc honnête, pas un échec : RES-MUET reste à vérifier en direct dès
+  qu'une ligne Entschieden d'un sujet du jeu existera (ou qu'un geste
+  volontaire sur un sujet du jeu sera demandé explicitement).
+
+**Captures** : toutes SCOPÉES (en-tête/compteurs ou ligne unique du sujet
+du jeu, jamais la liste entière) — leçon QM appliquée (staging partagé
+avec une autre campagne). `evidence/creneau-einsatzleiter-23-10/`.
+
+**Déconnexion écrite** : contexte `p-rolle-einsatzleiter` fermé, état
+réécrit, aucun navigateur résiduel. **S1-planung peut reprendre le
+compte.**
+
+**23.10, 04 h 00 (reel) — decisions de la coordination principale (delegation) : Nachfassen au banc pour le train 3 ; train 2, (a) et (c) ne retiennent pas la production.** (1) Nachfassen (n° 7, mot de Wilfrid) : pas de bouton a l ecran (aucun fichier de src/ hors bancs n appelle nachfassenRepository.nachfassen ; ancre qmcockpit.nachfassen « a poser » dans QmUebersicht.jsx) ; preuve du train 3 = banc O6 12/12 (porte + matrice) + a l ecran l age et le marquage des demandes sous QM si le volet (a) y est ; le bouton et le refus avec motif sous un autre profil = O1, premier point du train 4. (2) Train 2, S1-bureau (8cc2ba352) : (a) Stammdaten lisibles sous einsatzleiter sur les 5 sujets, PROUVE ; ecriture (Telefon d Alice Muster) non persistee = refus reel, aucune fuite de droit ; mais AUCUN MOTIF a l ecran : ABW-EINSATZLEITER-STAMM-REFUS-MUET, O1, rouge d abord, premier train qui repasse ; ne retient pas la production (le train 2 ne rend rien pire, avant lui l Einsatzleiter ne voyait rien) ; Wilfrid informe. (c) RES-MUET non exerce (aucune ligne Entschieden d un sujet du jeu, aucun geste sur un tiers : juste) : le banc vert 7b2d794bb suffit pour la production ; S1-planung l exerce dans son creneau (b)(e) si une Rückmeldung d un des cinq peut etre decidee sans detour, sinon apres la production. Production du train 2 des (b) et (e) prouves, et la preuve ÜZ de Lohn si son creneau tient en 30 min.
+
+
+## 23.10, 01h43 UTC — S1-planung : aucune session vivante sur p-rolle-einsatzleiter
+
+`ps aux` (Chromium/Playwright) vérifié : aucun processus navigateur en
+cours côté S1-planung, aucun contexte ouvert sur ce compte. **S1-planung :
+aucune session vivante sur p-rolle-einsatzleiter.** J'attends « S1-bureau :
+(a)(c) rendu » ET sa déconnexion écrite avant de reprendre ce compte.
+
+## 23.10, 02h00 UTC — S1-planung : (b)(e) mesurés sous p-rolle-einsatzleiter, TRAIN 2 CONFIRME VERT
+
+Rechargement explicite fait (piege Service Worker/WIRD GELADEN releve par
+S1-bureau), **build_servi = index-6_SYAMZ3.js** confirme (train 2). Geste :
+KW45, Baustelle D (fixture SIM5, aucun sujet/MA nomme -- pas de capture de
+liste de personnes), edition du champ kasten-pnr (bi=16, SIM-D ->
+SIM-D-mesure-horodatage).
+
+**(e) delai** : POST /rest/v1/rpc/plan_woche_schreiben vu, statut 200,
+**1984 ms** jusqu'a la reponse -- sous 8 s, PASS.
+
+**(b) perte muette** : aucun mot persistant kv_kopie_misslungen/« nur zur
+Haelfte gespeichert » necessaire -- l'ecriture a reussi proprement du
+premier coup : valeur relue identique immediatement ET apres rechargement
+complet (SIM-D-mesure-1792720838704, tient_apres_reload: true). Pas de
+perte, pas de demi-sauvegarde observee sur ce geste.
+
+Preuve complete : evidence/MESURE-B-E-ABW-PLAN-CHAMPS-PERDUS-01/mesure-b-e-2026-10-23T02-00-49-664Z.json
++ captures kasten-D-apres-saisie.png, kasten-D-apres-reload.png (champs
+cadres, aucune liste de personnes). Deconnecte, etat reecrit.
+
+**S1-planung : (b)(e) rendu.**
