@@ -103,16 +103,27 @@ de Baustelle retirée), `20261022221000` (cron push sans embouteillage), `202610
 (Istzeiten : AZK et Sonderfall dans la matrice d'écriture), `20261023000000` (un même avis ne
 s'écrit qu'une fois), `20261023001500` (le domaine `nachfassen` du QM, mot de Wilfrid).
 
-**Connues pour le TRAIN 4, à poser avec lui (demande le manifeste au coordinateur, il peut y en
-avoir d'autres) :**
-- `20261023002000` — NOTIF-02 d'O4 (suite du correctif des notifications) ;
-- `20261023030000` — l'index d'Essai cloud pour la lecture par préfixe du Verlauf
-  (⚠ écrit **sans** `concurrently` après la relecture du lot C : s'il revenait en
-  `concurrently`, il ne passe pas par le script, il se pose à la main) ;
-- la **garde `schreibrechte`** d'Essai cloud (`1ced00468`) : un changement de
-  `value.schreibrechte` dans `app:stammdaten` refusé (42501) à qui n'est ni master ni chefin.
-  **Elle est nécessaire** : Wilfrid a confirmé que l'Einsatzleiter écrit légitimement cette clé.
+**TRAIN 4 — trois migrations, nommées par le coordinateur (brouillon `b67286342`, banc de
+séquence T3+T4 vert `ee33f3fb4`), écrites et jamais appliquées :**
+- `20261023002000` — O4, la source inventée des avis ;
+- `20261023030000` — l'index sur `app_state.key` (lecture par préfixe du Verlauf)
+  **sans `concurrently`** après la relecture du lot C ; s'il revenait en `concurrently`, il ne
+  passe pas par le script et se pose à la main ;
+- `20261023040000` — la **garde `schreibrechte`** : un changement de `value.schreibrechte` dans
+  `app:stammdaten` refusé (42501) à qui n'est ni master ni chefin. **Elle est nécessaire** :
+  Wilfrid a confirmé que l'Einsatzleiter écrit légitimement cette clé.
+⚠ **une de ces migrations se trouve sur deux branches fondues : elle ne se pose QU'UNE FOIS** —
+le script le fait tout seul (il saute ce qui est déjà au registre et le dit).
 - Côté Edge : si `notify` change encore, elle se redéploie comme ici (`pose-notify.ps1`).
+
+**LIS AUSSI, c'est l'autre moitié de la passation** :
+`docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/TRAIN-4/PASSATION-TRAIN-4-ET-5.md`
+(écrite par le coordinateur cloud, branche `sim5/kampagne`, `ac7a99725`). Elle porte : comment
+le **train 4** a été fondu conflit par conflit (`sim5/train-4-compo`, tête **`1997ef73f`**, base
+`46f89d200`, neuf branches), comment **rejouer sa suite** si sa course s'arrête (script
+`scratchpad/suite-t4/run.sh` dans son conteneur : chaîne LAUF-4, deux portes, banc, netzsperre,
+build, suite complète en 4 tranches — compter ~1 h 15), la **liste du train 5** (qui écrit, qui
+relit, état) et l'état des preuves d'écran du train 3.
 
 **Pour un TRAIN 5 et au-delà :** même chemin, rien de spécial à prévoir. Ce qui compte :
 (1) la suite complète **sous serrure** sur la tête exacte, verte, avec sa preuve poussée ;
@@ -120,7 +131,14 @@ avoir d'autres) :**
 (5) le retour en arrière écrit **avant** de poser (`npx wrangler rollback` pour le build, et
 pour chaque migration la phrase qui la défait).
 
-### TRAIN 4 — en composition par le coordinateur
+### TRAIN 4 — fondu, sa suite complète tournait à la passation
+Tête **`1997ef73f`** sur `sim5/train-4-compo` (base `46f89d200`). **Ne le pose pas sans sa suite
+complète verte sous serrure** : c'est la seule condition qui manque. Si la course du coordinateur
+s'est arrêtée avec sa session, **rejoue-la depuis cette tête** (sa passation dit comment), puis
+staging, mesures, production, comme pour le train 3. Le **train 5** recueille tout ce qui est
+sorti du train 4 (liste dans sa passation).
+
+### Composition d'origine du train 4
 Mes trois branches à y fondre (toutes vertes, poussées) :
 - `sim5/korrektur-adresse-aus-text` : `ced4a6a73` (helper `adresseAusText` dans `src/lib/geo.js`)
   puis `bb7a9e0d0` (branchement dans `AdressenErfassen.jsx`, huit libellés en cinq langues)
