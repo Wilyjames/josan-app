@@ -65,7 +65,7 @@
 // ============================================================
 import { sGet, schreibAbsichtMerken, DEMO, dualSchreiben, zeilenZuerst, KOLLISION_MELDUNG } from "./storage.js";
 import { logEreignis } from "./verlauf.js";
-import { ansichtenVon, darfDokumentRegel } from "./roles.js";
+import { ansichtenVon, darfDokumentRegel, darfSchreiben, schreibRechteAktuell } from "./roles.js";   // J-LOHN-BLOCK : le droit d'ÉCRIRE la paie (voir en fin de fichier)
 // 28.09.2026 (F3) — LE CABLAGE VERS LES TABLES, DERRIERE LE DRAPEAU.
 // Ce fichier est le point de passage UNIQUE des deux clés (son en-tête le dit
 // depuis le n°370) : c'est donc ici, et nulle part ailleurs, que la lecture
@@ -565,7 +565,7 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
     if ((neuRegel || null) !== (altRegel || null))
       throw new Error("Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel");
   }
-  schreibAbsichtMerken(STAMMDATEN_KEY);
+  const lohnWeg = lohnSchluesselWeg(sd, drole); schreibAbsichtMerken(STAMMDATEN_KEY);   // J-LOHN-BLOCK : qui VOIT la paie sans l'ÉCRIRE ne la dépose plus — et un taux changé par lui est REFUSÉ, nommé (voir en fin de fichier)
   //  ⑦ 01.10.2026 · F3 (update 14) — QUELLE LIGNE CE GESTE TOUCHE.
   //
   //  Calculé TOUJOURS, parce qu'il est pur et qu'il sert deux fois : pour
@@ -578,7 +578,7 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
   const altLohn = letzteLohnsaetze;
   const unterschied = stammdatenUnterschied(altBlob, sd);
   const ersteFiche = unterschied.geaendert.length ? maZeileNennen(unterschied.geaendert[0]) : null;
-  if (darfLohnsaetze(drole)) {
+  if (lohnWeg) {
     const neu = lohnTeil(sd);
     // Wortlaut 532 : la bascule des taux ouvre leur chemin de lignes. Sans
     // lecture préalable de cette page, la base est relue d'abord.
@@ -652,7 +652,7 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
       if (m && m.id != null) namen.set(String(m.id), m.name);
     await zeilenZuerstSchreiben({
       altSd: altBlob, neuSd: sd, altLs: altLohn, neuLs: lohnTeil(sd),
-      darfLohn: darfLohnsaetze(drole), nameVon: (ref) => namen.get(String(ref)) || null,
+      darfLohn: lohnSchreibrecht(drole), nameVon: (ref) => namen.get(String(ref)) || null,
     });
   }
   const blob = ohneLohnTeil(sd);
@@ -701,7 +701,7 @@ async function tabellenSpiegel(sd, drole) {
   if (!dualSchreiben()) return null;
   try {
     const satz = stammdatenTeilen(sd).satz;
-    const lohnSatz = darfLohnsaetze(drole) ? lohnsaetzeTeilen(lohnTeil(sd)).satz : null;
+    const lohnSatz = lohnSchreibrecht(drole) ? lohnsaetzeTeilen(lohnTeil(sd)).satz : null;
     const bericht = await stammdatenSatzSchreiben(satz, lohnSatz);
     if (bericht && bericht.fehler.length)
       console.warn("[stammdaten] Tabellen-Spiegel unvollständig:", bericht.fehler);
@@ -710,4 +710,117 @@ async function tabellenSpiegel(sd, drole) {
     console.warn("[stammdaten] Tabellen-Spiegel", e && e.message);
     return null;
   }
+}
+
+// ============================================================
+//  J-LOHN-BLOCK — 23.10.2026 · SIM5, HOTFIX DE PRODUCTION (Wilfrid).
+//  QUI VOIT LA PAIE SANS L'ÉCRIRE NE LA DÉPOSE PLUS, ET N'EST PLUS BLOQUÉ
+//  PAR ELLE.
+//
+//  Pourquoi la règle vit ici et son explication en fin de fichier : ce module
+//  est cité par numéro de ligne (`lohnsaetze.js:153` dans KonditionenGueltigAb
+//  et le banc X05, « l.128 » ailleurs). Les cinq lignes touchées plus haut
+//  sont donc REMPLACÉES une pour une ; ce qui suit s'ajoute après la dernière.
+//
+//  LE SIGNALEMENT. Des profils sans droit sur le Lohn voyaient « Daten wurden
+//  zwischenzeitlich geändert. Bitte prüfen Sie die neue Version. »
+//  (KOLLISION_MELDUNG) et restaient BLOQUÉS ; la capture montrait le tableau
+//  Stundenlöhne éditable.
+//
+//  LA CAUSE, mesurée pièce par pièce (banc
+//  `__tests__/sim5-j-lohn-block-3-porte-ohne-lohnrecht.test.js`, qui joue le
+//  magasin comme la production) :
+//   · le garde-fou ① lisait `darfLohnsaetze(drole)` — le droit de VOIR
+//     (`ansichtenVon(drole).includes("loehne")`). Depuis QM1 (01.10), `qm`
+//     voit « loehne » EN LECTURE (roles.js : « Ouvrir une vue n ouvre aucun
+//     droit d ecriture ») et n'a pas `lohn.write`. Il passait donc la garde,
+//     et CHAQUE écriture des Stammdaten de ce profil — une ligne PSA comprise —
+//     redéposait `state:lohnsaetze`, même inchangée (cette clef ne s'élide
+//     pas, seul le blob le fait, n°429) ;
+//   · le serveur juge `state:lohnsaetze` par `app_state_ist_lohn` →
+//     `lohn.write` (20261016090000), et la policy `app_state_aendern` le fait
+//     en USING : l'UPDATE conditionnel ne voit pas la ligne, touche ZÉRO
+//     ligne, SANS erreur. `supabase.js#set` (l.331) lit « zéro ligne » comme
+//     une collision. Le refus de droit arrivait donc DÉGUISÉ en « quelqu'un a
+//     écrit avant toi », la porte jetait, et — garde-fou ② — le blob ne
+//     partait jamais : le geste entier était perdu, à chaque fois ;
+//   · la file retenait ensuite la saisie sous `kollision` (garde du n°428),
+//     et « Prüfen & senden » la renvoyait vers le même refus.
+//
+//  LA RÈGLE, en une phrase : la clef de paie ne se dépose que si le profil
+//  peut la VOIR et ÉCRIRE le domaine « lohn » (la matrice vivante, surcharge
+//  comprise — LA MÊME question que `torWache("lohn")` à la porte du Lohn et
+//  que l'écran des Stundenlöhne depuis le volet ① de ce hotfix). Pour un
+//  profil qui voit sans écrire :
+//   · sa part de paie est INCHANGÉE par rapport à ce que la page a lu → elle
+//     n'est pas déposée, et le geste continue (le blob part) : il n'y a rien
+//     à perdre, et rien n'est perdu ;
+//   · elle a CHANGÉ → la porte REFUSE avant tout envoi, avec une phrase
+//     nommée (`LOHN_NUR_LESEN_TEXT`, cinq langues, `code: "kein_recht"`, et
+//     la forme « Keine Berechtigung … » que App.jsx reconnaît comme un refus
+//     de droit). Ni la paie ni le blob ne partent, rien n'est garé dans la
+//     file : un geste qui ne peut que mourir n'entre pas dans la file pour y
+//     bloquer la suite. C'est le choix de ⑥ (la Sperrregel), mot pour mot :
+//     « ON REFUSE, ON N'ÉLIDE PAS » — retirer la paie en silence rendrait
+//     `true` à un appelant dont le geste n'a pas eu lieu.
+//
+//  LA DÉCISION DU 13.10 (« un refus de droit n'emporte pas la saisie »,
+//  `fichenZuerst`) EST CONFRONTÉE, ET ELLE TIENT. Là-bas le refus de DROIT
+//  est ABSORBÉ parce que le BLOC porte la même donnée et que le prochain
+//  profil qui a le droit la remet dans ses lignes (`fichenAbgleichen`) : rien
+//  n'est perdu. Ici la clef de paie est le SEUL porteur des taux : absorber un
+//  taux changé serait une perte silencieuse. La règle est donc la même dans
+//  son esprit — le refus d'un droit qu'on n'a pas n'emporte pas le reste du
+//  geste (le blob part quand la paie n'a pas bougé) — et diffère où la donnée
+//  diffère : ce qui changerait la paie se refuse au lieu de s'absorber.
+//  `fichenZuerst` n'est pas touché.
+//
+//  CE QUI NE CHANGE PAS. `darfLohnsaetze` garde son sens (VOIR) : la lecture,
+//  KonditionenGueltigAb, BueroTab et le repository du Lohn le lisent ainsi.
+//  Le rôle `lohn`, la Geschäftsführung et l'Administrator écrivent comme
+//  avant (garde-fou ② : la paie d'abord). La Verwaltung (qui ne voit pas la
+//  paie) et la session absente au montage ne touchent pas la clef, comme
+//  avant. Aucune sémantique de collision ne bouge : CAS, n°428, idempotence
+//  sont intouchés — on cesse seulement d'envoyer une écriture que le serveur
+//  refuserait.
+//
+//  CE QUI RESTE, ET JE LE NOMME SANS L'ÉCRIRE : `supabase.js#set` appelle
+//  encore « collision » une mise à jour que la RLS a filtrée. Une relecture
+//  qui rend la MÊME version que celle attendue prouverait un refus et non une
+//  collision ; trancher cela touche le CAS de toute la maison, et c'est une
+//  décision, pas un hotfix.
+// ============================================================
+/** Ce profil peut-il ÉCRIRE la clef de paie ? Voir la paie (garde-fou ①) ET
+ *  écrire le domaine « lohn » de la matrice vivante. */
+function lohnSchreibrecht(drole) {
+  return darfLohnsaetze(drole) && darfSchreiben("lohn", drole, schreibRechteAktuell());
+}
+
+/** La phrase du refus — une seule, pour la porte comme pour le toast. */
+export const LOHN_NUR_LESEN_TEXT = "Keine Berechtigung — dein Profil darf die Stundensätze nur lesen. Die Änderung wurde nicht gespeichert.";
+
+/** La part de paie de `sd` diffère-t-elle de ce que cette page a LU ?
+ *  Sans aucune lecture, on ne sait rien : on ne refuse pas sur un doute. */
+function lohnTeilGeaendert(sd) {
+  if (letzterBlob === null && letzteLohnsaetze === null) return false;
+  const gelesen = lohnTeil(verschmelzen(letzterBlob, letzteLohnsaetze) || {});
+  const jetzt = lohnTeil(sd || {});
+  return LOHN_FELDER.some((f) => JSON.stringify(jetzt[f] ?? null) !== JSON.stringify(gelesen[f] ?? null));
+}
+
+/** `true` : la clef de paie part (garde-fou ②). `false` : elle n'est pas
+ *  touchée. Jette un refus NOMMÉ quand un profil qui voit sans écrire a
+ *  changé la paie. */
+function lohnSchluesselWeg(sd, drole) {
+  // Garde-fou ① — inchangé, et la MÊME question que l'encart Stundenlöhne des
+  // Stammdaten (S08) : qui ne voit pas la paie ne la touche pas.
+  if (darfLohnsaetze(drole)) {
+    if (lohnSchreibrecht(drole)) return true;
+    if (lohnTeilGeaendert(sd)) {
+      const e = new Error(LOHN_NUR_LESEN_TEXT);
+      e.code = "kein_recht"; e.lohnNurLesen = true;
+      throw e;
+    }
+  }
+  return false;
 }
