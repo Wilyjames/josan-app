@@ -53,6 +53,24 @@ const BLOC = (() => {
   return STYLES_SRC.slice(debut, ende > -1 ? ende : undefined);
 })();
 
+/** LE SECOND BLOC DE LA LIVRAISON — celui qui vit en FIN DE FICHIER.
+ *  23.10.2026 : `src/styles.js` est CITÉ PAR NUMÉRO DE LIGNE par LAUF-4
+ *  (HERITAGE-LAUF-4.json, PORTE-3, K16V, ANC2/ANC3 — neuf citations, de
+ *  l.11396 à l.21011), donc sous la règle REMPLACER JAMAIS INSÉRER. Les cinq
+ *  règles neuves de la case OK ont été déplacées après la dernière ligne
+ *  citée, là où rien ne glisse. Elles sortaient donc du `BLOC` ci-dessus, et
+ *  **plus personne ne les auditait** : ce banc les reprend ici, aux MÊMES
+ *  règles de charte. Un bloc déplacé hors de portée d'un banc est un bloc
+ *  qu'on a cessé de surveiller. */
+const BLOC_A14 = (() => {
+  const marque = STYLES_SRC.indexOf("== ANKER-A14 ==");
+  expect(marque, "le bloc déplacé de la case OK est introuvable").toBeGreaterThan(-1);
+  const debut = STYLES_SRC.lastIndexOf("/*", marque);
+  const ende = STYLES_SRC.indexOf("---- fin ANKER-A14 ----", debut);
+  expect(ende, "le bloc déplacé n'est pas refermé").toBeGreaterThan(debut);
+  return STYLES_SRC.slice(debut, ende);
+})();
+
 /** Toutes les classes que le JSX pose réellement. La récolte part des seuls
  *  `className=` et s'arrête au bout de la VALEUR : un balayage qui court
  *  jusqu'à la fin de la ligne ramasserait les attributs d'à côté. */
@@ -103,6 +121,22 @@ describe("U3 écran ② · charte 4B — couleurs du thème, zéro !important", 
     expect(hex, `couleurs en dur : ${hex.join(", ")}`).toEqual([]);
     expect(BLOC).toMatch(/\$\{C\.line\}/);
     expect(BLOC).toMatch(/\$\{C\.amber\}/);
+  });
+
+  it("le bloc DÉPLACÉ suit la même charte que l'autre — jetons, zéro !important", () => {
+    const hex = BLOC_A14.match(/#[0-9a-fA-F]{3,8}\b/g) || [];
+    expect(hex, `couleurs en dur dans le bloc déplacé : ${hex.join(", ")}`).toEqual([]);
+    expect(BLOC_A14.replace(/\/\*[\s\S]*?\*\//g, " ").includes("!important"),
+      "un !important est entré par la porte de derrière").toBe(false);
+    // Les cinq règles sont bien là, et la cible de 44 px avec elles.
+    for (const r of [".ckl-box-ok{", ".ckl-box-btn{", ".ckl-ok-wer{", ".ckl-ok-zurueck{",
+      "[data-theme=dark] .ckl-box-ok{"]) {
+      expect(BLOC_A14, `« ${r} » a disparu du bloc déplacé`).toContain(r);
+    }
+    expect(BLOC_A14).toMatch(/\.ckl-box-btn\{min-width:44px;min-height:44px/);
+    // LA DIGUE (wortlaut-444) : la graisse de la coche reste une graisse déjà
+    // admise. Un 900 ici referait la 136e pour un plafond de 135.
+    expect(BLOC_A14, "la coche ne reprend pas une graisse 900").not.toMatch(/font-weight:900/);
   });
 
   it("aucun `!important` neuf (point 7)", () => {
