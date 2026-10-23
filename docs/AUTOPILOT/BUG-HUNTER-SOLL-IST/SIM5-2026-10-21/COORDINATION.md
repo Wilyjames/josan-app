@@ -4048,3 +4048,33 @@ résiduel.
 **Sondes apres pose (lecture) :** staging et production servent `index-6_SYAMZ3.js`, 2 045 881 octets, md5 05689dad3178 = build local de cc61e6dc6, CONFORMES tous deux ; sante production auth/rest/db/realtime ACTIVE_HEALTHY ; 2,7 commit/s, 0 rollback/s ; 12 connexions, 0 requete longue. Les deux mondes servent le meme build, posees depuis c2d14e203 → 9fc703d83 → cc61e6dc6.
 
 **Ce que le train 2 met en ligne :** les trois droits de Wilfrid (QM lit Urlaub ; QM → Tankanfragen encore sans la file, O1 train 3 ; Einsatzleiter lit Stammdaten, ecriture refusee, motif muet → O1), le Wochenplan qui ne perd plus une saisie sans un mot, le retour deja decide dit a l Einsatzleitung (banc), les ecritures muettes qui ne tiennent plus leur cle, l ecriture de semaine allegee (plan_woche en une requete, 1 984 ms a l ecran du staging), la serrure reseau des bancs, les artefacts LAUF 4 au niveau des droits. **Restes connus, routes :** refus muet des Stammdaten (O1), file Tank du QM (O1, train 3), RES-MUET a exercer a l ecran (S1-planung, au prochain creneau), ÜZ sans instance (Lohn cree une journee > 8 h), A17 Lohnkosten a 0,00 € sur le staging (Lohn rapproche ; zero reel = bloquant pour le train 3). Les lignes de mesure rejouent leurs chapitres sur la tete posee ; recharger une fois (Service Worker, 4 min).
+
+## 23.10, 02 h 21 UTC (réel) — Material : créneau rendu (chapitre 14 rejoué sur la tête posée)
+
+Créneau légitime vérifié (`git fetch` : « POSE FAITE » bien la dernière
+entrée de `sim5/kampagne` avant ouverture, aucune autre ligne n'a encore
+joué sur la tête posée). Connexion unique (`p-rolle-material`), build_servi
+**`index-6_SYAMZ3.js`** confirmé CONFORME au premier essai.
+
+**M05 (Elena Beispiel, Musterstadt C) : PASS.** Verfügbar MAT-DUR-01 :
+1 → 0, delta=1, conforme, aucun refus. S069 est maintenant **couvert PASS
+pour les 5 instances de la fixture** (M01-M05) — le candidat d'écart
+original (M02-M05 non concluant) est définitivement clos, environnement-
+causé, pas un défaut.
+
+**Clause 525 (location de matériel)** : reconfirmée BLANC pour la 3e fois,
+mêmes deux boutons sur la carte Artikel (« Ausgeben / Zurücknehmen »,
+« 🖨 Einzeletikett »), aucune action de location.
+
+**Reporté au tour suivant** (hors périmètre de ce créneau unique) : retry
+isolé en lecture seule du FA ambigu (clause 555 — les semis A/B/C sont
+déjà posés, commit `fa6cbe2c2`, seule la lecture ciblée de Lager-Abgleich
+reste à refaire proprement) ; semis D/E (`chap14-semis-def.mjs`) ; balayage
+7 onglets (`chap14-balayage-7-onglets.mjs`). Aucun sujet hors des 5 du jeu
+touché (règle §0bis respectée).
+
+Déconnexion écrite, contexte fermé, aucun navigateur résiduel.
+
+Preuve complète : `evidence/chap14-creneau6/` (RESULTATS M05),
+`etat/TRAIN-material.json#creneau_8_02h20_apres_pose_faite_train2_M05_PASS`,
+branche `sim5/kap-14-material`. Créneau rendu.

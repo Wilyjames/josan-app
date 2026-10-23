@@ -7,7 +7,17 @@
   "comptes": ["p-rolle-material@josan-test.invalid"],
   "chapitres_assignes": [14],
   "modele": "claude-sonnet-5 (confirmé par la session)",
-  "maj_le": "2026-10-23T01:54:00Z",
+  "maj_le": "2026-10-23T02:21:00Z",
+  "creneau_8_02h20_apres_pose_faite_train2_M05_PASS": {
+    "ouverture": "02h19 UTC env., après coordinateur « POSE FAITE : le train 2 est en production... LE RELAIS NORMAL REPREND, ET C'EST TOI, 1er » (02h19 UTC) — vérifié sur sim5/kampagne @ 0c81b6260 : entrée « POSE FAITE » bien la dernière du journal, aucune autre ligne n'a encore joué sur la tête posée, build_servi index-6_SYAMZ3.js déjà confirmé par Lohn à 02h04 UTC (créneau précédent).",
+    "script": "scripts/sim5/chap14-creneau-suivant-m05.mjs (dérivé du script M04, BUILD_ATTENDU corrigé à index-6_SYAMZ3.js, sujet Elena Beispiel / Musterstadt C - évolution de commande, un des 5 sujets du jeu — §0bis respectée).",
+    "build_servi": "index-6_SYAMZ3.js — CONFORME.",
+    "M05_resultat": "PASS. Verfügbar MAT-DUR-01 : 1 → 0, delta=1, conforme à menge=1, aucun refus observé.",
+    "S069_couverture": "COMPLÈTE : M01 (vague 1), M02/M03/M04 (22.10 soir), M05 (ce créneau) — les 5 instances de la fixture S069 sont désormais PASS.",
+    "clause_525": "Reconfirmée BLANC pour la 3e fois (mêmes deux boutons sur la carte Artikel : « Ausgeben / Zurücknehmen », « 🖨 Einzeletikett » — aucune action de location).",
+    "reporte_au_tour_suivant": "FA ambigu (clause 555, retry isolé en lecture seule — nécessite un petit script dédié, pas encore écrit) ; semis D/E (chap14-semis-def.mjs, prêt, BUILD_ATTENDU à remettre à jour avant usage) ; balayage 7 onglets (chap14-balayage-7-onglets.mjs, prêt, idem). Semis A/B/C : DÉJÀ POSÉS (commit fa6cbe2c2, créneau antérieur) — ne pas rejouer chap14-semis-abc.mjs (écriture, doublonnerait les positions).",
+    "preuves": "evidence/chap14-creneau6/RESULTATS-2026-10-23T02-2*.json (M05), branche sim5/kap-14-material."
+  },
   "observation_23-10_01h54_utc_nouveau_build_staging_train2": {
     "note": "Veille passive (aucune connexion) : COORDINATION.md (sim5/kampagne @ fc851a229) montre « STAGING POSÉ index-6_SYAMZ3.js (train 2, tête cc61e6dc6) » à 03h40 Berlin (~01h40 UTC) — remplace index-Bm9QYjqY.js SUR LE STAGING. La PRODUCTION n'est PAS encore posée : elle attend les preuves d'écran du mini-créneau (deploy:beide + migration, puis « POSE FAITE », seulement une fois ces preuves poussées). Ordre de mini-créneau annoncé pour CETTE pose : QM → S1-bureau (einsatzleiter) → S1-planung → Lohn. Material n'y figure PAS — pas mon tour sur ce mini-créneau non plus. À RETENIR pour la prochaine connexion : relire build_servi attendu (probablement index-6_SYAMZ3.js désormais, à reconfirmer sur sim5/kampagne avant toute écriture) et mettre à jour BUILD_ATTENDU dans tous les scripts sim5/chap14-*.mjs avant usage — ne pas réutiliser index-Bm9QYjqY.js sans vérification."
   },
@@ -157,10 +167,10 @@
   },
   "bloque": [
     {
-      "quoi": "Rejeu propre et isolé de M05 (Elena Beispiel, Musterstadt C) — M02/M03/M04 déjà RÉSOLUS PASS (créneaux 6 et 7, 19h46 et 21h49 UTC : tous delta=1 conformes).",
-      "pourquoi": "M02/M03/M04 isolés ont tous confirmé que le mécanisme fonctionne correctement ; seul M05 reste pour une couverture complète des 5 instances S069 de la fixture. Le candidat d'écart original (M02-M05 non concluant, vague 2) est définitivement tranché environnement-causé.",
-      "statut": "NOT_RUN (couverture, pas un candidat d'écart)",
-      "action": "Rejouer M05 (Elena Beispiel, Musterstadt C - évolution de commande, 1 unité MAT-DUR-01) au prochain tour de relais."
+      "quoi": "FA ambigu (clause 555) — retry isolé en lecture seule.",
+      "pourquoi": "Les semis A/B/C (incluant l'entrée FA ambiguë sur Musterstadt C) sont déjà posés (commit fa6cbe2c2) ; seule la LECTURE ciblée de Lager-Abgleich sur cette ligne reste à refaire proprement, sans la charge d'écriture simultanée qui avait rendu la passe précédente non concluante.",
+      "statut": "NOT_RUN",
+      "action": "Écrire un petit script dédié lecture-seule (naviguer /material → Lager-Abgleich → lire la ligne FA) et le jouer au prochain tour, build_servi d'abord."
     },
     {
       "quoi": "Baustellen D, E, F, G (puis H-N) pour les semis demandés par la mission.",
