@@ -18,6 +18,7 @@ import { describe, it, expect } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import KraftstoffEinstellungen from "../components/KraftstoffEinstellungen.jsx";
+import { korrekturBrauchtHand } from "../logic.js";
 
 const rendre = (props = {}) => renderToStaticMarkup(createElement(KraftstoffEinstellungen, {
   drole: "kraftstoff", schreibRechte: null, wer: "Kraftstoff-Manager", toast: () => {},
@@ -37,10 +38,13 @@ describe("SIM5 Kraftstoff — Toleranz dans les Einstellungen (endroit nomme)", 
     expect(html).toMatch(/T\. Testperson/);
   });
 
-  it("③ dit les DEUX usages dans son propre texte (alerte ET Freigabe), pour ne pas laisser croire a une seconde regle", () => {
+  it("③ dit les DEUX usages dans son propre texte (alerte ET Freigabe) — et le second n'est pas qu'une promesse : la relecture LOT A (23.10) a signale qu'au moment de ce commit (bcdf94f76) aucun code ne lisait encore schwelleProzent pour la Freigabe automatique ; depuis 1118f8284, korrekturBrauchtHand() (logic.js) le fait reellement — ce test le verifie, pas seulement le mot a l'ecran", () => {
     const html = rendre();
     expect(html.toLowerCase()).toMatch(/alarm|warnung|schwelle/);
     expect(html.toLowerCase()).toMatch(/freigabe/);
+    // La phrase n'engage que si le code engage : meme schwelleProzent, meme porte.
+    expect(korrekturBrauchtHand({ betragVorschlag: 100, betragNeu: 150, schwelleProzent: 20 })).toBe(true);
+    expect(korrekturBrauchtHand({ betragVorschlag: 100, betragNeu: 105, schwelleProzent: 20 })).toBe(false);
   });
 
   it("④ sans le droit d'ecriture, le champ est desactive mais la valeur reste visible", () => {

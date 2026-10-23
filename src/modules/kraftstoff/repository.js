@@ -1090,7 +1090,7 @@ const kv = {
    *  dit seulement a partir de quand une semaine se signale. */
   async verbrauchRegelnSpeichern({ schwelleProzent, akteur = null, rolle = null, schreibRechte = null } = {}) {
     const rf = entscheidungsRechtFehler(rolle, schreibRechte);
-    if (rf) throw new Error(rf);
+    if (rf) throw new Error("Kein Schreibrecht „Kraftstoff“ — die Toleranz wurde entzogen");
     const wert = Number(String(schwelleProzent == null ? "" : schwelleProzent).replace(",", "."));
     if (!(wert > 0) || wert > 500)
       throw new Error("Schwelle muss zwischen 1 und 500 % liegen");
@@ -1113,11 +1113,11 @@ const kv = {
     const neu = { schwelleProzent: gerundet, gesetztVon: clean(akteur) || null,
       gesetztAm: new Date().toISOString() };
     await sSet(FUELREQ_KEY, { ...S, verbrauchRegeln: neu });
-    await logEreignis({ domaene: "kraftstoff", aktion: "verbrauch_schwelle_gespeichert",
+    try { await logEreignis({ domaene: "kraftstoff", aktion: "verbrauch_schwelle_gespeichert",
       ref: "kraftstoff:verbrauchRegeln",
       vorher: `${String(+alt.schwelleProzent > 0 ? alt.schwelleProzent : VERBRAUCH_SCHWELLE_STANDARD).replace(".", ",")} %`,
       nachher: `${String(neu.schwelleProzent).replace(".", ",")} %`,
-      details: { schwelleProzent: neu.schwelleProzent, akteur: neu.gesetztVon } });
+      details: { schwelleProzent: neu.schwelleProzent, akteur: neu.gesetztVon } }); } catch (err) { console.warn("[kraftstoff] Verlauf", err); } // best-effort (ln/repository.js:34)
     return neu;
   },
 

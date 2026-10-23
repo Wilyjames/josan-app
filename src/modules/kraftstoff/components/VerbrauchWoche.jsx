@@ -18,6 +18,9 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { DAYS_S, dateLabel, revDate, heuteIso } from "../../../lib/dates.js";
+// RELECTURE LOT A, point ① : darfSchreiben/queryClient/kraftstoffRepository
+// ne servaient plus qu'au controle editable, desormais dans Einstellungen
+// (KraftstoffEinstellungen.jsx) -- ce fichier ne les importe plus.
 import { notificationsRepository } from "../../notifications/repository.js";
 import { useVerbrauchsWochen } from "../hooks.js";
 import {
@@ -69,7 +72,25 @@ export function Rest({ z }) {
  *  ORDRE DE WILFRID 23.10, §0 bis -- « un endroit ou on met einstellen la
  *  tolerance »). Meme regle, meme cle de cache (VERBRAUCH_REGELN_QK) ;
  *  ce bloc ne fait que LIRE et proposer le lien, jamais une seconde
- *  ecriture sur la meme valeur. */
+ *  ecriture sur la meme valeur.
+ *
+ *  RELECTURE DU LOT A (23.10, fix/RELECTURE-TOLERANCE-KRAFTSTOFF.md) sur
+ *  le premier commit de ce changement (bcdf94f76) -- deux fautes, toutes
+ *  deux dans le texte lu a l'ecran, corrigees ici :
+ *
+ *  ② LA PHRASE AU PRESENT PROMETTAIT UN CODE PAS ENCORE LIVRE. Le premier
+ *  texte de KraftstoffEinstellungen.jsx disait deja, au present, que la
+ *  Freigabe automatique LIT cette regle -- alors qu'aucun code ne la
+ *  lisait encore a ce moment du commit. Depuis (commit 1118f8284,
+ *  korrekturBrauchtHand + LeitstandAnfragen.jsx#tuKorrigieren), c'est
+ *  devenu vrai : la phrase reste donc au present, parce qu'elle l'est.
+ *
+ *  ③ ET UNE PHRASE VRAIE AVAIT ETE PERDUE EN CHEMIN. « Nichts wird
+ *  gesperrt… hier und eine Zeile im Prüfassistenten des Lohns » disait
+ *  une consequence REELLE (verbrauchPruefPunkte, verbrauchSchaetzung.js,
+ *  lue par LohnBereich.jsx et son PruefassistentPanel) que ce bloc avait
+ *  simplement arretee de dire. Elle revient ci-dessous, intacte, mot pour
+ *  mot. */
 function ToleranzInfo({ regeln, onEinstellungenOeffnen }) {
   if (!regeln) return null;
   return (
@@ -80,6 +101,7 @@ function ToleranzInfo({ regeln, onEinstellungenOeffnen }) {
         <button type="button" className="linkbtn" style={{ marginLeft: 8 }}
           onClick={onEinstellungenOeffnen}>→ {tt("Einstellungen")}</button>
       )}
+      <div>{tt("Nichts wird gesperrt: über der Schwelle erscheint eine Warnung hier und eine Zeile im Prüfassistenten des Lohns.")}</div>
     </div>
   );
 }
@@ -172,6 +194,7 @@ export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preis
             </table>
           </div>
         )}
+        {/* « Alarmschwelle: X % » (w.schwelle) et Schwelle fusionnent ici. */}
         <ToleranzInfo regeln={regeln} onEinstellungenOeffnen={onEinstellungenOeffnen} />
       </div>
     </section>

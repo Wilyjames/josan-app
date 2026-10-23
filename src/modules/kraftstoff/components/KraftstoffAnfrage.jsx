@@ -168,10 +168,18 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   // La proposition postale tirée du texte (Nominatim/Photon) part SEULEMENT
   // à la sortie du champ ou sur Entrée — le signal change alors, jamais à
   // chaque frappe (cadence Nominatim, geoPause).
-  const [adrSuchSignal, setAdrSuchSignal] = useState({ ziel: 0, start: 0 });
-  const adrAbgeschlossen = (feld) => (e) => {
+  // RELECTURE (23.10) : « Ziel-Adresse » apparaît à DEUX endroits du
+  // formulaire (Besonderheit à l'étape 1, Schicht à l'étape 2) — un seul
+  // champ logique, mais deux montages DIFFÉRENTS de <AdressVorschlag>. Un
+  // signal partagé par NOM de champ ferait hériter au second montage la
+  // valeur déjà non-nulle laissée par le premier, et JOSAN chercherait au
+  // montage — exactement ce qui est interdit. Même carte que `verlassen`
+  // dans AdressenErfassen.jsx : une clé par EMPLACEMENT de montage, jamais
+  // par nom de champ seul.
+  const [adrSuchSignal, setAdrSuchSignal] = useState({});
+  const adrAbgeschlossen = (sitz) => (e) => {
     if (e && e.type === "keydown" && e.key !== "Enter") return;
-    setAdrSuchSignal((s) => ({ ...s, [feld]: s[feld] + 1 }));
+    setAdrSuchSignal((s) => ({ ...s, [sitz]: (s[sitz] || 0) + 1 }));
   };
   const sucheTimer = useRef();
   const adresseTippen = (txt) => {
@@ -678,9 +686,9 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                 placeholder={tt("Wohin ging die Fahrt?")}
                 onChange={(e) => { patch({ zielAdresse: e.target.value }); adresseTippen(e.target.value);
                   setAdressStatus((s) => ({ ...s, ziel: null })); }}
-                onBlur={(e) => { feldPruefen("ziel", entwurf.zielAdresse); adrAbgeschlossen("ziel")(e); }}
-                onKeyDown={adrAbgeschlossen("ziel")} />
-              <AdressVorschlag wert={entwurf.zielAdresse} signal={adrSuchSignal.ziel} tt={tt}
+                onBlur={(e) => { feldPruefen("ziel", entwurf.zielAdresse); adrAbgeschlossen("besonderheit-ziel")(e); }}
+                onKeyDown={adrAbgeschlossen("besonderheit-ziel")} />
+              <AdressVorschlag wert={entwurf.zielAdresse} signal={adrSuchSignal["besonderheit-ziel"] || 0} tt={tt}
                 suchen={adresseSuchen} onUebernehmen={(a) => patch({ zielAdresse: a })} />
             </>
           )}
@@ -701,7 +709,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               setAdressStatus((s) => ({ ...s, start: null })); }}
             onBlur={(e) => { feldPruefen("start", entwurf.startAdresse); adrAbgeschlossen("start")(e); }}
             onKeyDown={adrAbgeschlossen("start")} />
-          <AdressVorschlag wert={entwurf.startAdresse} signal={adrSuchSignal.start} tt={tt}
+          <AdressVorschlag wert={entwurf.startAdresse} signal={adrSuchSignal.start || 0} tt={tt}
             suchen={adresseSuchen} onUebernehmen={(a) => patch({ startAdresse: a })} />
           {me && me.start && clean(entwurf.startAdresse) !== clean(me.start) &&
             <button className="linkbtn mt" onClick={() => patch({ startAdresse: me.start })}>
@@ -714,9 +722,9 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
             placeholder={tt("z. B. Bahnhofstr. 5, 67346 Speyer")}
             onChange={(e) => { patch({ zielAdresse: e.target.value }); adresseTippen(e.target.value);
               setAdressStatus((s) => ({ ...s, ziel: null })); }}
-            onBlur={(e) => { feldPruefen("ziel", entwurf.zielAdresse); adrAbgeschlossen("ziel")(e); }}
-            onKeyDown={adrAbgeschlossen("ziel")} />
-          <AdressVorschlag wert={entwurf.zielAdresse} signal={adrSuchSignal.ziel} tt={tt}
+            onBlur={(e) => { feldPruefen("ziel", entwurf.zielAdresse); adrAbgeschlossen("schicht-ziel")(e); }}
+            onKeyDown={adrAbgeschlossen("schicht-ziel")} />
+          <AdressVorschlag wert={entwurf.zielAdresse} signal={adrSuchSignal["schicht-ziel"] || 0} tt={tt}
             suchen={adresseSuchen} onUebernehmen={(a) => patch({ zielAdresse: a })} />
           {/* Ordre de Wilfrid, 23.10 (§0 bis point 7, A3) : « ca doit proposer
               le treffpunkt qui est lier au chantier ». Un GESTE, jamais un
