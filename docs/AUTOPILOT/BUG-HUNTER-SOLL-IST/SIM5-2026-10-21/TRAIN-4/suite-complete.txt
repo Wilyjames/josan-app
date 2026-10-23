@@ -1,0 +1,32 @@
+TRAIN 4 — SUITE COMPLETE VERTE
+tete bd56ec5ea (origin/t4-corrections) = 7334b6b6e + 44 rouges leves (ab7c079e5, 750c06bb5, dd2efbcc1) + chaine committee (bd56ec5ea)
+serrure reseau = 1 (setup-netzsperre.mjs dans setupFiles, netzsperre.test 5/5)
+machine : session cloud claude.ai (conteneur 4 CPU), 23.10.2026
+
+CHAINE (journal 10:22:59 -> 10:28:32 UTC, sur dd2efbcc1 + sorties chaine ≡ bd56ec5ea) :
+  GATE-SWEEP 38/38, summe : portes 684 / gruen 4268 / ROT 0 / ohne 3256 (relu dans src/diagnose/gate-sweep.json)
+  kontrollen : point fixe immediat (2 passes, 0 fichier)
+  chaine 11 outils rc=0 · PORTE liens --plan --controle rc=0 · PORTE refus-motif-leer rc=0
+  BANC 13 fichiers / 192 tests verts · netzsperre 5/5 · build rc=0 index-BM-QyuLi.js
+
+SUITE, 4 shards --maxWorkers=1 sous serrure :
+  shard 1/4 rc=0 : 8 891 verts / 0 rouge / 2 sautes (REJEU 11:39:20 -> 11:59:03 UTC)
+  shard 2/4 rc=0 : 9 491 verts / 0 rouge / 2 sautes (REJEU 11:59:03 -> 12:15:14 UTC)
+  shard 3/4 rc=0 : 9 485 verts / 0 rouge / 4 sautes (11:19:25 UTC, premiere course)
+  shard 4/4 rc=0 : 9 698 verts / 0 rouge / 2 sautes (11:36:51 UTC, premiere course)
+  TOTAL : 37 565 verts, 0 ROUGE, 10 sautes
+
+INCIDENT DE LA PREMIERE COURSE, dit plutot que cache : shard 1 avait porte UN faux rouge
+(v10.das-datum-stand-auf-der-karte, timeout 20 s sous charge — 7 agents paralleles ; rejoue seul
+en 5 s : 7/7) et shard 2 avait ete tue par une coupure du conteneur (rc=143). Les deux ont ete
+REJOUES proprement sur bd56ec5ea, machine calmee : ce sont les comptes du rejeu qui font foi.
+Les shards 3/4 de la premiere course ont tourne sur un arbre au contenu IDENTIQUE octet pour
+octet a bd56ec5ea (dd2efbcc1 + les sorties de chaine, committees ensuite sans autre changement).
+
+MANIFESTE DES MIGRATIONS (ecrites, jamais appliquees) :
+  20261023002000 (O4, source inventee — en double sur deux branches fondues : UNE seule pose, le script saute le registre)
+  20261023030000 (index app_state.key, SANS concurrently — verifie)
+  20261023040000 (garde schreibrechte : seuls master et chefin — mot de Wilfrid 34d7d9a81)
+Edge notify : index.ts porte la coupe a 160 (ABW-NOTIF-FZ-TUEV-DOPPELT-01) — redeployer si different du 78d7f7bc8 du train 3.
+
+POSE : voir TRAIN-4/POSE-ANLEITUNG-23-10.md (meme dossier). La pose vise bd56ec5ea.
