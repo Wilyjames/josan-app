@@ -547,6 +547,18 @@ clés en FIN de bloc ; banc 11 clauses (rendu sous QM + refus motivé).
 lot C ; T2 faible : clés i18n mi-bloc au lot C ; T3 note de fusion : un
 commentaire d'O1 périmé par torWache traduit).**
 
+POINT A4 MESURÉ (demande du 03 h 17, « non couvert » du lot C f9eb3bd32),
+avec les chiffres :
+- `MaSchichtInfo.jsx:N` — AUCUNE citation de ligne, nulle part (docs/,
+  scripts/, src/ bancs compris : 0 occurrence) ;
+- `planNachricht.js:N` — 9 lignes citées (8, 59, 69, 85, 134, 141, 159,
+  228, 230), toutes dans docs/AUTOPILOT (rapports BUGS-947/PHASE-W,
+  HERITAGE-LAUF-4.json), aucune dans scripts/ ni dans un banc vivant ;
+- mes hunks A4 (0e2592a2d) : planNachricht.js +3 à la ligne 265,
+  MaSchichtInfo.jsx +2 (l.25) et +5 (l.43) — la citation la plus haute
+  (230) est 35 lignes AVANT mon insertion : AUCUNE ligne citée décalée,
+  aucune touchée. Rien à réaligner.
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
