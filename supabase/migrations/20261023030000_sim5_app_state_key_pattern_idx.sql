@@ -29,12 +29,18 @@
 --  staging interdit à cette ligne) dit si le planificateur choisit cet index
 --  tel quel là-bas.
 --
---  `CONCURRENTLY` : ne peut pas s'exécuter dans un bloc de transaction —
---  cette instruction doit donc être posée À LA MAIN (terminal de Wilfrid /
---  SQL editor Supabase), PAS par le lanceur de migrations automatique s'il
---  enveloppe les fichiers dans BEGIN/COMMIT. `IF NOT EXISTS` la rend
---  rejouable deux fois sans erreur.
+--  CORRECTION (relecture du lot C, f9eb3bd32) : `CONCURRENTLY` était le SEUL
+--  de tout `supabase/migrations` — PGlite le laisse passer (vérifié), mais un
+--  lanceur qui enveloppe les fichiers dans `BEGIN`/`COMMIT` échouerait
+--  (`CREATE INDEX CONCURRENTLY` ne peut pas s'exécuter dans une transaction).
+--  Cette migration pose donc un index ORDINAIRE, comme toutes les autres du
+--  dépôt — `app_state` ne porte que 1 085 lignes, le verrou d'écriture dure
+--  quelques millisecondes. EN PRODUCTION, le terminal de Wilfrid peut la
+--  rejouer en `concurrently` hors transaction si l'indisponibilité, même
+--  brève, de ces quelques lignes doit être évitée. `IF NOT EXISTS` la rend
+--  rejouable deux fois sans erreur, qu'elle soit jouée telle quelle ou en
+--  `concurrently` à la main.
 -- ============================================================
 
-create index concurrently if not exists app_state_key_pattern_idx
+create index if not exists app_state_key_prefix_idx
   on public.app_state (key text_pattern_ops);

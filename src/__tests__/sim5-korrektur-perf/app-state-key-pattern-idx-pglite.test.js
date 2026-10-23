@@ -111,7 +111,7 @@ describe("ABW-PERF-APP-STATE-LIKE-01 · la migration, sur la vraie table app_sta
 
   it("⑤ l'index existe sur key, sous l'opclass text_pattern_ops", async () => {
     const r = await db.query(
-      `select indexdef from pg_indexes where tablename = 'app_state' and indexname = 'app_state_key_pattern_idx'`
+      `select indexdef from pg_indexes where tablename = 'app_state' and indexname = 'app_state_key_prefix_idx'`
     );
     expect(r.rows).toHaveLength(1);
     expect(r.rows[0].indexdef).toContain("key text_pattern_ops");
