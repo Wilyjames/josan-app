@@ -7,26 +7,26 @@
   "wintertage": 7
  },
  "hinweis": "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
- "gemessenAm": "2026-10-23T10:25:04.813Z",
- "kopf": "dd2efbcc1dc5ae7d7cc7f590ff04c58d0c32d6f7",
- "sockel": "76b259d1cbd9d25d210e6d4c9e5634bb7bf0123d",
- "ligneEtat": "4382 des 7345 gestes jouables, 59,7 %, socle 76b259d1cbd9d25d210e6d4c9e5634bb7bf0123d",
+ "gemessenAm": "2026-10-23T15:07:22.289Z",
+ "kopf": "f3741ec53b61a02c42b114bd051b4d7e2c6ea1f0",
+ "sockel": null,
+ "ligneEtat": "4380 des 7336 gestes jouables, 59,7 %, socle f3741ec53b61a02c42b114bd051b4d7e2c6ea1f0",
  "synthese": {
-  "text": "jouables 4382/7345 (59,7 %), à blanc 440 de plus (recette à écrire), écartés 1394, fautifs 1569, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
-  "gesamt": 7345,
-  "spielbar": 4382,
+  "text": "jouables 4380/7336 (59,7 %), à blanc 439 de plus (recette à écrire), écartés 1394, fautifs 1562, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
+  "gesamt": 7336,
+  "spielbar": 4380,
   "prozent": 59.7,
-  "nurTrocken": 440,
+  "nurTrocken": 439,
   "ausgeschlossen": 1394,
-  "fehlerhaft": 1569,
+  "fehlerhaft": 1562,
   "schema": 0,
   "ordnung": 0,
   "tageGesamt": 28,
   "tageFertig": 13,
   "tageLeer": 0,
-  "gestenGelesen": 7345,
+  "gestenGelesen": 7336,
   "ursachen": {
-   "aucune recette": 972,
+   "aucune recette": 965,
    "essai interdit sans ancre": 533,
    "basis fautif": 68,
    "WRONG ACTOR sans basis": 52,
@@ -38,7 +38,7 @@
    {
     "cause": "aucune recette",
     "jours": 14,
-    "fautifs": 972
+    "fautifs": 965
    },
    {
     "cause": "essai interdit sans ancre",
@@ -55,7 +55,7 @@
    {
     "cause": "aucune recette",
     "jours": 14,
-    "fautifs": 972
+    "fautifs": 965
    },
    {
     "cause": "essai interdit sans ancre",
@@ -290,13 +290,6 @@
      "projekteRepository.varianteSpeichern"
     ]
    },
-   "unterkunftZuordnungRepository": {
-    "occurrences": 7,
-    "portes": [
-     "unterkunftZuordnungRepository.beenden",
-     "unterkunftZuordnungRepository.wiederOeffnen"
-    ]
-   },
    "dokumentregisterZeigerRepository": {
     "occurrences": 6,
     "portes": [
@@ -324,6 +317,13 @@
     "portes": [
      "lehrenRepository.lehreSchliessen",
      "lehrenRepository.lehreWiederoeffnen"
+    ]
+   },
+   "unterkunftZuordnungRepository": {
+    "occurrences": 6,
+    "portes": [
+     "unterkunftZuordnungRepository.beenden",
+     "unterkunftZuordnungRepository.wiederOeffnen"
     ]
    },
    "anschlaegeRepository": {
@@ -550,7 +550,7 @@
     ]
    },
    "unterkunft": {
-    "occurrences": 20,
+    "occurrences": 19,
     "portes": [
      "unterkunftEntscheidungRepository.entscheidungFesthalten",
      "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
@@ -863,14 +863,14 @@
     "ursachen": {}
    },
    "kontrolle": {
-    "gesamt": 3234,
-    "spielbar": 1448,
+    "gesamt": 3225,
+    "spielbar": 1446,
     "ausgeschlossen": 217,
-    "fehlerhaft": 1569,
-    "nurTrocken": 440,
+    "fehlerhaft": 1562,
+    "nurTrocken": 439,
     "schema": 0,
     "ursachen": {
-     "aucune recette": 972,
+     "aucune recette": 965,
      "essai interdit sans ancre": 533,
      "basis fautif": 68,
      "WRONG ACTOR sans basis": 52,
@@ -1558,15 +1558,15 @@
   },
   {
    "tag": "2026-12-04",
-   "gesamt": 557,
-   "spielbar": 310,
+   "gesamt": 548,
+   "spielbar": 308,
    "ausgeschlossen": 23,
-   "fehlerhaft": 224,
-   "nurTrocken": 97,
+   "fehlerhaft": 217,
+   "nurTrocken": 96,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 201,
+    "aucune recette": 194,
     "essai interdit sans ancre": 23
    },
    "quellen": {
@@ -1589,14 +1589,14 @@
      "ursachen": {}
     },
     "kontrolle": {
-     "gesamt": 417,
-     "spielbar": 172,
+     "gesamt": 408,
+     "spielbar": 170,
      "ausgeschlossen": 21,
-     "fehlerhaft": 224,
-     "nurTrocken": 97,
+     "fehlerhaft": 217,
+     "nurTrocken": 96,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 201,
+      "aucune recette": 194,
       "essai interdit sans ancre": 23
      }
     },

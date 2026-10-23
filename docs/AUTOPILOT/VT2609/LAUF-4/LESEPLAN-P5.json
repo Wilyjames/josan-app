@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-10-23T10:25:05.631Z",
+  "erzeugt": "2026-10-23T15:07:23.510Z",
   "regle": "Un écran P5 n'a pas d'adresse : le joueur arrive par sa vue hôte et ouvre son volet par ses ancres. L'ordre est celui du Drehbuch (uhr, puis nach) ; un passage réunit les lectures d'un même compte sur un même écran, et un geste qui écrit ferme tous les passages ouverts : ce qui se lit après lui est une relecture.",
   "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/, lu par scripts/v10/lauf4/ecran/leseplan.mjs",
   "anzahl": {
@@ -30649,7 +30649,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle",
-              "uhr": "2026-12-04T21:06",
+              "uhr": "2026-12-04T21:02",
               "p5": "cloche",
               "anker": "schale-glocke-panel",
               "wert": null,
@@ -30676,7 +30676,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|master|passage|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle",
-              "uhr": "2026-12-04T21:19",
+              "uhr": "2026-12-04T21:14",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -30703,7 +30703,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
-              "uhr": "2026-12-04T21:21",
+              "uhr": "2026-12-04T21:16",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "dokumentregister_zeiger (« Zurückgenommene Zuordnung wurde wieder geöffnet », seulement pour un Zeiger confirmé)",
@@ -30730,7 +30730,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
-              "uhr": "2026-12-04T21:21",
+              "uhr": "2026-12-04T21:16",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "dokumentregister_zeiger (« Zurückgenommene Zuordnung wurde wieder geöffnet », seulement pour un Zeiger confirmé) (l'Administrator lit toute adresse dispo)",
@@ -30757,7 +30757,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|lohn|passage|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
-              "uhr": "2026-12-04T21:25",
+              "uhr": "2026-12-04T21:20",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,

@@ -8171,7 +8171,7 @@
      "porte": "unterkunftRepository.mitarbeiterEntfernt",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:56",
+     "zeile": "src/modules/unterkunft/repository.js:838",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",

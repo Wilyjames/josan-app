@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-23T10:24:59.532Z",
+ "erzeugtAm": "2026-10-23T15:07:14.907Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -25013,7 +25013,7 @@
   "nachfassenRepository.nachfassen": {
    "modul": "audit",
    "datei": "src/modules/audit/nachfassenRepository.js",
-   "zeile": 97,
+   "zeile": 98,
    "art": "kv",
    "kv": [
     "state:nachfassen"
@@ -25033,35 +25033,35 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:367",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/audit/nachfassenRepository.js:57"
+      "src/lib/verlauf.js#logEreignis@src/modules/audit/nachfassenRepository.js:58"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:494",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/audit/nachfassenRepository.js:57"
+      "src/lib/verlauf.js#logEreignis@src/modules/audit/nachfassenRepository.js:58"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:556",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/audit/nachfassenRepository.js:57"
+      "src/lib/verlauf.js#logEreignis@src/modules/audit/nachfassenRepository.js:58"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:304",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/audit/nachfassenRepository.js:57",
+      "src/lib/verlauf.js#logEreignis@src/modules/audit/nachfassenRepository.js:58",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:495"
      ]
     },
     "kv:state:nachfassen": {
-     "ecrit": "src/modules/audit/nachfassenRepository.js:115"
+     "ecrit": "src/modules/audit/nachfassenRepository.js:116"
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:976",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/audit/nachfassenRepository.js:57",
+      "src/lib/verlauf.js#logEreignis@src/modules/audit/nachfassenRepository.js:58",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:312",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1014"
      ]

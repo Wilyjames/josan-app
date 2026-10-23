@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-23T10:25:03.289Z",
+ "erzeugtAm": "2026-10-23T15:07:20.385Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,13 +13,13 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 2438,
+  "ancresDansLeCode": 2458,
   "vues": 70,
-  "ancresIntrouvables": 574,
-  "avecCandidate": 273,
-  "sansCandidate": 301,
-  "lecturesConcernees": 1711,
-  "lecturesTotales": 13412
+  "ancresIntrouvables": 573,
+  "avecCandidate": 275,
+  "sansCandidate": 298,
+  "lecturesConcernees": 1708,
+  "lecturesTotales": 13404
  },
  "parVue": {
   "*dispo": [
@@ -3680,6 +3680,11 @@
     "anker": "antr",
     "datei": "src/legacy/App.jsx",
     "zeile": 13536
+   },
+   {
+    "anker": "antr.nachgefasst",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 13576
    },
    {
     "anker": "antrag.",
@@ -7417,52 +7422,72 @@
    {
     "anker": "kraftstoff.anfrage",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 238
+    "zeile": 246
    },
    {
     "anker": "kraftstoff.anfrage-in-arbeit",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 259
+    "zeile": 267
    },
    {
     "anker": "kraftstoff.anfrage.ablehnen",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 456
+    "zeile": 493
    },
    {
     "anker": "kraftstoff.anfrage.annehmen",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 453
+    "zeile": 490
    },
    {
     "anker": "kraftstoff.anfrage.mission",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 317
+    "zeile": 325
+   },
+   {
+    "anker": "kraftstoff.anfrage.nachfassen",
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+    "zeile": 464
+   },
+   {
+    "anker": "kraftstoff.anfrage.nachfassen-verweigert",
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+    "zeile": 477
+   },
+   {
+    "anker": "kraftstoff.anfrage.nachfassen-zone",
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+    "zeile": 460
+   },
+   {
+    "anker": "kraftstoff.anfrage.nachgefasst",
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+    "zeile": 461
    },
    {
     "anker": "kraftstoff.anfrage.unterkunft-pruefung",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 330
+    "zeile": 338
    },
    {
     "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 348
+    "zeile": 356
    },
    {
     "anker": "kraftstoff.anfrage.unterkunft-pruefung.geprueft",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 354
+    "zeile": 362
    },
    {
     "anker": "kraftstoff.anfrage.unterkunft-pruefung.wahl",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 491
+    "zeile": 528
    },
    {
     "anker": "kraftstoff.anfragen.unterkunft-hinweise",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 654
+    "zeile": 707
    },
    {
     "anker": "kraftstoff.beleg",
@@ -7573,6 +7598,11 @@
     "anker": "kraftstoff.verbrauch-zeile",
     "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
     "zeile": 175
+   },
+   {
+    "anker": "nachfassen.marke",
+    "datei": "src/modules/audit/components/NachfassMarke.jsx",
+    "zeile": 37
    }
   ],
   "fzadac": [
@@ -13564,6 +13594,11 @@
     "anker": "kondition.zuruecknehmen",
     "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
     "zeile": 323
+   },
+   {
+    "anker": "loehne-nur-lesen",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 14106
    }
   ],
   "lohnauto": [
@@ -21968,197 +22003,252 @@
    {
     "anker": "qm.ausserhalb",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 372
+    "zeile": 484
    },
    {
     "anker": "qm.fakt",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 57
+    "zeile": 59
    },
    {
     "anker": "qm.fakt.anzahl",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 62
+    "zeile": 64
    },
    {
     "anker": "qm.fakt.oeffnen",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 69
+    "zeile": 71
    },
    {
     "anker": "qm.kopf",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 218
+    "zeile": 330
    },
    {
     "anker": "qm.nachfassen",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 155
+    "zeile": 164
    },
    {
-    "anker": "qm.nachfassen.alter",
-    "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 182
-   },
-   {
-    "anker": "qm.nachfassen.grenze",
-    "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 163
-   },
-   {
-    "anker": "qm.nachfassen.knopf",
-    "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 190
-   },
-   {
-    "anker": "qm.nachfassen.laedt",
-    "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 173
-   },
-   {
-    "anker": "qm.nachfassen.leer",
-    "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 202
-   },
-   {
-    "anker": "qm.nachfassen.liste",
-    "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 175
-   },
-   {
-    "anker": "qm.nachfassen.meldung",
-    "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 205
-   },
-   {
-    "anker": "qm.nachfassen.ueberfaellig",
-    "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 185
-   },
-   {
-    "anker": "qm.nachfassen.verweigert",
-    "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 170
-   },
-   {
-    "anker": "qm.nachfassen.zeile",
-    "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 177
-   },
-   {
-    "anker": "qm.ohne-phase",
-    "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 299
-   },
-   {
-    "anker": "qm.phase",
-    "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 268
-   },
-   {
-    "anker": "qm.phase.leer",
-    "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 279
-   },
-   {
-    "anker": "qm.phase.offen",
-    "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 272
-   },
-   {
-    "anker": "qm.phase.raeume",
+    "anker": "qm.nachfassen-urlaub",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
     "zeile": 282
    },
    {
+    "anker": "qm.nachfassen-urlaub.alter",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 299
+   },
+   {
+    "anker": "qm.nachfassen-urlaub.grenze",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 284
+   },
+   {
+    "anker": "qm.nachfassen-urlaub.knopf",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 307
+   },
+   {
+    "anker": "qm.nachfassen-urlaub.laedt",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 290
+   },
+   {
+    "anker": "qm.nachfassen-urlaub.leer",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 314
+   },
+   {
+    "anker": "qm.nachfassen-urlaub.liste",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 292
+   },
+   {
+    "anker": "qm.nachfassen-urlaub.meldung",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 317
+   },
+   {
+    "anker": "qm.nachfassen-urlaub.ueberfaellig",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 302
+   },
+   {
+    "anker": "qm.nachfassen-urlaub.verweigert",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 287
+   },
+   {
+    "anker": "qm.nachfassen-urlaub.zeile",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 294
+   },
+   {
+    "anker": "qm.nachfassen.alter",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 191
+   },
+   {
+    "anker": "qm.nachfassen.grenze",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 172
+   },
+   {
+    "anker": "qm.nachfassen.knopf",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 199
+   },
+   {
+    "anker": "qm.nachfassen.laedt",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 182
+   },
+   {
+    "anker": "qm.nachfassen.leer",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 211
+   },
+   {
+    "anker": "qm.nachfassen.liste",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 184
+   },
+   {
+    "anker": "qm.nachfassen.meldung",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 214
+   },
+   {
+    "anker": "qm.nachfassen.ueberfaellig",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 194
+   },
+   {
+    "anker": "qm.nachfassen.verweigert",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 179
+   },
+   {
+    "anker": "qm.nachfassen.zeile",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 186
+   },
+   {
+    "anker": "qm.ohne-phase",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 411
+   },
+   {
+    "anker": "qm.phase",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 380
+   },
+   {
+    "anker": "qm.phase.leer",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 391
+   },
+   {
+    "anker": "qm.phase.offen",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 384
+   },
+   {
+    "anker": "qm.phase.raeume",
+    "datei": "src/modules/audit/components/QmUebersicht.jsx",
+    "zeile": 394
+   },
+   {
     "anker": "qm.phasen",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 265
+    "zeile": 377
    },
    {
     "anker": "qm.raeume",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 308
+    "zeile": 420
    },
    {
     "anker": "qm.raum",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 310
+    "zeile": 422
    },
    {
     "anker": "qm.raum.aufgaben",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 328
+    "zeile": 440
    },
    {
     "anker": "qm.raum.leer",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 352
+    "zeile": 464
    },
    {
     "anker": "qm.raum.offen",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 313
+    "zeile": 425
    },
    {
     "anker": "qm.raum.ohne-quelle",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 347
+    "zeile": 459
    },
    {
     "anker": "qm.raum.stumm",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 320
+    "zeile": 432
    },
    {
     "anker": "qm.raum.stumm-liste",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 355
+    "zeile": 467
    },
    {
     "anker": "qm.raum.ungelesen",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 350
+    "zeile": 462
    },
    {
     "anker": "qm.schirm",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 217
+    "zeile": 329
    },
    {
     "anker": "qm.stumm.punkt",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 358
+    "zeile": 470
    },
    {
     "anker": "qm.summe",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 227
+    "zeile": 339
    },
    {
     "anker": "qm.summe.offen",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 228
+    "zeile": 340
    },
    {
     "anker": "qm.summe.stumm",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 230
+    "zeile": 342
    },
    {
     "anker": "qm.ungelesen",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 237
+    "zeile": 349
    },
    {
     "anker": "qm.ungeordnet",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 383
+    "zeile": 495
    },
    {
     "anker": "qm.ungeordnet.punkt",
     "datei": "src/modules/audit/components/QmUebersicht.jsx",
-    "zeile": 389
+    "zeile": 501
    },
    {
     "anker": "qmcockpit.tor",
@@ -23200,6 +23290,11 @@
     "anker": "kunden.waehlen",
     "datei": "src/modules/verwaltung/components/KundenStammdaten.jsx",
     "zeile": 223
+   },
+   {
+    "anker": "loehne-nur-lesen",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 14106
    },
    {
     "anker": "schreibrecht.",
@@ -26389,7 +26484,7 @@
     "gestes": [
      "2026-11-26|master|konten-pruefen|30#v3"
     ],
-    "ancresDeLaVue": 88,
+    "ancresDeLaVue": 89,
     "candidates": [
      {
       "anker": "stammdaten.schreibrechte",
@@ -27174,12 +27269,12 @@
     "gestes": [
      "2026-11-27|mitarbeiter|funktion|mitarbeiter-kraftstoff-anfrage#v3"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 453
+      "zeile": 490
      }
     ]
    }
@@ -27569,7 +27664,7 @@
      "2026-11-28|teamleiter|funktion|teamleiter-schreibrechte#v3",
      "2026-12-01|gf|recht-entziehen|kraftstoff#v3"
     ],
-    "ancresDeLaVue": 88,
+    "ancresDeLaVue": 89,
     "candidates": [
      {
       "anker": "schreibrecht.",
@@ -27603,7 +27698,7 @@
      "2026-11-26|qm|falscher-akteur|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
      "2026-11-26|teamleiter|veraltet|sonstigeAntraegeRepository.antragBearbeiten#kontrolle"
     ],
-    "ancresDeLaVue": 8
+    "ancresDeLaVue": 9
    },
    "ma-tab:antr": {
     "gestes": [
@@ -29454,7 +29549,7 @@
      "2026-11-28|kraftstoff|passage|kraftstoffRepository.chatSenden#kontrolle",
      "2026-11-28|qm|falscher-akteur|kraftstoffRepository.chatSenden#kontrolle"
     ],
-    "ancresDeLaVue": 38
+    "ancresDeLaVue": 43
    }
   },
   "fuhrpark-anfrage-ma": {
@@ -30407,7 +30502,7 @@
      "2026-12-06|kraftstoff|erfahrung-dunkel|kraftstoff#v3",
      "2026-12-06|kraftstoff|erfahrung-140|kraftstoff#v3"
     ],
-    "ancresDeLaVue": 38
+    "ancresDeLaVue": 43
    },
    "telefon-hochformat-474": {
     "gestes": [
@@ -30739,7 +30834,14 @@
      "2026-12-06|lohn|erfahrung-dunkel|lohn#v3",
      "2026-12-06|lohn|erfahrung-140|lohn#v3"
     ],
-    "ancresDeLaVue": 28
+    "ancresDeLaVue": 29,
+    "candidates": [
+     {
+      "anker": "loehne-nur-lesen",
+      "datei": "src/legacy/App.jsx",
+      "zeile": 14106
+     }
+    ]
    },
    "telefon-hochformat-474": {
     "gestes": [
@@ -31332,7 +31434,7 @@
      "2026-12-08|qm|erfahrung-dunkel|qm#v3",
      "2026-12-08|qm|erfahrung-140|qm#v3"
     ],
-    "ancresDeLaVue": 40,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "qmcockpit.tor",
@@ -31952,7 +32054,7 @@
      "2026-11-30|gf|veraltet|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
      "2026-11-30|gf|veraltet|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle"
     ],
-    "ancresDeLaVue": 38
+    "ancresDeLaVue": 43
    },
    "kraftstoff-verbrauch-woche": {
     "gestes": [
@@ -32064,12 +32166,12 @@
      "2026-11-26|qm|falscher-akteur|kraftstoffRepository.ablehnen#kontrolle",
      "2026-11-26|gf|veraltet|kraftstoffRepository.ablehnen#kontrolle"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 456
+      "zeile": 493
      },
      {
       "anker": "kraftstoff-abweichungen",
@@ -32104,7 +32206,7 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 238
+      "zeile": 246
      }
     ]
    }
@@ -32117,12 +32219,12 @@
      "2026-11-26|qm|falscher-akteur|kraftstoffRepository.annehmen#kontrolle",
      "2026-11-26|gf|veraltet|kraftstoffRepository.annehmen#kontrolle"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 453
+      "zeile": 490
      },
      {
       "anker": "kraftstoff-abweichungen",
@@ -32157,7 +32259,7 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 238
+      "zeile": 246
      }
     ]
    }
@@ -32170,7 +32272,7 @@
      "2026-11-28|gf|veraltet|kraftstoffRepository.aufrechnungFreischalten#kontrolle",
      "2026-11-28|gf|veraltet|kraftstoffRepository.aufrechnungFreischalten#kontrolle"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "kraftstoff-abweichungen",
@@ -32205,12 +32307,12 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 238
+      "zeile": 246
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 259
+      "zeile": 267
      }
     ]
    }
@@ -32222,7 +32324,7 @@
      "2026-11-29|kraftstoff|funktion|kraftstoff-whatsapp-bericht#v3",
      "2026-11-29|kraftstoff|funktion|kraftstoff-parametres#v3"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "kraftstoff-abweichungen",
@@ -32257,12 +32359,12 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 238
+      "zeile": 246
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 259
+      "zeile": 267
      }
     ]
    }
@@ -32272,7 +32374,7 @@
     "gestes": [
      "2026-11-29|kraftstoff|funktion|kraftstoff-bericht#v3"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "kraftstoff-abweichungen",
@@ -32307,12 +32409,12 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 238
+      "zeile": 246
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 259
+      "zeile": 267
      }
     ]
    }
@@ -32325,7 +32427,7 @@
      "2026-11-26|gf|veraltet|kraftstoffRepository.erinnern#kontrolle",
      "2026-11-26|gf|veraltet|kraftstoffRepository.erinnern#kontrolle"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "kraftstoff.beleg-erinnern",
@@ -32365,7 +32467,7 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 238
+      "zeile": 246
      }
     ]
    }
@@ -32378,7 +32480,7 @@
      "2026-11-26|qm|falscher-akteur|kraftstoffRepository.freigabeKorrigieren#kontrolle",
      "2026-11-26|gf|veraltet|kraftstoffRepository.freigabeKorrigieren#kontrolle"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "kraftstoff-abweichungen",
@@ -32413,12 +32515,12 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 238
+      "zeile": 246
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 259
+      "zeile": 267
      }
     ]
    }
@@ -32578,7 +32680,7 @@
      "2026-11-28|gf|veraltet|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
      "2026-11-28|gf|veraltet|kraftstoffRepository.lohnabzugVorschlagen#kontrolle"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "kraftstoff-abweichungen",
@@ -32613,12 +32715,12 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 238
+      "zeile": 246
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 259
+      "zeile": 267
      }
     ]
    }
@@ -32631,7 +32733,7 @@
      "2026-11-28|qm|falscher-akteur|kraftstoffRepository.vorschussFehlend#kontrolle",
      "2026-11-28|gf|veraltet|kraftstoffRepository.vorschussFehlend#kontrolle"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "kraftstoff.reiter-rueck",
@@ -32671,7 +32773,7 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 238
+      "zeile": 246
      }
     ]
    }
@@ -32681,7 +32783,7 @@
     "gestes": [
      "2026-11-29|kraftstoff|funktion|kraftstoff-whatsapp-bericht#v3"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "kraftstoff-abweichungen",
@@ -32716,12 +32818,12 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 238
+      "zeile": 246
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 259
+      "zeile": 267
      }
     ]
    }
@@ -32734,7 +32836,7 @@
      "2026-11-28|gf|veraltet|kraftstoffRepository.rueckzahlungAnfordern#kontrolle",
      "2026-11-28|gf|veraltet|kraftstoffRepository.rueckzahlungAnfordern#kontrolle"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "kraftstoff-rueckzahlung-wieder-oeffnen",
@@ -32774,7 +32876,7 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 238
+      "zeile": 246
      }
     ]
    }
@@ -32787,7 +32889,7 @@
      "2026-11-28|gf|veraltet|kraftstoffRepository.rueckzahlungErledigen#kontrolle",
      "2026-11-28|gf|veraltet|kraftstoffRepository.rueckzahlungErledigen#kontrolle"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "kraftstoff-rueckzahlung-wieder-oeffnen",
@@ -32827,7 +32929,7 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 238
+      "zeile": 246
      }
     ]
    }
@@ -32840,7 +32942,7 @@
      "2026-11-26|kraftstoff|funktion|kraftstoff-pruefung-wieder-oeffnen#v3",
      "2026-11-27|mitarbeiter|tankbeleg-einreichen|nr1#v3"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "kraftstoff-tankbeleg-papierkorb",
@@ -32893,7 +32995,7 @@
      "2026-11-29|kraftstoff|funktion|kraftstoff-parametres#v3",
      "2026-11-29|kraftstoff|funktion|kraftstoff-bericht#v3"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "kraftstoff-abweichungen",
@@ -32928,12 +33030,12 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 238
+      "zeile": 246
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 259
+      "zeile": 267
      }
     ]
    }
@@ -32946,7 +33048,7 @@
      "2026-11-26|qm|falscher-akteur|kraftstoffRepository.anfrageWiederOeffnen#kontrolle",
      "2026-11-26|gf|veraltet|kraftstoffRepository.anfrageWiederOeffnen#kontrolle"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "kraftstoff-pruefung-wieder-oeffnen",
@@ -32981,12 +33083,12 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 238
+      "zeile": 246
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 259
+      "zeile": 267
      }
     ]
    }
@@ -32996,7 +33098,7 @@
     "gestes": [
      "2026-11-29|kraftstoff|funktion|kraftstoff-zuordnung-manuell#v3"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "kraftstoff-abweichungen",
@@ -33031,12 +33133,12 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 238
+      "zeile": 246
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 259
+      "zeile": 267
      }
     ]
    }
@@ -33046,7 +33148,7 @@
     "gestes": [
      "2026-11-26|kraftstoff|funktion|kraftstoff-tankbeleg-pruefen#v3"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "kraftstoff-abweichungen",
@@ -33081,12 +33183,12 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 238
+      "zeile": 246
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 259
+      "zeile": 267
      }
     ]
    }
@@ -33098,7 +33200,7 @@
      "2026-11-29|kraftstoff|funktion|kraftstoff-zuordnung-aufheben#v3",
      "2026-11-29|lnb|funktion|lnb-tankbeleg#v3"
     ],
-    "ancresDeLaVue": 38,
+    "ancresDeLaVue": 43,
     "candidates": [
      {
       "anker": "kraftstoff-abweichungen",
@@ -33133,12 +33235,12 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 238
+      "zeile": 246
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 259
+      "zeile": 267
      }
     ]
    }
@@ -33367,22 +33469,12 @@
     ]
    }
   },
-  "loehne": {
-   "loehne": {
-    "gestes": [
-     "2026-12-02|k10-qm-loehne#deckung",
-     "2026-12-04|k10-lohn-loehne#deckung",
-     "2026-12-06|k10-gf-loehne#deckung"
-    ],
-    "ancresDeLaVue": 28
-   }
-  },
   "lohn-abzuege-vorschuss": {
    "loehne": {
     "gestes": [
      "2026-11-28|mitarbeiter|funktion|mitarbeiter-vorschuss#v3"
     ],
-    "ancresDeLaVue": 28
+    "ancresDeLaVue": 29
    },
    "lohn": {
     "gestes": [
@@ -34509,7 +34601,14 @@
      "2026-12-03|lohn|t8-7-lohnsatz-schnitt|2026-12#v3",
      "2026-12-07|qm|t7-9-lohn-lesen|2026-11#v3"
     ],
-    "ancresDeLaVue": 28
+    "ancresDeLaVue": 29,
+    "candidates": [
+     {
+      "anker": "loehne-nur-lesen",
+      "datei": "src/legacy/App.jsx",
+      "zeile": 14106
+     }
+    ]
    },
    "loehne (Stundenlöhne)": {
     "gestes": [
@@ -35117,7 +35216,7 @@
      "2026-11-28|mitarbeiter|funktion|mitarbeiter-erstlogin#v3",
      "2026-11-29|master|vue-oeffnen|stamm#v3"
     ],
-    "ancresDeLaVue": 88,
+    "ancresDeLaVue": 89,
     "candidates": [
      {
       "anker": "stammdaten.mitarbeiter",
@@ -35176,7 +35275,7 @@
      "2026-11-28|teamleiter|funktion|teamleiter-schreibrechte#v3",
      "2026-11-28|gf|funktion|chefin-schreibrechte#v3"
     ],
-    "ancresDeLaVue": 88,
+    "ancresDeLaVue": 89,
     "candidates": [
      {
       "anker": "schreibrecht.",
@@ -37320,7 +37419,7 @@
      "2026-12-01|master|funktion|nk-r1#v3",
      "2026-12-01|qm|funktion|qm-ue-r1#v3"
     ],
-    "ancresDeLaVue": 40
+    "ancresDeLaVue": 51
    }
   },
   "qm-ue-r2": {
@@ -37339,7 +37438,7 @@
      "2026-12-01|master|funktion|nk-r2#v3",
      "2026-12-01|master|funktion|nk-r5#v3"
     ],
-    "ancresDeLaVue": 40
+    "ancresDeLaVue": 51
    }
   },
   "qm-ue-r3": {
@@ -37364,7 +37463,7 @@
      "2026-12-01|master|funktion|nk-r3#v3",
      "2026-12-01|qm|funktion|qm-ue-r4#v3"
     ],
-    "ancresDeLaVue": 40
+    "ancresDeLaVue": 51
    }
   },
   "qm-ue-r5": {
@@ -37396,47 +37495,47 @@
      "2026-12-01|statistiker|falscher-akteur|nachfassenRepository.nachfassen#kontrolle",
      "2026-12-01|gf|veraltet|nachfassenRepository.nachfassen#kontrolle"
     ],
-    "ancresDeLaVue": 40,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "qm.nachfassen",
       "datei": "src/modules/audit/components/QmUebersicht.jsx",
-      "zeile": 155
+      "zeile": 164
      },
      {
-      "anker": "qm.nachfassen.alter",
+      "anker": "qm.nachfassen-urlaub",
       "datei": "src/modules/audit/components/QmUebersicht.jsx",
-      "zeile": 182
+      "zeile": 282
      },
      {
-      "anker": "qm.nachfassen.grenze",
+      "anker": "qm.nachfassen-urlaub.alter",
       "datei": "src/modules/audit/components/QmUebersicht.jsx",
-      "zeile": 163
+      "zeile": 299
      },
      {
-      "anker": "qm.nachfassen.knopf",
+      "anker": "qm.nachfassen-urlaub.grenze",
       "datei": "src/modules/audit/components/QmUebersicht.jsx",
-      "zeile": 190
+      "zeile": 284
      },
      {
-      "anker": "qm.nachfassen.laedt",
+      "anker": "qm.nachfassen-urlaub.knopf",
       "datei": "src/modules/audit/components/QmUebersicht.jsx",
-      "zeile": 173
+      "zeile": 307
      },
      {
-      "anker": "qm.nachfassen.leer",
+      "anker": "qm.nachfassen-urlaub.laedt",
       "datei": "src/modules/audit/components/QmUebersicht.jsx",
-      "zeile": 202
+      "zeile": 290
      },
      {
-      "anker": "qm.nachfassen.liste",
+      "anker": "qm.nachfassen-urlaub.leer",
       "datei": "src/modules/audit/components/QmUebersicht.jsx",
-      "zeile": 175
+      "zeile": 314
      },
      {
-      "anker": "qm.nachfassen.meldung",
+      "anker": "qm.nachfassen-urlaub.liste",
       "datei": "src/modules/audit/components/QmUebersicht.jsx",
-      "zeile": 205
+      "zeile": 292
      }
     ]
    }
@@ -39666,7 +39765,7 @@
      "2026-11-27|master|funktion|master-schreibrecht-standard#v3",
      "2026-11-28|gf|funktion|chefin-schreibrechte#v3"
     ],
-    "ancresDeLaVue": 88,
+    "ancresDeLaVue": 89,
     "candidates": [
      {
       "anker": "schreibrecht.",
@@ -41221,7 +41320,7 @@
     "gestes": [
      "2026-11-28|master|funktion|master-personalakte-trennen#v3"
     ],
-    "ancresDeLaVue": 88,
+    "ancresDeLaVue": 89,
     "candidates": [
      {
       "anker": "verwaltung.dokumentregel.",
@@ -41348,7 +41447,7 @@
      "2026-11-28|verwaltung|funktion|verwaltung-eigener-verlauf#v3",
      "2026-11-29|verwaltung|funktion|verwaltung-medizinisch-oeffnen#v3"
     ],
-    "ancresDeLaVue": 88,
+    "ancresDeLaVue": 89,
     "candidates": [
      {
       "anker": "funktionsliste.rueckweg-auf",
@@ -41411,7 +41510,7 @@
      "2026-12-07|teamleiter|falscher-akteur|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
      "2026-12-07|gf|veraltet|verwaltungRepository.mitarbeiterEntfernt#kontrolle"
     ],
-    "ancresDeLaVue": 88,
+    "ancresDeLaVue": 89,
     "candidates": [
      {
       "anker": "stammdaten.kombinationen.entfernen",
@@ -41463,7 +41562,7 @@
      "2026-11-27|master|funktion|master-mitarbeiter-crud#v3",
      "2026-11-28|gf|funktion|chefin-mitarbeiter-dashboard#v3"
     ],
-    "ancresDeLaVue": 88,
+    "ancresDeLaVue": 89,
     "candidates": [
      {
       "anker": "stammdaten.mitarbeiter",
@@ -41567,7 +41666,7 @@
      "2026-12-10|mitarbeiter|vorschuss-antrag|M09#woche3",
      "2026-12-14|mitarbeiter|vorschuss-lesen|M09#woche3"
     ],
-    "ancresDeLaVue": 8
+    "ancresDeLaVue": 9
    },
    "lohn": {
     "gestes": [
