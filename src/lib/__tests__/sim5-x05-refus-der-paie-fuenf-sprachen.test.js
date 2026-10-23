@@ -62,13 +62,18 @@ const APP = src("../../legacy/App.jsx");
 
 const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
-/** Les cinq phrases attendues. Chaque mot vient d'une traduction maison. */
+/** Les cinq phrases attendues. Chaque mot vient d'une traduction maison.
+ *  SIM5 T4 (23.10, tranché par la principale, prompt de reprise §14.4) : la
+ *  clef vit dans son foyer `src/i18n.auto.js` (posée par O1, e0704a0b3) et le
+ *  bloc O4_STAMM_REFUS a quitté i18n.js. tr/pl/ro suivent donc la source
+ *  e0704a0b3. Choix de mots, pas une garde relâchée — et AUCUNE des deux
+ *  formulations n'a été relue par un locuteur (§14.5) : à faire relire. */
 const ATTENDU = {
   fr: "Taux horaires non enregistrés — données de base laissées inchangées.",
   en: "Wage rates not saved — master data left unchanged.",
-  tr: "Ücret tarifeleri kaydedilmedi — ana veriler değişmedi.",
-  pl: "Stawki płac nie zostały zapisane — dane podstawowe bez zmian.",
-  ro: "Tarifele salariale nu au fost salvate — datele de bază neschimbate.",
+  tr: "Ücret tarifeleri kaydedilmedi — ana veriler değiştirilmeden bırakıldı.",
+  pl: "Nie zapisano stawek płac — dane podstawowe pozostawiono bez zmian.",
+  ro: "Tarifele salariale nu au fost salvate — datele de bază au rămas neschimbate.",
 };
 
 /** La phrase telle que l'app la produit — jouee, jamais recopiee. */
