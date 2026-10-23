@@ -671,6 +671,28 @@ nommé, jamais masqué.
 
 **Istzeiten : 1:1 contrôlé — 0 décalages.**
 
+## Contrôle 1:1 (2) — O1 a8a7f9959 (styles.js), lot A a0a535e20 / c042973c0 (pas du 03 h 58)
+
+- **a8a7f9959 (O1, styles.js refait)** : 21321 → **21319 lignes = le compte
+  d'avant afd66bc1a restauré** (les deux lignes `.qmu-rest-s` compressées
+  sur la ligne `.qmu-rest-t`). Mesure complète : les **118 lignes citées**
+  de styles.js — dont les 12 au-delà du hunk (16415…21011) — rendent un
+  texte **byte-identique** à l'état d'avant afd66bc1a (0 différence au
+  hachage). La ligne refaite reste sans accent grave ni `${`. PROPRE.
+- **a0a535e20 (lot A, stundenProTag 0)** : lohn/nachweis.js 1373 → 1373,
+  UN remplacement 1:1 à :1183 ; la seule citation sur la zone (K8.md,
+  rapport) vise la ligne CORRIGÉE elle-même — c'est l'objet du fix (le
+  `||` avalait un 0 saisi) ; les citations 1251/1326/1350 inchangées de
+  position et de texte. PROPRE.
+- **c042973c0 (lot A, levée de réserve)** : aucun fichier src touché. PROPRE.
+
+**Istzeiten : 1:1 contrôlé (2) — 0 décalages.**
+
+ORDRE 2 (4e tour, 03 h 58) : toujours aucun verdict — le créneau Lohn de
+02 h 53 confirme AUCUNE_INSTANCE_TROUVEE (lecture fiable 5/5) et tient ses
+deux scripts prêts en attendant la saisie S1-ma de la journée 9 h 30.
+Réarmé (5e tour, 05 h 00 UTC), rien poussé pour l'ordre 2.
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
