@@ -13843,6 +13843,7 @@ export default {
     "Kein Schreibrecht „Kraftstoff“ — die Toleranz wurde entzogen": "Aucun droit d'écriture « Carburant » — la tolérance a été retirée.",
     "Die automatische Freigabe geht nie über +100 % der Schätzung hinaus — auch bei einer höheren Toleranz, die nur für die Alarmschwelle gilt.": "La libération automatique ne dépasse jamais +100 % de l'estimation — même avec une tolérance plus élevée, qui ne vaut que pour l'alarme.",
     "Keine Schätzung — Freigabe von Hand": "Aucune estimation — libération manuelle",
+    "Toleranz wird geladen — Freigabe von Hand": "Tolérance en cours de chargement — libération manuelle",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27666,6 +27667,7 @@ export default {
     "Kein Schreibrecht „Kraftstoff“ — die Toleranz wurde entzogen": "No write permission « Fuel » — the tolerance has been withdrawn.",
     "Die automatische Freigabe geht nie über +100 % der Schätzung hinaus — auch bei einer höheren Toleranz, die nur für die Alarmschwelle gilt.": "Automatic release never exceeds +100% of the estimate — even with a higher tolerance, which only applies to the alert threshold.",
     "Keine Schätzung — Freigabe von Hand": "No estimate — manual release",
+    "Toleranz wird geladen — Freigabe von Hand": "Tolerance loading — manual release",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41489,6 +41491,7 @@ export default {
     "Kein Schreibrecht „Kraftstoff“ — die Toleranz wurde entzogen": "« Yakıt » yazma yetkisi yok — tolerans geri alındı.",
     "Die automatische Freigabe geht nie über +100 % der Schätzung hinaus — auch bei einer höheren Toleranz, die nur für die Alarmschwelle gilt.": "Otomatik onay, tahminin +%100'ünü asla aşmaz — alarm eşiği için daha yüksek bir tolerans ayarlanmış olsa da.",
     "Keine Schätzung — Freigabe von Hand": "Tahmin yok — elle onay",
+    "Toleranz wird geladen — Freigabe von Hand": "Tolerans yükleniyor — elle onay",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55318,6 +55321,7 @@ export default {
     "Kein Schreibrecht „Kraftstoff“ — die Toleranz wurde entzogen": "Brak prawa zapisu « Paliwo » — tolerancja została odebrana.",
     "Die automatische Freigabe geht nie über +100 % der Schätzung hinaus — auch bei einer höheren Toleranz, die nur für die Alarmschwelle gilt.": "Automatyczne zatwierdzenie nigdy nie przekracza +100% szacunku — nawet przy wyższej tolerancji, która dotyczy tylko progu alarmowego.",
     "Keine Schätzung — Freigabe von Hand": "Brak szacunku — zatwierdzenie ręczne",
+    "Toleranz wird geladen — Freigabe von Hand": "Tolerancja się wczytuje — zatwierdzenie ręczne",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -69142,5 +69146,6 @@ export default {
     "Kein Schreibrecht „Kraftstoff“ — die Toleranz wurde entzogen": "Fără drept de scriere « Combustibil » — toleranța a fost retrasă.",
     "Die automatische Freigabe geht nie über +100 % der Schätzung hinaus — auch bei einer höheren Toleranz, die nur für die Alarmschwelle gilt.": "Eliberarea automată nu depăşeşte niciodată +100% din estimare — chiar și cu o toleranță mai mare, valabilă doar pentru pragul de alarmă.",
     "Keine Schätzung — Freigabe von Hand": "Fără estimare — eliberare manuală",
+    "Toleranz wird geladen — Freigabe von Hand": "Toleranța se încarcă — eliberare manuală",
   }
 };

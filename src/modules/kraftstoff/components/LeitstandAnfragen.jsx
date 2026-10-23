@@ -57,7 +57,7 @@ function tuevHinweis(a, fahrzeuge) {
 
 function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = [], entfaellt = null,
   wiederOeffnen = null, korrigieren = null, darfRevidieren = false, darfEntscheiden = true,
-  pruefung = null, schwelleProzent = null }) {
+  pruefung = null, schwelleProzent = null, schwelleBereit = true }) {
   const st = statusInfo(a.status);
   const offen = a.status === "eingereicht";
   // 04.09.2026 — LA CARTE TRANCHÉE N'AVAIT PLUS UN SEUL BOUTON (Wilfrid,
@@ -200,7 +200,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
   const tuKorrigieren = async () => {
     const b = parseFloat(String(revBetrag).replace(",", "."));
     if (!(b >= 0)) { toast && toast(tt("Freigegebenen Betrag angeben"), "warn"); return; }
-    if (!clean(revGrund)) { toast && toast(tt("Grund ist Pflicht"), "warn"); return; } if (!(await korrekturKonfirmierung({ a, b, revGrund, wer, schichtLabel, schwelleProzent }))) return; // RELECTURE LOT C : collee a la ligne existante, rien ne bouge
+    if (!clean(revGrund)) { toast && toast(tt("Grund ist Pflicht"), "warn"); return; } if (!(await korrekturKonfirmierung({ a, b, revGrund, wer, schichtLabel, schwelleProzent, schwelleBereit }))) return; // RELECTURE LOT C : collee a la ligne existante, rien ne bouge
     setBusy(true);
     try {
       const r = await korrigieren({ anfrageId: a.id, betragNeu: b, grund: revGrund });
@@ -526,7 +526,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
 }
 
 export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], drole = null,
-  schreibRechte = null, unterkunftKontext = null, schwelleProzent = null }) {
+  schreibRechte = null, unterkunftKontext = null, schwelleProzent = null, schwelleBereit = true }) {
   // 04.09.2026 — le droit se lit dans la matrice, jamais dans une liste
   // recopiée à l'écran : c'est le domaine `kraftstoff` qui décide des
   // Anfragen, donc c'est lui qui décide de les rouvrir. Le magasin refuse de
@@ -722,7 +722,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
               annehmen={lt.annehmen} ablehnen={lt.ablehnen} toast={toast}
               wiederOeffnen={lt.anfrageWiederOeffnen} korrigieren={lt.freigabeKorrigieren}
               darfRevidieren={darfRevidieren} darfEntscheiden={darfEntscheiden}
-              pruefung={pruefungVon(a)} schwelleProzent={schwelleProzent} />
+              pruefung={pruefungVon(a)} schwelleProzent={schwelleProzent} schwelleBereit={schwelleBereit} />
           ))}
         </div>
         <div className="hint">{tt("Reihenfolge: älteste offene Anfrage zuerst. Beide Beträge bleiben dauerhaft gespeichert — der Vorschlag ist eine Rechenhilfe, freigegeben wird, was du einträgst.")}</div>
@@ -741,12 +741,22 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
  *  RELECTURE LOT C ① : sans estimation (betragVorschlag absent/≤0),
  *  korrekturBrauchtHand rend deja TRUE (logic.js) — ici, seul le LIBELLE
  *  change pour dire pourquoi une main est demandee, sans inventer de
- *  nouvelle autorite. */
-async function korrekturKonfirmierung({ a, b, revGrund, wer, schichtLabel, schwelleProzent }) {
-  if (!korrekturBrauchtHand({ betragVorschlag: a.betragVorschlag, betragNeu: b, schwelleProzent })) return true;
+ *  nouvelle autorite.
+ *  RELECTURE LOT C ⑥ (routee a part, 23.10) : KraftstoffLeitstand.jsx lit
+ *  qRegeln.data ? … : null -- PENDANT le chargement (ou un echec), ce
+ *  null retombe sur VERBRAUCH_SCHWELLE_STANDARD (20 %) dans logic.js, pas
+ *  sur la tolerance reellement reglee : si le manager a mis plus strict
+ *  (1-19 %), la Freigabe est PERMISSIVE le temps du chargement.
+ *  `schwelleBereit` (qRegeln.isSuccess, cable depuis KraftstoffLeitstand)
+ *  distingue desormais « pas encore charge/echec » de « charge, defaut
+ *  de la maison » -- le defaut reste prudent, jamais permissif. */
+async function korrekturKonfirmierung({ a, b, revGrund, wer, schichtLabel, schwelleProzent, schwelleBereit }) {
+  if (!korrekturBrauchtHand({ betragVorschlag: a.betragVorschlag, betragNeu: b, schwelleProzent, schwelleBereit })) return true;
   const sansEstimation = !(a.betragVorschlag > 0);
+  const nichtGeladen = schwelleBereit === false;
   return await frage({
-    titel: sansEstimation ? tt("Keine Schätzung — Freigabe von Hand") : tt("Betrag weit von der Schätzung entfernt — trotzdem freigeben?"),
+    titel: nichtGeladen ? tt("Toleranz wird geladen — Freigabe von Hand")
+      : sansEstimation ? tt("Keine Schätzung — Freigabe von Hand") : tt("Betrag weit von der Schätzung entfernt — trotzdem freigeben?"),
     text: `${wer} · ${schichtLabel} · ${euro(b)}`,
     details: [
       a.betragVorschlag != null ? `${tt("Schätzung")}: ${euro(a.betragVorschlag)} → ${euro(b)}` : "",

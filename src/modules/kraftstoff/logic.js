@@ -1773,7 +1773,8 @@ export function doppelbelegSignale(beleg, anfragen) {
  *     DIXIÈMES DE POINT entier (schwelleProzent, déjà arrondi ainsi par
  *     repository.js#verbrauchRegelnSpeichern) : aucune division flottante
  *     au bord, un produit de deux entiers comparé à un autre. */
-export function korrekturBrauchtHand({ betragVorschlag, betragNeu, schwelleProzent }) {
+export function korrekturBrauchtHand({ betragVorschlag, betragNeu, schwelleProzent, schwelleBereit = true }) {
+  if (schwelleBereit === false) return true; // reglage pas encore charge (ou echec) : jamais 20% par defaut
   if (!(betragVorschlag > 0)) return true; // rien a comparer : le prudent est d exiger une main
   if (betragNeu == null || !Number.isFinite(+betragNeu)) return false;
   const schwelle = +schwelleProzent > 0 ? +schwelleProzent : VERBRAUCH_SCHWELLE_STANDARD;

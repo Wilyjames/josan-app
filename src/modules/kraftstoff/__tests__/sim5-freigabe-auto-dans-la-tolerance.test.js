@@ -60,6 +60,23 @@ describe("korrekturBrauchtHand — dans la tolérance, seule ; hors tolérance, 
     expect(korrekturBrauchtHand({ betragVorschlag: 60, betragNeu: null, schwelleProzent: 20 })).toBe(false);
   });
 
+  it("RELECTURE LOT C ⑥ — le réglage N'EST PAS encore chargé (ou a échoué) : jamais le défaut de 20 % de la maison, toujours une main, même pour un écart sous le réglage réel", () => {
+    // Banc rouge d'abord, exactement le cas demandé : réglage à 5 % (plus
+    // strict que le défaut 20 %), EN CHARGEMENT, montant à +10 % — un calcul
+    // qui retomberait sur le défaut dirait « dans la tolérance » (10 < 20) ;
+    // le défaut PRUDENT dit le contraire : la vraie valeur (5 %) n'est pas
+    // encore connue, donc une main est exigée quoi qu'il arrive.
+    expect(korrekturBrauchtHand({ betragVorschlag: 100, betragNeu: 110, schwelleProzent: 5, schwelleBereit: false })).toBe(true);
+    // Même écart, réglage CHARGÉ à 5 % : hors tolérance, une main — mais
+    // pour la vraie raison (l'écart), pas pour « pas encore chargé ».
+    expect(korrekturBrauchtHand({ betragVorschlag: 100, betragNeu: 110, schwelleProzent: 5, schwelleBereit: true })).toBe(true);
+    // Chargé, et dans la tolérance réelle (5 %) : aucune main.
+    expect(korrekturBrauchtHand({ betragVorschlag: 100, betragNeu: 104, schwelleProzent: 5, schwelleBereit: true })).toBe(false);
+    // schwelleBereit omis (callers plus anciens, tests existants) : par
+    // défaut TRUE — rien ne casse pour qui ne connaît pas encore ce champ.
+    expect(korrekturBrauchtHand({ betragVorschlag: 100, betragNeu: 104, schwelleProzent: 5 })).toBe(false);
+  });
+
   it("RELECTURE LOT C ③ — plafond de sûreté : un réglage à 500 % (valide pour l'Alarmschwelle) ne libère JAMAIS seul au-delà de +100 % de l'estimation", () => {
     // 60 € -> 125 € = +108,33 % : hors meme un reglage a 500%, la main reste exigee.
     expect(korrekturBrauchtHand({ betragVorschlag: 60, betragNeu: 125, schwelleProzent: 500 })).toBe(true);
@@ -110,9 +127,27 @@ describe("RELECTURE LOT C ① — la carte dit pourquoi une main est demandée (
   it("le choix du libellé se décide sur betragVorschlag, avant l'appel à frage()", () => {
     const iSansEstimation = src.indexOf("const sansEstimation = !(a.betragVorschlag > 0);");
     const iFrage = src.indexOf("return await frage({");
-    const iTitel = src.indexOf("titel: sansEstimation ?");
+    const iTitel = src.indexOf("titel: nichtGeladen ?");
     expect(iSansEstimation).toBeGreaterThan(-1);
     expect(iFrage).toBeGreaterThan(iSansEstimation);
     expect(iTitel).toBeGreaterThan(iFrage);
+  });
+
+  it("RELECTURE LOT C ⑥ — le libellé « pas encore chargé » existe et passe DEVANT « sans estimation » dans le ternaire (priorité : l'incertitude sur le réglage avant celle sur l'estimation)", () => {
+    expect(src).toMatch(/tt\("Toleranz wird geladen — Freigabe von Hand"\)/);
+    const iNichtGeladen = src.indexOf("const nichtGeladen = schwelleBereit === false;");
+    const iTernaire = src.indexOf("titel: nichtGeladen ?");
+    const iSansEstimationDansTernaire = src.indexOf(": sansEstimation ?", iTernaire);
+    expect(iNichtGeladen).toBeGreaterThan(-1);
+    expect(iTernaire).toBeGreaterThan(iNichtGeladen);
+    expect(iSansEstimationDansTernaire).toBeGreaterThan(iTernaire);
+  });
+
+  it("RELECTURE LOT C ⑥ — schwelleBereit est câblé depuis la requête (qRegeln.isSuccess), jamais deviné", () => {
+    const srcLeitstand = fs.readFileSync(
+      path.join(process.cwd(), "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"),
+      "utf8",
+    );
+    expect(srcLeitstand).toMatch(/schwelleBereit=\{qRegeln\.isSuccess\}/);
   });
 });
