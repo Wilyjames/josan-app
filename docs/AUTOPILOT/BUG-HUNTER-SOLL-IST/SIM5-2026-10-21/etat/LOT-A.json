@@ -262,5 +262,58 @@
     "gate_sweep_apres_les_deux": "679 portes, gruen 4245, rot 0, ohne 3224, ohneTor 68 — identique a avant, registre `src/diagnose/gate-sweep.json` non touche d'un octet.",
     "preuve": "fix/DEUX-ROUGES-A-MOI.md",
     "pour_LN_Statistik_et_S1_bureau_qui_mesureront_a_l_ecran": "LE BALISAGE DE CE BLOC A CHANGE avec le correctif ① : le conteneur `<div className=\"st-seaue\">` n'existe plus, c'est un fragment. RIEN ne s'y accrochait (verifie : aucun banc, aucune sonde d'ecran, aucun selecteur ne nomme `st-seaue` — seuls mes propres documents). Par quoi prendre le bloc : chaque seau est une ligne `.hint` portant 💠 puis le libelle traduit, et la phrase d'explication est une `.hint.muted`. Les trois libelles sont au dictionnaire dans les cinq langues : « Bezahlte Abwesenheiten (ohne Baustelle) », « Mindestlohn-Aufstockung (ohne Baustelle) » et « Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge. ». SI VOUS VOULEZ UNE ANCRE DE CLASSE, je la pose en un mot : `hint st-seaue` sur chaque ligne passe le banc `design.klassen-existieren` sans rien inventer, puisqu'il ne juge que les classes SEULES sur leur element et tient pour legitime un modificateur pose a cote d'une classe definie. Je ne l'ai PAS posee de moi-meme : personne ne l'a demandee, et construire pour un besoin non enonce n'est pas mon role."
+  },
+  "A17_au_banc_le_null_euro_d_octobre": {
+    "demande": "la coordination (23.10, 02:24Z) : reproduire au banc, hors ligne, le calcul A17 sur la forme des donnees des 5 sujets, pour trancher entre CALCUL FAUX et DONNEE ABSENTE.",
+    "verdict": "DONNEE ABSENTE — le mois mesure (octobre) ne porte aucune ecriture financiere, par construction de la fixture. CALCUL FAUX est EXCLU par mesure : en novembre, l'euro tombe au centime sur l'oracle.",
+    "banc": "src/modules/lohn/__tests__/sim5-a17-nachweis-null-euro-im-oktober.test.js — 7/7 vert, oracle lu tel quel, aucun code de production touche. Voisins rejoues : src/modules/lohn = 166 fichiers, 1797 tests verts.",
+    "ce_que_Lohn_peut_lire_sans_nouvelle_connexion": "0,00 € AVEC la phrase du n°138 -> taux manquant ; 0,00 € SANS la phrase -> mois sans heure facturable, zero exact. Condition : `n.lohnkosten.grundlohn.stunden > 0 && !n.lohnkosten.gesamt`.",
+    "garde_fou": "NE PAS refaire SOLL-RECALCUL.json contre l'etat actuel : il decrit novembre, pas octobre. Le regenerer detruirait l'oracle de la mesure a venir.",
+    "preuve": "fix/A17-NULL-EURO-OCTOBRE.md"
+  },
+  "NULL_OHNE_IST": {
+    "verdict": "L'ECART NE SE REPRODUIT PAS. Sans aucune Istzeit, le Nachweis paie LE PLAN (160,00 € pour 8 h a 20,00 €/h), pas zero — `istEinsatz` retombe sur la Schicht (lib/lohn.js l.753-761) et `NachweisTab.jsx` ne filtre rien.",
+    "ce_qui_met_a_zero": "un statut qui ne paie pas (storniert, w.lohn false) ; une ligne sans minutes ; aucune ligne du mois ; des heures sans taux — ce dernier cas etant DEJA dit par l'ecran (n°138).",
+    "plancher_8h": "REGLE CITEE (fix/FEATURE-ISTZEITEN-VOLET4-PLANCHER.md, ordre 22.10 15 h 05) : la journee compte par ses MINUTES PAYEES, et la regle est datee au 22.10. Elle ne couvre PAS « journee au plan sans Istzeit ». AUCUN PLANCHER APPLIQUE, et c'est dit.",
+    "pourquoi_pas_la_phrase": "Un message faux est pire qu'un silence, et cinq langues sur un message faux c'est cinq fois la meme erreur. La phrase est prete, par cause, des que la cause est tranchee.",
+    "decision_qui_n_est_pas_a_moi": "Apres ISTZEIT_PFLICHT_AB (2026-09-01), faut-il encore payer sur le plan quand le releve obligatoire manque ? Doctrine du lot Istzeiten.",
+    "banc": "src/modules/lohn/__tests__/sim5-null-ohne-ist-was-wirklich-null-macht.test.js — 7/7 vert",
+    "preuve": "fix/NULL-OHNE-IST.md"
+  },
+  "cause_du_zero_sur_pieces": {
+    "etape": "cause du zero A17 par sujet, sur les pieces du rendu de Lohn (9982955d7) — rendu",
+    "mois_a_l_ecran": "octobre 2026 (piece : ist/paie-uez-a17-clause143-creneau-lohn-3.json)",
+    "mois_a_l_oracle": "novembre 2026 — la trouvaille de Lohn (a1515cc38) CONFIRMEE, avec les citations de la fixture ; c'etait deja mon verdict en 0c0cbd4a4",
+    "ecarte_par_mesure": [
+      "CALCUL FAUX (banc : 17 600 ct au centime)",
+      "ISTZEIT ABSENTE comme cause du zero (banc : elle fait payer le plan, 160,00 €)"
+    ],
+    "verdict_par_sujet": "identique pour les cinq : l'une de ces trois — ligne sans minutes, statut non payant, ou ligne de categorie et non `einsatz`. NON DISCRIMINABLE sur les pieces existantes : le contenu brut (Std., statut, als) de l'unique ligne d'octobre n'a jamais ete capture, Lohn le dit lui-meme.",
+    "champ_unique_qui_tranche": "les `Std.`, le statut et la colonne `als` de l'unique ligne d'octobre, plus la presence du texte « Kein Stundensatz hinterlegt … » a l'ecran — une seule lecture sur le panneau deja ouvert",
+    "deux_corrections_posees": [
+      "le MECANISME invoque par Lohn (« aucune Istzeit => einsatzStd=0 ») est faux : `istEinsatz` (lib/lohn.js l.753-761) retombe sur `e.net`, les minutes du PLAN. Sa conclusion tient, son mecanisme non.",
+      "MON propre rapport : l'absence de mention de la phrase du n°138 n'etait pas une preuve de son absence — la recherche du texte etait « actuellement absente du script ». Inference retiree dans fix/A17-NULL-EURO-OCTOBRE.md."
+    ],
+    "correctif_d_ecran": "RETIRE (`git revert 3c627ae95`) : la principale a retire l'ABW et pose « aucun message n'est pose tant que la cause du zero n'est pas lue » ; son message etait en file AVANT mon push. nachweis.js revenu a 1373 lignes, cinq cles i18n retirees, NachweisTab.jsx intact. La mesure reste, dans deux bancs verts.",
+    "bancs": "src/modules/lohn/__tests__/sim5-a17-nachweis-null-euro-im-oktober.test.js (7/7) et sim5-null-ohne-ist-was-wirklich-null-macht.test.js (7/7) — Test Files 2 passed, Tests 14 passed apres le revert",
+    "preuves": "fix/CAUSE-DU-ZERO-SUR-PIECES.md, fix/A17-NULL-EURO-OCTOBRE.md, fix/NULL-OHNE-IST.md, ROUTAGE.jsonl ligne 56"
+  },
+  "provenance_1a1": {
+    "etape": "« Istzeit fehlt » repose en 1:1 — rendu pour le train 4",
+    "branche": "sim5/provenance-1a1, partie de origin/sim5/train-3-compo (a751e1457)",
+    "doctrine": "FERMEE par Wilfrid : sans Istzeit la journee se paie sur le plan, AVEC l'avertissement. Le calcul ne bouge pas d'un centime.",
+    "mon_erreur_corrigee": "3c627ae95 INSERAIT 41 lignes dans NachweisTab.jsx, cite par numero de ligne 202 fois dans docs/AUTOPILOT/VT2609 (159 sur la seule l.309). « REMPLACER, JAMAIS INSERER » valait aussi pour cet ecran ; je n'avais verifie que nachweis.js.",
+    "forme": {
+      "fichier_neuf": "src/modules/lohn/components/IstzeitFehltHinweis.jsx, 61 lignes — le helper et le rendu",
+      "NachweisTab_jsx": "644 -> 644 : import en fin de la ligne 21, composant en fin de la ligne 464",
+      "nachweis_js": "1373 -> 1373 : deux lignes remplacees sur place (l.289, l.330)",
+      "i18n_auto_js": "69022 -> 69027, cinq langues le jour meme, 13265 cles par langue"
+    },
+    "ancres_verifiees_par_leur_acte": "l.309 `data-anker=\"lohn-nachweis-azk\"` et l.617 `data-anker=\"lohn-nachweis-azk-korrektur\"` — inchangees",
+    "rouge_d_abord": "⑧ ⑩ ⑪ ⑫ rouges (8 passed / 12) AVANT la pose ; 19/19 vert apres. Le rouge a d'abord emporte tout le describe : lecture du fichier neuf rendue tolerante pour qu'il redevienne specifique.",
+    "nouveaute_⑫": "le cas ⑫ garde l'invariant du fichier (645 elements, les deux ancres, la forme « en fin de ligne »), pas mon correctif. Les 202 citations ne se gardaient nulle part.",
+    "voisins": "lohn + durchfuehrung + u5-4 : 206 fichiers, 2327 tests, tout vert. n°337 : 25/25 vert sur la base ET avec ma cle (mesure des deux cotes).",
+    "non_joue": "la chaine complete (Gate Sweep, portes, kontrollen) — la chaine finale du train 3 tourne chez la coordination. Aucune classe CSS neuve : `hint`, celle du n°138.",
+    "preuves": "fix/PROVENANCE-1A1.md, evidence/PROVENANCE-1A1/*, ROUTAGE.jsonl derniere ligne"
   }
 }

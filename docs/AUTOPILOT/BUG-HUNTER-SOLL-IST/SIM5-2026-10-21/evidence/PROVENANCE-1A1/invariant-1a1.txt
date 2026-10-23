@@ -1,0 +1,29 @@
+# L'INVARIANT, MESURE PLUTOT QU'AFFIRME
+
+## Ce que la premiere pose faisait (3c627ae95) — INSERTION
+  @@ -19,6 +19,11 @@   +5 lignes
+  @@ -34,6 +39,18 @@   +12 lignes
+  @@ -462,6 +479,30 @@  +24 lignes
+  NachweisTab.jsx : 643 -> 684
+
+## Les citations par numero de ligne dans docs/AUTOPILOT/VT2609
+  202 citations (mon motif ; la coordination en compte 277 avec le sien)
+  dont, par ligne :  159 x l.309   8 x l.32   5 x l.169   4 x l.273
+                       2 x l.54      2 x l.198  2 x l.139  et 464, 544, 551...
+
+## Les deux ancres les plus citees, VERIFIEES PAR LEUR ACTE
+  l.309 : <input className="inp w-menge" type="number" step="0.5" data-anker="lohn-nachweis-azk"
+  l.617 : <button className="btn sm" data-anker="lohn-nachweis-azk-korrektur"
+  -> inchangees apres la pose 1:1.
+
+## Les comptes, avant / apres la pose reposee
+  src/modules/lohn/nachweis.js                  1373 -> 1373
+  src/modules/lohn/components/NachweisTab.jsx    644 ->  644
+  src/i18n.auto.js                             69022 -> 69027  (+5 : une cle par langue)
+  src/modules/lohn/components/IstzeitFehltHinweis.jsx   neuf, 61 lignes
+  cles par langue : 13265 / 13265 / 13265 / 13265 / 13265  (cinq blocs egaux)
+
+## n°337, le dictionnaire — MESURE DES DEUX COTES, pas supposee
+  base origin/sim5/train-3-compo (worktree propre) : 25/25 VERT
+  avec ma cle roumaine                             : 25/25 VERT
+  `lipseste` porte ses signes : aucun candidat ajoute, aucun plafond touche.

@@ -13818,6 +13818,7 @@ export default {
     "Seit 48 Werkstunden ohne Antwort": "Sans réponse depuis 48 heures ouvrées",
     "Seit 96 Werkstunden ohne Antwort": "Sans réponse depuis 96 heures ouvrées",
     "Nachfassen (Erinnerung ohne Entscheidung)": "Relance (rappel sans décision)",
+    "Istzeit fehlt — der Lohn rechnet auf dem Plan, nicht auf erfassten Zeiten.": "Istzeit manquante — le salaire est calculé sur le plan, pas sur des heures constatées.",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27616,6 +27617,7 @@ export default {
     "Seit 48 Werkstunden ohne Antwort": "No answer for 48 working hours",
     "Seit 96 Werkstunden ohne Antwort": "No answer for 96 working hours",
     "Nachfassen (Erinnerung ohne Entscheidung)": "Follow-up (reminder without decision)",
+    "Istzeit fehlt — der Lohn rechnet auf dem Plan, nicht auf erfassten Zeiten.": "Istzeit missing — pay is calculated on the plan, not on recorded hours.",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41414,6 +41416,7 @@ export default {
     "Seit 48 Werkstunden ohne Antwort": "48 iş saatinden beri yanıt yok",
     "Seit 96 Werkstunden ohne Antwort": "96 iş saatinden beri yanıt yok",
     "Nachfassen (Erinnerung ohne Entscheidung)": "Hatırlatma (karar olmadan)",
+    "Istzeit fehlt — der Lohn rechnet auf dem Plan, nicht auf erfassten Zeiten.": "Istzeit eksik — ücret plana göre hesaplanıyor, kaydedilen saatlere göre değil.",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55218,6 +55221,7 @@ export default {
     "Seit 48 Werkstunden ohne Antwort": "Bez odpowiedzi od 48 godzin roboczych",
     "Seit 96 Werkstunden ohne Antwort": "Bez odpowiedzi od 96 godzin roboczych",
     "Nachfassen (Erinnerung ohne Entscheidung)": "Ponaglenie (przypomnienie bez decyzji)",
+    "Istzeit fehlt — der Lohn rechnet auf dem Plan, nicht auf erfassten Zeiten.": "Brak Istzeit — wynagrodzenie liczone jest z planu, nie z zapisanych godzin.",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -69017,5 +69021,6 @@ export default {
     "Seit 48 Werkstunden ohne Antwort": "Fără răspuns de 48 de ore lucrătoare",
     "Seit 96 Werkstunden ohne Antwort": "Fără răspuns de 96 de ore lucrătoare",
     "Nachfassen (Erinnerung ohne Entscheidung)": "Revenire (reamintire fără decizie)",
+    "Istzeit fehlt — der Lohn rechnet auf dem Plan, nicht auf erfassten Zeiten.": "Istzeit lipsește — salariul se calculează pe plan, nu pe orele înregistrate.",
   }
 };
