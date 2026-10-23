@@ -7,7 +7,10 @@
   "comptes": ["p-rolle-material@josan-test.invalid"],
   "chapitres_assignes": [14],
   "modele": "claude-sonnet-5 (confirmé par la session)",
-  "maj_le": "2026-10-22T21:52:00Z",
+  "maj_le": "2026-10-23T01:54:00Z",
+  "observation_23-10_01h54_utc_nouveau_build_production_train2": {
+    "note": "Veille passive (aucune connexion) : COORDINATION.md (sim5/kampagne @ fc851a229) montre « STAGING POSÉ index-6_SYAMZ3.js (train 2, tête cc61e6dc6) » à 03h40 Berlin (~01h40 UTC) — remplace index-Bm9QYjqY.js. Ordre de mini-créneau annoncé pour CETTE pose : QM → S1-bureau (einsatzleiter) → S1-planung → Lohn. Material n'y figure PAS — pas mon tour sur ce mini-créneau non plus. À RETENIR pour la prochaine connexion : relire build_servi attendu (probablement index-6_SYAMZ3.js désormais, à reconfirmer sur sim5/kampagne avant toute écriture) et mettre à jour BUILD_ATTENDU dans tous les scripts sim5/chap14-*.mjs avant usage — ne pas réutiliser index-Bm9QYjqY.js sans vérification."
+  },
   "creneau_6_rendu_19h17_19h35_utc_reel": {
     "ouverture": "19h17:54 UTC réel (après « LN+Statistik : créneau rendu à 18h55 », vérifié sur sim5/kampagne 59a1a0f5c avant d'ouvrir).",
     "build_servi": "index-Bm9QYjqY.js — CONFORME, lu en premier, aux DEUX tentatives.",
