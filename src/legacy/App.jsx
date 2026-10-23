@@ -403,7 +403,7 @@ const datumFehlerWort=(f)=>tt(DATUM_UNGUELTIG_TEXT)+" — "+tt(f&&f.feld==="bis"
 import { abwesenheitTor } from "../modules/abwesenheit/repository.js";
 import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
 import { useAbweichungenWelt } from "../modules/audit/hooks.js";
-import MaNkErklaerungen from "../modules/audit/components/MaNkErklaerungen.jsx";
+import MaNkErklaerungen from "../modules/audit/components/MaNkErklaerungen.jsx"; import NachfassMarke, { useNachfassRegarde } from "../modules/audit/components/NachfassMarke.jsx"; // TRAIN 5 (23.10) : la relance du QM, vue par celui qui decide un Antrag — posee sur la ligne de sa voisine, aucune ligne ne bouge
 import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif, mitteilungNotif } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, BestaetigungsStand, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, wKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz, zaehlungVon, unbestaetigteVon } from "../modules/bestaetigung/index.js";
@@ -5728,7 +5728,7 @@ function Dispo(props){
             attend avec ce qui presse. L Übersicht est en tête de son groupe de
             menu, à un clic, et elle dit où il en est. SANS CETTE LIGNE, le
             menu portait une entrée que la coque ne rendait pas. */}
-        {view==="qmcockpit"&&<div data-anker="qmcockpit.tor"><QmUebersicht welt={menueWelt} profil={drole} onGehZu={(v)=>go(v)} anfragen={bilanzLt.anfragen}/></div>}{/* SIM5 O1 23.10 — (9)+(12) : la coque LIT la file, l ecran du QM ne la lit pas. Mon premier jet appelait useLeitstand dans QmUebersicht.jsx : l ecran devenait consommateur de React Query et les bancs voisins qui le montent nu sont devenus rouges (« No QueryClient set »). La lecture reste donc ici, sur bilanzLt (l.4376) — deja garde par la vue « fuel », qui est l autorite du DROIT DE VOIR cette file, et le QM l a (mesure : master, chefin, teamleiter, kraftstoff, lohn, qm). Rien de neuf n est lu : c est la MEME file que la Bilanz (l.5755), donc la meme requete React Query. ET CE COMMENTAIRE A CASSE L APP UNE FOIS : pose en clair apres le } il etait un ENFANT JSX, et le nom de composant entre chevrons que j y avais ecrit a ete lu comme une balise ouvrante (« Expected corresponding JSX closing tag »). Un commentaire en position d enfant s ecrit entre accolades, et on n y met pas de chevrons. */}
+        {view==="qmcockpit"&&<div data-anker="qmcockpit.tor"><QmUebersicht welt={menueWelt} profil={drole} onGehZu={(v)=>go(v)} anfragen={bilanzLt.anfragen} antraege={props.antraege}/></div>}{/* SIM5 O1 23.10 — (9)+(12) : la coque LIT la file, l ecran du QM ne la lit pas. Mon premier jet appelait useLeitstand dans QmUebersicht.jsx : l ecran devenait consommateur de React Query et les bancs voisins qui le montent nu sont devenus rouges (« No QueryClient set »). La lecture reste donc ici, sur bilanzLt (l.4376) — deja garde par la vue « fuel », qui est l autorite du DROIT DE VOIR cette file, et le QM l a (mesure : master, chefin, teamleiter, kraftstoff, lohn, qm). Rien de neuf n est lu : c est la MEME file que la Bilanz (l.5755), donc la meme requete React Query. ET CE COMMENTAIRE A CASSE L APP UNE FOIS : pose en clair apres le } il etait un ENFANT JSX, et le nom de composant entre chevrons que j y avais ecrit a ete lu comme une balise ouvrante (« Expected corresponding JSX closing tag »). Un commentaire en position d enfant s ecrit entre accolades, et on n y met pas de chevrons. */}
         {/* 08.10.2026 · clause 396 (lot Q6) — l Audit-Mappe, son hôte. */}
         {view==="auditmappe"&&<div data-anker="auditmappe.tor"><AuditMappe drole={drole}
           schreibRechte={(data.stammdaten&&data.stammdaten.schreibrechte)||null} onGehZu={(v)=>go(v)}/></div>}
@@ -13204,7 +13204,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     :t==="urlaub"
       ?["chefin","teamleiter","master","lohn"].includes(drole)
       :["chefin","teamleiter","master"].includes(drole);
-  const[seenAU,setSeenAU]=useState(new Set());
+  const[seenAU,setSeenAU]=useState(new Set());const nfRegarde=useNachfassRegarde("antrag");/* TRAIN 5 (23.10) : le dernier regard du QM sur chaque Antrag — lu dans state:nachfassen, jamais ecrit dans la demande */
   // Effets d'un Urlaub GENEHMIGT — décompte du solde (CORRECTION 25.07) +
   // libération Einsatzleitung si des Schichten sont touchées (Wortlaut 33).
   // Partagés entre la décision normale et la saisie téléphonique (n°103).
@@ -13573,7 +13573,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
                   dictionnaire, le texte de l'homme n'en est pas une. */}
               <div className="antrag-d">{(()=>{const d=antragDetailTeile(a);
                 return <>{d.art?tt(d.art):""}{d.text}</>;})()}</div>
-              <div className="antrag-m">{new Date(a.erstellt).toLocaleDateString(activeLocale())}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${a.von} → ${a.bis||a.von}`:""}</div>
+              <div className="antrag-m">{new Date(a.erstellt).toLocaleDateString(activeLocale())}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${a.von} → ${a.bis||a.von}`:""}</div>{(st==="eingereicht"||st==="in_pruefung")&&<NachfassMarke eintrag={(nfRegarde||{})[a.id]} anker="antr.nachgefasst"/>}
               {/* Konzept Optimierung 08.08 §2.4/§3.3 — AVANT de décider, ce
                   que cette absence va toucher, et ce qu'on peut y faire.
                   Le motif médical ne quitte JAMAIS cet écran. */}

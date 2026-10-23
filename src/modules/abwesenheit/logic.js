@@ -569,6 +569,14 @@ const ABW_IN_KRAFT = ["genehmigt"];
 const ABW_OFFEN = ["eingereicht", "in_pruefung", "beantragt", "pruefung",
   "rueckfrage", "kollege"];
 
+/** TRAIN 5 (23.10.2026) — « personne n'a encore tranché », DEMANDÉ ici et
+ *  non recopié ailleurs. Le QM pointe les Urlaub NON DÉCIDÉS ; or
+ *  `antragOffen` (antraege/logic.js) tient un `genehmigt` pour ouvert — à
+ *  juste titre pour un Vorschuss qui attend sa retenue, à tort pour un congé
+ *  déjà accordé. La liste qui répond à CETTE question existe : c'est
+ *  `ABW_OFFEN`, et on l'expose au lieu d'en écrire une seconde. */
+export const abwesenheitUnentschieden = (status) => ABW_OFFEN.includes(String(status || "").trim());
+
 /**
  * La premiere absence DU MEME HOMME et DU MEME TYPE dont la periode
  * chevauche celle qu'on veut ecrire.

@@ -104,3 +104,63 @@ export function nachfassMeldung(eingabe) {
     ref: { art, refId },
   };
 }
+
+// ============================================================
+//  TRAIN 5 (23.10.2026) — LA CLOCHE QUI NE PARTAIT JAMAIS.
+//
+//  `nachfassMeldung` rend la relance « prête pour `sendeAlle` » — mais
+//  AUCUN appelant ne l'envoyait : le marqueur s'écrivait dans
+//  `state:nachfassen` et le décideur n'en savait rien. Et elle n'était pas
+//  prête : la maison adresse une cloche par `an: "dispo:<profil>"`, et
+//  « l'ID PORTE LE DESTINATAIRE » (n°60, App.jsx, krankImUrlaubWirkung) —
+//  sans lui, le second avis écrase le premier et un seul profil est servi.
+//
+//  Les deux règles vivent donc ici, pures, à côté de la meldung qu'elles
+//  déclinent : une cloche PAR profil destinataire, l'identité de la relance
+//  suivie du profil, et la porte de l'écran qui porte la décision.
+// ============================================================
+
+/** L'écran où se prend la décision — une cloche mène là où l'on peut agir
+ *  (n°33 : « on ne réclame pas une décision à quelqu'un qui n'a nulle part
+ *  où la prendre »). Une file sans écran ne sonne pas. */
+export const NACHFASS_ZIEL = Object.freeze({
+  tankanfrage: "fuel",
+  antrag: "antr",
+});
+
+/** Les cloches d'une relance, une par profil destinataire. `[]` quand il
+ *  n'y a rien à sonner. Aucune ne porte de statut (Wortlaut 287). */
+export function nachfassGlocken(meldung) {
+  const m = meldung || {};
+  const art = String((m.ref && m.ref.art) || "").trim();
+  const view = NACHFASS_ZIEL[art];
+  if (!m.id || !view) return [];
+  return (m.rollen || []).filter(Boolean).map((rolle) => ({
+    id: `${m.id}:${rolle}`,
+    an: "dispo:" + rolle,
+    typ: m.typ || "qm_nachfass",
+    prioritaet: m.prioritaet || "normal",
+    titel: m.titel,
+    text: m.text,
+    ziel: { view },
+    ref: m.ref,
+  }));
+}
+
+/** Le DERNIER regard de chaque demande d'une file, avec son auteur —
+ *  `{ refId: { ts, autor, akteurRolle } }`. C'est ce que la carte du
+ *  décideur montre : quand, et qui, a pointé. Lu sur les entrées du magasin
+ *  (`nachfassenRepository.liste()`), jamais sur un champ de la demande. */
+export function nachfassRegardeVon(eintraege, art) {
+  const a = String(art || "").trim();
+  const raus = {};
+  for (const e of eintraege || []) {
+    if (!e || String(e.art || "").trim() !== a) continue;
+    const r = String(e.refId || "").trim();
+    const ts = String(e.ts || "").trim();
+    if (!r || !ts) continue;
+    if (raus[r] && raus[r].ts >= ts) continue;
+    raus[r] = { ts, autor: String(e.autor || "").trim(), akteurRolle: String(e.akteurRolle || "").trim() };
+  }
+  return raus;
+}

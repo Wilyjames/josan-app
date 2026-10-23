@@ -49,7 +49,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // neuf : ce module importe déjà `fuhrpark/repository.js`, qui importe déjà
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
-import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen } from "./logic.js";
+import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand } from "./logic.js";
 import { belegverlustPruefung } from "./plausibilitaet.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
@@ -1648,7 +1648,7 @@ const kv = {
       akteur: bearbeiter || "Kraftstoff", rolle: rolle || null, ref: anfrageId,
       vorher: alt == null ? null : euro(alt), nachher: euro(betrag), grund: clean(grund),
       details: { mitarbeiter: a.name || a.maId, monat, betragAlt: alt, betragNeu: betrag,
-        auszahlung: auszahlungNeu, aufrechnung } });
+        auszahlung: auszahlungNeu, aufrechnung, toleranz: (() => { const schwelleProzent = +(S.verbrauchRegeln || {}).schwelleProzent > 0 ? +S.verbrauchRegeln.schwelleProzent : VERBRAUCH_SCHWELLE_STANDARD; return { schwelleProzent, innerhalb: !korrekturBrauchtHand({ betragVorschlag: a.betragVorschlag, betragNeu: betrag, schwelleProzent }) }; })() } }); // TRAIN 5 (#6) : la tolerance qui a joue et son verdict, calcules ICI sur le reglage du magasin (meme regle pure que l ecran) — jamais sur la parole de l ecran
     // C'est SON argent : il apprend le nouveau montant et le motif.
     await melde({ an: "ma:" + a.maId, typ: "kraftstoff_freigabe_korrigiert", prioritaet: "wichtig",
       id: "ks-freigabe-korrektur:" + anfrageId,

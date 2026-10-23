@@ -28,6 +28,13 @@ import { tankUnterkunftPruefung, tankTagIso, tankBaustelle, PRUEFUNG_ERGEBNISSE,
   pruefungNotiz, pruefungFehlt, pruefungLabel } from "../../unterkunft/tankgeld.js";
 import { bettFuerBaustelle } from "../../unterkunft/logic.js";
 import { gleicherName } from "../../../lib/format.js";
+// TRAIN 5 (23.10.2026) — ordre de Wilfrid : le QM « lit les Tankanfragen et
+// ne decide RIEN, il POINTE ce qui traine ». Le pointage est un fait A LUI
+// (`state:nachfassen`, domaine `nachfassen`) : ce fichier ne l ecrit jamais
+// dans la demande, il le LIT pour le decideur et l OFFRE a qui pointe.
+import { nachfassenRepository, nachfassGlockeLaeuten } from "../../audit/nachfassenRepository.js";
+import NachfassMarke, { useNachfassRegarde } from "../../audit/components/NachfassMarke.jsx";
+import { antwortLage } from "../../../lib/antwortzeit.js";
 
 function fahrzeugLabel(a, fahrzeuge) {
   const f = (fahrzeuge || []).find((x) => x.id === a.fahrzeugId);
@@ -57,7 +64,8 @@ function tuevHinweis(a, fahrzeuge) {
 
 function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = [], entfaellt = null,
   wiederOeffnen = null, korrigieren = null, darfRevidieren = false, darfEntscheiden = true,
-  pruefung = null, schwelleProzent = null, schwelleBereit = true }) {
+  pruefung = null, schwelleProzent = null, schwelleBereit = true,
+  nachgefasst = null, onNachfassen = null, nachfassVerweigert = false }) {
   const st = statusInfo(a.status);
   const offen = a.status === "eingereicht";
   // 04.09.2026 — LA CARTE TRANCHÉE N'AVAIT PLUS UN SEUL BOUTON (Wilfrid,
@@ -441,6 +449,35 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
           <span className="kf-chip rot">🔒 {tt("Kein Schreibrecht „Kraftstoff“ — Freigabe und Ablehnung sind entzogen.")}</span>
         </div>
       )}
+      {/* TRAIN 5 — LE NACHFASSEN, LA OU LA DEMANDE ATTEND.
+          · le DECIDEUR voit le dernier regard : quand, et qui, a pointe ;
+          · qui PEUT pointer sans pouvoir decider (le QM) recoit le bouton —
+            et rien d autre : la decision reste au domaine `kraftstoff` ;
+          · qui ne peut NI decider NI pointer lit le motif, une phrase
+            constante qui nomme le droit (meme cle que la QM-Uebersicht).
+          Le decideur ne se voit pas offrir de se relancer lui-meme. */}
+      {offen && (nachgefasst || onNachfassen || nachfassVerweigert) && (
+        <div className="kf-lt-akt" data-anker="kraftstoff.anfrage.nachfassen-zone">
+          <NachfassMarke eintrag={nachgefasst} anker="kraftstoff.anfrage.nachgefasst" />
+          {onNachfassen && <>
+            <button type="button" className="btn-ghost sm no-print" disabled={busy}
+              data-anker="kraftstoff.anfrage.nachfassen" data-anfrage={a.id}
+              onClick={async () => {
+                setBusy(true);
+                try {
+                  const r = await onNachfassen(a);
+                  toast && toast(tt(r && r.wiederholung ? "Schon nachgefasst — nichts Neues geschickt."
+                    : r && r.gelaeutet ? "Nachgefasst ✓" : "Nachgefasst — die Erinnerung ist nicht zugestellt."));
+                } catch (e) { toast && toast(tt((e && e.message) || "Nachfassen fehlgeschlagen"), "err"); }
+                setBusy(false);
+              }}>🔔 {tt("Nachfassen")}</button>
+            <span className="fns">{tt("Nachfassen erinnert — es entscheidet nicht.")}</span>
+          </>}
+          {nachfassVerweigert &&
+            <span className="kf-chip" data-anker="kraftstoff.anfrage.nachfassen-verweigert">
+              {tt("Keine Berechtigung: eine Erinnerung schickt nur, wer das Nachfassen schreiben darf.")}</span>}
+        </div>
+      )}
       {offen && darfEntscheiden && (
         <div className="kf-lt-akt no-print">
           {modus === null && <>
@@ -543,6 +580,22 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
   const rechte = schreibRechte || (lt && lt.schreibRechte) || null;
   const darfEntscheiden = darfSchreiben("kraftstoff", drole, rechte);
   const darfRevidieren = darfEntscheiden;
+  // TRAIN 5 — LE DROIT DE POINTER se demande a la MEME matrice, avec la MEME
+  // surcharge : c est ce que `torWache("nachfassen")` jugera a la porte.
+  // On l offre a qui pointe SANS decider ; le decideur, lui, decide.
+  const darfNachfassen = darfSchreiben("nachfassen", drole, rechte);
+  const [nachfassStand, setNachfassStand] = useState(0);
+  const regarde = useNachfassRegarde("tankanfrage", nachfassStand) || {};
+  const nachfassenFuer = async (a) => {
+    // L age part du DERNIER regard ecrit par la porte, jusqu a maintenant.
+    const lage = antwortLage({ art: "tankanfrage", status: a.status, ts: a.createdAt,
+      nachgefasstAm: (regarde[String(a.id)] || {}).ts || null }, { jetzt: new Date() });
+    const r = await nachfassenRepository.nachfassen({
+      art: "tankanfrage", refId: a.id, werkstunden: lage.werkstunden });
+    const gelaeutet = await nachfassGlockeLaeuten(r);
+    setNachfassStand((n) => n + 1);
+    return { ...r, gelaeutet };
+  };
   const sortiert = leitstandSortiert(lt.anfragen);
   const offen = sortiert.filter((a) => a.status === "eingereicht").length;
   const offeneListe = sortiert.filter((a) => a.status === "eingereicht");
@@ -722,6 +775,9 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
               annehmen={lt.annehmen} ablehnen={lt.ablehnen} toast={toast}
               wiederOeffnen={lt.anfrageWiederOeffnen} korrigieren={lt.freigabeKorrigieren}
               darfRevidieren={darfRevidieren} darfEntscheiden={darfEntscheiden}
+              nachgefasst={regarde[String(a.id)] || null}
+              onNachfassen={darfNachfassen && !darfEntscheiden ? nachfassenFuer : null}
+              nachfassVerweigert={!darfNachfassen && !darfEntscheiden}
               pruefung={pruefungVon(a)} schwelleProzent={schwelleProzent} schwelleBereit={schwelleBereit} />
           ))}
         </div>
