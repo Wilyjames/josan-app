@@ -4048,3 +4048,22 @@ résiduel.
 **Sondes apres pose (lecture) :** staging et production servent `index-6_SYAMZ3.js`, 2 045 881 octets, md5 05689dad3178 = build local de cc61e6dc6, CONFORMES tous deux ; sante production auth/rest/db/realtime ACTIVE_HEALTHY ; 2,7 commit/s, 0 rollback/s ; 12 connexions, 0 requete longue. Les deux mondes servent le meme build, posees depuis c2d14e203 → 9fc703d83 → cc61e6dc6.
 
 **Ce que le train 2 met en ligne :** les trois droits de Wilfrid (QM lit Urlaub ; QM → Tankanfragen encore sans la file, O1 train 3 ; Einsatzleiter lit Stammdaten, ecriture refusee, motif muet → O1), le Wochenplan qui ne perd plus une saisie sans un mot, le retour deja decide dit a l Einsatzleitung (banc), les ecritures muettes qui ne tiennent plus leur cle, l ecriture de semaine allegee (plan_woche en une requete, 1 984 ms a l ecran du staging), la serrure reseau des bancs, les artefacts LAUF 4 au niveau des droits. **Restes connus, routes :** refus muet des Stammdaten (O1), file Tank du QM (O1, train 3), RES-MUET a exercer a l ecran (S1-planung, au prochain creneau), ÜZ sans instance (Lohn cree une journee > 8 h), A17 Lohnkosten a 0,00 € sur le staging (Lohn rapproche ; zero reel = bloquant pour le train 3). Les lignes de mesure rejouent leurs chapitres sur la tete posee ; recharger une fois (Service Worker, 4 min).
+
+## 23.10, 02 h 25 UTC (réel) — Fuhrpark : prêt
+
+Préparation faite sur consigne du coordinateur (2e au relais normal, juste
+après Material) : `BUILD_ATTENDU` mis à `index-6_SYAMZ3.js` dans mes deux
+scripts de créneau (`chap11-creneau-relais.mjs`,
+`chap11-creneau-relais-2.mjs`, `kap-11-fuhrpark`), `node --check` propre sur
+les deux. Relu mon créneau `65c9c2549` (20 h 08, build précédent) : reste à
+rejouer sur le nouveau build — A12 (champ « Fahrer » dépôt papier, toujours
+absent au dernier test), ABW-FUHRPARK-03 (SIM5-VA « NIEMAND ZUGEORDNET »,
+dépend de `App.jsx:20415` côté O1, pas confirmé remplacé), ABW-FUHRPARK-02
+(overflow Übernahme/Rückgabe, 533 px mesurés, geste de signature Rückgabe
+toujours pas rejoué tant que le fix n'est pas confirmé servi) ; plus le
+balayage Soll jamais complété (Fahrzeuge/Protokolle/Schaden/Versicherung/
+Kfz-Kosten/Termine-TÜV sur VA/VB/VC, S057). Règle sujet-du-jeu (9129ea56c)
+appliquée avant tout geste d'écriture. Je ne me connecte pas avant
+l'ouverture explicite du tour.
+
+**Fuhrpark : prêt.**
