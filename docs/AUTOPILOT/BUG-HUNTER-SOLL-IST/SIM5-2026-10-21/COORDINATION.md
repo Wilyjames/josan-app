@@ -4671,3 +4671,50 @@ Dans les deux cas : un message court, le sha, et la forme de rendu demandée («
 ## 23.10, 06 h 02 (reel, Berlin) — DROITS STAMMDATEN COTE SERVEUR : pas de regression, un trou structurel, une configuration de production a confirmer par Wilfrid
 
 **Alerte (S1-bureau 622d3c6ff) :** le compte p-rolle-einsatzleiter a ecrit une Stammdaten (Telefon d Alice Muster) qui a PERSISTE a 03 h 38 UTC sur le staging, alors que le meme geste semblait refuse a 01 h 57. **Lecture serveur (deux mondes, lecture seule) :** aucune table de droits n a change entre les deux heures (bereich_standard, schreibmatrix, lesematrix, role_permissions : 0 ecriture). `app_state_schreibbar(app:stammdaten)` → `app_state_matrix_urteil` : la schreibmatrix range la cle dans DEUX domaines, « plan » et « verwaltung », l un suffit ; standard « plan » = master, chefin, teamleiter, einsatzleiter. **L Einsatzleiter et le Teamleiter peuvent donc ecrire app:stammdaten cote serveur, depuis toujours, sur les deux mondes** ; le « refus » de 01 h 57 etait cote client ou une perte silencieuse. **Trou structurel :** le trigger `app_state_override_trg` (fonction `app_state_override_uebernehmen`) reconstruit `app_state_bereich_override` a chaque ecriture d app:stammdaten depuis `value.schreibrechte` : la matrice des droits vit dans un blob que les planificateurs ecrivent ; chemin d escalade : plan → app:stammdaten → schreibrechte → tous les domaines. Le geste de 03 h 38 a reecrit l override du staging (meme seconde, contenu inchange : kosten, material, kraftstoff, bestaetigung, lohn_abzuege). **Production :** `schreibrechte` du blob (version 3090, 22.10 19 h 21 UTC) donne a einsatzleiter dix domaines hors du standard du code : ln, fuhrpark, kraftstoff, nachtrag, nachtrag_entscheiden, notation, projekte, verwaltung (= state:antraege, state:qualis, state:statistik, app:stammdaten), unterkunft, sakra. Configuration voulue (ecran Rechte, master) ou fuite : question posee a Wilfrid, reserve des droits ; personne n y touche avant son mot. **Decisions (delegation) :** (a) ecran Stammdaten lecture seule pour einsatzleiter : O1, train 3 (7073154a5), necessaire mais ne ferme pas le serveur ; (b) GARDE SERVEUR : Essai cloud, migration neuve, rouge PGlite d abord : un changement de `value.schreibrechte` est refuse (42501, « Schreibrechte ändert nur Geschäftsführung oder Administrator ») si `app_state_drole()` n est ni master ni chefin ; une ecriture sans changement de schreibrechte passe comme avant ; train 3 si les bancs PGlite se rejouent, sinon 4 ; (c) separer app:stammdaten du domaine « plan » (chemin dedie pour les Startadressen d AdressenErfassen) : conception, §9, plus tard ; (d) S1-bureau n ecrit plus de Stammdaten en einsatzleiter avant le mot de Wilfrid. Gravite : haute en structure, pas une urgence de la nuit (preexistant, aucun abus mesure).
+
+## 23.10, 04 h 03 UTC (réel) — Material : créneau rendu (FA ambigu PASS, D/E complétées, 1 candidat écart)
+
+Créneau ouvert 03 h 53 UTC (coordinateur : « TON TOUR EST OUVERT, S1-bureau
+a rendu »), vérifié sur kampagne avant connexion. build_servi
+**`index-6_SYAMZ3.js`** CONFORME à chaque connexion. Alerte régression
+serveur notée (hors périmètre Material, routée O1) — sans effet sur les
+écritures Baustelle/article de ce train.
+
+**FA ambigu (clause 555) : PASS, mystère résolu.** 1er essai en lecture
+seule : la position « FA » (2, Mo, Musterstadt C) manquait ENTIÈREMENT
+du Wochenplan — jamais persistée (conflit d'écriture antérieur, cohérent
+avec mon candidat ouvert depuis la vague 2). Posée isolément, persistée
+après reload : Lager-Abgleich la classe correctement dans NICHT IM
+LAGERBESTAND avec « Welcher Artikel? FA Normal / FA Magnet / FA Weiche »
+— **non rattachée à un seul candidat, règle « un seul article ou rien »
+CONFIRMÉE correcte.**
+
+**Semis D/E : complétées.** 4 positions posées (D : Mo GMSR 3 + Di GMSR
+5 ; E : Mi GMSR 2 + Do SH2 Scheibe 4), persistées et confirmées par
+relecture indépendante à froid. Note en passant : poser 2 positions au
+même bloc dans la même page sans rechargement entre les deux a
+silencieusement perdu la 2e, sur D ET E — contourné en rechargeant entre
+chaque pose ; pas assez d'éléments pour trancher défaut d'app vs
+fragilité de script (noté, pas promu en écart).
+
+**CANDIDAT ÉCART — Lager-Abgleich n'agrège pas GMSR sur ses deux
+Baustellen.** FA Normal agrège correctement A+B (2 lignes), SH2 Scheibe
+affiche seule sa propre ligne (FEHLT 4 STÜCK) — mais la ligne GMSR
+(article PARTAGÉ D+E, gabarit prévu à cet effet) ne liste QUE Musterstadt
+D (FEHLT 5 STÜCK) ; la position Mi/GMSR/2 de Musterstadt E n'apparaît
+NULLE PART (ni la ligne GMSR, ni « nicht im Lagerbestand », ni
+vereinheitlichen) alors qu'elle est confirmée présente et persistée dans
+le Wochenplan. Reproduit sur DEUX connexions indépendantes et fraîches.
+Proposé : `ABW-MATERIAL-LAGERABGLEICH-GMSR-CROSS-BAUSTELLE-01`. Preuve
+d'écran + ma propre contre-épreuve faites ; une 2e ligne indépendante
+serait bienvenue avant routage vers un test rouge, sinon je l'écrirai à
+mon prochain tour.
+
+Déconnexions écrites, aucun navigateur résiduel (`ps aux` vérifié).
+
+Preuve complète : `evidence/chap14-fa-ambigu-lager-abgleich/`,
+`evidence/chap14-fa-ambigu-pose-et-verif/`, `evidence/chap14-semis-def/`,
+`evidence/chap14-de-completer-positions-manquantes/`,
+`evidence/_diag-gmsr-abgleich-recheck/`,
+`etat/TRAIN-material.json#creneau_9_03h53_apres_S1_bureau_FA_DE_PASS_plus_candidat_GMSR`,
+branche `sim5/kap-14-material`. Créneau rendu.
