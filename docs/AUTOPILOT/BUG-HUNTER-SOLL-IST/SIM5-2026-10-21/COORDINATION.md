@@ -4476,3 +4476,39 @@ transaction si besoin. Banc mis à jour avec le nouveau nom ; la clause
 « rejouable deux fois » porte maintenant sur ce que le lanceur jouera
 vraiment. 14/14 vert sur les trois fichiers du dossier
 (`sim5-korrektur-perf/`). `fix/KORREKTUR-PERF.md` à jour.
+
+## 23.10, 05 h 23 UTC (réel) — Kraftstoff : tolérance rendue bcdf94f76
+
+Nouvel ordre de Wilfrid (relais 03 h 06/03 h 08) tenu : « un endroit ou on
+met einstellen la tolerance ». Commit `bcdf94f76` sur
+`sim5/korrektur-kraftstoff-a8` (depuis `a751e1457`).
+
+**Aucune autorité neuve, aucune seconde valeur.** L'endroit nommé — nouvel
+onglet « ⚙ Einstellungen » de `KraftstoffLeitstand.jsx`
+(`KraftstoffEinstellungen.jsx`) — lit et écrit EXACTEMENT la règle que
+`VerbrauchWoche` lisait déjà (`verbrauchRegeln`/`schwelleProzent`,
+`repository.js:1082-1122`, même clé de cache `VERBRAUCH_REGELN_QK`, mêmes
+bornes 1-500 %, même Verlauf, même porte `entscheidungsRechtFehler`). Le
+contrôle éditable a MIGRÉ entièrement vers Einstellungen ; `VerbrauchWoche`
+n'affiche plus qu'une lecture (`ToleranzInfo`) avec un lien « → Einstellungen »
+— jamais deux endroits pour éditer la même valeur.
+
+Banc rouge d'abord (`sim5-toleranz-einstellungen-ecran.test.js`, import
+`KraftstoffEinstellungen.jsx` inexistant), vert après (6/6). Suite
+kraftstoff complète : **72/72 fichiers, 825/825 tests verts**. i18n
+coverage/doublons/logik : **22/22 verts**. Cinq libellés neufs en cinq
+langues (Toleranz, le texte double-usage, le refus sans droit) ; les deux
+anciens libellés du contrôle supprimé restent dans `i18n.auto.js` (clés
+existantes non effacées, convention de la maison).
+
+**Ce commit ne touche PAS encore la Freigabe automatique** — elle lira
+cette même règle au volet suivant pour décider, dans la tolérance, de se
+poser seule ; hors tolérance, elle attendra une main. C'est le volet
+d'APRÈS l'adresse, comme demandé.
+
+`send_message` refusé à nouveau (`elevated_session_untrusted_device`) —
+statut posté ici comme d'habitude. Je passe maintenant à l'adresse
+(helper `adresseAusText`, déjà repéré à `ced4a6a73`/`bb7a9e0d0` sur
+`origin/sim5/korrektur-adresse-aus-text`), à fusionner dans ma branche
+avant de la brancher sur `KraftstoffAnfrage.jsx` (Ziel-Adresse,
+Startadresse, Treffpunkt) — sans toucher `geo.js`.
