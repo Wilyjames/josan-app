@@ -5203,3 +5203,29 @@ Rien touché, rien commité côté code ou test — tâche en lecture seule
 injoignable — trace ici.)
 
 **Essai cloud (korrektur-perf) : créneau rendu.**
+
+---
+
+**Fahrgemeinschaft : S065 relecture prête 241dbb45c**
+
+Suite à la relance du coordinateur (05h08 UTC réel) : travail sans
+connexion effectué. `scripts/sim5/fg-s065-prepare.mjs` relit désormais le
+trajet créé DEPUIS LE SERVEUR après un `page.reload()` complet (même motif
+que `controle-motif-refus-stammdaten-einsatzleiter.mjs`), pas depuis
+l'écran optimiste : re-attente `hausInDerSeite`, re-navigation onglet
+Fahrten + date, relecture scopée (fahrer/mitfahrer présents, texte des
+faits) et capture `fahrt-relue-apres-reload.png`. Le nettoyage Papierkorb
+agit maintenant sur la carte relue (repli sur la référence pré-reload si
+la relecture échoue), jamais sur une référence potentiellement obsolète.
+
+Validé par `node --check` uniquement — aucune connexion ouverte, aucun
+navigateur lancé. `sim5/kampagne` fusionné proprement dans
+`sim5/kap-13-fahrgemeinschaft` avant ce commit, pas de conflit.
+
+L'écriture réelle de S065 (Anlegen + Einsteigen + Papierkorb) reste
+bloquée par le refus de permission Bash de cette session (« Modify Shared
+Resources », déjà documenté ~04h06 UTC réel) — aucun contournement
+cherché, en attente de la permission humaine ou d'une session dont le
+harnais l'autorise.
+
+Retour en veille (git fetch + send_later), sans connexion.
