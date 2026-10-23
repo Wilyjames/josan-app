@@ -13901,6 +13901,7 @@ export default {
     "Schicht umplanen oder Schulung verschieben": "Replanifier la mission ou décaler la formation",
     "Nur lesen — dein Profil darf die Stundensätze sehen, aber nicht ändern. Die Felder sind gesperrt, weil der Server jede Eingabe hier ablehnen würde.": "Lecture seule — ton profil peut voir les taux horaires, mais pas les modifier. Les champs sont verrouillés, car le serveur refuserait toute saisie ici.",
     "Keine Berechtigung — dein Profil darf die Stundensätze nur lesen. Die Änderung wurde nicht gespeichert.": "Pas d'autorisation — ton profil peut seulement lire les taux horaires. La modification n'a pas été enregistrée.",
+    "Prüfungsschein für Hausfunktion angelegt": "Prüfungsschein créé pour une fonction maison",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27782,6 +27783,7 @@ export default {
     "Schicht umplanen oder Schulung verschieben": "Reschedule the shift or move the training",
     "Nur lesen — dein Profil darf die Stundensätze sehen, aber nicht ändern. Die Felder sind gesperrt, weil der Server jede Eingabe hier ablehnen würde.": "Read only — your profile may see the hourly rates but not change them. The fields are locked because the server would reject any entry here.",
     "Keine Berechtigung — dein Profil darf die Stundensätze nur lesen. Die Änderung wurde nicht gespeichert.": "No permission — your profile may only read the hourly rates. The change was not saved.",
+    "Prüfungsschein für Hausfunktion angelegt": "Prüfungsschein created for a custom function",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41663,6 +41665,7 @@ export default {
     "Schicht umplanen oder Schulung verschieben": "Vardiyayı yeniden planlayın veya eğitimi erteleyin",
     "Nur lesen — dein Profil darf die Stundensätze sehen, aber nicht ändern. Die Felder sind gesperrt, weil der Server jede Eingabe hier ablehnen würde.": "Yalnızca okuma — profilin saatlik ücretleri görebilir ama değiştiremez. Alanlar kilitli, çünkü sunucu buradaki her girişi reddederdi.",
     "Keine Berechtigung — dein Profil darf die Stundensätze nur lesen. Die Änderung wurde nicht gespeichert.": "Yetki yok — profilin saatlik ücretleri yalnızca okuyabilir. Değişiklik kaydedilmedi.",
+    "Prüfungsschein für Hausfunktion angelegt": "Ev fonksiyonu için Prüfungsschein oluşturuldu",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55550,6 +55553,7 @@ export default {
     "Schicht umplanen oder Schulung verschieben": "Przeplanuj zmianę lub przełóż szkolenie",
     "Nur lesen — dein Profil darf die Stundensätze sehen, aber nicht ändern. Die Felder sind gesperrt, weil der Server jede Eingabe hier ablehnen würde.": "Tylko do odczytu — twój profil może widzieć stawki godzinowe, ale nie może ich zmieniać. Pola są zablokowane, bo serwer odrzuciłby tu każdy wpis.",
     "Keine Berechtigung — dein Profil darf die Stundensätze nur lesen. Die Änderung wurde nicht gespeichert.": "Brak uprawnień — twój profil może tylko odczytywać stawki godzinowe. Zmiana nie została zapisana.",
+    "Prüfungsschein für Hausfunktion angelegt": "Utworzono Prüfungsschein dla funkcji własnej",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -69432,5 +69436,6 @@ export default {
     "Schicht umplanen oder Schulung verschieben": "Replanifică tura sau amână instruirea",
     "Nur lesen — dein Profil darf die Stundensätze sehen, aber nicht ändern. Die Felder sind gesperrt, weil der Server jede Eingabe hier ablehnen würde.": "Doar citire — profilul tău poate vedea tarifele orare, dar nu le poate modifica. Câmpurile sunt blocate, pentru că serverul ar respinge orice introducere aici.",
     "Keine Berechtigung — dein Profil darf die Stundensätze nur lesen. Die Änderung wurde nicht gespeichert.": "Fără permisiune — profilul tău poate doar citi tarifele orare. Modificarea nu a fost salvată.",
+    "Prüfungsschein für Hausfunktion angelegt": "Prüfungsschein creat pentru o funcție proprie",
   }
 };

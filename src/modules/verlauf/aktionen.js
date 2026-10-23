@@ -432,6 +432,10 @@ export const AKTION_LABEL = {
   dokumenttypen_pruefungsscheine_zusammengefuehrt: "Prüfungsscheine zusammengeführt",
   // 07.10.2026 — le nom des Prüfungsscheine suit le sigle renommé (BE → BAE).
   dokumenttypen_sigle_nachgezogen: "Prüfungsscheine an neue Funktionskürzel angepasst",
+  // 23.10.2026 · T5 Scheibensteller — une fonction maison reçoit son
+  // Prüfungsschein (standardTypenSicherstellen → hausScheineNachziehen).
+  // Dette K-1676 trouvée au rejeu du train 5 : le code partait sans libellé.
+  dokumenttypen_hausfunktion_angelegt: "Prüfungsschein für Hausfunktion angelegt",
   // 07.10.2026 · SMART v2 lot H (clause 384 réponse 9) — le Wörterbuch de la
   // maison : chaque geste de la porte laisse sa ligne (règle n°158).
   woerterbuch_vorgeschlagen: "Wort für das Wörterbuch vorgeschlagen",
