@@ -13812,6 +13812,8 @@ export default {
     "Projekt fehlt": "Projet manquant",
     "Betreff angeben": "Indiquer l'objet",
     "Nachtrag nicht gefunden": "Avenant introuvable",
+    "Beim Austritt in der Schicht behalten": "Maintenu dans la vacation au départ",
+    "Plan nur teilweise gespeichert": "Plan enregistré partiellement seulement",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27604,6 +27606,8 @@ export default {
     "Projekt fehlt": "Project missing",
     "Betreff angeben": "Give a subject",
     "Nachtrag nicht gefunden": "Addendum not found",
+    "Beim Austritt in der Schicht behalten": "Kept in the shift on leaving",
+    "Plan nur teilweise gespeichert": "Plan only partially saved",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41396,6 +41400,8 @@ export default {
     "Projekt fehlt": "Proje eksik",
     "Betreff angeben": "Konu belirtin",
     "Nachtrag nicht gefunden": "Ek bulunamadı",
+    "Beim Austritt in der Schicht behalten": "Ayrılışta vardiyada bırakıldı",
+    "Plan nur teilweise gespeichert": "Plan yalnızca kısmen kaydedildi",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55194,6 +55200,8 @@ export default {
     "Projekt fehlt": "Brak projektu",
     "Betreff angeben": "Podaj temat",
     "Nachtrag nicht gefunden": "Nie znaleziono aneksu",
+    "Beim Austritt in der Schicht behalten": "Pozostawiono na zmianie przy odejściu",
+    "Plan nur teilweise gespeichert": "Plan zapisany tylko częściowo",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -68987,5 +68995,7 @@ export default {
     "Projekt fehlt": "Proiect lipsă",
     "Betreff angeben": "Indică subiectul",
     "Nachtrag nicht gefunden": "Act adițional negăsit",
+    "Beim Austritt in der Schicht behalten": "Păstrat în tură la plecare",
+    "Plan nur teilweise gespeichert": "Plan salvat doar parțial",
   }
 };

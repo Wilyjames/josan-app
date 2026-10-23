@@ -2393,3 +2393,90 @@ résultat plutôt que d'attendre qu'on me le dise.
   **0 muet** ; ⑥ compte **4** refus interpolant `drole`.
 
 Rien à reprendre de mon côté.
+
+---
+
+## 23.10.2026 · les deux rouges du train 3 sont rendus — et l'essai à blanc en a trouvé deux autres, qui ne sont pas à moi
+
+**Rouge d'abord, chez moi :** les deux bancs se reproduisent sur ma branche
+avant tout geste, et **les deux défauts sont de ma main** (`git blame` pour les
+deux lignes d'App.jsx, et les deux classes du board sont mes ajouts d'A16
+bureau). Mes passes ne les voyaient pas parce que mon balayage des 239 voisins
+était borné à la famille Bilanz/fuel : la leçon est que « j'ai balayé » ne vaut
+que pour ce que le balayage couvrait.
+
+### ① `.ub-zaehler` — la classe est partie, pas l'information
+
+J'ai lu la **règle du banc** avant de corriger : il ne juge qu'une classe
+**seule** sur son élément, sans `style={{…}}`. Donc `:571` (`ub-zaehler` seule)
+affichait le compteur `n/m` **sans aucune mise en forme, sans erreur** ; `:767`
+(`ub-meta ub-zaehler-zeile`) était permis par la règle, mais le modificateur ne
+stylait rien et n'ancrait rien (zéro citation dans tout `src` et `docs`).
+
+Je n'ai **ni inventé de CSS** pour justifier mes classes, **ni supprimé
+l'information** : la maison avait déjà la bonne classe, et le board l'utilise
+**deux lignes plus loin** (`:583`) — `ub-chip blau`, définie en clair et en
+sombre, avec sa règle de débordement. Le compteur devient le chip **neutre** à
+côté des trois chips d'alerte, ce qu'il est. Le modificateur orphelin est
+retiré.
+
+### ② Les deux codes muets du journal
+
+Sens lu dans le code émetteur, pas deviné :
+
+* `aus_schicht_behalten` (`App.jsx:22358`) — à la **sortie** d'un salarié, une
+  Schicht planifiée tombant dans un mois **clos** ne peut pas être retirée :
+  elle est **gardée**, `vorher`/`nachher` portent le même nom, et le motif du
+  mois clos est déjà dans `grund`. Libellé : **« Beim Austritt in der Schicht
+  behalten »**, sœur exacte de « Aus der Schicht entfernt » (`l.147`).
+* `plan_halb_gespeichert` (`App.jsx:22534`) — l'écriture du plan n'a passé
+  **qu'en partie**. Libellé : **« Plan nur teilweise gespeichert »**, dans le
+  style du groupe plan.
+
+**Position :** en **fin** de table, pas à leur place alphabétique, parce que
+`aktionen.js` est **cité par ligne** (`aktionen.js:585`, banc n210) et
+qu'insérer avant la périmerait. La raison est écrite dans le fichier :
+*remplacer jamais insérer* ne vaut pas qu'App.jsx.
+
+Et **les cinq langues**, parce que ces libellés partent dans `tt()` — vocabulaire
+relevé, pas inventé : « Aus der Schicht entfernt », « Austritt » et
+« teilweise » étaient déjà traduits.
+
+### Le rejeu, et ce que l'essai à blanc a appris
+
+Chez moi : `design.klassen-existieren` **1/1**, `k1676` **9/9** (les neuf
+clauses), `i18n.coverage` 10/10, `i18n.doublons` 5/5, et **les vingt-six bancs**
+qui citent `UnbestaetigtBoard` — tous verts, dont mon A16 bureau 18/18. Gate
+Sweep **4206 · 0 · 3197 · 68**.
+
+**Fusionné à blanc avec `origin/sim5/train-3-compo`** (worktree séparé, ma
+branche intacte) :
+
+* **un conflit, et il est bénin** : `src/i18n.auto.js`, cinq fois, toujours le
+  **bord de bloc** — mes deux lignes contre rien. **Résolution = union**, et je
+  l'ai jouée : le dictionnaire fusionné donne **13259 clés dans chacune des cinq
+  langues** (35 de plus que les miennes, celles des autres lots, **conservées**).
+* mes deux rouges sont **verts** sur l'état fusionné, et mes deux gardes de la
+  nuit aussi (6/6 et 5/5).
+* **mais `k1676` reste rouge sur le train, pour DEUX AUTRES codes qui ne sont
+  pas à moi** — et c'est exactement ce que l'essai à blanc servait à trouver :
+  * `checkliste_punkt_geprueft` → `projekte/repository.js:235`, **la porte A14
+    de lot C**, déjà fondue ;
+  * `qm_nachgefasst` → `audit/nachfassenRepository.js:117`, **le lot QM**.
+
+**Train 3 reste rouge sur ce banc tant que ces deux libellés manquent.** Je ne
+les pose pas : le mot appartient au lot qui écrit le code, comme les refus
+d'A14. Mais voici la recette, et je pose les cinq langues le jour où ils
+nomment :
+
+* `qm_nachgefasst` : style donné par ses frères (`qm_freigabe_erteilt`,
+  `qm_freigabe_zurueckgezogen`) → proposition **« QM-Meldung nachgefasst »**.
+* `checkliste_punkt_geprueft` : **attention, un seul code pour les DEUX sens**
+  (`details:{geprueft:!!geprueft}`, `vorher`/`nachher` portent l'état). Un
+  libellé « abgezeichnet » **mentirait** sur un décochage. Deux voies, et c'est
+  à lot C de choisir : soit un libellé **neutre**
+  (« Punkt der Checkliste abgezeichnet/zurückgenommen »), soit — ce que la
+  maison fait partout ailleurs — **deux codes** avec le suffixe `_zurueck`.
+  Cette seconde voie est celle que le dossier recommande à ses propres frais :
+  `aktionen.js:1264-1265` garde la trace d'une morsure identique — « *l'annulation
+  écrivait `tag_duplizieren_zurueck` : la trace nommait un autre acte* ».
