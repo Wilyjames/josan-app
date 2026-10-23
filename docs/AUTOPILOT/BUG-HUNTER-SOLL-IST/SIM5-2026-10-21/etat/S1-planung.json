@@ -278,5 +278,43 @@
     ],
     "capture": "ze-filtre-cadre.png (cadree 600x300, jamais plein ecran liste de personnes)",
     "rendu": "S1-planung : creneau rendu -- 0 journee saisie, BLOQUE_SANS_INVENTION"
+  },
+  "CRENEAU_03h06_UTC_23_10_m01_schicht_non_plantee": {
+    "tache": "planifier une Schicht a Alice Muster (M01), chantier existant, 08:00-16:30, un seul sujet, aucun autre nom touche",
+    "un_compte_a_la_fois": "ps aux verifie avant connexion -- aucun processus en vie",
+    "candidat_choisi": "Musterstadt A - deroulement nominal, Lundi (bi=0) -- uhrzeit deja 08:00-16:30, pi=0 funktion 150 SA deja posee, gemeldet vide",
+    "essai_1_03h12": "erreur de script (ajout d une 3e ligne au lieu d utiliser pi=0) -- rien ecrit",
+    "essai_2_03h13": "NamensWahl pi=0 Alice Muster accepte localement, aucun toast, mais revert apres reload (750ms d attente -- insuffisant, lecon non encore tiree)",
+    "essai_3_v3_03h17": {
+      "attente_active_avant_fermeture_ms": 1865,
+      "marge_supplementaire_ms": 2000,
+      "app_state_patch_vues": 4,
+      "zwilling_verifie_actif": false,
+      "glocke_senden_vue": true,
+      "plan_woche_schreiben_vue": false,
+      "typeerror_console_useSession": true,
+      "gemeldet_apres_reload": "",
+      "heures_correctes": true,
+      "autre_ligne_non_touchee": true,
+      "statut": "ECART_ECRITURE_VUE_MAIS_NON_PERSISTANTE"
+    },
+    "diagnostic_code": {
+      "ecriture": "App.jsx:9810 setP -> mut/Object.assign puis App.jsx:2421-2422 updateWeek -> saveWeekDebounced -> saveT.current.plane",
+      "meme_file_que": "ABW-PLAN-CHAMPS-PERDUS-01 (App.jsx:2375-2388, writeWeekZusammengefuehrt, routee O3->O1, fix prepare mais hinweise/kv_kopie_misslungen non affiche a l ecran)",
+      "porte_tuer_dokumentRegel": "a LAISSE PASSER Alice Muster cette fois (glocke_senden vers son maId resolu) -- different de toutes les observations precedentes de la campagne (nom absent de la liste)",
+      "zellenRefusText": "ne rend un texte que si grund===tuer (einsatzsteuerung/logic.js:3957-3960) -- absence de toast coherente avec une acceptation reelle, pas un refus muet de CETTE porte",
+      "hypotheses_non_tranchees": [
+        "le fix O1 ne couvre pas encore le champ personne (gemeldet), seulement les champs jour",
+        "le TypeError console _useSession a empeche la tentative d ecriture reseau"
+      ]
+    },
+    "route": "ROUTAGE.jsonl, ABW-PLAN-CHAMPS-PERDUS-01 (nouvelle preuve, champ personne gemeldet), de S1-planung vers O1",
+    "resultat": "0 jour/chantier/heures saisis avec succes -- Schicht non plantee",
+    "preuves": [
+      "evidence/M01-SCHICHT/m01-schicht-v3-2026-10-23T03-17-09-669Z.json",
+      "evidence/M01-SCHICHT/apres-geste-v3.png",
+      "evidence/M01-SCHICHT/apres-reload-v3.png"
+    ],
+    "rendu": "S1-planung : creneau rendu -- Schicht NON plantee, ecart route a O1"
   }
 }

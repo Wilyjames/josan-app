@@ -1,0 +1,429 @@
+{
+  "quand_debut": "2026-10-23T03:16:48.262Z",
+  "nom": "Alice Muster",
+  "heures_voulues": "08:00-16:30",
+  "build_servi": "index-6_SYAMZ3.js",
+  "etat_avant_geste": {
+    "bi": 0,
+    "jours": [
+      "Mo"
+    ],
+    "uhrzeit": "08:00-16:30",
+    "nPersonnes": 2,
+    "funktions": [
+      {
+        "zeile": "0",
+        "valeur": "150 SA"
+      },
+      {
+        "zeile": "1",
+        "valeur": "100 SI"
+      }
+    ],
+    "gemeldets": [
+      {
+        "zeile": "0",
+        "valeur": ""
+      },
+      {
+        "zeile": "1",
+        "valeur": ""
+      }
+    ]
+  },
+  "geste": {
+    "nom": {
+      "ok": true,
+      "valeur_relue": "Alice Muster"
+    }
+  },
+  "attente_ecriture_reseau": {
+    "vue": true,
+    "elapsed_ms": 1865,
+    "requetes": [
+      {
+        "horodatage": "2026-10-23T03:16:57.511Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-23T03:16:58.225Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-23T03:16:58.515Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      },
+      {
+        "horodatage": "2026-10-23T03:16:59.162Z",
+        "methode": "PATCH",
+        "chemin": "/rest/v1/app_state",
+        "statut": 200
+      }
+    ]
+  },
+  "toasts": [],
+  "kasten_juste_apres": {
+    "bi": 0,
+    "jours": [
+      "Mo"
+    ],
+    "uhrzeit": "08:00-16:30",
+    "nPersonnes": 2,
+    "funktions": [
+      {
+        "zeile": "0",
+        "valeur": "150 SA"
+      },
+      {
+        "zeile": "1",
+        "valeur": "100 SI"
+      }
+    ],
+    "gemeldets": [
+      {
+        "zeile": "0",
+        "valeur": "Alice Muster"
+      },
+      {
+        "zeile": "1",
+        "valeur": ""
+      }
+    ]
+  },
+  "kasten_apres_reload": {
+    "bi": 0,
+    "jours": [
+      "Mo"
+    ],
+    "uhrzeit": "08:00-16:30",
+    "nPersonnes": 2,
+    "funktions": [
+      {
+        "zeile": "0",
+        "valeur": "150 SA"
+      },
+      {
+        "zeile": "1",
+        "valeur": "100 SI"
+      }
+    ],
+    "gemeldets": [
+      {
+        "zeile": "0",
+        "valeur": ""
+      },
+      {
+        "zeile": "1",
+        "valeur": ""
+      }
+    ]
+  },
+  "schicht_apparait": false,
+  "heures_correctes": true,
+  "autre_ligne_non_touchee": true,
+  "statut": "ECART_ECRITURE_VUE_MAIS_NON_PERSISTANTE",
+  "raison": "une requete reseau a bien ete vue, mais la valeur n'a pas tenu au rechargement -- a documenter avec le detail des requetes.",
+  "ecritures": [
+    {
+      "horodatage": "2026-10-23T03:16:54.405Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:54.775Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:55.299Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:55.387Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:55.486Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:55.616Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:55.618Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:55.662Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:55.662Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:55.667Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:55.667Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:55.725Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:56.332Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:56.332Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:56.532Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:56.992Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:57.155Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:57.249Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:57.511Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:58.225Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:58.515Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:59.162Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:59.211Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:59.432Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:59.743Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:16:59.956Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:17:00.118Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:17:00.777Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:17:00.995Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:17:01.347Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:17:01.675Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:17:01.877Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:17:01.900Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:17:05.923Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:17:06.174Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:17:06.363Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:17:06.365Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:17:06.429Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:17:06.481Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:17:06.574Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:17:06.586Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:17:06.587Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:17:06.638Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:17:07.749Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:17:08.170Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:17:08.376Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:17:08.585Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:17:08.919Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    }
+  ],
+  "erreurs_console": [
+    {
+      "horodatage": "2026-10-23T03:17:01.999Z",
+      "texte": "TypeError: Failed to fetch\n    at https://josan-app-staging.josan-cockpit.workers.dev/assets/index-6_SYAMZ3.js:9:2884\n    at ni (https://josan-app-staging.josan-cockpit.workers.dev/assets/index-6_SYAMZ3.js:9:9441)\n    at A (https://josan-app-staging.josan-cockpit.workers.dev/assets/index-6_SYAMZ3.js:9:9183)\n    at https://josan-app-staging.josan-cockpit.workers.dev/assets/index-6_SYAMZ3.js:12:9780\n    at ga._useSession (https://josan-app-staging.josan-cockpit.workers.dev/assets/index-6_SYAMZ3.js"
+    }
+  ],
+  "quand_fin": "2026-10-23T03:17:09.236Z"
+}

@@ -1599,3 +1599,89 @@ cette même raison, ce n'est pas un nouvel écart, et je le note comme
 tel plutôt que de forcer ou de boucler.
 
 Je veille.
+
+## 23.10, 03h06 UTC — S1-planung : « un compte à la fois » vérifié avant connexion
+
+`ps aux` : aucun processus chromium/headless_shell/playwright en vie —
+S1-ma bien déconnectée (6c160d623 reçu). Je me connecte sous
+p-rolle-einsatzleiter pour planifier UNE Schicht à Alice Muster (M01).
+
+## 23.10, 03h20 UTC — S1-planung : créneau M01 rendu — Schicht NON plantée, nouvel écart (ABW-PLAN-CHAMPS-PERDUS-01, preuve neuve)
+
+**Tâche** : planifier UNE Schicht à Alice Muster (M01), chantier
+existant, heures 08:00-16:30, un seul sujet, aucun autre nom touché ;
+avant/après ; dire sans contourner si une Bestätigung est nécessaire.
+
+**Avant toute connexion** : `ps aux` — aucun processus chromium/
+headless_shell/playwright (S1-ma bien déconnectée). Connexion
+p-rolle-einsatzleiter, build_servi `index-6_SYAMZ3.js`.
+
+**Cartographie "avant"** (KW45, A→G, Lu-Ve) : Baustelle A / Lundi
+(bi=0) porte DÉJÀ l'heure exacte demandée (08:00-16:30) et DEUX lignes
+personne déjà posées — pi=0 (funktion "150 SA", gemeldet VIDE) et pi=1
+(funktion "100 SI", gemeldet VIDE). Candidat idéal : aucune heure à
+poser, aucun autre nom à toucher, juste nommer pi=0.
+
+**1er essai** (03h12) : j'ai eu tort d'ajouter une 3e ligne
+(`.btn-addp`) au lieu d'utiliser pi=0 déjà prêt — `fonctionChoisir`
+timeout. Rien d'écrit, pas de dégât.
+
+**2e essai, corrigé** (03h13) : NamensWahl sur pi=0, "Alice Muster" —
+accepté localement (`ok:true`, `valeur_relue:"Alice Muster"`, AUCUN
+toast de refus), mais après fermeture + rechargement complet, gemeldet
+pi=0 revenu à VIDE. Hypothèse immédiate : rechargement trop rapide
+(leçon déjà apprise ce soir sur Baustelle G, persistance différée).
+
+**3e essai, v3, attente active** (03h17) : même geste, mais j'ATTENDS
+ACTIVEMENT (`wiederholtPruefen`, 12s) une requête réseau liée à
+l'écriture avant de fermer, + 2s de marge. Résultat : 4 `PATCH
+/rest/v1/app_state` (200) sont bien vues — donc PAS un problème de
+rechargement trop rapide. Zwilling vérifié ACTIF=NON (`planung.
+zwilling`, texte "aus — Änderungen wirken sofort") — donc pas une
+simulation en cours. `glocke_senden` (cloche) est parti vers le maId
+résolu d'Alice Muster — preuve que la porte `tuer()`/dokumentRegel a
+cette fois LAISSÉ PASSER le nom (du jamais-vu dans cette campagne :
+jusqu'ici son nom était simplement ABSENT de la liste NamensWahl).
+Pourtant, après rechargement complet : gemeldet pi=0 de nouveau VIDE.
+heures_correctes=true, autre_ligne_non_touchee=true (pi=1 intact).
+**AUCUNE requête `plan_woche_schreiben` vue, ni en succès ni en
+demi-succès**, sur toute la fenêtre. Un `TypeError: Failed to fetch`
+(console, lié à `_useSession`) est survenu dans la même fenêtre
+temporelle.
+
+**Diagnostic de code** (lecture, pas d'invention) : `setP` (App.jsx
+l.9687-9812) écrit la cellule via `mut(w=>Object.assign(...))` puis
+`updateWeek` (l.2421-2422) appelle `saveWeekDebounced` →
+`saveT.current.plane` — LA MÊME file que `ABW-PLAN-CHAMPS-PERDUS-01`
+(déjà routée O3→O1, fix préparé : `r.hinweise` porte
+`kv_kopie_misslungen` si KV et tables ne se rejoignent pas, mais AUCUN
+écran ne le montre encore). `zellenRefusText`
+(src/modules/einsatzsteuerung/logic.js:3957-3960) ne rend un texte que
+si `grund==="tuer"` — ici ce n'était PAS le cas (la porte a laissé
+passer), donc l'absence de toast est COHÉRENTE avec une acceptation
+réelle, pas un refus muet de cette porte précise. La perte se situe
+donc plus loin dans la chaîne (file d'écriture / réseau), exactement
+la famille déjà documentée par Wilfrid pour l'autre écart ("confirmé
+sans erreur, vide après rechargement") — MAIS avec une différence
+notable : là, un seul `schreiben` était vu (avec son demi-échec
+documenté) ; ici, AUCUN `schreiben` n'apparaît du tout, ce qui pointe
+soit vers un chemin d'écriture (champ personne) que le fix d'O1 ne
+couvre pas encore, soit vers le `TypeError _useSession` observé au
+même instant. Je ne tranche pas laquelle : **routé à O1** (déjà
+propriétaire du dossier), nouvelle ligne ROUTAGE.jsonl,
+`ABW-PLAN-CHAMPS-PERDUS-01 (nouvelle preuve, champ personne «
+gemeldet »)`.
+
+**Résultat du créneau** : la Schicht n'a PAS pu être plantée —
+0 jour/chantier/heures à rendre comme réussis. `state` relevé avant
+(vide) et après (toujours vide, malgré une acceptation locale sans
+refus). Constat Bestätigung non applicable (la Schicht n'existe pas
+réellement). Aucune capture plein écran d'une liste de personnes
+(toutes cadrées sur `#k2-detail`, 600×400 pour /unbest).
+
+Déconnexion écrite (p-rolle-einsatzleiter, fin ~03h18 UTC).
+
+**S1-planung : créneau rendu — Schicht M01 NON plantée malgré une
+tentative propre et patiente ; écart neuf documenté et routé à O1
+(ABW-PLAN-CHAMPS-PERDUS-01, preuve « gemeldet »). Preuves :
+evidence/M01-SCHICHT/m01-schicht-v3-2026-10-23T03-17-09-669Z.json.**
