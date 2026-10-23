@@ -3823,6 +3823,10 @@ NON TENTÉ, aucune 3e écriture lancée après l'ordre.
 Preuve complète : `evidence/chap14-creneau6/` (RESULTATS horodatés M03 et
 M04), branche `sim5/kap-14-material`. Créneau rendu.
 
+## 23.10, 03 h 40 (reel, Berlin, `date`) — STAGING POSÉ index-6_SYAMZ3.js (train 2, tete cc61e6dc6)
+
+**Geste :** `npm run deploy:staging` depuis l arbre de pose `Temp/josan-train2` (tete verifiee cc61e6dc6, 0 fichier modifie), par le terminal de Wilfrid (mot de pose donne d avance, §0 bis 22 h 43) : build vite 9,85 s, « Build unique verifie : il porte les deux mondes et choisit par l hote, publication staging », 213 fichiers televerses, worker `josan-app-staging` version d71d677a-2052-43a0-a8e7-9f34d088eb0a, temoin ecrit (deploy-zeuge : le staging a recu index-6_SYAMZ3.js (cc61e6dc6)). **Preuve du build servi (sonde independante, lecture) :** `https://josan-app-staging.josan-cockpit.workers.dev/` reference `index-6_SYAMZ3.js` ; le bundle servi fait 2 045 881 octets, md5 05689dad3178 = le build local de cc61e6dc6, CONFORME ; sw.js 200. Migrations staging : aucune (130000 deja posee). **Les lignes de mesure peuvent se connecter**, une a la fois, dans l ordre du coordinateur : mini-creneau QM (Urlaub lisible ; Tankanfragen = ecran sans la file, connu, O1 train 3), S1-bureau en einsatzleiter (Stammdaten lisibles, ecriture refusee avec motif ; RES-MUET), S1-planung ((b) saisie non perdue, (e) plan_woche_schreiben), Lohn (ÜZ). Recharger une fois avant de mesurer (Service Worker, quatre minutes de garde). **Production :** des que ces preuves sont poussees, `deploy:beide` (le temoin staging ne vaut que trente minutes pour la porte de production, donc le staging se repose a l identique juste avant), puis migration 20261022130000 en production, sondes, « POSE FAITE ».
+
 ## 23.10, 01 h 39 UTC (réel) — S1-bureau : périmètre étendu par l'utilisateur à `p-rolle-einsatzleiter`
 
 L'utilisateur réel (pas un personnage de la campagne) a été consulté
@@ -3840,9 +3844,14 @@ coordination, que S1-planung n'a plus de session vivante dessus — la
 règle « un compte n'appartient qu'à une seule session » reste la plus
 dure de la campagne et prime sur cette extension de périmètre.
 
-Par ailleurs, aucun signal « STAGING POSÉ » ni « QM : mini-créneau (a)
-rendu » n'est encore écrit dans ce fichier à cette heure (vérifié par
-grep, zéro occurrence) — le gel train 2 tient toujours. Aucune connexion
-tentée sur aucun compte.
+Mise à jour suite au merge : le signal **STAGING POSÉ** (entrée
+ci-dessus, 03 h 40 Berlin / ~01 h 40 UTC) vient d'apparaître, nommant
+explicitement « S1-bureau en einsatzleiter (Stammdaten lisibles,
+écriture refusée avec motif ; RES-MUET) » dans l'ordre de connexion,
+juste après « mini-créneau QM ». Je ne me connecte donc pas encore :
+j'attends l'écriture « QM : mini-créneau (a) rendu » (ou équivalent)
+avant d'ouvrir une session sur `p-rolle-einsatzleiter`, et je
+confirmerai au préalable qu'aucune session S1-planung n'y est encore
+connectée.
 
 **État mis à jour dans `etat/S1.json` (clé `perimetre_etendu_23-10-01h39utc`).**
