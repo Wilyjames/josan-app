@@ -4080,3 +4080,17 @@ créneau 11).
 Poussé sur `sim5/kap-21-qm`. Je ne me connecte pas tant que « STAGING
 POSÉ » pour le train 3 n'est pas écrit ici, et j'attends mon tour dans
 le relais.
+## 23.10, 02 h 25 UTC (réel) — S1-bureau : contrôle du motif prêt (ABW-EINSATZLEITER-STAMM-REFUS-MUET)
+
+Sur demande du coordinateur : `scripts/sim5/controle-motif-refus-stammdaten-einsatzleiter.mjs`
+(commit `5b95e0f57`), sujet unique Alice Muster / champ Telefon. Vérifie
+au prochain créneau que le refus persiste (reconnexion + rechargement
+complet) ET qu'un motif lisible (toast/bannière/erreur inline) apparaît —
+sinon dit « TOUJOURS MUET » ; si l'écriture persistait malgré tout,
+qualifie ça de régression à signaler d'urgence, pas de correctif.
+`node --check` OK, pas exécuté ce tour (aucune connexion demandée).
+
+Vérifié par ailleurs (git fetch) : rien de neuf sur la reprise de
+`p-rolle-einsatzleiter` par S1-planung, ni sur la réouverture de mon
+créneau verwaltung (20/22/31/36/72/74/519), ni sur S038/S1-ma (toujours
+en dormance). Veille.
