@@ -17260,7 +17260,19 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       if(!rows.length)throw new Error("Keine Rechnungszeilen erkannt");
       const alt=((rechnreg&&rechnreg.rows)||[]).length;
       setRechnreg({stand:new Date().toISOString(),rows});
-      toast(`Register geladen: ${rows.length} Rechnungen (vorher ${alt}) · Eingegangen netto gesamt ${euro(rows.reduce((s,r)=>s+r.eingNetto,0))}`);}
+      toast(`Register geladen: ${rows.length} Rechnungen (vorher ${alt}) · Eingegangen netto gesamt ${euro(rows.reduce((s,r)=>s+r.eingNetto,0))}`);
+      // SIM5 · A18 (ordre de Wilfrid du 23.10, point (14)) — LES PERIODES QUE
+      //  LA PORTE N A PAS SU LIRE SE DISENT ICI. `parseZeitraum` refuse a
+      //  dessein les deux fautes de frappe d annee du vrai classeur
+      //  (« 28.01.206 », « 27 -29.03.20226 ») : une annee s ecrit sur deux ou
+      //  quatre chiffres, et tronquer fabriquerait une periode. La porte nommait
+      //  deja la cellule (`zeitraumNichtGelesen`, lib/excel.js) et PERSONNE ne la
+      //  lisait : celui qui importe apprenait le nombre de factures et jamais la
+      //  cellule a aller corriger. Une periode absente qui SE VOIT vaut mieux
+      //  qu une periode fausse qu on croit.
+      const stumm=rows.filter(r=>r.zeitraumNichtGelesen);
+      if(stumm.length)toast(tt("Leistungszeiträume nicht gelesen — bitte in der Datei korrigieren")
+        +" ("+stumm.length+"): "+stumm.slice(0,6).map(r=>r.zeitraumNichtGelesen.zelle+" „"+r.zeitraumNichtGelesen.roh+"“").join(", "),"warn");}
       catch(err){toast("Register-Fehler: "+err.message,"err");}};
     rd.readAsArrayBuffer(f);e.target.value="";};
   const baustellen=[...new Set(G.valid.map(e=>e.baustelle))];

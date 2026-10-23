@@ -21,6 +21,7 @@
 //   · la PERTE — une facture vraie n'entre pas, ou entre sans sa période,
 //     parce que sa forme de Leistungszeitraum n'est pas reconnue.
 // ============================================================
+import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import * as XLSX from "xlsx";
 import { parseRegister, parseZeitraum, zahlAusZelle } from "../lib/excel.js";
@@ -395,5 +396,54 @@ describe("A18 ⑪ les vingt-cinq formes de période du vrai classeur", () => {
     expect(r.zeitraumNichtGelesen.roh).toBe("28.01.206");
     expect(r.zeitraumNichtGelesen.zelle, "onzième colonne, première ligne de facture").toBe("K8");
     expect(r.zeitraumNichtGelesen.zeile).toBe(8);
+  });
+});
+
+// ============================================================
+//  A18 ⑫ · 23.10.2026 — LES DEUX PERIODES ILLISIBLES N'ARRIVAIENT SOUS
+//  AUCUN OEIL.
+//
+//  ORDRE DE WILFRID DU 23.10, 04 h 43 (CONSIGNES-SIM5.md:273, point (14),
+//  38267cb2f) : « les 27 periodes du Rechnungsausgang ».
+//
+//  MESURE D'ABORD, AVANT DE CONSTRUIRE QUOI QUE CE SOIT. Les 27 CELLULES
+//  restantes du vrai classeur font 25 chaines distinctes (mesure de la
+//  coordination principale, reprise a ABW-RECHNUNGSAUSGANG-V3-IMPORT-01).
+//  Le lecteur unique en lit 23. Les deux qui restent sont les deux fautes
+//  de frappe d'annee — « 28.01.206 » (trois chiffres) et
+//  « 27 -29.03.20226 » (cinq) — et elles sont refusees A DESSEIN : une
+//  annee s'ecrit sur deux ou quatre chiffres, et tronquer « 206 » en 2006
+//  fabriquerait une periode. IL N'Y A DONC RIEN A AJOUTER AU LECTEUR.
+//
+//  CE QUI MANQUE EST AILLEURS, et c'est un vrai defaut : la porte nomme
+//  deja la cellule fautive (`zeitraumNichtGelesen: { zelle, zeile, roh }`,
+//  excel.js:484) et PERSONNE NE LA LIT — un seul endroit l'ecrit, aucun ne
+//  la montre (mesure : une occurrence hors bancs dans tout `src/`). Celui
+//  qui importe le registre apprend donc « 695 Rechnungen » et jamais
+//  « deux periodes non lues, cellule K8 et K14 ». Le drapeau existait pour
+//  qu'on aille corriger la cellule : sans lecteur, il ne sert a rien.
+// ============================================================
+describe("A18 ⑫ la periode illisible arrive sous les yeux de qui peut la corriger", () => {
+  const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+  const I18N = readFileSync(new URL("../i18n.auto.js", import.meta.url), "utf8");
+  const PHRASE = "Leistungszeiträume nicht gelesen — bitte in der Datei korrigieren";
+
+  it("l'import du registre LIT le drapeau et le dit, par tt()", () => {
+    const i = APP.indexOf("const upReg=");
+    expect(i, "le gestionnaire d'import existe").toBeGreaterThan(0);
+    const bloc = APP.slice(i, APP.indexOf("rd.readAsArrayBuffer", i));
+    expect(bloc, "le drapeau est lu la ou le registre entre").toContain("zeitraumNichtGelesen");
+    expect(bloc, "la phrase passe par tt(), elle n'est pas de l'allemand en dur").toContain(`tt("${PHRASE}")`);
+  });
+
+  it("la cellule fautive est NOMMEE, pas seulement comptee", () => {
+    const i = APP.indexOf("const upReg=");
+    const bloc = APP.slice(i, APP.indexOf("rd.readAsArrayBuffer", i));
+    expect(bloc, "la cellule voyage avec l'avis").toMatch(/zeitraumNichtGelesen\.zelle/);
+  });
+
+  it("le libelle existe dans les cinq langues", () => {
+    const n = [...I18N.matchAll(new RegExp(`"${PHRASE.replace(/[.*+?^${}()|[\]\\—]/g, "\\$&")}"\\s*:`, "g"))].length;
+    expect(n, "fr, en, tr, pl, ro").toBe(5);
   });
 });
