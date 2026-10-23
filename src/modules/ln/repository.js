@@ -14,10 +14,7 @@
 //  Mode DÉMO : backend 'kv' sur la mémoire (sGet/sSet gèrent MEM) — le banc de
 //  recette exerce EXACTEMENT le code de prod, seedé par seedeDemoLn().
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
-// 23.10.2026 · Wortlaut de Wilfrid — « uniquement et exclusivement en pdf ».
-// La porte ne CROIT aucun champ de l'appelant : elle relit les octets rangés.
-import { nurPdfAblagePruefen } from "../../lib/dokument/nurPdf.js";
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » : la porte ne CROIT aucun champ de l'appelant, elle relit les octets ranges */ import { nurPdfAblagePruefen } from "../../lib/dokument/nurPdf.js";
 import { torWache } from "../../lib/torwache.js";
 import { backendFuer } from "../../data/backendFlag.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -115,24 +112,7 @@ const kv = {
     // disait oui. Elle dit non maintenant, et sans rien écraser : un dépôt vide
     // ne détruit pas le Nachweis déjà en place.
     // ------------------------------------------------------------
-    if (!alle.length) return { rec: alt, ln, verweigert: true };
-    // ------------------------------------------------------------
-    // 23.10.2026 · Wortlaut de Wilfrid — « les leistungsnachweis uploade par
-    // les sakra doivent uniquement et exclusivement etre en pdf ».
-    //
-    // CET ÉTAGE EST CELUI QU'ON NE CONTOURNE PAS. Les écrans portent un
-    // `accept` : il se contourne par glisser-déposer. Les écrans et le hook
-    // jugent le `File` choisi : un appel direct à cette porte n'en a pas. Et
-    // le NOM comme le type MIME mentent du même mensonge dès qu'un `.jpg`
-    // est renommé `.pdf` — le navigateur devine le type sur l'extension.
-    // La porte ne demande donc RIEN à son appelant : elle relit les octets
-    // qui viennent d'être rangés, et `%PDF-` tranche.
-    //
-    // Un `fileId` INTROUVABLE ne reçoit pas ce refus : l'absence de fichier
-    // est l'autre défaut, déjà traité juste au-dessus. Juger un fichier qu'on
-    // n'a pas lu serait accuser à tort.
-    // ------------------------------------------------------------
-    await nurPdfAblagePruefen(alle, (id) => sGet("file:" + id, null));
+    if (!alle.length) return { rec: alt, ln, verweigert: true }; await nurPdfAblagePruefen(alle, (id) => sGet("file:" + id, null)); /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » — L'ETAGE QU'ON NE CONTOURNE PAS : un `accept` se contourne par glisser-deposer, et un appel direct a cette porte n'a pas de `File` a montrer. La porte ne demande donc RIEN a son appelant : elle relit les octets qui viennent d'etre ranges, et `%PDF-` tranche. Un `fileId` introuvable n'y recoit pas ce refus — l'absence de fichier est le defaut juste au-dessus, et juger un fichier qu'on n'a pas lu serait accuser a tort. Le pourquoi au long : l'en-tete de lib/dokument/nurPdf.js. */
     const rec = {
       // ------------------------------------------------------------
       //  Test final 10.08 · S-085 — LA CORRECTION EFFAÇAIT LE COMPTE DES
