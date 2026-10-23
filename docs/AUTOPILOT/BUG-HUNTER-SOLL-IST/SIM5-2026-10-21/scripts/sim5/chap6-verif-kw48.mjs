@@ -25,7 +25,9 @@ async function main() {
         meta: (el.querySelector(".wm-zl-meta") || {}).textContent || "",
       }));
     });
-    await c.page.screenshot({ path: join(dir, "kw48-complet.png"), fullPage: true }).catch(() => {});
+    // Plus de capture ecran ici : la liste du board (chantiers/MA) est deja
+    // lue textuellement dans out.lignes ci-dessus -- aucune capture d'une
+    // liste de personnes/chantiers, bornee ou non, n'est necessaire.
   } catch (e) {
     out.erreur = e.message;
   } finally {

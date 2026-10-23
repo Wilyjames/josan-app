@@ -57,7 +57,7 @@ async function tenterUneSuppression(page, konto, dir) {
   await page.waitForTimeout(1500);
   r.toasts_apres_1500ms_de_plus = await page.locator('[data-testid="toast"]').allTextContents().catch(() => []);
   r.k2detail_present_apres = await page.locator("#k2-detail").count();
-  await page.screenshot({ path: join(dir, `${konto}-apres-confirmation.png`), fullPage: true }).catch(() => {});
+  await page.screenshot({ path: join(dir, `${konto}-apres-confirmation.png`), fullPage: false }).catch(() => {});
 
   // Rechargement complet + relecture independante.
   await page.reload({ waitUntil: "domcontentloaded" }).catch(() => {});

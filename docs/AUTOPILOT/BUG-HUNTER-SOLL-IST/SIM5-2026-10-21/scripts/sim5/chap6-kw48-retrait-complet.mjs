@@ -54,7 +54,7 @@ async function supprimerUneLigne(page, nomAttendu, dir, label) {
   const nomReel = (r.nom_dans_le_detail || "").trim();
   const nomOk = nomAttendu === "(ohne Namen)" ? nomReel === "" : nomReel === nomAttendu;
   if (!nomOk) { r.refus = `le Kasten ouvert porte "${nomReel}", pas "${nomAttendu}" — rien supprime par prudence`; await page.locator("#k2-detail .k2-close").first().click().catch(() => {}); return r; }
-  await page.screenshot({ path: join(dir, `${label}-avant-suppression.png`), fullPage: true }).catch(() => {});
+  await page.locator("#k2-detail").screenshot({ path: join(dir, `${label}-avant-suppression.png`) }).catch(() => {});
   const btn = page.locator('#k2-detail [data-anker="kasten.baustelle-loeschen"]');
   r.bouton_present = await btn.count();
   await btn.first().click({ timeout: 8000 }).catch((e) => { r.clic_erreur = e.message; });
@@ -67,7 +67,7 @@ async function supprimerUneLigne(page, nomAttendu, dir, label) {
   if (await confirme.count()) await confirme.first().click({ timeout: 8000 }).catch((e) => { r.confirm_erreur = e.message; });
   await page.waitForTimeout(1500);
   r.k2detail_apres = await page.locator("#k2-detail").count();
-  await page.screenshot({ path: join(dir, `${label}-apres-suppression.png`), fullPage: true }).catch(() => {});
+  await page.screenshot({ path: join(dir, `${label}-apres-suppression.png`), fullPage: false }).catch(() => {});
   return r;
 }
 

@@ -30,7 +30,7 @@ async function main() {
       await boutons.first().click({ timeout: 10000 }).catch((e) => { out.clic_erreur = e.message; });
       const p = await wiederholtPruefen(async () => ({ ok: (await c.page.locator("#k2-detail").count()) > 0 }), { timeoutMs: 10000, taktMs: 300 });
       out.kasten_ouvert_bouton_haut = p.ok;
-      await c.page.screenshot({ path: join(dir, "apres-clic-bouton-haut.png"), fullPage: true }).catch(() => {});
+      await c.page.locator("#k2-detail").screenshot({ path: join(dir, "apres-clic-bouton-haut.png") }).catch(() => {});
       if (p.ok) {
         out.nom_vide_initial = await c.page.locator("#k2-detail .k2-name").inputValue().catch(() => null);
         out.k2_empty_present = await c.page.locator("#k2-detail .k2-empty").count();

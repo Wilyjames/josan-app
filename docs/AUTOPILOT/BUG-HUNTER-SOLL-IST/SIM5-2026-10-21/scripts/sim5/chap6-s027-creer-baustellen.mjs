@@ -82,7 +82,10 @@ async function creerUnChantier(page, site, dIndex, dir) {
   r.k2detail_present_immediat = await page.locator("#k2-detail").count();
   await page.waitForTimeout(300);
   r.k2detail_present_300ms = await page.locator("#k2-detail").count();
-  await page.screenshot({ path: join(dir, `DEBUG-${site.id}-juste-apres-clic.png`), fullPage: true }).catch(() => {});
+  { const box = await page.locator("#k2-detail").boundingBox().catch(() => null);
+    const pfad = join(dir, `DEBUG-${site.id}-juste-apres-clic.png`);
+    if (box) await page.screenshot({ path: pfad, clip: box }).catch(() => {});
+    else await page.screenshot({ path: pfad, fullPage: false }).catch(() => {}); }
   await page.waitForTimeout(1200);
   r.k2detail_present_juste_apres = await page.locator("#k2-detail").count();
   r.toast_juste_apres = await page.locator('[data-testid="toast"]').allTextContents().catch(() => []);
@@ -111,7 +114,7 @@ async function creerUnChantier(page, site, dIndex, dir) {
   if (!posee.ok) {
     r.erreur = "le Kasten ouvert (#k2-detail) ne s'est pas pose apres le clic (playwright ET natif)";
     r.k2detail_html_extrait = await page.locator("#k2-detail").innerHTML().then((h) => h.slice(0, 1500)).catch((e) => `(absent: ${e.message})`);
-    await page.screenshot({ path: join(dir, `ECHEC-${site.id}-apres-clic.png`), fullPage: true }).catch(() => {});
+    await page.screenshot({ path: join(dir, `ECHEC-${site.id}-apres-clic.png`), fullPage: false }).catch(() => {});
     return r;
   }
 
@@ -231,7 +234,7 @@ async function main() {
       await ligneExistante.click().catch((e) => { out.controle_ouverture_existante.clic_erreur = e.message; });
       const p = await wiederholtPruefen(async () => ({ ok: (await c.page.locator("#k2-detail").count()) > 0 }), { timeoutMs: 10000, taktMs: 300 });
       out.controle_ouverture_existante.ouvert = p.ok;
-      await c.page.screenshot({ path: join(dir, "CONTROLE-kasten-existant.png"), fullPage: true }).catch(() => {});
+      await c.page.locator("#k2-detail").screenshot({ path: join(dir, "CONTROLE-kasten-existant.png") }).catch(() => {});
       // On referme (clic sur fermer) pour repartir d'un etat propre.
       if (p.ok) await c.page.locator("#k2-detail .k2-close").first().click().catch(() => {});
       await c.page.waitForTimeout(500);

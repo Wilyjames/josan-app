@@ -80,7 +80,7 @@ async function creerUnChantier(page, site, dIndex, dir) {
   r.kasten_ouvert = posee.ok;
   if (!posee.ok) {
     r.erreur = "le Kasten ouvert (#k2-detail) ne s'est pas pose apres le clic (playwright ET natif)";
-    await page.screenshot({ path: join(dir, `ECHEC-${site.id}-j${dIndex}-apres-clic.png`), fullPage: true }).catch(() => {});
+    await page.locator("#k2-detail").screenshot({ path: join(dir, `ECHEC-${site.id}-j${dIndex}-apres-clic.png`) }).catch(() => {});
     return r;
   }
 

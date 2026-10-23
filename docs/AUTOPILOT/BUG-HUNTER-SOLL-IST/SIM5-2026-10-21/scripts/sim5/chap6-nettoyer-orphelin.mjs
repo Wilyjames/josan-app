@@ -24,7 +24,7 @@ async function main() {
     if (out.nb_lignes_vides !== 1) {
       out.refus = `attendu exactement 1 ligne "(ohne Namen)", trouve ${out.nb_lignes_vides} — rien supprime par prudence`;
     } else {
-      await c.page.screenshot({ path: join(dir, "avant-suppression.png"), fullPage: true }).catch(() => {});
+      await c.page.locator("#k2-detail").screenshot({ path: join(dir, "avant-suppression.png") }).catch(() => {});
       await lignesVides.first().click();
       const ouvert = await wiederholtPruefen(async () => ({ ok: (await c.page.locator("#k2-detail").count()) > 0 }), { timeoutMs: 10000, taktMs: 300 });
       out.kasten_ouvert = ouvert.ok;
@@ -48,7 +48,7 @@ async function main() {
           if (await confirme.count()) await confirme.first().click({ timeout: 8000 }).catch((e) => { out.confirm_erreur = e.message; });
           await c.page.waitForTimeout(1500);
           out.k2detail_apres = await c.page.locator("#k2-detail").count();
-          await c.page.screenshot({ path: join(dir, "apres-suppression.png"), fullPage: true }).catch(() => {});
+          await c.page.screenshot({ path: join(dir, "apres-suppression.png"), fullPage: false }).catch(() => {});
         }
       }
     }
