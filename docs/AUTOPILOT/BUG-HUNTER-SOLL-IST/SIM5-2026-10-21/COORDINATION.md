@@ -4588,3 +4588,69 @@ restauration et vérification. Preuves :
 captures scopées (ligne unique, aucune liste).
 
 **S1-bureau : créneau rendu — mais avec une alerte urgente jointe, à lire avant de continuer le relais.**
+
+---
+
+**Essai cloud (korrektur-perf) — lecture ADVERSE de la serrure Schulung, suite au premier passage (commit `436921e4c`).**
+
+Consigne du coordinateur : la principale affirme que la serrure est déjà
+construite (`darfEingeplantWerden`, `SPERRE.SCHULUNG`,
+`src/modules/einsatzsteuerung/logic.js:501-504`). Chercher un chemin de
+lib qui PLACE une personne SANS passer par cette porte, dans
+`planungsVorschlaege.js`, `planungsAssistent.js`, `ketten/repository.js`,
+`koordination/logic.js`.
+
+Cette fois je ne me suis pas arrêté à « la fonction est appelée dans le
+fichier » — j'ai remonté, pour chaque fichier, jusqu'au point d'écriture
+réel et vérifié que son résultat est bien RESPECTÉ, pas seulement calculé :
+
+- **`planungsVorschlaege.js`** : l'appel (ligne 105) est dans un
+  utilitaire non exporté, `tuerFragen(ctx, name, datum, funktion)`.
+  `vorschlaege()` (seule fonction qui construit des propositions) l'appelle
+  à deux endroits (lignes 264 et 397, candidat individuel et Stammteam) ;
+  dans les deux cas `tuer.gruende` est injecté dans la proposition rendue
+  à l'écran — rien n'écrit la planification elle-même ici (c'est une
+  proposition pour validation humaine). `vorschlagUebernommen` (export)
+  ne fait que journaliser (`logEreignis`), elle ne place personne.
+
+- **`planungsAssistent.js`** : `tuerLage()` (ligne 468) est la SEULE
+  fonction du fichier qui appelle `darfEingeplantWerden` (ligne 510).
+  `freieKandidaten` et `kandidatenBefund` (les deux fonctions exportées
+  qui filtrent des candidats) appellent `tuerLage` elles-mêmes (lignes
+  581, 594) — aucun chemin de filtrage ne la contourne.
+
+- **`ketten/repository.js`** : `lageLesen()` (ligne 236) appelle la porte
+  (ligne 284, via import dynamique) ou l'injection `darfEingeplant`
+  (ligne 270, pattern d'injection pour les tests — jamais utilisé en
+  production puisque c'est `tuerKontext` qui est transmis par l'écran) et
+  range le résultat dans `vorbedingungen.ersatz_planbar`. Remonté plus
+  loin : `schrittAusfuehren()` (méthode d'écriture réelle, ligne 789)
+  appelle `lageLesen` (ligne 809) PUIS `schrittAusfuehrbar()`
+  (`kette.js:428`) qui refuse l'étape (`vorbedingung_offen`) si
+  `ersatz_planbar` n'est pas strictement `true` — et l'exécuteur réel
+  (`AUSFUEHRER[code]`, soit `fuehrePlanErsatz`, ligne 849) n'est atteint
+  qu'APRÈS ce refus vérifié négatif (ligne 848). Aucun autre appelant de
+  `fuehrePlanErsatz` dans le fichier : c'est le seul chemin d'écriture, et
+  il est bien derrière la porte.
+
+- **`koordination/logic.js`** (2041 lignes) : confirmé à nouveau — zéro
+  fonction de placement/affectation. Les deux « nicht planbar » du
+  fichier affichent un compte Verwaltung (conformité documentaire) sans
+  rapport avec la Schulung. Pas un chemin ignoré : un chemin qui n'existe
+  pas dans ce fichier.
+
+**Verdict : 0 chemin ne l'ignore.** Les 4 zones nommées (Vorschlag,
+Assistent, ketten, koordination) passent toutes par
+`darfEingeplantWerden`, et dans les trois où un geste réel existe
+(Vorschlag, Assistent, ketten) le résultat de la porte est bien
+RESPECTÉ au point d'écriture — pas seulement calculé puis ignoré. Je n'ai
+rien trouvé qui contredise l'affirmation de la principale, même sous
+lecture adverse.
+
+« Essai cloud : Schulung dans la lib — 0 chemin l'ignore (lecture adverse confirmée) »
+
+(tentative `send_message` vers le coordinateur : échec identique aux
+précédentes, `elevated_session_untrusted_device`, non retentée — trace
+ici.)
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
