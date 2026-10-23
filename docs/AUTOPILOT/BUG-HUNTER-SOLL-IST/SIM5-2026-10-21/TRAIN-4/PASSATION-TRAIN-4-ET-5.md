@@ -1,5 +1,9 @@
 # TRAIN 4 et TRAIN 5 — passation du coordinateur cloud (23.10, ~07 h 15 UTC)
 
+> **LE TRAIN 3 EST EN PRODUCTION depuis 07:05 UTC** (production josan-app version `3ade9fb6-a965-46f9-a697-c87f8b4de0b8`, staging `41c96392-…`, 7/7 migrations, notify, sondes vertes ; journal `b7c639e16`). La section « Train 3 » plus bas ne retient plus rien : ses preuves d'écran restantes vont au train 5 si elles trouvent un défaut.
+> **La coordination principale pose ; le coordinateur ne pose jamais.**
+> **Sessions cloud archivées le 23.10 (~07:15 UTC) sur ordre de Wilfrid** : toutes sauf QM+Checkliste (37 commits locaux non poussés sur `sim5/kap-21-qm` — à pousser depuis cette session avant tout) ; tout leur travail poussé est sur leurs branches `sim5/*`. Le train 4 a UN rouge de banc connu à corriger avant sa suite : `kontrollen.test.js` ① et ⑦ (fichiers de jour qui citent `planung.js:627`, décalé par les +72 lignes de `9d0963d99`) — relancer l'outil (Gate Sweep puis `kontrollen.mjs` au point fixe), pas la main.
+
 Wilfrid passe sur un autre compte (usage à 97 %). Ce fichier dit où en est le train 4, ce qui part au train 5, et l'état des preuves d'écran du train 3.
 
 ## Train 4 — branche `sim5/train-4-compo`, tête `1997ef73f`
