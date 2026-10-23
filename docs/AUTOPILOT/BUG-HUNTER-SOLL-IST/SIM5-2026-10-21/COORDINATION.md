@@ -5840,3 +5840,47 @@ simplement AUCUNE case où poser le geste.
 Schicht possible le 23.10.2026 sur un chantier existant de KW43 (Mo/
 Di/Mi seulement) ; rien inventé ; décision d'ouvrir un jour laissée à
 la coordination.**
+
+## 23.10, 07 h 20 UTC (réel) — Unterkunft : script A15 aligné sur lot B — demande "8 profils" déclinée, routée
+
+Lu en entier avant d'agir, pas pris sur la seule annonce du relais :
+lot B (`sim5/integration-batch-b`, `9566e33a9`, "→ COORDINATEUR : lot B :
+relecture A15 — 3 trouvailles"), explicitement "lecture seule, rien
+touché" — confirmé par `git show --stat` : seul `ROUTAGE.jsonl` (+1) et
+un nouveau `fix/RELECTURE-O6-A15.md` (+115), zéro `src/`.
+
+**Trois trouvailles** (23/23 bancs d'O6 rejoués par lot B) :
+1. `i18n.coverage.test.js` 10/10 → 5 échecs/5 langues : titre/explication/
+   pastille "suchen" du panneau manquent dans les 5 dictionnaires (15
+   entrées, allemand seul présent).
+2. L'avis "freigegeben" au MA (`planFreigaben().hinweise`/`UK_FREIGABE_TYP`)
+   est calculé puis jeté — 0 Wächter l'émet, aucun écran, aucune cloche.
+3. Le panneau ne porte aucune garde de profil malgré `UK_SUCHE_LESER=
+   ["unterkunft"]` déclaré ; la vue "unterkunft" est tenue par HUIT
+   profils (vérifié par moi-même, grep `src/lib/roles.js` : `master`,
+   `chefin`, `teamleiter`, `einsatzleiter`, `unterkunft`,
+   `fahrgemeinschaft`, `verwaltung`, `qm`, ce dernier confirmé en lisant
+   sa ligne `allow[]` jusqu'au bout sur `sim5/integration-batch-b`).
+
+**Demande reçue : "à MESURER sur les 8 profils de la vue, pas supposer."
+Je la DÉCLINE telle quelle.** La ligne Unterkunft ne tient qu'UN SEUL
+compte assigné, `p-rolle-unterkunft@josan-test.invalid` ; la règle
+campagne ("n'ouvrir que ce compte, jamais un autre, même un instant")
+ne prévoit aucune exception pour une vérification, quelle qu'elle soit.
+Je ne peux donc confirmer ou infirmer le rendu sous les 7 autres profils.
+**Ce que j'ai fait à la place** : `chap12-a15-tache-manager.mjs` mesure
+toujours, et seulement, ce que `p-rolle-unterkunft` voit ; il porte
+désormais `out.portee_profil` (rappel explicite du mono-compte dans
+chaque preuve écrite) et `out.titre_attendu_en_allemand_meme_hors_de`
+(pour ne pas relire la trouvaille 1 comme une preuve nouvelle si le
+titre apparaît en allemand). Les trouvailles 1 et 2 restent hors de ce
+script, comme documenté depuis sa première version. **La vérification
+des 7 autres profils est à router vers les lignes qui tiennent ces
+comptes** — ou à une ligne mandatée expressément multi-comptes ; ce
+n'est pas un geste que la ligne Unterkunft peut poser elle-même.
+
+Vérifié par `node --check` uniquement — aucune exécution, aucune
+connexion.
+
+**Unterkunft : script A15 aligné a2d8db112.** Hors connexion, toujours
+en veille jusqu'à la pose du train 3 (S058) ou du train 4 (A15).
