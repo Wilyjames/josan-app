@@ -357,3 +357,56 @@ Je ne l'aurais pas trouvé en relisant mon banc : seule la sonde le dit.
 
 `vertragWiederOeffnen` (l.1412) a la **même forme** (`beendetVorherBis` posé par
 `beenden` l.1453) et attend son propre rouge.
+
+---
+
+# PORTE ⑥ — `unterkunftVertragRepository.wiederOeffnen` : le retour du bail
+
+**O6 · 23.10.2026, 06 h 40.** Sixième porte, et **la dernière de la famille des
+trois retours**. `numstat 1 1`.
+
+## Sa promesse, et la moitié qu'elle en tenait
+
+Son en-tête écrit : « verrou du mois du terme effacé — **le loyer d'un mois clos
+ne se rallume pas en silence** ». La promesse est juste ; la porte ne la tenait
+qu'à moitié. Elle demandait **un** mois (l.1412), celui du terme effacé. Or **le
+terme fait autorité sur le montant depuis le n°253** (`monatsKostenAm`) : rendre
+son terme à un contrat **rallume son loyer dans chaque mois qu'il recouvre**.
+
+## La leçon de la porte ⑤, appliquée AVANT d'écrire le correctif
+
+À la porte ⑤, la sonde m'avait appris qu'un demi-correctif « jusqu'à maintenant »
+n'est pas moins strict mais **trop** strict, et qu'un mois demandé en trop est une
+faute à part entière. Cette fois la clause de l'autre bord (③ : terme reposé au
+20.08, **septembre clos**, le retour doit **passer**) est écrite **d'emblée** —
+elle est verte avant comme après le correctif, et c'est exactement son rôle.
+
+## Les mesures
+
+* **Rouge d'abord** : 3 rouges / 4 verts. La clause ② chiffre le dégât : avant le
+  correctif, `status` passe à `"Aktiv"` **à travers un août clos**.
+* **Vert après** : **7/7**.
+* **Deux sondes, chacune avec son assertion d'applicabilité** :
+  * **A** — le terme reposé retiré : **③ seule** rougit (le sur-appel) ;
+  * **B** — l'étendue retirée : **①②④** rougissent, les quatre autres restent
+    vertes.
+* **Voisinage** : module entier — **89 fichiers / 1 166 clauses / 0 rouge** ; les
+  **6 bancs hors module** qui nomment le Vertrag ou un retour — **106 clauses / 0
+  rouge**.
+* **Gate Sweep** : `CLOSED MONTH gruen 1412` — la ligne **citée deux fois** porte
+  toujours le refus, à sa ligne —, `MISSING REASON 1411`, `STALE VERSION/CAS
+  1420`, `IDEMPOTENCE 1408`, `AUDIT 1421`, `GOOD ACTOR 1470` : inchangés.
+
+## LA FAMILLE DES RETOURS EST COMPLÈTE — et ce qui reste du lot
+
+Les trois portes de retour (`belegungWiederOeffnen` l.731, `zuordnungWiederOeffnen`
+l.1306, `vertragWiederOeffnen` l.1412) partagent **un seul calcul**,
+`wiederOeffnenMonate` : aucun second vocabulaire pour un seul fait. Avec les portes
+① `tagSetzen`, ② `belegungAendern` et ③ `freigeben`, **six portes sont posées**.
+
+**Les paiements** (l.597, 645, 1496, 1550, 1636/1637, 1662) portent un mois **en
+propre** — un seul appel y est juste, et `zahlungKorrigieren` demande déjà l'ancien
+et le nouveau. **Un sur-appel pré-existant reste nommé et non corrigé** : dans la
+branche du premier jour de `tagSetzen`, l'ancienne règle demande aussi le mois de
+l'ancien `bis` alors qu'une seule nuit s'en va. Le resserrer n'est pas « étendues »
+et toucherait à un vert existant.

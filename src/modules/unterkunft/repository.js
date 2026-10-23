@@ -1409,7 +1409,7 @@ const _vertraege = {
     if (!v) throw new Error("Vertrag nicht gefunden.");
     if ((v.status || "Aktiv") !== "Beendet") return v; // non-geste : aucune trace
     if (!clean(grund)) throw new Error("Grund der Wiedereröffnung ist Pflicht — ein Vertrag entscheidet über die Miete.");
-    await monatSperrePruefen(String(v.bis || "").slice(0, 7), "Vertrag wieder öffnen");
+    for (const m of wiederOeffnenMonate({ bis: v.bis, neuBis: v.beendetVorherBis })) await monatSperrePruefen(m, "Vertrag wieder öffnen"); // ÉTENDUES 23.10 : le terme fait autorité sur le montant (n°253), donc chaque mois recouvert se demande — et aucun au-delà
     const nv = { ...v, status: "Aktiv",
       bis: v.beendetVorherBis != null ? v.beendetVorherBis : "",
       wiederGeoeffnetVon: akteur || null, wiederGeoeffnetGrund: clean(grund),
