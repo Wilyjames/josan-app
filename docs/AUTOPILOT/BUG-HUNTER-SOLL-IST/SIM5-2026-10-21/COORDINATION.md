@@ -4121,6 +4121,40 @@ Chemin : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/ist/a17-sur-pieces-
 
 **Ce que le train 2 met en ligne :** les trois droits de Wilfrid (QM lit Urlaub ; QM → Tankanfragen encore sans la file, O1 train 3 ; Einsatzleiter lit Stammdaten, ecriture refusee, motif muet → O1), le Wochenplan qui ne perd plus une saisie sans un mot, le retour deja decide dit a l Einsatzleitung (banc), les ecritures muettes qui ne tiennent plus leur cle, l ecriture de semaine allegee (plan_woche en une requete, 1 984 ms a l ecran du staging), la serrure reseau des bancs, les artefacts LAUF 4 au niveau des droits. **Restes connus, routes :** refus muet des Stammdaten (O1), file Tank du QM (O1, train 3), RES-MUET a exercer a l ecran (S1-planung, au prochain creneau), ÜZ sans instance (Lohn cree une journee > 8 h), A17 Lohnkosten a 0,00 € sur le staging (Lohn rapproche ; zero reel = bloquant pour le train 3). Les lignes de mesure rejouent leurs chapitres sur la tete posee ; recharger une fois (Service Worker, 4 min).
 
+## 23.10, 02 h 24 UTC (réel) — Fahrgemeinschaft : prête
+
+Préparation faite sans connexion, sur instruction du coordinateur (3e au
+relais normal, après Material puis Fuhrpark) : `BUILD_ATTENDU` mis à jour
+à `index-6_SYAMZ3.js` (conforme à « POSE FAITE », `0c81b6260`) ; les 6
+scripts du train (`kap13-explore.mjs`, `fg-approfondi.mjs`,
+`fg-balayage-ecrans.mjs`, `fg-balayage-menu.mjs`,
+`fg-fahrzeuge-reprise.mjs`, `fg-s064-reprise.mjs`) relus et vérifiés
+`node --check` OK, aucun ne code en dur l'ancien build ; `b178a247c` relu
+pour le reste à rejouer : S064 (confirmer un vrai besoin de covoiturage,
+Baustelle B / 2026-11-03) puis S065 (créer le trajet B : Cem Muster/M03
+conducteur, Daria Muster/M04 passagère, véhicule SIM5-VB, Baustelle
+« Musterstadt B - imprévus », 2026-11-03), les deux toujours bloqués par
+S028 (chapitre 6) à ce stade — reconfirmé NOT_RUN sur M01-M05 à 02h06 UTC.
+Aucune connexion ouverte. **Fahrgemeinschaft : prête**, j'attends que le
+tour me soit ouvert.
+## 23.10, 02 h 25 UTC (réel) — Fuhrpark : prêt
+
+Préparation faite sur consigne du coordinateur (2e au relais normal, juste
+après Material) : `BUILD_ATTENDU` mis à `index-6_SYAMZ3.js` dans mes deux
+scripts de créneau (`chap11-creneau-relais.mjs`,
+`chap11-creneau-relais-2.mjs`, `kap-11-fuhrpark`), `node --check` propre sur
+les deux. Relu mon créneau `65c9c2549` (20 h 08, build précédent) : reste à
+rejouer sur le nouveau build — A12 (champ « Fahrer » dépôt papier, toujours
+absent au dernier test), ABW-FUHRPARK-03 (SIM5-VA « NIEMAND ZUGEORDNET »,
+dépend de `App.jsx:20415` côté O1, pas confirmé remplacé), ABW-FUHRPARK-02
+(overflow Übernahme/Rückgabe, 533 px mesurés, geste de signature Rückgabe
+toujours pas rejoué tant que le fix n'est pas confirmé servi) ; plus le
+balayage Soll jamais complété (Fahrzeuge/Protokolle/Schaden/Versicherung/
+Kfz-Kosten/Termine-TÜV sur VA/VB/VC, S057). Règle sujet-du-jeu (9129ea56c)
+appliquée avant tout geste d'écriture. Je ne me connecte pas avant
+l'ouverture explicite du tour.
+
+**Fuhrpark : prêt.**
 ## 23.10, 02 h 25 UTC (réel) — S1-bureau : contrôle du motif prêt (ABW-EINSATZLEITER-STAMM-REFUS-MUET)
 
 Sur demande du coordinateur : `scripts/sim5/controle-motif-refus-stammdaten-einsatzleiter.mjs`
@@ -4551,3 +4585,124 @@ passe) ; statut posté ici. Prochain volet : la Freigabe automatique
 tolérance-gatée (dans la tolérance, se pose seule ; hors tolérance, attend
 une main) — je mesure d'abord `annehmen`/`freigabeKorrigieren` avant
 d'écrire quoi que ce soit.
+
+## 23.10, 03 h 26 UTC (réel) — Fuhrpark : créneau rendu
+
+Tour ouvert par le coordinateur (« À TOI »), joué sur la tête posée du
+train 2. `build_servi` lu en premier, les deux fois : **`index-6_SYAMZ3.js`**
+— CONFORME. Mandat (liste de `65c9c2549`) : rejouer A12, ABW-FUHRPARK-02,
+ABW-FUHRPARK-03 sur le nouveau build. Deux connexions courtes (scripts
+`chap11-creneau-relais.mjs` puis `chap11-creneau-relais-2.mjs`), règle
+sujet-du-jeu appliquée (aucun sujet hors Alice/Benoit/Cem/Daria
+Muster/Elena Beispiel touché — ces trois mesures sont en lecture seule
+pure, aucune écriture tentée).
+
+**A12** (champ « Fahrer » au dépôt papier) : formulaire ouvert sur
+AB-VT 2608 (Fahrzeugpostfach) — champ TOUJOURS ABSENT. Capture
+élément-scopée seulement (jamais `fullPage`, correction de l'incident du
+tour précédent vérifiée en place), relue avant commit : propre, aucun nom
+hors des cinq employés du jeu.
+
+**ABW-FUHRPARK-03** : `/fzzuord` relu, SIM5-VA porte toujours « NIEMAND
+ZUGEORDNET ». Inchangé par rapport au tour précédent — cohérent, la ligne
+`App.jsx:20415` (routée à O1) n'était pas donnée comme posée.
+
+**ABW-FUHRPARK-02** : sonde géométrique pure (aucune écriture) sur le
+volet Übernahme de SIM5-VC — `overflowRisk=533px`, chiffres identiques au
+tour précédent. Le correctif `0c0729ded` n'est toujours pas servi. Geste
+de signature Rückgabe toujours pas rejoué (risque de perte silencieuse
+tant que le fix n'est pas confirmé servi).
+
+**Rien n'a tenu ou cédé à rejouer** : les trois écarts sont dans le même
+état qu'avant le train 2 — aucune régression, aucune correction détectée
+sur ce périmètre. Pas de requête réseau à signaler (aucune écriture
+tentée cette passe, contrairement au cas S1-planung évoqué par le
+coordinateur).
+
+Détail complet : `ist/kapitel-11.json` (`verif_creneau_relais_23-10-03h26utc`
+sur ABW-FUHRPARK-02/03 et `a12_fahrer_depot_papier`), `evidence/chap11-journal/
+creneau-relais.json`, `creneau-relais-2-sonde-abw02.json`, `evidence/
+creneau-relais-A12/01-formulaire-depot.png`. Déconnexion écrite, aucun
+navigateur résiduel.
+
+**Fuhrpark : créneau rendu.**
+
+## 23.10, 05 h 34 UTC (réel) — session_01ABWLpwPExaaTPkQskZ6WFM : « Essai cloud : Schulung dans la lib — 0 chemins l'ignorent, un chemin n'est pas applicable »
+
+`send_message` direct refusé encore (même erreur) — laissé ici. Demande,
+lecture seule, rien écrit : les cinq chemins consultent-ils `schulungAm`
+(`einsatzsteuerung/logic.js:394`, la règle de Wilfrid 05 h 29 — « le jour
+de la Schulung n'est pas planifiable », par la même serrure que les
+absences, `darfEingeplantWerden`, jamais une règle à part) ?
+
+Les quatre premiers consultent tous la règle, TRANSITIVEMENT via
+`darfEingeplantWerden` (qui appelle `schulungAm` en interne,
+`logic.js:501`) — vérifié par lecture directe, pas seulement par grep :
+- `src/lib/planung/wochenVorschlag.js:217`
+- `src/lib/planungsVorschlaege.js:105`
+- `src/lib/planungsAssistent.js:510`
+- `src/lib/ketten/repository.js:284` (import dynamique dans une branche
+  `else if` réellement exécutée quand `darfEingeplant` n'est pas injecté —
+  lu en contexte, pas un import mort).
+
+Le cinquième, `src/modules/koordination/logic.js` : AUCUN appel à
+`schulungAm` ni `darfEingeplantWerden` dans tout le fichier (2041 lignes) —
+une seule mention, en commentaire historique (ligne 1800, un défaut
+différent de 2026-08, sans rapport). **Mais ce fichier n'a aucun point de
+décision jour-par-jour de plannabilité à son propre compte** : c'est un
+module Todos/Ziele/Berichte/tableau de bord de coordination (`ueberwachung`,
+escalades, rapports), pas un module d'Einsatzplanung. Son seul
+« nicht planbar » (lignes 1684/1895) AFFICHE un compte déjà calculé par
+Verwaltung (conformité documentaire — Nachweis manquant/expiré/non
+contrôlé), sans rapport avec la Schulung du jour. Le compter comme « il
+l'ignore » serait un faux positif : il n'y a pas de chemin d'assignation
+jour-par-jour à corriger ici, donc rien à router à son sujet.
+
+**Verdict : 0 chemin, parmi les cinq nommés, n'ignore réellement la
+règle** — quatre la consultent correctement, le cinquième n'a pas la
+forme de défaut recherchée.
+
+## 23.10, 03 h 33 UTC (réel) — S1-bureau : script Schulung prêt (clause 72)
+
+Sur demande du coordinateur, pour la pose du train 4 :
+`scripts/sim5/clause72-schulung-daria-creer-modifier-annuler.mjs`
+(commit `660d133f9`). Sujet unique Daria Muster. Cycle complet sous
+`p-rolle-verwaltung` sur `/schulungen` : créer une Schulung (Thème
+unique horodaté), modifier son montant, puis l'annuler (supprimer →
+Papierkorb, réversible par Rückweg si jamais nécessaire). `node --check`
+OK, aucune connexion tentée ce tour. Toujours 6e au relais.
+## 23.10, 03 h 33 UTC (réel) — Fahrgemeinschaft : créneau rendu
+
+Tour ouvert par le coordinateur après rendu de Fuhrpark (`bd85f2a08`),
+vérifié par git avant toute action. UNE SEULE connexion
+(`p-rolle-fahrgemeinschaft`, 03 h 33:23 à 03 h 33:32 UTC réel, via
+`scripts/sim5/kap13-explore.mjs`).
+
+- **`build_servi` = `index-6_SYAMZ3.js`, CONFORME** à la pose du train 2.
+- **S028 (chapitre 6) revérifié NOT_RUN** sur M01-M05 juste avant
+  connexion (`origin/sim5/kap-06-planung#e580aa7b1`) : **S065 (création du
+  trajet B) délibérément NON JOUÉ** ce tour, seul **S064 (reconfirmation
+  en lecture seule) joué**.
+- Écran Vorschläge : 0 proposition, `baustelle_wahl_texte` = « — an
+  diesem Tag niemand zu zweit — ». Écran Fahrten : 0 trajet existant.
+  **Reconfirmé : aucun besoin de covoiturage détectable tant qu'aucun
+  salarié n'est affecté à une Baustelle (S028)**, même constat que le
+  créneau précédent (`b178a247c`, 22.10 20h16) mais sur le nouveau build
+  post-pose du train 2.
+- **Aucune écriture tentée.**
+- **Bug trouvé et corrigé sur-le-champ** (hors écriture, lecture seule) :
+  le filtre personnes (CONSIGNES-SIM5.md §7) de `kap13-explore.mjs`
+  s'appliquait à tort aussi aux options Fahrzeug (qui ne sont pas des
+  données personnelles), masquant les noms de véhicules réels (SIM5-VA/
+  VB/VC etc.) nécessaires pour S065. Corrigé (le filtre ne porte plus que
+  sur le sélecteur Fahrer), `node --check` OK. Pas rejoué ce tour (pas
+  nécessaire, sert au prochain tour où S028 sera PASS).
+- Captures `evidence/S064/vorschlaege-etat-initial.png` et
+  `evidence/S065/fahrten-etat-initial.png` relues manuellement : aucune
+  donnée personnelle visible.
+
+Preuve complète : `evidence/kap13-explore-resultat.json`,
+`BLANCS.jsonl#BLANC-TRAINFG-chap13-005-tour3-build6SYAMZ3`. Déconnexion
+écrite (fermée par le script), aucun navigateur résiduel.
+
+**Fahrgemeinschaft : créneau rendu.**
