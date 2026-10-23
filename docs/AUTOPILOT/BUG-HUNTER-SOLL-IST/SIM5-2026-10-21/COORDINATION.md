@@ -4462,3 +4462,39 @@ creneau-relais-A12/01-formulaire-depot.png`. Déconnexion écrite, aucun
 navigateur résiduel.
 
 **Fuhrpark : créneau rendu.**
+
+## 23.10, 03 h 33 UTC (réel) — Fahrgemeinschaft : créneau rendu
+
+Tour ouvert par le coordinateur après rendu de Fuhrpark (`bd85f2a08`),
+vérifié par git avant toute action. UNE SEULE connexion
+(`p-rolle-fahrgemeinschaft`, 03 h 33:23 à 03 h 33:32 UTC réel, via
+`scripts/sim5/kap13-explore.mjs`).
+
+- **`build_servi` = `index-6_SYAMZ3.js`, CONFORME** à la pose du train 2.
+- **S028 (chapitre 6) revérifié NOT_RUN** sur M01-M05 juste avant
+  connexion (`origin/sim5/kap-06-planung#e580aa7b1`) : **S065 (création du
+  trajet B) délibérément NON JOUÉ** ce tour, seul **S064 (reconfirmation
+  en lecture seule) joué**.
+- Écran Vorschläge : 0 proposition, `baustelle_wahl_texte` = « — an
+  diesem Tag niemand zu zweit — ». Écran Fahrten : 0 trajet existant.
+  **Reconfirmé : aucun besoin de covoiturage détectable tant qu'aucun
+  salarié n'est affecté à une Baustelle (S028)**, même constat que le
+  créneau précédent (`b178a247c`, 22.10 20h16) mais sur le nouveau build
+  post-pose du train 2.
+- **Aucune écriture tentée.**
+- **Bug trouvé et corrigé sur-le-champ** (hors écriture, lecture seule) :
+  le filtre personnes (CONSIGNES-SIM5.md §7) de `kap13-explore.mjs`
+  s'appliquait à tort aussi aux options Fahrzeug (qui ne sont pas des
+  données personnelles), masquant les noms de véhicules réels (SIM5-VA/
+  VB/VC etc.) nécessaires pour S065. Corrigé (le filtre ne porte plus que
+  sur le sélecteur Fahrer), `node --check` OK. Pas rejoué ce tour (pas
+  nécessaire, sert au prochain tour où S028 sera PASS).
+- Captures `evidence/S064/vorschlaege-etat-initial.png` et
+  `evidence/S065/fahrten-etat-initial.png` relues manuellement : aucune
+  donnée personnelle visible.
+
+Preuve complète : `evidence/kap13-explore-resultat.json`,
+`BLANCS.jsonl#BLANC-TRAINFG-chap13-005-tour3-build6SYAMZ3`. Déconnexion
+écrite (fermée par le script), aucun navigateur résiduel.
+
+**Fahrgemeinschaft : créneau rendu.**
