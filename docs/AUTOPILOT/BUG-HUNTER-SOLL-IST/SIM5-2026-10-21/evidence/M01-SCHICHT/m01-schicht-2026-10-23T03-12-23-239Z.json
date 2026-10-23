@@ -1,0 +1,485 @@
+{
+  "quand_debut": "2026-10-23T03:11:06.194Z",
+  "nom": "Alice Muster",
+  "heures_voulues": "08:00-16:30",
+  "build_servi": "index-6_SYAMZ3.js",
+  "cartographie_avant": [
+    {
+      "i": 0,
+      "nom": "Musterstadt A - déroulement nominal",
+      "site": "A",
+      "bi": 0,
+      "jours": [
+        "Mo"
+      ],
+      "uhrzeit": "08:00-16:30",
+      "nPersonnes": 2,
+      "funktions": [
+        {
+          "zeile": "0",
+          "valeur": "150 SA"
+        },
+        {
+          "zeile": "1",
+          "valeur": "100 SI"
+        }
+      ],
+      "gemeldets": [
+        {
+          "zeile": "0",
+          "valeur": ""
+        },
+        {
+          "zeile": "1",
+          "valeur": ""
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "nom": "Musterstadt A - déroulement nominal",
+      "site": "A",
+      "bi": 1,
+      "jours": [
+        "Di"
+      ],
+      "uhrzeit": "08:00-16:30",
+      "nPersonnes": 2,
+      "funktions": [
+        {
+          "zeile": "0",
+          "valeur": "150 SA"
+        },
+        {
+          "zeile": "1",
+          "valeur": "100 SI"
+        }
+      ],
+      "gemeldets": [
+        {
+          "zeile": "0",
+          "valeur": ""
+        },
+        {
+          "zeile": "1",
+          "valeur": ""
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "nom": "Musterstadt A - déroulement nominal",
+      "site": "A",
+      "bi": 2,
+      "jours": [
+        "Mi"
+      ],
+      "uhrzeit": "08:00-16:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 3,
+      "nom": "Musterstadt A - déroulement nominal",
+      "site": "A",
+      "bi": 3,
+      "jours": [
+        "Do"
+      ],
+      "uhrzeit": "08:00-16:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 4,
+      "nom": "Musterstadt A - déroulement nominal",
+      "site": "A",
+      "bi": 4,
+      "jours": [
+        "Fr"
+      ],
+      "uhrzeit": "08:00-16:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 5,
+      "nom": "Musterstadt B - imprévus",
+      "site": "B",
+      "bi": 5,
+      "jours": [
+        "Mo"
+      ],
+      "uhrzeit": "08:00-16:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 6,
+      "nom": "Musterstadt B - imprévus",
+      "site": "B",
+      "bi": 6,
+      "jours": [
+        "Di"
+      ],
+      "uhrzeit": "08:00-16:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 7,
+      "nom": "Musterstadt B - imprévus",
+      "site": "B",
+      "bi": 7,
+      "jours": [
+        "Mi"
+      ],
+      "uhrzeit": "",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 8,
+      "nom": "Musterstadt B - imprévus",
+      "site": "B",
+      "bi": 8,
+      "jours": [
+        "Do"
+      ],
+      "uhrzeit": "08:00-16:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 9,
+      "nom": "Musterstadt B - imprévus",
+      "site": "B",
+      "bi": 9,
+      "jours": [
+        "Fr"
+      ],
+      "uhrzeit": "",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 10,
+      "nom": "Musterstadt C - évolution de commande",
+      "site": "C",
+      "bi": 10,
+      "jours": [
+        "Mo"
+      ],
+      "uhrzeit": "08:00-16:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 11,
+      "nom": "Musterstadt C - évolution de commande",
+      "site": "C",
+      "bi": 11,
+      "jours": [
+        "Di"
+      ],
+      "uhrzeit": "08:00-16:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 12,
+      "nom": "Musterstadt C - évolution de commande",
+      "site": "C",
+      "bi": 12,
+      "jours": [
+        "Mi"
+      ],
+      "uhrzeit": "08:00-16:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 13,
+      "nom": "Musterstadt C - évolution de commande",
+      "site": "C",
+      "bi": 13,
+      "jours": [
+        "Do"
+      ],
+      "uhrzeit": "",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 14,
+      "nom": "Musterstadt C - évolution de commande",
+      "site": "C",
+      "bi": 14,
+      "jours": [
+        "Fr"
+      ],
+      "uhrzeit": "",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 16,
+      "nom": "Musterstadt D - essai reseau",
+      "site": "D",
+      "bi": 16,
+      "jours": [
+        "Di"
+      ],
+      "uhrzeit": "07:00-15:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 18,
+      "nom": "Musterstadt D - essai reseau",
+      "site": "D",
+      "bi": 18,
+      "jours": [
+        "Mo"
+      ],
+      "uhrzeit": "07:00-15:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 19,
+      "nom": "Musterstadt D - essai reseau",
+      "site": "D",
+      "bi": 19,
+      "jours": [
+        "Mi"
+      ],
+      "uhrzeit": "07:00-15:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 21,
+      "nom": "Musterstadt D - essai reseau",
+      "site": "D",
+      "bi": 21,
+      "jours": [
+        "Fr"
+      ],
+      "uhrzeit": "07:00-15:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 23,
+      "nom": "Musterstadt D - essai reseau",
+      "site": "D",
+      "bi": 23,
+      "jours": [
+        "Do"
+      ],
+      "uhrzeit": "07:00-15:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 24,
+      "nom": "Musterstadt E - essai materiel",
+      "site": "E",
+      "bi": 24,
+      "jours": [
+        "Mo"
+      ],
+      "uhrzeit": "09:00-17:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 25,
+      "nom": "Musterstadt E - essai materiel",
+      "site": "E",
+      "bi": 25,
+      "jours": [
+        "Di"
+      ],
+      "uhrzeit": "09:00-17:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 27,
+      "nom": "Musterstadt E - essai materiel",
+      "site": "E",
+      "bi": 27,
+      "jours": [
+        "Fr"
+      ],
+      "uhrzeit": "09:00-17:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 28,
+      "nom": "Musterstadt E - essai materiel",
+      "site": "E",
+      "bi": 28,
+      "jours": [
+        "Mi"
+      ],
+      "uhrzeit": "09:00-17:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 29,
+      "nom": "Musterstadt E - essai materiel",
+      "site": "E",
+      "bi": 29,
+      "jours": [
+        "Do"
+      ],
+      "uhrzeit": "09:00-17:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 30,
+      "nom": "Musterstadt F - essai qm",
+      "site": "F",
+      "bi": 30,
+      "jours": [
+        "Di"
+      ],
+      "uhrzeit": "06:30-15:00",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 31,
+      "nom": "Musterstadt F - essai qm",
+      "site": "F",
+      "bi": 31,
+      "jours": [
+        "Do"
+      ],
+      "uhrzeit": "06:30-15:00",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 32,
+      "nom": "Musterstadt G - essai fuhrpark",
+      "site": "G",
+      "bi": 32,
+      "jours": [
+        "Mo"
+      ],
+      "uhrzeit": "10:00-18:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 33,
+      "nom": "Musterstadt G - essai fuhrpark",
+      "site": "G",
+      "bi": 33,
+      "jours": [
+        "Mi"
+      ],
+      "uhrzeit": "10:00-18:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 34,
+      "nom": "Musterstadt G - essai fuhrpark",
+      "site": "G",
+      "bi": 34,
+      "jours": [
+        "Do"
+      ],
+      "uhrzeit": "10:00-18:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 35,
+      "nom": "Musterstadt G - essai fuhrpark",
+      "site": "G",
+      "bi": 35,
+      "jours": [
+        "Di"
+      ],
+      "uhrzeit": "10:00-18:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 36,
+      "nom": "Musterstadt G - essai fuhrpark",
+      "site": "G",
+      "bi": 36,
+      "jours": [
+        "Do"
+      ],
+      "uhrzeit": "10:00-18:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    },
+    {
+      "i": 37,
+      "nom": "Musterstadt G - essai fuhrpark",
+      "site": "G",
+      "bi": 37,
+      "jours": [
+        "Fr"
+      ],
+      "uhrzeit": "10:00-18:30",
+      "nPersonnes": 0,
+      "funktions": [],
+      "gemeldets": []
+    }
+  ],
+  "creneau_choisi": {
+    "i": 0,
+    "nom": "Musterstadt A - déroulement nominal",
+    "bi": 0,
+    "jours": [
+      "Mo"
+    ],
+    "uhrzeit_avant": "08:00-16:30",
+    "methode": "uhrzeit_deja_bonne"
+  },
+  "erreur_fatale": "locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#k2-detail [data-anker=\"k2-funktion\"][data-kasten=\"0\"][data-zeile=\"2\"]').first() to be visible\u001b[22m\n",
+  "pile": "locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#k2-detail [data-anker=\"k2-funktion\"][data-kasten=\"0\"][data-zeile=\"2\"]').first() to be visible\u001b[22m\n\n    at fonctionChoisir (/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/sim5/_m01-planifier-schicht-tmp.mjs:71:13)\n    at main (/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/sim5/_m01-planifier-schicht-tmp.mjs:171:24)"
+}
