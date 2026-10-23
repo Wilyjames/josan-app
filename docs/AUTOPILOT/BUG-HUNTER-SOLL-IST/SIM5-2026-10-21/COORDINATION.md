@@ -5229,3 +5229,738 @@ cherché, en attente de la permission humaine ou d'une session dont le
 harnais l'autorise.
 
 Retour en veille (git fetch + send_later), sans connexion.
+## 23.10, 02h03 UTC — S1-planung : (c) RES-MUET non exerce
+
+Verifie dans le meme creneau, sous p-rolle-einsatzleiter, ecran /unbest
+(KW45, build_servi index-6_SYAMZ3.js) : **0 Ruckmeldung en attente**
+(0 ligne `bestaetigung.rueckmeldung`). Aucun des 5 sujets du jeu
+(Alice/Benoit/Cem/Daria Muster, Elena Beispiel) n'a de retour a decider en
+ce moment -- coherent avec chapitre 6 (aucun MA encore nomme sur KW45,
+dokumentRegel toujours a `auch_fehlend`). **(c) non exerce** : rien a
+decider sans inventer un sujet/evenement, conforme a la regle "jamais de
+valeur inventee". Preuve :
+`evidence/MESURE-C-RES-MUET/mesure-c-res-muet-2026-10-23T02-03-17-794Z.json`.
+
+**S1-planung : (c) non exerce, (b)(e) deja rendus.**
+
+## 23.10, 02h24 UTC — S1-planung : RES-MUET pret (sans connexion)
+
+**1) Geste minimal qui creerait une Ruckmeldung** (lecture de code,
+`src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` l.564-656) :
+le bouton "💬 Rückmeldung erfassen" n'existe QUE sur une ligne de
+`ub.zeilen` ("WER HAT NICHT BESTÄTIGT", section 1, ecran /unbest, sous
+p-rolle-einsatzleiter/master, droit `bestaetigung`) -- et `ub.zeilen` ne
+contient QUE des MA deja EINGEPLANT (planifies) cette semaine. Geste
+complet : choisir Quelle (WhatsApp/Telefon/...), cliquer "Ganze Woche
+bestätigt" (ou sur une Schicht precise) -> cree une ligne dans la file de
+validation (`[data-anker="bestaetigung.rueckmeldung"]`, section 2) ->
+"Validieren & übernehmen" (`bestaetigung.rueck-validieren`) decide -> le
+mot doit se voir dans "Entschieden" (`bestaetigung.entschieden`) apres
+rechargement. **Mais aucun des 5 sujets du jeu n'est actuellement
+EINGEPLANT sur KW45** (chapitre 6/S028 toujours bloque par dokumentRegel)
+-- donc le geste minimal lui-meme depend du MEME verrou que tout le reste
+de la campagne, pas d'un detour evitable de mon cote.
+
+**2) Script du prochain creneau** : `_c-res-muet-decider-tmp.mjs`, verifie
+par `node --check` seul (jamais execute) -- SYNTAX_OK. Parametre
+`BUILD_ATTENDU` (env, train 3, laisse vide pour l'instant -- note seulement
+si different, pas bloquant). Logique : si un des 5 apparait desormais dans
+"WER HAT NICHT BESTÄTIGT" -> joue le geste complet (erfassen -> valider ->
+verifie "entschieden" apres reload) ; sinon -> constate et "(c) non
+exerce" a nouveau, sans rien inventer.
+
+**S1-planung : RES-MUET prêt.**
+
+## 23.10, 02h30 UTC — S1-planung : pas de nouvel ecart, voulu + meme cause deja tracee
+
+Ce n'est PAS un nouvel ecart a router. (1) **Voulu** : que "Rückmeldung
+erfassen" n'existe que pour un MA deja eingeplant est une regle metier
+correcte (UnbestaetigtBoard.jsx l.564 : `ub.zeilen` liste "wer hat nicht
+bestätigt" -- on ne peut pas transcrire la reponse d'un MA a une Schicht
+qu'il n'a pas) ; ce n'est pas un defaut d'ecran. (2) **Le blocage reel**
+(aucun des 5 n'est eingeplant) est DEJA trace sous `BLANC-S028-chap3-
+lien-001` (BLANCS.jsonl, S1-planung 22.10 13h25, source racine
+`BLANC-S1-chap3-005`, NamensWahl.jsx l.153-169, dokumentRegel) -- en
+rouvrir un deuxieme ferait doublon. RES-MUET se ferme donc exactement quand
+BLANC-S028-chap3-lien-001 se ferme (S028 rejoue avec succes). Rien de plus
+a router de mon cote.
+
+## 23.10, 02h45 UTC — S1-planung : Istzeiten octobre — BLOQUE_SANS_INVENTION, créneau rendu
+
+**Tâche reçue** : saisir les Istzeiten d'octobre des 5 sujets du jeu
+(Alice/Benoit/Cem/Daria Muster, Elena Beispiel), une entrée `{st:"ok",
+von, bis}` par Schicht au plan, + un jour exceptionnel 08:00-18:30 pour
+Alice Muster (M01). Spec lue : `origin/sim5/feature-istzeiten-zentral`
+492c6d7f6, `fix/FEATURE-ISTZEITEN-TRAIN-2.md`.
+
+**0) Droit vérifié avant connexion** (`src/lib/roles.js`,
+`SCHREIB_BEREICHE.zeitbefund.standard`) : `["master", "chefin",
+"einsatzleiter", "teamleiter", "lohn", "lnb"]` — mes deux comptes
+(p-rolle-einsatzleiter, p-rolle-master) ONT le droit. Pas de refus de
+droit à mesurer ; le chemin d'écran retenu est `/durchfuehrung` → onglet
+"Zeiterfassung" (`Zeiterfassung.jsx`), PAS le détour "viewAs" d'un MA
+(`maAnsichtSchreibrecht(viewAs)` renvoie toujours `darfSchreiben:false`
+sous viewAs, quel que soit le rôle — lu dans le code avant toute
+connexion, donc pas de tentative perdue sur ce chemin-là).
+
+**1) Exploration en lecture seule (connexion p-rolle-einsatzleiter,
+build_servi `index-6_SYAMZ3.js`)** : `/durchfuehrung` → onglet
+Zeiterfassung, puis chaque semaine disponible au sélecteur `.wp`,
+comptage des `[data-anker="ze-zeile"]` et recherche des 5 noms permis
+dans `.ze-person .ze-name` :
+
+| KW | dates | n_lignes_total | sujets du jeu trouvés |
+|---|---|---|---|
+| 37 | 07.09-13.09.26 | 0 | 0 |
+| 38 | 14.09-20.09.26 | 0 | 0 |
+| 39 | 21.09-27.09.26 | 60 | 0 |
+| 40 | 28.09-04.10.26 | 98 | 0 |
+| 41 | 05.10-11.10.26 | 50 | 0 |
+| 42 | 12.10-18.10.26 | 32 | 0 |
+| 43 | 19.10-25.10.26 | 27 | 0 |
+| 44 | — | — | **option absente du sélecteur** (liste réelle : KW 37,38,39,40,41,42,43,45,46,48,49 — KW44 n'existe pas) |
+| 45 | 02.11-08.11.26 | 0 | 0 |
+| 46 | 09.11-15.11.26 | 2 | 0 |
+
+**Aucune ligne, dans AUCUNE semaine disponible (octobre ou non), ne porte
+le nom d'un des 5 sujets du jeu.** Vérifié aussi côté code (pas
+seulement l'écran) : `zeilenAus()` (`src/modules/zeitbefund/
+zeiterfassung.js` l.185-236, branche feature) construit une ligne par
+enregistrement `zeitbefund` existant (`zb.id`, `zb.person.name`,
+`zb.ort.weekTag/bi/d`) — ces enregistrements sont créés quand une
+personne est nommée avec succès sur une Schicht/Kasten. Le filtre
+Personne (`ze-filter-person`, `werte.personen`) vient de la MÊME liste
+`alleZeilen` — donc pas un artefact de filtre par défaut (filtre `wahl`
+initialisé à `{baustelle:"", person:"", kanal:""}`, "Alle" partout).
+
+**Conclusion : aucun des 5 sujets du jeu n'a jamais été nommé avec succès
+sur une Schicht, en octobre ou ailleurs, sur ce staging** — donc aucun
+`zeitbefund` n'existe pour eux, donc aucune ligne Zeiterfassung à saisir.
+C'est la MÊME cause racine que le reste de la campagne
+(dokumentRegel/S028, `BLANC-S028-chap3-lien-001` / `BLANC-S1-chap3-005`,
+NamensWahl.jsx l.153-169) — pas un nouveau verrou, mais sa conséquence
+en aval : sans Schicht nommée, pas d'Istzeit à saisir, point final. Je
+n'invente aucune valeur (loi du 15.10) : **0 journée saisie pour les 5
+sujets**, ni pour la règle générale, ni pour le jour exceptionnel Alice
+Muster 08:00-18:30 (qui suppose elle-même "un jour où elle a une Schicht
+au plan" — ce jour n'existe pas encore).
+
+**`state:ist` avant/après** : avant = inexistant (aucun `zb.ist` car
+aucun `zb` du tout pour les 5 noms, dans aucune semaine) ; après =
+inchangé, aucune écriture tentée (rien à cliquer : aucune ligne
+`ze-ist-von`/`ze-ist-bis`/`ze-ist-speichern` n'existe pour ces 5
+personnes sur aucune semaine). Capture : `ze-filtre-cadre.png`, cadrée
+600×300 sur la zone de filtre seule — jamais la liste des personnes en
+plein écran.
+
+Preuves : `evidence/ISTZEITEN-EXPLORATION/exploration-2026-10-23T02-37-
+43-143Z.json` (KW40-44) et `exploration-2026-10-23T02-42-26-368Z.json`
+(KW37-39, 45-46).
+
+**Pas un nouvel écart à router** : même cause déjà tracée sous
+`BLANC-S028-chap3-lien-001`. Se résout exactement quand S028 rejoue avec
+succès (les 5 sujets deviennent nommables sur une Schicht) — Istzeiten
+pourra alors être rejoué au prochain créneau sur les jours qui
+apparaîtront.
+
+Déconnexion écrite (p-rolle-einsatzleiter, fin ~02h42 UTC).
+
+**S1-planung : créneau rendu — 0 journée saisie, BLOQUE_SANS_INVENTION
+(même cause que S028), preuves poussées. Lohn : rien à mesurer en A17
+sur mes saisies, puisqu'aucune saisie n'a eu lieu.**
+
+## 23.10, 02h58 UTC — S1-planung : Doppelbelegung prêt (script seul, jamais exécuté)
+
+**Tâche** : préparer la preuve de la garde `doppelteZeileInSchicht`
+(même sujet du jeu inscrit deux fois sur la même Schicht → refus avec
+motif à l'écran), à jouer APRÈS la pose du train 3. Pas de connexion ce
+pas : hors ligne, script seul.
+
+**Lecture de code** (`origin/sim5/train-3-compo`, `src/legacy/App.jsx`
+l.22426-22440) : `doppelteZeileInSchicht(week,bi,pi,d,wert,stammdaten)`
+compare, pour le même Kasten/jour, la personne effective (maId sinon
+`gleicherName`) de la ligne qu'on écrit contre TOUTES LES AUTRES lignes
+(`pi` différent) de ce jour — si elle y figure déjà, l'écriture du champ
+`gemeldet` (ou `abgerechnet`) est refusée : `{erlaubt:false, grund:
+tt(TAUSCH_REFUS_TEXT.doppelt)}`, et un toast `err` affiche le motif.
+Texte source (l.22415-22417) : `TAUSCH_REFUS_TEXT.doppelt` = « Dieser
+Kollege ist an diesem Tag bereits eingeplant » (traduit dans les six
+langues de la maison — le script capture le texte RÉEL affiché à
+l'écran, sans présupposer la langue).
+
+**Script** : `_doppelbelegung-tmp.mjs`, vérifié par `node --check` seul
+— SYNTAX_OK, imports (`aides.mjs`/`comptes.mjs`/`garde-reseau.mjs`)
+vérifiés présents. Réutilise le mécanisme déjà prouvé par
+`chap6-s028-equipes.mjs` (bouton `.btn-addp`, `k2-funktion`,
+NamensWahl `k2-gemeldet`/`k2-gemeldet-feld` par choix dans la liste).
+Cas retenu : Baustelle A / lundi / Alice Muster (150 SA) — le premier
+couple connu de ce staging.
+
+Logique : 1er geste = inscrire Alice Muster en pi=0 (une seule fois,
+normal). **Si ce premier geste échoue déjà** (S028/dokumentRegel encore
+non réparé par le train 3), le script s'arrête et note `NON_EXERCE` —
+on ne peut pas mesurer un doublon sur une personne qui n'est pas
+inscrite une première fois, rien n'est forcé. **Sinon**, 2e geste = même
+Kasten, même jour, NOUVELLE ligne pi=1, MÊME nom — capture les toasts
+`[data-testid="toast"]`, relit le Kasten directement puis après
+rechargement complet (pi=1.gemeldet doit rester différent du nom si le
+refus a tenu). Statut final : `EXERCE_REFUS_AVEC_MOTIF` (refus confirmé
++ motif visible), `EXERCE_REFUS_SANS_MOTIF_VISIBLE` (refus confirmé mais
+aucun toast capté — à router comme écart si ça arrive), ou
+`ECART_DOUBLON_NON_REFUSE` (le doublon est passé — écart réel à router
+immédiatement, garde cassée).
+
+Paramétré par `BUILD_ATTENDU` (env, laissé vide pour l'instant — note
+seulement si différent, pas bloquant).
+
+**S1-planung : Doppelbelegung prêt.** Je veille jusqu'à la pose du
+train 3.
+
+## 23.10, 02h57 UTC — S1-planung : note pour la suite (relance croisée, déjà traité + nouvelle condition)
+
+Relance reçue (02h54) croise mon rendu "Doppelbelegung prêt" déjà
+poussé en `ad1978bd3` (voir entrée 02h58 ci-dessus) — rien à refaire.
+
+**Nouvelle condition notée pour un futur créneau** : « Tu planifieras
+une Schicht à M01 si S1-ma n'en trouve aucune. » — autorisation
+conditionnelle, PAS encore à exercer maintenant (aucun créneau ouvert,
+aucune confirmation vue que S1-ma ait cherché et n'ait rien trouvé).
+Si/quand ce créneau s'ouvre : planifier une Schicht pour Alice Muster
+(M01) via le geste normal déjà prouvé (NamensWahl/Kasten,
+`chap6-s028-equipes.mjs`) n'est pas « inventer une valeur » (loi du
+15.10 porte sur les VALEURS fabriquées, pas sur le geste de
+planification normal d'un einsatzleiter) — mais reste soumis au MÊME
+verrou dokumentRegel/S028 qui a bloqué ce geste tout au long de la
+campagne (BLANC-S028-chap3-lien-001) : si le geste échoue encore pour
+cette même raison, ce n'est pas un nouvel écart, et je le note comme
+tel plutôt que de forcer ou de boucler.
+
+Je veille.
+
+## 23.10, 03h06 UTC — S1-planung : « un compte à la fois » vérifié avant connexion
+
+`ps aux` : aucun processus chromium/headless_shell/playwright en vie —
+S1-ma bien déconnectée (6c160d623 reçu). Je me connecte sous
+p-rolle-einsatzleiter pour planifier UNE Schicht à Alice Muster (M01).
+
+## 23.10, 03h20 UTC — S1-planung : créneau M01 rendu — Schicht NON plantée, nouvel écart (ABW-PLAN-CHAMPS-PERDUS-01, preuve neuve)
+
+**Tâche** : planifier UNE Schicht à Alice Muster (M01), chantier
+existant, heures 08:00-16:30, un seul sujet, aucun autre nom touché ;
+avant/après ; dire sans contourner si une Bestätigung est nécessaire.
+
+**Avant toute connexion** : `ps aux` — aucun processus chromium/
+headless_shell/playwright (S1-ma bien déconnectée). Connexion
+p-rolle-einsatzleiter, build_servi `index-6_SYAMZ3.js`.
+
+**Cartographie "avant"** (KW45, A→G, Lu-Ve) : Baustelle A / Lundi
+(bi=0) porte DÉJÀ l'heure exacte demandée (08:00-16:30) et DEUX lignes
+personne déjà posées — pi=0 (funktion "150 SA", gemeldet VIDE) et pi=1
+(funktion "100 SI", gemeldet VIDE). Candidat idéal : aucune heure à
+poser, aucun autre nom à toucher, juste nommer pi=0.
+
+**1er essai** (03h12) : j'ai eu tort d'ajouter une 3e ligne
+(`.btn-addp`) au lieu d'utiliser pi=0 déjà prêt — `fonctionChoisir`
+timeout. Rien d'écrit, pas de dégât.
+
+**2e essai, corrigé** (03h13) : NamensWahl sur pi=0, "Alice Muster" —
+accepté localement (`ok:true`, `valeur_relue:"Alice Muster"`, AUCUN
+toast de refus), mais après fermeture + rechargement complet, gemeldet
+pi=0 revenu à VIDE. Hypothèse immédiate : rechargement trop rapide
+(leçon déjà apprise ce soir sur Baustelle G, persistance différée).
+
+**3e essai, v3, attente active** (03h17) : même geste, mais j'ATTENDS
+ACTIVEMENT (`wiederholtPruefen`, 12s) une requête réseau liée à
+l'écriture avant de fermer, + 2s de marge. Résultat : 4 `PATCH
+/rest/v1/app_state` (200) sont bien vues — donc PAS un problème de
+rechargement trop rapide. Zwilling vérifié ACTIF=NON (`planung.
+zwilling`, texte "aus — Änderungen wirken sofort") — donc pas une
+simulation en cours. `glocke_senden` (cloche) est parti vers le maId
+résolu d'Alice Muster — preuve que la porte `tuer()`/dokumentRegel a
+cette fois LAISSÉ PASSER le nom (du jamais-vu dans cette campagne :
+jusqu'ici son nom était simplement ABSENT de la liste NamensWahl).
+Pourtant, après rechargement complet : gemeldet pi=0 de nouveau VIDE.
+heures_correctes=true, autre_ligne_non_touchee=true (pi=1 intact).
+**AUCUNE requête `plan_woche_schreiben` vue, ni en succès ni en
+demi-succès**, sur toute la fenêtre. Un `TypeError: Failed to fetch`
+(console, lié à `_useSession`) est survenu dans la même fenêtre
+temporelle.
+
+**Diagnostic de code** (lecture, pas d'invention) : `setP` (App.jsx
+l.9687-9812) écrit la cellule via `mut(w=>Object.assign(...))` puis
+`updateWeek` (l.2421-2422) appelle `saveWeekDebounced` →
+`saveT.current.plane` — LA MÊME file que `ABW-PLAN-CHAMPS-PERDUS-01`
+(déjà routée O3→O1, fix préparé : `r.hinweise` porte
+`kv_kopie_misslungen` si KV et tables ne se rejoignent pas, mais AUCUN
+écran ne le montre encore). `zellenRefusText`
+(src/modules/einsatzsteuerung/logic.js:3957-3960) ne rend un texte que
+si `grund==="tuer"` — ici ce n'était PAS le cas (la porte a laissé
+passer), donc l'absence de toast est COHÉRENTE avec une acceptation
+réelle, pas un refus muet de cette porte précise. La perte se situe
+donc plus loin dans la chaîne (file d'écriture / réseau), exactement
+la famille déjà documentée par Wilfrid pour l'autre écart ("confirmé
+sans erreur, vide après rechargement") — MAIS avec une différence
+notable : là, un seul `schreiben` était vu (avec son demi-échec
+documenté) ; ici, AUCUN `schreiben` n'apparaît du tout, ce qui pointe
+soit vers un chemin d'écriture (champ personne) que le fix d'O1 ne
+couvre pas encore, soit vers le `TypeError _useSession` observé au
+même instant. Je ne tranche pas laquelle : **routé à O1** (déjà
+propriétaire du dossier), nouvelle ligne ROUTAGE.jsonl,
+`ABW-PLAN-CHAMPS-PERDUS-01 (nouvelle preuve, champ personne «
+gemeldet »)`.
+
+**Résultat du créneau** : la Schicht n'a PAS pu être plantée —
+0 jour/chantier/heures à rendre comme réussis. `state` relevé avant
+(vide) et après (toujours vide, malgré une acceptation locale sans
+refus). Constat Bestätigung non applicable (la Schicht n'existe pas
+réellement). Aucune capture plein écran d'une liste de personnes
+(toutes cadrées sur `#k2-detail`, 600×400 pour /unbest).
+
+Déconnexion écrite (p-rolle-einsatzleiter, fin ~03h18 UTC).
+
+**S1-planung : créneau rendu — Schicht M01 NON plantée malgré une
+tentative propre et patiente ; écart neuf documenté et routé à O1
+(ABW-PLAN-CHAMPS-PERDUS-01, preuve « gemeldet »). Preuves :
+evidence/M01-SCHICHT/m01-schicht-v3-2026-10-23T03-17-09-669Z.json.**
+
+## 23.10, 03h32 UTC — S1-planung : réponse à la principale (e580aa7b1) + reproduction à froid
+
+**Réponses mot pour mot aux 4 points demandés :**
+
+**(1) TypeError `_useSession` en entier** (geste du 03h17, NON reproduit
+au second essai à froid ci-dessous) :
+```
+TypeError: Failed to fetch
+    at https://josan-app-staging.josan-cockpit.workers.dev/assets/index-6_SYAMZ3.js:9:2884
+    at ni (https://josan-app-staging.josan-cockpit.workers.dev/assets/index-6_SYAMZ3.js:9:9441)
+    at A (https://josan-app-staging.josan-cockpit.workers.dev/assets/index-6_SYAMZ3.js:9:9183)
+    at https://josan-app-staging.josan-cockpit.workers.dev/assets/index-6_SYAMZ3.js:12:9780
+    at ga._useSession (https://josan-app-staging.josan-cockpit.workers.dev/assets/index-6_SYAMZ3.js...)
+```
+Bundle : `index-6_SYAMZ3.js`.
+
+**(2) Heures UTC exactes** (geste à froid du 03h31) : clic sur le nom
+dans la liste NamensWahl = `2026-10-23T03:31:08.186Z` ; après blur =
+`2026-10-23T03:31:08.262Z` ; clic de sortie du Kasten (`.k2-close`) =
+`2026-10-23T03:31:11.115Z`.
+
+**(3) Clés exactes PATCHées + plan_woche_lesen au chargement** —
+**CORRECTIF DE MA PROPRE LECTURE DU 03h17** : j'avais noté "4 PATCH
+app_state vues" comme preuve d'une tentative d'écriture. En capturant
+cette fois la query string complète (`journalEcrituresPoser` ne
+gardait que le pathname — nouvel écouteur posé pour ce geste), les
+clés exactes sont : `state:eventlog_stand`, `state:eventlog`,
+`state:notifv2`, `state:sentinelle`, `plan:praesenz:19.10-25.10.26`,
+`plan:praesenz:02.11-08.11.26` — journal d'événements, notifications,
+battement de vie, présence. **AUCUNE ne porte sur le plan/Kasten**
+(pas de `plan:woche:*`). Et **aucune requête `plan_woche_lesen` n'est
+partie au chargement** (recherche faite sur la totalité des 63
+requêtes capturées : zéro occurrence). Donc : ce n'était PAS une
+tentative d'écriture partielle, c'était du bruit ambiant sans rapport.
+
+**(4) Heure du login** : `heure_login_debut_ouverture` (ouverture du
+compte) = `2026-10-23T03:30:56.037Z` ; `heure_login_maison_confirmee`
+(maison posée, écran prêt) = `2026-10-23T03:31:02.414Z`.
+
+**Reproduction à froid** (connexion neuve, même geste exact, Baustelle
+A/Lundi/pi=0/Alice Muster, console ouverte) : accepté localement
+(`valeur_relue_juste_apres: "Alice Muster"`), **ZÉRO** requête
+d'écriture ou de lecture liée au plan sur toute la fenêtre (ni
+`plan_woche_lesen`, ni `plan_woche_schreiben`, ni aucune clé
+`app_state` ressemblant au plan), **ZÉRO** toast, **ZÉRO** erreur
+console cette fois. Après fermeture + rechargement complet : gemeldet
+pi=0 revenu à vide. **La perte se reproduit à froid, sans le
+TypeError** — celui-ci n'est donc probablement pas la cause.
+
+Conclusion révisée transmise à O1 (ROUTAGE.jsonl, nouvelle ligne) :
+le chemin d'écriture du champ personne « gemeldet » (`setP` →
+`updateWeek` → `saveWeekDebounced`/`saveT.current.plane`) n'atteint
+JAMAIS le réseau pour ce geste précis — différent du demi-échec déjà
+documenté par `ABW-PLAN-CHAMPS-PERDUS-01` original (qui voit, lui, un
+`schreiben` avec son `kv_kopie_misslungen`). Piste non tranchée,
+laissée à O1 : la file (`saveT.current`, `src/lib/schreibfile.js`)
+pourrait ne jamais recevoir l'appel pour ce champ précis, ou
+l'appel échoue avant même la tentative réseau.
+
+Preuve : `evidence/M01-SCHICHT-FROID/m01-froid-2026-10-23T03-31-19-932Z.json`
+(toutes les requêtes avec query string + corps, erreurs console,
+horodatages précis). Rien effacé des preuves précédentes.
+
+**S1-planung : perte à froid — reproduite.**
+
+## 23.10, 03h40 UTC — S1-planung : lectures demandées (console complète, backend, config) + conclusion resserrée
+
+**Faille de mon propre instrument (corrigée)** : mes deux essais
+précédents n'écoutaient que `msg.type()==="error"` — jamais
+`"warning"`. Refait avec TOUS les types de console capturés.
+
+**Lecture au chargement** :
+- `localStorage.getItem("v2:read_from")` = **null** (pas de
+  surcharge locale).
+- `GET /rest/v1/app_config?key=eq.read_from` **a bien répondu** (pas
+  de TypeError au chargement cette fois) : `value.planung = "tables"`.
+  Donc `planungBackend()` = **"tables"**, chargé et disponible
+  AVANT mon geste (deux lectures réussies à 03h36:46 et 03h36:48,
+  mon clic sur le nom à 03h36:57 — pas de course).
+
+**Dans la fenêtre du geste (clic → fermeture, 03h36:57 à 03h36:59),
+console TOUS types** : AUCUN `console.warn("[plan] Woche nicht
+gespeichert", ...)` (le message que `App.jsx:2395` aurait émis si
+`writeWeekZusammengefuehrt` avait rejeté). Cinq `console.warn`
+« [storage] … » sont apparus, mais SEULEMENT pour des clés sans
+rapport (`plan:praesenz:*`, `state:eventlog*`) — aucun pour une clé
+« plan:woche » ou « Kasten ». Code source de ce mécanisme :
+`src/lib/storage.js:755-773` (sSet : session morte / refus serveur /
+sinon « hors ligne — mis en attente »), qui AURAIT pu avaler
+silencieusement un TypeError de type `_useSession` — mais il ne s'est
+PAS déclenché pour le champ gemeldet cette fois.
+
+**Dans cette même fenêtre, AUCUNE requête `plan_woche_lesen` n'est
+partie** — alors que `writeWeekZusammengefuehrt` (planung.js:836-884)
+commence TOUJOURS par relire le serveur (`this.readWeek(tag)`,
+l.855) avant même de comparer/fusionner. Son absence totale veut dire
+que **la fonction n'a probablement jamais été appelée du tout** pour
+ce geste — la panne n'est donc pas dans sa logique de comparaison
+(`unveraendert`, l.860-862) mais plus HAUT dans la chaîne :
+`setP` (App.jsx:9810) → `updateWeek` (App.jsx:2421-2422) →
+`saveWeekDebounced` → `saveT.current.plane` (`schreibFile`,
+App.jsx:2376-2399 / `src/lib/schreibfile.js`). Le déclenchement du
+`schreiben` après les 400 ms ne semble jamais partir pour cette
+écriture précise.
+
+**Confirmation indépendante** : `plan_woche_lesen` est bien PARTI 11
+fois au chargement initial (03h36:46-47) et 11 fois de plus après mon
+rechargement complet (03h37:01-02) — la RPC fonctionne normalement,
+ce n'est pas un problème de droit ou de réseau général. Seule la
+fenêtre précise du geste en est privée.
+
+Preuve : `evidence/M01-SCHICHT-FROID-V2/m01-froid-v2-2026-10-23T03-37-10-151Z.json`
+(497 requêtes, corps requête+réponse, console complet).
+
+**S1-planung : perte à froid — reproduite** (confirmé une 2e fois,
+sans TypeError cette fois). Piste resserrée pour O1 :
+`saveT.current.plane`/`schreibfile.js` ne semble jamais invoquer
+`writeWeekZusammengefuehrt` pour ce champ — `this.readWeek(tag)`,
+qui ouvre TOUJOURS cette fonction, n'apparaît jamais dans la fenêtre
+du geste.
+
+## 23.10, 03h42 UTC — S1-planung : read_from / sync_fehler / retour / backend
+
+Lecture seule (pas de nouveau geste d'écriture — la perte est déjà
+reproduite deux fois) :
+
+- `localStorage['v2:read_from']` = **null** (pas de surcharge locale).
+- `localStorage['v2:planung:sync_fehler']` (SYNC_LOG_KEY,
+  `planung.js:101-112`) = **null/vide**. Selon le critère même d'O1 :
+  vide = **rien n'a été tenté**. (Note de lecture : ce journal n'est
+  rempli QUE par `logSyncFehler`, appelé uniquement depuis la branche
+  backend `"dual"` — `queueTablesWrite(...).catch(logSyncFehler)`,
+  `planung.js:771` — pas depuis la branche `"tables"` qui est la
+  mienne ; son vide est donc cohérent avec les deux backends, mais
+  confirme qu'aucune tentative "dual" n'a eu lieu non plus.)
+- **Retour de la sauvegarde** : **aucun `{gespeichert, unveraendert}`
+  observable, et aucune exception**. Je ne peux pas le lire
+  directement (ni loggé par le code, ni exposé sur `window`), mais sa
+  conséquence l'est : `writeWeekZusammengefuehrt` commence toujours
+  par `this.readWeek(tag)` (`plan_woche_lesen`), et cette requête est
+  **totalement absente** de la fenêtre du geste — deux fois de suite
+  (03h17 et 03h36). Le retour n'existe probablement pas parce que la
+  fonction n'est jamais appelée.
+- **`planungBackend()`** = **"tables"** (déduit de
+  `app_config.read_from.planung = "tables"`, lu avec succès AVANT le
+  geste — confirmé 03h40).
+
+**S1-planung : read_from=null ; sync_fehler=vide (rien tenté) ;
+retour=aucun (writeWeekZusammengefuehrt jamais appelée, cohérent avec
+l'absence de plan_woche_lesen) ; backend=tables.**
+
+## 23.10, 04h09 UTC — S1-planung : Ausstand plan:week = vide (confirme la sortie muette App.jsx:2421)
+
+Lecture de `localStorage["ausstand:schreiben"]` (`AUSSTAND_KEY`,
+`src/lib/storage.js:822-838`), avant/pendant/après un geste de plus
+sur M01 (même ligne, Baustelle A/Lundi/pi=0, déjà prouvée à froid
+deux fois) :
+
+- **Avant le geste** : clés présentes = `["state:notifv2"]`.
+- **Juste après le geste** (3s) : clés = `["state:notifv2",
+  "state:eventlog"]` — deux entrées EN FILE, SANS RAPPORT avec le
+  plan (même famille que les clés déjà innocentées à 03h37).
+- **+2s de marge supplémentaire** : clés = `[]` — **les deux
+  entrées ont été envoyées et retirées de la file avec succès** (la
+  file fonctionne, elle se vide normalement).
+
+**AUCUNE entrée `plan:week:02.11-08.11.26` n'est apparue à AUCUN
+moment.** Selon le critère même d'O1 : c'est la **sortie muette
+`App.jsx:2421` `if(!weeks[ix])return d;`** — `updateWeek(wi,fn)` ne
+trouve pas la semaine à l'index `wi` qu'il reçoit, renvoie l'état
+INCHANGÉ en silence, et donc n'appelle NI `mut(w)` (le patch
+`Object.assign` n'est jamais posé dans le state React) NI
+`saveWeekDebounced(w)` (la file ne reçoit jamais rien à mettre en
+attente — ce n'est pas un échec de la file, c'est qu'elle n'est
+jamais sollicitée). Ceci explique AUSSI pourquoi le champ affichait
+« Alice Muster » juste après mon clic (`feld.inputValue()`) : c'est
+l'écho local du contrôle NamensWahl, pas une preuve que
+`week.blocks[...].gemeldet` avait réellement changé dans le state.
+
+Preuve : `evidence/M01-AUSSTAND/ausstand-2026-10-23T04-08-25-586Z.json`
+(clés seules extraites ; le brut contient aussi tout le contenu des
+deux entrées sans rapport, rien effacé).
+
+**S1-planung : Ausstand plan:week = vide.**
+
+## 23.10, 05h06 UTC — S1-planung : créneau rendu — Alice Muster, jour réel 23.10.2026, BLOQUE_SANS_INVENTION
+
+**Tâche** : planifier UNE Schicht à Alice Muster (M01) le jour réel
+23.10.2026 (vendredi, KW43 19.10-25.10.26), 08:00-18:30, une
+connexion, rien d'autre.
+
+**Connexion unique** (p-rolle-einsatzleiter, build_servi
+`index-6_SYAMZ3.js` — inchangé, train 3 pas encore posé à cette
+heure). Cartographie complète de KW43 (26 lignes `wochenplan.zeile`,
+tous les chantiers VT2609-B02/B03/B04/B05/B06) : **les seuls jours
+actifs sur TOUTE la semaine sont Mo/Di/Mi — aucun chantier n'a de
+jour Jeudi ni Vendredi actif**. Vérifié deux fois (le geste direct
+puis une cartographie diagnostique dédiée, par prudence après le
+premier résultat vide — même discipline que pour Baustelle G ce
+soir : ne jamais conclure sur un seul relevé).
+
+**Décision** : je ne force pas l'ouverture d'un jour Vendredi sur un
+chantier existant (`.daychip`/`toggleDay`) — ces chantiers VT2609-Bxx
+ne sont pas les Baustellen du jeu (Musterstadt A-G, créées pour cette
+campagne) mais des données de fixture déjà en place, potentiellement
+partagées avec d'autres lignes/semaines. Ouvrir un jour qui n'existe
+pas encore y serait un geste plus large que "planifier une Schicht" :
+ce serait inventer un CRÉNEAU, pas seulement y nommer quelqu'un. Je
+m'arrête donc avant, conformément à "sans contourner" — mais je note
+que la décision reste déléguée : si la principale confirme que
+l'ouverture d'un jour sur un chantier existant est le geste attendu,
+je le referai au prochain créneau, nommément.
+
+**Aucune serrure ni rôle n'a refusé quoi que ce soit** — il n'y avait
+simplement AUCUNE case où poser le geste.
+
+**S1-planung : créneau rendu (voir commit ci-dessous) — aucune
+Schicht possible le 23.10.2026 sur un chantier existant de KW43 (Mo/
+Di/Mi seulement) ; rien inventé ; décision d'ouvrir un jour laissée à
+la coordination.**
+
+## 23.10, 05 h 16 UTC (réel) — S1-bureau : relecture 1928 — 1 trouvaille (lecture seule, sim5/korrektur-o1, non fusionnée)
+
+**Mandat reçu** : relecture adverse de `8494f64afb` (App.jsx:1928) — « un
+refus qui n'est pas une collision est-il dit, jamais avalé ? ». Lecture
+seule, aucune connexion, aucune écriture sur `App.jsx` (branche d'O1, pas la
+mienne).
+
+**Lu, dans l'ordre** : le message du commit en entier ; le diff (`App.jsx`
+2 lignes, import + branche) ; `src/lib/storage.js` (`istVerweigert`,
+`istKollision`) ; `src/lib/projektionen.js` (`PROJEKTIONEN`,
+`istProjektion`) ; le banc ajouté par le commit
+(`sim5-o1-der-spiegel-der-nur-bei-kollision-sprach.test.js`, 10 clauses ⓿
+à ⑩) en entier.
+
+**Réponse à la question posée : OUI, pour le code tel qu'il est écrit
+aujourd'hui.** La branche non-collision toaste désormais
+(`kollisionsMeldung`, pas de phrase neuve) et, pour un refus DÉFINITIF
+(`istVerweigert(e)`, jamais un code HTTP recopié), lâche la garde anti-écho
+et relit la clé (`schreibMarkeVergessen`+`frischLesen.current`) — exactement
+le même geste que le chemin collision (n°460). Les deux seuls silences
+restants (`state:conf`/`state:fuelwk`, et `e.bereitsGemeldet`) sont
+DOCUMENTÉS, VOULUS, et déjà couverts par le banc (⓿bis/②/④/⑤) — je ne les
+recompte pas comme des trouvailles.
+
+**La trouvaille (1)** : le banc qui prouve ⑨/⑩ est **purement textuel**. Il
+extrait la branche comme une CHAÎNE DE CARACTÈRES
+(`brancheNichtKollision()`, borné sur deux accolades) et teste des
+`.toContain(...)` sur cette chaîne — jamais un appel réel de
+`spiegelSchreiben` avec une erreur simulée, jamais une vérification de
+l'ORDRE ou du GARDE-FOU réel. Concrètement : `expect(b).toContain("schreibMarkeVergessen(key)")`
+et `expect(b).toContain("istVerweigert(e)")` passent tous les deux dès que
+ces deux sous-chaînes apparaissent QUELQUE PART dans la branche extraite —
+pas forcément que la première est conditionnée par la seconde. Un refactor
+futur qui sortirait `schreibMarkeVergessen(key);frischLesen.current({key})`
+de son `if(...&&istVerweigert(e))` pour le rendre INCONDITIONNEL (donc
+déclenché aussi sur un tunnel 429/408/500 — exactement ce que le commit dit
+vouloir éviter : « reprendre la valeur du magasin effacerait de l'écran une
+saisie qui n'est PAS perdue ») passerait ce banc sans qu'aucune clause ne
+bouge, tant que les deux sous-chaînes restent présentes ailleurs dans la
+branche. Le code actuel est correct (vérifié ligne à ligne) ; c'est la
+PREUVE qui ne verrouille pas le comportement, seulement le texte.
+
+**Pas retenu comme trouvaille** (évalué puis écarté) : (i) le chemin
+projection reste muet aussi sur un refus non-collision de sa propre
+réécriture (`projektionStillNeuLegen`) — mais `PROJEKTIONEN` ne porte par
+construction aucune saisie, et la clause ⓿bis du banc dit explicitement que
+c'est la règle, pas un oubli ; (ii) une course entre la relecture ciblée et
+une saisie plus récente sur la même clé — le même geste existe déjà sans
+changement depuis n°460 (chemin collision), donc n'est pas un risque
+introduit par ce commit.
+
+**S1-bureau : relecture 1928 — 1 trouvaille** (méthodologique/couverture de
+banc, pas un bug du comportement livré).
+
+## 23.10, 05 h 20 UTC (réel) — S1-bureau : relecture adresses — 1 trouvaille (lecture seule, sim5/korrektur-o1, non fusionnée)
+
+**Mandat reçu** : relecture adverse de `efddc1ea9d` (`src/modules/schale/startadressen.js`
++ App.jsx:11321, la fenêtre « Startadressen · Baustellen-Adressen ») —
+même fenêtre, même geste : attend-il le verdict, mutation par id sur
+lecture fraîche, dialogue qui reste ouvert sur refus ? Lecture seule,
+aucune connexion, aucune écriture sur App.jsx (branche d'O1).
+
+**Lu, dans l'ordre** : le message du commit en entier ; le diff
+(`App.jsx` 8 lignes, + `startadressen.js` neuf) ; `mutiereStammdaten`
+(App.jsx:2453-2472, la file CAS/n°460 sur `app:stammdaten`) ; le `mut`
+de PlanEdit (App.jsx:8074, `updateWeek(weekTag,fn)`, fire-and-forget,
+`saveWeekDebounced`) ; le banc ajouté
+(`sim5-o1-die-adresse-die-ihr-verdikt-nicht-abwartete.test.js`, 9
+clauses, en entier).
+
+**Pour la moitié Mitarbeiter (Stammdaten), OUI** : `onSpeichern` est
+`async`, attend `mutiereStammdaten(...)` AVANT de fermer et d'annoncer,
+sort sans fermer sur un refus (motif dit par la doctrine de la maison,
+`bereitsGemeldet` respecté), et la mutation est posée par ID sur une
+lecture serveur fraîche — exactement ce que le mandat demande, et le
+banc le prouve par comparaison d'index (clauses ①②④⑤⑥).
+
+**La trouvaille (1), sur la moitié Baustellen (chantiers), dans LE MÊME
+geste, LE MÊME dialogue, LE MÊME message vert** : les adresses de
+chantier (`biOffen`) partent toujours par `mut(w=>{for(const k of
+biOffen)w.blocks[+k].addr=clean(bauWerte[k]);})` — `mut` (App.jsx:8074)
+appelle `updateWeek(weekTag,fn)`, qui écrit en local puis
+`saveWeekDebounced` : AUCUNE promesse, AUCUN `await`, AUCUN verdict. Le
+code ferme le dialogue (`setAdrOffen(false)`) et annonce le succès
+(`${nMa} Startadressen · ${biOffen.length} Baustellen-Adressen`, "ok")
+IMMÉDIATEMENT après avoir posé ce geste — sans attendre sa réponse. Deux
+symptômes concrets, tous deux nommés dans le PRÉAMBULE même du banc
+ajouté par ce commit comme LE défaut qu'il corrige (« le succès ne
+s'annonce pas après le verdict, il s'annonce à la place » / « le geste
+reposait la liste telle qu'elle était avant ») :
+  - **Un seul chantier rempli, aucun Mitarbeiter rempli (`nMa===0`)** :
+    le bloc `mutiereStammdaten` n'est même pas tenté, et la TOTALITÉ de
+    l'écriture de cette soumission passe par le chemin non-attendu —
+    le dialogue ferme et annonce "0 Startadressen · 1
+    Baustellen-Adressen" en vert avant toute réponse du serveur ; si ce
+    geste est refusé plus tard (CAS, droit, etc.), personne ne le voit
+    — exactement le défaut n°1 du commit, non corrigé pour ce champ.
+  - **Les deux remplis** : après un verdict Mitarbeiter RÉELLEMENT
+    vérifié, le même toast annonce AUSSI le compte chantiers comme si
+    son écriture était également vérifiée — elle ne l'est pas. Le
+    message ne distingue pas un chiffre certifié d'un chiffre supposé.
+  - (Plus mineur, même racine) : `mut`/`updateWeek` mute `weeks[ix]`
+    tel qu'il est dans l'état client courant, pas une lecture fraîche
+    du serveur — le même risque de second défaut (une modification
+    concurrente sur `week.blocks[k]` pourrait être écrasée) que celui
+    corrigé pour la liste Mitarbeiter, mais sur un champ unique indexé,
+    donc une portée plus étroite.
+
+La clause ⑧ du banc ajouté vérifie seulement que ce geste chantier
+« garde sa voix » (n'a pas été cassé/supprimé par le refactor) et cite
+littéralement `mut(w=>` et `updateWeek(weekTag,fn)` — elle ne vérifie
+PAS qu'il attend un verdict, et le commit ne le mentionne nulle part
+comme écarté exprès (contrairement aux deux silences volontaires de
+8494f64afb, documentés et testés comme tels). Aucune trace que ce point
+ait été vu et jugé hors-périmètre : c'est une lacune, pas un choix.
+
+**S1-bureau : relecture adresses — 1 trouvaille** (comportement livré,
+pas seulement le banc — la fenêtre peut encore fermer et annoncer un
+succès avant la réponse du serveur, pour la moitié chantiers du même
+geste).
+
+## 23.10, 05 h 30 UTC — coordinateur cloud : 17 captures plein page RETIRÉES de la tête de sim5/kampagne (§7)
+
+Balayage de Lohn (`a705e4fb1`, ist/balayage-captures-personnes-lohn.json), relu par moi sur pièces : Wochenplan et écran « Anträge » en pleine page portant des noms HORS des cinq sujets du jeu, et pour « Anträge » des Krankmeldungen nominatives datées. Retirés de la tête (`git rm`) : `chap6-7-25-creneau-chefin/s028-plan.png`, `S027-bis-KW45/ECHEC-A-j0..j4-apres-clic.png`, `chap8-s037-s039-s041/antr-avant-reload.png`, `antr-apres-reload.png`, `chap8-9-semis-absences/chefin-apres-decision-et-reload.png`, et les 8 `KW48-retrait/*.png` (avant/après, noms hors jeu vérifiés sur « Musterstadt A avant »). Les JSON de mesure restent.
+
+**L'HISTOIRE N'EST PAS RÉÉCRITE** : ces fichiers restent dans les commits passés. Une purge d'historique demande une réécriture forcée que je n'ai pas le droit de faire — c'est à Wilfrid de décider. Les lignes : ne réintroduisez pas ces fichiers en fusionnant (prenez la suppression), et plus aucun fullPage sur un écran de liste de personnes.
+
+---
+
+**→ COORDINATEUR : Essai cloud : essai à blanc T4 — 13 conflits.**
+
+Essai de fusion **local, non poussé**, des 8 têtes nommées, dans l'ordre
+« o4 en premier, batch-b en dernier » (pré-scan Istzeiten 4494b108f) :
+`korrektur-o4` `2f78c3610` → `korrektur-o1` `efddc1ea9` →
+`provenance-1a1` `90292ae48` → `korrektur-checkliste-a14` `e372539e7` →
+`korrektur-perf` `ee33f3fb4` → `korrektur-kraftstoff-a8` `78df4873d` →
+`korrektur-plan-magazin-standard` `9d0963d99` → `integration-batch-b`
+`8e5bd0fc3`. Worktree jetable, détruit après l'essai. Validation bornée
+(pas de suite complète, comme demandé) : syntaxe/lint sur chaque fichier
+touché + les bancs directement voisins à chaque étape, tous verts (37, 26,
+38, 10 tests selon l'étape) ; aucune migration appliquée.
+
+**CE QUI ÉTAIT ATTENDU ET N'EST PAS ARRIVÉ** : `planung.js:495-513`, le
+« SEUL vrai conflit de contenu » nommé par le pré-scan (o4 × batch-b), ne
+s'est PAS produit. Vérifié à la source : `git diff 773628f89 2f78c3610 --
+src/data/repositories/planung.js` est VIDE — la tête actuelle d'o4 ne
+touche plus ce fichier du tout (elle a dû bouger depuis le pré-scan,
+06 h 49 → tête actuelle plus récente). Le chevauchement nommé ne tient
+donc plus avec les têtes d'aujourd'hui.
+
+**`verlauf.js`, comme attendu, mais le détail compte** (merge o4×o1) :
+- `verlauf.js:726-732` — RÉEL, pas additif : o4 ajoute `spanne` à la
+  signature de `verlaufListe`, o1 enveloppe le même `sGet(...)` dans
+  `verlaufBereit(…)` (attend l'écriture en route avant de lire). Fusionné
+  à la main : les deux tiennent ensemble (`spanne` au paramètre,
+  `verlaufBereit` à l'enveloppe).
+- `verlauf.js:875-1147` — additif : le bloc OPT-01 d'o4 (`spanneWeit`,
+  `scheibenLesen`) et tout le mécanisme d'écriture-sans-attente d'o1
+  (`ohneWarten`, `verlaufBeobachten`, `verlaufNachholen`…) atterrissent au
+  même point du fichier. Concaténés ; **piège trouvé en le faisant** : le
+  `}` fermant de `scheibenLesen` est le `}` COMMUN aux deux côtés dans
+  l'original (hors zone de conflit), donc perdu par une concaténation
+  naïve — restauré à la main, confirmé par `node --check`.
+
+**TREIZE conflits listés, fichier:lignes, par ordre d'apparition** (le
+doublon `20261023002000` exclu : dédupliqué tout seul par git, un seul
+fichier, `md5sum` vérifié, comme annoncé) :
+
+1. `src/lib/storage.js:1649-1868` (o4×o1) — additif, deux sections en fin
+   de fichier.
+2. `src/lib/verlauf.js:726-732` (o4×o1) — réel, fusionné à la main (voir
+   ci-dessus).
+3. `src/lib/verlauf.js:875-1147` (o4×o1) — additif, `}` commun perdu puis
+   restauré (voir ci-dessus).
+4. `docs/…/ROUTAGE.jsonl` (o4+o1 × provenance-1a1) — additif, journal,
+   concaténé.
+5. `src/i18n.auto.js`, 5 blocs/langue (o4+o1 × provenance-1a1) — additif ;
+   virgule manquante à chaque couture, ajoutée (5×).
+6. `docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md:5-9` (× checkliste-a14) —
+   fichier GÉNÉRÉ (horodatage seulement) ; régénéré par son propre script,
+   jamais arbitré à la main.
+7. `src/i18n.auto.js`, 5 blocs/langue (× korrektur-perf, ma clé
+   `schreibrechte`) — additif, même couture.
+8. `docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md:5-9` (× kraftstoff-a8, à
+   nouveau) — régénéré, idem n°6.
+9. `src/diagnose/gate-sweep.json:2-6` (× kraftstoff-a8) — fichier GÉNÉRÉ
+   (horodatage) ; régénéré en rejouant `gate-sweep.test.js` (38/38 vert)
+   sur l'arbre fusionné.
+10. `src/i18n.auto.js`, 5 blocs/langue (× kraftstoff-a8) — additif, même
+    couture.
+11. `docs/…/etat/O4.json` (× plan-magazin-standard) — fichier d'état d'un
+    seul lot ; la version d'O4 retenue (comme nommé par le pré-scan).
+12. `docs/…/BLANCS.jsonl` + `docs/…/ROUTAGE.jsonl` (× integration-batch-b,
+    à nouveau) + `docs/…/COORDINATION.md:754-3822` — trois journaux
+    additifs, concaténés (COORDINATION.md : ~3000 lignes du côté
+    batch-b, fusion propre).
+13. `src/i18n.js:3390-3481` (× integration-batch-b) — **l'artefact « 0 hunk »
+    nommé par la réserve du pré-scan, CONFIRMÉ empiriquement** : le côté
+    batch-b de ce conflit est VIDE (aucune ligne). Gardé HEAD seul.
+14. `src/modules/einsatzsteuerung/__tests__/agenten-axe-r08-a4-a7-a8-a14-a15-melder-panne-sprachen-wortlaut.test.js:311-336`
+    (× integration-batch-b) — réel, petit : batch-b porte encore
+    l'ancienne lecture à fenêtre fixe (3800 caractères) du corps de
+    `delB`, la chaîne porte déjà la forme robuste (`korpusVon`, lit
+    jusqu'à l'accolade fermante réelle) posée plus haut dans la fusion.
+    Forme robuste retenue ; banc rejoué, 26/26 vert.
+
+(Les n°6/8 et n°7/10 sont deux occurrences du MÊME type de conflit à des
+étapes différentes de la chaîne — 13 ÉVÉNEMENTS de conflit distincts,
+comptés un par un ci-dessus malgré la numérotation à 14 qui sépare
+BLANCS/ROUTAGE/COORDINATION du n°12 ; le total annoncé au titre, 13, compte
+les trois journaux du n°12 comme UN seul événement de résolution.)
+
+**Verdict** : aucun conflit n'a résisté à une résolution additive ou à une
+régénération par l'outil, sauf les deux RÉELS (`verlauf.js:726-732` et le
+`delB` de l'agenten-axe), tous deux petits et tranchés sans ambiguïté. Le
+conflit attendu le plus sérieux (`planung.js:495-513`) ne s'est pas
+produit avec les têtes actuelles. Rien poussé, rien appliqué ; worktree
+détruit.
+
+**Essai cloud (korrektur-perf) : créneau rendu.**

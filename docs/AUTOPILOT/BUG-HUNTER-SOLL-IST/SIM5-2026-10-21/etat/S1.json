@@ -268,5 +268,41 @@
     "creneau_rendu": "03h39 UTC, avec alerte jointe -- a lire avant de poursuivre le relais.",
     "suite_coordinateur_03h53utc": "Reçue par le coordinateur, portée en urgence a la principale (cause cote serveur). Consigne explicite : NE PAS REFAIRE ce geste d'ecriture avant le mot de Wilfrid. Creneau clos, deconnecte, veille.",
     "correction_principale_04h04utc": "La principale corrige (relayee par le coordinateur, 03397f693) : CE N'ETAIT PAS UNE REGRESSION SERVEUR. einsatzleiter peut ecrire app:stammdaten depuis toujours, par le domaine plan -- mon refus mesure au 01h57 etait cote CLIENT (pas cote serveur comme je l'avais hypothese par prudence, sans certitude). Une garde serveur reelle part au train 4. Consigne : aucune ecriture sur Stammdaten avant le mot de Wilfrid. Lecon retenue : mon hypothese etait explicitement marquee non tranchee dans COORDINATION.md -- bien fait de ne pas l'avoir affirmee comme un fait."
+  },
+  "relecture_1928_23-10-05h16utc": {
+    "mandat": "relecture adverse O1 8494f64afb, App.jsx:1928, spiegelSchreiben — refus non-collision dit, jamais avale ?",
+    "mode": "lecture seule, aucune connexion, aucune ecriture sur App.jsx (branche sim5/korrektur-o1, non fusionnee)",
+    "lu": [
+      "message du commit 8494f64afb en entier",
+      "diff App.jsx (2 lignes)",
+      "src/lib/storage.js : istVerweigert, istKollision",
+      "src/lib/projektionen.js : PROJEKTIONEN, istProjektion",
+      "src/__tests__/sim5-o1-der-spiegel-der-nur-bei-kollision-sprach.test.js (10 clauses, entier)"
+    ],
+    "verdict_question_posee": "OUI pour le code tel qu'ecrit : toast + schreibMarkeVergessen/frischLesen sur refus definitif non-collision, memes deux actes que n460 cote collision. Les deux silences restants (PROJEKTIONEN, bereitsGemeldet) sont documentes/voulus et deja couverts par le banc.",
+    "trouvailles_n": 1,
+    "trouvaille_1": "le banc (clauses 9/10) ne verifie que des .toContain() sur la branche extraite comme chaine de caracteres -- jamais un appel reel de spiegelSchreiben avec erreur simulee, jamais l'ordre/le garde reel. Un refactor qui rendrait schreibMarkeVergessen+frischLesen INCONDITIONNELS (donc actifs aussi sur un tunnel 429/408/500) passerait ce banc sans qu'aucune clause bouge. Methodologique/couverture, pas un bug du comportement livre (code actuel verifie correct ligne a ligne).",
+    "ecarte_apres_examen": [
+      "chemin projection reste muet sur son propre refus non-collision -- regle explicite (clause 0bis du banc), pas un oubli, PROJEKTIONEN ne porte aucune saisie",
+      "course relecture ciblee / saisie plus recente meme cle -- geste identique a n460 (chemin collision), pas introduit par ce commit"
+    ],
+    "rapporte": "S1-bureau : relecture 1928 -- 1 trouvaille",
+    "maj_le": "2026-10-23T05:16:00Z"
+  },
+  "relecture_adresses_23-10-05h20utc": {
+    "mandat": "relecture adverse O1 efddc1ea9d, startadressen.js + App.jsx:11321 -- verdict attendu ? mutation par id sur lecture fraiche ? dialogue reste ouvert sur refus ?",
+    "mode": "lecture seule, aucune connexion, aucune ecriture sur App.jsx (branche sim5/korrektur-o1, non fusionnee)",
+    "lu": [
+      "message du commit efddc1ea9d en entier",
+      "diff App.jsx (8 lignes) + src/modules/schale/startadressen.js (neuf)",
+      "mutiereStammdaten App.jsx:2453-2472 (file CAS/n460, app:stammdaten)",
+      "mut de PlanEdit App.jsx:8074 (updateWeek(weekTag,fn), fire-and-forget, saveWeekDebounced)",
+      "src/__tests__/sim5-o1-die-adresse-die-ihr-verdikt-nicht-abwartete.test.js (9 clauses, entier)"
+    ],
+    "verdict_question_posee": "OUI pour la moitie Mitarbeiter/Stammdaten (await mutiereStammdaten avant fermeture/annonce, refus laisse le dialogue ouvert, mutation par id sur lecture fraiche, prouve par le banc). NON pour la moitie Baustellen/chantiers du MEME geste.",
+    "trouvailles_n": 1,
+    "trouvaille_1": "les adresses de chantier (biOffen) partent toujours par mut(w=>...) -> updateWeek(weekTag,fn) -> saveWeekDebounced, sans promesse ni verdict. Le dialogue ferme et annonce le succes (toast 'ok', les deux comptes Mitarbeiter+Baustellen ensemble) immediatement, avant toute reponse serveur pour ce champ. Si nMa=0 (aucun Mitarbeiter rempli), mutiereStammdaten n'est meme pas appele : TOUTE l'ecriture de la soumission passe par le chemin non attendu -- exactement le defaut n1 que ce commit dit corriger, non traite pour ce champ. Secondaire meme racine : mut/updateWeek mute l'etat client courant, pas une lecture fraiche (risque etroit de second defaut sur week.blocks[k]). La clause 8 du banc ajoute verifie seulement que ce geste n'a pas ete casse, pas qu'il attend un verdict ; rien n'indique que ce soit un choix delibere (contrairement aux deux silences voulus/documentes de 8494f64afb).",
+    "rapporte": "S1-bureau : relecture adresses -- 1 trouvaille",
+    "maj_le": "2026-10-23T05:20:00Z"
   }
 }
