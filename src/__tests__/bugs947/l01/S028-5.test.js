@@ -12,13 +12,14 @@ import { readFileSync } from "node:fs";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 
+// SIM5 T4 : depuis O1 0c3febb74 le plan s'ecrit par le TAG de la semaine (`updateWeek(r.weekTag,…)`) et non plus par sa place `i` ; meme ecriture, meme ordre. Les reperes suivent la source, sans s'elargir.
 describe("S028-5 · le plan changeait de main avant que la confirmation soit ecrite", () => {
   it("le plan ne change plus avant la porte", () => {
-    expect(APP).not.toContain("    props.updateWeek(i,w=>{tauschImPlan(w,r,ma.name);});\n    // ---");
+    expect(APP).not.toContain("    props.updateWeek(r.weekTag,w=>{tauschImPlan(w,r,ma.name);});\n    // ---");
   });
 
   it("il change APRES l ecriture, sur la meme instruction qui l attend", () => {
-    expect(APP).toContain("    });props.updateWeek(i,w=>{tauschImPlan(w,r,ma.name);});};");
+    expect(APP).toContain("    });props.updateWeek(r.weekTag,w=>{tauschImPlan(w,r,ma.name);});};");
   });
 
   it("l ordre reel dans le texte : antwort d abord, updateWeek ensuite", () => {
@@ -26,7 +27,7 @@ describe("S028-5 · le plan changeait de main avant que la confirmation soit ecr
     expect(i).toBeGreaterThan(-1);
     const corps=APP.slice(i,APP.indexOf("tauschImPlan(w,r,ma.name);})",i)+28);
     const ecrit=corps.indexOf("await bestaetigungRepository.antwort({");
-    const plan=corps.indexOf("props.updateWeek(i,w=>{tauschImPlan(w,r,ma.name);})");
+    const plan=corps.indexOf("props.updateWeek(r.weekTag,w=>{tauschImPlan(w,r,ma.name);})");
     expect(ecrit).toBeGreaterThan(-1);
     expect(plan).toBeGreaterThan(ecrit);
   });

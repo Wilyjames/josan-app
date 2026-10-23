@@ -98,7 +98,8 @@ describe("③ l'ordre du tausch — S028-5 inverse les DEUX DERNIERES etapes", (
   const iTor = APP.indexOf("const torFehler=tauschAntwortFehler(");
   const iThrow = APP.indexOf("if(torFehler)throw new Error(torFehler);");
   const iMagasin = APP.indexOf("await bestaetigungRepository.antwort({");
-  const iPlan = APP.indexOf("props.updateWeek(i,w=>{tauschImPlan(w,r,ma.name);});");
+  // SIM5 T4 : depuis O1 0c3febb74 le plan s'ecrit par le TAG de la semaine (`updateWeek(r.weekTag,…)`) et non plus par sa place `i` ; meme ecriture, meme ordre. Les reperes suivent la source, sans s'elargir.
+  const iPlan = APP.indexOf("props.updateWeek(r.weekTag,w=>{tauschImPlan(w,r,ma.name);});");
 
   it("les quatre reperes existent", () => {
     for (const [n, i] of [["verdikt", iVerdikt], ["porte", iTor],
@@ -113,7 +114,7 @@ describe("③ l'ordre du tausch — S028-5 inverse les DEUX DERNIERES etapes", (
   });
 
   it("le plan ne s'ecrit qu'a UN endroit, donc l'ordre veut encore dire quelque chose", () => {
-    expect(APP.split("props.updateWeek(i,w=>{tauschImPlan(w,r,ma.name);});").length - 1).toBe(1);
+    expect(APP.split("props.updateWeek(r.weekTag,w=>{tauschImPlan(w,r,ma.name);});").length - 1).toBe(1);
   });
 
   it("CE QUI A CHANGE, ET POURQUOI : le plan attend que le magasin ait ecrit", () => {
@@ -122,7 +123,7 @@ describe("③ l'ordre du tausch — S028-5 inverse les DEUX DERNIERES etapes", (
     // personne echangee alors que le magasin ne portait rien.
     expect(iMagasin).toBeLessThan(iPlan);
     // Et il est bien ATTACHE a la fin du `await`, donc un jet l'empeche :
-    expect(APP).toMatch(/\}\);props\.updateWeek\(i,w=>\{tauschImPlan\(w,r,ma\.name\);\}\);/);
+    expect(APP).toMatch(/\}\);props\.updateWeek\(r\.weekTag,w=>\{tauschImPlan\(w,r,ma\.name\);\}\);/);
   });
 
   it("LA QUESTION POUR LA COORDINATION est nommee, pas enterree", () => {
