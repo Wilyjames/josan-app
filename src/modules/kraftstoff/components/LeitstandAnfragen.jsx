@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import { euro, clean, tsLabel } from "../../../lib/format.js";
 import { monthKey, berlinTag } from "../../../lib/dates.js";
 import { statusInfo, leitstandSortiert, routenPunkte, gegenstandslosIndex,
-  genehmigteDesMonats } from "../logic.js";
+  genehmigteDesMonats, korrekturBrauchtHand } from "../logic.js";
 import { tuevInfo } from "../../fuhrpark/logic.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 // 04.09.2026 (§F de l'audit) — les deux décisions d'ARGENT de cet écran
@@ -57,7 +57,7 @@ function tuevHinweis(a, fahrzeuge) {
 
 function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = [], entfaellt = null,
   wiederOeffnen = null, korrigieren = null, darfRevidieren = false, darfEntscheiden = true,
-  pruefung = null }) {
+  pruefung = null, schwelleProzent = null }) {
   const st = statusInfo(a.status);
   const offen = a.status === "eingereicht";
   // 04.09.2026 — LA CARTE TRANCHÉE N'AVAIT PLUS UN SEUL BOUTON (Wilfrid,
@@ -201,6 +201,23 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     const b = parseFloat(String(revBetrag).replace(",", "."));
     if (!(b >= 0)) { toast && toast(tt("Freigegebenen Betrag angeben"), "warn"); return; }
     if (!clean(revGrund)) { toast && toast(tt("Grund ist Pflicht"), "warn"); return; }
+    // ORDRE DE WILFRID (23.10 05h05, §0 bis) : « dans la tolerance, liberee
+    // SEULE ; hors tolerance, elle attend une main. » Dans la tolerance :
+    // AUCUN geste de plus (comme aujourd hui). Hors tolerance : la MEME
+    // question que tuAnnehmen/tuAblehnen demandent deja, jamais posee ici
+    // avant ce correctif, quel que soit l ecart.
+    if (korrekturBrauchtHand({ betragVorschlag: a.betragVorschlag, betragNeu: b, schwelleProzent })) {
+      if (!await frage({
+        titel: tt("Betrag weit von der Schätzung entfernt — trotzdem freigeben?"),
+        text: `${wer} · ${schichtLabel} · ${euro(b)}`,
+        details: [
+          a.betragVorschlag != null ? `${tt("Schätzung")}: ${euro(a.betragVorschlag)} → ${euro(b)}` : "",
+          `${tt("Grund")}: „${clean(revGrund)}“`,
+        ].filter(Boolean).join("\n"),
+        gefahr: true,
+        okLabel: tt("Ja, freigeben"),
+      })) return;
+    }
     setBusy(true);
     try {
       const r = await korrigieren({ anfrageId: a.id, betragNeu: b, grund: revGrund });
@@ -526,7 +543,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
 }
 
 export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], drole = null,
-  schreibRechte = null, unterkunftKontext = null }) {
+  schreibRechte = null, unterkunftKontext = null, schwelleProzent = null }) {
   // 04.09.2026 — le droit se lit dans la matrice, jamais dans une liste
   // recopiée à l'écran : c'est le domaine `kraftstoff` qui décide des
   // Anfragen, donc c'est lui qui décide de les rouvrir. Le magasin refuse de
@@ -722,7 +739,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
               annehmen={lt.annehmen} ablehnen={lt.ablehnen} toast={toast}
               wiederOeffnen={lt.anfrageWiederOeffnen} korrigieren={lt.freigabeKorrigieren}
               darfRevidieren={darfRevidieren} darfEntscheiden={darfEntscheiden}
-              pruefung={pruefungVon(a)} />
+              pruefung={pruefungVon(a)} schwelleProzent={schwelleProzent} />
           ))}
         </div>
         <div className="hint">{tt("Reihenfolge: älteste offene Anfrage zuerst. Beide Beträge bleiben dauerhaft gespeichert — der Vorschlag ist eine Rechenhilfe, freigegeben wird, was du einträgst.")}</div>

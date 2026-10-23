@@ -15,6 +15,7 @@ import { herkunftText } from "../../lib/herkunft.js";
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
 import { belegverlustPruefung } from "./plausibilitaet.js";
 import { doppelBelege } from "./doppelbeleg.js";
+import { VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js";
 // 24.09.2026 · n°453 — `berlinDatum` : la relance dit le JOUR du fait, jamais
 // son âge. Voir le pavé devant `tankbelegMahnungen`.
 import { berlinDatum, berlinTag } from "../../lib/dates.js";
@@ -904,6 +905,24 @@ export function doppelbelegSignale(beleg, anfragen) {
     .map((a) => a && a.beleg)
     .filter((b) => b && b.id !== beleg.id);
   return doppelBelege(beleg, andere);
+}
+
+/** ORDRE DE WILFRID (23.10 05h05, §0 bis — CONSIGNES-SIM5.md, commit
+ *  6acf3aacf) : « un montant DANS LA TOLERANCE se libère SEUL, HORS
+ *  TOLERANCE il attend une main. » Base de comparaison (ses mots) :
+ *  l'estimation (= `betragVorschlag`, déjà le km×verbrauch/100×prix
+ *  calculé à l'écran de l'Anfrage) et le Tankgeld demandé OU versé.
+ *  AUCUNE AUTORITE NEUVE : même tolérance que l'Alarmschwelle
+ *  (`VERBRAUCH_SCHWELLE_STANDARD`, repository.js#verbrauchRegeln) — une
+ *  seule valeur, lue par les deux usages, comme l'ordre l'exige.
+ *  `freigabeKorrigieren` (repository.js) reste un écrit ATOMIQUE pur :
+ *  cette décision vit à l'écran, AVANT l'appel, jamais dans le magasin. */
+export function korrekturBrauchtHand({ betragVorschlag, betragNeu, schwelleProzent }) {
+  if (!(betragVorschlag > 0)) return false; // rien a comparer : on ne juge pas ce qu'on ne connait pas
+  if (betragNeu == null || !Number.isFinite(+betragNeu)) return false;
+  const schwelle = +schwelleProzent > 0 ? +schwelleProzent : VERBRAUCH_SCHWELLE_STANDARD;
+  const abweichungPz = Math.abs(+betragNeu - betragVorschlag) / betragVorschlag * 100;
+  return abweichungPz > schwelle;
 }
 
 /** Saldi par Mitarbeiter (dérivés des bewegungen — jamais stockés) +

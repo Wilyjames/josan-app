@@ -116,7 +116,8 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
           aria-selected={seg === "einstellungen"} onClick={() => setSeg("einstellungen")}>⚙ {tt("Einstellungen")}</button>
       </div>
       {seg === "anfragen" && <LeitstandAnfragen lt={lt} fahrzeuge={fahrzeuge} toast={toast} weeks={weeks} drole={drole}
-        schreibRechte={schreibRechte} unterkunftKontext={unterkunftKontext} />}
+        schreibRechte={schreibRechte} unterkunftKontext={unterkunftKontext}
+        schwelleProzent={qRegeln.data ? qRegeln.data.schwelleProzent : null} />}
       {seg === "belege" && <LeitstandBelege lt={lt} wer={wer} toast={toast}
         fahrzeuge={fahrzeuge} preisEurL={preisEurL} drole={drole} />}
       {/* BUGS-947 S147-7 / S147-5 : la trace nomme l homme courant, et le

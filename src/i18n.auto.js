@@ -6649,6 +6649,7 @@ export default {
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Anfrage freigeben?": "Libérer cette demande ?",
+    "Betrag weit von der Schätzung entfernt — trotzdem freigeben?": "Montant très éloigné de l'estimation — libérer malgré tout ?",
     "Anfrage ablehnen?": "Refuser cette demande ?",
     "Nachweis akzeptieren?": "Accepter ce justificatif ?",
     "Ja, akzeptieren": "Oui, accepter",
@@ -20474,6 +20475,7 @@ export default {
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Anfrage freigeben?": "Release this request?",
+    "Betrag weit von der Schätzung entfernt — trotzdem freigeben?": "Amount far from the estimate — release anyway?",
     "Anfrage ablehnen?": "Reject this request?",
     "Nachweis akzeptieren?": "Accept this proof of performance?",
     "Ja, akzeptieren": "Yes, accept",
@@ -34292,6 +34294,7 @@ export default {
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Anfrage freigeben?": "Talep onaylansın mı?",
+    "Betrag weit von der Schätzung entfernt — trotzdem freigeben?": "Tutar tahminden çok farklı — yine de onaylansın mı?",
     "Anfrage ablehnen?": "Talep reddedilsin mi?",
     "Nachweis akzeptieren?": "Hizmet belgesi kabul edilsin mi?",
     "Ja, akzeptieren": "Evet, kabul et",
@@ -48111,6 +48114,7 @@ export default {
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Anfrage freigeben?": "Zatwierdzić ten wniosek?",
+    "Betrag weit von der Schätzung entfernt — trotzdem freigeben?": "Kwota znacznie odbiega od szacunku — zatwierdzić mimo to?",
     "Anfrage ablehnen?": "Odrzucić ten wniosek?",
     "Nachweis akzeptieren?": "Zaakceptować ten dowód wykonania?",
     "Ja, akzeptieren": "Tak, zaakceptuj",
@@ -61938,6 +61942,7 @@ export default {
     // 03.09.2026 — vagues de l apres-midi (rejeu, axes, finition) : chaines
     // rendues par les agents, posees par la session.
     "Anfrage freigeben?": "Aprobi această cerere?",
+    "Betrag weit von der Schätzung entfernt — trotzdem freigeben?": "Sumă mult diferită de estimare — aprobi totuși?",
     "Anfrage ablehnen?": "Respingi această cerere?",
     "Nachweis akzeptieren?": "Accepți această dovadă de prestație?",
     "Ja, akzeptieren": "Da, acceptă",
