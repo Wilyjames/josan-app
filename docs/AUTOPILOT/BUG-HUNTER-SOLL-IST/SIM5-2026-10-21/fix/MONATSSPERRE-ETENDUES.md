@@ -111,9 +111,17 @@ banc de le fixer, comme la maison le fait déjà (`antwortLage(eintrag, { jetzt 
   l'étendue retirée, les **cinq** clauses rougissent et les **deux** gardes
   restent vertes. Le banc est sensible à ce qui compte, et à rien d'autre.
 * **Voisinage** : `src/modules/unterkunft/` entier — **83 fichiers / 1 126
-  clauses / 0 rouge** ; puis les 27 bancs hors module qui nomment `tagSetzen`,
-  `monatSperre` ou `unterkunftRepository` (`.../voisins.txt`).
-* **Gate Sweep** de la porte touchée, et la suite du balayage.
+  clauses / 0 rouge** ; puis les **27 bancs hors module** qui nomment
+  `tagSetzen`, `monatSperre` ou `unterkunftRepository` — **27 fichiers / 463
+  clauses / 0 rouge** (`.../voisins.txt`).
+* **Gate Sweep de la porte touchée** (`--tor unterkunftRepository.tagSetzen`) :
+  `CLOSED MONTH` **vert à la l.525**, les onze contrôles inchangés — les deux
+  `ohne` restants sont ceux que la fiche documente (MISSING REASON G0, RÜCKWEG
+  R2).
+* **La suite du balayage** : `src/__tests__/gate-sweep` — **3 fichiers / 55
+  clauses / 0 rouge**, et le balayage régénéré donne **684 portes, 522
+  écrivantes, 0 rot**. L'artefact `src/diagnose/gate-sweep.json` est **rendu à
+  son état**, jamais poussé.
 
 ## Ce qui reste, et ce que je ne touche pas dans ce commit
 
