@@ -1,0 +1,25 @@
+# LE ROUGE EST DANS L'ORDRE LUI-MÊME — mutations JETABLES de VerlaufView.jsx,
+# fichier restauré et vérifié par cmp octet pour octet (jamais livré)
+
+########## (a) LE REMPLACEMENT 1:1 TEL QU'ORDONNÉ (borné, dépendances inchangées)
+     × lecture ENTIÈRE sans la période aux dépendances, ou BORNÉE avec elle
+     × si la lecture se borne, l'effet doit dépendre de la période
+AssertionError: lecture bornée : elle DOIT se rejouer quand la période change:
+               expected 'nurKey' to match /fPeriode/
+      Tests  2 failed | 5 passed (7)
+
+########## (b) LE CORRECTIF COMPLET (borné ET rejoué : ligne 266 + les deps l.288)
+      Tests  7 passed (7)
+
+# LA CLAUSE ⑥ N'EST DONC PAS UN GEL : elle AUTORISE le bon correctif et
+# INTERDIT le dangereux. C'est le lien lecture/période qu'elle garde, pas
+# l'état d'aujourd'hui.
+
+# LES FAITS JOUÉS (pas supposés) :
+#   verlaufSpanne("alle", {vides})            -> {}
+#   spanneWeit({})                            -> null      (= lecture ENTIÈRE)
+#   verlaufSpanne("monat", {monat:"2026-09"}) -> { von: 2026-09-01, bis: 2026-09-30 }
+#   spanneWeit(ci-dessus)                     -> { von: 2026-08-31, bis: 2026-10-01 }
+#
+# restauration : cmp src/modules/verlauf/components/VerlaufView.jsx <orig> -> identique
+#                git diff --stat  ->  VIDE
