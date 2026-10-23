@@ -470,6 +470,16 @@ Share-ID effacée, mot de Wilfrid 04 h 38, aucune ligne à changer) reste à
 O1. Aucun de mes deux fichiers n'est cité ligne-à-ligne par LAUF-4
 (vérifié) ; aucune phrase neuve au dictionnaire.
 
+RENDU (02 h 55) : rouge d'abord CONSTATÉ (5/5 rouges), puis la correction
+aux deux portes nommées — `schichtModell` transmet `sap` et `shareId` sans
+porte `nurVoll` (le Helfer les lit comme le Sakra), la carte peint les deux
+lignes nommées (« SAP-Nr. », « Share-ID »), « — » quand le plan ne les
+porte pas (F2), lecture seule. Banc sim5-a4 VERT 5/5 ; voisin
+wortlaut-552 VERT 40/40 ; lint 0. La clause ④ épingle la vérité de la
+semaine copiée (SAP gardé, Share « — ») sans toucher App.jsx:2695.
+
+**Istzeiten : A4 rendu 0e2592a2d.**
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
