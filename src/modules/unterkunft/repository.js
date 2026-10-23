@@ -1255,7 +1255,7 @@ const _zuordnungen = {
     // sans qu'aucun geste ne l'ait dit. Le garde du module tranche, une
     // seule fois ecrit.
     const zFehler = zuordnungFehler({ ...z, bis: ende });
-    if (zFehler) throw new Error(zFehler);
+    if (zFehler) throw new Error(zFehler); for (const m of auszugMonate({ alt: z, ende })) await monatSperrePruefen(m, "Zuordnung beenden"); // VERROU ABSENT 23.10 : cette porte ne demandait AUCUN mois, alors que sa jumelle wiederOeffnen (l.1306) le demande — on vidait un mois clos librement sans pouvoir le remplir
     // 04.09.2026, ronde ABC : le terme d'AVANT est gardé sur la pièce — sans
     // lui, `wiederOeffnen` devrait deviner ce que la clôture a écrasé
     // (modèle `_vertraege.beenden`, ronde 7).

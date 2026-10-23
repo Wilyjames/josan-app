@@ -410,3 +410,74 @@ et le nouveau. **Un sur-appel pré-existant reste nommé et non corrigé** : dan
 branche du premier jour de `tagSetzen`, l'ancienne règle demande aussi le mois de
 l'ancien `bis` alors qu'une seule nuit s'en va. Le resserrer n'est pas « étendues »
 et toucherait à un vert existant.
+
+---
+
+# PORTE ⑦ — `zuordnungBeenden` : ET LÀ, LE VERROU N'EXISTAIT PAS DU TOUT
+
+**O6 · 23.10.2026, 06 h 50.** Septième porte — et la première d'une **autre
+famille**, routée sous `MONATSSPERRE-VERROU-ABSENT-01`.
+
+## Le constat, mesuré en jouant les portes
+
+Les six portes précédentes demandaient **trop peu** de mois. Celle-ci n'en
+demandait **aucun**. Mesure sur le magasin en mémoire, **août 2026 clos**
+(`evidence/VERROU-ABSENT/releve.txt`) — **huit** portes de ce fichier écrivent
+ou déplacent une période dans un mois clos sans rien demander :
+
+| porte | le cas joué | aujourd'hui |
+| --- | --- | --- |
+| `belegen` | un séjour 01.07 → 30.09 **à travers** août | **passe** |
+| `belegen` | un séjour **entièrement dans** août | **passe** |
+| `zuordnung.anlegen` | 01.07 → 30.09 à travers août | **passe** |
+| `vertrag.anlegen` | 01.07 → 30.09 à travers août | **passe** |
+| `zuordnung.aendern` / `.beenden` | vident août | **passent** |
+| `vertrag.aendern` / `.beenden` | éteignent le loyer d'août | **passent** |
+
+## Ce qui rend le constat indéfendable, c'est la jumelle
+
+`zuordnungWiederOeffnen` (l.1306) **demande** le verrou — je viens de la
+renforcer (porte ⑤). On pouvait donc **vider** un mois clos librement, et pas le
+**remplir**. Ce n'est pas une politique : c'est un trou. Et `beenden` écrit le
+`bis` exactement comme `freigeben` (l.687), qui demande le verrou depuis le
+train 4.
+
+**Ce n'est pas dans `BEFUNDE-M4`** (relu, 6 lignes) : sa ligne 5 est la **même
+famille** — « n°466 classe A : le verrou du mois ne juge que le début de la
+période », Leistungszeitraum 28.10 → 30.11 avec novembre clos — mais pour le
+module **`ln`**, qui n'est pas à moi. Constat neuf, donc, et routé.
+
+## Ce que je n'ai pas touché, et pourquoi
+
+**`belegen` est une décision de politique, pas une mesure** : refuser de **loger
+un homme** sur une période qui touche un mois clos arrête un geste du quotidien,
+et un séjour **entièrement** dans un mois clos passe aujourd'hui. Je mesure, je
+nomme, je pose la question — et je ne l'impose pas. L'ordre de passage que je
+recommande est dans le routage.
+
+## Le correctif
+
+Le calcul est **celui de `freigeben`** (`auszugMonate`) : même geste, même
+autorité de mot. **Aucune ligne n'est ajoutée** au fichier cité : la l.1258 porte
+le contrôle **DOUBLE CLICK** du Drehbuch du 28.11, prouvé sur
+`if (zFehler) throw new Error(zFehler);` — cet acte reste **en tête** de sa
+ligne et le verrou vient derrière, sur la même ligne (`numstat 1 1`). Le Gate
+Sweep donne maintenant **deux** contrôles à cette ligne : `DOUBLE CLICK gruen
+1258` **et** `CLOSED MONTH gruen 1258`.
+
+## Les mesures
+
+* **Rouge d'abord** : 4 rouges / 2 verts. La clause ② chiffre le dégât : avant le
+  correctif, `beendet` passe à `true` **à travers un août clos**.
+* **Vert après** : **6/6**.
+* **Deux sondes, chacune avec son assertion d'applicabilité** :
+  * **A** — le verrou entier retiré (l'état d'avant) : **①②③④** rougissent ;
+  * **B** — le verrou placé **avant** le garde de forme : **⑥ seule** rougit.
+    Cette clause **fixe l'endroit de l'appel** : une date à l'envers doit nommer
+    **sa** faute (« Ende liegt vor dem Beginn »), pas celle du mois.
+* **Voisinage** : module entier — **90 fichiers / 1 172 clauses / 0 rouge** ; les
+  **199 bancs hors module** qui nomment la Zuordnung — **4 089 clauses / 0
+  rouge**.
+* **Gate Sweep** : `CLOSED MONTH gruen 1258`, `DOUBLE CLICK gruen 1258`,
+  `IDEMPOTENCE gruen 1247`, `AUDIT gruen 1265`, `GOOD ACTOR gruen 1338` ;
+  `MISSING REASON` reste `ohne` avec son motif (la porte ne défait rien).

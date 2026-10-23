@@ -1,0 +1,12 @@
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-7-la-cloture-d-une-zuordnung.test.js (6 tests | 4 failed) 4042ms
+     × ① RACCOURCIR : un AOÛT clos refuse la clôture, et le refus nomme août 2968ms
+     × ② et RIEN n'est écrit : l'affectation n'est pas close et son terme n'a pas bougé 251ms
+     × ③ ALLONGER : un AOÛT clos refuse aussi — la clôture peut faire NAÎTRE des nuits 207ms
+     × ④ LA FIN OUVERTE : les nuits perdues vont jusqu'à MAINTENANT, et un AOÛT clos refuse 209ms
+AssertionError: aout se vidait : la cloture doit etre refusee: expected null to be truthy
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-7-la-cloture-d-une-zuordnung.test.js:100:64
+AssertionError: elle n'est pas close: expected true to be falsy
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-7-la-cloture-d-une-zuordnung.test.js:111:50
+AssertionError: des nuits naissaient en aout : la cloture doit etre refusee: expected null to be truthy
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-7-la-cloture-d-une-zuordnung.test.js:122:78
+AssertionError: une affectation sans terme perd ses nuits jusqu'a aujourd'hui: expected null to be truthy
