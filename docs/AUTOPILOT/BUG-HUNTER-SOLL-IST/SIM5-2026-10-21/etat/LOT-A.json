@@ -407,5 +407,16 @@
     "banc": "sim5-schulung-avis-ort-und-datum.test.js — 14/14 vert. Rouge d'abord 10/3, les 3 verts etant les ACQUIS (⑩ ⑪ ⑫). Cas ⑭ : le cablage de l'ecran, et il dit lui-meme qu'il prouve le cablage et pas le pixel.",
     "voisins": "src/modules/verwaltung : 80 fichiers, 1018 tests, TOUT VERT. RESERVE : la suite complete tourne au moment du commit ; son resultat sera rapporte dans un commit suivant, vert ou rouge.",
     "preuves": "fix/SCHULUNG-VERWALTUNG-RENDUE.md, evidence/SCHULUNG-RENDUE/mesures.txt, ROUTAGE.jsonl derniere ligne"
+  },
+  "kraftstoff_reprise_relue": {
+    "etape": "reprise 4743e0e79 relue en lecture seule : 4 de mes 7 points tenus, 3 non tenus",
+    "tenus": "② la promesse au present est devenue vraie (korrekturBrauchtHand lit LA MEME valeur ; dans la tolerance, pas de geste de plus ; hors tolerance, une main) ; ③ la phrase vraie est revenue (VerbrauchWoche.jsx:104) ; ⑤ resolu par ② — le banc ne verrouille plus un mensonge ; ⑦ le Verlauf est best-effort, avec la reference ln/repository.js:34 que je citais",
+    "non_tenus": "① le 1:1 ; ④ le scenario enregistre ; ⑥ le motif de refus 0/5 (preexistant, imputation inchangee)",
+    "le_fait_le_plus_utile": "« restaure 1:1 (246/246) » est vrai de la LONGUEUR et faux des NUMEROS DE LIGNE : 5 entrees de table d'ancres decalees (631 citations) + 1 ancre disparue (131) = 762. Les deux hunks de VerbrauchWoche se compensent en NOMBRE (+8 l.71, -8 l.89) et deplacent quand meme ce qui est entre eux. KraftstoffLeitstand 126 -> 138 -> 139 : UNE LIGNE PIRE qu'au commit relu.",
+    "leur_position_que_je_soutiens": "ils refusent le padding — « fabriquer un remplacement en supprimant du code existant aurait casse la fonctionnalite ou rendu le code obscur ». C'est juste. Le remede pour un fichier qui doit GRANDIR n'est pas le coussin : c'est la table d'ancres mise a jour, par l'outil.",
+    "un_nombre_contredit": "ils ecrivent KraftstoffAnfrage.jsx « 910 -> 959 » : mesure 925 / 925 / 959 / 967, aucune paire ne donne cela. bcdf94f76 NE TOUCHAIT PAS ce fichier, il etait donc CORRECTEMENT hors de mes 7 points ; mais le commit « 1:1 rendue » lui ajoute 8 lignes, sur le fichier LE PLUS CITE des trois (1117 citations, l.471 x164).",
+    "une_erreur_de_moi_ecrite": "ma premiere requete sur le motif de refus cherchait la chaine AVEC un point final que la source ne porte pas : 0/5 pour la mauvaise raison. Refait sur la chaine exacte, le 0/5 se confirme — mais il ne se confirmait pas quand je l'ai cru. 2e fois dans ce dossier ; la 1re etait une fausse trouvaille.",
+    "lecture_seule": "git show sur leur branche, SANS la sortir. Leur suite non rejouee, et je le dis.",
+    "preuves": "fix/RELECTURE-TOLERANCE-KRAFTSTOFF-REPRISE.md, evidence/KRAFTSTOFF-REPRISE/mesures.txt, ROUTAGE.jsonl derniere ligne"
   }
 }
