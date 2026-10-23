@@ -1,4 +1,4 @@
-# PROMPT DE REPRISE — SIM5, 23.10.2026 (à jour 10 h 40 Berlin : trains 2 et 3 EN PRODUCTION ; suite du train 4 ROUGE, 50 tests — voir §13)
+# PROMPT DE REPRISE — SIM5, 23.10.2026 (à jour 10 h 55 Berlin : trains 2 et 3 EN PRODUCTION ; suite du train 4 ROUGE, 50 tests — §13 l_état, §14 le triage et les décisions)
 
 > **Colle ce fichier entier comme premier message dans la nouvelle fenêtre** (autre compte).
 > Il est écrit pour être exécuté tel quel : il dit l'état, les règles, et le prochain geste.
@@ -483,7 +483,7 @@ est la feuille de route du train 5, et rien n'empêche de commencer à l'écrire
 d'abord). La seule chose interdite pendant ce temps : jouer une suite complète **sur la même
 machine** que celle qui en joue déjà une.
 
-## 13. ÉTAT RÉEL DU TRAIN 4 — LA SUITE COMPLÈTE EST ROUGE (relevé du coordinateur, 23.10 ~08:25 UTC)
+# 13. ÉTAT RÉEL DU TRAIN 4 — LA SUITE COMPLÈTE EST ROUGE (relevé du coordinateur, 23.10 ~08:25 UTC)
 
 Tête mesurée : `sim5/train-4-compo` **03b2d725e** (chaîne committée ; Gate Sweep 38/38, kontrollen
 point fixe en 2 passes, deux portes 0/0, banc 192/192, netzsperre 5/5, build `index-CGHMHvAt.js`).
@@ -601,7 +601,7 @@ Les 50 tests, nommés (fichier > describe > test) :
 
 ---
 
-# 13. LA SUITE DU TRAIN 4 EST ROUGE — 50 TESTS, ET CE QU'IL FAUT EN FAIRE
+# 14. LE TRIAGE DES 50 ROUGES — qui corrige quoi (coordination principale)
 
 **Fait, 23.10 à 10 h 33 Berlin** (preuve poussée :
 `…/SIM5-2026-10-21/TRAIN-4/suite-complete.txt`, `sim5/kampagne` `7de2753e4`) :
@@ -618,7 +618,7 @@ TOTAL : 50 rouges, 37 515 verts
 branches était verte **seule**, et c'est leur **fusion** qui casse. Ne cherche pas à poser « la
 partie saine » : un train se pose entier ou pas du tout.
 
-## 13.1 Les 50 rouges, groupés (le gros du lot est UNE famille)
+## 14.1 Les 50 rouges, groupés (le gros du lot est UNE famille)
 
 | rouges | fichier | lecture |
 |---|---|---|
@@ -634,7 +634,7 @@ partie saine » : un train se pose entier ou pas du tout.
 | 2 | `audit-schirm-rendu.test.js` | rendu des écrans |
 | 1 chacun | `design.klassen-existieren`, `schirme-nach-abbildung`, `i2-das-kabel-…-w7`, `audit-gesten-und-gardes`, `n140-grenze-bleibt-zu`, `n461-projektionen-…`, `sim5-x04-…nachweis`, `sim5-x04-…material`, `v10.be-semoirs-onglets-310`, `smart-s6-ersatz-kette-host`, `agenten-konf2-s02-…`, `agenten-06-09-praesenz-…`, `sim5-x05-zwei-stille-verweigerungen` | divers |
 
-## 13.2 Le triage, et qui corrige quoi
+## 14.2 Le triage, et qui corrige quoi
 
 1. **LA FAMILLE DU PLAN (environ 32 rouges sur 50) — commence par là, et soupçonne-moi.**
    Deux changements du plan se rencontrent pour la première fois dans ce train : **mon
@@ -662,7 +662,7 @@ partie saine » : un train se pose entier ou pas du tout.
    discipline : **confronter à `BEFUNDE-M4.jsonl`** (un rouge peut être un constat tenu ouvert),
    puis corriger en 1:1.
 
-## 13.3 Ensuite
+## 14.3 Ensuite
 
 - Rejouer la suite complète **entière** sur la nouvelle tête (pas seulement les fichiers
   corrigés : c'est la fusion qui casse, donc c'est l'ensemble qui doit redevenir vert).
@@ -672,7 +672,7 @@ partie saine » : un train se pose entier ou pas du tout.
   retenir tout le reste : les trains 2 et 3 sont en production, rien n'oblige le train 4 à être
   gros.
 
-## 13.4 Mesures du coordinateur sur le triage (03b2d725e, lecture des assertions — rien n'est encore corrigé)
+## 14.4 Mesures du coordinateur sur le triage (03b2d725e, lecture des assertions — rien n'est encore corrigé)
 
 **(2) CINQ LANGUES — ce n'est PAS « trois entrées manquent ».**
 La clef « Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen. » existe DEUX fois, avec des mots différents :
@@ -701,3 +701,38 @@ C'est un choix de mots, pas une garde. À trancher par la principale.
 - Correction : poser la classe dans la feuille, et l'ancre (`data-testid`) sur le bouton d'enregistrement du seuil. On ne touche pas au JSON : il est écrit par l'outil seul.
 
 **i2-das-kabel-in-app-jsx (w7)** : la regex `const nurLesenStop=(r)=>{if(!nurLesen)return false;toast(tt(lesegrund(r))` ne trouve plus sa ligne. La forme de `nurLesenStop` a changé à la fusion ; le suspect est la garde X04/LNView, à confronter. App.jsx appartient à O1 : on remplace, on n'insère jamais.
+
+## 14.5 Décisions de la coordination principale sur ces mesures (23.10, 10 h 55)
+
+**(2) Cinq langues — la question du coordinateur est tranchée : son Vorschlag est retenu.**
+Il n'y avait pas « trois entrées manquantes » mais **deux traductions concurrentes** de la même
+phrase, posées par deux lignes différentes (O1 dans `i18n.auto.js`, O4 dans `i18n.js` sous
+`O4_STAMM_REFUS`), et c'est `i18n.auto.js` qui gagne au rendu. Donc :
+1. la clef **reste dans `i18n.auto.js`** — c'est son foyer, O4 l'avait écrit lui-même
+   (« à la fusion, la clef rejoint `i18n.auto.js` et le bloc se retire ») ;
+2. le bloc `O4_STAMM_REFUS` **sort de `i18n.js`** (remplacement 1:1, pas une insertion) ;
+3. l'`ATTENDU` tr/pl/ro du banc `sim5-x05-refus-der-paie-fuenf-sprachen` **se réécrit avec sa
+   source** (`e0704a0b3`), exactement comme la règle le demande pour une prémisse périmée.
+**Deux choses à ne pas perdre** : ce n'est **pas** une garde qu'on relâche, c'est un **choix de
+mots** entre deux formulations ; et **aucune des deux n'a été relue par un locuteur** — à faire
+relire en turc, polonais et roumain dès que possible, et à redire à Wilfrid. Tant que ce n'est
+pas relu, la phrase est *correcte mais non attestée* : elle ne doit pas servir de modèle à
+d'autres traductions.
+
+**(3) Ancres et classes — ce n'est pas la fusion, c'est le lot Kraftstoff.** La classe
+`.kf-einst` est écrite dans `KraftstoffEinstellungen.jsx` sans exister dans aucune feuille, et
+l'ancre `kraftstoff.verbrauch-schwelle-speichern` est citée par le registre sans être posée dans
+l'écran ; les deux étaient **déjà ainsi sur la branche source `eefdb78e9`**, qui n'était donc pas
+verte seule. Correction : **poser la classe** dans la feuille et **poser l'ancre**
+(`data-testid`) sur le bouton d'enregistrement du seuil ; **on ne touche pas au JSON**, il est
+écrit par l'outil. Leçon à retenir pour le train 5 : une branche n'entre dans un train que si
+elle est verte **seule**, registres compris.
+
+**(4) `i2-das-kabel-in-app-jsx` (w7)** : une regex du banc ne retrouve plus sa ligne parce que la
+forme de `nurLesenStop` a changé. Même discipline : si le comportement est le même, **la regex se
+réécrit avec sa source** ; si le comportement a changé, c'est le code qui se corrige. Ne jamais
+élargir la regex « pour qu'elle passe » : une garde qui ne reconnaît plus rien est une garde
+morte.
+
+**(1) La famille du plan reste la grosse part et le premier travail** : voir §14.2, point 1.
+Commencer par `w2-zwei-planer-eine-woche.test.js`.
