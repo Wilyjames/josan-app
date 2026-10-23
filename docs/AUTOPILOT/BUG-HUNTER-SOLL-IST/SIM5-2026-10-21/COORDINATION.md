@@ -3826,3 +3826,29 @@ M04), branche `sim5/kap-14-material`. Créneau rendu.
 ## 23.10, 03 h 40 (reel, Berlin, `date`) — STAGING POSÉ index-6_SYAMZ3.js (train 2, tete cc61e6dc6)
 
 **Geste :** `npm run deploy:staging` depuis l arbre de pose `Temp/josan-train2` (tete verifiee cc61e6dc6, 0 fichier modifie), par le terminal de Wilfrid (mot de pose donne d avance, §0 bis 22 h 43) : build vite 9,85 s, « Build unique verifie : il porte les deux mondes et choisit par l hote, publication staging », 213 fichiers televerses, worker `josan-app-staging` version d71d677a-2052-43a0-a8e7-9f34d088eb0a, temoin ecrit (deploy-zeuge : le staging a recu index-6_SYAMZ3.js (cc61e6dc6)). **Preuve du build servi (sonde independante, lecture) :** `https://josan-app-staging.josan-cockpit.workers.dev/` reference `index-6_SYAMZ3.js` ; le bundle servi fait 2 045 881 octets, md5 05689dad3178 = le build local de cc61e6dc6, CONFORME ; sw.js 200. Migrations staging : aucune (130000 deja posee). **Les lignes de mesure peuvent se connecter**, une a la fois, dans l ordre du coordinateur : mini-creneau QM (Urlaub lisible ; Tankanfragen = ecran sans la file, connu, O1 train 3), S1-bureau en einsatzleiter (Stammdaten lisibles, ecriture refusee avec motif ; RES-MUET), S1-planung ((b) saisie non perdue, (e) plan_woche_schreiben), Lohn (ÜZ). Recharger une fois avant de mesurer (Service Worker, quatre minutes de garde). **Production :** des que ces preuves sont poussees, `deploy:beide` (le temoin staging ne vaut que trente minutes pour la porte de production, donc le staging se repose a l identique juste avant), puis migration 20261022130000 en production, sondes, « POSE FAITE ».
+
+## 23.10, 01 h 43 UTC (réel) — QM : mini-créneau (a) rendu
+
+Une seule connexion (`p-rolle-qm`), script
+`scripts/sim5/qm-minicreneau-a-urlaub.mjs`, 10 min, lecture seule.
+Rechargement unique fait (garde Service Worker). `build_servi` CONFORME :
+`index-6_SYAMZ3.js`.
+
+1. **Urlaub (/antr) : CONFIRMÉ LISIBLE**, positivement — l'écran charge
+   intégralement et affiche un contenu réel structuré (OFFEN/IN
+   PRÜFUNG/RÜCKFRAGE/GENEHMIGT/ABGELEHNT/STORNIERT + CHECK-IN-PROTOKOLL,
+   avec compteurs), sans aucun refus ni redirection. Contraste net avec
+   ma mesure du créneau 11 (22.10 20h46-20h50 UTC) où `/antr` redirigeait
+   vers `/fuel` avec un refus explicite — le droit nouveau de Wilfrid est
+   bien arrivé sur ce build.
+2. **Incident de parcours, corrigé avant tout commit** : le premier
+   screenshot plein-écran de `/antr` listait des dizaines de personnes
+   réelles hors des cinq sujets du jeu (staging partagé avec une autre
+   campagne, même cause que l'incident Unterkunft du 22.10 20h46 UTC) —
+   supprimé avant tout commit, jamais poussé. Détail :
+   `evidence/MINICRENEAU-A-QM/INCIDENT-filtrage-noms-001.md`.
+3. **Tankanfragen (/fuel)** : noté comme convenu, pas de creusage — rien
+   de nouveau, connu, routé train 3.
+4. Aucun geste d'écriture tenté.
+
+Détail complet : `etat/TRAIN-QM.json#minicreneau_a_23_10_01h41_UTC`.
