@@ -559,6 +559,53 @@ avec les chiffres :
   (230) est 35 lignes AVANT mon insertion : AUCUNE ligne citée décalée,
   aucune touchée. Rien à réaligner.
 
+## Relecture adverse : sim5/korrektur-adresse-aus-text (pas du 03 h 26)
+
+Pièces : ced4a6a73 (helper `adresseAusText`, geo.js) et bb7a9e0d0
+(AdressenErfassen). Lecture seule, chaque point de la liste mesuré.
+
+VÉRIFIÉ SANS ÉCART — le fond est juste :
+- **Jamais le vrai réseau** : banc helper = `fetch` remplacé dans CHAQUE
+  clause et restauré en afterEach, textes distincts par clause (pas de
+  cache croisé) ; banc écran = `suchen` injecté, rendu statique, le repos
+  (④) ne cherche pas.
+- **Pas de recherche à la frappe** : compteur `verlassen` avancé au `onBlur`
+  seul, effet sur [signal], texte inchangé ignoré ; clause ⑥ du banc le
+  tient à la source (`onChange` n'appelle jamais `suchen`).
+- **Cadence 1,1 s et cache** : `geoPause()` (GEO_LAST+1100) avant Nominatim,
+  repli Photon sans seconde pause — patron maison EXACT
+  (geocodeMitGrund:171-196) ; cache `geoadr:` par empreinte (n°443), le 429
+  se nomme et ne se met JAMAIS en cache (S128-6, testé), le fait
+  « introuvable » en mémoire de session seule, l'adresse trouvée persistée.
+- **La proposition n'entre qu'au clic** « Übernehmen » ; « gleich » se tait ;
+  frontière DE fermée au repli aussi (Paris refusé, n°140) ; motif nommé
+  partout (6 grunds → mots ×5 ; « Keine Adresse in Deutschland gefunden
+  für » + valeur hors tt) ; 8 clés ×5, « Übernehmen » déjà ×5.
+- **geoFrage réutilisé tel quel** : le parseur rend l'adresse entière, le
+  contrat {punkt: lesen(j), grund} est tenu (le nom `a.punkt` est trompeur
+  mais juste).
+
+TROUVAILLES — 3 (2 faibles, 1 note), chiffres à l'appui :
+- **T1 (faible)** : les 8 lignes i18n (hunks 8493/22299/36096/49894/63700)
+  DÉCALENT les lignes d'i18n.auto.js après 8493, et le +79 d'AdressenErfassen
+  (dès la l.20) décale ses lignes 74/93/99/116 citées — MAIS les 21 citations
+  « i18n.auto.js:N » et toutes celles d'« AdressenErfassen.jsx:N » vivent en
+  COMMENTAIRES et rapports appariés par TEXTE (lohn-transversal-konkurrenz,
+  agenten-bauD, harmonie-m3), et heritage.test.js ne vérifie que l'existence
+  du fichier (⑧) ou un minimum de lignes (⑪) : AUCUN banc vivant ne casse.
+  geo.js : cité ≤ 190, insertion à 233+ — zéro décalage. Ces numéros en
+  commentaire étaient déjà périmés avant ce commit.
+- **T2 (faible)** : clés i18n posées MI-BLOC, pas en fin de bloc — même
+  écart d'uniformité que le lot C (la fusion le règle déjà).
+- **T3 (note)** : « n'entre qu'au clic » est prouvé à la source et au repos,
+  mais le clic « Übernehmen » → champ n'est pas exercé au rendu ; le câblage
+  (`onUebernehmen` → `setWerte`) est lu juste — une clause DOM au clic
+  serait le témoin complet.
+
+**Istzeiten : relecture adresse — 3 trouvailles (2 faibles : décalages de
+lignes sans casse mesurée, clés mi-bloc ; 1 note : le clic Übernehmen non
+exercé au rendu). Le fond : réseau, cadence, cache, clic, motifs — JUSTE.**
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
