@@ -3902,3 +3902,60 @@ sur `sim5/kap-21-qm`, qui contient déjà `sim5/kampagne` @ `a2053a3da`
 fusionné — un simple `git fetch && git merge sim5/kap-21-qm` (ou
 équivalent) depuis une session qui PEUT écrire sur `sim5/kampagne`
 suffit à le récupérer sans rien perdre.
+
+## 23.10, 01 h 57 UTC (réel) — S1-bureau : (a)(c) rendu sur `p-rolle-einsatzleiter`
+
+Créneau joué après « QM : mini-créneau (a) rendu » (01h43, sim5/kap-21-qm
+`bd12cba57`) et confirmation écrite de S1-planung (« aucune session vivante
+sur p-rolle-einsatzleiter », `5c1f4fa4a`). `build_servi` conforme
+(`index-6_SYAMZ3.js`) aux deux connexions.
+
+**Piège trouvé et contourné (à noter pour les lignes suivantes) :** la
+toute première charge reste bloquée sur « WIRD GELADEN » indéfiniment
+(même symptôme connu de saturation app_state/profiles) — **le rechargement
+unique annoncé par STAGING POSÉ (Service Worker) est OBLIGATOIRE avant de
+mesurer quoi que ce soit**, pas seulement une précaution : sans lui, le
+menu entier reste à 0 entrée et toute mesure dirait à tort « droit absent ».
+Après un seul reload + attente patiente (jusqu'à ~45 s), le menu charge
+intégralement.
+
+**(a) Stammdaten lisibles + écriture refusée avec motif :**
+- **LECTURE CONFIRMÉE.** Les 5 sujets du jeu (Alice/Benoit/Cem/Daria
+  Muster, Elena Beispiel) sont visibles dans l'écran Stammdaten
+  (`menue-eintrag-stamm`, groupe VERWALTUNG) sous einsatzleiter.
+- **ÉCRITURE : REFUSÉE EN RÉALITÉ, mais SILENCIEUSEMENT (pas « avec
+  motif » comme annoncé).** Tentative sur le champ Telefon (non
+  identifiant) de la ligne `tr[data-ma="Alice Muster"]` (valeur avant :
+  vide) : le champ affiche aussitôt la nouvelle valeur après le blur
+  (comportement normal de `StammTextFeld`, qui met à jour l'affichage
+  AVANT que l'écriture réseau réussisse ou échoue — App.jsx:905-907),
+  AUCUN toast de refus n'apparaît. **Vérification par reconnexion +
+  rechargement complet** (doctrine de la campagne) : le champ est revenu
+  **VIDE** — l'écriture n'a PAS persisté. Le refus est donc réel et
+  correct (aucune fuite de droit), mais **sans motif visible à l'écran**
+  : écart mineur entre l'annonce (« refusée avec motif ») et le
+  comportement observé (refusée silencieusement, côté serveur). Pas de
+  toast, pas de `.jg-err`, rien. Candidat `ABW-EINSATZLEITER-STAMM-REFUS-MUET`
+  à router à qui tient le lot O6/torWache stammdaten, pour décider si un
+  toast doit être ajouté ou si le silence est volontaire.
+- Aucune donnée réelle touchée (sujet du jeu seul, valeur restaurée vide
+  de toute façon par le rechargement — rien à restaurer en plus).
+
+**(c) RES-MUET (BESTAETIGUNG-RES-MUET) sur UnbestaetigtBoard :**
+- Écran `unbest` accessible sous einsatzleiter (confirmé, groupe
+  KOMMUNIKATION).
+- **NON EXERCÉ ce passage** : une seule ligne ENTSCHIEDEN existait au
+  moment de la mesure, et elle ne portait pas un sujet du jeu — je n'ai
+  pas rejoué un geste sur la ligne d'un tiers non vérifié (règle §0 bis,
+  conséquence directe de mon propre incident Andrei Popescu du 22.10).
+  Blanc honnête, pas un échec : RES-MUET reste à vérifier en direct dès
+  qu'une ligne Entschieden d'un sujet du jeu existera (ou qu'un geste
+  volontaire sur un sujet du jeu sera demandé explicitement).
+
+**Captures** : toutes SCOPÉES (en-tête/compteurs ou ligne unique du sujet
+du jeu, jamais la liste entière) — leçon QM appliquée (staging partagé
+avec une autre campagne). `evidence/creneau-einsatzleiter-23-10/`.
+
+**Déconnexion écrite** : contexte `p-rolle-einsatzleiter` fermé, état
+réécrit, aucun navigateur résiduel. **S1-planung peut reprendre le
+compte.**

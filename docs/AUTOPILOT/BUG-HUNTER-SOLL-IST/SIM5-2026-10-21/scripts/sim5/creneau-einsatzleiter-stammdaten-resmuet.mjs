@@ -34,12 +34,25 @@ async function main() {
   const c = await ouvrirCompte(browser, "p-rolle-einsatzleiter", { pfad: "/" });
   const r = { quand: new Date().toISOString(), compte: "p-rolle-einsatzleiter" };
   try {
+    // STAGING POSE demande un RECHARGEMENT UNIQUE avant de mesurer (Service
+    // Worker, garde de 4 min) -- confirme necessaire par diagnostic prealable
+    // (premiere charge reste bloquee sur WIRD GELADEN, le menu n'apparait
+    // qu'apres ce reload).
+    await c.page.reload({ waitUntil: "domcontentloaded", timeout: 30000 }).catch((e) => { r.reload_erreur = String(e.message || e); });
+    let nbAnkersAttente = 0;
+    for (let i = 0; i < 15; i++) {
+      nbAnkersAttente = await c.page.locator('[data-anker^="menue-eintrag-"]').count().catch(() => 0);
+      if (nbAnkersAttente > 0) break;
+      await c.page.waitForTimeout(3000);
+    }
+    r.menu_charge_apres_reload = nbAnkersAttente > 0;
+
     r.build_servi = await c.page.evaluate(() => {
       const s = Array.from(document.querySelectorAll("script[src]")).map((x) => x.getAttribute("src"));
       const i = s.find((x) => /index-.*\.js/.test(x || ""));
       return i ? i.replace(/^.*\//, "") : null;
     }).catch(() => null);
-    console.log("build_servi:", r.build_servi);
+    console.log("build_servi:", r.build_servi, "menu charge:", r.menu_charge_apres_reload);
     if (r.build_servi !== BUILD_ATTENDU) {
       r.verdict_global = `ARRET : build_servi (${r.build_servi}) != attendu (${BUILD_ATTENDU})`;
       console.error(r.verdict_global);
@@ -62,62 +75,55 @@ async function main() {
           a.verdict_lecture = "Ecran Stammdaten ouvert mais aucun des 5 sujets du jeu trouve dans le texte visible -- a verifier via capture.";
         } else {
           a.verdict_lecture = `Lecture confirmee : ${a.sujets_jeu_visibles.join(", ")} visibles.`;
-          // Ouvrir la fiche du premier sujet du jeu trouve, tenter UN geste d'ecriture.
+          // Table en EDITION EN LIGNE (pas de fiche separee, pas de bouton
+          // Speichern) : chaque ligne est <tr data-ma="<nom>">, chaque cellule
+          // un <input> qui ecrit au BLUR (App.jsx:19366, StammTextFeld
+          // l.889-907). Tenter sur le champ Telefon (non identifiant).
           const sujet = a.sujets_jeu_visibles[0];
-          const ligneSujet = c.page.locator(".ma-row, [data-anker*='mitarbeiter']", { hasText: sujet }).first();
+          const ligneSujet = c.page.locator(`tr[data-ma="${sujet}"]`).first();
           const ligneCount = await ligneSujet.count().catch(() => 0);
           a.ligne_sujet_trouvee = ligneCount > 0;
           if (a.ligne_sujet_trouvee) {
             await ligneSujet.scrollIntoViewIfNeeded().catch(() => {});
-            // Capture SCOPEE a la seule ligne du sujet du jeu, jamais la page entiere
-            // (qui pourrait montrer la liste complete des Mitarbeiter autour).
-            await ligneSujet.screenshot({ path: join(DIR, "a-ligne-sujet-avant-clic.png") }).catch(() => {});
-            await ligneSujet.click({ timeout: 8000 }).catch((e) => { a.clic_ligne_erreur = String(e.message || e); });
-            await c.page.waitForTimeout(800);
-
-            // Chercher un champ texte modifiable dans la fiche ouverte (ex. telephone/adresse) et un bouton de sauvegarde.
-            const champsModifiables = c.page.locator("input[type='text']:visible, input[type='tel']:visible, textarea:visible");
-            const nbChamps = await champsModifiables.count().catch(() => 0);
-            a.nb_champs_modifiables_visibles = nbChamps;
-            if (nbChamps > 0) {
-              const champ = champsModifiables.first();
-              a.champ_disabled_avant = await champ.isDisabled().catch(() => null);
+            // Capture SCOPEE a la seule ligne du sujet du jeu, jamais la page entiere.
+            await ligneSujet.screenshot({ path: join(DIR, "a-ligne-sujet-avant-ecriture.png") }).catch(() => {});
+            // App.jsx:19369 passe inputMode="tel" (pas type="tel") a StammTextFeld.
+            const champTel = ligneSujet.locator('input[inputmode="tel"]').first();
+            const champCount = await champTel.count().catch(() => 0);
+            a.champ_tel_trouve = champCount > 0;
+            if (a.champ_tel_trouve) {
+              a.champ_disabled_avant = await champTel.isDisabled().catch(() => null);
               if (a.champ_disabled_avant === true) {
-                a.verdict_ecriture = "Champ(s) de la fiche rendus DISABLED pour einsatzleiter -- ecriture deja bloquee cote UI, aucun motif de toast necessaire (refus silencieux par desactivation, pas par message) ; a noter tel quel.";
+                a.verdict_ecriture = "Champ Telefon rendu DISABLED pour einsatzleiter -- ecriture deja bloquee cote UI (refus silencieux par desactivation, pas par message) ; a noter tel quel.";
               } else {
-                const avant = await champ.inputValue().catch(() => null);
+                const avant = await champTel.inputValue().catch(() => null);
                 a.valeur_avant = avant;
-                await champ.fill(`${avant || ""} TEST-SIM5-23-10`).catch((e) => { a.remplissage_erreur = String(e.message || e); });
-                // Chercher un bouton de sauvegarde/validation visible dans la fiche.
-                const boutonSave = c.page.locator("button:visible", { hasText: /Speichern|Sichern|Übernehmen|Bestätigen|Save/i }).first();
-                a.bouton_save_trouve = await boutonSave.count().then((n) => n > 0).catch(() => false);
-                if (a.bouton_save_trouve) {
-                  await boutonSave.click({ timeout: 8000 }).catch((e) => { a.clic_save_erreur = String(e.message || e); });
-                  await c.page.waitForTimeout(1200);
-                  // Capture SCOPEE au toast/refus seul (jamais la page entiere,
-                  // qui pourrait montrer la liste des Mitarbeiter en arriere-plan).
-                  const toast = c.page.locator(".toast, [role='alert'], .jg-err").first();
-                  if (await toast.count().catch(() => 0)) await toast.screenshot({ path: join(DIR, "a-toast-apres-ecriture.png") }).catch(() => {});
-                  a.toast_apres = await toast.count().then((n) => n > 0).catch(() => false) ? await toast.innerText().catch(() => null) : null;
-                  a.verdict_ecriture = a.toast_apres
-                    ? `Geste d'ecriture tente, reponse observee : "${a.toast_apres}".`
-                    : "Geste d'ecriture tente (clic Speichern), AUCUN toast/refus visible -- a verifier si la valeur a reellement change (RELECTURE requise, pas faite ce passage pour ne pas multiplier les ecritures).";
-                  // Restaurer la valeur d'origine si un champ a ete modifie et semble avoir pu persister.
-                  if (avant !== null) {
-                    await champ.fill(avant).catch(() => {});
-                    const boutonSave2 = c.page.locator("button:visible", { hasText: /Speichern|Sichern|Übernehmen|Bestätigen|Save/i }).first();
-                    if (await boutonSave2.count().catch(() => 0)) await boutonSave2.click({ timeout: 5000 }).catch(() => {});
-                    await c.page.waitForTimeout(500);
-                  }
-                } else {
-                  a.verdict_ecriture = "Champ modifiable trouve et rempli, mais AUCUN bouton de sauvegarde visible dans la fiche -- l'ecran n'offre pas de geste d'ecriture complet ici (coherent avec 'lecture seule'), rien a restaurer (champ pas sauvegarde).";
+                await champTel.fill(`${avant || "+49 000 0000000"}`.replace(/\d$/, "9")).catch((e) => { a.remplissage_erreur = String(e.message || e); });
+                await champTel.blur().catch(() => {});
+                await c.page.waitForTimeout(1500);
+                const toast = c.page.locator(".toast, [role='alert'], .jg-err").first();
+                if (await toast.count().catch(() => 0)) await toast.screenshot({ path: join(DIR, "a-toast-apres-ecriture.png") }).catch(() => {});
+                a.toast_apres = await toast.count().then((n) => n > 0).catch(() => false) ? await toast.innerText().catch(() => null) : null;
+                const valeurApres = await champTel.inputValue().catch(() => null);
+                a.valeur_apres_blur = valeurApres;
+                a.ecriture_semble_avoir_porte = valeurApres !== avant && !a.toast_apres;
+                a.verdict_ecriture = a.toast_apres
+                  ? `Geste d'ecriture tente (blur sur Telefon), REFUS avec motif observe : "${a.toast_apres}".`
+                  : a.ecriture_semble_avoir_porte
+                  ? `Geste d'ecriture tente, AUCUN toast de refus, et le champ affiche une NOUVELLE valeur ("${valeurApres}") -- semble avoir porte, PAS le comportement annonce (refus attendu). A verifier par relecture independante avant de conclure a un ecart.`
+                  : "Geste d'ecriture tente (blur sur Telefon), aucun toast, champ revenu/reste a sa valeur d'origine -- refus probable mais SILENCIEUX (sans motif visible), a signaler tel quel (pas exactement 'refuse avec motif').";
+                // Restaurer si la valeur semble avoir change.
+                if (avant !== null && valeurApres !== avant) {
+                  await champTel.fill(avant).catch(() => {});
+                  await champTel.blur().catch(() => {});
+                  await c.page.waitForTimeout(800);
                 }
               }
             } else {
-              a.verdict_ecriture = "AUCUN champ modifiable visible dans la fiche ouverte -- coherent avec Stammdaten en LECTURE pour einsatzleiter (pas de geste d'ecriture a tenter, rien a refuser).";
+              a.verdict_ecriture = "Champ Telefon non trouve dans la ligne du sujet (selecteur a revoir) -- aucun geste d'ecriture tente.";
             }
           } else {
-            a.verdict_ecriture = "Ligne du sujet du jeu non cliquable (selecteur non trouve) -- fiche non ouverte, aucun geste d'ecriture tente.";
+            a.verdict_ecriture = "Ligne tr[data-ma=sujet] non trouvee -- aucun geste d'ecriture tente.";
           }
         }
       }
