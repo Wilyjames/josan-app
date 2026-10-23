@@ -1,0 +1,11 @@
+=== shard 1/4 20:30:03
+
+ RUN  v4.1.11 /home/user/wt-nuit
+
+
+ Test Files  687 passed | 1 skipped (688)
+      Tests  8553 passed | 2 skipped (8555)
+   Start at  22:30:04
+   Duration  1045.06s (transform 47.57s, setup 290.35s, import 178.74s, tests 451.53s, environment 88ms)
+
+EXIT=0 20:47:29
