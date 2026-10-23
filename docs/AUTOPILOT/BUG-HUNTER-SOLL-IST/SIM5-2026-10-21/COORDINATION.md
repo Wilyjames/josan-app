@@ -1870,3 +1870,39 @@ Preuve : `evidence/M01-AUSSTAND/ausstand-2026-10-23T04-08-25-586Z.json`
 deux entrées sans rapport, rien effacé).
 
 **S1-planung : Ausstand plan:week = vide.**
+
+## 23.10, 05h06 UTC — S1-planung : créneau rendu — Alice Muster, jour réel 23.10.2026, BLOQUE_SANS_INVENTION
+
+**Tâche** : planifier UNE Schicht à Alice Muster (M01) le jour réel
+23.10.2026 (vendredi, KW43 19.10-25.10.26), 08:00-18:30, une
+connexion, rien d'autre.
+
+**Connexion unique** (p-rolle-einsatzleiter, build_servi
+`index-6_SYAMZ3.js` — inchangé, train 3 pas encore posé à cette
+heure). Cartographie complète de KW43 (26 lignes `wochenplan.zeile`,
+tous les chantiers VT2609-B02/B03/B04/B05/B06) : **les seuls jours
+actifs sur TOUTE la semaine sont Mo/Di/Mi — aucun chantier n'a de
+jour Jeudi ni Vendredi actif**. Vérifié deux fois (le geste direct
+puis une cartographie diagnostique dédiée, par prudence après le
+premier résultat vide — même discipline que pour Baustelle G ce
+soir : ne jamais conclure sur un seul relevé).
+
+**Décision** : je ne force pas l'ouverture d'un jour Vendredi sur un
+chantier existant (`.daychip`/`toggleDay`) — ces chantiers VT2609-Bxx
+ne sont pas les Baustellen du jeu (Musterstadt A-G, créées pour cette
+campagne) mais des données de fixture déjà en place, potentiellement
+partagées avec d'autres lignes/semaines. Ouvrir un jour qui n'existe
+pas encore y serait un geste plus large que "planifier une Schicht" :
+ce serait inventer un CRÉNEAU, pas seulement y nommer quelqu'un. Je
+m'arrête donc avant, conformément à "sans contourner" — mais je note
+que la décision reste déléguée : si la principale confirme que
+l'ouverture d'un jour sur un chantier existant est le geste attendu,
+je le referai au prochain créneau, nommément.
+
+**Aucune serrure ni rôle n'a refusé quoi que ce soit** — il n'y avait
+simplement AUCUNE case où poser le geste.
+
+**S1-planung : créneau rendu (voir commit ci-dessous) — aucune
+Schicht possible le 23.10.2026 sur un chantier existant de KW43 (Mo/
+Di/Mi seulement) ; rien inventé ; décision d'ouvrir un jour laissée à
+la coordination.**

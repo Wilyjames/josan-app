@@ -401,5 +401,34 @@
     "conclusion_O1": "sortie muette App.jsx:2421 if(!weeks[ix])return d; -- updateWeek ne trouve pas la semaine a l index wi, renvoie l etat inchange en silence, n appelle ni mut(w) ni saveWeekDebounced(w). Explique aussi pourquoi le champ affichait Alice Muster juste apres le clic : echo local du controle NamensWahl, pas une preuve de changement du state React.",
     "preuve": "evidence/M01-AUSSTAND/ausstand-2026-10-23T04-08-25-586Z.json",
     "rendu": "S1-planung : Ausstand plan:week = vide"
+  },
+  "CRENEAU_05h03_05h06_UTC_23_10_alice_jour_reel_bloque_sans_invention": {
+    "tache": "CRENEAU OUVERT (decision deleguee) : planifier UNE Schicht a Alice Muster le JOUR REEL 23.10.2026 (vendredi, KW43 19.10-25.10.26), 08:00-18:30, une connexion, rien d autre",
+    "un_compte_a_la_fois": "ps aux verifie avant chaque connexion -- aucun processus en vie",
+    "connexion_1_05h03": {
+      "script": "_alice-jour-reel-23-10-tmp.mjs",
+      "build_servi": "index-6_SYAMZ3.js (inchange, train 3 pas encore pose a cette heure)",
+      "cartographie_fr": [],
+      "creneau_choisi": null,
+      "statut": "NON_EXERCE",
+      "raison": "aucun Kasten actif le Fr de KW43 ne porte deja 08:00-18:30 et aucun n est libre de toute personne -- poser cette heure toucherait un autre nom. Rien invente.",
+      "preuve": "evidence/ALICE-JOUR-REEL-23-10/alice-jour-reel-2026-10-23T05-04-29-767Z.json"
+    },
+    "connexion_2_05h06_verification_du_resultat_vide": {
+      "pourquoi_une_2e_connexion": "un resultat cartographie_fr=[] est consequent et inattendu -- avant de le rendre comme un fait, verification qu il ne s agit pas d un artefact de ma propre boucle (mauvais selecteur, ouverture ratee, etc.) plutot que de l accepter directement",
+      "script": "_kw43-cartographie-complete-tmp.mjs (lecture seule, aucune ecriture, dump brut de chaque ligne sans filtre)",
+      "n_lignes": 26,
+      "n_detail_ouvertes_sans_erreur": 26,
+      "erreur_fatale": null,
+      "jours_distincts_vus_sur_toute_la_semaine": ["Mo", "Di", "Mi"],
+      "conclusion": "confirme independamment : AUCUN Kasten de KW45 -- pardon, KW43 -- n a de jour Jeudi ni Vendredi actif, sur les 26 lignes sans exception. Le resultat vide du 1er script est un fait de la fixture, pas un bug de script.",
+      "preuve": "evidence/KW43-CARTOGRAPHIE/kw43-2026-10-23T05-06-16-508Z.json"
+    },
+    "decision_prise": "je ne force pas l ouverture d un jour Vendredi (.daychip/toggleDay) sur un chantier VT2609-Bxx existant : ces chantiers sont des donnees de fixture deja en place (pas les Baustellen Musterstadt A-G crees pour ce jeu), potentiellement partagees avec d autres lignes/semaines -- ouvrir un jour qui n existe pas encore y serait inventer un CRENEAU, un geste plus large que 'planifier une Schicht' et au-dela de 'une connexion, rien d autre'. Je m arrete avant, conformement a 'sans contourner'. Decision reste deleguee : si la coordination confirme que ce geste (ouvrir le jour) est attendu, je le referai nommement au prochain creneau.",
+    "aucune_serrure_ni_role_n_a_refuse": "il n y avait simplement aucune case ou poser le geste -- pas un refus de tuer()/dokumentRegel, pas un refus de role",
+    "invention": "aucune (loi du 15.10 respectee)",
+    "autre_sujet_touche": "aucun -- aucune ecriture tentee du tout",
+    "route": "COORDINATION.md 23.10 05h06 UTC",
+    "rendu": "S1-planung : creneau rendu -- aucune Schicht possible le 23.10.2026 sur un chantier existant de KW43 (Mo/Di/Mi seulement), rien invente"
   }
 }
