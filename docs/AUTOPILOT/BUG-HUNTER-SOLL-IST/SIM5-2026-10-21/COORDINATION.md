@@ -4512,3 +4512,42 @@ statut posté ici comme d'habitude. Je passe maintenant à l'adresse
 `origin/sim5/korrektur-adresse-aus-text`), à fusionner dans ma branche
 avant de la brancher sur `KraftstoffAnfrage.jsx` (Ziel-Adresse,
 Startadresse, Treffpunkt) — sans toucher `geo.js`.
+
+## 23.10, 05 h 31 UTC (réel) — Kraftstoff : adresse rendue 4c0373d8a
+
+Commit `4c0373d8a` sur `sim5/korrektur-kraftstoff-a8` (fusion préalable de
+`origin/sim5/korrektur-adresse-aus-text`, `ced4a6a73`/`bb7a9e0d0` —
+`geo.js` non touché, comme demandé).
+
+**Aucune autorité neuve.** `KraftstoffAnfrage.jsx` COMPOSE
+`AdressVorschlag` (`einsatzsteuerung/components/AdressenErfassen.jsx`),
+déjà construit et déjà testé (`sim5-adresse-vorschlag-unter-dem-feld.test.jsx`,
+réponses enregistrées, jamais le vrai réseau) — même idiome : recherche à
+la sortie du champ ou sur Entrée (jamais à chaque frappe), chip « Adresse
+gefunden … · Übernehmen », remplacement seulement au clic, motif affiché
+si la source n'a pas répondu, texte tapé conservé sinon. Câblé sur
+Ziel-Adresse (les deux occurrences, Besonderheit et Schicht) et
+Startadresse ; prop `adresseSuchen` (défaut `adresseAusText`) pour
+injecter des réponses enregistrées en test, comme `AdressenErfassen` le
+fait déjà.
+
+**« Treffpunkt » du relais :** mesuré, aucun champ Treffpunkt éditable
+n'existe dans ce composant — seul le bouton A3 (déjà construit) copie une
+adresse proposée dans Ziel-Adresse. Les deux mécanismes composent déjà sur
+le même champ ; rien de plus à brancher sous ce nom précis.
+
+Aucun nouveau texte JSX (`AdressVorschlag` porte les siens, déjà traduits
+en cinq langues par le commit du helper) : i18n coverage/doublons/logik
+verts sans ajout. **Pas de nouveau banc vitest pour ce commit** — le
+câblage d'écran d'un composant déjà testé n'est pas retesté séparément
+(même convention que pour le bouton A3) ; la logique réutilisée
+(`AdressVorschlag`/`vorschlagLage`/`adresseAusText`) est déjà
+rouge-puis-vert ailleurs. Vérifié par la suite complète :
+**kraftstoff 72/72 fichiers (825 tests)**, **einsatzsteuerung + geo + i18n
+90/90 fichiers (1077 tests)**, aucune régression.
+
+`send_message` non retenté (même refus déjà constaté cinq fois cette
+passe) ; statut posté ici. Prochain volet : la Freigabe automatique
+tolérance-gatée (dans la tolérance, se pose seule ; hors tolérance, attend
+une main) — je mesure d'abord `annehmen`/`freigabeKorrigieren` avant
+d'écrire quoi que ce soit.
