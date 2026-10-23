@@ -13887,6 +13887,8 @@ export default {
     "Keine Schätzung — Freigabe von Hand": "Aucune estimation — libération manuelle",
     "Toleranz wird geladen — Freigabe von Hand": "Tolérance en cours de chargement — libération manuelle",
     "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Pas d'autorisation : le rôle « {rolle} » ne peut pas écrire dans le domaine « {bereich} »",
+    "Am Schulungstag schon eingeplant": "Déjà planifié le jour de la formation",
+    "Schicht umplanen oder Schulung verschieben": "Replanifier la mission ou décaler la formation",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27754,6 +27756,8 @@ export default {
     "Keine Schätzung — Freigabe von Hand": "No estimate — manual release",
     "Toleranz wird geladen — Freigabe von Hand": "Tolerance loading — manual release",
     "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "No permission: role “{rolle}” may not write in the “{bereich}” area",
+    "Am Schulungstag schon eingeplant": "Already scheduled on the training day",
+    "Schicht umplanen oder Schulung verschieben": "Reschedule the shift or move the training",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41621,6 +41625,8 @@ export default {
     "Keine Schätzung — Freigabe von Hand": "Tahmin yok — elle onay",
     "Toleranz wird geladen — Freigabe von Hand": "Tolerans yükleniyor — elle onay",
     "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Yetki yok: „{rolle}“ rolü „{bereich}“ alanında yazamaz",
+    "Am Schulungstag schon eingeplant": "Eğitim gününde zaten planlanmış",
+    "Schicht umplanen oder Schulung verschieben": "Vardiyayı yeniden planlayın veya eğitimi erteleyin",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55494,6 +55500,8 @@ export default {
     "Keine Schätzung — Freigabe von Hand": "Brak szacunku — zatwierdzenie ręczne",
     "Toleranz wird geladen — Freigabe von Hand": "Tolerancja się wczytuje — zatwierdzenie ręczne",
     "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Brak uprawnień: rola „{rolle}” nie może pisać w obszarze „{bereich}”",
+    "Am Schulungstag schon eingeplant": "Już zaplanowany w dniu szkolenia",
+    "Schicht umplanen oder Schulung verschieben": "Przeplanuj zmianę lub przełóż szkolenie",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -69362,5 +69370,7 @@ export default {
     "Keine Schätzung — Freigabe von Hand": "Fără estimare — eliberare manuală",
     "Toleranz wird geladen — Freigabe von Hand": "Toleranța se încarcă — eliberare manuală",
     "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Fără permisiune: rolul „{rolle}” nu poate scrie în zona „{bereich}”",
+    "Am Schulungstag schon eingeplant": "Deja planificat în ziua instruirii",
+    "Schicht umplanen oder Schulung verschieben": "Replanifică tura sau amână instruirea",
   }
 };
