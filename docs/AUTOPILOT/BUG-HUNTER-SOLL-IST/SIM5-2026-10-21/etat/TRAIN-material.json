@@ -7,7 +7,10 @@
   "comptes": ["p-rolle-material@josan-test.invalid"],
   "chapitres_assignes": [14],
   "modele": "claude-sonnet-5 (confirmé par la session)",
-  "maj_le": "2026-10-23T02:21:00Z",
+  "maj_le": "2026-10-23T02:31:00Z",
+  "veille_02h31_scripts_prepares_sans_connexion": {
+    "note": "Sur demande du coordinateur (02h29 UTC, confirmant mon rendu M05 fondu dans kampagne @ 357ffa520) : BUILD_ATTENDU mis à jour à index-6_SYAMZ3.js dans chap14-semis-def.mjs et chap14-balayage-7-onglets.mjs ; nouveau script chap14-fa-ambigu-lager-abgleich.mjs écrit (retry isolé en LECTURE SEULE de la ligne « FA » ambiguë — aucune écriture, aucun sujet nommé, seulement Baustelle/article). Les 3 scripts validés par `node --check` SEULEMENT (aucune exécution, aucune connexion, règle de la campagne respectée). Prêts pour le prochain tour, dans l'ordre : FA ambigu → semis D/E → balayage 7 onglets."
+  },
   "creneau_8_02h20_apres_pose_faite_train2_M05_PASS": {
     "ouverture": "02h19 UTC env., après coordinateur « POSE FAITE : le train 2 est en production... LE RELAIS NORMAL REPREND, ET C'EST TOI, 1er » (02h19 UTC) — vérifié sur sim5/kampagne @ 0c81b6260 : entrée « POSE FAITE » bien la dernière du journal, aucune autre ligne n'a encore joué sur la tête posée, build_servi index-6_SYAMZ3.js déjà confirmé par Lohn à 02h04 UTC (créneau précédent).",
     "script": "scripts/sim5/chap14-creneau-suivant-m05.mjs (dérivé du script M04, BUILD_ATTENDU corrigé à index-6_SYAMZ3.js, sujet Elena Beispiel / Musterstadt C - évolution de commande, un des 5 sujets du jeu — §0bis respectée).",
