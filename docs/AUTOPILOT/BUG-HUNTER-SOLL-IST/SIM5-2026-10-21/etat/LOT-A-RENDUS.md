@@ -13,6 +13,8 @@ lot A : provenance 1:1 rendu 456df84a0                (branche sim5/provenance-1
 lot A : LN garder rendu f6ab31974                     (branche sim5/provenance-1a1)
 lot A : relecture tolérance — 7 trouvailles            (lecture seule, rien corrigé)
 lot A : Schulung côté Verwaltung mesurée — 5 trous     (lecture seule, rien corrigé)
+lot A : stundenProTag 0 rendu a0a535e20              (branche sim5/provenance-1a1)
+lot A : Schulung Verwaltung rendue ba1db7f52         (branche sim5/provenance-1a1)
 ```
 
 | rendu | sha | ce qu'il porte | pièces |
@@ -22,6 +24,8 @@ lot A : Schulung côté Verwaltung mesurée — 5 trous     (lecture seule, rien
 | Schulung côté Verwaltung | — | Mesure en lecture seule sur `origin/sim5/kampagne` de l'ordre §0 bis (`780b40e76`) : **5 trous** — l'annulation ne prévient personne, le retour prévient le bureau et non l'homme, ni lieu ni heure dans le modèle, l'émetteur ne voit jamais si l'avis est parti, et une Schulung sans date ne verrouille ni ne prévient rien. L'avis au MA et le **push existent déjà** ; la Gruppenschulung « * » est couverte dans **quatre** lecteurs. | `fix/SCHULUNG-COTE-VERWALTUNG-MESUREE.md` |
 | relecture tolérance | — | `bcdf94f76` relu en **lecture seule** : le cœur est bon (une valeur, une porte, un Verlauf complet, cinq langues), et **7 trouvailles** autour — dont le 1:1 rompu dans deux fichiers cités 1453 et 519 fois, une promesse au présent que le commit lui-même dit être le volet suivant, une phrase vraie supprimée pour la poser, et un banc qui verrouille la phrase fausse. **88 fichiers, 991 tests verts au commit : aucune ne rougit.** | `fix/RELECTURE-TOLERANCE-KRAFTSTOFF.md` |
 | LN garder | `f6ab31974` | la promesse du 514 ne tenait pas après le dépôt : `STAND_QUELLE` ignore l'arrivée d'un relevé, et la ligne figée ne dit plus d'où viennent ses heures. Deux fichiers neufs, `LnwVorbereitung.jsx` 527 → 527, `LnwTab.jsx` intact, quatre clés × cinq langues, banc 16/16 | `fix/LN-GARDER.md` |
+| stundenProTag 0 | `a0a535e20` | `nachweis.js` l.1183 payait **8 h** une formation saisie à **0 h/jour** : `+s.stundenProTag || stundenProTag` ne distingue pas zéro de rien. Le remède est le test **du magasin** repris tel quel, plus `Number.isFinite` — car l'ancien `||` était juste **par accident** sur `""` et sur une saisie non numérique, et un remède naïf les cassait. `nachweis.js` 1373 → 1373 ; banc 10/10 ; réserve levée par `c042973c0` (285 fichiers, 3333 tests verts) | `fix/STUNDENPROTAG-ZERO.md` |
+| Schulung Verwaltung rendue | `ba1db7f52` | les **cinq trous** de ma mesure, bouchés : l'annulation et le retour préviennent l'homme (**et le bureau garde son avis**), le **lieu** facultatif voyage jusqu'à l'avis comme jeton traduisible, `melde` rend `{ok, grund}` et l'écran le dit en **`warn`** (la Schulung *est* écrite), et une Schulung **sans date** est refusée avec un motif qui dit la conséquence. Quatre fichiers cités **identiques à la base** (3900, 3113, 1472, 2081 — le dernier à zéro diff) ; banc 14/14 dont le cas ⑧⑧ qui mesure le câblage de l'écran ; **5 fixtures datées, nommées une par une** ; l'**heure** reste un trou ouvert et écrit | `fix/SCHULUNG-VERWALTUNG-RENDUE.md` |
 
 ## Les deux questions ouvertes, et aucune n'est à moi
 
