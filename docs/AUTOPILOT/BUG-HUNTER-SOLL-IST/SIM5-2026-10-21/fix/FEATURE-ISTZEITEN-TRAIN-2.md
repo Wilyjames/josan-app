@@ -631,6 +631,26 @@ exercé au rendu, recherche au montage par signal partagé (Kraftstoff),
 autocomplétion préexistante qui cherche en tapant). Le fond : réseau,
 cadence, cache, clic, motifs, composition — JUSTE.**
 
+## T3 délégué : le clic « Übernehmen » exercé au rendu (pas du 03 h 34)
+
+Banc neuf, TEST SEUL (`sim5-adresse-uebernehmen-klick.test.jsx`), la source
+de la principale non touchée. Idiome maison (sim5-abw-fuhrpark-02 : hooks
+remplacés, arbre d'éléments, `props.onClick` = le geste), avec un
+`useEffect` qui EXÉCUTE — la recherche y vit — ; `suchen` injecté et
+SERRURE DU BANC (`fetch` lève). Clause ① : tapé, quitté, proposé, CLIQUÉ —
+le champ prend l'adresse postale entière. Clause ② : après le clic la
+proposition se tait, une seule question, jamais le réseau.
+
+PREUVES (rejouées sous recouvrement local de la source de la principale,
+jamais commis) : VERT 2/2 sur sa source intacte ; **ROUGE 2/2 sous la
+mutation `onUebernehmen={() => {}}`** (le câblage cassé est tué) ; VERT 2/2
+après restauration ; lint 0. CE BANC EST LE TÉMOIN DE bb7a9e0d0 : à
+fusionner AU TRAIN 4 AVEC cette pièce — sur ma tête isolée (sans
+AdressVorschlag) il est rouge par absence de sa source, état honnête et
+nommé, jamais masqué.
+
+**Istzeiten : clic Übernehmen exercé 771e636eb.**
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
