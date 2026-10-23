@@ -13859,6 +13859,7 @@ export default {
     "Datum ist Pflicht — ohne Datum sperrt die Schulung keinen Tag und niemand wird benachrichtigt": "La date est obligatoire — sans date, la formation ne bloque aucun jour et personne n'est prévenu.",
     "Ort (optional)": "Lieu (facultatif)",
     "Hinweis an den Mitarbeiter ist nicht rausgegangen": "L'avis au collaborateur n'est pas parti",
+    "Schreibrechte ändert nur Geschäftsführung oder Administrator": "Seuls la direction ou l'administrateur modifient les droits d'écriture",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27698,6 +27699,7 @@ export default {
     "Datum ist Pflicht — ohne Datum sperrt die Schulung keinen Tag und niemand wird benachrichtigt": "The date is mandatory — without a date the training blocks no day and nobody is notified.",
     "Ort (optional)": "Location (optional)",
     "Hinweis an den Mitarbeiter ist nicht rausgegangen": "The notice to the employee did not go out",
+    "Schreibrechte ändert nur Geschäftsführung oder Administrator": "Only management or the administrator change the write rights",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41537,6 +41539,7 @@ export default {
     "Datum ist Pflicht — ohne Datum sperrt die Schulung keinen Tag und niemand wird benachrichtigt": "Tarih zorunludur — tarih olmadan eğitim hiçbir günü kapatmaz ve kimse bilgilendirilmez.",
     "Ort (optional)": "Yer (isteğe bağlı)",
     "Hinweis an den Mitarbeiter ist nicht rausgegangen": "Çalışana bildirim gönderilemedi",
+    "Schreibrechte ändert nur Geschäftsführung oder Administrator": "Yazma haklarını yalnızca genel müdürlük veya yönetici değiştirir",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55382,6 +55385,7 @@ export default {
     "Datum ist Pflicht — ohne Datum sperrt die Schulung keinen Tag und niemand wird benachrichtigt": "Data jest obowiązkowa — bez daty szkolenie nie blokuje żadnego dnia i nikt nie jest powiadamiany.",
     "Ort (optional)": "Miejsce (opcjonalnie)",
     "Hinweis an den Mitarbeiter ist nicht rausgegangen": "Powiadomienie do pracownika nie zostało wysłane",
+    "Schreibrechte ändert nur Geschäftsführung oder Administrator": "Prawa do zapisu zmienia wyłącznie zarząd lub administrator",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -69222,5 +69226,6 @@ export default {
     "Datum ist Pflicht — ohne Datum sperrt die Schulung keinen Tag und niemand wird benachrichtigt": "Data este obligatorie — fără dată, instruirea nu blochează nicio zi și nimeni nu este anunțat.",
     "Ort (optional)": "Loc (opțional)",
     "Hinweis an den Mitarbeiter ist nicht rausgegangen": "Anunțul către angajat nu a plecat",
+    "Schreibrechte ändert nur Geschäftsführung oder Administrator": "Doar conducerea sau administratorul modifică drepturile de scriere",
   }
 };

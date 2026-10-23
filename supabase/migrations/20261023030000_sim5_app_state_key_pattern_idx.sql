@@ -1,0 +1,46 @@
+-- ============================================================
+--  SIM5, ligne de correction PERF (ordre de Wilfrid 23.10 04 h 43, point 15).
+--
+--  La requête `select key,value from app_state where key like $1 order by
+--  key asc` (PostgREST : getPraefix, src/supabase.js:267-271, appelée par
+--  verlauf.js et demo/global.js) est la SEULE requête de l'app mesurée
+--  > 100 ms au staging (pg_stat_statements, reset 19 h 53 UTC le 22.10 —
+--  mesure faite PAR LA COORDINATION PRINCIPALE, pas par cette ligne, qui n'a
+--  aucun accès staging) : 213 appels, 274 ms en moyenne, 737 ms au pire.
+--  `app_state` ne porte qu'un seul index, la clé primaire (btree, collation
+--  par défaut) — inutile à un `LIKE 'préfixe%'` sous une collation qui n'est
+--  pas `C`/`POSIX`.
+--
+--  CE QUE CET INDEX FAIT : une seconde entrée sur `key`, sous l'opclass
+--  `text_pattern_ops` (comparaison octet à octet, indépendante de la
+--  collation) — c'est elle que Postgres sait réécrire un `LIKE 'préfixe%'`
+--  en une recherche par PLAGE (`key >= 'préfixe' AND key < 'préfixf'`), donc
+--  en un Index Scan au lieu d'un Seq Scan sur toute la table.
+--
+--  CE QUE CETTE MIGRATION NE PRÉTEND PAS PROUVER (honnêteté du banc,
+--  `fix/KORREKTUR-PERF.md`) : le banc PGlite qui accompagne cet index
+--  (`src/__tests__/sim5-korrektur-perf/app-state-key-pattern-idx-pglite.test.js`)
+--  démontre que l'index est VALIDE et EXPLOITABLE pour cette requête exacte
+--  (Postgres sait le réécrire en Index Scan par plage, rendu identique à un
+--  Seq Scan) — mais PGlite, base en mémoire sans le vrai coût d'accès disque
+--  du staging, choisit TOUJOURS le Seq Scan de lui-même pour cette requête,
+--  même quand la condition ne rend AUCUNE ligne sur 100 000. Seul un
+--  `EXPLAIN (ANALYZE, BUFFERS)` RÉEL au staging (hors de ce périmètre, compte
+--  staging interdit à cette ligne) dit si le planificateur choisit cet index
+--  tel quel là-bas.
+--
+--  CORRECTION (relecture du lot C, f9eb3bd32) : `CONCURRENTLY` était le SEUL
+--  de tout `supabase/migrations` — PGlite le laisse passer (vérifié), mais un
+--  lanceur qui enveloppe les fichiers dans `BEGIN`/`COMMIT` échouerait
+--  (`CREATE INDEX CONCURRENTLY` ne peut pas s'exécuter dans une transaction).
+--  Cette migration pose donc un index ORDINAIRE, comme toutes les autres du
+--  dépôt — `app_state` ne porte que 1 085 lignes, le verrou d'écriture dure
+--  quelques millisecondes. EN PRODUCTION, le terminal de Wilfrid peut la
+--  rejouer en `concurrently` hors transaction si l'indisponibilité, même
+--  brève, de ces quelques lignes doit être évitée. `IF NOT EXISTS` la rend
+--  rejouable deux fois sans erreur, qu'elle soit jouée telle quelle ou en
+--  `concurrently` à la main.
+-- ============================================================
+
+create index if not exists app_state_key_prefix_idx
+  on public.app_state (key text_pattern_ops);
