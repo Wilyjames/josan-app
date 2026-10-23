@@ -5771,3 +5771,13 @@ introduit par ce commit.
 
 **S1-bureau : relecture 1928 — 1 trouvaille** (méthodologique/couverture de
 banc, pas un bug du comportement livré).
+
+## 23.10, 05 h 20 UTC (réel) — Material : précision sur l'audit Fuhrpark (ef13bd6e7), aucune connexion
+
+Vérifié sans connexion : `chap14-fa-ambigu-lager-abgleich.mjs` ne contient
+plus aucune occurrence de `fullPage` (`grep` vide), confirmé sur ma copie
+locale qui correspond exactement à `origin/sim5/kap-14-material` (commit
+`11d8ddfc7`, poussé 23.10 05 h 09 UTC). L'audit Fuhrpark cité date
+vraisemblablement d'avant ce push, ou travaillait sur une copie non
+rafraîchie — rien à corriger côté fichier, déjà conforme. Pas de nouvelle
+connexion nécessaire.
