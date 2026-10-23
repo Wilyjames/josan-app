@@ -58,12 +58,16 @@ import { clean, euro } from "../../lib/format.js";
 export const DOPPEL_RANG = Object.freeze(["datei", "ticket", "einkauf", "aehnlich"]);
 export const DOPPEL_SICHER = Object.freeze(["datei", "ticket", "einkauf"]);
 
-/** Le fait qui regle chaque constat — ce que le banc relit. */
+/** Le fait qui regle chaque constat — ce que le banc relit. RELECTURE C
+ *  (23.10) : ce texte sortait en francais brut a l ecran (title=), hors
+ *  tt() — alors que `doppelSignal` prend deja `{tt}` pour exactement cela.
+ *  Allemand = la clef (meme convention que i18n.auto.js), traduit au point
+ *  d affichage, jamais ici (ce module ne connait pas tt). */
 export const DOPPEL_GRUND = Object.freeze({
-  datei: "un fichier commun : c est le meme document",
-  ticket: "meme numero de ticket a la meme station",
-  einkauf: "meme date, meme station, meme montant et memes litres",
-  aehnlich: "meme salarie ou meme vehicule, meme date, meme montant — a verifier, deux pleins le meme jour arrivent",
+  datei: "eine gemeinsame Datei: es ist derselbe Beleg",
+  ticket: "gleiche Ticketnummer an derselben Station",
+  einkauf: "gleiches Datum, gleiche Station, gleicher Betrag und gleiche Liter",
+  aehnlich: "gleicher Mitarbeiter oder gleiches Fahrzeug, gleiches Datum, gleicher Betrag — zu prüfen, zwei Tankfüllungen am selben Tag kommen vor",
 });
 
 const tickets = (b) => (b && Array.isArray(b.ocrTickets) ? b.ocrTickets : []);
@@ -204,7 +208,7 @@ export function doppelSignal(befund, { tt = (x) => x } = {}) {
     blockiert: false,
     prioritaet: sicher ? "warnung" : "hinweis",
     titel: sicher ? tt("Doppelter Tankbeleg") : tt("Möglicher Doppelbeleg"),
-    grund: befund.grund || DOPPEL_GRUND[befund.rang] || "",
+    grund: tt(befund.grund || DOPPEL_GRUND[befund.rang] || ""),
     text: `${sicher ? tt("Doppel") : tt("Zu prüfen")}: ${quoi}`,
     ref: clean(befund.andere && befund.andere.id) || null,
   };

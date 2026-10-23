@@ -54,6 +54,21 @@ function RevisionsVerlauf({ beleg }) {
     </div>));
 }
 
+// RELECTURE C (23.10) : EXTRAIT en feuille nommée, testable sans monter
+// tout l'écran de Prüfung — avant, seule la collecte pure
+// (doppelbelegSignale) était testée ; la puce, son ancre et le motif
+// (title=, qui sortait en français brut hors tt()) pouvaient disparaître
+// ou rester mal traduits sans qu'aucun banc ne le voie.
+export function DoppelbelegChip({ doppelSig }) {
+  if (!doppelSig) return null;
+  return (
+    <div className={"kf-chip " + (doppelSig.sicher ? "rot" : "amber")}
+      data-anker="kraftstoff.doppelbeleg-signal" title={doppelSig.grund}>
+      ⚠ {doppelSig.titel} — {doppelSig.text}
+    </div>
+  );
+}
+
 // ---------- Prüfung : saisie MA vs OCR côte à côte ----------
 function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen }) {
   // BUGS-947 S147-1 : les boutons de Prüfung ne regardaient que `busy`. Un
@@ -120,11 +135,7 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen 
         </span>)}
       {/* A2 : le constat avertit, il ne bloque jamais (`blockiert` toujours
           faux) — « ca doit signaler », pas refuser. */}
-      {doppelSig && (
-        <div className={"kf-chip " + (doppelSig.sicher ? "rot" : "amber")}
-          data-anker="kraftstoff.doppelbeleg-signal" title={doppelSig.grund}>
-          ⚠ {doppelSig.titel} — {doppelSig.text}
-        </div>)}
+      <DoppelbelegChip doppelSig={doppelSig} />
       {/* CORRECTION 25.07 : le Mitarbeiter saisissait le TRAJET RÉEL et le
           COMPTEUR à chaque plein — et personne ne les relisait jamais. Deux
           gestes demandés pour rien. Ce sont pourtant les deux seules choses

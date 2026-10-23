@@ -93,6 +93,20 @@ function ladeEntwurf(maId) {
   return mitClientRequestId({ ...LEERER_ENTWURF });
 }
 
+// RELECTURE C (23.10) : EXTRAIT en feuille nommée, testable sans monter
+// tout le Stepper (renderToStaticMarkup) — avant, seule la décision pure
+// (treffpunktVorschlag) était testée ; le bouton, son ancre et tt()
+// pouvaient disparaître sans qu'aucun banc ne le voie.
+export function TreffpunktUebernehmenKnopf({ vorschlag, onUebernehmen }) {
+  if (!vorschlag) return null;
+  return (
+    <button type="button" className="linkbtn mt" data-anker="kraftstoff.treffpunkt-uebernehmen"
+      onClick={() => onUebernehmen(vorschlag.adresse)}>
+      ↩ {tt("Treffpunkt der Baustelle übernehmen")}
+    </button>
+  );
+}
+
 export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZurBestaetigung,
   adresseSuchen = adresseAusText }) {
   const maId = me && me.id;
@@ -708,16 +722,12 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               le treffpunkt qui est lier au chantier ». Un GESTE, jamais un
               remplissage silencieux — comme le bouton « Adresse aus dem
               Profil übernehmen » juste au-dessus. */}
-          {!entwurf.besonderheit && entwurf.schichtInfo && (() => {
-            const v = treffpunktVorschlag({ baustelle: entwurf.schichtInfo.baustelle,
-              schichten, aktuelleAdresse: entwurf.zielAdresse });
-            return v && (
-              <button type="button" className="linkbtn mt" data-anker="kraftstoff.treffpunkt-uebernehmen"
-                onClick={() => patch({ zielAdresse: v.adresse })}>
-                ↩ {tt("Treffpunkt der Baustelle übernehmen")}
-              </button>
-            );
-          })()}
+          {!entwurf.besonderheit && entwurf.schichtInfo && (
+            <TreffpunktUebernehmenKnopf
+              vorschlag={treffpunktVorschlag({ baustelle: entwurf.schichtInfo.baustelle,
+                schichten, aktuelleAdresse: entwurf.zielAdresse })}
+              onUebernehmen={(a) => patch({ zielAdresse: a })} />
+          )}
           <div className="hint">{tt("Vorausgefüllt aus deinem Profil bzw. der Baustelle — Straße UND Ort sind Pflicht (n°76), sonst kann die Anfrage nicht gesendet werden.")}</div>
         </div>
       )}
