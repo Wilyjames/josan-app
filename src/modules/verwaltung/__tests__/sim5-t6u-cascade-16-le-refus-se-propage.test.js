@@ -1,0 +1,237 @@
+// ============================================================
+//  SIM5 — T6-U · CASCADE ⑯ : LE REFUS DU MOIS CLOS SE PROPAGE.
+//
+//  Le train 5 a posé la porte ⑯ (commit 3d57a5021) : `unterkunftRepository.
+//  mitarbeiterEntfernt` demande ses mois comme `freigeben`. Et il a NOMMÉ ce
+//  qu'il ne touchait pas (fix/MONATSSPERRE-ETENDUES.md, porte ⑯) : la cascade
+//  de verwaltung (repository.js l.1216-1223) appelle cette porte en
+//  best-effort (`try … catch → console.warn`) — un refus y est avalé.
+//
+//  MESURÉ AVANT D'ÉCRIRE CE BANC (le chemin entier, pas la seule ligne) :
+//    · l'UNIQUE appelant de la cascade est l'écran des Stammdaten, `del`
+//      (src/legacy/App.jsx l.18618) — VerwaltungBereich.jsx ne l'appelle pas ;
+//    · `del` RETIRE D'ABORD l'homme (`mitarbeiterSchreiben`, l.18687), vide le
+//      plan, écrit le Verlauf, PUIS lance la cascade sans l'attendre (l.18756,
+//      `.catch → console.warn`) : un refus n'atteignait jamais l'écran ;
+//    · dans la cascade, la branche Unterkunft vient APRÈS les Dokumente, les
+//      Nachweise, les Freigaben, les Anträge, le Fuhrpark et la
+//      Fahrgemeinschaft — tous écrits avant elle. Refuser là, c'était laisser
+//      tout cela à moitié fait.
+//
+//  DÉCISION DE WILFRID, 23.10.2026 (« décide selon ton vorschlag », tranchée
+//  par la coordination, campagne SIM5 lot T6-U, volet B) : le retrait d'un
+//  Mitarbeiter dont un séjour touche un mois clos est REFUSÉ avec son motif
+//  (le mois nommé), comme les portes ⑬⑭⑮ — « tout ou rien », « un refus
+//  exige son motif ».
+//
+//  CE QUI EST EN PLACE (remplacements 1:1, aucun fichier cité ne gagne une
+//  ligne) :
+//    · la porte ⑯ sait RÉPONDRE SANS ÉCRIRE (`{ nurPruefen: true }`, 4e
+//      argument) — même calcul, même verrou, même mot (« Auszug ») ;
+//    · la cascade la demande sur la ligne de son motif (l.1098), AVANT toute
+//      écriture : un refus du mois clos (`monatGeschlossen`) remonte, une
+//      panne technique reste best-effort comme avant ; et `{ nurPruefen }`
+//      (5e argument, transmis par la façade l.3442) rend sans rien écrire ;
+//    · l'écran demande la cascade DANS le `try` qui précède le retrait de
+//      l'homme : le refus suit le chemin des autres refus d'écriture
+//      (`toast(…, "err"); return;`), et RIEN n'est fait.
+//
+//  QUEL MOIS CLOS LA CASCADE TOUCHE-T-ELLE ? MESURÉ, PAS SUPPOSÉ. La cascade
+//  ne passe aucun Stichtag : le séjour se ferme AUJOURD'HUI (unterkunft/
+//  repository.js l.831), et la sortie n'emporte que les nuits d'aujourd'hui à
+//  maintenant — le mois COURANT. Un mois passé clos garde ses nuits et ne
+//  refuse rien (clause ⑤) ; c'est le mois courant clos — la maison le permet,
+//  « on ferme le mois où l'on est » (abschluss/repository.js l.86) — qui
+//  refuse. Les mois du banc se lisent donc par rapport à aujourd'hui
+//  (`heuteIso`, Berlin), jamais écrits en dur.
+//
+//  LES CLAUSES
+//    ① un séjour ouvert depuis deux mois, le mois COURANT clos : la cascade
+//      est REFUSÉE, et le refus nomme ce mois et le geste.
+//    ② TOUT OU RIEN : rien de la cascade ne s'écrit — ni document archivé, ni
+//      Nachweis, ni séjour fermé, ni ligne de Verlauf, ni cloche (le magasin
+//      entier est identique avant et après).
+//    ③ la question SANS écriture (`nurPruefen`) refuse de même, avec le même
+//      motif mot pour mot.
+//    ④ L'AUTRE BORD : la question sur des mois ouverts rend, et n'écrit rien.
+//    ⑤ L'AUTRE BORD (anti-sur-appel) : le MOIS PASSÉ clos, le courant ouvert —
+//      la sortie d'aujourd'hui n'emporte aucune nuit du mois passé : la
+//      cascade passe, le lit se libère à la date, les documents sont archivés.
+//    ⑥ L'AUTRE BORD : un homme sans séjour, le mois courant clos — la cascade
+//      passe.
+//    ⑦ L'AUTRE BORD : L'ORDRE DES REFUS — sans motif, c'est le motif qui est
+//      nommé, pas le mois.
+//    ⑧ L'ÉCRAN : `del` demande la cascade dans le `try` du retrait, AVANT
+//      `mitarbeiterSchreiben` — son refus passe par le même `catch` que les
+//      autres refus d'écriture, et rien ne suit ce `return`.
+//    ⑨ LES FICHIERS CITÉS NE BOUGENT PAS : App.jsx 22 593, verwaltung/
+//      repository.js 3 900, unterkunft/repository.js 2 271 lignes ; la ligne
+//      du motif (l.1098) garde son texte en tête.
+// ============================================================
+import { describe, it, expect, beforeEach } from "vitest";
+import { readFileSync } from "node:fs";
+import { MEM, setDemo, setGlobalDemo, sGet, sSet } from "../../../lib/storage.js";
+import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
+import { verwaltungRepository } from "../repository.js";
+import { unterkunftRepository as U } from "../../unterkunft/repository.js";
+import { abschlussRepository } from "../../abschluss/repository.js";
+import { _resetDemo } from "../../notifications/repository.js";
+import { heuteIso } from "../../../lib/dates.js";
+
+const AKTEUR = "SIM5-T6U-Kaskade-16";
+const monatPlus = (m, n) => {
+  const [j, mm] = m.split("-").map(Number);
+  const d = new Date(Date.UTC(j, mm - 1 + n, 1));
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+};
+const JETZT = heuteIso().slice(0, 7);          // le mois courant (Berlin)
+const VORHER = monatPlus(JETZT, -1);           // le mois passé
+const SEIT = `${monatPlus(JETZT, -2)}-01`;     // un séjour ouvert depuis deux mois
+const MA = "ma-t6u-16";
+const QUALIS_KEY = "state:qualis";
+
+beforeEach(async () => {
+  for (const k of Object.keys(MEM)) delete MEM[k];
+  setDemo(true); setGlobalDemo(false);
+  _resetDemo();
+  setVerlaufAkteur({ name: AKTEUR, rolle: "Verwaltung" });
+});
+
+// La clôture archive la Dokumentation du mois EN DIFFÉRÉ (mesuré : une ligne
+// `dokumentation_monat_archiviert` qui tombait pendant la cascade, sans rien
+// lui devoir). On l'attend, pour que le magasin comparé ne bouge que par elle.
+const archiviert = (monat) => (MEM["state:eventlog"] || [])
+  .some((e) => e && e.aktion === "dokumentation_monat_archiviert" && String(e.ref).endsWith(monat));
+
+const clore = async (monat) => {
+  await abschlussRepository.schliessen({ monat, akteur: AKTEUR, rolle: "master" });
+  expect(await abschlussRepository.istGeschlossen(monat), "le mois " + monat + " est bien clos")
+    .toBe(true);
+  for (let i = 0; i < 150 && !archiviert(monat); i++) await new Promise((r) => setTimeout(r, 20));
+};
+
+const refus = async (fn) => {
+  let fehler = null;
+  try { await fn(); } catch (e) { fehler = e; }
+  return fehler;
+};
+
+/** Le décor : une maison, un séjour de l'homme, un document, un Nachweis. */
+async function decor(von) {
+  const u = await U.anlegen({ name: "Lindenweg", adresse: "Lindenwegstr. 1", plaetze: 6,
+    kostenMonat: 900 }, AKTEUR);
+  if (von) await U.belegen(u.id, { maId: MA, name: "Max", von, bis: "" }, AKTEUR);
+  const t = await verwaltungRepository.dokumentTypSpeichern({ name: "P-T6U-TYP", kategorie: "schein" });
+  await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: MA, typId: t.id,
+    ausgestelltAm: "2026-01-10", ablaufAm: "2027-12-31" });
+  await sSet(QUALIS_KEY, [{ id: "q-t6u-1", maId: MA, name: "Max", typ: "SCC", bis: "2027-06-30" }]);
+  return u;
+}
+
+const offeneSejours = async () => (await U.liste())
+  .flatMap((u) => u.belegungen || []).filter((b) => b.maId === MA && !b.bis).length;
+
+const entfernen = (opts) => (opts
+  ? verwaltungRepository.mitarbeiterEntfernt(MA, AKTEUR, "Max", "Austritt", opts)
+  : verwaltungRepository.mitarbeiterEntfernt(MA, AKTEUR, "Max", "Austritt"));
+
+const magasin = () => JSON.stringify(Object.keys(MEM).sort().map((k) => [k, MEM[k]]));
+
+describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
+  it("① un séjour ouvert depuis deux mois, le mois COURANT clos : la cascade est REFUSÉE, qui le nomme", async () => {
+    await decor(SEIT);
+    await clore(JETZT);
+    const f = await refus(() => entfernen());
+    expect(f, "le refus était avalé (console.warn) et l'homme partait").toBeTruthy();
+    expect(String(f && f.message)).toContain(JETZT);
+    expect(String(f && f.message)).toContain("Auszug");
+    expect(f && f.monatGeschlossen, "c'est bien le verrou qui parle").toBe(JETZT);
+  });
+
+  it("② TOUT OU RIEN : rien de la cascade ne s'écrit", async () => {
+    await decor(SEIT);
+    await clore(JETZT);
+    const vorher = magasin();
+    await refus(() => entfernen());
+    expect(await offeneSejours(), "le séjour reste ouvert").toBe(1);
+    const u = await verwaltungRepository.uebersicht();
+    expect(u.maDokumente.filter((d) => d.mitarbeiterId === MA && d.deletedAt), "aucun document archivé")
+      .toHaveLength(0);
+    expect((await sGet(QUALIS_KEY, [])).filter((q) => q.deletedAt), "aucun Nachweis archivé").toHaveLength(0);
+    expect((await verlaufListe("verwaltung")).some((e) => e.aktion === "mitarbeiter_entfernt"),
+      "aucune ligne de tête au Verlauf").toBe(false);
+    expect(magasin(), "le magasin entier est inchangé").toBe(vorher);
+  });
+
+  it("③ la question SANS écriture refuse de même, mot pour mot", async () => {
+    await decor(SEIT);
+    await clore(JETZT);
+    const echt = await refus(() => entfernen());
+    const frage = await refus(() => entfernen({ nurPruefen: true }));
+    expect(frage, "la question doit dire le refus").toBeTruthy();
+    expect(String(frage && frage.message)).toBe(String(echt && echt.message));
+  });
+
+  it("④ L'AUTRE BORD : la question sur des mois ouverts rend, et n'écrit rien", async () => {
+    await decor(SEIT);
+    const vorher = magasin();
+    const r = await entfernen({ nurPruefen: true });
+    expect(r, "la question rend une réponse").toBeTruthy();
+    expect(await offeneSejours(), "le séjour reste ouvert").toBe(1);
+    expect(magasin(), "rien n'est écrit").toBe(vorher);
+  });
+
+  it("⑤ L'AUTRE BORD : le mois PASSÉ clos, le courant ouvert — la cascade passe", async () => {
+    await decor(SEIT);
+    await clore(VORHER);
+    const r = await entfernen();
+    expect(r.betten, "le lit se libère").toBe(1);
+    expect(r.archiviert, "le document est archivé").toBe(1);
+    expect(await offeneSejours()).toBe(0);
+    const b = (await U.liste()).flatMap((u) => u.belegungen || []).find((x) => x.maId === MA);
+    expect(b.bis, "à la date du jour").toBe(heuteIso());
+  });
+
+  it("⑥ L'AUTRE BORD : un homme sans séjour, le mois courant clos — la cascade passe", async () => {
+    await decor(null);
+    await clore(JETZT);
+    const r = await entfernen();
+    expect(r.archiviert).toBe(1);
+    expect(r.betten).toBe(0);
+  });
+
+  it("⑦ L'AUTRE BORD : L'ORDRE DES REFUS — sans motif, c'est le motif qui est nommé", async () => {
+    await decor(SEIT);
+    await clore(JETZT);
+    const f = await refus(() => verwaltungRepository.mitarbeiterEntfernt(MA, AKTEUR, "Max", ""));
+    expect(f).toBeTruthy();
+    expect(String(f && f.message), "c'est SA faute qui est nommée").toContain("Grund ist Pflicht");
+  });
+
+  it("⑧ L'ÉCRAN : `del` demande la cascade dans le try du retrait, avant mitarbeiterSchreiben", () => {
+    const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+    const a = APP.indexOf("const del=async(i)=>{const m=sd.mitarbeiter[i];");
+    expect(a, "la porte de l'écran existe").toBeGreaterThan(0);
+    const del = APP.slice(a, APP.indexOf("// ---- Gestion des comptes", a));
+    const frage = 'try{await verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur(),(m&&m.name)||null,"Austritt",{nurPruefen:true});';
+    const i = del.indexOf(frage);
+    expect(i, "la question est posée dans le try du retrait").toBeGreaterThan(0);
+    const schreiben = del.indexOf("await mitarbeiterSchreiben(");
+    const fang = del.indexOf('}catch(e){toast(tt(schreibFehlerText(e)),"err");return;}');
+    expect(i, "AVANT que l'homme ne soit retiré").toBeLessThan(schreiben);
+    expect(schreiben, "dans le même try").toBeLessThan(fang);
+    expect(del.slice(i, fang).split("try{").length - 1, "un seul try, le même catch").toBe(1);
+  });
+
+  it("⑨ LES FICHIERS CITÉS NE BOUGENT PAS", () => {
+    const lignes = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8").split("\n");
+    expect(lignes("../../../legacy/App.jsx").length).toBe(22594);
+    const V = lignes("../repository.js");
+    expect(V.length).toBe(3901);
+    expect(lignes("../../unterkunft/repository.js").length).toBe(2272);
+    expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
+      .toBe(true);
+    expect(V[3441].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),
+      "l.3442 la façade").toBe(true);
+  });
+});

@@ -1,0 +1,32 @@
+=== SONDE A : la question de la cascade retiree (le refus reste avale) ===
+sonde appliquee : 1 remplacement(s)
+     × ① un séjour ouvert depuis deux mois, le mois COURANT clos : la cascade est REFUSÉE, qui le nomme 3632ms
+     × ② TOUT OU RIEN : rien de la cascade ne s'écrit 374ms
+     × ③ la question SANS écriture refuse de même, mot pour mot 390ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 6 passed (9)
+=== SONDE B : la question avalee comme une panne (catch sans rethrow) ===
+sonde appliquee : 1 remplacement(s)
+     × ① un séjour ouvert depuis deux mois, le mois COURANT clos : la cascade est REFUSÉE, qui le nomme 3080ms
+     × ② TOUT OU RIEN : rien de la cascade ne s'écrit 335ms
+     × ③ la question SANS écriture refuse de même, mot pour mot 327ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 6 passed (9)
+=== SONDE C : la porte unterkunft ignore nurPruefen (elle ecrit) ===
+sonde appliquee : 1 remplacement(s)
+     × ④ L'AUTRE BORD : la question sur des mois ouverts rend, et n'écrit rien 14ms
+     × ⑤ L'AUTRE BORD : le mois PASSÉ clos, le courant ouvert — la cascade passe 357ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 7 passed (9)
+=== SONDE D : la facade perd le 5e argument ===
+sonde appliquee : 1 remplacement(s)
+     × ④ L'AUTRE BORD : la question sur des mois ouverts rend, et n'écrit rien 12ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 8 passed (9)
+=== SONDE E : l ecran ne demande plus avant le retrait ===
+sonde appliquee : 1 remplacement(s)
+     × ⑧ L'ÉCRAN : `del` demande la cascade dans le try du retrait, avant mitarbeiterSchreiben 18ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 8 passed (9)
+=== RENDU A SON ETAT ===
+      Tests  9 passed (9)

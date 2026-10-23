@@ -923,3 +923,104 @@ août relisait son repli, la décision la refuse ; pour garder ce qu'elle mesura
 * **Nommé, non touché** : la l.134 (porte ⑭) porte un `no-useless-assignment`
   d'eslint (`let bekannt = {}` réassigné dans le `try`) — présent à la base
   `f3741ec53`, ligne citée par le Gate Sweep ; la l.184 ne le reproduit pas.
+
+---
+
+# CASCADE ⑯ — LE REFUS SE PROPAGE (T6-U)
+
+**23.10.2026, campagne SIM5 lot T6-U, volet B.** DÉCISION DE WILFRID (« décide
+selon ton vorschlag », tranchée par la coordination) sur ce que la porte ⑯
+avait nommé sans le toucher : le retrait d'un Mitarbeiter dont un séjour touche
+un mois clos est **refusé avec son motif** (le mois nommé), comme les portes
+⑬⑭⑮ — « tout ou rien », « un refus exige son motif ».
+
+## La mesure du chemin, d'abord
+
+* **Un seul appelant** : l'écran des Stammdaten, `del` (`src/legacy/App.jsx`
+  l.18618). `VerwaltungBereich.jsx` n'appelle pas la cascade (0 occurrence) :
+  il n'est pas touché.
+* **L'ordre de `del`** : l'homme est retiré d'abord (`mitarbeiterSchreiben`,
+  l.18687), puis le plan est vidé, le Verlauf écrit, et la cascade part **sans
+  être attendue** (l.18756, `.catch → console.warn`). Un refus n'atteignait
+  donc jamais l'écran, quoi que fasse la cascade.
+* **L'ordre de la cascade** (`verwaltung/repository.js` l.1089) : la branche
+  Unterkunft (l.1216-1223) vient **après** les Dokumente, les Nachweise, les
+  Freigaben, les Anträge, le Fuhrpark et la Fahrgemeinschaft. Y laisser
+  remonter le refus aurait laissé tout cela écrit : la moitié d'un retrait.
+* **Quel mois clos la cascade touche** : elle ne passe aucun Stichtag, le
+  séjour se ferme **aujourd'hui** (unterkunft/repository.js l.831). La sortie
+  n'emporte que les nuits d'aujourd'hui à maintenant : c'est le **mois courant
+  clos** qui refuse (la maison le permet, abschluss/repository.js l.86) ; un
+  mois passé clos garde ses nuits et ne refuse rien (clause ⑤). Le rouge
+  d'abord le montre : `console.warn("[verwaltung] Unterkunft …", Monat 2026-10
+  ist geschlossen …)` — le refus avalé : les documents archivés, le séjour
+  resté ouvert, et rien à l'écran.
+* **Le chemin des autres refus jusqu'à l'écran** : `catch (e) { toast(e.message,
+  "err") }` (UnterkunftHaeuser l.552-554, l.697-699) ; dans `del`, le `try` du
+  retrait a le même : `catch(e){toast(tt(schreibFehlerText(e)),"err");return;}`
+  — `schreibFehlerText` rend le message d'origine hors collision.
+
+## Ce qui est en place — quatre lignes remplacées 1:1, aucune insérée
+
+* **unterkunft/repository.js l.838** (2271 → 2271) : la porte ⑯ sait répondre
+  **sans écrire** — `{ nurPruefen: true }` en 4e argument, lu par `arguments`
+  (la signature l.828 est citée, l'idiome de la l.66) ; même calcul, même
+  verrou, même mot (« Auszug »).
+* **verwaltung/repository.js l.1098** (3900 → 3900) : sur la ligne du motif,
+  derrière lui, la cascade pose cette question **avant toute écriture**. Seul
+  le refus du verrou (`monatGeschlossen`) remonte ; une panne technique reste
+  best-effort comme avant (la branche l.1216-1223, inchangée, fait le geste).
+  `{ nurPruefen }` en 5e argument rend `{ geprueft: true }` sans rien écrire.
+* **verwaltung/repository.js l.3442** : la façade transmet ce 5e argument.
+* **App.jsx l.18686** (22 593 → 22 593) : `del` pose la question **dans le `try`
+  du retrait, avant `mitarbeiterSchreiben`** — le refus passe par le même
+  `catch` que tout refus d'écriture (toast « err », `return`) : ni l'homme, ni
+  le plan, ni le Verlauf, ni la cascade.
+* **Aucun libellé neuf** : le motif est celui du verrou, mot pour mot (« Monat
+  … ist geschlossen — Auszug nicht mehr möglich. Erst den Monatsabschluss
+  öffnen. »).
+
+## Les mesures
+
+* **Rouge d'abord** : 5 rouges / 4 verts (① ② ③ ④ ⑧), le `console.warn` du refus
+  avalé dans la trace (`cascade16/rouge.txt`). **Vert après** : **9/9**.
+* **Un écart du banc, mesuré et dit** : la clause ② compare le magasin entier ;
+  la clôture du mois archive la Dokumentation **en différé**, et cette ligne
+  (`dokumentation_monat_archiviert`) tombait pendant la cascade sans rien lui
+  devoir. Le banc l'attend après la clôture ; il n'exclut rien du magasin.
+* **Cinq sondes** (assertion d'applicabilité comprise, `cascade16/sonde.txt`) :
+  **A** (la question retirée) → ①②③ ; **B** (la question avalée comme une
+  panne) → ①②③ ; **C** (la porte ignore `nurPruefen`) → ④⑤ ; **D** (la façade
+  perd le 5e argument) → **④ seule** ; **E** (l'écran ne demande plus) → **⑧
+  seule**.
+* **Gate Sweep** : `verwaltungRepository.mitarbeiterEntfernt` et
+  `unterkunftRepository.mitarbeiterEntfernt` — les onze verdicts inchangés, aux
+  mêmes lignes.
+* **eslint** muet sur les fichiers changés (hors la l.134 préexistante, volet A).
+* **Voisins** (un fichier à la fois, `cascade16/voisins.txt`) : les 30 bancs qui
+  nomment `mitarbeiterEntfernt`, les bancs qui relisent `del` dans App.jsx ou
+  `verwaltung/repository.js` par la source, les bancs du Gate Sweep,
+  `i18n.coverage`, et tout `src/modules/unterkunft` (102 fichiers / 1 266
+  clauses) — **195 fichiers / 2 869 clauses / 0 rouge**. Un rouge en cours de
+  passe, mesuré et dit : `lauf4/befunde-01` lit `src/diagnose/gate-sweep.json`,
+  que les bancs du Gate Sweep **régénèrent** quand ils passent avant lui ;
+  l'artefact rendu à son état, il rejoue **12/12**. Ce qu'il dit du registre
+  régénéré tient au **train 5** (porte ⑯ : `mitarbeiterEntfernt` prouvé sur
+  l'appel l.838 et non plus sur la définition l.56 — la clause « L'EMPREINTE »
+  l'attend encore sur la l.56), pas à ce lot : à reprendre au prochain
+  balayage régénéré.
+
+## Ce qui reste, nommé
+
+* **Le `CLOSED MONTH` de la cascade reste `ohne`** au Gate Sweep : l'instrument
+  lit l'idiome du verrou dans le fichier de la porte, et la cascade le
+  **délègue** à la porte ⑯. Le dire vert demanderait de toucher l'instrument :
+  hors de ce lot.
+* **La fenêtre entre la question et le geste** : la branche l.1216-1223 reste
+  best-effort. Un mois clos **entre** la question (l.1098) et elle serait encore
+  avalé — une clôture dans la même milliseconde ; le faire remonter là
+  laisserait les branches déjà écrites. Nommé, non touché.
+* **La question vient après la boîte de confirmation** de `del` : on confirme
+  (« LÖSCHEN »), puis le refus tombe. C'est le chemin des autres refus
+  d'écriture ; une question posée **avant** la boîte demanderait une ligne de
+  plus dans la coque.
