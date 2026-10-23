@@ -252,6 +252,42 @@ async function main() {
       const joursSansBaustelle = (lignes.rows || []).filter((l) => (parseHeures(l.std) ?? 0) > 0 && (!l.baustelle || /^(-|—|)$/.test(l.baustelle.trim())));
       r.sujets_scannes.push({ nom, lignes_lues: nbLignes, ligne_plus_de_8h: ligneLongue || null, jours_payes_sans_baustelle: joursSansBaustelle.length ? joursSansBaustelle : undefined });
 
+      // ---- Suite (coordinateur, 02h17 UTC reel) : A17 lecture seule -- lire
+      // le contenu BRUT (Std., Baustelle, date) de chaque ligne journaliere
+      // visible, pas seulement le filtre >8h, pour trancher DONNEE ABSENTE
+      // (aucune Schicht/heure qui coute, le zero est juste) vs CALCUL FAUX
+      // (des heures existent et le cout affiche reste 0). ----
+      const sommeHeuresMois = (lignes.rows || []).reduce((acc, l) => acc + (parseHeures(l.std) ?? 0), 0);
+      const lignesAvecHeures = (lignes.rows || []).filter((l) => (parseHeures(l.std) ?? 0) > 0);
+      if (r.a17_paie_centime[nom] && !r.a17_paie_centime[nom].erreur) {
+        r.a17_paie_centime[nom].lignes_journalieres_completes = lignes.rows || (lignes.erreur ? { erreur: lignes.erreur } : []);
+        r.a17_paie_centime[nom].somme_heures_mois_lues_a_l_ecran = sommeHeuresMois;
+        // ---- Suite (02h30 UTC reel, lecture de code sur piece) : src/modules/
+        // lohn/__tests__/n138-null-euro-sagt-warum.test.js documente un hint
+        // dedie, affiche quand stunden>0 && !gesamt : "Kein Stundensatz
+        // hinterlegt...". Le hint affirme toujours la MEME cause (absence de
+        // taux) sans jamais verifier que c'est la vraie cause -- sa PRESENCE
+        // ou son ABSENCE reste une donnee utile a verser, pas une preuve en
+        // elle-meme. ----
+        const hintN138Present = await c.page.evaluate(() => (
+          Array.from(document.querySelectorAll(".hint")).some((d) => /Kein Stundensatz hinterlegt/.test(d.textContent || ""))
+        )).catch(() => null);
+        r.a17_paie_centime[nom].hint_n138_kein_stundensatz_present = hintN138Present;
+        const ecranCents2 = r.a17_paie_centime[nom].lohnkosten_gesamt_ecran_cents;
+        r.a17_paie_centime[nom].diagnostic_donnee_vs_calcul = (ecranCents2 === 0)
+          ? (sommeHeuresMois > 0
+              ? `CALCUL_FAUX -- ${lignesAvecHeures.length} ligne(s) portent des heures (somme ${sommeHeuresMois} h) mais Lohnkosten-Gesamt affiche 0,00 € : des heures existent et le cout dit 0.`
+              : `DONNEE_ABSENTE -- aucune ligne journaliere visible ne porte d'heures (somme ${sommeHeuresMois} h sur ${nbLignes} ligne(s) lue(s)) : aucune Schicht/heure qui coute, le zero est juste (mais a confirmer : voir si d'autres jours d'octobre existent hors de ce qui est actuellement affiche).`)
+          : "NON_APPLICABLE -- le montant ecran n'est pas 0, ce diagnostic ne s'applique qu'au cas zero.";
+        // Capture cadree (ce sujet seul, aucune liste de personnes) du tableau
+        // journalier tel qu'affiche, pour verser la preuve de ce qui a ete lu.
+        const tableJournaliere = c.page.locator("table.tbl-karten", { has: c.page.locator('thead th:has-text("Tag")') }).first();
+        const boiteTable = await tableJournaliere.boundingBox().catch(() => null);
+        if (boiteTable) {
+          await c.page.screenshot({ path: join(dir, `preuve-a17-nachweis-${M_ID[nom]}.png`), clip: boiteTable }).catch(() => {});
+        }
+      }
+
       if (ligneLongue && !r.jour_plus_de_8h_trouve) {
         // ---- Panneau AZK du meme sujet (Vormonat/Aufbau/Abbau/NEU) ----
         const azk = await c.page.evaluate(() => {
@@ -348,6 +384,20 @@ async function main() {
         : a17NonComparables.length > 0
           ? `Lecture partielle -- ${a17NonComparables.length}/${a17Entrees.length} sujet(s) non comparable(s) (panneau Lohnkosten non lu ou oracle absent pour ce mois) : ne PAS conclure a un PASS global sur cette seule base.`
           : "Les 5 sujets concordent au centime avec le recalcul independant (SOLL-RECALCUL.json, checkpoint BASE, mois d'octobre).";
+
+    // ---- Suite (coordinateur, 02h17 UTC reel) : synthese DONNEE_ABSENTE vs
+    // CALCUL_FAUX sur l'ensemble des 5 sujets, a partir du diagnostic
+    // par-sujet calcule ci-dessus. ----
+    const diagnostics = a17Entrees.filter((e) => e.diagnostic_donnee_vs_calcul).map((e) => e.diagnostic_donnee_vs_calcul);
+    const nbCalculFaux = diagnostics.filter((d) => d.startsWith("CALCUL_FAUX")).length;
+    const nbDonneeAbsente = diagnostics.filter((d) => d.startsWith("DONNEE_ABSENTE")).length;
+    r.a17_diagnostic_synthese = diagnostics.length === 0
+      ? "AUCUN_DIAGNOSTIC -- pas assez de lecture pour trancher."
+      : nbCalculFaux > 0
+        ? `CALCUL_FAUX pour ${nbCalculFaux}/${diagnostics.length} sujet(s) -- des heures existent a l'ecran et le cout affiche reste 0,00 € : ZERO REEL, ecart A17 confirme (ABW BLOQUANT pour le train 3, lot A, A17 seaux).`
+        : nbDonneeAbsente === diagnostics.length
+          ? `DONNEE_ABSENTE pour ${nbDonneeAbsente}/${diagnostics.length} sujet(s) -- aucune ligne journaliere visible ne porte d'heures : le zero affiche est coherent avec l'absence de donnee, PAS un ecart de calcul pose sur cette seule base.`
+          : `MIXTE -- ${nbCalculFaux} CALCUL_FAUX, ${nbDonneeAbsente} DONNEE_ABSENTE sur ${diagnostics.length} sujet(s) : voir a17_paie_centime pour le detail par sujet.`;
 
     r.refus_lu = await refusGelesen(c.page).catch(() => null);
     r.ecritures = ecritures;

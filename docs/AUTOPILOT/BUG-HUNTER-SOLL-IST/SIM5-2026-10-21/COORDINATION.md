@@ -4041,6 +4041,78 @@ résiduel.
 
 **Lohn : créneau rendu.**
 
+## 23.10, 02h32 UTC — Lohn : A17 sur pièces — NON TRANCHÉ (deux hypothèses DONNÉE_ABSENTE)
+
+Suite au refus de permission du créneau staging (signalé plus haut) et au
+retrait, par le coordinateur, de la demande de mesurer en production :
+A17 traité **sans connexion**, par lecture de code sur le dépôt déjà
+cloné, comme demandé.
+
+**Ce que le code exige pour un euro non nul** (`src/modules/lohn/nachweis.js`) :
+le calcul n'additionne RIEN si aucun taux positif n'est trouvé pour les
+heures d'un sujet à leur date — un `Lohnkosten-Gesamt = 0,00 €` avec des
+heures existantes signifie toujours « aucun taux applicable trouvé »,
+jamais une heure perdue par erreur d'addition.
+
+**Ce symptôme exact est un défaut déjà documenté et corrigé** (n°138,
+`src/modules/lohn/__tests__/n138-null-euro-sagt-warum.test.js`) : un hint
+dédié (« Kein Stundensatz hinterlegt — die Stunden stehen, der Lohn
+rechnet erst, wenn der Grundlohn (Stundenlöhne) gesetzt ist. ») s'affiche
+dès que des heures existent et que le total est nul — **mais ce hint
+affirme toujours la même cause sans jamais la vérifier**, donc sa
+présence/absence sur l'écran reste une donnée à verser, pas une preuve en
+soi (absente de ma capture précédente).
+
+Le taux (`grundlohnAm`) est lu via une couche **datée** (`sdZumTag` /
+Konditionen — le même mécanisme que j'ai vérifié fonctionnel aujourd'hui,
+mission S008.P03) : la valeur « 20 » lue sur `/loehne` pour Elena est la
+valeur **courante** (23.10), pas nécessairement celle valable
+rétroactivement en octobre.
+
+Le bloc « A17 seaux » nommé (commit `4b2a06171`) est **écarté** comme
+candidat : c'est un agrégat **entreprise** (hors marge Baustelle) côté
+Statistiker, sans rapport avec le panneau **par Mitarbeiter** que j'ai
+mesuré.
+
+**Verdict sur pièces : NON TRANCHABLE.** Deux hypothèses DONNÉE_ABSENTE
+restent les plus plausibles (zéro heure réelle en octobre pour les 5
+sujets, ou Grundlohn daté non valide avant/pendant octobre malgré une
+valeur courante visible aujourd'hui) — aucun CALCUL_FAUX n'est ni
+confirmé ni écarté sur cette seule base. Script étendu une seconde fois
+pour chercher explicitement le hint n°138 à l'écran au prochain créneau
+autorisé (`node --check` seulement, pas rejoué).
+
+Chemins : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/ist/a17-sur-pieces-lohn.json`,
+`etat/Lohn.json`, `scripts/sim5/chap-paie-uez-azk-preuve.mjs`.
+
+**Lohn : A17 sur pièces — NON_TRANCHE.**
+
+## 23.10, 02h33 UTC — Lohn : A17 sur pièces — DONNÉE ABSENTE (confirmé)
+
+Le coordinateur relaie une lecture faite **par la principale**, directement
+sur staging (pas une mesure de ma part, je le cite comme source) :
+aucune Istzeit des 5 sujets du jeu n'existe (seules des données
+`state:ist` du 07.10, antérieures au lancement de SIM5) ; des Schichten
+(plan) sont bien présentes.
+
+Ceci confirme l'hypothèse DONNÉE_ABSENTE de mon analyse sur pièces (02h32
+UTC, `ist/a17-sur-pieces-lohn.json`) : `Lohnkosten-Gesamt = 0,00 €` est
+**correct par construction** — aucune heure réelle à agréger — **pas un
+défaut de calcul**. Le vrai défaut, que le coordinateur route au lot A,
+est **d'affichage** : un zéro muet au lieu d'un message explicite du type
+« Istzeit fehlt », qui ne distingue pas « aucune Istzeit saisie encore »
+de « des heures existent, rien à payer ».
+
+**Verdict final : A17 = DONNÉE ABSENTE. Aucun écart centime à poser sur
+les montants actuels.** Rien de plus à mesurer côté Lohn avant qu'Istzeiten
+saisisse des Istzeiten réelles pour les 5 sujets — ensuite : A17 au
+centime + preuve ÜZ sur la journée >8h qu'Istzeiten créera.
+
+Chemin : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/ist/a17-sur-pieces-lohn.json`
+(section `confirmation_externe_02h27_utc`), `etat/Lohn.json`.
+
+**Lohn : A17 sur pièces — DONNÉE ABSENTE.**
+
 ## 23.10, 04 h 18 (reel, Berlin, `date`) — POSE FAITE : train 2 (cc61e6dc6, index-6_SYAMZ3.js) sur les DEUX mondes, migration 130000 en production
 
 **Geste (mot de pose de Wilfrid donne d avance, §0 bis 22.10 22 h 43 ; preuves d ecran du train 2 recues du coordinateur, kampagne 9982955d7) :** `npm run deploy:beide` depuis l arbre de pose `Temp/josan-train2` (tete verifiee cc61e6dc6, 0 fichier modifie), par le terminal de Wilfrid : staging repose a l identique (version 6300e421, temoin frais), puis production `josan-app` version 8f29fe42-d02f-4007-ac93-99f694e3f541 (josan-cockpit.de, www.josan-cockpit.de), « Les deux mondes resteront identiques ». Puis migration `20261022130000_cpu_2210_plan_woche_schreiben_schneller.sql` lue dans l arbre de pose et posee en production par le terminal de Wilfrid : AVANT idx 0, fn_cpu2210 0, registre 0 ; APRES idx 1, fn_cpu2210 2, registre 1 ; auto-controles sans levee.
