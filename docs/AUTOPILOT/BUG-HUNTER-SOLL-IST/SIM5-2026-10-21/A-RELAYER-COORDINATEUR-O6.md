@@ -741,3 +741,42 @@ caractère près pour la cloche) ; ma clause disait **sept** nuits, il y en a
 
 **Ensuite, pour moi** : MONATSSPERRE étendues, porte **`freigeben`/Auszug**
 (l.687), une porte par commit, rouge d'abord.
+
+---
+
+## 23.10.2026, 05 h 55 — QUATRE ROUGES ÉTAIENT À MOI, ET JE LES AI TROUVÉS EN REJOUANT LES INVENTAIRES
+
+En rejouant les inventaires d'ancres du LAUF 4 après l'A15, j'ai compté **13
+rouges**. Mesure de référence dans un **arbre de travail séparé sur `e7ccca3b1`**
+— l'état d'**avant** mes commits de ce lot — : **9**.
+
+**Les quatre autres étaient à moi**, et ils ne venaient pas de l'A15 mais de ma
+**décision d'ancre** du commit `a978351dc` : `leser-anker` ⑱ et
+`leser-anker-uebertragen` ⑤/⑨/⑫ — « décision *ancre à poser* dont le nom a quitté
+le tas sans être résolu ». **Je ne les avais jamais rejoués sur ce fichier.**
+
+**La cause, mesurée.** Aucune ligne du Drehbuch ne joue
+`nachfassenRepository.nachfassen` — **ma propre fiche FAKTEN le disait** en
+`zweifel`. Son ancre n'entre donc **jamais** au tas (0 fichier de jour la porte,
+vérifié **après régénération locale** : ce n'est **pas** la péremption des
+artefacts), et cette table ne décide **que des noms du tas**. Ma décision était
+juste sur le **fond** et fausse de **place**.
+
+**Ce que j'ai fait** : décision **retirée** (264 décisions, juge à **0 faute**,
+`leser-anker` + `leser-anker-uebertragen` **41/41**). Le libellé
+`ce_qui_reste.decide` **dit le retrait et sa raison** plutôt que de revenir en
+silence à 264. **Le texte entier de la décision est dans `ROUTAGE.jsonl`**
+(`QM-NACHFASSEN-ANCRE-01`) : O1 l'y trouvera avec le bouton, et le jour où l'ancre
+est posée, `leser-anker.mjs --resigner` la passe à « resolu » **toute seule**.
+
+**Les neuf autres ne sont pas à moi, et je l'ai vérifié au lieu de le supposer** :
+identiques avant et après (`kontrollen` ①/③/⑦, `leser-anker-poser` ⑬, `liens`
+④/⑦/⑧/⑨/⑩). Ce sont les artefacts périmés que la coordination a tranchés —
+régénérés par la passe unique du train. **Rien de régénéré n'est poussé.**
+
+**Ma leçon, et elle est à moi** : j'avais vérifié **mes compteurs** et le
+round-trip d'octets du fichier ; **je n'avais pas fait jouer son juge**. Un
+artefact signé a un banc qui le juge, et le rejouer coûte dix minutes. Désormais
+toute écriture dans un artefact du LAUF 4 se termine par son propre inventaire —
+et par une mesure de référence sur l'état d'avant mes commits quand le compte ne
+retombe pas à zéro.
