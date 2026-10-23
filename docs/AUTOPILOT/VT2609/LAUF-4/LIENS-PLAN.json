@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-23T02:55:12.225Z",
+ "erzeugtAm": "2026-10-23T07:27:07.902Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,12 +24,12 @@
   ]
  },
  "summe": {
-  "liens": 2144,
+  "liens": 2146,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7345,
   "gestesPorteurs": 5440,
-  "liensOuverts": 2144,
+  "liensOuverts": 2146,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
@@ -11412,8 +11412,10 @@
      "akteur": "gf",
      "deckt": [
       "lien:verwaltungRepository.schulungLoeschen>kv:state:eventlog",
+      "lien:verwaltungRepository.schulungLoeschen>kv:state:notifv2",
       "lien:verwaltungRepository.schulungLoeschen>kv:state:verwaltung",
-      "lien:verwaltungRepository.schulungLoeschen>lokal:verlauf:offen"
+      "lien:verwaltungRepository.schulungLoeschen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.schulungLoeschen>tabelle:notifications"
      ]
     },
     {
@@ -13025,8 +13027,10 @@
      "akteur": "qm",
      "deckt": [
       "lien:verwaltungRepository.schulungLoeschen>kv:state:eventlog",
+      "lien:verwaltungRepository.schulungLoeschen>kv:state:notifv2",
       "lien:verwaltungRepository.schulungLoeschen>kv:state:verwaltung",
-      "lien:verwaltungRepository.schulungLoeschen>lokal:verlauf:offen"
+      "lien:verwaltungRepository.schulungLoeschen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.schulungLoeschen>tabelle:notifications"
      ]
     },
     {
@@ -13621,8 +13625,10 @@
      "akteur": "verwaltung",
      "deckt": [
       "lien:verwaltungRepository.schulungLoeschen>kv:state:eventlog",
+      "lien:verwaltungRepository.schulungLoeschen>kv:state:notifv2",
       "lien:verwaltungRepository.schulungLoeschen>kv:state:verwaltung",
-      "lien:verwaltungRepository.schulungLoeschen>lokal:verlauf:offen"
+      "lien:verwaltungRepository.schulungLoeschen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.schulungLoeschen>tabelle:notifications"
      ]
     },
     {
@@ -13680,8 +13686,10 @@
      "akteur": "verwaltung",
      "deckt": [
       "lien:verwaltungRepository.schulungLoeschen>kv:state:eventlog",
+      "lien:verwaltungRepository.schulungLoeschen>kv:state:notifv2",
       "lien:verwaltungRepository.schulungLoeschen>kv:state:verwaltung",
-      "lien:verwaltungRepository.schulungLoeschen>lokal:verlauf:offen"
+      "lien:verwaltungRepository.schulungLoeschen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.schulungLoeschen>tabelle:notifications"
      ]
     },
     {
@@ -13794,8 +13802,10 @@
      "akteur": "verwaltung",
      "deckt": [
       "lien:verwaltungRepository.schulungLoeschen>kv:state:eventlog",
+      "lien:verwaltungRepository.schulungLoeschen>kv:state:notifv2",
       "lien:verwaltungRepository.schulungLoeschen>kv:state:verwaltung",
-      "lien:verwaltungRepository.schulungLoeschen>lokal:verlauf:offen"
+      "lien:verwaltungRepository.schulungLoeschen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.schulungLoeschen>tabelle:notifications"
      ]
     },
     {
@@ -16092,8 +16102,10 @@
      "akteur": "verwaltung",
      "deckt": [
       "lien:verwaltungRepository.schulungLoeschen>kv:state:eventlog",
+      "lien:verwaltungRepository.schulungLoeschen>kv:state:notifv2",
       "lien:verwaltungRepository.schulungLoeschen>kv:state:verwaltung",
-      "lien:verwaltungRepository.schulungLoeschen>lokal:verlauf:offen"
+      "lien:verwaltungRepository.schulungLoeschen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.schulungLoeschen>tabelle:notifications"
      ]
     },
     {
@@ -16558,8 +16570,10 @@
     "verwaltungRepository.kostenWiederherstellen>tabelle:notifications",
     "verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
     "verwaltungRepository.schulungLoeschen>kv:state:eventlog",
+    "verwaltungRepository.schulungLoeschen>kv:state:notifv2",
     "verwaltungRepository.schulungLoeschen>kv:state:verwaltung",
     "verwaltungRepository.schulungLoeschen>lokal:verlauf:offen",
+    "verwaltungRepository.schulungLoeschen>tabelle:notifications",
     "verwaltungRepository.schulungSpeichern>kv:state:eventlog",
     "verwaltungRepository.schulungSpeichern>kv:state:notifv2",
     "verwaltungRepository.schulungSpeichern>kv:state:verwaltung",
@@ -47044,8 +47058,10 @@
      "akteur": "verwaltung",
      "deckt": [
       "lien:verwaltungRepository.schulungLoeschen>kv:state:eventlog",
+      "lien:verwaltungRepository.schulungLoeschen>kv:state:notifv2",
       "lien:verwaltungRepository.schulungLoeschen>kv:state:verwaltung",
-      "lien:verwaltungRepository.schulungLoeschen>lokal:verlauf:offen"
+      "lien:verwaltungRepository.schulungLoeschen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.schulungLoeschen>tabelle:notifications"
      ]
     },
     {
@@ -49744,8 +49760,10 @@
     "verwaltungRepository.psaLieferungStornieren>lokal:verlauf:offen",
     "verwaltungRepository.psaLieferungStornieren>tabelle:notifications",
     "verwaltungRepository.schulungLoeschen>kv:state:eventlog",
+    "verwaltungRepository.schulungLoeschen>kv:state:notifv2",
     "verwaltungRepository.schulungLoeschen>kv:state:verwaltung",
     "verwaltungRepository.schulungLoeschen>lokal:verlauf:offen",
+    "verwaltungRepository.schulungLoeschen>tabelle:notifications",
     "verwaltungRepository.schulungSpeichern>kv:state:eventlog",
     "verwaltungRepository.schulungSpeichern>kv:state:notifv2",
     "verwaltungRepository.schulungSpeichern>kv:state:verwaltung",
@@ -62944,8 +62962,10 @@
      "akteur": "verwaltung",
      "deckt": [
       "lien:verwaltungRepository.schulungLoeschen>kv:state:eventlog",
+      "lien:verwaltungRepository.schulungLoeschen>kv:state:notifv2",
       "lien:verwaltungRepository.schulungLoeschen>kv:state:verwaltung",
-      "lien:verwaltungRepository.schulungLoeschen>lokal:verlauf:offen"
+      "lien:verwaltungRepository.schulungLoeschen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.schulungLoeschen>tabelle:notifications"
      ]
     },
     {
@@ -64238,8 +64258,10 @@
     "verwaltungRepository.psaLieferungStornieren>lokal:verlauf:offen",
     "verwaltungRepository.psaLieferungStornieren>tabelle:notifications",
     "verwaltungRepository.schulungLoeschen>kv:state:eventlog",
+    "verwaltungRepository.schulungLoeschen>kv:state:notifv2",
     "verwaltungRepository.schulungLoeschen>kv:state:verwaltung",
     "verwaltungRepository.schulungLoeschen>lokal:verlauf:offen",
+    "verwaltungRepository.schulungLoeschen>tabelle:notifications",
     "verwaltungRepository.schulungSpeichern>kv:state:eventlog",
     "verwaltungRepository.schulungSpeichern>kv:state:notifv2",
     "verwaltungRepository.schulungSpeichern>kv:state:verwaltung",
@@ -75377,6 +75399,7 @@
    ],
    "parCeQuElleAppelle": [
     "MITARBEITER_COLLATOR.compare",
+    "istRechtRefus",
     "letzteSchreibfolge",
     "mitarbeiterAlphabetisch",
     "normSd",
@@ -75657,6 +75680,7 @@
    ],
    "parCeQuElleAppelle": [
     "MITARBEITER_COLLATOR.compare",
+    "istRechtRefus",
     "letzteSchreibfolge",
     "mitarbeiterAlphabetisch",
     "normSd",
@@ -75687,6 +75711,7 @@
    ],
    "parCeQuElleAppelle": [
     "MITARBEITER_COLLATOR.compare",
+    "istRechtRefus",
     "letzteSchreibfolge",
     "mitarbeiterAlphabetisch",
     "normSd",
@@ -75717,6 +75742,7 @@
    ],
    "parCeQuElleAppelle": [
     "MITARBEITER_COLLATOR.compare",
+    "istRechtRefus",
     "letzteSchreibfolge",
     "mitarbeiterAlphabetisch",
     "normSd",
@@ -75788,6 +75814,7 @@
    ],
    "parCeQuElleAppelle": [
     "MITARBEITER_COLLATOR.compare",
+    "istRechtRefus",
     "letzteSchreibfolge",
     "mitarbeiterAlphabetisch",
     "normSd",
@@ -75818,6 +75845,7 @@
    ],
    "parCeQuElleAppelle": [
     "MITARBEITER_COLLATOR.compare",
+    "istRechtRefus",
     "letzteSchreibfolge",
     "mitarbeiterAlphabetisch",
     "normSd",

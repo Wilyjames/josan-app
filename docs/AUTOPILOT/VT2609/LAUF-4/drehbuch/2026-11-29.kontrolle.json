@@ -23989,7 +23989,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „{Rolle}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung",
-    "quelle": "src/data/repositories/planung.js:627"
+    "quelle": "src/data/repositories/planung.js:697"
    },
    "lesen": [],
    "kontrollen": [
@@ -24004,7 +24004,7 @@
      "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „{Rolle}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung",
-     "quelle": "src/data/repositories/planung.js:627",
+     "quelle": "src/data/repositories/planung.js:697",
      "erwartung": "V1 : la porte ne juge pas le droit ; on retire à einsatzleiter le droit « Einsatztabelle » dans la Rechte-Matrix, puis Marek Wolf tente d'annuler la Schicht B06 du 29.11 : le refus vit chez l'appelante planungRepository.writeWeek, la cascade ne change pas",
      "ueber": "planungRepository.writeWeek"
     }
@@ -26655,7 +26655,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „{Rolle}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung",
-    "quelle": "src/data/repositories/planung.js:627"
+    "quelle": "src/data/repositories/planung.js:697"
    },
    "lesen": [],
    "kontrollen": [
@@ -26670,7 +26670,7 @@
      "bedeutung": "Systemtor oder benannte Kaskade (Migration, Standardwerte, Abgleich, Storno-Kaskade): sie folgt einer Entscheidung, die anderswo getroffen und dort geprüft wurde",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „{Rolle}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung",
-     "quelle": "src/data/repositories/planung.js:627",
+     "quelle": "src/data/repositories/planung.js:697",
      "erwartung": "W2 : un profil réel sans le droit « plan » (fahrgemeinschaft, qui écrit pourtant dans le domaine de la cascade) tente de mettre la Schicht B06 du 29.11 en « Storniert » : refusé par planungRepository.writeWeek (planRechtFehler) ; relire : la Fahrgemeinschaft reste Bestätigt, aucune cascade ne part",
      "ueber": "planungRepository.writeWeek"
     }

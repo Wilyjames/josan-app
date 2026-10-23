@@ -12042,7 +12042,7 @@
      "porte": "verwaltungRepository.schulungSpeichern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1833",
+     "zeile": "src/modules/verwaltung/repository.js:1765",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "avec le même id, la Schulung est remplacée sur place (une seule entrée), la cloche garde son id déterministe (aucun nouvel avis, la période n'a pas bougé) et le Verlauf reçoit une ligne schulung_geaendert ; sans id, chaque appel crée une nouvelle Schulung",
