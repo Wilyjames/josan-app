@@ -61,23 +61,63 @@ chemin table n'a pas ce trou — une ligne par message. C'est dans le `zweifel`
 de la fiche. Ce n'est pas un rouge de cette fiche, et je ne le corrige pas :
 `chat/` n'est pas à moi.
 
-## Ce que la fiche change sur CET arbre : rien, et il faut le dire
+## Ce que la fiche débloque — mesuré, après m'être trompé une fois
 
-Mesuré après l'avoir posée, sur `001337a8b` fusionné :
+**Première mesure, fausse, et je dis pourquoi.** J'avais annoncé que rien
+n'était bloqué : `fehlendeFakten` vide, 674 portes, `dispoSenden` classée
+`schreibend: false`, donc fiche inutile. Tout cela venait du
+`src/diagnose/gate-sweep.json` **posé**, qui est périmé — il place la porte en
+**1007** alors qu'elle est en **1011** depuis la fusion. J'avais cru l'avoir
+régénéré : `node scripts/v10/gardes/gate-sweep.mjs` **n'écrit pas** ce fichier,
+il imprime un résumé sur la sortie standard. L'horodatage du fichier (23:42,
+des heures avant mon essai) le disait, et je ne l'avais pas regardé avant de
+conclure. Ce qui m'a mis sur la voie, c'est `liens.mjs` lui-même :
+« ROUGE · 6 porte(s) du relevé que le Gate Sweep posé ne porte pas », dont
+`chatRepository.dispoSenden`.
 
-- `fehlendeFakten` = **[]** ;
-- la chaîne rend **16 jours / 3194 gestes** — pas « 0 geste sur 0 jour » ;
-- le balayage **régénéré par l'outil** donne **674** portes, pas 684, et classe
-  `chatRepository.dispoSenden` **`schreibend: false`**, sans aucun contrôle
-  vert ;
-- une porte non écrivante n'entre pas dans `fehlendeFakten` : la fiche produit
-  donc **0 geste** ici (contre 7 pour `aktenRepository.punktGeprueft`) ;
-- et le `gate-sweep.json` **posé est identique au régénéré** : cet artefact
-  n'est pas en retard.
+**Mesure refaite sur un balayage FRAIS** (`balayen()` en mémoire, jamais écrit
+sur le disque) :
 
-Les 684 portes de la coordination viennent donc d'une composition que je n'ai
-pas — dix portes de plus. La fiche est écrite et juste ; elle entrera en jeu
-sur l'arbre où cette porte est vue écrivante. Je ne peux pas dire qu'elle
-débloque la chaîne ici, parce qu'ici la chaîne n'est pas bloquée. **Sur quel
-arbre la mesure des 684 a-t-elle été prise ?** C'est la seule question qui
-reste, et elle n'est pas à moi.
+| | |
+|---|---|
+| portes | **684**, dont **522** écrivantes |
+| `dispoSenden` | **ligne 1011**, `schreibend: true` |
+| ses verts | `GOOD ACTOR` / `WRONG ACTOR` / `LIVE RIGHT REMOVED` 1427, `STALE VERSION/CAS` 1198, `DOUBLE CLICK` 1089, `AUDIT` 1199, `NOTIFICATION` 900 |
+| **sans** ma fiche | `fehlendeFakten: ["chatRepository.dispoSenden"]` |
+| **avec** ma fiche | `fehlendeFakten: []`, **16 jours / 3233 gestes**, dont **7** pour cette porte |
+
+Les 684 portes et les sept verts de la coordination et d'O6 sont donc exacts,
+et au mot près. **La fiche débloque bien la chaîne.** Ce n'est pas « un arbre
+que je n'ai pas » : c'est le mien, lu par le bon instrument.
+
+Les lignes 1198 et 1199 restent celles que le **balayage** attribue à cette
+porte, et c'est le balayage qui les écrit dans le geste engendré — ma
+correction (le vrai audit est 360, le vrai second clic la clé d'envoi) est de
+la documentation dans le `zweifel`, elle ne contredit aucun banc. Si la
+coordination veut que le balayage lui-même cesse de prêter à `dispoSenden`
+l'audit de `reaktivieren`, c'est un écart du découpage, pas de la fiche.
+
+## Et ce qui reste rouge : trois artefacts posés en retard
+
+Même cause unique pour les six rouges de `lauf4`, maintenant nommée fichier
+par fichier :
+
+- `src/diagnose/gate-sweep.json` : **674** portes posées contre **684**
+  mesurées ;
+- `docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/*.kontrolle.json` : sept jours
+  diffèrent de la sortie du générateur ;
+- `docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json` : le registre ne porte ni
+  `punktGeprueft` ni les six portes que `liens.mjs` nomme.
+
+Je les ai régénérés pour mesurer, puis **restaurés** : la consigne est de ne
+pousser aucun artefact, et je m'y tiens. Mais les bancs `kontrollen ①/③/⑦`,
+`leser-anker-poser ⑬` et `liens ⑦/⑧` exigent précisément que ces fichiers
+ÉGALENT la sortie du générateur. Les deux consignes ne peuvent pas être vraies
+en même temps, et c'est à la coordination de trancher : soit les artefacts
+voyagent avec les lots, soit ils sont régénérés au train par leur seul
+écrivain déclaré (`LANCEMENT-CLOUD-LAUF-4.md:97` : K4).
+
+Je note enfin que je n'ai pas trouvé l'outil qui ÉCRIT
+`src/diagnose/gate-sweep.json` : aucun script de `scripts/v10/` ne le fait, et
+`gate-sweep.mjs` n'imprime qu'un résumé. Celui qui le régénère sait comment ;
+moi je ne l'ai pas mesuré, donc je ne l'invente pas.
