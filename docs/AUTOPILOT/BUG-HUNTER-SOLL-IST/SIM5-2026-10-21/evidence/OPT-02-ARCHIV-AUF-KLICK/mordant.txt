@@ -1,0 +1,60 @@
+MORDANT — CINQ MUTATIONS JETABLES, chacune restaurée et vérifiée par `cmp`.
+Aucune n'est committée. Elles disent ce que les bancs REFUSENT.
+
+=== (a) l'archive relue À L'OUVERTURE, sans attendre le clic — banc OPT-02 ===
+     × la lecture des entrées est CONDITIONNÉE, et `mitArchiv` est aux dépendances 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: les entrées ne se lisent QUE si l'archive est montrée: expected 'useEffect(() => {\n    let ok = true;…' to match /mitArchiv \?[^:]*verlaufArchiv\(/
+      Tests  1 failed | 5 passed (6)
+
+=== (b) un compte INCONNU affiché 0 — le mensonge même que X05 poursuit — banc OPT-02 ===
+     × la tuile et le bouton passent par le compteur, et nomment l'inconnu 8ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: elle lit le compteur: expected '// ==================================…' to match /archivStand == null \?[^}]*unbekannt/
+      Tests  1 failed | 5 passed (6)
+
+=== (c) un lecteur qui SÈME : compteur illisible → il COMPTE les 300 tranches — banc OPT-02 ===
+     × et SURTOUT il NE SÈME PAS : compteur absent → `null`, pas une lecture entière 116ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: `null` = « je ne sais pas », JAMAIS zéro: expected 300 to be null
+      Tests  1 failed | 5 passed (6)
+
+=== (d) un DEMI-correctif : la tuile retombe sur les entrées chargées, le bouton garde
+       le compteur — banc OPT-01 ⑦, qui lit les DEUX formes et n'en accepte aucune à moitié ===
+     × avant le clic, l'écran n'en montre qu'un COMPTE — et la maison tient ce compte à part 12ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: et le bouton le répète: expected '// ==================================…' to contain '${tt("Archiv einblenden")} (${archiv.…'
+      Tests  1 failed | 8 passed (9)
+
+=== (e) LE DRAPEAU « 500+ » OUBLIÉ — et la mutation qui m'a donné tort ===
+       L'archive n'est plus chargée à l'ouverture, donc `archiv.length` ne dit plus
+       qu'elle existe : sans correction par le compte, la tuile repasserait à « 500 »
+       nu — le défaut même que la décision 42 avait fermé. Mutation : je retire mes
+       DEUX corrections et je laisse tout le reste, citations du voisin intactes.
+
+       PREMIÈRE MESURE, avant que j'ajoute la clause ④ :
+         banc du voisin agenten-e42 (propriété d'O7)  →  13 passed (13)   AVEUGLE
+         mon banc OPT-02, clauses ① à ③               →   6 passed (6)    AVEUGLE AUSSI
+       J'avais écrit dans ce fichier que « la clause ① le tient ». C'ÉTAIT FAUX, et
+       la mesure me l'a dit. La clause ④ a été écrite pour cela, et seulement après.
+
+       SECONDE MESURE, clause ④ en place :
+              × l'écran corrige ses DEUX drapeaux par le compte — au chargement et après une Richtigstellung 18ms
+         ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+         AssertionError: au chargement : le compte rattrape l'archive non lue: expected 'useEffect(() => {\n    let ok = true;…' to contain 'if (stand == null || stand > 0) setVo…'
+               Tests  1 failed | 7 passed (8)
+
+=== CE QUE LE MORDANT N'A PAS PU MORDRE, ET JE LE DIS ===
+La garde `if (!frischGelesen(EVENTLOG_ARCHIV_STAND_KEY)) return null;` n'est PAS
+exercée par ce banc. Mesuré : une première mutation (`return (await
+archivStandLesen()).anzahl` à cette ligne) laissait le banc VERT. Raison, lue à la
+source (storage.js:280) : quand le serveur a RÉPONDU « cette clef n'est pas là », la
+version est enregistrée, donc `frischGelesen` est VRAI et la garde ne se déclenche
+pas — c'est `stand === null` qui rend `null`, et c'est juste. La garde ne parle que
+du cas « aucune réponse du serveur », que ce harnais ne sait pas fabriquer sans
+lever (et une levée retombe dans le `catch`, qui rend `null` aussi). Elle reste
+écrite pour tenir le MÊME motif que `archivStandLesen` (l.201) : dans les deux
+portes, « je n'ai pas lu » et « il n'y en a pas » ne se confondent jamais avec zéro.
+
+=== RESTAURATION VÉRIFIÉE (cmp, octet par octet) ===
+les trois fichiers sont IDENTIQUES à l'avant-mordant

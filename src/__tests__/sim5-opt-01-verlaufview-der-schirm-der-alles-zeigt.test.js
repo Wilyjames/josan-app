@@ -64,7 +64,7 @@ const VUE = readFileSync(new URL("../modules/verlauf/components/VerlaufView.jsx"
  *  dépendances qui le ferme. On le DÉCOUPE au lieu de citer un numéro de
  *  ligne, pour que ce banc ne rougisse pas le jour où l'écran bouge ailleurs. */
 const EFFET = (() => {
-  const i = VUE.indexOf("const [live, arch] = await Promise.all(");
+  const i = VUE.search(/const \[live, arch[^\]]*\] = await Promise\.all\(/);   // OPT-02 : la FORME du destructurage n'est pas gelée — l'écran peut tirer un troisième fil (le compte de l'archive) sans éteindre ce banc
   if (i < 0) return "";
   const debut = VUE.lastIndexOf("useEffect(() => {", i);
   const fin = VUE.indexOf("}, [", i);
@@ -95,7 +95,7 @@ describe("① LA LOI : la lecture et la période sont liées, dans un sens ou l'
         expect(DEPS, "lecture entière : " + champ + " n'a rien à faire aux dépendances")
           .not.toContain(champ);
       }
-      const iEffet = VUE.indexOf("const [live, arch] = await Promise.all(");
+      const iEffet = VUE.search(/const \[live, arch[^\]]*\] = await Promise\.all\(/);   // OPT-02 : idem, et `search` rend -1 comme `indexOf` quand rien ne colle
       const iSpanne = VUE.indexOf("verlaufSpanne(fPeriode");
       expect(iSpanne, "et la spanne se lit plus bas, pour le filtre de mémoire")
         .toBeGreaterThan(iEffet);
@@ -227,9 +227,9 @@ describe("⑥ la règle, et elle AUTORISE le bon correctif", () => {
 //  compteur inconnu mentirait — c'est exactement la famille de défauts que
 //  cette campagne poursuit.
 //
-//  Ces deux clauses MESURENT l'état ; elles n'exigent rien et ne gèlent rien.
+//  Ces deux clauses MESURENT l'état ; elles n'exigent rien et ne gèlent rien. — DEPUIS OPT-02 (23.10, autorité 9d9c78d54) le blanc est FERMÉ : le compte vient du compteur, et le drapeau `DUCOMPTEUR` fait lire les DEUX formes à la clause, sans geler ni l'une ni l'autre.
 // ============================================================
-describe("⑦ BLANC-O4-OPT-02 — l'archive entière est lue, et elle est masquée", () => {
+describe("⑦ BLANC-O4-OPT-02 — l'archive est masquée, et son compte se dit sans la lire", () => {
   it("l'effet charge l'archive, et le panneau part fermé", () => {
     expect(EFFET, "l'archive est chargée à l'ouverture").toContain("setArchiv(nur(arch))");
     expect(VUE, "et elle est masquée par défaut")
@@ -238,8 +238,10 @@ describe("⑦ BLANC-O4-OPT-02 — l'archive entière est lue, et elle est masqu�
   });
 
   it("avant le clic, l'écran n'en montre qu'un COMPTE — et la maison tient ce compte à part", () => {
-    expect(VUE, "la tuile « im Archiv » montre un nombre").toContain('{archiv.length}</div></div><div className="kl">{tt("im Archiv")}');
-    expect(VUE, "et le bouton le répète").toContain("${tt(\"Archiv einblenden\")} (${archiv.length})");
+    const DUCOMPTEUR = VUE.includes('{archivStand == null ? tt("unbekannt") : archivStand}');   // OPT-02 : le compte vient-il du COMPTEUR (fermé) ou des entrées chargées (mesuré) ? Les deux formes se lisent ici.
+    expect(VUE, "la tuile « im Archiv » montre un nombre").toContain(DUCOMPTEUR ? '{archivStand == null ? tt("unbekannt") : archivStand}</div></div><div className="kl">{tt("im Archiv")}' : '{archiv.length}</div></div><div className="kl">{tt("im Archiv")}');
+    expect(VUE, "et le bouton le répète").toContain(DUCOMPTEUR ? "${tt(\"Archiv einblenden\")} (${archivStand})" : "${tt(\"Archiv einblenden\")} (${archiv.length})");
+    if (DUCOMPTEUR) expect(VUE, "et un compte INCONNU SE DIT inconnu, jamais 0 — la règle de la maison, au bouton comme à la tuile").toContain('archivStand == null ? tt("Archiv einblenden")');
     // Le compteur existe, il est nommé, et il ne pèse que quelques dizaines
     // d'octets : c'est de LÀ que le compte pourrait venir.
     expect(EVENTLOG_ARCHIV_STAND_KEY).toBe("state:eventlog_archiv_stand");

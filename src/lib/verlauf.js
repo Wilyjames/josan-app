@@ -1139,3 +1139,41 @@ async function scheibenLesen(praefix, spanne) {
   const weit = spanneWeit(spanne);
   return weit ? sGetBereich(praefix, weit.von, weit.bis) : sGetPraefix(praefix);
 }
+
+// ============================================================
+//  SIM5 · OPT-02 (23.10.2026, O4) — LE COMPTE DE L'ARCHIVE, SANS LIRE
+//  L'ARCHIVE.
+//
+//  Autorité écrite : CONSIGNES §0 bis, 9d9c78d54 (23.10, 06 h 33), sur le
+//  blanc que j'avais nommé en mesurant la ligne 266 du Verlauf (5c59eecca) :
+//  l'écran lisait l'archive ENTIÈRE à l'ouverture — toutes les entrées, avec
+//  leurs valeurs — alors qu'elle est MASQUÉE par défaut et que seul son
+//  COMPTE s'affiche.
+//
+//  POURQUOI UNE SECONDE PORTE, et non `archivStandLesen` (l.198) : celle-là
+//  SÈME. Quand la clef du compteur manque, elle retombe sur une lecture
+//  ENTIÈRE de l'archive pour établir le total — ce qui est JUSTE pour
+//  l'écrivain (il ne peut pas archiver sans connaître le total qu'il va
+//  écrire) et ruinerait le lecteur, puisque c'est exactement la lecture qu'on
+//  supprime. Deux besoins, deux portes, et aucune des deux n'est affaiblie.
+//
+//  `null` = « JE NE SAIS PAS », et il NE SE LIT JAMAIS COMME ZÉRO (règle de
+//  la maison, répétée partout dans ce fichier). Le compteur peut légitimement
+//  ne pas exister : il n'est écrit qu'au premier archivage (l.555). Un écran
+//  qui afficherait « 0 im Archiv » sur un compteur absent mentirait — et sur
+//  une archive de sept mille entrées.
+//
+//  CE QU'ELLE NE FAIT PAS, ET C'EST VOULU : elle n'écrit rien. Semer le
+//  compteur depuis un LECTEUR demanderait de lire l'archive entière une fois —
+//  le coût qu'on vient de retirer — et personne ne l'a demandé. L'inconnu se
+//  guérit autrement, et mieux : au clic de la personne, l'écran lit les
+//  entrées et sait.
+// ============================================================
+export async function archivStandNur() {
+  try {
+    const stand = await sGet(EVENTLOG_ARCHIV_STAND_KEY, null);
+    if (!frischGelesen(EVENTLOG_ARCHIV_STAND_KEY)) return null;
+    const n = stand && Number(stand.anzahl);
+    return Number.isFinite(n) && n >= 0 ? n : null;
+  } catch { return null; }
+}
