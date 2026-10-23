@@ -1,0 +1,428 @@
+{
+ "_": "L'état du monde AU 2026-12-09, dérivé par les moteurs (jamais posé). Le monde est incomplet à cette date : ces nombres ne sont pas ceux du cahier, ils sont ce que les moteurs rendent ce jour-là.",
+ "erzeugt": "2026-12-08T23:00:00.000Z",
+ "runId": "VT2609-V10-360-14T",
+ "bis": "2026-12-09",
+ "monate": [
+  "2026-11",
+  "2026-12"
+ ],
+ "lohnBaustelle": {
+  "B01": 14800,
+  "B02": 13600,
+  "B03": 14900,
+  "B04": 12400,
+  "B05": 10200,
+  "B06": 16700,
+  "B07": 8900
+ },
+ "lohnTotal": 91500,
+ "bruttoJeMitarbeiter": {
+  "m01": {
+   "2026-11": 3422.2,
+   "2026-12": 5148.6
+  },
+  "m02": {
+   "2026-11": 2991,
+   "2026-12": 4804.8
+  },
+  "m03": {
+   "2026-11": 3056.08,
+   "2026-12": 4644
+  },
+  "m04": {
+   "2026-11": 3576.48,
+   "2026-12": 5039.68
+  },
+  "m05": {
+   "2026-11": 3022.68,
+   "2026-12": 4509.96
+  },
+  "m06": {
+   "2026-11": 2732.56,
+   "2026-12": 4619.2
+  },
+  "m07": {
+   "2026-11": 3582.68,
+   "2026-12": 5369.4
+  },
+  "m08": {
+   "2026-11": 2926.8,
+   "2026-12": 4713.6
+  },
+  "m09": {
+   "2026-11": 3055.6,
+   "2026-12": 4474.6
+  },
+  "m10": {
+   "2026-11": 2663.4,
+   "2026-12": 5492.6
+  },
+  "m11": {
+   "2026-11": 3424.2,
+   "2026-12": 5089.4
+  },
+  "m12": {
+   "2026-11": 2886.4,
+   "2026-12": 4071.4
+  },
+  "m13": {
+   "2026-11": 2773.2,
+   "2026-12": 4280.4
+  },
+  "m14": {
+   "2026-11": 4063.88,
+   "2026-12": 5327.1
+  },
+  "m15": {
+   "2026-11": 2778.12,
+   "2026-12": 3031.2
+  }
+ },
+ "absenzenBezahlt": {
+  "m01": {
+   "2026-11": 0,
+   "2026-12": 1411.2
+  },
+  "m02": {
+   "2026-11": 0,
+   "2026-12": 1267.2
+  },
+  "m03": {
+   "2026-11": 0,
+   "2026-12": 1238.4
+  },
+  "m04": {
+   "2026-11": 0,
+   "2026-12": 1440
+  },
+  "m05": {
+   "2026-11": 0,
+   "2026-12": 1209.6
+  },
+  "m06": {
+   "2026-11": 393.6,
+   "2026-12": 787.2
+  },
+  "m07": {
+   "2026-11": 0,
+   "2026-12": 1468.8
+  },
+  "m08": {
+   "2026-11": 0,
+   "2026-12": 1238.4
+  },
+  "m09": {
+   "2026-11": 0,
+   "2026-12": 1238.4
+  },
+  "m10": {
+   "2026-11": 480,
+   "2026-12": 960
+  },
+  "m11": {
+   "2026-11": 0,
+   "2026-12": 1382.4
+  },
+  "m12": {
+   "2026-11": 0,
+   "2026-12": 787.2
+  },
+  "m13": {
+   "2026-11": 0,
+   "2026-12": 1123.2
+  },
+  "m14": {
+   "2026-11": 0,
+   "2026-12": 1641.6
+  },
+  "m15": {
+   "2026-11": 403.2,
+   "2026-12": 806.4
+  }
+ },
+ "zuschlaege": {
+  "2026-11": {
+   "m01": {
+    "Sonntagszuschlag": 336.6
+   },
+   "m02": {
+    "Sonntagszuschlag": 303.6
+   },
+   "m03": {
+    "Sonntagszuschlag": 290.4
+   },
+   "m04": {
+    "Sonntagszuschlag": 336.6
+   },
+   "m05": {
+    "Sonntagszuschlag": 290.4
+   },
+   "m06": {
+    "Sonntagszuschlag": 277.2
+   },
+   "m07": {
+    "Sonntagszuschlag": 349.8
+   },
+   "m08": {
+    "Sonntagszuschlag": 290.4
+   },
+   "m09": {
+    "Sonntagszuschlag": 290.4
+   },
+   "m10": {
+    "Sonntagszuschlag": 336.6
+   },
+   "m11": {
+    "Sonntagszuschlag": 330
+   },
+   "m12": {
+    "Sonntagszuschlag": 283.8
+   },
+   "m13": {
+    "Sonntagszuschlag": 264
+   },
+   "m14": {
+    "Sonntagszuschlag": 389.4
+   },
+   "m15": {
+    "Sonntagszuschlag": 283.8
+   }
+  },
+  "2026-12": {
+   "m01": {
+    "Sonntagszuschlag": 336.6
+   },
+   "m02": {
+    "Sonntagszuschlag": 303.6
+   },
+   "m03": {
+    "Nachtzuschlag": 99,
+    "Sonntagszuschlag": 297
+   },
+   "m04": {
+    "Sonntagszuschlag": 106.08
+   },
+   "m05": {
+    "Sonntagszuschlag": 290.4
+   },
+   "m06": {
+    "Sonntagszuschlag": 277.2
+   },
+   "m07": {
+    "Sonntagszuschlag": 349.8
+   },
+   "m08": {
+    "Sonntagszuschlag": 290.4
+   },
+   "m09": {
+    "Nachtzuschlag": 99,
+    "Sonntagszuschlag": 290.4
+   },
+   "m10": {
+    "Sonntagszuschlag": 343.2
+   },
+   "m11": {
+    "Sonntagszuschlag": 330
+   },
+   "m12": {
+    "Sonntagszuschlag": 283.8
+   },
+   "m13": {
+    "Sonntagszuschlag": 264
+   },
+   "m14": {
+    "Nachtzuschlag": 130.5,
+    "Sonntagszuschlag": 380.6
+   },
+   "m15": {
+    "Sonntagszuschlag": 277.2
+   }
+  }
+ },
+ "auszahlung": {
+  "m01": {
+   "2026-11": 3422.2,
+   "2026-12": 4848.6
+  },
+  "m02": {
+   "2026-11": 2991,
+   "2026-12": 4774.8
+  },
+  "m03": {
+   "2026-11": 3006.08,
+   "2026-12": 4644
+  },
+  "m04": {
+   "2026-11": 3576.48,
+   "2026-12": 4839.68
+  },
+  "m05": {
+   "2026-11": 2997.68,
+   "2026-12": 4509.96
+  },
+  "m06": {
+   "2026-11": 2732.56,
+   "2026-12": 4619.2
+  },
+  "m07": {
+   "2026-11": 3582.68,
+   "2026-12": 5119.4
+  },
+  "m08": {
+   "2026-11": 2926.8,
+   "2026-12": 4713.6
+  },
+  "m09": {
+   "2026-11": 2955.6,
+   "2026-12": 4474.6
+  },
+  "m10": {
+   "2026-11": 2663.4,
+   "2026-12": 5492.6
+  },
+  "m11": {
+   "2026-11": 3424.2,
+   "2026-12": 5054.4
+  },
+  "m12": {
+   "2026-11": 2886.4,
+   "2026-12": 3921.4
+  },
+  "m13": {
+   "2026-11": 2723.2,
+   "2026-12": 4280.4
+  },
+  "m14": {
+   "2026-11": 4063.88,
+   "2026-12": 4927.1
+  },
+  "m15": {
+   "2026-11": 2778.12,
+   "2026-12": 3031.2
+  }
+ },
+ "statistik": {
+  "B01": {
+   "erloes": 34400,
+   "kosten": 18332.41,
+   "lohn": 14800,
+   "kraftstoff": 1100,
+   "material": 671.03,
+   "sonstige": 1761.38,
+   "unterkunft": 0,
+   "kfz": 720.12,
+   "gewinn": 16067.59,
+   "marge": 46.7,
+   "defizit": false,
+   "erloesFehlt": false
+  },
+  "B02": {
+   "erloes": 27500,
+   "kosten": 18339.9,
+   "lohn": 13600,
+   "kraftstoff": 1300,
+   "material": 928.33,
+   "sonstige": 2511.57,
+   "unterkunft": 1100,
+   "kfz": 794.42,
+   "gewinn": 9160.1,
+   "marge": 33.3,
+   "defizit": false,
+   "erloesFehlt": false
+  },
+  "B03": {
+   "erloes": 30600,
+   "kosten": 21832.84,
+   "lohn": 14900,
+   "kraftstoff": 1500,
+   "material": 1219.4,
+   "sonstige": 4213.44,
+   "unterkunft": 1200,
+   "kfz": 564.68,
+   "gewinn": 8767.16,
+   "marge": 28.7,
+   "defizit": false,
+   "erloesFehlt": false
+  },
+  "B04": {
+   "erloes": 18500,
+   "kosten": 20443.72,
+   "lohn": 12400,
+   "kraftstoff": 1200,
+   "material": 816.14,
+   "sonstige": 6027.58,
+   "unterkunft": 1900,
+   "kfz": 403.81,
+   "gewinn": -1943.72,
+   "marge": -10.5,
+   "defizit": true,
+   "erloesFehlt": false
+  },
+  "B05": {
+   "erloes": 21000,
+   "kosten": 12385.13,
+   "lohn": 10200,
+   "kraftstoff": 600,
+   "material": 427.93,
+   "sonstige": 1157.2,
+   "unterkunft": 0,
+   "kfz": 393.1,
+   "gewinn": 8614.87,
+   "marge": 41,
+   "defizit": false,
+   "erloesFehlt": false
+  },
+  "B06": {
+   "erloes": 38600,
+   "kosten": 26956.27,
+   "lohn": 16700,
+   "kraftstoff": 1900,
+   "material": 1322.19,
+   "sonstige": 7034.08,
+   "unterkunft": 1900,
+   "kfz": 373.97,
+   "gewinn": 11643.73,
+   "marge": 30.2,
+   "defizit": false,
+   "erloesFehlt": false
+  },
+  "B07": {
+   "erloes": 18700,
+   "kosten": 12539.73,
+   "lohn": 8900,
+   "kraftstoff": 800,
+   "material": 714.98,
+   "sonstige": 2124.75,
+   "unterkunft": 800,
+   "kfz": 309.9,
+   "gewinn": 6160.27,
+   "marge": 32.9,
+   "defizit": false,
+   "erloesFehlt": false
+  },
+  "summe": {
+   "lohn": 91500,
+   "kraftstoff": 8400,
+   "material": 6100,
+   "sonstige": 24830,
+   "unterkunft": 6900,
+   "kfz": 3560,
+   "kosten": 130830,
+   "erloes": 189300,
+   "gewinn": 58470,
+   "marge": 30.9
+  }
+ },
+ "welt": {
+  "schichten": 162,
+  "bueroTage": 30,
+  "kraftstoffAnfragen": 31,
+  "kraftstoffFreigegeben": 8690,
+  "kraftstoffBelege": 8400,
+  "materialAusgaben": 24,
+  "kfzKosten": 23,
+  "rechnungen": 8,
+  "rechnungenSumme": 189300
+ }
+}
