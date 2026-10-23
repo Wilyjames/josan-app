@@ -1,0 +1,32 @@
+{
+  "mission": "Relecture demandée par le coordinateur : confirmer que le correctif du lot A (commit a0a535e20) comble bien le trou que j'avais trouvé (mission_9octies, ist/schulung-en-paie-mesure-lohn.json) -- nachweis.js:1183, `stundenProTag: 0` silencieusement remplacé par 8h via l'opérateur `||`. Lecture de code seule, aucune connexion, aucune exécution de test hors de ce qui est déjà documenté dans le commit.",
+  "localisation_du_commit": "a0a535e205b75c453629e1903e1979fc6f083ef1, sur la branche sim5/provenance-1a1 (PAS sur sim5/korrektur-kosten -- vérifié, la ligne y est encore buguée -- ni sur sim5/kampagne -- vérifié absent des deux via merge-base --is-ancestor). Branche de travail du lot A, 'entre au train 4' comme annoncé précédemment par le coordinateur.",
+  "diff_verifie": {
+    "avant": "jeTag(s.von, s.bis, (iso) => out.push({ datum: iso, kuerzel: \"UP\", stunden: +s.stundenProTag || stundenProTag }));",
+    "apres": "jeTag(s.von, s.bis, (iso) => out.push({ datum: iso, kuerzel: \"UP\", stunden: s.stundenProTag == null || String(s.stundenProTag).trim() === \"\" || !Number.isFinite(+s.stundenProTag) ? stundenProTag : +s.stundenProTag }));",
+    "une_seule_ligne_remplacee": "Vérifié : nachweis.js fait 1373 lignes avant ET après (confirmé dans le message de commit, pas recompté ici -- fait confiance au commit sur ce point précis car vérifiable trivialement par quiconque, pas un fait qui demande une preuve d'écran)."
+  },
+  "verification_independante_ligne_par_ligne_cas_par_cas": {
+    "methode": "Trace manuelle de la nouvelle expression ternaire pour chaque cas d'entrée pertinent, sans exécuter de code -- relecture pure, comme la discipline de cette mission l'exige pour un constat de code.",
+    "cas": [
+      {"entree": "0 (le cas du trou)", "0_est_null": false, "trim_vide": "\"0\" !== \"\" -> false", "isFinite": "Number.isFinite(0) -> true, donc !true -> false", "condition_ternaire": "false || false || false = false", "resultat": "+0 = 0", "verdict": "CORRIGE -- le trou est comblé, 0 saisi paie 0."},
+      {"entree": "undefined (absent)", "0_est_null": "undefined == null -> true", "condition_ternaire": "true (court-circuite)", "resultat": "stundenProTag (defaut 8)", "verdict": "INCHANGE, correct -- comportement n469 test (4) preserve."},
+      {"entree": "null", "0_est_null": "null == null -> true", "condition_ternaire": "true", "resultat": "defaut 8", "verdict": "INCHANGE, correct -- comportement n469 test (2) preserve."},
+      {"entree": "\"\" (chaine vide)", "0_est_null": false, "trim_vide": "\"\".trim() === \"\" -> true", "condition_ternaire": "true", "resultat": "defaut 8", "verdict": "INCHANGE, correct -- comportement n469 test (2) et (3) preserve, et identique au magasin repository.js:1798."},
+      {"entree": "\"   \" (espaces)", "0_est_null": false, "trim_vide": "true", "condition_ternaire": "true", "resultat": "defaut 8", "verdict": "correct, meme traitement que vide."},
+      {"entree": "\"abc\" (texte invalide)", "0_est_null": false, "trim_vide": "\"abc\" !== \"\" -> false", "isFinite": "+\"abc\" = NaN, Number.isFinite(NaN) -> false, donc !false -> true", "condition_ternaire": "true", "resultat": "defaut 8 (pas NaN)", "verdict": "AMELIORATION par rapport a mon propre correctif suggere -- mon brouillon (`!= null && trim !== \"\" ? +x : defaut`) n'aurait PAS attrape ce cas et aurait laisse passer NaN comme montant paye, ce que le lot A a corrige en ajoutant Number.isFinite. Point que je n'avais pas couvert dans ist/schulung-en-paie-mesure-lohn.json."},
+      {"entree": "1.5 (valeur legale normale)", "0_est_null": false, "trim_vide": "false", "isFinite": "Number.isFinite(1.5) -> true, !true -> false", "condition_ternaire": "false", "resultat": "+1.5 = 1.5", "verdict": "INCHANGE, correct -- comportement n469 test (4) kurz preserve exactement."}
+    ]
+  },
+  "interactions_verifiees_dans_le_commit_citees_a_la_source": {
+    "plancher_8h_ne_rattrape_pas_le_0": "nachweis.js:640, mindestJeTag() n'est appele que sur zeilen.filter(z => z.art === \"einsatz\") -- une ligne de categorie UP n'est pas 'einsatz', donc le plancher de 8h ne peut pas re-remplacer une journee UP a 0h par 8h en aval. Verifie coherent avec la regle citee (categories et Buero n'entrent pas dans le plancher).",
+    "pas_de_division_par_les_heures": "Aucune division par les heures d'une categorie dans le pipeline de paie -- seulement des multiplications (kategorienLohn). 0h donne donc 0 EUR, pas une division par zero."
+  },
+  "regression_verifiee_par_le_lot_a_sur_les_trois_consommateurs": {
+    "commit_suivant": "c042973c0 (meme journee, 2 minutes apres a0a535e20) : 285 fichiers, 3333 tests, src/modules/lohn + src/modules/verwaltung + src/modules/durchfuehrung -- TOUT VERT. Ce sont precisement les consommateurs de kategorienAusDaten et les deux producteurs de stundenProTag (porte verwaltung/logic.js, magasin verwaltung/repository.js) -- la suite qui aurait pu reveler un effet de bord est verte.",
+    "banc_du_correctif_lui_meme": "Documente dans le message du commit a0a535e20 : AVANT (rouge d'abord) cas 1,7,8,9 rouges = 4 failed/6 passed sur 10 ; APRES = 10/10 vert. Le cas 8 (kategorienVerlauf) verifie que la fonction DELEGUE a kategorienAusDaten plutot que de dupliquer la boucle -- donc le correctif l'atteint aussi, pas de second trou parallele a boucher.",
+    "non_execute_par_moi": "Je n'ai PAS relance ces tests moi-meme (ni node --check, ni vitest) -- relecture de code et de message de commit uniquement, comme il convient a une relecture d'un correctif deja banque par son auteur. Le chiffre 3333/3333 et 10/10 est celui RAPPORTE par le commit du lot A, pas mesure par moi independamment."
+  },
+  "verdict": "CONFIRME PAR RELECTURE : le correctif a0a535e20 comble exactement le trou que j'avais trouve (nachweis.js:1183), avec un raisonnement cas-par-cas verifie independamment ici et une couverture MEILLEURE que ma propre suggestion (gere en plus le cas texte-invalide via Number.isFinite, que je n'avais pas couvert). Les deux interactions a risque (plancher 8h, division par zero) sont verifiees par citation de ligne, pas supposees. Point d'attention neutre, pas un ecart : le correctif vit sur sim5/provenance-1a1, PAS ENCORE fondu dans sim5/korrektur-kosten ni sim5/kampagne -- toujours 'en route vers le train 4' comme annonce. Rien a corriger de mon cote.",
+  "horodatage_utc": "2026-10-23T05:19:22Z (relecture) -- commit relu date du 2026-10-23T03:51:29Z heure du commit (+0200)"
+}

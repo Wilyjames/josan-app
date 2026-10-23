@@ -5875,6 +5875,37 @@ Détail complet : `ist/balayage-captures-personnes-lohn.json`.
 
 **Lohn : balayage captures — 13 à borner.**
 
-Je passe maintenant à la tâche suivante annoncée par le coordinateur :
-relecture de la reprise du trou `nachweis.js:1183` par le lot A
-(commit `a0a535e20`).
+## 23.10, 05h24 UTC — Lohn : relecture du correctif lot A (nachweis.js:1183) — CONFIRMÉ
+
+Relecture du correctif du lot A pour le trou que j'avais trouvé
+(`nachweis.js:1183`, `stundenProTag: 0` silencieusement remplacé par 8h).
+
+Localisé : commit `a0a535e20`, sur la branche `sim5/provenance-1a1`
+(vérifié : **pas encore** sur `sim5/korrektur-kosten` — la ligne y est
+toujours buguée — ni sur `sim5/kampagne`).
+
+Vérification indépendante, cas par cas (0, `undefined`, `null`, `""`,
+espaces, `"abc"`, `1.5`) : **tous corrects**, y compris le cas 0 qui
+paie désormais 0h au lieu de 8h. Le lot A va même plus loin que ma
+propre suggestion : leur `Number.isFinite` attrape le cas texte invalide
+(`"abc"` → `NaN`) que mon brouillon aurait laissé passer. Les deux
+interactions à risque (plancher 8h, division par zéro) sont vérifiées
+par citation de ligne dans le commit, pas supposées. Régression
+vérifiée par le lot A lui-même (commit suivant `c042973c0` : 285
+fichiers/3333 tests verts sur lohn+verwaltung+durchfuehrung) — chiffre
+rapporté par leur commit, pas relancé par moi (relecture de code
+seulement, aucune exécution).
+
+**Verdict : correctif confirmé, comble exactement le trou trouvé.**
+Point neutre, pas un écart : vit encore sur `provenance-1a1`, pas fondu
+dans `korrektur-kosten` ni `kampagne` — toujours en route vers le
+train 4.
+
+Détail complet :
+`ist/relecture-fix-lot-a-stundenprotag-zero-lohn.json`.
+
+**Lohn : relecture fix lot A — confirmé, rien à corriger.**
+
+Aucune tâche en attente connue à ce stade. Je reste en veille (git
+fetch/log sur `sim5/kampagne` avant toute connexion, comme toujours),
+prête pour la prochaine demande du coordinateur.
