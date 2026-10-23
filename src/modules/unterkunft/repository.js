@@ -1303,7 +1303,7 @@ const _zuordnungen = {
     if (!z.beendet) return z; // non-geste : aucune trace, aucune cloche
     if (!clean(grund))
       throw new Error("Grund der Wiedereröffnung ist Pflicht — eine Zuordnung entscheidet über die Miete der Baustelle.");
-    await monatSperrePruefen(String(z.bis || "").slice(0, 7), "Zuordnung wieder öffnen");
+    for (const m of wiederOeffnenMonate({ bis: z.bis, neuBis: z.beendetVorherBis })) await monatSperrePruefen(m, "Zuordnung wieder öffnen"); // ÉTENDUES 23.10 : le terme EFFACÉ ET le terme REPOSÉ, et tous les mois entre eux
     const nz = { ...z, beendet: false,
       bis: z.beendetVorherBis != null ? z.beendetVorherBis : "",
       wiederGeoeffnetVon: akteur || null, wiederGeoeffnetGrund: clean(grund),

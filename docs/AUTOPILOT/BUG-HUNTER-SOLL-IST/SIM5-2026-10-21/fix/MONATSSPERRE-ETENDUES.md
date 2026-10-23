@@ -294,3 +294,66 @@ garantie du témoin est plus forte qu'avant** (12/12).
 Le **non-geste reste un non-geste** : un séjour déjà ouvert est rendu **avant**
 le verrou (l.729), sinon rouvrir deux fois échouerait la seconde. Et le **motif
 reste obligatoire**, demandé **avant** le verrou. Les deux sont figées (⑤, ⑥).
+
+---
+
+# PORTE ⑤ — `unterkunftZuordnungRepository.wiederOeffnen` : le retour de l'affectation
+
+**O6 · 23.10.2026, 06 h 25.** Cinquième porte du lot. **Une seule ligne de
+`repository.js` change** (`numstat 1 1`).
+
+## L'enjeu, dit par la porte elle-même
+
+> Grund der Wiedereröffnung ist Pflicht — **eine Zuordnung entscheidet über die
+> Miete der Baustelle**.
+
+C'est la clé de répartition du loyer entre les chantiers. Et le retour ne se
+contente pas d'effacer une fin : il **repose** le `bis` d'avant la clôture
+(`beendetVorherBis`, posé par `beenden` l.1262).
+
+## Ce que les bornes manquent, et dans les deux sens
+
+| | le cas | la porte demandait | ce qui changeait vraiment |
+| --- | --- | --- | --- |
+| ① | clôture 10.07 → terme reposé 30.09 | `{07}` | **août entier** renaît |
+| ③ | idem | `{07}` | **septembre** aussi — le mois du terme **reposé** |
+| ④ | terme reposé **vide** | `{07}` | tout jusqu'à **maintenant** |
+| ⑧ | terme reposé **20.08**, septembre clos | `{07}` | **rien en septembre** — et un sur-appel le refuserait à tort |
+
+## MA CLAUSE ③ NE DISTINGUAIT RIEN, ET C'EST LA SONDE QUI ME L'A DIT
+
+J'ai retiré `neuBis` de l'appel pour voir quelles clauses rougiraient : **les
+sept sont restées vertes**. La raison est instructive — **sans** le terme
+reposé, le calcul court jusqu'à *maintenant* et demande **davantage** de mois :
+il refuse donc aussi le septembre clos de ③. **Le demi-correctif n'est pas moins
+strict, il est trop strict** — et un mois demandé en trop est une faute à part
+entière : il rend le geste impossible alors que **rien** n'y change.
+
+J'ai donc écrit la clause **⑧**, celle qui tranche : terme reposé au 20.08,
+clôture au 10.07, **septembre clos** → le retour **doit passer**. Avec le terme
+reposé il passe ; sans lui, l'étendue court jusqu'à octobre et septembre le
+refuse. La sonde rejouée éclaire **exactement** cette clause, et elle seule.
+
+Je ne l'aurais pas trouvé en relisant mon banc : seule la sonde le dit.
+
+## Les mesures
+
+* **Rouge d'abord** : 4 rouges / 3 verts. La clause ② chiffre le dégât : avant le
+  correctif, `beendet` passe à `false` **à travers un août clos**.
+* **Vert après** : **8/8**.
+* **Deux sondes, chacune avec son assertion d'applicabilité** :
+  * **A** — le terme reposé retiré de l'appel : **⑧ seule** rougit (le sur-appel) ;
+  * **B** — l'étendue elle-même retirée : **①②④** rougissent, les cinq autres
+    restent vertes (③ est couverte par le repli « jusqu'à maintenant », comme la
+    sonde A l'a établi).
+* **Voisinage** : module entier — **88 fichiers / 1 159 clauses / 0 rouge** ; les
+  **8 bancs hors module** qui nomment la Zuordnung ou un retour — **276 clauses /
+  0 rouge**.
+* **Gate Sweep** : `CLOSED MONTH gruen 1306` — la ligne **citée** porte toujours
+  le refus, à sa ligne —, `MISSING REASON 1304`, `IDEMPOTENCE 1301`, `AUDIT
+  1319`, `GOOD ACTOR 1338` : inchangés.
+
+## Ce qui reste de la famille
+
+`vertragWiederOeffnen` (l.1412) a la **même forme** (`beendetVorherBis` posé par
+`beenden` l.1453) et attend son propre rouge.
