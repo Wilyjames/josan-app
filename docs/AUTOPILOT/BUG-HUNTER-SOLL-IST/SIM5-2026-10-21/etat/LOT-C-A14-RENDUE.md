@@ -562,6 +562,7 @@ porter son propre sha : les voici, dans la forme exacte demandée.
 | lot C : ⑥ Kraftstoff — tenu | **`bb21e94f5`** |
 | lot C : relecture MONATSSPERRE ①-⑧ — 4 trouvailles | **`c77233f1d`** |
 | lot C : relecture Schulung reprise — 3 trouvailles | **`26e8f5669`** |
+| lot C : relecture banc 1928 — 2 trouvailles | **`1a58caf9a`** |
 
 Où lire chacun :
 
@@ -653,6 +654,20 @@ correction du GMSR n'a pas bougé d'un caractère.
   kosten changent) ; et l'avertissement arrive **avant** le mot de succès sur le
   retour du Papierkorb, contre le principe écrit deux hunks plus haut.
   82 fichiers / 1 039 tests verts.
+
+- `1a58caf9a` → `etat/LOT-C-RELECTURE-BANC-1928.md` : relecture **adverse** du
+  banc 1928 durci d'O1 (`79fde490f`, test seul). Méthode : **six mutations
+  réelles de `App.jsx:1928`** dans un arbre extrait, banc relancé à chaque fois,
+  fichier rendu à l'identique (md5). **Sa preuve se reproduit** (mutation A →
+  ⑪ et ⑫ rouges, les douze autres vertes) et ⑪ attrape **trois régressions
+  qu'O1 n'avait pas jouées**, chacune sur son propre fait. **Deux trouvailles** :
+  ⑪ reste **verte** sur une garde vidée de sa force (`…||true` — l'oubli devient
+  inconditionnel, le dommage exact de S1-bureau), le seul rouge venant de
+  l'**ancre littérale** de ⑫ ; et cette même ancre donne un **faux rouge** sur
+  une réécriture strictement équivalente (conjonctions permutées), avec le même
+  motif — le banc ne distingue donc pas une régression d'un reformatage. Remède
+  à portée : qu'⑪ exige la condition **exacte**, et non la présence de chaque
+  terme.
 
 Un rouge traverse ces rejeux sans être le mien et sans être masqué :
 `agenten-11-09-rezepte-dokumentation`, clause X05 d'O4 contre
