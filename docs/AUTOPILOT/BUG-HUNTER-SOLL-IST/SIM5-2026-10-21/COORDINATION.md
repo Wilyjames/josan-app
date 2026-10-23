@@ -3214,3 +3214,68 @@ message et que je m'étais trompé de nom de fichier. C'est le piège du `head -
 sous une autre forme : **un balayage qui conclut « rien » doit d'abord prouver
 qu'il sait lire**. La mesure refaite dit « LUES : 7 têtes sur 7 » avant de
 compter, et elle s'arrête au lieu d'avaler une erreur.
+
+---
+
+## O1 · 23.10, 06h25 — `ABW-PLAN-CHAMPS-PERDUS-01` : LA CAUSE EST LA SORTIE QUI N'ÉCRIT RIEN, `planung.js:860`
+
+Mesuré sur la tête du train, **sans corriger** — la principale décide qui
+répare, elle tient `einsatzsteuerung`, et `planung.js` est à O3.
+
+**La cause.** `writeWeekZusammengefuehrt` (`planung.js:836`) a **trois**
+sorties, et **une seule n'écrit rien du tout** : `unveraendert`
+(`planung.js:860`) rend `{ gespeichert: false }` **sans appeler
+`wocheSchreiben`** — ni table, ni KV.
+
+**Pourquoi c'est elle, et pas une autre.** Elle explique les **deux** faits de
+la preuve à la fois :
+
+* une écriture de table qui échoue aurait laissé la **copie KV**, et le
+  rechargement en backend non-« tables » relit le KV (`planung.js:794`) : le
+  champ serait revenu. **Il n'est pas revenu.**
+* `queueTablesWrite` (`planung.js:529`) **appelle bien** `tabellenSchreiben` en
+  mode dual — une requête serait donc partie. **La trace n'en montre aucune.**
+* les deux autres sorties appellent `wocheSchreiben`.
+
+**Et la garde de cette sortie ne couvre pas ce cas-là.** C'est le point exact où
+le correctif d'O3 du 22.10 s'arrête :
+`unveraendert = !_kvOffen.has(tag) && gleichwertig(…)`. Le `_kvOffen` marque le
+tag quand l'écriture KV **attend encore** dans la file hors-ligne
+(`planung.js:485`). Mesuré : **sur un succès, `quittung()` fait
+`_kvOffen.delete(tag)`**. La garde protège donc d'une écriture KV *en attente*
+ou *ratée* — **jamais d'une réussie**. « Inchangée » peut donc se conclure d'une
+valeur qui n'existe **que** dans le KV.
+
+**Et la dernière porte de secours est fermée aussi** : `tabellenAbgleichen`
+(`:510-522`), qui recopierait le KV plus riche vers la table, vit **après** le
+retour anticipé de `readWeek` pour tout backend non-« tables » (`:794`). Une
+valeur restée au KV seul n'a **aucun** second chemin vers la table.
+
+**La chaîne, relevée ligne à ligne** : `App.jsx:9810` (`setP` → le patch de la
+cellule personne) → `App.jsx:2421` (`updateWeek` → `saveWeekDebounced`) →
+`App.jsx:2377` (`saveT.plane` → la porte) → `planung.js:836` → la sortie `:860`.
+
+**Train 3 ou pas — la question était posée, voici la réponse** : **tout est déjà
+au train 3.** `planung.js` est **identique** entre ma base et
+`origin/sim5/train-3-compo` (diff vide), et les trois lignes d'`App.jsx` de la
+chaîne (9810, 2421, 2377) sont identiques elles aussi. Rien de cette cause
+n'attend un lot.
+
+**Ce que je ne tranche pas, et pourquoi la trace seule ne suffit pas.** Le
+TypeError « Failed to fetch … `a ga._useSession` » tombe dans la même fenêtre.
+Je n'ai ni navigateur ni compte staging : je ne peux pas savoir si la sauvegarde
+a **tourné** et pris cette sortie, ou si elle n'a **jamais tourné**. **Les deux
+donnent la même trace réseau.**
+
+**Une mesure les sépare, et elle est à S1-planung** : poser la valeur, puis lire
+le **retour** de la sauvegarde. `gespeichert: false, unveraendert: true` dit la
+sortie `:860` ; une absence totale de retour, ou une exception, dit le
+TypeError. Une seule manipulation, et elle tranche.
+
+**Banc** :
+`src/__tests__/sim5-plan-champs-perdus-die-sortie-die-nichts-schreibt.test.js`,
+**4/4**. Il fixe les quatre faits de **structure** que j'ai mesurés — la chaîne,
+la sortie sans écriture placée **avant** toute écriture, la garde qui ne couvre
+que l'attente ou l'échec, la réconciliation inatteignable — et **rien** que je
+n'aie pas mesuré. Il borne les corps de fonction par la **prochaine déclaration
+de même indentation**, jamais par une fenêtre de taille fixe.
