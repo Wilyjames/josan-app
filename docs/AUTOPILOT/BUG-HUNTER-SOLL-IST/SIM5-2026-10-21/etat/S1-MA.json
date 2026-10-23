@@ -324,5 +324,18 @@
     "mecanique": "pushProbeSenden/push_probe_anfordern (PAS l edge function notify) -> push-dispatch -> sw.js showNotification -> reg.getNotifications() cote page = preuve de reception reelle, texte tronque a 160 caracteres comme demande.",
     "A4_554_S021_analyse": "Meme cause racine : aucun MA nomme sur KW43 (semaine reelle courante). KW43 est en octobre (mois clos, regle de la maison) -- une Schicht nommee devrait donc se creer sur KW45, pas KW43. Geste de nomination hors de mon perimetre d ecriture (S1-planung).",
     "prochain_pas": "A la pose du train 3 : lire le nom du bundle (BUILD_ATTENDU reel), passer les deux scripts avec ce parametre. Rejouer creneau-s1ma-tour2-A4-554-S012-S018-S021.mjs dès qu un des 5 sujets est nomme sur une Schicht KW45 avec sap_nr/share_id/materiel/PSA."
+  },
+  "CRENEAU_DURCHFUEHRUNG_02H55_UTC_REEL_SCRIPT_PRET_SANS_CONNEXION": {
+    "quand_reel_utc": "2026-10-23T02:53:43.897Z",
+    "mandat": "p-sim5-m01 : saisir debut/fin/pause d une Schicht au plan, dans la Durchfuehrung.",
+    "action": "Aucune connexion (attente explicite du tour, consigne de la principale). Script ecrit et verifie node --check seulement.",
+    "fichier": "scripts/sim5/creneau-s1ma-durchfuehrung-zeiterfassung.mjs <BUILD_ATTENDU> [compte=p-sim5-m01]",
+    "obstacles_identifies_au_code_a_confirmer_ecran": [
+      "Aucun ecran self-saisie generique (MaStunden = rapport lecture seule).",
+      "Seul chemin : carte ma-sakra-zeit, conditionnee par sakraHeute (role Sakra + jour EXACTEMENT aujourd hui).",
+      "Aujourd hui = 23.10.2026 = octobre = mois clos -- le script se refuse lui-meme l ecriture ce mois-ci, meme si sakraHeute etait vrai.",
+      "Zeiterfassung.jsx : aucun champ pause (ze-ist-von/ze-ist-bis seulement, istSetzen reporte toujours l ancienne valeur) -- BLANC candidat independant, a confirmer a l ecran."
+    ],
+    "prochain_pas": "Attendre l ouverture explicite du tour par la coordination, puis lancer le script avec le BUILD_ATTENDU reel."
   }
 }
