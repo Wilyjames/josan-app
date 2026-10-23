@@ -1,0 +1,10 @@
+     × ① une sortie datée DANS un août clos : refus, qui nomme août 4912ms
+     × ② une sortie en juillet, août clos : les nuits d'août partent aussi — refus 333ms
+     × ③ et RIEN n'est écrit quand le verrou refuse 328ms
+     × ④ TOUT OU RIEN : l'une passerait, l'autre refuse — aucune n'est fermée 322ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: le bis s'écrivait dans août clos: expected null to be truthy
+AssertionError: ouvert, le séjour comptait en août: expected null to be truthy
+AssertionError: le séjour reste ouvert: expected +0 to be 1 // Object.is equality
+AssertionError: Lindenweg fermait des nuits d'août: expected null to be truthy
+      Tests  4 failed | 2 passed (6)

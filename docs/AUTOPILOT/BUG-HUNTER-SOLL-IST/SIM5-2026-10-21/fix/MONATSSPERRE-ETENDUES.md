@@ -829,3 +829,35 @@ maison sans séjour part) et je le laisse écrit pour une décision.
   184`, `STALE VERSION/CAS 185`, `DOUBLE CLICK 177`, `IDEMPOTENCE 176`, `AUDIT
   253` inchangés.
 * **Voisins** (un fichier à la fois) : **31 fichiers / 513 clauses / 0 rouge**.
+
+---
+
+# PORTE ⑯ — `mitarbeiterEntfernt` : l'appel qui manquait (train 5)
+
+**Train 5 · 23.10.2026.** Décision (c) du GEL. `numstat 1 1`, la **l.838** (0
+citation), avant l'écriture l.839. La cascade ferme les séjours ouverts d'un
+homme retiré, à la date : le geste exact de `freigeben` (l.661). Sa porte
+existait (`auszugMonate` + `monatSperrePruefen`, mot « Auszug ») ; **seul l'appel
+manquait**. Tous les séjours sont demandés **avant** toute écriture : tout ou
+rien (clause ④).
+
+**Le Gate Sweep disait vert à tort** : `CLOSED MONTH gruen 56` — il lisait la
+**déclaration** de `monatSperrePruefen`, pas un appel. Il dit maintenant
+**`gruen 838`**, l'appel lui-même ; les autres contrôles (`STALE VERSION/CAS
+839`, `DOUBLE CLICK 835`, `AUDIT 847`, `NOTIFICATION 854`) sont inchangés.
+
+**Ce que je nomme et ne touche pas** (hors de mon module) : l'appelant,
+`verwaltungRepository.mitarbeiterEntfernt` (verwaltung/repository.js
+l.1216-1223), appelle cette porte en **best-effort** (`try … catch →
+console.warn`). Un refus du verrou y est donc **avalé** : l'homme est retiré,
+son séjour reste **ouvert**, et aucun motif n'atteint l'écran. Le mois clos est
+protégé ; le lit, lui, reste occupé sans que rien ne le dise. À décider par le
+propriétaire de la cascade (remonter le refus, ou une cloche).
+
+* **Rouge d'abord** : 4 rouges / 2 verts. **Vert après** : **6/6**.
+* **Trois sondes** (assertion d'applicabilité comprise) : **A** (appel retiré)
+  → ①②③④ ; **B** (le mois de la fin seul, `auszugMonate` contourné) → **②
+  seule** ; **C** (le premier séjour seul demandé) → **④ seule**.
+* **Voisins** (un fichier à la fois) : les bancs de la cascade du retrait qui
+  touchent la maison, plus ceux des portes ⑭⑮ — **34 fichiers / 537 clauses / 0
+  rouge**.
