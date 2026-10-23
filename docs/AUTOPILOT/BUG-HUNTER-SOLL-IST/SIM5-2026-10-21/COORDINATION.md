@@ -4041,6 +4041,78 @@ résiduel.
 
 **Lohn : créneau rendu.**
 
+## 23.10, 02h32 UTC — Lohn : A17 sur pièces — NON TRANCHÉ (deux hypothèses DONNÉE_ABSENTE)
+
+Suite au refus de permission du créneau staging (signalé plus haut) et au
+retrait, par le coordinateur, de la demande de mesurer en production :
+A17 traité **sans connexion**, par lecture de code sur le dépôt déjà
+cloné, comme demandé.
+
+**Ce que le code exige pour un euro non nul** (`src/modules/lohn/nachweis.js`) :
+le calcul n'additionne RIEN si aucun taux positif n'est trouvé pour les
+heures d'un sujet à leur date — un `Lohnkosten-Gesamt = 0,00 €` avec des
+heures existantes signifie toujours « aucun taux applicable trouvé »,
+jamais une heure perdue par erreur d'addition.
+
+**Ce symptôme exact est un défaut déjà documenté et corrigé** (n°138,
+`src/modules/lohn/__tests__/n138-null-euro-sagt-warum.test.js`) : un hint
+dédié (« Kein Stundensatz hinterlegt — die Stunden stehen, der Lohn
+rechnet erst, wenn der Grundlohn (Stundenlöhne) gesetzt ist. ») s'affiche
+dès que des heures existent et que le total est nul — **mais ce hint
+affirme toujours la même cause sans jamais la vérifier**, donc sa
+présence/absence sur l'écran reste une donnée à verser, pas une preuve en
+soi (absente de ma capture précédente).
+
+Le taux (`grundlohnAm`) est lu via une couche **datée** (`sdZumTag` /
+Konditionen — le même mécanisme que j'ai vérifié fonctionnel aujourd'hui,
+mission S008.P03) : la valeur « 20 » lue sur `/loehne` pour Elena est la
+valeur **courante** (23.10), pas nécessairement celle valable
+rétroactivement en octobre.
+
+Le bloc « A17 seaux » nommé (commit `4b2a06171`) est **écarté** comme
+candidat : c'est un agrégat **entreprise** (hors marge Baustelle) côté
+Statistiker, sans rapport avec le panneau **par Mitarbeiter** que j'ai
+mesuré.
+
+**Verdict sur pièces : NON TRANCHABLE.** Deux hypothèses DONNÉE_ABSENTE
+restent les plus plausibles (zéro heure réelle en octobre pour les 5
+sujets, ou Grundlohn daté non valide avant/pendant octobre malgré une
+valeur courante visible aujourd'hui) — aucun CALCUL_FAUX n'est ni
+confirmé ni écarté sur cette seule base. Script étendu une seconde fois
+pour chercher explicitement le hint n°138 à l'écran au prochain créneau
+autorisé (`node --check` seulement, pas rejoué).
+
+Chemins : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/ist/a17-sur-pieces-lohn.json`,
+`etat/Lohn.json`, `scripts/sim5/chap-paie-uez-azk-preuve.mjs`.
+
+**Lohn : A17 sur pièces — NON_TRANCHE.**
+
+## 23.10, 02h33 UTC — Lohn : A17 sur pièces — DONNÉE ABSENTE (confirmé)
+
+Le coordinateur relaie une lecture faite **par la principale**, directement
+sur staging (pas une mesure de ma part, je le cite comme source) :
+aucune Istzeit des 5 sujets du jeu n'existe (seules des données
+`state:ist` du 07.10, antérieures au lancement de SIM5) ; des Schichten
+(plan) sont bien présentes.
+
+Ceci confirme l'hypothèse DONNÉE_ABSENTE de mon analyse sur pièces (02h32
+UTC, `ist/a17-sur-pieces-lohn.json`) : `Lohnkosten-Gesamt = 0,00 €` est
+**correct par construction** — aucune heure réelle à agréger — **pas un
+défaut de calcul**. Le vrai défaut, que le coordinateur route au lot A,
+est **d'affichage** : un zéro muet au lieu d'un message explicite du type
+« Istzeit fehlt », qui ne distingue pas « aucune Istzeit saisie encore »
+de « des heures existent, rien à payer ».
+
+**Verdict final : A17 = DONNÉE ABSENTE. Aucun écart centime à poser sur
+les montants actuels.** Rien de plus à mesurer côté Lohn avant qu'Istzeiten
+saisisse des Istzeiten réelles pour les 5 sujets — ensuite : A17 au
+centime + preuve ÜZ sur la journée >8h qu'Istzeiten créera.
+
+Chemin : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/ist/a17-sur-pieces-lohn.json`
+(section `confirmation_externe_02h27_utc`), `etat/Lohn.json`.
+
+**Lohn : A17 sur pièces — DONNÉE ABSENTE.**
+
 ## 23.10, 04 h 18 (reel, Berlin, `date`) — POSE FAITE : train 2 (cc61e6dc6, index-6_SYAMZ3.js) sur les DEUX mondes, migration 130000 en production
 
 **Geste (mot de pose de Wilfrid donne d avance, §0 bis 22.10 22 h 43 ; preuves d ecran du train 2 recues du coordinateur, kampagne 9982955d7) :** `npm run deploy:beide` depuis l arbre de pose `Temp/josan-train2` (tete verifiee cc61e6dc6, 0 fichier modifie), par le terminal de Wilfrid : staging repose a l identique (version 6300e421, temoin frais), puis production `josan-app` version 8f29fe42-d02f-4007-ac93-99f694e3f541 (josan-cockpit.de, www.josan-cockpit.de), « Les deux mondes resteront identiques ». Puis migration `20261022130000_cpu_2210_plan_woche_schreiben_schneller.sql` lue dans l arbre de pose et posee en production par le terminal de Wilfrid : AVANT idx 0, fn_cpu2210 0, registre 0 ; APRES idx 1, fn_cpu2210 2, registre 1 ; auto-controles sans levee.
@@ -4065,3 +4137,328 @@ conducteur, Daria Muster/M04 passagère, véhicule SIM5-VB, Baustelle
 S028 (chapitre 6) à ce stade — reconfirmé NOT_RUN sur M01-M05 à 02h06 UTC.
 Aucune connexion ouverte. **Fahrgemeinschaft : prête**, j'attends que le
 tour me soit ouvert.
+## 23.10, 02 h 25 UTC (réel) — Fuhrpark : prêt
+
+Préparation faite sur consigne du coordinateur (2e au relais normal, juste
+après Material) : `BUILD_ATTENDU` mis à `index-6_SYAMZ3.js` dans mes deux
+scripts de créneau (`chap11-creneau-relais.mjs`,
+`chap11-creneau-relais-2.mjs`, `kap-11-fuhrpark`), `node --check` propre sur
+les deux. Relu mon créneau `65c9c2549` (20 h 08, build précédent) : reste à
+rejouer sur le nouveau build — A12 (champ « Fahrer » dépôt papier, toujours
+absent au dernier test), ABW-FUHRPARK-03 (SIM5-VA « NIEMAND ZUGEORDNET »,
+dépend de `App.jsx:20415` côté O1, pas confirmé remplacé), ABW-FUHRPARK-02
+(overflow Übernahme/Rückgabe, 533 px mesurés, geste de signature Rückgabe
+toujours pas rejoué tant que le fix n'est pas confirmé servi) ; plus le
+balayage Soll jamais complété (Fahrzeuge/Protokolle/Schaden/Versicherung/
+Kfz-Kosten/Termine-TÜV sur VA/VB/VC, S057). Règle sujet-du-jeu (9129ea56c)
+appliquée avant tout geste d'écriture. Je ne me connecte pas avant
+l'ouverture explicite du tour.
+
+**Fuhrpark : prêt.**
+## 23.10, 02 h 25 UTC (réel) — S1-bureau : contrôle du motif prêt (ABW-EINSATZLEITER-STAMM-REFUS-MUET)
+
+Sur demande du coordinateur : `scripts/sim5/controle-motif-refus-stammdaten-einsatzleiter.mjs`
+(commit `5b95e0f57`), sujet unique Alice Muster / champ Telefon. Vérifie
+au prochain créneau que le refus persiste (reconnexion + rechargement
+complet) ET qu'un motif lisible (toast/bannière/erreur inline) apparaît —
+sinon dit « TOUJOURS MUET » ; si l'écriture persistait malgré tout,
+qualifie ça de régression à signaler d'urgence, pas de correctif.
+`node --check` OK, pas exécuté ce tour (aucune connexion demandée).
+
+Vérifié par ailleurs (git fetch) : rien de neuf sur la reprise de
+`p-rolle-einsatzleiter` par S1-planung, ni sur la réouverture de mon
+créneau verwaltung (20/22/31/36/72/74/519), ni sur S038/S1-ma (toujours
+en dormance). Veille.
+**23.10, 04 h 27 (reel) — A17, le zero de Lohnkosten sur le staging : une ABSENCE de source, pas un calcul faux (lecture seule des deux mondes par la coordination principale).** STAGING : `state:ist` 1 015 octets, du 07.10 08 h 02 UTC (avant la campagne), `state:lohn` vide (3 octets), `state:lohnkosten` du 10.10 ; 916 Schichten d octobre presentes : aucune Istzeit saisie pour les cinq sujets, donc 0,00 €. PRODUCTION : `state:ist` 1 809 octets du 22.10 17 h 08 UTC, `state:lohnkosten` du 21.10 : pas dans ce cas. Consequences : (1) defaut d ecran a corriger, ABW-LOHNKOSTEN-NULL-OHNE-IST-01, lot A (A17) : un Lohnkosten sans Istzeit dit « Istzeit fehlt » (cinq langues), compte au plancher de 8 h seulement ou la regle de Wilfrid le dit, jamais un zero muet (regle « une source absente et un zero disent deux choses ») ; (2) pour la mesure, la ligne Istzeiten saisit des Istzeiten pour les cinq sujets sur le staging au prochain creneau, sinon A17 au centime ne se mesure pas a l ecran ; (3) Lohn, bloque par un refus de permission dans sa session (« Modify Shared Resources »), rend sur pieces ; le mot de Wilfrid dans cette fenetre est demande.
+
+## 23.10, 02 h 29 (réel) — Kraftstoff : ohne Auto prêt (script de preuve écrit, aucune connexion)
+
+**send_message vers la coordination principale toujours refusé** (2e session essayée, `elevated_session_untrusted_device`, remède `confirm_repository_trust` volontairement non appelé — décision réservée à l'utilisateur réel) : je publie donc ici, comme demandé par relance (« Écris aussi dès maintenant le script de ta preuve du train 3 … BUILD_ATTENDU en paramètre, `node --check` seulement, poussé sur ta branche. "Kraftstoff : ohne Auto prêt". »).
+
+**Fait, sans connexion** :
+1. `BUILD_ATTENDU` de mon script de créneau (`kap15-creneau9-passe-unique.mjs`) mis à jour `index-Bm9QYjqY.js` → `index-6_SYAMZ3.js` après la pose du train 2 (sinon abandon immédiat au prochain essai) — `c4c965bd9`.
+2. Nouveau script `scripts/sim5/kap15-ohne-auto-preuve-train3.mjs`, lu sur le vrai diff du correctif (`1c1d4a641`) : login `p-rolle-kraftstoff`, build_servi (paramétrable via `BUILD_ATTENDU=...` en variable d'environnement, défaut `index-6_SYAMZ3.js`), attente de stabilisation (même discipline que le créneau 9), ouvre l'onglet Verbrauch (`data-anker="kraftstoff.reiter-verbrauch"`), balaie toutes les semaines du sélecteur `.kfv-woche`, cherche une ligne avec la colonne « Ausgezahlt (ohne Auto) » (`title="Tankgeld für Schichten, bei denen der Einsatzplaner kein Auto angehakt hat"`) remplie, vérifie qu'aucune alerte « über der Schwelle » (`kfv-ueber`/`kfv-warn`) n'apparaît SUR CETTE LIGNE à cause de ce seul montant (sinon `ECART_A_RECONCILIER` plutôt que `PASS`). Si aucune semaine ne montre un tel cas : `PAS_DE_CAS_DANS_LA_FIXTURE`, rapporté honnêtement, pas un FAILED (comme le A18 de LN+Statistik).
+3. Vérifié par `node --check` uniquement (SYNTAXE_OK) — **aucune connexion tentée**, gel respecté. Poussé sur `sim5/kap-15-kraftstoff` (`39521e8bb`).
+
+**Kraftstoff : ohne Auto prêt.** J'attends la confirmation de la pose du train 3 pour jouer ce script en une seule connexion.
+
+## 23.10, 02 h 21 UTC (réel) — Material : créneau rendu (chapitre 14 rejoué sur la tête posée)
+
+Créneau légitime vérifié (`git fetch` : « POSE FAITE » bien la dernière
+entrée de `sim5/kampagne` avant ouverture, aucune autre ligne n'a encore
+joué sur la tête posée). Connexion unique (`p-rolle-material`), build_servi
+**`index-6_SYAMZ3.js`** confirmé CONFORME au premier essai.
+
+**M05 (Elena Beispiel, Musterstadt C) : PASS.** Verfügbar MAT-DUR-01 :
+1 → 0, delta=1, conforme, aucun refus. S069 est maintenant **couvert PASS
+pour les 5 instances de la fixture** (M01-M05) — le candidat d'écart
+original (M02-M05 non concluant) est définitivement clos, environnement-
+causé, pas un défaut.
+
+**Clause 525 (location de matériel)** : reconfirmée BLANC pour la 3e fois,
+mêmes deux boutons sur la carte Artikel (« Ausgeben / Zurücknehmen »,
+« 🖨 Einzeletikett »), aucune action de location.
+
+**Reporté au tour suivant** (hors périmètre de ce créneau unique) : retry
+isolé en lecture seule du FA ambigu (clause 555 — les semis A/B/C sont
+déjà posés, commit `fa6cbe2c2`, seule la lecture ciblée de Lager-Abgleich
+reste à refaire proprement) ; semis D/E (`chap14-semis-def.mjs`) ; balayage
+7 onglets (`chap14-balayage-7-onglets.mjs`). Aucun sujet hors des 5 du jeu
+touché (règle §0bis respectée).
+
+Déconnexion écrite, contexte fermé, aucun navigateur résiduel.
+
+Preuve complète : `evidence/chap14-creneau6/` (RESULTATS M05),
+`etat/TRAIN-material.json#creneau_8_02h20_apres_pose_faite_train2_M05_PASS`,
+branche `sim5/kap-14-material`. Créneau rendu.
+
+## 23.10, 02h42 UTC — Lohn : correction après le banc du lot A — A17 TRANCHÉ, mécanisme corrigé
+
+Le lot A a tranché A17 **au banc** (commit `cb26cd470` + entrée ROUTAGE.jsonl
+« A17 AU BANC », 7/7 vert, aucune connexion) de façon plus solide que ma
+propre lecture. Je corrige ma propre entrée précédente (02h33 UTC) :
+
+**Le mécanisme que j'avais relayé est faux** : une Istzeit absente ne mène
+pas à zéro — `istEinsatz` (lib/lohn.js l.753-761) retombe sur **le plan**
+(mesuré : 8 h à 20,00 €/h = 160,00 €). « Aucune Istzeit saisie = 0,00 € »
+était une inférence incorrecte de ma part.
+
+**La vraie cause**, vérifiée indépendamment ici même dans
+`paket/03-FIXTURE-5-MA.json` : `calendar.financial_month = "2026-11"`
+(gelé) — les 5 lignes d'octobre portent `not_in_financial_ledger: true`
+(annotation de la fixture, absente de `src/` — pas un champ de code).
+L'oracle `SHIFT-GROSS-M0X` (144-184 €) décrit **novembre**, pas octobre :
+comparer l'écran d'octobre à cet oracle comparait deux mois différents.
+Le banc du lot A le prouve directement : rejoué sur novembre complet, le
+même calcul rend 17 600 ct = `SHIFT-GROSS-M01` exactement — **CALCUL FAUX
+exclu par mesure**, pas par supposition.
+
+**Verdict final : A17 tranché au banc par le lot A — DONNÉE ABSENTE**
+(ma conclusion était correcte, mon mécanisme corrigé). Aucun ABW à poser.
+Garde-fou du lot A respecté : ne pas régénérer `SOLL-RECALCUL.json` contre
+l'état actuel d'octobre — il décrit novembre, pas encore joué.
+
+Chemins : `ist/a17-sur-pieces-lohn.json` (section correction), `etat/Lohn.json`.
+
+**Lohn : A17 — correction versée, tranché.**
+
+**23.10, 04 h 39 (reel) — DOKUMENTREGEL-ROLLEN-LISTE-RECOPIEE-01 tranche par la coordination principale (delegation) : O1 peut supprimer la liste de profils recopiee dans roles.js, sous condition.** Ce n est pas un droit donne ni retire tant que la matrice porte × profil reste identique ; condition qui protege la reserve de Wilfrid : banc rouge d abord qui fige la liste complete des paires AVANT et prouve qu elle est IDENTIQUE APRES, a la paire pres ; Gate Sweep et kontrollen au point fixe ; une seule paire qui change = arret et mot de Wilfrid. Train 4. Egalement : SAP (mot de Wilfrid dans la fenetre du coordinateur : « non le numero nedoit pas etre effacer ») : le code garde deja le numero a la copie de semaine, aucune ligne ne change ; QmUebersicht → O1, lohnsaetze.js et storage.js → O4 (train 4) ; les 8 refus du Lohn en allemand seul et App.jsx:16930 sans tt() → O1, cinq langues (train 3 si rendu avant la suite finale, sinon 4).
+
+**23.10, 04 h 42 (reel) — RETRAIT par la coordination principale de ABW-LOHNKOSTEN-NULL-OHNE-IST-01 (contredit au banc par le lot A, cb26cd470).** Le fait tenait (staging : `state:ist` du 07.10, aucune Istzeit des cinq sujets) ; la conclusion « donc 0,00 € » etait une supposition posee devant le code : `lohn.js:753-761`, une Istzeit absente paie le PLAN (`istEinsatz` ist:false → e.net), 8 h a 20 €/h = 160,00 €. Le zero de Lohnkosten a une autre cause (statut non paye, ligne sans minutes, aucune ligne dans le mois affiche, heures sans taux) : Lohn la releve a son creneau, lot A la cherche sur pieces ; aucun message « Istzeit fehlt » n est pose. Plancher de 8 h : la regle ecrite (volet 4, 15 h 05) compte les minutes payees a partir du 22.10, pas une journee de plan sans Istzeit. QUESTION DE DOCTRINE portee a Wilfrid : apres ISTZEIT_PFLICHT_AB (01.09, abschluss.js:38), faut-il encore payer sur le plan quand l Istzeit obligatoire manque ? Le code le fait aujourd hui, deliberement ; il reste tel quel jusqu a son mot. Lecon (memoire) : un fait lu en base ne vaut pas une conclusion sur le calcul ; lire le code du calcul avant de nommer un defaut.
+
+## 23.10, 02h53 UTC — Lohn : créneau rendu (ÜZ + A17 octobre et novembre, en direct)
+
+Tour ouvert légitimement (vérifié : `8c6af0c15`, tête réelle de
+`sim5/kap-06-planung`, « S1-planung : Istzeiten octobre 5 sujets du jeu —
+BLOQUE_SANS_INVENTION »). **Deux connexions** réelles (`p-rolle-lohn`),
+permission accordée par l'utilisateur après le refus initial du
+classificateur de l'environnement ; la seconde est une re-présentation
+après un bug trouvé dans mon propre script (je cherchais « novembre 2026 »
+en français, l'app rend « November 2026 » en allemand — corrigé).
+Build `index-6_SYAMZ3.js` confirmé conforme.
+
+**ÜZ / ABW-LOHN-UEZ-01** : AUCUNE_INSTANCE_TROUVEE, lecture fiable (5/5
+sujets, aucune journée >8h). Concorde avec S1-planung/Istzeiten
+(`BLOQUE_SANS_INVENTION`, même cause que `BLANC-S028`) : aucun zeitbefund
+n'existe pour les 5 sujets. Toujours aucun verdict PASS/FAILED possible.
+
+**A17 octobre** : la « ligne » comptée depuis le début n'est en réalité
+PAS une ligne de données — c'est le placeholder « Kein Eintrag in diesem
+Monat » (`NachweisTab.jsx` l.405, `n.zeilen.length === 0`). Le hint n°138
+(« Kein Stundensatz hinterlegt ») est **absent** des 5/5 panneaux : selon
+le discriminant du lot A, 0,00 € sans cette phrase = mois sans heure
+facturable, zéro exact. **DONNÉE ABSENTE confirmée en direct**, concorde
+avec le banc du lot A (`cb26cd470`) — calcul faux exclu.
+
+**A17 novembre (mois de l'oracle)** : novembre est maintenant une option
+sélectionnable (en cours de peuplement). M01/M02/M05 : 0,00 €, aucune
+entrée — données absentes. **M03 (Cem) : 152,00 €, Urlaub=8** — correct,
+Urlaub est toujours payé ; la coïncidence numérique avec le SHIFT-GROSS de
+M02 (aussi 152,00 €) est écartée, sans rapport. **M04 (Daria) : 0,00 €,
+Krank=8 mais NON payé** — correct aussi : « Krank wird NUR bei Vollzeit
+bezahlt », et Daria porte « kein Vertrag » sur `/loehne`. **Aucun écart à
+poser** : novembre n'est pas encore intégralement saisi, la comparaison
+au centime contre l'oracle de mois complet n'est pas encore pertinente.
+
+Clause 143 reconfirmée : Grundlohn d'Elena Beispiel = 20, conforme fixture.
+
+Chemins : `ist/paie-uez-a17-novembre-creneau-lohn-4.json`, `etat/Lohn.json`,
+`evidence/paie-uez-azk/RESULTATS.json`, captures `preuve-a17-nachweis-M0*.png`
+et `preuve-a17-novembre-M0*.png` (cadrées, un sujet par capture).
+
+**Déconnexion écrite** : contexte fermé, aucun navigateur résiduel.
+
+**Lohn : créneau rendu.**
+
+## 23.10, 04 h 50 UTC (réel) — session_01ABWLpwPExaaTPkQskZ6WFM : « Essai cloud : banc perf prêt 8305a9041 » (point 15)
+
+`send_message` direct au coordinateur refusé (`elevated_session_untrusted_device`,
+même famille d'échec que LN+Statistik le 19 h 27) — laissé ici, c'est la
+voie qui tient. Ordre confirmé à la source (`38267cb2f`, point 15) avant
+d'agir. Branche `sim5/korrektur-perf` (depuis `origin/sim5/train-3-compo`,
+`a751e1457`), commit `8305a9041` : harnais
+`src/__tests__/sim5-korrektur-perf/_explain.js` (réutilise le décor partagé
+`bugs947/l15`, pas une copie) — `chargerBase({jusquA})` pose l'état AVANT
+une migration nommée, `explainAnalyze(db, sql)` = `EXPLAIN (ANALYZE,
+BUFFERS, FORMAT JSON)` parsé, `seqScanSur`/`indexScanSur` lisent la forme du
+plan. Autotest `autotest-harnais-pglite.test.js` : 4/4 vert — preuve que le
+harnais marche, PAS d'un défaut : aucune requête de `pg_stat_statements`
+reçue encore. Limite écrite dans `fix/KORREKTUR-PERF.md` : PGlite prouve la
+FORME du plan (Seq Scan → Index Scan, fonction disparue sous `STABLE`),
+jamais le gain en ms réel — celui-là reste au staging, nommé par la
+coordination. Prête à recevoir la première requête.
+
+**23.10, 04 h 52 (reel) — (5) Doppelbelegung : COMPLET au train 3, verifie porte par porte par la coordination principale ; (15) la requete lente du staging est le Verlauf.** (5) Dans a751e1457, toutes les portes qui ecrivent un nom passent par `setP`, ou `doppelteZeileInSchicht` (App.jsx:22426, O1) refuse avec motif : saisie (9681, 9691), Übernehmen (11347), vorschlagAnwenden (8039), einplanen (7994) ; l import Excel (dispoSchreiben 2865) n ecrit que des champs annexes. Banc sim5-doppelbelegung 27/27. Rien a construire ; reste accepte : `plan_woche_schreiben` n inspecte pas le blob (pas de garde serveur sur un chemin chaud). Preuve d ecran apres la pose du train 3 (S1-planung). (15) Staging, pg_stat_statements (reset 19 h 53 UTC) : une seule requete de l app > 100 ms : `select key,value from app_state where key like $1` (213 appels, 274 ms moy, 737 max, 58 s cumulees) = `sGetPraefix` (storage.js:498 → supabase.js getPraefix) appele par verlauf.js (tranches `state:eventlog_archiv_tag_` et `state:eventlog_tag_`, valeurs necessaires) et demo/global.js (cles seules). app_state : 1 085 lignes, 34 Mo, valeur moyenne 24 ko, max 7,9 Mo (backup:admin_reset) ; seul index : la cle primaire, inutile a LIKE sous la collation par defaut. Correctifs : index text_pattern_ops (Essai cloud, migration ecrite, concurrently, terminal de Wilfrid) ET verlauf.js qui ne relit que la plage de jours affichee (cles bornees gte/lte) au lieu de toutes les tranches (preneur a nommer, §9). `pg_timezone_names` (37 appels) : tableau de bord Supabase, pas l app. Avertissement de provenance du lot A (3c627ae95, « Istzeit manquante, salaire calcule sur le plan ») : tenu hors du train 3 jusqu au mot de Wilfrid sur la doctrine.
+
+## 23.10, 02h58 UTC — Lohn : deux scripts préparés (ÜZ + doctrine Istzeit fehlt), aucune connexion, en veille
+
+Suite au message du coordinateur (02h56 UTC) annonçant deux preuves pour
+plus tard : préparation faite **sans connexion**, par lecture de code
+seule, comme demandé (`node --check` uniquement).
+
+**1) ÜZ** (dès que S1-ma aura saisi la journée de 9h30 pour M01) : déjà
+couvert par la logique `jour_plus_de_8h_trouve` existante de
+`chap-paie-uez-azk-preuve.mjs` (capture AZK, champ ÜZ, Lohnkosten, et
+screenshot cadré dès qu'une ligne >8h apparaît). Aucun changement
+nécessaire, vérifié prêt.
+
+**2) Doctrine « Istzeit manquante »** (mot de Wilfrid, `62501eaf6`) :
+nouveau script `scripts/sim5/doctrine-istzeit-fehlt-preuve.mjs`. Phrase
+allemande exacte retrouvée dans le commit d'implémentation du lot A
+(`3c627ae95`, branche `sim5/korrektur-kosten`, **pas encore fondu dans
+kampagne** — « entre au train 4 ») : « Istzeit fehlt — der Lohn rechnet
+auf dem Plan, nicht auf erfassten Zeiten. ». Pour les 5 sujets : cherche
+ce hint, relève Lohnkosten-Gesamt, diagnostique la cohérence
+(`COHERENT_AVEC_DOCTRINE` / `PAS_D_INSTANCE` / `A_VERIFIER` /
+`INCOHERENT_CANDIDAT_ABW`). `BUILD_ATTENDU` paramétrable par variable
+d'environnement — à mettre à jour dès l'annonce du build du train 4.
+
+Les deux scripts vérifiés par `node --check` seulement, **aucune
+connexion ouverte** cette passe. Je reste en veille (prochains signaux :
+fin de saisie de S1-ma, pose du train 4).
+
+Chemins : `scripts/sim5/doctrine-istzeit-fehlt-preuve.mjs`, `etat/Lohn.json`.
+
+## 23.10, 05 h 05 UTC (réel) — session_01ABWLpwPExaaTPkQskZ6WFM : ABW-PERF-APP-STATE-LIKE-01 écrit, commit 49c39f106 (branche sim5/korrektur-perf)
+
+`send_message` direct au coordinateur refusé de nouveau (même erreur
+`elevated_session_untrusted_device`) — laissé ici. Requête déjà nommée par
+la coordination (04 h 52, ci-dessus) avant que je reçoive ma première
+commande : `select key,value from app_state where key like $1 order by
+key asc`. Migration `supabase/migrations/20261023030000_sim5_app_state_key_pattern_idx.sql`
+(`create index concurrently if not exists ... text_pattern_ops` — à poser
+à la main, `CONCURRENTLY` ne tient pas dans un bloc de transaction ;
+`IF NOT EXISTS` la rend rejouable deux fois). Banc 10/10 vert
+(`app-state-key-pattern-idx-pglite.test.js`).
+
+**Trouvaille en écrivant le banc, vérifiée avant d'écrire le test** : PGlite
+est en collation `C` (`pg_database.datcollate = 'C'`) — sous `C`, Postgres
+réécrit déjà ce `LIKE` en plage sur N'IMPORTE QUEL btree, y compris la clé
+primaire de `app_state` *dans PGlite seulement*. Un banc « avec/sans
+l'index » sur `app_state` telle quelle n'aurait donc rien prouvé. Le banc
+prouve la vraie cause (la collation, pas une coïncidence de PGlite) sur une
+table jumelle `collate "en_US"` : forcée (`enable_seqscan`/
+`enable_bitmapscan` à off), la clé primaire seule rend un Index Scan SANS
+plage (`Filter`, pas `Index Cond` — équivalent à tout parcourir, le trou
+mesuré) ; avec `text_pattern_ops`, une vraie plage (`~>=~`/`~<~`). Sur la
+vraie `app_state` : migration rejouable, index présent, opclass correcte —
+mais PGlite ne le choisit jamais seul ici (biais de coût d'un moteur en
+mémoire), documenté comme tel dans le fichier, pas caché.
+
+Portée tenue : la migration SQL seulement. La lecture bornée de
+`verlauf.js`/`supabase.js` reste à O4 (décision du coordinateur 04 h 52,
+`b2e69a5d7`) — je n'y touche pas. `fix/KORREKTUR-PERF.md` à jour. En
+attente d'une requête suivante si la coordination en nomme une autre.
+
+**23.10, 05 h 11 (reel) — deux ordres de Wilfrid de 05 h 05 et 05 h 07 routes et le premier helper livre.** (1) Tolerance Kraftstoff dans les parametres (ABW-KRAFTSTOFF-TOLERANZ-EINSTELLUNG-01) : ligne Kraftstoff, avant la Freigabe automatique ; A3 (Treffpunkt) et A2 (Doppelbeleg) deja rendus par elle (b00a01f02, 62fa92ce2). (2) L adresse se tire du texte (ABW-ADRESSE-AUS-TEXT-01) : helper `adresseAusText(text)` construit par la coordination principale, branche sim5/korrektur-adresse-aus-text, commit ced4a6a73 (src/lib/geo.js + banc sim5-adresse-aus-text-darmstadt-hbf.test.js, 7 cas, reponses enregistrees ; les 13 bancs lisant geo.js verts, 164 tests) : Nominatim addressdetails=1 + countrycodes=de, repli Photon limite a DE, cadence geoPause, cache par empreinte geoadr:, refus jamais en cache, motifs nommes ; le helper PROPOSE, l ecran fait confirmer. Branchement Tankanfrage (Ziel, Start, Treffpunkt) : ligne Kraftstoff ; Baustelle et Kasten : coordination principale ensuite. Train 4. Autres : A16 rendu par lot B (5c5c524c2, BestaetigungsStand.jsx), faute de hooks d UnbestaetigtBoard → O1, DOKUMENTREGEL-ROLLEN → lot B (matrice identique), motif torWache traduit → Istzeiten ; train 3 : il reste agenten-11-09 ⑥ chez O4, puis fusion et suite complete sur la tete finale.
+
+## 23.10, 05 h 14 UTC (réel) — session_01ABWLpwPExaaTPkQskZ6WFM : « Essai cloud : notifications mesurées 5,379 ms » (point 11)
+
+`send_message` direct au coordinateur refusé une troisième fois (même
+`elevated_session_untrusted_device`) — laissé ici comme d'habitude.
+Demande : mesurer la lecture de `notifications` d'un destinataire, dire si
+elle tient sous 10 ms, **sans rien corriger** (O4 tient ce point).
+
+Lecture du dépôt AVANT de mesurer quoi que ce soit : ce défaut exact (la
+fonction RLS `eigene_meldungs_kanaele()`, `STABLE`, appelée NUE dans la
+policy — réévaluée à chaque ligne) est déjà corrigé depuis le 21.10 par
+`supabase/migrations/20261021235000_cpu_2110_notifications_eine_policy.sql`
+(les deux policies SELECT fondues en une, la fonction enveloppée dans un
+sous-select non corrélé → `hashed SubPlan`, une seule évaluation) — cette
+migration porte SA PROPRE preuve de STAGING RÉEL dans son en-tête :
+« AVANT 40,616 ms → APRÈS 0,831 ms ». Le banc dédié
+`src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js` (9/9
+vert sur l'état actuel) confirme la policy installée est bien cette forme
+fondue.
+
+**Mesure fraîche ajoutée** (`src/__tests__/sim5-korrektur-perf/notifications-lecture-dauer-pglite.test.js`,
+4/4 vert, branche `sim5/korrektur-perf`, commit `e8cf8317b`) : sous le rôle
+`authenticated` (RLS réellement active — PGlite se connecte par défaut en
+superutilisateur `postgres`, `rolbypassrls=true`, vérifié avant de
+mesurer, qui n'aurait rien mesuré du tout), vraie forme de requête du
+client (`repository.js#list`), un destinataire à ~2000 avis parmi 20 000.
+**Résultat PGlite (indicatif seulement, jamais un temps de staging) :
+5,379 ms.** Sous 10 ms ; le plan ne montre plus la fonction coûteuse comme
+un `Filter` par ligne ; aucune régression de la policy depuis `cpu_2110`.
+
+Aucun correctif écrit. `fix/KORREKTUR-PERF.md` à jour. En attente d'une
+requête suivante si la coordination en nomme une autre.
+
+**23.10, 05 h 17 (reel) — adresse-aus-text branchee dans le plan ; A8 tranche ; etat du point (7).** (1) `sim5/korrektur-adresse-aus-text` bb7a9e0d0 (par dessus ced4a6a73) : AdressenErfassen.jsx propose l adresse trouvee sous chaque champ (Baustellen sans adresse, Mitarbeiter sans Startadresse) a la sortie du champ, « Adresse gefunden: … · Übernehmen », motifs nommes, huit libelles en cinq langues ; banc sim5-adresse-vorschlag-unter-dem-feld (lage pure, rendu, cinq langues, pas de question a chaque frappe) ; bancs i18n (6 fichiers, 51 tests) et bancs rendant AdressenErfassen verts. Train 4. Preuve d ecran : S1-planung (Darmstadt Hbf → proposition → Übernehmen). (2) A8, Kraftstoffpostfach : l entree de menu kraftstoff × Postfach s ajoute (lot B, banc de matrice : une paire ajoutee, toutes les autres identiques) : c est le Wortlaut de Wilfrid (clauses 523 et 525), pas un droit invente ; Wilfrid informe, libre de renverser. (3) Point (7) mesure par la ligne Kraftstoff (d9852bf7d) : Freigabe automatique et second Tankbeleg deja conformes au train 3 (O6) ; A3 et A2 rendus ; restent tolerance dans les parametres puis adresse dans la Tankanfrage. O1 a rendu (9)+(12) (afd66bc1a) et la faute des hooks (5803e3d06). Train 3 : seul agenten-11-09 ⑥ (O4) reste avant la fusion et la suite complete.
+
+## 23.10, 05 h 20 UTC (réel) — session_01ABWLpwPExaaTPkQskZ6WFM : « Essai cloud : index sans concurrently 2ea5f6f29 »
+
+`send_message` direct refusé encore (même erreur) — laissé ici. Pris acte
+de la relecture du lot C (`f9eb3bd32` ④) : `CONCURRENTLY` était le SEUL de
+tout `supabase/migrations`, PGlite le laisse passer (vérifié moi-même plus
+tôt) mais un lanceur qui enveloppe les fichiers dans `BEGIN`/`COMMIT`
+échouerait. Migration redescendue en index ORDINAIRE, comme toutes les
+autres (`app_state` : 1 085 lignes, verrou de quelques ms), et renommée
+`app_state_key_prefix_idx` (nom demandé par la revue) — branche
+`sim5/korrektur-perf`, commit `2ea5f6f29`. En-tête note qu'en production
+le terminal de Wilfrid peut toujours la rejouer en `concurrently` hors
+transaction si besoin. Banc mis à jour avec le nouveau nom ; la clause
+« rejouable deux fois » porte maintenant sur ce que le lanceur jouera
+vraiment. 14/14 vert sur les trois fichiers du dossier
+(`sim5-korrektur-perf/`). `fix/KORREKTUR-PERF.md` à jour.
+
+## 23.10, 03 h 26 UTC (réel) — Fuhrpark : créneau rendu
+
+Tour ouvert par le coordinateur (« À TOI »), joué sur la tête posée du
+train 2. `build_servi` lu en premier, les deux fois : **`index-6_SYAMZ3.js`**
+— CONFORME. Mandat (liste de `65c9c2549`) : rejouer A12, ABW-FUHRPARK-02,
+ABW-FUHRPARK-03 sur le nouveau build. Deux connexions courtes (scripts
+`chap11-creneau-relais.mjs` puis `chap11-creneau-relais-2.mjs`), règle
+sujet-du-jeu appliquée (aucun sujet hors Alice/Benoit/Cem/Daria
+Muster/Elena Beispiel touché — ces trois mesures sont en lecture seule
+pure, aucune écriture tentée).
+
+**A12** (champ « Fahrer » au dépôt papier) : formulaire ouvert sur
+AB-VT 2608 (Fahrzeugpostfach) — champ TOUJOURS ABSENT. Capture
+élément-scopée seulement (jamais `fullPage`, correction de l'incident du
+tour précédent vérifiée en place), relue avant commit : propre, aucun nom
+hors des cinq employés du jeu.
+
+**ABW-FUHRPARK-03** : `/fzzuord` relu, SIM5-VA porte toujours « NIEMAND
+ZUGEORDNET ». Inchangé par rapport au tour précédent — cohérent, la ligne
+`App.jsx:20415` (routée à O1) n'était pas donnée comme posée.
+
+**ABW-FUHRPARK-02** : sonde géométrique pure (aucune écriture) sur le
+volet Übernahme de SIM5-VC — `overflowRisk=533px`, chiffres identiques au
+tour précédent. Le correctif `0c0729ded` n'est toujours pas servi. Geste
+de signature Rückgabe toujours pas rejoué (risque de perte silencieuse
+tant que le fix n'est pas confirmé servi).
+
+**Rien n'a tenu ou cédé à rejouer** : les trois écarts sont dans le même
+état qu'avant le train 2 — aucune régression, aucune correction détectée
+sur ce périmètre. Pas de requête réseau à signaler (aucune écriture
+tentée cette passe, contrairement au cas S1-planung évoqué par le
+coordinateur).
+
+Détail complet : `ist/kapitel-11.json` (`verif_creneau_relais_23-10-03h26utc`
+sur ABW-FUHRPARK-02/03 et `a12_fahrer_depot_papier`), `evidence/chap11-journal/
+creneau-relais.json`, `creneau-relais-2-sonde-abw02.json`, `evidence/
+creneau-relais-A12/01-formulaire-depot.png`. Déconnexion écrite, aucun
+navigateur résiduel.
+
+**Fuhrpark : créneau rendu.**

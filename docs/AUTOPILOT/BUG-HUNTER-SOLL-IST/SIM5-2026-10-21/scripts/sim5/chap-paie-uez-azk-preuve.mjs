@@ -55,6 +55,19 @@ function oracleShiftGrossCents() {
   }
   return parM; // { M01: 17600, ... } en centimes
 }
+// ---- Suite (coordinateur, 02h47 UTC reel) : nuance du lot A -- un mois
+// COMPLET (novembre) se compare a MONTH-GROSS, pas SHIFT-GROSS (M03 porte
+// UP, M05 porte Buero, en plus de leur shift). ----
+function oracleMonthGrossCents() {
+  const d = JSON.parse(readFileSync(join(__dir, "../../SOLL-RECALCUL.json"), "utf8"));
+  const parM = {};
+  for (const l of d.lignes || []) {
+    if (l.checkpoint === "BASE" && /^MONTH-GROSS-M0[1-5]$/.test(l.id)) {
+      parM[l.id.replace("MONTH-GROSS-", "")] = l.soll_contrat;
+    }
+  }
+  return parM;
+}
 function parseEuroCents(txt) {
   if (txt == null) return null;
   const m = String(txt).replace(/[^\d,.-]/g, "");
@@ -252,6 +265,42 @@ async function main() {
       const joursSansBaustelle = (lignes.rows || []).filter((l) => (parseHeures(l.std) ?? 0) > 0 && (!l.baustelle || /^(-|—|)$/.test(l.baustelle.trim())));
       r.sujets_scannes.push({ nom, lignes_lues: nbLignes, ligne_plus_de_8h: ligneLongue || null, jours_payes_sans_baustelle: joursSansBaustelle.length ? joursSansBaustelle : undefined });
 
+      // ---- Suite (coordinateur, 02h17 UTC reel) : A17 lecture seule -- lire
+      // le contenu BRUT (Std., Baustelle, date) de chaque ligne journaliere
+      // visible, pas seulement le filtre >8h, pour trancher DONNEE ABSENTE
+      // (aucune Schicht/heure qui coute, le zero est juste) vs CALCUL FAUX
+      // (des heures existent et le cout affiche reste 0). ----
+      const sommeHeuresMois = (lignes.rows || []).reduce((acc, l) => acc + (parseHeures(l.std) ?? 0), 0);
+      const lignesAvecHeures = (lignes.rows || []).filter((l) => (parseHeures(l.std) ?? 0) > 0);
+      if (r.a17_paie_centime[nom] && !r.a17_paie_centime[nom].erreur) {
+        r.a17_paie_centime[nom].lignes_journalieres_completes = lignes.rows || (lignes.erreur ? { erreur: lignes.erreur } : []);
+        r.a17_paie_centime[nom].somme_heures_mois_lues_a_l_ecran = sommeHeuresMois;
+        // ---- Suite (02h30 UTC reel, lecture de code sur piece) : src/modules/
+        // lohn/__tests__/n138-null-euro-sagt-warum.test.js documente un hint
+        // dedie, affiche quand stunden>0 && !gesamt : "Kein Stundensatz
+        // hinterlegt...". Le hint affirme toujours la MEME cause (absence de
+        // taux) sans jamais verifier que c'est la vraie cause -- sa PRESENCE
+        // ou son ABSENCE reste une donnee utile a verser, pas une preuve en
+        // elle-meme. ----
+        const hintN138Present = await c.page.evaluate(() => (
+          Array.from(document.querySelectorAll(".hint")).some((d) => /Kein Stundensatz hinterlegt/.test(d.textContent || ""))
+        )).catch(() => null);
+        r.a17_paie_centime[nom].hint_n138_kein_stundensatz_present = hintN138Present;
+        const ecranCents2 = r.a17_paie_centime[nom].lohnkosten_gesamt_ecran_cents;
+        r.a17_paie_centime[nom].diagnostic_donnee_vs_calcul = (ecranCents2 === 0)
+          ? (sommeHeuresMois > 0
+              ? `CALCUL_FAUX -- ${lignesAvecHeures.length} ligne(s) portent des heures (somme ${sommeHeuresMois} h) mais Lohnkosten-Gesamt affiche 0,00 € : des heures existent et le cout dit 0.`
+              : `DONNEE_ABSENTE -- aucune ligne journaliere visible ne porte d'heures (somme ${sommeHeuresMois} h sur ${nbLignes} ligne(s) lue(s)) : aucune Schicht/heure qui coute, le zero est juste (mais a confirmer : voir si d'autres jours d'octobre existent hors de ce qui est actuellement affiche).`)
+          : "NON_APPLICABLE -- le montant ecran n'est pas 0, ce diagnostic ne s'applique qu'au cas zero.";
+        // Capture cadree (ce sujet seul, aucune liste de personnes) du tableau
+        // journalier tel qu'affiche, pour verser la preuve de ce qui a ete lu.
+        const tableJournaliere = c.page.locator("table.tbl-karten", { has: c.page.locator('thead th:has-text("Tag")') }).first();
+        const boiteTable = await tableJournaliere.boundingBox().catch(() => null);
+        if (boiteTable) {
+          await c.page.screenshot({ path: join(dir, `preuve-a17-nachweis-${M_ID[nom]}.png`), clip: boiteTable }).catch(() => {});
+        }
+      }
+
       if (ligneLongue && !r.jour_plus_de_8h_trouve) {
         // ---- Panneau AZK du meme sujet (Vormonat/Aufbau/Abbau/NEU) ----
         const azk = await c.page.evaluate(() => {
@@ -284,6 +333,69 @@ async function main() {
 
         r.jour_plus_de_8h_trouve = { sujet: nom, jour: ligneLongue, azk, champ_uez_saisissable: champUezExiste, lohnkosten_extrait: lohnkosten };
         await c.page.screenshot({ path: join(dir, `preuve-${nom.replace(/\s+/g, "-")}.png`), fullPage: false }).catch(() => {});
+      }
+
+      // ---- Suite (coordinateur, 02h47 UTC reel) : A17 sur NOVEMBRE, le mois
+      // de l'oracle (lot A, banc cb26cd470/A17-NULL-EURO-OCTOBRE : octobre
+      // n'est pas le mois que la fixture gele). Le selecteur Monat est une
+      // AUTRE JosanWahl sous .kf-lt-akt, sans la classe w-text (reservee au
+      // Mitarbeiter) -- wrapper ".jw.inp" sans ".w-text". Si novembre n'est
+      // PAS dans les options (aucun Einsatz date de novembre encore cree
+      // pour ce sujet), waehlen() echoue PROPREMENT -- ce qui est en soi une
+      // donnee (le mois de l'oracle n'est pas encore joue), pas une erreur a
+      // masquer. ----
+      try {
+        // CORRECTION (02h51 UTC reel, tentative precedente) : "novembre 2026"
+        // (francais) ne matche JAMAIS "November 2026" (allemand, ce que
+        // l'app rend reellement -- voir contexte_affiche captures) -- verifie
+        // dans scripts/v10/schirm/proben/_hauswahl.mjs#treffer, aucun des
+        // sept niveaux de secours (exact/minuscule/sans-signe/contient) ne
+        // relie deux MOTS differents. Ce n'est pas une casse, c'est une
+        // langue -- corrige ici.
+        const choixMonat = await waehlen(c.page, ".kf-lt-akt .jw.inp:not(.w-text) .jw-knopf", "November 2026").catch((e) => ({ ok: false, grund: e.message }));
+        if (!choixMonat.ok) {
+          r.a17_paie_centime[nom].novembre = { ok: false, note: "novembre 2026 absent des options Monat (aucun Einsatz date de novembre encore visible pour ce sujet) ou selecteur introuvable", grund: choixMonat.grund };
+        } else {
+          await c.page.waitForTimeout(600);
+          const contexteNov = await c.page.evaluate(() => Array.from(document.querySelectorAll(".kf-lt-akt .jw-knopf")).map((b) => b.textContent.trim())).catch(() => []);
+          const gesamtNovTexte = await c.page.evaluate(() => {
+            const panneaux = Array.from(document.querySelectorAll(".ln-panel"));
+            const panneau = panneaux.find((p) => /Lohnkosten/i.test(p.querySelector(".ln-panel-t")?.textContent || "")) || panneaux[0];
+            if (!panneau) return null;
+            const table = panneau.querySelector("table.tbl-karten");
+            const rows = table ? Array.from(table.querySelectorAll("tbody tr")) : [];
+            const last = rows[rows.length - 1];
+            if (!last) return null;
+            const cells = last.querySelectorAll("td");
+            return cells.length ? cells[cells.length - 1].textContent.trim() : null;
+          }).catch(() => null);
+          const mid = M_ID[nom];
+          const ecranNovCents = parseEuroCents(gesamtNovTexte);
+          // Nuance du lot A (ROUTAGE.jsonl, "A17 AU BANC") : la bonne grandeur
+          // d'un mois COMPLET est MONTH-GROSS, pas SHIFT-GROSS (M03/M05
+          // portent UP/Buero en plus de leur shift) -- on compare aux DEUX,
+          // en nommant laquelle sert d'oracle principal.
+          const oracleMoisParM = oracleMonthGrossCents();
+          const oracleMoisCents = oracleMoisParM[mid] ?? oracleParM[mid] ?? null;
+          const ecartNov = (ecranNovCents != null && oracleMoisCents != null) ? (ecranNovCents - oracleMoisCents) : null;
+          r.a17_paie_centime[nom].novembre = {
+            ok: true, contexte_affiche: contexteNov,
+            lohnkosten_gesamt_ecran: gesamtNovTexte, lohnkosten_gesamt_ecran_cents: ecranNovCents,
+            soll_recalcule_cents_BASE_novembre_MONTH_GROSS: oracleMoisCents, ecart_cents: ecartNov,
+            verdict: ecartNov === null ? "NON_COMPARABLE" : (ecartNov === 0 ? "PASS" : "ECART_UN_CENTIME_OU_PLUS"),
+          };
+          const tableJournaliereNov = c.page.locator("table.tbl-karten", { has: c.page.locator('thead th:has-text("Tag")') }).first();
+          const boiteNov = await tableJournaliereNov.boundingBox().catch(() => null);
+          if (boiteNov) {
+            await c.page.screenshot({ path: join(dir, `preuve-a17-novembre-${M_ID[nom]}.png`), clip: boiteNov }).catch(() => {});
+          }
+        }
+        // Retour a octobre avant le sujet suivant, pour garder le reste de la
+        // boucle (ÜZ, >8h) sur le mois attendu.
+        await waehlen(c.page, ".kf-lt-akt .jw.inp:not(.w-text) .jw-knopf", "Oktober 2026").catch(() => {});
+        await c.page.waitForTimeout(400);
+      } catch (e) {
+        if (r.a17_paie_centime[nom]) r.a17_paie_centime[nom].novembre = { ok: false, erreur: e.message };
       }
     }
 
@@ -348,6 +460,33 @@ async function main() {
         : a17NonComparables.length > 0
           ? `Lecture partielle -- ${a17NonComparables.length}/${a17Entrees.length} sujet(s) non comparable(s) (panneau Lohnkosten non lu ou oracle absent pour ce mois) : ne PAS conclure a un PASS global sur cette seule base.`
           : "Les 5 sujets concordent au centime avec le recalcul independant (SOLL-RECALCUL.json, checkpoint BASE, mois d'octobre).";
+
+    // ---- Suite (coordinateur, 02h17 UTC reel) : synthese DONNEE_ABSENTE vs
+    // CALCUL_FAUX sur l'ensemble des 5 sujets, a partir du diagnostic
+    // par-sujet calcule ci-dessus. ----
+    const diagnostics = a17Entrees.filter((e) => e.diagnostic_donnee_vs_calcul).map((e) => e.diagnostic_donnee_vs_calcul);
+    const nbCalculFaux = diagnostics.filter((d) => d.startsWith("CALCUL_FAUX")).length;
+    const nbDonneeAbsente = diagnostics.filter((d) => d.startsWith("DONNEE_ABSENTE")).length;
+    r.a17_diagnostic_synthese = diagnostics.length === 0
+      ? "AUCUN_DIAGNOSTIC -- pas assez de lecture pour trancher."
+      : nbCalculFaux > 0
+        ? `CALCUL_FAUX pour ${nbCalculFaux}/${diagnostics.length} sujet(s) -- des heures existent a l'ecran et le cout affiche reste 0,00 € : ZERO REEL, ecart A17 confirme (ABW BLOQUANT pour le train 3, lot A, A17 seaux).`
+        : nbDonneeAbsente === diagnostics.length
+          ? `DONNEE_ABSENTE pour ${nbDonneeAbsente}/${diagnostics.length} sujet(s) -- aucune ligne journaliere visible ne porte d'heures : le zero affiche est coherent avec l'absence de donnee, PAS un ecart de calcul pose sur cette seule base.`
+          : `MIXTE -- ${nbCalculFaux} CALCUL_FAUX, ${nbDonneeAbsente} DONNEE_ABSENTE sur ${diagnostics.length} sujet(s) : voir a17_paie_centime pour le detail par sujet.`;
+
+    // ---- Suite (coordinateur, 02h47 UTC reel) : synthese NOVEMBRE (mois de
+    // l'oracle, lot A). Si novembre n'est pas encore une option pour aucun
+    // sujet, c'est en soi l'information que le mois de l'oracle n'est pas
+    // encore joue -- pas une erreur d'outil. ----
+    const novEntrees = NOMS_JEU.map((nom) => r.a17_paie_centime[nom]?.novembre).filter(Boolean);
+    const novOk = novEntrees.filter((n) => n.ok);
+    const novEcarts = novOk.filter((n) => n.verdict === "ECART_UN_CENTIME_OU_PLUS");
+    r.a17_novembre_synthese = novOk.length === 0
+      ? `NOVEMBRE_PAS_ENCORE_UNE_OPTION -- aucun des ${novEntrees.length} sujet(s) tente n'offre novembre 2026 dans le selecteur Monat (aucun Einsatz date de novembre encore visible) : le mois de l'oracle n'est pas encore joue, conformement a la lecture du lot A (A17-NULL-EURO-OCTOBRE). Pas une erreur, une confirmation.`
+      : novEcarts.length > 0
+        ? `ECART -- ${novEcarts.length}/${novOk.length} sujet(s) comparable(s) sur novembre ne concordent PAS au centime avec MONTH-GROSS : ${novEcarts.map((n) => `${n.lohnkosten_gesamt_ecran} vs ${n.soll_recalcule_cents_BASE_novembre_MONTH_GROSS} c, ecart ${n.ecart_cents}`).join(" ; ")}.`
+        : `PASS -- ${novOk.length}/${novEntrees.length} sujet(s) comparable(s) sur novembre concordent au centime avec MONTH-GROSS (checkpoint BASE) : confirme en direct la mesure au banc du lot A (cb26cd470 / A17-NULL-EURO-OCTOBRE), CALCUL FAUX exclu.`;
 
     r.refus_lu = await refusGelesen(c.page).catch(() => null);
     r.ecritures = ecritures;
