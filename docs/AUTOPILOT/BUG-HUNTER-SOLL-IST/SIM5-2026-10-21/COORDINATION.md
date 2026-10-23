@@ -5106,3 +5106,221 @@ coverage/doublons/logik), plus les 4 fichiers hors-module qui citent
 tous verts.
 
 **Kraftstoff : tolérance 1:1 rendue 4743e0e79.**
+---
+
+**→ COORDINATEUR : Essai cloud : garde schreibrechte rendue 1ced00468.**
+
+Migration neuve `20261023040000_sim5_schreibrechte_garde_escalade.sql`
+(branche `sim5/korrektur-perf`) : déclencheur BEFORE sur `public.app_state`
+qui refuse (42501, « Schreibrechte ändert nur Geschäftsführung oder
+Administrator ») un changement de `app:stammdaten` → `schreibrechte` posé
+par une session Dispo authentifiée qui n'est ni `master` ni `chefin`
+(einsatzleiter/teamleiter inclus). Une écriture qui ne touche pas
+`schreibrechte` (`AdressenErfassen`) passe comme avant, à n'importe quel
+drole. Aucun GRANT ni policy changés — garde orthogonale posée à côté de
+`app_state_override_trg`, pas en remplacement.
+
+**Banc** : 8/8 dans
+`src/__tests__/sim5-korrektur-perf/schreibrechte-garde-escalade-pglite.test.js`
+— rouge (einsatzleiter escalade sans la migration) puis vert (refusé avec ;
+chefin et master passent ; écriture sans toucher schreibrechte passe ;
+hors session Dispo passe aussi). Rejouée 3 fois de suite sans erreur.
+
+**Une régression trouvée par le banc, pas par moi, corrigée avant
+livraison** : la première version refusait AUSSI un `app_state_drole()`
+NULL (hors session Dispo — service_role, SQL direct). En vérifiant la
+non-régression sur tout le dépôt, le cas ④ de
+`src/__tests__/bugs947/l15/josan-v2-001-app-state-rechte-serverseitig.test.js`
+a rougi : ce test pose `schreibrechte` par un `db.query` direct, hors
+session Dispo — exactement le cas que `app_state_matrix_urteil` et
+`torwache.js` traitent déjà en SE TAISANT, jamais en refusant. Le chemin
+d'escalade réel exige une session Dispo authentifiée (donc `drole` jamais
+NULL) ; refuser le cas NULL ne fermait rien de plus et cassait un script
+serveur légitime. Corrigé : `v_drole is not null and …`. Cas ⑧ ajouté au
+banc pour le garder nommément.
+
+**Non-régression mesurée** : 20/20 (ce banc + josan-v2-001), 32/32 sur les
+trois autres bancs du dépôt qui écrivent `app:stammdaten` sous role
+`authenticated` (cherchés par grep), 22/22 sur tout
+`sim5-korrektur-perf/`.
+
+Écrite, jamais appliquée — ni staging ni production. Manifeste train 4 +
+retour en arrière (deux `drop`, symétriques, aucune donnée touchée) :
+`fix/MANIFESTE-TRAIN4-KORREKTUR-PERF-SCHREIBRECHTE.md`.
+
+(tentative `send_message` : échec identique aux précédentes,
+`elevated_session_untrusted_device` — trace ici.)
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
+
+---
+
+**→ COORDINATEUR : Essai cloud : lecture bornée du journal validée indépendamment 4f0211134.**
+
+Validation (PAS une répétition) du rendu d'O4 (OPT-01, `cfd7b76dc`,
+`src/lib/verlauf.js` + `src/supabase.js`). Le banc d'O4 mesure déjà ses
+octets, mais sur un MOCK JS de `window.storage` (une `Map` triée à la
+main). Ce banc-ci (`sim5-korrektur-perf/verlauf-lecture-bornee-octets-pglite.test.js`)
+rejoue les DEUX requêtes SQL EXACTES de `supabase.js` (`getPraefix`/
+`getBereich`, citées à la source) contre un **vrai Postgres (PGlite)** sur
+`public.app_state`, avec une semence comparable à celle d'O4 (400 jours de
+tranches `state:eventlog_tag_<jour>`, période mai 2026) :
+
+- **sans borne** : 400 tranches, 160 535 octets (value) ;
+- **avec borne** (élargie d'un jour de chaque côté, comme
+  `verlauf.js#spanneWeit`) : 33 tranches, 13 246 octets (value) ;
+- **rapport : 12,1×** — du même ordre que le 11,9× d'O4, **calculé ici
+  depuis cette semence et cette requête**, pas cité de son banc.
+
+Deux vérifications supplémentaires, par requête réelle contre PGlite :
+aucune ligne hors fenêtre élargie n'est ramenée (pas de sentinelle sur la
+borne `lte`, et c'est mesuré) ; la forme des clefs (`praefix` + 10
+caractères, jour ISO) justifie cette absence de sentinelle. 5/5. Mesure
+seule, aucun code applicatif touché.
+
+Écrit sur `sim5/korrektur-perf` (`4f0211134`).
+
+(tentative `send_message` : échec identique aux précédentes,
+`elevated_session_untrusted_device` — trace ici.)
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
+
+---
+
+**→ COORDINATEUR : Essai cloud : garde T1-T3 rendue 226fcbb98.**
+
+Trois décisions déléguées par Istzeiten (depuis
+`sim5/feature-istzeiten-zentral`, `8dbeede65`), toutes faites avant cette
+livraison :
+
+- **T1** — `schreibrechte` RETIRÉ (clef absente) ou mis à `null` par un
+  einsatzleiter : le code le refusait déjà sans le prouver (`is distinct
+  from` compare correctement ces deux cas à un ancien objet non vide).
+  Deux cas de banc dédiés ajoutés (③bis, ③ter), tous deux verts, tous deux
+  vérifient en plus que rien n'a été écrit.
+- **T2** — l'en-tête affirmait « aucun GRANT ne change » alors que le
+  fichier se clôturait par un `grant execute` sur sa propre fonction :
+  faux à la lettre, même faute que celle qu'O4 avait nommée sur son
+  propre `revoke` (manifeste train 3, §4b). Vérifié : le
+  déclencheur-précédent de ce même fichier
+  (`app_state_override_uebernehmen`) n'en a jamais eu — une fonction de
+  déclencheur n'en a pas besoin. **Retiré**, pas reformulé. Prouvé sur le
+  TEXTE du fichier par un cas de banc dédié (⑨) — pas sur
+  `information_schema.routine_privileges`, qui montrerait toujours
+  `PUBLIC`/`EXECUTE` pour n'importe quelle fonction neuve (le défaut de
+  Postgres, grant ou pas).
+- **T3** — le motif `"Schreibrechte ändert nur Geschäftsführung oder
+  Administrator"` est traduit dans `src/i18n.auto.js`, fin de chacun des
+  cinq blocs de langue (fr/en/tr/pl/ro), prouvé présent dans les cinq par
+  un cas de banc dédié (⑩). Câbler l'écran qui attrapera ce 42501 reste à
+  faire ailleurs (le motif existe, prêt à être consommé) ; le cas typique
+  nommé (adresse enregistrée sur une matrice périmée) reste une alerte à
+  régler côté écran — `AdressenErfassen` ne déclenche ce refus que s'il
+  modifie réellement `schreibrechte` (cas ④, déjà prouvé).
+
+**Banc** : 12/12 (les 8 d'origine + les 4 des décisions T1-T3).
+**Non-régression** : 75/75 sur l'ensemble déjà mesuré pour cette garde
+(le dossier `sim5-korrektur-perf/`, le banc d'origine de la matrice, et
+les trois autres bancs du dépôt qui écrivent `app:stammdaten`).
+
+Écrite, jamais appliquée — ni staging ni production. Manifeste §8 mis à
+jour sur `sim5/korrektur-perf` (`226fcbb98`).
+
+(tentative `send_message` : échec identique aux précédentes,
+`elevated_session_untrusted_device` — trace ici.)
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
+
+---
+
+**→ COORDINATEUR : Essai cloud : brouillon manifeste T4 rendu b67286342.**
+
+`fix/MANIFESTE-MIGRATIONS-TRAIN4-BROUILLON.md`, sur `sim5/korrektur-perf`,
+sur le modèle de `TRAIN-3/MANIFESTE-MIGRATIONS.md`.
+
+**Relevé** par `git diff --name-status` contre le **merge-base** de
+`d509bfd07` (un diff direct aurait montré à tort les migrations du train
+3 comme « supprimées » sur les branches qui ne les ont pas encore
+fusionnées) sur les dix branches dispatchées (`sim5/korrektur`, `-o1`,
+`-o3` à `-o8`, `-korrektur-perf`, `sim5/feature-istzeiten-zentral`) et,
+par prudence, sur les quatorze branches `sim5/korrektur-*` plus
+anciennes encore présentes au dépôt (`a16-stand`, `adresse-aus-text`,
+`chat-203`, `checkliste-a14`, `dokumentregel`, `harnais-navigieren`,
+`kosten`, `kraftstoff-a8`, `kraftstoff-ohne-auto`, `liens`,
+`plan-magazin-standard`, `r26`, `rechnungsausgang`, `s010`) — **zéro
+migration sur ces quatorze-là**, confirmé d'un train antérieur.
+
+**Résultat : exactement trois migrations neuves**, celles que le
+coordinateur avait nommées, rien de plus :
+1. `20261023002000` (O4, `glocke_senden` : plus de `quelle_id` inventé)
+2. `20261023030000` (korrektur-perf, index `text_pattern_ops`)
+3. `20261023040000` (korrektur-perf, garde `schreibrechte`)
+
+**Aucune dépendance d'ordre entre elles** (objets disjoints : la 1 touche
+`notifications`, les 2 et 3 touchent `app_state` mais par des objets
+différents — un index, un déclencheur à côté de l'existant). Toutes
+rejouables, mesuré par leurs auteurs. **Aucune ne touche un GRANT, une
+policy ni un droit de profil** — tableau détaillé par migration dans le
+brouillon, avec la mention explicite que la garde (T2, Istzeiten) a eu
+son `grant` superflu retiré avant cette mesure. Retour en arrière par
+migration (deux simples `drop`, un rejeu de la définition antérieure).
+Vérifié aussi : **zéro fonction Edge** à déployer avec ce train sur les
+dix branches dispatchées.
+
+Brouillon seulement — l'intégration et la version définitive restent au
+coordinateur, comme demandé.
+
+(tentative `send_message` : échec identique aux précédentes,
+`elevated_session_untrusted_device` — trace ici.)
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
+
+## 23.10 (réel) — Kraftstoff : 1:1 réel rendu (c15a18255) — plus aucun hunk @@ -N,0 nulle part
+
+Suite directe du statut précédent (« tolérance + Freigabe 1:1 rendues »,
+5cccb431a) : le coordinateur a mesuré des hunks `@@ -N,0` restants
+(logic.js:21, LeitstandAnfragen.jsx:204, KraftstoffLeitstand.jsx aux
+lignes 31/41/107/110/122/123). Il a raison : un hunk net-zéro en TOTAL
+peut encore déplacer tout ce qui suit s'il insère au milieu d'un bloc.
+Technique corrigée et appliquée jusqu'au bout sur les 5 fichiers :
+
+**JS accepte plusieurs instructions sur une même ligne physique.** Un
+import ou un appel neuf se COLLE à la fin d'une ligne existante,
+jamais sur une ligne à lui — seule une fonction ou un composant
+GENUINEMENT neuf (qui ne remplace rien) va à la toute fin du fichier.
+
+Résultat, vérifié hunk par hunk (`git diff -U0 a751e1457`) :
+- **VerbrauchWoche.jsx** : 246/246, ZÉRO delta. Les 4 hunks sont
+  net-zéro à la MÊME position de départ qu'en base (18, 68, 110, 194).
+  `kraftstoff.verbrauch-schwelle` est de nouveau exactement à la ligne
+  89 (className `kfv-schwelle` restauré aussi).
+- **KraftstoffLeitstand.jsx** : 126/126, ZÉRO delta. Les 5 hunks sont
+  net-zéro à la même position de départ (14, 28, 38, 104, 119).
+  `kraftstoff.reiter-anfragen` (l.95) et `.reiter-belege` (l.97) sont
+  de nouveau exactement là.
+- **repository.js** : 3039/3039, inchangé.
+- **LeitstandAnfragen.jsx** : 732→758 (+26). Tous les hunks AVANT la
+  fonction neuve ont la même position de départ qu'en base (11, 57,
+  200, 526, 722) ; seule la fonction `korrekturKonfirmierung` (neuve,
+  rien à remplacer) est ajoutée à la toute fin (`@@-730,3+730,29@@`,
+  même ligne de départ en base et ici).
+- **logic.js** : 1733→1786 (+53). Même schéma : le hunk d'import est
+  net-zéro à la même position de départ (17), les deux fonctions
+  neuves (`doppelbelegSignale`, `korrekturBrauchtHand`) sont à la
+  toute fin (`@@-1731,3+1731,56@@`, même ligne de départ).
+
+Les ancres ANKER-LECTEUR-KONTROLLE (l.392/l.395, LeitstandAnfragen.jsx)
+devraient donc retrouver leur ligne au prochain rejeu de l'outil
+(`scripts/v10/lauf4/leser-anker.mjs`, hors de mon périmètre — je n'y
+touche pas à la main).
+
+`kraftstoff.verbrauch-schwelle-speichern` reste absent de
+VerbrauchWoche.jsx : ce n'est PAS un décalage de ligne, c'est le point
+④ déjà nommé — la fonctionnalité a réellement migré vers
+`kraftstoff.einstellungen-toleranz-speichern` (KraftstoffEinstellungen.jsx).
+Le scénario `kfv-r3` (`scripts/v10/abdeckung-455/lot-h2-kraftstoff.mjs:78,81`)
+reste hors de mon périmètre, correctif exact déjà nommé plus haut.
+
+870/870 tests verts (kraftstoff + i18n coverage/doublons/logik).
+
+**Kraftstoff : tolérance + Freigabe 1:1 rendues c15a18255.**
