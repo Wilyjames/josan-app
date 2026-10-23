@@ -22,7 +22,7 @@
 //  actuelle, aucune requête réseau).
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
-import { sGet, sSet, DEMO, dualSchreiben, schreibungVormerken, sSeriell, frischGelesen,
+import { sGet, sSet, DEMO, dualSchreiben, istTeamModus, schreibungVormerken, sSeriell, frischGelesen,
   ausstehendeSchreibungen } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { packWeek, unpackWeek, emptyBlock, zusatzNormalisieren, markenNormalisieren } from "../../lib/woche.js";
@@ -56,8 +56,36 @@ import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 // ------------------------------------------------------------
 export const FLAG_KEY = "v2:read_from";
 const BACKENDS = ["kv", "dual", "tables"];
-let appConfigFlag = null;   // rempli (une fois, best-effort) depuis app_config
-let appConfigGeladen = false;
+let appConfigFlag = null;   // la décision d'ÉQUIPE (app_config read_from.planung), une fois lue
+let appConfigLaden = null;  // la lecture en cours, ou null
+let appConfigGrund = null;  // pourquoi la dernière lecture n'a rien rendu, ou null
+
+// ============================================================
+//  SIM5 · 23.10.2026 — ABW-PLAN-MAGAZIN-STANDARD-01 : UNE SAISIE PARTAIT AU
+//  SEUL KV ET LA LECTURE SUIVANTE ALLAIT AUX TABLES, QUI NE L'AVAIENT JAMAIS
+//  REÇUE. Mesuré à froid par S1-planung sur le build en production
+//  (index-6_SYAMZ3.js) : navigateur neuf, une Schicht inscrite, aucun
+//  `plan_woche_schreiben` de toute la fenêtre, aucune erreur, la valeur
+//  disparue au rechargement.
+//
+//  CE QU'IL Y AVAIT. La décision d'équipe (`app_config.read_from.planung`,
+//  « tables » sur les deux mondes depuis le 10.10) se lisait UNE fois, dans
+//  une promesse jamais attendue, et seulement si `window.storage` existait
+//  déjà ; en attendant, et pour toute la vie de l'onglet si la lecture
+//  tombait (session pas encore ouverte, réseau), le magasin valait « kv » EN
+//  SILENCE. Un navigateur sans drapeau local (tout appareil neuf) écrivait
+//  donc sa première semaine au KV ; les lecteurs suivants, drapeau arrivé,
+//  lisaient les tables. Famille « une supposition placée devant un fait lu ».
+//
+//  CE QUI CHANGE. (1) Le défaut d'équipe, quand la décision n'est pas lue,
+//  est « tables » : c'est le fait des deux mondes, pas une supposition de
+//  juillet ; la démo reste « kv », le drapeau local de recette garde sa
+//  priorité. (2) Une lecture tombée SE RETENTE au prochain appel et laisse
+//  son motif (console et `planungKonfigGrund`), jamais un silence. (3) Les
+//  portes qui lisent ou écrivent la semaine ATTENDENT la décision d'équipe
+//  une fois (`planungBackendBereit`, borné), au lieu de la deviner.
+// ============================================================
+const TEAM_STANDARD = "tables";
 
 export function planungBackend() {
   if (DEMO) return "kv"; // démo : toujours l'implémentation mémoire actuelle
@@ -65,27 +93,69 @@ export function planungBackend() {
     const v = typeof localStorage !== "undefined" ? localStorage.getItem(FLAG_KEY) : null;
     if (BACKENDS.includes(v)) return v;
   } catch { /* localStorage indisponible */ }
-  ladeAppConfigFlag(); // asynchrone, best-effort — le défaut reste 'kv' en attendant
+  // Hors mode équipe (pas de `window.storage` : poste sans backend, banc), le
+  // comportement historique reste : KV, ou « dual » sur demande locale.
+  if (!istTeamModus()) return dualSchreiben() ? "dual" : "kv";
+  ladeAppConfigFlag(); // asynchrone ; en attendant, le fait des deux mondes
   if (BACKENDS.includes(appConfigFlag)) return appConfigFlag;
-  // Bascule 24.07 : mode équipe sans flag → 'dual' (KV vérité + miroir tables
-  // best-effort). dualSchreiben() porte le kill-switch v2:write_to=kv.
-  return dualSchreiben() ? "dual" : "kv";
+  return TEAM_STANDARD;
 }
 
-function ladeAppConfigFlag() {
-  if (appConfigGeladen || DEMO || typeof window === "undefined" || !window.storage) return;
-  appConfigGeladen = true;
-  (async () => {
+/** Le motif pour lequel la décision d'équipe n'est pas lue, ou `null`. */
+export function planungKonfigGrund() { return appConfigGrund; }
+
+// Après une lecture tombée, l'appel SYNCHRONE (`planungBackend`) ne repose pas
+// la question avant cette pause : sans elle, chaque lecture d'écran relancerait
+// une requête pendant une panne. La porte qui ATTEND (`planungBackendBereit`)
+// repose la question tout de suite : c'est elle qui décide d'une écriture.
+const KONFIG_PAUSE_MS = 10000;
+let appConfigNaechsterVersuch = 0;
+
+function ladeAppConfigFlag({ erzwingen = false, frist = 3000 } = {}) {
+  if (DEMO || !istTeamModus()) return Promise.resolve(DEMO ? "kv" : null);
+  if (BACKENDS.includes(appConfigFlag)) return Promise.resolve(appConfigFlag);
+  if (appConfigLaden) return appConfigLaden;
+  if (!erzwingen && Date.now() < appConfigNaechsterVersuch) return Promise.resolve(null);
+  // La lecture elle-même : elle pose le drapeau dès qu'une réponse valide
+  // arrive, même après la borne d'attente (une réponse tardive n'est pas perdue).
+  const lesen = (async () => {
     try {
       const supabase = await sb();
       // Clé unique 'read_from' = objet par domaine (§6), seedée par seed.sql :
       // { "planung": "kv" | "dual" | "tables", ... }.
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from("app_config").select("value").eq("key", "read_from").maybeSingle();
       const v = data && data.value && data.value.planung;
-      if (BACKENDS.includes(v)) appConfigFlag = v;
-    } catch { /* app_config absente ou RLS : on reste sur 'kv' */ }
+      if (BACKENDS.includes(v)) { appConfigFlag = v; appConfigGrund = null; }
+      else appConfigGrund = error ? String(error.message || error) : "read_from.planung nicht gesetzt";
+    } catch (e) {
+      appConfigGrund = String((e && e.message) || e);
+    }
   })();
+  let abgelaufen = false;
+  appConfigLaden = Promise.race([lesen, new Promise((r) => setTimeout(() => { abgelaufen = true; r(); }, frist))])
+    .then(() => {
+      if (abgelaufen && !BACKENDS.includes(appConfigFlag)) appConfigGrund = appConfigGrund || "Zeitüberschreitung beim Lesen von app_config";
+      if (!BACKENDS.includes(appConfigFlag)) appConfigNaechsterVersuch = Date.now() + KONFIG_PAUSE_MS;
+      if (appConfigGrund) console.warn(`[planung] Team-Entscheidung nicht gelesen — Standard '${TEAM_STANDARD}' gilt:`, appConfigGrund);
+      appConfigLaden = null;   // une lecture tombée se retente (porte qui attend : tout de suite ; appel synchrone : après la pause)
+      return appConfigFlag;
+    });
+  return appConfigLaden;
+}
+
+/** Le magasin de la semaine, décidé sur la décision d'équipe LUE quand elle
+ *  peut l'être : la lecture est attendue une fois, au plus `frist` ms. Après
+ *  la borne, `planungBackend()` répond avec le fait des deux mondes. */
+export async function planungBackendBereit(frist = 3000) {
+  if (DEMO || !istTeamModus()) return planungBackend();
+  try {
+    const v = typeof localStorage !== "undefined" ? localStorage.getItem(FLAG_KEY) : null;
+    if (BACKENDS.includes(v)) return v;
+  } catch { /* localStorage indisponible */ }
+  if (BACKENDS.includes(appConfigFlag)) return appConfigFlag;
+  await ladeAppConfigFlag({ erzwingen: true, frist });
+  return planungBackend();
 }
 
 // Import paresseux du client Supabase : src/supabase.js a des side effects
@@ -753,7 +823,9 @@ const wocheAblage = {
     const week = planStandStempeln(vorher, roh, {
       jetzt: new Date().toISOString(), von: akteurPerson(a && a.name),
     }).woche;
-    const backend = planungBackend();
+    // ABW-PLAN-MAGAZIN-STANDARD-01 : la décision d'équipe est ATTENDUE, pas
+    // devinée, avant la première écriture d'un onglet.
+    const backend = await planungBackendBereit();
     if (backend === "tables") {
       // Wortlaut 532 — LA TABLE FAIT FOI, LA LIGNE D'ABORD. Le serveur écrit
       // en une transaction les Kästen que ce geste change ; un refus (un
@@ -791,7 +863,7 @@ const _planungRepositoryRoh = {
   //  l'écran passe `{ basis: false }` ; l'écran qui adopte une semaine lue
   //  ainsi la retient par `planBasisUebernehmen`.
   async readWeek(tag, { basis = true } = {}) {
-    if (planungBackend() !== "tables") {
+    if ((await planungBackendBereit()) !== "tables") {
       const w = await kv.readWeek(tag);
       if (basis) basisMerken(tag, w);             // W2 : la base de la fusion
       return w;

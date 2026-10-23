@@ -164,6 +164,11 @@ describe("S10-KONF2 · la cellule du Kasten après un rechargement immédiat (ch
   let ls, lager;
   beforeEach(() => {
     ls = stubLocalStorage();
+    // SIM5 · 23.10.2026 · ABW-PLAN-MAGAZIN-STANDARD-01 : sans drapeau, le mode
+    // équipe lit et écrit désormais les TABLES (le fait des deux mondes). Ce banc
+    // mesure la chaîne du KV avec son notaire : il la choisit donc EXPLICITEMENT,
+    // par le drapeau local de recette, comme un poste de recette le ferait.
+    ls.setItem("v2:read_from", "kv");
     lager = new Map();
     lager.set("plan:week:" + TAG, JSON.stringify(packWeek(kastenWoche())));  // l'état d'AVANT, côté serveur
     vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -285,10 +290,15 @@ describe("S10-KONF2 · la cellule du Kasten après un rechargement immédiat (ch
   // ----------------------------------------------------------
   //  ③ LES BORNES.
   // ----------------------------------------------------------
-  it("le backend du mode équipe SANS drapeau est `kv` — `dual` demande `v2:write_to=tables`", async () => {
+  // SIM5 · 23.10.2026 · ABW-PLAN-MAGAZIN-STANDARD-01 : la borne a changé de
+  // sens. SANS drapeau, le mode équipe est `tables` (le fait des deux mondes
+  // depuis le 10.10) ; `dual` ne se demande plus par `v2:write_to`, mais par
+  // le drapeau de lecture lui-même, `v2:read_from=dual`.
+  it("le backend du mode équipe SANS drapeau est `tables` — `dual` demande `v2:read_from=dual`", async () => {
+    ls.removeItem("v2:read_from");
     const p = await seiteOeffnen(ls, stubHost(lager));
-    expect(p.P.planungBackend(), "c'est le chemin que le dépôt emprunte vraiment").toBe("kv");
-    ls.setItem("v2:write_to", "tables");
+    expect(p.P.planungBackend(), "c'est le chemin que le dépôt emprunte vraiment").toBe("tables");
+    ls.setItem("v2:read_from", "dual");
     expect(p.P.planungBackend()).toBe("dual");
   });
 
