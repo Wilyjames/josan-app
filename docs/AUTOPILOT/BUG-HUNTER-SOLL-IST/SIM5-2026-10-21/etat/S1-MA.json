@@ -365,5 +365,20 @@
     "lu_avant_de_modifier": "le script en entier -- ligne 71 n etait pas une capture nommee d un ecran listant des personnes, mais un REPLI fullPage=true declenche seulement si la capture bornee a .macontent echouait, pendant le balayage de TOUS les onglets MA -- risque diffus, pas cible, tel que qualifie par Fuhrpark.",
     "fait": "repli fullPage=true supprime, remplace par la consignation du message d erreur (o.capture_echec) sans capture de la page entiere. Aucune autre capture du script n etait en fullPage (tutorial.png l.85 deja fullPage:false). Verifie node --check SEULEMENT -- jamais rejoue depuis la trouvaille Fuhrpark, donc aucune preuve anterieure a reprendre ni a purger.",
     "etat": "pret pour une relance future (M02-M05 restants) une fois le train concerne pose."
+  },
+  "CRENEAU_T3_06H56_UTC_REEL_NOTIFY_PUSH_ESSAI_INCONCLUANT": {
+    "quand_reel_utc": "2026-10-23T06:56:00Z",
+    "mandat": "Degel cible (une mesure, la production du train 3 en depend) : une connexion, rechargement unique (Service Worker) avant mesure, verifier le bundle (index-B41FnQFB.js), mesurer que le push d essai arrive (chaine notify).",
+    "verifie_avant_de_connecter": "git show 00c994e7b (signe Wilfrid directement) : STAGING POSE train 3, index-B41FnQFB.js confirme -- pas suppose sur le seul message cross-session.",
+    "modification_du_script": "rechargement unique ajoute a train3-notify-push-essai.mjs avant la lecture du build (le SW ne prend le controle qu apres un second chargement) -- node --check OK avant execution.",
+    "resultat": "build_servi confirme conforme APRES rechargement. Permission accordee, Profil atteint, carte BENACHRICHTIGUNGEN en etat inaktiv. Clic unique sur aktivieren -> 50,4s d attente -> etat TOUJOURS inaktiv, aucun toast, aucune erreur visible. Testbenachrichtigung jamais atteint (bouton non offert carte inactive).",
+    "indice_reseau": "rpc/push_kette_bereit appele 2x (200,200) mais AUCUNE ecriture push_subscriptions/push_geraet_eintragen vue ensuite -- le flux semble s arreter cote client entre la verification de preparation et l ecriture de l abonnement.",
+    "conclusion_prudente": "INCONCLUANT, ni ecart produit confirme ni BLOCKED_ENV conclu -- deux causes restent possibles et non departagees (regression du train 3, ou limite reseau de mon propre conteneur vers un service Push reel hors Supabase) ; 5 abonnements existaient deja avant le train 3 (COORDINATION.md 22.10 23h42), donc un abonnement a pu se creer par le passe dans cet environnement -- pas une preuve suffisante pour trancher aujourd hui.",
+    "doctrine_respectee": "un seul clic, pas de 2e tentative a l aveugle. Une seule connexion (mandat).",
+    "preuve": [
+      "evidence/TRAIN3-NOTIFY-p-sim5-m01/mesure-2026-10-23T06-55-09-204Z.json",
+      "evidence/TRAIN3-NOTIFY-p-sim5-m01/benachrichtigungen-apres-activation.png"
+    ],
+    "action": "creneau rendu dans COORDINATION.md, commit/push, ARRET (consigne explicite : puis tu t arretes, Lohn passe apres toi)."
   }
 }

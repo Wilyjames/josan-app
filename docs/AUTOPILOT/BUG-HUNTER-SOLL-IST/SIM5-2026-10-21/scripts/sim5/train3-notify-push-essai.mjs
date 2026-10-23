@@ -94,6 +94,14 @@ async function main() {
   const off = journalEcrituresPoser(c.context, ecritures, { hoteStagingSupabase: hotes.staging });
   const dir = dossierPreuve("TRAIN3-NOTIFY-" + COMPTE);
   try {
+    // Un seul rechargement avant de mesurer (consigne explicite du
+    // coordinateur, dégel du 23.10 ~06h52 UTC) : le Service Worker ne
+    // prend le contrôle de la page qu'après un second chargement -- sans
+    // ce rechargement, le bundle lu pourrait être l'ancien, pas celui
+    // réellement servi par le SW actif.
+    await c.page.reload({ waitUntil: "load" }).catch(() => {});
+    await c.page.waitForTimeout(800);
+    r.etapes_rechargement_sw = { fait: true, heure_reelle: heureReelle() };
     r.build_servi = await lireBuild(c.page);
     if (r.build_servi !== BUILD_ATTENDU) {
       r.arret = `BLOCKED_ENV : build_servi « ${r.build_servi} » != attendu « ${BUILD_ATTENDU} » -- aucune autre étape jouée, créneau rendu sans écriture.`;

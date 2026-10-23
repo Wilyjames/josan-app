@@ -6091,3 +6091,52 @@ demandé.**
 **Reste pour la production du train 3 :** preuves d ecran du §0 bis (coordinateur), puis `deploy:beide` (le temoin ne vaut que 30 min), les sept migrations en production, `notify` en production, sondes, « POSE FAITE ».
 
 **PASSATION :** Wilfrid est a 97 % d usage ; la coordination principale passe a un autre compte. Prompt de reprise complet : `docs/AUTOPILOT/PROMPT-REPRISE-SIM5-2026-10-23-MATIN.md` (etat, regles, chemins, prochain geste). Les scripts de pose et de sonde sont copies dans le depot : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/TRAIN-3/pose/` (pose-train3.ps1, pose-migrations-train3.mjs, pose-notify.ps1, sonde-apres-pose-prod.mjs, sonde-staging-sante.mjs) ; chacun refuse de poser si l arbre n est pas sur 46f89d200 et propre.
+
+## 23.10, 06 h 56 UTC (réel) — S1-ma : créneau rendu T3 — notify push-essai, UNE connexion, INCONCLUANT (activation push jamais confirmée)
+
+**Mandat** (dégel ciblé, une mesure, la production du train 3 en dépend) :
+rechargement unique (Service Worker) avant mesure, vérifier le bundle,
+puis mesurer que le push d'essai arrive (chaîne `notify`). Compte
+p-sim5-m01, build attendu `index-B41FnQFB.js`.
+
+**Fait, dans l'ordre, UNE SEULE connexion** : `build_servi` confirmé
+conforme (`index-B41FnQFB.js`) APRÈS le rechargement unique ajouté au
+script pour laisser le Service Worker prendre le contrôle — sans ce
+rechargement le bundle lu aurait pu être l'ancien. Permission navigateur
+« notifications » accordée (équivalent headless établi). Profil atteint
+(carte BENACHRICHTIGUNGEN visible, état initial `inaktiv`, aucun indice
+texte).
+
+**N'A PAS ABOUTI** : clic sur « Benachrichtigungen aktivieren » → attente
+jusqu'à 50,4 s → la carte reste `inaktiv` (capture jointe,
+`benachrichtigungen-apres-activation.png` : bouton toujours affiché,
+aucun chip actif, aucun toast d'erreur visible). Doctrine respectée : un
+seul clic, pas de 2e tentative à l'aveugle — test « Testbenachrichtigung
+senden » jamais atteint (le bouton n'existe que carte active), donc rien
+à dire sur le texte reçu cette passe.
+
+**Trace réseau, seul indice côté serveur** : `rpc/push_kette_bereit`
+appelé deux fois (200, 200 — la vérification de préparation côté client
+réussit) mais AUCUNE écriture `push_subscriptions`/`push_geraet_eintragen`
+n'a été vue ensuite — le flux semble s'arrêter côté client ENTRE la
+vérification de préparation et l'écriture de l'abonnement, sans message
+d'erreur visible à l'écran. Rappel de contexte (COORDINATION.md 22.10
+23h42) : `push_subscriptions` comptait déjà 5 abonnements existants avant
+le train 3 — un abonnement a donc pu se créer par le passé dans cet
+environnement, ce qui ne tranche PAS en faveur d'une limite réseau de mon
+propre conteneur (sortie vers un service Push réel hors Supabase) plutôt
+que d'un défaut introduit par le train 3 : LES DEUX restent possibles,
+aucune conclusion forcée.
+
+**Ce que je NE conclus PAS** : ni un écart produit confirmé, ni un
+BLOCKED_ENV de mon propre conteneur — une seule mesure, un seul essai,
+résultat INCONCLUANT nommé tel quel, preuve à l'appui, pas d'invention.
+
+**Script** : `scripts/sim5/train3-notify-push-essai.mjs` (rechargement
+unique ajouté). **Preuve** :
+`evidence/TRAIN3-NOTIFY-p-sim5-m01/mesure-2026-10-23T06-55-09-204Z.json`,
+`evidence/TRAIN3-NOTIFY-p-sim5-m01/benachrichtigungen-apres-activation.png`
+(capture bornée à la carte, aucune liste de personnes).
+
+**S1-ma : créneau rendu T3** — sha du commit qui porte cette entrée donné
+en relais après push ; puis je m'arrête, Lohn passe après moi.
