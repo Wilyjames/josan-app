@@ -438,6 +438,19 @@ relevé de `state:ist` avant/après et déconnexion écrite, comme demandé.
 saisie et chiffres attendus livrés sur pièces ; le banc ÜZ (VERT 4/4)
 reste la référence.**
 
+## Textes des refus pour O1 (23.10, 02 h 42)
+
+Pas de la coordination (02 h 35, relecture du train 3 par le lot B) : mes
+8 refus du Lohn (azk.js:40-45, sonderfall.js:37-38) n'avaient aucune
+traduction, et App.jsx:16930 toaste sans `tt()`. O1 pose le dictionnaire
+et App.jsx ; moi, j'ai écrit les phrases fr/en/tr/pl/ro au registre de la
+maison (relu sur les voisines du même panneau), avec les règles de pose
+(clés en FIN de bloc, pas de point final, `tt()` au toast) :
+`fix/FEATURE-ISTZEITEN-REFUS-TEXTE-O1.md`. Ni i18n.auto.js ni App.jsx
+touchés ici.
+
+**Istzeiten : textes des refus pour O1 — 5bfd57200.**
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
