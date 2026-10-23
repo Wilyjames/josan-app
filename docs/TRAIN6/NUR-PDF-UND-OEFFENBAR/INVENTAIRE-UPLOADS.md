@@ -210,6 +210,46 @@ téléchargements annoncés subsistent dans `App.jsx` (les deux
 `Herunterladen` du bulletin, le `⬇ herunterladen` du Verlauf, et la Vorlage
 que l'homme remplit à la main), et son dernier bloc EXIGE qu'ils restent.
 
+### La suite complète, et le compte des rouges
+
+La suite entière a été jouée **sous la serrure réseau** (vérifiée avant la
+course : `setup-netzsperre.mjs` est bien dans les `setupFiles`, et sa sentinelle
+passe 5/5) : **2 920 fichiers, 37 891 clauses, 2 234 s**. Elle a rendu
+**14 fichiers rouges**, et le travail utile a été de les trier, parce qu'un
+rouge n'est à soi que si on le PROUVE.
+
+| ce que le tri a donné | combien | |
+|---|---|---|
+| rouges de CHARGE (verts rejoués seuls) | 5 | la suite tournait à 4 workers ; rejoués à `--maxWorkers=1`, ils passent |
+| gardes qui épinglaient la FORME d'un correctif passé | 3 | réécrites en **critère** (commit séparé) |
+| gardes de COMPTE DE LIGNES, et elles avaient raison | 3 + 1 | `VerwaltungBereich.jsx` (6 291 citations) et les 4 portes citées de `ln/repository.js` / `ln/hooks.js` : mes gestes y sont **reposés à compte constant** |
+| **rouges PRÉEXISTANTS de la branche** | **6** | pas à moi, et c'est **mesuré** |
+
+**LA MESURE QUI TRANCHE, et elle est jouée des DEUX côtés avec le même jeu de
+fichiers et `--maxWorkers=1`** — une fois sur `c76f70b69` (la base, sans mon
+lot), une fois avec :
+
+```
+base c76f70b69 : 6 rouges
+avec ce lot    : 6 rouges
+diff des noms de clauses : VIDE
+```
+
+Les six sont donc **les mêmes six, mot pour mot** :
+`aucune-source-ne-porte-un-octet-de-commande` ④ (CRLF) ·
+`design.klassen-existieren` · `lauf4/kontrollen` ① ·
+`lauf4/leser-anker-poser` ⑳ · `lauf4/liens` ⑦ · `n486-der-waechter…` ⑨.
+
+**AUCUN ROUGE NEUF.** Preuves : `suite-complete-apres.txt`,
+`suite-les-14-apres-mon-lot.txt`, `suite-les-memes-fichiers-a-la-base.txt`,
+`deux-bancs-verts-final.txt` (61/61). `npx vite build` : exit 0.
+
+Un rouge préexistant mérite d'être nommé parce qu'il touche ce lot de près :
+`lauf4/kontrollen` ① échouait déjà sur un décalage de
+`FuhrparkBereich.jsx:996` contre 992. C'est pourquoi je n'ai **pas** lancé
+l'outil de recalage de la maison : il aurait mêlangé ma dette à celle d'un
+autre lot dans le même artefact.
+
 ### Hygiène de l'arbre
 
 `src/legacy/App.jsx` est cité par **580 bancs**, et six d'entre eux lisent des
