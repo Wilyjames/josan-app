@@ -137,7 +137,7 @@ async function main() {
       const n = await bloc.locator('[data-anker="mat.position"]').count().catch(() => 0);
       R.semis_post_bascule.push({ baustelle: t, positions: n });
     }
-    await c.page.screenshot({ path: join(dir, "2-woche-kw45.png"), fullPage: true }).catch(() => {});
+    await c.page.screenshot({ path: join(dir, "2-woche-kw45.png") }).catch(() => {});
 
     // Semis Box : ajouter une position ATWS (article réel) avec un nombre de Box, sur Baustelle A.
     try {
@@ -194,7 +194,7 @@ async function main() {
     // ===== Onglet 7 : Lager-Abgleich (re-vérification post-bascule) =====
     await c.page.locator('[data-anker="mat-volet-abgleich"]').click();
     await c.page.waitForTimeout(1800);
-    await c.page.screenshot({ path: join(dir, "7-lager-abgleich-vue-ensemble.png"), fullPage: true }).catch(() => {});
+    await c.page.screenshot({ path: join(dir, "7-lager-abgleich-vue-ensemble.png") }).catch(() => {});
     R.abgleich_post_bascule = {
       articles_planifies: await c.page.locator('[data-anker="mat.abgleich.zeile"]').count().catch(() => 0),
       sans_article: await c.page.locator('[data-anker="mat.abgleich.ohne-artikel"] .kf-item').allInnerTexts().catch(() => []),

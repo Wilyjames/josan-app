@@ -79,7 +79,7 @@ async function main() {
     await c.page.locator('[data-anker="mat-volet-abgleich"]').click();
     await c.page.waitForTimeout(1200);
     const dirAb = dossierPreuve("chap14-fa-ambigu-lager-abgleich");
-    await c.page.screenshot({ path: join(dirAb, "vue-ensemble.png"), fullPage: true }).catch(() => {});
+    await c.page.screenshot({ path: join(dirAb, "vue-ensemble.png") }).catch(() => {});
 
     // Les trois candidats réels : vérifier qu'aucun n'a absorbé la ligne ambiguë.
     R.lignes_candidates = {};

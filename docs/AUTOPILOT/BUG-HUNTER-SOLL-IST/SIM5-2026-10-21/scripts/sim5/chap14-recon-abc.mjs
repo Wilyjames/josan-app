@@ -52,7 +52,7 @@ async function main() {
       const positions = await blocs.nth(i).locator('[data-anker="mat.position"]').count();
       R.baustellen_blocs.push({ index: i, titre, positions });
     }
-    await c.page.screenshot({ path: join(dir, "woche-vue-ensemble.png"), fullPage: true }).catch(() => {});
+    await c.page.screenshot({ path: join(dir, "woche-vue-ensemble.png") }).catch(() => {});
 
     // --- Lager-Abgleich : contenu actuel ---
     await c.page.locator('[data-anker="mat-volet-abgleich"]').click();
@@ -63,7 +63,7 @@ async function main() {
       sans_article: await c.page.locator('[data-anker="mat.abgleich.ohne-artikel"] .kf-item').count(),
       groupes_a_unifier: await c.page.locator('[data-anker="mat.abgleich.namensgruppe"]').count(),
     };
-    await c.page.screenshot({ path: join(dir, "lager-abgleich-avant.png"), fullPage: true }).catch(() => {});
+    await c.page.screenshot({ path: join(dir, "lager-abgleich-avant.png") }).catch(() => {});
 
     R.ok = true;
   } catch (e) {

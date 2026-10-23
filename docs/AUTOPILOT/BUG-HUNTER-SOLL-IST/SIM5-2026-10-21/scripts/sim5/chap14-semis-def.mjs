@@ -137,7 +137,7 @@ async function main() {
     }
 
     const dir = dossierPreuve("chap14-semis-def");
-    await c.page.screenshot({ path: join(dir, "woche-apres-semis-avant-reload.png"), fullPage: true }).catch(() => {});
+    await c.page.screenshot({ path: join(dir, "woche-apres-semis-avant-reload.png") }).catch(() => {});
 
     // Relecture après RECHARGEMENT COMPLET (persistance réelle), règle de la campagne.
     await c.page.waitForTimeout(1500);
@@ -154,7 +154,7 @@ async function main() {
       const textes = await bloc.locator('[data-anker="mat.position"]').allInnerTexts().catch(() => []);
       R.verif_apres_reload.push({ baustelle: nom, positions: n, lignes: textes.map((t) => t.replace(/\s+/g, " ").trim()) });
     }
-    await c.page.screenshot({ path: join(dir, "woche-apres-reload.png"), fullPage: true }).catch(() => {});
+    await c.page.screenshot({ path: join(dir, "woche-apres-reload.png") }).catch(() => {});
 
     // ============================================================
     // Lager-Abgleich (clause 555) — la ligne GMSR doit porter D et E,
@@ -163,7 +163,7 @@ async function main() {
     await c.page.locator('[data-anker="mat-volet-abgleich"]').click();
     await c.page.waitForTimeout(1200);
     const dirAb = dossierPreuve("chap14-lager-abgleich-def");
-    await c.page.screenshot({ path: join(dirAb, "vue-ensemble.png"), fullPage: true }).catch(() => {});
+    await c.page.screenshot({ path: join(dirAb, "vue-ensemble.png") }).catch(() => {});
 
     const ligneGmsr = c.page.locator('[data-anker="mat.abgleich.zeile"]', { hasText: "GMSR" }).first();
     R.abgleich_gmsr = { trouvee: await ligneGmsr.count() };

@@ -111,7 +111,7 @@ async function main() {
     // Lager-Abgleich, relecture immédiate des 3 sections.
     await c.page.locator('[data-anker="mat-volet-abgleich"]').click();
     await c.page.waitForTimeout(1200);
-    await c.page.screenshot({ path: join(dir, "abgleich-vue-ensemble.png"), fullPage: true }).catch(() => {});
+    await c.page.screenshot({ path: join(dir, "abgleich-vue-ensemble.png") }).catch(() => {});
 
     R.lignes_candidates = {};
     for (const nom of ["FA Normal", "FA Magnet", "FA Weiche"]) {

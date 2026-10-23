@@ -35,7 +35,7 @@ async function main() {
     await c.page.locator('[data-anker="mat-volet-abgleich"]').click();
     await c.page.waitForTimeout(1500);
     const dir = dossierPreuve("_diag-gmsr-abgleich-recheck");
-    await c.page.screenshot({ path: join(dir, "abgleich-vue-ensemble.png"), fullPage: true }).catch(() => {});
+    await c.page.screenshot({ path: join(dir, "abgleich-vue-ensemble.png") }).catch(() => {});
     const ligneGmsr = c.page.locator('[data-anker="mat.abgleich.zeile"]', { hasText: "GMSR" }).first();
     R.gmsr_trouvee = await ligneGmsr.count();
     if (R.gmsr_trouvee) {

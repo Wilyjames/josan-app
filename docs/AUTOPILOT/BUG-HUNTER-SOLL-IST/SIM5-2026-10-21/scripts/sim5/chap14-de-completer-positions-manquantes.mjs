@@ -126,7 +126,7 @@ async function main() {
     // Lager-Abgleich, relecture GMSR (doit maintenant porter D ET E).
     await c.page.locator('[data-anker="mat-volet-abgleich"]').click();
     await c.page.waitForTimeout(1200);
-    await c.page.screenshot({ path: join(dir, "abgleich-vue-ensemble.png"), fullPage: true }).catch(() => {});
+    await c.page.screenshot({ path: join(dir, "abgleich-vue-ensemble.png") }).catch(() => {});
     const ligneGmsr = c.page.locator('[data-anker="mat.abgleich.zeile"]', { hasText: "GMSR" }).first();
     R.abgleich_gmsr = { trouvee: await ligneGmsr.count() };
     if (await ligneGmsr.count()) {
