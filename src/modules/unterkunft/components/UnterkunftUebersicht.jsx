@@ -9,7 +9,7 @@
 //  ils se remplacent, ne s'empilent jamais (règle 19).
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { SucheAufgabenTafel } from "./UnterkunftSucheAufgaben.jsx";
 // 04.09.2026 (formatage) — `prozent` existait et cet écran ne l'appelait pas :
 // il écrivait « 7.14 % genutzt », un point là où toute la maison met une
 // virgule. `C` remplace les six couleurs posées en dur dans le JSX (dont un
@@ -129,7 +129,7 @@ function klickbar(oeffnen) {
   };
 }
 
-export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = [],
+export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = [], sucheAufgaben = [],
   vertraege = [], zahlungen = [], regeln = {}, baustellen = [], geladen = false,
   // C-10 — la porte. L'écran ne sait pas naviguer : il rend la ligne
   // ouvrable et laisse le cockpit (UnterkunftBereich) décider où ça mène.
@@ -792,7 +792,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
               </div>))}
           </div>
         </section>}
-
+      <SucheAufgabenTafel aufgaben={sucheAufgaben} />{/* A15 ② — les taches viennent en PROPS : cet ecran est pur, le cockpit lit */}
       {/* 05.09.2026, langue de design §7 — L'ETAT VIDE A UNE FORME. Un parc
           sans maison rendait une page blanche avec une phrase grise au milieu.
           `.empty` (bord tirete, icone, texte centre) dit « il n'y a rien

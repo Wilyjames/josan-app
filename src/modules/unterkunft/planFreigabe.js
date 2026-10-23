@@ -114,13 +114,27 @@ export function sucheAufgabe(eintrag, { tt = (x) => x } = {}) {
   if (!ref) return null;
   const wer = clean(e.mitarbeiterName) || clean(e.mitarbeiterId);
   const naechte = naechteDesDossiers(e);
+  // 23.10.2026 · A15 ② — LE TEXTE EST DECOUPE, IL N'EST PAS RECALCULE.
+  // L'ecran du manager a besoin des morceaux separement : le NOM en tete de
+  // ligne (sans quoi toutes ses taches portent le meme libelle en gras,
+  // « Unterkunft suchen », et la seule chose qui les distingue — qui — passe
+  // en petit), le LIEU et la PERIODE en detail, les NUITS dans leur colonne.
+  // Mon premier panneau rendait `wer` PUIS `text` en entier : le nom sortait
+  // deux fois et les nuits trois. Le decoupage se fait donc ICI, une seule
+  // fois, et `text` se RECOMPOSE a partir des morceaux — au caractere pres ce
+  // qu'il valait hier, pour les lecteurs qui l'affichent tel quel (cloche de
+  // notification). Une seule autorite de mot pour un seul fait ; aucun second
+  // vocabulaire dans la vue.
+  const ort = `${clean(e.baustelle)} · ${zeitraum(e)}`;
+  const naechteWort = naechte == null ? "" : ` · ${naechte} ${tt("Nächte")}`;
   return {
     id: ukSucheId(ref), ref,
     an: "dispo:" + UK_SUCHE_LESER[0],
     typ: UK_SUCHE_TYP, prioritaet: "warnung",
     titel: tt("Unterkunft suchen"),
-    text: `${wer} · ${clean(e.baustelle)} · ${zeitraum(e)}`
-      + (naechte == null ? "" : ` · ${naechte} ${tt("Nächte")}`),
+    text: `${wer} · ${ort}${naechteWort}`,
+    wer,
+    ort,
     naechte,
     ziel: { view: "unterkunft" },
   };

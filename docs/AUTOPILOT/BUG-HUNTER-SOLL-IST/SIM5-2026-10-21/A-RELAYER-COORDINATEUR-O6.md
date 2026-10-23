@@ -684,3 +684,60 @@ fermée au QM, et la lui ouvrir pour un seul champ lui donnerait la file entièr
 `src/modules/audit/` n'est dans aucun de mes cinq modules ; le *repository* m'a
 été confié, l'**écran** ne m'a jamais été assigné. Qu'on me le donne et je le
 construis — rouge d'abord, avec la preuve d'écran que Wilfrid nomme.
+
+---
+
+## 23.10.2026, 05 h 20 — A15 ②, LA TÂCHE DU MANAGER EST À L'ÉCRAN
+
+**Ordre servi** : Wilfrid, 23.10 à 04 h 43 (`38267cb2f`, **ses mots** — le texte
+le dit de lui-même), point **(1)**.
+
+**Ce que la mesure a trouvé avant toute écriture.** `planFreigabe.js` portait
+**déjà** les trois faits d'A15, avec son banc. Mais **aucun fichier de production
+ne les appelait** : seul le banc les importait. Des faits sans écran — la forme
+exacte que j'avais nommée pour la porte Nachfassen du QM. Le défaut n'était pas
+dans le calcul, il était dans l'absence d'écran.
+
+**Rendu** (`evidence/A15-TACHE-MANAGER/fix/`, note `fix/A15-TACHE-MANAGER.md`) :
+
+* panneau **pur** `SucheAufgabenTafel` dans un fichier **neuf** ;
+* monté dans `UnterkunftUebersicht.jsx` — **cité 25 fois, la plus haute l.794** —
+  **sans décaler une seule ligne** (`3 3`, 806 lignes avant comme après, l.794
+  intacte à l'octet) ;
+* la **lecture** et la composition au cockpit `UnterkunftBereich.jsx` — **cité 15
+  fois** — également **neutre en lignes** (`3 3`, 362 avant comme après) ;
+* **6/6** ; module **85 fichiers / 1 137 clauses / 0 rouge** ; **9 bancs hors
+  module / 147 clauses / 0 rouge**.
+
+### JE ME SUIS TROMPÉ EN CHEMIN, DEUX FOIS, ET C'EST LA MESURE QUI L'A DIT
+
+1. **Un enfant lecteur greffé dans un écran pur : 17 clauses existantes rouges**,
+   dans **trois fichiers que je n'ai pas écrits** (« No QueryClient set »). Mon
+   premier panneau faisait la lecture lui-même, par `useQuery`. Or cet écran est
+   **pur** : il prend tout en props, et c'est le **cockpit** qui lit — ce que
+   `anker.js:7` énonce noir sur blanc, et ses bancs le rendent donc **sans
+   fournisseur**. La lecture est remontée à l'étage qui lit. **La clause ⑥ rend
+   ce retour impossible sans bruit** : elle rend l'écran nu et exige qu'il ne
+   jette pas. *Leçon : avant de greffer un enfant dans un écran, mesurer QUI LIT
+   dans ce module.*
+2. **Ma clause ① ne prouvait rien, et c'est la sonde qui l'a dit.** Elle
+   cherchait le *mot* « UnterkunftSucheAufgaben » dans l'écran — que la ligne
+   d'import porte. Retirer le **montage** la laissait verte. Un import sans
+   montage, c'est le défaut même qu'on corrige. Import et montage se jugent
+   désormais **séparément**.
+
+Et deux corrections de mesure : le nom sortait **deux** fois et les nuits
+**trois** (`sucheAufgabe` découpe maintenant une fois et **recompose** `text` au
+caractère près pour la cloche) ; ma clause disait **sept** nuits, il y en a
+**six** du 02 au 08 novembre — la maison compte les **nuits**, pas les jours.
+
+### CE QUI N'EST PAS À MOI : NOMMÉ, PAS TOUCHÉ (ROUTAGE.jsonl, 137 lignes)
+
+| écart | à qui | ce qui est déjà prêt |
+| --- | --- | --- |
+| `A15-WOCHENPLAN-KASTEN-01` | **coordination principale** (`einsatzsteuerung`, où elle fait la Doppelbelegung) | `sucheOffen`, `gewaehlteUnterkunft`, `naechteDesDossiers` — pures, avec banc |
+| `A15-SALARIE-FREIGEGEBEN-01` | **O1** (`App.jsx`, interdit d'écriture pour moi) | **`freigabeHinweis`**, déjà écrit et mesuré : un appel, un rendu |
+| `A15-I18N-CINQ-LANGUES-01` | **O1** | quatre mots neufs par `tt()` ; l'allemand s'affiche en attendant — **mot non traduit, pas rouge masqué** |
+
+**Ensuite, pour moi** : MONATSSPERRE étendues, porte **`freigeben`/Auszug**
+(l.687), une porte par commit, rouge d'abord.
