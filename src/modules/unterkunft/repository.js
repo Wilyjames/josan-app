@@ -13,7 +13,7 @@ import { isoDay, heuteIso, monthKey, revDate } from "../../lib/dates.js";
 // F2 (update 13, Wortlaut 219) : la règle de validité et le mois touché par
 // une décision d'Unterkunft vivent dans la logique pure, jamais dans la porte.
 import { entscheidungFehler, entscheidungMonat, parameterMitStandard, bestaetigerPruefen,
-  FAHRT_REGELN, UNTERKUNFT_SCHRITTE, schrittFehler, kandidatFehler, SCHRITT_TEXT,
+  FAHRT_REGELN, UNTERKUNFT_SCHRITTE, schrittFehler, kandidatFehler, SCHRITT_TEXT, schrittVon,
   KANDIDAT_VERKNUEPFUNGEN, AUSWAHL_GRUENDE } from "./entscheidung.js";
 import { TANK_PRUEFUNG_FELDER } from "./tankgeld.js";
 // CONCEPT §8 : les deux valeurs que la mobilite peut prendre, d une seule source.
@@ -40,7 +40,7 @@ import { darfSchreiben, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT } from "../.
 // ENTSCHEIDUNGEN-OHNE-RUECKWEG (§« LE MOIS CLOS ») a compté « unterkunft »
 // parmi les domaines qui écrivent sur un mois payé sans le savoir. Une
 // Zahlung de loyer d'un mois CLOS ne se retire plus en silence.
-import { abschlussRepository } from "../abschluss/repository.js";
+import { abschlussRepository } from "../abschluss/repository.js"; import { tagSetzenMonate } from "./monatsTore.js";
 
 export const UNTERKUNFT_KEY = "state:unterkunft";
 export const UNTERKUNFT_QK = ["unterkunft"];
@@ -522,7 +522,7 @@ const _roh = {
   async tagSetzen({ maId = null, name = "", datum, unterkunftId = null }, akteur) {
     if (!datum) throw new Error("Datum ist Pflicht.");
     const wer = (b) => (maId && b.maId === maId) || (name && gleicherName(b.name, name));
-    const alt = await _roh.liste();
+    const alt = await _roh.liste(); for (const m of tagSetzenMonate({ liste: alt, maId, name, datum, unterkunftId })) await monatSperrePruefen(m, "Tag im Plan setzen"); // SIM5 O6 : la colonne deplace des NUITS — le meme verrou que belegen (l.460), bornes changees comme chez belegungPatchen
     const aktionen = [];
     // n°359 (Wortlaut 168) : ce geste est la SEULE autre porte qui fasse
     // disparaître une occupation — on note lesquelles partent entières
@@ -1996,8 +1996,8 @@ const _entscheidungen = {
       // Wortlaut 271 ⑤ : la PRÉVISION du moment du choix, gardée telle
       // quelle pour être comparée au réel après le séjour.
       prognose: prognoseSauber(daten.prognose),
-      schritt: clean(daten.wahl) === "unterkunft"
-        ? (UNTERKUNFT_SCHRITTE.includes(clean(daten.schritt)) ? clean(daten.schritt) : "gewaehlt") : null,
+      // A15 : UNE SEULE AUTORITE pour ce defaut — `schrittVon` (entscheidung.js),
+      schritt: clean(daten.wahl) === "unterkunft" ? schrittVon(daten) : null,  // que `entscheidungFehler` lit aussi.
       schritte: [],
       zurueckgenommen: false,
       ts: jetztIso,

@@ -5,8 +5,8 @@
   "branche": "sim5/integration-batch-c",
   "base": "origin/sim5/integration",
   "tete_de_la_base_au_depart": "6272b236a",
-  "ecrit_le": "2026-10-22T14:25:00+02:00",
-  "statut": "LOT C POUSSE — O7 fondue, O8 deja presente dans la base (rien a fondre), O6 NON INCLUSE (aucune nouvelle tete apres deux tentatives espacees de travail reel)",
+  "ecrit_le": "2026-10-22T14:47:00+02:00",
+  "statut": "LOT C COMPLET — O7 fondue, O8 deja presente dans la base (rien a fondre), O6 FONDUE a 14h37 apres veille (sa nouvelle tete eba2a0e28 est arrivee a 14h35). Les trois lots du lot C sont dans sim5/integration-batch-c.",
 
   "verification_prealable": {
     "o5_deja_dans_sim5_integration": "confirme avant tout geste — commit 6272b236a (10h54), aucune fusion tentee",
@@ -32,20 +32,49 @@
     {
       "lot": "O6",
       "branche": "origin/sim5/korrektur-o6",
-      "resultat": "NON FONDUE — tete toujours f0ef3dc77ee591fd6bf6f6cdf7be9b4df0d6ef9c (le merge sans correctif deja connu), inchangee apres DEUX fetchs espaces de travail reel sur ce lot (tests voisins relances entre les deux tentatives, pas une boucle d attente passive)",
-      "consequence": "le lot C est pousse SANS O6, comme la consigne l autorise. La coordination fondra O6 separement des qu une nouvelle tete apparaitra sur sim5/korrektur-o6 (ABW-FUHRPARK-02)."
+      "resultat": "FONDUE — merge commit 2ead38587. Premiere passe : tete figee a f0ef3dc77 apres deux fetchs espaces de travail reel, lot C pousse sans elle. Veille posee ensuite (sondage git ls-remote, aucun ref local touche) : nouvelle tete eba2a0e28 apparue le 22.10 a 14h35 UTC+2, fondue dans la minute.",
+      "correctif_apporte": "ABW-FUHRPARK-02 (commit 0c0729ded) — le fond d un volet ne ferme que si le geste y a COMMENCE et FINI. Cause lue et non devinee (FahrzeugProtokollSheet.jsx:89-90) : le canevas de signature depasse la fenetre visible du volet qui defile (828 px vus pour 1121 px), un trace centre a son mousedown sur .modal-bg et son mouseup sur le canevas, et le click qui en sort est dispatche sur leur ANCETRE COMMUN — .modal-bg lui-meme, que le stopPropagation du volet ne voit jamais passer. L idiome courant (target === currentTarget) NE corrige pas ce geste et la clause 9 du banc garde contre un retour a cet idiome seul.",
+      "perimetre_touche": "src/modules/fuhrpark/components/ : FahrzeugProtokollSheet.jsx, FuhrparkBereich.jsx ; src/modules/material/components/ : MaterialAktionSheet.jsx, MaterialMaBereich.jsx, MaterialScan.jsx ; src/i18n.js (cinq traductions de la phrase .fp-form-fehler). src/styles.js NON touche (route vers O8), src/legacy/App.jsx NON touche (douze fonds de volet routes vers O1).",
+      "conflits": "TROIS, tous resolus par UNION, aucune ligne d autrui retouchee — detail dans la rubrique conflits_resolus"
+    }
+  ],
+
+  "conflits_resolus": [
+    {
+      "fichier": "src/i18n.js",
+      "regle": "UNION des blocs ajoutes, comme la consigne le prescrit",
+      "les_deux_cotes": "HEAD portait le bloc X16-LANG d O4 (les deux mots du centre et de la documentation) ; O6 ajoute son bloc ABW-FUHRPARK-02 (const L06_FOND_OFFEN et ses cinq traductions fr/en/tr/pl/ro). Les deux sont POSES EN FIN DE nachtraege(), chacun ses propres clefs, AUCUNE clef d autrui retouchee — la lecture des deux blocs le confirme ligne a ligne.",
+      "resolution": "les deux blocs conserves dans l ordre HEAD puis O6, les trois marqueurs retires, rien d autre touche",
+      "verifie_par": "0 marqueur restant ; import('./src/i18n.js') OK ; les cinq gardes du dictionnaire (i18n.coverage, i18n.doublons, i18n.logik, i18n.material-antraege, i18n-tardif) 5 fichiers / 38 tests VERTS — dont le banc des DOUBLONS, qui est precisement celui qui attraperait une union fautive"
+    },
+    {
+      "fichier": "docs/.../BLANCS.jsonl",
+      "regle": "journal — UNION ligne a ligne",
+      "resolution": "les 13 entrees de HEAD conservees, l entree BLANC-S1-chap3-006 d O6 ajoutee ; 47 lignes au total",
+      "verifie_par": "47 lignes, 47 JSON valides, 0 invalide"
+    },
+    {
+      "fichier": "docs/.../ROUTAGE.jsonl",
+      "regle": "journal — UNION ligne a ligne",
+      "resolution": "les 16 routages de HEAD conserves, les 4 routages ABW-FUHRPARK-02 d O6 ajoutes (vers O1, O4, O8) ; 46 lignes au total",
+      "verifie_par": "46 lignes, 46 JSON valides, 0 invalide ; les 4 routages ABW-FUHRPARK-02 presents"
     }
   ],
 
   "tests_cibles": {
     "modules_o7_perimetre_direct": "src/modules/{koordination,todo,notifications,smart,anschlaege}/__tests__ + src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx -- 115 fichiers, 1689 tests, TOUS VERTS",
-    "voisins_verifies_en_plus": "chat (21 fichiers/257 tests), verlauf+assistent+ketten+erfahrung (23 fichiers/305 tests) -- TOUS VERTS, aucun vert perdu"
+    "voisins_o7_verifies_en_plus": "chat (21 fichiers/257 tests), verlauf+assistent+ketten+erfahrung (23 fichiers/305 tests) -- TOUS VERTS, aucun vert perdu",
+    "modules_o6_perimetre_direct": "fuhrpark + material (137 fichiers / 1731 tests, le banc sim5-abw-fuhrpark-02-der-hintergrund-der-das-protokoll-schloss.test.jsx inclus) puis kraftstoff + unterkunft + fahrgemeinschaft (173 fichiers / 2208 tests) -- TOUS VERTS",
+    "gardes_i18n_apres_l_union": "5 fichiers / 38 tests VERTS",
+    "gardes_lauf4_des_citations": "code-anker-register + ecran-ankren-code + banc-ankertabelle (22 verts, 1 saut PREEXISTANT — describe.skipIf de banc-ankertabelle.test.js:68, commit ab068ab8d, bien avant ce lot) et heritage.test.js 12/12 VERTS : aucune citation ne s est decalee malgre l union dans i18n.js (les deux blocs sont bien apres src/i18n.js:2869, la derniere ligne que le LAUF 4 cite dans ce fichier)",
+    "total_du_lot_C": "448 fichiers de banc, 5970 tests, 0 rouge"
   },
 
   "gate_sweep": {
     "commande": "npx vitest run src/__tests__/gate-sweep --maxWorkers=1",
-    "resultat": "3 fichiers, 55 tests, TOUS VERTS",
-    "json_regenere_par_l_outil_seul": "src/diagnose/gate-sweep.json — summe: {\"portes\":673,\"gruen\":4206,\"rot\":0,\"ohne\":3197} — aucun fichier modifie par la mesure (etat deja a jour), src/diagnose/*.json jamais edite a la main",
+    "resultat": "3 fichiers, 55 tests, TOUS VERTS — joue DEUX fois : apres la fusion d O7, puis apres la fusion d O6",
+    "json_regenere_par_l_outil_seul": "src/diagnose/gate-sweep.json — summe: {\"portes\":673,\"gruen\":4206,\"rot\":0,\"ohne\":3197}, IDENTIQUE avant et apres les deux fusions — aucun fichier modifie par la mesure, src/diagnose/*.json jamais edite a la main",
+    "pourquoi_aucune_porte_ne_bouge": "les deux lots ne sortent d aucun repository : O7 corrige des hooks.js (les APPELANTS des portes) et O6 des components .jsx. Un Gate Sweep inchange est donc le resultat attendu, pas une mesure qui n a rien vu.",
     "note_incident": "une commande `node scripts/v10/gardes/gate-sweep.mjs --help` a ete lancee par erreur (interdit par les consignes) ; le script ne reconnait pas --help et a execute son mode par defaut (le compte global), sans ecrire aucun fichier (git status reste propre avant/apres) — aucune consequence, mais a noter pour la coordination."
   },
 
@@ -55,12 +84,14 @@
     "aucune dependance ajoutee",
     "aucun compte staging, aucun navigateur, aucun deploiement, jamais la production, jamais le coffre",
     "aucun merge force, aucune fusion vide creee pour O5/O8 (verifie par git log et git merge-base --is-ancestor avant toute tentative)",
-    "src/i18n.js : aucun conflit rencontre dans ce lot, donc pas d union a faire"
+    "src/i18n.js resolu par UNION seule : aucune clef d autrui retouchee, aucune supprimee — le banc des doublons le garde",
+    "aucun correctif ecrit par l integrateur : les trois conflits etaient des unions, aucun rouge n est apparu, donc rien a corriger a la cause",
+    "src/styles.js jamais ouvert (O6 a route ses deux causes de feuille vers O8) ; src/legacy/App.jsx jamais ouvert (O6 a route ses douze fonds de volet vers O1)"
   ],
 
   "blancs": [],
 
-  "prochaine_action_exacte": "pour la coordination : fondre O6 (ABW-FUHRPARK-02) separement sur sim5/integration (ou sur cette branche sim5/integration-batch-c) des qu une nouvelle tete apparait sur sim5/korrektur-o6, actuellement figee a f0ef3dc77",
+  "prochaine_action_exacte": "RIEN de mon cote — le lot C est complet et pousse. Pour la coordination : (1) sim5/integration-batch-c est prete a fondre dans sim5/integration, elle contient O7 + O6 par-dessus la base qui portait deja O5 et O8 ; (2) les 4 routages ABW-FUHRPARK-02 d O6 attendent leurs lignes — 12 fonds de volet de App.jsx et 5 composants partages vers O1, 4 ecrans datencenter vers O4, 2 regles de feuille vers O8 ; (3) ABW-FUHRPARK-02 n a pas ete relu A L ECRAN, et ce lot ne le pretend pas : la fermeture appartient a une ligne de mesure, sur le trace d une signature dans le volet Rueckgabe d un vehicule.",
 
   "ou_je_pousse": "sim5/integration-batch-c uniquement"
 }

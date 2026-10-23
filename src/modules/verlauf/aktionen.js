@@ -241,6 +241,10 @@ export const AKTION_LABEL = {
   ausgangsdokument_archiviert: "Leistungsnachweis archiviert",
   ausgestiegen: "Aus der Fahrgemeinschaft ausgestiegen",
   azk_korrektur: "Arbeitszeitkonto korrigiert",
+  // 22.10.2026, ordre de Wilfrid (23 h) : la LIGNE de correction manuelle du
+  // Lohnmanager a ses deux codes — poser et reprendre se lisent sous leur nom.
+  azk_korrektur_gesetzt: "AZK-Korrektur gebucht",
+  azk_korrektur_zurueckgenommen: "AZK-Korrektur zurückgenommen",
   backup_wiederhergestellt: "Sicherung wiederhergestellt",
   backup_wiederherstellung_abgebrochen: "Wiederherstellung abgebrochen",
   // 25.09.2026 — LE FILET QUI N A PAS PU ETRE POSE. Une restauration ecrit
@@ -312,6 +316,20 @@ export const AKTION_LABEL = {
   buero_monat_geprueft: "Büromonat geprüft",
   buero_monat_geschlossen: "Büromonat geschlossen",
   checkin_gebucht: "Check-in gebucht",
+  // 22.10.2026 · A14 — le code que `aktenRepository.punktGeprueft` emet. Sans
+  // libelle il retombait sur le repli brut (« checkliste punkt geprueft »),
+  // donc hors de tt() : l'ecran qui prouve QUI a vise QUOI aurait dit le quoi
+  // en allemand bricole, et c'est le defaut K-1676 lui-meme.
+  //
+  // 23.10.2026 — LIBELLE CORRIGE SUR UNE MESURE D'O1 (70a5825ee). J'avais
+  // ecrit « Checkliste: Punkt abgezeichnet ». Or la porte n'emet qu'UN code
+  // pour les deux sens : le sens vit dans `details.geprueft`, pas dans le
+  // code. Le libelle MENTAIT donc sur un decochage — le Verlauf aurait dit
+  // « abgezeichnet » la ou quelqu'un venait de REPRENDRE son visa, et c'est
+  // exactement le contraire du fait. Il est maintenant vrai dans les deux
+  // sens. Aucun second code n'a ete cree : un code par sens changerait ce que
+  // la porte ecrit, et cela ne se fait pas en silence.
+  checkliste_punkt_geprueft: "Checkliste: Abzeichnung geändert",
   datei_geloescht: "Datei gelöscht",
   demo_global_an: "Demo-Modus eingeschaltet",
   demo_global_aus: "Demo-Modus ausgeschaltet",
@@ -342,7 +360,7 @@ export const AKTION_LABEL = {
   // 30.09.2026 · Wortlaut 270 ④ — la QM-Freigabe d'un modèle, et son retrait
   // motivé (modules/projekte/qmFreigabe.js).
   qm_freigabe_erteilt: "QM-Freigabe einer Vorlage erteilt",
-  qm_freigabe_zurueckgezogen: "QM-Freigabe einer Vorlage zurückgezogen",
+  qm_freigabe_zurueckgezogen: "QM-Freigabe einer Vorlage zurückgezogen", qm_nachgefasst: "QM hat nachgefasst", // SIM5 O6 : mon code (audit/nachfassenRepository.js:117) manquait a la table (k1676 ②). J y avais aussi mis aus_schicht_behalten, que la clause nomme avec le mien — le train 3 le porte maintenant en l.1294, mieux dit que moi (« Beim Austritt in der Schicht behalten ») : je RETIRE le mien plutot que de laisser deux autorites pour un mot.
   // 08.10.2026 · clause 396 — L'AUDIT-MAPPE (data/repositories/auditMappe.js) :
   // ouvrir, tirer le périmètre, constater à la main, saisir la Gleissicherung.
   auditmappe_angelegt: "Audit-Mappe angelegt",
@@ -608,6 +626,10 @@ export const AKTION_LABEL = {
   lohn_konfig_geaendert: "Lohn-Einstellungen geändert",
   lohn_monat_geschlossen: "Lohnmonat geschlossen",
   lohn_monat_wieder_geoeffnet: "Lohnmonat wieder geöffnet",
+  // 22.10.2026, ordre de Wilfrid (plancher 8 h) : le Sonderfall du mois a ses
+  // deux codes — poser et lever se lisent sous leur nom (sonderfall.js).
+  lohn_sonderfall_gesetzt: "Lohn-Sonderfall gesetzt",
+  lohn_sonderfall_aufgehoben: "Lohn-Sonderfall aufgehoben",
   lohnabzug_abgelehnt: "Lohnabzug abgelehnt",
   lohnabzug_bestaetigt: "Lohnabzug bestätigt",
   lohnabzug_vorgeschlagen: "Lohnabzug vorgeschlagen",
@@ -1267,6 +1289,21 @@ export const AKTION_LABEL = {
   aenderung_uebertragen_zurueck: "Übertragung zurückgenommen",
   schichten_angelegt: "Schichten der Baustelle angelegt",
   sollbesetzung_gesetzt: "Sollbesetzung festgelegt",
+  // 23.10.2026 · O1 — DEUX CODES QUE LE DEPOT EMETTAIT SANS LIBELLE, et le
+  // journal les montrait donc en code nu (banc k1676 clause ②, rouge du
+  // train 3). Ils ne sont PAS a leur place alphabetique : `aus_schicht_behalten`
+  // irait pres de `aus_schicht_entfernt` (l.147), mais ce fichier est cite par
+  // ligne (`aktionen.js:585`, banc n210) et inserer avant cette ligne la
+  // perimerait. On ajoute donc en fin de table — REMPLACER JAMAIS INSERER.
+  //
+  // `aus_schicht_behalten` (App.jsx:22358) : a la SORTIE d un salarie, une
+  // Schicht planifiee qui tombe dans un mois CLOS ne peut pas etre retiree —
+  // elle est donc gardee, et `vorher`/`nachher` portent le meme nom. Le motif
+  // du mois clos est deja dans `grund` : le libelle ne le repete pas.
+  aus_schicht_behalten: "Beim Austritt in der Schicht behalten",
+  // `plan_halb_gespeichert` (App.jsx:22534) : l ecriture du plan n a passe
+  // QU EN PARTIE, et chaque Hinweis dit lequel. Le detail est dans `grund`.
+  plan_halb_gespeichert: "Plan nur teilweise gespeichert",
 };
 
 /** 03.09.2026 (14 h) — les clés HISTORIQUES : plus aucun écran ne les émet,

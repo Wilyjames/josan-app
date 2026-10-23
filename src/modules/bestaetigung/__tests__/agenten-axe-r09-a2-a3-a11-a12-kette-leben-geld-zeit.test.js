@@ -256,8 +256,9 @@ describe("R09 · A11 — les minutes que la confirmation ouvre", () => {
     await schichtBestaetigen({ week: w, einsatz: e, name: MA, status: "bestaetigt",
       drole: "mitarbeiter" });
     expect(wochenBilanz(w, await karte(w)).minuten).toBe(450);
-    // La Disposition deplace l'horaire APRES la confirmation.
-    const w2 = woche({ tage: [[1, "Kaiserslautern Hbf", "09:00-17:00", MA, ""]] });
+    // La Disposition deplace la Schicht APRES la confirmation. (22.10, ordre
+    // de Wilfrid : l'horaire seul ne perime plus — la Baustelle, si.)
+    const w2 = woche({ tage: [[1, "Worms Hbf", "07:00-15:00", MA, ""]] });
     const map2 = await karte(w2);
     expect(map2.get(weekEinsaetze(w2)[0].id).st).toBe("geaendert");
     // …et les minutes ne comptent plus : le vert vaut a la VERSION confirmee.

@@ -189,7 +189,7 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       //  droite — la regle de la maison depuis le 04.09 : une MESURE, pas un
       //  arbitrage. La clause ci-dessous le verifie d elle-meme.
       // ------------------------------------------------------------
-      antraege: ["antr"],
+      antraege: ["antr"], nachfassen: ["antr", "abwesenheiten", "fuel"],  // 22.10.2026, §0 bis l.280 (Wilfrid, 21 h 05) : « il dois ... pointer cela pour que ca soit rapidemnt fait ». Le Nachfassen du QM n a PAS d ecran a lui : il se fait SUR les deux files qu il lit. Sa liste n est pas la mesure du 04.09 (« exactement ceux qui ouvrent l ecran » en donnerait dix) : c est un droit NEUF, nomme au QM par Wilfrid, donc la portee la plus petite — la liste de l Audit-Mappe [master, chefin, qm], patron des outils que Wilfrid donne AU QM. J avais d abord mis celle de qm_freigabe (avec le teamleiter) : la borne (83) plus bas l a attrapee, et elle avait raison. Les trois voient bien les trois ecrans. SUR UNE LIGNE EXISTANTE : ce fichier est cite l.153, 267, 521 et 600.
       abwesenheit: ["abwesenheiten"],
       // La cloche et la quittance de lecture ne sont pas des vues : elles
       // vivent sur TOUTES. On nomme ici `msgs`, l ecran ou un profil traite ce
@@ -577,7 +577,7 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // « il doi avoir tout les outils necessaires pour preparer un audit de la
     // DB ». Le domaine garde la Mappe seule (perimetre, constats a la main,
     // Gleissicherung saisie) et aucun effet ; master, chefin, qm.
-    expect(BEREICHE.length).toBe(50);
+    expect(BEREICHE.length).toBe(51);  // 51 depuis « nachfassen » (22.10, §0 bis l.280)
     expect(BEREICHE).toContain("audit_mappe");
     expect(BEREICHE).toContain("nichtkonformitaet_massnahme");
     expect(BEREICHE).toContain("dokument_archivieren");
@@ -671,9 +671,9 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // du jour : « il les recoit et les bearbeiten sous le controle du
     // Qualitätsmanager. »
     // 08.10.2026, clause 396 : cinquante depuis `audit_mappe` (l Audit-Mappe).
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(50);
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(51);  // +« nachfassen »
     // Les deux qui ecrivent PARTOUT sont donc a 50, et ce sont toujours les memes deux.
-    expect(audit.filter((a) => a.schreibt === 50).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    expect(audit.filter((a) => a.schreibt === 51).map((a) => a.profil)).toEqual(["master", "chefin"]);
     // …et personne d autre ne s en approche : le troisieme au classement reste
     // loin derriere,  ne lui ayant valu qu UN domaine de plus.
     // 29.09.2026, update 17 : le Teamleiter passe de vingt-deux a vingt-trois

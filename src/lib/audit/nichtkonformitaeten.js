@@ -437,7 +437,7 @@ function handelnde(von, drole) {
 
 /** Trace : un journal muet ne fait jamais échouer l'acte, mais il se plaint. */
 async function spure(e) {
-  try { await ohneWarten(logEreignis({ domaene: "audit", ...e })); }
+  try { const lauf = logEreignis({ domaene: "audit", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[nichtkonformitaet] Verlauf", err); }
 }
 

@@ -20,7 +20,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { registerRepository } from "../registerRepository.js";
-import { vorschlaegeErzeugen } from "../vorschlagLauf.js";
+import { vorschlaegeErzeugen } from "../vorschlagLauf.js"; import { vorschlagLaufMeldung } from "../meldungen.js";
 import { ZIEL_ART_LABEL, ZEIGER_ROLLE_LABEL } from "../blicke.js";
 import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
 
@@ -72,8 +72,8 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
     setLaeuft("suche");
     try {
       const r = await vorschlaegeErzeugen({ weeks: weeks || [], von: akteur });
-      if (r.aus) toast && toast(tt("Vorschläge sind ausgeschaltet."), "warn");
-      else toast && toast(`${tt("Neue Vorschläge")}: ${r.gesetzt} · ${tt("geprüfte Dokumente")}: ${r.geprueft}`, r.gesetzt ? "ok" : "info");
+      const m = vorschlagLaufMeldung(r);
+      toast && toast(m.text, m.ton);
     } catch (e) {
       toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "warn");
     }

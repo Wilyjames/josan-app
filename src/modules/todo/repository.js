@@ -56,7 +56,7 @@ const LEER = { todos: [], ziele: [], berichte: [] };
  *  ne laisse rien derrière elle n'a pas eu lieu) — sans jamais faire échouer
  *  l'action métier. Même forme que chez koordination. */
 async function spure(e) {
-  try { await ohneWarten(logEreignis({ domaene: "koordination", ...e })); }
+  try { const lauf = logEreignis({ domaene: "koordination", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[todo] Verlauf", err); }
 }
 

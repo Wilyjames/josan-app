@@ -1,0 +1,70 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/__tests__/sim5-istzeiten-uhrzeit-ohne-neubestaetigung.test.js (5 tests | 3 failed) 23ms
+     × deux empreintes qui ne diffèrent que par l'Uhrzeit désignent la MÊME Schicht 11ms
+     × statusFuer : une Schicht confirmée dont l'heure a bougé reste « bestaetigt », pas « geaendert » 4ms
+     × bestaetigungErneutNoetig : l'heure qui change est dite, mais rien n'est à re-signer 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/sim5-istzeiten-uhrzeit-ohne-neubestaetigung.test.js > l'Uhrzeit ne périme plus une confirmation (ordre du 22.10, 15 h 12) > deux empreintes qui ne diffèrent que par l'Uhrzeit désignent la MÊME Schicht
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/__tests__/sim5-istzeiten-uhrzeit-ohne-neubestaetigung.test.js:36:43
+     34|     const neu = fingerprint(schnappschuss(einsatz({ uhrzeit: "22:00-06…
+     35|     expect(alt).not.toBe(neu); // l'empreinte stockée garde l'heure…
+     36|     expect(gleicherFingerprint(alt, neu)).toBe(true); // …la comparais…
+       |                                           ^
+     37|   });
+     38|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/__tests__/sim5-istzeiten-uhrzeit-ohne-neubestaetigung.test.js > l'Uhrzeit ne périme plus une confirmation (ordre du 22.10, 15 h 12) > statusFuer : une Schicht confirmée dont l'heure a bougé reste « bestaetigt », pas « geaendert »
+AssertionError: expected 'geaendert' to be 'bestaetigt' // Object.is equality
+
+Expected: "bestaetigt"
+Received: "geaendert"
+
+ ❯ src/__tests__/sim5-istzeiten-uhrzeit-ohne-neubestaetigung.test.js:44:19
+     42|     const eintrag = { st: "bestaetigt", ts: "2026-10-22T10:00:00Z", v:…
+     43|     const st = statusFuer(einsatz({ uhrzeit: "09:30-17:30" }), MONDAY,…
+     44|     expect(st.st).toBe("bestaetigt");
+       |                   ^
+     45|   });
+     46|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/__tests__/sim5-istzeiten-uhrzeit-ohne-neubestaetigung.test.js > l'Uhrzeit ne périme plus une confirmation (ordre du 22.10, 15 h 12) > bestaetigungErneutNoetig : l'heure qui change est dite, mais rien n'est à re-signer
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/__tests__/sim5-istzeiten-uhrzeit-ohne-neubestaetigung.test.js:50:22
+     48|     const alt = { d: "2026-11-04", u: "07:00-15:00", b: "Mainz Hbf", t…
+     49|     const r = bestaetigungErneutNoetig({ alt, neu: { ...alt, u: "05:00…
+     50|     expect(r.noetig).toBe(false);
+       |                      ^
+     51|     expect(r.unwesentlich).toContain("Uhrzeit");
+     52|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+   Start at  15:39:11
+   Duration  4.33s (transform 3.69s, setup 3.41s, import 717ms, tests 23ms, environment 0ms)
+

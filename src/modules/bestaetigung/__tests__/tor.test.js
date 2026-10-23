@@ -100,10 +100,12 @@ describe("La porte : sans confirmation, rien ne remonte", () => {
   it("confirmée PUIS déplacée : la règle verte reprend la main — à re-confirmer", () => {
     const w = mkWeek(MONTAG_NEU, "10.08-16.08");
     const conf2 = conf2Fuer(w, ohneTor(w));
-    w.blocks[0].days[0].uhrzeit = "12:00-20:00"; // l'Einsatzleiter déplace la garde
+    // 22.10, ordre de Wilfrid (15 h 12) : l'Uhrzeit ne périme plus une
+    // confirmation — la garde se déplace donc ici par sa Baustelle.
+    w.blocks[0].titles[0] = "Worms Hbf"; // l'Einsatzleiter déplace la garde
     setBestaetigungsTor({ conf: {}, conf2 });
     expect(weekEinsaetze(w)[0].wirk.zaehlt,
-      "un oui donné pour 07:00 ne vaut pas pour 12:00").toBe(false);
+      "un oui donné pour KL ne vaut pas pour Worms").toBe(false);
   });
 
   // Test final 09.08 · S-005. Le banc du dessus passait `conf: {}` — sans la
@@ -118,7 +120,8 @@ describe("La porte : sans confirmation, rien ne remonte", () => {
     const conf2 = conf2Fuer(w, e0);
     // le v1 arrive APRÈS la décision qu'il projette — c'est le cas normal
     const conf = { [wKey(w.tag, e0.name)]: "2026-08-05T08:00:00.500Z|app" };
-    w.blocks[0].days[0].uhrzeit = "12:00-20:00";
+    // 22.10 : l'Uhrzeit ne périme plus (ordre de Wilfrid) — la Baustelle, si.
+    w.blocks[0].titles[0] = "Worms Hbf";
     setBestaetigungsTor({ conf, conf2 });
     const e = weekEinsaetze(w)[0];
     expect(e.wirk.zaehlt, "la porte ne doit pas laisser passer une Schicht déplacée").toBe(false);

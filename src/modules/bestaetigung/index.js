@@ -10,5 +10,9 @@ export { bestaetigungRepository, rueckRepository, bestaetigungBackend, seedeDemo
 export { farbeFuer, wochenStatus, wochenBilanz, sKey, wKey, schnappschuss, alleSchichtenVon, selbstAntwortErlaubt,
   // n°201 : la Noten-Übersicht lit le SILENCE de la semaine (offen/pendeln)
   // pour calculer le taux de réponse — le refus motivé n'en est pas.
-  offeneVon } from "./logic.js";
+  offeneVon,
+  // A16 (22.10.2026) : le juge unique du compte des confirmations. Trois
+  // ecrans le demandaient ; aucun ne pouvait le lire. Il vit a cote de
+  // `zaehlende`, et STAND_WORT porte les mots de ses cinq etats.
+  zaehlungVon, unbestaetigteVon, bestaetigteVon, standProPerson, STAND_WORT, FARBE } from "./logic.js";
 export { ablehnungGrundFehler, bestaetigungErneutNoetig, relanceStufe } from "./versionierung.js";

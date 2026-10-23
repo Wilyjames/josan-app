@@ -120,9 +120,20 @@ describe("A1 · les droits du lieu", () => {
     // La reparation attendait que la matrice sache EXPRIMER la regle : le
     // domaine `dateien` existe (banc ci-dessus), et le garde le lit. Le mode
     // d'affichage reste — les deux conditions sont vraies ensemble.
-    expect(POSTFACH_SRC).toContain('const kannSchreiben = typeof updateWeek === "function" && darfSchreiben("dateien", drole);');
-    expect(POSTFACH_SRC, "l'ecran lit la matrice, une seule fois, au garde")
-      .toMatch(/darfSchreiben\("dateien", drole\)/);
+    // 22.10.2026 (SIM5, X05) — LA LOI DE CETTE CLAUSE NE BOUGE PAS D'UN MOT :
+    // le garde est un DROIT, et le mode d'affichage reste — les deux
+    // conditions vraies ENSEMBLE. Ce qui change est le droit QU'ON LIT.
+    // `darfSchreiben("dateien", drole)` n'avait pas son troisieme argument :
+    // il retombait sur la matrice FIGEE quand la porte lit la surcharge
+    // VIVANTE, si bien qu'un droit retire dans les Stammdaten laissait l'ecran
+    // offrir le retrait. L'ecran demande desormais LA GARDE que la porte
+    // pousse (`useSchreibWache`), qui lit la surcharge elle-meme. La clause
+    // cite donc la LOI et non plus un litteral : la conjonction est
+    // obligatoire (`&& !…`), et le droit lu doit etre la garde du domaine.
+    expect(POSTFACH_SRC, "le mode d'affichage ET un droit, ensemble")
+      .toMatch(/const kannSchreiben = typeof updateWeek === "function" && !\w+;/);
+    expect(POSTFACH_SRC, "…et le droit lu est la garde du domaine « dateien »")
+      .toMatch(/const \w+ = useSchreibWache\("dateien", *"\w+"\)/);
     // ET L'ECRAN DIT SON PROFIL AU MAGASIN : la frontiere ecran/reseau est
     // prouvee des DEUX cotes (le refus du repository a son propre banc).
     expect(POSTFACH_SRC).toContain('}, drole);');

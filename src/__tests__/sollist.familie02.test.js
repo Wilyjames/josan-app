@@ -74,35 +74,39 @@ const statusNach = (apres, conf2) => {
 //  promesse faite au Mitarbeiter, et laquelle ne la casse pas ?
 // ============================================================
 describe("S028/S029 · horaire avancé de 90 min · retardé de 2 h", () => {
-  it("SOLL ④ : l'horaire change → la confirmation TOMBE", () => {
+  it("SOLL ④ : l'horaire change → la confirmation TIENT (ordre de Wilfrid du 22.10, 15 h 12)", () => {
+    // Avant le 22.10 la règle était l'inverse (« on ne fait pas venir
+    // quelqu'un 90 min plus tôt sans le lui redemander »). L'ordre (famille
+    // clause 553, volet 5 Istzeiten) : l'Uhrzeit ne périme plus une
+    // Bestätigung — S031 juste en dessous garde le témoin qui invalide.
     const avant = bauWoche({ uhrzeit: "07:00-16:00" });
     const conf2 = bestaetigt(avant);
     expect(statusNach(bauWoche({ uhrzeit: "05:30-14:30" }), conf2),
-      "on ne fait pas venir quelqu'un 90 min plus tôt sans le lui redemander")
-      .toBe("geaendert");
+      "90 min plus tôt : rien à re-signer").toBe("bestaetigt");
     expect(statusNach(bauWoche({ uhrzeit: "09:00-18:00" }), conf2),
-      "ni 2 h plus tard").toBe("geaendert");
+      "2 h plus tard non plus").toBe("bestaetigt");
   });
   it("SOLL ④ : RIEN ne change → la confirmation TIENT (on ne harcèle pas)", () => {
     const avant = bauWoche();
     expect(statusNach(bauWoche(), bestaetigt(avant))).toBe("bestaetigt");
   });
-  it("SOLL ⑦ : « geändert » ne paie pas — le Lohn ne garde pas d'heures invalides", async () => {
+  it("SOLL ⑦ : l'heure bougée reste confirmée et PAIE — la porte suit l'ordre du 22.10 (15 h 12)", async () => {
     const avant = bauWoche({ uhrzeit: "07:00-16:00" });
     const conf2 = bestaetigt(avant);
     const ist = await radiographie(bauWoche({ uhrzeit: "05:30-14:30" }),
       { torAn: true, conf2 });
-    expect(ist.lohn.brutto, "la porte et l'écran disent la même chose").toBe(0);
-    expect(ist.einsatzplanung.unbestaetigt).toBe(1);
+    expect(ist.lohn.brutto, "la porte et l'écran disent la même chose")
+      .toBeGreaterThan(0);
+    expect(ist.einsatzplanung.unbestaetigt).toBe(0);
   });
-  it("SOLL ⑨ : le Verlauf sait dire AVANT et APRÈS, champ par champ", () => {
+  it("SOLL ⑨ : le Verlauf sait dire AVANT et APRÈS, champ par champ — et l'Uhrzeit n'y est plus (22.10, 15 h 12)", () => {
     const a = { d: "2026-08-10", u: "07:00-16:00", b: "Kaiserslautern Hbf",
       t: "", f: "150 SA" };
-    const b = { ...a, u: "05:30-14:30" };
-    const diff = vergleicheSchnappschuss(a, b);
+    expect(vergleicheSchnappschuss(a, { ...a, u: "05:30-14:30" }),
+      "l'heure seule ne figure plus parmi les motifs").toEqual([]);
+    const diff = vergleicheSchnappschuss(a, { ...a, t: "Tor 3" });
     expect(diff.length, "un seul champ a bougé").toBe(1);
-    expect(JSON.stringify(diff)).toMatch(/07:00-16:00/);
-    expect(JSON.stringify(diff)).toMatch(/05:30-14:30/);
+    expect(JSON.stringify(diff)).toMatch(/Tor 3/);
   });
 });
 
@@ -161,8 +165,10 @@ describe("S016 · S043 · prolongation demandée par le client", () => {
       { torAn: false });
     expect(long.lohn.netMin, "4 h de plus se comptent")
       .toBeGreaterThan(court.lohn.netMin);
+    // 22.10, 15 h 12 (famille clause 553) : l'horaire allongé n'est plus à
+    // re-signer — les heures en plus se comptent, la confirmation tient.
     expect(statusNach(bauWoche({ uhrzeit: "07:00-20:00" }), conf2),
-      "et 4 h de plus, ça se redemande").toBe("geaendert");
+      "et 4 h de plus ne re-demandent plus (ordre du 22.10)").toBe("bestaetigt");
   });
 });
 

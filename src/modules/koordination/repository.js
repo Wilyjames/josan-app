@@ -125,7 +125,7 @@ async function ziehZurueck(id) {
  *  ne laisse rien derrière elle n'a pas eu lieu) — sans jamais faire
  *  échouer l'action métier. */
 async function spure(e) {
-  try { await ohneWarten(logEreignis({ domaene: "koordination", ...e })); }
+  try { const lauf = logEreignis({ domaene: "koordination", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[koordination] Verlauf", err); }
 }
 

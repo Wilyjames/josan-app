@@ -916,14 +916,23 @@ export function materialZeilen(bund, prefix, verbrauchIndex = null) {
     if (!name) continue;   // une ligne sans nom n'est pas encore une position
     const k = norm(m.artikelId) ? "a:" + norm(m.artikelId) : "n:" + norm(name);
     if (!gruppen.has(k)) {
-      gruppen.set(k, { name, artikelId: txt(m.artikelId) || null, sorte: materialSorte(m), zeilen: [] });
+      // `schluessel: k` — LA CLÉ STABLE, et elle est calculée UNE SEULE FOIS,
+      // juste au-dessus. 22.10.2026 · A14 : le `nr` d'une ligne de matériel
+      // est un numéro de POSITION (`.4.${i+1}`), tiré du plan après
+      // regroupement et tri. Un matériel ajouté, retiré ou renommé décale les
+      // suivants : une coche rangée sous « A.4.3 » migrerait silencieusement
+      // sur un autre article — une attestation de contrôle sur une chose que
+      // personne n'a contrôlée. La porte range donc sur CETTE clé, jamais sur
+      // le numéro. Les seize points des sections 1 à 3 n'en ont pas besoin :
+      // leurs `nr` viennent de tables de libellés fixes.
+      gruppen.set(k, { schluessel: k, name, artikelId: txt(m.artikelId) || null, sorte: materialSorte(m), zeilen: [] });
     }
     gruppen.get(k).zeilen.push(m);
   }
   return [...gruppen.values()]
     .sort((a, b) => (SORTEN_REIHE.indexOf(a.sorte) - SORTEN_REIHE.indexOf(b.sorte))
       || a.name.localeCompare(b.name))
-    .map((g, i) => ({ nr: `${prefix}.4.${i + 1}`, material: g.name, soll: sollText(g.zeilen),
+    .map((g, i) => ({ nr: `${prefix}.4.${i + 1}`, schluessel: g.schluessel, material: g.name, soll: sollText(g.zeilen),
       // `istFuer` rend toujours un objet ; sa valeur vaut `null` tant que
       // personne n'a confirmé. `null` ≠ `0`, et la cellule vide garde son
       // motif dans la liste « zu ergänzen ».

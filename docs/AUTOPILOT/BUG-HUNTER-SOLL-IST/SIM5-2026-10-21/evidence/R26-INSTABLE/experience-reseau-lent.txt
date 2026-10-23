@@ -1,0 +1,24 @@
+/bin/bash: line 45: fetch: command not found
+# EXPERIENCE CAUSALE — le banc n'est pas touche. Seul  est retarde,
+# pour representer un environnement ou l'hote Supabase REPOND au lieu d'etre
+# hors d'atteinte (ici il echoue en 6-37 ms, et c'est POUR CA que le banc
+# parait rapide et stable).
+
+--- RESEAU_LENT_MS=300 ---
+la coupure a `state:fileindex` : le blob est DEJA au magasin, l'index n'y est pas 762ms
+la coupure a `state:chatindex` : meme mesure sur l'autre couple index/blob 330ms
+la coupure APRES l'index (`plan:index`, rang 4) ne laisse pas non plus d'index orphelin 323ms
+SANS coupure, la restauration complete ne laisse evidemment aucun orphelin 627ms
+LA RAISON, mesuree : l'ordre REEL des ecritures met le blob loin devant son index 643ms
+      Tests  5 passed (5)
+   Duration  6.62s (transform 3.64s, setup 2.92s, import 853ms, tests 2.69s, environment 0ms)
+
+--- RESEAU_LENT_MS=800 ---
+la coupure a `state:fileindex` : le blob est DEJA au magasin, l'index n'y est pas 1256ms
+la coupure a `state:chatindex` : meme mesure sur l'autre couple index/blob 826ms
+la coupure APRES l'index (`plan:index`, rang 4) ne laisse pas non plus d'index orphelin 820ms
+SANS coupure, la restauration complete ne laisse evidemment aucun orphelin 1627ms
+LA RAISON, mesuree : l'ordre REEL des ecritures met le blob loin devant son index 1619ms
+      Tests  5 passed (5)
+   Duration  10.31s (transform 3.70s, setup 3.01s, import 881ms, tests 6.15s, environment 0ms)
+

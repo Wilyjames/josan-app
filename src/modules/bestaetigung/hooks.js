@@ -153,10 +153,10 @@ export function useUnbestaetigt(week, { waState } = {}) {
   );
 
   return useMemo(() => {
-    const refresh = () => {
-      queryClient.invalidateQueries({ queryKey: ["unbestaetigt", tag || "?"] });
-      queryClient.invalidateQueries({ queryKey: ["bestaetigung", tag || "?"] });
-    };
+    const refresh = () => Promise.all([   // SIM5 (revue O4 ⑥) : attendable — le bouton ne se rouvre qu'après la relecture
+      queryClient.invalidateQueries({ queryKey: ["unbestaetigt", tag || "?"] }),
+      queryClient.invalidateQueries({ queryKey: ["bestaetigung", tag || "?"] }),
+    ]);
     const offeneRueck = daten.rueck.filter((r) => r.st === "offen");
     const offeneFaelle = daten.faelle.filter((f) => f.status === "offen");
     return {

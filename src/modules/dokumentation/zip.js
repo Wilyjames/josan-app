@@ -157,6 +157,45 @@ export async function zipBauen(dateien, jetzt = new Date()) {
 }
 
 // ------------------------------------------------------------
+//  SIM5 · X05 (22.10.2026) — LA NOTE QUI REMPLACE UN INVENTAIRE ABSENT.
+//  Décision CONSIGNES §0 bis « 22.10 — BLANC-O4-X05-04 » (coordinateur
+//  cloud, délégation de Wilfrid, hors des trois réserves).
+//
+//  Les deux portes d'archive fabriquent leur inventaire en PDF dans un
+//  `try` ; quand il échoue, le dossier partait SANS lui et personne ne
+//  l'apprenait (forme reprochée par la décision n°158). Deux choses se
+//  disent désormais, et elles ne parlent pas à la même personne : un
+//  AVERTISSEMENT à l'écran pour celle qui exporte, et CETTE NOTE pour
+//  celle qui ouvrira le dossier — un toast meurt dans la minute, la note
+//  voyage avec l'archive.
+//
+//  Elle est en ALLEMAND : c'est la langue du dossier lui-même (ses pièces,
+//  son inventaire, ses notes de Beleg absent le sont déjà), et elle sera
+//  relue hors de l'écran qui l'a produite — là où aucun `tt()` ne joue.
+//  Même esprit que « Datei nicht mehr im Speicher — nur als Eintrag
+//  geführt », que les deux portes écrivent déjà dans leur inventaire.
+// ------------------------------------------------------------
+export const VERZEICHNIS_FEHLT_DATEI = "Inhaltsverzeichnis-fehlt.txt";
+
+/** La note, en octets, prête à entrer dans l'archive. `grund` est le motif
+ *  tel que la porte l'a reçu — jamais masqué, jamais réécrit. */
+export function verzeichnisFehltBytes(grund, jetzt = new Date()) {
+  const quand = (() => { try { return new Date(jetzt).toISOString(); } catch { return "—"; } })();
+  return enc([
+    "Inhaltsverzeichnis fehlt.",
+    "",
+    "Dieses Archiv ist unvollständig: das Inhaltsverzeichnis konnte beim",
+    "Erstellen nicht gebaut werden. Alle übrigen Dateien dieses Archivs",
+    "sind vollständig und unverändert enthalten — es fehlt NUR die",
+    "Übersicht, nicht der Inhalt.",
+    "",
+    "Grund: " + (String(grund == null ? "" : grund).trim() || "unbekannt"),
+    "Erstellt: " + quand,
+    "",
+  ].join("\n"));
+}
+
+// ------------------------------------------------------------
 //  LES BINAIRES DE LA MAISON SONT DES data:-URL (`lib/files.js#prepFile`).
 //  Elles entrent dans l'archive telles qu'elles sont sorties du téléphone :
 //  on décode le base64, on ne ré-encode rien.

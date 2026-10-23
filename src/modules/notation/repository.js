@@ -159,7 +159,7 @@ async function zieheMeldungenZurueck(stId, maId) {
 // ============================================================
 /** Trace best-effort : un journal muet ne fait jamais échouer l'action. */
 async function spure(e) {
-  try { await ohneWarten(logEreignis({ domaene: "notation", ...e })); }
+  try { const lauf = logEreignis({ domaene: "notation", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[notation] Verlauf", err); }
 }
 

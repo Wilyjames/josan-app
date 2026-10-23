@@ -96,22 +96,23 @@ describe("S027 · un Fahrer retiré 3 heures avant le départ", () => {
 });
 
 describe("S028 · horaire avancé de 90 minutes", () => {
-  it("la promesse change : la confirmation tombe", async () => {
+  it("la confirmation TIENT (ordre de Wilfrid du 22.10, 15 h 12) — l'heure avancée n'est plus à re-signer", async () => {
+    // Avant le 22.10, la promesse horaire tombait. L'ordre (famille clause
+    // 553, volet 5 Istzeiten) : l'Uhrzeit ne périme plus une Bestätigung.
     const w = woche([baustelle({ uhrzeit: "07:00-17:00", team: [["100 SI", "Anna Muster"]] })]);
     await bestaetigt(w, "Anna Muster");
     w.blocks[0].days[0].uhrzeit = "05:30-15:30";
     const st = await statusVon(w, "Anna Muster");
-    expect(st.st).toBe("geaendert");
-    expect(st.aenderungen.map((a) => a.feld)).toContain("Uhrzeit");
+    expect(st.st).toBe("bestaetigt");
   });
 });
 
 describe("S029 · horaire retardé de 2 heures", () => {
-  it("retarder change autant que avancer", async () => {
+  it("retarder tient autant qu'avancer (même ordre du 22.10, 15 h 12)", async () => {
     const w = woche([baustelle({ uhrzeit: "07:00-17:00", team: [["100 SI", "Anna Muster"]] })]);
     await bestaetigt(w, "Anna Muster");
     w.blocks[0].days[0].uhrzeit = "09:00-19:00";
-    expect((await statusVon(w, "Anna Muster")).st).toBe("geaendert");
+    expect((await statusVon(w, "Anna Muster")).st).toBe("bestaetigt");
   });
 });
 
@@ -285,11 +286,11 @@ describe("S042 · deux Schichten fusionnées en une", () => {
 });
 
 describe("S043 · le client demande une prolongation de 4 heures", () => {
-  it("prolonger change l'horaire promis : re-confirmation", async () => {
+  it("prolonger l'horaire ne re-demande plus (ordre du 22.10, 15 h 12) — les heures en plus, la paie les suit au réel", async () => {
     const w = woche([baustelle({ uhrzeit: "07:00-17:00", team: [["100 SI", "Anna Muster"]] })]);
     await bestaetigt(w, "Anna Muster");
     w.blocks[0].days[0].uhrzeit = "07:00-21:00";
-    expect((await statusVon(w, "Anna Muster")).st).toBe("geaendert");
+    expect((await statusVon(w, "Anna Muster")).st).toBe("bestaetigt");
   });
 });
 

@@ -26,3 +26,18 @@ export const VMA_LOHNART = 1005;
  *  CSV, PDF, Nachweis) : deux orthographes feraient deux colonnes chez le
  *  Steuerberater. */
 export const VMA_BEZEICHNUNG = "Verpflegungsmehraufwand (VMA)";
+
+// ============================================================
+//  22.10.2026 · ORDRE DE WILFRID (15 h 05, chantier Istzeiten) — LE PLANCHER
+//  DE PAIE : « on bezahlt tjr 8 stunden … les stunden qui sont inferieur a 8
+//  doivent etre majorer automatiquement a 8 ». L'Aufstockung est une LIGNE
+//  PROPRE du bloc 1000 (1006, premier numero libre apres le VMA), jamais une
+//  falsification des minutes : les heures reelles restent reelles partout.
+//  Meme doctrine que le VMA ci-dessus : le numero vit ICI, une fois, et
+//  jamais dans la porte qui l ecrit (defaut n°292).
+// ============================================================
+export const MINDEST_LOHNART = 1006;
+/** Le libelle allemand de la ligne, un seul pour toutes les portes (DATEV,
+ *  CSV, PDF) : deux orthographes feraient deux colonnes chez le
+ *  Steuerberater. */
+export const MINDEST_BEZEICHNUNG = "Mindestverguetung 8 h (Aufstockung)";

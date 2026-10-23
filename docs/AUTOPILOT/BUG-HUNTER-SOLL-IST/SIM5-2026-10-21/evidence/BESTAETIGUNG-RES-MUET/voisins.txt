@@ -1,0 +1,3304 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/__tests__/lauf4/liens.test.js (11 tests | 3 failed) 124710ms
+     × ⑧ la table de jeu ne nomme que des liens du registre et des gestes qui existent 317ms
+     × ⑨ la table écrite est celle du registre, et celle du Drehbuch quand c'est le même Drehbuch 78ms
+     × ⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui 90ms
+ ❯ src/__tests__/lauf4/leser-anker-poser.test.js (21 tests | 1 failed) 4664ms
+     × ⑬ l'artefact sur disque est au niveau de son générateur 1132ms
+ ❯ src/__tests__/lauf4/kontrollen.test.js (9 tests | 2 failed) 4407ms
+     × ① les fichiers de jour sont exactement ce que le générateur rend 175ms
+     × ③ chacun des contrôles est couvert exactement une fois, aucun n'est inventé 17ms
+ ❯ src/__tests__/audit-schirm-rendu.test.js (185 tests | 1 failed) 18941ms
+     × ⑨ les écrans qui ne peignent RIEN sont exactement ceux-ci, et chacun a sa raison 12ms
+ ❯ src/modules/verwaltung/__tests__/agenten-konf2-S41-das-wort-der-verwaltung.test.js (10 tests | 1 failed) 810ms
+     × ⑧ la VRAIE session morte, elle, parle toujours — et avec SA phrase 83ms
+ ❯ src/modules/einsatzsteuerung/__tests__/agenten-axe-r08-a4-a7-a8-a14-a15-melder-panne-sprachen-wortlaut.test.js (26 tests | 1 failed) 274ms
+     × (40) et (77) LES SUPPRESSIONS — la cascade est declaree dans l'ecran, avec son mot de confirmation et sa portee 22ms
+ ❯ src/__tests__/i2-das-kabel-in-app-jsx-e3-f1-w7.test.js (22 tests | 1 failed) 87ms
+     × LNView reçoit `nurLesen` : les SEPT écritures de Klassisch sont fermées 41ms
+ ❯ src/__tests__/i18n.coverage.test.js (10 tests | 5 failed) 252ms
+     × fr: chaque clé d'interface possède une traduction 85ms
+     × en: chaque clé d'interface possède une traduction 59ms
+     × tr: chaque clé d'interface possède une traduction 34ms
+     × pl: chaque clé d'interface possède une traduction 31ms
+     × ro: chaque clé d'interface possède une traduction 33ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/audit-schirm-rendu.test.js > AUDIT · la portée du rendu hors ligne > ⑨ les écrans qui ne peignent RIEN sont exactement ceux-ci, et chacun a sa raison
+AssertionError: un écran s'est éteint, ou l'un de ces vingt-cinq s'est rallumé: expected [ …(33) ] to deeply equal [ …(32) ]
+
+- Expected
++ Received
+
+@@ -23,10 +23,11 @@
+    "material/MaterialWaechter",
+    "notation/MaStellungnahme",
+    "notation/StellungnahmeBanner",
+    "notifications/NotifyAbweisung",
+    "schale/Mobbar",
++   "schale/ZeitumstellungHinweis",
+    "smart/Herkunft",
+    "smart/JosanBand",
+    "smart/JosanKnopf",
+    "smart/JosanTiroir",
+    "smart/Lage",
+
+ ❯ src/__tests__/audit-schirm-rendu.test.js:565:73
+    563|     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge ===…
+    564|     expect(vides,
+    565|       "un écran s'est éteint, ou l'un de ces vingt-cinq s'est rallumé"…
+       |                                                                         ^
+    566|   });
+    567|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  src/__tests__/i18n.coverage.test.js > couverture i18n globale Mitarbeiter + Disposition > fr: chaque clé d'interface possède une traduction
+ FAIL  src/__tests__/i18n.coverage.test.js > couverture i18n globale Mitarbeiter + Disposition > en: chaque clé d'interface possède une traduction
+ FAIL  src/__tests__/i18n.coverage.test.js > couverture i18n globale Mitarbeiter + Disposition > tr: chaque clé d'interface possède une traduction
+ FAIL  src/__tests__/i18n.coverage.test.js > couverture i18n globale Mitarbeiter + Disposition > pl: chaque clé d'interface possède une traduction
+ FAIL  src/__tests__/i18n.coverage.test.js > couverture i18n globale Mitarbeiter + Disposition > ro: chaque clé d'interface possède une traduction
+AssertionError: Diese Rückmeldung ist nicht mehr offen — es wurde nichts übernommen: expected { Object (J-30 · J-7, J-30, ...) } to have property "Diese Rückmeldung ist nicht mehr offen — es wurde nichts übernommen"
+ ❯ src/__tests__/i18n.coverage.test.js:182:57
+    180|   for (const langue of LANGUES) {
+    181|     it(`${langue}: chaque clé d'interface possède une traduction`, () …
+    182|       for (const cle of cles) expect(auto[langue], cle).toHaveProperty…
+       |                                                         ^
+    183|     });
+    184|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  src/__tests__/i2-das-kabel-in-app-jsx-e3-f1-w7.test.js > I2 · E3 — le LN-Dossier est monté, et Klassisch est devenu une vue de lecture > LNView reçoit `nurLesen` : les SEPT écritures de Klassisch sont fermées
+AssertionError: expected '\ufeff \n \n \n \n \nimport { tagGepl…' to match /const nurLesenStop=\(r\)=>\{if\(!nurL…/
+
+- Expected:
+/const nurLesenStop=\(r\)=>\{if\(!nurLesen\)return false;toast\(tt\(lesegrund\(r\)\)/
+
++ Received:
+"﻿ 
+ 
+ 
+ 
+ 
+import { tagGeplant, markeSetzen, markenVon } from \"../lib/tagMarken.js\";
+import { schichtLuecken, lueckeKurz } from \"../lib/schichtVollstaendig.js\";
+import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from \"../lib/tagDuplizieren.js\";
+import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS } from \"../lib/aenderungUebertragen.js\";
+import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from \"../lib/schichtSpuren.js\";
+ 
+import { zeilenOrdnen, zeileVerschieben, istTagDuplizierenTaste, reihenfolgeFuerKopie, vorwocheVon, zeilenIdsVergeben } from \"../lib/wochenplanZeilen.js\";
+import { sollNormalisieren, sollText } from \"../lib/sollBesetzung.js\";
+import React from \"react\";
+import { C, css, FONT_STACK } from \"../styles.js\";
+import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, lokaleAnzeigeSchreiben, lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige, lokalesMenue, lokalesMenueSchreiben } from \"../lib/ui-schrift.js\";
+ 
+ 
+ 
+import { menueAnsichtNorm, menueZuSchalten, istGruppeZu, menueZaehler, zaehlerAnzeige,
+  gruppenZaehler, ohneKlammer, nutzungJeAnsicht, gruppenOrdnen, mobbarAnsichten } from \"../lib/menue.js\";
+ 
+import { zaehlerFuerMenue, zaehlerUnvollstaendig } from \"../lib/entscheidungen.js\";
+ 
+import { entscheidungenFuer, entscheidungen as entscheidungenAlle } from \"../lib/entscheidungen.js\";
+ 
+ 
+import { weltFuerKoordination } from \"../modules/koordination/sichten.js\";
+import { wirdVomCacheGeleert, WOCHENPLAN_DICHTE_KEY } from \"../lib/geraete-schluessel.js\";
+import { kundenModusGemerkt } from \"../lib/kundenmodus-sperre.js\";
+import { LOGO } from \"../lib/logo.js\";
+ 
+ 
+import { baustellenAdresse } from \"../lib/baustellen-adresse.js\";
+import { LANG, tt, ttSatz, ttFor, LANGS, setActiveLang, activeLocale, uebersetzungenLaden } from \"../i18n.js\";
+import { supabase } from \"../supabase.js\";
+import { eigeneUnterweisungen } from \"../lib/eigene-unterweisungen.js\";
+import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff } from \"../lib/dates.js\";
+ 
+ 
+ 
+ 
+import { setVerlaufAkteur, logEreignis, verlaufAkteur, akteurPerson, verlaufListe } from \"../lib/verlauf.js\";
+import { schichtStatusSpur } from \"../lib/planspur.js\";
+ 
+ 
+ 
+ 
+ 
+import { namensWaechter } from \"../modules/verlauf/baustellenName.js\";
+ 
+ 
+ 
+ 
+ 
+ 
+import { zeitWaechter, schichtAenderungsPlan } from \"../modules/verlauf/schichtZeit.js\";
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMitWoche,
+  wocheNeuVerankern } from \"../lib/ladeplan.js\";
+import { laufendeWocheAnlegen } from \"../lib/laufendeWoche.js\";
+import { letzterTagMitTeam, teamVomVortagAnwenden } from \"../lib/vortag.js\";import { ersterGesperrterMonat, gesperrterWochenMonat, wochenMonate } from \"../lib/bugs947/monatsgarde.js\";import { sichtbareWahl, wahlIstSichtbar } from \"../lib/bugs947/sichtbareWahl.js\";import { deMenge } from \"../lib/bugs947/deZahl.js\";import { frischerWert } from \"../lib/bugs947/frischerWert.js\";import { wocheDesTages } from \"../lib/bugs947/wochenFinden.js\";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from \"../lib/bugs947/periode.js\";import { seedStammdaten } from \"../lib/bugs947/seedAusgabe.js\";import { esc, sichereUrl } from \"../lib/bugs947/htmlText.js\";import { tempPasswort } from \"../lib/bugs947/zufall.js\";import { istHM } from \"../lib/bugs947/zeit.js\";import { geburtstagHeute } from \"../lib/bugs947/geburtstag.js\";import { wochenEinnahmen } from \"../lib/bugs947/wochenGeld.js\";import { umbenennenPlan, wocheUmbenennen } from \"../lib/bugs947/umbenennen.js\";
+import { kopieDurchDieTuer } from \"../lib/kopieTuer.js\";
+import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from \"../lib/format.js\";
+import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext, schichtModell } from \"../lib/planNachricht.js\"; import MaSchichtInfo from \"../components/MaSchichtInfo.jsx\";
+import { planBildBlob } from \"../lib/planBild.js\";
+ 
+ 
+ 
+import { verbundenFuer } from \"../lib/smart/verbunden.js\";
+import VerbundenPanel from \"../modules/smart/components/VerbundenPanel.jsx\";
+import { urlaubsAnspruchStandard } from \"../lib/vertrag.js\";
+ 
+import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from \"../modules/verwaltung/logic.js\";
+ 
+ 
+ 
+import { istTeamModus, DEMO, setDemo, sGet, sSet, sSeriell, istKollision, modus, schreibFehlerText, ausstehendeSchreibungen, ausstehendeFremdeKonten, ausstandVerwerfen, verworfeneSchreibungen, schreibMarkeVergessen, ausstandWiederherstellen, aufSchreiben } from \"../lib/storage.js\";
+ 
+ 
+ 
+ 
+import { kollisionsMeldung, schreibFehlerSatz, haltZeile, schluesselText, zeitText } from \"../lib/kollisionsText.js\";
+ 
+import { istProjektion, projektionAufFrisch } from \"../lib/projektionen.js\";
+ 
+import { schreibFile } from \"../lib/schreibfile.js\";
+import { letzteSchreibfolge } from \"../lib/letzteSchreibfolge.js\";
+import { distanceKm, naehe } from \"../lib/geo.js\";
+import { demoData } from \"../lib/demoData.js\";
+ 
+ 
+import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from \"../modules/verwaltung/repository.js\";
+ 
+ 
+import { regimeVorschau, vorschauSatz, registerFortschritt, VORSCHAU_SATZ } from \"../modules/verwaltung/regimeVorschau.js\";
+ 
+import { bedarfsprognose } from \"../lib/bedarfsprognose.js\";
+import { vorschauHorizont, VORSCHAU_HORIZONT_LABEL, VORSCHAU_HORIZONT_MIN,
+  VORSCHAU_HORIZONT_MAX, VORSCHAU_HORIZONT_STANDARD } from \"../lib/vorschauAblauf.js\";
+import Bestaetigen from \"../components/Bestaetigen.jsx\";
+import FrageHost from \"../components/FrageHost.jsx\";
+import { frage } from \"../lib/frage.js\";
+ 
+import { echtzeitSammler, relesenAuftrag, aenderungsAbgleich, abgleichNoetig, ABGLEICH_MS, invalidierungFuer } from \"../lib/echtzeitAbgleich.js\";
+import { kanalZustand } from \"../lib/kanalstatus.js\";
+import OfflineLeiste from \"../components/OfflineLeiste.jsx\";
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+import SitzungsWache from \"../components/SitzungsWache.jsx\";
+import { expiredCerts, arbzgMap, kandidatenBefund } from \"../lib/planungsAssistent.js\";
+import { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from \"../lib/qualisStand.js\";
+import { frischGelesen, kontoAktuell } from \"../lib/storage.js\";
+import { anzeigeDokumente } from \"../lib/unterwegs-mappe.js\";
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+import { effektivePerson, empfaengerWechsel, empfaengerSpur, entzugGrund }
+  from \"../modules/einsatzsteuerung/personen.js\";
+ 
+ 
+ 
+ 
+ 
+import NamensWahl from \"../modules/einsatzsteuerung/components/NamensWahl.jsx\";
+import { namenEintraege, texteEintraege } from \"../modules/einsatzsteuerung/namen.js\";
+ 
+ 
+ 
+import PlanKonflikte from \"../modules/einsatzsteuerung/components/PlanKonflikte.jsx\";
+import PlanPraesenz from \"../modules/einsatzsteuerung/components/PlanPraesenz.jsx\";
+ 
+ 
+ 
+ 
+import AssistentPanel from \"../modules/einsatzsteuerung/components/AssistentPanel.jsx\";
+ 
+import BaustelleEigentum from \"../modules/einsatzsteuerung/components/BaustelleEigentum.jsx\";
+ 
+ 
+ 
+ 
+ 
+import GeduldigesFeld from \"../components/GeduldigesFeld.jsx\";
+import { zahlUrteil, zahlWert } from \"../lib/eingabeUrteil.js\";
+import { planungsstil, stilText } from \"../lib/planungsstil.js\";
+import { vorschlaege as planVorschlaege, vorschlagUebernommen, ablehnungMerken, abgelehnteFuer }
+  from \"../lib/planungsVorschlaege.js\";
+ 
+ 
+import { personDerZelle, leereZelle, leereZeile, zeileSichtbarAmTag, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, STRATEGIE_REIHENFOLGE, STRATEGIE_SATZ, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText , korrigiertePrognose, schluesselKonflikt , prognoseGegenRealitaet, ACHSEN_REIHENFOLGE , abweichungGrundText , fahrtPosten, summe , letzteAntwort, beantwortetAberOffen , bascheVergleich
+ 
+ 
+  , austrittSchichten, austrittZelleLeeren, AUSTRITT_PLAN_GRUND
+ 
+ 
+ 
+  , austrittOffeneZusagen
+ 
+ 
+ 
+ 
+  , stummeLohnzeilen
+ 
+ 
+ 
+ 
+  , UNBEKANNT_TEXT, KEIN_DATUM_TEXT
+ 
+ 
+ 
+ 
+  , SPERRE } from \"../modules/einsatzsteuerung/logic.js\";
+import GlobalSearch from \"../components/GlobalSearch.jsx\";
+import DateiVorschau from \"../components/DateiVorschau.jsx\";
+import StabilesFeld from \"../components/StabilesFeld.jsx\";
+import DatumFeld from \"../components/DatumFeld.jsx\";
+import RichtigstellungMarke from \"../components/RichtigstellungMarke.jsx\";
+import DurchfuehrungBoard from \"../modules/durchfuehrung/components/DurchfuehrungBoard.jsx\";
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+import Zeiterfassung from \"../modules/zeitbefund/components/Zeiterfassung.jsx\";
+import MaSearch from \"../components/MaSearch.jsx\";
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+import { JosanBand, JosanMarke, JosanKnopf, Lage as LageSchirm, LageMitarbeiter, KatalogSchirm, WoerterbuchSchirm, geraeteSpeicher as smartSpeicher } from \"../modules/smart/index.js\";
+import { beifahrerFuer } from \"../lib/smart/beifahrer.js\";
+import { kastenAnker, beifahrerPlanQuelle } from \"../lib/smart/beifahrerPlan.js\";
+ 
+ 
+import { useErfahrungLageQuellen } from \"../modules/erfahrung/hooks.js\";
+import { vorschauFuerPerson } from \"../lib/smart/vorschauMitarbeiter.js\";
+import { beifahrerMitarbeiterBand } from \"../lib/smart/beifahrerMitarbeiter.js\";
+ 
+import { useLohnabzuege } from \"../modules/kraftstoff/hooks.js\";
+import { herkunftVon, HERKUNFT_ART } from \"../lib/smart/herkunft.js\";
+import Herkunft from \"../modules/smart/components/Herkunft.jsx\";
+import { lageFuer, lageQuellenAus } from \"../lib/smart/lage.js\";
+ 
+import { dossierFuer } from \"../lib/smart/dossier.js\";
+ 
+import { adresseBauen, adresseLesen, adresseNormal, akteObjekt, akteSchluessel, idZurEmpreinte, wocheAusSegment, WOCHEN_SICHTEN, maAdresseBauen, maAdresseLesen } from \"../lib/navigation/adresse.js\";
+import { ortAbonnieren, ortMelden, ortStand } from \"../lib/navigation/ort.js\";
+ 
+import { fadenBauen, kwText } from \"../lib/navigation/faden.js\";
+import NavFaden from \"../modules/navigation/NavFaden.jsx\";
+ 
+ 
+import { tasteDeuten } from \"../lib/navigation/tasten.js\";
+import Tastenblatt from \"../modules/navigation/Tastenblatt.jsx\";
+import { merkLesen, merkSchreiben, zuletztMerken, favoritUmschalten, favoritHoch, istFavorit } from \"../lib/navigation/merkliste.js\";import { merkSpeicher } from \"../lib/geraete-konto.js\";
+import { phaseCOeffnen, phaseCSchliessen, phaseCStand } from \"../lib/phasec.js\";
+import DossierSchirm from \"../modules/smart/components/DossierSchirm.jsx\";
+import { DIMENSIONEN } from \"../lib/smart/dimensionen.js\";
+import { lageMitarbeiter } from \"../lib/smart/lageMitarbeiter.js\";
+import { auftraegeLesen as smartAuftraegeLesen, auftragSetzen as smartAuftragSetzen, STAND as SMART_AUFTRAG_STAND } from \"../lib/assistent/auftraege.js\";
+import { aufschuebeLesen as smartAufschuebeLesen, spaeter as smartSpaeter } from \"../lib/smart/aufschub.js\";
+import { wacheNeu, wacheMerken } from \"../lib/assistent/veille.js\";
+import { planSchreibenTuer } from \"../lib/assistent/planTuer.js\";
+import { useWoerterbuch, useBilanzWochen, useDossiers } from \"../modules/smart/hooks.js\";
+ 
+ 
+ 
+ 
+import { BILANZ_PROFILE } from \"../modules/smart/bilanzRepository.js\";
+import BilanzWoche from \"../modules/smart/components/BilanzWoche.jsx\";
+import JosanTiroir from \"../modules/smart/components/JosanTiroir.jsx\";
+import { wochenbildFaellig } from \"../lib/smart/bilanzWoche.js\";
+import { josanZahlHier, tiroirKontext } from \"../lib/smart/tiroir.js\";
+import { planZuruecknehmenTuer } from \"../lib/assistent/planZurueck.js\";
+ 
+ 
+import DossierListe from \"../modules/smart/components/DossierListe.jsx\";
+import { dossierFinden, dossierListe as dossierListeLesen, istDossierId, dossierVerlaufFuerSchirm,
+  dossiersAbgleichen, ketteFuerFakt, DOSSIER_STAND } from \"../lib/smart/dossierBestand.js\";
+import { traegerFuer, profilWort } from \"../lib/assistent/staffelstab.js\";
+import { kettenRepository } from \"../lib/ketten/repository.js\";
+import { useKoordination } from \"../modules/koordination/hooks.js\";
+ 
+ 
+import { useNotifications as useSmartMeldungen } from \"../modules/notifications/hooks.js\";
+import { berufFuer as assistentBeruf } from \"../lib/assistent/lesart.js\";
+import { materialNichtErhaltenQuelle } from \"../modules/material/nichterhalten.js\";
+import { faul } from \"../components/FaulerBildschirm.jsx\";
+import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from \"../lib/files.js\";
+ 
+ 
+ 
+import { lohnDateiname } from \"../lib/export/brand.js\";
+import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from \"../lib/roles.js\";
+import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, gueltigAbVon, regelGiltAm } from \"../lib/lohn.js\";
+ 
+ 
+import { mitarbeiterEntfernen } from \"../lib/stammdaten.js\";
+import { mitarbeiterAlphabetisch } from \"../lib/stammdaten.js\";
+ 
+ 
+ 
+ 
+ 
+ 
+import { verwaisteLohnsaetze } from \"../lib/stammdaten.js\";
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+import { austrittsDatum } from \"../lib/stammdaten.js\";
+ 
+import { tagesSpanne } from \"../lib/spanne.js\";
+ 
+ 
+import { adminAntwortFehler } from \"../lib/kontenFehler.js\";
+ 
+import { maStartZiel, eigeneAkte, profilEinstieg, EIGENE_AKTE, sitzungsWelt, maWeltEinstieg, WELT_MA } from \"../lib/profil-laden.js\";
+import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFuer, safeFuer } from \"../lib/psa.js\";
+import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, funktionAnzeige, funktionKurz, funktionsLabel, funktionsCode, funktionsKuerzel, DOPPELFUNKTIONEN_STANDARD, eigeneFunktionPruefen, setEigeneFunktionen, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor,
+ 
+ 
+ 
+ 
+  blockMitNeuenSids, wocheMitNeuenSids, istAtws, matNormalisieren, matAnzeige,
+ 
+ 
+ 
+  zusatzZusammenfassen, zusatzLeer,
+ 
+ 
+ 
+ 
+  effektiveZelle } from \"../lib/woche.js\";
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+import { kombiLabel, kombiOptionen, kombiLohnHinweis, kombinationenVon, kombinationGrund,
+  kombinationAngelegtEreignis, kombinationEntferntEreignis, kombinationKollisionEreignis,
+  KOMBINATIONEN_STANDARD } from \"../lib/funktionen.js\";
+ 
+ 
+ 
+ 
+import SchichtDetail from \"../modules/einsatzsteuerung/components/SchichtDetail.jsx\";
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+import PhaseCTor from \"../modules/phasec/PhaseCTor.jsx\";
+ 
+ 
+ 
+import { dokumentAblage, DOKUMENTE_QK, DOKUMENTE_KEY } from \"../lib/dokument/ablage.js\";
+import { offenePflicht } from \"../lib/dokument/objekt.js\";
+import { kundenStammVon, normKunde } from \"../lib/kunden.js\";
+ 
+ 
+ 
+import { nachweisLeer, materialAusPlan } from \"../lib/nachweis.js\";
+import ImportVorschau from \"../modules/einsatzsteuerung/components/ImportVorschau.jsx\";
+ 
+ 
+ 
+import { hinweisSetzen as zusatzHinweisSetzen,
+  EIGENTUM_LABEL, kastenEigentumNormalisieren } from \"../modules/einsatzsteuerung/zusatz.js\";
+ 
+ 
+ 
+import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from \"../lib/treffpunkt.js\";
+import { planungRepository, planBasisUebernehmen } from \"../data/repositories/planung.js\";
+import { maPasst } from \"../lib/maSuche.js\";
+import { queryClient } from \"../data/queryClient.js\";
+import { useQuery } from \"@tanstack/react-query\";
+import { NotificationBell, PushOptIn, NotifyAbweisung } from \"../modules/notifications/index.js\";
+ 
+ 
+ 
+ 
+ 
+ 
+import { notificationsRepository, seedeDemoNotifications, schichtGlockenErledigen } from \"../modules/notifications/repository.js\";
+ 
+ 
+ 
+ 
+import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank, antragStatusMeldung, abwesenheitDatumFehler, DATUM_UNGUELTIG_TEXT, abwesenheitUeberschneidung, ueberschneidungWort, ueberschneidungZeitraum } from \"../modules/abwesenheit/logic.js\";
+ 
+ 
+ 
+const datumFehlerWort=(f)=>tt(DATUM_UNGUELTIG_TEXT)+\" — \"+tt(f&&f.feld===\"bis\"?\"Bis\":\"Von\")+\": \"+((f&&f.wert)||\"\");
+ 
+ 
+ 
+ 
+ 
+import { abwesenheitTor } from \"../modules/abwesenheit/repository.js\";
+import AbwesenheitWaechter from \"../modules/abwesenheit/components/AbwesenheitWaechter.jsx\";
+import { useAbweichungenWelt } from \"../modules/audit/hooks.js\";
+import MaNkErklaerungen from \"../modules/audit/components/MaNkErklaerungen.jsx\";
+import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif, mitteilungNotif } from \"../modules/notifications/ereignisse.js\";
+import { sicheresZiel } from \"../modules/notifications/logic.js\";
+import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, wKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz } from \"../modules/bestaetigung/index.js\";
+ 
+ 
+ 
+import { selbstAntwortErlaubtAusSnap } from \"../modules/bestaetigung/logic.js\";
+import { rueckRepository } from \"../modules/bestaetigung/repository.js\";
+ 
+ 
+import { abschlussRepository } from \"../modules/abschluss/repository.js\";
+import { MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, KraftstoffWaechter, belegFehlt, schichtKoordinaten } from \"../modules/kraftstoff/index.js\";
+ 
+import { lnFehltFuerMa } from \"../modules/ln/logic.js\";
+import { lnAnfrageRepository } from \"../modules/ln/anfrageRepository.js\";
+ 
+ 
+ 
+ 
+ 
+import { seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istLnPflichtig, tankbelegDateien, lnManagementRepository, rechnungRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE, lnAblehnungEskalieren, lnKey, klassischNurLesen, lnDossierRepository } from \"../modules/ln/index.js\";
+import { reTageDesBlocks, boxKey } from \"../modules/ln/management.js\";
+ 
+ 
+import { useLnMenueQuellen } from \"../modules/ln/postfachLage.js\";
+import { useNkQuellen } from \"../lib/audit/nkLage.js\";
+import { useMaterialMenueQuellen, useMaterialVorschauQuellen } from \"../modules/material/index.js\";
+ 
+ 
+import { seedeDemoChat, chatRepository, dispoIch, wocheZuKonvId } from \"../modules/chat/index.js\";
+import { seedeDemoDateien } from \"../modules/dateien/index.js\";
+import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus, useFuhrparkVorschauQuellen, fuhrparkRepository } from \"../modules/fuhrpark/index.js\";
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+import { seedeDemoVerwaltung, useVerwaltung, maPlanbarFuerEinsaetze, funktionenRepository } from \"../modules/verwaltung/index.js\";
+ 
+import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maHausStatus,
+ 
+  bettFuerBaustelle,
+  unterkunftFuerBaustelle, unterkunftPasstZuBaustelle,
+  unterkunftRegelnRepository, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER, REGELN_STANDARD,
+  unterkunftZuordnungRepository, kapazitaetsBilanz,
+ 
+  unterkunftVertragRepository, vertragsHinweis } from \"../modules/unterkunft/index.js\";
+ 
+ 
+ 
+import { wochenplanSignal } from \"../modules/unterkunft/tankgeld.js\";
+import { regelMitKraftstoff } from \"../modules/unterkunft/entscheidung.js\";
+import { unterkunftEntscheidungRegelnRepository } from \"../modules/unterkunft/repository.js\";
+import { kraftstoffRepository } from \"../modules/kraftstoff/repository.js\";
+ 
+ 
+import { kraftstoffOffenZahl, belegeFehlenZahl } from \"../modules/kraftstoff/index.js\";
+import { unterkunftFehltListe, UnterkunftWaechter } from \"../modules/unterkunft/index.js\";
+import FgSchichtIndikator from \"../modules/fahrgemeinschaft/components/FgSchichtIndikator.jsx\";
+import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, fahrtNachPlanaenderungListe, kraftstoffKonflikte, rolleAufTagen, FG_PROBLEM_EMPFAENGER } from \"../modules/fahrgemeinschaft/index.js\";
+import { schichtBereitschaft, BEREITSCHAFT_FARBE, BEREITSCHAFT_WORT } from \"../lib/bereitschaft.js\";
+ 
+import { abschlussAmpel, AMPEL_FARBE, AMPEL_WORT, ISTZEIT_PFLICHT_AB } from \"../modules/durchfuehrung/abschluss.js\";
+ 
+import { istAbweichung, istMeldung } from \"../modules/durchfuehrung/differenz.js\";
+ 
+ 
+import { durchfuehrungRepository } from \"../modules/durchfuehrung/repository.js\";
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+import { zeitbefundRepository } from \"../modules/zeitbefund/repository.js\";
+import { anwesenAuftrag, istAuftrag, einzelneAenderung } from \"../modules/zeitbefund/einbindung.js\";import { zeitKanal } from \"../lib/bugs947/zeitKanal.js\";
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+import { befundKarte, karteOder } from \"../modules/zeitbefund/leser.js\";
+import { ZEITBEFUND_KEY } from \"../modules/zeitbefund/logic.js\";
+ 
+ 
+ 
+import { entscheidungsQuelleAbrechnung,
+  wochenMitAbrechnung, istAbweichungFuerLohn } from \"../modules/zeitbefund/abrechnung.js\";
+import { zeitbefundAus } from \"../modules/zeitbefund/adapter.js\";
+import { abwesenheitsImpakt, schichtAenderungsImpakt } from \"../lib/impakt.js\";
+ 
+ 
+import { seedeDemoUnterkunft } from \"../modules/unterkunft/repository.js\";
+import { distanzRepository, DISTANZ_QK, baremRepository, BAREM_QK,
+  faelleRepository, FAELLE_QK } from \"../modules/einsatzsteuerung/repository.js\";
+import SaatPanel from \"../modules/einsatzsteuerung/components/SaatPanel.jsx\";
+import GeoLauf from \"../modules/einsatzsteuerung/components/GeoLauf.jsx\";
+ 
+ 
+import { DispoFalte, DispoFalten } from \"../modules/einsatzsteuerung/components/DispoFalten.jsx\";
+import { useTelefonHoch } from \"../modules/einsatzsteuerung/useTelefonHoch.js\";
+import { blockReihenfolge, bandInDerReihe } from \"../lib/planung/dispoReihenfolge.js\"; import ZeitumstellungHinweis from \"../modules/schale/components/ZeitumstellungHinweis.jsx\"; import { themenSatz, INVITE_AN_MITARBEITER, INVITE_AN_DISPOSITION, GESENDET_AN_STELLE } from \"../modules/schale/mitteilung-themen.js\"; // SIM5 X18 puis X16 : les pieces de la coque, posees sur la meme ligne — ce fichier est cite par ligne par le LAUF 4, il ne gagne aucune ligne.
+import BaremEditor from \"../modules/einsatzsteuerung/components/BaremEditor.jsx\";
+import AdressenErfassen from \"../modules/einsatzsteuerung/components/AdressenErfassen.jsx\";
+import { saatSichtbar } from \"../modules/einsatzsteuerung/saat.js\";
+import { seedeDemoFahrgemeinschaft } from \"../modules/fahrgemeinschaft/repository.js\";
+import { seedeDemoBuero } from \"../modules/lohn/buero.js\";
+import { vmaRegel, kategorienAusDaten, kategorienVerlauf } from \"../modules/lohn/nachweis.js\";
+import { KATEGORIE_LOHNART, normLohnKonfig, NACHTRAG_SPALTE } from \"../modules/lohn/logic.js\";
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+import { LOHN_EINGAENGE, lohnMonatEinheitlich } from \"../modules/lohn/einheit.js\";
+import { useLohnKonfig } from \"../modules/lohn/hooks.js\";
+import { LOHN_KONFIG_KEY, LOHN_KONDITIONEN_KEY } from \"../modules/lohn/repository.js\";
+import { konditionenAnwenden } from \"../modules/lohn/konditionen.js\";
+import { saetzeCentAm } from \"../modules/zeitbefund/zeiterfassung.js\";
+ 
+import { meineLohnabrechnungen, abrechnungenAnzeigen } from \"../modules/lohn/meineAbrechnungen.js\";
+ 
+ 
+import { darfLohn } from \"../modules/lohn/rechte.js\";
+ 
+ 
+ 
+ 
+ 
+import { AMBER_LESBAR } from \"../modules/lohn/farben.js\";
+ 
+ 
+import { abschlussVermerk, VERMERK_SPALTEN, vermerkFelder } from \"../modules/abschluss/logic.js\";
+import { ABSCHLUSS_KEY } from \"../modules/abschluss/repository.js\";
+ 
+ 
+ 
+ 
+ 
+ 
+import MonatsAbschluss from \"../modules/abschluss/components/MonatsAbschluss.jsx\";
+import { kostenJeKopf } from \"../modules/unterkunft/logic.js\";
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+import { seedeDemoLnKlaerung, klaerungRepository, KLAERUNG_QK } from \"../modules/ln/klaerung.js\";
+ 
+ 
+import { lohnKlaerungRepository } from \"../modules/lohn/klaerung.js\";
+import { seedeDemoStatistik } from \"../modules/statistik/index.js\";
+import { seedeDemoLohn } from \"../modules/lohn/index.js\";
+import { seedeDemoKoordination, KoordinationWaechter } from \"../modules/koordination/index.js\";
+import { StellungnahmeBanner, seedeDemoNotation, useNotation, hinweiseFuerPersonen,
+ 
+  hatOffeneStellungnahme, verursacherFuerBaustelle,
+ 
+  MaStellungnahme } from \"../modules/notation/index.js\";
+import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from \"../modules/diagnose/index.js\";
+import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository, tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG, antragDetailTeile } from \"../modules/antraege/index.js\";
+ 
+ 
+import { seedeDemoAnschlaege, anschlaegeRepository, AushangWarnung } from \"../modules/anschlaege/index.js\";
+import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, artikelLoeschreichweite, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, ueberfaelligGrundLabel, DRAUSSEN_STATUS, normName, mengeZahl, planBedarf, bewegungenLesen, bewegungLesen, gehoertZu } from \"../modules/material/index.js\"; import LagerAbgleich from \"../modules/material/components/LagerAbgleich.jsx\"; import { artikelZuName, einheitlicherName } from \"../modules/material/materialName.js\"; import { engpassKurz, engpassDetail } from \"../modules/material/lagerBedarf.js\";
+ 
+ 
+ 
+import { postfachMaterial } from \"../modules/dateien/logic.js\";
+import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen, doppeltMitFuer, doppelteZuordnung, kaestenFuerZeitraum } from \"../lib/geld.js\";
+ 
+ 
+ 
+import { baustellenLoeschplan, baustelleSidecarsLoeschen, nachDuplikationReindexieren,
+  DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from \"../lib/baustelleCascade.js\";
+import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel } from \"../lib/vertrag.js\";
+ 
+import { setGlobalDemo, kuerzlichGeschrieben, antwortAnwenden } from \"../lib/storage.js\";
+import TutorialHost, { TutorialLeiste } from \"../modules/tutorial/TutorialHost.jsx\";
+import { tutorialAuftrag, tutorialBeenden } from \"../modules/tutorial/sitzung.js\";
+import { demoRolle as tutorialRolle } from \"../lib/tutorial/welt.js\";
+ 
+ 
+import TutorialAnstoss from \"../modules/tutorial-integriert/TutorialAnstoss.jsx\";
+ 
+ 
+import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen } from \"../lib/lohnsaetze.js\";
+import { globalDemoStatus } from \"../modules/demo/global.js\";
+
+
+const {useState,useMemo,useRef,useEffect,useCallback}=React;
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+const KraftstoffBereich=faul(()=>import(\"../modules/kraftstoff/components/KraftstoffBereich.jsx\"));
+const KraftstoffLeitstand=faul(()=>import(\"../modules/kraftstoff/components/KraftstoffLeitstand.jsx\"));
+const DatencenterView=faul(()=>import(\"../modules/datencenter/components/DatencenterView.jsx\"));
+const SakraLnBereich=faul(()=>import(\"../modules/ln/components/SakraLnBereich.jsx\"));
+ 
+const KastenLeistungsnachweise=faul(()=>import(\"../modules/ln/components/LnNachweisListe.jsx\").then((m)=>({default:m.KastenLeistungsnachweise})));
+ 
+ 
+ 
+const MaDokument=faul(()=>import(\"../components/MaDokument.jsx\"));
+ 
+const KundenModusSperre=faul(()=>import(\"../components/KundenModus.jsx\").then((m)=>({default:m.KundenModusSperre})));
+ 
+ 
+ 
+ 
+ 
+const SakraMappe=faul(()=>import(\"../components/SakraMappe.jsx\"));
+const LnManagementView=faul(()=>import(\"../modules/ln/components/LnManagementView.jsx\"));
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+const LnDossier=faul(()=>import(\"../modules/ln/components/LnDossier.jsx\"));
+const MaChatSchichten=faul(()=>import(\"../modules/chat/components/MaChatSchichten.jsx\"));
+ 
+const DispoChatFaeden=faul(()=>import(\"../modules/chat/components/DispoChatFaeden.jsx\"));
+ 
+const DispoPosteingang=faul(()=>import(\"../modules/chat/components/DispoPosteingang.jsx\"));
+const BaustellenPostfach=faul(()=>import(\"../modules/dateien/components/BaustellenPostfach.jsx\"));
+const FuhrparkBereich=faul(()=>import(\"../modules/fuhrpark/components/FuhrparkBereich.jsx\"));
+const VerwaltungBereich=faul(()=>import(\"../modules/verwaltung/components/VerwaltungBereich.jsx\"));
+ 
+const KundenStammdaten=faul(()=>import(\"../modules/verwaltung/components/KundenStammdaten.jsx\"));
+ 
+ 
+ 
+ 
+const FunktionsListe=faul(()=>import(\"../modules/verwaltung/components/FunktionsListe.jsx\"));
+const UnterkunftBereich=faul(()=>import(\"../modules/unterkunft/components/UnterkunftBereich.jsx\"));
+const FahrgemeinschaftBereich=faul(()=>import(\"../modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx\"));
+ 
+const ErsatzKetteHost=faul(()=>import(\"../modules/ketten/components/ErsatzKetteHost.jsx\"));
+const StatistikBereich=faul(()=>import(\"../modules/statistik/components/StatistikBereich.jsx\"));
+const LohnBereich=faul(()=>import(\"../modules/lohn/components/LohnBereich.jsx\"));
+ 
+ 
+ 
+ 
+ 
+const KonditionenGueltigAb=faul(()=>import(\"../modules/lohn/components/KonditionenGueltigAb.jsx\"));
+const TeamleiterBereich=faul(()=>import(\"../modules/koordination/components/TeamleiterBereich.jsx\"));
+const GfCockpit=faul(()=>import(\"../modules/koordination/components/GfCockpit.jsx\"));
+ 
+ 
+const NkRegister=faul(()=>import(\"../modules/audit/components/NkRegister.jsx\"));
+const MaAbweichungMelden=faul(()=>import(\"../modules/audit/components/MaAbweichungMelden.jsx\"));
+ 
+const QmUebersicht=faul(()=>import(\"../modules/audit/components/QmUebersicht.jsx\"));
+ 
+const AuditMappe=faul(()=>import(\"../modules/audit/components/AuditMappe.jsx\"));
+const AssistentFrage=faul(()=>import(\"../modules/assistent/components/AssistentFrage.jsx\"));
+const PlanungsPanel=faul(()=>import(\"../modules/einsatzsteuerung/components/PlanungsPanel.jsx\"));
+const TodoEcke=faul(()=>import(\"../modules/todo/components/TodoEcke.jsx\"));
+ 
+ 
+ 
+ 
+ 
+ 
+const AufgabeSchirm=faul(()=>import(\"../modules/todo/components/AufgabeSchirm.jsx\"));
+const StellungnahmeBereich=faul(()=>import(\"../modules/notation/components/StellungnahmeBereich.jsx\"));
+const DiagnoseView=faul(()=>import(\"../modules/diagnose/components/DiagnoseView.jsx\"));
+const VerlaufView=faul(()=>import(\"../modules/verlauf/components/VerlaufView.jsx\")); // n°99
+ 
+const DokumentationBereich=faul(()=>import(\"../modules/dokumentation/components/DokumentationBereich.jsx\"));
+const AbwesenheitenView=faul(()=>import(\"../modules/abwesenheit/components/AbwesenheitenView.jsx\")); // n°103
+const ProjekteBereich=faul(()=>import(\"../modules/projekte/components/ProjekteBereich.jsx\")); // n°108
+const SonstigeAntraegeBereich=faul(()=>import(\"../modules/antraege/components/SonstigeAntraegeBereich.jsx\"));
+const MaSonstigeAntraege=faul(()=>import(\"../modules/antraege/components/MaSonstigeAntraege.jsx\"));
+const SchwarzesBrett=faul(()=>import(\"../modules/anschlaege/components/SchwarzesBrett.jsx\"));
+const MaAnschlaege=faul(()=>import(\"../modules/anschlaege/components/MaAnschlaege.jsx\"));
+ 
+const MaterialVerfolgung=faul(()=>import(\"../modules/material/components/MaterialVerfolgung.jsx\"));
+const MaterialLage=faul(()=>import(\"../modules/material/components/MaterialLage.jsx\"));
+ 
+ 
+ 
+ 
+ 
+ 
+const MaterialLageVerbrauch=faul(()=>import(\"../modules/material/components/MaterialLageVerbrauch.jsx\"));
+const MaterialVerbrauchsart=faul(()=>import(\"../modules/material/components/MaterialVerbrauchsart.jsx\"));
+ 
+ 
+import { bedarfPrognose, stornoKaskade } from \"../modules/material/bestandslage.js\";
+ 
+ 
+ 
+import JosanWahl from \"../modules/gemeinsam/JosanWahl.jsx\";
+const MaterialMaBereich=faul(()=>import(\"../modules/material/components/MaterialMaBereich.jsx\"));
+
+ 
+
+
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+ 
+
+
+ 
+function exportSeedApp(data,hinweise,toast){
+  try{
+    const seed={weeks:data.weeks.map(packWeek),
+      stammdaten:seedStammdaten(data.stammdaten,{dispoPin:\"x\"+Math.random().toString(36).slice(2,10),rollen:ROLLEN_DEF}),
+      hinweise:hinweise||{}};
+    const doc=document.documentElement.cloneNode(true);
+    const root=doc.querySelector(\"#root\");
+    if(root)root.innerHTML='<div id=\"boot0\">Josan Einsatzplanung wird geladen …</div>';
+    doc.querySelectorAll(\"script[data-seed]\").forEach(s=>s.remove());
+    const s=document.createElement(\"script\");s.setAttribute(\"data-seed\",\"1\");
+    s.textContent=\"window.__SEED__=\"+JSON.stringify(seed).replace(/<\\/script/gi,\"<\\\\/script\")+\";\";
+    const babel=doc.querySelector('script[type=\"text/babel\"]');
+    if(!babel)throw new Error(\"Quelltext nicht gefunden\");
+    babel.parentNode.insertBefore(s,babel);
+    downloadText(`Josan_App_mit_Daten_${heuteIso()}.html`,\"<!DOCTYPE html>\\n\"+doc.outerHTML,\"text/html\");
+    toast&&toast(tt(\"App-Datei mit eingebetteten Daten erzeugt — an die Mitarbeiter weitergeben\"));
+  }catch(e){toast&&toast(\"Export fehlgeschlagen: \"+e.message,\"err\");}}
+
+
+ 
+const Ic=({d,size=18,sw=1.8})=><svg width={size} height={size} viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth={sw} strokeLinecap=\"round\" strokeLinejoin=\"round\">{d}</svg>;
+const I={
+ cockpit:<Ic d={<><rect x=\"3\" y=\"3\" width=\"7\" height=\"9\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"5\" rx=\"1.5\"/><rect x=\"14\" y=\"12\" width=\"7\" height=\"9\" rx=\"1.5\"/><rect x=\"3\" y=\"16\" width=\"7\" height=\"5\" rx=\"1.5\"/></>}/>,
+ plan:<Ic d={<><rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"2\"/><path d=\"M3 9h18M8 2v4M16 2v4\"/></>}/>,
+ chart:<Ic d={<><path d=\"M3 21h18\"/><rect x=\"5\" y=\"11\" width=\"3\" height=\"7\" rx=\".8\"/><rect x=\"10.5\" y=\"6\" width=\"3\" height=\"12\" rx=\".8\"/><rect x=\"16\" y=\"9\" width=\"3\" height=\"9\" rx=\".8\"/></>}/>,
+ grid:<Ic d={<><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18M3 15h18M9 3v18M15 3v18\"/></>}/>,
+ rows:<Ic d={<><path d=\"M4 6h16M4 12h16M4 18h10\"/></>}/>,
+ send:<Ic d={<><path d=\"M22 2 11 13\"/><path d=\"M22 2 15 22l-4-9-9-4 20-7z\"/></>}/>,
+ inbox:<Ic d={<><path d=\"M22 12h-6l-2 3h-4l-2-3H2\"/><path d=\"M5 5h14l3 7v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6l3-7z\"/></>}/>,
+ mail:<Ic d={<><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3 7 9 6 9-6\"/></>}/>,
+ chat:<Ic d={<><path d=\"M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z\"/><path d=\"M9 11h.01M13 11h.01M17 11h.01\"/></>}/>,
+ doc:<Ic d={<><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6M9 13h6M9 17h6\"/></>}/>,
+ users:<Ic d={<><path d=\"M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2\"/><circle cx=\"10\" cy=\"7\" r=\"4\"/><path d=\"M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8\"/></>}/>,
+ logout:<Ic d={<><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"M16 17l5-5-5-5M21 12H9\"/></>}/>,
+ 
+ 
+ 
+ zurueck:<Ic d={<path d=\"M19 12H5M12 19l-7-7 7-7\"/>}/>,
+ wallet:<Ic d={<><rect x=\"2\" y=\"6\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M2 10h20M16 15h2\"/></>}/>,
+ user:<Ic d={<><path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/></>}/>,
+ clock:<Ic d={<><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></>}/>,
+ print:<Ic d={<><path d=\"M6 9V3h12v6\"/><rect x=\"3\" y=\"9\" width=\"18\" height=\"8\" rx=\"2\"/><path d=\"M6 17h12v4H6z\"/></>}/>,
+ copy:<Ic d={<><rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></>}/>,
+ plus:<Ic d={<path d=\"M12 5v14M5 12h14\"/>}/>,
+ alert:<Ic d={<><path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/></>}/>,
+ check:<Ic d={<path d=\"M20 6 9 17l-5-5\"/>}/>,
+ excel:<Ic d={<><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6M9 13l6 6M15 13l-6 6\"/></>}/>,
+ camera:<Ic d={<><path d=\"M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/></>}/>,
+ fuel:<Ic d={<path d=\"M12 3.2C15.4 7.3 18 10.6 18 13.4a6 6 0 0 1-12 0C6 10.6 8.6 7.3 12 3.2z\"/>}/>,
+ box:<Ic d={<><path d=\"M21 8 12 3 3 8v8l9 5 9-5V8z\"/><path d=\"M3 8l9 5 9-5M12 13v8\"/></>}/>,
+ qr:<Ic d={<><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><path d=\"M14 14h3v3h-3zM19 19h2v2h-2zM14 19h2M19 14h2\"/></>}/>,
+ euro:<Ic d={<><path d=\"M18 6.5A7.5 7.5 0 1 0 18 17.5\"/><path d=\"M4 10.5h9M4 13.5h9\"/></>}/>,
+ calc:<Ic d={<><rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01\"/></>}/>,
+};
+
+ 
+function Ring({pct,size=64,color=C.prim,label}){const r=(size-8)/2;const c=2*Math.PI*r;const p=Math.min(1,Math.max(0,+pct||0));
+  return(<div className=\"ring-wrap\"><svg width={size} height={size}>
+    <circle cx={size/2} cy={size/2} r={r} stroke={C.lineSoft} strokeWidth=\"7\" fill=\"none\"/>
+    <circle cx={size/2} cy={size/2} r={r} stroke={color} strokeWidth=\"7\" fill=\"none\" strokeLinecap=\"round\"
+      strokeDasharray={c} strokeDashoffset={c*(1-p)} transform={`rotate(-90 ${size/2} ${size/2})`} style={{transition:\"stroke-dashoffset .5s\"}}/>
+    <text x=\"50%\" y=\"52%\" dominantBaseline=\"middle\" textAnchor=\"middle\" fontSize={size*0.24} fontWeight=\"800\" fill={C.ink}>{Math.round(p*100)}%</text>
+  </svg>{label&&<span className=\"ring-label\">{label}</span>}</div>);}
+function Spark({values,color=C.prim,h=44,fmt}){const roh=Array.isArray(values)?values:[];const vs=roh.map(x=>Math.max(0,+x||0));const max=Math.max(1,...vs);const bw=100/Math.max(1,vs.length);
+  return(<svg className=\"spark\" viewBox=\"0 0 100 40\" preserveAspectRatio=\"none\" style={{height:h}}>
+    {vs.map((v,i)=><rect key={i} x={i*bw+bw*0.15} width={bw*0.7} y={40-(v/max)*36-2} height={(v/max)*36+2} rx=\"1.5\" fill={color} opacity={0.35+0.65*(v/max)}>
+      <title>{fmt?fmt(roh[i],i):String(Math.round((+roh[i]||0)*10)/10)}</title></rect>)}
+  </svg>);}
+ 
+ 
+ 
+ 
+ 
+function Sec({n,t,sub,children,actions,anker}){return(<section className=\"sec\" data-anker={anker||undefined}>
+  <div className=\"sec-h\"><span className=\"sec-n\">{n}</span><span className=\"sec-t\">{ttSatz(t)}</span>
+    {actions&&<span className=\"sec-act\">{actions}</span>}</div>
+  {sub&&<div className=\"sec-sub\">{ttSatz(sub)}</div>}<div className=\"sec-b\">{children}</div></section>);}    
+ 
+function StammTextFeld({wert=\"\",anzeigen=(v)=>String(v??\"\"),normalisieren=(v)=>v,onSpeichern,...props}){
+  const extern=anzeigen(wert);const[text,setText]=useState(extern);const ref=useRef(null);
+  useEffect(()=>setText(extern),[extern]);
+ 
+ 
+ 
+ 
+  useEffect(()=>{if(text===extern)return;const el=ref.current;
+    if(!el||(typeof document!==\"undefined\"&&document.activeElement===el))return;
+    const t=setTimeout(()=>{if(ref.current&&document.activeElement!==ref.current)speichern({target:ref.current});},120);
+    return()=>clearTimeout(t);},[text]);  
+ 
+ 
+ 
+ 
+ 
+  const speichern=(e)=>{const roh=e&&e.target&&typeof e.target.value===\"string\"?e.target.value:text;
+    const neu=normalisieren(roh);setText(anzeigen(neu));
+    if(neu!==normalisieren(wert))onSpeichern&&onSpeichern(neu);};
+  return <input {...props} ref={ref} value={text} onChange={e=>setText(e.target.value)} onBlur={speichern}
+    onKeyDown={e=>{if(e.key===\"Enter\")e.currentTarget.blur();}}/>;
+}
+ 
+ 
+ 
+ 
+function Kpi({l,v,c,ic,onOpen}){
+  const auf=onOpen?{className:\"kpi klickbar\",role:\"button\",tabIndex:0,title:tt(\"Öffnen\"),
+    onClick:onOpen,onKeyDown:(ev)=>{if(ev.key===\"Enter\"||ev.key===\" \"){ev.preventDefault();onOpen();}}}
+    :{className:\"kpi\"};
+  return(<div {...auf}><div className=\"ka\" style={{background:c||C.ink}}/>
+  <div className=\"kpi-row\"><div className={\"kv\"+(String(v??\"\").length>10?\" long\":\"\")} style={{color:c||C.ink}}>{v}</div>{ic&&<span className=\"kic\" style={{color:c||C.slate}}>{ic}</span>}</div>
+  <div className=\"kl\">{tt(l)}</div></div>);}
+function Empty({children}){return<div className=\"empty\">{typeof children===\"string\"?tt(children):children}</div>;}
+ 
+ 
+function KeineWoche({go}){return(<Empty>
+  <p style={{marginTop:0,fontWeight:700}}>{tt(\"Keine Woche vorhanden.\")}</p>
+  {go&&<button className=\"btn-prim\" style={{width:\"auto\"}} onClick={()=>go(\"plan\")}>➕ {tt(\"Woche anlegen\")}</button>}
+  <div className=\"hint\" style={{marginTop:10}}>{tt(\"Die Disposition beginnt direkt in der App — ein Excel-Import bleibt optional.\")}</div>
+</Empty>);}
+function applyUi(u){const r=document.documentElement;
+  r.dataset.theme=(u&&u.theme===\"dunkel\")?\"dark\":\"light\";
+ 
+ 
+  r.dataset.fs=(u&&(u.fsProzent!=null?u.fsProzent>100:u.fs===\"gross\"))?\"big\":\"norm\";
+  schriftAnwenden(r,u);}
+const FOTO={};
+function Avatar({id,name,size=44}){
+  const[src,setSrc]=useState(FOTO[id]??null);
+  useEffect(()=>{let on=true;
+    if(FOTO[id]!==undefined){setSrc(FOTO[id]);return;}
+    if(!id){setSrc(null);return;}
+    sGet(\"foto:\"+id,null).then(v=>{FOTO[id]=v;if(on)setSrc(v);});
+    return()=>{on=false;};},[id]);
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  return src?<img className=\"av-img\" style={{width:size,height:size}} src={src} alt=\"\"/>
+    :<div className=\"av\" aria-hidden=\"true\" style={{width:size,height:size,fontSize:Math.round(size*0.36)}}>{initials(name||\"?\")}</div>;}
+function LogoChip({h=26}){return<span className=\"logo-chip\"><img src=\"/logo.png\" alt=\"Josan-Bahnbetrieb\" style={{height:h}}/></span>;}
+
+ 
+function WelcomeSplash({name,id,onDone}){
+ 
+  const vor=(name||\"\").split(\" \")[0]||\"\";
+  const h=new Date().getHours();
+  const greet=h<5?tt(\"Schöne Nacht\"):h<11?tt(\"Guten Morgen\"):h<14?tt(\"Hallo\"):h<18?tt(\"Guten Tag\"):tt(\"Guten Abend\");
+  useEffect(()=>{const t=setTimeout(onDone,2400);return()=>clearTimeout(t);},[]);
+  return(<div className=\"wtoast\" onClick={onDone}>
+    {id&&<Avatar id={id} name={name||\"\"} size={28}/>}
+    <span className=\"wtoast-t\"><b>{greet}{vor?\", \"+vor:\"\"}</b> <span className=\"wtoast-wave\">👋</span></span>
+  </div>);
+}
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+export const HAUS_STUFEN=[\"vorhanden\",\"andere_baustelle\",\"fehlt\",\"pruefung\",\"nicht_notwendig\"];
+ 
+ 
+export const hausStufeSeau=(stufe)=>(stufe===\"fehlt\"||stufe===\"andere_baustelle\")?\"fall\"
+  :stufe===\"pruefung\"?\"unklar\":\"kein\";
+
+ 
+export const stableJson=(v)=>{
+  const norm=(x)=>{
+    if(Array.isArray(x))return x.map(norm);
+    if(x&&typeof x===\"object\")return Object.keys(x).sort()
+      .reduce((o,k)=>{o[k]=norm(x[k]);return o;},{});
+    return x;
+  };
+  try{return JSON.stringify(norm(v));}catch{return String(v);}
+};
+
+ 
+ 
+ 
+export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}={}){
+  const[data,setData]=useState(null);
+  const[loaded,setLoaded]=useState(false);
+  const[screen,setScreen]=useState(\"landing\");
+  const[session,setSession]=useState(null);
+  const[viewAsMa,setViewAsMa]=useState(null);   // Master/Chefin : voir la vue d'un Mitarbeiter précis
+  const[welcome,setWelcome]=useState(null);     // accueil premium à la connexion
+  const[kundenSperre,setKundenSperre]=useState(()=>kundenModusGemerkt()); // L5 §3.5 : un rechargement retombe sur le verrou
+  const welcomedRef=useRef(false);
+ 
+  const ablaufGemeldetRef=useRef(false);
+  const routedRef=useRef(false);
+ 
+ 
+  const dpEintragRef=useRef(null);
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const[,setSprachStand]=useState(0);
+  useEffect(()=>{if(typeof window===\"undefined\")return undefined;
+    const bereit=()=>setSprachStand(n=>n+1);
+    window.addEventListener(\"josan:sprache-bereit\",bereit);
+    return()=>window.removeEventListener(\"josan:sprache-bereit\",bereit);},[]);
+ 
+  const demoOn=typeof sessionStorage!==\"undefined\"&&sessionStorage.getItem(\"josan_demo\")===\"1\";
+ 
+ 
+ 
+ 
+ 
+  const tutAuftrag=useMemo(()=>tutorialAuftrag(),[]);
+  const[tutOffen,setTutOffen]=useState(null);
+  const tutOeffnen=useCallback((sicht)=>setTutOffen({sicht:typeof sicht===\"string\"?sicht:null}),[]);
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const tutRolleRef=useRef(false);
+  const setDemoMode=(on)=>{try{if(on)sessionStorage.setItem(\"josan_demo\",\"1\");else sessionStorage.removeItem(\"josan_demo\");}catch{}location.reload();};
+ 
+  const applyDemoRole=(v)=>{setViewAsMa(null);setWelcome(null);
+    if(v===\"new\"){const mas=data?.stammdaten?.mitarbeiter||[];const m=mas[0];
+      if(m){setStammdaten({...data.stammdaten,mitarbeiter:mas.map(x=>x.id===m.id?{...x,setupOk:false}:x)});setSession({role:\"ma\",name:m.name});setScreen(\"ma\");}return;}
+    if(v.startsWith(\"d:\")){setSession({role:\"dispo\",drole:v.slice(2)});setScreen(\"dispo\");}
+    else if(v.startsWith(\"m:\")){setSession({role:\"ma\",name:v.slice(2)});setScreen(\"ma\");}};
+ 
+  useMemo(()=>{setDemo(demoOn||!!(account&&account.__devDemo));},[account,demoOn]);
+  const[wi,setWi]=useState(0);
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const[dispoVorschau,setDispoVorschau]=useState(null);
+  const[antraege,setAntraegeS]=useState([]);
+  const[hinweise,setHinweiseS]=useState({});
+  const[conf,setConfS]=useState({});
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const[durchfuehrung,setDurchfuehrungState]=useState(null);
+  const[conf2,setConf2State]=useState(null);
+  const confGeladen=(v)=>{const n=schluesselKarteNormalisieren(v);if(n!==v)sSet(\"state:conf\",n);setConfS(n);return n;};
+  const waGeladen=(v)=>{const n=schluesselKarteNormalisieren(v);if(n!==v)sSet(\"state:wa\",n);setWaStateS(n);return n;};
+  const conf2Geladen=(v)=>{const n=schluesselKarteNormalisieren(v);if(n!==v)sSet(\"state:conf2\",n);setConf2State(n);return n;};
+  const dfGeladen=(v)=>{const n=schluesselKarteNormalisieren(v);if(n!==v)sSet(\"state:durchfuehrung\",n);setDurchfuehrung(n);setDurchfuehrungState(n);return n;};
+  const[waState,setWaStateS]=useState({});
+  const[msgs,setMsgsS]=useState([]);
+  const[lohn,setLohnS]=useState([]);
+  const[fin,setFinS]=useState(FIN_DEF);
+  const[fuelwk,setFuelwkS]=useState({});
+  const[lohnAb,setLohnAbS]=useState({});
+  const[abschluss,setAbschlussS]=useState({});
+  const[qualis,setQualisS]=useState(null);   // B3 : null = pas encore lu · [] = lu et vide · liste = lu
+  const[rechnreg,setRechnregS]=useState({stand:\"\",rows:[]});
+  const[lnState,setLnStateS]=useState({});
+  const[ist,setIstS]=useState({});
+  const[verf,setVerfS]=useState({});
+  const[brett,setBrettS]=useState([]);
+  const[brettAck,setBrettAckS]=useState({});
+  const[psaq,setPsaqS]=useState({});
+  const[anwesen,setAnwesenS]=useState({});
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const[zeitbefunde,setZeitbefundeS]=useState(null);
+  const[dispoProfiles,setDispoProfilesS]=useState({}); // infos perso des accès Disposition (nom, tel, anniversaire) — partagé
+  const[dispoMsgs,setDispoMsgsS]=useState([]);          // messages directs Dispo ↔ Dispo (avec copie/CC)
+  const[showroom,setShowroomS]=useState([]);            // Showroom : fil d'échange commun de la Disposition
+  const[ui,setUiS]=useState(normUi({}));
+  const[toasts,setToasts]=useState([]);
+  const fileRef=useRef();const saveT=useRef({});
+ 
+ 
+ 
+ 
+ 
+  const frischLesen=useRef(null);
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const toast=useCallback((msg,type=\"ok\")=>{const id=uid();
+    setToasts(t=>[...t,{id,msg:toastText(msg),type}]);
+    setTimeout(()=>setToasts(t=>t.filter(x=>x.id!==id)),TOAST_MS[type]||TOAST_MS.ok);},[]);
+
+ 
+ 
+ 
+ 
+ 
+  useEffect(()=>{ladeDiagnose();const off=installFehlerCapture();return off;},[]);
+
+ 
+ 
+ 
+ 
+  const droleList=useMemo(()=>droleListe(account),[account]);
+  const droleKey=account&&account.email?(\"josan_drole:\"+emLow(account.email)):\"josan_drole\";
+ 
+  const chooseDrole=(d)=>{if(!droleList.includes(d))return;
+    try{sessionStorage.setItem(droleKey,d);}catch{}
+    setViewAsMa(null);setSession({role:\"dispo\",drole:d});setScreen(\"dispo\");};
+ 
+  const zurProfilwahl=()=>{try{sessionStorage.removeItem(droleKey);}catch{}
+    setViewAsMa(null);setSession(null);setScreen(\"profilwahl\");};
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const kontoWelt=sitzungsWelt({welt,role:account&&account.role});
+  const akteDesKontos=useMemo(()=>account&&account.role===\"disposition\"
+    ?eigeneAkte({mitarbeiterId:account.mitarbeiter_id,email:account.email,
+      mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null})
+    :null,[account,data]);
+  const eigeneFiche=kontoWelt===WELT_MA?akteDesKontos:null;
+ 
+ 
+  const chooseEigeneAkte=()=>{if(!eigeneFiche)return;
+    try{sessionStorage.setItem(droleKey,EIGENE_AKTE);}catch{}
+    setViewAsMa(null);setSession({role:\"ma\",name:eigeneFiche.name});setScreen(\"ma\");};
+  useEffect(()=>{
+    if(routedRef.current||!account)return; // router UNE seule fois (sinon écrase les bascules démo)
+    if(account.role===\"disposition\"){
+ 
+    if(kontoWelt===WELT_MA){const z=maWeltEinstieg({mitarbeiterId:account.mitarbeiter_id,email:account.email,mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null});
+      if(z.ziel===\"ma\"){setViewAsMa(null);setSession({role:\"ma\",name:z.name});setScreen(\"ma\");routedRef.current=true;}
+      else if(z.ziel===\"verweigert\"&&onWeltVerweigert){routedRef.current=true;onWeltVerweigert(z.grund);}
+      return;}
+    let rem=null;try{rem=sessionStorage.getItem(droleKey);}catch{}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+      if(!data)return;
+      const ein=profilEinstieg({droleList,akte:eigeneFiche,gemerkt:rem,kontoDrole:account.drole,keinProfil:KEIN_PROFIL});
+ 
+      if(ein.ziel===\"wahl\"){setScreen(\"profilwahl\");routedRef.current=true;return;}
+ 
+      if(ein.ziel===\"ma\"){setViewAsMa(null);setSession({role:\"ma\",name:ein.name});setScreen(\"ma\");routedRef.current=true;return;}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+      setSession({role:\"dispo\",drole:ein.drole});
+      setScreen(\"dispo\");routedRef.current=true;
+    }else if(account.role===\"mitarbeiter\"){
+      if(kontoWelt!==WELT_MA){routedRef.current=true;if(onWeltVerweigert)onWeltVerweigert(\"kein_dispo\");return;} // 14.10 — jamais la Disposition
+ 
+ 
+ 
+ 
+ 
+      const ziel=maStartZiel({role:account.role,mitarbeiterId:account.mitarbeiter_id,
+        email:account.email,mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null});
+      if(ziel.ziel!==\"ma\")return; // on retrouve le nom une fois les données chargées
+      setSession({role:\"ma\",name:ziel.name});setScreen(\"ma\");routedRef.current=true;
+    }
+  },[account,data]);
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const rechteToastRef=useRef(\"\");
+  useEffect(()=>{
+    if(!account||account.role!==\"disposition\")return;
+    if(!session||session.role!==\"dispo\")return;
+    const jetzt=session.drole;
+    if(!jetzt||droleList.includes(jetzt))return;
+ 
+    const neu=droleList[0]||KEIN_PROFIL;
+ 
+ 
+    try{if(sessionStorage.getItem(droleKey)===jetzt)sessionStorage.removeItem(droleKey);}catch{ }
+    setViewAsMa(null);
+    setSession({role:\"dispo\",drole:neu});
+    if(rechteToastRef.current!==jetzt){rechteToastRef.current=jetzt;
+      toast(`${DROLE_LABEL[jetzt]||jetzt} — ${tt(\"Deine Rolle wurde geändert. Diese Ansicht ist für dein Profil nicht mehr freigegeben.\")}`,\"warn\");}
+  },[droleList.join(\"|\"),session&&session.drole,account&&account.id]);
+
+ 
+ 
+ 
+ 
+  useEffect(()=>{
+    if(!session){setVerlaufAkteur(null);return;}
+ 
+ 
+    if(session.role===\"ma\")setVerlaufAkteur({name:session.name||\"\",rolle:\"mitarbeiter\",drole:\"mitarbeiter\"});
+    else setVerlaufAkteur({name:dispoVorname(account?.email,dispoProfiles)||account?.email||\"\",
+      rolle:session.drole||\"dispo\",drole:session.drole||\"\"});
+  },[session,account,dispoProfiles]);
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const planFolgerLauf=useRef(false);const planFolgerWartet=useRef(false);const frisch=useRef({});const verankerRef=useRef(null);const kopierRef=useRef(null);const[planFolgerAnstoss,setPlanFolgerAnstoss]=useState(0);
+  const planFolgerSatzRef=useRef(\"\");
+ 
+ 
+ 
+ 
+  useEffect(()=>{
+    if(!session||session.role!==\"dispo\")return undefined;
+    if(!data||!Array.isArray(data.weeks)||!data.weeks.length)return undefined;
+    const id=setTimeout(()=>{
+      if(planFolgerLauf.current){planFolgerWartet.current=true;return;}
+      planFolgerLauf.current=true;
+      import(\"../lib/dokument/planFolger.js\").then(async({planFolgen,planFolgerSatz})=>{
+        const von=verlaufAkteur()?.name||DROLE_LABEL[session.drole]||\"Disposition\";
+        const b=await planFolgen(data,{ablage:dokumentAblage,von});
+        const satz=planFolgerSatz(b);
+ 
+ 
+        if(!b.nichtGemessen)console.info(\"[planFolger]\",JSON.stringify({grappen:b.grappen,ln:b.ln,checkliste:b.checkliste,uebersprungen:b.uebersprungen}));
+        if(satz&&planFolgerSatzRef.current!==satz){planFolgerSatzRef.current=satz;
+          toast(`${tt(\"Aus dem Wochenplan abgeleitet\")}: ${satz}`);}
+      }).catch((e)=>console.warn(\"[planFolger]\",e)).finally(()=>{planFolgerLauf.current=false;if(planFolgerWartet.current){planFolgerWartet.current=false;setPlanFolgerAnstoss(x=>x+1);}});
+    },2000);
+    return()=>clearTimeout(id);
+  },[account,session&&session.role,session&&session.drole,data&&data.weeks,data&&data.stammdaten,planFolgerAnstoss]);
+ 
+ 
+ 
+  useEffect(()=>{setSchreibRechteAktuell((data&&data.stammdaten&&data.stammdaten.schreibrechte)||null);},[data]);useEffect(()=>{frisch.current={antraege,conf,waState,msgs,lohn,abschluss,lnState,ist,dispoMsgs,showroom,stammdaten:(data&&data.stammdaten)||null,weeks:(data&&data.weeks)||null};},[antraege,conf,waState,msgs,lohn,abschluss,lnState,ist,dispoMsgs,showroom,data]);useEffect(()=>{const nach=(data&&data.weeks)||null;const vor=verankerRef.current;verankerRef.current=nach;if(vor&&nach&&vor!==nach)setWi(i=>wocheNeuVerankern(vor,nach,i));},[data]);
+
+ 
+  useEffect(()=>{
+    if(welcomedRef.current||!session)return;
+    if(session.role===\"ma\"){if(!data)return;
+ 
+      const m=maByName(data.stammdaten,session.name);
+      setWelcome({name:vornameVon(session.name),id:m?.id||null});}
+ 
+ 
+    else if(session.role===\"dispo\"){setWelcome({name:dispoVorname(account?.email,dispoProfiles),id:account?.email?dpAvatarId(account.email):null});}
+    else return;
+    welcomedRef.current=true;
+  },[session,data]);
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  useEffect(()=>{
+    if(ablaufGemeldetRef.current||!session||!data)return;
+    ablaufGemeldetRef.current=true;
+    ablaufAmBootMelden(data.stammdaten).catch(e=>console.warn(\"[boot] Ablauf-Meldung\",e));
+  },[session,data]);
+
+  useEffect(()=>{
+    if(!tutAuftrag||!demoOn||!data||tutRolleRef.current)return;
+    tutRolleRef.current=true;
+    const rolle=tutorialRolle(tutAuftrag.profil,data.stammdaten&&data.stammdaten.mitarbeiter);
+    if(rolle)applyDemoRole(rolle);else tutorialBeenden();
+  },[data]);
+
+ 
+  useEffect(()=>{
+    if(!(demoOn||(account&&account.__devDemo))||data)return;
+    const d=demoData();
+    setData({weeks:d.weeks.map(w=>unpackWeek(packWeek(w))),stammdaten:normSd(d.stammdaten)});
+    setWi(d.weeks.length>1?1:0);
+    const S=d.demoStates||{};
+    setAntraegeS(S.antraege||[]);setMsgsS(S.msgs||[]);setBrettS(S.brett||[]);setBrettAckS(S.brettack||{});
+    setLnStateS(S.ln||{});setIstS(S.ist||{});setVerfS(S.verf||{});setAnwesenS(S.anwesen||{});setPsaqS(S.psaq||{});
+ 
+ 
+ 
+ 
+    import(\"../lib/demo/hostMagazine.demodata.js\").then((m)=>{
+      const p={demo:DEMO,sGet,sSet,sSeriell};
+      return Promise.all([m.demoHostMagazineVersen(S,p),m.demoStammdatenVersen(normSd(d.stammdaten),p)]);
+    }).catch((e)=>console.warn(\"[demo] Magazine\",e));
+    setQualisS(Array.isArray(S.qualis)?S.qualis:[]);setFuelwkS(S.fuelwk||{});setHinweiseS(S.hinweise||{});setConfS(S.conf||{});
+    setRechnregS(S.rechnreg||{stand:\"\",rows:[]});setFinS(normFin(S.finanzen||null));
+    setDispoProfilesS(S.dispoprofiles||{});setDispoMsgsS(S.dispomsgs||[]);setShowroomS(S.showroom||[]);
+ 
+    seedeDemoBestaetigung(d.weeks[d.weeks.length>1?1:0]);
+ 
+    seedeDemoKraftstoff(d.weeks);
+ 
+ 
+ 
+    setLnStateS(seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{})));
+    seedeDemoSakraKanal(d); // P4 : canal groupe LN-Management ↔ Sakras (Wortlaut §14)
+    seedeDemoChat(d).catch(e=>console.warn(\"[demo] Chat\",e)); // P6 : chat par Schicht — Dorian : 2 Schicht-Gruppen (Team) + 1 Privatchat (Wortlaut §4)
+    seedeDemoAnschlaege(); // P6 : Schwarzes Brett — 2 Anschläge, dont 1 gezielt (Sakras) (Wortlaut §7-P6)
+    seedeDemoDateien(d.weeks).catch(e=>console.warn(\"[demo] Dateien\",e)); // P6 : Eingang (fichiers classés par domaine) + Baustellen-Postfach (photos du chantier)
+    seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, PSA & Kleidung, medizinisch
+    seedeDemoStatistik(); // P7 : décisions de Zuordnung (1 Vorschlag ouvert, 1 bestätigt, 1 manuell) + 1 Kosten propre (Statistiker)
+    seedeDemoLohn(); // P7 : Lohn-Konfig einstellbar (Ausfall bezahlt ohne Zuschläge, Rundung, Ziel h)
+    seedeDemoMaterial(); // Correction 18.07 : inventaire réel du Lager (13 articles, 2 sous seuil → radar)
+    seedeDemoKoordination(); // P5 : todos (3 sources), Ziele (atteint/manqué/ouvert), Berichte → Teamleiter & GF
+    seedeDemoNotation(d.stammdaten.mitarbeiter); // P5 : 1 Stellungnahme + Verursacher, notes objectives (bestätigt-Quote/Pünktlichkeit)
+    seedeDemoSonstigeAntraege(d.stammdaten.mitarbeiter, d.weeks[d.weeks.length>1?1:0]); // P5 : 1 Tausch + 1 Vorschuss + Check-ins
+    seedeDemoDiagnose(); // CORRECTION 3 : journal System-Health non vide (1 warning mémoire + 2 anomalies/Fehler)
+    seedeDemoUnterkunft().catch(e=>console.warn(\"[demo] Unterkunft\",e)); // n°92 : 2 Unterkünfte (Belegungen offen/zu, Zahlung, Vertrag)
+    seedeDemoFahrgemeinschaft().catch(e=>console.warn(\"[demo] Fahrgemeinschaft\",e)); // n°92 : 2 Fahrten (Fahrer, Plätze, Mitfahrer, Ziel — Bloc 25)
+    seedeDemoBuero().catch(e=>console.warn(\"[demo] Buero\",e)); // n°92 : Büro-Tage (2 geprüft → Nachweis n°71, 1 offen)
+    seedeDemoLnKlaerung(d.weeks[0]&&d.weeks[0].tag).catch(e=>console.warn(\"[demo] LN-Klaerung\",e)); // n°92 : Klärung LN offen + close (Durchführung-Board)
+    seedeDemoNotifications(); // n°94 : LA CLOCHE — 12 notifs Dispo (routées) + notifs MA
+ 
+ 
+    import(\"../lib/demoWeltRest.js\").then((m)=>m.seedeDemoRest(d)).catch((e)=>console.warn(\"[demo] Rest\",e))
+ 
+ 
+ 
+ 
+ 
+      .then(()=>import(\"../lib/demoWeltOktober.js\"))
+      .then(async(m)=>{const satz=m.semisOktoberSatz(await m.seedeDemoOktober(d));
+        if(satz){console.warn(\"[demo] Oktober\",satz);toast(satz,\"err\");}})
+      .catch((e)=>{console.warn(\"[demo] Oktober\",e);
+        toast(\"Demo-Saat fehlgeschlagen: \"+String((e&&e.message)||e).slice(0,90),\"err\");});
+  },[account,data]);
+
+  const[demoGlobal,setDemoGlobalS]=useState(false);
+  useEffect(()=>{if(DEMO){setLoaded(true);return;}(async()=>{
+ 
+ 
+    try{const gf=await globalDemoStatus();setGlobalDemo(!!gf.aktiv);setDemoGlobalS(!!gf.aktiv);}catch{ }
+    let idx=[];try{idx=await planungRepository.listWeeks();}catch(e){console.error(\"[boot] listWeeks\",e);toast(tt(\"Keine Verbindung zum Server\"),\"err\");}
+    if((!idx||!idx.length)&&typeof window!==\"undefined\"&&window.__SEED__){
+      try{const S=window.__SEED__;
+        const weeks=(S.weeks||[]).map(unpackWeek);
+        if(weeks.length){
+          const nd={weeks,stammdaten:normSd(S.stammdaten||demoData().stammdaten)};
+          await persistAll(nd);
+          if(S.hinweise){setHinweiseS(S.hinweise);sSet(\"state:hinweise\",S.hinweise);}
+          idx=weeks.map(w=>w.tag);}
+      }catch(e){console.error(\"seed\",e);}}
+ 
+ 
+ 
+ 
+ 
+    const fenster=wochenFenster(idx||[]);
+    const weeks=[];
+ 
+ 
+ 
+ 
+ 
+ 
+    weeks.push(...(await Promise.all(fenster.sofort.map((tag)=>planungRepository.readWeek(tag).catch(()=>null)))).filter(Boolean));
+    const sd=await stammdatenLesen();          // n°370 : blob + `state:lohnsaetze`
+    setData({weeks,stammdaten:normSd(sd)});
+    const t=weekIndexForDate({weeks},today0());
+    if(t>=0)setWi(t);
+    else{
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+      const neuW=laufendeWocheFehlt(weeks,today0(),idx||[]);
+      if(neuW){
+        const alle=[...weeks,neuW].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));
+        idx=indexMitWoche(idx||[],neuW.tag);
+        setData(d=>({...(d||{stammdaten:normSd(sd)}),weeks:alle}));
+        setWi(alle.findIndex(w=>w.tag===neuW.tag));
+        laufendeWocheAnlegen(neuW,idx);
+      }
+    }
+ 
+ 
+ 
+ 
+    const [vAntraege,vHinweise,vConf,vConf2,vWa,vMsgs,vLohn,vFin,vFuelwk,vLohnAb,vAbschluss,vQualis,vRechnreg,vLn,vIst,vVerf,vBrett,vBrettAck,vPsaq,vAnwesen,vDispoProfiles,vDispoMsgs,vShowroom,vDf,vZeitbefunde]=await Promise.all([
+      sGet(\"state:antraege\",[]),sGet(\"state:hinweise\",{}),sGet(\"state:conf\",{}),sGet(\"state:conf2\",{}),
+      sGet(\"state:wa\",{}),sGet(\"state:msgs\",[]),sGet(\"state:lohn\",[]),sGet(\"state:finanzen\",null),
+      sGet(\"state:fuelwk\",{}),sGet(\"state:lohnabschluss\",{}),sGet(\"state:abschluss\",{}),sGet(\"state:qualis\",null),
+      sGet(\"state:rechnreg\",{stand:\"\",rows:[]}),sGet(\"state:ln\",{}),sGet(\"state:ist\",{}),sGet(\"state:verf\",{}),
+      sGet(\"state:brett\",[]),sGet(\"state:brettack\",{}),sGet(\"state:psaq\",{}),sGet(\"state:anwesen\",{}),
+      sGet(\"state:dispoprofiles\",{}),sGet(\"state:dispomsgs\",[]),sGet(\"state:showroom\",[]),sGet(\"state:durchfuehrung\",{}),
+ 
+ 
+      sGet(ZEITBEFUND_KEY,{}),
+    ]);
+    setAntraegeS(vAntraege);
+    setHinweiseS(vHinweise);
+    {const c1=confGeladen(vConf),c2=conf2Geladen(vConf2);
+ 
+ 
+ 
+      setBestaetigungsTor({conf:c1,conf2:c2});}
+    waGeladen(vWa);
+    setMsgsS(vMsgs);
+    setLohnS(vLohn);
+    setFinS(normFin(vFin));
+    setFuelwkS(vFuelwk);
+    setLohnAbS(vLohnAb);
+    setAbschlussS(vAbschluss);
+    setQualisS(qualisAusLesung(vQualis,frischGelesen(\"state:qualis\")));   // B3 : absent = [] · tombé = null
+    setRechnregS(vRechnreg);
+    setLnStateS(vLn);
+    setIstS(vIst);
+    setVerfS(vVerf);
+    setBrettS(vBrett);
+    setBrettAckS(vBrettAck);
+ 
+    try{await anschlaegeRepository.migriereVomLegacy();}catch(e){console.warn(\"[anschlaege] Migration\",e);}
+    setPsaqS(vPsaq);
+    setAnwesenS(vAnwesen);
+    setDispoProfilesS(vDispoProfiles);
+    setDispoMsgsS(vDispoMsgs);
+    setShowroomS(vShowroom);
+    dfGeladen(vDf); // constat post-Schicht → Lohn/Statistik · n°345 : rattrapage des clés
+    setZeitbefundeS(vZeitbefunde); // I1 · update 16 : le décompte du Lohn-Manager
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+    const[lohnKonfig,lohnKonditionen]=await Promise.all([sGet(LOHN_KONFIG_KEY,{}),sGet(LOHN_KONDITIONEN_KEY,[])]);
+    setAusfallBezahltZuschlaege(lohnKonfig?.ausfallBezahltZuschlaege);
+    konditionenAnwenden(lohnKonditionen);
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+    const u=mitLokalerAnzeige(await sGet(\"app:ui\",null));setUiS(u);applyUi(u);
+    setLoaded(true);
+ 
+ 
+ 
+ 
+ 
+    if(fenster.spaeter.length){(async()=>{
+      for(const welle of inBloecken(fenster.spaeter,20)){
+ 
+ 
+        const geladen=(await Promise.all(welle.map(t=>planungRepository.readWeek(t,{basis:false}).catch(()=>null)))).filter(Boolean);
+        if(!geladen.length)continue;
+        let vorher=null,nachher=null;
+        setData(d=>{if(!d)return d;
+          const schon=new Set(d.weeks.map(x=>x.tag));
+          for(const w of geladen)if(!schon.has(w.tag))planBasisUebernehmen(w.tag,w);
+          vorher=d.weeks;nachher=ordneNachIndex(idx||[],[...d.weeks,...geladen]);
+          return{...d,weeks:nachher};});
+        if(vorher&&nachher){verankerRef.current=nachher;setWi(i=>wocheNeuVerankern(vorher,nachher,i));}
+      }
+    })();}
+    })();},[]);
+
+  useEffect(()=>{if(!istTeamModus()||DEMO)return;   // pas de sync temps réel en mode démo (sinon écrase les données de démonstration)
+    let rtTimer=null;
+ 
+ 
+ 
+    const refresh=async(change={})=>{
+      const auftrag=relesenAuftrag(change);const tout=auftrag.tout;const keys=new Set(auftrag.keys);
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+      const inTipparbeit=(tag)=>!!(saveT.current&&saveT.current.hatOffene&&saveT.current.hatOffene(tag))
+        ||kuerzlichGeschrieben(\"plan:week:\"+tag);
+      const wochenTags=tout||keys.has(\"plan:index\")?[]:[...keys].filter(k=>k.startsWith(\"plan:week:\")).map(k=>k.slice(\"plan:week:\".length));
+      for(const tag of wochenTags){
+        if(!inTipparbeit(tag)){
+ 
+ 
+ 
+ 
+          const losAm=Date.now();
+ 
+ 
+ 
+          const w=await planungRepository.readWeek(tag,{basis:false}).catch(e=>{console.warn(\"[plan] readWeek\",tag,e);return undefined;});
+ 
+ 
+          if(!inTipparbeit(tag)&&antwortAnwenden(\"plan:week:\"+tag,losAm)){
+            planBasisUebernehmen(tag,w);
+ 
+ 
+ 
+ 
+ 
+            let vorher=null,nachher=null;
+            setData(d=>{if(!d)return d;
+              const i=d.weeks.findIndex(x=>x.tag===tag);
+              vorher=d.weeks;
+              if(!w){if(i<0)return d;nachher=d.weeks.filter(x=>x.tag!==tag);return{...d,weeks:nachher};}
+              if(i>=0){const weeks=d.weeks.slice();weeks[i]=w;nachher=weeks;return{...d,weeks};}
+              nachher=[...d.weeks,w].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));
+              return{...d,weeks:nachher};});
+            if(vorher&&nachher){verankerRef.current=nachher;setWi(i=>wocheNeuVerankern(vorher,nachher,i));}
+          }
+        }
+      }
+      if(tout||keys.has(\"plan:index\")){
+        const idx=await planungRepository.listWeeks();const weeks=[];
+        for(const tag of idx||[]){const w=await planungRepository.readWeek(tag,{basis:false});if(w){weeks.push(w);if(!inTipparbeit(tag))planBasisUebernehmen(tag,w);}}
+ 
+ 
+ 
+ 
+ 
+ 
+        let vorher=null,nachher=null;
+        setData(d=>{if(!d)return d;
+ 
+          const misch=weeks.map(w=>inTipparbeit(w.tag)?(d.weeks.find(x=>x.tag===w.tag)||w):w);
+          for(const lokal of d.weeks)if(inTipparbeit(lokal.tag)&&!misch.some(x=>x.tag===lokal.tag))misch.push(lokal);
+          vorher=d.weeks;nachher=misch;
+          return{...d,weeks:misch};});
+        if(vorher&&nachher){verankerRef.current=nachher;setWi(i=>wocheNeuVerankern(vorher,nachher,i));}
+      }
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+      const lade=async(k,setter,fb,transform=x=>x)=>{
+        if(!(tout||keys.has(k))||kuerzlichGeschrieben(k))return;
+        const losAm=Date.now();
+        const wert=await sGet(k,fb);
+        if(!antwortAnwenden(k,losAm))return;
+        setter(transform(wert));};
+      await Promise.all([
+ 
+ 
+ 
+ 
+        lade(\"app:stammdaten\",sd=>setData(d=>d?{...d,stammdaten:normSd(verschmelzen(sd,gemerkteLohnsaetze()))}:d),null),
+        lade(LOHNSAETZE_KEY,ls=>{lohnsaetzeMerken(ls);
+          setData(d=>d?{...d,stammdaten:normSd(verschmelzen(d.stammdaten,ls))}:d);},null),
+        lade(\"state:antraege\",setAntraegeS,[]),lade(\"state:hinweise\",setHinweiseS,{}),
+        (async()=>{if(tout||keys.has(\"app:demoglobal\")){
+          try{const gf=await globalDemoStatus();
+            setGlobalDemo(!!gf.aktiv);setDemoGlobalS(!!gf.aktiv);}catch{ }}})(),
+        lade(\"state:conf\",confGeladen,{}),lade(\"state:wa\",waGeladen,{}),
+ 
+ 
+        (async()=>{if(tout||keys.has(\"state:conf\")||keys.has(\"state:conf2\")){
+          const[c1r,c2r]=await Promise.all([sGet(\"state:conf\",{}),sGet(\"state:conf2\",{})]);
+          const c1=schluesselKarteNormalisieren(c1r),c2=conf2Geladen(c2r);
+          setBestaetigungsTor({conf:c1,conf2:c2});}})(),
+        lade(\"state:msgs\",setMsgsS,[]),lade(\"state:lohn\",setLohnS,[]),
+        lade(\"state:finanzen\",setFinS,null,normFin),lade(\"state:fuelwk\",setFuelwkS,{}),
+        lade(\"state:lohnabschluss\",setLohnAbS,{}),lade(\"state:abschluss\",setAbschlussS,{}),
+        lade(\"state:qualis\",v=>{const q=qualisAusLesung(v,frischGelesen(\"state:qualis\"));if(q!==null)setQualisS(q);},null),lade(\"state:rechnreg\",setRechnregS,{stand:\"\",rows:[]}),
+        lade(\"state:ln\",setLnStateS,{}),lade(\"state:ist\",setIstS,{}),
+        lade(\"state:verf\",setVerfS,{}),lade(\"state:brett\",setBrettS,[]),
+        lade(\"state:brettack\",setBrettAckS,{}),lade(\"state:psaq\",setPsaqS,{}),
+        lade(\"state:anwesen\",setAnwesenS,{}),lade(\"state:dispoprofiles\",setDispoProfilesS,{}),
+        lade(\"state:dispomsgs\",setDispoMsgsS,[]),lade(\"state:showroom\",setShowroomS,[]),
+ 
+ 
+ 
+        lade(\"state:durchfuehrung\",dfGeladen,{}),
+ 
+ 
+        lade(ZEITBEFUND_KEY,setZeitbefundeS,{}),
+ 
+ 
+        lade(\"app:ui\",setUiS,mitLokalerAnzeige({}),x=>{const n=mitLokalerAnzeige(x);applyUi(n);return n;}),
+      ]);
+ 
+ 
+ 
+      const inv=invalidierungFuer({tout,keys:[...keys]});
+      if(inv.alle)queryClient.invalidateQueries();
+      else for(const qk of inv.queryKeys)queryClient.invalidateQueries({queryKey:qk});
+    };
+ 
+ 
+    const rafale=echtzeitSammler();
+    const planifie=(change)=>{rafale.add(change);clearTimeout(rtTimer);rtTimer=setTimeout(()=>{if(!rafale.leer())refresh(rafale.nimm());},180);};
+    frischLesen.current=refresh;   // n°460 ③ : la poignée, posée une fois montée
+ 
+ 
+ 
+    const abgleich=aenderungsAbgleich();let abgleichLaeuft=false;
+    const abgleichen=async()=>{
+      if(abgleichLaeuft||!window.storage||!window.storage.aenderungenSeit)return;
+      if(!abgleichNoetig({kanal:kanalZustand(\"app_state_rt\"),versteckt:typeof document!==\"undefined\"&&document.hidden}))return;
+      abgleichLaeuft=true;
+      try{const zeilen=await window.storage.aenderungenSeit(abgleich.seit());
+        for(const k of abgleich.aufnehmen(zeilen))planifie({key:k});}
+      catch(e){console.warn(\"[sync] Abgleich\",e);}
+      finally{abgleichLaeuft=false;}};
+    const ta=setInterval(abgleichen,ABGLEICH_MS);
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+    const t=setInterval(()=>{if(typeof document!==\"undefined\"&&document.hidden)return;refresh({});},120000);
+    const sichtbar=()=>{if(typeof document!==\"undefined\"&&!document.hidden)planifie({});};
+    if(typeof document!==\"undefined\")document.addEventListener(\"visibilitychange\",sichtbar);
+    const unsub=(window.storage&&window.storage.subscribe)?window.storage.subscribe(planifie):null; // temps réel instantané
+    return()=>{clearInterval(t);clearInterval(ta);clearTimeout(rtTimer);if(unsub)unsub();if(typeof document!==\"undefined\")document.removeEventListener(\"visibilitychange\",sichtbar);};},[]);
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const projektionStillNeuLegen=useCallback(async(key,unser,opt)=>{
+    const o=opt||{};
+    for(let i=0;i<3;i++){
+      try{
+        schreibMarkeVergessen(key);                     // sans cela, la relecture serait sautée
+        const frisch=await sGet(key,{});
+        const neu=projektionAufFrisch(o.vorher,unser,frisch);
+        await sSet(key,neu);
+        if(o.anwenden)o.anwenden(neu);                  // l'écran montre ce qui est VRAIMENT en magasin
+        console.info(\"[projektion]\",key,\"— Kollision ohne Verlust: neu berechnet und still abgelegt\");
+        return true;
+      }catch(e){
+        if(!istKollision(e)){console.warn(\"[projektion]\",key,e);return false;}
+      }
+    }
+    console.warn(\"[projektion]\",key,\"— dreimal abgelehnt: wird bei der nächsten Anzeige neu berechnet\");
+    schreibMarkeVergessen(key);
+    try{if(frischLesen.current)frischLesen.current({key});}catch{ }
+    return false;
+  },[]);
+  const spiegelSchreiben=useCallback((key,v,opt)=>
+    Promise.resolve(sSet(key,v)).then(()=>true).catch(e=>{
+      if(!istKollision(e)){console.warn(\"[storage]\",key,e);return false;}
+ 
+ 
+ 
+ 
+ 
+      if(istProjektion(key)){projektionStillNeuLegen(key,v,opt).catch(x=>console.warn(\"[projektion]\",key,x));return false;}
+ 
+ 
+ 
+ 
+ 
+ 
+      toast(kollisionsMeldung(key,tt(\"Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.\"),opt&&opt.zeile),\"err\");
+      queryClient.invalidateQueries();
+ 
+ 
+ 
+ 
+ 
+ 
+      schreibMarkeVergessen(key);                       // la garde anti-écho lâche prise
+      try{if(frischLesen.current)frischLesen.current({key});}catch{ }
+      return false;
+    }),[toast,projektionStillNeuLegen]);
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const setAntraege=(v)=>{const n=frischerWert(frisch,\"antraege\",v);setAntraegeS(n);
+    const ok=spiegelSchreiben(\"state:antraege\",n);
+    queryClient.invalidateQueries({queryKey:[\"antraege\"]});return ok;};
+  const setHinweise=(v)=>{setHinweiseS(v);spiegelSchreiben(\"state:hinweise\",v);};
+ 
+ 
+ 
+  const confAnwenden=(v)=>{setConfS(v);
+    setBestaetigungsTor({conf:v}); // la porte voit la projection v1 fraîche
+    queryClient.invalidateQueries({queryKey:[\"bestaetigung\"]});}; // P2 : tri-état à jour (Wochenboard/MA)
+  const setConf=(v)=>{const alt=frisch.current.conf||conf;const n=frischerWert(frisch,\"conf\",v);confAnwenden(n);
+ 
+ 
+ 
+    spiegelSchreiben(\"state:conf\",n,{vorher:alt,anwenden:confAnwenden});};
+  const setWaState=(v)=>{const n=frischerWert(frisch,\"waState\",v);setWaStateS(n);spiegelSchreiben(\"state:wa\",n);};
+  const setMsgs=(v)=>{const n=frischerWert(frisch,\"msgs\",v);setMsgsS(n);spiegelSchreiben(\"state:msgs\",n);};
+  const setLohn=(v)=>{const n=frischerWert(frisch,\"lohn\",v);setLohnS(n);spiegelSchreiben(\"state:lohn\",n);};
+ 
+ 
+ 
+  const setFin=(v)=>{setFinS(v);spiegelSchreiben(\"state:finanzen\",v);
+    queryClient.invalidateQueries({queryKey:[\"fin\"]});};
+ 
+ 
+  const setFuelwk=(v)=>{setFuelwkS(v);
+    spiegelSchreiben(\"state:fuelwk\",v,{vorher:fuelwk,anwenden:setFuelwkS});};
+  const setLohnAb=(v)=>{setLohnAbS(v);spiegelSchreiben(\"state:lohnabschluss\",v);};
+  const setAbschluss=(v)=>{const n=frischerWert(frisch,\"abschluss\",v);setAbschlussS(n);spiegelSchreiben(\"state:abschluss\",n);};
+ 
+ 
+ 
+ 
+ 
+ 
+  const setQualis=(v)=>{const n=typeof v===\"function\"?v(frisch.current.qualis||qualis):v;if(!Array.isArray(n))return;   // B3 : jamais écrire un registre « pas lu »
+    frisch.current.qualis=n;setQualisS(n);spiegelSchreiben(\"state:qualis\",n);
+    try{queryClient.invalidateQueries({queryKey:[\"qualis\"]});}catch{ }};
+  const setRechnreg=(v)=>{setRechnregS(v);spiegelSchreiben(\"state:rechnreg\",v);};
+  const setLnState=(v)=>{const n=frischerWert(frisch,\"lnState\",v);setLnStateS(n);spiegelSchreiben(\"state:ln\",n);};
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const zbAkteur=()=>{const a=verlaufAkteur();return (a&&a.name)||null;};
+  const zbRolle=()=>(session&&session.drole)||null;
+   
+  const zbWochen=()=>(data&&Array.isArray(data.weeks)&&data.weeks.length?data.weeks:null);
+   
+  const anwesenDurchZeitbefund=(id,wert,kontext)=>{
+    const a=anwesenAuftrag({wochen:zbWochen(),id,wert,
+      akteur:zbAkteur(),rolle:zbRolle(),kanal:zeitKanal(session),...(kontext||{})});
+    if(a.fehlt){console.info(\"[zeitbefund] state:anwesen bleibt beim alten Schreiber —\",a.fehlt,\"·\",id);return null;}
+    return zeitbefundRepository[a.befehl](a.args);
+  };
+   
+  const istDurchZeitbefund=(id,wert)=>{
+    const a=istAuftrag({wochen:zbWochen(),id,wert,akteur:zbAkteur(),rolle:zbRolle(),kanal:zeitKanal(session)});
+    if(a.fehlt){console.info(\"[zeitbefund] state:ist bleibt beim alten Schreiber —\",a.fehlt,\"·\",id);return null;}
+    return zeitbefundRepository.istSetzen(a.args);
+  };
+   
+  const zbFehlschlag=async(key,setzer,e)=>{
+    try{const frisch=(await sGet(key,{}))||{};setzer(frisch);}
+    catch{ }
+    toast(tt(schreibFehlerText(e)),\"err\");
+  };
+ 
+ 
+ 
+ 
+ 
+  const setIst=(v,opt)=>{const alt=frisch.current.ist||ist;const n=frischerWert(frisch,\"ist\",v);
+    const einzeln=(opt&&opt.durchTor===false)?null:einzelneAenderung(alt,n);
+    setIstS(n);
+    if(einzeln){
+      const p=istDurchZeitbefund(einzeln.id,einzeln.wert);
+ 
+ 
+ 
+      if(p)return p.then(()=>true).catch(e=>{zbFehlschlag(\"state:ist\",setIstS,e);return false;});
+    }
+    return spiegelSchreiben(\"state:ist\",n);};
+  const setVerf=(v)=>{setVerfS(v);spiegelSchreiben(\"state:verf\",v);};
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const setBrett=(v)=>{setBrettS(v);};
+  const setBrettAck=(v)=>{setBrettAckS(v);};
+  const setPsaq=(v)=>{setPsaqS(v);spiegelSchreiben(\"state:psaq\",v);};
+ 
+ 
+ 
+  const setAnwesen=(v,opt)=>{
+    const einzeln=(opt&&opt.durchTor===false)?null:einzelneAenderung(anwesen,v);
+    setAnwesenS(v);
+    if(einzeln){
+      const p=anwesenDurchZeitbefund(einzeln.id,einzeln.wert);
+      if(p)return p.then(()=>true).catch(e=>{zbFehlschlag(\"state:anwesen\",setAnwesenS,e);return false;});
+    }
+    return spiegelSchreiben(\"state:anwesen\",v);};
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const mutiereAnwesen=useCallback((id,wert,kontext)=>{
+    const k=clean(id);
+    if(!k)return Promise.reject(new TypeError(\"Anwesenheit ohne Schlüssel\"));
+    const auftrag=anwesenAuftrag({wochen:(data&&Array.isArray(data.weeks)&&data.weeks.length?data.weeks:null),
+      id:k,wert,akteur:(verlaufAkteur()&&verlaufAkteur().name)||null,
+      rolle:(session&&session.drole)||null,...(kontext||{})});
+    if(!auftrag.fehlt){
+      setAnwesenS(a=>({...(a||{}),[k]:wert}));
+      return zeitbefundRepository[auftrag.befehl](auftrag.args)
+        .then(async()=>{
+ 
+ 
+ 
+          try{const frisch=(await sGet(\"state:anwesen\",{}))||{};setAnwesenS(frisch||{});}
+          catch{ }
+          return true;})
+        .catch(async(e)=>{
+          try{const frisch=(await sGet(\"state:anwesen\",{}))||{};setAnwesenS(frisch||{});}
+          catch{ }
+          toast(tt(schreibFehlerText(e)),\"err\");
+          throw e;});
+    }
+    console.info(\"[zeitbefund] state:anwesen bleibt beim alten Schreiber —\",auftrag.fehlt,\"·\",k);
+    setAnwesenS(a=>({...(a||{}),[k]:wert}));
+    return sSeriell(\"state:anwesen\",async()=>{
+      const frisch=(await sGet(\"state:anwesen\",{}))||{};
+      const neu={...frisch,[k]:wert};
+      await sSet(\"state:anwesen\",neu);
+      setAnwesenS(neu);
+      return neu;
+    }).catch(async(e)=>{
+      try{const frisch=(await sGet(\"state:anwesen\",{}))||{};setAnwesenS(frisch||{});}
+      catch{ }
+      toast(tt(schreibFehlerText(e)),\"err\");
+      throw e;
+    });
+ 
+ 
+ 
+ 
+  },[toast,data,session]);
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const setDispoProfiles=(v)=>{setDispoProfilesS(v);
+    if(stableJson(v)===stableJson(dispoProfiles))return false;
+    return spiegelSchreiben(\"state:dispoprofiles\",v);};
+  const setDispoMsgs=(v)=>{const n=frischerWert(frisch,\"dispoMsgs\",v);setDispoMsgsS(n);spiegelSchreiben(\"state:dispomsgs\",n);};
+  const setShowroom=(v)=>{const n=frischerWert(frisch,\"showroom\",v);setShowroomS(n);spiegelSchreiben(\"state:showroom\",n);};
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const setUi=(v)=>{setUiS(v);applyUi(v);lokaleAnzeigeSchreiben(v);};
+   
+  const setUiWieImHaus=(feld)=>{lokaleAnzeigeLoeschen(feld);
+    const std=(ui.standard&&ui.standard[feld]!=null)?ui.standard[feld]:normUi({})[feld];
+    const n={...ui,[feld]:std};setUiS(n);applyUi(n);};
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const setUiStandard=(std)=>{const v={...ui,standard:std};
+    const n=mitLokalerAnzeige(v);setUiS(n);applyUi(n);
+    return spiegelSchreiben(\"app:ui\",ohneAnzeige(v));};
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const persistAll=async(d)=>{
+    const fehler=[];
+    try{await planungRepository.writeIndex(d.weeks.map(w=>w.tag));}
+    catch(e){fehler.push({was:tt(\"Wochen-Übersicht\"),e});}
+    for(const w of d.weeks){
+      try{await planungRepository.writeWeek(w.tag,w);}
+      catch(e){fehler.push({was:`${tt(\"Wochenplan\")} ${w.tag}`,e});}
+    }
+ 
+    try{await stammdatenSchreiben(d.stammdaten,{schreiben:sSet,drole:session?.drole});}
+    catch(e){fehler.push({was:tt(\"Stammdaten\"),e});}
+    if(!fehler.length)return;
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+    const satzFuer=(f)=>schreibFehlerSatz(f.e,tt(schreibFehlerText(f.e)));
+    const gruende=[...new Set(fehler.map(satzFuer))];
+    const err=new Error(`${tt(\"Nicht gespeichert\")}: `+(gruende.length>1
+      ? fehler.map(f=>`${f.was} — ${satzFuer(f)}`).join(\" · \")
+      : `${fehler.map(f=>f.was).join(\" · \")} — ${gruende[0]}`));
+    err.teile=fehler;
+    throw err;};
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const[planKonflikte,setPlanKonflikte]=useState(null);
+  if(!saveT.current||!saveT.current.plane)saveT.current=schreibFile({
+    schreiben:async(tag,w)=>{
+      const r=await planungRepository.writeWeekZusammengefuehrt(tag,w);
+ 
+ 
+ 
+      if(r&&r.woche)setData(d=>{if(!d||!d.weeks)return d;
+        const i=d.weeks.findIndex(x=>x&&x.tag===tag);
+        if(i<0)return d;
+        const weeks=d.weeks.slice();weeks[i]=r.woche;return{...d,weeks};});
+ 
+      setPlanKonflikte(r&&r.konflikte&&r.konflikte.length?{tag,liste:r.konflikte}:null);
+      return r;},
+ 
+ 
+ 
+ 
+    vormerken:(tag,w)=>planungRepository.vormerkenWeek(tag,w),
+    verzoegerung:400,
+    aufFehler:(e)=>{console.warn(\"[plan] Woche nicht gespeichert\",e);
+ 
+ 
+ 
+      toast(schreibFehlerSatz(e,tt(schreibFehlerText(e))),\"err\");}});
+  const saveWeekDebounced=(w)=>saveT.current.plane(w.tag,w);
+ 
+ 
+ 
+ 
+  useEffect(()=>{
+ 
+ 
+ 
+    const spuelen=(letzterAtem)=>{try{saveT.current&&saveT.current.spuelen(null,letzterAtem?{letzterAtem:true}:null);}
+      catch(e){console.warn(\"[plan] Spuelen\",e);}};
+    const beiWeg=()=>spuelen(true);
+    const beiSicht=()=>{if(typeof document!==\"undefined\"&&document.hidden)spuelen(true);};
+    if(typeof window!==\"undefined\")window.addEventListener(\"pagehide\",beiWeg);
+    if(typeof document!==\"undefined\")document.addEventListener(\"visibilitychange\",beiSicht);
+    return()=>{
+      if(typeof window!==\"undefined\")window.removeEventListener(\"pagehide\",beiWeg);
+      if(typeof document!==\"undefined\")document.removeEventListener(\"visibilitychange\",beiSicht);
+      spuelen(false);};
+  },[]);
+
+  const updateWeek=useCallback((i,mut)=>{setData(d=>{const weeks=d.weeks.slice();const ix=typeof i===\"string\"?weeks.findIndex(w=>w&&w.tag===i):i;
+    if(!weeks[ix])return d;const w=JSON.parse(JSON.stringify(weeks[ix]));mut(w);weeks[ix]=w;saveWeekDebounced(w);
+    return{...d,weeks};});},[]);
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const stammdatenFolge=useMemo(()=>letzteSchreibfolge({
+    schreiben:(wert)=>stammdatenSchreiben(wert,{schreiben:spiegelSchreiben,drole:session?.drole}),
+    aufFehler:(e)=>{console.warn(\"[stammdaten]\",e);
+      if(!e?.bereitsGemeldet)toast(tt(schreibFehlerText(e)),\"err\");},
+    aufAbbruch:async()=>{const frisch=await stammdatenLesen();
+      setData(d=>d?{...d,stammdaten:normSd(frisch)}:d);},
+  }),[spiegelSchreiben,session?.drole,toast]);
+  const setStammdaten=(sd)=>{const geordnet={...(sd||{}),
+      mitarbeiter:mitarbeiterAlphabetisch((sd&&sd.mitarbeiter)||[])};
+    setData(d=>({...d,stammdaten:geordnet}));
+    stammdatenFolge.plane(geordnet);};
+ 
+ 
+ 
+ 
+  const mutiereStammdaten=useCallback((mutation)=>{
+    if(typeof mutation!==\"function\")return Promise.reject(new TypeError(\"Stammdaten-Mutation fehlt\"));
+    const ordnen=(roh)=>{const neu=mutation(roh||{});return{...(neu||{}),
+      mitarbeiter:mitarbeiterAlphabetisch((neu&&neu.mitarbeiter)||[])};};
+ 
+ 
+    setData(d=>d?{...d,stammdaten:ordnen(d.stammdaten)}:d);
+    return sSeriell(\"app:stammdaten\",async()=>{
+      const frisch=normSd(await stammdatenLesen());
+      const geordnet=ordnen(frisch);
+      await stammdatenSchreiben(geordnet,{schreiben:sSet,drole:session?.drole});
+      setData(d=>d?{...d,stammdaten:geordnet}:d);
+      return geordnet;
+    }).catch(async(e)=>{
+ 
+ 
+      try{const frisch=await stammdatenLesen();setData(d=>d?{...d,stammdaten:normSd(frisch)}:d);}catch{ }
+      throw e;
+    });
+  },[session?.drole]);
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const befund=useMemo(()=>befundKarte({anwesen,ist,durchfuehrung,antraege,conf:conf2,zusatz:zeitbefunde}),
+    [anwesen,ist,durchfuehrung,antraege,conf2,zeitbefunde]);
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const saetzeCent=useMemo(()=>{
+ 
+    return saetzeCentAm(data&&data.stammdaten);
+  },[data&&data.stammdaten]);
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const lohnAbrechnungUngesehen=useMemo(()=>{
+    const tags=wochenMitAbrechnung(zeitbefunde);
+    if(tags==null)return null;
+    if(!tags.length)return [];
+    const wochen=(data&&data.weeks)||null;
+    if(wochen==null)return null;
+    const befunde=[];
+    for(const t of tags){
+      const w=wochen.find((x)=>x&&x.tag===t);
+      if(!w)return null;
+      befunde.push(...zeitbefundAus({anwesen,ist,durchfuehrung,antraege,conf:conf2,
+        week:w,zusatz:zeitbefunde}));}
+    return entscheidungsQuelleAbrechnung(befunde);
+  },[zeitbefunde,data&&data.weeks,anwesen,ist,durchfuehrung,antraege,conf2]);
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const lohnIstAbweichung=useMemo(()=>{
+    if(ist==null||zeitbefunde==null)return null;
+    const wochen=(data&&data.weeks)||null;
+    if(wochen==null)return null;
+    const befunde=[];
+    for(const w of wochen){
+      if(!w||!weekEinsaetze(w).some(e=>e&&ist[e.id]&&clean(ist[e.id].st)===\"ok\"))continue;
+      befunde.push(...zeitbefundAus({anwesen,ist,durchfuehrung,antraege,conf:conf2,
+        week:w,zusatz:zeitbefunde}));}
+    return istAbweichungFuerLohn(befunde,{toleranz:(data&&data.stammdaten&&data.stammdaten.istToleranz)||15});
+  },[zeitbefunde,data&&data.weeks,data&&data.stammdaten,anwesen,ist,durchfuehrung,antraege,conf2]);
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const JAHR_MIN=2000,JAHR_MAX=2099;   // ce que deux chiffres désignent sans ambiguïté
+  const addWeek=(mondayStr)=>{const m=new Date(mondayStr);m.setHours(0,0,0,0);if(!isNaN(m))m.setDate(m.getDate()-((m.getDay()+6)%7));
+    if(isNaN(m))return \"ungueltig\";
+    const j=m.getFullYear();
+    if(j<JAHR_MIN||j>JAHR_MAX)return \"jahr\";
+    const w={tag:weekTagFor(m),monday:m.toISOString(),blocks:[]};
+    const created=!((frisch.current.weeks||[]).some(x=>x&&x.tag===w.tag));
+    setData(d=>{if((d?.weeks||[]).some(x=>x.tag===w.tag))return d;
+      ;
+      const weeks=[...(d?.weeks||[]),w].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));
+ 
+ 
+ 
+ 
+ 
+ 
+      const nd={weeks,stammdaten:d?.stammdaten||normSd({mitarbeiter:[]})};
+      persistAll(nd).catch(e=>{console.warn(\"[plan] Woche nicht angelegt\",e);
+        toast((e&&e.message)||tt(\"Speichern fehlgeschlagen\"),\"err\");});
+      setWi(weeks.findIndex(x=>x.tag===w.tag));return nd;});
+    return created?\"ok\":\"existiert\";};
+ 
+ 
+ 
+ 
+  const leerStarten=async()=>{
+    const m=new Date();m.setDate(m.getDate()-((m.getDay()+6)%7));m.setHours(0,0,0,0);
+    const w={tag:weekTagFor(m),monday:m.toISOString(),blocks:[]};
+    try{const sdRoh=await stammdatenLesen();    // n°370 : blob + `state:lohnsaetze`
+    const nd={weeks:[w],stammdaten:normSd(sdRoh||{mitarbeiter:[]})};
+    await persistAll(nd);setData(nd);setWi(0);
+    toast(tt(\"Woche angelegt — die Planung kann direkt in der App beginnen.\"));}catch(err){toast(tt(schreibFehlerText(err)),\"err\");}
+  };
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const copyWeek=(srcI,tuerFuerNamen)=>{setData(d=>{const src0=d.weeks[srcI];const m=revDate(src0&&src0.monday);if(!m)return d;
+    const nmon=new Date(m);nmon.setDate(m.getDate()+7);
+    const jahr=nmon.getFullYear();
+    if(jahr<JAHR_MIN||jahr>JAHR_MAX){toast(tt(\"Nur Jahre von 2000 bis 2099 — die Wochen-Nummer trägt zwei Ziffern.\"),\"warn\");return d;}
+    const tag=weekTagFor(nmon);
+    if(d.weeks.some(x=>x.tag===tag)){toast(tt(\"Zielwoche existiert bereits\"),\"warn\");return d;}
+ 
+ 
+ 
+ 
+    const ids=zeilenIdsVergeben(src0);
+    const src=ids.vergeben?{...src0,blocks:ids.blocks}:src0;
+    const rf=reihenfolgeFuerKopie(src);
+    const blocks=JSON.parse(JSON.stringify(src.blocks));
+ 
+ 
+ 
+    blocks.forEach(b=>{b.rechnr=\"\";b.days.forEach(D=>{D.status=\"\";D.kritisch=\"\";D.ln=\"\";D.lo=\"\";D.re=\"\";D.shareId=\"\";});});
+ 
+ 
+    const abgewiesen=[];
+    if(typeof tuerFuerNamen===\"function\")blocks.forEach((b,bi)=>(b.pers||[]).forEach(p=>(p.perDay||[]).forEach((pd,dd)=>{
+      const datum=new Date(nmon);datum.setDate(nmon.getDate()+dd);
+ 
+ 
+      for(const r of kopieDurchDieTuer(pd,(nm)=>tuerFuerNamen(nm,datum,clean(pd.funktion),clean(pd.zweitfunktion))))
+        abgewiesen.push({name:r.name,block:bi,tag:dd,spalte:r.spalte,gruende:r.gruende});})));
+    const refus=[...new Map(abgewiesen.map(a=>[a.name+\"|\"+(sperrText(a.gruende,tt,dateLabel)||\"\"),a])).values()]
+      .map(a=>{const gr=sperrText(a.gruende,tt,dateLabel);
+        return \"⛔ \"+a.name+\" \"+tt(\"kann nicht eingeplant werden\")+(gr?\" — \"+gr:\"\");}).join(\" · \");
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+    const w=wocheMitNeuenSids({tag,monday:nmon.toISOString(),blocks,...(rf?{reihenfolge:rf}:{})});
+    const weeks=[...d.weeks.map((x,i)=>i===srcI?src:x),w].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));
+ 
+ 
+ 
+ 
+    const nd={...d,weeks};
+    if(kopierRef.current===tag)return nd;kopierRef.current=tag;persistAll(nd).catch(e=>{console.warn(\"[plan] Woche nicht kopiert\",e);
+      toast((e&&e.message)||tt(\"Speichern fehlgeschlagen\"),\"err\");});
+    logEreignis({domaene:\"plan\",aktion:\"woche_kopiert\",ref:tag,vorher:src.tag,nachher:tag,
+      details:{quelle:src.tag,ziel:tag,kaesten:blocks.length,
+ 
+        abgewiesen:abgewiesen.map(a=>({name:a.name,block:a.block,tag:a.tag,gruende:a.gruende}))}}).catch(()=>{});
+    setWi(weeks.findIndex(x=>x.tag===tag));
+    toast(\"Woche kopiert → \"+tag+(refus?\" · \"+refus:\"\"),refus?\"warn\":undefined);return nd;});};
+
+  const loadFile=(f)=>{const rd=new FileReader();
+    rd.onload=async(e)=>{try{
+ 
+      const {leseWorkbook,parseWorkbook,stammdatenZusammenfuehren,wochenZusammenfuehren,EXCEL_IMPORT_BACKUP_KEY}=await import(\"../lib/excel.js\");
+      const wb=leseWorkbook(e.target.result);
+      const fnameRoh=(f&&f.name)||\"Import\";
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+      const {dispoErkennen,dispoLesen}=await import(\"../lib/dispoImport.js\");
+      if(dispoErkennen(wb).length){
+        const gewaehlt=data&&data.weeks&&data.weeks[wi];
+        const mo=gewaehlt?revDate(gewaehlt.monday):null;
+        const von=mo?isoDay(mo):\"\";
+        const bis=mo?isoDay(new Date(mo.getFullYear(),mo.getMonth(),mo.getDate()+6)):\"\";
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+        setDispoVorschau({ergebnis:null,laedt:true,fehler:\"\",von,bis,datei:fnameRoh});
+ 
+ 
+        await new Promise((r)=>{ if(typeof requestAnimationFrame===\"function\") requestAnimationFrame(()=>setTimeout(r,0)); else setTimeout(r,0); });
+        try{
+          const gelesen=dispoLesen(wb,{von,bis});
+          setDispoVorschau({ergebnis:gelesen,laedt:false,fehler:\"\",von,bis,datei:fnameRoh});
+        }catch(eLesen){
+          setDispoVorschau({ergebnis:null,laedt:false,
+ 
+ 
+ 
+ 
+            fehler:String((eLesen&&eLesen.message)||eLesen||\"\").trim()
+              ||tt(\"Die Datei konnte nicht gelesen werden — es gibt nichts zu bestätigen.\"),
+            von,bis,datei:fnameRoh});
+        }
+        return;}
+      const p=parseWorkbook(wb);if(!p.weeks.length)throw new Error(\"Keine Wochenblätter gefunden\");
+      const fname=(f&&f.name)||\"Import\";
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+      const oldSd=data?.stammdaten;
+      const merged=stammdatenZusammenfuehren(oldSd,p.stammdaten,{blatt:p.blatt,dateiName:fname,wochen:p.weeks.length});
+      const {weeks:allWeeks,ersetzt,neu}=wochenZusammenfuehren(data?.weeks||[],p.weeks);
+      const photo=!!(oldSd||ersetzt.length);
+      if(photo){await sSet(EXCEL_IMPORT_BACKUP_KEY,{am:new Date().toISOString(),datei:fname,ersetzt,
+        wochen:(data?.weeks||[]).filter(w=>ersetzt.includes(w.tag)).map(packWeek),stammdaten:oldSd||null});}
+      const nd={weeks:allWeeks.map(u=>unpackWeek(packWeek(u))),stammdaten:normSd(merged)};
+      setData(nd);const t=weekIndexForDate(nd,today0());setWi(t>=0?t:0);
+      await persistAll(nd);
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+      logEreignis({domaene:\"stammdaten\",aktion:\"excel_importiert\",ref:fname,
+        vorher:String((data?.weeks||[]).length),nachher:String(nd.weeks.length),
+        details:{datei:fname,wochen_importiert:p.weeks.length,
+          wochen_gesamt:nd.weeks.length,mitarbeiter:merged.mitarbeiter.length,
+          wochen:p.weeks.map(w=>w.tag),ersetzt,neu,backup:photo?EXCEL_IMPORT_BACKUP_KEY:null}}).catch(()=>{});
+      toast(`Import: ${p.weeks.length} Wochen geladen · insgesamt ${nd.weeks.length} Wochen · ${merged.mitarbeiter.length} MA`
+        +(ersetzt.length?` · ${ersetzt.length} ${tt(\"ersetzt\")}: ${ersetzt.join(\", \")}`:\"\"));}
+      catch(err){toast(\"Import-Fehler: \"+err.message,\"err\");}};
+    rd.readAsArrayBuffer(f);};
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  const dispoSchreiben=async(auswahl)=>{
+    const v=dispoVorschau;if(!v)return;
+    const wahl=auswahl&&typeof auswahl===\"object\"?auswahl:{};
+    try{
+      const {EXCEL_IMPORT_BACKUP_KEY}=await import(\"../lib/excel.js\");
+      const {dispoKontaktLesen,dispoZusammenfuehren}=await import(\"../lib/dispoImport.js\");
+      const zs=await import(\"../modules/einsatzsteuerung/zusatz.js\");
+      const autor=akteurPerson(verlaufAkteur())||DROLE_LABEL[session&&session.drole]||\"Disposition\";
+      const jetzt=new Date().toISOString();
+      const wochen=(v.ergebnis&&v.ergebnis.wochen)||[];
+ 
+ 
+      const entschieden=wochen.map(w=>{
+        const kopie=JSON.parse(JSON.stringify(w.week||{}));
+        for(const z of (w.zellen||[])){
+          const ziel=wahl[zs.zellenSchluessel((w.week&&w.week.tag)||w.tag,z)];
+          if(!ziel)continue;
+          if(z.kasten==null||z.tag==null)continue;
+          const blk=(kopie.blocks||[])[z.kasten];const tz=blk&&blk.days&&blk.days[z.tag];
+          if(!tz)continue;
+          const roh=String(z.wert==null?\"\":z.wert);if(!roh)continue;
+          const id=`dispo:${z.adresse}`;
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+          let alt=tz.z||null;
+          if(z.art===\"unbekannt\")alt=zs.hinweisEntfernen(alt,id);
+          const posen=(zz)=>{const n=zs.zusatzNormalisieren(zz);if(n)tz.z=n;else delete tz.z;};
+          if(ziel===zs.IMPORT_ZIEL.IGNORIEREN){posen(alt);continue;}
+          if(ziel===zs.IMPORT_ZIEL.KONTAKT){
+            const k=dispoKontaktLesen(roh)||{};
+            posen(zs.kontaktSetzen(alt,((alt&&alt.kontakte)||[]).length,
+              {art:\"ansprechpartner\",name:k.name||roh,tel:k.tel||\"\",geltung:\"schicht\",quelle:\"import\",roh}));}
+          else if(ziel===zs.IMPORT_ZIEL.HINWEIS)
+            posen(zs.hinweisSetzen(alt,{id,text:roh,roh,kategorie:\"sonstiges\",kritisch:false,
+              autor,zeit:jetzt,geltung:\"schicht\",quelle:\"import\",klassifizierung:\"vorgeschlagen\"}));
+          else if(ziel===zs.IMPORT_ZIEL.BEMERKUNG)
+            posen(zs.bemerkungHinzufuegen(alt,{id,text:roh,roh,autor,zeit:jetzt,
+              kategorie:\"sonstiges\",geltung:\"schicht\",quelle:\"import\"}));
+          else posen(zs.textFeldSetzen(alt,ziel,roh));
+        }
+        return {tag:(w.week&&w.week.tag)||w.tag,week:kopie};});
+      const alteWochen=(data&&data.weeks)||[];
+      const ersetzt=entschieden.filter(e=>alteWochen.some(a=>a.tag===e.tag)).map(e=>e.tag);
+      const neu=entschieden.filter(e=>!alteWochen.some(a=>a.tag===e.tag)).map(e=>e.tag);
+      if(alteWochen.length)await sSet(EXCEL_IMPORT_BACKUP_KEY,{am:jetzt,datei:v.datei,ersetzt,
+        wochen:alteWochen.filter(w=>ersetzt.includes(w.tag)).map(packWeek),stammdaten:null});
+      let neueListe=alteWochen.slice();
+      for(const e of entschieden){
+        const i=neueListe.findIndex(w=>w.tag===e.tag);
+        const zusammen=dispoZusammenfuehren(i>=0?neueListe[i]:null,e.week);
+        if(!zusammen)continue;
+        if(i>=0)neueListe[i]=zusammen;else neueListe=[...neueListe,zusammen];}
+      neueListe=neueListe.map(u=>unpackWeek(packWeek(u)))
+        .sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));
+ 
+ 
+ 
+      const nd={weeks:neueListe,stammdaten:data.stammdaten};
+      setData(nd);await persistAll(nd);
+      const st=(v.ergebnis&&v.ergebnis.statistik)||{};
+      logEreignis({domaene:\"stammdaten\",aktion:\"excel_importiert\",ref:v.datei,
+        vorher:String(alteWochen.length),nachher:String(nd.weeks.length),
+        details:{datei:v.datei,quelle:\"dispo\",von:v.von,bis:v.bis,
+          wochen_importiert:entschieden.length,wochen_gesamt:nd.weeks.length,
+          wochen:entschieden.map(e=>e.tag),ersetzt,neu,
+          zellen_gelesen:st.gelesen||0,zellen_zugeordnet:st.zugeordnet||0,
+          zellen_ohne_ziel:st.ohneZiel||0,
+ 
+ 
+ 
+          entscheidungen_anzahl:Object.keys(wahl).length,
+          entscheidungen:wahl,backup:alteWochen.length?EXCEL_IMPORT_BACKUP_KEY:null}}).catch(()=>{});
+      setDispoVorschau(null);
+      toast(`${tt(\"Dispo-Import\")}: ${entschieden.length} ${tt(\"Wochen\")} · ${st.zugeordnet||0} ${tt(\"Zellen übernommen\")}`);}
+    catch(err){toast(\"Import-Fehler: \"+err.message,\"err\");}};
+  const importSharePoint=async()=>{try{
+    const mod=await import(\"../sharepoint.js\");
+    if(!mod.sharepointConfigured()){toast(\"SharePoint noch nicht konfiguriert (Client-ID in .env fehlt).\",\"warn\");return;}
+    const a=await frage({titel:tt(\"SharePoint-Import\"),gefahr:false,
+      eingabe:{label:\"SharePoint-Link zur Excel-Datei einfügen\",pflicht:true,
+        platzhalter:\"https://…\"},okLabel:tt(\"Laden\")});
+    if(!a.ok)return;
+    const url=a.text;
+    toast(\"SharePoint: Datei wird geladen …\")...
+
+ ❯ src/__tests__/i2-das-kabel-in-app-jsx-e3-f1-w7.test.js:82:16
+     80|         .toMatch(new RegExp(`\\b${fn}\\b`));
+     81|     // `nurLesenStop` est le refus commun ; il TOASTE le motif au lieu…
+     82|     expect(NU).toMatch(/const nurLesenStop=\(r\)=>\{if\(!nurLesen\)ret…
+       |                ^
+     83|   });
+     84|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  src/__tests__/lauf4/kontrollen.test.js > LAUF 4 · les essais du Gate Sweep (Wortlaut 541) > ① les fichiers de jour sont exactement ce que le générateur rend
+AssertionError: 2026-11-26: expected '{\n "tag": "2026-11-26",\n "quelle": …' to be '{\n "tag": "2026-11-26",\n "quelle": …' // Object.is equality
+
+- Expected
++ Received
+
+@@ -6540,12 +6540,12 @@
+      },
+      {
+       "porte": "planungRepository.writeWeekZusammengefuehrt",
+       "kontrolle": "IDEMPOTENCE",
+       "stand": "ohne",
+-      "grund": "I3",
+-      "bedeutung": "Das Tor hält den Speicher nicht selbst: was es anhäuft, ist eine örtliche Liste (ZIP-Inventar, Bericht), die mit dem Aufruf stirbt. Was geschrieben wird, schreibt eine andere Tür mit ihrer eigenen Wache — gemessen an ihrer eigenen Zeile (dieselbe Lehre wie S3)",
++      "grund": "I0",
++      "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
+       "ergebnis": "ok",
+       "erwartung": "I0 : enregistrer deux fois la même semaine, puis compter : une seule version écrite (le second appel rend unveraendert), une seule ligne au plus"
+      },
+      {
+       "porte": "planungRepository.writeWeekZusammengefuehrt",
+
+ ❯ src/__tests__/lauf4/kontrollen.test.js:73:86
+     71|     expect(DATEIEN).toEqual(soll);
+     72|     for (const [tag, gesten] of Object.entries(ERZ.tage))
+     73|       expect(readFileSync(join(DREHBUCH_DIR, `${tag}.${QUELLE}.json`),…
+       |                                                                                      ^
+     74|   });
+     75|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  src/__tests__/lauf4/kontrollen.test.js > LAUF 4 · les essais du Gate Sweep (Wortlaut 541) > ③ chacun des contrôles est couvert exactement une fois, aucun n'est inventé
+AssertionError: planungRepository.writeWeekZusammengefuehrt#IDEMPOTENCE: expected 'I0' to be 'I3' // Object.is equality
+
+Expected: "I3"
+Received: "I0"
+
+ ❯ src/__tests__/lauf4/kontrollen.test.js:221:52
+    219|       const s = soll.get(key);
+    220|       expect(p.stand, key).toBe(s.stand);
+    221|       if (s.stand === "ohne") expect(p.grund, key).toBe(s.grund);
+       |                                                    ^
+    222|     }
+    223|     // l'ensemble entier est déjà couvert exactement une fois ci-dessu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  src/__tests__/lauf4/leser-anker-poser.test.js > LAUF 4 · l'extraction par fichier, les trois lots > ⑬ l'artefact sur disque est au niveau de son générateur
+AssertionError: l'extraction a bougé sans être régénérée: expected '# LAUF 4 · LES ANCRES D’APP À POSER —…' to be '# LAUF 4 · LES ANCRES D’APP À POSER —…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -31,13 +31,13 @@
+
+  **L’existant gagne là où il est, il ne s’étend pas.** Mesuré sur `src/` hors bancs, à la tête ci-dessus :
+
+  | forme | lignes |
+  |---|---|
+- | `data-anker="…"` littéral | 2 341 |
++ | `data-anker="…"` littéral | 2 340 |
+  | dont au schéma K16 (`data-id` à côté) | 110 |
+- | `data-anker={… + …}` **cuite** | 201 |
++ | `data-anker={… + …}` **cuite** | 200 |
+  | `data-testid={… + …}` **cuite** | 51 |
+
+  La forme cuite existe donc déjà — `SonstigeAntraegeBereich.jsx:164` en est l’exemple cité par la
+  coordination. Elle n’est pas à défaire dans cette fenêtre ; elle n’est pas non plus à recopier
+  dans une pose neuve.
+
+ ❯ src/__tests__/lauf4/leser-anker-poser.test.js:198:84
+    196|     const tabellen = ECHTE.map(({ lot, datei }) => ({ lot, T: JSON.par…
+    197|     const r = extraktion(tabellen, quellenBaum());
+    198|     expect(readFileSync(ZIEL, "utf8"), "l'extraction a bougé sans être…
+       |                                                                                    ^
+    199|   });
+    200|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  src/__tests__/lauf4/liens.test.js > LAUF 4 · liens entre modules (Wortlaut 543) > ⑧ la table de jeu ne nomme que des liens du registre et des gestes qui existent
+AssertionError: expected [ …(20) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "2026-11-26|k10-fahrgemeinschaft-refus-einsatz-freigabe#deckung : lien inconnu lien:verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:eventlog",
++   "2026-11-26|k10-lnb-refus-audit-mappe#deckung : lien inconnu lien:auditMappeRepository.anlegen>kv:state:eventlog",
++   "2026-11-26|k10-lnb-refus-qm-freigabe#deckung : lien inconnu lien:qmFreigabeRepository.freigabeErteilen>kv:state:eventlog",
++   "2026-11-26|k10-material-refus-abweichungen-nichtkonformitaetenrepository-schliessen#deckung : lien inconnu lien:nichtkonformitaetenRepository.schliessen>kv:state:eventlog",
++   "2026-11-26|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-checkinbuchen#deckung : lien inconnu lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:eventlog",
++   "2026-11-26|k10-statistiker-refus-nichtkonformitaet-abschluss#deckung : lien inconnu lien:nichtkonformitaetenRepository.schliessen>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|falscher-akteur|koordinationRepository.berichtGelesen#kontrolle : lien inconnu lien:koordinationRepository.berichtGelesen>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|ohne-grund|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle : lien inconnu lien:sonstigeAntraegeRepository.checkinKorrigieren>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|ohne-r2|koordinationRepository.todoOrganisation#kontrolle : lien inconnu lien:koordinationRepository.todoOrganisation>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|ohne-v1|notationRepository.bewertungEinmalig#kontrolle : lien inconnu lien:notationRepository.bewertungEinmalig>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|ohne-v1|notationRepository.puenktlichkeitBuchen#kontrolle : lien inconnu lien:notationRepository.puenktlichkeitBuchen>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|ohne-v1|notationRepository.puenktlichkeitStornieren#kontrolle : lien inconnu lien:notationRepository.puenktlichkeitStornieren>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|bestaetigungRepository.zeileEntfernt#kontrolle : lien inconnu lien:bestaetigungRepository.zeileEntfernt>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|bestaetigungRepository.zuruecknehmen#kontrolle : lien inconnu lien:bestaetigungRepository.zuruecknehmen>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|koordinationRepository.berichtSpeichern#kontrolle : lien inconnu lien:koordinationRepository.berichtSpeichern>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|koordinationRepository.todoOrganisation#kontrolle : lien inconnu lien:koordinationRepository.todoOrganisation>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|notationRepository.bewertungEinmalig#kontrolle : lien inconnu lien:notationRepository.bewertungEinmalig>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|notationRepository.bewertungZuruecknehmen#kontrolle : lien inconnu lien:notationRepository.bewertungZuruecknehmen>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|notationRepository.puenktlichkeitStornieren#kontrolle : lien inconnu lien:notationRepository.puenktlichkeitStornieren>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|rueckRepository.abwesenheitAbgleichen#kontrolle : lien inconnu lien:rueckRepository.abwesenheitAbgleichen>kv:state:eventlog",
++ ]
+
+ ❯ src/__tests__/lauf4/liens.test.js:252:33
+    250|     expect(plan.summe.liensOuverts + plan.summe.liensSansGeste).toBe(r…
+    251|     for (const p of plan.sansGeste) if (!erste.portes[p.porte]) fehler…
+    252|     expect(fehler.slice(0, 20)).toEqual([]);
+       |                                 ^
+    253|   });
+    254|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  src/__tests__/lauf4/liens.test.js > LAUF 4 · liens entre modules (Wortlaut 543) > ⑨ la table écrite est celle du registre, et celle du Drehbuch quand c'est le même Drehbuch
+AssertionError: table en retard : relancer node scripts/v10/lauf4/liens.mjs --plan: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/__tests__/lauf4/liens.test.js:266:101
+    264|     // code donne. C'est le cas du poseur, juste après sa chaîne.
+    265|     if (ecart.memeReleve) {
+    266|       expect(ecart.identique, "table en retard : relancer node scripts…
+       |                                                                                                     ^
+    267|       return;
+    268|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  src/__tests__/lauf4/liens.test.js > LAUF 4 · liens entre modules (Wortlaut 543) > ⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui
+AssertionError: registre en retard sur le code : relancer node scripts/v10/lauf4/liens.mjs: expected [ …(20) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "abschlussRepository.oeffnen>kv:state:monatsabschluss : la ligne src/modules/dateien/components/BaustellenPostfach.jsx:748 ne lit pas",
++   "abschlussRepository.schliessen>kv:state:monatsabschluss : la ligne src/modules/dateien/components/BaustellenPostfach.jsx:748 ne lit pas",
++   "anschlaegeRepository.aendern>kv:state:anschlaege : la ligne src/modules/dateien/components/BaustellenPostfach.jsx:704 ne lit pas",
++   "anschlaegeRepository.erstellen>kv:state:anschlaege : la ligne src/modules/dateien/components/BaustellenPostfach.jsx:704 ne lit pas",
++   "anschlaegeRepository.loeschen>kv:state:anschlaege : la ligne src/modules/dateien/components/BaustellenPostfach.jsx:704 ne lit pas",
++   "anschlaegeRepository.loeschen>kv:state:dateien_status : la ligne src/modules/dateien/components/BaustellenPostfach.jsx:702 ne lit pas",
++   "anschlaegeRepository.migriereVomLegacy>kv:state:anschlaege : la ligne src/modules/dateien/components/BaustellenPostfach.jsx:704 ne lit pas",
++   "backup.adminProtokolleLoeschen>kv:state:eventlog_archiv : la ligne src/modules/dateien/components/BaustellenPostfach.jsx:748 ne lit pas",
++   "backup.dashboardsZuruecksetzen>kv:state:anschlaege : la ligne src/modules/dateien/components/BaustellenPostfach.jsx:704 ne lit pas",
++   "backup.dashboardsZuruecksetzen>kv:state:baustellenfotos : la ligne src/modules/dateien/components/BaustellenPostfach.jsx:702 ne lit pas",
++   "backup.dashboardsZuruecksetzen>kv:state:dateien_status : la ligne src/modules/dateien/components/BaustellenPostfach.jsx:702 ne lit pas",
++   "backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv : la ligne src/modules/dateien/components/BaustellenPostfach.jsx:748 ne lit pas",
++   "backup.dashboardsZuruecksetzen>kv:state:finanzen : la ligne src/modules/dateien/components/BaustellenPostfach.jsx:822 ne lit pas",
++   "backup.dashboardsZuruecksetzen>kv:state:fuelreq : la ligne src/modules/dateien/components/BaustellenPostfach.jsx:702 ne lit pas",
++   "backup.dashboardsZuruecksetzen>kv:state:ln : la ligne src/modules/dateien/components/BaustellenPostfach.jsx:1017 ne lit pas",
++   "backup.dashboardsZuruecksetzen>kv:state:notation : la ligne src/modules/dateien/components/BaustellenPostfach.jsx:703 ne lit pas",
++   "backup.dashboardsZuruecksetzen>kv:state:rechnungzuordnung : la ligne src/modules/dateien/components/BaustellenPostfach.jsx:773 ne lit pas",
++   "backup.dashboardsZuruecksetzen>kv:state:sakrakanal : la ligne src/modules/dateien/components/BaustellenPostfach.jsx:728 ne lit pas",
++   "backup.dashboardsZuruecksetzen>kv:state:tankbelegzuordnung : la ligne src/modules/dateien/components/BaustellenPostfach.jsx:702 ne lit pas",
++   "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:file:* : la ligne src/modules/dateien/components/BaustellenPostfach.jsx:829 ne lit pas",
++ ]
+
+ ❯ src/__tests__/lauf4/liens.test.js:332:126
+    330|     ];
+    331|     expect(manque.slice(0, 20)).toEqual([]);
+    332|     expect(pruefeLiens(registre).slice(0, 20), "registre en retard sur…
+       |                                                                                                                              ^
+    333|   });
+    334|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  src/modules/einsatzsteuerung/__tests__/agenten-axe-r08-a4-a7-a8-a14-a15-melder-panne-sprachen-wortlaut.test.js > A15 · R08 — ses clauses du Wortlaut, une par une, VERBATIM a la source > (40) et (77) LES SUPPRESSIONS — la cascade est declaree dans l'ecran, avec son mot de confirmation et sa portee
+AssertionError: n77 : feedback immediat: expected 'const delB=async(bi,{nurZeile=false}=…' to contain 'wird gelöscht'
+
+- Expected
++ Received
+
+- wird gelöscht
++ const delB=async(bi,{nurZeile=false}={})=>{
++     if(nurLesen)return;
++     const block=week.blocks[bi];if(!block)return;
++     // S77 — verrou synchrone : tant que la cascade travaille sur CE Kasten,
++     // aucun second geste ne repart dessus (le « × » reste à l'écran le temps
++     // des ~50 magasins).
++     const loeschSchluessel=`${week.tag}|${bi}`;
++     if(loeschLaeuft.current.has(loeschSchluessel))return;
++     const originalTitel=clean((block.titles||[]).find(Boolean));
++     const titel=originalTitel||`${tt("Baustelle")} ${bi+1}`;
++     // Wortlaut 40 (réaffirmé le 04.08) : suppression manuelle = TOUT est
++     // exclu, dans toute l'application — la cascade complète, toujours.
++     const zeileBis=nurZeile?((zeilenBilden(week).find(L=>L.kaesten.some(k=>k.bi===bi))||{kaesten:[{bi}]}).kaesten.map(k=>k.bi)):[];
++     const plan=nurZeile
++       ?baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,bis:zeileBis})
++       :baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});const zuMonat=await ersterGesperrterMonat([...new Set(plan.refs.flatMap(r=>{const w0=data.weeks.find(x=>x.tag===r.weekTag);return w0?wochenMonate(w0.monday):[];}))],(k)=>abschlussRepository.istGeschlossen(k));if(zuMonat){toast(monatsSperrSatz(zuMonat),"err");return;}
++     // Cascade sur toute l'application, réparable seulement par un backup.
++     if(nurZeile){
++       if(!await frage({titel:tt("Diese Zeile wirklich löschen?"),text:`${titel} · ${weekLabel(week)}`,
++         details:`${plan.refs.length} ${tt("Baustellenkasten")} · ${tt("nur diese Woche")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Die Baustelle bleibt in den anderen Wochen bestehen.")}\n${tt("Dieser Schritt ist unwiderruflich.")}`,
++         wort:tt("LÖSCHEN"),okLabel:tt("OK, Zeile löschen")}))return;
++     }else if(!await frage({titel:tt("Baustelle wirklich vollständig löschen?"),text:titel,
++       details:`${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden.")}\n${tt("Dieser Schritt ist unwiderruflich.")}\n${tt("Klassierte Dokumente werden nicht gelöscht: sie werden archiviert und bleiben im Datencenter lesbar.")}`,
++       wort:tt("LÖSCHEN"),okLabel:tt("OK, löschen")}))return;
++     // Le mot est écrit, la maison part : le verrou s'arme AVANT le premier
++     // `await`, et l'écran le dit (bord (1) du récit : après un « Abbrechen »,
++     // rien ne s'est armé, le Kasten reste entier et cliquable).
++     loeschLaeuft.current.add(loeschSchluessel);setLoeschtBi(bi);
++     // W5 (30.09.2026, clause 241 ①) — LA CLOCHE DU CHANTIER SUPPRIMÉ PARTAIT
++     // CHEZ LE « gemeldet als ». Cette lecture portait l'ORDRE INVERSE
++     // (`gemeldet || abgerechnet`) : sur une ligne substituée, le remplacé
++     // apprenait la suppression d'un chantier où il n'allait pas, et le
++     // remplaçant, lui, se présentait devant un chantier effacé.
++     // Un identifiant PAR PERSONNE, jamais un nom qui peut en désigner deux.
++     const maZiele=new Map();
++     plan.refs.forEach((r)=>{const w=data.weeks.find(x=>x.tag===r.weekTag);const b=w&&w.blocks[r.bi];
++       (b&&b.pers||[]).forEach(p=>(p.perDay||[]).forEach(pd=>{
++         const eff=effektivePerson(pd,data.stammdaten);
++         if(eff.maId)maZiele.set(eff.maId,eff.name);}));});
++     try{
++       // n°77 : feedback immédiat — la cascade travaille, l'écran le dit.
++       toast(`⏳ ${titel} $
+
+ ❯ src/modules/einsatzsteuerung/__tests__/agenten-axe-r08-a4-a7-a8-a14-a15-melder-panne-sprachen-wortlaut.test.js:292:45
+    290|       .toContain("Baustelle wirklich vollständig löschen?");
+    291|     expect(delB, "et elle demande un mot ecrit").toContain("LÖSCHEN");
+    292|     expect(delB, "n77 : feedback immediat").toContain("wird gelöscht");
+       |                                             ^
+    293|     expect(delB, "le plan de cascade est calcule AVANT").toContain("ba…
+    294|     // Wortlaut 435 : deux portees, deux boites. La ligne de cette sem…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  src/modules/verwaltung/__tests__/agenten-konf2-S41-das-wort-der-verwaltung.test.js > S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistrement qui PASSE > ⑧ la VRAIE session morte, elle, parle toujours — et avec SA phrase
+AssertionError: les deux clefs sont garées: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/modules/verwaltung/__tests__/agenten-konf2-S41-das-wort-der-verwaltung.test.js:288:81
+    286|     expect(a.wort, "le mot qui nomme le bandeau où « Prüfen & senden »…
+    287|     const f = S.ausstehendeSchreibungen();
+    288|     expect(f.every((x) => x.grund === "sitzung"), "les deux clefs sont…
+       |                                                                                 ^
+    289|     expect(f.every((x) => !x.wartetAufBestaetigung), "la promesse de l…
+    290|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+
+ Test Files  8 failed | 473 passed (481)
+      Tests  15 failed | 7143 passed | 2 skipped (7160)
+   Start at  17:47:13
+   Duration  1440.50s (transform 61.97s, setup 226.66s, import 190.77s, tests 916.02s, environment 66ms)
+
+EXIT=1

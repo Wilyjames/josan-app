@@ -54,6 +54,8 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { queryClient } from "../../../data/queryClient.js";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import {
@@ -63,6 +65,7 @@ import { torWache } from "../../../lib/torwache.js";
 import { verwaltungRepository, VERWALTUNG_KEY } from "../repository.js";
 import {
   DokumentTypen, MaDokumente, SchulungenTab, MedizinischTab, PsaKleidungTab,
+  UrlaubTab, KostenTab,
 } from "../components/VerwaltungBereich.jsx";
 
 /** Le profil qui VOIT sans ECRIRE — le cas reel de la maison. */
@@ -135,6 +138,10 @@ const vwAttrappe = () => ({
   psaLieferungStornieren: async () => {},
   urlaubSpeichern: async () => {},
   urlaubJahrUebernehmen: async () => {},
+  urlaubVorlageSetzen: async () => {},
+  urlaubVorlageEntfernen: async () => {},
+  urlaubAntraege: async () => [],
+  psaBestellungSpeichern: async () => {},
   kostenSpeichern: async () => {},
   kostenLoeschen: async () => {},
   kostenWiederherstellen: async () => {},
@@ -178,6 +185,33 @@ const CHEMINS = [
     ouvreur: (m) => m.includes("＋ PSA-Artikel"),
     props: () => ({ vw: vwAttrappe(), toast: null, akteur: "Verwaltung", rolle: REFUSE, darfRueckweg: false }),
   },
+
+  // LES TROIS SECTIONS SŒURS, ajoutees le 22.10 apres-midi sur decision de
+  // Wilfrid (« etends la regle aux trois sections sœurs »), qui tranche
+  // BLANC-O4-X05-01 : la regle vaut pour TOUT le domaine « verwaltung », pas
+  // seulement pour les cinq gestes que le contrat mesure. Elles ne portent
+  // aucune instance SIM5 — elles portent le MEME domaine, donc le MEME mur.
+  {
+    id: "SŒUR-URLAUB", nom: "Urlaub-Verwaltung", porte: "urlaubSpeichern",
+    Composant: UrlaubTab, refus: "verwaltung-urlaub-schreibwache-refus",
+    ouvreur: (m) => m.includes('data-anker="verwaltung-urlaubskonto-bearbeiten"'),
+    props: () => ({ vw: vwAttrappe(), mitarbeiter: [MA], toast: null, akteur: "Verwaltung", rolle: REFUSE, darfRueckweg: false }),
+  },
+  {
+    id: "SŒUR-KOSTEN", nom: "Kostenpositionen", porte: "kostenSpeichern",
+    Composant: KostenTab, refus: "verwaltung-kosten-schreibwache-refus",
+    ouvreur: (m) => m.includes("＋ Kostenposition"),
+    props: () => ({ vw: vwAttrappe(), mitarbeiter: [MA], toast: null, baustellen: [], akteur: "Verwaltung", rolle: REFUSE, darfRueckweg: false }),
+  },
+  {
+    // MEME composant que S020, AUTRE section et AUTRE porte : `PsaKleidungTab`
+    // rend le stock ET les commandes. Deux gardes distinctes, deux refus
+    // distincts — une seule aurait menti sur l'une des deux portes.
+    id: "SŒUR-BESTELLUNG", nom: "PSA-Bestellungen", porte: "psaBestellungSpeichern",
+    Composant: PsaKleidungTab, refus: "verwaltung-psa-bestellung-schreibwache-refus",
+    ouvreur: (m) => m.includes('data-anker="verwaltung-psa-bestellung-anlegen"'),
+    props: () => ({ vw: vwAttrappe(), toast: null, akteur: "Verwaltung", rolle: REFUSE, darfRueckweg: false }),
+  },
 ];
 
 /** LES MOTS DE L'ECRAN, pas sa graphie de balises : le libelle du domaine
@@ -193,9 +227,15 @@ const worte = (m) => String(m)
  *  l'instant. On ne le recopie pas : on le DEMANDE. */
 const wortDerWache = (porte) => torWache("verwaltung")(porte);
 
-const monter = (c, rolle) => renderToStaticMarkup(createElement(c.Composant, {
-  ...c.props(), ...(Object.prototype.hasOwnProperty.call(c.props(), "rolle") ? { rolle } : {}),
-}));
+/** L'ecran monte dans SON contexte, pas dans un contexte de banc : `KostenTab`
+ *  appelle `useFuhrpark()` (modules/fuhrpark/hooks.js:16), qui exige le
+ *  QueryClient de la maison. Sans lui, le montage leverait « No QueryClient
+ *  set » et le rouge parlerait de l'atelier au lieu de parler de l'ecran. */
+const monter = (c, rolle) => renderToStaticMarkup(
+  createElement(QueryClientProvider, { client: queryClient },
+    createElement(c.Composant, {
+      ...c.props(), ...(Object.prototype.hasOwnProperty.call(c.props(), "rolle") ? { rolle } : {}),
+    })));
 
 const session = (drole) => setVerlaufAkteur(
   drole ? { name: "SIM5 " + drole, rolle: DROLE_LABEL[drole] || drole, drole } : null);

@@ -1241,7 +1241,7 @@ export default function LnManagementView(props) {
               le formulaire l'imprime « zu ergänzen » alors que la maison le
               sait. `null` tant que la lecture n'a pas eu lieu : un registre
               non lu n'est pas un registre vide. */}
-          <LnwTab data={data} week={week} ist={props.ist} akteur={akteur}
+          <LnwTab data={data} week={week} ist={props.ist} befund={props.befund} akteur={akteur}
             aktenRegister={aktenQ.data === undefined ? null : aktenRegisterAus(aktenQ.data, diensteQ.data)}
             projekte={projekteQ.data === undefined ? null : (projekteQ.data || [])}
             darfSchreiben={darfSchreiben("dateien", drole)}

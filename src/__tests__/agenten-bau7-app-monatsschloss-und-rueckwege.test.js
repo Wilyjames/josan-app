@@ -148,8 +148,13 @@ describe("① PlanEdit — le mois clôturé refuse la cellule, le statut et la 
 // ------------------------------------------------------------
 describe("② saveIst — la correction d'un mois payé ouvre un cas, elle ne modifie plus septembre en silence", () => {
   it("l'écran consulte le dépôt et aiguille vers `lohnKlaerungRepository`", () => {
+    // 22.10.2026 (ligne Istzeiten) : la fenêtre passe de 2200 à 3300 signes —
+    // saveIst a grandi par S04 (la porte pure `istMeldung` décide, l'écran
+    // applique) et par X18 (le jour de la Schicht voyage vers la porte, nuit
+    // du changement d'heure), et `setIst` était sorti du mètre (offset 2262).
+    // Rien d'autre ne change : chaque FAIT mesuré ci-dessous reste le même.
     const bloc = APP.slice(APP.indexOf("const saveIst=async(e,dd,von,bis)=>"),
-      APP.indexOf("const saveIst=async(e,dd,von,bis)=>") + 2200);
+      APP.indexOf("const saveIst=async(e,dd,von,bis)=>") + 3300);
     expect(bloc).toMatch(/await abschlussRepository\.istGeschlossen\(mon\)/);
     expect(bloc, "le motif doit être obligatoire").toMatch(/eingabe:\{label:tt\("Grund \(Pflicht\)"\),pflicht:true/);
     expect(bloc).toMatch(/await lohnKlaerungRepository\.anlegen\(\{name,monat:mon,schicht:e\.id/);

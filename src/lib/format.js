@@ -39,7 +39,7 @@ export const clean=(x)=>String(x??"").replace(/\s+/g," ").trim();
 /** Deux décimales, à l'arrondi du demi vers le haut. Le seul endroit de la
  *  maison où ce calcul est écrit. Pour un euro de ligne de paie, passer par
  *  `geldLinie` (lib/lohn.js), qui porte le sens métier. */
-export const rund2=(x)=>Math.round((+x||0)*100)/100;
+export const rund2=(x)=>Math.round(Number((((+x||0)*100)).toPrecision(15)))/100;   // BLANC-O4-PAIE-04, tranche par Wilfrid (sa regle du 21 h 12, §0 bis 21 h 57) : la regle ECRITE juste au-dessus (« le demi vers le haut ») n etait pas appliquee. 14,03 EUR/h x 330 min = 77,165 EUR rendait 77,16 — le binaire place 77.16499999999999, donc x100 = 7716.499999999999 et Math.round descend. toPrecision(15) nettoie ce bruit AVANT d arrondir : la technique de prozentSatz (lib/lohn.js:142). Mesure : 10 887 couples taux x minutes sur 1 440 720 gagnaient le centime qui leur revenait. Chiffres et rayon : fix/ORDRE-PAIE-4-PAIE-AU-CENTIME.md §7
 // ============================================================
 //  21.08 · DÉFAUT n°319 — DEUX AUTORITÉS DISAIENT SI UN NOM EST LE MÊME HOMME.
 //

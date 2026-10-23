@@ -81,11 +81,11 @@ async function spure(altD, neuD, akteur) {
         : (v && v.geloescht && !n.geloescht) ? "dokument_wiederhergestellt"
           : v ? "dokument_geaendert" : "dokument_zugeordnet";
     try {
-      await ohneWarten(logEreignis({ domaene: "datencenter", aktion,
+      const lauf = logEreignis({ domaene: "datencenter", aktion,
         akteur: (akteur && String(akteur).trim()) || (n && n.zugeordnetVon) || null,
         ref: id, vorher: dokZeile(v), nachher: dokZeile(n),
         details: { id, name: (n && n.name) || null,
-          kategorie: (n && n.kategorie) || null, geloescht: !!(n && n.geloescht) } }));
+          kategorie: (n && n.kategorie) || null, geloescht: !!(n && n.geloescht) } }); await ohneWarten(lauf);
     } catch { /* la trace ne défait pas une écriture déjà vraie */ }
   }
 }

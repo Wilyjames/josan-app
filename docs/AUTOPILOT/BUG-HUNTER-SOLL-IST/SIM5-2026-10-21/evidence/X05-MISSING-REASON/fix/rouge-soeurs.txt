@@ -1,0 +1,120 @@
+# SIM5 · X05 MISSING REASON — ROUGE DES TROIS SECTIONS SŒURS
+#
+# DECISION : Wilfrid, 22.10 apres-midi — « etends la regle aux trois sections
+# sœurs (UrlaubTab, KostenTab, Bestellungen) ». Cela TRANCHE BLANC-O4-X05-01,
+# que j avais laisse ouvert nomme : la regle d ecran vaut pour TOUT le domaine
+# « verwaltung », pas seulement pour les cinq gestes que le contrat mesure.
+#
+# Les trois sœurs ne portent aucune instance SIM5 — elles portent le MEME
+# domaine, donc le MEME mur : UrlaubTab (urlaubSpeichern), KostenTab
+# (kostenSpeichern) et la section Bestellungen de PsaKleidungTab
+# (psaBestellungSpeichern), qui est une SECONDE porte dans le MEME composant.
+#
+# ATTENDU DE CE ROUGE : la famille (A) reste verte (les sept portes refusent a
+# voix haute, les trois sœurs comprises — rien a corriger la). La famille (B)
+# rougit sur les TROIS sœurs et reste verte sur les cinq deja gardees : le
+# temoin prouve que le banc mord la ou il doit.
+#
+# La clause ③ passe sur les trois : sous le profil qui ECRIT, leur geste
+# d entree est bien offert — donc les ouvreurs sont correctement vises, et le
+# rouge porte sur le refus manquant, pas sur un selecteur rate.
+# Tete : dbfbbd7e3  ·  Date : 2026-10-22T14:30:13+02:00
+
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx (36 tests | 5 failed) 293ms
+     × ④ SŒUR-URLAUB · Urlaub-Verwaltung — sous « qm » : le mot EXACT de la garde a demeure, et AUCUN geste d'ecriture 31ms
+     × ④ SŒUR-KOSTEN · Kostenpositionen — sous « qm » : le mot EXACT de la garde a demeure, et AUCUN geste d'ecriture 15ms
+     × ④ SŒUR-BESTELLUNG · PSA-Bestellungen — sous « qm » : le mot EXACT de la garde a demeure, et AUCUN geste d'ecriture 10ms
+     × ⑥ le refus n'est pas une phrase recopiee : pour CHAQUE profil refuse, l'ecran dit le mot de la garde 42ms
+     × ⑦ la SURCHARGE des Stammdaten decide aussi de l'ecran : une liste figee se trahirait ici 26ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx > SIM5 · X05 (B) — les cinq sections disent le refus A DEMEURE > ④ SŒUR-URLAUB · Urlaub-Verwaltung — sous « qm » : le mot EXACT de la garde a demeure, et AUCUN geste d'ecriture
+AssertionError: le refus s'affiche en toutes lettres: expected '<section class="sec"><div class="sec-…' to contain 'Keine Berechtigung: Rolle „Qualitätsm…'
+
+Expected: "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben"
+Received: "<section class="sec"><div class="sec-h"><span class="sec-n">🏖</span><span class="sec-t">URLAUB-VERWALTUNG</span></div><div class="sec-b"><div class="kf-item-z no-print" style="margin-bottom:8px;flex-wrap:wrap"><b>📄 Urlaubsantrag-Vorlage:</b><span class="fns">noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein.</span><button class="btn-ghost sm">📤 Vorlage hochladen</button><input type="file" accept="application/pdf,image/*" style="display:none"/></div><div class="hint">Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand änderbar). Übertrag aus dem Vorjahr verfällt am 30.03 — automatisch, einmal dokumentiert.</div><div class="ln-panel" style="margin-top:10px"><div class="ln-panel-t kf-lt-akt">Urlaubs-Dossier je Mitarbeiter — Antrag, Formular, Entscheidung<div class="jw inp w-text no-print"><button type="button" class="jw-knopf" data-anker="verwaltung-urlaub-dossier-wahl" aria-haspopup="listbox" aria-expanded="false"><span class="jw-wert" title="Alice Muster">Alice Muster</span><span class="jw-pfeil" aria-hidden="true">▾</span></button></div></div><div class="fns" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px"><span>Anspruch: <b>—</b></span><span>Genommen: <b>0</b></span><span>Übertrag: <b>—</b></span><span>Rest: <b>—</b></span></div><div class="hint" style="margin-top:6px">Noch kein Urlaubsantrag dieses Mitarbeiters.</div></div><div class="table-scroll ts-karten" style="margin-top:10px"><table class="tbl tbl-karten vw-tbl"><thead><tr><th>Mitarbeiter</th><th class="r">Anspruch</th><th class="r">Genommen</th><th class="r">Übertrag</th><th class="r">Rest</th><th>Übertrag verfällt</th><th></th></tr></thead><tbody><tr><td class="b" data-lbl="Mitarbeiter">🏖 Alice Muster</td><td class="r" data-lbl="Anspruch" title="">—</td><td class="r" data-lbl="Genommen">0</td><td class="r" data-lbl="Übertrag">0</td><td title="Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen" data-lbl="Rest" class="r b ">—</td><td class="kos-datum" data-lbl="Übertrag verfällt">30.03.2026</td><td class="no-print"><button class="linkbtn" data-anker="verwaltung-urlaubskonto-bearbeiten">✎ bearbeiten</button></td></tr></tbody></table></div></div></section>"
+
+ ❯ src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx:306:64
+    304|       const m = monter(c, REFUSE);
+    305|       // LE MOT DE LA GARDE, dans l'ecran, AVANT le clic.
+    306|       expect(worte(m), "le refus s'affiche en toutes lettres").toConta…
+       |                                                                ^
+    307|       // A DEMEURE veut dire deux choses, et les deux se mesurent : la…
+    308|       // porte son ancre de sonde dans le corps de la section (pas un …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx > SIM5 · X05 (B) — les cinq sections disent le refus A DEMEURE > ④ SŒUR-KOSTEN · Kostenpositionen — sous « qm » : le mot EXACT de la garde a demeure, et AUCUN geste d'ecriture
+AssertionError: le refus s'affiche en toutes lettres: expected '<section class="sec kos-bereich"><div…' to contain 'Keine Berechtigung: Rolle „Qualitätsm…'
+
+Expected: "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben"
+Received: "<section class="sec kos-bereich"><div class="sec-h"><span class="sec-n">💶</span><span class="sec-t">KOSTEN (0)</span><span class="grow"></span><button class="btn-ghost sm no-print kos-akt">＋ Kostenposition</button></div><div class="sec-b"><div class="kf-liste"><div class="hint">Diese Kosten fließen automatisch in die Statistik (Statistiker) — pro Baustelle oder pauschal verteilt. Leasing-Fahrzeuge kommen aus dem Fuhrpark.</div><div class="kf-lt-betraege kos-summen"><div class="kf-lt-b frei"><span class="lbl">Gesamt</span><b class="tnum">0,00 €</b><span class="fns">0 Einträge</span></div></div><div class="empty vw-leer"><span class="empty-ic">💶</span>Noch keine Kostenpositionen.</div></div></div></section>"
+
+ ❯ src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx:306:64
+    304|       const m = monter(c, REFUSE);
+    305|       // LE MOT DE LA GARDE, dans l'ecran, AVANT le clic.
+    306|       expect(worte(m), "le refus s'affiche en toutes lettres").toConta…
+       |                                                                ^
+    307|       // A DEMEURE veut dire deux choses, et les deux se mesurent : la…
+    308|       // porte son ancre de sonde dans le corps de la section (pas un …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx > SIM5 · X05 (B) — les cinq sections disent le refus A DEMEURE > ④ SŒUR-BESTELLUNG · PSA-Bestellungen — sous « qm » : le mot EXACT de la garde a demeure, et AUCUN geste d'ecriture
+AssertionError: le refus porte son ancre de sonde: expected '<div class="kf-lt"><section class="se…' to contain 'data-testid="verwaltung-psa-bestellun…'
+
+Expected: "data-testid="verwaltung-psa-bestellung-schreibwache-refus""
+Received: "<div class="kf-lt"><section class="sec"><div class="sec-h"><span class="sec-n">⚠</span><span class="sec-t">PSA UNTER MINDESTBESTAND (0)</span></div><div class="sec-b"><div class="okrow">✓ <span>Alle PSA-Artikel über dem Mindestbestand.</span></div><div class="kf-liste"></div></div></section><section class="sec"><div class="sec-h"><span class="sec-n">🦺</span><span class="sec-t">PSA-BESTAND (SCHUTZAUSRÜSTUNG &amp; KLEIDUNG) (0)</span><span class="grow"></span></div><div class="sec-b"><div class="hint orange" role="status" data-testid="verwaltung-psa-artikel-schreibwache-refus">🔒 Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte &amp; Verwaltung“ nicht schreiben</div><div class="hint">Ausgabe &amp; Bestellung von PSA, Warnkleidung und Warnwesten laufen über die Verwaltung. Die Kosten einer Lieferung fließen als „PSA &amp; Kleidung“ in die Statistik.</div><div class="empty vw-leer"><span class="empty-ic">🦺</span>Noch kein PSA-Artikel erfasst.</div><div class="table-scroll ts-karten" style="margin-top:10px"><table class="tbl tbl-karten vw-tbl"><thead><tr><th>Artikel</th><th>Größe</th><th class="r">Bestand</th><th class="r">Mindest</th><th class="no-print"></th></tr></thead><tbody></tbody></table></div></div></section><section class="sec"><div class="sec-h"><span class="sec-n">🛒</span><span class="sec-t">BESTELLUNGEN (0)</span><span class="grow"></span><button class="btn-ghost sm no-print" style="margin:0 12px" data-anker="verwaltung-psa-bestellung-anlegen">＋ Bestellung</button></div><div class="sec-b"><div class="kf-lt-betraege kos-summen"><div class="kf-lt-b"><span class="lbl">Offen/bestellt</span><b>0,00 €</b></div><div class="kf-lt-b frei"><span class="lbl">Geliefert (in Statistik)</span><b>0,00 €</b></div></div><div class="empty vw-leer"><span class="empty-ic">🛒</span>Noch keine Bestellung.</div><div class="table-scroll ts-karten" style="margin-top:10px"><table class="tbl tbl-karten vw-tbl"><thead><tr><th>Artikel</th><th class="r">Menge</th><th>Lieferant</th><th>Datum</th><th class="r">Betrag</th><th>Status</th><th class="no-print"></th></tr></thead><tbody></tbody></table></div></div></section></div>"
+
+ ❯ src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx:311:54
+    309|       // qui passe) et la graphie d'avertissement que la maison PEINT …
+    310|       // (`.hint.orange`, styles.js:5240, les deux themes).
+    311|       expect(m, "le refus porte son ancre de sonde").toContain(`data-t…
+       |                                                      ^
+    312|       expect(m, "…et la graphie d'avertissement de la maison").toConta…
+    313|       // …ET AUCUNE PRETENTION D'AGIR : ni le geste d'entree, ni un
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx > SIM5 · X05 (B) — les cinq sections disent le refus A DEMEURE > ⑥ le refus n'est pas une phrase recopiee : pour CHAQUE profil refuse, l'ecran dit le mot de la garde
+AssertionError: SŒUR-URLAUB dit le mot de la garde pour teamleiter: expected '<section class="sec"><div class="sec-…' to contain 'Keine Berechtigung: Rolle „Teamleiter…'
+
+Expected: "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben"
+Received: "<section class="sec"><div class="sec-h"><span class="sec-n">🏖</span><span class="sec-t">URLAUB-VERWALTUNG</span></div><div class="sec-b"><div class="kf-item-z no-print" style="margin-bottom:8px;flex-wrap:wrap"><b>📄 Urlaubsantrag-Vorlage:</b><span class="fns">noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein.</span><button class="btn-ghost sm">📤 Vorlage hochladen</button><input type="file" accept="application/pdf,image/*" style="display:none"/></div><div class="hint">Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand änderbar). Übertrag aus dem Vorjahr verfällt am 30.03 — automatisch, einmal dokumentiert.</div><div class="ln-panel" style="margin-top:10px"><div class="ln-panel-t kf-lt-akt">Urlaubs-Dossier je Mitarbeiter — Antrag, Formular, Entscheidung<div class="jw inp w-text no-print"><button type="button" class="jw-knopf" data-anker="verwaltung-urlaub-dossier-wahl" aria-haspopup="listbox" aria-expanded="false"><span class="jw-wert" title="Alice Muster">Alice Muster</span><span class="jw-pfeil" aria-hidden="true">▾</span></button></div></div><div class="fns" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px"><span>Anspruch: <b>—</b></span><span>Genommen: <b>0</b></span><span>Übertrag: <b>—</b></span><span>Rest: <b>—</b></span></div><div class="hint" style="margin-top:6px">Noch kein Urlaubsantrag dieses Mitarbeiters.</div></div><div class="table-scroll ts-karten" style="margin-top:10px"><table class="tbl tbl-karten vw-tbl"><thead><tr><th>Mitarbeiter</th><th class="r">Anspruch</th><th class="r">Genommen</th><th class="r">Übertrag</th><th class="r">Rest</th><th>Übertrag verfällt</th><th></th></tr></thead><tbody><tr><td class="b" data-lbl="Mitarbeiter">🏖 Alice Muster</td><td class="r" data-lbl="Anspruch" title="">—</td><td class="r" data-lbl="Genommen">0</td><td class="r" data-lbl="Übertrag">0</td><td title="Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen" data-lbl="Rest" class="r b ">—</td><td class="kos-datum" data-lbl="Übertrag verfällt">30.03.2026</td><td class="no-print"><button class="linkbtn" data-anker="verwaltung-urlaubskonto-bearbeiten">✎ bearbeiten</button></td></tr></tbody></table></div></div></section>"
+
+ ❯ src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx:342:70
+    340|         expect(refus, `la garde refuse ${r} a ${c.porte}`).toBeTruthy(…
+    341|         const m = monter(c, r);
+    342|         expect(worte(m), `${c.id} dit le mot de la garde pour ${r}`).t…
+       |                                                                      ^
+    343|         expect(c.ouvreur(m), `${c.id} n'offre rien a ${r}`).toBe(false…
+    344|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx > SIM5 · X05 (B) — les cinq sections disent le refus A DEMEURE > ⑦ la SURCHARGE des Stammdaten decide aussi de l'ecran : une liste figee se trahirait ici
+AssertionError: SŒUR-URLAUB suit la garde, pas la matrice figee: expected '<section class="sec"><div class="sec-…' to contain 'Keine Berechtigung: Rolle „Verwaltung…'
+
+Expected: "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben"
+Received: "<section class="sec"><div class="sec-h"><span class="sec-n">🏖</span><span class="sec-t">URLAUB-VERWALTUNG</span></div><div class="sec-b"><div class="kf-item-z no-print" style="margin-bottom:8px;flex-wrap:wrap"><b>📄 Urlaubsantrag-Vorlage:</b><span class="fns">noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein.</span><button class="btn-ghost sm">📤 Vorlage hochladen</button><input type="file" accept="application/pdf,image/*" style="display:none"/></div><div class="hint">Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand änderbar). Übertrag aus dem Vorjahr verfällt am 30.03 — automatisch, einmal dokumentiert.</div><div class="ln-panel" style="margin-top:10px"><div class="ln-panel-t kf-lt-akt">Urlaubs-Dossier je Mitarbeiter — Antrag, Formular, Entscheidung<div class="jw inp w-text no-print"><button type="button" class="jw-knopf" data-anker="verwaltung-urlaub-dossier-wahl" aria-haspopup="listbox" aria-expanded="false"><span class="jw-wert" title="Alice Muster">Alice Muster</span><span class="jw-pfeil" aria-hidden="true">▾</span></button></div></div><div class="fns" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px"><span>Anspruch: <b>—</b></span><span>Genommen: <b>0</b></span><span>Übertrag: <b>—</b></span><span>Rest: <b>—</b></span></div><div class="hint" style="margin-top:6px">Noch kein Urlaubsantrag dieses Mitarbeiters.</div></div><div class="table-scroll ts-karten" style="margin-top:10px"><table class="tbl tbl-karten vw-tbl"><thead><tr><th>Mitarbeiter</th><th class="r">Anspruch</th><th class="r">Genommen</th><th class="r">Übertrag</th><th class="r">Rest</th><th>Übertrag verfällt</th><th></th></tr></thead><tbody><tr><td class="b" data-lbl="Mitarbeiter">🏖 Alice Muster</td><td class="r" data-lbl="Anspruch" title="">—</td><td class="r" data-lbl="Genommen">0</td><td class="r" data-lbl="Übertrag">0</td><td title="Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen" data-lbl="Rest" class="r b ">—</td><td class="kos-datum" data-lbl="Übertrag verfällt">30.03.2026</td><td class="no-print"><button class="linkbtn" data-anker="verwaltung-urlaubskonto-bearbeiten">✎ bearbeiten</button></td></tr></tbody></table></div></div></section>"
+
+ ❯ src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx:358:71
+    356|       expect(refus, `la garde suit la surcharge (${c.id})`).toBeTruthy…
+    357|       const m = monter(c, "verwaltung");
+    358|       expect(worte(m), `${c.id} suit la garde, pas la matrice figee`).…
+       |                                                                       ^
+    359|       expect(c.ouvreur(m), `${c.id} n'offre plus son geste`).toBe(fals…
+    360|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 31 passed (36)
+   Start at  14:30:14
+   Duration  14.46s (transform 11.45s, setup 7.80s, import 6.14s, tests 293ms, environment 0ms)
+

@@ -1,0 +1,23 @@
+=== memoire disponible AU REPOS ===
+               total        used        free      shared  buff/cache   available
+Mem:           16091         512       15368          14         442       15579
+Swap:              0           0           0
+3 vitest de charge lances
+=== memoire SOUS CHARGE ===
+               total        used        free      shared  buff/cache   available
+Mem:           16091        5589       10171          14         580       10501
+Swap:              0           0           0
+ 19:39:25 up 2 min,  0 user,  load average: 1.45, 0.40, 0.13
+
+=== r26 SOUS CHARGE (3 vitest concurrents) ===
+ 19:39:31 up 2 min,  0 user,  load average: 1.57, 0.44, 0.15
+ ✓ src/__tests__/agenten-nachspiel-sain-r26-abgeschnittene-wiederherstellung.test.js > R26 ⒣ · SAIN prouve par COUPURE — l'index ne tombe jamais avant son blob > la coupure a `state:fileindex` : le blob est DEJA au magasin, l'index n'y est pas 605ms
+ ✓ src/__tests__/agenten-nachspiel-sain-r26-abgeschnittene-wiederherstellung.test.js > R26 ⒣ · SAIN prouve par COUPURE — l'index ne tombe jamais avant son blob > la coupure a `state:chatindex` : meme mesure sur l'autre couple index/blob 93ms
+ ✓ src/__tests__/agenten-nachspiel-sain-r26-abgeschnittene-wiederherstellung.test.js > R26 ⒣ · SAIN prouve par COUPURE — l'index ne tombe jamais avant son blob > la coupure APRES l'index (`plan:index`, rang 4) ne laisse pas non plus d'index orphelin 16ms
+ ✓ src/__tests__/agenten-nachspiel-sain-r26-abgeschnittene-wiederherstellung.test.js > R26 ⒣ · SAIN prouve par COUPURE — l'index ne tombe jamais avant son blob > SANS coupure, la restauration complete ne laisse evidemment aucun orphelin 32ms
+ ✓ src/__tests__/agenten-nachspiel-sain-r26-abgeschnittene-wiederherstellung.test.js > R26 ⒣ · SAIN prouve par COUPURE — l'index ne tombe jamais avant son blob > LA RAISON, mesuree : l'ordre REEL des ecritures met le blob loin devant son index 50ms
+      Tests  5 passed (5)
+   Duration  7.63s (transform 6.29s, setup 5.58s, import 957ms, tests 798ms, environment 0ms)
+ 19:39:39 up 2 min,  0 user,  load average: 2.56, 0.69, 0.23
+               total        used        free      shared  buff/cache   available
+Mem:           16091        6447        9275          14         626        9644

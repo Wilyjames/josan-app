@@ -1,0 +1,117 @@
+{
+  "schema": "sim5-etat-ligne-v1",
+  "ligne": "CHANTIER ISTZEITEN",
+  "titre": "Istzeiten zentral — ordre de Wilfrid du 22.10 (15 h 05 et 15 h 12)",
+  "modele": "claude-opus-5 (cloud)",
+  "branche": "sim5/feature-istzeiten-zentral",
+  "base": "origin/sim5/integration",
+  "ecrit_le": "2026-10-22T17:15:00+02:00",
+  "etat": "LES CINQ VOLETS LIVRES, POUSSES. Concept pousse AVANT l'implementation (7449bebc4). Rien n'est deploye, aucune migration appliquee, aucune branche d'autrui touchee.",
+  "concept": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/KONZEPT-ISTZEITEN-ZENTRAL.md",
+  "volets": {
+    "volet_1_centraliser": {
+      "statut": "FAIT",
+      "commit": "70d39954a",
+      "resume": "Le systeme central existait (state:ist + state:zeitbefunde, befundKarte/istFuer, arbitre istEinsatz) ; le trou etait chez le lecteur LN. befund traverse desormais lnwVorbereiten -> lnwEntwurf -> lnwZeilen -> lnwZeile, et la chaine d'ecran LnManagementView -> LnwTab -> LnwVorbereitung — le decompte du Lohn-Manager atteint la feuille LNW. Chemin d'hier (ist brut) fige par temoin.",
+      "banc": "src/modules/ln/__tests__/sim5-istzeiten-lnw-ueber-die-karte.test.js (3, rouge d'abord)",
+      "fix_doc": "fix/FEATURE-ISTZEITEN-VOLETS1-2-ZENTRAL-ZUGANG.md"
+    },
+    "volet_2_acces_six_profils": {
+      "statut": "FAIT (etait deja satisfait — fige au banc)",
+      "commit": "70d39954a",
+      "resume": "SCHREIB_BEREICHE.zeitbefund nommait deja exactement les six (master, chefin, einsatzleiter, teamleiter, lohn, lnb) — aucun droit nouveau, aucune seconde liste. Banc : les six ecrivent par torWache(zeitbefund), fuhrpark refuse avec motif, matrice exacte, chacun atteint une vue Zeiterfassung (DISPO_ALLOW).",
+      "banc": "src/modules/zeitbefund/__tests__/sim5-istzeiten-zugang-sechs-profile.test.js (4)"
+    },
+    "volet_3_miroir_mitarbeiter": {
+      "statut": "FAIT",
+      "commit": "a868d89f2",
+      "resume": "spiegelFuer (modules/zeitbefund/spiegel.js, pur) — MEME arbitre que la paie. Onglet Stunden : en-tete, Verlauf Tag/Woche/Monat et sparkline comptent les minutes de la paie ; badges par journee (korrigiert ambre / Ist vert) ; MaPlan ligne Ist montre le decompte du Lohn-Manager AUSSITOT — rien n'attend un OK. App.jsx 24+/24-, hunks equilibres.",
+      "banc": "src/modules/zeitbefund/__tests__/sim5-istzeiten-spiegel-mitarbeiter.test.js (5, rouge d'abord)",
+      "fix_doc": "fix/FEATURE-ISTZEITEN-VOLET3-SPIEGEL.md"
+    },
+    "volet_4_plancher_8h": {
+      "statut": "FAIT",
+      "commit": "5e1e25bc6",
+      "resume": "Toute journee travaillee <= 8 h se paie 8 h a partir du MINDEST_PFLICHT_AB (22.10.2026, regle DATEE — avant, aucune trace, pas meme un zero) ; > 8 h au reel. mindestAufstockung (lib/lohn.js) + mindestJeTag (modules/lohn/logic.js) ; tous les lecteurs d'argent branches (Lohn-Monat, Verlauf, Freigabe, DATEV Lohnart 1006, Stundenzettel, fiche de paie, detail du mois). Sonderfall manuel : state:lohnsonderfall, sonderfallRepository garde torWache(lohn), grund obligatoire, mois clos refuse, trace + cloche, bascule a l'ecran.",
+      "bancs": "sim5-mindestlohn-8h-plancher.test.js (13, rouge d'abord) + sim5-sonderfall-reglage-manuel.test.js (4)",
+      "fix_doc": "fix/FEATURE-ISTZEITEN-VOLET4-PLANCHER.md"
+    },
+    "volet_5_uhrzeit_sans_reconfirmation": {
+      "statut": "FAIT",
+      "commit": "6772dc9c9",
+      "resume": "Le champ u (Uhrzeit) sort de la comparaison du fingerprint (lib/woche.js:109) et devient unwesentlich (versionierung.js:46) — un changement d'heure n'invalide plus les Bestaetigungen existantes, le Mitarbeiter voit la nouvelle heure (famille clause 553). d/b/t/f invalident toujours (temoins contraires).",
+      "banc": "src/__tests__/sim5-istzeiten-uhrzeit-ohne-neubestaetigung.test.js (5, rouge d'abord)",
+      "fix_doc": "fix/FEATURE-ISTZEITEN-VOLET5-UHRZEIT.md"
+    }
+  },
+  "decisions_prises_delegation_22_10_10h20": [
+    "Pauses LN (30/60) et pauses paie (Pausenregel) restent distinctes — regle de facturation vs regle de paie (concept §2).",
+    "Plancher 8 h : regle DATEE au 22.10.2026 (motif BESTAETIGUNG_PFLICHT_AB / E2b) ; taux de l'Aufstockung = le plus haut du jour ; la journee compte des que w.lohn porte des minutes (Ausfall bezahlt compris, Buero et categories non) ; ligne d'argent propre Lohnart 1006, jamais une falsification des minutes ; Statistik au reel ; LNW (facturation) hors plancher.",
+    "Sonderfall : magasin state:lohnsonderfall, garde torWache(lohn) — Bereich existant, aucun droit nouveau.",
+    "Miroir : fonction pure spiegelFuer, meme arbitre que la paie ; releve offen reste au plan dans les totaux (le OK de la paie sur la declaration n'est pas le OK interdit par Wilfrid — qui vise une confirmation du Mitarbeiter sur une correction) ; carte absente = plan + gemessen:false.",
+    "Lectures brutes ist[e.id] restantes : tolerees par la transition ALTE_LESER — les debrancher est un chantier Z4, pas le plus petit fix coherent de cet ordre."
+  ],
+  "bancs": {
+    "nouveaux": [
+      "src/__tests__/sim5-istzeiten-uhrzeit-ohne-neubestaetigung.test.js (5)",
+      "src/modules/lohn/__tests__/sim5-mindestlohn-8h-plancher.test.js (13)",
+      "src/modules/lohn/__tests__/sim5-sonderfall-reglage-manuel.test.js (4)",
+      "src/modules/zeitbefund/__tests__/sim5-istzeiten-spiegel-mitarbeiter.test.js (5)",
+      "src/modules/zeitbefund/__tests__/sim5-istzeiten-zugang-sechs-profile.test.js (4)",
+      "src/modules/ln/__tests__/sim5-istzeiten-lnw-ueber-die-karte.test.js (3)"
+    ],
+    "voisins_mis_a_jour_en_nommant_l_ordre": [
+      "optimierung.bestaetigung-abschluss.test.js, modules/bestaetigung/__tests__/logic.test.js, tor.test.js, agenten-axe-r09 (volet 5 — u unwesentlich)",
+      "agenten-nachspiel-sain-lohnkern-name-der-abzuege.test.js (300->320), n277-die-serie-mischte-buero-und-baustelle.test.js (chantier +11 EUR, Buero hors plancher) (volet 4)",
+      "n190-der-wochenbericht-zaehlte-nur-das-bestaetigte.test.js ⑬ (volet 3 — le pin suit la nouvelle source, base zaehlend toujours verifiee)"
+    ],
+    "suites_vertes": "lohn 163 fichiers / 1769 ; ln 63 / 992 ; zeitbefund 332 ; gate-sweep 38 + q-b1/clause-301 17 ; i18n coverage/doublons/logik ; lauf4 leser-anker + ecran-schirmnamen ; e2b-octets (reference de campagne intacte, octets identiques avant Stichtag)"
+  },
+  "gate_sweep": "src/diagnose/gate-sweep.json reecrit PAR LE BANC seul (sonderfallRepository.setzen entre au registre, 10 controles verts, RUECKWEG ohne) — aucun json edite a la main.",
+  "lint": "zero sur tous les fichiers touches par ce chantier. NOTE : 10 erreurs no-unused-vars/no-undef preexistent sur origin/sim5/integration (ecran-p5, train4-*, push-kette-notify-tor, sim5-o8-feuille, v10.der-hausstandard, antraege/repository.js, dateien/repository.js, n217) — aucun de ces fichiers n'est dans le diff de cette branche ; les corriger serait toucher le perimetre d'autres lignes.",
+  "i18n": "volet 4 : 4 cles JSX + 4 cles nachtraege ; volet 3 : 1 cle JSX (sous-titre VERLAUF) — toutes en FIN de bloc, cinq langues (fr, en, tr, pl, ro), coverage et doublons verts.",
+  "contraintes_tenues": "REMPLACER JAMAIS INSERER : App.jsx a nombre de lignes constant (volet 4 : 15+/15- ; volet 3 : 24+/24-, chaque hunk 1:1) ; woche.js/versionierung.js/logic.js/lohn.js/nachweis.js/LnwTab/LnwVorbereitung/LnManagementView : lignes citees realignees ou memes-lignes ; lnw.js et spiegel.js/sonderfall.js hors citation. Aucune dependance ajoutee. Aucune migration SQL necessaire (aucun schema touche — les magasins existants portent tout). Vitest cible --maxWorkers=1, jamais la suite complete.",
+  "ordre_1_azk_manuell_22_10_23h": {
+    "statut": "FAIT",
+    "ordre": "Wilfrid, 22.10 23 h (CONSIGNES-SIM5.md:290-295, origin/sim5/kampagne 92f40c023) : « le lohnmanager peut pouvoir einstellen le Azk manuellement »",
+    "resume": "Porte azkKorrekturRepository (modules/lohn/azk.js, magasin state:azkkorrektur append-only, torWache(lohn), grund PFLICHT dans les deux sens, mois clos refuse, borne ±744 h, garde de contenu du train 4 contre le double clic) ; pli UNIQUE dans nachweisMonat (azk.korrektur, neu etendu, azkKette etendu) relu par la chaine, le journal (mouvements korrektur-zeile, Bloc 12) et la serie PDF ; ecran Nachweis : panneau AZK-Korrektur (Hand), pose + reprise motivee par frage(), ancre lohn-nachweis-azk-korrektur ; Verlauf azk_korrektur_gesetzt/_zurueckgenommen + i18n x5 ; deux fiches FAKTEN, generateur 3212 gestes, registre gate-sweep rot:0.",
+    "banc": "src/modules/lohn/__tests__/sim5-azk-manuelle-korrektur.test.js (9, rouge d'abord — evidence azk-manuell/fix/rouge.txt puis vert.txt)",
+    "fix_doc": "fix/FEATURE-ISTZEITEN-AZK-MANUELL.md",
+    "rattrapages_volet_4": "vt-lns (12 clauses, 5 fichiers + ORAKEL.json/ORAKEL-LOHN.json — le plancher d'octobre, commit f01cc46de) ; k1676 ② (labels lohn_sonderfall_gesetzt/aufgehoben + i18n x5). Cause : arbres hors de mes boucles de voisins du volet 4 ; verifies verts sur la base, rouges sur ma tete — donc a moi.",
+    "ordre_2": "ÜZ au-dela de 8 h : ATTEND la preuve d'ecran de la ligne Lohn — pas touche.",
+    "ordre_3": "pourcentages 1 decimale tronquee : fonction unique d'O4 — mes lecteurs se rebrancheront APRES, jamais recopiee."
+  },
+  "a17_centime_m06_m12": {
+    "statut": "FAIT — AUCUN ECART",
+    "ordre": "Wilfrid 22.10 21 h 12 (CONSIGNES:280) : la paie exacte au centime, M06-M12 en plus des cinq de la fixture",
+    "resume": "SOLL-RECALCUL-M06-M12.json (24 oracles derives a la main) + banc sim5-a17-paie-au-centime-m06-m12 (14 clauses, rouge d'abord, adaptateurs d'O4/3bc036eec — aucun second calcul) : nuit/dimanche/ferie, UeZ (etat n°282, l'ordre 2 attend sa preuve d'ecran), absences n°64, plancher 8 h + Sonderfall, Tankgeld, Unterkunft (cout, pas retenue — pince), mois composite berechneLohnMonat. Quatorze clauses au centime du premier coup : rien a corriger, pas de AVANT/APRES.",
+    "fix_doc": "fix/FEATURE-ISTZEITEN-A17-CENTIME-M06-M12.md"
+  },
+  "a17_kosten_je_baustelle": {
+    "statut": "FAIT — AUCUN ECART",
+    "ordre": "Wilfrid 22.10 21 h 12 (CONSIGNES:280, exigence 2 « tous les couts remontent », correction « Istzeiten (calcul central) ») ; demande coordination 21 h 58 : UNE fonction cout salarial par Baustelle et periode, lue par le banc de rapprochement de lot A",
+    "resume": "lohnkostenJeBaustelle (fin de src/modules/lohn/logic.js, append pur — aucune ligne citee LAUF-4 ne bouge) : PROJECTION de berechneLohnMonat (memes arbitres zaehltMit/lohnEinsatz/karteOder/mindestJeTag/kategorienLohn), groupee par e.baustelle, periode vonMonat..bisMonat ; plancher 8 h et absences payees en SEAUX NOMMES ohneBaustelle (jamais repartis en silence) ; clause de cloture : somme Baustellen + seaux = somme Brutto de la paie, au centime ; arrondi n°230 (geldLinie une fois par ligne publiee)",
+    "banc": "src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js — 10 clauses, rouge d'abord (evidence/FEATURE-ISTZEITEN/a17-kosten-baustelle/fix/rouge.txt), oracles WAGES-A/B/C + UP-M03 de la campagne sur paket/03-FIXTURE-5-MA.json : 32800 / 38800 (= SIM-B 31200 + UP 7600, attribution nommee au lecteur) / 18400",
+    "doc": "fix/FEATURE-ISTZEITEN-A17-KOSTEN-BAUSTELLE.md (8 decisions, frontiere Q15 tenue)",
+    "voisins": "suite lohn complete 165 fichiers / 1790 verts ; lint 0 ; Gate Sweep 679 portes / 4245 verts / rot 0 (fonction pure, aucune porte nouvelle)"
+  },
+  "les_21_rouges_sous_serrure": {
+    "statut": "FAIT — 18 verts rendu (AVANT 18 fichiers/27 clauses rouges, APRES 18/722 verts)",
+    "mesure": "lot A 048bfe030 (ROUTAGE.jsonl les_21) : 21 rouges sur ma tete nue, verts sur train-2 ; 3 = chaine LAUF-4 (non touches, train 3)",
+    "familles": "n337 ro 6->5 (ajustat) ; 9 bancs voisins volet 5 (racine src/__tests__) mis a jour en nommant l'ordre 15h12 ; state:azkkorrektur + state:lohnsonderfall -> BACKUP_KEYS (net-zero, citations 724+ intactes) + semis SQL (migration NOUVELLE ecrite jamais appliquee) ; bouton AZK dit son motif (i18n x5) ; ZeitumstellungHinweis (X18) a la liste des ecrans silencieux par dessein ; pins App.jsx bau7 (fenetre 3300) et S025-7 (qNet = e.sp.echt, n°275) ; vt2609-welt ENCADRE -> volet 4 plancher, oracle regenere par SON outil (cibles du cahier toutes verifiees), clause Stundenzettel=Brutto + terme mindest",
+    "serrure": "overlay local cebd49571 pour les runs, jamais fondu ni commite, retire apres",
+    "gate_sweep": "679 portes / 4245 verts / rot 0"
+  },
+  "commits": [
+    "7449bebc4 (concept)",
+    "6772dc9c9 (volet 5)",
+    "5e1e25bc6 (volet 4)",
+    "a868d89f2 (volet 3)",
+    "70d39954a (volets 1-2)",
+    "1fb8e5c04 (corrections revue train 2)",
+    "aeebfe66a (fiches FAKTEN sonderfall)",
+    "f01cc46de (vt-lns plancher)",
+    "ORDRE 1 : voir git log"
+  ],
+  "reste": "ORDRE 2 en attente de la preuve d'ecran de la ligne Lohn ; rebranchement ORDRE 3 quand la fonction d'O4 existe. Ouvert pour la coordination : debrancher une a une les lectures brutes ist[e.id] (transition ALTE_LESER, chantier Z4) ; attribution de l'Aufstockung par Baustelle si Wilfrid la veut un jour (Statistik volontairement au reel)."
+}

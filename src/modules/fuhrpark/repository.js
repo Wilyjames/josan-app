@@ -64,7 +64,7 @@ const fpMelden = (n) => notificationsRepository.sende(n)
 async function spure(e) {
   try {
     const { logEreignis, ohneWarten } = await import("../../lib/verlauf.js");
-    await ohneWarten(logEreignis({ domaene: "fuhrpark", ...e }));
+    const lauf = logEreignis({ domaene: "fuhrpark", ...e }); await ohneWarten(lauf);
   } catch (err) { console.warn("[fuhrpark] Verlauf", err); }
 }
 
@@ -1064,7 +1064,7 @@ const kv = {
   // ---------- Wortlaut 23.07 (6)+(7) : FAHRZEUGPOSTFACH ----------
   //  Chaque voiture a son Postfach : TOUS ses documents uploadés (Übergabe-
   //  protokoll scanné, Fahrzeugschein, Versicherung, TÜV, Rechnungen …).
-  async fahrzeugDokumentAnlegen({ fahrzeugId, art, titel, dateiId, dateiName, wer,
+  async fahrzeugDokumentAnlegen({ fahrzeugId, art, titel, dateiId, dateiName, wer, maId = null, maName = null,
     rolle = null, schreibRechte = null, clientRequestId = null }) {
     const rfD = fuhrparkRechtFehler(rolle, schreibRechte); // K035
     if (rfD) throw new Error(rfD);
@@ -1085,7 +1085,7 @@ const kv = {
     const neu = { id: uid(), fahrzeugId, art: clean(art) || "sonstiges",
       titel: clean(titel) || clean(dateiName) || "Dokument",
       dateiId, dateiName: clean(dateiName) || null, clientRequestId: ruf,
-      wer: clean(wer) || null, ts: new Date().toISOString() };
+      wer: clean(wer) || null, maId: clean(maId) || null, maName: clean(maName) || null, ts: new Date().toISOString() };
     await sSet(FUHRPARK_KEY, { ...S, dokumente: [...(S.dokumente || []), neu] });
     // 03.09.2026 — dette des écritures muettes (n°158) : `fahrzeugDokument-
     // Loeschen` traçait déjà le retrait d'une pièce (A10) ; son DÉPÔT non. Le

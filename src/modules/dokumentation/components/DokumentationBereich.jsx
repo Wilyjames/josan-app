@@ -149,7 +149,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
         // chaque Beleg nommé dans « Anlagen », avec l'inventaire.
         const a = await dokumentationRepository.archivMitBelegen({ dok: r.dok, anlagen: (r.buch && r.buch.anlagen) || [], akteur, drole });
         blobLaden(new Blob([a.daten], { type: "application/zip" }), a.name);
-        sagen("Dokumentation mit Belegen heruntergeladen");
+        sagen("Dokumentation mit Belegen heruntergeladen"); if (a.verzeichnisFehlt) sagen("Archiv unvollständig — Inhaltsverzeichnis fehlt", "warn");
       } else {
         // Le moteur PDF de la maison — le MÊME gabarit que le Nachweis et la
         // Rentabilität ; il déclenche lui-même le téléchargement du navigateur.
@@ -496,7 +496,7 @@ export function PostfachDownload({ art = "baustelle", titel = "", stuecke = [],
       // même pour le texte ; ici le contenu est binaire).
       blobLaden(new Blob([r.daten], { type: "application/zip" }), r.name);
       if (toast) toast("✓ " + tt("Postfach heruntergeladen") + " — " + r.anzahl + " " + tt("Datei(en)")
-        + (r.fehlend ? " · " + r.fehlend + " " + tt("ohne Datei im Speicher") : ""));
+        + (r.fehlend ? " · " + r.fehlend + " " + tt("ohne Datei im Speicher") : "")); if (toast && r.verzeichnisFehlt) toast(tt("Archiv unvollständig — Inhaltsverzeichnis fehlt"), "warn");
     } catch (e) { if (toast) toast(tt(clean(e.message)), "err"); }
     setBusy(false);
   };

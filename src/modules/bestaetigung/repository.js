@@ -43,7 +43,7 @@ import { tt } from "../../i18n.js";
  *  ancien→nouveau statut, motif) — mais une trace qui échoue ne doit
  *  jamais faire échouer la réponse du Mitarbeiter. */
 async function spure(e) {
-  try { await ohneWarten(logEreignis({ domaene: "bestaetigung", ...e })); }
+  try { const lauf = logEreignis({ domaene: "bestaetigung", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[bestaetigung] Verlauf", err); }
 }
 

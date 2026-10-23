@@ -442,7 +442,7 @@ const SUPABASE_SPEICHER = {
         .channel("app_state_rt")
         .on(
           "postgres_changes",
-          { event: "*", schema: "public", table: "app_state" },
+          { event: "*", schema: "public", table: "app_state_signal" },
           (payload) => {
             const change = {
               key: (payload && payload.new && payload.new.key)

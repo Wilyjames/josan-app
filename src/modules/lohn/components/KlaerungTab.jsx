@@ -12,7 +12,7 @@ import { monthKey, monthLabel, berlinZeit, berlinDatum } from "../../../lib/date
 // 04.09.2026 — qui REPREND une décision se lit dans la matrice, jamais dans
 // une liste recopiée : même service et même domaine qu'au Monatsabschluss, car
 // c'est ce mois-là que la Freigabe débloque.
-import { rechteDienst } from "../../../lib/dienste.js";
+import { rechteDienst } from "../../../lib/dienste.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js";
 // 04.09.2026 — RÈGLE (1) DE WILFRID : « für Lohn freigeben » débloque la
 // clôture du mois entier et partait au premier clic (audit A1-3, § E point 2).
 import { frage } from "../../../lib/frage.js";
@@ -106,6 +106,24 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
 
   const schreibRechte = (sd && sd.schreibrechte) || null;
   const darfZuruecknehmen = rechteDienst.darf("abschluss", drole || "", schreibRechte);
+  // 22.10.2026 · SIM5 X05 — SES PROPRES ECRITURES N'AVAIENT AUCUN VERROU.
+  // Les gestes de RETOUR etaient gardes (ligne au-dessus, domaine `abschluss`)
+  // et « Fall anlegen », « geklaert » et « freigeben » — domaine `lohn`, porte
+  // `lohnKlaerungRepository` gardee par `torWache("lohn")` — ne demandaient
+  // rien. Sous la matrice standard il n'y a pas de mur (qui voit la vue
+  // « lohn » ecrit « lohn »), donc le trou etait LATENT : il s'ouvrait a la
+  // premiere surcharge des Stammdaten.
+  //
+  // ET ON DEMANDE LA GARDE, PAS LA PROP. `sd.schreibrechte` est la voie par
+  // laquelle App.jsx passe la surcharge aux ecrans (roles.js:1852-1858), mais
+  // c'est une COPIE : absente, perimee ou simplement pas cablee par l'hote,
+  // l'ecran repondrait autre chose que la porte, qui lit toujours la valeur
+  // VIVANTE (`torWache` → `schreibRechteAktuell()`). Mesure : avec la seule
+  // prop, ce banc restait rouge. Une seule source, donc — la garde — et c'est
+  // elle qui redige le motif, en nommant le profil et le domaine.
+  const wacheFehler = useSchreibWache("lohn", "anlegen");
+  const darfSchreibenLohn = !wacheFehler;
+  const ohneLohnRecht = wacheFehler || "";
 
   // 01.10.2026 · n°159 : la personne de la session d abord, le profil ensuite.
   const akteur = akteurPerson(verlaufAkteur()) || (drole === "master" ? tt("Master") : tt("Lohnbüro"));
@@ -160,6 +178,13 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
     // des barres d'actions de CET écran, sans toucher les `.uk-karte` des
     // autres modules qui partagent la même classe.
     <div className="kf-lt lohn-klr">
+      {/* 22.10.2026 · SIM5 X05 — le refus A DEMEURE, avant le clic. Cet ecran
+          connait deja la regle et l'ecrit pour ses candidats : « la liste ne
+          propose pas un bouton qui ne peut qu'echouer ». Elle vaut aussi pour
+          le droit, pas seulement pour les champs manquants. */}
+      {!!ohneLohnRecht && (
+        <p className="hint orange" role="status" data-testid="lohn-klaerung-schreibwache-refus">🔒 {ohneLohnRecht}</p>
+      )}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">⚖</span>
           <span className="sec-t">{tt("LOHN-KLÄRUNG — FÄLLE, DIE DER LOHN NICHT ALLEIN ENTSCHEIDET")}</span></div>
@@ -210,9 +235,9 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                 <div key={i} className="rowbtns klr-kandidat">
                   <span className="fns"><b>{k.name}</b> · {k.datum}{k.baustelle ? ` · ${k.baustelle}` : ""} — {tt(k.grund)}</span>
                   <span className="grow" />
-                  <button className="btn-mini" onClick={() =>
+                  {darfSchreibenLohn && <button className="btn-mini" onClick={() =>
                     anlegen({ name: k.name, schicht: schichtLabel(k), grund: k.grund })}>
-                    {tt("Fall anlegen")}</button>
+                    {tt("Fall anlegen")}</button>}
                 </div>))}
             </div>}
 
@@ -245,9 +270,10 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                     C'est la règle que ce fichier applique déjà à la liste des
                     candidats — « la liste ne propose pas un bouton qui ne peut
                     qu'échouer » — et que le formulaire de main n'appliquait pas. */}
-                <button className="btn-mini" disabled={!String(fName).trim() || !String(fGrund).trim()}
+                {darfSchreibenLohn && <button className="btn-mini" data-testid="klaerung-fall-anlegen"
+                  disabled={!String(fName).trim() || !String(fGrund).trim()}
                   onClick={() => anlegen({ name: fName, schicht: fSchicht, grund: fGrund, frist: fFrist })}>
-                  ⚖ {tt("Fall anlegen")}</button>
+                  ⚖ {tt("Fall anlegen")}</button>}
               </div>
             </div>
           </div>
@@ -382,7 +408,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                       réponse enfermait donc le cas dans l'attente, alors que le
                       Lohn s'était éclairci par ailleurs (un appel, un mail). On
                       ouvre le troisième statut : aucune ligne de dépôt. */}
-                  {(f.status === "Klärung erforderlich" || f.status === "Antwort erhalten"
+                  {darfSchreibenLohn && (f.status === "Klärung erforderlich" || f.status === "Antwort erhalten"
                     || f.status === "Frage gesendet") && frageFuer !== f.id && (
                     entschFuer === f.id
                       ? <>
@@ -418,7 +444,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                       d'irréversibilité — la Klärung se rouvre (bouton
                       « zurücknehmen » plus bas) — mais la question, elle, est
                       obligatoire. Sans `eingabe`, `frage()` rend un BOOLÉEN. */}
-                  {f.status === "geklärt" &&
+                  {darfSchreibenLohn && f.status === "geklärt" &&
                     <button className="btn-mini" onClick={async () => {
                       const ja = await frage({
                         titel: tt("Diesen Fall für den Lohn freigeben?"),

@@ -9,7 +9,7 @@
 let LANG="de";
 const LANGS=[["de","Deutsch"],["fr","Français"],["en","English"],["tr","Türkçe"],["pl","Polski"],["ro","Română"]];
 const I18N={};
-I18N.fr={
+I18N.fr={"Treffpunkt übernehmen":"Reprendre le point de rendez-vous","Treffpunkt der Baustelle":"Point de rendez-vous du chantier","Mehrere Treffpunkte — bitte wählen":"Plusieurs points de rendez-vous — à choisir","Doppelter Tankbeleg":"Justificatif en double","Möglicher Doppelbeleg":"Doublon possible","Doppel":"Doublon","Zu prüfen":"À vérifier","Unterkunft suchen":"Chercher un logement","Unterkunft freigegeben":"Logement accordé","Nächte":"nuits","Nachfassen: Anfrage wartet auf Antwort":"Relance : la demande attend une réponse","Das Qualitätsmanagement erinnert an diese offene Anfrage.":"Le management de la qualité rappelle cette demande en attente.","Seit 48 Werkstunden ohne Antwort":"Sans réponse depuis 48 heures ouvrées","Seit 96 Werkstunden ohne Antwort":"Sans réponse depuis 96 heures ouvrées",
 "ohne Status":"sans statut",
 "Eigener Status":"Statut personnalisé",
 "Hinzufügen":"Ajouter",
@@ -497,7 +497,7 @@ I18N.fr={
 "Akzeptiert — LN auf der Baustelle gesetzt":"Accepté — LN coché sur le chantier",
 "Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"Pour chaque vacation où tu es Sakra, ton attestation de prestation est demandée. Téléverse une photo ou un PDF ; le LN-Management vérifie et coche le LN sur le chantier."
 };
-I18N.en={
+I18N.en={"Treffpunkt übernehmen":"Use meeting point","Treffpunkt der Baustelle":"Site meeting point","Mehrere Treffpunkte — bitte wählen":"Several meeting points — please choose","Doppelter Tankbeleg":"Duplicate fuel receipt","Möglicher Doppelbeleg":"Possible duplicate","Doppel":"Duplicate","Zu prüfen":"To check","Unterkunft suchen":"Find accommodation","Unterkunft freigegeben":"Accommodation approved","Nächte":"nights","Nachfassen: Anfrage wartet auf Antwort":"Follow-up: request is awaiting an answer","Das Qualitätsmanagement erinnert an diese offene Anfrage.":"Quality management is following up on this open request.","Seit 48 Werkstunden ohne Antwort":"No answer for 48 working hours","Seit 96 Werkstunden ohne Antwort":"No answer for 96 working hours",
 "ohne Status":"no status",
 "Eigener Status":"Own status",
 "Hinzufügen":"Add",
@@ -951,7 +951,7 @@ I18N.en={
 "Akzeptiert — LN auf der Baustelle gesetzt":"Accepted — LN checked on the site",
 "Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"For every shift where you are Sakra, your performance record is requested. Upload a photo or PDF; LN management reviews it and checks the LN on the site."
 };
-I18N.tr={
+I18N.tr={"Treffpunkt übernehmen":"Buluşma noktasını al","Treffpunkt der Baustelle":"Şantiye buluşma noktası","Mehrere Treffpunkte — bitte wählen":"Birden fazla buluşma noktası — lütfen seçin","Doppelter Tankbeleg":"Mükerrer yakıt fişi","Möglicher Doppelbeleg":"Olası mükerrer fiş","Doppel":"Mükerrer","Zu prüfen":"Kontrol edilecek","Unterkunft suchen":"Konaklama ara","Unterkunft freigegeben":"Konaklama onaylandı","Nächte":"gece","Nachfassen: Anfrage wartet auf Antwort":"Takip: talep yanıt bekliyor","Das Qualitätsmanagement erinnert an diese offene Anfrage.":"Kalite yönetimi bu açık talebi hatırlatıyor.","Seit 48 Werkstunden ohne Antwort":"48 iş saatinden beri yanıt yok","Seit 96 Werkstunden ohne Antwort":"96 iş saatinden beri yanıt yok",
 "ohne Status":"durum yok",
 "Eigener Status":"Kendi durum",
 "Hinzufügen":"Ekle",
@@ -1313,7 +1313,7 @@ I18N.tr={
 "Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"Sakra olduğun her vardiya için hizmet belgen istenir. Bir fotoğraf veya PDF yükle; LN yönetimi kontrol eder ve LN'yi şantiyede işaretler.",
 "Datei nicht gefunden":"Dosya bulunamadı"
 };
-I18N.pl={
+I18N.pl={"Treffpunkt übernehmen":"Przejmij miejsce zbiórki","Treffpunkt der Baustelle":"Miejsce zbiórki budowy","Mehrere Treffpunkte — bitte wählen":"Kilka miejsc zbiórki — proszę wybrać","Doppelter Tankbeleg":"Zduplikowany paragon paliwowy","Möglicher Doppelbeleg":"Możliwy duplikat","Doppel":"Duplikat","Zu prüfen":"Do sprawdzenia","Unterkunft suchen":"Znajdź zakwaterowanie","Unterkunft freigegeben":"Zakwaterowanie zatwierdzone","Nächte":"nocy","Nachfassen: Anfrage wartet auf Antwort":"Przypomnienie: wniosek czeka na odpowiedź","Das Qualitätsmanagement erinnert an diese offene Anfrage.":"Dział jakości przypomina o tym otwartym wniosku.","Seit 48 Werkstunden ohne Antwort":"Brak odpowiedzi od 48 godzin roboczych","Seit 96 Werkstunden ohne Antwort":"Brak odpowiedzi od 96 godzin roboczych",
 "ohne Status":"bez statusu",
 "Eigener Status":"Własny status",
 "Hinzufügen":"Dodaj",
@@ -1675,7 +1675,7 @@ I18N.pl={
 "Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"Dla każdej zmiany, na której jesteś Sakra, wymagane jest Twoje poświadczenie. Prześlij zdjęcie lub PDF; LN-Management sprawdza i zaznacza LN na budowie.",
 "Datei nicht gefunden":"Nie znaleziono pliku"
 };
-I18N.ro={
+I18N.ro={"Treffpunkt übernehmen":"Preia punctul de întâlnire","Treffpunkt der Baustelle":"Punctul de întâlnire al șantierului","Mehrere Treffpunkte — bitte wählen":"Mai multe puncte de întâlnire — alegeți","Doppelter Tankbeleg":"Bon de combustibil duplicat","Möglicher Doppelbeleg":"Posibil duplicat","Doppel":"Duplicat","Zu prüfen":"De verificat","Unterkunft suchen":"Caută cazare","Unterkunft freigegeben":"Cazare aprobată","Nächte":"nopți","Nachfassen: Anfrage wartet auf Antwort":"Revenire: cererea așteaptă un răspuns","Das Qualitätsmanagement erinnert an diese offene Anfrage.":"Managementul calității reamintește această cerere deschisă.","Seit 48 Werkstunden ohne Antwort":"Fără răspuns de 48 de ore lucrătoare","Seit 96 Werkstunden ohne Antwort":"Fără răspuns de 96 de ore lucrătoare",
 "ohne Status":"fără status",
 "Eigener Status":"Status propriu",
 "Hinzufügen":"Adaugă",
@@ -3387,6 +3387,95 @@ Object.assign(I18N.ro,{
   "STATUS":"STARE",
   "MITARBEITER ({0}) — STUNDEN & VERDIENST":"ANGAJAȚI ({0}) — ORE ȘI CÂȘTIG",
   "Name = Spalte \"Abgerechnet als\" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle ({0}) läuft über \"Gemeldet als\".":"Nume = coloana „Decontat ca“ — gol înseamnă: așa cum a fost raportat. Doar tabelul schimburilor duble ({0}) folosește „Raportat ca“."});
+
+// ------------------------------------------------------------
+//  SIM5 · ABW-FUHRPARK-02 (22.10.2026, O6) — LE MOTIF DU FOND QUI REFUSE DE
+//  JETER UNE SAISIE. Le volet Uebernahme/Rueckgabe d un vehicule
+//  (FahrzeugProtokollSheet) ne se ferme plus par son fond tant qu il porte un
+//  remplissage : il ecrit cette phrase dans `.fp-form-fehler`, la ou l on a
+//  saisi (doctrine n°83), et « Abbrechen » reste la sortie nommee — rien
+//  n attend un OK.
+//
+//  POSE EN FIN DE `nachtraege()`, apres les clefs d autrui et bien apres la
+//  derniere ligne que les artefacts du LAUF 4 citent dans ce fichier
+//  (`src/i18n.js:2869`) : aucune citation ne se decale.
+//
+//  LES CINQ TRADUCTIONS SONT ASSEMBLEES AVEC DES MORCEAUX QUE LE DICTIONNAIRE
+//  REND DEJA, jamais inventees : « Protokoll » vient de « Das Protokoll bleibt
+//  stehen, als widerrufen markiert… », « deine Eingabe bleibt stehen » de
+//  « Der Speicher hat noch nicht geantwortet… », « Abbrechen » de sa propre
+//  entree. Seule la tournure « pour sortir, appuie sur » est neuve ; elle est
+//  NOMMEE comme relisible par un locuteur dans fix/ABW-FUHRPARK-02.md.
+// ------------------------------------------------------------
+const L06_FOND_OFFEN = "Das Protokoll ist noch nicht unterschrieben — deine Eingabe bleibt stehen. Zum Verlassen „Abbrechen“ drücken.";
+Object.assign(I18N.fr,{[L06_FOND_OFFEN]:"Le procès-verbal n'est pas encore signé — ta saisie reste à l'écran. Pour sortir, appuie sur « Annuler »."});
+Object.assign(I18N.en,{[L06_FOND_OFFEN]:"The protocol is not signed yet — your entry stays on screen. To leave, press “Cancel”."});
+Object.assign(I18N.tr,{[L06_FOND_OFFEN]:"Tutanak henüz imzalanmadı — girdiğin veriler ekranda kalıyor. Çıkmak için „İptal“ düğmesine bas."});
+Object.assign(I18N.pl,{[L06_FOND_OFFEN]:"Protokół nie jest jeszcze podpisany — twój wpis pozostaje na ekranie. Aby wyjść, naciśnij „Anuluj”."});
+Object.assign(I18N.ro,{[L06_FOND_OFFEN]:"Procesul-verbal nu este încă semnat — ce ai introdus rămâne pe ecran. Pentru a ieși, apasă „Anulează”."});
+// ------------------------------------------------------------
+//  SIM5 · CHANTIER ISTZEITEN (22.10.2026, ordre de Wilfrid 15 h 05) — LE
+//  PLANCHER DE PAIE DE 8 H ET SES SONDERFAELLE. Les clefs des portes .js
+//  (sonderfall.js : la cloche au Mitarbeiter) et des lignes d ecran de la
+//  paie. Posees en fin de `nachtraege()`, apres les clefs d autrui : aucune
+//  citation du LAUF 4 ne se decale.
+// ------------------------------------------------------------
+Object.assign(I18N.fr,{
+  "Sonderfall Lohn":"Cas particulier (paie)",
+  "Tag ohne 8-Stunden-Aufstockung (Sonderfall)":"journée sans complément à 8 h (cas particulier)",
+  "Mindestvergütung 8 h (Aufstockung)":"Rémunération minimale 8 h (complément)",
+  "Sonderfall":"Cas particulier",
+});
+Object.assign(I18N.en,{
+  "Sonderfall Lohn":"Special case (payroll)",
+  "Tag ohne 8-Stunden-Aufstockung (Sonderfall)":"day without top-up to 8 h (special case)",
+  "Mindestvergütung 8 h (Aufstockung)":"Minimum pay 8 h (top-up)",
+  "Sonderfall":"Special case",
+});
+Object.assign(I18N.tr,{
+  "Sonderfall Lohn":"Özel durum (maaş)",
+  "Tag ohne 8-Stunden-Aufstockung (Sonderfall)":"8 saate tamamlama olmayan gün (özel durum)",
+  "Mindestvergütung 8 h (Aufstockung)":"Asgari ücret 8 saat (tamamlama)",
+  "Sonderfall":"Özel durum",
+});
+Object.assign(I18N.pl,{
+  "Sonderfall Lohn":"Przypadek szczególny (płace)",
+  "Tag ohne 8-Stunden-Aufstockung (Sonderfall)":"dzień bez uzupełnienia do 8 h (przypadek szczególny)",
+  "Mindestvergütung 8 h (Aufstockung)":"Wynagrodzenie minimalne 8 h (uzupełnienie)",
+  "Sonderfall":"Przypadek szczególny",
+});
+Object.assign(I18N.ro,{
+  "Sonderfall Lohn":"Caz special (salarizare)",
+  "Tag ohne 8-Stunden-Aufstockung (Sonderfall)":"zi fără completare la 8 h (caz special)",
+  "Mindestvergütung 8 h (Aufstockung)":"Remunerație minimă 8 h (completare)",
+  "Sonderfall":"Caz special",
+});
+// ------------------------------------------------------------
+//  SIM5 · ABW-FUHRPARK-02, LA FAMILLE (22.10.2026, O6) — LE MEME MOTIF, POUR
+//  UN VOLET QUI N EST PAS UN PROTOCOLE. Les volets du Datencenter qui portent
+//  une saisie (DokumentPruefDialog : Stand + Notiz ; DatencenterView
+//  « bearbeiten » : Name + Kategorie) ne se vident plus par leur fond : ils
+//  ecrivent ce motif la ou l on a saisi (`.dz-form-fehler`), et « Abbrechen »
+//  reste la sortie nommee. Rien n attend un OK.
+//
+//  POURQUOI UNE SECONDE CLEF ET PAS CELLE DU PROTOCOLE : la premiere nomme un
+//  PROTOCOLE PAS ENCORE SIGNE, ce qu un dialogue de document n est pas. Une
+//  clef qui mentirait sur l objet serait pire qu une clef de plus.
+//
+//  MEMES MORCEAUX EMPRUNTES AU DICTIONNAIRE, meme methode que la clef du
+//  protocole : « Nicht gespeichert » a sa propre entree dans i18n.auto.js
+//  (Non enregistre / Not saved / Kaydedilmedi / Niezapisane / Nesalvat),
+//  « deine Eingabe bleibt stehen » vient de « Der Speicher hat noch nicht
+//  geantwortet… », « Abbrechen » de sa propre entree. Seule la tournure
+//  « pour sortir, appuie sur » est neuve, et c est LA MEME que celle de la
+//  clef du protocole : une seule tournure a relire, pas deux.
+// ------------------------------------------------------------
+const L06_FOND_OFFEN_DZ = "Nicht gespeichert — deine Eingabe bleibt stehen. Zum Verlassen „Abbrechen“ drücken.";
+Object.assign(I18N.fr,{[L06_FOND_OFFEN_DZ]:"Non enregistré — ta saisie reste à l'écran. Pour sortir, appuie sur « Annuler »."});
+Object.assign(I18N.en,{[L06_FOND_OFFEN_DZ]:"Not saved — your entry stays on screen. To leave, press “Cancel”."});
+Object.assign(I18N.tr,{[L06_FOND_OFFEN_DZ]:"Kaydedilmedi — girdiğin veriler ekranda kalıyor. Çıkmak için „İptal“ düğmesine bas."});
+Object.assign(I18N.pl,{[L06_FOND_OFFEN_DZ]:"Niezapisane — twój wpis pozostaje na ekranie. Aby wyjść, naciśnij „Anuluj”."});
+Object.assign(I18N.ro,{[L06_FOND_OFFEN_DZ]:"Nesalvat — ce ai introdus rămâne pe ecran. Pentru a ieși, apasă „Anulează”."});
 }
 
 // Les corrections curées s'appliquent TOUT DE SUITE : un poste allemand ne
