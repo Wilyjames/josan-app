@@ -7,7 +7,28 @@
   "comptes": ["p-rolle-material@josan-test.invalid"],
   "chapitres_assignes": [14],
   "modele": "claude-sonnet-5 (confirmé par la session)",
-  "maj_le": "2026-10-23T02:31:00Z",
+  "maj_le": "2026-10-23T04:02:00Z",
+  "creneau_9_03h53_apres_S1_bureau_FA_DE_PASS_plus_candidat_GMSR": {
+    "ouverture": "03h53 UTC, coordinateur : « TON TOUR EST OUVERT, S1-bureau a rendu » — vérifié : l'entrée S1-bureau est bien la dernière pertinente de kampagne avant ouverture. Avertissement noté (hors périmètre Material) : régression serveur sur Stammdaten/einsatzleiter en cours d'examen par la principale, routée à O1 — n'affecte pas les écritures Baustelle/article de ce train.",
+    "build_servi": "index-6_SYAMZ3.js — CONFORME à chaque connexion de ce créneau.",
+    "FA_ambigu_clause_555": {
+      "diagnostic": "1er essai (lecture seule) : la position « FA » (2, Mo, Musterstadt C) manquait ENTIÈREMENT du Wochenplan KW45 — jamais persistée (cohérent avec le candidat « conflit d'écriture concurrente » déjà noté). Confirmé par lecture indépendante du Wochenplan (un seul position pour Musterstadt C, Erdungsgarnitur/Fr).",
+      "correction": "Position posée isolément (chap14-fa-ambigu-pose-et-verif.mjs), persistée après reload.",
+      "resultat": "PASS. Lager-Abgleich classe correctement « FA » dans NICHT IM LAGERBESTAND avec le texte exact « Welcher Artikel? FA Normal / FA Magnet / FA Weiche » — NON rattachée à un seul candidat. Règle 'un seul article ou rien' CONFIRMÉE correcte."
+    },
+    "semis_DE": {
+      "observation_interessante": "chap14-semis-def.mjs a tenté 2 positions par Baustelle (D: Mo+Di GMSR ; E: Mi GMSR + Do SH2 Scheibe) dans la MÊME page sans rechargement entre les deux : dans les DEUX cas, seule la 1re position a persisté après reload, la 2e silencieusement perdue. Contre-épreuve : poser chaque 2e position isolément AVEC un rechargement dédié avant chacune (chap14-de-completer-positions-manquantes.mjs) → PASS, les 4 positions persistent (D: Mo/3+Di/5 ; E: Mi/2+Do/4), confirmé par une relecture indépendante à froid (nouvelle connexion). Pas assez d'éléments pour trancher si c'est un défaut de l'app (perte silencieuse sur ajout rapide de 2 positions au même bloc, scénario plausible pour un utilisateur réel) ou une fragilité du script — noté comme OBSERVATION, pas comme écart, faute d'avoir re-testé isolément le mode d'échec lui-même avant de passer au contournement.",
+      "resultat": "Les 4 positions D/E sont posées et persistées, confirmées par capture et relecture à froid."
+    },
+    "candidat_GMSR_cross_baustelle": {
+      "constat": "Le Lager-Abgleich agrège correctement FA Normal (Musterstadt A + B, deux lignes) et affiche SH2 Scheibe seule (Musterstadt E, FEHLT 4 STÜCK) — mais la ligne GMSR (article PARTAGÉ D+E, comme prévu par le gabarit) ne liste QUE Musterstadt D (FEHLT 5 STÜCK) ; aucune trace de la position Mi/GMSR/2 de Musterstadt E nulle part (ni dans la ligne GMSR, ni dans NICHT IM LAGERBESTAND, ni en vereinheitlichen) alors que cette position EST bien confirmée présente et persistée dans le Wochenplan (capture + relecture indépendante).",
+      "contre_epreuve": "Reproduit sur DEUX connexions indépendantes et fraîches (le script de pose, puis un script de diagnostic séparé rouvrant une nouvelle session) — même résultat les deux fois.",
+      "statut": "CANDIDAT ÉCART, preuve d'écran + contre-épreuve faites par moi seul (campagne : une 2e ligne devrait idéalement reproduire indépendamment avant promotion en test rouge).",
+      "id_propose": "ABW-MATERIAL-LAGERABGLEICH-GMSR-CROSS-BAUSTELLE-01",
+      "preuves": "evidence/chap14-de-completer-positions-manquantes/ (abgleich-vue-ensemble.png, gmsr non étendu à E), evidence/_diag-gmsr-abgleich-recheck/ (relecture froide indépendante, abgleich-vue-ensemble.png montre FA Normal et SH2 Scheibe corrects, GMSR incomplet)."
+    },
+    "preuves_generales": "evidence/chap14-fa-ambigu-lager-abgleich/, evidence/chap14-fa-ambigu-pose-et-verif/, evidence/chap14-semis-def/, evidence/chap14-de-completer-positions-manquantes/, evidence/_diag-fa-woche-presence/, evidence/_diag-de-woche-presence/, evidence/_diag-gmsr-abgleich-recheck/, branche sim5/kap-14-material."
+  },
   "veille_02h31_scripts_prepares_sans_connexion": {
     "note": "Sur demande du coordinateur (02h29 UTC, confirmant mon rendu M05 fondu dans kampagne @ 357ffa520) : BUILD_ATTENDU mis à jour à index-6_SYAMZ3.js dans chap14-semis-def.mjs et chap14-balayage-7-onglets.mjs ; nouveau script chap14-fa-ambigu-lager-abgleich.mjs écrit (retry isolé en LECTURE SEULE de la ligne « FA » ambiguë — aucune écriture, aucun sujet nommé, seulement Baustelle/article). Les 3 scripts validés par `node --check` SEULEMENT (aucune exécution, aucune connexion, règle de la campagne respectée). Prêts pour le prochain tour, dans l'ordre : FA ambigu → semis D/E → balayage 7 onglets."
   },
@@ -170,16 +191,16 @@
   },
   "bloque": [
     {
-      "quoi": "FA ambigu (clause 555) — retry isolé en lecture seule.",
-      "pourquoi": "Les semis A/B/C (incluant l'entrée FA ambiguë sur Musterstadt C) sont déjà posés (commit fa6cbe2c2) ; seule la LECTURE ciblée de Lager-Abgleich sur cette ligne reste à refaire proprement, sans la charge d'écriture simultanée qui avait rendu la passe précédente non concluante.",
-      "statut": "NOT_RUN",
-      "action": "Écrire un petit script dédié lecture-seule (naviguer /material → Lager-Abgleich → lire la ligne FA) et le jouer au prochain tour, build_servi d'abord."
+      "quoi": "CANDIDAT ABW-MATERIAL-LAGERABGLEICH-GMSR-CROSS-BAUSTELLE-01 — contre-épreuve indépendante (2e ligne) avant promotion en test rouge.",
+      "pourquoi": "Preuve d'écran + ma propre contre-épreuve faites (voir creneau_9_03h53...) ; la règle de campagne préfère une 2e ligne/session indépendante avant de router vers un test rouge formel.",
+      "statut": "CANDIDAT ÉCRAN-PROUVÉ, pas encore ROUTÉ",
+      "action": "Signaler au coordinateur pour routage (O1 ou O6 selon qui tranche les candidats Material) ; écrire un test rouge isolé si personne ne reproduit indépendamment sous peu."
     },
     {
-      "quoi": "Baustellen D, E, F, G (puis H-N) pour les semis demandés par la mission.",
-      "pourquoi": "Pas encore créées : S028 (affectation des équipes sur A/B/C) n'est toujours pas posé — le script dokumentregel-standard.mjs de S1-planung a été refusé par le classificateur de permission de SA session (COORDINATION.md 22.10 14h45/15h00), en attente de déblocage par Wilfrid lui-même. S1-planung ne passe à D-G qu'après S028. Vérifié sur origin/sim5/kap-06-planung (dernier commit 1d4821e0a « KW48 diagnostic »/« S029-S030 exploration partielle ») : aucune trace de D-G.",
-      "statut": "BLOCKED_ENV (dépendance d'une autre ligne)",
-      "action": "Guetter origin/sim5/kap-06-planung ; dès que D/E/F/G apparaissent, poser des gabarits distincts dessus (même méthode que ci-dessus : quantités différentes, au moins une Vorhaltung, au moins un article partagé — avec D-G cette fois, ou avec A-C si pertinent)."
+      "quoi": "Baustellen F, G (puis H-N) pour les semis demandés par la mission.",
+      "pourquoi": "D et E sont désormais posées (ce créneau, 4 positions complètes). F reste à 2/5 jours (incomplète) et G enjambe une bascule de build (à rejouer en entier par S1-planung) — vérifié précédemment, pas revérifié ce créneau faute de temps.",
+      "statut": "NOT_RUN (dépendance d'une autre ligne pour F/G)",
+      "action": "Guetter origin/sim5/kap-06-planung pour la complétude de F et le rejeu de G ; poser des gabarits distincts dessus une fois prêtes."
     },
     {
       "quoi": "Règle Lager-Abgleich « un seul article ou rien » (nom ambigu « FA »).",

@@ -34,6 +34,15 @@ function lireBuild(page) {
   }).catch(() => null);
 }
 
+async function attendreChargement(page, { maxSecondes = 15 } = {}) {
+  for (let i = 0; i < maxSecondes; i++) {
+    await page.waitForTimeout(1000);
+    const texte = await page.locator("body").innerText().then((t) => t.slice(0, 150)).catch(() => "");
+    if (!/wird geladen/i.test(texte)) return true;
+  }
+  return false;
+}
+
 async function selectionnerSemaine(page, { kwTexte }) {
   const wrapper = page.locator(".wp");
   const knopf = wrapper.locator(".jw-knopf").first();
@@ -54,9 +63,8 @@ async function main() {
   const c = await ouvrirCompte(browser, "p-rolle-material", { pfad: "/material" });
   try {
     R.navigation = await navigieren(c.page, "/material");
-    const texte = await c.page.locator("body").innerText().then((t) => t.slice(0, 150)).catch(() => "");
-    R.charge = !/wird geladen/i.test(texte);
-    if (!R.charge) { R.arret = "BLOCKED_ENV : écran bloqué sur « wird geladen » — créneau rendu sans lecture."; throw new Error(R.arret); }
+    R.charge_dans_les_15s = await attendreChargement(c.page, { maxSecondes: 15 });
+    if (!R.charge_dans_les_15s) { R.arret = "BLOCKED_ENV : écran bloqué sur « wird geladen » après 15s — créneau rendu sans lecture."; throw new Error(R.arret); }
 
     R.build_servi = await lireBuild(c.page);
     if (R.build_servi !== BUILD_ATTENDU) {
@@ -96,10 +104,23 @@ async function main() {
     };
     await sansArticle.screenshot({ path: join(dirAb, "sans-article.png") }).catch(() => {});
 
+    // Section « noms à unifier » : la ligne FA ambiguë pourrait apparaître
+    // ici comme suggestion de rapprochement fuzzy, sans y être rattachée.
+    const namensGroupes = c.page.locator('[data-anker="mat.abgleich.namensgruppe"]');
+    R.unification = {
+      total: await namensGroupes.count().catch(() => 0),
+      contenu: await namensGroupes.allInnerTexts().catch(() => []),
+    };
+    await c.page.locator('[data-anker="mat.abgleich.namen"]').screenshot({ path: join(dirAb, "unification.png") }).catch(() => {});
+
+    const faVisibleQuelquePart =
+      R.sans_article.contenu.some((t) => /Musterstadt C/i.test(t) && /\bFA\b/.test(t) && !/FA Normal|FA Magnet|FA Weiche/.test(t)) ||
+      R.unification.contenu.some((t) => /Musterstadt C/i.test(t) && /\bFA\b/.test(t));
+
     R.verdict = {
       fa_non_rattachee_a_un_candidat_unique: !Object.values(R.lignes_candidates).some((e) => e.contient_musterstadt_c),
-      fa_visible_dans_sans_article: R.sans_article.contenu.some((t) => /Musterstadt C/i.test(t) && /\bFA\b/.test(t) && !/FA Normal|FA Magnet|FA Weiche/.test(t)),
-      note: "Règle 'un seul article ou rien' respectée si fa_non_rattachee_a_un_candidat_unique=true. fa_visible_dans_sans_article confirme positivement où la ligne est allée ; si les deux sont false, documenter comme SURPRISE (ni résolue ni listée comme sans article) avant tout blanc.",
+      fa_visible_quelque_part: faVisibleQuelquePart,
+      note: "Règle 'un seul article ou rien' respectée si fa_non_rattachee_a_un_candidat_unique=true. fa_visible_quelque_part confirme positivement où la ligne est allée (sans-article OU suggestion d'unification) ; si fa_non_rattachee=true mais fa_visible_quelque_part=false, documenter comme SURPRISE (position invisible dans les trois sections de Lager-Abgleich) avant tout blanc — vérifier manuellement via capture vue-ensemble.png.",
     };
 
     R.ok = true;
