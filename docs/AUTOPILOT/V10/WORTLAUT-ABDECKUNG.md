@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-23 01:21.
+Compile le 2026-10-23 06:20.
 
 ## Le compte
 
@@ -371,7 +371,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 200 | LE n°189 EST RELU, SUR DÉCISION DE WILFRID, ET LE LIVRE PORTE TOUTE | code | — | 1 | — |
 | 201 | LA PIÈCE NE DIT PLUS D'OÙ VIENT LE NOM. La documentation nomme les | code | — | 2 | — |
 | 202 | LA TAILLE ET LA POLICE D'ÉCRITURE SE RÈGLENT À VOLONTÉ. Neuf crans de | code | — | 1 | — |
-| 203 | LE SALARIÉ ÉCRIT À UN SERVICE, LE SERVICE LUI RÉPOND, ET LES ANCIENNES | code | — | 1 | — |
+| 203 | LE SALARIÉ ÉCRIT À UN SERVICE, LE SERVICE LUI RÉPOND, ET LES ANCIENNES | code | — | 3 | — |
 | 204 | LES DEUX DÉFAUTS TROUVÉS PAR LA CONSOLE SONT CORRIGÉS. Ils n'ont été | code | — | 1 | — |
 | 205 | LA PORTE D'ENTRÉE : TROIS LIGNES, ET RIEN QUI ENCOMBRE. Une suite | code | — | 1 | — |
 | 206 | LE CHOIX DE LA POLICE SE VOIT, ET IL PORTE LE THÈME DE LA MAISON. | code | — | 1 | — |
@@ -451,7 +451,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 281 | LES AGENTS COUPÉS REPARTENT, ET LE PLAN REPREND LÀ OÙ IL S'EST | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 285 | LES AGENTS REPARTENT SANS ATTENDRE QUE LES PRÉCÉDENTS AIENT RENDU. La | code+dossier | — | 1 | REPRISE-ET-FENETRES-2026-10-01 |
 | 286 | LE PROFIL QUALITÄTSMANAGER EST TRANCHÉ, ET LE CONCEPT FAIT FOI POUR | code+dossier | — | 17 | REPRISE-ET-FENETRES-2026-10-01 |
-| 287 | LE QUALITÄTSMANAGER PROPOSE, IL N'ORDONNE PAS, ET LE CONCEPT TRANCHE | code+dossier | — | 18 | REPRISE-ET-FENETRES-2026-10-01 |
+| 287 | LE QUALITÄTSMANAGER PROPOSE, IL N'ORDONNE PAS, ET LE CONCEPT TRANCHE | code+dossier | — | 21 | REPRISE-ET-FENETRES-2026-10-01 |
 | 288 | IL N'Y A AUCUNE DÉCLARATION À ENVOYER À LA DEUTSCHE BAHN, ET IL N'Y | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 289 | LES TRENTE-SEPT DÉCISIONS SONT PRISES, ÉCRITES, ET CHACUNE DIT SON | code+dossier | — | 2 | REPRISE-ET-FENETRES-2026-10-01 |
 | 290 | LE CONCEPT SMART REVIENT À SES SEPT DIMENSIONS, ET C'EST LA VERSION 1 | code+dossier | — | 1 | REPRISE-ET-FENETRES-2026-10-01 |
@@ -582,7 +582,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 416 | LE PROFIL KRAFTSTOFF A UNE ESTIMATION DE LA CONSOMMATION DE CHAQUE MITARBEITER PAR SEMAINE ET PAR JOUR, TIRÉE D | code | FENSTER-Koordination (Konzept Kraftstoff-Verbrauch, dann Lose) | 1 | — |
 | 417 | LES HUIT QUESTIONS DU CONCEPT DE NAVIGATION (CLAUSE 407) SONT TRANCHÉES : L'ADRESSE DANS LE CHEMIN ; L'ÉCRAN ET | code | FENSTER-Reprise (Navigation: acht Antworten, Lose N1 bis N6) | 11 | — |
 | 418 | LE WOCHENPLAN EST LE CENTRE DE L'APPLICATION : ULTRA CHIC, TRÈS RAFFINÉ, TOUS LES OUTILS D'UNE PLANIFICATION CO | code | FENSTER-Wochenplan (der Wochenplan ist das Zentrum: ultra chic, alle Werkzeuge) | 1 | — |
-| 419 | LE CONCEPT KRAFTSTOFF (CLAUSE 416) EST TRANCHÉ EN CINQ RÉPONSES, ET « PLUS NUTZUNG » DÉSIGNE LES STATUTS DU MAT | code | FENSTER-Koordination (Kraftstoff: fuenf Antworten; Nutzung als Hausstatus) | 11 | — |
+| 419 | LE CONCEPT KRAFTSTOFF (CLAUSE 416) EST TRANCHÉ EN CINQ RÉPONSES, ET « PLUS NUTZUNG » DÉSIGNE LES STATUTS DU MAT | code | FENSTER-Koordination (Kraftstoff: fuenf Antworten; Nutzung als Hausstatus) | 12 | — |
 | 420 | TOUTES LES BANDES « JOSAN DENKT MIT », DANS CHAQUE MODULE ET POUR CHAQUE PROFIL, SONT REDESSINÉES ET RENDUES CH | code | FENSTER-Wochenplan (Josan denkt mit in jedem Modul und Profil: chic, nur Darstellung, gleiche Anker) | 1 | — |
 | 421 | LE WOCHENPLAN MONTE ENCORE D'UN CRAN : PLUS CHIC, PLUS RAFFINÉ, PLUS | code | FENSTER-Wochenplan (Finition: chic, raffiniert, professionell; Kontrollen leise, Haarlinien) | 1 | — |
 | 422 | LES ÉMOJIS DU WOCHENPLAN RESTENT. 🧰 matériel, 🚗 véhicule, ⚠ | Revier seul | FENSTER-Wochenplan (die Emojis bleiben) | 0 | — |
