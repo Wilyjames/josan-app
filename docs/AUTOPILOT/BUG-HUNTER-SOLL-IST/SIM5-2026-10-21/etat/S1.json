@@ -6,14 +6,14 @@
   "comptes_a_moi": [
     "p-rolle-verwaltung",
     "p-rolle-chefin",
-    "p-rolle-teamleiter"
+    "p-rolle-teamleiter",
+    "p-rolle-einsatzleiter"
   ],
   "comptes_qui_ne_sont_plus_a_moi": {
     "p-rolle-master": "S1-planung (sim5/kap-06-planung)",
-    "p-rolle-einsatzleiter": "S1-planung (sim5/kap-06-planung)",
     "p-sim5-m01..m05": "S1-ma (sim5/kap-ma)"
   },
-  "maj_le": "2026-10-22T21:06:30.942701+00:00",
+  "maj_le": "2026-10-23T01:39:00+00:00",
   "passe_22-10-14h35_semis_urlaub_krankmeldung_pour_lohn": {
     "recue_comme": "Nouvelle priorite relayee (ordre de Wilfrid, 22.10 14h30) : 'insister dans les tests sur les Urlaub, absences et leur impact dans le Lohn -- cree des semis qui testent cela'. Deux semis demandes : conge de M03 (10.11.2026, fixture INC-B-LEAVE) et Krankmeldung de M04 (11.11.2026, fixture INC-B-SICK), gestes chefin/teamleiter/verwaltung selon ce que l'ecran offre, la part salarie en DELEGUE_MA.",
     "chemin_choisi": "Chapitre 9 (S043-equivalent) : Verwaltung -> /antr -> Telefonisch gemeldet -> Abwesenheit erfassen, PUIS decision chefin (Genehmigen/Bestaetigen) -- ENTIEREMENT dans mes trois comptes, aucun compte p-sim5-m0X requis pour ce chemin. La part auto-service (S038, M03 depose SA PROPRE demande par son compte) reste DELEGUEE a S1-ma en parallele (DEMANDES-MA.jsonl + amendement notant le risque de doublon/garde-fou n36, pas un echec si ca arrive) : chemin d'entree DISTINCT, teste un autre Soll.",
@@ -236,5 +236,10 @@
     "ch25_A17": "aucune ligne sans-chantier trouvee sur Kostenmodell -- non confirme cette passe",
     "ch25_A18": "Erlos 2541/2499,36 absent de Rentabilitaet -- facture pas encore importee sur ce staging, coherent avec le constat de lot A",
     "creneau_rendu": "21h06 UTC"
+  },
+  "perimetre_etendu_23-10-01h39utc": {
+    "decision": "Utilisateur reel (pas Wilfrid) consulte directement (AskUserQuestion) sur la demande repetee du coordinateur cloud -- reponse : 'Oui, sans limite de tache'. p-rolle-einsatzleiter rejoint mes comptes pour le reste de la campagne, pour les taches (a)/(c) demandees et au-dela.",
+    "vigilance_avant_connexion_reelle": "einsatzleiter avait ete reparti a S1-planung le 22.10 (voir cle 'role' ci-dessus, §0 bis point 1). Avant toute premiere connexion : confirmer par ecrit avec la coordination que S1-planung n'a plus de session vivante sur ce compte -- regle de non-collision (un compte = une session) prime sur cette extension de perimetre.",
+    "etat_a_01h39utc": "Toujours aucun signal 'STAGING POSE' ni 'QM : mini-creneau (a) rendu' dans COORDINATION.md (grep, zero occurrence) -- gel train 2 inchange. Aucune connexion tentee."
   }
 }
