@@ -125,10 +125,10 @@ le script le fait tout seul (il saute ce qui est déjà au registre et le dit).
 
 **LIS AUSSI, c'est l'autre moitié de la passation** :
 `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/TRAIN-4/PASSATION-TRAIN-4-ET-5.md`
-(écrite par le coordinateur cloud, branche `sim5/kampagne`, `ac7a99725`). Elle porte : comment
-le **train 4** a été fondu conflit par conflit (`sim5/train-4-compo`, tête **`1997ef73f`**, base
+(écrite par le coordinateur cloud, branche `sim5/kampagne`, réécrite COMPLÈTE le 23.10 ~07 h 35). Elle porte : comment
+le **train 4** a été fondu conflit par conflit (`sim5/train-4-compo`, tête **`9064acfa3`**, base
 `46f89d200`, neuf branches), comment **rejouer sa suite** si sa course s'arrête (script
-`scratchpad/suite-t4/run.sh` dans son conteneur : chaîne LAUF-4, deux portes, banc, netzsperre,
+`TRAIN-4/outils-coordinateur/run.sh`, copié dans le dépôt : chaîne LAUF-4, deux portes, banc, netzsperre,
 build, suite complète en 4 tranches — compter ~1 h 15), la **liste du train 5** (qui écrit, qui
 relit, état) et l'état des preuves d'écran du train 3.
 
@@ -139,7 +139,7 @@ relit, état) et l'état des preuves d'écran du train 3.
 pour chaque migration la phrase qui la défait).
 
 ### TRAIN 4 — fondu, sa suite complète tournait à la passation
-Tête **`1997ef73f`** sur `sim5/train-4-compo` (base `46f89d200`). **Ne le pose pas sans sa suite
+Tête **`9064acfa3`** sur `sim5/train-4-compo` (base `46f89d200`). **Ne le pose pas sans sa suite
 complète verte sous serrure** : c'est la seule condition qui manque. Si la course du coordinateur
 s'est arrêtée avec sa session, **rejoue-la depuis cette tête** (sa passation dit comment), puis
 staging, mesures, production, comme pour le train 3. Le **train 5** recueille tout ce qui est
@@ -193,7 +193,7 @@ Quinze points ouverts le 23.10 à 04 h 43 (« construit stp c est urgent et corr
 chacun avec son preneur. Déjà construits et dans le train 3 : AZK manuel, case de la Checkliste,
 refus motivé des Stammdaten, refus du Lohn en cinq langues, Doppelbelegung (complète, toutes les
 portes passent par `setP`), correctifs CPU structurels.
-**Restent au train 4 ou en cours** : A15 Unterkunft décidé depuis le Wochenplan (O6) ; A16 panel
+**(Liste d'avant la passation — l'état À JOUR, dont ce qui est passé au TRAIN 5, est dans `TRAIN-4/PASSATION-TRAIN-4-ET-5.md` §2)** : A15 Unterkunft décidé depuis le Wochenplan (O6) ; A16 panel
 bestätigt (lot B, rendu) ; A4 SAP et Share-ID sur la fiche MA (Istzeiten) ; LN « garder » (lot A) ;
 Kraftstoff (tolérance dans les paramètres, Treffpunkt, Doppelbeleg ; le Kraftstoffpostfach est
 couvert par la vue `fuel`) ; bouton **Nachfassen** puis file des Tankanfragen du QM (O1) ;
