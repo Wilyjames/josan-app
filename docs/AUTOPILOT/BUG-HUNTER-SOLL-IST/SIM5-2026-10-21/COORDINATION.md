@@ -3758,3 +3758,168 @@ les onze sont verts (8/8, 5/5, 9/9, 12/12, 6/6, 7/7, 14/14, 20/20, 5/5, 4/4,
 Gardes : App.jsx **2 lignes remplacées par 2**, 22593 lignes inchangées ;
 eslint sans un mot ; `i18n.coverage` 10/10 ; gate sweep **4267 grün · rot 0 ·
 ohne 3257 · ohneTor 68** — inchangé.
+
+## O1 · 23.10 — LE PLAN VISÉ PAR TAG, COMPLET (`0c3febb74`) : LA RELECTURE DU LOT B AVAIT RAISON TROIS FOIS
+
+### ① « Il reste TREIZE écritures par position, et pas deux »
+
+Vrai, et mon « deux » était **un sous-comptage de ma propre main** : mon cliquet
+ne cherchait que la forme littérale `updateWeek(wi,fn)` et ne voyait pas
+`updateWeek(wi,w=>{…})`. J'ai recompté moi-même le premier argument de **chaque**
+`updateWeek(` du fichier avant d'agir : leur chiffre était le bon.
+
+Les treize passées à l'identité de la semaine, chacune **remplacée 1:1** :
+`5233` (Dispo — `r.weekTag` était déjà sur la ligne du dessus, l.5230),
+`8723` (PlanEdit), `8074`/`8075`/`8133` (les trois aides, déjà rendues en
+`52df8f6bb`), `12201`, `12254`, `14426`, `14528`, `14569`, `14575`, `14583`,
+`14611`, `14662` (LNView) et `15622` (MaterialView, **deux** écritures sur la
+ligne). Plus `14345` et `15622` qui gagnent `const weekTag=week&&week.tag;` en
+tête — jamais un `week.tag` nu.
+
+**La pire des treize est `8723`**, et c'est le lot B qui l'a vue avant moi : la
+ligne lisait `w.tag` **sur elle-même** puis écrivait par `i`, dans une boucle
+sur **plusieurs** semaines. Un décalage de la liste en corrompait donc plusieurs
+d'un coup.
+
+Les indices **étrangers** au rendu courant restent des places, et c'est voulu :
+`r.wi`, `e.wi`, `v.wi`, `+wiK`, `nw.wi2` portent un rang qui a son propre sens.
+Dans LNView, `wi` ne survit plus que comme **nom de propriété** d'un
+enregistrement (`wi:i` l.14655, relu l.15444 par `matMonatVonRef`).
+
+### ② « Le cliquet ne compte qu'une seule forme »
+
+Vrai — la mutation d'essai du lot B restait verte. Il compte désormais par
+**expression** (`/updateWeek\(\s*(?:wi|i|idx|index)\s*,/g`) et doit lire
+**zéro**. Il retire d'abord les commentaires, parce que deux notes d'histoire
+(`App.jsx:5168` et `11317`) citent l'ancienne forme : **réécrire l'histoire pour
+verdir un banc serait pire que le défaut**. Et il prouve qu'il sait compter
+avant de conclure zéro.
+
+### ③ « La clause ⑧ doit reproduire le cas réel »
+
+Vrai. La règle est donc **sortie d'`App.jsx`** dans une fonction pure —
+`src/modules/schale/wochenziel.js` — que l'écran **et** le banc lisent
+(`const ix=wochenIndex(weeks,i);`). Plus de seconde version de la règle quelque
+part (n°97). La clause joue le geste sur **cette** fonction, avec une liste qui
+perd sa première semaine entre le geste et l'updater : par la place elle
+écrirait dans W46 au lieu de W45 ; par le tag elle trouve W45 ; et quand la
+semaine a disparu, `-1`, donc `weeks[-1]` est `undefined`, donc **le garde-fou
+parle** (`App.jsx:2422`) au lieu d'avaler la saisie. Le cas de la boucle est
+rejoué aussi : deux cibles par la place, deux fois faux ; par le tag, deux fois
+juste.
+
+### Ce que la maison a dit elle-même, et que je n'avais pas prévu
+
+`eslint` a trouvé **trois liaisons mortes nées de ma réparation** : le `i` de la
+boucle `8723`, et les props `wi` de `LNView` (`14339`) et de `MaterialView`
+(`15446`), plus personne pour les lire. Retirées, 1:1. **Je ne masque pas un
+rouge de la maison, même quand c'est mon correctif qui l'a fait apparaître.**
+
+Gardes : **17 lignes pour 17**, 22593 inchangées ; mes bancs
+`10 · 5 · 8 · 12 · 6 · 7 · 14` ; eslint muet ; `i18n.coverage` 10/10 ; gate
+sweep **4267 · 0 · 3257 · 68**. Deux de mes clauses ont dû changer de cible
+parce qu'elles épinglaient la forme fautive ou une règle déménagée : **un banc
+ne gèle pas un défaut, et il ne gèle pas non plus l'adresse d'une règle.**
+
+## O1 · 23.10 — L'ADRESSE ATTEND SON VERDICT (`efddc1ea9`)
+
+### Le défaut, et le second que la décision ne nommait pas
+
+La fenêtre de saisie groupée (`App.jsx:11321`, « Startadressen ·
+Baustellen-Adressen ») appelait `setStammdaten`, **qui ne rend rien** : la file
+n°119 est un `Promise<boolean>` lu ailleurs. L'écran fermait donc le dialogue et
+affichait « 4 Startadressen · 2 Baustellen-Adressen » **en vert**, puis la porte
+répondait et la saisie n'existait pas. Celui qui l'avait tapée avait déjà fermé
+sa fenêtre, **avec un message vert comme preuve**.
+
+Le second défaut est pire : la liste écrite était construite sur l'**instantané**
+de l'écran (`data.stammdaten.mitarbeiter`), donc le geste **reposait** la liste
+telle qu'elle était avant. Un salarié ajouté par quelqu'un d'autre pendant la
+saisie **disparaissait** — sans bruit, sans trace, et sans que personne puisse
+relier sa disparition à une saisie d'adresses.
+
+### Le remède est la porte de la maison, pas une seconde
+
+`mutiereStammdaten` (`App.jsx:2453`) rend une promesse **et** rejoue sa mutation
+sur une lecture fraîche dans la file CAS de la clef (n°460). Le gestionnaire
+**attend** le verdict avant de fermer et avant d'annoncer ; sur un refus il dit
+le motif par la doctrine de la maison (`tt(schreibFehlerText(e))`, et seulement
+si `bereitsGemeldet` est faux) puis **sort** : le dialogue **reste ouvert**, la
+saisie est encore dedans, rien n'est écrit à moitié, et le geste se rejoue quand
+le droit est réglé. Les adresses de chantier ne s'écrivent qu'**après** un
+verdict favorable. Le patron suivi est celui qui existait déjà dans ce fichier
+(`upd`, l.18557-18561) : je n'ai pas inventé un second idiome.
+
+**Zéro mot neuf** : la phrase que la file jette sur un refus (« Stammdaten nicht
+gespeichert — der Server hat die Änderung abgelehnt. ») est **déjà** rendue dans
+les cinq langues ; mesuré avant d'écrire. 13294 clés par langue, inchangé.
+
+La mutation est pure et **par id**, dans `src/modules/schale/startadressen.js` :
+l'écran et le banc lisent la même fonction.
+
+### Banc rouge d'abord
+
+**Six** clauses rouges sur la source fautive, la clause de lecture **verte**
+pendant ce temps pour prouver qu'il lisait le bon gestionnaire (le montage est
+nommé, et le banc vérifie qu'il n'en existe **qu'un**). 9/9 après. Ordre prouvé
+par comparaison d'index : l'attente avant la fermeture, l'attente avant le vert,
+la sortie du refus avant la fermeture. La clause ⑥ joue la vraie mutation sur
+une vérité qui a bougé entre le geste et le verdict — un parti, un arrivé, un
+renommé : la liste reste celle du serveur, l'adresse se pose par id, le parti ne
+revient pas, l'arrivé n'hérite de rien, et **une case vide ne vide pas une
+adresse** (effacer n'est pas le geste de ce formulaire).
+
+Et la preuve que la porte arrive : `mutiereStammdaten` voyage dans le **même sac
+de props** (l.3065) que `setStammdaten`, que ce gestionnaire employait déjà.
+
+**Un de mes bancs a rougi et je ne l'ai pas masqué** : une clause épinglait la
+**forme** du gestionnaire (`onSpeichern={(maWerte,bauWerte)=>{`) et rougissait du
+seul fait qu'il devient `async`. Repointée sur ce qui doit **rester** vrai.
+
+Gardes : **8 lignes pour 8**, 22593 inchangées ; les deux lignes conservées (les
+chantiers, le message) n'apparaissent dans **aucune** ligne du diff ; mes huit
+bancs `10 · 5 · 8 · 12 · 6 · 7 · 14 · 9` ; eslint muet ; `i18n.coverage` 10/10 ;
+gate sweep **4267 · 0 · 3257 · 68**.
+
+**Routé à O3** (`modules/einsatzsteuerung/components/AdressenErfassen.jsx`, pas
+mon périmètre) : le bouton « Speichern » (l.165-166) n'est désactivé que si rien
+n'est rempli, donc il reste **cliquable pendant l'attente**. Borné — `sSeriell`
+sérialise sur la clef et la mutation est idempotente par id, donc un double clic
+coûte une écriture réseau, pas un résultat faux — mais le formulaire ne peut rien
+montrer de l'attente sans une prop pour le dire.
+
+## O1 · 23.10 — FICHE DE LIVRAISON T4 (`FICHE-T4-O1.md`)
+
+Demandée pour la fusion : la liste **ordonnée** de mes dix commits, pour chacun
+les lignes d'`App.jsx` touchées et les fichiers neufs, et les coutures connues.
+Tout y est **mesuré** (`git show --numstat`, les en-têtes de morceaux, `wc -l`),
+pas récité. Elle est dans ce dossier : `FICHE-T4-O1.md`.
+
+**La couture qui demande une décision, et ce n'est pas une union.**
+`origin/sim5/integration-batch-b` et ma branche divergent sur **`App.jsx:14347`**,
+et aucune de mes lignes n'y est pour rien : les deux côtés protègent le mois
+clos de **deux façons différentes**.
+
+| côté | la ligne `14347` | `lnMonatStop` | `nurLesenStop(` |
+|---|---|---|---|
+| ma branche (venu du train 3) | `nurLesenStop` inchangé **+ `lnMonatStop` déclaré sur la même ligne** | **8 occurrences** | 7 appels |
+| `integration-batch-b` | le contrôle du mois **replié dans `nurLesenStop`** | **0 occurrence** | 7 appels |
+
+Prendre la ligne de batch-b sur ma branche **efface la déclaration de
+`lnMonatStop` et laisse ses 7 appels sans cible** (eslint `no-undef` le dira, et
+sinon c'est une `ReferenceError` à l'écran). Les deux autres points de contact
+d'`App.jsx` avec batch-b sont **propres** : `14341` est identique des deux côtés
+(vérifié par empreinte), et le bloc de 74 lignes
+`ABW-X04-LOHNMONAT-LO-SETZEN` est **déjà sur ma branche**.
+
+Les autres coutures sont les connues : `src/i18n.auto.js` (batch
+`feature-istzeiten-zentral` et `integration` ajoutent **au même endroit** —
+en fin des cinq blocs : **union**, puis compte symétrique sur les cinq langues
+et le module se charge), `ROUTAGE.jsonl` et `COORDINATION.md` (**union**).
+`src/styles.js` : `origin/sim5/integration` touche `5182`, mon seul geste est
+`16079` — **pas de collision**. `integration-batch-c` : **zéro fichier commun**.
+
+**Et une erreur de ma part, rattrapée ici** : j'avais cru que ce dépôt n'avait
+pas de registre — j'avais cherché `etat/` à la racine — et mes deux rendus
+`0c3febb74` et `efddc1ea9` ne l'ont donc pas écrit sur le moment. Le registre
+vit dans ce dossier. Les trois entrées ci-dessus le rattrapent.

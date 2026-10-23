@@ -3,8 +3,8 @@
  "titre": "la coque",
  "modele": "claude-opus-5",
  "branche": "sim5/korrektur-o1",
- "maj_le": "2026-10-23 (07h05) · O1",
- "etat": "LOT X04 RENDU, POUSSE EN CINQ GESTES. L'ecart X04 prouve a l'ecran (ABW-X04-LOHNMONAT-LO-SETZEN) est corrige A LA CAUSE, et pas seulement au bouton que la mesure a clique : la cloture CENTRALE du mois entre dans la coque par l'autorite DEJA unique de la maison (ersterGesperrterMonat, src/lib/bugs947/monatsgarde.js), avec le mot du Wochenplan et le bouton qui le dit avant le clic. Le recensement demande par la coordination (10 h 40, « pas ce seul bouton ») est fait sur tout App.jsx : neuf chemins de la meme famille, CINQ fermes (le plus prouve, le plus large, le plus grave, le mieux justifie, et les trois qui visent une AUTRE semaine), QUATRE restent nommes avec leur ligne et leur recette, QUATRE sont routes hors perimetre. src/lib n'est pas touche. Rien n'est deploye, rien n'est relu a l'ecran : les deux appartiennent a d'autres.",
+ "maj_le": "2026-10-23 (07h25) · O1",
+ "etat": "DEUX LOTS RENDUS ET POUSSES, PLUS LA FICHE T4. 0c3febb74 : les TREIZE ecritures du plan visent l identite de la semaine (mon « deux » etait un sous-comptage de mon propre cliquet ; le lot B avait raison trois fois, et 0 trouvaille a sa relecture 8e5bd0fc3). efddc1ea9 : la saisie groupee d adresses n annonce et ne ferme qu APRES le verdict, et sa mutation part par id sur une lecture fraiche — le second defaut, celui qui faisait disparaitre un salarie ajoute pendant la saisie, n etait pas dans la decision. FICHE-T4-O1.md : les dix commits ordonnes, les lignes d App.jsx, les fichiers neufs et les coutures MESUREES branche par branche.",
  "base": {
   "branche": "sim5/korrektur-o1",
   "fusionne": "origin/sim5/train-3-compo a751e1457",
@@ -147,7 +147,7 @@
   "lignes": "AuthGate.jsx, App.jsx, NavFaden.jsx et schale/gruppen.js gardent leur compte de lignes exact a chaque geste (numstat n pour n). gruppen.js est le premier de mes fichiers cite par le LAUF 4 par un numero de ligne INTERIEUR a une fonction (zeile 98, einheit gruppenSchreiben) : le compte de lignes ne suffisait pas, il a fallu que la l.98 porte encore l'ACTE cite.",
   "interdits": "aucun skip, aucun todo, aucune assertion affaiblie, aucun timeout hausse, aucun oracle ni registre regenere, aucune exemption du Gate Sweep, aucune migration, aucun compte staging, aucun navigateur, aucun deploiement"
  },
- "prochaine_action_exacte": "Refus d adresse rendu (mesure + moitie 1:1). En attente de decision : faire attendre le message de succes des adresses (recette mutiereStammdaten). Reste nomme non corrige : les deux ecritures par position de MaterialView (App.jsx:15622, cliquet). En attente d autrui : befundAnsicht (logic.js:1180) chez O3, TORWACHE, FAKTEN-NACHFASSEN chez O6, preuve d ecran A4/SAP.",
+ "prochaine_action_exacte": "Fiche T4 rendue. En attente du prochain pas de la coordination. Ouverts chez d autres : AdressenErfassen (O3), befundAnsicht von/bis/thema (O3, ma moitie App.jsx:11014 attend), l ecart restant du conflit Schulung (O3), FAKTEN-NACHFASSEN-ANKER (O6), preuve d ecran A4/SAP (S1-bureau), TORWACHE-LES-DEUX-NOMS-RESTENT-ALLEMANDS (Istzeiten).",
  "session": "SESSION CLOUD (la premiere d'O1 en cloud, ouverte apres que Wilfrid a autorise le cloud le 22.10 vers 13 h 20). La session LOCALE d'O1 avait rendu le lot X12/X14 le matin ; ce qui suit est un lot NEUF, sur la meme branche, fondu sur origin/sim5/kampagne.",
  "lot_x04_cloud_22_10": {
   "abw": "ABW-X04-LOHNMONAT-LO-SETZEN",
@@ -1023,5 +1023,40 @@
   "ma_faute_double": "clause ⑦ du banc STAMM-REFUS-MUET = un GEL (exactement un lecteur de bereitsGemeldet) ; 2b34c7817 l a fait rougir et je ne l ai pas vu. Reecrite en cran, premisse reparee consignee.",
   "bancs": "le mien 6/6 ; les onze miens verts ; cinq bancs schreibFehlerText verts ; eslint muet ; i18n.coverage 10/10",
   "gate_sweep": "4267 · 0 · 3257 · 68 inchange"
+ },
+ "plan_par_tag_complet_23_10": {
+  "sha": "0c3febb74",
+  "les_treize": "5233 (Dispo) · 8723 (la boucle, la pire : elle lisait w.tag sur elle-meme et ecrivait par i, sur PLUSIEURS semaines) · 8074/8075/8133 (les trois aides, deja en 52df8f6bb) · 12201 · 12254 · 14426/14528/14569/14575/14583/14611/14662 (LNView) · 15622 (MaterialView, DEUX sur la ligne) ; + 14345 et 15622 gagnent const weekTag=week&&week.tag",
+  "ma_faute": "mon « deux » etait un SOUS-COMPTAGE : mon cliquet ne cherchait que updateWeek(wi,fn) et ne voyait pas updateWeek(wi,w=>{…}). Le chiffre du lot B etait le bon ; verifie par mon propre balayage de chaque premier argument.",
+  "cliquet": "compte desormais par EXPRESSION /updateWeek\\(\\s*(?:wi|i|idx|index)\\s*,/g et doit lire ZERO ; il retire les commentaires parce que deux notes d histoire (5168, 11317) citent l ancienne forme — reecrire l histoire pour verdir un banc serait pire que le defaut ; et il prouve qu il sait compter avant de conclure zero",
+  "regle_sortie": "src/modules/schale/wochenziel.js — wochenIndex(weeks,ziel) ; l ecran l appelle (2421) et le banc la joue : aucun banc n importe App.jsx, une regle recopiee ne mesurerait qu elle-meme (n°97)",
+  "rouge_de_la_maison": "eslint a trouve TROIS liaisons mortes nees de ma reparation (le i de la boucle 8723, les props wi de LNView 14339 et MaterialView 15446). Retirees 1:1. Je ne masque pas un rouge meme quand c est mon correctif qui l a fait apparaitre.",
+  "deux_clauses_repointees": "elles epinglaient la forme fautive ou une regle demenagee (⑥ du banc du plan, ⑤ du banc du declencheur) : un banc ne gele pas un defaut, et il ne gele pas non plus l adresse d une regle",
+  "gardes": "17 lignes pour 17, 22593 inchangees ; bancs 10·5·8·12·6·7·14 ; eslint muet ; i18n.coverage 10/10",
+  "gate_sweep": "4267 · 0 · 3257 · 68 inchange",
+  "retenu": "T4 en entier (relecture du lot B 8e5bd0fc3 : 0 trouvaille)"
+ },
+ "adresse_verdict_23_10": {
+  "sha": "efddc1ea9",
+  "ou": "App.jsx:11327-11332 (6 lignes pour 6) ; signature de PlanEdit 6956 ; import 525",
+  "defaut_1": "setStammdaten ne rend RIEN (file n°119 = Promise<boolean> lu ailleurs) : l ecran fermait le dialogue et annoncait le compte EN VERT avant la reponse de la porte",
+  "defaut_2_non_nomme_par_la_decision": "la liste ecrite venait de l INSTANTANE de l ecran (data.stammdaten.mitarbeiter) : le geste REPOSAIT la liste d avant, et un salarie ajoute pendant la saisie disparaissait sans bruit",
+  "remede": "mutiereStammdaten (2453) : promesse + rejeu sur lecture FRAICHE dans la file CAS ; attente AVANT la fermeture et avant le vert ; sur refus tt(schreibFehlerText(e)) si bereitsGemeldet est faux, puis SORTIE — le dialogue reste OUVERT, la saisie est encore dedans, rien n est ecrit a moitie. Patron de la maison : upd l.18557-18561, pas un second idiome.",
+  "mutation_pure": "src/modules/schale/startadressen.js — startadressenMutation (par id) et startadressenAnzahl ; une case vide ne vide pas une adresse (effacer n est pas le geste de ce formulaire)",
+  "zero_mot_neuf": "la phrase jetee sur un refus est DEJA rendue en cinq langues, mesure avant d ecrire ; 13294 cles par langue inchange",
+  "banc_rouge_d_abord": "six clauses rouges sur la source fautive, la clause de lecture VERTE pendant ce temps (le montage est nomme et le banc verifie qu il n en existe QU UN) ; 9/9 apres ; ordre prouve par comparaison d index",
+  "preuve_de_la_route": "mutiereStammdaten voyage dans le MEME sac de props (3065) que setStammdaten, que ce gestionnaire employait deja",
+  "un_rouge_a_moi": "une clause de sim5-o1-die-adresse-und-das-verweigerte-recht epinglait la FORME du gestionnaire et rougissait du seul fait qu il devient async ; repointee sur ce qui doit RESTER vrai",
+  "gardes": "8 lignes pour 8, 22593 inchangees ; les deux lignes conservees n apparaissent dans AUCUNE ligne du diff ; bancs 10·5·8·12·6·7·14·9 ; eslint muet ; i18n.coverage 10/10 ; gate sweep 4267·0·3257·68",
+  "route_O3": "AdressenErfassen.jsx l.165-166 — le bouton reste cliquable pendant l attente ; borne (sSeriell serialise, mutation idempotente par id) mais le formulaire ne peut rien montrer sans une prop"
+ },
+ "fiche_T4_23_10": {
+  "fichier": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/FICHE-T4-O1.md",
+  "contenu": "les dix commits du plus ancien au plus recent, pour chacun les lignes d App.jsx touchees et les fichiers neufs ; les quatre fichiers neufs ; les deux commits i18n (+10/-5 chacun, 13292->13293->13294, symetrique) ; les coutures mesurees branche par branche ; ce que je dois dire contre moi ; les portes",
+  "couture_a_decider": "App.jsx:14347 entre ma branche et origin/sim5/integration-batch-b — PAS une union. Ma branche : nurLesenStop inchange + lnMonatStop sur la meme ligne (8 occurrences). batch-b : le controle du mois replie dans nurLesenStop (lnMonatStop absent). Prendre leur ligne efface la declaration et laisse 7 appels sans cible.",
+  "coutures_propres": "App.jsx:14341 identique des deux cotes (empreinte) ; le bloc de 74 lignes ABW-X04-LOHNMONAT-LO-SETZEN deja sur ma branche ; styles.js sans collision (eux 5182, moi 16079) ; integration-batch-c zero fichier commun",
+  "coutures_par_union": "src/i18n.auto.js (istzeiten et integration ajoutent aux MEMES cinq fins de bloc) puis compte symetrique sur les cinq langues et le module se charge ; ROUTAGE.jsonl ; COORDINATION.md",
+  "mon_erreur_rattrapee": "j avais cru que ce depot n avait pas de registre (j avais cherche etat/ a la racine) : 0c3febb74 et efddc1ea9 ne l ont pas ecrit sur le moment. Rattrape par trois entrees de COORDINATION.md et celles-ci.",
+  "styles_js": "n est plus mon perimetre (passe a O8 le 22.10, CONSIGNES §0 bis n°6) ; mon seul geste dessus est la reparation 1:1 de ma propre insertion afd66bc1a, a relire avec O8 s il a travaille le fichier"
  }
 }
