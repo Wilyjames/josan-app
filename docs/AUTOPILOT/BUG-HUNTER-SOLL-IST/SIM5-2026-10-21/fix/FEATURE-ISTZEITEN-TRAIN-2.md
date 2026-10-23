@@ -651,6 +651,26 @@ nommé, jamais masqué.
 
 **Istzeiten : clic Übernehmen exercé 771e636eb.**
 
+## Contrôle 1:1 des fichiers cités par ligne (pas du 03 h 56) — lot C f5e46a6c2, O6 2c4845ff2 et 5a9ffd48f
+
+- **f5e46a6c2 (lot C, reprise de ma T1)** : App.jsx revenu à 22593 lignes
+  (22605 → 22593), UN hunk 25→13 à :17254 ; le fichier est BYTE-IDENTIQUE à
+  l'état d'avant 891e0293e hors de cette zone (diff vide), lignes citées
+  17902/18238/18300/22593 identiques au hachage. Le calcul descendu dans
+  excel.js est AJOUTÉ EN FIN (+33 à :521) ; citations d'excel.js ≤ 475.
+  PROPRE.
+- **2c4845ff2 (O6, A15 ②)** : UnterkunftBereich.jsx 3 hunks 1:1 (7→7 à
+  :14/:83/:324) ; UnterkunftUebersicht.jsx 3 hunks 1:1 (:9/:129/:792) —
+  la seule ligne citée dans une zone touchée est :794
+  (unterkunft.uebersicht.leer, table des ancres), et c'est une ligne de
+  CONTEXTE inchangée du hunk :792 ; planFreigabe.js +14 en milieu de
+  fichier mais AUCUNE citation de ce fichier n'existe ; le reste est
+  fichiers neufs. PROPRE.
+- **5a9ffd48f (O6, retrait d'ancre)** : AUCUN fichier src touché
+  (docs/evidence/état seulement). PROPRE.
+
+**Istzeiten : 1:1 contrôlé — 0 décalages.**
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
