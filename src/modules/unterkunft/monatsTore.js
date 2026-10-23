@@ -65,7 +65,7 @@
 // ============================================================
 import { clean, gleicherName } from "../../lib/format.js";
 import { berlinTagPlus, heuteMonat } from "../../lib/dates.js";
-import { deckt, tagVorher } from "./logic.js";
+import { deckt, tagVorher, sollKostenMonat } from "./logic.js";
 import { tt } from "../../i18n.js";
 
 const TAG_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -418,4 +418,28 @@ export async function sperrRat(monat, rat, istZu = async () => false) {
     }
   }
   return tt(rat).replace("{tag}", `${n}-01`);
+}
+
+/** TRAIN 5 · porte ⑭ — les mois dont le SOLL change si la fiche d'une maison
+ *  devient `neu` (`unterkunft.aendern`). La liste, du plus récent au plus
+ *  ancien. Rien n'est lu d'un magasin et rien n'est refusé.
+ *
+ *  POURQUOI LE SOLL, ET PAS LE CHAMP. Mesuré à la source (logic.js,
+ *  `monatsKostenAm`) : le contrat ACTIF fait le coût du mois ; `kostenMonat`
+ *  n'est qu'un REPLI, lu seulement quand AUCUN contrat ne couvre, et seulement
+ *  dans la vie de la maison (`aktivAb` … `vertragsEndeAm`) — hors de sa vie,
+ *  0. `sollKostenMonat` sonde le 15, puis le premier et le dernier jour. Un
+ *  patch de `kostenMonat` ne touche donc un mois clos QUE si ce mois relit le
+ *  repli : on le demande à la seule autorité du loyer, mois par mois, avant et
+ *  après — sans recopier sa règle. Un mois qu'un contrat couvre ne bouge pas,
+ *  et rien n'y est demandé (l'autre bord).
+ *
+ *  `monate` vient de l'appelant (les mois que le magasin du Monatsabschluss
+ *  connaît) : ce fichier n'interroge aucun magasin. */
+export function kostenPatchMonate({ alt = null, neu = null, vertraege = [], monate = [] } = {}) {
+  if (!alt || !neu) return [];
+  const kandidaten = new Set((monate || []).map((m) => clean(m).slice(0, 7)).filter((m) => MONAT_RE.test(m)));
+  return [...kandidaten]
+    .filter((m) => sollKostenMonat(alt, vertraege || [], m) !== sollKostenMonat(neu, vertraege || [], m))
+    .sort().reverse();
 }

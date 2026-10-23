@@ -753,3 +753,49 @@ la porte ⑪ (`anlegenMonate`, `ZEITRAUM_RAT`) : aucun libellé neuf.
   1470` inchangés.
 * **Voisins** (un fichier à la fois) : les 8 bancs qui posent un Vertrag près
   d'un mois clos — **103 clauses / 0 rouge**.
+
+---
+
+# PORTE ⑭ — `unterkunft.aendern` : la fiche qu'un mois clos relirait (train 5)
+
+**Train 5 · 23.10.2026.** Décision (a) du GEL. `numstat 2 2` sur
+`repository.js` (2271 → 2271) : l'import l.43 et la **l.134** (0 citation),
+`const fehler = unterkunftFehler(neu);` — le verrou n'y joue que **sans**
+faute de forme, et la l.135 (citée par `DOUBLE CLICK`) n'est pas touchée.
+
+## La mesure, d'abord (logic.js)
+
+`monatsKostenAm` (l.550-570) : le contrat **actif** fait le coût du mois ;
+`kostenMonat` n'est qu'un **repli**, lu seulement quand **aucun** contrat ne
+couvre, et seulement dans la vie de la maison (`aktivAb` … `vertragsEndeAm`) —
+hors de sa vie, **0**. `sollKostenMonat` (l.1333) sonde le **15**, puis le 1er et
+le dernier jour : un contrat qui ne couvre août qu'à partir du 20 laisse le 15
+août relire le repli (clause ④).
+
+## Le calcul (monatsTore.js)
+
+`kostenPatchMonate({ alt, neu, vertraege, monate })` demande à **la seule
+autorité du loyer** le Soll de chaque mois candidat, avant et après le patch,
+et rend ceux qui bougent, du plus récent au plus ancien — sans recopier sa
+règle. Les candidats sont les mois que le magasin du Monatsabschluss connaît
+(`abschlussRepository.list()`, lu par la porte ; illisible = aucun) ; le refus
+reste dans `monatSperrePruefen`, qui décide seul ce qui est clos. Aucun libellé
+neuf : le motif du verrou dit le mois, le geste (« Unterkunft ändern ») et quoi
+faire (« Erst den Monatsabschluss öffnen »).
+
+**Ce que le calcul couvre au-delà du mot « kostenMonat »**, et je le dis : le
+Soll d'un mois clos relit aussi `vertragsBeginn` et `vertragsEnde` de la fiche
+(la vie de la maison). Un patch de ces champs qui change le Soll d'un mois clos
+est demandé de la même façon — c'est le même fait (un euro arrêté qui bouge),
+mesuré par la même autorité. Un patch qui ne change aucun Soll clos passe.
+
+* **Rouge d'abord** : 3 rouges / 5 verts. **Vert après** : **8/8**.
+* **Quatre sondes** (assertion d'applicabilité comprise) : **A** (verrou retiré)
+  → ①③④ ; **B** (verrou devant la forme) → **⑧ seule** ; **C** (le CHAMP
+  comparé, pas le Soll) → **⑤⑦** — l'anti-sur-appel tient au Soll ; **D** (tous
+  les mois connus, sans filtre) → **⑤⑥⑦**.
+* **Gate Sweep** : `CLOSED MONTH` `ohne` → **`gruen 134`** ; `DOUBLE CLICK
+  135`, `STALE VERSION/CAS 136`, `IDEMPOTENCE 131`, `AUDIT 137` inchangés.
+* **Voisins** (un fichier à la fois) : les 22 bancs du module qui ferment un
+  mois et les 8 bancs hors module qui touchent la maison et le Monatsabschluss
+  — **30 fichiers / 505 clauses / 0 rouge**.
