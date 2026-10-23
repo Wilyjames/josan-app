@@ -13902,6 +13902,7 @@ export default {
     "Nur lesen — dein Profil darf die Stundensätze sehen, aber nicht ändern. Die Felder sind gesperrt, weil der Server jede Eingabe hier ablehnen würde.": "Lecture seule — ton profil peut voir les taux horaires, mais pas les modifier. Les champs sont verrouillés, car le serveur refuserait toute saisie ici.",
     "Keine Berechtigung — dein Profil darf die Stundensätze nur lesen. Die Änderung wurde nicht gespeichert.": "Pas d'autorisation — ton profil peut seulement lire les taux horaires. La modification n'a pas été enregistrée.",
     "Plan nicht lesbar — ob am Schulungstag schon Schichten stehen, ist nicht geprüft": "Plan illisible — la présence de missions le jour de la formation n'a pas été vérifiée",
+    "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen": "Pas de droit d'écriture « Kraftstoff » — l'autorisation a été retirée",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27784,6 +27785,7 @@ export default {
     "Nur lesen — dein Profil darf die Stundensätze sehen, aber nicht ändern. Die Felder sind gesperrt, weil der Server jede Eingabe hier ablehnen würde.": "Read only — your profile may see the hourly rates but not change them. The fields are locked because the server would reject any entry here.",
     "Keine Berechtigung — dein Profil darf die Stundensätze nur lesen. Die Änderung wurde nicht gespeichert.": "No permission — your profile may only read the hourly rates. The change was not saved.",
     "Plan nicht lesbar — ob am Schulungstag schon Schichten stehen, ist nicht geprüft": "Plan not readable — whether shifts are already scheduled on the training day was not checked",
+    "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen": "No “Kraftstoff” write permission — the authorization was revoked",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41666,6 +41668,7 @@ export default {
     "Nur lesen — dein Profil darf die Stundensätze sehen, aber nicht ändern. Die Felder sind gesperrt, weil der Server jede Eingabe hier ablehnen würde.": "Yalnızca okuma — profilin saatlik ücretleri görebilir ama değiştiremez. Alanlar kilitli, çünkü sunucu buradaki her girişi reddederdi.",
     "Keine Berechtigung — dein Profil darf die Stundensätze nur lesen. Die Änderung wurde nicht gespeichert.": "Yetki yok — profilin saatlik ücretleri yalnızca okuyabilir. Değişiklik kaydedilmedi.",
     "Plan nicht lesbar — ob am Schulungstag schon Schichten stehen, ist nicht geprüft": "Plan okunamadı — eğitim gününde planlanmış vardiya olup olmadığı kontrol edilmedi",
+    "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen": "„Kraftstoff“ yazma yetkisi yok — onay geri alındı",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55554,6 +55557,7 @@ export default {
     "Nur lesen — dein Profil darf die Stundensätze sehen, aber nicht ändern. Die Felder sind gesperrt, weil der Server jede Eingabe hier ablehnen würde.": "Tylko do odczytu — twój profil może widzieć stawki godzinowe, ale nie może ich zmieniać. Pola są zablokowane, bo serwer odrzuciłby tu każdy wpis.",
     "Keine Berechtigung — dein Profil darf die Stundensätze nur lesen. Die Änderung wurde nicht gespeichert.": "Brak uprawnień — twój profil może tylko odczytywać stawki godzinowe. Zmiana nie została zapisana.",
     "Plan nicht lesbar — ob am Schulungstag schon Schichten stehen, ist nicht geprüft": "Plan nieczytelny — nie sprawdzono, czy w dniu szkolenia są już zaplanowane zmiany",
+    "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen": "Brak prawa zapisu „Kraftstoff” — zgoda została cofnięta",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -69437,5 +69441,6 @@ export default {
     "Nur lesen — dein Profil darf die Stundensätze sehen, aber nicht ändern. Die Felder sind gesperrt, weil der Server jede Eingabe hier ablehnen würde.": "Doar citire — profilul tău poate vedea tarifele orare, dar nu le poate modifica. Câmpurile sunt blocate, pentru că serverul ar respinge orice introducere aici.",
     "Keine Berechtigung — dein Profil darf die Stundensätze nur lesen. Die Änderung wurde nicht gespeichert.": "Fără permisiune — profilul tău poate doar citi tarifele orare. Modificarea nu a fost salvată.",
     "Plan nicht lesbar — ob am Schulungstag schon Schichten stehen, ist nicht geprüft": "Plan ilizibil — nu s-a verificat dacă există deja ture planificate în ziua instruirii",
+    "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen": "Fără drept de scriere „Kraftstoff” — aprobarea a fost retrasă",
   }
 };
