@@ -3458,3 +3458,58 @@ qui aurait éteint les boutons des **autres** demandes.
 autres restent vertes). Défauts retirés, **14/14**.
 
 Gate sweep : **4267 grün · rot 0 · ohne 3257 · ohneTor 68** — inchangé.
+
+
+## O1 — déclencheur du plan mesuré (23.10, 06 h 05) · MESURE, PAS CORRECTIF
+
+**Les faits neufs de S1-planung écartent mes deux causes précédentes, et je
+l'écris avant tout le reste.** `backend = tables` chargé **avant** le geste :
+ce n'est pas la fenêtre asynchrone du drapeau (ma cause « affinée » du matin,
+**écartée**). `sync_fehler` vide et **aucun `plan_woche_lesen`** dans la
+fenêtre, alors que la porte fusionnante **relit le serveur avant d'écrire** :
+pas de lecture ⇒ la porte n'a jamais tourné ⇒ la sortie `unveraendert`
+(`planung.js:860`) n'a pas pu être prise non plus (ma première cause,
+**écartée**). La rupture est **strictement en amont de `schreiben(tag, w)`**.
+
+**Et les lignes 2376-2400 que vous désignez sont SAINES.** `plane`
+(`schreibfile.js:146`) n'a **aucune garde** — mesuré au banc : posée, elle
+part ; et son corps ne contient pas un seul `if`. Le dernier souffle passe
+**toujours `null`** comme clef (le `spuelen` local d'`App.jsx:2409` prend
+`letzterAtem`, pas la clef), donc il vide **toute** la file. Si `plane` est
+atteint, une écriture part — au repos de 400 ms ou au dernier souffle.
+
+**Trois sorties muettes existent en amont ; deux sont écartées par les faits :**
+
+| | sortie | verdict |
+|---|---|---|
+| ① | `App.jsx:9691` `if(monatSperrt(d))return false;` — muette (la clause voisine de la **même ligne**, elle, parle) | **écartée** : `glocke_senden` est parti, et la cloche vit **après** cette ligne |
+| ② | `App.jsx:8074` `if(nurLesen)return;` — muette | **écartée** : la case du nom porte `disabled={nurLesen}` (`App.jsx:10850`), un profil en lecture n'aurait pas pu taper le nom « accepté sans refus » |
+| ③ | `App.jsx:2421` `if(!weeks[ix])return d;` | **muette, et la seule qui reste** |
+
+**L'asymétrie qui colle exactement à la trace.** De tout le geste, **un seul
+acte vit à l'intérieur de l'updater de `setData`** : la sauvegarde. La cloche
+et `uebMerken` sont **dehors**, et ce sont précisément eux qu'on a vus partir
+(POST `glocke_senden`, 4 PATCH `app_state`) — pendant que la sauvegarde, seule
+à l'intérieur, n'a laissé aucune trace. Le banc mesure cet ordre : dans `setP`,
+`uebMerken` **précède** l'appel de `mut`.
+
+**Et la cible de l'écriture est un indice, pas une identité.** `mut` passe
+`wi` alors que `updateWeek` **sait** lire un tag
+(`typeof i==="string"?weeks.findIndex(w=>w&&w.tag===i):i`). L'updater reçoit le
+`d` **le plus récent**, pas celui du rendu : si `data.weeks` a bougé entre le
+geste et le traitement de la file, `weeks[wi]` désigne une **autre** semaine —
+ou rien, et la sortie ③ avale le geste sans un mot.
+
+**LA MESURE QUI SÉPARE CE QUI RESTE, ET ELLE COÛTE UNE LECTURE** : l'Ausstand
+(file hors-ligne) pour `plan:week:<tag>` du geste.
+**Une entrée** ⇒ `plane` a tourné, et c'est le **rejeu** qu'il faut suivre
+(`ausstandSenden` réécrit la clef KV ; en `tables` la relecture prend
+`tabellenLesen` **et** le KV puis arbitre par `tabellenAbgleichen`, et c'est
+**là** que le champ se garde ou se perd).
+**Aucune entrée** ⇒ `plane` n'a jamais été atteint, et c'est la sortie ③.
+
+Banc : `src/__tests__/sim5-o1-der-ausloeser-des-plans-was-im-updater-wohnt.test.js`
+**5/5**. Aucune clause ne **gèle** la silence des sorties : le banc fixe la
+chaîne et l'inconditionnalité de `plane`. Le jour où une de ces sorties apprend
+à parler, il reste vert. **Je ne corrige pas** : l'ordre le dit, et `App.jsx`
+est à moi mais la décision de réparer ne l'est pas.
