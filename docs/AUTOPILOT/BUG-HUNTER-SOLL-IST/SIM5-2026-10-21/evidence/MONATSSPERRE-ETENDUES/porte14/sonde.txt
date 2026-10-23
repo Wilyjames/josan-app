@@ -1,0 +1,27 @@
+=== SONDE A : le verrou de unterkunft.aendern retire (l etat d avant) ===
+sonde appliquee : 1 remplacement(s)
+     × ① sans contrat, août clos : 900 → 1200 refuse, nomme août et le geste 4425ms
+     × ③ et RIEN n'est écrit quand le verrou refuse 329ms
+     × ④ un contrat qui ne couvre août qu'à partir du 20 : le 15 lit le repli, le refus tient 351ms
+      Tests  3 failed | 5 passed (8)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+=== SONDE B : le verrou place AVANT la forme ===
+sonde appliquee : 1 remplacement(s)
+     × ⑧ L'AUTRE BORD : L'ORDRE DES REFUS — un coût négatif dit sa propre faute 343ms
+      Tests  1 failed | 7 passed (8)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+=== SONDE C : le CHAMP kostenMonat compare, pas le Soll ===
+sonde appliquee : 1 remplacement(s)
+     × ⑤ L'AUTRE BORD : un contrat actif couvre août — le patch passe, le Soll d'août ne bouge pas 536ms
+     × ⑦ L'AUTRE BORD : une maison dont la vie commence après août — le patch passe 325ms
+      Tests  2 failed | 6 passed (8)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+=== SONDE D : tous les mois connus demandes, sans filtre ===
+sonde appliquee : 1 remplacement(s)
+     × ⑤ L'AUTRE BORD : un contrat actif couvre août — le patch passe, le Soll d'août ne bouge pas 336ms
+     × ⑥ L'AUTRE BORD : un patch qui ne touche aucun coût passe 330ms
+     × ⑦ L'AUTRE BORD : une maison dont la vie commence après août — le patch passe 339ms
+      Tests  3 failed | 5 passed (8)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+=== RENDU A SON ETAT ===
+      Tests  8 passed (8)

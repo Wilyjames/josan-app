@@ -1,0 +1,10 @@
+     × ① À TRAVERS un août clos : refus, qui nomme août et dit quoi faire 3316ms
+     × ② ENTIÈREMENT dans août : refus aussi 348ms
+     × ③ une fin OUVERTE court jusqu'à maintenant : elle traverse un août clos 264ms
+     × ④ et RIEN n'est écrit quand le verrou refuse 279ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: la clé d'août naissait : l'affectation doit être refusée: expected null to be truthy
+AssertionError: une affectation entière dans un mois clos ne passe plus: expected null to be truthy
+AssertionError: ouverte depuis juillet, elle compte en août: expected null to be truthy
+AssertionError: aucune affectation n'est posée: expected 1 to be +0 // Object.is equality
+      Tests  4 failed | 3 passed (7)

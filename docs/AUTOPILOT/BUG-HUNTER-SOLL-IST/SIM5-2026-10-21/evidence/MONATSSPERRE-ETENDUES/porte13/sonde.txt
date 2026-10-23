@@ -1,0 +1,21 @@
+=== SONDE A : le verrou de vertrag.anlegen retire (l etat d avant) ===
+sonde appliquee : 1 remplacement(s)
+     × ① À TRAVERS un août clos : refus, qui nomme août et dit quoi faire 5815ms
+     × ② une fin OUVERTE court jusqu'à maintenant : le bail traverse août 312ms
+     × ③ MÊME À 0 € : le bail neuf remplace le repli kostenMonat, et le refus tient 342ms
+     × ④ et RIEN n'est écrit quand le verrou refuse 308ms
+      Tests  4 failed | 3 passed (7)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+=== SONDE B : le verrou place AVANT la forme ===
+sonde appliquee : 2 remplacement(s)
+     × ⑥ L'AUTRE BORD : L'ORDRE DES REFUS — une fin avant le début dit sa propre faute 320ms
+     × ⑦ L'AUTRE BORD : L'ORDRE DES REFUS — une maison inconnue dit sa propre faute 290ms
+      Tests  2 failed | 5 passed (7)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+=== SONDE C : le verrou place apres la forme mais AVANT la maison ===
+sonde appliquee : 2 remplacement(s)
+     × ⑦ L'AUTRE BORD : L'ORDRE DES REFUS — une maison inconnue dit sa propre faute 319ms
+      Tests  1 failed | 6 passed (7)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+=== RENDU A SON ETAT ===
+      Tests  7 passed (7)

@@ -1,0 +1,16 @@
+     × ① la fonction pure : tous les mois de la période, du plus récent au plus ancien 6ms
+     × ② À TRAVERS un août clos : refus, qui nomme août et dit quoi faire 3691ms
+     × ③ ENTIÈREMENT DANS août : refus — le renversement décidé 286ms
+     × ④ et RIEN n'est écrit quand le verrou refuse 252ms
+     × ⑤ le conseil SAUTE les mois clos contigus 529ms
+     × ⑥ le refus nomme le DERNIER mois clos, et le conseil est juste du premier coup 516ms
+     × ⑩ LES CINQ LANGUES : le conseil est un libellé neuf, et il est traduit 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+TypeError: anlegenMonate is not a function
+AssertionError: août se remplissait : le séjour doit être refusé: expected null to be truthy
+AssertionError: un séjour entier dans un mois clos ne passe plus: expected null to be truthy
+AssertionError: aucun séjour n'est posé: expected 1 to be +0 // Object.is equality
+AssertionError: expected null to be truthy
+AssertionError: expected null to be truthy
+AssertionError: le gabarit garde son marqueur: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+      Tests  7 failed | 3 passed (10)

@@ -65,7 +65,8 @@
 // ============================================================
 import { clean, gleicherName } from "../../lib/format.js";
 import { berlinTagPlus, heuteMonat } from "../../lib/dates.js";
-import { deckt, tagVorher } from "./logic.js";
+import { deckt, tagVorher, sollKostenMonat } from "./logic.js";
+import { tt } from "../../i18n.js";
 
 const TAG_RE = /^\d{4}-\d{2}-\d{2}$/;
 const MONAT_RE = /^\d{4}-\d{2}$/;
@@ -185,14 +186,54 @@ export function vertragPatchMonate({ alt = null, neu = null, patch = null, jetzt
   const j = clean(jetzt).slice(0, 7);
   const bisOffen = MONAT_RE.test(j) ? `${j}-01` : `${heuteMonat()}-01`;
   // LES CHAMPS QUI DÉCIDENT LE COÛT D'UN MOIS, et eux seuls — relevés dans
-  // `monatsKostenAm`, jamais devinés.
+  // `monatsKostenAm`, jamais devinés. LOT C ⑨⑩ (cfcdf67e1, train 5) : la
+  // comparaison LIT la virgule — `Number("900,00")` valait NaN, et
+  // NaN !== NaN faisait d'un montant IDENTIQUE un changement : tout crayon
+  // devenait impossible dès qu'un mois recouvert était clos.
   const GELD = ["betrag", "nebenkosten"];
-  if (GELD.some((f) => patch[f] !== undefined
-      && Number(neu[f] || 0) !== Number(alt[f] || 0))) {
+  const geldGeaendert = GELD.some((f) => patch[f] !== undefined && !geldGleich(neu[f], alt[f]));
+  // LOT C ⑨⑩, l'autre trouvaille : le `status` décide AUSSI le coût, en
+  // AMONT des deux champs — `vertragAktivAm` (logic.js:1324) filtre
+  // « Beendet », donc traverser cette frontière éteint (ou rallume) le loyer
+  // de CHAQUE mois recouvert : 900 € → 0 € au 15.08, zéro mois demandé.
+  // Un status qui ne la traverse pas ne demande rien (pas de sur-appel,
+  // leçon de la porte ⑤). Les jumelles `beenden`/`wiederOeffnen` demandent
+  // déjà leurs mois ; le crayon demande désormais les siens.
+  const beendet = (p) => clean(p && p.status) === "Beendet";
+  const statusGeaendert = patch.status !== undefined && beendet(neu) !== beendet(alt);
+  if (geldGeaendert || statusGeaendert) {
     for (const p of [alt, neu])
       setzeSpanne(monate, p.von, monatVon(p.bis) ? p.bis : bisOffen);
   }
   return [...monate].sort();
+}
+
+/** LOT C ⑨⑩ (train 5) : l'argent se LIT avec la virgule tolérée, comme les
+ *  écrans le lisent déjà (`String(a.text).replace(",", ".")`,
+ *  UnterkunftVertraege.jsx). Vide → 0 (le sens de `+x || 0` chez `anlegen`).
+ *  Illisible → NaN, jamais un nombre inventé. */
+export function geldZahl(x) {
+  const s = String(x == null ? "" : x).trim().replace(",", ".");
+  return s === "" ? 0 : Number(s);
+}
+
+/** Deux montants sont ÉGAUX quand leurs nombres le sont ; deux illisibles se
+ *  comparent par leur texte — l'identique ne demande rien, le différent
+ *  demande toujours : la garde ne se relâche pas. */
+function geldGleich(a, b) {
+  const za = geldZahl(a), zb = geldZahl(b);
+  if (Number.isFinite(za) && Number.isFinite(zb)) return za === zb;
+  return String(a == null ? "" : a).trim() === String(b == null ? "" : b).trim();
+}
+
+/** LOT C ⑨⑩ : le crayon RANGE l'argent comme `anlegen` le range
+ *  (repository.js, `+daten.betrag || 0`) — en NOMBRE, virgule lue. Sans cela,
+ *  une virgule acceptée aurait rangé une CHAÎNE dans le magasin d'argent.
+ *  Illisible → 0, exactement comme chez `anlegen` ; le verrou a déjà demandé
+ *  ses mois si le montant changeait vraiment. */
+export function vertragGeldNorm(v) {
+  const zahl = (x) => { const n = geldZahl(x); return Number.isFinite(n) ? n : 0; };
+  return { ...v, betrag: zahl(v.betrag), nebenkosten: zahl(v.nebenkosten), kaution: zahl(v.kaution) };
 }
 
 /** Les mois dont les nuits changent quand une porte de RETOUR rend un séjour,
@@ -319,4 +360,102 @@ export function tagSetzenMonate({ liste = [], maId = null, name = "",
     }
   }
   return [...monate].sort();
+}
+
+/** TRAIN 5 · PORTE ⑪ — les mois qu'une période NEUVE remplit, quand
+ *  `belegen`, `zuordnung.anlegen` ou `vertrag.anlegen` la pose. La liste des
+ *  mois, DU PLUS RÉCENT AU PLUS ANCIEN. Rien n'est lu d'un magasin et rien
+ *  n'est refusé : le refus reste dans `monatSperrePruefen`.
+ *
+ *  LA DÉCISION DÉLÉGUÉE (fix/MONATSSPERRE-ETENDUES.md, « LE GEL ») : un mois
+ *  clos l'est pour TOUTES les portes. Une période qui touche un mois clos est
+ *  refusée, avec un motif qui nomme le mois et dit quoi faire — rien n'est
+ *  coupé en silence. Et une période qui NAÎT remplit chacun de ses mois : la
+ *  règle des bornes n'a rien à en dire, c'est l'étendue entière.
+ *
+ *  POURQUOI À REBOURS. Le premier mois clos rencontré porte le refus ; à
+ *  rebours, c'est le PLUS RÉCENT de la période, et le conseil qui le suit
+ *  (`sperrRat`) est donc juste du premier coup : une période saisie depuis ce
+ *  jour-là ne touche plus aucun mois clos.
+ *
+ *  LA FIN OUVERTE suit la règle des portes ① et ③ : jusqu'au mois courant, le
+ *  dernier qu'un verrou puisse encore fermer (emprunté à `heuteMonat()`,
+ *  fixable par `jetzt`). Un début à venir ne rend que son propre mois. */
+export function anlegenMonate({ von = "", bis = "", jetzt = "" } = {}) {
+  if (!monatVon(von)) return [];
+  const j = clean(jetzt).slice(0, 7);
+  const bisOffen = MONAT_RE.test(j) ? `${j}-01` : `${heuteMonat()}-01`;
+  const monate = new Set();
+  setzeSpanne(monate, von, monatVon(bis) ? bis : bisOffen);
+  return [...monate].sort().reverse();
+}
+
+/** Le conseil des portes qui POSENT une période : un libellé neuf, cinq
+ *  langues (i18n.js, fin de `nachtraege()`). Le marqueur `{tag}` reste dans la
+ *  clef : la date se pose APRÈS la traduction, comme `{monat}` chez lohn. */
+export const ZEITRAUM_RAT = "Oder: Zeitraum ab {tag} anlegen.";
+
+/** Le CONSEIL qu'un refus du verrou porte, dit dans la langue active. Ce n'est
+ *  pas un second verrou : `monatSperrePruefen` a déjà décidé de refuser, ceci
+ *  ne fait que dire quoi faire.
+ *
+ *  `{tag}` vaut le 1er JOUR OUVERT après le mois refusé : on avance d'un mois
+ *  tant que le mois suivant est clos aussi (août ET septembre clos → le 01.10).
+ *  `istZu` vient de l'appelant — ce fichier n'interroge aucun magasin — et un
+ *  magasin illisible vaut OUVERT, comme chez `monatSperrePruefen` : l'absence
+ *  de donnée n'est pas une preuve. Le plafond de 600 tours n'est pas une limite
+ *  métier ; un mois à venir n'est jamais clos, la marche s'arrête toujours. */
+export async function sperrRat(monat, rat, istZu = async () => false) {
+  const m = clean(monat).slice(0, 7);
+  if (!MONAT_RE.test(m) || !clean(rat)) return "";
+  let n = monatPlus(m);
+  if (String(rat).includes("{tag}")) {
+    for (let i = 0; i < 600; i++) {
+      let zu;
+      try { zu = !!(await istZu(n)); } catch { zu = false; }
+      if (!zu) break;
+      n = monatPlus(n);
+    }
+  }
+  return tt(rat).replace("{tag}", `${n}-01`);
+}
+
+/** TRAIN 5 · porte ⑭ — les mois dont le SOLL change si la fiche d'une maison
+ *  devient `neu` (`unterkunft.aendern`). La liste, du plus récent au plus
+ *  ancien. Rien n'est lu d'un magasin et rien n'est refusé.
+ *
+ *  POURQUOI LE SOLL, ET PAS LE CHAMP. Mesuré à la source (logic.js,
+ *  `monatsKostenAm`) : le contrat ACTIF fait le coût du mois ; `kostenMonat`
+ *  n'est qu'un REPLI, lu seulement quand AUCUN contrat ne couvre, et seulement
+ *  dans la vie de la maison (`aktivAb` … `vertragsEndeAm`) — hors de sa vie,
+ *  0. `sollKostenMonat` sonde le 15, puis le premier et le dernier jour. Un
+ *  patch de `kostenMonat` ne touche donc un mois clos QUE si ce mois relit le
+ *  repli : on le demande à la seule autorité du loyer, mois par mois, avant et
+ *  après — sans recopier sa règle. Un mois qu'un contrat couvre ne bouge pas,
+ *  et rien n'y est demandé (l'autre bord).
+ *
+ *  `monate` vient de l'appelant (les mois que le magasin du Monatsabschluss
+ *  connaît) : ce fichier n'interroge aucun magasin. */
+export function kostenPatchMonate({ alt = null, neu = null, vertraege = [], monate = [] } = {}) {
+  if (!alt || !neu) return [];
+  const kandidaten = new Set((monate || []).map((m) => clean(m).slice(0, 7)).filter((m) => MONAT_RE.test(m)));
+  return [...kandidaten]
+    .filter((m) => sollKostenMonat(alt, vertraege || [], m) !== sollKostenMonat(neu, vertraege || [], m))
+    .sort().reverse();
+}
+
+/** TRAIN 5 · porte ⑮ — les mois que les SÉJOURS d'une maison touchent, pour
+ *  `unterkunft.loeschen`. La liste, du plus récent au plus ancien. Rien n'est
+ *  lu d'un magasin et rien n'est refusé.
+ *
+ *  La maison partie, ses séjours partent avec elle : chacune de leurs nuits
+ *  sort des mois qu'ils recouvrent — la vacance, les têtes, les euros répartis
+ *  d'un mois arrêté bougent. C'est l'étendue ENTIÈRE de chaque séjour, fin
+ *  ouverte jusqu'au mois courant : le calcul de la porte ⑪ (`anlegenMonate`),
+ *  emprunté tel quel, pour chaque séjour — aucune seconde autorité. */
+export function loeschenMonate({ belegungen = [], jetzt = "" } = {}) {
+  const monate = new Set();
+  for (const b of belegungen || [])
+    if (b) for (const m of anlegenMonate({ von: b.von, bis: b.bis, jetzt })) monate.add(m);
+  return [...monate].sort().reverse();
 }

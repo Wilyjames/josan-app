@@ -1,0 +1,8 @@
+     × ① sans contrat, août clos : 900 → 1200 refuse, nomme août et le geste 3741ms
+     × ③ et RIEN n'est écrit quand le verrou refuse 343ms
+     × ④ un contrat qui ne couvre août qu'à partir du 20 : le 15 lit le repli, le refus tient 358ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: le Soll d'août changeait : le patch doit être refusé: expected null to be truthy
+AssertionError: la fiche garde son coût: expected 1200 to be 900 // Object.is equality
+AssertionError: août relit le repli: expected null to be truthy
+      Tests  3 failed | 5 passed (8)

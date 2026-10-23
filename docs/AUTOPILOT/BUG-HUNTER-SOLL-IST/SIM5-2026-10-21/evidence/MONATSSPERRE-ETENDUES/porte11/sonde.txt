@@ -1,0 +1,27 @@
+=== SONDE A : le verrou de belegen retire (l etat d avant) ===
+sonde A : le verrou de belegen retire (l etat d avant) appliquee
+     × ② À TRAVERS un août clos : refus, qui nomme août et dit quoi faire 4771ms
+     × ③ ENTIÈREMENT DANS août : refus — le renversement décidé 324ms
+     × ④ et RIEN n'est écrit quand le verrou refuse 324ms
+     × ⑤ le conseil SAUTE les mois clos contigus 597ms
+     × ⑥ le refus nomme le DERNIER mois clos, et le conseil est juste du premier coup 626ms
+      Tests  5 failed | 5 passed (10)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+=== SONDE B : le verrou place AVANT le rejeu (clientRequestId) ===
+sonde appliquee : 2 remplacement(s)
+     × ⑧ L'AUTRE BORD : le REJEU d'un séjour déjà posé rend ce qui est écrit, même après la clôture 270ms
+      Tests  1 failed | 9 passed (10)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+=== SONDE C : les mois dans l ordre (pas a rebours) ===
+sonde appliquee : 1 remplacement(s)
+     × ① la fonction pure : tous les mois de la période, du plus récent au plus ancien 13ms
+     × ⑥ le refus nomme le DERNIER mois clos, et le conseil est juste du premier coup 572ms
+      Tests  2 failed | 8 passed (10)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+=== SONDE D : le conseil ne saute pas les mois clos contigus ===
+sonde appliquee : 1 remplacement(s)
+     × ⑤ le conseil SAUTE les mois clos contigus 606ms
+      Tests  1 failed | 9 passed (10)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+=== RENDU A SON ETAT ===
+      Tests  10 passed (10)

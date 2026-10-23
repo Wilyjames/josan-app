@@ -647,3 +647,217 @@ qui reprendra :
   refusé avec motif ; **(c)** `mitarbeiterEntfernt` — c'est **l'appel** qui
   manque, la porte de `freigeben` (`auszugMonate` + `monatSperrePruefen`) étant
   déjà là.
+
+---
+
+# PORTE ⑪ — `belegen` : loger un homme sur un mois clos (train 5)
+
+**Train 5 · 23.10.2026.** Première des six portes laissées « déjà décidées » au
+GEL. `numstat 3 3` sur `repository.js` (2271 → 2271).
+
+## La décision, exécutée telle qu'écrite
+
+Un mois clos l'est pour **toutes** les portes : une période qui **touche** un
+mois clos est **refusée**, et le motif **nomme** le mois et **dit quoi faire**.
+Les deux cas `belegen` du relevé (l.430-431) qui **passaient** refusent
+désormais — c'est le renversement décidé, pas un effet de bord. Rien n'est
+coupé en silence : la porte ne raccourcit pas la période à la place de celui
+qui la saisit.
+
+## Le calcul, et pourquoi à rebours
+
+`anlegenMonate({ von, bis, jetzt })` (monatsTore.js) : **tous** les mois de la
+période qui naît, fin ouverte jusqu'au mois courant, rendus **du plus récent au
+plus ancien**. Le premier mois clos rencontré porte le refus : c'est donc le
+**dernier** mois clos de la période, et le conseil qui le suit est **juste du
+premier coup** — une période saisie depuis ce jour-là ne touche plus aucun mois
+clos (clause ⑥, sonde C).
+
+## Le conseil, et la ligne 56 qu'il ne fallait pas toucher
+
+Le refus reste dans `monatSperrePruefen`, seule autorité. Il reçoit un
+**troisième argument**, le conseil (`ZEITRAUM_RAT = "Oder: Zeitraum ab {tag}
+anlegen."`), et `sperrRat` (monatsTore.js) le dit dans la langue active, `{tag}`
+valant le **1er jour ouvert** après le mois refusé — en sautant les mois clos
+contigus (clause ⑤, sonde D). Un magasin illisible vaut ouvert, comme dans le
+verrou lui-même.
+
+**La signature l.56 est figée AU CARACTÈRE** par le témoin
+`src/__tests__/lauf4/befunde-01-auszug-monat-geschlossen.test.js` ① — ma
+première écriture (`, rat = ""`) l'a fait rougir. Je l'ai **rendue à l'octet** et
+le troisième argument est lu par `arguments[2]` sur la l.66, qui ne porte aucune
+citation.
+
+**Cinq langues** : la clef vit en fin de `nachtraege()` (`src/i18n.js`), comme
+les blocs X16 et ABW — `i18n.auto.js` est cité par ligne. Le marqueur `{tag}`
+reste dans la clef. tr/pl/ro posés sans locuteur : **à relire**.
+
+## UN TÉMOIN DU LAUF 4 POSAIT SON SÉJOUR DANS UN MOIS CLOS
+
+`befunde-01` ② (trois clauses) et sa clause `belegungAendern` fermaient
+novembre **puis** logeaient l'homme — ce que la décision interdit maintenant.
+J'ai **inversé l'ordre** (séjour posé, puis mois fermé) : le banc éprouve
+l'Auszug d'un mois clos, jamais la pose, et sa garantie est inchangée (12/12).
+Je le dis plutôt que de le glisser.
+
+## Les mesures
+
+* **Rouge d'abord** : 7 rouges / 3 verts (⑦⑧⑨, les autres bords).
+* **Vert après** : **10/10**.
+* **Quatre sondes, chacune avec son assertion d'applicabilité** :
+  **A** (verrou retiré) → ②③④⑤⑥ ; **B** (verrou placé avant le rejeu
+  `clientRequestId`) → **⑧ seule** ; **C** (mois dans l'ordre, pas à rebours) →
+  ①⑥ ; **D** (le conseil ne saute pas les mois clos contigus) → **⑤ seule**.
+* `i18n.coverage`, `i18n.doublons`, `i18n.logik` : 22/22.
+* **Gate Sweep** : `CLOSED MONTH` passe de `ohne` à **`gruen 334`** ;
+  `DOUBLE CLICK 328`, `STALE VERSION/CAS 353`, `IDEMPOTENCE 296`, `AUDIT 354`
+  inchangés.
+
+---
+
+# PORTE ⑫ — `zuordnung.anlegen` : la clé de répartition qui naît (train 5)
+
+**Train 5 · 23.10.2026.** `numstat 1 1`, la **l.1206** (0 citation), derrière
+`if (anteilFehler) throw …`. Famille de la porte ⑨ : même maison, même clé de
+répartition — et ses jumelles `beenden` (⑦, l.1258) et `wiederOeffnen` (⑤,
+l.1306) demandent déjà. Le cas du relevé (l.432) qui **passait** refuse. Calcul
+et conseil de la porte ⑪ (`anlegenMonate`, `ZEITRAUM_RAT`) : poser un Zeitraum,
+un seul libellé, une seule autorité.
+
+* **Rouge d'abord** : 4 rouges / 3 verts. **Vert après** : **7/7**.
+* **Trois sondes** (assertion d'applicabilité comprise) : **A** (verrou retiré) →
+  ①②③④ ; **B** (verrou devant la forme) → **⑥⑦** ; **C** (après la forme, devant
+  Q24) → **⑦ seule** — la clause fixe l'endroit : chaque refus nomme SA faute.
+* **Gate Sweep** : `CLOSED MONTH` `ohne` → **`gruen 1206`** ; `DOUBLE CLICK
+  1193`, `STALE VERSION/CAS 1208`, `IDEMPOTENCE 1192`, `AUDIT 1209` inchangés.
+
+---
+
+# PORTE ⑬ — `vertrag.anlegen` : le bail qui naît (train 5)
+
+**Train 5 · 23.10.2026.** `numstat 1 1`, la **l.1356** (0 citation), derrière
+le garde de forme et `Unterkunft nicht gefunden.` (l.1355, citée par le Gate
+Sweep `DOUBLE CLICK` : non touchée). Famille de la porte ⑩ (`vertrag.aendern`),
+mesurée à la source : `monatsKostenAm` rend `betrag + nebenkosten` du contrat
+actif et le repli `kostenMonat` **seulement** sans contrat — un bail qui naît
+change le coût de **chaque** mois qu'il recouvre, **même à 0 €** (900 → 0,
+clause ③). Le cas du relevé (l.433) qui **passait** refuse. Calcul et conseil de
+la porte ⑪ (`anlegenMonate`, `ZEITRAUM_RAT`) : aucun libellé neuf.
+
+* **Rouge d'abord** : 4 rouges / 3 verts. **Vert après** : **7/7**.
+* **Trois sondes** (assertion d'applicabilité comprise) : **A** (verrou retiré) →
+  ①②③④ ; **B** (verrou devant la forme) → **⑥⑦** ; **C** (après la forme, devant
+  la maison) → **⑦ seule**.
+* **Gate Sweep** : `CLOSED MONTH` `ohne` → **`gruen 1356`** ; `DOUBLE CLICK
+  1355`, `STALE VERSION/CAS 1365`, `IDEMPOTENCE 1354`, `AUDIT 1366`, `GOOD ACTOR
+  1470` inchangés.
+* **Voisins** (un fichier à la fois) : les 8 bancs qui posent un Vertrag près
+  d'un mois clos — **103 clauses / 0 rouge**.
+
+---
+
+# PORTE ⑭ — `unterkunft.aendern` : la fiche qu'un mois clos relirait (train 5)
+
+**Train 5 · 23.10.2026.** Décision (a) du GEL. `numstat 2 2` sur
+`repository.js` (2271 → 2271) : l'import l.43 et la **l.134** (0 citation),
+`const fehler = unterkunftFehler(neu);` — le verrou n'y joue que **sans**
+faute de forme, et la l.135 (citée par `DOUBLE CLICK`) n'est pas touchée.
+
+## La mesure, d'abord (logic.js)
+
+`monatsKostenAm` (l.550-570) : le contrat **actif** fait le coût du mois ;
+`kostenMonat` n'est qu'un **repli**, lu seulement quand **aucun** contrat ne
+couvre, et seulement dans la vie de la maison (`aktivAb` … `vertragsEndeAm`) —
+hors de sa vie, **0**. `sollKostenMonat` (l.1333) sonde le **15**, puis le 1er et
+le dernier jour : un contrat qui ne couvre août qu'à partir du 20 laisse le 15
+août relire le repli (clause ④).
+
+## Le calcul (monatsTore.js)
+
+`kostenPatchMonate({ alt, neu, vertraege, monate })` demande à **la seule
+autorité du loyer** le Soll de chaque mois candidat, avant et après le patch,
+et rend ceux qui bougent, du plus récent au plus ancien — sans recopier sa
+règle. Les candidats sont les mois que le magasin du Monatsabschluss connaît
+(`abschlussRepository.list()`, lu par la porte ; illisible = aucun) ; le refus
+reste dans `monatSperrePruefen`, qui décide seul ce qui est clos. Aucun libellé
+neuf : le motif du verrou dit le mois, le geste (« Unterkunft ändern ») et quoi
+faire (« Erst den Monatsabschluss öffnen »).
+
+**Ce que le calcul couvre au-delà du mot « kostenMonat »**, et je le dis : le
+Soll d'un mois clos relit aussi `vertragsBeginn` et `vertragsEnde` de la fiche
+(la vie de la maison). Un patch de ces champs qui change le Soll d'un mois clos
+est demandé de la même façon — c'est le même fait (un euro arrêté qui bouge),
+mesuré par la même autorité. Un patch qui ne change aucun Soll clos passe.
+
+* **Rouge d'abord** : 3 rouges / 5 verts. **Vert après** : **8/8**.
+* **Quatre sondes** (assertion d'applicabilité comprise) : **A** (verrou retiré)
+  → ①③④ ; **B** (verrou devant la forme) → **⑧ seule** ; **C** (le CHAMP
+  comparé, pas le Soll) → **⑤⑦** — l'anti-sur-appel tient au Soll ; **D** (tous
+  les mois connus, sans filtre) → **⑤⑥⑦**.
+* **Gate Sweep** : `CLOSED MONTH` `ohne` → **`gruen 134`** ; `DOUBLE CLICK
+  135`, `STALE VERSION/CAS 136`, `IDEMPOTENCE 131`, `AUDIT 137` inchangés.
+* **Voisins** (un fichier à la fois) : les 22 bancs du module qui ferment un
+  mois et les 8 bancs hors module qui touchent la maison et le Monatsabschluss
+  — **30 fichiers / 505 clauses / 0 rouge**.
+
+---
+
+# PORTE ⑮ — `unterkunft.loeschen` : la maison qui emporte ses séjours (train 5)
+
+**Train 5 · 23.10.2026.** Décision (b) du GEL. `numstat 2 2` sur
+`repository.js` (2271 → 2271) : l'import l.43 et la **l.184**, derrière le
+`throw` du motif — la ligne garde son motif cité (`MISSING REASON 184`) mot
+pour mot, l'appel vient après lui sur la même ligne : un motif manquant est
+nommé d'abord (clause ⑦, sonde B). Les l.179-183 (0 citation) sont du
+commentaire **avant** le motif ; y poser l'appel l'aurait fait passer devant.
+
+La maison partie, ses séjours partent avec elle, et chacune de leurs nuits sort
+des mois qu'ils recouvrent. Le calcul (`loeschenMonate`, monatsTore.js) :
+l'**étendue entière** de chaque séjour, fin ouverte jusqu'au mois courant —
+`anlegenMonate` de la porte ⑪, emprunté. Aucun libellé neuf.
+
+**Ce que je n'ai pas élargi, et je le nomme** : une maison **sans** séjour mais
+dont un mois clos relit le repli `kostenMonat` (porte ⑭) emporte aussi ce Soll
+en partant. La décision (b) dit « un séjour » : je m'y tiens (clause ⑥, la
+maison sans séjour part) et je le laisse écrit pour une décision.
+
+* **Rouge d'abord** : 3 rouges / 4 verts. **Vert après** : **7/7**.
+* **Trois sondes** (assertion d'applicabilité comprise) : **A** (verrou retiré)
+  → ①②③ ; **B** (verrou devant le motif) → **⑦ seule** ; **C** (les deux bornes
+  du séjour, pas l'étendue) → ①②③.
+* **Gate Sweep** : `CLOSED MONTH` `ohne` → **`gruen 184`** ; `MISSING REASON
+  184`, `STALE VERSION/CAS 185`, `DOUBLE CLICK 177`, `IDEMPOTENCE 176`, `AUDIT
+  253` inchangés.
+* **Voisins** (un fichier à la fois) : **31 fichiers / 513 clauses / 0 rouge**.
+
+---
+
+# PORTE ⑯ — `mitarbeiterEntfernt` : l'appel qui manquait (train 5)
+
+**Train 5 · 23.10.2026.** Décision (c) du GEL. `numstat 1 1`, la **l.838** (0
+citation), avant l'écriture l.839. La cascade ferme les séjours ouverts d'un
+homme retiré, à la date : le geste exact de `freigeben` (l.661). Sa porte
+existait (`auszugMonate` + `monatSperrePruefen`, mot « Auszug ») ; **seul l'appel
+manquait**. Tous les séjours sont demandés **avant** toute écriture : tout ou
+rien (clause ④).
+
+**Le Gate Sweep disait vert à tort** : `CLOSED MONTH gruen 56` — il lisait la
+**déclaration** de `monatSperrePruefen`, pas un appel. Il dit maintenant
+**`gruen 838`**, l'appel lui-même ; les autres contrôles (`STALE VERSION/CAS
+839`, `DOUBLE CLICK 835`, `AUDIT 847`, `NOTIFICATION 854`) sont inchangés.
+
+**Ce que je nomme et ne touche pas** (hors de mon module) : l'appelant,
+`verwaltungRepository.mitarbeiterEntfernt` (verwaltung/repository.js
+l.1216-1223), appelle cette porte en **best-effort** (`try … catch →
+console.warn`). Un refus du verrou y est donc **avalé** : l'homme est retiré,
+son séjour reste **ouvert**, et aucun motif n'atteint l'écran. Le mois clos est
+protégé ; le lit, lui, reste occupé sans que rien ne le dise. À décider par le
+propriétaire de la cascade (remonter le refus, ou une cloche).
+
+* **Rouge d'abord** : 4 rouges / 2 verts. **Vert après** : **6/6**.
+* **Trois sondes** (assertion d'applicabilité comprise) : **A** (appel retiré)
+  → ①②③④ ; **B** (le mois de la fin seul, `auszugMonate` contourné) → **②
+  seule** ; **C** (le premier séjour seul demandé) → **④ seule**.
+* **Voisins** (un fichier à la fois) : les bancs de la cascade du retrait qui
+  touchent la maison, plus ceux des portes ⑭⑮ — **34 fichiers / 537 clauses / 0
+  rouge**.

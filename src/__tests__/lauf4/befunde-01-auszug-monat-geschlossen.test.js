@@ -140,8 +140,11 @@ describe("① La ligne citée, relue dans le code d'aujourd'hui", () => {
 // ------------------------------------------------------------
 describe("② L'Auszug daté d'un mois CLOS, poussé par la porte", () => {
   it("freigeben REFUSE l'Auszug d'un mois clos, et le magasin ne bouge pas", async () => {
-    await monatSchliessen(MONAT_ZU);
+    // TRAIN 5 · porte ⑪ (décision déléguée) : `belegen` refuse désormais un séjour posé
+    // DANS un mois clos. Le séjour se pose donc AVANT la clôture — ce banc éprouve
+    // l'Auszug d'un mois clos, pas la pose ; la garantie du témoin est inchangée.
     const { haus, belegung } = await hausMitOffenerBelegung();
+    await monatSchliessen(MONAT_ZU);
     expect(belegung.bis).toBe("");
 
     // La porte est poussée. Le verrou du mois existe désormais : elle lève.
@@ -155,16 +158,22 @@ describe("② L'Auszug daté d'un mois CLOS, poussé par la porte", () => {
   });
 
   it("aucune ligne « freigegeben » au Verlauf : le refus n'écrit pas l'acte", async () => {
-    await monatSchliessen(MONAT_ZU);
+    // TRAIN 5 · porte ⑪ (décision déléguée) : `belegen` refuse désormais un séjour posé
+    // DANS un mois clos. Le séjour se pose donc AVANT la clôture — ce banc éprouve
+    // l'Auszug d'un mois clos, pas la pose ; la garantie du témoin est inchangée.
     const { haus, belegung } = await hausMitOffenerBelegung();
+    await monatSchliessen(MONAT_ZU);
     await unterkunftRepository.freigeben(haus.id, belegung.id, AUSZUG, "Wilfrid").catch(() => {});
     const spur = (await verlaufListe()).filter((e) => e.aktion === "freigegeben");
     expect(spur).toHaveLength(0);
   });
 
   it("et l'homme ne reçoit AUCUN avis « Aufenthalt beendet » pour un mois clos", async () => {
-    await monatSchliessen(MONAT_ZU);
+    // TRAIN 5 · porte ⑪ (décision déléguée) : `belegen` refuse désormais un séjour posé
+    // DANS un mois clos. Le séjour se pose donc AVANT la clôture — ce banc éprouve
+    // l'Auszug d'un mois clos, pas la pose ; la garantie du témoin est inchangée.
     const { haus, belegung } = await hausMitOffenerBelegung();
+    await monatSchliessen(MONAT_ZU);
     await unterkunftRepository.freigeben(haus.id, belegung.id, AUSZUG, "Wilfrid").catch(() => {});
     expect(GESENDET.some((n) => n.typ === "unterkunft_beendet")).toBe(false);
   });
@@ -187,8 +196,11 @@ describe("② L'Auszug daté d'un mois CLOS, poussé par la porte", () => {
     // (→ `belegungAendern`), avec N'IMPORTE QUELLE date. Depuis la réparation,
     // la porte garde les mois des bornes CHANGÉES : la date d'un mois arrêté
     // est refusée, celle d'un mois ouvert passe.
-    await monatSchliessen(MONAT_ZU);
+    // TRAIN 5 · porte ⑪ (décision déléguée) : `belegen` refuse désormais un séjour posé
+    // DANS un mois clos. Le séjour se pose donc AVANT la clôture — ce banc éprouve
+    // l'Auszug d'un mois clos, pas la pose ; la garantie du témoin est inchangée.
     const { haus, belegung } = await hausMitOffenerBelegung();
+    await monatSchliessen(MONAT_ZU);
     await expect(unterkunftRepository.belegungAendern(haus.id, belegung.id, { bis: AUSZUG }, "Wilfrid"))
       .rejects.toThrow(new RegExp(MONAT_ZU));
     expect((await belegungLesen(haus.id, belegung.id)).bis).toBe("");
