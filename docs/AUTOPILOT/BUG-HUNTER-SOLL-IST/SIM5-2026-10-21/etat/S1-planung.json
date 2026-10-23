@@ -22,7 +22,10 @@
   "role": "chapitres 3 (S015), 6, 7, 8, 9, 10, 16, 20, 23, 24, 27, 28, 29 sur les comptes einsatzleiter et master (CONSIGNES-SIM5.md §0bis, decision du 22.10 matin)",
   "modele": "claude-sonnet-5",
   "branche": "sim5/kap-06-planung",
-  "comptes_a_moi": ["p-rolle-einsatzleiter", "p-rolle-master"],
+  "comptes_a_moi": [
+    "p-rolle-einsatzleiter",
+    "p-rolle-master"
+  ],
   "maj_le": "2026-10-22T22:10:00+02:00",
   "BUILD_ATTENDU_22h10": "index-Bm9QYjqY.js sur les deux mondes (pose depuis 9fc703d83, annonce coordinateur cloud COORDINATION.md 22h10 sim5/kampagne 62cb9f789). Toujours AUCUNE connexion de ma part : staging repond 200 mais migration 20261022130000 non posee, /plan pend sans elle. J'attends le signal explicite « STAGING PRET » dans COORDINATION.md (ecrit par la coordination seule) avant toute connexion. Ordre de reprise inchange : S028 puis S034, une connexion espacee a la fois.",
   "S028_PRET_A_PARTIR_DES_QUE_plan_charge": {
@@ -49,16 +52,76 @@
     "demande": "Consigne generale des lignes de mesure (coordinateur cloud, 19h45) : classer CHAQUE echec depuis 15h50 en BLOCKED_ENV (503/laedt:true/limiteur) ou candidat d'ecart reel avec preuve -- aucun blanc ambigu.",
     "methode": "Tous mes echecs navigateur depuis le debut de cette fenetre d'incident, dans l'ordre, avec leur classification finale.",
     "liste": [
-      { "quand_UTC": "13:43:45", "action": "cartographie G, 1ere verification", "symptome": "ecran WIRD GELADEN statique, 0 ligne, haus jamais pose", "classification": "BLOCKED_ENV", "cause": "fenetre de saturation/bascule CPU 15h40-16h20 (confirmee par la coordination et par S1-bureau independamment)" },
-      { "quand_UTC": "13:52:42", "action": "cartographie G, 2e verification (attentes durcies)", "symptome": "build_servi lu OK mais maison non posee, formular affiche, aucune cle d'auth ecrite", "classification": "BLOCKED_ENV", "cause": "meme fenetre CPU 15h40-16h20" },
-      { "quand_UTC": "~13:58", "action": "KW48-toast, tentative sous einsatzleiter", "symptome": "lignes_avant=[] (aucune ligne trouvee, probable rendu incomplet)", "classification": "BLOCKED_ENV", "cause": "meme fenetre CPU 15h40-16h20 -- resultat non concluant, pas une mesure propre" },
-      { "quand_UTC": "~14:00-14:05", "action": "dokumentRegel, 3e tentative (dokumentregel-standard.mjs)", "symptome": "refuse par le classificateur de permission Claude Code [Auto-Mode Bypass]", "classification": "NI_BLOCKED_ENV_NI_ECART -- refus de permission du harnais, categorie a part", "cause": "externe a l'application Josan elle-meme ; attend une approbation humaine dans cette session (voir dokumentRegel_S028_TOUJOURS_BLOQUE)" },
-      { "quand_UTC": "14:38:44", "action": "cartographie G, 3e verification (apres le retour arriere CPU confirme de 16h20)", "symptome": "build_servi=index-DDW1eYaE.js confirme, laedt:true, maison non posee", "classification": "BLOCKED_ENV", "cause": "deborde la fenetre CPU officielle sur le moment -- explique retrospectivement par la lenteur plan_woche_lesen (remede migration 20261022130000, non posee)" },
-      { "quand_UTC": "14:51:13", "action": "cartographie G, 4e verification", "symptome": "identique (laedt:true)", "classification": "BLOCKED_ENV", "cause": "lenteur plan_woche_lesen" },
-      { "quand_UTC": "14:55:14", "action": "cartographie G, 5e verification", "symptome": "identique (laedt:true)", "classification": "BLOCKED_ENV", "cause": "lenteur plan_woche_lesen -- signale a la coordination comme urgence Bestatigung bloquee" },
-      { "quand_UTC": "15:17:50", "action": "cartographie G, 6e verification (apres le signal 'staging retabli 18h')", "symptome": "identique (laedt:true), AUCUNE amelioration malgre le signal", "classification": "BLOCKED_ENV", "cause": "lenteur plan_woche_lesen, confirme explicitement par la coordination (remede = migration 20261022130000, pas encore posee a ce moment)" },
-      { "quand_UTC": "~15:22", "action": "test d'hypothese : connexion a froid (etat Playwright deplace, reversible) sur p-rolle-master", "symptome": "connexion elle-meme refusee : 'Dein Konto ist in Ordnung — nur die Verbindung fehlt', formulaire cite 'trop d'essais' parmi les causes possibles", "classification": "BLOCKED_ENV", "cause": "limiteur de connexions, confirme explicitement par la coordination (consigne d'arret de toute connexion en reponse)" },
-      { "quand_UTC": "19h45 (consigne recue)", "action": "aucune tentative depuis -- consigne respectee : staging 503 sur /rest/v1/profiles et app_state", "symptome": "n/a, pas de geste joue", "classification": "BLOCKED_ENV (annonce par la coordination elle-meme, pas mesure par moi)", "cause": "pose du client CPU corrige + migrations en cours ce soir" }
+      {
+        "quand_UTC": "13:43:45",
+        "action": "cartographie G, 1ere verification",
+        "symptome": "ecran WIRD GELADEN statique, 0 ligne, haus jamais pose",
+        "classification": "BLOCKED_ENV",
+        "cause": "fenetre de saturation/bascule CPU 15h40-16h20 (confirmee par la coordination et par S1-bureau independamment)"
+      },
+      {
+        "quand_UTC": "13:52:42",
+        "action": "cartographie G, 2e verification (attentes durcies)",
+        "symptome": "build_servi lu OK mais maison non posee, formular affiche, aucune cle d'auth ecrite",
+        "classification": "BLOCKED_ENV",
+        "cause": "meme fenetre CPU 15h40-16h20"
+      },
+      {
+        "quand_UTC": "~13:58",
+        "action": "KW48-toast, tentative sous einsatzleiter",
+        "symptome": "lignes_avant=[] (aucune ligne trouvee, probable rendu incomplet)",
+        "classification": "BLOCKED_ENV",
+        "cause": "meme fenetre CPU 15h40-16h20 -- resultat non concluant, pas une mesure propre"
+      },
+      {
+        "quand_UTC": "~14:00-14:05",
+        "action": "dokumentRegel, 3e tentative (dokumentregel-standard.mjs)",
+        "symptome": "refuse par le classificateur de permission Claude Code [Auto-Mode Bypass]",
+        "classification": "NI_BLOCKED_ENV_NI_ECART -- refus de permission du harnais, categorie a part",
+        "cause": "externe a l'application Josan elle-meme ; attend une approbation humaine dans cette session (voir dokumentRegel_S028_TOUJOURS_BLOQUE)"
+      },
+      {
+        "quand_UTC": "14:38:44",
+        "action": "cartographie G, 3e verification (apres le retour arriere CPU confirme de 16h20)",
+        "symptome": "build_servi=index-DDW1eYaE.js confirme, laedt:true, maison non posee",
+        "classification": "BLOCKED_ENV",
+        "cause": "deborde la fenetre CPU officielle sur le moment -- explique retrospectivement par la lenteur plan_woche_lesen (remede migration 20261022130000, non posee)"
+      },
+      {
+        "quand_UTC": "14:51:13",
+        "action": "cartographie G, 4e verification",
+        "symptome": "identique (laedt:true)",
+        "classification": "BLOCKED_ENV",
+        "cause": "lenteur plan_woche_lesen"
+      },
+      {
+        "quand_UTC": "14:55:14",
+        "action": "cartographie G, 5e verification",
+        "symptome": "identique (laedt:true)",
+        "classification": "BLOCKED_ENV",
+        "cause": "lenteur plan_woche_lesen -- signale a la coordination comme urgence Bestatigung bloquee"
+      },
+      {
+        "quand_UTC": "15:17:50",
+        "action": "cartographie G, 6e verification (apres le signal 'staging retabli 18h')",
+        "symptome": "identique (laedt:true), AUCUNE amelioration malgre le signal",
+        "classification": "BLOCKED_ENV",
+        "cause": "lenteur plan_woche_lesen, confirme explicitement par la coordination (remede = migration 20261022130000, pas encore posee a ce moment)"
+      },
+      {
+        "quand_UTC": "~15:22",
+        "action": "test d'hypothese : connexion a froid (etat Playwright deplace, reversible) sur p-rolle-master",
+        "symptome": "connexion elle-meme refusee : 'Dein Konto ist in Ordnung — nur die Verbindung fehlt', formulaire cite 'trop d'essais' parmi les causes possibles",
+        "classification": "BLOCKED_ENV",
+        "cause": "limiteur de connexions, confirme explicitement par la coordination (consigne d'arret de toute connexion en reponse)"
+      },
+      {
+        "quand_UTC": "19h45 (consigne recue)",
+        "action": "aucune tentative depuis -- consigne respectee : staging 503 sur /rest/v1/profiles et app_state",
+        "symptome": "n/a, pas de geste joue",
+        "classification": "BLOCKED_ENV (annonce par la coordination elle-meme, pas mesure par moi)",
+        "cause": "pose du client CPU corrige + migrations en cours ce soir"
+      }
     ],
     "conclusion": "ZERO candidat d'ecart reel dans cette liste -- chaque echec navigateur se classe BLOCKED_ENV avec une cause environnementale nommee et, pour la plupart, deja confirmee independamment par la coordination et/ou une autre ligne (S1-bureau, S1-ma). La seule entree qui n'est PAS environnementale (dokumentRegel, refus de permission) n'est pas non plus un ecart produit : c'est un refus du harnais d'automatisation lui-meme, categorie distincte, deja traite separement (dokumentRegel_S028_TOUJOURS_BLOQUE)."
   },
@@ -144,5 +207,76 @@
     "champs_GeduldigesFeld_et_StabilesFeld": "Un fuellen() simple (.fill()+.blur()) peut laisser un champ GeduldigesFeld (kasten-uhrzeit, kasten-pnr, kasten-adresse, k2-kunde-feld) vide sans erreur. StabilesFeld (.k2-name) adopte la valeur EXTERNE au blur si elle ne correspond pas encore a notre derniere emission -- un .fill()+.blur() immediat peut perdre la frappe. Fix utilise avec succes sur D/E/F/G : .pressSequentially(valeur, {delay:35}) + waitForTimeout(500) avant .blur().",
     "octobre_2026_clos": "DECOUVERTE MAJEURE confirmee : octobre 2026 est un mois CLOTURE sur ce staging partage (monatSperrt, toast reel 'Oktober 2026 — Monat abgeschlossen'), probablement un reste d'une campagne anterieure. CE N'EST PAS UN DEFAUT JOSAN. Toute planification se fait desormais sur KW45 (02-06.11.2026), calendrier fige par la fixture (decision 22.10 07h30).",
     "connexion_einsatzleiter_et_master": "Fiable sur l'ensemble des passes (plusieurs dizaines de connexions reussies cumulees). Le constat kein_netz (BLANC-S1bis-002) ne s'est jamais reproduit."
+  },
+  "CRENEAU_02h45_UTC_23_10_istzeiten_octobre_bloque_sans_invention": {
+    "tache": "saisir Istzeiten octobre des 5 sujets du jeu + jour exceptionnel Alice Muster 08:00-18:30",
+    "droit_verifie": "roles.js SCHREIB_BEREICHE.zeitbefund.standard inclut einsatzleiter/master -> droit OK, pas de refus a mesurer",
+    "ecran_entree_reel": "/durchfuehrung > onglet Zeiterfassung (Zeiterfassung.jsx), PAS viewAs (toujours lecture seule sous viewAs)",
+    "build_servi": "index-6_SYAMZ3.js",
+    "exploration_lecture_seule": {
+      "KW37": {
+        "dates": "07.09-13.09.26",
+        "n_lignes_total": 0,
+        "sujets_du_jeu": 0
+      },
+      "KW38": {
+        "dates": "14.09-20.09.26",
+        "n_lignes_total": 0,
+        "sujets_du_jeu": 0
+      },
+      "KW39": {
+        "dates": "21.09-27.09.26",
+        "n_lignes_total": 60,
+        "sujets_du_jeu": 0
+      },
+      "KW40": {
+        "dates": "28.09-04.10.26",
+        "n_lignes_total": 98,
+        "sujets_du_jeu": 0
+      },
+      "KW41": {
+        "dates": "05.10-11.10.26",
+        "n_lignes_total": 50,
+        "sujets_du_jeu": 0
+      },
+      "KW42": {
+        "dates": "12.10-18.10.26",
+        "n_lignes_total": 32,
+        "sujets_du_jeu": 0
+      },
+      "KW43": {
+        "dates": "19.10-25.10.26",
+        "n_lignes_total": 27,
+        "sujets_du_jeu": 0
+      },
+      "KW44": {
+        "statut": "option absente du selecteur (n_existe pas)"
+      },
+      "KW45": {
+        "dates": "02.11-08.11.26",
+        "n_lignes_total": 0,
+        "sujets_du_jeu": 0
+      },
+      "KW46": {
+        "dates": "09.11-15.11.26",
+        "n_lignes_total": 2,
+        "sujets_du_jeu": 0
+      }
+    },
+    "verification_code": "zeilenAus() (zeitbefund/zeiterfassung.js l.185-236) construit une ligne par enregistrement zeitbefund existant ; ze-filter-person vient de la meme liste alleZeilen -> pas un artefact de filtre par defaut",
+    "conclusion": "aucun des 5 sujets du jeu n a jamais ete nomme avec succes sur une Schicht (octobre ou ailleurs) -> aucun zeitbefund -> aucune ligne Zeiterfassung a saisir",
+    "meme_cause_racine": "dokumentRegel/S028, BLANC-S028-chap3-lien-001 / BLANC-S1-chap3-005, NamensWahl.jsx l.153-169",
+    "state_ist_avant": "inexistant (aucun zb pour les 5 noms, aucune semaine)",
+    "state_ist_apres": "inchange, aucune ecriture tentee (rien a cliquer)",
+    "journees_saisies": 0,
+    "invention": "aucune (loi du 15.10 respectee)",
+    "nouvel_ecart": false,
+    "raison_pas_nouvel_ecart": "meme cause deja tracee sous BLANC-S028-chap3-lien-001 ; se resout quand S028 rejoue avec succes",
+    "preuves": [
+      "evidence/ISTZEITEN-EXPLORATION/exploration-2026-10-23T02-37-43-143Z.json",
+      "evidence/ISTZEITEN-EXPLORATION/exploration-2026-10-23T02-42-26-368Z.json"
+    ],
+    "capture": "ze-filtre-cadre.png (cadree 600x300, jamais plein ecran liste de personnes)",
+    "rendu": "S1-planung : creneau rendu -- 0 journee saisie, BLOQUE_SANS_INVENTION"
   }
 }

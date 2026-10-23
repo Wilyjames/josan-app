@@ -1447,3 +1447,87 @@ lien-001` (BLANCS.jsonl, S1-planung 22.10 13h25, source racine
 rouvrir un deuxieme ferait doublon. RES-MUET se ferme donc exactement quand
 BLANC-S028-chap3-lien-001 se ferme (S028 rejoue avec succes). Rien de plus
 a router de mon cote.
+
+## 23.10, 02h45 UTC — S1-planung : Istzeiten octobre — BLOQUE_SANS_INVENTION, créneau rendu
+
+**Tâche reçue** : saisir les Istzeiten d'octobre des 5 sujets du jeu
+(Alice/Benoit/Cem/Daria Muster, Elena Beispiel), une entrée `{st:"ok",
+von, bis}` par Schicht au plan, + un jour exceptionnel 08:00-18:30 pour
+Alice Muster (M01). Spec lue : `origin/sim5/feature-istzeiten-zentral`
+492c6d7f6, `fix/FEATURE-ISTZEITEN-TRAIN-2.md`.
+
+**0) Droit vérifié avant connexion** (`src/lib/roles.js`,
+`SCHREIB_BEREICHE.zeitbefund.standard`) : `["master", "chefin",
+"einsatzleiter", "teamleiter", "lohn", "lnb"]` — mes deux comptes
+(p-rolle-einsatzleiter, p-rolle-master) ONT le droit. Pas de refus de
+droit à mesurer ; le chemin d'écran retenu est `/durchfuehrung` → onglet
+"Zeiterfassung" (`Zeiterfassung.jsx`), PAS le détour "viewAs" d'un MA
+(`maAnsichtSchreibrecht(viewAs)` renvoie toujours `darfSchreiben:false`
+sous viewAs, quel que soit le rôle — lu dans le code avant toute
+connexion, donc pas de tentative perdue sur ce chemin-là).
+
+**1) Exploration en lecture seule (connexion p-rolle-einsatzleiter,
+build_servi `index-6_SYAMZ3.js`)** : `/durchfuehrung` → onglet
+Zeiterfassung, puis chaque semaine disponible au sélecteur `.wp`,
+comptage des `[data-anker="ze-zeile"]` et recherche des 5 noms permis
+dans `.ze-person .ze-name` :
+
+| KW | dates | n_lignes_total | sujets du jeu trouvés |
+|---|---|---|---|
+| 37 | 07.09-13.09.26 | 0 | 0 |
+| 38 | 14.09-20.09.26 | 0 | 0 |
+| 39 | 21.09-27.09.26 | 60 | 0 |
+| 40 | 28.09-04.10.26 | 98 | 0 |
+| 41 | 05.10-11.10.26 | 50 | 0 |
+| 42 | 12.10-18.10.26 | 32 | 0 |
+| 43 | 19.10-25.10.26 | 27 | 0 |
+| 44 | — | — | **option absente du sélecteur** (liste réelle : KW 37,38,39,40,41,42,43,45,46,48,49 — KW44 n'existe pas) |
+| 45 | 02.11-08.11.26 | 0 | 0 |
+| 46 | 09.11-15.11.26 | 2 | 0 |
+
+**Aucune ligne, dans AUCUNE semaine disponible (octobre ou non), ne porte
+le nom d'un des 5 sujets du jeu.** Vérifié aussi côté code (pas
+seulement l'écran) : `zeilenAus()` (`src/modules/zeitbefund/
+zeiterfassung.js` l.185-236, branche feature) construit une ligne par
+enregistrement `zeitbefund` existant (`zb.id`, `zb.person.name`,
+`zb.ort.weekTag/bi/d`) — ces enregistrements sont créés quand une
+personne est nommée avec succès sur une Schicht/Kasten. Le filtre
+Personne (`ze-filter-person`, `werte.personen`) vient de la MÊME liste
+`alleZeilen` — donc pas un artefact de filtre par défaut (filtre `wahl`
+initialisé à `{baustelle:"", person:"", kanal:""}`, "Alle" partout).
+
+**Conclusion : aucun des 5 sujets du jeu n'a jamais été nommé avec succès
+sur une Schicht, en octobre ou ailleurs, sur ce staging** — donc aucun
+`zeitbefund` n'existe pour eux, donc aucune ligne Zeiterfassung à saisir.
+C'est la MÊME cause racine que le reste de la campagne
+(dokumentRegel/S028, `BLANC-S028-chap3-lien-001` / `BLANC-S1-chap3-005`,
+NamensWahl.jsx l.153-169) — pas un nouveau verrou, mais sa conséquence
+en aval : sans Schicht nommée, pas d'Istzeit à saisir, point final. Je
+n'invente aucune valeur (loi du 15.10) : **0 journée saisie pour les 5
+sujets**, ni pour la règle générale, ni pour le jour exceptionnel Alice
+Muster 08:00-18:30 (qui suppose elle-même "un jour où elle a une Schicht
+au plan" — ce jour n'existe pas encore).
+
+**`state:ist` avant/après** : avant = inexistant (aucun `zb.ist` car
+aucun `zb` du tout pour les 5 noms, dans aucune semaine) ; après =
+inchangé, aucune écriture tentée (rien à cliquer : aucune ligne
+`ze-ist-von`/`ze-ist-bis`/`ze-ist-speichern` n'existe pour ces 5
+personnes sur aucune semaine). Capture : `ze-filtre-cadre.png`, cadrée
+600×300 sur la zone de filtre seule — jamais la liste des personnes en
+plein écran.
+
+Preuves : `evidence/ISTZEITEN-EXPLORATION/exploration-2026-10-23T02-37-
+43-143Z.json` (KW40-44) et `exploration-2026-10-23T02-42-26-368Z.json`
+(KW37-39, 45-46).
+
+**Pas un nouvel écart à router** : même cause déjà tracée sous
+`BLANC-S028-chap3-lien-001`. Se résout exactement quand S028 rejoue avec
+succès (les 5 sujets deviennent nommables sur une Schicht) — Istzeiten
+pourra alors être rejoué au prochain créneau sur les jours qui
+apparaîtront.
+
+Déconnexion écrite (p-rolle-einsatzleiter, fin ~02h42 UTC).
+
+**S1-planung : créneau rendu — 0 journée saisie, BLOQUE_SANS_INVENTION
+(même cause que S028), preuves poussées. Lohn : rien à mesurer en A17
+sur mes saisies, puisqu'aucune saisie n'a eu lieu.**
