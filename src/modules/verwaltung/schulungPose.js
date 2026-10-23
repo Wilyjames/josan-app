@@ -26,9 +26,9 @@
 //     refuse (ereignisse.js : « figerait la langue de celui qui a POSÉ ») :
 //     c'est la langue de l'UNIQUE lecteur, connue à l'émission. La cloche
 //     reste juste — `tt()` d'un texte déjà dans la langue le rend tel quel.
-//     Une Gruppenschulung (`ma:*`) n'a pas UN lecteur : son titre reste la
-//     clé allemande, traduite chez chacun par la cloche. Le push de groupe
-//     reste allemand ; c'est dit, pas caché.
+//     Une Gruppenschulung (`ma:*`) n'a pas UN lecteur : `avisInSeinerSprache`
+//     la rend telle quelle. T6-G (bas du fichier) l'éclate à l'émission en
+//     avis nominatifs quand un titre s'y dit autrement : chacun sa langue.
 //
 //  ② LE CONFLIT N'ÉTAIT PAS NOMMÉ À CELUI QUI POSE. Poser une Schulung sur un
 //     jour où l'homme est DÉJÀ planifié réussissait sans un mot côté
@@ -43,6 +43,7 @@ import { clean, gleicherName } from "../../lib/format.js";
 import { sGet } from "../../lib/storage.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 import { tt, ttFor, uebersetzungenLaden } from "../../i18n.js";
+import { notificationsRepository } from "../notifications/repository.js"; // T6-G : l'émission éclatée de la Gruppenschulung (bas du fichier)
 
 /** Les phrases de l'écran — en allemand, `tt()` au rendu, cinq langues dans
  *  i18n.auto.js. Écrites en LITTÉRAL dans `schulungKonfliktSatz` aussi, pour
@@ -50,6 +51,7 @@ import { tt, ttFor, uebersetzungenLaden } from "../../i18n.js";
 export const KONFLIKT_TEXT = Object.freeze({
   kopf: "Am Schulungstag schon eingeplant",
   rat: "Schicht umplanen oder Schulung verschieben",
+  unbekannt: "Plan nicht lesbar — ob am Schulungstag schon Schichten stehen, ist nicht geprüft", // T6-P : le retour d'une porte dont le plan n'a pas pu être lu
 });
 
 const isoAus = (x) => {
@@ -160,4 +162,121 @@ export async function avisInSeinerSprache(n, sd = null) {
   try { await uebersetzungenLaden(L); } catch { return n; }
   const titel = ttFor(L, n.titel);
   return titel && titel !== n.titel ? { ...n, titel } : n;
+}
+
+// ============================================================
+//  23.10.2026 · SIM5 · T6-P — LE RETOUR DU PAPIERKORB DIT CE QUE LA POSE DIT.
+//
+//  `schulungWiederherstellen` re-pose la période et rend ses `konflikte`
+//  (repository.js:1969) ; l'écran du Papierkorb (VerwaltungBereich.jsx:1721)
+//  ne lisait que l'avis et JETAIT le reste. Ramener une formation sur un jour
+//  où l'homme est déjà posé se faisait donc sans un mot.
+//
+//  · MÊME PHRASE qu'à la pose : `schulungKonfliktSatz`, pas une seconde
+//    rédaction (une seule question, posée une fois — n°275).
+//  · `warn`, jamais `err` : la Schulung EST revenue, la Schicht reste posée,
+//    la personne tranche. Rien n'est bloqué, rien n'est perdu.
+//  · `null` (plan illisible) n'est PAS « aucun conflit » : le contrôle n'a pas
+//    eu lieu, et l'écran le DIT — un contrôle tu serait un refus sans motif.
+//    `[]` et un retour absent n'ont rien à dire.
+//  · Le composant `RueckwegKnopf` n'est pas touché : c'est l'appelant qui
+//    parle, ses toasts s'empilent avec celui du composant (legacy/App.jsx:1210).
+// ============================================================
+
+/** La phrase d'un retour de porte : les conflits nommés, ou l'aveu que le
+ *  plan n'a pas pu être lu. `""` quand il n'y a rien à dire. La phrase de
+ *  l'inconnu est écrite en LITTÉRAL pour que le moissonneur la voie. */
+export function schulungKonfliktHinweis(r, t = tt) {
+  if (!r || typeof r !== "object") return "";
+  if (r.konflikte === null) return t("Plan nicht lesbar — ob am Schulungstag schon Schichten stehen, ist nicht geprüft");
+  return schulungKonfliktSatz(r.konflikte, t);
+}
+
+/** Ce que l'écran fait du retour : un toast `warn` quand il y a quelque chose
+ *  à dire, rien sinon. Sans `toast`, rien ne tombe. */
+export function schulungKonfliktMelden(r, toast, t = tt) {
+  const satz = schulungKonfliktHinweis(r, t);
+  if (satz && typeof toast === "function") toast("⚠ " + satz, "warn");
+  return satz;
+}
+
+// ============================================================
+//  23.10.2026 · T6-G — LA GRUPPENSCHULUNG : CHACUN LIT LE PUSH DANS SA LANGUE.
+//
+//  LE RESTE DU ① CI-DESSUS. Une Gruppenschulung part à `ma:*` ; son titre
+//  restait la clé allemande, faute d'UN lecteur. MESURÉ avant d'écrire :
+//   · le serveur éclate DÉJÀ `ma:*` en une ligne PAR destinataire
+//     (`glocke_empfaenger`, migration 20261010110000 ; `notify`), et le push
+//     (`push-dispatch`) lit le `titel` de CHAQUE ligne — le même pour tous.
+//     Aucune porte client ne donne à une ligne de diffusion un titre par
+//     lecteur, et toucher le serveur est hors de ce lot ;
+//   · la cloche in-app de `ma:*` est UNE entrée au magasin (`passtZuWho`),
+//     lue par chacun.
+//  L'avis de groupe est donc ÉCLATÉ À L'ÉMISSION en avis NOMINATIFS
+//  (`ma:<id>`, un par fiche des Stammdaten), et chacun reçoit son titre par
+//  `avisInSeinerSprache` — la seule forme où la doctrine d'ereignisse.js
+//  permet de dire le titre plat dans une langue : celle du lecteur UNIQUE.
+//  Le corps (`textTeile`, « alle » compris) et le texte plat ne bougent pas.
+//
+//  POURQUOI CE N'EST PAS UNE AVALANCHE. Côté serveur, une ligne par homme
+//  avant comme après. Côté cloche, chaque homme lit UNE entrée, avant comme
+//  après (banc t6g-…, cas ①④). Seul le magasin `state:notifv2` porte N
+//  entrées au lieu d'une pour un avis éclaté.
+//
+//  ET LA DOCTRINE DU n°425 RESTE LA RÈGLE (S23, ereignisse.js : « une seule
+//  cloche écrite, et jamais une boucle sur les Stammdaten »). On n'éclate QUE
+//  si l'éclatement change un écran verrouillé — au moins un titre qui se dit
+//  autrement. Personne hors de l'allemand, une clé sans traduction, des
+//  fiches illisibles ou vides : l'avis part tel quel, à `ma:*`, et personne
+//  ne le perd faute de liste.
+//
+//  L'IDEMPOTENCE : `<préfixe><sid>:<maId>`, déterministe — la garde de
+//  `sende` et le `on conflict (empfaenger_id, quelle_id)` du serveur
+//  tiennent pour chaque homme. ET LE PASSAGE D'UNE FORME À L'AUTRE (un avis
+//  `ma:*` déjà posé, une Schulung qui passe du groupe à un nom ou l'inverse)
+//  ne laisse pas deux cloches pour un fait : après l'émission, les sœurs de
+//  la MÊME Schulung et de la MÊME famille qui ne font plus partie du lot
+//  sont retirées (`schwesternRaeumen`) — best-effort, comme `melde` : un
+//  ménage raté ne fait pas échouer l'inscription, et rien n'est retiré si
+//  l'émission a échoué. L'ENVOI reste `melde`, visible dans la porte.
+// ============================================================
+/** L'id de base d'un avis de Schulung (`schulung-angekuendigt:<sid>`) ; les
+ *  avis éclatés y ajoutent `:<maId>`. */
+const schwesterVon = (basis) => (id) => {
+  const s = String(id || "");
+  return s === basis || s.startsWith(basis + ":");
+};
+
+/** PUR (au chargement des langues près). L'avis tel qu'il partira : UN avis
+ *  (nominatif dans sa langue, ou de groupe tel quel), ou un avis PAR homme
+ *  quand au moins un titre se dit autrement que la clé. Rend une liste. */
+export async function avisFuerJeden(n, sd = null) {
+  if (!n) return [];
+  if (n.an !== "ma:*") return [await avisInSeinerSprache(n, sd)];
+  const ids = [...new Set((sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : [])
+    .map((m) => clean(m && m.id)).filter(Boolean))];
+  if (!ids.length) return [n];
+  const lot = [];
+  for (const maId of ids) lot.push(await avisInSeinerSprache({ ...n, id: `${n.id}:${maId}`, an: "ma:" + maId }, sd));
+  return lot.some((x) => x.titel !== n.titel) ? lot : [n];
+}
+
+/** LE MÉNAGE, APRÈS L'ÉMISSION. L'envoi lui-même reste `melde`, dans la porte
+ *  (repository.js) : c'est le geste que la maison — et son Gate Sweep —
+ *  reconnaissent. Ici seulement, les sœurs de la MÊME Schulung et de la MÊME
+ *  famille (id = la base, ou `base:<maId>`) qui ne font plus partie du lot
+ *  sont retirées : un ancien `ma:*`, l'avis d'un homme qui n'est plus nommé,
+ *  l'avis nominatif devenu de groupe. Rien n'est retiré si l'avis n'est pas
+ *  parti (`avis.ok` faux ou `null`). Best-effort, comme `melde` : un ménage
+ *  raté ne fait jamais échouer l'action métier. */
+export async function schwesternRaeumen(basis, lot, avis) {
+  if (!basis || !basis.id || !(avis && avis.ok)) return 0;
+  try {
+    const soll = new Set((lot || []).map((x) => String(x && x.id)));
+    const istSchwester = schwesterVon(String(basis.id));
+    const weg = ((await notificationsRepository.meldungenVomTyp([basis.typ])) || [])
+      .map((x) => x && x.id).filter((id) => istSchwester(id) && !soll.has(String(id)));
+    if (weg.length) await notificationsRepository.zurueckziehenAlle(weg);
+    return weg.length;
+  } catch (e) { console.warn("[verwaltung] Schulung-Avis aufräumen", e); return 0; }
 }

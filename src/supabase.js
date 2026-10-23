@@ -1,7 +1,7 @@
 // Client Supabase + "mode Team" + temps réel.
 // L'app stocke ses données dans app_state (clé -> valeur), centralisé et partagé.
 import { createClient } from "@supabase/supabase-js";
-import { umgebungVonHost } from "./lib/umgebung.js";
+import { umgebungVonHost } from "./lib/umgebung.js"; import { nullZeilenIstRefus, nurLesenRefus } from "./lib/nullZeilenRefus.js"; // T6-S (23.10) : module-feuille, sans import
 // n°342 — le statut du canal temps réel, lu au lieu d'être jeté. Module-feuille
 // sans aucun import : rien à craindre de l'ordre d'évaluation des chunks (n°98).
 import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "./lib/kanalstatus.js";
@@ -277,7 +277,7 @@ const SUPABASE_SPEICHER = {
 
   /** Écrit la clé. `erwartung` = { da, v } tel que lu ; absent ou version
    *  inconnue → écriture inconditionnelle (comportement d'avant).
-   *  Lève { kollision: true } quand quelqu'un a écrit entre-temps. */
+   *  Lève { kollision: true } quand quelqu'un a écrit entre-temps ; un refus de droit (42501) quand la RLS a filtré la ligne (T6-S, lib/nullZeilenRefus.js). */
   async set(key, value, erwartung) {
     // ----------------------------------------------------------
     //  05.09.2026 · S97 — LA COLLISION SAVAIT DIRE « NON », PAS DIRE
@@ -313,7 +313,7 @@ const SUPABASE_SPEICHER = {
     const kollisionsFehler = async (k) => {
       const f = new Error("Kollision: " + k);
       f.kollision = true;
-      const stand = await serverStand(k);
+      const stand = await serverStand(k); if (nullZeilenIstRefus(stand, kannCas && erwartung)) return nurLesenRefus(k);   // T6-S (23.10, décision de Wilfrid) : zéro ligne touchée ET la version relue = l'attendue → personne n'a écrit, la RLS a filtré la ligne : un REFUS, pas une collision. Version autre (a) ou ligne illisible (c) : collision, comme avant. Voir lib/nullZeilenRefus.js.
       if (stand) f.serverStand = stand;
       return f;
     };

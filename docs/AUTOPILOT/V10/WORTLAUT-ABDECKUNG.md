@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-23 13:09.
+Compile le 2026-10-23 21:11.
 
 ## Le compte
 
@@ -358,7 +358,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 187 | LE PARALLÉLISME DE LA MESURE : SIX WORKERS, TOUJOURS. | code | METHODE-v10 | 1 | — |
 | 188 | UN DOSSIER TROP GROS SE DECOUPE, PAR LA MAIN QUI LE TIENT. | code | METHODE-v10 | 1 | — |
 | 189 | LA DOCUMENTATION D'UNE ABTEILUNG. | code | — | 6 | — |
-| 190 | LE PRÜFUNGSSCHEIN FERME PAR FONCTION. Cet ordre renverse la moitié | code | — | 2 | — |
+| 190 | LE PRÜFUNGSSCHEIN FERME PAR FONCTION. Cet ordre renverse la moitié | code | — | 3 | — |
 | 191 | LA DOCUMENTATION SE LIT À L'ÉCRAN AVANT DE PARTIR. Wilfrid, le | code | — | 7 | — |
 | 192 | DANS MITTEILUNGEN, LES CHATS ARCHIVÉS VONT TOUT EN BAS. Wilfrid, le | code | — | 1 | — |
 | 193 | LA DOCUMENTATION SE LIT SUR UNE FEUILLE ET DIT TOUT. Wilfrid, le | code | — | 1 | — |
@@ -541,7 +541,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 374 | LE WOCHENPLAN SE RESTRUCTURE : UNE BAUSTELLE PAR LIGNE, ALIGNÉE SUR | code | FENSTER-Wochenplan (Konzeptarbeit, Umsetzung in eigenen Klauseln) | 35 | — |
 | 375 | LES SIX RÉPONSES AU CONCEPT DU WOCHENPLAN EN LIGNES : TOUTES LES | code | FENSTER-Wochenplan (Konzeptarbeit, Umsetzung in eigenen Klauseln) | 6 | — |
 | 376 | LE NOM DE « ABGERECHNET ALS » FAIT TOUT : LA COULEUR DE LA | code | — | 14 | — |
-| 377 | LES KW 41 ET 42 (SEMAINES DU 05.10 ET DU 12.10.2026) SE PLANIFIENT | code | — | 9 | — |
+| 377 | LES KW 41 ET 42 (SEMAINES DU 05.10 ET DU 12.10.2026) SE PLANIFIENT | code | — | 10 | — |
 | 378 | LE REMPLAÇANT S'ÉCRIT EN « ABGERECHNET ALS », « GEMELDET ALS » GARDE | code | — | 11 | — |
 | 380 | LE JOSAN-ASSISTENT ET LE CONCEPT SMART PASSENT DANS UNE NOUVELLE | code | FENSTER-Assistent (Konzept SMART V2) | 2 | — |
 | 381 | LE CONCEPT SMART ET ASSISTANT PREND TOUTES LES FONCTIONS ; ON DOIT | code | FENSTER-Assistent (Konzept SMART V2) | 3 | — |

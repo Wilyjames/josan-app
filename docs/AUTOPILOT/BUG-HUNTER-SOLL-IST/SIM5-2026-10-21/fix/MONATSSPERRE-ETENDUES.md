@@ -861,3 +861,166 @@ propriétaire de la cascade (remonter le refus, ou une cloche).
 * **Voisins** (un fichier à la fois) : les bancs de la cascade du retrait qui
   touchent la maison, plus ceux des portes ⑭⑮ — **34 fichiers / 537 clauses / 0
   rouge**.
+
+---
+
+# PORTE ⑮ ÉTENDUE AU REPLI — `unterkunft.loeschen`, séjour ou pas (T6-U)
+
+**23.10.2026, campagne SIM5 lot T6-U, volet A.** DÉCISION DE WILFRID (« décide
+selon ton vorschlag », tranchée par la coordination) sur ce que la porte ⑮
+avait nommé sans l'élargir : on interdit aussi. L'esprit de la porte est « le
+Soll d'un mois clos ne bouge pas en silence » ; si la suppression change ce
+qu'un mois clos **relirait** (le repli `kostenMonat`), elle demande ses mois,
+séjour ou pas. `numstat 1 1` sur `repository.js` (**2271 → 2271**) : la
+**l.184** seule, derrière le `throw` du motif comme avant.
+
+## Ce qu'un mois clos relit d'une maison — mesuré aux lecteurs
+
+* **L'autorité** : `sollKostenMonat` (logic.js l.1333) — le contrat actif,
+  sinon le repli dans la vie de la maison.
+* **Les mois lus** : `zahlungsStand` (logic.js l.899-900) et la Statistik
+  (`kostenAusUnterkunft`, sammler.js l.536-553) ne lisent que les **mois de vie**
+  (`monateVon`) et les **mois d'une échéance** de la maison. Une maison **sans
+  vie** (ni début, ni séjour, ni paiement) a un `sollKostenMonat` de 900 € en
+  août — et aucun lecteur ne lit août pour elle. Refuser sa suppression, ce
+  serait refuser d'effacer une fiche jamais habitée pour un Soll que personne
+  ne relit : le calcul emprunte le périmètre des lecteurs (clause ⑪, sonde B).
+* **La maison partie** : la Statistik la relit par un **mandataire** qui ne porte
+  que l'id (sammler.js l.588) — ses contrats restent (n°125 (c)), son repli s'en
+  va. Le calcul compare la fiche à ce mandataire, par `kostenPatchMonate` de la
+  porte ⑭ : un mois qu'un contrat couvre ne bouge pas et n'est pas demandé
+  (clause ⑩, sonde C).
+
+Le calcul (`loeschenSollMonate`, monatsTore.js, ajouté en fin de fichier ;
+`loeschenMonate` l'unit aux étendues des séjours) ne lit aucun magasin. La porte
+lui passe les mois connus du Monatsabschluss (illisible = aucun, comme ⑭), les
+contrats et les échéances. Refus dans `monatSperrePruefen` seul, **aucun libellé
+neuf** (« Monat … ist geschlossen — Unterkunft löschen nicht mehr möglich »).
+
+## La clause ⑥ réécrite — un changement de prémisse ordonné
+
+L'ancienne ⑥ (« une maison sans séjour — elle part ») mesurait le comportement
+d'avant. Elle est réécrite **avec sa source** (la décision du 23.10, citée dans
+l'en-tête du banc) : une maison **sans séjour mais vivante** en août est refusée.
+La maison de l'ancienne ⑥ était **sans vie** : elle part toujours, c'est la
+nouvelle ⑪. L'ancienne ⑤ (séjour mai-juin) faisait vivre la maison dès mai —
+août relisait son repli, la décision la refuse ; pour garder ce qu'elle mesurait
+(l'étendue du séjour), un contrat couvre maintenant l'année.
+
+* **Rouge d'abord** : 3 rouges / 10 verts (⑥ ⑨ ⑫) ; la mesure ⑧ (la Statistik
+  chiffre août 900 €, puis 0 la maison partie) est verte avant : c'est la
+  prémisse. **Vert après** : **13/13**.
+* **Cinq sondes** (assertion d'applicabilité comprise, `porte15-repli/sonde.txt`) :
+  **A** (le repli retiré) → ⑥⑨⑫ ; **B** (sans le périmètre des lecteurs) →
+  **⑪ seule** ; **C** (après = Soll 0, pas le mandataire) → **⑤⑩** ; **D** (sans
+  les mois d'échéance) → **⑫ seule** ; **E** (le garde du motif retiré) → **⑦
+  seule**.
+* **Gate Sweep** : les onze verdicts inchangés, `CLOSED MONTH gruen 184`,
+  `MISSING REASON gruen 184`.
+* **Voisins** (un fichier à la fois, `porte15-repli/voisins.txt`) : tout
+  `src/modules/unterkunft` — **102 fichiers / 1 266 clauses** — et les 30 bancs
+  hors module qui nomment la maison — **132 fichiers / 1 841 clauses / 0 rouge**.
+* **Nommé, non touché** : la l.134 (porte ⑭) porte un `no-useless-assignment`
+  d'eslint (`let bekannt = {}` réassigné dans le `try`) — présent à la base
+  `f3741ec53`, ligne citée par le Gate Sweep ; la l.184 ne le reproduit pas.
+
+---
+
+# CASCADE ⑯ — LE REFUS SE PROPAGE (T6-U)
+
+**23.10.2026, campagne SIM5 lot T6-U, volet B.** DÉCISION DE WILFRID (« décide
+selon ton vorschlag », tranchée par la coordination) sur ce que la porte ⑯
+avait nommé sans le toucher : le retrait d'un Mitarbeiter dont un séjour touche
+un mois clos est **refusé avec son motif** (le mois nommé), comme les portes
+⑬⑭⑮ — « tout ou rien », « un refus exige son motif ».
+
+## La mesure du chemin, d'abord
+
+* **Un seul appelant** : l'écran des Stammdaten, `del` (`src/legacy/App.jsx`
+  l.18618). `VerwaltungBereich.jsx` n'appelle pas la cascade (0 occurrence) :
+  il n'est pas touché.
+* **L'ordre de `del`** : l'homme est retiré d'abord (`mitarbeiterSchreiben`,
+  l.18687), puis le plan est vidé, le Verlauf écrit, et la cascade part **sans
+  être attendue** (l.18756, `.catch → console.warn`). Un refus n'atteignait
+  donc jamais l'écran, quoi que fasse la cascade.
+* **L'ordre de la cascade** (`verwaltung/repository.js` l.1089) : la branche
+  Unterkunft (l.1216-1223) vient **après** les Dokumente, les Nachweise, les
+  Freigaben, les Anträge, le Fuhrpark et la Fahrgemeinschaft. Y laisser
+  remonter le refus aurait laissé tout cela écrit : la moitié d'un retrait.
+* **Quel mois clos la cascade touche** : elle ne passe aucun Stichtag, le
+  séjour se ferme **aujourd'hui** (unterkunft/repository.js l.831). La sortie
+  n'emporte que les nuits d'aujourd'hui à maintenant : c'est le **mois courant
+  clos** qui refuse (la maison le permet, abschluss/repository.js l.86) ; un
+  mois passé clos garde ses nuits et ne refuse rien (clause ⑤). Le rouge
+  d'abord le montre : `console.warn("[verwaltung] Unterkunft …", Monat 2026-10
+  ist geschlossen …)` — le refus avalé : les documents archivés, le séjour
+  resté ouvert, et rien à l'écran.
+* **Le chemin des autres refus jusqu'à l'écran** : `catch (e) { toast(e.message,
+  "err") }` (UnterkunftHaeuser l.552-554, l.697-699) ; dans `del`, le `try` du
+  retrait a le même : `catch(e){toast(tt(schreibFehlerText(e)),"err");return;}`
+  — `schreibFehlerText` rend le message d'origine hors collision.
+
+## Ce qui est en place — quatre lignes remplacées 1:1, aucune insérée
+
+* **unterkunft/repository.js l.838** (2271 → 2271) : la porte ⑯ sait répondre
+  **sans écrire** — `{ nurPruefen: true }` en 4e argument, lu par `arguments`
+  (la signature l.828 est citée, l'idiome de la l.66) ; même calcul, même
+  verrou, même mot (« Auszug »).
+* **verwaltung/repository.js l.1098** (3900 → 3900) : sur la ligne du motif,
+  derrière lui, la cascade pose cette question **avant toute écriture**. Seul
+  le refus du verrou (`monatGeschlossen`) remonte ; une panne technique reste
+  best-effort comme avant (la branche l.1216-1223, inchangée, fait le geste).
+  `{ nurPruefen }` en 5e argument rend `{ geprueft: true }` sans rien écrire.
+* **verwaltung/repository.js l.3442** : la façade transmet ce 5e argument.
+* **App.jsx l.18686** (22 593 → 22 593) : `del` pose la question **dans le `try`
+  du retrait, avant `mitarbeiterSchreiben`** — le refus passe par le même
+  `catch` que tout refus d'écriture (toast « err », `return`) : ni l'homme, ni
+  le plan, ni le Verlauf, ni la cascade.
+* **Aucun libellé neuf** : le motif est celui du verrou, mot pour mot (« Monat
+  … ist geschlossen — Auszug nicht mehr möglich. Erst den Monatsabschluss
+  öffnen. »).
+
+## Les mesures
+
+* **Rouge d'abord** : 5 rouges / 4 verts (① ② ③ ④ ⑧), le `console.warn` du refus
+  avalé dans la trace (`cascade16/rouge.txt`). **Vert après** : **9/9**.
+* **Un écart du banc, mesuré et dit** : la clause ② compare le magasin entier ;
+  la clôture du mois archive la Dokumentation **en différé**, et cette ligne
+  (`dokumentation_monat_archiviert`) tombait pendant la cascade sans rien lui
+  devoir. Le banc l'attend après la clôture ; il n'exclut rien du magasin.
+* **Cinq sondes** (assertion d'applicabilité comprise, `cascade16/sonde.txt`) :
+  **A** (la question retirée) → ①②③ ; **B** (la question avalée comme une
+  panne) → ①②③ ; **C** (la porte ignore `nurPruefen`) → ④⑤ ; **D** (la façade
+  perd le 5e argument) → **④ seule** ; **E** (l'écran ne demande plus) → **⑧
+  seule**.
+* **Gate Sweep** : `verwaltungRepository.mitarbeiterEntfernt` et
+  `unterkunftRepository.mitarbeiterEntfernt` — les onze verdicts inchangés, aux
+  mêmes lignes.
+* **eslint** muet sur les fichiers changés (hors la l.134 préexistante, volet A).
+* **Voisins** (un fichier à la fois, `cascade16/voisins.txt`) : les 30 bancs qui
+  nomment `mitarbeiterEntfernt`, les bancs qui relisent `del` dans App.jsx ou
+  `verwaltung/repository.js` par la source, les bancs du Gate Sweep,
+  `i18n.coverage`, et tout `src/modules/unterkunft` (102 fichiers / 1 266
+  clauses) — **195 fichiers / 2 869 clauses / 0 rouge**. Un rouge en cours de
+  passe, mesuré et dit : `lauf4/befunde-01` lit `src/diagnose/gate-sweep.json`,
+  que les bancs du Gate Sweep **régénèrent** quand ils passent avant lui ;
+  l'artefact rendu à son état, il rejoue **12/12**. Ce qu'il dit du registre
+  régénéré tient au **train 5** (porte ⑯ : `mitarbeiterEntfernt` prouvé sur
+  l'appel l.838 et non plus sur la définition l.56 — la clause « L'EMPREINTE »
+  l'attend encore sur la l.56), pas à ce lot : à reprendre au prochain
+  balayage régénéré.
+
+## Ce qui reste, nommé
+
+* **Le `CLOSED MONTH` de la cascade reste `ohne`** au Gate Sweep : l'instrument
+  lit l'idiome du verrou dans le fichier de la porte, et la cascade le
+  **délègue** à la porte ⑯. Le dire vert demanderait de toucher l'instrument :
+  hors de ce lot.
+* **La fenêtre entre la question et le geste** : la branche l.1216-1223 reste
+  best-effort. Un mois clos **entre** la question (l.1098) et elle serait encore
+  avalé — une clôture dans la même milliseconde ; le faire remonter là
+  laisserait les branches déjà écrites. Nommé, non touché.
+* **La question vient après la boîte de confirmation** de `del` : on confirme
+  (« LÖSCHEN »), puis le refus tombe. C'est le chemin des autres refus
+  d'écriture ; une question posée **avant** la boîte demanderait une ligne de
+  plus dans la coque.

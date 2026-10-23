@@ -1,0 +1,16 @@
+[verwaltung] Unterkunft des entfernten Mitarbeiters Error: Monat 2026-10 ist geschlossen — Auszug nicht mehr möglich. Erst den Monatsabschluss öffnen.
+[verwaltung] Unterkunft des entfernten Mitarbeiters Error: Monat 2026-10 ist geschlossen — Auszug nicht mehr möglich. Erst den Monatsabschluss öffnen.
+[verwaltung] Unterkunft des entfernten Mitarbeiters Error: Monat 2026-10 ist geschlossen — Auszug nicht mehr möglich. Erst den Monatsabschluss öffnen.
+[verwaltung] Unterkunft des entfernten Mitarbeiters Error: Monat 2026-10 ist geschlossen — Auszug nicht mehr möglich. Erst den Monatsabschluss öffnen.
+     × ① un séjour ouvert depuis deux mois, le mois COURANT clos : la cascade est REFUSÉE, qui le nomme 3192ms
+     × ② TOUT OU RIEN : rien de la cascade ne s'écrit 352ms
+     × ③ la question SANS écriture refuse de même, mot pour mot 355ms
+     × ④ L'AUTRE BORD : la question sur des mois ouverts rend, et n'écrit rien 4ms
+     × ⑧ L'ÉCRAN : `del` demande la cascade dans le try du retrait, avant mitarbeiterSchreiben 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: le refus était avalé (console.warn) et l'homme partait: expected null to be truthy
+AssertionError: aucun document archivé: expected [ { …(12) } ] to have a length of +0 but got 1
+AssertionError: la question doit dire le refus: expected null to be truthy
+AssertionError: le séjour reste ouvert: expected +0 to be 1 // Object.is equality
+AssertionError: la question est posée dans le try du retrait: expected -1 to be greater than 0
+      Tests  5 failed | 4 passed (9)

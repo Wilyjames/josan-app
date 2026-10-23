@@ -42,7 +42,7 @@ import { normCodes } from "../../lib/funktionsliste.js"; import { hausScheineNac
 // ici : la Verwaltung décide, la cloche formule. (`notificationsRepository`
 // est déjà importé plus bas dans ce même fichier — une seconde déclaration
 // du même nom casse le module entier ; corrigé le 05.09 pendant S22.)
-import { schulungAngekuendigtMitOrt, schulungAbgesagtNotif, schulungZurueckNotif } from "./schulungAvis.js"; import { avisInSeinerSprache, schulungKonflikteLesen, sdLesen } from "./schulungPose.js"; // T5 #8 : le titre dans la langue de l homme, et le conflit nomme a qui pose — fichier NEUF, meme raison. 23.10 : les avis d annulation et de retour, et le lieu — dans un fichier NEUF, ce fichier etant cite 2605 fois par numero de ligne
+import { schulungAngekuendigtMitOrt, schulungAbgesagtNotif, schulungZurueckNotif } from "./schulungAvis.js"; import { avisFuerJeden, schwesternRaeumen, schulungKonflikteLesen, sdLesen } from "./schulungPose.js"; // T5 #8 : le titre dans la langue de l homme, et le conflit nomme a qui pose. T6-G : la Gruppenschulung s eclate en avis nominatifs (chacun sa langue), `melde` les envoie, et le menage retire les soeurs perimees — fichier NEUF, meme raison. 23.10 : les avis d annulation et de retour, et le lieu — dans un fichier NEUF, ce fichier etant cite 2605 fois par numero de ligne
 
 /** Trace best-effort (Bloc 2, mission 48) — jamais bloquante. */
 async function spure(e) {
@@ -53,8 +53,8 @@ async function spure(e) {
 /** Notification best-effort — une cloche muette ne fait JAMAIS échouer
  *  l'action métier (miroir de `melde` chez antraege). */ /** 23.10 — ET ELLE REND LE SORT DE L AVIS. Le try/catch etait JUSTE (un avis muet ne doit jamais faire echouer l inscription) ; ce qui manquait, c est le RETOUR : l emetteur ne pouvait pas savoir si l avis etait parti. Rend `{ ok, grund }`, ou `null` quand il n y avait rien a envoyer. */
 async function melde(n) {
-  if (!n) return null;
-  try { await notificationsRepository.sende(n); return { ok: true, grund: null }; }
+  if (!n || (Array.isArray(n) && !n.length)) return null; // T6-G : un LOT (la Gruppenschulung eclatee) est accepte ; un lot vide, c est rien a envoyer
+  try { if (!Array.isArray(n)) await notificationsRepository.sende(n); else if (n.length === 1) await notificationsRepository.sende(n[0]); else await notificationsRepository.sendeAlle(n); return { ok: true, grund: null }; }
   catch (e) { console.warn("[verwaltung] notification", e); return { ok: false, grund: (e && e.message) || "unbekannt" }; }
 }
 
@@ -1095,7 +1095,7 @@ const kv = {
     // documents archivés, Nachweise, véhicules rendus, lits libérés. Sa cause
     // est un fait de la maison (un départ) et elle s'écrit : l'appelant la
     // nomme, la porte l'exige, et chaque ligne de Verlauf la porte.
-    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    if (!clean(grund)) throw new Error("Grund ist Pflicht"); try { const { unterkunftRepository: uk } = await import("../unterkunft/repository.js"); if (uk && uk.mitarbeiterEntfernt) await uk.mitarbeiterEntfernt(mitarbeiterId, akteur, null, { nurPruefen: true }); } catch (err) { if (err && err.monatGeschlossen) throw err; } if (arguments[4] && arguments[4].nurPruefen) return { geprueft: true }; // T6-U · cascade ⑯ (décision de Wilfrid, 23.10) : un séjour qui touche un mois clos REFUSE le retrait avec son motif, AVANT toute écriture — tout ou rien ; seul le refus du verrou remonte, une panne reste best-effort (l.1216-1223) ; `{ nurPruefen }` (5e argument) : la question de l'écran, rien n'est écrit
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const jetzt = new Date().toISOString();
     const betroffen = (S.maDokumente || []).filter((d) => d.mitarbeiterId === mitarbeiterId && !d.deletedAt);
@@ -1881,7 +1881,7 @@ const kv = {
     // d'origine quand rien du message n'a bougé — passer la fiche à
     // « bezahlt » ne refait donc sonner personne, tandis qu'une période
     // DÉPLACÉE, elle, prévient à nouveau : c'est le même fait, changé.
-    const sdPose = await sdLesen(); const avis = await melde(await avisInSeinerSprache(schulungAngekuendigtMitOrt(neu), sdPose)); // T5 #8 : le titre (celui du push) dans la langue de SA fiche. 23.10 : `schulungAngekuendigtNotif` n est pas reecrite — elle est ENVELOPPEE pour y ajouter le lieu (schulungAvis.js)
+    const sdPose = await sdLesen(); const avisBasis = schulungAngekuendigtMitOrt(neu); const avisLot = await avisFuerJeden(avisBasis, sdPose); const avis = await melde(avisLot); await schwesternRaeumen(avisBasis, avisLot, avis); // T6-G : un groupe s eclate en avis nominatifs, chacun sa langue. T5 #8 : le titre (celui du push) dans la langue de SA fiche. 23.10 : `schulungAngekuendigtNotif` n est pas reecrite — elle est ENVELOPPEE pour y ajouter le lieu (schulungAvis.js)
     return { ...neu, avis, konflikte: await schulungKonflikteLesen(neu, sdPose) }; // T5 #8 : les Schichten DEJA planifiees sur la periode, nommees a qui pose — rien n'est bloque ; `null` = plan illisible. 23.10 : l emetteur voit si l avis est parti (ou pourquoi pas). `felder` etant un litteral explicite, ce champ ne retourne JAMAIS au magasin.
   },
 
@@ -1928,7 +1928,7 @@ const kv = {
       vorher: alt ? alt.thema : null, nachher: null, grund: g,
       details: alt ? { thema: alt.thema, von: alt.von, kosten: alt.kosten,
         papierkorb: true } : null });
-    const avis = await melde(await avisInSeinerSprache(schulungAbgesagtNotif(alt, g), await sdLesen())); return { id, avis }; // T5 #8 : dans sa langue. // 23.10, trou ① de ma mesure : l annulation ne prevenait PERSONNE, alors que l ordre la nomme expressement
+    const avisBasis = schulungAbgesagtNotif(alt, g); const avisLot = await avisFuerJeden(avisBasis, await sdLesen()); const avis = await melde(avisLot); await schwesternRaeumen(avisBasis, avisLot, avis); return { id, avis }; // T6-G : groupe eclate, chacun sa langue. T5 #8 : dans sa langue. // 23.10, trou ① de ma mesure : l annulation ne prevenait PERSONNE, alors que l ordre la nomme expressement
   },
 
   /** 04.09.2026, ronde 7 — LE RETOUR DE LA SCHULUNG (et de son coût).
@@ -1966,7 +1966,7 @@ const kv = {
         text: (neu.thema || "") + " · " + g, ziel: { view: "schulungen" } });
     } catch (err) { console.warn("[verwaltung] Glocke Schulung-Rückweg", err); }
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
-    const sdPose = await sdLesen(); const avis = await melde(await avisInSeinerSprache(schulungZurueckNotif(neu, g), sdPose)); return { ...neu, avis, konflikte: await schulungKonflikteLesen(neu, sdPose) }; // T5 #8 : dans sa langue, et le retour re-pose la periode : ses conflits aussi. // 23.10, trou ② : la cloche du bureau (ci-dessus) reste, et l HOMME est prevenu lui aussi — ses journees se referment
+    const sdPose = await sdLesen(); const avisBasis = schulungZurueckNotif(neu, g); const avisLot = await avisFuerJeden(avisBasis, sdPose); const avis = await melde(avisLot); await schwesternRaeumen(avisBasis, avisLot, avis); return { ...neu, avis, konflikte: await schulungKonflikteLesen(neu, sdPose) }; // T5 #8 : dans sa langue, et le retour re-pose la periode : ses conflits aussi. // 23.10, trou ② : la cloche du bureau (ci-dessus) reste, et l HOMME est prevenu lui aussi — ses journees se referment
   },
 
   // ---------- Urlaub-Verwaltung (par MA) ----------
@@ -3439,7 +3439,7 @@ const _verwaltungRepositoryRoh = {
   },
   // n°430 : les documents d'un Mitarbeiter supprimé sont archivés et tracés.
   async mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName = null, grund = "") {
-    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund);
+    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund, arguments[4]); // T6-U · cascade ⑯ : la question `{ nurPruefen }` traverse la façade
   },
   // n°403 : la Personalakte à part — le déménagement, idempotent.
   async personalakteTrennen() { return kv.personalakteTrennen(); },
