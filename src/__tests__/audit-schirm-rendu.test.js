@@ -582,10 +582,32 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // le rend NOURRI, les deux bascules et les cinq langues :
       // modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.
       "schale/ZeitumstellungHinweis",
+      // 23.10.2026 · SIM5 lot A — TROIS ECRANS A MOI, INSCRITS EN RETARD, ET
+      // C'EST MA DETTE : meme cas que la piece du lot X18 declaree plus haut
+      // (l.510-515), et je reprends ses mots parce qu'ils sont justes — « la
+      // liste reste EXHAUSTIVE et chaque entree garde sa raison, c'est son
+      // contrat, pas un assouplissement ».
+      //  · `lohn/IstzeitFehltHinweis` (456df84a0) : `tageOhneIstzeit` vide ->
+      //    rien a dire ; une phrase « toutes les Istzeiten sont la » serait une
+      //    affirmation que ce composant ne sait pas faire.
+      //  · `ln/IstNachAblageHinweis` (f6ab31974) : aucun releve arrive apres la
+      //    pose -> `istNachAblageHinweis` rend `null` a zero, par dessein.
+      //  · `verwaltung/SchulungOrtFeld` (ce lot) : `if (!form) return null` —
+      //    sans formulaire ouvert, un champ de lieu n'a rien a border.
+      // JE LES AI POUSSES SANS VOIR CE ROUGE. Les deux premiers manquaient
+      // DEJA a c042973c0 : la clause ⑨ comptait 35 ecrans muets pour 33
+      // inscrits, et je ne l'ai su qu'en jouant la suite COMPLETE — la suite
+      // voisine de chaque lot etait verte. Chacun PEINT des qu'on le nourrit,
+      // et son propre banc le mesure ainsi (le ⑭ de
+      // modules/verwaltung/__tests__/sim5-schulung-avis-ort-und-datum pour le
+      // troisieme).
+      "lohn/IstzeitFehltHinweis",
+      "ln/IstNachAblageHinweis",
+      "verwaltung/SchulungOrtFeld",
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,
-      "un écran s'est éteint, ou l'un de ces vingt-cinq s'est rallumé").toEqual([...new Set(VIDE_PAR_DESSEIN)].sort());
+      "un écran s'est éteint, ou l'un de ces trente-six s'est rallumé").toEqual([...new Set(VIDE_PAR_DESSEIN)].sort()); // 23.10 : le message disait « vingt-cinq » quand la liste en portait 33 — un compte perime egare le prochain lecteur du rouge. 36 avec mes trois. (Et `schale/ZeitumstellungHinweis` y est declare DEUX fois, l.516 et l.584, par deux lots qui ne se voyaient pas : le `Set` l'absorbe, je le nomme sans y toucher pour ne deplacer aucune ligne citee.)
   });
 
   it("⑩ la toile n'est pas blanche : soixante-seize écrans peints, huit cent mille caractères", () => {
