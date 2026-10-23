@@ -9,6 +9,10 @@ import { useEffect, useMemo, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { prepFile, saveFile } from "../../lib/files.js";
+// 23.10.2026 · Wortlaut de Wilfrid — « uniquement et exclusivement en pdf ».
+// L'écran garde déjà, mais un écran n'est pas une garde : ce hook est
+// l'étage que TOUT appelant du module traverse avant le magasin.
+import { nurPdfPruefen } from "../../lib/dokument/nurPdf.js";
 import { uid, clean, euro } from "../../lib/format.js";
 // 04.09.2026 — RÈGLE (1) DE WILFRID : les deux portes partagées de ce fichier
 // (`tankbelegAufheben`, `rechnungAufheben`) sont exposées par cinq écrans sans
@@ -65,6 +69,10 @@ export function useSakraLn(data, name, { onSync } = {}) {
      *  un Leistungsnachweis peut porter plusieurs PDF/photos. */
     const einreichen = async (eintrag, file, zeitraum = null) => {
       const files = Array.isArray(file) ? file.filter(Boolean) : [file];
+      // 23.10.2026 — RIEN N'ENTRE AU MAGASIN AVANT LE VERDICT DU FORMAT. Un
+      // dépôt refusé à moitié laisserait un Nachweis incomplet que personne
+      // ne verrait comme tel : la porte juge TOUTES les pièces d'abord.
+      await nurPdfPruefen(files);
       const dateien = [];
       for (const f of files) {
         const pf = await prepFile(f, 1600);
